@@ -68,155 +68,52 @@ local seqs = {
 
 local getFrame = |s, t| s[math.floor(t % #s)+1]
 
-local Unit = class()
-Unit.init=|:,args|do
-	self.walking = false
-	self.dir = 'down'
-	self.pos = vec3(16, 16, 0)
-end
-Unit.getClientInput=|:|do
-	local speed = 5
-	local dt = 1/60
-	self.walking = false
-	if btn'up' then
-		self.pos.y -= speed * dt
-		self.walking = true
-		self.dir = 'up'
-	end
-	if btn'down' then
-		self.pos.y += speed * dt
-		self.walking = true
-		self.dir = 'down'
-	end
-	if btn'left' then
-		self.pos.x -= speed * dt
-		self.walking = true
-		self.dir = 'left'
-	end
-	if btn'right' then
-		self.pos.x += speed * dt
-		self.walking = true
-		self.dir = 'right'
-	end
-end
-Unit.draw=|:|do
-	local spriteIndex
-	local flip = false
-	if self.dir == 'up' then
-		if self.walking then
-			spriteIndex = getFrame(seqs.walku, time() * 8)
-		else
-			spriteIndex = frames.standu
-		end
-	elseif self.dir == 'down' then
-		if self.walking then
-			spriteIndex = getFrame(seqs.walkd, time() * 8)
-		else
-			spriteIndex = frames.standd
-		end
-	elseif self.dir == 'left' then
-		if self.walking then
-			spriteIndex = getFrame(seqs.walkl, time() * 8)
-		else
-			spriteIndex = frames.standl
-		end
-	elseif self.dir == 'right' then
-		flip = true
-		if self.walking then
-			spriteIndex = getFrame(seqs.walkl, time() * 8)
-		else
-			spriteIndex = frames.standl
-		end
-	end
+--#include entity.lua
+--#include view.lua
+--#include army.lua
+--#include client.lua
+--#include battle.lua
 
-	matpush()
-	mattrans(self.pos.x * 16, self.pos.y * 16, self.pos.z * 16)
-	matrot(math.rad(view.angle + 90), 0, 0, 1)
-	matrot(math.rad(-60), 1, 0, 0)
-
-	if flip then
-		spr(spriteIndex, 8, -24, 2, 3, nil, nil, nil, nil, -1, 1)
-	else
-		spr(spriteIndex, -8, -24, 2, 3)
-	end
-
-	matpop()
-end
-
-view = {
-	zNear = 1,
-	zFar = 1000,
-	dist = 10,
-	alt = 10,
-	tiltUpAngle = 45,
-	angle = -90,
-	center = vec3(),
-}
-view.setup = |:|do
-	local fwdx = math.cos(math.rad(self.angle))
-	local fwdy = math.sin(math.rad(self.angle))
-	local viewX = self.center.x - self.dist * fwdx
-	local viewY = self.center.y- self.dist * fwdy
-	local viewZ = self.center.z + self.alt
-	matfrustum(
-		-self.zNear,
-		self.zNear,
-		-self.zNear,
-		self.zNear,
-		self.zNear,
-		self.zFar
-	)
-	matlookat(
-		viewX, viewY, viewZ,
-		viewX + fwdx * math.sin(math.rad(self.tiltUpAngle)),
-		viewY + fwdy * math.sin(math.rad(self.tiltUpAngle)),
-		viewZ - math.cos(math.rad(self.tiltUpAngle)),	-- TODO pick a 60' slope to match above
-		0, 0, 1
-	)
-	matscale(1/16, 1/16, 1/16)
-end
-
-Army = class()
-Army.init=|:|do
-	self.units = table()
-end
-
---#include player.lua
-
-players={}
-draw=|connID, connPlayer1, connPlayer2, connPlayer3, connPlayer4|do
-	local player = players[connID]
-	if not player and connID == 'lo' then
-		-- hmm should I just do this automatically?
-		onconnect(connID)
-		player = players[connID]
-	end
-	if not player then
+clients={}	-- key = connID
+draw=|connID, ...|do
+	local client = clients[connID]
+	if not client then
 		trace'I LOST THE PLAYER'
 		return
+	end
+	
+	-- can the connPlayers change mid game?  I think ...
+	if not client.n9playerIndexes then
+		client.n9playerIndexes = table()
+		for i=1,select('#', ...) do
+			client.n9playerIndexes[i] = select(i, ...)
+		end
 	end
 
 	cls()
 	matident()
 
--- [[
-	view.center:set(player.army.units[1].pos:unpack())
+	view.center:set(client.army.units[1].pos:unpack())
 	view:setup()
---]]
+
 	map(0, 0, 32, 32, 0, 0, 0, true, 8)
 
-	player:getClientInput()
-	player.army.units[1]:draw()
-	player:drawGUI()
+	client:getClientInput()
+	client.army.units[1]:draw()
+	client:drawGUI()
 end
 
 onconnect=|connID|do
-	local player = Player()
-	player.army.units:insert(Unit())
-	players[connID] = player
+	local client = Client()
+	client.army.units:insert(Entity())
+	clients[connID] = client
 end
 
 update=||do
-
+	for _,ent in ipairs(ents) do
+		ent:update()
+	end
+	for _,battle in ipairs(battles) do
+		battle:update()
+	end
 end
-

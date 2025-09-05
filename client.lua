@@ -1,8 +1,8 @@
-Player = class()
-Player.init=|:|do
+Client = class()
+Client.init=|:|do
 	self.army = Army()
 end
-Player.getClientInput=|:|do
+Client.getClientInput=|:|do
 	local unit = self.army.units[1]
 	if not unit then return end
 	unit:getClientInput()
@@ -12,7 +12,7 @@ Player.getClientInput=|:|do
 	end
 end
 
-Player.drawGUI=|:|do
+Client.drawGUI=|:|do
 	if not self.menuOpen then return end
 	
 	matident()
