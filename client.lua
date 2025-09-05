@@ -40,6 +40,19 @@ end
 Client.drawGUI=|:|do
 	if not self.menuOpen then return end
 	
-	matident()
-	cls(nil, true)
+	drawbrush(
+		1,
+		0, 0,
+		20, 20,
+		nil, 
+		nil,
+		8
+	)
+	-- text of dif stuff in menu here
+
+	-- hmm what in the init menu ...
+	-- stats
+	-- equip
+	-- items
+	-- ... etc?
 end
