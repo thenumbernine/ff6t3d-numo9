@@ -3,11 +3,36 @@ Client.init=|:|do
 	self.army = Army()
 end
 Client.getClientInput=|:|do
-	local unit = self.army.units[1]
-	if not unit then return end
-	unit:getClientInput()
+	local ent = self.army.ents[1]
+	if not ent then return end
 
-	if btnp'x' then
+	local n9playerIndex = self.n9playerIndexes[1]
+	if not n9playerIndex then return end
+
+	local speed = 5
+	ent.walking = false
+	if btn('up', n9playerIndex)  then
+		ent.pos.y -= speed * dt
+		ent.walking = true
+		ent.dir = 'up'
+	end
+	if btn('down', n9playerIndex) then
+		ent.pos.y += speed * dt
+		ent.walking = true
+		ent.dir = 'down'
+	end
+	if btn('left', n9playerIndex)  then
+		ent.pos.x -= speed * dt
+		ent.walking = true
+		ent.dir = 'left'
+	end
+	if btn('right', n9playerIndex)  then
+		ent.pos.x += speed * dt
+		ent.walking = true
+		ent.dir = 'right'
+	end
+
+	if btnp('x', n9playerIndex) then
 		self.menuOpen = not self.menuOpen
 	end
 end

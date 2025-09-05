@@ -8,31 +8,6 @@ Entity.init=|:,args|do
 	self.pos = vec3(16, 16, 0)
 	ents:insert(self)
 end
-Entity.getClientInput=|:|do
-	local speed = 5
-	local dt = 1/60
-	self.walking = false
-	if btn'up' then
-		self.pos.y -= speed * dt
-		self.walking = true
-		self.dir = 'up'
-	end
-	if btn'down' then
-		self.pos.y += speed * dt
-		self.walking = true
-		self.dir = 'down'
-	end
-	if btn'left' then
-		self.pos.x -= speed * dt
-		self.walking = true
-		self.dir = 'left'
-	end
-	if btn'right' then
-		self.pos.x += speed * dt
-		self.walking = true
-		self.dir = 'right'
-	end
-end
 Entity.update=|:|do end
 Entity.draw=|:|do
 	local spriteIndex
