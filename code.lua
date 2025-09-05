@@ -4,29 +4,13 @@
 -- editTilemap.draw16Sprites = true
 -- editTilemap.sheetBlobIndex = 8
 
------------------------ BEGIN numo9/matstack.lua-----------------------
-assert.eq(ramsize'mvMat', 16*4, "expected mvmat to be 32bit")	-- need to assert this for my peek/poke push/pop. need to peek/poke vs writing to app.ram directly so it is net-reflected.
-local matAddr = ramaddr'mvMat'
-local matstack=table()
-local matpush=||do
-	local t={}
-	for i=0,15 do
-		t[i+1] = peekf(matAddr + (i<<2))
-	end
-	matstack:insert(t)
-end
-local matpop=||do
-	local t = matstack:remove(1)
-	if not t then return end
-	for i=0,15 do
-		pokef(matAddr + (i<<2), t[i+1])
-	end
-end
-
------------------------ END numo9/matstack.lua  -----------------------
+--#include ext/class.lua
+--#include vec/vec2.lua
+--#include vec/vec3.lua
+--#include numo9/matstack.lua
 
 mode(42)
-screenSize={x=480, y=270}
+screenSize=vec2(480, 270)
 
 local frameNames = table{
 	'walkd1',
@@ -84,11 +68,14 @@ local seqs = {
 
 local getFrame = |s, t| s[math.floor(t % #s)+1]
 
-local walking = false
-local dir = 'down'
-local x = .5 --screenSize.x/2
-local y = .5 --screenSize.y/2
-local z = 0
+local Char = class()
+Char.init=|:,args|do
+	self.walking = false
+	self.dir = 'down'
+	self.pos = vec3(16, 16, 0)
+end
+
+player = Char()
 update=||do
 	cls()
 	matident()
@@ -96,17 +83,17 @@ update=||do
 -- [[
 	local viewZNear = 1
 	local viewZFar = 1000
-	local viewDist = 5
-	local viewAlt = 5
+	local viewDist = 10
+	local viewAlt = 10
 	local viewTiltUpAngle = 45
 	local viewAngle = -90
-	local viewCenterX = x
-	local viewCenterY = y
+	local viewCenterX = player.pos.x
+	local viewCenterY = player.pos.y
 	local fwdx = math.cos(math.rad(viewAngle))
 	local fwdy = math.sin(math.rad(viewAngle))
 	local viewX = viewCenterX - viewDist * fwdx
 	local viewY = viewCenterY - viewDist * fwdy
-	local viewZ = viewAlt
+	local viewZ = player.pos.z + viewAlt
 	matfrustum(
 		-viewZNear,
 		viewZNear,
@@ -128,48 +115,51 @@ update=||do
 
 	local speed = 5
 	local dt = 1/60
-	walking = false
+	player.walking = false
 	if btn'up' then
-		y -= speed * dt
-		walking = true
-		dir = 'up'
-	elseif btn'down' then
-		y += speed * dt
-		walking = true
-		dir = 'down'
-	elseif btn'left' then
-		x -= speed * dt
-		walking = true
-		dir = 'left'
-	elseif btn'right' then
-		x += speed * dt
-		walking = true
-		dir = 'right'
+		player.pos.y -= speed * dt
+		player.walking = true
+		player.dir = 'up'
+	end
+	if btn'down' then
+		player.pos.y += speed * dt
+		player.walking = true
+		player.dir = 'down'
+	end
+	if btn'left' then
+		player.pos.x -= speed * dt
+		player.walking = true
+		player.dir = 'left'
+	end
+	if btn'right' then
+		player.pos.x += speed * dt
+		player.walking = true
+		player.dir = 'right'
 	end
 
 	local spriteIndex
 	local flip = false
-	if dir == 'up' then
-		if walking then
+	if player.dir == 'up' then
+		if player.walking then
 			spriteIndex = getFrame(seqs.walku, time() * 8)
 		else
 			spriteIndex = frames.standu
 		end
-	elseif dir == 'down' then
-		if walking then
+	elseif player.dir == 'down' then
+		if player.walking then
 			spriteIndex = getFrame(seqs.walkd, time() * 8)
 		else
 			spriteIndex = frames.standd
 		end
-	elseif dir == 'left' then
-		if walking then
+	elseif player.dir == 'left' then
+		if player.walking then
 			spriteIndex = getFrame(seqs.walkl, time() * 8)
 		else
 			spriteIndex = frames.standl
 		end
-	elseif dir == 'right' then
+	elseif player.dir == 'right' then
 		flip = true
-		if walking then
+		if player.walking then
 			spriteIndex = getFrame(seqs.walkl, time() * 8)
 		else
 			spriteIndex = frames.standl
@@ -178,7 +168,7 @@ update=||do
 
 -- [[
 	matpush()
-	mattrans(x * 16, y * 16, z * 16)
+	mattrans(player.pos.x * 16, player.pos.y * 16, player.pos.z * 16)
 	matrot(math.rad(viewAngle + 90), 0, 0, 1)
 	matrot(math.rad(-60), 1, 0, 0)
 --]]
