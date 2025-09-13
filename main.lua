@@ -43,7 +43,15 @@ draw=|connID, ...|do
 	view.center:set(client.army.ents[1].pos:unpack())
 	view:setup()
 
+	--[[
 	map(0, 0, 32, 32, 0, 0, 0, true, 8)
+	--]]
+	-- [[
+	matpush()
+	matscale(16, 16, 16)
+	voxelmap(0, 8)
+	matpop()
+	--]]
 
 	client:getClientInput()
 	client.army.ents[1]:draw()
