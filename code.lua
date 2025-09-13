@@ -1,1 +1,13 @@
+-- title = FFTRPG
+-- saveid = fftrpg
+-- author = Chris Moore
+-- description = idk 
+-- editTilemap.gridSpacing = 11
+-- editTilemap.draw16Sprites = true
+-- editBrushmap.draw16Sprites = true
+-- editTilemap.sheetBlobIndex = 8
+-- editBrushmap.sheetBlobIndex = 8
+-- editMesh3D.sheetBlobIndex = 8
+-- editVoxelmap.sheetBlobIndex = 8
+
 --#include main.lua
