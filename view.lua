@@ -1,4 +1,7 @@
 View=class()
+View.size2d=(screenSize/16):floor()
+View.bbox2d=box2(1,View.size2d)
+
 View.init=|:|do
 	self.zNear = 1
 	self.zFar = 1000
@@ -8,6 +11,7 @@ View.init=|:|do
 	self.angle = -90
 	self.center = vec3()
 end
+
 View.setup=|:|do
 	local fwdx = math.cos(math.rad(self.angle))
 	local fwdy = math.sin(math.rad(self.angle))
@@ -31,4 +35,14 @@ View.setup=|:|do
 	)
 	matscale(1/16, 1/16, 1/16)
 end
-view = View()
+
+-- used for drawing borders around battles etc
+View.drawBorder=|:,b|do
+	rectb(
+		16 * b.min.x,
+		16 * b.min.y,
+		16 * (b.max.x - b.min.x + 1),
+		16 * (b.max.y - b.min.y + 1),
+		colors.white
+	)
+end
