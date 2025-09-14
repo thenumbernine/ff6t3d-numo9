@@ -182,7 +182,6 @@ Entity=class{
 		self.sprite = sprites![self.name]
 	end,
 	delete=|:|do
-		self:setTile(nil)
 		if self.army then self.army:removeEnt(self) end
 		ents:removeObject(self)
 		for _,battle in ipairs(battles) do
@@ -212,21 +211,8 @@ Entity=class{
 	end,
 	setPos=|:,pos|do
 		assert(pos)
-		self:setTile(nil)
 		self.lastpos:set(self.pos)
 		self.pos:set(pos)
-		if stage.bbox:contains(self.pos) then
-			self:setTile(stage.tiles[self.pos.x][self.pos.y][self.pos.z])
-		end
-	end,
-	setTile=|:,tile|do
-		if self.tile then
-			self.tile:removeEnt(self)
-		end
-		self.tile = tile
-		if self.tile then
-			self.tile:addEnt(self)
-		end
 	end,
 	update=|:|do
 		if self.dead then

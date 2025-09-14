@@ -1,19 +1,6 @@
 -- TODO get rid of this
 MapTile=class{
 	init=|:|nil,
-	addEnt=|:,ent|do
-		if not self.ents then
-			self.ents=table()
-		end
-		self.ents:insert(ent)
-	end,
-	removeEnt=|:,ent|do
-		assert(self.ents)
-		self.ents:removeObject(ent)
-		if #self.ents == 0 then
-			self.ents=nil
-		end
-	end,
 }
 
 Stage = class()
