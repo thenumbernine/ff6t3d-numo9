@@ -113,8 +113,8 @@ battles = table()
 for i=1,1 do -- math.floor(stage.size:product() / 131) do
 	local e = Monster{
 		pos = vec3(
-			math.random(0,stage.size.x-1),
-			math.random(0,stage.size.y-1),
+			math.random(0,stage.size.x-1) + .5,
+			math.random(0,stage.size.y-1) + .5,
 			math.random(0,stage.size.z-1)),
 		army = Army{affiliation='evil'..math.random(4)},
 	}
@@ -124,8 +124,8 @@ end
 for i=1,math.floor(stage.size:product() / 262) do
 	local e = Treasure{
 		pos = vec3(
-			math.random(0,stage.size.x-1),
-			math.random(0,stage.size.y-1),
+			math.random(0,stage.size.x-1) + .5,
+			math.random(0,stage.size.y-1) + .5,
 			math.random(0,stage.size.z-1)),
 		gold = math.random(100) + 10,
 		army = Army(),
@@ -136,8 +136,8 @@ end
 for i=1,math.floor(stage.size:product() / 500) do
 	local e = Player{
 		pos = vec3(
-			math.random(0,stage.size.x-1),
-			math.random(0,stage.size.y-1),
+			math.random(0,stage.size.x-1) + .5,
+			math.random(0,stage.size.y-1) + .5,
 			math.random(0,stage.size.z-1)),
 		gold = math.random(10),
 		army = Army{
@@ -155,7 +155,7 @@ onconnect=|connID|do
 	client.army.affiliation = 'good'
 
 	Player{
-		pos = (stage.size/2):floor(),
+		pos = (stage.size/2):floor() + vec3(.5, .5, 0),
 
 		army = client.army,
 	}

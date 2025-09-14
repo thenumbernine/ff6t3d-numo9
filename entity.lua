@@ -115,6 +115,7 @@ Entity=class{
 	defense=10,
 	hitChance=75,
 	evade=5,
+	walkSpeed = 5,
 	speedLevelUpRange=vec2(0, .1),
 	attackLevelUpRange=vec2(0, 1),
 	defenseLevelUpRange=vec2(0, 1),
@@ -151,7 +152,7 @@ Entity=class{
 		ents:insert(self)
 		args!.army:addEnt(self)
 		self.hp = self:stat'hpMax'
-	
+
 		self.sprite = sprites![self.name]
 	end,
 	delete=|:|do
@@ -219,7 +220,7 @@ Entity=class{
 				end
 			end
 		end
-		local newpos = self.pos + assert.index(dirs, dir, "failed to find dir")
+		local newpos = self.pos + dirs![dir]
 		if self.battle then
 			newpos:clamp(self.battle.bbox)
 		else
@@ -338,9 +339,9 @@ Entity=class{
 	end,
 	draw=|:,client|do
 		local view = client!.view
-		
+
 		local x,y,z = self.pos:unpack()
-		
+
 		-- draw blinking square under battle active entity
 		if self.battle and self.battle.currentEnt == self
 		and (time() * 10) % 2 < 1 then
@@ -383,8 +384,8 @@ Entity=class{
 
 		matpush()
 		mattrans(
-			(self.pos.x + .5) * 16,
-			(self.pos.y + .5) * 16,
+			self.pos.x * 16,
+			self.pos.y * 16,
 			self.pos.z * 16)
 		matrot(math.rad(view.angle + 90), 0, 0, 1)
 		matrot(math.rad(-60), 1, 0, 0)

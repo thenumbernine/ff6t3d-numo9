@@ -180,10 +180,12 @@ MapOptionsWindow=ClientBaseWindow:subclass{
 				end,
 			}
 		end
+		--[[ TODO quit-to-title
 		lines:insert{
 			text = 'Quit',
 			onSelect = ||self.client:pushState(Client.quitCmdState),
 		}
+		--]]
 		lines:insert{
 			text = 'Done',
 			onSelect = ||self.client:popState(),
@@ -447,10 +449,12 @@ end
 			text='Inspect',
 			onSelect=||self.client:pushState(Client.inspectCmdState),
 		}
+		--[[ TODO quit-to-title
 		lines:insert{
-			text='Quit',
-			onSelect=||client:pushState(Client.quitCmdState),
+			text = 'Quit',
+			onSelect = ||client:pushState(Client.quitCmdState),
 		}
+		--]]
 		self:setLines(lines)
 	end,
 }
@@ -758,6 +762,7 @@ Client.mapOptionsCmdState={
 }
 
 Client.mainCmdState={
+	--[[ handle button-press only ...
 	cmds={
 		up=cmdMove,
 		down=cmdMove,
@@ -765,6 +770,48 @@ Client.mainCmdState={
 		right=cmdMove,
 		space=makeCmdPushState('Party', Client.mapOptionsCmdState),
 	},
+	--]]
+	-- [[ handle button-down ...
+	update=|client, state|do
+		-- don't do walk when in battle ... or assert false?
+		local army = client.army
+		if army.battle then return end
+		local ent = army.leader
+
+		local walkSpeed = ent.walkSpeed * dt
+		ent.walking = false
+		if btn'up' then
+			ent.pos.y -= walkSpeed
+			ent.walking = true
+			ent.dir = 'up'
+		end
+		if btn'down' then
+			ent.pos.y += walkSpeed
+			ent.walking = true
+			ent.dir = 'down'
+		end
+		if btn'left' then
+			ent.pos.x -= walkSpeed
+			ent.walking = true
+			ent.dir = 'left'
+		end
+		if btn'right' then
+			ent.pos.x += walkSpeed
+			ent.walking = true
+			ent.dir = 'right'
+		end
+		if btnp'x' then	-- aka cmd 'space'
+			local cmd = makeCmdPushState('Party', Client.mapOptionsCmdState)
+			flip()	-- wait one frame for btnp to stop
+			-- [[
+			cmd.exec(client, cmd, 'space')
+			--]]
+			--[[
+			client:pushState(cmd)
+			--]]
+		end
+	end,
+	--]]
 }
 
 local cmdAttack={
@@ -908,7 +955,7 @@ Client.processCmdState=|:,state|do
 		end
 	end
 	if self.dead and self.cmdstate ~= Client.quitCmdState then return end
-	if state then
+	if state and state.cmds then
 		local cmd = state.cmds[ch]
 		if cmd then
 			if not (cmd.disabled and cmd.disabled(self, cmd)) then
@@ -922,7 +969,6 @@ Client.init=|:|do
 	self.view = View()
 	self.army = ClientArmy(self)
 	self.cmdstack = table()
-	self:setState(Client.mainCmdState)
 	self.armyWin = ArmyWindow{client=self}
 	self.statWin = StatWindow{client=self}
 	self.equipWin = EquipWindow{client=self}
@@ -933,6 +979,7 @@ Client.init=|:|do
 	self.doneWin = DoneWindow{client=self}
 	self.mapOptionsWin = MapOptionsWindow{client=self}
 	self.moveFinishedWin = MoveFinishedWindow{client=self}
+	self:setState(Client.mainCmdState)
 end
 
 Client.update=|:|do
@@ -1004,7 +1051,7 @@ Client.render=|:|do
 	printright'Commands:'
 	printright'---------'
 
-	if self.cmdstate then
+	if self.cmdstate and self.cmdstate.cmds then
 		for k,cmd in pairs(self.cmdstate.cmds) do
 			if not (cmd.disabled and cmd.disabled(self, cmd)) then
 				printright(k..' = '..cmd.name)

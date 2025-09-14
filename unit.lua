@@ -169,7 +169,8 @@ Unit.update=|:|do
 					self:walk(path:remove(1).dir)
 				end
 			end
-			local getEnts = entsAtPos(self.pos)
+			-- TODO bbox + touch
+			local getEnts = entsAtPos(vec3(self.pos):floor() + vec3(.5, .5, 0))
 			if getEnts then
 				for _,ent in ipairs(getEnts) do
 					if ent.get then
