@@ -516,7 +516,7 @@ end
 local cmdInspectMove={
 	name='Move',
 	exec=|client,cmd,ch|do
-		client.inspectPos=client.inspectPos+dirs[ch]
+		client.inspectPos = client.inspectPos + dirs[ch]
 		refreshStatusToInspect(client)
 	end,
 }
@@ -700,7 +700,7 @@ local cmdRecruit={
 		if #client.army.ents >= Client.maxArmySize then
 			log("party is full")
 		else
-			local pos=client.army.leader.pos + dirs[ch]
+			local pos = client.army.leader.pos + dirs[ch]
 			if stage.bbox:contains(pos) then
 				local armies=table()
 				for _,ent in ipairs(entsAtPos(pos)) do

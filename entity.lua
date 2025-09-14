@@ -379,15 +379,15 @@ Entity=class{
 		
 		-- draw blinking square under battle active entity
 		if self.battle and self.battle.currentEnt == self
-		and (time() * 10) & 3 == 0 then
-			rect(x,y,16,16,12)
+		and (time() * 10) % 2 < 1 then
+			rect(x*16, y*16, 16, 16, 12)
 			return
 		end
 
 		local spriteIndex
 		local flip = false
 		if self.dead then
-			spriteIndex = (6<<5) | (7<<1)
+			spriteIndex = 6<<5 | 7<<1
 		elseif self.dir == 'up' then
 			if self.walking then
 				spriteIndex = getFrame(seqs.walku, time() * 8)

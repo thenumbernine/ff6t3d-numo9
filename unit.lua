@@ -142,10 +142,10 @@ Unit.update=|:|do
 			end
 		else
 			if self.wanderIdle 
-			and math.random(4) == 4 
-			and (time() * 10) & 3 == 0
+			and time() > (self.nextMoveTime or 0)
 			then
 				self:walk(dirs[math.random(#dirs)])
+				self.nextMoveTime = time() + 1 + math.random()
 			end
 		end
 	else

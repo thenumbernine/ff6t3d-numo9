@@ -124,9 +124,12 @@ ents = table()
 battles = table()
 
 -- [[ no monsters for now
-for i=1,10 do -- math.floor(stage.size:product() / 131) do
+for i=1,1 do -- math.floor(stage.size:product() / 131) do
 	local e = Monster{
-		pos=vec3(math.random(stage.size.x), math.random(stage.size.y), math.random(stage.size.z)),
+		pos = vec3(
+			math.random(0,stage.size.x-1),
+			math.random(0,stage.size.y-1),
+			math.random(0,stage.size.z-1)),
 		army = Army{affiliation='evil'..math.random(4)},
 	}
 	stage.tiles[e.pos.x][e.pos.y].type = tiletypes.floor
@@ -135,7 +138,10 @@ end
 
 for i=1,math.floor(stage.size:product() / 262) do
 	local e = Treasure{
-		pos = vec3(math.random(stage.size.x), math.random(stage.size.y), 1),
+		pos = vec3(
+			math.random(0,stage.size.x-1),
+			math.random(0,stage.size.y-1),
+			math.random(0,stage.size.z-1)),
 		gold = math.random(100) + 10,
 		army = Army(),
 		pickupRandom = true,
@@ -145,7 +151,10 @@ end
 
 for i=1,math.floor(stage.size:product() / 500) do
 	local e = Player{
-		pos = vec3(math.random(stage.size.x), math.random(stage.size.y), 1),
+		pos = vec3(
+			math.random(0,stage.size.x-1),
+			math.random(0,stage.size.y-1),
+			math.random(0,stage.size.z-1)),
 		gold = math.random(10),
 		army = Army{
 			affiliation='good',	-- TODO more affiliations than this, like teams
@@ -163,8 +172,7 @@ onconnect=|connID|do
 	client.army.affiliation = 'good'
 
 	Player{
-		--pos = (stage.size/2):floor(),
-		pos = vec3(1, 1, 1),
+		pos = (stage.size/2):floor(),
 
 		army = client.army,
 	}
