@@ -3,7 +3,7 @@
 entsAtPos=|pos|do
 	local t = table()
 	for _,e in ipairs(ents) do
-		if e.pos == pos then
+		if vec3(e.pos):floor() == vec3(pos):floor() then
 			t:insert(e)
 		end
 	end

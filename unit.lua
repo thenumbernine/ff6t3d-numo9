@@ -170,7 +170,7 @@ Unit.update=|:|do
 				end
 			end
 			-- TODO bbox + touch
-			local getEnts = entsAtPos(vec3(self.pos):floor() + vec3(.5, .5, 0))
+			local getEnts = entsAtPos(self.pos)
 			if getEnts then
 				for _,ent in ipairs(getEnts) do
 					if ent.get then

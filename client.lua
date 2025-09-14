@@ -803,12 +803,7 @@ Client.mainCmdState={
 		if btnp'x' then	-- aka cmd 'space'
 			local cmd = makeCmdPushState('Party', Client.mapOptionsCmdState)
 			flip()	-- wait one frame for btnp to stop
-			-- [[
 			cmd.exec(client, cmd, 'space')
-			--]]
-			--[[
-			client:pushState(cmd)
-			--]]
 		end
 	end,
 	--]]
