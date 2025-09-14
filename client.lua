@@ -862,26 +862,23 @@ Client.popState=|:|do
 end
 Client.processCmdState=|:,state|do
 	local ch
---	repeat	-- wait for input
-		if btnp'up' then
-			ch='up'
-		elseif btnp'down' then
-			ch='down'
-		elseif btnp'left' then
-			ch='left'
-		elseif btnp'right' then
-			ch='right'
-		elseif btnp'a' then
-			ch='enter'
-		elseif btnp'b' then
-			ch='space'
-		elseif btnp'x' then
-			ch='e' -- equipCmdState has 'e'
-		else
-			return
---			flip()
-		end
---	until ch
+	if btnp'up' then
+		ch='up'
+	elseif btnp'down' then
+		ch='down'
+	elseif btnp'left' then
+		ch='left'
+	elseif btnp'right' then
+		ch='right'
+	elseif btnp'a' then
+		ch='enter'
+	elseif btnp'b' then
+		ch='space'
+	elseif btnp'x' then
+		ch='e' -- equipCmdState has 'e'
+	else
+		return
+	end
 	if self.dead then
 		if self.cmdstate ~= Client.quitCmdState then
 			self:pushState(Client.quitCmdState)

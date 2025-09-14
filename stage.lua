@@ -1,3 +1,5 @@
+-- TODO use voxelmap ... ?
+
 MapTile=class{
 	init=|:|nil,
 	addEnt=|:,ent|do
