@@ -1,5 +1,3 @@
--- TODO use voxelmap ... ?
-
 MapTile=class{
 	init=|:|nil,
 	addEnt=|:,ent|do
@@ -20,100 +18,26 @@ MapTile=class{
 	end,
 }
 
-stage={}
-stage.size=vec2(32,32)
-stage.bbox=box2(1, stage.size)
-stage.tiles={}				-- TOOD switch to tilemap, but that means switching all positions from 1-based to 0-based
-for i=1,stage.size.x do
-	stage.tiles[i]={}
-	for j=1,stage.size.y do
-		local tile=MapTile()
-		tile.type=tiletypes.floor
-		stage.tiles[i][j]=tile
-	end
-end
+Stage = class()
+function Stage:init(args)
+	args ??= {}
+	self.index = args.index or 0	-- voxelmap id
+	local addr = blobaddr('voxelmap', self.index)
+	self.size = vec3(peekl(addr),peekl(addr+4),peekl(addr+8))
+	self.bbox = box3(vec3(1,1,1), self.size)
 
-local seeds=table()
-for i=1,math.floor(stage.size:product()/13) do
-	local seed={
-		pos=vec2(math.random(stage.size.x), math.random(stage.size.y)),
-	}
-	seed.mins=seed.pos:clone()
-	seed.maxs=seed.pos:clone()
-	seeds:insert(seed)
-	stage.tiles[seed.pos.x][seed.pos.y].seed=seed
-end
-
-local modified
-repeat
-	modified = false
-	for _,seed in ipairs(seeds) do
-		local mins = (seed.mins - 1):clamp(stage.bbox)
-		local maxs = (seed.maxs + 1):clamp(stage.bbox)
-		local seedcorners = {seed.mins, seed.maxs}
-		local corners = {mins, maxs}
-		for i,corner in ipairs(corners) do
-			local found
-
-			found = nil
-			for y=seed.mins.y,seed.maxs.y do
-				if stage.tiles[corner.x][y].seed then
-					found = true
-					break
-				end
-			end
-			if not found then
-				for y=seed.mins.y,seed.maxs.y do
-					stage.tiles[corner.x][y].seed = seed
-				end
-				seedcorners[i].x = corner.x
-				modified = true
-			end
-
-			found = nil
-			for x=seed.mins.x,seed.maxs.x do
-				if stage.tiles[x][corner.y].seed then
-					found = true
-					break
-				end
-			end
-			if not found then
-				for x=seed.mins.x,seed.maxs.x do
-					stage.tiles[x][corner.y].seed = seed
-				end
-				seedcorners[i].y = corner.y
-				modified = true
-			end
-		end
-	end
-until not modified
-
-for _,seed in ipairs(seeds) do
-	local size = seed.maxs - seed.mins - 1
-	if size.x < 1 then size.x = 1 end
-	if size.y < 1 then size.y = 1 end
-	local wall = vec2(
-		math.random(size.x) + seed.mins.x,
-		math.random(size.y) + seed.mins.y)
-
-	if seed.mins.y > 1 then
-		for x=seed.mins.x,seed.maxs.x do
-			if x ~= wall.x then
-				stage.tiles[x][seed.mins.y].type = tiletypes.wall
-			end
-		end
-	end
-	if seed.mins.x > 1 then
-		for y=seed.mins.y,seed.maxs.y do
-			if y ~= wall.y then
-				stage.tiles[seed.mins.x][y].type = tiletypes.wall
+	self.tiles={}				-- TOOD switch to tilemap, but that means switching all positions from 1-based to 0-based
+	for i=1,self.size.x do
+		self.tiles[i]={}
+		for j=1,self.size.y do
+			self.tiles[i][j]={}
+			for k=1,self.size.z do
+				local tile=MapTile()
+				tile.type=tiletypes.floor
+				self.tiles[i][j][k]=tile
 			end
 		end
 	end
 end
 
-for x=1,stage.size.x do
-	for y=1,stage.size.y do
-		stage.tiles[x][y].seed = nil
-	end
-end
+stage = Stage()

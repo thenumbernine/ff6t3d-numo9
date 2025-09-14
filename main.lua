@@ -12,7 +12,7 @@ math.randomseed(tstamp())
 --#include vec/vec2.lua
 --#include vec/box2.lua
 --#include vec/vec3.lua
--- --#include vec/box3.lua
+--#include vec/box3.lua
 --#include numo9/matstack.lua
 --#include anim.lua
 
@@ -126,7 +126,7 @@ battles = table()
 --[[ no monsters for now
 for i=1,math.floor(stage.size:product() / 131) do
 	local e = Monster{
-		pos=vec2( math.random(stage.size.x), math.random(stage.size.y) ),
+		pos=vec3(math.random(stage.size.x), math.random(stage.size.y), math.random(stage.size.z)),
 		army = Army{affiliation='evil'..math.random(4)},
 	}
 	stage.tiles[e.pos.x][e.pos.y].type = tiletypes.floor

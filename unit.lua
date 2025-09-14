@@ -154,7 +154,7 @@ Unit.update=|:|do
 				local i = self.army.ents:find(self)
 				assert(i > 1)
 				local followme = assert(self.army.ents[i-1])
-				local followBox = box2(self.pos)
+				local followBox = box3(self.pos)
 				followBox:stretch(followme.pos)
 				followBox.min = followBox.min - 5
 				followBox.max = followBox.max + 5
@@ -184,14 +184,19 @@ end
 Unit.checkBattle=|:|do
 	if self.battle then return end
 	local searchRadius = 3
-	local closeEnts = entsAtPositions(floodFillTiles(self.pos, box2(self.pos-searchRadius,self.pos+searchRadius)))
+	local closeEnts = entsAtPositions(
+		floodFillTiles(
+			self.pos,
+			box3(self.pos - searchRadius, self.pos + searchRadius)
+		)
+	)
 	closeEnts = closeEnts:filter(|ent|
 		ent.canBattle
 			and not ent.dead
 			and ent.army.affiliation ~= self.army.affiliation
 	)
 	if #closeEnts > 0 then
-		local battleBox = box2(self.pos - Battle.radius, self.pos + Battle.radius)
+		local battleBox = box3(self.pos - Battle.radius, self.pos + Battle.radius)
 		local armies = table()
 		local battlePositions
 		while true do
@@ -202,13 +207,13 @@ Unit.checkBattle=|:|do
 			for _,ent in ipairs(battleEnts) do
 				armies:insertUnique(ent.army)
 				if not stretchedBBox then
-					stretchedBBox = box2(ent.pos, ent.pos)
+					stretchedBBox = box3(ent.pos, ent.pos)
 				else
 					stretchedBBox:stretch(ent.pos)
 				end
 			end
 			local size = stretchedBBox:size()
-			for _,i in ipairs(vec2.fields) do
+			for _,i in ipairs(vec3.fields) do
 				local width = 2 * Battle.radius + 1
 				if size[i] < width then
 					local diff = width - size[i]

@@ -2,10 +2,13 @@ Battle=class{
 	radius=4,
 	init=|:,args|do
 		if args.bbox then
-			self.bbox = box2(args.bbox)
+			self.bbox = box3(args.bbox)
 		else
 			self.pos=args.pos:clone()
-			self.bbox=box2(self.pos-self.radius,self.pos+self.radius):clamp(stage.bbox)
+			self.bbox=box3(
+				self.pos - self.radius,
+				self.pos + self.radius
+			):clamp(stage.bbox)
 		end
 		self.armies = table(assert(args.armies))
 		self.ents = table()

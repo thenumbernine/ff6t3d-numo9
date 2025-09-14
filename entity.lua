@@ -1,6 +1,8 @@
+
+-- TODO might have to switch this to a bbox touching routine
 entsAtPos=|pos|do
 	if not stage.bbox:contains(pos) then return table() end
-	return table(stage.tiles[pos.x][pos.y].ents)
+	return table(stage.tiles[pos.x][pos.y][pos.z].ents)
 end
 
 entsAtPositions=|positions|do
@@ -20,14 +22,16 @@ entsWithinRadius=|pos, radius|do
 	local closeEnts = table()
 	for x=mins.x,maxs.x do
 		for y=mins.y,maxs.y do
-			closeEnts:append(entsAtPos(vec2(x,y)))
+			for z=mins.z,maxs.z do
+				closeEnts:append(entsAtPos(vec3(x,y,z)))
+			end
 		end
 	end
 	return closeEnts
 end
 
 floodFillTiles=|pos, bbox|do
-	bbox = box2(bbox):clamp(stage.bbox)
+	bbox = box3(bbox):clamp(stage.bbox)
 	pos = pos:clone()
 	local positions = table{pos}
 	local allpositionset = table()
@@ -36,9 +40,8 @@ floodFillTiles=|pos, bbox|do
 		local srcpos = positions:remove(1)
 		for _,dirname in ipairs(dirs) do	-- ipairs is dir names
 			local newpos = srcpos + dirs[dirname]
-			newpos = vec2(newpos.x, newpos.y)
 			if bbox:contains(newpos) then
-				local tile = stage.tiles[newpos.x][newpos.y]
+				local tile = stage.tiles[newpos.x][newpos.y][newpos.z]
 				if not tile.type.solid then
 					if not allpositionset[tostring(newpos)]
 					then
@@ -50,7 +53,7 @@ floodFillTiles=|pos, bbox|do
 		end
 	end
 	return allpositionset:keys():map(|v|
-		vec2(table.unpack(string.split(v, ','):map(|x| tonumber(x))))
+		vec3(table.unpack(string.split(v, ','):map(|x| tonumber(x))))
 	)
 end
 
@@ -85,7 +88,7 @@ pathSearchToPoint=|args|do
 			if bbox:contains(newstate.pos)
 			and stage.bbox:contains(newstate.pos)
 			then
-				local tile = stage.tiles[newstate.pos.x][newstate.pos.y]
+				local tile = stage.tiles[newstate.pos.x][newstate.pos.y][newstate.pos.z]
 				if not tile.type.solid then
 					local blocked
 					if tile.ents then
@@ -210,7 +213,7 @@ Entity=class{
 		self.lastpos:set(self.pos)
 		self.pos:set(pos)
 		if stage.bbox:contains(self.pos) then
-			self:setTile(stage.tiles[self.pos.x][self.pos.y])
+			self:setTile(stage.tiles[self.pos.x][self.pos.y][self.pos.z])
 		end
 	end,
 	setTile=|:,tile|do
@@ -264,12 +267,8 @@ Entity=class{
 				end
 			end
 		end
-		
-		-- 2D clamp for 3D vec
-		newpos.x = math.clamp(newpos.x, stage.bbox.min.x, stage.bbox.max.x)
-		newpos.y = math.clamp(newpos.y, stage.bbox.min.y, stage.bbox.max.y)
-		
-		local tiletype = stage.tiles[newpos.x][newpos.y].type
+		newpos:clamp(stage.bbox)
+		local tiletype = stage.tiles[newpos.x][newpos.y][newpos.z].type
 		if tiletype.solid then return end
 		for _,ent in ipairs(entsAtPos(newpos)) do
 			if ent.army.affiliation ~= self.army.affiliation
