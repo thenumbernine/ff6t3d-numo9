@@ -75,16 +75,6 @@ setFieldsByRange=|obj,fields|do
 	end
 end
 
-tiletypes = {
-	floor = {
-		sprite = 0 | 0x2000,	-- grass
-	},
-	wall = {
-		solid = true,
-		sprite = 0x80 | 0x2000,	-- wall
-	},
-}
-
 con={
 	locate=|x,y|do
 		con.x=x
@@ -128,7 +118,6 @@ for i=1,1 do -- math.floor(stage.size:product() / 131) do
 			math.random(0,stage.size.z-1)),
 		army = Army{affiliation='evil'..math.random(4)},
 	}
-	stage.tiles[e.pos.x][e.pos.y].type = tiletypes.floor
 end
 --]]
 
@@ -142,7 +131,6 @@ for i=1,math.floor(stage.size:product() / 262) do
 		army = Army(),
 		pickupRandom = true,
 	}
-	stage.tiles[e.pos.x][e.pos.y].type = tiletypes.floor
 end
 
 for i=1,math.floor(stage.size:product() / 500) do
@@ -156,7 +144,6 @@ for i=1,math.floor(stage.size:product() / 500) do
 			affiliation='good',	-- TODO more affiliations than this, like teams
 		},
 	}
-	stage.tiles[e.pos.x][e.pos.y].type = tiletypes.floor
 end
 
 

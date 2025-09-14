@@ -35,33 +35,6 @@ entsWithinRadius=|pos, radius|do
 	return closeEnts
 end
 
-floodFillTiles=|pos, bbox|do
-	bbox = box3(bbox):clamp(stage.bbox)
-	pos = pos:clone()
-	local positions = table{pos}
-	local allpositionset = table()
-	allpositionset[tostring(pos)] = true
-	while #positions > 0 do
-		local srcpos = positions:remove(1)
-		for _,dirname in ipairs(dirs) do	-- ipairs is dir names
-			local newpos = srcpos + dirs[dirname]
-			if bbox:contains(newpos) then
-				local tile = stage.tiles[newpos.x][newpos.y][newpos.z]
-				if not tile.type.solid then
-					if not allpositionset[tostring(newpos)]
-					then
-						positions:insert(newpos)
-						allpositionset[tostring(newpos)] = true
-					end
-				end
-			end
-		end
-	end
-	return allpositionset:keys():map(|v|
-		vec3(table.unpack(string.split(v, ','):map(|x| tonumber(x))))
-	)
-end
-
 pathSearchToPoint=|args|do
 	local bbox = args!.bbox
 	local start = args!.src
@@ -93,8 +66,8 @@ pathSearchToPoint=|args|do
 			if bbox:contains(newstate.pos)
 			and stage.bbox:contains(newstate.pos)
 			then
-				local tile = stage.tiles[newstate.pos.x][newstate.pos.y][newstate.pos.z]
-				if not tile.type.solid then
+				local blockType = stage:getBlockType(newstate.pos)
+				if not (blockType and blockType.solid) then
 					local blocked
 					for _,ent in ipairs(entsAtPos(newstate.pos)) do
 						if entBlocking(ent) then
@@ -257,8 +230,10 @@ Entity=class{
 			end
 		end
 		newpos:clamp(stage.bbox)
-		local tiletype = stage.tiles[newpos.x][newpos.y][newpos.z].type
-		if tiletype.solid then return end
+
+		local blockType = stage:getBlockType(newpos)
+		if not blockType or blockType.solid then return end
+
 		for _,ent in ipairs(entsAtPos(newpos)) do
 			if ent.army.affiliation ~= self.army.affiliation
 			and ent.solid
@@ -407,7 +382,10 @@ Entity=class{
 		-- TODO store spriteIndex as [0,39] index into char, and offset accordingly (4 chars per sheet)
 
 		matpush()
-		mattrans(self.pos.x * 16, self.pos.y * 16, self.pos.z * 16)
+		mattrans(
+			(self.pos.x + .5) * 16,
+			(self.pos.y + .5) * 16,
+			self.pos.z * 16)
 		matrot(math.rad(view.angle + 90), 0, 0, 1)
 		matrot(math.rad(-60), 1, 0, 0)
 

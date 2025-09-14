@@ -185,9 +185,12 @@ Unit.checkBattle=|:|do
 	if self.battle then return end
 	local searchRadius = 3
 	local closeEnts = entsAtPositions(
-		floodFillTiles(
+		stage:floodFillTiles(
 			self.pos,
-			box3(self.pos - searchRadius, self.pos + searchRadius)
+			box3(
+				self.pos - searchRadius,
+				self.pos + searchRadius
+			)
 		)
 	)
 	closeEnts = closeEnts:filter(|ent|
@@ -196,11 +199,14 @@ Unit.checkBattle=|:|do
 			and ent.army.affiliation ~= self.army.affiliation
 	)
 	if #closeEnts > 0 then
-		local battleBox = box3(self.pos - Battle.radius, self.pos + Battle.radius)
+		local battleBox = box3(
+			self.pos - Battle.radius,
+			self.pos + Battle.radius
+		)
 		local armies = table()
 		local battlePositions
 		while true do
-			battlePositions = floodFillTiles(self.pos, battleBox)
+			battlePositions = stage:floodFillTiles(self.pos, battleBox)
 			local battleEnts = entsAtPositions(battlePositions):filter(|ent|ent.canBattle and not ent.dead)
 			local stretchedBBox
 			armies = table()
