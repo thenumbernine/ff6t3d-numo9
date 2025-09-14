@@ -25,7 +25,6 @@ Log=class{
 			if line then
 				con.write(line)
 			end
-			con.clearline()
 		end
 	end,
 }

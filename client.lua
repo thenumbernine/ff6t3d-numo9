@@ -69,9 +69,8 @@ Window=class{
 		end
 	end,
 	draw=|:|do
-		ui:drawBorder(self.border)
+		ui:drawWindow(self.border)
 		local box = box2(self.border.min+1, self.border.max-1)
-		ui:fillBox(box)
 		local cursor = box.min:clone()
 		local i = self.firstLine
 		while cursor.y < self.border.max.y

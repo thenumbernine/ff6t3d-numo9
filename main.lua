@@ -20,6 +20,7 @@ mode(42)	-- 16:9 480x270x8bpp-indexed
 local screenSize = vec2(480, 270)
 
 colors = {
+	clear = 0,
 	black = 0xbf,
 	white = 2,
 	blue = 3,
@@ -90,13 +91,8 @@ con={
 		con.y=y
 	end,
 	write=function(s)
-		text(s,(con.x-1)<<3,(con.y-1)<<3, colors.white, colors.black)
+		text(s,(con.x-1)<<3,(con.y-1)<<3, colors.white, colors.clear)
 		con.x+=#s
-	end,
-	clearline = function()
-		rect(con.x<<3,con.y<<3,screenSize.x, colors.blue, colors.black)
-		con.x=1
-		con.y+=8
 	end,
 }
 
@@ -123,7 +119,7 @@ game = {
 ents = table()
 battles = table()
 
--- [[ no monsters for now
+--[[ no monsters for now
 for i=1,1 do -- math.floor(stage.size:product() / 131) do
 	local e = Monster{
 		pos = vec3(
@@ -229,5 +225,5 @@ local _9patch = |x,y,w,h, ul, u, c|
 	or c
 
 numo9_brushes = {
-	|x,y,w,h| _9patch(x,y,w,h, 64, 65, 66),	-- for sheet 8...
+	|x,y,w,h| _9patch(x,y,w,h, 384, 385, 386),	-- for sheet 8...
 }
