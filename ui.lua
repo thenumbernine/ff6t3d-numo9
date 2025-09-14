@@ -9,13 +9,13 @@ UI=class{
 		local mins = b.min
 		local maxs = b.max
 		drawbrush(
-			1,					-- brush #
+			1,								-- brush #
 			8*(mins.x-.5), 8*(mins.y-.5),	-- screen pos
 			math.max(2, maxs.x - mins.x),	-- tiles wide
 			math.max(2, maxs.y - mins.y),	-- tiles high
-			nil,					-- orientation
-			nil,				-- draw16x16
-			8)					-- sheetBlobIndex
+			nil,							-- orientation
+			nil,							-- draw16x16
+			8)								-- sheetBlobIndex
 	end,
 }
 ui=UI()

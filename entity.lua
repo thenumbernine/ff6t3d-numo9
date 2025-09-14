@@ -1,8 +1,13 @@
 
 -- TODO might have to switch this to a bbox touching routine
 entsAtPos=|pos|do
-	if not stage.bbox:contains(pos) then return table() end
-	return table(stage.tiles[pos.x][pos.y][pos.z].ents)
+	local t = table()
+	for _,e in ipairs(ents) do
+		if e.pos == pos then
+			t:insert(e)
+		end
+	end
+	return t
 end
 
 entsAtPositions=|positions|do
@@ -91,12 +96,10 @@ pathSearchToPoint=|args|do
 				local tile = stage.tiles[newstate.pos.x][newstate.pos.y][newstate.pos.z]
 				if not tile.type.solid then
 					local blocked
-					if tile.ents then
-						for _,ent in ipairs(tile.ents) do
-							if entBlocking(ent) then
-								blocked = true
-								break
-							end
+					for _,ent in ipairs(entsAtPos(newstate.pos)) do
+						if entBlocking(ent) then
+							blocked = true
+							break
 						end
 					end
 					if not blocked
