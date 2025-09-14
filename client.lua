@@ -1,4 +1,4 @@
-Client=class()
+Client = class()
 Client.maxArmySize=4
 
 WindowLine=class{
@@ -126,8 +126,8 @@ MoveFinishedWindow=ClientBaseWindow:subclass{
 	refresh=|:|do
 		local lines = table()
 		local solidfound
-		for _,e in ipairs(entsAtPos(self.client.army.currentEnt.pos)) do
-			if e ~= self.client.army.currentEnt and e.solid then
+		for _,e in ipairs(entsAtPos(self.client.army!.currentEnt.pos)) do
+			if e ~= self.client.army!.currentEnt and e.solid then
 				solidfound = true
 				break
 			end
@@ -136,7 +136,7 @@ MoveFinishedWindow=ClientBaseWindow:subclass{
 			lines:insert{
 				text = 'Ok',
 				onSelect = ||do
-					self.client.army.currentEnt.movesLeft = 0
+					self.client.army!.currentEnt.movesLeft = 0
 					self.client:popState()
 					self.client:popState()
 				end,
@@ -145,7 +145,7 @@ MoveFinishedWindow=ClientBaseWindow:subclass{
 		lines:insert{
 			text='Cancel',
 			onSelect=||do
-				local currentEnt=self.client.army.currentEnt
+				local currentEnt=self.client.army!.currentEnt
 				currentEnt:setPos(currentEnt.turnStartPos)
 				currentEnt.movesLeft=currentEnt:stat'move'
 				self.client:popState()
@@ -391,6 +391,13 @@ BattleWindow=ClientBaseWindow:subclass{
 		local client=self.client
 		local currentEnt=client.army.currentEnt
 		local lines=table()
+
+-- TODO in the original this isn't reached, why is it now?
+if not currentEnt then
+	self:setLines(lines)
+	return
+end
+
 		if currentEnt.movesLeft > 0 then
 			lines:insert{
 				text='Move',
@@ -490,7 +497,7 @@ local cmdMove={
 		if not client.army.battle then
 			client.army.leader:walk(ch)
 		else
-			client.army.currentEnt:walk(ch)
+			client.army!.currentEnt:walk(ch)
 		end
 	end,
 }
@@ -538,6 +545,7 @@ Client.inspectCmdState={
 		client.statWin:draw()
 	end,
 }
+
 Client.chooseEquipCmdState={
 	cmds={
 		left=cmdPopState,
@@ -570,6 +578,7 @@ Client.chooseEquipCmdState={
 		client.itemWin:draw()
 	end,
 }
+
 Client.equipCmdState={
 	cmds={
 		e=cmdPopState,
@@ -589,6 +598,7 @@ Client.equipCmdState={
 		client.equipWin:draw()
 	end,
 }
+
 Client.itemCmdState={
 	cmds={
 		up=makeCmdWindowMoveCursor'itemWin',
@@ -617,6 +627,7 @@ Client.itemCmdState={
 		client.itemWin:draw()
 	end,
 }
+
 Client.dropItemCmdState={
 	cmds={
 		up=makeCmdWindowMoveCursor'itemWin',
@@ -644,6 +655,7 @@ Client.dropItemCmdState={
 		client.itemWin:draw()
 	end,
 }
+
 Client.playerCmdState={
 	cmds={
 		left=cmdPopState,
@@ -659,6 +671,7 @@ Client.playerCmdState={
 		client.playerWin:draw()
 	end,
 }
+
 Client.armyCmdState={
 	cmds={
 		left=cmdPopState,
@@ -709,6 +722,7 @@ local cmdRecruit={
 		client:popState()
 	end,
 }
+
 Client.recruitCmdState={
 	cmds={
 		up=cmdRecruit,
@@ -725,6 +739,7 @@ Client.recruitCmdState={
 		client.doneWin:draw()
 	end,
 }
+
 Client.mapOptionsCmdState={
 	cmds={
 		left=cmdPopState,
@@ -742,6 +757,7 @@ Client.mapOptionsCmdState={
 		client.mapOptionsWin:draw()
 	end,
 }
+
 Client.mainCmdState={
 	cmds={
 		up=cmdMove,
@@ -755,7 +771,7 @@ Client.mainCmdState={
 local cmdAttack={
 	name='Attack',
 	exec=|client, cmd, ch|do
-		client.army.currentEnt:attackDir(ch)
+		client.army!.currentEnt:attackDir(ch)
 		client:popState()
 	end,
 }
@@ -776,6 +792,7 @@ Client.attackCmdState={
 		client.doneWin:draw()
 	end,
 }
+
 Client.battleMoveCmdFinishedState={
 	cmds={
 		up=makeCmdWindowMoveCursor'moveFinishedWin',
@@ -811,6 +828,7 @@ Client.battleMoveCmdState={
 		client.doneWin:draw()
 	end,
 }
+
 Client.battleCmdState={
 	cmds={
 		up=makeCmdWindowMoveCursor'battleWin',
@@ -825,6 +843,7 @@ Client.battleCmdState={
 		client.battleWin:draw()
 	end,
 }
+
 Client.quitCmdState={
 	cmds={
 		left=cmdPopState,
@@ -834,6 +853,7 @@ Client.quitCmdState={
 	},
 	draw=|client,state| client.quitWin:draw(),
 }
+
 Client.setState=|:,state|do
 	if self.cmdstate and self.cmdstate.exit then
 		self.cmdstate.exit(self, self.cmdstate)
@@ -843,6 +863,7 @@ Client.setState=|:,state|do
 		self.cmdstate.enter(self, self.cmdstate)
 	end
 end
+
 Client.removeToState=|:,state|do
 	assert(state)
 	if state == self.cmdstate then return end
@@ -852,14 +873,17 @@ Client.removeToState=|:,state|do
 	end
 	self.cmdstate=state
 end
+
 Client.pushState=|:,state|do
 	assert(state)
 	self.cmdstack:insert(self.cmdstate)
 	self:setState(state)
 end
+
 Client.popState=|:|do
 	self:setState(self.cmdstack:remove())
 end
+
 Client.processCmdState=|:,state|do
 	local ch
 	if btnp'up' then
@@ -894,6 +918,7 @@ Client.processCmdState=|:,state|do
 		end
 	end
 end
+
 Client.init=|:|do
 	self.view = View()
 	self.army = ClientArmy(self)
@@ -910,9 +935,92 @@ Client.init=|:|do
 	self.mapOptionsWin = MapOptionsWindow{client=self}
 	self.moveFinishedWin = MoveFinishedWindow{client=self}
 end
+
 Client.update=|:|do
 	if self.cmdstate and self.cmdstate.update then
 		self.cmdstate.update(self, self.cmdstate)
 	end
 	self:processCmdState(self.cmdstate)
+end
+
+Client.render=|:|do
+	local view = self.view
+
+	cls(colors.black)
+	matident()
+
+	-- TODO change input to 3D
+	do
+		local src
+		if self.army.currentEnt then
+			src = self.army.currentEnt.pos
+		else
+			src = self.army.leader.pos
+		end
+		view.center:set(src.x, src.y, 0)
+	end
+	view:setup()
+
+	-- [[
+	map(0, 0, 32, 32, 0, 0, 0, true, 8)
+	--]]
+	-- [[
+	matpush()
+	matscale(16, 16, 16)
+	voxelmap(0, 8)
+	matpop()
+	--]]
+
+	for _,ent in ipairs(ents) do
+		ent:draw(self)
+	end
+
+	for _,battle in ipairs(battles) do
+		view:drawBorder(battle.bbox)
+	end
+
+	matident()
+	cls(nil, true)
+
+	local y = 1
+	local printright=|s|do
+		if s then
+			con.locate(ui.size.x+2,y)
+			con.write(s)
+		end
+		y += 1
+	end
+
+	if self.army.battle then
+		printright'Battle:'
+		printright'-------'
+		for _,ent in ipairs(self.army.ents) do
+			printright('hp '..ent.hp..'/'..ent:stat'hpMax')
+			printright('move '..ent.movesLeft..'/'..ent:stat'move')
+			printright('ct '..ent.ct..'/100')
+			printright()
+		end
+	end
+
+	printright'Commands:'
+	printright'---------'
+
+	if self.cmdstate then
+		for k,cmd in pairs(self.cmdstate.cmds) do
+			if not (cmd.disabled and cmd.disabled(self, cmd)) then
+				printright(k..' = '..cmd.name)
+			end
+		end
+	end
+
+	for _,state in ipairs(self.cmdstack) do
+		if state and state.draw then
+			state.draw(self, state)
+		end
+	end
+	if self.cmdstate and self.cmdstate.draw then
+		self.cmdstate.draw(self, self.cmdstate)
+	end
+
+	log:render()
 end

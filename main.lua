@@ -123,8 +123,8 @@ game = {
 ents = table()
 battles = table()
 
---[[ no monsters for now
-for i=1,math.floor(stage.size:product() / 131) do
+-- [[ no monsters for now
+for i=1,10 do -- math.floor(stage.size:product() / 131) do
 	local e = Monster{
 		pos=vec3(math.random(stage.size.x), math.random(stage.size.y), math.random(stage.size.z)),
 		army = Army{affiliation='evil'..math.random(4)},
@@ -155,94 +155,13 @@ for i=1,math.floor(stage.size:product() / 500) do
 end
 
 
-render=|client|do
-	local view = client.view
-
-	cls(colors.black)
-	matident()
-
-	-- TODO change input to 3D
-	do
-		local src
-		if client.army.currentEnt then
-			src = client.army.currentEnt.pos
-		else
-			src = client.army.leader.pos
-		end
-		view.center:set(src.x, src.y, 0)
-	end
-	view:setup()
-
-	-- [[
-	map(0, 0, 32, 32, 0, 0, 0, true, 8)
-	--]]
-	-- [[
-	matpush()
-	matscale(16, 16, 16)
-	voxelmap(0, 8)
-	matpop()
-	--]]
-
-	for _,e in ipairs(ents) do
-		e:draw()
-	end
-
-	for _,battle in ipairs(battles) do
-		view:drawBorder(battle.bbox)
-	end
-
-	matident()
-	cls(nil, true)
-
-	local y = 1
-	local printright=|s|do
-		if s then
-			con.locate(ui.size.x+2,y)
-			con.write(s)
-		end
-		y += 1
-	end
-
-	if client.army.battle then
-		printright'Battle:'
-		printright'-------'
-		for _,ent in ipairs(client.army.ents) do
-			printright('hp '..ent.hp..'/'..ent:stat'hpMax')
-			printright('move '..ent.movesLeft..'/'..ent:stat'move')
-			printright('ct '..ent.ct..'/100')
-			printright()
-		end
-	end
-
-	printright'Commands:'
-	printright'---------'
-
-	if client.cmdstate then
-		for k,cmd in pairs(client.cmdstate.cmds) do
-			if not (cmd.disabled and cmd.disabled(client, cmd)) then
-				printright(k..' = '..cmd.name)
-			end
-		end
-	end
-
-	for _,state in ipairs(client.cmdstack) do
-		if state and state.draw then
-			state.draw(client, state)
-		end
-	end
-	if client.cmdstate and client.cmdstate.draw then
-		client.cmdstate.draw(client, client.cmdstate)
-	end
-
-	log:render()
-end
-
 clients={}	-- key = connID
 onconnect=|connID|do
 	local client = Client()
 	clients[connID] = client
 
 	client.army.affiliation = 'good'
+
 	Player{
 		--pos = (stage.size/2):floor(),
 		pos = vec3(1, 1, 1),
@@ -271,7 +190,7 @@ draw=|connID, ...|do
 	end
 
 	client:update()
-	render(client)
+	client:render()
 end
 
 update=||do

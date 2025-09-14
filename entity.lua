@@ -372,11 +372,8 @@ Entity=class{
 	die=|:|do
 		self:setDead(true)
 	end,
-	draw=|:|do
-		local client = self.client
-		if not client then return end
-		local view = client.view
-		if not view then return end
+	draw=|:,client|do
+		local view = client!.view
 		
 		local x,y,z = self.pos:unpack()
 		
@@ -419,7 +416,7 @@ Entity=class{
 		end
 
 		-- TODO store spriteIndex as [0,39] index into char, and offset accordingly (4 chars per sheet)
-		
+
 		matpush()
 		mattrans(self.pos.x * 16, self.pos.y * 16, self.pos.z * 16)
 		matrot(math.rad(view.angle + 90), 0, 0, 1)
