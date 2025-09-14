@@ -10,7 +10,7 @@ so there are 40 frames per char x 4 chars per sprite sheet
 
 # meshes:
 0 = cube
-1 = slope
+1 = slope from x-=z- to x+=z+, with 16x16 texcoords
 2 = quad with 16x16 texcoords
 3 = quad with 8x8 texcoords
 4 = cube with top = 16x16 texcoords, sides = v+16, bottom = v+32
