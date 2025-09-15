@@ -152,8 +152,6 @@ Entity=class{
 		ents:insert(self)
 		args!.army:addEnt(self)
 		self.hp = self:stat'hpMax'
-
-		self.sprite = sprites![self.name]
 	end,
 	delete=|:|do
 		if self.army then self.army:removeEnt(self) end

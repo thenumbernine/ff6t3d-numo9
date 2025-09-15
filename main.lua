@@ -26,33 +26,6 @@ colors = {
 	blue = 3,
 }
 
-sprites={
-	Player = 0,
-	Spider = 2,
-	Snake = 4,
-	Lobster = 6,
-	Cat = 8,
-	Blob = 10,
-	Imp = 12,
-	Wolf = 14,
-	Goblin = 16,
-	Dwarf = 18,
-	Human = 20,
-	Elf = 22,
-	Zombie = 24,
-	Troll = 26,
-	Gargoyle = 28,
-	Golem = 30,
-	Ogre = 1<<6,
-	Bull = 1<<6 | 2,
-	Lion = 1<<6 | 4,
-	Liger = 1<<6 | 6,
-	Giant = 1<<6 | 8,
-	Dragon = 1<<6 | 10,
-	['T-Rex'] = 1<<6 | 12,
-	Treasure = 2<<6,
-}
-
 dirs = {
 	'right',
 	'up',
