@@ -531,7 +531,7 @@ Client.inspectCmdState={
 		down=cmdInspectMove,
 		left=cmdInspectMove,
 		right=cmdInspectMove,
-		space=cmdPopState,
+		ok=cmdPopState,
 	},
 	enter=|client, state|do
 		client.inspectPos=client.army.leader.pos:clone()
@@ -554,7 +554,7 @@ Client.chooseEquipCmdState={
 		left=cmdPopState,
 		up=makeCmdWindowMoveCursor'itemWin',
 		down=makeCmdWindowMoveCursor'itemWin',
-		space=makeCmdWindowChooseCursor'itemWin',
+		ok=makeCmdWindowChooseCursor'itemWin',
 	},
 	enter=|client, state|do
 		local player=client.equipWin.player
@@ -584,12 +584,12 @@ Client.chooseEquipCmdState={
 
 Client.equipCmdState={
 	cmds={
-		e=cmdPopState,
 		left=cmdPopState,
 		up=makeCmdWindowMoveCursor'equipWin',
 		down=makeCmdWindowMoveCursor'equipWin',
-		space=makeCmdPushState('Choose', Client.chooseEquipCmdState),
 		right=makeCmdPushState('Choose', Client.chooseEquipCmdState),
+		ok=makeCmdPushState('Choose', Client.chooseEquipCmdState),
+		menu=cmdPopState,
 	},
 	enter=|client, state|do
 		client.statWin:refresh()
@@ -607,7 +607,7 @@ Client.itemCmdState={
 		up=makeCmdWindowMoveCursor'itemWin',
 		down=makeCmdWindowMoveCursor'itemWin',
 		left=cmdPopState,
-		space={
+		ok={
 			name='Use',
 			exec=|client,cmd,ch|do
 				local player=client.itemWin.player
@@ -636,7 +636,7 @@ Client.dropItemCmdState={
 		up=makeCmdWindowMoveCursor'itemWin',
 		down=makeCmdWindowMoveCursor'itemWin',
 		left=cmdPopState,
-		space={
+		ok={
 			name='Drop',
 			exec=|client, cmd, ch|do
 				if #client.army.items == 0 then return end
@@ -665,7 +665,7 @@ Client.playerCmdState={
 		up=makeCmdWindowMoveCursor'playerWin',
 		down=makeCmdWindowMoveCursor'playerWin',
 		right=makeCmdWindowChooseCursor'playerWin',
-		space=makeCmdWindowChooseCursor'playerWin',
+		ok=makeCmdWindowChooseCursor'playerWin',
 	},
 	enter=|client,state|do
 		client.playerWin:setPos(vec2(client.statWin.border.max.x+3, client.statWin.border.min.y+1))
@@ -681,7 +681,7 @@ Client.armyCmdState={
 		up=makeCmdWindowMoveCursor'armyWin',
 		down=makeCmdWindowMoveCursor'armyWin',
 		right=makeCmdPushState('Player', Client.playerCmdState),
-		space=makeCmdPushState('Player', Client.playerCmdState),
+		ok=makeCmdPushState('Player', Client.playerCmdState),
 	},
 	enter=|client, state|do
 		refreshWinPlayers(client)
@@ -732,7 +732,7 @@ Client.recruitCmdState={
 		down=cmdRecruit,
 		left=cmdRecruit,
 		right=cmdRecruit,
-		space=cmdPopState,
+		ok=cmdPopState,
 	},
 	enter=|client, state|do
 		client.doneWin:refresh'Cancel'
@@ -749,7 +749,7 @@ Client.mapOptionsCmdState={
 		up=makeCmdWindowMoveCursor'mapOptionsWin',
 		down=makeCmdWindowMoveCursor'mapOptionsWin',
 		right=makeCmdWindowChooseCursor'mapOptionsWin',
-		space=makeCmdWindowChooseCursor'mapOptionsWin',
+		ok=makeCmdWindowChooseCursor'mapOptionsWin',
 	},
 	enter=|client, state|do
 		client.mapOptionsWin:setPos(vec2(1,1))
@@ -768,7 +768,7 @@ Client.mainCmdState={
 		down=cmdMove,
 		left=cmdMove,
 		right=cmdMove,
-		space=makeCmdPushState('Party', Client.mapOptionsCmdState),
+		ok=makeCmdPushState('Party', Client.mapOptionsCmdState),
 	},
 	--]]
 	-- [[ handle button-down ...
@@ -780,30 +780,37 @@ Client.mainCmdState={
 
 		local walkSpeed = ent.walkSpeed * dt
 		ent.walking = false
+		local newpos = ent.pos:clone()
 		if btn'up' then
-			ent.pos.y -= walkSpeed
+			newpos.y -= walkSpeed
 			ent.walking = true
 			ent.dir = 'up'
 		end
 		if btn'down' then
-			ent.pos.y += walkSpeed
+			newpos.y += walkSpeed
 			ent.walking = true
 			ent.dir = 'down'
 		end
 		if btn'left' then
-			ent.pos.x -= walkSpeed
+			newpos.x -= walkSpeed
 			ent.walking = true
 			ent.dir = 'left'
 		end
 		if btn'right' then
-			ent.pos.x += walkSpeed
+			newpos.x += walkSpeed
 			ent.walking = true
 			ent.dir = 'right'
 		end
-		if btnp'x' then	-- aka cmd 'space'
+		if ent.walking then
+			local blockType = stage:getBlockType(newpos)
+			if blockType and not blockType.solid then
+				ent.pos:set(newpos)
+			end
+		end
+		if btnp'x' then	-- aka cmd 'menu'
 			local cmd = makeCmdPushState('Party', Client.mapOptionsCmdState)
 			flip()	-- wait one frame for btnp to stop
-			cmd.exec(client, cmd, 'space')
+			cmd.exec(client, cmd, 'menu')
 		end
 	end,
 	--]]
@@ -823,7 +830,7 @@ Client.attackCmdState={
 		down=cmdAttack,
 		left=cmdAttack,
 		right=cmdAttack,
-		space=cmdPopState,
+		ok=cmdPopState,
 	},
 	enter=|client, state|do
 		client.doneWin:refresh'Cancel'
@@ -838,7 +845,7 @@ Client.battleMoveCmdFinishedState={
 	cmds={
 		up=makeCmdWindowMoveCursor'moveFinishedWin',
 		down=makeCmdWindowMoveCursor'moveFinishedWin',
-		space=makeCmdWindowChooseCursor'moveFinishedWin',
+		ok=makeCmdWindowChooseCursor'moveFinishedWin',
 	},
 	draw=|client, state|do
 		client.moveFinishedWin:refresh()
@@ -859,7 +866,7 @@ Client.battleMoveCmdState={
 		down=cmdMove,
 		left=cmdMove,
 		right=cmdMove,
-		space=cmdMoveDone,
+		ok=cmdMoveDone,
 	},
 	enter=|client, state|do
 		client.doneWin:refresh'Done'
@@ -874,7 +881,7 @@ Client.battleCmdState={
 	cmds={
 		up=makeCmdWindowMoveCursor'battleWin',
 		down=makeCmdWindowMoveCursor'battleWin',
-		space=makeCmdWindowChooseCursor'battleWin',
+		ok=makeCmdWindowChooseCursor'battleWin',
 	},
 	enter=|client, state|do
 		client.battleWin:setPos(vec2(1,1))
@@ -890,7 +897,7 @@ Client.quitCmdState={
 		left=cmdPopState,
 		up=makeCmdWindowMoveCursor'quitWin',
 		down=makeCmdWindowMoveCursor'quitWin',
-		space=makeCmdWindowChooseCursor'quitWin',
+		ok=makeCmdWindowChooseCursor'quitWin',
 	},
 	draw=|client,state| client.quitWin:draw(),
 }
@@ -935,12 +942,12 @@ Client.processCmdState=|:,state|do
 		ch='left'
 	elseif btnp'right' then
 		ch='right'
-	elseif btnp'a' then
-		ch='enter'
+--	elseif btnp'a' then
+--		ch='idk'
 	elseif btnp'b' then
-		ch='space'
+		ch='ok'
 	elseif btnp'x' then
-		ch='e' -- equipCmdState has 'e'
+		ch='menu' -- equipCmdState has 'menu'
 	else
 		return
 	end
