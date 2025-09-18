@@ -16,4 +16,5 @@ so there are 40 frames per char x 4 chars per sprite sheet
 4 = cube with top = 16x16 texcoords, sides = v+16, bottom = v+32
 5 = slope from x-=z- to x+=z+, with 16x16 texcoords, sides = v+16, bottom = v+32
 6 = cube like #4 but half high
-7 = slope like #5 but half high
+7 = slope like #5 but half high (z from -1/2 to 0)
+8 = solid half on bottom, slope on top.
