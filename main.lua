@@ -21,9 +21,9 @@ local screenSize = vec2(480, 270)
 
 colors = {
 	clear = 0,
-	black = 0xbf,
-	white = 2,
-	blue = 3,
+	black = 1,
+	white = 0xe8,
+	blue = 0x3c,
 }
 
 dirs = {
