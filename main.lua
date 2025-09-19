@@ -111,7 +111,7 @@ for i=1,math.floor(stage.size:product() / 500) do
 		pos = vec3(
 			math.random(0,stage.size.x-1) + .5,
 			math.random(0,stage.size.y-1) + .5,
-			math.random(0,stage.size.z-1)),
+			0),--math.random(0,stage.size.z-1)),
 		gold = math.random(10),
 		army = Army{
 			affiliation='good',	-- TODO more affiliations than this, like teams
