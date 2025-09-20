@@ -791,22 +791,22 @@ Client.mainCmdState={
 			if btn'up' then
 				newpos.y -= walkSpeed
 				ent.walking = true
-				ent.dir = 'up'
+				ent.dirIndex = dirIndexForName.up
 			end
 			if btn'down' then
 				newpos.y += walkSpeed
 				ent.walking = true
-				ent.dir = 'down'
+				ent.dirIndex = dirIndexForName.down
 			end
 			if btn'left' then
 				newpos.x -= walkSpeed
 				ent.walking = true
-				ent.dir = 'left'
+				ent.dirIndex = dirIndexForName.left
 			end
 			if btn'right' then
 				newpos.x += walkSpeed
 				ent.walking = true
-				ent.dir = 'right'
+				ent.dirIndex = dirIndexForName.right
 			end
 		end
 		if ent.walking then

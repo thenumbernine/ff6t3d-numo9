@@ -51,11 +51,11 @@ pathSearchToPoint=|args|do
 	local bestDist
 	while bestDist ~= 0 and #states > 0 do
 		local laststate = states:remove(1)
-		for _,dir in ipairs(dirs) do
+		for dirIndex,dirname in ipairs(dirNames) do
 			local newstate = {
-				pos = laststate.pos + dirs[dir],
+				pos = laststate.pos + dirs[dirname],
 				laststate = laststate,
-				dir = dir,
+				dirIndex = dirIndex,
 			}
 			local dist = (newstate.pos - dest):l1Length()
 			if not bestDist or dist < bestDist then
@@ -94,9 +94,9 @@ pathSearchToPoint=|args|do
 			state = state.laststate
 		end
 		for i=1,#path-1 do
-			path[i].dir = path[i+1].dir
+			path[i].dirIndex = path[i+1].dirIndex
 		end
-		path[#path].dir = nil
+		path[#path].dirIndex = nil
 		path:remove()
 	end
 	return path, bestDist
@@ -143,7 +143,7 @@ Entity=class{
 	},
 	init=|:,args|do
 		assert.index(args, 'pos')
-		self.dir = 'down'
+		self.dirIndex = dirIndexForName.down
 		self.walking = false
 		self.pos = vec3()
 		self.lastpos = vec3()
@@ -207,7 +207,7 @@ Entity=class{
 			self.zOrder = nil
 		end
 	end,
-	walk=|:,dir|do
+	walk=|:,dirIndex|do
 		if self.dead then return end
 		if self.battle then
 			if self.battle.currentEnt ~= self then
@@ -218,7 +218,7 @@ Entity=class{
 				end
 			end
 		end
-		local newpos = self.pos + dirs![dir]
+		local newpos = self.pos + dirs![dirNames![dirIndex]]
 		if self.battle then
 			newpos:clamp(self.battle.bbox)
 		else
@@ -295,12 +295,12 @@ Entity=class{
 		end
 		return math.floor(value)
 	end,
-	attackDir=|:,dir|do
+	attackDir=|:,dirIndex|do
 		self.acted = true
 		if self.movesLeft ~= self:stat'move' then self.movesLeft = 0 end
 		assert.index(self, 'battle')
 		assert.eq(self.battle.currentEnt, self)
-		local newpos = self.pos + dirs[dir]
+		local newpos = self.pos + dirs![dirNames![dirIndex]]
 		newpos:clamp(self.battle.bbox)
 		for _,other in ipairs(entsAtPos(newpos)) do
 			if other.attackable then
@@ -351,25 +351,25 @@ Entity=class{
 		local flip = false
 		if self.dead then
 			spriteIndex = 6<<5 | 7<<1
-		elseif self.dir == 'up' then
+		elseif self.dirIndex == dirIndexForName.up then
 			if self.walking then
 				spriteIndex = getFrame(seqs.walku, time() * 8)
 			else
 				spriteIndex = frames.standu
 			end
-		elseif self.dir == 'down' then
+		elseif self.dirIndex == dirIndexForName.down then
 			if self.walking then
 				spriteIndex = getFrame(seqs.walkd, time() * 8)
 			else
 				spriteIndex = frames.standd
 			end
-		elseif self.dir == 'left' then
+		elseif self.dirIndex == dirIndexForName.left then
 			if self.walking then
 				spriteIndex = getFrame(seqs.walkl, time() * 8)
 			else
 				spriteIndex = frames.standl
 			end
-		elseif self.dir == 'right' then
+		elseif self.dirIndex == dirIndexForName.right then
 			flip = true
 			if self.walking then
 				spriteIndex = getFrame(seqs.walkl, time() * 8)

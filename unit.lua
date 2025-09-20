@@ -127,10 +127,10 @@ Unit.update=|:|do
 				local path = pathsForEnemies[1].path
 				if path then
 					if #path > 1 then
-						self:walk(path:remove(1).dir)
+						self:walk(path:remove(1).dirIndex)
 					end
 					if #path == 1 then
-						self:attackDir(path:remove(1).dir)
+						self:attackDir(path:remove(1).dirIndex)
 					end
 					if self.acted or self.movesLeft == 0 or #path == 0 then
 						self:endTurn()
@@ -166,7 +166,7 @@ Unit.update=|:|do
 					entBlocking = |ent|ent.solid and ent.army.affiliation ~= self.army.affiliation,
 				}
 				if #path > 1 then
-					self:walk(path:remove(1).dir)
+					self:walk(path:remove(1).dirIndex)
 				end
 			end
 			-- TODO bbox + touch

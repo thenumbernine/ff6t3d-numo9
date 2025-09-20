@@ -26,11 +26,16 @@ colors = {
 	blue = 0x3c,
 }
 
-dirs = {
+dirNames = table{
 	'right',
 	'up',
 	'left',
 	'down',
+}
+
+dirIndexForName = dirNames:mapi(|name,i| (i,name))
+
+dirs = {
 	up = vec3(0,-1,0),
 	down = vec3(0,1,0),
 	left = vec3(-1,0,0),
