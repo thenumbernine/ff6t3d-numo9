@@ -124,6 +124,7 @@ Entity=class{
 	solid=true,
 	attackable=true,
 	zOrder=0,
+	spriteSize = vec2(2, 3),
 	statFields={
 		'level',
 		'exp',
@@ -143,7 +144,7 @@ Entity=class{
 	},
 	init=|:,args|do
 		assert.index(args, 'pos')
-		self.dirIndex = dirIndexForName.down
+		self.dirIndex = args.dirIndex or dirIndexForName.down
 		self.walking = false
 		self.pos = vec3()
 		self.lastpos = vec3()
@@ -347,41 +348,44 @@ Entity=class{
 			return
 		end
 
-		local spriteIndex
+		local spriteIndex = self.spriteIndex
 		local flip = false
-		if self.dead then
-			spriteIndex = 6<<5 | 7<<1
-		else
-			local dirIndex = (self.dirIndex + math.round(view.angle / 90) + 1) & 3
-			if dirIndex == dirIndexForName.up then
-				if self.walking then
-					spriteIndex = getFrame(seqs.walku, time() * 8)
-				else
-					spriteIndex = frames.standu
-				end
-			elseif dirIndex == dirIndexForName.down then
-				if self.walking then
-					spriteIndex = getFrame(seqs.walkd, time() * 8)
-				else
-					spriteIndex = frames.standd
-				end
-			elseif dirIndex == dirIndexForName.left then
-				if self.walking then
-					spriteIndex = getFrame(seqs.walkl, time() * 8)
-				else
-					spriteIndex = frames.standl
-				end
-			elseif dirIndex == dirIndexForName.right then
-				flip = true
-				if self.walking then
-					spriteIndex = getFrame(seqs.walkl, time() * 8)
-				else
-					spriteIndex = frames.standl
+		if not spriteIndex then
+			if self.dead then
+				spriteIndex = 6<<5 | 7<<1
+			else
+				local dirIndex = (self.dirIndex + math.round(view.angle / 90) + 1) & 3
+				if dirIndex == dirIndexForName.up then
+					if self.walking then
+						spriteIndex = getFrame(seqs.walku, time() * 8)
+					else
+						spriteIndex = frames.standu
+					end
+				elseif dirIndex == dirIndexForName.down then
+					if self.walking then
+						spriteIndex = getFrame(seqs.walkd, time() * 8)
+					else
+						spriteIndex = frames.standd
+					end
+				elseif dirIndex == dirIndexForName.left then
+					if self.walking then
+						spriteIndex = getFrame(seqs.walkl, time() * 8)
+					else
+						spriteIndex = frames.standl
+					end
+				elseif dirIndex == dirIndexForName.right then
+					flip = true
+					if self.walking then
+						spriteIndex = getFrame(seqs.walkl, time() * 8)
+					else
+						spriteIndex = frames.standl
+					end
 				end
 			end
-		end
 
-		-- TODO store spriteIndex as [0,39] index into char, and offset accordingly (4 chars per sheet)
+			-- TODO store spriteIndex as [0,39] index into char, and offset accordingly (4 chars per sheet)
+			-- and then have a separate one for still images ...
+		end
 
 		matpush()
 		mattrans(
@@ -391,10 +395,11 @@ Entity=class{
 		matrot(math.rad(view.angle + 90), 0, 0, 1)
 		matrot(math.rad(-60), 1, 0, 0)
 
+		local sw, sh = self.spriteSize:unpack()
 		if flip then
-			spr(spriteIndex, 8, -24, 2, 3, nil, nil, nil, nil, -1, 1)
+			spr(spriteIndex, 4 * sw, -8 * sh, sw, sh, nil, nil, nil, nil, -1, 1)
 		else
-			spr(spriteIndex, -8, -24, 2, 3)
+			spr(spriteIndex, -4 * sw, -8 * sh, sw, sh)
 		end
 
 		matpop()

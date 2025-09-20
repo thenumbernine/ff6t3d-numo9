@@ -4,6 +4,9 @@ Treasure.solid = false
 Treasure.attackable = false
 Treasure.zOrder = -.5
 
+Treasure.spriteIndex = 2 | (8 << 10) 
+Treasure.spriteSize = vec2(2, 2)
+
 Treasure.init=|:,args|do
 	Treasure.super.init(self, args)
 	if args.gold then
