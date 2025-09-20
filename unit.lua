@@ -144,7 +144,7 @@ Unit.update=|:|do
 			if self.wanderIdle 
 			and time() > (self.nextMoveTime or 0)
 			then
-				self:walk(dirs[math.random(#dirs)])
+				self:walk(math.random(0,3))
 				self.nextMoveTime = time() + 1 + math.random()
 			end
 		end

@@ -26,21 +26,24 @@ colors = {
 	blue = 0x3c,
 }
 
-dirNames = table{
-	'right',
+dirNameForIndex = table{
+	[0] = 'right',
 	'up',
 	'left',
 	'down',
 }
 
-dirIndexForName = dirNames:mapi(|name,i| (i,name))
+dirIndexForName = dirNameForIndex:map(|name,dirIndex| (dirIndex,name))
 
-dirs = {
+dirForName = {
 	up = vec3(0,-1,0),
 	down = vec3(0,1,0),
 	left = vec3(-1,0,0),
 	right = vec3(1,0,0),
 }
+
+dirForIndex = dirNameForIndex:map(|name,dirIndex| (dirForName[name], dirIndex))
+
 
 setFieldsByRange=|obj,fields|do
 	for _,field in ipairs(fields) do

@@ -32,8 +32,8 @@ Stage.floodFillTiles=|:, pos, bbox|do
 	while #positions > 0 do
 		local srcpos = positions:remove(1)
 		-- TODO here include jumping (climbing) etc movements
-		for _,dirname in ipairs(dirNames) do
-			local newpos = srcpos + dirs[dirname]
+		for dirIndex=0,3 do
+			local newpos = srcpos + dirForIndex[dirIndex]
 			if bbox:contains(newpos) then
 				if stage:canStand(newpos) then
 					if not allpositionset[tostring(newpos)]

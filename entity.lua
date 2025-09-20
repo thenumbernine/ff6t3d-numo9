@@ -51,9 +51,9 @@ pathSearchToPoint=|args|do
 	local bestDist
 	while bestDist ~= 0 and #states > 0 do
 		local laststate = states:remove(1)
-		for dirIndex,dirname in ipairs(dirNames) do
+		for dirIndex=0,3 do
 			local newstate = {
-				pos = laststate.pos + dirs[dirname],
+				pos = laststate.pos + dirForIndex[dirIndex],
 				laststate = laststate,
 				dirIndex = dirIndex,
 			}
@@ -218,7 +218,7 @@ Entity=class{
 				end
 			end
 		end
-		local newpos = self.pos + dirs![dirNames![dirIndex]]
+		local newpos = self.pos + dirForIndex![dirIndex]
 		if self.battle then
 			newpos:clamp(self.battle.bbox)
 		else
@@ -300,7 +300,7 @@ Entity=class{
 		if self.movesLeft ~= self:stat'move' then self.movesLeft = 0 end
 		assert.index(self, 'battle')
 		assert.eq(self.battle.currentEnt, self)
-		local newpos = self.pos + dirs![dirNames![dirIndex]]
+		local newpos = self.pos + dirForIndex![dirIndex]
 		newpos:clamp(self.battle.bbox)
 		for _,other in ipairs(entsAtPos(newpos)) do
 			if other.attackable then
@@ -351,30 +351,33 @@ Entity=class{
 		local flip = false
 		if self.dead then
 			spriteIndex = 6<<5 | 7<<1
-		elseif self.dirIndex == dirIndexForName.up then
-			if self.walking then
-				spriteIndex = getFrame(seqs.walku, time() * 8)
-			else
-				spriteIndex = frames.standu
-			end
-		elseif self.dirIndex == dirIndexForName.down then
-			if self.walking then
-				spriteIndex = getFrame(seqs.walkd, time() * 8)
-			else
-				spriteIndex = frames.standd
-			end
-		elseif self.dirIndex == dirIndexForName.left then
-			if self.walking then
-				spriteIndex = getFrame(seqs.walkl, time() * 8)
-			else
-				spriteIndex = frames.standl
-			end
-		elseif self.dirIndex == dirIndexForName.right then
-			flip = true
-			if self.walking then
-				spriteIndex = getFrame(seqs.walkl, time() * 8)
-			else
-				spriteIndex = frames.standl
+		else
+			local dirIndex = (self.dirIndex + math.round(view.angle / 90) + 1) & 3
+			if dirIndex == dirIndexForName.up then
+				if self.walking then
+					spriteIndex = getFrame(seqs.walku, time() * 8)
+				else
+					spriteIndex = frames.standu
+				end
+			elseif dirIndex == dirIndexForName.down then
+				if self.walking then
+					spriteIndex = getFrame(seqs.walkd, time() * 8)
+				else
+					spriteIndex = frames.standd
+				end
+			elseif dirIndex == dirIndexForName.left then
+				if self.walking then
+					spriteIndex = getFrame(seqs.walkl, time() * 8)
+				else
+					spriteIndex = frames.standl
+				end
+			elseif dirIndex == dirIndexForName.right then
+				flip = true
+				if self.walking then
+					spriteIndex = getFrame(seqs.walkl, time() * 8)
+				else
+					spriteIndex = frames.standl
+				end
 			end
 		end
 

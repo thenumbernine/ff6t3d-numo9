@@ -780,33 +780,34 @@ Client.mainCmdState={
 
 		local walkSpeed = ent.walkSpeed * dt
 		ent.walking = false
+		local view = client.view
 		local newpos = ent.pos:clone()
 		if btn'b' then
 			if btnp'left' then
-				client.view.destAngle += 90
+				view.destAngle -= 90
 			elseif btnp'right' then
-				client.view.destAngle -= 90
+				view.destAngle += 90
 			end
 		else
 			if btn'up' then
-				newpos.y -= walkSpeed
+				ent.dirIndex = (dirIndexForName.up - math.round(view.destAngle / 90) - 1) & 3
+				newpos += walkSpeed * dirForIndex[ent.dirIndex]
 				ent.walking = true
-				ent.dirIndex = dirIndexForName.up
 			end
 			if btn'down' then
-				newpos.y += walkSpeed
+				ent.dirIndex = (dirIndexForName.down - math.round(view.destAngle / 90) - 1) & 3
+				newpos += walkSpeed * dirForIndex[ent.dirIndex]
 				ent.walking = true
-				ent.dirIndex = dirIndexForName.down
 			end
 			if btn'left' then
-				newpos.x -= walkSpeed
+				ent.dirIndex = (dirIndexForName.left - math.round(view.destAngle / 90) - 1) & 3
+				newpos += walkSpeed * dirForIndex[ent.dirIndex]
 				ent.walking = true
-				ent.dirIndex = dirIndexForName.left
 			end
 			if btn'right' then
-				newpos.x += walkSpeed
+				ent.dirIndex = (dirIndexForName.right - math.round(view.destAngle / 90) - 1) & 3
+				newpos += walkSpeed * dirForIndex[ent.dirIndex]
 				ent.walking = true
-				ent.dirIndex = dirIndexForName.right
 			end
 		end
 		if ent.walking then

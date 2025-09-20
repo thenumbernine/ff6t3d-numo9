@@ -14,11 +14,18 @@ View.init=|:|do
 end
 
 View.setup=|:|do
-	self.angle += (self.destAngle - self.angle) * .1
+	local deltaAngle = self.destAngle - self.angle
+	if math.abs(deltaAngle) > 1 then
+		self.angle += deltaAngle * .1
+	else
+		self.destAngle %= 360
+		self.angle = self.destAngle
+	end
+
 	local fwdx = math.cos(math.rad(self.angle))
 	local fwdy = math.sin(math.rad(self.angle))
 	local viewX = self.center.x - self.dist * fwdx
-	local viewY = self.center.y- self.dist * fwdy
+	local viewY = self.center.y - self.dist * fwdy
 	local viewZ = self.center.z + self.alt
 	matfrustum(
 		-self.zNear,
