@@ -94,12 +94,13 @@ for i=1,1 do -- math.floor(stage.size:product() / 131) do
 end
 --]]
 
+-- TODO enumerate stand-able-surfaces, or flood-fill by movement ...
 for i=1,math.floor(stage.size:product() / 262) do
 	local e = Treasure{
 		pos = vec3(
 			math.random(0,stage.size.x-1) + .5,
 			math.random(0,stage.size.y-1) + .5,
-			math.random(0,stage.size.z-1)),
+			0),--math.random(0,stage.size.z-1)),
 		gold = math.random(100) + 10,
 		army = Army(),
 		pickupRandom = true,
@@ -128,8 +129,10 @@ onconnect=|connID|do
 	client.army.affiliation = 'good'
 
 	Player{
-		pos = (stage.size/2):floor() + vec3(.5, .5, 0),
-
+		pos = vec3(
+			math.floor(stage.size.x/2) + .5,
+			math.floor(stage.size.y/2) + .5,
+			0),
 		army = client.army,
 	}
 end

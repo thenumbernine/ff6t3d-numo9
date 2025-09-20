@@ -9,10 +9,12 @@ View.init=|:|do
 	self.alt = 10
 	self.tiltUpAngle = 45
 	self.angle = -90
+	self.destAngle = self.angle
 	self.center = vec3()
 end
 
 View.setup=|:|do
+	self.angle += (self.destAngle - self.angle) * .1
 	local fwdx = math.cos(math.rad(self.angle))
 	local fwdy = math.sin(math.rad(self.angle))
 	local viewX = self.center.x - self.dist * fwdx

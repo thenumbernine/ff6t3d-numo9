@@ -781,25 +781,33 @@ Client.mainCmdState={
 		local walkSpeed = ent.walkSpeed * dt
 		ent.walking = false
 		local newpos = ent.pos:clone()
-		if btn'up' then
-			newpos.y -= walkSpeed
-			ent.walking = true
-			ent.dir = 'up'
-		end
-		if btn'down' then
-			newpos.y += walkSpeed
-			ent.walking = true
-			ent.dir = 'down'
-		end
-		if btn'left' then
-			newpos.x -= walkSpeed
-			ent.walking = true
-			ent.dir = 'left'
-		end
-		if btn'right' then
-			newpos.x += walkSpeed
-			ent.walking = true
-			ent.dir = 'right'
+		if btn'b' then
+			if btnp'left' then
+				client.view.destAngle += 90
+			elseif btnp'right' then
+				client.view.destAngle -= 90
+			end
+		else
+			if btn'up' then
+				newpos.y -= walkSpeed
+				ent.walking = true
+				ent.dir = 'up'
+			end
+			if btn'down' then
+				newpos.y += walkSpeed
+				ent.walking = true
+				ent.dir = 'down'
+			end
+			if btn'left' then
+				newpos.x -= walkSpeed
+				ent.walking = true
+				ent.dir = 'left'
+			end
+			if btn'right' then
+				newpos.x += walkSpeed
+				ent.walking = true
+				ent.dir = 'right'
+			end
 		end
 		if ent.walking then
 			local blockType = stage:getBlockType(newpos)
