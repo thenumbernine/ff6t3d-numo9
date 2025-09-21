@@ -211,8 +211,8 @@ Unit.checkBattle=|:|do
 	)
 	if #closeEnts > 0 then
 		local battleBox = box3(
-			self.pos - Battle.radius,
-			self.pos + Battle.radius
+			(self.pos - Battle.radius):floor(),
+			(self.pos + Battle.radius):floor()
 		)
 		local armies = table()
 		local battlePositions
@@ -239,6 +239,8 @@ Unit.checkBattle=|:|do
 					stretchedBBox.max[i] = stretchedBBox.max[i] + math.ceil(diff / 2)
 				end
 			end
+			stretchedBBox.min:floor()
+			stretchedBBox.max:floor()
 			if not battleBox:contains(stretchedBBox) then
 				battleBox:stretch(stretchedBBox)
 			else
