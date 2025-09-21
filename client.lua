@@ -145,7 +145,7 @@ MoveFinishedWindow=ClientBaseWindow:subclass{
 			text='Cancel',
 			onSelect=||do
 				local currentEnt=self.client.army!.currentEnt
-				currentEnt:setPos(currentEnt.turnStartPos)
+				currentEnt:setPos(currentEnt.turnStartPos + vec3(.5, .5, 0))
 				currentEnt.movesLeft=currentEnt:stat'move'
 				self.client:popState()
 				self.client:popState()
@@ -497,10 +497,11 @@ end
 local cmdMove={
 	name='Move',
 	exec=|client,cmd,ch|do
+		local dirIndex = (dirIndexForName[ch]  + math.round(client.view.destAngle / 90) - 1) & 3
 		if not client.army.battle then
-			client.army.leader:walk(dirIndexForName[ch])
+			client.army.leader:walk(dirIndex)
 		else
-			client.army!.currentEnt:walk(dirIndexForName[ch])
+			client.army!.currentEnt:walk(dirIndex)
 		end
 	end,
 }
@@ -785,33 +786,25 @@ Client.mainCmdState={
 		ent.walking = false
 		local view = client.view
 		local newpos = ent.pos:clone()
-		if btn'b' then
-			if btnp'left' then
-				view.destAngle += 90
-			elseif btnp'right' then
-				view.destAngle -= 90
-			end
-		else
-			if btn'up' then
-				ent.dirIndex = (dirIndexForName.up + math.round(view.destAngle / 90) - 1) & 3
-				newpos += walkSpeed * dirForIndex[ent.dirIndex]
-				ent.walking = true
-			end
-			if btn'down' then
-				ent.dirIndex = (dirIndexForName.down + math.round(view.destAngle / 90) - 1) & 3
-				newpos += walkSpeed * dirForIndex[ent.dirIndex]
-				ent.walking = true
-			end
-			if btn'left' then
-				ent.dirIndex = (dirIndexForName.left + math.round(view.destAngle / 90) - 1) & 3
-				newpos += walkSpeed * dirForIndex[ent.dirIndex]
-				ent.walking = true
-			end
-			if btn'right' then
-				ent.dirIndex = (dirIndexForName.right + math.round(view.destAngle / 90) - 1) & 3
-				newpos += walkSpeed * dirForIndex[ent.dirIndex]
-				ent.walking = true
-			end
+		if btn'up' then
+			ent.dirIndex = (dirIndexForName.up + math.round(view.destAngle / 90) - 1) & 3
+			newpos += walkSpeed * dirForIndex[ent.dirIndex]
+			ent.walking = true
+		end
+		if btn'down' then
+			ent.dirIndex = (dirIndexForName.down + math.round(view.destAngle / 90) - 1) & 3
+			newpos += walkSpeed * dirForIndex[ent.dirIndex]
+			ent.walking = true
+		end
+		if btn'left' then
+			ent.dirIndex = (dirIndexForName.left + math.round(view.destAngle / 90) - 1) & 3
+			newpos += walkSpeed * dirForIndex[ent.dirIndex]
+			ent.walking = true
+		end
+		if btn'right' then
+			ent.dirIndex = (dirIndexForName.right + math.round(view.destAngle / 90) - 1) & 3
+			newpos += walkSpeed * dirForIndex[ent.dirIndex]
+			ent.walking = true
 		end
 		if ent.walking then
 			local blockType = stage:getBlockType(newpos)
@@ -831,7 +824,8 @@ Client.mainCmdState={
 local cmdAttack={
 	name='Attack',
 	exec=|client, cmd, ch|do
-		client.army!.currentEnt:attackDir(ch)
+		local dirIndex = (dirIndexForName[ch]  + math.round(client.view.destAngle / 90) - 1) & 3
+		client.army!.currentEnt:attackDir(dirIndex)
 		client:popState()
 	end,
 }
@@ -997,10 +991,18 @@ Client.init=|:|do
 end
 
 Client.update=|:|do
-	if self.cmdstate and self.cmdstate.update then
-		self.cmdstate.update(self, self.cmdstate)
+	if btn'y' then
+		if btnp'left' then
+			self.view.destAngle += 90
+		elseif btnp'right' then
+			self.view.destAngle -= 90
+		end
+	else
+		if self.cmdstate and self.cmdstate.update then
+			self.cmdstate.update(self, self.cmdstate)
+		end
+		self:processCmdState(self.cmdstate)
 	end
-	self:processCmdState(self.cmdstate)
 end
 
 Client.render=|:|do

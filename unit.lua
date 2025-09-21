@@ -101,17 +101,17 @@ Unit.update=|:|do
 	if self.dead then return end
 	if not self.client then
 		if self.battle then
+trace('Unit.update battle AI')			
 			if self.battle.currentEnt == self then
 				local pathsForEnemies = table()
 				for _,enemy in ipairs(self.battle:enemiesOf(self)) do
 					if not enemy.dead
 					and enemy.army.affiliation ~= self.army.affiliation
 					then
--- TODO error pathSearchToPoint contains self.pos or enemy.pos
 						local path, dist = pathSearchToPoint{
-							src=self.pos,
-							dst=enemy.pos,
-							bbox=self.battle.bbox,
+							src = self.pos,
+							dst = enemy.pos,
+							bbox = self.battle.bbox,
 							entBlocking = |ent|ent.solid and ent.army.affiliation ~= self.army.affiliation,
 						}
 						pathsForEnemies:insert{
@@ -121,13 +121,15 @@ Unit.update=|:|do
 					end
 				end
 				if #pathsForEnemies == 0 then
+trace'no paths found - ending turn'					
 					self:endTurn()
 					return
 				end
 				pathsForEnemies:sort(|a,b| #a.path < #b.path)
 				local path = pathsForEnemies[1].path
 				if path then
-					if #path > 1 then
+					-- TODO coroutine or something here?
+					while #path > 1 do
 						self:walk(path:remove(1).dirIndex)
 					end
 					if #path == 1 then

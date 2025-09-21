@@ -48,6 +48,8 @@ end
 
 -- used for drawing borders around battles etc
 View.drawBorder=|:,b|do
+	matpush()
+	mattrans(0,0,1)
 	rectb(
 		16 * b.min.x,
 		16 * b.min.y,
@@ -55,4 +57,5 @@ View.drawBorder=|:,b|do
 		16 * (b.max.y - b.min.y + 1),
 		colors.white
 	)
+	matpop()
 end

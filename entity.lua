@@ -36,9 +36,10 @@ entsWithinRadius=|pos, radius|do
 end
 
 pathSearchToPoint=|args|do
+trace'pathSearchToPoint'	
 	local bbox = args!.bbox
-	local start = args!.src
-	local dest = args!.dst
+	local start = args!.src:clone():floor()
+	local dest = args!.dst:clone():floor()
 	local entBlocking = args.entBlocking
 	assert(bbox:contains(start))		-- TODO error here
 	assert(bbox:contains(dest))
@@ -46,10 +47,10 @@ pathSearchToPoint=|args|do
 		{pos = start:clone()}
 	}
 	local allpositions = table()
-	allpositions[tostring(start:clone())] = true
+	allpositions[tostring(start)] = true
 	local bestState
 	local bestDist
-	while bestDist ~= 0 and #states > 0 do
+	repeat
 		local laststate = states:remove(1)
 		for dirIndex=0,3 do
 			local newstate = {
@@ -63,6 +64,7 @@ pathSearchToPoint=|args|do
 				bestState = newstate
 				if bestDist == 0 then break end
 			end
+--trace('adding newstate', newstate.pos, 'bestDist', bestDist)
 			if bbox:contains(newstate.pos)
 			and stage.bbox:contains(newstate.pos)
 			then
@@ -84,7 +86,7 @@ pathSearchToPoint=|args|do
 				end
 			end
 		end
-	end
+	until bestDist == 0 or #states == 0
 	local path
 	if bestState then
 		path = table()
@@ -219,7 +221,7 @@ Entity=class{
 				end
 			end
 		end
-		local newpos = self.pos + dirForIndex![dirIndex]
+		local newpos = self.pos:clone():floor() + dirForIndex![dirIndex]
 		if self.battle then
 			newpos:clamp(self.battle.bbox)
 		else
@@ -241,7 +243,7 @@ Entity=class{
 				return
 			end
 		end
-		self:setPos(newpos)
+		self:setPos(newpos + vec3(.5, .5, 0))
 		if self.battle then
 			assert.eq(self.battle.currentEnt, self)
 			self.movesLeft = self.movesLeft - 1
@@ -259,8 +261,9 @@ Entity=class{
 	end,
 	beginTurn=|:|do
 		self.ct = 100
+		self.walking = false
 		self.movesLeft = self:stat'move'
-		self.turnStartPos = self.pos:clone()
+		self.turnStartPos = self.pos:clone():floor()
 		self.acted = false
 		self.army.currentEnt = self
 	end,
@@ -347,7 +350,10 @@ Entity=class{
 		-- draw blinking square under battle active entity
 		if self.battle and self.battle.currentEnt == self
 		and (time() * 10) % 2 < 1 then
-			rect(0, 0, 16, 16, 12)
+			matpush()
+			mattrans(0, 0, 1)
+			rect(0, 0, 16, 16, colors.white)
+			matpop()
 		end
 
 		local spriteIndex = self.spriteIndex
