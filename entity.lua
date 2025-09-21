@@ -41,8 +41,14 @@ trace'pathSearchToPoint'
 	local start = args!.src:clone():floor()
 	local dest = args!.dst:clone():floor()
 	local entBlocking = args.entBlocking
-	assert(bbox:contains(start))		-- TODO error here
-	assert(bbox:contains(dest))
+	--assert(bbox:contains(start))		-- TODO error here
+	if not bbox:contains(start) then
+		error("bbox "..bbox.." failed to contain start "..start)
+	end
+	--assert(bbox:contains(dest))
+	if not bbox:contains(dest) then
+		error("bbox "..bbox.." failed to contain dest "..dest)
+	end
 	local states = table{
 		{pos = start:clone()}
 	}
@@ -255,6 +261,7 @@ Entity=class{
 		self.ct = 0
 		self.hp = self:stat'hpMax'
 		self.movesLeft = 0
+		self.pos = self.pos:floor() + vec3(.5, .5, 0)
 	end,
 	endBattle=|:|do
 		self.battle = nil
@@ -350,10 +357,12 @@ Entity=class{
 		-- draw blinking square under battle active entity
 		if self.battle and self.battle.currentEnt == self
 		and (time() * 10) % 2 < 1 then
-			matpush()
-			mattrans(0, 0, 1)
+			--matpush()
+			mattrans(-8, -8, 1)
 			rect(0, 0, 16, 16, colors.white)
-			matpop()
+			--matpop()
+mattrans(8, 8, -1)
+-- TODO why is matpush/matpop not working?		
 		end
 
 		local spriteIndex = self.spriteIndex

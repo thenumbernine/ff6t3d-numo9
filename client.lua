@@ -146,7 +146,7 @@ MoveFinishedWindow=ClientBaseWindow:subclass{
 			onSelect=||do
 				local currentEnt=self.client.army!.currentEnt
 				currentEnt:setPos(currentEnt.turnStartPos + vec3(.5, .5, 0))
-				currentEnt.movesLeft=currentEnt:stat'move'
+				currentEnt.movesLeft = currentEnt:stat'move'
 				self.client:popState()
 				self.client:popState()
 			end,
@@ -612,14 +612,15 @@ Client.itemCmdState={
 		down=makeCmdWindowMoveCursor'itemWin',
 		left=cmdPopState,
 		ok={
-			name='Use',
+			name = 'Use',
 			exec=|client,cmd,ch|do
-				local player=client.itemWin.player
+				local player = client.itemWin.player
 				if #client.itemWin.items == 0 then return end
-				client.itemWin.currentLine=(client.itemWin.currentLine - 1) % #client.itemWin.items + 1
+				client.itemWin.currentLine = (client.itemWin.currentLine - 1) % #client.itemWin.items + 1
 				local item=client.itemWin.items[client.itemWin.currentLine]
 				if item.use then
-					item:use(player)
+					-- TODO action or something
+					item:use(client.army.currentEnt)
 					player.army:removeItem(item)
 					client.itemWin:refresh()
 				end

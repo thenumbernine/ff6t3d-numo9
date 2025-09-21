@@ -101,7 +101,6 @@ Unit.update=|:|do
 	if self.dead then return end
 	if not self.client then
 		if self.battle then
-trace('Unit.update battle AI')			
 			if self.battle.currentEnt == self then
 				local pathsForEnemies = table()
 				for _,enemy in ipairs(self.battle:enemiesOf(self)) do
@@ -109,8 +108,8 @@ trace('Unit.update battle AI')
 					and enemy.army.affiliation ~= self.army.affiliation
 					then
 						local path, dist = pathSearchToPoint{
-							src = self.pos,
-							dst = enemy.pos,
+							src = self.pos:clone():floor(),
+							dst = enemy.pos:clone():floor(),
 							bbox = self.battle.bbox,
 							entBlocking = |ent|ent.solid and ent.army.affiliation ~= self.army.affiliation,
 						}

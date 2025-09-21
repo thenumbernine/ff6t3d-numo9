@@ -10,6 +10,9 @@ Potion.init=|:,...|do
 	self.heal = math.floor(self.heal)
 	self.name = self.name .. '(+'..self.heal..')'
 end
+
+-- TODO should 'use' let the player pick?
+-- or should 'use' just give to the entity using it?
 Potion.use=|:,who|do
 	who.hp = math.min(who.hp + self.heal, who:stat'hpMax')
 end
