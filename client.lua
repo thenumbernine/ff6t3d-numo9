@@ -498,9 +498,9 @@ local cmdMove={
 	name='Move',
 	exec=|client,cmd,ch|do
 		if not client.army.battle then
-			client.army.leader:walk(ch)
+			client.army.leader:walk(dirIndexForName[ch])
 		else
-			client.army!.currentEnt:walk(ch)
+			client.army!.currentEnt:walk(dirIndexForName[ch])
 		end
 	end,
 }

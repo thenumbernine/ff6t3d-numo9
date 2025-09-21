@@ -90,37 +90,35 @@ game = {
 ents = table()
 battles = table()
 
---[[ no monsters for now
-for i=1,1 do -- math.floor(stage.size:product() / 131) do
+local findPos=||do
+	for try=1,100 do
+		local pos = stage.standPos:pickRandom()
+		if #entsAtPos(pos) == 0 then return pos + vec3(.5, .5, 0) end
+	end
+error'failed to find a place to stand'
+end
+
+for i=1,10 do
 	local e = Monster{
-		pos = vec3(
-			math.random(0,stage.size.x-1) + .5,
-			math.random(0,stage.size.y-1) + .5,
-			math.random(0,stage.size.z-1)),
+		pos = findPos(),
 		army = Army{affiliation='evil'..math.random(4)},
 	}
 end
 --]]
 
 -- TODO enumerate stand-able-surfaces, or flood-fill by movement ...
-for i=1,math.floor(stage.size:product() / 262) do
+for i=1,10 do
 	local e = Treasure{
-		pos = vec3(
-			math.random(0,stage.size.x-1) + .5,
-			math.random(0,stage.size.y-1) + .5,
-			0),--math.random(0,stage.size.z-1)),
+		pos = findPos(),
 		gold = math.random(100) + 10,
 		army = Army(),
 		pickupRandom = true,
 	}
 end
 
-for i=1,math.floor(stage.size:product() / 500) do
+for i=1,20 do
 	local e = Player{
-		pos = vec3(
-			math.random(0,stage.size.x-1) + .5,
-			math.random(0,stage.size.y-1) + .5,
-			0),--math.random(0,stage.size.z-1)),
+		pos = findPos(),
 		gold = math.random(10),
 		army = Army{
 			affiliation='good',	-- TODO more affiliations than this, like teams

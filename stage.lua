@@ -50,11 +50,12 @@ Stage.floodFillTiles=|:, pos, bbox|do
 	)
 end
 
+-- TODO should I allow tiles above the top to be walkable?
 Stage.canStand=|:, pos| do
 	if not self.bbox:contains(pos) then return false end
 	local blockType = self:getBlockType(pos)
 	if blockType and blockType.solid then return false end	-- blocked
-	local posBeneath = pos + vec3(0,0,1)
+	local posBeneath = pos - vec3(0,0,1)
 	if not self.bbox:contains(posBeneath) then
 		-- treat oob beneath as solid
 		return true

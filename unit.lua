@@ -107,7 +107,8 @@ Unit.update=|:|do
 					if not enemy.dead
 					and enemy.army.affiliation ~= self.army.affiliation
 					then
-						local path, dist = pathSearchToPoint{	-- TODO error pathSearchToPoint contains self.pos or enemy.pos
+-- TODO error pathSearchToPoint contains self.pos or enemy.pos
+						local path, dist = pathSearchToPoint{
 							src=self.pos,
 							dst=enemy.pos,
 							bbox=self.battle.bbox,
