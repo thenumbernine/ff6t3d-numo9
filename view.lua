@@ -8,7 +8,7 @@ View.init=|:|do
 	self.dist = 10
 	self.alt = 10
 	self.tiltUpAngle = 45
-	self.angle = -90
+	self.angle = 90
 	self.destAngle = self.angle
 	self.center = vec3()
 end

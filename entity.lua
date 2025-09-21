@@ -337,15 +337,17 @@ Entity=class{
 		self:setDead(true)
 	end,
 	draw=|:,client|do
-		local view = client!.view
+		local view = client.view
 
 		local x,y,z = self.pos:unpack()
+
+		matpush()
+		mattrans(x * 16, y * 16, z * 16)
 
 		-- draw blinking square under battle active entity
 		if self.battle and self.battle.currentEnt == self
 		and (time() * 10) % 2 < 1 then
-			rect(x*16, y*16, 16, 16, 12)
-			return
+			rect(0, 0, 16, 16, 12)
 		end
 
 		local spriteIndex = self.spriteIndex
@@ -387,11 +389,6 @@ Entity=class{
 			-- and then have a separate one for still images ...
 		end
 
-		matpush()
-		mattrans(
-			self.pos.x * 16,
-			self.pos.y * 16,
-			self.pos.z * 16)
 		matrot(math.rad(view.angle + 90), 0, 0, 1)
 		matrot(math.rad(-60), 1, 0, 0)
 

@@ -519,7 +519,7 @@ end
 local cmdInspectMove={
 	name='Move',
 	exec=|client,cmd,ch|do
-		client.inspectPos = client.inspectPos + dirs[ch]
+		client.inspectPos = client.inspectPos + dirForName[ch]
 		refreshStatusToInspect(client)
 	end,
 }
@@ -538,13 +538,16 @@ Client.inspectCmdState={
 		client.statWin:setPos(vec2(1,1))
 		refreshStatusToInspect(client)
 	end,
-	draw=|client, state|do
--- [[ TODO FIXME
-		local viewpos = client.inspectPos -- - client.view.upperLeft2D
-		if client.view.bbox2d:contains(viewpos) then
-			text('X', viewpos.x * 16 + 4, viewpos.y * 16 + 4, 12, 16)
+	draw3D=|client, state|do
+		if (time() * 10) % 2 < 1 then
+			local x,y,z = client.inspectPos:unpack()
+			matpush()
+			mattrans(x * 16, y * 16, z * 16)
+			rect(0, 0, 16, 16, 12)
+			matpop()
 		end
---]]
+	end,
+	draw=|client, state|do
 		client.statWin:draw()
 	end,
 }
@@ -703,7 +706,7 @@ local cmdRecruit={
 		if #client.army.ents >= Client.maxArmySize then
 			log("party is full")
 		else
-			local pos = client.army.leader.pos + dirs[ch]
+			local pos = client.army.leader.pos + dirForName[ch]
 			if stage.bbox:contains(pos) then
 				local armies=table()
 				for _,ent in ipairs(entsAtPos(pos)) do
@@ -1034,6 +1037,10 @@ Client.render=|:|do
 
 	for _,battle in ipairs(battles) do
 		view:drawBorder(battle.bbox)
+	end
+
+	if self.cmdstate and self.cmdstate.draw3D then
+		self.cmdstate.draw3D(self, self.cmdstate)
 	end
 
 	matident()
