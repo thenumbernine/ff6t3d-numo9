@@ -36,10 +36,10 @@ dirNameForIndex = table{
 dirIndexForName = dirNameForIndex:map(|name,dirIndex| (dirIndex,name))
 
 dirForName = {
-	up = vec3(0,-1,0),
-	down = vec3(0,1,0),
-	left = vec3(-1,0,0),
 	right = vec3(1,0,0),
+	up = vec3(0,1,0),
+	left = vec3(-1,0,0),
+	down = vec3(0,-1,0),
 }
 
 dirForIndex = dirNameForIndex:map(|name,dirIndex| (dirForName[name], dirIndex))

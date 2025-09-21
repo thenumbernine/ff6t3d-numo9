@@ -35,6 +35,7 @@ View.setup=|:|do
 		self.zNear,
 		self.zFar
 	)
+	matscale(-1, 1, 1)	-- go from lhs to rhs coord system
 	matlookat(
 		viewX, viewY, viewZ,
 		viewX + fwdx * math.sin(math.rad(self.tiltUpAngle)),

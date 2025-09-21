@@ -354,7 +354,7 @@ Entity=class{
 			if self.dead then
 				spriteIndex = 6<<5 | 7<<1
 			else
-				local dirIndex = (self.dirIndex + math.round(view.angle / 90) + 1) & 3
+				local dirIndex = (self.dirIndex - math.round(view.angle / 90) + 1) & 3
 				if dirIndex == dirIndexForName.up then
 					if self.walking then
 						spriteIndex = getFrame(seqs.walku, time() * 8)
@@ -396,7 +396,11 @@ Entity=class{
 		matrot(math.rad(-60), 1, 0, 0)
 
 		local sw, sh = self.spriteSize:unpack()
-		if flip then
+		-- left should be left
+		-- but because i flipped the coordinate system from left-hand to right-hand
+		-- now everything is mirrored
+		-- so to get left, we have to apply mirror to what is normal left
+		if not flip then
 			spr(spriteIndex, 4 * sw, -8 * sh, sw, sh, nil, nil, nil, nil, -1, 1)
 		else
 			spr(spriteIndex, -4 * sw, -8 * sh, sw, sh)
