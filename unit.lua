@@ -150,10 +150,12 @@ Unit.update=|:|do
 		end
 	else
 		if not self.battle then
-			if self.army.leader ~= self then
+			local leader = self.army.leader
+			if leader ~= self then
 				local i = self.army.ents:find(self)
-				assert(i > 1)
+				assert.gt(i, 1)
 				local followme = assert(self.army.ents[i-1])
+				--[[ pathfinding is slow
 				local followBox = box3(self.pos)
 				followBox:stretch(followme.pos)
 				followBox.min = followBox.min - 5
@@ -168,13 +170,19 @@ Unit.update=|:|do
 				if #path > 1 then
 					self:walk(path:remove(1).dirIndex)
 				end
-			end
-			-- TODO bbox + touch
-			local getEnts = entsAtPos(self.pos)
-			if getEnts then
-				for _,ent in ipairs(getEnts) do
-					if ent.get then
-						ent:get(self)
+				--]]
+				-- [[ just follow a history buffer or something
+				self:setPos(followme.pos - dirForIndex[followme.dirIndex])
+				self.dirIndex = followme.dirIndex
+				--]]
+			else	-- only for leader
+				-- TODO bbox + touch
+				local getEnts = entsAtPos(self.pos)
+				if getEnts then
+					for _,ent in ipairs(getEnts) do
+						if ent.get then
+							ent:get(self)
+						end
 					end
 				end
 			end
