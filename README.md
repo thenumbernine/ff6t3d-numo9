@@ -30,5 +30,6 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 
 # voxelmaps:
 
-0 = thamasa
-1 = orbonne monestary
+0 = sabin's house
+1 = thamasa
+2 = orbonne monestary
