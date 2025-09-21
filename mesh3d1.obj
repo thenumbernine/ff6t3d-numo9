@@ -1,4 +1,6 @@
 # slope of z<x, (16x16)/256 texcoord
+mtllib mesh3d.mtl
+usemtl m
 # x- doesn't exist
 # x+
 v 64 64 -64

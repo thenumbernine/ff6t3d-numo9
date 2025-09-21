@@ -2,6 +2,8 @@
 # vtxs: [-64,64]^3
 # texcoords: (16x16)/256, sides @ +(0,16)/256, bottom @ +(0,32)/256
 # but sliced along y = 64 - x
+mtllib mesh3d.mtl
+usemtl m
 # x-
 v -64 64 -64
 v -64 -64 -64

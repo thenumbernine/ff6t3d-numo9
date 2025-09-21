@@ -1,4 +1,6 @@
 # bottom-half solid, top-half slope
+mtllib mesh3d.mtl
+usemtl m
 # x-
 v -64 64 -64
 v -64 -64 -64

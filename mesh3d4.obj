@@ -1,6 +1,8 @@
 # cube
 # vtxs: [-64,64]^3
 # texcoords: (16x16)/256, sides @ +(0,16)/256, bottom @ +(0,32)/256
+mtllib mesh3d.mtl
+usemtl m
 # x-
 v -64 64 -64
 v -64 -64 -64
