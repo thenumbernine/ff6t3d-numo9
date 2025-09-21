@@ -35,7 +35,7 @@ Stage.floodFillTiles=|:, pos, bbox|do
 		for dirIndex=0,3 do
 			local newpos = srcpos + dirForIndex[dirIndex]
 			if bbox:contains(newpos) then
-				if stage:canStand(newpos) then
+				if self:canStand(newpos) then
 					if not allpositionset[tostring(newpos)]
 					then
 						positions:insert(newpos)
@@ -63,4 +63,21 @@ Stage.canStand=|:, pos| do
 	return blockBeneath and blockBeneath.solid
 end
 
+-- TODO also build walk map
+Stage.buildCanStand=|:|do
+	self.standPos = table()
+	for k=0,self.size.z-1 do
+		for j=0,self.size.y-1 do
+			for i=0,self.size.x-1 do
+				local pos = vec3(i,j,k)
+				if self:canStand(pos) then
+					self.standPos:insert(pos)
+				end
+			end
+		end
+	end
+trace('got', #self.standPos, 'standPos')
+end
+
 stage = Stage()
+stage:buildCanStand()
