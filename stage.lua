@@ -20,7 +20,7 @@ function Stage:getBlock(pos)
 end
 
 function Stage:getBlockType(pos)
-	return blockTypes[self:getBlock(pos)]
+	return blockTypes[self:getBlock(pos)] or blockTypes.wall
 end
 
 Stage.floodFillTiles=|:, pos, bbox|do

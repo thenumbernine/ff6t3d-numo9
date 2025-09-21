@@ -135,10 +135,7 @@ onconnect=|connID|do
 	client.army.affiliation = 'good'
 
 	Player{
-		pos = vec3(
-			math.floor(stage.size.x/2) + .5,
-			math.floor(stage.size.y/2) + .5,
-			0),
+		pos = findPos(),
 		army = client.army,
 	}
 end

@@ -1024,7 +1024,7 @@ Client.render=|:|do
 	end
 	view:setup()
 
-	-- [[
+	--[[ floor?
 	map(0, 0, 32, 32, 0, 0, 0, true, 8)
 	--]]
 	-- [[
