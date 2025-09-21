@@ -9,6 +9,14 @@ so there are 40 frames per char x 4 chars per sprite sheet
 # sheet 8 is the tilemap sheet
 
 # meshes:
+
+mesh vertex are from ([-32768,32767]+1/2)/256.
+on load vertexes are scaled up by 256
+voxels use unit meshes within [-16384,16384] mapped to [-1/2, 1/2]
+such that in .obj files, -64 maps to mesh coord -16384 maps to voxel coord -1/2
+	and 64 maps to mesh coord 16384 maps to voxel coord 1/2
+mesh texcoords are float [0,1] from ([0,255]+1/2)/256
+
 0 = cube
 1 = slope from x-=z- to x+=z+, with 16x16 texcoords
 2 = quad with 16x16 texcoords
@@ -18,3 +26,4 @@ so there are 40 frames per char x 4 chars per sprite sheet
 6 = cube like #4 but half high
 7 = slope like #5 but half high (z from -1/2 to 0)
 8 = solid half on bottom, slope on top.
+9 = cube like #4 but xy edge clipped at y=1/2-x
