@@ -27,3 +27,8 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 7 = slope like #5 but half high (z from -1/2 to 0)
 8 = solid half on bottom, slope on top.
 9 = cube like #4 but xy edge clipped at y=1/2-x
+
+# voxelmaps:
+
+0 = thamasa
+1 = orbonne monestary
