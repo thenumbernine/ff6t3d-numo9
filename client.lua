@@ -1030,7 +1030,7 @@ Client.render=|:|do
 	-- [[
 	matpush()
 	matscale(16, 16, 16)
-	voxelmap(0, 8)
+	voxelmap(stage.index, 8)
 	matpop()
 	--]]
 
