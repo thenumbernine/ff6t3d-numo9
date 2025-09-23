@@ -124,6 +124,7 @@ for i=1,20 do
 	local e = Player{
 		pos = findPos(),
 		gold = math.random(10),
+		spriteChar = math.random(0, 21),
 		army = Army{
 			affiliation='good',	-- TODO more affiliations than this, like teams
 		},
@@ -141,6 +142,7 @@ onconnect=|connID|do
 	Player{
 		pos = findPos(),
 		army = client.army,
+		spriteChar = math.random(0, 21),
 	}
 end
 

@@ -161,6 +161,16 @@ Entity=class{
 		ents:insert(self)
 		args!.army:addEnt(self)
 		self.hp = self:stat'hpMax'
+
+		-- set for fixed image, no char animations
+		self.spriteIndex = args.spriteIndex
+
+		-- for animated characters ...
+		-- value is 0-31 (irl the first 0-21 have full animations)
+		-- TODO to access the other 22-31, maybe just make this a summed offset, no mul-by-40 bit-manip-for-row ...
+		-- offset into our 16x24 sprites that span our spritesheets in 16x10
+		-- exclusive with spriteIndex
+		self.spriteChar = args.spriteChar or 0
 	end,
 	delete=|:|do
 		if self.army then self.army:removeEnt(self) end
@@ -369,7 +379,9 @@ mattrans(8, 8, -1)
 		local flip = false
 		if not spriteIndex then
 			if self.dead then
-				spriteIndex = 6<<5 | 7<<1
+				-- TODO >>1 the frames?
+				-- or keep it, and make 'spriteChar' an arbitrary offset?
+				spriteIndex = (7 | 2 << 4) <<1
 			else
 				local dirIndex = (self.dirIndex - math.round(view.angle / 90) + 1) & 3
 				if dirIndex == dirIndexForName.up then
@@ -402,6 +414,13 @@ mattrans(8, 8, -1)
 
 			-- TODO store spriteIndex as [0,39] index into char, and offset accordingly (4 chars per sheet)
 			-- and then have a separate one for still images ...
+
+			local sheet = self.spriteChar >> 2
+			spriteIndex >>= 1
+			spriteIndex += (self.spriteChar & 3) * 40
+			local col = spriteIndex & 0xF
+			local row = spriteIndex >> 4
+			spriteIndex = col << 1 | (3 * row) << 5 | sheet << 10
 		end
 
 		matrot(math.rad(view.angle + 90), 0, 0, 1)
