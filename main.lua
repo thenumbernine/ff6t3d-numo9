@@ -1,9 +1,13 @@
 do
+	-- font fixed-width
+	-- TODO auto build this at cart load based on font[0] ?
 	local fontWidthAddr = ramaddr'fontWidth'
 	for i=0,255 do
 		poke(fontWidthAddr+i,8)
 	end
 end
+
+pokew(ramaddr'useHardwareLighting', 1)
 
 local dt = 1/60
 math.randomseed(tstamp())
