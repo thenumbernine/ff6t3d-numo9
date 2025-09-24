@@ -20,8 +20,8 @@ math.randomseed(tstamp())
 --#include numo9/matstack.lua
 --#include anim.lua
 
---mode(42)	-- 16:9 480x270x8bpp-indexed
-mode(255)	-- native-resolution mode
+mode(42)	-- 16:9 480x270x8bpp-indexed
+--mode(255)	-- native-resolution mode
 local screenSize = vec2(480, 270)
 
 colors = {
