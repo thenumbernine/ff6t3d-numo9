@@ -1,5 +1,5 @@
 -- divide 8 cuz font size is 8
-local UISize = (screenSize/8-vec2(0,4)):floor()
+local UISize = vec2(60, 34)	-- TODO use aspect ratio? meh
 UI=class{
 	size=UISize,
 	bbox=box2(1, UISize),

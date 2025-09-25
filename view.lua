@@ -1,6 +1,4 @@
 View=class()
-View.size2d=(screenSize/16):floor()
-View.bbox2d=box2(1,View.size2d)
 
 View.init=|:|do
 	self.zNear = 1
