@@ -1047,6 +1047,12 @@ Client.render=|:|do
 	end
 
 	matident()
+
+	local aspectRatio = getAspectRatio()
+	UI.size.y = UI.size.x / aspectRatio
+	UI.bbox.max:set(UI.size)
+
+	matortho(0, UI.size.x * 8, 0, UI.size.y * 8)
 	cls(nil, true)
 
 	local y = 1
