@@ -18,6 +18,7 @@ math.randomseed(tstamp())
 --#include vec/vec3.lua
 --#include vec/box3.lua
 --#include numo9/matstack.lua
+--#include numo9/screen.lua
 --#include anim.lua
 
 --mode(42)	-- 16:9 480x270x8bpp-indexed
