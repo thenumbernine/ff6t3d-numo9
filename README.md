@@ -1,4 +1,19 @@
-# sheets 0-7:
+# goal:
+
+- splash screen ...
+	- pick file ...
+		- load files will have teams saved ...
+- in game
+	- menu lets you see units (already done)
+		- menu for choosing class
+		- should I do the stupid CCTRPG idea?
+- battles 
+- pathfinding of enemies
+- animation of walking
+
+# technical details:
+
+## sheets 0-7:
 
 char sprites are 24x16
 so there are 16 x 10 char sprites per sprite sheet
@@ -6,9 +21,9 @@ so there are 160 frames in a sprite sheet
 there are 4 chars per sprite sheet
 so there are 40 frames per char x 4 chars per sprite sheet
 
-# sheet 8 is the tilemap sheet
+## sheet 8 is the tilemap sheet
 
-# meshes:
+## meshes:
 
 mesh vertex are from ([-32768,32767]+1/2)/256.
 on load vertexes are scaled up by 256
@@ -28,7 +43,7 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 8 = solid half on bottom, slope on top.
 9 = cube like #4 but xy edge clipped at y=1/2-x
 
-# voxelmaps:
+## voxelmaps:
 
 0 = sabin's house
 1 = thamasa
