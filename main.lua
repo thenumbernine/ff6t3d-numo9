@@ -104,6 +104,7 @@ local findPos=||do
 error'failed to find a place to stand'
 end
 
+--[[
 for i=1,10 do
 	local e = Monster{
 		pos = findPos(),
