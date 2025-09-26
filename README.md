@@ -50,3 +50,10 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 0 = sabin's house
 1 = thamasa
 2 = orbonne monestary but whoops I erased it so I gotta dig it out of github history
+
+# todo/bugs
+
+- walk up slopes.
+- why do more recruits make the game go slower?
+- item screen
+- cards?

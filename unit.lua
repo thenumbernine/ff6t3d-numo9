@@ -174,7 +174,13 @@ trace'no paths found - ending turn'
 				end
 				--]]
 				-- [[ just follow a history buffer or something
-				self:setPos(followme.pos - dirForIndex[followme.dirIndex])
+				
+				local dir = dirForIndex[followme.dirIndex]
+				--self:setPos(followme.pos - dir)
+				self.lastpos:set(self.pos)
+				self.pos.x = followme.pos.x - dir.x
+				self.pos.y = followme.pos.y - dir.y
+				self.pos.z = followme.pos.z
 				self.dirIndex = followme.dirIndex
 				--]]
 			else	-- only for leader
@@ -189,7 +195,11 @@ trace'no paths found - ending turn'
 				end
 			end
 		end
-		self:checkBattle()
+		-- this goes slow so
+		-- for now I'll only do it with the leader
+		if self.army.leader == self then
+			self:checkBattle()
+		end
 	end
 end
 Unit.checkBattle=|:|do

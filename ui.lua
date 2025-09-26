@@ -1,17 +1,17 @@
 -- divide 8 cuz font size is 8
 UI=class()
 UI.size = vec2(60, 34)	-- TODO use aspect ratio? meh
-UI.bbox=box2(1, UISize)
---	center=(UISize/2):ceil(),
+UI.bbox=box2(1, UI.size)
+--	center=(UI.size/2):ceil(),
 -- used for both game and ui
 UI.drawWindow=|:,b|do
-	local mins = b.min
-	local maxs = b.max
+	local bmin = b.min
+	local bmax = b.max
 	drawbrush(
 		1,								-- brush #
-		8*(mins.x-.5), 8*(mins.y-.5),	-- screen pos
-		math.max(2, maxs.x - mins.x),	-- tiles wide
-		math.max(2, maxs.y - mins.y),	-- tiles high
+		8*(bmin.x-.5), 8*(bmin.y-.5),	-- screen pos
+		math.max(2, bmax.x - bmin.x),	-- tiles wide
+		math.max(2, bmax.y - bmin.y),	-- tiles high
 		nil,							-- orientation
 		nil,							-- draw16x16
 		8)								-- sheetBlobIndex

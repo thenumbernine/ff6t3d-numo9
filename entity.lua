@@ -1,9 +1,15 @@
-
 -- TODO might have to switch this to a bbox touching routine
+-- TODO cache ents per tile? cache only tiles used?
 entsAtPos=|pos|do
+	local x = math.floor(pos.x)
+	local y = math.floor(pos.y)
+	local z = math.floor(pos.z)
 	local t = table()
 	for _,e in ipairs(ents) do
-		if vec3(e.pos):floor() == vec3(pos):floor() then
+		if math.floor(e.pos.x) == x
+		and math.floor(e.pos.y) == y
+		and math.floor(e.pos.z) == z
+		then
 			t:insert(e)
 		end
 	end
@@ -123,7 +129,7 @@ Entity=class{
 	defense=10,
 	hitChance=75,
 	evade=5,
-	walkSpeed = 5,
+	walkSpeed = 7,
 	speedLevelUpRange=vec2(0, .1),
 	attackLevelUpRange=vec2(0, 1),
 	defenseLevelUpRange=vec2(0, 1),
@@ -238,7 +244,7 @@ Entity=class{
 				end
 			end
 		end
-		local newpos = self.pos:clone():floor() + dirForIndex![dirIndex]
+		local newpos = (self.pos + dirForIndex[dirIndex]):floor()
 		if self.battle then
 			newpos:clamp(self.battle.bbox)
 		else
@@ -261,6 +267,7 @@ Entity=class{
 			end
 		end
 		self:setPos(newpos + vec3(.5, .5, 0))
+		self.dirIndex = dirIndex
 		if self.battle then
 			assert.eq(self.battle.currentEnt, self)
 			self.movesLeft = self.movesLeft - 1
@@ -319,6 +326,7 @@ Entity=class{
 	end,
 	attackDir=|:,dirIndex|do
 		self.acted = true
+		self.dirIndex = dirIndex
 		if self.movesLeft ~= self:stat'move' then self.movesLeft = 0 end
 		assert.index(self, 'battle')
 		assert.eq(self.battle.currentEnt, self)

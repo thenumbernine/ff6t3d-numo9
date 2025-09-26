@@ -21,7 +21,7 @@ Log=class{
 	render=|:|do
 		for i=1,self.size do
 			local line = self.lines[i]
-			con.locate(1, ui.size.y+i)
+			con.locate(1, ui.size.y+i-self.size-1)
 			if line then
 				con.write(line)
 			end

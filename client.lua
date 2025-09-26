@@ -6,6 +6,7 @@ WindowLine=class{
 	init=|:,args|do
 		if type(args) == 'string' then args = {text=args} end
 		self.text = args.text
+--trace('text', self.text)		
 		self.cantSelect = args.cantSelect
 		self.onSelect = args.onSelect
 	end,
@@ -29,6 +30,7 @@ Window=class{
 		self.border = box2(self.pos, self.pos + self.size - 1)
 	end,
 	setLines=|:,lines|do
+--trace('setLines', table.unpack(lines))
 		self.lines = table.map(lines, |line|((WindowLine(line))))
 		self.textWidth = 0
 		self.selectableLines = table()
@@ -40,7 +42,9 @@ Window=class{
 			end
 		end
 		if not self.fixed then
-			self.size = (vec2(self.textWidth + 1, #self.lines) + 2):clamp(ui.bbox)
+			self.size = (vec2(self.textWidth + 1, #self.lines) + 2)
+				-- TODO hmm if ui.bbox can change with the resolution ... hmm...
+				--:clamp(ui.bbox)
 			self:refreshBorder()
 		end
 	end,
@@ -523,23 +527,31 @@ local cmdInspectMove={
 		local view = client.view
 		local dirIndex = (dirIndexForName[ch] + math.round(view.destAngle / 90) - 1) & 3
 		client.inspectPos += dirForIndex[dirIndex]
-		-- move down until solid
-		while true do
-			local blockType = stage:getBlockType(client.inspectPos)
-			if blockType and not blockType.solid then
-				client.inspectPos.z -= 1
-			else
-				break
+		if client.inspectPos.x >= 0
+		and client.inspectPos.x < stage.size.x
+		and client.inspectPos.y >= 0
+		and client.inspectPos.y < stage.size.y
+		then
+			-- move down until solid
+			while true do
+				local blockType = stage:getBlockType(client.inspectPos)
+				if blockType and not blockType.solid then
+					client.inspectPos.z -= 1
+				else
+					break
+				end
 			end
-		end
-		-- if inspect tile is solid then move it up until it's not ...
-		while true do
-			local blockType = stage:getBlockType(client.inspectPos)
-			if blockType and blockType.solid then
-				client.inspectPos.z += 1
-			else
-				break
+			-- if inspect tile is solid then move it up until it's not ...
+			while true do
+				local blockType = stage:getBlockType(client.inspectPos)
+				if blockType and blockType.solid then
+					client.inspectPos.z += 1
+				else
+					break
+				end
 			end
+		else
+			client.inspectPos.z = 0
 		end
 		refreshStatusToInspect(client)
 	end,
@@ -1107,7 +1119,7 @@ Client.render=|:|do
 	matident()
 
 	local aspectRatio = getAspectRatio()
-	UI.size.y = UI.size.x / aspectRatio
+	UI.size.y = math.floor(UI.size.x / aspectRatio)
 	UI.bbox.max:set(UI.size)
 
 	matortho(0, UI.size.x * 8, 0, UI.size.y * 8)
