@@ -42,9 +42,7 @@ Window=class{
 			end
 		end
 		if not self.fixed then
-			self.size = (vec2(self.textWidth + 1, #self.lines) + 2)
-				-- TODO hmm if ui.bbox can change with the resolution ... hmm...
-				--:clamp(ui.bbox)
+			self.size = (vec2(self.textWidth + 1, #self.lines) + 2):clamp(ui.bbox)
 			self:refreshBorder()
 		end
 	end,
@@ -269,6 +267,10 @@ StatWindow=ClientBaseWindow:subclass{
 		lines:insert('gold '..self.client.army.gold)
 
 		self:setLines(lines)
+		
+		self:setPos(vec2(1,10))
+		self.size.x = ui.size.x
+		self:refreshBorder()
 	end,
 }
 
@@ -330,7 +332,7 @@ ItemWindow=ClientBaseWindow:subclass{
 			else
 				player[field]=equip
 			end
-			client.equipWin:setPos(vec2(client.statWin.border.max.x+1, client.statWin.border.min.y))
+			client.equipWin:setPos(vec2(3, 3))
 			client.equipWin:refresh()
 			client.itemWin:refresh(|item|do
 				if item.equip ~= field then return false end
@@ -344,7 +346,8 @@ ItemWindow=ClientBaseWindow:subclass{
 				return true
 			end)
 			--client.itemWin:setPos(vec2(client.equipWin.border.max.x+1, client.equipWin.border.min.y))
-			client.itemWin:setPos(vec2(client.equipWin.border.min.x, client.equipWin.border.max.y+1))
+			--client.itemWin:setPos(vec2(client.equipWin.border.min.x, client.equipWin.border.max.y+1))
+			client.itemWin:setPos(vec2(math.floor(ui.size.x/2), 1))
 			refreshEquipStatWin(client)
 		end
 	end,
@@ -568,7 +571,6 @@ Client.inspectCmdState={
 	},
 	enter=|client, state|do
 		client.inspectPos = client.army.leader.pos:clone():floor()
-		client.statWin:setPos(vec2(1,1))
 		refreshStatusToInspect(client)
 	end,
 	draw3D=|client, state|do
@@ -611,7 +613,7 @@ Client.chooseEquipCmdState={
 			client.itemWin.items:find(player[field])
 		end
 		refreshEquipStatWin(client)
-		client.itemWin:setPos(vec2(client.equipWin.border.min.x, client.equipWin.border.max.y+1))
+		client.itemWin:setPos(vec2(math.floor(ui.size.x/2), 1))
 	end,
 	draw=|client, state|do
 		client.itemWin:draw()
@@ -629,7 +631,7 @@ Client.equipCmdState={
 	},
 	enter=|client, state|do
 		client.statWin:refresh()
-		client.equipWin:setPos(vec2(client.statWin.border.max.x+1, client.statWin.border.min.y))
+		client.equipWin:setPos(vec2(3, 3))
 		client.equipWin:refresh()
 	end,
 	draw=|client, state|do
@@ -660,7 +662,8 @@ Client.itemCmdState={
 		},
 	},
 	enter=|client,state|do
-		client.itemWin:setPos(vec2(1,1))
+		--client.itemWin:setPos(vec2(1,1))
+		client.itemWin:setPos(vec2(math.floor(ui.size.x/2), 1))
 		client.itemWin:refresh()
 	end,
 	draw=|client,state|do
@@ -688,7 +691,8 @@ Client.dropItemCmdState={
 		},
 	},
 	enter=|client,state|do
-		client.itemWin:setPos(vec2(1,1))
+		--client.itemWin:setPos(vec2(1,1))
+		client.itemWin:setPos(vec2(math.floor(ui.size.x/2), 1))
 		client.itemWin:refresh()
 	end,
 	draw=|client,state|do
@@ -705,7 +709,7 @@ Client.playerCmdState={
 		ok=makeCmdWindowChooseCursor'playerWin',
 	},
 	enter=|client,state|do
-		client.playerWin:setPos(vec2(client.statWin.border.max.x+3, client.statWin.border.min.y+1))
+		client.playerWin:setPos(vec2(client.armyWin.border.min.x+1, client.armyWin.border.min.y+1))
 	end,
 	draw=|client,state|do
 		client.playerWin:draw()
@@ -723,7 +727,7 @@ Client.armyCmdState={
 	enter=|client, state|do
 		refreshWinPlayers(client)
 		client.statWin:refresh()
-		client.armyWin:setPos(vec2(client.statWin.border.max.x+1, client.statWin.border.min.y))
+		client.armyWin:setPos(vec2(1, 1))
 		client.armyWin:refresh()
 		game.paused=true
 	end,
@@ -789,6 +793,7 @@ Client.mapOptionsCmdState={
 		down=makeCmdWindowMoveCursor'mapOptionsWin',
 		right=makeCmdWindowChooseCursor'mapOptionsWin',
 		ok=makeCmdWindowChooseCursor'mapOptionsWin',
+		menu=cmdPopState,
 	},
 	enter=|client, state|do
 		client.mapOptionsWin:setPos(vec2(1,1))
