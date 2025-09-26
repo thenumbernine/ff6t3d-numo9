@@ -818,6 +818,42 @@ Client.mainCmdState={
 			flip()	-- wait one frame for btnp to stop
 			cmd.exec(client, cmd, 'menu')
 		end
+		
+		if ent.onground and btnp'b' then
+			ent.jumpTime = time()
+		end
+
+		if ent.jumpTime then
+			local jumpDuration = .0334
+			local jumpAccel = 10 * dt
+			if time() < ent.jumpTime + jumpDuration and btn'b' then
+				ent.vel.z += jumpAccel
+			else
+				ent.jumpTime = nil
+			end
+		end
+	
+		-- ok here's me doing falling, just for the client
+		-- TODO this somewhere else and maybe for more things
+		local grav = -2 * dt
+		ent.vel.z += grav
+		ent.onground = false
+		ent.pos.z += ent.vel.z
+		if ent.pos.z < 0 then
+			ent.pos.z = 0
+			ent.vel.z = 0
+			ent.onground = true
+		else
+			-- TODO ... do we bother tri collide with the voxel mesh?
+			-- or store a single slope plane?
+			-- should I save the solid-side info in the mesh3d?
+			local blockType = stage:getBlockType(ent.pos)
+			if blockType and blockType.solid then
+				ent.pos.z = math.ceil(ent.pos.z)
+				ent.vel.z = 0
+				ent.onground = true
+			end
+		end
 	end,
 	--]]
 }
@@ -1020,7 +1056,7 @@ Client.render=|:|do
 		else
 			src = self.army.leader.pos
 		end
-		view.center:set(src.x, src.y, 0)
+		view.center:set(src:unpack())
 	end
 	view:setup()
 

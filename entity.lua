@@ -155,6 +155,7 @@ Entity=class{
 		self.dirIndex = args.dirIndex or dirIndexForName.down
 		self.walking = false
 		self.pos = vec3()
+		self.vel = vec3()	-- so far only used for jumping/falling
 		self.lastpos = vec3()
 		self:setPos(args!.pos)
 		setFieldsByRange(self,self.statFields)
