@@ -1,14 +1,14 @@
 # quad
-# yz plane, side x+
-# vtxs: {64} x [-64,64]^2
+# yz plane, side nearly x+
+# vtxs: {63} x [-64,64]^2
 # texcoords: (16x16)/256
 mtllib mesh3d.mtl
 usemtl m
 # x+
-v 64 64 -64
-v 64 -64 -64
-v 64 -64 64
-v 64 64 64
+v 63 64 -64
+v 63 -64 -64
+v 63 -64 64
+v 63 64 64
 # x+
 vt 0.060546875 0.060546875
 vt 0.001953125 0.060546875

@@ -42,9 +42,9 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 7 = slope like #5 but half high (z from -1/2 to 0)
 8 = solid half on bottom, slope on top.
 9 = cube like #4 but xy edge clipped at y=1/2-x
-10 = quad on yz plane, fixed to the x+ side ... basically just the x+ face of our cubes.  good for fences.
+10 = quad on yz plane, fixed to the x+ side ... basically just the x+ face of our cubes but not quite along x+ so it doesn't occlude.  good for fences.
 	- hmm TODO this is for fences ... how to do them with collision ... maybe they should be voxel-centered after all ...
-11 = cube with top = 16x16 texcoords, sides = v+16, bottom = v+0 (same as top)
+11 = barrel.  rounded cube with top = 16x16 texcoords, sides = v+16, bottom = v+0 (same as top)
 
 ## voxelmaps:
 
