@@ -44,7 +44,8 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 9 = cube like #4 but xy edge clipped at y=1/2-x
 10 = quad on yz plane, fixed to the x+ side ... basically just the x+ face of our cubes.  good for fences.
 	- hmm TODO this is for fences ... how to do them with collision ... maybe they should be voxel-centered after all ...
-	
+11 = cube with top = 16x16 texcoords, sides = v+16, bottom = v+0 (same as top)
+
 ## voxelmaps:
 
 0 = sabin's house
