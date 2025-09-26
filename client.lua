@@ -1084,7 +1084,7 @@ end
 Client.render=|:|do
 	local view = self.view
 
-	cls(colors.black)
+	cls(0xd5)	-- colors.black)
 	matident()
 
 	-- TODO change input to 3D

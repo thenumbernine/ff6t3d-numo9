@@ -80,5 +80,5 @@ Stage.buildCanStand=|:|do
 trace('got', #self.standPos, 'standPos')
 end
 
-stage = Stage{index=0}
+stage = Stage{index=1}
 stage:buildCanStand()
