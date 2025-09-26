@@ -6,7 +6,7 @@ WindowLine=class{
 	init=|:,args|do
 		if type(args) == 'string' then args = {text=args} end
 		self.text = args.text
---trace('text', self.text)		
+--trace('text', self.text)
 		self.cantSelect = args.cantSelect
 		self.onSelect = args.onSelect
 	end,
@@ -267,7 +267,7 @@ StatWindow=ClientBaseWindow:subclass{
 		lines:insert('gold '..self.client.army.gold)
 
 		self:setLines(lines)
-		
+
 		self:setPos(vec2(1,10))
 		self.size.x = ui.size.x
 		self:refreshBorder()
@@ -857,7 +857,7 @@ Client.mainCmdState={
 			flip()	-- wait one frame for btnp to stop
 			cmd.exec(client, cmd, 'menu')
 		end
-		
+
 		if ent.onground and btnp'b' then
 			ent.jumpTime = time()
 		end
@@ -871,7 +871,7 @@ Client.mainCmdState={
 				ent.jumpTime = nil
 			end
 		end
-	
+
 		-- ok here's me doing falling, just for the client
 		-- TODO this somewhere else and maybe for more things
 		local grav = -2 * dt
@@ -1086,6 +1086,14 @@ Client.render=|:|do
 
 	cls(0xd5)	-- colors.black)
 	matident()
+
+	spr(
+		716 | (8 << 10),
+		0, 0, 20, 10, nil, nil, nil, nil,
+		peekw(ramaddr'screenWidth') / 160,
+		peekw(ramaddr'screenHeight') / 80
+	)
+	cls(nil, true)
 
 	-- TODO change input to 3D
 	do
