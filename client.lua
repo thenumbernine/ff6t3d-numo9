@@ -520,7 +520,27 @@ end
 local cmdInspectMove={
 	name='Move',
 	exec=|client,cmd,ch|do
-		client.inspectPos = client.inspectPos + dirForName[ch]
+		local view = client.view
+		local dirIndex = (dirIndexForName[ch] + math.round(view.destAngle / 90) - 1) & 3
+		client.inspectPos += dirForIndex[dirIndex]
+		-- move down until solid
+		while true do
+			local blockType = stage:getBlockType(client.inspectPos)
+			if blockType and not blockType.solid then
+				client.inspectPos.z -= 1
+			else
+				break
+			end
+		end
+		-- if inspect tile is solid then move it up until it's not ...
+		while true do
+			local blockType = stage:getBlockType(client.inspectPos)
+			if blockType and blockType.solid then
+				client.inspectPos.z += 1
+			else
+				break
+			end
+		end
 		refreshStatusToInspect(client)
 	end,
 }
@@ -535,7 +555,7 @@ Client.inspectCmdState={
 		ok=cmdPopState,
 	},
 	enter=|client, state|do
-		client.inspectPos=client.army.leader.pos:clone()
+		client.inspectPos = client.army.leader.pos:clone():floor()
 		client.statWin:setPos(vec2(1,1))
 		refreshStatusToInspect(client)
 	end,
@@ -543,8 +563,8 @@ Client.inspectCmdState={
 		if (time() * 10) % 2 < 1 then
 			local x,y,z = client.inspectPos:unpack()
 			matpush()
-			mattrans(x * 16, y * 16, z * 16)
-			rect(0, 0, 16, 16, 12)
+			mattrans(x * 16, y * 16, z * 16 + 1)
+			rect(0, 0, 16, 16, colors.white)
 			matpop()
 		end
 	end,
@@ -708,7 +728,9 @@ local cmdRecruit={
 		if #client.army.ents >= Client.maxArmySize then
 			log("party is full")
 		else
-			local pos = client.army.leader.pos + dirForName[ch]
+			local view = client.view
+			local dirIndex = (dirIndexForName[ch] + math.round(view.destAngle / 90) - 1) & 3
+			local pos = client.army.leader.pos + dirForIndex[dirIndex]
 			if stage.bbox:contains(pos) then
 				local armies=table()
 				for _,ent in ipairs(entsAtPos(pos)) do
