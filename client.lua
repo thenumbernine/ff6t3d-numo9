@@ -536,8 +536,8 @@ local cmdInspectMove={
 		and client.inspectPos.y < stage.size.y
 		then
 			-- move down until solid
-			while true do
-				local blockType = stage:getBlockType(client.inspectPos)
+			while client.inspectPos.z > 0 do
+				local blockType = stage:getBlockType(client.inspectPos:unpack())
 				if blockType and not blockType.solid then
 					client.inspectPos.z -= 1
 				else
@@ -545,8 +545,8 @@ local cmdInspectMove={
 				end
 			end
 			-- if inspect tile is solid then move it up until it's not ...
-			while true do
-				local blockType = stage:getBlockType(client.inspectPos)
+			while client.inspectPos.z <= stage.size.z do
+				local blockType = stage:getBlockType(client.inspectPos:unpack())
 				if blockType and blockType.solid then
 					client.inspectPos.z += 1
 				else
@@ -576,10 +576,37 @@ Client.inspectCmdState={
 	draw3D=|client, state|do
 		if (time() * 10) % 2 < 1 then
 			local x,y,z = client.inspectPos:unpack()
-			matpush()
-			mattrans(x * 16, y * 16, z * 16 + 1)
-			rect(0, 0, 16, 16, colors.white)
-			matpop()
+			local block = stage:getBlock(x,y,z-1)
+			local zLL, zLR, zRL, zRR = 0, 0, 0, 0
+			if block then
+				local meshIndex = (block >> 10) & 0x1ffff
+				local rotZ = (block >> 27) & 3
+				local rotY = (block >> 29) & 3
+				local rotX = (block >> 31) & 1
+				if rotX == 0 and rotY == 0 then
+					local p = voxelPlanes[meshIndex]
+					if p then
+						local nx, ny, nz = p.n:unpack()
+						for i=0,rotZ-1 do
+							nx, ny = -ny, nx
+						end					
+						-- a x + b y + c z + d = 0
+						-- z = -(a x + b y + d) / c
+						zLL = -(nx * -.5 + ny * -.5 + p.negDist) / nz
+						zRL = -(nx *  .5 + ny * -.5 + p.negDist) / nz
+						zLR = -(nx * -.5 + ny *  .5 + p.negDist) / nz
+						zRR = -(nx *  .5 + ny *  .5 + p.negDist) / nz
+					end
+				end
+			end
+			tri3d(
+				(x + 0) * 16, (y + 0) * 16, (z - .5 + zLL) * 16 + 1,
+				(x + 1) * 16, (y + 0) * 16, (z - .5 + zRL) * 16 + 1,
+				(x + 1) * 16, (y + 1) * 16, (z - .5 + zRR) * 16 + 1, colors.white)
+			tri3d(
+				(x + 1) * 16, (y + 1) * 16, (z - .5 + zRR) * 16 + 1,
+				(x + 0) * 16, (y + 1) * 16, (z - .5 + zLR) * 16 + 1,
+				(x + 0) * 16, (y + 0) * 16, (z - .5 + zLL) * 16 + 1, colors.white)
 		end
 	end,
 	draw=|client, state|do
@@ -847,7 +874,7 @@ Client.mainCmdState={
 			ent.walking = true
 		end
 		if ent.walking then
-			local blockType = stage:getBlockType(newpos)
+			local blockType = stage:getBlockType(newpos:unpack())
 			if blockType and not blockType.solid then
 				ent.pos:set(newpos)
 			end
@@ -886,7 +913,7 @@ Client.mainCmdState={
 			-- TODO ... do we bother tri collide with the voxel mesh?
 			-- or store a single slope plane?
 			-- should I save the solid-side info in the mesh3d?
-			local blockType = stage:getBlockType(ent.pos)
+			local blockType = stage:getBlockType(ent.pos:unpack())
 			if blockType and blockType.solid then
 				ent.pos.z = math.ceil(ent.pos.z)
 				ent.vel.z = 0

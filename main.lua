@@ -19,7 +19,6 @@ math.randomseed(tstamp())
 --#include vec/box3.lua
 --#include numo9/matstack.lua
 --#include numo9/screen.lua
---#include anim.lua
 
 --mode(42)	-- 16:9 480x270x8bpp-indexed
 mode(255)	-- native-resolution mode
@@ -73,6 +72,8 @@ con={
 	end,
 }
 
+--#include anim.lua
+--#include voxelplanes.lua
 --#include log.lua
 --#include stage.lua
 --#include battle.lua

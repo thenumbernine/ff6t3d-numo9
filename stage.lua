@@ -15,12 +15,12 @@ function Stage:init(args)
 	self.bbox = box3(vec3(0,0,0), self.size-1)	-- TODO this is only for floor()'d coordinates, not float ones
 end
 
-function Stage:getBlock(pos)
-	return vget(self.index, pos.x, pos.y, pos.z)
+function Stage:getBlock(x, y, z)
+	return vget(self.index, x, y, z)
 end
 
-function Stage:getBlockType(pos)
-	return blockTypes[self:getBlock(pos)] or blockTypes.wall
+function Stage:getBlockType(x, y, z)
+	return blockTypes[self:getBlock(x, y, z)] or blockTypes.wall
 end
 
 Stage.floodFillTiles=|:, pos, bbox|do
@@ -53,14 +53,14 @@ end
 -- TODO should I allow tiles above the top to be walkable?
 Stage.canStand=|:, pos| do
 	if not self.bbox:contains(pos) then return false end
-	local blockType = self:getBlockType(pos)
+	local blockType = self:getBlockType(pos:unpack())
 	if blockType and blockType.solid then return false end	-- blocked
 	local posBeneath = pos - vec3(0,0,1)
 	if not self.bbox:contains(posBeneath) then
 		-- treat oob beneath as solid
 		return true
 	end
-	local blockBeneath = self:getBlockType(posBeneath)
+	local blockBeneath = self:getBlockType(posBeneath:unpack())
 	return blockBeneath and blockBeneath.solid
 end
 

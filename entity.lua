@@ -80,7 +80,7 @@ trace'pathSearchToPoint'
 			if bbox:contains(newstate.pos)
 			and stage.bbox:contains(newstate.pos)
 			then
-				local blockType = stage:getBlockType(newstate.pos)
+				local blockType = stage:getBlockType(newstate.pos:unpack())
 				if not (blockType and blockType.solid) then
 					local blocked
 					for _,ent in ipairs(entsAtPos(newstate.pos)) do
@@ -256,7 +256,7 @@ Entity=class{
 		end
 		newpos:clamp(stage.bbox)
 
-		local blockType = stage:getBlockType(newpos)
+		local blockType = stage:getBlockType(newpos:unpack())
 		if not blockType or blockType.solid then return end
 
 		for _,ent in ipairs(entsAtPos(newpos)) do

@@ -104,7 +104,7 @@ local planesForBlocks = table.wrapfor(path:dir())
 		out:write('\t['..meshIndex..'] = ')
 		if bestP then
 --print('best plane', bestP)
-			out:write('{n='..bestP.n..', negDist='..bestP.negDist..'}')
+			out:write('{n=vec3('..bestP.n.x..', '..bestP.n.y..', '..bestP.n.z..'), negDist='..bestP.negDist..'}')
 		else
 			out:write('nil')
 		end
