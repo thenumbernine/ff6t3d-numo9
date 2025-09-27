@@ -589,7 +589,7 @@ Client.inspectCmdState={
 						local nx, ny, nz = p.n:unpack()
 						for i=0,rotZ-1 do
 							nx, ny = -ny, nx
-						end					
+						end
 						-- a x + b y + c z + d = 0
 						-- z = -(a x + b y + d) / c
 						zLL = -(nx * -.5 + ny * -.5 + p.negDist) / nz
@@ -910,12 +910,33 @@ Client.mainCmdState={
 			ent.vel.z = 0
 			ent.onground = true
 		else
-			-- TODO ... do we bother tri collide with the voxel mesh?
-			-- or store a single slope plane?
-			-- should I save the solid-side info in the mesh3d?
-			local blockType = stage:getBlockType(ent.pos:unpack())
+			-- single-slope collision
+			-- TODO wall collision vs walk collision ...
+			local block = stage:getBlock(ent.pos:unpack())
+			local blockType = blockTypes[block] or blockTypes.wall
 			if blockType and blockType.solid then
-				ent.pos.z = math.ceil(ent.pos.z)
+				local meshIndex = (block >> 10) & 0x1ffff
+				local rotZ = (block >> 27) & 3
+				local rotY = (block >> 29) & 3
+				local rotX = (block >> 31) & 1
+				local p
+				if rotX == 0 and rotY == 0 then
+					p = voxelPlanes[meshIndex]
+				end
+-- [[
+				if p then
+					local nx, ny, nz = p.n:unpack()
+					for i=0,rotZ-1 do
+						nx, ny = -ny, nx
+					end
+					local fx = ent.pos.x - math.floor(ent.pos.x) - .5
+					local fy = ent.pos.y - math.floor(ent.pos.y) - .5
+					local fz = - (nx * fx + ny * fy + p.negDist) / nz
+					ent.pos.z = math.floor(ent.pos.z) + fz + .5
+--]] if false then
+				else
+					ent.pos.z = math.ceil(ent.pos.z)
+				end
 				ent.vel.z = 0
 				ent.onground = true
 			end
