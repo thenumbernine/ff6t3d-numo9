@@ -52,6 +52,13 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 1 = thamasa
 2 = orbonne monestary but whoops I erased it so I gotta dig it out of github history
 
+# utilities:
+
+`reset.sh`
+- flushes the `code.lua` from any amalgamation of a `n9a x` command that might have been used for debugging
+- resets meshes from their `meshes-with-comments/` version. 
+- rebuilds the `voxelplanes.lua` file using the `regen-voxelplanes.rua` script (`.rua` is the lua-langfix extension).
+
 # todo/bugs
 
 - walk up slopes.
