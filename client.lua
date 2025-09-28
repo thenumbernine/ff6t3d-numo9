@@ -578,24 +578,25 @@ Client.inspectCmdState={
 	draw3D=|client, state|do
 		if (time() * 10) % 2 < 1 then
 			local x,y,z = client.inspectPos:unpack()
-			z -= 1 
+			z -= 1
 			local a,b,c,d = stage:getBlockSurfacePlane(x,y,z)
-			if a then	--otherwise this was a non-solid block
-				-- a x + b y + c z + d = 0
-				-- z = -(a x + b y + d) / c
-				local zLL = -(a * -.5 + b * -.5 + d) / c
-				local zRL = -(a *  .5 + b * -.5 + d) / c
-				local zLR = -(a * -.5 + b *  .5 + d) / c
-				local zRR = -(a *  .5 + b *  .5 + d) / c
-				tri3d(
-					(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + epsilon) * 16,
-					(x + 1) * 16, (y + 0) * 16, (z + .5 + zRL + epsilon) * 16,
-					(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + epsilon) * 16, colors.white)
-				tri3d(
-					(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + epsilon) * 16,
-					(x + 0) * 16, (y + 1) * 16, (z + .5 + zLR + epsilon) * 16,
-					(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + epsilon) * 16, colors.white)
+			if not a then
+				a,b,c,d = 0,0,1,-.5	-- default to z+ plane
 			end
+			-- a x + b y + c z + d = 0
+			-- z = -(a x + b y + d) / c
+			local zLL = -(a * -.5 + b * -.5 + d) / c
+			local zRL = -(a *  .5 + b * -.5 + d) / c
+			local zLR = -(a * -.5 + b *  .5 + d) / c
+			local zRR = -(a *  .5 + b *  .5 + d) / c
+			tri3d(
+				(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + epsilon) * 16,
+				(x + 1) * 16, (y + 0) * 16, (z + .5 + zRL + epsilon) * 16,
+				(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + epsilon) * 16, colors.white)
+			tri3d(
+				(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + epsilon) * 16,
+				(x + 0) * 16, (y + 1) * 16, (z + .5 + zLR + epsilon) * 16,
+				(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + epsilon) * 16, colors.white)
 		end
 	end,
 	draw=|client, state|do
@@ -896,7 +897,7 @@ Client.mainCmdState={
 					-- then walk up the slope
 					-- if we're above stepHeight then ignore
 					-- if we're below stepHeight then block
-trace('oldZ', oldZ, 'newZ', newZ, 'planeZ', z)					
+--trace('oldZ', oldZ, 'newZ', newZ, 'planeZ', z)
 					if newZ > z then
 						-- we are over the slope, then we are fine
 						ent.pos:set(newX, newY, newZ)
