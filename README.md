@@ -45,6 +45,8 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 10 = quad on yz plane, fixed to the x+ side ... basically just the x+ face of our cubes but not quite along x+ so it doesn't occlude.  good for fences.
 	- hmm TODO this is for fences ... how to do them with collision ... maybe they should be voxel-centered after all ...
 11 = barrel.  rounded cube with top = 16x16 texcoords, sides = v+16, bottom = v+0 (same as top)
+12 = half-high wedge for the tops of houses
+	- this is a classic example where no plane of the mesh represents the surface plane (which should be (0,0,1,0)
 
 ## voxelmaps:
 
