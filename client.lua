@@ -562,6 +562,30 @@ local cmdInspectMove={
 	end,
 }
 
+-- expects input to be integer'd
+hiliteTileSurface = |x,y,z, color| do
+	color = color or colors.white
+	local a,b,c,d = stage:getBlockSurfacePlane(x,y,z)
+	if not a then
+		-- default to z+ plane ...
+		-- ... but this is only hit for empty tiles right? in that case ... ?
+		a,b,c,d = 0,0,1,-.5
+	end
+	-- a x + b y + c z + d = 0
+	-- z = -(a x + b y + d) / c
+	local zLL = -(a * -.5 + b * -.5 + d) / c
+	local zRL = -(a *  .5 + b * -.5 + d) / c
+	local zLR = -(a * -.5 + b *  .5 + d) / c
+	local zRR = -(a *  .5 + b *  .5 + d) / c
+	tri3d(
+		(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + 1e-2) * 16,
+		(x + 1) * 16, (y + 0) * 16, (z + .5 + zRL + 1e-2) * 16,
+		(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16, color)
+	tri3d(
+		(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16,
+		(x + 0) * 16, (y + 1) * 16, (z + .5 + zLR + 1e-2) * 16,
+		(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + 1e-2) * 16, color)
+end
 
 Client.inspectCmdState={
 	cmds={
@@ -578,25 +602,7 @@ Client.inspectCmdState={
 	draw3D=|client, state|do
 		if (time() * 10) % 2 < 1 then
 			local x,y,z = client.inspectPos:unpack()
-			z -= 1
-			local a,b,c,d = stage:getBlockSurfacePlane(x,y,z)
-			if not a then
-				a,b,c,d = 0,0,1,-.5	-- default to z+ plane
-			end
-			-- a x + b y + c z + d = 0
-			-- z = -(a x + b y + d) / c
-			local zLL = -(a * -.5 + b * -.5 + d) / c
-			local zRL = -(a *  .5 + b * -.5 + d) / c
-			local zLR = -(a * -.5 + b *  .5 + d) / c
-			local zRR = -(a *  .5 + b *  .5 + d) / c
-			tri3d(
-				(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + epsilon) * 16,
-				(x + 1) * 16, (y + 0) * 16, (z + .5 + zRL + epsilon) * 16,
-				(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + epsilon) * 16, colors.white)
-			tri3d(
-				(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + epsilon) * 16,
-				(x + 0) * 16, (y + 1) * 16, (z + .5 + zLR + epsilon) * 16,
-				(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + epsilon) * 16, colors.white)
+			hiliteTileSurface(x,y,z-1)
 		end
 	end,
 	draw=|client, state|do

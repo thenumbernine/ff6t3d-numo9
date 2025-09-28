@@ -368,6 +368,13 @@ Entity=class{
 	draw=|:,client|do
 		local view = client.view
 
+if self.showTiles then
+	for _,tile in ipairs(self.showTiles) do
+		local x,y,z = tile:unpack()
+		hiliteTileSurface(x,y,z-1)
+	end
+end
+
 		local x,y,z = self.pos:unpack()
 
 		matpush()

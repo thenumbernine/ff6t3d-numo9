@@ -4,6 +4,7 @@ blockTypes = {
 		solid = true,
 	},
 	treeTop = {
+		solid = true,
 		cantStand = true,
 	},
 }
@@ -14,7 +15,7 @@ function Stage:init(args)
 	args ??= {}
 	self.index = args.index or 0	-- voxelmap id
 	local addr = blobaddr('voxelmap', self.index)
-	self.size = vec3(peekl(addr),peekl(addr+4),peekl(addr+8))
+	self.size = vec3(peekl(addr),peekl(addr+4),peekl(addr+8)):map(|x| tonumber(x))
 	self.bbox = box3(vec3(0,0,0), self.size-1)	-- TODO this is only for floor()'d coordinates, not float ones
 end
 
@@ -61,12 +62,43 @@ function Stage:getBlockSurfacePlane(x, y, z)
 	return nx, ny, nz, p.negDist
 end
 
+-- returns an integer 0-n for our map position, or nil for out of bounds positions
+Stage.ravelIndex=|:,x,y,z| do
+	x = math.floor(x)
+	y = math.floor(y)
+	z = math.floor(z)
+	if x < 0 or x >= self.size.x
+	or y < 0 or y >= self.size.y
+	or z < 0 or z >= self.size.z
+	then
+		return
+	end
+	return x + self.size.x * (y + self.size.y * z)
+end
+
+Stage.unravelIndex=|:,posIndex|do
+	posIndex = math.floor(posIndex)
+	if posIndex < 0 or posIndex >= self.size:product() then return end
+	local x = posIndex % self.size.x
+	posIndex -= x
+	posIndex /= self.size.x
+	local y = posIndex % self.size.y
+	posIndex -= y
+	posIndex /= self.size.y
+	local z = posIndex
+	return x, y, z
+end
+
+-- expects floor()'d input pos
 Stage.floodFillTiles=|:, pos, bbox|do
-	bbox = box3(bbox):clamp(self.bbox)
 	pos = pos:clone()
 	local positions = table{pos}
+	local posIndex = self:ravelIndex(pos:unpack())
+	if not posIndex then return positions end	-- oob = no tiles
+
+	bbox = box3(bbox):clamp(self.bbox)
 	local allpositionset = table()
-	allpositionset[tostring(pos)] = true
+	allpositionset[posIndex] = true
 	while #positions > 0 do
 		local srcpos = positions:remove(1)
 		-- TODO here include jumping (climbing) etc movements
@@ -74,18 +106,16 @@ Stage.floodFillTiles=|:, pos, bbox|do
 			local newpos = srcpos + dirForIndex[dirIndex]
 			if bbox:contains(newpos) then
 				if self:canStand(newpos) then
-					if not allpositionset[tostring(newpos)]
+					if not allpositionset[self:ravelIndex(newpos:unpack())]
 					then
 						positions:insert(newpos)
-						allpositionset[tostring(newpos)] = true
+						allpositionset[self:ravelIndex(newpos:unpack())] = true
 					end
 				end
 			end
 		end
 	end
-	return allpositionset:keys():map(|v|
-		vec3(table.unpack(string.split(v, ','):map(|x| tonumber(x))))
-	)
+	return allpositionset:keys():mapi(|posIndex| vec3(self:unravelIndex(posIndex)))
 end
 
 -- TODO should I allow tiles above the top to be walkable?

@@ -205,15 +205,19 @@ end
 Unit.checkBattle=|:|do
 	if self.battle then return end
 	local searchRadius = 3
-	local closeEnts = entsAtPositions(
-		stage:floodFillTiles(
-			self.pos,
-			box3(
-				self.pos - searchRadius,
-				self.pos + searchRadius
-			)
+	local ipos = self.pos:clone():floor()
+	local tiles = stage:floodFillTiles(
+		ipos,
+		box3(
+			ipos - searchRadius,
+			ipos + searchRadius
 		)
 	)
+
+-- debug show tiles ...
+self.showTiles = tiles
+
+	local closeEnts = entsAtPositions(tiles)
 	closeEnts = closeEnts:filter(|ent|
 		ent.canBattle
 			and not ent.dead
@@ -221,13 +225,13 @@ Unit.checkBattle=|:|do
 	)
 	if #closeEnts > 0 then
 		local battleBox = box3(
-			(self.pos - Battle.radius):floor(),
-			(self.pos + Battle.radius):floor()
+			(ipos - Battle.radius):floor(),
+			(ipos + Battle.radius):floor()
 		)
 		local armies = table()
 		local battlePositions
 		while true do
-			battlePositions = stage:floodFillTiles(self.pos, battleBox)
+			battlePositions = stage:floodFillTiles(ipos, battleBox)
 			local battleEnts = entsAtPositions(battlePositions):filter(|ent|ent.canBattle and not ent.dead)
 			local stretchedBBox
 			armies = table()
@@ -270,7 +274,7 @@ Unit.die=|:|do
 		end
 	end
 	local t = Treasure{
-		pos = self.pos,
+		pos = self.pos:clone():floor() + vec3(.5, .5, 0),
 		army = Army(),
 	}
 	if lastToDie then
