@@ -1,3 +1,6 @@
+# cylinder
+# vtxs: [-64,64]^3
+# texcoords (16x32)/256
 mtllib mesh3d.mtl
 usemtl m
 # top

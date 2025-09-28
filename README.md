@@ -47,6 +47,7 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 11 = barrel.  rounded cube with top = 16x16 texcoords, sides = v+16, bottom = v+0 (same as top)
 12 = half-high wedge for the tops of houses
 	- this is a classic example where no plane of the mesh represents the surface plane (which should be (0,0,1,0)
+13 = well.  copy of 11, half high, 40% wider, and maybe with some wood boards set up for the bucket and crank.
 
 ## voxelmaps:
 
