@@ -1268,5 +1268,5 @@ Client.render=|:|do
 
 	log:render()
 
-	text(tostring(self.army.leader.pos), 0, (UI.size.y-1)*8, colors.white)
+	--text(tostring(self.army.leader.pos), 0, (UI.size.y-1)*8, colors.white)
 end

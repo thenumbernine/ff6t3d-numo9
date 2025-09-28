@@ -3,6 +3,9 @@ blockTypes = {
 	wall = {
 		solid = true,
 	},
+	treeTop = {
+		cantStand = true,
+	},
 }
 
 Stage = class()
@@ -20,7 +23,11 @@ function Stage:getBlock(x, y, z)
 end
 
 function Stage:getBlockType(x, y, z)
-	return blockTypes[self:getBlock(x, y, z)] or blockTypes.wall
+	local block = self:getBlock(x, y, z)
+	if block & 0x7ffffff == 0x80e then	-- mesh & tex = tree top
+		return blockTypes.treeType
+	end
+	return blockTypes[block] or blockTypes.wall
 end
 
 -- returns the `a b c d` coeffs of the plane stored in voxelPlanes associated with this block.
@@ -32,7 +39,7 @@ function Stage:getBlockSurfacePlane(x, y, z)
 	local blockType = blockTypes[block] or blockTypes.wall
 	if not blockType.solid then
 		-- empty, use no plane
-		return 
+		return
 	end
 	local meshIndex = (block >> 10) & 0x1ffff
 	local rotZ = (block >> 27) & 3
@@ -40,12 +47,12 @@ function Stage:getBlockSurfacePlane(x, y, z)
 	local rotX = (block >> 31) & 1
 	if rotX ~= 0 or rotY ~= 0 then
 		-- rotated pitch or roll, use z+ plane
-		return 0, 0, 1, -.5 
+		return 0, 0, 1, -.5
 	end
 	local p = voxelPlanes[meshIndex]
 	if not p then
 		-- solid but with no defined plane, use z+ plane
-		return 0, 0, 1, -.5 
+		return 0, 0, 1, -.5
 	end
 	local nx, ny, nz = p.n:unpack()
 	for i=0,rotZ-1 do
@@ -84,15 +91,19 @@ end
 -- TODO should I allow tiles above the top to be walkable?
 Stage.canStand=|:, pos| do
 	if not self.bbox:contains(pos) then return false end
+
 	local blockType = self:getBlockType(pos:unpack())
 	if blockType and blockType.solid then return false end	-- blocked
+
 	local posBeneath = pos - vec3(0,0,1)
 	if not self.bbox:contains(posBeneath) then
 		-- treat oob beneath as solid
 		return true
 	end
+
 	local blockBeneath = self:getBlockType(posBeneath:unpack())
-	return blockBeneath and blockBeneath.solid
+	if not blockBeneath then return end
+	return not blockBeneath.cantStand and blockBeneath.solid
 end
 
 -- TODO also build walk map
