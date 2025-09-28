@@ -23,6 +23,37 @@ function Stage:getBlockType(x, y, z)
 	return blockTypes[self:getBlock(x, y, z)] or blockTypes.wall
 end
 
+-- returns the `a b c d` coeffs of the plane stored in voxelPlanes associated with this block.
+-- also rotates the normal according to the voxel orientation
+-- if the block is not solid or has no plane then returns nothing.
+-- if the block is solid with no plane found, or if the block has been rotated on its Y or X axis, returns `0 0 1 -1/2` corresponding with the z+ plane of a [-.5, .5]^3 cube.
+function Stage:getBlockSurfacePlane(x, y, z)
+	local block = stage:getBlock(x, y, z)
+	local blockType = blockTypes[block] or blockTypes.wall
+	if not blockType.solid then
+		-- empty, use no plane
+		return 
+	end
+	local meshIndex = (block >> 10) & 0x1ffff
+	local rotZ = (block >> 27) & 3
+	local rotY = (block >> 29) & 3
+	local rotX = (block >> 31) & 1
+	if rotX ~= 0 or rotY ~= 0 then
+		-- rotated pitch or roll, use z+ plane
+		return 0, 0, 1, -.5 
+	end
+	local p = voxelPlanes[meshIndex]
+	if not p then
+		-- solid but with no defined plane, use z+ plane
+		return 0, 0, 1, -.5 
+	end
+	local nx, ny, nz = p.n:unpack()
+	for i=0,rotZ-1 do
+		nx, ny = -ny, nx
+	end
+	return nx, ny, nz, p.negDist
+end
+
 Stage.floodFillTiles=|:, pos, bbox|do
 	bbox = box3(bbox):clamp(self.bbox)
 	pos = pos:clone()

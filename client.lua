@@ -1,3 +1,5 @@
+local epsilon = 1e-7
+
 Client = class()
 Client.maxArmySize=4
 
@@ -576,37 +578,24 @@ Client.inspectCmdState={
 	draw3D=|client, state|do
 		if (time() * 10) % 2 < 1 then
 			local x,y,z = client.inspectPos:unpack()
-			local block = stage:getBlock(x,y,z-1)
-			local zLL, zLR, zRL, zRR = 0, 0, 0, 0
-			if block then
-				local meshIndex = (block >> 10) & 0x1ffff
-				local rotZ = (block >> 27) & 3
-				local rotY = (block >> 29) & 3
-				local rotX = (block >> 31) & 1
-				if rotX == 0 and rotY == 0 then
-					local p = voxelPlanes[meshIndex]
-					if p then
-						local nx, ny, nz = p.n:unpack()
-						for i=0,rotZ-1 do
-							nx, ny = -ny, nx
-						end
-						-- a x + b y + c z + d = 0
-						-- z = -(a x + b y + d) / c
-						zLL = -(nx * -.5 + ny * -.5 + p.negDist) / nz
-						zRL = -(nx *  .5 + ny * -.5 + p.negDist) / nz
-						zLR = -(nx * -.5 + ny *  .5 + p.negDist) / nz
-						zRR = -(nx *  .5 + ny *  .5 + p.negDist) / nz
-					end
-				end
+			z -= 1 
+			local a,b,c,d = stage:getBlockSurfacePlane(x,y,z)
+			if a then	--otherwise this was a non-solid block
+				-- a x + b y + c z + d = 0
+				-- z = -(a x + b y + d) / c
+				local zLL = -(a * -.5 + b * -.5 + d) / c
+				local zRL = -(a *  .5 + b * -.5 + d) / c
+				local zLR = -(a * -.5 + b *  .5 + d) / c
+				local zRR = -(a *  .5 + b *  .5 + d) / c
+				tri3d(
+					(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + epsilon) * 16,
+					(x + 1) * 16, (y + 0) * 16, (z + .5 + zRL + epsilon) * 16,
+					(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + epsilon) * 16, colors.white)
+				tri3d(
+					(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + epsilon) * 16,
+					(x + 0) * 16, (y + 1) * 16, (z + .5 + zLR + epsilon) * 16,
+					(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + epsilon) * 16, colors.white)
 			end
-			tri3d(
-				(x + 0) * 16, (y + 0) * 16, (z - .5 + zLL) * 16 + 1,
-				(x + 1) * 16, (y + 0) * 16, (z - .5 + zRL) * 16 + 1,
-				(x + 1) * 16, (y + 1) * 16, (z - .5 + zRR) * 16 + 1, colors.white)
-			tri3d(
-				(x + 1) * 16, (y + 1) * 16, (z - .5 + zRR) * 16 + 1,
-				(x + 0) * 16, (y + 1) * 16, (z - .5 + zLR) * 16 + 1,
-				(x + 0) * 16, (y + 0) * 16, (z - .5 + zLL) * 16 + 1, colors.white)
 		end
 	end,
 	draw=|client, state|do
@@ -832,6 +821,7 @@ Client.mapOptionsCmdState={
 	end,
 }
 
+local stepHeight = .5 + epsilon
 Client.mainCmdState={
 	--[[ handle button-press only ...
 	cmds={
@@ -852,33 +842,92 @@ Client.mainCmdState={
 		local walkSpeed = ent.walkSpeed * dt
 		ent.walking = false
 		local view = client.view
-		local newpos = ent.pos:clone()
+		local oldX, oldY, oldZ = ent.pos:unpack()
+		local newX, newY, newZ = oldX, oldY, oldZ
 		if btn'up' then
 			ent.dirIndex = (dirIndexForName.up + math.round(view.destAngle / 90) - 1) & 3
-			newpos += walkSpeed * dirForIndex[ent.dirIndex]
+			local dir = dirForIndex[ent.dirIndex]
+			newX += walkSpeed * dir.x
+			newY += walkSpeed * dir.y
 			ent.walking = true
 		end
 		if btn'down' then
 			ent.dirIndex = (dirIndexForName.down + math.round(view.destAngle / 90) - 1) & 3
-			newpos += walkSpeed * dirForIndex[ent.dirIndex]
+			local dir = dirForIndex[ent.dirIndex]
+			newX += walkSpeed * dir.x
+			newY += walkSpeed * dir.y
 			ent.walking = true
 		end
 		if btn'left' then
 			ent.dirIndex = (dirIndexForName.left + math.round(view.destAngle / 90) - 1) & 3
-			newpos += walkSpeed * dirForIndex[ent.dirIndex]
+			local dir = dirForIndex[ent.dirIndex]
+			newX += walkSpeed * dir.x
+			newY += walkSpeed * dir.y
 			ent.walking = true
 		end
 		if btn'right' then
 			ent.dirIndex = (dirIndexForName.right + math.round(view.destAngle / 90) - 1) & 3
-			newpos += walkSpeed * dirForIndex[ent.dirIndex]
+			local dir = dirForIndex[ent.dirIndex]
+			newX += walkSpeed * dir.x
+			newY += walkSpeed * dir.y
 			ent.walking = true
 		end
+
+		local ioldX, ioldY, ioldZ = math.floor(oldX), math.floor(oldY), math.floor(oldZ)
+		local inewX, inewY, inewZ = math.floor(newX), math.floor(newY), math.floor(newZ)
+
+		-- TODO move one dimension at a time, so we don't jump through diagonals?
+		-- or should we walk back integration to find the dt of collision, more difficult...
 		if ent.walking then
-			local blockType = stage:getBlockType(newpos:unpack())
-			if blockType and not blockType.solid then
-				ent.pos:set(newpos)
+			-- horitontal movement
+			-- if we touch a new block
+			if inewX ~= ioldX or inewY ~= ioldY then
+				-- then test its solid
+				-- if it's solid then get its slope
+				local a,b,c,d = stage:getBlockSurfacePlane(inewX, inewY, inewZ)
+				if a then
+					-- get [-.5, .5]^2 coord relative to voxel center
+					local fx = newX - (inewX + .5)
+					local fy = newY - (inewY + .5)
+					-- find plane z for xy
+					local fz = -(a * fx + b * fy + d) / c
+					local z = fz + (inewZ + .5) + epsilon
+					-- if our position in it is within stepHeight of the slope height at our new point
+					-- then walk up the slope
+					-- if we're above stepHeight then ignore
+					-- if we're below stepHeight then block
+trace('oldZ', oldZ, 'newZ', newZ, 'planeZ', z)					
+					if newZ > z then
+						-- we are over the slope, then we are fine
+						ent.pos:set(newX, newY, newZ)
+						oldX, oldY, oldZ = newX, newY, newZ
+						ioldX, ioldY, ioldZ = inewX, inewY, inewZ
+					elseif newZ > z - stepHeight then
+						-- if we are beneath the slope then step up
+						newZ = z
+						ent.pos:set(newX, newY, newZ)
+						oldX, oldY, oldZ = newX, newY, newZ
+						ioldX, ioldY, ioldZ = inewX, inewY, inewZ
+					else
+						-- we are blocked
+						-- TODO clip vel and slide along wall
+						newX, newY, newZ = oldX, oldY, oldZ
+						inewX, inewY, inewZ = ioldX, ioldY, ioldZ
+					end
+				else
+					-- no plane means no collision and is fine
+					ent.pos:set(newX, newY, newZ)
+					oldX, oldY, oldZ = newX, newY, newZ
+					ioldX, ioldY, ioldZ = inewX, inewY, inewZ
+				end
+			else
+				-- inter-voxel walking is fine
+				ent.pos:set(newX, newY, newZ)
+				oldX, oldY, oldZ = newX, newY, newZ
+				ioldX, ioldY, ioldZ = inewX, inewY, inewZ
 			end
 		end
+
 		if btnp'x' then	-- aka cmd 'menu'
 			local cmd = makeCmdPushState('Party', Client.mapOptionsCmdState)
 			flip()	-- wait one frame for btnp to stop
@@ -905,40 +954,30 @@ Client.mainCmdState={
 		ent.vel.z += grav
 		ent.onground = false
 		ent.pos.z += ent.vel.z
+		newZ = ent.pos.z
+		inewZ = math.floor(ent.pos.z)
 		if ent.pos.z < 0 then
 			ent.pos.z = 0
 			ent.vel.z = 0
 			ent.onground = true
 		else
-			-- single-slope collision
-			-- TODO wall collision vs walk collision ...
-			local block = stage:getBlock(ent.pos:unpack())
-			local blockType = blockTypes[block] or blockTypes.wall
-			if blockType and blockType.solid then
-				local meshIndex = (block >> 10) & 0x1ffff
-				local rotZ = (block >> 27) & 3
-				local rotY = (block >> 29) & 3
-				local rotX = (block >> 31) & 1
-				local p
-				if rotX == 0 and rotY == 0 then
-					p = voxelPlanes[meshIndex]
-				end
--- [[
-				if p then
-					local nx, ny, nz = p.n:unpack()
-					for i=0,rotZ-1 do
-						nx, ny = -ny, nx
+			for dz=-1,0 do
+				local testZ = inewZ + dz
+				-- single-slope collision
+				-- TODO wall collision vs walk collision ...
+				-- TODO get surface plane of z or z-1 ?
+				local a,b,c,d = stage:getBlockSurfacePlane(inewX, inewY, testZ)
+				if a then
+					local fx = ent.pos.x - (inewX + .5)
+					local fy = ent.pos.y - (inewY + .5)
+					local fz = -(a * fx + b * fy + d) / c
+					local z = fz + (testZ + .5) + epsilon
+					if ent.pos.z < z then
+						ent.pos.z = z
+						ent.vel.z = 0
+						ent.onground = true
 					end
-					local fx = ent.pos.x - math.floor(ent.pos.x) - .5
-					local fy = ent.pos.y - math.floor(ent.pos.y) - .5
-					local fz = - (nx * fx + ny * fy + p.negDist) / nz
-					ent.pos.z = math.floor(ent.pos.z) + fz + .5
---]] if false then
-				else
-					ent.pos.z = math.ceil(ent.pos.z)
 				end
-				ent.vel.z = 0
-				ent.onground = true
 			end
 		end
 	end,
@@ -1227,4 +1266,6 @@ Client.render=|:|do
 	end
 
 	log:render()
+
+	text(tostring(self.army.leader.pos), 0, (UI.size.y-1)*8, colors.white)
 end
