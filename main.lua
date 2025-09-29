@@ -24,6 +24,8 @@ math.randomseed(tstamp())
 mode(255)	-- native-resolution mode
 --local screenSize = vec2(480, 270)
 
+local epsilon = 1e-7
+
 colors = {
 	clear = 0,
 	black = 1,

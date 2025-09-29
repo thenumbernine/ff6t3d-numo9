@@ -1,5 +1,3 @@
-local epsilon = 1e-7
-
 Client = class()
 Client.maxArmySize=4
 

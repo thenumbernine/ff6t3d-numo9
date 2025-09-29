@@ -120,20 +120,43 @@ end
 
 -- TODO should I allow tiles above the top to be walkable?
 Stage.canStand=|:, pos| do
-	if not self.bbox:contains(pos) then return false end
+	local x,y,z = pos:unpack()
+	if not self.bbox:contains(x,y,z) then return false end
 
-	local blockType = self:getBlockType(pos:unpack())
-	if blockType and blockType.solid then return false end	-- blocked
+	local blockType = self:getBlockType(x,y,z)
+	if blockType then
+		if blockType.solid and not blockType.cantStand then
+			local a,b,c,d = stage:getBlockSurfacePlane(x,y,z)
+			-- if pos's voxel has a plane ...
+			if a then
+				-- then if the block above us is solid then this is no good
+				local blockAbove = self:getBlockType(x, y, z+1)
+				if blockAbove and blockAbove.solid then return false end
 
-	local posBeneath = pos - vec3(0,0,1)
-	if not self.bbox:contains(posBeneath) then
+				-- then if it's not above the z+ plane then we're still good
+				-- otherwise it is solid, try the next tile up
+				if c * .5 + d  < epsilon then return true end
+				-- fall through to test the block beneath us
+				--return c * .5 + d < epsilon
+				--return c * .5 + d < .5 - epsilon
+				-- we have a plane but it's low so we can stand on this tile (maybe?)
+
+				-- or just rely on a fully solid block's z+ plane to just push us up or something idk
+				--return true
+			end
+		end	-- blocked
+	end
+
+	if not self.bbox:contains(x, y, z-1) then
 		-- treat oob beneath as solid
 		return true
 	end
 
-	local blockBeneath = self:getBlockType(posBeneath:unpack())
+	local blockBeneath = self:getBlockType(x, y, z-1)
 	if not blockBeneath then return end
-	return not blockBeneath.cantStand and blockBeneath.solid
+	if blockBeneath.cantStand then return false end
+
+	return blockBeneath.solid
 end
 
 -- TODO also build walk map
