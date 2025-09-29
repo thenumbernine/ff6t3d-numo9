@@ -206,6 +206,11 @@ Unit.checkBattle=|:|do
 	if self.battle then return end
 	local searchRadius = 3
 	local ipos = self.pos:clone():floor()
+
+-- only check every time we step on a new tile
+if ipos == self.showTilePos then return end
+self.showTilePos = ipos
+
 	local tiles = stage:floodFillTiles(
 		ipos,
 		box3(
