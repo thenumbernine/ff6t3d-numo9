@@ -49,6 +49,9 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 	- this is a classic example where no plane of the mesh represents the surface plane (which should be (0,0,1,0)
 13 = well.  copy of 11, half high, 40% wider, and maybe with some wood boards set up for the bucket and crank.
 
+TODO maybe ... cube like 0 except with no z- face.  great for optimizing bottom-borders where you never plan to see the bottom.
+either that or should I give all voxelmaps this flag, for which sides to occlude?
+
 ## voxelmaps:
 
 0 = sabin's house

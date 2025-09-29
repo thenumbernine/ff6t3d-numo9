@@ -526,7 +526,7 @@ local refreshStatusToInspect=|client|do
 	end
 end
 
-local cmdInspectMove={
+local cmdInspectMove = {
 	name='Move',
 	exec=|client,cmd,ch|do
 		local view = client.view
@@ -564,6 +564,8 @@ local cmdInspectMove={
 
 -- expects input to be integer'd
 hiliteTileSurface = |x,y,z, color| do
+	blend(1)	-- average
+	--blend(5)	-- average with constant color
 	color = color or colors.white
 	local a,b,c,d = stage:getBlockSurfacePlane(x,y,z)
 	if not a then
@@ -585,6 +587,7 @@ hiliteTileSurface = |x,y,z, color| do
 		(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16,
 		(x + 0) * 16, (y + 1) * 16, (z + .5 + zLR + 1e-2) * 16,
 		(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + 1e-2) * 16, color)
+	blend(-1)
 end
 
 Client.inspectCmdState={
@@ -995,7 +998,7 @@ local cmdAttack={
 	name='Attack',
 	exec=|client, cmd, ch|do
 		local dirIndex = (dirIndexForName[ch]  + math.round(client.view.destAngle / 90) - 1) & 3
-		client.army!.currentEnt:attackDir(dirIndex)
+		client.army.currentEnt:attackDir(dirIndex)
 		client:popState()
 	end,
 }
@@ -1036,6 +1039,8 @@ local cmdMoveDone={
 	end,
 }
 
+-- TODO instead of controller-based movement
+--  have it FFT style where you select all possible squares to move on.
 Client.battleMoveCmdState={
 	cmds={
 		up=cmdMove,

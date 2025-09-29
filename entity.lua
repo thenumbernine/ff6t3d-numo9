@@ -1,5 +1,6 @@
 -- TODO might have to switch this to a bbox touching routine
 -- TODO cache ents per tile? cache only tiles used?
+-- TODO include tile+- 1 for non-cube voxels?
 entsAtPos=|pos|do
 	local x = math.floor(pos.x)
 	local y = math.floor(pos.y)
@@ -328,8 +329,7 @@ Entity=class{
 		self.acted = true
 		self.dirIndex = dirIndex
 		if self.movesLeft ~= self:stat'move' then self.movesLeft = 0 end
-		assert.index(self, 'battle')
-		assert.eq(self.battle.currentEnt, self)
+		assert.eq(self!.battle.currentEnt, self)
 		local newpos = self.pos + dirForIndex![dirIndex]
 		newpos:clamp(self.battle.bbox)
 		for _,other in ipairs(entsAtPos(newpos)) do

@@ -211,6 +211,9 @@ Unit.checkBattle=|:|do
 if ipos == self.showTilePos then return end
 self.showTilePos = ipos
 
+	-- TODO don't use floodFillTiles to determine movement
+	--  use the entity's movement-tiles
+	-- but I don't cache those ... hmm ...
 	local tiles = stage:floodFillTiles(
 		ipos,
 		box3(
