@@ -368,12 +368,17 @@ Entity=class{
 	draw=|:,client|do
 		local view = client.view
 
+--[[ TODO debugging, or merge this with battle stuff?
 if self.showTiles then
+	blend(1)	-- average
+	--blend(5)	-- average with constant color
 	for _,tile in ipairs(self.showTiles) do
 		local x,y,z = tile:unpack()
 		hiliteTileSurface(x,y,z-1)
 	end
+	blend(-1)
 end
+--]]
 
 		local x,y,z = self.pos:unpack()
 

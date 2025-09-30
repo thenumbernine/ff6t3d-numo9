@@ -562,8 +562,6 @@ local cmdInspectMove = {
 
 -- expects input to be integer'd
 hiliteTileSurface = |x,y,z, color| do
-	blend(1)	-- average
-	--blend(5)	-- average with constant color
 	color = color or colors.white
 	local a,b,c,d = stage:getBlockSurfacePlane(x,y,z)
 	if not a then
@@ -585,7 +583,6 @@ hiliteTileSurface = |x,y,z, color| do
 		(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16,
 		(x + 0) * 16, (y + 1) * 16, (z + .5 + zLR + 1e-2) * 16,
 		(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + 1e-2) * 16, color)
-	blend(-1)
 end
 
 Client.inspectCmdState={
@@ -1208,10 +1205,12 @@ Client.render=|:|do
 	map(0, 0, 32, 32, 0, 0, 0, true, 8)
 	--]]
 	-- [[
-	matpush()
-	matscale(16, 16, 16)
-	voxelmap(stage.index, 8)
-	matpop()
+	if not hideVoxelMap then
+		matpush()
+		matscale(16, 16, 16)
+		voxelmap(stage.index, 8)
+		matpop()
+	end
 	--]]
 
 	for _,ent in ipairs(ents) do
@@ -1225,6 +1224,64 @@ Client.render=|:|do
 	if self.cmdstate and self.cmdstate.draw3D then
 		self.cmdstate.draw3D(self, self.cmdstate)
 	end
+	
+-- [[ debug final pass show all the stand tiles as wireframe 
+	if self.army.leader then
+		local color = colors.white
+		blend(1)	-- average
+		--blend(5)	-- average with constant color
+		--cls(nil, true)	-- without depth testing?
+		local cx, cy, cz = self.army.leader.pos:unpack()
+		cx = math.floor(cx)
+		cy = math.floor(cy)
+		cz = math.floor(cz)
+		local radius = 3
+		for x = math.max(0, cx - radius), math.min(cx + radius, stage.size.x-1) do
+			for y = math.max(0, cy - radius), math.min(cy + radius, stage.size.y-1) do
+				for z = math.max(0, cz - radius), math.min(cz + radius, stage.size.z-1) do
+					if stage:canStand(x,y,z) then
+						local a,b,c,d = stage:getBlockSurfacePlane(x,y,z)
+						if not a then
+							-- if 'a' has no plane... does that mean it's empty?
+							-- then I should default to z- plane ...
+							a,b,c,d = 0,0,1,.5
+						end
+
+						-- a x + b y + c z + d = 0
+						-- z = -(a x + b y + d) / c
+						local zLL = -(a * -.5 + b * -.5 + d) / c
+						local zRL = -(a *  .5 + b * -.5 + d) / c
+						local zLR = -(a * -.5 + b *  .5 + d) / c
+						local zRR = -(a *  .5 + b *  .5 + d) / c
+
+						line3d(
+							(x    ) * 16, (y    ) * 16, (z + .5 + zLL + 1e-2) * 16,
+							(x + 1) * 16, (y    ) * 16, (z + .5 + zRL + 1e-2) * 16, color)
+						line3d(
+							(x + 1) * 16, (y    ) * 16, (z + .5 + zRL + 1e-2) * 16,
+							(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16, color)
+						line3d(
+							(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16,
+							(x    ) * 16, (y + 1) * 16, (z + .5 + zLR + 1e-2) * 16, color)
+						line3d(
+							(x    ) * 16, (y + 1) * 16, (z + .5 + zLR + 1e-2) * 16,
+							(x    ) * 16, (y    ) * 16, (z + .5 + zLL + 1e-2) * 16, color)
+
+						tri3d(
+							(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + 1e-2) * 16,
+							(x + 1) * 16, (y + 0) * 16, (z + .5 + zRL + 1e-2) * 16,
+							(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16, color)
+						tri3d(
+							(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16,
+							(x + 0) * 16, (y + 1) * 16, (z + .5 + zLR + 1e-2) * 16,
+							(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + 1e-2) * 16, color)
+					end
+				end
+			end
+		end
+		blend(-1)
+	end
+--]]
 
 	matident()
 

@@ -222,8 +222,9 @@ self.showTilePos = ipos
 		)
 	)
 
--- debug show tiles ...
+--[[ debug show tiles ...
 self.showTiles = tiles
+--]]
 
 	local closeEnts = entsAtPositions(tiles)
 	closeEnts = closeEnts:filter(|ent|

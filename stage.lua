@@ -105,7 +105,7 @@ Stage.floodFillTiles=|:, pos, bbox|do
 		for dirIndex=0,3 do
 			local newpos = srcpos + dirForIndex[dirIndex]
 			if bbox:contains(newpos) then
-				if self:canStand(newpos) then
+				if self:canStand(newpos:unpack()) then
 					if not allpositionset[self:ravelIndex(newpos:unpack())]
 					then
 						positions:insert(newpos)
@@ -119,8 +119,7 @@ Stage.floodFillTiles=|:, pos, bbox|do
 end
 
 -- TODO should I allow tiles above the top to be walkable?
-Stage.canStand=|:, pos| do
-	local x,y,z = pos:unpack()
+Stage.canStand=|:, x,y,z| do
 	if not self.bbox:contains(x,y,z) then return false end
 
 	local blockType = self:getBlockType(x,y,z)
@@ -165,9 +164,8 @@ Stage.buildCanStand=|:|do
 	for k=0,self.size.z-1 do
 		for j=0,self.size.y-1 do
 			for i=0,self.size.x-1 do
-				local pos = vec3(i,j,k)
-				if self:canStand(pos) then
-					self.standPos:insert(pos)
+				if self:canStand(i,j,k) then
+					self.standPos:insert(vec3(i,j,k))
 				end
 			end
 		end
