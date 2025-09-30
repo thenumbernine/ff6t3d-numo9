@@ -101,8 +101,14 @@ battles = table()
 
 local findPos=||do
 	for try=1,100 do
-		local pos = stage.standPos:pickRandom()
-		if #entsAtPos(pos) == 0 then return pos + vec3(.5, .5, 0) end
+		local x,y,z = stage.standPos:pickRandom():unpack()
+		x += .5
+		y += .5
+		z = stage:getSurfaceZ(x,y,z)
+		local pos = vec3(x,y,z)
+		if #entsAtPos(pos) == 0 then 
+			return pos
+		end
 	end
 error'failed to find a place to stand'
 end

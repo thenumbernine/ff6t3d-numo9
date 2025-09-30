@@ -26,7 +26,7 @@ end
 function Stage:getBlockType(x, y, z)
 	local block = self:getBlock(x, y, z)
 	if block & 0x7ffffff == 0x80e then	-- mesh & tex = tree top
-		return blockTypes.treeType
+		return blockTypes.treeTop
 	end
 	return blockTypes[block] or blockTypes.wall
 end
@@ -118,47 +118,7 @@ Stage.floodFillTiles=|:, pos, bbox|do
 	return allpositionset:keys():mapi(|posIndex| vec3(self:unravelIndex(posIndex)))
 end
 
--- TODO should I allow tiles above the top to be walkable?
-Stage.canStand=|:, x,y,z| do
-	if not self.bbox:contains(x,y,z) then return false end
-
-	local blockType = self:getBlockType(x,y,z)
-	if blockType then
-		if blockType.solid and not blockType.cantStand then
-			local a,b,c,d = stage:getBlockSurfacePlane(x,y,z)
-			-- if pos's voxel has a plane ...
-			if a then
-				-- then if the block above us is solid then this is no good
-				local blockAbove = self:getBlockType(x, y, z+1)
-				if blockAbove and blockAbove.solid then return false end
-
-				-- then if it's not above the z+ plane then we're still good
-				-- otherwise it is solid, try the next tile up
-				if c * .5 + d  < epsilon then return true end
-				-- fall through to test the block beneath us
-				--return c * .5 + d < epsilon
-				--return c * .5 + d < .5 - epsilon
-				-- we have a plane but it's low so we can stand on this tile (maybe?)
-
-				-- or just rely on a fully solid block's z+ plane to just push us up or something idk
-				--return true
-			end
-		end	-- blocked
-	end
-
-	if not self.bbox:contains(x, y, z-1) then
-		-- treat oob beneath as solid
-		return true
-	end
-
-	local blockBeneath = self:getBlockType(x, y, z-1)
-	if not blockBeneath then return end
-	if blockBeneath.cantStand then return false end
-
-	return blockBeneath.solid
-end
-
--- TODO also build walk map
+-- TODO also build walk/jump map?  for battle move pathfinding later
 Stage.buildCanStand=|:|do
 	self.standPos = table()
 	for k=0,self.size.z-1 do
@@ -171,6 +131,58 @@ Stage.buildCanStand=|:|do
 		end
 	end
 trace('got', #self.standPos, 'standPos')
+end
+
+-- expects integers
+-- TODO should I allow tiles above the top to be walkable?
+Stage.canStand=|:, x,y,z| do
+	if not self.bbox:contains(x,y,z) then return z == 0 end
+
+	local blockType = self:getBlockType(x,y,z)
+	
+	-- out of bounds?
+	if not blockType then return end
+
+	if not blockType.solid then return end
+	if blockType.cantStand then return end
+	
+	local a,b,c,d = stage:getBlockSurfacePlane(x,y,z)
+	-- if pos's voxel has a plane ...
+	if not a then return end
+	
+	-- then if the block above us is solid then this is no good
+	local blockAbove = self:getBlockType(x, y, z+1)
+	if blockAbove and blockAbove.solid then return false end
+
+	return true
+end
+
+--[[
+x is float
+y is float
+z will be clamped to int to determine which tile to lookup
+the z plane on top of that tile is returned
+if the tile has no plane ...
+... should I return the z- plane?
+... should I return nothing?
+
+NOTICE the z plane *can* (and for [-.5, .5]^3 solid cubes, *will*)
+ push up into the next block.
+--]]
+Stage.getSurfaceZ=|:,x,y,z|do
+	local iz = math.floor(z)
+	if x < 0 or x >= self.size.x then return iz end
+	if y < 0 or y >= self.size.y then return iz end
+	if z < 0 or z >= self.size.z then return iz end
+	local ix = math.floor(x)
+	local iy = math.floor(y)
+	local a,b,c,d = self:getBlockSurfacePlane(x,y,z)
+	if not a then return iz end
+	local fx = x - (ix + .5)
+	local fy = y - (iy + .5)
+	local fz = -(a * fx + b * fy + d) / c
+	local z = fz + (iz + .5)
+	return z
 end
 
 stage = Stage{index=1}
