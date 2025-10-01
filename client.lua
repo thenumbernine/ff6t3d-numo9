@@ -115,6 +115,7 @@ QuitWindow = Window:subclass{
 	end,
 }
 
+local ClientBaseWindow
 ClientBaseWindow = Window:subclass{
 	init = |:,args|do
 		ClientBaseWindow.super.init(self, args)
@@ -123,7 +124,7 @@ ClientBaseWindow = Window:subclass{
 	end,
 }
 
-MoveFinishedWindow = ClientBaseWindow:subclass{
+local MoveFinishedWindow = ClientBaseWindow:subclass{
 	refresh = |:|do
 		local lines = table()
 		local solidfound
@@ -592,7 +593,7 @@ CursorCmdState.init = |:,args|do
 	local army = client!.army
 	self.ent = army.currentEnt or army!.leader
 	self.cursorPos = self.ent.standPos:clone()
-	
+
 	-- override anything
 	if args then
 		for k,v in pairs(args) do
@@ -655,7 +656,7 @@ CursorCmdState.init = |:,args|do
 	self?:onMove()
 end
 CursorCmdState.draw3D = |:|do
-	if (time() * 10) % 2 >= 1 then return end
+	--if (time() * 10) % 2 >= 1 then return end
 	local x,y,z = self.cursorPos:unpack()
 	hiliteTileSurface(x,y,z, colors.red)
 end
@@ -809,7 +810,7 @@ PlayerCmdState.init = |:, args| do
 	self.client = args!.client
 	self.win = PlayerWindow{client = self.client}
 	self.win:setPos(vec2(
-		self.client.armyWin.border.min.x+1, 
+		self.client.armyWin.border.min.x+1,
 		self.client.armyWin.border.min.y+1)
 	)
 	self.cmds = {
@@ -1047,43 +1048,38 @@ AttackCmdState.draw = |:, client|do
 end
 
 
-BattleMoveCmdFinishedState = class()
-BattleMoveCmdFinishedState.init = |:,args| do
-	self.client = args!.client
-	self.win = MoveFinishedWindow{client = self.client}
+-- a cmdstate for a window that lets you choose an option
+local WindowCmdState = class()
+WindowCmdState.init = |:, args| do
+	self.win = args!.win
 	self.cmds = {
-		up = makeCmdWindowMoveCursor(|client| self.win),
-		down = makeCmdWindowMoveCursor(|client| self.win),
-		ok = makeCmdWindowChooseCursor(|client| self.win),
+		up = makeCmdWindowMoveCursor(|| self.win),
+		down = makeCmdWindowMoveCursor(|| self.win),
+		ok = makeCmdWindowChooseCursor(|| self.win),
 	}
 end
-BattleMoveCmdFinishedState.draw = |:, client|do
+WindowCmdState.draw = |:, client|do
 	self.win:refresh()
 	self.win:draw()
 end
 
 
-local cmdMoveDone = {
-	name = 'Done',
-	exec = |cmd, client, ch|do
-		client:pushState(BattleMoveCmdFinishedState{client = client})
-	end,
-}
-
 BattleMoveCmdState = CursorCmdState:subclass{
 	init = |:, args| do
 		CursorCmdState.init(self, args)
-		
+
+trace('MoveCmd', self.cursorPos)
 		-- TODO determine movement tiles here
 		-- TODO proper movement
 		local searchRadius = 3
-		self.tiles = stage:floodFillTiles(
-			self.cursorPos,
-			box3(
-				self.cursorPos - searchRadius,
-				self.cursorPos + searchRadius
-			)
-		)
+		self.tiles = stage:calcMoveTiles{
+			start = self.cursorPos,
+			horz = 3,
+			vert = 3,
+			occludeEnemies = true,
+			armies = self.client.army.battle.armies,
+			currentArmy = self.client.army,
+		}
 	end,
 	draw3D = |:|do
 		CursorCmdState.draw3D(self)
@@ -1091,32 +1087,29 @@ BattleMoveCmdState = CursorCmdState:subclass{
 		-- show selected tiles
 		blend(1)	-- average
 		for _,tile in ipairs(self.tiles) do
-			hiliteTileSurface(tile.x, tile.y, tile.z)
+			hiliteTileSurface(tile.pos:unpack())
 		end
 		blend(-1)
 	end,
 	onOK = |:|do
 		-- only if it's a valid tile then pop state
-		if self.tiles:find(self.cursorPos) then
+		if self.tiles:find(nil, |tile| tile.pos == self.cursorPos) then
 			self.ent:setStandPos(self.cursorPos:unpack())
-			self.client:pushState(BattleMoveCmdFinishedState{client = self.client})
+			self.client:pushState(
+				WindowCmdState{
+					win = MoveFinishedWindow{client = self.client},
+				}
+			)
 		end
 	end,
 }
 
-BattleCmdState = class()
-BattleCmdState.init = |:, args| do
-	self.client = args!.client
-	self.win = BattleWindow{client = self.client}
-	self.cmds = {
-		up = makeCmdWindowMoveCursor(|client| self.win),
-		down = makeCmdWindowMoveCursor(|client| self.win),
-		ok = makeCmdWindowChooseCursor(|client| self.win),
-	}
-end
-BattleCmdState.draw = |:, client|do
-	self.win:refresh()
-	self.win:draw()
+-- used by army.lua
+-- has to be a subclass for detection's sake
+BattleCmdState = WindowCmdState:subclass()
+BattleCmdState.init = |:,args| do
+	args.win = BattleWindow{client = args!.client}
+	return BattleCmdState.super.init(self, args)
 end
 
 local QuitCmdState = class()
@@ -1297,7 +1290,7 @@ Client.render = |:|do
 		blend(-1)
 	end
 --]]
---[[ debug show the surface of the tile we're standing on	
+--[[ debug show the surface of the tile we're standing on
 	local leader = self.army.leader
 	if leader then
 		pokew(ramaddr'blendColor', 0xffff)
