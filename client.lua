@@ -157,9 +157,44 @@ MoveFinishedWindow = ClientBaseWindow:subclass{
 	end,
 }
 
+local cmdRecruit = {
+	name = 'Recruit',
+	exec = |cmd, client, ch|do
+		if #client.army.ents >= Client.maxArmySize then
+			log("party is full")
+		else
+			local view = client.view
+			local dirIndex = (dirIndexForName[ch] + math.round(view.destAngle / 90) - 1) & 3
+			local pos = client.army.leader.pos + dirForIndex[dirIndex]
+			if stage.bbox:contains(pos) then
+				local armies = table()
+				for _,ent in ipairs(entsAtPos(pos:unpack())) do
+					if ent.army ~= client.army
+					and ent.army.affiliation == client.army.affiliation
+					then
+						armies:insertUnique(ent.army)
+					end
+				end
+
+				-- TODO what was this supposed to do, because I'm glad it's not doing anything...
+				if #armies then
+					for _,army in ipairs(armies) do
+						client.army:addArmy(army)
+					end
+				end
+			end
+		end
+		client:popState()
+	end,
+}
+
 local RecruitCmdState = class()
-RecruitCmdState.init=|:,args| do
+RecruitCmdState.init = |:,args| do
 	self.client = args!.client
+	self.doneWin = DoneWindow{
+		client = self.client,
+		lines = {'Cancel'},
+	}
 	self.cmds = {
 		up = cmdRecruit,
 		down = cmdRecruit,
@@ -168,12 +203,8 @@ RecruitCmdState.init=|:,args| do
 		ok = cmdPopState,
 	}
 end
-RecruitCmdState.enter = |:, client|do
-	self.client.doneWin:refresh'Cancel'
-	self.client.doneWin:setPos(vec2(1,1))
-end
 RecruitCmdState.draw = |:, client|do
-	self.client.doneWin:draw()
+	self.doneWin:draw()
 end
 
 MapOptionsWindow = ClientBaseWindow:subclass{
@@ -556,8 +587,10 @@ end
 -- also have it store client on ctor
 local CursorCmdState = class()
 CursorCmdState.init = |:,args|do
-	self.client = args!.client	-- make sure it's there
-	self.ent = self.client.army!.leader
+	local client = args!.client
+	self.client = client	-- make sure it's there
+	local army = client!.army
+	self.ent = army.currentEnt or army!.leader
 	self.cursorPos = self.ent.standPos:clone()
 	
 	-- override anything
@@ -813,38 +846,6 @@ Client.armyCmdState = {
 	end,
 }
 
-local cmdRecruit = {
-	name = 'Recruit',
-	exec = |cmd, client, ch|do
-trace('cmdRecruit.exec')
-		if #client.army.ents >= Client.maxArmySize then
-			log("party is full")
-		else
-			local view = client.view
-			local dirIndex = (dirIndexForName[ch] + math.round(view.destAngle / 90) - 1) & 3
-			local pos = client.army.leader.pos + dirForIndex[dirIndex]
-			if stage.bbox:contains(pos) then
-				local armies = table()
-				for _,ent in ipairs(entsAtPos(pos:unpack())) do
-					if ent.army ~= client.army
-					and ent.army.affiliation == client.army.affiliation
-					then
-						armies:insertUnique(ent.army)
-					end
-				end
-
-				-- TODO what was this supposed to do, because I'm glad it's not doing anything...
-				if #armies then
-					for _,army in ipairs(armies) do
-						client.army:addArmy(army)
-					end
-				end
-			end
-		end
-		client:popState()
-	end,
-}
-
 local MapOptionsCmdState = class()
 MapOptionsCmdState.init = |:,args| do
 	self.client = args!.client
@@ -857,10 +858,6 @@ MapOptionsCmdState.init = |:,args| do
 		ok = makeCmdWindowChooseCursor(|client| self.win),
 		menu = cmdPopState,
 	}
-end
-MapOptionsCmdState.enter = |:, client|do
-	self.win:setPos(vec2(1,1))
-	self.win:refresh()
 end
 MapOptionsCmdState.draw = |:, client|do
 	self.win:refresh()
@@ -1033,6 +1030,10 @@ local cmdAttack = {
 AttackCmdState = class()
 AttackCmdState.init = |:, args| do
 	self.client = args!.client
+	self.doneWin = DoneWindow{
+		client = self.client,
+		lines = {'Cancel'},
+	}
 	self.cmds = {
 		up = cmdAttack,
 		down = cmdAttack,
@@ -1041,19 +1042,15 @@ AttackCmdState.init = |:, args| do
 		ok = cmdPopState,
 	}
 end
-AttackCmdState.enter = |:, client|do
-	self.client.doneWin:refresh'Cancel'
-	self.client.doneWin:setPos(vec2(1,1))
-end
 AttackCmdState.draw = |:, client|do
-	self.client.doneWin:draw()
+	self.doneWin:draw()
 end
 
 
 BattleMoveCmdFinishedState = class()
 BattleMoveCmdFinishedState.init = |:,args| do
 	self.client = args!.client
-	self.win = MoveFinishedWindow{client = self}
+	self.win = MoveFinishedWindow{client = self.client}
 	self.cmds = {
 		up = makeCmdWindowMoveCursor(|client| self.win),
 		down = makeCmdWindowMoveCursor(|client| self.win),
@@ -1116,9 +1113,6 @@ BattleCmdState.init = |:, args| do
 		down = makeCmdWindowMoveCursor(|client| self.win),
 		ok = makeCmdWindowChooseCursor(|client| self.win),
 	}
-end
-BattleCmdState.enter = |:, client|do
-	self.win:setPos(vec2(1,1))
 end
 BattleCmdState.draw = |:, client|do
 	self.win:refresh()
@@ -1215,7 +1209,6 @@ Client.init = |:|do
 	self.statWin = StatWindow{client = self}
 	self.equipWin = EquipWindow{client = self}
 	self.itemWin = ItemWindow{client = self}
-	self.doneWin = DoneWindow{client = self}
 	self:setState(MainCmdState{client = self})
 end
 
@@ -1250,12 +1243,7 @@ Client.render = |:|do
 
 	-- TODO change input to 3D
 	do
-		local src
-		if self.army.currentEnt then
-			src = self.army.currentEnt.pos
-		else
-			src = self.army.leader.pos
-		end
+		local src = (self.army.currentEnt or self.army.leader).pos
 		view.center:set(src:unpack())
 	end
 	view:setup()
