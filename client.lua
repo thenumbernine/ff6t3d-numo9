@@ -1094,7 +1094,10 @@ trace('MoveCmd', self.cursorPos)
 	onOK = |:|do
 		-- only if it's a valid tile then pop state
 		if self.tiles:find(nil, |tile| tile.pos == self.cursorPos) then
+
+			-- TODO animate walk movement to here:
 			self.ent:setStandPos(self.cursorPos:unpack())
+
 			self.client:pushState(
 				WindowCmdState{
 					win = MoveFinishedWindow{client = self.client},
