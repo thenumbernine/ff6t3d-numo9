@@ -1,7 +1,7 @@
 Client = class()
 Client.maxArmySize=4
 
-WindowLine=class{
+WindowLine = class{
 	text='',
 	init=|:,args|do
 		if type(args) == 'string' then args = {text=args} end
@@ -12,7 +12,7 @@ WindowLine=class{
 	end,
 }
 
-Window=class{
+Window = class{
 	init=|:,args|do
 		self.fixed = args.fixed
 		self.currentLine = 1
@@ -196,7 +196,7 @@ MapOptionsWindow=ClientBaseWindow:subclass{
 	end,
 }
 
-refreshWinPlayers=|client|do
+refreshWinPlayers = |client| do
 	local player = client.army.ents[client.armyWin.currentLine]
 	for _,field in ipairs{'statWin','equipWin','itemWin'} do
 		local win = client[field]
@@ -303,7 +303,7 @@ EquipWindow=ClientBaseWindow:subclass{
 	end,
 }
 
-local refreshEquipStatWin=|client|do
+local refreshEquipStatWin = |client| do
 	local item=client.itemWin.items[client.itemWin.currentLine]
 	if item then
 		local field=client.itemWin.player.equipFields![client.equipWin.currentLine]
@@ -469,14 +469,14 @@ end
 
 local cmdPopState={
 	name='Done',
-	exec=|client,cmd,ch|client:popState(),
+	exec=|cmd, client, ch|client:popState(),
 }
 
 local makeCmdPushState=|name,state,disabled|do
 	assert(state)
 	return {
 		name=name,
-		exec=|:,cmd,ch|self:pushState(state),
+		exec=|cmd, client, ch| client:pushState(state),
 		disabled=disabled,
 	}
 end
@@ -484,7 +484,7 @@ end
 local makeCmdWindowMoveCursor=|winField|do
 	return {
 		name='Scroll',
-		exec=|client,cmd,ch|do
+		exec=|cmd,client,ch|do
 			local win=assert(client[winField])
 			win:moveCursor(ch)
 		end,
@@ -494,7 +494,7 @@ end
 local makeCmdWindowChooseCursor=|winField|do
 	return {
 		name='Choose',
-		exec=|client,cmd,ch|do
+		exec=|cmd,client,ch|do
 			local win=assert(client[winField])
 			win:chooseCursor()
 		end,
@@ -551,71 +551,85 @@ hiliteTileSurface = |x,y,z, color| do
 		(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + 1e-2) * 16, color)
 end
 
-local makeCursorState = ||do
-	local cursorPos = vec3()
+local CursorCmdState = class()
+CursorCmdState.init=|:,args|do
+	self.cursorPos = vec3()
+
+	-- TODO buttons/options for up/down?
+	-- should I add L/R buttons?
 	local cmdMove = {
 		name = 'Move',
-		exec = |client,cmd,ch|do
+		exec = |cmd, client, ch|do
 			local view = client.view
 			local dirIndex = (dirIndexForName[ch] + math.round(view.destAngle / 90) - 1) & 3
-			cursorPos += dirForIndex[dirIndex]
-			if cursorPos.x >= 0
-			and cursorPos.x < stage.size.x
-			and cursorPos.y >= 0
-			and cursorPos.y < stage.size.y
+			self.cursorPos += dirForIndex[dirIndex]
+			if self.cursorPos.x >= 0
+			and self.cursorPos.x < stage.size.x
+			and self.cursorPos.y >= 0
+			and self.cursorPos.y < stage.size.y
 			then
 				-- move down until solid
-				while cursorPos.z > 0 do
-					local blockType = stage:getBlockType(cursorPos:unpack())
+				while self.cursorPos.z > 0 do
+					local blockType = stage:getBlockType(self.cursorPos:unpack())
 					if blockType and not blockType.solid then
-						cursorPos.z -= 1
+						self.cursorPos.z -= 1
 					else
 						break
 					end
 				end
 				-- if inspect tile is solid then move it up until it's not ...
-				while cursorPos.z <= stage.size.z do
-					local blockType = stage:getBlockType(cursorPos:unpack())
+				while self.cursorPos.z <= stage.size.z do
+					local blockType = stage:getBlockType(self.cursorPos:unpack())
 					if blockType and blockType.solid then
-						cursorPos.z += 1
+						self.cursorPos.z += 1
 					else
 						break
 					end
 				end
 				-- and now step back down
-				if cursorPos.z > 0 then cursorPos.z -= 1 end
+				if self.cursorPos.z > 0 then self.cursorPos.z -= 1 end
 			else
-				cursorPos.z = 0
+				self.cursorPos.z = 0
 			end
-			refreshStatusToInspect(client, cursorPos)
+
+			self?:onMove(client)
 		end,
 	}
 
-	return {
-		cursorPos = cursorPos,
-		cmds = {
-			up = cmdMove,
-			down = cmdMove,
-			left = cmdMove,
-			right = cmdMove,
-			ok = cmdPopState,
-		},
-		enter = |client, state|do
-			cursorPos:set(client.army.leader.standPos:unpack())
-			refreshStatusToInspect(client, cursorPos)
-		end,
-		draw = |client, state|do
-			client.statWin:draw()
-		end,
-		draw3D = |client, state|do
-			if (time() * 10) % 2 < 1 then
-				local x,y,z = cursorPos:unpack()
-				hiliteTileSurface(x,y,z)
-			end
-		end,
+	self.cmds = {
+		up = cmdMove,
+		down = cmdMove,
+		left = cmdMove,
+		right = cmdMove,
+		ok = cmdPopState,
 	}
+
+	if args then
+		for k,v in pairs(args) do
+			self[k] = v
+		end
+	end
 end
-Client.inspectCmdState = makeCursorState()
+CursorCmdState.enter = |:, client|do
+	self.cursorPos:set(client.army.leader.standPos:unpack())
+end
+CursorCmdState.draw3D = |:, client|do
+	if (time() * 10) % 2 >= 1 then return end
+	local x,y,z = self.cursorPos:unpack()
+	hiliteTileSurface(x,y,z)
+end
+
+Client.inspectCmdState = CursorCmdState{
+	enter = |:, client|do
+		CursorCmdState.enter(self, client)
+		refreshStatusToInspect(client, self.cursorPos)
+	end,
+	draw = |:, client| do
+		client.statWin:draw()
+	end,
+	onMove = |:, client|
+		refreshStatusToInspect(client, self.cursorPos),
+}
 
 Client.chooseEquipCmdState={
 	cmds={
@@ -624,7 +638,7 @@ Client.chooseEquipCmdState={
 		down=makeCmdWindowMoveCursor'itemWin',
 		ok=makeCmdWindowChooseCursor'itemWin',
 	},
-	enter=|client, state|do
+	enter=|:, client|do
 		local player=client.equipWin.player
 		local field=player.equipFields![client.equipWin.currentLine]
 		client.itemWin:refresh(|item|do
@@ -645,7 +659,7 @@ Client.chooseEquipCmdState={
 		refreshEquipStatWin(client)
 		client.itemWin:setPos(vec2(math.floor(ui.size.x/2), 1))
 	end,
-	draw=|client, state|do
+	draw=|:, client|do
 		client.itemWin:draw()
 	end,
 }
@@ -659,12 +673,12 @@ Client.equipCmdState={
 		ok=makeCmdPushState('Choose', Client.chooseEquipCmdState),
 		menu=cmdPopState,
 	},
-	enter=|client, state|do
+	enter=|:, client|do
 		client.statWin:refresh()
 		client.equipWin:setPos(vec2(3, 3))
 		client.equipWin:refresh()
 	end,
-	draw=|client, state|do
+	draw=|:, client|do
 		client.statWin:draw()
 		client.equipWin:draw()
 	end,
@@ -677,7 +691,7 @@ Client.itemCmdState={
 		left=cmdPopState,
 		ok={
 			name = 'Use',
-			exec=|client,cmd,ch|do
+			exec=|cmd,client,ch|do
 				local player = client.itemWin.player
 				if #client.itemWin.items == 0 then return end
 				client.itemWin.currentLine = (client.itemWin.currentLine - 1) % #client.itemWin.items + 1
@@ -691,12 +705,12 @@ Client.itemCmdState={
 			end,
 		},
 	},
-	enter=|client,state|do
+	enter=|:, client|do
 		--client.itemWin:setPos(vec2(1,1))
 		client.itemWin:setPos(vec2(math.floor(ui.size.x/2), 1))
 		client.itemWin:refresh()
 	end,
-	draw=|client,state|do
+	draw=|:, client|do
 		client.itemWin:draw()
 	end,
 }
@@ -708,7 +722,7 @@ Client.dropItemCmdState={
 		left=cmdPopState,
 		ok={
 			name='Drop',
-			exec=|client, cmd, ch|do
+			exec=|cmd, client, ch|do
 				if #client.army.items == 0 then return end
 				client.itemWin.currentLine=(client.itemWin.currentLine - 1) % #client.army.items + 1
 				local item=client.itemWin.items[client.itemWin.currentLine]
@@ -720,12 +734,12 @@ Client.dropItemCmdState={
 			end,
 		},
 	},
-	enter=|client,state|do
+	enter=|:, client|do
 		--client.itemWin:setPos(vec2(1,1))
 		client.itemWin:setPos(vec2(math.floor(ui.size.x/2), 1))
 		client.itemWin:refresh()
 	end,
-	draw=|client,state|do
+	draw=|:, client|do
 		client.itemWin:draw()
 	end,
 }
@@ -738,10 +752,10 @@ Client.playerCmdState={
 		right=makeCmdWindowChooseCursor'playerWin',
 		ok=makeCmdWindowChooseCursor'playerWin',
 	},
-	enter=|client,state|do
+	enter=|:, client|do
 		client.playerWin:setPos(vec2(client.armyWin.border.min.x+1, client.armyWin.border.min.y+1))
 	end,
-	draw=|client,state|do
+	draw=|:, client|do
 		client.playerWin:draw()
 	end,
 }
@@ -754,14 +768,14 @@ Client.armyCmdState={
 		right=makeCmdPushState('Player', Client.playerCmdState),
 		ok=makeCmdPushState('Player', Client.playerCmdState),
 	},
-	enter=|client, state|do
+	enter=|:, client|do
 		refreshWinPlayers(client)
 		client.statWin:refresh()
 		client.armyWin:setPos(vec2(1, 1))
 		client.armyWin:refresh()
 		game.paused=true
 	end,
-	draw=|client, state|do
+	draw=|:, client|do
 		game.paused=false
 		client.statWin:draw()
 		client.armyWin:draw()
@@ -770,7 +784,7 @@ Client.armyCmdState={
 
 local cmdRecruit={
 	name='Recruit',
-	exec=|client, cmd, ch|do
+	exec=|cmd, client, ch|do
 		if #client.army.ents >= Client.maxArmySize then
 			log("party is full")
 		else
@@ -807,11 +821,11 @@ Client.recruitCmdState={
 		right=cmdRecruit,
 		ok=cmdPopState,
 	},
-	enter=|client, state|do
+	enter=|:, client|do
 		client.doneWin:refresh'Cancel'
 		client.doneWin:setPos(vec2(1,1))
 	end,
-	draw=|client, state|do
+	draw=|:, client|do
 		client.doneWin:draw()
 	end,
 }
@@ -825,11 +839,11 @@ Client.mapOptionsCmdState={
 		ok=makeCmdWindowChooseCursor'mapOptionsWin',
 		menu=cmdPopState,
 	},
-	enter=|client, state|do
+	enter=|:, client|do
 		client.mapOptionsWin:setPos(vec2(1,1))
 		client.mapOptionsWin:refresh()
 	end,
-	draw=|client, state|do
+	draw=|:, client|do
 		client.mapOptionsWin:refresh()
 		client.mapOptionsWin:draw()
 	end,
@@ -837,7 +851,7 @@ Client.mapOptionsCmdState={
 
 local stepHeight = .5 + epsilon
 Client.mainCmdState={
-	update=|client, state|do
+	update=|:, client|do
 		-- don't do walk when in battle ... or assert false?
 		local army = client.army
 		if army.battle then return end
@@ -939,7 +953,7 @@ Client.mainCmdState={
 		if btnp'x' then	-- aka cmd 'menu'
 			local cmd = makeCmdPushState('Party', Client.mapOptionsCmdState)
 			flip()	-- wait one frame for btnp to stop
-			cmd.exec(client, cmd, 'menu')
+			cmd:exec(client, 'menu')
 		end
 
 		if ent.onground and btnp'b' then
@@ -986,7 +1000,7 @@ Client.mainCmdState={
 
 local cmdAttack={
 	name='Attack',
-	exec=|client, cmd, ch|do
+	exec=|cmd, client, ch|do
 		local dirIndex = (dirIndexForName[ch]  + math.round(client.view.destAngle / 90) - 1) & 3
 		client.army.currentEnt:attackDir(dirIndex)
 		client:popState()
@@ -1001,11 +1015,11 @@ Client.attackCmdState={
 		right=cmdAttack,
 		ok=cmdPopState,
 	},
-	enter=|client, state|do
+	enter=|:, client|do
 		client.doneWin:refresh'Cancel'
 		client.doneWin:setPos(vec2(1,1))
 	end,
-	draw=|client, state|do
+	draw=|:, client|do
 		client.doneWin:draw()
 	end,
 }
@@ -1016,7 +1030,7 @@ Client.battleMoveCmdFinishedState={
 		down=makeCmdWindowMoveCursor'moveFinishedWin',
 		ok=makeCmdWindowChooseCursor'moveFinishedWin',
 	},
-	draw=|client, state|do
+	draw=|:, client|do
 		client.moveFinishedWin:refresh()
 		client.moveFinishedWin:draw()
 	end,
@@ -1024,7 +1038,7 @@ Client.battleMoveCmdFinishedState={
 
 local cmdMoveDone={
 	name='Done',
-	exec=|client, cmd, ch|do
+	exec=|cmd, client, ch|do
 		client:pushState(Client.battleMoveCmdFinishedState)
 	end,
 }
@@ -1032,7 +1046,7 @@ local cmdMoveDone={
 -- TODO like 'inspect' but maybe a different vector for the position
 local cmdBattleMove={
 	name='Move',
-	exec=|client,cmd,ch|do
+	exec=|cmd,client,ch|do
 		local dirIndex = (dirIndexForName[ch]  + math.round(client.view.destAngle / 90) - 1) & 3
 		if not client.army.battle then
 			client.army.leader:walk(dirIndex)
@@ -1044,7 +1058,8 @@ local cmdBattleMove={
 
 -- TODO instead of controller-based movement
 --  have it FFT style where you select all possible squares to move on.
-Client.battleMoveCmdState={
+-- [[
+Client.battleMoveCmdState = {
 	cmds = {
 		up = cmdBattleMove,
 		down = cmdBattleMove,
@@ -1052,16 +1067,18 @@ Client.battleMoveCmdState={
 		right = cmdBattleMove,
 		ok = cmdMoveDone,
 	},
-	enter = |client, state|do
+	enter = |:, client|do
 		client.doneWin:refresh'Done'
 		client.doneWin:setPos(vec2(1,1))
 	end,
-	draw = |client, state|do
+	draw = |:, client|do
 		client.doneWin:draw()
 	end,
-	draw3D = |client|do
-	end,
 }
+--]]
+--[[
+Client.battleMoveCmdState = CursorCmdState()
+--]]
 
 Client.battleCmdState={
 	cmds={
@@ -1069,10 +1086,10 @@ Client.battleCmdState={
 		down=makeCmdWindowMoveCursor'battleWin',
 		ok=makeCmdWindowChooseCursor'battleWin',
 	},
-	enter=|client, state|do
+	enter=|:, client|do
 		client.battleWin:setPos(vec2(1,1))
 	end,
-	draw=|client, state|do
+	draw=|:, client|do
 		client.battleWin:refresh()
 		client.battleWin:draw()
 	end,
@@ -1085,16 +1102,16 @@ Client.quitCmdState={
 		down=makeCmdWindowMoveCursor'quitWin',
 		ok=makeCmdWindowChooseCursor'quitWin',
 	},
-	draw=|client,state| client.quitWin:draw(),
+	draw=|:, client| client.quitWin:draw(),
 }
 
-Client.setState=|:,state|do
+Client.setState=|:, state|do
 	if self.cmdstate and self.cmdstate.exit then
 		self.cmdstate.exit(self, self.cmdstate)
 	end
 	self.cmdstate=state
 	if self.cmdstate and self.cmdstate.enter then
-		self.cmdstate.enter(self, self.cmdstate)
+		self.cmdstate:enter(self)
 	end
 end
 
@@ -1147,7 +1164,7 @@ Client.processCmdState=|:,state|do
 		local cmd = state.cmds[ch]
 		if cmd then
 			if not (cmd.disabled and cmd.disabled(self, cmd)) then
-				cmd.exec(self, cmd, ch)
+				cmd:exec(self, ch)
 			end
 		end
 	end
@@ -1179,7 +1196,7 @@ Client.update=|:|do
 		end
 	else
 		if self.cmdstate and self.cmdstate.update then
-			self.cmdstate.update(self, self.cmdstate)
+			self.cmdstate:update(self)
 		end
 		self:processCmdState(self.cmdstate)
 	end
@@ -1232,7 +1249,7 @@ Client.render=|:|do
 	end
 
 	if self.cmdstate and self.cmdstate.draw3D then
-		self.cmdstate.draw3D(self, self.cmdstate)
+		self.cmdstate:draw3D(self)
 	end
 
 --[[ debug final pass show all the stand tiles as wireframe
@@ -1310,11 +1327,11 @@ Client.render=|:|do
 
 	for _,state in ipairs(self.cmdstack) do
 		if state and state.draw then
-			state.draw(self, state)
+			state:draw(self)
 		end
 	end
 	if self.cmdstate and self.cmdstate.draw then
-		self.cmdstate.draw(self, self.cmdstate)
+		self.cmdstate:draw(self)
 	end
 
 	log:render()
