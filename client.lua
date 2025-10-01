@@ -501,20 +501,8 @@ local makeCmdWindowChooseCursor=|winField|do
 	}
 end
 
-local cmdMove={
-	name='Move',
-	exec=|client,cmd,ch|do
-		local dirIndex = (dirIndexForName[ch]  + math.round(client.view.destAngle / 90) - 1) & 3
-		if not client.army.battle then
-			client.army.leader:walk(dirIndex)
-		else
-			client.army!.currentEnt:walk(dirIndex)
-		end
-	end,
-}
-
-local refreshStatusToInspect=|client|do
-	local ents=entsAtPos(client.inspectPos:unpack())
+local refreshStatusToInspect=|client, inspectPos|do
+	local ents=entsAtPos(inspectPos:unpack())
 	if #ents>0 then
 		local ent=ents[tstamp()%#ents+1]
 		client.statWin.player=ent
@@ -523,42 +511,6 @@ local refreshStatusToInspect=|client|do
 		client.statWin:setLines{'>Close'}
 	end
 end
-
-local cmdInspectMove = {
-	name='Move',
-	exec=|client,cmd,ch|do
-		local view = client.view
-		local dirIndex = (dirIndexForName[ch] + math.round(view.destAngle / 90) - 1) & 3
-		client.inspectPos += dirForIndex[dirIndex]
-		if client.inspectPos.x >= 0
-		and client.inspectPos.x < stage.size.x
-		and client.inspectPos.y >= 0
-		and client.inspectPos.y < stage.size.y
-		then
-			-- move down until solid
-			while client.inspectPos.z > 0 do
-				local blockType = stage:getBlockType(client.inspectPos:unpack())
-				if blockType and not blockType.solid then
-					client.inspectPos.z -= 1
-				else
-					break
-				end
-			end
-			-- if inspect tile is solid then move it up until it's not ...
-			while client.inspectPos.z <= stage.size.z do
-				local blockType = stage:getBlockType(client.inspectPos:unpack())
-				if blockType and blockType.solid then
-					client.inspectPos.z += 1
-				else
-					break
-				end
-			end
-		else
-			client.inspectPos.z = 0
-		end
-		refreshStatusToInspect(client)
-	end,
-}
 
 -- expects input to be integer'd
 hiliteTileSurface = |x,y,z, color| do
@@ -599,28 +551,71 @@ hiliteTileSurface = |x,y,z, color| do
 		(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + 1e-2) * 16, color)
 end
 
-Client.inspectCmdState={
-	cmds={
-		up=cmdInspectMove,
-		down=cmdInspectMove,
-		left=cmdInspectMove,
-		right=cmdInspectMove,
-		ok=cmdPopState,
-	},
-	enter=|client, state|do
-		client.inspectPos = client.army.leader.pos:clone():floor()
-		refreshStatusToInspect(client)
-	end,
-	draw3D=|client, state|do
-		if (time() * 10) % 2 < 1 then
-			local x,y,z = client.inspectPos:unpack()
-			hiliteTileSurface(x,y,z-1)
-		end
-	end,
-	draw=|client, state|do
-		client.statWin:draw()
-	end,
-}
+local makeCursorState = ||do
+	local cursorPos = vec3()
+	local cmdMove = {
+		name = 'Move',
+		exec = |client,cmd,ch|do
+			local view = client.view
+			local dirIndex = (dirIndexForName[ch] + math.round(view.destAngle / 90) - 1) & 3
+			cursorPos += dirForIndex[dirIndex]
+			if cursorPos.x >= 0
+			and cursorPos.x < stage.size.x
+			and cursorPos.y >= 0
+			and cursorPos.y < stage.size.y
+			then
+				-- move down until solid
+				while cursorPos.z > 0 do
+					local blockType = stage:getBlockType(cursorPos:unpack())
+					if blockType and not blockType.solid then
+						cursorPos.z -= 1
+					else
+						break
+					end
+				end
+				-- if inspect tile is solid then move it up until it's not ...
+				while cursorPos.z <= stage.size.z do
+					local blockType = stage:getBlockType(cursorPos:unpack())
+					if blockType and blockType.solid then
+						cursorPos.z += 1
+					else
+						break
+					end
+				end
+				-- and now step back down
+				if cursorPos.z > 0 then cursorPos.z -= 1 end
+			else
+				cursorPos.z = 0
+			end
+			refreshStatusToInspect(client, cursorPos)
+		end,
+	}
+
+	return {
+		cursorPos = cursorPos,
+		cmds = {
+			up = cmdMove,
+			down = cmdMove,
+			left = cmdMove,
+			right = cmdMove,
+			ok = cmdPopState,
+		},
+		enter = |client, state|do
+			cursorPos:set(client.army.leader.standPos:unpack())
+			refreshStatusToInspect(client, cursorPos)
+		end,
+		draw = |client, state|do
+			client.statWin:draw()
+		end,
+		draw3D = |client, state|do
+			if (time() * 10) % 2 < 1 then
+				local x,y,z = cursorPos:unpack()
+				hiliteTileSurface(x,y,z)
+			end
+		end,
+	}
+end
+Client.inspectCmdState = makeCursorState()
 
 Client.chooseEquipCmdState={
 	cmds={
@@ -842,16 +837,6 @@ Client.mapOptionsCmdState={
 
 local stepHeight = .5 + epsilon
 Client.mainCmdState={
-	--[[ handle button-press only ...
-	cmds={
-		up=cmdMove,
-		down=cmdMove,
-		left=cmdMove,
-		right=cmdMove,
-		ok=makeCmdPushState('Party', Client.mapOptionsCmdState),
-	},
-	--]]
-	-- [[ handle button-down ...
 	update=|client, state|do
 		-- don't do walk when in battle ... or assert false?
 		local army = client.army
@@ -997,7 +982,6 @@ Client.mainCmdState={
 			end
 		end
 	end,
-	--]]
 }
 
 local cmdAttack={
@@ -1045,22 +1029,37 @@ local cmdMoveDone={
 	end,
 }
 
+-- TODO like 'inspect' but maybe a different vector for the position
+local cmdBattleMove={
+	name='Move',
+	exec=|client,cmd,ch|do
+		local dirIndex = (dirIndexForName[ch]  + math.round(client.view.destAngle / 90) - 1) & 3
+		if not client.army.battle then
+			client.army.leader:walk(dirIndex)
+		else
+			client.army!.currentEnt:walk(dirIndex)
+		end
+	end,
+}
+
 -- TODO instead of controller-based movement
 --  have it FFT style where you select all possible squares to move on.
 Client.battleMoveCmdState={
-	cmds={
-		up=cmdMove,
-		down=cmdMove,
-		left=cmdMove,
-		right=cmdMove,
-		ok=cmdMoveDone,
+	cmds = {
+		up = cmdBattleMove,
+		down = cmdBattleMove,
+		left = cmdBattleMove,
+		right = cmdBattleMove,
+		ok = cmdMoveDone,
 	},
-	enter=|client, state|do
+	enter = |client, state|do
 		client.doneWin:refresh'Done'
 		client.doneWin:setPos(vec2(1,1))
 	end,
-	draw=|client, state|do
+	draw = |client, state|do
 		client.doneWin:draw()
+	end,
+	draw3D = |client|do
 	end,
 }
 
@@ -1320,5 +1319,7 @@ Client.render=|:|do
 
 	log:render()
 
-	--text(tostring(self.army.leader.pos), 0, (UI.size.y-1)*8, colors.white)
+	text('standPos: '..tostring(self.army.leader.standPos), 0, (UI.size.y-1)*8, colors.white, colors.black)
+	text('standPos: '..tostring(self.army.leader.standPos), 0, (UI.size.y-2)*8, colors.white, colors.black)
+	text('pos: '..tostring(self.army.leader.pos), 0, (UI.size.y-1)*8, colors.white)
 end

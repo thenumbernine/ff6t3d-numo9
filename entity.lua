@@ -162,14 +162,19 @@ Entity=class{
 		'helmet',
 	},
 	init=|:,args|do
-		assert.index(args, 'pos')
 		self.dirIndex = args.dirIndex or dirIndexForName.down
 		self.walking = false
 		self.pos = vec3()
 		self.vel = vec3()	-- so far only used for jumping/falling
 		self.lastpos = vec3()
 		self.standPos = vec3()	-- contains integer position of the block we're standing on.  it could be floor(pos.z), it could be floor(pos.z-1)
-		self:setPos(args!.pos)
+		if args.pos then
+			self:setPos(args.pos)
+		elseif args.standPos then
+			self:setStandPos(args.standPos:unpack())
+		else
+			error("Entity:init needs either .pos or .standPos")
+		end
 		setFieldsByRange(self,self.statFields)
 		ents:insert(self)
 		args!.army:addEnt(self)
@@ -218,6 +223,15 @@ Entity=class{
 		self.lastpos:set(self.pos)
 		self.pos:set(pos)
 	end,
+	-- sets the entity position to the surface position of the voxel
+	-- assumes x,y,z is integers
+	setStandPos=|:,ix,iy,iz|do
+		self.standPos:set(ix, iy, iz)
+		local x = ix + .5
+		local y = iy + .5
+		local z = stage:getSurfaceZ(x,y,iz)
+		self:setPos(vec3(x,y,z))
+	end,
 	update=|:|do
 		if self.dead then
 			if self.battle and self.battle.currentEnt == self then
@@ -239,6 +253,9 @@ Entity=class{
 			self.zOrder = nil
 		end
 	end,
+
+	-- TODO this is only used with cmdMove which is only in Battle
+	-- just replace it all with searching movement / showing move tiles / cursor picking move tile
 	walk=|:,dirIndex|do
 		if self.dead then return end
 		if self.battle then
@@ -250,29 +267,30 @@ Entity=class{
 				end
 			end
 		end
-		local newpos = (self.pos + dirForIndex[dirIndex]):floor()
+		local newStandPos = (self.standPos + dirForIndex[dirIndex]):floor()
 		if self.battle then
-			newpos:clamp(self.battle.bbox)
+			newStandPos:clamp(self.battle.bbox)
 		else
 			for _,battle in ipairs(battles) do
-				if battle.bbox:contains(newpos) then
+				if battle.bbox:contains(newStandPos) then
 					return
 				end
 			end
 		end
-		newpos:clamp(stage.bbox)
+		newStandPos:clamp(stage.bbox)
 
-		local blockType = stage:getBlockType(newpos:unpack())
-		if not blockType or blockType.solid then return end
+		-- TODO how to determine 'canStand' for 'walk' ...
+		if not stage:canStand(newStandPos:unpack()) then return end
 
-		for _,ent in ipairs(entsAtPos(newpos:unpack())) do
+		for _,ent in ipairs(entsAtPos(newStandPos:unpack())) do
 			if ent.army.affiliation ~= self.army.affiliation
 			and ent.solid
 			then
 				return
 			end
 		end
-		self:setPos(newpos + vec3(.5, .5, 0))
+
+		self:setStandPos(newStandPos:unpack())
 		self.dirIndex = dirIndex
 		if self.battle then
 			assert.eq(self.battle.currentEnt, self)

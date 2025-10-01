@@ -104,9 +104,6 @@ local findPos=||do
 	for try=1,100 do
 		local x,y,z = stage.standPos:pickRandom():unpack()
 		if #entsAtPos(x,y,z) == 0 then 
-			x += .5
-			y += .5
-			z = stage:getSurfaceZ(x,y,z)
 			return vec3(x,y,z)
 		end
 	end
@@ -114,18 +111,18 @@ error'failed to find a place to stand'
 end
 
 -- [[
-for i=1,1 do
+for i=1,5 do
 	local e = Monster{
-		pos = findPos(),
+		standPos = findPos(),
 		army = Army{affiliation='evil'..math.random(4)},
 	}
 end
 --]]
 
 -- TODO enumerate stand-able-surfaces, or flood-fill by movement ...
-for i=1,10 do
+for i=1,5 do
 	local e = Treasure{
-		pos = findPos(),
+		standPos = findPos(),
 		gold = math.random(100) + 10,
 		army = Army(),
 		pickupRandom = true,
@@ -134,7 +131,7 @@ end
 
 for i=1,20 do
 	local e = Player{
-		pos = findPos(),
+		standPos = findPos(),
 		gold = math.random(10),
 		spriteChar = math.random(0, 21),
 		army = Army{
@@ -152,7 +149,7 @@ onconnect=|connID|do
 	client.army.affiliation = 'good'
 
 	Player{
-		pos = findPos(),
+		standPos = findPos(),
 		army = client.army,
 		spriteChar = math.random(0, 21),
 	}
