@@ -1,7 +1,7 @@
 -- title = FFTRPG
 -- saveid = fftrpg
 -- author = Chris Moore
--- description = idk 
+-- description = idk
 -- editTilemap.draw16Sprites = true
 -- editBrushmap.draw16Sprites = true
 -- editTilemap.sheetBlobIndex = 8
