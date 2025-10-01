@@ -127,7 +127,7 @@ MoveFinishedWindow=ClientBaseWindow:subclass{
 	refresh=|:|do
 		local lines = table()
 		local solidfound
-		for _,e in ipairs(entsAtPos(self.client.army!.currentEnt.pos)) do
+		for _,e in ipairs(entsAtPos(self.client.army.currentEnt.standPos:unpack())) do
 			if e ~= self.client.army!.currentEnt and e.solid then
 				solidfound = true
 				break
@@ -425,7 +425,7 @@ end
 			end
 		end
 		local getEnt
-		for _,ent in ipairs(entsAtPos(currentEnt.pos)) do
+		for _,ent in ipairs(entsAtPos(currentEnt.standPos:unpack())) do
 			if ent.get then
 				getEnt=true
 				break
@@ -435,7 +435,7 @@ end
 			lines:insert{
 				text='Get',
 				onSelect=||do
-					for _,ent in ipairs(entsAtPos(currentEnt.pos)) do
+					for _,ent in ipairs(entsAtPos(currentEnt.standPos:unpack())) do
 						if ent.get then
 							currentEnt.movesLeft=0
 							ent:get(currentEnt)
@@ -514,7 +514,7 @@ local cmdMove={
 }
 
 local refreshStatusToInspect=|client|do
-	local ents=entsAtPos(client.inspectPos)
+	local ents=entsAtPos(client.inspectPos:unpack())
 	if #ents>0 then
 		local ent=ents[tstamp()%#ents+1]
 		client.statWin.player=ent
@@ -784,7 +784,7 @@ local cmdRecruit={
 			local pos = client.army.leader.pos + dirForIndex[dirIndex]
 			if stage.bbox:contains(pos) then
 				local armies=table()
-				for _,ent in ipairs(entsAtPos(pos)) do
+				for _,ent in ipairs(entsAtPos(pos:unpack())) do
 					if ent.army ~= client.army
 					and ent.army.affiliation == client.army.affiliation
 					then

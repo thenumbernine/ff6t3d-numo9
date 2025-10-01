@@ -1,10 +1,10 @@
 -- TODO might have to switch this to a bbox touching routine
 -- TODO cache ents per tile? cache only tiles used?
 -- TODO include tile+- 1 for non-cube voxels?
-entsAtPos=|pos|do
-	local x = math.floor(pos.x)
-	local y = math.floor(pos.y)
-	local z = math.floor(pos.z)
+entsAtPos=|x,y,z|do
+	local x = math.floor(x)
+	local y = math.floor(y)
+	local z = math.floor(z)
 	local t = table()
 	for _,e in ipairs(ents) do
 		local eiz = math.floor(e.pos.z)
@@ -24,7 +24,7 @@ end
 entsAtPositions=|positions|do
 	local es = table()
 	for _,pos in ipairs(positions) do
-		es:append(entsAtPos(pos))
+		es:append(entsAtPos(pos:unpack()))
 	end
 	return es
 end
@@ -39,7 +39,7 @@ entsWithinRadius=|pos, radius|do
 	for x=mins.x,maxs.x do
 		for y=mins.y,maxs.y do
 			for z=mins.z,maxs.z do
-				closeEnts:append(entsAtPos(vec3(x,y,z)))
+				closeEnts:append(entsAtPos(x,y,z))
 			end
 		end
 	end
@@ -88,7 +88,7 @@ trace'pathSearchToPoint'
 				local blockType = stage:getBlockType(newstate.pos:unpack())
 				if not (blockType and blockType.solid) then
 					local blocked
-					for _,ent in ipairs(entsAtPos(newstate.pos)) do
+					for _,ent in ipairs(entsAtPos(newstate.pos:unpack())) do
 						if entBlocking(ent) then
 							blocked = true
 							break
@@ -265,7 +265,7 @@ Entity=class{
 		local blockType = stage:getBlockType(newpos:unpack())
 		if not blockType or blockType.solid then return end
 
-		for _,ent in ipairs(entsAtPos(newpos)) do
+		for _,ent in ipairs(entsAtPos(newpos:unpack())) do
 			if ent.army.affiliation ~= self.army.affiliation
 			and ent.solid
 			then
@@ -337,7 +337,7 @@ Entity=class{
 		assert.eq(self!.battle.currentEnt, self)
 		local newpos = self.pos + dirForIndex![dirIndex]
 		newpos:clamp(self.battle.bbox)
-		for _,other in ipairs(entsAtPos(newpos)) do
+		for _,other in ipairs(entsAtPos(newpos:unpack())) do
 			if other.attackable then
 				self:attackTarget(other)
 			end

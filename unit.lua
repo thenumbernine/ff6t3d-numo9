@@ -185,7 +185,7 @@ trace'no paths found - ending turn'
 				--]]
 			else	-- only for leader
 				-- TODO bbox + touch
-				local getEnts = entsAtPos(self.pos)
+				local getEnts = entsAtPos(self.standPos:unpack())
 				if getEnts then
 					for _,ent in ipairs(getEnts) do
 						if ent.get then
