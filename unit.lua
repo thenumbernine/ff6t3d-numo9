@@ -205,7 +205,7 @@ end
 Unit.checkBattle=|:|do
 	if self.battle then return end
 	local searchRadius = 3
-	local ipos = self.pos:clone():floor()
+	local ipos = self.standPos:clone()
 
 -- only check every time we step on a new tile
 if ipos == self.showTilePos then return end

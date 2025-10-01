@@ -7,9 +7,13 @@ entsAtPos=|pos|do
 	local z = math.floor(pos.z)
 	local t = table()
 	for _,e in ipairs(ents) do
+		local eiz = math.floor(e.pos.z)
 		if math.floor(e.pos.x) == x
 		and math.floor(e.pos.y) == y
-		and math.floor(e.pos.z) == z
+		and (
+			eiz == z
+			or eiz-1 == z
+		)
 		then
 			t:insert(e)
 		end
