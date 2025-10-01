@@ -207,9 +207,10 @@ Unit.checkBattle=|:|do
 	local searchRadius = 3
 	local ipos = self.standPos:clone()
 
--- only check every time we step on a new tile
-if ipos == self.showTilePos then return end
-self.showTilePos = ipos
+	-- only check every time we step on a new tile
+	if ipos == self.lastCheckBattlePos then return end
+	self.lastCheckBattlePos = ipos
+
 
 	-- TODO don't use floodFillTiles to determine movement
 	--  use the entity's movement-tiles
@@ -222,7 +223,7 @@ self.showTilePos = ipos
 		)
 	)
 
--- [[ debug show tiles ...
+--[[ debug show tiles ...
 self.showTiles = tiles
 --]]
 

@@ -146,8 +146,8 @@ MoveFinishedWindow=ClientBaseWindow:subclass{
 		lines:insert{
 			text='Cancel',
 			onSelect=||do
-				local currentEnt=self.client.army!.currentEnt
-				currentEnt:setPos(currentEnt.turnStartPos + vec3(.5, .5, 0))
+				local currentEnt = self.client.army!.currentEnt
+				currentEnt:setStandPos(currentEnt.turnStartPos:unpack())
 				currentEnt.movesLeft = currentEnt:stat'move'
 				self.client:popState()
 				self.client:popState()
@@ -170,7 +170,7 @@ MapOptionsWindow=ClientBaseWindow:subclass{
 		}
 		lines:insert{
 			text = 'Inspect',
-			onSelect = ||self.client:pushState(Client.inspectCmdState),
+			onSelect = ||self.client:pushState(InspectCmdState{client = self.client}),
 		}
 		if #self.client.army.ents < Client.maxArmySize then
 			lines:insert{
@@ -316,14 +316,14 @@ end
 ItemWindow=ClientBaseWindow:subclass{
 	moveCursor=|:,ch|do
 		ItemWindow.super.moveCursor(self, ch)
-		if self.client.cmdstate==Client.chooseEquipCmdState then
+		if self.client.cmdstate == Client.chooseEquipCmdState then
 			refreshEquipStatWin(self.client)
 		end
 	end,
 	chooseCursor=|:|do
 		local client = self.client
 		ItemWindow.super.chooseCursor(self)
-		if client.cmdstate==Client.chooseEquipCmdState then
+		if client.cmdstate == Client.chooseEquipCmdState then
 			local player=client.equipWin.player
 			local field=player.equipFields![client.equipWin.currentLine]
 			local equip=client.itemWin.items[client.itemWin.currentLine]
@@ -409,7 +409,7 @@ end
 		if currentEnt.movesLeft > 0 then
 			lines:insert{
 				text='Move',
-				onSelect=||client:pushState(Client.battleMoveCmdState),
+				onSelect=||client:pushState(BattleMoveCmdState{client=client}),
 			}
 		end
 		if not currentEnt.acted then
@@ -551,16 +551,21 @@ hiliteTileSurface = |x,y,z, color| do
 		(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + 1e-2) * 16, color)
 end
 
+-- TODO CmdState parent class
+-- have it calc / display highlight tiles upon ctor
+-- also have it store client on ctor
 local CursorCmdState = class()
 CursorCmdState.init=|:,args|do
-	self.cursorPos = vec3()
+	self.client = args!.client
+	self.ent = self.client.army!.leader
+	self.cursorPos = self.ent.standPos:clone()
 
 	-- TODO buttons/options for up/down?
 	-- should I add L/R buttons?
 	local cmdMove = {
 		name = 'Move',
 		exec = |cmd, client, ch|do
-			local view = client.view
+			local view = self.client.view
 			local dirIndex = (dirIndexForName[ch] + math.round(view.destAngle / 90) - 1) & 3
 			self.cursorPos += dirForIndex[dirIndex]
 			if self.cursorPos.x >= 0
@@ -592,7 +597,7 @@ CursorCmdState.init=|:,args|do
 				self.cursorPos.z = 0
 			end
 
-			self?:onMove(client)
+			self?:onMove()
 		end,
 	}
 
@@ -601,7 +606,10 @@ CursorCmdState.init=|:,args|do
 		down = cmdMove,
 		left = cmdMove,
 		right = cmdMove,
-		ok = cmdPopState,
+		ok = {
+			name = 'OK',
+			exec = |cmd, client, ch| self?:onOK(),
+		},
 	}
 
 	if args then
@@ -609,26 +617,24 @@ CursorCmdState.init=|:,args|do
 			self[k] = v
 		end
 	end
+
+	self?:onMove()
 end
-CursorCmdState.enter = |:, client|do
-	self.cursorPos:set(client.army.leader.standPos:unpack())
-end
-CursorCmdState.draw3D = |:, client|do
+CursorCmdState.draw3D = |:|do
 	if (time() * 10) % 2 >= 1 then return end
 	local x,y,z = self.cursorPos:unpack()
-	hiliteTileSurface(x,y,z)
+	hiliteTileSurface(x,y,z, colors.red)
 end
 
-Client.inspectCmdState = CursorCmdState{
-	enter = |:, client|do
-		CursorCmdState.enter(self, client)
-		refreshStatusToInspect(client, self.cursorPos)
+InspectCmdState = CursorCmdState:subclass{
+	draw = |:| do
+		self.client.statWin:draw()
 	end,
-	draw = |:, client| do
-		client.statWin:draw()
+	onMove = |:|
+		refreshStatusToInspect(self.client, self.cursorPos),
+	onOK = |:| do
+		self.client:popState()
 	end,
-	onMove = |:, client|
-		refreshStatusToInspect(client, self.cursorPos),
 }
 
 Client.chooseEquipCmdState={
@@ -1043,42 +1049,39 @@ local cmdMoveDone={
 	end,
 }
 
--- TODO like 'inspect' but maybe a different vector for the position
-local cmdBattleMove={
-	name='Move',
-	exec=|cmd,client,ch|do
-		local dirIndex = (dirIndexForName[ch]  + math.round(client.view.destAngle / 90) - 1) & 3
-		if not client.army.battle then
-			client.army.leader:walk(dirIndex)
-		else
-			client.army!.currentEnt:walk(dirIndex)
+BattleMoveCmdState = CursorCmdState:subclass{
+	init = |:, args| do
+		CursorCmdState.init(self, args)
+		
+		-- TODO determine movement tiles here
+		-- TODO proper movement
+		local searchRadius = 3
+		self.tiles = stage:floodFillTiles(
+			self.cursorPos,
+			box3(
+				self.cursorPos - searchRadius,
+				self.cursorPos + searchRadius
+			)
+		)
+	end,
+	draw3D = |:|do
+		CursorCmdState.draw3D(self)
+
+		-- show selected tiles
+		blend(1)	-- average
+		for _,tile in ipairs(self.tiles) do
+			hiliteTileSurface(tile.x, tile.y, tile.z)
+		end
+		blend(-1)
+	end,
+	onOK = |:|do
+		-- only if it's a valid tile then pop state
+		if self.tiles:find(self.cursorPos) then
+			self.ent:setStandPos(self.cursorPos:unpack())
+			self.client:pushState(Client.battleMoveCmdFinishedState)
 		end
 	end,
 }
-
--- TODO instead of controller-based movement
---  have it FFT style where you select all possible squares to move on.
--- [[
-Client.battleMoveCmdState = {
-	cmds = {
-		up = cmdBattleMove,
-		down = cmdBattleMove,
-		left = cmdBattleMove,
-		right = cmdBattleMove,
-		ok = cmdMoveDone,
-	},
-	enter = |:, client|do
-		client.doneWin:refresh'Done'
-		client.doneWin:setPos(vec2(1,1))
-	end,
-	draw = |:, client|do
-		client.doneWin:draw()
-	end,
-}
---]]
---[[
-Client.battleMoveCmdState = CursorCmdState()
---]]
 
 Client.battleCmdState={
 	cmds={
@@ -1096,7 +1099,7 @@ Client.battleCmdState={
 }
 
 Client.quitCmdState={
-	cmds={
+	cmds = {
 		left=cmdPopState,
 		up=makeCmdWindowMoveCursor'quitWin',
 		down=makeCmdWindowMoveCursor'quitWin',
@@ -1107,9 +1110,9 @@ Client.quitCmdState={
 
 Client.setState=|:, state|do
 	if self.cmdstate and self.cmdstate.exit then
-		self.cmdstate.exit(self, self.cmdstate)
+		self.cmdstate:exit(self)
 	end
-	self.cmdstate=state
+	self.cmdstate = state
 	if self.cmdstate and self.cmdstate.enter then
 		self.cmdstate:enter(self)
 	end
@@ -1122,10 +1125,10 @@ Client.removeToState=|:,state|do
 	for i=i,#self.cmdstack do
 		self.cmdstack[i]=nil
 	end
-	self.cmdstate=state
+	self.cmdstate = state
 end
 
-Client.pushState=|:,state|do
+Client.pushState = |:,state|do
 	assert(state)
 	self.cmdstack:insert(self.cmdstate)
 	self:setState(state)
@@ -1277,6 +1280,7 @@ Client.render=|:|do
 		blend(-1)
 	end
 --]]
+--[[ debug show the surface of the tile we're standing on	
 	local leader = self.army.leader
 	if leader then
 		pokew(ramaddr'blendColor', 0xffff)
@@ -1284,6 +1288,7 @@ Client.render=|:|do
 		hiliteTileSurface(leader.standPos.x, leader.standPos.y, leader.standPos.z, colors.red)
 		blend(-1)
 	end
+--]]
 
 	matident()
 

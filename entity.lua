@@ -312,7 +312,7 @@ Entity=class{
 		self.ct = 100
 		self.walking = false
 		self.movesLeft = self:stat'move'
-		self.turnStartPos = self.pos:clone():floor()
+		self.turnStartPos = self.standPos:clone()
 		self.acted = false
 		self.army.currentEnt = self
 	end,
@@ -391,7 +391,7 @@ Entity=class{
 	draw=|:,client|do
 		local view = client.view
 
--- [[ TODO debugging, or merge this with battle stuff?
+--[[ TODO debugging, or merge this with battle stuff?
 if self.showTiles then
 	blend(1)	-- average
 	--blend(5)	-- average with constant color
