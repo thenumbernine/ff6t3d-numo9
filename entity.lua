@@ -43,7 +43,7 @@ entsWithinRadius=|pos, radius|do
 end
 
 pathSearchToPoint=|args|do
-trace'pathSearchToPoint'	
+trace'pathSearchToPoint'
 	local bbox = args!.bbox
 	local start = args!.src:clone():floor()
 	local dest = args!.dst:clone():floor()
@@ -164,6 +164,7 @@ Entity=class{
 		self.pos = vec3()
 		self.vel = vec3()	-- so far only used for jumping/falling
 		self.lastpos = vec3()
+		self.standPos = vec3()	-- contains integer position of the block we're standing on.  it could be floor(pos.z), it could be floor(pos.z-1)
 		self:setPos(args!.pos)
 		setFieldsByRange(self,self.statFields)
 		ents:insert(self)
@@ -368,13 +369,13 @@ Entity=class{
 	draw=|:,client|do
 		local view = client.view
 
---[[ TODO debugging, or merge this with battle stuff?
+-- [[ TODO debugging, or merge this with battle stuff?
 if self.showTiles then
 	blend(1)	-- average
 	--blend(5)	-- average with constant color
 	for _,tile in ipairs(self.showTiles) do
 		local x,y,z = tile:unpack()
-		hiliteTileSurface(x,y,z-1)
+		hiliteTileSurface(x,y,z)
 	end
 	blend(-1)
 end
@@ -393,7 +394,7 @@ end
 			rect(0, 0, 16, 16, colors.white)
 			--matpop()
 mattrans(8, 8, -1)
--- TODO why is matpush/matpop not working?		
+-- TODO why is matpush/matpop not working?
 		end
 
 		local spriteIndex = self.spriteIndex

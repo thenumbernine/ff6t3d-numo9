@@ -120,7 +120,7 @@ Unit.update=|:|do
 					end
 				end
 				if #pathsForEnemies == 0 then
-trace'no paths found - ending turn'					
+trace'no paths found - ending turn'
 					self:endTurn()
 					return
 				end
@@ -143,7 +143,7 @@ trace'no paths found - ending turn'
 				end
 			end
 		else
-			if self.wanderIdle 
+			if self.wanderIdle
 			and time() > (self.nextMoveTime or 0)
 			then
 				self:walk(math.random(0,3))
@@ -174,7 +174,7 @@ trace'no paths found - ending turn'
 				end
 				--]]
 				-- [[ just follow a history buffer or something
-				
+
 				local dir = dirForIndex[followme.dirIndex]
 				--self:setPos(followme.pos - dir)
 				self.lastpos:set(self.pos)
@@ -222,7 +222,7 @@ self.showTilePos = ipos
 		)
 	)
 
---[[ debug show tiles ...
+-- [[ debug show tiles ...
 self.showTiles = tiles
 --]]
 

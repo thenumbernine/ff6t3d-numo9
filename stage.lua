@@ -139,17 +139,17 @@ Stage.canStand=|:, x,y,z| do
 	if not self.bbox:contains(x,y,z) then return z == 0 end
 
 	local blockType = self:getBlockType(x,y,z)
-	
+
 	-- out of bounds?
 	if not blockType then return end
 
 	if not blockType.solid then return end
 	if blockType.cantStand then return end
-	
+
 	local a,b,c,d = stage:getBlockSurfacePlane(x,y,z)
 	-- if pos's voxel has a plane ...
 	if not a then return end
-	
+
 	-- then if the block above us is solid then this is no good
 	local blockAbove = self:getBlockType(x, y, z+1)
 	if blockAbove and blockAbove.solid then return false end

@@ -575,7 +575,7 @@ hiliteTileSurface = |x,y,z, color| do
 	local zRL = -(a *  .5 + b * -.5 + d) / c
 	local zLR = -(a * -.5 + b *  .5 + d) / c
 	local zRR = -(a *  .5 + b *  .5 + d) / c
-	
+
 	line3d(
 		(x    ) * 16, (y    ) * 16, (z + .5 + zLL + 1e-2) * 16,
 		(x + 1) * 16, (y    ) * 16, (z + .5 + zRL + 1e-2) * 16, color)
@@ -892,6 +892,8 @@ Client.mainCmdState={
 			ent.walking = true
 		end
 
+		-- test horizontal movement first
+
 		local ioldX, ioldY, ioldZ = math.floor(oldX), math.floor(oldY), math.floor(oldZ)
 		local inewX, inewY, inewZ = math.floor(newX), math.floor(newY), math.floor(newZ)
 
@@ -900,7 +902,9 @@ Client.mainCmdState={
 		if ent.walking then
 			-- horitontal movement
 			-- if we touch a new block
-			if inewX ~= ioldX or inewY ~= ioldY then
+			if inewX ~= ioldX or inewY ~= ioldY
+			--and stage:canStand(inewX, inewY, inewZ)	inewZ-1 for solid cubes ...
+			then
 				-- then test its solid
 				-- if it's solid then get its slope
 				local a,b,c,d = stage:getBlockSurfacePlane(inewX, inewY, inewZ)
@@ -982,20 +986,13 @@ Client.mainCmdState={
 		else
 			for dz=-1,0 do
 				local testZ = inewZ + dz
-				-- single-slope collision
-				-- TODO wall collision vs walk collision ...
-				-- TODO get surface plane of z or z-1 ?
-				local a,b,c,d = stage:getBlockSurfacePlane(inewX, inewY, testZ)
-				if a then
-					local fx = ent.pos.x - (inewX + .5)
-					local fy = ent.pos.y - (inewY + .5)
-					local fz = -(a * fx + b * fy + d) / c
-					local z = fz + (testZ + .5) + epsilon
-					if ent.pos.z < z then
-						ent.pos.z = z
-						ent.vel.z = 0
-						ent.onground = true
-					end
+				local z = stage:getSurfaceZ(inewX, inewY, testZ)
+					+ epsilon
+				if ent.pos.z < z then
+					ent.pos.z = z
+					ent.vel.z = 0
+					ent.standPos:set(inewX, inewY, inewZ)
+					ent.onground = true
 				end
 			end
 		end
@@ -1238,8 +1235,8 @@ Client.render=|:|do
 	if self.cmdstate and self.cmdstate.draw3D then
 		self.cmdstate.draw3D(self, self.cmdstate)
 	end
-	
--- [[ debug final pass show all the stand tiles as wireframe 
+
+--[[ debug final pass show all the stand tiles as wireframe
 	if self.army.leader then
 		local color = colors.white
 		blend(1)	-- average with background
@@ -1264,6 +1261,13 @@ Client.render=|:|do
 		blend(-1)
 	end
 --]]
+	local leader = self.army.leader
+	if leader then
+		pokew(ramaddr'blendColor', 0xffff)
+		blend(1)
+		hiliteTileSurface(leader.standPos.x, leader.standPos.y, leader.standPos.z, colors.red)
+		blend(-1)
+	end
 
 	matident()
 
