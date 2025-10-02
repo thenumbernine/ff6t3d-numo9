@@ -143,9 +143,54 @@ local MoveFinishedWindow = ClientBaseWindow:subclass{
 	end,
 }
 
-local RecruitCmdState = class()
-RecruitCmdState.init = |:,args| do
+CmdState = class()
+CmdState.init = |:,args| do
 	self.client = args!.client
+end
+CmdState.update=|:|do
+	local client = self!.client
+	local ch
+	if btnp'up' then
+		ch = 'up'
+	elseif btnp'down' then
+		ch = 'down'
+	elseif btnp'left' then
+		ch = 'left'
+	elseif btnp'right' then
+		ch = 'right'
+	elseif btnp'a' then
+		ch = 'a'
+	elseif btnp'b' then
+		ch = 'b'
+	elseif btnp'x' then
+		ch = 'x'
+	elseif btnp'y' then
+		ch = 'y'
+	else
+		return
+	end
+	if client.dead then
+		if not QuitCmdState:isa(client.cmdstate) then
+			client:pushState(QuitCmdState{client = client})
+		end
+	end
+	if client.dead and not QuitCmdState:isa(client.cmdstate) then return end
+	if self.cmds then
+		local cmd = self.cmds[ch]
+		if cmd then
+			if not (cmd.disabled and cmd:disabled(client)) then
+				cmd:exec(client, ch)
+			end
+		end
+	end
+end
+
+
+
+local RecruitCmdState = CmdState:subclass()
+RecruitCmdState.init = |:,args| do
+	RecruitCmdState.super.init(self, args)
+
 	self.doneWin = DoneWindow{
 		client = self.client,
 		lines = {'Cancel'},
@@ -181,7 +226,6 @@ RecruitCmdState.init = |:,args| do
 			client:popState()
 		end,
 	}
-
 
 	self.cmds = {
 		up = cmdRecruit,
@@ -480,7 +524,7 @@ end
 		--[[ TODO quit-to-title
 		lines:insert{
 			text = 'Quit',
-			onSelect = ||client:pushState(QuitCmdState{client=client}),
+			onSelect = ||client:pushState(QuitCmdState{client = client}),
 		}
 		--]]
 		self:setLines(lines)
@@ -575,10 +619,11 @@ end
 -- TODO CmdState parent class
 -- have it calc / display highlight tiles upon ctor
 -- also have it store client on ctor
-local CursorCmdState = class()
+local CursorCmdState = CmdState:subclass()
 CursorCmdState.init = |:,args|do
-	local client = args!.client
-	self.client = client	-- make sure it's there
+	CursorCmdState.super.init(self, args)
+	
+	local client = self.client
 	local army = client!.army
 	self.ent = army.currentEnt or army!.leader
 	self.cursorPos = self.ent.standPos:clone()
@@ -661,7 +706,7 @@ InspectCmdState = CursorCmdState:subclass{
 	end,
 }
 
-Client.chooseEquipCmdState = {
+Client.chooseEquipCmdState = CmdState:subclass{
 	cmds = {
 		left = cmdPopState,
 		up = makeCmdWindowMoveCursor(|client| client.itemWin),
@@ -694,7 +739,7 @@ Client.chooseEquipCmdState = {
 	end,
 }
 
-Client.equipCmdState = {
+Client.equipCmdState = CmdState:subclass{
 	cmds = {
 		left = cmdPopState,
 		up = makeCmdWindowMoveCursor(|client| client.equipWin),
@@ -714,7 +759,7 @@ Client.equipCmdState = {
 	end,
 }
 
-Client.itemCmdState = {
+Client.itemCmdState = CmdState:subclass{
 	cmds = {
 		up = makeCmdWindowMoveCursor(|client| client.itemWin),
 		down = makeCmdWindowMoveCursor(|client| client.itemWin),
@@ -745,7 +790,7 @@ Client.itemCmdState = {
 	end,
 }
 
-Client.dropItemCmdState = {
+Client.dropItemCmdState = CmdState:subclass{
 	cmds = {
 		up = makeCmdWindowMoveCursor(|client| client.itemWin),
 		down = makeCmdWindowMoveCursor(|client| client.itemWin),
@@ -794,9 +839,9 @@ PlayerWindow = ClientBaseWindow:subclass{
 	end,
 }
 
-local PlayerCmdState = class()
+local PlayerCmdState = CmdState:subclass()
 PlayerCmdState.init = |:, args| do
-	self.client = args!.client
+	PlayerCmdState.super.init(self, args)
 	self.win = PlayerWindow{client = self.client}
 	self.win:setPos(vec2(
 		self.client.armyWin.border.min.x+1,
@@ -814,13 +859,13 @@ PlayerCmdState.draw = |:, client|do
 	self.win:draw()
 end
 
-Client.armyCmdState = {
+Client.armyCmdState = CmdState:subclass{
 	cmds = {
 		left = cmdPopState,
 		up = makeCmdWindowMoveCursor(|client| client.armyWin),
 		down = makeCmdWindowMoveCursor(|client| client.armyWin),
-		right = makeCmdPushState('Player', |client| PlayerCmdState{client=client}),
-		a = makeCmdPushState('Player', |client| PlayerCmdState{client=client}),
+		right = makeCmdPushState('Player', |client| PlayerCmdState{client = client}),
+		a = makeCmdPushState('Player', |client| PlayerCmdState{client = client}),
 	},
 	enter = |:, client|do
 		refreshWinPlayers(client)
@@ -836,9 +881,9 @@ Client.armyCmdState = {
 	end,
 }
 
-local MapOptionsCmdState = class()
+local MapOptionsCmdState = CmdState:subclass()
 MapOptionsCmdState.init = |:,args| do
-	self.client = args!.client
+	MapOptionsCmdState.super.init(self, args)
 	self.win = MapOptionsWindow{client = self.client}
 	self.cmds = {
 		left = cmdPopState,
@@ -856,8 +901,9 @@ end
 
 
 -- a cmdstate for a window that just shows text
-local WindowCmdState = class()
+local WindowCmdState = CmdState:subclass()
 WindowCmdState.init = |:, args| do
+	WindowCmdState.super.init(self, args)
 	self.win = args!.win
 	self.cmds = {
 		up = makeCmdWindowMoveCursor(|| self.win),
@@ -875,6 +921,7 @@ Client.dialog=|:,args|do
 	local win = Window(args)
 	self:pushState(
 		WindowCmdState{
+			client = self,
 			win = win,
 		}
 	)
@@ -882,8 +929,9 @@ end
 
 
 -- a cmdstate for a window that lets you choose an option
-local ChooseWindowCmdState = class()
+local ChooseWindowCmdState = CmdState:subclass()
 ChooseWindowCmdState.init = |:, args| do
+	ChooseWindowCmdState.super.init(self, args)
 	self.win = args!.win
 	self.cmds = {
 		up = makeCmdWindowMoveCursor(|| self.win),
@@ -900,12 +948,8 @@ end
 
 
 local stepHeight = .5 + epsilon
-local MainCmdState = class()
-Client.MainCmdState = MainCmdState
-MainCmdState.init = |:,args| do
-	self.client = args!.client
-end
-MainCmdState.update = |:, client|do
+Client.MainCmdState = CmdState:subclass()
+Client.MainCmdState.update = |:|do
 	local client = self.client
 	-- don't do walk when in battle ... or assert false?
 	local army = client.army
@@ -917,35 +961,42 @@ MainCmdState.update = |:, client|do
 	local view = client.view
 	local oldX, oldY, oldZ = ent.pos:unpack()
 	local newX, newY, newZ = oldX, oldY, oldZ
-	if btn'up' then
-		ent.dirIndex = (dirIndexForName.up + math.round(view.destAngle / 90) - 1) & 3
-		local dir = dirForIndex[ent.dirIndex]
-		newX += walkSpeed * dir.x
-		newY += walkSpeed * dir.y
-		ent.walking = true
+	if btn'y' then
+		if btnp'left' then
+			view.destAngle += 90
+		elseif btnp'right' then
+			view.destAngle -= 90
+		end
+	else
+		if btn'up' then
+			ent.dirIndex = (dirIndexForName.up + math.round(view.destAngle / 90) - 1) & 3
+			local dir = dirForIndex[ent.dirIndex]
+			newX += walkSpeed * dir.x
+			newY += walkSpeed * dir.y
+			ent.walking = true
+		end
+		if btn'down' then
+			ent.dirIndex = (dirIndexForName.down + math.round(view.destAngle / 90) - 1) & 3
+			local dir = dirForIndex[ent.dirIndex]
+			newX += walkSpeed * dir.x
+			newY += walkSpeed * dir.y
+			ent.walking = true
+		end
+		if btn'left' then
+			ent.dirIndex = (dirIndexForName.left + math.round(view.destAngle / 90) - 1) & 3
+			local dir = dirForIndex[ent.dirIndex]
+			newX += walkSpeed * dir.x
+			newY += walkSpeed * dir.y
+			ent.walking = true
+		end
+		if btn'right' then
+			ent.dirIndex = (dirIndexForName.right + math.round(view.destAngle / 90) - 1) & 3
+			local dir = dirForIndex[ent.dirIndex]
+			newX += walkSpeed * dir.x
+			newY += walkSpeed * dir.y
+			ent.walking = true
+		end
 	end
-	if btn'down' then
-		ent.dirIndex = (dirIndexForName.down + math.round(view.destAngle / 90) - 1) & 3
-		local dir = dirForIndex[ent.dirIndex]
-		newX += walkSpeed * dir.x
-		newY += walkSpeed * dir.y
-		ent.walking = true
-	end
-	if btn'left' then
-		ent.dirIndex = (dirIndexForName.left + math.round(view.destAngle / 90) - 1) & 3
-		local dir = dirForIndex[ent.dirIndex]
-		newX += walkSpeed * dir.x
-		newY += walkSpeed * dir.y
-		ent.walking = true
-	end
-	if btn'right' then
-		ent.dirIndex = (dirIndexForName.right + math.round(view.destAngle / 90) - 1) & 3
-		local dir = dirForIndex[ent.dirIndex]
-		newX += walkSpeed * dir.x
-		newY += walkSpeed * dir.y
-		ent.walking = true
-	end
-
 	if btnp'x' then	-- aka cmd 'x'
 		local cmd = makeCmdPushState('Party', || MapOptionsCmdState{client = client})
 		flip()	-- wait one frame for btnp to stop
@@ -1059,6 +1110,8 @@ MainCmdState.update = |:, client|do
 			end
 		end
 	end
+
+	Client.MainCmdState.super.update(self)
 end
 
 local cmdAttack = {
@@ -1070,9 +1123,9 @@ local cmdAttack = {
 	end,
 }
 
-AttackCmdState = class()
+AttackCmdState = CmdState:subclass()
 AttackCmdState.init = |:, args| do
-	self.client = args!.client
+	AttackCmdState.super.init(self, args)
 	self.doneWin = DoneWindow{
 		client = self.client,
 		lines = {'Cancel'},
@@ -1092,7 +1145,7 @@ end
 
 BattleMoveCmdState = CursorCmdState:subclass{
 	init = |:, args| do
-		CursorCmdState.init(self, args)
+		BattleMoveCmdState.super.init(self, args)
 
 trace('MoveCmd', self.cursorPos)
 		-- TODO determine movement tiles here
@@ -1126,6 +1179,7 @@ trace('MoveCmd', self.cursorPos)
 
 			self.client:pushState(
 				ChooseWindowCmdState{
+					client = self.client,
 					win = MoveFinishedWindow{client = self.client},
 				}
 			)
@@ -1138,7 +1192,7 @@ trace('MoveCmd', self.cursorPos)
 BattleCmdState = ChooseWindowCmdState:subclass()
 BattleCmdState.init = |:,args| do
 	args.win = BattleWindow{client = args!.client}
-	return BattleCmdState.super.init(self, args)
+	BattleCmdState.super.init(self, args)
 end
 
 
@@ -1157,9 +1211,9 @@ local QuitWindow = Window:subclass{
 	end,
 }
 
-local QuitCmdState = class()
+local QuitCmdState = CmdState:subclass()
 QuitCmdState.init = |:,args| do
-	self.client = args!.client
+	QuitCmdState.super.init(self, args)
 	self.cmds = {
 		left = cmdPopState,
 		up = makeCmdWindowMoveCursor(|client| self.win),
@@ -1206,43 +1260,6 @@ Client.popState = |:|do
 	self:setState(self.cmdstack:remove())
 end
 
-Client.processCmdState = |:,state|do
-	local ch
-	if btnp'up' then
-		ch = 'up'
-	elseif btnp'down' then
-		ch = 'down'
-	elseif btnp'left' then
-		ch = 'left'
-	elseif btnp'right' then
-		ch = 'right'
-	elseif btnp'a' then
-		ch = 'a'
-	elseif btnp'b' then
-		ch = 'b'
-	elseif btnp'x' then
-		ch = 'x'
-	elseif btnp'y' then
-		ch = 'y'
-	else
-		return
-	end
-	if self.dead then
-		if not QuitCmdState:isa(self.cmdstate) then
-			self:pushState(QuitCmdState{client = self})
-		end
-	end
-	if self.dead and not QuitCmdState:isa(self.cmdstate) then return end
-	if state and state.cmds then
-		local cmd = state.cmds[ch]
-		if cmd then
-			if not (cmd.disabled and cmd:disabled(self)) then
-				cmd:exec(self, ch)
-			end
-		end
-	end
-end
-
 Client.init = |:|do
 	self.view = View()
 	self.army = ClientArmy(self)
@@ -1251,24 +1268,12 @@ Client.init = |:|do
 	self.statWin = StatWindow{client = self}
 	self.equipWin = EquipWindow{client = self}
 	self.itemWin = ItemWindow{client = self}
-	self:setState(MainCmdState{client = self})
+	self:setState(Client.MainCmdState{client = self})
 end
 
 Client.update = |:|do
-	if btn'y' then
-		if btnp'left' then
-			self.view.destAngle += 90
-		elseif btnp'right' then
-			self.view.destAngle -= 90
-		end
-	else
-		if self.cmdstate and self.cmdstate.update then
-			self.cmdstate:update(self)
-		end
-
-		-- how about make a cmdstate class
-		-- and just make this the default update?
-		self:processCmdState(self.cmdstate)
+	if self.cmdstate then
+		self.cmdstate:update()
 	end
 end
 
