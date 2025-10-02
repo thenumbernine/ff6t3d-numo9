@@ -100,21 +100,6 @@ DoneWindow = Window:subclass{
 	end,
 }
 
-QuitWindow = Window:subclass{
-	init = |:,args|do
-		local client = args!.client
-		QuitWindow.super.init(self, args)
-		self:setLines{
-			{text = 'Quit?', cantSelect = true},
-			{text = '-----', cantSelect = true},
-			{text = 'Yes', onSelect = ||do
-				-- TODO exit to title or something
-			end},
-			{text = 'No', onSelect = ||client:popState()},
-		}
-	end,
-}
-
 local ClientBaseWindow
 ClientBaseWindow = Window:subclass{
 	init = |:,args|do
@@ -158,37 +143,6 @@ local MoveFinishedWindow = ClientBaseWindow:subclass{
 	end,
 }
 
-local cmdRecruit = {
-	name = 'Recruit',
-	exec = |cmd, client, ch|do
-		if #client.army.ents >= Client.maxArmySize then
-			log("party is full")
-		else
-			local view = client.view
-			local dirIndex = (dirIndexForName[ch] + math.round(view.destAngle / 90) - 1) & 3
-			local pos = client.army.leader.pos + dirForIndex[dirIndex]
-			if stage.bbox:contains(pos) then
-				local armies = table()
-				for _,ent in ipairs(entsAtPos(pos:unpack())) do
-					if ent.army ~= client.army
-					and ent.army.affiliation == client.army.affiliation
-					then
-						armies:insertUnique(ent.army)
-					end
-				end
-
-				-- TODO what was this supposed to do, because I'm glad it's not doing anything...
-				if #armies then
-					for _,army in ipairs(armies) do
-						client.army:addArmy(army)
-					end
-				end
-			end
-		end
-		client:popState()
-	end,
-}
-
 local RecruitCmdState = class()
 RecruitCmdState.init = |:,args| do
 	self.client = args!.client
@@ -196,12 +150,45 @@ RecruitCmdState.init = |:,args| do
 		client = self.client,
 		lines = {'Cancel'},
 	}
+	
+	local cmdRecruit = {
+		name = 'Recruit',
+		exec = |cmd, client, ch|do
+			if #client.army.ents >= Client.maxArmySize then
+				log("party is full")
+			else
+				local view = client.view
+				local dirIndex = (dirIndexForName[ch] + math.round(view.destAngle / 90) - 1) & 3
+				local standPos = client.army.leader.standPos + dirForIndex[dirIndex]
+				if stage.bbox:contains(standPos) then
+					local armies = table()
+					for _,ent in ipairs(entsAtPos(standPos:unpack())) do
+						if ent.army ~= client.army
+						and ent.army.affiliation == client.army.affiliation
+						then
+							armies:insertUnique(ent.army)
+						end
+					end
+
+					-- TODO what was this supposed to do, because I'm glad it's not doing anything...
+					if #armies then
+						for _,army in ipairs(armies) do
+							client.army:addArmy(army)
+						end
+					end
+				end
+			end
+			client:popState()
+		end,
+	}
+
+
 	self.cmds = {
 		up = cmdRecruit,
 		down = cmdRecruit,
 		left = cmdRecruit,
 		right = cmdRecruit,
-		ok = cmdPopState,
+		a = cmdPopState,
 	}
 end
 RecruitCmdState.draw = |:, client|do
@@ -224,6 +211,7 @@ MapOptionsWindow = ClientBaseWindow:subclass{
 			text = 'Inspect',
 			onSelect = ||client:pushState(InspectCmdState{client = client}),
 		}
+		--[[ TODO this through windows / dialog / interact button
 		if #client.army.ents < Client.maxArmySize then
 			lines:insert{
 				text = 'Recruit',
@@ -234,6 +222,7 @@ MapOptionsWindow = ClientBaseWindow:subclass{
 				end,
 			}
 		end
+		--]]
 		--[[ TODO quit-to-title
 		lines:insert{
 			text = 'Quit',
@@ -647,7 +636,7 @@ CursorCmdState.init = |:,args|do
 		down = cmdMove,
 		left = cmdMove,
 		right = cmdMove,
-		ok = {
+		a = {
 			name = 'OK',
 			exec = |cmd, client, ch| self?:onOK(),
 		},
@@ -677,7 +666,7 @@ Client.chooseEquipCmdState = {
 		left = cmdPopState,
 		up = makeCmdWindowMoveCursor(|client| client.itemWin),
 		down = makeCmdWindowMoveCursor(|client| client.itemWin),
-		ok = makeCmdWindowChooseCursor(|client| client.itemWin),
+		a = makeCmdWindowChooseCursor(|client| client.itemWin),
 	},
 	enter = |:, client|do
 		local player = client.equipWin.player
@@ -711,8 +700,8 @@ Client.equipCmdState = {
 		up = makeCmdWindowMoveCursor(|client| client.equipWin),
 		down = makeCmdWindowMoveCursor(|client| client.equipWin),
 		right = makeCmdPushState('Choose', || Client.chooseEquipCmdState),
-		ok = makeCmdPushState('Choose', || Client.chooseEquipCmdState),
-		menu = cmdPopState,
+		a = makeCmdPushState('Choose', || Client.chooseEquipCmdState),
+		b = cmdPopState,
 	},
 	enter = |:, client|do
 		client.statWin:refresh()
@@ -730,7 +719,7 @@ Client.itemCmdState = {
 		up = makeCmdWindowMoveCursor(|client| client.itemWin),
 		down = makeCmdWindowMoveCursor(|client| client.itemWin),
 		left = cmdPopState,
-		ok = {
+		a = {
 			name = 'Use',
 			exec = |cmd,client,ch|do
 				local player = client.itemWin.player
@@ -761,7 +750,7 @@ Client.dropItemCmdState = {
 		up = makeCmdWindowMoveCursor(|client| client.itemWin),
 		down = makeCmdWindowMoveCursor(|client| client.itemWin),
 		left = cmdPopState,
-		ok = {
+		a = {
 			name = 'Drop',
 			exec = |cmd, client, ch|do
 				if #client.army.items == 0 then return end
@@ -818,7 +807,7 @@ PlayerCmdState.init = |:, args| do
 		up = makeCmdWindowMoveCursor(|client| self.win),
 		down = makeCmdWindowMoveCursor(|client| self.win),
 		right = makeCmdWindowChooseCursor(|client| self.win),
-		ok = makeCmdWindowChooseCursor(|client| self.win),
+		a = makeCmdWindowChooseCursor(|client| self.win),
 	}
 end
 PlayerCmdState.draw = |:, client|do
@@ -831,7 +820,7 @@ Client.armyCmdState = {
 		up = makeCmdWindowMoveCursor(|client| client.armyWin),
 		down = makeCmdWindowMoveCursor(|client| client.armyWin),
 		right = makeCmdPushState('Player', |client| PlayerCmdState{client=client}),
-		ok = makeCmdPushState('Player', |client| PlayerCmdState{client=client}),
+		a = makeCmdPushState('Player', |client| PlayerCmdState{client=client}),
 	},
 	enter = |:, client|do
 		refreshWinPlayers(client)
@@ -856,14 +845,58 @@ MapOptionsCmdState.init = |:,args| do
 		up = makeCmdWindowMoveCursor(|client| self.win),
 		down = makeCmdWindowMoveCursor(|client| self.win),
 		right = makeCmdWindowChooseCursor(|client| self.win),
-		ok = makeCmdWindowChooseCursor(|client| self.win),
-		menu = cmdPopState,
+		a = makeCmdWindowChooseCursor(|client| self.win),
+		b = cmdPopState,
 	}
 end
 MapOptionsCmdState.draw = |:, client|do
 	self.win:refresh()
 	self.win:draw()
 end
+
+
+-- a cmdstate for a window that just shows text
+local WindowCmdState = class()
+WindowCmdState.init = |:, args| do
+	self.win = args!.win
+	self.cmds = {
+		up = makeCmdWindowMoveCursor(|| self.win),
+		down = makeCmdWindowMoveCursor(|| self.win),
+		a = cmdPopState,
+	}
+end
+WindowCmdState.draw = |:| do
+	self.win:draw()
+end
+
+-- open a dialog box, wait for prompt
+Client.dialog=|:,args|do
+	flip()	-- wait for btnp a to clear
+	local win = Window(args)
+	self:pushState(
+		WindowCmdState{
+			win = win,
+		}
+	)
+end
+
+
+-- a cmdstate for a window that lets you choose an option
+local ChooseWindowCmdState = class()
+ChooseWindowCmdState.init = |:, args| do
+	self.win = args!.win
+	self.cmds = {
+		up = makeCmdWindowMoveCursor(|| self.win),
+		down = makeCmdWindowMoveCursor(|| self.win),
+		a = makeCmdWindowChooseCursor(|| self.win),
+	}
+end
+ChooseWindowCmdState.draw = |:, client|do
+	self.win:refresh()	-- TODO not all windows have this ...
+	self.win:draw()
+end
+
+
 
 
 local stepHeight = .5 + epsilon
@@ -912,6 +945,25 @@ MainCmdState.update = |:, client|do
 		newY += walkSpeed * dir.y
 		ent.walking = true
 	end
+
+	if btnp'x' then	-- aka cmd 'x'
+		local cmd = makeCmdPushState('Party', || MapOptionsCmdState{client = client})
+		flip()	-- wait one frame for btnp to stop
+		cmd:exec(client, 'x')
+	end
+	if btnp'a' then
+		local standPos = ent.standPos + dirForIndex[ent.dirIndex]
+		for _,o in ipairs(entsAtStandPos(standPos:unpack())) do
+			if o.say then
+				client:dialog{lines={o.say}}
+			end
+		end
+	end
+
+	if ent.onground and btnp'b' then
+		ent.jumpTime = time()
+	end
+
 
 	-- test horizontal movement first
 
@@ -972,16 +1024,6 @@ MainCmdState.update = |:, client|do
 		end
 	end
 
-	if btnp'x' then	-- aka cmd 'menu'
-		local cmd = makeCmdPushState('Party', || MapOptionsCmdState{client = client})
-		flip()	-- wait one frame for btnp to stop
-		cmd:exec(client, 'menu')
-	end
-
-	if ent.onground and btnp'b' then
-		ent.jumpTime = time()
-	end
-
 	if ent.jumpTime then
 		local jumpDuration = .0334
 		local jumpAccel = 10 * dt
@@ -1040,27 +1082,11 @@ AttackCmdState.init = |:, args| do
 		down = cmdAttack,
 		left = cmdAttack,
 		right = cmdAttack,
-		ok = cmdPopState,
+		a = cmdPopState,
 	}
 end
 AttackCmdState.draw = |:, client|do
 	self.doneWin:draw()
-end
-
-
--- a cmdstate for a window that lets you choose an option
-local WindowCmdState = class()
-WindowCmdState.init = |:, args| do
-	self.win = args!.win
-	self.cmds = {
-		up = makeCmdWindowMoveCursor(|| self.win),
-		down = makeCmdWindowMoveCursor(|| self.win),
-		ok = makeCmdWindowChooseCursor(|| self.win),
-	}
-end
-WindowCmdState.draw = |:, client|do
-	self.win:refresh()
-	self.win:draw()
 end
 
 
@@ -1099,7 +1125,7 @@ trace('MoveCmd', self.cursorPos)
 			self.ent:setStandPos(self.cursorPos:unpack())
 
 			self.client:pushState(
-				WindowCmdState{
+				ChooseWindowCmdState{
 					win = MoveFinishedWindow{client = self.client},
 				}
 			)
@@ -1109,11 +1135,27 @@ trace('MoveCmd', self.cursorPos)
 
 -- used by army.lua
 -- has to be a subclass for detection's sake
-BattleCmdState = WindowCmdState:subclass()
+BattleCmdState = ChooseWindowCmdState:subclass()
 BattleCmdState.init = |:,args| do
 	args.win = BattleWindow{client = args!.client}
 	return BattleCmdState.super.init(self, args)
 end
+
+
+local QuitWindow = Window:subclass{
+	init = |:,args|do
+		local client = args!.client
+		QuitWindow.super.init(self, args)
+		self:setLines{
+			{text = 'Quit?', cantSelect = true},
+			{text = '-----', cantSelect = true},
+			{text = 'Yes', onSelect = ||do
+				-- TODO exit to title or something
+			end},
+			{text = 'No', onSelect = ||client:popState()},
+		}
+	end,
+}
 
 local QuitCmdState = class()
 QuitCmdState.init = |:,args| do
@@ -1122,11 +1164,13 @@ QuitCmdState.init = |:,args| do
 		left = cmdPopState,
 		up = makeCmdWindowMoveCursor(|client| self.win),
 		down = makeCmdWindowMoveCursor(|client| self.win),
-		ok = makeCmdWindowChooseCursor(|client| self.win),
+		a = makeCmdWindowChooseCursor(|client| self.win),
 	}
+	
 	self.win = QuitWindow{client = self.client}
 end
 QuitCmdState.draw = |:, client| self.win:draw()
+
 
 Client.setState = |:, state|do
 	if self.cmdstate and self.cmdstate.exit then
@@ -1172,12 +1216,14 @@ Client.processCmdState = |:,state|do
 		ch = 'left'
 	elseif btnp'right' then
 		ch = 'right'
---	elseif btnp'a' then
---		ch = 'idk'
+	elseif btnp'a' then
+		ch = 'a'
 	elseif btnp'b' then
-		ch = 'ok'
+		ch = 'b'
 	elseif btnp'x' then
-		ch = 'menu' -- equipCmdState has 'menu'
+		ch = 'x'
+	elseif btnp'y' then
+		ch = 'y'
 	else
 		return
 	end
@@ -1219,6 +1265,9 @@ Client.update = |:|do
 		if self.cmdstate and self.cmdstate.update then
 			self.cmdstate:update(self)
 		end
+
+		-- how about make a cmdstate class
+		-- and just make this the default update?
 		self:processCmdState(self.cmdstate)
 	end
 end

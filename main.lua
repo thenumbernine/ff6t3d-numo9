@@ -110,7 +110,7 @@ local findPos=||do
 error'failed to find a place to stand'
 end
 
--- [[
+--[[
 for i=1,5 do
 	local e = Monster{
 		standPos = findPos(),
@@ -134,8 +134,9 @@ for i=1,20 do
 		standPos = findPos(),
 		gold = math.random(10),
 		spriteChar = math.random(0, 21),
+		say = "Hello from #"..i,
 		army = Army{
-			affiliation='good',	-- TODO more affiliations than this, like teams
+			affiliation = 'good',	-- TODO more affiliations than this, like teams
 		},
 	}
 end

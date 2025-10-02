@@ -21,6 +21,20 @@ entsAtPos=|x,y,z|do
 	return t
 end
 
+-- expects ints
+entsAtStandPos=|x,y,z|do
+	local t = table()
+	for _,e in ipairs(ents) do
+		if e.standPos.x == x
+		and e.standPos.y == y
+		and e.standPos.z == z
+		then
+			t:insert(e)
+		end
+	end
+	return t
+end
+
 entsAtPositions=|positions|do
 	local es = table()
 	for _,pos in ipairs(positions) do
@@ -189,6 +203,9 @@ Entity=class{
 		-- offset into our 16x24 sprites that span our spritesheets in 16x10
 		-- exclusive with spriteIndex
 		self.spriteChar = args.spriteChar or 0
+
+		-- dialog? interact?
+		self.say = args.say
 	end,
 	delete=|:|do
 		if self.army then self.army:removeEnt(self) end
