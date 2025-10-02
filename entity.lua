@@ -157,7 +157,6 @@ Entity=class{
 	solid=true,
 	attackable=true,
 	zOrder=0,
-	spriteSize = vec2(2, 3),
 	statFields={
 		'level',
 		'exp',
@@ -194,15 +193,9 @@ Entity=class{
 		args!.army:addEnt(self)
 		self.hp = self:stat'hpMax'
 
-		-- set for fixed image, no char animations
-		self.spriteIndex = args.spriteIndex
-
-		-- for animated characters ...
-		-- value is 0-31 (irl the first 0-21 have full animations)
-		-- TODO to access the other 22-31, maybe just make this a summed offset, no mul-by-40 bit-manip-for-row ...
-		-- offset into our 16x24 sprites that span our spritesheets in 16x10
-		-- exclusive with spriteIndex
-		self.spriteChar = args.spriteChar or 0
+		self.anim = args.anim
+		self.seq = args.seq
+		self.frameIndex = args.frameIndex
 
 		-- dialog? interact?
 		self.say = args.say
@@ -426,76 +419,53 @@ end
 		mattrans(x * 16, y * 16, z * 16)
 
 		-- draw blinking square under battle active entity
+		-- TODO do this elsewhere too?
 		if self.battle and self.battle.currentEnt == self
 		and (time() * 10) % 2 < 1 then
 			--matpush()
 			mattrans(-8, -8, 1)
+
 			rect(0, 0, 16, 16, colors.white)
+
 			--matpop()
-mattrans(8, 8, -1)
--- TODO why is matpush/matpop not working?
+			-- TODO why is matpush/matpop not working?
+			mattrans(8, 8, -1)
 		end
 
-		local spriteIndex = self.spriteIndex
-		local flip = false
-		if not spriteIndex then
-			if self.dead then
-				-- TODO >>1 the frames?
-				-- or keep it, and make 'spriteChar' an arbitrary offset?
-				spriteIndex = (7 | 2 << 4) <<1
-			else
-				local dirIndex = (self.dirIndex - math.round(view.angle / 90) + 1) & 3
-				if dirIndex == dirIndexForName.up then
-					if self.walking then
-						spriteIndex = getFrame(seqs.walku, time() * 8)
-					else
-						spriteIndex = frames.standu
-					end
-				elseif dirIndex == dirIndexForName.down then
-					if self.walking then
-						spriteIndex = getFrame(seqs.walkd, time() * 8)
-					else
-						spriteIndex = frames.standd
-					end
-				elseif dirIndex == dirIndexForName.left then
-					if self.walking then
-						spriteIndex = getFrame(seqs.walkl, time() * 8)
-					else
-						spriteIndex = frames.standl
-					end
-				elseif dirIndex == dirIndexForName.right then
-					flip = true
-					if self.walking then
-						spriteIndex = getFrame(seqs.walkl, time() * 8)
-					else
-						spriteIndex = frames.standl
-					end
-				end
-			end
-
-			-- TODO store spriteIndex as [0,39] index into char, and offset accordingly (4 chars per sheet)
-			-- and then have a separate one for still images ...
-
-			local sheet = self.spriteChar >> 2
-			spriteIndex >>= 1
-			spriteIndex += (self.spriteChar & 3) * 40
-			local col = spriteIndex & 0xF
-			local row = spriteIndex >> 4
-			spriteIndex = col << 1 | (3 * row) << 5 | sheet << 10
-		end
-
-		matrot(math.rad(view.angle + 90), 0, 0, 1)
-		matrot(math.rad(-60), 1, 0, 0)
-
-		local sw, sh = self.spriteSize:unpack()
-		-- left should be left
-		-- but because i flipped the coordinate system from left-hand to right-hand
-		-- now everything is mirrored
-		-- so to get left, we have to apply mirror to what is normal left
-		if not flip then
-			spr(spriteIndex, 4 * sw, -8 * sh, sw, sh, nil, nil, nil, nil, -1, 1)
+		-- TODO this elsewhere
+		if self.dead then
+			self.seq = 'dead'
 		else
-			spr(spriteIndex, -4 * sw, -8 * sh, sw, sh)
+			self.seq = self.walking and 'walk' or 'stand'
+		end
+
+		if self.anim then
+			-- TODO this calcs in anim
+			local anim = self.anim
+			local seq = anim.seqs[self.seq] or anim.seq0
+			local frameIndex = self.frameIndex or math.floor(time() * 6)
+			frameIndex %= #seq
+			local seqFrame = assert.index(seq, frameIndex+1, "seq[frameIndex+1]")
+			local frameForAngle = seqFrame:forAngle(90 * (self.dirIndex + 2) - view.angle)
+			local frameName = assert.index(frameForAngle, 'frame', "frameForAngle.frame")
+			local hflip = frameForAngle.hflip
+			local frame = assert.index(anim.frames, frameName, "anim.frames[frameName]")
+			local spriteIndex = frame.spriteIndex
+			local spriteWidth = frame.spriteWidth
+			local spriteHeight = frame.spriteHeight
+
+			matrot(math.rad(view.angle + 90), 0, 0, 1)
+			matrot(math.rad(-60), 1, 0, 0)
+
+			-- left should be left
+			-- but because i flipped the coordinate system from left-hand to right-hand
+			-- now everything is mirrored
+			-- so to get left, we have to apply mirror to what is normal left
+			if not hflip then
+				spr(spriteIndex, 4 * spriteWidth, -8 * spriteHeight, spriteWidth, spriteHeight, nil, nil, nil, nil, -1, 1)
+			else
+				spr(spriteIndex, -4 * spriteWidth, -8 * spriteHeight, spriteWidth, spriteHeight)
+			end
 		end
 
 		matpop()

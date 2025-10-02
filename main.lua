@@ -110,14 +110,13 @@ local findPos=||do
 error'failed to find a place to stand'
 end
 
---[[
 for i=1,5 do
 	local e = Monster{
 		standPos = findPos(),
 		army = Army{affiliation='evil'..math.random(4)},
+		anim = anims![1],
 	}
 end
---]]
 
 -- TODO enumerate stand-able-surfaces, or flood-fill by movement ...
 for i=1,5 do
@@ -133,14 +132,13 @@ for i=1,20 do
 	local e = Player{
 		standPos = findPos(),
 		gold = math.random(10),
-		spriteChar = math.random(0, 21),
+		anim = anims[math.random(22)],
 		say = "Hello from #"..i,
 		army = Army{
 			affiliation = 'good',	-- TODO more affiliations than this, like teams
 		},
 	}
 end
-
 
 clients={}	-- key = connID
 onconnect=|connID|do
@@ -152,7 +150,7 @@ onconnect=|connID|do
 	Player{
 		standPos = findPos(),
 		army = client.army,
-		spriteChar = math.random(0, 21),
+		anim = anims[math.random(22)],
 	}
 end
 

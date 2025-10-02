@@ -1407,8 +1407,4 @@ Client.render = |:|do
 	end
 
 	log:render()
-
-	text('standPos: '..tostring(self.army.leader.standPos), 0, (UI.size.y-1)*8, colors.white, colors.black)
-	text('standPos: '..tostring(self.army.leader.standPos), 0, (UI.size.y-2)*8, colors.white, colors.black)
-	text('pos: '..tostring(self.army.leader.pos), 0, (UI.size.y-1)*8, colors.white)
 end

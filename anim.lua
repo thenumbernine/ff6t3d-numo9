@@ -1,4 +1,4 @@
-local frameNames = table{
+local charFrameNames = table{
 	'walkd1',
 	'standd',
 	'walkd2',
@@ -45,91 +45,206 @@ local frameNames = table{
 
 	'dead2',
 }
-local frames = frameNames:mapi(|name,iPlus1| ((iPlus1-1)<<1, name))
-local seqs = {
-	walku = {frames.standu, frames.walku1, frames.standu, frames.walku2},
-	walkd = {frames.standd, frames.walkd1, frames.standd, frames.walkd2},
-	walkl = {frames.standl, frames.walkl1, frames.standl, frames.walkl2},
-}
 
-local getFrame = |s, t| s[math.floor(t % #s)+1]
+local setindex = |t,...|do
+	for i=1,select('#', ...) do
+		t[i] = select(i, ...)
+	end
+end
+local numAngles = 8
+local SeqFrame=class()
+SeqFrame.init=|:,f|do
+	if type(f) == 'string' then
+		for j=1,numAngles do
+			self[j] = {frame=f}
+		end
+	elseif type(f) == 'table' then
+		-- convert frames from meta to info
+		for k,v in pairs(f) do
+			if not ({n=1,ne=1,e=1,se=1,s=1,sw=1,w=1,nw=1})[k] then error("got an unknown key: "..tostring(k)) end
+			assert.type(v, 'string')
+			f[k] = {frame=v}
+		end
 
-local anim = {
-	character = {
-		seqs = {
-			stand = {
-				{n='standu', s='standd', w='standl'},
-			},
-			walk = {
-				{n='walku1', s='walkd1', w='walkl1'},
-				{n='standu', s='standd', w='standl'},
-				{n='walku2', s='walkd2', w='walkl2'},
-				{n='standu', s='standd', w='standl'},
-			},
-			waitForCast = {
-				{w='cast1'},
-				{w='cast2'},
-			},
-			cast = {
-				{w='handsupl1'},
-				{w='handsupl2'},
-			},
-			pain = {
-				{w='pain'},
-			},
-			waitForAttack = {
-				{w='ready'},
-			},
-			attack = {
-				{w='swing'},
-				{w='walkl1'},
-			},
-			handsup = {
-				{n='handsupu', s='handsupd', w='handsupl1'},
-			},
-			hurt = {'wound'},
-			dead = {'dead'},
-		},
-		frame0 = 'standd',
-		seq0 = 'stand',
+		-- see how we should fill in the gaps ...
+		if f.nw and f.sw then
+			if f.n and f.w and f.s then
+				-- hmm, we want our 8-sided sprites 1/16th shifted ...
+				-- this might mean angle ranges ...
+				local ne = {hflip=true, frame=f.nw.frame}
+				local e = {hflip=true, frame=f.w.frame}
+				local se = {hflip=true, frame=f.sw.frame}
+				setindex(self, f.s, se, e, ne, f.n, f.nw, f.w, f.sw)
+			else
+				local se = {hflip=true, frame=f.sw.frame}
+				local ne = {hflip=true, frame=f.nw.frame}
+				setindex(self, se, se, ne, ne, f.nw, f.nw, f.sw, f.sw)
+			end
+		elseif f.w and not f.e and not f.n and not f.s then
+			local east = {hflip=true, frame=f.w.frame}
+			setindex(self, east, east, east, east, f.w, f.w, f.w, f.w)
+		elseif f.e and not f.w and not f.n and not f.s then
+			local west = {hflip=true, frame=f.e.frame}
+			setindex(self, f.e, f.e, f.e, f.e, west, west, west, west)
+		elseif f.w and not f.e and f.n and f.s then
+			local east = {hflip=true, frame=f.w.frame}
+			setindex(self, f.s, east, east, f.n, f.n, f.w, f.w, f.s)
+		else
+			error("can't handle that configuration")
+		end
+	else
+		error("don't know how to handle frame type "..type(f))
+	end
+
+	for i=1,8 do
+		assert.type(self[i], 'table')
+		assert.type(self[i].frame, 'string')
+	end
+end
+SeqFrame.forAngle=|:,deg|do
+	deg %= 360
+	deg /= 360
+	deg *= 8
+	deg = math.floor(deg)
+	return self[deg+1]
+end
+
+-- table for each animation-class, list of animation-sequences (list of frame-names per direction)
+local charSeqs = {
+	stand = {
+		SeqFrame{n='standu', s='standd', w='standl'},
+	},
+	walk = {
+		SeqFrame{n='walku1', s='walkd1', w='walkl1'},
+		SeqFrame{n='standu', s='standd', w='standl'},
+		SeqFrame{n='walku2', s='walkd2', w='walkl2'},
+		SeqFrame{n='standu', s='standd', w='standl'},
+	},
+	waitForCast = {
+		SeqFrame{w='cast1'},
+		SeqFrame{w='cast2'},
+	},
+	cast = {
+		SeqFrame{w='handsupl1'},
+		SeqFrame{w='handsupl2'},
+	},
+	pain = {
+		SeqFrame{w='pain'},
+	},
+	waitForAttack = {
+		SeqFrame{w='ready'},
+	},
+	attack = {
+		SeqFrame{w='swing'},
+		SeqFrame{w='walkl1'},
+	},
+	handsup = {
+		SeqFrame{n='handsupu', s='handsupd', w='handsupl1'},
+	},
+	hurt = {
+		SeqFrame'wound',
+	},
+	dead = {
+		SeqFrame'dead',
 	},
 }
 
--- 3d-sprites that point to animation-class info
---[[ TODO hmm offset or should I store u/v lookups and have animation relative?
--- if so then maybe I should store sprite tables in quadrants of the 256x256 sheets?
-sprites = {
+--[[
+args:
+	name
+	sprite
+	size = vec2
+--]]
+local buildStillAnim=|args|do
+	local anim = {
+		name = args!.name,
+		frames = {
+			stand = {
+				spriteIndex = args!.sprite,
+				spriteWidth = args!.size.x,
+				spriteHeight = args!.size.y,
+			},
+		},
+		seqs = {
+			stand = {
+				SeqFrame'stand',
+			},
+		},
+	}
+	anim.frame0 = anim.frames!.stand
+	anim.seq0 = anim.seqs!.stand
+	return anim
+end
+
+local buildCharAnim=|name,charIndex|do
+	local sheetIndex = charIndex >> 2
+	local offsetInSheet = (charIndex & 3) * 40
+	-- frames
+	-- key = frame name
+	-- value = spriteIndex, spriteWidth, spriteHeight
+	local frames = charFrameNames:mapi(|name,frameIndexPlus1|do
+		local frameIndex = frameIndexPlus1 - 1
+		frameIndex += offsetInSheet
+		local tx = frameIndex & 0xf
+		local ty = frameIndex >> 4
+		local u = tx << 1
+		local v = ty * 3
+		local spriteIndex = u | v << 5 | sheetIndex << 10
+		return {
+			spriteIndex = spriteIndex,
+			spriteWidth = 2,
+			spriteHeight = 3,
+		}, name
+	end):setmetatable(nil)
+	local anim = {
+		name = name,
+		frames = frames,
+		seqs = charSeqs,
+	}
+	anim.frame0 = anim.frames!.standd
+	anim.seq0 = anim.seqs!.stand
+	return anim
+end
+
+anims = {
 	-- sheet 0
-	{name='terra', spriteOffset=0},
-	{name='locke', spriteOffset=208},	-- in 8x8 tiles, 16 tiles right, 6 tiles down
-	{name='cyan', spriteOffset=208*2},
-	{name='shadow', spriteOffset=208*3},
+	buildCharAnim('terra', 0),
+	buildCharAnim('locke', 1),	-- in 8x8 tiles, 16 tiles right, 6 tiles down
+	buildCharAnim('cyan', 2),
+	buildCharAnim('shadow', 3),
 	-- sheet 1
-	{name='edgar', spriteOffset=1024},
-	{name='sabin', spriteOffset=1024 + 208},
-	{name='celes', spriteOffset=1024 + 208*2},
-	{name='strago', spriteOffset=1024 + 208*3},
+	buildCharAnim('edgar', 4),
+	buildCharAnim('sabin', 5),
+	buildCharAnim('celes', 6),
+	buildCharAnim('strago', 7),
 	-- sheet 2
-	{name='relm', spriteOffset=1024*2},
-	{name='setzer', spriteOffset=1024*2 + 208},
-	{name='mog', spriteOffset=1024*2 + 208*2},
-	{name='gau', spriteOffset=1024*2 + 208*3},
+	buildCharAnim('relm', 8),
+	buildCharAnim('setzer', 9),
+	buildCharAnim('mog', 10),
+	buildCharAnim('gau', 11),
 	-- sheet 3
-	{name='gogo', spriteOffset=1024*3},
-	{name='umaro', spriteOffset=1024*3 + 208},
-	{name='soldier', spriteOffset=1024*3 + 208*2},
-	{name='imp', spriteOffset=1024*3 + 208*3},
+	buildCharAnim('gogo', 12),
+	buildCharAnim('umaro', 13),
+	buildCharAnim('soldier', 14),
+	buildCharAnim('imp', 15),
 	-- sheet 4
-	{name='leo', spriteOffset=1024*4},
-	{name='bannon', spriteOffset=1024*4 + 208},
-	{name='morphed_terra', spriteOffset=1024*4 + 208*2},
-	{name='merchant', spriteOffset=1024*4 + 208*3},
+	buildCharAnim('leo', 16),
+	buildCharAnim('bannon', 17),
+	buildCharAnim('morphed_terra', 18),
+	buildCharAnim('merchant', 19),
 	-- sheet 5
-	{name='ghost', spriteOffset=1024*5},
-	{name='kefka', spriteOffset=1024*5 + 208},
+	buildCharAnim('ghost', 20),
+	buildCharAnim('kefka', 21),
 	-- from here on our they are atypical animations
-	--{name='gesthal', spriteOffset=1024*5 + 208*2},
+	--buildCharAnim('gesthal', 0),
 }
 
-spriteNames = table.mapi(sprites, |sprite,i| (i, sprite.name)):setmetatable(nil)
---]]
+table.insert(anims, buildStillAnim{
+	name = 'treasure',
+	sprite = 8 << 10 | 2,
+	size = vec2(2,2),
+})
+
+for _,anim in ipairs(anims) do
+	anims[anim.name] = anim
+end
