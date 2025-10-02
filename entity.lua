@@ -60,6 +60,8 @@ entsWithinRadius=|pos, radius|do
 	return closeEnts
 end
 
+-- TODO this versus calcMoveTiles' paths-per-tile ... hmm
+-- also TODO this doesn't use standPos yet
 pathSearchToPoint=|args|do
 	local bbox = args!.bbox
 	local start = args!.src:clone():floor()
@@ -514,8 +516,8 @@ TextObj.draw = |:, client|do
 	matrot(math.rad(view.angle + 90), 0, 0, 1)
 	matrot(math.rad(-60), 1, 0, 0)
 	-- move towards camera  abit
-	mattrans(-self.width/2, -4, 4)
 	matscale(-1, 1, 1)	-- why?
+	mattrans(-self.width/2, -4, 4)
 
 	for _,ofs in ipairs(self.borderOffsets) do
 		text(self.text, ofs[1], ofs[2], self.borderColor, colors.clear, .5, .5)

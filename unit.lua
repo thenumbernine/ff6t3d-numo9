@@ -111,7 +111,7 @@ Unit.update = |:| do
 							src = self.pos:clone():floor(),
 							dst = enemy.pos:clone():floor(),
 							bbox = self.battle.bbox,
-							entBlocking = |ent|ent.solid and ent.army.affiliation ~= self.army.affiliation,
+							entBlocking = |ent| ent.solid and ent?.army?.affiliation ~= self?.army?.affiliation,
 						}
 						pathsForEnemies:insert{
 							enemy = enemy,
@@ -167,7 +167,7 @@ trace"*** failed to find path ***"
 					src = self.pos,
 					dst = followme.pos,
 					bbox = followBox,
-					entBlocking = |ent|ent.solid and ent.army.affiliation ~= self.army.affiliation,
+					entBlocking = |ent| ent.solid and ent?.army?.affiliation ~= self?.army?.affiliation,
 				}
 				if #path > 1 then
 					self:walk(path:remove(1).dirIndex)

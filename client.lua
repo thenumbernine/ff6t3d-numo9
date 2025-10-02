@@ -6,14 +6,15 @@ WindowLine.text = ''
 WindowLine.init = |:,args|do
 	if type(args) == 'string' then args = {text = args} end
 	self.text = args.text
---trace('text', self.text)
 	self.cantSelect = args.cantSelect		-- true <-> cursor skips this line
 	self.onSelect = args.onSelect			-- callback <-> on pressing 'a' on this line
 	self.disabled = args.disabled			-- callback <-> if 'true', shows grey and can't 'a' on this line (but still can select hmm....)
+--trace('WindowLine', self.text, self.cantSelect, self.onSelect, self.disabled)
 end
 
 Window = class()
 Window.init = |:,args|do
+	args ??= {}
 	self.fixed = args.fixed
 	self.currentLine = 1
 	self.firstLine = 1
@@ -117,39 +118,6 @@ ClientBaseWindow.init = |:,args|do
 	self.army = self.client.army
 end
 
-local MoveFinishedWindow = ClientBaseWindow:subclass()
-MoveFinishedWindow.refresh = |:|do
-	local lines = table()
-	local solidfound
-	for _,e in ipairs(entsAtPos(self.client.army.currentEnt.standPos:unpack())) do
-		if e ~= self.client.army!.currentEnt and e.solid then
-			solidfound = true
-			break
-		end
-	end
-	if not solidfound then
-		lines:insert{
-			text = 'Ok',
-			onSelect = ||do
-				self.client.army!.currentEnt.movesLeft = 0
-				self.client:popState()
-				self.client:popState()
-			end,
-		}
-	end
-	lines:insert{
-		text = 'Cancel',
-		onSelect = ||do
-			local currentEnt = self.client.army!.currentEnt
-			currentEnt:setStandPos(currentEnt.turnStartPos:unpack())
-			currentEnt.movesLeft = currentEnt:stat'move'
-			self.client:popState()
-			self.client:popState()
-		end,
-	}
-	self:setLines(lines)
-end
-
 CmdState = class()
 CmdState.init = |:,args| do
 	self.client = args!.client
@@ -177,11 +145,11 @@ CmdState.update=|:|do
 		return
 	end
 	if client.dead then
-		if not QuitCmdState:isa(client.cmdstate) then
+		if not QuitCmdState:isa(client:getState()) then
 			client:pushState(QuitCmdState{client = client})
 		end
 	end
-	if client.dead and not QuitCmdState:isa(client.cmdstate) then return end
+	if client.dead and not QuitCmdState:isa(client:getState()) then return end
 	if self.cmds then
 		local cmd = self.cmds[ch]
 		if cmd then
@@ -408,14 +376,14 @@ end
 ItemWindow = ClientBaseWindow:subclass()
 ItemWindow.moveCursor = |:,ch|do
 	ItemWindow.super.moveCursor(self, ch)
-	if Client.ChooseEquipCmdState:isa(self.client.cmdstate) then
+	if Client.ChooseEquipCmdState:isa(self.client:getState()) then
 		refreshEquipStatWin(self.client)
 	end
 end
 ItemWindow.chooseCursor = |:|do
 	local client = self.client
 	ItemWindow.super.chooseCursor(self)
-	if Client.ChooseEquipCmdState:isa(client.cmdstate) then
+	if Client.ChooseEquipCmdState:isa(client:getState()) then
 		local player = client.equipWin.player
 		local field = player.equipFields![client.equipWin.currentLine]
 		local equip = client.itemWin.items[client.itemWin.currentLine]
@@ -632,7 +600,7 @@ CursorCmdState.init = |:,args|do
 	local client = self.client
 	local army = client!.army
 	self.ent = army.currentEnt or army!.leader
-	self.cursorPos = self.ent.standPos:clone()
+	self.cursorPos = args.cursorPos or self.ent.standPos:clone()
 
 	-- override anything
 	if args then
@@ -885,11 +853,13 @@ Client.ArmyCmdState.init = |:,args|do
 	client.statWin:refresh()
 	client.armyWin:setPos(vec2(1, 1))
 	client.armyWin:refresh()
-	game.paused = true
+	
+	-- TODO why did I ever pasue this here?
+	--game.paused = true
 end
 Client.ArmyCmdState.draw = |:|do
 	local client = self.client
-	game.paused = false
+	--game.paused = false
 	client.statWin:draw()
 	client.armyWin:draw()
 end
@@ -914,6 +884,7 @@ end
 
 
 -- a cmdstate for a window that just shows text
+-- not for picking options.
 local WindowCmdState = CmdState:subclass()
 WindowCmdState.init = |:, args| do
 	WindowCmdState.super.init(self, args)
@@ -925,31 +896,33 @@ WindowCmdState.init = |:, args| do
 	}
 end
 WindowCmdState.draw = |:| do
+	self.win?:refresh()
 	self.win:draw()
 end
 
--- open a dialog box, wait for prompt
-Client.dialog = |:,args|do
+--[[ open a dialog box, wait for prompt
+args = window args
+if args is a string then that's the window's lines
+--]]
+Client.dialog = |:, args| do
 	if type(args) == 'string' then args = {lines={args}} end
 	
 	-- wait for btnp a to clear
 	--flip()	-- flip is in fact just coroutine.yield cuz all the game update code is run on a separate thread
 	coroutine.yield()
 	
-	local win = Window(args)
 	self:pushState(
 		WindowCmdState{
 			client = self,
-			win = win,
+			win = Window(args),
 		}
 	)
 end
 
-
 -- a cmdstate for a window that lets you choose an option
-local ChooseWindowCmdState = CmdState:subclass()
-ChooseWindowCmdState.init = |:, args| do
-	ChooseWindowCmdState.super.init(self, args)
+Client.ChooseWindowCmdState = CmdState:subclass()
+Client.ChooseWindowCmdState.init = |:, args| do
+	Client.ChooseWindowCmdState.super.init(self, args)
 	self.win = args!.win
 	self.cmds = {
 		up = makeCmdWindowMoveCursor(|| self.win),
@@ -957,12 +930,59 @@ ChooseWindowCmdState.init = |:, args| do
 		a = makeCmdWindowChooseCursor(|| self.win),
 	}
 end
-ChooseWindowCmdState.draw = |:, client|do
-	self.win:refresh()	-- TODO not all windows have this ...
+Client.ChooseWindowCmdState.draw = |:, client|do
+	self.win?:refresh()
 	self.win:draw()
 end
 
+--[[
+prompt
+options = list of options to prompt the user for a choice of
+	option[i] is string
+header = optional text that goes above the options
+NOTICE only run this in a separate thread, because it blocks
+--]]
+Client.prompt = |:, options, header, args| do
+	coroutine.yield()
 
+	local result
+	local done
+
+	args ??= {}
+	args.lines = table()
+	if header then
+		args.lines:insert{
+			text = header,
+			cantSelect = true,
+		}
+	end
+	for _,option in ipairs(options) do
+		args.lines:insert{
+			text = option,
+			onSelect = || do
+				result = option
+				done = true
+			end,
+		}
+	end
+
+	local win = Window(args)
+	-- TODO save this cmdstate index ....
+	local state = Client.ChooseWindowCmdState{
+		client = self,
+		win = win,
+	}
+	self:pushState(state)
+
+	while not done do
+		coroutine.yield()
+	end
+
+	-- TODO this should remove the state from the cmdstack *only if* it's the one we inserted
+	self:popState()
+
+	return result
+end
 
 
 local stepHeight = .5 + epsilon
@@ -1019,9 +1039,10 @@ Client.MainCmdState.update = |:|do
 		for _,o in ipairs(entsAtStandPos(standPos:unpack())) do
 			if o.say then
 				ent.walking = false
-				fork(||
+				fork(|| do
+					coroutine.yield()
 					client:dialog{lines={o.say}}
-				)
+				end)
 			end
 		end
 	end
@@ -1129,15 +1150,6 @@ Client.MainCmdState.update = |:|do
 	Client.MainCmdState.super.update(self)
 end
 
-local cmdAttack = {
-	name = 'Attack',
-	exec = |cmd, client, ch|do
-		local dirIndex = (dirIndexForName[ch]  + math.round(client.view.destAngle / 90) - 1) & 3
-		client.army.currentEnt:attackDir(dirIndex)
-		client:popState()
-	end,
-}
-
 AttackCmdState = CmdState:subclass()
 AttackCmdState.init = |:, args| do
 	AttackCmdState.super.init(self, args)
@@ -1145,6 +1157,16 @@ AttackCmdState.init = |:, args| do
 		client = self.client,
 		lines = {'Cancel'},
 	}
+	
+	local cmdAttack = {
+		name = 'Attack',
+		exec = |cmd, client, ch|do
+			local dirIndex = (dirIndexForName[ch]  + math.round(client.view.destAngle / 90) - 1) & 3
+			client.army.currentEnt:attackDir(dirIndex)
+			client:popState()
+		end,
+	}
+
 	self.cmds = {
 		up = cmdAttack,
 		down = cmdAttack,
@@ -1158,24 +1180,12 @@ AttackCmdState.draw = |:, client|do
 end
 
 
-BattleMoveCmdState = CursorCmdState:subclass()
-BattleMoveCmdState.init = |:, args| do
-	BattleMoveCmdState.super.init(self, args)
-
-trace('MoveCmd', self.cursorPos)
-	-- TODO determine movement tiles here
-	-- TODO proper movement
-	local searchRadius = 3
-	self.tiles = stage:calcMoveTiles{
-		start = self.cursorPos,
-		horz = 3,
-		vert = 3,
-		occludeEnemies = true,
-		armies = self.client.army.battle.armies,
-		currentArmy = self.client.army,
-	}
+CursorTilesCmdState = CursorCmdState:subclass()
+CursorTilesCmdState.init = |:, args| do
+	CursorTilesCmdState.super.init(self, args)
+	self.tiles = args!.tiles
 end
-BattleMoveCmdState.draw3D = |:|do
+CursorTilesCmdState.draw3D = |:|do
 	CursorCmdState.draw3D(self)
 
 	-- show selected tiles
@@ -1185,25 +1195,94 @@ BattleMoveCmdState.draw3D = |:|do
 	end
 	blend(-1)
 end
-BattleMoveCmdState.onOK = |:|do
+CursorTilesCmdState.onOK = |:|do
 	-- only if it's a valid tile then pop state
-	if self.tiles:find(nil, |tile| tile.pos == self.cursorPos) then
+	local _, tile = self.tiles:find(nil, |tile| tile.pos == self.cursorPos)
+	if not tile then return end
+	self:onPickTile(tile)
+end
 
-		-- TODO animate walk movement to here:
-		self.ent:setStandPos(self.cursorPos:unpack())
 
-		self.client:pushState(
-			ChooseWindowCmdState{
-				client = self.client,
-				win = MoveFinishedWindow{client = self.client},
-			}
-		)
-	end
+BattleMoveCmdState = CursorTilesCmdState:subclass()
+BattleMoveCmdState.init = |:, args| do
+	local client = args!.client
+	local army = client!.army
+	-- TODO determine movement tiles here
+	-- TODO proper movement
+	--local searchRadius = 3	-- TODO bounding bbox?
+	args.tiles = stage:calcMoveTiles{
+		-- same code as parent ctor uses to get cursorPos:
+		start = args.cursorPos or (army.currentEnt or army!.leader).standPos,
+		horz = 3,
+		vert = 3,
+		occludeEnemies = true,
+		armies = army.battle.armies,
+		currentArmy = army,
+	}
+	BattleMoveCmdState.super.init(self, args)
+end
+BattleMoveCmdState.onPickTile = |:, tile| do
+	-- TODO disable BattleMoveCmdState while we wait ...
+	-- disalbe everything while we wait ...
+
+	-- animate walk movement to here:
+	fork(|| do
+		local ent = self.ent
+		local client = self.client
+		local path = tile.path
+
+		local startTime = time()
+		local lastSeq = ent.seq
+		local lastFrame = ent.frameIndex
+		ent.seq = 'walk'
+		ent.frameIndex = nil
+
+		coroutine.yield()
+
+		while true do
+			local t = time()
+			local dt = t - startTime
+			dt = dt * 4	-- 1/4 a second on each tile
+			local index = math.floor(dt)
+			local frac = dt - index
+			index = index + 1		-- because lua is 1-based
+			if index >= #path then break end
+
+			local src = path[index]
+			local dst = path[index+1]
+			local delta = dst - src
+			-- TODO path's pos's are standpos's ...
+			-- TODO fractional setStandPos. ..
+			ent.pos = src + delta * frac
+			ent.pos.z += 1	-- TODO slopes ...
+			ent.pos.x = ent.pos.x + .5
+			ent.pos.y = ent.pos.y + .5
+			ent.dirIndex = math.floor(vec2(delta):angle() / (2 * math.pi) * 4 + .5) & 3
+			coroutine.yield()
+		end
+
+		ent.seq = lastSeq
+		ent.frameIndex = lastFrame
+
+		ent:setStandPos(tile.pos:unpack())
+
+		local result = client:prompt{'Ok', 'Cancel'}
+		if result == 'Ok' then
+			ent.movesLeft = 0
+		elseif result == 'Cancel' then
+			ent:setStandPos(ent.turnStartPos:unpack())
+			ent.movesLeft = ent:stat'move'
+		end
+	
+		-- TODO remove our BattleMoveCmdState
+		-- or for now assert it's there ...
+		client:popState()
+	end)
 end
 
 -- used by army.lua
 -- has to be a subclass for detection's sake
-BattleCmdState = ChooseWindowCmdState:subclass()
+BattleCmdState = Client.ChooseWindowCmdState:subclass()
 BattleCmdState.init = |:,args| do
 	args.win = BattleWindow{client = args!.client}
 	BattleCmdState.super.init(self, args)
@@ -1238,39 +1317,26 @@ QuitCmdState.init = |:,args| do
 end
 QuitCmdState.draw = |:, client| self.win:draw()
 
-
-Client.setState = |:, state|do
-	if self.cmdstate and self.cmdstate.exit then
-		self.cmdstate:exit(self)
-	end
-	self.cmdstate = state
-	if self.cmdstate and self.cmdstate.enter then
-		self.cmdstate:enter(self)
-	end
-end
-
-Client.removeToState = |:,test|do
-	if test(self.cmdstate) then return end
-	for i=#self.cmdstack,1,-1 do
-		local state = self.cmdstack[i]
-		if test(state) then
-			for j=i,#self.cmdstack do
-				self.cmdstack[j] = nil
-			end
-			self.cmdstate = state
-			return
-		end
-	end
-end
-
-Client.pushState = |:,state|do
-	assert(state)
-	self.cmdstack:insert(self.cmdstate)
-	self:setState(state)
+Client.pushState = |:, state|do
+	self.cmdstack:insert(state)
 end
 
 Client.popState = |:|do
-	self:setState(self.cmdstack:remove())
+	self.cmdstack:remove()
+end
+
+Client.getState = |:| self.cmdstack:last()
+
+Client.removeToState = |:,test|do
+	for i=#self.cmdstack,1,-1 do
+		local state = self.cmdstack[i]
+		if test(state) then
+			for j=i+1,#self.cmdstack do
+				self.cmdstack[j] = nil
+			end
+			return
+		end
+	end
 end
 
 Client.init = |:|do
@@ -1281,7 +1347,7 @@ Client.init = |:|do
 	self.statWin = StatWindow{client = self}
 	self.equipWin = EquipWindow{client = self}
 	self.itemWin = ItemWindow{client = self}
-	self:setState(Client.MainCmdState{client = self})
+	self:pushState(Client.MainCmdState{client = self})
 end
 
 Client.update = |:|do
@@ -1294,8 +1360,8 @@ Client.update = |:|do
 		end
 	end
 
-	if self.cmdstate then
-		self.cmdstate:update()
+	if self:getState() then
+		self:getState():update()
 	end
 end
 
@@ -1340,8 +1406,8 @@ Client.render = |:|do
 		view:drawBorder(battle.bbox)
 	end
 
-	if self.cmdstate and self.cmdstate.draw3D then
-		self.cmdstate:draw3D(self)
+	if self:getState() and self:getState().draw3D then
+		self:getState():draw3D(self)
 	end
 
 --[[ debug final pass show all the stand tiles as wireframe
@@ -1393,7 +1459,7 @@ Client.render = |:|do
 			state:draw()
 		end
 	end
-	if self.cmdstate and self.cmdstate.draw then
-		self.cmdstate:draw()
+	if self:getState() and self:getState().draw then
+		self:getState():draw()
 	end
 end

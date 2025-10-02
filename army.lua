@@ -91,7 +91,7 @@ ClientArmy=Army:subclass{
 	end,
 	endBattle=|:,battle|do
 		ClientArmy.super.endBattle(self, battle)
-		assert.is(self.client.cmdstate, BattleCmdState, "expected client cmdstate to be BattleCmdState")
+		assert.is(self.client:getState(), BattleCmdState, "expected client cmdstate to be BattleCmdState")
 		self.client:popState()
 	end,
 }

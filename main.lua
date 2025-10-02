@@ -42,6 +42,9 @@ threads = {
 				res, err = false, 'dead' 
 			else
 				res, err = coroutine.resume(th)
+				if not res then
+					trace(err..'\n'..traceback(th))
+				end
 			end
 			if not res then
 				self.threads:remove(i)
