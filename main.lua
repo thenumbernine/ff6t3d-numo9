@@ -64,20 +64,8 @@ setFieldsByRange=|obj,fields|do
 	end
 end
 
-con={
-	locate=|x,y|do
-		con.x=x
-		con.y=y
-	end,
-	write=function(s)
-		text(s,(con.x-1)<<3,(con.y-1)<<3, colors.white, colors.clear)
-		con.x+=#s
-	end,
-}
-
 --#include anim.lua
 --#include voxelplanes.lua
---#include log.lua
 --#include stage.lua
 --#include battle.lua
 --#include entity.lua

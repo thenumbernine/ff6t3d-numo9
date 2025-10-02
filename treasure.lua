@@ -28,7 +28,9 @@ Treasure.get=|:,who|do
 		gottext:insert(self.army.gold..' gold')
 	end
 	if #gottext > 0 then
-		log(who.name..' got '..gottext:concat', ')
+		if who.army.client then
+			who.army.client:dialog(who.name..' got '..gottext:concat', ')
+		end
 	end
 	for _,item in ipairs(self.army.items) do
 		who.army:addItem(item)

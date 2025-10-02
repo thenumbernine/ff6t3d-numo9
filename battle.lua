@@ -28,9 +28,7 @@ Battle=class{
 			for _,field in ipairs(Entity.statFields) do
 				s:insert(field..'='..ent:stat(field))
 			end
-			log('Entity '..i..': '..s:concat', ')
 		end
-		log'starting battle...'
 	end,
 	update=|:|do
 		while not self.done do
@@ -94,7 +92,6 @@ Battle=class{
 		end
 		local affiliationsAlive = armiesForAffiliation:keys()
 		if #affiliationsAlive > 1 then return end
-		log'ending battle'
 		self.currentEnt = nil
 		self.done = true
 		for _,ent in ipairs(self.ents) do

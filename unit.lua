@@ -138,7 +138,7 @@ trace'no paths found - ending turn'
 						self:endTurn()
 					end
 				else
-					log("*** failed to find path ***")
+trace"*** failed to find path ***"
 					self:endTurn()
 				end
 			end

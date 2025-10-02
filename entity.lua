@@ -210,7 +210,7 @@ Entity=class{
 	addExp=|:,exp|do
 		assert(exp)
 		exp = math.floor(exp)
-		log(self.name..' got '..exp..' experience')
+--log(self.name..' got '..exp..' experience')
 		self.exp = self.exp + exp
 		local oldLevel = self.level
 		self.level = 10 * math.log(self.exp + 1) / math.log(1.1) + 1
@@ -225,7 +225,7 @@ Entity=class{
 					end
 				end
 			end
-			log(self.name..' is now at level '..math.floor(self.level))
+--log(self.name..' is now at level '..math.floor(self.level))
 		end
 	end,
 	setPos=|:,pos|do
@@ -373,9 +373,9 @@ Entity=class{
 	end,
 	attackTarget=|:,target|do
 		local hitChance = math.clamp(self:stat'hitChance' - target:stat'evade', 5, 100)
-		log(self.name..' attacks '..target.name..' with a '..hitChance..'% chance to hit')
+--log(self.name..' attacks '..target.name..' with a '..hitChance..'% chance to hit')
 		if math.random(100) > hitChance then
-			log'...miss'
+--log'...miss'
 			return
 		end
 		local defense = target:stat'defense' - .5 * self:stat'attack'
@@ -388,9 +388,9 @@ Entity=class{
 	end,
 	takeDamage=|:,dmg,inflicter|do
 		self.hp = math.max(self.hp - dmg, 0)
-		log(self.name..' receives '..dmg..' dmg and is at '..self.hp..' hp')
+--log(self.name..' receives '..dmg..' dmg and is at '..self.hp..' hp')
 		if self.hp == 0 then
-			log(self.name..' is dead')
+--log(self.name..' is dead')
 			inflicter:addExp(self:getExpGiven())
 			self:die()
 		end
