@@ -30,6 +30,7 @@ colors = {
 	clear = 0,
 	black = 1,
 	white = 0xe8,
+	grey = 0xd0,
 	red = 0x2d,
 	blue = 0x3c,
 }

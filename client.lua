@@ -7,8 +7,9 @@ WindowLine.init = |:,args|do
 	if type(args) == 'string' then args = {text = args} end
 	self.text = args.text
 --trace('text', self.text)
-	self.cantSelect = args.cantSelect
-	self.onSelect = args.onSelect
+	self.cantSelect = args.cantSelect		-- true <-> cursor skips this line
+	self.onSelect = args.onSelect			-- callback <-> on pressing 'a' on this line
+	self.disabled = args.disabled			-- callback <-> if 'true', shows grey and can't 'a' on this line (but still can select hmm....)
 end
 
 Window = class()
@@ -66,7 +67,13 @@ Window.chooseCursor = |:|do
 	if #self.selectableLines > 0 then
 		self.currentLine = (self.currentLine - 1) % #self.selectableLines + 1
 		local line = self.selectableLines[self.currentLine]
-		if line.onSelect then line.onSelect() end
+		local disabled
+		if line.disabled then
+			disabled = line:disabled()
+		end
+		if not disabled then
+			if line.onSelect then line.onSelect() end
+		end
 	end
 end
 Window.draw = |:|do
@@ -79,6 +86,10 @@ Window.draw = |:|do
 	i <= #self.lines
 	do
 		local line = self.lines[i]
+		local disabled
+		if line.disabled then
+			disabled = line:disabled()
+		end
 		local lhs
 		if not self.noInteraction
 		and line == self.selectableLines[self.currentLine]
@@ -87,7 +98,7 @@ Window.draw = |:|do
 		else
 			lhs = ' '
 		end
-		text(lhs .. line.text, cursor.x * 8, cursor.y * 8, colors.white, colors.clear)
+		text(lhs .. line.text, cursor.x * 8, cursor.y * 8, disabled and colors.grey or colors.white, colors.clear)
 		cursor.y += 1
 		i += 1
 	end
@@ -174,7 +185,11 @@ CmdState.update=|:|do
 	if self.cmds then
 		local cmd = self.cmds[ch]
 		if cmd then
-			if not (cmd.disabled and cmd:disabled()) then
+			local disabled
+			if cmd.disabled then
+				disabled = cmd:disabled()
+			end
+			if not disabled then
 				cmd:exec(client, ch)
 			end
 		end
@@ -462,24 +477,24 @@ BattleWindow.refresh = |:|do
 		return
 	end
 
-	if currentEnt.movesLeft > 0 then
-		lines:insert{
-			text = 'Move',
-			onSelect = || client:pushState(BattleMoveCmdState{client = client}),
-		}
-	end
-	if not currentEnt.acted then
-		lines:insert{
-			text = 'Attack',
-			onSelect = || client:pushState(AttackCmdState{client = client}),
-		}
-		if #client.army.items > 0 then
-			lines:insert{
-				text = 'Use',
-				onSelect = || client:pushState(Client.ItemCmdState{client = client}),
-			}
-		end
-	end
+	lines:insert{
+		text = 'Move',
+		onSelect = || client:pushState(BattleMoveCmdState{client = client}),
+		disabled = || currentEnt.movesLeft == 0,
+	}
+	lines:insert{
+		text = 'Attack',
+		onSelect = || client:pushState(AttackCmdState{client = client}),
+		disabled = || currentEnt.acted,
+	}
+	lines:insert{
+		text = 'Use',
+		onSelect = || client:pushState(Client.ItemCmdState{client = client}),
+		disabled = || currentEnt.acted
+			-- or #client.army.items == 0
+		,
+	}
+--[[ TODO pick up ... move-find ... always enabled?
 	local getEnt
 	for _,ent in ipairs(entsAtPos(currentEnt.standPos:unpack())) do
 		if ent.get then
@@ -489,7 +504,7 @@ BattleWindow.refresh = |:|do
 	end
 	if getEnt then
 		lines:insert{
-			text = 'Get',
+			text = 'Pick Up',
 			onSelect = ||do
 				for _,ent in ipairs(entsAtPos(currentEnt.standPos:unpack())) do
 					if ent.get then
@@ -500,12 +515,13 @@ BattleWindow.refresh = |:|do
 			end,
 		}
 	end
+--]]
 	lines:insert{
-		text = 'End Turn',
+		text = 'Done',
 		onSelect = || currentEnt:endTurn(),
 	}
 	lines:insert{
-		text = 'Party',
+		text = 'Status',
 		onSelect = || client:pushState(Client.ArmyCmdState{client = client}),
 	}
 	lines:insert{
@@ -990,7 +1006,7 @@ Client.MainCmdState.update = |:|do
 		end
 	end
 	if btnp'x' then	-- aka cmd 'x'
-		local cmd = makeCmdPushState('Party', || MapOptionsCmdState{client = client})
+		local cmd = makeCmdPushState('Status', || MapOptionsCmdState{client = client})
 		flip()	-- wait one frame for btnp to stop
 		cmd:exec(client, 'x')
 	end

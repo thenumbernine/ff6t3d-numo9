@@ -61,7 +61,6 @@ entsWithinRadius=|pos, radius|do
 end
 
 pathSearchToPoint=|args|do
-trace'pathSearchToPoint'
 	local bbox = args!.bbox
 	local start = args!.src:clone():floor()
 	local dest = args!.dst:clone():floor()

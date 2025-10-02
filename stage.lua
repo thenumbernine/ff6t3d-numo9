@@ -13,7 +13,7 @@ blockTypes = {
 
 Stage = class()
 
-function Stage:init(args)
+Stage.init = |:, args| do
 	args ??= {}
 	self.index = args.index or 0	-- voxelmap id
 	local addr = blobaddr('voxelmap', self.index)
@@ -21,11 +21,10 @@ function Stage:init(args)
 	self.bbox = box3(vec3(0,0,0), self.size-1)	-- TODO this is only for floor()'d coordinates, not float ones
 end
 
-function Stage:getBlock(x, y, z)
-	return vget(self.index, x, y, z)
-end
+Stage.getBlock = |:, x, y, z|
+	vget(self.index, x, y, z)
 
-function Stage:getBlockType(x, y, z)
+Stage.getBlockType = |:, x, y, z| do
 	local block = self:getBlock(x, y, z)
 	if block & 0x7ffffff == 0x80e then	-- mesh & tex = tree top
 		return blockTypes.treeTop
@@ -37,7 +36,7 @@ end
 -- also rotates the normal according to the voxel orientation
 -- if the block is not solid or has no plane then returns nothing.
 -- if the block is solid with no plane found, or if the block has been rotated on its Y or X axis, returns `0 0 1 -1/2` corresponding with the z+ plane of a [-.5, .5]^3 cube.
-function Stage:getBlockSurfacePlane(x, y, z)
+Stage.getBlockSurfacePlane = |:, x, y, z| do
 	local block = stage:getBlock(x, y, z)
 	local blockType = blockTypes[block] or blockTypes.wall
 	if not blockType.solid then
