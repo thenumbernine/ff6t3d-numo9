@@ -135,6 +135,8 @@ pathSearchToPoint=|args|do
 end
 
 
+-- TODO does Entity need all this? like ct, level, etc?
+-- maybe move that to Unit?
 Entity=class{
 	name='Entity',
 	ct=0,
@@ -201,10 +203,11 @@ Entity=class{
 	end,
 	delete=|:|do
 		if self.army then self.army:removeEnt(self) end
-		ents:removeObject(self)
 		for _,battle in ipairs(battles) do
 			battle:removeEnt(self)
 		end
+		-- remove later safely
+		self.removeMe = true
 	end,
 	addExp=|:,exp|do
 		assert(exp)
@@ -374,7 +377,10 @@ Entity=class{
 		local hitChance = math.clamp(self:stat'hitChance' - target:stat'evade', 5, 100)
 --log(self.name..' attacks '..target.name..' with a '..hitChance..'% chance to hit')
 		if math.random(100) > hitChance then
---log'...miss'
+			TextObj{
+				text = 'Miss',
+				pos = target.pos,
+			}
 			return
 		end
 		local defense = target:stat'defense' - .5 * self:stat'attack'
@@ -388,8 +394,11 @@ Entity=class{
 	takeDamage=|:,dmg,inflicter|do
 		self.hp = math.max(self.hp - dmg, 0)
 --log(self.name..' receives '..dmg..' dmg and is at '..self.hp..' hp')
+		TextObj{
+			text = tostring(dmg),
+			pos = self.pos,
+		}
 		if self.hp == 0 then
---log(self.name..' is dead')
 			inflicter:addExp(self:getExpGiven())
 			self:die()
 		end
@@ -470,3 +479,50 @@ end
 		matpop()
 	end,
 }
+
+TextObj = Entity:subclass()
+-- TODO font border ... >1bpp then ...
+TextObj.attackable = false
+TextObj.color = colors.white
+TextObj.borderColor = colors.black
+TextObj.borderOffsets = {{-1, -1}, {-1, 1}, {1, -1}, {1, 1}}
+TextObj.width = 0
+TextObj.init = |:, args| do
+	-- call super or nah, too bloated?
+	ents:insert(self)
+	self.text = tostring(args.text)
+	self.pos = args.pos + vec3(0, 0, 1)
+	self.color = args.color
+	self.borderColor = args.borderColor
+	self.startTime = time()
+end
+TextObj.update = |:|do
+	self.pos.z += .03
+	if time() > self.startTime + 1 then
+		self:delete()
+	end
+end
+TextObj.draw = |:, client|do
+	local view = client.view
+	
+	local x,y,z = self.pos:unpack()
+
+	matpush()
+	mattrans(x * 16, y * 16, z * 16)
+
+	-- align to camera
+	matrot(math.rad(view.angle + 90), 0, 0, 1)
+	matrot(math.rad(-60), 1, 0, 0)
+	-- move towards camera  abit
+	mattrans(-self.width/2, -4, 4)
+	matscale(-1, 1, 1)	-- why?
+
+	for _,ofs in ipairs(self.borderOffsets) do
+		text(self.text, ofs[1], ofs[2], self.borderColor, colors.clear, .5, .5)
+	end
+	mattrans(0, 0, .01)
+
+	self.width = text(self.text, 0, 0, self.color, colors.clear, .5, .5)
+
+	matpop()
+end

@@ -67,6 +67,7 @@ Battle=class{
 		for _,army in ipairs(self.armies) do
 			if army ~= ent.army then
 				for _,enemy in ipairs(army.ents) do
+assert.eq(enemy.army, army)
 					enemies:insert(enemy)
 				end
 			end

@@ -929,9 +929,13 @@ WindowCmdState.draw = |:| do
 end
 
 -- open a dialog box, wait for prompt
-Client.dialog=|:,args|do
+Client.dialog = |:,args|do
 	if type(args) == 'string' then args = {lines={args}} end
-	flip()	-- wait for btnp a to clear
+	
+	-- wait for btnp a to clear
+	--flip()	-- flip is in fact just coroutine.yield cuz all the game update code is run on a separate thread
+	coroutine.yield()
+	
 	local win = Window(args)
 	self:pushState(
 		WindowCmdState{
@@ -1014,7 +1018,10 @@ Client.MainCmdState.update = |:|do
 		local standPos = ent.standPos + dirForIndex[ent.dirIndex]
 		for _,o in ipairs(entsAtStandPos(standPos:unpack())) do
 			if o.say then
-				client:dialog{lines={o.say}}
+				ent.walking = false
+				fork(||
+					client:dialog{lines={o.say}}
+				)
 			end
 		end
 	end

@@ -20,6 +20,39 @@ math.randomseed(tstamp())
 --#include numo9/matstack.lua
 --#include numo9/screen.lua
 
+-- make this numo9/threads ? ext/threads ? idk?
+threads = {
+	threads = table(),
+	add = |:, f, ...| do
+		local th = coroutine.create(f)
+		self.threads:insert(th)
+		local res, err = coroutine.resume(th, ...)
+		if not res then
+			trace(err)
+			trace(traceback(th))
+		end
+		return th
+	end,
+	update = |:|do
+		local i = 1
+		while i <= #self.threads do
+			local th = self.threads[i]
+			local res, err
+			if coroutine.status(th) == 'dead' then 
+				res, err = false, 'dead' 
+			else
+				res, err = coroutine.resume(th)
+			end
+			if not res then
+				self.threads:remove(i)
+			else
+				i = i + 1
+			end
+		end
+	end,
+}
+fork = |...| threads:add(...)
+
 --mode(42)	-- 16:9 480x270x8bpp-indexed
 mode(255)	-- native-resolution mode
 --local screenSize = vec2(480, 270)
@@ -172,10 +205,17 @@ update=||do
 		for _,ent in ipairs(ents) do
 			ent:update()
 		end
+		for i=#ents,1,-1 do
+			if ents[i].removeMe then
+				ents:remove(i)
+			end
+		end
 
 		for _,battle in ipairs(battles) do
 			battle:update()
 		end
+
+		threads:update()
 	end
 end
 

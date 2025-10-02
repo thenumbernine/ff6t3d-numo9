@@ -96,7 +96,7 @@ Unit.init=|:,args|do
 	end
 	Unit.super.init(self, args)
 end
-Unit.update=|:|do
+Unit.update = |:| do
 	Unit.super.update(self)
 	if self.dead then return end
 	if not self.client then
