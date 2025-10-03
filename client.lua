@@ -95,11 +95,9 @@ Window.draw = |:|do
 		if not self.noInteraction
 		and line == self.selectableLines[self.currentLine]
 		then
-			lhs = '>'
-		else
-			lhs = ' '
+			text('>', cursor.x * 8, cursor.y * 8, colors.white, colors.clear)
 		end
-		text(lhs .. line.text, cursor.x * 8, cursor.y * 8, disabled and colors.darkgrey or colors.white, colors.clear)
+		text(line.text, (cursor.x + 1) * 8, cursor.y * 8, disabled and colors.darkgrey or colors.white, colors.clear)
 		cursor.y += 1
 		i += 1
 	end
@@ -452,7 +450,7 @@ BattleWindow.refresh = |:|do
 	}
 	lines:insert{
 		text = 'Attack',
-		onSelect = || client:pushState(AttackCmdState{client = client}),
+		onSelect = || client:pushState(FightCmdState{client = client}),
 		disabled = || currentEnt.acted,
 	}
 	lines:insert{
@@ -1260,19 +1258,22 @@ BattleMoveCmdState.onPickTile = |:, tile| do
 end
 
 
-AttackCmdState = CursorTilesCmdState:subclass()
-AttackCmdState.getTiles = |:| do
+-- TODO actions in general
+FightCmdState = CursorTilesCmdState:subclass()
+FightCmdState.getTiles = |:| do
 	local army = self.client.army
-	return stage:calcTargettingTiles{
+	local tiles = stage:calcTargettingTiles{
 		start = self.cursorPos,
 		horz = 1,
-		vert = 1,
+		vert = 3,
 		armies = army.battle.armies,
 		--entsToIgnore = ...
 	}:mapi(|tilePos| {pos=tilePos})
+	self.cursorPos += dirForIndex[self.ent.dirIndex]
+	return tiles
 end
-AttackCmdState.onPickTile = |:, tile| do
-	-- TODO attack animation
+FightCmdState.onPickTile = |:, tile| do
+	-- TODO fight animation
 	local client = self.client
 	client.army.currentEnt:attackPos(tile.pos)
 	client:popState()
