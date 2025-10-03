@@ -28,6 +28,8 @@ View.setup=|:|do
 	local viewX = self.center.x - self.dist * fwdx
 	local viewY = self.center.y - self.dist * fwdy
 	local viewZ = self.center.z + self.alt
+	matident()
+	matident(1)
 	matfrustum(
 		-ar * self.zNear,
 		ar * self.zNear,
@@ -36,7 +38,6 @@ View.setup=|:|do
 		self.zNear,
 		self.zFar
 	)
-	matscale(-1, 1, 1)	-- go from lhs to rhs coord system
 	matlookat(
 		viewX, viewY, viewZ,
 		viewX + fwdx * math.sin(math.rad(self.tiltUpAngle)),
