@@ -1370,6 +1370,8 @@ Client.render = |:|do
 
 	cls(0xd5)	-- colors.black)
 	matident()
+	matident(1)
+	matortho(0, peekw(ramaddr'screenWidth'), peekw(ramaddr'screenHeight'), 0)
 
 	spr(
 		716 | (8 << 10),

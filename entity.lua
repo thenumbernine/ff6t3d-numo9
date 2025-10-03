@@ -432,14 +432,10 @@ end
 		-- TODO do this elsewhere too?
 		if self.battle and self.battle.currentEnt == self
 		and (time() * 10) % 2 < 1 then
-			--matpush()
+			matpush()
 			mattrans(-8, -8, 1)
-
 			rect(0, 0, 16, 16, colors.white)
-
-			--matpop()
-			-- TODO why is matpush/matpop not working?
-			mattrans(8, 8, -1)
+			matpop()
 		end
 
 		-- TODO this elsewhere
