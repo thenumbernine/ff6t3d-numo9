@@ -25,7 +25,8 @@ end
 entsAtStandPos=|x,y,z|do
 	local t = table()
 	for _,e in ipairs(ents) do
-		if e.standPos.x == x
+		if e.standPos	-- TODO should I make sure all ents have this?
+		and e.standPos.x == x
 		and e.standPos.y == y
 		and e.standPos.z == z
 		then
@@ -366,13 +367,17 @@ Entity=class{
 		return math.floor(value)
 	end,
 	attackDir=|:,dirIndex|do
-		self.acted = true
 		self.dirIndex = dirIndex
+		local attackPos = self.standPos + dirForIndex![dirIndex]
+		attackPos:clamp(self.battle.bbox)
+		return self:attackPos(attackPos)
+	end,
+	-- 'pos' is a standPos i.e. pos of tile beneath target in integer coords
+	attackPos=|:,pos|do
+		self.acted = true
 		if self.movesLeft ~= self:stat'move' then self.movesLeft = 0 end
 		assert.eq(self!.battle.currentEnt, self)
-		local newpos = self.pos + dirForIndex![dirIndex]
-		newpos:clamp(self.battle.bbox)
-		for _,other in ipairs(entsAtPos(newpos:unpack())) do
+		for _,other in ipairs(entsAtStandPos(pos:unpack())) do
 			if other.attackable then
 				self:attackTarget(other)
 			end

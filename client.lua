@@ -659,6 +659,9 @@ CursorCmdState.init = |:,args|do
 			name = 'OK',
 			exec = |cmd, client, ch| self?:onOK(),
 		},
+		-- always allow pop state?  nah.
+		-- move-cmd doesn't want to pop state mid animation
+		--b = cmdPopState,
 	}
 
 	self?:onMove()
@@ -1161,40 +1164,11 @@ Client.MainCmdState.update = |:|do
 	Client.MainCmdState.super.update(self)
 end
 
-AttackCmdState = CmdState:subclass()
-AttackCmdState.init = |:, args| do
-	AttackCmdState.super.init(self, args)
-	self.doneWin = DoneWindow{
-		client = self.client,
-		lines = {'Cancel'},
-	}
-
-	local cmdAttack = {
-		name = 'Attack',
-		exec = |cmd, client, ch|do
-			local dirIndex = (dirIndexForName[ch]  + math.round(client.view.destAngle / 90) - 1) & 3
-			client.army.currentEnt:attackDir(dirIndex)
-			client:popState()
-		end,
-	}
-
-	self.cmds = {
-		up = cmdAttack,
-		down = cmdAttack,
-		left = cmdAttack,
-		right = cmdAttack,
-		a = cmdPopState,
-	}
-end
-AttackCmdState.draw = |:, client|do
-	self.doneWin:draw()
-end
-
-
 CursorTilesCmdState = CursorCmdState:subclass()
 CursorTilesCmdState.init = |:, args| do
 	CursorTilesCmdState.super.init(self, args)
-	self.tiles = args!.tiles
+	self.getTiles = args.getTiles
+	self.tiles = args.tiles or (self.getTiles and self:getTiles())
 end
 CursorTilesCmdState.draw3D = |:|do
 	CursorCmdState.draw3D(self)
@@ -1213,24 +1187,18 @@ CursorTilesCmdState.onOK = |:|do
 	self:onPickTile(tile)
 end
 
-
 BattleMoveCmdState = CursorTilesCmdState:subclass()
-BattleMoveCmdState.init = |:, args| do
-	local client = args!.client
-	local army = client!.army
-	-- TODO determine movement tiles here
-	-- TODO proper movement
+BattleMoveCmdState.getTiles = |:|do
+	local army = self.client.army
 	--local searchRadius = 3	-- TODO bounding bbox?
-	args.tiles = stage:calcMoveTiles{
-		-- same code as parent ctor uses to get cursorPos:
-		start = args.cursorPos or (army.currentEnt or army!.leader).standPos,
+	return stage:calcMoveTiles{
+		start = self.cursorPos,
 		horz = 3,
 		vert = 3,
 		occludeEnemies = true,
 		armies = army.battle.armies,
 		currentArmy = army,
 	}
-	BattleMoveCmdState.super.init(self, args)
 end
 BattleMoveCmdState.onPickTile = |:, tile| do
 	-- TODO disable BattleMoveCmdState while we wait ...
@@ -1290,6 +1258,57 @@ BattleMoveCmdState.onPickTile = |:, tile| do
 		client:popState()
 	end)
 end
+
+-- [[ one direction = attack
+AttackCmdState = CmdState:subclass()
+AttackCmdState.init = |:, args| do
+	AttackCmdState.super.init(self, args)
+	self.doneWin = DoneWindow{
+		client = self.client,
+		lines = {'Cancel'},
+	}
+
+	local cmdAttack = {
+		name = 'Attack',
+		exec = |cmd, client, ch|do
+			local dirIndex = (dirIndexForName[ch] + math.round(client.view.destAngle / 90) - 1) & 3
+			client.army.currentEnt:attackDir(dirIndex)
+			client:popState()
+		end,
+	}
+
+	self.cmds = {
+		up = cmdAttack,
+		down = cmdAttack,
+		left = cmdAttack,
+		right = cmdAttack,
+		a = cmdPopState,
+	}
+end
+AttackCmdState.draw = |:, client|do
+	self.doneWin:draw()
+end
+--]]
+-- [[ using attack targetting system
+AttackCmdState = CursorTilesCmdState:subclass()
+AttackCmdState.getTiles = |:| do
+	local army = self.client.army
+	return stage:calcTargettingTiles{
+		start = self.cursorPos,
+		horz = 1,
+		vert = 1,
+		armies = army.battle.armies,
+		--entsToIgnore = ...
+	}:mapi(|tilePos| {pos=tilePos})
+end
+AttackCmdState.onPickTile = |:, tile| do
+	-- TODO attack animation
+	local client = self.client
+	client.army.currentEnt:attackPos(tile.pos)
+	client:popState()
+end
+--]]
+
 
 -- used by army.lua
 -- has to be a subclass for detection's sake

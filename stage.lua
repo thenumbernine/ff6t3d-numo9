@@ -119,114 +119,6 @@ Stage.floodFillTiles=|:, pos, bbox|do
 	return allpositionset:keys():mapi(|posIndex| vec3(self:unravelIndex(posIndex)))
 end
 
-Stage.calcMoveTiles = |:, args| do
-	local start = args!.start:clone()
-	local armies = args.armies
-	local horz = args!.horz	-- horizontal movement
-	local vert = args!.vert	-- vertical movement
-	local occludeEnemies = args.occludeEnemies
-	local currentArmy = args.currentArmy
-
-	-- now ... how to determine movement ...
-
-	-- if we can't even stand at the start then what can we do.
-	if not self:canStand(start:unpack()) then
-		return table()
-	end
-
-	local firstTile = {
-		pos = start:clone(),
-		path = table(),
-		movesLeft = horz,
-	}
-	firstTile.path:insert(firstTile.pos)
-
-	local horzJump = math.max(1, vert)	-- is this the max horizontal jump, or the only horizontal jump?
-
-	local oldTiles = table()
-	local lastNewTiles = table()
-	lastNewTiles:insert(firstTile)
-
-	while #lastNewTiles > 0 do
-
-		local newTiles = table()
-		for _,tile in ipairs(lastNewTiles) do
-			local thisHorzMovement = math.min(horzJump, tile.movesLeft)
-			--[[
-			for all possible movements from this tile ...
-			i.e. move NESW, jump horz, jump vert ...
-
-			here's a tough one:
-			i want the single-step movements to be covered before jumps are considered
-			almost as if i wanted depth-first stuff rather than breadth-first stuff?
-
-			makes it tempting to do two passes on movement: one for walking, one for jumping
-			but what about jumping through water?
-			--]]
-			for x = math.max(math.ceil(tile.pos.x - thisHorzMovement), 1), math.min(math.floor(tile.pos.x + thisHorzMovement), stage.size.x-1) do
-				for y = math.max(math.ceil(tile.pos.y - thisHorzMovement), 1), math.min(math.floor(tile.pos.y + thisHorzMovement), stage.size.y-1) do
-					local horzDist = vec2(x,y):distL1(tile.pos)
-					if horzDist <= horzJump
-					and tile.movesLeft >= horzDist
-					then
-						for z=0,self.size.z-1 do
-							if stage:canStand(x,y,z) then
-								local vertDist = math.abs(z - tile.pos.z)
-								if vertDist <= vert then
-									local nexttile = {
-										pos = vec3(x,y,z),
-										path = table(tile!.path),
-										movesLeft = tile.movesLeft - horzDist,
-									}
-									nexttile.path:insert(nexttile.pos)
-
-									local occluded = false
-									if occludeEnemies then
-										-- if there is an enemy on this tile then don't add it.
-										for _,army in ipairs(armies) do
-											if army.affiliation ~= currentArmy.affiliation then
-												for _,ent in ipairs(army.ents) do
-													if ent.hp ~= 0 and ent.standPos == nexttile.pos then
-														occluded = true
-														break
-													end
-												end
-												if occluded then break end
-											end
-										end
-									end
-
-									local compareTiles = |a,b| a.pos == b.pos
-
-									if not occluded
-									and not oldTiles:find(nexttile, compareTiles)
-									and not lastNewTiles:find(nexttile, compareTiles)
-									and not newTiles:find(nexttile, compareTiles)
-									then
-										newTiles:insert(nexttile)
-									end
-								end
-							end
-						end
-					end
-				end
-			end
-		end
-
-		for _,tile in ipairs(lastNewTiles) do
-			oldTiles:insert(tile)
-		end
-
-		lastNewTiles = newTiles
-	end
-
-	for _,tile in ipairs(lastNewTiles) do
-		oldTiles:insert(tile)
-	end
-
-	return oldTiles
-end
-
 -- TODO also build walk/jump map?  for battle move pathfinding later
 Stage.buildCanStand=|:|do
 	self.standPos = table()
@@ -294,6 +186,191 @@ Stage.getSurfaceZ=|:,x,y,z|do
 	local z = fz + (iz + .5)
 	return z
 end
+
+----------------------------------------------------------
+-- these functions were in battle in TacticsLua but here they are in Stage:
+
+--[[
+args:
+	start = vec3 int
+	armies
+	horz
+	vert
+	occludeEnemies
+	currentArmy
+--]]
+Stage.calcMoveTiles = |:, args| do
+	local start = args!.start:clone()
+	local armies = args.armies
+	local horz = args!.horz	-- horizontal movement
+	local vert = args!.vert	-- vertical movement
+	local occludeEnemies = args.occludeEnemies
+	local currentArmy = args.currentArmy
+
+	-- now ... how to determine movement ...
+
+	-- if we can't even stand at the start then what can we do.
+	if not self:canStand(start:unpack()) then
+		return table()
+	end
+
+	local firstTile = {
+		pos = start:clone(),
+		path = table(),
+		movesLeft = horz,
+	}
+	firstTile.path:insert(firstTile.pos)
+
+	local horzJump = math.max(1, vert)	-- is this the max horizontal jump, or the only horizontal jump?
+
+	local oldTiles = table()
+	local lastNewTiles = table()
+	lastNewTiles:insert(firstTile)
+
+	while #lastNewTiles > 0 do
+		local newTiles = table()
+		for _,tile in ipairs(lastNewTiles) do
+			local thisHorzMovement = math.min(horzJump, tile.movesLeft)
+			--[[
+			for all possible movements from this tile ...
+			i.e. move NESW, jump horz, jump vert ...
+
+			here's a tough one:
+			i want the single-step movements to be covered before jumps are considered
+			almost as if i wanted depth-first stuff rather than breadth-first stuff?
+
+			makes it tempting to do two passes on movement: one for walking, one for jumping
+			but what about jumping through water?
+			--]]
+			for x = math.max(math.ceil(tile.pos.x - thisHorzMovement), 0), math.min(math.floor(tile.pos.x + thisHorzMovement), stage.size.x-1) do
+				for y = math.max(math.ceil(tile.pos.y - thisHorzMovement), 0), math.min(math.floor(tile.pos.y + thisHorzMovement), stage.size.y-1) do
+					local horzDist = vec2(x,y):distL1(tile.pos)
+					if horzDist <= horzJump
+					and tile.movesLeft >= horzDist
+					then
+						for z=0,self.size.z-1 do
+							if stage:canStand(x,y,z) then
+								local vertDist = math.abs(z - tile.pos.z)
+								if vertDist <= vert then
+									local nexttile = {
+										pos = vec3(x,y,z),
+										path = table(tile!.path),
+										movesLeft = tile.movesLeft - horzDist,
+									}
+									nexttile.path:insert(nexttile.pos)
+
+									local occluded = false
+									if occludeEnemies then
+										-- if there is an enemy on this tile then don't add it.
+										for _,army in ipairs(armies) do
+											if army.affiliation ~= currentArmy.affiliation then
+												for _,ent in ipairs(army.ents) do
+													if ent.hp ~= 0 and ent.standPos == nexttile.pos then
+														occluded = true
+														break
+													end
+												end
+												if occluded then break end
+											end
+										end
+									end
+
+									local compareTiles = |a,b| a.pos == b.pos
+
+									if not occluded
+									and not oldTiles:find(nexttile, compareTiles)
+									and not lastNewTiles:find(nexttile, compareTiles)
+									and not newTiles:find(nexttile, compareTiles)
+									then
+										newTiles:insert(nexttile)
+									end
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+
+		for _,tile in ipairs(lastNewTiles) do
+			oldTiles:insert(tile)
+		end
+
+		lastNewTiles = newTiles
+	end
+
+	for _,tile in ipairs(lastNewTiles) do
+		oldTiles:insert(tile)
+	end
+
+	return oldTiles
+end
+
+--[[
+args:
+	start
+	horz
+	vert
+	armies
+	entsToIgnore
+--]]
+Stage.calcTargettingTiles = |:, args|do
+	local start = args!.start
+	local horz = args!.horz
+	local vert = args!.vert
+	local armies = args!.armies
+	local entsToIgnore = args.entsToIgnore
+
+	local startX = math.floor(start.x)
+	local startY = math.floor(start.y)
+	local startZ = math.floor(start.z)
+
+	local minX = math.max(startX - horz, 0)
+	local minY = math.max(startY - horz, 0)
+	local maxX = math.min(startX + horz, self.size.x-1)
+	local maxY = math.min(startY + horz, self.size.y-1)
+	
+	local tiles = table()
+	for x = minX, maxX do
+		for y = minY, maxY do
+			if vec2(x,y):distL1(start) <= horz then
+				for z=0,self.size.z-1 do
+					if stage:canStand(x,y,z) then
+						local tileHeight = stage:getSurfaceZ(x,y,z)
+						if math.abs(tileHeight - startZ) <= vert then
+							tiles:insert(vec3(x,y,z))
+						end
+					end
+				end
+			end
+		end
+	end
+	
+	local ents = table()
+	for _,army in ipairs(armies) do
+		for _,ent in ipairs(army.ents) do
+			-- pos will be .5 offset to the center of the tile, mind you
+			-- TODO z difference ... 
+			-- if I use standPos then half-heights won't be factored in ...
+			-- if I use pos then out of battle it might be not surface aligned ...
+			-- flying off-tile means I can't use standPos and must use pos ...
+			-- but using pos.z could be off by epsilon ...
+			local uz = ent.pos.z
+			if vec2(ent.standPos:unpack()):distL1(start) <= horz
+			and math.abs(uz - startZ) <= vert
+			and (not entsToIgnore or not table.find(entsToIgnore, ent))
+			then
+				tiles:insertUnique(ent.standPos:clone())
+			end
+		end
+	end
+
+	return tiles
+end
+
+
+------------------------------------------------------
+-- and the singleton:
 
 stage = Stage{index=1}
 stage:buildCanStand()
