@@ -99,7 +99,7 @@ Window.draw = |:|do
 		else
 			lhs = ' '
 		end
-		text(lhs .. line.text, cursor.x * 8, cursor.y * 8, disabled and colors.grey or colors.white, colors.clear)
+		text(lhs .. line.text, cursor.x * 8, cursor.y * 8, disabled and colors.darkgrey or colors.white, colors.clear)
 		cursor.y += 1
 		i += 1
 	end
@@ -1259,37 +1259,7 @@ BattleMoveCmdState.onPickTile = |:, tile| do
 	end)
 end
 
--- [[ one direction = attack
-AttackCmdState = CmdState:subclass()
-AttackCmdState.init = |:, args| do
-	AttackCmdState.super.init(self, args)
-	self.doneWin = DoneWindow{
-		client = self.client,
-		lines = {'Cancel'},
-	}
 
-	local cmdAttack = {
-		name = 'Attack',
-		exec = |cmd, client, ch|do
-			local dirIndex = (dirIndexForName[ch] + math.round(client.view.destAngle / 90) - 1) & 3
-			client.army.currentEnt:attackDir(dirIndex)
-			client:popState()
-		end,
-	}
-
-	self.cmds = {
-		up = cmdAttack,
-		down = cmdAttack,
-		left = cmdAttack,
-		right = cmdAttack,
-		a = cmdPopState,
-	}
-end
-AttackCmdState.draw = |:, client|do
-	self.doneWin:draw()
-end
---]]
--- [[ using attack targetting system
 AttackCmdState = CursorTilesCmdState:subclass()
 AttackCmdState.getTiles = |:| do
 	local army = self.client.army
@@ -1307,7 +1277,6 @@ AttackCmdState.onPickTile = |:, tile| do
 	client.army.currentEnt:attackPos(tile.pos)
 	client:popState()
 end
---]]
 
 
 -- used by army.lua
