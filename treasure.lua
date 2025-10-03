@@ -13,6 +13,10 @@ Treasure.init=|:,args|do
 	self.pickupRandom = args.pickupRandom
 end
 
+-- TODO
+-- should this be walk-to-pickup
+-- or should this be act-to-pickup?
+-- atm it is walk-to-pickup, but that is un-FF for outside of battle ... 
 Treasure.get=|:,who|do
 	if self.pickupRandom then
 		for i=1,math.random(3) do

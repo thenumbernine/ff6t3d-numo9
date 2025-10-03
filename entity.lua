@@ -200,8 +200,9 @@ Entity=class{
 		self.seq = args.seq
 		self.frameIndex = args.frameIndex
 
-		-- dialog? interact?
+		-- dialog? interact? exclusive for now
 		self.say = args.say
+		self.onAct = args.onAct
 	end,
 	delete=|:|do
 		if self.army then self.army:removeEnt(self) end

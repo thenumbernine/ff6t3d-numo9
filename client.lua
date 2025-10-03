@@ -1043,6 +1043,10 @@ Client.MainCmdState.update = |:|do
 					coroutine.yield()
 					client:dialog{lines={o.say}}
 				end)
+			elseif o.onAct then
+				fork(|| do
+					o:onAct(ent)
+				end)
 			end
 		end
 	end

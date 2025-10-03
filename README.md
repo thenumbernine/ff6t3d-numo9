@@ -68,6 +68,5 @@ either that or should I give all voxelmaps this flag, for which sides to occlude
 # todo/bugs
 
 - walk up slopes.
-- why do more recruits make the game go slower?
 - item screen
 - cards?
