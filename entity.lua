@@ -182,7 +182,7 @@ Entity=class{
 		self.walking = false
 		self.pos = vec3()
 		self.vel = vec3()	-- so far only used for jumping/falling
-		self.lastpos = vec3()
+		self.lastpos = vec3()	-- not used?
 		self.standPos = vec3()	-- contains integer position of the block we're standing on.  it could be floor(pos.z), it could be floor(pos.z-1)
 		if args.pos then
 			self:setPos(args.pos)
@@ -239,12 +239,14 @@ Entity=class{
 		self.pos:set(pos)
 	end,
 	-- sets the entity position to the surface position of the voxel
-	-- assumes x,y,z is integers
+	-- assumes ix,iy,iz is integers
+	-- assumes canStand(ix,iy,iz) is true (otherwise it could get an error from no surface plane...)
 	setStandPos=|:,ix,iy,iz|do
 		self.standPos:set(ix, iy, iz)
 		local x = ix + .5
 		local y = iy + .5
 		local z = stage:getSurfaceZ(x,y,iz)
+		assert(z, "setStandPos on a tile without a plane")
 		self:setPos(vec3(x,y,z))
 	end,
 	update=|:|do
@@ -503,7 +505,7 @@ TextObj.update = |:|do
 end
 TextObj.draw = |:, client|do
 	local view = client.view
-	
+
 	local x,y,z = self.pos:unpack()
 
 	matpush()

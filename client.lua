@@ -82,8 +82,8 @@ Window.draw = |:|do
 	local box = box2(self.border.min+1, self.border.max-1)
 	local cursor = box.min - 1
 	local i = self.firstLine
-	while 
-	--cursor.y < self.border.max.y and 
+	while
+	--cursor.y < self.border.max.y and
 	i <= #self.lines
 	do
 		local line = self.lines[i]
@@ -174,7 +174,7 @@ RecruitCmdState.init = |:,args| do
 		client = self.client,
 		lines = {'Cancel'},
 	}
-	
+
 	local cmdRecruit = {
 		name = 'Recruit',
 		exec = |cmd, client, ch|do
@@ -596,7 +596,7 @@ end
 local CursorCmdState = CmdState:subclass()
 CursorCmdState.init = |:,args|do
 	CursorCmdState.super.init(self, args)
-	
+
 	local client = self.client
 	local army = client!.army
 	self.ent = army.currentEnt or army!.leader
@@ -769,7 +769,7 @@ Client.ItemCmdState.draw = |:|do
 end
 
 Client.DropItemCmdState = CmdState:subclass()
-Client.DropItemCmdState.init = |:, args| do	
+Client.DropItemCmdState.init = |:, args| do
 	Client.DropItemCmdState.super.init(self, args)
 	local client = self.client
 	self.cmds = {
@@ -853,7 +853,7 @@ Client.ArmyCmdState.init = |:,args|do
 	client.statWin:refresh()
 	client.armyWin:setPos(vec2(1, 1))
 	client.armyWin:refresh()
-	
+
 	-- TODO why did I ever pasue this here?
 	--game.paused = true
 end
@@ -906,11 +906,11 @@ if args is a string then that's the window's lines
 --]]
 Client.dialog = |:, args| do
 	if type(args) == 'string' then args = {lines={args}} end
-	
+
 	-- wait for btnp a to clear
 	--flip()	-- flip is in fact just coroutine.yield cuz all the game update code is run on a separate thread
 	coroutine.yield()
-	
+
 	self:pushState(
 		WindowCmdState{
 			client = self,
@@ -1060,65 +1060,68 @@ Client.MainCmdState.update = |:|do
 
 	local ioldX, ioldY, ioldZ = math.floor(oldX), math.floor(oldY), math.floor(oldZ)
 	local inewX, inewY, inewZ = math.floor(newX), math.floor(newY), math.floor(newZ)
+	local inewStandZ = ent.standPos.z
 
 	-- TODO move one dimension at a time, so we don't jump through diagonals?
 	-- or should we walk back integration to find the dt of collision, more difficult...
 	if ent.walking then
-		-- horitontal movement
-		-- if we touch a new block
-		if inewX ~= ioldX or inewY ~= ioldY
-		--and stage:canStand(inewX, inewY, inewZ)	inewZ-1 for solid cubes ...
-		then
+		local hitXY, hitZ
+
+		for testZ=inewZ-1,inewZ+1 do
+			-- horitontal movement
+			-- if we touch a new block
+			--if inewX ~= ioldX or inewY ~= ioldY
+			--and stage:canStand(inewX, inewY, testZ)
+			-- or we want to always test, in case we walk through a slope while on the same voxel
 			-- then test its solid
 			-- if it's solid then get its slope
-			local a,b,c,d = stage:getBlockSurfacePlane(inewX, inewY, inewZ)
-			if a then
-				-- get [-.5, .5]^2 coord relative to voxel center
-				local fx = newX - (inewX + .5)
-				local fy = newY - (inewY + .5)
-				-- find plane z for xy
-				local fz = -(a * fx + b * fy + d) / c
-				local z = fz + (inewZ + .5) + epsilon
+			local z = stage:getSurfaceZ(newX, newY, testZ)
+			if z then
+				z += epsilon
 				-- if our position in it is within stepHeight of the slope height at our new point
 				-- then walk up the slope
 				-- if we're above stepHeight then ignore
 				-- if we're below stepHeight then block
---trace('oldZ', oldZ, 'newZ', newZ, 'planeZ', z)
+	--trace('oldZ', oldZ, 'newZ', newZ, 'planeZ', z)
 				if newZ > z then
 					-- we are over the slope, then we are fine
-					ent.pos:set(newX, newY, newZ)
-					oldX, oldY, oldZ = newX, newY, newZ
-					ioldX, ioldY, ioldZ = inewX, inewY, inewZ
 				elseif newZ > z - stepHeight then
 					-- if we are beneath the slope then step up
 					newZ = z
-					ent.pos:set(newX, newY, newZ)
-					oldX, oldY, oldZ = newX, newY, newZ
-					ioldX, ioldY, ioldZ = inewX, inewY, inewZ
+					inewStandZ = testZ
+					hitZ = true
 				else
 					-- we are blocked
 					-- TODO clip vel and slide along wall
-					newX, newY, newZ = oldX, oldY, oldZ
-					inewX, inewY, inewZ = ioldX, ioldY, ioldZ
+					hitXY = true
 				end
 			else
 				-- no plane means no collision and is fine
-				ent.pos:set(newX, newY, newZ)
-				oldX, oldY, oldZ = newX, newY, newZ
-				ioldX, ioldY, ioldZ = inewX, inewY, inewZ
 			end
+		end
+
+		if hitXY then
+			newX, newY, newZ = oldX, oldY, oldZ
+			inewX, inewY, inewZ = ioldX, ioldY, ioldZ
+		elseif hitZ then	-- same as no-hit except just know that newZ has changed
+			ent.pos:set(newX, newY, newZ)
+			oldX, oldY, oldZ = newX, newY, newZ
+			ioldX, ioldY, ioldZ = inewX, inewY, inewZ
 		else
-			-- inter-voxel walking is fine
 			ent.pos:set(newX, newY, newZ)
 			oldX, oldY, oldZ = newX, newY, newZ
 			ioldX, ioldY, ioldZ = inewX, inewY, inewZ
 		end
+		ent.standPos:set(inewX, inewY, inewStandZ)
+		-- TODO this:?
+		ent.onground = false
 	end
 
 	if ent.jumpTime then
 		local jumpDuration = .0334
 		local jumpAccel = 10 * dt
 		if time() < ent.jumpTime + jumpDuration and btn'b' then
+			ent.onground = false
 			ent.vel.z += jumpAccel
 		else
 			ent.jumpTime = nil
@@ -1127,29 +1130,33 @@ Client.MainCmdState.update = |:|do
 
 	-- ok here's me doing falling, just for the client
 	-- TODO this somewhere else and maybe for more things
-	local grav = -2 * dt
-	ent.vel.z += grav
-	ent.onground = false
-	ent.pos.z += ent.vel.z
-	newZ = ent.pos.z
-	inewZ = math.floor(ent.pos.z)
-	if ent.pos.z < 0 then
-		ent.pos.z = 0
-		ent.vel.z = 0
-		ent.onground = true
-	else
-		for dz = -1,0 do
-			local testZ = inewZ + dz
-			local z = stage:getSurfaceZ(inewX, inewY, testZ)
-				+ epsilon
-			if ent.pos.z < z then
-				ent.pos.z = z
-				ent.vel.z = 0
-				ent.standPos:set(inewX, inewY, inewZ)
-				ent.onground = true
+	if not ent.onground then
+		local grav = -2 * dt
+		ent.vel.z += grav
+		ent.pos.z += ent.vel.z
+		newZ = ent.pos.z
+		inewZ = math.floor(ent.pos.z)
+		if ent.pos.z < 0 then
+			ent.pos.z = 0
+			ent.vel.z = 0
+			ent.onground = true
+			ent.standPos:set(math.floor(ent.pos.x), math.floor(ent.pos.y), -1)
+		else
+			for testZ = inewZ-1, inewZ+1 do
+				local z = stage:getSurfaceZ(ent.pos.x, ent.pos.y, testZ)
+				if z then
+					z += epsilon
+					if ent.pos.z < z then
+						ent.pos.z = z
+						ent.vel.z = 0
+						ent.standPos:set(inewX, inewY, testZ)
+						ent.onground = true
+					end
+				end
 			end
 		end
 	end
+	ent.lastpos:set(ent.pos:unpack())
 
 	Client.MainCmdState.super.update(self)
 end
@@ -1161,7 +1168,7 @@ AttackCmdState.init = |:, args| do
 		client = self.client,
 		lines = {'Cancel'},
 	}
-	
+
 	local cmdAttack = {
 		name = 'Attack',
 		exec = |cmd, client, ch|do
@@ -1277,7 +1284,7 @@ BattleMoveCmdState.onPickTile = |:, tile| do
 			ent:setStandPos(ent.turnStartPos:unpack())
 			ent.movesLeft = ent:stat'move'
 		end
-	
+
 		-- TODO remove our BattleMoveCmdState
 		-- or for now assert it's there ...
 		client:popState()
@@ -1316,7 +1323,7 @@ QuitCmdState.init = |:,args| do
 		down = makeCmdWindowMoveCursor(|| self.win),
 		a = makeCmdWindowChooseCursor(|| self.win),
 	}
-	
+
 	self.win = QuitWindow{client = self.client}
 end
 QuitCmdState.draw = |:, client| self.win:draw()

@@ -280,13 +280,14 @@ NOTICE the z plane *can* (and for [-.5, .5]^3 solid cubes, *will*)
 --]]
 Stage.getSurfaceZ=|:,x,y,z|do
 	local iz = math.floor(z)
-	if x < 0 or x >= self.size.x then return iz end
-	if y < 0 or y >= self.size.y then return iz end
-	if z < 0 or z >= self.size.z then return iz end
+	if z < 0 then return iz end
+	if z >= self.size.z then return end
+	if x < 0 or x >= self.size.x then return end
+	if y < 0 or y >= self.size.y then return end
 	local ix = math.floor(x)
 	local iy = math.floor(y)
 	local a,b,c,d = self:getBlockSurfacePlane(x,y,z)
-	if not a then return iz end
+	if not a then return end
 	local fx = x - (ix + .5)
 	local fy = y - (iy + .5)
 	local fz = -(a * fx + b * fy + d) / c
