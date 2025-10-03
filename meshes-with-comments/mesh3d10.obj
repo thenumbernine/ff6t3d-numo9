@@ -2,18 +2,19 @@
 # yz plane, side nearly x+
 # vtxs: {63} x [-64,64]^2
 # texcoords: (16x16)/256
+# y-flipped so in a RHS system with x-right y-up the sprites will look correct
 mtllib mesh3d.mtl
 usemtl m
 # x+
-v 63 64 -64
 v 63 -64 -64
+v 63 64 -64
 v 63 -64 64
 v 63 64 64
 # x+
-vt 0.060546875 0.060546875
 vt 0.001953125 0.060546875
+vt 0.060546875 0.060546875
 vt 0.001953125 0.001953125
 vt 0.060546875 0.001953125
 # faces x-
-f 1 4 3
-f 3 2 1
+f 1 2 3
+f 3 2 4

@@ -34,8 +34,8 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 
 0 = cube
 1 = slope from x-=z- to x+=z+, with 16x16 texcoords
-2 = quad with 16x16 texcoords
-3 = quad with 8x8 texcoords
+2 = quad with 16x16 texcoords, y-flipped so in a RHS system with x-right y-up the sprites will look correct
+3 = quad with 8x8 texcoords, y-flipped so in a RHS system with x-right y-up the sprites will look correct
 4 = cube with top = 16x16 texcoords, sides = v+16, bottom = v+32
 5 = slope from x-=z- to x+=z+, with 16x16 texcoords, sides = v+16, bottom = v+32
 6 = cube like #4 but half high
