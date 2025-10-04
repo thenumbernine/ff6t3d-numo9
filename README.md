@@ -68,6 +68,7 @@ either that or should I give all voxelmaps this flag, for which sides to occlude
 
 # todo/bugs
 
-- walk up slopes.
-- item screen
+- menu is disorganized
+- you can equip the same item / skill in multiple places
+- use/drop item doesn't let you use uneqippable items
 - cards?
