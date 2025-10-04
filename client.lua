@@ -1369,7 +1369,7 @@ BattleMoveCmdState.onPickTile = |:, tile| do
 			local delta = dst - src
 			-- TODO path's pos's are standpos's ...
 			-- TODO fractional setStandPos. ..
-			ent:lookat(dst:unpack())
+			ent:lookAt(dst:unpack())
 			ent.pos = src + delta * frac
 			ent.pos.z += 1	-- TODO slopes ...
 			ent.pos.x = ent.pos.x + .5
