@@ -42,7 +42,9 @@ Army.deleteAll = |:|do
 	end
 end
 Army.addItems = |:, items|do
-	for _,item in ipairs(items) do self:addItem(item) end
+	for _,item in ipairs(items) do
+		self:addItem(item)
+	end
 end
 Army.addItem = |:,item|do
 	self.items:insert(item)

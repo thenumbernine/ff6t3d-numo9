@@ -16,6 +16,21 @@ Treasure.init=|:,args|do
 	self.items = table(args.items)
 end
 
+
+-- [[ TODO behavior for army and treasure...
+Treasure.addItems = |:, items|do
+	for _,item in ipairs(items) do
+		self:addItem(item)
+	end
+end
+Treasure.addItem = |:,item|do
+	self.items:insert(item)
+end
+Treasure.removeItem = |:,item|do
+	self.items:removeObject(item)
+end
+--]]
+
 -- TODO
 -- should this be walk-to-pickup
 -- or should this be act-to-pickup?
