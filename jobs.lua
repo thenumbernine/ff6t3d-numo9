@@ -1,5 +1,5 @@
--- jobs maps action-names to actions
--- but actions need items etc so you can't use jobs at dbgen time
+-- jobs maps skill-names to skills
+-- but skills need items etc so you can't use jobs at dbgen time
 -- so that info before mapping is here
 
 --[[
@@ -34,48 +34,48 @@ jobs = table{
 	{
 		name='Knight',
 		sprite = 'soldier',
-		primaryAction = 'Jump';
-		actions = {'X-Jump', 'Knight Rider'};
+		primarySkill = 'Jump';
+		skills = {'X-Jump', 'Knight Rider'};
 	},
 	{
 		name='Thief',
 		sprite = 'locke',
-		primaryAction = 'Steal',
-		actions = {'Capture', 'Raise Steal Rate'},
+		primarySkill = 'Steal',
+		skills = {'Capture', 'Raise Steal Rate'},
 	},
 	{
 		name='Monk',
 		sprite = 'sabin',
-		primaryAction = 'Blitz',
+		primarySkill = 'Blitz',
 	},
 	{
 		name='Samurai',
 		sprite = 'cyan',
-		primaryAction = 'SwdTech',
+		primarySkill = 'SwdTech',
 	},
 	{
 		name='Berzerker',
 		sprite = 'umaro',
-		actions = {'X-Fight'};
+		skills = {'X-Fight'};
 		attributes = {'Berzerk'},
 	},
 	{
 		name = 'Ninja',
 		sprite = 'shadow';
-		primaryAction = 'Throw';
-		actions = {'Two Swords', 'Sniper Sight'};
+		primarySkill = 'Throw';
+		skills = {'Two Swords', 'Sniper Sight'};
 	},
 	{
 		name = 'Engineer';
 		sprite = 'edgar';
-		primaryAction = 'Tools';
-		actions = {};
+		primarySkill = 'Tools';
+		skills = {};
 	},
 	{
 		name='HolyKnight';
 		sprite = 'leo';
-		primaryAction = 'Shock';
-		actions = {'Raise Phys Damage', 'Raise Magic Damage'};
+		primarySkill = 'Shock';
+		skills = {'Raise Phys Damage', 'Raise Magic Damage'};
 	},
 	
 	-- alt
@@ -83,40 +83,40 @@ jobs = table{
 	{
 		name='Chemist',		-- merchant
 		sprite = 'merchant',
-		primaryAction = 'Item',
+		primarySkill = 'Item',
 	},
 	{
 		name='BlueMage',
 		sprite = 'strago',
-		primaryAction = 'Blue Magic',
+		primarySkill = 'Blue Magic',
 	},
 	{
 		name='Artist',
 		sprite = 'relm',
-		primaryAction = 'Sketch',
-		actions = {'Control'},
+		primarySkill = 'Sketch',
+		skills = {'Control'},
 	},
 	{
 		name='Trainer';
 		sprite = 'gau';
-		primaryAction = 'Rage';
-		actions = {'Raise Vigor'};
+		primarySkill = 'Rage';
+		skills = {'Raise Vigor'};
 	},
 	{
 		name='Gambler',
 		sprite = 'setzer',
-		primaryAction = 'Luck',
-		actions = {'GP Rain'},	 -- heh, heh, golden shower ....
+		primarySkill = 'Luck',
+		skills = {'GP Rain'},	 -- heh, heh, golden shower ....
 	},
 	{
 		name='Dancer',
 		sprite = 'mog',
-		primaryAction = 'Dance',
+		primarySkill = 'Dance',
 	},
 	{
 		name='Mime',
 		sprite = 'gogo',
-		primaryAction = 'Mimic',
+		primarySkill = 'Mimic',
 	},
 	
 	-- magic
@@ -124,30 +124,30 @@ jobs = table{
 	{
 		name='BlackMage',
 		sprite = 'terra',
-		primaryAction = 'Black Magic',
+		primarySkill = 'Black Magic',
 	},
 	{
 		name='WhiteMage',	-- bannon
 		sprite = 'banon',
-		primaryAction = 'White Magic',
-		actions = {'Health'},
+		primarySkill = 'White Magic',
+		skills = {'Health'},
 	},
 	{
-		name='Time Mage',
+		name='TimeMage',
 		sprite = 'celes',
-		primaryAction = 'Time Magic',
-		actions = {'Runic'};
+		primarySkill = 'Time Magic',
+		skills = {'Runic'};
 	},
 	{
 		name='Oracle',		-- merchant
 		sprite = 'merchant',
-		primaryAction = 'Grey Magic',
+		primarySkill = 'Grey Magic',
 	},
 	{
 		name='Summoner';		-- kefka
 		sprite = 'kefka';
-		primaryAction = 'Summon';
-		actions = {'Spells Cost Half'};
+		primarySkill = 'Summon';
+		skills = {'Spells Cost Half'};
 	},
 	
 	-- joke
@@ -160,27 +160,27 @@ jobs = table{
 	{
 		name='Esper',		-- morphed terra
 		sprite = 'morphedTerra',
-		primaryAction = 'Morph',
-		actions = {'Spells Cost One'};
+		primarySkill = 'Morph',
+		skills = {'Spells Cost One'};
 	},
 	{
 		name='Ghost',		-- ghost
 		sprite = 'ghost',
-		primaryAction = 'Possess',
+		primarySkill = 'Possess',
 		undead=true,
 	},
 	{
 		name='MagiTech',
 		sprite = 'leo',	-- sprite plz?
-		primaryAction = 'MagiTech',
+		primarySkill = 'MagiTech',
 	},
 }:mapi(|jobDesc| do
 	local cl = Job:subclass(jobDesc)
-	cl.actions = table(cl.actions):mapi(|actionName| actions![actionName])
-	if cl.primaryAction then
-		cl.primaryAction = actions![cl.primaryAction]
-		if not cl.actions:find(cl.primaryAction) then
-			cl.actions:insert(1, cl.primaryAction)
+	cl.skills = table(cl.skills):mapi(|skillName| skills![skillName])
+	if cl.primarySkill then
+		cl.primarySkill = skills![cl.primarySkill]
+		if not cl.skills:find(cl.primarySkill) then
+			cl.skills:insert(1, cl.primarySkill)
 		end
 	end
 	return cl

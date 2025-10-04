@@ -2,7 +2,7 @@
 local assert = require 'ext.assert'
 local table = require 'ext.table'
 local range = require 'ext.range'
-local Action = require 'base.action'
+local Skill = require 'base.skill'
 local createAll = require 'util'.createAll
 local unitsAtTilePos = require 'battlecommon'.unitsAtTilePos
 local items = require 'mod.ff6.db.itemdb'.items
@@ -274,21 +274,21 @@ for _,spell in ipairs(spells) do
 end
 
 
-local function buildChooseListEntries(action, unit, jobName)
+local function buildChooseListEntries(skill, unit, jobName)
 	local entries = table()
 	if jobName then
-		local jobStats = unit.jobStats[jobName]
-		if jobStats then
-			for _,subaction in ipairs(action.subactions) do
-				if jobStats.skills[action.name..'/'..subaction.name] then
+		local jobInfo = unit.jobInfo[jobName]
+		if jobInfo then
+			for _,subskill in ipairs(skill.subskills) do
+				if jobInfo.skills[skill.name..'/'..subskill.name] then
 					local canUse = true
-					if action.canUseSubAction then
-						canUse = action:canUseSubAction(subaction, unit)
+					if skill.canUseSubSkill then
+						canUse = skill:canUseSubSkill(subskill, unit)
 					end
 					entries:insert{
-						text = subaction.name;
+						text = subskill.name;
 						fontColor = colorForCanUse[not not canUse];
-						subaction = subaction;
+						subskill = subskill;
 						canUse = canUse;
 					}
 				end
@@ -299,85 +299,85 @@ local function buildChooseListEntries(action, unit, jobName)
 end
 
 --[[
-action:
-	name = action name;
+skill:
+	name = skill name;
 	type = 'passive' | 'active';
-	job = the name of the job this action is associated with.  required for subactions.  used to select which job skills table to refer to off of each unit.
+	job = the name of the job this skill is associated with.  required for subskills.  used to select which job skills table to refer to off of each unit.
 
-	subactions (optional) = table{
+	subskills (optional) = table{
 		{
-			name = subaction name;
-			jp = subaction jp;
+			name = subskill name;
+			jp = subskill jp;
 			etc...
 		},
 		...
 	};
 
-	canUseSubAction(self, subaction) returns true|false whether the subaction can be used (optional, dependant on subactions);
+	canUseSubSkill(self, subskill) returns true|false whether the subskill can be used (optional, dependant on subskills);
 
-	onClick = what to do when the client clicks on this action.  typically calculates targetting info and passes it to the server
+	onClick = what to do when the client clicks on this skill.  typically calculates targetting info and passes it to the server
 
 	getAreaGenerator(args) = called externally by client for getting highlightable tiles
 
-	performAction = what to do when the server performs the action on a specific tile.
+	performSkill = what to do when the server performs the skill on a specific tile.
 
-	canAct = set this to true if this action is performable via the "Act" menu
+	canAct = set this to true if this skill is performable via the "Act" menu
 
 	-- internal --
 
-	onChooseSubAction(self, subaction, args) called when a subaction is chosen.  optional, required for subactions
+	onChooseSubSkill(self, subskill, args) called when a subskill is chosen.  optional, required for subskills
 --]]
-local Action = class()
+local Skill = class()
 
-function createActionClass(c)
-	c = Action:subclass(c)
-	if c.subactions then
-		for i=1,#c.subactions do
-			c.subactions[i] = Action:subclass(c.subactions[i])
+function createSkillClass(c)
+	c = Skill:subclass(c)
+	if c.subskills then
+		for i=1,#c.subskills do
+			c.subskills[i] = Skill:subclass(c.subskills[i])
 		end
-		applyNamedFields(c.subactions)
+		applyNamedFields(c.subskills)
 	end
 	return c
 end
 
-function Action:__tostring()
-	return '[Action:'..tostring(self.name)..']'
+function Skill:__tostring()
+	return '[Skill:'..tostring(self.name)..']'
 end
 
 -- seems simple enough.  I don't see why this isn't the default
-Action.__concat = function(a,b)
+Skill.__concat = function(a,b)
 	a = tostring(a)
 	b = tostring(b)
 	return a .. b
 end
 
-function Action:getName(args)
+function Skill:getName(args)
 	return self.name
 end
 
 --[[
- clientside callback from battleactionwindow's BattleActionWindow:handleClick (clicking on the action)
- default tells the battle to perform the action with matching name,
- or for subactions to popup a list of learned subactions for the user to choose.
+ clientside callback from battleactionwindow's BattleSkillWindow:handleClick (clicking on the skill)
+ default tells the battle to perform the skill with matching name,
+ or for subskills to popup a list of learned subskills for the user to choose.
 
- this in turn calls (client) BattleActionWindow:doAction
-  which in turn calls (client) BattleClient:clientBattleCurrentUnitCalcActionRangeTiles
-  which in turn calls (server) BattleServer:currentUnitCalcActionRangeTiles
+ this in turn calls (client) BattleSkillWindow:doSkill
+  which in turn calls (client) BattleClient:clientBattleCurrentUnitCalcSkillRangeTiles
+  which in turn calls (server) BattleServer:currentUnitCalcSkillRangeTiles
   which in turn calls (server) BattleServer:getUnitTargettingInfo
-  which in turn calls Action:getTargetTiles, Action:getAreaGenerator, Action:getTargetColor
+  which in turn calls Skill:getTargetTiles, Skill:getAreaGenerator, Skill:getTargetColor
 
-	which, deferred, calls Action.performAction
+	which, deferred, calls Skill.performSkill
 TODO rename this to 'onClientUse' or something like that?
 
 args:
 	battle = the client battle object
-	actionWin = the window with the list of actions that is opening this window
+	actionWin = the window with the list of skills that is opening this window
 	cancel = on-cancel callback
-	doAction(args) = client battle doAction callback.  args = {action = action name, cancel() = on cancel}
-		currently forwards to BattleActionWindow:doAction
+	doSkill(args) = client battle doSkill callback.  args = {skill = skill name, cancel() = on cancel}
+		currently forwards to BattleSkillWindow:doSkill
 --]]
-function Action:onClick(args)
-	if self.subactions then
+function Skill:onClick(args)
+	if self.subskills then
 		local unit = args.battle.currentUnit
 		local entries = buildChooseListEntries(self, unit, assert.index(self, 'job'))
 		local windowStack = args.actionWin.windowStack
@@ -395,27 +395,27 @@ function Action:onClick(args)
 						chooseWin:enable()
 					end
 					chooseWin:disable()
-					self:onChooseSubAction(entry.subaction, args)
+					self:onChooseSubSkill(entry.subskill, args)
 				end
 			end;
 			onClose = args.cancel;
 		}
 	else
-		args.doAction{action=self.name, cancel=args.cancel}
+		args.doSkill{skill=self.name, cancel=args.cancel}
 	end
 end
 
--- onClick calls this when it has subactions to choose from
+-- onClick calls this when it has subskills to choose from
 -- args is passed from onClick
-function Action:onChooseSubAction(subaction, args)
-	if self.subactions then
-		args.doAction{
-			action = self.name,
-			subaction = subaction.name,
+function Skill:onChooseSubSkill(subskill, args)
+	if self.subskills then
+		args.doSkill{
+			skill = self.name,
+			subskill = subskill.name,
 			cancel = args.cancel,
 		}
 	else
-		error("onChooseSubAction not implemented for action "..self.name)
+		error("onChooseSubSkill not implemented for skill "..self.name)
 	end
 end
 
@@ -428,14 +428,14 @@ args:
 	battle = battle client/server
 	unit = unit
 --]]
-function Action:getTargetTiles(args)
-	if self.subactions then
-		local subaction = assert.index(self.subactions, args.subaction)
-		if not subaction.getTargetTiles then
-			-- hmm, ex. Throw, subactions don't have a getTargetTiles but the main action does ...
-			--error("action "..tostring(self.name).." subaction "..tostring(args.subaction).." has no getTargetTiles")
+function Skill:getTargetTiles(args)
+	if self.subskills then
+		local subskill = assert.index(self.subskills, args.subskill)
+		if not subskill.getTargetTiles then
+			-- hmm, ex. Throw, subskills don't have a getTargetTiles but the main skill does ...
+			--error("skill "..tostring(self.name).." subskill "..tostring(args.subskill).." has no getTargetTiles")
 		else
-			local tiles = subaction:getTargetTiles(args)
+			local tiles = subskill:getTargetTiles(args)
 	
 assert.type(tiles, 'table')
 local numTiles = #tiles
@@ -472,7 +472,7 @@ end
 end
 
 -- returns {horz, vert} the range of the spell
-function Action:getTargetRange(args)
+function Skill:getTargetRange(args)
 	if self.range then return table(self.range) end
 	return {0,0}
 end
@@ -480,7 +480,7 @@ end
 --[[
 returns {horz, vert} - the area of the spell
 --]]
-function Action:getAreaInfo(args)
+function Skill:getAreaInfo(args)
 	if self.area then return self.area end
 	return {0,0}
 end
@@ -498,13 +498,13 @@ self:
 	areaAlliesOnly (optional) = only target tiles that have allies on them
 
 returns a function that accepts a center {x,y,z} and returns a table of {x,y,z}'s
-calls Action:getAreaInfo
+calls Skill:getAreaInfo
 --]]
-function Action:getAreaGenerator(args)
-	if self.subactions then
-		local subaction = assert.index(self.subactions, args.subaction)
-		if subaction.getAreaGenerator then	-- if a subaction doesn't have then use its action's?
-			return subaction:getAreaGenerator(args)
+function Skill:getAreaGenerator(args)
+	if self.subskills then
+		local subskill = assert.index(self.subskills, args.subskill)
+		if subskill.getAreaGenerator then	-- if a subskill doesn't have then use its skill's?
+			return subskill:getAreaGenerator(args)
 		end
 	end
 
@@ -541,11 +541,11 @@ args:
 
 returns {r,g,b} the color of the highlight tiles
 --]]
-function Action:getTargetColor(args)
-	if self.subactions then
-		local subaction = assert.index(self.subactions, args.subaction)
-		if subaction.getTargetColor then
-			return subaction:getTargetColor(args)
+function Skill:getTargetColor(args)
+	if self.subskills then
+		local subskill = assert.index(self.subskills, args.subskill)
+		if subskill.getTargetColor then
+			return subskill:getTargetColor(args)
 		end
 	end
 
@@ -553,54 +553,54 @@ function Action:getTargetColor(args)
 end
 
 --[[
-performAction(self, args)
-	performs the action
-	by default this performs the subaction if provided
+performSkill(self, args)
+	performs the skill
+	by default this performs the subskill if provided
 	otherwise this calls actOnTile for each of the targetting tiles.
-	calls 'prePerformAction' before running through the tiles.
+	calls 'prePerformSkill' before running through the tiles.
 
 args:
-	unit		-- unit performing the action
-	action		-- name of the action object that is equal to 'self'
-	subaction	-- (optional) name of the subaction of the action that the unit is performing
+	unit		-- unit performing the skill
+	skill		-- name of the skill object that is equal to 'self'
+	subskill	-- (optional) name of the subskill of the skill that the unit is performing
 	tile		-- tile position at the center of the area effect
 	battle		-- the battle
 --]]
-function Action:performAction(args)
-	if self.subactions then
-		local subaction = assert.index(self.subactions, args.subaction)
-		subaction:performAction(args)
+function Skill:performSkill(args)
+	if self.subskills then
+		local subskill = assert.index(self.subskills, args.subskill)
+		subskill:performSkill(args)
 	end
 
 	--[[
 	this makes use of:
-	Action.mp
-	Action.chargeAction
-	Action.chargeActionTime
+	Skill.mp
+	Skill.chargeSkill
+	Skill.chargeSkillTime
 	--]]
 
 	args = table(args)
-	local action = function()
+	local skill = function()
 		if not self:actSubtractMP(args) then
 			return
 		end
-		if self.prePerformAction then
-			self:prePerformAction(args)
+		if self.prePerformSkill then
+			self:prePerformSkill(args)
 		end
 		self:actPostCharge(args)
 	end
 	if self.chargeTime and self.chargeTime > 0 then
-		args.unit.chargeActionTime = self.chargeTime
-		args.unit.chargeAction = action
+		args.unit.chargeSkillTime = self.chargeTime
+		args.unit.chargeSkill = skill
 	else
-		action()
+		skill()
 	end
 end
 
 --[[
-performs the part of the action after the charge has expired and the mp has been subtracted (if it was required)
+performs the part of the skill after the charge has expired and the mp has been subtracted (if it was required)
 --]]
-function Action:actPostCharge(args)
+function Skill:actPostCharge(args)
 	args.targetTile = args.tile
 	local area = self:getAreaGenerator(args)
 	local tiles = area(args.tile)
@@ -612,11 +612,11 @@ end
 
 --[[
 if self.mp exists then subtracts self.mp from args.unit.mp
-returns false if the action fails
+returns false if the skill fails
 if there is no self.mp then returns true
 if there isn't enough mp in args.unit then returns false
 --]]
-function Action:actSubtractMP(args)
+function Skill:actSubtractMP(args)
 	if not self.mp then return true end
 	local cost = args.unit:modifySpellCost(self.mp)
 	if args.unit.mp < cost then return false end
@@ -625,12 +625,12 @@ function Action:actSubtractMP(args)
 end
 
 --[[
-args matches performAction except:
+args matches performSkill except:
 	args.targetTile is the originally targetted tile
-	args.tile is iterated through the Action.getTargettingArea centered about the performAction's args.tile
-called by performAction / calls actOnTarget
+	args.tile is iterated through the Skill.getTargettingArea centered about the performSkill's args.tile
+called by performSkill / calls actOnTarget
 --]]
-function Action:actOnTile(args)
+function Skill:actOnTile(args)
 	local units = unitsAtTilePos(args.battle, args.tile)
 	for _,unit in ipairs(args.unit) do
 		args.target = unit
@@ -643,10 +643,10 @@ args matches actOnTile except:
 	args.target is iterate through the units on args.tile
 
 called by actOnTile
-reads hit chance % (100-based) from Action:getHitChance
-upon hit, calls Action:actHitTarget
+reads hit chance % (100-based) from Skill:getHitChance
+upon hit, calls Skill:actHitTarget
 --]]
-function Action:actOnTarget(args)
+function Skill:actOnTarget(args)
 	local hitChance = self:getHitChance(args)
 	if math.floor(hitChance) < math.random(100) then
 		-- show a miss or something
@@ -657,34 +657,34 @@ function Action:actOnTarget(args)
 end
 
 --[[
-args match & called by Action:actOnTarget
+args match & called by Skill:actOnTarget
 used for gui reporting of the hit%
 and by default the true hit% value
 --]]
-function Action:getHitChance(args)
+function Skill:getHitChance(args)
 	return 100
 end
 
 --[[
-args match & called by Action:actOnTarget
+args match & called by Skill:actOnTarget
 used for gui reporting of the damage
 and by default the true damage value
 --]]
-function Action:getDamage(args)
+function Skill:getDamage(args)
 	return 0
 end
 
 --[[
 returns a table of all units on all tiles in the target area centered at the specified tile
-targetting area is calculated from the action's getAreaGenerator
-this is a helper function called by Action:performAction
+targetting area is calculated from the skill's getAreaGenerator
+this is a helper function called by Skill:performSkill
 args:
 	battle = current battle server
-	unit = unit performing the action
-	subaction = (optional) the name of the subaction
+	unit = unit performing the skill
+	subskill = (optional) the name of the subskill
 	tile = position of the tile that is being targetted
 --]]
-function Action:getTargettedUnits(args)
+function Skill:getTargettedUnits(args)
 	local areaGenerator = self:getAreaGenerator(args)
 	local tiles = areaGenerator(args.tile)
 	local units = unitsAtTilesPos(args.battle, tiles)	-- battlecommon
@@ -693,9 +693,9 @@ end
 
 
 
--- item-centric subactions
+-- item-centric subskills
 
-local function createSubActionForItem(item)
+local function createSubSkillForItem(item)
 	return {
 		name = item.name,
 		jp = 100,
@@ -703,15 +703,15 @@ local function createSubActionForItem(item)
 	}
 end
 
-local function canUseSubActionItem(self, subaction, unit)
+local function canUseSubSkillItem(self, subskill, unit)
 	return unit.player.items:find(nil, function(backpackEntry)
-		return backpackEntry.item == subaction.item and backpackEntry.count > 0
+		return backpackEntry.item == subskill.item and backpackEntry.count > 0
 	end)
 end
 
--- spell-centric subactions
+-- spell-centric subskills
 
-local function createSubActionForSpell(spell)
+local function createSubSkillForSpell(spell)
 	return {
 		name = spell.name;
 		jp = 100;
@@ -719,44 +719,44 @@ local function createSubActionForSpell(spell)
 	}
 end
 
--- createSpellAction needs a job name for what job it looks up to see if its spells exist
-local function createSpellAction(actionName, jobName, spellIndexes)
+-- createSpellSkill needs a job name for what job it looks up to see if its spells exist
+local function createSpellSkill(actionName, jobName, spellIndexes)
 	return {
 		name = actionName;
 		job = jobName;
 		type = 'active';
-		subactions = table.mapi(table.filter(spells, function(spell, spellIndex)
+		subskills = table.mapi(table.filter(spells, function(spell, spellIndex)
 			return not spellIndexes or table.find(spellIndexes, spellIndex)
-		end), createSubActionForSpell);
-		canUseSubAction = function(self, subaction, unit)
-			return unit:canUseSpell(subaction.spell)
+		end), createSubSkillForSpell);
+		canUseSubSkill = function(self, subskill, unit)
+			return unit:canUseSpell(subskill.spell)
 		end;
-		getTargetRange = function(self, args) return spells[args.subaction].range end;
-		getTargetArea = function(self, args) return spells[args.subaction].area end;
-		performAction = function(self, args)
-			args.battle:castSpell(args.unit, args.tile, spells[args.subaction])
+		getTargetRange = function(self, args) return spells[args.subskill].range end;
+		getTargetArea = function(self, args) return spells[args.subskill].area end;
+		performSkill = function(self, args)
+			args.battle:castSpell(args.unit, args.tile, spells[args.subskill])
 		end;
 	}
 end
 
-local function createJumpAction(name, numJumps, area)
+local function createJumpSkill(name, numJumps, area)
 	area = area or {0,1}
 	return {
 		name = name,
 		type = 'active',
 		getTargetRange = function(self, args) return {8,8} end;
 		getTargetArea = function(self, args) return area end;
-		performAction = function(self, args)
+		performSkill = function(self, args)
 			-- show jump anim
 			-- flag the unit as removed-from-battle (i.e. invincible and invisible)
 			args.unit:setAttribute(attributeClasses.Jumping)
-			args.unit.chargeActionTime = 5000
-			args.unit.chargeAction = function()
+			args.unit.chargeSkillTime = 5000
+			args.unit.chargeSkill = function()
 				-- TODO where is calcRangeTiles?
 				local tiles = args.battle:calcRangeTiles(args.tile, area[1], area[2])
 				local targetUnits = args.battle:unitsOnTiles(tiles)
 				if #targetUnits > 0 then
-					-- TODO as part of the counter revamp, only run counters if we're standing next to them after the action resolves
+					-- TODO as part of the counter revamp, only run counters if we're standing next to them after the skill resolves
 					for i=1,numJumps do
 						local targetUnit = table.pickRandom(targetUnits)
 						args.battle:attackTile(args.unit, {pos=targetUnit.pos})
@@ -774,12 +774,12 @@ end
 note that the parent class is first.
 this way we can overwrite it with whatever comes next (ie the child class)
 --]]
-actions = table{
+skills = table{
 	{
 		name = 'Fight',
 		type = 'active',
 		range = {1,3};
-		performAction = function(self, args)
+		performSkill = function(self, args)
 			args.battle:attackTile(args.unit, args.tile)
 		end,
 	},
@@ -788,32 +788,32 @@ actions = table{
 		name = 'X-Fight',
 		type = 'active',
 		getTargetRange = function(self, args) return {1,3} end;
-		performAction = function(self, args)
+		performSkill = function(self, args)
 			-- hmm ... we want to attack 4x before running any counterattack scripts ...
-			-- TODO consolidate counterattacks and run them post-action
+			-- TODO consolidate counterattacks and run them post-skill
 			for i=1,4 do
 				args.battle:attackTile(args.unit, args.tile)
 			end
 		end;
 	},
-	createJumpAction('Jump', 1),
-	createJumpAction('X-Jump', 4, {2,99}),
+	createJumpSkill('Jump', 1),
+	createJumpSkill('X-Jump', 4, {2,99}),
 	{
 		name = 'Item',
 		job = 'Chemist';
 		type = 'active',
-		subactions = table.mapi(table.filter(items, function(item)
+		subskills = table.mapi(table.filter(items, function(item)
 			return item.useInBattle
-		end), createSubActionForItem);
-		canUseSubAction = canUseSubActionItem;
+		end), createSubSkillForItem);
+		canUseSubSkill = canUseSubSkillItem;
 		getTargetRange = function(self, args) return {1,99} end;
-		performAction = function(self, args)
+		performSkill = function(self, args)
 			args.battle:runAnimation(args.unit, 'handsup')
 
-			if args.unit.player:removeItem(items[args.subaction]) then
-				args.battle:useItemOnTile(args.unit, items[args.subaction], args.tile)
+			if args.unit.player:removeItem(items[args.subskill]) then
+				args.battle:useItemOnTile(args.unit, items[args.subskill], args.tile)
 			else
-				print("in battle tried to remove an item we didn't have: "..tostring(args.subaction))
+				print("in battle tried to remove an item we didn't have: "..tostring(args.subskill))
 			end
 		end;
 	},
@@ -826,7 +826,7 @@ actions = table{
 				:mapi(function(tileInfo) return tileInfo.pos end)
 		end;
 
-		performAction = function(self, args)
+		performSkill = function(self, args)
 			args.battle:runAnimation(args.unit, 'waitForAttack')
 			args.battle:runAnimation(args.unit, 'hurt')
 
@@ -845,23 +845,23 @@ actions = table{
 				:mapi(function(tileInfo) return tileInfo.pos end)
 		end,
 
-		performAction = function(self, args)
-			-- TODO fix this up.  don't call unitPerformAction so we don't end up running reactions twice.  same with x-magic.
-			args.battle:unitPerformAction(table(args, {action='Steal'}))
-			args.battle:unitPerformAction(table(args, {action='Fight'}))
+		performSkill = function(self, args)
+			-- TODO fix this up.  don't call unitPerformSkill so we don't end up running reactions twice.  same with x-magic.
+			args.battle:unitPerformSkill(table(args, {skill='Steal'}))
+			args.battle:unitPerformSkill(table(args, {skill='Fight'}))
 		end,
 	},
-	createSpellAction('Black Magic', 'BlackMage', range(1,24)),
-	createSpellAction('Grey Magic', 'Oracle', {26, 30, 31, 32, 33, 35, 37, 39, 40, 41, 42, 45}),
-	createSpellAction('Time Magic', 'Time Mage', {27, 28, 34, 36, 43, 44}),
-	createSpellAction('White Magic', 'WhiteMage', {25, 29, 38, 46, 47, 48, 49, 50, 51, 52, 53, 54}),
-	createSpellAction('SwdTech', 'Samurai', range(87, 93)),-- TODO - missing the last swdtech, "Cleave"
-	createSpellAction('Blitz', 'Monk', range(94, 101)),
-	createSpellAction('Blue Magic', 'BlueMage', range(140, 165)),
-	createSpellAction('Luck', 'Gambler', {126, 127, 128, 129, 130, 131, 255}),
-	createSpellAction('Dance', 'Dancer', range(102, 125)),
-	createSpellAction('Summon', 'Summoner', range(55, 81)),
-	createSpellAction('MagiTech', 'MagiTech', {132, 133, 134, 135, 136, 137, 138, 139}),
+	createSpellSkill('Black Magic', 'BlackMage', range(1,24)),
+	createSpellSkill('Grey Magic', 'Oracle', {26, 30, 31, 32, 33, 35, 37, 39, 40, 41, 42, 45}),
+	createSpellSkill('Time Magic', 'Time Mage', {27, 28, 34, 36, 43, 44}),
+	createSpellSkill('White Magic', 'WhiteMage', {25, 29, 38, 46, 47, 48, 49, 50, 51, 52, 53, 54}),
+	createSpellSkill('SwdTech', 'Samurai', range(87, 93)),-- TODO - missing the last swdtech, "Cleave"
+	createSpellSkill('Blitz', 'Monk', range(94, 101)),
+	createSpellSkill('Blue Magic', 'BlueMage', range(140, 165)),
+	createSpellSkill('Luck', 'Gambler', {126, 127, 128, 129, 130, 131, 255}),
+	createSpellSkill('Dance', 'Dancer', range(102, 125)),
+	createSpellSkill('Summon', 'Summoner', range(55, 81)),
+	createSpellSkill('MagiTech', 'MagiTech', {132, 133, 134, 135, 136, 137, 138, 139}),
 
 	{
 		-- er ... need more callbacks: "Morph" goes to "Revert" when you have the attribute set
@@ -873,7 +873,7 @@ actions = table{
 			end
 			return self.name
 		end;
-		performAction = function(self, args)
+		performSkill = function(self, args)
 			if args.unit:hasAttribute(attributeClasses.Morph) then
 				args.unit:removeAttribute(attributeClasses.Morph)
 			else
@@ -885,18 +885,18 @@ actions = table{
 		name = 'Throw';
 		job = 'Ninja';
 		type = 'active';
-		subactions = table.mapi(table.filter(items, function(item)
+		subskills = table.mapi(table.filter(items, function(item)
 			return item.throwable
-		end), createSubActionForItem);
-		canUseSubAction = canUseSubActionItem;
+		end), createSubSkillForItem);
+		canUseSubSkill = canUseSubSkillItem;
 		getTargetRange = function(self, args)
 			return {args.unit:stat'move', args.unit:stat'jump'}
 		end;
-		getTargetArea = function(self, args) return items[args.subaction].area or {0,1} end;
-		performAction = function(self, args)
+		getTargetArea = function(self, args) return items[args.subskill].area or {0,1} end;
+		performSkill = function(self, args)
 			args.battle:runAnimation(args.unit, 'handsup')
 			for _,defender in ipairs(unitsAtTilePos(args.battle, args.tile)) do
-				calc:physAttackWithWeapon(defender, args.unit, items[args.subaction])
+				calc:physAttackWithWeapon(defender, args.unit, items[args.subskill])
 			end
 		end;
 	},
@@ -905,16 +905,16 @@ actions = table{
 		name = 'Tools';
 		job = 'Engineer';
 		type = 'active';
-		subactions = table.mapi(table.filter(items, function(item)
+		subskills = table.mapi(table.filter(items, function(item)
 			return item.type == 'tool'
-		end), createSubActionForItem);
-		canUseSubAction = canUseSubActionItem;
-		getTargetRange = function(self, args) return items[args.subaction].range end;
-		getTargetArea = function(self, args) return items[args.subaction].area or {3,2} end;
-		performAction = function(self, args)
+		end), createSubSkillForItem);
+		canUseSubSkill = canUseSubSkillItem;
+		getTargetRange = function(self, args) return items[args.subskill].range end;
+		getTargetArea = function(self, args) return items[args.subskill].area or {3,2} end;
+		performSkill = function(self, args)
 			args.battle:runAnimation(args.unit, 'attack')
 			for _,defender in ipairs(unitsAtTilePos(args.battle, args.tile)) do
-				calc:physAttackWithWeapon(defender, args.unit, items[args.subaction])
+				calc:physAttackWithWeapon(defender, args.unit, items[args.subskill])
 			end
 		end
 	},
@@ -923,7 +923,7 @@ actions = table{
 		type = 'active';
 		getTargetRange = function(self, args) return {3,3} end;
 		getTargetArea = function(self, args) return {2,2} end;
-		performAction = function(self, args)
+		performSkill = function(self, args)
 			local area = self:getTargetArea()
 			-- TODO where is calcRangeTiles?
 			local tiles = args.battle:calcRangeTiles(args.tile, area[1], area[2])
@@ -944,7 +944,7 @@ actions = table{
 		type = 'active';
 		-- make sure the horz range here lines up with the horz range in Attributes.Runic
 		getTargetArea = function(self, args) return {2,99} end;
-		performAction = function(self, args)
+		performSkill = function(self, args)
 			args.unit:setAttribute(attributeClasses.Runic)
 		end;
 	},
@@ -953,7 +953,7 @@ actions = table{
 		type = 'active';
 	},
 
-	-- passive actions
+	-- passive skills
 
 	{
 		name = 'Two Swords';
@@ -1036,13 +1036,13 @@ actions = table{
 	mithril glove / safe-on-low : tank of some sort
 	(czarina ring is safe and shell on low hp)
 
-	blizzard orb	\_ modifiers to berzerker's action : berzerker
+	blizzard orb	\_ modifiers to berzerker's skill : berzerker
 	rage ring		/
 
 	--]]
-}:mapi(|cl| Action:subclass(cl))
+}:mapi(|cl| Skill:subclass(cl))
 	:setmetatable(nil)
 
-for _,action in ipairs(actions) do
-	actions[action!.name] = action
+for _,skill in ipairs(skills) do
+	skills[skill!.name] = skill
 end

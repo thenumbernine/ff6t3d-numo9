@@ -1,68 +1,103 @@
 -- Unit = Entity that has battles, stats, etc
 
-local sizes=table{
-	'tiny',
-	'small',
-	'medium',
-	'large',
-	'giant',
-	'super',
+local function setUnion(a,b)
+	c = table(a)
+	for i=1,#b do
+		local v = b[i]
+		if not c:find(v) then
+			c:insert(v)
+		end
+	end
+	return c
+end
+
+local function setSubtract(a,b)
+	local c = table(a)
+	for i=1,#b do
+		c:removeObject(b[i])
+	end
+	return c
+end
+
+local function setIntersect(a,b)
+	local c = table()
+	for i=1,#a do
+		local v = a[i]
+		if not b:find(v) then c:insert(v) end
+	end
+	return c
+end
+
+local elements = table{
+	"fire",
+	"ice",
+	"thunder",
+	"poison",
+	"wind",
+	"pearl",
+	"earth",
+	"water",
 }
 
-local elements=string.split(string.trim[[
-water
-frost
-fire
-earth
-]], '\n')
-
-local modifiers=string.split(string.trim[[
-mud
-great
-humanoid
-beast
-arachnid
-demon
-undead
-bone
-magic
-were
-sea
-]], '\n')
+local equipFieldIsHands = {
+	equipLHand = 1,
+	equipRHand = 1,
+}
+local equipHands = table{'equipLHand', 'equipRHand'}
+local equipOtherHands = {
+	equipLHand = 'equipRHand',
+	equipRHand = 'equipLHand',
+}
 
 Unit = Entity:subclass()
 Unit.name='Unit'
 
 -- TODO just make this a subclass test
 Unit.canBattle=true
+Unit.solid = true
+Unit.attackable = true
+Unit.walkSpeed  =  7
 
+-- stats init value (TODO baseline? per job? idk?)
 Unit.chargeTime = 0
 Unit.level = 0
 Unit.exp = 0
+Unit.expForLevelUp = 0
+Unit.hp = 0
+Unit.mp = 0
 Unit.hpMax = 50
-Unit.move = 3.5
+Unit.mpMax = 0
 Unit.speed = 7
-Unit.physPower = 10
-Unit.physDefense = 10
+Unit.move = 3
+Unit.jump = 3
 Unit.hitChance = 75
+Unit.vigor = 0
+Unit.stamina = 0
+Unit.physPower = 10
+Unit.magicPower = 0
+Unit.physDefense = 10
+Unit.magicDefense = 0
 Unit.physEvade = 5
-Unit.walkSpeed  =  7
+Unit.magicEvade = 0
+
+-- later i'll sort out leveling up
 Unit.speedLevelUpRange = vec2(0, .1)
 Unit.physPowerLevelUpRange = vec2(0, 1)
 Unit.physDefenseLevelUpRange = vec2(0, 1)
 Unit.hitChanceLevelUpRange = vec2(0, 1)
 Unit.physEvadeLevelUpRange = vec2(0,1)
-Unit.solid = true
-Unit.attackable = true
-Unit.statFields = {
+
+Unit.statFields = table{
 	'level',
 	'exp',				-- dont use stat, get explicitly and set with addExp
 	'expForLevelUp',
 	'hp',				-- dont use stat, get explicitly
 	'mp',				-- dont use stat, get explicitly
+	'hpMax',
+	'mpMax',
+	'speed',
 	'move',
 	'jump',
-
 	'hitChance',	-- empty weapon base value 200
 	'vigor',
 	'stamina',
@@ -72,11 +107,11 @@ Unit.statFields = {
 	'magicDefense',
 	'physEvade',
 	'magicEvade',
-	'hpMax',
-	'mpMax',
-	'speed',
 }
-Unit.equipFields = {
+Unit.statFieldSet = Unit.statFields:mapi(|field| (true, field)):setmetatable(nil)
+Unit.statWindowFields = table(Unit.statFields)
+
+Unit.equipFields = table{
 	'equipLHand',
 	'equipRHand',
 	'equipHead',
@@ -86,22 +121,21 @@ Unit.equipFields = {
 	'equipEsper',
 }
 
-Unit.statWindowFields = table(Unit.statFields)
-
-Unit.skillFields = {
+Unit.skillFields = table{
 	'skillCommand',
-	'skillPassive1',
-	'skillPassive2',
-	'skillPassive3',
+	'skillPassive1',	-- Reaction
+	'skillPassive2',	-- Support
+	'skillPassive3',	-- Movement
 }
 
-Unit.actionTypeForSkillField = {
-	skillCommand = 'active',
-	skillPassive1 = 'passive',
-	skillPassive2 = 'passive',
-	skillPassive3 = 'passive',
-}
+-- equippable skill fields + job primary skill
+Unit.allSkillFields = table{
+	'skillPrimary'
+}:append(Unit.skillFields)
 
+Unit.genders = table{'male', 'female', 'monster'}
+
+-- TODO hmm monsters ...
 Unit.speciesType = table{
 	{name='Spider', bodyType='arachnid', size='tiny', weight=.1},
 	{name='Snake', bodyType='reptile', size='small', weight=.5},
@@ -158,89 +192,60 @@ Unit.init=|:,args|do
 			end
 		end
 	end
+
+	self.gender = args.gender or Unit.genders:pickRandom()
 	
 	setFieldsByRange(self,self.statFields)
 
 	if args.army then
 		args.army:addEnt(self)
 	end
-	
-	do
-		local job = args.job
-		if type(job) == 'string' then job = jobs[job] end
-		if not job then job = jobs.Imp or jobs.Squire end		-- default. TODO - monster job maybe?
-		self.job = job
-		self.sprite = args.sprite or job.sprite or 'merchant'
-	end
-	
-	self.jobStats = table()			-- TODO netfield.  also, see mod/ff6/jobs.lua for how this works
-	for _,job in ipairs(jobs) do	-- TODO only instanciate jobs that are unlocked?
-		local srcInfo = {}
-		if args.jobStats then srcInfo = args.jobStats[job.name] or {} end
-		self.jobStats[job.name] = {}
-		self.jobStats[job.name].level = srcInfo.level or 0
-		self.jobStats[job.name].jpThisLevel = srcInfo.jpThisLevel or 0
-		self.jobStats[job.name].jpAvailable = srcInfo.jpAvailable or 0
-		self.jobStats[job.name].skills = table()
-		if srcInfo.skills then
-			for _,action in ipairs(job.actions) do
-				if action.subactions then
-					for _,subaction in ipairs(action.subactions) do
-						self.jobStats[job.name].skills[action.name..'/'..subaction.name] = srcInfo.skills[action.name..'/'..subaction.name]
-					end
-				else
-					self.jobStats[job.name].skills[action.name] = srcInfo.skills[action.name]
-				end
-			end
-		end
-	end
-	
-	for _,skillField in ipairs(self.skillFields) do
-		local skill = args[skillField]
-		if type(skill) == 'string' then
-			self[skillField] = assert.index(actions, skill, "failed to find skill")
-		elseif type(skill) == 'table' then
-			assert(table.find(actions, skill), "failed to find skill "..tostring(skill))
-		elseif type(skill) ~= 'nil' then
-			error("don't know what to do with field "..skillField.." skill "..tostring(skill))
-		end
-	end
 
-	self.hp = self:stat'hpMax'
-	self.mp = self:stat'mpMax'
-
-	for _,field in ipairs(self.statFields) do
-		if field ~= 'level' and field ~= 'exp' and field ~= 'expForLevelUp' then
-			if args[field] then
-				self[field] = args[field]
-			end
-			if not self[field] then
-				--print("didn't get a base value for field "..field)
-				self[field] = 0
-			end
-		end
-	end
-
-	-- equipment looks at attributes, so make sure this is set before setting equipment
+	self.chargeActions = table()
 	self.attributes = table()
 	self:setAttributes(args.attributes)
-	
+
+	self.jobInfo = args.jobInfo or {}
+	self.skillsUnlocked = args.skillsUnlocked or {}
+	self:prepJobInfos()
+
+	self.job = args.job or 'Knight'
+	if type(self.job) == 'string' then self.job = jobs[self.job] end
+	assert.is(self.job, Job)
+	self:setJob(self.job)
+
+	for _,field in ipairs(self.skillFields) do
+		local skillName = args[field]
+		if skillName then
+			self[field] = assert(skills[skillName])
+		end
+	end
+
+	-- what if equipment requires a specific order to equip?
+	-- first set all, then setEquip them later
 	for _,field in ipairs(self.equipFields) do
-		local value = args[field]
-		if value then
-			if type(value) == 'string' then
-				self:setEquip(field, items[value])
-			elseif type(value) == 'table' then
-				self:setEquip(field, value)
+		local itemName = args[field]
+		if itemName then
+			local item = items[itemName]
+			if not item then
+				print("can't find item "..tostring(itemName))
 			else
-				error("tried to set equipment field "..field.." to type "..type(value).." value "..tostring(value))
+				self[field] = item
 			end
 		end
 	end
-	
-	self.level = 0
-	self.expForLevelUp = 0
-	self.exp = 0
+	for _,field in ipairs(self.equipFields) do
+		local item = self[field]
+		if item then
+			self[field] = nil
+			if not self:canEquip(field, item) then
+				print("failed to re-equip item "..item.name.." upon init")
+			else
+				-- hmm ... if this successively disequips something else ... then the player will get money back
+				self:setEquip(field, item)
+			end
+		end
+	end
 	
 --[[ give initial level ups
 	local level = args.level or 0
@@ -253,8 +258,11 @@ Unit.init=|:,args|do
 	self:addExp(0)
 
 	-- battle
-	self.chargeTime = 0
 	self.attributeTicks = 0
+
+	self:setHP(self:stat'hpMax')
+	self.mp = self:stat'mpMax'
+	self.chargeTime = 100
 
 	self.walking = false
 	Unit.super.init(self, args)
@@ -268,72 +276,6 @@ Unit.delete = |:|do
 	Unit.super.delete(self)
 end
 
---[[
-helper for Unit:getStat()
-fv:
-	statField
-	value (written if possible)
---]]
-function Unit:getStatInitValue(fv)
-	fv.value = self[fv.statField]
-end
-
---[[
-fv:
-	statField
-	value
-	valueType
-	accumValue
-	accumValueType
-if this comes from the equipment accum:
-	equipField
-	equip
---]]
-function Unit:getStatAccumNumber(fv)
-	fv.value = (fv.value or 0) + fv.accumValue
-end
-
--- by default stats init at zero and accumulate with +
--- but this allows that to be changed
---[[
-fv:
-	statField
-	value
-	valueType
-	accumValue
-	accumValueType
-if this comes from the equipment accum:
-	equipField
-	equip
---]]
-function Unit:getStatAccum(fv)
-	fv.accumValueType = type(fv.accumValue)
-	if fv.accumValue ~= nil then
-		if fv.value == nil then
-			fv.value = fv.accumValue
-			fv.valueType = fv.accumValueType
-		else
-			assert.eq(fv.valueType, fv.accumValueType)
-			if fv.valueType == 'number' then
-				self:getStatAccumNumber(fv)
-			elseif fv.valueType == 'boolean' then
-				fv.value = fv.value or fv.accumValue
-			elseif fv.valueType == 'table' then
-				fv.value = Set.union(fv.value or {}, fv.accumValue)
-			else
-				error('got an unknown stat value type '..tostring(fv.valueType))
-			end
-		end
-	end
-end
-
---[[
-fv:
-	statField
-	value
-	valueType
---]]
-function Unit:getStatPostAccum(fv) end
 
 --[[
 returns a player's current stat
@@ -344,59 +286,76 @@ it accumulates it with the player's field and all their equipment's fields
 if it's in the 'statFields' list above then it gets cast it as a number
 last there's a tiny hack for getting physPower when no weapon is equipped
 --]]
-function Unit:stat(statField)
-	local fv = {
-		statField = statField,
-	}
+function Unit:stat(field)
+	local value
 
-	self:getStatInitValue(fv)
-	fv.valueType = type(fv.value)
-	
-	for _,equipField in ipairs(self.equipFields) do
-		fv.equipField = equipField
-		fv.equip = self[equipField]
-		if fv.equip then
-			fv.accumValue = fv.equip[fv.statField]
-			Unit:getStatAccum(fv)
+	if field:sub(1,8) == 'elements' 
+	--or field == 'equipFields' 
+	then
+		value = table(self[field])
+	elseif field == 'undead' 
+	or field == 'preventBreak'
+	or field == 'hidden'
+	then
+		value = false
+	else
+		if not self.statFieldSet[field] then
+			error("Unit:stat got an unknown field: "..tostring(field))
+		end
+		value = self[field]
+	end
+	if value == nil then
+		error("failed to find value for field "..tostring(field))
+	end
+
+	local sources = table()
+
+	if self.job then sources:insert(self.job) end
+
+	do -- if field ~= 'equipFields' then	-- recursive call ... lets say equipment can't modify equipment so this isn't recursive.  all I was planning was 'race'
+		for _,equipField in ipairs(self.equipFields) do	
+			local equip = self[equipField]
+			if equip then
+				if not self:hasAttribute('Disable '..equipField:sub(6)) then
+					sources:insert(equip)
+				end
+			end
 		end
 	end
-	-- clear temp state vars
-	fv.equipField = nil
-	fv.equip = nil
-	fv.accumValue = nil
-	fv.accumValueType = nil
-	
-	-- runs after accum'ing equpiment, but before permuting via attributes
-	self:getStatPostAccum(fv)
-	
-	--[[
-	TODO
-	give equipment a default permute function that adds any like member vars
-	then allow override, thus removing the separate loop above
-	--]]
-	-- special case: any 'raise whatever' bitflags on any equipment
-	-- should 'baseValue' be the value from all equip before any modifiers?
-	-- or should it be the value of the char before equip?
-	local baseValue = fv.value
-	for _,equipField in ipairs(self.equipFields) do
-		local equip = self[equipField]
-		if equip and equip.calcUnitStat then
-			-- option to return 'nil' and opt out of modification
-			fv.value = equip:calcUnitStat(fv.statField, fv.value, baseValue, self) or fv.value
+
+	sources:append(self:getAllSkills())
+	sources:append(self.attributes)
+
+	for i=1,#sources do
+		local src = sources[i]
+		local srcValue = src[field]
+		if srcValue ~= nil then
+			if type(srcValue) ~= type(value) then
+				print("for field "..field)
+				print("srcValue is "..srcValue.." type "..type(srcValue))
+				print("value is "..value.." type "..type(value))
+				error("and they don't match")
+			end
+			if type(value) == 'number' then
+				value = value + srcValue
+			elseif type(value) == 'boolean' then
+				value = value or srcValue
+			elseif type(value) == 'table' then
+				value = setUnion(value, srcValue)
+			end
+		end
+
+		local modifyFunc = src[field..'Modifier']
+		if modifyFunc then
+			value = modifyFunc(src, value, unit)
 		end
 	end
-	
-	-- apply attribute modifiers
-	-- Unit.getAttributeMethodModifier only works with numbers.
-	-- value will be set to the unit's stat value by default.
-	-- for all Unit.statFields entries we'll already have a number
-	-- so if it's a foreign stat (like the flags I'm slowly removing) then it might have a non-number, 
-	-- but we can ignore this for such fields
-	if type(fv.value) == 'number' then
-		fv.value = self:getAttributeMethodModifier{method='modifyStat', value=fv.value, field=fv.statField}
+
+	if type(value) == 'number' then
+		value = math.floor(value)
 	end
-	
-	return fv.value
+
+	return value
 end
 
 
@@ -412,7 +371,6 @@ Unit.addExp = |:,exp|do
 	end
 
 	exp = math.floor(exp)
---log(self.name..' got '..exp..' experience')
 	self.exp = self.exp + exp
 	local oldLevel = self.level
 	self.level = 10 * math.log(self.exp + 1) / math.log(1.1) + 1
@@ -427,7 +385,6 @@ Unit.addExp = |:,exp|do
 				end
 			end
 		end
---log(self.name..' is now at level '..math.floor(self.level))
 	end
 end
 
@@ -435,54 +392,60 @@ Unit.getExpGiven=|:|do
 	return self.level
 end
 
+
 ------------------ attributes
 
+
+function Unit:checkAttributes()
+	self:removeAttributes(self:getPermAttributesImmune())
+	local permAttrs = self:getPermAttributes()
+	local attrs = self.attributes:mapi(function(attr) return attr.name end)
+	local newAttrs = setSubtract(permAttrs, attrs)
+	self:setAttributes(newAttrs)
+end
+
+
 --[[
-returns a set of all names of all attribute immunities by equipment and actions
+returns a set of all names of all attribute immunities by equipment and skills
 --]]
 function Unit:getPermAttributesImmune()
-	local attrsImmune = Set()
-	for _,field in ipairs(Unit.equipFields) do
-		local item = self[field]
-		if item and item.attributesImmune and #item.attributesImmune > 0 then
-			attrsImmune = attrsImmune + Set(item.attributesImmune)
+	local attrsImmune = table()
+	for _,equipField in ipairs(self.equipFields) do
+		local item = self[equipField]
+		if item and item.attributesImmune then
+			for j=1,#item.attributesImmune do
+				attrsImmune:insertUnique(item.attributesImmune[j])
+			end
 		end
 	end
-	for _,field in ipairs(Unit.skillFields) do
-		local action = self[field]
-		if action and action.attributesImmune and #action.attributesImmune > 0 then
-			attrsImmune = attrsImmune + Set(action.attributesImmune)
+	local entSkills = self:getAllSkills()
+	for i=1,#entSkills do
+		local skill = entSkills[i]
+		if skill.attributesImmune then
+			for j=1,#skill.attributesImmune do
+				attrsImmune:insertUnique(skill.attributesImmune[j])
+			end
 		end
 	end
 	return attrsImmune
 end
 
 --[[
-returns a set of all attributes given by equipment and actions
+returns a set of all attributes given by equipment and skills
 precedence is (a) first collect all given attrs (b) next clear all immunities
 --]]
 function Unit:getPermAttributes()
-	
-	local attrsGiven = Set()
-	
-	-- add attributes:
-	
-	for _,field in ipairs(Unit.equipFields) do
-		local item = self[field]
-		if item and item.attributes and #item.attributes > 0 then
-			attrsGiven = attrsGiven + Set(item.attributes)
+	local attrsGiven = table()
+	local attrSources = self.equipFields:mapi(function(equipField)
+		return self[equipField]
+	end):append(self:getAllSkills())
+	for i=1,#attrSources do
+		local attrSource = attrSources[i]
+		if attrSource and attrSource.attributes and #attrSource.attributes > 0 then
+			attrsGiven = setUnion(attrsGiven, attrSource.attributes)
 		end
 	end
-	for _,field in ipairs(Unit.skillFields) do
-		local action = self[field]
-		if action and action.attributes and #action.attributes > 0 then
-			attrsGiven = attrsGiven + Set(action.attributes)
-		end
-	end
-	
-	-- remove attributesImmune:
-	
-	return attrsGiven - self:getPermAttributesImmune()
+	return setSubtract(attrsGiven, self:getPermAttributesImmune())
 end
 
 -- get a single attribute
@@ -546,7 +509,6 @@ function Unit:removeAttribute(attributeClass)
 end
 
 function Unit:removeAttributes(attributes)
-	log('Unit:removeAttributes', table.unpack(attributes or {}))
 	if not attributes then return end
 	for _,attribute in ipairs(attributes) do
 		self:removeAttribute(attribute)
@@ -594,19 +556,10 @@ function Unit:setAttributes(attributes)
 end
 
 function Unit:checkAttributes()
-	-- remove any possible new attribute immunities
 	self:removeAttributes(self:getPermAttributesImmune())
-	
-	-- get the new perms
 	local permAttrs = self:getPermAttributes()
-	
-	-- get our current set
-	local attrs = Set(self.attributes:mapi(function(attr) return attr.name end))
-	
-	-- subtract out the current set from the perms
-	local newAttrs = permAttrs - attrs
-	
-	-- create whatever's left
+	local attrs = self.attributes:mapi(function(attr) return attr.name end)
+	local newAttrs = setSubtract(permAttrs, attrs)
 	self:setAttributes(newAttrs)
 end
 
@@ -689,105 +642,145 @@ function Unit:hasEquip(equipName)
 end
 
 function Unit:canEquip(field, item)
-	assert(table.find(self.equipFields, field))
-	if not item then return true end
+trace('trying to equip', item and item.name, 'type', item and item.type, 'on', field)
+	if not self.equipFields:find(field) then
+		error("tried to set equip on bad field"..tostring(field))
+	end
 
-	-- field compat
-	if item.type == 'shield' then
-		if field == 'equipLHand' then
-			if self.equipRHand and self.equipRHand.type == 'shield' then return false end
-		elseif field == 'equipRHand' then
-			if self.equipLHand and self.equipLHand.type == 'shield' then return false end
-		else
-			return false
-		end
-	elseif item.type == 'weapon' then
-		if self:stat'holdOneWeaponWithTwoHands' then		-- TODO move to mod/ff6/unit.lua
-			if not item.twoHands then return false end
-		
-			if field == 'equipLHand' then
-				if self.equipRHand then return false end
-			elseif field == 'equipRHand' then
-				if self.equipLHand then return false end
-			else
-				return false
-			end
-		elseif not self:hasAttribute('TwoSwords') then
-			if field == 'equipLHand' then
-				if self.equipRHand and self.equipRHand.type == 'weapon' then return false end
-			elseif field == 'equipRHand' then
-				if self.equipLHand and self.equipLHand.type == 'weapon' then return false end
-			else
-				return false
-			end
-		else
-			if field ~= 'equipLHand' and field ~= 'equipRHand' then return false end
-		end
-	elseif item.type == 'helmet' then
-		if field ~= 'equipHead' then return false end
-	elseif item.type == 'armor' then
-		if field ~= 'equipBody' then return false end
-	elseif item.type == 'relic' then
-		if field ~= 'equipRelic1' and field ~= 'equipRelic2' then return false end
-	elseif item.type == 'esper' then
-		if field ~= 'equipEsper' then return false end
-	else
+	if not item then
+trace('can always equip nothing')		
+		return true 
+	end
+
+	if item.femalesOnly and self.gender ~= 'female' then
+trace("can't equip femalesOnly on a non-female")
 		return false
 	end
 	
-	if self:stat'canEquipMeritAwardCompat' and item.meritAward then return true end
+	if item.type == 'Shield' then
+trace("trying to equip "..item.type.."...")
+		if not equipFieldIsHands[field] then 
+trace('..field', field,' is not hands -- failing')			
+			return false 
+		end
+		local otherhand = equipOtherHands![field]
+trace('other hand', otherhand)
+		if self[otherhand] 
+		and (
+			self[otherhand].type == 'Shield' 
+			or self[otherhand].bothHandsOnly
+		) then 
+trace("other hand has Shield or bothHandsOnly -- failing")			
+			return false
+		end
+	elseif item.type == 'Weapon' then
+trace("trying to equip "..item.type.."...")
+		if not equipFieldIsHands[field] then 
+trace("...field", field, "is not hands -- failing")			
+			return false 
+		end
+		local otherhand = assert(equipOtherHands[field])
+trace('other hand', otherhand)
+		if self[otherhand] and self[otherhand].bothHandsOnly then
+trace("other hand is bothHandsOnly -- failing")			
+			return false
+		end
+		if not self:hasSkill('Two Swords') then
+			if self[otherhand] 
+			and self[otherhand].type == 'Weapon' 
+			then
+trace("can't equip two swords -- failing")		
+				return false
+			end
+		end
+	elseif item.type == 'Headgear' then
+trace("trying to equip "..item.type.."...")
+		if field ~= 'equipHead' then 
+trace("...field", field, "is not equipHead -- failing")			
+			return false 
+		end
+	elseif item.type == 'Body' then
+trace("trying to equip "..item.type.."...")
+		if field ~= 'equipBody' then 
+trace("...field", field, "is not equipBody -- failing")			
+			return false 
+		end
+	elseif item.type == 'Accessory' then
+trace("trying to equip "..item.type.."...")
+		if field ~= 'equipEsper' 
+		and field ~= 'equipRelic1'
+		and field ~= 'equipRelic2'
+		then 
+trace("...field", field, "is not equipEsper, equipRelic1, equipRelic2 -- failing")			
+			return false 
+		end
+	else
+trace("...failing for unkown item type", item.type)
+		return false
+	end
 	
-	if not item.jobsCanUse
-	or (item.jobsCanUse ~= 'any' and not table.find(item.jobsCanUse, self.job.name))
-	then return false end
-	
+trace("success!")
 	return true
 end
+
+-- usually I don't reflect stuff directly from Unit ...
+-- I did for the sake of setJob
+-- but this could be invoked by setSkill or setEquip
+function Unit:checkEquip()
+	local reflectCmds = {}
+	for _,equipField in ipairs(self.equipFields) do
+		local curEquip = self[equipField]
+		if curEquip and not self:canEquip(equipField, curEquip) then
+			self:setEquip(equipField, nil)
+			local entry, index = self.player:addItem(curEquip)
+			table.insert(reflectCmds, {'players', self.player.uid, 'units', self.player.units:find(self), equipField, {op='=', value=nil}})
+			table.insert(reflectCmds, {'players', self.player.uid, 'backpack', index, {op='=', value={item=entry.item.name, count=entry.count}}})
+		end
+	end
+	if #reflectCmds > 0 then
+		self.player.conn:reflect(reflectCmds)
+	end
+end
+
 
 --[[
 this does the raw setting of the field to the item, and adjusts attributes accordingly
 this does not move the previous item from the equip field to the inventory -- that has to be done separately
 --]]
 function Unit:setEquip(field, item)
-	assert(table.find(self.equipFields, field), "tried to equip unknown field "..tostring(field))
-	
+	if not self.equipFields:find(field) then
+		error("tried to set equip on bad field"..tostring(field))
+	end
+
 	local lastItem = self[field]
 	self[field] = nil
 	if lastItem then
-		-- remove any attributes that the prior equipment gave ... that no other equipments give ... 
 		if lastItem.attributes and #lastItem.attributes > 0 then
-			self:removeAttributes(Set(lastItem.attributes) - self:getPermAttributes())
+			self:removeAttributes(setSubtract(lastItem.attributes, self:getPermAttributes()))
 		end
-		-- give any attributes that our old immunities prevented that our new ones don't
 		if lastItem.attributesImmune and #lastItem.attributesImmune > 0 then
-			self:setAttributes(Set.intersect(lastItem.attributesImmune, self:getPermAttributesImmune()))
+			self:setAttributes(setIntersect(lastItem.attributesImmune, self:getPermAttributes()))
 		end
 	end
-	
-	-- directly set the equipment
-	-- don't worry about returning the old equipment to the inventory
-	-- whoever called this has to take care of that
+
 	self[field] = item
-	log('setting '..field..' to '..((item or {}).name or 'None'))
-	
-	-- and recalculate / remove compatibility of all other fields
-	-- these, if they are incompat, return to backpack
-	for i=#self.equipFields,1,-1 do	-- backwards to unequip shields before swords
-		local equipField = self.equipFields[i]
-		log('checking field '..equipField)
-		if self[equipField] then
-			local curEquip = self[equipField]
-			log('has item '..((curEquip or {}).name or 'None'))
-			
-			if not self:canEquip(equipField, curEquip) then
-				log("can't use "..equipField.." item "..((curEquip or {}).name or 'None').." -- unequipping")
-				self:setEquip(equipField, nil)
-				self.player:addItem(curEquip)
-			end
-		end
+
+	self:checkEquip()
+	self:checkAttributes()
+end
+
+function Unit:getAllSkills()
+	local unitSkills = table()
+	for _,field in ipairs(self.skillFields) do
+		local skill = self[field]
+		if skill then unitSkills:insert(skill) end
 	end
-	
-	self:checkAttributes()	-- this adds new ones
+	if self.job.primarySkill then
+		local skill = skills[self.job.primarySkill]
+		unitSkills:insert(skill)
+	end
+	-- duplicates possible?
+	return unitSkills:append(table.mapi(self.job.innateSkills or {}, function(skillName) return skills[skillName] end))
 end
 
 function Unit:hasSkill(skillName)
@@ -797,34 +790,111 @@ function Unit:hasSkill(skillName)
 	end
 end
 
-function Unit:setAction(field, action)
-	assert(table.find(Unit.skillFields, field))
-	
-	local lastAction = self[field]
+function Unit:setSkill(field, skill)
+	if not table.find(Unit.skillFields, field) then
+		error("Unit:setSkill got unknown field "..tostring(field))
+	end
+
+	local lastSkill = self[field]
 	self[field] = nil
-	if lastAction then
-		-- remove any attributes that the prior equipment gave ... that no other equipments give ... 
-		if lastAction.attributes and #lastAction.attributes > 0 then
-			self:removeAttributes(Set(lastAction.attributes) - self:getPermAttributes())
+
+	if lastSkill then
+		if lastSkill.attributes and #lastSkill.attributes > 0 then
+			self:removeAttributes(setSubtract(lastSkill.attributes, self:getPermAttributes()))
 		end
-		-- give any attributes that our old immunities prevented that our new ones don't
-		if lastAction.attributesImmune and #lastAction.attributesImmune > 0 then
-			self:setAttributes(Set.intersect(lastAction.attributesImmune, self:getPermAttributesImmune()))
+		if lastSkill.attributesImmune and #lastSkill.attributesImmune > 0 then
+			self:setAttributes(setIntersect(lastSkill.attributesImmune, self:getPermAttributes()))
 		end
 	end
-	
-	self[field] = action
+
+	self[field] = skill
+
+	self:checkEquip()
 	self:checkAttributes()
 end
 
 
+-- TODO spill over 1/4 jp here, or the calling function?
+function Unit:addJP(deltaJP, job)
+	assert(job)
+	assert(job.name)
+	local jobInfo = self:getJobInfo(job.name)
+	
+	-- used for buying
+	jobInfo.jp = jobInfo.jp + deltaJP
+
+	local jobOldLevel = getJobLevelForTotalJP(jobInfo.totalJP)
+
+	-- used for calculating level
+	jobInfo.totalJP = jobInfo.totalJP + deltaJP
+
+	local jobNewLevel = getJobLevelForTotalJP(jobInfo.totalJP)
+
+	-- and unlock any jobs that we now learned
+	if jobNewLevel > jobOldLevel then
+		self:prepJobInfos()
+	end
+end
+
+--[[
+make sure no-prereq jobs are added
+make sure prereq-fulfilled jobs are added
+TODO make sure teammate-unlocked jobs are added
+--]]
+function Unit:prepJobInfos()
+	for _,job in ipairs(jobs) do
+		if job.canRecruit
+		and job:prereqFulfilled(self)
+		-- TODO and any other unit has this jobInfo ...
+		then
+			self:getJobInfo(job.name).unlocked = true
+		end
+	end
+end
+
+function Unit:getJobInfo(jobName)
+	local jobInfo = self.jobInfo[jobName]
+	if not jobInfo then
+		local jp = math.random(100, 199)
+		jobInfo = {jp = jp, totalJP = jp}
+		self.jobInfo[jobName] = jobInfo
+	end
+	return jobInfo
+end
+
+function Unit:setHP(hp)
+	self.hp = hp
+	if self.hp == 0 then
+		for _,attr in ipairs(self.attributes) do
+			if attr.onDeath then attr:onDeath() end
+		end
+	end
+	self:resetSeq()
+end
+
+function Unit:resetSeq()
+	self.seq = nil
+	if self.hp == 0 then
+		self.seq = 'dead'
+	elseif self:isCritical() then
+		self.seq = 'hurt'
+	end
+end
+
+function Unit:checkReact()
+	return math.random(100) <= self:stat'brave'
+end
+
+function Unit:isCritical()
+	return self.hp <= self:stat'hpMax' / 6
+end
 
 -- TODO - unify attributes and equipment, and move this code into both
 function Unit:modifySpellCost(cost)
 	return self:getAttributeMethodModifier{method='modifySpellCost', value=cost or 0}
 end
 
--- currently only used by actions that are built around spells
+-- currently only used by skills that are built around spells
 function Unit:canUseSpell(spell)
 	local cost = self:modifySpellCost(spell.cost)		
 
@@ -1053,6 +1123,22 @@ Unit.die = |:|do
 	end
 end
 
+function Unit:setJob(job)
+	if type(job) == 'string' then 
+		local jobName = job
+		job = jobs[jobName]
+		if not job then
+			error("tried to set an unknown job "..tostring(jobName))
+		end
+	end
+	assert(job, "tried to set job to nil")
+	self.job = job
+	self.anim = anims[job.sprite]
+	
+	self:checkEquip()
+	self:checkAttributes()
+end
+
 Unit.beginBattle = |:,battle|do
 	self.battle = battle
 	self.chargeTime = 0
@@ -1088,7 +1174,7 @@ Unit.endTurn = |:|do
 	self.battle:endTurn()
 end
 
--- TODO use Actions
+-- TODO use Skills
 Unit.attackDir = |:,dirIndex|do
 	self.dirIndex = dirIndex
 	local attackPos = self.standPos + dirForIndex![dirIndex]
@@ -1110,7 +1196,6 @@ end
 
 Unit.attackTarget=|:,target|do
 	local hitChance = math.clamp(self:stat'hitChance' - target:stat'physEvade', 5, 100)
---log(self.name..' attacks '..target.name..' with a '..hitChance..'% chance to hit')
 	if math.random(100) > hitChance then
 		TextObj{
 			text = 'Miss',
@@ -1126,7 +1211,6 @@ end
 
 Unit.takeDamage=|:,dmg,inflicter|do
 	self.hp = math.max(self.hp - dmg, 0)
---log(self.name..' receives '..dmg..' dmg and is at '..self.hp..' hp')
 	TextObj{
 		text = tostring(dmg),
 		pos = self.pos,
@@ -1136,3 +1220,26 @@ Unit.takeDamage=|:,dmg,inflicter|do
 		self:die()
 	end
 end
+
+
+for i,field in ipairs(Unit.equipFields) do
+	local attribute = Attribute:subclass{
+		name = 'Disable '..field:sub(6),
+		field = field:sub(6),
+		duration = 12,
+	}
+	table.insert(attributeClasses, attribute)
+end
+
+for i=1,#elements do
+	local element = elements[i]
+	local attribute = Attribute:subclass{
+		name = 'Half'..element,
+		elementsHalf = {element},	
+		duration = 12,
+	}
+	table.insert(attributeClasses, attribute)
+end
+
+
+

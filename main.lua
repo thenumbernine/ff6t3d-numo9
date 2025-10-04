@@ -114,7 +114,7 @@ end
 --#include treasure.lua
 --#include items.lua
 --#include attributes.lua
---#include actions.lua
+--#include skills.lua
 --#include jobs.lua
 --#include monster.lua
 --#include ui.lua
@@ -143,7 +143,9 @@ end
 for i=1,5 do
 	local e = Monster{
 		standPos = findPos(),
-		army = Army{affiliation='evil'..math.random(4)},
+		army = Army{
+			affiliation = 'evil'..math.random(4),
+		},
 		anim = anims![1],
 	}
 end
@@ -165,9 +167,7 @@ for i=1,20 do
 		say = "Hello from #"..i,
 		army = Army{
 			affiliation = 'good',	-- TODO more affiliations than this, like teams
-			items = {
-				range(20):mapi(|| table.pickRandom(items)),
-			},
+			items = range(20):mapi(|| table.pickRandom(items)),
 		},
 	}
 end
@@ -178,6 +178,7 @@ onconnect=|connID|do
 	clients[connID] = client
 
 	client.army.affiliation = 'good'
+	client.army:addItems(range(20):mapi(|| table.pickRandom(items)))
 
 	Player{
 		standPos = findPos(),

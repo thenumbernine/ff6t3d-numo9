@@ -390,25 +390,14 @@ ItemWindow.chooseCursor = |:|do
 		local field = player.equipFields![client.equipWin.currentLine]
 		local equip = client.itemWin.items[client.itemWin.currentLine]
 		if player[field] == equip then
-			player[field] = nil
+			player:setEquip(field, nil)
 		else
-			player[field] = equip
+			player:setEquip(field, equip)
 		end
 		client.equipWin:setPos(vec2(3, 3))
 		client.equipWin:refresh()
 		client.itemWin:refresh(|item|do
-			return player:canEquip(item)
-			--[[
-			if item.equip ~= field then return false end
-			for _,p2 in ipairs(client.army.ents) do
-				if p2 ~= player then
-					for _,f2 in ipairs(p2.equipFields) do
-						if p2[f2] == item then return false end
-					end
-				end
-			end
-			return true
-			--]]
+			return player:canEquip(field, item)
 		end)
 		--client.itemWin:setPos(vec2(client.equipWin.border.max.x+1, client.equipWin.border.min.y))
 		--client.itemWin:setPos(vec2(client.equipWin.border.min.x, client.equipWin.border.max.y+1))
@@ -461,11 +450,14 @@ BattleWindow.refresh = |:|do
 		onSelect = || client:pushState(BattleMoveCmdState{client = client}),
 		disabled = || currentEnt.movesLeft == 0,
 	}
+	
+	-- TODO here 'Act' or insert its sub-actions here:
 	lines:insert{
 		text = 'Attack',
 		onSelect = || client:pushState(FightCmdState{client = client}),
 		disabled = || currentEnt.acted,
 	}
+	-- TODO make use-item a skill
 	lines:insert{
 		text = 'Use',
 		onSelect = || client:pushState(Client.ItemCmdState{client = client}),
@@ -707,15 +699,7 @@ Client.ChooseEquipCmdState.init = |:, args| do
 	local player = client.equipWin.player
 	local field = player.equipFields![client.equipWin.currentLine]
 	client.itemWin:refresh(|item|do
-		if item.equip ~= field then return false end
-		for _,p2 in ipairs(client.army.ents) do
-			if p2 ~= player then
-				for _,f2 in ipairs(p2.equipFields) do
-					if p2[f2] == item then return false end
-				end
-			end
-		end
-		return true
+		return player:canEquip(field, item)
 	end)
 	client.itemWin.currentLine = 1
 	if player[field] then
@@ -759,6 +743,8 @@ Client.ItemCmdState.init = |:,args| do
 		down = makeCmdWindowMoveCursor(|| client.itemWin),
 		left = cmdPopState,
 		a = {
+			-- TODO instead of use -> player -> item
+			-- how about the old fashioned item -> player (to use on)
 			name = 'Use',
 			exec = |cmd,client,ch|do
 				local player = client.itemWin.player
@@ -816,17 +802,42 @@ PlayerWindow = ClientBaseWindow:subclass()
 PlayerWindow.init = |:,args|do
 	PlayerWindow.super.init(self, args)
 	local client = self.client
+	local ent = args!.ent
 	self:setLines{
 		{
 			text = 'Equip',
 			onSelect = || client:pushState(Client.EquipCmdState{client = client}),
 		},
 		{
+			-- TODO instead of use -> player -> item
+			-- how about the old fashioned item -> player (to use on)
 			text = 'Use',
 			onSelect = || client:pushState(Client.ItemCmdState{client = client}),
 		},
 		{
-			text = 'Drop',
+			text = 'Job',
+			onSelect = || do
+				client:pushState(
+					Client.ChooseWindowCmdState{
+						client = client,
+						cancel = true,
+						win = Window{
+							pos = vec2(3,3),
+							lines = table.mapi(jobs, |job, i| {
+								text = tostring(job.name),
+								onSelect = ||do
+									ent:setJob(job)
+									client:popState()
+								end,
+							}),
+						}
+					}
+				)
+			end,
+		},
+		{
+			-- TODO move this into the item menu? or nah not at all?
+			text = 'Drop Item',
 			onSelect = || client:pushState(Client.DropItemCmdState{client = client}),
 		},
 	}
@@ -835,7 +846,10 @@ end
 local PlayerCmdState = CmdState:subclass()
 PlayerCmdState.init = |:, args| do
 	PlayerCmdState.super.init(self, args)
-	self.win = PlayerWindow{client = self.client}
+	self.win = PlayerWindow{
+		client = self.client,
+		ent = args!.ent,
+	}
 	self.win:setPos(vec2(
 		self.client.armyWin.border.min.x+1,
 		self.client.armyWin.border.min.y+1)
@@ -856,12 +870,19 @@ Client.ArmyCmdState = CmdState:subclass()
 Client.ArmyCmdState.init = |:,args|do
 	Client.ArmyCmdState.super.init(self, args)
 	local client = self.client
+	local openPlayerWin = ||do
+		local ent = client.army.ents[client.armyWin.currentLine]
+		return PlayerCmdState{
+			client = client,
+			ent = ent,
+		}
+	end
 	self.cmds = {
 		left = cmdPopState,
 		up = makeCmdWindowMoveCursor(|| client.armyWin),
 		down = makeCmdWindowMoveCursor(|| client.armyWin),
-		right = makeCmdPushState('Player', || PlayerCmdState{client = client}),
-		a = makeCmdPushState('Player', || PlayerCmdState{client = client}),
+		right = makeCmdPushState('Player', openPlayerWin),
+		a = makeCmdPushState('Player', openPlayerWin),
 	}
 	refreshWinPlayers(client)
 	client.statWin:refresh()
@@ -942,6 +963,7 @@ Client.ChooseWindowCmdState.init = |:, args| do
 		up = makeCmdWindowMoveCursor(|| self.win),
 		down = makeCmdWindowMoveCursor(|| self.win),
 		a = makeCmdWindowChooseCursor(|| self.win),
+		b = args.cancel and cmdPopState or nil,
 	}
 end
 Client.ChooseWindowCmdState.draw = |:, client|do
@@ -1245,11 +1267,11 @@ BattleMoveCmdState.onPickTile = |:, tile| do
 			local delta = dst - src
 			-- TODO path's pos's are standpos's ...
 			-- TODO fractional setStandPos. ..
+			ent:lookat(dst:unpack())
 			ent.pos = src + delta * frac
 			ent.pos.z += 1	-- TODO slopes ...
 			ent.pos.x = ent.pos.x + .5
 			ent.pos.y = ent.pos.y + .5
-			ent.dirIndex = math.floor(vec2(delta):angle() / (2 * math.pi) * 4 + .5) & 3
 			coroutine.yield()
 		end
 

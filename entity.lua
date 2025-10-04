@@ -189,6 +189,12 @@ Entity.setStandPos = |:,ix,iy,iz|do
 	self:setPos(vec3(x,y,z))
 end
 
+Entity.lookAt=|:,x,y|do
+	x -= self.pos.x
+	y -= self.pos.y
+	self.dirIndex = math.floor(math.atan2(y, x) / (2 * math.pi) * 4 + .5)
+end
+
 Entity.update = |:|do
 	if self.dead then
 		if self.battle and self.battle.currentEnt == self then
