@@ -1052,6 +1052,8 @@ Client.MainCmdState.update = |:|do
 		end
 	end
 
+	ent.seq = ent.walking and 'walk' or 'stand'
+
 	if ent.onground and btnp'b' then
 		ent.jumpTime = time()
 	end

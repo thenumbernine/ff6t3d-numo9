@@ -149,7 +149,6 @@ for i=1,5 do
 	local e = Treasure{
 		standPos = findPos(),
 		gold = math.random(100) + 10,
-		army = Army(),
 		pickupRandom = true,
 	}
 end

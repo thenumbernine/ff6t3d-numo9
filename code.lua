@@ -1,5 +1,5 @@
--- title = FFTRPG
--- saveid = fftrpg
+-- title = FF6T3D
+-- saveid = ff6t3d
 -- author = Chris Moore
 -- description = idk
 -- editTilemap.draw16Sprites = true

@@ -18,7 +18,7 @@ Potion.use=|:,who|do
 end
 
 local Equipment = Item:subclass{
-	init=|:,maxLevel|do
+	init = |:,maxLevel|do
 		assert(self.baseTypes, "tried to instanciate an equipment of type "..self.name.." with no basetypes")
 		local baseTypeOptions = table(self.baseTypes)
 		local modifierOptions = table(self.modifiers)
@@ -34,7 +34,7 @@ local Equipment = Item:subclass{
 		self.name = modifier.name
 		if self.name ~= '' then self.name = self.name..' ' end
 		self.name = self.name..baseType.name
-		for _,baseField in ipairs(Entity.statFields) do
+		for _,baseField in ipairs(Unit.statFields) do
 			if table.find(self.modifierFields, baseField) then
 				local field = baseField..'Range'
 				local range = vec2()
@@ -45,7 +45,7 @@ local Equipment = Item:subclass{
 				self[field] = range
 			end
 		end
-		setFieldsByRange(self,Entity.statFields)
+		setFieldsByRange(self, Unit.statFields)
 	end,
 }
 

@@ -2,15 +2,19 @@ Treasure = Entity:subclass()
 Treasure.name = 'Treasure'
 Treasure.solid = false
 Treasure.attackable = false
-Treasure.zOrder = -.5
 Treasure.anim = anims!.treasure
+
+-- TODO ... Unit is for battles ... Entity is for general ...
+-- what kind of ents have gold and items only?  Treasure ... and what else? meh?
+Treasure.gold = 0
 
 Treasure.init=|:,args|do
 	Treasure.super.init(self, args)
 	if args.gold then
-		self.army.gold = self.army.gold + tonumber(args.gold)
+		self.gold += tonumber(args.gold)
 	end
 	self.pickupRandom = args.pickupRandom
+	self.items = table(args.items)
 end
 
 -- TODO
@@ -21,24 +25,24 @@ Treasure.get=|:,who|do
 	if self.pickupRandom then
 		for i=1,math.random(3) do
 			local item = items[math.random(#items)]
-			self.army:addItem(item(who.level))
+			who.army:addItem(item(who.level))
 		end
 	end
 	local gottext = table()
-	if #self.army.items > 0 then
-		gottext:insert(self.army.items:map(|item|item.name):concat', ')
+	if #self.items > 0 then
+		gottext:insert(self.items:map(|item|item.name):concat', ')
 	end
-	if self.army.gold > 0 then
-		gottext:insert(self.army.gold..' gold')
+	if self.gold > 0 then
+		gottext:insert(self.gold..' gold')
 	end
 	if #gottext > 0 then
 		if who.army.client then
 			who.army.client:dialog(who.name..' got '..gottext:concat', ')
 		end
 	end
-	for _,item in ipairs(self.army.items) do
+	for _,item in ipairs(self.items) do
 		who.army:addItem(item)
 	end
-	who.army.gold = who.army.gold + self.army.gold
-	self.army:deleteAll()
+	who.army.gold += self.gold
+	self:delete()
 end
