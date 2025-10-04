@@ -53,8 +53,8 @@ Battle.getCurrentEnt=|:|do
 		while true do
 			local ent = self.ents[((self.index - 1) % #self.ents) + 1]
 			self.index = (self.index % #self.ents) + 1
-			ent.ct = math.min(ent.ct + ent:stat'speed', 100)
-			if ent.ct == 100 then
+			ent.chargeTime = math.min(ent.chargeTime + ent:stat'speed', 100)
+			if ent.chargeTime == 100 then
 				self.currentEnt = ent
 				ent:beginTurn()
 				break

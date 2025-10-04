@@ -138,7 +138,7 @@ pathSearchToPoint=|args|do
 end
 
 
--- TODO does Entity need all this? like ct, level, etc?
+-- TODO does Entity need all this? like chargeTime, level, etc?
 -- maybe move that to Unit?
 Entity = class()
 Entity.name = 'Entity'
@@ -237,7 +237,7 @@ Entity.walk = |:,dirIndex|do
 	if not stage:canStand(newStandPos:unpack()) then return end
 
 	for _,ent in ipairs(entsAtPos(newStandPos:unpack())) do
-		if ent.army.affiliation ~= self.army.affiliation
+		if (not ent.army or ent.army.affiliation ~= self.army.affiliation)
 		and ent.solid
 		then
 			return

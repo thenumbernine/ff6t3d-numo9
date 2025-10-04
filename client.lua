@@ -284,10 +284,10 @@ local shorthandStat = {
 	exp = 'Exp.',
 	hpMax = 'HP  ',
 	speed = 'Spd.',
-	attack = 'Atk.',
-	defense = 'Def.',
+	physPower = 'Atk.',
+	physDefense = 'Def.',
 	hitChance = 'Hit%',
-	evade = 'Ev.%',
+	physEvade = 'Ev.%',
 }
 StatWindow = ClientBaseWindow:subclass()
 StatWindow.noInteraction = true
@@ -334,10 +334,14 @@ StatWindow.refresh = |:,field,equip|do
 end
 
 local shorthandFields = {
-	weapon = '\132',
-	shield = '\141',
-	armor = '\143',
-	helmet = '\142',
+	equipLHand = '\132',
+	equipRHand = '\141',
+	equipBody = '\143',
+	equipHead = '\142',
+	equipRelic1 = '?',
+	equipRelic2 = '?',
+	equipEsper = '?',
+
 }
 EquipWindow = ClientBaseWindow:subclass()
 EquipWindow.refresh = |:|do
@@ -393,6 +397,8 @@ ItemWindow.chooseCursor = |:|do
 		client.equipWin:setPos(vec2(3, 3))
 		client.equipWin:refresh()
 		client.itemWin:refresh(|item|do
+			return player:canEquip(item)
+			--[[
 			if item.equip ~= field then return false end
 			for _,p2 in ipairs(client.army.ents) do
 				if p2 ~= player then
@@ -402,6 +408,7 @@ ItemWindow.chooseCursor = |:|do
 				end
 			end
 			return true
+			--]]
 		end)
 		--client.itemWin:setPos(vec2(client.equipWin.border.max.x+1, client.equipWin.border.min.y))
 		--client.itemWin:setPos(vec2(client.equipWin.border.min.x, client.equipWin.border.max.y+1))
@@ -414,20 +421,26 @@ ItemWindow.refresh = |:,filter|do
 	self.items = table()
 	for _,item in ipairs(self.client.army.items) do
 		local good = true
-		if filter then good = filter(item) end
+		if filter then
+			good = filter(item)
+		end
 		if good then
 			self.items:insert(item)
 			lines:insert(item.name)
 		end
 	end
+
 	for _,player in ipairs(self.client.army.ents) do
 		for _,field in ipairs(player.equipFields) do
 			if player[field] then
 				local index = self.items:find(player[field])
-				if index then lines[index] = lines[index] .. ' (E)' end
+				if index then
+					lines[index] = lines[index] .. ' (E)'
+				end
 			end
 		end
 	end
+
 	self:setLines(lines)
 end
 

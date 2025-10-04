@@ -13,6 +13,7 @@ local dt = 1/60
 math.randomseed(tstamp())
 
 --#include ext/class.lua
+--#include ext/range.lua
 --#include vec/vec2.lua
 --#include vec/box2.lua
 --#include vec/vec3.lua
@@ -112,6 +113,9 @@ end
 --#include player.lua
 --#include treasure.lua
 --#include items.lua
+--#include attributes.lua
+--#include actions.lua
+--#include jobs.lua
 --#include monster.lua
 --#include ui.lua
 --#include view.lua
@@ -149,7 +153,7 @@ for i=1,5 do
 	local e = Treasure{
 		standPos = findPos(),
 		gold = math.random(100) + 10,
-		pickupRandom = true,
+		items = {table.pickRandom(items)},
 	}
 end
 
@@ -161,6 +165,9 @@ for i=1,20 do
 		say = "Hello from #"..i,
 		army = Army{
 			affiliation = 'good',	-- TODO more affiliations than this, like teams
+			items = {
+				range(20):mapi(|| table.pickRandom(items)),
+			},
 		},
 	}
 end

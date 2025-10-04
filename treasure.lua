@@ -13,7 +13,6 @@ Treasure.init=|:,args|do
 	if args.gold then
 		self.gold += tonumber(args.gold)
 	end
-	self.pickupRandom = args.pickupRandom
 	self.items = table(args.items)
 end
 
@@ -22,12 +21,6 @@ end
 -- or should this be act-to-pickup?
 -- atm it is walk-to-pickup, but that is un-FF for outside of battle ... 
 Treasure.get=|:,who|do
-	if self.pickupRandom then
-		for i=1,math.random(3) do
-			local item = items[math.random(#items)]
-			who.army:addItem(item(who.level))
-		end
-	end
 	local gottext = table()
 	if #self.items > 0 then
 		gottext:insert(self.items:map(|item|item.name):concat', ')

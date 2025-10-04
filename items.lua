@@ -1,6 +1,9 @@
 local Item = class()
 Item.__lt=|a,b|((items:find(getmetatable(a)) or 0)<(items:find(getmetatable(b)) or 0))
 
+items = table()
+
+--[=[
 local Potion = Item:subclass()
 Potion.name = 'Potion'
 Potion.healRange = vec2(20,30)
@@ -140,16 +143,23 @@ Shield.baseTypes = {
 Shield.modifiers = defenseModifiers
 Shield.modifierFields = {'defense','evade'}
 
-items = table{
+items:append{
 	Potion,
 	Weapon,
 	Armor,
 	Helmet,
 	Shield,
 }
-
-for _,item in ipairs(items) do
-	items[assert(item.name)] = item
-end
+--]=]
 
 -- and TODO just merge with itemdb because meh
+--#include db/itemdb.lua
+items:append(ff6items():mapi(|itemDesc| do
+	Item:subclass(itemDesc)
+end))
+
+items:setmetatable(nil)
+
+for _,item in ipairs(items) do
+	items[item!.name] = item
+end
