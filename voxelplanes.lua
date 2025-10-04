@@ -13,4 +13,5 @@ voxelPlanes = {
 	[11] = {n=vec3(0, 0, 1), negDist=-0.5},
 	[12] = {n=vec3(0, 0, 1), negDist=0},
 	[13] = {n=vec3(0, 0, 1), negDist=0},
+	[14] = {n=vec3(nan, nan, nan), negDist=nan},
 }
