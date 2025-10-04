@@ -27,10 +27,34 @@ Vicks	Soldier				Soldier
 
 Job = class()
 
+Job.price = 1500
+
+-- TODO this isn't used ...
+function Job:getEquippableSkills()
+	local skills = table()
+	if self.primarySkill then skills:insert(self.primarySkill) end
+	if self.skills then
+		skills:append(self.skills)
+	end
+	return skills
+end
+
+function Job:prereqFulfilled(unit)
+	if self.prereq then
+		if not unit then return false end
+		for jobname, level in pairs(self.prereq) do
+			local jobInfo = unit.jobInfo[jobname]
+			if not jobInfo then return false end
+			if getJobLevelForTotalJP(jobInfo.totalJP) < level then return false end
+		end
+	end
+	return true
+end
+
 jobs = table{
 
 	-- phys
-	
+
 	{
 		name='Knight',
 		sprite = 'soldier',
@@ -77,9 +101,9 @@ jobs = table{
 		primarySkill = 'Shock';
 		skills = {'Raise Phys Damage', 'Raise Magic Damage'};
 	},
-	
+
 	-- alt
-	
+
 	{
 		name='Chemist',		-- merchant
 		sprite = 'merchant',
@@ -118,7 +142,7 @@ jobs = table{
 		sprite = 'gogo',
 		primarySkill = 'Mimic',
 	},
-	
+
 	-- magic
 
 	{
@@ -127,7 +151,7 @@ jobs = table{
 		primarySkill = 'Black Magic',
 	},
 	{
-		name='WhiteMage',	-- bannon
+		name='WhiteMage',	-- banon
 		sprite = 'banon',
 		primarySkill = 'White Magic',
 		skills = {'Health'},
@@ -149,9 +173,9 @@ jobs = table{
 		primarySkill = 'Summon';
 		skills = {'Spells Cost Half'};
 	},
-	
+
 	-- joke
-	
+
 	{
 		name='Imp',			-- imp
 		sprite = 'imp',
@@ -159,7 +183,7 @@ jobs = table{
 	},
 	{
 		name='Esper',		-- morphed terra
-		sprite = 'morphedTerra',
+		sprite = 'morphed_terra',
 		primarySkill = 'Morph',
 		skills = {'Spells Cost One'};
 	},

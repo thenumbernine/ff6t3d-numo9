@@ -39,8 +39,8 @@ threads = {
 		while i <= #self.threads do
 			local th = self.threads[i]
 			local res, err
-			if coroutine.status(th) == 'dead' then 
-				res, err = false, 'dead' 
+			if coroutine.status(th) == 'dead' then
+				res, err = false, 'dead'
 			else
 				res, err = coroutine.resume(th)
 				if not res then
@@ -133,7 +133,7 @@ battles = table()
 local findPos=||do
 	for try=1,100 do
 		local x,y,z = stage.standPos:pickRandom():unpack()
-		if #entsAtPos(x,y,z) == 0 then 
+		if #entsAtPos(x,y,z) == 0 then
 			return vec3(x,y,z)
 		end
 	end
@@ -160,10 +160,10 @@ for i=1,5 do
 end
 
 for i=1,20 do
-	local e = Player{
+	Player{
 		standPos = findPos(),
 		gold = math.random(10),
-		anim = anims[math.random(22)],
+		job = table.pickRandom(jobs),
 		say = "Hello from #"..i,
 		army = Army{
 			affiliation = 'good',	-- TODO more affiliations than this, like teams
@@ -180,11 +180,14 @@ onconnect=|connID|do
 	client.army.affiliation = 'good'
 	client.army:addItems(range(20):mapi(|| table.pickRandom(items)))
 
-	Player{
+	local player = Player{
 		standPos = findPos(),
 		army = client.army,
-		anim = anims[math.random(22)],
+		job = table.pickRandom(jobs),
 	}
+
+	assert.eq(player, player.army.leader)
+trace('created player with sprite', player.anim.name)
 end
 
 --[[

@@ -194,7 +194,7 @@ Unit.init=|:,args|do
 	end
 
 	self.gender = args.gender or Unit.genders:pickRandom()
-	
+
 	setFieldsByRange(self,self.statFields)
 
 	if args.army then
@@ -209,8 +209,7 @@ Unit.init=|:,args|do
 	self.skillsUnlocked = args.skillsUnlocked or {}
 	self:prepJobInfos()
 
-	self.job = args.job or 'Knight'
-	if type(self.job) == 'string' then self.job = jobs[self.job] end
+	self.job = args.job or jobs.Knight
 	assert.is(self.job, Job)
 	self:setJob(self.job)
 
@@ -246,7 +245,7 @@ Unit.init=|:,args|do
 			end
 		end
 	end
-	
+
 --[[ give initial level ups
 	local level = args.level or 0
 	self:setLevel(level)
@@ -254,7 +253,7 @@ Unit.init=|:,args|do
 --]]
 	self.exp = args.exp or 0
 	self.level = args.level or 0
-	
+
 	self:addExp(0)
 
 	-- battle
@@ -266,6 +265,18 @@ Unit.init=|:,args|do
 
 	self.walking = false
 	Unit.super.init(self, args)
+
+-- [[ cheat for now
+for _,job in ipairs(jobs) do
+	self:getJobInfo(job.name).unlocked = true
+--trace('job', job.name, 'has', #job.skills, 'skills')
+	for _,skill in ipairs(job.skills) do
+--trace('unlocking', skill!.name)
+		self.skillsUnlocked[skill!.name] = true
+	end
+end
+--]]
+
 end
 
 Unit.delete = |:|do
@@ -289,11 +300,11 @@ last there's a tiny hack for getting physPower when no weapon is equipped
 function Unit:stat(field)
 	local value
 
-	if field:sub(1,8) == 'elements' 
-	--or field == 'equipFields' 
+	if field:sub(1,8) == 'elements'
+	--or field == 'equipFields'
 	then
 		value = table(self[field])
-	elseif field == 'undead' 
+	elseif field == 'undead'
 	or field == 'preventBreak'
 	or field == 'hidden'
 	then
@@ -313,7 +324,7 @@ function Unit:stat(field)
 	if self.job then sources:insert(self.job) end
 
 	do -- if field ~= 'equipFields' then	-- recursive call ... lets say equipment can't modify equipment so this isn't recursive.  all I was planning was 'race'
-		for _,equipField in ipairs(self.equipFields) do	
+		for _,equipField in ipairs(self.equipFields) do
 			local equip = self[equipField]
 			if equip then
 				if not self:hasAttribute('Disable '..equipField:sub(6)) then
@@ -363,7 +374,7 @@ end
 
 Unit.addExp = |:,exp|do
 	assert(exp)
-	
+
 	exp = self:getAttributeMethodModifier{method='modifyExpGain', value=exp or 0}
 	for _,field in ipairs(self.equipFields) do
 		local equip = self[field]
@@ -492,9 +503,9 @@ function Unit:removeAttribute(attributeClass)
 	if not attributeClass then
 		return
 	end	-- silently fail if the attribute doesn't exist at all
-	
+
 	if #self.attributes > 0 then
-		
+
 		-- if the attribute to-be-removed isn't part of the permanent set ...
 		local permAttrs = self:getPermAttributes()
 		if not permAttrs:find(attributeClass.name) then
@@ -544,7 +555,7 @@ function Unit:setAttribute(attributeClass, ...)
 		self.attributes:insert(newAttribute)
 		return newAttribute
 	end
-	
+
 	return false, "failed to find attribute "..attributeClass.name
 end
 
@@ -599,7 +610,7 @@ end
 runs through all attribute methods of signature function(attribute, attributeHolder, value, baseValue, ...)
 if the attribute callback returns nil then the last value is used
 if a value is returned then it is passed through to the next attribute callback
-if the value returned is not a number then all subsequent attribute callbacks are ignored 
+if the value returned is not a number then all subsequent attribute callbacks are ignored
 
 args:
 	method = name of method to call
@@ -615,15 +626,15 @@ function Unit:getAttributeMethodModifier(args)
 	assert.type(args.value, 'number', "Unit.getAttributeMethodModifier only works with initial values as numbers.  for method "..methodName)
 	assert(not inUnitGetAttributeMethodModifier[methodName], "tried to enter Unit:getAttributeMethodModifier for "..methodName.." when we were already in it")
 	inUnitGetAttributeMethodModifier[methodName] = true
-	
+
 	args = table(args, {
 		unit = self;
 		baseValue = args.value;
 	})
 	self:getAttributeMethodModifierApply(args)
-	
+
 	inUnitGetAttributeMethodModifier[methodName] = nil
-	
+
 	return args.value
 end
 
@@ -648,77 +659,77 @@ trace('trying to equip', item and item.name, 'type', item and item.type, 'on', f
 	end
 
 	if not item then
-trace('can always equip nothing')		
-		return true 
+trace('can always equip nothing')
+		return true
 	end
 
 	if item.femalesOnly and self.gender ~= 'female' then
 trace("can't equip femalesOnly on a non-female")
 		return false
 	end
-	
+
 	if item.type == 'Shield' then
 trace("trying to equip "..item.type.."...")
-		if not equipFieldIsHands[field] then 
-trace('..field', field,' is not hands -- failing')			
-			return false 
+		if not equipFieldIsHands[field] then
+trace('..field', field,' is not hands -- failing')
+			return false
 		end
 		local otherhand = equipOtherHands![field]
 trace('other hand', otherhand)
-		if self[otherhand] 
+		if self[otherhand]
 		and (
-			self[otherhand].type == 'Shield' 
+			self[otherhand].type == 'Shield'
 			or self[otherhand].bothHandsOnly
-		) then 
-trace("other hand has Shield or bothHandsOnly -- failing")			
+		) then
+trace("other hand has Shield or bothHandsOnly -- failing")
 			return false
 		end
 	elseif item.type == 'Weapon' then
 trace("trying to equip "..item.type.."...")
-		if not equipFieldIsHands[field] then 
-trace("...field", field, "is not hands -- failing")			
-			return false 
+		if not equipFieldIsHands[field] then
+trace("...field", field, "is not hands -- failing")
+			return false
 		end
 		local otherhand = assert(equipOtherHands[field])
 trace('other hand', otherhand)
 		if self[otherhand] and self[otherhand].bothHandsOnly then
-trace("other hand is bothHandsOnly -- failing")			
+trace("other hand is bothHandsOnly -- failing")
 			return false
 		end
 		if not self:hasSkill('Two Swords') then
-			if self[otherhand] 
-			and self[otherhand].type == 'Weapon' 
+			if self[otherhand]
+			and self[otherhand].type == 'Weapon'
 			then
-trace("can't equip two swords -- failing")		
+trace("can't equip two swords -- failing")
 				return false
 			end
 		end
 	elseif item.type == 'Headgear' then
 trace("trying to equip "..item.type.."...")
-		if field ~= 'equipHead' then 
-trace("...field", field, "is not equipHead -- failing")			
-			return false 
+		if field ~= 'equipHead' then
+trace("...field", field, "is not equipHead -- failing")
+			return false
 		end
 	elseif item.type == 'Body' then
 trace("trying to equip "..item.type.."...")
-		if field ~= 'equipBody' then 
-trace("...field", field, "is not equipBody -- failing")			
-			return false 
+		if field ~= 'equipBody' then
+trace("...field", field, "is not equipBody -- failing")
+			return false
 		end
 	elseif item.type == 'Accessory' then
 trace("trying to equip "..item.type.."...")
-		if field ~= 'equipEsper' 
+		if field ~= 'equipEsper'
 		and field ~= 'equipRelic1'
 		and field ~= 'equipRelic2'
-		then 
-trace("...field", field, "is not equipEsper, equipRelic1, equipRelic2 -- failing")			
-			return false 
+		then
+trace("...field", field, "is not equipEsper, equipRelic1, equipRelic2 -- failing")
+			return false
 		end
 	else
 trace("...failing for unkown item type", item.type)
 		return false
 	end
-	
+
 trace("success!")
 	return true
 end
@@ -790,6 +801,17 @@ function Unit:hasSkill(skillName)
 	end
 end
 
+-- same idea as 'canEquip' (rename to canSetEquip? meh?)
+Unit.canSetSkill = |:, field, skill| do
+	if skill.type == 'active' then
+		return field == 'skillCommand'
+	elseif skill.type == 'passive' then
+		return field ~= 'skillCommand'
+	else
+		return true
+	end
+end
+
 function Unit:setSkill(field, skill)
 	if not table.find(Unit.skillFields, field) then
 		error("Unit:setSkill got unknown field "..tostring(field))
@@ -819,7 +841,7 @@ function Unit:addJP(deltaJP, job)
 	assert(job)
 	assert(job.name)
 	local jobInfo = self:getJobInfo(job.name)
-	
+
 	-- used for buying
 	jobInfo.jp = jobInfo.jp + deltaJP
 
@@ -843,8 +865,8 @@ TODO make sure teammate-unlocked jobs are added
 --]]
 function Unit:prepJobInfos()
 	for _,job in ipairs(jobs) do
-		if job.canRecruit
-		and job:prereqFulfilled(self)
+		--if job.canRecruit -- I forget what this was for
+		if job:prereqFulfilled(self)
 		-- TODO and any other unit has this jobInfo ...
 		then
 			self:getJobInfo(job.name).unlocked = true
@@ -896,13 +918,13 @@ end
 
 -- currently only used by skills that are built around spells
 function Unit:canUseSpell(spell)
-	local cost = self:modifySpellCost(spell.cost)		
+	local cost = self:modifySpellCost(spell.cost)
 
 	if self and self.mp < 0 then return false end
 
 	local res = self:getAttributeMethodValue('canUseSpell', spell)
 	if res ~= nil then return res end
-	
+
 	return true
 end
 
@@ -915,7 +937,7 @@ Unit.update = |:| do
 	if not self.client then
 		if self.battle then
 			if self.battle.currentEnt == self then
-				
+
 				-- TODO use calcMoveTiles, not "walk"
 
 				local pathsForEnemies = table()
@@ -1124,17 +1146,10 @@ Unit.die = |:|do
 end
 
 function Unit:setJob(job)
-	if type(job) == 'string' then 
-		local jobName = job
-		job = jobs[jobName]
-		if not job then
-			error("tried to set an unknown job "..tostring(jobName))
-		end
-	end
-	assert(job, "tried to set job to nil")
+	assert.is(job, Job, "tried to set job to a non-job")
 	self.job = job
-	self.anim = anims[job.sprite]
-	
+	self.anim = anims![job.sprite]
+
 	self:checkEquip()
 	self:checkAttributes()
 end
@@ -1220,26 +1235,3 @@ Unit.takeDamage=|:,dmg,inflicter|do
 		self:die()
 	end
 end
-
-
-for i,field in ipairs(Unit.equipFields) do
-	local attribute = Attribute:subclass{
-		name = 'Disable '..field:sub(6),
-		field = field:sub(6),
-		duration = 12,
-	}
-	table.insert(attributeClasses, attribute)
-end
-
-for i=1,#elements do
-	local element = elements[i]
-	local attribute = Attribute:subclass{
-		name = 'Half'..element,
-		elementsHalf = {element},	
-		duration = 12,
-	}
-	table.insert(attributeClasses, attribute)
-end
-
-
-

@@ -436,7 +436,7 @@ function Skill:getTargetTiles(args)
 			--error("skill "..tostring(self.name).." subskill "..tostring(args.subskill).." has no getTargetTiles")
 		else
 			local tiles = subskill:getTargetTiles(args)
-	
+
 assert.type(tiles, 'table')
 local numTiles = #tiles
 for k,v in pairs(tiles) do
@@ -449,7 +449,7 @@ end
 			return tiles
 		end
 	end
-	
+
 	local range = self:getTargetRange(args)
 	local tiles = args.battle:calcTargettingTiles(args.unit.pos, range[1], range[2])
 	if self.rangeCasterImmune then
@@ -457,7 +457,7 @@ end
 			return not vec3tileEquals(tile, args.unit.pos)
 		end)
 	end
-	
+
 assert.type(tiles, 'table')
 local numTiles = #tiles
 for k,v in pairs(tiles) do
@@ -906,7 +906,7 @@ skills = table{
 		job = 'Engineer';
 		type = 'active';
 		subskills = table.mapi(table.filter(items, function(item)
-			return item.type == 'tool'
+			return item.type == 'Tool'
 		end), createSubSkillForItem);
 		canUseSubSkill = canUseSubSkillItem;
 		getTargetRange = function(self, args) return items[args.subskill].range end;

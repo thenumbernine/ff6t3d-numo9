@@ -229,7 +229,7 @@ anims = {
 	buildCharAnim('imp', 15),
 	-- sheet 4
 	buildCharAnim('leo', 16),
-	buildCharAnim('bannon', 17),
+	buildCharAnim('banon', 17),
 	buildCharAnim('morphed_terra', 18),
 	buildCharAnim('merchant', 19),
 	-- sheet 5

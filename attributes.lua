@@ -254,7 +254,7 @@ attributeClasses = table{
 			if action ~= 'Fight'
 			and action ~= 'Magic'
 			and action ~= 'Item'
-			then return false 
+			then return false
 			end
 		end;
 		canUseSpell = function(self, spell) return spell.name == 'Imp' end;
@@ -268,7 +268,7 @@ attributeClasses = table{
 				return 1
 			end
 		end;
-	
+
 	},
 	{
 		name='Petrify';
@@ -549,12 +549,12 @@ attributeClasses = table{
 			args.unit:removeAttribute(self)
 		end;
 	},
-	
-	
+
+
 	-- action-specific attributes:
-	
+
 		-- active
-		
+
 	{
 		name = 'Morph';
 		drawSprite = function(self, fv)
@@ -593,7 +593,7 @@ attributeClasses = table{
 			if args.unit == args.actingUnit then
 				remove = true
 			else
-				-- if the Runic'er intercepts a different unit's spell action ... 
+				-- if the Runic'er intercepts a different unit's spell action ...
 				-- then give it the MP's worth...
 				-- remove the Runic state
 				-- and cancel the spell
@@ -614,9 +614,9 @@ attributeClasses = table{
 			return response
 		end;
 	},
-	
+
 		-- passive actions
-		
+
 	{
 		name = 'TwoSwords';
 		modifyDamageDealt = function(self, args)
@@ -700,7 +700,7 @@ attributeClasses = table{
 			-- then switch places with the target ...
 			-- this means pulling the area from the action ... but that means recalculating the area too, right?
 			-- I guess it is recalculated multiple times anyways, between client preview and server's action execution
-			
+
 			if args.defender.army == unit.army	-- TODO alliances between armies?
 			and args.defender ~= unit
 			and args.defender:stat'hp' < args.defender:stat'hpMax' / 8
@@ -719,7 +719,7 @@ attributeClasses = table{
 			end
 		end;
 	},
-	
+
 --[[
 	23	charm bangle
 			what is our random battle rate?		half
@@ -767,9 +767,28 @@ attributeClasses = table{
 		randomally dices up an enemy
 		uses MP for mortal blow, may break
 		uses MP for mortal blow
---]]	
+--]]
 }:mapi(|desc| Attribute:subclass(desc))
 	:setmetatable(nil)
+
+for i,field in ipairs(Unit.equipFields) do
+	local attribute = Attribute:subclass{
+		name = 'Disable '..field:sub(6),
+		field = field:sub(6),
+		duration = 12,
+	}
+	table.insert(attributeClasses, attribute)
+end
+
+for i=1,#elements do
+	local element = elements[i]
+	local attribute = Attribute:subclass{
+		name = 'Half'..element,
+		elementsHalf = {element},
+		duration = 12,
+	}
+	table.insert(attributeClasses, attribute)
+end
 
 for _,attributeClass in ipairs(attributeClasses) do
 	attributeClasses[attributeClass.name] = attributeClass

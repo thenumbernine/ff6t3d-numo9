@@ -157,7 +157,9 @@ Entity.init = |:,args| do
 		error("Entity:init needs either .pos or .standPos")
 	end
 
-	self.anim = args.anim
+	-- allow args to override self, which could have been set from job
+	self.anim = args.anim ?? self.anim
+
 	self.seq = args.seq
 	self.frameIndex = args.frameIndex
 

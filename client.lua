@@ -333,7 +333,7 @@ StatWindow.refresh = |:,field,equip|do
 	self:refreshBorder()
 end
 
-local shorthandFields = {
+local equipFieldIcons = {
 	equipLHand = '\132',
 	equipRHand = '\141',
 	equipBody = '\143',
@@ -348,11 +348,11 @@ EquipWindow.refresh = |:|do
 	local lines = table()
 	local width = 0
 	for _,field in ipairs(self.player.equipFields) do
-		local fieldName = shorthandFields[field]or field
+		local fieldName = equipFieldIcons[field]or field
 		width = math.max(width, #fieldName)
 	end
 	for _,field in ipairs(self.player.equipFields) do
-		local fieldName = shorthandFields[field]or field
+		local fieldName = equipFieldIcons[field]or field
 		local s = (' '):rep(width - #fieldName)..fieldName..': '
 		local equip = self.player[field]
 		if equip then
@@ -450,17 +450,19 @@ BattleWindow.refresh = |:|do
 		onSelect = || client:pushState(BattleMoveCmdState{client = client}),
 		disabled = || currentEnt.movesLeft == 0,
 	}
-	
+
 	-- TODO here 'Act' or insert its sub-actions here:
 	lines:insert{
 		text = 'Attack',
 		onSelect = || client:pushState(FightCmdState{client = client}),
 		disabled = || currentEnt.acted,
 	}
-	-- TODO make use-item a skill
+	-- TODO make use-item a skill?
 	lines:insert{
-		text = 'Use',
-		onSelect = || client:pushState(Client.ItemCmdState{client = client}),
+		text = 'Item',
+		onSelect = || client:pushState(Client.ItemCmdState{
+			client = client,
+		}),
 		disabled = || currentEnt.acted
 			-- or #client.army.items == 0
 		,
@@ -751,7 +753,7 @@ Client.ItemCmdState.init = |:,args| do
 				if #client.itemWin.items == 0 then return end
 				client.itemWin.currentLine = (client.itemWin.currentLine - 1) % #client.itemWin.items + 1
 				local item = client.itemWin.items[client.itemWin.currentLine]
-				if item.use then
+				if item.type == 'Item' then
 					-- TODO action or something
 					item:use(client.army.currentEnt)
 					player.army:removeItem(item)
@@ -798,49 +800,147 @@ Client.DropItemCmdState.draw = |:|do
 	self.client.itemWin:draw()
 end
 
+-- TODO I've got so many of these ...
+-- args = window args, except client which is cmdstate arg too
+local pushChooseListWinCmdState = |args| do
+	local win = Window(args)
+	args!.client:pushState(
+		Client.ChooseWindowCmdState{
+			client = args!.client,
+			cancel = true,	-- 'b' cancels
+			cancelLeft = true,	-- left cancels (quick arrow navigation)
+			okRight = true,
+			win = win,
+		}
+	)
+	return win
+end
+
 PlayerWindow = ClientBaseWindow:subclass()
 PlayerWindow.init = |:,args|do
 	PlayerWindow.super.init(self, args)
 	local client = self.client
 	local ent = args!.ent
-	self:setLines{
-		{
-			text = 'Equip',
-			onSelect = || client:pushState(Client.EquipCmdState{client = client}),
-		},
-		{
-			-- TODO instead of use -> player -> item
-			-- how about the old fashioned item -> player (to use on)
-			text = 'Use',
-			onSelect = || client:pushState(Client.ItemCmdState{client = client}),
-		},
-		{
-			text = 'Job',
-			onSelect = || do
-				client:pushState(
-					Client.ChooseWindowCmdState{
+	local refreshPlayerWin
+	refreshPlayerWin = ||
+		self:setLines{
+			{
+				text = 'Equip',
+				onSelect = ||
+					client:pushState(Client.EquipCmdState{
+						client = client
+					}),
+			},
+			{
+				-- TODO instead of use -> player -> item
+				-- how about the old fashioned item -> player (to use on)
+				text = 'Item',
+				onSelect = ||
+					client:pushState(Client.ItemCmdState{
+						client = client
+					}),
+			},
+			{
+				text = 'Job : '..(ent?.job?.name ?? '-'),
+				onSelect = ||
+					pushChooseListWinCmdState{
 						client = client,
-						cancel = true,
-						win = Window{
-							pos = vec2(3,3),
-							lines = table.mapi(jobs, |job, i| {
-								text = tostring(job.name),
-								onSelect = ||do
-									ent:setJob(job)
-									client:popState()
-								end,
-							}),
-						}
+						pos = vec2(3,3),
+						lines = table.mapi(jobs, |job, i, t|  do
+							local jobInfo = ent.jobInfo[job.name]
+							if jobInfo and jobInfo.unlocked then
+								return {
+									text = tostring(job.name),
+									onSelect = ||do
+										ent:setJob(job)
+										client:popState()
+										refreshPlayerWin()
+									end,
+								}, #t+1
+							end
+						end),
+					},
+			},
+			{
+				text = 'Skills',
+				onSelect = ||do
+					local skillFieldWin = pushChooseListWinCmdState{
+						client = client,
+						pos = vec2(3,3),
 					}
-				)
-			end,
-		},
-		{
-			-- TODO move this into the item menu? or nah not at all?
-			text = 'Drop Item',
-			onSelect = || client:pushState(Client.DropItemCmdState{client = client}),
-		},
-	}
+
+					local skillFieldIcons = {
+						skillCommand = 'Cmd',
+						skillPassive1 = '1',
+						skillPassive2 = '2',
+						skillPassive3 = '3',
+					}
+
+
+					local refreshSkillFieldWin
+					refreshSkillFieldWin = ||
+						skillFieldWin:setLines(Unit.skillFields:mapi(|skillField| {
+							text = skillFieldIcons[skillField]..': '..(ent[skillField]?.name ?? '-'),
+							onSelect = || do
+								local skillList = table()
+
+								for _,job in ipairs(jobs) do
+									local jobInfo = ent.jobInfo[job.name]
+									if jobInfo and jobInfo.unlocked then
+										for _,skill in ipairs(job.skills) do
+											if ent:canSetSkill(skillField, skill) then
+											-- only don't put the primary if it's of our current job cuz its already automatically set?
+											--if skill ~= job.primarySkill
+											-- skill equipment restrictions?
+											-- or 'canSetSkill' maybe, like 'canEquip'?
+											--and skillField:sub(6) == skill.type
+											--then
+												if ent.skillsUnlocked[skill.name] then
+													skillList:insert(skill)
+												end
+												--[[ subskills is a FFT thing
+												if skill.subskills then
+													for _,subskill in ipairs(skill.subskills) do
+														skillList:insert(subskill)
+													end
+												end
+												--]]
+											end
+										end
+									end
+								end
+
+								pushChooseListWinCmdState{
+									client = client,
+									pos = vec2(3,3),
+									lines = skillList:mapi(|skill| {
+										text = tostring(skill.name),
+										onSelect = ||do
+											ent:setSkill(skillField, skill)
+
+											-- close skill list
+											client:popState()
+
+											-- refresh skill field display
+											refreshSkillFieldWin()
+										end,
+									}),
+								}
+							end,
+						}))
+					refreshSkillFieldWin()
+				end,
+			},
+			{
+				-- TODO move this into the item menu? or nah not at all?
+				text = 'Drop Item',
+				onSelect = ||
+					client:pushState(Client.DropItemCmdState{
+						client = client
+					}),
+			},
+		}
+	refreshPlayerWin()
 end
 
 local PlayerCmdState = CmdState:subclass()
@@ -962,6 +1062,8 @@ Client.ChooseWindowCmdState.init = |:, args| do
 	self.cmds = {
 		up = makeCmdWindowMoveCursor(|| self.win),
 		down = makeCmdWindowMoveCursor(|| self.win),
+		left = args.cancelLeft and cmdPopState or nil,
+		right = args.okRight and makeCmdWindowChooseCursor(|| self.win) or nil,
 		a = makeCmdWindowChooseCursor(|| self.win),
 		b = args.cancel and cmdPopState or nil,
 	}
