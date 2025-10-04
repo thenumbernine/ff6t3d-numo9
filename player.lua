@@ -1,3 +1,4 @@
+-- this is a playable-unit ... not really a player player ... meh ... 
 Player = Unit:subclass()
 Player.name = 'Player'
-Player.baseType = Unit.baseTypes.Human
+Player.speciesType = Unit.speciesType.Human

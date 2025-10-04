@@ -71,7 +71,7 @@ Unit.equipFields = {
 
 Unit.canBattle=true
 
-Unit.baseTypes=table{
+Unit.speciesType = table{
 	{name='Spider', bodyType='arachnid', size='tiny', weight=.1},
 	{name='Snake', bodyType='reptile', size='small', weight=.5},
 	{name='Lobster', bodyType='crustacean', size='tiny', weight=1},
@@ -96,13 +96,13 @@ Unit.baseTypes=table{
 	{name='T-rex', bodyType='reptile', size='super', weight=15000},
 }
 
-for i=1,#Unit.baseTypes do
-	local baseType=Unit.baseTypes[i]
+for i=1,#Unit.speciesType do
+	local speciesType = Unit.speciesType[i]
 	for _,stat in ipairs(Unit.statFields) do
 		if stat~='level'
 		and stat~='exp'
 		then
-			baseType[stat..'Range']=vec2(
+			speciesType[stat..'Range']=vec2(
 				-math.random() * Unit[stat] * .1,
 				math.random() * Unit[stat] * .1
 			)
@@ -110,29 +110,29 @@ for i=1,#Unit.baseTypes do
 	end
 	for _,baseField in ipairs(Unit.statFields) do
 		local rangeField=baseField..'Range'
-		if baseType[rangeField] then
+		if speciesType[rangeField] then
 			local min=1 - (Unit[baseField] or 0)
-			if baseType[rangeField].x < min then baseType[rangeField].x = min end
+			if speciesType[rangeField].x < min then speciesType[rangeField].x = min end
 		end
 	end
 	for _,baseField in ipairs(Unit.statFields) do
 		local field = baseField..'Range'
-		if baseType[field] then
-			if baseType[field].y < baseType[field].x then
-				baseType[field].y = baseType[field].x
+		if speciesType[field] then
+			if speciesType[field].y < speciesType[field].x then
+				speciesType[field].y = speciesType[field].x
 			end
 		end
 	end
-	Unit.baseTypes[i] = baseType
-	Unit.baseTypes[baseType.name] = baseType
+	Unit.speciesType[i] = speciesType
+	Unit.speciesType[speciesType.name] = speciesType
 end
 
 Unit.init=|:,args|do
-	if self.baseType then
+	if self.speciesType then
 		for _,baseField in ipairs(self.statFields) do
 			local field = baseField..'Range'
-			if self[field] or self.baseType[field] then
-				self[field] = (self[baseField] or vec2()) + (self.baseType[field] or vec2())
+			if self[field] or self.speciesType[field] then
+				self[field] = (self[baseField] or vec2()) + (self.speciesType[field] or vec2())
 			end
 		end
 	end
