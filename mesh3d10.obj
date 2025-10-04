@@ -3,6 +3,7 @@
 # vtxs: {63} x [-64,64]^2
 # texcoords: (16x16)/256
 # y-flipped so in a RHS system with x-right y-up the sprites will look correct
+# surfacePlane 0 0 1 -.5
 mtllib mesh3d.mtl
 usemtl m
 # x+

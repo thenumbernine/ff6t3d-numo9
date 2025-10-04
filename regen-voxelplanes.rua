@@ -118,6 +118,15 @@ local planesForBlocks = table.wrapfor(path:dir())
 		out:write('\t['..meshIndex..'] = ')
 		if bestP then
 --print('best plane', bestP)
+			
+			if not math.isfinite(bestP.n.x)
+			or not math.isfinite(bestP.n.y)
+			or not math.isfinite(bestP.n.z)
+			or not math.isfinite(bestP.negDist)
+			then
+				print(p..' !!! GOT A NAN PLANE !!! You might want to manually specify the plane')
+			end
+
 			out:write('{n=vec3('..bestP.n.x..', '..bestP.n.y..', '..bestP.n.z..'), negDist='..bestP.negDist..'}')
 		else
 			out:write('nil')
