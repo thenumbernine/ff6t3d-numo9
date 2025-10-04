@@ -181,7 +181,7 @@ RecruitCmdState.init = |:,args| do
 			else
 				local view = client.view
 				local dirIndex = (dirIndexForName[ch] + math.round(view.destAngle / 90) - 1) & 3
-				local standPos = client.army.leader.standPos + dirForIndex[dirIndex]
+				local standPos = client.army.leader.standPos + dirForIndex![dirIndex]
 				if stage.bbox:contains(standPos) then
 					local armies = table()
 					for _,ent in ipairs(entsAtPos(standPos:unpack())) do
@@ -621,7 +621,7 @@ CursorCmdState.init = |:,args|do
 		exec = |cmd, client, ch|do
 			local view = self.client.view
 			local dirIndex = (dirIndexForName[ch] + math.round(view.destAngle / 90) - 1) & 3
-			self.cursorPos += dirForIndex[dirIndex]
+			self.cursorPos += dirForIndex![dirIndex]
 			if self.cursorPos.x >= 0
 			and self.cursorPos.x < stage.size.x
 			and self.cursorPos.y >= 0
@@ -1140,28 +1140,28 @@ Client.MainCmdState.update = |:|do
 	if not btn'y' then
 		if btn'up' then
 			ent.dirIndex = (dirIndexForName.up + math.round(view.destAngle / 90) - 1) & 3
-			local dir = dirForIndex[ent.dirIndex]
+			local dir = dirForIndex![ent.dirIndex]
 			newX += walkSpeed * dir.x
 			newY += walkSpeed * dir.y
 			ent.walking = true
 		end
 		if btn'down' then
 			ent.dirIndex = (dirIndexForName.down + math.round(view.destAngle / 90) - 1) & 3
-			local dir = dirForIndex[ent.dirIndex]
+			local dir = dirForIndex![ent.dirIndex]
 			newX += walkSpeed * dir.x
 			newY += walkSpeed * dir.y
 			ent.walking = true
 		end
 		if btn'left' then
 			ent.dirIndex = (dirIndexForName.left + math.round(view.destAngle / 90) - 1) & 3
-			local dir = dirForIndex[ent.dirIndex]
+			local dir = dirForIndex![ent.dirIndex]
 			newX += walkSpeed * dir.x
 			newY += walkSpeed * dir.y
 			ent.walking = true
 		end
 		if btn'right' then
 			ent.dirIndex = (dirIndexForName.right + math.round(view.destAngle / 90) - 1) & 3
-			local dir = dirForIndex[ent.dirIndex]
+			local dir = dirForIndex![ent.dirIndex]
 			newX += walkSpeed * dir.x
 			newY += walkSpeed * dir.y
 			ent.walking = true
@@ -1173,7 +1173,7 @@ Client.MainCmdState.update = |:|do
 		cmd:exec(client, 'x')
 	end
 	if btnp'a' then
-		local standPos = ent.standPos + dirForIndex[ent.dirIndex]
+		local standPos = ent.standPos + dirForIndex![ent.dirIndex]
 		for _,o in ipairs(entsAtStandPos(standPos:unpack())) do
 			if o.say then
 				ent.walking = false
@@ -1408,7 +1408,7 @@ FightCmdState.getTiles = |:| do
 		armies = army.battle.armies,
 		--entsToIgnore = ...
 	}:mapi(|tilePos| {pos=tilePos})
-	self.cursorPos += dirForIndex[self.ent.dirIndex]
+	self.cursorPos += dirForIndex![self.ent.dirIndex]
 	return tiles
 end
 FightCmdState.onPickTile = |:, tile| do

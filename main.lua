@@ -143,6 +143,7 @@ end
 for i=1,5 do
 	local e = Monster{
 		standPos = findPos(),
+		dirIndex = math.random(0, 3),
 		army = Army{
 			affiliation = 'evil'..math.random(4),
 		},
@@ -162,6 +163,7 @@ end
 for i=1,20 do
 	Player{
 		standPos = findPos(),
+		dirIndex = math.random(0, 3),
 		gold = math.random(10),
 		job = table.pickRandom(jobs),
 		say = "Hello from #"..i,
@@ -182,6 +184,7 @@ onconnect=|connID|do
 
 	local player = Player{
 		standPos = findPos(),
+		dirIndex = math.random(0, 3),
 		army = client.army,
 		job = table.pickRandom(jobs),
 	}
