@@ -15,11 +15,13 @@ end
 Window = class()
 Window.init = |:,args|do
 	args ??= {}
+	self.client = args.client	-- if the caller wants us to hold it ...
 	self.fixed = args.fixed
 	self.currentLine = 1
 	self.firstLine = 1
 	self.pos = (args.pos or vec2(1,1)):clone()
 	self.size = (args.size or vec2(1,1)):clone()
+	self.transparent = args.transparent 
 	self:refreshBorder()
 	self:setLines(args.lines or {})
 end
@@ -77,7 +79,10 @@ Window.chooseCursor = |:|do
 		end
 	end
 end
-Window.draw = |:|do
+Window.draw = |:, client|do
+	if self.transparent then
+		blend(1)
+	end
 	ui:drawWindow(self.border)
 	local box = box2(self.border.min+1, self.border.max-1)
 	local cursor = box.min - 1
@@ -101,6 +106,9 @@ Window.draw = |:|do
 		cursor.y += 1
 		i += 1
 	end
+	if self.transparent then
+		blend(-1)
+	end
 end
 
 DoneWindow = Window:subclass()
@@ -112,6 +120,7 @@ local ClientBaseWindow
 ClientBaseWindow = Window:subclass()
 ClientBaseWindow.init = |:,args|do
 	ClientBaseWindow.super.init(self, args)
+	self.player = args.player	-- TODO !.
 	self.client = args!.client
 	self.army = self.client.army
 end
@@ -119,51 +128,6 @@ end
 CmdState = class()
 CmdState.init = |:,args| do
 	self.client = args!.client
-end
-
-MapOptionsWindow = ClientBaseWindow:subclass()
-MapOptionsWindow.init = |:,args|do
-	MapOptionsWindow.super.init(self, args)
-	self:refresh()
-end
-MapOptionsWindow.refresh = |:|do
-	local lines = table()
-	local client = self.client
-	lines:insert{
-		text = 'Status',
-		onSelect = || client:pushWin(Client.ArmyCmdState{client = client}),
-	}
-	lines:insert{
-		text = 'Inspect',
-		onSelect = || client:pushWin(InspectCmdState{client = client}),
-	}
-	lines:insert{
-		text = 'Done',
-		onSelect = || client:popWin(),
-	}
-	self:setLines(lines)
-end
-
-local refreshWinPlayers = |client| do
-	local player = client.army.ents[client.armyWin.currentLine]
-	for _,field in ipairs{'statWin','equipWin','itemWin'} do
-		local win = client[field]
-		win.player = player
-	end
-end
-
-ArmyWindow = ClientBaseWindow:subclass()
-ArmyWindow.refresh = |:|do
-	local lines = table()
-	for _,ent in ipairs(self.army.ents) do
-		lines:insert(ent.name)
-	end
-	self:setLines(lines)
-end
-ArmyWindow.moveCursor = |:,ch|do
-	ArmyWindow.super.moveCursor(self, ch)
-	refreshWinPlayers(self.client)
-	self.client.statWin:refresh()
 end
 
 local shorthandStat = {
@@ -176,9 +140,9 @@ local shorthandStat = {
 	hitChance = 'Hit%',
 	physEvade = 'Ev.%',
 }
-StatWindow = ClientBaseWindow:subclass()
-StatWindow.noInteraction = true
-StatWindow.refresh = |:,field,equip|do
+Client.StatWindow = ClientBaseWindow:subclass()
+Client.StatWindow.noInteraction = true
+Client.StatWindow.refresh = |:,field,equip|do
 	local player = self.player
 	if not player then return end
 	local recordStats = |dest|do
@@ -391,11 +355,11 @@ BattleWindow.refresh = |:|do
 	}
 	lines:insert{
 		text = 'Status',
-		onSelect = || client:pushWin(Client.ArmyCmdState{client = client}),
+		onSelect = || client:pushWin(Client.ArmyWindow{client = client}),
 	}
 	lines:insert{
 		text = 'Inspect',
-		onSelect = || client:pushWin(InspectCmdState{client = client}),
+		onSelect = || client:pushWin(Client.InspectWindow{client = client}),
 	}
 	self:setLines(lines)
 end
@@ -510,29 +474,10 @@ CursorCmdState.update = |:|do
 		end
 	end
 end
-CursorCmdState.draw3D = |:|do
+CursorCmdState.draw3D = |:, client|do
 	--if (time() * 10) % 2 >= 1 then return end
 	local x,y,z = self.cursorPos:unpack()
 	hiliteTileSurface(x,y,z, colors.red)
-end
-
-InspectCmdState = CursorCmdState:subclass()
-InspectCmdState.draw = |:| do
-	self.client.statWin:draw()
-end
-InspectCmdState.onMove = |:| do
-	local client = self.client
-	local ents = entsAtPos(self.cursorPos:unpack())
-	if #ents>0 then
-		local ent = ents[tstamp()%#ents+1]
-		client.statWin.player = ent
-		client.statWin:refresh()
-	else
-		client.statWin:setLines{'>Close'}
-	end
-end
-InspectCmdState.onOK = |:| do
-	self.client:popWin()
 end
 
 Client.ChooseEquipCmdState = CmdState:subclass()
@@ -567,7 +512,7 @@ Client.ChooseEquipCmdState.update = |:|do
 		return true
 	end
 end
-Client.ChooseEquipCmdState.draw = |:|do
+Client.ChooseEquipCmdState.draw = |:, client|do
 	self.client.itemWin:draw()
 end
 
@@ -595,7 +540,7 @@ Client.EquipCmdState.update = |:|do
 		return true
 	end
 end
-Client.EquipCmdState.draw = |:|do
+Client.EquipCmdState.draw = |:, client|do
 	local client = self.client
 	client.statWin:draw()
 	client.equipWin:draw()
@@ -637,7 +582,7 @@ Client.ItemCmdState.update = |:| do
 		return true
 	end
 end
-Client.ItemCmdState.draw = |:|do
+Client.ItemCmdState.draw = |:, client|do
 	self.client.itemWin:draw()
 end
 
@@ -675,7 +620,7 @@ Client.DropItemCmdState.update = |:|do
 		return true
 	end
 end
-Client.DropItemCmdState.draw = |:|do
+Client.DropItemCmdState.draw = |:, client|do
 	self.client.itemWin:draw()
 end
 
@@ -693,232 +638,6 @@ local pushChooseListWinCmdState = |args| do
 	return win
 end
 
-PlayerWindow = ClientBaseWindow:subclass()
-PlayerWindow.init = |:,args|do
-	PlayerWindow.super.init(self, args)
-	local client = self.client
-	local ent = args!.ent
-	local refreshPlayerWin
-	refreshPlayerWin = ||
-		self:setLines{
-			{
-				text = 'Equip',
-				onSelect = ||
-					client:pushWin(Client.EquipCmdState{
-						client = client
-					}),
-			},
-			{
-				-- TODO instead of use -> player -> item
-				-- how about the old fashioned item -> player (to use on)
-				text = 'Item',
-				onSelect = ||
-					client:pushWin(Client.ItemCmdState{
-						client = client
-					}),
-			},
-			{
-				text = 'Job : '..(ent?.job?.name ?? '-'),
-				onSelect = ||
-					pushChooseListWinCmdState{
-						client = client,
-						pos = vec2(3,3),
-						lines = table.mapi(jobs, |job, i, t|  do
-							local jobInfo = ent.jobInfo[job.name]
-							if jobInfo and jobInfo.unlocked then
-								return {
-									text = tostring(job.name),
-									onSelect = ||do
-										ent:setJob(job)
-										client:popWin()
-										refreshPlayerWin()
-									end,
-								}, #t+1
-							end
-						end),
-					},
-			},
-			{
-				text = 'Skills',
-				onSelect = ||do
-					local skillFieldWin = pushChooseListWinCmdState{
-						client = client,
-						pos = vec2(3,3),
-					}
-
-					local skillFieldIcons = {
-						skillCommand = 'Cmd',
-						skillPassive1 = '1',
-						skillPassive2 = '2',
-						skillPassive3 = '3',
-					}
-
-
-					local refreshSkillFieldWin
-					refreshSkillFieldWin = ||
-						skillFieldWin:setLines(Unit.skillFields:mapi(|skillField| {
-							text = skillFieldIcons[skillField]..': '..(ent[skillField]?.name ?? '-'),
-							onSelect = || do
-								local skillList = table()
-
-								for _,job in ipairs(jobs) do
-									local jobInfo = ent.jobInfo[job.name]
-									if jobInfo and jobInfo.unlocked then
-										for _,skill in ipairs(job.skills) do
-											if ent:canSetSkill(skillField, skill) then
-											-- only don't put the primary if it's of our current job cuz its already automatically set?
-											--if skill ~= job.primarySkill
-											-- skill equipment restrictions?
-											-- or 'canSetSkill' maybe, like 'canEquip'?
-											--and skillField:sub(6) == skill.type
-											--then
-												if ent.skillsUnlocked[skill.name] then
-													skillList:insert(skill)
-												end
-												--[[ subskills is a FFT thing
-												if skill.subskills then
-													for _,subskill in ipairs(skill.subskills) do
-														skillList:insert(subskill)
-													end
-												end
-												--]]
-											end
-										end
-									end
-								end
-
-								pushChooseListWinCmdState{
-									client = client,
-									pos = vec2(3,3),
-									lines = skillList:mapi(|skill| {
-										text = tostring(skill.name),
-										onSelect = ||do
-											ent:setSkill(skillField, skill)
-
-											-- close skill list
-											client:popWin()
-
-											-- refresh skill field display
-											refreshSkillFieldWin()
-										end,
-									}),
-								}
-							end,
-						}))
-					refreshSkillFieldWin()
-				end,
-			},
-			{
-				-- TODO move this into the item menu? or nah not at all?
-				text = 'Drop Item',
-				onSelect = ||
-					client:pushWin(Client.DropItemCmdState{
-						client = client
-					}),
-			},
-		}
-	refreshPlayerWin()
-end
-
-local PlayerCmdState = CmdState:subclass()
-PlayerCmdState.init = |:, args| do
-	PlayerCmdState.super.init(self, args)
-	self.win = PlayerWindow{
-		client = self.client,
-		ent = args!.ent,
-	}
-	self.win:setPos(vec2(
-		self.client.armyWin.border.min.x+1,
-		self.client.armyWin.border.min.y+1)
-	)
-end
-PlayerCmdState.update = |:|do
-	local client = self.client
-	local win = self.win
-	if btnp'b' then
-		client:popWin()
-		return true
-	elseif btnp'up' then
-		win:moveCursor'up'
-		return true
-	elseif btnp'down' then
-		win:moveCursor'down'
-		return true
-	elseif btnp'a' then
-		win:chooseCursor()
-		return true
-	end
-end
-PlayerCmdState.draw = |:, client|do
-	self.win:draw()
-end
-
-Client.ArmyCmdState = CmdState:subclass()
-Client.ArmyCmdState.init = |:,args|do
-	Client.ArmyCmdState.super.init(self, args)
-	local client = self.client
-	refreshWinPlayers(client)
-	client.statWin:refresh()
-	client.armyWin:setPos(vec2(1, 1))
-	client.armyWin:refresh()
-
-	-- TODO why did I ever pasue this here?
-	--game.paused = true
-end
-Client.ArmyCmdState.update = |:|do
-	local client = self.client
-	if btnp'b' then
-		client:popWin()
-		return true
-	elseif btnp'up' then
-		client.armyWin:moveCursor'up'
-		return true
-	elseif btnp'down' then
-		client.armyWin:moveCursor'down'
-		return true
-	elseif btnp'a' then
-		local ent = client.army.ents[client.armyWin.currentLine]
-		client:pushWin(PlayerCmdState{
-			client = client,
-			ent = ent,
-		})
-		return true
-	end
-end
-Client.ArmyCmdState.draw = |:|do
-	local client = self.client
-	--game.paused = false
-	client.statWin:draw()
-	client.armyWin:draw()
-end
-
-local MapOptionsCmdState = CmdState:subclass()
-MapOptionsCmdState.init = |:,args| do
-	MapOptionsCmdState.super.init(self, args)
-	self.win = MapOptionsWindow{client = self.client}
-end
-MapOptionsCmdState.update = |:|do
-	local client = self.client
-	if btnp'b' then
-		client:popWin()
-		return true
-	elseif btnp'up' then
-		self.win:moveCursor'up'
-		return true
-	elseif btnp'down' then
-		self.win:moveCursor'down'
-		return true
-	elseif btnp'a' then
-		self.win:chooseCursor()
-		return true
-	end
-end
-MapOptionsCmdState.draw = |:, client|do
-	self.win:refresh()
-	self.win:draw()
-end
-
-
 -- a cmdstate for a window that just shows text
 -- not for picking options.
 local WindowCmdState = CmdState:subclass()
@@ -933,7 +652,7 @@ WindowCmdState.update = |:|do
 		return true
 	end
 end
-WindowCmdState.draw = |:| do
+WindowCmdState.draw = |:, client| do
 	self.win?:refresh()
 	self.win:draw()
 end
@@ -1035,188 +754,13 @@ Client.prompt = |:, options, header, args| do
 end
 
 
-local stepHeight = .5 + epsilon
-Client.MainCmdState = CmdState:subclass()
-Client.MainCmdState.update = |:|do
-	local client = self.client
-	-- don't do walk when in battle ... or assert false?
-	local army = client.army
-	if army.battle then return end
-	local ent = army.leader
-
-	local walkSpeed = ent.walkSpeed * dt
-	ent.walking = false
-	local view = client.view
-	local oldX, oldY, oldZ = ent.pos:unpack()
-	local newX, newY, newZ = oldX, oldY, oldZ
-	if not btn'y' then
-		if btn'up' then
-			ent.dirIndex = (dirIndexForName.up + math.round(view.destAngle / 90) - 1) & 3
-			local dir = dirForIndex![ent.dirIndex]
-			newX += walkSpeed * dir.x
-			newY += walkSpeed * dir.y
-			ent.walking = true
-		end
-		if btn'down' then
-			ent.dirIndex = (dirIndexForName.down + math.round(view.destAngle / 90) - 1) & 3
-			local dir = dirForIndex![ent.dirIndex]
-			newX += walkSpeed * dir.x
-			newY += walkSpeed * dir.y
-			ent.walking = true
-		end
-		if btn'left' then
-			ent.dirIndex = (dirIndexForName.left + math.round(view.destAngle / 90) - 1) & 3
-			local dir = dirForIndex![ent.dirIndex]
-			newX += walkSpeed * dir.x
-			newY += walkSpeed * dir.y
-			ent.walking = true
-		end
-		if btn'right' then
-			ent.dirIndex = (dirIndexForName.right + math.round(view.destAngle / 90) - 1) & 3
-			local dir = dirForIndex![ent.dirIndex]
-			newX += walkSpeed * dir.x
-			newY += walkSpeed * dir.y
-			ent.walking = true
-		end
-	end
-	if btnp'x' then
-		flip()	-- wait one frame for btnp to stop
-		client:pushWin(MapOptionsCmdState{client = client})
-	end
-	if btnp'a' then
-		local standPos = ent.standPos + dirForIndex![ent.dirIndex]
-		for _,o in ipairs(entsAtStandPos(standPos:unpack())) do
-			if o.say then
-				ent.walking = false
-				fork(|| do
-					coroutine.yield()
-					client:dialog{lines={o.say}}
-				end)
-			elseif o.onAct then
-				fork(|| do
-					o:onAct(ent, client)
-				end)
-			end
-		end
-	end
-
-	ent.seq = ent.walking and 'walk' or 'stand'
-
-	if ent.onground and btnp'b' then
-		ent.jumpTime = time()
-	end
-
-
-	-- test horizontal movement first
-
-	local ioldX, ioldY, ioldZ = math.floor(oldX), math.floor(oldY), math.floor(oldZ)
-	local inewX, inewY, inewZ = math.floor(newX), math.floor(newY), math.floor(newZ)
-	local inewStandZ = ent.standPos.z
-
-	-- TODO move one dimension at a time, so we don't jump through diagonals?
-	-- or should we walk back integration to find the dt of collision, more difficult...
-	if ent.walking then
-		local hitXY, hitZ
-
-		for testZ=inewZ-1,inewZ+1 do
-			-- horitontal movement
-			-- if we touch a new block
-			--if inewX ~= ioldX or inewY ~= ioldY
-			--and stage:canStand(inewX, inewY, testZ)
-			-- or we want to always test, in case we walk through a slope while on the same voxel
-			-- then test its solid
-			-- if it's solid then get its slope
-			local z = stage:getSurfaceZ(newX, newY, testZ)
-			if z then
-				z += epsilon
-				-- if our position in it is within stepHeight of the slope height at our new point
-				-- then walk up the slope
-				-- if we're above stepHeight then ignore
-				-- if we're below stepHeight then block
-	--trace('oldZ', oldZ, 'newZ', newZ, 'planeZ', z)
-				if newZ > z then
-					-- we are over the slope, then we are fine
-				elseif newZ > z - stepHeight then
-					-- if we are beneath the slope then step up
-					newZ = z
-					inewStandZ = testZ
-					hitZ = true
-				else
-					-- we are blocked
-					-- TODO clip vel and slide along wall
-					hitXY = true
-				end
-			else
-				-- no plane means no collision and is fine
-			end
-		end
-
-		if hitXY then
-			newX, newY, newZ = oldX, oldY, oldZ
-			inewX, inewY, inewZ = ioldX, ioldY, ioldZ
-		elseif hitZ then	-- same as no-hit except just know that newZ has changed
-			ent.pos:set(newX, newY, newZ)
-			oldX, oldY, oldZ = newX, newY, newZ
-			ioldX, ioldY, ioldZ = inewX, inewY, inewZ
-		else
-			ent.pos:set(newX, newY, newZ)
-			oldX, oldY, oldZ = newX, newY, newZ
-			ioldX, ioldY, ioldZ = inewX, inewY, inewZ
-		end
-		ent.standPos:set(inewX, inewY, inewStandZ)
-		-- TODO this:?
-		ent.onground = false
-	end
-
-	if ent.jumpTime then
-		local jumpDuration = .0334
-		local jumpAccel = 10 * dt
-		if time() < ent.jumpTime + jumpDuration and btn'b' then
-			ent.onground = false
-			ent.vel.z += jumpAccel
-		else
-			ent.jumpTime = nil
-		end
-	end
-
-	-- ok here's me doing falling, just for the client
-	-- TODO this somewhere else and maybe for more things
-	if not ent.onground then
-		local grav = -2 * dt
-		ent.vel.z += grav
-		ent.pos.z += ent.vel.z
-		newZ = ent.pos.z
-		inewZ = math.floor(ent.pos.z)
-		if ent.pos.z < 0 then
-			ent.pos.z = 0
-			ent.vel.z = 0
-			ent.onground = true
-			ent.standPos:set(math.floor(ent.pos.x), math.floor(ent.pos.y), -1)
-		else
-			for testZ = inewZ-1, inewZ+1 do
-				local z = stage:getSurfaceZ(ent.pos.x, ent.pos.y, testZ)
-				if z then
-					z += epsilon
-					if ent.pos.z < z then
-						ent.pos.z = z
-						ent.vel.z = 0
-						ent.standPos:set(inewX, inewY, testZ)
-						ent.onground = true
-					end
-				end
-			end
-		end
-	end
-	ent.lastpos:set(ent.pos:unpack())
-end
-
 CursorTilesCmdState = CursorCmdState:subclass()
 CursorTilesCmdState.init = |:, args| do
 	CursorTilesCmdState.super.init(self, args)
 	self.getTiles = args.getTiles
 	self.tiles = args.tiles or (self.getTiles and self:getTiles())
 end
-CursorTilesCmdState.draw3D = |:|do
+CursorTilesCmdState.draw3D = |:, client|do
 	CursorCmdState.draw3D(self)
 
 	-- show selected tiles
@@ -1330,10 +874,281 @@ end
 
 -- used by army.lua
 -- has to be a subclass for detection's sake
-BattleCmdState = Client.ChooseWindowCmdState:subclass()
-BattleCmdState.init = |:,args| do
+Client.BattleCmdState = Client.ChooseWindowCmdState:subclass()
+Client.BattleCmdState.init = |:,args| do
 	args.win = BattleWindow{client = args!.client}
-	BattleCmdState.super.init(self, args)
+	Client.BattleCmdState.super.init(self, args)
+end
+
+
+------------------------------------ FIX ME ABOVE THIS LINE ------------------------------------ 
+
+
+
+Client.PlayerWindow = ClientBaseWindow:subclass()
+Client.PlayerWindow.init = |:,args|do
+	Client.PlayerWindow.super.init(self, args)
+	self:refresh()
+end
+Client.PlayerWindow.refresh = |:|do
+	local client = self.client
+	local ent = self.player
+	self:setLines{
+		{
+			text = 'Equip',
+			onSelect = ||
+				client:pushWin(Client.EquipCmdState{
+					client = client
+				}),
+		},
+		{
+			-- TODO instead of use -> player -> item
+			-- how about the old fashioned item -> player (to use on)
+			text = 'Item',
+			onSelect = ||
+				client:pushWin(Client.ItemCmdState{
+					client = client
+				}),
+		},
+		{
+			text = 'Job : '..(ent?.job?.name ?? '-'),
+			onSelect = ||
+				pushChooseListWinCmdState{
+					client = client,
+					pos = vec2(3,3),
+					lines = table.mapi(jobs, |job, i, t|  do
+						local jobInfo = ent.jobInfo[job.name]
+						if jobInfo and jobInfo.unlocked then
+							return {
+								text = tostring(job.name),
+								onSelect = ||do
+									ent:setJob(job)
+									client:popWin()
+									self:refresh()
+								end,
+							}, #t+1
+						end
+					end),
+				},
+		},
+		{
+			text = 'Skills',
+			onSelect = ||do
+				local skillFieldWin = pushChooseListWinCmdState{
+					client = client,
+					pos = vec2(3,3),
+				}
+
+				local skillFieldIcons = {
+					skillCommand = 'Cmd',
+					skillPassive1 = '1',
+					skillPassive2 = '2',
+					skillPassive3 = '3',
+				}
+
+
+				local refreshSkillFieldWin
+				refreshSkillFieldWin = ||
+					skillFieldWin:setLines(Unit.skillFields:mapi(|skillField| {
+						text = skillFieldIcons[skillField]..': '..(ent[skillField]?.name ?? '-'),
+						onSelect = || do
+							local skillList = table()
+
+							for _,job in ipairs(jobs) do
+								local jobInfo = ent.jobInfo[job.name]
+								if jobInfo and jobInfo.unlocked then
+									for _,skill in ipairs(job.skills) do
+										if ent:canSetSkill(skillField, skill) then
+										-- only don't put the primary if it's of our current job cuz its already automatically set?
+										--if skill ~= job.primarySkill
+										-- skill equipment restrictions?
+										-- or 'canSetSkill' maybe, like 'canEquip'?
+										--and skillField:sub(6) == skill.type
+										--then
+											if ent.skillsUnlocked[skill.name] then
+												skillList:insert(skill)
+											end
+											--[[ subskills is a FFT thing
+											if skill.subskills then
+												for _,subskill in ipairs(skill.subskills) do
+													skillList:insert(subskill)
+												end
+											end
+											--]]
+										end
+									end
+								end
+							end
+
+							pushChooseListWinCmdState{
+								client = client,
+								pos = vec2(3,3),
+								lines = skillList:mapi(|skill| {
+									text = tostring(skill.name),
+									onSelect = ||do
+										ent:setSkill(skillField, skill)
+
+										-- close skill list
+										client:popWin()
+
+										-- refresh skill field display
+										refreshSkillFieldWin()
+									end,
+								}),
+							}
+						end,
+					}))
+				refreshSkillFieldWin()
+			end,
+		},
+		{
+			-- TODO move this into the item menu? or nah not at all?
+			text = 'Drop Item',
+			onSelect = ||
+				client:pushWin(Client.DropItemCmdState{
+					client = client
+				}),
+		},
+	}
+end
+Client.PlayerWindow.update = |:|do
+	local client = self.client
+	if btnp'b' then
+		client:popWin()
+		return true
+	elseif btnp'up' then
+		self:moveCursor'up'
+		return true
+	elseif btnp'down' then
+		self:moveCursor'down'
+		return true
+	elseif btnp'a' then
+		self:chooseCursor()
+		return true
+	end
+end
+
+
+Client.ArmyWindow = ClientBaseWindow:subclass()
+Client.ArmyWindow.init = |:, args| do	
+	args.pos = vec2(1, 1)
+	Client.ArmyWindow.super.init(self, args)
+	local client = self.client
+
+	self.player = client.army.ents[self.currentLine]
+	self.statWin = Client.StatWindow{
+		client = client,
+		player = self.player,
+		pos = vec2(1, 10),
+	}
+	client:pushWin(self.statWin)
+	
+	self:refresh()
+	-- TODO why did I ever pasue this here?
+	--game.paused = true
+end
+Client.ArmyWindow.refresh = |:|do
+	local lines = table()
+	for _,ent in ipairs(self.army.ents) do
+		lines:insert(ent.name)
+	end
+	self:setLines(lines)
+end
+Client.ArmyWindow.moveCursor = |:,ch|do
+	Client.ArmyWindow.super.moveCursor(self, ch)
+	local client = self.client
+	-- update statWin
+	self.player = client.army.ents[self.currentLine]
+	self.statWin.player = self.player
+	self.statWin:refresh()
+end
+Client.ArmyWindow.update = |:|do
+	local client = self.client
+	if btnp'b' then
+		client:popWin()	-- remove self TODO onClose ....
+		client:popWin()	-- remove statWin ... todo how about Window:remove or something?
+		return true
+	elseif btnp'up' then
+		self:moveCursor'up'
+		return true
+	elseif btnp'down' then
+		self:moveCursor'down'
+		return true
+	elseif btnp'a' then
+		client:pushWin(Client.PlayerWindow{
+			player = self.player,
+			armyWin = self,
+			client = client,
+			pos = self.border.min + 1,
+		})
+		return true
+	end
+end
+
+
+Client.InspectWindow = CursorCmdState:subclass()
+Client.InspectWindow.init = |:, args| do
+	local client = args!.client
+	self.statWin = Client.StatWindow{
+		client = client,
+		pos = vec2(1, 10),
+		transparent = true,
+	}
+	client:pushWin(self.statWin)
+	
+	Client.InspectWindow.super.init(self, args)
+end
+Client.InspectWindow.onMove = |:| do
+	local client = self.client
+	local ents = entsAtPos(self.cursorPos:unpack())
+	if #ents > 0 then
+		local ent = ents[math.floor(time() % #ents) + 1]
+		self.statWin.player = ent
+		self.statWin:refresh()
+	else
+		self.statWin:setLines{'>Close'}
+	end
+end
+Client.InspectWindow.onOK = |:| do
+	self.client:popWin()	-- pop self ... TODO onClose
+	self.client:popWin()	-- pop statWin
+end
+
+
+MapOptionsWindow = ClientBaseWindow:subclass()
+MapOptionsWindow.init = |:,args|do
+	local client = args!.client
+	args.lines = {
+		{
+			text = 'Status',
+			onSelect = || client:pushWin(Client.ArmyWindow{client = client}),
+		},
+		{
+			text = 'Inspect',
+			onSelect = || client:pushWin(Client.InspectWindow{client = client}),
+		},
+		{
+			text = 'Done',
+			onSelect = || client:popWin(),
+		},
+	}
+	MapOptionsWindow.super.init(self, args)
+end
+MapOptionsWindow.update = |:|do
+	local client = self.client
+	if btnp'b' or btnp'x' then
+		client:popWin()
+		return true
+	elseif btnp'up' then
+		self:moveCursor'up'
+		return true
+	elseif btnp'down' then
+		self:moveCursor'down'
+		return true
+	elseif btnp'a' then
+		self:chooseCursor()
+		return true
+	end
 end
 
 
@@ -1363,15 +1178,13 @@ Client.init = |:|do
 	self.view = View()
 	self.army = ClientArmy(self)
 	self.winstack = table()
-	self.armyWin = ArmyWindow{client = self}
-	self.statWin = StatWindow{client = self}
+	self.statWin = Client.StatWindow{client = self}
 	self.equipWin = EquipWindow{client = self}
 	self.itemWin = ItemWindow{client = self}
-	self:pushWin(Client.MainCmdState{client = self})
 end
 
 Client.update = |:|do
-	-- all cmd states get this:
+	-- let the user rotate view at any time:
 	if btn'y' then
 		if btnp'left' then
 			self.view.destAngle += 90
@@ -1380,15 +1193,193 @@ Client.update = |:|do
 		end
 	end
 
+	-- see if we have a popup window:
 	local win = self:getWin()
+	local handled
 	if win then
-		local handled = win:update()
+		handled = win:update()
 		-- TODO :update() on *all* windows and stop upon 'handled' ?
-	else
-		-- no win open -- handle the main state
-		-- TODO what if i want a window open while I walk?
-		-- well then ... maybe I need win:update to return if it captured input or not (to block later calls)
+		
+		-- if we have a win open then don't alloww controls (unelss a window wants us to? idk?)
+		return
 	end
+
+
+	-- no win open -- handle the main state
+	-- TODO what if i want a window open while I walk?
+	-- well then ... maybe I need win:update to return if it captured input or not (to block later calls)
+
+	-- don't do walk when in battle ... or assert false?
+	local army = self.army
+	if army.battle then return end
+	local ent = army.leader
+
+	local walkSpeed = ent.walkSpeed * dt
+	ent.walking = false
+	local view = self.view
+	local oldX, oldY, oldZ = ent.pos:unpack()
+	local newX, newY, newZ = oldX, oldY, oldZ
+	if not btn'y' then
+		if btn'up' then
+			ent.dirIndex = (dirIndexForName.up + math.round(view.destAngle / 90) - 1) & 3
+			local dir = dirForIndex![ent.dirIndex]
+			newX += walkSpeed * dir.x
+			newY += walkSpeed * dir.y
+			ent.walking = true
+		end
+		if btn'down' then
+			ent.dirIndex = (dirIndexForName.down + math.round(view.destAngle / 90) - 1) & 3
+			local dir = dirForIndex![ent.dirIndex]
+			newX += walkSpeed * dir.x
+			newY += walkSpeed * dir.y
+			ent.walking = true
+		end
+		if btn'left' then
+			ent.dirIndex = (dirIndexForName.left + math.round(view.destAngle / 90) - 1) & 3
+			local dir = dirForIndex![ent.dirIndex]
+			newX += walkSpeed * dir.x
+			newY += walkSpeed * dir.y
+			ent.walking = true
+		end
+		if btn'right' then
+			ent.dirIndex = (dirIndexForName.right + math.round(view.destAngle / 90) - 1) & 3
+			local dir = dirForIndex![ent.dirIndex]
+			newX += walkSpeed * dir.x
+			newY += walkSpeed * dir.y
+			ent.walking = true
+		end
+	end
+	if btnp'x' then
+		flip()	-- wait one frame for btnp to stop
+		self:pushWin(MapOptionsWindow{client = self})
+	end
+	if btnp'a' then
+		local standPos = ent.standPos + dirForIndex![ent.dirIndex]
+		for _,o in ipairs(entsAtStandPos(standPos:unpack())) do
+			if o.say then
+				ent.walking = false
+				fork(|| do
+					coroutine.yield()
+					self:dialog{lines={o.say}}
+				end)
+			elseif o.onAct then
+				fork(|| do
+					o:onAct(ent, self)
+				end)
+			end
+		end
+	end
+
+	ent.seq = ent.walking and 'walk' or 'stand'
+
+	if ent.onground and btnp'b' then
+		ent.jumpTime = time()
+	end
+
+
+	-- test horizontal movement first
+
+	local ioldX, ioldY, ioldZ = math.floor(oldX), math.floor(oldY), math.floor(oldZ)
+	local inewX, inewY, inewZ = math.floor(newX), math.floor(newY), math.floor(newZ)
+	local inewStandZ = ent.standPos.z
+
+	-- TODO move one dimension at a time, so we don't jump through diagonals?
+	-- or should we walk back integration to find the dt of collision, more difficult...
+	if ent.walking then
+		local stepHeight = .5 + epsilon
+		local hitXY, hitZ
+
+		for testZ=inewZ-1,inewZ+1 do
+			-- horitontal movement
+			-- if we touch a new block
+			--if inewX ~= ioldX or inewY ~= ioldY
+			--and stage:canStand(inewX, inewY, testZ)
+			-- or we want to always test, in case we walk through a slope while on the same voxel
+			-- then test its solid
+			-- if it's solid then get its slope
+			local z = stage:getSurfaceZ(newX, newY, testZ)
+			if z then
+				z += epsilon
+				-- if our position in it is within stepHeight of the slope height at our new point
+				-- then walk up the slope
+				-- if we're above stepHeight then ignore
+				-- if we're below stepHeight then block
+	--trace('oldZ', oldZ, 'newZ', newZ, 'planeZ', z)
+				if newZ > z then
+					-- we are over the slope, then we are fine
+				elseif newZ > z - stepHeight then
+					-- if we are beneath the slope then step up
+					newZ = z
+					inewStandZ = testZ
+					hitZ = true
+				else
+					-- we are blocked
+					-- TODO clip vel and slide along wall
+					hitXY = true
+				end
+			else
+				-- no plane means no collision and is fine
+			end
+		end
+
+		if hitXY then
+			newX, newY, newZ = oldX, oldY, oldZ
+			inewX, inewY, inewZ = ioldX, ioldY, ioldZ
+		elseif hitZ then	-- same as no-hit except just know that newZ has changed
+			ent.pos:set(newX, newY, newZ)
+			oldX, oldY, oldZ = newX, newY, newZ
+			ioldX, ioldY, ioldZ = inewX, inewY, inewZ
+		else
+			ent.pos:set(newX, newY, newZ)
+			oldX, oldY, oldZ = newX, newY, newZ
+			ioldX, ioldY, ioldZ = inewX, inewY, inewZ
+		end
+		ent.standPos:set(inewX, inewY, inewStandZ)
+		-- TODO this:?
+		ent.onground = false
+	end
+
+	if ent.jumpTime then
+		local jumpDuration = .0334
+		local jumpAccel = 10 * dt
+		if time() < ent.jumpTime + jumpDuration and btn'b' then
+			ent.onground = false
+			ent.vel.z += jumpAccel
+		else
+			ent.jumpTime = nil
+		end
+	end
+
+	-- ok here's me doing falling, just for the client
+	-- TODO this somewhere else and maybe for more things
+	if not ent.onground then
+		local grav = -2 * dt
+		ent.vel.z += grav
+		ent.pos.z += ent.vel.z
+		newZ = ent.pos.z
+		inewZ = math.floor(ent.pos.z)
+		if ent.pos.z < 0 then
+			ent.pos.z = 0
+			ent.vel.z = 0
+			ent.onground = true
+			ent.standPos:set(math.floor(ent.pos.x), math.floor(ent.pos.y), -1)
+		else
+			for testZ = inewZ-1, inewZ+1 do
+				local z = stage:getSurfaceZ(ent.pos.x, ent.pos.y, testZ)
+				if z then
+					z += epsilon
+					if ent.pos.z < z then
+						ent.pos.z = z
+						ent.vel.z = 0
+						ent.standPos:set(inewX, inewY, testZ)
+						ent.onground = true
+					end
+				end
+			end
+		end
+	end
+	ent.lastpos:set(ent.pos:unpack())
+
 end
 
 Client.render = |:|do
@@ -1434,8 +1425,10 @@ Client.render = |:|do
 		view:drawBorder(battle.bbox)
 	end
 
-	if self:getWin() and self:getWin().draw3D then
-		self:getWin():draw3D(self)
+	for _,win in ipairs(self.winstack) do
+		if win.draw3D then
+			win:draw3D(self)
+		end
 	end
 
 --[[ debug final pass show all the stand tiles as wireframe
@@ -1482,12 +1475,9 @@ Client.render = |:|do
 	matortho(0, UI.size.x * 8, UI.size.y * 8, 0)
 	cls(nil, true)
 
-	for _,state in ipairs(self.winstack) do
-		if state and state.draw then
-			state:draw()
+	for _,win in ipairs(self.winstack) do
+		if win.draw then
+			win:draw(self)
 		end
-	end
-	if self:getWin() and self:getWin().draw then
-		self:getWin():draw()
 	end
 end
