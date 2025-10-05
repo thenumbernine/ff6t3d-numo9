@@ -1,6 +1,13 @@
 Client = class()
 Client.maxArmySize = 4
 
+Client.btn = |:, key, ...|
+	btn(key, self.n9playerIndexes[1], ...)
+Client.btnp = |:, key, ...|
+	btnp(key, self.n9playerIndexes[1], ...)
+Client.btnr = |:, key, ...|
+	btnr(key, self.n9playerIndexes[1], ...)
+
 WindowLine = class()
 WindowLine.text = ''
 WindowLine.init = |:,args|do
@@ -66,19 +73,19 @@ Window.setLines = |:,lines|do
 	end
 end
 Window.update = |:|do
-	if btnp'up' then
+	if self.client:btnp'up' then
 		self:moveCursor(-1)
 		return true
-	elseif btnp'down' then
+	elseif self.client:btnp'down' then
 		self:moveCursor(1)
 		return true
-	elseif btnp'a' then
+	elseif self.client:btnp'a' then
 		self:chooseCursor()
 		return true
-	elseif btnp'b' then
+	elseif self.client:btnp'b' then
 		self:onCancel()
 		return true
-	elseif btnp'x' then
+	elseif self.client:btnp'x' then
 		self?:onMenu()
 		return true
 	end
@@ -302,19 +309,50 @@ Client.BattleWindow.refresh = |:|do
 		text = 'Fight',
 		disabled = || currentEnt.acted,
 		onSelect = || do
+			-- [[
 			Client.BattleFightWindow{client = client}
+			--]]
+			--[[
+			local battle = client.army.battle
+			skills.Fight:onClick{
+				ent = currentEnt,
+				doSkill = |args|do
+					-- TODO clientBattleCurrentUnitCalcActionRangeTiles
+					--   show the action range tiles, i.e. click highlights
+					local rangeTiles, areaGenerator, color = skill:getEntTargettingInfo{
+						ent = ent,
+					}
+					-- TODO show the result
+
+					battle:pickTile{
+						areaGenerator = skill:getAreaGenerator{
+							ent = currentEnt
+						},
+						ok = |battle, tile|do
+							-- TODO clientBattleCurrentUnitPerformAction
+							battle:entPerformActionInMenu{
+								ent = currentEnt,
+								tile = tile,
+							}
+						end,
+					}
+				end,
+			}
+			--]]
 		end,
 	}
-	
+
 	-- add in other skill actions here
 	local addSkill = |skill|
 		skill and lines:insert{
 			text = skill.name,
 			disabled = || currentEnt.acted,
 			onSelect = || do
-				skill:performSkill{
-					battle = self.army.battle,
-					unit = currentEnt,
+				skill:onClick{
+					ent = currentEnt,
+					doSkill = |args|do
+						trace'TODO'
+					end,
 				}
 			end,
 		}
@@ -445,16 +483,16 @@ TileWindow.init = |:,args|do
 	self?:onMove()
 end
 TileWindow.update = |:|do
-	if btnp'a' then
+	if self.client:btnp'a' then
 		self?:chooseTile()
 		return true
 	end
-	if btnp'b' then
+	if self.client:btnp'b' then
 		self:onCancel()
 		return true
 	end
 	for _,dirname in ipairs{'up', 'down', 'left', 'right'} do
-		if btnp(dirname) then
+		if self.client:btnp(dirname) then
 
 			local view = self.client.view
 			local dirIndex = (dirIndexForName[dirname] + math.round(view.destAngle / 90) - 1) & 3
@@ -915,6 +953,8 @@ Client.ArmyWindow.init = |:, args| do
 		ent = self.ent,
 		pos = vec2(1, 10),
 	}
+	client.winstack:removeObject(self.statWin)
+	client.winstack:insert(#client.winstack, self.statWin)
 
 	self:setLines(table(client.army.ents):mapi(|ent| {
 		text = ent.name,
@@ -950,6 +990,8 @@ Client.InspectTileWindow.init = |:, args| do
 		pos = vec2(1, 10),
 		transparent = true,
 	}
+	client.winstack:removeObject(self.statWin)
+	client.winstack:insert(#client.winstack, self.statWin)
 
 	Client.InspectTileWindow.super.init(self, args)
 end
@@ -1002,10 +1044,10 @@ end
 
 Client.update = |:|do
 	-- let the user rotate view at any time:
-	if btn'y' then
-		if btnp'left' then
+	if self:btn'y' then
+		if self:btnp'left' then
 			self.view.destAngle += 90
-		elseif btnp'right' then
+		elseif self:btnp'right' then
 			self.view.destAngle -= 90
 		end
 	end
@@ -1036,29 +1078,29 @@ Client.update = |:|do
 	local view = self.view
 	local oldX, oldY, oldZ = ent.pos:unpack()
 	local newX, newY, newZ = oldX, oldY, oldZ
-	if not btn'y' then
-		if btn'up' then
+	if not self:btn'y' then
+		if self:btn'up' then
 			ent.dirIndex = (dirIndexForName.up + math.round(view.destAngle / 90) - 1) & 3
 			local dir = dirForIndex![ent.dirIndex]
 			newX += walkSpeed * dir.x
 			newY += walkSpeed * dir.y
 			ent.walking = true
 		end
-		if btn'down' then
+		if self:btn'down' then
 			ent.dirIndex = (dirIndexForName.down + math.round(view.destAngle / 90) - 1) & 3
 			local dir = dirForIndex![ent.dirIndex]
 			newX += walkSpeed * dir.x
 			newY += walkSpeed * dir.y
 			ent.walking = true
 		end
-		if btn'left' then
+		if self:btn'left' then
 			ent.dirIndex = (dirIndexForName.left + math.round(view.destAngle / 90) - 1) & 3
 			local dir = dirForIndex![ent.dirIndex]
 			newX += walkSpeed * dir.x
 			newY += walkSpeed * dir.y
 			ent.walking = true
 		end
-		if btn'right' then
+		if self:btn'right' then
 			ent.dirIndex = (dirIndexForName.right + math.round(view.destAngle / 90) - 1) & 3
 			local dir = dirForIndex![ent.dirIndex]
 			newX += walkSpeed * dir.x
@@ -1066,11 +1108,11 @@ Client.update = |:|do
 			ent.walking = true
 		end
 	end
-	if btnp'x' then
+	if self:btnp'x' then
 		flip()	-- wait one frame for btnp to stop
 		Client.MapOptionsWindow{client = self}
 	end
-	if btnp'a' then
+	if self:btnp'a' then
 		local standPos = ent.standPos + dirForIndex![ent.dirIndex]
 		for _,o in ipairs(entsAtStandPos(standPos:unpack())) do
 			if o.say then
@@ -1089,7 +1131,7 @@ Client.update = |:|do
 
 	ent.seq = ent.walking and 'walk' or 'stand'
 
-	if ent.onground and btnp'b' then
+	if ent.onground and self:btnp'b' then
 		ent.jumpTime = time()
 	end
 
@@ -1159,7 +1201,7 @@ Client.update = |:|do
 	if ent.jumpTime then
 		local jumpDuration = .0334
 		local jumpAccel = 10 * dt
-		if time() < ent.jumpTime + jumpDuration and btn'b' then
+		if time() < ent.jumpTime + jumpDuration and self:btn'b' then
 			ent.onground = false
 			ent.vel.z += jumpAccel
 		else

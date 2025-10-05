@@ -274,16 +274,16 @@ for _,spell in ipairs(spells) do
 end
 
 
-local function buildChooseListEntries(skill, unit, jobName)
+local function buildChooseListEntries(skill, ent, jobName)
 	local entries = table()
 	if jobName then
-		local jobInfo = unit.jobInfo[jobName]
+		local jobInfo = ent.jobInfo[jobName]
 		if jobInfo then
 			for _,subskill in ipairs(skill.subskills) do
 				if jobInfo.skills[skill.name..'/'..subskill.name] then
 					local canUse = true
 					if skill.canUseSubSkill then
-						canUse = skill:canUseSubSkill(subskill, unit)
+						canUse = skill:canUseSubSkill(subskill, ent)
 					end
 					entries:insert{
 						text = subskill.name;
@@ -302,7 +302,7 @@ end
 skill:
 	name = skill name;
 	type = 'passive' | 'active';
-	job = the name of the job this skill is associated with.  required for subskills.  used to select which job skills table to refer to off of each unit.
+	job = the name of the job this skill is associated with.  required for subskills.  used to select which job skills table to refer to off of each ent.
 
 	subskills (optional) = table{
 		{
@@ -315,7 +315,8 @@ skill:
 
 	canUseSubSkill(self, subskill) returns true|false whether the subskill can be used (optional, dependant on subskills);
 
-	onClick = what to do when the client clicks on this skill.  typically calculates targetting info and passes it to the server
+	onClick = what to do when the client clicks on this skill.
+		typically calculates targetting info and passes it to the server
 
 	getAreaGenerator(args) = called externally by client for getting highlightable tiles
 
@@ -327,7 +328,7 @@ skill:
 
 	onChooseSubSkill(self, subskill, args) called when a subskill is chosen.  optional, required for subskills
 --]]
-local Skill = class()
+Skill = class()
 
 function createSkillClass(c)
 	c = Skill:subclass(c)
@@ -345,11 +346,7 @@ function Skill:__tostring()
 end
 
 -- seems simple enough.  I don't see why this isn't the default
-Skill.__concat = function(a,b)
-	a = tostring(a)
-	b = tostring(b)
-	return a .. b
-end
+Skill.__concat = string.concat
 
 function Skill:getName(args)
 	return self.name
@@ -370,21 +367,27 @@ end
 TODO rename this to 'onClientUse' or something like that?
 
 args:
+	client = client object
+
 	battle = the client battle object
 	actionWin = the window with the list of skills that is opening this window
 	cancel = on-cancel callback
-	doSkill(args) = client battle doSkill callback.  args = {skill = skill name, cancel() = on cancel}
+	doSkill(args) = client battle doSkill callback.
+		args = {skill = skill name, cancel() = on cancel}
 		currently forwards to BattleSkillWindow:doSkill
 --]]
 function Skill:onClick(args)
+	local client = args!.client
+	local army = client.army
+	local battle = army.battle
 	if self.subskills then
-		local unit = args.battle.currentUnit
-		local entries = buildChooseListEntries(self, unit, assert.index(self, 'job'))
-		local windowStack = args.actionWin.windowStack
+error'here'
+		local ent = battle.currentEnt
+		local entries = buildChooseListEntries(self, ent, self!.job)
 		local chooseWin
 		chooseWin = ChooseListWindow{
+			client = client,
 			close = true;
-			windowStack = windowStack;
 			entries = entries;
 			onChoose = function(entryIndex, menu)
 				local entry = entries[entryIndex]
@@ -401,7 +404,10 @@ function Skill:onClick(args)
 			onClose = args.cancel;
 		}
 	else
-		args.doSkill{skill=self.name, cancel=args.cancel}
+		args.doSkill{
+			skill = self.name,
+			cancel = args.cancel,
+		}
 	end
 end
 
@@ -426,7 +432,7 @@ returns a table of vec3 {x,y,z}'s
 
 args:
 	battle = battle client/server
-	unit = unit
+	ent = ent
 --]]
 function Skill:getTargetTiles(args)
 	if self.subskills then
@@ -451,10 +457,10 @@ end
 	end
 
 	local range = self:getTargetRange(args)
-	local tiles = args.battle:calcTargettingTiles(args.unit.pos, range[1], range[2])
+	local tiles = args.battle:calcTargettingTiles(args.ent.pos, range[1], range[2])
 	if self.rangeCasterImmune then
 		tiles = tiles:filter(function(tile)
-			return not vec3tileEquals(tile, args.unit.pos)
+			return not vec3tileEquals(tile, args.ent.pos)
 		end)
 	end
 
@@ -490,10 +496,10 @@ assumes args.battle is the battleclient or battleserver ... so long as it has :c
 
 args:
 	battle = battle client/server
-	unit = unit
+	ent = ent
 
 self:
-	areaCasterImmune (optional) = remove the tile that the acting unit is on
+	areaCasterImmune (optional) = remove the tile that the acting ent is on
 	areaEnemiesOnly (optional) = only target tiles that have enemies on them
 	areaAlliesOnly (optional) = only target tiles that have allies on them
 
@@ -513,20 +519,20 @@ function Skill:getAreaGenerator(args)
 		local tiles = args.battle:calcTargettingTiles(pos, table.unpack(areainfo))
 		if self.areaCasterImmune then
 			tiles = tiles:filter(function(tile)
-				return not vec3tileEquals(tile, args.unit.pos)
+				return not vec3tileEquals(tile, args.ent.pos)
 			end)
 		end
 		if self.areaEnemiesOnly then
 			tiles = tiles:filter(function(tile)
-				return unitsAtTilePos(tile):find(nil, function(unit)
-					return unit.army ~= args.unit.army
+				return unitsAtTilePos(tile):find(nil, function(ent)
+					return ent.army ~= args.ent.army
 				end)
 			end)
 		end
 		if self.areaAlliesOnly then
 			tiles = tiles:filter(function(tile)
-				return unitsAtTilePos(tile):find(nil, function(unit)
-					return unit.army == args.unit.army
+				return unitsAtTilePos(tile):find(nil, function(ent)
+					return ent.army == args.ent.army
 				end)
 			end)
 		end
@@ -537,7 +543,7 @@ end
 --[[
 args:
 	battle = battle client/server
-	unit = unit
+	ent = ent
 
 returns {r,g,b} the color of the highlight tiles
 --]]
@@ -560,11 +566,9 @@ performSkill(self, args)
 	calls 'prePerformSkill' before running through the tiles.
 
 args:
-	unit		-- unit performing the skill
-	skill		-- name of the skill object that is equal to 'self'
-	subskill	-- (optional) name of the subskill of the skill that the unit is performing
+	ent			-- ent performing the skill
+	subskill	-- (optional) name of the subskill of the skill that the ent is performing
 	tile		-- tile position at the center of the area effect
-	battle		-- the battle
 --]]
 function Skill:performSkill(args)
 	if self.subskills then
@@ -590,8 +594,8 @@ function Skill:performSkill(args)
 		self:actPostCharge(args)
 	end
 	if self.chargeTime and self.chargeTime > 0 then
-		args.unit.chargeSkillTime = self.chargeTime
-		args.unit.chargeSkill = skill
+		args.ent.chargeSkillTime = self.chargeTime
+		args.ent.chargeSkill = skill
 	else
 		skill()
 	end
@@ -611,16 +615,16 @@ function Skill:actPostCharge(args)
 end
 
 --[[
-if self.mp exists then subtracts self.mp from args.unit.mp
+if self.mp exists then subtracts self.mp from args.ent.mp
 returns false if the skill fails
 if there is no self.mp then returns true
-if there isn't enough mp in args.unit then returns false
+if there isn't enough mp in args.ent then returns false
 --]]
 function Skill:actSubtractMP(args)
 	if not self.mp then return true end
-	local cost = args.unit:modifySpellCost(self.mp)
-	if args.unit.mp < cost then return false end
-	args.unit.mp = args.unit.mp - cost
+	local cost = args.ent:modifySpellCost(self.mp)
+	if args.ent.mp < cost then return false end
+	args.ent.mp = args.ent.mp - cost
 	return true
 end
 
@@ -632,8 +636,8 @@ called by performSkill / calls actOnTarget
 --]]
 function Skill:actOnTile(args)
 	local units = unitsAtTilePos(args.battle, args.tile)
-	for _,unit in ipairs(args.unit) do
-		args.target = unit
+	for _,ent in ipairs(args.ent) do
+		args.target = ent
 		self:actOnTarget(args)
 	end
 end
@@ -680,7 +684,7 @@ targetting area is calculated from the skill's getAreaGenerator
 this is a helper function called by Skill:performSkill
 args:
 	battle = current battle server
-	unit = unit performing the skill
+	ent = ent performing the skill
 	subskill = (optional) the name of the subskill
 	tile = position of the tile that is being targetted
 --]]
@@ -703,8 +707,8 @@ local function createSubSkillForItem(item)
 	}
 end
 
-local canUseSubSkillItem = |self, subskill, unit|
-	unit.army.items:find(nil, |backpackItem| 
+local canUseSubSkillItem = |self, subskill, ent|
+	ent.army.items:find(nil, |backpackItem|
 		backpackItem == subskill.item)
 
 -- spell-centric subskills
@@ -726,13 +730,13 @@ local function createSpellSkill(actionName, jobName, spellIndexes)
 		subskills = table.mapi(table.filter(spells, function(spell, spellIndex)
 			return not spellIndexes or table.find(spellIndexes, spellIndex)
 		end), createSubSkillForSpell);
-		canUseSubSkill = function(self, subskill, unit)
-			return unit:canUseSpell(subskill.spell)
+		canUseSubSkill = function(self, subskill, ent)
+			return ent:canUseSpell(subskill.spell)
 		end;
 		getTargetRange = function(self, args) return spells[args.subskill].range end;
 		getTargetArea = function(self, args) return spells[args.subskill].area end;
 		performSkill = function(self, args)
-			args.battle:castSpell(args.unit, args.tile, spells[args.subskill])
+			args.battle:castSpell(args.ent, args.tile, spells[args.subskill])
 		end;
 	}
 end
@@ -746,10 +750,10 @@ local function createJumpSkill(name, numJumps, area)
 		getTargetArea = function(self, args) return area end;
 		performSkill = function(self, args)
 			-- show jump anim
-			-- flag the unit as removed-from-battle (i.e. invincible and invisible)
-			args.unit:setAttribute(attributeClasses.Jumping)
-			args.unit.chargeSkillTime = 5000
-			args.unit.chargeSkill = function()
+			-- flag the ent as removed-from-battle (i.e. invincible and invisible)
+			args.ent:setAttribute(attributeClasses.Jumping)
+			args.ent.chargeSkillTime = 5000
+			args.ent.chargeSkill = function()
 				-- TODO where is calcRangeTiles?
 				local tiles = args.battle:calcRangeTiles(args.tile, area[1], area[2])
 				local targetUnits = args.battle:unitsOnTiles(tiles)
@@ -757,12 +761,12 @@ local function createJumpSkill(name, numJumps, area)
 					-- TODO as part of the counter revamp, only run counters if we're standing next to them after the skill resolves
 					for i=1,numJumps do
 						local targetUnit = table.pickRandom(targetUnits)
-						args.battle:attackTile(args.unit, {pos=targetUnit.pos})
+						args.ent:attackPos(targetUnit.pos)
 					end
 				end
 
 				-- land back where we were standing
-				args.unit:removeAttribute(attributeClasses.Jumping)
+				args.ent:removeAttribute(attributeClasses.Jumping)
 			end
 		end;
 	}
@@ -778,7 +782,7 @@ skills = table{
 		type = 'active',
 		range = {1,3};
 		performSkill = function(self, args)
-			args.battle:attackTile(args.unit, args.tile)
+			args.ent:attackPos(args.tile)
 		end,
 	},
 
@@ -790,7 +794,7 @@ skills = table{
 			-- hmm ... we want to attack 4x before running any counterattack scripts ...
 			-- TODO consolidate counterattacks and run them post-skill
 			for i=1,4 do
-				args.battle:attackTile(args.unit, args.tile)
+				args.ent:attackPos(args.tile)
 			end
 		end;
 	},
@@ -806,10 +810,10 @@ skills = table{
 		canUseSubSkill = canUseSubSkillItem;
 		getTargetRange = function(self, args) return {1,99} end;
 		performSkill = function(self, args)
-			args.battle:runAnimation(args.unit, 'handsup')
+			args.battle:runAnimation(args.ent, 'handsup')
 
-			if args.unit.army:removeItem(items[args.subskill]) then
-				args.battle:useItemOnTile(args.unit, items[args.subskill], args.tile)
+			if args.ent.army:removeItem(items[args.subskill]) then
+				args.battle:useItemOnTile(args.ent, items[args.subskill], args.tile)
 			else
 				print("in battle tried to remove an item we didn't have: "..tostring(args.subskill))
 			end
@@ -820,16 +824,16 @@ skills = table{
 		type = 'active',
 
 		getTargetTiles = function(self, args)
-			return args.battle:calcNeighborTiles(args.unit.pos)
+			return args.battle:calcNeighborTiles(args.ent.pos)
 				:mapi(function(tileInfo) return tileInfo.pos end)
 		end;
 
 		performSkill = function(self, args)
-			args.battle:runAnimation(args.unit, 'waitForAttack')
-			args.battle:runAnimation(args.unit, 'hurt')
+			args.battle:runAnimation(args.ent, 'waitForAttack')
+			args.battle:runAnimation(args.ent, 'hurt')
 
 			for _,targetUnit in ipairs(unitsAtTilePos(args.battle, args.tile)) do
-				args.battle:stealFrom(targetUnit, args.unit)
+				args.battle:stealFrom(targetUnit, args.ent)
 			end
 		end,
 
@@ -839,7 +843,7 @@ skills = table{
 		type = 'active',
 
 		getTargetTiles = function(self, args)
-			return args.battle:calcNeighborTiles(args.unit.pos)
+			return args.battle:calcNeighborTiles(args.ent.pos)
 				:mapi(function(tileInfo) return tileInfo.pos end)
 		end,
 
@@ -866,16 +870,16 @@ skills = table{
 		name='Morph';
 		type='active';
 		getName = function(self, args)
-			if args.unit:hasAttribute(attributeClasses.Morph) then
+			if args.ent:hasAttribute(attributeClasses.Morph) then
 				return 'Revert'
 			end
 			return self.name
 		end;
 		performSkill = function(self, args)
-			if args.unit:hasAttribute(attributeClasses.Morph) then
-				args.unit:removeAttribute(attributeClasses.Morph)
+			if args.ent:hasAttribute(attributeClasses.Morph) then
+				args.ent:removeAttribute(attributeClasses.Morph)
 			else
-				args.unit:setAttribute(attributeClasses.Morph)
+				args.ent:setAttribute(attributeClasses.Morph)
 			end
 		end;
 	},
@@ -888,13 +892,13 @@ skills = table{
 		end), createSubSkillForItem);
 		canUseSubSkill = canUseSubSkillItem;
 		getTargetRange = function(self, args)
-			return {args.unit:stat'move', args.unit:stat'jump'}
+			return {args.ent:stat'move', args.ent:stat'jump'}
 		end;
 		getTargetArea = function(self, args) return items[args.subskill].area or {0,1} end;
 		performSkill = function(self, args)
-			args.battle:runAnimation(args.unit, 'handsup')
+			args.battle:runAnimation(args.ent, 'handsup')
 			for _,defender in ipairs(unitsAtTilePos(args.battle, args.tile)) do
-				calc:physAttackWithWeapon(defender, args.unit, items[args.subskill])
+				calc:physAttackWithWeapon(defender, args.ent, items[args.subskill])
 			end
 		end;
 	},
@@ -910,9 +914,9 @@ skills = table{
 		getTargetRange = function(self, args) return items[args.subskill].range end;
 		getTargetArea = function(self, args) return items[args.subskill].area or {3,2} end;
 		performSkill = function(self, args)
-			args.battle:runAnimation(args.unit, 'attack')
+			args.battle:runAnimation(args.ent, 'attack')
 			for _,defender in ipairs(unitsAtTilePos(args.battle, args.tile)) do
-				calc:physAttackWithWeapon(defender, args.unit, items[args.subskill])
+				calc:physAttackWithWeapon(defender, args.ent, items[args.subskill])
 			end
 		end
 	},
@@ -929,10 +933,10 @@ skills = table{
 			for _,targetUnit in ipairs(targetUnits) do
 				-- TODO prompt user to choose
 				local gp = 0
-				if args.unit.army.gold > 0 then
-					gp = math.random(math.floor(args.unit.army.gold * .1))
+				if args.ent.army.gold > 0 then
+					gp = math.random(math.floor(args.ent.army.gold * .1))
 				end
-				args.unit.army.gold -= gp
+				args.ent.army.gold -= gp
 				calc:adjustPoints(targetUnit, gp)
 			end
 		end;
@@ -943,7 +947,7 @@ skills = table{
 		-- make sure the horz range here lines up with the horz range in Attributes.Runic
 		getTargetArea = function(self, args) return {2,99} end;
 		performSkill = function(self, args)
-			args.unit:setAttribute(attributeClasses.Runic)
+			args.ent:setAttribute(attributeClasses.Runic)
 		end;
 	},
 	{

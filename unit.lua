@@ -971,9 +971,7 @@ trace'no paths found - ending turn'
 					if #path == 1 then
 						local dirIndex = path:remove(1).dirIndex
 						self.dirIndex = dirIndex
-						self:attackPos(
-							(self.standPos + dirForIndex![dirIndex]):clamp(self.battle.bbox)
-						)
+						self:attackPos((self.standPos + dirForIndex![dirIndex]):clamp(self.battle.bbox))
 					end
 					if self.acted or self.movesLeft == 0 or #path == 0 then
 						self:endTurn()
@@ -1195,6 +1193,7 @@ end
 
 -- 'pos' is a standPos i.e. pos of tile beneath target in integer coords
 Unit.attackPos = |:, pos|do
+	self:lookAt(pos:unpack())
 	self.acted = true
 	if self.movesLeft ~= self:stat'move' then self.movesLeft = 0 end
 	assert.eq(self!.battle.currentEnt, self)
