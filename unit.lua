@@ -969,7 +969,11 @@ trace'no paths found - ending turn'
 						self:walk(path:remove(1).dirIndex)
 					end
 					if #path == 1 then
-						self:attackDir(path:remove(1).dirIndex)
+						local dirIndex = path:remove(1).dirIndex
+						self.dirIndex = dirIndex
+						self:attackPos(
+							(self.standPos + dirForIndex![dirIndex]):clamp(self.battle.bbox)
+						)
 					end
 					if self.acted or self.movesLeft == 0 or #path == 0 then
 						self:endTurn()
@@ -1172,6 +1176,7 @@ Unit.beginTurn = |:|do
 	self.turnStartPos = self.standPos:clone()
 	self.acted = false
 	self.army.currentEnt = self
+	local _ = self.army.armyWin?:refresh()
 end
 
 Unit.endTurn = |:|do
@@ -1188,16 +1193,8 @@ Unit.endTurn = |:|do
 	self.battle:endTurn()
 end
 
--- TODO use Skills
-Unit.attackDir = |:,dirIndex|do
-	self.dirIndex = dirIndex
-	local attackPos = self.standPos + dirForIndex![dirIndex]
-	attackPos:clamp(self.battle.bbox)
-	return self:attackPos(attackPos)
-end
-
 -- 'pos' is a standPos i.e. pos of tile beneath target in integer coords
-Unit.attackPos=|:,pos|do
+Unit.attackPos = |:, pos|do
 	self.acted = true
 	if self.movesLeft ~= self:stat'move' then self.movesLeft = 0 end
 	assert.eq(self!.battle.currentEnt, self)
@@ -1208,7 +1205,7 @@ Unit.attackPos=|:,pos|do
 	end
 end
 
-Unit.attackTarget=|:,target|do
+Unit.attackTarget = |:, target|do
 	local hitChance = math.clamp(self:stat'hitChance' - target:stat'physEvade', 5, 100)
 	if math.random(100) > hitChance then
 		TextObj{

@@ -99,10 +99,13 @@ end
 ClientArmy.beginBattle = |:,battle|do
 	ClientArmy.super.beginBattle(self, battle)
 	local client = self.client
-	client:removeToWin(|| false)	-- remove all
-	self.armyWin = client:pushWin(
-		Client.BattleWindow{client = client}
-	)
+
+	self.armyWin = Client.BattleWindow{client = client}
+
+	-- remove all windows
+	for _,k in ipairs(table.keys(client.winstack)) do
+		client.winstack[k] = nil
+	end
 end
 ClientArmy.endBattle = |:,battle|do
 	ClientArmy.super.endBattle(self, battle)

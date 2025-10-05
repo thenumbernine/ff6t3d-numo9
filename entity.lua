@@ -194,7 +194,10 @@ end
 Entity.lookAt=|:,x,y|do
 	x -= self.pos.x
 	y -= self.pos.y
-	self.dirIndex = math.floor(math.atan2(y, x) / (2 * math.pi) * 4 + .5)
+	if math.abs(x) < 1e-7 and math.abs(y) < 1e-7 then
+		self.dirIndex = dirIndexForName.down
+	end
+	self.dirIndex = math.floor(math.atan2(y, x) / (2 * math.pi) * 4 + .5) & 3
 end
 
 Entity.update = |:|do

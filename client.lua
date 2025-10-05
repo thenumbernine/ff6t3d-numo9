@@ -19,6 +19,8 @@ Window.init = |:,args|do
 	args ??= {}
 
 	self.client = args!.client
+	self.client.winstack:insert(self)
+
 	-- if the caller gave us a client, store the army ...
 	self.army = self.client?.army
 	-- if the caller wants us to hold it ...
@@ -35,6 +37,7 @@ Window.init = |:,args|do
 	self.transparent = args.transparent
 	self:refreshBorder()
 	self:setLines(args.lines or {})
+
 	-- start off any line:onMove()
 	self:moveCursor(0)
 end
@@ -255,14 +258,14 @@ Client.EquipFieldWindow.refresh = |:|do
 		lines:insert{
 			text = s,
 			onSelect = ||do
-				client:pushWin(Client.ChooseEquipItemWindow{
+				Client.ChooseEquipItemWindow{
 					client = client,
 					ent = ent,
 					equipField = equipField,
 					equipFieldWindow = self,
 					statWin = self.statWin,
 					pos = vec2(math.floor(ui.size.x / 2), 1),
-				})
+				}
 			end,
 		}
 	end
@@ -290,33 +293,53 @@ Client.BattleWindow.refresh = |:|do
 
 	lines:insert{
 		text = 'Move',
-		onSelect = || client:pushWin(BattleMoveWindow{client = client}),
 		disabled = || currentEnt.movesLeft == 0,
+		onSelect = || BattleMoveWindow{client = client},
 	}
 
 	-- TODO here 'Act' or insert its sub-actions here:
 	lines:insert{
-		text = 'Attack',
-		onSelect = || client:pushWin(Client.BattleFightWindow{client = client}),
+		text = 'Fight',
 		disabled = || currentEnt.acted,
+		onSelect = || do
+			Client.BattleFightWindow{client = client}
+		end,
 	}
+	
+	-- add in other skill actions here
+	local addSkill = |skill|
+		skill and lines:insert{
+			text = skill.name,
+			disabled = || currentEnt.acted,
+			onSelect = || do
+				skill:performSkill{
+					battle = self.army.battle,
+					unit = currentEnt,
+				}
+			end,
+		}
+	addSkill(currentEnt.job.primarySkill)
+	for _,skillField in ipairs(currentEnt.skillFields) do
+		addSkill(currentEnt[skillField])
+	end
+
 	-- TODO make use-item a skill?
 	lines:insert{
 		text = 'Item',
+		disabled = || currentEnt.acted
+			-- or #client.army.items == 0
+		,
 		onSelect = || do
 			local useItemWin
-			useItemWin = client:pushWin(Client.UseItemWindow{
+			useItemWin = Client.UseItemWindow{
 				client = client,
 				ent = currentEnt,
 				onUse = || do
 					useItemWin:remove()
 					currentEnt.acted = true
 				end,
-			})
+			}
 		end,
-		disabled = || currentEnt.acted
-			-- or #client.army.items == 0
-		,
 	}
 --[[ TODO pick up ... move-find ... always enabled?
 	local getEnt
@@ -346,11 +369,11 @@ Client.BattleWindow.refresh = |:|do
 	}
 	lines:insert{
 		text = 'Status',
-		onSelect = || client:pushWin(Client.ArmyWindow{client = client}),
+		onSelect = || Client.ArmyWindow{client = client},
 	}
 	lines:insert{
 		text = 'Inspect',
-		onSelect = || client:pushWin(Client.InspectTileWindow{client = client}),
+		onSelect = || Client.InspectTileWindow{client = client},
 	}
 	self:setLines(lines)
 end
@@ -489,7 +512,7 @@ Client.dialog = |:, args| do
 	--flip()	-- flip is in fact just coroutine.yield cuz all the game update code is run on a separate thread
 	coroutine.yield()
 
-	self:pushWin(Window(args))
+	Window(args)
 end
 
 --[[
@@ -506,6 +529,7 @@ Client.prompt = |:, options, header, args| do
 	local done
 
 	args ??= {}
+	args.client = self
 	args.lines = table()
 	if header then
 		args.lines:insert{
@@ -523,7 +547,7 @@ Client.prompt = |:, options, header, args| do
 		}
 	end
 
-	local win = self:pushWin(Window(args))
+	local win = Window(args)
 	while not done do
 		coroutine.yield()
 	end
@@ -644,7 +668,9 @@ end
 Client.BattleFightWindow.onPickTile = |:, tile| do
 	-- TODO fight animation
 	local client = self.client
-	client.army.currentEnt:attackPos(tile.pos)
+	local ent = client.army.currentEnt
+	ent:lookAt(tile.pos:unpack())
+	ent:attackPos(tile.pos)
 	self:remove()
 end
 
@@ -746,7 +772,7 @@ Client.PlayerWindow.refresh = |:|do
 			text = 'Job : '..(ent?.job?.name ?? '-'),
 			onSelect = || do
 				local jobWin
-				jobWin = client:pushWin(Window{
+				jobWin = Window{
 					client = client,
 					lines = table.mapi(jobs, |job, i, t|  do
 						local jobInfo = ent.jobInfo[job.name]
@@ -761,15 +787,15 @@ Client.PlayerWindow.refresh = |:|do
 							}, #t+1
 						end
 					end),
-				})
+				}
 			end,
 		},
 		{
 			text = 'Skills',
 			onSelect = ||do
-				local skillFieldWin = client:pushWin(Window{
+				local skillFieldWin = Window{
 					client = client,
-				})
+				}
 
 				local skillFieldIcons = {
 					skillCommand = 'Cmd',
@@ -780,7 +806,7 @@ Client.PlayerWindow.refresh = |:|do
 
 				local refreshSkillFieldWin
 				refreshSkillFieldWin = ||
-					skillFieldWin:setLines(Unit.skillFields:mapi(|skillField| {
+					skillFieldWin:setLines(ent.skillFields:mapi(|skillField| {
 						text = skillFieldIcons[skillField]..': '..(ent[skillField]?.name ?? '-'),
 						onSelect = || do
 							local nullSkill = {name = '-None-'}
@@ -793,7 +819,7 @@ Client.PlayerWindow.refresh = |:|do
 										if ent:canSetSkill(skillField, skill) then
 
 											local alreadyEquipped
-											for _,otherSkillField in ipairs(Unit.skillFields) do
+											for _,otherSkillField in ipairs(ent.skillFields) do
 												if ent[otherSkillField] == skill then
 													alreadyEquipped = true
 													break
@@ -824,7 +850,7 @@ Client.PlayerWindow.refresh = |:|do
 							end
 
 							local skillListWin
-							skillListWin = client:pushWin(Window{
+							skillListWin = Window{
 								client = client,
 								lines = skillList:mapi(|skill| do
 									return {
@@ -836,7 +862,7 @@ Client.PlayerWindow.refresh = |:|do
 										end,
 									}
 								end),
-							})
+							}
 						end,
 					}))
 				refreshSkillFieldWin()
@@ -845,32 +871,32 @@ Client.PlayerWindow.refresh = |:|do
 		{
 			text = 'Equip',
 			onSelect = ||
-				client:pushWin(Client.EquipFieldWindow{
+				Client.EquipFieldWindow{
 					client = client,
 					ent = ent,
 					statWin = self.statWin,
-				}),
+				},
 		},
 		{
 			-- TODO instead of use -> player -> item
 			-- how about the old fashioned item -> player (to use on)
 			text = 'Use Item',
 			onSelect = ||
-				client:pushWin(Client.UseItemWindow{
+				Client.UseItemWindow{
 					client = client,
 					ent = ent,
 					pos = vec2(math.floor(ui.size.x / 2), 1),
-				}),
+				},
 		},
 		{
 			-- TODO move this into the item menu? or nah not at all?
 			text = 'Drop Item',
 			onSelect = ||
-				client:pushWin(Client.DropItemWindow{
+				Client.DropItemWindow{
 					ent = ent,
 					client = client,
 					pos = vec2(math.floor(ui.size.x / 2), 1),
-				}),
+				},
 		},
 	}
 end
@@ -884,11 +910,11 @@ Client.ArmyWindow.init = |:, args| do
 
 	self.ent = client.army.ents[self.currentLine]
 
-	self.statWin = client:pushWin(Client.StatWindow{
+	self.statWin = Client.StatWindow{
 		client = client,
 		ent = self.ent,
 		pos = vec2(1, 10),
-	})
+	}
 
 	self:setLines(table(client.army.ents):mapi(|ent| {
 		text = ent.name,
@@ -898,13 +924,13 @@ Client.ArmyWindow.init = |:, args| do
 			self.statWin:refresh()
 		end,
 		onSelect = ||do
-			client:pushWin(Client.PlayerWindow{
+			Client.PlayerWindow{
 				ent = self.ent,
 				armyWin = self,
 				statWin = self.statWin,
 				client = client,
 				pos = self.border.min + 1,
-			})
+			}
 		end,
 	}))
 end
@@ -919,11 +945,11 @@ Client.InspectTileWindow.init = |:, args| do
 	-- init statWin before calling super.init because
 	--  it calls onMove which calls chooseTile which references self.statWin
 	local client = args!.client
-	self.statWin = client:pushWin(Client.StatWindow{
+	self.statWin = Client.StatWindow{
 		client = client,
 		pos = vec2(1, 10),
 		transparent = true,
-	})
+	}
 
 	Client.InspectTileWindow.super.init(self, args)
 end
@@ -953,11 +979,11 @@ Client.MapOptionsWindow.init = |:,args|do
 	args.lines = {
 		{
 			text = 'Status',
-			onSelect = || client:pushWin(Client.ArmyWindow{client = client}),
+			onSelect = || Client.ArmyWindow{client = client},
 		},
 		{
 			text = 'Inspect',
-			onSelect = || client:pushWin(Client.InspectTileWindow{client = client}),
+			onSelect = || Client.InspectTileWindow{client = client},
 		},
 		{
 			text = 'Done',
@@ -967,29 +993,6 @@ Client.MapOptionsWindow.init = |:,args|do
 	Client.MapOptionsWindow.super.init(self, args)
 end
 
-
-Client.pushWin = |:, state|do
-	self.winstack:insert(state)
-	return state
-end
-
-Client.popWin = |:|do
-	self.winstack:remove()
-end
-
-Client.getWin = |:| self.winstack:last()
-
-Client.removeToWin = |:,test|do
-	for i=#self.winstack,1,-1 do
-		local state = self.winstack[i]
-		if test(state) then
-			for j=i+1,#self.winstack do
-				self.winstack[j] = nil
-			end
-			return
-		end
-	end
-end
 
 Client.init = |:|do
 	self.view = View()
@@ -1008,7 +1011,7 @@ Client.update = |:|do
 	end
 
 	-- see if we have a popup window:
-	local win = self:getWin()
+	local win = self.winstack:last()
 	local handled
 	if win then
 		handled = win:update()
@@ -1065,7 +1068,7 @@ Client.update = |:|do
 	end
 	if btnp'x' then
 		flip()	-- wait one frame for btnp to stop
-		self:pushWin(Client.MapOptionsWindow{client = self})
+		Client.MapOptionsWindow{client = self}
 	end
 	if btnp'a' then
 		local standPos = ent.standPos + dirForIndex![ent.dirIndex]
