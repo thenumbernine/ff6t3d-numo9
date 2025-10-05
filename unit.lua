@@ -653,84 +653,84 @@ function Unit:hasEquip(equipName)
 end
 
 function Unit:canEquip(field, item)
-trace('trying to equip', item and item.name, 'type', item and item.type, 'on', field)
+--trace('trying to equip', item and item.name, 'type', item and item.type, 'on', field)
 	if not self.equipFields:find(field) then
 		error("tried to set equip on bad field"..tostring(field))
 	end
 
 	if not item then
-trace('can always equip nothing')
+--trace('can always equip nothing')
 		return true
 	end
 
 	if item.femalesOnly and self.gender ~= 'female' then
-trace("can't equip femalesOnly on a non-female")
+--trace("can't equip femalesOnly on a non-female")
 		return false
 	end
 
 	if item.type == 'Shield' then
-trace("trying to equip "..item.type.."...")
+--trace("trying to equip "..item.type.."...")
 		if not equipFieldIsHands[field] then
-trace('..field', field,' is not hands -- failing')
+--trace('..field', field,' is not hands -- failing')
 			return false
 		end
 		local otherhand = equipOtherHands![field]
-trace('other hand', otherhand)
+--trace('other hand', otherhand)
 		if self[otherhand]
 		and (
 			self[otherhand].type == 'Shield'
 			or self[otherhand].bothHandsOnly
 		) then
-trace("other hand has Shield or bothHandsOnly -- failing")
+--trace("other hand has Shield or bothHandsOnly -- failing")
 			return false
 		end
 	elseif item.type == 'Weapon' then
-trace("trying to equip "..item.type.."...")
+--trace("trying to equip "..item.type.."...")
 		if not equipFieldIsHands[field] then
-trace("...field", field, "is not hands -- failing")
+--trace("...field", field, "is not hands -- failing")
 			return false
 		end
 		local otherhand = assert(equipOtherHands[field])
-trace('other hand', otherhand)
+--trace('other hand', otherhand)
 		if self[otherhand] and self[otherhand].bothHandsOnly then
-trace("other hand is bothHandsOnly -- failing")
+--trace("other hand is bothHandsOnly -- failing")
 			return false
 		end
 		if not self:hasSkill('Two Swords') then
 			if self[otherhand]
 			and self[otherhand].type == 'Weapon'
 			then
-trace("can't equip two swords -- failing")
+--trace("can't equip two swords -- failing")
 				return false
 			end
 		end
 	elseif item.type == 'Headgear' then
-trace("trying to equip "..item.type.."...")
+--trace("trying to equip "..item.type.."...")
 		if field ~= 'equipHead' then
-trace("...field", field, "is not equipHead -- failing")
+--trace("...field", field, "is not equipHead -- failing")
 			return false
 		end
 	elseif item.type == 'Body' then
-trace("trying to equip "..item.type.."...")
+--trace("trying to equip "..item.type.."...")
 		if field ~= 'equipBody' then
-trace("...field", field, "is not equipBody -- failing")
+--trace("...field", field, "is not equipBody -- failing")
 			return false
 		end
 	elseif item.type == 'Accessory' then
-trace("trying to equip "..item.type.."...")
+--trace("trying to equip "..item.type.."...")
 		if field ~= 'equipEsper'
 		and field ~= 'equipRelic1'
 		and field ~= 'equipRelic2'
 		then
-trace("...field", field, "is not equipEsper, equipRelic1, equipRelic2 -- failing")
+--trace("...field", field, "is not equipEsper, equipRelic1, equipRelic2 -- failing")
 			return false
 		end
 	else
-trace("...failing for unkown item type", item.type)
+--trace("...failing for unkown item type", item.type)
 		return false
 	end
 
-trace("success!")
+--trace("success!")
 	return true
 end
 

@@ -166,7 +166,36 @@ for i=1,20 do
 		dirIndex = math.random(0, 3),
 		gold = math.random(10),
 		job = table.pickRandom(jobs),
-		say = "Hello from #"..i,
+		onAct = |ent, otherEnt, client| do
+			if ent.army == client.army then return end
+			fork(||do
+				if ent.army.affiliation ~= client.army.affiliation then
+					client:dialog("start a battle")
+					return
+				end
+				-- TODO how about progressively adding lines?
+				client:dialog("Hello from #"..i)
+				local result = client:prompt{
+					header = "Can I join your party?",
+					args = {
+						lines = {
+							'yes',
+							'no',
+						},
+					},
+				}
+				if result == 'yes' then
+					if #client.army.ents >= Client.maxArmySize then
+						client:dialog"Sorry, your party is full."
+					else
+						-- TODO don't just add the whole army
+						-- only add one ent
+						-- and then add items/gold if it's the last ent of the army
+						client.army:addArmy(ent.army)
+					end
+				end
+			end)
+		end,
 		army = Army{
 			affiliation = 'good',	-- TODO more affiliations than this, like teams
 			items = range(20):mapi(|| table.pickRandom(items)),

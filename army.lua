@@ -93,11 +93,11 @@ ClientArmy.removeEnt = |:,ent|do
 end
 ClientArmy.beginBattle = |:,battle|do
 	ClientArmy.super.beginBattle(self, battle)
-	self.client:removeToState(|state| Client.MainCmdState:isa(state))
-	self.client:pushState(BattleCmdState{client = self.client})
+	self.client:removeToWin(|state| Client.MainCmdState:isa(state))
+	self.client:pushWin(BattleCmdState{client = self.client})
 end
 ClientArmy.endBattle = |:,battle|do
 	ClientArmy.super.endBattle(self, battle)
-	assert.is(self.client:getState(), BattleCmdState, "expected client cmdstate to be BattleCmdState")
-	self.client:popState()
+	assert.is(self.client:getWin(), BattleCmdState, "expected client cmdstate to be BattleCmdState")
+	self.client:popWin()
 end
