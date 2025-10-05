@@ -83,6 +83,7 @@ ClientArmy.init = |:,client|do
 	ClientArmy.super.init(self)
 	self.client = client
 end
+-- TODO just use ent.army.client...
 ClientArmy.addEnt = |:,ent|do
 	ClientArmy.super.addEnt(self, ent)
 	ent.client = self.client
@@ -93,11 +94,13 @@ ClientArmy.removeEnt = |:,ent|do
 end
 ClientArmy.beginBattle = |:,battle|do
 	ClientArmy.super.beginBattle(self, battle)
-	self.client:removeToWin(|| false)	-- remove all
-	self.client:pushWin(Client.BattleCmdState{client = self.client})
+	local client = self.client
+	client:removeToWin(|| false)	-- remove all
+	self.armyWin = client:pushWin(
+		Client.BattleWindow{client = client}
+	)
 end
 ClientArmy.endBattle = |:,battle|do
 	ClientArmy.super.endBattle(self, battle)
-	assert.is(self.client:getWin(), Client.BattleCmdState, "expected client cmdstate to be BattleCmdState")
-	self.client:popWin()
+	self!.armyWin:remove()
 end

@@ -730,6 +730,10 @@ function Unit:canEquip(field, item)
 		return false
 	end
 
+	if not item.jobsCanUse
+	or (item.jobsCanUse ~= 'any' and not table.find(item.jobsCanUse, self.job.name))
+	then return false end
+
 --trace("success!")
 	return true
 end
@@ -756,7 +760,7 @@ end
 
 --[[
 this does the raw setting of the field to the item, and adjusts attributes accordingly
-this does not move the previous item from the equip field to the inventory 
+this does not move the previous item from the equip field to the inventory
 -- that has to be done separately
 --]]
 function Unit:setEquip(field, item)

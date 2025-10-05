@@ -11,7 +11,7 @@ Shadow	Assassin			Assassin
 Edgar	Machinery			Machinist
 Sabin	Monk				Monk
 Celes	Rune Knight			Rune Knight
-Strago	Blue Sorcerer		Blue Mage
+Strago	Blue Sorcerer		BlueMage
 Relm	Pictomancer			Pictomancer
 Setzer	Gambler				Gambler
 Mog		Moogle				Moogle
