@@ -24,17 +24,17 @@ Army.addEnt = |:,ent|do
 		self.leader = ent
 	end
 end
+
+-- removes ent from the army ents list
+-- doesn't give the items back.  you have to yourself.
 Army.removeEnt = |:,ent|do
 	assert(self.ents:find(ent))
 	self.ents:removeObject(ent)
-	for _,field in ipairs(ent.equipFields) do
-		local item = ent[field]
-		if item then self:removeItem(item) end
-	end
 	if ent == self.leader then
 		self.leader = self.ents[1]
 	end
 end
+
 Army.deleteAll = |:|do
 	assert(not self.battle, "i don't have deleting armies mid-battle done yet")
 	for i = #self.ents,1,-1 do
@@ -49,16 +49,20 @@ end
 Army.addItem = |:,item|do
 	self.items:insert(item)
 end
+
+-- removes only from .items
+-- returns:
+--	whether there was something to be removed
 Army.removeItem = |:,item|do
-	for _,ent in ipairs(self.ents) do
-		for _,field in ipairs(ent.equipFields) do
-			if ent[field] == item then
-				ent[field] = nil
-			end
+	for i=#self.items,1,-1 do
+		if self.items[i] == item then
+			self.items:remove()
+			return true
 		end
 	end
-	self.items:removeObject(item)
+	return false
 end
+
 Army.addArmy = |:,army|do
 	assert(army ~= self)
 	for _,ent in ipairs(army.ents) do

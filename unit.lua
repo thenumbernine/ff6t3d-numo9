@@ -742,18 +742,12 @@ end
 -- I did for the sake of setJob
 -- but this could be invoked by setSkill or setEquip
 function Unit:checkEquip()
-	local reflectCmds = {}
 	for _,equipField in ipairs(self.equipFields) do
 		local curEquip = self[equipField]
 		if curEquip and not self:canEquip(equipField, curEquip) then
 			self:setEquip(equipField, nil)
-			local entry, index = self.player:addItem(curEquip)
-			table.insert(reflectCmds, {'players', self.player.uid, 'units', self.player.units:find(self), equipField, {op='=', value=nil}})
-			table.insert(reflectCmds, {'players', self.player.uid, 'backpack', index, {op='=', value={item=entry.item.name, count=entry.count}}})
+			self.army:addItem(curEquip)
 		end
-	end
-	if #reflectCmds > 0 then
-		self.player.conn:reflect(reflectCmds)
 	end
 end
 

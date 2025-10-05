@@ -703,11 +703,9 @@ local function createSubSkillForItem(item)
 	}
 end
 
-local function canUseSubSkillItem(self, subskill, unit)
-	return unit.player.items:find(nil, function(backpackEntry)
-		return backpackEntry.item == subskill.item and backpackEntry.count > 0
-	end)
-end
+local canUseSubSkillItem = |self, subskill, unit|
+	unit.army.items:find(nil, |backpackItem| 
+		backpackItem == subskill.item)
 
 -- spell-centric subskills
 
@@ -810,7 +808,7 @@ skills = table{
 		performSkill = function(self, args)
 			args.battle:runAnimation(args.unit, 'handsup')
 
-			if args.unit.player:removeItem(items[args.subskill]) then
+			if args.unit.army:removeItem(items[args.subskill]) then
 				args.battle:useItemOnTile(args.unit, items[args.subskill], args.tile)
 			else
 				print("in battle tried to remove an item we didn't have: "..tostring(args.subskill))
@@ -931,10 +929,10 @@ skills = table{
 			for _,targetUnit in ipairs(targetUnits) do
 				-- TODO prompt user to choose
 				local gp = 0
-				if args.unit.player.gold > 0 then
-					gp = math.random(math.floor(args.unit.player.gold * .1))
+				if args.unit.army.gold > 0 then
+					gp = math.random(math.floor(args.unit.army.gold * .1))
 				end
-				args.unit.player.gold = args.unit.player.gold - gp
+				args.unit.army.gold -= gp
 				calc:adjustPoints(targetUnit, gp)
 			end
 		end;

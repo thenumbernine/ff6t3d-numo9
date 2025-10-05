@@ -303,9 +303,17 @@ Client.BattleWindow.refresh = |:|do
 	-- TODO make use-item a skill?
 	lines:insert{
 		text = 'Item',
-		onSelect = || client:pushWin(Client.BattleUseItemWindow{
-			client = client,
-		}),
+		onSelect = || do
+			local useItemWin
+			useItemWin = client:pushWin(Client.UseItemWindow{
+				client = client,
+				ent = currentEnt,
+				onUse = || do
+					useItemWin:remove()
+					currentEnt.acted = true
+				end,
+			})
+		end,
 		disabled = || currentEnt.acted
 			-- or #client.army.items == 0
 		,
@@ -680,22 +688,26 @@ Client.ChooseEquipItemWindow.init = |:, args| do
 end
 
 
-Client.BattleUseItemWindow = Window:subclass()
-Client.BattleUseItemWindow.init = |:, args|do
-	Client.BattleUseItemWindow.super.init(self, args)
+Client.UseItemWindow = Window:subclass()
+Client.UseItemWindow.init = |:, args|do
+	self.onUse = args.onUse	-- for battle Use Item
+	Client.UseItemWindow.super.init(self, args)
 	self:refresh()
 end
-Client.BattleUseItemWindow.refresh = |:|do
+Client.UseItemWindow.refresh = |:|do
 	local ent = self!.ent
 	self:setLines(self.army.items:mapi(|item,i,t| do
 		if not item.useInMenu then return end
 		return {
 			text = item.name,
 			onSelect = || do
+				ent.army:removeItem(item)
+
 				-- TODO action or something
 				item?:use(ent)
-				ent.army:removeItem(item)
+
 				self:refresh()
+				local _ = self?.onUse()
 			end,
 		}, #t+1
 	end))
@@ -833,9 +845,10 @@ Client.PlayerWindow.refresh = |:|do
 			-- how about the old fashioned item -> player (to use on)
 			text = 'Use Item',
 			onSelect = ||
-				client:pushWin(Client.BattleUseItemWindow{
-					ent = ent,
+				client:pushWin(Client.UseItemWindow{
 					client = client,
+					ent = ent,
+					pos = vec2(math.floor(ui.size.x / 2), 1),
 				}),
 		},
 		{
