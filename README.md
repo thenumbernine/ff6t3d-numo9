@@ -68,15 +68,10 @@ either that or should I give all voxelmaps this flag, for which sides to occlude
 
 # todo/bugs
 
-BUGS:
-- you can equip the same item / skill in multiple places
-- use/drop item doesn't let you use uneqippable items
-
 TODO:
-- menu is disorganized.
-	- get rid of CmdState, just use Window.
 - finish attack and spells/skills targetting
-- put monsters on a sprite sheet and put them in the game.
+- put monsters on a sprite sheet and put them in the game... 
+	- it will take a few sprite-sheets, and probalby a better box-fitting algorithm than any single-texture-atlas uses ...
 - put spell sprite sheets in a game
 - cards?
 

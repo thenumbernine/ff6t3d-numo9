@@ -15,6 +15,7 @@ WindowLine.init = |:,args|do
 	self.text = args.text
 	self.cantSelect = args.cantSelect		-- true <-> cursor skips this line
 	self.onMove = args.onMove				-- callback <-> on up/down, call this
+	self.onDraw = args.onDraw				-- callback ....
 	self.onSelect = args.onSelect			-- callback <-> on pressing 'a' on this line
 	self.disabled = args.disabled			-- callback <-> if 'true', shows grey and can't 'a' on this line (but still can select hmm....)
 --trace('WindowLine', self.text, self.cantSelect, self.onSelect, self.disabled)
@@ -142,12 +143,13 @@ Window.draw = |:, client|do
 			disabled = line:disabled()
 		end
 		local lhs
-		if not self.noInteraction
-		and line == self.selectableLines[self.currentLine]
-		then
+		local sel = line == self.selectableLines[self.currentLine]
+		if not self.noInteraction and sel then
 			text('>', cursor.x * 8, cursor.y * 8, colors.white, colors.clear)
 		end
-		text(line.text, (cursor.x + 1) * 8, cursor.y * 8, disabled and colors.darkgrey or colors.white, colors.clear)
+		local x, y = (cursor.x + 1) * 8, cursor.y * 8
+		text(line.text, x, y, disabled and colors.darkgrey or colors.white, colors.clear)
+		local _ = line?:onDraw(x,y, sel)
 		cursor.y += 1
 		i += 1
 	end
@@ -233,9 +235,9 @@ local equipFieldIcons = {
 	equipRHand = '\141',
 	equipBody = '\143',
 	equipHead = '\142',
-	equipRelic1 = '?',
-	equipRelic2 = '?',
-	equipEsper = '?',
+	equipRelic1 = '\146',
+	equipRelic2 = '\146',
+	equipEsper = '\147',
 }
 
 Client.EquipFieldWindow = Window:subclass()
@@ -817,6 +819,21 @@ Client.PlayerWindow.refresh = |:|do
 						if jobInfo and jobInfo.unlocked then
 							return {
 								text = tostring(job.name),
+								onDraw = |:, x, y, sel|do
+									local frame = animGetFrame(
+										anims[job.sprite],
+										sel and 'cheer' or 'stand',
+										nil,
+										90
+									)
+									spr(
+										frame.spriteIndex,
+										frame.spriteWidth + 8 * jobWin.border.max.x + 1 + (y % 3) * 16,
+										frame.spriteHeight + y,
+										frame.spriteWidth,
+										frame.spriteHeight
+									)
+								end,
 								onSelect = ||do
 									ent:setJob(job)
 									jobWin:remove()

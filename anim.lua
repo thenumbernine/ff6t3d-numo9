@@ -1,3 +1,15 @@
+animGetFrame = |anim, seqName, frameIndex, angle| do
+	local seq = anim.seqs[seqName] or anim.seq0
+	frameIndex = frameIndex or math.floor(time() * 6)
+	frameIndex %= #seq
+	local seqFrame = assert.index(seq, frameIndex+1, "seq[frameIndex+1]")
+	local frameForAngle = seqFrame:forAngle(angle)
+	local frameName = assert.index(frameForAngle, 'frame', "frameForAngle.frame")
+	local hflip = frameForAngle.hflip
+	local frame = assert.index(anim.frames, frameName, "anim.frames[frameName]")
+	return frame, hflip
+end
+
 local charFrameNames = table{
 	'walkd1',
 	'standd',
@@ -146,6 +158,10 @@ local charSeqs = {
 	},
 	dead = {
 		SeqFrame'dead',
+	},
+	cheer = {
+		SeqFrame{n='standu', s='standd', w='standl'},
+		SeqFrame{n='handsupu', s='handsupd', w='handsupl1'},
 	},
 }
 
