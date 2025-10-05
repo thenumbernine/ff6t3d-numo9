@@ -748,7 +748,6 @@ Client.PlayerWindow.refresh = |:|do
 				local jobWin
 				jobWin = client:pushWin(Window{
 					client = client,
-					pos = vec2(3,3),
 					lines = table.mapi(jobs, |job, i, t|  do
 						local jobInfo = ent.jobInfo[job.name]
 						if jobInfo and jobInfo.unlocked then
@@ -768,10 +767,9 @@ Client.PlayerWindow.refresh = |:|do
 		{
 			text = 'Skills',
 			onSelect = ||do
-				local skillFieldWin = Window{
+				local skillFieldWin = client:pushWin(Window{
 					client = client,
-					pos = vec2(3,3),
-				}
+				})
 
 				local skillFieldIcons = {
 					skillCommand = 'Cmd',
@@ -785,29 +783,41 @@ Client.PlayerWindow.refresh = |:|do
 					skillFieldWin:setLines(Unit.skillFields:mapi(|skillField| {
 						text = skillFieldIcons[skillField]..': '..(ent[skillField]?.name ?? '-'),
 						onSelect = || do
-							local skillList = table()
+							local nullSkill = {name = '-None-'}
+							local skillList = table{nullSkill}
 
 							for _,job in ipairs(jobs) do
 								local jobInfo = ent.jobInfo[job.name]
 								if jobInfo and jobInfo.unlocked then
 									for _,skill in ipairs(job.skills) do
 										if ent:canSetSkill(skillField, skill) then
-										-- only don't put the primary if it's of our current job cuz its already automatically set?
-										--if skill ~= job.primarySkill
-										-- skill equipment restrictions?
-										-- or 'canSetSkill' maybe, like 'canEquip'?
-										--and skillField:sub(6) == skill.type
-										--then
-											if ent.skillsUnlocked[skill.name] then
-												skillList:insert(skill)
-											end
-											--[[ subskills is a FFT thing
-											if skill.subskills then
-												for _,subskill in ipairs(skill.subskills) do
-													skillList:insert(subskill)
+
+											local alreadyEquipped
+											for _,otherSkillField in ipairs(Unit.skillFields) do
+												if ent[otherSkillField] == skill then
+													alreadyEquipped = true
+													break
 												end
 											end
-											--]]
+											if not alreadyEquipped then
+
+												-- only don't put the primary if it's of our current job cuz its already automatically set?
+												--if skill ~= job.primarySkill
+												-- skill equipment restrictions?
+												-- or 'canSetSkill' maybe, like 'canEquip'?
+												--and skillField:sub(6) == skill.type
+												--then
+												if ent.skillsUnlocked[skill.name] then
+													skillList:insert(skill)
+												end
+												--[[ subskills is a FFT thing
+												if skill.subskills then
+													for _,subskill in ipairs(skill.subskills) do
+														skillList:insert(subskill)
+													end
+												end
+												--]]
+											end
 										end
 									end
 								end
@@ -816,15 +826,16 @@ Client.PlayerWindow.refresh = |:|do
 							local skillListWin
 							skillListWin = client:pushWin(Window{
 								client = client,
-								pos = vec2(3,3),
-								lines = skillList:mapi(|skill| {
-									text = tostring(skill.name),
-									onSelect = ||do
-										ent:setSkill(skillField, skill)
-										skillListWin:remove()
-										refreshSkillFieldWin()
-									end,
-								}),
+								lines = skillList:mapi(|skill| do
+									return {
+										text = skill.name,
+										onSelect = ||do
+											ent:setSkill(skillField, skill ~= nullSkill and skill or nil)
+											skillListWin:remove()
+											refreshSkillFieldWin()
+										end,
+									}
+								end),
 							})
 						end,
 					}))
