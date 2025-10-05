@@ -756,7 +756,8 @@ end
 
 --[[
 this does the raw setting of the field to the item, and adjusts attributes accordingly
-this does not move the previous item from the equip field to the inventory -- that has to be done separately
+this does not move the previous item from the equip field to the inventory 
+-- that has to be done separately
 --]]
 function Unit:setEquip(field, item)
 	if not self.equipFields:find(field) then

@@ -7,7 +7,7 @@
 	- menu lets you see units (already done)
 		- menu for choosing class
 		- should I do the stupid CCTRPG idea?
-- battles 
+- battles
 - pathfinding of enemies
 - animation of walking
 
@@ -63,12 +63,52 @@ either that or should I give all voxelmaps this flag, for which sides to occlude
 
 `reset.sh`
 - flushes the `code.lua` from any amalgamation of a `n9a x` command that might have been used for debugging
-- resets meshes from their `meshes-with-comments/` version. 
+- resets meshes from their `meshes-with-comments/` version.
 - rebuilds the `voxelplanes.lua` file using the `regen-voxelplanes.rua` script (`.rua` is the lua-langfix extension).
 
 # todo/bugs
 
-- menu is disorganized
+BUGS:
 - you can equip the same item / skill in multiple places
 - use/drop item doesn't let you use uneqippable items
+
+TODO:
+- menu is disorganized.
+	- get rid of CmdState, just use Window.
+- finish attack and spells/skills targetting
+- put monsters on a sprite sheet and put them in the game.
+- put spell sprite sheets in a game
 - cards?
+
+# some thoughts on scale, if everything was continuous ...
+
+- world map is 256x256 tilse ...
+- towns on the world map are 1x1, 2x1, 2x2, 3x2 in size
+	- towns themselves, on the exterior ...
+		- albrook = 64 x 30
+		- chocobo stable = 16 x 16
+		- crazy old mans house = 16 x 16
+		- doma castle = 64 x 64
+		- dragons neck cabin = 16 x 16
+		- figaro castle = 64 x 64
+		- floating continent = 128 x 64
+		- imperial base = 32 x 32
+		- imperial camp = 48 x 48
+		- jidoor = 32 x 64
+		- kohlingen = 32 x 32
+		- maranda = 32 x 32
+		- mobliz = 32 x 32
+		- narshe = 64 x 64
+		- nikeah = 32 x 64
+		- sabin's house = 16 x 16
+		- south figaro = 64 x 64
+		- thamasa = 64 x 48
+		- tzen = 32 x 32
+		- vector = 64 x 64
+		- zozo = 64 x 64
+
+So if a single tile on the world map represents 16x to 64x more tiles in a town map ...
+And then town doors, going inside is something like 5x bigger than outside ...
+
+1m x 5 x 32 x 256 = 40960 ... close to how many km the earth is around ... still 1000x smaller than Earth though
+... earth, for spherical approx of circumference of 4e+5 km has surface-area of 1.6e+9/pi km^2 ~ 5e+8 km^2
