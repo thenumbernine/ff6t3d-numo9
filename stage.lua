@@ -21,9 +21,11 @@ Stage.init = |:, args| do
 	self.bbox = box3(vec3(0,0,0), self.size-1)	-- TODO this is only for floor()'d coordinates, not float ones
 end
 
+-- TODO defaults for oob blocks?
 Stage.getBlock = |:, x, y, z|
 	vget(self.index, x, y, z)
 
+-- TODO defaults for oob blocks?
 Stage.getBlockType = |:, x, y, z| do
 	local block = self:getBlock(x, y, z)
 	if block & 0x7ffffff == 0x80e then	-- mesh & tex = tree top

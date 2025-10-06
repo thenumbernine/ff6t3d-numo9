@@ -117,7 +117,6 @@ end
 --#include skills.lua
 --#include jobs.lua
 --#include monster.lua
---#include ui.lua
 --#include view.lua
 --#include client.lua
 

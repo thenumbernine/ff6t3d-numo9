@@ -177,7 +177,11 @@ Entity.setPos = |:,pos|do
 	assert(pos)
 	self.lastpos:set(self.pos)
 	self.pos:set(pos)
-	-- TODO re-determine standPos
+	-- TODO TODO re-determine standPos based on surfaceZ
+	self.standPos:set(self.pos:clone():floor())
+	if stage:getBlockType(self.standPos:unpack()).empty then
+		self.standPos.z -= 1
+	end
 end
 
 -- sets the entity position to the surface position of the voxel

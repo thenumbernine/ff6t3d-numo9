@@ -1,3 +1,24 @@
+-- divide 8 cuz font size is 8
+UI=class()
+UI.size = vec2(60, 34)	-- TODO use aspect ratio? meh
+UI.bbox=box2(1, UI.size)
+--	center=(UI.size/2):ceil(),
+-- used for both game and ui
+UI.drawWindow=|:,b|do
+	local bmin = b.min
+	local bmax = b.max
+	drawbrush(
+		1,								-- brush #
+		8*(bmin.x-.5), 8*(bmin.y-.5),	-- screen pos
+		math.max(2, bmax.x - bmin.x),	-- tiles wide
+		math.max(2, bmax.y - bmin.y),	-- tiles high
+		nil,							-- orientation
+		nil,							-- draw16x16
+		8)								-- sheetBlobIndex
+end
+ui=UI()
+
+
 Client = class()
 Client.maxArmySize = 4
 
@@ -304,7 +325,10 @@ Client.BattleWindow.refresh = |:|do
 	lines:insert{
 		text = 'Move',
 		disabled = || currentEnt.movesLeft == 0,
-		onSelect = || BattleMoveWindow{client = client},
+		onSelect = || BattleMoveWindow{
+			client = client,
+			ent = currentEnt,
+		},
 	}
 
 	-- TODO here 'Act' or insert its sub-actions here:
@@ -313,7 +337,10 @@ Client.BattleWindow.refresh = |:|do
 		disabled = || currentEnt.acted,
 		onSelect = || do
 			-- [[
-			Client.BattleFightWindow{client = client}
+			Client.BattleFightWindow{
+				client = client,
+				ent = currentEnt,
+			}
 			--]]
 			--[[
 			local battle = client.army.battle
@@ -473,10 +500,7 @@ TileWindow.init = |:,args|do
 	TileWindow.super.init(self, args)
 	self.hidden = true	-- TODO should I just always hide empty windows? nah, seems dangerous
 
-	local client = self.client
-	local army = client!.army
-	self.ent = army.currentEnt or army!.leader
-	self.cursorPos = args.cursorPos or self.ent.standPos:clone()
+	self.cursorPos = args.cursorPos or self!.ent.standPos:clone()
 
 	-- override anything
 	if args then
@@ -638,6 +662,7 @@ end
 
 BattleMoveWindow = TileWithOptionsWindow:subclass()
 BattleMoveWindow.getTiles = |:|do
+	-- TODO just have it battle:calcMoveTiles, and no need to pass armies
 	local army = self.client.army
 	--local searchRadius = 3	-- TODO bounding bbox?
 	return stage:calcMoveTiles{
@@ -723,8 +748,7 @@ Client.BattleFightWindow.getTiles = |:| do
 end
 Client.BattleFightWindow.onPickTile = |:, tile| do
 	-- TODO fight animation
-	local client = self.client
-	local ent = client.army.currentEnt
+	local ent = self.ent
 	ent:lookAt(tile.pos:unpack())
 	ent:attackPos(tile.pos)
 	self:remove()
