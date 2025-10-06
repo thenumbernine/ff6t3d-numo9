@@ -48,19 +48,17 @@ View.setup=|:|do
 		viewZ - math.cos(math.rad(self.tiltUpAngle)),	-- TODO pick a 60' slope to match above
 		0, 0, 1
 	)
-	-- model transform
-	matscale(1/16, 1/16, 1/16)
 end
 
 -- used for drawing borders around battles etc
 View.drawBorder=|:,b|do
 	matpush()
-	mattrans(0,0,1)
+	mattrans(0,0,1/16)
 	rectb(
-		16 * b.min.x,
-		16 * b.min.y,
-		16 * (b.max.x - b.min.x + 1),
-		16 * (b.max.y - b.min.y + 1),
+		b.min.x,
+		b.min.y,
+		b.max.x - b.min.x + 1,
+		b.max.y - b.min.y + 1,
 		colors.white
 	)
 	matpop()

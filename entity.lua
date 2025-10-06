@@ -287,15 +287,15 @@ end
 	local x,y,z = self.pos:unpack()
 
 	matpush()
-	mattrans(x * 16, y * 16, z * 16)
+	mattrans(x, y, z)
 
 	-- draw blinking square under battle active entity
 	-- TODO do this elsewhere too?
 	if self.battle and self.battle.currentEnt == self
 	and (time() * 10) % 2 < 1 then
 		matpush()
-		mattrans(-8, -8, 1)
-		rect(0, 0, 16, 16, colors.white)
+		mattrans(-.5, -.5, 1/16)
+		rect(0, 0, 1, 1, colors.white)
 		matpop()
 	end
 
@@ -322,9 +322,9 @@ end
 		-- now everything is mirrored
 		-- so to get left, we have to apply mirror to what is normal left
 		if not hflip then
-			spr(spriteIndex, 4 * spriteWidth, -8 * spriteHeight, spriteWidth, spriteHeight, nil, nil, nil, nil, -1, 1)
+			spr(spriteIndex, 4 * spriteWidth / 16, -8 * spriteHeight / 16, spriteWidth, spriteHeight, nil, nil, nil, nil, -1 / 16, 1 / 16)
 		else
-			spr(spriteIndex, -4 * spriteWidth, -8 * spriteHeight, spriteWidth, spriteHeight)
+			spr(spriteIndex, -4 * spriteWidth / 16, -8 * spriteHeight / 16, spriteWidth, spriteHeight, nil, nil, nil, nil, 1 / 16, 1 / 16)
 		end
 	end
 
@@ -360,14 +360,14 @@ TextObj.draw = |:, client|do
 	local x,y,z = self.pos:unpack()
 
 	matpush()
-	mattrans(x * 16, y * 16, z * 16)
+	mattrans(x, y, z)
 
 	-- align to camera
 	matrot(math.rad(view.angle + 90), 0, 0, 1)
 	matrot(math.rad(-60), 1, 0, 0)
 	-- move towards camera  abit
-	matscale(-1, 1, 1)	-- why?
-	mattrans(-self.width/2, -4, 4)
+	matscale(-1/16, 1/16, 1/16)	-- why -x?
+	mattrans(-self.width * .5, -4, 4)
 
 	for _,ofs in ipairs(self.borderOffsets) do
 		text(self.text, ofs[1], ofs[2], self.borderColor, colors.clear, .5, .5)

@@ -441,7 +441,10 @@ Client.BattleWindow.refresh = |:|do
 	}
 	lines:insert{
 		text = 'Inspect',
-		onSelect = || Client.InspectTileWindow{client = client},
+		onSelect = || Client.InspectTileWindow{
+			client = client,
+			cursorPos = self.army.leader.standPos,
+		},
 	}
 	self:setLines(lines)
 end
@@ -464,28 +467,26 @@ hiliteTileSurface = |x,y,z, color| do
 	local zRR = -(a *  .5 + b *  .5 + d) / c
 
 	tri3d(
-		(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + 1e-2) * 16,
-		(x + 1) * 16, (y + 0) * 16, (z + .5 + zRL + 1e-2) * 16,
-		(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16, color)
+		x + 0, y + 0, z + .5 + zLL + 1e-2,
+		x + 1, y + 0, z + .5 + zRL + 1e-2,
+		x + 1, y + 1, z + .5 + zRR + 1e-2, color)
 	tri3d(
-		(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16,
-		(x + 0) * 16, (y + 1) * 16, (z + .5 + zLR + 1e-2) * 16,
-		(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + 1e-2) * 16, color)
+		x + 1, y + 1, z + .5 + zRR + 1e-2,
+		x + 0, y + 1, z + .5 + zLR + 1e-2,
+		x + 0, y + 0, z + .5 + zLL + 1e-2, color)
 
 	line3d(
-		(x    ) * 16, (y    ) * 16, (z + .5 + zLL + 1e-2) * 16,
-		(x + 1) * 16, (y    ) * 16, (z + .5 + zRL + 1e-2) * 16, color, 2)
+		x    , y    , z + .5 + zLL + 1e-2,
+		x + 1, y    , z + .5 + zRL + 1e-2, color, 2)
 	line3d(
-		(x + 1) * 16, (y    ) * 16, (z + .5 + zRL + 1e-2) * 16,
-		(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16, color, 2)
+		x + 1, y    , z + .5 + zRL + 1e-2,
+		x + 1, y + 1, z + .5 + zRR + 1e-2, color, 2)
 	line3d(
-		(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16,
-		(x    ) * 16, (y + 1) * 16, (z + .5 + zLR + 1e-2) * 16, color, 2)
+		x + 1, y + 1, z + .5 + zRR + 1e-2,
+		x    , y + 1, z + .5 + zLR + 1e-2, color, 2)
 	line3d(
-		(x    ) * 16, (y + 1) * 16, (z + .5 + zLR + 1e-2) * 16,
-		(x    ) * 16, (y    ) * 16, (z + .5 + zLL + 1e-2) * 16, color, 2)
-
-
+		x    , y + 1, z + .5 + zLR + 1e-2,
+		x    , y    , z + .5 + zLL + 1e-2, color, 2)
 end
 
 --[[
@@ -1082,7 +1083,10 @@ Client.MapOptionsWindow.init = |:,args|do
 		},
 		{
 			text = 'Inspect',
-			onSelect = || Client.InspectTileWindow{client = client},
+			onSelect = || Client.InspectTileWindow{
+				client = client,
+				cursorPos = self.army.leader.standPos,
+			},
 		},
 		{
 			text = 'Done',
@@ -1327,10 +1331,7 @@ Client.render = |:|do
 	--]]
 	-- [[
 	if not hideVoxelMap then
-		matpush()
-		matscale(16, 16, 16)
 		voxelmap(stage.index, 8)
-		matpop()
 	end
 	--]]
 
