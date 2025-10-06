@@ -1305,7 +1305,7 @@ end
 Client.render = |:|do
 	local view = self.view
 
-	cls(0xd5)	-- colors.black)
+	--cls(0xd5)	-- colors.black)
 	matident()
 	matident(1)
 	matident(2)
@@ -1384,6 +1384,13 @@ Client.render = |:|do
 	end
 --]]
 
+
+
+-- [[ update menus. TODO shadows dont like this
+
+-- dont let cls() etc affect buffers
+poke(ramaddr'useHardwareLighting', 0)
+
 	local aspectRatio = getAspectRatio()
 	UI.size.y = math.floor(UI.size.x / aspectRatio)
 	UI.bbox.max:set(UI.size)
@@ -1399,4 +1406,10 @@ Client.render = |:|do
 			win:draw(self)
 		end
 	end
+
+-- dont let cls() etc affect buffers
+poke(ramaddr'useHardwareLighting', 1)
+
+--]]
+
 end
