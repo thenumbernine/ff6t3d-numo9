@@ -269,7 +269,7 @@ Entity.walk = |:,dirIndex|do
 	return true
 end
 
-Entity.draw=|:,client|do
+Entity.draw = |:,client|do
 	local view = client.view
 
 --[[ TODO debugging, or merge this with battle stuff?

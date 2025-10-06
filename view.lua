@@ -30,6 +30,8 @@ View.setup=|:|do
 	local viewZ = self.center.z + self.alt
 	matident()
 	matident(1)
+	matident(2)
+	-- proj transform
 	matfrustum(
 		-ar * self.zNear,
 		ar * self.zNear,
@@ -38,6 +40,7 @@ View.setup=|:|do
 		self.zNear,
 		self.zFar
 	)
+	-- view transform
 	matlookat(
 		viewX, viewY, viewZ,
 		viewX + fwdx * math.sin(math.rad(self.tiltUpAngle)),
@@ -45,6 +48,7 @@ View.setup=|:|do
 		viewZ - math.cos(math.rad(self.tiltUpAngle)),	-- TODO pick a 60' slope to match above
 		0, 0, 1
 	)
+	-- model transform
 	matscale(1/16, 1/16, 1/16)
 end
 
