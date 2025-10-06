@@ -183,7 +183,7 @@ for i=1,#Unit.speciesType do
 	Unit.speciesType[speciesType.name] = speciesType
 end
 
-Unit.init=|:,args|do
+Unit.init = |:,args|do
 	if self.speciesType then
 		for _,baseField in ipairs(self.statFields) do
 			local field = baseField..'Range'
@@ -274,6 +274,8 @@ for _,job in ipairs(jobs) do
 end
 --]]
 
+	-- stupid follow hack
+	self.followBuffer = table()
 end
 
 Unit.delete = |:|do
@@ -993,33 +995,33 @@ trace"*** failed to find path ***"
 				local i = self.army.ents:find(self)
 				assert.gt(i, 1)
 				local followme = assert(self.army.ents[i-1])
-				--[[ pathfinding is slow
-				local followBox = box3(self.pos)
-				followBox:stretch(followme.pos)
-				followBox.min = followBox.min - 5
-				followBox.max = followBox.max + 5
-
-				local path, dist = pathSearchToPoint{
-					src = self.pos,
-					dst = followme.pos,
-					bbox = followBox,
-					entBlocking = |ent| ent.solid and ent?.army?.affiliation ~= self?.army?.affiliation,
-				}
-				if #path > 1 then
-					self:walk(path:remove(1).dirIndex)
+	
+				if #self.followBuffer == 0 then
+					-- just started following?
+					-- init path leading up to the guy
+					for i=1,10 do
+						local f = i / 10
+						self.followBuffer:insert(
+							self.pos + f * (followme.pos - self.pos)
+						)
+					end
+				else
+					if self.followBuffer:last():distL1(followme.pos) > .1 then
+						self.followBuffer:insert(followme.pos:clone())
+					end
 				end
-				--]]
-				-- [[ just follow a history buffer or something
 
-				local dir = dirForIndex[followme.dirIndex]
-				--self:setPos(followme.pos - dir)
-				self.lastpos:set(self.pos)
-				self.pos.x = followme.pos.x - dir.x
-				self.pos.y = followme.pos.y - dir.y
-				self.pos.z = followme.pos.z
-				self.dirIndex = followme.dirIndex
-				--]]
-			else	-- only for leader
+				if #self.followBuffer > 0
+				and followme.pos:distL1(self.pos) > 1
+				then
+					local nextStep = self.followBuffer:remove(1)
+					self:lookAt(nextStep:unpack())
+					self:setPos(nextStep)
+				end
+			else	-- leader of our party
+				for i=1,#self.followBuffer do
+					self.followBuffer[i] = nil
+				end
 				-- TODO bbox + touch
 				local getEnts = entsAtPos(self.standPos:unpack())
 				if getEnts then

@@ -45,7 +45,9 @@ Treasure.get=|:,who|do
 	end
 	if #gottext > 0 then
 		if who.army.client then
-			who.army.client:dialog(who.name..' got '..gottext:concat', ')
+			fork(||
+				who.army.client:dialog(who.name..' got '..gottext:concat', ')
+			)
 		end
 	end
 	for _,item in ipairs(self.items) do

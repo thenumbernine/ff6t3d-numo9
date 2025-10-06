@@ -177,6 +177,7 @@ Entity.setPos = |:,pos|do
 	assert(pos)
 	self.lastpos:set(self.pos)
 	self.pos:set(pos)
+	-- TODO re-determine standPos
 end
 
 -- sets the entity position to the surface position of the voxel
