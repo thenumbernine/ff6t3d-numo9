@@ -170,21 +170,16 @@ for i=1,20 do
 			if ent.army == client.army then return end
 			fork(||do
 				if ent.army.affiliation ~= client.army.affiliation then
-					client:dialog("start a battle")
+					client:dialog("TODO start a battle")
 					return
 				end
 				-- TODO how about progressively adding lines?
 				client:dialog("Hello from #"..i)
-				local result = client:prompt{
-					header = "Can I join your party?",
-					args = {
-						lines = {
-							'yes',
-							'no',
-						},
-					},
-				}
-				if result == 'yes' then
+				local result = client:prompt(
+					{'Yes', 'No'},
+					"Can I join your party?"
+				)
+				if result == 'Yes' then
 					if #client.army.ents >= Client.maxArmySize then
 						client:dialog"Sorry, your party is full."
 					else
@@ -216,6 +211,9 @@ onconnect=|connID|do
 		dirIndex = math.random(0, 3),
 		army = client.army,
 		job = table.pickRandom(jobs),
+		
+		-- playtesting skill-Fight vs old Fight
+		skillCommand = skills.Fight,
 	}
 
 	assert.eq(player, player.army.leader)

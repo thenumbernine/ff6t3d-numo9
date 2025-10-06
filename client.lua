@@ -42,6 +42,7 @@ Window.init = |:,args|do
 		or (vec2() + (1 + #self.client.winstack))
 	self.size = (args.size or vec2(1,1)):clone()
 	self.canCancel = args.canCancel
+	self.onCancel = args.onCancel
 	self.transparent = args.transparent
 	self:refreshBorder()
 	self:setLines(args.lines or {})
@@ -148,7 +149,7 @@ Window.draw = |:, client|do
 			text('>', cursor.x * 8, cursor.y * 8, colors.white, colors.clear)
 		end
 		local x, y = (cursor.x + 1) * 8, cursor.y * 8
-		text(line.text, x, y, disabled and colors.darkgrey or colors.white, colors.clear)
+		text(line.text, x, y, disabled and colors.grey or colors.white, colors.clear)
 		local _ = line?:onDraw(x,y, sel)
 		cursor.y += 1
 		i += 1
@@ -435,19 +436,6 @@ hiliteTileSurface = |x,y,z, color| do
 	local zLR = -(a * -.5 + b *  .5 + d) / c
 	local zRR = -(a *  .5 + b *  .5 + d) / c
 
-	line3d(
-		(x    ) * 16, (y    ) * 16, (z + .5 + zLL + 1e-2) * 16,
-		(x + 1) * 16, (y    ) * 16, (z + .5 + zRL + 1e-2) * 16, color)
-	line3d(
-		(x + 1) * 16, (y    ) * 16, (z + .5 + zRL + 1e-2) * 16,
-		(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16, color)
-	line3d(
-		(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16,
-		(x    ) * 16, (y + 1) * 16, (z + .5 + zLR + 1e-2) * 16, color)
-	line3d(
-		(x    ) * 16, (y + 1) * 16, (z + .5 + zLR + 1e-2) * 16,
-		(x    ) * 16, (y    ) * 16, (z + .5 + zLL + 1e-2) * 16, color)
-
 	tri3d(
 		(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + 1e-2) * 16,
 		(x + 1) * 16, (y + 0) * 16, (z + .5 + zRL + 1e-2) * 16,
@@ -456,6 +444,21 @@ hiliteTileSurface = |x,y,z, color| do
 		(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16,
 		(x + 0) * 16, (y + 1) * 16, (z + .5 + zLR + 1e-2) * 16,
 		(x + 0) * 16, (y + 0) * 16, (z + .5 + zLL + 1e-2) * 16, color)
+
+	line3d(
+		(x    ) * 16, (y    ) * 16, (z + .5 + zLL + 1e-2) * 16,
+		(x + 1) * 16, (y    ) * 16, (z + .5 + zRL + 1e-2) * 16, color, 2)
+	line3d(
+		(x + 1) * 16, (y    ) * 16, (z + .5 + zRL + 1e-2) * 16,
+		(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16, color, 2)
+	line3d(
+		(x + 1) * 16, (y + 1) * 16, (z + .5 + zRR + 1e-2) * 16,
+		(x    ) * 16, (y + 1) * 16, (z + .5 + zLR + 1e-2) * 16, color, 2)
+	line3d(
+		(x    ) * 16, (y + 1) * 16, (z + .5 + zLR + 1e-2) * 16,
+		(x    ) * 16, (y    ) * 16, (z + .5 + zLL + 1e-2) * 16, color, 2)
+
+
 end
 
 --[[
@@ -540,19 +543,32 @@ TileWindow.draw3D = |:, client|do
 end
 
 
---[[ open a dialog box, wait for prompt
-args = window args
-if args is a string then that's the window's lines
+--[[ 
+open a dialog box
+wait for client to push a button
+text = text to display
 --]]
-Client.dialog = |:, args| do
-	if type(args) == 'string' then args = {lines={args}} end
-	args.client = self
-
-	-- wait for btnp a to clear
-	--flip()	-- flip is in fact just coroutine.yield cuz all the game update code is run on a separate thread
-	coroutine.yield()
-
-	Window(args)
+Client.dialog = |:, text| do
+	-- wait for user to press
+	local done
+	local win = Window{
+		client = self,
+		lines = {
+			{
+				text = tostring(text),
+				onSelect = |:| do
+					done = true		-- stop blocking
+				end,
+			},
+		},
+		onCancel = ||do
+			done = true
+		end,
+	}
+	while not done do
+		coroutine.yield()
+	end
+	win:remove()	-- :close()
 end
 
 --[[
@@ -579,7 +595,7 @@ Client.prompt = |:, options, header, args| do
 	end
 	for _,option in ipairs(options) do
 		args.lines:insert{
-			text = option,
+			text = ' '..option,
 			onSelect = || do
 				result = option
 				done = true
@@ -1136,7 +1152,7 @@ Client.update = |:|do
 				ent.walking = false
 				fork(|| do
 					coroutine.yield()
-					self:dialog{lines={o.say}}
+					self:dialog(o.say)
 				end)
 			elseif o.onAct then
 				fork(|| do

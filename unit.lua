@@ -214,10 +214,7 @@ Unit.init=|:,args|do
 	self:setJob(self.job)
 
 	for _,field in ipairs(self.skillFields) do
-		local skillName = args[field]
-		if skillName then
-			self[field] = assert(skills[skillName])
-		end
+		self[field] = skill and assert.is(skill, Skill) or nil
 	end
 
 	-- what if equipment requires a specific order to equip?
