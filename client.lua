@@ -1386,7 +1386,11 @@ Client.render = |:|do
 
 
 
--- [[ update menus. TODO shadows dont like this
+-- [[ update menus. 
+-- TODO 
+-- shadows dont like menu cuz clearing the dpeth for menu rendering also clears shadows
+-- also, resetting the matrices mean that they are bad during the final pass
+-- i'll try to save the viewMat during triBuf draws ... or at the first triBuf draw when lighting is enabled ...
 
 -- dont let cls() etc affect buffers
 poke(ramaddr'useHardwareLighting', 0)
