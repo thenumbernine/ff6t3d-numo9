@@ -1305,10 +1305,6 @@ end
 Client.render = |:|do
 	local view = self.view
 
-	-- turn off lighting for the skymap or else it'll cache the scene's view mat as the lighting scene view map and thatll be the skymaps and not the scene
-	-- also nobody lights a skymap.  why would you do that.
-	poke(ramaddr'useHardwareLighting', 0)
-	
 	--cls(0xd5)	-- colors.black)
 	matident()
 	matident(1)
@@ -1324,6 +1320,7 @@ Client.render = |:|do
 	cls(nil, true)
 
 	-- turn on lighting for view setup & drawing the illuminated scene.
+	-- now our next viewMatrix is our permanent viewMatrix for lighting for the rest of this scene.
 	poke(ramaddr'useHardwareLighting', 1)
 
 	-- TODO change input to 3D
@@ -1390,7 +1387,8 @@ Client.render = |:|do
 		blend(-1)
 	end
 --]]
-
+	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
+	poke(ramaddr'useHardwareLighting', 0)
 
 
 -- [[ update menus. 
@@ -1399,8 +1397,6 @@ Client.render = |:|do
 -- also, resetting the matrices mean that they are bad during the final pass
 -- i'll try to save the viewMat during triBuf draws ... or at the first triBuf draw when lighting is enabled ...
 
-	-- dont let cls() etc affect buffers
-	poke(ramaddr'useHardwareLighting', 0)
 
 	local aspectRatio = getAspectRatio()
 	UI.size.y = math.floor(UI.size.x / aspectRatio)
@@ -1417,11 +1413,6 @@ Client.render = |:|do
 			win:draw(self)
 		end
 	end
-
-	-- dont let cls() etc affect buffers
-	-- also this has to be kept on while the blit happens for lighting to be applied to the scen
-	poke(ramaddr'useHardwareLighting', 1)
-
 --]]
 
 end
