@@ -4,7 +4,7 @@ local table = require 'ext.table'
 local range = require 'ext.range'
 local Skill = require 'base.skill'
 local createAll = require 'util'.createAll
-local unitsAtTilePos = require 'battlecommon'.unitsAtTilePos
+local entsAtTilePos = require 'battlecommon'.entsAtTilePos
 local items = require 'mod.ff6.db.itemdb'.items
 local spells = require 'mod.ff6.db.spelldb'
 local calc = require 'mod.ff6.calc'
@@ -360,7 +360,7 @@ end
  this in turn calls (client) BattleSkillWindow:doSkill
   which in turn calls (client) BattleClient:clientBattleCurrentUnitCalcSkillRangeTiles
   which in turn calls (server) BattleServer:currentUnitCalcSkillRangeTiles
-  which in turn calls (server) BattleServer:getUnitTargettingInfo
+  which in turn calls (server) Skill:getEntTargettingInfo
   which in turn calls Skill:getTargetTiles, Skill:getAreaGenerator, Skill:getTargetColor
 
 	which, deferred, calls Skill.performSkill
@@ -368,7 +368,7 @@ TODO rename this to 'onClientUse' or something like that?
 
 args:
 	client = client object
-
+	ent = acting ent
 	battle = the client battle object
 	actionWin = the window with the list of skills that is opening this window
 	cancel = on-cancel callback
@@ -380,9 +380,9 @@ function Skill:onClick(args)
 	local client = args!.client
 	local army = client.army
 	local battle = army.battle
+	local ent = args!.ent
 	if self.subskills then
-error'here'
-		local ent = battle.currentEnt
+error'Skill:onClick needs subskill support'
 		local entries = buildChooseListEntries(self, ent, self!.job)
 		local chooseWin
 		chooseWin = ChooseListWindow{
@@ -405,6 +405,8 @@ error'here'
 		}
 	else
 		args.doSkill{
+			ent = ent,
+			battle = battle,
 			skill = self.name,
 			cancel = args.cancel,
 		}
@@ -426,6 +428,32 @@ function Skill:onChooseSubSkill(subskill, args)
 end
 
 --[[
+args:
+	ent
+	battle
+--]]
+Skill.getEntTargettingInfo = |:, args|do
+	local rangeTiles = self:getTargetTiles(args)
+	local areaGenerator = self:getAreaGenerator(args)
+	local color = self:getTargetColor(args)
+
+-- [[ debug validate
+assert.type(rangeTiles, 'table')
+local numTiles = #rangeTiles
+for k,v in pairs(rangeTiles) do
+	assert.type(k, 'number')
+	assert.le(k, numTiles)
+	assert.is(v, vec3, "tile entry is not vec3!")
+end
+if color ~= nil then
+	assert.is(color, vec3)
+end
+--]]
+
+	return rangeTiles, areaGenerator, color
+end
+
+--[[
 calculated tiles that the user can select / a function that returns the range of the spell
 returns the tiles that the user can target. refers to getTargetRange
 returns a table of vec3 {x,y,z}'s
@@ -435,6 +463,9 @@ args:
 	ent = ent
 --]]
 function Skill:getTargetTiles(args)
+	local ent = args!.ent
+	local battle = args!.battle
+
 	if self.subskills then
 		local subskill = assert.index(self.subskills, args.subskill)
 		if not subskill.getTargetTiles then
@@ -448,19 +479,21 @@ local numTiles = #tiles
 for k,v in pairs(tiles) do
 	assert.type(k, 'number')
 	assert.le(k, numTiles)
-	if not vec3:isa(v) then
-		error("tile entry is not vec3: "..require'ext.tolua'(v))
-	end
+	assert.is(v, vec3, "tile entry is not vec3")
 end
 			return tiles
 		end
 	end
 
 	local range = self:getTargetRange(args)
-	local tiles = args.battle:calcTargettingTiles(args.ent.pos, range[1], range[2])
+	local tiles = battle:calcTargettingTiles{
+		start = ent.standPos,
+		horz = range[1],
+		vert = range[2],
+	}
 	if self.rangeCasterImmune then
 		tiles = tiles:filter(function(tile)
-			return not vec3tileEquals(tile, args.ent.pos)
+			return tile ~= ent.standPos
 		end)
 	end
 
@@ -469,9 +502,7 @@ local numTiles = #tiles
 for k,v in pairs(tiles) do
 	assert.type(k, 'number')
 	assert.le(k, numTiles)
-	if not vec3:isa(v) then
-		error("tile entry is not vec3: "..require'ext.tolua'(v))
-	end
+	assert.is(v, vec3, "tile entry is not vec3")
 end
 
 	return tiles
@@ -507,6 +538,9 @@ returns a function that accepts a center {x,y,z} and returns a table of {x,y,z}'
 calls Skill:getAreaInfo
 --]]
 function Skill:getAreaGenerator(args)
+	local battle = args!.battle
+	local ent = args!.ent
+
 	if self.subskills then
 		local subskill = assert.index(self.subskills, args.subskill)
 		if subskill.getAreaGenerator then	-- if a subskill doesn't have then use its skill's?
@@ -516,23 +550,27 @@ function Skill:getAreaGenerator(args)
 
 	return function(pos)
 		local areainfo = self:getAreaInfo(args)
-		local tiles = args.battle:calcTargettingTiles(pos, table.unpack(areainfo))
+		local tiles = battle:calcTargettingTiles{
+			start = pos,
+			horz = areainfo[1],
+			vert = areainfo[2],
+		}
 		if self.areaCasterImmune then
 			tiles = tiles:filter(function(tile)
-				return not vec3tileEquals(tile, args.ent.pos)
+				return tile ~= ent.standPos
 			end)
 		end
 		if self.areaEnemiesOnly then
 			tiles = tiles:filter(function(tile)
-				return unitsAtTilePos(tile):find(nil, function(ent)
-					return ent.army ~= args.ent.army
+				return unitsAtTilePos(tile):find(nil, function(ent2)
+					return ent2.army ~= ent.army
 				end)
 			end)
 		end
 		if self.areaAlliesOnly then
 			tiles = tiles:filter(function(tile)
-				return unitsAtTilePos(tile):find(nil, function(ent)
-					return ent.army == args.ent.army
+				return unitsAtTilePos(tile):find(nil, function(ent2)
+					return ent2.army == ent.army
 				end)
 			end)
 		end
@@ -603,6 +641,9 @@ end
 
 --[[
 performs the part of the skill after the charge has expired and the mp has been subtracted (if it was required)
+args:
+	battle
+	ent
 --]]
 function Skill:actPostCharge(args)
 	args.targetTile = args.tile
@@ -635,8 +676,8 @@ args matches performSkill except:
 called by performSkill / calls actOnTarget
 --]]
 function Skill:actOnTile(args)
-	local units = unitsAtTilePos(args.battle, args.tile)
-	for _,ent in ipairs(args.ent) do
+	local ents = unitsAtTilePos(args.battle, args.tile)
+	for _,ent in ipairs(ents) do
 		args.target = ent
 		self:actOnTarget(args)
 	end
@@ -756,12 +797,12 @@ local function createJumpSkill(name, numJumps, area)
 			args.ent.chargeSkill = function()
 				-- TODO where is calcRangeTiles?
 				local tiles = args.battle:calcRangeTiles(args.tile, area[1], area[2])
-				local targetUnits = args.battle:unitsOnTiles(tiles)
-				if #targetUnits > 0 then
+				local targetEnts = args.battle:entsOnTile(tiles)
+				if #targetEnts > 0 then
 					-- TODO as part of the counter revamp, only run counters if we're standing next to them after the skill resolves
 					for i=1,numJumps do
-						local targetUnit = table.pickRandom(targetUnits)
-						args.ent:attackPos(targetUnit.pos)
+						local targetEnt = table.pickRandom(targetEnts)
+						args.battle:attackTile(args.ent, {pos = targetEnt.standPos})
 					end
 				end
 
@@ -782,7 +823,7 @@ skills = table{
 		type = 'active',
 		range = {1,3};
 		performSkill = function(self, args)
-			args.ent:attackPos(args.tile)
+			args.battle:attackTile(args.ent, args.tile)
 		end,
 	},
 
@@ -794,7 +835,7 @@ skills = table{
 			-- hmm ... we want to attack 4x before running any counterattack scripts ...
 			-- TODO consolidate counterattacks and run them post-skill
 			for i=1,4 do
-				args.ent:attackPos(args.tile)
+				args.battle:attackTile(args.ent, args.tile)
 			end
 		end;
 	},
@@ -824,7 +865,7 @@ skills = table{
 		type = 'active',
 
 		getTargetTiles = function(self, args)
-			return args.battle:calcNeighborTiles(args.ent.pos)
+			return args.battle:calcNeighborTiles(args.ent.standPos)
 				:mapi(function(tileInfo) return tileInfo.pos end)
 		end;
 
@@ -832,8 +873,8 @@ skills = table{
 			args.battle:runAnimation(args.ent, 'waitForAttack')
 			args.battle:runAnimation(args.ent, 'hurt')
 
-			for _,targetUnit in ipairs(unitsAtTilePos(args.battle, args.tile)) do
-				args.battle:stealFrom(targetUnit, args.ent)
+			for _,targetEnt in ipairs(unitsAtTilePos(args.battle, args.tile)) do
+				args.battle:stealFrom(targetEnt, args.ent)
 			end
 		end,
 
@@ -843,7 +884,7 @@ skills = table{
 		type = 'active',
 
 		getTargetTiles = function(self, args)
-			return args.battle:calcNeighborTiles(args.ent.pos)
+			return args.battle:calcNeighborTiles(args.ent.standPos)
 				:mapi(function(tileInfo) return tileInfo.pos end)
 		end,
 
@@ -929,15 +970,15 @@ skills = table{
 			local area = self:getTargetArea()
 			-- TODO where is calcRangeTiles?
 			local tiles = args.battle:calcRangeTiles(args.tile, area[1], area[2])
-			local targetUnits = args.battle:unitsOnTiles(tiles)
-			for _,targetUnit in ipairs(targetUnits) do
+			local targetEnts = args.battle:entsOnTile(tiles)
+			for _,targetEnt in ipairs(targetEnts) do
 				-- TODO prompt user to choose
 				local gp = 0
 				if args.ent.army.gold > 0 then
 					gp = math.random(math.floor(args.ent.army.gold * .1))
 				end
 				args.ent.army.gold -= gp
-				calc:adjustPoints(targetUnit, gp)
+				calc:adjustPoints(targetEnt, gp)
 			end
 		end;
 	},

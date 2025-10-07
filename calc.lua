@@ -9,10 +9,6 @@ local spells = require 'mod.ff6.db.spelldb'
 local threads = require 'threads'
 
 
-local function log(...)
---	print(...)	-- lazy disable/enable
-end
-
 -- TODO move to client
 local attackHitSoundBuffer = AudioBuffer('sound/punch.wav')
 local attackMissSoundBuffer = AudioBuffer('sound/swoosh.wav')
@@ -49,7 +45,7 @@ function Calc:useItemOnUnit(target, item, user)
 	assert(item)
 	
 	-- TODO - unify stat with attributes, like it already is with equipment?
-	local targetUndead = target.attributes:firstField('undead')
+	local targetUndead = target:getAttributeField('undead')
 	if targetUndead == nil then
 		targetUndead = target:stat'undead'
 	end
@@ -81,11 +77,11 @@ function Calc:useItemOnUnit(target, item, user)
 		end
 		
 		if item.attributes then
-			log('item setting attrs ', table.unpack(item.attributes))
+			trace('item setting attrs ', table.unpack(item.attributes))
 			target:setAttributes(item.attributes)
 		end
 		if item.attributesRemoved then
-			log('item removing attrs ', table.unpack(item.attributesRemoved))
+			trace('item removing attrs ', table.unpack(item.attributesRemoved))
 			target:removeAttributes(item.attributesRemoved)
 		end
 	end
@@ -115,21 +111,21 @@ function Calc:castSpell(targets, caster, spell, inmenu)
 	assert(targets)
 	assert(spell)
 	assert(caster)
-	log('Calc:castSpell spell='..spell.name..' targets', table.unpack(table.mapi(targets, function(v) return v.sprite end)))
+	trace('Calc:castSpell spell='..spell.name..' targets', table.unpack(table.mapi(targets, function(v) return v.sprite end)))
 	
 	local cost = caster:modifySpellCost(spell.cost)
-	log('spell cost',cost)	
+	trace('spell cost',cost)	
 	if cost > 0 then
 		-- i.e. drain mp before the spell goes off
 		if caster.mp < cost then
-			log("can't afford that spell... what were you thinking?")
+			trace("can't afford that spell... what were you thinking?")
 			return
 		end
 		caster.mp = caster.mp - cost
 	end
 	
 	for _,target in ipairs(targets) do
-		log('testing target '..target.sprite)
+		trace('testing target '..target.sprite)
 		
 		local hit
 		if inmenu then
@@ -155,8 +151,7 @@ function Calc:physAttackWithWeapon(defender, attacker, weapon, weaponField)
 		
 		-- physical attack miss plays a sound
 		-- but not, say, magic miss, so do sound here only
-		attackSound:setBuffer(attackMissSoundBuffer)
-		attackSound:play()
+		--attackSound:setBuffer(attackMissSoundBuffer)
 		return
 	end
 
@@ -169,11 +164,10 @@ function Calc:physAttackWithWeapon(defender, attacker, weapon, weaponField)
 	
 	-- TODO pass this to the client and play the sound there (for multiplayer)
 	if hit then
-		attackSound:setBuffer(attackHitSoundBuffer)
+		--attackSound:setBuffer(attackHitSoundBuffer)
 	else
-		attackSound:setBuffer(attackMissSoundBuffer)
+		--attackSound:setBuffer(attackMissSoundBuffer)
 	end
-	attackSound:play()
 	
 	if weapon and weapon.casts and weapon.castsOnAttack and math.random(4) == 4 then
 		self:runSpellNamed(weapon.casts, defender, attacker)
@@ -181,7 +175,7 @@ function Calc:physAttackWithWeapon(defender, attacker, weapon, weaponField)
 	
 	-- i think capture cuts out on magic? maybe? but either way
 	if (weapon and weapon.specialAction == 'steal item') then
-		log('todo - steal item')
+		trace('todo - steal item')
 	end
 	
 	return hit
@@ -208,16 +202,16 @@ function Calc:attackHits(defender, attacker, weapon, spell)
 		hitChance = attacker:stat'hitChance'
 	end
 
-	log('testing for dead...')
+	trace('testing for dead...')
 	-- can't target dead, unless we say so
 	if defender.hp == 0 and not (spell and spell.targetDead) then return false, 'nomiss' end
 
-	log('hits if level divides')
+	trace('hits if level divides')
 	if spell and spell.hitsIfLevelDivides then
 		return defender.level % hitChance == 0
 	end
 
-	log('testing attributes')
+	trace('testing attributes')
 
 	hitChance = defender:getAttributeMethodModifier{method='modifyHitChanceReceived', value=hitChance, attacker=attacker, weapon=weapon, spell=spell}
 	if hitChance == true or hitChance == false then return hitChance end
@@ -225,14 +219,14 @@ function Calc:attackHits(defender, attacker, weapon, spell)
 	hitChance = attacker:getAttributeMethodModifier{method='modifyHitChanceDealt', value=hitChance, defender=defender, weapon=weapon, spell=spell}
 	if hitChance == true or hitChance == false then return hitChance end
 	
-	log('testing mortal protection-from-death')
+	trace('testing mortal protection-from-death')
 	if spell and spell.mortalAttack then
 		if defender:stat'protectionFromDeath' then		-- technically this is immune-to-the-'dead'-attribute, but the game uses it as protection from mortal attacks
 			return false
 		end
 	end
 	
-	log('testing always hit')
+	trace('testing always hit')
 	if (weapon and weapon.alwaysHit) or (spell and spell.alwaysHit) then return true end
 	
 	if not (spell and spell.evadeByStamina) then
@@ -240,7 +234,7 @@ function Calc:attackHits(defender, attacker, weapon, spell)
 --[[ TODO backstab means only calc evade (and defense) based on accessories (no others nor base evade)
 	... and sidestab means only equipment (no base evade)
 		if not attackIsMagic then
-			log('testing backstab')
+			trace('testing backstab')
 			-- backstab
 			local smallestAngleDiff = (attacker.angle - defender.angle) % (math.pi * 2)
 			if smallestAngleDiff > math.pi then smallestAngleDiff = math.pi * 2 - smallestAngleDiff end
@@ -260,7 +254,7 @@ function Calc:attackHits(defender, attacker, weapon, spell)
 		hitChance = attacker:getAttributeMethodModifier{method='modifyNonStaminaHitChanceDealt', value=hitChance, defender=defender, weapon=weapon, spell=spell}
 		if hitChance == true or hitChance == false then return hitChance end
 		
-		log('testing atk max hitchance')
+		trace('testing atk max hitchance')
 		if hitChance >= 255 then return true end
 	end
 	
@@ -272,15 +266,15 @@ function Calc:attackHits(defender, attacker, weapon, spell)
 	end
 	
 	local frac = math.clamp((255 - evade * 2) + 1, 1, 255)	
-	log('testing atk hitChance '..hitChance..' * def evade '..evade..' frac '..frac)
+	trace('testing atk hitChance '..hitChance..' * def evade '..evade..' frac '..frac)
 	if hitChance * frac / 255 <= math.random(0,99) then return false end
 
 	if spell and spell.evadeByStamina then
-		log('testing evade by stamina')
+		trace('testing evade by stamina')
 		if not self:testStaminaHit(defender) then return false end
 	end
 	
-	log('passed')
+	trace('passed')
 	return true
 end
 
@@ -310,7 +304,7 @@ weapon.name == 'Sniper' ??? flags?
 ... works like 'Hawk Eye' bonus above
 --]]
 function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, weaponField)
-	log('dealDamage weapon=',weapon and weapon.name,' spell=',spell and spell.name)
+	trace('dealDamage weapon=',weapon and weapon.name,' spell=',spell and spell.name)
 
 	local attackIsMagic = spell and not spell.physical
 	
@@ -323,7 +317,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 	local affectsMP = (weapon and weapon.affectsMP) or (spell and spell.affectsMP)
 	local drains = (weapon and weapon.drains) or (spell and spell.drains)
 
-	local defenderUndead = defender.attributes:firstField('undead')
+	local defenderUndead = defender:getAttributeField('undead')
 	if defenderUndead == nil then
 		defenderUndead = defender:stat'undead'
 	end
@@ -336,7 +330,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 	end
 	
 	local attackElements = (weapon and weapon.elementsDamage) or (spell and spell.elements)
-	log('attack elements', table.unpack(attackElements or {}))
+	trace('attack elements', table.unpack(attackElements or {}))
 
 	local critical = false
 	if not spell then
@@ -369,7 +363,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 	
 		-- percentage-of-max damage override
 	
-		log('start',dmg)
+		trace('start',dmg)
 		if (weapon and weapon.oneSixteenthOfMax) or (spell and spell.oneSixteenthOfMax) then
 			local power
 			if spell then power = spell.power end
@@ -383,25 +377,25 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 				affectsField = 'mp'
 			end
 
-			log('fraction',power/16)
-			log('maximum',defender:stat(affectsField..'Max'))
+			trace('fraction',power/16)
+			trace('maximum',defender:stat(affectsField..'Max'))
 			dmg = math.floor(defender:stat(affectsField..'Max') * power / 16)
-			log('dmg',dmg)
+			trace('dmg',dmg)
 		else
 		
 			-- magic power vs phys power
 
 			if attackIsMagic then
 				dmg = attacker:stat'magicPower'
-				log('magic power',dmg)
+				trace('magic power',dmg)
 				if attackerIsMonster then
 					dmg = math.floor(dmg * 3 / 2)
-					log('monster bonus',dmg)
+					trace('monster bonus',dmg)
 				end
 				dmg = spell.power * 4 + math.floor(attacker.level * dmg * spell.power / 32)
-				log('spell power',spell.power)
-				log('attacker level',attacker.level)
-				log('dmg',dmg)
+				trace('spell power',spell.power)
+				trace('attacker level',attacker.level)
+				trace('dmg',dmg)
 			else	-- physical
 				local physPower = attacker:stat'physPower'
 				
@@ -439,7 +433,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 				and not (spell and spell.noPenaltyForMultiple)
 				then
 					dmg = math.floor(dmg / 2)
-					log('multiple targets',dmg)
+					trace('multiple targets',dmg)
 				end
 
 				--[[
@@ -448,7 +442,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 				and not attacker:stat'sameDamageFromBackRow'
 				then
 					dmg = math.floor(dmg / 2)
-					log('back row',dmg)
+					trace('back row',dmg)
 				end
 				--]]
 				
@@ -456,11 +450,11 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 					local baseDamage = dmg
 					dmg = attacker:getAttributeMethodModifier{method='modifyDamageDealt', value=dmg, defender=defender, weapon=weapon, spell=spell, attackElements=attackElements}
 					if critical then dmg = dmg + baseDamage end
-					log('morphed / critical hit / berzerk',dmg)
+					trace('morphed / critical hit / berzerk',dmg)
 				end
 				
 				dmg = math.floor(dmg * math.random(224, 255) / 256) + 1
-				log('randomize',dmg)
+				trace('randomize',dmg)
 				
 				-- now for the defender ...
 				
@@ -473,7 +467,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 					end
 					
 					dmg = math.floor(dmg * (255 - defense) / 256) + 1
-					log('defense',dmg)
+					trace('defense',dmg)
 				end
 			end
 		end	-- where should percentage attacks cut out?
@@ -486,30 +480,32 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 			if not undefendable and not spellFromUseAsItem then
 
 				if not attackIsMagic and defenderIsDefending then dmg = math.floor(dmg / 2) end
-				log('defending phys',dmg)
+				trace('defending phys',dmg)
 				if not attackIsMagic and defenderIsInBackRow then dmg = math.floor(dmg / 2) end
-				log('back row',dmg)
+				trace('back row',dmg)
 				if defenderIsMorphed then dmg = math.floor(dmg / 2) end
-				log('defender morphed',dmg)
+				trace('defender morphed',dmg)
 			end
 			
 			if not healing and not (attackerIsMonster or defenderIsMonster) then dmg = math.floor(dmg / 2) end
-			log('character hits character',dmg)
+			trace('character hits character',dmg)
 			
-			if not attackIsMagic and not undefendable and not spellFromUseAsItem then
+			if not attackIsMagic 
+			and not undefendable 
+			and not spellFromUseAsItem 
+			then
 				local mult = 0
 				
 				if weapon and weapon.specialAction == 'double damage to humans' and defender.human then
-					mult = mult + 2
+					mult += 2
 				end
 				
 				-- backstab
-				local smallestAngleDiff = (attacker.angle - defender.angle) % (math.pi * 2)
-				if smallestAngleDiff > math.pi then smallestAngleDiff = math.pi * 2 - smallestAngleDiff end
-				if smallestAngleDiff < math.pi * .25 then mult = 1 end
+				local smallestDirIndexDiff = (attacker.dirIndex - defender.dirIndex) & 3
+				if smallestDirIndexDiff == 0 then mult = 1 end
 
 				dmg = dmg + math.floor(dmg / 2) * mult
-				log('backstab',dmg)
+				trace('backstab',dmg)
 			end
 			
 			-- petrify went here
@@ -521,7 +517,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 				if anyInCommon(attackElements, defender:stat'elementsImmune') then dmg = 0 end
 				if anyInCommon(attackElements, defender:stat'elementsHalf') then dmg = math.floor(dmg / 2) end
 				if anyInCommon(attackElements, defender:stat'elementsWeak') then dmg = dmg * 2 end
-				log('elemental',dmg)
+				trace('elemental',dmg)
 			end
 		end
 
@@ -539,24 +535,24 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 	dmg = defender:getAttributeMethodModifier{method='modifyDamageReceived', value=dmg, attacker=attacker, weapon=weapon, spell=spell, attackElements=attackElements}
 	if not dmg then return end	-- if modifyDamageReceived explicitly returned 'false' then no more damage
 
-	log('defender attributes:', table.unpack(table.mapi(defender.attributes, function(v) return v.name end)))
-	log('after defender attributes: ',dmg)
+	trace('defender attributes:', table.unpack(table.mapi(defender.attributes, function(v) return v.name end)))
+	trace('after defender attributes: ',dmg)
 
 	-- setting and removing attributes
 
 	local damageAttributes = (spell and spell.attributes) or (weapon and weapon.attributes)
-	log('setting attributes ', table.unpack(damageAttributes or {}))
+	trace('setting attributes ', table.unpack(damageAttributes or {}))
 	if damageAttributes then
 		defender:setAttributes(damageAttributes)
 	end
 	
 	local attributesRemoved = (spell and spell.attributesRemoved) or (weapon and weapon.attributesRemoved)
-	log('removingn attributes ', table.unpack(attributesRemoved or {}))
+	trace('removingn attributes ', table.unpack(attributesRemoved or {}))
 	if attributesRemoved then
 		defender:removeAttributes(attributesRemoved)
 	end
 
-	log('defender attributes:', table.unpack(table.mapi(defender.attributes, function(v) return v.name end)))
+	trace('defender attributes:', table.unpack(table.mapi(defender.attributes, function(v) return v.name end)))
 	
 	-- taking life and killing things
 	
@@ -588,7 +584,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 	-- and undead merely reverses ... damage... overall ... no.
 	-- we'd also need a special flag for life-based damages, like potions, regen, doom, (poison?)
 	if givesLife and defenderUndead then
-		log('undead being healed')
+		trace('undead being healed')
 		dmg = defender:stat'hpMax'
 	end
 	
@@ -606,7 +602,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 
 	local didHit
 	if dmg > 0 then
-		log('final:',dmg)
+		trace('final:',dmg)
 
 		-- upper bound by max hp/mp
 		if drains then
@@ -636,7 +632,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 	-- no breaking if it doesn't have an associated equip field (like for Throw)
 	if weapon and weapon.chanceToBreak and weaponField then
 		if math.random(0, attacker.hp % 10) == 0 then
-			log('breaking attack weapon')
+			trace('breaking attack weapon')
 			attacker:setEquip(weaponField, nil)
 		end
 	end
@@ -676,7 +672,7 @@ function Calc:adjustPoints(defender, dmg, affectsMP, givesLife)
 		-- do any battle attribute callbacks onAdjustPoints
 		local response
 		for _,army in ipairs(defender.battle.armies) do
-			for _,reactingUnit in ipairs(army.units) do
+			for _,reactingUnit in ipairs(army.ents) do
 				response = reactingUnit:getAttributeMethodValue('adjustPointsResponse', reactingUnit, adjustPointsArgs)
 				if response ~= nil then break end
 			end
@@ -706,21 +702,25 @@ function Calc:adjustPoints(defender, dmg, affectsMP, givesLife)
 	if not affectsMP then
 		field = 'hp'
 		if heal then
-			color = {.5, 1, .5, 1}
+			color = colors.healsHP
 		else
-			color = {1, 1, 1, 1}
+			color = colors.damageHP
 		end
 	else
 		field = 'mp'
 		if heal then
-			color = {.5, 1, 1, 1}
+			color = colors.healsMP
 		else
-			color = {1, .5, 1, 1}
+			color = colors.damageMP
 		end
 	end
 	
 	if defender.battle then
-		defender.battle:addFloatingText(defender.pos, text, color)
+		TextObj{
+			text = text,
+			pos = defender.pos,
+			color = color,
+		}
 		
 		if not heal then
 
@@ -750,8 +750,7 @@ end
 
 function Calc:unitDied(unit)
 
-	attackSound:setBuffer(attackDeadSoundBuffer)
-	attackSound:play()
+	--attackSound:setBuffer(attackDeadSoundBuffer)
 
 	for _,attribute in ipairs(table(unit.attributes)) do
 		if attribute.unitDied then
@@ -762,7 +761,11 @@ end
 
 function Calc:miss(who)
 	if who.battle then
-		who.battle:addFloatingText(who.pos, 'Miss!', {1,1,1,1})
+		TextObj{
+			text = 'Miss!',
+			pos = who.pos,
+			color = colors.white,
+		}
 	end
 end
 

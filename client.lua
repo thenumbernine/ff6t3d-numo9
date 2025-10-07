@@ -56,8 +56,8 @@ Window.init = |:,args|do
 	self.ent = args.ent
 
 	self.fixed = args.fixed
-	self.currentLine = 1
-	self.firstLine = 1
+	self.currentLine = args.currentLine or 1
+	self.firstLine = 1	-- for scrolling
 	self.pos = args.pos
 		and args.pos:clone()
 		or (vec2() + (1 + #self.client.winstack))
@@ -118,7 +118,10 @@ Window.onCancel = |:| do
 		self:remove()
 	end
 end
-Window.remove = |:| self.client.winstack:removeObject(self)
+Window.remove = |:| do
+	self.closed = true
+	self.client.winstack:removeObject(self)
+end
 Window.moveCursor = |:,step|do
 	if #self.selectableLines == 0 then
 		self.currentLine = 1
@@ -332,60 +335,77 @@ Client.BattleWindow.refresh = |:|do
 	}
 
 	-- TODO here 'Act' or insert its sub-actions here:
-	lines:insert{
-		text = 'Fight',
-		disabled = || currentEnt.acted,
-		onSelect = || do
-			-- [[
-			Client.BattleFightWindow{
-				client = client,
-				ent = currentEnt,
-			}
-			--]]
-			--[[
-			local battle = client.army.battle
-			skills.Fight:onClick{
-				ent = currentEnt,
-				doSkill = |args|do
-					-- TODO clientBattleCurrentUnitCalcActionRangeTiles
-					--   show the action range tiles, i.e. click highlights
-					local rangeTiles, areaGenerator, color = skill:getEntTargettingInfo{
-						ent = ent,
-					}
-					-- TODO show the result
-
-					battle:pickTile{
-						areaGenerator = skill:getAreaGenerator{
-							ent = currentEnt
-						},
-						ok = |battle, tile|do
-							-- TODO clientBattleCurrentUnitPerformAction
-							battle:entPerformActionInMenu{
-								ent = currentEnt,
-								tile = tile,
-							}
-						end,
-					}
-				end,
-			}
-			--]]
-		end,
-	}
-
-	-- add in other skill actions here
-	local addSkill = |skill|
-		skill and lines:insert{
+	local addSkill = |skill| do
+		if not skill then return end
+		lines:insert{
 			text = skill.name,
 			disabled = || currentEnt.acted,
 			onSelect = || do
+				local battle = client.army.battle
 				skill:onClick{
+					client = client,
 					ent = currentEnt,
+					
+					-- comes from skill:onClick
 					doSkill = |args|do
-						trace'TODO'
+						-- ironically this is just forwarded anways so... its in the scope above us.
+						local cancel = args.cancel
+						args.cancel = nil
+						args.done = nil
+					
+						-- HERE clientBattleCurrentUnitCalcActionRangeTiles
+						-- TODO pass it subaction, prompt client to choose that from a list if its availabe.
+						-- on cancel do cancel
+						-- on done do done
+						local ent = args!.ent
+						local rangeTiles, areaGenerator, color = skill:getEntTargettingInfo(args)
+					
+						-- done already?
+						client:pickTile{
+							tiles = rangeTiles,
+							--[==[
+							tile = currentEnt.standPos,
+							-- wait is this just the highlight around the targetted tile to show its effect before the 'ok/cancel' ?
+							areaGenerator = skill:getAreaGenerator{
+								battle = battle,
+								ent = ent,
+							},
+							--]==]
+							ok = |win, tile|do
+								-- TODO this was BattleServer:currentUnitPerformAction
+								-- which then called BattleServer:unitPerformActionInMenu
+								-- which then called BattleServer:unitPerformActionNewThread
+								-- which then called BattleServer:unitPerformAction .. which I renamed to Battle:performSkill
+								-- which then called netcom battleCurrentUnitPerformedAction
+								
+								-- have a unit act via a skill object
+								battle:performSkill{
+									ent = currentEnt,
+									battle = battle,
+									skill = skill,
+									tile = tile,
+									done = ||do
+										-- end turn? 
+										-- refresh window? 
+										-- idk?
+										-- just close window?
+										-- block thread while animations run?
+										
+										currentEnt.acted = true
+									end,
+								}
+							end,
+							cancel = cancel,
+						}
 					end,
 				}
 			end,
 		}
+	end
+
+	addSkill(skills.Fight)
+	addSkill(skills.Item)
+
 	addSkill(currentEnt.job.primarySkill)
 	for _,skillField in ipairs(currentEnt.skillFields) do
 		addSkill(currentEnt[skillField])
@@ -661,17 +681,50 @@ TileWithOptionsWindow.chooseTile = |:|do
 	self:onPickTile(tile)
 end
 
+
+--[[
+args:
+	tiles = tiles,
+	ok = what to call upon choose
+	TODO 'onSelect' to just 'ok'
+		'onCancel' to 'cancel' ?
+	cancel = (optional) what to call when the user cancels
+--]]
+Client.pickTile = |:, args| do
+	-- TODO tile = vec3 vs tile = tileinfo vs what does TileWindow need in tile other than its pos?
+	local tilePoss = args!.tiles
+	assert.ge(#tilePoss, 0, "client:pickTile() tiles is empty")
+	local ok = args!.ok
+	local cancel = args.cancel
+	fork(|| do
+		local win = TileWithOptionsWindow{
+			client = self,
+			tiles = table.mapi(tilePoss, |tilePos| {pos=tilePos}),
+			cursorPos = tilePoss[1],
+		}
+		win.onPickTile = |win, tile| do
+			ok(win, tile.pos)
+			win:remove()
+		end
+		win.onCancel = |win| do
+			local _ = cancel?()
+			win:remove()
+		end
+
+		-- modal wait for done/close
+		while not win.closed do flip() end
+	end)
+end
+
+
 BattleMoveWindow = TileWithOptionsWindow:subclass()
 BattleMoveWindow.getTiles = |:|do
-	-- TODO just have it battle:calcMoveTiles, and no need to pass armies
-	local army = self.client.army
 	--local searchRadius = 3	-- TODO bounding bbox?
-	return stage:calcMoveTiles{
+	return self.client.army.battle:calcMovementTiles{
 		start = self.cursorPos,
 		horz = 3,
 		vert = 3,
 		occludeEnemies = true,
-		armies = army.battle.armies,
 		currentArmy = army,
 	}
 end
@@ -696,7 +749,7 @@ BattleMoveWindow.onPickTile = |:, tile| do
 		while true do
 			local t = time()
 			local dt = t - startTime
-			dt = dt * 4	-- 1/4 a second on each tile
+			dt *= 4	-- 1/4 a second on each tile
 			local index = math.floor(dt)
 			local frac = dt - index
 			index = index + 1		-- because lua is 1-based
@@ -707,12 +760,13 @@ BattleMoveWindow.onPickTile = |:, tile| do
 			local delta = dst - src
 			-- TODO path's pos's are standpos's ...
 			-- TODO fractional setStandPos. ..
-			ent:lookAt(dst:unpack())
+			ent.dirIndex = math.floor((math.atan2(delta.y, delta.x) / (math.pi / 2)) + .5) & 3
+			ent.standPos:set(dst:unpack())
 			ent.pos = src + delta * frac
-			ent.pos.z += 1	-- TODO slopes ...
-			ent.pos.x = ent.pos.x + .5
-			ent.pos.y = ent.pos.y + .5
-			coroutine.yield()
+			ent.pos.x += .5
+			ent.pos.y += .5
+			ent.pos.z = stage:getSurfaceZ(ent.pos.x, ent.pos.y, ent.standPos.z)
+			flip()
 		end
 
 		ent.seq = lastSeq
@@ -731,30 +785,6 @@ BattleMoveWindow.onPickTile = |:, tile| do
 		self:remove()
 	end)
 end
-
-
--- TODO actions in general
-Client.BattleFightWindow = TileWithOptionsWindow:subclass()
-Client.BattleFightWindow.getTiles = |:| do
-	local army = self.client.army
-	local tiles = stage:calcTargettingTiles{
-		start = self.cursorPos,
-		horz = 1,
-		vert = 3,
-		armies = army.battle.armies,
-		--entsToIgnore = ...
-	}:mapi(|tilePos| {pos=tilePos})
-	self.cursorPos += dirForIndex![self.ent.dirIndex]
-	return tiles
-end
-Client.BattleFightWindow.onPickTile = |:, tile| do
-	-- TODO fight animation
-	local ent = self.ent
-	ent:lookAt(tile.pos:unpack())
-	ent:attackPos(tile.pos)
-	self:remove()
-end
-
 
 Client.ChooseEquipItemWindow = Window:subclass()
 Client.ChooseEquipItemWindow.init = |:, args| do
@@ -853,36 +883,42 @@ Client.PlayerWindow.refresh = |:|do
 			text = 'Job : '..(ent?.job?.name ?? '-'),
 			onSelect = || do
 				local jobWin
+
+				local currentLine
+				local lines = table.mapi(jobs, |job, i, t|  do
+					if job == ent.job then currentLine = #t+1 end
+					local jobInfo = ent.jobInfo[job.name]
+					if jobInfo and jobInfo.unlocked then
+						return {
+							text = tostring(job.name),
+							onDraw = |:, x, y, sel|do
+								local frame = animGetFrame(
+									anims[job.sprite],
+									sel and 'cheer' or 'stand',
+									nil,
+									90
+								)
+								spr(
+									frame.spriteIndex,
+									frame.spriteWidth + 8 * jobWin.border.max.x + 1 + (y % 3) * 16,
+									frame.spriteHeight + y,
+									frame.spriteWidth,
+									frame.spriteHeight
+								)
+							end,
+							onSelect = ||do
+								ent:setJob(job)
+								jobWin:remove()
+								self:refresh()
+							end,
+						}, #t+1
+					end
+				end)
+
 				jobWin = Window{
 					client = client,
-					lines = table.mapi(jobs, |job, i, t|  do
-						local jobInfo = ent.jobInfo[job.name]
-						if jobInfo and jobInfo.unlocked then
-							return {
-								text = tostring(job.name),
-								onDraw = |:, x, y, sel|do
-									local frame = animGetFrame(
-										anims[job.sprite],
-										sel and 'cheer' or 'stand',
-										nil,
-										90
-									)
-									spr(
-										frame.spriteIndex,
-										frame.spriteWidth + 8 * jobWin.border.max.x + 1 + (y % 3) * 16,
-										frame.spriteHeight + y,
-										frame.spriteWidth,
-										frame.spriteHeight
-									)
-								end,
-								onSelect = ||do
-									ent:setJob(job)
-									jobWin:remove()
-									self:refresh()
-								end,
-							}, #t+1
-						end
-					end),
+					currentLine = currentLine,
+					lines = lines,
 				}
 			end,
 		},
@@ -901,8 +937,8 @@ Client.PlayerWindow.refresh = |:|do
 				}
 
 				local refreshSkillFieldWin
-				refreshSkillFieldWin = ||
-					skillFieldWin:setLines(ent.skillFields:mapi(|skillField| {
+				refreshSkillFieldWin = || do
+					local lines = ent.skillFields:mapi(|skillField| {
 						text = skillFieldIcons[skillField]..': '..(ent[skillField]?.name ?? '-'),
 						onSelect = || do
 							local nullSkill = {name = '-None-'}
@@ -912,16 +948,17 @@ Client.PlayerWindow.refresh = |:|do
 								local jobInfo = ent.jobInfo[job.name]
 								if jobInfo and jobInfo.unlocked then
 									for _,skill in ipairs(job.skills) do
-										if ent:canSetSkill(skillField, skill) then
-
-											local alreadyEquipped
-											for _,otherSkillField in ipairs(ent.skillFields) do
-												if ent[otherSkillField] == skill then
-													alreadyEquipped = true
-													break
-												end
+										
+										-- see if we have it equipped anywhere.  if so, hide it.
+										local alreadyEquipped
+										for _,otherSkillField in ipairs(ent.skillFields) do
+											if ent[otherSkillField] == skill then
+												alreadyEquipped = true
+												break
 											end
-											if not alreadyEquipped then
+										end
+										if not alreadyEquipped then
+											if ent:canSetSkill(skillField, skill) then
 
 												-- only don't put the primary if it's of our current job cuz its already automatically set?
 												--if skill ~= job.primarySkill
@@ -960,7 +997,10 @@ Client.PlayerWindow.refresh = |:|do
 								end),
 							}
 						end,
-					}))
+					})
+
+					skillFieldWin:setLines(lines)
+				end
 				refreshSkillFieldWin()
 			end,
 		},
@@ -1321,7 +1361,7 @@ Client.render = |:|do
 
 	-- turn on lighting for view setup & drawing the illuminated scene.
 	-- now our next viewMatrix is our permanent viewMatrix for lighting for the rest of this scene.
-	poke(ramaddr'useHardwareLighting', 1)
+	poke(ramaddr'useHardwareLighting', useHardwareLighting)
 
 	-- TODO change input to 3D
 	do

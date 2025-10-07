@@ -135,7 +135,7 @@ Unit.allSkillFields = table{
 
 Unit.genders = table{'male', 'female', 'monster'}
 
--- TODO hmm monsters ...
+--[=[ TODO hmm monsters ...
 Unit.speciesType = table{
 	{name='Spider', bodyType='arachnid', size='tiny', weight=.1},
 	{name='Snake', bodyType='reptile', size='small', weight=.5},
@@ -182,8 +182,12 @@ for i=1,#Unit.speciesType do
 	Unit.speciesType[i] = speciesType
 	Unit.speciesType[speciesType.name] = speciesType
 end
+--]=]
 
 Unit.init = |:,args|do
+	self.gender = args.gender or Unit.genders:pickRandom()
+
+--[=[	
 	if self.speciesType then
 		for _,baseField in ipairs(self.statFields) do
 			local field = baseField..'Range'
@@ -192,10 +196,8 @@ Unit.init = |:,args|do
 			end
 		end
 	end
-
-	self.gender = args.gender or Unit.genders:pickRandom()
-
 	setFieldsByRange(self,self.statFields)
+--]=]
 
 	if args.army then
 		args.army:addEnt(self)
@@ -204,6 +206,23 @@ Unit.init = |:,args|do
 	self.chargeActions = table()
 	self.attributes = table()
 	self:setAttributes(args.attributes)
+
+	for _,field in ipairs(self.statFields) do
+--trace('testing field', field)		
+		if field ~= 'level' 
+		and field ~= 'exp' 
+		and field ~= 'expForLevelUp' 
+		then
+			if args[field] then
+				self[field] = args[field]
+			end
+--trace('field is', self[field])			
+			if not self[field] then
+--trace("didn't get a base value for field "..field)
+				self[field] = 0
+			end
+		end
+	end
 
 	self.jobInfo = args.jobInfo or {}
 	self.skillsUnlocked = args.skillsUnlocked or {}
@@ -288,6 +307,104 @@ end
 
 
 --[[
+helper for Unit:getStat()
+fv:
+	statField
+	value (written if possible)
+--]]
+function Unit:getStatInitValue(fv)
+	fv.foundHandEquip = false
+	fv.value = self[fv.statField]
+--trace('setting', fv.statField, 'fv', fv.value)
+end
+
+--[[
+fv:
+	statField
+	value
+	valueType
+	accumValue
+	accumValueType
+if this comes from the equipment accum:
+	equipField
+	equip
+--]]
+function Unit:getStatAccumNumber(fv)
+	-- special case to make evades %age-based
+	if fv.statField == 'physEvade' or fv.statField == 'magicEvade' then
+		fv.value = math.clamp(1 - fv.value / 100, 0, 1)
+		local accumValue = math.clamp(1 - fv.accumValue / 100, 0, 1)
+		fv.value = fv.value * accumValue
+		fv.value = math.floor(100 * (1 - fv.value))
+	else
+		fv.value = (fv.value or 0) + fv.accumValue
+	end
+
+	-- track default hand stuff
+	if (fv.equipField == 'equipLHand' and fv.equip.type == 'weapon')
+	or (fv.equipField == 'equipRHand' and fv.equip.type == 'weapon')
+	then
+		fv.foundHandEquip = true
+	end	
+end
+
+-- by default stats init at zero and accumulate with +
+-- but this allows that to be changed
+--[[
+fv:
+	statField
+	value
+	valueType
+	accumValue
+	accumValueType
+if this comes from the equipment accum:
+	equipField
+	equip
+--]]
+function Unit:getStatAccum(fv)
+	fv.accumValueType = type(fv.accumValue)
+	if fv.accumValue ~= nil then
+		if fv.value == nil then
+			fv.value = fv.accumValue
+			fv.valueType = fv.accumValueType
+		else
+			assert.eq(fv.valueType, fv.accumValueType)
+			if fv.valueType == 'number' then
+				self:getStatAccumNumber(fv)
+			elseif fv.valueType == 'boolean' then
+				fv.value = fv.value or fv.accumValue
+			elseif fv.valueType == 'table' then
+				fv.value = setUnion(fv.value or {}, fv.accumValue)
+			else
+				error('got an unknown stat value type '..tostring(fv.valueType))
+			end
+		end
+	end
+end
+
+--[[
+fv:
+	statField
+	value
+	valueType
+--]]
+function Unit:getStatPostAccum(fv)
+	-- special case for these fields, which are numbers:
+	-- taking this out -- should already be done in ctor
+	-- if table.find(self.statFields, statField) then value = value or 0 end
+	
+	-- special case: +10 phys power for no weapon
+	if not fv.foundHandEquip then
+		if fv.statField == 'physPower' then
+			fv.value = (fv.value or 0) + 10
+		elseif statField == 'hitChance' then
+			fv.value = (fv.value or 0) + 200
+		end
+	end
+end
+
+
+--[[
 returns a player's current stat
 it accumulates it with the player's field and all their equipment's fields
 	if it's a number then it gets added
@@ -296,76 +413,61 @@ it accumulates it with the player's field and all their equipment's fields
 if it's in the 'statFields' list above then it gets cast it as a number
 last there's a tiny hack for getting physPower when no weapon is equipped
 --]]
-function Unit:stat(field)
-	local value
+function Unit:stat(statField)
+--trace('stat', statField)	
+	local fv = {
+		statField = statField,
+	}
 
-	if field:sub(1,8) == 'elements'
-	--or field == 'equipFields'
-	then
-		value = table(self[field])
-	elseif field == 'undead'
-	or field == 'preventBreak'
-	or field == 'hidden'
-	then
-		value = false
-	else
-		if not self.statFieldSet[field] then
-			error("Unit:stat got an unknown field: "..tostring(field))
-		end
-		value = self[field]
-	end
-	if value == nil then
-		error("failed to find value for field "..tostring(field))
-	end
-
-	local sources = table()
-
-	if self.job then sources:insert(self.job) end
-
-	do -- if field ~= 'equipFields' then	-- recursive call ... lets say equipment can't modify equipment so this isn't recursive.  all I was planning was 'race'
-		for _,equipField in ipairs(self.equipFields) do
-			local equip = self[equipField]
-			if equip then
-				if not self:hasAttribute('Disable '..equipField:sub(6)) then
-					sources:insert(equip)
-				end
-			end
+	self:getStatInitValue(fv)
+	fv.valueType = type(fv.value)
+	
+	for _,equipField in ipairs(self.equipFields) do
+		fv.equipField = equipField
+		fv.equip = self[equipField]
+		if fv.equip then
+			fv.accumValue = fv.equip[fv.statField]
+			Unit:getStatAccum(fv)
 		end
 	end
-
-	sources:append(self:getAllSkills())
-	sources:append(self.attributes)
-
-	for i=1,#sources do
-		local src = sources[i]
-		local srcValue = src[field]
-		if srcValue ~= nil then
-			if type(srcValue) ~= type(value) then
-				print("for field "..field)
-				print("srcValue is "..srcValue.." type "..type(srcValue))
-				print("value is "..value.." type "..type(value))
-				error("and they don't match")
-			end
-			if type(value) == 'number' then
-				value = value + srcValue
-			elseif type(value) == 'boolean' then
-				value = value or srcValue
-			elseif type(value) == 'table' then
-				value = setUnion(value, srcValue)
-			end
-		end
-
-		local modifyFunc = src[field..'Modifier']
-		if modifyFunc then
-			value = modifyFunc(src, value, unit)
+	-- clear temp state vars
+	fv.equipField = nil
+	fv.equip = nil
+	fv.accumValue = nil
+	fv.accumValueType = nil
+	
+	-- runs after accum'ing equpiment, but before permuting via attributes
+	self:getStatPostAccum(fv)
+	
+	--[[
+	TODO
+	give equipment a default permute function that adds any like member vars
+	then allow override, thus removing the separate loop above
+	--]]
+	-- special case: any 'raise whatever' bitflags on any equipment
+	-- should 'baseValue' be the value from all equip before any modifiers?
+	-- or should it be the value of the char before equip?
+	local baseValue = fv.value
+	for _,equipField in ipairs(self.equipFields) do
+		local equip = self[equipField]
+		if equip and equip.calcUnitStat then
+			-- option to return 'nil' and opt out of modification
+			fv.value = equip:calcUnitStat(fv.statField, fv.value, baseValue, self) or fv.value
 		end
 	end
-
-	if type(value) == 'number' then
-		value = math.floor(value)
+	
+	-- apply attribute modifiers
+	-- Unit.getAttributeMethodModifier only works with numbers.
+	-- value will be set to the unit's stat value by default.
+	-- for all Unit.statFields entries we'll already have a number
+	-- so if it's a foreign stat (like the flags I'm slowly removing) then it might have a non-number, 
+	-- but we can ignore this for such fields
+	if type(fv.value) == 'number' then
+		fv.value = self:getAttributeMethodModifier{method='modifyStat', value=fv.value, field=fv.statField}
 	end
-
-	return value
+	
+--trace('returning', fv.value)
+	return fv.value
 end
 
 
@@ -577,7 +679,9 @@ end
 
 -- returns the first non-nil value the requested field among all attributes
 function Unit:getAttributeField(field)
-	return self.attributes:firstField(field)
+	for _,attr in ipairs(self.attributes) do
+		if attr[field] then return attr[field] end
+	end
 end
 
 -- gets the first non-nil value of the requested method name among all attributes
@@ -927,8 +1031,6 @@ function Unit:canUseSpell(spell)
 end
 
 
-
-
 Unit.update = |:| do
 	Unit.super.update(self)
 	if self.dead then return end
@@ -936,7 +1038,7 @@ Unit.update = |:| do
 		if self.battle then
 			if self.battle.currentEnt == self then
 
-				-- TODO use calcMoveTiles, not "walk"
+				-- TODO use calcMovementTiles, not "walk"
 
 				local pathsForEnemies = table()
 				for _,enemy in ipairs(self.battle:enemiesOf(self)) do
@@ -970,7 +1072,12 @@ trace'no paths found - ending turn'
 					if #path == 1 then
 						local dirIndex = path:remove(1).dirIndex
 						self.dirIndex = dirIndex
-						self:attackPos((self.standPos + dirForIndex![dirIndex]):clamp(self.battle.bbox))
+						self.battle:attackTile(
+							self,
+							(self.standPos + dirForIndex![dirIndex]):clamp(self.battle.bbox)
+						)
+						self.acted = true
+						self.movesLeft = 0
 					end
 					if self.acted or self.movesLeft == 0 or #path == 0 then
 						self:endTurn()
@@ -1156,10 +1263,13 @@ end
 
 Unit.beginBattle = |:,battle|do
 	self.battle = battle
+	self.walking = false
+	self.seq = 'stand'
 	self.chargeTime = 0
 	self.hp = self:stat'hpMax'
 	self.movesLeft = 0
-	self.pos = self.pos:floor() + vec3(.5, .5, 0)
+	-- reset us to whatever we were last standing on
+	self:setStandPos(self.standPos:unpack())
 end
 
 Unit.endBattle = |:|do
@@ -1168,7 +1278,6 @@ end
 
 Unit.beginTurn = |:|do
 	self.chargeTime = 100
-	self.walking = false
 	self.movesLeft = self:stat'move'
 	self.turnStartPos = self.standPos:clone()
 	self.acted = false
@@ -1188,44 +1297,4 @@ Unit.endTurn = |:|do
 		self.chargeTime += 20
 	end
 	self.battle:endTurn()
-end
-
--- 'pos' is a standPos i.e. pos of tile beneath target in integer coords
-Unit.attackPos = |:, pos|do
-	self:lookAt(pos:unpack())
-	self.acted = true
-	if self.movesLeft ~= self:stat'move' then self.movesLeft = 0 end
-	assert.eq(self!.battle.currentEnt, self)
-	for _,other in ipairs(entsAtStandPos(pos:unpack())) do
-		if other.attackable then
-			self:attackTarget(other)
-		end
-	end
-end
-
-Unit.attackTarget = |:, target|do
-	local hitChance = math.clamp(self:stat'hitChance' - target:stat'physEvade', 5, 100)
-	if math.random(100) > hitChance then
-		TextObj{
-			text = 'Miss',
-			pos = target.pos,
-		}
-		return
-	end
-	local physDefense = target:stat'physDefense' - .5 * self:stat'physPower'
-	physDefense = 1 - math.clamp(physDefense, 0, 95) / 100
-	local dmg = math.ceil(self:stat'physPower' * physDefense)
-	target:takeDamage(dmg, self)
-end
-
-Unit.takeDamage=|:,dmg,inflicter|do
-	self.hp = math.max(self.hp - dmg, 0)
-	TextObj{
-		text = tostring(dmg),
-		pos = self.pos,
-	}
-	if self.hp == 0 then
-		inflicter:addExp(self:getExpGiven())
-		self:die()
-	end
 end

@@ -61,7 +61,7 @@ entsWithinRadius=|pos, radius|do
 	return closeEnts
 end
 
--- TODO this versus calcMoveTiles' paths-per-tile ... hmm
+-- TODO this versus calcMovementTiles' paths-per-tile ... hmm
 -- also TODO this doesn't use standPos yet
 pathSearchToPoint=|args|do
 	local bbox = args!.bbox
@@ -177,8 +177,23 @@ Entity.setPos = |:,pos|do
 	assert(pos)
 	self.lastpos:set(self.pos)
 	self.pos:set(pos)
-	-- TODO TODO re-determine standPos based on surfaceZ
-	self.standPos:set(self.pos:clone():floor())
+
+	-- re-determine standPos as whatever is directly under us
+	-- This is just for followers mid-jump when you get into a battle, they would otherwise get stuck in the air.
+	-- TODO for flying units I'll have to redo calcMovementTiles, and in their case, don't bother with this.
+	self.standPos:set(
+		math.floor(self.pos.x),
+		math.floor(self.pos.y),
+		math.floor(self.pos.z))
+	while self.standPos.z > 0 do
+		local blockType = stage:getBlockType(self.standPos:unpack())
+		if not blockType or not blockType.solid or blockType.cantStand then
+			self.standPos.z -= 1
+		else
+			break
+		end
+	end
+
 	if stage:getBlockType(self.standPos:unpack()).empty then
 		self.standPos.z -= 1
 	end

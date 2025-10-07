@@ -1,3 +1,6 @@
+--useHardwareLighting = 1
+useHardwareLighting = 0	-- for testing
+
 do
 	-- font fixed-width
 	-- TODO auto build this at cart load based on font[0] ?
@@ -6,8 +9,6 @@ do
 		poke(fontWidthAddr+i,8)
 	end
 end
-
-pokew(ramaddr'useHardwareLighting', 1)
 
 local dt = 1/60
 math.randomseed(tstamp())
@@ -71,7 +72,14 @@ colors = {
 	grey = 0xd0,
 	red = 0x2d,
 	blue = 0x3c,
+	lightGreen = 0xd4,
+	lightBlue = 0xd5,
+	lightPurple = 0xb2,
 }
+colors.healsHP = colors.lightGreen
+colors.healsMP = colors.lightBlue
+colors.damageHP = colors.white
+colors.damageMP = colors.lightPurple 
 
 dirNameForIndex = table{
 	[0] = 'right',
@@ -110,6 +118,7 @@ end
 --#include entity.lua
 --#include army.lua
 --#include unit.lua
+--#include calc.lua
 --#include player.lua
 --#include treasure.lua
 --#include items.lua

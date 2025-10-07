@@ -66,7 +66,7 @@ sprites.lua
 battle.lua
 	unitCanUseAction
 		canUseAction			- whether the specified action can be used
-	BattleServer.unitPerformAction
+	BattleServer.entPerformAction
 		performActionPreResponse(self, args)	- called before any unit casts a spell
 			args:
 				unit = reacting unit who has the attribute
@@ -353,8 +353,8 @@ attributeClasses = table{
 	{
 		name='Confuse';
 		drawSprite = function(self, fv)
-			local t = timer.time
-			fv.angle = t * 2 * math.pi
+			local t = time()
+			fv.dirIndex = math.floor(t % 4)
 			if math.floor(t * 2) % 2 == 1 then
 				fv.seqName = 'stand'
 			else

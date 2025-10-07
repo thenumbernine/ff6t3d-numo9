@@ -57,7 +57,6 @@ Army.removeItem = |:,item|do
 	for i=#self.items,1,-1 do
 		if self.items[i] == item then
 			self.items:remove()
-			return true
 		end
 	end
 	return false

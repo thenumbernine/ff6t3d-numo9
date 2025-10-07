@@ -1,6 +1,7 @@
 Monster = Unit:subclass()
 Monster.wanderIdle = true
 Monster.init=|:,...|do
+--[[
 	local smallest
 	for _,speciesType in ipairs(Unit.speciesType) do
 		local v = -math.log(speciesType.weight)
@@ -19,6 +20,7 @@ Monster.init=|:,...|do
 		end
 	end
 	self.name = self.speciesType.name
+--]]
 	Monster.super.init(self, ...)
 	self.army.gold = self.army.gold + (math.random(11) - 1) * 10
 end
