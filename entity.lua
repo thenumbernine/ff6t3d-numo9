@@ -61,6 +61,8 @@ entsWithinRadius=|pos, radius|do
 	return closeEnts
 end
 
+--[==[ TODO harvest its guts for the battle movement stuff
+-- 		so battle movement ldoesnt let you wlak OOB
 -- TODO this versus calcMovementTiles' paths-per-tile ... hmm
 -- also TODO this doesn't use standPos yet
 pathSearchToPoint=|args|do
@@ -136,7 +138,7 @@ pathSearchToPoint=|args|do
 	end
 	return path, bestDist
 end
-
+--]==]
 
 -- TODO does Entity need all this? like chargeTime, level, etc?
 -- maybe move that to BattleEnt?
@@ -259,8 +261,7 @@ Entity.setSolid = |:,solid|do
 	self.solid = solid
 end
 
--- TODO this is only used with cmdMove which is only in Battle
--- just replace it all with searching movement / showing move tiles / cursor picking move tile
+-- TODO this is only used with idle-wandering of AI monsters 
 Entity.walk = |:,dirIndex|do
 	if self.dead then return end
 	if self.battle then

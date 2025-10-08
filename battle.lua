@@ -366,55 +366,12 @@ Battle.runAITurn = |:|do
 
 	-- sort by their dist to any other enemy ent in the battle
 	-- TODO instead we should breadth-first pathfind to all tiles and sort paths by dist to any enemy
-	local dists = tiles:mapi(|tile| 
-		-- one parenthesis for single-expression lambda
-		-- one parenthesis for truncating varargs
-		((
-			self:enemiesOf(ent):mapi(|ent2|
-				tile.pos:distL1(ent2.standPos)
-			):inf()
-		))
-	)
-	local _, tileIndex = dists:inf()
-	local tile = tiles[tileIndex]
+	local tile = tiles:inf(|tile| 
+		(( self:enemiesOf(ent):mapi(|ent2|
+			tile.pos:distL1(ent2.standPos)
+		):inf() )) )
+
 	local path = tile.path
---[[
-	local pathsForEnemies = table()
-	for _,enemy in ipairs(self:enemiesOf(ent)) do
-		if not enemy.dead
-		and enemy.army.affiliation ~= ent.army.affiliation
-		then
-			local path, dist = pathSearchToPoint{
-				src = ent.standPos,
-				dst = enemy.standPos,
-				bbox = self.bbox,
-				entBlocking = |ent2| 
-					ent2.solid 
-					and (
-						ent2?.army.affiliation == nil
-						or ent2?.army?.affiliation ~= ent?.army?.affiliation
-					),
-			}
-			pathsForEnemies:insert{
-				enemy = enemy,
-				path = path,
-			}
-		end
-	end
-
-	if #pathsForEnemies == 0 then
-		self:endTurn()
-		return
-	end
-
-	pathsForEnemies:sort(|a,b| #a.path < #b.path)
-	local path = pathsForEnemies[1].path
-	if not path then
-		trace"*** failed to find path *** -- ending turn"
-		self:endTurn()
-		return
-	end
---]]
 
 	-- TODO coroutine or something here?
 	self:moveEntAlongPath(ent, path)
@@ -423,13 +380,7 @@ Battle.runAITurn = |:|do
 
 	for _,ent2 in ipairs(self:enemiesOf(ent)) do
 		if ent.standPos:distL1(ent2.standPos) == 1 then
-			ent:lookAt(ent2.standPos:unpack())
-
-			self:attackTile(
-				ent,
-				ent2.standPos
-			)
-			
+			self:attackTile(ent, ent2.standPos)
 			ent.acted = true
 			ent.movesLeft = 0
 			break
@@ -1006,6 +957,7 @@ end
 
 function Battle:attackTile(attacker, tile)
 	attacker:lookAt(tile:unpack())
+	
 	self:runAnimation(attacker, 'waitForAttack')
 
 	local hitUnits = table()

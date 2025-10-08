@@ -473,6 +473,8 @@ Client.BattleWindow.refresh = |:|do
 	}
 	self:setLines(lines)
 end
+-- don't allow cancel
+BattleWindow.onCancel = |:|do end
 
 
 -- expects input to be integer'd
@@ -696,6 +698,18 @@ args:
 Client.pickTile = |:, args| do
 	-- TODO tile = vec3 vs tile = tileinfo vs what does TileWindow need in tile other than its pos?
 	local tilePoss = args!.tiles
+	assert.gt(#tilePoss, 0, "can't pickTile no tiles!")
+
+	local cursorPos = 
+		-- if we have a lat CursorPos then
+		self.lastCursorPos
+		-- start our tile picker off on the one closest to it
+		and tiles:inf(|tile| 
+			tile.pos:distL1(self.lastCursorPos)
+		)
+		-- otherwise just use the first in the list
+		or tilePoss[1]
+
 	assert.ge(#tilePoss, 0, "client:pickTile() tiles is empty")
 	local ok = args!.ok
 	local cancel = args.cancel
@@ -706,6 +720,9 @@ Client.pickTile = |:, args| do
 			cursorPos = tilePoss[1],
 		}
 		win.onPickTile = |win, tile| do
+			-- save for our next pickTile
+			self.lastCursorPos = tile.pos:clone()
+
 			ok(win, tile.pos)
 			win:remove()
 		end

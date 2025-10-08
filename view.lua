@@ -53,13 +53,15 @@ end
 -- used for drawing borders around battles etc
 View.drawBorder=|:,b|do
 	matpush()
-	mattrans(0,0,1/16)
-	rectb(
-		b.min.x,
-		b.min.y,
-		b.max.x - b.min.x + 1,
-		b.max.y - b.min.y + 1,
-		colors.white
-	)
+	for i=0,stage.size.z do
+		mattrans(0,0,1)
+		rectb(
+			b.min.x,
+			b.min.y,
+			b.max.x - b.min.x + 1,
+			b.max.y - b.min.y + 1,
+			colors.white
+		)
+	end
 	matpop()
 end
