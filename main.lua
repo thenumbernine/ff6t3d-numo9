@@ -220,7 +220,8 @@ onconnect=|connID|do
 	clients[connID] = client
 
 	client.army.affiliation = 'good'
-	client.army:addItems(range(20):mapi(|| table.pickRandom(items)))
+	--client.army:addItems(range(20):mapi(|| table.pickRandom(items)))
+	client.army:addItems(items)
 
 	local player = Player{
 		standPos = findPos(),

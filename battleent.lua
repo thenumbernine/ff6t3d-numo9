@@ -288,6 +288,9 @@ for _,job in ipairs(jobs) do
 	for _,skill in ipairs(job.skills) do
 --trace('unlocking', skill!.name)
 		self.skillsUnlocked[skill!.name] = true
+		for _,subskill in ipairs(skill.subskills or {}) do
+			self.skillsUnlocked[skill.name..'/'..subskill.name] = true
+		end
 	end
 end
 --]]

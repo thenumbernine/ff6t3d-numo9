@@ -363,6 +363,7 @@ Client.BattleWindow.refresh = |:|do
 			onSelect = || do
 				skill:onClick{
 					client = client,
+					battle = client.army.battle,
 					ent = currentEnt,
 					
 					-- comes from skill:onClick
@@ -375,7 +376,6 @@ Client.BattleWindow.refresh = |:|do
 						-- TODO pass it subskill, prompt client to choose that from a list if its availabe.
 						-- on cancel do cancel
 						-- on done do done
-						local ent = args!.ent
 						local rangeTiles, areaGenerator, color = skill:getEntTargettingInfo(args)
 					
 						-- done already?
@@ -386,11 +386,16 @@ Client.BattleWindow.refresh = |:|do
 							-- wait is this just the highlight around the targetted tile to show its effect before the 'ok/cancel' ?
 							areaGenerator = skill:getAreaGenerator{
 								battle = battle,
-								ent = ent,
+								ent = currentEnt,
 							},
 							--]==]
 							ok = |win, tile|do
 --trace('pickTile result', tile)								
+								
+								-- forward all from doSkill
+								args = table(args):setmetatable(nil)
+								args.tile = tile
+
 								-- TODO this was Battle:currentEntPerformAction
 								-- which then called Battle:entPerformActionInMenu
 								-- which then called Battle:entPerformActionNewThread
@@ -399,11 +404,7 @@ Client.BattleWindow.refresh = |:|do
 									-- which then called netcom battleCurrentEntPerformedAction
 									
 									-- have a unit act via a skill object
-									battle:performSkill{
-										ent = currentEnt,
-										skill = skill,
-										tile = tile,
-									}
+									battle:performSkill(args)
 									
 									-- end turn? 
 									-- refresh window? 

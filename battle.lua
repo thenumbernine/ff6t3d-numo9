@@ -538,7 +538,7 @@ function Battle:chooseRandomAction()
 		-- TODO add to args whatever modifier the action needs (item, spell, etc)
 
 		if skill.subskills then
-			args.subskill = math.random(#skill.subskills)
+			args.subskill = table.pickRandom(skill.subskills)
 		end
 
 		local rangeTiles, areaGenerator, color = args.skill:getEntTargettingInfo(args)
