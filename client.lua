@@ -112,6 +112,12 @@ Window.update = |:|do
 		self?:onMenu()
 		return true
 	end
+
+	-- if a menu option became disabled ... advance
+	local line = self.selectableLines[self.currentLine]
+	if line and line?:disabled() then
+		self:moveCursor(1)
+	end
 end
 Window.onCancel = |:| do
 	if self.canCancel then
@@ -317,10 +323,12 @@ end
 Client.BattleWindow.refresh = |:|do
 	local client = self.client
 	local currentEnt = client.army.currentEnt
+	local battle = client.army?.battle
 	local lines = table()
 
 	-- TODO in the original this isn't reached, why is it now?
-	if not currentEnt then
+	if not currentEnt or not battle then
+		self.currentLine = 1
 		self:setLines(lines)
 		return
 	end
@@ -335,13 +343,15 @@ Client.BattleWindow.refresh = |:|do
 	}
 
 	-- TODO here 'Act' or insert its sub-actions here:
+	local addedSoFar = table()
 	local addSkill = |skill| do
 		if not skill then return end
+		if addedSoFar:find(skill) then return end
+		addedSoFar:insert(skill)
 		lines:insert{
 			text = skill.name,
 			disabled = || currentEnt.acted,
 			onSelect = || do
-				local battle = client.army.battle
 				skill:onClick{
 					client = client,
 					ent = currentEnt,
@@ -353,7 +363,7 @@ Client.BattleWindow.refresh = |:|do
 						args.cancel = nil
 					
 						-- HERE clientBattleCurrentEntCalcActionRangeTiles
-						-- TODO pass it subaction, prompt client to choose that from a list if its availabe.
+						-- TODO pass it subskill, prompt client to choose that from a list if its availabe.
 						-- on cancel do cancel
 						-- on done do done
 						local ent = args!.ent
@@ -371,6 +381,7 @@ Client.BattleWindow.refresh = |:|do
 							},
 							--]==]
 							ok = |win, tile|do
+trace('pickTile result', tile)								
 								-- TODO this was Battle:currentEntPerformAction
 								-- which then called Battle:entPerformActionInMenu
 								-- which then called Battle:entPerformActionNewThread
@@ -381,7 +392,6 @@ Client.BattleWindow.refresh = |:|do
 									-- have a unit act via a skill object
 									battle:performSkill{
 										ent = currentEnt,
-										battle = battle,
 										skill = skill,
 										tile = tile,
 									}
@@ -409,31 +419,14 @@ Client.BattleWindow.refresh = |:|do
 	end
 
 	addSkill(skills.Fight)
+	
+	-- shoudl everyone get Item?
 	addSkill(skills.Item)
 
-	addSkill(currentEnt.job.primarySkill)
-	for _,skillField in ipairs(currentEnt.skillFields) do
-		addSkill(currentEnt[skillField])
+	for _,skill in ipairs(battle:entGetPotentialActions(currentEnt)) do
+		addSkill(skill)
 	end
 
-	-- TODO make use-item a skill?
-	lines:insert{
-		text = 'Item',
-		disabled = || currentEnt.acted
-			-- or #client.army.items == 0
-		,
-		onSelect = || do
-			local useItemWin
-			useItemWin = Client.UseItemWindow{
-				client = client,
-				ent = currentEnt,
-				onUse = || do
-					useItemWin:remove()
-					currentEnt.acted = true
-				end,
-			}
-		end,
-	}
 --[[ TODO pick up ... move-find ... always enabled?
 	local getEnt
 	for _,ent in ipairs(entsAtPos(currentEnt.standPos:unpack())) do
@@ -689,7 +682,7 @@ end
 
 --[[
 args:
-	tiles = tiles,
+	tiles = table of tile positions,
 	ok = what to call upon choose
 	TODO 'onSelect' to just 'ok'
 		'onCancel' to 'cancel' ?
@@ -704,8 +697,8 @@ Client.pickTile = |:, args| do
 		-- if we have a lat CursorPos then
 		self.lastCursorPos
 		-- start our tile picker off on the one closest to it
-		and tiles:inf(|tile| 
-			tile.pos:distL1(self.lastCursorPos)
+		and tilePoss:inf(|tile| 
+			tile:distL1(self.lastCursorPos)
 		)
 		-- otherwise just use the first in the list
 		or tilePoss[1]
@@ -741,13 +734,7 @@ BattleMoveWindow = TileWithOptionsWindow:subclass()
 BattleMoveWindow.getTiles = |:|do
 	local ent = self!.ent
 	--local searchRadius = 3	-- TODO bounding bbox?
-	return self.army.battle:calcMovementTiles{
-		start = ent.standPos,
-		horz = ent:stat'move',
-		vert = ent:stat'jump',
-		occludeEnemies = true,
-		currentArmy = self.army,
-	}
+	return self.army.battle:calcEntMoveTiles(ent)
 end
 BattleMoveWindow.onPickTile = |:, tile| do
 	local ent = self.ent

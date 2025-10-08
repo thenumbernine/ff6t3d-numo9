@@ -1068,7 +1068,7 @@ BattleEnt.update = |:| do
 			then
 				self.seq = 'walk'
 				local nextStep = self.followBuffer:remove(1)
-				self:lookAt(nextStep:unpack())
+				self:lookAt(nextStep + .5)
 				self:setPos(nextStep)
 			else
 				self.seq = 'stand'

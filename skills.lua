@@ -274,10 +274,10 @@ for _,spell in ipairs(spells) do
 end
 
 
-local function buildChooseListEntries(skill, ent, jobName)
+local function buildChooseListEntries(skill, ent, job)
 	local entries = table()
-	if jobName then
-		local jobInfo = ent.jobInfo[jobName]
+	if job then
+		local jobInfo = ent.jobInfo[job.name]
 		if jobInfo then
 			for _,subskill in ipairs(skill.subskills) do
 				if jobInfo.skills[skill.name..'/'..subskill.name] then
@@ -286,10 +286,9 @@ local function buildChooseListEntries(skill, ent, jobName)
 						canUse = skill:canUseSubSkill(subskill, ent)
 					end
 					entries:insert{
-						text = subskill.name;
-						fontColor = colorForCanUse[not not canUse];
-						subskill = subskill;
-						canUse = canUse;
+						text = subskill.name,
+						subskill = subskill,
+						canUse = canUse,
 					}
 				end
 			end
@@ -382,26 +381,58 @@ function Skill:onClick(args)
 	local battle = army.battle
 	local ent = args!.ent
 	if self.subskills then
-error'Skill:onClick needs subskill support'
+		
 		local entries = buildChooseListEntries(self, ent, self!.job)
 		local chooseWin
-		chooseWin = ChooseListWindow{
+		chooseWin = Window{
 			client = client,
-			close = true;
-			entries = entries;
-			onChoose = function(entryIndex, menu)
-				local entry = entries[entryIndex]
-				if entry.canUse then
+			lines = entries:mapi(|entry, entryIndex| {
+				text = entry.text,
+				disabled = || not entry.canUse,
+				onSelect = ||do
+					local entry = entries[entryIndex]
+					
+					-- we can assert this if disabled blocks it
+					if not entry.canUse then return end
+
+					-- does .cancel even ever exist?
 					local cancel = args.cancel
-					args.cancel = function(...)
-						cancel(...)
-						chooseWin:enable()
+					args.cancel = |...| do
+						chooseWin:remove()
 					end
-					chooseWin:disable()
 					self:onChooseSubSkill(entry.subskill, args)
-				end
-			end;
-			onClose = args.cancel;
+					chooseWin:remove()
+				end,
+			}),
+			onCancel = ||do
+				local _ = args?.cancel?()
+				chooseWin:remove()
+			end,
+		}
+
+		local chooseWin
+		chooseWin = Window{
+			client = client,
+			lines = entries:mapi(|entry, entryIndex| {
+				text = entry.text,
+				disabled = || not entry.canUse,
+				onSelect = || do
+					if not entry.canUse then return end
+
+					local cancel = args.cancel
+					args.cancel = |...|do
+						-- ???
+						local _ = cancel?()
+						chooseWin:remove()
+					end
+					self:onChooseSubSkill(entry.subskill, args)
+					chooseWin:remove()
+				end,
+			}),
+			onCancel = ||do
+				local _ = args?.cancel?()
+				chooseWin:remove()
+			end,
 		}
 	else
 		args.doSkill{
@@ -738,13 +769,11 @@ end
 
 -- item-centric subskills
 
-local function createSubSkillForItem(item)
-	return {
-		name = item.name,
-		jp = 100,
-		item = item,
-	}
-end
+local createSubSkillForItem = |item| {
+	name = item.name,
+	jp = 100,
+	item = item,
+}
 
 local canUseSubSkillItem = |self, subskill, ent|
 	ent.army.items:find(nil, |backpackItem|
@@ -752,13 +781,11 @@ local canUseSubSkillItem = |self, subskill, ent|
 
 -- spell-centric subskills
 
-local function createSubSkillForSpell(spell)
-	return {
-		name = spell.name;
-		jp = 100;
-		spell = spell;
-	}
-end
+local createSubSkillForSpell = |spell| {
+	name = spell.name,
+	jp = 100,
+	spell = spell,
+}
 
 -- createSpellSkill needs a job name for what job it looks up to see if its spells exist
 local function createSpellSkill(actionName, jobName, spellIndexes)
@@ -847,9 +874,9 @@ skills = table{
 		name = 'Item',
 		job = 'Chemist';
 		type = 'active',
-		subskills = table.mapi(table.filter(items, function(item)
-			return item.useInBattle
-		end), createSubSkillForItem);
+		subskills = 
+			table.filteri(items, |item| item.useInBattle)
+			:mapi(createSubSkillForItem),
 		canUseSubSkill = canUseSubSkillItem;
 		getTargetRange = function(self, args) return {1,99} end;
 		performSkill = |:, args| do
@@ -933,9 +960,9 @@ skills = table{
 		name = 'Throw';
 		job = 'Ninja';
 		type = 'active';
-		subskills = table.mapi(table.filter(items, function(item)
-			return item.throwable
-		end), createSubSkillForItem);
+		subskills = 
+			table.filteri(items, |item| item.throwable)
+			:mapi(createSubSkillForItem),
 		canUseSubSkill = canUseSubSkillItem;
 		getTargetRange = function(self, args)
 			return {args.ent:stat'move', args.ent:stat'jump'}
@@ -953,9 +980,9 @@ skills = table{
 		name = 'Tools';
 		job = 'Engineer';
 		type = 'active';
-		subskills = table.mapi(table.filter(items, function(item)
-			return item.type == 'Tool'
-		end), createSubSkillForItem);
+		subskills = 
+			table.filteri(items, |item| item.type == 'Tool')
+			:mapi(createSubSkillForItem),
 		canUseSubSkill = canUseSubSkillItem;
 		getTargetRange = function(self, args) return items[args.subskill].range end;
 		getTargetArea = function(self, args) return items[args.subskill].area or {3,2} end;

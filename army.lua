@@ -9,6 +9,7 @@ Army.init = |:,args|do
 		if args.items then self:addItems(args.items) end
 	end
 end
+
 Army.addEnt = |:,ent|do
 	if ent.army then
 		ent.army:removeEnt(ent)
@@ -89,6 +90,12 @@ function Army:hasLost()
 	return true
 end
 
+function Army:isFriends(otherArmy)
+	-- no affiliation == everyone is your enemy ... right?
+	if not self.affiliation then return false end
+	if self.affiliation ~= otherArmy?.affiliation then return false end
+	return true
+end
 
 
 

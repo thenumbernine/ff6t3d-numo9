@@ -4,7 +4,7 @@ Battle.init = |:,args|do
 	if args.bbox then
 		self.bbox = box3(args.bbox)
 	else
-		self.pos=args.pos:clone()
+		self.pos = args.pos:clone()
 		self.bbox=box3(
 			self.pos - self.radius,
 			self.pos + self.radius
@@ -24,7 +24,7 @@ Battle.init = |:,args|do
 	battles:insert(self)
 	for i,ent in ipairs(self.ents) do
 		ent:beginBattle(self)
-		local s = table{'name='..ent.name, 'affil='..tostring(ent.army.affiliation)}
+		local s = table{'name='..ent.name, 'affil='..tostring(ent.army?.affiliation)}
 		for _,field in ipairs(BattleEnt.statFields) do
 			s:insert(field..'='..tostring(ent:stat(field)))
 		end
@@ -88,7 +88,7 @@ function Battle:moveEntAlongPath(ent, path)
 		local src = path[index]
 		local dst = path[index+1]
 		local delta = dst - src
-		ent:lookDir(delta:unpack())
+		ent:lookDir(delta)
 		ent.standPos:set(dst:unpack())
 		ent.pos = src + delta * frac
 		ent.pos.x += .5
@@ -212,7 +212,7 @@ function Battle:runBattleTicks()
 			local unit = self.turnReadyEnts:remove(1)
 
 			-- cam recenter on current unit on their turn
-			--self.view.targetPos:set(table.unpack(unit.pos))
+			--self.view.targetPos:set(unit.standPos:unpack())
 
 			if unit.hp == 0 then
 				-- TODO - crystalize!
@@ -278,9 +278,8 @@ end
 Battle.enemiesOf=|:,ent|do
 	local enemies = table()
 	for _,army in ipairs(self.armies) do
-		if army ~= ent.army then
+		if not army:isFriends(ent.army) then
 			for _,enemy in ipairs(army.ents) do
-assert.eq(enemy.army, army)
 				enemies:insert(enemy)
 			end
 		end
@@ -356,31 +355,45 @@ end
 Battle.runAITurn = |:|do
 	local ent = self!.currentEnt
 
-	local tiles = self:calcMovementTiles{
-		start = ent.standPos,
-		horz = ent:stat'move',
-		vert = ent:stat'jump',
-		occludeEnemies = true,
-		currentArmy = ent.army,
-	}
+	local tiles = self:calcCurrentEntMoveTiles()
 
 	-- sort by their dist to any other enemy ent in the battle
 	-- TODO instead we should breadth-first pathfind to all tiles and sort paths by dist to any enemy
-	local tile = tiles:inf(|tile| 
-		(( self:enemiesOf(ent):mapi(|ent2|
-			tile.pos:distL1(ent2.standPos)
-		):inf() )) )
+	local enemies = self:enemiesOf(ent)
+	local distToAnyEnemy = |tilePos| ((
+		enemies:mapi(|enemy|
+			((
+				tilePos:distL1(enemy.standPos)
+			)) 
+		):inf()
+	))
 
-	local path = tile.path
+	local bestTile
+	-- start with our curernt dits to an enemy as the max
+	-- if we find none better hten bestTile == nil means we shouldn't move.
+	local bestClosestDist = distToAnyEnemy(ent.standPos)
 
-	-- TODO coroutine or something here?
-	self:moveEntAlongPath(ent, path)
+	for _,tile in ipairs(tiles) do
+		local closestDist = distToAnyEnemy(tile.pos)
+		trace('tile', tile.pos, 'has closest dist to enemy', closestDist)
+		if bestClosestDist > closestDist then
+			bestClosestDist = closestDist
+			bestTile = tile
+			trace('...and its the best')
+		end
+	end
 
-	-- TODO if skill.Fight:canTarget{from ent to whoever} then
+	if bestTile then
+		local path = bestTile.path
+trace('travelling from ', ent.standPos, 'to', bestTile.pos)
 
-	for _,ent2 in ipairs(self:enemiesOf(ent)) do
-		if ent.standPos:distL1(ent2.standPos) == 1 then
-			self:attackTile(ent, ent2.standPos)
+		-- TODO coroutine or something here?
+		self:moveEntAlongPath(ent, path)
+	end
+
+	for _,enemy in ipairs(enemies) do
+		if ent.standPos:distL1(enemy.standPos) == 1 then
+			self:attackTile(ent, enemy.standPos)
 			ent.acted = true
 			ent.movesLeft = 0
 			break
@@ -423,9 +436,11 @@ Battle.performSkill = |:, args| do
 	local skill = args!.skill
 	local subskill = args.subskill
 
+	args.battle = self
+
 	self.entPerformSkillDepth += 1
 
-	ent:lookAt(args.tile:unpack())
+	ent:lookAt(args.tile + .5)
 
 	local reactionResponse
 	for _,army in ipairs(self.armies) do
@@ -503,7 +518,7 @@ function Battle:chooseRandomAction()
 		|actionName| self:entCanUseSkill(ent, actionName)
 	)
 
-	-- TODO remove any actions that have subactions though none can be used
+	-- TODO remove any actions that have subskills though none can be used
 
 	-- if any left then execute one...
 
@@ -695,9 +710,7 @@ Battle.calcMovementTiles = |battle, args| do
 									if occludeEnemies then
 										-- if there is an enemy on this tile then don't add it.
 										for _,army in ipairs(armies) do
-											if not currentArmy
-											or army.affiliation ~= currentArmy.affiliation 
-											then
+											if not currentArmy?:isFriends(army) then
 												for _,ent in ipairs(army.ents) do
 													if ent.hp ~= 0 and ent.standPos == nexttile.pos then
 														occluded = true
@@ -828,20 +841,20 @@ local function unitsAtTilesPos(battle, tilePositions)
 	return ents
 end
 
--- used to be "calcMoveTiles" but thats an ambiguously named function so
-function Battle:calcCurrentEntMoveTiles()
-	local currentEnt = self!.currentEnt
 
+Battle.calcCurrentEntMoveTiles = |:| self:calcEntMoveTiles(self!.currentEnt)
+
+-- this is like "calcEntMoveTiles" 
+-- which was also like "currentUnitCalcMoveTiles" 
+function Battle:calcEntMoveTiles(ent)
 	local tiles = self:calcMovementTiles{
-		start = currentEnt.standPos,
-		horz = currentEnt:stat'move',
-		vert = currentEnt:stat'jump',
+		start = ent.standPos,
+		horz = ent:stat'move',
+		vert = ent:stat'jump',
 		occludeEnemies = true,
-		currentArmy = currentEnt.army,
+		currentArmy = ent.army,
 	}
 
-	-- prune out any tiles that have a ent on them
-	-- TODO move this inside calcMovementTiles()
 	for i=#tiles,1,-1 do
 		local tile = tiles[i]
 		local removed = false
@@ -923,7 +936,7 @@ function Battle:entGetPotentialActions(ent)
 
 	-- add the job's primary
 	if ent.job then
-		usableSkills:insert(ent.job.primaryAction)
+		usableSkills:insert(ent.job.primarySkill)
 	end
 
 	-- add the ent's secondary
@@ -956,7 +969,7 @@ local function getSwings(attacker)
 end
 
 function Battle:attackTile(attacker, tile)
-	attacker:lookAt(tile:unpack())
+	attacker:lookAt(tile + .5)
 	
 	self:runAnimation(attacker, 'waitForAttack')
 
@@ -1048,8 +1061,8 @@ print('Battle:castSpell after onChoose define, after Battle:unitsOnTile')
 			onChoose'unit'
 		else
 			local tileOrUnit = caster.client:prompt(
-				'Tile or Unit?',
-				{'Tile', 'Unit'})
+				{'Tile', 'Unit'},
+				'Tile or Unit?')
 			onChoose(tileOrUnit:lower())
 		end
 	end
@@ -1116,7 +1129,7 @@ function Battle:tellAllClients(text)
 end
 
 function Battle:useItemOnTile(attacker, item, tilepos)
-	attacker:lookAt(tilepos:unpack())
+	attacker:lookAt(tilepos + .5)
 	for _,unit in ipairs(unitsAtTilePos(self, tilepos)) do
 		calc:useItemOnUnit(unit, item, attacker)
 	end

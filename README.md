@@ -83,6 +83,13 @@ TODO:
 		- kick that ent from the battte?
 		- move them to the next closest tile?
 
+- Item has messed up windows
+- a few actions still need to be coded:
+	Sketch, Control, Rage, Mimic, Defend, X Magic, Health, Shock
+
+- need to disable battlewin while an action plays out (no issuing multiple commands)
+- show hp / stats of current unit
+
 # some thoughts on scale, if everything was continuous ...
 
 - world map is 256x256 tilse ...

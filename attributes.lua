@@ -398,13 +398,22 @@ attributeClasses = table{
 		init = function(self, ent)
 			self.counter = 18
 		end;
-		drawBillboard = function(self, fv)
-			drawText{
-				pos = {fv.pos[1], fv.pos[2], fv.pos[3]};
-				offset = {0, 1.6, 0};
-				view = fv.view;
-				text = 'zzz';
-			}
+		drawBillboard = function(self, args)
+			local client = args!.client
+			local view = client.view
+			matpush()
+			mattrans(args.pos:unpack())
+	
+			-- also in TextObj.draw			
+			-- align to camera
+			matrot(math.rad(view.angle + 90), 0, 0, 1)
+			matrot(math.rad(-60), 1, 0, 0)
+			-- move towards camera  abit
+			matscale(-1/16, 1/16, 1/16)	-- why -x?
+			mattrans(-self.width * .5, -4, 4)
+
+			drawTextWithBorder('zzz', nil, nil, .5, .5)
+			matpop()
 		end;
 		stopChargeTimer = true;
 		battleTick = function(self, ent)
@@ -606,7 +615,7 @@ attributeClasses = table{
 				-- if l1 horz dist from the ent with runic to the spell's target tile
 				-- ...is less than the runic horz range (2) plus the spell horz range (spell.range[1])
 				-- ...(and the minus one is so spell.range[1]==1 corresponds to +0)
-				and tileDist2D(args.ent.pos, args.tile) <= 2 + args.spell.range[1] - 1
+				and vec2.distL1(args.ent.standPos, args.tile) <= 2 + args.spell.range[1] - 1
 				then
 					calc:adjustPoints(args.ent, -args.spell.cost, true)
 					response = 'cancel'
@@ -691,7 +700,7 @@ attributeClasses = table{
 			-- if we got dealt physical damage ...
 			-- and we're standing next to the attacker ...
 			if args.actingEnt.tookDamage
-			and tileDist2D(args.ent.pos, args.actingEnt.pos) <= 1
+			and vec2.distL1(args.ent.standPos, args.actingEnt.standPos) <= 1
 			and (not args.spell or args.spell.physical)
 			then
 				args.battle:attackTile(args.ent, {pos=args.actingEnt.pos})
@@ -709,7 +718,7 @@ attributeClasses = table{
 			if args.defender.army == ent.army	-- TODO alliances between armies?
 			and args.defender ~= ent
 			and args.defender:stat'hp' < args.defender:stat'hpMax' / 8
-			and tileDist2D(args.defender.pos, ent.pos) <= 1
+			and vec2.distL1(args.defender.standPos, ent.standPos) <= 1
 			then
 				-- split damage between sources, based on args.ent's brave
 				local percent = math.clamp(ent.physPower / 255, 0, 1)

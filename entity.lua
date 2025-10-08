@@ -7,6 +7,10 @@ entsAtPos=|x,y,z|do
 	local z = math.floor(z)
 	local t = table()
 	for _,e in ipairs(ents) do
+assert.is(e.pos, vec3, "somehow this guy lost his position")
+assert.type(e.pos.x, 'number')
+assert.type(e.pos.y, 'number')
+assert.type(e.pos.y, 'number')
 		local eiz = math.floor(e.pos.z)
 		if math.floor(e.pos.x) == x
 		and math.floor(e.pos.y) == y
@@ -225,24 +229,17 @@ Entity.setStandPos = |:,ix,iy,iz|do
 	self:setPos(vec3(x,y,z))
 end
 
-Entity.lookAt=|:,x,y|do
---trace('lookAt', x, y)
-	return self:lookDir(x - self.pos.x, y - self.pos.y)
+Entity.lookAt=|:,pos|do
+	return self:lookDir(pos - self.pos)
 end
-Entity.lookDir=|:,x,y|do
-trace('look', x,y)
-trace(traceback())
-trace()
+Entity.lookDir=|:,dir|do
+	local x,y = dir:unpack()
 
---trace('lookDir', x, y)
 	if math.abs(x) < 1e-7 and math.abs(y) < 1e-7 then
---trace('setting to ident')		
 		self.dirIndex = dirIndexForName.down
 	else
 		local angle = math.atan2(y, x)
---trace('angle', math.deg(angle))		
 		self.dirIndex = math.floor((angle / (.5 * math.pi))) & 3
---trace('setting to dirIndex', self.dirIndex)		
 	end
 end
 
@@ -266,6 +263,7 @@ Entity.setSolid = |:,solid|do
 end
 
 -- TODO this is only used with idle-wandering of AI monsters 
+-- maybe get rid of it?
 Entity.walk = |:,dirIndex|do
 	if self.dead then return end
 	if self.battle then
@@ -293,8 +291,9 @@ Entity.walk = |:,dirIndex|do
 	if not stage:canStand(newStandPos:unpack()) then return end
 
 	for _,ent in ipairs(entsAtPos(newStandPos:unpack())) do
-		if (not ent.army or ent.army.affiliation ~= self.army.affiliation)
-		and ent.solid
+		if ent.army
+		and not ent.army:isFriends(self.army) 
+		and ent.solid 
 		then
 			return
 		end
@@ -384,13 +383,24 @@ end
 	matpop()
 end
 
+-- will permute the matrix, better push/pop
+local borderOffsets = {{-1, -1}, {-1, 1}, {1, -1}, {1, 1}}
+local drawTextWithBorder = |str, color, borderColor, scaleX, scaleY| do
+	color ??= colors.white
+	borderColor ??= colors.black
+
+	for _,ofs in ipairs(borderOffsets) do
+		text(str, ofs[1], ofs[2], borderColor, colors.clear, scaleX, scaleY)
+	end
+	mattrans(0, 0, .01)
+
+	return text(str, 0, 0, color, colors.clear, scaleX, scaleY)
+end
+
 
 TextObj = Entity:subclass()
 -- TODO font border ... >1bpp then ...
 TextObj.attackable = false
-TextObj.color = colors.white
-TextObj.borderColor = colors.black
-TextObj.borderOffsets = {{-1, -1}, {-1, 1}, {1, -1}, {1, 1}}
 TextObj.width = 0
 TextObj.init = |:, args| do
 	-- call super or nah, too bloated?
@@ -422,12 +432,7 @@ TextObj.draw = |:, client|do
 	matscale(-1/16, 1/16, 1/16)	-- why -x?
 	mattrans(-self.width * .5, -4, 4)
 
-	for _,ofs in ipairs(self.borderOffsets) do
-		text(self.text, ofs[1], ofs[2], self.borderColor, colors.clear, .5, .5)
-	end
-	mattrans(0, 0, .01)
-
-	self.width = text(self.text, 0, 0, self.color, colors.clear, .5, .5)
+	self.width = drawTextWithBorder(self.text, self.color, self.borderColor)
 
 	matpop()
 end
