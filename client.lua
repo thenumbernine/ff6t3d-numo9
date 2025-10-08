@@ -736,53 +736,16 @@ BattleMoveWindow.getTiles = |:|do
 	}
 end
 BattleMoveWindow.onPickTile = |:, tile| do
+	local battle = self.battle
 	-- TODO disable BattleMoveWindow while we wait ...
 	-- disalbe everything while we wait ...
 
-	-- animate walk movement to here:
-	-- TODO 'walkToTile' or something
+	-- fork needed?
 	fork(|| do
 		local ent = self.ent
 		local client = self.client
-		local path = tile.path
 
-		local startTime = time()
-		local lastSeq = ent.seq
-		local lastFrame = ent.frameIndex
-		ent.seq = 'walk'
-		ent.frameIndex = nil
-
-		coroutine.yield()
-
-		while true do
-			local t = time()
-			local dt = t - startTime
-			dt *= 4	-- 1/4 a second on each tile
-			local index = math.floor(dt)
-			local frac = dt - index
-			index = index + 1		-- because lua is 1-based
---trace('walking', #path, dt, index)
-			if index >= #path then break end
-
-			local src = path[index]
-			local dst = path[index+1]
---trace('src', src, 'dst', dst)			
-			local delta = dst - src
-			-- TODO path's pos's are standpos's ...
-			-- TODO fractional setStandPos. ..
-			ent.dirIndex = math.floor((math.atan2(delta.y, delta.x) / (math.pi / 2)) + .5) & 3
-			ent.standPos:set(dst:unpack())
-			ent.pos = src + delta * frac
-			ent.pos.x += .5
-			ent.pos.y += .5
-			ent.pos.z = stage:getSurfaceZ(ent.pos.x, ent.pos.y, ent.standPos.z)
-			flip()
-		end
-
-		ent.seq = lastSeq
-		ent.frameIndex = lastFrame
-
-		ent:setStandPos(tile.pos:unpack())
+		battle:moveEntAlongPath(ent, tile.path)
 
 		local result = client:prompt{'Ok', 'Cancel'}
 		if result == 'Ok' then

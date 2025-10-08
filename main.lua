@@ -111,6 +111,7 @@ setFieldsByRange=|obj,fields|do
 	end
 end
 
+--#include defs.lua
 --#include anim.lua
 --#include voxelplanes.lua
 --#include stage.lua

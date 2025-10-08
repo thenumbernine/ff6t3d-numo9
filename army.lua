@@ -79,6 +79,17 @@ end
 Army.endBattle = |:|do
 	self.battle = nil
 end
+function Army:hasLost()
+	for _,ent in ipairs(self.ents) do
+		if not ent:countsTowardsLose() then
+			return false
+		end
+	end
+	return true
+end
+
+
+
 
 
 ClientArmy = Army:subclass()

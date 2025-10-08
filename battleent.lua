@@ -306,7 +306,7 @@ end
 
 
 --[[
-helper for BattleEnt:getStat()
+helper for BattleEnt:stat()
 fv:
 	statField
 	value (written if possible)
@@ -1290,6 +1290,7 @@ BattleEnt.endBattle = |:|do
 	self.battle = nil
 end
 
+--[=[ no longer used
 BattleEnt.beginTurn = |:|do
 	self.chargeTime = 100
 	self.movesLeft = self:stat'move'
@@ -1311,4 +1312,15 @@ BattleEnt.endTurn = |:|do
 		self.chargeTime += 20
 	end
 	self.battle:endTurn()
+end
+--]=]
+
+function BattleEnt:getDeltaCharge()
+	local speedScale = self:getAttributeMethodModifier{method='modifySpeedScale', value=96}
+	return math.floor((speedScale * (self:stat'speed' + 20)) / 16)
+end
+
+function BattleEnt:countsTowardsLose()
+	return self:getAttributeField'countsTowardsLose'
+		or self.hp == 0
 end

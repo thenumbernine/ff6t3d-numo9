@@ -65,6 +65,43 @@ Battle.updateCoroutine = |:|do
 	end
 end
 
+-- TODO this used to not block, but now it does
+function Battle:moveEntAlongPath(ent, path)
+	local startTime = time()
+	local lastSeq = ent.seq
+	local lastFrame = ent.frameIndex
+	ent.seq = 'walk'
+	ent.frameIndex = nil
+
+	coroutine.yield()
+
+	while true do
+		local t = time()
+		local elapsed = t - startTime
+		elapsed *= 4	-- 1/4 a second on each tile
+		local index = math.floor(elapsed)
+		local frac = elapsed - index
+		index += 1		-- because lua is 1-based
+
+		if index >= #path then break end
+
+		local src = path[index]
+		local dst = path[index+1]
+		local delta = dst - src
+		ent.dirIndex = math.floor((math.atan2(delta.y, delta.x) / (math.pi / 2)) + .5) & 3
+		ent.standPos:set(dst:unpack())
+		ent.pos = src + delta * frac
+		ent.pos.x += .5
+		ent.pos.y += .5
+		ent.pos.z = stage:getSurfaceZ(ent.pos.x, ent.pos.y, ent.standPos.z)
+		flip()
+	end
+	
+	ent.seq = lastSeq
+	ent.frameIndex = lastFrame
+	ent:setStandPos(tile.pos:unpack())
+end
+
 function Battle:entCanContinueTurn(ent)
 	return
 		not ent:getAttributeField'stopChargeTimer'
@@ -75,7 +112,7 @@ function Battle:runBattleTicks()
 	-- increase the ct counters of all units by their speed
 	-- if any hit the max then do their turn
 
-	local deltaticksFullPrecision = self.deltaTickCarryFrac + (timer.delta * defs.battleTicksPerSecond)
+	local deltaticksFullPrecision = self.deltaTickCarryFrac + (dt * defs.battleTicksPerSecond)
 	local deltaticks = math.floor(deltaticksFullPrecision)
 	self.deltaTickCarryFrac = deltaticksFullPrecision - deltaticks
 
@@ -122,10 +159,7 @@ function Battle:runBattleTicks()
 						unit.chargeTime += deltaCharge
 
 						if unit.chargeTime >= defs.battleChargeTimeMax then
-							-- I would set this to max,
-							-- but subsequent charge actions need to tamper with it
-							-- so it's best to reset it here
-							unit.chargeTime = 0
+							unit.chargeTime = defs.battleChargeTimeMax
 							self.turnReadyEnts:insert(unit)
 						end
 					end
@@ -186,27 +220,27 @@ function Battle:runBattleTicks()
 				end
 				self.currentEnt = unit
 
+				unit.movesLeft = unit:stat'move'
+				unit.turnStartPos = unit.standPos:clone()
+				unit.acted = false
+				unit.army.currentEnt = unit
+
 				-- needed for the ai to use coroutines
 				-- or else another turn will go
 				self.running = false		-- TODO - keep runnig if we're not wait-based
 
-				for _,serverConn in ipairs(self.serverConns) do
-					serverConn:netcall{'battleSetCurrentUnit', serverConn:validateBattleIndex(self), self.currentEnt}
-				end
-
-				if unit:getAttributeField('chooseRandomAction')
+				if unit:getAttributeField'chooseRandomAction'
 					-- serverside hack for AI connections ... for the time being
-				or getmetatable(unit.player.serverConn) == AIServerConn
+				or not unit.client
 				then
-					threads:add(self.chooseRandomAction, self)
+					fork(|| self:chooseRandomAction())
 				else
-
-					-- tell the player to start
+					--[=[ tell the player to start
 					-- and remind them what they can use
 					-- we should check their requests regardless
-					local actionNames = self:unitGetPotentialActions(unit)
+					local actionNames = self:entGetPotentialActions(unit)
 					local usableFlags = table.mapi(actionNames, function(actionName)
-						return self:unitCanUseAction(unit, actionName)
+						return self:entCanUseAction(unit, actionName)
 					end)
 					-- TODO - ensure absolutely that the current unit has already been set
 					-- sure, it's called ten lines up, but what with threads and what not...
@@ -216,6 +250,10 @@ function Battle:runBattleTicks()
 						actionNames,
 						usableFlags,
 					}
+					--]=]
+					-- [=[
+					local _ = unit.army.armyWin?:refresh()
+					--]=]
 				end
 			end
 
@@ -247,7 +285,31 @@ assert.eq(enemy.army, army)
 	return enemies
 end
 Battle.endTurn=|:|do
+	
+	if defs.battleTimedAttributesOnTurnEnd then
+		local ent = self.currentEnt
+		-- this is where stop, petrify, sleep, etc, all come in and count down til they disappear
+		for _,attribute in ipairs(table(ent.attributes)) do
+			if attribute.battleTick then
+				if attribute:battleTick(ent) == true then break end
+			end
+		end
+	end
+
+	if self.currentEnt then
+		local currentEnt = self.currentEnt
+		currentEnt.chargeTime = 0
+		if currentEnt.movesLeft == currentEnt:stat'move' then
+			currentEnt.chargeTime += .2 * defs.battleChargeTimeMax
+		end
+		if not currentEnt.acted then
+			currentEnt.chargeTime += .2 * defs.battleChargeTimeMax
+		end
+	end
+
+	self.running = true
 	self.currentEnt = nil
+	
 	local armiesForAffiliation = table()
 	for _,army in ipairs(self.armies) do
 		local affiliation = army.affiliation or 'nil'
@@ -304,6 +366,7 @@ Battle.entPerformSkillPostResponse = |:, args|
 
 
 --[[
+used to be Battle:unitPerformAction
 args:
 	ent = ent,
 	skill = skill
@@ -376,6 +439,121 @@ Battle.performSkill = |:, args| do
 
 	self.entPerformSkillDepth -= 1
 end
+
+function Battle:chooseRandomAction()
+	local ent = self.currentEnt
+	coroutine.yield()
+
+	local moveRandom = ||do
+		local tiles = self:calcCurrentEntMoveTiles()
+		if #tiles > 0 then
+			local tile = table.pickRandom(tiles)
+			self:moveEntAlongPath(ent, tile.path)	-- blocks
+		end
+	end
+
+	local moveBefore = math.random(2) == 2
+
+	if moveBefore then moveRandom() end
+
+	-- start with all actions, limit by attributes blocking any
+
+	local availActions = table.filter(
+		self:entGetPotentialActions(ent),
+		|actionName| self:entCanUseAction(ent, actionName)
+	)
+
+	-- TODO remove any actions that have subactions though none can be used
+
+	-- if any left then execute one...
+
+	if #availActions > 0 then
+		local skill = table.pickRandom(availActions)
+
+		-- TODO - formaize the requests actions make on tiles and lists
+		-- so they can be more easily automated
+
+		local args = {
+			battle = battle,
+			ent = ent,
+			skill = skill,
+		}
+		-- TODO add to args whatever modifier the action needs (item, spell, etc)
+
+		if skill.subskills then
+			args.subskill = math.random(#skill.subskills)
+		end
+
+		local rangeTiles, areaGenerator, color = args.action:getEntTargettingInfo(args)
+	
+		--[[ TODO
+		for _,serverConn in ipairs(self.serverConns) do
+			serverConn:netcall{
+				'battleSetHiliteTiles',
+				serverConn:validateBattleIndex(self),
+				rangeTiles,
+				color
+			}
+		end
+		--]]
+		if #rangeTiles > 0 then
+			coroutine.yield()	-- for a half second or so?
+
+			args.tile = table.pickRandom(rangeTiles)
+
+			local tiles = areaGenerator(args.tile)
+			
+assert.type(tiles, 'table')
+local numTiles = #tiles
+for k,v in pairs(tiles) do
+	assert.type(k, 'number')
+	assert.le(k, numTiles)
+	assert.is(v, vec3, "tile entry is not vec3")
+end
+if color ~= nil then
+	assert.is(color, vec3)
+end
+
+			--[[ TODO
+			for _,serverConn in ipairs(self.serverConns) do
+				serverConn:netcall{
+					'battleSetHiliteTiles',
+					serverConn:validateBattleIndex(self),
+					tiles,
+					color
+				}
+			end
+			--]]
+
+			self:performSkill(args)
+
+			-- this is coroutines' downfall:
+			-- if we call endTurn beforehand in any of those functions ... then we gotta check explicitly here
+			-- or else the coroutine will keep running with failed assertions
+			-- or it'll try to endturn again
+			-- (states avoids all this by simply switching state)
+			if self.currentEnt ~= ent then return end
+
+			--[[ TODO
+			for _,serverConn in ipairs(self.serverConns) do
+				serverConn:netcall{
+					'battleSetHiliteTiles',
+					serverConn:validateBattleIndex(self),
+					nil,
+					nil
+				}
+			end
+			--]]
+		end
+	end
+
+	if not moveBefore then moveRandom() end
+
+	self:endTurn()
+end
+
+
+
 
 -- TODO move to stage or instead move stage's back here?
 
@@ -610,6 +788,39 @@ local function unitsAtTilesPos(battle, tilePositions)
 	return ents
 end
 
+-- used to be "calcMoveTiles" but thats an ambiguously named function so
+function Battle:calcCurrentEntMoveTiles()
+	local currentEnt = self!.currentEnt
+
+	local tiles = self:calcMovementTiles{
+		start = currentEnt.standPos,
+		horz = currentEnt:stat'move',
+		vert = currentEnt:stat'jump',
+		occludeEnemies = true,
+		currentArmy = currentEnt.army,
+	}
+
+	-- prune out any tiles that have a ent on them
+	-- TODO move this inside calcMovementTiles()
+	for i=#tiles,1,-1 do
+		local tile = tiles[i]
+		local removed = false
+		for _,army in ipairs(self.armies) do
+			for _,ent in ipairs(army.ents) do
+				if ent.standPos == tile.pos then
+					tiles:remove(i)
+					removed = true
+					break
+				end
+			end
+			if removed then break end
+		end
+	end
+
+	return tiles
+end
+
+
 function Battle:unitsOnTiles(tiles)
 	local ents = table()
 	for _,tilePos in ipairs(tiles) do
@@ -633,8 +844,8 @@ function Battle:runAnimation(unit, seq)
 	unit.seq = seq
 	while true do
 		local t = time()
-		local dt = t - startTime
-		local index = math.floor(dt * 6)
+		local elapsed = t - startTime
+		local index = math.floor(elapsed * 6)
 
 		local anim = unit.anim
 		if index > #(anim.seqs[seq] or anim.seq0) then break end
@@ -645,6 +856,48 @@ function Battle:runAnimation(unit, seq)
 	-- use defaults
 	unit.seq = lastSeq
 	unit.frameIndex = lastFrame
+end
+
+function Battle:entCanUseAction(ent, actionName)
+	for _,attribute in ipairs(table(ent.attributes)) do
+		if attribute.canUseAction then
+			local res = attribute:canUseAction(actionName)
+			if res ~= nil then
+				return res
+			end
+		end
+	end
+	return true
+end
+
+--[[
+returns a list of strings of names of all actions the unit can potentially use
+each has to be called by entCanUseAction for whether or not it's usable
+--]]
+function Battle:entGetPotentialActions(ent)
+	-- populate with the primary and secondary actions that the player is set to
+	local usableSkills = table{
+		skills.Fight,
+		skills.Item,
+	}
+
+	-- add the job's primary
+	if ent.job then
+		usableSkills:insert(ent.job.primaryAction)
+	end
+
+	-- add the ent's secondary
+	for _,skillField in ipairs(BattleEnt.skillFields) do
+		local skill = ent[skillField]
+		if skill then
+			-- if this has a serverside interactive function...
+			if skill.canAct then
+				usableSkills:insertUnique(skill)
+			end
+		end
+	end
+
+	return usableActions
 end
 
 
@@ -690,7 +943,7 @@ function Battle:attackTile(attacker, tile)
 			-- now this flag covers Zombie, Confuse, and Berzerk
 			-- however official ff6 counter will work with Berzerk ... 
 			-- something to consider for furthering the AI side of things
-		and not unit:getAttributeField('chooseRandomAction')
+		and not unit:getAttributeField'chooseRandomAction'
 		and math.random(4) == 4
 		then		
 			self:performSkill{
@@ -749,6 +1002,7 @@ print('Battle:castSpell before Battle:unitsOnTile for tile '..tostring(tile))
 print('Battle:castSpell after onChoose define, after Battle:unitsOnTile')
 
 	if #unitsOnTile > 0 then
+		error'TODO spells'
 		caster.player.serverConn:netcall{
 			'battlePromptTileOrUnit', 
 			caster.player.serverConn:validateBattleIndex(self),
