@@ -1,18 +1,18 @@
-Monster = Unit:subclass()
+Monster = BattleEnt:subclass()
 Monster.wanderIdle = true
 Monster.init=|:,...|do
 --[[
 	local smallest
-	for _,speciesType in ipairs(Unit.speciesType) do
+	for _,speciesType in ipairs(BattleEnt.speciesType) do
 		local v = -math.log(speciesType.weight)
 		smallest = math.min(smallest or v, v)
 	end
 	local weight = 0
-	for _,speciesType in ipairs(Unit.speciesType) do
+	for _,speciesType in ipairs(BattleEnt.speciesType) do
 		weight = weight + (-math.log(speciesType.weight) - smallest)
 	end
 	weight = math.random() * weight
-	for _,speciesType in ipairs(Unit.speciesType) do
+	for _,speciesType in ipairs(BattleEnt.speciesType) do
 		weight = weight - (-math.log(speciesType.weight) - smallest)
 		if weight < 0 then
 			self.speciesType = speciesType

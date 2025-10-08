@@ -25,22 +25,207 @@ Battle.init = |:,args|do
 	for i,ent in ipairs(self.ents) do
 		ent:beginBattle(self)
 		local s = table{'name='..ent.name, 'affil='..tostring(ent.army.affiliation)}
-		for _,field in ipairs(Unit.statFields) do
+		for _,field in ipairs(BattleEnt.statFields) do
 			s:insert(field..'='..tostring(ent:stat(field)))
 		end
 	end
+
+
+	self.turnReadyEnts = table()
+	self.running = true
+	self.deltaTickCarryFrac = 0
+	
+	self.updateThread = fork(|| self:updateCoroutine())
 end
-Battle.update = |:|do
-	while not self.done do
-		self:getCurrentEnt()
-		if not self.currentEnt or self.currentEnt.client then break end
-		if self.currentEnt and not self.currentEnt.client then
-			while self.currentEnt do
-				self.currentEnt:update()
+
+Battle.updateCoroutine = |:|do
+	flip()
+
+	repeat
+		if self.running then
+			self:runBattleTicks()
+		end
+		flip()
+	until self.done
+
+	for _,army in ipairs(self.armies) do
+		-- unlink battle from the ents, armies, and players
+		army.battle = nil
+		for _,ent in ipairs(army.ents) do
+			ent.battle = nil
+			-- reset attributes
+			ent:removeAttributes(ent.attributes)
+		end
+	end
+
+	-- TODO here netcall finishBattle
+
+	for i=1,10 do
+		flip()
+	end
+end
+
+function Battle:entCanContinueTurn(ent)
+	return
+		not ent:getAttributeField'stopChargeTimer'
+		and ent.hp ~= 0
+end
+
+function Battle:runBattleTicks()
+	-- increase the ct counters of all units by their speed
+	-- if any hit the max then do their turn
+
+	local deltaticksFullPrecision = self.deltaTickCarryFrac + (timer.delta * defs.battleTicksPerSecond)
+	local deltaticks = math.floor(deltaticksFullPrecision)
+	self.deltaTickCarryFrac = deltaticksFullPrecision - deltaticks
+
+	for i=1,deltaticks do
+
+		local armiesAlive = table()
+		local armiesDead = table()
+		for armyIndex,army in ipairs(self.armies) do
+			for unitIndex,unit in ipairs(army.ents) do
+
+				-- inc speed
+				if not self.turnReadyEnts:find(unit) then
+
+					if not defs.battleTimedAttributesOnTurnEnd then
+						local speedScale = unit:getAttributeMethodModifier{method='modifySpeedScale', value=96}
+						unit.attributeTicks = unit.attributeTicks + speedScale/24
+						if unit.attributeTicks >= 256 then
+							unit.attributeTicks = unit.attributeTicks - 256
+
+							-- this is where stop, petrify, sleep, etc, all come in and count down til they disappear
+							for _,attribute in ipairs(table(unit.attributes)) do
+								if attribute.battleTick then
+									-- if an attribute battleTick returns true then dont tick for any further
+									-- this lets 'stop' continue to count its own timer while suspending all other (lower priority) attribute tiemrs
+									if attribute:battleTick(unit) == true then break end
+								end
+							end
+						end
+					end
+
+					if not unit:getAttributeField'stopChargeTimer' then
+						local deltaCharge = unit:getDeltaCharge()
+
+						-- are we in a charging action?
+						if unit.chargeAction then
+							unit.chargeActionTime = unit.chargeActionTime - deltaCharge
+							if unit.chargeActionTime <= 0 then
+								unit.chargeAction()
+								unit.chargeAction = nil
+								unit.chargeActionTime = nil
+							end
+						end
+
+						unit.chargeTime += deltaCharge
+
+						if unit.chargeTime >= defs.battleChargeTimeMax then
+							-- I would set this to max,
+							-- but subsequent charge actions need to tamper with it
+							-- so it's best to reset it here
+							unit.chargeTime = 0
+							self.turnReadyEnts:insert(unit)
+						end
+					end
+				end
 			end
+
+			if army:hasLost() then
+				armiesDead:insert(army)
+			else
+				armiesAlive:insert(army)
+			end
+		end
+
+		-- stop the battle
+
+		-- TODO - allies and what not
+		if #armiesAlive <= 1 then
+			if #armiesAlive == 1 then
+				print('team won!')
+				local armyAlive = armiesAlive[1]
+				for _,army in ipairs(armiesDead) do
+
+					--[[ take an item?  nahh... that'd be too harsh
+					local item = table.pickRandom(army.player.items).item
+					army.player:removeItem(item)
+					armyAlive.player:addItem(item)
+					--]]
+
+					-- todo - avg level
+					assert.index(armyAlive.ents, 1)
+					local goldtaken = math.random(math.min(army.gold, 50 * armyAlive.ents[1].level))
+					army.gold -= goldtaken
+					armyAlive.gold += goldtaken
+				end
+			else
+				print('everyone lost!')
+			end
+			self.running = false
+			return
+		end
+
+		-- run next ready unit
+
+		if #self.turnReadyEnts > 0 then
+			local unit = self.turnReadyEnts:remove(1)
+
+			-- cam recenter on current unit on their turn
+			--self.view.targetPos:set(table.unpack(unit.pos))
+
+			if unit.hp == 0 then
+				-- TODO - crystalize!
+				unit.chargeTime = 0
+			else
+
+				-- needs to be set for endTurn to work
+				if self.currentEnt then
+					error("tried to set current unit to "..tostring(unit.anim?.name).." but it's already "..tostring(self.currentEnt.anim?.name))
+				end
+				self.currentEnt = unit
+
+				-- needed for the ai to use coroutines
+				-- or else another turn will go
+				self.running = false		-- TODO - keep runnig if we're not wait-based
+
+				for _,serverConn in ipairs(self.serverConns) do
+					serverConn:netcall{'battleSetCurrentUnit', serverConn:validateBattleIndex(self), self.currentEnt}
+				end
+
+				if unit:getAttributeField('chooseRandomAction')
+					-- serverside hack for AI connections ... for the time being
+				or getmetatable(unit.player.serverConn) == AIServerConn
+				then
+					threads:add(self.chooseRandomAction, self)
+				else
+
+					-- tell the player to start
+					-- and remind them what they can use
+					-- we should check their requests regardless
+					local actionNames = self:unitGetPotentialActions(unit)
+					local usableFlags = table.mapi(actionNames, function(actionName)
+						return self:unitCanUseAction(unit, actionName)
+					end)
+					-- TODO - ensure absolutely that the current unit has already been set
+					-- sure, it's called ten lines up, but what with threads and what not...
+					self.currentEnt.player.serverConn:netcall{
+						'battleStartTurn',
+						self.currentEnt.player.serverConn:validateBattleIndex(self),
+						actionNames,
+						usableFlags,
+					}
+				end
+			end
+
+			-- if we're running a unit then no more delta ticks
+			break
 		end
 	end
 end
+
+
 Battle.removeEnt=|:,ent|do
 	self.ents:removeObject(ent)
 	if self.currentEnt == ent then
@@ -48,20 +233,7 @@ Battle.removeEnt=|:,ent|do
 		self:endTurn()
 	end
 end
-Battle.getCurrentEnt=|:|do
-	if not self.currentEnt then
-		while true do
-			local ent = self.ents[((self.index - 1) % #self.ents) + 1]
-			self.index = (self.index % #self.ents) + 1
-			ent.chargeTime = math.min(ent.chargeTime + ent:stat'speed', 100)
-			if ent.chargeTime == 100 then
-				self.currentEnt = ent
-				ent:beginTurn()
-				break
-			end
-		end
-	end
-end
+
 Battle.enemiesOf=|:,ent|do
 	local enemies = table()
 	for _,army in ipairs(self.armies) do
@@ -118,7 +290,7 @@ Battle.entPerformSkillDepth = 0
 
 --[[
 args
-	ent = Unit who is responding
+	ent = BattleEnt who is responding
 	actingEnt = ent that performed the action
 	...the rest match those passed to action:performSkill()
 --]]
@@ -141,7 +313,7 @@ args:
 --]]
 Battle.performSkill = |:, args| do
 	local ent = args!.ent
-	local tile = args!.tile
+	local tile = args!.tile:clone()
 	local skill = args!.skill
 	local subskill = args.subskill
 	local done = args.done
@@ -257,7 +429,7 @@ Battle.calcMovementTiles = |battle, args| do
 		path = table(),
 		movesLeft = horz,
 	}
-	firstTile.path:insert(firstTile.pos)
+	firstTile.path:insert(firstTile.pos:clone())
 
 	local horzJump = math.max(1, vert)	-- is this the max horizontal jump, or the only horizontal jump?
 
@@ -299,7 +471,7 @@ Battle.calcMovementTiles = |battle, args| do
 										path = table(tile!.path),
 										movesLeft = tile.movesLeft - horzDist,
 									}
-									nexttile.path:insert(nexttile.pos)
+									nexttile.path:insert(nexttile.pos:clone())
 
 									local occluded = false
 									if occludeEnemies then
@@ -418,30 +590,28 @@ end
 
 -- TODO make this a Battle member
 local function unitsAtTilePos(battle, tilepos)
-	local units = table()
+	local ents = table()
 	for _,army in ipairs(battle!.armies) do
 		for _,unit in ipairs(army.ents) do
 			if unit.standPos == tilepos then
-				units:insert(unit)
+				ents:insert(unit)
 			end
 		end
 	end
-	return units
+	return ents
 end
 
 -- TODO make this a Battle member
 local function unitsAtTilesPos(battle, tilePositions)
-	local units = table()
+	local ents = table()
 	for _,tilepos in ipairs(tilePositions) do
-		units:append(unitsAtTilePos(battle, tilepos))
+		ents:append(unitsAtTilePos(battle, tilepos))
 	end
-	return units
+	return ents
 end
 
-
-
 function Battle:unitsOnTiles(tiles)
-	local units = table()
+	local ents = table()
 	for _,tilePos in ipairs(tiles) do
 		--[[ TODO I suspect I was halfway through copying updates across from WebTactics...
 	for _,tile in ipairs(tiles) do
@@ -450,9 +620,9 @@ function Battle:unitsOnTiles(tiles)
 			error("tile didn't have pos: "..require'ext.tolua'(tile))
 		end
 		--]]
-		units:append(unitsAtTilePos(self, tilePos))
+		ents:append(unitsAtTilePos(self, tilePos))
 	end
-	return units
+	return ents
 end
 
 
@@ -492,8 +662,6 @@ local function getSwings(attacker)
 	return swings
 end
 
-
-
 function Battle:attackTile(attacker, tile)
 	self:runAnimation(attacker, 'waitForAttack')
 
@@ -517,7 +685,7 @@ function Battle:attackTile(attacker, tile)
 			-- can't counterattack a teammate ... or can we?
 		and unit.army ~= attacker.army
 			-- can't counterattack if dead or if unable to do a turn in any sense (petrify, stop, sleep, etc)
-		and self:unitCanContinueTurn(unit)		-- rename this to "can do turn" or something?
+		and self:entCanContinueTurn(unit)		-- rename this to "can do turn" or something?
 			-- can't counterattack if we're crazy ...
 			-- now this flag covers Zombie, Confuse, and Berzerk
 			-- however official ff6 counter will work with Berzerk ... 
@@ -525,12 +693,10 @@ function Battle:attackTile(attacker, tile)
 		and not unit:getAttributeField('chooseRandomAction')
 		and math.random(4) == 4
 		then		
-			local tilepos = vec3tileFloor(attacker.pos)
-
-			self:unitPerformAction{
-				unit=unit,
-				action='Fight',
-				tile=tilepos,
+			self:performSkill{
+				ent = unit,
+				skill = skills.Fight,
+				tile = attacker.standPos,
 			}
 		end
 	end
@@ -559,7 +725,7 @@ print('Battle:castSpell before onChoose define')
 			
 			local targetPos
 			if targetUnit then
-				targetPos = targetUnit.pos
+				targetPos = targetUnit.standPos
 			else
 				targetPos = tile
 			end
@@ -624,7 +790,7 @@ function Battle:stealFrom(target, thief)
 		target.player:removeItem(item)
 		thief.player:addItem(item)
 	else
-		local equipField = table.pickRandom(Unit.equipFields)
+		local equipField = table.pickRandom(BattleEnt.equipFields)
 		local item = target[equipField]
 		target:setEquip(equipField, nil)
 		thief.player:addItem(item)
@@ -647,6 +813,3 @@ function Battle:useItemOnTile(attacker, item, tilepos)
 		calc:useItemOnUnit(unit, item, attacker)
 	end
 end
-
-
-

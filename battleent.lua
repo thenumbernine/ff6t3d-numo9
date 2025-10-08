@@ -1,4 +1,4 @@
--- Unit = Entity that has battles, stats, etc
+-- BattleEnt = Entity that has battles, stats, etc
 
 local function setUnion(a,b)
 	c = table(a)
@@ -49,45 +49,45 @@ local equipOtherHands = {
 	equipRHand = 'equipLHand',
 }
 
-Unit = Entity:subclass()
-Unit.name='Unit'
+BattleEnt = Entity:subclass()
+BattleEnt.name='BattleEnt'
 
 -- TODO just make this a subclass test
-Unit.canBattle=true
-Unit.solid = true
-Unit.attackable = true
-Unit.walkSpeed  =  7
+BattleEnt.canBattle=true
+BattleEnt.solid = true
+BattleEnt.attackable = true
+BattleEnt.walkSpeed  =  7
 
 -- stats init value (TODO baseline? per job? idk?)
-Unit.chargeTime = 0
-Unit.level = 0
-Unit.exp = 0
-Unit.expForLevelUp = 0
-Unit.hp = 0
-Unit.mp = 0
-Unit.hpMax = 50
-Unit.mpMax = 0
-Unit.speed = 7
-Unit.move = 3
-Unit.jump = 3
-Unit.hitChance = 75
-Unit.vigor = 0
-Unit.stamina = 0
-Unit.physPower = 10
-Unit.magicPower = 0
-Unit.physDefense = 10
-Unit.magicDefense = 0
-Unit.physEvade = 5
-Unit.magicEvade = 0
+BattleEnt.chargeTime = 0
+BattleEnt.level = 0
+BattleEnt.exp = 0
+BattleEnt.expForLevelUp = 0
+BattleEnt.hp = 0
+BattleEnt.mp = 0
+BattleEnt.hpMax = 50
+BattleEnt.mpMax = 0
+BattleEnt.speed = 7
+BattleEnt.move = 3
+BattleEnt.jump = 3
+BattleEnt.hitChance = 75
+BattleEnt.vigor = 0
+BattleEnt.stamina = 0
+BattleEnt.physPower = 10
+BattleEnt.magicPower = 0
+BattleEnt.physDefense = 10
+BattleEnt.magicDefense = 0
+BattleEnt.physEvade = 5
+BattleEnt.magicEvade = 0
 
 -- later i'll sort out leveling up
-Unit.speedLevelUpRange = vec2(0, .1)
-Unit.physPowerLevelUpRange = vec2(0, 1)
-Unit.physDefenseLevelUpRange = vec2(0, 1)
-Unit.hitChanceLevelUpRange = vec2(0, 1)
-Unit.physEvadeLevelUpRange = vec2(0,1)
+BattleEnt.speedLevelUpRange = vec2(0, .1)
+BattleEnt.physPowerLevelUpRange = vec2(0, 1)
+BattleEnt.physDefenseLevelUpRange = vec2(0, 1)
+BattleEnt.hitChanceLevelUpRange = vec2(0, 1)
+BattleEnt.physEvadeLevelUpRange = vec2(0,1)
 
-Unit.statFields = table{
+BattleEnt.statFields = table{
 	'level',
 	'exp',				-- dont use stat, get explicitly and set with addExp
 	'expForLevelUp',
@@ -108,10 +108,10 @@ Unit.statFields = table{
 	'physEvade',
 	'magicEvade',
 }
-Unit.statFieldSet = Unit.statFields:mapi(|field| (true, field)):setmetatable(nil)
-Unit.statWindowFields = table(Unit.statFields)
+BattleEnt.statFieldSet = BattleEnt.statFields:mapi(|field| (true, field)):setmetatable(nil)
+BattleEnt.statWindowFields = table(BattleEnt.statFields)
 
-Unit.equipFields = table{
+BattleEnt.equipFields = table{
 	'equipLHand',
 	'equipRHand',
 	'equipHead',
@@ -121,7 +121,7 @@ Unit.equipFields = table{
 	'equipEsper',
 }
 
-Unit.skillFields = table{
+BattleEnt.skillFields = table{
 	'skillCommand',
 	'skillPassive1',	-- Reaction
 	'skillPassive2',	-- Support
@@ -129,14 +129,14 @@ Unit.skillFields = table{
 }
 
 -- equippable skill fields + job primary skill
-Unit.allSkillFields = table{
+BattleEnt.allSkillFields = table{
 	'skillPrimary'
-}:append(Unit.skillFields)
+}:append(BattleEnt.skillFields)
 
-Unit.genders = table{'male', 'female', 'monster'}
+BattleEnt.genders = table{'male', 'female', 'monster'}
 
 --[=[ TODO hmm monsters ...
-Unit.speciesType = table{
+BattleEnt.speciesType = table{
 	{name='Spider', bodyType='arachnid', size='tiny', weight=.1},
 	{name='Snake', bodyType='reptile', size='small', weight=.5},
 	{name='Lobster', bodyType='crustacean', size='tiny', weight=1},
@@ -161,17 +161,17 @@ Unit.speciesType = table{
 	{name='T-rex', bodyType='reptile', size='super', weight=15000},
 }
 
-for i=1,#Unit.speciesType do
-	local speciesType = Unit.speciesType[i]
+for i=1,#BattleEnt.speciesType do
+	local speciesType = BattleEnt.speciesType[i]
 
-	for _,baseField in ipairs(Unit.statFields) do
+	for _,baseField in ipairs(BattleEnt.statFields) do
 		local rangeField = baseField..'Range'
 		if speciesType[rangeField] then
-			local min=1 - (Unit[baseField] or 0)
+			local min=1 - (BattleEnt[baseField] or 0)
 			if speciesType[rangeField].x < min then speciesType[rangeField].x = min end
 		end
 	end
-	for _,baseField in ipairs(Unit.statFields) do
+	for _,baseField in ipairs(BattleEnt.statFields) do
 		local field = baseField..'Range'
 		if speciesType[field] then
 			if speciesType[field].y < speciesType[field].x then
@@ -179,13 +179,13 @@ for i=1,#Unit.speciesType do
 			end
 		end
 	end
-	Unit.speciesType[i] = speciesType
-	Unit.speciesType[speciesType.name] = speciesType
+	BattleEnt.speciesType[i] = speciesType
+	BattleEnt.speciesType[speciesType.name] = speciesType
 end
 --]=]
 
-Unit.init = |:,args|do
-	self.gender = args.gender or Unit.genders:pickRandom()
+BattleEnt.init = |:,args|do
+	self.gender = args.gender or BattleEnt.genders:pickRandom()
 
 --[=[	
 	if self.speciesType then
@@ -279,8 +279,7 @@ Unit.init = |:,args|do
 	self.mp = self:stat'mpMax'
 	self.chargeTime = 100
 
-	self.walking = false
-	Unit.super.init(self, args)
+	BattleEnt.super.init(self, args)
 
 -- [[ cheat for now
 for _,job in ipairs(jobs) do
@@ -297,22 +296,22 @@ end
 	self.followBuffer = table()
 end
 
-Unit.delete = |:|do
+BattleEnt.delete = |:|do
 	if self.army then self.army:removeEnt(self) end
 	for _,battle in ipairs(battles) do
 		battle:removeEnt(self)
 	end
-	Unit.super.delete(self)
+	BattleEnt.super.delete(self)
 end
 
 
 --[[
-helper for Unit:getStat()
+helper for BattleEnt:getStat()
 fv:
 	statField
 	value (written if possible)
 --]]
-function Unit:getStatInitValue(fv)
+function BattleEnt:getStatInitValue(fv)
 	fv.foundHandEquip = false
 	fv.value = self[fv.statField]
 --trace('setting', fv.statField, 'fv', fv.value)
@@ -329,7 +328,7 @@ if this comes from the equipment accum:
 	equipField
 	equip
 --]]
-function Unit:getStatAccumNumber(fv)
+function BattleEnt:getStatAccumNumber(fv)
 	-- special case to make evades %age-based
 	if fv.statField == 'physEvade' or fv.statField == 'magicEvade' then
 		fv.value = math.clamp(1 - fv.value / 100, 0, 1)
@@ -361,7 +360,7 @@ if this comes from the equipment accum:
 	equipField
 	equip
 --]]
-function Unit:getStatAccum(fv)
+function BattleEnt:getStatAccum(fv)
 	fv.accumValueType = type(fv.accumValue)
 	if fv.accumValue ~= nil then
 		if fv.value == nil then
@@ -388,7 +387,7 @@ fv:
 	value
 	valueType
 --]]
-function Unit:getStatPostAccum(fv)
+function BattleEnt:getStatPostAccum(fv)
 	-- special case for these fields, which are numbers:
 	-- taking this out -- should already be done in ctor
 	-- if table.find(self.statFields, statField) then value = value or 0 end
@@ -413,7 +412,7 @@ it accumulates it with the player's field and all their equipment's fields
 if it's in the 'statFields' list above then it gets cast it as a number
 last there's a tiny hack for getting physPower when no weapon is equipped
 --]]
-function Unit:stat(statField)
+function BattleEnt:stat(statField)
 --trace('stat', statField)	
 	local fv = {
 		statField = statField,
@@ -427,7 +426,7 @@ function Unit:stat(statField)
 		fv.equip = self[equipField]
 		if fv.equip then
 			fv.accumValue = fv.equip[fv.statField]
-			Unit:getStatAccum(fv)
+			BattleEnt:getStatAccum(fv)
 		end
 	end
 	-- clear temp state vars
@@ -457,9 +456,9 @@ function Unit:stat(statField)
 	end
 	
 	-- apply attribute modifiers
-	-- Unit.getAttributeMethodModifier only works with numbers.
+	-- BattleEnt.getAttributeMethodModifier only works with numbers.
 	-- value will be set to the unit's stat value by default.
-	-- for all Unit.statFields entries we'll already have a number
+	-- for all BattleEnt.statFields entries we'll already have a number
 	-- so if it's a foreign stat (like the flags I'm slowly removing) then it might have a non-number, 
 	-- but we can ignore this for such fields
 	if type(fv.value) == 'number' then
@@ -473,7 +472,7 @@ end
 
 
 
-Unit.addExp = |:,exp|do
+BattleEnt.addExp = |:,exp|do
 	assert(exp)
 
 	exp = self:getAttributeMethodModifier{method='modifyExpGain', value=exp or 0}
@@ -500,7 +499,7 @@ Unit.addExp = |:,exp|do
 	end
 end
 
-Unit.getExpGiven=|:|do
+BattleEnt.getExpGiven=|:|do
 	return self.level
 end
 
@@ -508,7 +507,7 @@ end
 ------------------ attributes
 
 
-function Unit:checkAttributes()
+function BattleEnt:checkAttributes()
 	self:removeAttributes(self:getPermAttributesImmune())
 	local permAttrs = self:getPermAttributes()
 	local attrs = self.attributes:mapi(function(attr) return attr.name end)
@@ -520,7 +519,7 @@ end
 --[[
 returns a set of all names of all attribute immunities by equipment and skills
 --]]
-function Unit:getPermAttributesImmune()
+function BattleEnt:getPermAttributesImmune()
 	local attrsImmune = table()
 	for _,equipField in ipairs(self.equipFields) do
 		local item = self[equipField]
@@ -546,7 +545,7 @@ end
 returns a set of all attributes given by equipment and skills
 precedence is (a) first collect all given attrs (b) next clear all immunities
 --]]
-function Unit:getPermAttributes()
+function BattleEnt:getPermAttributes()
 	local attrsGiven = table()
 	local attrSources = self.equipFields:mapi(function(equipField)
 		return self[equipField]
@@ -561,7 +560,7 @@ function Unit:getPermAttributes()
 end
 
 -- get a single attribute
-function Unit:hasAttribute(attributeClass)
+function BattleEnt:hasAttribute(attributeClass)
 	if type(attributeClass) == 'string' then
 		local name = attributeClass
 		attributeClass = attributeClasses[attributeClass]
@@ -581,7 +580,7 @@ function Unit:hasAttribute(attributeClass)
 end
 
 -- returns true/false
-function Unit:hasAttributes(attributeClasses)
+function BattleEnt:hasAttributes(attributeClasses)
 	for _,attributeClass in ipairs(attributeClasses) do
 		if self:hasAttribute(attributeClass) then return true end
 	end
@@ -591,7 +590,7 @@ end
 
 -- remove a single attribute
 -- only removes it from the unit itself, so if the item give it (perpetually) then it wont go away
-function Unit:removeAttribute(attributeClass)
+function BattleEnt:removeAttribute(attributeClass)
 	if type(attributeClass) == 'string' then
 		attributeClass = attributeClasses[attributeClass]
 		if not attributeClass then
@@ -620,7 +619,7 @@ function Unit:removeAttribute(attributeClass)
 	end
 end
 
-function Unit:removeAttributes(attributes)
+function BattleEnt:removeAttributes(attributes)
 	if not attributes then return end
 	for _,attribute in ipairs(attributes) do
 		self:removeAttribute(attribute)
@@ -628,7 +627,7 @@ function Unit:removeAttributes(attributes)
 end
 
 -- the one and only place an attribute is added
-function Unit:setAttribute(attributeClass, ...)
+function BattleEnt:setAttribute(attributeClass, ...)
 	if type(attributeClass) == 'string' then
 		local attributeClassName = attributeClass
 		attributeClass = attributeClasses[attributeClassName]
@@ -660,14 +659,14 @@ function Unit:setAttribute(attributeClass, ...)
 	return false, "failed to find attribute "..attributeClass.name
 end
 
-function Unit:setAttributes(attributes)
+function BattleEnt:setAttributes(attributes)
 	if not attributes then return end
 	for _,attribute in ipairs(attributes) do
 		self:setAttribute(attribute)
 	end
 end
 
-function Unit:checkAttributes()
+function BattleEnt:checkAttributes()
 	self:removeAttributes(self:getPermAttributesImmune())
 	local permAttrs = self:getPermAttributes()
 	local attrs = self.attributes:mapi(function(attr) return attr.name end)
@@ -678,14 +677,14 @@ end
 -- common attribute getter...
 
 -- returns the first non-nil value the requested field among all attributes
-function Unit:getAttributeField(field)
+function BattleEnt:getAttributeField(field)
 	for _,attr in ipairs(self.attributes) do
 		if attr[field] then return attr[field] end
 	end
 end
 
 -- gets the first non-nil value of the requested method name among all attributes
-function Unit:getAttributeMethodValue(methodName, ...)
+function BattleEnt:getAttributeMethodValue(methodName, ...)
 	for _,attribute in ipairs(self.attributes) do
 		local method = attribute[methodName]
 		if method then
@@ -695,7 +694,7 @@ function Unit:getAttributeMethodValue(methodName, ...)
 	end
 end
 
-function Unit:getAttributeMethodModifierApply(args)
+function BattleEnt:getAttributeMethodModifierApply(args)
 	-- create a copy of the attributes table so that any subsequent modifications won't mess up this loop
 	for _,attribute in ipairs(table(self.attributes)) do
 		local method = attribute[methodName]
@@ -722,12 +721,12 @@ any other args are forwarded through
 'baseValue' and 'unit' fields will be overwritten
 --]]
 inUnitGetAttributeMethodModifier = table()
-function Unit:getAttributeMethodModifier(args)
+function BattleEnt:getAttributeMethodModifier(args)
 	local methodName = assert.index(args, 'method')
 	assert.index(args, 'value')
 
-	assert.type(args.value, 'number', "Unit.getAttributeMethodModifier only works with initial values as numbers.  for method "..methodName)
-	assert(not inUnitGetAttributeMethodModifier[methodName], "tried to enter Unit:getAttributeMethodModifier for "..methodName.." when we were already in it")
+	assert.type(args.value, 'number', "BattleEnt.getAttributeMethodModifier only works with initial values as numbers.  for method "..methodName)
+	assert(not inUnitGetAttributeMethodModifier[methodName], "tried to enter BattleEnt:getAttributeMethodModifier for "..methodName.." when we were already in it")
 	inUnitGetAttributeMethodModifier[methodName] = true
 
 	args = table(args, {
@@ -747,7 +746,7 @@ end
 
 
 
-function Unit:hasEquip(equipName)
+function BattleEnt:hasEquip(equipName)
 	for _,equipField in ipairs(self.equipFields) do
 		local equip = self[equipField]
 		if equip and equip.name == equipName then return true end
@@ -755,7 +754,7 @@ function Unit:hasEquip(equipName)
 	return false
 end
 
-function Unit:canEquip(field, item)
+function BattleEnt:canEquip(field, item)
 --trace('trying to equip', item and item.name, 'type', item and item.type, 'on', field)
 	if not self.equipFields:find(field) then
 		error("tried to set equip on bad field"..tostring(field))
@@ -841,10 +840,10 @@ function Unit:canEquip(field, item)
 	return true
 end
 
--- usually I don't reflect stuff directly from Unit ...
+-- usually I don't reflect stuff directly from BattleEnt ...
 -- I did for the sake of setJob
 -- but this could be invoked by setSkill or setEquip
-function Unit:checkEquip()
+function BattleEnt:checkEquip()
 	for _,equipField in ipairs(self.equipFields) do
 		local curEquip = self[equipField]
 		if curEquip and not self:canEquip(equipField, curEquip) then
@@ -860,7 +859,7 @@ this does the raw setting of the field to the item, and adjusts attributes accor
 this does not move the previous item from the equip field to the inventory
 -- that has to be done separately
 --]]
-function Unit:setEquip(field, item)
+function BattleEnt:setEquip(field, item)
 	if not self.equipFields:find(field) then
 		error("tried to set equip on bad field"..tostring(field))
 	end
@@ -882,7 +881,7 @@ function Unit:setEquip(field, item)
 	self:checkAttributes()
 end
 
-function Unit:getAllSkills()
+function BattleEnt:getAllSkills()
 	local unitSkills = table()
 	for _,field in ipairs(self.skillFields) do
 		local skill = self[field]
@@ -896,15 +895,15 @@ function Unit:getAllSkills()
 	return unitSkills:append(table.mapi(self.job.innateSkills or {}, function(skillName) return skills[skillName] end))
 end
 
-function Unit:hasSkill(skillName)
-	for _,field in ipairs(Unit.skillFields) do
+function BattleEnt:hasSkill(skillName)
+	for _,field in ipairs(BattleEnt.skillFields) do
 		local skill = self[field]
 		if skill and skill.name == skillName then return skill end
 	end
 end
 
 -- same idea as 'canEquip' (rename to canSetEquip? meh?)
-Unit.canSetSkill = |:, field, skill| do
+BattleEnt.canSetSkill = |:, field, skill| do
 	if skill.type == 'active' then
 		return field == 'skillCommand'
 	elseif skill.type == 'passive' then
@@ -914,9 +913,9 @@ Unit.canSetSkill = |:, field, skill| do
 	end
 end
 
-function Unit:setSkill(field, skill)
-	if not table.find(Unit.skillFields, field) then
-		error("Unit:setSkill got unknown field "..tostring(field))
+function BattleEnt:setSkill(field, skill)
+	if not table.find(BattleEnt.skillFields, field) then
+		error("BattleEnt:setSkill got unknown field "..tostring(field))
 	end
 
 	local lastSkill = self[field]
@@ -939,7 +938,7 @@ end
 
 
 -- TODO spill over 1/4 jp here, or the calling function?
-function Unit:addJP(deltaJP, job)
+function BattleEnt:addJP(deltaJP, job)
 	assert(job)
 	assert(job.name)
 	local jobInfo = self:getJobInfo(job.name)
@@ -965,7 +964,7 @@ make sure no-prereq jobs are added
 make sure prereq-fulfilled jobs are added
 TODO make sure teammate-unlocked jobs are added
 --]]
-function Unit:prepJobInfos()
+function BattleEnt:prepJobInfos()
 	for _,job in ipairs(jobs) do
 		--if job.canRecruit -- I forget what this was for
 		if job:prereqFulfilled(self)
@@ -976,7 +975,7 @@ function Unit:prepJobInfos()
 	end
 end
 
-function Unit:getJobInfo(jobName)
+function BattleEnt:getJobInfo(jobName)
 	local jobInfo = self.jobInfo[jobName]
 	if not jobInfo then
 		local jp = math.random(100, 199)
@@ -986,7 +985,7 @@ function Unit:getJobInfo(jobName)
 	return jobInfo
 end
 
-function Unit:setHP(hp)
+function BattleEnt:setHP(hp)
 	self.hp = hp
 	if self.hp == 0 then
 		for _,attr in ipairs(self.attributes) do
@@ -996,7 +995,7 @@ function Unit:setHP(hp)
 	self:resetSeq()
 end
 
-function Unit:resetSeq()
+function BattleEnt:resetSeq()
 	self.seq = nil
 	if self.hp == 0 then
 		self.seq = 'dead'
@@ -1005,21 +1004,21 @@ function Unit:resetSeq()
 	end
 end
 
-function Unit:checkReact()
+function BattleEnt:checkReact()
 	return math.random(100) <= self:stat'brave'
 end
 
-function Unit:isCritical()
+function BattleEnt:isCritical()
 	return self.hp <= self:stat'hpMax' / 6
 end
 
 -- TODO - unify attributes and equipment, and move this code into both
-function Unit:modifySpellCost(cost)
+function BattleEnt:modifySpellCost(cost)
 	return self:getAttributeMethodModifier{method='modifySpellCost', value=cost or 0}
 end
 
 -- currently only used by skills that are built around spells
-function Unit:canUseSpell(spell)
+function BattleEnt:canUseSpell(spell)
 	local cost = self:modifySpellCost(spell.cost)
 
 	if self and self.mp < 0 then return false end
@@ -1031,62 +1030,12 @@ function Unit:canUseSpell(spell)
 end
 
 
-Unit.update = |:| do
-	Unit.super.update(self)
+BattleEnt.update = |:| do
+	BattleEnt.super.update(self)
 	if self.dead then return end
 	if not self.client then
 		if self.battle then
-			if self.battle.currentEnt == self then
-
-				-- TODO use calcMovementTiles, not "walk"
-
-				local pathsForEnemies = table()
-				for _,enemy in ipairs(self.battle:enemiesOf(self)) do
-					if not enemy.dead
-					and enemy.army.affiliation ~= self.army.affiliation
-					then
-						local path, dist = pathSearchToPoint{
-							src = self.pos:clone():floor(),
-							dst = enemy.pos:clone():floor(),
-							bbox = self.battle.bbox,
-							entBlocking = |ent| ent.solid and ent?.army?.affiliation ~= self?.army?.affiliation,
-						}
-						pathsForEnemies:insert{
-							enemy = enemy,
-							path = path,
-						}
-					end
-				end
-				if #pathsForEnemies == 0 then
-trace'no paths found - ending turn'
-					self:endTurn()
-					return
-				end
-				pathsForEnemies:sort(|a,b| #a.path < #b.path)
-				local path = pathsForEnemies[1].path
-				if path then
-					-- TODO coroutine or something here?
-					while #path > 1 do
-						self:walk(path:remove(1).dirIndex)
-					end
-					if #path == 1 then
-						local dirIndex = path:remove(1).dirIndex
-						self.dirIndex = dirIndex
-						self.battle:attackTile(
-							self,
-							(self.standPos + dirForIndex![dirIndex]):clamp(self.battle.bbox)
-						)
-						self.acted = true
-						self.movesLeft = 0
-					end
-					if self.acted or self.movesLeft == 0 or #path == 0 then
-						self:endTurn()
-					end
-				else
-trace"*** failed to find path ***"
-					self:endTurn()
-				end
-			end
+			self:updateEnemyInBattle()
 		else
 			if self.wanderIdle
 			and time() > (self.nextMoveTime or 0)
@@ -1121,9 +1070,12 @@ trace"*** failed to find path ***"
 				if #self.followBuffer > 0
 				and followme.pos:distL1(self.pos) > 1
 				then
+					self.seq = 'walk'
 					local nextStep = self.followBuffer:remove(1)
 					self:lookAt(nextStep:unpack())
 					self:setPos(nextStep)
+				else
+					self.seq = 'stand'
 				end
 			else	-- leader of our party
 				for i=1,#self.followBuffer do
@@ -1134,6 +1086,7 @@ trace"*** failed to find path ***"
 				if getEnts then
 					for _,ent in ipairs(getEnts) do
 						if ent.get then
+							self.seq = 'stand'
 							ent:get(self)
 						end
 					end
@@ -1147,7 +1100,69 @@ trace"*** failed to find path ***"
 		end
 	end
 end
-Unit.checkBattle=|:|do
+
+BattleEnt.updateEnemyInBattle = |:|do
+	if self.battle.currentEnt ~= self then return end
+	if self.battleThread then return end
+
+	self.battleThread = fork(|| do
+		coroutine.yield()
+		-- TODO use calcMovementTiles, not "walk"
+
+		local pathsForEnemies = table()
+		for _,enemy in ipairs(self.battle:enemiesOf(self)) do
+			if not enemy.dead
+			and enemy.army.affiliation ~= self.army.affiliation
+			then
+				local path, dist = pathSearchToPoint{
+					src = self.pos:clone():floor(),
+					dst = enemy.pos:clone():floor(),
+					bbox = self.battle.bbox,
+					entBlocking = |ent| ent.solid and ent?.army?.affiliation ~= self?.army?.affiliation,
+				}
+				pathsForEnemies:insert{
+					enemy = enemy,
+					path = path,
+				}
+			end
+		end
+		if #pathsForEnemies == 0 then
+			self:endTurn()
+		else
+			pathsForEnemies:sort(|a,b| #a.path < #b.path)
+			local path = pathsForEnemies[1].path
+			if not path then
+				trace"*** failed to find path *** -- ending turn"
+				self:endTurn()
+			else
+				-- TODO coroutine or something here?
+				while #path > 1 do
+					self:walk(path:remove(1).dirIndex)
+				end
+				if #path == 1 then
+					local dirIndex = path:remove(1).dirIndex
+					self.dirIndex = dirIndex
+					self.battle:attackTile(
+						self,
+						(self.standPos + dirForIndex![dirIndex]):clamp(self.battle.bbox)
+					)
+					self.acted = true
+					self.movesLeft = 0
+				end
+				if self.acted
+				or self.movesLeft == 0
+				or #path == 0
+				then
+					self:endTurn()
+				end
+			end
+		end
+		self.battleThread = nil
+	end)
+
+end
+
+BattleEnt.checkBattle=|:|do
 	if self.battle then return end
 	local searchRadius = 3
 	local ipos = self.standPos:clone()
@@ -1219,7 +1234,7 @@ self.showTiles = tiles
 		Battle{armies=armies, bbox=battleBox}
 	end
 end
-Unit.die = |:|do
+BattleEnt.die = |:|do
 	self:setDead(true)
 	self.seq = 'dead'
 	local lastToDie = true
@@ -1252,7 +1267,7 @@ Unit.die = |:|do
 	end
 end
 
-function Unit:setJob(job)
+function BattleEnt:setJob(job)
 	assert.is(job, Job, "tried to set job to a non-job")
 	self.job = job
 	self.anim = anims![job.sprite]
@@ -1261,9 +1276,8 @@ function Unit:setJob(job)
 	self:checkAttributes()
 end
 
-Unit.beginBattle = |:,battle|do
+BattleEnt.beginBattle = |:,battle|do
 	self.battle = battle
-	self.walking = false
 	self.seq = 'stand'
 	self.chargeTime = 0
 	self.hp = self:stat'hpMax'
@@ -1272,11 +1286,11 @@ Unit.beginBattle = |:,battle|do
 	self:setStandPos(self.standPos:unpack())
 end
 
-Unit.endBattle = |:|do
+BattleEnt.endBattle = |:|do
 	self.battle = nil
 end
 
-Unit.beginTurn = |:|do
+BattleEnt.beginTurn = |:|do
 	self.chargeTime = 100
 	self.movesLeft = self:stat'move'
 	self.turnStartPos = self.standPos:clone()
@@ -1285,7 +1299,7 @@ Unit.beginTurn = |:|do
 	local _ = self.army.armyWin?:refresh()
 end
 
-Unit.endTurn = |:|do
+BattleEnt.endTurn = |:|do
 	assert.index(self, 'battle')
 	assert.eq(self.battle.currentEnt, self)
 	self.army.currentEnt = nil

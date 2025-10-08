@@ -353,7 +353,7 @@ Client.BattleWindow.refresh = |:|do
 						args.cancel = nil
 						args.done = nil
 					
-						-- HERE clientBattleCurrentUnitCalcActionRangeTiles
+						-- HERE clientBattleCurrentEntCalcActionRangeTiles
 						-- TODO pass it subaction, prompt client to choose that from a list if its availabe.
 						-- on cancel do cancel
 						-- on done do done
@@ -372,28 +372,35 @@ Client.BattleWindow.refresh = |:|do
 							},
 							--]==]
 							ok = |win, tile|do
-								-- TODO this was BattleServer:currentUnitPerformAction
-								-- which then called BattleServer:unitPerformActionInMenu
-								-- which then called BattleServer:unitPerformActionNewThread
-								-- which then called BattleServer:unitPerformAction .. which I renamed to Battle:performSkill
-								-- which then called netcom battleCurrentUnitPerformedAction
+								-- TODO this was Battle:currentEntPerformAction
+								-- which then called Battle:entPerformActionInMenu
+								-- which then called Battle:entPerformActionNewThread
+								fork(||do
+									-- which then called Battle:entPerformAction .. which I renamed to Battle:performSkill
+									-- which then called netcom battleCurrentEntPerformedAction
+									
+									-- have a unit act via a skill object
+									battle:performSkill{
+										ent = currentEnt,
+										battle = battle,
+										skill = skill,
+										tile = tile,
+										done = ||do
+											-- end turn? 
+											-- refresh window? 
+											-- idk?
+											-- just close window?
+											-- block thread while animations run?
+											
+											currentEnt.acted = true
+										end,
+									}
 								
-								-- have a unit act via a skill object
-								battle:performSkill{
-									ent = currentEnt,
-									battle = battle,
-									skill = skill,
-									tile = tile,
-									done = ||do
-										-- end turn? 
-										-- refresh window? 
-										-- idk?
-										-- just close window?
-										-- block thread while animations run?
-										
-										currentEnt.acted = true
-									end,
-								}
+									if not battle:entCanContinueTurn(currentEnt) then
+										battle:endTurn()
+										return
+									end
+								end)
 							end,
 							cancel = cancel,
 						}
@@ -733,6 +740,7 @@ BattleMoveWindow.onPickTile = |:, tile| do
 	-- disalbe everything while we wait ...
 
 	-- animate walk movement to here:
+	-- TODO 'walkToTile' or something
 	fork(|| do
 		local ent = self.ent
 		local client = self.client
@@ -753,10 +761,12 @@ BattleMoveWindow.onPickTile = |:, tile| do
 			local index = math.floor(dt)
 			local frac = dt - index
 			index = index + 1		-- because lua is 1-based
+--trace('walking', #path, dt, index)
 			if index >= #path then break end
 
 			local src = path[index]
 			local dst = path[index+1]
+--trace('src', src, 'dst', dst)			
 			local delta = dst - src
 			-- TODO path's pos's are standpos's ...
 			-- TODO fractional setStandPos. ..
@@ -1175,7 +1185,7 @@ Client.update = |:|do
 	local ent = army.leader
 
 	local walkSpeed = ent.walkSpeed * dt
-	ent.walking = false
+	local walking = false
 	local view = self.view
 	local oldX, oldY, oldZ = ent.pos:unpack()
 	local newX, newY, newZ = oldX, oldY, oldZ
@@ -1185,28 +1195,28 @@ Client.update = |:|do
 			local dir = dirForIndex![ent.dirIndex]
 			newX += walkSpeed * dir.x
 			newY += walkSpeed * dir.y
-			ent.walking = true
+			walking = true
 		end
 		if self:btn'down' then
 			ent.dirIndex = (dirIndexForName.down + math.round(view.destAngle / 90) - 1) & 3
 			local dir = dirForIndex![ent.dirIndex]
 			newX += walkSpeed * dir.x
 			newY += walkSpeed * dir.y
-			ent.walking = true
+			walking = true
 		end
 		if self:btn'left' then
 			ent.dirIndex = (dirIndexForName.left + math.round(view.destAngle / 90) - 1) & 3
 			local dir = dirForIndex![ent.dirIndex]
 			newX += walkSpeed * dir.x
 			newY += walkSpeed * dir.y
-			ent.walking = true
+			walking = true
 		end
 		if self:btn'right' then
 			ent.dirIndex = (dirIndexForName.right + math.round(view.destAngle / 90) - 1) & 3
 			local dir = dirForIndex![ent.dirIndex]
 			newX += walkSpeed * dir.x
 			newY += walkSpeed * dir.y
-			ent.walking = true
+			walking = true
 		end
 	end
 	if self:btnp'x' then
@@ -1214,10 +1224,11 @@ Client.update = |:|do
 		Client.MapOptionsWindow{client = self}
 	end
 	if self:btnp'a' then
+		ent.seq = 'stand'
 		local standPos = ent.standPos + dirForIndex![ent.dirIndex]
 		for _,o in ipairs(entsAtStandPos(standPos:unpack())) do
 			if o.say then
-				ent.walking = false
+				walking = false
 				fork(|| do
 					coroutine.yield()
 					self:dialog(o.say)
@@ -1230,7 +1241,7 @@ Client.update = |:|do
 		end
 	end
 
-	ent.seq = ent.walking and 'walk' or 'stand'
+	ent.seq = walking and 'walk' or 'stand'
 
 	if ent.onground and self:btnp'b' then
 		ent.jumpTime = time()
@@ -1245,7 +1256,7 @@ Client.update = |:|do
 
 	-- TODO move one dimension at a time, so we don't jump through diagonals?
 	-- or should we walk back integration to find the dt of collision, more difficult...
-	if ent.walking then
+	if walking then
 		local stepHeight = .5 + epsilon
 		local hitXY, hitZ
 

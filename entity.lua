@@ -139,7 +139,7 @@ end
 
 
 -- TODO does Entity need all this? like chargeTime, level, etc?
--- maybe move that to Unit?
+-- maybe move that to BattleEnt?
 Entity = class()
 Entity.name = 'Entity'
 Entity.init = |:,args| do
@@ -188,12 +188,14 @@ Entity.setPos = |:,pos|do
 	while self.standPos.z > 0 do
 		local blockType = stage:getBlockType(self.standPos:unpack())
 		if not blockType or not blockType.solid or blockType.cantStand then
+			-- TODO use canStand / setStandPos instead
 			self.standPos.z -= 1
 		else
 			break
 		end
 	end
 
+	-- TODO use canStand / setStandPos instead
 	if stage:getBlockType(self.standPos:unpack()).empty then
 		self.standPos.z -= 1
 	end
@@ -202,12 +204,22 @@ end
 -- sets the entity position to the surface position of the voxel
 -- assumes ix,iy,iz is integers
 -- assumes canStand(ix,iy,iz) is true (otherwise it could get an error from no surface plane...)
+-- TODO rename ent.standPos to ent.tilePos and setStandPos to setTilePos
 Entity.setStandPos = |:,ix,iy,iz|do
-	self.standPos:set(ix, iy, iz)
+	if not stage:canStand(ix,iy,iz) then
+		trace("*** tried to setStandPos on a tile that you can't stand *** ... reverting to previous standPos", ix, iy, iz)
+		return
+	end
+
 	local x = ix + .5
 	local y = iy + .5
 	local z = stage:getSurfaceZ(x,y,iz)
-	assert(z, "setStandPos on a tile without a plane")
+	if not z then
+		trace("*** tile has no z even though it is canStand ***", x,y,z)
+		return
+	end
+
+	self.standPos:set(ix, iy, iz)
 	self:setPos(vec3(x,y,z))
 end
 

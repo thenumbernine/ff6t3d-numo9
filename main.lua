@@ -117,7 +117,7 @@ end
 --#include battle.lua
 --#include entity.lua
 --#include army.lua
---#include unit.lua
+--#include battleent.lua
 --#include calc.lua
 --#include player.lua
 --#include treasure.lua
@@ -261,10 +261,6 @@ update=||do
 			if ents[i].removeMe then
 				ents:remove(i)
 			end
-		end
-
-		for _,battle in ipairs(battles) do
-			battle:update()
 		end
 
 		threads:update()

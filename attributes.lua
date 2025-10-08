@@ -43,17 +43,17 @@ unit.attributes:insert( attribute() )
 
 attribute fields:
 unit.lua
-	Unit:setAttribute
+	BattleEnt:setAttribute
 		init					- ctor, called upon setAttribute
 		priority				- determines order of evaluation among other attributes.  higher numbers go first.
-	Unit:stat
+	BattleEnt:stat
 		modifyStat(self, args)			- modifies each stat that someone requests from the target unit
 			args:
 				unit = unit whose stat is being received
 				value = current value being modified
 				baseValue = original value being modified
 				field = field name of the stat being modified
-	Unit:modifySpellCost
+	BattleEnt:modifySpellCost
 		modifySpellCost(self, args)	- modifies the mp cost of a spell.
 			args:
 				unit = unit casting the spell
@@ -66,7 +66,7 @@ sprites.lua
 battle.lua
 	unitCanUseAction
 		canUseAction			- whether the specified action can be used
-	BattleServer.entPerformAction
+	Battle.entPerformAction
 		performActionPreResponse(self, args)	- called before any unit casts a spell
 			args:
 				unit = reacting unit who has the attribute
@@ -90,13 +90,13 @@ battle.lua
 				subaction = (optional) the name of the subaction
 			return non-nil to stop all other attributes of the reacting unit from executing
 			return 'cancel' to stop all further post-action reactions
-	BattleServer.states.running.update
+	Battle.states.running.update
 		chooseRandomAction		- choose a random action on their turn (zombie, berzerk, confuse)
 		modifySpeedScale		- modifies the unit's speed scale
 		stopChargeTimer			- set to 'true' or 'false' to enable/disable timer
 		battleTick				- callback on battle tick timer
 		countsTowardsLose		- set to 'true'/'false' if this unit counts towards the party having/have not lost the battle.  by default this is determined by the unit's hp being equal to zero.
-	BattleServer.stealFrom
+	Battle.stealFrom
 		modifyStealRate(self, args)	- modifies the chance a unit has of stealing from another.  the chance value is 0-100, with 100 a success.  return 'true' as a second argument to prevent further modifications
 			args:
 				unit = unit whose steal rate is being queried
@@ -771,7 +771,7 @@ attributeClasses = table{
 }:mapi(|desc| Attribute:subclass(desc))
 	:setmetatable(nil)
 
-for i,field in ipairs(Unit.equipFields) do
+for i,field in ipairs(BattleEnt.equipFields) do
 	local attribute = Attribute:subclass{
 		name = 'Disable '..field:sub(6),
 		field = field:sub(6),

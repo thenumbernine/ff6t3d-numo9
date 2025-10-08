@@ -75,6 +75,13 @@ TODO:
 - put spell sprite sheets in a game
 - cards?
 
+- if a battle begins and someone was jumpnig, I ground them
+	- but if they are jumping over a non-walk-able tile, i can't use that in battle,
+		so I gotta use their last valid standing pos
+	- but what if they have none?
+		- kick that ent from the battte?
+		- move them to the next closest tile?
+
 # some thoughts on scale, if everything was continuous ...
 
 - world map is 256x256 tilse ...
@@ -107,3 +114,4 @@ And then town doors, going inside is something like 5x bigger than outside ...
 
 1m x 5 x 32 x 256 = 40960 ... close to how many km the earth is around ... still 1000x smaller than Earth though
 ... earth, for spherical approx of circumference of 4e+5 km has surface-area of 1.6e+9/pi km^2 ~ 5e+8 km^2
+

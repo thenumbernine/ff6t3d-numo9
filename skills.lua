@@ -359,7 +359,7 @@ end
 
  this in turn calls (client) BattleSkillWindow:doSkill
   which in turn calls (client) BattleClient:clientBattleCurrentUnitCalcSkillRangeTiles
-  which in turn calls (server) BattleServer:currentUnitCalcSkillRangeTiles
+  which in turn calls (server) Battle:currentUnitCalcSkillRangeTiles
   which in turn calls (server) Skill:getEntTargettingInfo
   which in turn calls Skill:getTargetTiles, Skill:getAreaGenerator, Skill:getTargetColor
 

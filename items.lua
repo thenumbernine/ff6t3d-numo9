@@ -35,7 +35,7 @@ local Equipment = Item:subclass{
 		self.name = modifier.name
 		if self.name ~= '' then self.name = self.name..' ' end
 		self.name = self.name..baseType.name
-		for _,baseField in ipairs(Unit.statFields) do
+		for _,baseField in ipairs(BattleEnt.statFields) do
 			if table.find(self.modifierFields, baseField) then
 				local field = baseField..'Range'
 				local range = vec2()
@@ -46,7 +46,7 @@ local Equipment = Item:subclass{
 				self[field] = range
 			end
 		end
-		setFieldsByRange(self, Unit.statFields)
+		setFieldsByRange(self, BattleEnt.statFields)
 	end,
 }
 
