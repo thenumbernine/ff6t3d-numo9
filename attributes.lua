@@ -75,7 +75,7 @@ battle.lua
 				battle = the battlestate
 				tile = tile the skill is being performed on
 				skill = skill object being performed
-				subskill = (optional) the name of the subskill
+				subskill = (optional) the subskill
 			return non-nil to stop all other attributes of the reacting ent from executing
 			return 'cancel' to stop all other units from reacting, and to cancel the skill as well
 			TODO make an 'skill stack' and just have cancelling reactions remove the running skill from the stack.  that'd simplify reactions too?
@@ -87,7 +87,7 @@ battle.lua
 				battle = the battlestate
 				tile = tile the skill is being performed on
 				skill = skill object being performed
-				subskill = (optional) the name of the subskill
+				subskill = (optional) the subskill
 			return non-nil to stop all other attributes of the reacting ent from executing
 			return 'cancel' to stop all further post-skill reactions
 	Battle.states.running.update

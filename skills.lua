@@ -348,7 +348,7 @@ args:
 	actionWin = the window with the list of skills that is opening this window
 	cancel = on-cancel callback
 	doSkill(args) = client battle doSkill callback.
-		args = {skill = skill name, cancel() = on cancel}
+		args = {skill = skill, cancel() = on cancel}
 		currently forwards to BattleSkillWindow:doSkill
 --]]
 Skill.onClick = |:, args| do
@@ -394,7 +394,7 @@ Skill.onClick = |:, args| do
 		args.doSkill{
 			ent = ent,
 			battle = battle,
-			skill = self.name,
+			skill = self,
 			cancel = args.cancel,
 		}
 	end

@@ -394,6 +394,8 @@ Client.BattleWindow.refresh = |:|do
 								
 								-- forward all from doSkill
 								args = table(args):setmetatable(nil)
+								args.ent = currentEnt
+								args.skill = skill
 								args.tile = tile
 
 								-- TODO this was Battle:currentEntPerformAction

@@ -1038,7 +1038,11 @@ print('Battle:castSpell before onChoose define')
 				targetPos = tile
 			end
 			
-			local tiles = self:calcTargettingTiles(targetPos, spell.area[1], spell.area[2])
+			local tiles = self:calcTargettingTiles{
+				start = targetPos,
+				horz = spell.area[1],
+				vert = spell.area[2],
+			}
 			local hitUnits = self:unitsOnTiles(tiles)
 			for i=#hitUnits,1,-1 do
 				local hitUnit = hitUnits[i]

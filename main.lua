@@ -1,5 +1,5 @@
---useHardwareLighting = 1
-useHardwareLighting = 0	-- for testing
+useHardwareLighting = 1
+--useHardwareLighting = 0	-- for testing
 
 do
 	-- font fixed-width
