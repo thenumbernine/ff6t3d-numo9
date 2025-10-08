@@ -377,17 +377,17 @@ Battle.runAITurn = |:|do
 
 	for _,tile in ipairs(tiles) do
 		local closestDist = distToAnyEnemy(tile.pos)
-		trace('tile', tile.pos, 'has closest dist to enemy', closestDist)
+--trace('tile', tile.pos, 'has closest dist to enemy', closestDist)
 		if bestClosestDist > closestDist then
 			bestClosestDist = closestDist
 			bestTile = tile
-			trace('...and its the best')
+--trace('...and its the best')
 		end
 	end
 
 	if bestTile then
 		local path = bestTile.path
-trace('travelling from ', ent.standPos, 'to', bestTile.pos)
+--trace('travelling from ', ent.standPos, 'to', bestTile.pos)
 
 		-- TODO coroutine or something here?
 		self:moveEntAlongPath(ent, path)

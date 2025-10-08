@@ -316,11 +316,11 @@ end
 		if self.battle.currentEnt == self
 		and (time() * 4) % 2 < 1 
 		then
-			rect(0, 0, 1, 1, colors.white)
+			rect(.2, .2, .6, .6, colors.white)
 		else
 			-- draw under according to our army affiliation color
 			-- or according to whether we are friends or enemies with the client's army
-			rect(0, 0, 1, 1,
+			rect(.2, .2, .6, .6,
 				(client.army and client.army:isFriends(self.army))
 				and colors.green
 				or colors.red

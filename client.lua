@@ -97,6 +97,8 @@ Window.setLines = |:,lines|do
 	end
 end
 Window.update = |:|do
+	if self.hidden then return end
+
 	if self.client:btnp'up' then
 		self:moveCursor(-1)
 		return true
@@ -316,6 +318,7 @@ end
 
 -- used by army.lua
 -- has to be a subclass for detection's sake
+-- TODO maybe just do a popup whe its your turn, no need to keep this window around forever
 Client.BattleWindow = Window:subclass()
 Client.BattleWindow.init = |:, args| do
 	Client.BattleWindow.super.init(self, args)
@@ -387,7 +390,7 @@ Client.BattleWindow.refresh = |:|do
 							},
 							--]==]
 							ok = |win, tile|do
-trace('pickTile result', tile)								
+--trace('pickTile result', tile)								
 								-- TODO this was Battle:currentEntPerformAction
 								-- which then called Battle:entPerformActionInMenu
 								-- which then called Battle:entPerformActionNewThread
@@ -699,15 +702,28 @@ Client.pickTile = |:, args| do
 	local tilePoss = args!.tiles
 	assert.gt(#tilePoss, 0, "can't pickTile no tiles!")
 
-	local cursorPos = 
+	local lastCursorPos = 
 		-- if we have a lat CursorPos then
+		-- start our tile picker on the one closest to it
 		self.lastCursorPos
-		-- start our tile picker off on the one closest to it
-		and tilePoss:inf(|tile| 
-			tile:distL1(self.lastCursorPos)
+		-- otherwise, try to use the closest to the tile in front of the battle's currentEnt
+		or (
+			self.battle
+			and self.battle.currentEnt
+			and (self.battle.currentEnt.standPos + dirForIndex[self.battle.currentEnt])
 		)
+	local cursorPos
+	if lastCursorPos then
+--trace('pickTile looking at last', lastCursorPos)
+		cursorPos = tilePoss:inf(|tilePos| 
+			tilePos:distL1(lastCursorPos)
+		)
+--trace('and using closest at', cursorPos)
+	else
 		-- otherwise just use the first in the list
-		or tilePoss[1]
+		cursorPos = tilePoss[1]
+--trace('no prev cursorPos, using first on list', cursorPos)	
+	end
 
 	assert.ge(#tilePoss, 0, "client:pickTile() tiles is empty")
 	local ok = args!.ok
@@ -716,10 +732,11 @@ Client.pickTile = |:, args| do
 		local win = TileWithOptionsWindow{
 			client = self,
 			tiles = table.mapi(tilePoss, |tilePos| {pos=tilePos}),
-			cursorPos = tilePoss[1],
+			cursorPos = cursorPos,
 		}
 		win.onPickTile = |win, tile| do
 			-- save for our next pickTile
+trace('saving last pickTile', tile.pos)			
 			self.lastCursorPos = tile.pos:clone()
 
 			ok(win, tile.pos)
