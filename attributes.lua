@@ -804,6 +804,4 @@ for i=1,#elements do
 	table.insert(attributeClasses, attribute)
 end
 
-for _,attributeClass in ipairs(attributeClasses) do
-	attributeClasses[attributeClass.name] = attributeClass
-end
+applyNamedFields(attributeClasses)

@@ -470,6 +470,4 @@ items = table{
 }:mapi(|itemDesc| Item:subclass(itemDesc))
 	:setmetatable(nil)
 
-for _,item in ipairs(items) do
-	items[item!.name] = item
-end
+applyNamedFields(items)

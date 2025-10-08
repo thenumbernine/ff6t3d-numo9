@@ -101,6 +101,11 @@ dirForName = {
 
 dirForIndex = dirNameForIndex:map(|name,dirIndex| (dirForName[name], dirIndex))
 
+applyNamedFields = |t| do
+	for _,x in ipairs(t) do
+		t[x!.name] = x
+	end
+end
 
 setFieldsByRange=|obj,fields|do
 	for _,field in ipairs(fields) do

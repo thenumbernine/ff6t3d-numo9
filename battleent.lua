@@ -510,7 +510,7 @@ end
 BattleEnt.checkAttributes = |:, | do
 	self:removeAttributes(self:getPermAttributesImmune())
 	local permAttrs = self:getPermAttributes()
-	local attrs = self.attributes:mapi(function(attr) return attr.name end)
+	local attrs = self.attributes:mapi(|attr| attr.name)
 	local newAttrs = setSubtract(permAttrs, attrs)
 	self:setAttributes(newAttrs)
 end
@@ -547,9 +547,9 @@ precedence is (a) first collect all given attrs (b) next clear all immunities
 --]]
 BattleEnt.getPermAttributes = |:, | do
 	local attrsGiven = table()
-	local attrSources = self.equipFields:mapi(function(equipField)
-		return self[equipField]
-	end):append(self:getAllSkills())
+	local attrSources = self.equipFields
+		:mapi(|equipField| self[equipField])
+		:append(self:getAllSkills())
 	for i=1,#attrSources do
 		local attrSource = attrSources[i]
 		if attrSource and attrSource.attributes and #attrSource.attributes > 0 then
@@ -669,7 +669,7 @@ end
 BattleEnt.checkAttributes = |:, | do
 	self:removeAttributes(self:getPermAttributesImmune())
 	local permAttrs = self:getPermAttributes()
-	local attrs = self.attributes:mapi(function(attr) return attr.name end)
+	local attrs = self.attributes:mapi(|attr| attr.name)
 	local newAttrs = setSubtract(permAttrs, attrs)
 	self:setAttributes(newAttrs)
 end
@@ -892,7 +892,12 @@ BattleEnt.getAllSkills = |:, | do
 		unitSkills:insert(skill)
 	end
 	-- duplicates possible?
-	return unitSkills:append(table.mapi(self.job.innateSkills or {}, function(skillName) return skills[skillName] end))
+	return unitSkills:append(
+		table.mapi(
+			self.job.innateSkills or {},
+			|skillName| skills[skillName]
+		)
+	)
 end
 
 BattleEnt.hasSkill = |:, skillName| do
@@ -944,12 +949,12 @@ BattleEnt.addJP = |:, deltaJP, job| do
 	local jobInfo = self:getJobInfo(job.name)
 
 	-- used for buying
-	jobInfo.jp = jobInfo.jp + deltaJP
+	jobInfo.jp += deltaJP
 
 	local jobOldLevel = getJobLevelForTotalJP(jobInfo.totalJP)
 
 	-- used for calculating level
-	jobInfo.totalJP = jobInfo.totalJP + deltaJP
+	jobInfo.totalJP += deltaJP
 
 	local jobNewLevel = getJobLevelForTotalJP(jobInfo.totalJP)
 

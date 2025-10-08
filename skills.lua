@@ -269,12 +269,9 @@ spells = {
 	{name="Lagomorph", targetting = {"cantChangeParty", "targetParty", "autoConfirm", "canToggleMultiple",  }, cannotReflect=true, cures=true, evadeByStamina=true, alwaysHit=true, cost=0, power=10, attributesRemoved={"Dark", "Poison", "Sleep"}, range={1,99}, area={3,1}, alliesOnly=true, };
 }
 
-for _,spell in ipairs(spells) do
-	spells[spell!.name] = spell
-end
+applyNamedFields(spells)
 
-
-local function buildChooseListEntries(skill, ent, job)
+local buildChooseListEntries = |skill, ent, job| do
 	local entries = table()
 	if job then
 		local jobInfo = ent.jobInfo[job.name]
@@ -329,17 +326,6 @@ skill:
 --]]
 Skill = class()
 
-function createSkillClass(c)
-	c = Skill:subclass(c)
-	if c.subskills then
-		for i=1,#c.subskills do
-			c.subskills[i] = Skill:subclass(c.subskills[i])
-		end
-		applyNamedFields(c.subskills)
-	end
-	return c
-end
-
 function Skill:__tostring()
 	return '[Skill:'..tostring(self.name)..']'
 end
@@ -381,54 +367,35 @@ function Skill:onClick(args)
 	local battle = army.battle
 	local ent = args!.ent
 	if self.subskills then
-		
 		local entries = buildChooseListEntries(self, ent, self!.job)
 		local chooseWin
 		chooseWin = Window{
 			client = client,
-			lines = entries:mapi(|entry, entryIndex| {
-				text = entry.text,
-				disabled = || not entry.canUse,
-				onSelect = ||do
-					local entry = entries[entryIndex]
-					
-					-- we can assert this if disabled blocks it
-					if not entry.canUse then return end
+			lines = table{
+				{
+					text = self.name..':',
+					cantSelect = true,
+				}
+			}:append(
+				entries:mapi(|entry, entryIndex| {
+					text = entry.text,
+					disabled = || not entry.canUse,
+					onSelect = ||do
+						local entry = entries[entryIndex]
+						
+						-- we can assert this if disabled blocks it
+						if not entry.canUse then return end
 
-					-- does .cancel even ever exist?
-					local cancel = args.cancel
-					args.cancel = |...| do
+						-- does .cancel even ever exist?
+						local cancel = args.cancel
+						args.cancel = |...| do
+							chooseWin:remove()
+						end
+						self:onChooseSubSkill(entry.subskill, args)
 						chooseWin:remove()
-					end
-					self:onChooseSubSkill(entry.subskill, args)
-					chooseWin:remove()
-				end,
-			}),
-			onCancel = ||do
-				local _ = args?.cancel?()
-				chooseWin:remove()
-			end,
-		}
-
-		local chooseWin
-		chooseWin = Window{
-			client = client,
-			lines = entries:mapi(|entry, entryIndex| {
-				text = entry.text,
-				disabled = || not entry.canUse,
-				onSelect = || do
-					if not entry.canUse then return end
-
-					local cancel = args.cancel
-					args.cancel = |...|do
-						-- ???
-						local _ = cancel?()
-						chooseWin:remove()
-					end
-					self:onChooseSubSkill(entry.subskill, args)
-					chooseWin:remove()
-				end,
-			}),
+					end,
+				})
+			),
 			onCancel = ||do
 				local _ = args?.cancel?()
 				chooseWin:remove()
@@ -1115,9 +1082,16 @@ skills = table{
 	rage ring		/
 
 	--]]
-}:mapi(|cl| Skill:subclass(cl))
+}:mapi(|cl| do
+	cl = Skill:subclass(cl)
+	if cl.subskills then
+		for i=1,#cl.subskills do
+			cl.subskills[i] = Skill:subclass(cl.subskills[i])
+		end
+		applyNamedFields(cl.subskills)
+	end
+	return cl
+end)
 	:setmetatable(nil)
 
-for _,skill in ipairs(skills) do
-	skills[skill!.name] = skill
-end
+applyNamedFields(skills)

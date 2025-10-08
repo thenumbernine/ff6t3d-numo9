@@ -261,6 +261,4 @@ table.insert(anims, buildStillAnim{
 	size = vec2(2,2),
 })
 
-for _,anim in ipairs(anims) do
-	anims[anim.name] = anim
-end
+applyNamedFields(anims)

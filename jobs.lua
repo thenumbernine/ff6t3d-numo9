@@ -210,6 +210,4 @@ jobs = table{
 	return cl
 end):setmetatable(nil)
 
-for _,job in ipairs(jobs) do
-	jobs[job!.name] = job
-end
+applyNamedFields(jobs)

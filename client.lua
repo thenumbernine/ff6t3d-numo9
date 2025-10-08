@@ -530,7 +530,7 @@ TileWindow.init = |:,args|do
 	TileWindow.super.init(self, args)
 	self.hidden = true
 
-	self.cursorPos = args.cursorPos or self!.ent.standPos:clone()
+	self.cursorPos = (args.cursorPos or self!.ent.standPos):clone()
 
 	-- override anything
 	if args then
@@ -702,22 +702,34 @@ Client.pickTile = |:, args| do
 	local tilePoss = args!.tiles
 	assert.gt(#tilePoss, 0, "can't pickTile no tiles!")
 
+	local currentEnt = self.army?.battle?.currentEnt
+
 	local lastCursorPos = 
+--[[ memory? auto select the last selected place?  or should I bother?
 		-- if we have a lat CursorPos then
 		-- start our tile picker on the one closest to it
-		self.lastCursorPos
-		-- otherwise, try to use the closest to the tile in front of the battle's currentEnt
-		or (
-			self.battle
-			and self.battle.currentEnt
-			and (self.battle.currentEnt.standPos + dirForIndex[self.battle.currentEnt])
-		)
+		self.lastCursorPos or 
+--]]
+		-- try to use the closest to the tile in front of the battle's currentEnt
+		(currentEnt and (currentEnt.standPos + dirForIndex[currentEnt.dirIndex]))
 	local cursorPos
 	if lastCursorPos then
 --trace('pickTile looking at last', lastCursorPos)
+		--[[
 		cursorPos = tilePoss:inf(|tilePos| 
 			tilePos:distL1(lastCursorPos)
 		)
+		--]]
+		-- [[
+		local bestDist = math.huge
+		for _,tilePos in ipairs(tilePoss) do
+			local dist = tilePos:distL1(lastCursorPos)
+			if bestDist > dist then
+				bestDist = dist
+				cursorPos = tilePos
+			end
+		end
+		--]]
 --trace('and using closest at', cursorPos)
 	else
 		-- otherwise just use the first in the list
@@ -736,7 +748,7 @@ Client.pickTile = |:, args| do
 		}
 		win.onPickTile = |win, tile| do
 			-- save for our next pickTile
-trace('saving last pickTile', tile.pos)			
+--trace('saving last pickTile', tile.pos)			
 			self.lastCursorPos = tile.pos:clone()
 
 			ok(win, tile.pos)
