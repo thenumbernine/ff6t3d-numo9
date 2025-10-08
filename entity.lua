@@ -224,12 +224,20 @@ Entity.setStandPos = |:,ix,iy,iz|do
 end
 
 Entity.lookAt=|:,x,y|do
-	x -= self.pos.x
-	y -= self.pos.y
+--trace('lookAt', x, y)
+	return self:lookDir(x - self.pos.x, y - self.pos.y)
+end
+Entity.lookDir=|:,x,y|do
+--trace('lookDir', x, y)
 	if math.abs(x) < 1e-7 and math.abs(y) < 1e-7 then
+--trace('setting to ident')		
 		self.dirIndex = dirIndexForName.down
+	else
+		local angle = math.atan2(y, x)
+--trace('angle', math.deg(angle))		
+		self.dirIndex = math.floor((angle / (.5 * math.pi))) & 3
+--trace('setting to dirIndex', self.dirIndex)		
 	end
-	self.dirIndex = math.floor((math.atan2(y, x) / (math.pi / 2)) + .5) & 3
 end
 
 Entity.update = |:|do

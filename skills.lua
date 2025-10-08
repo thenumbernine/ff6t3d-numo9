@@ -622,13 +622,11 @@ function Skill:performSkill(args)
 	--]]
 
 	args = table(args)
-	local skill = function()
-		if not self:actSubtractMP(args) then
-			return
-		end
-		if self.prePerformSkill then
-			self:prePerformSkill(args)
-		end
+	local skill = ||do
+		-- bail if we can't pay for the MP
+		if not self:actSubtractMP(args) then return end
+
+		self?:prePerformSkill(args)
 		self:actPostCharge(args)
 	end
 	if self.chargeTime and self.chargeTime > 0 then
@@ -776,8 +774,12 @@ local function createSpellSkill(actionName, jobName, spellIndexes)
 		end;
 		getTargetRange = function(self, args) return spells[args.subskill].range end;
 		getTargetArea = function(self, args) return spells[args.subskill].area end;
-		performSkill = function(self, args)
-			args.battle:castSpell(args.ent, args.tile, spells[args.subskill])
+		performSkill = |:, args| do
+			args.battle:castSpell(
+				args.ent,
+				args.tile,
+				spells[args.subskill]
+			)
 		end;
 	}
 end
@@ -789,12 +791,12 @@ local function createJumpSkill(name, numJumps, area)
 		type = 'active',
 		getTargetRange = function(self, args) return {8,8} end;
 		getTargetArea = function(self, args) return area end;
-		performSkill = function(self, args)
+		performSkill = |:, args| do
 			-- show jump anim
 			-- flag the ent as removed-from-battle (i.e. invincible and invisible)
 			args.ent:setAttribute(attributeClasses.Jumping)
 			args.ent.chargeSkillTime = 5000
-			args.ent.chargeSkill = function()
+			args.ent.chargeSkill = ||do
 				-- TODO where is calcRangeTiles?
 				local tiles = args.battle:calcRangeTiles(args.tile, area[1], area[2])
 				local targetEnts = args.battle:entsOnTile(tiles)
@@ -822,7 +824,7 @@ skills = table{
 		name = 'Fight',
 		type = 'active',
 		range = {1,3};
-		performSkill = function(self, args)
+		performSkill = |:, args| do
 			args.battle:attackTile(args.ent, args.tile)
 		end,
 	},
@@ -831,7 +833,7 @@ skills = table{
 		name = 'X-Fight',
 		type = 'active',
 		getTargetRange = function(self, args) return {1,3} end;
-		performSkill = function(self, args)
+		performSkill = |:, args| do
 			-- hmm ... we want to attack 4x before running any counterattack scripts ...
 			-- TODO consolidate counterattacks and run them post-skill
 			for i=1,4 do
@@ -850,7 +852,7 @@ skills = table{
 		end), createSubSkillForItem);
 		canUseSubSkill = canUseSubSkillItem;
 		getTargetRange = function(self, args) return {1,99} end;
-		performSkill = function(self, args)
+		performSkill = |:, args| do
 			args.battle:runAnimation(args.ent, 'handsup')
 
 			-- assert the item is there?
@@ -872,7 +874,7 @@ skills = table{
 				:mapi(function(tileInfo) return tileInfo.pos end)
 		end;
 
-		performSkill = function(self, args)
+		performSkill = |:, args| do
 			args.battle:runAnimation(args.ent, 'waitForAttack')
 			args.battle:runAnimation(args.ent, 'hurt')
 
@@ -891,7 +893,7 @@ skills = table{
 				:mapi(function(tileInfo) return tileInfo.pos end)
 		end,
 
-		performSkill = function(self, args)
+		performSkill = |:, args| do
 			-- TODO fix this up.  don't call unitPerformSkill so we don't end up running reactions twice.  same with x-magic.
 			args.battle:unitPerformSkill(table(args, {skill='Steal'}))
 			args.battle:unitPerformSkill(table(args, {skill='Fight'}))
@@ -919,7 +921,7 @@ skills = table{
 			end
 			return self.name
 		end;
-		performSkill = function(self, args)
+		performSkill = |:, args| do
 			if args.ent:hasAttribute(attributeClasses.Morph) then
 				args.ent:removeAttribute(attributeClasses.Morph)
 			else
@@ -939,7 +941,7 @@ skills = table{
 			return {args.ent:stat'move', args.ent:stat'jump'}
 		end;
 		getTargetArea = function(self, args) return items[args.subskill].area or {0,1} end;
-		performSkill = function(self, args)
+		performSkill = |:, args| do
 			args.battle:runAnimation(args.ent, 'handsup')
 			for _,defender in ipairs(unitsAtTilePos(args.battle, args.tile)) do
 				calc:physAttackWithWeapon(defender, args.ent, items[args.subskill])
@@ -957,7 +959,7 @@ skills = table{
 		canUseSubSkill = canUseSubSkillItem;
 		getTargetRange = function(self, args) return items[args.subskill].range end;
 		getTargetArea = function(self, args) return items[args.subskill].area or {3,2} end;
-		performSkill = function(self, args)
+		performSkill = |:, args| do
 			args.battle:runAnimation(args.ent, 'attack')
 			for _,defender in ipairs(unitsAtTilePos(args.battle, args.tile)) do
 				calc:physAttackWithWeapon(defender, args.ent, items[args.subskill])
@@ -969,7 +971,7 @@ skills = table{
 		type = 'active';
 		getTargetRange = function(self, args) return {3,3} end;
 		getTargetArea = function(self, args) return {2,2} end;
-		performSkill = function(self, args)
+		performSkill = |:, args| do
 			local area = self:getTargetArea()
 			-- TODO where is calcRangeTiles?
 			local tiles = args.battle:calcRangeTiles(args.tile, area[1], area[2])
@@ -990,7 +992,7 @@ skills = table{
 		type = 'active';
 		-- make sure the horz range here lines up with the horz range in Attributes.Runic
 		getTargetArea = function(self, args) return {2,99} end;
-		performSkill = function(self, args)
+		performSkill = |:, args| do
 			args.ent:setAttribute(attributeClasses.Runic)
 		end;
 	},

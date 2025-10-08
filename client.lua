@@ -351,7 +351,6 @@ Client.BattleWindow.refresh = |:|do
 						-- ironically this is just forwarded anways so... its in the scope above us.
 						local cancel = args.cancel
 						args.cancel = nil
-						args.done = nil
 					
 						-- HERE clientBattleCurrentEntCalcActionRangeTiles
 						-- TODO pass it subaction, prompt client to choose that from a list if its availabe.
@@ -385,16 +384,15 @@ Client.BattleWindow.refresh = |:|do
 										battle = battle,
 										skill = skill,
 										tile = tile,
-										done = ||do
-											-- end turn? 
-											-- refresh window? 
-											-- idk?
-											-- just close window?
-											-- block thread while animations run?
-											
-											currentEnt.acted = true
-										end,
 									}
+									
+									-- end turn? 
+									-- refresh window? 
+									-- idk?
+									-- just close window?
+									-- block thread while animations run?
+
+									currentEnt.acted = true
 								
 									if not battle:entCanContinueTurn(currentEnt) then
 										battle:endTurn()
@@ -618,7 +616,7 @@ Client.dialog = |:, text| do
 		end,
 	}
 	while not done do
-		coroutine.yield()
+		flip()
 	end
 	win:remove()	-- :close()
 end
@@ -656,9 +654,7 @@ Client.prompt = |:, options, header, args| do
 	end
 
 	local win = Window(args)
-	while not done do
-		coroutine.yield()
-	end
+	while not done do flip() end
 	win:remove()
 
 	return result

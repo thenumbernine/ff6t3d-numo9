@@ -88,7 +88,7 @@ function Battle:moveEntAlongPath(ent, path)
 		local src = path[index]
 		local dst = path[index+1]
 		local delta = dst - src
-		ent.dirIndex = math.floor((math.atan2(delta.y, delta.x) / (math.pi / 2)) + .5) & 3
+		ent:lookDir(delta:unpack())
 		ent.standPos:set(dst:unpack())
 		ent.pos = src + delta * frac
 		ent.pos.x += .5
@@ -188,9 +188,9 @@ function Battle:runBattleTicks()
 				for _,army in ipairs(armiesDead) do
 
 					--[[ take an item?  nahh... that'd be too harsh
-					local item = table.pickRandom(army.player.items).item
-					army.player:removeItem(item)
-					armyAlive.player:addItem(item)
+					local item = table.pickRandom(army.items).item
+					army:removeItem(item)
+					armyAlive:addItem(item)
 					--]]
 
 					-- todo - avg level
@@ -459,19 +459,18 @@ Battle.entPerformSkillPostResponse = |:, args|
 
 --[[
 used to be Battle:unitPerformAction
+now it blocks.
 args:
 	ent = ent,
 	skill = skill
 	tile = target tile (what about ent-targetting?)
 	subskill = if there's a subskill
-	done = what to run when done
 --]]
 Battle.performSkill = |:, args| do
 	local ent = args!.ent
 	local tile = args!.tile:clone()
 	local skill = args!.skill
 	local subskill = args.subskill
-	local done = args.done
 
 	self.entPerformSkillDepth += 1
 
@@ -526,8 +525,6 @@ Battle.performSkill = |:, args| do
 		end
 		-- TODO battleRefreshUnitWin maybe
 	end
-
-	local _ = done?()
 
 	self.entPerformSkillDepth -= 1
 end
@@ -1051,13 +1048,11 @@ end
 function Battle:castSpell(caster, tile, spell)
 print('Battle:castSpell before onChoose define')
 	
-	local done = false
 	local unitsOnTile
-	local onChoose = function(target)
-		done = true
-		target = target or 'tile'	-- tile by default
+	local onChoose = |tileOrUnit| do
+		tileOrUnit ??= 'tile'	-- tile by default
 		local targetUnit
-		if target == 'unit' then
+		if tileOrUnit == 'unit' then
 			targetUnit = unitsOnTile[1]
 		end
 		
@@ -1094,17 +1089,17 @@ print('Battle:castSpell before Battle:unitsOnTile for tile '..tostring(tile))
 	unitsOnTile = self:unitsOnTiles{tile}
 print('Battle:castSpell after onChoose define, after Battle:unitsOnTile')
 
-	if #unitsOnTile > 0 then
-		error'TODO spells'
-		caster.player.serverConn:netcall{
-			'battlePromptTileOrUnit', 
-			caster.player.serverConn:validateBattleIndex(self),
-			done = onChoose,
-		}
-		-- erm ... is this a leaked thread?
-		repeat coroutine.yield() until done
+	if #unitsOnTile == 0 then
+		onChoose'tile'
 	else
-		onChoose()
+		if not caster.client then
+			onChoose'unit'
+		else
+			local tileOrUnit = caster.client:prompt(
+				'Tile or Unit?',
+				{'Tile', 'Unit'})
+			onChoose(tileOrUnit:lower())
+		end
 	end
 
 print('Battle:castSpell done')
@@ -1112,7 +1107,7 @@ end
 
 function Battle:stealFrom(target, thief)
 	-- if the monster doesn't have any items then bail ...
-	if #target.player.items <= 0 then return end
+	if #target.army.items <= 0 then return end
 	
 	local chance = thief:stat'level' - target:stat'level' + 50
 	if chance < 0 then return end
@@ -1132,26 +1127,40 @@ function Battle:stealFrom(target, thief)
 	--	if it's a monster then steal from its backpack
 	--  if it's another player then only steal from equipment
 	local item
-	if getmetatable(target.player.serverConn) == AIServerConn then
-		item = table.pickRandom(target.player.items).item
-		target.player:removeItem(item)
-		thief.player:addItem(item)
+	if not target.client then
+		item = table.pickRandom(target.army.items)
+		target.army:removeItem(item)
+		thief.army:addItem(item)
 	else
 		local equipField = table.pickRandom(BattleEnt.equipFields)
 		local item = target[equipField]
 		target:setEquip(equipField, nil)
-		thief.player:addItem(item)
+		thief.army:addItem(item)
 	end
 
 	-- hmm popups ... should be used for stealing, for casting spells, ...
 	if item then
-		print('stole '..item.name..'!')
+		-- TODO this should be popup to all real players in battle
+		-- also TODO that popup shouldnt block the battle
+		self:tellAllClients('stole '..item.name..'!')
 	else
-		print("couldn't steal!")
+		self:tellAllClients("couldn't steal!")
 	end
 	
 	-- and say something too
 	self:runAnimation(thief, 'attack')
+end
+
+function Battle:tellAllClients(text)
+	for _,army in ipairs(self.armies) do
+		if army.client then
+			Window{
+				client = args.client,
+				lines = {text},
+				-- TODO close after 'n' seconds if no 'a'
+			}
+		end
+	end
 end
 
 function Battle:useItemOnTile(attacker, item, tilepos)
