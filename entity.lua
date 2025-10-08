@@ -230,6 +230,10 @@ Entity.lookAt=|:,x,y|do
 	return self:lookDir(x - self.pos.x, y - self.pos.y)
 end
 Entity.lookDir=|:,x,y|do
+trace('look', x,y)
+trace(traceback())
+trace()
+
 --trace('lookDir', x, y)
 	if math.abs(x) < 1e-7 and math.abs(y) < 1e-7 then
 --trace('setting to ident')		

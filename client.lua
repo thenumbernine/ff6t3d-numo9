@@ -474,7 +474,7 @@ Client.BattleWindow.refresh = |:|do
 	self:setLines(lines)
 end
 -- don't allow cancel
-BattleWindow.onCancel = |:|do end
+Client.BattleWindow.onCancel = |:|do end
 
 
 -- expects input to be integer'd
