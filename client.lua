@@ -65,6 +65,7 @@ Window.init = |:,args|do
 	self.canCancel = args.canCancel
 	self.onCancel = args.onCancel
 	self.transparent = args.transparent
+	self.hidden = args.hidden
 	self:refreshBorder()
 	self:setLines(args.lines or {})
 
@@ -327,11 +328,16 @@ Client.BattleWindow.refresh = |:|do
 	local lines = table()
 
 	-- TODO in the original this isn't reached, why is it now?
-	if not currentEnt or not battle then
+	if not currentEnt 
+	or not battle 
+	or battle.currentEnt ~= currentEnt
+	then
 		self.currentLine = 1
 		self:setLines(lines)
+		self.hidden = true
 		return
 	end
+	self.hidden = false
 
 	lines:insert{
 		text = 'Move',
@@ -519,7 +525,7 @@ have it calc / display highlight tiles upon ctor
 local TileWindow = Window:subclass()
 TileWindow.init = |:,args|do
 	TileWindow.super.init(self, args)
-	self.hidden = true	-- TODO should I just always hide empty windows? nah, seems dangerous
+	self.hidden = true
 
 	self.cursorPos = args.cursorPos or self!.ent.standPos:clone()
 

@@ -256,7 +256,7 @@ function Battle:runBattleTicks()
 					}
 					--]=]
 					-- [=[
-					local _ = unit.army.battleWin?:refresh()
+					local _ = unit.army.battleWin:refresh()
 					--]=]
 				end
 			end
@@ -306,14 +306,16 @@ Battle.endTurn=|:|do
 		if not currentEnt.acted then
 			currentEnt.chargeTime += .2 * defs.battleChargeTimeMax
 		end
+
+		-- clear
+		self.currentEnt = nil
+		-- clear the battle win
 		if currentEnt.client then
-			-- clear the battle win
-			local _ = currentEnt.army.battleWin?:setLines{}
+			local _ = currentEnt.army.battleWin:refresh()
 		end
 	end
 
 	self.running = true
-	self.currentEnt = nil
 	
 	local armiesForAffiliation = table()
 	for _,army in ipairs(self.armies) do

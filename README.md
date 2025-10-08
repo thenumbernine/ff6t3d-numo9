@@ -76,19 +76,13 @@ TODO:
 - put spell sprite sheets in a game
 - cards?
 
-- if a battle begins and someone was jumpnig, I ground them
-	- but if they are jumping over a non-walk-able tile, i can't use that in battle,
-		so I gotta use their last valid standing pos
-	- but what if they have none?
-		- kick that ent from the battte?
-		- move them to the next closest tile?
-
-- Item has messed up windows
+- subskills and Item has messed up windows
 - a few actions still need to be coded:
 	Sketch, Control, Rage, Mimic, Defend, X Magic, Health, Shock
 
 - need to disable battlewin while an action plays out (no issuing multiple commands)
 - show hp / stats of current unit
+
 
 # some thoughts on scale, if everything was continuous ...
 

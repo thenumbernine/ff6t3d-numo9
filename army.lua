@@ -81,7 +81,7 @@ end
 Army.endBattle = |:|do
 	self.battle = nil
 end
-function Army:hasLost()
+Army.hasLost = |:|do
 	for _,ent in ipairs(self.ents) do
 		if not ent:countsTowardsLose() then
 			return false
@@ -90,7 +90,7 @@ function Army:hasLost()
 	return true
 end
 
-function Army:isFriends(otherArmy)
+Army.isFriends = |:, otherArmy| do
 	-- no affiliation == everyone is your enemy ... right?
 	if not self.affiliation then return false end
 	if self.affiliation ~= otherArmy?.affiliation then return false end

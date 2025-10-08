@@ -244,12 +244,6 @@ Entity.lookDir=|:,dir|do
 end
 
 Entity.update = |:|do
-	if self.dead then
-		if self.battle and self.battle.currentEnt == self then
-			self:endTurn()
-		end
-		return
-	end
 end
 
 Entity.setDead = |:,dead|do
@@ -266,23 +260,11 @@ end
 -- maybe get rid of it?
 Entity.walk = |:,dirIndex|do
 	if self.dead then return end
-	if self.battle then
-		if self.battle.currentEnt ~= self then
-			return
-		else
-			if self.movesLeft <= 0 then
-				return
-			end
-		end
-	end
+
 	local newStandPos = (self.standPos + dirForIndex[dirIndex]):floor()
-	if self.battle then
-		newStandPos:clamp(self.battle.bbox)
-	else
-		for _,battle in ipairs(battles) do
-			if battle.bbox:contains(newStandPos) then
-				return
-			end
+	for _,battle in ipairs(battles) do
+		if battle.bbox:contains(newStandPos) then
+			return
 		end
 	end
 	newStandPos:clamp(stage.bbox)
@@ -301,10 +283,6 @@ Entity.walk = |:,dirIndex|do
 
 	self:setStandPos(newStandPos:unpack())
 	self.dirIndex = dirIndex
-	if self.battle then
-		assert.eq(self.battle.currentEnt, self)
-		self.movesLeft = self.movesLeft - 1
-	end
 	return true
 end
 
@@ -331,23 +309,36 @@ end
 	-- draw blinking square under battle active entity
 	-- TODO do this elsewhere too?
 	if self.battle then
+
+		matpush()
+		mattrans(-.5, -.5, 1/16)
+		-- if it's this ent's turn then draw a blinking light
 		if self.battle.currentEnt == self
-		and (time() * 10) % 2 < 1 then
-			matpush()
-			mattrans(-.5, -.5, 1/16)
+		and (time() * 4) % 2 < 1 
+		then
 			rect(0, 0, 1, 1, colors.white)
-			matpop()
+		else
+			-- draw under according to our army affiliation color
+			-- or according to whether we are friends or enemies with the client's army
+			rect(0, 0, 1, 1,
+				(client.army and client.army:isFriends(self.army))
+				and colors.green
+				or colors.red
+			)
 		end
+		matpop()
 	
+		-- draw chargeTime gauge:
 		matpush()
 		matrot(math.rad(view.angle + 90), 0, 0, 1)
 		matrot(math.rad(-60), 1, 0, 0)
-		mattrans(0, 0, 2/16)
 		local gauge = self.chargeTime / defs.battleChargeTimeMax
+		mattrans(-.5 * gauge, 0, 2/16)
 		local color = colors.yellow
 		if gauge < .2 then color = colors.red end
 		if gauge > .8 then color = colors.green end
-		rect(-.5 * gauge, 0, gauge, 2/16, color)
+		rect(-1/16, -1/16, gauge + 2/16, 4/16, colors.black)
+		rect(0, 0, gauge, 2/16, color)
 		matpop()
 	end
 
