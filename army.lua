@@ -50,13 +50,14 @@ Army.addItem = |:,item|do
 	self.items:insert(item)
 end
 
--- removes only from .items
+-- removes only one from .items
 -- returns:
 --	whether there was something to be removed
 Army.removeItem = |:,item|do
 	for i=#self.items,1,-1 do
 		if self.items[i] == item then
-			self.items:remove()
+			self.items:remove(i)
+			return true
 		end
 	end
 	return false
@@ -115,9 +116,10 @@ ClientArmy.beginBattle = |:,battle|do
 		client.winstack[k] = nil
 	end
 
-	self.armyWin = Client.BattleWindow{client = client}
+	self.battleWin = Client.BattleWindow{client = client}
 end
 ClientArmy.endBattle = |:,battle|do
 	ClientArmy.super.endBattle(self, battle)
-	self!.armyWin:remove()
+	self!.battleWin:remove()
+	self.battleWin = nil
 end

@@ -460,7 +460,7 @@ Client.BattleWindow.refresh = |:|do
 --]]
 	lines:insert{
 		text = 'Done',
-		onSelect = || currentEnt:endTurn(),
+		onSelect = || self.client.army.battle:endTurn(),
 	}
 	lines:insert{
 		text = 'Status',
@@ -726,25 +726,25 @@ end
 
 BattleMoveWindow = TileWithOptionsWindow:subclass()
 BattleMoveWindow.getTiles = |:|do
+	local ent = self!.ent
 	--local searchRadius = 3	-- TODO bounding bbox?
-	return self.client.army.battle:calcMovementTiles{
-		start = self.cursorPos,
-		horz = 3,
-		vert = 3,
+	return self.army.battle:calcMovementTiles{
+		start = ent.standPos,
+		horz = ent:stat'move',
+		vert = ent:stat'jump',
 		occludeEnemies = true,
-		currentArmy = army,
+		currentArmy = self.army,
 	}
 end
 BattleMoveWindow.onPickTile = |:, tile| do
-	local battle = self.battle
+	local ent = self.ent
+	local client = self.client
+	local battle = client.army.battle
 	-- TODO disable BattleMoveWindow while we wait ...
 	-- disalbe everything while we wait ...
 
 	-- fork needed?
 	fork(|| do
-		local ent = self.ent
-		local client = self.client
-
 		battle:moveEntAlongPath(ent, tile.path)
 
 		local result = client:prompt{'Ok', 'Cancel'}

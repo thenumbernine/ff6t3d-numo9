@@ -318,11 +318,24 @@ end
 
 	-- draw blinking square under battle active entity
 	-- TODO do this elsewhere too?
-	if self.battle and self.battle.currentEnt == self
-	and (time() * 10) % 2 < 1 then
+	if self.battle then
+		if self.battle.currentEnt == self
+		and (time() * 10) % 2 < 1 then
+			matpush()
+			mattrans(-.5, -.5, 1/16)
+			rect(0, 0, 1, 1, colors.white)
+			matpop()
+		end
+	
 		matpush()
-		mattrans(-.5, -.5, 1/16)
-		rect(0, 0, 1, 1, colors.white)
+		matrot(math.rad(view.angle + 90), 0, 0, 1)
+		matrot(math.rad(-60), 1, 0, 0)
+		mattrans(0, 0, 2/16)
+		local gauge = self.chargeTime / defs.battleChargeTimeMax
+		local color = colors.yellow
+		if gauge < .2 then color = colors.red end
+		if gauge > .8 then color = colors.green end
+		rect(-.5 * gauge, 0, gauge, 2/16, color)
 		matpop()
 	end
 

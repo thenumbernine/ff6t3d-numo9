@@ -853,8 +853,11 @@ skills = table{
 		performSkill = function(self, args)
 			args.battle:runAnimation(args.ent, 'handsup')
 
-			if args.ent.army:removeItem(items[args.subskill]) then
-				args.battle:useItemOnTile(args.ent, items[args.subskill], args.tile)
+			-- assert the item is there?
+			local item = items![args.subskill]
+			
+			if args.ent.army:removeItem(item) then
+				args.battle:useItemOnTile(args.ent, item, args.tile)
 			else
 				print("in battle tried to remove an item we didn't have: "..tostring(args.subskill))
 			end

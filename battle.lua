@@ -99,7 +99,7 @@ function Battle:moveEntAlongPath(ent, path)
 	
 	ent.seq = lastSeq
 	ent.frameIndex = lastFrame
-	ent:setStandPos(tile.pos:unpack())
+	ent:setStandPos(table.last(path):unpack())
 end
 
 function Battle:entCanContinueTurn(ent)
@@ -159,7 +159,12 @@ function Battle:runBattleTicks()
 						unit.chargeTime += deltaCharge
 
 						if unit.chargeTime >= defs.battleChargeTimeMax then
-							unit.chargeTime = defs.battleChargeTimeMax
+							--unit.chargeTime = defs.battleChargeTimeMax
+							-- set charge time to 0 before performing skill
+							-- in case .... why?  
+							-- do some skills set the charge time?  
+							-- do skills use 'chargeTime' to run things delayed?
+							unit.chargeTime = 0
 							self.turnReadyEnts:insert(unit)
 						end
 					end
@@ -229,18 +234,17 @@ function Battle:runBattleTicks()
 				-- or else another turn will go
 				self.running = false		-- TODO - keep runnig if we're not wait-based
 
-				if unit:getAttributeField'chooseRandomAction'
-					-- serverside hack for AI connections ... for the time being
-				or not unit.client
-				then
+				if unit:getAttributeField'chooseRandomAction' then
 					fork(|| self:chooseRandomAction())
-				else
+				elseif not unit.client then
+					fork(|| self:runAITurn())
+				else -- client:
 					--[=[ tell the player to start
 					-- and remind them what they can use
 					-- we should check their requests regardless
 					local actionNames = self:entGetPotentialActions(unit)
 					local usableFlags = table.mapi(actionNames, function(actionName)
-						return self:entCanUseAction(unit, actionName)
+						return self:entCanUseSkill(unit, actionName)
 					end)
 					-- TODO - ensure absolutely that the current unit has already been set
 					-- sure, it's called ten lines up, but what with threads and what not...
@@ -252,7 +256,7 @@ function Battle:runBattleTicks()
 					}
 					--]=]
 					-- [=[
-					local _ = unit.army.armyWin?:refresh()
+					local _ = unit.army.battleWin?:refresh()
 					--]=]
 				end
 			end
@@ -262,7 +266,6 @@ function Battle:runBattleTicks()
 		end
 	end
 end
-
 
 Battle.removeEnt=|:,ent|do
 	self.ents:removeObject(ent)
@@ -284,8 +287,8 @@ assert.eq(enemy.army, army)
 	end
 	return enemies
 end
+
 Battle.endTurn=|:|do
-	
 	if defs.battleTimedAttributesOnTurnEnd then
 		local ent = self.currentEnt
 		-- this is where stop, petrify, sleep, etc, all come in and count down til they disappear
@@ -298,12 +301,15 @@ Battle.endTurn=|:|do
 
 	if self.currentEnt then
 		local currentEnt = self.currentEnt
-		currentEnt.chargeTime = 0
 		if currentEnt.movesLeft == currentEnt:stat'move' then
 			currentEnt.chargeTime += .2 * defs.battleChargeTimeMax
 		end
 		if not currentEnt.acted then
 			currentEnt.chargeTime += .2 * defs.battleChargeTimeMax
+		end
+		if currentEnt.client then
+			-- clear the battle win
+			local _ = currentEnt.army.battleWin?:setLines{}
 		end
 	end
 
@@ -345,6 +351,92 @@ Battle.endTurn=|:|do
 			end
 		end
 	end
+end
+
+Battle.runAITurn = |:|do
+	local ent = self!.currentEnt
+
+	local tiles = self:calcMovementTiles{
+		start = ent.standPos,
+		horz = ent:stat'move',
+		vert = ent:stat'jump',
+		occludeEnemies = true,
+		currentArmy = ent.army,
+	}
+
+	-- sort by their dist to any other enemy ent in the battle
+	-- TODO instead we should breadth-first pathfind to all tiles and sort paths by dist to any enemy
+	local dists = tiles:mapi(|tile| 
+		-- one parenthesis for single-expression lambda
+		-- one parenthesis for truncating varargs
+		((
+			self:enemiesOf(ent):mapi(|ent2|
+				tile.pos:distL1(ent2.standPos)
+			):inf()
+		))
+	)
+	local _, tileIndex = dists:inf()
+	local tile = tiles[tileIndex]
+	local path = tile.path
+--[[
+	local pathsForEnemies = table()
+	for _,enemy in ipairs(self:enemiesOf(ent)) do
+		if not enemy.dead
+		and enemy.army.affiliation ~= ent.army.affiliation
+		then
+			local path, dist = pathSearchToPoint{
+				src = ent.standPos,
+				dst = enemy.standPos,
+				bbox = self.bbox,
+				entBlocking = |ent2| 
+					ent2.solid 
+					and (
+						ent2?.army.affiliation == nil
+						or ent2?.army?.affiliation ~= ent?.army?.affiliation
+					),
+			}
+			pathsForEnemies:insert{
+				enemy = enemy,
+				path = path,
+			}
+		end
+	end
+
+	if #pathsForEnemies == 0 then
+		self:endTurn()
+		return
+	end
+
+	pathsForEnemies:sort(|a,b| #a.path < #b.path)
+	local path = pathsForEnemies[1].path
+	if not path then
+		trace"*** failed to find path *** -- ending turn"
+		self:endTurn()
+		return
+	end
+--]]
+
+	-- TODO coroutine or something here?
+	self:moveEntAlongPath(ent, path)
+
+	-- TODO if skill.Fight:canTarget{from ent to whoever} then
+
+	for _,ent2 in ipairs(self:enemiesOf(ent)) do
+		if ent.standPos:distL1(ent2.standPos) == 1 then
+			ent:lookAt(ent2.standPos:unpack())
+
+			self:attackTile(
+				ent,
+				ent2.standPos
+			)
+			
+			ent.acted = true
+			ent.movesLeft = 0
+			break
+		end
+	end
+
+	self:endTurn()
 end
 
 -- keep track of recursion / don't allow counters to counters
@@ -458,23 +550,23 @@ function Battle:chooseRandomAction()
 
 	-- start with all actions, limit by attributes blocking any
 
-	local availActions = table.filter(
+	local availableSkills = table.filter(
 		self:entGetPotentialActions(ent),
-		|actionName| self:entCanUseAction(ent, actionName)
+		|actionName| self:entCanUseSkill(ent, actionName)
 	)
 
 	-- TODO remove any actions that have subactions though none can be used
 
 	-- if any left then execute one...
 
-	if #availActions > 0 then
-		local skill = table.pickRandom(availActions)
+	if #availableSkills > 0 then
+		local skill = table.pickRandom(availableSkills)
 
 		-- TODO - formaize the requests actions make on tiles and lists
 		-- so they can be more easily automated
 
 		local args = {
-			battle = battle,
+			battle = self,
 			ent = ent,
 			skill = skill,
 		}
@@ -484,7 +576,7 @@ function Battle:chooseRandomAction()
 			args.subskill = math.random(#skill.subskills)
 		end
 
-		local rangeTiles, areaGenerator, color = args.action:getEntTargettingInfo(args)
+		local rangeTiles, areaGenerator, color = args.skill:getEntTargettingInfo(args)
 	
 		--[[ TODO
 		for _,serverConn in ipairs(self.serverConns) do
@@ -858,10 +950,10 @@ function Battle:runAnimation(unit, seq)
 	unit.frameIndex = lastFrame
 end
 
-function Battle:entCanUseAction(ent, actionName)
+function Battle:entCanUseSkill(ent, actionName)
 	for _,attribute in ipairs(table(ent.attributes)) do
-		if attribute.canUseAction then
-			local res = attribute:canUseAction(actionName)
+		if attribute.canUseSkill then
+			local res = attribute:canUseSkill(actionName)
 			if res ~= nil then
 				return res
 			end
@@ -872,7 +964,7 @@ end
 
 --[[
 returns a list of strings of names of all actions the unit can potentially use
-each has to be called by entCanUseAction for whether or not it's usable
+each has to be called by entCanUseSkill for whether or not it's usable
 --]]
 function Battle:entGetPotentialActions(ent)
 	-- populate with the primary and secondary actions that the player is set to
@@ -897,7 +989,7 @@ function Battle:entGetPotentialActions(ent)
 		end
 	end
 
-	return usableActions
+	return usableSkills
 end
 
 
@@ -916,6 +1008,7 @@ local function getSwings(attacker)
 end
 
 function Battle:attackTile(attacker, tile)
+	attacker:lookAt(tile:unpack())
 	self:runAnimation(attacker, 'waitForAttack')
 
 	local hitUnits = table()
@@ -1062,7 +1155,7 @@ function Battle:stealFrom(target, thief)
 end
 
 function Battle:useItemOnTile(attacker, item, tilepos)
-	attacker:lookAt(tilepos)
+	attacker:lookAt(tilepos:unpack())
 	for _,unit in ipairs(unitsAtTilePos(self, tilepos)) do
 		calc:useItemOnUnit(unit, item, attacker)
 	end

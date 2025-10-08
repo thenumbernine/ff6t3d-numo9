@@ -641,14 +641,14 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 end
 
 -- kill + reaper
-function Calc:doomUnit(unit)
+function Calc:doomUnit(ent)
 	-- TODO show the reaper ...
-	self:killUnit(unit)
+	self:killUnit(ent)
 end
 
-function Calc:killUnit(unit)
-	unit.hp = 0
-	self:unitDied(unit)
+function Calc:killUnit(ent)
+	ent.hp = 0
+	self:entDied(ent)
 end
 
 
@@ -672,8 +672,8 @@ function Calc:adjustPoints(defender, dmg, affectsMP, givesLife)
 		-- do any battle attribute callbacks onAdjustPoints
 		local response
 		for _,army in ipairs(defender.battle.armies) do
-			for _,reactingUnit in ipairs(army.ents) do
-				response = reactingUnit:getAttributeMethodValue('adjustPointsResponse', reactingUnit, adjustPointsArgs)
+			for _,reactingEnt in ipairs(army.ents) do
+				response = reactingEnt:getAttributeMethodValue('adjustPointsResponse', reactingEnt, adjustPointsArgs)
 				if response ~= nil then break end
 			end
 			if response ~= nil then break end
@@ -725,7 +725,7 @@ function Calc:adjustPoints(defender, dmg, affectsMP, givesLife)
 		if not heal then
 
 			-- this will get cleared after the coroutine finishes
-			-- it'll prevent the unit from showing up dead before then
+			-- it'll prevent the ent from showing up dead before then
 			local lastSeq = defender.seq
 			local lastFrame = defender.frameIndex
 			defender.seq = 'pain'
@@ -744,17 +744,17 @@ function Calc:adjustPoints(defender, dmg, affectsMP, givesLife)
 	defender[field] = math.clamp(defender[field] - dmg, 0, defender:stat(field..'Max'))
 	
 	if defender.hp == 0 then
-		self:unitDied(defender)
+		self:entDied(defender)
 	end
 end
 
-function Calc:unitDied(unit)
+function Calc:entDied(ent)
 
 	--attackSound:setBuffer(attackDeadSoundBuffer)
 
-	for _,attribute in ipairs(table(unit.attributes)) do
-		if attribute.unitDied then
-			if attribute:unitDied(unit) then break end
+	for _,attribute in ipairs(table(ent.attributes)) do
+		if attribute.entDied then
+			if attribute:entDied(ent) then break end
 		end
 	end
 end

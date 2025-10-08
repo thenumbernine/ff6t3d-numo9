@@ -1033,62 +1033,57 @@ end
 BattleEnt.update = |:| do
 	BattleEnt.super.update(self)
 	if self.dead then return end
+	if self.battle then return end -- then let the battle thread handle us
 	if not self.client then
-		if self.battle then
-			self:updateEnemyInBattle()
-		else
-			if self.wanderIdle
-			and time() > (self.nextMoveTime or 0)
-			then
-				self:walk(math.random(0,3))
-				self.nextMoveTime = time() + 1 + math.random()
-			end
+		if self.wanderIdle
+		and time() > (self.nextMoveTime or 0)
+		then
+			self:walk(math.random(0,3))
+			self.nextMoveTime = time() + 1 + math.random()
 		end
 	else
-		if not self.battle then
-			local leader = self.army.leader
-			if leader ~= self then
-				local i = self.army.ents:find(self)
-				assert.gt(i, 1)
-				local followme = assert(self.army.ents[i-1])
-	
-				if #self.followBuffer == 0 then
-					-- just started following?
-					-- init path leading up to the guy
-					for i=1,10 do
-						local f = i / 10
-						self.followBuffer:insert(
-							self.pos + f * (followme.pos - self.pos)
-						)
-					end
-				else
-					if self.followBuffer:last():distL1(followme.pos) > .1 then
-						self.followBuffer:insert(followme.pos:clone())
-					end
-				end
+		local leader = self.army.leader
+		if leader ~= self then
+			local i = self.army.ents:find(self)
+			assert.gt(i, 1)
+			local followme = assert(self.army.ents[i-1])
 
-				if #self.followBuffer > 0
-				and followme.pos:distL1(self.pos) > 1
-				then
-					self.seq = 'walk'
-					local nextStep = self.followBuffer:remove(1)
-					self:lookAt(nextStep:unpack())
-					self:setPos(nextStep)
-				else
-					self.seq = 'stand'
+			if #self.followBuffer == 0 then
+				-- just started following?
+				-- init path leading up to the guy
+				for i=1,10 do
+					local f = i / 10
+					self.followBuffer:insert(
+						self.pos + f * (followme.pos - self.pos)
+					)
 				end
-			else	-- leader of our party
-				for i=1,#self.followBuffer do
-					self.followBuffer[i] = nil
+			else
+				if self.followBuffer:last():distL1(followme.pos) > .1 then
+					self.followBuffer:insert(followme.pos:clone())
 				end
-				-- TODO bbox + touch
-				local getEnts = entsAtPos(self.standPos:unpack())
-				if getEnts then
-					for _,ent in ipairs(getEnts) do
-						if ent.get then
-							self.seq = 'stand'
-							ent:get(self)
-						end
+			end
+
+			if #self.followBuffer > 0
+			and followme.pos:distL1(self.pos) > 1
+			then
+				self.seq = 'walk'
+				local nextStep = self.followBuffer:remove(1)
+				self:lookAt(nextStep:unpack())
+				self:setPos(nextStep)
+			else
+				self.seq = 'stand'
+			end
+		else	-- leader of our party
+			for i=1,#self.followBuffer do
+				self.followBuffer[i] = nil
+			end
+			-- TODO bbox + touch
+			local getEnts = entsAtPos(self.standPos:unpack())
+			if getEnts then
+				for _,ent in ipairs(getEnts) do
+					if ent.get then
+						self.seq = 'stand'
+						ent:get(self)
 					end
 				end
 			end
@@ -1096,74 +1091,13 @@ BattleEnt.update = |:| do
 		-- this goes slow so
 		-- for now I'll only do it with the leader
 		if self.army.leader == self then
-			self:checkBattle()
+			self:checkForBattleByProximity()
 		end
 	end
 end
 
-BattleEnt.updateEnemyInBattle = |:|do
-	if self.battle.currentEnt ~= self then return end
-	if self.battleThread then return end
-
-	self.battleThread = fork(|| do
-		coroutine.yield()
-		-- TODO use calcMovementTiles, not "walk"
-
-		local pathsForEnemies = table()
-		for _,enemy in ipairs(self.battle:enemiesOf(self)) do
-			if not enemy.dead
-			and enemy.army.affiliation ~= self.army.affiliation
-			then
-				local path, dist = pathSearchToPoint{
-					src = self.pos:clone():floor(),
-					dst = enemy.pos:clone():floor(),
-					bbox = self.battle.bbox,
-					entBlocking = |ent| ent.solid and ent?.army?.affiliation ~= self?.army?.affiliation,
-				}
-				pathsForEnemies:insert{
-					enemy = enemy,
-					path = path,
-				}
-			end
-		end
-		if #pathsForEnemies == 0 then
-			self:endTurn()
-		else
-			pathsForEnemies:sort(|a,b| #a.path < #b.path)
-			local path = pathsForEnemies[1].path
-			if not path then
-				trace"*** failed to find path *** -- ending turn"
-				self:endTurn()
-			else
-				-- TODO coroutine or something here?
-				while #path > 1 do
-					self:walk(path:remove(1).dirIndex)
-				end
-				if #path == 1 then
-					local dirIndex = path:remove(1).dirIndex
-					self.dirIndex = dirIndex
-					self.battle:attackTile(
-						self,
-						(self.standPos + dirForIndex![dirIndex]):clamp(self.battle.bbox)
-					)
-					self.acted = true
-					self.movesLeft = 0
-				end
-				if self.acted
-				or self.movesLeft == 0
-				or #path == 0
-				then
-					self:endTurn()
-				end
-			end
-		end
-		self.battleThread = nil
-	end)
-
-end
-
-BattleEnt.checkBattle=|:|do
-	if self.battle then return end
+BattleEnt.checkForBattleByProximity=|:|do
+	assert(not self.battle)
 	local searchRadius = 3
 	local ipos = self.standPos:clone()
 
@@ -1297,7 +1231,7 @@ BattleEnt.beginTurn = |:|do
 	self.turnStartPos = self.standPos:clone()
 	self.acted = false
 	self.army.currentEnt = self
-	local _ = self.army.armyWin?:refresh()
+	local _ = self.army.battleWin?:refresh()
 end
 
 BattleEnt.endTurn = |:|do
