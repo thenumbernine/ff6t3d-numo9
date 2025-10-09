@@ -292,33 +292,67 @@ Entity.walk = |:,dirIndex|do
 	return true
 end
 
-Entity.walkTo = |:, x,y,z,dirIndex| do
-trace('walkTo', x,y,z)
+Entity.walkTo = |:, x,y,z,finalDir| do
 	local dst = vec3(x,y,z)
 	-- flood fill until we get from standPos to dest
-trace('from', self.standPos)	
 	local path = stage:calcPath{
 		from = self.standPos,
 		to = dst,
 	}
 
-trace('got path')
-for _,p in ipairs(path) do trace(p) end
-
 	if not path then
 		error("failed to find path from "..ent.standPos.." to "..dst)
 	end
 	
-	-- now walk down the path, just like movement animation
---[[ TODO merge the two
+	-- now walk down the path, just like battle movement animation
+	-- TODO merge the two
 	self:walkAlongPath(path)
---]]
 
-self:setStandPos(dst)
-
-	if dirIndex then
-		self:look(dirIndex)
+	if finalDir then
+		self:look(finalDir)
 	end
+end
+
+--[[
+walk the entity along the path.
+blocks.
+path = table of vec3 for the tiles to walk along 
+--]]
+Entity.walkAlongPath = |:, path| do
+	local startTime = time()
+	local lastSeq = self.seq
+	local lastFrame = self.frameIndex
+	self.seq = 'walk'
+	self.frameIndex = nil
+
+	coroutine.yield()
+
+	while true do
+		local t = time()
+		local elapsed = t - startTime
+		elapsed *= 4	-- 1/4 a second on each tile
+		local index = math.floor(elapsed)
+		local frac = elapsed - index
+		index += 1		-- because lua is 1-based
+
+		if index >= #path then break end
+
+		local src = path[index]
+		local dst = path[index+1]
+		local delta = dst - src
+		self:lookDir(delta)
+		self.standPos:set(dst:unpack())
+		self.pos = src + delta * frac
+		self.pos.x += .5
+		self.pos.y += .5
+		self.pos.z = stage:getSurfaceZ(self.pos.x, self.pos.y, self.standPos.z)
+			or self.pos.z	-- TODO what if getSurfaceZ fails us?
+		flip()
+	end
+	
+	self.seq = lastSeq
+	self.frameIndex = lastFrame
+	self:setStandPos(table.last(path):unpack())
 end
 
 Entity.draw = |:,client|do

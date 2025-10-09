@@ -204,6 +204,8 @@ used with Entity:walkAlongPath
 args:
 	from = stand pos
 	to = stand pos
+
+returns vec3 list from 'from' to 'to', including 'from' and 'to'
 --]]
 Stage.calcPath = |:, args| do
 	local from = args!.from:clone()
@@ -211,9 +213,8 @@ Stage.calcPath = |:, args| do
 
 	local firstTile = {
 		pos = from:clone(),
-		path = table(),
+		path = table{from:clone()},
 	}
-	firstTile.path:insert(firstTile.pos:clone())
 
 	local oldTiles = table()
 	local lastNewTiles = table()
@@ -230,6 +231,10 @@ Stage.calcPath = |:, args| do
 				-- how far to vertical move walk?
 				for z=math.max(0, tile.pos.z-1),math.min(stage.size.z-1, tile.pos.z+1) do
 					if stage:canStand(x,y,z) then
+						local nexttile = {
+							pos = vec3(x,y,z),
+							path = table(tile!.path),
+						}
 						nexttile.path:insert(nexttile.pos:clone())
 
 						if nexttile.pos == to then

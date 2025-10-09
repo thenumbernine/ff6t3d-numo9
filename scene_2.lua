@@ -15,11 +15,15 @@ trace('scene_2:startClient')
 	}
 	assert.eq(player, player.army.leader)
 
+	client.canTurnCamera = false
+	client.canControlPlayer = false
+
 	-- you can't dither voxelmaps (right?)
 	-- unless I move dither into a uniform (tempting)
 	-- but you can subtract-blend across greyscale solid sheets
 -- TODO
 --	fadein(3)
+-- TODO prevent camera rotations by player
 
 	client:dialog"Wow!!"
 
@@ -90,6 +94,8 @@ trace('scene_2:startClient')
 	player:walkTo(9,16,2, 'N')
 	client:dialog"The seventh, slain head of course is Antarctica..."
 
+	client.canTurnCamera = true
+	client.canControlPlayer = true
 end
 
 scene_2.drawBackground = |:, screenWidth, screenHeight| do

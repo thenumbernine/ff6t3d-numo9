@@ -65,43 +65,6 @@ Battle.updateCoroutine = |:|do
 	end
 end
 
--- TODO this used to not block, but now it does
-function Battle:moveEntAlongPath(ent, path)
-	local startTime = time()
-	local lastSeq = ent.seq
-	local lastFrame = ent.frameIndex
-	ent.seq = 'walk'
-	ent.frameIndex = nil
-
-	coroutine.yield()
-
-	while true do
-		local t = time()
-		local elapsed = t - startTime
-		elapsed *= 4	-- 1/4 a second on each tile
-		local index = math.floor(elapsed)
-		local frac = elapsed - index
-		index += 1		-- because lua is 1-based
-
-		if index >= #path then break end
-
-		local src = path[index]
-		local dst = path[index+1]
-		local delta = dst - src
-		ent:lookDir(delta)
-		ent.standPos:set(dst:unpack())
-		ent.pos = src + delta * frac
-		ent.pos.x += .5
-		ent.pos.y += .5
-		ent.pos.z = stage:getSurfaceZ(ent.pos.x, ent.pos.y, ent.standPos.z)
-		flip()
-	end
-	
-	ent.seq = lastSeq
-	ent.frameIndex = lastFrame
-	ent:setStandPos(table.last(path):unpack())
-end
-
 function Battle:entCanContinueTurn(ent)
 	return
 		not ent:getAttributeField'stopChargeTimer'
@@ -390,7 +353,7 @@ Battle.runAITurn = |:|do
 --trace('travelling from ', ent.standPos, 'to', bestTile.pos)
 
 		-- TODO coroutine or something here?
-		self:moveEntAlongPath(ent, path)
+		ent:walkAlongPath(path)
 	end
 
 	for _,enemy in ipairs(enemies) do
@@ -505,7 +468,7 @@ function Battle:chooseRandomAction()
 		local tiles = self:calcCurrentEntMoveTiles()
 		if #tiles > 0 then
 			local tile = table.pickRandom(tiles)
-			self:moveEntAlongPath(ent, tile.path)	-- blocks
+			ent:walkAlongPath(tile.path)	-- blocks
 		end
 	end
 

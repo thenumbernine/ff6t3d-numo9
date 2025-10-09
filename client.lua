@@ -816,7 +816,7 @@ BattleMoveWindow.onPickTile = |:, tile| do
 
 	-- fork needed?
 	fork(|| do
-		battle:moveEntAlongPath(ent, tile.path)
+		ent:walkAlongPath(tile.path)
 
 		local result = client:prompt{'Ok', 'Cancel'}
 		if result == 'Ok' then
@@ -1187,13 +1187,17 @@ Client.init = |:|do
 	self.winstack = table()
 end
 
+Client.canTurnCamera = true
+Client.canControlPlayer = true
 Client.update = |:|do
 	-- let the user rotate view at any time:
-	if self:btn'y' then
-		if self:btnp'left' then
-			self.view.destAngle += 90
-		elseif self:btnp'right' then
-			self.view.destAngle -= 90
+	if self.canTurnCamera then
+		if self:btn'y' then
+			if self:btnp'left' then
+				self.view.destAngle += 90
+			elseif self:btnp'right' then
+				self.view.destAngle -= 90
+			end
 		end
 	end
 
@@ -1208,12 +1212,15 @@ Client.update = |:|do
 		return
 	end
 
+	-- don't do walking if we're asked not to
+	if not self.canControlPlayer then return end 
 
 	-- no win open -- handle the main state
 	-- TODO what if i want a window open while I walk?
 	-- well then ... maybe I need win:update to return if it captured input or not (to block later calls)
 
 	-- don't do walk when in battle ... or assert false?
+	-- TODO just have battlestart / battlestop set canControlPlayer=false
 	local army = self.army
 	if army.battle then return end
 	local ent = army.leader
@@ -1384,7 +1391,6 @@ Client.update = |:|do
 		end
 	end
 	ent.lastpos:set(ent.pos:unpack())
-
 end
 
 Client.render = |:|do
