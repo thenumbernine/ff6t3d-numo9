@@ -34,7 +34,7 @@ local charFrameNames = table{
 	'eyesclosed',
 
 	'winkd',
-	'winkl',
+	'eyesclosedl',
 	'handsupd',
 	'handsupu',
 	'growl',
@@ -162,6 +162,10 @@ local charSeqs = {
 	cheer = {
 		SeqFrame{n='standu', s='standd', w='standl'},
 		SeqFrame{n='handsupu', s='handsupd', w='handsupl1'},
+	},
+	blink = {
+		SeqFrame{n='standu', s='eyesclosed', w='eyesclosedl'},
+		SeqFrame{n='standu', s='standd', w='standl'},
 	},
 }
 

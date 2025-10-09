@@ -854,28 +854,6 @@ function Battle:unitsOnTiles(tiles)
 	return ents
 end
 
-
-function Battle:runAnimation(unit, seq)
-	local startTime = time()
-	local lastSeq = unit.seq
-	local lastFrame = unit.frameIndex
-	unit.seq = seq
-	while true do
-		local t = time()
-		local elapsed = t - startTime
-		local index = math.floor(elapsed * 6)
-
-		local anim = unit.anim
-		if index > #(anim.seqs[seq] or anim.seq0) then break end
-		unit.frameIndex = index
-		coroutine.yield()
-	end
-
-	-- use defaults
-	unit.seq = lastSeq
-	unit.frameIndex = lastFrame
-end
-
 function Battle:entCanUseSkill(ent, actionName)
 	for _,attribute in ipairs(table(ent.attributes)) do
 		if attribute.canUseSkill then
@@ -935,11 +913,11 @@ end
 function Battle:attackTile(attacker, tile)
 	attacker:lookAt(tile + .5)
 	
-	self:runAnimation(attacker, 'waitForAttack')
+	attacker:runAnim'waitForAttack'
 
 	local hitUnits = table()
 	for _,swing in ipairs(getSwings(attacker)) do				
-		self:runAnimation(attacker, 'attack')
+		attacker:runAnim'attack'
 		
 		-- do the attack
 		for _,defender in ipairs(unitsAtTilePos(self, tile)) do
@@ -990,8 +968,8 @@ print('Battle:castSpell before onChoose define')
 		caster.chargeActionTime = spell.chargeActionTime or 5000
 		caster.chargeAction = function()
 			caster.seq = nil
-			self:runAnimation(caster, 'waitForCast')
-			self:runAnimation(caster, 'cast')
+			caster:runAnim'waitForCast'
+			caster:runAnim'cast'
 			
 			local targetPos
 			if targetUnit then
@@ -1081,7 +1059,7 @@ function Battle:stealFrom(target, thief)
 	end
 	
 	-- and say something too
-	self:runAnimation(thief, 'attack')
+	thief:runAnim'attack'
 end
 
 function Battle:tellAllClients(text)

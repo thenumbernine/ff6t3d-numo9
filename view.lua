@@ -40,6 +40,7 @@ View.setup=|:|do
 		self.zNear,
 		self.zFar
 	)
+	
 	-- view transform
 	matlookat(
 		viewX, viewY, viewZ,

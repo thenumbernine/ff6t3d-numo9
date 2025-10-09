@@ -8,13 +8,18 @@ end
 scene_2.startClient = |:, client| do
 trace('scene_2:startClient')	
 	local player = Player{
-		standPos = vec3(8, 5, 0),
+		standPos = vec3(8, 4, 0),
 		dirIndex = 1,	-- E N W S, so 1=N
 		army = client.army,
 		job = jobs.Monk,
 	}
 	assert.eq(player, player.army.leader)
 
+	-- horizontal camera
+	-- TODO stop it with matlookat ?
+--	client.view.alt = 3
+--	client.view.tiltUpAngle = 90
+	
 	client.canTurnCamera = false
 	client.canControlPlayer = false
 
@@ -29,6 +34,7 @@ trace('scene_2:startClient')
 
 -- walk to shelf 1 side 1
 	player:walkTo(7,16,2, 'N')
+	client.view.destAngle = 180	-- TODO stop it with dirIndex?
 	client:dialog"This ancient text says that the world is built on the back of a giant serpent Satan with his seven heads."
 	player:walkTo(6,16,2, 'N')
 	client:dialog"And this ancient text says that the world is built on the back of a giant serpent Ananta-Shesha with seven heads."
@@ -37,7 +43,7 @@ trace('scene_2:startClient')
 	player:walkTo(4,16,2, 'N')
 	client:dialog"And here and here and here are carvings of seven-headed-serpents that go back millenia."
 	
-	player:look'S'
+	player:look'E'					-- look at camera ... look dir = cam dir ...
 	client:dialog"Could it be true?"
 	player:runAnim'blink'
 	client:dialog"Are the seven continents of the world also the seven heads of Satan the seven-headed serpent?"
@@ -58,12 +64,13 @@ trace('scene_2:startClient')
 	--player:walkTo(7,18,2, 'S')
 	player:walkTo(7,20,2, 'N')
 	client:dialog"The orthodox then solidified the definition of 'seraphim' as a burning-angel."
-	player:look'S'
+	player:look'E'
 	client:dialog"The apocrypha and Muslims then solidified it further by claiming all angels were made of fire."
 	player:runAnim'blink'
 --	client:turnCamera'N'
 
 -- shelf 3
+	client.view.destAngle = 0	-- TODO stop it with dirIndex?
 	player:walkTo(9,20,2, 'N')
 	client:dialog"But could it be that 'serpahim' really meant serpent-angel instead of fire-angel?"
 	player:walkTo(10,20,2, 'N')
@@ -73,7 +80,7 @@ trace('scene_2:startClient')
 	player:walkTo(12,20,2, 'N')
 	client:dialog"And carvings of Menorahs are found throughout ancient Israel."
 	
-	player:look'S'
+	player:look'W'	-- towards camera
 	client:dialog"Are menorahs depictions of seraphims?"
 	player:runAnim'blink'
 	client:dialog"If that were so, seraphim could be both fire-angel and seven-headed-serpent-angel."
@@ -84,7 +91,7 @@ trace('scene_2:startClient')
 	player:runAnim'blink'
 	player:runAnim'blink'
 	
--- shelf 3
+-- shelf 4
 	player:walkTo(12,16,2, 'N')
 	client:dialog"And from his rebellion, Yahweh slain him, striking a mortal wound to one of his seven heads."
 	player:walkTo(11,16,2, 'N')
@@ -94,6 +101,7 @@ trace('scene_2:startClient')
 	player:walkTo(9,16,2, 'N')
 	client:dialog"The seventh, slain head of course is Antarctica..."
 
+	player:look'W'	-- towards camera
 	client.canTurnCamera = true
 	client.canControlPlayer = true
 end

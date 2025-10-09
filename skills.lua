@@ -773,7 +773,7 @@ skills = table{
 		canUseSubSkill = canUseSubSkillItem,
 		getTargetRange = |:, args| {1,99},
 		performSkill = |:, args| do
-			args.battle:runAnimation(args.ent, 'handsup')
+			args.ent:runAnim'handsup'
 
 			-- assert the item is there?
 			local item = args.subskill.item
@@ -795,8 +795,8 @@ skills = table{
 		,
 
 		performSkill = |:, args| do
-			args.battle:runAnimation(args.ent, 'waitForAttack')
-			args.battle:runAnimation(args.ent, 'hurt')
+			args.ent:runAnim'waitForAttack'
+			args.ent:runAnim'hurt'
 
 			for _,targetEnt in ipairs(unitsAtTilePos(args.battle, args.tile)) do
 				args.battle:stealFrom(targetEnt, args.ent)
@@ -860,7 +860,7 @@ skills = table{
 		getTargetRange = |:, args| {args.ent:stat'move', args.ent:stat'jump'},
 		getTargetArea = |:, args| args.subskill.item.area or {0,1},
 		performSkill = |:, args| do
-			args.battle:runAnimation(args.ent, 'handsup')
+			args.ent:runAnim'handsup'
 			for _,defender in ipairs(unitsAtTilePos(args.battle, args.tile)) do
 				calc:physAttackWithWeapon(defender, args.ent, args.subskill.item)
 			end
@@ -878,7 +878,7 @@ skills = table{
 		getTargetRange = |:, args| args.subskill.item.range,
 		getTargetArea = |:, args| args.subskill.item.area or {3,2},
 		performSkill = |:, args| do
-			args.battle:runAnimation(args.ent, 'attack')
+			args.ent:runAnim'attack'
 			for _,defender in ipairs(unitsAtTilePos(args.battle, args.tile)) do
 				calc:physAttackWithWeapon(defender, args.ent, args.subskill.item)
 			end

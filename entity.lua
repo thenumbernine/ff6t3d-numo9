@@ -292,6 +292,7 @@ Entity.walk = |:,dirIndex|do
 	return true
 end
 
+-- blocks, walks the entity to x,y,z, optionally setting final dirIndex
 Entity.walkTo = |:, x,y,z,finalDir| do
 	local dst = vec3(x,y,z)
 	-- flood fill until we get from standPos to dest
@@ -301,7 +302,7 @@ Entity.walkTo = |:, x,y,z,finalDir| do
 	}
 
 	if not path then
-		error("failed to find path from "..ent.standPos.." to "..dst)
+		error("failed to find path from "..self.standPos.." to "..dst)
 	end
 	
 	-- now walk down the path, just like battle movement animation
@@ -355,6 +356,27 @@ Entity.walkAlongPath = |:, path| do
 	self:setStandPos(table.last(path):unpack())
 end
 
+Entity.runAnim = |:, seq| do
+	local startTime = time()
+	local lastSeq = self.seq
+	local lastFrame = self.frameIndex
+	self.seq = seq
+	while true do
+		local t = time()
+		local elapsed = t - startTime
+		local index = math.floor(elapsed * 6)
+
+		local anim = self.anim
+		if index > #(anim.seqs[seq] or anim.seq0) then break end
+		self.frameIndex = index
+		coroutine.yield()
+	end
+
+	self.seq = lastSeq
+	self.frameIndex = lastFrame
+end
+
+
 Entity.draw = |:,client|do
 	local view = client.view
 
@@ -399,8 +421,10 @@ end
 
 		-- draw chargeTime gauge:
 		matpush()
+		
 		matrot(math.rad(view.angle + 90), 0, 0, 1)
 		matrot(math.rad(-60), 1, 0, 0)
+		
 		local gauge = self.chargeTime / defs.battleChargeTimeMax
 		mattrans(-.5 * gauge, 0, 2/16)
 		local color = colors.yellow
