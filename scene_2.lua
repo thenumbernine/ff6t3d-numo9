@@ -54,7 +54,7 @@ trace('scene_2:startClient')
 --	client:turnCamera'S'
 --	player:walkTo(4,18,2, 'S')
 	player:walkTo(4,20,2, 'N')
-	client:dialog"This text says Satan was a fallen-angel, of light"
+	client:dialog"This text says Satan was a fallen-angel, of light."
 	--player:walkTo(5,18,2, 'S')
 	player:walkTo(5,20,2, 'N')
 	client:dialog"This text says Yahweh's throne has 'seraphim angels' in His presence constantly."
