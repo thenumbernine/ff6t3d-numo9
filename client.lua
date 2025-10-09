@@ -119,7 +119,7 @@ Window.update = |:|do
 	-- if a menu option became disabled ... advance
 	local line = self.selectableLines[self.currentLine]
 	if line and line?:disabled() then
-		self:moveCursor(1)
+		self:moveCursor(0)
 	end
 end
 Window.onCancel = |:| do
@@ -137,14 +137,23 @@ Window.moveCursor = |:,step|do
 		return
 	end
 
-	self.currentLine = (self.currentLine - 1 + step) % #self.selectableLines + 1
-	local line = self.selectableLines[self.currentLine]
-	local row = line.row
-	if row < self.firstLine then
-		self.firstLine = row
-	elseif row > self.firstLine + (self.size.y - 3) then
-		self.firstLine = row - (self.size.y - 3)
-	end
+	local line
+	local startLine = self.currentLine
+	repeat
+		self.currentLine = (self.currentLine - 1 + step) % #self.selectableLines + 1
+		line = self.selectableLines[self.currentLine]
+		local row = line.row
+		if row < self.firstLine then
+			self.firstLine = row
+		elseif row > self.firstLine + (self.size.y - 3) then
+			self.firstLine = row - (self.size.y - 3)
+		end
+
+		-- if we got a moveCursor(0) to refresh disabled, then cycle fwd if it's disabled:
+		if step == 0 then step = 1 end
+	until not line?:disabled()
+	or self.currentLine == startLine
+
 	-- TODO langfix optcall doesn't work as stmt?
 	local _ = line.onMove?()
 end
@@ -331,8 +340,8 @@ Client.BattleWindow.refresh = |:|do
 	local lines = table()
 
 	-- TODO in the original this isn't reached, why is it now?
-	if not currentEnt 
-	or not battle 
+	if not currentEnt
+	or not battle
 	or battle.currentEnt ~= currentEnt
 	then
 		self.currentLine = 1
@@ -365,19 +374,19 @@ Client.BattleWindow.refresh = |:|do
 					client = client,
 					battle = client.army.battle,
 					ent = currentEnt,
-					
+
 					-- comes from skill:onClick
 					doSkill = |args|do
 						-- ironically this is just forwarded anways so... its in the scope above us.
 						local cancel = args.cancel
 						args.cancel = nil
-					
+
 						-- HERE clientBattleCurrentEntCalcActionRangeTiles
 						-- TODO pass it subskill, prompt client to choose that from a list if its availabe.
 						-- on cancel do cancel
 						-- on done do done
 						local rangeTiles, areaGenerator, color = skill:getEntTargettingInfo(args)
-					
+
 						-- done already?
 						client:pickTile{
 							tiles = rangeTiles,
@@ -390,8 +399,8 @@ Client.BattleWindow.refresh = |:|do
 							},
 							--]==]
 							ok = |win, tile|do
---trace('pickTile result', tile)								
-								
+--trace('pickTile result', tile)
+
 								-- forward all from doSkill
 								args = table(args):setmetatable(nil)
 								args.ent = currentEnt
@@ -404,18 +413,18 @@ Client.BattleWindow.refresh = |:|do
 								fork(||do
 									-- which then called Battle:entPerformAction .. which I renamed to Battle:performSkill
 									-- which then called netcom battleCurrentEntPerformedAction
-									
+
 									-- have a unit act via a skill object
 									battle:performSkill(args)
-									
-									-- end turn? 
-									-- refresh window? 
+
+									-- end turn?
+									-- refresh window?
 									-- idk?
 									-- just close window?
 									-- block thread while animations run?
 
 									currentEnt.acted = true
-								
+
 									if not battle:entCanContinueTurn(currentEnt) then
 										battle:endTurn()
 										return
@@ -431,7 +440,7 @@ Client.BattleWindow.refresh = |:|do
 	end
 
 	addSkill(skills.Fight)
-	
+
 	-- shoudl everyone get Item?
 	addSkill(skills.Item)
 
@@ -600,7 +609,7 @@ TileWindow.draw3D = |:, client|do
 end
 
 
---[[ 
+--[[
 open a dialog box
 wait for client to push a button
 text = text to display
@@ -707,11 +716,11 @@ Client.pickTile = |:, args| do
 
 	local currentEnt = self.army?.battle?.currentEnt
 
-	local lastCursorPos = 
+	local lastCursorPos =
 --[[ memory? auto select the last selected place?  or should I bother?
 		-- if we have a lat CursorPos then
 		-- start our tile picker on the one closest to it
-		self.lastCursorPos or 
+		self.lastCursorPos or
 --]]
 		-- try to use the closest to the tile in front of the battle's currentEnt
 		(currentEnt and (currentEnt.standPos + dirForIndex[currentEnt.dirIndex]))
@@ -719,7 +728,7 @@ Client.pickTile = |:, args| do
 	if lastCursorPos then
 --trace('pickTile looking at last', lastCursorPos)
 		--[[
-		cursorPos = tilePoss:inf(|tilePos| 
+		cursorPos = tilePoss:inf(|tilePos|
 			tilePos:distL1(lastCursorPos)
 		)
 		--]]
@@ -737,7 +746,7 @@ Client.pickTile = |:, args| do
 	else
 		-- otherwise just use the first in the list
 		cursorPos = tilePoss[1]
---trace('no prev cursorPos, using first on list', cursorPos)	
+--trace('no prev cursorPos, using first on list', cursorPos)
 	end
 
 	assert.ge(#tilePoss, 0, "client:pickTile() tiles is empty")
@@ -751,7 +760,7 @@ Client.pickTile = |:, args| do
 		}
 		win.onPickTile = |win, tile| do
 			-- save for our next pickTile
---trace('saving last pickTile', tile.pos)			
+--trace('saving last pickTile', tile.pos)
 			self.lastCursorPos = tile.pos:clone()
 
 			ok(win, tile.pos)
@@ -959,7 +968,7 @@ Client.PlayerWindow.refresh = |:|do
 								local jobInfo = ent.jobInfo[job.name]
 								if jobInfo and jobInfo.unlocked then
 									for _,skill in ipairs(job.skills) do
-										
+
 										-- see if we have it equipped anywhere.  if so, hide it.
 										local alreadyEquipped
 										for _,otherSkillField in ipairs(ent.skillFields) do
@@ -1443,8 +1452,8 @@ Client.render = |:|do
 	poke(ramaddr'useHardwareLighting', 0)
 
 
--- [[ update menus. 
--- TODO 
+-- [[ update menus.
+-- TODO
 -- shadows dont like menu cuz clearing the dpeth for menu rendering also clears shadows
 -- also, resetting the matrices mean that they are bad during the final pass
 -- i'll try to save the viewMat during triBuf draws ... or at the first triBuf draw when lighting is enabled ...

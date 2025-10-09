@@ -256,7 +256,7 @@ Entity.setSolid = |:,solid|do
 	self.solid = solid
 end
 
--- TODO this is only used with idle-wandering of AI monsters 
+-- TODO this is only used with idle-wandering of AI monsters
 -- maybe get rid of it?
 Entity.walk = |:,dirIndex|do
 	if self.dead then return end
@@ -274,8 +274,8 @@ Entity.walk = |:,dirIndex|do
 
 	for _,ent in ipairs(entsAtPos(newStandPos:unpack())) do
 		if ent.army
-		and not ent.army:isFriends(self.army) 
-		and ent.solid 
+		and not ent.army:isFriends(self.army)
+		and ent.solid
 		then
 			return
 		end
@@ -314,7 +314,7 @@ end
 		mattrans(-.5, -.5, 1/16)
 		-- if it's this ent's turn then draw a blinking light
 		if self.battle.currentEnt == self
-		and (time() * 4) % 2 < 1 
+		and (time() * 4) % 2 < 1
 		then
 			rect(.2, .2, .6, .6, colors.white)
 		else
@@ -327,7 +327,7 @@ end
 			)
 		end
 		matpop()
-	
+
 		-- draw chargeTime gauge:
 		matpush()
 		matrot(math.rad(view.angle + 90), 0, 0, 1)
@@ -374,18 +374,26 @@ end
 	matpop()
 end
 
--- will permute the matrix, better push/pop
+-- used for drawing text in 3D env
+-- aligns to view, pushes lighting state
+-- will permute the matrix, better push/pop in the caller
 local borderOffsets = {{-1, -1}, {-1, 1}, {1, -1}, {1, 1}}
 local drawTextWithBorder = |str, color, borderColor, scaleX, scaleY| do
 	color ??= colors.white
 	borderColor ??= colors.black
+
+	poke(ramaddr'useHardwareLighting', 0)
 
 	for _,ofs in ipairs(borderOffsets) do
 		text(str, ofs[1], ofs[2], borderColor, colors.clear, scaleX, scaleY)
 	end
 	mattrans(0, 0, .01)
 
-	return text(str, 0, 0, color, colors.clear, scaleX, scaleY)
+	local width = text(str, 0, 0, color, colors.clear, scaleX, scaleY)
+
+	poke(ramaddr'useHardwareLighting', 1)
+
+	return width
 end
 
 

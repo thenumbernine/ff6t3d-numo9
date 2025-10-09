@@ -51,7 +51,7 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 14 = half-tile high with half-tile in front that is stairs, then rounded on sides to extend over the unit bounds by 1/2 or so.
 15 = quad with 16x16 texcoords (like #2) but two of them along the x and y planes so their intersecting axis is along z.
 
-TODO maybe ... cube like 0 except with no z- face.  great for optimizing bottom-borders where you never plan to see the bottom.
+maybe ... cube like 0 except with no z- face.  great for optimizing bottom-borders where you never plan to see the bottom.
 either that or should I give all voxelmaps this flag, for which sides to occlude?
 
 ## voxelmaps:
@@ -68,6 +68,34 @@ either that or should I give all voxelmaps this flag, for which sides to occlude
 - rebuilds the `voxelplanes.lua` file using the `regen-voxelplanes.rua` script (`.rua` is the lua-langfix extension).
 
 # todo/bugs
+
+PERFORMANCE:
+```
+resume runFocus.thread...
+ openCart...
+loading	ff6t3d.n9
+ ...done openCart (0.12021493911743s)
+...done resume runFocus.thread (0.13036203384399s)
+resume runFocus.thread...
+	got	3022	standPos		<-- note, running the cart script globals is only 0.1 seconds.
+	created player with sprite	sabin
+...done resume runFocus.thread (9.6851110458374s)
+resume runFocus.thread...
+ BlobVoxelMap:rebuildMesh...
+ ...done BlobVoxelMap:rebuildMesh (7.4649600982666s)
+...done resume runFocus.thread (7.4947710037231s)
+resume runFocus.thread...
+...done resume runFocus.thread (0.011037111282349s)
+resume runFocus.thread...
+...done resume runFocus.thread (0.010681867599487s)
+resume runFocus.thread...
+...done resume runFocus.thread (0.0094280242919922s)
+```
+- first frame, `open`, takes 0.1 second to load the cart
+- second frame, `resume` runs the global scope of the cart ... taking 10 seconds
+	- this isn't from global scope.  I think it's langfix's modified-load().
+- third frame, first-render, caches the voxelmap ... taking another 10 seconds.
+- how to fix this ...
 
 TODO:
 - finish attack and spells/skills targetting
