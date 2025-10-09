@@ -196,3 +196,66 @@ Stage.getSurfaceZ=|:,x,y,z|do
 	local z = fz + (iz + .5)
 	return z
 end
+
+--[[
+calcs the walking path in tiles from 'from' to 'to'
+used with Entity:walkAlongPath
+
+args:
+	from = stand pos
+	to = stand pos
+--]]
+Stage.calcPath = |:, args| do
+	local from = args!.from:clone()
+	local to = args!.to:clone()
+
+	local firstTile = {
+		pos = from:clone(),
+		path = table(),
+	}
+	firstTile.path:insert(firstTile.pos:clone())
+
+	local oldTiles = table()
+	local lastNewTiles = table()
+	lastNewTiles:insert(firstTile)
+
+	while #lastNewTiles > 0 do
+		local newTiles = table()
+		for _,tile in ipairs(lastNewTiles) do
+			for dirIndex=0,3 do
+				local dir = dirForIndex[dirIndex]
+				local x = tile.pos.x + dir.x
+				local y = tile.pos.y + dir.y
+
+				-- how far to vertical move walk?
+				for z=math.max(0, tile.pos.z-1),math.min(stage.size.z-1, tile.pos.z+1) do
+					if stage:canStand(x,y,z) then
+						nexttile.path:insert(nexttile.pos:clone())
+
+						if nexttile.pos == to then
+							return nexttile.path
+						end
+
+
+						local compareTiles = |a,b| a.pos == b.pos
+
+						if not oldTiles:find(nexttile, compareTiles)
+						and not lastNewTiles:find(nexttile, compareTiles)
+						and not newTiles:find(nexttile, compareTiles)
+						then
+							newTiles:insert(nexttile)
+						end
+					end
+				end
+			end
+		end
+
+		for _,tile in ipairs(lastNewTiles) do
+			oldTiles:insert(tile)
+		end
+
+		lastNewTiles = newTiles
+	end
+
+	-- exhausted all tiles and couldn't find a path
+end

@@ -1390,18 +1390,14 @@ end
 Client.render = |:|do
 	local view = self.view
 
-	--cls(0xd5)	-- colors.black)
 	matident()
 	matident(1)
 	matident(2)
-	matortho(0, peekw(ramaddr'screenWidth'), peekw(ramaddr'screenHeight'), 0)
-
-	spr(
-		716 | (8 << 10),
-		0, 0, 20, 10, nil, nil, nil, nil,
-		peekw(ramaddr'screenWidth') / 160,
-		peekw(ramaddr'screenHeight') / 80
-	)
+	
+	local screenWidth, screenHeight = peekw(ramaddr'screenWidth'), peekw(ramaddr'screenHeight')
+	matortho(0, screenWidth, screenHeight, 0)
+	
+	scene:drawBackground(screenWidth, screenHeight)
 	cls(nil, true)
 
 	-- turn on lighting for view setup & drawing the illuminated scene.

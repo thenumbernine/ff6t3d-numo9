@@ -94,3 +94,12 @@ scene_1.startClient = |:, client| do
 	assert.eq(player, player.army.leader)
 trace('created player with sprite', player.anim.name)
 end
+
+scene_1.drawBackground = |:, screenWidth, screenHeight| do
+	spr(
+		716 | (8 << 10),
+		0, 0, 20, 10, nil, nil, nil, nil,
+		screenWidth / 160,
+		screenHeight / 80
+	)
+end

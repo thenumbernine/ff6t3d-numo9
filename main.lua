@@ -90,6 +90,13 @@ dirNameForIndex = table{
 	'down',
 }
 
+compassDirs = {
+	E = 'right',
+	N = 'up',
+	W = 'left',
+	S = 'down',
+}
+
 dirIndexForName = dirNameForIndex:map(|name,dirIndex| (dirIndex,name))
 
 dirForName = {

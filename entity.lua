@@ -230,6 +230,11 @@ Entity.setStandPos = |:,ix,iy,iz|do
 	self:setPos(vec3(x,y,z))
 end
 
+Entity.look = |:, dirNameDesc| do
+	local dirName = compassDirs[dirNameDesc] or dirNameDesc
+	assert(dirName, "failed to find dir "..tostring(dirNameDesc))
+	self.dirIndex = dirIndexForName![dirName]
+end
 Entity.lookAt=|:,pos|do
 	return self:lookDir(pos - self.pos)
 end
@@ -285,6 +290,35 @@ Entity.walk = |:,dirIndex|do
 	self:setStandPos(newStandPos:unpack())
 	self.dirIndex = dirIndex
 	return true
+end
+
+Entity.walkTo = |:, x,y,z,dirIndex| do
+trace('walkTo', x,y,z)
+	local dst = vec3(x,y,z)
+	-- flood fill until we get from standPos to dest
+trace('from', self.standPos)	
+	local path = stage:calcPath{
+		from = self.standPos,
+		to = dst,
+	}
+
+trace('got path')
+for _,p in ipairs(path) do trace(p) end
+
+	if not path then
+		error("failed to find path from "..ent.standPos.." to "..dst)
+	end
+	
+	-- now walk down the path, just like movement animation
+--[[ TODO merge the two
+	self:walkAlongPath(path)
+--]]
+
+self:setStandPos(dst)
+
+	if dirIndex then
+		self:look(dirIndex)
+	end
 end
 
 Entity.draw = |:,client|do
