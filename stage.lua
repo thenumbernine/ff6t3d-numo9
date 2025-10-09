@@ -123,17 +123,25 @@ end
 
 -- TODO also build walk/jump map?  for battle move pathfinding later
 Stage.buildCanStand=|:|do
+local histogram = {}
 	self.standPos = table()
 	for k=0,self.size.z-1 do
 		for j=0,self.size.y-1 do
 			for i=0,self.size.x-1 do
+				local b = self:getBlock(i,j,k)
+				histogram[b] = (histogram[b] or 0) + 1
 				if self:canStand(i,j,k) then
 					self.standPos:insert(vec3(i,j,k))
 				end
 			end
 		end
 	end
+trace('histogram:')
+for _,k in ipairs(table.keys(histogram):sort()) do
+	trace(' '..('0x%08x'):format(k)..' has '..histogram[k])
+end
 trace('got', #self.standPos, 'standPos')
+assert.gt(#self.standPos, 0, "TODO nowhere to stand, it'll crash")
 end
 
 -- expects integers
