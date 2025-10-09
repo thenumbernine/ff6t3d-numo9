@@ -1,0 +1,96 @@
+scene_1 = {}
+
+-- only call after/within :start
+-- (so that stage is set)
+scene_1.findPos = |:| do
+	for try=1,100 do
+		local x,y,z = stage.standPos:pickRandom():unpack()
+		if #entsAtPos(x,y,z) == 0 then
+			return vec3(x,y,z)
+		end
+	end
+error'failed to find a place to stand'
+end
+
+scene_1.start = |:|do
+	-- set the global here
+
+	--stage = Stage{index=0}	-- sabin's house
+	stage = Stage{index=1}		-- thamasa
+	--stage = Stage{index=2}	-- orbonne
+	--stage = Stage{index=3}	-- world
+	stage:buildCanStand()
+
+	for i=1,5 do
+		local e = Monster{
+			standPos = self:findPos(),
+			dirIndex = math.random(0, 3),
+			army = Army{
+				affiliation = 'evil'..math.random(4),
+			},
+			anim = anims![1],
+		}
+	end
+
+	-- TODO enumerate stand-able-surfaces, or flood-fill by movement ...
+	for i=1,5 do
+		local e = Treasure{
+			standPos = self:findPos(),
+			gold = math.random(100) + 10,
+			items = {table.pickRandom(items)},
+		}
+	end
+
+	for i=1,20 do
+		Player{
+			standPos = self:findPos(),
+			dirIndex = math.random(0, 3),
+			gold = math.random(10),
+			job = table.pickRandom(jobs),
+			onAct = |ent, otherEnt, client| do
+				if ent.army == client.army then return end
+				fork(||do
+					if ent.army.affiliation ~= client.army.affiliation then
+						client:dialog("TODO start a battle")
+						return
+					end
+					-- TODO how about progressively adding lines?
+					client:dialog("Hello from #"..i)
+					local result = client:prompt(
+						{'Yes', 'No'},
+						"Can I join your party?"
+					)
+					if result == 'Yes' then
+						if #client.army.ents >= Client.maxArmySize then
+							client:dialog"Sorry, your party is full."
+						else
+							-- TODO don't just add the whole army
+							-- only add one ent
+							-- and then add items/gold if it's the last ent of the army
+							client.army:addArmy(ent.army)
+						end
+					end
+				end)
+			end,
+			army = Army{
+				affiliation = 'good',	-- TODO more affiliations than this, like teams
+				items = range(20):mapi(|| table.pickRandom(items)),
+			},
+		}
+	end
+end
+
+scene_1.startClient = |:, client| do
+	--client.army:addItems(range(20):mapi(|| table.pickRandom(items)))
+	client.army:addItems(items)
+
+	local player = Player{
+		standPos = self:findPos(),
+		dirIndex = math.random(0, 3),
+		army = client.army,
+		job = table.pickRandom(jobs),
+	}
+
+	assert.eq(player, player.army.leader)
+trace('created player with sprite', player.anim.name)
+end

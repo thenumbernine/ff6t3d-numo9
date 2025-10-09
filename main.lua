@@ -137,6 +137,9 @@ end
 --#include view.lua
 --#include client.lua
 
+--#include scene_1.lua
+--#include scene_2.lua
+
 game = {
 	time = 0,
 	done = false,
@@ -146,95 +149,19 @@ game = {
 ents = table()
 battles = table()
 
-local findPos=||do
-	for try=1,100 do
-		local x,y,z = stage.standPos:pickRandom():unpack()
-		if #entsAtPos(x,y,z) == 0 then
-			return vec3(x,y,z)
-		end
-	end
-error'failed to find a place to stand'
-end
-
-for i=1,5 do
-	local e = Monster{
-		standPos = findPos(),
-		dirIndex = math.random(0, 3),
-		army = Army{
-			affiliation = 'evil'..math.random(4),
-		},
-		anim = anims![1],
-	}
-end
-
--- TODO enumerate stand-able-surfaces, or flood-fill by movement ...
-for i=1,5 do
-	local e = Treasure{
-		standPos = findPos(),
-		gold = math.random(100) + 10,
-		items = {table.pickRandom(items)},
-	}
-end
-
-for i=1,20 do
-	Player{
-		standPos = findPos(),
-		dirIndex = math.random(0, 3),
-		gold = math.random(10),
-		job = table.pickRandom(jobs),
-		onAct = |ent, otherEnt, client| do
-			if ent.army == client.army then return end
-			fork(||do
-				if ent.army.affiliation ~= client.army.affiliation then
-					client:dialog("TODO start a battle")
-					return
-				end
-				-- TODO how about progressively adding lines?
-				client:dialog("Hello from #"..i)
-				local result = client:prompt(
-					{'Yes', 'No'},
-					"Can I join your party?"
-				)
-				if result == 'Yes' then
-					if #client.army.ents >= Client.maxArmySize then
-						client:dialog"Sorry, your party is full."
-					else
-						-- TODO don't just add the whole army
-						-- only add one ent
-						-- and then add items/gold if it's the last ent of the army
-						client.army:addArmy(ent.army)
-					end
-				end
-			end)
-		end,
-		army = Army{
-			affiliation = 'good',	-- TODO more affiliations than this, like teams
-			items = range(20):mapi(|| table.pickRandom(items)),
-		},
-	}
-end
+--scene = scene_1
+scene = scene_2
+scene:start()
 
 clients={}	-- key = connID
 onconnect=|connID|do
 	local client = Client()
 	clients[connID] = client
 
-	client.army.affiliation = 'good'
-	--client.army:addItems(range(20):mapi(|| table.pickRandom(items)))
-	client.army:addItems(items)
-
-	local player = Player{
-		standPos = findPos(),
-		dirIndex = math.random(0, 3),
-		army = client.army,
-		job = table.pickRandom(jobs),
-		
-		-- playtesting skill-Fight vs old Fight
-		skillCommand = skills.Fight,
-	}
-
-	assert.eq(player, player.army.leader)
-trace('created player with sprite', player.anim.name)
+	fork(||do
+		flip()
+		scene:startClient(client)
+	end)
 end
 
 --[[

@@ -383,7 +383,7 @@ Skill.onClick = |:, args| do
 					end,
 				})
 			),
-			onCancel = ||do
+			cancel = ||do
 				local _ = args?.cancel?()
 				chooseWin:remove()
 			end,

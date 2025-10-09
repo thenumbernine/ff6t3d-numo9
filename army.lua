@@ -101,6 +101,7 @@ end
 
 
 ClientArmy = Army:subclass()
+ClientArmy.affiliation = 'good'
 ClientArmy.init = |:,client|do
 	ClientArmy.super.init(self)
 	self.client = client

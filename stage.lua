@@ -196,12 +196,3 @@ Stage.getSurfaceZ=|:,x,y,z|do
 	local z = fz + (iz + .5)
 	return z
 end
-
-------------------------------------------------------
--- and the singleton:
-
---stage = Stage{index=0}	-- sabin's house
-stage = Stage{index=1}		-- thamasa
---stage = Stage{index=2}	-- orbonne
---stage = Stage{index=3}	-- world
-stage:buildCanStand()

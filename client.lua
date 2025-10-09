@@ -63,7 +63,8 @@ Window.init = |:,args|do
 		or (vec2() + (1 + #self.client.winstack))
 	self.size = (args.size or vec2(1,1)):clone()
 	self.canCancel = args.canCancel
-	self.onCancel = args.onCancel
+	self.ok = args.ok
+	self.cancel = args.cancel
 	self.transparent = args.transparent
 	self.hidden = args.hidden
 	self:refreshBorder()
@@ -106,10 +107,10 @@ Window.update = |:|do
 		self:moveCursor(1)
 		return true
 	elseif self.client:btnp'a' then
-		self:chooseCursor()
+		self:ok()
 		return true
 	elseif self.client:btnp'b' then
-		self:onCancel()
+		self:cancel()
 		return true
 	elseif self.client:btnp'x' then
 		self?:onMenu()
@@ -122,7 +123,7 @@ Window.update = |:|do
 		self:moveCursor(0)
 	end
 end
-Window.onCancel = |:| do
+Window.cancel = |:| do
 	if self.canCancel then
 		self:remove()
 	end
@@ -157,7 +158,7 @@ Window.moveCursor = |:,step|do
 	-- TODO langfix optcall doesn't work as stmt?
 	local _ = line.onMove?()
 end
-Window.chooseCursor = |:|do
+Window.ok = |:|do
 	if #self.selectableLines > 0 then
 		self.currentLine = (self.currentLine - 1) % #self.selectableLines + 1
 		local line = self.selectableLines[self.currentLine]
@@ -491,7 +492,7 @@ trace('Skill subskill', args.subskill?.name)
 	self:setLines(lines)
 end
 -- don't allow cancel
-Client.BattleWindow.onCancel = |:|do end
+Client.BattleWindow.cancel = |:|do end
 
 
 -- expects input to be integer'd
@@ -562,7 +563,7 @@ TileWindow.update = |:|do
 		return true
 	end
 	if self.client:btnp'b' then
-		self:onCancel()
+		self:cancel()
 		return true
 	end
 	for _,dirname in ipairs{'up', 'down', 'left', 'right'} do
@@ -618,19 +619,39 @@ wait for client to push a button
 text = text to display
 --]]
 Client.dialog = |:, text| do
+	
+	-- auto wrap long lines?
+	local maxline = ui.size.x-4	-- 2 border on either side
+	local wrappedlines = table()
+	local lines = string.split(text, '\n')
+	local lineno = 1
+	while lineno <= #lines do
+		local line = lines[lineno]
+		if #line <= maxline then
+			wrappedlines:insert(line)
+		else
+			local words = string.split(line, ' ')
+			local newline
+			local nextline = table()
+			repeat
+				nextline:insert(1, words:remove())
+				newline = words:concat' '
+			until #words == 1 or #newline <= maxline
+			wrappedlines:insert(newline)
+			lines:insert(lineno+1, nextline:concat' ')
+		end
+		lineno += 1
+	end
+
 	-- wait for user to press
 	local done
 	local win = Window{
 		client = self,
-		lines = {
-			{
-				text = tostring(text),
-				onSelect = |:| do
-					done = true		-- stop blocking
-				end,
-			},
-		},
-		onCancel = ||do
+		lines = wrappedlines,
+		ok = |:|do
+			done = true
+		end,
+		cancel = |:|do
 			done = true
 		end,
 	}
@@ -709,7 +730,7 @@ args:
 	tiles = table of tile positions,
 	ok = what to call upon choose
 	TODO 'onSelect' to just 'ok'
-		'onCancel' to 'cancel' ?
+		'cancel' to 'cancel' ?
 	cancel = (optional) what to call when the user cancels
 --]]
 Client.pickTile = |:, args| do
@@ -769,7 +790,7 @@ Client.pickTile = |:, args| do
 			ok(win, tile.pos)
 			win:remove()
 		end
-		win.onCancel = |win| do
+		win.cancel = |win| do
 			local _ = cancel?()
 			win:remove()
 		end
@@ -1127,12 +1148,12 @@ Client.InspectTileWindow.onMove = |:| do
 		self.statWin:setLines{'>Close'}
 	end
 end
-Client.InspectTileWindow.onCancel= |:| do
+Client.InspectTileWindow.cancel= |:| do
 	self.statWin:remove()
 	self:remove()
 end
 Client.InspectTileWindow.chooseTile = |:| do
-	self:onCancel()
+	self:cancel()
 end
 
 
