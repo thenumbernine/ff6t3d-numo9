@@ -350,7 +350,7 @@ Skill.onClick = |:, args| do
 	local battle = args!.battle
 	local ent = args!.ent
 	args.skill = self
-	
+
 	if self.subskills then
 		local entries = buildChooseListEntries(self, ent, self!.job)
 		local chooseWin
@@ -367,7 +367,7 @@ Skill.onClick = |:, args| do
 					disabled = || not entry.canUse,
 					onSelect = ||do
 						local entry = entries[entryIndex]
-						
+
 						-- we can assert this if disabled blocks it
 						if not entry.canUse then return end
 
@@ -686,8 +686,8 @@ local createSpellSkill = |actionName, jobName, spellIndexes| {
 	type = 'active',
 	subskills = table.filteri(
 			spells,
-			|spell, spellIndex| 
-				not spellIndexes 
+			|spell, spellIndex|
+				not spellIndexes
 				or table.find(spellIndexes, spellIndex)
 		):mapi(createSubSkillForSpell)
 		:setmetatable(nil),
@@ -766,7 +766,7 @@ skills = table{
 		name = 'Item',
 		job = 'Chemist',
 		type = 'active',
-		subskills = 
+		subskills =
 			table.filteri(items, |item| item.useInBattle)
 			:mapi(createSubSkillForItem)
 			:setmetatable(nil),
@@ -777,7 +777,7 @@ skills = table{
 
 			-- assert the item is there?
 			local item = args.subskill.item
-			
+
 			if args.ent.army:removeItem(item) then
 				args.battle:useItemOnTile(args.ent, item, args.tile)
 			else
@@ -852,7 +852,7 @@ skills = table{
 		name = 'Throw',
 		job = 'Ninja',
 		type = 'active',
-		subskills = 
+		subskills =
 			table.filteri(items, |item| item.throwable)
 			:mapi(createSubSkillForItem)
 			:setmetatable(nil),
@@ -871,7 +871,7 @@ skills = table{
 		name = 'Tools',
 		job = 'Engineer',
 		type = 'active',
-		subskills = 
+		subskills =
 			table.filteri(items, |item| item.type == 'Tool')
 			:mapi(createSubSkillForItem),
 		canUseSubSkill = canUseSubSkillItem,

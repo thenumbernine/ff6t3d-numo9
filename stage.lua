@@ -195,5 +195,5 @@ end
 --stage = Stage{index=0}	-- sabin's house
 stage = Stage{index=1}		-- thamasa
 --stage = Stage{index=2}	-- orbonne
---stage = Stage{index=3}	-- world (too slow to gen mesh...)
+--stage = Stage{index=3}	-- world
 stage:buildCanStand()
