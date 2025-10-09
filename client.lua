@@ -1,6 +1,6 @@
 -- divide 8 cuz font size is 8
 UI=class()
-UI.size = vec2(60, 34)	-- TODO use aspect ratio? meh
+UI.size = vec2(60, 34)	-- later use aspect ratio
 UI.bbox=box2(1, UI.size)
 --	center=(UI.size/2):ceil(),
 -- used for both game and ui
@@ -145,8 +145,8 @@ Window.moveCursor = |:,step|do
 		local row = line.row
 		if row < self.firstLine then
 			self.firstLine = row
-		elseif row > self.firstLine + (self.size.y - 3) then
-			self.firstLine = row - (self.size.y - 3)
+		elseif row > self.firstLine + (ui.size.y - 3) then
+			self.firstLine = row - (ui.size.y - 3)
 		end
 
 		-- if we got a moveCursor(0) to refresh disabled, then cycle fwd if it's disabled:
@@ -175,6 +175,7 @@ Window.draw = |:, client|do
 	ui:drawWindow(self.border)
 	local box = box2(self.border.min+1, self.border.max-1)
 	local cursor = box.min - 1
+	-- TODO some (more) and (less) display
 	local i = self.firstLine
 	while
 	--cursor.y < self.border.max.y and

@@ -314,10 +314,6 @@ skill:
 	getAreaGenerator(args) = called externally by client for getting highlightable tiles
 
 	performSkill = what to do when the server performs the skill on a specific tile.
-
-	-- internal --
-
-	onChooseSubSkill(self, subskill, args) called when a subskill is chosen.  optional, required for subskills
 --]]
 Skill = class()
 
@@ -353,6 +349,8 @@ Skill.onClick = |:, args| do
 	local client = args!.client
 	local battle = args!.battle
 	local ent = args!.ent
+	args.skill = self
+	
 	if self.subskills then
 		local entries = buildChooseListEntries(self, ent, self!.job)
 		local chooseWin
@@ -374,11 +372,13 @@ Skill.onClick = |:, args| do
 						if not entry.canUse then return end
 
 						-- does .cancel even ever exist?
+						args = table(args):setmetatable(nil)
 						local cancel = args.cancel
 						args.cancel = |...| do
 							chooseWin:remove()
 						end
-						self:onChooseSubSkill(entry.subskill, args)
+						args.subskill = entry.subskill
+						args:doSkill()
 						chooseWin:remove()
 					end,
 				})
@@ -389,33 +389,8 @@ Skill.onClick = |:, args| do
 			end,
 		}
 	else
-		args.doSkill{
-			ent = ent,
-			battle = battle,
-			skill = self,
-			cancel = args.cancel,
-		}
+		args:doSkill()
 	end
-end
-
--- onClick calls this when it has subskills to choose from
--- args is passed from onClick
-Skill.onChooseSubSkill = |:, subskill, args| do
-	if not self.subskills then
-		error("onChooseSubSkill not implemented for skill "..self.name)
-	end
-	
-trace('onChooseSubSkill')
-trace('skill=', args.skill?.name)
-trace('subskill=', args.subskill?.name)
-
-	args.doSkill{
-		ent = args.ent,
-		battle = args.battle,
-		skill = self,
-		subskill = subskill,
-		cancel = args.cancel,
-	}
 end
 
 --[[
@@ -452,19 +427,13 @@ returns a table of vec3 {x,y,z}'s
 args:
 	battle = battle client/server
 	ent = ent
+	skill = self
+	subskill = (optional) subskill
 --]]
 Skill.getTargetTiles = |:, args| do
+trace('Skill.getTargetTiles', args.skill?.name, args.subskill?.name)
 	local ent = args!.ent
 	local battle = args!.battle
-
-	if self.subskills then
-		if not args.subskill.getTargetTiles then
-			-- hmm, ex. Throw, subskills don't have a getTargetTiles but the main skill does ...
-			--error("skill "..tostring(self.name).." subskill "..tostring(args.subskill.name).." has no getTargetTiles")
-		else
-			return args.subskill:getTargetTiles(args)
-		end
-	end
 
 	local range = self:getTargetRange(args)
 	local tiles = battle:calcTargettingTiles{
@@ -514,12 +483,6 @@ Skill.getAreaGenerator = |:, args| do
 	local battle = args!.battle
 	local ent = args!.ent
 
-	if self.subskills then
-		if args.subskill.getAreaGenerator then	-- if a subskill doesn't have then use its skill's?
-			return args.subskill:getAreaGenerator(args)
-		end
-	end
-
 	return |pos| do
 		local areainfo = self:getAreaInfo(args)
 		local tiles = battle:calcTargettingTiles{
@@ -554,12 +517,6 @@ args:
 returns {r,g,b} the color of the highlight tiles
 --]]
 Skill.getTargetColor = |:, args| do
-	if self.subskills then
-		if args.subskill.getTargetColor then
-			return args.subskill:getTargetColor(args)
-		end
-	end
-
 	return vec3(1,0,0)
 end
 
@@ -577,7 +534,7 @@ args:
 --]]
 Skill.performSkill = |:, args| do
 	if self.subskills then
-		args.subskill:performSkill(args)
+		return args.subskill:performSkill(args)
 	end
 
 	--[[
@@ -1052,9 +1009,6 @@ skills = table{
 }:mapi(|cl| do
 	cl = Skill:subclass(cl)
 	if cl.subskills then
-		for i=1,#cl.subskills do
-			cl.subskills[i] = Skill:subclass(cl.subskills[i])
-		end
 		applyNamedFields(cl.subskills)
 	end
 	return cl

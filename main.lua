@@ -242,6 +242,15 @@ client vs server separation:
 draw() is run serverside, per-connection.
 --]]
 draw=|connID, ...|do
+	
+	-- resize ui 
+	-- fun fact, server handles rendering and streams down commands to render
+	-- so the ui needs update once here
+	-- it also means for native mode the clients native wont necessarily match the servers native
+	-- welp do this here to match its clients native mode
+	UI.size.y = UI.size.x / getAspectRatio()
+	UI.bbox.max:set(UI.size:unpack())
+
 	local client = clients[connID]
 	if not client then
 		trace'I LOST THE PLAYER'

@@ -11,6 +11,7 @@ assert.is(e.pos, vec3, "somehow this guy lost his position")
 assert.type(e.pos.x, 'number')
 assert.type(e.pos.y, 'number')
 assert.type(e.pos.y, 'number')
+-- still crashing ... is this a write oob memory error?
 		local eiz = math.floor(e.pos.z)
 		if math.floor(e.pos.x) == x
 		and math.floor(e.pos.y) == y
