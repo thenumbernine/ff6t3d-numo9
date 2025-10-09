@@ -111,7 +111,7 @@ function Calc:castSpell(targets, caster, spell, inmenu)
 	assert(targets)
 	assert(spell)
 	assert(caster)
-	trace('Calc:castSpell spell='..spell.name..' targets', table.unpack(table.mapi(targets, function(v) return v.sprite end)))
+trace('Calc:castSpell spell='..spell.name..' targets', table.mapi(targets, |v| v.anim?.name or 'nil'):unpack())
 	
 	local cost = caster:modifySpellCost(spell.cost)
 	trace('spell cost',cost)	
@@ -125,7 +125,7 @@ function Calc:castSpell(targets, caster, spell, inmenu)
 	end
 	
 	for _,target in ipairs(targets) do
-		trace('testing target '..target.sprite)
+		trace('testing target', target.anim?.name)
 		
 		local hit
 		if inmenu then

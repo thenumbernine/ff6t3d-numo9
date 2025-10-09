@@ -926,7 +926,7 @@ function Battle:entCanUseSkill(ent, actionName)
 end
 
 --[[
-returns a list of strings of names of all actions the unit can potentially use
+returns a list of all actions the unit can potentially use
 each has to be called by entCanUseSkill for whether or not it's usable
 --]]
 function Battle:entGetPotentialActions(ent)
@@ -945,8 +945,7 @@ function Battle:entGetPotentialActions(ent)
 	for _,skillField in ipairs(BattleEnt.skillFields) do
 		local skill = ent[skillField]
 		if skill then
-			-- if this has a serverside interactive function...
-			if skill.canAct then
+			if skill.performSkill then
 				usableSkills:insertUnique(skill)
 			end
 		end

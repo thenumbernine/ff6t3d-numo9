@@ -294,7 +294,7 @@ end
 --[[
 skill:
 	name = skill name,
-	type = 'passive' | 'active',
+	type = 'passive' | 'active', <- just says whether it equpis in skillCommand vs otherwise
 	job = the name of the job this skill is associated with.  required for subskills.  used to select which job skills table to refer to off of each ent.
 
 	subskills (optional) = table{
@@ -314,8 +314,6 @@ skill:
 	getAreaGenerator(args) = called externally by client for getting highlightable tiles
 
 	performSkill = what to do when the server performs the skill on a specific tile.
-
-	canAct = set this to true if this skill is performable via the "Act" menu
 
 	-- internal --
 
@@ -406,6 +404,11 @@ Skill.onChooseSubSkill = |:, subskill, args| do
 	if not self.subskills then
 		error("onChooseSubSkill not implemented for skill "..self.name)
 	end
+	
+trace('onChooseSubSkill')
+trace('skill=', args.skill?.name)
+trace('subskill=', args.subskill?.name)
+
 	args.doSkill{
 		ent = args.ent,
 		battle = args.battle,

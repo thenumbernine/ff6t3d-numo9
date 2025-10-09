@@ -378,8 +378,12 @@ Client.BattleWindow.refresh = |:|do
 					-- comes from skill:onClick
 					doSkill = |args|do
 						-- ironically this is just forwarded anways so... its in the scope above us.
+						args = table(args):setmetatable(nil)
 						local cancel = args.cancel
 						args.cancel = nil
+						args.ent = currentEnt
+						args.skill = skill	-- why isnt this saved?
+trace('Skill subskill', args.subskill?.name)
 
 						-- HERE clientBattleCurrentEntCalcActionRangeTiles
 						-- TODO pass it subskill, prompt client to choose that from a list if its availabe.
@@ -403,8 +407,6 @@ Client.BattleWindow.refresh = |:|do
 
 								-- forward all from doSkill
 								args = table(args):setmetatable(nil)
-								args.ent = currentEnt
-								args.skill = skill
 								args.tile = tile
 
 								-- TODO this was Battle:currentEntPerformAction

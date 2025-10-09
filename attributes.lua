@@ -18,9 +18,7 @@ local drawSprite = require 'sprites'.drawSprite
 
 Attribute = class()
 
-function Attribute.__tostring()
-	return '[Attribute:'..tostring(self.name)..']'
-end
+Attribute.__tostring = |:| '[Attribute:'..tostring(self.name)..']'
 
 -- seems simple enough.  I don't see why this isn't the default
 Attribute.__concat = string.concat
@@ -181,47 +179,45 @@ calc.lua
 
 attributeClasses = table{
 	{
-		name='Dark';
+		name='Dark',
 		-- TODO modify palette
-		modifyNonStaminaHitChanceReceived = function(self, args)
 			-- technically: 1st 1/4, 2nd 3/4
-			return math.floor(args.value * 3 / 8)
-		end;
+		modifyNonStaminaHitChanceReceived = |:, args| math.floor(args.value * 3 / 8),
 	},
 	{
-		name='Zombie';
+		name='Zombie',
 		-- TODO modify palette
-		canUseSkill = function(self, skill)
+		canUseSkill = |:, skill| do
 			if skill ~= skills.Fight then return false end
-		end;
-		countsTowardsLose = true;
-		chooseRandomAction = true;
-		modifyNonStaminaHitChanceReceived = function(self, args)
+		end,
+		countsTowardsLose = true,
+		chooseRandomAction = true,
+		modifyNonStaminaHitChanceReceived = |:, args| do
 			-- technically if any of Zombie, Confuse, Dark, Life3, and Slow
 			-- (after Dark has already once halved the hitChance
 			-- then subtract off a quarter from the hitchance's current value
 			return args.value - math.floor(args.value / 4)
-		end;
-		undead = true;
-		modifyDamageDealt = function(self, args)
+		end,
+		undead = true,
+		modifyDamageDealt = |:, args| do
 			if math.random(16) == 16 then
 				args.defender:setAttribute('Poison')
 			end
 			if math.random(16) == 16 then
 				args.defender:setAttribute('Dark')
 			end
-		end;
+		end,
 	},
 	{
-		name='Poison';
+		name='Poison',
 		-- TODO modify palette
-		init = function(self, ent)
+		init = |:, ent| do
 			self.counter = 0
-		end;
-		stepInWorld = function(ent)
+		end,
+		stepInWorld = |:, ent| do
 			calc:adjustPoints(ent, math.min(ent:stat'hpMax' / 32, ent.hp - 1) )
-		end;
-		battleTick = function(self, ent)
+		end,
+		battleTick = |:, ent| do
 			if math.random(8) == 8 then
 				local dmg = math.min(255, math.floor(ent:stat'hpMax' * ent:stat'stamina' / 1024) + 2)
 				dmg = math.floor(dmg * math.random(224, 255) / 256)
@@ -229,36 +225,34 @@ attributeClasses = table{
 				calc:adjustPoints(ent, 2^self.counter * dmg )
 				self.counter = math.min(self.counter + 1, 3)
 			end
-		end;
-		modifyNonStaminaHitChanceReceived = function(self, args)
-			return args.value + math.floor(args.value / 4)
-		end;
+		end,
+		modifyNonStaminaHitChanceReceived = |:, args| args.value + math.floor(args.value / 4),
 	},
 	{
-		name='Clear';
+		name='Clear',
 		-- TODO modify palette
-		modifyHitChanceReceived = function(self, args)
+		modifyHitChanceReceived = |:, args| do
 			if args.weapon or (args.spell and args.spell.physical) then return false end
 			if args.spell and not args.spell.physical then return true end
-		end;
-		modifyDamageReceived = function(self, args)
+		end,
+		modifyDamageReceived = |:, args| do
 			args.ent:removeAttribute(self)
-		end;
+		end,
 	},
 	{
-		name='Imp';
-		drawSprite = function(self, fv)
+		name='Imp',
+		drawSprite = |:, fv| do
 			fv.animName = 'Imp'
-		end;
-		canUseSkill = function(self, skill)
+		end,
+		canUseSkill = |:, skill| do
 			if skill ~= skills.Fight
 			and skill ~= skills.Magic
 			and skill ~= skills.Item
 			then return false
 			end
-		end;
-		canUseSpell = function(self, spell) return spell.name == 'Imp' end;
-		modifyStat = function(self, args)
+		end,
+		canUseSpell = |:, spell| spell.name == 'Imp',
+		modifyStat = |:, args| do
 			local ent = args.ent
 			-- TODO - same with physDefense?
 			if args.field == 'physPower' then
@@ -268,56 +262,50 @@ attributeClasses = table{
 				end
 				return 1
 			end
-		end;
+		end,
 
 	},
 	{
-		name='Petrify';
-		priority = 3;
-		init = function(self, ent)
+		name='Petrify',
+		priority = 3,
+		init = |:, ent| do
 			self.seq = ent.seq
-		end;
-		drawSprite = function(self, fv)
+		end,
+		drawSprite = |:, fv| do
 			fv.seqName = self.seq
 			return true		-- override all others
-		end;
-		stopChargeTimer = true;
-		battleTick = function(self, ent)
-			return true
-		end;
-		modifyNonStaminaHitChanceReceived = function(self, args)
-			return true
-		end;
-		countsTowardsLose = true;
+		end,
+		stopChargeTimer = true,
+		battleTick = |:, ent| true,
+		modifyNonStaminaHitChanceReceived = |:, args| true,
+		countsTowardsLose = true,
 		-- originally occurs just before element influence
 		-- atm its below, which causes it to miss out on double-to-weak-elements
-		modifyDamageReceived = function(self, args)
-			if args.value > 0 then return 1 end
-		end;
+		modifyDamageReceived = |:, args| args.value > 0 and 1 or nil,
 	},
 	{
-		name = 'Condemned';
-		init = function(self, ent)
+		name = 'Condemned',
+		init = |:, ent| do
 			self.counter = 15
 			-- math.max(79 - math.random(inflicter.level, 2 * inflicter.level - 1), 20)
-		end;
-		drawBillboard = function(self, fv)
+		end,
+		drawBillboard = |:, fv| do
 			-- TODO draw countdown
-		end;
-		battleTick = function(self, ent)
-			self.counter = self.counter - 1
+		end,
+		battleTick = |:, ent| do
+			self.counter -= 1
 			if self.counter <= 0 then
 				ent:removeAttribute(self)
 				calc:doomUnit(ent)
 			end
-		end;
+		end,
 	},
 	{
-		name='Image';
-		drawBillboard = function(self, fv)
+		name='Image',
+		drawBillboard = |:, fv| do
 			-- TODO draw copies
-		end;
-		modifyNonStaminaHitChanceReceived = function(self, args)
+		end,
+		modifyNonStaminaHitChanceReceived = |:, args| do
 			-- TODO - let hitchance-255 attacks hit.
 			-- this is tested just below this callback ... but i don't want to add yet another
 			if args.value < 255 then
@@ -328,36 +316,36 @@ attributeClasses = table{
 					return false
 				end
 			end
-		end;
+		end,
 	},
 	{
-		name='Mute';
-		drawBillboard = function(self, fv)
+		name='Mute',
+		drawBillboard = |:, fv| do
 			-- TODO draw mute bubble
-		end;
-		canUseSkill = function(self, skill)
+		end,
+		canUseSkill = |:, skill| do
 			if skill == skills.Magic then return false end
-		end;
+		end,
 	},
 	{
-		name='Berzerk';
+		name='Berzerk',
 		-- TODO shift palette
-		modifyStat = function(self, args)
+		modifyStat = |:, args| do
 			if args.field == 'physPower' then return math.floor(args.value * 1.5) end
-		end;
-		canUseSkill = function(self, skill)
+		end,
+		canUseSkill = |:, skill| do
 			if skill ~= skills.Fight then return false end
-		end;
-		chooseRandomAction = true;
-		modifyDamageDealt = function(self, args)
+		end,
+		chooseRandomAction = true,
+		modifyDamageDealt = |:, args| do
 			if not args.spell or args.spell.physical then
 				return args.value + math.floor(args.baseValue / 2)
 			end
-		end;
+		end,
 	},
 	{
-		name='Confuse';
-		drawSprite = function(self, fv)
+		name='Confuse',
+		drawSprite = |:, fv| do
 			local t = time()
 			fv.dirIndex = math.floor(t % 4)
 			if math.floor(t * 2) % 2 == 1 then
@@ -365,40 +353,36 @@ attributeClasses = table{
 			else
 				fv.seqName = 'handsup'
 			end
-		end;
-		chooseRandomAction = true;
-		modifyNonStaminaHitChanceReceived = function(self, args)
-			return args.value - math.floor(args.value / 4)
-		end;
-		modifyDamageReceived = function(self, args)
+		end,
+		chooseRandomAction = true,
+		modifyNonStaminaHitChanceReceived = |:, args| args.value - math.floor(args.value / 4),
+		modifyDamageReceived = |:, args| do
 			-- TODO this method was being called as if it were an error callback...
 			args.ent:removeAttribute(self)
-		end;
+		end,
 	},
 	{
-		name='Seizure';
-		stepInWorld = function(ent)
+		name='Seizure',
+		stepInWorld = |:, ent| do
 			calc:adjustPoints(ent, math.min(ent:stat'hpMax' / 32, ent.hp - 1) )
-		end;
-		battleTick = function(self, ent)
+		end,
+		battleTick = |:, ent| do
 			if math.random(4) == 4 then
 				local dmg = math.min(255, math.floor(ent:stat'hpMax' * ent:stat'stamina' / 1024) + 2)
 				dmg = math.floor(dmg * math.random(224, 255) / 256)
 				if not unitIsMonster then dmg = math.floor(dmg / 2) end
 				calc:adjustPoints(ent, dmg)
 			end
-		end;
-		modifyNonStaminaHitChanceReceived = function(self, args)
-			return args.value + math.floor(args.value / 4)
-		end;
+		end,
+		modifyNonStaminaHitChanceReceived = |:, args| args.value + math.floor(args.value / 4),
 	},
 	{
-		name='Sleep';
+		name='Sleep',
 		-- draw some zzzs
-		init = function(self, ent)
+		init = |:, ent| do
 			self.counter = 18
-		end;
-		drawBillboard = function(self, args)
+		end,
+		drawBillboard = |:, args| do
 			local client = args!.client
 			local view = client.view
 			matpush()
@@ -414,154 +398,138 @@ attributeClasses = table{
 
 			drawTextWithBorder('zzz', nil, nil, .5, .5)
 			matpop()
-		end;
-		stopChargeTimer = true;
-		battleTick = function(self, ent)
-			self.counter = self.counter - 1
+		end,
+		stopChargeTimer = true,
+		battleTick = |:, ent| do
+			self.counter -= 1
 			if self.counter <= 0 then ent:removeAttribute(self) end
-		end;
-		modifyNonStaminaHitChanceReceived = function(self, args)
-			return true
-		end;
-		modifyDamageReceived = function(self, args)
+		end,
+		modifyNonStaminaHitChanceReceived = |:, args| true,
+		modifyDamageReceived = |:, args| do
 			args.ent:removeAttribute(self)
-		end;
+		end,
 	},
 	{
-		name='Regen';
-		battleTick = function(self, ent)
+		name='Regen',
+		battleTick = |:, ent| do
 			if math.random(4) == 4 then
 				local gain = math.min(math.floor(ent:stat'hpMax' * ent:stat'stamina' / 1024) + 2, 255)
 				gain = math.floor(gain * math.random(224,255) / 256)
 				calc:adjustPoints(ent, -gain)
 			end
-		end;
+		end,
 	},
 	{
-		name='Slow';
-		hiliteColor={1,1,1};
-		modifySpeedScale = function(self, args)
-			return args.value / 2
-		end;
-		modifyNonStaminaHitChanceReceived = function(self, args)
-			return args.value - math.floor(args.value / 4)
-		end;
+		name='Slow',
+		hiliteColor={1,1,1},
+		modifySpeedScale = |:, args| args.value / 2,
+		modifyNonStaminaHitChanceReceived = |:, args| args.value - math.floor(args.value / 4),
 	},
 	{
-		name='Haste';
-		hiliteColor={1,0,0};
-		priority = 1;
-		modifySpeedScale = function(self, args)
-			return args.value + 30
-		end;
-		modifyNonStaminaHitChanceReceived = function(self, args)
-			return args.value + math.floor(args.value / 4)
-		end;
+		name='Haste',
+		hiliteColor={1,0,0},
+		priority = 1,
+		modifySpeedScale = |:, args| args.value + 30,
+		modifyNonStaminaHitChanceReceived = |:, args| args.value + math.floor(args.value / 4),
 	},
 	{
-		name='Stop';
-		hiliteColor={1,.5,.5};
-		priority = 2;
-		init = function(self, ent)
+		name='Stop',
+		hiliteColor={1,.5,.5},
+		priority = 2,
+		init = |:, ent| do
 			self.counter = 18
-		end;
-		stopChargeTimer = true;
-		battleTick = function(self, ent)
-			self.counter = self.counter - 1
+		end,
+		stopChargeTimer = true,
+		battleTick = |:, ent| do
+			self.counter -= 1
 			if self.counter <= 0 then ent:removeAttribute(self) end
 			return true	-- opt out early from resolving other attributes
-		end;
-		modifyNonStaminaHitChanceReceived = function(self, args)
-			return true
-		end;
+		end,
+		modifyNonStaminaHitChanceReceived = |:, args| true,
 	},
 	{
-		name = 'Safe';
-		hiliteColor = {0,1,0};
-		modifyDamageReceived = function(self, args)
+		name = 'Safe',
+		hiliteColor = {0,1,0},
+		modifyDamageReceived = |:, args| do
 			if args.weapon or (args.spell and args.spell.physical)
 			and args.value > 0
 			then
 				return math.floor(args.value * 170 / 256) + 1
 			end
-		end;
+		end,
 	},
 	{
-		name = 'Shell';
-		hiliteColor = {1,1,0};
-		modifyDamageReceived = function(self, args)
+		name = 'Shell',
+		hiliteColor = {1,1,0},
+		modifyDamageReceived = |:, args| do
 			if not (args.weapon or (args.spell and args.spell.physical))
 			and args.value > 0
 			then
 				return math.floor(args.value * 170 / 256) + 1
 			end
-		end;
+		end,
 	},
 	{
-		name='Reflect';
-		hiliteColor={0,0,1};
-		init = function(self, ent)
+		name='Reflect',
+		hiliteColor={0,0,1},
+		init = |:, ent| do
 			self.counter = 26
-		end;
-		battleTick = function(self, ent)
-			self.counter = self.counter - 1
+		end,
+		battleTick = |:, ent| do
+			self.counter -= 1
 			if self.counter <= 0 then ent:removeAttribute(self) end
-		end;
+		end,
 	},
 	{
-		name='Freeze';
+		name='Freeze',
 		-- TODO shift palette
-		init = function(self, ent)
+		init = |:, ent| do
 			self.counter = 34
-		end;
-		stopChargeTimer = true;
-		battleTick = function(self, ent)
-			self.counter = self.counter - 1
+		end,
+		stopChargeTimer = true,
+		battleTick = |:, ent| do
+			self.counter -= 1
 			if self.counter <= 0 then ent:removeAttribute(self) end
-		end;
-		modifyNonStaminaHitChanceReceived = function(self, args)
-			return true
-		end;
-		modifyDamageReceived = function(self, args)
+		end,
+		modifyNonStaminaHitChanceReceived = |:, args| true,
+		modifyDamageReceived = |:, args| do
 			if args.attackElements then
 				if table.find(args.attackElements, 'fire') then
 					args.ent:removeAttribute(self)
 				end
 			end
-		end;
+		end,
 	},
 	{
-		name='Reraise';	--life3
-		modifyNonStaminaHitChanceReceived = function(self, args)
-			return args.value - math.floor(args.value / 4)
-		end;
-		entDied = function(self, ent)
+		name='Reraise',	--life3
+		modifyNonStaminaHitChanceReceived = |:, args| args.value - math.floor(args.value / 4),
+		entDied = |:, ent| do
 			ent.hp = math.floor(ent:stat'hpMax' / 16)
 			ent:removeAttribute(self)
-		end;
+		end,
 	},
 	{
-		name='Float';
+		name='Float',
 		-- draw last ... so we can draw our z-offset'd sprite and opt out early.  but honestly,
 		--  something might opt out early. what i need is a draw offset modifier ...
 		-- likewise for image, we don't want two copies of the sprite ... we want two copies of whatever was rendered
 		--	so to do that correctly, we'd have a sprite looping mechanism or separate function that could be called ...
 		-- self-modifying code? =)
-		priority = 10;	-- affects billboard offset before all
+		priority = 10,	-- affects billboard offset before all
 		-- draw() draw sprite with z+1 and a drop shadow end
-		modifyHitChanceReceived = function(self, args)
+		modifyHitChanceReceived = |:, args| do
 			-- TODO - calc this before modifyHitChanceReceived() or modifyDamageReceived(), give them both (and this) access...
 			local attackElements = (args.weapon and args.weapon.elementsDamage) or (args.spell and args.spell.elements)
 			if attackElements and table.find(attackElements, 'earth') then
 				return false
 			end
-		end;
+		end,
 	},
 	{
-		name='Charm';
-		modifyDamageReceived = function(self, args)
+		name='Charm',
+		modifyDamageReceived = |:, args| do
 			args.ent:removeAttribute(self)
-		end;
+		end,
 	},
 
 
@@ -570,11 +538,11 @@ attributeClasses = table{
 		-- active
 
 	{
-		name = 'Morph';
-		drawSprite = function(self, fv)
+		name = 'Morph',
+		drawSprite = |:, fv| do
 			fv.animName = 'morphedTerra'	-- TODO use a shader instead
-		end;
-		modifyStat = function(self, args)
+		end,
+		modifyStat = |:, args| do
 			if args.field == 'physPower'
 			or args.field == 'magicPower'
 			or args.field == 'physDefense'
@@ -582,24 +550,18 @@ attributeClasses = table{
 			then
 				return math.floor(args.value * 1.5)
 			end
-		end;
+		end,
 	},
 	{
-		name = 'Jumping';
-		drawBillboard = function(self, fv) return true end;
-		modifyHitChanceReceived = function(self, args)
-			return false
-		end;
-		modifyDamageDealt = function(self, args)
-			return args.value + math.floor(args.value / 2)
-		end;
-		modifyDamageReceived = function(self, args)
-			return false
-		end;
+		name = 'Jumping',
+		drawBillboard = |:, fv| true,
+		modifyHitChanceReceived = |:, args| false,
+		modifyDamageDealt = |:, args| args.value + math.floor(args.value / 2),
+		modifyDamageReceived = |:, args| false,
 	},
 	{
-		name = 'Runic';
-		performActionPreResponse = function(self, args)
+		name = 'Runic',
+		performActionPreResponse = |:, args| do
 			local response
 			local remove
 			-- if the Runic'er is using a new skill ...
@@ -626,14 +588,14 @@ attributeClasses = table{
 				args.ent:removeAttribute(self)
 			end
 			return response
-		end;
+		end,
 	},
 
 		-- passive actions
 
 	{
-		name = 'TwoSwords';
-		modifyDamageDealt = function(self, args)
+		name = 'TwoSwords',
+		modifyDamageDealt = |:, args| do
 			if not args.spell then
 				local equipHandCount = 0
 				local equipHandFields = {'equipLHand', 'equipRHand'}
@@ -644,59 +606,53 @@ attributeClasses = table{
 					return math.ceil(args.value * 3 / 4)
 				end
 			end
-		end;
+		end,
 	},
 	{
-		name = 'SpellsCostHalf';
-		modifySpellCost = function(self, args)
-			return args.value - math.floor(args.value / 2);
-		end;
+		name = 'SpellsCostHalf',
+		modifySpellCost = |:, args| args.value - math.floor(args.value / 2),
 	},
 	{
-		name = 'SpellsCostOne';
-		modifySpellCost = function(self, args)
-			if args.value > 1 then return 1 end
-		end;
+		name = 'SpellsCostOne',
+		modifySpellCost = |:, args| args.value > 1 and 1 or nil,
 	},
 	{
-		name = 'RaiseStealRate';
-		modifyStealRate = function(self, args)
-			return args.value * 2
-		end;
+		name = 'RaiseStealRate',
+		modifyStealRate = |:, args| args.value * 2,
 	},
 	{
-		name = 'RaiseMagicDamage';
-		modifyDamageDealt = function(self, args)
+		name = 'RaiseMagicDamage',
+		modifyDamageDealt = |:, args| do
 			if args.spell and not args.spell.physical then
 				return args.value + math.floor(args.baseValue / 4)
 			end
-		end;
+		end,
 	},
 	{
-		name = 'RaisePhysDamage';
-		modifyDamageDealt = function(self, attacker, damage, baseDamage, defender)
+		name = 'RaisePhysDamage',
+		modifyDamageDealt = |:, attacker, damage, baseDamage, defender| do
 			if not args.spell or args.spell.physical then
 				return args.value + math.floor(args.baseValue / 4)
 			end
-		end;
+		end,
 	},
 	{
-		name = 'SniperSight';
-		modifyNonStaminaHitChanceDealt = function(self, args)
+		name = 'SniperSight',
+		modifyNonStaminaHitChanceDealt = |:, args| do
 			if not args.spell or args.spell.physical then return true end
-		end;
+		end,
 	},
 	{
-		name = 'RaiseVigor';
-		modifyStat = function(self, args)
+		name = 'RaiseVigor',
+		modifyStat = |:, args| do
 			if args.field == 'vigor' then
 				return math.floor(args.value * 1.5)
 			end
-		end;
+		end,
 	},
 	{
-		name = 'Counter';
-		actOnHit = function(self, args)
+		name = 'Counter',
+		actOnHit = |:, args| do
 			-- if we got dealt physical damage ...
 			-- and we're standing next to the attacker ...
 			if args.actingEnt.tookDamage
@@ -705,11 +661,11 @@ attributeClasses = table{
 			then
 				args.battle:attackTile(args.ent, {pos=args.actingEnt.pos})
 			end
-		end;
+		end,
 	},
 	{
-		name = 'KnightRider';
-		adjustPointsResponse = function(self, ent, args)
+		name = 'KnightRider',
+		adjustPointsResponse = |:, ent, args| do
 			-- if the skill targets an ally that has low life
 			-- then switch places with the target ...
 			-- this means pulling the area from the skill ... but that means recalculating the area too, right?
@@ -731,7 +687,7 @@ attributeClasses = table{
 					args.affectsMP,
 					args.givesLife)
 			end
-		end;
+		end,
 	},
 
 --[[
