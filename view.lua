@@ -43,12 +43,14 @@ View.setup=|:|do
 	
 	-- view transform
 	matlookat(
-		viewX, viewY, viewZ,
-		viewX + fwdx * math.sin(math.rad(self.tiltUpAngle)),
-		viewY + fwdy * math.sin(math.rad(self.tiltUpAngle)),
-		viewZ - math.cos(math.rad(self.tiltUpAngle)),	-- TODO pick a 60' slope to match above
+		0, 0, 0,
+		fwdx * math.sin(math.rad(self.tiltUpAngle)),
+		fwdy * math.sin(math.rad(self.tiltUpAngle)),
+		-math.cos(math.rad(self.tiltUpAngle)),	-- TODO pick a 60' slope to match above
 		0, 0, 1
 	)
+	--TODO convert this into mat on view
+	mattrans(-viewX, -viewY, -viewZ, 1)
 end
 
 -- used for drawing borders around battles etc

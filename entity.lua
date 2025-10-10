@@ -423,7 +423,7 @@ end
 		matpush()
 		
 		matrot(math.rad(view.angle + 90), 0, 0, 1)
-		matrot(math.rad(-60), 1, 0, 0)
+		matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
 		
 		local gauge = self.chargeTime / defs.battleChargeTimeMax
 		mattrans(-.5 * gauge, 0, 2/16)
@@ -451,7 +451,7 @@ end
 		local spriteHeight = frame.spriteHeight
 
 		matrot(math.rad(view.angle + 90), 0, 0, 1)
-		matrot(math.rad(-60), 1, 0, 0)
+		matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
 
 		-- left should be left
 		-- but because i flipped the coordinate system from left-hand to right-hand
@@ -519,7 +519,7 @@ TextObj.draw = |:, client|do
 
 	-- align to camera
 	matrot(math.rad(view.angle + 90), 0, 0, 1)
-	matrot(math.rad(-60), 1, 0, 0)
+	matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
 	-- move towards camera  abit
 	matscale(-1/16, 1/16, 1/16)	-- why -x?
 	mattrans(-self.width * .5, -4, 4)
