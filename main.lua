@@ -156,8 +156,8 @@ game = {
 ents = table()
 battles = table()
 
---scene = scene_1
-scene = scene_2
+scene = scene_1		-- mess around thamasa
+--scene = scene_2	-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
 scene:start()
 
 clients={}	-- key = connID

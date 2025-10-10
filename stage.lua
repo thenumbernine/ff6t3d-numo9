@@ -28,7 +28,9 @@ Stage.getBlock = |:, x, y, z|
 -- TODO defaults for oob blocks?
 Stage.getBlockType = |:, x, y, z| do
 	local block = self:getBlock(x, y, z)
-	if block & 0x7ffffff == 0x80e then	-- mesh & tex = tree top
+	if block & 0x7ffffff == 0x80e 	-- mesh & tex = billboard quad tree top
+	or block & 0x7ffffff == 0x3c0e	-- mesh & tex = plus-quad tree top
+	then
 		return blockTypes.treeTop
 	end
 	return blockTypes[block] or blockTypes.wall
