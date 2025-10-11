@@ -733,7 +733,7 @@ function Calc:adjustPoints(defender, dmg, affectsMP, givesLife)
 			threads:add(function()
 				-- or shake while you do that too or something?
 				if defender.battle then	-- TODO - battle is going away by this point...
-					defender.battle:runAnimation(defender, 'pain')
+					defender:runAnim'pain'
 					defender.seq = lastSeq
 					defender.frameIndex = lastFrame
 				end
