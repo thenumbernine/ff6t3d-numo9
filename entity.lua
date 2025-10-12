@@ -484,7 +484,7 @@ local drawTextWithBorder = |str, color, borderColor, scaleX, scaleY| do
 
 	local width = text(str, 0, 0, color, colors.clear, scaleX, scaleY)
 
-	poke(ramaddr'useHardwareLighting', 1)
+	poke(ramaddr'useHardwareLighting', useHardwareLighting)
 
 	return width
 end

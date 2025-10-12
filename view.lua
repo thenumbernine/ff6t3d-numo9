@@ -55,6 +55,8 @@ end
 
 -- used for drawing borders around battles etc
 View.drawBorder=|:,b|do
+	poke(ramaddr'useHardwareLighting', 0)
+
 	matpush()
 	for i=0,stage.size.z do
 		mattrans(0,0,1)
@@ -67,4 +69,6 @@ View.drawBorder=|:,b|do
 		)
 	end
 	matpop()
+
+	poke(ramaddr'useHardwareLighting', useHardwareLighting)
 end

@@ -1404,11 +1404,13 @@ Client.render = |:|do
 	matortho(0, screenWidth, screenHeight, 0)
 	
 	scene:drawBackground(screenWidth, screenHeight)
-	cls(nil, true)
 
 	-- turn on lighting for view setup & drawing the illuminated scene.
 	-- now our next viewMatrix is our permanent viewMatrix for lighting for the rest of this scene.
 	poke(ramaddr'useHardwareLighting', useHardwareLighting)
+
+	-- make sure to cls(nil, true) aka cls-depth, inside your useHardwareLighting block, so that we clear the lightmap depth as well.
+	cls(nil, true)
 
 	-- TODO change input to 3D
 	do
