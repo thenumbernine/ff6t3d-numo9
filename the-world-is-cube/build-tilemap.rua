@@ -1,0 +1,21 @@
+#!/usr/bin/env rua
+
+local Image = require 'image'
+
+local map = assert(fromlua((assert(path'wob/map.lua':read()))))
+local dstImg = Image(#map[1], #map, 3, 'uint8_t')
+
+for y,row in ipairs(map) do
+	for x,val in ipairs(row) do
+		-- minus 1 because quantize-tiles outputs names 1-based (hmm will i change that?)
+		val -= 1
+		local p = dstImg.buffer + 3 * ((x-1) + dstImg.width * (y-1))
+		local vx = val & 0xf
+		local vy = val >> 4
+		local tileIndex = (vx << 1) | (vy << 6)	-- convert from 8x8 tiled to 16x16 tiled
+		p[0] = tileIndex & 0xff	-- luajit will & itself right, for uint8 assignment, right?
+		p[1] = (tileIndex >> 8) & 0xff
+		p[2] = 0
+	end
+end
+dstImg:save'wob-tilemap.png'

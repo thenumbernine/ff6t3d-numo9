@@ -1,0 +1,78 @@
+#!/usr/bin/env rua
+local vector = require 'ffi.cpp.vector-lua'
+require 'vec-ffi'
+
+local Image = require 'image'
+
+local tilemap = Image'wob-tilemap.png'
+
+local size = vec3i(144, 144, 144)
+local dstVox = vector('uint32_t', size:volume() + 3)
+assert.eq(#dstVox, size:volume() + 3)	-- cuz i forget my ctor args
+dstVox.v[0], dstVox.v[1], dstVox.v[2] = size:unpack()
+local voxptr = dstVox.v + 3
+-- init to zero, mesh 0 = cube, tile 0 = sea
+ffi.fill(voxptr, ffi.sizeof'uint32_t' * size:volume())
+
+-- ok now copy dif continent regions to dif sides
+for regionIndex,region in ipairs{
+
+	-- south continent will go on the side
+	{
+		x = 53, y = 136, w = 144, h = 110,
+		dst = |i,j| (size.x-1, i, size.z-1-j),	-- x+ face
+	},
+
+-- [[
+-- west continent but with opera house folded into south
+-- leaves east continent needing to be folded south right at the veldt or so
+-- or you can move the east continent up and screw up the connection point of the two (which nobody uses anyways)
+	{
+		x = 2, y = 1, w = 144, h = 144,
+		dst = |i,j| (0,size.y-1-i,size.z-1-j),					-- x- face
+	},
+-- west continent opera house gets folded south
+	{
+		x = 32, y = 145, w = 18, h = 15,
+		dst = |i,j| (j+1,size.y-1-(i+30),0),					-- z- face
+	},
+-- east continent even with it, but veldt gets folded south
+	{
+		x = 146, y = 1, w = 108, h = 144,
+		dst = |i,j| (i,0,size.z-1-j),					-- y- face
+	},
+-- east continent half that gets folded down ...
+	{
+		x = 146, y = 145, w = 108, h = 15,
+		dst = |i,j| (i,j+1,0),			-- z- face
+	},
+--]]
+--[[ west continent but with dragon head folded into north
+-- but nothing is up there anyways
+-- leaves east continent aligning well
+	{
+		x = 2, y = 16, w = 144, h = 144,
+	},
+--]]
+} do
+	print("gen region", regionIndex)
+	for j=0,region.h-1 do
+		for i=0,region.w-1 do
+			local srci = i + region.x
+			local srcj = j + region.y
+			assert.le(0, srci)	assert.lt(srci, tilemap.width)
+			assert.le(0, srcj)	assert.lt(srcj, tilemap.height)
+			local srcptr = tilemap.buffer + 3 * (srci + tilemap.width * srcj)
+			local srctile = ffi.cast('uint16_t*', srcptr)[0]
+
+			local x,y,z = region.dst(i,j)
+			assert.le(0, x)	assert.lt(x, size.x)
+			assert.le(0, y)	assert.lt(y, size.y)
+			assert.le(0, z)	assert.lt(z, size.z)
+
+			voxptr[x + size.x * (y + size.y * z)] = srctile
+		end
+	end
+end
+
+path'wob-voxelmap.vox':write(dstVox:dataToStr())
