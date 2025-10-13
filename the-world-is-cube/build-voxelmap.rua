@@ -2,9 +2,19 @@
 local vector = require 'ffi.cpp.vector-lua'
 require 'vec-ffi'
 
+local uint16_t_p = ffi.typeof'uint16_t*'
+
+local touv = |t| ((t&0x1f)>>1, ((t>>5)&0x1f)>>1)
+
 local Image = require 'image'
 
 local tilemap = Image'wob-tilemap.png'
+local readTile = |srci,srcj| do
+	assert.le(0, srci)	assert.lt(srci, tilemap.width)
+	assert.le(0, srcj)	assert.lt(srcj, tilemap.height)
+	local srcptr = tilemap.buffer + 3 * (srci + tilemap.width * srcj)
+	return ffi.cast(uint16_t_p, srcptr)[0]
+end
 
 local size = vec3i(144, 144, 144)
 local dstVox = vector('uint32_t', size:volume() + 3)
@@ -20,31 +30,43 @@ for regionIndex,region in ipairs{
 	-- south continent will go on the side
 	{
 		x = 53, y = 136, w = 144, h = 110,
-		dst = |i,j| (size.x-1, i, size.z-1-j),	-- x+ face
+		dst = |i,j| (size.x-1, i, size.z-1-(j+17)),	-- x+ face
 	},
+	-- TODO copy water over the corner of veldt that shows up here
 
 -- [[
 -- west continent but with opera house folded into south
 -- leaves east continent needing to be folded south right at the veldt or so
 -- or you can move the east continent up and screw up the connection point of the two (which nobody uses anyways)
 	{
-		x = 2, y = 1, w = 144, h = 144,
-		dst = |i,j| (0,size.y-1-i,size.z-1-j),					-- x- face
+		x = 2, y = 1, w = 142, h = 142,	-- exclude right edge
+		dst = |i,j| (0,size.y-1-(i+1),size.z-1-(j+1)),					-- x- face
 	},
 -- west continent opera house gets folded south
 	{
-		x = 32, y = 145, w = 18, h = 15,
-		dst = |i,j| (j+1,size.y-1-(i+30),0),					-- z- face
+		x = 2, y = 143, w = 48, h = 17,
+		dst = |i,j| (j+1,size.y-1-(i+1),0),					-- z- face
+		rot = 3,
+	},
+-- east edge will need custom mesh-voxels to properly have texcoords on both sides ... hmm ...
+	{
+		x = 145, y = 1, w = 1, h = 142,
+		dst = |i,j| (0,0,size.z-1-j, 0x14e),	-- x- face
 	},
 -- east continent even with it, but veldt gets folded south
 	{
-		x = 146, y = 1, w = 108, h = 144,
-		dst = |i,j| (i,0,size.z-1-j),					-- y- face
+		x = 144, y = 1, w = 108, h = 142,
+		dst = |i,j| (i+1,0,size.z-1-(j+1)),					-- y- face
+	},
+-- east continent south edge custom voxels
+	{
+		x = 145, y = 1, w = 108, h = 142,
+		dst = |i,j| (i+1,0,0, 0x14e),
 	},
 -- east continent half that gets folded down ...
 	{
-		x = 146, y = 145, w = 108, h = 15,
-		dst = |i,j| (i,j+1,0),			-- z- face
+		x = 144, y = 143, w = 108, h = 17,
+		dst = |i,j| (i+1,j+1,0),			-- z- face
 	},
 --]]
 --[[ west continent but with dragon head folded into north
@@ -60,17 +82,16 @@ for regionIndex,region in ipairs{
 		for i=0,region.w-1 do
 			local srci = i + region.x
 			local srcj = j + region.y
-			assert.le(0, srci)	assert.lt(srci, tilemap.width)
-			assert.le(0, srcj)	assert.lt(srcj, tilemap.height)
-			local srcptr = tilemap.buffer + 3 * (srci + tilemap.width * srcj)
-			local srctile = ffi.cast('uint16_t*', srcptr)[0]
+			local srctile = readTile(srci, srcj)
 
-			local x,y,z = region.dst(i,j)
+			local x,y,z, vox = region.dst(i,j, srci, srcj)
 			assert.le(0, x)	assert.lt(x, size.x)
 			assert.le(0, y)	assert.lt(y, size.y)
 			assert.le(0, z)	assert.lt(z, size.z)
 
-			voxptr[x + size.x * (y + size.y * z)] = srctile
+			vox = vox or srctile | ((region.rot or 0) << 27)
+
+			voxptr[x + size.x * (y + size.y * z)] = vox
 		end
 	end
 end
