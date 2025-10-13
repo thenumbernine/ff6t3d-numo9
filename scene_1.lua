@@ -91,6 +91,23 @@ scene_1.startClient = |:, client| do
 		job = table.pickRandom(jobs),
 	}
 
+	--[[ test billboard text
+	fork(||do
+		local lastTime = time() // 1
+		while true do
+			flip()
+			local thisTime = time() // 1
+			if thisTime ~= lastTime then
+				lastTime = thisTime
+				TextObj{
+					text = 'testing',
+					pos = player.pos,
+				}
+			end
+		end
+	end)
+--]]
+
 	assert.eq(player, player.army.leader)
 trace('created player with sprite', player.anim.name)
 end

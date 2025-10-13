@@ -391,7 +391,7 @@ attributeClasses = table{
 			-- also in TextObj.draw			
 			-- align to camera
 			matrot(math.rad(view.angle + 90), 0, 0, 1)
-			matrot(math.rad(-60), 1, 0, 0)
+			matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
 			-- move towards camera  abit
 			matscale(-1/16, 1/16, 1/16)	-- why -x?
 			mattrans(-self.width * .5, -4, 4)

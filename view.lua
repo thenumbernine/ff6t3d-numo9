@@ -42,13 +42,9 @@ View.setup=|:|do
 	)
 	
 	-- view transform
-	matlookat(
-		0, 0, 0,
-		fwdx * math.sin(math.rad(self.tiltUpAngle)),
-		fwdy * math.sin(math.rad(self.tiltUpAngle)),
-		-math.cos(math.rad(self.tiltUpAngle)),	-- TODO pick a 60' slope to match above
-		0, 0, 1
-	)
+	matrot(-math.rad(self.tiltUpAngle), 1, 0, 0, 1)
+	matrot(-math.rad(self.angle - 90), 0, 0, 1, 1)
+
 	--TODO convert this into mat on view
 	mattrans(-viewX, -viewY, -viewZ, 1)
 end
