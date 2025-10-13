@@ -58,6 +58,11 @@ threads = {
 }
 fork = |...| threads:add(...)
 
+sleep = |dt| do
+	local endTime = time() + dt
+	repeat flip() until time() >= endTime
+end
+
 --mode(42)	-- 16:9 480x270x8bpp-indexed
 mode(255)	-- native-resolution mode
 --local screenSize = vec2(480, 270)

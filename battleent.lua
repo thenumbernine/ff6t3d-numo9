@@ -187,7 +187,7 @@ end
 BattleEnt.init = |:,args|do
 	self.gender = args.gender or BattleEnt.genders:pickRandom()
 
---[=[	
+--[=[
 	if self.speciesType then
 		for _,baseField in ipairs(self.statFields) do
 			local field = baseField..'Range'
@@ -208,15 +208,15 @@ BattleEnt.init = |:,args|do
 	self:setAttributes(args.attributes)
 
 	for _,field in ipairs(self.statFields) do
---trace('testing field', field)		
-		if field ~= 'level' 
-		and field ~= 'exp' 
-		and field ~= 'expForLevelUp' 
+--trace('testing field', field)
+		if field ~= 'level'
+		and field ~= 'exp'
+		and field ~= 'expForLevelUp'
 		then
 			if args[field] then
 				self[field] = args[field]
 			end
---trace('field is', self[field])			
+--trace('field is', self[field])
 			if not self[field] then
 --trace("didn't get a base value for field "..field)
 				self[field] = 0
@@ -347,7 +347,7 @@ BattleEnt.getStatAccumNumber = |:, fv| do
 	or (fv.equipField == 'equipRHand' and fv.equip.type == 'weapon')
 	then
 		fv.foundHandEquip = true
-	end	
+	end
 end
 
 -- by default stats init at zero and accumulate with +
@@ -394,7 +394,7 @@ BattleEnt.getStatPostAccum = |:, fv| do
 	-- special case for these fields, which are numbers:
 	-- taking this out -- should already be done in ctor
 	-- if table.find(self.statFields, statField) then value = value or 0 end
-	
+
 	-- special case: +10 phys power for no weapon
 	if not fv.foundHandEquip then
 		if fv.statField == 'physPower' then
@@ -416,14 +416,14 @@ if it's in the 'statFields' list above then it gets cast it as a number
 last there's a tiny hack for getting physPower when no weapon is equipped
 --]]
 BattleEnt.stat = |:, statField| do
---trace('stat', statField)	
+--trace('stat', statField)
 	local fv = {
 		statField = statField,
 	}
 
 	self:getStatInitValue(fv)
 	fv.valueType = type(fv.value)
-	
+
 	for _,equipField in ipairs(self.equipFields) do
 		fv.equipField = equipField
 		fv.equip = self[equipField]
@@ -437,10 +437,10 @@ BattleEnt.stat = |:, statField| do
 	fv.equip = nil
 	fv.accumValue = nil
 	fv.accumValueType = nil
-	
+
 	-- runs after accum'ing equpiment, but before permuting via attributes
 	self:getStatPostAccum(fv)
-	
+
 	--[[
 	TODO
 	give equipment a default permute function that adds any like member vars
@@ -457,17 +457,17 @@ BattleEnt.stat = |:, statField| do
 			fv.value = equip:calcUnitStat(fv.statField, fv.value, baseValue, self) or fv.value
 		end
 	end
-	
+
 	-- apply attribute modifiers
 	-- BattleEnt.getAttributeMethodModifier only works with numbers.
 	-- value will be set to the unit's stat value by default.
 	-- for all BattleEnt.statFields entries we'll already have a number
-	-- so if it's a foreign stat (like the flags I'm slowly removing) then it might have a non-number, 
+	-- so if it's a foreign stat (like the flags I'm slowly removing) then it might have a non-number,
 	-- but we can ignore this for such fields
 	if type(fv.value) == 'number' then
 		fv.value = self:getAttributeMethodModifier{method='modifyStat', value=fv.value, field=fv.statField}
 	end
-	
+
 --trace('returning', fv.value)
 	return fv.value
 end
@@ -1046,8 +1046,18 @@ BattleEnt.update = |:| do
 		if self.wanderIdle
 		and time() > (self.nextMoveTime or 0)
 		then
-			self:walk(math.random(0,3))
-			self.nextMoveTime = time() + 1 + math.random()
+			local newDir = math.random(0,3)
+			local newPos = self.standPos + dirForIndex[newDir]
+			if stage:canStand(newPos:unpack()) then
+				if not self.walkThread then
+					self.walkThread = fork(||do
+						self.dirIndex = newDir
+						self:walkAlongPath{self.standPos, newPos}
+						self.nextMoveTime = time() + 1 + math.random()
+						self.walkThread = nil
+					end)
+				end
+			end
 		end
 	else
 		local leader = self.army.leader

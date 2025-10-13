@@ -242,6 +242,7 @@ Entity.lookDir=|:,dir|do
 	local x,y = dir:unpack()
 
 	if math.abs(x) < 1e-7 and math.abs(y) < 1e-7 then
+trace('*** lookDir on vector too small: '..tostring(dir)..' ***')
 		self.dirIndex = dirIndexForName.down
 	else
 		local angle = math.atan2(y, x)
@@ -320,13 +321,17 @@ blocks.
 path = table of vec3 for the tiles to walk along 
 --]]
 Entity.walkAlongPath = |:, path| do
+
+	-- clone path just in case its holding a vector like an ent's standPos ...
+	path = table.mapi(path, |pos| pos:clone())
+
 	local startTime = time()
 	local lastSeq = self.seq
 	local lastFrame = self.frameIndex
 	self.seq = 'walk'
 	self.frameIndex = nil
 
-	coroutine.yield()
+	flip()
 
 	while true do
 		local t = time()
@@ -343,6 +348,7 @@ Entity.walkAlongPath = |:, path| do
 		local delta = dst - src
 		self:lookDir(delta)
 		self.standPos:set(dst:unpack())
+--trace('moving from', src, 'to', dst, 'frac', frac, 'delta', delta, 'lookDir', self.dirIndex)
 		self.pos = src + delta * frac
 		self.pos.x += .5
 		self.pos.y += .5

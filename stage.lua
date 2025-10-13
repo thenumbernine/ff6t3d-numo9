@@ -28,8 +28,8 @@ Stage.getBlock = |:, x, y, z|
 -- TODO defaults for oob blocks?
 Stage.getBlockType = |:, x, y, z| do
 	local block = self:getBlock(x, y, z)
-	if block & 0x7ffffff == 0x80e 	-- mesh & tex = billboard quad tree top
-	or block & 0x7ffffff == 0x3c0e	-- mesh & tex = plus-quad tree top
+	if block & 0x7ffffff == 0x84e 	-- mesh & tex = billboard quad tree top
+	or block & 0x7ffffff == 0x3c4e	-- mesh & tex = plus-quad tree top
 	then
 		return blockTypes.treeTop
 	end
@@ -202,16 +202,21 @@ end
 --[[
 calcs the walking path in tiles from 'from' to 'to'
 used with Entity:walkAlongPath
+You must guarnatee that args.from and args.to are stage:canStand()-able or no promises this wont deadlock.
 
 args:
-	from = stand pos
-	to = stand pos
+	from = initial stand pos
+	to = final stand pos
 
 returns vec3 list from 'from' to 'to', including 'from' and 'to'
 --]]
 Stage.calcPath = |:, args| do
 	local from = args!.from:clone()
 	local to = args!.to:clone()
+
+	if not stage:canStand(to:unpack()) then
+		error("tried to calcPath to a tile that you can't stand on")
+	end
 
 	local firstTile = {
 		pos = from:clone(),

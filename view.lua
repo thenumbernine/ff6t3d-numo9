@@ -42,6 +42,8 @@ View.setup=|:|do
 	)
 	
 	-- view transform
+	-- TODO why isn't this inverse of the billboard functions? are they right?
+	-- TODO why -90 / +90?
 	matrot(-math.rad(self.tiltUpAngle), 1, 0, 0, 1)
 	matrot(-math.rad(self.angle - 90), 0, 0, 1, 1)
 
