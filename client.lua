@@ -1432,8 +1432,11 @@ Client.render = |:|do
 		ent:draw(self)
 	end
 
+	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
+	poke(ramaddr'useHardwareLighting', 0)
+
 	for _,battle in ipairs(battles) do
-		view:drawBorder(battle.bbox)
+		battle:drawBorder()
 	end
 
 	for _,win in ipairs(self.winstack) do
@@ -1476,8 +1479,6 @@ Client.render = |:|do
 		blend(-1)
 	end
 --]]
-	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
-	poke(ramaddr'useHardwareLighting', 0)
 
 
 -- [[ update menus.

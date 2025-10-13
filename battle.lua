@@ -1080,3 +1080,21 @@ function Battle:useItemOnTile(attacker, item, tilepos)
 		calc:useItemOnUnit(unit, item, attacker)
 	end
 end
+
+-- used for drawing borders around battles etc
+Battle.drawBorder=|:|do
+	local b = self.bbox
+
+	matpush()
+	for i=0,stage.size.z do
+		mattrans(0,0,1)
+		rectb(
+			b.min.x,
+			b.min.y,
+			b.max.x - b.min.x + 1,
+			b.max.y - b.min.y + 1,
+			colors.white
+		)
+	end
+	matpop()
+end

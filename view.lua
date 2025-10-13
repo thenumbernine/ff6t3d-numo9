@@ -50,23 +50,3 @@ View.setup=|:|do
 	--TODO convert this into mat on view
 	mattrans(-viewX, -viewY, -viewZ, 1)
 end
-
--- used for drawing borders around battles etc
-View.drawBorder=|:,b|do
-	poke(ramaddr'useHardwareLighting', 0)
-
-	matpush()
-	for i=0,stage.size.z do
-		mattrans(0,0,1)
-		rectb(
-			b.min.x,
-			b.min.y,
-			b.max.x - b.min.x + 1,
-			b.max.y - b.min.y + 1,
-			colors.white
-		)
-	end
-	matpop()
-
-	poke(ramaddr'useHardwareLighting', useHardwareLighting)
-end

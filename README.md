@@ -102,15 +102,20 @@ TODO:
 - put monsters on a sprite sheet and put them in the game... 
 	- it will take a few sprite-sheets, and probalby a better box-fitting algorithm than any single-texture-atlas uses ...
 - put spell sprite sheets in a game
+- put monster sprites in game
+- use original palettes.  FF6 did it with 256 colors, why can't I?
 - cards?
 
 - subskills and Item has messed up windows
 - a few actions still need to be coded:
 	Sketch, Control, Rage, Mimic, Defend, X Magic, Health, Shock
 
-- need to disable battlewin while an action plays out (no issuing multiple commands)
+- need to grey out / disable battlewin while an action plays out (no issuing multiple commands)
+	- it's technically disabled cuz theres an invisible window over it in the stack, but you cant see that.
 - show hp / stats of current unit
 
+- need a way to run from battles (by moving to border and rolling/begging to leave?)
+- need bigger battle areas?
 
 # some thoughts on scale, if everything was continuous ...
 
