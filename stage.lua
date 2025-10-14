@@ -337,7 +337,7 @@ local voxelRotate = |vox, axis, amount| do
 	return (vox & ((1 << 27) - 1)) | (orientation << 27)
 end
 
-Stage.rotateVoxelsZ = |:|do
+Stage.rotateVoxelsZ = |:, amount|do
 	local size = self.size
 	assert.eq(size.x, size.y, "you can't rotate on z axis unless size x and y match")
 	for k=0,size.x-1 do
@@ -350,16 +350,16 @@ Stage.rotateVoxelsZ = |:|do
 				local v2 = vget(self.index, i2, j2, k)
 				local v3 = vget(self.index, i3, j3, k)
 				local v4 = vget(self.index, i4, j4, k)
-				vset(self.index, i1, j1, k, voxelRotate(v4, 2))
-				vset(self.index, i2, j2, k, voxelRotate(v1, 2))
-				vset(self.index, i3, j3, k, voxelRotate(v2, 2))
-				vset(self.index, i4, j4, k, voxelRotate(v3, 2))
+				vset(self.index, i1, j1, k, voxelRotate(v4, 2, amount))
+				vset(self.index, i2, j2, k, voxelRotate(v1, 2, amount))
+				vset(self.index, i3, j3, k, voxelRotate(v2, 2, amount))
+				vset(self.index, i4, j4, k, voxelRotate(v3, 2, amount))
 			end
 		end
 	end
 end
 
-Stage.rotateVoxelsX = |:|do
+Stage.rotateVoxelsX = |:, amount|do
 	local size = self.size
 	assert.eq(size.y, size.z, "you can't rotate on x axis unless size y and z match")
 	for i=0,size.x-1 do
@@ -372,10 +372,10 @@ Stage.rotateVoxelsX = |:|do
 				local v2 = vget(self.index, i, j2, k2)
 				local v3 = vget(self.index, i, j3, k3)
 				local v4 = vget(self.index, i, j4, k4)
-				vset(self.index, i, j1, k1, voxelRotate(v4, 0))
-				vset(self.index, i, j2, k2, voxelRotate(v1, 0))
-				vset(self.index, i, j3, k3, voxelRotate(v2, 0))
-				vset(self.index, i, j4, k4, voxelRotate(v3, 0))
+				vset(self.index, i, j1, k1, voxelRotate(v4, 0, amount))
+				vset(self.index, i, j2, k2, voxelRotate(v1, 0, amount))
+				vset(self.index, i, j3, k3, voxelRotate(v2, 0, amount))
+				vset(self.index, i, j4, k4, voxelRotate(v3, 0, amount))
 			end
 		end
 	end

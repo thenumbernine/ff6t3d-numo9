@@ -28,6 +28,12 @@ scene_1.start = |:|do
 	-- world of balance as a cube (needs the lightmap to step back a bit)
 	-- so i could rotate the voxelmap model and then rotate the stand direction and rotate the surfaces or...
 	-- ... or just rotate the voxels inside
+	-- rot ident = north side
+	-- rot X = idk which longitude side
+	-- rot Z X = vector side
+	-- rot Z(2) X = veldt side
+	-- rot Z(3) X = west / dragon side
+	stage:rotateVoxelsZ()	-- why doesn't Z(3) do the same as Z three times?
 	stage:rotateVoxelsZ()
 	stage:rotateVoxelsZ()
 	stage:rotateVoxelsX()
