@@ -285,49 +285,56 @@ Stage.calcPath = |:, args| do
 end
 
 -- if you want to flip the world on its side ...
+-- TODO this proly goes in its own include file
 
--- orientation rotations for the upper 5 rotation bits of the voxel
 -- (also in numo9/blob/voxelmap.lua tho its not used there)
+-- orientation rotations for the upper 5 rotation bits of the voxel
 -- indexed[orientation+1][axis+1][angle in 90 degree increments +1] = 0-based orientation
 local orientationRotations = {
-	{{16, 10, 22},{4, 8, 12},{1, 2, 3}},
-	{{13, 9, 5},{17, 11, 23},{2, 3, 0}},
-	{{20, 8, 18},{14, 10, 6},{3, 0, 1}},
-	{{7, 11, 15},{21, 9, 19},{0, 1, 2}},
-	{{17, 14, 21},{8, 12, 0},{5, 6, 7}},
-	{{1, 13, 9},{18, 15, 22},{6, 7, 4}},
-	{{23, 12, 19},{2, 14, 10},{7, 4, 5}},
-	{{11, 15, 3},{20, 13, 16},{4, 5, 6}},
-	{{18, 2, 20},{12, 0, 4},{9, 10, 11}},
-	{{5, 1, 13},{19, 3, 21},{10, 11, 8}},
-	{{22, 0, 16},{6, 2, 14},{11, 8, 9}},
-	{{15, 3, 7},{23, 1, 17},{8, 9, 10}},
-	{{19, 6, 23},{0, 4, 8},{13, 14, 15}},
-	{{9, 5, 1},{16, 7, 20},{14, 15, 12}},
-	{{21, 4, 17},{10, 6, 2},{15, 12, 13}},
-	{{3, 7, 11},{22, 5, 18},{12, 13, 14}},
-	{{10, 22, 0},{7, 20, 13},{17, 18, 19}},
-	{{14, 21, 4},{11, 23, 1},{18, 19, 16}},
-	{{2, 20, 8},{15, 22, 5},{19, 16, 17}},
-	{{6, 23, 12},{3, 21, 9},{16, 17, 18}},
-	{{8, 18, 2},{13, 16, 7},{21, 22, 23}},
-	{{4, 17, 14},{9, 19, 3},{22, 23, 20}},
-	{{0, 16, 10},{5, 18, 15},{23, 20, 21}},
-	{{12, 19, 6},{1, 17, 11},{20, 21, 22}},
+	{{16, 10, 26},{4, 8, 12},{1, 2, 3}},
+	{{13, 9, 5},{17, 11, 27},{2, 3, 0}},
+	{{24, 8, 18},{14, 10, 6},{3, 0, 1}},
+	{{7, 11, 15},{25, 9, 19},{0, 1, 2}},
+	{{17, 14, 25},{8, 12, 0},{5, 6, 7}},
+	{{1, 13, 9},{18, 15, 26},{6, 7, 4}},
+	{{27, 12, 19},{2, 14, 10},{7, 4, 5}},
+	{{11, 15, 3},{24, 13, 16},{4, 5, 6}},
+	{{18, 2, 24},{12, 0, 4},{9, 10, 11}},
+	{{5, 1, 13},{19, 3, 25},{10, 11, 8}},
+	{{26, 0, 16},{6, 2, 14},{11, 8, 9}},
+	{{15, 3, 7},{27, 1, 17},{8, 9, 10}},
+	{{19, 6, 27},{0, 4, 8},{13, 14, 15}},
+	{{9, 5, 1},{16, 7, 24},{14, 15, 12}},
+	{{25, 4, 17},{10, 6, 2},{15, 12, 13}},
+	{{3, 7, 11},{26, 5, 18},{12, 13, 14}},
+	{{10, 26, 0},{7, 24, 13},{17, 18, 19}},
+	{{14, 25, 4},{11, 27, 1},{18, 19, 16}},
+	{{2, 24, 8},{15, 26, 5},{19, 16, 17}},
+	{{6, 27, 12},{3, 25, 9},{16, 17, 18}},
+	{{11, 15, 3},{24, 13, 16},{4, 5, 6}},
+	{{17, 14, 25},{8, 12, 0},{5, 6, 7}},
+	{{1, 13, 9},{18, 15, 26},{6, 7, 4}},
+	{{27, 12, 19},{2, 14, 10},{7, 4, 5}},
+	{{8, 18, 2},{13, 16, 7},{25, 26, 27}},
+	{{4, 17, 14},{9, 19, 3},{26, 27, 24}},
+	{{0, 16, 10},{5, 18, 15},{27, 24, 25}},
+	{{12, 19, 6},{1, 17, 11},{24, 25, 26}},
+	{{9, 5, 1},{16, 7, 24},{14, 15, 12}},
+	{{25, 4, 17},{10, 6, 2},{15, 12, 13}},
+	{{3, 7, 11},{26, 5, 18},{12, 13, 14}},
+	{{19, 6, 27},{0, 4, 8},{13, 14, 15}},
 }
 
+local specialOrientation = table{20, 21, 22, 23, 28, 29, 30, 31}:mapi(|i| (true, i)):setmetatable(nil)
 
 -- vox = voxelmap int32, axis = 012 xyz
 local voxelRotate = |vox, axis, amount| do
-	--[[
-	return vox
-	--]]
-	-- [[
+	if vox == 0xffffffff then return vox end
 	amount = amount or 1
 	local orientation = (vox >> 27) & 0x1f
-	orientation = orientationRotations[orientation+1][axis+1][amount]
+	if specialOrientation[orientation] then return vox end
+	orientation = orientationRotations![orientation+1]![axis+1]![amount]
 	return (vox & ((1 << 27) - 1)) | (orientation << 27)
-	--]]
 end
 
 Stage.rotateVoxelsZ = |:|do
@@ -343,10 +350,10 @@ Stage.rotateVoxelsZ = |:|do
 				local v2 = vget(self.index, i2, j2, k)
 				local v3 = vget(self.index, i3, j3, k)
 				local v4 = vget(self.index, i4, j4, k)
-				vset(self.index, i1, j1, k, voxelRotate(v2, 2))
-				vset(self.index, i2, j2, k, voxelRotate(v3, 2))
-				vset(self.index, i3, j3, k, voxelRotate(v4, 2))
-				vset(self.index, i4, j4, k, voxelRotate(v1, 2))
+				vset(self.index, i1, j1, k, voxelRotate(v4, 2))
+				vset(self.index, i2, j2, k, voxelRotate(v1, 2))
+				vset(self.index, i3, j3, k, voxelRotate(v2, 2))
+				vset(self.index, i4, j4, k, voxelRotate(v3, 2))
 			end
 		end
 	end
@@ -365,10 +372,10 @@ Stage.rotateVoxelsX = |:|do
 				local v2 = vget(self.index, i, j2, k2)
 				local v3 = vget(self.index, i, j3, k3)
 				local v4 = vget(self.index, i, j4, k4)
-				vset(self.index, i, j1, k1, voxelRotate(v2, 0))
-				vset(self.index, i, j2, k2, voxelRotate(v3, 0))
-				vset(self.index, i, j3, k3, voxelRotate(v4, 0))
-				vset(self.index, i, j4, k4, voxelRotate(v1, 0))
+				vset(self.index, i, j1, k1, voxelRotate(v4, 0))
+				vset(self.index, i, j2, k2, voxelRotate(v1, 0))
+				vset(self.index, i, j3, k3, voxelRotate(v2, 0))
+				vset(self.index, i, j4, k4, voxelRotate(v3, 0))
 			end
 		end
 	end
