@@ -1424,7 +1424,9 @@ Client.render = |:|do
 	--]]
 	-- [[
 	if not hideVoxelMap then
-		voxelmap(stage.index, 8)
+		poke(ramaddr'paletteBlobIndex', stage.palette)
+		voxelmap(stage.index, stage.sheet)
+		poke(ramaddr'paletteBlobIndex', 0)
 	end
 	--]]
 

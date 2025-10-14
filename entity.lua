@@ -245,8 +245,8 @@ Entity.lookDir=|:,dir|do
 trace('*** lookDir on vector too small: '..tostring(dir)..' ***')
 		self.dirIndex = dirIndexForName.down
 	else
-		local angle = math.atan2(y, x)
-		self.dirIndex = math.floor((angle / (.5 * math.pi))) & 3
+		local angle = math.deg(math.atan2(y, x))
+		self.dirIndex = math.floor(angle / 90) & 3
 	end
 end
 

@@ -1,10 +1,12 @@
 scene_1 = {}
 
+-- just a random voxelmap / battle tester
+
 -- only call after/within :start
 -- (so that stage is set)
 scene_1.findPos = |:| do
 	for try=1,100 do
-		local x,y,z = stage.standPos:pickRandom():unpack()
+		local x,y,z = stage.canStands:pickRandom():unpack()
 		if #entsAtPos(x,y,z) == 0 then
 			return vec3(x,y,z)
 		end
@@ -19,6 +21,16 @@ scene_1.start = |:|do
 	stage = Stage{index=1}		-- thamasa
 	--stage = Stage{index=2}	-- orbonne
 	--stage = Stage{index=3}	-- world
+	--stage = Stage{index=4}	-- figaro castle library
+	--[[ the world is cube
+	stage = Stage{index=5, sheet=9, palette=1}
+	useHardwareLighting=0
+	-- world of balance as a cube (needs the lightmap to step back a bit)
+	-- so i could rotate the voxelmap model and then rotate the stand direction and rotate the surfaces or...
+	-- ... or just rotate the voxels inside
+	stage:rotateVoxelsZ()
+	stage:rotateVoxelsX()
+	--]]
 	stage:buildCanStand()
 
 	for i=1,5 do

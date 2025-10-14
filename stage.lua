@@ -19,6 +19,8 @@ Stage.init = |:, args| do
 	local addr = blobaddr('voxelmap', self.index)
 	self.size = vec3(peekl(addr),peekl(addr+4),peekl(addr+8)):map(|x| tonumber(x))
 	self.bbox = box3(vec3(0,0,0), self.size-1)	-- TODO this is only for floor()'d coordinates, not float ones
+	self.sheet = args.sheet or 8
+	self.palette = args.palette or 0
 end
 
 -- TODO defaults for oob blocks?
@@ -125,25 +127,35 @@ end
 
 -- TODO also build walk/jump map?  for battle move pathfinding later
 Stage.buildCanStand=|:|do
-local histogram = {}
-	self.standPos = table()
+	self.canStands = table()
+	for k=0,self.size.z-1 do
+		for j=0,self.size.y-1 do
+			for i=0,self.size.x-1 do
+				local b = self:getBlock(i,j,k)
+				if self:canStand(i,j,k) then
+					self.canStands:insert(vec3(i,j,k))
+				end
+			end
+		end
+	end
+	trace('got', #self.canStands, 'canStands')
+	assert.gt(#self.canStands, 0, "TODO nowhere to stand, it'll crash")
+end
+
+Stage.buildHistogram=|:|do
+	local histogram = {}
 	for k=0,self.size.z-1 do
 		for j=0,self.size.y-1 do
 			for i=0,self.size.x-1 do
 				local b = self:getBlock(i,j,k)
 				histogram[b] = (histogram[b] or 0) + 1
-				if self:canStand(i,j,k) then
-					self.standPos:insert(vec3(i,j,k))
-				end
 			end
 		end
+	end	
+	trace('histogram:')
+	for _,k in ipairs(table.keys(histogram):sort()) do
+		trace(' '..('0x%08x'):format(k)..' has '..histogram[k])
 	end
-trace('histogram:')
-for _,k in ipairs(table.keys(histogram):sort()) do
-	trace(' '..('0x%08x'):format(k)..' has '..histogram[k])
-end
-trace('got', #self.standPos, 'standPos')
-assert.gt(#self.standPos, 0, "TODO nowhere to stand, it'll crash")
 end
 
 -- expects integers
@@ -270,4 +282,88 @@ Stage.calcPath = |:, args| do
 	end
 
 	-- exhausted all tiles and couldn't find a path
+end
+
+-- if you want to flip the world on its side ...
+
+-- orientation rotations for the upper 5 rotation bits of the voxel
+-- indexed[orientation (1-based)][rx ry rz][angle in 90 degree increments] = 0-based orientation
+-- (also in numo9/blob/voxelmap.lua tho its not used there)
+local voxelRotations = {
+	{{17, 11, 23},{5, 9, 13},{2, 3, 4}},
+	{{14, 10, 6},{18, 12, 24},{3, 4, 1}},
+	{{21, 9, 19},{15, 11, 7},{4, 1, 2}},
+	{{8, 12, 16},{22, 10, 20},{1, 2, 3}},
+	{{18, 15, 22},{9, 13, 1},{6, 7, 8}},
+	{{2, 14, 10},{19, 16, 23},{7, 8, 5}},
+	{{24, 13, 20},{3, 15, 11},{8, 5, 6}},
+	{{12, 16, 4},{21, 14, 17},{5, 6, 7}},
+	{{19, 3, 21},{13, 1, 5},{10, 11, 12}},
+	{{6, 2, 14},{20, 4, 22},{11, 12, 9}},
+	{{23, 1, 17},{7, 3, 15},{12, 9, 10}},
+	{{16, 4, 8},{24, 2, 18},{9, 10, 11}},
+	{{20, 7, 24},{1, 5, 9},{14, 15, 16}},
+	{{10, 6, 2},{17, 8, 21},{15, 16, 13}},
+	{{22, 5, 18},{11, 7, 3},{16, 13, 14}},
+	{{4, 8, 12},{23, 6, 19},{13, 14, 15}},
+	{{11, 23, 1},{8, 21, 14},{18, 19, 20}},
+	{{15, 22, 5},{12, 24, 2},{19, 20, 17}},
+	{{3, 21, 9},{16, 23, 6},{20, 17, 18}},
+	{{7, 24, 13},{4, 22, 10},{17, 18, 19}},
+	{{9, 19, 3},{14, 17, 8},{22, 23, 24}},
+	{{5, 18, 15},{10, 20, 4},{23, 24, 21}},
+	{{1, 17, 11},{6, 19, 16},{24, 21, 22}},
+	{{13, 20, 7},{2, 18, 12},{21, 22, 23}},
+}
+
+-- vox = voxelmap int32, axis = 012 xyz
+local voxelRotate = |vox, axis, amount| do
+	amount = amount or 1
+	local orientation = (vox >> 27) & 0x1f
+	orientation = voxelRotations[orientation+1][axis+1][amount]
+	return (vox & ((1 << 27) - 1)) | (orientation << 27)
+end
+
+Stage.rotateVoxelsZ = |:|do
+	local size = self.size
+	assert.eq(size.x, size.y, "you can't rotate on z axis unless size x and y match")
+	for k=0,size.x-1 do
+		for i1=0,math.ceil(size.x/2)-1 do
+			for j1=0,math.ceil(size.y/2)-1 do
+				local i2, j2 = size.x-1-j1, i1
+				local i3, j3 = size.x-1-j2, i2
+				local i4, j4 = size.x-1-j3, i3
+				local v1 = vget(self.index, i1, j1, k)
+				local v2 = vget(self.index, i2, j2, k)
+				local v3 = vget(self.index, i3, j3, k)
+				local v4 = vget(self.index, i4, j4, k)
+				vset(self.index, i1, j1, k, voxelRotate(v2, 2))
+				vset(self.index, i2, j2, k, voxelRotate(v3, 2))
+				vset(self.index, i3, j3, k, voxelRotate(v4, 2))
+				vset(self.index, i4, j4, k, voxelRotate(v1, 2))
+			end
+		end
+	end
+end
+
+Stage.rotateVoxelsX = |:|do
+	local size = self.size
+	assert.eq(size.y, size.z, "you can't rotate on x axis unless size y and z match")
+	for i=0,size.x-1 do
+		for j1=0,math.ceil(size.y/2)-1 do
+			for k1=0,math.ceil(size.z/2)-1 do
+				local j2, k2 = size.y-1-k1, j1
+				local j3, k3 = size.y-1-k2, j2
+				local j4, k4 = size.y-1-k3, j3
+				local v1 = vget(self.index, i, j1, k1)
+				local v2 = vget(self.index, i, j2, k2)
+				local v3 = vget(self.index, i, j3, k3)
+				local v4 = vget(self.index, i, j4, k4)
+				vset(self.index, i, j1, k1, voxelRotate(v2, 0))
+				vset(self.index, i, j2, k2, voxelRotate(v3, 0))
+				vset(self.index, i, j3, k3, voxelRotate(v4, 0))
+				vset(self.index, i, j4, k4, voxelRotate(v1, 0))
+			end
+		end
+	end
 end
