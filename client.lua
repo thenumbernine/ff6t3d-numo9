@@ -1265,7 +1265,7 @@ Client.update = |:|do
 		Client.MapOptionsWindow{client = self}
 	end
 	if self:btnp'a' then
-		ent.seq = 'stand'
+		ent.seq = nil
 		local standPos = ent.standPos + dirForIndex![ent.dirIndex]
 		for _,o in ipairs(entsAtStandPos(standPos:unpack())) do
 			if o.say then
@@ -1282,7 +1282,7 @@ Client.update = |:|do
 		end
 	end
 
-	ent.seq = walking and 'walk' or 'stand'
+	ent.seq = walking and 'walk' or nil
 
 	if ent.onground and self:btnp'b' then
 		ent.jumpTime = time()

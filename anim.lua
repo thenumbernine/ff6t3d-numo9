@@ -38,10 +38,10 @@ local charFrameNames = table{
 	'handsupd',
 	'handsupu',
 	'growl',
-	'saluted1',
-	'saluted2',
-	'saluteu1',
-	'saluteu2',
+	'waved1',
+	'waved2',
+	'waveu1',
+	'waveu2',
 	'laugh1',
 
 	'laugh2',
@@ -81,6 +81,8 @@ SeqFrame.init=|:,f|do
 		-- see how we should fill in the gaps ...
 		if f.nw and f.sw then
 			if f.n and f.w and f.s then
+				-- n nw w sw s
+
 				-- hmm, we want our 8-sided sprites 1/16th shifted ...
 				-- this might mean angle ranges ...
 				local ne = {hflip=true, frame=f.nw.frame}
@@ -88,19 +90,30 @@ SeqFrame.init=|:,f|do
 				local se = {hflip=true, frame=f.sw.frame}
 				setindex(self, f.s, se, e, ne, f.n, f.nw, f.w, f.sw)
 			else
+				-- nw sw
+
 				local se = {hflip=true, frame=f.sw.frame}
 				local ne = {hflip=true, frame=f.nw.frame}
 				setindex(self, se, se, ne, ne, f.nw, f.nw, f.sw, f.sw)
 			end
 		elseif f.w and not f.e and not f.n and not f.s then
+			-- w
+
 			local east = {hflip=true, frame=f.w.frame}
 			setindex(self, east, east, east, east, f.w, f.w, f.w, f.w)
 		elseif f.e and not f.w and not f.n and not f.s then
+			-- e
+
 			local west = {hflip=true, frame=f.e.frame}
 			setindex(self, f.e, f.e, f.e, f.e, west, west, west, west)
 		elseif f.w and not f.e and f.n and f.s then
+			-- n w s
+
 			local east = {hflip=true, frame=f.w.frame}
 			setindex(self, f.s, east, east, f.n, f.n, f.w, f.w, f.s)
+		elseif not f.w and not f.e and f.n and f.s then
+			-- n s
+			setindex(self, f.s, f.s, f.n, f.n, f.n, f.n, f.s, f.s)
 		else
 			error("can't handle that configuration")
 		end
@@ -166,6 +179,10 @@ local charSeqs = {
 	blink = {
 		SeqFrame{n='standu', s='eyesclosed', w='eyesclosedl'},
 		SeqFrame{n='standu', s='standd', w='standl'},
+	},
+	wave = {
+		SeqFrame{n='waveu1', s='waved1'},
+		SeqFrame{n='waveu2', s='waved2'},
 	},
 }
 

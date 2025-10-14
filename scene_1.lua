@@ -17,18 +17,18 @@ end
 scene_1.start = |:|do
 	-- set the global here
 
-	stage = Stage{index=0}	-- sabin's house
-	stage:rotateVoxelsZ()
+	--stage = Stage{index=0}	-- sabin's house
 	--stage = Stage{index=1}		-- thamasa
 	--stage = Stage{index=2}	-- orbonne
 	--stage = Stage{index=3}	-- world
 	--stage = Stage{index=4}	-- figaro castle library
-	--[[ the world is cube
+	-- [[ world map
 	stage = Stage{index=5, sheet=9, palette=1}
 	useHardwareLighting=0
 	-- world of balance as a cube (needs the lightmap to step back a bit)
 	-- so i could rotate the voxelmap model and then rotate the stand direction and rotate the surfaces or...
 	-- ... or just rotate the voxels inside
+	stage:rotateVoxelsZ()
 	stage:rotateVoxelsZ()
 	stage:rotateVoxelsX()
 	--]]

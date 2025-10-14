@@ -1089,7 +1089,7 @@ BattleEnt.update = |:| do
 				self:lookAt(nextStep)
 				self:setPos(nextStep)
 			else
-				self.seq = 'stand'
+				self.seq = nil
 			end
 		else	-- leader of our party
 			for i=1,#self.followBuffer do
@@ -1100,7 +1100,7 @@ BattleEnt.update = |:| do
 			if getEnts then
 				for _,ent in ipairs(getEnts) do
 					if ent.get then
-						self.seq = 'stand'
+						self.seq = nil
 						ent:get(self)
 					end
 				end
@@ -1230,7 +1230,7 @@ end
 
 BattleEnt.beginBattle = |:,battle|do
 	self.battle = battle
-	self.seq = 'stand'
+	self.seq = nil
 	self.chargeTime = 0
 	self.hp = self:stat'hpMax'
 	self.movesLeft = 0
