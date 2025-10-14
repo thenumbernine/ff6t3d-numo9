@@ -18,10 +18,11 @@ scene_1.start = |:|do
 	-- set the global here
 
 	--stage = Stage{index=0}	-- sabin's house
-	stage = Stage{index=1}		-- thamasa
+	--stage = Stage{index=1}		-- thamasa
 	--stage = Stage{index=2}	-- orbonne
 	--stage = Stage{index=3}	-- world
 	--stage = Stage{index=4}	-- figaro castle library
+	stage = Stage{index=6, sheet=10, palette=2}	-- narshe
 	--[[ world map
 	stage = Stage{index=5, sheet=9, palette=1}
 	useHardwareLighting=0
