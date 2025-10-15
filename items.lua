@@ -5,7 +5,7 @@ local spellEsperDanceNameBlobAddr = blobaddr('data', 11)
 
 -- mod/ff6/dbgen/genitemdb.lua:
 
-local numItems = 0x100
+local numItems = 0xFF
 local itemStatSize = 0x1E
 
 local numEspers = 0x1B
@@ -109,7 +109,7 @@ local esperCharModifier = {
 local Item = class()
 Item.__lt=|a,b|((items:find(getmetatable(a)) or 0)<(items:find(getmetatable(b)) or 0))
 
-items = range(0,numItems-2):mapi(|itemIndex| do
+items = range(0,numItems-1):mapi(|itemIndex| do
 	local itemStatAddr = itemStatBlobAddr + itemIndex * itemStatSize
 	local itemType = itemTypes[1 + (0xF & peek(0 + itemStatAddr))] or 'Unknown'
 
@@ -409,11 +409,18 @@ items = range(0,numItems-2):mapi(|itemIndex| do
 		end
 	end
 
+	local colosseumAddr = colosseumBlobAddr + 4 * itemIndex
+	-- monster index
+	item.colosseumMonster = peek(0 + colosseumAddr)
+	-- item index
+	item.colosseumWinItem = peek(2 + colosseumAddr)
+	item.colosseumHideName = peek(3 + colosseumAddr) ~= 0
+
 	return item
 end):append(range(0,numEspers-1):mapi(|esperIndex|do
 	local esperStatAddr = esperStatBlobAddr + esperIndex * 11
 	local esper = {
-		name = itemNames[1 + 0x100 + esperIndex],
+		name = itemNames[1 + numItems + esperIndex],
 		type = 'Accessory',
 		jobsCanUse = 'any',
 		spells = range(0,4):mapi(|i|do

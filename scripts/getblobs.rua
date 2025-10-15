@@ -31,9 +31,12 @@ path'../data7.bin':write(rom:csub(0x47f40, 4*0x1A)) -- monster metamorph sets 4[
 path'../data8.bin':write(rom:csub(0x185000, 0x1F29))	-- items: 0x1E[0x100] + espers 11[27]
 
 -- items
-path'../data9.bin':write(rom:csub(0x1fb600, 0x400))	-- colosseum info 4[0x100]
+path'../data9.bin':write(rom:csub(0x1fb600, 0x400))		-- colosseum info 4[0x100]
 path'../data10.bin':write(rom:csub(0x12b300 , 0xD00))	-- item names: 0xD[0x100]
 
--- spell names, esper attack names, mog dance names ... 
+-- spell names, esper attack names, mog dance names ...
 path'../data11.bin':write(rom:csub(0x26f567, 0xA96))	-- 7[54], 8[27], 10[175], 10[27], 12[8]
 -- TODO item descriptions or nah?
+
+-- spells
+path'../data12.bin':write(rom:csub(0x46ac0, 0xE00))		-- spell stats: 0xE[0x100]
