@@ -17,7 +17,8 @@
 
 palette 0 is just a mismash of character and thatch roof cottage stage palettes.
 palette 1 is the world map palette (sheet #9).
-palette 2 is the narshe palette
+palette 2 is the palette for narshe (sheet #10)
+palettes 3-13 go with monster sheets #11-21
 
 ## sheets 
 
@@ -31,6 +32,8 @@ so there are 40 frames per char x 4 chars per sprite sheet
 sheet 8 is the tilemap sheet.
 sheet 9 is the world tilesheet.
 sheet 10 is the narshe tilesheet.
+
+sheets 11-21 are monsters
 
 ## meshes:
 
@@ -145,16 +148,16 @@ TODO:
 
 
 
-- I coded up multiple-unit tile target selection but havent tested it ...
+- I coded up target selection for unit choose when more than one unit is on a tile ... but havent tested it ...
 
 - refresh battle window upon changing job or skill mid battle (tho you shouldnt be able to i guess)
 
-- arrow/hilite tile/cursor to 'Look' in battle menu isn't working
+- arrow/hilite tile/cursor to 'Look' in battle menu is messing with the lighting, idk why.
 
 - bring back area-generator tile display
 	- should I also bring back 'ok'/'no' to verify?
 	- or nah just do preview while choosing tile?
 
-- particles suck, fix them
+- particles suck, fix them.
 
-- when an enemy dies, when the battle ends, it gets right back up.  but stays dead but standing.
+- when an enemy dies, when the battle ends, it gets right back up.  but stays dead but standing. smh.
