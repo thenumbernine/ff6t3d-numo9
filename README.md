@@ -76,6 +76,14 @@ either that or should I give all voxelmaps this flag, for which sides to occlude
 5 = world of balance cube-world map (goes with sheet #9 and palette #1)
 6 = narshe, lower, outside.
 
+# data blobs
+
+Adding the monster database increased the langfix parser load time from 10s to 30s.
+I will speed up langfix eventaully.
+But until then, using raw data is faster and smaller.
+
+List of blobs is in `scripts/getblobs.rua`
+
 # utilities:
 
 `reset.sh`

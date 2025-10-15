@@ -1,0 +1,26 @@
+#!/usr/bin/env rua
+-- run from this dir
+-- put your fav ff 1.0 en headerless cart here
+
+local infn = assert(..., "expected filenmae")
+local rom = assert(path(infn):read())
+
+local expectedSize = 3145728
+if #rom == expectedSize + 0x200 then
+	print('rom has a header, chopping it off...')
+	rom = string.csub(rom, 0x200)
+end
+assert.len(rom, expectedSize)
+
+-- TODO checksum would be nice
+
+-- chdir to the script's dir
+path(arg[0]):getdir():cd()
+
+path'../data.bin':write(rom:csub(0xF0000, 0x3000))	-- monsters: 0x20[0x180]
+path'../data1.bin':write(rom:csub(0xF3000, 0x600))	-- monster items: 4[0x180]
+path'../data2.bin':write(rom:csub(0xF3D00, 0x600))	-- monster spells: 4[0x180]
+path'../data3.bin':write(rom:csub(0xF4300, 0x300))	-- monster sketches: 2[0x180]
+path'../data4.bin':write(rom:csub(0xF4600, 0x200))	-- monster rages: 2[0x100]
+path'../data5.bin':write(rom:csub(0x0FC050, 0xF00))	-- monster names 0xA[0x180]
+path'../data6.bin':write(rom:csub(0xFD0D0, 0xF00))	-- monster attack names 0xA[0x180]
