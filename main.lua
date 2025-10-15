@@ -130,6 +130,68 @@ setFieldsByRange=|obj,fields|do
 	end
 end
 
+
+local Particle = class()
+
+Particle.color = colors.red
+Particle.thickness = 2
+Particle.radius = 1
+Particle.blend = 0
+Particle.draw = |:, view|do
+	blend(self.blend)
+
+	line3d(
+		self.pos.x,
+		self.pos.y,
+		self.pos.z,
+		self.lastPos.x,
+		self.lastPos.y,
+		self.lastPos.z,
+		self.thickness,
+		self.color)
+
+	matpush()
+	mattrans(self.pos:unpack())
+	matrot(math.rad(view.angle + 90), 0, 0, 1)
+	matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
+
+	elli(-.5 * self.radius, -.5 * self.radius, self.radius, self.radius, self.color)
+
+	matpop()
+end
+
+
+local particles = table()
+
+particles.add = |:, args| do
+	setmetatable(args, Particle)
+	args.endTime = args.endTime or (time() + 3)
+	assert.index(args, 'pos')
+	assert.index(args, 'vel')
+	args.lastPos = args.pos:clone()
+	self:insert(args)
+end
+
+particles.update = |:|do
+	for i=#self,1,-1 do
+		local p = self[i]
+		if p.endTime > time() then
+			self:remove(i)
+		else
+			p.lastPos.x = p.pos.x
+			p.lastPos.y = p.pos.y
+			p.lastPos.z = p.pos.z
+
+			p.pos.x += p.vel.x * dt
+			p.pos.y += p.vel.y * dt
+			p.pos.z += p.vel.z * dt
+
+			if p.update then p:update() end
+		end
+	end
+end
+
+
 --#include defs.lua
 --#include anim.lua
 --#include voxelplanes.lua
@@ -144,6 +206,7 @@ end
 --#include items.lua
 --#include attributes.lua
 --#include skills.lua
+--#include charstats.lua
 --#include jobs.lua
 --#include monster.lua
 --#include view.lua
@@ -187,7 +250,7 @@ draw=|connID, ...|do
 	-- so the ui needs update once here
 	-- it also means for native mode the clients native wont necessarily match the servers native
 	-- welp do this here to match its clients native mode
-	UI.size.y = UI.size.x / getAspectRatio()
+	UI.size.y = math.floor(UI.size.x / getAspectRatio())
 	UI.bbox.max:set(UI.size:unpack())
 
 	local client = clients[connID]
@@ -219,6 +282,8 @@ update=||do
 				ents:remove(i)
 			end
 		end
+
+		particles:update()
 
 		threads:update()
 	end

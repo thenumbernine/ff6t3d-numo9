@@ -80,9 +80,6 @@ function Battle:runBattleTicks()
 	self.deltaTickCarryFrac = deltaticksFullPrecision - deltaticks
 
 	for i=1,deltaticks do
-
-		local armiesAlive = table()
-		local armiesDead = table()
 		for armyIndex,army in ipairs(self.armies) do
 			for unitIndex,unit in ipairs(army.ents) do
 
@@ -133,15 +130,22 @@ function Battle:runBattleTicks()
 					end
 				end
 			end
+		end
 
+		-- stop the battle
+
+--[=[ old code? only based on armies
+
+		local armiesAlive = table()
+		local armiesDead = table()
+
+		for armyIndex,army in ipairs(self.armies) do
 			if army:hasLost() then
 				armiesDead:insert(army)
 			else
 				armiesAlive:insert(army)
 			end
 		end
-
-		-- stop the battle
 
 		-- TODO - allies and what not
 		if #armiesAlive <= 1 then
@@ -168,6 +172,64 @@ function Battle:runBattleTicks()
 			self.running = false
 			return
 		end
+--]=]
+-- [=[ new code? based on affiliations? (from stupidtrpg)
+		do
+			local armiesAliveForAffiliation = table()
+			for _,army in ipairs(self.armies) do
+				local affiliation = army.affiliation or 'nil'
+				-- army:hasLost() checks BattleEnt:countsTowardsLose()
+				if not army:hasLost() then
+					local armies = armiesAliveForAffiliation[affiliation]
+					if not armies then
+						armies = table()
+						armiesAliveForAffiliation[affiliation] = armies
+					end
+					armies:insert(army)
+				end
+			end
+
+			local affiliationsAlive = armiesAliveForAffiliation:keys()
+			if #affiliationsAlive <= 1 then
+				self.currentEnt = nil
+				self.done = true
+				for _,ent in ipairs(self.ents) do
+					ent:endBattle()
+				end
+				for _,army in ipairs(self.armies) do
+					army:endBattle(self)
+				end
+
+				-- TODO collect items and gold 
+				--  and exp? or exp per action?  or both at action and at end of battle?
+
+				-- raise everyone from the dead on the winning team
+				for _,affiliation in ipairs(affiliationsAlive) do
+					for _,army in ipairs(armiesAliveForAffiliation[affiliation]) do
+						for _,ent in ipairs(army.ents) do
+							if ent then
+								ent:setDead(false)
+							end
+						end
+					end
+				end
+				--[[ perm kill all dead ents? or nah?
+				for _,army in ipairs(self.armies) do
+					if army:hasLost() then
+						for _,ent in ipairs(army.ents) do
+							if ent then
+								ent:setDead(true)
+							end
+						end
+					end
+				end
+				--]]
+
+				battles:removeObject(self)
+				return
+			end
+		end
+--]=]
 
 		-- run next ready unit
 
@@ -251,6 +313,7 @@ Battle.enemiesOf=|:,ent|do
 end
 
 Battle.endTurn=|:|do
+trace('battle.endTurn')	
 	if defs.battleTimedAttributesOnTurnEnd then
 		local ent = self.currentEnt
 		-- this is where stop, petrify, sleep, etc, all come in and count down til they disappear
@@ -279,42 +342,6 @@ Battle.endTurn=|:|do
 	end
 
 	self.running = true
-	
-	local armiesForAffiliation = table()
-	for _,army in ipairs(self.armies) do
-		local affiliation = army.affiliation or 'nil'
-		for _,ent in ipairs(army.ents) do
-			if not ent.dead then
-				local armies = armiesForAffiliation[affiliation]
-				if not armies then
-					armies = table()
-					armiesForAffiliation[affiliation] = armies
-				end
-				armies:insert(army)
-				break
-			end
-		end
-	end
-	local affiliationsAlive = armiesForAffiliation:keys()
-	if #affiliationsAlive > 1 then return end
-	self.currentEnt = nil
-	self.done = true
-	for _,ent in ipairs(self.ents) do
-		ent:endBattle()
-	end
-	for _,army in ipairs(self.armies) do
-		army:endBattle(self)
-	end
-	battles:removeObject(self)
-	if #affiliationsAlive == 1 then
-		for _,affiliation in ipairs(affiliationsAlive) do
-			for _,army in ipairs(armiesForAffiliation[affiliation]) do
-				for _,ent in ipairs(army.ents) do
-					if ent.dead then ent:setDead(false) end
-				end
-			end
-		end
-	end
 end
 
 Battle.runAITurn = |:|do
@@ -953,8 +980,6 @@ function Battle:attackTile(attacker, tile)
 end
 
 function Battle:castSpell(caster, tile, spell)
-print('Battle:castSpell before onChoose define')
-	
 	local unitsOnTile
 	local onChoose = |tileOrUnit| do
 		tileOrUnit ??= 'tile'	-- tile by default
@@ -966,11 +991,11 @@ print('Battle:castSpell before onChoose define')
 		-- postpone action until charge is finished
 		caster.seq = 'waitForCast'
 		caster.chargeActionTime = spell.chargeActionTime or 5000
-		caster.chargeAction = function()
-			caster.seq = nil
+		caster.chargeAction = ||do
+			caster:resetSeq()
 			caster:runAnim'waitForCast'
 			caster:runAnim'cast'
-			
+
 			local targetPos
 			if targetUnit then
 				targetPos = targetUnit.standPos
@@ -983,6 +1008,23 @@ print('Battle:castSpell before onChoose define')
 				horz = spell.area[1],
 				vert = spell.area[2],
 			}
+			
+
+			-- [[ do spell effects here
+			for i=1,100 do
+				particles:add{
+					pos = tiles:pickRandom() 
+						+ vec3(math.random(), math.random(), math.random()),
+					vel = vec3(0, 0, 4),--(math.random() + 1) * 3),
+					radius = 1,--(math.random() + 1) * .2,
+					endTime = time() + 3, -- * math.random(),
+					blend = 1,	-- average
+				}
+			end
+			--]]
+
+
+
 			local hitUnits = self:unitsOnTiles(tiles)
 			for i=#hitUnits,1,-1 do
 				local hitUnit = hitUnits[i]
@@ -990,30 +1032,24 @@ print('Battle:castSpell before onChoose define')
 				if spell.enemiesOnly and hitUnit.army == caster.army then hitUnits:remove(i) end
 			end
 			
-			-- calc:castSpellInBattle subtracts out MP from the caster
-			calc:castSpellInBattle(hitUnits, caster, spell)
+			-- calc:castSpell subtracts out MP from the caster
+			calc:castSpell(hitUnits, caster, spell)
 		end		
 	end
 	
-print('Battle:castSpell after onChoose define')
-print('Battle:castSpell before Battle:unitsOnTile for tile '..tostring(tile))
 	unitsOnTile = self:unitsOnTiles{tile}
-print('Battle:castSpell after onChoose define, after Battle:unitsOnTile')
 
 	if #unitsOnTile == 0 then
 		onChoose'tile'
+	elseif not caster.client then
+		onChoose'unit'
 	else
-		if not caster.client then
-			onChoose'unit'
-		else
-			local tileOrUnit = caster.client:prompt(
-				{'Tile', 'Unit'},
-				'Tile or Unit?')
-			onChoose(tileOrUnit:lower())
-		end
+		-- TODO what if it's not a client?
+		local tileOrUnit = caster.client:prompt(
+			{'Tile', 'Unit'},
+			'Tile or Unit?')
+		onChoose(tileOrUnit:lower())
 	end
-
-print('Battle:castSpell done')
 end
 
 function Battle:stealFrom(target, thief)

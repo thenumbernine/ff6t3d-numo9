@@ -97,14 +97,6 @@ function Calc:useItemOnUnit(target, item, user)
 end
 
 
-function Calc:castSpellInBattle(targets, caster, spell)
-	return self:castSpell(targets, caster, spell, false)
-end
-
-function Calc:castSpellInWorld(targets, caster, spell)
-	return self:castSpell(targets, caster, spell, true)
-end
-
 -- TODO - maybe move spell mp subtract out of calc, as item subtract is outside as well
 -- TODO while we're at it, move multiple item targets inside, as it is outside atm?
 function Calc:castSpell(targets, caster, spell, inmenu)
@@ -118,7 +110,15 @@ trace('Calc:castSpell spell='..spell.name..' targets', table.mapi(targets, |v| v
 	if cost > 0 then
 		-- i.e. drain mp before the spell goes off
 		if caster.mp < cost then
-			trace("can't afford that spell... what were you thinking?")
+			
+			-- TODO battle all clients iterator or something
+			for _,army in ipairs(caster.battle.armies) do
+				if army.client then
+					-- TODO make this modeless / close after duration
+					army.client:dialog('Not enough MP!')
+				end
+			end
+
 			return
 		end
 		caster.mp = caster.mp - cost
@@ -749,6 +749,11 @@ function Calc:adjustPoints(defender, dmg, affectsMP, givesLife)
 end
 
 function Calc:entDied(ent)
+	ent:resetSeq()
+	-- also in part of Entity:setDead
+	-- not sure how to straighten things out
+	ent.canBattle = false	-- whether they can trigger a battle
+	ent:setSolid(false)
 
 	--attackSound:setBuffer(attackDeadSoundBuffer)
 

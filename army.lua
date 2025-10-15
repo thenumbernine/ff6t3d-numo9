@@ -128,6 +128,6 @@ ClientArmy.beginBattle = |:,battle|do
 end
 ClientArmy.endBattle = |:,battle|do
 	ClientArmy.super.endBattle(self, battle)
-	self!.battleWin:remove()
+	self!.battleWin:close()
 	self.battleWin = nil
 end

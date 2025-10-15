@@ -86,30 +86,6 @@ either that or should I give all voxelmaps this flag, for which sides to occlude
 
 NuMo9's `extra-scripts/multi-atlas.rua` is also useful.
 
-# todo/bugs
-
-- langfix takes 10 seconds to parse and regen code ... plz make it faster.
-
-TODO:
-- finish attack and spells/skills targetting
-- put monsters on a sprite sheet and put them in the game... 
-	- it will take a few sprite-sheets, and probalby a better box-fitting algorithm than any single-texture-atlas uses ...
-- put spell sprite sheets in a game
-- put monster sprites in game
-- use original palettes.  FF6 did it with 256 colors, why can't I?
-- cards?
-
-- subskills and Item has messed up windows
-- a few actions still need to be coded:
-	Sketch, Control, Rage, Mimic, Defend, X Magic, Health, Shock
-
-- need to grey out / disable battlewin while an action plays out (no issuing multiple commands)
-	- it's technically disabled cuz theres an invisible window over it in the stack, but you cant see that.
-- show hp / stats of current unit
-
-- need a way to run from battles (by moving to border and rolling/begging to leave?)
-- need bigger battle areas?
-
 # some thoughts on scale, if everything was continuous ...
 
 - world map is 256x256 tilse ...
@@ -143,3 +119,37 @@ And then town doors, going inside is something like 5x bigger than outside ...
 1m x 5 x 32 x 256 = 40960 ... close to how many km the earth is around ... still 1000x smaller than Earth though
 ... earth, for spherical approx of circumference of 4e+5 km has surface-area of 1.6e+9/pi km^2 ~ 5e+8 km^2
 
+# todo/bugs
+
+- langfix takes 10 seconds to parse and regen code ... plz make it faster.
+
+TODO:
+- finish attack and spells/skills targetting
+- put monsters on a sprite sheet and put them in the game... 
+	- it will take a few sprite-sheets, and probalby a better box-fitting algorithm than any single-texture-atlas uses ...
+- put spell sprite sheets in a game
+- put monster sprites in game
+- use original palettes.  FF6 did it with 256 colors, why can't I?
+- cards?
+
+- subskills and Item has messed up windows
+- a few actions still need to be coded:
+	Sketch, Control, Rage, Mimic, Defend, X Magic, Health, Shock
+
+- need to grey out / disable battlewin while an action plays out (no issuing multiple commands)
+	- it's technically disabled cuz theres an invisible window over it in the stack, but you cant see that.
+- show hp / stats of current unit
+
+- need a way to run from battles (by moving to border and rolling/begging to leave?)
+- need bigger battle areas?
+
+
+- arrow to 'Look' in battle menu isn't working
+
+- refresh battle window upon changing job or skill mid battle (tho you shouldnt be able to i guess)
+
+- bring back area-generator tile display
+	- also bring back 'ok'/'no' to verify?
+	- or nah just do preview while choosing tile?
+
+- start random test world playres off with more stats ... baselines ...

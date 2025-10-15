@@ -253,10 +253,50 @@ end
 Entity.update = |:|do
 end
 
+-- this is called when battle ends to reset stast on living units
+-- TODO this and BattleEnt.die is part of stupidrpg's death stuff
+-- TacticsLua uses Calc:entDied though ... hmm ...
+-- this has .solid change stuff though ... hmm...
 Entity.setDead = |:,dead|do
-	self.dead = dead
-	self.attackable = not dead
+	self:setHP(self:stat'hpMax')
+	self.canBattle = not dead	-- can trigger a battle
 	self:setSolid(not dead)
+
+	if dead then
+		--[[ drop our stuff if we're the last of our army to die?
+		-- TODO nah instead drop treasure any time a guy crystalizes
+		local lastToDie = true
+		for _,ent in ipairs(self.army.ents) do
+			if ent ~= self and not ent.dead then
+				lastToDie = false
+				break
+			end
+		end
+		local t = Treasure{
+			standPos = self.standPos,
+		}
+		if lastToDie then
+			t.gold = self.army.gold
+			self.army.gold = 0
+		end
+		for _,equip in ipairs(self.equipFields) do
+			local item = self[equip]
+			if item then
+				self.army:removeItem(item)
+				t:addItem(item)
+			end
+		end
+		if lastToDie then
+			for i=#self.army.items,1,-1 do
+				local item = self.army.items[i]
+				self.army:removeItem(item)
+				t:addItem(item)
+			end
+		end
+		--]]
+	end
+
+	self:resetSeq()
 end
 
 Entity.setSolid = |:,solid|do
@@ -498,7 +538,7 @@ end
 
 TextObj = Entity:subclass()
 -- TODO font border ... >1bpp then ...
-TextObj.attackable = false
+TextObj.canBattle = false
 TextObj.width = 0
 TextObj.init = |:, args| do
 	-- call super or nah, too bloated?

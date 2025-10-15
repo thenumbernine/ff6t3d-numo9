@@ -1,6 +1,6 @@
 scene_1 = {}
-
 -- just a random voxelmap / battle tester
+
 
 -- only call after/within :start
 -- (so that stage is set)
@@ -42,14 +42,21 @@ scene_1.start = |:|do
 	stage:buildCanStand()
 
 	for i=1,5 do
-		local e = Monster{
-			standPos = self:findPos(),
-			dirIndex = math.random(0, 3),
-			army = Army{
-				affiliation = 'evil'..math.random(4),
-			},
-			anim = anims![1],
-		}
+		local e = Monster(
+			table(
+				-- TODO monster baselines
+				-- and monster animations/sprites
+				--charBaselineStats[math.random(1,14)],
+				{
+					standPos = self:findPos(),
+					dirIndex = math.random(0, 3),
+					army = Army{
+						affiliation = 'evil'..math.random(4),
+					},
+					anim = anims![1],
+				}
+			):setmetatable(nil)
+		)
 	end
 
 	-- TODO enumerate stand-able-surfaces, or flood-fill by movement ...
@@ -64,6 +71,7 @@ scene_1.start = |:|do
 	for i=1,20 do
 		Player{
 			standPos = self:findPos(),
+			wanderIdle = true,
 			dirIndex = math.random(0, 3),
 			gold = math.random(10),
 			job = table.pickRandom(jobs),
@@ -104,12 +112,17 @@ scene_1.startClient = |:, client| do
 	--client.army:addItems(range(20):mapi(|| table.pickRandom(items)))
 	client.army:addItems(items)
 
-	local player = Player{
-		standPos = self:findPos(),
-		dirIndex = math.random(0, 3),
-		army = client.army,
-		job = table.pickRandom(jobs),
-	}
+	local player = Player(
+		table(
+			charBaselineStats[math.random(1,14)],
+			{
+				standPos = self:findPos(),
+				dirIndex = math.random(0, 3),
+				army = client.army,
+				job = table.pickRandom(jobs),
+			}
+		):setmetatable(nil)
+	)
 
 	--[[ test billboard text
 	fork(||do

@@ -44,6 +44,14 @@ end
 
 Window = class()
 Window.canCancel = true	-- override with args canCancel=false
+
+--[[
+args:
+	lines = lines to show.
+		lines[i] = string for text, or args for WindowLine ctor above.
+		TODO just use [i] for the lines
+	a lot more, eventually all fields
+--]]
 Window.init = |:,args|do
 	args ??= {}
 
@@ -63,6 +71,7 @@ Window.init = |:,args|do
 		or (vec2() + (1 + #self.client.winstack))
 	self.size = (args.size or vec2(1,1)):clone()
 	self.canCancel = args.canCancel
+	self.update = args.update
 	self.ok = args.ok
 	self.cancel = args.cancel
 	self.transparent = args.transparent
@@ -125,10 +134,10 @@ Window.update = |:|do
 end
 Window.cancel = |:| do
 	if self.canCancel then
-		self:remove()
+		self:close()
 	end
 end
-Window.remove = |:| do
+Window.close = |:| do
 	self.closed = true
 	self.client.winstack:removeObject(self)
 end
@@ -143,11 +152,18 @@ Window.moveCursor = |:,step|do
 	repeat
 		self.currentLine = (self.currentLine - 1 + step) % #self.selectableLines + 1
 		line = self.selectableLines[self.currentLine]
+
+		-- TODO hmm if a window is bigger than the screen, hmm
+		-- we will also need to setSize
+		-- and if we're setting size by lines and lines overflows window,
+		--  we should position the window up ....
+		local visibleLines = ui.size.y - self.pos.y - 2
+
 		local row = line.row
 		if row < self.firstLine then
 			self.firstLine = row
-		elseif row > self.firstLine + (ui.size.y - 3) then
-			self.firstLine = row - (ui.size.y - 3)
+		elseif row > self.firstLine + visibleLines then
+			self.firstLine = math.max(1, row - visibleLines)
 		end
 
 		-- if we got a moveCursor(0) to refresh disabled, then cycle fwd if it's disabled:
@@ -177,7 +193,7 @@ Window.draw = |:, client|do
 	local box = box2(self.border.min+1, self.border.max-1)
 	local cursor = box.min - 1
 	-- TODO some (more) and (less) display
-	local i = self.firstLine
+	local i = math.max(1, self.firstLine)
 	while
 	--cursor.y < self.border.max.y and
 	i <= #self.lines
@@ -202,6 +218,12 @@ Window.draw = |:, client|do
 		blend(-1)
 	end
 end
+Window.doModal = |:| do	-- :run() or nah?
+	-- modal wait for close
+	while not self.closed do
+		flip()
+	end
+end
 
 DoneWindow = Window:subclass()
 DoneWindow.refresh = |:,text|do
@@ -212,6 +234,7 @@ local shorthandStat = {
 	level = 'Lv. ',
 	exp = 'Exp.',
 	hpMax = 'HP  ',
+	mpMax = 'MP  ',
 	speed = 'Spd.',
 	physPower = 'Atk.',
 	physDefense = 'Def.',
@@ -244,25 +267,35 @@ Client.StatWindow.refresh = |:, field, equip|do
 		equipStats = recordStats()
 		ent[field] = lastEquip
 	end
+
 	local lines = table()
 	if ent.statFields then
 		for _,field in ipairs(ent.statFields) do
-			local fieldName = shorthandStat[field]or field
-			local value = currentStats[field]
-			if equipStats and equipStats[field] then
-				local dif = equipStats[field] - currentStats[field]
-				if dif ~= 0 then
-					local sign = dif>0 and'+'or''
-					value = '('..sign..dif..')'
+			if field ~= 'hp'
+			and field ~= 'mp'
+			then
+				local fieldName = shorthandStat[field]or field
+				local value = currentStats[field]
+				if equipStats and equipStats[field] then
+					local dif = equipStats[field] - currentStats[field]
+					if dif ~= 0 then
+						local sign = dif>0 and'+'or''
+						value = '('..sign..dif..')'
+					end
 				end
+				--if self.client.army.battle then
+					if field == 'hpMax' then
+						value = ent.hp..'/'..value
+					elseif field == 'mpMax' then
+						value = ent.mp..'/'..value
+					end
+				--end
+				local s = fieldName..' '..value
+				lines:insert(s)
 			end
-			if self.client.army.battle and field == 'hpMax' then
-				value = ent.hp..'/'..value
-			end
-			local s = fieldName..' '..value
-			lines:insert(s)
 		end
 	end
+
 	local gold = self.client.army.gold
 	if gold then
 		lines:insert('gold '..tostring(gold))
@@ -476,7 +509,49 @@ trace('Skill subskill', args.subskill?.name)
 --]]
 	lines:insert{
 		text = 'Done',
-		onSelect = || self.client.army.battle:endTurn(),
+		onSelect = || do
+			fork(||do
+				Window{
+					client = client,
+					lines = {'Choose Direction'},
+					update = |win|do
+						for dirIndex=0,3 do
+							if client:btnp(dirIndex) then
+								currentEnt.dirIndex = (dirIndex + math.round(client.view.destAngle / 90) - 1) & 3
+							end
+						end
+						if client:btnp'b' then
+							-- on cancel, just leave?
+							-- or should this be 'cancel' the done and go back to turn choice?
+							win:close()
+						end
+						if client:btnp'a' then
+							win:close()
+						end
+					end,
+					draw3D = |win| do
+						--[[ this isn't wokring
+						matpush()
+						mattrans(currentEnt.pos:unpack())
+						--matrot(math.rad(90 * currentEnt.dirIndex))
+						mattrans(1, -.25, 2)
+						--matscale(1/8, 1/8, 1/8)
+						poke(ramaddr'useHardwareLighting', 0)
+						--text('\xe0', colors.white)
+						rect(0,0,8,8, colors.white)
+						poke(ramaddr'useHardwareLighting', useHardwareLighting)
+						matpop()
+						--]]
+						-- [[
+						local x,y,z = (currentEnt.standPos + dirForIndex[currentEnt.dirIndex]):unpack()
+						hiliteTileSurface(x,y,z,colors.white)
+						--]]
+					end,
+				}:doModal()
+
+				client.army.battle:endTurn()
+			end)
+		end,
 	}
 	lines:insert{
 		text = 'Status',
@@ -619,7 +694,7 @@ wait for client to push a button
 text = text to display
 --]]
 Client.dialog = |:, text| do
-	
+
 	-- auto wrap long lines?
 	local maxline = ui.size.x-4	-- 2 border on either side
 	local wrappedlines = table()
@@ -658,7 +733,7 @@ Client.dialog = |:, text| do
 	while not done do
 		flip()
 	end
-	win:remove()	-- :close()
+	win:close()
 end
 
 --[[
@@ -695,7 +770,7 @@ Client.prompt = |:, options, header, args| do
 
 	local win = Window(args)
 	while not done do flip() end
-	win:remove()
+	win:close()
 
 	return result
 end
@@ -788,15 +863,13 @@ Client.pickTile = |:, args| do
 			self.lastCursorPos = tile.pos:clone()
 
 			ok(win, tile.pos)
-			win:remove()
+			win:close()
 		end
 		win.cancel = |win| do
 			local _ = cancel?()
-			win:remove()
+			win:close()
 		end
-
-		-- modal wait for done/close
-		while not win.closed do flip() end
+		win:doModal()
 	end)
 end
 
@@ -826,7 +899,7 @@ BattleMoveWindow.onPickTile = |:, tile| do
 			ent.movesLeft = ent:stat'move'
 		end
 
-		self:remove()
+		self:close()
 	end)
 end
 
@@ -861,7 +934,7 @@ Client.ChooseEquipItemWindow.init = |:, args| do
 					equipFieldWindow:refresh()
 
 					statWin:refresh()
-					self:remove()
+					self:close()
 				end,
 			}, #t+1
 		end)
@@ -952,7 +1025,7 @@ Client.PlayerWindow.refresh = |:|do
 							end,
 							onSelect = ||do
 								ent:setJob(job)
-								jobWin:remove()
+								jobWin:close()
 								self:refresh()
 							end,
 						}, #t+1
@@ -1034,7 +1107,7 @@ Client.PlayerWindow.refresh = |:|do
 										text = skill.name,
 										onSelect = ||do
 											ent:setSkill(skillField, skill ~= nullSkill and skill or nil)
-											skillListWin:remove()
+											skillListWin:close()
 											refreshSkillFieldWin()
 										end,
 									}
@@ -1116,9 +1189,9 @@ Client.ArmyWindow.init = |:, args| do
 		end,
 	}))
 end
-Client.ArmyWindow.remove = |:|do
-	self.statWin:remove()
-	Client.ArmyWindow.super.remove(self)
+Client.ArmyWindow.close = |:|do
+	self.statWin:close()
+	Client.ArmyWindow.super.close(self)
 end
 
 
@@ -1130,7 +1203,6 @@ Client.InspectTileWindow.init = |:, args| do
 	self.statWin = Client.StatWindow{
 		client = client,
 		pos = vec2(1, 10),
-		transparent = true,
 	}
 	client.winstack:removeObject(self.statWin)
 	client.winstack:insert(#client.winstack, self.statWin)
@@ -1142,15 +1214,18 @@ Client.InspectTileWindow.onMove = |:| do
 	local ents = entsAtPos(self.cursorPos:unpack())
 	if #ents > 0 then
 		local ent = ents[math.floor(time() % #ents) + 1]
+		self.statWin.transparent = true
 		self.statWin.ent = ent
+		-- 'Close' needed here too or nah?
 		self.statWin:refresh()
 	else
+		self.statWin.transparent = false
 		self.statWin:setLines{'>Close'}
 	end
 end
 Client.InspectTileWindow.cancel= |:| do
-	self.statWin:remove()
-	self:remove()
+	self.statWin:close()
+	self:close()
 end
 Client.InspectTileWindow.chooseTile = |:| do
 	self:cancel()
@@ -1174,7 +1249,7 @@ Client.MapOptionsWindow.init = |:,args|do
 		},
 		{
 			text = 'Done',
-			onSelect = || self:remove(),
+			onSelect = || self:close(),
 		},
 	}
 	Client.MapOptionsWindow.super.init(self, args)
@@ -1213,7 +1288,7 @@ Client.update = |:|do
 	end
 
 	-- don't do walking if we're asked not to
-	if not self.canControlPlayer then return end 
+	if not self.canControlPlayer then return end
 
 	-- no win open -- handle the main state
 	-- TODO what if i want a window open while I walk?
@@ -1399,10 +1474,10 @@ Client.render = |:|do
 	matident()
 	matident(1)
 	matident(2)
-	
+
 	local screenWidth, screenHeight = peekw(ramaddr'screenWidth'), peekw(ramaddr'screenHeight')
 	matortho(0, screenWidth, screenHeight, 0)
-	
+
 	scene:drawBackground(screenWidth, screenHeight)
 
 	-- turn on lighting for view setup & drawing the illuminated scene.
@@ -1436,6 +1511,13 @@ Client.render = |:|do
 
 	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
 	poke(ramaddr'useHardwareLighting', 0)
+
+	for _,particle in ipairs(particles) do
+		particle:draw(view)
+	end
+	-- particles will turn on blending, so turn it off here
+	blend(-1)
+
 
 	for _,battle in ipairs(battles) do
 		battle:drawBorder()
@@ -1488,11 +1570,6 @@ Client.render = |:|do
 -- shadows dont like menu cuz clearing the dpeth for menu rendering also clears shadows
 -- also, resetting the matrices mean that they are bad during the final pass
 -- i'll try to save the viewMat during triBuf draws ... or at the first triBuf draw when lighting is enabled ...
-
-
-	local aspectRatio = getAspectRatio()
-	UI.size.y = math.floor(UI.size.x / aspectRatio)
-	UI.bbox.max:set(UI.size)
 
 	matident()
 	matident(1)

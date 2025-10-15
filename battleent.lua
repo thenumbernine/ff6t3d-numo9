@@ -50,12 +50,11 @@ local equipOtherHands = {
 }
 
 BattleEnt = Entity:subclass()
-BattleEnt.name='BattleEnt'
+BattleEnt.name = 'BattleEnt'
 
 -- TODO just make this a subclass test
-BattleEnt.canBattle=true
+BattleEnt.canBattle = true
 BattleEnt.solid = true
-BattleEnt.attackable = true
 BattleEnt.walkSpeed  =  7
 
 -- stats init value (TODO baseline? per job? idk?)
@@ -80,12 +79,14 @@ BattleEnt.magicDefense = 0
 BattleEnt.physEvade = 5
 BattleEnt.magicEvade = 0
 
+--[[ I was trying my own algo based level up stats
 -- later i'll sort out leveling up
 BattleEnt.speedLevelUpRange = vec2(0, .1)
 BattleEnt.physPowerLevelUpRange = vec2(0, 1)
 BattleEnt.physDefenseLevelUpRange = vec2(0, 1)
 BattleEnt.hitChanceLevelUpRange = vec2(0, 1)
 BattleEnt.physEvadeLevelUpRange = vec2(0,1)
+--]]
 
 BattleEnt.statFields = table{
 	'level',
@@ -185,6 +186,10 @@ end
 --]=]
 
 BattleEnt.init = |:,args|do
+
+	-- here or in Entity?  Enitty has walkTo funtionality so. .. maybe Entity eventually
+	self.wanderIdle = args.wanderIdle
+
 	self.gender = args.gender or BattleEnt.genders:pickRandom()
 
 --[=[
@@ -478,12 +483,32 @@ end
 BattleEnt.addExp = |:,exp|do
 	assert(exp)
 
+	-- base addExp
 	exp = self:getAttributeMethodModifier{method='modifyExpGain', value=exp or 0}
 	for _,field in ipairs(self.equipFields) do
 		local equip = self[field]
 		if equip and equip.onExpGain then exp = equip.onExpGain(exp, self) or exp end
 	end
 
+	-- now do level ups
+	self.expForLevelUp = self.expForLevelUp - exp
+	while self.expForLevelUp <= 0 do
+		self.level = self.level + 1
+		self.expForLevelUp = self.expForLevelUp + expForLevelUp[self.level]
+		self.hpMax = self.hpMax + (hpOnLevelUp[self.level-1] or 0)
+		self.mpMax = self.mpMax + (mpOnLevelUp[self.level-1] or 0)
+		for _,field in ipairs(self.equipFields) do
+			local equip = self[field]
+			if equip and equip.onLevelUp then
+				equip.onLevelUp(self)
+			end
+		end
+	end
+
+	--[[
+	-- idk something I was doing on my own I guess
+	-- maybe I'll do more of this with curve fitting to the FF6 #s or something
+	-- later
 	exp = math.floor(exp)
 	self.exp = self.exp + exp
 	local oldLevel = self.level
@@ -500,6 +525,7 @@ BattleEnt.addExp = |:,exp|do
 			end
 		end
 	end
+	--]]
 end
 
 BattleEnt.getExpGiven=|:|do
@@ -510,7 +536,7 @@ end
 ------------------ attributes
 
 
-BattleEnt.checkAttributes = |:, | do
+BattleEnt.checkAttributes = |:| do
 	self:removeAttributes(self:getPermAttributesImmune())
 	local permAttrs = self:getPermAttributes()
 	local attrs = self.attributes:mapi(|attr| attr.name)
@@ -522,7 +548,7 @@ end
 --[[
 returns a set of all names of all attribute immunities by equipment and skills
 --]]
-BattleEnt.getPermAttributesImmune = |:, | do
+BattleEnt.getPermAttributesImmune = |:| do
 	local attrsImmune = table()
 	for _,equipField in ipairs(self.equipFields) do
 		local item = self[equipField]
@@ -548,7 +574,7 @@ end
 returns a set of all attributes given by equipment and skills
 precedence is (a) first collect all given attrs (b) next clear all immunities
 --]]
-BattleEnt.getPermAttributes = |:, | do
+BattleEnt.getPermAttributes = |:| do
 	local attrsGiven = table()
 	local attrSources = self.equipFields
 		:mapi(|equipField| self[equipField])
@@ -669,7 +695,7 @@ BattleEnt.setAttributes = |:, attributes| do
 	end
 end
 
-BattleEnt.checkAttributes = |:, | do
+BattleEnt.checkAttributes = |:| do
 	self:removeAttributes(self:getPermAttributesImmune())
 	local permAttrs = self:getPermAttributes()
 	local attrs = self.attributes:mapi(|attr| attr.name)
@@ -846,7 +872,7 @@ end
 -- usually I don't reflect stuff directly from BattleEnt ...
 -- I did for the sake of setJob
 -- but this could be invoked by setSkill or setEquip
-BattleEnt.checkEquip = |:, | do
+BattleEnt.checkEquip = |:| do
 	for _,equipField in ipairs(self.equipFields) do
 		local curEquip = self[equipField]
 		if curEquip and not self:canEquip(equipField, curEquip) then
@@ -884,7 +910,7 @@ BattleEnt.setEquip = |:, field, item| do
 	self:checkAttributes()
 end
 
-BattleEnt.getAllSkills = |:, | do
+BattleEnt.getAllSkills = |:| do
 	local unitSkills = table()
 	for _,field in ipairs(self.skillFields) do
 		local skill = self[field]
@@ -972,7 +998,7 @@ make sure no-prereq jobs are added
 make sure prereq-fulfilled jobs are added
 TODO make sure teammate-unlocked jobs are added
 --]]
-BattleEnt.prepJobInfos = |:, | do
+BattleEnt.prepJobInfos = |:| do
 	for _,job in ipairs(jobs) do
 		--if job.canRecruit -- I forget what this was for
 		if job:prereqFulfilled(self)
@@ -994,6 +1020,7 @@ BattleEnt.getJobInfo = |:, jobName| do
 end
 
 BattleEnt.setHP = |:, hp| do
+trace('ent', self.army?.affiliation, 'setHP', hp)
 	self.hp = hp
 	if self.hp == 0 then
 		for _,attr in ipairs(self.attributes) do
@@ -1003,7 +1030,7 @@ BattleEnt.setHP = |:, hp| do
 	self:resetSeq()
 end
 
-BattleEnt.resetSeq = |:, | do
+BattleEnt.resetSeq = |:| do
 	self.seq = nil
 	if self.hp == 0 then
 		self.seq = 'dead'
@@ -1012,11 +1039,11 @@ BattleEnt.resetSeq = |:, | do
 	end
 end
 
-BattleEnt.checkReact = |:, | do
+BattleEnt.checkReact = |:| do
 	return math.random(100) <= self:stat'brave'
 end
 
-BattleEnt.isCritical = |:, | do
+BattleEnt.isCritical = |:| do
 	return self.hp <= self:stat'hpMax' / 6
 end
 
@@ -1089,7 +1116,7 @@ BattleEnt.update = |:| do
 				self:lookAt(nextStep)
 				self:setPos(nextStep)
 			else
-				self.seq = nil
+				self:resetSeq()
 			end
 		else	-- leader of our party
 			for i=1,#self.followBuffer do
@@ -1100,7 +1127,7 @@ BattleEnt.update = |:| do
 			if getEnts then
 				for _,ent in ipairs(getEnts) do
 					if ent.get then
-						self.seq = nil
+						self:resetSeq()
 						ent:get(self)
 					end
 				end
@@ -1186,38 +1213,6 @@ self.showTiles = tiles
 		Battle{armies=armies, bbox=battleBox}
 	end
 end
-BattleEnt.die = |:|do
-	self:setDead(true)
-	self.seq = 'dead'
-	local lastToDie = true
-	for _,ent in ipairs(self.army.ents) do
-		if ent ~= self and not ent.dead then
-			lastToDie = false
-			break
-		end
-	end
-	local t = Treasure{
-		standPos = self.standPos,
-	}
-	if lastToDie then
-		t.gold = self.army.gold
-		self.army.gold = 0
-	end
-	for _,equip in ipairs(self.equipFields) do
-		local item = self[equip]
-		if item then
-			self.army:removeItem(item)
-			t:addItem(item)
-		end
-	end
-	if lastToDie then
-		for i=#self.army.items,1,-1 do
-			local item = self.army.items[i]
-			self.army:removeItem(item)
-			t:addItem(item)
-		end
-	end
-end
 
 BattleEnt.setJob = |:, job| do
 	assert.is(job, Job, "tried to set job to a non-job")
@@ -1230,7 +1225,7 @@ end
 
 BattleEnt.beginBattle = |:,battle|do
 	self.battle = battle
-	self.seq = nil
+	self:resetSeq()
 	self.chargeTime = 0
 	self.hp = self:stat'hpMax'
 	self.movesLeft = 0
@@ -1267,12 +1262,12 @@ BattleEnt.endTurn = |:|do
 end
 --]=]
 
-BattleEnt.getDeltaCharge = |:, | do
+BattleEnt.getDeltaCharge = |:| do
 	local speedScale = self:getAttributeMethodModifier{method='modifySpeedScale', value=96}
 	return math.floor((speedScale * (self:stat'speed' + 20)) / 16)
 end
 
-BattleEnt.countsTowardsLose = |:, | do
+BattleEnt.countsTowardsLose = |:| do
 	return self:getAttributeField'countsTowardsLose'
 		or self.hp == 0
 end
