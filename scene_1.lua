@@ -54,6 +54,7 @@ scene_1.start = |:|do
 						sheetInfo.pos[1]
 						| (sheetInfo.pos[2] << 5)
 						| (sheetInfo.sheet << 10),
+					palette = sheetInfo.sheet - 8,
 					spriteWidth = sheetInfo.size[1],
 					spriteHeight = sheetInfo.size[2],
 

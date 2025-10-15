@@ -169,6 +169,7 @@ Entity.init = |:,args| do
 	self.spriteIndex = args.spriteIndex ?? self.spriteIndex
 	self.spriteWidth = args.spriteWidth ?? self.spriteWidth
 	self.spriteHeight = args.spriteHeight ?? self.spriteHeight
+	self.palette = args.palette ?? self.palette
 
 	self.name = args.name ?? self.name
 
@@ -408,6 +409,7 @@ Entity.walkAlongPath = |:, path| do
 end
 
 Entity.runAnim = |:, seq| do
+	if not self.anim then return end 	-- sleep at least?
 	local startTime = time()
 	local lastSeq = self.seq
 	local lastFrame = self.frameIndex
@@ -509,6 +511,7 @@ end
 	matrot(math.rad(view.angle + 90), 0, 0, 1)
 	matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
 	if spriteIndex then
+		poke(ramaddr'paletteBlobIndex', self.palette or 0)
 		-- left should be left
 		-- but because i flipped the coordinate system from left-hand to right-hand
 		-- now everything is mirrored
@@ -518,6 +521,7 @@ end
 		else
 			spr(spriteIndex, -4 * spriteWidth / 16, -8 * spriteHeight / 16, spriteWidth, spriteHeight, nil, nil, nil, nil, 1 / 16, 1 / 16)
 		end
+		poke(ramaddr'paletteBlobIndex', 0)
 	else
 		-- let me know something is there ...
 		matscale(1/16, 1/16, 1/16)
