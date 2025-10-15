@@ -58,8 +58,8 @@ jobs = table{
 	{
 		name='Knight',
 		sprite = 'soldier',
-		primarySkill = 'Jump';
-		skills = {'X-Jump', 'Knight Rider'};
+		primarySkill = 'Jump',
+		skills = {'X-Jump', 'Knight Rider'},
 	},
 	{
 		name='Thief',
@@ -80,26 +80,26 @@ jobs = table{
 	{
 		name='Berzerker',
 		sprite = 'umaro',
-		skills = {'X-Fight'};
+		skills = {'X-Fight'},
 		attributes = {'Berzerk'},
 	},
 	{
 		name = 'Ninja',
-		sprite = 'shadow';
-		primarySkill = 'Throw';
-		skills = {'Two Swords', 'Sniper Sight'};
+		sprite = 'shadow',
+		primarySkill = 'Throw',
+		skills = {'Two Swords', 'Sniper Sight'},
 	},
 	{
-		name = 'Engineer';
-		sprite = 'edgar';
-		primarySkill = 'Tools';
-		skills = {};
+		name = 'Engineer',
+		sprite = 'edgar',
+		primarySkill = 'Tools',
+		skills = {},
 	},
 	{
-		name='HolyKnight';
-		sprite = 'leo';
-		primarySkill = 'Shock';
-		skills = {'Raise Phys Damage', 'Raise Magic Damage'};
+		name='HolyKnight',
+		sprite = 'leo',
+		primarySkill = 'Shock',
+		skills = {'Raise Phys Damage', 'Raise Magic Damage'},
 	},
 
 	-- alt
@@ -121,10 +121,10 @@ jobs = table{
 		skills = {'Control'},
 	},
 	{
-		name='Trainer';
-		sprite = 'gau';
-		primarySkill = 'Rage';
-		skills = {'Raise Vigor'};
+		name='Trainer',
+		sprite = 'gau',
+		primarySkill = 'Rage',
+		skills = {'Raise Vigor'},
 	},
 	{
 		name='Gambler',
@@ -160,7 +160,7 @@ jobs = table{
 		name='TimeMage',
 		sprite = 'celes',
 		primarySkill = 'Time Magic',
-		skills = {'Runic'};
+		skills = {'Runic'},
 	},
 	{
 		name='Oracle',		-- merchant
@@ -168,10 +168,10 @@ jobs = table{
 		primarySkill = 'Grey Magic',
 	},
 	{
-		name='Summoner';		-- kefka
-		sprite = 'kefka';
-		primarySkill = 'Summon';
-		skills = {'Spells Cost Half'};
+		name='Summoner',		-- kefka
+		sprite = 'kefka',
+		primarySkill = 'Summon',
+		skills = {'Spells Cost Half'},
 	},
 
 	-- joke
@@ -185,7 +185,7 @@ jobs = table{
 		name='Esper',		-- morphed terra
 		sprite = 'morphed_terra',
 		primarySkill = 'Morph',
-		skills = {'Spells Cost One'};
+		skills = {'Spells Cost One'},
 	},
 	{
 		name='Ghost',		-- ghost
@@ -198,16 +198,6 @@ jobs = table{
 		sprite = 'leo',	-- sprite plz?
 		primarySkill = 'MagiTech',
 	},
-}:mapi(|jobDesc| do
-	local cl = Job:subclass(jobDesc)
-	cl.skills = table(cl.skills):mapi(|skillName| skills![skillName])
-	if cl.primarySkill then
-		cl.primarySkill = skills![cl.primarySkill]
-		if not cl.skills:find(cl.primarySkill) then
-			cl.skills:insert(1, cl.primarySkill)
-		end
-	end
-	return cl
-end):setmetatable(nil)
+}:mapi(|jobDesc| (Job:subclass(jobDesc))):setmetatable(nil)
 
 applyNamedFields(jobs)

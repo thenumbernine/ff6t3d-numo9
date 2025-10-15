@@ -1026,3 +1026,14 @@ end)
 	:setmetatable(nil)
 
 applyNamedFields(skills)
+
+-- map from name to skills
+for _,job in ipairs(jobs) do
+	job.skills = table(job.skills):mapi(|skillName| skills![skillName])
+	if job.primarySkill then
+		job.primarySkill = skills![job.primarySkill]
+		if not job.skills:find(job.primarySkill) then
+			job.skills:insert(1, job.primarySkill)
+		end
+	end
+end

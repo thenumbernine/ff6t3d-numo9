@@ -33,7 +33,7 @@ sheet 8 is the tilemap sheet.
 sheet 9 is the world tilesheet.
 sheet 10 is the narshe tilesheet.
 
-sheets 11-21 are monsters
+sheets 11-21 are monster sheets.
 
 ## meshes:
 

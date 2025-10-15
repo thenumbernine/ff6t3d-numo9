@@ -1,473 +1,439 @@
+local itemStatBlobAddr = blobaddr('data', 8)
+local colosseumBlobAddr = blobaddr('data', 9)
+local itemNameBlobAddr = blobaddr('data', 10)
+local spellEsperDanceNameBlobAddr = blobaddr('data', 11)
+
+-- mod/ff6/dbgen/genitemdb.lua:
+
+local numItems = 0x100
+local itemStatSize = 0x1E
+
+local numEspers = 0x1B
+
+local numTotalItems = numItems + numEspers
+
+local esperStatBlobAddr = itemStatBlobAddr + numItems * itemStatSize
+
+local itemNames = makeUniqueNameList(numTotalItems, {
+	{offset=itemNameBlobAddr, size=0xD, count=numItems},					-- items
+	{offset=spellEsperDanceNameBlobAddr + 7 * 54, size=8, count=numEspers, indexOffset=numItems},	-- espers
+})
+
+local signed8bitFunc = |x| x & 8 ~= 0 and -(x & 7) or x
+
+local itemTypes = table{	-- zero-based
+	'Tool',
+	'Weapon',
+	'Body',
+	'Shield',
+	'Headgear',
+	'Accessory',	-- relics and espers
+	'Item',
+}
+
+local defenseTypes = table{'Body', 'Shield', 'Headgear', 'Accessory'}
+
+-- the place that the item is equipped...
+local equippableTypes = table{'Weapon', 'Body', 'Shield', 'Headgear', 'Accessory'}
+
+-- what kind of equipment it is (lookup to the equipmentClass table for who can use it / modifiers)
+local equipmentClassName = table{
+
+	-- weapons
+	'knife',
+	'sword',
+	'spear',
+	'ninjaSword',
+	'samuraiSword',
+	'rod',
+	'brush',
+	'throwable',
+	'misc',
+	'gambler',
+	'claw',
+
+	-- shields
+	'buckler',
+	'shield',
+
+	-- helmets
+	'helmet',
+	'headband',
+	'hood',
+	
+	-- armors
+	'vest',
+	'robe',
+	'gown',
+	'gear',
+	'suit',
+	'mail',
+	'armor',
+}
+
+
+local equipSection = makeFlagSection(table.mapi(jobs, |job| job.name))
+
+local evadeFunc = |x| do
+	if x > 10 then x = -99
+	elseif x > 5 then x = 5 - x
+	end
+	x = x * 10
+	return x
+end
+
+
+local esperCharModifier = {
+	{onLevelUp=|char| do char.hpMax *= 1.1 end},
+	{onLevelUp=|char| do char.hpMax *= 1.3 end},
+	{onLevelUp=|char| do char.hpMax *= 1.5 end},
+	{onLevelUp=|char| do char.mpMax *= 1.1 end},
+	{onLevelUp=|char| do char.mpMax *= 1.3 end},
+	{onLevelUp=|char| do char.mpMax *= 1.5 end},
+	{onLevelUp=|char| do char.hpMax *= 2 end},
+	{onExpGain=|exp| math.floor(exp * 1.3)},			-- TODO - onLevelUp = function(exp) return math.floor(exp * 1.3) end
+	{onExpGain=|exp| math.floor(exp * 1.5)},			-- TODO - onLevelUp = function(exp) return math.floor(exp * 1.5) end
+	{onLevelUp=|char| do char.physPower += 1 end},
+	{onLevelUp=|char| do char.physPower += 2 end},
+	{onLevelUp=|char| do char.speed += 1 end},
+	{onLevelUp=|char| do char.speed += 2 end},
+	{onLevelUp=|char| do char.stamina += 1 end},
+	{onLevelUp=|char| do char.stamina += 2 end},
+	{onLevelUp=|char| do char.magicPower += 1 end},
+	{onLevelUp=|char| do char.magicPower += 2 end},
+}
+
+
+
+
 local Item = class()
 Item.__lt=|a,b|((items:find(getmetatable(a)) or 0)<(items:find(getmetatable(b)) or 0))
 
---[=[
-local Potion = Item:subclass()
-Potion.name = 'Potion'
-Potion.healRange = vec2(20,30)
-Potion.init = |:,...|do
-	if Potion.super.init then Potion.super.init(self, ...) end
-	setFieldsByRange(self, {'heal'})
-	self.heal = math.floor(self.heal)
-	self.name = self.name .. '(+'..self.heal..')'
-end
+items = range(0,numItems-2):mapi(|itemIndex| do
+	local itemStatAddr = itemStatBlobAddr + itemIndex * itemStatSize
+	local itemType = itemTypes[1 + (0xF & peek(0 + itemStatAddr))] or 'Unknown'
 
--- TODO should 'use' let the player pick?
--- or should 'use' just give to the entity using it?
-Potion.use = |:,who|do
-	who.hp = math.min(who.hp + self.heal, who:stat'hpMax')
-end
+	local isEquippable = not not equippableTypes:find(itemType)
+	local isDefenseType = defenseTypes:find(itemType)
 
-local Equipment = Item:subclass{
-	init = |:,maxLevel|do
-		assert(self.baseTypes, "tried to instanciate an equipment of type "..self.name.." with no basetypes")
-		local baseTypeOptions = table(self.baseTypes)
-		local modifierOptions = table(self.modifiers)
-		if maxLevel then
-			local filter = |baseType|do
-				return not baseType.dropLevel or baseType.dropLevel <= maxLevel
+	local item = {
+		name = itemNames[1 + itemIndex],
+		type = itemType,
+		throwable = 0x10 == 0x10 & peek(0 + itemStatAddr) or nil,
+		useInBattle = 0x20 == 0x20 & peek(0 + itemStatAddr) or nil,
+		useInMenu = 0x40 == 0x40 & peek(0 + itemStatAddr) or nil,
+	
+		jobsCanUse = equipSection(peekw(1 + itemStatAddr)),
+		impItem = 0x40 == 0x40 & peek(2 + itemStatAddr) or nil,
+		meritAward = 0x80 == 0x80 & peek(2 + itemStatAddr) or nil,
+		spellLearnRate = ifNot0(peek(3 + itemStatAddr)),
+		spellLearned = ifNot0(peek(4 + itemStatAddr)),
+		reducedRandomBattles = 1 == 1 & peek(5 + itemStatAddr) or nil,
+		preventRandomBattles = (1<<1) == (1<<1) & peek(5 + itemStatAddr) or nil,
+		sprintWhileWalking = (1<<5) == (1<<5) & peek(5 + itemStatAddr) or nil,
+
+		targetting = targettingSection(peek(0xE + itemStatAddr)),
+	}
+
+	if isEquippable then
+
+		item.recoverHPWhileWalking = (peek(5 + itemStatAddr) >> 7) & 1
+		item.raisePhysDamage = (peek(9 + itemStatAddr) >> 0) & 1
+		item.raiseMagicDamage = (peek(9 + itemStatAddr) >> 1) & 1
+		item.raiseMagicDefense = (peek(9 + itemStatAddr) >> 5) & 1
+		item.raisePreEmptiveAttackRate = (peek(0xA + itemStatAddr) >> 0) & 1
+		item.raiseStealRate = (peek(0xB + itemStatAddr) >> 0) & 1
+		item.raiseSketchRate = (peek(0xB + itemStatAddr) >> 2) & 1
+		item.raiseControlRate = (peek(0xB + itemStatAddr) >> 3) & 1
+		item.alwaysHit = (peek(0xB + itemStatAddr) >> 4) & 1
+				
+		do
+			local flags = {
+				{'raiseHPByQuarter', 9, bitOffset=2, bitSize=1, field='hpMax',
+					op=|:, field, value, baseValue, unit|
+						value + math.floor(baseValue/4)
+					},
+				{'raiseHPByHalf', 9, bitOffset=3, bitSize=1, field='hpMax',
+					op=|:, field, value, baseValue, unit|
+						value + math.floor(baseValue/2)
+					},
+				{'raiseHPByEighth', 9, bitOffset=4, bitSize=1, field='hpMax',
+					op=|:, field, value, baseValue, unit|
+						value + math.floor(baseValue/8)
+					},
+				{'raiseMPByHalf', 9, bitOffset=6, bitSize=1, field='mpMax', 
+					op=|:, field, value, baseValue, unit|
+						value + math.floor(baseValue/2)
+					},
+				{'raiseMPByEighth', 9, bitOffset=7, bitSize=1, field='mpMax',
+					op=|:, field, value, baseValue, unit|
+						value + math.floor(baseValue/8)
+					},
+				{'raiseVigorByHalf', 0xB, bitOffset=7, bitSize=1, field='vigor',
+					op=|:, field, value, baseValue, unit|
+						value + math.floor(baseValue/2)
+					},
+				{'impItem', 2, bitOffset=6, bitSize=1, field='physPower', 
+					op=|:, field, value, baseValue, unit| do
+						if not unit:hasAttribute'Imp' then
+							-- imp item? weapon physPower is 1
+							local fieldvalue = self[field]
+							if fieldvalue and fieldvalue > 0 then
+								return value - fieldvalue + 1		-- subtract out old and replace with '1'
+							end
+						end
+					end},
+			}
+			local found = false
+			for _,flag in ipairs(flags) do
+				flag.value = (peek(flag[2] + itemStatAddr) >> flag.bitOffset) & ((1 << flag.bitSize)-1)
+				if flag.value ~= 0 then
+					found = true
+				end
 			end
-			baseTypeOptions = baseTypeOptions:filter(filter)
-			modifierOptions = modifierOptions:filter(filter)
-		end
-		local baseType = baseTypeOptions[math.random(#baseTypeOptions)]
-		local modifier = modifierOptions[math.random(#modifierOptions)]
-		self.name = modifier.name
-		if self.name ~= '' then self.name = self.name..' ' end
-		self.name = self.name..baseType.name
-		for _,baseField in ipairs(BattleEnt.statFields) do
-			if table.find(self.modifierFields, baseField) then
-				local field = baseField..'Range'
-				local range = vec2()
+			if not found then return end
 
-				if self[field] then range += self[field] end
-				if baseType[field] then range += baseType[field] end
-				if modifier[field] then range += modifier[field] end
-				self[field] = range
+			item.calcUnitStat = |...| do
+				local self, field, value, baseValue, unit = ...
+				for _,flag in ipairs(flags) do
+					if flag.value ~= 0 then
+						if field == flag.field then 
+							value = flag.op(...) or value
+						end
+					end
+				end
+				return value
 			end
 		end
-		setFieldsByRange(self, BattleEnt.statFields)
-	end,
-}
 
-local weaponBaseTypes = {
-	{name='Derp', attackRange=5, hitChanceRange=5, dropLevel=0},
-	{name='Dagger', attackRange=10, hitChanceRange=10, dropLevel=1},
-	{name='Sword', attackRange=15, hitChanceRange=15, dropLevel=2},
-	{name='Flail', attackRange=20, hitChanceRange=20, dropLevel=3},
-	{name='Axe', attackRange=25, hitChanceRange=25, dropLevel=4},
-	{name='Boomerang', attackRange=30, hitChanceRange=30, dropLevel=5},
-	{name='Bow', attackRange=35, hitChanceRange=35, dropLevel=6},
-	{name='Star', attackRange=40, hitChanceRange=40, dropLevel=7},
-	{name='Bow', attackRange=45, hitChanceRange=45, dropLevel=8},
-}
-for _,weapon in ipairs(weaponBaseTypes) do
-	weapon.attackRange = vec2(math.floor(weapon.attackRange * .75), weapon.attackRange)
-	weapon.hitChanceRange = vec2(math.floor(weapon.hitChanceRange * .75), weapon.hitChanceRange)
-end
+		item.preventBackAttack = (peek(0xA + itemStatAddr) >> 1) & 1
+		item.changeFightToJump = (peek(0xA + itemStatAddr) >> 2) & 1
+		item.changeMagicToXMagic = (peek(0xA + itemStatAddr) >> 3) & 1
+		item.changeSketchToControl = (peek(0xA + itemStatAddr) >> 4) & 1
+		item.changeSlotToGPRain = (peek(0xA + itemStatAddr) >> 5) & 1
+		item.changeStealToCapture = (peek(0xA + itemStatAddr) >> 6) & 1
+		item.jumpContinuously = (peek(0xA + itemStatAddr) >> 7) & 1
 
-local weaponModifiers = {
-	{name="Plain ol'"},
-	{name='Short', attackRange=vec2(0,5), hitChanceRange=vec2(0,10), dropLevel=0},
-	{name='Long', attackRange=vec2(3,8), hitChanceRange=vec2(5,15), dropLevel=5},
-	{name='Heavy', attackRange=vec2(3,8), hitChanceRange=vec2(5,15), dropLevel=10},
-	{name='Bastard', attackRange=vec2(0,10), hitChanceRange=vec2(10,20), dropLevel=15},
-	{name='Demon', attackRange=vec2(20,20), hitChanceRange=vec2(30,35), dropLevel=20},
-	{name='Were', attackRange=vec2(20,25), hitChanceRange=vec2(35,45), dropLevel=25},
-	{name='Rune', attackRange=vec2(30,35), hitChanceRange=vec2(40,50), dropLevel=30},
-	{name='Dragon', attackRange=vec2(30,40), hitChanceRange=vec2(40,50), dropLevel=35},
-	{name='Quick', attackRange=vec2(40,45), hitChanceRange=vec2(90,100), dropLevel=40},
-}
+		item.spellsCostHalf = (peek(0xB + itemStatAddr) >> 5) & 1
+		item.spellsCostOne = (peek(0xB + itemStatAddr) >> 6) & 1
 
-local defenseModifiers = {
-	{name="Cloth", defenseRange=vec2(1,2), hpMaxRange=vec2(1,2), evadeRange=vec2(1,2), dropLevel=0},
-	{name="Leather", defenseRange=vec2(2,3), hpMaxRange=vec2(2,3), evadeRange=vec2(2,3), dropLevel=5},
-	{name="Wooden", defenseRange=vec2(3,4), hpMaxRange=vec2(3,4), evadeRange=vec2(3,4), dropLevel=10},
-	{name="Chain", defenseRange=vec2(3,4), hpMaxRange=vec2(3,4), evadeRange=vec2(3,4), dropLevel=15},
-	{name="Plate", defenseRange=vec2(4,6), hpMaxRange=vec2(4,6), evadeRange=vec2(4,6), dropLevel=20},
-	{name="Copper", defenseRange=vec2(5,7), hpMaxRange=vec2(5,7), evadeRange=vec2(5,7), dropLevel=25},
-	{name="Iron", defenseRange=vec2(7,10), hpMaxRange=vec2(7,10), evadeRange=vec2(7,10), dropLevel=30},
-	{name="Bronze", defenseRange=vec2(9,13), hpMaxRange=vec2(9,13), evadeRange=vec2(9,13), dropLevel=35},
-	{name="Steel", defenseRange=vec2(12,16), hpMaxRange=vec2(12,16), evadeRange=vec2(12,16), dropLevel=40},
-	{name="Silver", defenseRange=vec2(15,21), hpMaxRange=vec2(15,21), evadeRange=vec2(15,21), dropLevel=45},
-	{name="Gold", defenseRange=vec2(21,28), hpMaxRange=vec2(21,28), evadeRange=vec2(21,28), dropLevel=50},
-	{name="Crystal", defenseRange=vec2(27,37), hpMaxRange=vec2(27,37), evadeRange=vec2(27,37), dropLevel=55},
-	{name="Opal", defenseRange=vec2(36,48), hpMaxRange=vec2(36,48), evadeRange=vec2(36,48), dropLevel=60},
-	{name="Platinum", defenseRange=vec2(48,64), hpMaxRange=vec2(48,64), evadeRange=vec2(48,64), dropLevel=65},
-	{name="Plutonium", defenseRange=vec2(63,84), hpMaxRange=vec2(63,84), evadeRange=vec2(63,84), dropLevel=70},
-	{name="Adamantium", defenseRange=vec2(82,110), hpMaxRange=vec2(82,110), evadeRange=vec2(82,110), dropLevel=75},
-	{name="Potassium", defenseRange=vec2(108,145), hpMaxRange=vec2(108,145), evadeRange=vec2(108,145), dropLevel=80},
-	{name="Osmium", defenseRange=vec2(143,191), hpMaxRange=vec2(143,191), evadeRange=vec2(143,191), dropLevel=85},
-	{name="Holmium", defenseRange=vec2(189,252), hpMaxRange=vec2(189,252), evadeRange=vec2(189,252), dropLevel=90},
-	{name="Mithril", defenseRange=vec2(249,332), hpMaxRange=vec2(249,332), evadeRange=vec2(249,332), dropLevel=95},
-	{name="Aegis", defenseRange=vec2(327,437), hpMaxRange=vec2(327,437), evadeRange=vec2(327,437), dropLevel=100},
-	{name="Genji", defenseRange=vec2(432,576), hpMaxRange=vec2(432,576), evadeRange=vec2(432,576), dropLevel=105},
-	{name="Pro", defenseRange=vec2(569,759), hpMaxRange=vec2(569,759), evadeRange=vec2(569,759), dropLevel=110},
-	{name="Diamond", defenseRange=vec2(750,1000), hpMaxRange=vec2(750,1000), evadeRange=vec2(750,1000), dropLevel=115},
-}
+		item.changeFightToXFight = (peek(0xC + itemStatAddr) >> 0) & 1
+		item.randomlyCounterAttacks = (peek(0xC + itemStatAddr) >> 1) & 1
+		item.randomlyEvadesAttacks = (peek(0xC + itemStatAddr) >> 2) & 1
+		item.holdOneWeaponWithTwoHands = (peek(0xC + itemStatAddr) >> 3) & 1
+		item.holdTwoWeaponsAtOnce = (peek(0xC + itemStatAddr) >> 4) & 1
+		item.canEquipMeritAwardCompat = (peek(0xC + itemStatAddr) >> 5) & 1
+		item.protectsPartyMembersNearFatal = (peek(0xC + itemStatAddr) >> 6) & 1
+		item.castShellWhenNearFatal = (peek(0xD + itemStatAddr) >> 0) & 1
+		item.castSafeWhenNearFatal = (peek(0xD + itemStatAddr) >> 1) & 1
+		item.castReflectWhenNearFatal = (peek(0xD + itemStatAddr) >> 2) & 1
 
-local Weapon = Equipment:subclass()
-Weapon.name = 'Weapon'
-Weapon.equip = 'weapon'
-Weapon.baseTypes = weaponBaseTypes
-Weapon.modifiers = weaponModifiers
-Weapon.modifierFields = {'attack','hitChance'}
+		--0xD, bitOffset=3, bitSize=1, func=
+		do
+			local x = (peek(0xD + itemStatAddr) >> 3) & 1
+			if x ~= 0 then
+				item.onExpGain = |exp| 2*exp
+			end
+		end
 
-local Armor = Equipment:subclass()
-Armor.name = 'Armor'
-Armor.equip = 'armor'
-Armor.baseTypes = {
-	{name='Armor'},
-}
-Armor.modifiers = defenseModifiers
-Armor.modifierFields = {'defense','hpMax'}
+		item.gainAllGoldPossible = (peek(0xD + itemStatAddr) >> 4) & 1
+		item.undead = (peek(0xD + itemStatAddr) >> 7) & 1
+	end
 
-local Helmet = Equipment:subclass()
-Helmet.name = 'Helmet'
-Helmet.equip = 'helmet'
-Helmet.baseTypes = {
-	{name='Helmet'},
-}
-Helmet.modifiers = defenseModifiers
-Helmet.modifierFields = {'defense'}
+	if itemType == 'Weapon' then
+		item.elementsDamage = buildTableFromField(0xF + itemStatAddr, 1, elements)
+	end
 
-local Shield = Equipment:subclass()
-Shield.name = 'Shield'
-Shield.equip = 'shield'
-Shield.baseTypes = {
-	{name='Buckler'},
-	{name='Shield', evadeRange=vec2(5,10)},
-}
-Shield.modifiers = defenseModifiers
-Shield.modifierFields = {'defense','evade'}
+	if isDefenseType then
+		item.elementsHalf = buildTableFromField(0xF + itemStatAddr, 1, elements)
+	end
 
-items = {
-	Potion,
-	Weapon,
-	Armor,
-	Helmet,
-	Shield,
-}
---]=]
+	if isEquippable then
+		item.vigor = signed8bitFunc(0xF & peek(0x10 + itemStatAddr))
+		item.speed = signed8bitFunc(0xF & (peek(0x10 + itemStatAddr) >> 4))
+		item.stamina = signed8bitFunc(0xF & peek(0x11 + itemStatAddr))
+		item.magicPower = signed8bitFunc(0xF & (peek(0x11 + itemStatAddr) >> 4))
+	end
 
--- ff6 items
-items = table{
-	{name="Dirk", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Thief", "Samurai", "Berzerker", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=26, hitChance=180, physEvade=0, magicEvade=0, price=150, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="MithrilKnife", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Thief", "Samurai", "Berzerker", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=30, hitChance=180, physEvade=0, magicEvade=0, price=300, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Guardian", type="Weapon", throwable=true, jobsCanUse = {"Thief", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=4, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=59, hitChance=180, physEvade=10, magicEvade=0, price=2, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Air Lancet", type="Weapon", throwable=true, jobsCanUse = {"Thief", "HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"wind"}, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=76, hitChance=180, physEvade=0, magicEvade=0, price=950, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="ThiefKnife", type="Weapon", throwable=true, jobsCanUse = {"Thief", "Samurai", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=3, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=88, hitChance=180, physEvade=10, magicEvade=10, specialAction="steal item", price=2, colloseumMonster="Dark Hood", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Assassin", type="Weapon", throwable=true, jobsCanUse = {"Thief", "Samurai", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=3, stamina=0, magicPower=2, twoHands=true, swordTech=true, physPower=106, hitChance=180, physEvade=10, magicEvade=0, specialAction="xzone kill", price=2, colloseumMonster="Minerva", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Man Eater", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Thief", "Samurai", "Berzerker", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=146, hitChance=180, physEvade=0, magicEvade=10, specialAction="double damage to humans", price=11000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="SwordBreaker", type="Weapon", throwable=true, jobsCanUse = {"Thief", "Samurai", "HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=164, hitChance=180, physEvade=30, magicEvade=0, price=16000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Graedus", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Thief", "Samurai", "Berzerker", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"pearl"}, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=204, hitChance=180, physEvade=10, magicEvade=0, price=2, colloseumMonster="Safety Bit", colloseumWinItem="Rainbow Brsh"},
-	{name="ValiantKnife", type="Weapon", jobsCanUse = {"Thief", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=145, hitChance=180, physEvade=10, magicEvade=0, specialAction='attack up for lower hp', undefendable=true, price=2, colloseumMonster="Super Ball", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="MithrilBlade", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Thief", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=38, hitChance=150, physEvade=0, magicEvade=0, price=450, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="RegalCutlass", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=54, hitChance=150, physEvade=0, magicEvade=0, price=800, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Rune Edge", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=55, hitChance=150, physEvade=10, magicEvade=0, specialAction=nil, usesMPForCritical=true, price=7500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Flame Sabre", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Thief", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"fire"}, vigor=0, speed=0, stamina=0, magicPower=2, casts="Fire", castsOnAttack=true, runic=true, twoHands=true, swordTech=true, physPower=108, hitChance=150, physEvade=0, magicEvade=0, price=7000, colloseumMonster="Barrier Ring", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Blizzard", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Thief", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"ice"}, vigor=0, speed=0, stamina=0, magicPower=2, casts="Ice", castsOnAttack=true, runic=true, twoHands=true, swordTech=true, physPower=108, hitChance=150, physEvade=0, magicEvade=0, price=7000, colloseumMonster="BehemothSuit", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="ThunderBlade", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Thief", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"thunder"}, vigor=0, speed=0, stamina=0, magicPower=2, casts="Bolt", castsOnAttack=true, runic=true, twoHands=true, swordTech=true, physPower=108, hitChance=150, physEvade=0, magicEvade=0, price=7000, colloseumMonster="Soul Sabre", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Epee", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=98, hitChance=150, physEvade=0, magicEvade=0, price=3000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Break Blade", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, casts="Break", castsOnAttack=true, runic=true, twoHands=true, swordTech=true, physPower=117, hitChance=150, physEvade=0, magicEvade=0, price=12000, colloseumMonster="Full Moon", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Drainer", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Thief", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=121, hitChance=150, physEvade=10, magicEvade=0, specialAction=nil, drains=true, price=2, colloseumMonster="Chain Saw", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Enhancer", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=7, runic=true, twoHands=true, swordTech=true, physPower=135, hitChance=150, physEvade=0, magicEvade=20, price=10000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Crystal", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=167, hitChance=150, physEvade=0, magicEvade=0, price=15000, colloseumMonster="Antidote", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Falchion", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Thief", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=176, hitChance=150, physEvade=10, magicEvade=0, price=17000, colloseumMonster="Cure Ring", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Soul Sabre", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Thief", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, casts="Doom", castsOnAttack=true, runic=true, twoHands=true, swordTech=true, physPower=125, hitChance=150, physEvade=10, magicEvade=0, specialAction=nil, drains=true, affectsMP=true, price=2, colloseumMonster="Pod Bracelet", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Ogre Nix", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=182, hitChance=150, physEvade=0, magicEvade=0, specialAction=nil, usesMPForCritical=true, chanceToBreak=true, price=2, colloseumMonster="Oath Veil", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Excalibur", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Thief", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"pearl"}, vigor=2, speed=2, stamina=1, magicPower=1, runic=true, twoHands=true, swordTech=true, physPower=217, hitChance=150, physEvade=20, magicEvade=0, price=2, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Scimitar", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Monk", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=208, hitChance=150, physEvade=0, magicEvade=0, specialAction="kill", price=2, colloseumMonster="Paladin Shld", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Illumina", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Thief", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=7, speed=7, stamina=7, magicPower=7, casts="Pearl", castsOnAttack=true, runic=true, sameDamageFromBackRow=true, twoHands=true, swordTech=true, physPower=255, hitChance=255, physEvade=50, magicEvade=50, specialAction=nil, usesMPForCritical=true, price=2, colloseumMonster="BehemothSuit", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Ragnarok", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Thief", "Berzerker", "Engineer", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=7, speed=3, stamina=7, magicPower=7, casts="Flare", castsOnAttack=true, runic=true, twoHands=true, swordTech=true, physPower=255, hitChance=150, physEvade=30, magicEvade=30, specialAction=nil, usesMPForCritical=true, price=2, colloseumMonster="Magicite", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Atma Weapon", type="Weapon", jobsCanUse = {"Knight", "Thief", "Berzerker", "Engineer",  }, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, physPower=255, hitChance=150, physEvade=0, magicEvade=0, specialAction='attack up for higher hp', undefendable=true, price=2, colloseumMonster="Marvel Shoes", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Mithril Pike", type="Weapon", throwable=true, jobsCanUse = {"Berzerker", "Artist", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=70, hitChance=150, physEvade=0, magicEvade=0, price=800, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Trident", type="Weapon", throwable=true, jobsCanUse = {"Berzerker", "Artist", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"water"}, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=93, hitChance=150, physEvade=0, magicEvade=0, price=1700, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Stout Spear", type="Weapon", throwable=true, jobsCanUse = {"Berzerker", "Artist", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=112, hitChance=150, physEvade=0, magicEvade=0, price=10000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Partisan", type="Weapon", throwable=true, jobsCanUse = {"Berzerker", "Artist", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=150, hitChance=150, physEvade=0, magicEvade=0, price=13000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Pearl Lance", type="Weapon", throwable=true, jobsCanUse = {"Berzerker", "Artist", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"pearl"}, vigor=0, speed=0, stamina=0, magicPower=3, casts="Pearl", castsOnAttack=true, twoHands=true, swordTech=true, physPower=194, hitChance=150, physEvade=0, magicEvade=0, price=2, colloseumMonster="Smoke Bomb", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Gold Lance", type="Weapon", throwable=true, jobsCanUse = {"Berzerker", "Artist", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=139, hitChance=150, physEvade=0, magicEvade=0, price=12000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Aura Lance", type="Weapon", throwable=true, jobsCanUse = {"Berzerker", "Artist", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=3, speed=2, stamina=1, magicPower=3, twoHands=true, swordTech=true, physPower=227, hitChance=180, physEvade=0, magicEvade=0, price=2, colloseumMonster="Imp's Armor", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Imp Halberd", type="Weapon", throwable=true, jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Mime", "BlackMage",  }, impItem=true, meritAward=true, calcUnitStat=function(self, field, value, baseValue, unit) if field == 'physPower' then 							if not unit:hasAttribute('Imp') then
-								-- imp item? weapon physPower is 1
-								local fieldvalue = self[field]
-								if fieldvalue and fieldvalue > 0 then
-									return value - fieldvalue + 1		-- subtract out old and replace with '1'
-								end
-							end
-						 end return value end, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=253, hitChance=150, physEvade=0, magicEvade=0, price=2, colloseumMonster="Cotton Robe", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Imperial", type="Weapon", throwable=true, jobsCanUse = {"Samurai", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=82, hitChance=180, physEvade=0, magicEvade=0, price=600, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Kodachi", type="Weapon", throwable=true, jobsCanUse = {"Samurai", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=93, hitChance=180, physEvade=0, magicEvade=0, price=1200, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Blossom", type="Weapon", throwable=true, jobsCanUse = {"Samurai", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"wind"}, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=112, hitChance=180, physEvade=0, magicEvade=0, price=3200, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Hardened", type="Weapon", throwable=true, jobsCanUse = {"Samurai", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=121, hitChance=180, physEvade=0, magicEvade=0, price=2, colloseumMonster="Cherub Down", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Striker", type="Weapon", throwable=true, jobsCanUse = {"Samurai", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, swordTech=true, physPower=190, hitChance=180, physEvade=0, magicEvade=0, specialAction="xzone kill", price=2, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Stunner", type="Weapon", throwable=true, jobsCanUse = {"Samurai", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, casts="Stop", castsOnAttack=true, twoHands=true, swordTech=true, physPower=220, hitChance=180, physEvade=0, magicEvade=0, price=2, colloseumMonster="Minerva", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Ashura", type="Weapon", throwable=true, jobsCanUse = {"Monk", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=57, hitChance=150, physEvade=0, magicEvade=0, price=500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Kotetsu", type="Weapon", throwable=true, jobsCanUse = {"Monk", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=66, hitChance=150, physEvade=0, magicEvade=0, price=800, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Forged", type="Weapon", throwable=true, jobsCanUse = {"Monk", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=81, hitChance=150, physEvade=0, magicEvade=0, price=1200, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Tempest", type="Weapon", throwable=true, jobsCanUse = {"Monk", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"wind"}, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=101, hitChance=150, physEvade=0, magicEvade=0, specialAction="wind", price=8000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Murasame", type="Weapon", throwable=true, jobsCanUse = {"Monk", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=110, hitChance=150, physEvade=10, magicEvade=0, price=9000, colloseumMonster="Antidote", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Aura", type="Weapon", throwable=true, jobsCanUse = {"Monk", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=162, hitChance=150, physEvade=0, magicEvade=0, price=2, colloseumMonster="Crystal Helm", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Strato", type="Weapon", throwable=true, jobsCanUse = {"Monk", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=199, hitChance=150, physEvade=0, magicEvade=0, price=2, colloseumMonster="Ether", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Sky Render", type="Weapon", throwable=true, jobsCanUse = {"Monk", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, runic=true, twoHands=true, swordTech=true, physPower=215, hitChance=150, physEvade=20, magicEvade=0, price=2, colloseumMonster="BehemothSuit", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Heal Rod", type="Weapon", throwable=true, jobsCanUse = {"HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, physPower=200, hitChance=255, physEvade=0, magicEvade=0, specialAction="recover hp", price=2, colloseumMonster="Mithril Claw", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Mithril Rod", type="Weapon", throwable=true, jobsCanUse = {"HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=2, twoHands=true, physPower=60, hitChance=135, physEvade=0, magicEvade=0, price=500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Fire Rod", type="Weapon", useInBattle=true, jobsCanUse = {"HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetGroup", "canToggleMultiple", "startOnEnemy",  }, elementsDamage={"fire"}, vigor=0, speed=0, stamina=0, magicPower=0, casts="Fire 2", castsOnAttack=true, castsAsItem=true, twoHands=true, physPower=79, hitChance=135, physEvade=0, magicEvade=0, price=3000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Ice Rod", type="Weapon", useInBattle=true, jobsCanUse = {"HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetGroup", "canToggleMultiple", "startOnEnemy",  }, elementsDamage={"ice"}, vigor=0, speed=0, stamina=0, magicPower=0, casts="Ice 2", castsOnAttack=true, castsAsItem=true, twoHands=true, physPower=79, hitChance=135, physEvade=0, magicEvade=0, price=3000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Thunder Rod", type="Weapon", useInBattle=true, jobsCanUse = {"HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetGroup", "canToggleMultiple", "startOnEnemy",  }, elementsDamage={"thunder"}, vigor=0, speed=0, stamina=0, magicPower=0, casts="Bolt 2", castsOnAttack=true, castsAsItem=true, twoHands=true, physPower=79, hitChance=135, physEvade=0, magicEvade=0, price=3000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Poison Rod", type="Weapon", throwable=true, useInBattle=true, jobsCanUse = {"HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"poison"}, vigor=0, speed=0, stamina=0, magicPower=0, casts="Poison", castsOnAttack=true, castsAsItem=true, twoHands=true, physPower=86, hitChance=135, physEvade=0, magicEvade=0, price=1500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Pearl Rod", type="Weapon", throwable=true, useInBattle=true, jobsCanUse = {"HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"pearl"}, vigor=0, speed=0, stamina=0, magicPower=0, casts="Pearl", castsOnAttack=true, castsAsItem=true, twoHands=true, physPower=124, hitChance=135, physEvade=0, magicEvade=0, price=12000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Gravity Rod", type="Weapon", throwable=true, useInBattle=true, jobsCanUse = {"HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"earth"}, vigor=0, speed=0, stamina=0, magicPower=0, casts="Quartr", castsOnAttack=true, castsAsItem=true, twoHands=true, physPower=120, hitChance=135, physEvade=0, magicEvade=0, price=13000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Punisher", type="Weapon", throwable=true, jobsCanUse = {"HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, physPower=111, hitChance=150, physEvade=0, magicEvade=0, specialAction=nil, usesMPForCritical=true, price=2, colloseumMonster="Pod Bracelet", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Magus Rod", type="Weapon", throwable=true, jobsCanUse = {"HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=7, twoHands=true, swordTech=true, physPower=168, hitChance=135, physEvade=0, magicEvade=30, price=2, colloseumMonster="Cotton Robe", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Chocobo Brsh", type="Weapon", jobsCanUse = {"Chemist", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=1, twoHands=true, physPower=60, hitChance=135, physEvade=0, magicEvade=0, price=600, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="DaVinci Brsh", type="Weapon", jobsCanUse = {"Chemist", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=1, stamina=0, magicPower=1, twoHands=true, physPower=100, hitChance=135, physEvade=0, magicEvade=0, price=7000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Magical Brsh", type="Weapon", jobsCanUse = {"Chemist", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=1, stamina=1, magicPower=1, twoHands=true, physPower=130, hitChance=135, physEvade=0, magicEvade=0, price=10000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Rainbow Brsh", type="Weapon", jobsCanUse = {"Chemist", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=1, speed=2, stamina=1, magicPower=2, twoHands=true, physPower=146, hitChance=135, physEvade=0, magicEvade=0, price=2, colloseumMonster="Minerva", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Shuriken", type="Weapon", throwable=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, sameDamageFromBackRow=true, physPower=86, hitChance=230, physEvade=0, magicEvade=0, price=30, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Ninja Star", type="Weapon", throwable=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, sameDamageFromBackRow=true, physPower=132, hitChance=230, physEvade=0, magicEvade=0, price=500, colloseumMonster="Gale Hairpin", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Tack Star", type="Weapon", throwable=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, sameDamageFromBackRow=true, physPower=190, hitChance=230, physEvade=0, magicEvade=0, price=2, colloseumMonster="Pod Bracelet", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Flail", type="Weapon", jobsCanUse = {"Knight", "Engineer", "HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, sameDamageFromBackRow=true, twoHands=true, physPower=86, hitChance=150, physEvade=0, magicEvade=0, price=2000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Full Moon", type="Weapon", throwable=true, jobsCanUse = {"Thief", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, sameDamageFromBackRow=true, physPower=95, hitChance=230, physEvade=0, magicEvade=0, price=2500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Morning Star", type="Weapon", jobsCanUse = {"Knight", "Engineer", "HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, sameDamageFromBackRow=true, twoHands=true, physPower=109, hitChance=150, physEvade=0, magicEvade=0, price=5000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Boomerang", type="Weapon", throwable=true, jobsCanUse = {"Thief", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, sameDamageFromBackRow=true, physPower=102, hitChance=230, physEvade=0, magicEvade=0, price=4500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Rising Sun", type="Weapon", throwable=true, jobsCanUse = {"Thief", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, sameDamageFromBackRow=true, physPower=117, hitChance=230, physEvade=0, magicEvade=0, price=2, colloseumMonster="Cotton Robe", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Hawk Eye", type="Weapon", throwable=true, jobsCanUse = {"Thief", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, sameDamageFromBackRow=true, physPower=111, hitChance=180, physEvade=0, magicEvade=0, price=6000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Bone Club", type="Weapon", jobsCanUse = {"Dancer",  }, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, twoHands=true, physPower=151, hitChance=150, physEvade=0, magicEvade=0, price=20000, colloseumMonster="Minerva", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Sniper", type="Weapon", throwable=true, jobsCanUse = {"Thief", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, sameDamageFromBackRow=true, physPower=172, hitChance=180, physEvade=0, magicEvade=0, price=15000, colloseumMonster="Antidote", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Wing Edge", type="Weapon", throwable=true, jobsCanUse = {"Thief", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=7, speed=7, stamina=1, magicPower=2, sameDamageFromBackRow=true, physPower=198, hitChance=230, physEvade=0, magicEvade=0, specialAction="xzone kill", price=2, colloseumMonster="Crystal Helm", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Cards", type="Weapon", throwable=true, jobsCanUse = {"BlueMage", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, sameDamageFromBackRow=true, physPower=104, hitChance=230, physEvade=0, magicEvade=0, price=1000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Darts", type="Weapon", throwable=true, jobsCanUse = {"BlueMage", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, sameDamageFromBackRow=true, physPower=115, hitChance=230, physEvade=0, magicEvade=0, price=10000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Doom Darts", type="Weapon", throwable=true, jobsCanUse = {"BlueMage", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, casts="Doom", castsOnAttack=true, sameDamageFromBackRow=true, physPower=187, hitChance=230, physEvade=0, magicEvade=0, price=2, colloseumMonster="Pod Bracelet", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Trump", type="Weapon", throwable=true, jobsCanUse = {"BlueMage", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, sameDamageFromBackRow=true, physPower=133, hitChance=230, physEvade=0, magicEvade=0, specialAction="xzone kill", price=13000, colloseumMonster="Cotton Robe", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Dice", type="Weapon", jobsCanUse = {"BlueMage", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, sameDamageFromBackRow=true, physPower=1, hitChance=2, physEvade=0, magicEvade=0, specialAction='dice', alwaysHit=true, price=5000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Fixed Dice", type="Weapon", jobsCanUse = {"BlueMage", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, sameDamageFromBackRow=true, physPower=1, hitChance=3, physEvade=0, magicEvade=0, specialAction='dice', alwaysHit=true, price=2, colloseumMonster="Tent", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="MetalKnuckle", type="Weapon", jobsCanUse = {"Ninja", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, physPower=55, hitChance=200, physEvade=0, magicEvade=0, price=500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Mithril Claw", type="Weapon", jobsCanUse = {"Ninja", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, physPower=65, hitChance=200, physEvade=0, magicEvade=0, price=800, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Kaiser", type="Weapon", jobsCanUse = {"Ninja", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"pearl"}, vigor=0, speed=0, stamina=0, magicPower=0, physPower=83, hitChance=200, physEvade=0, magicEvade=0, price=1000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Poison Claw", type="Weapon", jobsCanUse = {"Ninja", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"poison"}, vigor=0, speed=0, stamina=0, magicPower=0, casts="Poison", castsOnAttack=true, physPower=95, hitChance=200, physEvade=0, magicEvade=0, price=2500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Fire Knuckle", type="Weapon", jobsCanUse = {"Ninja", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"fire"}, vigor=0, speed=0, stamina=0, magicPower=0, casts="Fire", castsOnAttack=true, physPower=122, hitChance=200, physEvade=0, magicEvade=0, price=10000, colloseumMonster="Mithril Rod", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Dragon Claw", type="Weapon", jobsCanUse = {"Ninja", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, elementsDamage={"pearl"}, vigor=2, speed=0, stamina=0, magicPower=1, physPower=188, hitChance=200, physEvade=0, magicEvade=0, price=2, colloseumMonster="Minerva", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Tiger Fangs", type="Weapon", jobsCanUse = {"Ninja", "BlackMage",  }, meritAward=true, targetting = {"chooseTarget", "targetUnit", "startOnEnemy",  }, vigor=3, speed=2, stamina=2, magicPower=3, physPower=215, hitChance=200, physEvade=0, magicEvade=0, price=2, colloseumMonster="Hyper Wrist", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Buckler", type="Shield", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=16, magicDefense=10, physEvade=10, magicEvade=0, price=200, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Heavy Shld", type="Shield", jobsCanUse = {"Knight", "Thief", "Monk", "Berzerker", "Engineer", "BlueMage", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=22, magicDefense=14, physEvade=10, magicEvade=0, price=400, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Mithril Shld", type="Shield", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=27, magicDefense=18, physEvade=10, magicEvade=0, price=1200, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Gold Shld", type="Shield", jobsCanUse = {"Knight", "Monk", "Berzerker", "Engineer", "BlueMage", "Artist", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=34, magicDefense=23, physEvade=10, magicEvade=0, price=2500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Aegis Shld", type="Shield", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=46, magicDefense=52, physEvade=20, magicEvade=40, evadeExtraFlag=true, price=2, colloseumMonster="Antidote", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Diamond Shld", type="Shield", jobsCanUse = {"Knight", "Monk", "Berzerker", "Engineer", "BlueMage", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=40, magicDefense=27, physEvade=10, magicEvade=0, price=3500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Flame Shld", type="Shield", useInBattle=true, jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage", "WhiteMage", "Oracle",  }, meritAward=true, spellLearnRate=5, spellLearned=5, targetting = {"chooseTarget", "targetGroup", "canToggleMultiple", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, casts="Fire 3", castsAsItem=true, physDefense=41, magicDefense=28, elementsAbsorb={"fire"}, elementsImmune={"ice"}, elementsWeak={"water"}, physEvade=20, magicEvade=10, price=2, colloseumMonster="Warp Stone", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Ice Shld", type="Shield", useInBattle=true, jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage", "WhiteMage", "Oracle",  }, meritAward=true, spellLearnRate=5, spellLearned=6, targetting = {"chooseTarget", "targetGroup", "canToggleMultiple", "startOnEnemy",  }, vigor=0, speed=0, stamina=0, magicPower=0, casts="Ice 3", castsAsItem=true, physDefense=42, magicDefense=28, elementsAbsorb={"ice"}, elementsImmune={"fire"}, elementsWeak={"wind"}, physEvade=20, magicEvade=10, price=2, colloseumMonster="Sleeping Bag", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Thunder Shld", type="Shield", useInBattle=true, jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage", "WhiteMage", "Oracle",  }, meritAward=true, spellLearnRate=5, spellLearned=7, targetting = {"chooseTarget", "targetGroup", "canToggleMultiple", "startOnEnemy",  }, elementsHalf={"fire", "ice"}, vigor=0, speed=0, stamina=0, magicPower=0, casts="Bolt 3", castsAsItem=true, physDefense=43, magicDefense=28, elementsAbsorb={"thunder"}, elementsImmune={"wind"}, physEvade=20, magicEvade=10, price=2, colloseumMonster="Cure Ring", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Crystal Shld", type="Shield", jobsCanUse = {"Knight", "Monk", "Berzerker", "Engineer", "BlueMage", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=50, magicDefense=34, physEvade=10, magicEvade=0, price=7000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Genji Shld", type="Shield", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=54, magicDefense=50, physEvade=20, magicEvade=20, evadeExtraFlag=true, price=2, colloseumMonster="SwordBreaker", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="TortoiseShld", type="Shield", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Mime", "BlackMage", "WhiteMage",  }, impItem=true, meritAward=true, spellLearnRate=1, spellLearned=35, calcUnitStat=function(self, field, value, baseValue, unit) if field == 'physPower' then 							if not unit:hasAttribute('Imp') then
-								-- imp item? weapon physPower is 1
-								local fieldvalue = self[field]
-								if fieldvalue and fieldvalue > 0 then
-									return value - fieldvalue + 1		-- subtract out old and replace with '1'
-								end
-							end
-						 end return value end, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=66, magicDefense=66, elementsAbsorb={"water"}, physEvade=30, magicEvade=30, price=2, colloseumMonster="Soul Sabre", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Cursed Shld", type="Shield", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=-7, speed=15, stamina=-7, magicPower=15, physDefense=0, magicDefense=0, elementsWeak={"fire", "ice", "thunder", "poison", "earth", "water"}, attributes={"Condemned", "Mute", "Berzerk", "Confuse", "Seizure"}, physEvade=0, magicEvade=0, price=2, colloseumMonster="Magicite", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Paladin Shld", type="Shield", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage", "WhiteMage",  }, meritAward=true, spellLearnRate=1, spellLearned=20, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=59, magicDefense=59, elementsAbsorb={"fire", "ice", "thunder", "pearl"}, elementsImmune={"poison", "wind", "earth", "water"}, physEvade=40, magicEvade=40, evadeExtraFlag=true, price=2, colloseumMonster="Czarina Ring", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Force Shld", type="Shield", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage", "WhiteMage", "Oracle",  }, meritAward=true, spellLearnRate=5, spellLearned=37, targetting = {"targetUnit",  }, elementsHalf={"fire", "ice", "thunder", "wind", "earth", "water"}, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=70, attributes={"Shell"}, physEvade=0, magicEvade=50, evadeExtraFlag=true, price=2, colloseumMonster="Flame Sabre", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Leather Hat", type="Headgear", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=11, magicDefense=7, physEvade=0, magicEvade=0, price=50, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Hair Band", type="Headgear", jobsCanUse = {"Knight", "Engineer", "Chemist",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=12, magicDefense=8, physEvade=0, magicEvade=0, price=150, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Plumed Hat", type="Headgear", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=14, magicDefense=9, physEvade=0, magicEvade=0, price=250, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Beret", type="Headgear", jobsCanUse = {"Chemist", "BlackMage",  }, meritAward=true, raiseSketchRate=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=3, physDefense=21, magicDefense=21, physEvade=0, magicEvade=0, price=3500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Magus Hat", type="Headgear", jobsCanUse = {"Knight", "Engineer", "HolyKnight", "Chemist", "Artist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=5, physDefense=15, magicDefense=16, physEvade=0, magicEvade=0, price=600, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Bandana", type="Headgear", jobsCanUse = {"Knight", "Thief", "Ninja", "Engineer", "Chemist", "Trainer", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=16, magicDefense=10, physEvade=0, magicEvade=0, price=800, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Iron Helmet", type="Headgear", jobsCanUse = {"Knight", "Thief", "Monk", "Berzerker", "Engineer", "BlueMage", "Trainer", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=18, magicDefense=12, physEvade=0, magicEvade=0, price=1000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Coronet", type="Headgear", jobsCanUse = {"Chemist", "BlackMage",  }, meritAward=true, raiseControlRate=true, targetting = {"targetUnit",  }, vigor=0, speed=2, stamina=0, magicPower=4, physDefense=23, magicDefense=23, physEvade=0, magicEvade=0, price=2, colloseumMonster="Barrier Ring", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Bard's Hat", type="Headgear", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, calcUnitStat=function(self, field, value, baseValue, unit) if field == 'mpMax' then value = value + math.floor(baseValue/8) end return value end, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=19, magicDefense=21, physEvade=0, magicEvade=10, price=3000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Green Beret", type="Headgear", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, calcUnitStat=function(self, field, value, baseValue, unit) if field == 'hpMax' then value = value + math.floor(baseValue/8) end return value end, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=19, magicDefense=13, physEvade=10, magicEvade=0, price=3000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Head Band", type="Headgear", jobsCanUse = {"Thief", "Monk", "Samurai", "Ninja", "Artist", "Trainer", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=3, speed=1, stamina=2, magicPower=0, physDefense=16, magicDefense=10, physEvade=0, magicEvade=0, price=1600, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Mithril Helm", type="Headgear", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Engineer", "BlueMage", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=20, magicDefense=13, physEvade=0, magicEvade=0, price=2000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Tiara", type="Headgear", jobsCanUse = {"Knight", "Engineer", "Chemist",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=2, physDefense=22, magicDefense=20, physEvade=0, magicEvade=0, price=3000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Gold Helmet", type="Headgear", jobsCanUse = {"Knight", "Monk", "Berzerker", "Engineer", "Artist", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=22, magicDefense=15, physEvade=0, magicEvade=0, price=4000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Tiger Mask", type="Headgear", jobsCanUse = {"Ninja", "Trainer", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=3, speed=2, stamina=1, magicPower=0, physDefense=21, magicDefense=13, physEvade=0, magicEvade=0, price=2500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Red Cap", type="Headgear", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, calcUnitStat=function(self, field, value, baseValue, unit) if field == 'hpMax' then value = value + math.floor(baseValue/4) end return value end, targetting = {"targetUnit",  }, vigor=4, speed=3, stamina=2, magicPower=0, physDefense=24, magicDefense=17, physEvade=0, magicEvade=0, price=2, colloseumMonster="Crystal Helm", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Mystery Veil", type="Headgear", jobsCanUse = {"Knight", "Engineer", "Chemist",  }, targetting = {"targetUnit",  }, vigor=0, speed=1, stamina=0, magicPower=3, physDefense=24, magicDefense=25, physEvade=0, magicEvade=10, price=5500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Circlet", type="Headgear", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=2, speed=1, stamina=3, magicPower=4, physDefense=25, magicDefense=19, physEvade=0, magicEvade=0, price=7000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Regal Crown", type="Headgear", jobsCanUse = {"Berzerker", "Ninja",  }, targetting = {"targetUnit",  }, vigor=1, speed=1, stamina=1, magicPower=1, physDefense=28, magicDefense=23, physEvade=0, magicEvade=0, price=2, colloseumMonster="Pod Bracelet", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Diamond Helm", type="Headgear", jobsCanUse = {"Knight", "Monk", "Berzerker", "Engineer", "BlueMage", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=27, magicDefense=18, physEvade=0, magicEvade=0, price=8000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Dark Hood", type="Headgear", jobsCanUse = {"Thief", "Samurai", "Ninja", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=26, magicDefense=17, physEvade=0, magicEvade=0, price=7500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Crystal Helm", type="Headgear", jobsCanUse = {"Knight", "Berzerker", "Engineer", "BlueMage", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=29, magicDefense=19, physEvade=0, magicEvade=0, price=10000, colloseumMonster="Dragon Horn", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Oath Veil", type="Headgear", jobsCanUse = {"Knight", "Engineer", "Chemist",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=32, magicDefense=31, physEvade=0, magicEvade=0, price=9000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Cat Hood", type="Headgear", jobsCanUse = {"Chemist",  }, gainAllGoldPossible=true, targetting = {"targetUnit",  }, elementsHalf={"fire", "ice", "thunder", "wind", "pearl", "earth"}, vigor=0, speed=2, stamina=0, magicPower=4, physDefense=33, magicDefense=33, physEvade=10, magicEvade=10, price=2, colloseumMonster="DaVinci Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Genji Helmet", type="Headgear", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=36, magicDefense=38, physEvade=0, magicEvade=0, price=2, colloseumMonster="X-Potion", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Thornlet", type="Headgear", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=38, magicDefense=0, attributes={"Seizure"}, physEvade=0, magicEvade=0, price=2, colloseumMonster="Pod Bracelet", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Titanium", type="Headgear", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Mime", "BlackMage", "WhiteMage",  }, impItem=true, meritAward=true, spellLearnRate=1, spellLearned=35, calcUnitStat=function(self, field, value, baseValue, unit) if field == 'physPower' then 							if not unit:hasAttribute('Imp') then
-								-- imp item? weapon physPower is 1
-								local fieldvalue = self[field]
-								if fieldvalue and fieldvalue > 0 then
-									return value - fieldvalue + 1		-- subtract out old and replace with '1'
-								end
-							end
-						 end return value end, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=42, magicDefense=42, elementsAbsorb={"water"}, physEvade=0, magicEvade=0, price=2, colloseumMonster="Kodachi", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="LeatherArmor", type="Body", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=28, magicDefense=19, physEvade=0, magicEvade=0, price=150, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Cotton Robe", type="Body", jobsCanUse = {"Knight", "HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=32, magicDefense=21, physEvade=0, magicEvade=0, price=200, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Kung Fu Suit", type="Body", jobsCanUse = {"Thief", "Samurai", "Ninja", "Trainer", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=34, magicDefense=23, physEvade=0, magicEvade=0, price=250, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Iron Armor", type="Body", jobsCanUse = {"Knight", "Thief", "Monk", "Berzerker", "Engineer", "BlueMage", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=10, stamina=0, magicPower=0, physDefense=40, magicDefense=27, physEvade=0, magicEvade=0, price=700, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Silk Robe", type="Body", jobsCanUse = {"Knight", "Engineer", "HolyKnight", "Chemist", "Artist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=1, physDefense=39, magicDefense=29, physEvade=0, magicEvade=0, price=600, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Mithril Vest", type="Body", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=45, magicDefense=30, physEvade=0, magicEvade=0, price=1200, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Ninja Gear", type="Body", jobsCanUse = {"Thief", "Samurai", "Ninja", "BlueMage", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=2, stamina=0, magicPower=0, physDefense=47, magicDefense=32, physEvade=0, magicEvade=0, price=1100, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="White Dress", type="Body", jobsCanUse = {"Knight", "Engineer", "Chemist",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=5, physDefense=47, magicDefense=35, physEvade=0, magicEvade=0, price=2200, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Mithril Mail", type="Body", jobsCanUse = {"Knight", "Thief", "Monk", "Berzerker", "Engineer", "BlueMage", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=51, magicDefense=34, physEvade=0, magicEvade=0, price=3500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Gaia Gear", type="Body", jobsCanUse = {"Knight", "Thief", "Samurai", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=53, magicDefense=43, elementsAbsorb={"earth"}, physEvade=0, magicEvade=0, price=6000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Mirage Vest", type="Body", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=6, stamina=0, magicPower=0, physDefense=48, magicDefense=36, attributes={"Image"}, physEvade=0, magicEvade=10, price=2, colloseumMonster="Exp. Egg", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Gold Armor", type="Body", jobsCanUse = {"Knight", "Monk", "Berzerker", "Engineer", "BlueMage", "Artist", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=55, magicDefense=37, physEvade=0, magicEvade=0, price=10000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Power Sash", type="Body", jobsCanUse = {"Thief", "Monk", "Samurai", "Ninja", "Trainer", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=5, speed=1, stamina=5, magicPower=0, physDefense=52, magicDefense=35, physEvade=0, magicEvade=0, price=5000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Light Robe", type="Body", jobsCanUse = {"HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=2, physDefense=60, magicDefense=43, physEvade=0, magicEvade=0, price=11000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Diamond Vest", type="Body", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "BlueMage", "Artist", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=65, magicDefense=44, physEvade=0, magicEvade=0, price=12000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Red Jacket", type="Body", jobsCanUse = {"Berzerker", "Ninja", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=5, speed=2, stamina=4, magicPower=1, physDefense=78, magicDefense=55, elementsImmune={"fire"}, physEvade=0, magicEvade=0, price=2, colloseumMonster="Exp. Egg", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Force Armor", type="Body", jobsCanUse = {"Knight", "Thief", "Monk", "Berzerker", "Engineer", "BlueMage", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, elementsHalf={"fire", "ice", "thunder", "wind", "earth"}, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=69, magicDefense=68, physEvade=0, magicEvade=30, price=2, colloseumMonster="Oath Veil", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="DiamondArmor", type="Body", jobsCanUse = {"Knight", "Monk", "Berzerker", "Engineer", "BlueMage", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=70, magicDefense=47, physEvade=0, magicEvade=0, price=15000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Dark Gear", type="Body", jobsCanUse = {"Thief", "Samurai", "Ninja", "BlueMage", "Trainer", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=6, stamina=0, magicPower=0, physDefense=68, magicDefense=46, physEvade=0, magicEvade=0, price=13000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Tao Robe", type="Body", jobsCanUse = {"HolyKnight", "Chemist", "Gambler", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=5, physDefense=68, magicDefense=50, physEvade=0, magicEvade=10, price=13000, colloseumMonster="Minerva", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Crystal Mail", type="Body", jobsCanUse = {"Knight", "Thief", "Monk", "Berzerker", "Engineer", "BlueMage", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=72, magicDefense=49, physEvade=0, magicEvade=0, price=17000, colloseumMonster="Paladin Shld", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Czarina Gown", type="Body", jobsCanUse = {"Chemist",  }, targetting = {"targetUnit",  }, vigor=1, speed=2, stamina=2, magicPower=3, physDefense=70, magicDefense=64, physEvade=0, magicEvade=0, price=2, colloseumMonster="Smoke Bomb", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Genji Armor", type="Body", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Engineer", "BlueMage", "BlackMage",  }, meritAward=true, targetting = {"targetUnit",  }, vigor=5, speed=3, stamina=2, magicPower=3, physDefense=90, magicDefense=80, physEvade=0, magicEvade=0, price=2, colloseumMonster="Antidote", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Imp's Armor", type="Body", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Mime", "BlackMage", "WhiteMage",  }, impItem=true, meritAward=true, spellLearnRate=1, spellLearned=35, calcUnitStat=function(self, field, value, baseValue, unit) if field == 'physPower' then 							if not unit:hasAttribute('Imp') then
-								-- imp item? weapon physPower is 1
-								local fieldvalue = self[field]
-								if fieldvalue and fieldvalue > 0 then
-									return value - fieldvalue + 1		-- subtract out old and replace with '1'
-								end
-							end
-						 end return value end, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=100, magicDefense=100, elementsAbsorb={"water"}, physEvade=0, magicEvade=0, price=2, colloseumMonster="Crystal Helm", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Minerva", type="Body", jobsCanUse = {"Knight", "Engineer",  }, raiseMagicDefense=true, targetting = {"targetUnit",  }, elementsHalf={"poison", "pearl", "earth", "water"}, vigor=1, speed=2, stamina=1, magicPower=4, physDefense=88, magicDefense=70, elementsImmune={"fire", "ice", "thunder", "wind"}, physEvade=0, magicEvade=10, price=2, colloseumMonster="Mithril Claw", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Tabby Suit", type="Body", jobsCanUse = {"HolyKnight", "Chemist",  }, targetting = {"targetUnit",  }, vigor=2, speed=2, stamina=2, magicPower=2, physDefense=54, magicDefense=36, elementsImmune={"poison"}, physEvade=0, magicEvade=0, price=2, colloseumMonster="Cat Hood", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Chocobo Suit", type="Body", jobsCanUse = {"HolyKnight", "Chemist",  }, targetting = {"targetUnit",  }, vigor=3, speed=6, stamina=2, magicPower=0, physDefense=56, magicDefense=38, elementsImmune={"poison"}, physEvade=0, magicEvade=0, price=2, colloseumMonster="Echo Screen", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Moogle Suit", type="Body", jobsCanUse = {"HolyKnight", "Chemist",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=5, physDefense=58, magicDefense=52, elementsImmune={"poison"}, physEvade=0, magicEvade=0, price=2, colloseumMonster="Hair Band", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Nutkin Suit", type="Body", jobsCanUse = {"HolyKnight", "Chemist",  }, targetting = {"targetUnit",  }, vigor=0, speed=7, stamina=0, magicPower=3, physDefense=86, magicDefense=67, physEvade=0, magicEvade=0, price=2, colloseumMonster="Pod Bracelet", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="BehemothSuit", type="Body", jobsCanUse = {"HolyKnight", "Chemist",  }, targetting = {"targetUnit",  }, vigor=6, speed=6, stamina=6, magicPower=6, physDefense=94, magicDefense=73, physEvade=0, magicEvade=0, price=2, colloseumMonster="Cure Ring", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Snow Muffler", type="Body", jobsCanUse = {"Artist", "Trainer", "Dancer",  }, targetting = {"targetUnit",  }, elementsHalf={"fire"}, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=128, magicDefense=90, elementsAbsorb={"ice"}, physEvade=10, magicEvade=10, price=2, colloseumMonster="SwordBreaker", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="NoiseBlaster", type="Tool", targetting = {"cantChangeParty", "targetGroup", "canToggleMultiple", "startOnEnemy",  }, price=500, range={4,99}, area={2,1}, enemiesOnly=true, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Bio Blaster", type="Tool", targetting = {"cantChangeParty", "targetGroup", "canToggleMultiple", "startOnEnemy",  }, price=750, range={4,99}, area={2,1}, enemiesOnly=true, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Flash", type="Tool", targetting = {"cantChangeParty", "targetGroup", "canToggleMultiple", "startOnEnemy",  }, price=1000, range={4,99}, area={2,1}, enemiesOnly=true, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Chain Saw", type="Tool", targetting = {"chooseTarget", "cantChangeParty", "targetUnit", "startOnEnemy",  }, price=2000, range={3,99}, area={0,1}, enemiesOnly=true, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Debilitator", type="Tool", targetting = {"chooseTarget", "cantChangeParty", "targetUnit", "startOnEnemy",  }, price=5000, range={3,99}, area={0,1}, enemiesOnly=true, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Drill", type="Tool", targetting = {"chooseTarget", "cantChangeParty", "targetUnit", "startOnEnemy",  }, price=3000, range={3,99}, area={0,1}, enemiesOnly=true, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Air Anchor", type="Tool", targetting = {"chooseTarget", "cantChangeParty", "targetUnit", "startOnEnemy",  }, price=2, range={3,99}, area={0,1}, enemiesOnly=true, colloseumMonster="LeatherArmor", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="AutoCrossbow", type="Tool", targetting = {"cantChangeParty", "targetGroup", "canToggleMultiple", "startOnEnemy",  }, price=250, range={4,99}, area={2,1}, enemiesOnly=true, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Fire Skean", type="Item", throwable=true, targetting = {"cantChangeParty", "targetParty", "canToggleMultiple", "startOnEnemy",  }, pointsGiven=0, price=500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Water Edge", type="Item", throwable=true, targetting = {"cantChangeParty", "targetParty", "canToggleMultiple", "startOnEnemy",  }, pointsGiven=0, price=500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Bolt Edge", type="Item", throwable=true, targetting = {"cantChangeParty", "targetParty", "canToggleMultiple", "startOnEnemy",  }, pointsGiven=0, price=500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Inviz Edge", type="Item", throwable=true, targetting = {"cantChangeParty", "targetUnit",  }, pointsGiven=0, attributes={"Clear"}, evadeExtraFlag=true, price=200, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Shadow Edge", type="Item", throwable=true, targetting = {"cantChangeParty", "targetUnit",  }, pointsGiven=0, attributes={"Image"}, evadeExtraFlag=true, price=400, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
+	local notItemType = itemType ~= 'Item'
+	if notItemType then
+		item.casts = peek(0x12 + itemStatAddr) & ((1 << 6)-1)
+		if item.casts == 0 then
+			item.casts = nil
+		else
+			-- then treat it like a spell index
+			item.castsOnAttack = 0x40 == 0x40 & peek(0x12 + itemStatAddr)
+			item.castsAsItem = 0x80 == 0x80 & peek(0x12 + itemStatAddr)
+		end
+	end
 
-	-- relics
-	{name="Goggles", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributesImmune={"Dark"}, physEvade=0, magicEvade=0, price=500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Star Pendant", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributesImmune={"Poison"}, physEvade=0, magicEvade=0, price=500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Peace Ring", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributesImmune={"Berzerk", "Confuse"}, physEvade=0, magicEvade=0, price=3000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Amulet", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributesImmune={"Dark", "Zombie", "Poison"}, physEvade=0, magicEvade=0, price=5000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="White Cape", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=5, magicDefense=5, attributesImmune={"Imp", "Mute"}, physEvade=0, magicEvade=10, price=5000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Jewel Ring", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributesImmune={"Petrify"}, physEvade=0, magicEvade=0, price=1000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Fairy Ring", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributesImmune={"Dark", "Poison"}, physEvade=0, magicEvade=0, price=1500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Barrier Ring", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, castShellWhenNearFatal=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=2, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="MithrilGlove", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, castSafeWhenNearFatal=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=6, magicDefense=0, physEvade=0, magicEvade=0, price=700, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Guard Ring", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributes={"Safe"}, physEvade=0, magicEvade=0, price=5000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="RunningShoes", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributes={"Haste"}, physEvade=0, magicEvade=0, price=7000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Wall Ring", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributes={"Reflect"}, physEvade=0, magicEvade=0, price=6000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Cherub Down", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributes={"Float"}, physEvade=0, magicEvade=0, price=6300, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Cure Ring", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributes={"Regen"}, physEvade=0, magicEvade=0, price=8000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="True Knight", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, protectsPartyMembersNearFatal=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=1000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="DragoonBoots", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler",  }, changeFightToJump=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=9000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Zephyr Cape", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=10, magicEvade=10, price=7000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Czarina Ring", type="Accessory", jobsCanUse = {"Knight", "Engineer", "Chemist",  }, castShellWhenNearFatal=true, castSafeWhenNearFatal=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=3000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Cursed Ring", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer", "WhiteMage", "Oracle",  }, spellLearnRate=5, spellLearned=18, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributes={"Condemned"}, physEvade=0, magicEvade=0, price=2, colloseumMonster="Soul Sabre", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Earrings", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, raiseMagicDamage=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=5000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Atlas Armlet", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, raisePhysDamage=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=5000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Blizzard Orb", type="Accessory", jobsCanUse = {"Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=5, physDefense=0, magicDefense=0, elementsAbsorb={"ice"}, elementsImmune={"fire"}, physEvade=0, magicEvade=0, price=2, colloseumMonster="Cotton Robe", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Rage Ring", type="Accessory", jobsCanUse = {"Dancer",  }, targetting = {"targetUnit",  }, vigor=5, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, elementsAbsorb={"fire"}, elementsImmune={"thunder"}, physEvade=0, magicEvade=0, price=2, colloseumMonster="Cotton Robe", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Sneak Ring", type="Accessory", jobsCanUse = {"Thief", "Gambler",  }, raiseStealRate=true, targetting = {"targetUnit",  }, vigor=0, speed=5, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=3000, colloseumMonster="Fenix Down", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Pod Bracelet", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributes={"Shell", "Safe"}, physEvade=0, magicEvade=0, price=2, colloseumMonster="Czarina Ring", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Hero Ring", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, raisePhysDamage=true, raiseMagicDamage=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Crystal Helm", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Ribbon", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributesImmune={"Dark", "Zombie", "Poison", "Imp", "Petrify", "Mute", "Berzerk", "Confuse", "Seizure", "Sleep"}, physEvade=0, magicEvade=0, price=2, colloseumMonster="Flame Sabre", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Muscle Belt", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, calcUnitStat=function(self, field, value, baseValue, unit) if field == 'hpMax' then value = value + math.floor(baseValue/2) end return value end, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Cotton Robe", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Crystal Orb", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, calcUnitStat=function(self, field, value, baseValue, unit) if field == 'mpMax' then value = value + math.floor(baseValue/2) end return value end, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Antidote", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Gold Hairpin", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, spellsCostHalf=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Barrier Ring", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Economizer", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler",  }, spellsCostOne=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Exp. Egg", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Thief Glove", type="Accessory", jobsCanUse = {"Thief", "Gambler",  }, changeStealToCapture=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Ashura", colloseumWinItem="Rainbow Brsh"},
-	{name="Gauntlet", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, holdOneWeaponWithTwoHands=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=5, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Exp. Egg", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Genji Glove", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler",  }, holdTwoWeaponsAtOnce=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=5, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Czarina Ring", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Hyper Wrist", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, calcUnitStat=function(self, field, value, baseValue, unit) if field == 'vigor' then value = value + math.floor(baseValue/2) end return value end, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=8000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Offering", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, changeFightToXFight=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Beads", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, randomlyEvadesAttacks=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=20, magicEvade=0, price=4000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Black Belt", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, randomlyCounterAttacks=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=5000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Coin Toss", type="Accessory", jobsCanUse = {"BlueMage", "Gambler",  }, changeSlotToGPRain=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="FakeMustache", type="Accessory", jobsCanUse = {"Chemist", "Gambler",  }, changeSketchToControl=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Gem Box", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler",  }, changeMagicToXMagic=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Oath Veil", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Dragon Horn", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler",  }, jumpContinuously=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Crystal Helm", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Merit Award", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, canEquipMeritAwardCompat=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Paladin Shld", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Memento Ring", type="Accessory", jobsCanUse = {"Samurai", "Chemist",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributesImmune={"Zombie", "Petrify"}, protectionFromDeath=true, physEvade=0, magicEvade=0, price=2, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Safety Bit", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributesImmune={"Zombie", "Petrify"}, protectionFromDeath=true, physEvade=0, magicEvade=0, price=2, colloseumMonster="Mithril Claw", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Relic Ring", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, undead=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Smoke Bomb", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Moogle Charm", type="Accessory", jobsCanUse = {"Artist",  }, preventRandomBattles=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Cure Ring", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Charm Bangle", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, reducedRandomBattles=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="SwordBreaker", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Marvel Shoes", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, attributes={"Regen", "Haste", "Shell", "Safe"}, physEvade=0, magicEvade=0, price=2, colloseumMonster="Blossom", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Back Guard", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, preventBackAttack=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=7000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Gale Hairpin", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, raisePreEmptiveAttackRate=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=8000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Sniper Sight", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, alwaysHit=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=3000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Exp. Egg", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, onExpGain=function(exp) return 2*exp end, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Soul Sabre", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Tintinabar", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, recoverHPWhileWalking=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=2, colloseumMonster="Flame Sabre", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Sprint Shoes", type="Accessory", jobsCanUse = {"Knight", "Thief", "Monk", "Samurai", "Berzerker", "Ninja", "Engineer", "HolyKnight", "Chemist", "BlueMage", "Artist", "Trainer", "Gambler", "Dancer",  }, sprintWhileWalking=true, targetting = {"targetUnit",  }, vigor=0, speed=0, stamina=0, magicPower=0, physDefense=0, magicDefense=0, physEvade=0, magicEvade=0, price=1500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
+	do
+		local flags
+		if itemType == 'Weapon' then	-- weapon
+			flags = {
+				'protectFromMagic',
+				'runic',
+				nil,
+				nil,
+				nil,
+				'sameDamageFromBackRow',
+				'twoHands',
+				'swordTech',
+			}
+		elseif itemType == 'Item' then	-- item
+			flags = {
+				nil,
+				nil,
+				nil,
+				'restoresHP',		-- TODO - affectsHP + restores
+				'restoresMP',		-- TODO - affectsMP + restores
+				nil,	-- 'removesStatus', but I'm going to bake that into the attributes/attributesRemoved field name
+				'causeDamage',
+				'oneSixteenthOfMax',
+			}
+		end
+		if flags then
+			for k,v in pairs(buildFlagsFromField(0x13 + itemStatAddr, 1, flags) or {}) do
+				item[k] = v
+			end
+		end
+	end
+	
+	if itemType == 'Weapon' then
+		item.physPower = peek(0x14 + itemStatAddr)
+		item.hitChance = peek(0x15 + itemStatAddr)
+	
+		--[[
+		{'criticalHitChance', 0x15, func=function(x, entry)
+			if itemType == 'weapon' then
+				return x / 51	-- remaps from 0,255 to 0,5 ... which 
+			end
+		end},
+		--]]
+		--[[ TODO if the special action is dice then run something specific:
+			if weapon and weapon.specialAction == 'dice' then
+				local function roll() return (math.random(0,15) % 6) + 1 end
+				local rolls = {roll(), roll(), roll()}
+				dmg = rolls[1] * rolls[2] * rolls[3]
+				if weapon.hitChance == 3 then	-- fixed dice.  TODO - bake this into the db, rather than interpret it here
+					dmg = dmg * roll() * attacker:getStat('level') * 2
+					if rolls[1] == rolls[2] and rolls[2] == rolls[3] then
+						dmg = dmg * roll()
+					end
+				end
+			else
+		--]]
 
-	{name="Rename Card", type="Item", useInMenu=true, targetting = {"chooseTarget", "cantChangeParty", "targetUnit",  }, pointsGiven=0, evadeExtraFlag=true, price=2, colloseumMonster="Imperial", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Tonic", type="Item", useInBattle=true, useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, restoresHP=true, pointsGiven=50, evadeExtraFlag=true, price=50, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Potion", type="Item", useInBattle=true, useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, restoresHP=true, pointsGiven=250, evadeExtraFlag=true, price=300, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="X-Potion", type="Item", useInBattle=true, useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, restoresHP=true, oneSixteenthOfMax=true, pointsGiven=16, evadeExtraFlag=true, price=2, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Tincture", type="Item", useInBattle=true, useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, restoresMP=true, pointsGiven=50, evadeExtraFlag=true, price=1500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Ether", type="Item", useInBattle=true, useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, restoresMP=true, pointsGiven=150, evadeExtraFlag=true, price=2, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="X-Ether", type="Item", useInBattle=true, useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, restoresMP=true, oneSixteenthOfMax=true, pointsGiven=16, evadeExtraFlag=true, price=2, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Elixir", type="Item", useInBattle=true, useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, restoresHP=true, restoresMP=true, oneSixteenthOfMax=true, pointsGiven=16, specialAction="elixir", price=2, colloseumMonster="Wing Edge", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Megalixir", type="Item", useInBattle=true, targetting = {"cantChangeParty", "targetParty", "canToggleMultiple",  }, restoresHP=true, restoresMP=true, oneSixteenthOfMax=true, pointsGiven=16, specialAction="elixir", price=2, colloseumMonster="Thunder Rod", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Fenix Down", type="Item", useInBattle=true, useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, restoresHP=true, oneSixteenthOfMax=true, pointsGiven=2, givesLife=true, evadeExtraFlag=true, price=500, colloseumMonster="Wing Edge", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Revivify", type="Item", useInBattle=true, useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, restoresHP=true, oneSixteenthOfMax=true, pointsGiven=2, attributesRemoved={"Zombie"}, evadeExtraFlag=true, price=300, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Antidote", type="Item", useInBattle=true, useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, pointsGiven=0, attributesRemoved={"Poison"}, evadeExtraFlag=true, price=50, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Eyedrop", type="Item", useInBattle=true, useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, pointsGiven=0, attributesRemoved={"Dark"}, evadeExtraFlag=true, price=50, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Soft", type="Item", useInBattle=true, useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, pointsGiven=0, attributesRemoved={"Petrify"}, evadeExtraFlag=true, price=200, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Remedy", type="Item", useInBattle=true, useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, pointsGiven=0, attributesRemoved={"Dark", "Poison", "Imp", "Petrify", "Mute", "Seizure"}, evadeExtraFlag=true, price=1000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Sleeping Bag", type="Item", useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, restoresHP=true, restoresMP=true, oneSixteenthOfMax=true, pointsGiven=16, attributesRemoved={"Dark", "Zombie", "Poison", "Clear", "Imp", "Petrify", "Float"}, evadeExtraFlag=true, price=500, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Tent", type="Item", useInMenu=true, targetting = {"targetUnit",  }, restoresHP=true, restoresMP=true, oneSixteenthOfMax=true, pointsGiven=16, attributesRemoved={"Dark", "Zombie", "Poison", "Clear", "Imp", "Petrify", "Float"}, givesLife=true, evadeExtraFlag=true, price=1200, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Green Cherry", type="Item", useInBattle=true, useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, pointsGiven=0, attributesRemoved={"Imp"}, evadeExtraFlag=true, price=150, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Magicite", type="Item", useInBattle=true, targetting = {"chooseTarget", "cantChangeParty", "targetUnit", "startOnEnemy",  }, causeDamage=true, pointsGiven=0, specialAction="summon random esper", price=2, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Super Ball", type="Item", useInBattle=true, targetting = {"cantChangeParty", "targetParty", "canToggleMultiple", "startOnEnemy",  }, causeDamage=true, pointsGiven=1, specialAction="superball", price=10000, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Echo Screen", type="Item", useInBattle=true, useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, pointsGiven=0, attributesRemoved={"Mute"}, evadeExtraFlag=true, price=120, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Smoke Bomb", type="Item", useInBattle=true, targetting = {"cantChangeParty", "targetParty", "canToggleMultiple",  }, pointsGiven=0, specialAction="remove character from battle", price=300, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Warp Stone", type="Item", useInBattle=true, useInMenu=true, targetting = {"cantChangeParty", "targetParty", "canToggleMultiple",  }, pointsGiven=0, specialAction="remove party from battle", price=700, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
-	{name="Dried Meat", type="Item", useInBattle=true, useInMenu=true, targetting = {"chooseTarget", "targetUnit",  }, restoresHP=true, pointsGiven=150, specialAction="lure in Gau", price=150, colloseumMonster="Rainbow Brsh", colloseumWinItem="Rainbow Brsh", colloseumHideName=true},
+	end
+	if isDefenseType then
+		item.physDefense = peek(0x14 + itemStatAddr)
+		item.magicDefense = peek(0x15 + itemStatAddr)
+		item.elementsAbsorb = elementSection(peek(0x16 + itemStatAddr))
+		item.elementsImmune = elementSection(peek(0x17 + itemStatAddr))
+		item.elementsWeak = elementSection(0x18 + itemStatAddr)
+	end
+	if itemType == 'Item' then
+		item.pointsGiven = peek(0x14 + itemStatAddr)
 
-	-- also accessories
-	{name="Ramuh", type="Accessory", spells = {{rate=11, spellIndex="Bolt"}, {rate=3, spellIndex="Bolt 2"}, {rate=6, spellIndex="Poison"}, }, onLevelUp=function(char) char.stamina = char.stamina + 1 end},
-	{name="Ifrit", type="Accessory", spells = {{rate=11, spellIndex="Fire"}, {rate=6, spellIndex="Fire 2"}, {rate=2, spellIndex="Drain"}, }, onLevelUp=function(char) char.physPower = char.physPower + 1 end},
-	{name="Shiva", type="Accessory", spells = {{rate=11, spellIndex="Ice"}, {rate=6, spellIndex="Ice 2"}, {rate=5, spellIndex="Rasp"}, {rate=5, spellIndex="Osmose"}, {rate=4, spellIndex="Cure"}, }},
-	{name="Siren", type="Accessory", spells = {{rate=11, spellIndex="Sleep"}, {rate=9, spellIndex="Mute"}, {rate=8, spellIndex="Slow"}, {rate=7, spellIndex="Fire"}, }, onLevelUp=function(char) char.hpMax = char.hpMax * 1.1 end},
-	{name="Terrato", type="Accessory", spells = {{rate=4, spellIndex="Quake"}, {rate=2, spellIndex="Quartr"}, {rate=2, spellIndex="W Wind"}, }, onLevelUp=function(char) char.hpMax = char.hpMax * 1.3 end},
-	{name="Shoat", type="Accessory", spells = {{rate=9, spellIndex="Bio"}, {rate=6, spellIndex="Break"}, {rate=3, spellIndex="Doom"}, }, onLevelUp=function(char) char.hpMax = char.hpMax * 1.1 end},
-	{name="Maduin", type="Accessory", spells = {{rate=4, spellIndex="Fire 2"}, {rate=4, spellIndex="Ice 2"}, {rate=4, spellIndex="Bolt 2"}, }, onLevelUp=function(char) char.magicPower = char.magicPower + 1 end},
-	{name="Bismark", type="Accessory", spells = {{rate=21, spellIndex="Fire"}, {rate=21, spellIndex="Ice"}, {rate=21, spellIndex="Bolt"}, {rate=3, spellIndex="Life"}, }, onLevelUp=function(char) char.physPower = char.physPower + 2 end},
-	{name="Stray", type="Accessory", spells = {{rate=8, spellIndex="Muddle"}, {rate=6, spellIndex="Imp"}, {rate=3, spellIndex="Float"}, }, onLevelUp=function(char) char.magicPower = char.magicPower + 1 end},
-	{name="Palidor", type="Accessory", spells = {{rate=21, spellIndex="Haste"}, {rate=21, spellIndex="Slow"}, {rate=3, spellIndex="Haste2"}, {rate=3, spellIndex="Slow 2"}, {rate=6, spellIndex="Float"}, }},
-	{name="Tritoch", type="Accessory", spells = {{rate=2, spellIndex="Fire 3"}, {rate=2, spellIndex="Ice 3"}, {rate=2, spellIndex="Bolt 3"}, }, onLevelUp=function(char) char.magicPower = char.magicPower + 2 end},
-	{name="Odin", type="Accessory", spells = {{rate=2, spellIndex="Meteor"}, }, onLevelUp=function(char) char.speed = char.speed + 1 end},
-	{name="Raiden", type="Accessory", spells = {{rate=2, spellIndex="Quick"}, }, onLevelUp=function(char) char.physPower = char.physPower + 2 end},
-	{name="Bahamut", type="Accessory", spells = {{rate=3, spellIndex="Flare"}, }, onLevelUp=function(char) char.hpMax = char.hpMax * 1.5 end},
-	{name="Alexandr", type="Accessory", spells = {{rate=3, spellIndex="Pearl"}, {rate=11, spellIndex="Shell"}, {rate=11, spellIndex="Safe"}, {rate=11, spellIndex="Dispel"}, {rate=16, spellIndex="Remedy"}, }},
-	{name="Crusader", type="Accessory", spells = {{rate=2, spellIndex="Merton"}, {rate=11, spellIndex="Meteor"}, }, onLevelUp=function(char) char.mpMax = char.mpMax * 1.5 end},
-	{name="Ragnarok #2", type="Accessory", spells = {{rate=2, spellIndex="Ultima"}, }},
-	{name="Kirin", type="Accessory", spells = {{rate=6, spellIndex="Cure"}, {rate=2, spellIndex="Cure 2"}, {rate=4, spellIndex="Regen"}, {rate=5, spellIndex="Antdot"}, {rate=6, spellIndex="Scan"}, }},
-	{name="ZoneSeek", type="Accessory", spells = {{rate=21, spellIndex="Rasp"}, {rate=16, spellIndex="Osmose"}, {rate=6, spellIndex="Shell"}, }, onLevelUp=function(char) char.magicPower = char.magicPower + 2 end},
-	{name="Carbunkl", type="Accessory", spells = {{rate=6, spellIndex="Rflect"}, {rate=4, spellIndex="Haste"}, {rate=3, spellIndex="Shell"}, {rate=3, spellIndex="Safe"}, {rate=3, spellIndex="Warp"}, }},
-	{name="Phantom", type="Accessory", spells = {{rate=4, spellIndex="Bserk"}, {rate=4, spellIndex="Vanish"}, {rate=6, spellIndex="Demi"}, }, onLevelUp=function(char) char.mpMax = char.mpMax * 1.1 end},
-	{name="Sraphim", type="Accessory", spells = {{rate=6, spellIndex="Life"}, {rate=9, spellIndex="Cure 2"}, {rate=21, spellIndex="Cure"}, {rate=11, spellIndex="Regen"}, {rate=5, spellIndex="Remedy"}, }},
-	{name="Golem", type="Accessory", spells = {{rate=6, spellIndex="Safe"}, {rate=6, spellIndex="Stop"}, {rate=6, spellIndex="Cure 2"}, }, onLevelUp=function(char) char.stamina = char.stamina + 2 end},
-	{name="Unicorn", type="Accessory", spells = {{rate=5, spellIndex="Cure 2"}, {rate=4, spellIndex="Remedy"}, {rate=3, spellIndex="Dispel"}, {rate=2, spellIndex="Safe"}, {rate=2, spellIndex="Shell"}, }},
-	{name="Fenrir", type="Accessory", spells = {{rate=11, spellIndex="Warp"}, {rate=6, spellIndex="X-Zone"}, {rate=4, spellIndex="Stop"}, }, onLevelUp=function(char) char.mpMax = char.mpMax * 1.3 end},
-	{name="Starlet", type="Accessory", spells = {{rate=26, spellIndex="Cure"}, {rate=17, spellIndex="Cure 2"}, {rate=2, spellIndex="Cure 3"}, {rate=21, spellIndex="Regen"}, {rate=21, spellIndex="Remedy"}, }, onLevelUp=function(char) char.stamina = char.stamina + 2 end},
-	{name="Phoenix", type="Accessory", spells = {{rate=11, spellIndex="Life"}, {rate=3, spellIndex="Life 2"}, {rate=2, spellIndex="Life 3"}, {rate=3, spellIndex="Cure 3"}, {rate=4, spellIndex="Fire 3"}, }},
-}:mapi(|itemDesc| Item:subclass(itemDesc))
+		local removed = peek(0x13 + itemStatAddr) & 0x20 == 0x20
+		local fieldName = removed and 'attributesRemoved' or 'attributes'
+		for k,v in pairs(buildAttributes(fieldName, 0x15 + itemStatAddr, 4) or {}) do
+			item[k] = v
+		end
+	end
+
+	if isEquippable then
+		for k,v in pairs(buildAttributes('attributesImmune', 6 + itemStatAddr, 2, 1, 16) or {}) do
+			item[k] = v
+		end
+
+		for k,v in pairs(
+			buildAttributes(
+				'attributes',
+				-- lo byte: 0x19	-- not for weapon, but shouldn't be set for them (?)
+				-- hi byte: 0x08
+				peek(0x19 + itemStatAddr) | (peek(8 + itemStatAddr) << 8),
+				9,
+				24
+			) or {}
+		) do
+			item[k] = v
+		end
+
+		item.physEvade = evadeFunc(0xF & peek(0x1A + itemStatAddr))
+		item.magicEvade = evadeFunc(0xF & (peek(0x1A + itemStatAddr) >> 4))
+	end
+
+	do
+		local x = peek(0x1B + itemStatAddr)
+		if itemType == 'Weapon' then
+			x = bit.band(bit.rshift(x, 4), 0xF)+1	-- use high nibble for weapons
+			local t = ({
+				nil,
+				'steal item',
+				{"'attack up for higher hp', undefendable=true", 'noquotes'},
+				'xzone kill',
+				'double damage to humans',
+				{"nil, drains=true", 'noquotes'},
+				{"nil, drains=true, affectsMP=true", 'noquotes'},
+				{"nil, usesMPForCritical=true", 'noquotes'},
+				nil,
+				{"'dice', alwaysHit=true", 'noquotes'},
+				{"'attack up for lower hp', undefendable=true", 'noquotes'},
+				'wind',
+				'recover hp',
+				'kill',
+				{"nil, usesMPForCritical=true, chanceToBreak=true", 'noquotes'},
+				{'error("more mp for mortal blows ... this is used?")', 'noquotes'},		-- not used?
+			})[x]	
+			item.specialAction = t
+		elseif itemType == 'Item' then	-- item
+			item.specialAction = ({
+				nil,
+				'summon random esper',
+				'superball',
+				'remove character from battle',
+				'elixir',
+				'remove party from battle',
+				'lure in Gau',
+			})[x+1]
+		end
+	end
+
+	item.evadeExtraFlag = 4 == 4 & peek(0x1B + itemStatAddr)
+	item.price = peekw(0x1C + itemStatAddr)
+
+	if itemType == 'Tool' then
+		for k,v in pairs(buildRangeFromTargetting(peek(0xE + itemStatAddr)) or {}) do
+			item[k] = v
+		end
+	end
+
+	return item
+end):append(range(0,numEspers-1):mapi(|esperIndex|do
+	local esperStatAddr = esperStatBlobAddr + esperIndex * 11
+	local esper = {
+		name = itemNames[1 + 0x100 + esperIndex],
+		type = 'Accessory',
+		jobsCanUse = 'any',
+		spells = range(0,4):mapi(|i|do
+			local rate = peek(0 + 5 * i + esperStatAddr)
+			local spell = peek(1 + 5 * i + esperStatAddr)
+			if spell == 0xFF then return {} end
+			return {
+				rate = rate+1,
+				spellIndex = spell,	-- TODO map to spells[]
+			}
+		end),
+	}
+	local ec = esperCharModifier[1+peek(0xA + esperStatAddr)]
+	if ec then
+		esper.onLevelUp = ec.onLevelUp 
+		esper.onExpGain = ec.onExpGain
+	end
+	return esper
+end))
+:mapi(|itemDesc| Item:subclass(itemDesc))
 	:setmetatable(nil)
 
 applyNamedFields(items)

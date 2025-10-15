@@ -17,11 +17,23 @@ assert.len(rom, expectedSize)
 -- chdir to the script's dir
 path(arg[0]):getdir():cd()
 
+-- monsters
 path'../data.bin':write(rom:csub(0xF0000, 0x3000))	-- monsters: 0x20[0x180]
 path'../data1.bin':write(rom:csub(0xF3000, 0x600))	-- monster items: 4[0x180]
 path'../data2.bin':write(rom:csub(0xF3D00, 0x600))	-- monster spells: 4[0x180]
 path'../data3.bin':write(rom:csub(0xF4300, 0x300))	-- monster sketches: 2[0x180]
 path'../data4.bin':write(rom:csub(0xF4600, 0x200))	-- monster rages: 2[0x100]
-path'../data5.bin':write(rom:csub(0x0FC050, 0xF00))	-- monster names 0xA[0x180]
+path'../data5.bin':write(rom:csub(0xFC050, 0xF00))	-- monster names 0xA[0x180]
 path'../data6.bin':write(rom:csub(0xFD0D0, 0xF00))	-- monster attack names 0xA[0x180]
-path'../data7.bin':write(rom:csub(0x047f40, 4*0x1A)) -- monster metamorph sets 4[0x1A]
+path'../data7.bin':write(rom:csub(0x47f40, 4*0x1A)) -- monster metamorph sets 4[0x1A]
+
+-- items + espers
+path'../data8.bin':write(rom:csub(0x185000, 0x1F29))	-- items: 0x1E[0x100] + espers 11[27]
+
+-- items
+path'../data9.bin':write(rom:csub(0x1fb600, 0x400))	-- colosseum info 4[0x100]
+path'../data10.bin':write(rom:csub(0x12b300 , 0xD00))	-- item names: 0xD[0x100]
+
+-- spell names, esper attack names, mog dance names ... 
+path'../data11.bin':write(rom:csub(0x26f567, 0xA96))	-- 7[54], 8[27], 10[175], 10[27], 12[8]
+-- TODO item descriptions or nah?

@@ -203,17 +203,28 @@ end
 --#include calc.lua
 --#include player.lua
 --#include treasure.lua
+
+-- has to go before items.lua because items.lua needs to see it
+--#include jobs.lua
+
+--#include dbgen.lua
+
+-- generated, requires dbgen
 --#include items.lua
 --#include attributes.lua
+
+-- bottom of skills will map jobs.skills to skills[]
 --#include skills.lua
+
 --#include monsterstats.lua
 --#include monster-sheet-info.lua
 --#include charstats.lua
---#include jobs.lua
+
 --#include monster.lua
 --#include view.lua
 --#include client.lua
 
+-- scenes:
 --#include scene_1.lua
 --#include scene_2.lua
 
