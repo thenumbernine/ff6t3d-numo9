@@ -188,7 +188,8 @@ end
 Window.draw = |:, client|do
 	if self.hidden then return end
 	if self.transparent then
-		blend(1)
+		blend(0)	-- add
+		--blend(1)	-- avg
 	end
 	ui:drawWindow(self.border)
 	local box = box2(self.border.min+1, self.border.max-1)
@@ -270,6 +271,7 @@ Client.StatWindow.refresh = |:, field, equip|do
 	end
 
 	local lines = table()
+	lines:insert(ent.name)
 	if ent.statFields then
 		for _,field in ipairs(ent.statFields) do
 			if field ~= 'hp'

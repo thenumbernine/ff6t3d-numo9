@@ -861,7 +861,8 @@ BattleEnt.canEquip = |:, field, item| do
 		return false
 	end
 
-	if not item.jobsCanUse
+	if not self.job
+	or not item.jobsCanUse
 	or (item.jobsCanUse ~= 'any' and not table.find(item.jobsCanUse, self.job.name))
 	then return false end
 
@@ -916,14 +917,14 @@ BattleEnt.getAllSkills = |:| do
 		local skill = self[field]
 		if skill then unitSkills:insert(skill) end
 	end
-	if self.job.primarySkill then
+	if self.job?.primarySkill then
 		local skill = skills[self.job.primarySkill]
 		unitSkills:insert(skill)
 	end
 	-- duplicates possible?
 	return unitSkills:append(
 		table.mapi(
-			self.job.innateSkills or {},
+			self.job?.innateSkills or {},
 			|skillName| skills[skillName]
 		)
 	)

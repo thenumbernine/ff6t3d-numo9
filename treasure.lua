@@ -2,6 +2,8 @@ Treasure = Entity:subclass()
 Treasure.name = 'Treasure'
 Treasure.solid = false
 Treasure.canBattle = false
+
+-- TODO just use spriteIndex spriteWidth spriteHeight
 Treasure.anim = anims!.treasure
 
 -- TODO ... Unit is for battles ... Entity is for general ...

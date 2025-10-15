@@ -166,6 +166,11 @@ Entity.init = |:,args| do
 
 	-- allow args to override self, which could have been set from job
 	self.anim = args.anim ?? self.anim
+	self.spriteIndex = args.spriteIndex ?? self.spriteIndex
+	self.spriteWidth = args.spriteWidth ?? self.spriteWidth
+	self.spriteHeight = args.spriteHeight ?? self.spriteHeight
+
+	self.name = args.name ?? self.name
 
 	self.seq = args.seq
 	self.frameIndex = args.frameIndex
@@ -484,6 +489,7 @@ end
 	local spriteIndex = self.spriteIndex
 	local spriteWidth = self.spriteWidth or 2
 	local spriteHeight = self.spriteHeight or 3
+	local hflip
 	if self.anim then
 		-- TODO this calcs in anim
 		local anim = self.anim
@@ -493,17 +499,16 @@ end
 		local seqFrame = assert.index(seq, frameIndex+1, "seq[frameIndex+1]")
 		local frameForAngle = seqFrame:forAngle(90 * (self.dirIndex + 2) - view.angle)
 		local frameName = assert.index(frameForAngle, 'frame', "frameForAngle.frame")
-		local hflip = frameForAngle.hflip
+		hflip = frameForAngle.hflip
 		local frame = assert.index(anim.frames, frameName, "anim.frames[frameName]")
 		spriteIndex = frame.spriteIndex
 		spriteWidth = frame.spriteWidth
 		spriteHeight = frame.spriteHeight
 	end
 
+	matrot(math.rad(view.angle + 90), 0, 0, 1)
+	matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
 	if spriteIndex then
-		matrot(math.rad(view.angle + 90), 0, 0, 1)
-		matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
-
 		-- left should be left
 		-- but because i flipped the coordinate system from left-hand to right-hand
 		-- now everything is mirrored
@@ -513,6 +518,11 @@ end
 		else
 			spr(spriteIndex, -4 * spriteWidth / 16, -8 * spriteHeight / 16, spriteWidth, spriteHeight, nil, nil, nil, nil, 1 / 16, 1 / 16)
 		end
+	else
+		-- let me know something is there ...
+		matscale(1/16, 1/16, 1/16)
+		mattrans(-4, -12)
+		drawTextWithBorder'?'
 	end
 
 	matpop()
@@ -522,7 +532,7 @@ end
 -- aligns to view, pushes lighting state
 -- will permute the matrix, better push/pop in the caller
 local borderOffsets = {{-1, -1}, {-1, 1}, {1, -1}, {1, 1}}
-local drawTextWithBorder = |str, color, borderColor, scaleX, scaleY| do
+drawTextWithBorder = |str, color, borderColor, scaleX, scaleY| do
 	color ??= colors.white
 	borderColor ??= colors.black
 

@@ -56,15 +56,24 @@ scene_1.start = |:|do
 						| (sheetInfo.sheet << 10),
 					spriteWidth = sheetInfo.size[1],
 					spriteHeight = sheetInfo.size[2],
+
+					-- TODO copy over attacks somehow
+					-- how to even register them as jobs?
+					-- as a spell? in one of the magic skills? 
+					-- hmm
+
 					standPos = self:findPos(),
 					dirIndex = math.random(0, 3),
 					army = Army{
 						affiliation = 'evil'..math.random(4),
 					},
-					anim = anims![1],
+
 				}
 			):setmetatable(nil)
 		)
+		-- TODO monster jobs
+		-- until then, just clear the anim to use the spriteIndex
+		e.anim = nil
 	end
 
 	-- TODO enumerate stand-able-surfaces, or flood-fill by movement ...
