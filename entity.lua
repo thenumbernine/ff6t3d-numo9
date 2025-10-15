@@ -481,6 +481,9 @@ end
 		matpop()
 	end
 
+	local spriteIndex = self.spriteIndex
+	local spriteWidth = self.spriteWidth or 2
+	local spriteHeight = self.spriteHeight or 3
 	if self.anim then
 		-- TODO this calcs in anim
 		local anim = self.anim
@@ -492,10 +495,12 @@ end
 		local frameName = assert.index(frameForAngle, 'frame', "frameForAngle.frame")
 		local hflip = frameForAngle.hflip
 		local frame = assert.index(anim.frames, frameName, "anim.frames[frameName]")
-		local spriteIndex = frame.spriteIndex
-		local spriteWidth = frame.spriteWidth
-		local spriteHeight = frame.spriteHeight
+		spriteIndex = frame.spriteIndex
+		spriteWidth = frame.spriteWidth
+		spriteHeight = frame.spriteHeight
+	end
 
+	if spriteIndex then
 		matrot(math.rad(view.angle + 90), 0, 0, 1)
 		matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
 

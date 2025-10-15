@@ -206,6 +206,8 @@ end
 --#include items.lua
 --#include attributes.lua
 --#include skills.lua
+--#include monsterstats.lua
+--#include monster-sheet-info.lua
 --#include charstats.lua
 --#include jobs.lua
 --#include monster.lua

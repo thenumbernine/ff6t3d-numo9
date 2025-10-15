@@ -42,12 +42,20 @@ scene_1.start = |:|do
 	stage:buildCanStand()
 
 	for i=1,5 do
+		local monsterIndex = math.random(0, #monsterStats-1)	-- 0-based 
+		local stats = monsterStats![1+monsterIndex]
+		local sheetInfo = monsterSheetInfo![monsterSheetInfoIndex![1+monsterIndex]]
+
 		local e = Monster(
 			table(
-				-- TODO monster baselines
-				-- and monster animations/sprites
-				--charBaselineStats[math.random(1,14)],
+				stats,
 				{
+					spriteIndex =
+						sheetInfo.pos[1]
+						| (sheetInfo.pos[2] << 5)
+						| (sheetInfo.sheet << 10),
+					spriteWidth = sheetInfo.size[1],
+					spriteHeight = sheetInfo.size[2],
 					standPos = self:findPos(),
 					dirIndex = math.random(0, 3),
 					army = Army{
