@@ -821,3 +821,12 @@ for _,job in ipairs(jobs) do
 		end
 	end
 end
+
+for _,item in ipairs(items) do
+	if item.casts then item.casts = getSpell(item.casts) end
+	if item.spells then
+		for _,spell in ipairs(item.spells) do
+			spell.spell = getSpell(spell.spell)
+		end
+	end
+end

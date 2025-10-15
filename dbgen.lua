@@ -310,3 +310,14 @@ local buildRangeFromTargetting = |addr| do
 	return s
 end
 
+-- just used with dbgen
+
+local getItem = |index|do
+	if index == 0xff then return end
+	return items![index+1]
+end
+
+local getSpell = |index| do
+	if index == 0xff then return end
+	return spells![index+1]
+end

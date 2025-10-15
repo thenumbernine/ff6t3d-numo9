@@ -15,7 +15,7 @@ local monsterNames = makeUniqueNameList(numMonsters, {
 })
 
 local monsterAttackNames = makeUniqueNameList(
-	numMonsters, 
+	numMonsters,
 	{
 		{
 			offset = monsterAttackNameBlobAddr,
@@ -69,24 +69,24 @@ monsterStats = range(0,numMonsters-1):mapi(|monsterIndex| do
 		elementsWeak = elementSection(peek(0x18 + monsterStatAddr)),
 		elementsImmune = elementSection(peek(0x19 + monsterStatAddr)),
 		specialAttack = peek(0x1F + monsterStatAddr),
-		specialAttackName = monsterAttackNames[1+monsterIndex], 
-		
-		-- items table:
-		attackImage = ifLessThan255(peek(0x1A + monsterStatAddr)),
-		rareSteal = ifLessThan255(peek(0 + monsterItemAddr)),
-		commonSteal = ifLessThan255(peek(1 + monsterItemAddr)),
-		rareReceive = ifLessThan255(peek(2 + monsterItemAddr)),
-		commonReceive = ifLessThan255(peek(3 + monsterItemAddr)),
-		
-		-- spells table:
-		attacks = range(0,3):mapi(|j| 
-			ifLessThan255(peek(j + monsterAttackAddr))
+		specialAttackName = monsterAttackNames[1+monsterIndex],
+		attackImage = peek(0x1A + monsterStatAddr),
+
+		-- items:
+		rareSteal = getItem(peek(0 + monsterItemAddr)),
+		commonSteal = getItem(peek(1 + monsterItemAddr)),
+		rareReceive = getItem(peek(2 + monsterItemAddr)),
+		commonReceive = getItem(peek(3 + monsterItemAddr)),
+
+		-- spells:
+		attacks = range(0,3):mapi(|j,_,t|
+			(getSpell(peek(j + monsterAttackAddr)), #t+1)
 		),
-		sketches = range(0,1):mapi(|j| 
-			ifLessThan255(peek(j + monsterSketchAddr))
+		sketches = range(0,1):mapi(|j,_,t|
+			(getSpell(peek(j + monsterSketchAddr)), #t+1)
 		),
-		rages = monsterIndex < 0x100 and range(0,1):mapi(|j| 
-			ifLessThan255(peek(j + monsterRageAddr))
+		rages = monsterIndex < 0x100 and range(0,1):mapi(|j,_,t|
+			(getSpell(peek(j + monsterRageAddr)), #t+1)
 		),
 	}
 	for k,v in pairs(buildAttributes('attributesImmune', 0x1B + monsterStatAddr, 1, 1, 8) or {}) do
@@ -102,11 +102,14 @@ monsterStats = range(0,numMonsters-1):mapi(|monsterIndex| do
 		local morphSet = 0x1F & peek(0x12 + monsterStatAddr)
 		if morphSet >= 0 and morphSet < morphSetCount then
 			local morphSetAddr = morphSetBlobAddr + morphSet * morphSetSize
-			-- 0-based indexes of items it could turn into
-			e.morphSet = range(0,morphSetSize-1):mapi(|j| peek(morphSetAddr+j))
+
+			-- items it could turn into
+			e.morphSet = range(0,morphSetSize-1):mapi(|j,_,t|
+				(getItem(peek(morphSetAddr+j)), #t+1)
+			)
 		end
 	end
-	
+
 	return e
 end):setmetatable(nil)
 

@@ -68,11 +68,6 @@ local spritesForChars = {
 	'kefka',
 }
 
-local getItem = |index|do
-	if index == 0xff then return end
-	return items[index+1]
-end
-
 local charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
 	local charStatAddr = charStatBlobAddr + charIndex * 0x16
 	local sprite = spritesForChars[1+charIndex]
@@ -88,6 +83,8 @@ local charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
 		end)(),
 		hpMax = peek(0 + charStatAddr),
 		mpMax = peek(1 + charStatAddr),
+
+		-- TODO this at all? use skills? what
 		skills = range(0,3):mapi(|i,_,t| do
 			local x = peek(2 + i + charStatAddr)
 			if x >= 0 and x < numSkillNames then

@@ -257,13 +257,12 @@ items = range(0,numItems-1):mapi(|itemIndex| do
 
 	local notItemType = itemType ~= 'Item'
 	if notItemType then
-		item.casts = peek(0x12 + itemStatAddr) & ((1 << 6)-1)
-		if item.casts == 0 then
-			item.casts = nil
-		else
-			-- then treat it like a spell index
-			item.castsOnAttack = 0x40 == 0x40 & peek(0x12 + itemStatAddr)
-			item.castsAsItem = 0x80 == 0x80 & peek(0x12 + itemStatAddr)
+		local cast = peek(0x12 + itemStatAddr)
+		if cast ~= 0 then
+			-- write to spells[] at bottom of skills.lua
+			item.casts = cast & 0x3f
+			item.castsOnAttack = 0x40 == 0x40 & cast
+			item.castsAsItem = 0x80 == 0x80 & cast
 		end
 	end
 
@@ -423,14 +422,15 @@ end):append(range(0,numEspers-1):mapi(|esperIndex|do
 		name = itemNames[1 + numItems + esperIndex],
 		type = 'Accessory',
 		jobsCanUse = 'any',
-		spells = range(0,4):mapi(|i|do
+		spells = range(0,4):mapi(|i,_,t|do
 			local rate = peek(0 + 5 * i + esperStatAddr)
 			local spell = peek(1 + 5 * i + esperStatAddr)
-			if spell == 0xFF then return {} end
-			return {
-				rate = rate+1,
-				spellIndex = spell,	-- TODO map to spells[]
-			}
+			if spell < 0xFF then
+				return {
+					rate = rate+1,
+					spell = spell,	-- TODO map to spells[]
+				}, #t+1
+			end
 		end),
 	}
 	local ec = esperCharModifier[1+peek(0xA + esperStatAddr)]
