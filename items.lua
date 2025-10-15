@@ -60,7 +60,7 @@ local equipmentClassName = table{
 	'helmet',
 	'headband',
 	'hood',
-	
+
 	-- armors
 	'vest',
 	'robe',
@@ -122,7 +122,7 @@ items = range(0,numItems-1):mapi(|itemIndex| do
 		throwable = 0x10 == 0x10 & peek(0 + itemStatAddr) or nil,
 		useInBattle = 0x20 == 0x20 & peek(0 + itemStatAddr) or nil,
 		useInMenu = 0x40 == 0x40 & peek(0 + itemStatAddr) or nil,
-	
+
 		jobsCanUse = equipSection(peekw(1 + itemStatAddr)),
 		impItem = 0x40 == 0x40 & peek(2 + itemStatAddr) or nil,
 		meritAward = 0x80 == 0x80 & peek(2 + itemStatAddr) or nil,
@@ -146,7 +146,7 @@ items = range(0,numItems-1):mapi(|itemIndex| do
 		item.raiseSketchRate = (peek(0xB + itemStatAddr) >> 2) & 1
 		item.raiseControlRate = (peek(0xB + itemStatAddr) >> 3) & 1
 		item.alwaysHit = (peek(0xB + itemStatAddr) >> 4) & 1
-				
+
 		do
 			local flags = {
 				{'raiseHPByQuarter', 9, bitOffset=2, bitSize=1, field='hpMax',
@@ -161,7 +161,7 @@ items = range(0,numItems-1):mapi(|itemIndex| do
 					op=|:, field, value, baseValue, unit|
 						value + math.floor(baseValue/8)
 					},
-				{'raiseMPByHalf', 9, bitOffset=6, bitSize=1, field='mpMax', 
+				{'raiseMPByHalf', 9, bitOffset=6, bitSize=1, field='mpMax',
 					op=|:, field, value, baseValue, unit|
 						value + math.floor(baseValue/2)
 					},
@@ -173,7 +173,7 @@ items = range(0,numItems-1):mapi(|itemIndex| do
 					op=|:, field, value, baseValue, unit|
 						value + math.floor(baseValue/2)
 					},
-				{'impItem', 2, bitOffset=6, bitSize=1, field='physPower', 
+				{'impItem', 2, bitOffset=6, bitSize=1, field='physPower',
 					op=|:, field, value, baseValue, unit| do
 						if not unit:hasAttribute'Imp' then
 							-- imp item? weapon physPower is 1
@@ -191,18 +191,18 @@ items = range(0,numItems-1):mapi(|itemIndex| do
 					found = true
 				end
 			end
-			if not found then return end
-
-			item.calcUnitStat = |...| do
-				local self, field, value, baseValue, unit = ...
-				for _,flag in ipairs(flags) do
-					if flag.value ~= 0 then
-						if field == flag.field then 
-							value = flag.op(...) or value
+			if found then
+				item.calcUnitStat = |...| do
+					local self, field, value, baseValue, unit = ...
+					for _,flag in ipairs(flags) do
+						if flag.value ~= 0 then
+							if field == flag.field then
+								value = flag.op(...) or value
+							end
 						end
 					end
+					return value
 				end
-				return value
 			end
 		end
 
@@ -298,15 +298,15 @@ items = range(0,numItems-1):mapi(|itemIndex| do
 			end
 		end
 	end
-	
+
 	if itemType == 'Weapon' then
 		item.physPower = peek(0x14 + itemStatAddr)
 		item.hitChance = peek(0x15 + itemStatAddr)
-	
+
 		--[[
 		{'criticalHitChance', 0x15, func=function(x, entry)
 			if itemType == 'weapon' then
-				return x / 51	-- remaps from 0,255 to 0,5 ... which 
+				return x / 51	-- remaps from 0,255 to 0,5 ... which
 			end
 		end},
 		--]]
@@ -385,7 +385,7 @@ items = range(0,numItems-1):mapi(|itemIndex| do
 				'kill',
 				{"nil, usesMPForCritical=true, chanceToBreak=true", 'noquotes'},
 				{'error("more mp for mortal blows ... this is used?")', 'noquotes'},		-- not used?
-			})[x]	
+			})[x]
 			item.specialAction = t
 		elseif itemType == 'Item' then	-- item
 			item.specialAction = ({
@@ -435,7 +435,7 @@ end):append(range(0,numEspers-1):mapi(|esperIndex|do
 	}
 	local ec = esperCharModifier[1+peek(0xA + esperStatAddr)]
 	if ec then
-		esper.onLevelUp = ec.onLevelUp 
+		esper.onLevelUp = ec.onLevelUp
 		esper.onExpGain = ec.onExpGain
 	end
 	return esper

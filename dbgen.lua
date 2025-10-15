@@ -83,7 +83,7 @@ local attributes = {
 	'Shell',
 	'Safe',
 	'Reflect',
-	
+
 	nil,			-- whether gau is raging
 	'Freeze',
 	'Reraise',		-- life3
@@ -224,9 +224,9 @@ local buildAttributes = |fieldname, addr, len, flagStart, flagEnd| do
 	if t then
 		s[fieldname] = t
 	end
-	
+
 	flagStart = flagStart or 1
-	
+
 	-- now add modifiers for death and remove-from-battle
 	-- 1-based, death is 8.  0-based, death is 7
 	local deathFlagIndex = (flagStart-1)+7
@@ -241,11 +241,17 @@ local buildAttributes = |fieldname, addr, len, flagStart, flagEnd| do
 			error('unknown attribute field '..tostring(fieldname))
 		end
 	end
-	
+
 	local removeFlagIndex = (flagStart-1)+29
 	local removeFlagByte = math.floor(removeFlagIndex/8)
 	local removeFlagBit = removeFlagIndex - 8*removeFlagByte
-	if valueForData(addr, removeFlagByte, 1, removeFlagBit, 1) ~= 0 then
+
+	-- this wasnt there beofre
+	-- but before it was using a value and not addr
+	-- so i'm betting it was skipping remove-flags from when the value was less than this many bytes...
+	if removeFlagByte < len
+	and valueForData(addr, removeFlagByte, 1, removeFlagBit, 1) ~= 0
+	then
 		if fieldname == 'attributes' then
 			s.removesFromBattle = true
 		elseif fieldname == 'attributesRemoved' then
@@ -275,7 +281,7 @@ local buildRangeFromTargetting = |addr| do
 		else
 			area = {1,1}
 		end
-		if enemies or choose then 
+		if enemies or choose then
 			range = {3,99}
 		end
 	elseif who == 1 then	--all (quake, wwind, merton)
@@ -283,7 +289,7 @@ local buildRangeFromTargetting = |addr| do
 		area = {10,99}
 	elseif who == 2 then	--group (xzone, vanish, haste2, slow2)
 		area = {2,1}
-		if enemies or choose then 
+		if enemies or choose then
 			range = {4,99}
 		end
 	elseif who == 3 then	--party (espers, quartr, meteor, ultima)
@@ -291,7 +297,7 @@ local buildRangeFromTargetting = |addr| do
 	else
 		error('found an unknown who: '..tostring(who))
 	end
-	
+
 	local s = table{range=range, area=area}
 	if cantChangeParty then
 		if enemies then
@@ -300,7 +306,7 @@ local buildRangeFromTargetting = |addr| do
 			s.alliesOnly=true
 		end
 	end
-	
+
 	return s
 end
 

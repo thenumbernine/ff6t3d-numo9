@@ -204,7 +204,7 @@ end
 --#include player.lua
 --#include treasure.lua
 
--- has to go before items.lua because items.lua needs to see it
+-- has to go before items.lua and charstats.lua because they need to see it
 --#include jobs.lua
 
 --#include dbgen.lua

@@ -18,13 +18,13 @@ assert.len(rom, expectedSize)
 path(arg[0]):getdir():cd()
 
 -- monsters
-path'../data.bin':write(rom:csub(0xF0000, 0x3000))	-- monsters: 0x20[0x180]
-path'../data1.bin':write(rom:csub(0xF3000, 0x600))	-- monster items: 4[0x180]
-path'../data2.bin':write(rom:csub(0xF3D00, 0x600))	-- monster spells: 4[0x180]
-path'../data3.bin':write(rom:csub(0xF4300, 0x300))	-- monster sketches: 2[0x180]
-path'../data4.bin':write(rom:csub(0xF4600, 0x200))	-- monster rages: 2[0x100]
-path'../data5.bin':write(rom:csub(0xFC050, 0xF00))	-- monster names 0xA[0x180]
-path'../data6.bin':write(rom:csub(0xFD0D0, 0xF00))	-- monster attack names 0xA[0x180]
+path'../data.bin':write(rom:csub(0xf0000, 0x3000))	-- monsters: 0x20[0x180]
+path'../data1.bin':write(rom:csub(0xf3000, 0x600))	-- monster items: 4[0x180]
+path'../data2.bin':write(rom:csub(0xf3d00, 0x600))	-- monster spells: 4[0x180]
+path'../data3.bin':write(rom:csub(0xf4300, 0x300))	-- monster sketches: 2[0x180]
+path'../data4.bin':write(rom:csub(0xf4600, 0x200))	-- monster rages: 2[0x100]
+path'../data5.bin':write(rom:csub(0xfc050, 0xF00))	-- monster names 0xA[0x180]
+path'../data6.bin':write(rom:csub(0xfd0d0, 0xF00))	-- monster attack names 0xA[0x180]
 path'../data7.bin':write(rom:csub(0x47f40, 4*0x1A)) -- monster metamorph sets 4[0x1A]
 
 -- items + espers
@@ -40,3 +40,9 @@ path'../data11.bin':write(rom:csub(0x26f567, 0xA96))	-- 7[54], 8[27], 10[175], 1
 
 -- spells
 path'../data12.bin':write(rom:csub(0x46ac0, 0xE00))		-- spell stats: 0xE[0x100]
+
+-- character baseline stats
+path'../data13.bin':write(rom:csub(0x478c0, 0x180))		-- char names: 6[0x40]
+path'../data14.bin':write(rom:csub(0x2d7ca0, 0x580))		-- char stats: 0x16[0x40]
+path'../data15.bin':write(rom:csub(0x18cea0, 0xE0))	-- skill menu names: 7[0x20]
+
