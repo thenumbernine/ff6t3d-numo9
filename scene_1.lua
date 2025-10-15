@@ -78,11 +78,15 @@ scene_1.start = |:|do
 			onAct = |ent, otherEnt, client| do
 				if ent.army == client.army then return end
 				fork(||do
+					local pushWanderIdle = ent.wanderIdle
+					ent.wanderIdle = false
+
 					if ent.army.affiliation ~= client.army.affiliation then
 						client:dialog("TODO start a battle")
 						return
 					end
 					-- TODO how about progressively adding lines?
+					ent:lookAt(otherEnt.pos)
 					client:dialog("Hello from #"..i)
 					local result = client:prompt(
 						{'Yes', 'No'},
@@ -98,6 +102,8 @@ scene_1.start = |:|do
 							client.army:addArmy(ent.army)
 						end
 					end
+
+					ent.wanderIdle = pushWanderIdle
 				end)
 			end,
 			army = Army{

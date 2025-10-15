@@ -72,6 +72,7 @@ Window.init = |:,args|do
 	self.size = (args.size or vec2(1,1)):clone()
 	self.canCancel = args.canCancel
 	self.update = args.update
+	self.draw3D = args.draw3D
 	self.ok = args.ok
 	self.cancel = args.cancel
 	self.transparent = args.transparent
@@ -515,11 +516,23 @@ trace('Skill subskill', args.subskill?.name)
 					client = client,
 					lines = {'Choose Direction'},
 					update = |win|do
+						--[[ THIS DOESNT WORK BECAUSE MY BUTTON DIR ORDER IS RIGHT DOWN LEFT UP
+						-- TO COINCIDE WITH ROTATIONS OF A Y-DOWN COORDINATE SYSTEM
+						-- I AM ALREADY STICKING WITH THAT Y-DOWN CONVENTION
 						for dirIndex=0,3 do
 							if client:btnp(dirIndex) then
 								currentEnt.dirIndex = (dirIndex + math.round(client.view.destAngle / 90) - 1) & 3
 							end
 						end
+						--]]
+						-- [[
+						for dirIndex=0,3 do
+							if client:btnp(dirNameForIndex[dirIndex]) then
+								currentEnt.dirIndex = (dirIndex + math.round(client.view.destAngle / 90) - 1) & 3
+							end
+						end
+						--]]
+
 						if client:btnp'b' then
 							-- on cancel, just leave?
 							-- or should this be 'cancel' the done and go back to turn choice?
@@ -530,22 +543,19 @@ trace('Skill subskill', args.subskill?.name)
 						end
 					end,
 					draw3D = |win| do
-						--[[ this isn't wokring
+						-- why isn't this working.
+						-- TODO LIGHTING IS DISABLED, SO WHY IS THE LIGHTMAP DISPLAYING DURING THIS DRAW OPERATION?
+						-- this is affecting the lightmap for some reason
+						-- maybe lightmap rendering isnt using model matrix?
 						matpush()
 						mattrans(currentEnt.pos:unpack())
-						--matrot(math.rad(90 * currentEnt.dirIndex))
-						mattrans(1, -.25, 2)
-						--matscale(1/8, 1/8, 1/8)
-						poke(ramaddr'useHardwareLighting', 0)
+						matrot(math.rad(90 * currentEnt.dirIndex), 0, 0, 1)
+						mattrans(0, -.25, 2)
+						matscale(1/8, 1/8, 1/8)
 						--text('\xe0', colors.white)
-						rect(0,0,8,8, colors.white)
-						poke(ramaddr'useHardwareLighting', useHardwareLighting)
+						drawTextWithBorder'\xe0'
+						--rect(0, 0, 8, 8, colors.white)
 						matpop()
-						--]]
-						-- [[
-						local x,y,z = (currentEnt.standPos + dirForIndex[currentEnt.dirIndex]):unpack()
-						hiliteTileSurface(x,y,z,colors.white)
-						--]]
 					end,
 				}:doModal()
 
@@ -746,7 +756,8 @@ NOTICE only run this in a separate thread, because it blocks
 Client.prompt = |:, options, header, args| do
 	coroutine.yield()
 
-	local result
+	local resultKey
+	local resultValue
 	local done
 
 	args ??= {}
@@ -758,11 +769,12 @@ Client.prompt = |:, options, header, args| do
 			cantSelect = true,
 		}
 	end
-	for _,option in ipairs(options) do
+	for optionIndex,option in ipairs(options) do
 		args.lines:insert{
 			text = ' '..option,
 			onSelect = || do
-				result = option
+				resultKey = optionIndex
+				resultValue = option
 				done = true
 			end,
 		}
@@ -772,7 +784,7 @@ Client.prompt = |:, options, header, args| do
 	while not done do flip() end
 	win:close()
 
-	return result
+	return resultValue, resultKey
 end
 
 

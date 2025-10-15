@@ -280,7 +280,7 @@ BattleEnt.init = |:,args|do
 	-- battle
 	self.attributeTicks = 0
 
-	self:setHP(self:stat'hpMax')
+	self.hp = self:stat'hpMax'
 	self.mp = self:stat'mpMax'
 	self.chargeTime = 100
 
@@ -1019,17 +1019,6 @@ BattleEnt.getJobInfo = |:, jobName| do
 	return jobInfo
 end
 
-BattleEnt.setHP = |:, hp| do
-trace('ent', self.army?.affiliation, 'setHP', hp)
-	self.hp = hp
-	if self.hp == 0 then
-		for _,attr in ipairs(self.attributes) do
-			if attr.onDeath then attr:onDeath() end
-		end
-	end
-	self:resetSeq()
-end
-
 BattleEnt.resetSeq = |:| do
 	self.seq = nil
 	if self.hp == 0 then
@@ -1067,8 +1056,12 @@ end
 
 BattleEnt.update = |:| do
 	BattleEnt.super.update(self)
-	if self.dead then return end
+
+	-- TODO this vs .dead vs hp==0 ...
+	if self:countsTowardsLose() then return end
+	
 	if self.battle then return end -- then let the battle thread handle us
+
 	if not self.client then
 		if self.wanderIdle
 		and time() > (self.nextMoveTime or 0)

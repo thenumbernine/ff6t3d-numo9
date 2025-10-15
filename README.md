@@ -144,12 +144,17 @@ TODO:
 - need bigger battle areas?
 
 
-- arrow to 'Look' in battle menu isn't working
+
+- I coded up multiple-unit tile target selection but havent tested it ...
 
 - refresh battle window upon changing job or skill mid battle (tho you shouldnt be able to i guess)
 
+- arrow/hilite tile/cursor to 'Look' in battle menu isn't working
+
 - bring back area-generator tile display
-	- also bring back 'ok'/'no' to verify?
+	- should I also bring back 'ok'/'no' to verify?
 	- or nah just do preview while choosing tile?
 
-- start random test world playres off with more stats ... baselines ...
+- particles suck, fix them
+
+- when an enemy dies, when the battle ends, it gets right back up.  but stays dead but standing.

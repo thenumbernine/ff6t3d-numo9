@@ -981,11 +981,19 @@ end
 
 function Battle:castSpell(caster, tile, spell)
 	local unitsOnTile
-	local onChoose = |tileOrUnit| do
+	local chooseTileOrUnit = |tileOrUnit| do
 		tileOrUnit ??= 'tile'	-- tile by default
 		local targetUnit
 		if tileOrUnit == 'unit' then
-			targetUnit = unitsOnTile[1]
+			if #unitsOnTile > 1 then
+				local _, unitIndex= caster.client:prompt(
+					-- TODO serialize choice better
+					unitsOnTile:mapi(|unit| tostring(unit)),
+					'Which Unit?')
+				targetUnit =  unitsOnTile[unitIndex]
+			else
+				targetUnit = unitsOnTile[1]
+			end
 		end
 		
 		-- postpone action until charge is finished
@@ -1008,28 +1016,28 @@ function Battle:castSpell(caster, tile, spell)
 				horz = spell.area[1],
 				vert = spell.area[2],
 			}
-			
-
-			-- [[ do spell effects here
-			for i=1,100 do
-				particles:add{
-					pos = tiles:pickRandom() 
-						+ vec3(math.random(), math.random(), math.random()),
-					vel = vec3(0, 0, 4),--(math.random() + 1) * 3),
-					radius = 1,--(math.random() + 1) * .2,
-					endTime = time() + 3, -- * math.random(),
-					blend = 1,	-- average
-				}
-			end
-			--]]
-
-
 
 			local hitUnits = self:unitsOnTiles(tiles)
 			for i=#hitUnits,1,-1 do
 				local hitUnit = hitUnits[i]
 				if spell.alliesOnly and hitUnit.army ~= caster.army then hitUnits:remove(i) end
 				if spell.enemiesOnly and hitUnit.army == caster.army then hitUnits:remove(i) end
+			end
+
+			for _,hitUnit in ipairs(hitUnits) do
+				-- [[ do spell effects here
+				for i=1,100 do
+					particles:add{
+						pos = hitUnit.standPos
+							+ vec3(math.random(), math.random(), math.random() * 4),
+						vel = vec3(0, 0, 4),--(math.random() + 1) * 3),
+						radius = 1,--(math.random() + 1) * .2,
+						endTime = time() + 3, -- * math.random(),
+						--blend = 1,	-- average
+						blend = -1,	-- no blending
+					}
+				end
+				--]]
 			end
 			
 			-- calc:castSpell subtracts out MP from the caster
@@ -1040,15 +1048,15 @@ function Battle:castSpell(caster, tile, spell)
 	unitsOnTile = self:unitsOnTiles{tile}
 
 	if #unitsOnTile == 0 then
-		onChoose'tile'
+		chooseTileOrUnit'tile'
 	elseif not caster.client then
-		onChoose'unit'
+		chooseTileOrUnit'unit'
 	else
 		-- TODO what if it's not a client?
 		local tileOrUnit = caster.client:prompt(
 			{'Tile', 'Unit'},
 			'Tile or Unit?')
-		onChoose(tileOrUnit:lower())
+		chooseTileOrUnit(tileOrUnit:lower())
 	end
 end
 

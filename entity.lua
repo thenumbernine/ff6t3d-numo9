@@ -258,7 +258,7 @@ end
 -- TacticsLua uses Calc:entDied though ... hmm ...
 -- this has .solid change stuff though ... hmm...
 Entity.setDead = |:,dead|do
-	self:setHP(self:stat'hpMax')
+	self.hp = dead and 0 or self:stat'hpMax'
 	self.canBattle = not dead	-- can trigger a battle
 	self:setSolid(not dead)
 
