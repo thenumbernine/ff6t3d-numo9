@@ -1,11 +1,26 @@
 local spellStatBlobAddr = blobaddr('data', 12)
+local spellEsperDanceNameBlobAddr = blobaddr('data', 11)
+local swdtechNameBlobAddr = blobaddr('data', 16)
+
+-- these are in the same binary blob:
+local spellNameBlobAddr = spellEsperDanceNameBlobAddr
+local spellNameLen = 7
+local spellNameCount = 54
+
+local esperAttackNameBlobAddr = spellNameBlobAddr
+	+ 7 * 54	-- spells 0-53
+	+ 8 * 27	-- esper names
+	+ 10 * 175 -- rest of attacks
+local esperAttackNameLen = 0xA
+local esperAttackNameCount = 27
+
 
 local numSpells = 0xFF
 local spellNames = makeUniqueNameList(numSpells, {
-	{offset=0x26F567, size=7, count=54},						-- char spells
-	{offset=0x26FE8F, size=0xA, count=27, indexOffset=54},		-- espers
-	{offset=0xF3C40, size=0xC, count=8, indexOffset=86},		-- swdtech.  goes above 'all else'
-	{offset=0x26F7B9, size=0xA, count=175, indexOffset=54+27},	-- all else
+	{offset=spellEsperDanceNameBlobAddr, size=spellNameLen, count=spellNameCount},						-- char spells
+	{offset=esperAttackNameBlobAddr, size=esperAttackNameLen, count=esperAttackNameCount, indexOffset=spellNameCount},		-- espers
+	{offset=swdtechNameBlobAddr, size=0xC, count=8, indexOffset=86},		-- swdtech.  goes above 'all else'
+	{offset=spellEsperDanceNameBlobAddr + 0x26f7b9 - 0x26f567, size=0xA, count=175, indexOffset=spellNameCount+esperAttackNameCount},	-- all else
 })
 
 spells = range(0,numSpells-1):mapi(|spellIndex|do

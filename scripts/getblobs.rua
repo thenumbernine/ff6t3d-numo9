@@ -46,3 +46,4 @@ path'../data13.bin':write(rom:csub(0x478c0, 0x180))		-- char names: 6[0x40]
 path'../data14.bin':write(rom:csub(0x2d7ca0, 0x580))		-- char stats: 0x16[0x40]
 path'../data15.bin':write(rom:csub(0x18cea0, 0xE0))	-- skill menu names: 7[0x20]
 
+path'../data16.bin':write(rom:csub(0x0f3c40, 0x60))	-- swdtech names: 12[8]

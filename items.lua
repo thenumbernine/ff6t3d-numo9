@@ -2,6 +2,7 @@ local itemStatBlobAddr = blobaddr('data', 8)
 local colosseumBlobAddr = blobaddr('data', 9)
 local itemNameBlobAddr = blobaddr('data', 10)
 local spellEsperDanceNameBlobAddr = blobaddr('data', 11)
+local esperNameBlobAddr = spellEsperDanceNameBlobAddr + 7 * 54
 
 -- mod/ff6/dbgen/genitemdb.lua:
 
@@ -16,7 +17,7 @@ local esperStatBlobAddr = itemStatBlobAddr + numItems * itemStatSize
 
 local itemNames = makeUniqueNameList(numTotalItems, {
 	{offset=itemNameBlobAddr, size=0xD, count=numItems},					-- items
-	{offset=spellEsperDanceNameBlobAddr + 7 * 54, size=8, count=numEspers, indexOffset=numItems},	-- espers
+	{offset=esperNameBlobAddr, size=8, count=numEspers, indexOffset=numItems},	-- espers
 })
 
 local signed8bitFunc = |x| x & 8 ~= 0 and -(x & 7) or x
