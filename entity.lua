@@ -248,8 +248,7 @@ Entity.lookDir=|:,dir|do
 	local x,y = dir:unpack()
 
 	if math.abs(x) < 1e-7 and math.abs(y) < 1e-7 then
-trace('*** lookDir on vector too small: '..tostring(dir)..' ***')
-		self.dirIndex = dirIndexForName.down
+		-- this will happen especially when jumping/falling ... just dont change dir
 	else
 		local angle = math.deg(math.atan2(y, x))
 		self.dirIndex = math.floor(angle / 90) & 3

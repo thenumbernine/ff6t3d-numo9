@@ -494,7 +494,7 @@ BattleEnt.addExp = |:,exp|do
 	self.expForLevelUp = self.expForLevelUp - exp
 	while self.expForLevelUp <= 0 do
 		self.level = self.level + 1
-		self.expForLevelUp = self.expForLevelUp + expForLevelUp[self.level]
+		self.expForLevelUp = self.expForLevelUp + (expForLevelUp[self.level] or 0)
 		self.hpMax = self.hpMax + (hpOnLevelUp[self.level-1] or 0)
 		self.mpMax = self.mpMax + (mpOnLevelUp[self.level-1] or 0)
 		for _,field in ipairs(self.equipFields) do
@@ -1097,7 +1097,7 @@ BattleEnt.update = |:| do
 					)
 				end
 			else
-				if self.followBuffer:last():distL1(followme.pos) > .1 then
+				if self.followBuffer:last():distL1(followme.pos) > .0625 then
 					self.followBuffer:insert(followme.pos:clone())
 				end
 			end
