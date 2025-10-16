@@ -14,6 +14,10 @@ scene_1.findPos = |:| do
 error'failed to find a place to stand'
 end
 
+local monsterCount = 5
+local treasureCount = 5
+local npcCount = 20
+
 scene_1.start = |:|do
 	-- set the global here
 
@@ -41,7 +45,7 @@ scene_1.start = |:|do
 	--]]
 	stage:buildCanStand()
 
-	for i=1,5 do
+	for i=1,monsterCount do
 		local monsterIndex = math.random(0, #monsterStats-1)	-- 0-based 
 		local stats = monsterStats![1+monsterIndex]
 		local sheetInfo = monsterSheetInfo![monsterSheetInfoIndex![1+monsterIndex]]
@@ -78,7 +82,7 @@ scene_1.start = |:|do
 	end
 
 	-- TODO enumerate stand-able-surfaces, or flood-fill by movement ...
-	for i=1,5 do
+	for i=1,treasureCount do
 		local e = Treasure{
 			standPos = self:findPos(),
 			gold = math.random(100) + 10,
@@ -86,7 +90,7 @@ scene_1.start = |:|do
 		}
 	end
 
-	for i=1,20 do
+	for i=1,npcCount do
 		Player{
 			standPos = self:findPos(),
 			wanderIdle = true,
