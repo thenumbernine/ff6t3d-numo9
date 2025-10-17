@@ -59,60 +59,88 @@ xpcall(||do
 	-- still thinking about how to encode arrays of structs with this ...
 	local fieldsForVersion = table{
 		[1] = {
-			version = 0,
-			-- ent struct, size 67, count 32 == maxTeamSize
-			ent_name = 2,
-			ent_gender = 18,
-			ent_level = 19,
-			ent_hp = 20,
-			ent_hpMap = 22,
-			ent_mp = 24,
-			ent_mpMax = 26,
-			ent_exp = 28,
-			ent_speed = 32,
-			ent_move = 33,
-			ent_jump = 34,
-			ent_hitChance = 35,
-			ent_vigor = 36,
-			ent_speed = 37,
-			ent_stamina = 38,
-			ent_physPower = 39,
-			ent_magicPower = 40,
-			ent_physDefense = 41,
-			ent_magicDefense = 42,
-			ent_physEvade = 43,
-			ent_magicEvade = 44,
-			ent_equipLHand = 45,
-			ent_equipRHand = 47,
-			ent_equipHead = 49,
-			ent_equipBody = 51,
-			ent_equipRelic1 = 53,
-			ent_equipRelic2 = 55,
-			ent_equipEsper = 57,
-			ent_job = 59,
-			ent_skillCommand = 61,
-			ent_skillPassive1 = 63,
-			ent_skillPassive2 = 65,
-			ent_skillPassive3 = 67,
-			-- army struct, size 5, count 32 == maxTeamSize
-				-- army ent struct size 1 count 4 == maxArmySize
-			army_ent = 2146,
-			army_leader = 2150,
-			gold = 2306,
-			-- backpack struct size 4, count == 256 just because
-			backpack_item = 2310,
-			backpack_count = 2312,
-			done = 3334,
+
+			-- BEGIN AUTOGEN --
+			{name="version", ofs=0, size=2},
+			{
+			  name="ent",
+			  ofs=2,
+			  count=32,
+			  fields={
+				{name="name", ofs=0, size=16},
+				{name="gender", ofs=16, size=1},
+				{name="level", ofs=17, size=1},
+				{name="hp", ofs=18, size=2},
+				{name="hpMap", ofs=20, size=2},
+				{name="mp", ofs=22, size=2},
+				{name="mpMax", ofs=24, size=2},
+				{name="exp", ofs=26, size=4},
+				{name="speed", ofs=30, size=1},
+				{name="move", ofs=31, size=1},
+				{name="jump", ofs=32, size=1},
+				{name="hitChance", ofs=33, size=1},
+				{name="vigor", ofs=34, size=1},
+				{name="stamina", ofs=36, size=1},
+				{name="physPower", ofs=37, size=1},
+				{name="magicPower", ofs=38, size=1},
+				{name="physDefense", ofs=39, size=1},
+				{name="magicDefense", ofs=40, size=1},
+				{name="physEvade", ofs=41, size=1},
+				{name="magicEvade", ofs=42, size=1},
+				{name="equipLHand", ofs=43, size=2},
+				{name="equipRHand", ofs=45, size=2},
+				{name="equipHead", ofs=47, size=2},
+				{name="equipBody", ofs=49, size=2},
+				{name="equipRelic1", ofs=51, size=2},
+				{name="equipRelic2", ofs=53, size=2},
+				{name="equipEsper", ofs=55, size=2},
+				{name="job", ofs=57, size=2},
+				{name="skillCommand", ofs=59, size=2},
+				{name="skillPassive1", ofs=61, size=2},
+				{name="skillPassive2", ofs=63, size=2},
+				{name="skillPassive3", ofs=65, size=2},
+			  },
+			},
+			{
+			  name="army",
+			  ofs=2146,
+			  count=32,
+			  fields={
+				{
+				  name="ents",
+				  ofs=0,
+				  count=4,
+				  fields={
+					{name="ent", ofs=0, size=1},
+				  },
+				},
+				{name="leader", ofs=4, size=1},
+			  },
+			},
+			{name="gold", ofs=2306, size=4},
+			{
+			  name="backpack",
+			  ofs=2310,
+			  count=256,
+			  fields={
+				{name="item", ofs=0, size=2},
+				{name="count", ofs=2, size=2},
+			  },
+			},
+			{name="done", ofs=3334, size=0},
+			-- END AUTOGEN --
+
 		}
 	}
 
 	Client.load = |:|do
 		local addr = persistBlobAddr
 		local saveVer = peekw(addr)
-		assert.eq(saveVer, 1, "incompatible save file version")
-		-- TODO mapping per field from dif save file versions / version-ranges
-		addr += 2
 
+		local fields = assert.index(fieldsForVersion, saveVer, "can't load that version")
+		for _,field in ipairs(fields) do
+			trace(field.name)
+		end
 	end
 
 	Client.save = |:|do
@@ -124,34 +152,82 @@ xpcall(||do
 
 		local addr = persistBlobAddr
 
-		local reportfield = |name| do
-			if name then
-				trace('\t'..tostring(name)..' = '..(addr - persistBlobAddr)..',')
-			end
+		local structs = table()
+		local getofs = ||do
+			local last = structs:last()
+			local lastbase = last and last.addr or persistBlobAddr
+			return addr - lastbase
+		end
+		local tab = '  '
+		local gettab = || (tab:rep(2*#structs))
+		local havereportedstructs = {}
+		local reportstructbegin = |name, count| do
+			local tabs = gettab()
+
+			local structofs = getofs()	-- get before pushing our struct entry
+
+			-- always push so end can always pop, but only record the first
+			structs:insert{
+				name = name,
+				addr = addr,
+			}
+			local uniquename = structs:mapi(|struct| struct.name):concat'.'
+
+			if havereportedstructs[uniquename] then return end
+			trace(tabs..'{')
+			tabs ..= tab
+			trace(tabs..'name="'..name..'",')
+			trace(tabs..'ofs='..structofs..',')
+			trace(tabs..'count='..count..',')
+			trace(tabs..'fields={')
+
+		end
+		local reportstructend = |name| do
+			local uniquename = structs:mapi(|struct| struct.name):concat'.'
+			assert.eq(structs:remove().name, name)
+			if havereportedstructs[uniquename] then return end
+			havereportedstructs[uniquename] = true
+
+			local tabs = gettab()
+			trace(tabs..tab..'},')
+			trace(tabs..'},')
+		end
+		local reportfield = |name, size| do
+			if not name then return end
+			local uniquename = structs:mapi(|struct| struct.name):append{name}:concat'.'
+			if havereportedstructs[uniquename] then return end
+			havereportedstructs[uniquename] = true
+			local tabs = gettab()
+			trace(tabs..'{'..table{
+				'name="'..tostring(name)..'"',
+				'ofs='..getofs(),
+				'size='..size,
+			}:concat', '
+			..'},')
 		end
 
 		local pushbyte = |x, name| do
-			reportfield(name)
+			reportfield(name, 1)
 			poke(addr, x)
 			addr += 1
 		end
 		local pushword = |x, name| do
-			reportfield(name)
+			reportfield(name, 2)
 			pokew(addr, x)
 			addr += 2
 		end
 		local pushlong = |x, name| do
-			reportfield(name)
+			reportfield(name, 4)
 			pokel(addr, x)
 			addr += 4
 		end
 		local pushstring = |s, len, name| do
-			reportfield(name)
+			reportfield(name, len)
 			-- TODO strcpy(addr, str) for copying from string to mem
 			for j=0,len-1 do
 				poke(addr, s:byte(j+1) or 0)
 				addr += 1
-			end	
+			end
 		end
 		local pushitem = |item, name| do
 			local i = (table.find(items, item) or 0) - 1
@@ -168,87 +244,98 @@ xpcall(||do
 			allEnts = allEnts:sub(1, Client.maxTeamSize)
 		end
 		for i=1,Client.maxTeamSize do
+			reportstructbegin('ent', Client.maxTeamSize)
 			local ent = allEnts[i]
 			if not ent then
 				pushstring('', 67)
 			else
 				-- name
-				pushstring(ent.name, BattleEnt.maxNameLen, i==1 and 'ent_name' or nil)
-				pushbyte((BattleEnt.genders:find(ent.gender) or 0) - 1, i==1 and 'ent_gender' or nil)
-				pushbyte(ent.level, i==1 and 'ent_level' or nil)
-				pushword(ent.hp, i==1 and 'ent_hp' or nil)
-				pushword(ent.hpMax, i==1 and 'ent_hpMap' or nil)
-				pushword(ent.mp, i==1 and 'ent_mp' or nil)
-				pushword(ent.mpMax, i==1 and 'ent_mpMax' or nil)
-				pushlong(ent.exp, i==1 and 'ent_exp' or nil)
+				pushstring(ent.name, BattleEnt.maxNameLen, 'name')
+				pushbyte((BattleEnt.genders:find(ent.gender) or 0) - 1, 'gender')
+				pushbyte(ent.level, 'level')
+				pushword(ent.hp, 'hp')
+				pushword(ent.hpMax, 'hpMap')
+				pushword(ent.mp, 'mp')
+				pushword(ent.mpMax, 'mpMax')
+				pushlong(ent.exp, 'exp')
 				-- current attributes or nah?
-				pushbyte(ent.speed, i==1 and 'ent_speed' or nil)
-				pushbyte(ent.move, i==1 and 'ent_move' or nil)
-				pushbyte(ent.jump, i==1 and 'ent_jump' or nil)
-				pushbyte(ent.hitChance, i==1 and 'ent_hitChance' or nil)
-				pushbyte(ent.vigor, i==1 and 'ent_vigor' or nil)
-				pushbyte(ent.speed, i==1 and 'ent_speed' or nil)
-				pushbyte(ent.stamina, i==1 and 'ent_stamina' or nil)
-				pushbyte(ent.physPower, i==1 and 'ent_physPower' or nil)
-				pushbyte(ent.magicPower, i==1 and 'ent_magicPower' or nil)
-				pushbyte(ent.physDefense, i==1 and 'ent_physDefense' or nil)
-				pushbyte(ent.magicDefense, i==1 and 'ent_magicDefense' or nil)
-				pushbyte(ent.physEvade, i==1 and 'ent_physEvade' or nil)
-				pushbyte(ent.magicEvade, i==1 and 'ent_magicEvade' or nil)
+				pushbyte(ent.speed, 'speed')
+				pushbyte(ent.move, 'move')
+				pushbyte(ent.jump, 'jump')
+				pushbyte(ent.hitChance, 'hitChance')
+				pushbyte(ent.vigor, 'vigor')
+				pushbyte(ent.speed, 'speed')
+				pushbyte(ent.stamina, 'stamina')
+				pushbyte(ent.physPower, 'physPower')
+				pushbyte(ent.magicPower, 'magicPower')
+				pushbyte(ent.physDefense, 'physDefense')
+				pushbyte(ent.magicDefense, 'magicDefense')
+				pushbyte(ent.physEvade, 'physEvade')
+				pushbyte(ent.magicEvade, 'magicEvade')
 				-- equip
 				for j,field in ipairs(BattleEnt.equipFields) do
-					pushitem(ent[field], i==1 and 'ent_'..field)
+					pushitem(ent[field], field)
 				end
 				-- job
 				-- max jobs? 64k?
 				-- does table.find work for non-integer keys?
 				local jobIndex = table.find(jobs, self.job)
-				pushword(jobIndex, i==1 and 'ent_job' or nil)
+				pushword(jobIndex, 'job')
 				-- skills
 				for _,field in ipairs(BattleEnt.skillFields) do
 					local j = (table.find(skills, ent[field]) or 0) - 1
 					-- max skills 64k
-					pushword(j, i==1 and 'ent_'..field or nil)
+					pushword(j, field)
 				end
 				-- TODO job skills learn stuff, which ones youve learned so far
 			end
+			reportstructend'ent'
 		end
 
 		-- then save armies - which units, in what order
 		for i=1,Client.maxTeamSize do
+			reportstructbegin('army', Client.maxTeamSize)
 			local army = self.armies[i]
 			if not army then
 				for j=1,Client.maxArmySize do
-					pushbyte(-1, i==1 and 'army_ent' or nil)
+					reportstructbegin('ents', Client.maxArmySize)
+					pushbyte(-1, 'ent')
+					reportstructend('ents')
 				end
-				pushbyte(-1, i==1 and 'army_leader' or nil)
+				pushbyte(-1, 'leader')
 			else
 				-- army unit indexes in player ent list
 				for j=1,Client.maxArmySize do
+					reportstructbegin('ents', Client.maxArmySize)
 					local ent = army.ents[j]
 					local index = (allEnts:find(ent) or 0) - 1
-					pushbyte(index, i==1 and 'army_ent' or nil)
+					pushbyte(index, 'ent')
+					reportstructend('ents')
 				end
 				-- leader index in army
 				local index = (army.ents:find(army.leader) or 0) - 1
-				pushbyte(index, i==1 and 'army_leader' or nil)
+				pushbyte(index, 'leader')
 			end
+			reportstructend'army'
 		end
 
 		local player = self.player
 		pushlong(player.gold, 'gold')
 		-- ok no hate but ... max # unique items ....
-		for i=1,256 do
+		local maxBackpack = 256
+		for i=1,maxBackpack do
+			reportstructbegin('backpack', maxBackpack)
 			local entry = player.backpack[i]
 			if entry then
-				pushitem(entry.item, i == 1 and 'backpack_item' or nil)
-				pushword(entry.count, i == 1 and 'backpack_count' or nil)
+				pushitem(entry.item, 'item')
+				pushword(entry.count, 'count')
 			else
-				pushword(0, i == 1 and 'backpack_item' or nil)	-- push a 0 of the type of item
-				pushword(0, i == 1 and 'backpack_count' or nil)	-- and 0 for count
+				pushword(0, 'item')	-- push a 0 of the type of item
+				pushword(0, 'count')	-- and 0 for count
 			end
+			reportstructend'backpack'
 		end
-		reportfield'done'	
+		reportfield('done', 0)
 		-- then save items ...
 		-- TODO move items from army to ... new Player class
 		-- make Player have client or be AI flagged
