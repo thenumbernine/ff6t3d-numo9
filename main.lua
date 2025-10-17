@@ -226,6 +226,7 @@ end
 --#include monster.lua
 --#include view.lua
 --#include client.lua
+--#include save.lua
 
 -- scenes:
 --#include scene_1.lua
@@ -240,6 +241,8 @@ game = {
 ents = table()
 battles = table()
 
+-- TODO game holds multipel stages? idk how should server setup work?
+-- then scene:start should be per-client ... i.e. use startClient more
 scene = scene_1		-- mess around thamasa
 --scene = scene_2	-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
 scene:start()
@@ -249,8 +252,47 @@ onconnect=|connID|do
 	local client = Client()
 	clients[connID] = client
 
+	-- TODO test persist file for contents to see if theres a file to load
+	local hasSaveData = true
+
+	-- don't do cutscenes until you 'start game' or 'load game' from the menu
 	fork(||do
 		flip()
+		
+		-- start the client in main menu system
+
+		Window{
+			client = client,
+			canCancel = false,
+			ok = |win| do win:close() end,
+			lines = table{
+				{
+					text = 'Welcome to FF6T3D',
+					-- TODO default cantSelect?
+					cantSelect = true,
+				},
+				{
+					text = 'New Game',
+					onSelect = |win|do
+						-- close = continue
+						win:close()
+					end,
+				},
+			}:append(hasSaveData and {
+				{
+					text = 'Load Game',
+					onSelect = |win|do
+						-- TODO load
+						win:close()
+					end,
+				},
+			} or nil),
+		}:doModal()
+
+		-- then when main menu is done, start hte scene
+		-- start vs load
+		-- load means no more 'scene_*' files I guess, instead I'll have to have story state or something
+
 		scene:startClient(client)
 	end)
 end
@@ -260,7 +302,7 @@ client vs server separation:
 draw() is run serverside, per-connection.
 --]]
 draw=|connID, ...|do
-	
+
 	-- resize ui 
 	-- fun fact, server handles rendering and streams down commands to render
 	-- so the ui needs update once here
@@ -283,6 +325,7 @@ draw=|connID, ...|do
 		end
 	end
 
+	-- update here or in update()?
 	client:update()
 	client:render()
 end

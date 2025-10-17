@@ -1,12 +1,12 @@
 scene_2 = {}
 scene_2.start = |:|do
-trace('scene_2:start')	
+	
+	-- TODO instead of a global, have main collect stages , create and destroy as clients request them.
 	stage = Stage{index=4}		-- figaro castle library
 	stage:buildCanStand()
 end
 
 scene_2.startClient = |:, client| do
-trace('scene_2:startClient')	
 	local player = Player{
 		standPos = vec3(8, 4, 0),
 		dirIndex = 1,	-- E N W S, so 1=N
@@ -20,9 +20,6 @@ trace('scene_2:startClient')
 --	client.view.alt = 3
 --	client.view.tiltUpAngle = 90
 	
-	client.canTurnCamera = false
-	client.canControlPlayer = false
-
 	-- you can't dither voxelmaps (right?)
 	-- unless I move dither into a uniform (tempting)
 	-- but you can subtract-blend across greyscale solid sheets

@@ -1063,7 +1063,11 @@ BattleEnt.update = |:| do
 	
 	if self.battle then return end -- then let the battle thread handle us
 
-	if not self.client then
+	if not (
+		-- if we're not the selected army ...
+		self.army.client
+		and self.army.client.army == self.army
+	) then
 		if self.wanderIdle
 		and time() > (self.nextMoveTime or 0)
 		then

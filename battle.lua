@@ -261,7 +261,7 @@ function Battle:runBattleTicks()
 
 				if unit:getAttributeField'chooseRandomAction' then
 					fork(|| self:chooseRandomAction())
-				elseif not unit.client then
+				elseif not unit.army.client then
 					fork(|| self:runAITurn())
 				else -- client:
 					--[=[ tell the player to start
@@ -336,7 +336,7 @@ trace('battle.endTurn')
 		-- clear
 		self.currentEnt = nil
 		-- clear the battle win
-		if currentEnt.client then
+		if currentEnt.army.client then
 			local _ = currentEnt.army.battleWin:refresh()
 		end
 	end
@@ -986,7 +986,7 @@ function Battle:castSpell(caster, tile, spell)
 		local targetUnit
 		if tileOrUnit == 'unit' then
 			if #unitsOnTile > 1 then
-				local _, unitIndex= caster.client:prompt(
+				local _, unitIndex= caster.army.client:prompt(
 					-- TODO serialize choice better
 					unitsOnTile:mapi(|unit| tostring(unit)),
 					'Which Unit?')
@@ -1049,11 +1049,11 @@ function Battle:castSpell(caster, tile, spell)
 
 	if #unitsOnTile == 0 then
 		chooseTileOrUnit'tile'
-	elseif not caster.client then
+	elseif not caster.army.client then
 		chooseTileOrUnit'unit'
 	else
 		-- TODO what if it's not a client?
-		local tileOrUnit = caster.client:prompt(
+		local tileOrUnit = caster.army.client:prompt(
 			{'Tile', 'Unit'},
 			'Tile or Unit?')
 		chooseTileOrUnit(tileOrUnit:lower())
@@ -1082,7 +1082,7 @@ function Battle:stealFrom(target, thief)
 	--	if it's a monster then steal from its backpack
 	--  if it's another player then only steal from equipment
 	local item
-	if not target.client then
+	if not target.army.client then
 		item = table.pickRandom(target.army.items)
 		target.army:removeItem(item)
 		thief.army:addItem(item)
@@ -1110,7 +1110,7 @@ function Battle:tellAllClients(text)
 	for _,army in ipairs(self.armies) do
 		if army.client then
 			Window{
-				client = args.client,
+				client = army.client,
 				lines = {text},
 				-- TODO close after 'n' seconds if no 'a'
 			}

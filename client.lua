@@ -20,7 +20,8 @@ ui=UI()
 
 
 Client = class()
-Client.maxArmySize = 4
+Client.maxArmySize = 4	-- terminology ... this should be 'group' or 'team' or 'party' or idk...
+Client.maxTeamSize = 32
 
 Client.btn = |:, key, ...|
 	btn(key, self.n9playerIndexes[1], ...)
@@ -181,7 +182,7 @@ Window.ok = |:|do
 		local line = self.selectableLines[self.currentLine]
 		if not line.disabled?() then
 			-- TODO langfix optcall doesn't work as stmt?
-			local _ = line.onSelect?()
+			local _ = line.onSelect?(self)
 		end
 	end
 end
@@ -1272,14 +1273,30 @@ end
 
 Client.init = |:|do
 	self.view = View()
-	self.army = ClientArmy(self)
+	
+	-- always make a unique one?
+	self.army = Army{
+		client = self,
+		affiliation = 'good',
+	}
+
+	-- .army is your current army
+	-- .armies[] is all your armies
+	self.armies = table{
+		self.army,
+	}
+
 	self.winstack = table()
 end
 
-Client.canTurnCamera = true
-Client.canControlPlayer = true
+-- start these as false
+-- scenes turn them to 'true' (after cut scene / giving player control)
+Client.canTurnCamera = false
+Client.canControlPlayer = false
+
 Client.update = |:|do
 	-- let the user rotate view at any time:
+	-- TODO only inside the non-intro-menu loop
 	if self.canTurnCamera then
 		if self:btn'y' then
 			if self:btnp'left' then
@@ -1313,13 +1330,29 @@ Client.update = |:|do
 	local army = self.army
 	if army.battle then return end
 	local ent = army.leader
+	if not ent then
+		trace'*** DANGER your army has no leader!!! is it empty??? ***'
+	end
 
 	local walkSpeed = ent.walkSpeed * dt
 	local walking = false
 	local view = self.view
 	local oldX, oldY, oldZ = ent.pos:unpack()
 	local newX, newY, newZ = oldX, oldY, oldZ
-	if not self:btn'y' then
+	if self:btn'y' then
+		-- left/right to turn camera handled above
+		if self:btnp'up' then
+			local armyIndex = self.armies:find(self.army)
+			if armyIndex then
+				self.army = self.armies[armyIndex % #self.armies + 1]
+			end
+		elseif self:btnp'down' then
+			local armyIndex = self.armies:find(self.army)
+			if armyIndex then
+				self.army = self.armies[(armyIndex - 2) % #self.armies + 1]
+			end
+		end
+	else
 		if self:btn'up' then
 			ent.dirIndex = (dirIndexForName.up + math.round(view.destAngle / 90) - 1) & 3
 			local dir = dirForIndex![ent.dirIndex]
@@ -1501,10 +1534,9 @@ Client.render = |:|do
 	-- make sure to cls(nil, true) aka cls-depth, inside your useHardwareLighting block, so that we clear the lightmap depth as well.
 	cls(nil, true)
 
-	-- TODO change input to 3D
-	do
-		local src = (self.army.currentEnt or self.army.leader).pos
-		view.center:set(src:unpack())
+	local clientEnt = self.army.currentEnt or self.army.leader
+	if clientEnt then
+		view.center:set(clientEnt.pos)
 	end
 	view:setup()
 

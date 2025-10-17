@@ -4,6 +4,7 @@ Army.init = |:,args|do
 	self.items = table()
 	self.ents = table()
 	if args then
+		self.client = args.client
 		self.affiliation = args.affiliation
 		self.gold = args.gold
 		if args.items then self:addItems(args.items) end
@@ -33,6 +34,12 @@ Army.removeEnt = |:,ent|do
 	self.ents:removeObject(ent)
 	if ent == self.leader then
 		self.leader = self.ents[1]
+		if not self.leader then
+			-- TODO should I delete here? 
+			-- nah cuz army might have items that the client wants
+		
+			-- should all armies have player? human conn vs ai conn?
+		end
 	end
 end
 
@@ -65,7 +72,7 @@ Army.removeItem = |:,item|do
 end
 
 Army.addArmy = |:,army|do
-	assert(army ~= self)
+	assert.ne(army, self)
 	for _,ent in ipairs(army.ents) do
 		self:addEnt(ent)
 	end
@@ -74,12 +81,36 @@ Army.addArmy = |:,army|do
 		self:addItem(item)
 		army.items:remove(i)
 	end
+
+	-- last remove the other army from any clients it might have
+	local otherClient = army.client
+	if otherClient then
+		if not otherClient.armies:removeObject(army) then
+			trace'!!! DANGER, added an army, it had a client, tried to remove it from its clients list, it wasnt in its clients list ...'
+		end
+	end
 end
 Army.beginBattle = |:,battle|do
 	self.battle = battle
+
+	local client = self.client
+	if client then
+		-- remove all previous windows
+		for _,k in ipairs(table.keys(client.winstack)) do
+			client.winstack[k] = nil
+		end
+
+		self.battleWin = Client.BattleWindow{client = client}
+	end
 end
 Army.endBattle = |:|do
 	self.battle = nil
+
+	local client = self.client
+	if client then
+		self!.battleWin:close()
+		self.battleWin = nil
+	end
 end
 Army.hasLost = |:|do
 	for _,ent in ipairs(self.ents) do
@@ -95,39 +126,4 @@ Army.isFriends = |:, otherArmy| do
 	if not self.affiliation then return false end
 	if self.affiliation ~= otherArmy?.affiliation then return false end
 	return true
-end
-
-
-
-
-ClientArmy = Army:subclass()
-ClientArmy.affiliation = 'good'
-ClientArmy.init = |:,client|do
-	ClientArmy.super.init(self)
-	self.client = client
-end
--- TODO just use ent.army.client...
-ClientArmy.addEnt = |:,ent|do
-	ClientArmy.super.addEnt(self, ent)
-	ent.client = self.client
-end
-ClientArmy.removeEnt = |:,ent|do
-	ClientArmy.super.removeEnt(self, ent)
-	ent.client = nil
-end
-ClientArmy.beginBattle = |:,battle|do
-	ClientArmy.super.beginBattle(self, battle)
-	local client = self.client
-
-	-- remove all previous windows
-	for _,k in ipairs(table.keys(client.winstack)) do
-		client.winstack[k] = nil
-	end
-
-	self.battleWin = Client.BattleWindow{client = client}
-end
-ClientArmy.endBattle = |:,battle|do
-	ClientArmy.super.endBattle(self, battle)
-	self!.battleWin:close()
-	self.battleWin = nil
 end
