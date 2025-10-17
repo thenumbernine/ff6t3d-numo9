@@ -89,7 +89,7 @@ for regionIndex,region in ipairs{
 			assert.le(0, y)	assert.lt(y, size.y)
 			assert.le(0, z)	assert.lt(z, size.z)
 
-			vox = vox or srctile | ((region.rot or 0) << 27)
+			vox = vox or srctile | ((region.rot or 0) << 26)
 
 			voxptr[x + size.x * (y + size.y * z)] = vox
 		end
