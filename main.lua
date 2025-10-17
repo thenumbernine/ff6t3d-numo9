@@ -255,7 +255,7 @@ onconnect=|connID|do
 	clients[connID] = client
 
 	-- TODO test persist file for contents to see if theres a file to load
-	local hasSaveData = true
+	local hasSaveData = client:canLoad()
 
 	-- don't do cutscenes until you 'start game' or 'load game' from the menu
 	fork(||do
@@ -266,7 +266,6 @@ onconnect=|connID|do
 		Window{
 			client = client,
 			canCancel = false,
-			ok = |win| do win:close() end,
 			lines = table{
 				{
 					text = 'Welcome to FF6T3D',
@@ -284,6 +283,8 @@ onconnect=|connID|do
 				{
 					text = 'Load Game',
 					onSelect = |win|do
+						client:load()
+
 						-- TODO load
 						win:close()
 					end,

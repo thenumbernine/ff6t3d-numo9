@@ -52,6 +52,12 @@ xpcall(||do
 	local persistBlobAddr = blobaddr'persist'
 	local persistBlobSize = blobsize'persist'
 
+	Client.canLoad = |:|do
+		return persistBlobAddr
+		-- and persistBlobSize > current version size
+		and peekw(persistBlobAddr) > 0	-- test first field = save version to be nonzero
+	end
+
 	assert.ge(persistBlobSize, 2, "Where's the save file version info? Save files disasbled.")
 
 	-- generated from :save() when you turn on the 'reportfield' option
@@ -60,86 +66,190 @@ xpcall(||do
 	local fieldsForVersion = table{
 		[1] = {
 
-			-- BEGIN AUTOGEN --
-			{name="version", ofs=0, size=2},
-			{
-			  name="ent",
-			  ofs=2,
-			  count=32,
-			  fields={
-				{name="name", ofs=0, size=16},
-				{name="gender", ofs=16, size=1},
-				{name="level", ofs=17, size=1},
-				{name="hp", ofs=18, size=2},
-				{name="hpMap", ofs=20, size=2},
-				{name="mp", ofs=22, size=2},
-				{name="mpMax", ofs=24, size=2},
-				{name="exp", ofs=26, size=4},
-				{name="speed", ofs=30, size=1},
-				{name="move", ofs=31, size=1},
-				{name="jump", ofs=32, size=1},
-				{name="hitChance", ofs=33, size=1},
-				{name="vigor", ofs=34, size=1},
-				{name="stamina", ofs=36, size=1},
-				{name="physPower", ofs=37, size=1},
-				{name="magicPower", ofs=38, size=1},
-				{name="physDefense", ofs=39, size=1},
-				{name="magicDefense", ofs=40, size=1},
-				{name="physEvade", ofs=41, size=1},
-				{name="magicEvade", ofs=42, size=1},
-				{name="equipLHand", ofs=43, size=2},
-				{name="equipRHand", ofs=45, size=2},
-				{name="equipHead", ofs=47, size=2},
-				{name="equipBody", ofs=49, size=2},
-				{name="equipRelic1", ofs=51, size=2},
-				{name="equipRelic2", ofs=53, size=2},
-				{name="equipEsper", ofs=55, size=2},
-				{name="job", ofs=57, size=2},
-				{name="skillCommand", ofs=59, size=2},
-				{name="skillPassive1", ofs=61, size=2},
-				{name="skillPassive2", ofs=63, size=2},
-				{name="skillPassive3", ofs=65, size=2},
-			  },
-			},
-			{
-			  name="army",
-			  ofs=2146,
-			  count=32,
-			  fields={
-				{
-				  name="ents",
-				  ofs=0,
-				  count=4,
-				  fields={
-					{name="ent", ofs=0, size=1},
-				  },
-				},
-				{name="leader", ofs=4, size=1},
-			  },
-			},
-			{name="gold", ofs=2306, size=4},
-			{
-			  name="backpack",
-			  ofs=2310,
-			  count=256,
-			  fields={
-				{name="item", ofs=0, size=2},
-				{name="count", ofs=2, size=2},
-			  },
-			},
-			{name="done", ofs=3334, size=0},
-			-- END AUTOGEN --
+-- BEGIN AUTOGEN --
+{name="version", ofs=0, size=2},
+{
+  name="ents",
+  ofs=2,
+  count=32,
+  fields={
+    {name="name", ofs=0, size=16, string=true},
+    {name="gender", ofs=16, size=1},
+    {name="level", ofs=17, size=1},
+    {name="hp", ofs=18, size=2},
+    {name="hpMax", ofs=20, size=2},
+    {name="mp", ofs=22, size=2},
+    {name="mpMax", ofs=24, size=2},
+    {name="exp", ofs=26, size=4},
+    {name="speed", ofs=30, size=1},
+    {name="move", ofs=31, size=1},
+    {name="jump", ofs=32, size=1},
+    {name="hitChance", ofs=33, size=1},
+    {name="vigor", ofs=34, size=1},
+    {name="stamina", ofs=36, size=1},
+    {name="physPower", ofs=37, size=1},
+    {name="magicPower", ofs=38, size=1},
+    {name="physDefense", ofs=39, size=1},
+    {name="magicDefense", ofs=40, size=1},
+    {name="physEvade", ofs=41, size=1},
+    {name="magicEvade", ofs=42, size=1},
+    {name="equipLHand", ofs=43, size=2},
+    {name="equipRHand", ofs=45, size=2},
+    {name="equipHead", ofs=47, size=2},
+    {name="equipBody", ofs=49, size=2},
+    {name="equipRelic1", ofs=51, size=2},
+    {name="equipRelic2", ofs=53, size=2},
+    {name="equipEsper", ofs=55, size=2},
+    {name="job", ofs=57, size=2},
+    {name="skillCommand", ofs=59, size=2},
+    {name="skillPassive1", ofs=61, size=2},
+    {name="skillPassive2", ofs=63, size=2},
+    {name="skillPassive3", ofs=65, size=2},
+  },
+  size=67,
+},
+{
+  name="armies",
+  ofs=2146,
+  count=32,
+  fields={
+    {
+      name="ents",
+      ofs=0,
+      count=4,
+      fields={
+        {name="ent", ofs=0, size=1},
+      },
+      size=1,
+    },
+    {name="leader", ofs=4, size=1},
+  },
+  size=5,
+},
+{name="leadArmy", ofs=2306, size=1},
+{name="gold", ofs=2307, size=4},
+{
+  name="backpack",
+  ofs=2311,
+  count=256,
+  fields={
+    {name="item", ofs=0, size=2},
+    {name="count", ofs=2, size=2},
+  },
+  size=4,
+},
+{name="done", ofs=3335, size=0},
+-- END AUTOGEN --
 
 		}
 	}
 
 	Client.load = |:|do
-		local addr = persistBlobAddr
-		local saveVer = peekw(addr)
+		local readfields 
+		readfields = |fields, addr| do
+			local o = {}
+			for _,field in ipairs(fields) do
+				if field.count then
+					local ar = table()
+					for i=0,field.count-1 do
+						ar:insert(readfields(field.fields, addr + field.ofs + i * field.size))
+					end
+					o[field.name] = ar
+				elseif field.string then
+					o[field.name] = strcpy(addr + field.ofs, field.size)
+				elseif field.size == 1 then
+					o[field.name] = peek(addr + field.ofs)
+				elseif field.size == 2 then
+					o[field.name] = peekw(addr + field.ofs)
+				elseif field.size == 4 then
+					o[field.name] = peekl(addr + field.ofs)
+				elseif field.size == 0 then
+					assert.eq(field.name, 'done')
+				-- else unknown fields, or warning
+				else
+					trace('!!! WARNING idk how to handle '..tostring(field.name))
+				end
+			end
+			return o
+		end
 
+		-- TODO offset for save file #
+		local addr = persistBlobAddr
+
+		local saveVer = peekw(addr)
 		local fields = assert.index(fieldsForVersion, saveVer, "can't load that version")
-		for _,field in ipairs(fields) do
-			trace(field.name)
+		local o = readfields(fields, addr)
+		
+		print('results =', getfenv(0).require'ext.tolua'(o))
+		self.player.gold = o.gold
+
+		self.armies = table()
+		self.army = nil
+		--[[
+		self.army = Army{
+			client = client,
+			affiliation = 'good',
+		}
+		-- does this do in Army ctor?
+		self.armies:insertUnique(self.army)
+		--]]
+
+		local entForIndex = {}
+		for i,srcent in ipairs(o.ents) do
+			-- whats an indicator of the ent field existence?
+			if srcent.hpMax > 0 then
+				
+				srcent.gender = BattleEnt.genders[1+srcent.gender]
+				srcent.job = jobs[1+srcent.job]
+				for _,field in ipairs(BattleEnt.equipFields) do
+					srcent[field] = items[1+srcent[field]]
+				end
+				for _,field in ipairs(BattleEnt.skillFields) do
+					srcent[field] = skills[1+srcent[field]]
+				end
+
+				entForIndex[i-1] = BattleEnt(srcent)
+			end
+		end
+
+		-- NOTICE theres no master list of entities-per-client
+		-- its all in the armies
+		-- so if no armies are saved to hold an ent then the ent gets lost
+
+		local armiesForIndex = {}
+		for i,srcarmy in ipairs(o.armies) do
+			local entsForThisArmy = {}
+			for j,srcent in ipairs(srcarmy.ents) do
+				local e = entForIndex[srcent.ent]
+				entsForThisArmy[j-1] = e 
+			end
+			if next(entsForThisArmy) then
+				local leader = entsForThisArmy[srcarmy.leader]
+				
+				-- make army
+				local army = Army{
+					client = self,
+					ents = table.values(entsForThisArmy),
+					leader = leader,
+				}
+				armiesForIndex[i-1] = army
+				self.armies:insert(army)
+			end
+		end
+		self.army = armiesForIndex[o.leadArmy]
+	
+		self.backpack = table()
+		for _,entry in ipairs(o.packpack) do
+			if entry.count > 0 then
+				local item = getItem(entry.item)
+				if item then
+					-- TODO if not item then complain?
+					self.backpack:insert{
+						item = item,
+						count = entry.count,
+					}
+				end
+			end
 		end
 	end
 
@@ -150,6 +260,7 @@ xpcall(||do
 			return
 		end
 
+		-- TODO offset for save file #
 		local addr = persistBlobAddr
 
 		local structs = table()
@@ -184,15 +295,17 @@ xpcall(||do
 		end
 		local reportstructend = |name| do
 			local uniquename = structs:mapi(|struct| struct.name):concat'.'
-			assert.eq(structs:remove().name, name)
+			local laststruct = structs:remove()
+			assert.eq(laststruct.name, name)
 			if havereportedstructs[uniquename] then return end
 			havereportedstructs[uniquename] = true
 
 			local tabs = gettab()
 			trace(tabs..tab..'},')
+			trace(tabs..tab..'size='..(addr - laststruct.addr)..',')
 			trace(tabs..'},')
 		end
-		local reportfield = |name, size| do
+		local reportfield = |name, size, isstring| do
 			if not name then return end
 			local uniquename = structs:mapi(|struct| struct.name):append{name}:concat'.'
 			if havereportedstructs[uniquename] then return end
@@ -202,6 +315,7 @@ xpcall(||do
 				'name="'..tostring(name)..'"',
 				'ofs='..getofs(),
 				'size='..size,
+				isstring and 'string=true' or nil
 			}:concat', '
 			..'},')
 		end
@@ -222,7 +336,7 @@ xpcall(||do
 			addr += 4
 		end
 		local pushstring = |s, len, name| do
-			reportfield(name, len)
+			reportfield(name, len, true)
 			-- TODO strcpy(addr, str) for copying from string to mem
 			for j=0,len-1 do
 				poke(addr, s:byte(j+1) or 0)
@@ -244,7 +358,7 @@ xpcall(||do
 			allEnts = allEnts:sub(1, Client.maxTeamSize)
 		end
 		for i=1,Client.maxTeamSize do
-			reportstructbegin('ent', Client.maxTeamSize)
+			reportstructbegin('ents', Client.maxTeamSize)
 			local ent = allEnts[i]
 			if not ent then
 				pushstring('', 67)
@@ -254,7 +368,7 @@ xpcall(||do
 				pushbyte((BattleEnt.genders:find(ent.gender) or 0) - 1, 'gender')
 				pushbyte(ent.level, 'level')
 				pushword(ent.hp, 'hp')
-				pushword(ent.hpMax, 'hpMap')
+				pushword(ent.hpMax, 'hpMax')
 				pushword(ent.mp, 'mp')
 				pushword(ent.mpMax, 'mpMax')
 				pushlong(ent.exp, 'exp')
@@ -279,7 +393,7 @@ xpcall(||do
 				-- job
 				-- max jobs? 64k?
 				-- does table.find work for non-integer keys?
-				local jobIndex = table.find(jobs, self.job)
+				local jobIndex = (table.find(jobs, self.job) or 0) - 1
 				pushword(jobIndex, 'job')
 				-- skills
 				for _,field in ipairs(BattleEnt.skillFields) do
@@ -289,12 +403,12 @@ xpcall(||do
 				end
 				-- TODO job skills learn stuff, which ones youve learned so far
 			end
-			reportstructend'ent'
+			reportstructend'ents'
 		end
 
 		-- then save armies - which units, in what order
 		for i=1,Client.maxTeamSize do
-			reportstructbegin('army', Client.maxTeamSize)
+			reportstructbegin('armies', Client.maxTeamSize)
 			local army = self.armies[i]
 			if not army then
 				for j=1,Client.maxArmySize do
@@ -308,7 +422,9 @@ xpcall(||do
 				for j=1,Client.maxArmySize do
 					reportstructbegin('ents', Client.maxArmySize)
 					local ent = army.ents[j]
-					local index = (allEnts:find(ent) or 0) - 1
+					-- TODO why is it pushing 0 and not -1?
+					local findloc = allEnts:find(ent)
+					local index = (findloc or 0) - 1
 					pushbyte(index, 'ent')
 					reportstructend('ents')
 				end
@@ -316,8 +432,11 @@ xpcall(||do
 				local index = (army.ents:find(army.leader) or 0) - 1
 				pushbyte(index, 'leader')
 			end
-			reportstructend'army'
+			reportstructend'armies'
 		end
+
+		local leadArmyIndex = (self.armies:find(self.army) or 0) - 1
+		pushbyte(leadArmyIndex, 'leadArmy')
 
 		local player = self.player
 		pushlong(player.gold, 'gold')
