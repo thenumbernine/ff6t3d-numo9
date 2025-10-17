@@ -16,6 +16,12 @@ Army.init = |:,args|do
 
 	-- TODO move this to player too
 	self.affiliation = args.affiliation
+
+	if args.ents then
+		for _,ent in ipairs(args.ents) do
+			self:addEnt(ent)
+		end
+	end
 end
 
 Army.addEnt = |:,ent|do

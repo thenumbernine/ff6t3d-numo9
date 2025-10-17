@@ -74,43 +74,47 @@ xpcall(||do
   count=32,
   fields={
     {name="name", ofs=0, size=16, string=true},
-    {name="gender", ofs=16, size=1},
-    {name="level", ofs=17, size=1},
-    {name="hp", ofs=18, size=2},
-    {name="hpMax", ofs=20, size=2},
-    {name="mp", ofs=22, size=2},
-    {name="mpMax", ofs=24, size=2},
-    {name="exp", ofs=26, size=4},
-    {name="speed", ofs=30, size=1},
-    {name="move", ofs=31, size=1},
-    {name="jump", ofs=32, size=1},
-    {name="hitChance", ofs=33, size=1},
-    {name="vigor", ofs=34, size=1},
-    {name="stamina", ofs=36, size=1},
-    {name="physPower", ofs=37, size=1},
-    {name="magicPower", ofs=38, size=1},
-    {name="physDefense", ofs=39, size=1},
-    {name="magicDefense", ofs=40, size=1},
-    {name="physEvade", ofs=41, size=1},
-    {name="magicEvade", ofs=42, size=1},
-    {name="equipLHand", ofs=43, size=2},
-    {name="equipRHand", ofs=45, size=2},
-    {name="equipHead", ofs=47, size=2},
-    {name="equipBody", ofs=49, size=2},
-    {name="equipRelic1", ofs=51, size=2},
-    {name="equipRelic2", ofs=53, size=2},
-    {name="equipEsper", ofs=55, size=2},
-    {name="job", ofs=57, size=2},
-    {name="skillCommand", ofs=59, size=2},
-    {name="skillPassive1", ofs=61, size=2},
-    {name="skillPassive2", ofs=63, size=2},
-    {name="skillPassive3", ofs=65, size=2},
+    {name="posx", ofs=16, size=4},
+    {name="posy", ofs=20, size=4},
+    {name="posz", ofs=24, size=4},
+    {name="dirIndex", ofs=28, size=1},
+    {name="gender", ofs=29, size=1},
+    {name="level", ofs=30, size=1},
+    {name="hp", ofs=31, size=2},
+    {name="hpMax", ofs=33, size=2},
+    {name="mp", ofs=35, size=2},
+    {name="mpMax", ofs=37, size=2},
+    {name="exp", ofs=39, size=4},
+    {name="speed", ofs=43, size=1},
+    {name="move", ofs=44, size=1},
+    {name="jump", ofs=45, size=1},
+    {name="hitChance", ofs=46, size=1},
+    {name="vigor", ofs=47, size=1},
+    {name="stamina", ofs=49, size=1},
+    {name="physPower", ofs=50, size=1},
+    {name="magicPower", ofs=51, size=1},
+    {name="physDefense", ofs=52, size=1},
+    {name="magicDefense", ofs=53, size=1},
+    {name="physEvade", ofs=54, size=1},
+    {name="magicEvade", ofs=55, size=1},
+    {name="equipLHand", ofs=56, size=2},
+    {name="equipRHand", ofs=58, size=2},
+    {name="equipHead", ofs=60, size=2},
+    {name="equipBody", ofs=62, size=2},
+    {name="equipRelic1", ofs=64, size=2},
+    {name="equipRelic2", ofs=66, size=2},
+    {name="equipEsper", ofs=68, size=2},
+    {name="job", ofs=70, size=2},
+    {name="skillCommand", ofs=72, size=2},
+    {name="skillPassive1", ofs=74, size=2},
+    {name="skillPassive2", ofs=76, size=2},
+    {name="skillPassive3", ofs=78, size=2},
   },
-  size=67,
+  size=80,
 },
 {
   name="armies",
-  ofs=2146,
+  ofs=2159,
   count=32,
   fields={
     {
@@ -126,11 +130,11 @@ xpcall(||do
   },
   size=5,
 },
-{name="leadArmy", ofs=2306, size=1},
-{name="gold", ofs=2307, size=4},
+{name="leadArmy", ofs=2319, size=1},
+{name="gold", ofs=2320, size=4},
 {
   name="backpack",
-  ofs=2311,
+  ofs=2324,
   count=256,
   fields={
     {name="item", ofs=0, size=2},
@@ -138,7 +142,7 @@ xpcall(||do
   },
   size=4,
 },
-{name="done", ofs=3335, size=0},
+{name="done", ofs=3348, size=0},
 -- END AUTOGEN --
 
 		}
@@ -208,6 +212,8 @@ xpcall(||do
 					srcent[field] = skills[1+srcent[field]]
 				end
 
+				srcent.standPos = vec3(srcent.posx, srcent.posy, srcent.posz)
+
 				entForIndex[i-1] = BattleEnt(srcent)
 			end
 		end
@@ -237,9 +243,19 @@ xpcall(||do
 			end
 		end
 		self.army = armiesForIndex[o.leadArmy]
+
+		-- TODO at this point if any created ents dont have an army thenn  they gotta be destroyed or the game crashes
+		for k,ent in pairs(entForIndex) do
+			if not ent.army then
+				trace('!!! DANGER !!! Loaded ent '..k..' was not attached to any army -- throwing it away')
+				-- we just inserted it so removing it should be no problem right...?
+				-- TODO rename table.removeObject to table.removeValue
+				ents:removeObject(ent)
+			end
+		end
 	
 		self.backpack = table()
-		for _,entry in ipairs(o.packpack) do
+		for _,entry in ipairs(o.backpack) do
 			if entry.count > 0 then
 				local item = getItem(entry.item)
 				if item then
@@ -365,6 +381,10 @@ xpcall(||do
 			else
 				-- name
 				pushstring(ent.name, BattleEnt.maxNameLen, 'name')
+				pushlong(ent.standPos.x, 'posx')
+				pushlong(ent.standPos.y, 'posy')
+				pushlong(ent.standPos.z, 'posz')
+				pushbyte(ent.dirIndex, 'dirIndex')
 				pushbyte((BattleEnt.genders:find(ent.gender) or 0) - 1, 'gender')
 				pushbyte(ent.level, 'level')
 				pushword(ent.hp, 'hp')

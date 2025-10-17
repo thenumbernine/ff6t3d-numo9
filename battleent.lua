@@ -259,7 +259,7 @@ BattleEnt.init = |:,args|do
 		if item then
 			self[field] = nil
 			if not self:canEquip(field, item) then
-				print("failed to re-equip item "..item.name.." upon init")
+				print("failed to re-equip item "..item.name.." to "..field.." on init")
 			else
 				-- hmm ... if this successively disequips something else ... then the player will get money back
 				self:setEquip(field, item)
