@@ -77,10 +77,7 @@ Army.removeItem = |:,item|do
 	return false
 end
 
---[[
-TODO rename to 'mergeArmy' or something
---]]
-Army.addArmy = |:,army|do
+Army.mergeArmy = |:,army|do
 	assert.ne(army, self)
 	for _,ent in ipairs(army.ents) do
 		self:addEnt(ent)

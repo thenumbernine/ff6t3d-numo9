@@ -226,6 +226,8 @@ end
 --#include monster.lua
 --#include view.lua
 --#include client.lua
+
+-- must go after client:
 --#include save.lua
 
 -- scenes:

@@ -1284,6 +1284,12 @@ Client.MapOptionsWindow.init = |:,args|do
 			},
 		},
 		{
+			text = 'Save',
+			onSelect = || do
+				client:save()
+			end,
+		},
+		{
 			text = 'Done',
 			onSelect = || self:close(),
 		},
@@ -1351,6 +1357,7 @@ Client.update = |:|do
 	local ent = army.leader
 	if not ent then
 		trace'*** DANGER your army has no leader!!! is it empty??? ***'
+		return
 	end
 
 	local walkSpeed = ent.walkSpeed * dt

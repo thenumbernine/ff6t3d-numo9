@@ -1,39 +1,42 @@
 scene_1 = {}
 -- just a random voxelmap / battle tester
-
+do	-- TODO FILE SCOPE PLEASE
 
 -- only call after/within :start
 -- (so that stage is set)
-scene_1.findPos = |:| do
+local findPos = |:| do
 	for try=1,100 do
 		local x,y,z = stage.canStands:pickRandom():unpack()
 		if #entsAtPos(x,y,z) == 0 then
 			return vec3(x,y,z)
 		end
 	end
-error'failed to find a place to stand'
+	error'failed to find a place to stand'
 end
 
 local monsterCount = 5
 local treasureCount = 5
 local npcCount = 20
 
-
-local makeGoodNPC = ||do
+local lastNPCIndex = 0
+local makeGoodNPC = |client|do
+	lastNPCIndex += 1
 	local npc
 	npc = Player(
 		table(
 			charBaselineStats[math.random(1,14)],
 			{
-				standPos = self:findPos(),
+				standPos = findPos(),
 				wanderIdle = true,
 				dirIndex = math.random(0, 3),
 				gold = math.random(10),
 				job = table.pickRandom(jobs),
 				onAct = |ent, otherEnt, client| do
+
 					-- ent == npc
 					-- client == client
-					if ent.army.client == client then return end
+					-- no wait, same client , we still might want to merge parties.
+					--if ent.army.client == client then return end
 
 					fork(||do
 						local pushWanderIdle = ent.wanderIdle
@@ -44,7 +47,7 @@ local makeGoodNPC = ||do
 						else
 							-- TODO how about progressively adding lines?
 							ent:lookAt(otherEnt.pos)
-							client:dialog("Hello from #"..i)
+							client:dialog("Hello from #"..lastNPCIndex)
 							local result = client:prompt(
 								{'Yes', 'No'},
 								"Can I join your party?"
@@ -65,7 +68,7 @@ local makeGoodNPC = ||do
 										-- all ents gone?
 										if #oldArmy.ents == 0 then
 											-- add items too
-											client.army:addArmy(oldArmy)
+											client.army:mergeArmy(oldArmy)
 										end
 									end
 								end
@@ -87,7 +90,7 @@ end
 
 scene_1.start = |:| do
 	-- set the global here
-	
+
 	-- TODO instead of a global, have main collect stages , create and destroy as clients request them.
 
 	--stage = Stage{index=0}	-- sabin's house
@@ -115,7 +118,7 @@ scene_1.start = |:| do
 	stage:buildCanStand()
 
 	for i=1,monsterCount do
-		local monsterIndex = math.random(0, #monsterStats-1)	-- 0-based 
+		local monsterIndex = math.random(0, #monsterStats-1)	-- 0-based
 		local stats = monsterStats![1+monsterIndex]
 		local sheetInfo = monsterSheetInfo![monsterSheetInfoIndex![1+monsterIndex]]
 
@@ -133,10 +136,10 @@ scene_1.start = |:| do
 
 					-- TODO copy over attacks somehow
 					-- how to even register them as jobs?
-					-- as a spell? in one of the magic skills? 
+					-- as a spell? in one of the magic skills?
 					-- hmm
 
-					standPos = self:findPos(),
+					standPos = findPos(),
 					dirIndex = math.random(0, 3),
 					army = Army{
 						affiliation = 'evil'..math.random(4),
@@ -153,7 +156,7 @@ scene_1.start = |:| do
 	-- TODO enumerate stand-able-surfaces, or flood-fill by movement ...
 	for i=1,treasureCount do
 		local e = Treasure{
-			standPos = self:findPos(),
+			standPos = findPos(),
 			gold = math.random(100) + 10,
 			items = {table.pickRandom(items)},
 		}
@@ -167,11 +170,12 @@ end
 scene_1.startClient = |:, client| do
 	client.canTurnCamera = true
 	client.canControlPlayer = true
-	
+
 	--client.army:addItems(range(20):mapi(|| table.pickRandom(items)))
 	client.army:addItems(items)
 
 	local player = makeGoodNPC()
+	client.army:mergeArmy(player.army)
 
 	--[[ test billboard text
 	fork(||do
@@ -201,4 +205,5 @@ scene_1.drawBackground = |:, screenWidth, screenHeight| do
 		screenWidth / 160,
 		screenHeight / 80
 	)
+end
 end

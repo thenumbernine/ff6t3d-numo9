@@ -52,6 +52,9 @@ local equipOtherHands = {
 BattleEnt = Entity:subclass()
 BattleEnt.name = 'BattleEnt'
 
+-- for when I let people name their characters....
+BattleEnt.maxNameLen = 16
+
 -- TODO just make this a subclass test
 BattleEnt.canBattle = true
 BattleEnt.solid = true
@@ -91,6 +94,7 @@ BattleEnt.physEvadeLevelUpRange = vec2(0,1)
 BattleEnt.statFields = table{
 	'level',
 	'exp',				-- dont use stat, get explicitly and set with addExp
+	-- TODO dont need to save this? just use exp gain table?
 	'expForLevelUp',
 	'hp',				-- dont use stat, get explicitly
 	'mp',				-- dont use stat, get explicitly
