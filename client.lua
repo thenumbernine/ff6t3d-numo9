@@ -300,7 +300,7 @@ Client.StatWindow.refresh = |:, field, equip|do
 		end
 	end
 
-	local gold = self.client.army.gold
+	local gold = self.client.player.gold
 	if gold then
 		lines:insert('gold '..tostring(gold))
 	end
@@ -929,7 +929,7 @@ Client.ChooseEquipItemWindow.init = |:, args| do
 	local nullItem = {name='-None-'}
 	self:setLines(
 		table{nullItem}
-		:append(self.army.items)
+		:append(self.army.player.items)
 		:mapi(|item,i,t| do
 			local text = item.name
 			if item == nullItem then item = nil end
@@ -965,7 +965,7 @@ Client.UseItemWindow.init = |:, args|do
 end
 Client.UseItemWindow.refresh = |:|do
 	local ent = self!.ent
-	self:setLines(self.army.items:mapi(|item,i,t| do
+	self:setLines(self.army.player.items:mapi(|item,i,t| do
 		if not item.useInMenu then return end
 		return {
 			text = item.name,
@@ -990,7 +990,7 @@ Client.DropItemWindow.init = |:, args|do
 end
 Client.DropItemWindow.refresh = |:|do
 	local ent = self!.ent
-	self:setLines(self.army.items:mapi(|item,i,t| {
+	self:setLines(self.army.player.items:mapi(|item,i,t| {
 			text = item.name,
 			onSelect = || do
 				ent.army:removeItem(item)
@@ -1300,7 +1300,10 @@ end
 
 Client.init = |:|do
 	self.view = View()
-	
+
+	-- holds items and gold, one per client
+	self.player = Player()
+
 	-- .army is your current army
 	-- .armies[] is all your armies
 	self.armies = table()
@@ -1317,7 +1320,7 @@ end
 -- start these as false
 -- scenes turn them to 'true' (after cut scene / giving player control)
 Client.canTurnCamera = false
-Client.canControlPlayer = false
+Client.canControlLeader = false
 
 Client.update = |:|do
 	-- let the user rotate view at any time:
@@ -1344,14 +1347,14 @@ Client.update = |:|do
 	end
 
 	-- don't do walking if we're asked not to
-	if not self.canControlPlayer then return end
+	if not self.canControlLeader then return end
 
 	-- no win open -- handle the main state
 	-- TODO what if i want a window open while I walk?
 	-- well then ... maybe I need win:update to return if it captured input or not (to block later calls)
 
 	-- don't do walk when in battle ... or assert false?
-	-- TODO just have battlestart / battlestop set canControlPlayer=false
+	-- TODO just have battlestart / battlestop set canControlLeader=false
 	local army = self.army
 	if army.battle then return end
 	local ent = army.leader

@@ -248,11 +248,11 @@ BattleEnt.init = |:,args|do
 	-- what if equipment requires a specific order to equip?
 	-- first set all, then setEquip them later
 	for _,field in ipairs(self.equipFields) do
-		local itemName = args[field]
-		if itemName then
-			local item = items[itemName]
+		local item = args[field]
+		assert.is(item, Item)
+		if equipItem then
 			if not item then
-				print("can't find item "..tostring(itemName))
+				print("can't find item"..tostring(item?.name))
 			else
 				self[field] = item
 			end

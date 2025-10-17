@@ -1,8 +1,6 @@
 Army = class()
-Army.gold = 0
 Army.init = |:,args|do
 	args ??= {}
-	self.items = table()
 	self.ents = table()
 
 	self.client = args.client
@@ -10,11 +8,14 @@ Army.init = |:,args|do
 	--local _ = self.client?.armies:insert(self)
 	if self.client then
 		self.client.armies:insert(self)
+		-- client always has a player, so set that here
+		self.player = self.client.player
 	end
 	
+	self.player = player
+	
+	-- TODO move this to player too
 	self.affiliation = args.affiliation
-	self.gold = args.gold
-	if args.items then self:addItems(args.items) end
 end
 
 Army.addEnt = |:,ent|do
@@ -55,37 +56,11 @@ Army.deleteAll = |:|do
 		self.ents[i]:delete()
 	end
 end
-Army.addItems = |:, items|do
-	for _,item in ipairs(items) do
-		self:addItem(item)
-	end
-end
-Army.addItem = |:,item|do
-	self.items:insert(item)
-end
-
--- removes only one from .items
--- returns:
---	whether there was something to be removed
-Army.removeItem = |:,item|do
-	for i=#self.items,1,-1 do
-		if self.items[i] == item then
-			self.items:remove(i)
-			return true
-		end
-	end
-	return false
-end
 
 Army.mergeArmy = |:,army|do
 	assert.ne(army, self)
 	for _,ent in ipairs(army.ents) do
 		self:addEnt(ent)
-	end
-	for i = #army.items,1,-1 do
-		local item = army.items[i]
-		self:addItem(item)
-		army.items:remove(i)
 	end
 
 	-- last remove the other army from any clients it might have

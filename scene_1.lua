@@ -22,14 +22,13 @@ local lastNPCIndex = 0
 local makeGoodNPC = |client|do
 	lastNPCIndex += 1
 	local npc
-	npc = Player(
+	npc = BattleEnt(
 		table(
 			charBaselineStats[math.random(1,14)],
 			{
 				standPos = findPos(),
 				wanderIdle = true,
 				dirIndex = math.random(0, 3),
-				gold = math.random(10),
 				job = table.pickRandom(jobs),
 				onAct = |ent, otherEnt, client| do
 
@@ -80,7 +79,6 @@ local makeGoodNPC = |client|do
 				end,
 				army = Army{
 					affiliation = 'good',	-- TODO more affiliations than this, like teams
-					items = range(20):mapi(|| table.pickRandom(items)),
 				},
 			}
 		)
@@ -169,13 +167,13 @@ end
 
 scene_1.startClient = |:, client| do
 	client.canTurnCamera = true
-	client.canControlPlayer = true
+	client.canControlLeader = true
 
 	--client.army:addItems(range(20):mapi(|| table.pickRandom(items)))
-	client.army:addItems(items)
+	client.player:addItems(items)
 
-	local player = makeGoodNPC()
-	client.army:mergeArmy(player.army)
+	local npc = makeGoodNPC()
+	client.army:mergeArmy(npc.army)
 
 	--[[ test billboard text
 	fork(||do
@@ -187,15 +185,15 @@ scene_1.startClient = |:, client| do
 				lastTime = thisTime
 				TextObj{
 					text = 'testing',
-					pos = player.pos,
+					pos = npc.pos,
 				}
 			end
 		end
 	end)
 --]]
 
-	assert.eq(player, player.army.leader)
-trace('created player with sprite', player.anim.name)
+	assert.eq(npc, npc.army.leader)
+trace('created player with sprite', npc.anim.name)
 end
 
 scene_1.drawBackground = |:, screenWidth, screenHeight| do

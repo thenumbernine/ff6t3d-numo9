@@ -281,8 +281,8 @@ Entity.setDead = |:,dead|do
 			standPos = self.standPos,
 		}
 		if lastToDie then
-			t.gold = self.army.gold
-			self.army.gold = 0
+			t.gold = self.army.player.gold
+			self.army.player.gold = 0
 		end
 		for _,equip in ipairs(self.equipFields) do
 			local item = self[equip]
@@ -292,8 +292,8 @@ Entity.setDead = |:,dead|do
 			end
 		end
 		if lastToDie then
-			for i=#self.army.items,1,-1 do
-				local item = self.army.items[i]
+			for i=#self.army.player.items,1,-1 do
+				local item = self.army.player.items[i]
 				self.army:removeItem(item)
 				t:addItem(item)
 			end

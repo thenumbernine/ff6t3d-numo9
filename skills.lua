@@ -477,7 +477,7 @@ local createSubSkillForItem = |item| {
 }
 
 local canUseSubSkillItem = |:, subskill, ent|
-	ent.army.items:find(nil, |backpackItem|
+	ent.army.player.items:find(nil, |backpackItem|
 		backpackItem == subskill.item)
 
 -- spell-centric subskills
@@ -706,10 +706,10 @@ skills = table{
 			for _,targetEnt in ipairs(targetEnts) do
 				-- TODO prompt user to choose
 				local gp = 0
-				if args.ent.army.gold > 0 then
-					gp = math.random(math.floor(args.ent.army.gold * .1))
+				if args.ent.army.player.gold > 0 then
+					gp = math.random(math.floor(args.ent.army.player.gold * .1))
 				end
-				args.ent.army.gold -= gp
+				args.ent.army.player.gold -= gp
 				calc:adjustPoints(targetEnt, gp)
 			end
 		end,

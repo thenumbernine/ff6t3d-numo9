@@ -22,5 +22,5 @@ Monster.init=|:,...|do
 	self.name = self.speciesType.name
 --]]
 	Monster.super.init(self, ...)
-	self.army.gold = self.army.gold + (math.random(11) - 1) * 10
+	self.army.player.gold += (math.random(11) - 1) * 10
 end

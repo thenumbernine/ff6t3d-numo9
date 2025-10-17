@@ -40,7 +40,8 @@ what to save?
 - armies:
 	- which chars in each army
 
-- team overall:
+- player:
+	- gold
 	- items	- 256 bytes total
 		- id # (0-255)
 		- count (0-255)
@@ -70,8 +71,26 @@ xpcall(||do
 		end
 
 		local addr = persistBlobAddr
-		poke(addr, currentSaveVer)
-		addr += 2
+	
+		local pushbyte = |x| do
+			poke(addr, x)
+			addr += 1
+		end
+		local pushword = |x| do
+			pokew(addr, x)
+			addr += 2
+		end
+		local pushlong = |x| do
+			pokel(addr, x)
+			addr += 4
+		end
+		local pushitem = |item| do
+			local i = (items:find(item) or 0) - 1
+			-- how many max items? 64k?
+			pushword(i)
+		end
+
+		pushword(currentSaveVer)
 
 		-- then save units
 		local allEnts = table():append(self.armies:mapi(|army| army.ents):unpack())
@@ -79,56 +98,70 @@ xpcall(||do
 			trace'!!! how did you get so many units in your team? !!!'
 			allEnts = allEnts:sub(1, Client.maxTeamSize)
 		end
-		for i,ent in ipairs(allEnts) do
+		for _,ent in ipairs(allEnts) do
 			-- name
 			-- TODO strcpy(addr, str) for copying from string to mem
 			for i=0,BattleEnt.maxNameLen-1 do
-				poke(addr, ent.name:byte(i+1) or 0)
-				addr += 1
+				pushbyte(ent.name:byte(i+1) or 0)
 			end
-			poke(addr, BattleEnt.genders:find(ent.gender))
-			poke(addr, ent.level) addr += 1
-			pokew(addr, ent.hp) addr += 2
-			pokew(addr, ent.hpMax) addr += 2
-			pokew(addr, ent.mp) addr += 2
-			pokew(addr, ent.mpMax) addr += 2
-			pokel(addr, ent.exp) addr += 4
+			pushbyte((BattleEnt.genders:find(ent.gender) or 0) - 1)
+			pushbyte(ent.level)
+			pushword(ent.hp)
+			pushword(ent.hpMax)
+			pushword(ent.mp)
+			pushword(ent.mpMax)
+			pushlong(ent.exp)
 			-- current attributes or nah?
-			poke(addr, ent.speed) addr += 1
-			poke(addr, ent.move) addr += 1
-			poke(addr, ent.jump) addr += 1
-			poke(addr, ent.hitChance) addr += 1
-			poke(addr, ent.vigor) addr += 1
-			poke(addr, ent.speed) addr += 1
-			poke(addr, ent.stamina) addr += 1
-			poke(addr, ent.physPower) addr += 1
-			poke(addr, ent.magicPower) addr += 1
-			poke(addr, ent.physDefense) addr += 1
-			poke(addr, ent.magicDefense) addr += 1
-			poke(addr, ent.physEvade) addr += 1
-			poke(addr, ent.magicEvade) addr += 1
+			pushbyte(ent.speed)
+			pushbyte(ent.move)
+			pushbyte(ent.jump)
+			pushbyte(ent.hitChance)
+			pushbyte(ent.vigor)
+			pushbyte(ent.speed)
+			pushbyte(ent.stamina)
+			pushbyte(ent.physPower)
+			pushbyte(ent.magicPower)
+			pushbyte(ent.physDefense)
+			pushbyte(ent.magicDefense)
+			pushbyte(ent.physEvade)
+			pushbyte(ent.magicEvade)
 			-- equip
 			for _,field in ipairs(BattleEnt.equipFields) do
-				local i = (items:find(ent[field]) or 0) - 1
-				-- how many max items? 64k?
-				pokew(addr, i)	addr += 2
+				pushitem(ent[field])
 			end
 			-- job
 			-- max jobs? 64k?
 			-- does table.find work for non-integer keys?
 			local jobIndex = table.find(jobs, self.job)
-			pokew(addr, jobIndex) addr += 2
+			pushword(jobIndex)
 			-- skills
 			for _,field in ipairs(BattleEnt.skillFields) do
 				local i = (skills:find(ent[field]) or 0) - 1
 				-- max skills 64k
-				pokew(addr, i) i += 2
+				pushword(i)
 			end
 			-- TODO job skills learn stuff, which ones youve learned so far
 		end
 
 		-- then save armies - which units, in what order
+		for i=1,Client.maxTeamSize do
+			local army = Client.armies[i]
+			-- army unit indexes in player ent list
+			for j=1,Client.maxArmySize do
+				local ent = army.ents[j]
+				local index = (allEnts:find(ent) or 0) - 1
+				pushbyte(index)
+			end
+			-- leader index in army
+			local index = (army.ents:find(army.leader) or 0) - 1
+			pushbyte(index)
+		end
 
+		pushlong(player.gold)
+		for _,itemEntry in ipairs(player.backpack) do
+			pushitem(itemEntry.item)
+			pushword(item.count)
+		end
 		-- then save items ...
 		-- TODO move items from army to ... new Player class
 		-- make Player have client or be AI flagged

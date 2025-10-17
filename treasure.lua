@@ -53,8 +53,8 @@ Treasure.get=|:,who|do
 		end
 	end
 	for _,item in ipairs(self.items) do
-		who.army:addItem(item)
+		who.army.player:addItem(item)
 	end
-	who.army.gold += self.gold
+	who.army.player.gold += self.gold
 	self:delete()
 end

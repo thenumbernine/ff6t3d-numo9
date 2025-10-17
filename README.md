@@ -169,3 +169,8 @@ TODO:
 - particles suck, fix them.
 
 - when an enemy dies, when the battle ends, it gets right back up.  but stays dead but standing. smh.
+
+- items ... go in the ... client?  player?  all? none?
+	- to player
+	- gold to player
+	- affiliation to player?

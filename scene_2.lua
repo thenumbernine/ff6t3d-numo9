@@ -7,7 +7,7 @@ scene_2.start = |:|do
 end
 
 scene_2.startClient = |:, client| do
-	local player = Player{
+	local player = BattleEnt{
 		standPos = vec3(8, 4, 0),
 		dirIndex = 1,	-- E N W S, so 1=N
 		army = client.army,
@@ -100,7 +100,7 @@ scene_2.startClient = |:, client| do
 
 	player:look'W'	-- towards camera
 	client.canTurnCamera = true
-	client.canControlPlayer = true
+	client.canControlLeader = true
 end
 
 scene_2.drawBackground = |:, screenWidth, screenHeight| do

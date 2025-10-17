@@ -153,18 +153,19 @@ function Battle:runBattleTicks()
 				print('team won!')
 				local armyAlive = armiesAlive[1]
 				for _,army in ipairs(armiesDead) do
+					if army.player then
+						--[[ take an item?  nahh... that'd be too harsh
+						local item = table.pickRandom(army.player.items).item
+						army.player:removeItem(item)
+						armyAlive.player:addItem(item)
+						--]]
 
-					--[[ take an item?  nahh... that'd be too harsh
-					local item = table.pickRandom(army.items).item
-					army:removeItem(item)
-					armyAlive:addItem(item)
-					--]]
-
-					-- todo - avg level
-					assert.index(armyAlive.ents, 1)
-					local goldtaken = math.random(math.min(army.gold, 50 * armyAlive.ents[1].level))
-					army.gold -= goldtaken
-					armyAlive.gold += goldtaken
+						-- todo - avg level
+						assert.index(armyAlive.ents, 1)
+						local goldtaken = math.random(math.min(army.player.gold, 50 * armyAlive.ents[1].level))
+						army.player.gold -= goldtaken
+						armyAlive.player.gold += goldtaken
+					end
 				end
 			else
 				print('everyone lost!')
@@ -1061,8 +1062,11 @@ function Battle:castSpell(caster, tile, spell)
 end
 
 function Battle:stealFrom(target, thief)
+	local otherPlayer = target?.army?.player
+	if not otherPlayer then return end
+
 	-- if the monster doesn't have any items then bail ...
-	if #target.army.items <= 0 then return end
+	if #otherPlayer.items <= 0 then return end
 	
 	local chance = thief:stat'level' - target:stat'level' + 50
 	if chance < 0 then return end
@@ -1083,9 +1087,9 @@ function Battle:stealFrom(target, thief)
 	--  if it's another player then only steal from equipment
 	local item
 	if not target.army.client then
-		item = table.pickRandom(target.army.items)
-		target.army:removeItem(item)
-		thief.army:addItem(item)
+		item = table.pickRandom(otherPlayer.items)
+		otherPlayer:removeItem(item)
+		thief.army.player:addItem(item)
 	else
 		local equipField = table.pickRandom(BattleEnt.equipFields)
 		local item = target[equipField]
