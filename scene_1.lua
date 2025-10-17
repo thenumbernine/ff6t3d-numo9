@@ -32,10 +32,9 @@ local makeGoodNPC = |client|do
 				job = table.pickRandom(jobs),
 				onAct = |ent, otherEnt, client| do
 
-					-- ent == npc
-					-- client == client
-					-- no wait, same client , we still might want to merge parties.
-					--if ent.army.client == client then return end
+					-- if we're in our client's current-army's ents then do nothing, cuz we're following
+					-- otherwise, if we're a client, but in a dif army, then let him choose to steal us to the clients current army
+					if client.army.ents:find(ent) then return end
 
 					fork(||do
 						local pushWanderIdle = ent.wanderIdle
@@ -79,6 +78,7 @@ local makeGoodNPC = |client|do
 				end,
 				army = Army{
 					affiliation = 'good',	-- TODO more affiliations than this, like teams
+					player = Player(),		-- dummy player for battle-able NPCs
 				},
 			}
 		)
@@ -141,6 +141,7 @@ scene_1.start = |:| do
 					dirIndex = math.random(0, 3),
 					army = Army{
 						affiliation = 'evil'..math.random(4),
+						player = Player(),	-- dummy player for enemies
 					},
 
 				}

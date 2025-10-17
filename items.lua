@@ -107,7 +107,7 @@ local esperCharModifier = {
 
 
 
-local Item = class()
+Item = class()
 Item.__lt=|a,b|((items:find(getmetatable(a)) or 0)<(items:find(getmetatable(b)) or 0))
 
 items = range(0,numItems-1):mapi(|itemIndex| do

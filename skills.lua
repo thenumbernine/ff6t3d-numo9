@@ -477,8 +477,8 @@ local createSubSkillForItem = |item| {
 }
 
 local canUseSubSkillItem = |:, subskill, ent|
-	ent.army.player.items:find(nil, |backpackItem|
-		backpackItem == subskill.item)
+	ent.army.player.backpack:find(nil, |entry|
+		entry.item == subskill.item)
 
 -- spell-centric subskills
 

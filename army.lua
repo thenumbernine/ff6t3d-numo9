@@ -11,9 +11,9 @@ Army.init = |:,args|do
 		-- client always has a player, so set that here
 		self.player = self.client.player
 	end
-	
-	self.player = player
-	
+	self.player = args.player or self.player
+	assert.index(self, 'player', "armies need players for items and gold")
+
 	-- TODO move this to player too
 	self.affiliation = args.affiliation
 end

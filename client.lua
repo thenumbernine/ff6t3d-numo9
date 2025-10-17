@@ -929,7 +929,7 @@ Client.ChooseEquipItemWindow.init = |:, args| do
 	local nullItem = {name='-None-'}
 	self:setLines(
 		table{nullItem}
-		:append(self.army.player.items)
+		:append(self.army.player.backpack:mapi(|entry| entry.item.name..' x'..entry.count))
 		:mapi(|item,i,t| do
 			local text = item.name
 			if item == nullItem then item = nil end
@@ -965,18 +965,20 @@ Client.UseItemWindow.init = |:, args|do
 end
 Client.UseItemWindow.refresh = |:|do
 	local ent = self!.ent
-	self:setLines(self.army.player.items:mapi(|item,i,t| do
-		if not item.useInMenu then return end
+	self:setLines(self.army.player.backpack:mapi(|entry,i,t| do
+		local item = entry.item
 		return {
-			text = item.name,
+			text = item.name..' x'..entry.count,
+			disabled = || not item.useInMenu,
 			onSelect = || do
-				ent.army:removeItem(item)
-
 				-- TODO action or something
-				item?:use(ent)
+				if item?:use(ent) then
+					ent.army.player:removeItem(item)
 
-				self:refresh()
-				local _ = self?.onUse()
+					self:refresh()
+
+					local _ = self?.onUse()
+				end
 			end,
 		}, #t+1
 	end))
@@ -990,8 +992,8 @@ Client.DropItemWindow.init = |:, args|do
 end
 Client.DropItemWindow.refresh = |:|do
 	local ent = self!.ent
-	self:setLines(self.army.player.items:mapi(|item,i,t| {
-			text = item.name,
+	self:setLines(self.army.player.backpack:mapi(|entry,i,t| {
+			text = entry.item.name..' x'..entry.count,
 			onSelect = || do
 				ent.army:removeItem(item)
 				self:refresh()
@@ -1176,6 +1178,7 @@ Client.PlayerWindow.refresh = |:|do
 					client = client,
 					-- don't need affiliations if you use player/client objects ...
 					affiliation = client.army.affiliation,
+					player = Player(),	-- temp
 				}
 
 				newArmy:addEnt(ent)

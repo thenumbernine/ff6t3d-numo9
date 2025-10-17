@@ -1066,7 +1066,11 @@ function Battle:stealFrom(target, thief)
 	if not otherPlayer then return end
 
 	-- if the monster doesn't have any items then bail ...
-	if #otherPlayer.items <= 0 then return end
+	local otherItems = table()
+	for _,entry in ipairs(otherPlayer.backpack or {}) do
+		otherItems:append(table{entry.item}:rep(entry.count))	-- lazy
+	end
+	if #otherItems <= 0 then return end
 	
 	local chance = thief:stat'level' - target:stat'level' + 50
 	if chance < 0 then return end
@@ -1087,7 +1091,7 @@ function Battle:stealFrom(target, thief)
 	--  if it's another player then only steal from equipment
 	local item
 	if not target.army.client then
-		item = table.pickRandom(otherPlayer.items)
+		item = table.pickRandom(otherItems)
 		otherPlayer:removeItem(item)
 		thief.army.player:addItem(item)
 	else
