@@ -85,7 +85,7 @@ xpcall(||do
 			addr += 4
 		end
 		local pushitem = |item| do
-			local i = (items:find(item) or 0) - 1
+			local i = (table.find(items, item) or 0) - 1
 			-- how many max items? 64k?
 			pushword(i)
 		end
@@ -136,7 +136,7 @@ xpcall(||do
 			pushword(jobIndex)
 			-- skills
 			for _,field in ipairs(BattleEnt.skillFields) do
-				local i = (skills:find(ent[field]) or 0) - 1
+				local i = (table.find(skills, ent[field]) or 0) - 1
 				-- max skills 64k
 				pushword(i)
 			end
@@ -145,22 +145,37 @@ xpcall(||do
 
 		-- then save armies - which units, in what order
 		for i=1,Client.maxTeamSize do
-			local army = Client.armies[i]
-			-- army unit indexes in player ent list
-			for j=1,Client.maxArmySize do
-				local ent = army.ents[j]
-				local index = (allEnts:find(ent) or 0) - 1
+			local army = self.armies[i]
+			if not army then
+				for j=1,Client.maxArmySize do
+					pushbyte(-1)
+				end
+				pushbyte(-1)
+			else
+				-- army unit indexes in player ent list
+				for j=1,Client.maxArmySize do
+					local ent = army.ents[j]
+					local index = (allEnts:find(ent) or 0) - 1
+					pushbyte(index)
+				end
+				-- leader index in army
+				local index = (army.ents:find(army.leader) or 0) - 1
 				pushbyte(index)
 			end
-			-- leader index in army
-			local index = (army.ents:find(army.leader) or 0) - 1
-			pushbyte(index)
 		end
 
+		local player = self.player
 		pushlong(player.gold)
-		for _,itemEntry in ipairs(player.backpack) do
-			pushitem(itemEntry.item)
-			pushword(item.count)
+		-- ok no hate but ... max # unique items ....
+		for i=1,256 do
+			local entry = player.backpack[i]
+			if entry then
+				pushitem(entry.item)
+				pushword(entry.count)
+			else
+				pushword(0)	-- push a 0 of the type of item
+				pushword(0)	-- and 0 for count
+			end
 		end
 		-- then save items ...
 		-- TODO move items from army to ... new Player class
