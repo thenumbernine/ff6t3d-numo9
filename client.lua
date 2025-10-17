@@ -567,8 +567,8 @@ trace('Skill subskill', args.subskill?.name)
 		end,
 	}
 	lines:insert{
-		text = 'Status',
-		onSelect = || Client.ArmyWindow{client = client},
+		text = 'Party',
+		onSelect = || Client.PartyWindow{client = client},
 	}
 	lines:insert{
 		text = 'Inspect',
@@ -1004,13 +1004,14 @@ end
 Client.PlayerWindow = Window:subclass()
 Client.PlayerWindow.init = |:,args|do
 	Client.PlayerWindow.super.init(self, args)
+	self.armyWin = args.armyWin
 	self.statWin = args.statWin
 	self:refresh()
 end
 Client.PlayerWindow.refresh = |:|do
 	local client = self.client
 	local ent = self!.ent
-	self:setLines{
+	self:setLines(table{
 		{
 			text = 'Job : '..(ent?.job?.name ?? '-'),
 			onSelect = || do
@@ -1166,14 +1167,30 @@ Client.PlayerWindow.refresh = |:|do
 					pos = vec2(math.floor(ui.size.x / 2), 1),
 				},
 		},
-	}
+	}:append(#client.army.ents > 1 
+		and {
+		{
+			text = 'New Party',
+			onSelect = || do
+				local newArmy = Army{
+					client = client,
+					-- don't need affiliations if you use player/client objects ...
+					affiliation = client.army.affiliation,
+				}
+
+				newArmy:addEnt(ent)
+				self.armyWin:refresh()
+				self:close()
+			end,
+		},
+		-- TODO drop unit option?
+	} or nil))
 end
 
 
--- ArmyWindow = TeamWindow = ChoosePlayerWindow
-Client.ArmyWindow = Window:subclass()
-Client.ArmyWindow.init = |:, args| do
-	Client.ArmyWindow.super.init(self, args)
+Client.PartyWindow = Window:subclass()
+Client.PartyWindow.init = |:, args| do
+	Client.PartyWindow.super.init(self, args)
 	local client = self.client
 
 	self.ent = client.army.ents[self.currentLine]
@@ -1186,6 +1203,10 @@ Client.ArmyWindow.init = |:, args| do
 	client.winstack:removeObject(self.statWin)
 	client.winstack:insert(#client.winstack, self.statWin)
 
+	self:refresh()
+end
+Client.PartyWindow.refresh = |:|do
+	local client = self.client
 	self:setLines(table(client.army.ents):mapi(|ent| {
 		text = ent.name,
 		onMove = ||do
@@ -1204,9 +1225,9 @@ Client.ArmyWindow.init = |:, args| do
 		end,
 	}))
 end
-Client.ArmyWindow.close = |:|do
+Client.PartyWindow.close = |:|do
 	self.statWin:close()
-	Client.ArmyWindow.super.close(self)
+	Client.PartyWindow.super.close(self)
 end
 
 
@@ -1252,8 +1273,8 @@ Client.MapOptionsWindow.init = |:,args|do
 	local client = args!.client
 	args.lines = {
 		{
-			text = 'Status',
-			onSelect = || Client.ArmyWindow{client = client},
+			text = 'Party',
+			onSelect = || Client.PartyWindow{client = client},
 		},
 		{
 			text = 'Inspect',
@@ -1274,16 +1295,14 @@ end
 Client.init = |:|do
 	self.view = View()
 	
+	-- .army is your current army
+	-- .armies[] is all your armies
+	self.armies = table()
+
 	-- always make a unique one?
 	self.army = Army{
 		client = self,
 		affiliation = 'good',
-	}
-
-	-- .army is your current army
-	-- .armies[] is all your armies
-	self.armies = table{
-		self.army,
 	}
 
 	self.winstack = table()

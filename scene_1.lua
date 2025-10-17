@@ -19,7 +19,72 @@ local treasureCount = 5
 local npcCount = 20
 
 
-local battleNPCs = table()
+local makeGoodNPC = ||do
+	local npc
+	npc = Player(
+		table(
+			charBaselineStats[math.random(1,14)],
+			{
+				standPos = self:findPos(),
+				wanderIdle = true,
+				dirIndex = math.random(0, 3),
+				gold = math.random(10),
+				job = table.pickRandom(jobs),
+				onAct = |ent, otherEnt, client| do
+					-- ent == npc
+					-- client == client
+					if ent.army.client == client then return end
+
+					fork(||do
+						local pushWanderIdle = ent.wanderIdle
+						ent.wanderIdle = false
+
+						if ent.army.affiliation ~= client.army.affiliation then
+							client:dialog("TODO start a battle")
+						else
+							-- TODO how about progressively adding lines?
+							ent:lookAt(otherEnt.pos)
+							client:dialog("Hello from #"..i)
+							local result = client:prompt(
+								{'Yes', 'No'},
+								"Can I join your party?"
+							)
+							if result == 'Yes' then
+								if #client.army.ents >= Client.maxArmySize then
+									client:dialog"Sorry, your party is full."
+								else
+									local totalPlayerEnts = client.armies:mapi(|army| #army.ents):sum()
+									if totalPlayerEnts >= Client.maxTeamSize then
+										client:dialog("Sorry, "..totalPlayerEnts.." is too many mouths to feed.")
+									else
+										-- TODO don't just add the whole army
+										-- only add one ent
+										-- and then add items/gold if it's the last ent of the army
+										local oldArmy = ent.army
+										client.army:addEnt(ent)
+										-- all ents gone?
+										if #oldArmy.ents == 0 then
+											-- add items too
+											client.army:addArmy(oldArmy)
+										end
+									end
+								end
+							end
+						end
+
+						ent.wanderIdle = pushWanderIdle
+					end)
+				end,
+				army = Army{
+					affiliation = 'good',	-- TODO more affiliations than this, like teams
+					items = range(20):mapi(|| table.pickRandom(items)),
+				},
+			}
+		)
+	)
+	return npc
+end
+
 scene_1.start = |:| do
 	-- set the global here
 	
@@ -95,68 +160,7 @@ scene_1.start = |:| do
 	end
 
 	for i=1,npcCount do
-		local npc
-		npc = Player(
-			table(
-				charBaselineStats[math.random(1,14)],
-				{
-					standPos = self:findPos(),
-					wanderIdle = true,
-					dirIndex = math.random(0, 3),
-					gold = math.random(10),
-					job = table.pickRandom(jobs),
-					onAct = |ent, otherEnt, client| do
-						-- ent == npc
-						-- client == client
-						if ent.army == client.army then return end
-						fork(||do
-							local pushWanderIdle = ent.wanderIdle
-							ent.wanderIdle = false
-
-							if ent.army.affiliation ~= client.army.affiliation then
-								client:dialog("TODO start a battle")
-								return
-							end
-							-- TODO how about progressively adding lines?
-							ent:lookAt(otherEnt.pos)
-							client:dialog("Hello from #"..i)
-							local result = client:prompt(
-								{'Yes', 'No'},
-								"Can I join your party?"
-							)
-							if result == 'Yes' then
-								if #client.army.ents >= Client.maxArmySize then
-									client:dialog"Sorry, your party is full."
-								else
-									local totalPlayerEnts = client.armies:mapi(|army| #army.ents):sum()
-									if totalPlayerEnts >= Client.maxTeamSize then
-										client:dialog"Sorry, "..totalPlayerEnts.." is too many mouths to feed."
-									else
-										-- TODO don't just add the whole army
-										-- only add one ent
-										-- and then add items/gold if it's the last ent of the army
-										local oldArmy = ent.army
-										client.army:addEnt(ent)
-										-- all ents gone?
-										if #oldArmy.ents == 0 then
-											-- add items too
-											client.army:addArmy(oldArmy)
-										end
-									end
-								end
-							end
-
-							ent.wanderIdle = pushWanderIdle
-						end)
-					end,
-					army = Army{
-						affiliation = 'good',	-- TODO more affiliations than this, like teams
-						items = range(20):mapi(|| table.pickRandom(items)),
-					},
-				}
-			)
-		)
-		battleNPCs:insert(npc)
+		makeGoodNPC()
 	end
 end
 
@@ -167,24 +171,7 @@ scene_1.startClient = |:, client| do
 	--client.army:addItems(range(20):mapi(|| table.pickRandom(items)))
 	client.army:addItems(items)
 
-	-- debugging - testing multiple parties
-	-- this will fail if run twice
-	for _,ent in ipairs(battleNPCs) do
-		client.armies:insert(ent.army)
-		ent.army.client = client
-	end
-
-	local player = Player(
-		table(
-			charBaselineStats[math.random(1,14)],
-			{
-				standPos = self:findPos(),
-				dirIndex = math.random(0, 3),
-				army = client.army,
-				job = table.pickRandom(jobs),
-			}
-		):setmetatable(nil)
-	)
+	local player = makeGoodNPC()
 
 	--[[ test billboard text
 	fork(||do

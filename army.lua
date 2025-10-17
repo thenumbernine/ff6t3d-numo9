@@ -1,14 +1,20 @@
 Army = class()
 Army.gold = 0
 Army.init = |:,args|do
+	args ??= {}
 	self.items = table()
 	self.ents = table()
-	if args then
-		self.client = args.client
-		self.affiliation = args.affiliation
-		self.gold = args.gold
-		if args.items then self:addItems(args.items) end
+
+	self.client = args.client
+	
+	--local _ = self.client?.armies:insert(self)
+	if self.client then
+		self.client.armies:insert(self)
 	end
+	
+	self.affiliation = args.affiliation
+	self.gold = args.gold
+	if args.items then self:addItems(args.items) end
 end
 
 Army.addEnt = |:,ent|do
@@ -71,6 +77,9 @@ Army.removeItem = |:,item|do
 	return false
 end
 
+--[[
+TODO rename to 'mergeArmy' or something
+--]]
 Army.addArmy = |:,army|do
 	assert.ne(army, self)
 	for _,ent in ipairs(army.ents) do
