@@ -30,8 +30,8 @@ Stage.getBlock = |:, x, y, z|
 -- TODO defaults for oob blocks?
 Stage.getBlockType = |:, x, y, z| do
 	local block = self:getBlock(x, y, z)
-	if block & 0x7ffffff == 0x84e 	-- mesh & tex = billboard quad tree top
-	or block & 0x7ffffff == 0x3c4e	-- mesh & tex = plus-quad tree top
+	if block & 0x3ffffff == 0x84e 	-- mesh & tex = billboard quad tree top
+	or block & 0x3ffffff == 0x3c4e	-- mesh & tex = plus-quad tree top
 	then
 		return blockTypes.treeTop
 	end
@@ -49,7 +49,7 @@ Stage.getBlockSurfacePlane = |:, x, y, z| do
 		-- empty, use no plane
 		return
 	end
-	local meshIndex = (block >> 10) & 0x1ffff
+	local meshIndex = (block >> 10) & 0xffff
 	local rotZ = (block >> 26) & 3
 	local rotY = (block >> 28) & 3
 	local rotX = (block >> 30) & 1
