@@ -1,6 +1,10 @@
 useHardwareLighting = 1
 --useHardwareLighting = 0	-- for testing
 
+-- TODO but need to flip all spirites without culling them
+-- this does get 10%-20% more perf but hides a lot of sprites, haha maybe thats why.
+--poke(ramaddr'cullFace', 1)
+
 do
 	-- font fixed-width
 	-- TODO auto build this at cart load based on font[0] ?
