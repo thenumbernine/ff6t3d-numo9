@@ -62,6 +62,7 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 13 = well.  copy of 11, half high, 40% wider, and maybe with some wood boards set up for the bucket and crank.
 14 = half-tile high with half-tile in front that is stairs, then rounded on sides to extend over the unit bounds by 1/2 or so.
 15 = quad with 16x16 texcoords (like #2) but two of them along the x and y planes so their intersecting axis is along z. used for + trees.
+16 = cube like 0 but with no z- side.  good for occluding the bottom of your level.
 
 maybe make a ... cube like 0 except with no z- face.  great for optimizing bottom-borders where you never plan to see the bottom.
 either that or should I give all voxelmaps this flag, for which sides to occlude?
