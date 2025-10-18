@@ -150,15 +150,18 @@ xpcall(||do
 
 	Client.load = |:|do
 		local readfields 
+local fieldstack = table()
 		readfields = |fields, addr| do
 			local o = {}
 			for _,field in ipairs(fields) do
 				if field.count then
+fieldstack:insert(field.name)
 					local ar = table()
 					for i=0,field.count-1 do
 						ar:insert(readfields(field.fields, addr + field.ofs + i * field.size))
 					end
 					o[field.name] = ar
+fieldstack:remove()
 				elseif field.string then
 					o[field.name] = strcpy(addr + field.ofs, field.size)
 				elseif field.size == 1 then
@@ -173,6 +176,7 @@ xpcall(||do
 				else
 					trace('!!! WARNING idk how to handle '..tostring(field.name))
 				end
+trace('reading', fieldstack:concat'.'..'.'..field.name, o[field.name])
 			end
 			return o
 		end
@@ -202,7 +206,7 @@ xpcall(||do
 		for i,srcent in ipairs(o.ents) do
 			-- whats an indicator of the ent field existence?
 			if srcent.hpMax > 0 then
-				
+trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 				srcent.gender = BattleEnt.genders[1+srcent.gender]
 				srcent.job = jobs[1+srcent.job]
 				for _,field in ipairs(BattleEnt.equipFields) do
@@ -279,6 +283,8 @@ xpcall(||do
 		-- TODO offset for save file #
 		local addr = persistBlobAddr
 
+-- [===[ this is all for code generation of the load struct above
+
 		local structs = table()
 		local getofs = ||do
 			local last = structs:last()
@@ -335,23 +341,33 @@ xpcall(||do
 			}:concat', '
 			..'},')
 		end
+--]===]
+
 
 		local pushbyte = |x, name| do
+-- extra debugging, to validate what is being written
+trace('writing', addr-persistBlobAddr, name, x)
 			reportfield(name, 1)
 			poke(addr, x)
 			addr += 1
 		end
 		local pushword = |x, name| do
+-- extra debugging, to validate what is being written
+trace('writing', addr-persistBlobAddr, name, x)
 			reportfield(name, 2)
 			pokew(addr, x)
 			addr += 2
 		end
 		local pushlong = |x, name| do
+-- extra debugging, to validate what is being written
+trace('writing', addr-persistBlobAddr, name, x)
 			reportfield(name, 4)
 			pokel(addr, x)
 			addr += 4
 		end
 		local pushstring = |s, len, name| do
+-- extra debugging, to validate what is being written
+trace('writing', addr-persistBlobAddr, name, s)
 			reportfield(name, len, true)
 			-- TODO strcpy(addr, str) for copying from string to mem
 			for j=0,len-1 do
@@ -360,10 +376,14 @@ xpcall(||do
 			end
 		end
 		local pushitem = |item, name| do
-			local i = (table.find(items, item) or 0) - 1
+-- extra debugging, to validate what is being written
+trace('writing', addr-persistBlobAddr, name, item?.name)
+			local i = (table.findi(items, item) or 0) - 1
 			-- how many max items? 64k?
 			pushword(i, name)
 		end
+
+
 
 		pushword(currentSaveVer, 'version')
 
@@ -385,7 +405,7 @@ xpcall(||do
 				pushlong(ent.standPos.y, 'posy')
 				pushlong(ent.standPos.z, 'posz')
 				pushbyte(ent.dirIndex, 'dirIndex')
-				pushbyte((BattleEnt.genders:find(ent.gender) or 0) - 1, 'gender')
+				pushbyte((BattleEnt.genders:findi(ent.gender) or 0) - 1, 'gender')
 				pushbyte(ent.level, 'level')
 				pushword(ent.hp, 'hp')
 				pushword(ent.hpMax, 'hpMax')
@@ -412,12 +432,11 @@ xpcall(||do
 				end
 				-- job
 				-- max jobs? 64k?
-				-- does table.find work for non-integer keys?
-				local jobIndex = (table.find(jobs, self.job) or 0) - 1
+				local jobIndex = (table.findi(jobs, ent.job) or 0) - 1
 				pushword(jobIndex, 'job')
 				-- skills
 				for _,field in ipairs(BattleEnt.skillFields) do
-					local j = (table.find(skills, ent[field]) or 0) - 1
+					local j = (table.findi(skills, ent[field]) or 0) - 1
 					-- max skills 64k
 					pushword(j, field)
 				end
@@ -443,19 +462,19 @@ xpcall(||do
 					reportstructbegin('ents', Client.maxArmySize)
 					local ent = army.ents[j]
 					-- TODO why is it pushing 0 and not -1?
-					local findloc = allEnts:find(ent)
+					local findloc = allEnts:findi(ent)
 					local index = (findloc or 0) - 1
 					pushbyte(index, 'ent')
 					reportstructend('ents')
 				end
 				-- leader index in army
-				local index = (army.ents:find(army.leader) or 0) - 1
+				local index = (army.ents:findi(army.leader) or 0) - 1
 				pushbyte(index, 'leader')
 			end
 			reportstructend'armies'
 		end
 
-		local leadArmyIndex = (self.armies:find(self.army) or 0) - 1
+		local leadArmyIndex = (self.armies:findi(self.army) or 0) - 1
 		pushbyte(leadArmyIndex, 'leadArmy')
 
 		local player = self.player
