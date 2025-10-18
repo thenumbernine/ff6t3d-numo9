@@ -515,11 +515,13 @@ end
 		-- but because i flipped the coordinate system from left-hand to right-hand
 		-- now everything is mirrored
 		-- so to get left, we have to apply mirror to what is normal left
-		if not hflip then
-			spr(spriteIndex, 4 * spriteWidth / 16, -8 * spriteHeight / 16, spriteWidth, spriteHeight, nil, nil, nil, nil, -1 / 16, 1 / 16)
-		else
-			spr(spriteIndex, -4 * spriteWidth / 16, -8 * spriteHeight / 16, spriteWidth, spriteHeight, nil, nil, nil, nil, 1 / 16, 1 / 16)
-		end
+		spr(spriteIndex,
+			4 * spriteWidth / 16,
+			-8 * spriteHeight / 16,
+			spriteWidth, spriteHeight,
+			hflip and 1 or 0,
+			-1 / 16, 1 / 16
+		)
 		poke(ramaddr'paletteBlobIndex', 0)
 	else
 		-- let me know something is there ...

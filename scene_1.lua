@@ -200,7 +200,8 @@ end
 scene_1.drawBackground = |:, screenWidth, screenHeight| do
 	spr(
 		716 | (8 << 10),
-		0, 0, 20, 10, nil, nil, nil, nil,
+		0, 0, 20, 10,
+		0,
 		screenWidth / 160,
 		screenHeight / 80
 	)
