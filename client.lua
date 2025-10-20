@@ -1169,7 +1169,7 @@ Client.PlayerWindow.refresh = |:|do
 					pos = vec2(math.floor(ui.size.x / 2), 1),
 				},
 		},
-	}:append(#client.army.ents > 1 
+	}:append(#client.army.ents > 1
 		and {
 		{
 			text = 'New Party',
@@ -1547,6 +1547,18 @@ Client.update = |:|do
 	ent.lastpos:set(ent.pos:unpack())
 end
 
+-- TODO this is in numo9/rom.lua
+-- gotta think of a way of how to provide it to ramaddr / ramsize
+local lightMemSize = 0xA4
+local lightEnabledOffset = 0
+local lightRegionOffset = 2
+local lightAmbientColorOffset = 0xA
+local lightDiffuseColorOffset = 0xE
+local lightSpecularColorOffset = 0x12
+local lightDistAttenOffset = 0x18
+local lightViewMatOffset = 0x24
+local lightProjMatOffset = 0x64
+
 Client.render = |:|do
 	local view = self.view
 
@@ -1572,12 +1584,70 @@ Client.render = |:|do
 	end
 	view:setup()
 
-	-- TODO FIXME atm depth of field only works over allthe screen
+	--[[ TODO FIXME atm depth of field only works over allthe screen
 	--poke(ramaddr'useDepthOfField', 1)
 	local addr = ramaddr'depthOfFieldPos'
 	pokef(addr, view.center.x)
 	pokef(addr+4, view.center.y)
 	pokef(addr+8, view.center.z)
+	--]]
+
+	local lightAddr = ramaddr'lights'
+	local maxLights = (ramaddr'ssaoSampleRadius' - lightAddr) / lightMemSize	-- TODO match RAM somehow, or use blobs'light' size TODO
+	assert.eq((ramaddr'ssaoSampleRadius' - lightAddr) % lightMemSize, 0)
+	assert.eq(lightAddr + maxLights * lightMemSize, ramaddr'ssaoSampleRadius')
+	-- [[ first step into multiple lights ... setting one to be a frustum at the entity's pos, pointing forward...
+	pokew(ramaddr'numLights', 6)	-- how many lights to use (must be less than max lights, which is hard coded to the ram size ... tell user somehow ... offsetof struct after lights?  or make it a 'light' blob?
+	if clientEnt then
+		for lightIndex=0,5 do
+			local znear, zfar = .01, 10	-- light znear/zfar
+
+			-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?
+			matpush(2)
+			matpush(1)	-- push the view mat
+			matident(2)
+			matfrustum(-znear, znear, -znear, znear, znear, zfar)
+			matident(1)
+			if lightIndex < 4 then
+				matrot(-math.rad(90), 1, 0, 0, 1)	-- I guess initial view angle is straight down ...
+				matrot(-math.rad((clientEnt.dirIndex + lightIndex) * 90 - 90), 0, 0, 1, 1)
+			elseif lightIndex == 4 then	-- down
+				-- init dir is down
+			elseif lightIndex == 5 then	-- up
+				matrot(-math.rad(180), 1, 0, 0, 1)
+			end
+			mattrans(-clientEnt.pos.x, -clientEnt.pos.y, -(clientEnt.pos.z + 1), 1)
+
+			poke(lightAddr + lightEnabledOffset, 1)	-- light is enabled
+
+			memcpy(lightAddr + lightViewMatOffset, ramaddr'viewMat', 64)	-- matrix #1
+			memcpy(lightAddr + lightProjMatOffset, ramaddr'projMat', 64)	-- matrix #2
+
+			poke(lightAddr + lightAmbientColorOffset, .4 * 255)
+			poke(lightAddr + lightAmbientColorOffset+1, .3 * 255)
+			poke(lightAddr + lightAmbientColorOffset+2, .2 * 255)
+			poke(lightAddr + lightDiffuseColorOffset, 255)
+			poke(lightAddr + lightDiffuseColorOffset+1, 255)
+			poke(lightAddr + lightDiffuseColorOffset+2, 255)
+			poke(lightAddr + lightSpecularColorOffset, .6 * 255)
+			poke(lightAddr + lightSpecularColorOffset+1, .5 * 255)
+			poke(lightAddr + lightSpecularColorOffset+2, .4 * 255)
+			poke(lightAddr + lightSpecularColorOffset+3, 30)
+			pokef(lightAddr + lightDistAttenOffset, 0)
+			pokef(lightAddr + lightDistAttenOffset+4, 0)
+			pokef(lightAddr + lightDistAttenOffset+8, .01)	-- quadratic attenuation
+
+			-- subimage/viewport on the lightmap
+			pokew(lightAddr + lightRegionOffset, 128 * lightIndex)
+			pokew(lightAddr + lightRegionOffset+2, 0)
+			pokew(lightAddr + lightRegionOffset+4, 128)
+			pokew(lightAddr + lightRegionOffset+6, 128)
+			lightAddr += lightMemSize
+			matpop(1)
+			matpop(2)
+		end
+	end
+	--]]
 
 	--[[ floor?
 	tilemap(0, 0, 32, 32, 0, 0, 0, true, 8)
