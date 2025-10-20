@@ -5,6 +5,15 @@ useHardwareLighting = 1
 -- this does get 10%-20% more perf but hides a lot of sprites, haha maybe thats why.
 --poke(ramaddr'cullFace', 1)
 
+-- TODO FIXME atm depth of field only works over allthe screen
+poke(ramaddr'useDepthOfField', 0)
+do
+	local addr = ramaddr'depthOfFieldAtten'
+	pokef(addr, 0)		-- const
+	pokef(addr+4, 1)	-- linear
+	pokef(addr+8, 0)	-- quadratic
+end
+
 do
 	-- font fixed-width
 	-- TODO auto build this at cart load based on font[0] ?
@@ -90,7 +99,7 @@ colors = {
 colors.healsHP = colors.lightGreen
 colors.healsMP = colors.lightBlue
 colors.damageHP = colors.white
-colors.damageMP = colors.lightPurple 
+colors.damageMP = colors.lightPurple
 
 dirNameForIndex = table{
 	[0] = 'right',
@@ -264,7 +273,7 @@ onconnect=|connID|do
 	-- don't do cutscenes until you 'start game' or 'load game' from the menu
 	fork(||do
 		flip()
-		
+
 		-- start the client in main menu system
 
 		Window{
@@ -310,7 +319,7 @@ draw() is run serverside, per-connection.
 --]]
 draw=|connID, ...|do
 
-	-- resize ui 
+	-- resize ui
 	-- fun fact, server handles rendering and streams down commands to render
 	-- so the ui needs update once here
 	-- it also means for native mode the clients native wont necessarily match the servers native

@@ -1572,6 +1572,13 @@ Client.render = |:|do
 	end
 	view:setup()
 
+	-- TODO FIXME atm depth of field only works over allthe screen
+	--poke(ramaddr'useDepthOfField', 1)
+	local addr = ramaddr'depthOfFieldPos'
+	pokef(addr, view.center.x)
+	pokef(addr+4, view.center.y)
+	pokef(addr+8, view.center.z)
+
 	--[[ floor?
 	tilemap(0, 0, 32, 32, 0, 0, 0, true, 8)
 	--]]
@@ -1589,6 +1596,9 @@ Client.render = |:|do
 
 	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
 	poke(ramaddr'useHardwareLighting', 0)
+
+	-- TODO FIXME atm depth of field only works over allthe screen
+	--poke(ramaddr'useDepthOfField', 0)
 
 	for _,particle in ipairs(particles) do
 		particle:draw(view)
