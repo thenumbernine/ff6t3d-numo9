@@ -1573,7 +1573,7 @@ Client.render = |:|do
 	view:setup()
 
 	--[[ floor?
-	map(0, 0, 32, 32, 0, 0, 0, true, 8)
+	tilemap(0, 0, 32, 32, 0, 0, 0, true, 8)
 	--]]
 	-- [[
 	if not hideVoxelMap then

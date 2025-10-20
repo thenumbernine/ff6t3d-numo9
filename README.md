@@ -174,3 +174,6 @@ TODO:
 - when an enemy dies, when the battle ends, it gets right back up.  but stays dead but standing. smh.
 
 - affiliation to player?
+
+- fix load ff6t3d files
+
