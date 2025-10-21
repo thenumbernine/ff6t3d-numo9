@@ -23,10 +23,10 @@ View.setup=|:|do
 	local screenWidth, screenHeight = getScreenSize()
 	local ar = screenWidth / screenHeight
 
-	local fwdx = math.cos(math.rad(self.angle))
-	local fwdy = math.sin(math.rad(self.angle))
-	local viewX = self.center.x - self.dist * fwdx
-	local viewY = self.center.y - self.dist * fwdy
+	self.fwdx = math.cos(math.rad(self.angle))
+	self.fwdy = math.sin(math.rad(self.angle))
+	local viewX = self.center.x - self.dist * self.fwdx
+	local viewY = self.center.y - self.dist * self.fwdy
 	local viewZ = self.center.z + self.alt
 	matident()
 	matident(1)

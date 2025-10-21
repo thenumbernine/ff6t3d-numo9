@@ -1593,11 +1593,15 @@ Client.render = |:|do
 	--]]
 
 	local lightAddr = ramaddr'lights'
-	local maxLights = (ramaddr'ssaoSampleRadius' - lightAddr) / lightMemSize	-- TODO match RAM somehow, or use blobs'light' size TODO
-	assert.eq((ramaddr'ssaoSampleRadius' - lightAddr) % lightMemSize, 0)
-	assert.eq(lightAddr + maxLights * lightMemSize, ramaddr'ssaoSampleRadius')
+	local lightAddrEnd = ramaddr'depthOfFieldPos'	-- the field after 'lights'
+	local maxLights = (lightAddrEnd - lightAddr) / lightMemSize	-- TODO match RAM somehow, or use blobs'light' size TODO
+	assert.eq((lightAddrEnd - lightAddr) % lightMemSize, 0, 'lightAddr block not aligned to light size')
+	assert.eq(lightAddr + maxLights * lightMemSize, lightAddrEnd)
 	-- [[ first step into multiple lights ... setting one to be a frustum at the entity's pos, pointing forward...
 	pokew(ramaddr'numLights', 6)	-- how many lights to use (must be less than max lights, which is hard coded to the ram size ... tell user somehow ... offsetof struct after lights?  or make it a 'light' blob?
+	poke(ramaddr'lightAmbientColor', .4 * 255)
+	poke(ramaddr'lightAmbientColor'+1, .3 * 255)
+	poke(ramaddr'lightAmbientColor'+2, .2 * 255)
 	if clientEnt then
 		for lightIndex=0,5 do
 			local znear, zfar = .01, 10	-- light znear/zfar
@@ -1616,7 +1620,7 @@ Client.render = |:|do
 			elseif lightIndex == 5 then	-- up
 				matrot(-math.rad(180), 1, 0, 0, 1)
 			end
-			mattrans(-clientEnt.pos.x, -clientEnt.pos.y, -(clientEnt.pos.z + 1), 1)
+			mattrans(-(clientEnt.pos.x - view.fwdx), -(clientEnt.pos.y - view.fwdy), -(clientEnt.pos.z + 1), 1)
 
 			poke(lightAddr + lightEnabledOffset, 1)	-- light is enabled
 
@@ -1633,7 +1637,7 @@ Client.render = |:|do
 			poke(lightAddr + lightSpecularColorOffset+1, .5 * 255)
 			poke(lightAddr + lightSpecularColorOffset+2, .4 * 255)
 			poke(lightAddr + lightSpecularColorOffset+3, 30)
-			pokef(lightAddr + lightDistAttenOffset, 0)
+			pokef(lightAddr + lightDistAttenOffset, .7)
 			pokef(lightAddr + lightDistAttenOffset+4, 0)
 			pokef(lightAddr + lightDistAttenOffset+8, .01)	-- quadratic attenuation
 

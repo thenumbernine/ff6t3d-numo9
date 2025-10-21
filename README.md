@@ -157,7 +157,8 @@ TODO:
 - need a way to run from battles (by moving to border and rolling/begging to leave?)
 - need bigger battle areas?
 
-
+- oh yeah all the angles are off by 90 because angle=0 corresponds to x+ (like it always does everywhere)
+	- but I coded the view angle to by angle=0 defaults to y+ = fwd (like with the fantasy console, except with y not flipped so y+ is up, as it is in OpenGL)
 
 - I coded up target selection for unit choose when more than one unit is on a tile ... but havent tested it ...
 
