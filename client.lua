@@ -943,7 +943,7 @@ Client.ChooseEquipItemWindow.init = |:, args| do
 					self.army:addItem(ent[equipField])
 					ent:setEquip(equipField, nil)
 
-					self.army:removeItem(item)
+					self.army.player:removeItem(item)
 					ent:setEquip(equipField, item)
 
 					equipFieldWindow:refresh()
@@ -995,7 +995,7 @@ Client.DropItemWindow.refresh = |:|do
 	self:setLines(self.army.player.backpack:mapi(|entry,i,t| {
 			text = entry.item.name..' x'..entry.count,
 			onSelect = || do
-				ent.army:removeItem(item)
+				ent.army.player:removeItem(item)
 				self:refresh()
 			end,
 		}
@@ -1568,7 +1568,7 @@ Client.render = |:|do
 
 	local clientEnt = self.army.currentEnt or self.army.leader
 	if clientEnt then
-		view.center:set(clientEnt.pos)
+		view.destCenter:set(clientEnt.pos)
 	end
 	view:setup()
 
@@ -1622,16 +1622,25 @@ Client.render = |:|do
 		if ent.army
 		and ent.army.client
 		then
-			makeSpotLight(
-				-- pos
-				ent.pos.x - 2 * view.fwdx,
-				ent.pos.y - 2 * view.fwdy,
-				ent.pos.z + 1,
-				view.angle - 90,	-- yaw angle
-				-30,				-- pitch angle
-				60,					-- spotlight outer angle & frustum FOV angle
-				30					-- spotlight inner angle
-			)
+			if self.useTorch == 2 then
+				makeSpotLight(
+					-- pos
+					ent.pos.x - 2 * view.fwdx,
+					ent.pos.y - 2 * view.fwdy,
+					ent.pos.z + 2,
+					view.angle - 90,	-- yaw angle
+					-60,				-- pitch angle
+					60,					-- spotlight outer angle & frustum FOV angle
+					20					-- spotlight inner angle
+				)
+			else -- 1
+				makePointLight(
+					-- pos
+					ent.pos.x - view.fwdx,
+					ent.pos.y - view.fwdy,
+					ent.pos.z + 1
+				)
+			end
 		end
 		--]]
 	end

@@ -26,6 +26,8 @@ local makeGoodNPC = |client|do
 		table(
 			charBaselineStats[math.random(1,14)],
 			{
+				level = 10,
+				exp = table.sub(expForLevelUp, 1, 10):sum(),
 				standPos = findPos(),
 				wanderIdle = true,
 				dirIndex = math.random(0, 3),
@@ -150,6 +152,9 @@ scene_1.start = |:| do
 					-- as a spell? in one of the magic skills?
 					-- hmm
 
+					level = 10,
+					exp = table.sub(expForLevelUp, 1, 10):sum(),
+
 					standPos = findPos(),
 					dirIndex = math.random(0, 3),
 					army = Army{
@@ -182,34 +187,15 @@ end
 scene_1.startClient = |:, client| do
 	client.canTurnCamera = true
 	client.canControlLeader = true
-	--client.useTorch = 1	-- point light around player
-	client.useTorch = 2	-- spot light on player
+	client.useTorch = 1	-- point light around player
+	--client.useTorch = 2	-- spot light on player
 
 	--client.army:addItems(range(20):mapi(|| table.pickRandom(items)))
 	client.player:addItems(items)
 
 	local npc = makeGoodNPC()
 	client.army:mergeArmy(npc.army)
-
-	--[[ test billboard text
-	fork(||do
-		local lastTime = time() // 1
-		while true do
-			flip()
-			local thisTime = time() // 1
-			if thisTime ~= lastTime then
-				lastTime = thisTime
-				TextObj{
-					text = 'testing',
-					pos = npc.pos,
-				}
-			end
-		end
-	end)
---]]
-
 	assert.eq(npc, npc.army.leader)
-trace('created player with sprite', npc.anim.name)
 end
 
 -- TODO superclass? since scene_2 uses this too

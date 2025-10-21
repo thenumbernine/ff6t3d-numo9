@@ -176,6 +176,8 @@ TODO:
 
 - affiliation to player?
 
-- fix load ff6t3d files
+- fix load files
+
+- start with some levels and MP
 
 - make battle menu disable while actions are going on ... or else itll let you fight twice.

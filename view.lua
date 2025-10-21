@@ -9,16 +9,21 @@ View.init=|:|do
 	self.angle = 90
 	self.destAngle = self.angle
 	self.center = vec3()
+	self.destCenter = vec3()
 end
 
 View.setup=|:|do
 	local deltaAngle = self.destAngle - self.angle
 	if math.abs(deltaAngle) > 1 then
-		self.angle += deltaAngle * .1
+		self.angle += .1 * deltaAngle
 	else
 		self.destAngle %= 360
 		self.angle = self.destAngle
 	end
+
+	self.center.x += .5 * (self.destCenter.x - self.center.x)
+	self.center.y += .5 * (self.destCenter.y - self.center.y)
+	self.center.z += .5 * (self.destCenter.z - self.center.z)
 
 	local screenWidth, screenHeight = getScreenSize()
 	local ar = screenWidth / screenHeight

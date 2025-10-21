@@ -86,15 +86,15 @@ makeSunLight = ||do
 	local lightAddr, lx, ly, lw, lh = newLight(lightmapWithInSubRegions, lightmapHeightInSubRegions)
 
 	-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?
-	matpush(2)
-	matpush(1)	-- push the view mat
+	matpush(projMatrixIndex)
+	matpush(viewMatrixIndex)	-- push the view mat
 
-	matident(2)
-	local znear, zfar = -4, 64
+	matident(projMatrixIndex)
 	local orthoSize = .5 * stage.size:len()	-- max diagonal
+	local znear, zfar = -4, 2 * orthoSize
 	matortho(-orthoSize, orthoSize, -orthoSize, orthoSize, znear, zfar)	-- projMatrixIndex by default
 
-	matident(1)
+	matident(viewMatrixIndex)
 	-- negative rotation because inverse for view transform
 	-- angle starts looking down i.e. towards z- (cuz opengl)
 	-- tilting up 45 degrees means its still tilted at a pitch down of 45 degrees.
@@ -110,9 +110,9 @@ makeSunLight = ||do
 	-- this would provide better directional lights (set w=0)
 	--  but would mean more redundant variables for the cart programmer to correlate.
 	mattrans(
-		-(.5 * stage.size.x - 32 * fwdx),
-		-(.5 * stage.size.y - 32 * fwdy),
-		-(.5 * stage.size.z - 32 * fwdz),
+		-(.5 * stage.size.x - orthoSize * fwdx),
+		-(.5 * stage.size.y - orthoSize * fwdy),
+		-(.5 * stage.size.z - orthoSize * fwdz),
 		viewMatrixIndex)
 
 	poke(lightAddr + lightEnabledOffset, 1)	-- light is enabled
@@ -120,8 +120,8 @@ makeSunLight = ||do
 	memcpy(lightAddr + lightViewMatOffset, ramaddr'viewMat', 64)	-- matrix #1
 	memcpy(lightAddr + lightProjMatOffset, ramaddr'projMat', 64)	-- matrix #2
 
-	matpop(1)
-	matpop(2)
+	matpop(viewMatrixIndex)
+	matpop(projMatrixIndex)
 
 	-- is per-light ambient color dumb?
 	pokef(lightAddr + lightAmbientColorOffset, 0)
@@ -137,8 +137,8 @@ makeSunLight = ||do
 	pokef(lightAddr + lightDistAttenOffset, 1)	-- constant / global attenuation
 	pokef(lightAddr + lightDistAttenOffset+4, 0)
 	pokef(lightAddr + lightDistAttenOffset+8, 0)
-	pokef(lightAddr + lightCosAngleRangeOffset, 1)
-	pokef(lightAddr + lightCosAngleRangeOffset+4, 2)		-- don't set equal so we don't get divide-by-zero
+	pokef(lightAddr + lightCosAngleRangeOffset, -2)	-- set cos angle range to [-2,-1] so all values map to 1
+	pokef(lightAddr + lightCosAngleRangeOffset+4, -1)
 
 	-- subimage/viewport on the lightmap
 	pokew(lightAddr + lightRegionOffset, lx)
@@ -149,30 +149,35 @@ end
 
 -- TODO spotlight angle attenuation (min/max angle)
 makePointLight = |x,y,z|do
-	matpush(2)	-- push proj mat
-	matpush(1)	-- push view mat
+	matpush(projMatrixIndex)	-- push proj mat
+	matpush(viewMatrixIndex)	-- push view mat
 	-- set up a torch point light at the player
 	-- TODO lightmap block allocation system ...
 	for lightIndex=0,5 do
 		local lightAddr, lx, ly, lw, lh = newLight()
 		-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?
 
-		matident(2)
+		poke(lightAddr + lightEnabledOffset, 1)	-- light is enabled
+		-- subimage/viewport on the lightmap
+		pokew(lightAddr + lightRegionOffset, lx)
+		pokew(lightAddr + lightRegionOffset+2, ly)
+		pokew(lightAddr + lightRegionOffset+4, lw)
+		pokew(lightAddr + lightRegionOffset+6, lh)
+
+		matident(projMatrixIndex)
 		local znear, zfar = .01, 10	-- light znear/zfar
 		matfrustum(-znear, znear, -znear, znear, znear, zfar)	-- projMatrixIndex by default
 
-		matident(1)
+		matident(viewMatrixIndex)
 		if lightIndex < 4 then
 			matrot(-math.rad(90), 1, 0, 0, viewMatrixIndex)	-- initial view angle is straight down ...
-			matrot(-math.rad(lightIndex * 90 - 90), 0, 0, 1, viewMatrixIndex)
+			matrot(-math.rad(lightIndex * 90), 0, 0, 1, viewMatrixIndex)
 		elseif lightIndex == 4 then	-- down
 			-- init dir is down
 		elseif lightIndex == 5 then	-- up
 			matrot(-math.rad(180), 1, 0, 0, viewMatrixIndex)
 		end
 		mattrans(-x, -y, -z, viewMatrixIndex)
-
-		poke(lightAddr + lightEnabledOffset, 1)	-- light is enabled
 
 		memcpy(lightAddr + lightViewMatOffset, ramaddr'viewMat', 64)	-- matrix #1
 		memcpy(lightAddr + lightProjMatOffset, ramaddr'projMat', 64)	-- matrix #2
@@ -190,18 +195,11 @@ makePointLight = |x,y,z|do
 		pokef(lightAddr + lightDistAttenOffset, .7)
 		pokef(lightAddr + lightDistAttenOffset+4, 0)
 		pokef(lightAddr + lightDistAttenOffset+8, .01)	-- quadratic attenuation
-		pokef(lightAddr + lightCosAngleRangeOffset, 1)
-		pokef(lightAddr + lightCosAngleRangeOffset+4, 2)		-- don't set equal so we don't get divide-by-zero
-
-		-- subimage/viewport on the lightmap
-		pokew(lightAddr + lightRegionOffset, lx)
-		pokew(lightAddr + lightRegionOffset+2, ly)
-		pokew(lightAddr + lightRegionOffset+4, lw)
-		pokew(lightAddr + lightRegionOffset+6, lh)
-		lightAddr += lightStructSize
+		pokef(lightAddr + lightCosAngleRangeOffset, -2)
+		pokef(lightAddr + lightCosAngleRangeOffset+4, -1)		-- don't set equal so we don't get divide-by-zero
 	end
-	matpop(1)	-- pop view mat
-	matpop(2)	-- pop proj mat
+	matpop(viewMatrixIndex)	-- pop view mat
+	matpop(projMatrixIndex)	-- pop proj mat
 end
 
 -- TODO spotlight angle attenuation (min/max angle)
@@ -211,10 +209,10 @@ makeSpotLight = |x,y,z, yawAngle, pitchAngle, spotOuterAngle, spotInnerAngle|do
 	local lightAddr, lx, ly, lw, lh = newLight()
 
 	-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?
-	matpush(2)
-	matpush(1)	-- push the view mat
+	matpush(projMatrixIndex)
+	matpush(viewMatrixIndex)	-- push the view mat
 
-	matident(2)
+	matident(projMatrixIndex)
 	local tanHalfFov = math.tan(math.rad(spotOuterAngle))
 	local znear, zfar = .01, 10	-- light znear/zfar
 	matfrustum(
@@ -224,7 +222,7 @@ makeSpotLight = |x,y,z, yawAngle, pitchAngle, spotOuterAngle, spotInnerAngle|do
 		tanHalfFov * znear,
 		znear, zfar)	-- projMatrixIndex by default
 
-	matident(1)
+	matident(viewMatrixIndex)
 	matrot(-math.rad(90 + pitchAngle), 1, 0, 0, viewMatrixIndex)	-- initial view angle is straight down ...
 	matrot(-math.rad(yawAngle), 0, 0, 1, viewMatrixIndex)
 
@@ -235,8 +233,8 @@ makeSpotLight = |x,y,z, yawAngle, pitchAngle, spotOuterAngle, spotInnerAngle|do
 	memcpy(lightAddr + lightViewMatOffset, ramaddr'viewMat', 64)	-- matrix #1
 	memcpy(lightAddr + lightProjMatOffset, ramaddr'projMat', 64)	-- matrix #2
 
-	matpop(1)
-	matpop(2)
+	matpop(viewMatrixIndex)
+	matpop(projMatrixIndex)
 
 	pokef(lightAddr + lightAmbientColorOffset, .4)
 	pokef(lightAddr + lightAmbientColorOffset+4, .3)
@@ -266,8 +264,6 @@ makeSpotLight = |x,y,z, yawAngle, pitchAngle, spotOuterAngle, spotInnerAngle|do
 	pokew(lightAddr + lightRegionOffset+2, ly)
 	pokew(lightAddr + lightRegionOffset+4, lw)
 	pokew(lightAddr + lightRegionOffset+6, lh)
-
-	--lightAddr += lightStructSize
 end
 
 lights_beginFrame = ||do

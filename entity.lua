@@ -287,14 +287,14 @@ Entity.setDead = |:,dead|do
 		for _,equip in ipairs(self.equipFields) do
 			local item = self[equip]
 			if item then
-				self.army:removeItem(item)
+				self.army.player:removeItem(item)
 				t:addItem(item)
 			end
 		end
 		if lastToDie then
 			for i=#self.army.player.items,1,-1 do
 				local item = self.army.player.items[i]
-				self.army:removeItem(item)
+				self.army.player:removeItem(item)
 				t:addItem(item)
 			end
 		end

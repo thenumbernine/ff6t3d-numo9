@@ -587,7 +587,7 @@ skills = table{
 			-- assert the item is there?
 			local item = args.subskill.item
 
-			if args.ent.army:removeItem(item) then
+			if args.ent.army.player:removeItem(item) then
 				args.battle:useItemOnTile(args.ent, item, args.tile)
 			else
 				print("in battle tried to remove an item we didn't have: "..tostring(args.subskill?.name))
