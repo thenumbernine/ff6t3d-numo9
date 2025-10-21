@@ -92,11 +92,11 @@ scene_1.start = |:| do
 	-- TODO instead of a global, have main collect stages , create and destroy as clients request them.
 
 	--stage = Stage{index=0}	-- sabin's house
-	--stage = Stage{index=1}		-- thamasa
+	stage = Stage{index=1}		-- thamasa
 	--stage = Stage{index=2}	-- orbonne
 	--stage = Stage{index=3}	-- world
 	--stage = Stage{index=4}	-- figaro castle library
-	stage = Stage{index=6, sheet=10, palette=2}	-- narshe
+	--stage = Stage{index=6, sheet=10, palette=2}	-- narshe
 	--[[ world map
 	stage = Stage{index=5, sheet=9, palette=1}
 	useHardwareLighting=0
@@ -114,6 +114,11 @@ scene_1.start = |:| do
 	stage:rotateVoxelsX()
 	--]]
 	stage:buildCanStand()
+
+	-- daytime?
+	makeSunLight()
+	-- night time?
+	--client.useTorch = true
 
 	for i=1,monsterCount do
 		local monsterIndex = math.random(0, #monsterStats-1)	-- 0-based

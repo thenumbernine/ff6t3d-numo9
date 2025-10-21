@@ -209,6 +209,7 @@ end
 --#include anim.lua
 --#include voxelplanes.lua
 --#include stage.lua
+--#include lights.lua
 --#include battle.lua
 --#include entity.lua
 --#include army.lua

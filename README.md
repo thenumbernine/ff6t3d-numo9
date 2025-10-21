@@ -178,3 +178,4 @@ TODO:
 
 - fix load ff6t3d files
 
+- make battle menu disable while actions are going on ... or else itll let you fight twice.
