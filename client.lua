@@ -1580,6 +1580,9 @@ Client.render = |:|do
 	pokef(addr+8, view.center.z)
 	--]]
 
+	lights_beginFrame()
+
+--[[ light on main player only
 	if self.useTorch == 2 then
 		makeSpotLight(
 			-- pos
@@ -1599,6 +1602,7 @@ Client.render = |:|do
 			clientEnt.pos.z + 1
 		)
 	end
+--]]
 
 	--[[ floor?
 	tilemap(0, 0, 32, 32, 0, 0, 0, true, 8)
@@ -1613,10 +1617,29 @@ Client.render = |:|do
 
 	for _,ent in ipairs(ents) do
 		ent:draw(self)
+
+		-- [[ spotlight on any ent you have
+		if ent.army
+		and ent.army.client
+		then
+			makeSpotLight(
+				-- pos
+				ent.pos.x - 2 * view.fwdx,
+				ent.pos.y - 2 * view.fwdy,
+				ent.pos.z + 1,
+				view.angle - 90,	-- yaw angle
+				-30,				-- pitch angle
+				60,					-- spotlight outer angle & frustum FOV angle
+				30					-- spotlight inner angle
+			)
+		end
+		--]]
 	end
 
 	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
 	poke(ramaddr'useHardwareLighting', 0)
+
+	lights_endFrame()
 
 	-- TODO FIXME atm depth of field only works over allthe screen
 	--poke(ramaddr'useDepthOfField', 0)

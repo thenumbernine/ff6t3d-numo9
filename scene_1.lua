@@ -116,9 +116,17 @@ scene_1.start = |:| do
 	--]]
 	stage:buildCanStand()
 
-	-- daytime?
-	--makeSunLight()
-	-- night time?  below in startClient, set useTorch
+	--[[ daytime?
+	makeSunLight()
+	pokef(ramaddr'lightAmbientColor', .6)
+	pokef(ramaddr'lightAmbientColor'+4, .5)
+	pokef(ramaddr'lightAmbientColor'+8, .4)
+	--]]
+	-- [[ night time?  below in startClient, set useTorch
+	pokef(ramaddr'lightAmbientColor', .4)
+	pokef(ramaddr'lightAmbientColor'+4, .3)
+	pokef(ramaddr'lightAmbientColor'+8, .2)
+	--]]
 
 	for i=1,monsterCount do
 		local monsterIndex = math.random(0, #monsterStats-1)	-- 0-based

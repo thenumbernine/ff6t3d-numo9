@@ -4,7 +4,7 @@ projMatrixIndex = 2
 
 -- TODO this is in numo9/rom.lua
 -- gotta think of a way of how to provide it to ramaddr / ramsize
-local lightMemSize = 0xc8
+local lightStructSize = 0xc8
 local lightEnabledOffset = 0x00 -- size=0x01 type=unsigned char
 local lightRegionOffset = 0x02 -- size=0x08 type=unsigned short [4]
 local lightAmbientColorOffset = 0x0c -- size=0x0c type=float [3]
@@ -24,18 +24,66 @@ local lightmapHeight = peekw(ramaddr'lightmapHeight')
 
 local lightsAddr = ramaddr'lights'
 local lightAddrEnd = ramaddr'depthOfFieldPos'	-- the field after 'lights'
-local maxLights = (lightAddrEnd - lightsAddr) / lightMemSize	-- TODO match RAM somehow, or use blobs'light' size TODO
-assert.eq((lightAddrEnd - lightsAddr) % lightMemSize, 0, 'lightsAddr block not aligned to light size')
-assert.eq(lightsAddr + maxLights * lightMemSize, lightAddrEnd)
+local maxLights = (lightAddrEnd - lightsAddr) / lightStructSize	-- TODO match RAM somehow, or use blobs'light' size TODO
+assert.eq((lightAddrEnd - lightsAddr) % lightStructSize, 0, 'lightsAddr block not aligned to light size')
+assert.eq(lightsAddr + maxLights * lightStructSize, lightAddrEnd)
+
+-- how many lights to use
+-- must be less than max lights,
+--  which is hard coded to the ram size ...
+-- tell user somehow ... offsetof struct after lights?
+--  or make it a 'light' blob?
+local numLightsAddr = ramaddr'numLights'
+numLights = 0
+
+local lightSubSize = 128	-- 128 x 128 subregions in our uber-lightmap
+local lightmapWidthInSubRegions = math.floor(lightmapWidth / lightSubSize)
+local lightmapHeightInSubRegions = math.floor(lightmapHeight / lightSubSize)
+local lightmapRegionCurX, lightmapRegionCurY
+
+-- make sure we use no more than we have subregion room for
+do
+	local maxLightSubRegions = lightmapWidthInSubRegions * lightmapHeightInSubRegions
+	if maxLights > maxLightSubRegions then
+		trace('!!! mem maxLights is '..maxLights..' but subregion only has room for '..maxLightSubRegions)
+		maxLights = maxLightSubRegions
+	end
+end
+
+-- w,h = width and height in our subregion units (128x128)
+-- current allocation scheme is intentionally poor.
+-- it's made for 1x1 unit subregions.
+--  it'll just inc by x, then if it overflows it'll increment y
+-- so if you do this on w,h > 1 (like the skylight) then don't expect it to work for any more lights than this.
+local newLight = |w,h|do
+	if numLights >= maxLights then
+		trace'!!! light overflow'
+		return
+	end
+
+	w = w or 1
+	h = h or 1
+	local lightAddr = lightsAddr + numLights * lightStructSize
+	numLights += 1
+	local x = lightmapRegionCurX
+	local y = lightmapRegionCurY
+	lightmapRegionCurX += w
+	if lightmapRegionCurX >= lightmapWidthInSubRegions then
+		lightmapRegionCurX = 0
+		lightmapRegionCurY += h
+	end
+	return lightAddr,
+		x * lightSubSize,
+		y * lightSubSize,
+		w * lightSubSize,
+		h * lightSubSize
+end
 
 -- for now, one giant map
 -- TODO eventually make it use a bunch of 128x128 blocks like point lights below do
 -- for now this will overwrite any dir lights (or vice versa)
 makeSunLight = ||do
-	pokew(ramaddr'numLights', 1)
-	pokef(ramaddr'lightAmbientColor', .6)
-	pokef(ramaddr'lightAmbientColor'+4, .5)
-	pokef(ramaddr'lightAmbientColor'+8, .4)
+	local lightAddr, lx, ly, lw, lh = newLight(lightmapWithInSubRegions, lightmapHeightInSubRegions)
 
 	-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?
 	matpush(2)
@@ -43,9 +91,9 @@ makeSunLight = ||do
 
 	matident(2)
 	local znear, zfar = -4, 64
-	local orthoSize = .5 * stage.size:len()	-- max diagonal 
+	local orthoSize = .5 * stage.size:len()	-- max diagonal
 	matortho(-orthoSize, orthoSize, -orthoSize, orthoSize, znear, zfar)	-- projMatrixIndex by default
-	
+
 	matident(1)
 	-- negative rotation because inverse for view transform
 	-- angle starts looking down i.e. towards z- (cuz opengl)
@@ -59,7 +107,7 @@ makeSunLight = ||do
 	-- position the light a way from the center.
 	-- ortho can do +- z ranges, but the light calcs still look at light view mat pos
 	-- a TODO could be using a lightpos vec4 instead of calculating it from the light view matrix
-	-- this would provide better directional lights (set w=0) 
+	-- this would provide better directional lights (set w=0)
 	--  but would mean more redundant variables for the cart programmer to correlate.
 	mattrans(
 		-(.5 * stage.size.x - 32 * fwdx),
@@ -67,7 +115,6 @@ makeSunLight = ||do
 		-(.5 * stage.size.z - 32 * fwdz),
 		viewMatrixIndex)
 
-	local lightAddr = lightsAddr
 	poke(lightAddr + lightEnabledOffset, 1)	-- light is enabled
 
 	memcpy(lightAddr + lightViewMatOffset, ramaddr'viewMat', 64)	-- matrix #1
@@ -94,25 +141,21 @@ makeSunLight = ||do
 	pokef(lightAddr + lightCosAngleRangeOffset+4, 2)		-- don't set equal so we don't get divide-by-zero
 
 	-- subimage/viewport on the lightmap
-	pokew(lightAddr + lightRegionOffset, 0)
-	pokew(lightAddr + lightRegionOffset+2, 0)
-	pokew(lightAddr + lightRegionOffset+4, lightmapWidth)
-	pokew(lightAddr + lightRegionOffset+6, lightmapHeight)
+	pokew(lightAddr + lightRegionOffset, lx)
+	pokew(lightAddr + lightRegionOffset+2, ly)
+	pokew(lightAddr + lightRegionOffset+4, lw)
+	pokew(lightAddr + lightRegionOffset+6, lh)
 end
 
 -- TODO spotlight angle attenuation (min/max angle)
 makePointLight = |x,y,z|do
+	matpush(2)	-- push proj mat
+	matpush(1)	-- push view mat
 	-- set up a torch point light at the player
 	-- TODO lightmap block allocation system ...
-	local lightAddr = lightsAddr
-	pokew(ramaddr'numLights', 6)	-- how many lights to use (must be less than max lights, which is hard coded to the ram size ... tell user somehow ... offsetof struct after lights?  or make it a 'light' blob?
-	pokef(ramaddr'lightAmbientColor', .4)
-	pokef(ramaddr'lightAmbientColor'+4, .3)
-	pokef(ramaddr'lightAmbientColor'+8, .2)
 	for lightIndex=0,5 do
+		local lightAddr, lx, ly, lw, lh = newLight()
 		-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?
-		matpush(2)
-		matpush(1)	-- push the view mat
 
 		matident(2)
 		local znear, zfar = .01, 10	-- light znear/zfar
@@ -134,9 +177,6 @@ makePointLight = |x,y,z|do
 		memcpy(lightAddr + lightViewMatOffset, ramaddr'viewMat', 64)	-- matrix #1
 		memcpy(lightAddr + lightProjMatOffset, ramaddr'projMat', 64)	-- matrix #2
 
-		matpop(1)
-		matpop(2)
-
 		pokef(lightAddr + lightAmbientColorOffset, .4)
 		pokef(lightAddr + lightAmbientColorOffset+4, .3)
 		pokef(lightAddr + lightAmbientColorOffset+8, .2)
@@ -154,23 +194,21 @@ makePointLight = |x,y,z|do
 		pokef(lightAddr + lightCosAngleRangeOffset+4, 2)		-- don't set equal so we don't get divide-by-zero
 
 		-- subimage/viewport on the lightmap
-		pokew(lightAddr + lightRegionOffset, 128 * lightIndex)
-		pokew(lightAddr + lightRegionOffset+2, 0)
-		pokew(lightAddr + lightRegionOffset+4, 128)
-		pokew(lightAddr + lightRegionOffset+6, 128)
-		lightAddr += lightMemSize
+		pokew(lightAddr + lightRegionOffset, lx)
+		pokew(lightAddr + lightRegionOffset+2, ly)
+		pokew(lightAddr + lightRegionOffset+4, lw)
+		pokew(lightAddr + lightRegionOffset+6, lh)
+		lightAddr += lightStructSize
 	end
+	matpop(1)	-- pop view mat
+	matpop(2)	-- pop proj mat
 end
 
 -- TODO spotlight angle attenuation (min/max angle)
 makeSpotLight = |x,y,z, yawAngle, pitchAngle, spotOuterAngle, spotInnerAngle|do
 	-- set up a torch point light at the player
 	-- TODO lightmap block allocation system ...
-	local lightAddr = lightsAddr
-	pokew(ramaddr'numLights', 6)	-- how many lights to use (must be less than max lights, which is hard coded to the ram size ... tell user somehow ... offsetof struct after lights?  or make it a 'light' blob?
-	pokef(ramaddr'lightAmbientColor', .4)
-	pokef(ramaddr'lightAmbientColor'+4, .3)
-	pokef(ramaddr'lightAmbientColor'+8, .2)
+	local lightAddr, lx, ly, lw, lh = newLight()
 
 	-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?
 	matpush(2)
@@ -224,10 +262,21 @@ makeSpotLight = |x,y,z, yawAngle, pitchAngle, spotOuterAngle, spotInnerAngle|do
 	pokef(lightAddr + lightCosAngleRangeOffset+4, math.cos(math.rad(spotInnerAngle)))
 
 	-- subimage/viewport on the lightmap
-	pokew(lightAddr + lightRegionOffset, 0)
-	pokew(lightAddr + lightRegionOffset+2, 0)
-	pokew(lightAddr + lightRegionOffset+4, 128)
-	pokew(lightAddr + lightRegionOffset+6, 128)
+	pokew(lightAddr + lightRegionOffset, lx)
+	pokew(lightAddr + lightRegionOffset+2, ly)
+	pokew(lightAddr + lightRegionOffset+4, lw)
+	pokew(lightAddr + lightRegionOffset+6, lh)
 
-	--lightAddr += lightMemSize
+	--lightAddr += lightStructSize
+end
+
+lights_beginFrame = ||do
+	-- reset light counters
+	numLights = 0
+	lightmapRegionCurX = 0
+	lightmapRegionCurY = 0
+end
+
+lights_endFrame = ||do
+	pokew(numLightsAddr, numLights)
 end

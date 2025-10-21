@@ -4,7 +4,7 @@ Army.init = |:,args|do
 	self.ents = table()
 
 	self.client = args.client
-	
+
 	--local _ = self.client?.armies:insert(self)
 	if self.client then
 		self.client.armies:insert(self)
@@ -48,9 +48,9 @@ Army.removeEnt = |:,ent|do
 	if ent == self.leader then
 		self.leader = self.ents[1]
 		if not self.leader then
-			-- TODO should I delete here? 
+			-- TODO should I delete here?
 			-- nah cuz army might have items that the client wants
-		
+
 			-- should all armies have player? human conn vs ai conn?
 		end
 	end
