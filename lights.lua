@@ -4,16 +4,17 @@ projMatrixIndex = 2
 
 -- TODO this is in numo9/rom.lua
 -- gotta think of a way of how to provide it to ramaddr / ramsize
-local lightMemSize = 0xAC
-local lightEnabledOffset = 0
-local lightRegionOffset = 2
-local lightAmbientColorOffset = 0xA
-local lightDiffuseColorOffset = 0xE
-local lightSpecularColorOffset = 0x12
-local lightDistAttenOffset = 0x18
-local lightCosAngleRangeOffset = 0x24
-local lightViewMatOffset = 0x2C
-local lightProjMatOffset = 0x6C
+local lightMemSize = 0xc8
+local lightEnabledOffset = 0x00 -- size=0x01 type=unsigned char
+local lightRegionOffset = 0x02 -- size=0x08 type=unsigned short [4]
+local lightAmbientColorOffset = 0x0c -- size=0x0c type=float [3]
+local lightDiffuseColorOffset = 0x18 -- size=0x0c type=float [3]
+local lightSpecularColorOffset = 0x24 -- size=0x10 type=float [4]
+local lightDistAttenOffset = 0x34 -- size=0x0c type=float [3]
+local lightCosAngleRangeOffset = 0x40 -- size=0x08 type=float [2]
+local lightViewMatOffset = 0x48 -- size=0x40 type=float [16]
+local lightProjMatOffset = 0x88 -- size=0x40 type=float [16]
+
 
 -- TODO rect allocator
 -- do everything in 128x128 blocks?
@@ -32,9 +33,9 @@ assert.eq(lightsAddr + maxLights * lightMemSize, lightAddrEnd)
 -- for now this will overwrite any dir lights (or vice versa)
 makeSunLight = ||do
 	pokew(ramaddr'numLights', 1)
-	poke(ramaddr'lightAmbientColor', .6 * 255)
-	poke(ramaddr'lightAmbientColor'+1, .5 * 255)
-	poke(ramaddr'lightAmbientColor'+2, .4 * 255)
+	pokef(ramaddr'lightAmbientColor', .6)
+	pokef(ramaddr'lightAmbientColor'+4, .5)
+	pokef(ramaddr'lightAmbientColor'+8, .4)
 
 	-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?
 	matpush(2)
@@ -76,16 +77,16 @@ makeSunLight = ||do
 	matpop(2)
 
 	-- is per-light ambient color dumb?
-	poke(lightAddr + lightAmbientColorOffset, 0)
-	poke(lightAddr + lightAmbientColorOffset+1, 0)
-	poke(lightAddr + lightAmbientColorOffset+2, 0)
-	poke(lightAddr + lightDiffuseColorOffset, 255)
-	poke(lightAddr + lightDiffuseColorOffset+1, 255)
-	poke(lightAddr + lightDiffuseColorOffset+2, 255)
-	poke(lightAddr + lightSpecularColorOffset, .3 * 255)
-	poke(lightAddr + lightSpecularColorOffset+1, .2 * 255)
-	poke(lightAddr + lightSpecularColorOffset+2, .1 * 255)
-	poke(lightAddr + lightSpecularColorOffset+3, 30)
+	pokef(lightAddr + lightAmbientColorOffset, 0)
+	pokef(lightAddr + lightAmbientColorOffset+4, 0)
+	pokef(lightAddr + lightAmbientColorOffset+8, 0)
+	pokef(lightAddr + lightDiffuseColorOffset, 1)
+	pokef(lightAddr + lightDiffuseColorOffset+4, 1)
+	pokef(lightAddr + lightDiffuseColorOffset+8, 1)
+	pokef(lightAddr + lightSpecularColorOffset, .3)
+	pokef(lightAddr + lightSpecularColorOffset+4, .2)
+	pokef(lightAddr + lightSpecularColorOffset+8, .1)
+	pokef(lightAddr + lightSpecularColorOffset+12, 30)
 	pokef(lightAddr + lightDistAttenOffset, 1)	-- constant / global attenuation
 	pokef(lightAddr + lightDistAttenOffset+4, 0)
 	pokef(lightAddr + lightDistAttenOffset+8, 0)
@@ -105,9 +106,9 @@ makePointLight = |x,y,z|do
 	-- TODO lightmap block allocation system ...
 	local lightAddr = lightsAddr
 	pokew(ramaddr'numLights', 6)	-- how many lights to use (must be less than max lights, which is hard coded to the ram size ... tell user somehow ... offsetof struct after lights?  or make it a 'light' blob?
-	poke(ramaddr'lightAmbientColor', .4 * 255)
-	poke(ramaddr'lightAmbientColor'+1, .3 * 255)
-	poke(ramaddr'lightAmbientColor'+2, .2 * 255)
+	pokef(ramaddr'lightAmbientColor', .4)
+	pokef(ramaddr'lightAmbientColor'+4, .3)
+	pokef(ramaddr'lightAmbientColor'+8, .2)
 	for lightIndex=0,5 do
 		-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?
 		matpush(2)
@@ -136,16 +137,16 @@ makePointLight = |x,y,z|do
 		matpop(1)
 		matpop(2)
 
-		poke(lightAddr + lightAmbientColorOffset, .4 * 255)
-		poke(lightAddr + lightAmbientColorOffset+1, .3 * 255)
-		poke(lightAddr + lightAmbientColorOffset+2, .2 * 255)
-		poke(lightAddr + lightDiffuseColorOffset, 255)
-		poke(lightAddr + lightDiffuseColorOffset+1, 255)
-		poke(lightAddr + lightDiffuseColorOffset+2, 255)
-		poke(lightAddr + lightSpecularColorOffset, .6 * 255)
-		poke(lightAddr + lightSpecularColorOffset+1, .5 * 255)
-		poke(lightAddr + lightSpecularColorOffset+2, .4 * 255)
-		poke(lightAddr + lightSpecularColorOffset+3, 30)
+		pokef(lightAddr + lightAmbientColorOffset, .4)
+		pokef(lightAddr + lightAmbientColorOffset+4, .3)
+		pokef(lightAddr + lightAmbientColorOffset+8, .2)
+		pokef(lightAddr + lightDiffuseColorOffset, 1)
+		pokef(lightAddr + lightDiffuseColorOffset+4, 1)
+		pokef(lightAddr + lightDiffuseColorOffset+8, 1)
+		pokef(lightAddr + lightSpecularColorOffset, .6)
+		pokef(lightAddr + lightSpecularColorOffset+4, .5)
+		pokef(lightAddr + lightSpecularColorOffset+8, .4)
+		pokef(lightAddr + lightSpecularColorOffset+12, 30)
 		pokef(lightAddr + lightDistAttenOffset, .7)
 		pokef(lightAddr + lightDistAttenOffset+4, 0)
 		pokef(lightAddr + lightDistAttenOffset+8, .01)	-- quadratic attenuation
@@ -167,9 +168,9 @@ makeSpotLight = |x,y,z, yawAngle, pitchAngle, spotOuterAngle, spotInnerAngle|do
 	-- TODO lightmap block allocation system ...
 	local lightAddr = lightsAddr
 	pokew(ramaddr'numLights', 6)	-- how many lights to use (must be less than max lights, which is hard coded to the ram size ... tell user somehow ... offsetof struct after lights?  or make it a 'light' blob?
-	poke(ramaddr'lightAmbientColor', .4 * 255)
-	poke(ramaddr'lightAmbientColor'+1, .3 * 255)
-	poke(ramaddr'lightAmbientColor'+2, .2 * 255)
+	pokef(ramaddr'lightAmbientColor', .4)
+	pokef(ramaddr'lightAmbientColor'+4, .3)
+	pokef(ramaddr'lightAmbientColor'+8, .2)
 
 	-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?
 	matpush(2)
@@ -199,16 +200,16 @@ makeSpotLight = |x,y,z, yawAngle, pitchAngle, spotOuterAngle, spotInnerAngle|do
 	matpop(1)
 	matpop(2)
 
-	poke(lightAddr + lightAmbientColorOffset, .4 * 255)
-	poke(lightAddr + lightAmbientColorOffset+1, .3 * 255)
-	poke(lightAddr + lightAmbientColorOffset+2, .2 * 255)
-	poke(lightAddr + lightDiffuseColorOffset, 255)
-	poke(lightAddr + lightDiffuseColorOffset+1, 255)
-	poke(lightAddr + lightDiffuseColorOffset+2, 255)
-	poke(lightAddr + lightSpecularColorOffset, .6 * 255)
-	poke(lightAddr + lightSpecularColorOffset+1, .5 * 255)
-	poke(lightAddr + lightSpecularColorOffset+2, .4 * 255)
-	poke(lightAddr + lightSpecularColorOffset+3, 30)
+	pokef(lightAddr + lightAmbientColorOffset, .4)
+	pokef(lightAddr + lightAmbientColorOffset+4, .3)
+	pokef(lightAddr + lightAmbientColorOffset+8, .2)
+	pokef(lightAddr + lightDiffuseColorOffset, 1)
+	pokef(lightAddr + lightDiffuseColorOffset+4, 1)
+	pokef(lightAddr + lightDiffuseColorOffset+8, 1)
+	pokef(lightAddr + lightSpecularColorOffset, .6)
+	pokef(lightAddr + lightSpecularColorOffset+4, .5)
+	pokef(lightAddr + lightSpecularColorOffset+8, .4)
+	pokef(lightAddr + lightSpecularColorOffset+12, 30)
 	-- [[ quadratic distance attenuation
 	pokef(lightAddr + lightDistAttenOffset, .7)
 	pokef(lightAddr + lightDistAttenOffset+4, 0)

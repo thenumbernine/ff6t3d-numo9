@@ -1588,8 +1588,8 @@ Client.render = |:|do
 			clientEnt.pos.z + 1,
 			view.angle - 90,	-- yaw angle
 			-30,				-- pitch angle
-			30,					-- spotlight outer angle & frustum FOV angle
-			10					-- spotlight inner angle
+			60,					-- spotlight outer angle & frustum FOV angle
+			30					-- spotlight inner angle
 		)
 	elseif self.useTorch then
 		makePointLight(
