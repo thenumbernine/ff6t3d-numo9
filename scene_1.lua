@@ -92,11 +92,12 @@ scene_1.start = |:| do
 	-- TODO instead of a global, have main collect stages , create and destroy as clients request them.
 
 	--stage = Stage{index=0}	-- sabin's house
-	stage = Stage{index=1}		-- thamasa
+	--stage = Stage{index=1}		-- thamasa
 	--stage = Stage{index=2}	-- orbonne
 	--stage = Stage{index=3}	-- world
 	--stage = Stage{index=4}	-- figaro castle library
-	--stage = Stage{index=6, sheet=10, palette=2}	-- narshe
+	stage = Stage{index=6, sheet=10, palette=2}	-- narshe
+	self.drawBackground = self.drawBackground_black
 	--[[ world map
 	stage = Stage{index=5, sheet=9, palette=1}
 	useHardwareLighting=0
@@ -116,9 +117,8 @@ scene_1.start = |:| do
 	stage:buildCanStand()
 
 	-- daytime?
-	makeSunLight()
-	-- night time?
-	--client.useTorch = true
+	--makeSunLight()
+	-- night time?  below in startClient, set useTorch
 
 	for i=1,monsterCount do
 		local monsterIndex = math.random(0, #monsterStats-1)	-- 0-based
@@ -174,6 +174,8 @@ end
 scene_1.startClient = |:, client| do
 	client.canTurnCamera = true
 	client.canControlLeader = true
+	--client.useTorch = 1	-- point light around player
+	client.useTorch = 2	-- spot light on player
 
 	--client.army:addItems(range(20):mapi(|| table.pickRandom(items)))
 	client.player:addItems(items)
@@ -202,7 +204,12 @@ scene_1.startClient = |:, client| do
 trace('created player with sprite', npc.anim.name)
 end
 
-scene_1.drawBackground = |:, screenWidth, screenHeight| do
+-- TODO superclass? since scene_2 uses this too
+scene_1.drawBackground_black = |:, screenWidth, screenHeight| do
+	cls(colors.black)
+end
+
+scene_1.drawBackground_sky = |:, screenWidth, screenHeight| do
 	spr(
 		716 | (8 << 10),
 		0, 0, 20, 10,
@@ -211,4 +218,6 @@ scene_1.drawBackground = |:, screenWidth, screenHeight| do
 		screenHeight / 80
 	)
 end
+scene_1.drawBackground = scene_1.drawBackground_sky
+
 end

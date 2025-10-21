@@ -1580,7 +1580,18 @@ Client.render = |:|do
 	pokef(addr+8, view.center.z)
 	--]]
 
-	if self.useTorch then
+	if self.useTorch == 2 then
+		makeSpotLight(
+			-- pos
+			clientEnt.pos.x - 2 * view.fwdx,
+			clientEnt.pos.y - 2 * view.fwdy,
+			clientEnt.pos.z + 1,
+			view.angle - 90,	-- yaw angle
+			-30,				-- pitch angle
+			30,					-- spotlight outer angle & frustum FOV angle
+			10					-- spotlight inner angle
+		)
+	elseif self.useTorch then
 		makePointLight(
 			-- pos
 			clientEnt.pos.x - view.fwdx,
