@@ -1025,21 +1025,26 @@ function Battle:castSpell(caster, tile, spell)
 				if spell.enemiesOnly and hitUnit.army == caster.army then hitUnits:remove(i) end
 			end
 
-			for _,hitUnit in ipairs(hitUnits) do
-				-- [[ do spell effects here
-				-- TODO use spell sprites
-				for i=1,100 do
-					particles:add{
-						pos = hitUnit.standPos
-							+ vec3(math.random(), math.random(), math.random() * 4),
-						vel = vec3(0, 0, 4),--(math.random() + 1) * 3),
-						radius = 1,--(math.random() + 1) * .2,
-						endTime = time() + 3, -- * math.random(),
-						--blend = 1,	-- average
-						blend = -1,	-- no blending
-					}
+			do
+				local endTime = time() + .3
+				while time() < endTime do
+					for _,hitUnit in ipairs(hitUnits) do
+						-- [[ do spell effects here
+						-- TODO use spell sprites
+						particles:add{
+							pos = hitUnit.standPos
+								+ vec3(math.random(), math.random(), math.random()),
+							vel = vec3(0, 0, (math.random() + 1) * 3),
+							radius = (math.random() + 1) * .2,
+							endTime = time() + (3 + 2 * math.random()),
+							--blend = -1,	-- no blending
+							blend = 0,	-- additive blending
+							--blend = 1,	-- average
+						}
+						--]]
+					end
+					flip()
 				end
-				--]]
 			end
 
 			-- calc:castSpell subtracts out MP from the caster

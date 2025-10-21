@@ -428,7 +428,8 @@ Skill.actOnTarget = |:, args| do
 		return
 	end
 
-	self:actHitTarget(args)
+	-- this was in the fft battle system ... I'm not using it I think
+	self?:actHitTarget(args)
 end
 
 --[[

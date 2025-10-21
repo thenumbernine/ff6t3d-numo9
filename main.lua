@@ -188,7 +188,7 @@ end
 particles.update = |:|do
 	for i=#self,1,-1 do
 		local p = self[i]
-		if p.endTime > time() then
+		if p.endTime < time() then
 			self:remove(i)
 		else
 			p.lastPos.x = p.pos.x
