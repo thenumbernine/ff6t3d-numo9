@@ -26,8 +26,8 @@ local makeGoodNPC = |client|do
 		table(
 			charBaselineStats[math.random(1,14)],
 			{
-				level = 10,
-				exp = table.sub(expForLevelUp, 1, 10):sum(),
+				level = 20,
+				exp = table.sub(expForLevelUp, 1, 20):sum(),
 				standPos = findPos(),
 				wanderIdle = true,
 				dirIndex = math.random(0, 3),
@@ -152,8 +152,8 @@ scene_1.start = |:| do
 					-- as a spell? in one of the magic skills?
 					-- hmm
 
-					level = 10,
-					exp = table.sub(expForLevelUp, 1, 10):sum(),
+					level = 20,
+					exp = table.sub(expForLevelUp, 1, 20):sum(),
 
 					standPos = findPos(),
 					dirIndex = math.random(0, 3),

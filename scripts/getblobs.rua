@@ -39,7 +39,7 @@ path'../data11.bin':write(rom:csub(0x26f567, 0xA96))	-- 7[54], 8[27], 10[175], 1
 -- TODO item descriptions or nah?
 
 -- spells
-path'../data12.bin':write(rom:csub(0x46ac0, 0xE00))		-- spell stats: 0xE[0x100]
+path'../data12.bin':write(rom:csub(0x46AC0, 0xE00))		-- spell stats: 0xE[0x100]
 
 -- character baseline stats
 path'../data13.bin':write(rom:csub(0x478c0, 0x180))		-- char names: 6[0x40]

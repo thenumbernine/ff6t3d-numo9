@@ -404,7 +404,7 @@ items = range(0,numItems-1):mapi(|itemIndex| do
 	item.price = peekw(0x1C + itemStatAddr)
 
 	if itemType == 'Tool' then
-		for k,v in pairs(buildRangeFromTargetting(peek(0xE + itemStatAddr)) or {}) do
+		for k,v in pairs(buildRangeFromTargetting(0xE + itemStatAddr)) do
 			item[k] = v
 		end
 	end

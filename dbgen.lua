@@ -152,10 +152,10 @@ local targettingSection = |x| do
 	if 1 == (x >> 2) & 3 then t:insert'targetAll' end
 	if 2 == (x >> 2) & 3 then t:insert'targetGroup' end
 	if 3 == (x >> 2) & 3 then t:insert'targetParty' end
-	if 0x10 == 2 & x then t:insert'autoConfirm' end
-	if 0x20 == 2 & x then t:insert'canToggleMultiple' end
-	if 0x40 == 2 & x then t:insert'startOnEnemy' end
-	if 0x80 == 2 & x then t:insert'roulette' end
+	if 0x10 == 0x10 & x then t:insert'autoConfirm' end
+	if 0x20 == 0x20 & x then t:insert'canToggleMultiple' end
+	if 0x40 == 0x40 & x then t:insert'startOnEnemy' end
+	if 0x80 == 0x80 & x then t:insert'roulette' end
 	return t
 end
 
@@ -301,9 +301,9 @@ local buildRangeFromTargetting = |addr| do
 	local s = table{range=range, area=area}
 	if cantChangeParty then
 		if enemies then
-			s.enemiesOnly=true
+			s.enemiesOnly = true
 		else
-			s.alliesOnly=true
+			s.alliesOnly = true
 		end
 	end
 

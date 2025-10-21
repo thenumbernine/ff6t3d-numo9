@@ -69,7 +69,7 @@ spells = range(0,numSpells-1):mapi(|spellIndex|do
 	end
 
 	-- targetting, baked
-	for k,v in pairs(buildRangeFromTargetting(peek(0 + spellStatAddr))) do
+	for k,v in pairs(buildRangeFromTargetting(0 + spellStatAddr)) do
 		spell[k] = v
 	end
 

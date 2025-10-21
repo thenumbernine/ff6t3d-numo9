@@ -34,7 +34,7 @@ Battle.init = |:,args|do
 	self.turnReadyEnts = table()
 	self.running = true
 	self.deltaTickCarryFrac = 0
-	
+
 	self.updateThread = fork(|| self:updateCoroutine())
 end
 
@@ -121,8 +121,8 @@ function Battle:runBattleTicks()
 						if unit.chargeTime >= defs.battleChargeTimeMax then
 							--unit.chargeTime = defs.battleChargeTimeMax
 							-- set charge time to 0 before performing skill
-							-- in case .... why?  
-							-- do some skills set the charge time?  
+							-- in case .... why?
+							-- do some skills set the charge time?
 							-- do skills use 'chargeTime' to run things delayed?
 							unit.chargeTime = 0
 							self.turnReadyEnts:insert(unit)
@@ -201,7 +201,7 @@ function Battle:runBattleTicks()
 					army:endBattle(self)
 				end
 
-				-- TODO collect items and gold 
+				-- TODO collect items and gold
 				--  and exp? or exp per action?  or both at action and at end of battle?
 
 				-- raise everyone from the dead on the winning team
@@ -314,7 +314,7 @@ Battle.enemiesOf=|:,ent|do
 end
 
 Battle.endTurn=|:|do
-trace('battle.endTurn')	
+trace('battle.endTurn')
 	if defs.battleTimedAttributesOnTurnEnd then
 		local ent = self.currentEnt
 		-- this is where stop, petrify, sleep, etc, all come in and count down til they disappear
@@ -357,7 +357,7 @@ Battle.runAITurn = |:|do
 		enemies:mapi(|enemy|
 			((
 				tilePos:distL1(enemy.standPos)
-			)) 
+			))
 		):inf()
 	))
 
@@ -533,7 +533,7 @@ function Battle:chooseRandomAction()
 		end
 
 		local rangeTiles, areaGenerator, color = args.skill:getEntTargettingInfo(args)
-	
+
 		--[[ TODO
 		for _,serverConn in ipairs(self.serverConns) do
 			serverConn:netcall{
@@ -550,7 +550,7 @@ function Battle:chooseRandomAction()
 			args.tile = table.pickRandom(rangeTiles)
 
 			local tiles = areaGenerator(args.tile)
-			
+
 assert.type(tiles, 'table')
 local numTiles = #tiles
 for k,v in pairs(tiles) do
@@ -640,7 +640,7 @@ Battle.calcMovementTiles = |battle, args| do
 	local vert = args!.vert	-- vertical movement
 	local occludeEnemies = args.occludeEnemies
 	local currentArmy = args.currentArmy
-	
+
 	local armies = battle!.armies
 
 	-- now ... how to determine movement ...
@@ -679,10 +679,10 @@ Battle.calcMovementTiles = |battle, args| do
 			but what about jumping through water?
 			--]]
 			for x = math.max(math.ceil(tile.pos.x - thisHorzMovement), 0),
-				math.min(math.floor(tile.pos.x + thisHorzMovement), stage.size.x-1) 
+				math.min(math.floor(tile.pos.x + thisHorzMovement), stage.size.x-1)
 			do
 				for y = math.max(math.ceil(tile.pos.y - thisHorzMovement), 0),
-					math.min(math.floor(tile.pos.y + thisHorzMovement), stage.size.y-1) 
+					math.min(math.floor(tile.pos.y + thisHorzMovement), stage.size.y-1)
 				do
 					local horzDist = vec2(x,y):distL1(tile.pos)
 					if horzDist <= horzJump
@@ -773,7 +773,7 @@ Battle.calcTargettingTiles = |battle, args|do
 	local minY = math.max(startY - horz, 0)
 	local maxX = math.min(startX + horz, stage.size.x-1)
 	local maxY = math.min(startY + horz, stage.size.y-1)
-	
+
 	local tiles = table()
 	for x = minX, maxX do
 		for y = minY, maxY do
@@ -789,12 +789,12 @@ Battle.calcTargettingTiles = |battle, args|do
 			end
 		end
 	end
-	
+
 	local ents = table()
 	for _,army in ipairs(armies) do
 		for _,ent in ipairs(army.ents) do
 			-- pos will be .5 offset to the center of the tile, mind you
-			-- TODO z difference ... 
+			-- TODO z difference ...
 			-- if I use standPos then half-heights won't be factored in ...
 			-- if I use pos then out of battle it might be not surface aligned ...
 			-- flying off-tile means I can't use standPos and must use pos ...
@@ -837,8 +837,8 @@ end
 
 Battle.calcCurrentEntMoveTiles = |:| self:calcEntMoveTiles(self!.currentEnt)
 
--- this is like "calcEntMoveTiles" 
--- which was also like "currentUnitCalcMoveTiles" 
+-- this is like "calcEntMoveTiles"
+-- which was also like "currentUnitCalcMoveTiles"
 function Battle:calcEntMoveTiles(ent)
 	local tiles = self:calcMovementTiles{
 		start = ent.standPos,
@@ -940,13 +940,13 @@ end
 
 function Battle:attackTile(attacker, tile)
 	attacker:lookAt(tile + .5)
-	
+
 	attacker:runAnim'waitForAttack'
 
 	local hitUnits = table()
-	for _,swing in ipairs(getSwings(attacker)) do				
+	for _,swing in ipairs(getSwings(attacker)) do
 		attacker:runAnim'attack'
-		
+
 		-- do the attack
 		for _,defender in ipairs(unitsAtTilePos(self, tile)) do
 			local hit = calc:physAttackWithWeapon(defender, attacker, swing.weapon, swing.field)
@@ -954,10 +954,10 @@ function Battle:attackTile(attacker, tile)
 				hitUnits:insertUnique(defender)
 			end
 		end
-		
+
 		-- pause here between swings, if this isn't the last
 	end	-- TODO can we counter each swing?  or does counter resolve after all swings
-	
+
 	for _,unit in ipairs(hitUnits) do
 		if unit:stat'randomlyCounterAttacks'
 			-- can't counterattack a teammate ... or can we?
@@ -966,11 +966,11 @@ function Battle:attackTile(attacker, tile)
 		and self:entCanContinueTurn(unit)		-- rename this to "can do turn" or something?
 			-- can't counterattack if we're crazy ...
 			-- now this flag covers Zombie, Confuse, and Berzerk
-			-- however official ff6 counter will work with Berzerk ... 
+			-- however official ff6 counter will work with Berzerk ...
 			-- something to consider for furthering the AI side of things
 		and not unit:getAttributeField'chooseRandomAction'
 		and math.random(4) == 4
-		then		
+		then
 			self:performSkill{
 				ent = unit,
 				skill = skills.Fight,
@@ -996,7 +996,7 @@ function Battle:castSpell(caster, tile, spell)
 				targetUnit = unitsOnTile[1]
 			end
 		end
-		
+
 		-- postpone action until charge is finished
 		caster.seq = 'waitForCast'
 		caster.chargeActionTime = spell.chargeActionTime or 5000
@@ -1011,7 +1011,7 @@ function Battle:castSpell(caster, tile, spell)
 			else
 				targetPos = tile
 			end
-			
+
 			local tiles = self:calcTargettingTiles{
 				start = targetPos,
 				horz = spell.area[1],
@@ -1027,6 +1027,7 @@ function Battle:castSpell(caster, tile, spell)
 
 			for _,hitUnit in ipairs(hitUnits) do
 				-- [[ do spell effects here
+				-- TODO use spell sprites
 				for i=1,100 do
 					particles:add{
 						pos = hitUnit.standPos
@@ -1040,12 +1041,12 @@ function Battle:castSpell(caster, tile, spell)
 				end
 				--]]
 			end
-			
+
 			-- calc:castSpell subtracts out MP from the caster
 			calc:castSpell(hitUnits, caster, spell)
-		end		
+		end
 	end
-	
+
 	unitsOnTile = self:unitsOnTiles{tile}
 
 	if #unitsOnTile == 0 then
@@ -1071,7 +1072,7 @@ function Battle:stealFrom(target, thief)
 		otherItems:append(table{entry.item}:rep(entry.count))	-- lazy
 	end
 	if #otherItems <= 0 then return end
-	
+
 	local chance = thief:stat'level' - target:stat'level' + 50
 	if chance < 0 then return end
 
@@ -1082,10 +1083,10 @@ function Battle:stealFrom(target, thief)
 			if chance <= math.random(0,99) then return end
 		end
 	end
-	
+
 	local rare = math.random(8) == 8
-	
-	
+
+
 	-- now steal ...
 	--	if it's a monster then steal from its backpack
 	--  if it's another player then only steal from equipment
@@ -1109,7 +1110,7 @@ function Battle:stealFrom(target, thief)
 	else
 		self:tellAllClients("couldn't steal!")
 	end
-	
+
 	-- and say something too
 	thief:runAnim'attack'
 end
