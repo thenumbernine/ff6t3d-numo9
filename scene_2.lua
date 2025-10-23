@@ -4,6 +4,31 @@ scene_2.start = |:|do
 	-- TODO instead of a global, have main collect stages , create and destroy as clients request them.
 	stage = Stage{index=4}		-- figaro castle library
 	stage:buildCanStand()
+
+	-- insert some lights
+	for _,pos in ipairs{
+		{2.1, 10.5, 3.5},
+		{2.1, 20.5, 4.5},
+		{3.5, 21.9, 4.5},
+		{13.5, 21.9, 4.5},
+		{14.9, 20.5, 4.5},
+		{14.9, 9.5, 3.5},
+		{13.5, 8.1, 3.5},
+		{10.5, 8.1, 3.5},
+		{6.5, 8.1, 3.5},
+		{3.5, 5.1, 3.5},
+		{7.1, 3.5, 3.5},
+		{9.9, 3.5, 3.5},
+	} do
+		PointLight{
+			pos = pos,
+			ambient = {0, 0, 0}, --{1, .7, .2},
+			diffuse = {1, .7, .3},
+			diffuseNoise = {.5, 1},	-- noise range.
+			specular = {1, 1, 1, 30},
+			distAtten = {.7, 0, .05},
+		}
+	end
 end
 
 scene_2.startClient = |:, client| do
@@ -15,6 +40,7 @@ scene_2.startClient = |:, client| do
 	}
 	assert.eq(player, player.army.leader)
 
+client:skipWithX{||do
 	-- horizontal camera
 	-- TODO stop it with matlookat ?
 --	client.view.alt = 3
@@ -98,9 +124,12 @@ scene_2.startClient = |:, client| do
 	player:walkTo(9,16,2, 'N')
 	client:dialog"The seventh, slain head of course is Antarctica..."
 
+end, finally=||do
 	player:look'W'	-- towards camera
 	client.canTurnCamera = true
 	client.canControlLeader = true
+end}
+
 end
 
 scene_2.drawBackground = |:, screenWidth, screenHeight| do

@@ -594,3 +594,118 @@ TextObj.draw = |:, client|do
 
 	matpop()
 end
+
+Light = Entity:subclass()
+Light.znear = .01
+Light.zfar = 10
+Light.tanHalfFOV = 1 -- math.tan(math.rad(.5 * 90))	-- used for 90 degrees
+Light.ambient = {.4, .3, .2}
+Light.diffuse = {1,1,1}
+Light.specular = {.6, .5, .4, 30}
+Light.distAtten = {.7, 0, .01}	-- quadratic attenuation
+Light.cosAngleRange = {-2, -1}			-- don't set equal so we don't get divide-by-zero
+Light.diffuseNoise = {1, 1}
+Light.init = |:, args| do
+	Light.super.init(self, args)
+	self.znear = args.znear
+	self.zfar = args.zfar
+	self.tanHalfFOV = args.tanHalfFOV
+	self.ambient = args.ambient
+	self.diffuse = args.diffuse
+	self.specular = args.specular
+	self.distAtten = args.distAtten
+	self.cosAngleRange = args.cosAngleRange
+	self.diffuseNoise = args.diffuseNoise
+end
+Light.draw = |:|do
+	if self.style == 2 then	
+		-- spotlight
+		makeSpotLight(
+			-- pos
+			self.pos.x,
+			self.pos.y,
+			self.pos.z,
+			-- so many spotlight vars, maybe it should be its own class?
+			self.angle,			-- yaw angle
+			self.pitchAngle,	-- pitch angle
+			self.outerAngle,	-- spotlight outer angle & frustum FOV angle
+			self.innerAngle		-- spotlight inner angle
+		)
+	--else something 
+	--  make a directional light
+	else
+		-- point light
+		self:pointLight()
+	end
+end
+Light.pointLight=|:|do
+	-- copied from lights.lua cuz that might be too rigid...
+	-- TODO update frequency ... 
+	-- on same frames, leave the light on for calcs, 
+	--  but dont render over it
+
+	local znear, zfar, tanHalfFOV = self.znear, self.zfar, self.tanHalfFOV
+	matpush(projMatrixIndex)	-- push proj mat
+	matpush(viewMatrixIndex)	-- push view mat
+	-- set up a torch point light at the player
+	-- TODO lightmap block allocation system ...
+	for lightIndex=0,self.numSides-1 do
+		local lightAddr, lx, ly, lw, lh = newLight()
+		-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?
+
+		poke(lightAddr + lightEnabledOffset, 1)	-- light is enabled
+		-- subimage/viewport on the lightmap
+		pokew(lightAddr + lightRegionOffset, lx)
+		pokew(lightAddr + lightRegionOffset+2, ly)
+		pokew(lightAddr + lightRegionOffset+4, lw)
+		pokew(lightAddr + lightRegionOffset+6, lh)
+
+		matident(projMatrixIndex)
+		matfrustum(
+			-tanHalfFOV * znear,
+			tanHalfFOV * znear,
+			-tanHalfFOV * znear,
+			tanHalfFOV * znear,
+			znear,
+			zfar)	-- matfrustum sets projMatrixIndex by default
+
+		matident(viewMatrixIndex)
+		self:sideTransform(lightIndex)
+		mattrans(-self.pos.x, -self.pos.y, -self.pos.z, viewMatrixIndex)
+
+		memcpy(lightAddr + lightViewMatOffset, ramaddr'viewMat', 64)	-- matrix #1
+		memcpy(lightAddr + lightProjMatOffset, ramaddr'projMat', 64)	-- matrix #2
+
+		pokef(lightAddr + lightAmbientColorOffset, self.ambient[1])
+		pokef(lightAddr + lightAmbientColorOffset+4, self.ambient[2])
+		pokef(lightAddr + lightAmbientColorOffset+8, self.ambient[3])
+		local ampl = math.random() * (self.diffuseNoise[2] - self.diffuseNoise[1]) + self.diffuseNoise[1]
+		pokef(lightAddr + lightDiffuseColorOffset, self.diffuse[1] * ampl)
+		pokef(lightAddr + lightDiffuseColorOffset+4, self.diffuse[2] * ampl)
+		pokef(lightAddr + lightDiffuseColorOffset+8, self.diffuse[3] * ampl)
+		pokef(lightAddr + lightSpecularColorOffset, self.specular[1])
+		pokef(lightAddr + lightSpecularColorOffset+4, self.specular[2])
+		pokef(lightAddr + lightSpecularColorOffset+8, self.specular[3])
+		pokef(lightAddr + lightSpecularColorOffset+12, self.specular[4])
+		pokef(lightAddr + lightDistAttenOffset, self.distAtten[1])
+		pokef(lightAddr + lightDistAttenOffset+4, self.distAtten[2])
+		pokef(lightAddr + lightDistAttenOffset+8, self.distAtten[3])
+		pokef(lightAddr + lightCosAngleRangeOffset, self.cosAngleRange[1])
+		pokef(lightAddr + lightCosAngleRangeOffset+4, self.cosAngleRange[2])
+	end
+	matpop(viewMatrixIndex)	-- pop view mat
+	matpop(projMatrixIndex)	-- pop proj mat
+end
+
+PointLight = Light:subclass()
+PointLight.numSides = 6
+PointLight.sideTransform = |:, lightIndex| do
+	if lightIndex < 4 then
+		matrot(-math.rad(90), 1, 0, 0, viewMatrixIndex)	-- initial view angle is straight down ...
+		matrot(-math.rad(lightIndex * 90), 0, 0, 1, viewMatrixIndex)
+	elseif lightIndex == 4 then	-- down
+		-- init dir is down
+	elseif lightIndex == 5 then	-- up
+		matrot(-math.rad(180), 1, 0, 0, viewMatrixIndex)
+	end
+end

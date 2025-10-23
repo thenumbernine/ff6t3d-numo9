@@ -48,7 +48,10 @@ threads = {
 		end
 		return th
 	end,
-	update = |:|do
+	remove = |:, th| do
+		self.threads:removeObject(th)
+	end,
+	update = |:| do
 		local i = 1
 		while i <= #self.threads do
 			local th = self.threads[i]
@@ -259,8 +262,8 @@ battles = table()
 
 -- TODO game holds multipel stages? idk how should server setup work?
 -- then scene:start should be per-client ... i.e. use startClient more
-scene = scene_1		-- mess around thamasa
---scene = scene_2	-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
+--scene = scene_1		-- mess around thamasa
+scene = scene_2	-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
 scene:start()
 
 clients={}	-- key = connID

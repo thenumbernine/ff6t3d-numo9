@@ -30,6 +30,26 @@ Client.btnp = |:, key, ...|
 Client.btnr = |:, key, ...|
 	btnr(key, self.n9playerIndexes[1], ...)
 
+Client.skipWithX = |:,args| do
+	local f = args![1]
+	-- basically a join() function:
+	local th = fork(f)
+	while true do
+		local status = coroutine.status(th)
+		-- wait until thread is done
+		if status == 'dead' then break end
+		-- ... or wait until 'x' is pushed
+		if self:btnp'x' then
+			flip()	-- wait for button to not fall into menu handling in case the menu is off which it will be off cuz cutscenes
+			threads:remove(th)
+			break
+		end
+		flip()
+	end
+	-- should I have a do-finally or a do-if-'x' ?
+	local _ = args.finally?()
+end
+
 WindowLine = class()
 WindowLine.text = ''
 WindowLine.init = |:,args|do
@@ -1633,7 +1653,9 @@ Client.render = |:|do
 					60,					-- spotlight outer angle & frustum FOV angle
 					20					-- spotlight inner angle
 				)
-			else -- 1
+			elseif not self.useTorch then
+				-- nothing
+			else -- 1 or non-nil
 				-- [=[ cube sides
 				makePointLight(
 					-- pos
