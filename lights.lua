@@ -147,13 +147,19 @@ makeSunLight = ||do
 	pokew(lightAddr + lightRegionOffset+6, lh)
 end
 
--- TODO spotlight angle attenuation (min/max angle)
-makePointLight = |x,y,z|do
+
+-- static, singleton, class for object
+local MakeLight = class()
+MakeLight.znear = .01
+MakeLight.zfar = 10
+MakeLight.tanHalfFOV = 1 -- math.tan(math.rad(.5 * 90))	-- used for 90 degrees
+MakeLight.go = |:, x,y,z| do
+	local znear, zfar, tanHalfFOV = self.znear, self.zfar, self.tanHalfFOV
 	matpush(projMatrixIndex)	-- push proj mat
 	matpush(viewMatrixIndex)	-- push view mat
 	-- set up a torch point light at the player
 	-- TODO lightmap block allocation system ...
-	for lightIndex=0,5 do
+	for lightIndex=0,self.numSides-1 do
 		local lightAddr, lx, ly, lw, lh = newLight()
 		-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?
 
@@ -165,18 +171,16 @@ makePointLight = |x,y,z|do
 		pokew(lightAddr + lightRegionOffset+6, lh)
 
 		matident(projMatrixIndex)
-		local znear, zfar = .01, 10	-- light znear/zfar
-		matfrustum(-znear, znear, -znear, znear, znear, zfar)	-- projMatrixIndex by default
+		matfrustum(
+			-tanHalfFOV * znear,
+			tanHalfFOV * znear,
+			-tanHalfFOV * znear,
+			tanHalfFOV * znear,
+			znear,
+			zfar)	-- matfrustum sets projMatrixIndex by default
 
 		matident(viewMatrixIndex)
-		if lightIndex < 4 then
-			matrot(-math.rad(90), 1, 0, 0, viewMatrixIndex)	-- initial view angle is straight down ...
-			matrot(-math.rad(lightIndex * 90), 0, 0, 1, viewMatrixIndex)
-		elseif lightIndex == 4 then	-- down
-			-- init dir is down
-		elseif lightIndex == 5 then	-- up
-			matrot(-math.rad(180), 1, 0, 0, viewMatrixIndex)
-		end
+		self:sideTransform(lightIndex)
 		mattrans(-x, -y, -z, viewMatrixIndex)
 
 		memcpy(lightAddr + lightViewMatOffset, ramaddr'viewMat', 64)	-- matrix #1
@@ -202,6 +206,44 @@ makePointLight = |x,y,z|do
 	matpop(projMatrixIndex)	-- pop proj mat
 end
 
+-- cube point light
+MakePointCubeLight = MakeLight:subclass()
+MakePointCubeLight.numSides = 6
+MakePointCubeLight.sideTransform = |:, lightIndex| do
+	if lightIndex < 4 then
+		matrot(-math.rad(90), 1, 0, 0, viewMatrixIndex)	-- initial view angle is straight down ...
+		matrot(-math.rad(lightIndex * 90), 0, 0, 1, viewMatrixIndex)
+	elseif lightIndex == 4 then	-- down
+		-- init dir is down
+	elseif lightIndex == 5 then	-- up
+		matrot(-math.rad(180), 1, 0, 0, viewMatrixIndex)
+	end
+end
+makePointLight = |...|do
+	MakePointCubeLight:go(...)
+end
+
+
+-- point light but with 4 sides
+-- this has overlap, but I could batch light depth test calcs and skip on testing redundant lights (i.e. 1 in 6 of a cube light, or 1 in 4 of a tetrad light)
+MakePointTetrahedronLight = MakeLight:subclass()
+MakePointTetrahedronLight.numSides = 4
+--MakePointTetrahedronLight.tanHalfFOV = math.tan(.5 * math.acos(-1/3))	-- -1/3 is the dot product of normalized tetrahedron vertices ... still just gives me sqrt(2)
+MakePointTetrahedronLight.tanHalfFOV = 3	-- oops but that wasnt enough so I just set it to 3
+MakePointTetrahedronLight.sideTransform = |:, lightIndex| do
+	if lightIndex == 3 then
+		-- identity
+	else	-- 0-2, rotate down acos(-1/3) = 1.910633236249 radians, then rotate around by 120 each 
+		matrot(-math.rad(109), 1, 0, 0, viewMatrixIndex)	-- rotate up by 109 degrees
+		matrot(-math.rad(lightIndex * 120), 0, 0, 1, viewMatrixIndex)	-- rotate around by 120 degrees
+	end
+end
+makePointLightTetrahedron = |...| do
+	MakePointTetrahedronLight:go(...)
+end
+
+
+
 -- TODO spotlight angle attenuation (min/max angle)
 makeSpotLight = |x,y,z, yawAngle, pitchAngle, spotOuterAngle, spotInnerAngle|do
 	-- set up a torch point light at the player
@@ -213,13 +255,13 @@ makeSpotLight = |x,y,z, yawAngle, pitchAngle, spotOuterAngle, spotInnerAngle|do
 	matpush(viewMatrixIndex)	-- push the view mat
 
 	matident(projMatrixIndex)
-	local tanHalfFov = math.tan(math.rad(spotOuterAngle))
+	local tanHalfFOV = math.tan(math.rad(spotOuterAngle))
 	local znear, zfar = .01, 10	-- light znear/zfar
 	matfrustum(
-		-tanHalfFov * znear,
-		tanHalfFov * znear,
-		-tanHalfFov * znear,
-		tanHalfFov * znear,
+		-tanHalfFOV * znear,
+		tanHalfFOV * znear,
+		-tanHalfFOV * znear,
+		tanHalfFOV * znear,
 		znear, zfar)	-- projMatrixIndex by default
 
 	matident(viewMatrixIndex)

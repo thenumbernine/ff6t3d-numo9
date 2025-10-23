@@ -1634,12 +1634,22 @@ Client.render = |:|do
 					20					-- spotlight inner angle
 				)
 			else -- 1
+				-- [=[ cube sides
 				makePointLight(
 					-- pos
 					ent.pos.x - view.fwdx,
 					ent.pos.y - view.fwdy,
 					ent.pos.z + 1
 				)
+				--]=]
+				--[=[ tetrahedron sides
+				makePointLightTetrahedron(
+					-- pos
+					ent.pos.x - view.fwdx,
+					ent.pos.y - view.fwdy,
+					ent.pos.z + 1
+				)
+				--]=]
 			end
 		end
 		--]]
