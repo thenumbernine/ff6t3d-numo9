@@ -6,26 +6,27 @@ scene_2.start = |:|do
 	stage:buildCanStand()
 
 	-- insert some lights
+	local dist = .5	-- dist from wall
 	for _,pos in ipairs{
-		{2.1, 10.5, 3.5},
-		{2.1, 20.5, 4.5},
-		{3.5, 21.9, 4.5},
-		{13.5, 21.9, 4.5},
-		{14.9, 20.5, 4.5},
-		{14.9, 9.5, 3.5},
-		{13.5, 8.1, 3.5},
-		{10.5, 8.1, 3.5},
-		{6.5, 8.1, 3.5},
-		{3.5, 5.1, 3.5},
-		{7.1, 3.5, 3.5},
-		{9.9, 3.5, 3.5},
+		{2+dist, 10.5, 3.5},
+		{2+dist, 20.5, 4.5},
+		{3.5, 22-dist, 4.5},
+		{13.5, 22-dist, 4.5},
+		{15-dist, 20.5, 4.5},
+		{15-dist, 9.5, 3.5},
+		{13.5, 8+dist, 3.5},
+		{10.5, 8+dist, 3.5},
+		{6.5, 8+dist, 3.5},
+		{3.5, 5+dist, 3.5},
+		{7+dist, 3.5, 3.5},
+		{10-dist, 3.5, 3.5},
 	} do
 		PointLight{
 			pos = pos,
 			ambient = {0, 0, 0}, --{1, .7, .2},
-			diffuse = {1, .7, .3},
+			diffuse = {1, .7, .5},
 			diffuseNoise = {.5, 1},	-- noise range.
-			specular = {1, 1, 1, 30},
+			specular = {1, 1, 1, 5},
 			distAtten = {.7, 0, .05},
 		}
 	end
@@ -128,6 +129,7 @@ end, finally=||do
 	player:look'W'	-- towards camera
 	client.canTurnCamera = true
 	client.canControlLeader = true
+	for k in pairs(client.winstack) do client.winstack[k] = nil end	-- erase all
 end}
 
 end

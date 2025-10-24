@@ -596,8 +596,7 @@ TextObj.draw = |:, client|do
 end
 
 Light = Entity:subclass()
-Light.znear = .01
-Light.zfar = 10
+Light.zrange = {.01, 10}
 Light.tanHalfFOV = 1 -- math.tan(math.rad(.5 * 90))	-- used for 90 degrees
 Light.ambient = {.4, .3, .2}
 Light.diffuse = {1,1,1}
@@ -607,8 +606,7 @@ Light.cosAngleRange = {-2, -1}			-- don't set equal so we don't get divide-by-ze
 Light.diffuseNoise = {1, 1}
 Light.init = |:, args| do
 	Light.super.init(self, args)
-	self.znear = args.znear
-	self.zfar = args.zfar
+	self.zrange = args.zrange
 	self.tanHalfFOV = args.tanHalfFOV
 	self.ambient = args.ambient
 	self.diffuse = args.diffuse
@@ -617,34 +615,13 @@ Light.init = |:, args| do
 	self.cosAngleRange = args.cosAngleRange
 	self.diffuseNoise = args.diffuseNoise
 end
-Light.draw = |:|do
-	if self.style == 2 then	
-		-- spotlight
-		makeSpotLight(
-			-- pos
-			self.pos.x,
-			self.pos.y,
-			self.pos.z,
-			-- so many spotlight vars, maybe it should be its own class?
-			self.angle,			-- yaw angle
-			self.pitchAngle,	-- pitch angle
-			self.outerAngle,	-- spotlight outer angle & frustum FOV angle
-			self.innerAngle		-- spotlight inner angle
-		)
-	--else something 
-	--  make a directional light
-	else
-		-- point light
-		self:pointLight()
-	end
-end
-Light.pointLight=|:|do
+Light.draw=|:|do
 	-- copied from lights.lua cuz that might be too rigid...
 	-- TODO update frequency ... 
 	-- on same frames, leave the light on for calcs, 
 	--  but dont render over it
 
-	local znear, zfar, tanHalfFOV = self.znear, self.zfar, self.tanHalfFOV
+	local znear, zfar, tanHalfFOV = self.zrange[1], self.zrange[2], self.tanHalfFOV
 	matpush(projMatrixIndex)	-- push proj mat
 	matpush(viewMatrixIndex)	-- push view mat
 	-- set up a torch point light at the player
