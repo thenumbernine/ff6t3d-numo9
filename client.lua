@@ -1600,9 +1600,11 @@ Client.render = |:|do
 	pokef(addr+8, view.center.z)
 	--]]
 
-	-- [[ daytime?
 	lights_beginFrame()
-	makeSunLight()		-- TODO this looks bad
+	-- [[ daytime?
+	if client.useSunlight then
+		makeSunLight()		-- TODO this looks bad
+	end
 	--]]
 
 --[[ light on main player only
