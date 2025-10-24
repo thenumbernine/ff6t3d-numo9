@@ -47,3 +47,11 @@ path'../data14.bin':write(rom:csub(0x2d7ca0, 0x580))		-- char stats: 0x16[0x40]
 path'../data15.bin':write(rom:csub(0x18cea0, 0xE0))	-- skill menu names: 7[0x20]
 
 path'../data16.bin':write(rom:csub(0x0f3c40, 0x60))	-- swdtech names: 12[8]
+
+-- battle animation blobs...
+path'../data17.bin':write(rom:csub(0x107fb2, 0x1848))	-- battleAnimSet_t 0x1e[0x1bc]
+path'../data18.bin':write(rom:csub(0x14d000, 0xf3c))	-- battleAnimEffect_t 6[0x28a]
+path'../data19.bin':write(rom:csub(0x14df3c, 0x20c4))	-- battleAnimFrame16x16TileOffsets 2[0x1062]
+path'../data20.bin':write(rom:csub(0x12c000, 0x2c00))	-- battleAnimGraphicsSets2bpp 2[0x20][0xb0]
+path'../data21.bin':write(rom:csub(0x120000, 0x6000))	-- battleAnimGraphicsSets3bpp 2[0x20][0x180]
+path'../data22.bin':write(rom:csub(0x110141, 0xe996))	-- battleAnimFrame16x16Tiles 2[0x74cb]
