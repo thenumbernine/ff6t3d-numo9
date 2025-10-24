@@ -170,14 +170,12 @@ TODO:
 	- should I also bring back 'ok'/'no' to verify?
 	- or nah just do preview while choosing tile?
 
-- particles suck, fix them.
+- particles suck, fix them. or just import all spells.
 
 - when an enemy dies, when the battle ends, it gets right back up.  but stays dead but standing. smh.
 
-- affiliation to player?
+- move .affiliation to player?
 
 - fix load files
-
-- start with some levels and MP
 
 - make battle menu disable while actions are going on ... or else itll let you fight twice.
