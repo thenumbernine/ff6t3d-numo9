@@ -1600,7 +1600,10 @@ Client.render = |:|do
 	pokef(addr+8, view.center.z)
 	--]]
 
+	-- [[ daytime?
 	lights_beginFrame()
+	makeSunLight()		-- TODO this looks bad
+	--]]
 
 --[[ light on main player only
 	if self.useTorch == 2 then
