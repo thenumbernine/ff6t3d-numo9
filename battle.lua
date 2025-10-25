@@ -1051,8 +1051,8 @@ function Battle:castSpell(caster, tile, spell)
 									if w then
 										for frameIndex=0,numFrames-1 do
 --trace('...drawing frame', frameIndex, 'at time', time())
-											local endTime = animWait / 60
-											while time() < endTime do
+											local endTime = time() + animWait / 60
+											repeat
 												poke(ramaddr'useHardwareLighting', 0)
 												matpush()
 												mattrans(x,y,z)
@@ -1065,7 +1065,7 @@ function Battle:castSpell(caster, tile, spell)
 												matpop()
 												poke(ramaddr'useHardwareLighting', useHardwareLighting)
 												flip()
-											end
+											until time() >= endTime
 										end
 									end
 								end

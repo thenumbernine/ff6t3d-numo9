@@ -850,6 +850,7 @@ end
 
 
 -- alright now for battle animations and stuff
+-- maybe this goes in its own file, idk
 
 local battleAnimSetSize = 0xe
 local numBattleAnimSets = 0x1bc
@@ -881,50 +882,82 @@ local battleAnimGraphicSetBaseAddrPerBpp = {
 	[3] = battleAnimGraphicsSets3bppBlobAddr,
 }
 
+-- 0-based
+local battleAnimEffects = range(0,numBattleAnimEffects-1):mapi(|effectIndex|do
+	local effectAddr = battleAnimEffectBlobAddr + battleAnimEffectSize * effectIndex
+	local effectFrameIndexBase = peekw(effectAddr + 2)
+	assert.le(0, effectFrameIndexBase, 'effectFrameIndexBase')
+	assert.lt(effectFrameIndexBase, numBattleAnimFrame16x16TileOffsetBlobAddr, 'effectFrameIndexBase')
+	local frame16x16TileOffsetAddr = battleAnimFrame16x16TileOffsetBlobAddr + (effectFrameIndexBase << 1)
+	local graphicSetIndex = peek(effectAddr + 1) | ((peek(effectAddr) & 0x40) << 2)
+	local numFrames = peek(effectAddr) & 0x3f
+	local bpp = (peek(effectAddr) & 0x80) ~= 0 and 2 or 3
+	local sheetBlobBaseIndex = bpp == 2 and 22 or 24
+	local width = peek(effectAddr + 4)
+	local height = peek(effectAddr + 5)
+
+	-- depends on graphicSetIndex and bpp
+	local graphicSetAddr = battleAnimGraphicSetBaseAddrPerBpp[bpp] + (graphicSetIndex * 0x40)	-- each 8x8 tile info is 2 bytes, there are 0x20 per graphicSet
+
+	return {
+		numFrames = numFrames,
+		bpp = bpp,
+		sheetBlobBaseIndex = sheetBlobBaseIndex,	-- derived from bpp
+		graphicSetIndex = graphicSetIndex,
+		width = width,
+		height = height,
+		-- derived from the 'effectFrameIndexBase' field
+		frame16x16TileOffsetAddr = frame16x16TileOffsetAddr,
+		graphicSetAddr = graphicSetAddr, 
+	}, effectIndex
+end)
+
+-- 0-based
+local battleAnimSets = range(0,numBattleAnimSets-1):mapi(|animIndex|do
+	local animAddr = battleAnimSetBlobAddr + battleAnimSetSize * animIndex
+	return {
+		effects = range(0,2):mapi(|effectNo,_,t| do
+			local effectIndex = peekw(animAddr + (effectNo << 1))
+			if effectIndex == 0xffff then return end
+			local unknown15 = effectIndex & 0xffff ~= 0
+			effectIndex &= 0x7fff
+
+			local palette = peek(animAddr + 6 + effectNo)	-- palette * 8 = color offset into sheets 14-21
+			if palette == 0xff then palette = 0 end	-- so TODO idk what to do with this palette
+			assert.le(0, palette, 'palette')
+			assert.lt(palette, numBattleAnimPalettes, 'palette')
+			local paletteIndex = palette << 3
+			local paletteOffset = paletteIndex & 0xff
+			local paletteBlobIndex = (paletteIndex >> 8) + 14
+
+			return {
+				--number = effectNo,	-- 0-2
+				--index = effectIndex,
+				obj = battleAnimEffects![effectIndex],
+				--unknown15 = unknown15,
+				paletteBlobIndex = paletteBlobIndex,	-- palette index in the cart file
+				paletteOffset = paletteOffset,			-- palette offset in the palette blob in the cart file
+			}, effectNo
+		end),
+		sound = peek(animAddr + 9),
+		--unknown10 = peek(animAddr + 0xa),
+		--unknown11 = peekw(animAddr + 0xb),
+		wait = peek(animAddr + 0xd),
+	}, animIndex
+end):setmetatable(nil)
+
 -- TODO maybe return addrs for the next function to use
 -- so I dont have to peek and calc everything twice
 getBattleAnimSize = |
 	animIndex,	-- 0-443
 	effectNo	-- 0-2
 | do
-	-- struct names match my ff6-randomizer project
-	-- read battleAnimSet_t
-	assert.le(0, animIndex, 'animIndex')
-	assert.lt(animIndex, numBattleAnimSets, 'animIndex')
-	local animAddr = battleAnimSetBlobAddr + battleAnimSetSize * animIndex
-	
-	-- TODO idk what bit 15 does:
-	local effectIndex = peekw(animAddr + (effectNo << 1))
-	if effectIndex == 0xffff then return end
-	effectIndex &= 0x7fff
-	assert.le(0, effectIndex, 'effectIndex')
-	assert.lt(effectIndex, numBattleAnimEffects, 'effectIndex')
---[[
-	local palette = peek(animAddr + 6 + effectNo)	-- palette * 8 = color offset into sheets 14-21
-	if palette == 0xff then palette = 0 end	-- so TODO idk what to do with this palette
-	assert.le(0, palette, 'palette')
-	assert.lt(palette, numBattleAnimPalettes, 'palette')
-	palette <<= 3
-	local paletteOffset = palette & 0xff
-	local paletteBlobIndex = (palette >> 8) + 14
---]]
-	
-	local animWait = peek(animAddr + 0xd)
-
-	-- read battleAnimEffect_t
-	local effectAddr = battleAnimEffectBlobAddr + battleAnimEffectSize * effectIndex
-	local effectFrameIndexBase = peekw(effectAddr + 2)
-	assert.le(0, effectFrameIndexBase, 'effectFrameIndexBase')
-	assert.lt(effectFrameIndexBase, numBattleAnimFrame16x16TileOffsetBlobAddr, 'effectFrameIndexBase')
-	local effectFrame16x16TileOffsetAddr = battleAnimFrame16x16TileOffsetBlobAddr + (effectFrameIndexBase << 1)
-	local graphicSetIndex = peek(effectAddr + 1) | ((peek(effectAddr) & 0x40) << 2)
-	local numFrames = peek(effectAddr) & 0x3f	-- TODO what are the last 2 bits for?
-	local bpp = (peek(effectAddr) & 0x80) ~= 0 and 2 or 3
-	local sheetBlobBaseIndex = bpp == 2 and 22 or 24
-	local width = peek(effectAddr + 4)
-	local height = peek(effectAddr + 5)
-
-	return width, height, numFrames, animWait
+	local animset = battleAnimSets[animIndex]
+	if not animset then return end
+	local animeffect = animset.effects[effectNo]
+	if not animeffect then return end
+	local effect = animeffect.obj
+	return effect.width, effect.height, effect.numFrames, animset.wait
 end
 
 
@@ -933,137 +966,107 @@ drawBattleAnim = |
 	effectNo,	-- 0-2
 	frameIndex	-- varies per effect
 | do
-	local drawn
-
-	-- struct names match my ff6-randomizer project
-	-- read battleAnimSet_t
-	assert.le(0, animIndex, 'animIndex')
-	assert.lt(animIndex, numBattleAnimSets, 'animIndex')
-	local animAddr = battleAnimSetBlobAddr + battleAnimSetSize * animIndex
+	local animset = battleAnimSets[animIndex]
+	if not animset then return end
 	
-	-- TODO idk what bit 15 does:
-	local effectIndex = peekw(animAddr + (effectNo << 1))
-	if effectIndex == 0xffff then return end
-	effectIndex &= 0x7fff
-	assert.le(0, effectIndex, 'effectIndex')
-	assert.lt(effectIndex, numBattleAnimEffects, 'effectIndex')
+	local animeffect = animset.effects[effectNo]
+	if not animeffect then return end
 	
-	local palette = peek(animAddr + 6 + effectNo)	-- palette * 8 = color offset into sheets 14-21
-	-- palettes are usually non-0xff except animset #38 (vanish) ...
-	-- on that one one, effects 1 and 2 are provided, while only palette 2 is provided ...
-	-- otherwise typcally if an effect is 0xffff then the palette will be 0
-	--  (except battleANimSet 406-, which have effect==0xffff and palette==0xff)
-	if palette == 0xff then palette = 0 end	-- so TODO idk what to do with this palette
-	assert.le(0, palette, 'palette')
-	assert.lt(palette, numBattleAnimPalettes, 'palette')
-	palette <<= 3
-	local paletteOffset = palette & 0xff
-	local paletteBlobIndex = (palette >> 8) + 14
-	
-	local animWait = peek(animAddr + 0xd)
+	local effect = animeffect.obj
+	local numFrames = effect.numFrames
+	local bpp = effect.bpp
+	local sheetBlobBaseIndex = effect.sheetBlobBaseIndex
+	local graphicSetIndex = effect.graphicSetIndex
+	local width = effect.width
+	local height = effect.height
+	local graphicSetAddr = effect.graphicSetAddr
 
-
-	-- read battleAnimEffect_t
-	local effectAddr = battleAnimEffectBlobAddr + battleAnimEffectSize * effectIndex
-	local effectFrameIndexBase = peekw(effectAddr + 2)
-	assert.le(0, effectFrameIndexBase, 'effectFrameIndexBase')
-	assert.lt(effectFrameIndexBase, numBattleAnimFrame16x16TileOffsetBlobAddr, 'effectFrameIndexBase')
-	local effectFrame16x16TileOffsetAddr = battleAnimFrame16x16TileOffsetBlobAddr + (effectFrameIndexBase << 1)
-	local graphicSetIndex = peek(effectAddr + 1) | ((peek(effectAddr) & 0x40) << 2)
-	local numFrames = peek(effectAddr) & 0x3f	-- TODO what are the last 2 bits for?
-	local bpp = (peek(effectAddr) & 0x80) ~= 0 and 2 or 3
-	local sheetBlobBaseIndex = bpp == 2 and 22 or 24
-	local width = peek(effectAddr + 4)
-	local height = peek(effectAddr + 5)
-
-	local graphicSetAddr = battleAnimGraphicSetBaseAddrPerBpp[bpp] + (graphicSetIndex * 0x40)	-- each 8x8 tile info is 2 bytes, there are 0x20 per graphicSet
-	local tileLen = bpp << 3
 	-- if we frame past the end just return false
-	if frameIndex >= 0 and frameIndex < numFrames then
-		local pushpal = peek(ramaddr'paletteBlobIndex')
-		poke(ramaddr'paletteBlobIndex', paletteBlobIndex)
+	if frameIndex < 0 or frameIndex >= numFrames then return false end
 
-		-- addrs are relative to 0x110000
-		-- but they only exist in blob 0x110141
-		-- so all I did was copy blob 0x110141
-		-- so re-offset them from 0x110000 to 0x110141 
-		-- + 0x110000 - 0x110141
-		local animFrame16x16TileOffset = peekw(effectFrame16x16TileOffsetAddr + (frameIndex << 1)) - 0x141
-		assert.le(0, animFrame16x16TileOffset, 'animFrame16x16TileOffset')
-		assert.lt(animFrame16x16TileOffset, battleAnimFrame16x16TilesBlobSize, 'animFrame16x16TileOffset')
-		local frame16x16TilesAddr = battleAnimFrame16x16TileBlobAddr + animFrame16x16TileOffset
-		local lastTileOrder
-		local tile16Count = 0
-		drawn = true
-		for frameTile16x16Index=0,math.huge-1 do
-			tile16Count = frameTile16x16Index
-			local battleAnim16x16Tile = peekw(frame16x16TilesAddr + (frameTile16x16Index << 1))
-			local y = 0xf & battleAnim16x16Tile 
-			local x = 0xf & (battleAnim16x16Tile >> 4)
-			local tile16 = 0x3f & (battleAnim16x16Tile >> 8)
-			local hflip16 = 0 ~= 0x4000 & battleAnim16x16Tile
-			local vflip16 = 0 ~= 0x8000 & battleAnim16x16Tile
-			-- is an oob tile16 an end as well?
-			if x >= width then break end
-			if y >= height then break end
-			local tileOrder = x + width * y
-			if lastTileOrder and lastTileOrder >= tileOrder then break end
-			lastTileOrder = tileOrder
+	local paletteOffset = animeffect.paletteOffset
+	local paletteBlobIndex = animeffect.paletteBlobIndex
+	local pushpal = peek(ramaddr'paletteBlobIndex')
+	poke(ramaddr'paletteBlobIndex', paletteBlobIndex)
 
-			for yofs=0,1 do
-				for xofs=0,1 do
-					local graphicSetTile = peekw(
-						graphicSetAddr + ((
-							-- bit 0 is xofs
-							xofs
-							-- bits 123 is tile16 bits 012
-							| ((tile16 & 7) << 1)
-							-- bit 4 is yofs
-							| (yofs << 4)
-							-- bits 567 is tile16 bits 345
-							| (
-								-- .tile16 is 6 bits, so truncate 3 lower bits <-> & 0x38
-								(tile16 & 0x38) << 2
-							)
-						) << 1)
-					)
-					local tile8 = 0x3fff & graphicSetTile
-					local hflip8 = 0 ~= 0x4000 & graphicSetTile
-					local xformxofs = xofs
-					if hflip16 then
-						hflip8 = not hflip8
-						xformxofs = 1 - xformxofs
-					end
-					local vflip8 = 0 ~= 0x8000 & graphicSetTile
-					local xformyofs = yofs
-					if vflip16 then
-						vflip8 = not vflip8
-						xformyofs = 1 - xformyofs
-					end
+	-- addrs are relative to 0x110000
+	-- but they only exist in blob 0x110141
+	-- so all I did was copy blob 0x110141
+	-- so re-offset them from 0x110000 to 0x110141 
+	-- + 0x110000 - 0x110141
+	local animFrame16x16TileOffset = peekw(effect.frame16x16TileOffsetAddr + (frameIndex << 1)) - 0x141
+	assert.le(0, animFrame16x16TileOffset, 'animFrame16x16TileOffset')
+	assert.lt(animFrame16x16TileOffset, battleAnimFrame16x16TilesBlobSize, 'animFrame16x16TileOffset')
+	local frame16x16TilesAddr = battleAnimFrame16x16TileBlobAddr + animFrame16x16TileOffset
 
-					local spriteIndex = tile8 & 0x3ff
-					local sheetIndex = (tile8 >> 10) + sheetBlobBaseIndex
+	local lastTileOrder
+	for frameTile16x16Index=0,math.huge-1 do
+		local battleAnim16x16Tile = peekw(frame16x16TilesAddr + (frameTile16x16Index << 1))
+		local y = 0xf & battleAnim16x16Tile 
+		local x = 0xf & (battleAnim16x16Tile >> 4)
+		local tile16 = 0x3f & (battleAnim16x16Tile >> 8)
+		local hflip16 = 0 ~= 0x4000 & battleAnim16x16Tile
+		local vflip16 = 0 ~= 0x8000 & battleAnim16x16Tile
+		-- is an oob tile16 an end as well?
+		if x >= width then break end
+		if y >= height then break end
+		local tileOrder = x + width * y
+		if lastTileOrder and lastTileOrder >= tileOrder then break end
+		lastTileOrder = tileOrder
 
-					-- now finally draw the sprite
-					spr(
-						spriteIndex | (sheetIndex << 10),
-						((x << 1) | xformxofs) << 3,	-- screen x
-						((y << 1) | xformyofs) << 3,	-- screen y
-						1,						-- width in tiles
-						1,						-- height in tiles
-						(hflip8 and 1 or 0) ~ (vflip8 and 5 or 0),	-- orientation2d
-						1,						-- scale x
-						1,						-- scale y
-						paletteOffset,			-- palette offset
-						nil,					-- transparency index
-						nil,					-- sprite bit (TODO?)
-						nil						-- sprite mask (TODO?)
-					)
+		for yofs=0,1 do
+			for xofs=0,1 do
+				local graphicSetTile = peekw(
+					graphicSetAddr + ((
+						-- bit 0 is xofs
+						xofs
+						-- bits 123 is tile16 bits 012
+						| ((tile16 & 7) << 1)
+						-- bit 4 is yofs
+						| (yofs << 4)
+						-- bits 567 is tile16 bits 345
+						| (
+							-- .tile16 is 6 bits, so truncate 3 lower bits <-> & 0x38
+							(tile16 & 0x38) << 2
+						)
+					) << 1)
+				)
+				local tile8 = 0x3fff & graphicSetTile
+				local hflip8 = 0 ~= 0x4000 & graphicSetTile
+				local xformxofs = xofs
+				if hflip16 then
+					hflip8 = not hflip8
+					xformxofs = 1 - xformxofs
 				end
+				local vflip8 = 0 ~= 0x8000 & graphicSetTile
+				local xformyofs = yofs
+				if vflip16 then
+					vflip8 = not vflip8
+					xformyofs = 1 - xformyofs
+				end
+
+				local spriteIndex = tile8 & 0x3ff
+				local sheetIndex = (tile8 >> 10) + sheetBlobBaseIndex
+
+				-- now finally draw the sprite
+				spr(
+					spriteIndex | (sheetIndex << 10),
+					((x << 1) | xformxofs) << 3,	-- screen x
+					((y << 1) | xformyofs) << 3,	-- screen y
+					1,						-- width in tiles
+					1,						-- height in tiles
+					(hflip8 and 1 or 0) ~ (vflip8 and 5 or 0),	-- orientation2d
+					1,						-- scale x
+					1,						-- scale y
+					paletteOffset,			-- palette offset
+					nil,					-- transparency index
+					nil,					-- sprite bit (TODO?)
+					nil						-- sprite mask (TODO?)
+				)
 			end
 		end
-		poke(ramaddr'paletteBlobIndex', pushpal)
 	end
+	poke(ramaddr'paletteBlobIndex', pushpal)
 
-	return drawn
+	return true
 end
