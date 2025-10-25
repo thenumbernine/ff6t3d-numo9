@@ -1609,12 +1609,10 @@ Client.render = |:|do
 	--]]
 
 	lights_beginFrame()
-	-- [[ daytime?
+	-- daytime?
 	if self.useSunlight then
 		makeSunLight()		-- TODO this looks bad
-	end
-	--]]
-
+	else
 --[[ light on main player only
 	if self.useTorch == 2 then
 		makeSpotLight(
@@ -1636,6 +1634,7 @@ Client.render = |:|do
 		)
 	end
 --]]
+	end
 
 	--[[ floor?
 	tilemap(0, 0, 32, 32, 0, 0, 0, true, 8)
@@ -1654,6 +1653,7 @@ Client.render = |:|do
 		-- [[ spotlight on any ent you have
 		if ent.army
 		and ent.army.client
+		and not self.useSunlight
 		then
 			if self.useTorch == 2 then
 				makeSpotLight(

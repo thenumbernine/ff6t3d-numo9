@@ -65,13 +65,11 @@ Battle.updateCoroutine = |:|do
 	end
 end
 
-function Battle:entCanContinueTurn(ent)
-	return
-		not ent:getAttributeField'stopChargeTimer'
-		and ent.hp ~= 0
-end
+Battle.entCanContinueTurn = |:,ent|
+	not ent:getAttributeField'stopChargeTimer'
+	and ent.hp ~= 0
 
-function Battle:runBattleTicks()
+Battle.runBattleTicks = |:|do
 	-- increase the ct counters of all units by their speed
 	-- if any hit the max then do their turn
 
@@ -269,9 +267,7 @@ function Battle:runBattleTicks()
 					-- and remind them what they can use
 					-- we should check their requests regardless
 					local actionNames = self:entGetPotentialActions(unit)
-					local usableFlags = table.mapi(actionNames, function(actionName)
-						return self:entCanUseSkill(unit, actionName)
-					end)
+					local usableFlags = table.mapi(actionNames, |actionName| ((self:entCanUseSkill(unit, actionName))))
 					-- TODO - ensure absolutely that the current unit has already been set
 					-- sure, it's called ten lines up, but what with threads and what not...
 					self.currentEnt.player.serverConn:netcall{
@@ -488,7 +484,7 @@ Battle.performSkill = |:, args| do
 	self.entPerformSkillDepth -= 1
 end
 
-function Battle:chooseRandomAction()
+Battle.chooseRandomAction = |:|do
 	local ent = self.currentEnt
 	coroutine.yield()
 
@@ -609,7 +605,7 @@ end
 -- have calcRangeTiles provide a range (and movement means ... separate for characters jumping horz/vert than for projectiles)
 -- and only allow it to target within that range, so this would be range=1
 -- and attack would be in [0,1]
-function Battle:calcNeighborTiles(pos)
+Battle.calcNeighborTiles = |:,pos|do
 	local tiles = self:calcMovementTiles{
 		start = pos,
 		horz = 1,
@@ -813,7 +809,7 @@ Battle.calcTargettingTiles = |battle, args|do
 end
 
 -- TODO make this a Battle member
-local function unitsAtTilePos(battle, tilepos)
+local unitsAtTilePos = |battle, tilepos|do
 	local ents = table()
 	for _,army in ipairs(battle!.armies) do
 		for _,unit in ipairs(army.ents) do
@@ -826,7 +822,7 @@ local function unitsAtTilePos(battle, tilepos)
 end
 
 -- TODO make this a Battle member
-local function unitsAtTilesPos(battle, tilePositions)
+local unitsAtTilesPos = |battle, tilePositions|do
 	local ents = table()
 	for _,tilepos in ipairs(tilePositions) do
 		ents:append(unitsAtTilePos(battle, tilepos))
@@ -839,7 +835,7 @@ Battle.calcCurrentEntMoveTiles = |:| self:calcEntMoveTiles(self!.currentEnt)
 
 -- this is like "calcEntMoveTiles"
 -- which was also like "currentUnitCalcMoveTiles"
-function Battle:calcEntMoveTiles(ent)
+Battle.calcEntMoveTiles = |:,ent|do
 	local tiles = self:calcMovementTiles{
 		start = ent.standPos,
 		horz = ent:stat'move',
@@ -867,7 +863,7 @@ function Battle:calcEntMoveTiles(ent)
 end
 
 
-function Battle:unitsOnTiles(tiles)
+Battle.unitsOnTiles = |:,tiles|do
 	local ents = table()
 	for _,tilePos in ipairs(tiles) do
 		--[[ TODO I suspect I was halfway through copying updates across from WebTactics...
@@ -882,7 +878,7 @@ function Battle:unitsOnTiles(tiles)
 	return ents
 end
 
-function Battle:entCanUseSkill(ent, actionName)
+Battle.entCanUseSkill = |:,ent, actionName|do
 	for _,attribute in ipairs(table(ent.attributes)) do
 		if attribute.canUseSkill then
 			local res = attribute:canUseSkill(actionName)
@@ -898,7 +894,7 @@ end
 returns a list of all actions the unit can potentially use
 each has to be called by entCanUseSkill for whether or not it's usable
 --]]
-function Battle:entGetPotentialActions(ent)
+Battle.entGetPotentialActions = |:,ent|do
 	-- populate with the primary and secondary actions that the player is set to
 	local usableSkills = table{
 		skills.Fight,
@@ -924,7 +920,7 @@ function Battle:entGetPotentialActions(ent)
 end
 
 
-local function getSwings(attacker)
+local getSwings = |attacker| do
 	local swings = table()
 	for _,field in ipairs{'equipLHand', 'equipRHand'} do
 		local equip = attacker[field]
@@ -938,7 +934,7 @@ local function getSwings(attacker)
 	return swings
 end
 
-function Battle:attackTile(attacker, tile)
+Battle.attackTile = |:,attacker, tile|do
 	attacker:lookAt(tile + .5)
 
 	attacker:runAnim'waitForAttack'
@@ -980,7 +976,22 @@ function Battle:attackTile(attacker, tile)
 	end
 end
 
-function Battle:castSpell(caster, tile, spell)
+Battle.clientiter = |:| do
+	-- maybe I should store this upon battle init?
+	local clients = table()
+	for _,army in ipairs(self.armies) do
+		if army.client then
+			clients:insertUnique(army.client)
+		end
+	end
+	return coroutine.wrap(||do
+		for _,client in ipairs(clients) do
+			coroutine.yield(client)
+		end
+	end)
+end
+
+Battle.castSpell = |:,caster, tile, spell|do
 	local unitsOnTile
 	local chooseTileOrUnit = |tileOrUnit| do
 		tileOrUnit ??= 'tile'	-- tile by default
@@ -1004,6 +1015,19 @@ function Battle:castSpell(caster, tile, spell)
 			caster:resetSeq()
 			caster:runAnim'waitForCast'
 			caster:runAnim'cast'
+
+			-- pay for spell
+			local cost = caster:modifySpellCost(spell.cost)
+trace('spell cost',cost)
+			if cost > 0 then
+				-- i.e. drain mp before the spell goes off
+				if caster.mp < cost then
+					self:tellAllClients'Not enough MP!'
+					return
+				end
+				caster.mp = caster.mp - cost
+			end
+
 
 			local targetPos
 			if targetUnit then
@@ -1033,19 +1057,18 @@ function Battle:castSpell(caster, tile, spell)
 				local animset = battleAnimSets[animIndex]
 				if animset then
 --trace('casting spell', spell, 'has index', animIndex)
-					local threads = table()
+					local clientDrawThreads = table()
 					-- fork per client
-					for _,army in ipairs(self.armies) do
-						local client = army.client
-						if client and client.view then
-							local view = client.view
+					for client in self:clientiter() do
+						local view = client.view
+						if view then
 							for _,hitUnit in ipairs(hitUnits) do
 								-- do spell animation
 								-- TODO how to get spell battle animation
 								-- TODO link spells to their anim data beforehand?
 								-- TODO extract anim data to tables beforehand?
 								local x,y,z = hitUnit.pos:unpack()
-								threads:insert(client:fork(||do
+								clientDrawThreads:insert(client:fork(||do
 --trace('client fork spell anim begin')
 									for effectNo=0,2 do
 										local animeffect = animset.effects[effectNo]
@@ -1067,6 +1090,17 @@ function Battle:castSpell(caster, tile, spell)
 --trace('drawBattleAnim', animIndex, effectNo, frameIndex, 'result', result)
 													matpop()
 													poke(ramaddr'useHardwareLighting', useHardwareLighting)
+													
+													-- also add a light or something?
+													-- but only if it's not daytime?
+													if not client.useSunlight then
+														makePointLight(
+															x,
+															y,
+															z - 3
+														)												
+													end
+
 													flip()
 												until time() >= endTime
 											end
@@ -1079,8 +1113,8 @@ function Battle:castSpell(caster, tile, spell)
 							end
 						end
 					end
-					-- wait for all threads to finish
-					join(threads:unpack())
+					-- wait for all clientDrawThreads to finish
+					join(clientDrawThreads:unpack())
 				end
 			end
 
@@ -1104,7 +1138,7 @@ function Battle:castSpell(caster, tile, spell)
 	end
 end
 
-function Battle:stealFrom(target, thief)
+Battle.stealFrom = |:,target, thief|do
 	local otherPlayer = target?.army?.player
 	if not otherPlayer then return end
 
@@ -1157,19 +1191,17 @@ function Battle:stealFrom(target, thief)
 	thief:runAnim'attack'
 end
 
-function Battle:tellAllClients(text)
-	for _,army in ipairs(self.armies) do
-		if army.client then
-			Window{
-				client = army.client,
-				lines = {text},
-				-- TODO close after 'n' seconds if no 'a'
-			}
-		end
+Battle.tellAllClients = |:,text|do
+	for client in self:clientiter() do
+		Window{
+			client = client,
+			lines = {text},
+			-- TODO close after 'n' seconds if no 'a'
+		}
 	end
 end
 
-function Battle:useItemOnTile(attacker, item, tilepos)
+Battle.useItemOnTile = |:, attacker, item, tilepos| do
 	attacker:lookAt(tilepos + .5)
 	for _,unit in ipairs(unitsAtTilePos(self, tilepos)) do
 		calc:useItemOnUnit(unit, item, attacker)

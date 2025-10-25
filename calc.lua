@@ -97,32 +97,12 @@ function Calc:useItemOnUnit(target, item, user)
 end
 
 
--- TODO - maybe move spell mp subtract out of calc, as item subtract is outside as well
--- TODO while we're at it, move multiple item targets inside, as it is outside atm?
+-- TODO move multiple item targets inside, as it is outside atm?
 function Calc:castSpell(targets, caster, spell, inmenu)
 	assert(targets)
 	assert(spell)
 	assert(caster)
 trace('Calc:castSpell spell='..spell.name..' targets', table.mapi(targets, |v| v.anim?.name or 'nil'):unpack())
-	
-	local cost = caster:modifySpellCost(spell.cost)
-	trace('spell cost',cost)	
-	if cost > 0 then
-		-- i.e. drain mp before the spell goes off
-		if caster.mp < cost then
-			
-			-- TODO battle all clients iterator or something
-			for _,army in ipairs(caster.battle.armies) do
-				if army.client then
-					-- TODO make this modeless / close after duration
-					army.client:dialog('Not enough MP!')
-				end
-			end
-
-			return
-		end
-		caster.mp = caster.mp - cost
-	end
 	
 	for _,target in ipairs(targets) do
 		trace('testing target', target.anim?.name)
