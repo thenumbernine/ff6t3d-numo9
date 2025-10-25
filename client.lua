@@ -1338,7 +1338,13 @@ Client.init = |:|do
 	}
 
 	self.winstack = table()
+
+	-- put threads here to have them draw in this client
+	self.drawThreads = Threads()
 end
+
+-- fork for drawing
+Client.fork = |:, ...| self.drawThreads:add(...)
 
 -- start these as false
 -- scenes turn them to 'true' (after cut scene / giving player control)
@@ -1682,9 +1688,10 @@ Client.render = |:|do
 		--]]
 	end
 
+	self.drawThreads:update()
+
 	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
 	poke(ramaddr'useHardwareLighting', 0)
-
 	lights_endFrame()
 
 	-- TODO FIXME atm depth of field only works over allthe screen

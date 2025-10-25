@@ -1029,7 +1029,7 @@ function Battle:castSpell(caster, tile, spell)
 				local endTime = time() + .3
 				while time() < endTime do
 					for _,hitUnit in ipairs(hitUnits) do
-						-- [[ do spell effects here
+						--[[ do spell effects here
 						-- TODO use spell sprites
 						particles:add{
 							pos = hitUnit.standPos
@@ -1041,6 +1041,46 @@ function Battle:castSpell(caster, tile, spell)
 							blend = 0,	-- additive blending
 							--blend = 1,	-- average
 						}
+						--]]
+						-- [[ animation
+						-- TODO how to get spell battle animation
+						-- TODO link spells to their anim data beforehand?
+						-- TODO extract anim data to tables beforehand?
+						local animIndex = table.find(spells, spell)
+						local x,y,z = hitUnit.pos:unpack()
+						if animIndex then
+							animIndex -= 1
+							-- TODO fork per client plz
+							for _,army in ipairs(self.armies) do
+								local client = army.client
+								if client then
+									client:fork(||do
+										local view = client.view
+										for effectNo=0,2 do
+											local w, h, numFrames, animWait = getBattleAnimSize(animIndex, effectNo)
+											if w then
+												for frameIndex=0,numFrames-1 do
+													for wait=0,animWait-1 do
+														poke(ramaddr'useHardwareLighting', 0)
+														matpush()
+														mattrans(x,y,z)
+														matrot(math.rad(view.angle + 90), 0, 0, 1)
+														matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
+														mattrans(-w/2, -h, .1)
+														matscale(1/16, 1/16, 1/16)
+														local result = drawBattleAnim(animIndex, effectNo, frameIndex)
+trace('drawBattleAnim', animIndex, effectNo, frameIndex, 'result', result)
+														matpop()
+														poke(ramaddr'useHardwareLighting', useHardwareLighting)
+														flip()
+													end
+												end
+											end
+										end
+									end)
+								end
+							end
+						end
 						--]]
 					end
 					flip()
@@ -1141,6 +1181,7 @@ end
 
 -- used for drawing borders around battles etc
 Battle.drawBorder=|:|do
+--[=[ TODO something that looks nice
 	local b = self.bbox
 
 	matpush()
@@ -1155,4 +1196,5 @@ Battle.drawBorder=|:|do
 		)
 	end
 	matpop()
+--]=]
 end

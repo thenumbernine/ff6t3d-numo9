@@ -28,6 +28,7 @@ math.randomseed(tstamp())
 
 --#include ext/class.lua
 --#include ext/range.lua
+--#include ext/threads.lua
 --#include vec/vec2.lua
 --#include vec/box2.lua
 --#include vec/vec3.lua
@@ -35,43 +36,7 @@ math.randomseed(tstamp())
 --#include numo9/matstack.lua
 --#include numo9/screen.lua
 
--- make this numo9/threads ? ext/threads ? idk?
-threads = {
-	threads = table(),
-	add = |:, f, ...| do
-		local th = coroutine.create(f)
-		self.threads:insert(th)
-		local res, err = coroutine.resume(th, ...)
-		if not res then
-			trace(err)
-			trace(traceback(th))
-		end
-		return th
-	end,
-	remove = |:, th| do
-		self.threads:removeObject(th)
-	end,
-	update = |:| do
-		local i = 1
-		while i <= #self.threads do
-			local th = self.threads[i]
-			local res, err
-			if coroutine.status(th) == 'dead' then
-				res, err = false, 'dead'
-			else
-				res, err = coroutine.resume(th)
-				if not res then
-					trace(err..'\n'..traceback(th))
-				end
-			end
-			if not res then
-				self.threads:remove(i)
-			else
-				i = i + 1
-			end
-		end
-	end,
-}
+threads = Threads()
 fork = |...| threads:add(...)
 
 sleep = |dt| do
@@ -347,6 +312,7 @@ draw=|connID, ...|do
 
 	-- update here or in update()?
 	client:update()
+
 	client:render()
 end
 

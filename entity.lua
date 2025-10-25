@@ -532,7 +532,8 @@ end
 		matpop()
 	end
 
-	-- while we're here...
+--[[
+	-- while we're here... test out animations
 	if self.army and self.army.client then
 --		blend(0)
 		poke(ramaddr'useHardwareLighting', 0)
@@ -557,10 +558,11 @@ else
 		end
 	end
 end
-trace('anim', hackAnimIndex, hackEffectNo, hackFrameIndex, numFrames)
+--trace('anim', hackAnimIndex, hackEffectNo, hackFrameIndex, numFrames)
 		poke(ramaddr'useHardwareLighting', useHardwareLighting)
 --		blend(-1)
 	end
+--]]
 
 	matpop()
 end

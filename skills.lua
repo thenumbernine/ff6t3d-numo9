@@ -899,7 +899,7 @@ getBattleAnimSize = |
 	effectIndex &= 0x7fff
 	assert.le(0, effectIndex, 'effectIndex')
 	assert.lt(effectIndex, numBattleAnimEffects, 'effectIndex')
-	
+--[[
 	local palette = peek(animAddr + 6 + effectNo)	-- palette * 8 = color offset into sheets 14-21
 	if palette == 0xff then palette = 0 end	-- so TODO idk what to do with this palette
 	assert.le(0, palette, 'palette')
@@ -907,9 +907,9 @@ getBattleAnimSize = |
 	palette <<= 3
 	local paletteOffset = palette & 0xff
 	local paletteBlobIndex = (palette >> 8) + 14
+--]]
 	
 	local animWait = peek(animAddr + 0x1d)
-
 
 	-- read battleAnimEffect_t
 	local effectAddr = battleAnimEffectBlobAddr + battleAnimEffectSize * effectIndex
@@ -924,7 +924,7 @@ getBattleAnimSize = |
 	local width = peek(effectAddr + 4)
 	local height = peek(effectAddr + 5)
 
-	return width, height, numFrames
+	return width, height, numFrames, animWait
 end
 
 
@@ -959,8 +959,6 @@ drawBattleAnim = |
 	palette <<= 3
 	local paletteOffset = palette & 0xff
 	local paletteBlobIndex = (palette >> 8) + 14
-	local pushpal = peek(ramaddr'paletteBlobIndex')
-	poke(ramaddr'paletteBlobIndex', paletteBlobIndex)
 	
 	local animWait = peek(animAddr + 0x1d)
 
@@ -982,13 +980,15 @@ drawBattleAnim = |
 	local tileLen = bpp << 3
 	-- if we frame past the end just return false
 	if frameIndex >= 0 and frameIndex < numFrames then
-		local animFrame16x16TileOffset = peekw(effectFrame16x16TileOffsetAddr + (frameIndex << 1))
-			-- addrs are relative to 0x110000
-			-- but they only exist in blob 0x110141
-			-- so all I did was copy blob 0x110141
-			-- so re-offset them from 0x110000 to 0x110141 
-			-- + 0x110000 - 0x110141
-			- 0x141
+		local pushpal = peek(ramaddr'paletteBlobIndex')
+		poke(ramaddr'paletteBlobIndex', paletteBlobIndex)
+
+		-- addrs are relative to 0x110000
+		-- but they only exist in blob 0x110141
+		-- so all I did was copy blob 0x110141
+		-- so re-offset them from 0x110000 to 0x110141 
+		-- + 0x110000 - 0x110141
+		local animFrame16x16TileOffset = peekw(effectFrame16x16TileOffsetAddr + (frameIndex << 1)) - 0x141
 		assert.le(0, animFrame16x16TileOffset, 'animFrame16x16TileOffset')
 		assert.lt(animFrame16x16TileOffset, battleAnimFrame16x16TilesBlobSize, 'animFrame16x16TileOffset')
 		local frame16x16TilesAddr = battleAnimFrame16x16TileBlobAddr + animFrame16x16TileOffset
@@ -1062,9 +1062,8 @@ drawBattleAnim = |
 				end
 			end
 		end
+		poke(ramaddr'paletteBlobIndex', pushpal)
 	end
-
-	poke(ramaddr'paletteBlobIndex', pushpal)
 
 	return drawn
 end

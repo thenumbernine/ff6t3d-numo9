@@ -94,13 +94,13 @@ scene_1.start = |:| do
 	-- TODO instead of a global, have main collect stages , create and destroy as clients request them.
 
 	--stage = Stage{index=0}	-- sabin's house
-	stage = Stage{index=1}		-- thamasa
+	--stage = Stage{index=1}	-- thamasa
 	--stage = Stage{index=2}	-- orbonne
 	--stage = Stage{index=3}	-- world
 	--stage = Stage{index=4}	-- figaro castle library
-	--stage = Stage{index=6, sheet=10, palette=2}	-- narshe
-	--self.drawBackground = self.drawBackground_black
-	self.drawBackground = self.drawBackground_sky
+	stage = Stage{index=6, sheet=10, palette=2}	-- narshe
+	self.drawBackground = self.drawBackground_black
+	--self.drawBackground = self.drawBackground_sky
 	--[[ world map
 	stage = Stage{index=5, sheet=9, palette=1}
 	useHardwareLighting=0
@@ -187,9 +187,9 @@ end
 scene_1.startClient = |:, client| do
 	client.canTurnCamera = true
 	client.canControlLeader = true
-	client.useSunlight = true
+	--client.useSunlight = true
 	--client.useTorch = 1	-- point light around player
-	--client.useTorch = 2	-- spot light on player
+	client.useTorch = 2	-- spot light on player
 
 	--client.army:addItems(range(20):mapi(|| table.pickRandom(items)))
 	client.player:addItems(items)
