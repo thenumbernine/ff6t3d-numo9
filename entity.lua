@@ -525,9 +525,18 @@ end
 		poke(ramaddr'paletteBlobIndex', 0)
 	else
 		-- let me know something is there ...
+		matpush()
 		matscale(1/16, 1/16, 1/16)
 		mattrans(-4, -12)
 		drawTextWithBorder'?'
+		matpop()
+	end
+
+	-- while we're here...
+	if self.army and self.army.client then
+		mattrans(-1, -3)
+		matscale(1/16, 1/16, 1/16)
+		drawBattleAnim(0, 0, 1)
 	end
 
 	matpop()
