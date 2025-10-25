@@ -881,6 +881,8 @@ local battleAnimGraphicSetBaseAddrPerBpp = {
 	[3] = battleAnimGraphicsSets3bppBlobAddr,
 }
 
+-- TODO maybe return addrs for the next function to use
+-- so I dont have to peek and calc everything twice
 getBattleAnimSize = |
 	animIndex,	-- 0-443
 	effectNo	-- 0-2
@@ -899,13 +901,12 @@ getBattleAnimSize = |
 	assert.lt(effectIndex, numBattleAnimEffects, 'effectIndex')
 	
 	local palette = peek(animAddr + 6 + effectNo)	-- palette * 8 = color offset into sheets 14-21
+	if palette == 0xff then palette = 0 end	-- so TODO idk what to do with this palette
 	assert.le(0, palette, 'palette')
 	assert.lt(palette, numBattleAnimPalettes, 'palette')
 	palette <<= 3
 	local paletteOffset = palette & 0xff
 	local paletteBlobIndex = (palette >> 8) + 14
-	local pushpal = peek(ramaddr'paletteBlobIndex')
-	poke(ramaddr'paletteBlobIndex', paletteBlobIndex)
 	
 	local animWait = peek(animAddr + 0x1d)
 
@@ -948,6 +949,11 @@ drawBattleAnim = |
 	assert.lt(effectIndex, numBattleAnimEffects, 'effectIndex')
 	
 	local palette = peek(animAddr + 6 + effectNo)	-- palette * 8 = color offset into sheets 14-21
+	-- palettes are usually non-0xff except animset #38 (vanish) ...
+	-- on that one one, effects 1 and 2 are provided, while only palette 2 is provided ...
+	-- otherwise typcally if an effect is 0xffff then the palette will be 0
+	--  (except battleANimSet 406-, which have effect==0xffff and palette==0xff)
+	if palette == 0xff then palette = 0 end	-- so TODO idk what to do with this palette
 	assert.le(0, palette, 'palette')
 	assert.lt(palette, numBattleAnimPalettes, 'palette')
 	palette <<= 3
