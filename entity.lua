@@ -534,14 +534,31 @@ end
 
 	-- while we're here...
 	if self.army and self.army.client then
+		blend(0)
 		poke(ramaddr'useHardwareLighting', 0)
-		local animIndex, effectNo = 0, 0
-		local w, h, numFrames = getBattleAnimSize(animIndex, effectNo) 
-		local frameIndex = math.floor(10 * time()) % numFrames
-		mattrans(-w/2, -h)
-		matscale(1/16, 1/16, 1/16)
-		drawBattleAnim(animIndex, effectNo, frameIndex)
-		poke(ramaddr'useHardwareLighting', useHardwareLighting)
+hackAnimIndex = hackAnimIndex or 0
+hackEffectNo = 	hackEffectNo or 0
+		local w, h, numFrames = getBattleAnimSize(hackAnimIndex, hackEffectNo) 
+		if w then
+hackFrameIndex = math.floor(10 * time()) % numFrames
+hackLastFrameIndex = hackLastFrameIndex or hackFrameIndex 
+			mattrans(-w/2, -h, .1)
+			matscale(1/16, 1/16, 1/16)
+			drawBattleAnim(hackAnimIndex, hackEffectNo, hackFrameIndex)
+			poke(ramaddr'useHardwareLighting', useHardwareLighting)
+		end
+if not w or hackLastFrameIndex > hackFrameIndex then
+	hackEffectNo += 1
+	if hackEffectNo >= 3 then
+		hackEffectNo = 0
+		hackAnimIndex += 1
+		if hackAnimIndex >= 444 then
+			hackAnimIndex = 0
+		end
+	end
+end
+hackLastFrameIndex = hackFrameIndex
+		blend(-1)
 	end
 
 	matpop()
