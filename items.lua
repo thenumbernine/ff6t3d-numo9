@@ -72,8 +72,12 @@ local equipmentClassName = table{
 	'armor',
 }
 
-
-local equipSection = makeFlagSection(table.mapi(jobs, |job| job.name))
+	-- first 14 chars jobs.
+local equipSection = makeFlagSection(
+	table(charBaselineStats)
+	:sub(1,16)	-- some baselines have no jobs, and those will screw up the flags section, so omit them
+	:mapi(|char| char!.job!.name)
+)
 
 local evadeFunc = |x| do
 	if x > 10 then x = -99
@@ -445,3 +449,11 @@ end))
 	:setmetatable(nil)
 
 applyNamedFields(items)
+
+for _,char in ipairs(charBaselineStats) do
+	for _,field in ipairs(BattleEnt.equipFields) do
+		if char[field] then	-- equipEsper is missing
+			char[field] = getItem(char[field])
+		end
+	end
+end

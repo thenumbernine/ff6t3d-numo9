@@ -191,7 +191,7 @@ scene_1.startClient = |:, client| do
 	--client.useTorch = 1	-- point light around player
 	client.useTorch = 2	-- spot light on player
 
-	--client.army:addItems(range(20):mapi(|| table.pickRandom(items)))
+	--client.player:addItems(range(20):mapi(|| table.pickRandom(items)))
 	client.player:addItems(items)
 
 	local npc = makeGoodNPC()

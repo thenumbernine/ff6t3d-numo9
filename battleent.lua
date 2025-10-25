@@ -861,10 +861,22 @@ BattleEnt.canEquip = |:, field, item| do
 		return false
 	end
 
-	if not self.job
-	or not item.jobsCanUse
-	or (item.jobsCanUse ~= 'any' and not table.find(item.jobsCanUse, self.job.name))
-	then return false end
+--trace('equipper job:', self.job?.name)
+	if not self.job then
+--trace('... has no job, cannot determine equipment -- failing')
+		return false
+	end
+	if not item.jobsCanUse then
+--trace('... item has no jobsCanUse -- failing')
+		return false
+	end
+--trace('jobsCanUse', getfenv(0).require'ext.tolua'(item.jobsCanUse))
+	if item.jobsCanUse ~= 'any'
+	and not item.jobsCanUse[self.job.name]
+	then
+--trace('jobsCanUse didnt work for this job -- failing')
+		return false
+	end
 
 --trace("success!")
 	return true
@@ -878,7 +890,7 @@ BattleEnt.checkEquip = |:| do
 		local curEquip = self[equipField]
 		if curEquip and not self:canEquip(equipField, curEquip) then
 			self:setEquip(equipField, nil)
-			self.army:addItem(curEquip)
+			self.army.player:addItem(curEquip)
 		end
 	end
 end
@@ -890,6 +902,8 @@ this does not move the previous item from the equip field to the inventory
 -- that has to be done separately
 --]]
 BattleEnt.setEquip = |:, field, item| do
+	if item then assert.is(item, Item) end
+
 	if not self.equipFields:find(field) then
 		error("tried to set equip on bad field"..tostring(field))
 	end
@@ -1060,7 +1074,7 @@ BattleEnt.update = |:| do
 
 	-- TODO this vs .dead vs hp==0 ...
 	if self:countsTowardsLose() then return end
-	
+
 	if self.battle then return end -- then let the battle thread handle us
 
 	if not (

@@ -32,7 +32,7 @@ Client.btnr = |:, key, ...|
 
 Client.skipWithX = |:,args| do
 	local f = args![1]
-	-- basically a join() function:
+	-- basically a join() function, but with a per-iteration test for 'x':
 	local th = fork(f)
 	while true do
 		local status = coroutine.status(th)
@@ -948,19 +948,21 @@ Client.ChooseEquipItemWindow.init = |:, args| do
 	local statWin = args.statWin
 	local nullItem = {name='-None-'}
 	self:setLines(
-		table{nullItem}
-		:append(self.army.player.backpack:mapi(|entry| entry.item.name..' x'..entry.count))
-		:mapi(|item,i,t| do
-			local text = item.name
+		table{{item=nullItem, count=1}}
+		:append(self.army.player.backpack)
+		:mapi(|entry,i,t| do
+			local item = entry.item
+			local text = item.name..(entry.count == 1 and '' or ' x'..entry.count)
 			if item == nullItem then item = nil end
+			-- filter out unequippable?
 			if item and not ent:canEquip(equipField, item) then return end
 			return {
 				text = text,
-				onMove = ||do
-					statWin:refresh(equipField, item)
-				end,
+				onMove = || statWin:refresh(equipField, item),
+				-- grey out unequippable?
+				--disabled = || item and not ent:canEquip(equipField, item),
 				onSelect = ||do
-					self.army:addItem(ent[equipField])
+					self.army.player:addItem(ent[equipField])
 					ent:setEquip(equipField, nil)
 
 					self.army.player:removeItem(item)

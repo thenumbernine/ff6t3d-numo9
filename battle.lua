@@ -1025,72 +1025,59 @@ function Battle:castSpell(caster, tile, spell)
 				if spell.enemiesOnly and hitUnit.army == caster.army then hitUnits:remove(i) end
 			end
 
-			do
-				local endTime = time() + .3
-				while time() < endTime do
-					for _,hitUnit in ipairs(hitUnits) do
-						--[[ do spell effects here
-						-- TODO use spell sprites
-						particles:add{
-							pos = hitUnit.standPos
-								+ vec3(math.random(), math.random(), math.random()),
-							vel = vec3(0, 0, (math.random() + 1) * 3),
-							radius = (math.random() + 1) * .2,
-							endTime = time() + (3 + 2 * math.random()),
-							--blend = -1,	-- no blending
-							blend = 0,	-- additive blending
-							--blend = 1,	-- average
-						}
-						--]]
-						-- [[ animation
-						-- TODO how to get spell battle animation
-						-- TODO link spells to their anim data beforehand?
-						-- TODO extract anim data to tables beforehand?
-						local animIndex = table.find(spells, spell)
-trace('casting spell', spell, 'has index', animIndex)						
-						local x,y,z = hitUnit.pos:unpack()
-						if animIndex then
-							animIndex -= 1
-							-- TODO fork per client plz
-							for _,army in ipairs(self.armies) do
-								local client = army.client
-								local view = client and client.view
-trace('army', army, 'has client', client, 'view', view)
-								if client and view then
-									client:fork(||do
-trace('client fork spell anim begin')										
-										for effectNo=0,2 do
-											local w, h, numFrames, animWait = getBattleAnimSize(animIndex, effectNo)
-trace('getBattleAnimSize', w, h, numFrames, animWait)
-											if w then
-												for frameIndex=0,numFrames-1 do
-trace('...drawing frame', frameIndex, 'at time', time())
-													for wait=0,animWait-1 do
-														poke(ramaddr'useHardwareLighting', 0)
-														matpush()
-														mattrans(x,y,z)
-														matrot(math.rad(view.angle + 90), 0, 0, 1)
-														matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
-														mattrans(-w/2, -h, .1)
-														matscale(1/16, 1/16, 1/16)
-														local result = drawBattleAnim(animIndex, effectNo, frameIndex)
-trace('drawBattleAnim', animIndex, effectNo, frameIndex, 'result', result)
-														matpop()
-														poke(ramaddr'useHardwareLighting', useHardwareLighting)
-														flip()
-													end
-												end
+			-- if theres an animation for the spell to play ...
+			-- TODO specify per-unit animations vs per-spell animations, or both
+			local animIndex = table.find(spells, spell)
+			if animIndex then
+				animIndex -= 1
+--trace('casting spell', spell, 'has index', animIndex)
+				local threads = table()
+				-- fork per client
+				for _,army in ipairs(self.armies) do
+					local client = army.client
+					if client and client.view then
+						local view = client.view
+						for _,hitUnit in ipairs(hitUnits) do
+							-- do spell animation
+							-- TODO how to get spell battle animation
+							-- TODO link spells to their anim data beforehand?
+							-- TODO extract anim data to tables beforehand?
+							local x,y,z = hitUnit.pos:unpack()
+							threads:insert(client:fork(||do
+--trace('client fork spell anim begin')
+								for effectNo=0,2 do
+									local w, h, numFrames, animWait = getBattleAnimSize(animIndex, effectNo)
+--trace('getBattleAnimSize', w, h, numFrames, animWait)
+									if w then
+										for frameIndex=0,numFrames-1 do
+--trace('...drawing frame', frameIndex, 'at time', time())
+											local endTime = animWait / 60
+											while time() < endTime do
+												poke(ramaddr'useHardwareLighting', 0)
+												matpush()
+												mattrans(x,y,z)
+												matrot(math.rad(view.angle + 90), 0, 0, 1)
+												matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
+												mattrans(-w/2, -h, .1)
+												matscale(1/16, 1/16, 1/16)
+												local result = drawBattleAnim(animIndex, effectNo, frameIndex)
+--trace('drawBattleAnim', animIndex, effectNo, frameIndex, 'result', result)
+												matpop()
+												poke(ramaddr'useHardwareLighting', useHardwareLighting)
+												flip()
 											end
 										end
-trace('client fork spell anim end')										
-									end)
+									end
 								end
-							end
+--trace('client fork spell anim end')
+							end))
+							-- wait half a second or so between animations per unit
+							sleep(.5)
 						end
-						--]]
 					end
-					flip()
 				end
+				-- wait for all threads to finish
+				join(threads:unpack())
 			end
 
 			-- calc:castSpell subtracts out MP from the caster
@@ -1150,7 +1137,7 @@ function Battle:stealFrom(target, thief)
 		local equipField = table.pickRandom(BattleEnt.equipFields)
 		local item = target[equipField]
 		target:setEquip(equipField, nil)
-		thief.army:addItem(item)
+		thief.army.player:addItem(item)
 	end
 
 	-- hmm popups ... should be used for stealing, for casting spells, ...

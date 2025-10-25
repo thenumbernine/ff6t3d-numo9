@@ -28,12 +28,15 @@ Player.addItems = |:, items|do
 	end
 end
 
-Player.addItem = |:,item|do
+Player.addItem = |:,item, count|do
+	if not item then return end
+	count ??= 1
+	if count <= 0 then return end
 	local _, entry = self.backpack:find(nil, |entry| entry.item == item)
 	if entry then
-		entry.count += 1	-- rollover for save?  or nah let the caller decide
+		entry.count += count	-- rollover for save?  or nah let the caller decide
 	else
-		self.backpack:insert{item=item, count=1}
+		self.backpack:insert{item=item, count=count}
 	end
 end
 
@@ -41,6 +44,7 @@ end
 -- returns:
 --	whether there was something to be removed
 Player.removeItem = |:,item|do
+	if not item then return end
 	local index, entry = self.backpack:find(nil, |entry| entry.item == item)
 	if not entry then return false end
 

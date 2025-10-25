@@ -68,7 +68,7 @@ local spritesForChars = {
 	'kefka',
 }
 
-local charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
+charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
 	local charStatAddr = charStatBlobAddr + charIndex * 0x16
 	local sprite = spritesForChars[1+charIndex]
 	local ch = {
@@ -80,6 +80,7 @@ local charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
 			for _,job in ipairs(jobs) do
 				if job.sprite == sprite then return job end
 			end
+--trace('failed to find job for charBaselineStats #'..charIndex)
 		end)(),
 		hpMax = peek(0 + charStatAddr),
 		mpMax = peek(1 + charStatAddr),
@@ -108,12 +109,13 @@ local charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
 		magicEvade = peek(0xe + charStatAddr),
 
 		-- items:
-		equipLHand = getItem(peek(0xf + charStatAddr)),
-		equipRHand = getItem(peek(0x10 + charStatAddr)),
-		equipHead = getItem(peek(0x11 + charStatAddr)),
-		equipBody = getItem(peek(0x12 + charStatAddr)),
-		equipRelic1 = getItem(peek(0x13 + charStatAddr)),
-		equipRelic2 = getItem(peek(0x14 + charStatAddr)),
+		-- converted to items[] at bottom of items.lua
+		equipLHand = peek(0xf + charStatAddr),
+		equipRHand = peek(0x10 + charStatAddr),
+		equipHead = peek(0x11 + charStatAddr),
+		equipBody = peek(0x12 + charStatAddr),
+		equipRelic1 = peek(0x13 + charStatAddr),
+		equipRelic2 = peek(0x14 + charStatAddr),
 
 		level = peek(0x15 + charStatAddr),
 	}

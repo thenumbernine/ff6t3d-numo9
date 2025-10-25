@@ -44,6 +44,20 @@ sleep = |dt| do
 	repeat flip() until time() >= endTime
 end
 
+join = |...| do
+	local threads = setmetatable({...}, table)
+	while #threads > 0 do
+		for i=#threads,1,-1 do
+			local status = coroutine.status(threads[i])
+			-- wait until thread is done
+			if status == 'dead' then 
+				threads:remove(i)
+			end
+		end
+		flip()
+	end
+end
+
 --mode(42)	-- 16:9 480x270x8bpp-indexed
 mode(255)	-- native-resolution mode
 --local screenSize = vec2(480, 270)
@@ -192,7 +206,13 @@ end
 --#include dbgen.lua
 
 -- generated, requires dbgen
+
+-- needs to go before items, because items uses job list for flags
+--#include charstats.lua
+
 --#include items.lua
+-- bottom of items will map charBaselineStats.equip* to items
+
 --#include attributes.lua
 
 -- bottom of skills will map jobs.skills to skills[]
@@ -203,7 +223,6 @@ end
 --#include monsterstats.lua
 
 --#include monster-sheet-info.lua
---#include charstats.lua
 
 --#include monster.lua
 --#include view.lua
