@@ -909,7 +909,7 @@ getBattleAnimSize = |
 	local paletteBlobIndex = (palette >> 8) + 14
 --]]
 	
-	local animWait = peek(animAddr + 0x1d)
+	local animWait = peek(animAddr + 0xd)
 
 	-- read battleAnimEffect_t
 	local effectAddr = battleAnimEffectBlobAddr + battleAnimEffectSize * effectIndex
@@ -960,7 +960,7 @@ drawBattleAnim = |
 	local paletteOffset = palette & 0xff
 	local paletteBlobIndex = (palette >> 8) + 14
 	
-	local animWait = peek(animAddr + 0x1d)
+	local animWait = peek(animAddr + 0xd)
 
 
 	-- read battleAnimEffect_t

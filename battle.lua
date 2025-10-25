@@ -1047,19 +1047,24 @@ function Battle:castSpell(caster, tile, spell)
 						-- TODO link spells to their anim data beforehand?
 						-- TODO extract anim data to tables beforehand?
 						local animIndex = table.find(spells, spell)
+trace('casting spell', spell, 'has index', animIndex)						
 						local x,y,z = hitUnit.pos:unpack()
 						if animIndex then
 							animIndex -= 1
 							-- TODO fork per client plz
 							for _,army in ipairs(self.armies) do
 								local client = army.client
-								if client then
+								local view = client and client.view
+trace('army', army, 'has client', client, 'view', view)
+								if client and view then
 									client:fork(||do
-										local view = client.view
+trace('client fork spell anim begin')										
 										for effectNo=0,2 do
 											local w, h, numFrames, animWait = getBattleAnimSize(animIndex, effectNo)
+trace('getBattleAnimSize', w, h, numFrames, animWait)
 											if w then
 												for frameIndex=0,numFrames-1 do
+trace('...drawing frame', frameIndex, 'at time', time())
 													for wait=0,animWait-1 do
 														poke(ramaddr'useHardwareLighting', 0)
 														matpush()
@@ -1077,6 +1082,7 @@ trace('drawBattleAnim', animIndex, effectNo, frameIndex, 'result', result)
 												end
 											end
 										end
+trace('client fork spell anim end')										
 									end)
 								end
 							end
