@@ -882,7 +882,8 @@ local battleAnimGraphicSetBaseAddrPerBpp = {
 	[3] = battleAnimGraphicsSets3bppBlobAddr,
 }
 
--- 0-based
+
+-- 0-based, doesn't include the palette or wait info, that is in the battleAnimSets[] and their .effect[]s
 local battleAnimEffects = range(0,numBattleAnimEffects-1):mapi(|effectIndex|do
 	local effectAddr = battleAnimEffectBlobAddr + battleAnimEffectSize * effectIndex
 	local effectFrameIndexBase = peekw(effectAddr + 2)
@@ -912,8 +913,10 @@ local battleAnimEffects = range(0,numBattleAnimEffects-1):mapi(|effectIndex|do
 	}, effectIndex
 end)
 
--- 0-based
-local battleAnimSets = range(0,numBattleAnimSets-1):mapi(|animIndex|do
+BattleAnimEffect = class()
+
+-- 0-based, global scope
+battleAnimSets = range(0,numBattleAnimSets-1):mapi(|animIndex|do
 	local animAddr = battleAnimSetBlobAddr + battleAnimSetSize * animIndex
 	return {
 		effects = range(0,2):mapi(|effectNo,_,t| do
@@ -930,14 +933,14 @@ local battleAnimSets = range(0,numBattleAnimSets-1):mapi(|animIndex|do
 			local paletteOffset = paletteIndex & 0xff
 			local paletteBlobIndex = (paletteIndex >> 8) + 14
 
-			return {
+			return setmetatable({
 				--number = effectNo,	-- 0-2
 				--index = effectIndex,
-				obj = battleAnimEffects![effectIndex],
+				effect = battleAnimEffects![effectIndex],	-- animeffect.effect always exists
 				--unknown15 = unknown15,
 				paletteBlobIndex = paletteBlobIndex,	-- palette index in the cart file
 				paletteOffset = paletteOffset,			-- palette offset in the palette blob in the cart file
-			}, effectNo
+			}, BattleAnimEffect), effectNo
 		end),
 		sound = peek(animAddr + 9),
 		--unknown10 = peek(animAddr + 0xa),
@@ -946,43 +949,12 @@ local battleAnimSets = range(0,numBattleAnimSets-1):mapi(|animIndex|do
 	}, animIndex
 end):setmetatable(nil)
 
--- TODO maybe return addrs for the next function to use
--- so I dont have to peek and calc everything twice
-getBattleAnimSize = |
-	animIndex,	-- 0-443
-	effectNo	-- 0-2
-| do
-	local animset = battleAnimSets[animIndex]
-	if not animset then return end
-	local animeffect = animset.effects[effectNo]
-	if not animeffect then return end
-	local effect = animeffect.obj
-	return effect.width, effect.height, effect.numFrames, animset.wait
-end
 
-
-drawBattleAnim = |
-	animIndex,	-- 0-443
-	effectNo,	-- 0-2
-	frameIndex	-- varies per effect
-| do
-	local animset = battleAnimSets[animIndex]
-	if not animset then return end
-	
-	local animeffect = animset.effects[effectNo]
-	if not animeffect then return end
-	
-	local effect = animeffect.obj
-	local numFrames = effect.numFrames
-	local bpp = effect.bpp
-	local sheetBlobBaseIndex = effect.sheetBlobBaseIndex
-	local graphicSetIndex = effect.graphicSetIndex
-	local width = effect.width
-	local height = effect.height
-	local graphicSetAddr = effect.graphicSetAddr
+BattleAnimEffect.draw = |animeffect, frameIndex|do
+	local effect = animeffect.effect
 
 	-- if we frame past the end just return false
-	if frameIndex < 0 or frameIndex >= numFrames then return false end
+	if frameIndex < 0 or frameIndex >= effect.numFrames then return false end
 
 	local paletteOffset = animeffect.paletteOffset
 	local paletteBlobIndex = animeffect.paletteBlobIndex
@@ -1008,16 +980,16 @@ drawBattleAnim = |
 		local hflip16 = 0 ~= 0x4000 & battleAnim16x16Tile
 		local vflip16 = 0 ~= 0x8000 & battleAnim16x16Tile
 		-- is an oob tile16 an end as well?
-		if x >= width then break end
-		if y >= height then break end
-		local tileOrder = x + width * y
+		if x >= effect.width then break end
+		if y >= effect.height then break end
+		local tileOrder = x + effect.width * y
 		if lastTileOrder and lastTileOrder >= tileOrder then break end
 		lastTileOrder = tileOrder
 
 		for yofs=0,1 do
 			for xofs=0,1 do
 				local graphicSetTile = peekw(
-					graphicSetAddr + ((
+					effect.graphicSetAddr + ((
 						-- bit 0 is xofs
 						xofs
 						-- bits 123 is tile16 bits 012
@@ -1046,7 +1018,7 @@ drawBattleAnim = |
 				end
 
 				local spriteIndex = tile8 & 0x3ff
-				local sheetIndex = (tile8 >> 10) + sheetBlobBaseIndex
+				local sheetIndex = (tile8 >> 10) + effect.sheetBlobBaseIndex
 
 				-- now finally draw the sprite
 				spr(

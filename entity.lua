@@ -532,38 +532,6 @@ end
 		matpop()
 	end
 
---[[
-	-- while we're here... test out animations
-	if self.army and self.army.client then
---		blend(0)
-		poke(ramaddr'useHardwareLighting', 0)
-hackAnimIndex = hackAnimIndex or 0
-hackEffectNo = 	hackEffectNo or 0
-hackAnimStartTime = hackAnimStartTime or time()
-hackFrameIndex = math.floor(10 * (time() - hackAnimStartTime))
-		local w, h, numFrames = getBattleAnimSize(hackAnimIndex, hackEffectNo) 
-		if w and hackFrameIndex < numFrames then
-			mattrans(-w/2, -h, .1)
-			matscale(1/16, 1/16, 1/16)
-			drawBattleAnim(hackAnimIndex, hackEffectNo, hackFrameIndex)
-else
-	hackFrameIndex = 0
-	hackAnimStartTime = nil
-	hackEffectNo += 1
-	if hackEffectNo >= 3 then
-		hackEffectNo = 0
-		hackAnimIndex += 1
-		if hackAnimIndex >= 444 then
-			hackAnimIndex = 0
-		end
-	end
-end
---trace('anim', hackAnimIndex, hackEffectNo, hackFrameIndex, numFrames)
-		poke(ramaddr'useHardwareLighting', useHardwareLighting)
---		blend(-1)
-	end
---]]
-
 	matpop()
 end
 

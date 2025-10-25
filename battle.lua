@@ -1030,54 +1030,58 @@ function Battle:castSpell(caster, tile, spell)
 			local animIndex = table.find(spells, spell)
 			if animIndex then
 				animIndex -= 1
+				local animset = battleAnimSets[animIndex]
+				if animset then
 --trace('casting spell', spell, 'has index', animIndex)
-				local threads = table()
-				-- fork per client
-				for _,army in ipairs(self.armies) do
-					local client = army.client
-					if client and client.view then
-						local view = client.view
-						for _,hitUnit in ipairs(hitUnits) do
-							-- do spell animation
-							-- TODO how to get spell battle animation
-							-- TODO link spells to their anim data beforehand?
-							-- TODO extract anim data to tables beforehand?
-							local x,y,z = hitUnit.pos:unpack()
-							threads:insert(client:fork(||do
+					local threads = table()
+					-- fork per client
+					for _,army in ipairs(self.armies) do
+						local client = army.client
+						if client and client.view then
+							local view = client.view
+							for _,hitUnit in ipairs(hitUnits) do
+								-- do spell animation
+								-- TODO how to get spell battle animation
+								-- TODO link spells to their anim data beforehand?
+								-- TODO extract anim data to tables beforehand?
+								local x,y,z = hitUnit.pos:unpack()
+								threads:insert(client:fork(||do
 --trace('client fork spell anim begin')
-								for effectNo=0,2 do
-									local w, h, numFrames, animWait = getBattleAnimSize(animIndex, effectNo)
---trace('getBattleAnimSize', w, h, numFrames, animWait)
-									if w then
-										for frameIndex=0,numFrames-1 do
+									for effectNo=0,2 do
+										local animeffect = animset.effects[effectNo]
+										if animeffect then
+											local effect = animeffect.effect
+--trace('getBattleAnimSize', effect.width, effect.height, effect.numFrames, animset.wait)
+											for frameIndex=0,effect.numFrames-1 do
 --trace('...drawing frame', frameIndex, 'at time', time())
-											local endTime = time() + animWait / 60
-											repeat
-												poke(ramaddr'useHardwareLighting', 0)
-												matpush()
-												mattrans(x,y,z)
-												matrot(math.rad(view.angle + 90), 0, 0, 1)
-												matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
-												mattrans(-w/2, -h, .1)
-												matscale(1/16, 1/16, 1/16)
-												local result = drawBattleAnim(animIndex, effectNo, frameIndex)
+												local endTime = time() + .5 * animset.wait / 60
+												repeat
+													poke(ramaddr'useHardwareLighting', 0)
+													matpush()
+													mattrans(x,y,z)
+													matrot(math.rad(view.angle + 90), 0, 0, 1)
+													matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
+													mattrans(-effect.width/2, -effect.height, .1)
+													matscale(1/16, 1/16, 1/16)
+													local result = animeffect:draw(frameIndex)
 --trace('drawBattleAnim', animIndex, effectNo, frameIndex, 'result', result)
-												matpop()
-												poke(ramaddr'useHardwareLighting', useHardwareLighting)
-												flip()
-											until time() >= endTime
+													matpop()
+													poke(ramaddr'useHardwareLighting', useHardwareLighting)
+													flip()
+												until time() >= endTime
+											end
 										end
 									end
-								end
 --trace('client fork spell anim end')
-							end))
-							-- wait half a second or so between animations per unit
-							sleep(.5)
+								end))
+								-- wait half a second or so between animations per unit
+								sleep(.5)
+							end
 						end
 					end
+					-- wait for all threads to finish
+					join(threads:unpack())
 				end
-				-- wait for all threads to finish
-				join(threads:unpack())
 			end
 
 			-- calc:castSpell subtracts out MP from the caster
