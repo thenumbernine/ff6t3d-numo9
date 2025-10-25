@@ -534,9 +534,14 @@ end
 
 	-- while we're here...
 	if self.army and self.army.client then
-		mattrans(-1, -3)
+		poke(ramaddr'useHardwareLighting', 0)
+		local animIndex, effectNo = 0, 0
+		local w, h, numFrames = getBattleAnimSize(animIndex, effectNo) 
+		local frameIndex = math.floor(10 * time()) % numFrames
+		mattrans(-w/2, -h)
 		matscale(1/16, 1/16, 1/16)
-		drawBattleAnim(0, 0, 1)
+		drawBattleAnim(animIndex, effectNo, frameIndex)
+		poke(ramaddr'useHardwareLighting', useHardwareLighting)
 	end
 
 	matpop()

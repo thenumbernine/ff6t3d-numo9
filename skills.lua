@@ -881,6 +881,50 @@ local battleAnimGraphicSetBaseAddrPerBpp = {
 	[3] = battleAnimGraphicsSets3bppBlobAddr,
 }
 
+getBattleAnimSize = |
+	animIndex,	-- 0-443
+	effectNo	-- 0-2
+| do
+	-- struct names match my ff6-randomizer project
+	-- read battleAnimSet_t
+	assert.le(0, animIndex, 'animIndex')
+	assert.lt(animIndex, numBattleAnimSets, 'animIndex')
+	local animAddr = battleAnimSetBlobAddr + battleAnimSetSize * animIndex
+	
+	-- TODO idk what bit 15 does:
+	local effectIndex = 0x7fff & peekw(animAddr + (effectNo << 1))
+	assert.le(0, effectIndex, 'effectIndex')
+	assert.lt(effectIndex, numBattleAnimEffects, 'effectIndex')
+	
+	local palette = peek(animAddr + 6 + effectNo)	-- palette * 8 = color offset into sheets 14-21
+	assert.le(0, palette, 'palette')
+	assert.lt(palette, numBattleAnimPalettes, 'palette')
+	palette <<= 3
+	local paletteOffset = palette & 0xff
+	local paletteBlobIndex = (palette >> 8) + 14
+	local pushpal = peek(ramaddr'paletteBlobIndex')
+	poke(ramaddr'paletteBlobIndex', paletteBlobIndex)
+	
+	local animWait = peek(animAddr + 0x1d)
+
+
+	-- read battleAnimEffect_t
+	local effectAddr = battleAnimEffectBlobAddr + battleAnimEffectSize * effectIndex
+	local effectFrameIndexBase = peekw(effectAddr + 2)
+	assert.le(0, effectFrameIndexBase, 'effectFrameIndexBase')
+	assert.lt(effectFrameIndexBase, numBattleAnimFrame16x16TileOffsetBlobAddr, 'effectFrameIndexBase')
+	local effectFrame16x16TileOffsetAddr = battleAnimFrame16x16TileOffsetBlobAddr + (effectFrameIndexBase << 1)
+	local graphicSetIndex = peek(effectAddr + 1) | ((peek(effectAddr) & 0x40) << 2)
+	local numFrames = peek(effectAddr) & 0x3f	-- TODO what are the last 2 bits for?
+	local bpp = (peek(effectAddr) & 0x80) ~= 0 and 2 or 3
+	local sheetBlobBaseIndex = bpp == 2 and 22 or 24
+	local width = peek(effectAddr + 4)
+	local height = peek(effectAddr + 5)
+
+	return width, height, numFrames
+end
+
+
 drawBattleAnim = |
 	animIndex,	-- 0-443
 	effectNo,	-- 0-2
