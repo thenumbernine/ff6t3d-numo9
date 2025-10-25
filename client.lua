@@ -1602,7 +1602,7 @@ Client.render = |:|do
 
 	lights_beginFrame()
 	-- [[ daytime?
-	if client.useSunlight then
+	if self.useSunlight then
 		makeSunLight()		-- TODO this looks bad
 	end
 	--]]

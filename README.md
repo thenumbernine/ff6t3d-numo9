@@ -19,6 +19,7 @@ palette 0 is just a mismash of character and thatch roof cottage stage palettes.
 palette 1 is the world map palette (sheet #9).
 palette 2 is the palette for narshe (sheet #10)
 palettes 3-13 go with monster sheets #11-21
+palettes 14-21 go with battle animation sheets #22-28
 
 ## sheets 
 
@@ -33,7 +34,9 @@ sheet 8 is the tilemap sheet.
 sheet 9 is the world tilesheet.
 sheet 10 is the narshe tilesheet.
 
-sheets 11-21 are monster sheets.
+sheets 11-21 are monster sheets.  TODO store tiles only, like battle anim.  TODO bitplanes.  TODO better palettes? 
+
+sheets 22-28 are battle animation tile sheets.  22-23 are 2bpp, 24-28 are 3bpp.  TODO bitplanes?
 
 ## meshes:
 
