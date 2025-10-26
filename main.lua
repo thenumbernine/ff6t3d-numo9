@@ -1,5 +1,18 @@
-useHardwareLighting = 1
---useHardwareLighting = 0	-- for testing
+--[[ verify this works:
+LIGHTING_APPLY_TO_SURFACE = 1,
+LIGHTING_CAST_SHADOWS = 2,
+LIGHTING_USE_SSAO = 4,
+LIGHTING_USE_BUMP_MAPPING = 8,
+LIGHTING_CALC_FROM_LIGHTMAP = 0x10,		// disable for no lightmap depth-testing
+LIGHTING_CALC_FROM_LIGHTS = 0x20,		// disable to avoid the Light struct calcs.  TODO components?  one being diffuse , another being attenuation , another being angle/spotlight?
+--]]
+--useHardwareLighting = 0	-- no lighting
+--useHardwareLighting = 1 | 4	-- SSAO only.  1 = set ssao, 8 = enable lighting
+--useHardwareLighting = 1 | 2 | 0x10 | 0x20			-- lightmap only without bump-mapping
+--useHardwareLighting = 1 | 2 | 8 | 0x20		-- bump-mapping but no SSAO and no lightmaps
+--useHardwareLighting = 1 | 2 | 8 | 0x10		-- lightmaps but no lighting calcs and no SSAO
+useHardwareLighting = 0xff & ~4					-- disable SSAO
+--useHardwareLighting = 0xff
 
 -- TODO but need to flip all spirites without culling them
 -- this does get 10%-20% more perf but hides a lot of sprites, haha maybe thats why.
@@ -50,7 +63,7 @@ join = |...| do
 		for i=#threads,1,-1 do
 			local status = coroutine.status(threads[i])
 			-- wait until thread is done
-			if status == 'dead' then 
+			if status == 'dead' then
 				threads:remove(i)
 			end
 		end
