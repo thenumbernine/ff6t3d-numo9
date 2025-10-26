@@ -632,7 +632,7 @@ Light.draw=|:|do
 		local lightAddr, lx, ly, lw, lh = newLight()
 		-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?
 
-		poke(lightAddr + lightEnabledOffset, 1)	-- light is enabled
+		poke(lightAddr + lightEnabledOffset, 0xff)	-- light is enabled for depth-write and for surface-calculations
 		-- subimage/viewport on the lightmap
 		pokew(lightAddr + lightRegionOffset, lx)
 		pokew(lightAddr + lightRegionOffset+2, ly)
