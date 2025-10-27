@@ -69,6 +69,7 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 17 = cube like 4 but with ... x-axis mirrored, and handedness converted back to rhs.
 18 = cube like 0 but with ... x-axis mirrored, and handedness converted back to rhs.
 19 = cube like 0 but only bottom 1/4 is used.  honestly I made this with the intention of flipping it over and using it for a wood bridge.
+20 = narshe sloped chimney ... still needs texcoords
 
 maybe make a ... cube like 0 except with no z- face.  great for optimizing bottom-borders where you never plan to see the bottom.
 either that or should I give all voxelmaps this flag, for which sides to occlude?
