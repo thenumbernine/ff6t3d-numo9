@@ -18,7 +18,7 @@ useHardwareLighting = 0xff & ~4					-- disable SSAO
 -- this does get 10%-20% more perf but hides a lot of sprites, haha maybe thats why.
 --poke(ramaddr'cullFace', 1)
 
--- TODO FIXME atm depth of field only works over allthe screen
+-- TODO FIXME atm depth of field only works over all the screen.  TODO give it one of the lighting flags.
 poke(ramaddr'useDepthOfField', 0)
 do
 	local addr = ramaddr'depthOfFieldAtten'
@@ -212,41 +212,24 @@ end
 --#include calc.lua
 --#include player.lua
 --#include treasure.lua
-
--- has to go before items.lua and charstats.lua because they need to see it
---#include jobs.lua
-
+--#include jobs.lua					-- has to go before items.lua and charstats.lua because they need to see it
 --#include dbgen.lua
 
--- generated, requires dbgen
-
--- needs to go before items, because items uses job list for flags
---#include charstats.lua
-
---#include items.lua
--- bottom of items will map charBaselineStats.equip* to items
-
+-- generated, requires dbgen:
+--#include charstats.lua			-- needs to go before items, because items uses job list for flags
+--#include items.lua				-- bottom of items will map charBaselineStats.equip* to items
 --#include attributes.lua
-
--- bottom of skills will map jobs.skills to skills[]
--- and map item.cast*  to spells[]
---#include skills.lua
-
--- needs to go after items and skills:
---#include monsterstats.lua
-
+--#include skills.lua				-- bottom of skills will map jobs.skills to skills[] and map item.cast*  to spells[]
+--#include monsterstats.lua			-- needs to go after items and skills
 --#include monster-sheet-info.lua
-
 --#include monster.lua
 --#include view.lua
 --#include client.lua
-
--- must go after client:
---#include save.lua
+--#include save.lua					-- must go after client
 
 -- scenes:
---#include scene_1.lua
---#include scene_2.lua
+--#include scene_1.lua				-- testing scene
+--#include scene_2.lua				-- Figaro Castle Library cutscene
 
 game = {
 	time = 0,
@@ -260,7 +243,7 @@ battles = table()
 -- TODO game holds multipel stages? idk how should server setup work?
 -- then scene:start should be per-client ... i.e. use startClient more
 scene = scene_1		-- mess around thamasa
---scene = scene_2	-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
+--scene = scene_2			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
 scene:start()
 
 clients={}	-- key = connID
