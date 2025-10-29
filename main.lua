@@ -19,6 +19,32 @@ useHardwareLighting = 0xff & ~4					-- disable SSAO
 -- autotile will vary per sheet
 -- I could pass the current sheet as an extra arg ... or make the sheet a table key ...
 -- I'll make this for the world map (sheet 9 / palette 1)
+-- TODO make an include/numo9/autotile.lua for all this functionality
+local buildAutotileInv = |t| do
+	local tinv = {}
+	for k,v in pairs(t) do
+		if type(v) == 'number' then
+			t[v] = k
+		elseif type(v) == 'table' then
+			for _,i in ipairs(v) do
+				t[i] = k
+			end
+		end
+	end
+	return tinv
+end
+
+--[[ ? : operator has parnethesis / parsing order problems
+local autotileChoose = |v| type(v) == 'table' ? table.pickRandom(v) : v
+--]]
+-- [[
+local autotileChoose = |v| do
+	if type(v) == 'table' then
+		return table.pickRandom(v)
+	end
+	return v
+end
+--]]
 
 -- autotile between sand and dark-green grass
 local autotile_sheet9_sand_corners4bit = {
@@ -39,7 +65,7 @@ local autotile_sheet9_sand_corners4bit = {
 	[14] = 0x108,	--    UR LL LR
 	[15] = 0x00c,	-- UL UR LL LR
 }
-local autotile_sheet9_sand_corners4bit_inv = table.map(autotile_sheet9_sand_corners4bit, |v,k| (k,v))
+local autotile_sheet9_sand_corners4bit_inv = buildAutotileInv(autotile_sheet9_sand_corners4bit)
 
 autotile_sheet9_field_corners4bit = {
 	[15] = 0x006,	-- UL UR LL LR
@@ -56,7 +82,7 @@ autotile_sheet9_field_corners4bit = {
 	[ 4] = 0x092,	--       LL
 	[ 8] = 0x086,	--          LR
 }
-local autotile_sheet9_field_corners4bit_inv = table.map(autotile_sheet9_field_corners4bit, |v,k| (k,v))
+local autotile_sheet9_field_corners4bit_inv = buildAutotileInv(autotile_sheet9_field_corners4bit)
 
 -- water
 autotile_sheet9_water_corners4bit = {
@@ -74,12 +100,12 @@ autotile_sheet9_water_corners4bit = {
 	[ 4] = 0x12,			--       LL
 	[ 8] = 0x16,			--          LR
 }
-local autotile_sheet9_water_corners4bit_inv = table.map(autotile_sheet9_water_corners4bit, |v,k| (k,v))
+local autotile_sheet9_water_corners4bit_inv = buildAutotileInv(autotile_sheet9_water_corners4bit)
 
 -- mountains
 -- mountain template is up, down, left, right
 autotile_sheet9_mountains_sides4bit = {
-	[15] = {4, 8, 0xa, 0x10, 0x40, 0x50, 0x52, 0x54, 0x56},	-- R U L D ... lots of solid mountain tiles, proly to make white caps in certain places ... they proly should get their own autotile ... 
+	[15] = {4, 8, 0xa, 0x10, 0x40, 0x50, 0x52, 0x54, 0x56},	-- R U L D ... lots of solid mountain tiles, proly to make white caps in certain places ... they proly should get their own autotile ...
 	[ 1] = 0x80,	-- R
 	[ 2] = 0x8c,	--   U
 	[ 4] = 0x5e,	--     L
@@ -93,7 +119,7 @@ autotile_sheet9_mountains_sides4bit = {
 	[12] = 0x44,	--     L D
 	-- any 3 sides is undefined
 }
-local autotile_sheet9_mountains_sides4bit_inv = table.map(autotile_sheet9_mountains_sides4bit, |v,k| (k,v))
+local autotile_sheet9_mountains_sides4bit_inv = buildAutotileInv(autotile_sheet9_mountains_sides4bit)
 
 -- forest - 4bit-side template ... has the opposite 3bit vs 1bit than mountains provided ...
 autotile_sheet9_forest_sides4bit = {
@@ -113,7 +139,7 @@ autotile_sheet9_forest_sides4bit = {
 	[12] = 0xc0,	--     L D
 	-- any 1 side is undefined
 }
-local autotile_sheet9_forest_sides4bit_inv = table.map(autotile_sheet9_forest_sides4bit, |v,k| (k,v))
+local autotile_sheet9_forest_sides4bit_inv = buildAutotileInv(autotile_sheet9_forest_sides4bit)
 
 
 
@@ -124,7 +150,7 @@ local autotile_sheet9_forest_sides4bit_inv = table.map(autotile_sheet9_forest_si
 local autotileCorners4bit = |t, tinv, x,y,dx,dy,tilemapIndex| do
 	-- now to detect the bitflags per each tile
 	if dx == 0 and dy == 0 then
-		return t[15]
+		return autotileChoose(t[15])
 	end
 	-- how to get corner bits ...
 	-- its gonna be consensus of 3 dif tiles ...
@@ -155,38 +181,38 @@ local autotileCorners4bit = |t, tinv, x,y,dx,dy,tilemapIndex| do
 			)
 		end
 	end
-	return t[
+	return autotileChoose(t[
 		   corners[0][0]		-- upper-left
 		| (corners[1][0] << 1)	-- upper-right
 		| (corners[0][1] << 2)	-- lower-left
 		| (corners[1][1] << 3)	-- lower-right
-	]	-- can be nil in the case that we dont have a replacing autotile
+	])	-- can be nil in the case that we dont have a replacing autotile
 end
 
 -- I could merge 4bit corners and 4bit sides into 8bit ... hmm ... and prioritize by bit counts i.e. number of tiles valid ... but for now only one or the other is used ...
 autotileSides4bit = |t, tinv, x, y, dx, dy, tilemapIndex| do
 	if dx == 0 and dy == 0 then
-		return t[15]
+		return autotileChoose(t[15])
 	end
 
 	local x1 = x + dx
 	local y1 = y + dy
 
-	local sideflags = 
+	local sideflags =
 		  (((tinv[mget(x1+1, y1  , tilemapIndex)] or 0) >> 2) & 1)	-- find the right tile's bitflags, shift its left tile (2) into our right tile (0) bit ...
 		| (((tinv[mget(x1  , y1+1, tilemapIndex)] or 0) >> 2) & 2)	-- find the up tile's bitflags, shift its down bit (3) into our up bit (1) ...
 		| (((tinv[mget(x1-1, y1  , tilemapIndex)] or 0) << 2) & 4)	-- find the left tile's bitflags, shift its right bit (0) into our right bit (2)
-		| (((tinv[mget(x1  , y1-1, tilemapIndex)] or 0) << 2) & 8)	-- find the down tile's bitflags, shift its up bit (1) into our down bit (3) 
+		| (((tinv[mget(x1  , y1-1, tilemapIndex)] or 0) << 2) & 8)	-- find the down tile's bitflags, shift its up bit (1) into our down bit (3)
 
-	return t[sideflags]
+	return autotileChoose(t[sideflags])
 end
 
 numo9_autotile = {
 	|x, y, dx, dy, tilemapIndex| autotileCorners4bit(autotile_sheet9_sand_corners4bit, autotile_sheet9_sand_corners4bit_inv, x, y, dx, dy, tilemapIndex),
 	|x, y, dx, dy, tilemapIndex| autotileCorners4bit(autotile_sheet9_field_corners4bit, autotile_sheet9_field_corners4bit_inv, x, y, dx, dy, tilemapIndex),
 	|x, y, dx, dy, tilemapIndex| autotileCorners4bit(autotile_sheet9_water_corners4bit, autotile_sheet9_water_corners4bit_inv, x, y, dx, dy, tilemapIndex),
-	|x, y, dx, dy, tilemapIndex| autotileCorners4bit(autotile_sheet9_mountains_corners4bit, autotile_sheet9_mountains_corners4bit_inv, x, y, dx, dy, tilemapIndex),
-	|x, y, dx, dy, tilemapIndex| autotileCorners4bit(autotile_sheet9_forest_corners4bit, autotile_sheet9_forest_corners4bit_inv, x, y, dx, dy, tilemapIndex),
+	|x, y, dx, dy, tilemapIndex| autotileCorners4bit(autotile_sheet9_mountains_sides4bit, autotile_sheet9_mountains_sides4bit_inv, x, y, dx, dy, tilemapIndex),
+	|x, y, dx, dy, tilemapIndex| autotileCorners4bit(autotile_sheet9_forest_sides4bit, autotile_sheet9_forest_sides4bit_inv, x, y, dx, dy, tilemapIndex),
 }
 
 
