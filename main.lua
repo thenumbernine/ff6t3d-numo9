@@ -14,6 +14,183 @@ LIGHTING_CALC_FROM_LIGHTS = 0x20,		// disable to avoid the Light struct calcs.  
 useHardwareLighting = 0xff & ~4					-- disable SSAO
 --useHardwareLighting = 0xff
 
+
+
+-- autotile will vary per sheet
+-- I could pass the current sheet as an extra arg ... or make the sheet a table key ...
+-- I'll make this for the world map (sheet 9 / palette 1)
+
+-- autotile between sand and dark-green grass
+local autotile_sheet9_sand_corners4bit = {
+	-- 0 = no corners = undefined
+	[ 1] = 0x102,	-- 1 = UL corner
+	[ 2] = 0x106,	-- 2 = UR corner
+	[ 4] = 0x104,	-- 4 = LL corner
+	[ 8] = 0x0de,	-- 8 = LR corner
+	[12] = 0x112,	--       LL LR
+	[10] = 0x11c,	--    UR    LR
+	[ 5] = 0x118,	-- UL    LL
+	[ 3] = 0x110,	-- UL UR
+	-- 6 = UR & LL = undefined
+	-- 9 = UL & LR = undefined
+	[ 7] = 0x10a,	-- UL UR LL
+	[11] = 0x10e,	-- UL UR    LR
+	[13] = 0x10c,	-- UL    LL LR
+	[14] = 0x108,	--    UR LL LR
+	[15] = 0x00c,	-- UL UR LL LR
+}
+local autotile_sheet9_sand_corners4bit_inv = table.map(autotile_sheet9_sand_corners4bit, |v,k| (k,v))
+
+autotile_sheet9_field_corners4bit = {
+	[15] = 0x006,	-- UL UR LL LR
+	[ 7] = 0x094,	-- UL UR LL
+	[11] = 0x096,	-- UL UR    LR
+	[13] = 0x098,	-- UL    LL LR
+	[14] = 0x08e,	--    UR LL LR
+	[ 3] = 0x0cc,	-- UL UR
+	[ 5] = 0x084,	-- UL    LL
+	[10] = 0x088,	--    UR    LR
+	[12] = 0x0ce,   --       LL LR
+	[ 1] = 0x08a,	-- UL
+	[ 2] = 0x090,	--    UR
+	[ 4] = 0x092,	--       LL
+	[ 8] = 0x086,	--          LR
+}
+local autotile_sheet9_field_corners4bit_inv = table.map(autotile_sheet9_field_corners4bit, |v,k| (k,v))
+
+-- water
+autotile_sheet9_water_corners4bit = {
+	[15] = 0,				-- UL UR LL LR
+	[ 7] = {0x4e, 0xd0},	-- UL UR LL
+	[11] = {0x48, 0xca},	-- UL UR    LR
+	[13] = {0x18, 0xd2},	-- UL    LL LR
+	[14] = {0x4c, 0xc8},	--    UR LL LR
+	[ 3] = 0x58,			-- UL UR
+	[ 5] = {0x4a, 0xc2},	-- UL    LL
+	[10] = {0x46, 0x9c},	--    UR    LR
+	[12] = 0x5a, 			--       LL LR
+	[ 1] = 0x1e,			-- UL
+	[ 2] = 0x14,			--    UR
+	[ 4] = 0x12,			--       LL
+	[ 8] = 0x16,			--          LR
+}
+local autotile_sheet9_water_corners4bit_inv = table.map(autotile_sheet9_water_corners4bit, |v,k| (k,v))
+
+-- mountains
+-- mountain template is up, down, left, right
+autotile_sheet9_mountains_sides4bit = {
+	[15] = {4, 8, 0xa, 0x10, 0x40, 0x50, 0x52, 0x54, 0x56},	-- R U L D ... lots of solid mountain tiles, proly to make white caps in certain places ... they proly should get their own autotile ... 
+	[ 1] = 0x80,	-- R
+	[ 2] = 0x8c,	--   U
+	[ 4] = 0x5e,	--     L
+	[ 8] = 0x82,	--       D
+
+	[ 3] = 0x42,	-- R U
+	--  5 is R L is undefined
+	[ 9] = 0x1a,	-- R     D
+	[ 6] = 0x1c,	---  U L
+	-- 10 is U D is undefined
+	[12] = 0x44,	--     L D
+	-- any 3 sides is undefined
+}
+local autotile_sheet9_mountains_sides4bit_inv = table.map(autotile_sheet9_mountains_sides4bit, |v,k| (k,v))
+
+-- forest - 4bit-side template ... has the opposite 3bit vs 1bit than mountains provided ...
+autotile_sheet9_forest_sides4bit = {
+	-- 4 sides:
+	[15] = 0x0e,	-- R U L D
+	-- 3 sides:
+	[14] = 0xd6,	--   U L D
+	[13] = 0xd8,	-- R   L D
+	[11] = 0xd4,	-- R U   D
+	[ 7] = 0xda,	-- R U L
+	-- 2 sides:
+	[ 3] = 0x9e,	-- R U
+	--  5 is R L is undefined
+	[ 9] = 0xc4,	-- R     D
+	[ 6] = 0xc6,	---  U L
+	-- 10 is U D is undefined
+	[12] = 0xc0,	--     L D
+	-- any 1 side is undefined
+}
+local autotile_sheet9_forest_sides4bit_inv = table.map(autotile_sheet9_forest_sides4bit, |v,k| (k,v))
+
+
+
+
+-- should return a 3x3 around the desert tile ...
+-- dx, dy will be from -1 to 1
+-- or TODO I could just have this return the autotile for the neighbors, and then have the numo9_autotile table hold the central value plus this callback for neighbor filtering...
+local autotileCorners4bit = |t, tinv, x,y,dx,dy,tilemapIndex| do
+	-- now to detect the bitflags per each tile
+	if dx == 0 and dy == 0 then
+		return t[15]
+	end
+	-- how to get corner bits ...
+	-- its gonna be consensus of 3 dif tiles ...
+	-- TODO I could just return a central tile value and a single function that does this kernel, instead of doing a kernel twice...
+	local x1 = x + dx
+	local y1 = y + dy
+	-- store the neighbors around x+dx, y+dy
+	local neighbors = {}
+	for dx1=-1,1 do
+		neighbors[dx1] = {}
+		for dy1=-1,1 do
+			neighbors[dx1][dy1] = tinv[mget(x1+dx1,y1+dy1,tilemapIndex)]
+				or 0
+		end
+	end
+	-- now we use our consensus
+	local corners = {}
+	for xlr=0,1 do
+		corners[xlr] = {}
+		for ylr=0,1 do
+			-- consensus will be if any is set to our autotile type then consider the corner to be set
+			-- I could do 'all' or 'average' as well
+			corners[xlr][ylr] = 1 & (
+				  (neighbors[xlr-1][ylr-1] >> 3)	-- upper-left neighbor's lower-right bit
+				| (neighbors[xlr  ][ylr-1] >> 2)	-- upper-right neighbor's lower-left bit
+				| (neighbors[xlr-1][ylr  ] >> 1)	-- lower-left neighbor's upper-right bit
+				| (neighbors[xlr  ][ylr  ]     )	-- lower-right neighbor's upper-left bit
+			)
+		end
+	end
+	return t[
+		   corners[0][0]		-- upper-left
+		| (corners[1][0] << 1)	-- upper-right
+		| (corners[0][1] << 2)	-- lower-left
+		| (corners[1][1] << 3)	-- lower-right
+	]	-- can be nil in the case that we dont have a replacing autotile
+end
+
+-- I could merge 4bit corners and 4bit sides into 8bit ... hmm ... and prioritize by bit counts i.e. number of tiles valid ... but for now only one or the other is used ...
+autotileSides4bit = |t, tinv, x, y, dx, dy, tilemapIndex| do
+	if dx == 0 and dy == 0 then
+		return t[15]
+	end
+
+	local x1 = x + dx
+	local y1 = y + dy
+
+	local sideflags = 
+		  (((tinv[mget(x1+1, y1  , tilemapIndex)] or 0) >> 2) & 1)	-- find the right tile's bitflags, shift its left tile (2) into our right tile (0) bit ...
+		| (((tinv[mget(x1  , y1+1, tilemapIndex)] or 0) >> 2) & 2)	-- find the up tile's bitflags, shift its down bit (3) into our up bit (1) ...
+		| (((tinv[mget(x1-1, y1  , tilemapIndex)] or 0) << 2) & 4)	-- find the left tile's bitflags, shift its right bit (0) into our right bit (2)
+		| (((tinv[mget(x1  , y1-1, tilemapIndex)] or 0) << 2) & 8)	-- find the down tile's bitflags, shift its up bit (1) into our down bit (3) 
+
+	return t[sideflags]
+end
+
+numo9_autotile = {
+	|x, y, dx, dy, tilemapIndex| autotileCorners4bit(autotile_sheet9_sand_corners4bit, autotile_sheet9_sand_corners4bit_inv, x, y, dx, dy, tilemapIndex),
+	|x, y, dx, dy, tilemapIndex| autotileCorners4bit(autotile_sheet9_field_corners4bit, autotile_sheet9_field_corners4bit_inv, x, y, dx, dy, tilemapIndex),
+	|x, y, dx, dy, tilemapIndex| autotileCorners4bit(autotile_sheet9_water_corners4bit, autotile_sheet9_water_corners4bit_inv, x, y, dx, dy, tilemapIndex),
+	|x, y, dx, dy, tilemapIndex| autotileCorners4bit(autotile_sheet9_mountains_corners4bit, autotile_sheet9_mountains_corners4bit_inv, x, y, dx, dy, tilemapIndex),
+	|x, y, dx, dy, tilemapIndex| autotileCorners4bit(autotile_sheet9_forest_corners4bit, autotile_sheet9_forest_corners4bit_inv, x, y, dx, dy, tilemapIndex),
+}
+
+
+
 -- TODO but need to flip all spirites without culling them
 -- this does get 10%-20% more perf but hides a lot of sprites, haha maybe thats why.
 --poke(ramaddr'cullFace', 1)

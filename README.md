@@ -79,7 +79,7 @@ either that or should I give all voxelmaps this flag, for which sides to occlude
 0 = sabin's house
 1 = thamasa
 2 = orbonne monestary but whoops I erased it so I gotta dig it out of github history
-3 = temp procedural world i made
+3 = temp procedural world I made
 4 = figaro castle library
 5 = world of balance cube-world map (goes with sheet #9 and palette #1)
 6 = narshe, lower, outside.
