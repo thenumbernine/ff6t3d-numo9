@@ -1636,6 +1636,8 @@ Client.render = |:|do
 --]]
 	end
 
+	poke(ramaddr'cullFace', 1)
+
 	--[[ floor?
 	tilemap(0, 0, 32, 32, 0, 0, 0, true, 8)
 	--]]
@@ -1646,6 +1648,8 @@ Client.render = |:|do
 		poke(ramaddr'paletteBlobIndex', 0)
 	end
 	--]]
+
+	poke(ramaddr'cullFace', 0)
 
 	for _,ent in ipairs(ents) do
 		ent:draw(self)

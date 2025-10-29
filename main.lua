@@ -227,11 +227,6 @@ numo9_autotile = {
 }
 
 
-
--- TODO but need to flip all spirites without culling them
--- this does get 10%-20% more perf but hides a lot of sprites, haha maybe thats why.
---poke(ramaddr'cullFace', 1)
-
 -- TODO FIXME atm depth of field only works over all the screen.  TODO give it one of the lighting flags.
 poke(ramaddr'useDepthOfField', 0)
 do
