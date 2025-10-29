@@ -127,16 +127,16 @@ autotile_sheet9_forest_sides4bit = {
 	[15] = 0x0e,	-- R U L D
 	-- 3 sides:
 	[14] = 0xd6,	--   U L D
-	[13] = 0xd8,	-- R   L D
+	[13] = 0xda,	-- R   L D
 	[11] = 0xd4,	-- R U   D
-	[ 7] = 0xda,	-- R U L
+	[ 7] = 0xd8,	-- R U L
 	-- 2 sides:
-	[ 3] = 0x9e,	-- R U
+	[ 3] = 0xc4,	-- R U
 	--  5 is R L is undefined
-	[ 9] = 0xc4,	-- R     D
-	[ 6] = 0xc6,	---  U L
+	[ 9] = 0x9e,	-- R     D
+	[ 6] = 0xc0,	---  U L
 	-- 10 is U D is undefined
-	[12] = 0xc0,	--     L D
+	[12] = 0xc6,	--     L D
 	-- any 1 side is undefined
 }
 local autotile_sheet9_forest_sides4bit_inv = buildAutotileInv(autotile_sheet9_forest_sides4bit)
