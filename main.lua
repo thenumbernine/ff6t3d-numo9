@@ -6,13 +6,13 @@ LIGHTING_USE_BUMP_MAPPING = 8,
 LIGHTING_CALC_FROM_LIGHTMAP = 0x10,		// disable for no lightmap depth-testing
 LIGHTING_CALC_FROM_LIGHTS = 0x20,		// disable to avoid the Light struct calcs.  TODO components?  one being diffuse , another being attenuation , another being angle/spotlight?
 --]]
---useHardwareLighting = 0	-- no lighting
---useHardwareLighting = 1 | 4	-- SSAO only.  1 = set ssao, 8 = enable lighting
---useHardwareLighting = 1 | 2 | 0x10 | 0x20			-- lightmap only without bump-mapping
---useHardwareLighting = 1 | 2 | 8 | 0x20		-- bump-mapping but no SSAO and no lightmaps
---useHardwareLighting = 1 | 2 | 8 | 0x10		-- lightmaps but no lighting calcs and no SSAO
-useHardwareLighting = 0xff & ~4					-- disable SSAO
---useHardwareLighting = 0xff
+--HD2DFlags = 0	-- no lighting
+--HD2DFlags = 1 | 4	-- SSAO only.  1 = set ssao, 8 = enable lighting
+--HD2DFlags = 1 | 2 | 0x10 | 0x20			-- lightmap only without bump-mapping
+--HD2DFlags = 1 | 2 | 8 | 0x20		-- bump-mapping but no SSAO and no lightmaps
+--HD2DFlags = 1 | 2 | 8 | 0x10		-- lightmaps but no lighting calcs and no SSAO
+HD2DFlags = 0xff & ~4					-- disable SSAO
+--HD2DFlags = 0xff
 
 
 
@@ -263,7 +263,7 @@ fork = |...| threads:add(...)
 
 sleep = |dt| do
 	local endTime = time() + dt
-	repeat flip() until time() >= endTime
+	repeat yield() until time() >= endTime
 end
 
 join = |...| do
@@ -276,7 +276,7 @@ join = |...| do
 				threads:remove(i)
 			end
 		end
-		flip()
+		yield()
 	end
 end
 
@@ -465,7 +465,7 @@ onconnect=|connID|do
 
 	-- don't do cutscenes until you 'start game' or 'load game' from the menu
 	fork(||do
-		flip()
+		yield()
 
 		-- start the client in main menu system
 

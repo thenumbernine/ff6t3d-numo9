@@ -376,7 +376,7 @@ Entity.walkAlongPath = |:, path| do
 	self.seq = 'walk'
 	self.frameIndex = nil
 
-	flip()
+	yield()
 
 	while true do
 		local t = time()
@@ -399,7 +399,7 @@ Entity.walkAlongPath = |:, path| do
 		self.pos.y += .5
 		self.pos.z = stage:getSurfaceZ(self.pos.x, self.pos.y, self.standPos.z)
 			or self.pos.z	-- TODO what if getSurfaceZ fails us?
-		flip()
+		yield()
 	end
 	
 	self.seq = lastSeq
@@ -543,7 +543,7 @@ drawTextWithBorder = |str, color, borderColor, scaleX, scaleY| do
 	color ??= colors.white
 	borderColor ??= colors.black
 
-	poke(ramaddr'useHardwareLighting', 0)
+	poke(ramaddr'HD2DFlags', 0)
 
 	for _,ofs in ipairs(borderOffsets) do
 		text(str, ofs[1], ofs[2], borderColor, colors.clear, scaleX, scaleY)
@@ -552,7 +552,7 @@ drawTextWithBorder = |str, color, borderColor, scaleX, scaleY| do
 
 	local width = text(str, 0, 0, color, colors.clear, scaleX, scaleY)
 
-	poke(ramaddr'useHardwareLighting', useHardwareLighting)
+	poke(ramaddr'HD2DFlags', HD2DFlags)
 
 	return width
 end

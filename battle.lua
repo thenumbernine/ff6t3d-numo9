@@ -39,13 +39,13 @@ Battle.init = |:,args|do
 end
 
 Battle.updateCoroutine = |:|do
-	flip()
+	yield()
 
 	repeat
 		if self.running then
 			self:runBattleTicks()
 		end
-		flip()
+		yield()
 	until self.done
 
 	for _,army in ipairs(self.armies) do
@@ -61,7 +61,7 @@ Battle.updateCoroutine = |:|do
 	-- TODO here netcall finishBattle
 
 	for i=1,10 do
-		flip()
+		yield()
 	end
 end
 
@@ -1079,7 +1079,7 @@ trace('spell cost',cost)
 --trace('...drawing frame', frameIndex, 'at time', time())
 												local endTime = time() + .5 * animset.wait / 60
 												repeat
-													poke(ramaddr'useHardwareLighting', 0)
+													poke(ramaddr'HD2DFlags', 0)
 													matpush()
 													mattrans(x,y,z)
 													matrot(math.rad(view.angle + 90), 0, 0, 1)
@@ -1089,7 +1089,7 @@ trace('spell cost',cost)
 													local result = animeffect:draw(frameIndex)
 --trace('drawBattleAnim', animIndex, effectNo, frameIndex, 'result', result)
 													matpop()
-													poke(ramaddr'useHardwareLighting', useHardwareLighting)
+													poke(ramaddr'HD2DFlags', HD2DFlags)
 													
 													-- also add a light or something?
 													-- but only if it's not daytime?
@@ -1101,7 +1101,7 @@ trace('spell cost',cost)
 														)												
 													end
 
-													flip()
+													yield()
 												until time() >= endTime
 											end
 										end

@@ -103,7 +103,7 @@ scene_1.start = |:| do
 	--self.drawBackground = self.drawBackground_sky
 	--[[ world map
 	stage = Stage{index=5, sheet=9, palette=1}
-	useHardwareLighting=0
+	HD2DFlags=0
 	-- world of balance as a cube (needs the lightmap to step back a bit)
 	-- so i could rotate the voxelmap model and then rotate the stand direction and rotate the surfaces or...
 	-- ... or just rotate the voxels inside

@@ -40,11 +40,11 @@ Client.skipWithX = |:,args| do
 		if status == 'dead' then break end
 		-- ... or wait until 'x' is pushed
 		if self:btnp'x' then
-			flip()	-- wait for button to not fall into menu handling in case the menu is off which it will be off cuz cutscenes
+			yield()	-- wait for button to not fall into menu handling in case the menu is off which it will be off cuz cutscenes
 			threads:remove(th)
 			break
 		end
-		flip()
+		yield()
 	end
 	-- should I have a do-finally or a do-if-'x' ?
 	local _ = args.finally?()
@@ -244,7 +244,7 @@ end
 Window.doModal = |:| do	-- :run() or nah?
 	-- modal wait for close
 	while not self.closed do
-		flip()
+		yield()
 	end
 end
 
@@ -764,7 +764,7 @@ Client.dialog = |:, text| do
 		end,
 	}
 	while not done do
-		flip()
+		yield()
 	end
 	win:close()
 end
@@ -804,7 +804,7 @@ Client.prompt = |:, options, header, args| do
 	end
 
 	local win = Window(args)
-	while not done do flip() end
+	while not done do yield() end
 	win:close()
 
 	return resultValue, resultKey
@@ -1443,7 +1443,7 @@ Client.update = |:|do
 		end
 	end
 	if self:btnp'x' then
-		flip()	-- wait one frame for btnp to stop
+		yield()	-- wait one frame for btnp to stop
 		Client.MapOptionsWindow{client = self}
 	end
 	if self:btnp'a' then
@@ -1589,9 +1589,9 @@ Client.render = |:|do
 
 	-- turn on lighting for view setup & drawing the illuminated scene.
 	-- now our next viewMatrix is our permanent viewMatrix for lighting for the rest of this scene.
-	poke(ramaddr'useHardwareLighting', useHardwareLighting)
+	poke(ramaddr'HD2DFlags', HD2DFlags)
 
-	-- make sure to cls(nil, true) aka cls-depth, inside your useHardwareLighting block, so that we clear the lightmap depth as well.
+	-- make sure to cls(nil, true) aka cls-depth, inside your HD2DFlags block, so that we clear the lightmap depth as well.
 	cls(nil, true)
 
 	local clientEnt = self.army.currentEnt or self.army.leader
@@ -1697,7 +1697,7 @@ Client.render = |:|do
 	self.drawThreads:update()
 
 	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
-	poke(ramaddr'useHardwareLighting', 0)
+	poke(ramaddr'HD2DFlags', 0)
 	lights_endFrame()
 
 	-- TODO FIXME atm depth of field only works over allthe screen
