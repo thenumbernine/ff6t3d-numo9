@@ -266,6 +266,7 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 				-- make army
 				local army = Army{
 					client = self,
+					affiliation = 'good',	-- TODO move affiliation to player
 					ents = table.values(entsForThisArmy),
 					leader = leader,
 				}
