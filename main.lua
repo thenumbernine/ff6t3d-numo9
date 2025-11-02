@@ -469,6 +469,7 @@ onconnect=|connID|do
 
 		-- start the client in main menu system
 
+		local loaded
 		Window{
 			client = client,
 			canCancel = false,
@@ -490,8 +491,8 @@ onconnect=|connID|do
 					text = 'Load Game',
 					onSelect = |win|do
 						client:load()
+						loaded = true
 
-						-- TODO load
 						win:close()
 					end,
 				},
@@ -502,7 +503,7 @@ onconnect=|connID|do
 		-- start vs load
 		-- load means no more 'scene_*' files I guess, instead I'll have to have story state or something
 
-		scene:startClient(client)
+		scene:startClient(client, loaded)
 	end)
 end
 

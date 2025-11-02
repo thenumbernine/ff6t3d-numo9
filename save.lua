@@ -114,7 +114,7 @@ xpcall(||do
 },
 {
   name="armies",
-  ofs=2159,
+  ofs=2562,
   count=32,
   fields={
     {
@@ -130,11 +130,11 @@ xpcall(||do
   },
   size=5,
 },
-{name="leadArmy", ofs=2319, size=1},
-{name="gold", ofs=2320, size=4},
+{name="leadArmy", ofs=2722, size=1},
+{name="gold", ofs=2723, size=4},
 {
   name="backpack",
-  ofs=2324,
+  ofs=2727,
   count=256,
   fields={
     {name="item", ofs=0, size=2},
@@ -142,14 +142,14 @@ xpcall(||do
   },
   size=4,
 },
-{name="done", ofs=3348, size=0},
+{name="done", ofs=3751, size=0},
 -- END AUTOGEN --
 
 		}
 	}
 
 	Client.load = |:|do
-		local readfields 
+		local readfields
 local fieldstack = table()
 		readfields = |fields, addr| do
 			local o = {}
@@ -163,7 +163,7 @@ fieldstack:insert(field.name)
 					o[field.name] = ar
 fieldstack:remove()
 				elseif field.string then
-					o[field.name] = strcpy(addr + field.ofs, field.size)
+					o[field.name] = strcpy(addr + field.ofs, field.size):match'^%Z*'
 				elseif field.size == 1 then
 					o[field.name] = peek(addr + field.ofs)
 				elseif field.size == 2 then
@@ -176,7 +176,7 @@ fieldstack:remove()
 				else
 					trace('!!! WARNING idk how to handle '..tostring(field.name))
 				end
-trace('reading', fieldstack:concat'.'..'.'..field.name, o[field.name])
+trace('reading', addr + field.ofs - persistBlobAddr, fieldstack:concat'.'..'.'..field.name, o[field.name])
 			end
 			return o
 		end
@@ -186,9 +186,23 @@ trace('reading', fieldstack:concat'.'..'.'..field.name, o[field.name])
 
 		local saveVer = peekw(addr)
 		local fields = assert.index(fieldsForVersion, saveVer, "can't load that version")
+trace(tstamp(), 'readfields() begin')
 		local o = readfields(fields, addr)
-		
-		print('results =', getfenv(0).require'ext.tolua'(o))
+trace(tstamp(), 'readfields() end')
+
+		-- truncate before debug-serialization
+		-- don't remove so we dont screw up indexing for armies
+		for i,srcent in ipairs(o.ents) do
+			if srcent.hpMax == 0 then o.ents[i] = {} end
+		end
+		for _,army in ipairs(o.armies) do
+			for i,e in ipairs(army.ents) do
+				if e.ent == 0xff then army.ents[i] = {} end
+			end
+			if army.leader == 0xff then army.leader = nil end
+		end
+
+trace(getfenv(0).require'ext.tolua'(o))
 		self.player.gold = o.gold
 
 		self.armies = table()
@@ -205,7 +219,7 @@ trace('reading', fieldstack:concat'.'..'.'..field.name, o[field.name])
 		local entForIndex = {}
 		for i,srcent in ipairs(o.ents) do
 			-- whats an indicator of the ent field existence?
-			if srcent.hpMax > 0 then
+			if srcent.hpMax and srcent.hpMax > 0 then
 trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 				srcent.gender = BattleEnt.genders[1+srcent.gender]
 				srcent.job = jobs[1+srcent.job]
@@ -230,12 +244,25 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 		for i,srcarmy in ipairs(o.armies) do
 			local entsForThisArmy = {}
 			for j,srcent in ipairs(srcarmy.ents) do
-				local e = entForIndex[srcent.ent]
-				entsForThisArmy[j-1] = e 
+				if srcent.ent then
+					local e = entForIndex[srcent.ent]
+					entsForThisArmy[j-1] = e
+				end
 			end
 			if next(entsForThisArmy) then
-				local leader = entsForThisArmy[srcarmy.leader]
-				
+				local leader
+				if not srcarmy.leader then
+					trace("!!! DANGER !!! leader didn't appear in the army")
+				else
+					leader = entsForThisArmy[srcarmy.leader]
+					if not leader then
+						trace("!!! DANGER !!! invalid leader")
+					end
+				end
+				if not leader then
+					leader = select(2, next(entsForThisArmy))
+				end
+
 				-- make army
 				local army = Army{
 					client = self,
@@ -247,6 +274,9 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 			end
 		end
 		self.army = armiesForIndex[o.leadArmy]
+		if not self.army then
+			trace("!!! DANGER !!! couldn't find the lead army in the army list")
+		end
 
 		-- TODO at this point if any created ents dont have an army thenn  they gotta be destroyed or the game crashes
 		for k,ent in pairs(entForIndex) do
@@ -257,10 +287,13 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 				ents:removeObject(ent)
 			end
 		end
-	
+
 		self.backpack = table()
 		for _,entry in ipairs(o.backpack) do
-			if entry.count > 0 then
+			if entry.item ~= 0xffff
+			and entry.count > 0
+			and entry.count ~= 0xffff
+			then
 				local item = getItem(entry.item)
 				if item then
 					-- TODO if not item then complain?
@@ -349,6 +382,7 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 trace('writing', addr-persistBlobAddr, name, x)
 			reportfield(name, 1)
 			poke(addr, x)
+trace('verifying', ('0x%02x'):format(peek(addr)))
 			addr += 1
 		end
 		local pushword = |x, name| do
@@ -356,6 +390,7 @@ trace('writing', addr-persistBlobAddr, name, x)
 trace('writing', addr-persistBlobAddr, name, x)
 			reportfield(name, 2)
 			pokew(addr, x)
+trace('verifying', ('0x%04x'):format(peekw(addr)))
 			addr += 2
 		end
 		local pushlong = |x, name| do
@@ -363,6 +398,7 @@ trace('writing', addr-persistBlobAddr, name, x)
 trace('writing', addr-persistBlobAddr, name, x)
 			reportfield(name, 4)
 			pokel(addr, x)
+trace('verifying', ('0x%08x'):format(peekl(addr)))
 			addr += 4
 		end
 		local pushstring = |s, len, name| do
@@ -377,9 +413,9 @@ trace('writing', addr-persistBlobAddr, name, s)
 		end
 		local pushitem = |item, name| do
 -- extra debugging, to validate what is being written
-trace('writing', addr-persistBlobAddr, name, item?.name)
 			local i = (table.findi(items, item) or 0) - 1
 			-- how many max items? 64k?
+trace('writing', addr-persistBlobAddr, name, i, item?.name)
 			pushword(i, name)
 		end
 
@@ -395,53 +431,49 @@ trace('writing', addr-persistBlobAddr, name, item?.name)
 		end
 		for i=1,Client.maxTeamSize do
 			reportstructbegin('ents', Client.maxTeamSize)
-			local ent = allEnts[i]
-			if not ent then
-				pushstring('', 67)
-			else
-				-- name
-				pushstring(ent.name, BattleEnt.maxNameLen, 'name')
-				pushlong(ent.standPos.x, 'posx')
-				pushlong(ent.standPos.y, 'posy')
-				pushlong(ent.standPos.z, 'posz')
-				pushbyte(ent.dirIndex, 'dirIndex')
-				pushbyte((BattleEnt.genders:findi(ent.gender) or 0) - 1, 'gender')
-				pushbyte(ent.level, 'level')
-				pushword(ent.hp, 'hp')
-				pushword(ent.hpMax, 'hpMax')
-				pushword(ent.mp, 'mp')
-				pushword(ent.mpMax, 'mpMax')
-				pushlong(ent.exp, 'exp')
-				-- current attributes or nah?
-				pushbyte(ent.speed, 'speed')
-				pushbyte(ent.move, 'move')
-				pushbyte(ent.jump, 'jump')
-				pushbyte(ent.hitChance, 'hitChance')
-				pushbyte(ent.vigor, 'vigor')
-				pushbyte(ent.speed, 'speed')
-				pushbyte(ent.stamina, 'stamina')
-				pushbyte(ent.physPower, 'physPower')
-				pushbyte(ent.magicPower, 'magicPower')
-				pushbyte(ent.physDefense, 'physDefense')
-				pushbyte(ent.magicDefense, 'magicDefense')
-				pushbyte(ent.physEvade, 'physEvade')
-				pushbyte(ent.magicEvade, 'magicEvade')
-				-- equip
-				for j,field in ipairs(BattleEnt.equipFields) do
-					pushitem(ent[field], field)
-				end
-				-- job
-				-- max jobs? 64k?
-				local jobIndex = (table.findi(jobs, ent.job) or 0) - 1
-				pushword(jobIndex, 'job')
-				-- skills
-				for _,field in ipairs(BattleEnt.skillFields) do
-					local j = (table.findi(skills, ent[field]) or 0) - 1
-					-- max skills 64k
-					pushword(j, field)
-				end
-				-- TODO job skills learn stuff, which ones youve learned so far
+			local ent = allEnts[i] or {}
+			-- name
+			pushstring(ent.name or '', BattleEnt.maxNameLen, 'name')
+			pushlong(ent.standPos and ent.standPos.x or 0, 'posx')
+			pushlong(ent.standPos and ent.standPos.y or 0, 'posy')
+			pushlong(ent.standPos and ent.standPos.z or 0, 'posz')
+			pushbyte(ent.dirIndex, 'dirIndex')
+			pushbyte((BattleEnt.genders:findi(ent.gender) or 0) - 1, 'gender')
+			pushbyte(ent.level, 'level')
+			pushword(ent.hp, 'hp')
+			pushword(ent.hpMax, 'hpMax')
+			pushword(ent.mp, 'mp')
+			pushword(ent.mpMax, 'mpMax')
+			pushlong(ent.exp, 'exp')
+			-- current attributes or nah?
+			pushbyte(ent.speed, 'speed')
+			pushbyte(ent.move, 'move')
+			pushbyte(ent.jump, 'jump')
+			pushbyte(ent.hitChance, 'hitChance')
+			pushbyte(ent.vigor, 'vigor')
+			pushbyte(ent.speed, 'speed')
+			pushbyte(ent.stamina, 'stamina')
+			pushbyte(ent.physPower, 'physPower')
+			pushbyte(ent.magicPower, 'magicPower')
+			pushbyte(ent.physDefense, 'physDefense')
+			pushbyte(ent.magicDefense, 'magicDefense')
+			pushbyte(ent.physEvade, 'physEvade')
+			pushbyte(ent.magicEvade, 'magicEvade')
+			-- equip
+			for j,field in ipairs(BattleEnt.equipFields) do
+				pushitem(ent[field], field)
 			end
+			-- job
+			-- max jobs? 64k?
+			local jobIndex = (table.findi(jobs, ent.job) or 0) - 1
+			pushword(jobIndex, 'job')
+			-- skills
+			for _,field in ipairs(BattleEnt.skillFields) do
+				local j = (table.findi(skills, ent[field]) or 0) - 1
+				-- max skills 64k
+				pushword(j, field)
+			end
+			-- TODO job skills learn stuff, which ones youve learned so far
 			reportstructend'ents'
 		end
 

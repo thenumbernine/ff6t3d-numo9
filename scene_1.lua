@@ -184,19 +184,21 @@ scene_1.start = |:| do
 	end
 end
 
-scene_1.startClient = |:, client| do
+scene_1.startClient = |:, client, loaded| do
 	client.canTurnCamera = true
 	client.canControlLeader = true
 	client.useSunlight = true
 	--client.useTorch = 1	-- point light around player
 	--client.useTorch = 2	-- spot light on player
 
-	--client.player:addItems(range(20):mapi(|| table.pickRandom(items)))
-	client.player:addItems(items)
+	if not loaded then
+		--client.player:addItems(range(20):mapi(|| table.pickRandom(items)))
+		client.player:addItems(items)
 
-	local npc = makeGoodNPC()
-	client.army:mergeArmy(npc.army)
-	assert.eq(npc, npc.army.leader)
+		local npc = makeGoodNPC()
+		client.army:mergeArmy(npc.army)
+		assert.eq(npc, npc.army.leader)
+	end
 end
 
 -- TODO superclass? since scene_2 uses this too
