@@ -47,7 +47,7 @@ Client.skipWithX = |:,args| do
 		yield()
 	end
 	-- should I have a do-finally or a do-if-'x' ?
-	local _ = args.finally?()
+	args.finally?()
 end
 
 WindowLine = class()
@@ -193,16 +193,14 @@ Window.moveCursor = |:,step|do
 	until not line?:disabled()
 	or self.currentLine == startLine
 
-	-- TODO langfix optcall doesn't work as stmt?
-	local _ = line.onMove?()
+	line.onMove?()
 end
 Window.ok = |:|do
 	if #self.selectableLines > 0 then
 		self.currentLine = (self.currentLine - 1) % #self.selectableLines + 1
 		local line = self.selectableLines[self.currentLine]
 		if not line.disabled?() then
-			-- TODO langfix optcall doesn't work as stmt?
-			local _ = line.onSelect?(self)
+			line.onSelect?(self)
 		end
 	end
 end
@@ -233,7 +231,7 @@ Window.draw = |:, client|do
 		end
 		local x, y = (cursor.x + 1) * 8, cursor.y * 8
 		text(line.text, x, y, disabled and colors.grey or colors.white, colors.clear)
-		local _ = line?:onDraw(x,y, sel)
+		line?:onDraw(x,y, sel)
 		cursor.y += 1
 		i += 1
 	end
@@ -901,7 +899,7 @@ Client.pickTile = |:, args| do
 			win:close()
 		end
 		win.cancel = |win| do
-			local _ = cancel?()
+			cancel?()
 			win:close()
 		end
 		win:doModal()
@@ -996,10 +994,8 @@ Client.UseItemWindow.refresh = |:|do
 				-- TODO action or something
 				if item?:use(ent) then
 					ent.army.player:removeItem(item)
-
 					self:refresh()
-
-					local _ = self?.onUse()
+					self?.onUse()
 				end
 			end,
 		}, #t+1

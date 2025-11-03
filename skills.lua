@@ -193,7 +193,7 @@ Skill.onClick = |:, args| do
 				})
 			),
 			cancel = ||do
-				local _ = args?.cancel?()
+				args?.cancel?()
 				chooseWin:close()
 			end,
 		}

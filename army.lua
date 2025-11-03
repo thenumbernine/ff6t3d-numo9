@@ -5,7 +5,6 @@ Army.init = |:,args|do
 
 	self.client = args.client
 
-	--local _ = self.client?.armies:insert(self)
 	if self.client then
 		self.client.armies:insert(self)
 		-- client always has a player, so set that here
