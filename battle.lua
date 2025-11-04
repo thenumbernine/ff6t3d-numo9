@@ -1079,26 +1079,26 @@ trace('spell cost',cost)
 											for frameIndex=0,effect.numFrames-1 do
 --trace('...drawing frame', frameIndex, 'at time', time())
 												for wait=1,effect.animSpeed do
+													local pushHD2DFlags = peek(ramaddr'HD2DFlags')
 													poke(ramaddr'HD2DFlags', 0)
 													matpush()
 													mattrans(x,y,z)
 													matrot(math.rad(view.angle + 90), 0, 0, 1)
 													matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
-													mattrans(-effect.width/2, -effect.height, .1)
+													-- right-align with sprite
+													-- TODO what about sprite flip?
+													-- TODO figure out alignment with flip and with our weird billboard coordinate system
+													mattrans(-2, -effect.height, .1)
 													matscale(1/16, 1/16, 1/16)
 													local result = animeffect:draw(frameIndex)
 --trace('drawBattleAnim', animIndex, effectNo, frameIndex, 'result', result)
 													matpop()
-													poke(ramaddr'HD2DFlags', HD2DFlags)
+													poke(ramaddr'HD2DFlags', pushHD2DFlags)
 
 													-- also add a light or something?
 													-- but only if it's not daytime?
 													if not client.useSunlight then
-														makePointLight(
-															x,
-															y,
-															z - 3
-														)
+														makePointLight(x, y, z - 3)
 													end
 
 													yield()

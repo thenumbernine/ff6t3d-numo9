@@ -157,7 +157,6 @@ TODO:
 
 - need to grey out / disable battlewin while an action plays out (no issuing multiple commands)
 	- it's technically disabled cuz theres an invisible window over it in the stack, but you cant see that.
-- show hp / stats of current unit
 
 - need a way to run from battles (by moving to border and rolling/begging to leave?)
 - need bigger battle areas?
@@ -165,22 +164,18 @@ TODO:
 - oh yeah all the angles are off by 90 because angle=0 corresponds to x+ (like it always does everywhere)
 	- but I coded the view angle to by angle=0 defaults to y+ = fwd (like with the fantasy console, except with y not flipped so y+ is up, as it is in OpenGL)
 
-- I coded up target selection for unit choose when more than one unit is on a tile ... but havent tested it ...
+- spells still target dead units when they shouldn't
 
 - refresh battle window upon changing job or skill mid battle (tho you shouldnt be able to i guess)
-
-- arrow/hilite tile/cursor to 'Look' in battle menu is messing with the lighting, idk why.
 
 - bring back area-generator tile display
 	- should I also bring back 'ok'/'no' to verify?
 	- or nah just do preview while choosing tile?
 
-- particles suck, fix them. or just import all spells.
-
 - when an enemy dies, when the battle ends, it gets right back up.  but stays dead but standing. smh.
 
 - move .affiliation to player?
 
-- fix load files
-
 - make battle menu disable while actions are going on ... or else itll let you fight twice.
+
+- show hp / stats of current unit

@@ -5,7 +5,8 @@ View.init=|:|do
 	self.zFar = 1000
 	self.dist = 5
 	self.alt = 7
-	self.tiltUpAngle = 45
+	-- don't use 45 because its perfectly aligned with our 1:1 slopes....
+	self.tiltUpAngle = 50
 	self.angle = 90
 	self.destAngle = self.angle
 	self.center = vec3()

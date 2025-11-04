@@ -543,6 +543,7 @@ drawTextWithBorder = |str, color, borderColor, scaleX, scaleY| do
 	color ??= colors.white
 	borderColor ??= colors.black
 
+	local pushHD2DFlags = peek(ramaddr'HD2DFlags')
 	poke(ramaddr'HD2DFlags', 0)
 
 	for _,ofs in ipairs(borderOffsets) do
@@ -552,7 +553,7 @@ drawTextWithBorder = |str, color, borderColor, scaleX, scaleY| do
 
 	local width = text(str, 0, 0, color, colors.clear, scaleX, scaleY)
 
-	poke(ramaddr'HD2DFlags', HD2DFlags)
+	poke(ramaddr'HD2DFlags', pushHD2DFlags)
 
 	return width
 end
