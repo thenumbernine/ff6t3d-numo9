@@ -1045,6 +1045,7 @@ trace('spell cost',cost)
 			local hitUnits = self:unitsOnTiles(tiles)
 			for i=#hitUnits,1,-1 do
 				local hitUnit = hitUnits[i]
+				-- TODO HERE filter out live/dead units too
 				if spell.alliesOnly and hitUnit.army ~= caster.army then hitUnits:remove(i) end
 				if spell.enemiesOnly and hitUnit.army == caster.army then hitUnits:remove(i) end
 			end
@@ -1077,8 +1078,7 @@ trace('spell cost',cost)
 --trace('getBattleAnimSize', effect.width, effect.height, effect.numFrames, animset.wait)
 											for frameIndex=0,effect.numFrames-1 do
 --trace('...drawing frame', frameIndex, 'at time', time())
-												local endTime = time() + .5 * animset.wait / 60
-												repeat
+												for wait=1,effect.animSpeed do
 													poke(ramaddr'HD2DFlags', 0)
 													matpush()
 													mattrans(x,y,z)
@@ -1090,7 +1090,7 @@ trace('spell cost',cost)
 --trace('drawBattleAnim', animIndex, effectNo, frameIndex, 'result', result)
 													matpop()
 													poke(ramaddr'HD2DFlags', HD2DFlags)
-													
+
 													-- also add a light or something?
 													-- but only if it's not daytime?
 													if not client.useSunlight then
@@ -1098,11 +1098,11 @@ trace('spell cost',cost)
 															x,
 															y,
 															z - 3
-														)												
+														)
 													end
 
 													yield()
-												until time() >= endTime
+												end
 											end
 										end
 									end
@@ -1118,6 +1118,7 @@ trace('spell cost',cost)
 				end
 			end
 
+			-- TODO just run calcs after animation is done
 			-- calc:castSpell subtracts out MP from the caster
 			calc:castSpell(hitUnits, caster, spell)
 		end

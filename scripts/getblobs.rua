@@ -18,40 +18,42 @@ assert.len(rom, expectedSize)
 path(arg[0]):getdir():cd()
 
 -- monsters
-path'../data.bin':write(rom:csub(0xf0000, 0x3000))	-- monsters: 0x20[0x180]
-path'../data1.bin':write(rom:csub(0xf3000, 0x600))	-- monster items: 4[0x180]
-path'../data2.bin':write(rom:csub(0xf3d00, 0x600))	-- monster spells: 4[0x180]
-path'../data3.bin':write(rom:csub(0xf4300, 0x300))	-- monster sketches: 2[0x180]
-path'../data4.bin':write(rom:csub(0xf4600, 0x200))	-- monster rages: 2[0x100]
-path'../data5.bin':write(rom:csub(0xfc050, 0xF00))	-- monster names 0xA[0x180]
-path'../data6.bin':write(rom:csub(0xfd0d0, 0xF00))	-- monster attack names 0xA[0x180]
-path'../data7.bin':write(rom:csub(0x47f40, 4*0x1A)) -- monster metamorph sets 4[0x1A]
+path'../data.bin'  :write(rom:csub(0x0f0000, 0x3000))		-- monsters: 0x20[0x180]
+path'../data1.bin' :write(rom:csub(0x0f3000, 0x600))		-- monster items: 4[0x180]
+path'../data2.bin' :write(rom:csub(0x0f3d00, 0x600))		-- monster spells: 4[0x180]
+path'../data3.bin' :write(rom:csub(0x0f4300, 0x300))		-- monster sketches: 2[0x180]
+path'../data4.bin' :write(rom:csub(0x0f4600, 0x200))		-- monster rages: 2[0x100]
+path'../data5.bin' :write(rom:csub(0x0fc050, 0xf00))		-- monster names 0xA[0x180]
+path'../data6.bin' :write(rom:csub(0x0fd0d0, 0xf00))		-- monster attack names 0xA[0x180]
+path'../data7.bin' :write(rom:csub(0x047f40, 4*0x1a))		-- monster metamorph sets 4[0x1A]
 
 -- items + espers
-path'../data8.bin':write(rom:csub(0x185000, 0x1F29))	-- items: 0x1E[0x100] + espers 11[27]
+path'../data8.bin' :write(rom:csub(0x185000, 0x1f29))		-- items: 0x1E[0x100] + espers 11[27]
 
 -- items
-path'../data9.bin':write(rom:csub(0x1fb600, 0x400))		-- colosseum info 4[0x100]
-path'../data10.bin':write(rom:csub(0x12b300 , 0xD00))	-- item names: 0xD[0x100]
+path'../data9.bin' :write(rom:csub(0x1fb600, 0x400))		-- colosseum info 4[0x100]
+path'../data10.bin':write(rom:csub(0x12b300, 0xd00))		-- item names: 0xD[0x100]
 
 -- spell names, esper attack names, mog dance names ...
-path'../data11.bin':write(rom:csub(0x26f567, 0xA96))	-- 7[54], 8[27], 10[175], 10[27], 12[8]
+path'../data11.bin':write(rom:csub(0x26f567, 0xa96))		-- 7[54], 8[27], 10[175], 10[27], 12[8]
 -- TODO item descriptions or nah?
 
 -- spells
-path'../data12.bin':write(rom:csub(0x46AC0, 0xE00))		-- spell stats: 0xE[0x100]
+path'../data12.bin':write(rom:csub(0x046ac0, 0xe00))		-- spell stats: 0xE[0x100]
 
 -- character baseline stats
-path'../data13.bin':write(rom:csub(0x478c0, 0x180))		-- char names: 6[0x40]
+path'../data13.bin':write(rom:csub(0x0478c0, 0x180))		-- char names: 6[0x40]
 path'../data14.bin':write(rom:csub(0x2d7ca0, 0x580))		-- char stats: 0x16[0x40]
-path'../data15.bin':write(rom:csub(0x18cea0, 0xE0))	-- skill menu names: 7[0x20]
+path'../data15.bin':write(rom:csub(0x18cea0, 0xe0))			-- skill menu names: 7[0x20]
 
-path'../data16.bin':write(rom:csub(0x0f3c40, 0x60))	-- swdtech names: 12[8]
+path'../data16.bin':write(rom:csub(0x0f3c40, 0x60))			-- swdtech names: 12[8]
 
 -- battle animation blobs...
-path'../data17.bin':write(rom:csub(0x107fb2, 0x1848))	-- battleAnimSet_t 0x1e[0x1bc]
-path'../data18.bin':write(rom:csub(0x14d000, 0xf3c))	-- battleAnimEffect_t 6[0x28a]
-path'../data19.bin':write(rom:csub(0x14df3c, 0x20c4))	-- battleAnimFrame16x16TileOffsets 2[0x1062]
-path'../data20.bin':write(rom:csub(0x12c000, 0x2c00))	-- battleAnimGraphicsSets2bpp 2[0x20][0xb0]
-path'../data21.bin':write(rom:csub(0x120000, 0x6000))	-- battleAnimGraphicsSets3bpp 2[0x20][0x180]
-path'../data22.bin':write(rom:csub(0x110141, 0xe996))	-- battleAnimFrame16x16Tiles 2[0x74cb]
+path'../data17.bin':write(rom:csub(0x107fb2, 0x1848))		-- battleAnimSets 0x1e[0x1bc]
+path'../data18.bin':write(rom:csub(0x14d000, 0xf3c))		-- battleAnimEffects 6[0x28a]
+path'../data19.bin':write(rom:csub(0x14df3c, 0x20c4))		-- battleAnimFrame16x16TileOffsets 2[0x1062]
+path'../data20.bin':write(rom:csub(0x12c000, 0x2c00))		-- battleAnimGraphicsSets2bpp 2[0x20][0xb0]
+path'../data21.bin':write(rom:csub(0x120000, 0x6000))		-- battleAnimGraphicsSets3bpp 2[0x20][0x180]
+path'../data22.bin':write(rom:csub(0x110141, 0xe996))		-- battleAnimFrame16x16Tiles 2[0x74cb]
+path'../data23.bin':write(rom:csub(0x11ead8, 2*0x294))		-- battleAnimScriptOffsets 2[0x294] same index as battleAnimEffects, offsets into...
+path'../data24.bin':write(rom:csub(0x100000, 0x7fb2))		-- battleAnimScripts

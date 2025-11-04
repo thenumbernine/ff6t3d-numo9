@@ -874,6 +874,9 @@ local battleAnimGraphicsSets3bppBlobAddr = blobaddr('data', 21)	-- 2[0x20][0x180
 local battleAnimFrame16x16TilesBlobSize = blobsize('data', 22)
 local battleAnimFrame16x16TileBlobAddr = blobaddr('data', 22)	-- 2[0x74cb]
 
+local battleAnimScriptOffsetsBlobAddr = blobaddr('data', 23)	-- 2[0x294], 1:1 with battleAnimEffects[]
+local battleAnimScriptsBlobAddr = blobaddr('data', 24)			-- [0x7ff4] offset into by battleAnimScriptOffsets 
+
 local numBattleAnimPalettes = 0xf0
 
 		-- 16x16 info in 8x8 partitions
@@ -886,10 +889,12 @@ local battleAnimGraphicSetBaseAddrPerBpp = {
 -- 0-based, doesn't include the palette or wait info, that is in the battleAnimSets[] and their .effect[]s
 local battleAnimEffects = range(0,numBattleAnimEffects-1):mapi(|effectIndex|do
 	local effectAddr = battleAnimEffectBlobAddr + battleAnimEffectSize * effectIndex
+
 	local effectFrameIndexBase = peekw(effectAddr + 2)
 	assert.le(0, effectFrameIndexBase, 'effectFrameIndexBase')
 	assert.lt(effectFrameIndexBase, numBattleAnimFrame16x16TileOffsetBlobAddr, 'effectFrameIndexBase')
 	local frame16x16TileOffsetAddr = battleAnimFrame16x16TileOffsetBlobAddr + (effectFrameIndexBase << 1)
+
 	local graphicSetIndex = peek(effectAddr + 1) | ((peek(effectAddr) & 0x40) << 2)
 	local numFrames = peek(effectAddr) & 0x3f
 	local bpp = (peek(effectAddr) & 0x80) ~= 0 and 2 or 3
@@ -900,6 +905,18 @@ local battleAnimEffects = range(0,numBattleAnimEffects-1):mapi(|effectIndex|do
 	-- depends on graphicSetIndex and bpp
 	local graphicSetAddr = battleAnimGraphicSetBaseAddrPerBpp[bpp] + (graphicSetIndex * 0x40)	-- each 8x8 tile info is 2 bytes, there are 0x20 per graphicSet
 
+	local scriptOffset = peekw(battleAnimScriptOffsetsBlobAddr + (effectIndex<<1))
+	-- offset to add to battleAnimScriptsBlobAddr to find ...
+	-- ... first two bytes are speed and alignment
+	-- ... rest is the effect script.
+	local scriptAddr = battleAnimScriptsBlobAddr + scriptOffset
+	local speedAndAlignment = peekw(scriptAddr)
+	-- low nibble not used:
+	local animSpeed = 1 + (0xf & (speedAndAlignment >> 4))
+	-- low nibble not used:
+	local imageAlignment = 0xf & (speedAndAlignment >> 12)
+	scriptAddr += 2
+
 	return {
 		numFrames = numFrames,
 		bpp = bpp,
@@ -907,9 +924,15 @@ local battleAnimEffects = range(0,numBattleAnimEffects-1):mapi(|effectIndex|do
 		graphicSetIndex = graphicSetIndex,
 		width = width,
 		height = height,
+
 		-- derived from the 'effectFrameIndexBase' field
 		frame16x16TileOffsetAddr = frame16x16TileOffsetAddr,
-		graphicSetAddr = graphicSetAddr, 
+
+		graphicSetAddr = graphicSetAddr,
+
+		animSpeed = animSpeed,
+		imageAlignment = imageAlignment,
+		scriptAddr = scriptAddr,
 	}, effectIndex
 end)
 
