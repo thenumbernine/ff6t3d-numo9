@@ -286,7 +286,7 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 			end
 		end
 
-		self.backpack = table()
+		self.player.backpack = table()
 		for _,entry in ipairs(o.backpack) do
 			if entry.item ~= 0xffff
 			and entry.count > 0
@@ -295,7 +295,7 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 				local item = getItem(entry.item)
 				if item then
 					-- TODO if not item then complain?
-					self.backpack:insert{
+					self.player.backpack:insert{
 						item = item,
 						count = entry.count,
 					}

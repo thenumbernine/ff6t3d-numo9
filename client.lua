@@ -988,7 +988,7 @@ Client.UseItemWindow.init = |:, args|do
 end
 Client.UseItemWindow.refresh = |:|do
 	local ent = self!.ent
-	self:setLines(self.army.player.backpack:mapi(|entry,i,t| do
+	self:setLines(self.army.player.backpack:mapi(|entry| do
 		local item = entry.item
 		return {
 			text = item.name..' x'..entry.count,
@@ -1001,7 +1001,7 @@ Client.UseItemWindow.refresh = |:|do
 					self?.onUse()
 				end
 			end,
-		}, #t+1
+		}
 	end))
 end
 
