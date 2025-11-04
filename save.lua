@@ -202,7 +202,7 @@ trace(tstamp(), 'readfields() end')
 			if army.leader == 0xff then army.leader = nil end
 		end
 
-trace(getfenv(0).require'ext.tolua'(o))
+--trace(getfenv(0).require'ext.tolua'(o))
 		self.player.gold = o.gold
 
 		self.armies = table()
@@ -229,7 +229,7 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 				end
 
 				srcent.standPos = vec3(srcent.posx, srcent.posy, srcent.posz)
-
+				srcent.onAct = recruitableOnAct
 				entForIndex[i-1] = BattleEnt(srcent)
 			end
 		end

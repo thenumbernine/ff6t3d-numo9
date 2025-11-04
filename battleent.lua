@@ -1283,3 +1283,53 @@ BattleEnt.countsTowardsLose = |:| do
 	return self:getAttributeField'countsTowardsLose'
 		or self.hp == 0
 end
+
+
+
+-- helper function for onAct of a character in your party
+local recruitableOnAct = |ent, otherEnt, client| do
+
+	-- if we're in our client's current-army's ents then do nothing, cuz we're following
+	-- otherwise, if we're a client, but in a dif army, then let him choose to steal us to the clients current army
+	if client.army.ents:find(ent) then return end
+
+	fork(||do
+		local pushWanderIdle = ent.wanderIdle
+		ent.wanderIdle = false
+
+		if ent.army.affiliation ~= client.army.affiliation then
+			client:dialog("TODO start a battle")
+		else
+			-- TODO how about progressively adding lines?
+			ent:lookAt(otherEnt.pos)
+			client:dialog("Hello from "..ent.name)
+			local result = client:prompt(
+				{'Yes', 'No'},
+				"Can I join your party?"
+			)
+			if result == 'Yes' then
+				if #client.army.ents >= Client.maxArmySize then
+					client:dialog"Sorry, your party is full."
+				else
+					local totalPlayerEnts = client.armies:mapi(|army| #army.ents):sum()
+					if totalPlayerEnts >= Client.maxTeamSize then
+						client:dialog("Sorry, "..totalPlayerEnts.." is too many mouths to feed.")
+					else
+						-- TODO don't just add the whole army
+						-- only add one ent
+						-- and then add items/gold if it's the last ent of the army
+						local oldArmy = ent.army
+						client.army:addEnt(ent)
+						-- all ents gone?
+						if #oldArmy.ents == 0 then
+							-- add items too
+							client.army:mergeArmy(oldArmy)
+						end
+					end
+				end
+			end
+		end
+
+		ent.wanderIdle = pushWanderIdle
+	end)
+end

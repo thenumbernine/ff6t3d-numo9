@@ -19,6 +19,26 @@ end
 ui=UI()
 
 
+-- used a lot by the window system
+local drawJob = |job, x,y, seq|do
+	if not job then return end
+	local frame = animGetFrame(
+		anims[job.sprite],
+		seq or 'stand',
+		nil,
+		90
+	)
+	if not frame then return end
+	spr(
+		frame.spriteIndex,
+		x,
+		y,
+		frame.spriteWidth,
+		frame.spriteHeight
+	)
+end
+
+
 Client = class()
 Client.maxArmySize = 4	-- terminology ... this should be 'group' or 'team' or 'party' or idk...
 Client.maxTeamSize = 32
@@ -93,11 +113,13 @@ Window.init = |:,args|do
 	self.size = (args.size or vec2(1,1)):clone()
 	self.canCancel = args.canCancel
 	self.update = args.update
+	self.draw = args.draw
 	self.draw3D = args.draw3D
 	self.ok = args.ok
 	self.cancel = args.cancel
 	self.transparent = args.transparent
 	self.hidden = args.hidden
+	self.noInteraction = args.noInteraction
 	self:refreshBorder()
 	self:setLines(args.lines or {})
 
@@ -130,6 +152,7 @@ Window.setLines = |:,lines|do
 end
 Window.update = |:|do
 	if self.hidden then return end
+	if self.noInteraction then return end
 
 	if self.client:btnp'up' then
 		self:moveCursor(-1)
@@ -204,7 +227,7 @@ Window.ok = |:|do
 		end
 	end
 end
-Window.draw = |:, client|do
+Window.draw = |:|do
 	if self.hidden then return end
 	if self.transparent then
 		blend(0)	-- add
@@ -410,6 +433,36 @@ Client.BattleWindow.refresh = |:|do
 		return
 	end
 	self.hidden = false
+
+
+	-- [[ if we're here then its our turn
+	-- so popup an extra indicator window on the lower corner that shows the current unit and its HP and MP and other useful things
+	-- like a concise stats window
+	if self.conciseStatsWin then
+		self.conciseStatsWin:close()
+	end
+	self.conciseStatsWin = Window{
+		client = client,
+		noInteraction = true,
+		pos = UI.size - vec2(10, 4),
+		lines = {
+			-- remember when you had to cast 'Scan' to see this ...
+			' '..currentEnt.name,
+			' '..currentEnt.hp..'/'..currentEnt.hpMax,
+			' '..currentEnt.mp..'/'..currentEnt.mpMax,
+		},
+		draw = |:| do
+			Window.draw(self)
+			-- add on our char here
+			drawJob(
+				currentEnt.job,
+				8 * (self.pos.x),
+				8 * (self.pos.y)
+			)
+		end,
+	}
+	--]]
+
 
 	lines:insert{
 		text = 'Move',
@@ -715,7 +768,7 @@ TileWindow.update = |:|do
 		end
 	end
 end
-TileWindow.draw3D = |:, client|do
+TileWindow.draw3D = |:|do
 	--if (time() * 10) % 2 >= 1 then return end
 	local x,y,z = self.cursorPos:unpack()
 	hiliteTileSurface(x,y,z, colors.red)
@@ -818,8 +871,8 @@ TileWithOptionsWindow.init = |:, args| do
 	self.getTiles = args.getTiles
 	self.tiles = args.tiles or (self.getTiles and self:getTiles())
 end
-TileWithOptionsWindow.draw3D = |:, client|do
-	TileWithOptionsWindow.super.draw3D(self, client)
+TileWithOptionsWindow.draw3D = |:|do
+	TileWithOptionsWindow.super.draw3D(self)
 
 	-- show selected tiles
 	blend(1)	-- average
@@ -1054,18 +1107,11 @@ Client.BattleEntWindow.refresh = |:|do
 						return {
 							text = tostring(job.name),
 							onDraw = |:, x, y, sel|do
-								local frame = animGetFrame(
-									anims[job.sprite],
-									sel and 'cheer' or 'stand',
-									nil,
-									90
-								)
-								spr(
-									frame.spriteIndex,
-									frame.spriteWidth + 8 * jobWin.border.max.x + 1 + (y % 3) * 16,
-									frame.spriteHeight + y,
-									frame.spriteWidth,
-									frame.spriteHeight
+								drawJob(
+									job,
+									((jobWin.border.max.x + 1) << 3) + ((y % 3) << 4),
+									y,
+									sel and 'cheer' or 'stand'
 								)
 							end,
 							onSelect = ||do
@@ -1240,7 +1286,7 @@ Client.PartyWindow.refresh = |:|do
 	-- hmm TODO how to insert a preview sprite next to each character's name ...
 	-- with a few blank unselectable lines?
 	local lines = table()
-	-- TODO how about a window for alll armies, not just current army? 
+	-- TODO how about a window for alll armies, not just current army?
 	local armyIndex = client.armies:find(client.army)
 	if not armyIndex then
 		error("ut oh, client.army isn't in client.armies")
@@ -1273,24 +1319,15 @@ Client.PartyWindow.refresh = |:|do
 					}
 				end,
 				onDraw = |line, x, y, sel|do
-					local job = ent.job
-					if not job then return end
-					local frame = animGetFrame(
-						anims[job.sprite],
-						sel and 'cheer' or 'stand',
-						nil,
-						90
+					drawJob(
+						ent.job,
+						((self.border.min.x - 2) << 3) + ((totalEntIndex & 1) << 4),
+						y + 8,
+						sel and 'cheer' or 'stand'
 					)
-					spr(
-						frame.spriteIndex,
-						(self.border.max.x + frame.spriteWidth << 3) | ((totalEntIndex & 1) << 4),
-						frame.spriteHeight + y,
-						frame.spriteWidth,
-						frame.spriteHeight
-					)
-				end,		
+				end,
 			}
-	
+
 			-- insert a blank row after our current row
 			-- use its onDraw for drawing sprite
 			-- honestly maybe I should put onDraw on the current line for the party member
@@ -1428,14 +1465,13 @@ Client.update = |:|do
 	end
 
 	-- see if we have a popup window:
-	local win = self.winstack:last()
-	local handled
-	if win then
-		handled = win:update()
-		-- TODO :update() on *all* windows and stop upon 'handled' ?
-
-		-- if we have a win open then don't alloww controls (unelss a window wants us to? idk?)
-		return
+	for i=#self.winstack,1,-1 do
+		local win = self.winstack[i]
+		if not win.noInteraction then
+			-- nont sure if I should do all :update or just top without `noInteraction`'s :update
+			local handled = win:update()
+			return
+		end
 	end
 
 	-- don't do walking if we're asked not to
@@ -1831,7 +1867,7 @@ Client.render = |:|do
 
 	for _,win in ipairs(self.winstack) do
 		if win.draw then
-			win:draw(self)
+			win:draw()
 		end
 	end
 --]]
