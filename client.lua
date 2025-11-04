@@ -980,6 +980,8 @@ Client.ChooseEquipItemWindow.init = |:, args| do
 end
 
 
+local padleft = |s,n,ch| ((ch or ' '):rep(n-#s)..s)
+
 Client.UseItemWindow = Window:subclass()
 Client.UseItemWindow.init = |:, args|do
 	self.onUse = args.onUse	-- for battle Use Item
@@ -988,20 +990,24 @@ Client.UseItemWindow.init = |:, args|do
 end
 Client.UseItemWindow.refresh = |:|do
 	local ent = self!.ent
-	self:setLines(self.army.player.backpack:mapi(|entry| do
+	local player = self.army.player
+	local backpack = player.backpack
+	self:setLines(backpack:mapi(|entry,i,t| do
 		local item = entry.item
+		if not item.useInMenu then return end
 		return {
-			text = item.name..' x'..entry.count,
-			disabled = || not item.useInMenu,
+			text = padleft('x'..entry.count, 4)..' '..item.name,
+			--disabled = || not item.useInMenu,
 			onSelect = || do
 				-- TODO action or something
 				if item?:use(ent) then
-					ent.army.player:removeItem(item)
+					-- TODO backpack:removeItem
+					player:removeItem(item)
 					self:refresh()
 					self?.onUse()
 				end
 			end,
-		}
+		},#t+1
 	end))
 end
 
