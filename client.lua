@@ -265,6 +265,9 @@ local shorthandStat = {
 Client.StatWindow = Window:subclass()
 Client.StatWindow.init = |:, args| do
 	Client.StatWindow.super.init(self, args)
+	self.pos.x = UI.size.x / 2
+	self.size.x = UI.size.x / 2
+	self:refreshBorder()
 	self:refresh()
 end
 Client.StatWindow.noInteraction = true
@@ -325,8 +328,8 @@ Client.StatWindow.refresh = |:, field, equip|do
 
 	self:setLines(lines)
 
-	self:setPos(vec2(1,10))
-	self.size.x = ui.size.x
+	self.pos.x = UI.size.x / 2
+	self.size.x = UI.size.x / 2
 	self:refreshBorder()
 end
 
@@ -1021,14 +1024,14 @@ Client.DropItemWindow.refresh = |:|do
 end
 
 
-Client.PlayerWindow = Window:subclass()
-Client.PlayerWindow.init = |:,args|do
-	Client.PlayerWindow.super.init(self, args)
-	self.armyWin = args.armyWin
+Client.BattleEntWindow = Window:subclass()
+Client.BattleEntWindow.init = |:,args|do
+	Client.BattleEntWindow.super.init(self, args)
+	self.partyWin = args.partyWin
 	self.statWin = args.statWin
 	self:refresh()
 end
-Client.PlayerWindow.refresh = |:|do
+Client.BattleEntWindow.refresh = |:|do
 	local client = self.client
 	local ent = self!.ent
 	self:setLines(table{
@@ -1200,7 +1203,7 @@ Client.PlayerWindow.refresh = |:|do
 				}
 
 				newArmy:addEnt(ent)
-				self.armyWin:refresh()
+				self.partyWin:refresh()
 				self:close()
 			end,
 		},
@@ -1228,23 +1231,79 @@ Client.PartyWindow.init = |:, args| do
 end
 Client.PartyWindow.refresh = |:|do
 	local client = self.client
-	self:setLines(table(client.army.ents):mapi(|ent| {
-		text = ent.name,
-		onMove = ||do
-			self.ent = self.client.army.ents[self.currentLine]
-			self.statWin.ent = self.ent
-			self.statWin:refresh()
-		end,
-		onSelect = ||do
-			Client.PlayerWindow{
-				ent = self.ent,
-				armyWin = self,
-				statWin = self.statWin,
-				client = client,
-				pos = self.border.min + 1,
+	-- hmm TODO how to insert a preview sprite next to each character's name ...
+	-- with a few blank unselectable lines?
+	local lines = table()
+	-- TODO how about a window for alll armies, not just current army? 
+	local armyIndex = client.armies:find(client.army)
+	if not armyIndex then
+		error("ut oh, client.army isn't in client.armies")
+		return
+	end
+	local totalEntIndex = 0
+	for armyIndexOffset=0,#client.armies-1 do
+		local army = client.armies[((armyIndexOffset + armyIndex - 1) % #client.armies) + 1]
+		if armyIndexOffset > 0 then
+			lines:insert{
+				text = '----',
+				cantSelect = true,
 			}
-		end,
-	}))
+		end
+		for entIndex,ent in ipairs(army.ents) do
+			lines:insert{
+				text = ent.name,
+				onMove = ||do
+					self.ent = ent
+					self.statWin.ent = ent
+					self.statWin:refresh()
+				end,
+				onSelect = ||do
+					Client.BattleEntWindow{
+						ent = ent,
+						partyWin = self,
+						statWin = self.statWin,
+						client = client,
+						pos = self.border.min + 1,
+					}
+				end,
+				onDraw = |line, x, y, sel|do
+					local job = ent.job
+					if not job then return end
+					local frame = animGetFrame(
+						anims[job.sprite],
+						sel and 'cheer' or 'stand',
+						nil,
+						90
+					)
+					spr(
+						frame.spriteIndex,
+						(self.border.max.x + frame.spriteWidth << 3) | ((totalEntIndex & 1) << 4),
+						frame.spriteHeight + y,
+						frame.spriteWidth,
+						frame.spriteHeight
+					)
+				end,		
+			}
+	
+			-- insert a blank row after our current row
+			-- use its onDraw for drawing sprite
+			-- honestly maybe I should put onDraw on the current line for the party member
+			lines:insert{
+				text = ' Level: '..tostring(ent.level),
+				cantSelect = true,
+			}
+			lines:insert{
+				text = ' HP: '..tostring(ent.hp)..'/'..tostring(ent.hpMax),
+				cantSelect = true,
+			}
+			lines:insert{
+				text = ' MP: '..tostring(ent.mp)..'/'..tostring(ent.mpMax),
+				cantSelect = true,
+			}
+			totalEntIndex += 1
+		end
+	end
+	self:setLines(lines)
 end
 Client.PartyWindow.close = |:|do
 	self.statWin:close()

@@ -945,7 +945,7 @@ battleAnimSets = range(0,numBattleAnimSets-1):mapi(|animIndex|do
 		effects = range(0,2):mapi(|effectNo,_,t| do
 			local effectIndex = peekw(animAddr + (effectNo << 1))
 			if effectIndex == 0xffff then return end
-			local unknown15 = effectIndex & 0xffff ~= 0
+			local dontRunScript = effectIndex & 0xffff ~= 0
 			effectIndex &= 0x7fff
 
 			local palette = peek(animAddr + 6 + effectNo)	-- palette * 8 = color offset into sheets 14-21
@@ -960,7 +960,7 @@ battleAnimSets = range(0,numBattleAnimSets-1):mapi(|animIndex|do
 				--number = effectNo,	-- 0-2
 				--index = effectIndex,
 				effect = battleAnimEffects![effectIndex],	-- animeffect.effect always exists
-				--unknown15 = unknown15,
+				dontRunScript = dontRunScript,
 				paletteBlobIndex = paletteBlobIndex,	-- palette index in the cart file
 				paletteOffset = paletteOffset,			-- palette offset in the palette blob in the cart file
 			}, BattleAnimEffect), effectNo

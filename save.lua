@@ -212,8 +212,6 @@ trace(getfenv(0).require'ext.tolua'(o))
 			client = client,
 			affiliation = 'good',
 		}
-		-- does this do in Army ctor?
-		self.armies:insertUnique(self.army)
 		--]]
 
 		local entForIndex = {}
@@ -271,7 +269,6 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 					leader = leader,
 				}
 				armiesForIndex[i-1] = army
-				self.armies:insert(army)
 			end
 		end
 		self.army = armiesForIndex[o.leadArmy]

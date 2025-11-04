@@ -144,10 +144,8 @@ And then town doors, going inside is something like 5x bigger than outside ...
 
 TODO:
 - finish attack and spells/skills targetting
-- put monsters on a sprite sheet and put them in the game... 
-	- it will take a few sprite-sheets, and probalby a better box-fitting algorithm than any single-texture-atlas uses ...
-- put spell sprite sheets in a game
-- put monster sprites in game
+- use original monster palettes.
+	maybe group monsters by their palettes used.
 - use original palettes.  FF6 did it with 256 colors, why can't I?
 - cards?
 
