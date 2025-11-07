@@ -1035,6 +1035,7 @@ Client.ChooseEquipItemWindow.init = |:, args| do
 end
 
 
+local padright = |s,n,ch| (s..(ch or ' '):rep(n-#s))
 local padleft = |s,n,ch| ((ch or ' '):rep(n-#s)..s)
 
 Client.UseItemWindow = Window:subclass()
@@ -1115,6 +1116,7 @@ Client.UnitWindow.refresh = |:|do
 	lines:insert{
 		text = 'Job : '..(ent?.job?.name ?? '-'),
 		onSelect = || do
+			-- TODO "ChooseJobWindow"
 			local jobWin
 
 			local currentLine
@@ -1123,11 +1125,11 @@ Client.UnitWindow.refresh = |:|do
 				local jobInfo = ent.jobInfo[job.name]
 				if jobInfo and jobInfo.unlocked then
 					return {
-						text = tostring(job.name),
+						text = padright(tostring(job.name), 10 + 6),	-- 10 letter names + 2 8x8 tiles x 3 chars wide
 						onDraw = |:, x, y, sel|do
 							drawJob(
 								job,
-								((jobWin.border.max.x + 1) << 3) + ((y % 3) << 4),
+								((jobWin.border.min.x + 1) << 3) + (10<<3) + ((y % 3) << 4),
 								y,
 								sel and 'cheer' or 'stand'
 							)
@@ -1145,6 +1147,10 @@ Client.UnitWindow.refresh = |:|do
 				client = client,
 				currentLine = currentLine,
 				lines = lines,
+				pos = vec2(
+					self.border.min.x + 1,
+					1
+				),
 			}
 		end,
 	}

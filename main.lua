@@ -163,7 +163,7 @@ local autotileCorners4bit = |t, tinv, x,y,dx,dy,tilemapIndex| do
 	for dx1=-1,1 do
 		neighbors[dx1] = {}
 		for dy1=-1,1 do
-			neighbors[dx1][dy1] = tinv[mget(x1+dx1,y1+dy1,tilemapIndex)]
+			neighbors[dx1][dy1] = tinv[tget(tilemapIndex, x1+dx1, y1+dy1)]
 				or 0
 		end
 	end
@@ -202,18 +202,18 @@ autotileSides4bit = |t, tinv, x, y, dx, dy, tilemapIndex| do
 -- [[ only test the bit for the side next to us
 -- hmm doesnt always work ...
 	local sideflags =
-		  (((tinv[mget(x1+1, y1  , tilemapIndex)] or 0) >> 2) & 1)	-- find the right tile's bitflags, shift its left tile (2) into our right tile (0) bit ...
-		| (((tinv[mget(x1  , y1+1, tilemapIndex)] or 0) >> 2) & 2)	-- find the up tile's bitflags, shift its down bit (3) into our up bit (1) ...
-		| (((tinv[mget(x1-1, y1  , tilemapIndex)] or 0) << 2) & 4)	-- find the left tile's bitflags, shift its right bit (0) into our right bit (2)
-		| (((tinv[mget(x1  , y1-1, tilemapIndex)] or 0) << 2) & 8)	-- find the down tile's bitflags, shift its up bit (1) into our down bit (3)
+		  (((tinv[tget(tilemapIndex, x1+1, y1  )] or 0) >> 2) & 1)	-- find the right tile's bitflags, shift its left tile (2) into our right tile (0) bit ...
+		| (((tinv[tget(tilemapIndex, x1  , y1+1)] or 0) >> 2) & 2)	-- find the up tile's bitflags, shift its down bit (3) into our up bit (1) ...
+		| (((tinv[tget(tilemapIndex, x1-1, y1  )] or 0) << 2) & 4)	-- find the left tile's bitflags, shift its right bit (0) into our right bit (2)
+		| (((tinv[tget(tilemapIndex, x1  , y1-1)] or 0) << 2) & 8)	-- find the down tile's bitflags, shift its up bit (1) into our down bit (3)
 --]]
 --[[ if any exists then we have a neighbor
 -- doesn't do so well for corners ...
 	local sideflags =
-		  (tinv[mget(x1+1, y1  , tilemapIndex)] and 1 or 0)
-		| (tinv[mget(x1  , y1+1, tilemapIndex)] and 2 or 0)
-		| (tinv[mget(x1-1, y1  , tilemapIndex)] and 4 or 0)
-		| (tinv[mget(x1  , y1-1, tilemapIndex)] and 8 or 0)
+		  (tinv[tget(tilemapIndex, x1+1, y1  )] and 1 or 0)
+		| (tinv[tget(tilemapIndex, x1  , y1+1)] and 2 or 0)
+		| (tinv[tget(tilemapIndex, x1-1, y1  )] and 4 or 0)
+		| (tinv[tget(tilemapIndex, x1  , y1-1)] and 8 or 0)
 --]]
 	return autotileChoose(t[sideflags])
 end
