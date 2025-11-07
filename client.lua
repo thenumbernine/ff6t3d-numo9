@@ -34,7 +34,8 @@ local drawJob = |job, x,y, seq|do
 		x,
 		y,
 		frame.spriteWidth,
-		frame.spriteHeight
+		frame.spriteHeight,
+		1	-- hflip
 	)
 end
 
@@ -100,6 +101,7 @@ Window.init = |:,args|do
 	self.client.winstack:insert(self)
 
 	-- if the caller gave us a client, store the army ...
+	-- TODO ArmyWindow does this for a dif army, so don't do this.
 	self.army = self.client?.army
 	-- if the caller wants us to hold it ...
 	self.ent = args.ent
@@ -1083,168 +1085,183 @@ Client.DropItemWindow.refresh = |:|do
 end
 
 
-Client.BattleEntWindow = Window:subclass()
-Client.BattleEntWindow.init = |:,args|do
-	Client.BattleEntWindow.super.init(self, args)
+Client.UnitWindow = Window:subclass()
+Client.UnitWindow.init = |:,args|do
+	Client.UnitWindow.super.init(self, args)
+	-- Window.init saves .ent, idk why ...
+	self.armyWin = args.armyWin
 	self.partyWin = args.partyWin
 	self.statWin = args.statWin
 	self:refresh()
 end
-Client.BattleEntWindow.refresh = |:|do
+Client.UnitWindow.refresh = |:|do
 	local client = self.client
 	local ent = self!.ent
-	self:setLines(table{
-		{
-			text = 'Job : '..(ent?.job?.name ?? '-'),
-			onSelect = || do
-				local jobWin
-
-				local currentLine
-				local lines = table.mapi(jobs, |job, i, t|  do
-					if job == ent.job then currentLine = #t+1 end
-					local jobInfo = ent.jobInfo[job.name]
-					if jobInfo and jobInfo.unlocked then
-						return {
-							text = tostring(job.name),
-							onDraw = |:, x, y, sel|do
-								drawJob(
-									job,
-									((jobWin.border.max.x + 1) << 3) + ((y % 3) << 4),
-									y,
-									sel and 'cheer' or 'stand'
-								)
-							end,
-							onSelect = ||do
-								ent:setJob(job)
-								jobWin:close()
-								self:refresh()
-							end,
-						}, #t+1
-					end
-				end)
-
-				jobWin = Window{
-					client = client,
-					currentLine = currentLine,
-					lines = lines,
-				}
-			end,
-		},
-		{
-			text = 'Skills',
+	local lines = table()
+	if #ent.army.ents > 1 then
+		lines:insert{
+			text = 'Lead',
 			onSelect = ||do
-				local skillFieldWin = Window{
-					client = client,
-				}
+				ent.army.ents:removeObject(ent)
+				ent.army.ents:insert(1, ent)
+				ent.army.leader = ent.army.ents[1]
+				self.armyWin.currentLine = 1
+				self.armyWin:refresh()
+				self.partyWin:refresh()
+				self:refresh()
+			end,
+		}
+	end
+	lines:insert{
+		text = 'Job : '..(ent?.job?.name ?? '-'),
+		onSelect = || do
+			local jobWin
 
-				local skillFieldIcons = {
-					skillCommand = 'Cmd',
-					skillPassive1 = '1',
-					skillPassive2 = '2',
-					skillPassive3 = '3',
-				}
+			local currentLine
+			local lines = table.mapi(jobs, |job, i, t|  do
+				if job == ent.job then currentLine = #t+1 end
+				local jobInfo = ent.jobInfo[job.name]
+				if jobInfo and jobInfo.unlocked then
+					return {
+						text = tostring(job.name),
+						onDraw = |:, x, y, sel|do
+							drawJob(
+								job,
+								((jobWin.border.max.x + 1) << 3) + ((y % 3) << 4),
+								y,
+								sel and 'cheer' or 'stand'
+							)
+						end,
+						onSelect = ||do
+							ent:setJob(job)
+							jobWin:close()
+							self:refresh()
+						end,
+					}, #t+1
+				end
+			end)
 
-				local refreshSkillFieldWin
-				refreshSkillFieldWin = || do
-					local lines = ent.skillFields:mapi(|skillField| {
-						text = skillFieldIcons[skillField]..': '..(ent[skillField]?.name ?? '-'),
-						onSelect = || do
-							local nullSkill = {name = '-None-'}
-							local skillList = table{nullSkill}
+			jobWin = Window{
+				client = client,
+				currentLine = currentLine,
+				lines = lines,
+			}
+		end,
+	}
+	lines:insert{
+		text = 'Skills',
+		onSelect = ||do
+			local skillFieldWin = Window{
+				client = client,
+			}
 
-							for _,job in ipairs(jobs) do
-								local jobInfo = ent.jobInfo[job.name]
-								if jobInfo and jobInfo.unlocked then
-									for _,skill in ipairs(job.skills) do
+			local skillFieldIcons = {
+				skillCommand = 'Cmd',
+				skillPassive1 = '1',
+				skillPassive2 = '2',
+				skillPassive3 = '3',
+			}
 
-										-- see if we have it equipped anywhere.  if so, hide it.
-										local alreadyEquipped
-										for _,otherSkillField in ipairs(ent.skillFields) do
-											if ent[otherSkillField] == skill then
-												alreadyEquipped = true
-												break
-											end
+			local refreshSkillFieldWin
+			refreshSkillFieldWin = || do
+				local lines = ent.skillFields:mapi(|skillField| {
+					text = skillFieldIcons[skillField]..': '..(ent[skillField]?.name ?? '-'),
+					onSelect = || do
+						local nullSkill = {name = '-None-'}
+						local skillList = table{nullSkill}
+
+						for _,job in ipairs(jobs) do
+							local jobInfo = ent.jobInfo[job.name]
+							if jobInfo and jobInfo.unlocked then
+								for _,skill in ipairs(job.skills) do
+
+									-- see if we have it equipped anywhere.  if so, hide it.
+									local alreadyEquipped
+									for _,otherSkillField in ipairs(ent.skillFields) do
+										if ent[otherSkillField] == skill then
+											alreadyEquipped = true
+											break
 										end
-										if not alreadyEquipped then
-											if ent:canSetSkill(skillField, skill) then
+									end
+									if not alreadyEquipped then
+										if ent:canSetSkill(skillField, skill) then
 
-												-- only don't put the primary if it's of our current job cuz its already automatically set?
-												--if skill ~= job.primarySkill
-												-- skill equipment restrictions?
-												-- or 'canSetSkill' maybe, like 'canEquip'?
-												--and skillField:sub(6) == skill.type
-												--then
-												if ent.skillsUnlocked[skill.name] then
-													skillList:insert(skill)
-												end
-												--[[ subskills is a FFT thing
-												if skill.subskills then
-													for _,subskill in ipairs(skill.subskills) do
-														skillList:insert(subskill)
-													end
-												end
-												--]]
+											-- only don't put the primary if it's of our current job cuz its already automatically set?
+											--if skill ~= job.primarySkill
+											-- skill equipment restrictions?
+											-- or 'canSetSkill' maybe, like 'canEquip'?
+											--and skillField:sub(6) == skill.type
+											--then
+											if ent.skillsUnlocked[skill.name] then
+												skillList:insert(skill)
 											end
+											--[[ subskills is a FFT thing
+											if skill.subskills then
+												for _,subskill in ipairs(skill.subskills) do
+													skillList:insert(subskill)
+												end
+											end
+											--]]
 										end
 									end
 								end
 							end
+						end
 
-							local skillListWin
-							skillListWin = Window{
-								client = client,
-								lines = skillList:mapi(|skill| do
-									return {
-										text = skill.name,
-										onSelect = ||do
-											ent:setSkill(skillField, skill ~= nullSkill and skill or nil)
-											skillListWin:close()
-											refreshSkillFieldWin()
-										end,
-									}
-								end),
-							}
-						end,
-					})
+						local skillListWin
+						skillListWin = Window{
+							client = client,
+							lines = skillList:mapi(|skill| do
+								return {
+									text = skill.name,
+									onSelect = ||do
+										ent:setSkill(skillField, skill ~= nullSkill and skill or nil)
+										skillListWin:close()
+										refreshSkillFieldWin()
+									end,
+								}
+							end),
+						}
+					end,
+				})
 
-					skillFieldWin:setLines(lines)
-				end
-				refreshSkillFieldWin()
-			end,
-		},
-		{
-			text = 'Equip',
-			onSelect = ||
-				Client.EquipFieldWindow{
-					client = client,
-					ent = ent,
-					statWin = self.statWin,
-				},
-		},
-		{
-			-- TODO instead of use -> player -> item
-			-- how about the old fashioned item -> player (to use on)
-			text = 'Use Item',
-			onSelect = ||
-				Client.UseItemWindow{
-					client = client,
-					ent = ent,
-					pos = vec2(math.floor(ui.size.x / 2), 1),
-				},
-		},
-		{
-			-- TODO move this into the item menu? or nah not at all?
-			text = 'Drop Item',
-			onSelect = ||
-				Client.DropItemWindow{
-					ent = ent,
-					client = client,
-					pos = vec2(math.floor(ui.size.x / 2), 1),
-				},
-		},
-	}:append(#client.army.ents > 1
-		and {
-		{
+				skillFieldWin:setLines(lines)
+			end
+			refreshSkillFieldWin()
+		end,
+	}
+	lines:insert{
+		text = 'Equip',
+		onSelect = ||
+			Client.EquipFieldWindow{
+				client = client,
+				ent = ent,
+				statWin = self.statWin,
+			},
+	}
+	lines:insert{
+		-- TODO instead of use -> player -> item
+		-- how about the old fashioned item -> player (to use on)
+		text = 'Use Item',
+		onSelect = ||
+			Client.UseItemWindow{
+				client = client,
+				ent = ent,
+				pos = vec2(math.floor(ui.size.x / 2), 1),
+			},
+	}
+	lines:insert{
+		-- TODO move this into the item menu? or nah not at all?
+		text = 'Drop Item',
+		onSelect = ||
+			Client.DropItemWindow{
+				ent = ent,
+				client = client,
+				pos = vec2(math.floor(ui.size.x / 2), 1),
+			},
+	}
+	if #client.army.ents > 1 then
+		lines:insert{
 			text = 'New Party',
 			onSelect = || do
 				local newArmy = Army{
@@ -1255,102 +1272,150 @@ Client.BattleEntWindow.refresh = |:|do
 				}
 
 				newArmy:addEnt(ent)
+				self.armyWin.currentLine = 1
+				self.armyWin:refresh()
 				self.partyWin:refresh()
 				self:close()
 			end,
-		},
+		}
 		-- TODO drop unit option?
-	} or nil))
+	end
+	self:setLines(lines)
 end
 
 
-Client.PartyWindow = Window:subclass()
-Client.PartyWindow.init = |:, args| do
-	Client.PartyWindow.super.init(self, args)
+Client.ArmyWindow = Window:subclass()
+Client.ArmyWindow.init = |:, args| do
+	Client.ArmyWindow.super.init(self, args)
 	local client = self.client
 
-	self.ent = client.army.ents[self.currentLine]
+	self.army = args!.army
+	self.partyWin = args!.partyWin
 
 	self.statWin = Client.StatWindow{
 		client = client,
-		ent = self.ent,
-		pos = vec2(1, 10),
+		ent = self.army.ents[1],
 	}
 	client.winstack:removeObject(self.statWin)
 	client.winstack:insert(#client.winstack, self.statWin)
 
 	self:refresh()
 end
-Client.PartyWindow.refresh = |:|do
+Client.ArmyWindow.refresh = |:|do
 	local client = self.client
+	local army = self.army
 	-- hmm TODO how to insert a preview sprite next to each character's name ...
 	-- with a few blank unselectable lines?
 	local lines = table()
+	if self.partyWin.currentArmy ~= client.army then
+		lines:insert{
+			text = 'Switch',
+			onSelect = ||do
+				client.army = army
+				self.partyWin.currentLine = 1
+				self.partyWin:refresh()
+				self.currentLine = 1
+				self:refresh()
+			end,
+		}
+	end
 	-- TODO how about a window for alll armies, not just current army?
+	for _,ent in ipairs(army.ents) do
+		lines:insert{
+			text = ent.name,
+			onMove = ||do
+				self.statWin.ent = ent
+				self.statWin:refresh()
+			end,
+			onSelect = ||do
+				Client.UnitWindow{
+					client = client,
+					ent = ent,
+					armyWin = self,
+					partyWin = self.partyWin,
+					statWin = self.statWin,
+					pos = self.border.min + 1,
+				}
+			end,
+			onDraw = |line, x, y, sel|do
+				drawJob(
+					ent.job,
+					self.border.min.x << 3,
+					y + 8,
+					sel and 'cheer' or 'stand'
+				)
+			end,
+		}
+
+		-- insert a blank row after our current row
+		-- use its onDraw for drawing sprite
+		-- honestly maybe I should put onDraw on the current line for the party member
+		lines:insert{
+			text = ' Level: '..tostring(ent.level),
+			cantSelect = true,
+		}
+		lines:insert{
+			text = ' HP: '..tostring(ent.hp)..'/'..tostring(ent.hpMax),
+			cantSelect = true,
+		}
+		lines:insert{
+			text = ' MP: '..tostring(ent.mp)..'/'..tostring(ent.mpMax),
+			cantSelect = true,
+		}
+	end
+	self:setLines(lines)
+end
+Client.ArmyWindow.close = |:|do
+	self.statWin:close()
+	Client.ArmyWindow.super.close(self)
+end
+
+
+Client.PartyWindow = Window:subclass()
+Client.PartyWindow.init = |:, args| do
+	Client.PartyWindow.super.init(self, args)
+	self:refresh()
+end
+Client.PartyWindow.refresh = |:|do
+	local client = self.client
+	local lines = table()
 	local armyIndex = client.armies:find(client.army)
 	if not armyIndex then
 		error("ut oh, client.army isn't in client.armies")
 		return
 	end
-	local totalEntIndex = 0
 	for armyIndexOffset=0,#client.armies-1 do
-		local army = client.armies[((armyIndexOffset + armyIndex - 1) % #client.armies) + 1]
-		if armyIndexOffset > 0 then
-			lines:insert{
-				text = '----',
-				cantSelect = true,
-			}
-		end
-		for entIndex,ent in ipairs(army.ents) do
-			lines:insert{
-				text = ent.name,
-				onMove = ||do
-					self.ent = ent
-					self.statWin.ent = ent
-					self.statWin:refresh()
-				end,
-				onSelect = ||do
-					Client.BattleEntWindow{
-						ent = ent,
-						partyWin = self,
-						statWin = self.statWin,
-						client = client,
-						pos = self.border.min + 1,
-					}
-				end,
-				onDraw = |line, x, y, sel|do
+		local army = client.armies![((armyIndexOffset + armyIndex - 1) % #client.armies) + 1]
+		local padding = (' '):rep(9)
+		lines:insert{
+			text = padding..table(army.ents):sub(1,2):mapi(|e| e.name):concat' ',
+			onMove = ||do
+				self.currentArmy = army
+			end,
+			onSelect = ||do
+				Client.ArmyWindow{
+					client = client,
+					army = army,
+					partyWin = self,
+				}
+			end,
+			onDraw = |line, x, y, sel|do
+				for i,ent in ipairs(army.ents) do
 					drawJob(
 						ent.job,
-						((self.border.min.x - 2) << 3) + ((totalEntIndex & 1) << 4),
-						y + 8,
+						((self.border.min.x - 2) << 3) + (i << 4) + ((armyIndexOffset & 1) << 3) + 8,
+						y,
 						sel and 'cheer' or 'stand'
 					)
-				end,
-			}
-
-			-- insert a blank row after our current row
-			-- use its onDraw for drawing sprite
-			-- honestly maybe I should put onDraw on the current line for the party member
-			lines:insert{
-				text = ' Level: '..tostring(ent.level),
-				cantSelect = true,
-			}
-			lines:insert{
-				text = ' HP: '..tostring(ent.hp)..'/'..tostring(ent.hpMax),
-				cantSelect = true,
-			}
-			lines:insert{
-				text = ' MP: '..tostring(ent.mp)..'/'..tostring(ent.mpMax),
-				cantSelect = true,
-			}
-			totalEntIndex += 1
-		end
+				end
+			end,
+		}
+		lines:insert{
+			text = padding..' '..table(army.ents):sub(3):mapi(|e| e.name):concat' ',
+			cantSelect = true,
+		}
 	end
 	self:setLines(lines)
-end
-Client.PartyWindow.close = |:|do
-	self.statWin:close()
-	Client.PartyWindow.super.close(self)
 end
 
 

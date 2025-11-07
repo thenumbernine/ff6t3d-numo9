@@ -28,7 +28,7 @@ function Calc:runSpellNamed(spellname, defender, attacker)
 		-- TODO - re-run targetting and the works -- full on new spell here
 		-- we don't want merton to just hit one guy, do we?
 		-- TODO show the spell animation
-		
+
 		-- evade if it's a stamina attack
 		if not spell.evadeByStamina
 		or self:testStaminaHit(defender)
@@ -43,25 +43,25 @@ end
 function Calc:useItemOnUnit(target, item, user)
 	assert(target)
 	assert(item)
-	
+
 	-- TODO - unify stat with attributes, like it already is with equipment?
 	local targetUndead = target:getAttributeField('undead')
 	if targetUndead == nil then
 		targetUndead = target:stat'undead'
 	end
-	
-	
+
+
 	local givesLife = item.givesLife
 	local takesLife = item.takesLife
-	
+
 	if targetUndead then
 		givesLife = not givesLife
 		takesLife = not takesLife
 	end
-	
+
 	-- only heal if we aren't dead already ... or if we're being revived...
 	if target.hp > 0
-	-- fenix down on a live person? no hp gain.  doom on an undead person ... is supposed to heal life ... gotta work on that?	
+	-- fenix down on a live person? no hp gain.  doom on an undead person ... is supposed to heal life ... gotta work on that?
 	or givesLife	--(target.hp == 0 and givesLife)
 	then
 		if item.restoresHP then
@@ -75,7 +75,7 @@ function Calc:useItemOnUnit(target, item, user)
 			if item.oneSixteenthOfMax then points = math.floor(target:stat'mpMax' * points / 16) end
 			self:adjustPoints(target, -points, true, givesLife)
 		end
-		
+
 		if item.attributes then
 			trace('item setting attrs ', table.unpack(item.attributes))
 			target:setAttributes(item.attributes)
@@ -85,11 +85,11 @@ function Calc:useItemOnUnit(target, item, user)
 			target:removeAttributes(item.attributesRemoved)
 		end
 	end
-	
+
 	if target.hp > 0 and takesLife then
 		self:killUnit(target)
 	end
-	
+
 	-- an item user implies used in battle, and these only work in battle
 	if item.castsAsItem and user then	-- item.useInBattle needs to be set too, but it's implied by the cast (and always set)
 		self:runSpellNamed(item.casts, target, user)
@@ -98,29 +98,25 @@ end
 
 
 -- TODO move multiple item targets inside, as it is outside atm?
-function Calc:castSpell(targets, caster, spell, inmenu)
-	assert(targets)
+function Calc:castSpell(target, caster, spell, inmenu)
+	assert(target)
 	assert(spell)
 	assert(caster)
-trace('Calc:castSpell spell='..spell.name..' targets', table.mapi(targets, |v| v.anim?.name or 'nil'):unpack())
-	
-	for _,target in ipairs(targets) do
-		trace('testing target', target.anim?.name)
-		
-		local hit
-		if inmenu then
-			hit = true
-		else
-			hit, dontshowmiss = self:attackHits(target, caster, nil, spell)
+trace('Calc:castSpell spell='..spell.name..' target='..(target.anim?.name or 'nil'))
+
+	local hit
+	if inmenu then
+		hit = true
+	else
+		hit, dontshowmiss = self:attackHits(target, caster, nil, spell)
+	end
+
+	if not hit then
+		if not dontshowmiss then
+			self:miss(target)
 		end
-		
-		if not hit then
-			if not dontshowmiss then
-				self:miss(target)
-			end
-		else
-			self:dealDamage(target, caster, nil, spell, #targets > 1)
-		end
+	else
+		self:dealDamage(target, caster, nil, spell, #targets > 1)
 	end
 end
 
@@ -128,7 +124,7 @@ end
 function Calc:physAttackWithWeapon(defender, attacker, weapon, weaponField)
 	if not self:attackHits(defender, attacker, weapon) then
 		self:miss(defender)
-		
+
 		-- physical attack miss plays a sound
 		-- but not, say, magic miss, so do sound here only
 		--attackSound:setBuffer(attackMissSoundBuffer)
@@ -139,25 +135,25 @@ function Calc:physAttackWithWeapon(defender, attacker, weapon, weaponField)
 		self:runSpellNamed('Wind Slash', defender, attacker)
 		return
 	end
-	
+
 	local hit = self:dealDamage(defender, attacker, weapon, nil, nil, weaponField)
-	
+
 	-- TODO pass this to the client and play the sound there (for multiplayer)
 	if hit then
 		--attackSound:setBuffer(attackHitSoundBuffer)
 	else
 		--attackSound:setBuffer(attackMissSoundBuffer)
 	end
-	
+
 	if weapon and weapon.casts and weapon.castsOnAttack and math.random(4) == 4 then
 		self:runSpellNamed(weapon.casts, defender, attacker)
 	end
-	
+
 	-- i think capture cuts out on magic? maybe? but either way
 	if (weapon and weapon.specialAction == 'steal item') then
 		trace('todo - steal item')
 	end
-	
+
 	return hit
 end
 
@@ -174,7 +170,7 @@ end
 
 function Calc:attackHits(defender, attacker, weapon, spell)
 	local attackIsMagic = spell and not spell.physical
-	
+
 	local hitChance
 	if attackIsMagic then
 		hitChance = spell.hitChance
@@ -198,19 +194,19 @@ function Calc:attackHits(defender, attacker, weapon, spell)
 
 	hitChance = attacker:getAttributeMethodModifier{method='modifyHitChanceDealt', value=hitChance, defender=defender, weapon=weapon, spell=spell}
 	if hitChance == true or hitChance == false then return hitChance end
-	
+
 	trace('testing mortal protection-from-death')
 	if spell and spell.mortalAttack then
 		if defender:stat'protectionFromDeath' then		-- technically this is immune-to-the-'dead'-attribute, but the game uses it as protection from mortal attacks
 			return false
 		end
 	end
-	
+
 	trace('testing always hit')
 	if (weapon and weapon.alwaysHit) or (spell and spell.alwaysHit) then return true end
-	
+
 	if not (spell and spell.evadeByStamina) then
-		
+
 --[[ TODO backstab means only calc evade (and defense) based on accessories (no others nor base evade)
 	... and sidestab means only equipment (no base evade)
 		if not attackIsMagic then
@@ -229,23 +225,23 @@ function Calc:attackHits(defender, attacker, weapon, spell)
 		end
 
 		hitChance = defender:getAttributeMethodModifier{method='modifyNonStaminaHitChanceReceived', value=hitChance, attacker=attacker, weapon=weapon, spell=spell}
-		if hitChance == true or hitChance == false then return hitChance end		
-	
+		if hitChance == true or hitChance == false then return hitChance end
+
 		hitChance = attacker:getAttributeMethodModifier{method='modifyNonStaminaHitChanceDealt', value=hitChance, defender=defender, weapon=weapon, spell=spell}
 		if hitChance == true or hitChance == false then return hitChance end
-		
+
 		trace('testing atk max hitchance')
 		if hitChance >= 255 then return true end
 	end
-	
+
 	local evade
 	if attackIsMagic then
 		evade = defender:stat'magicEvade'
 	else
 		evade = defender:stat'physEvade'
 	end
-	
-	local frac = math.clamp((255 - evade * 2) + 1, 1, 255)	
+
+	local frac = math.clamp((255 - evade * 2) + 1, 1, 255)
 	trace('testing atk hitChance '..hitChance..' * def evade '..evade..' frac '..frac)
 	if hitChance * frac / 255 <= math.random(0,99) then return false end
 
@@ -253,7 +249,7 @@ function Calc:attackHits(defender, attacker, weapon, spell)
 		trace('testing evade by stamina')
 		if not self:testStaminaHit(defender) then return false end
 	end
-	
+
 	trace('passed')
 	return true
 end
@@ -272,10 +268,10 @@ args:
 	spell				-- optional
 						-- if neither weapon nor spell then we're fighting with our hands
 	multipleTargets		-- flag for halving damage if we are targetting multiple targets
-	weaponField			-- for attacking weapon, where it is equipped.  only used for breaking-on-attack	
+	weaponField			-- for attacking weapon, where it is equipped.  only used for breaking-on-attack
 
 TODO
-	
+
 weapon.name == 'Hawk Eye' (?? what flag is set?)
 50% chance and if target has float: then the multiplier used for backstab gets +4
 otherwise just +1
@@ -287,7 +283,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 	trace('dealDamage weapon=',weapon and weapon.name,' spell=',spell and spell.name)
 
 	local attackIsMagic = spell and not spell.physical
-	
+
 	-- TODO set this to 'true' when a player uses a weapon in battle as an item, thus casting its spell
 	local spellFromUseAsItem = false
 
@@ -301,14 +297,14 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 	if defenderUndead == nil then
 		defenderUndead = defender:stat'undead'
 	end
-	
+
 	if spell
 	and spell.oppositeToUndead
 	and defenderUndead
 	then
 		healing = not healing
 	end
-	
+
 	local attackElements = (weapon and weapon.elementsDamage) or (spell and spell.elements)
 	trace('attack elements', table.unpack(attackElements or {}))
 
@@ -325,7 +321,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 	end
 
 	-- damage
-	
+
 	-- dice override
 
 	local dmg = 0
@@ -340,9 +336,9 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 			end
 		end
 	else
-	
+
 		-- percentage-of-max damage override
-	
+
 		trace('start',dmg)
 		if (weapon and weapon.oneSixteenthOfMax) or (spell and spell.oneSixteenthOfMax) then
 			local power
@@ -362,7 +358,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 			dmg = math.floor(defender:stat(affectsField..'Max') * power / 16)
 			trace('dmg',dmg)
 		else
-		
+
 			-- magic power vs phys power
 
 			if attackIsMagic then
@@ -378,37 +374,37 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 				trace('dmg',dmg)
 			else	-- physical
 				local physPower = attacker:stat'physPower'
-				
+
 				if attackerIsMonster then
 					dmg = physPower * 4 + math.random(56, 64)
 				else
 					dmg = physPower + math.min(attacker:stat'vigor' * 2, 255)
 				end
-				
+
 				if attacker:stat'holdOneWeaponWithTwoHands' then
 					dmg = dmg + math.floor(physPower * 3 / 4)
 				end
-				
+
 				dmg = math.floor(attacker:stat'level' * attacker:stat'level' * dmg / 256)
-				
+
 				if not attackerIsMonster then dmg = math.floor(dmg * 3 / 2) + physPower end
-				
+
 				if attacker:stat'changeFightToXFight' then
 					dmg = math.floor(dmg / 2)
 				end
 				if attacker:stat'holdTwoWeaponsAtOnce' then	-- and action is fight, and we're holding two weapons ...
 					dmg = math.ceil(dmg * 3 / 4)
 				end
-				
+
 				if weapon and weapon.specialAction == 'attack up for lower hp' then
 					dmg = dmg + attacker:stat'hpMax' - attacker.hp
 				end
 			end
-			
+
 			-- modifiers
-			
+
 			if dmg > 0 and not spellFromUseAsItem then
-			
+
 				if multipleTargets
 				and not (spell and spell.noPenaltyForMultiple)
 				then
@@ -425,19 +421,19 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 					trace('back row',dmg)
 				end
 				--]]
-				
+
 				if not undefendable then
 					local baseDamage = dmg
 					dmg = attacker:getAttributeMethodModifier{method='modifyDamageDealt', value=dmg, defender=defender, weapon=weapon, spell=spell, attackElements=attackElements}
 					if critical then dmg = dmg + baseDamage end
 					trace('morphed / critical hit / berzerk',dmg)
 				end
-				
+
 				dmg = math.floor(dmg * math.random(224, 255) / 256) + 1
 				trace('randomize',dmg)
-				
+
 				-- now for the defender ...
-				
+
 				if not undefendable then
 					local defense
 					if attackIsMagic then
@@ -445,18 +441,18 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 					else
 						defense = defender:stat'physDefense'
 					end
-					
+
 					dmg = math.floor(dmg * (255 - defense) / 256) + 1
 					trace('defense',dmg)
 				end
 			end
 		end	-- where should percentage attacks cut out?
-		
+
 		if dmg > 0 then
 			-- safe/shell used to go here
 			-- everything from here down to where i'm doing attribute damage callbacks is scaling
 			-- so order shouldn't matter
-			
+
 			if not undefendable and not spellFromUseAsItem then
 
 				if not attackIsMagic and defenderIsDefending then dmg = math.floor(dmg / 2) end
@@ -466,20 +462,20 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 				if defenderIsMorphed then dmg = math.floor(dmg / 2) end
 				trace('defender morphed',dmg)
 			end
-			
+
 			if not healing and not (attackerIsMonster or defenderIsMonster) then dmg = math.floor(dmg / 2) end
 			trace('character hits character',dmg)
-			
-			if not attackIsMagic 
-			and not undefendable 
-			and not spellFromUseAsItem 
+
+			if not attackIsMagic
+			and not undefendable
+			and not spellFromUseAsItem
 			then
 				local mult = 0
-				
+
 				if weapon and weapon.specialAction == 'double damage to humans' and defender.human then
 					mult += 2
 				end
-				
+
 				-- backstab
 				local smallestDirIndexDiff = (attacker.dirIndex - defender.dirIndex) & 3
 				if smallestDirIndexDiff == 0 then mult = 1 end
@@ -487,11 +483,11 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 				dmg = dmg + math.floor(dmg / 2) * mult
 				trace('backstab',dmg)
 			end
-			
+
 			-- petrify went here
-			
+
 			-- if defender has force field, which picks a random element, and it picked this element .. then damage = 0
-			
+
 			if attackElements then
 				if anyInCommon(attackElements, defender:stat'elementsAbsorb') then healing = true end
 				if anyInCommon(attackElements, defender:stat'elementsImmune') then dmg = 0 end
@@ -506,7 +502,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 			local frac = (math.floor(attacker.hp / 256) + 1) / (math.floor(attacker:stat'hpMax' / 256) + 1)
 			dmg = math.floor(dmg * frac / 64) + 1
 		end
-	
+
 	end
 
 	-- attributes affecting damage (petrify, freeze)
@@ -525,7 +521,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 	if damageAttributes then
 		defender:setAttributes(damageAttributes)
 	end
-	
+
 	local attributesRemoved = (spell and spell.attributesRemoved) or (weapon and weapon.attributesRemoved)
 	trace('removingn attributes ', table.unpack(attributesRemoved or {}))
 	if attributesRemoved then
@@ -533,17 +529,17 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 	end
 
 	trace('defender attributes:', table.unpack(table.mapi(defender.attributes, function(v) return v.name end)))
-	
+
 	-- taking life and killing things
-	
+
 	local takesLife = (spell and spell.takesLife)
 	local givesLife = (spell and spell.givesLife)	-- TODO - what if a weapon has 'givesLife' ?
-	
+
 	if defenderUndead then
 		takesLife = not takesLife
 		givesLife = not givesLife
 	end
-	
+
 	-- i wonder what would happen in ff6 if you have an xzone-kill weapon that removes the death attribute?
 	-- would it kill or would it revive?
 	if weapon and weapon.specialAction == 'xzone kill'
@@ -558,7 +554,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 		self:killUnit(defender)
 		return	--no damage
 	end
-	
+
 	-- in the mirror case, (givesLife and not defenderUndead), we would simply heal for the amount of points
 	-- which makes me think maybe doom should just be unblockable damage equal to 100% of max hp?
 	-- and undead merely reverses ... damage... overall ... no.
@@ -567,17 +563,17 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 		trace('undead being healed')
 		dmg = defender:stat'hpMax'
 	end
-	
+
 	-- scimitar dice.  no opposite to undead, right?
 	if weapon
-	and weapon.specialAction == 'kill' 
+	and weapon.specialAction == 'kill'
 	and math.random(4) == 4
 	and self:testStaminaHit(defender)
 	then
 		self:killUnit(defender)
 		return
 	end
-	
+
 	-- finally, damage resolution
 
 	local didHit
@@ -595,19 +591,19 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 
 
 		if healing then dmg = -dmg end
-		
+
 		didHit = true
 		self:adjustPoints(defender, dmg, affectsMP, givesLife)
-		
+
 		if drains then
 			self:adjustPoints(attacker, -dmg, affectsMP)	-- attackers cant be dead, so dont worry about the 'givesLife' flag
 		end
-		
+
 		if spell and spell.killsCaster then
 			self:killUnit(attacker)
 		end
 	end
-	
+
 	-- and last, chance to break?
 	-- no breaking if it doesn't have an associated equip field (like for Throw)
 	if weapon and weapon.chanceToBreak and weaponField then
@@ -616,7 +612,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 			attacker:setEquip(weaponField, nil)
 		end
 	end
-	
+
 	return didHit
 end
 
@@ -648,7 +644,7 @@ function Calc:adjustPoints(defender, dmg, affectsMP, givesLife)
 			affectsMP = affectsMP;
 			givesLife = givesLife;
 		}
-		
+
 		-- do any battle attribute callbacks onAdjustPoints
 		local response
 		for _,army in ipairs(defender.battle.armies) do
@@ -664,20 +660,20 @@ function Calc:adjustPoints(defender, dmg, affectsMP, givesLife)
 		affectsMP = adjustPointsArgs.affectsMP
 		givesLife = adjustPointsArgs.givesLife
 	end
-	
+
 	-- and voila, continue on with regular
-	
+
 	if not givesLife then defender.tookDamage = true end
 
 	if defender.hp == 0 and not givesLife then return end
 	local color, heal, text
-	if dmg < 0 then 
+	if dmg < 0 then
 		heal = true
 		text = tostring(-dmg)
 	else
 		text = tostring(dmg)
 	end
-	
+
 	local field
 	if not affectsMP then
 		field = 'hp'
@@ -694,14 +690,14 @@ function Calc:adjustPoints(defender, dmg, affectsMP, givesLife)
 			color = colors.damageMP
 		end
 	end
-	
+
 	if defender.battle then
 		TextObj{
 			text = text,
 			pos = defender.pos,
 			color = color,
 		}
-		
+
 		if not heal then
 
 			-- this will get cleared after the coroutine finishes
@@ -720,9 +716,9 @@ function Calc:adjustPoints(defender, dmg, affectsMP, givesLife)
 			end)
 		end
 	end
-	
+
 	defender[field] = math.clamp(defender[field] - dmg, 0, defender:stat(field..'Max'))
-	
+
 	if defender.hp == 0 then
 		self:entDied(defender)
 	end

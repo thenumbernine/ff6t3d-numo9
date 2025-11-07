@@ -1110,6 +1110,7 @@ trace('spell cost',cost)
 								end))
 								-- wait half a second or so between animations per unit
 								sleep(.5)
+								calc:castSpell(hitUnit, caster, spell)
 							end
 						end
 					end
@@ -1117,10 +1118,6 @@ trace('spell cost',cost)
 					join(clientDrawThreads:unpack())
 				end
 			end
-
-			-- TODO just run calcs after animation is done
-			-- calc:castSpell subtracts out MP from the caster
-			calc:castSpell(hitUnits, caster, spell)
 		end
 	end
 
