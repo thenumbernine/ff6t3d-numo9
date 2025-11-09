@@ -23,7 +23,7 @@ local lightmapWidth = peekw(ramaddr'lightmapWidth')
 local lightmapHeight = peekw(ramaddr'lightmapHeight')
 
 local lightsAddr = ramaddr'lights'
-local lightAddrEnd = ramaddr'depthOfFieldPos'	-- the field after 'lights'
+local lightAddrEnd = lightsAddr + ramsize'lights'
 local maxLights = (lightAddrEnd - lightsAddr) / lightStructSize	-- TODO match RAM somehow, or use blobs'light' size TODO
 assert.eq((lightAddrEnd - lightsAddr) % lightStructSize, 0, 'lightsAddr block not aligned to light size')
 assert.eq(lightsAddr + maxLights * lightStructSize, lightAddrEnd)

@@ -11,12 +11,14 @@
 
 
 --[[ verify this works:
-LIGHTING_APPLY_TO_SURFACE = 1,
-LIGHTING_CAST_SHADOWS = 2,
-LIGHTING_USE_SSAO = 4,
-LIGHTING_USE_BUMP_MAPPING = 8,
-LIGHTING_CALC_FROM_LIGHTMAP = 0x10,		// disable for no lightmap depth-testing
-LIGHTING_CALC_FROM_LIGHTS = 0x20,		// disable to avoid the Light struct calcs.  TODO components?  one being diffuse , another being attenuation , another being angle/spotlight?
+HD2DFlags_lightingApplyToSurface = 1,
+HD2DFlags_lightingCastShadows = 2,
+HD2DFlags_useSSAO = 4,
+HD2DFlags_useBumpMap = 8,
+HD2DFlags_calcFromLightMap = 0x10,
+HD2DFlags_calcFromLights = 0x20,
+HD2DFlags_useHDR = 0x40,
+HD2DFlags_useDoF = 0x80,
 --]]
 --HD2DFlags = 0	-- no lighting
 --HD2DFlags = 1 | 4	-- SSAO only.  1 = set ssao, 8 = enable lighting
@@ -147,15 +149,6 @@ numo9_autotile = {
 	},
 }
 
-
--- TODO FIXME atm depth of field only works over all the screen.  TODO give it one of the lighting flags.
-poke(ramaddr'useDepthOfField', 0)
-do
-	local addr = ramaddr'depthOfFieldAtten'
-	pokef(addr, 0)		-- const
-	pokef(addr+4, 1)	-- linear
-	pokef(addr+8, 0)	-- quadratic
-end
 
 do
 	-- font fixed-width
