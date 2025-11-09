@@ -1857,7 +1857,7 @@ Client.render = |:|do
 	self.drawThreads:update()
 
 	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
-	poke(ramaddr'HD2DFlags', 0)
+	poke(ramaddr'HD2DFlags', HD2DFlags_useDoF)
 	lights_endFrame()
 
 	for _,particle in ipairs(particles) do

@@ -10,16 +10,15 @@
 --#include numo9/autotile.lua
 
 
---[[ verify this works:
-HD2DFlags_lightingApplyToSurface = 1,
-HD2DFlags_lightingCastShadows = 2,
-HD2DFlags_useSSAO = 4,
-HD2DFlags_useBumpMap = 8,
-HD2DFlags_calcFromLightMap = 0x10,
-HD2DFlags_calcFromLights = 0x20,
-HD2DFlags_useHDR = 0x40,
-HD2DFlags_useDoF = 0x80,
---]]
+-- verify this works:
+HD2DFlags_lightingApplyToSurface = 1
+HD2DFlags_lightingCastShadows = 2
+HD2DFlags_useSSAO = 4
+HD2DFlags_useBumpMap = 8
+HD2DFlags_calcFromLightMap = 0x10
+HD2DFlags_calcFromLights = 0x20
+HD2DFlags_useHDR = 0x40
+HD2DFlags_useDoF = 0x80
 --HD2DFlags = 0	-- no lighting
 --HD2DFlags = 1 | 4	-- SSAO only.  1 = set ssao, 8 = enable lighting
 --HD2DFlags = 1 | 2 | 0x10 | 0x20			-- lightmap only without bump-mapping
@@ -28,6 +27,10 @@ HD2DFlags_useDoF = 0x80,
 HD2DFlags = 0xff & ~4					-- disable SSAO
 --HD2DFlags = 0xff
 
+pokef(ramaddr'dofFocalDist', 9)
+pokef(ramaddr'dofFocalRange', .5)
+pokef(ramaddr'dofAperature', 1)
+pokef(ramaddr'dofBlurMax', 2)
 
 
 -- autotile between sand and dark-green grass
