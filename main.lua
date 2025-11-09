@@ -1,3 +1,15 @@
+--#include ext/class.lua
+--#include ext/range.lua
+--#include ext/threads.lua
+--#include vec/vec2.lua
+--#include vec/box2.lua
+--#include vec/vec3.lua
+--#include vec/box3.lua
+--#include numo9/matstack.lua
+--#include numo9/screen.lua
+--#include numo9/autotile.lua
+
+
 --[[ verify this works:
 LIGHTING_APPLY_TO_SURFACE = 1,
 LIGHTING_CAST_SHADOWS = 2,
@@ -15,36 +27,6 @@ HD2DFlags = 0xff & ~4					-- disable SSAO
 --HD2DFlags = 0xff
 
 
-
--- autotile will vary per sheet
--- I could pass the current sheet as an extra arg ... or make the sheet a table key ...
--- I'll make this for the world map (sheet 9 / palette 1)
--- TODO make an include/numo9/autotile.lua for all this functionality
-local buildAutotileInv = |t| do
-	local tinv = {}
-	for k,v in pairs(t) do
-		if type(v) == 'number' then
-			tinv[v] = k
-		elseif type(v) == 'table' then
-			for _,i in ipairs(v) do
-				tinv[i] = k
-			end
-		end
-	end
-	return tinv
-end
-
---[[ ? : operator has parnethesis / parsing order problems
-local autotileChoose = |v| type(v) == 'table' ? table.pickRandom(v) : v
---]]
--- [[
-local autotileChoose = |v| do
-	if type(v) == 'table' then
-		return table.pickRandom(v)
-	end
-	return v
-end
---]]
 
 -- autotile between sand and dark-green grass
 local autotile_sheet9_sand_corners4bit = {
@@ -142,88 +124,27 @@ autotile_sheet9_forest_sides4bit = {
 local autotile_sheet9_forest_sides4bit_inv = buildAutotileInv(autotile_sheet9_forest_sides4bit)
 
 
-
-
--- should return a 3x3 around the desert tile ...
--- dx, dy will be from -1 to 1
--- or TODO I could just have this return the autotile for the neighbors, and then have the numo9_autotile table hold the central value plus this callback for neighbor filtering...
-local autotileCorners4bit = |t, tinv, x,y,dx,dy,tilemapIndex| do
-	-- now to detect the bitflags per each tile
-	if dx == 0 and dy == 0 then
-		return autotileChoose(t[15])
-	end
-
-	-- how to get corner bits ...
-	-- its gonna be consensus of 3 dif tiles ...
-	-- TODO I could just return a central tile value and a single function that does this kernel, instead of doing a kernel twice...
-	local x1 = x + dx
-	local y1 = y + dy
-	-- store the neighbors around x+dx, y+dy
-	local neighbors = {}
-	for dx1=-1,1 do
-		neighbors[dx1] = {}
-		for dy1=-1,1 do
-			neighbors[dx1][dy1] = tinv[tget(tilemapIndex, x1+dx1, y1+dy1)]
-				or 0
-		end
-	end
-	-- now we use our consensus
-	local corners = {}
-	for xlr=0,1 do
-		corners[xlr] = {}
-		for ylr=0,1 do
-			-- consensus will be if any is set to our autotile type then consider the corner to be set
-			-- I could do 'all' or 'average' as well
-			corners[xlr][ylr] = 1 & (
-				  (neighbors[xlr-1][ylr-1] >> 3)	-- upper-left neighbor's lower-right bit
-				| (neighbors[xlr  ][ylr-1] >> 2)	-- upper-right neighbor's lower-left bit
-				| (neighbors[xlr-1][ylr  ] >> 1)	-- lower-left neighbor's upper-right bit
-				| (neighbors[xlr  ][ylr  ]     )	-- lower-right neighbor's upper-left bit
-			)
-		end
-	end
-	local cornerFlags =
-		   corners[0][0]		-- upper-left
-		| (corners[1][0] << 1)	-- upper-right
-		| (corners[0][1] << 2)	-- lower-left
-		| (corners[1][1] << 3)	-- lower-right
-	return autotileChoose(t[cornerFlags])	-- can be nil in the case that we dont have a replacing autotile
-end
-
--- I could merge 4bit corners and 4bit sides into 8bit ... hmm ... and prioritize by bit counts i.e. number of tiles valid ... but for now only one or the other is used ...
-autotileSides4bit = |t, tinv, x, y, dx, dy, tilemapIndex| do
-	if dx == 0 and dy == 0 then
-		return autotileChoose(t[15])
-	end
-
-	local x1 = x + dx
-	local y1 = y + dy
-
--- [[ only test the bit for the side next to us
--- hmm doesnt always work ...
-	local sideflags =
-		  (((tinv[tget(tilemapIndex, x1+1, y1  )] or 0) >> 2) & 1)	-- find the right tile's bitflags, shift its left tile (2) into our right tile (0) bit ...
-		| (((tinv[tget(tilemapIndex, x1  , y1+1)] or 0) >> 2) & 2)	-- find the up tile's bitflags, shift its down bit (3) into our up bit (1) ...
-		| (((tinv[tget(tilemapIndex, x1-1, y1  )] or 0) << 2) & 4)	-- find the left tile's bitflags, shift its right bit (0) into our right bit (2)
-		| (((tinv[tget(tilemapIndex, x1  , y1-1)] or 0) << 2) & 8)	-- find the down tile's bitflags, shift its up bit (1) into our down bit (3)
---]]
---[[ if any exists then we have a neighbor
--- doesn't do so well for corners ...
-	local sideflags =
-		  (tinv[tget(tilemapIndex, x1+1, y1  )] and 1 or 0)
-		| (tinv[tget(tilemapIndex, x1  , y1+1)] and 2 or 0)
-		| (tinv[tget(tilemapIndex, x1-1, y1  )] and 4 or 0)
-		| (tinv[tget(tilemapIndex, x1  , y1-1)] and 8 or 0)
---]]
-	return autotileChoose(t[sideflags])
-end
-
 numo9_autotile = {
-	|x, y, dx, dy, tilemapIndex| autotileCorners4bit(autotile_sheet9_sand_corners4bit, autotile_sheet9_sand_corners4bit_inv, x, y, dx, dy, tilemapIndex),
-	|x, y, dx, dy, tilemapIndex| autotileCorners4bit(autotile_sheet9_field_corners4bit, autotile_sheet9_field_corners4bit_inv, x, y, dx, dy, tilemapIndex),
-	|x, y, dx, dy, tilemapIndex| autotileCorners4bit(autotile_sheet9_water_corners4bit, autotile_sheet9_water_corners4bit_inv, x, y, dx, dy, tilemapIndex),
-	|x, y, dx, dy, tilemapIndex| autotileSides4bit(autotile_sheet9_mountains_sides4bit, autotile_sheet9_mountains_sides4bit_inv, x, y, dx, dy, tilemapIndex),
-	|x, y, dx, dy, tilemapIndex| autotileSides4bit(autotile_sheet9_forest_sides4bit, autotile_sheet9_forest_sides4bit_inv, x, y, dx, dy, tilemapIndex),
+	AutotileCorners4bit{
+		t = autotile_sheet9_sand_corners4bit,
+		tinv = autotile_sheet9_sand_corners4bit_inv,
+	},
+	AutotileCorners4bit{
+		t = autotile_sheet9_field_corners4bit,
+		tinv = autotile_sheet9_field_corners4bit_inv,
+	},
+	AutotileCorners4bit{
+		t = autotile_sheet9_water_corners4bit,
+		tinv = autotile_sheet9_water_corners4bit_inv,
+	},
+	AutotileSides4bit{
+		t = autotile_sheet9_mountains_sides4bit,
+		tinv = autotile_sheet9_mountains_sides4bit_inv,
+	},
+	AutotileSides4bit{
+		t = autotile_sheet9_forest_sides4bit,
+		tinv = autotile_sheet9_forest_sides4bit_inv,
+	},
 }
 
 
@@ -247,16 +168,6 @@ end
 
 local dt = 1/60
 math.randomseed(tstamp())
-
---#include ext/class.lua
---#include ext/range.lua
---#include ext/threads.lua
---#include vec/vec2.lua
---#include vec/box2.lua
---#include vec/vec3.lua
---#include vec/box3.lua
---#include numo9/matstack.lua
---#include numo9/screen.lua
 
 threads = Threads()
 fork = |...| threads:add(...)
