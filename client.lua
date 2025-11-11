@@ -1857,7 +1857,7 @@ Client.render = |:|do
 	self.drawThreads:update()
 
 	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
-	poke(ramaddr'HD2DFlags', HD2DFlags_useDoF)
+	poke(ramaddr'HD2DFlags', 0)
 	lights_endFrame()
 
 	for _,particle in ipairs(particles) do
@@ -1932,4 +1932,6 @@ Client.render = |:|do
 	end
 --]]
 
+	-- end of update, after GUI, turn on DoF and HDR so the post pass will apply it (to everything except the GUI)
+	poke(ramaddr'HD2DFlags', HD2DFlags_useDoF | HD2DFlags_useHDR)
 end
