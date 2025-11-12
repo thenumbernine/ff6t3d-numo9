@@ -54,24 +54,12 @@ scene_1.start = |:| do
 	--self.stage = loadStage(2)	-- orbonne
 	--self.stage = loadStage(3)	-- world
 	--self.stage = loadStage(4)	-- figaro castle library
-	self.stage = loadStage(6)	-- narshe
-	self.drawBackground = self.drawBackground_black
-	--self.drawBackground = self.drawBackground_sky
-	--[[ world map
+	--self.stage = loadStage(6)	-- narshe
+	--self.drawBackground = self.drawBackground_black
+	self.drawBackground = self.drawBackground_sky
+	-- [[ world map
 	self.stage = loadStage(5)
 	HD2DFlags=0
-	-- world of balance as a cube (needs the lightmap to step back a bit)
-	-- so i could rotate the voxelmap model and then rotate the stand direction and rotate the surfaces or...
-	-- ... or just rotate the voxels inside
-	-- rot ident = north side
-	-- rot X = idk which longitude side
-	-- rot Z X = vector side
-	-- rot Z(2) X = veldt side
-	-- rot Z(3) X = west / dragon side
-	self.stage:rotateVoxelsZ()	-- why doesn't Z(3) do the same as Z three times?
-	self.stage:rotateVoxelsZ()
-	self.stage:rotateVoxelsZ()
-	self.stage:rotateVoxelsX()
 	--]]
 
 	-- [[ daytime?

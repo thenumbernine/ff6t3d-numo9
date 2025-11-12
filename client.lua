@@ -1762,6 +1762,11 @@ Client.update = |:|do
 			then
 trace('leaving to world map')
 				local worldstage = loadStage(5)
+				
+				--[[ TODO also move to a position in the stage ...
+				army:moveToStage(worldstage)
+				--]]
+				-- [[
 				for _,ent in ipairs(self.army.ents) do
 					stage.ents:removeObject(ent)
 					worldstage.ents:insertUnique(ent)
@@ -1769,9 +1774,10 @@ trace('leaving to world map')
 
 					ent:setStandPos(
 						--TODO stage's position in the world map
-						72, 72, 144
+						60, 34, 143
 					)
 				end
+				--]]
 			end
 		end
 	end

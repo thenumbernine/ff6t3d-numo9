@@ -263,14 +263,36 @@ end
 -- and then I can add extra vars for changing palettes etc later
 stages = table()
 local stageArgs = {
-	[5] = {sheet=9, palette=1},
+	[5] = {sheet=9, palette=1, onload=|stage| do
+-- TODO TODO TODO
+-- onload here is temporary
+-- instead to be truly multiplayer, I can't rotate the world stage...
+-- I could make one world per cube side
+-- or I could change the up-direction (that'd require a lot of underlying monkeying around)
+		-- world of balance as a cube (needs the lightmap to step back a bit)
+		-- so i could rotate the voxelmap model and then rotate the stand direction and rotate the surfaces or...
+		-- ... or just rotate the voxels inside
+		-- rot ident = north side
+		-- rot X = idk which longitude side
+		-- rot Z X = vector side
+		-- rot Z(2) X = veldt side
+		-- rot Z(3) X = west / dragon side
+		stage:rotateVoxelsZ()	-- why doesn't Z(3) do the same as Z three times?
+		stage:rotateVoxelsZ()
+		stage:rotateVoxelsZ()
+		stage:rotateVoxelsX()
+	end},
 	[6] = {sheet=10, palette=2},
 }
 local loadStage = |index|do
 	if stages[index] then return stages[index] end
-	stage = Stage(table(stageArgs[index] or {}, {index=index}):setmetatable(nil))
+	local args = table(stageArgs[index] or {}, {index=index}):setmetatable(nil)
+	local onload = args.onload
+	args.onload = nil
+	stage = Stage(args)
+	onload?(stage)
 	-- TODO don't do this, it's slow? do I only use canStand for spawn or do I use it for movement too?
-	--stage:buildCanStand()
+	stage:buildCanStand()
 	stages[index] = stage
 	return stage
 end
