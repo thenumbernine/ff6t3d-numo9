@@ -2,8 +2,7 @@ scene_2 = {}
 scene_2.start = |:|do
 	
 	-- TODO instead of a global, have main collect stages , create and destroy as clients request them.
-	stage = Stage{index=4}		-- figaro castle library
-	stage:buildCanStand()
+	self.stage = loadStage(4)		-- figaro castle library
 
 	-- insert some lights
 	local dist = .5	-- dist from wall
@@ -22,6 +21,7 @@ scene_2.start = |:|do
 		{10-dist, 3.5, 3.5},
 	} do
 		PointLight{
+			stage = self.stage,
 			pos = pos,
 			ambient = {0, 0, 0}, --{1, .7, .2},
 			diffuse = {1, .7, .5},
@@ -34,6 +34,7 @@ end
 
 scene_2.startClient = |:, client| do
 	local player = BattleEnt{
+		stage = self.stage,
 		standPos = vec3(8, 4, 0),
 		dirIndex = 1,	-- E N W S, so 1=N
 		army = client.army,

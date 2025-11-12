@@ -1087,7 +1087,7 @@ BattleEnt.update = |:| do
 		then
 			local newDir = math.random(0,3)
 			local newPos = self.standPos + dirForIndex[newDir]
-			if stage:canStand(newPos:unpack()) then
+			if self.stage:canStand(newPos:unpack()) then
 				if not self.walkThread then
 					self.walkThread = fork(||do
 						self.dirIndex = newDir
@@ -1135,7 +1135,7 @@ BattleEnt.update = |:| do
 				self.followBuffer[i] = nil
 			end
 			-- TODO bbox + touch
-			local getEnts = entsAtPos(self.standPos:unpack())
+			local getEnts = self.stage:entsAtPos(self.standPos:unpack())
 			if getEnts then
 				for _,ent in ipairs(getEnts) do
 					if ent.get then
@@ -1166,7 +1166,7 @@ BattleEnt.checkForBattleByProximity=|:|do
 	-- TODO don't use floodFillTiles to determine movement
 	--  use the entity's movement-tiles
 	-- but I don't cache those ... hmm ...
-	local tiles = stage:floodFillTiles(
+	local tiles = self.stage:floodFillTiles(
 		ipos,
 		box3(
 			ipos - searchRadius,
@@ -1178,7 +1178,7 @@ BattleEnt.checkForBattleByProximity=|:|do
 self.showTiles = tiles
 --]]
 
-	local closeEnts = entsAtPositions(tiles)
+	local closeEnts = self.stage:entsAtPositions(tiles)
 	closeEnts = closeEnts:filter(|ent|
 		ent.canBattle
 			and not ent.dead
@@ -1192,8 +1192,8 @@ self.showTiles = tiles
 		local armies = table()
 		local battlePositions
 		while true do
-			battlePositions = stage:floodFillTiles(ipos, battleBox)
-			local battleEnts = entsAtPositions(battlePositions):filter(|ent|ent.canBattle and not ent.dead)
+			battlePositions = self.stage:floodFillTiles(ipos, battleBox)
+			local battleEnts = self.stage:entsAtPositions(battlePositions):filter(|ent|ent.canBattle and not ent.dead)
 			local stretchedBBox
 			armies = table()
 			for _,ent in ipairs(battleEnts) do
@@ -1222,7 +1222,11 @@ self.showTiles = tiles
 				break
 			end
 		end
-		Battle{armies=armies, bbox=battleBox}
+		Battle{
+			stage = self.stage,
+			bbox = battleBox,
+			armies = armies,
+		}
 	end
 end
 

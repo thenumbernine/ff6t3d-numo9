@@ -1,3 +1,66 @@
+local Particle = class()
+
+Particle.color = colors.red
+Particle.thickness = 2
+Particle.radius = 1
+Particle.blend = 0
+Particle.draw = |:, view|do
+	blend(self.blend)
+
+	line3d(
+		self.pos.x,
+		self.pos.y,
+		self.pos.z,
+		self.lastPos.x,
+		self.lastPos.y,
+		self.lastPos.z,
+		self.thickness,
+		self.color)
+
+	matpush()
+	mattrans(self.pos:unpack())
+	matrot(math.rad(view.angle + 90), 0, 0, 1)
+	matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
+
+	elli(-.5 * self.radius, -.5 * self.radius, self.radius, self.radius, self.color)
+
+	matpop()
+end
+
+
+local Particles = class(table)
+
+Particles.add = |:, args| do
+	setmetatable(args, Particle)
+	args.endTime = args.endTime or (time() + 3)
+	assert.index(args, 'pos')
+	assert.index(args, 'vel')
+	args.lastPos = args.pos:clone()
+	self:insert(args)
+end
+
+Particles.update = |:|do
+	for i=#self,1,-1 do
+		local p = self[i]
+		if p.endTime < time() then
+			self:remove(i)
+		else
+			p.lastPos.x = p.pos.x
+			p.lastPos.y = p.pos.y
+			p.lastPos.z = p.pos.z
+
+			p.pos.x += p.vel.x * dt
+			p.pos.y += p.vel.y * dt
+			p.pos.z += p.vel.z * dt
+
+			if p.update then p:update() end
+		end
+	end
+end
+
+
+
+
 blockTypes = {
 	[0xffffffff] = {
 		empty = true,
@@ -21,6 +84,9 @@ Stage.init = |:, args| do
 	self.bbox = box3(vec3(0,0,0), self.size-1)	-- TODO this is only for floor()'d coordinates, not float ones
 	self.sheet = args.sheet or 8
 	self.palette = args.palette or 0
+
+	self.ents = table()
+	self.particles = Particles()
 end
 
 -- TODO defaults for oob blocks?
@@ -43,7 +109,7 @@ end
 -- if the block is not solid or has no plane then returns nothing.
 -- if the block is solid with no plane found, or if the block has been rotated on its Y or X axis, returns `0 0 1 -1/2` corresponding with the z+ plane of a [-.5, .5]^3 cube.
 Stage.getBlockSurfacePlane = |:, x, y, z| do
-	local block = stage:getBlock(x, y, z)
+	local block = self:getBlock(x, y, z)
 	local blockType = blockTypes[block] or blockTypes.wall
 	if not blockType.solid then
 		-- empty, use no plane
@@ -173,7 +239,7 @@ Stage.canStand=|:, x,y,z| do
 	if not blockType.solid then return end
 	if blockType.cantStand then return end
 
-	local a,b,c,d = stage:getBlockSurfacePlane(x,y,z)
+	local a,b,c,d = self:getBlockSurfacePlane(x,y,z)
 	-- if pos's voxel has a plane ...
 	if not a then return end
 
@@ -228,7 +294,7 @@ Stage.calcPath = |:, args| do
 	local from = args!.from:clone()
 	local to = args!.to:clone()
 
-	if not stage:canStand(to:unpack()) then
+	if not self:canStand(to:unpack()) then
 		error("tried to calcPath to a tile that you can't stand on")
 	end
 
@@ -250,8 +316,8 @@ Stage.calcPath = |:, args| do
 				local y = tile.pos.y + dir.y
 
 				-- how far to vertical move walk?
-				for z=math.max(0, tile.pos.z-1),math.min(stage.size.z-1, tile.pos.z+1) do
-					if stage:canStand(x,y,z) then
+				for z=math.max(0, tile.pos.z-1),math.min(self.size.z-1, tile.pos.z+1) do
+					if self:canStand(x,y,z) then
 						local nexttile = {
 							pos = vec3(x,y,z),
 							path = table(tile!.path),
@@ -416,3 +482,154 @@ Stage.rotateVoxelsX = |:, amount|do
 		end
 	end
 end
+
+
+
+
+-- TODO might have to switch this to a bbox touching routine
+-- TODO cache ents per tile? cache only tiles used?
+-- TODO include tile+- 1 for non-cube voxels?
+Stage.entsAtPos=|:,x,y,z|do
+	local x = math.floor(x)
+	local y = math.floor(y)
+	local z = math.floor(z)
+	local t = table()
+	for _,e in ipairs(self.ents) do
+assert.is(e.pos, vec3, "somehow this guy lost his position")
+assert.type(e.pos.x, 'number')
+assert.type(e.pos.y, 'number')
+assert.type(e.pos.y, 'number')
+-- still crashing ... is this a write oob memory error?
+		local eiz = math.floor(e.pos.z)
+		if math.floor(e.pos.x) == x
+		and math.floor(e.pos.y) == y
+		and (
+			eiz == z
+			or eiz-1 == z
+		)
+		then
+			t:insert(e)
+		end
+	end
+	return t
+end
+
+-- expects ints
+Stage.entsAtStandPos=|:,x,y,z|do
+	local t = table()
+	for _,e in ipairs(self.ents) do
+		if e.standPos	-- TODO should I make sure all ents have this?
+		and e.standPos.x == x
+		and e.standPos.y == y
+		and e.standPos.z == z
+		then
+			t:insert(e)
+		end
+	end
+	return t
+end
+
+Stage.entsAtPositions=|:,positions|do
+	local es = table()
+	for _,pos in ipairs(positions) do
+		es:append(self:entsAtPos(pos:unpack()))
+	end
+	return es
+end
+
+Stage.entsWithinRadius=|:, pos, radius|do
+	assert(pos)
+	assert(radius)
+	local mins = (pos - radius):clamp(stage.bbox)
+	local maxs = (pos + radius):clamp(stage.bbox)
+
+	local closeEnts = table()
+	for x=mins.x,maxs.x do
+		for y=mins.y,maxs.y do
+			for z=mins.z,maxs.z do
+				closeEnts:append(self:entsAtPos(x,y,z))
+			end
+		end
+	end
+	return closeEnts
+end
+
+--[==[ TODO harvest its guts for the battle movement stuff
+-- 		so battle movement ldoesnt let you wlak OOB
+-- TODO this versus calcMovementTiles' paths-per-tile ... hmm
+-- also TODO this doesn't use standPos yet
+Stage.pathSearchToPoint=|:,args|do
+	local stage = self
+	local bbox = args!.bbox
+	local start = args!.src:clone():floor()
+	local dest = args!.dst:clone():floor()
+	local entBlocking = args.entBlocking
+	--assert(bbox:contains(start))		-- TODO error here
+	if not bbox:contains(start) then
+		error("bbox "..bbox.." failed to contain start "..start)
+	end
+	--assert(bbox:contains(dest))
+	if not bbox:contains(dest) then
+		error("bbox "..bbox.." failed to contain dest "..dest)
+	end
+	local states = table{
+		{pos = start:clone()}
+	}
+	local allpositions = table()
+	allpositions[tostring(start)] = true
+	local bestState
+	local bestDist
+	repeat
+		local laststate = states:remove(1)
+		for dirIndex=0,3 do
+			local newstate = {
+				pos = laststate.pos + dirForIndex[dirIndex],
+				laststate = laststate,
+				dirIndex = dirIndex,
+			}
+			local dist = (newstate.pos - dest):l1Length()
+			if not bestDist or dist < bestDist then
+				bestDist = dist
+				bestState = newstate
+				if bestDist == 0 then break end
+			end
+--trace('adding newstate', newstate.pos, 'bestDist', bestDist)
+			if bbox:contains(newstate.pos)
+			and stage.bbox:contains(newstate.pos)
+			then
+				local blockType = stage:getBlockType(newstate.pos:unpack())
+				if not (blockType and blockType.solid) then
+					local blocked
+					for _,ent in ipairs(entsAtPos(newstate.pos:unpack())) do
+						if entBlocking(ent) then
+							blocked = true
+							break
+						end
+					end
+					if not blocked
+					and not allpositions[tostring(newstate.pos)]
+					then
+						states:insert(newstate)
+						allpositions[tostring(newstate.pos)] = true
+					end
+				end
+			end
+		end
+	until bestDist == 0 or #states == 0
+	local path
+	if bestState then
+		path = table()
+		local state = bestState
+		while state do
+			path:insert(1, state)
+			state = state.laststate
+		end
+		for i=1,#path-1 do
+			path[i].dirIndex = path[i+1].dirIndex
+		end
+		path[#path].dirIndex = nil
+		path:remove()
+	end
+	return path, bestDist
+end
+--]==]

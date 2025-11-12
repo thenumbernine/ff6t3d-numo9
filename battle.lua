@@ -1,6 +1,7 @@
 Battle = class()
 Battle.radius = 4
 Battle.init = |:,args|do
+	self.stage = args!.stage
 	if args.bbox then
 		self.bbox = box3(args.bbox)
 	else
@@ -8,7 +9,7 @@ Battle.init = |:,args|do
 		self.bbox=box3(
 			self.pos - self.radius,
 			self.pos + self.radius
-		):clamp(stage.bbox)
+		):clamp(self.stage.bbox)
 	end
 	self.armies = table(assert(args.armies))
 	self.ents = table()
@@ -631,6 +632,7 @@ args:
 	currentArmy
 --]]
 Battle.calcMovementTiles = |battle, args| do
+	local stage = self.stage
 	local start = args!.start:clone()
 	local horz = args!.horz	-- horizontal movement
 	local vert = args!.vert	-- vertical movement
@@ -754,6 +756,7 @@ args:
 	entsToIgnore
 --]]
 Battle.calcTargettingTiles = |battle, args|do
+	local stage = self.stage
 	local start = args!.start
 	local horz = args!.horz
 	local vert = args!.vert
@@ -786,7 +789,6 @@ Battle.calcTargettingTiles = |battle, args|do
 		end
 	end
 
-	local ents = table()
 	for _,army in ipairs(armies) do
 		for _,ent in ipairs(army.ents) do
 			-- pos will be .5 offset to the center of the tile, mind you
@@ -1212,7 +1214,7 @@ Battle.drawBorder=|:|do
 	local b = self.bbox
 
 	matpush()
-	for i=0,stage.size.z do
+	for i=0,self.stage.size.z do
 		mattrans(0,0,1)
 		rectb(
 			b.min.x,

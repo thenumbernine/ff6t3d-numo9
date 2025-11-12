@@ -1,156 +1,10 @@
--- TODO might have to switch this to a bbox touching routine
--- TODO cache ents per tile? cache only tiles used?
--- TODO include tile+- 1 for non-cube voxels?
-entsAtPos=|x,y,z|do
-	local x = math.floor(x)
-	local y = math.floor(y)
-	local z = math.floor(z)
-	local t = table()
-	for _,e in ipairs(ents) do
-assert.is(e.pos, vec3, "somehow this guy lost his position")
-assert.type(e.pos.x, 'number')
-assert.type(e.pos.y, 'number')
-assert.type(e.pos.y, 'number')
--- still crashing ... is this a write oob memory error?
-		local eiz = math.floor(e.pos.z)
-		if math.floor(e.pos.x) == x
-		and math.floor(e.pos.y) == y
-		and (
-			eiz == z
-			or eiz-1 == z
-		)
-		then
-			t:insert(e)
-		end
-	end
-	return t
-end
-
--- expects ints
-entsAtStandPos=|x,y,z|do
-	local t = table()
-	for _,e in ipairs(ents) do
-		if e.standPos	-- TODO should I make sure all ents have this?
-		and e.standPos.x == x
-		and e.standPos.y == y
-		and e.standPos.z == z
-		then
-			t:insert(e)
-		end
-	end
-	return t
-end
-
-entsAtPositions=|positions|do
-	local es = table()
-	for _,pos in ipairs(positions) do
-		es:append(entsAtPos(pos:unpack()))
-	end
-	return es
-end
-
-entsWithinRadius=|pos, radius|do
-	assert(pos)
-	assert(radius)
-	local mins = (pos - radius):clamp(stage.bbox)
-	local maxs = (pos + radius):clamp(stage.bbox)
-
-	local closeEnts = table()
-	for x=mins.x,maxs.x do
-		for y=mins.y,maxs.y do
-			for z=mins.z,maxs.z do
-				closeEnts:append(entsAtPos(x,y,z))
-			end
-		end
-	end
-	return closeEnts
-end
-
---[==[ TODO harvest its guts for the battle movement stuff
--- 		so battle movement ldoesnt let you wlak OOB
--- TODO this versus calcMovementTiles' paths-per-tile ... hmm
--- also TODO this doesn't use standPos yet
-pathSearchToPoint=|args|do
-	local bbox = args!.bbox
-	local start = args!.src:clone():floor()
-	local dest = args!.dst:clone():floor()
-	local entBlocking = args.entBlocking
-	--assert(bbox:contains(start))		-- TODO error here
-	if not bbox:contains(start) then
-		error("bbox "..bbox.." failed to contain start "..start)
-	end
-	--assert(bbox:contains(dest))
-	if not bbox:contains(dest) then
-		error("bbox "..bbox.." failed to contain dest "..dest)
-	end
-	local states = table{
-		{pos = start:clone()}
-	}
-	local allpositions = table()
-	allpositions[tostring(start)] = true
-	local bestState
-	local bestDist
-	repeat
-		local laststate = states:remove(1)
-		for dirIndex=0,3 do
-			local newstate = {
-				pos = laststate.pos + dirForIndex[dirIndex],
-				laststate = laststate,
-				dirIndex = dirIndex,
-			}
-			local dist = (newstate.pos - dest):l1Length()
-			if not bestDist or dist < bestDist then
-				bestDist = dist
-				bestState = newstate
-				if bestDist == 0 then break end
-			end
---trace('adding newstate', newstate.pos, 'bestDist', bestDist)
-			if bbox:contains(newstate.pos)
-			and stage.bbox:contains(newstate.pos)
-			then
-				local blockType = stage:getBlockType(newstate.pos:unpack())
-				if not (blockType and blockType.solid) then
-					local blocked
-					for _,ent in ipairs(entsAtPos(newstate.pos:unpack())) do
-						if entBlocking(ent) then
-							blocked = true
-							break
-						end
-					end
-					if not blocked
-					and not allpositions[tostring(newstate.pos)]
-					then
-						states:insert(newstate)
-						allpositions[tostring(newstate.pos)] = true
-					end
-				end
-			end
-		end
-	until bestDist == 0 or #states == 0
-	local path
-	if bestState then
-		path = table()
-		local state = bestState
-		while state do
-			path:insert(1, state)
-			state = state.laststate
-		end
-		for i=1,#path-1 do
-			path[i].dirIndex = path[i+1].dirIndex
-		end
-		path[#path].dirIndex = nil
-		path:remove()
-	end
-	return path, bestDist
-end
---]==]
-
 -- TODO does Entity need all this? like chargeTime, level, etc?
 -- maybe move that to BattleEnt?
 Entity = class()
 Entity.name = 'Entity'
 Entity.init = |:,args| do
-	ents:insert(self)
+	self.stage = args!.stage
+	self.stage.ents:insert(self)
 	self.dirIndex = args.dirIndex or dirIndexForName.down
 	self.pos = vec3()
 	self.vel = vec3()	-- so far only used for jumping/falling
@@ -199,7 +53,7 @@ Entity.setPos = |:,pos|do
 		math.floor(self.pos.y),
 		math.floor(self.pos.z))
 	while self.standPos.z > 0 do
-		local blockType = stage:getBlockType(self.standPos:unpack())
+		local blockType = self.stage:getBlockType(self.standPos:unpack())
 		if not blockType or not blockType.solid or blockType.cantStand then
 			-- TODO use canStand / setStandPos instead
 			self.standPos.z -= 1
@@ -209,7 +63,7 @@ Entity.setPos = |:,pos|do
 	end
 
 	-- TODO use canStand / setStandPos instead
-	if stage:getBlockType(self.standPos:unpack()).empty then
+	if self.stage:getBlockType(self.standPos:unpack()).empty then
 		self.standPos.z -= 1
 	end
 end
@@ -219,14 +73,14 @@ end
 -- assumes canStand(ix,iy,iz) is true (otherwise it could get an error from no surface plane...)
 -- TODO rename ent.standPos to ent.tilePos and setStandPos to setTilePos
 Entity.setStandPos = |:,ix,iy,iz|do
-	if not stage:canStand(ix,iy,iz) then
+	if not self.stage:canStand(ix,iy,iz) then
 		trace("*** tried to setStandPos on a tile that you can't stand *** ... reverting to previous standPos", ix, iy, iz)
 		return
 	end
 
 	local x = ix + .5
 	local y = iy + .5
-	local z = stage:getSurfaceZ(x,y,iz)
+	local z = self.stage:getSurfaceZ(x,y,iz)
 	if not z then
 		trace("*** tile has no z even though it is canStand ***", x,y,z)
 		return
@@ -319,12 +173,12 @@ Entity.walk = |:,dirIndex|do
 			return
 		end
 	end
-	newStandPos:clamp(stage.bbox)
+	newStandPos:clamp(self.stage.bbox)
 
 	-- TODO how to determine 'canStand' for 'walk' ...
-	if not stage:canStand(newStandPos:unpack()) then return end
+	if not self.stage:canStand(newStandPos:unpack()) then return end
 
-	for _,ent in ipairs(entsAtPos(newStandPos:unpack())) do
+	for _,ent in ipairs(self.stage:entsAtPos(newStandPos:unpack())) do
 		if ent.army
 		and not ent.army:isFriends(self.army)
 		and ent.solid
@@ -342,7 +196,7 @@ end
 Entity.walkTo = |:, x,y,z,finalDir| do
 	local dst = vec3(x,y,z)
 	-- flood fill until we get from standPos to dest
-	local path = stage:calcPath{
+	local path = self.stage:calcPath{
 		from = self.standPos,
 		to = dst,
 	}
@@ -397,7 +251,7 @@ Entity.walkAlongPath = |:, path| do
 		self.pos = src + delta * frac
 		self.pos.x += .5
 		self.pos.y += .5
-		self.pos.z = stage:getSurfaceZ(self.pos.x, self.pos.y, self.standPos.z)
+		self.pos.z = self.stage:getSurfaceZ(self.pos.x, self.pos.y, self.standPos.z)
 			or self.pos.z	-- TODO what if getSurfaceZ fails us?
 		yield()
 	end
@@ -565,7 +419,8 @@ TextObj.canBattle = false
 TextObj.width = 0
 TextObj.init = |:, args| do
 	-- call super or nah, too bloated?
-	ents:insert(self)
+	self.stage = args!.stage
+	self.stage.ents:insert(self)
 	self.text = tostring(args.text)
 	self.pos = args.pos + vec3(0, 0, 1)
 	self.color = args.color

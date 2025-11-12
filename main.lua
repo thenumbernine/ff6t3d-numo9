@@ -28,9 +28,9 @@ HD2DFlags = 0xff & ~4					-- disable SSAO
 --HD2DFlags = 0xff
 
 pokef(ramaddr'dofFocalDist', 9)
-pokef(ramaddr'dofFocalRange', .5)
-pokef(ramaddr'dofAperature', 1)
-pokef(ramaddr'dofBlurMax', 2)
+pokef(ramaddr'dofFocalRange', 1)
+pokef(ramaddr'dofAperature', .3)
+pokef(ramaddr'dofBlurMax', 1)
 
 
 -- autotile between sand and dark-green grass
@@ -255,66 +255,29 @@ setFieldsByRange=|obj,fields|do
 end
 
 
-local Particle = class()
 
-Particle.color = colors.red
-Particle.thickness = 2
-Particle.radius = 1
-Particle.blend = 0
-Particle.draw = |:, view|do
-	blend(self.blend)
-
-	line3d(
-		self.pos.x,
-		self.pos.y,
-		self.pos.z,
-		self.lastPos.x,
-		self.lastPos.y,
-		self.lastPos.z,
-		self.thickness,
-		self.color)
-
-	matpush()
-	mattrans(self.pos:unpack())
-	matrot(math.rad(view.angle + 90), 0, 0, 1)
-	matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
-
-	elli(-.5 * self.radius, -.5 * self.radius, self.radius, self.radius, self.color)
-
-	matpop()
+-- index these by stage-index
+-- allocate them upon request and free them when all client-players have left
+-- TODO make this 'maps' , and make cached 'mapArgs' that has stage, sheet, and palette, so you can switch them, like the original game.
+-- then again, maybe I only ever want this 1:1 stages to maps to palettes to sheets
+-- and then I can add extra vars for changing palettes etc later
+stages = table()
+local stageArgs = {
+	[5] = {sheet=9, palette=1},
+	[6] = {sheet=10, palette=2},
+}
+local loadStage = |index|do
+	if stages[index] then return stages[index] end
+	stage = Stage(table(stageArgs[index] or {}, {index=index}):setmetatable(nil))
+	stage:buildCanStand()
+	stages[index] = stage
+	return stage
 end
-
-
-local particles = table()
-
-particles.add = |:, args| do
-	setmetatable(args, Particle)
-	args.endTime = args.endTime or (time() + 3)
-	assert.index(args, 'pos')
-	assert.index(args, 'vel')
-	args.lastPos = args.pos:clone()
-	self:insert(args)
+local unloadStage = |index|do
+	-- TODO don't do this if there are players active?
+	-- or dont have this function? and only auto-unload when no players are active?
+	stages[index] = nil
 end
-
-particles.update = |:|do
-	for i=#self,1,-1 do
-		local p = self[i]
-		if p.endTime < time() then
-			self:remove(i)
-		else
-			p.lastPos.x = p.pos.x
-			p.lastPos.y = p.pos.y
-			p.lastPos.z = p.pos.z
-
-			p.pos.x += p.vel.x * dt
-			p.pos.y += p.vel.y * dt
-			p.pos.z += p.vel.z * dt
-
-			if p.update then p:update() end
-		end
-	end
-end
-
 
 --#include defs.lua
 --#include anim.lua
@@ -353,7 +316,6 @@ game = {
 	paused = false,
 }
 
-ents = table()
 battles = table()
 
 -- TODO game holds multipel stages? idk how should server setup work?
@@ -451,16 +413,20 @@ end
 update=||do
 	game.time = game.time + 1
 	if not game.paused then
-		for _,ent in ipairs(ents) do
-			ent:update()
-		end
-		for i=#ents,1,-1 do
-			if ents[i].removeMe then
-				ents:remove(i)
+		for _,stage in pairs(stages) do
+			local ents = stage.ents
+			for _,ent in ipairs(ents) do
+				ent:update()
+			end
+			for i=#ents,1,-1 do
+				if ents[i].removeMe then
+					ents:remove(i)
+				end
 			end
 		end
-
-		particles:update()
+		
+		-- TODO this per stage?
+		stage.particles:update()
 
 		threads:update()
 	end

@@ -693,6 +693,7 @@ function Calc:adjustPoints(defender, dmg, affectsMP, givesLife)
 
 	if defender.battle then
 		TextObj{
+			stage = defender.battle.stage,
 			text = text,
 			pos = defender.pos,
 			color = color,
@@ -743,6 +744,7 @@ end
 function Calc:miss(who)
 	if who.battle then
 		TextObj{
+			stage = who.battle.stage,
 			text = 'Miss!',
 			pos = who.pos,
 			color = colors.white,

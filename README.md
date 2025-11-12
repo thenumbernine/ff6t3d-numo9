@@ -177,3 +177,13 @@ TODO:
 - make battle menu disable while actions are going on ... or else itll let you fight twice.
 
 - show hp / stats of current unit
+
+
+- no more stage global.  use scene.stage or stages.
+- no more scene global.  use client.scene ... or none at all?  scene only for scripted playback?
+- all entity ctors need a .stage arg now
+
+
+- ok this is a mess:
+	- client vs player
+	- who holds stage?  client.stage, ent.stage, battle.stage ....

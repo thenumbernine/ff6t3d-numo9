@@ -142,7 +142,8 @@ xpcall(||do
   },
   size=4,
 },
-{name="done", ofs=3751, size=0},
+{name="stage", ofs=3751, size=1},
+{name="done", ofs=3752, size=0},
 -- END AUTOGEN --
 
 		}
@@ -214,6 +215,8 @@ trace(tstamp(), 'readfields() end')
 		}
 		--]]
 
+		local stage = loadStage(o.stage)
+
 		local entForIndex = {}
 		for i,srcent in ipairs(o.ents) do
 			-- whats an indicator of the ent field existence?
@@ -230,6 +233,7 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 
 				srcent.standPos = vec3(srcent.posx, srcent.posy, srcent.posz)
 				srcent.onAct = recruitableOnAct
+				srcent.stage = stage
 				entForIndex[i-1] = BattleEnt(srcent)
 			end
 		end
@@ -282,7 +286,7 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 				trace('!!! DANGER !!! Loaded ent '..k..' was not attached to any army -- throwing it away')
 				-- we just inserted it so removing it should be no problem right...?
 				-- TODO rename table.removeObject to table.removeValue
-				ents:removeObject(ent)
+				ent.stage.ents:removeObject(ent)
 			end
 		end
 
@@ -509,6 +513,7 @@ trace('writing', addr-persistBlobAddr, name, i, item?.name)
 
 		local player = self.player
 		pushlong(player.gold, 'gold')
+
 		-- ok no hate but ... max # unique items ....
 		local maxBackpack = 256
 		for i=1,maxBackpack do
@@ -523,6 +528,10 @@ trace('writing', addr-persistBlobAddr, name, i, item?.name)
 			end
 			reportstructend'backpack'
 		end
+
+		local stage = self.army.leader.stage
+		pushbyte(stage.index, 'stage')
+
 		reportfield('done', 0)
 		-- then save items ...
 		-- TODO move items from army to ... new Player class

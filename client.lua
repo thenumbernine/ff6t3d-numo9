@@ -421,6 +421,7 @@ end
 Client.BattleWindow.refresh = |:|do
 	local client = self.client
 	local currentEnt = client.army.currentEnt
+	local stage = currentEnt.stage
 	local battle = client.army?.battle
 	local lines = table()
 
@@ -567,7 +568,7 @@ trace('Skill subskill', args.subskill?.name)
 
 --[[ TODO pick up ... move-find ... always enabled?
 	local getEnt
-	for _,ent in ipairs(entsAtPos(currentEnt.standPos:unpack())) do
+	for _,ent in ipairs(stage:entsAtPos(currentEnt.standPos:unpack())) do
 		if ent.get then
 			getEnt = true
 			break
@@ -577,7 +578,7 @@ trace('Skill subskill', args.subskill?.name)
 		lines:insert{
 			text = 'Pick Up',
 			onSelect = ||do
-				for _,ent in ipairs(entsAtPos(currentEnt.standPos:unpack())) do
+				for _,ent in ipairs(stage:entsAtPos(currentEnt.standPos:unpack())) do
 					if ent.get then
 						currentEnt.movesLeft = 0
 						ent:get(currentEnt)
@@ -1441,7 +1442,11 @@ Client.InspectTileWindow.init = |:, args| do
 end
 Client.InspectTileWindow.onMove = |:| do
 	local client = self.client
-	local ents = entsAtPos(self.cursorPos:unpack())
+	
+	-- TODO do we ever want the client on a stage that its lead ent isn't on?
+	local stage = (client.army.currentEnt or client.army.leader).stage
+	
+	local ents = stage:entsAtPos(self.cursorPos:unpack())
 	if #ents > 0 then
 		local ent = ents[math.floor(time() % #ents) + 1]
 		self.statWin.transparent = true
@@ -1562,6 +1567,9 @@ Client.update = |:|do
 		return
 	end
 
+	-- TODO do we ever want the client on a stage that its lead ent isn't on?
+	local stage = ent.stage
+
 	local walkSpeed = ent.walkSpeed * dt
 	local walking = false
 	local view = self.view
@@ -1617,7 +1625,7 @@ Client.update = |:|do
 	if self:btnp'a' then
 		ent.seq = nil
 		local standPos = ent.standPos + dirForIndex![ent.dirIndex]
-		for _,o in ipairs(entsAtStandPos(standPos:unpack())) do
+		for _,o in ipairs(stage:entsAtStandPos(standPos:unpack())) do
 			if o.say then
 				walking = false
 				fork(|| do
@@ -1741,6 +1749,17 @@ Client.update = |:|do
 		end
 	end
 	ent.lastpos:set(ent.pos:unpack())
+
+
+	-- handle map transitions here
+	-- see if we walked outside the stage
+	if ent.pos.x < 0
+	or ent.pos.y < 0
+	or ent.pos.x >= stage.size.x
+	or ent.pos.y >= stage.size.y
+	then
+		
+	end
 end
 
 Client.render = |:|do
@@ -1753,6 +1772,9 @@ Client.render = |:|do
 	local screenWidth, screenHeight = peekw(ramaddr'screenWidth'), peekw(ramaddr'screenHeight')
 	matortho(0, screenWidth, screenHeight, 0)
 
+	-- TODO scene ... scene will be for scripted sequences?  for act-scene play format?
+	-- what about when the player is in control and they are moving between stages?
+	-- should the scene's .stage be updated?
 	scene:drawBackground(screenWidth, screenHeight)
 
 	-- turn on lighting for view setup & drawing the illuminated scene.
@@ -1763,6 +1785,7 @@ Client.render = |:|do
 	cls(nil, true)
 
 	local clientEnt = self.army.currentEnt or self.army.leader
+	local stage = clientEnt and clientEnt.stage or scene.stage	-- TODO client.stage?
 	if clientEnt then
 		view.destCenter:set(clientEnt.pos)
 	end
@@ -1811,7 +1834,7 @@ Client.render = |:|do
 
 	poke(ramaddr'cullFace', 0)
 
-	for _,ent in ipairs(ents) do
+	for _,ent in ipairs(stage.ents) do
 		ent:draw(self)
 
 		-- [[ spotlight on any ent you have
@@ -1860,15 +1883,21 @@ Client.render = |:|do
 	poke(ramaddr'HD2DFlags', 0)
 	lights_endFrame()
 
-	for _,particle in ipairs(particles) do
+
+	for _,particle in ipairs(stage.particles) do
 		particle:draw(view)
 	end
 	-- particles will turn on blending, so turn it off here
 	blend(-1)
 
 
+	-- should we store battles in stage?
+	-- should we draw battle borders at all?
+	-- should we someday enforce battle borders?
 	for _,battle in ipairs(battles) do
-		battle:drawBorder()
+		if battle.stage == stage then
+			battle:drawBorder()
+		end
 	end
 
 	for _,win in ipairs(self.winstack) do

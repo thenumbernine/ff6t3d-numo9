@@ -16,7 +16,7 @@ Player.init = |:, args|do
 
 	-- player backpack for all controlled armies
 	self.backpack = table()	-- .item and .count
-	self.client = args.client
+	self.client = args.client	-- player vs client ...
 
 	if args.items then self:addItems(args.items) end
 	self.gold = args.gold
