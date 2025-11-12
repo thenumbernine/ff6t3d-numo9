@@ -1442,10 +1442,10 @@ Client.InspectTileWindow.init = |:, args| do
 end
 Client.InspectTileWindow.onMove = |:| do
 	local client = self.client
-	
+
 	-- TODO do we ever want the client on a stage that its lead ent isn't on?
 	local stage = (client.army.currentEnt or client.army.leader).stage
-	
+
 	local ents = stage:entsAtPos(self.cursorPos:unpack())
 	if #ents > 0 then
 		local ent = ents[math.floor(time() % #ents) + 1]
@@ -1753,12 +1753,27 @@ Client.update = |:|do
 
 	-- handle map transitions here
 	-- see if we walked outside the stage
-	if ent.pos.x < 0
-	or ent.pos.y < 0
-	or ent.pos.x >= stage.size.x
-	or ent.pos.y >= stage.size.y
-	then
-		
+	if not ent.battle then
+		if stage.index ~= 5 then
+			if ent.pos.x < 0
+			or ent.pos.y < 0
+			or ent.pos.x >= stage.size.x
+			or ent.pos.y >= stage.size.y
+			then
+trace('leaving to world map')
+				local worldstage = loadStage(5)
+				for _,ent in ipairs(self.army.ents) do
+					stage.ents:removeObject(ent)
+					worldstage.ents:insertUnique(ent)
+					ent.stage = stage
+
+					ent:setStandPos(
+						--TODO stage's position in the world map
+						72, 72, 144
+					)
+				end
+			end
+		end
 	end
 end
 

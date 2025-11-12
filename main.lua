@@ -269,7 +269,8 @@ local stageArgs = {
 local loadStage = |index|do
 	if stages[index] then return stages[index] end
 	stage = Stage(table(stageArgs[index] or {}, {index=index}):setmetatable(nil))
-	stage:buildCanStand()
+	-- TODO don't do this, it's slow? do I only use canStand for spawn or do I use it for movement too?
+	--stage:buildCanStand()
 	stages[index] = stage
 	return stage
 end
