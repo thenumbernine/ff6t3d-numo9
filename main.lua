@@ -291,8 +291,6 @@ local loadStage = |index|do
 	args.onload = nil
 	stage = Stage(args)
 	onload?(stage)
-	-- TODO don't do this, it's slow? do I only use canStand for spawn or do I use it for movement too?
-	stage:buildCanStand()
 	stages[index] = stage
 	return stage
 end
