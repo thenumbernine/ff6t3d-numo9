@@ -54,8 +54,9 @@ scene_1.start = |:| do
 	--self.stage = loadStage(2)	-- orbonne
 	--self.stage = loadStage(3)	-- world
 	--self.stage = loadStage(4)	-- figaro castle library
-	self.stage = loadStage(6)	-- narshe
-	
+	--self.stage = loadStage(6)	-- narshe
+	self.stage = loadStage(7)	-- WoB first face - dragon continent
+
 	-- this is for rnadom monster generation ... hmm ... 
 	-- ...
 	-- how to do random monters on the world map?
@@ -145,6 +146,7 @@ scene_1.startClient = |:, client, loaded| do
 	--client.useTorch = 1	-- point light around player
 	--client.useTorch = 2	-- spot light on player
 
+	-- new game?
 	if not loaded then
 		--client.player:addItems(range(20):mapi(|| table.pickRandom(items)))
 		client.player:addItems(items)

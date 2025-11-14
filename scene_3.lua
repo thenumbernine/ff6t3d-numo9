@@ -1,0 +1,67 @@
+scene_3 = {}
+do
+
+	-- also in scene_1.lua
+	local makeGoodNPC = |stage, standPos|do
+		local npc
+		npc = BattleEnt(
+			table(
+				charBaselineStats[math.random(1,14)],
+				{
+					stage = stage,
+
+					level = 20,
+					exp = table.sub(expForLevelUp, 1, 20):sum(),
+					standPos = standPos,
+					wanderIdle = true,
+					dirIndex = math.random(0, 3),
+					job = table.pickRandom(jobs),
+					onAct = recruitableOnAct,
+					army = Army{
+						affiliation = 'good',	-- TODO more affiliations than this, like teams
+						player = Player(),		-- dummy player for battle-able NPCs
+					},
+				}
+			)
+		)
+		return npc
+	end
+
+	scene_3.start = |:| do
+		self.stage = loadStage(7)	-- WoB first face - dragon continent
+	
+
+		-- daytime lighting
+		pokef(ramaddr'lightAmbientColor', .6)
+		pokef(ramaddr'lightAmbientColor'+4, .5)
+		pokef(ramaddr'lightAmbientColor'+8, .4)
+	
+		-- TODO also change the sunlight ortho size to just fit the 144x144
+	end
+
+	scene_3.startClient = |:, client, loaded|do
+		client.canTurnCamera = true
+		client.canControlLeader = true
+		client.useSunlight = true
+
+		-- new game?
+		if not loaded then
+			client.player:addItems(items)
+			-- 60, 34, 0 = standPos just south side of Narshe
+			local npc = makeGoodNPC(self.stage, vec3(60, 34, 0))
+			client.army:mergeArmy(npc.army)
+			assert.eq(npc, npc.army.leader)
+		end
+	end
+
+	-- also in scene_1
+	scene_3.drawBackground = |:, screenWidth, screenHeight| do
+		spr(
+			716 | (8 << 10),
+			0, 0, 20, 10,
+			0,
+			screenWidth / 160,
+			screenHeight / 80
+		)
+	end
+end
