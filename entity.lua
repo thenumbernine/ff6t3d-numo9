@@ -558,7 +558,7 @@ Entrance.canBattle = false
 Entrance.draw = || nil
 
 -- how about .touch instead?
-Entrance.get = |:,who|do
+Entrance.touch = |:,who|do
 	-- only operate on human players
 	local army = who.army
 	if not army then return end

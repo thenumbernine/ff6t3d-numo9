@@ -321,11 +321,14 @@ local stageArgs = {
 	end},
 	
 	-- narshe:
-	[6] = {sheet=10, palette=2},
+	[6] = {sheet=10, palette=2, onload=|stage|do
+		-- TODO load NPCs
+	end},
 	
 	-- cube-world side #1:
 	[7] = {sheet=9, palette=1, onload=|stage| do
-		-- can't make these until stage exists so ...
+		-- can't make these until stage exists so gotta make them onload
+		-- TODO class=Entrance and then I can populate .stage and I can store them as a table
 		Entrance{
 			stage = stage,
 			standPos = vec3(60, 33, 0),
@@ -335,6 +338,11 @@ local stageArgs = {
 			destPos = vec3(38, 1, 1),
 			viewAngle = 90,
 		}
+
+		-- TODO rest of locations.
+
+		-- TODO walk off edge of map to go to other sides ...
+		-- (area trigger?  Entrance with bounds?  add this to other maps too?)
 	end},	-- WoB side #1
 }
 loadStage = |index|do

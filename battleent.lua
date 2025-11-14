@@ -1138,10 +1138,7 @@ BattleEnt.update = |:| do
 			local getEnts = self.stage:entsAtPos(self.standPos:unpack())
 			if getEnts then
 				for _,ent in ipairs(getEnts) do
-					if ent.get then
-						self:resetSeq()
-						ent:get(self)
-					end
+					ent?:touch(self)
 				end
 			end
 		end

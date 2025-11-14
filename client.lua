@@ -567,9 +567,10 @@ trace('Skill subskill', args.subskill?.name)
 	end
 
 --[[ TODO pick up ... move-find ... always enabled?
+-- (note to self, this is done in battleent.lua)
 	local getEnt
 	for _,ent in ipairs(stage:entsAtPos(currentEnt.standPos:unpack())) do
-		if ent.get then
+		if ent.touch then
 			getEnt = true
 			break
 		end
@@ -579,9 +580,9 @@ trace('Skill subskill', args.subskill?.name)
 			text = 'Pick Up',
 			onSelect = ||do
 				for _,ent in ipairs(stage:entsAtPos(currentEnt.standPos:unpack())) do
-					if ent.get then
+					if ent.touch then
 						currentEnt.movesLeft = 0
-						ent:get(currentEnt)
+						ent:touch(currentEnt)
 					end
 				end
 			end,

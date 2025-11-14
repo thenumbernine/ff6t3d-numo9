@@ -37,7 +37,8 @@ end
 -- should this be walk-to-pickup
 -- or should this be act-to-pickup?
 -- atm it is walk-to-pickup, but that is un-FF for outside of battle ... 
-Treasure.get=|:,who|do
+Treasure.onAct=|:,who|do
+	who:resetSeq()
 	local gottext = table()
 	if #self.items > 0 then
 		gottext:insert(self.items:map(|item|item.name):concat', ')
