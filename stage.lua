@@ -194,22 +194,24 @@ Stage.floodFillTiles=|:, pos, bbox|do
 end
 
 -- TODO also build walk/jump map?  for battle move pathfinding later
-Stage.buildCanStand=|:|do
-	self.canStands = table()
+Stage.buildCanStands=|:|do
+	local canStands = table()
 	for k=0,self.size.z-1 do
 		for j=0,self.size.y-1 do
 			for i=0,self.size.x-1 do
 				local b = self:getBlock(i,j,k)
 				if self:canStand(i,j,k) then
-					self.canStands:insert(vec3(i,j,k))
+					canStands:insert(vec3(i,j,k))
 				end
 			end
 		end
 	end
-	trace('got', #self.canStands, 'canStands')
-	assert.gt(#self.canStands, 0, "TODO nowhere to stand, it'll crash")
+	trace('got', #canStands, 'canStands')
+	assert.gt(#canStands, 0, "TODO nowhere to stand, it'll crash")
+	return canStands
 end
 
+--[[
 Stage.buildHistogram=|:|do
 	local histogram = {}
 	for k=0,self.size.z-1 do
@@ -225,6 +227,7 @@ Stage.buildHistogram=|:|do
 		trace(' '..('0x%08x'):format(k)..' has '..histogram[k])
 	end
 end
+--]]
 
 -- expects integers
 -- TODO should I allow tiles above the top to be walkable?

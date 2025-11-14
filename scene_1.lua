@@ -4,10 +4,10 @@ do	-- TODO FILE SCOPE PLEASE
 
 -- only call after/within :start
 -- (so that stage is set)
-findPos = || do
+local findPos = |canStands| do
 	local stage = scene_1!.stage
 	for try=1,100 do
-		local x,y,z = stage.canStands:pickRandom():unpack()
+		local x,y,z = canStands:pickRandom():unpack()
 		if #stage:entsAtPos(x,y,z) == 0 then
 			return vec3(x,y,z)
 		end
@@ -19,7 +19,7 @@ local monsterCount = 5
 local treasureCount = 5
 local npcCount = 20
 
-local makeGoodNPC = |stage|do
+local makeGoodNPC = |stage, canStands|do
 	local npc
 	npc = BattleEnt(
 		table(
@@ -29,7 +29,7 @@ local makeGoodNPC = |stage|do
 
 				level = 20,
 				exp = table.sub(expForLevelUp, 1, 20):sum(),
-				standPos = findPos(),
+				standPos = findPos(canStands),
 				wanderIdle = true,
 				dirIndex = math.random(0, 3),
 				job = table.pickRandom(jobs),
@@ -54,11 +54,18 @@ scene_1.start = |:| do
 	--self.stage = loadStage(2)	-- orbonne
 	--self.stage = loadStage(3)	-- world
 	--self.stage = loadStage(4)	-- figaro castle library
-	--self.stage = loadStage(6)	-- narshe
+	self.stage = loadStage(6)	-- narshe
+	
+	-- this is for rnadom monster generation ... hmm ... 
+	-- ...
+	-- how to do random monters on the world map?
+	local canStands = self.stage:buildCanStands()
 	--self.drawBackground = self.drawBackground_black
 	self.drawBackground = self.drawBackground_sky
-	-- [[ world map
+	--[[ world map
 	self.stage = loadStage(5)
+	-- don't buildCanStands here
+	-- insetad just make a grid of them. much faster. 
 	HD2DFlags=0
 	--]]
 
@@ -99,7 +106,7 @@ scene_1.start = |:| do
 					level = 20,
 					exp = table.sub(expForLevelUp, 1, 20):sum(),
 
-					standPos = findPos(),
+					standPos = findPos(canStands),
 					dirIndex = math.random(0, 3),
 					army = Army{
 						affiliation = 'evil'..math.random(4),
@@ -118,15 +125,17 @@ scene_1.start = |:| do
 	for i=1,treasureCount do
 		local e = Treasure{
 			stage = self.stage,
-			standPos = findPos(),
+			standPos = findPos(canStands),
 			gold = math.random(100) + 10,
 			items = {table.pickRandom(items)},
 		}
 	end
 
 	for i=1,npcCount do
-		makeGoodNPC(self.stage)
+		makeGoodNPC(self.stage, canStands)
 	end
+
+	self.canStands = canStands
 end
 
 scene_1.startClient = |:, client, loaded| do
@@ -140,7 +149,7 @@ scene_1.startClient = |:, client, loaded| do
 		--client.player:addItems(range(20):mapi(|| table.pickRandom(items)))
 		client.player:addItems(items)
 
-		local npc = makeGoodNPC(self.stage)
+		local npc = makeGoodNPC(self.stage, self.canStands)
 		client.army:mergeArmy(npc.army)
 		assert.eq(npc, npc.army.leader)
 	end
