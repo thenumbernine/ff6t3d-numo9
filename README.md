@@ -84,6 +84,15 @@ either that or should I give all voxelmaps this flag, for which sides to occlude
 5 = world of balance cube-world map (goes with sheet #9 and palette #1)
 6 = narshe, lower, outside.
 
+7-12 = world of balance faces as 144x144x1 voxelmaps, because i'm too lazy to implement walking on walls.
+	they all go with sheet #9 and palette #1
+7 = start side
+8 = east of it
+9 = west of it (where I put vector)
+10 = all ocean, back of the world
+11 = all ocean north pole
+12 = all ocean south pole
+
 # data blobs
 
 Adding the monster database increased the langfix parser load time from 10s to 30s.
