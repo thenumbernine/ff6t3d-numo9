@@ -33,10 +33,6 @@ Treasure.removeItem = |:,item|do
 end
 --]]
 
--- TODO
--- should this be walk-to-pickup
--- or should this be act-to-pickup?
--- atm it is walk-to-pickup, but that is un-FF for outside of battle ... 
 Treasure.onAct=|:,who|do
 	who:resetSeq()
 	local gottext = table()
