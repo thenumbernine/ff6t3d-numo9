@@ -141,51 +141,6 @@ end
 
 
 
--- index these by stage-index
--- allocate them upon request and free them when all client-players have left
--- TODO make this 'maps' , and make cached 'mapArgs' that has stage, sheet, and palette, so you can switch them, like the original game.
--- then again, maybe I only ever want this 1:1 stages to maps to palettes to sheets
--- and then I can add extra vars for changing palettes etc later
-stages = table()
-local stageArgs = {
-	[5] = {sheet=9, palette=1, onload=|stage| do
--- TODO TODO TODO
--- onload here is temporary
--- instead to be truly multiplayer, I can't rotate the world stage...
--- I could make one world per cube side
--- or I could change the up-direction (that'd require a lot of underlying monkeying around)
-		-- world of balance as a cube (needs the lightmap to step back a bit)
-		-- so i could rotate the voxelmap model and then rotate the stand direction and rotate the surfaces or...
-		-- ... or just rotate the voxels inside
-		-- rot ident = north side
-		-- rot X = idk which longitude side
-		-- rot Z X = vector side
-		-- rot Z(2) X = veldt side
-		-- rot Z(3) X = west / dragon side
-		stage:rotateVoxelsZ()	-- why doesn't Z(3) do the same as Z three times?
-		stage:rotateVoxelsZ()
-		stage:rotateVoxelsZ()
-		stage:rotateVoxelsX()
-	end},
-	[6] = {sheet=10, palette=2},
-	[7] = {sheet=9, palette=1},	-- WoB side #1
-}
-local loadStage = |index|do
-	if stages[index] then return stages[index] end
-	local args = table(stageArgs[index] or {}, {index=index}):setmetatable(nil)
-	local onload = args.onload
-	args.onload = nil
-	stage = Stage(args)
-	onload?(stage)
-	stages[index] = stage
-	return stage
-end
-local unloadStage = |index|do
-	-- TODO don't do this if there are players active?
-	-- or dont have this function? and only auto-unload when no players are active?
-	stages[index] = nil
-end
-
 --#include autotile.lua
 --#include defs.lua
 --#include anim.lua
@@ -226,13 +181,6 @@ game = {
 }
 
 battles = table()
-
--- TODO game holds multipel stages? idk how should server setup work?
--- then scene:start should be per-client ... i.e. use startClient more
---scene = scene_1		-- mess around thamasa
---scene = scene_2			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
-scene = scene_3			-- WoB flat side outside Narshe 
-scene:start()
 
 clients={}	-- key = connID
 onconnect=|connID|do
@@ -342,20 +290,73 @@ update=||do
 	end
 end
 
-local _9patch = |x,y,w,h, ul, u, c|
-	-- corners
-	x == 0 and y == 0 and ul
-	or x == w-1 and y == 0 and ul | (2 << 13)
-	or x == w-1 and y == h-1 and ul | (4 << 13)
-	or x == 0 and y == h-1 and ul | (6 << 13)
-	-- edges
-	or y == 0 and u
-	or x == w-1 and u | (2 << 13)
-	or y == h-1 and u | (4 << 13)
-	or x == 0 and u | (6 << 13)
-	-- center
-	or c
 
-numo9_brushes = {
-	|x,y,w,h| _9patch(x,y,w,h, 384, 385, 386),	-- for sheet 8...
+-- index these by stage-index
+-- allocate them upon request and free them when all client-players have left
+-- TODO make this 'maps' , and make cached 'mapArgs' that has stage, sheet, and palette, so you can switch them, like the original game.
+-- then again, maybe I only ever want this 1:1 stages to maps to palettes to sheets
+-- and then I can add extra vars for changing palettes etc later
+stages = table()
+local stageArgs = {
+	-- cube-world:
+	[5] = {sheet=9, palette=1, onload=|stage| do
+-- TODO TODO TODO
+-- onload here is temporary
+-- instead to be truly multiplayer, I can't rotate the world stage...
+-- I could make one world per cube side
+-- or I could change the up-direction (that'd require a lot of underlying monkeying around)
+		-- world of balance as a cube (needs the lightmap to step back a bit)
+		-- so i could rotate the voxelmap model and then rotate the stand direction and rotate the surfaces or...
+		-- ... or just rotate the voxels inside
+		-- rot ident = north side
+		-- rot X = idk which longitude side
+		-- rot Z X = vector side
+		-- rot Z(2) X = veldt side
+		-- rot Z(3) X = west / dragon side
+		error"don't use the cube world"
+		stage:rotateVoxelsZ()	-- why doesn't Z(3) do the same as Z three times?
+		stage:rotateVoxelsZ()
+		stage:rotateVoxelsZ()
+		stage:rotateVoxelsX()
+	end},
+	
+	-- narshe:
+	[6] = {sheet=10, palette=2},
+	
+	-- cube-world side #1:
+	[7] = {sheet=9, palette=1, onload=|stage| do
+		-- can't make these until stage exists so ...
+		Entrance{
+			stage = stage,
+			standPos = vec3(60, 33, 0),
+			destStageIndex = 6,
+			--destPos = vec3(1,1,1),
+			--destPos = vec3(0x26, 0, 0),
+			destPos = vec3(38, 1, 1),
+			viewAngle = 90,
+		}
+	end},	-- WoB side #1
 }
+loadStage = |index|do
+	if stages[index] then return stages[index] end
+	local args = table(stageArgs[index] or {}, {index=index}):setmetatable(nil)
+	local onload = args.onload
+	args.onload = nil
+	stage = Stage(args)
+	onload?(stage)
+	stages[index] = stage
+	return stage
+end
+unloadStage = |index|do
+	-- TODO don't do this if there are players active?
+	-- or dont have this function? and only auto-unload when no players are active?
+	stages[index] = nil
+end
+
+
+-- TODO game holds multipel stages? idk how should server setup work?
+-- then scene:start should be per-client ... i.e. use startClient more
+--scene = scene_1		-- mess around thamasa
+--scene = scene_2			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
+scene = scene_3			-- WoB flat side outside Narshe 
+scene:start()

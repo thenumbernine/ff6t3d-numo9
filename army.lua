@@ -113,3 +113,17 @@ Army.isFriends = |:, otherArmy| do
 	if self.affiliation ~= otherArmy?.affiliation then return false end
 	return true
 end
+
+Army.moveToStage = |:, destStage, destStandPos| do
+trace('Army.moveToStage', destStandPos)
+	for _,ent in ipairs(self.ents) do
+		ent.stage.ents:removeObject(ent)
+		destStage.ents:insertUnique(ent)
+		ent.stage = destStage
+		-- might complain if it's a bad tile so...
+		ent.standPos:set(destStandPos:unpack())
+		ent.pos:set((destStandPos + vec3(.5, .5, 1)):unpack())
+		ent:setStandPos(destStandPos:unpack())
+trace('relocated ent to stage', destStage.index, 'standPos', ent.standPos)
+	end
+end

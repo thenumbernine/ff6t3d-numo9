@@ -544,3 +544,36 @@ PointLight.sideTransform = |:, lightIndex| do
 		matrot(-math.rad(180), 1, 0, 0, viewMatrixIndex)
 	end
 end
+
+Entrance = Entity:subclass()
+Entrance.init = |:,args|do
+	Entrance.super.init(self, args)
+	self.destStageIndex = args!.destStageIndex
+	self.destPos = args!.destPos:clone()
+	self.viewAngle = args.viewAngle
+end
+Entrance.solid = false
+Entrance.canBattle = false
+
+Entrance.draw = || nil
+
+-- how about .touch instead?
+Entrance.get = |:,who|do
+	-- only operate on human players
+	local army = who.army
+	if not army then return end
+	if not army then return end
+	local client = army.client
+	if not client then return end
+
+	local newStage = loadStage(self.destStageIndex)
+	army:moveToStage(
+		newStage,
+		self!.destPos
+	)
+	
+	if self.viewAngle then
+		client.view.angle = self.viewAngle
+		client.view.destAngle = self.viewAngle
+	end
+end

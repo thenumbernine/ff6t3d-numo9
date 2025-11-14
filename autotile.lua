@@ -117,3 +117,25 @@ numo9_autotile = {
 		tinv = autotile_sheet9_forest_sides4bit_inv,
 	},
 }
+
+
+
+
+
+local _9patch = |x,y,w,h, ul, u, c|
+	-- corners
+	x == 0 and y == 0 and ul
+	or x == w-1 and y == 0 and ul | (2 << 13)
+	or x == w-1 and y == h-1 and ul | (4 << 13)
+	or x == 0 and y == h-1 and ul | (6 << 13)
+	-- edges
+	or y == 0 and u
+	or x == w-1 and u | (2 << 13)
+	or y == h-1 and u | (4 << 13)
+	or x == 0 and u | (6 << 13)
+	-- center
+	or c
+
+numo9_brushes = {
+	|x,y,w,h| _9patch(x,y,w,h, 384, 385, 386),	-- for sheet 8...
+}

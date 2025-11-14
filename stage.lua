@@ -85,7 +85,7 @@ Stage.init = |:, args| do
 	self.sheet = args.sheet or 8
 	self.palette = args.palette or 0
 
-	self.ents = table()
+	self.ents = table(args.ents)
 	self.particles = Particles()
 end
 

@@ -44,6 +44,9 @@ do
 		client.canControlLeader = true
 		client.useSunlight = true
 
+		client.view.angle = 270
+		client.view.destAngle = 270
+
 		-- new game?
 		if not loaded then
 			client.player:addItems(items)
