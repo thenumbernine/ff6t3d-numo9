@@ -109,6 +109,10 @@ List of blobs is in `scripts/getblobs.rua`
 - rebuilds the `voxelplanes.lua` file using the `regen-voxelplanes.rua` script (`.rua` is the lua-langfix extension).
 
 `the-world-is-cube/` = full of scripts for generating the cube-world based on the original 4k x 4k world.
+	- `build-tilemap.rua` = builds `wob-tilemap.png`
+	- `build-voxelmap.rua` = builds `wob-voxelmap.vox`
+	- `rotate-voxelmap.rua` = builds `wob-side1.vox` and `wob-npole.vox` from `wob-voxelmap.vox`
+		- then you have to copy `wob-side1.vox` to `voxelmap7.vox`
 
 [tile quantizer)[https://github.com/thenumbernine/quantize-tiles] = used by it and is useful.
 
