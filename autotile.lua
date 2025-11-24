@@ -18,7 +18,6 @@ local autotile_sheet9_sand_corners4bit = {
 	[14] = 0x108,	--    UR LL LR
 	[15] = 0x00c,	-- UL UR LL LR
 }
-local autotile_sheet9_sand_corners4bit_inv = buildAutotileInv(autotile_sheet9_sand_corners4bit)
 
 autotile_sheet9_field_corners4bit = {
 	[15] = 0x006,	-- UL UR LL LR
@@ -35,7 +34,6 @@ autotile_sheet9_field_corners4bit = {
 	[ 4] = 0x092,	--       LL
 	[ 8] = 0x086,	--          LR
 }
-local autotile_sheet9_field_corners4bit_inv = buildAutotileInv(autotile_sheet9_field_corners4bit)
 
 -- water
 autotile_sheet9_water_corners4bit = {
@@ -53,7 +51,6 @@ autotile_sheet9_water_corners4bit = {
 	[ 4] = 0x12,			--       LL
 	[ 8] = 0x16,			--          LR
 }
-local autotile_sheet9_water_corners4bit_inv = buildAutotileInv(autotile_sheet9_water_corners4bit)
 
 -- mountains
 -- mountain template is up, down, left, right
@@ -72,7 +69,6 @@ autotile_sheet9_mountains_sides4bit = {
 	[12] = 0x1c,	--     L D
 	-- any 3 sides is undefined
 }
-local autotile_sheet9_mountains_sides4bit_inv = buildAutotileInv(autotile_sheet9_mountains_sides4bit)
 
 -- forest - 4bit-side template ... has the opposite 3bit vs 1bit than mountains provided ...
 autotile_sheet9_forest_sides4bit = {
@@ -92,29 +88,23 @@ autotile_sheet9_forest_sides4bit = {
 	[12] = 0xc6,	--     L D
 	-- any 1 side is undefined
 }
-local autotile_sheet9_forest_sides4bit_inv = buildAutotileInv(autotile_sheet9_forest_sides4bit)
 
 
 numo9_autotile = {
 	AutotileCorners4bit{
 		t = autotile_sheet9_sand_corners4bit,
-		tinv = autotile_sheet9_sand_corners4bit_inv,
 	},
 	AutotileCorners4bit{
 		t = autotile_sheet9_field_corners4bit,
-		tinv = autotile_sheet9_field_corners4bit_inv,
 	},
 	AutotileCorners4bit{
 		t = autotile_sheet9_water_corners4bit,
-		tinv = autotile_sheet9_water_corners4bit_inv,
 	},
 	AutotileSides4bit{
 		t = autotile_sheet9_mountains_sides4bit,
-		tinv = autotile_sheet9_mountains_sides4bit_inv,
 	},
 	AutotileSides4bit{
 		t = autotile_sheet9_forest_sides4bit,
-		tinv = autotile_sheet9_forest_sides4bit_inv,
 	},
 }
 
