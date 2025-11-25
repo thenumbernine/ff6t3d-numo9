@@ -385,8 +385,9 @@ local stageArgs = {
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
 					loadStage(12),
-					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+					vec3(0, math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0)
 				)
+				ent.army:turnView(-1)
 			end
 		end,
 	},
@@ -415,8 +416,9 @@ local stageArgs = {
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
 					loadStage(12),
-					vec3(0, math.clamp(ent.standPos.x, 0, stage.size.x-1), 0)
+					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 				)
+				ent.army:turnView(2)
 			end
 		end,
 	},
@@ -444,8 +446,9 @@ local stageArgs = {
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
 					loadStage(12),
-					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+					vec3(stage.size.x-1, math.clamp(ent.standPos.x, 0, stage.size.x-1), 0)
 				)
+				ent.army:turnView(1)
 			end
 		end,
 	},
@@ -478,7 +481,7 @@ local stageArgs = {
 			end
 		end,
 	},
-	-- cube-world side #5
+	-- cube-world side #5 -- north pole
 	[11] = {
 		sheet=29,
 		palette=22,
@@ -509,7 +512,7 @@ local stageArgs = {
 			end
 		end,
 	},
-	-- cube-world side #6
+	-- cube-world side #6 -- south pole
 	[12] = {
 		sheet=29,
 		palette=22,
@@ -517,23 +520,27 @@ local stageArgs = {
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
 					loadStage(7),
-					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+					vec3(math.clamp(stage.size.y-1-ent.standPos.y, 0, stage.size.y-1), stage.size.x-1, 0)
 				)
+				ent.army:turnView(1)
 			elseif ent.standPos.x >= stage.size.x then
 				ent.army:moveToStage(
 					loadStage(9),
-					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+					vec3(math.clamp(ent.standPos.y, 0, stage.size.y-1), stage.size.y-1, 0)
 				)
+				ent.army:turnView(-1)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(8),
-					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+					loadStage(10),
+					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 				)
+				--ent.army:turnView(-1)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(10),
-					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+					loadStage(8),
+					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 				)
+				ent.army:turnView(2)
 			end
 		end,
 	},
