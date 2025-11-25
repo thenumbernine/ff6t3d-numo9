@@ -8,6 +8,6 @@
 -- editBrushmap.sheetBlobIndex = 8
 -- editMesh3D.sheetBlobIndex = 8
 -- editVoxelmap.sheetBlobIndex = 8
--- archive.paletteForSheet = {0,0,0,0,0, 0,0,0,0,1,  2,3,4,5,6, 7,8,9,10,11,  12,13,14,14,14, 14,14,14,22,  23}
+-- archive.paletteForSheet = {0,0,0,0,0, 0,0,0,0,1,  2,3,4,5,6, 7,8,9,10,11,  12,13,14,14,14, 14,14,14,14,22,  23}
 
 --#include main.lua
