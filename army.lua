@@ -126,4 +126,27 @@ trace('Army.moveToStage', destStandPos)
 		ent:setStandPos(destStandPos:unpack())
 trace('relocated ent to stage', destStage.index, 'standPos', ent.standPos)
 	end
+
+	local view = self?.client?.view
+	local clientEnt = self.currentEnt or self.leader
+	if view and clientEnt then
+		view.destCenter:set(clientEnt.pos)
+		view.center:set(view.destCenter)
+	end
+end
+
+-- weird one but useful with Stage and Entrance
+Army.turnView = |:, turnDirIndex| do
+trace('turning', turnDirIndex)
+	for _,ent in ipairs(self.ents) do
+		ent.dirIndex += turnDirIndex
+		ent.dirIndex %= 4
+	end
+	local view = self?.client?.view
+	if view then
+		view.angle += 90 * turnDirIndex
+		view.angle %= 360
+		view.destAngle += 90 * turnDirIndex
+		view.destAngle %= 360
+	end
 end

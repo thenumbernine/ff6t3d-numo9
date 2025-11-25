@@ -326,9 +326,21 @@ local stageArgs = {
 	end},
 
 	-- narshe:
-	[6] = {sheet=10, palette=2, onload=|stage|do
-		-- TODO load NPCs
-	end},
+	[6] = {
+		sheet=10,
+		palette=2,
+		--[[
+		onExitBorder = |stage, ent|do
+			ent.dirIndex += 2
+			ent.dirIndex &= 3
+			return Stage.onExitBorder(stage, ent)
+		end,
+		--]]
+		onExitTurnDirIndex = 2,
+		onload=|stage|do
+			-- TODO load NPCs
+		end,
+	},
 
 	-- cube-world WoB side #1:
 	[7] = {
@@ -343,8 +355,9 @@ local stageArgs = {
 				destStageIndex = 6,
 				--destPos = vec3(1,1,1),
 				--destPos = vec3(0x26, 0, 0),
-				destPos = vec3(38, 1, 1),
-				viewAngle = 90,
+				destPos = vec3(38, 0, 1),
+				--viewAngle = 90,
+				turnDirIndex = 2,
 			}
 
 			-- TODO rest of locations.
@@ -367,7 +380,7 @@ local stageArgs = {
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
 					loadStage(11),
-					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 				)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
@@ -396,8 +409,9 @@ local stageArgs = {
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
 					loadStage(11),
-					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+					vec3(0, math.clamp(ent.standPos.x, 0, stage.size.x-1), 0)
 				)
+				ent.army:turnView(1)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
 					loadStage(12),
@@ -424,8 +438,9 @@ local stageArgs = {
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
 					loadStage(11),
-					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0, 0)
 				)
+				ent.army:turnView(2)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
 					loadStage(12),
@@ -452,8 +467,9 @@ local stageArgs = {
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
 					loadStage(11),
-					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+					vec3(stage.size.x-1, math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0)
 				)
+				ent.army:turnView(-1)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
 					loadStage(12),
@@ -469,22 +485,25 @@ local stageArgs = {
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
-					loadStage(7),
-					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+					loadStage(8),
+					vec3(math.clamp(ent.standPos.y, 0, stage.size.y-1), 0, 0)
 				)
+				ent.army:turnView(-1)
 			elseif ent.standPos.x >= stage.size.x then
 				ent.army:moveToStage(
-					loadStage(9),
-					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+					loadStage(10),
+					vec3(math.clamp(stage.size.y-1-ent.standPos.y, 0, stage.size.y-1), 0, 0)
 				)
+				ent.army:turnView(1)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(8),
-					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+					loadStage(9),
+					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0, 0)
 				)
+				ent.army:turnView(2)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(10),
+					loadStage(7),
 					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
 				)
 			end

@@ -551,6 +551,7 @@ Entrance.init = |:,args|do
 	self.destStageIndex = args!.destStageIndex
 	self.destPos = args!.destPos:clone()
 	self.viewAngle = args.viewAngle
+	self.turnDirIndex = args.turnDirIndex
 end
 Entrance.solid = false
 Entrance.canBattle = false
@@ -565,15 +566,18 @@ Entrance.touch = |:,who|do
 	if not army then return end
 	local client = army.client
 	if not client then return end
+	local view = client.view
 
 	local newStage = loadStage(self.destStageIndex)
 	army:moveToStage(
 		newStage,
 		self!.destPos
 	)
-	
-	if self.viewAngle then
-		client.view.angle = self.viewAngle
-		client.view.destAngle = self.viewAngle
+
+	if self.turnDirIndex then
+		army:turnView(self.turnDirIndex)
+	elseif self.viewAngle then
+		view.angle = self.viewAngle
+		view.destAngle = self.viewAngle
 	end
 end
