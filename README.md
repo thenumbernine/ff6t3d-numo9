@@ -20,8 +20,8 @@ palette 1 is the world map palette (sheet #9).
 palette 2 is the palette for narshe (sheet #10)
 palettes 3-13 go with monster sheets #11-21
 palettes 14-21 go with battle animation sheets #22-28
-palette 22 goes with world map sheet #29 and tilemap #1
-palette 23 goes with world map sheet #30 and tilemap #2
+palette 22 goes with world map sheet #29 and tilemap #0
+palette 23 goes with world map sheet #30 and tilemap #1
 
 ## sheets
 
@@ -32,7 +32,7 @@ so there are 160 frames in a sprite sheet
 there are 4 chars per sprite sheet
 so there are 40 frames per char x 4 chars per sprite sheet
 
-sheet 8 is the tilemap sheet, goes with palette #0.
+sheet 8 is no longer used.  goes with palette #0.
 sheet 9 is the world tilesheet, goes with palette #1.
 sheet 10 is the narshe tilesheet, goes with palette #2
 
@@ -40,8 +40,8 @@ sheets 11-21 are monster sheets, goes with palettes 3-13.  TODO store tiles only
 
 sheets 22-28 are battle animation tile sheets, goes with palettes 14-21.  22-23 are 2bpp, 24-28 are 3bpp.  TODO bitplanes?
 
-sheet 29 goes with tilemap 1, which is the world map redone via ROM export.
-sheet 30 goes with tilemap 2, which is the world map redone via ROM export.
+sheet 29 goes with tilemap 0, which is the world map redone via ROM export.
+sheet 30 goes with tilemap 1, which is the world map redone via ROM export.
 
 ## voxelmaps:
 
@@ -121,7 +121,6 @@ List of blobs is in `scripts/getblobs.rua`
 - rebuilds the `voxelplanes.lua` file using the `regen-voxelplanes.rua` script (`.rua` is the lua-langfix extension).
 
 `the-world-is-cube/` = full of scripts for generating the cube-world based on the original 4k x 4k world.
-	- `build-tilemap.rua` = builds `wob-tilemap.png`
 	- `build-voxelmap.rua` = builds `wob-voxelmap.vox`
 	- `rotate-voxelmap.rua` = builds `voxelmap#.vox` for # from 7-12.  keeps them in cwd, so you have to copy them back.
 
@@ -216,5 +215,3 @@ TODO:
 pruning old data:
 - get rid of the procedural world, voxelmap #3? or nah, and build another game off this? or nah and do that in another repo?
 - get rid of the cube world for now.
-- get rid of tilemap0, replace with tilemaps 1 & 2 which are direct ROM rips
-- regen cube world sides based on the direct-rip ROM tilemap0

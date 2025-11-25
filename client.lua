@@ -1842,16 +1842,11 @@ Client.render = |:|do
 
 	poke(ramaddr'cullFace', 1)
 
-	--[[ floor?
-	tilemap(0, 0, 32, 32, 0, 0, 0, true, 8)
-	--]]
-	-- [[
 	if not hideVoxelMap then
 		poke(ramaddr'paletteBlobIndex', stage.palette)
 		voxelmap(stage.index, stage.sheet)
 		poke(ramaddr'paletteBlobIndex', 0)
 	end
-	--]]
 
 	poke(ramaddr'cullFace', 0)
 

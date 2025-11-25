@@ -282,7 +282,7 @@ update=||do
 				end
 			end
 		end
-		
+
 		-- TODO this per stage?
 		stage.particles:update()
 
@@ -319,12 +319,12 @@ local stageArgs = {
 		stage:rotateVoxelsZ()
 		stage:rotateVoxelsX()
 	end},
-	
+
 	-- narshe:
 	[6] = {sheet=10, palette=2, onload=|stage|do
 		-- TODO load NPCs
 	end},
-	
+
 	-- cube-world side #1:
 	[7] = {sheet=29, palette=22, onload=|stage| do
 		-- can't make these until stage exists so gotta make them onload
@@ -345,6 +345,11 @@ local stageArgs = {
 		-- (area trigger?  Entrance with bounds?  add this to other maps too?)
 	end},	-- WoB side #1
 	-- 8-12 are also sheet 29 palette 22
+	[8] = {sheet=29, palette=22},	-- cube-world side #2
+	[9] = {sheet=29, palette=22},	-- cube-world side #3
+	[10] = {sheet=29, palette=22},	-- cube-world side #4
+	[11] = {sheet=29, palette=22},	-- cube-world side #5
+	[12] = {sheet=29, palette=22},	-- cube-world side #6
 }
 loadStage = |index|do
 	if stages[index] then return stages[index] end
@@ -367,5 +372,5 @@ end
 -- then scene:start should be per-client ... i.e. use startClient more
 --scene = scene_1		-- mess around thamasa
 --scene = scene_2			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
-scene = scene_3			-- WoB flat side outside Narshe 
+scene = scene_3			-- WoB flat side outside Narshe
 scene:start()
