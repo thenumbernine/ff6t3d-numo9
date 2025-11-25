@@ -1,18 +1,21 @@
-	(TODO step 0: hack out the world map data from the ROM)
-1) get your copy of the world-of-balance map, should be 4k x 4k
-2) run it through https://github.com/thenumbernine/quantize-tiles
-3) build the atlas ... fingers crossed multi-texture-atlas or texture-atlas will not rearrange order if all tiles are the same
-	use this to keep tiles in order:
-	../../extra-scripts/multi-atlas.rua dir=wob sort=none
-	... then move ./wob/atlas to just ./atlas
-4.1) run ./savepal.rua to save the palette
-4.2) run ./build-tilemap.rua to convert wob/map.lua into a tilemap image usable in-game
-	I dont use this in the cart, but its good for faster read access by the voxelmap generator than a giant lua table.
-4.3) run ./build-voxelmap.rua to convert wob/map.lua into a voxelmap
-4.4) run ./rotate-voxelmap.rua to convert that into 6 copies of flat faces, because for now I'm too lazy to implement standing on arbitrary sides of blocks.
+in ff6lib ...
+- ff6lib/maps/map0.png to is the world of balance map, but I don't need this in its final form.
+- ff6lib/map1.png is WoR map.
+1) ff6lib/tilemap0.png is the tilemap of the world of balance map.
+	- copy this to ff6t3d/tilemap.png and to ff6t3d/the-world-is-cube/wob-tilemap.png
+1.1) ff6lib/tilemap1.png is the tilemap of the world of ruin
+	- copy this to ff6t3d/tilemap1.png
+2) ff6lib/maptiles16x16/world1.png is the sheet for tilemap #0
+	- copy this to ff6t3d/sheet29.png
+3) ff6lib/maptiles16x16/world2.png is the sheet for tilemap #1
+	- copy this to ff6t3d/sheet30.png
+4) ./savepal on sheet29.png to get palette22.png
+	- ./savepal on sheet30.png to get palette23.png
 
-now 
-- wob-palette.png is good for the palette
-- wob-tilemap.png is good for the tilemap
-- atlas/sheet.png is good for the tile sheet
-- world.vox is good for the world voxel map
+5) run `./build-voxelmap.rua` to convert `wob-tilemap.png` into `ff6lib/the-world-is-cube/wob-voxelmap.vox`
+	- then copy it to `ff6lib/voxelmap5.vox`
+	- then open it in the game and touch up the edges and save the cart
+	- then re-extract the cart, and copy `ff6lib/voxelmap6.vox` back `ff6lib/the-world-is-cube/wob-voxelmap.vox`
+6) run ./rotate-voxelmap.rua to convert that into 6 copies of flat faces, because for now I'm too lazy to implement standing on arbitrary sides of blocks.
+	- this creates `ff6t3d/the-world-is-cube/voxelmap7.vox` ... 7-12.
+	- then copy them back over `ff6t3d/voxelmap7.vox` thru 12.
