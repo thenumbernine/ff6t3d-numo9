@@ -1,4 +1,6 @@
 #!/usr/bin/env rua
+-- TODO DON'T USE THIS ANYMORE
+-- instead I have the proper wob map hacked out in ff6lib under maps/map0.png, with tilesheet&palete in maptiles16x16/world1.png
 
 local Image = require 'image'
 

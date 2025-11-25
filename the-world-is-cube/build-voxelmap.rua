@@ -8,7 +8,7 @@ local touv = |t| ((t&0x1f)>>1, ((t>>5)&0x1f)>>1)
 
 local Image = require 'image'
 
-local tilemap = Image'wob-tilemap.png'
+local tilemap = Image'wob-tilemap.png'	-- use ff6lib/maps/tilemap0.png for WoB
 local readTile = |srci,srcj| do
 	assert.le(0, srci)	assert.lt(srci, tilemap.width)
 	assert.le(0, srcj)	assert.lt(srcj, tilemap.height)
@@ -21,8 +21,14 @@ local dstVox = vector('uint32_t', size:volume() + 3)
 assert.eq(#dstVox, size:volume() + 3)	-- cuz i forget my ctor args
 dstVox.v[0], dstVox.v[1], dstVox.v[2] = size:unpack()
 local voxptr = dstVox.v + 3
--- init to zero, mesh 0 = cube, tile 0 = sea
+--[[ init to zero, mesh 0 = cube, tile 0 = sea
 ffi.fill(voxptr, ffi.sizeof'uint32_t' * size:volume())
+--]]
+-- [[ init to default value
+for i=0,size:volume()-1 do
+	voxptr[i] = 12
+end
+--]]
 
 -- ok now copy dif continent regions to dif sides
 for regionIndex,region in ipairs{

@@ -50,11 +50,11 @@ sheet 30 goes with tilemap 2, which is the world map redone via ROM export.
 2 = orbonne monestary but whoops I erased it so I gotta dig it out of github history
 3 = temp procedural world I made
 4 = figaro castle library
-5 = world of balance cube-world map (goes with sheet #9 and palette #1)
+5 = world of balance cube-world map, goes with sheet #29 and palette #22)
 6 = narshe, lower, outside.
 
 7-12 = world of balance faces as 144x144x1 voxelmaps, because i'm too lazy to implement walking on walls.
-	they all go with sheet #9 and palette #1
+	they all go with sheet #29 and palette #22
 7 = start side
 8 = east of it
 9 = west of it (where I put vector)

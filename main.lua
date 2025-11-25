@@ -326,7 +326,7 @@ local stageArgs = {
 	end},
 	
 	-- cube-world side #1:
-	[7] = {sheet=9, palette=1, onload=|stage| do
+	[7] = {sheet=29, palette=22, onload=|stage| do
 		-- can't make these until stage exists so gotta make them onload
 		-- TODO class=Entrance and then I can populate .stage and I can store them as a table
 		Entrance{
@@ -344,6 +344,7 @@ local stageArgs = {
 		-- TODO walk off edge of map to go to other sides ...
 		-- (area trigger?  Entrance with bounds?  add this to other maps too?)
 	end},	-- WoB side #1
+	-- 8-12 are also sheet 29 palette 22
 }
 loadStage = |index|do
 	if stages[index] then return stages[index] end
