@@ -23,22 +23,22 @@ palettes 14-21 go with battle animation sheets #22-28
 palette 22 goes with world map sheet #29 and tilemap #1
 palette 23 goes with world map sheet #30 and tilemap #2
 
-## sheets 
+## sheets
 
-sheets 0 - 7 is characters.
+sheets 0 - 7 is characters, goes with palette #0.
 char sprites are 24x16
 so there are 16 x 10 char sprites per sprite sheet
 so there are 160 frames in a sprite sheet
 there are 4 chars per sprite sheet
 so there are 40 frames per char x 4 chars per sprite sheet
 
-sheet 8 is the tilemap sheet.
-sheet 9 is the world tilesheet.
-sheet 10 is the narshe tilesheet.
+sheet 8 is the tilemap sheet, goes with palette #0.
+sheet 9 is the world tilesheet, goes with palette #1.
+sheet 10 is the narshe tilesheet, goes with palette #2
 
-sheets 11-21 are monster sheets.  TODO store tiles only, like battle anim.  TODO bitplanes.  TODO better palettes? 
+sheets 11-21 are monster sheets, goes with palettes 3-13.  TODO store tiles only, like battle anim.  TODO bitplanes.  TODO better palettes?
 
-sheets 22-28 are battle animation tile sheets.  22-23 are 2bpp, 24-28 are 3bpp.  TODO bitplanes?
+sheets 22-28 are battle animation tile sheets, goes with palettes 14-21.  22-23 are 2bpp, 24-28 are 3bpp.  TODO bitplanes?
 
 sheet 29 goes with tilemap 1, which is the world map redone via ROM export.
 sheet 30 goes with tilemap 2, which is the world map redone via ROM export.
