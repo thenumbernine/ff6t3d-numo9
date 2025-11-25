@@ -1755,32 +1755,14 @@ Client.update = |:|do
 
 	-- handle map transitions here
 	-- see if we walked outside the stage
-	if not ent.battle then
-		if not (stage.index == 5 or stage.index == 7) then
-			if ent.standPos.x < 0
-			or ent.standPos.y < 0
-			or ent.standPos.x >= stage.size.x
-			or ent.standPos.y >= stage.size.y
-			then
-trace('standPos', ent.standPos, 'leaving to world map')
-				--[[ cube world
-				local destStage = loadStage(5)
-				army:moveToStage(
-					destStage,
-					vec3(60, 34, 143)	-- one south of Narshe ... TODO store this somewhere while you're in the city
-				)
-				--]]
-				-- [[ flat world
-				local destStage = loadStage(7)
-				army:moveToStage(
-					destStage,
-					vec3(60, 34, 0)	-- one south of Narshe ... TODO store this somewhere while you're in the city
-				)
-				self.view.angle = 270
-				self.view.destAngle = 270
-				--]]
-			end
-		end
+	if not ent.battle
+	and stage.onExitBorder
+	and (ent.standPos.x < 0
+		or ent.standPos.y < 0
+		or ent.standPos.x >= stage.size.x
+		or ent.standPos.y >= stage.size.y
+	) then
+		stage:onExitBorder(ent)
 	end
 end
 

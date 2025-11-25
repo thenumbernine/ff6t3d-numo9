@@ -87,6 +87,29 @@ Stage.init = |:, args| do
 
 	self.ents = table(args.ents)
 	self.particles = Particles()
+	self.onExitBorder = args.onExitBorder
+	self.exitBorderDestStageIndex = args.exitBorderDestStageIndex
+	self.exitBorderDestPos = args.exitBorderDestPos
+end
+
+Stage.exitBorderDestStageIndex = 7
+Stage.exitBorderDestPos = vec3(60, 34, 0)		-- one south of Narshe ... TODO store this somewhere while you're in the city
+Stage.onExitBorder = |:,ent| do
+trace('standPos', ent.standPos, 'leaving to world map')
+	--[[ cube world
+	ent.army:moveToStage(
+		loadStage(5),
+		vec3(60, 34, 143)	-- one south of Narshe ... TODO store this somewhere while you're in the city
+	)
+	--]]
+	-- [[ flat world
+	ent.army:moveToStage(
+		loadStage(self.exitBorderDestStageIndex),
+		self.exitBorderDestPos
+	)
+	ent.army.client.view.angle = 270
+	ent.army.client.view.destAngle = 270
+	--]]
 end
 
 -- TODO defaults for oob blocks?

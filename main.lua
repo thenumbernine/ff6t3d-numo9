@@ -330,35 +330,199 @@ local stageArgs = {
 		-- TODO load NPCs
 	end},
 
-	-- cube-world side #1:
-	[7] = {sheet=29, palette=22, onload=|stage| do
-		-- can't make these until stage exists so gotta make them onload
-		-- TODO class=Entrance and then I can populate .stage and I can store them as a table
-		Entrance{
-			stage = stage,
-			standPos = vec3(60, 33, 0),
-			destStageIndex = 6,
-			--destPos = vec3(1,1,1),
-			--destPos = vec3(0x26, 0, 0),
-			destPos = vec3(38, 1, 1),
-			viewAngle = 90,
-		}
+	-- cube-world WoB side #1:
+	[7] = {
+		sheet=29,
+		palette=22,
+		onload=|stage| do
+			-- can't make these until stage exists so gotta make them onload
+			-- TODO class=Entrance and then I can populate .stage and I can store them as a table
+			Entrance{
+				stage = stage,
+				standPos = vec3(60, 33, 0),
+				destStageIndex = 6,
+				--destPos = vec3(1,1,1),
+				--destPos = vec3(0x26, 0, 0),
+				destPos = vec3(38, 1, 1),
+				viewAngle = 90,
+			}
 
-		-- TODO rest of locations.
+			-- TODO rest of locations.
 
-		-- TODO walk off edge of map to go to other sides ...
-		-- (area trigger?  Entrance with bounds?  add this to other maps too?)
-	end},	-- WoB side #1
+			-- TODO walk off edge of map to go to other sides ...
+			-- (area trigger?  Entrance with bounds?  add this to other maps too?)
+		end,
+		-- TODO all sides onExitBorder would be more concise if you had 2D<->3D mapping per-side somewhere ...
+		onExitBorder = |stage, ent|do	-- remap edges
+			if ent.standPos.x < 0 then
+				ent.army:moveToStage(
+					loadStage(8),
+					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+				)
+			elseif ent.standPos.x >= stage.size.x then
+				ent.army:moveToStage(
+					loadStage(10),
+					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+				)
+			elseif ent.standPos.y < 0 then
+				ent.army:moveToStage(
+					loadStage(11),
+					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+				)
+			elseif ent.standPos.y >= stage.size.y then
+				ent.army:moveToStage(
+					loadStage(12),
+					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+				)
+			end
+		end,
+	},
 	-- 8-12 are also sheet 29 palette 22
-	[8] = {sheet=29, palette=22},	-- cube-world side #2
-	[9] = {sheet=29, palette=22},	-- cube-world side #3
-	[10] = {sheet=29, palette=22},	-- cube-world side #4
-	[11] = {sheet=29, palette=22},	-- cube-world side #5
-	[12] = {sheet=29, palette=22},	-- cube-world side #6
+	-- cube-world side #2
+	[8] = {
+		sheet=29,
+		palette=22,
+		onExitBorder = |stage, ent|do	-- remap edges
+			if ent.standPos.x < 0 then
+				ent.army:moveToStage(
+					loadStage(9),
+					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+				)
+			elseif ent.standPos.x >= stage.size.x then
+				ent.army:moveToStage(
+					loadStage(7),
+					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+				)
+			elseif ent.standPos.y < 0 then
+				ent.army:moveToStage(
+					loadStage(11),
+					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+				)
+			elseif ent.standPos.y >= stage.size.y then
+				ent.army:moveToStage(
+					loadStage(12),
+					vec3(0, math.clamp(ent.standPos.x, 0, stage.size.x-1), 0)
+				)
+			end
+		end,
+	},
+	-- cube-world side #3
+	[9] = {
+		sheet=29,
+		palette=22,
+		onExitBorder = |stage, ent|do	-- remap edges
+			if ent.standPos.x < 0 then
+				ent.army:moveToStage(
+					loadStage(10),
+					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+				)
+			elseif ent.standPos.x >= stage.size.x then
+				ent.army:moveToStage(
+					loadStage(8),
+					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+				)
+			elseif ent.standPos.y < 0 then
+				ent.army:moveToStage(
+					loadStage(11),
+					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+				)
+			elseif ent.standPos.y >= stage.size.y then
+				ent.army:moveToStage(
+					loadStage(12),
+					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+				)
+			end
+		end,
+	},
+	-- cube-world side #4
+	[10] = {
+		sheet=29,
+		palette=22,
+		onExitBorder = |stage, ent|do	-- remap edges
+			if ent.standPos.x < 0 then
+				ent.army:moveToStage(
+					loadStage(7),
+					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+				)
+			elseif ent.standPos.x >= stage.size.x then
+				ent.army:moveToStage(
+					loadStage(9),
+					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+				)
+			elseif ent.standPos.y < 0 then
+				ent.army:moveToStage(
+					loadStage(11),
+					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+				)
+			elseif ent.standPos.y >= stage.size.y then
+				ent.army:moveToStage(
+					loadStage(12),
+					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+				)
+			end
+		end,
+	},
+	-- cube-world side #5
+	[11] = {
+		sheet=29,
+		palette=22,
+		onExitBorder = |stage, ent|do	-- remap edges
+			if ent.standPos.x < 0 then
+				ent.army:moveToStage(
+					loadStage(7),
+					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+				)
+			elseif ent.standPos.x >= stage.size.x then
+				ent.army:moveToStage(
+					loadStage(9),
+					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+				)
+			elseif ent.standPos.y < 0 then
+				ent.army:moveToStage(
+					loadStage(8),
+					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+				)
+			elseif ent.standPos.y >= stage.size.y then
+				ent.army:moveToStage(
+					loadStage(10),
+					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+				)
+			end
+		end,
+	},
+	-- cube-world side #6
+	[12] = {
+		sheet=29,
+		palette=22,
+		onExitBorder = |stage, ent|do	-- remap edges
+			if ent.standPos.x < 0 then
+				ent.army:moveToStage(
+					loadStage(7),
+					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+				)
+			elseif ent.standPos.x >= stage.size.x then
+				ent.army:moveToStage(
+					loadStage(9),
+					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+				)
+			elseif ent.standPos.y < 0 then
+				ent.army:moveToStage(
+					loadStage(8),
+					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+				)
+			elseif ent.standPos.y >= stage.size.y then
+				ent.army:moveToStage(
+					loadStage(10),
+					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+				)
+			end
+		end,
+	},
 }
 loadStage = |index|do
 	if stages[index] then return stages[index] end
 	local args = table(stageArgs[index] or {}, {index=index}):setmetatable(nil)
+	-- take out 'onload' before passing to stage
 	local onload = args.onload
 	args.onload = nil
 	stage = Stage(args)
