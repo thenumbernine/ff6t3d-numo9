@@ -420,7 +420,8 @@ Client.BattleWindow.init = |:, args| do
 end
 Client.BattleWindow.refresh = |:|do
 	local client = self.client
-	local currentEnt = client.army.currentEnt
+	local army = client.army
+	local currentEnt = army.currentEnt or army.leader	-- TODO on army init this is called when currentEnt doesn't yet exist
 	local stage = currentEnt.stage
 	local battle = client.army?.battle
 	local lines = table()

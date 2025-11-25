@@ -298,6 +298,11 @@ end
 -- and then I can add extra vars for changing palettes etc later
 stages = table()
 local stageArgs = {
+	--[0] = sabin's house, sheet 8, palette 0
+	--[1] = thamasa, sheet 8, palette 0
+	--[2] = orbonne, sheet 8, palette 0
+	--[3] = temp procedural world
+	--[4] = figaro castle library, sheet 8, palette 0
 	-- cube-world:
 	[5] = {sheet=9, palette=1, onload=|stage| do
 -- TODO TODO TODO
@@ -370,7 +375,7 @@ end
 
 -- TODO game holds multipel stages? idk how should server setup work?
 -- then scene:start should be per-client ... i.e. use startClient more
---scene = scene_1		-- mess around thamasa
+scene = scene_1				-- mess around thamasa
 --scene = scene_2			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
-scene = scene_3			-- WoB flat side outside Narshe
+--scene = scene_3			-- WoB flat side outside Narshe
 scene:start()

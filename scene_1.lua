@@ -52,10 +52,10 @@ scene_1.start = |:| do
 	--self.stage = loadStage(0)	-- sabin's house
 	--self.stage = loadStage(1)	-- thamasa
 	--self.stage = loadStage(2)	-- orbonne
-	--self.stage = loadStage(3)	-- world
+	--self.stage = loadStage(3)	-- temp procedural world
 	--self.stage = loadStage(4)	-- figaro castle library
-	--self.stage = loadStage(6)	-- narshe
-	self.stage = loadStage(7)	-- WoB first face - dragon continent
+	self.stage = loadStage(6)	-- narshe
+	--self.stage = loadStage(7)	-- WoB first face - dragon continent
 
 	-- this is for rnadom monster generation ... hmm ... 
 	-- ...

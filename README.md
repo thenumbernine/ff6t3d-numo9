@@ -16,7 +16,7 @@
 ## palettes
 
 palette 0 is just a mismash of character and thatch roof cottage stage palettes.
-palette 1 is the world map palette (sheet #9).
+palette 1 TODO DELETEME is the old quantized world map palette (sheet #9).
 palette 2 is the palette for narshe (sheet #10)
 palettes 3-13 go with monster sheets #11-21
 palettes 14-21 go with battle animation sheets #22-28
@@ -32,8 +32,8 @@ so there are 160 frames in a sprite sheet
 there are 4 chars per sprite sheet
 so there are 40 frames per char x 4 chars per sprite sheet
 
-sheet 8 is no longer used.  goes with palette #0.
-sheet 9 is the world tilesheet, goes with palette #1.
+sheet 8 is the tilemap sheet.  goes with palette #0.
+sheet 9 TODO DELETEME is the old quantized world tilesheet which is no longer used, goes with palette #1.
 sheet 10 is the narshe tilesheet, goes with palette #2
 
 sheets 11-21 are monster sheets, goes with palettes 3-13.  TODO store tiles only, like battle anim.  TODO bitplanes.  TODO better palettes?
@@ -45,9 +45,9 @@ sheet 30 goes with tilemap 1, which is the world map redone via ROM export.
 
 ## voxelmaps:
 
-0 = sabin's house
-1 = thamasa
-2 = orbonne monestary but whoops I erased it so I gotta dig it out of github history
+0 = sabin's house (sheet #8, palette #0)
+1 = thamasa (sheet #8, palette #0)
+2 = orbonne monestary (sheet #8, palette #0
 3 = temp procedural world I made
 4 = figaro castle library
 5 = world of balance cube-world map, goes with sheet #29 and palette #22)

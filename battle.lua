@@ -631,7 +631,7 @@ args:
 	occludeEnemies
 	currentArmy
 --]]
-Battle.calcMovementTiles = |battle, args| do
+Battle.calcMovementTiles = |:, args| do
 	local stage = self.stage
 	local start = args!.start:clone()
 	local horz = args!.horz	-- horizontal movement
@@ -639,7 +639,7 @@ Battle.calcMovementTiles = |battle, args| do
 	local occludeEnemies = args.occludeEnemies
 	local currentArmy = args.currentArmy
 
-	local armies = battle!.armies
+	local armies = self!.armies
 
 	-- now ... how to determine movement ...
 
@@ -755,14 +755,14 @@ args:
 	armies
 	entsToIgnore
 --]]
-Battle.calcTargettingTiles = |battle, args|do
+Battle.calcTargettingTiles = |:, args|do
 	local stage = self.stage
 	local start = args!.start
 	local horz = args!.horz
 	local vert = args!.vert
 	local entsToIgnore = args.entsToIgnore
 
-	local armies = battle!.armies
+	local armies = self!.armies
 
 	local startX = math.floor(start.x)
 	local startY = math.floor(start.y)
