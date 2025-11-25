@@ -103,6 +103,7 @@ rotateVoxelsZ = |amount|do
 	for k=0,size.x-1 do
 		for i1=0,math.ceil(size.x/2)-1 do
 			for j1=0,math.ceil(size.y/2)-1 do
+				-- TODO repeat the index permutation by `amount`
 				local i2, j2 = size.x-1-j1, i1
 				local i3, j3 = size.x-1-j2, i2
 				local i4, j4 = size.x-1-j3, i3
@@ -124,6 +125,7 @@ rotateVoxelsX = |amount|do
 	for i=0,size.x-1 do
 		for j1=0,math.ceil(size.y/2)-1 do
 			for k1=0,math.ceil(size.z/2)-1 do
+				-- TODO repeat the index permutation by `amount`
 				local j2, k2 = size.y-1-k1, j1
 				local j3, k3 = size.y-1-k2, j2
 				local j4, k4 = size.y-1-k3, j3
@@ -140,6 +142,29 @@ rotateVoxelsX = |amount|do
 	end
 end
 
+rotateVoxelsY = |amount|do
+	assert.eq(size.x, size.z, "you can't rotate on y axis unless size x and z match")
+	for j=0,size.y-1 do
+		for k1=0,math.ceil(size.z/2)-1 do
+			for i1=0,math.ceil(size.x/2)-1 do
+				-- TODO repeat the index permutation by `amount`
+				local k2, i2 = size.z-1-i1, k1
+				local k3, i3 = size.z-1-i2, k2
+				local k4, i4 = size.z-1-i3, k3
+				local v1 = vget(i1, j, k1)
+				local v2 = vget(i2, j, k2)
+				local v3 = vget(i3, j, k3)
+				local v4 = vget(i4, j, k4)
+				vset(i1, j, k1, voxelRotate(v4, 1, amount))
+				vset(i2, j, k2, voxelRotate(v1, 1, amount))
+				vset(i3, j, k3, voxelRotate(v2, 1, amount))
+				vset(i4, j, k4, voxelRotate(v3, 1, amount))
+			end
+		end
+	end
+end
+
+
 -- save the top face
 saveFace=|fn|do
 	local facev = ffi.new('uint32_t[?]', 3 + size.x * size.y)
@@ -152,11 +177,20 @@ saveFace=|fn|do
 	path(fn):write(ffi.string(facev, ffi.sizeof(facev)))
 end
 
-saveFace'wob-npole.vox'
+saveFace'voxelmap11.vox'	-- north pole is #11
 
--- this will put the start map on top
-rotateVoxelsZ()
-rotateVoxelsZ()
-rotateVoxelsZ()
 rotateVoxelsX()
-saveFace'wob-side1.vox'
+saveFace'voxelmap10.vox'	-- equator side #1 is #10
+
+rotateVoxelsY()
+saveFace'voxelmap7.vox'		-- equator side #2 is #7 - start map
+
+rotateVoxelsY()
+saveFace'voxelmap8.vox'		-- equator side #3 is #8
+
+rotateVoxelsY()
+saveFace'voxelmap9.vox'		-- equator side #4 is #9
+
+rotateVoxelsY()
+rotateVoxelsX()
+saveFace'voxelmap12.vox'	-- south pole is #12

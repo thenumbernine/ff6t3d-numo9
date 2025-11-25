@@ -20,8 +20,8 @@ palette 1 is the world map palette (sheet #9).
 palette 2 is the palette for narshe (sheet #10)
 palettes 3-13 go with monster sheets #11-21
 palettes 14-21 go with battle animation sheets #22-28
-palette 22 goes with world map sheet #29
-palette 23 goes with world map sheet #30
+palette 22 goes with world map sheet #29 and tilemap #1
+palette 23 goes with world map sheet #30 and tilemap #2
 
 ## sheets 
 
@@ -40,8 +40,33 @@ sheets 11-21 are monster sheets.  TODO store tiles only, like battle anim.  TODO
 
 sheets 22-28 are battle animation tile sheets.  22-23 are 2bpp, 24-28 are 3bpp.  TODO bitplanes?
 
-sheet 29 goes with tilemap1.png, which is the world map redone via ROM export.
-sheet 30 goes with tilemap2.png, which is the world map redone via ROM export.
+sheet 29 goes with tilemap 1, which is the world map redone via ROM export.
+sheet 30 goes with tilemap 2, which is the world map redone via ROM export.
+
+## voxelmaps:
+
+0 = sabin's house
+1 = thamasa
+2 = orbonne monestary but whoops I erased it so I gotta dig it out of github history
+3 = temp procedural world I made
+4 = figaro castle library
+5 = world of balance cube-world map (goes with sheet #9 and palette #1)
+6 = narshe, lower, outside.
+
+7-12 = world of balance faces as 144x144x1 voxelmaps, because i'm too lazy to implement walking on walls.
+	they all go with sheet #9 and palette #1
+7 = start side
+8 = east of it
+9 = west of it (where I put vector)
+10 = all ocean, back of the world
+11 = all ocean north pole
+12 = all ocean south pole
+
+## tilemaps:
+
+0 = WoB from tile quantization of an uploaded map, goes with ... I forget which sheet and which palette ... sheet 8 and palette 0?
+1 = WoB rip from game, goes with sheet 29 and palette 22
+2 = WoR rip from game, goes with sheet 30 and palette 23
 
 ## meshes:
 
@@ -80,25 +105,6 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 maybe make a ... cube like 0 except with no z- face.  great for optimizing bottom-borders where you never plan to see the bottom.
 either that or should I give all voxelmaps this flag, for which sides to occlude?
 
-## voxelmaps:
-
-0 = sabin's house
-1 = thamasa
-2 = orbonne monestary but whoops I erased it so I gotta dig it out of github history
-3 = temp procedural world I made
-4 = figaro castle library
-5 = world of balance cube-world map (goes with sheet #9 and palette #1)
-6 = narshe, lower, outside.
-
-7-12 = world of balance faces as 144x144x1 voxelmaps, because i'm too lazy to implement walking on walls.
-	they all go with sheet #9 and palette #1
-7 = start side
-8 = east of it
-9 = west of it (where I put vector)
-10 = all ocean, back of the world
-11 = all ocean north pole
-12 = all ocean south pole
-
 # data blobs
 
 Adding the monster database increased the langfix parser load time from 10s to 30s.
@@ -117,8 +123,7 @@ List of blobs is in `scripts/getblobs.rua`
 `the-world-is-cube/` = full of scripts for generating the cube-world based on the original 4k x 4k world.
 	- `build-tilemap.rua` = builds `wob-tilemap.png`
 	- `build-voxelmap.rua` = builds `wob-voxelmap.vox`
-	- `rotate-voxelmap.rua` = builds `wob-side1.vox` and `wob-npole.vox` from `wob-voxelmap.vox`
-		- then you have to copy `wob-side1.vox` to `voxelmap7.vox`
+	- `rotate-voxelmap.rua` = builds `voxelmap#.vox` for # from 7-12.  keeps them in cwd, so you have to copy them back.
 
 [tile quantizer)[https://github.com/thenumbernine/quantize-tiles] = used by it and is useful.
 
@@ -206,3 +211,10 @@ TODO:
 - ok this is a mess:
 	- client vs player
 	- who holds stage?  client.stage, ent.stage, battle.stage ....
+
+
+pruning old data:
+- get rid of the procedural world, voxelmap #3? or nah, and build another game off this? or nah and do that in another repo?
+- get rid of the cube world for now.
+- get rid of tilemap0, replace with tilemaps 1 & 2 which are direct ROM rips
+- regen cube world sides based on the direct-rip ROM tilemap0
