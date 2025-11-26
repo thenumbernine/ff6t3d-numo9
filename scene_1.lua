@@ -49,13 +49,13 @@ scene_1.start = |:| do
 
 	-- TODO instead of a global, have main collect stages , create and destroy as clients request them.
 
-	--self.stage = loadStage(0)	-- sabin's house
-	--self.stage = loadStage(1)	-- thamasa
-	--self.stage = loadStage(2)	-- orbonne
-	--self.stage = loadStage(3)	-- temp procedural world
-	--self.stage = loadStage(4)	-- figaro castle library
-	self.stage = loadStage(6)	-- narshe
-	--self.stage = loadStage(7)	-- WoB first face - dragon continent
+	--self.stage = loadStage(stageIndexForName!["Sabin's House"])
+	--self.stage = loadStage(stageIndexForName!["Thamasa"])
+	--self.stage = loadStage(stageIndexForName!["Orbonne Monestary"])
+	--self.stage = loadStage(stageIndexForName!["Temp Procedural World"])
+	--self.stage = loadStage(stageIndexForName!["Figaro Castle Library"])
+	self.stage = loadStage(stageIndexForName!["Narshe"])
+	--self.stage = loadStage(stageIndexForName!["World of Balance Cube Side 1"])
 
 	-- this is for rnadom monster generation ... hmm ... 
 	-- ...
@@ -64,7 +64,7 @@ scene_1.start = |:| do
 	--self.drawBackground = self.drawBackground_black
 	self.drawBackground = self.drawBackground_sky
 	--[[ world map
-	self.stage = loadStage(5)
+	self.stage = loadStage(stageIndexForName!["World of Balance Cube"])
 	-- don't buildCanStands here
 	-- insetad just make a grid of them. much faster. 
 	HD2DFlags=0

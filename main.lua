@@ -298,246 +298,294 @@ end
 -- and then I can add extra vars for changing palettes etc later
 stages = table()
 local stageArgs = {
-	--[0] = sabin's house, sheet 8, palette 0
-	--[1] = thamasa, sheet 8, palette 0
-	--[2] = orbonne, sheet 8, palette 0
-	--[3] = temp procedural world
-	--[4] = figaro castle library, sheet 8, palette 0
-	-- cube-world:
-	[5] = {sheet=9, palette=1, onload=|stage| do
+	[0] = {
+		name = "Sabin's House",
+		sheet = 8,
+		palette = 0,
+		exitBorderDestStageIndex = "World of Balance Cube Side 1",	-- Entrance's map
+		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
+		exitBorderDestPos = vec3(54, 100, 0),	-- Entrance's standPos - 1
+	},
+	[1] = {
+		name = "Thamasa",
+		sheet = 8,
+		palette = 0,
+		exitBorderDestStageIndex = "World of Balance Cube Side 2",	-- Entrance's map
+		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
+		exitBorderDestPos = vec3(36, 127, 0),	-- Entrance's standPos - 1
+		onload=|stage|do
+			-- TODO load NPCs
+		end,
+	},
+	[2] = {
+		name = "Orbonne Monestary",
+		sheet = 8,
+		palette = 0,
+	},
+	[3] = {
+		name = "Temp Procedural World",
+		sheet = 8,
+		palette = 0,
+	},
+	[4] = {
+		name = "Figaro Castle Library",
+		sheet = 8,
+		palette = 0,
+		exitBorderDestStageIndex = "World of Balance Cube Side 1",	-- Entrance's map
+		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
+		exitBorderDestPos = vec3(80, 77, 0),	-- Entrance's standPos - 1
+	},
+	[5] = {
+		name = "World of Balance Cube",
+		sheet = 9,
+		palette = 1,
+		onload = |stage| do
 -- TODO TODO TODO
 -- onload here is temporary
 -- instead to be truly multiplayer, I can't rotate the world stage...
 -- I could make one world per cube side
 -- or I could change the up-direction (that'd require a lot of underlying monkeying around)
-		-- world of balance as a cube (needs the lightmap to step back a bit)
-		-- so i could rotate the voxelmap model and then rotate the stand direction and rotate the surfaces or...
-		-- ... or just rotate the voxels inside
-		-- rot ident = north side
-		-- rot X = idk which longitude side
-		-- rot Z X = vector side
-		-- rot Z(2) X = veldt side
-		-- rot Z(3) X = west / dragon side
-		error"don't use the cube world"
-		stage:rotateVoxelsZ()	-- why doesn't Z(3) do the same as Z three times?
-		stage:rotateVoxelsZ()
-		stage:rotateVoxelsZ()
-		stage:rotateVoxelsX()
-	end},
-
-	-- narshe:
-	[6] = {
-		sheet=10,
-		palette=2,
-		--[[
-		onExitBorder = |stage, ent|do
-			ent.dirIndex += 2
-			ent.dirIndex &= 3
-			return Stage.onExitBorder(stage, ent)
+			-- world of balance as a cube (needs the lightmap to step back a bit)
+			-- so i could rotate the voxelmap model and then rotate the stand direction and rotate the surfaces or...
+			-- ... or just rotate the voxels inside
+			-- rot ident = north side
+			-- rot X = idk which longitude side
+			-- rot Z X = vector side
+			-- rot Z(2) X = veldt side
+			-- rot Z(3) X = west / dragon side
+			error"don't use the cube world, use individual sides, until I get walking-on-walls implemented"
+			stage:rotateVoxelsZ()	-- why doesn't Z(3) do the same as Z three times?
+			stage:rotateVoxelsZ()
+			stage:rotateVoxelsZ()
+			stage:rotateVoxelsX()
 		end,
-		--]]
-		onExitTurnDirIndex = 2,
-		onload=|stage|do
+	},
+
+	[6] = {
+		name = "Narshe",
+		sheet = 10,
+		palette = 2,
+		exitBorderDestStageIndex = "World of Balance Cube Side 1",	-- Entrance's map
+		onExitTurnDirIndex = 2,						-- opposite of Entrance's turnDirIndex
+		exitBorderDestPos = vec3(60, 34, 0),		-- one south of Entrance's standPos ... TODO store this somewhere while you're in the city
+		onload = |stage|do
 			-- TODO load NPCs
 		end,
 	},
 
-	-- cube-world WoB side #1:
 	[7] = {
-		sheet=29,
-		palette=22,
-		onload=|stage| do
+		name = "World of Balance Cube Side 1",
+		sheet = 29,
+		palette = 22,
+		onload = |stage| do
 			-- can't make these until stage exists so gotta make them onload
 			-- TODO class=Entrance and then I can populate .stage and I can store them as a table
 			Entrance{
 				stage = stage,
 				standPos = vec3(60, 33, 0),
-				destStageIndex = 6,
-				--destPos = vec3(1,1,1),
-				--destPos = vec3(0x26, 0, 0),
+				destStageIndex = stageIndexForName!["Narshe"],
 				destPos = vec3(38, 0, 1),
-				--viewAngle = 90,
 				turnDirIndex = 2,
 			}
 
-			-- TODO rest of locations.
+			Entrance{
+				stage = stage,
+				standPos = vec3(54, 99, 0),
+				destStageIndex = stageIndexForName!["Sabin's House"],
+				destPos = vec3(7, 0, 1),
+				turnDirIndex = 2,
+			}
 
-			-- TODO walk off edge of map to go to other sides ...
-			-- (area trigger?  Entrance with bounds?  add this to other maps too?)
+			Entrance{
+				stage = stage,
+				standPos = vec3(80, 76, 0),
+				--size = vec3(2, 1, 1),	-- TODO
+				destStageIndex = stageIndexForName!["Figaro Castle Library"],
+				destPos = vec3(8, 0, 0),
+				turnDirIndex = 2,
+			}
 		end,
 		-- TODO all sides onExitBorder would be more concise if you had 2D<->3D mapping per-side somewhere ...
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
-					loadStage(8),
+					loadStage(stageIndexForName!["World of Balance Cube Side 2"]),
 					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 				)
 			elseif ent.standPos.x >= stage.size.x then
 				ent.army:moveToStage(
-					loadStage(10),
+					loadStage(stageIndexForName!["World of Balance Cube Side 4"]),
 					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 				)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(11),
+					loadStage(stageIndexForName!["World of Balance Cube Side North Pole"]),
 					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 				)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(12),
+					loadStage(stageIndexForName!["World of Balance Cube Side South Pole"]),
 					vec3(0, math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0)
 				)
 				ent.army:turnView(-1)
 			end
 		end,
 	},
-	-- 8-12 are also sheet 29 palette 22
-	-- cube-world side #2
 	[8] = {
-		sheet=29,
-		palette=22,
+		name = "World of Balance Cube Side 2",
+		sheet = 29,
+		palette = 22,
+		onload = |stage|do
+			Entrance{
+				stage = stage,
+				standPos = vec3(36, 128, 0),	-- where in the world map it is
+				destStageIndex = stageIndexForName!["Thamasa"],
+				destPos = vec3(24, 0, 3),		-- where it takes you to
+				turnDirIndex = 2,
+			}
+		end,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
-					loadStage(9),
+					loadStage(stageIndexForName!["World of Balance Cube Side 3"]),
 					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 				)
 			elseif ent.standPos.x >= stage.size.x then
 				ent.army:moveToStage(
-					loadStage(7),
+					loadStage(stageIndexForName!["World of Balance Cube Side 1"]),
 					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 				)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(11),
+					loadStage(stageIndexForName!["World of Balance Cube Side North Pole"]),
 					vec3(0, math.clamp(ent.standPos.x, 0, stage.size.x-1), 0)
 				)
 				ent.army:turnView(1)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(12),
+					loadStage(stageIndexForName!["World of Balance Cube Side South Pole"]),
 					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 				)
 				ent.army:turnView(2)
 			end
 		end,
 	},
-	-- cube-world side #3
 	[9] = {
-		sheet=29,
-		palette=22,
+		name = "World of Balance Cube Side 3",
+		sheet = 29,
+		palette = 22,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
-					loadStage(10),
+					loadStage(stageIndexForName!["World of Balance Cube Side 4"]),
 					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 				)
 			elseif ent.standPos.x >= stage.size.x then
 				ent.army:moveToStage(
-					loadStage(8),
+					loadStage(stageIndexForName!["World of Balance Cube Side 2"]),
 					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 				)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(11),
+					loadStage(stageIndexForName!["World of Balance Cube Side North Pole"]),
 					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0, 0)
 				)
 				ent.army:turnView(2)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(12),
+					loadStage(stageIndexForName!["World of Balance Cube Side South Pole"]),
 					vec3(stage.size.x-1, math.clamp(ent.standPos.x, 0, stage.size.x-1), 0)
 				)
 				ent.army:turnView(1)
 			end
 		end,
 	},
-	-- cube-world side #4
 	[10] = {
-		sheet=29,
-		palette=22,
+		name = "World of Balance Cube Side 4",
+		sheet = 29,
+		palette = 22,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
-					loadStage(7),
+					loadStage(stageIndexForName!["World of Balance Cube Side 1"]),
 					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 				)
 			elseif ent.standPos.x >= stage.size.x then
 				ent.army:moveToStage(
-					loadStage(9),
+					loadStage(stageIndexForName!["World of Balance Cube Side 3"]),
 					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 				)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(11),
+					loadStage(stageIndexForName!["World of Balance Cube Side North Pole"]),
 					vec3(stage.size.x-1, math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0)
 				)
 				ent.army:turnView(-1)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(12),
+					loadStage(stageIndexForName!["World of Balance Cube Side South Pole"]),
 					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
 				)
 			end
 		end,
 	},
-	-- cube-world side #5 -- north pole
 	[11] = {
-		sheet=29,
-		palette=22,
+		name = "World of Balance Cube North Pole",
+		sheet = 29,
+		palette = 22,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
-					loadStage(8),
+					loadStage(stageIndexForName!["World of Balance Cube Side 2"]),
 					vec3(math.clamp(ent.standPos.y, 0, stage.size.y-1), 0, 0)
 				)
 				ent.army:turnView(-1)
 			elseif ent.standPos.x >= stage.size.x then
 				ent.army:moveToStage(
-					loadStage(10),
+					loadStage(stageIndexForName!["World of Balance Cube Side 4"]),
 					vec3(math.clamp(stage.size.y-1-ent.standPos.y, 0, stage.size.y-1), 0, 0)
 				)
 				ent.army:turnView(1)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(9),
+					loadStage(stageIndexForName!["World of Balance Cube Side 3"]),
 					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0, 0)
 				)
 				ent.army:turnView(2)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(7),
+					loadStage(stageIndexForName!["World of Balance Cube Side 1"]),
 					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
 				)
 			end
 		end,
 	},
-	-- cube-world side #6 -- south pole
 	[12] = {
-		sheet=29,
-		palette=22,
+		name = "World of Balance Cube South Pole",
+		sheet = 29,
+		palette = 22,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
-					loadStage(7),
+					loadStage(stageIndexForName!["World of Balance Cube Side 1"]),
 					vec3(math.clamp(stage.size.y-1-ent.standPos.y, 0, stage.size.y-1), stage.size.x-1, 0)
 				)
 				ent.army:turnView(1)
 			elseif ent.standPos.x >= stage.size.x then
 				ent.army:moveToStage(
-					loadStage(9),
+					loadStage(stageIndexForName!["World of Balance Cube Side 3"]),
 					vec3(math.clamp(ent.standPos.y, 0, stage.size.y-1), stage.size.y-1, 0)
 				)
 				ent.army:turnView(-1)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(10),
+					loadStage(stageIndexForName!["World of Balance Cube Side 4"]),
 					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 				)
 				--ent.army:turnView(-1)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(8),
+					loadStage(stageIndexForName!["World of Balance Cube Side 2"]),
 					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 				)
 				ent.army:turnView(2)
@@ -545,6 +593,17 @@ local stageArgs = {
 		end,
 	},
 }
+stageIndexForName = table.map(stageArgs, |arg,i| (i, arg!.name))
+
+-- [[ remap since I can't remap sooner due to chicken-and-the-egg problem
+for _,args in pairs(stageArgs) do
+	if args.exitBorderDestStageIndex then
+		args.exitBorderDestStageIndex = stageIndexForName![args.exitBorderDestStageIndex]
+	end
+end
+Stage.exitBorderDestStageIndex = stageIndexForName![Stage.exitBorderDestStageIndex]
+--]]
+
 loadStage = |index|do
 	if stages[index] then return stages[index] end
 	local args = table(stageArgs[index] or {}, {index=index}):setmetatable(nil)

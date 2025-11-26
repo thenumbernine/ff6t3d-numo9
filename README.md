@@ -202,11 +202,6 @@ TODO:
 - show hp / stats of current unit
 
 
-- no more stage global.  use scene.stage or stages.
-- no more scene global.  use client.scene ... or none at all?  scene only for scripted playback?
-- all entity ctors need a .stage arg now
-
-
 - ok this is a mess:
 	- client vs player
 	- who holds stage?  client.stage, ent.stage, battle.stage ....
@@ -215,3 +210,10 @@ TODO:
 pruning old data:
 - get rid of the procedural world, voxelmap #3? or nah, and build another game off this? or nah and do that in another repo?
 - get rid of the cube world for now.
+
+- trees now need to be double-sided because cull face
+
+- world map, mountains, water trees, in the vertical
+
+- change background upon stage change
+- make sure daylight vs torchlight setup changes upon stage change

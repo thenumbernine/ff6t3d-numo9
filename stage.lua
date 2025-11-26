@@ -93,23 +93,23 @@ Stage.init = |:, args| do
 	self.onExitTurnDirIndex = args.onExitTurnDirIndex
 end
 
-Stage.exitBorderDestStageIndex = 7
+--[[ cube world:
+Stage.exitBorderDestStageIndex = "World of Balance Cube"
+Stage.exitBorderDestPos = vec3(60, 34, 143)	-- one south of Narshe ... TODO store this somewhere while you're in the city
+--]]
+-- [[ flat world:
+Stage.exitBorderDestStageIndex = "World of Balance Cube Side 1"
 Stage.exitBorderDestPos = vec3(60, 34, 0)		-- one south of Narshe ... TODO store this somewhere while you're in the city
+--]]
+-- (exitBorderDestStageIndex is remapped to a number after sceneArgs init in main.lua)
+
 Stage.onExitBorder = |:,ent| do
 trace('standPos', ent.standPos, 'leaving to world map')
 	local army = ent.army
-	--[[ cube world
-	army:moveToStage(
-		loadStage(5),
-		vec3(60, 34, 143)	-- one south of Narshe ... TODO store this somewhere while you're in the city
-	)
-	--]]
-	-- [[ flat world
 	army:moveToStage(
 		loadStage(self.exitBorderDestStageIndex),
 		self.exitBorderDestPos
 	)
-	--]]
 
 	if self.onExitTurnDirIndex then
 		army:turnView(self.onExitTurnDirIndex)

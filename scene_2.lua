@@ -2,7 +2,7 @@ scene_2 = {}
 scene_2.start = |:|do
 	
 	-- TODO instead of a global, have main collect stages , create and destroy as clients request them.
-	self.stage = loadStage(4)		-- figaro castle library
+	self.stage = loadStage(stageIndexForName!["Figaro Castle Library"])		-- figaro castle library
 
 	-- insert some lights
 	local dist = .5	-- dist from wall
