@@ -206,18 +206,18 @@ for _,info in ipairs{
 		saveFace = |side| do
 			local size = cube.size
 			local facev = ffi.new('uint16_t[?]', size.x * size.y)
-			local img = require 'image'(256, 256, 3, 'uint8_t'):clear()
+			--local img = require 'image'(256, 256, 3, 'uint8_t'):clear()
 			for y=0,size.y-1 do
 				for x=0,size.x-1 do
 					-- cast will truncate, right? not clamp or anything stupid like float-to-int does?
 					-- just in case ...
 					local v = 0xFFFF & cube:get(x, y, size.z-1)
 					facev[x + size.x * y] = v
-					ffi.cast('uint16_t*', img.buffer + (3 * (x + 256 * y)))[0] = v
+					--ffi.cast('uint16_t*', img.buffer + (3 * (x + 256 * y)))[0] = v
 				end
 			end
 			assert(path(info.outfn:format(side)):write(ffi.string(facev, ffi.sizeof(facev))))
-			img:save('tilemap'..(2+side)..'.png')
+			--img:save('tilemap'..(2+side)..'.png')
 		end
 	end
 

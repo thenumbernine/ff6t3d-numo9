@@ -1968,13 +1968,8 @@ Client.render = |:|do
 		x = math.clamp(x, 0, 143)
 		y = math.clamp(y, 0, 143)
 		local worldSide = stage.index - 7
--- [[ as a binary blob
 		local addr = blobaddr('data', 25) + 2 * (x + 144 * (y + 144 * worldSide))
 		local v = peekw(addr)
---]]
---[[ as tilemaps
-		local v = tget(worldSide + 2, x, y)
---]]
 		local blocksChocobo = 0 ~= (v & 1)
 		local airshipCantLand = 0 ~= (v & 2)
 		local airshipShadow = (v >> 2) & 3
