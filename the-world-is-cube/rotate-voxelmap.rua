@@ -1,18 +1,11 @@
 #!/usr/bin/env rua
 require 'vec-ffi'
-local f = path'wob-voxelmap.vox'
-local d = assert(f:read())
-local cubev = ffi.cast('uint32_t*', d)
-local size = vec3i(cubev[0], cubev[1], cubev[2])
-assert.eq(size, vec3i(144, 144, 144))
 
 -- for each side, rotate
 -- and then spit out that side to a 144x144x1 voxelmap file
 -- and then save as a separate face
 
 
-local vget = |x,y,z| cubev[3 + x + size.x * (y + size.y * z)]
-local vset = |x,y,z,i|do cubev[3 + x + size.x * (y + size.y * z)] = i end
 
 -- (also in numo9/blob/voxelmap.lua tho its not used there)
 -- orientation rotations for the upper 6 rotation bits of the voxel
@@ -98,7 +91,25 @@ local voxelRotate = |vox, axis, amount| do
 	return (vox & ((1 << 26) - 1)) | (orientation << 26)
 end
 
-rotateVoxelsZ = |amount|do
+
+
+
+
+
+
+local VoxelMap = class()
+VoxelMap.init = |:,fn|do
+	local f = path(fn)
+	self.data = assert(f:read())
+	self.v = ffi.cast('uint32_t*', self.data)
+	self.size = vec3i(self.v[0], self.v[1], self.v[2])
+	assert.eq(self.size, vec3i(144, 144, 144))
+end
+VoxelMap.get = |:,x,y,z| self.v[3 + x + self.size.x * (y + self.size.y * z)]
+VoxelMap.set = |:,x,y,z,i|do self.v[3 + x + self.size.x * (y + self.size.y * z)] = i end
+
+VoxelMap.rotateVoxelsZ = |:,amount|do
+	local size = self.size
 	assert.eq(size.x, size.y, "you can't rotate on z axis unless size x and y match")
 	for k=0,size.x-1 do
 		for i1=0,math.ceil(size.x/2)-1 do
@@ -107,20 +118,21 @@ rotateVoxelsZ = |amount|do
 				local i2, j2 = size.x-1-j1, i1
 				local i3, j3 = size.x-1-j2, i2
 				local i4, j4 = size.x-1-j3, i3
-				local v1 = vget(i1, j1, k)
-				local v2 = vget(i2, j2, k)
-				local v3 = vget(i3, j3, k)
-				local v4 = vget(i4, j4, k)
-				vset(i1, j1, k, voxelRotate(v4, 2, amount))
-				vset(i2, j2, k, voxelRotate(v1, 2, amount))
-				vset(i3, j3, k, voxelRotate(v2, 2, amount))
-				vset(i4, j4, k, voxelRotate(v3, 2, amount))
+				local v1 = self:get(i1, j1, k)
+				local v2 = self:get(i2, j2, k)
+				local v3 = self:get(i3, j3, k)
+				local v4 = self:get(i4, j4, k)
+				self:set(i1, j1, k, voxelRotate(v4, 2, amount))
+				self:set(i2, j2, k, voxelRotate(v1, 2, amount))
+				self:set(i3, j3, k, voxelRotate(v2, 2, amount))
+				self:set(i4, j4, k, voxelRotate(v3, 2, amount))
 			end
 		end
 	end
 end
 
-rotateVoxelsX = |amount|do
+VoxelMap.rotateVoxelsX = |:,amount|do
+	local size = self.size
 	assert.eq(size.y, size.z, "you can't rotate on x axis unless size y and z match")
 	for i=0,size.x-1 do
 		for j1=0,math.ceil(size.y/2)-1 do
@@ -129,20 +141,21 @@ rotateVoxelsX = |amount|do
 				local j2, k2 = size.y-1-k1, j1
 				local j3, k3 = size.y-1-k2, j2
 				local j4, k4 = size.y-1-k3, j3
-				local v1 = vget(i, j1, k1)
-				local v2 = vget(i, j2, k2)
-				local v3 = vget(i, j3, k3)
-				local v4 = vget(i, j4, k4)
-				vset(i, j1, k1, voxelRotate(v4, 0, amount))
-				vset(i, j2, k2, voxelRotate(v1, 0, amount))
-				vset(i, j3, k3, voxelRotate(v2, 0, amount))
-				vset(i, j4, k4, voxelRotate(v3, 0, amount))
+				local v1 = self:get(i, j1, k1)
+				local v2 = self:get(i, j2, k2)
+				local v3 = self:get(i, j3, k3)
+				local v4 = self:get(i, j4, k4)
+				self:set(i, j1, k1, voxelRotate(v4, 0, amount))
+				self:set(i, j2, k2, voxelRotate(v1, 0, amount))
+				self:set(i, j3, k3, voxelRotate(v2, 0, amount))
+				self:set(i, j4, k4, voxelRotate(v3, 0, amount))
 			end
 		end
 	end
 end
 
-rotateVoxelsY = |amount|do
+VoxelMap.rotateVoxelsY = |:,amount|do
+	local size = self.size
 	assert.eq(size.x, size.z, "you can't rotate on y axis unless size x and z match")
 	for j=0,size.y-1 do
 		for k1=0,math.ceil(size.z/2)-1 do
@@ -151,46 +164,55 @@ rotateVoxelsY = |amount|do
 				local k2, i2 = size.z-1-i1, k1
 				local k3, i3 = size.z-1-i2, k2
 				local k4, i4 = size.z-1-i3, k3
-				local v1 = vget(i1, j, k1)
-				local v2 = vget(i2, j, k2)
-				local v3 = vget(i3, j, k3)
-				local v4 = vget(i4, j, k4)
-				vset(i1, j, k1, voxelRotate(v4, 1, amount))
-				vset(i2, j, k2, voxelRotate(v1, 1, amount))
-				vset(i3, j, k3, voxelRotate(v2, 1, amount))
-				vset(i4, j, k4, voxelRotate(v3, 1, amount))
+				local v1 = self:get(i1, j, k1)
+				local v2 = self:get(i2, j, k2)
+				local v3 = self:get(i3, j, k3)
+				local v4 = self:get(i4, j, k4)
+				self:set(i1, j, k1, voxelRotate(v4, 1, amount))
+				self:set(i2, j, k2, voxelRotate(v1, 1, amount))
+				self:set(i3, j, k3, voxelRotate(v2, 1, amount))
+				self:set(i4, j, k4, voxelRotate(v3, 1, amount))
 			end
 		end
 	end
 end
 
 
--- save the top face
-saveFace=|fn|do
-	local facev = ffi.new('uint32_t[?]', 3 + size.x * size.y)
-	facev[0], facev[1], facev[2] = size.x, size.y, 1
-	for y=0,size.y-1 do
-		for x=0,size.x-1 do
-			facev[3 + x + size.x * y] = vget(x, y, size.z-1)
+for _,info in ipairs{
+	{infn='wob-voxelmap.vox', outfn='voxelmap%d.vox'},
+	{infn='wob-voxelmaplayout.vox', outfn='voxelmap-layout%d.vox'},
+} do
+	local cube = VoxelMap(info.infn)
+	local size = cube.size
+	local v = cube.v
+
+	-- save the top face
+	saveFace=|fn|do
+		local facev = ffi.new('uint32_t[?]', 3 + size.x * size.y)
+		facev[0], facev[1], facev[2] = size.x, size.y, 1
+		for y=0,size.y-1 do
+			for x=0,size.x-1 do
+				facev[3 + x + size.x * y] = cube:get(x, y, size.z-1)
+			end
 		end
+		path(fn):write(ffi.string(facev, ffi.sizeof(facev)))
 	end
-	path(fn):write(ffi.string(facev, ffi.sizeof(facev)))
+
+	saveFace(info.outfn:format(11))	-- north pole is #11
+
+	cube:rotateVoxelsX()
+	saveFace(info.outfn:format(10))	-- equator side #1 is #10
+
+	cube:rotateVoxelsY()
+	saveFace(info.outfn:format(7))		-- equator side #2 is #7 - start map
+
+	cube:rotateVoxelsY()
+	saveFace(info.outfn:format(8))		-- equator side #3 is #8
+
+	cube:rotateVoxelsY()
+	saveFace(info.outfn:format(9))		-- equator side #4 is #9
+
+	cube:rotateVoxelsY()
+	cube:rotateVoxelsX()
+	saveFace(info.outfn:format(12))	-- south pole is #12
 end
-
-saveFace'voxelmap11.vox'	-- north pole is #11
-
-rotateVoxelsX()
-saveFace'voxelmap10.vox'	-- equator side #1 is #10
-
-rotateVoxelsY()
-saveFace'voxelmap7.vox'		-- equator side #2 is #7 - start map
-
-rotateVoxelsY()
-saveFace'voxelmap8.vox'		-- equator side #3 is #8
-
-rotateVoxelsY()
-saveFace'voxelmap9.vox'		-- equator side #4 is #9
-
-rotateVoxelsY()
-rotateVoxelsX()
-saveFace'voxelmap12.vox'	-- south pole is #12

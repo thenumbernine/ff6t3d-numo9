@@ -2,33 +2,46 @@
 local vector = require 'ffi.cpp.vector-lua'
 require 'vec-ffi'
 
-local uint16_t_p = ffi.typeof'uint16_t*'
-
 local touv = |t| ((t&0x1f)>>1, ((t>>5)&0x1f)>>1)
 
 local Image = require 'image'
 
-local tilemap = Image'wob-tilemap.png'	-- use ff6lib/maps/tilemap0.png for WoB
+local tilemap = Image'wob-tilemap.png'			-- use ff6lib/maps/tilemap0.png for WoB
+local tilepropmap = Image'wob-maplayout.png'	-- use ff6lib/maps/maplayout0.png for WoB
+
 local readTile = |srci,srcj| do
 	assert.le(0, srci)	assert.lt(srci, tilemap.width)
 	assert.le(0, srcj)	assert.lt(srcj, tilemap.height)
 	local srcptr = tilemap.buffer + 3 * (srci + tilemap.width * srcj)
-	return ffi.cast(uint16_t_p, srcptr)[0]
+	return ffi.cast('uint16_t*', srcptr)[0]
+end
+
+local readTileProps = |srci,srcj|do
+	assert.le(0, srci)	assert.lt(srci, tilemap.width)
+	assert.le(0, srcj)	assert.lt(srcj, tilemap.height)
+	local srcptr = tilemap.buffer + 3 * (srci + tilemap.width * srcj)
+	return ffi.cast('uint16_t*', srcptr)[0]
 end
 
 local size = vec3i(144, 144, 144)
+
+-- our voxelmap
 local dstVox = vector('uint32_t', size:volume() + 3)
 assert.eq(#dstVox, size:volume() + 3)	-- cuz i forget my ctor args
 dstVox.v[0], dstVox.v[1], dstVox.v[2] = size:unpack()
-local voxptr = dstVox.v + 3
 --[[ init to zero, mesh 0 = cube, tile 0 = sea
-ffi.fill(voxptr, ffi.sizeof'uint32_t' * size:volume())
+ffi.fill(dstVox.v+3, ffi.sizeof'uint32_t' * size:volume())
 --]]
 -- [[ init to default value
 for i=0,size:volume()-1 do
-	voxptr[i] = 12
+	dstVox.v[3+i] = 12	-- water
 end
 --]]
+
+-- our tile properties
+local dstTilePropsVox = vector('uint32_t', size:volume() + 3)
+dstTilePropsVox.v[0], dstTilePropsVox.v[1], dstTilePropsVox.v[2] = size:unpack()
+ffi.fill(dstTilePropsVox.v+3, ffi.sizeof'uint32_t' * size:volume())
 
 -- ok now copy dif continent regions to dif sides
 for regionIndex,region in ipairs{
@@ -88,18 +101,25 @@ for regionIndex,region in ipairs{
 		for i=0,region.w-1 do
 			local srci = i + region.x
 			local srcj = j + region.y
-			local srctile = readTile(srci, srcj)
 
 			local x,y,z, vox = region.dst(i,j, srci, srcj)
 			assert.le(0, x)	assert.lt(x, size.x)
 			assert.le(0, y)	assert.lt(y, size.y)
 			assert.le(0, z)	assert.lt(z, size.z)
+			local dstindex = 3 + x + size.x * (y + size.y * z)
 
+			local srctile = readTile(srci, srcj)
 			vox = vox or srctile | ((region.rot or 0) << 26)
+			dstVox.v[dstindex] = vox
 
-			voxptr[x + size.x * (y + size.y * z)] = vox
+			-- copy tile properties over
+			-- TODO gotta incorporate my manual hand-tuning here ...
+			-- TODO stretch to edges also ...
+			local srcTileProps = readTileProps(srci, srcj)
+			dstTilePropsVox.v[dstindex] = srcTileProps
 		end
 	end
 end
 
 path'wob-voxelmap.vox':write(dstVox:dataToStr())
+path'wob-voxelmaplayout.vox':write(dstTilePropsVox:dataToStr())
