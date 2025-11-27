@@ -81,18 +81,6 @@ local orientationRotations = {
 
 local specialOrientation = table{20, 21, 22, 23, 28, 29, 30, 31, 52, 53, 54, 55, 60, 61, 62, 63}:mapi(|i| (true, i)):setmetatable(nil)
 
--- vox = voxelmap int32, axis = 012 xyz
-local voxelRotate = |vox, axis, amount| do
-	if vox == 0xffffffff then return vox end
-	amount = amount or 1
-	local orientation = (vox >> 26) & 0x1f
-	if specialOrientation[orientation] then return vox end
-	orientation = orientationRotations![orientation+1]![axis+1]![amount]
-	return (vox & ((1 << 26) - 1)) | (orientation << 26)
-end
-
-
-
 
 
 
@@ -108,6 +96,19 @@ end
 VoxelMap.get = |:,x,y,z| self.v[3 + x + self.size.x * (y + self.size.y * z)]
 VoxelMap.set = |:,x,y,z,i|do self.v[3 + x + self.size.x * (y + self.size.y * z)] = i end
 
+-- vox = voxelmap int32, axis = 012 xyz
+VoxelMap.voxelRotate = |:, vox, axis, amount| do
+	if vox == 0xffffffff then return vox end
+	amount = amount or 1
+	local orientation = (vox >> 26) & 0x1f
+	if specialOrientation[orientation] then return vox end
+	orientation = orientationRotations![orientation+1]![axis+1]![amount]
+	return (vox & ((1 << 26) - 1)) | (orientation << 26)
+end
+
+
+
+
 VoxelMap.rotateVoxelsZ = |:,amount|do
 	local size = self.size
 	assert.eq(size.x, size.y, "you can't rotate on z axis unless size x and y match")
@@ -122,10 +123,10 @@ VoxelMap.rotateVoxelsZ = |:,amount|do
 				local v2 = self:get(i2, j2, k)
 				local v3 = self:get(i3, j3, k)
 				local v4 = self:get(i4, j4, k)
-				self:set(i1, j1, k, voxelRotate(v4, 2, amount))
-				self:set(i2, j2, k, voxelRotate(v1, 2, amount))
-				self:set(i3, j3, k, voxelRotate(v2, 2, amount))
-				self:set(i4, j4, k, voxelRotate(v3, 2, amount))
+				self:set(i1, j1, k, self:voxelRotate(v4, 2, amount))
+				self:set(i2, j2, k, self:voxelRotate(v1, 2, amount))
+				self:set(i3, j3, k, self:voxelRotate(v2, 2, amount))
+				self:set(i4, j4, k, self:voxelRotate(v3, 2, amount))
 			end
 		end
 	end
@@ -145,10 +146,10 @@ VoxelMap.rotateVoxelsX = |:,amount|do
 				local v2 = self:get(i, j2, k2)
 				local v3 = self:get(i, j3, k3)
 				local v4 = self:get(i, j4, k4)
-				self:set(i, j1, k1, voxelRotate(v4, 0, amount))
-				self:set(i, j2, k2, voxelRotate(v1, 0, amount))
-				self:set(i, j3, k3, voxelRotate(v2, 0, amount))
-				self:set(i, j4, k4, voxelRotate(v3, 0, amount))
+				self:set(i, j1, k1, self:voxelRotate(v4, 0, amount))
+				self:set(i, j2, k2, self:voxelRotate(v1, 0, amount))
+				self:set(i, j3, k3, self:voxelRotate(v2, 0, amount))
+				self:set(i, j4, k4, self:voxelRotate(v3, 0, amount))
 			end
 		end
 	end
@@ -168,51 +169,73 @@ VoxelMap.rotateVoxelsY = |:,amount|do
 				local v2 = self:get(i2, j, k2)
 				local v3 = self:get(i3, j, k3)
 				local v4 = self:get(i4, j, k4)
-				self:set(i1, j, k1, voxelRotate(v4, 1, amount))
-				self:set(i2, j, k2, voxelRotate(v1, 1, amount))
-				self:set(i3, j, k3, voxelRotate(v2, 1, amount))
-				self:set(i4, j, k4, voxelRotate(v3, 1, amount))
+				self:set(i1, j, k1, self:voxelRotate(v4, 1, amount))
+				self:set(i2, j, k2, self:voxelRotate(v1, 1, amount))
+				self:set(i3, j, k3, self:voxelRotate(v2, 1, amount))
+				self:set(i4, j, k4, self:voxelRotate(v3, 1, amount))
 			end
 		end
 	end
+end
+VoxelMap.saveFace=|:,fn| do
+	-- save the top face
+	local size = self.size
+	local facev = ffi.new('uint32_t[?]', 3 + size.x * size.y)
+	facev[0], facev[1], facev[2] = size.x, size.y, 1
+	for y=0,size.y-1 do
+		for x=0,size.x-1 do
+			facev[3 + x + size.x * y] = self:get(x, y, size.z-1)
+		end
+	end
+	assert(path(fn):write(ffi.string(facev, ffi.sizeof(facev))))
 end
 
 
 for _,info in ipairs{
 	{infn='wob-voxelmap.vox', outfn='voxelmap%d.vox'},
-	{infn='wob-voxelmaplayout.vox', outfn='voxelmap-layout%d.vox'},
+	{infn='wob-voxelmaplayout.vox', outfn='layout%d.u16'},
 } do
 	local cube = VoxelMap(info.infn)
-	local size = cube.size
-	local v = cube.v
 
-	-- save the top face
-	saveFace=|fn|do
-		local facev = ffi.new('uint32_t[?]', 3 + size.x * size.y)
-		facev[0], facev[1], facev[2] = size.x, size.y, 1
-		for y=0,size.y-1 do
-			for x=0,size.x-1 do
-				facev[3 + x + size.x * y] = cube:get(x, y, size.z-1)
+	local saveFace = |side| cube:saveFace(info.outfn:format(7+side))
+	
+	-- hack the saveface output to write out uint16_t arrays
+	-- also hack it to not rotate voxel info, just keep it uint16
+	if info.infn == 'wob-voxelmaplayout.vox' then
+		cube.voxelRotate = |:, v|v
+		saveFace = |side| do
+			local size = cube.size
+			local facev = ffi.new('uint16_t[?]', size.x * size.y)
+			local img = require 'image'(256, 256, 3, 'uint8_t'):clear()
+			for y=0,size.y-1 do
+				for x=0,size.x-1 do
+					-- cast will truncate, right? not clamp or anything stupid like float-to-int does?
+					-- just in case ...
+					local v = 0xFFFF & cube:get(x, y, size.z-1)
+					facev[x + size.x * y] = v
+					ffi.cast('uint16_t*', img.buffer + (3 * (x + 256 * y)))[0] = v
+				end
 			end
+			assert(path(info.outfn:format(side)):write(ffi.string(facev, ffi.sizeof(facev))))
+			img:save('tilemap'..(2+side)..'.png')
 		end
-		path(fn):write(ffi.string(facev, ffi.sizeof(facev)))
 	end
 
-	saveFace(info.outfn:format(11))	-- north pole is #11
+	saveFace(4)	-- north pole is #11
 
 	cube:rotateVoxelsX()
-	saveFace(info.outfn:format(10))	-- equator side #1 is #10
+	saveFace(3)	-- equator side #1 is #10
 
 	cube:rotateVoxelsY()
-	saveFace(info.outfn:format(7))		-- equator side #2 is #7 - start map
+	saveFace(0)		-- equator side #2 is #7 - start map
 
 	cube:rotateVoxelsY()
-	saveFace(info.outfn:format(8))		-- equator side #3 is #8
+	saveFace(1)		-- equator side #3 is #8
 
 	cube:rotateVoxelsY()
-	saveFace(info.outfn:format(9))		-- equator side #4 is #9
+	saveFace(2)		-- equator side #4 is #9
 
 	cube:rotateVoxelsY()
 	cube:rotateVoxelsX()
-	saveFace(info.outfn:format(12))	-- south pole is #12
+	saveFace(5)		-- south pole is #12
 end

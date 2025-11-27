@@ -17,9 +17,9 @@ local readTile = |srci,srcj| do
 end
 
 local readTileProps = |srci,srcj|do
-	assert.le(0, srci)	assert.lt(srci, tilemap.width)
-	assert.le(0, srcj)	assert.lt(srcj, tilemap.height)
-	local srcptr = tilemap.buffer + 3 * (srci + tilemap.width * srcj)
+	assert.le(0, srci)	assert.lt(srci, tilepropmap.width)
+	assert.le(0, srcj)	assert.lt(srcj, tilepropmap.height)
+	local srcptr = tilepropmap.buffer + 3 * (srci + tilepropmap.width * srcj)
 	return ffi.cast('uint16_t*', srcptr)[0]
 end
 

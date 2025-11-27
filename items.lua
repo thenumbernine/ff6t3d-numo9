@@ -1,7 +1,7 @@
-local itemStatBlobAddr = blobaddr('data', 8)
-local colosseumBlobAddr = blobaddr('data', 9)
-local itemNameBlobAddr = blobaddr('data', 10)
-local spellEsperDanceNameBlobAddr = blobaddr('data', 11)
+local itemStatBlobAddr = blobaddr('data', blobIndex.items)
+local colosseumBlobAddr = blobaddr('data', blobIndex.colosseumInfo)
+local itemNameBlobAddr = blobaddr('data', blobIndex.itemNames)
+local spellEsperDanceNameBlobAddr = blobaddr('data', blobIndex.spellEsperDanceNames)
 local esperNameBlobAddr = spellEsperDanceNameBlobAddr + 7 * 54
 
 -- mod/ff6/dbgen/genitemdb.lua:

@@ -1960,6 +1960,52 @@ Client.render = |:|do
 	end
 --]]
 
+	-- hack for world maps
+	if clientEnt 
+	and stage.index >= 7 and stage.index <= 12 
+	then
+		local x,y,z = clientEnt.standPos:unpack()
+		x = math.clamp(x, 0, 143)
+		y = math.clamp(y, 0, 143)
+		local worldSide = stage.index - 7
+-- [[ as a binary blob
+		local addr = blobaddr('data', 25) + 2 * (x + 144 * (y + 144 * worldSide))
+		local v = peekw(addr)
+--]]
+--[[ as tilemaps
+		local v = tget(worldSide + 2, x, y)
+--]]
+		local blocksChocobo = 0 ~= (v & 1)
+		local airshipCantLand = 0 ~= (v & 2)
+		local airshipShadow = (v >> 2) & 3
+		local blocksWalking = 0 ~= (v & 0x10)
+		local forest = 0 ~= (v & 0x20)
+		local monsters = 0 ~= (v & 0x40)
+		local battleBG = (v >> 7) & 0xF
+		local unknown = (v >> 11) & 0x3
+		local veldt = 0 ~= (v & 0x2000)
+		local phoenixCave = 0 ~= (v & 0x4000)
+		local kefkasTower = 0 ~= (v & 0x8000)
+		matpush()
+		local txt = |s|do
+			drawTextWithBorder(s, colors.grey, nil, 1, 1)
+			mattrans(0,8,0)
+		end
+		txt('>'..tostring(clientEnt.standPos))
+		txt('blocksChocobo '..tostring(blocksChocobo))
+		txt('airshipCantLand'..tostring(airshipCantLand))
+		txt('airshipShadow '..tostring(airshipShadow))
+		txt('blocksWalking '..tostring(blocksWalking))
+		txt('forest '..tostring(forest))
+		txt('monsters '..tostring(monsters))
+		txt('battleBG '..tostring(battleBG))
+		txt('unknown '..tostring(unknown))
+		txt('veldt '..tostring(veldt))
+		txt('phoenixCave '..tostring(phoenixCave))
+		txt('kefkasTower '..tostring(kefkasTower))
+		matpop()
+	end
+
 	-- end of update, after GUI, turn on DoF and HDR so the post pass will apply it (to everything except the GUI)
 	poke(ramaddr'HD2DFlags', HD2DFlags_useDoF | HD2DFlags_useHDR)
 end

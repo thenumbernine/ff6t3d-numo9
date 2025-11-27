@@ -141,6 +141,7 @@ end
 
 
 
+--#include blobs.lua
 --#include autotile.lua
 --#include defs.lua
 --#include anim.lua

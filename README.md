@@ -64,9 +64,9 @@ sheet 30 goes with tilemap 1, which is the world map redone via ROM export.
 
 ## tilemaps:
 
-0 = WoB from tile quantization of an uploaded map, goes with ... I forget which sheet and which palette ... sheet 8 and palette 0?
-1 = WoB rip from game, goes with sheet 29 and palette 22
-2 = WoR rip from game, goes with sheet 30 and palette 23
+0 = WoB rip from game, goes with sheet 29 and palette 22
+1 = WoR rip from game, goes with sheet 30 and palette 23
+2-7 = 144x144 sides of the cube world, but holding the map tile props info
 
 ## meshes:
 

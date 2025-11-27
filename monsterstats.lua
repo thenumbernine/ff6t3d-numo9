@@ -1,11 +1,11 @@
-local monsterStatBlobAddr = blobaddr('data', 0)
-local monsterItemBlobAddr = blobaddr('data', 1)
-local monsterAttackBlobAddr = blobaddr('data', 2)
-local monsterSketchBlobAddr = blobaddr('data', 3)
-local monsterRageBlobAddr = blobaddr('data', 4)
-local monsterNameBlobAddr = blobaddr('data', 5)
-local monsterAttackNameBlobAddr = blobaddr('data', 6)
-local morphSetBlobAddr = blobaddr('data', 7)
+local monsterStatBlobAddr = blobaddr('data', blobIndex.monsters)
+local monsterItemBlobAddr = blobaddr('data', blobIndex.monsterItems)
+local monsterAttackBlobAddr = blobaddr('data', blobIndex.monsterSpells)
+local monsterSketchBlobAddr = blobaddr('data', blobIndex.monsterSketches)
+local monsterRageBlobAddr = blobaddr('data', blobIndex.monsterRages)
+local monsterNameBlobAddr = blobaddr('data', blobIndex.monsterNames)
+local monsterAttackNameBlobAddr = blobaddr('data', blobIndex.monsterAttackNames)
+local morphSetBlobAddr = blobaddr('data', blobIndex.monsterMetamorphSets)
 
 -- mod/ff6/dbgen/genenemydb.lua:
 

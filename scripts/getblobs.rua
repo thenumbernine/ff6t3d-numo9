@@ -2,7 +2,7 @@
 -- run from this dir
 -- put your fav ff 1.0 en headerless cart here
 
-local infn = assert(..., "expected filenmae")
+local infn = assert(..., "expected filename")
 local rom = assert(path(infn):read())
 
 local expectedSize = 3145728
@@ -57,3 +57,10 @@ path'../data21.bin':write(rom:csub(0x120000, 0x6000))		-- battleAnimGraphicsSets
 path'../data22.bin':write(rom:csub(0x110141, 0xe996))		-- battleAnimFrame16x16Tiles 2[0x74cb]
 path'../data23.bin':write(rom:csub(0x11ead8, 2*0x294))		-- battleAnimScriptOffsets 2[0x294] same index as battleAnimEffects, offsets into...
 path'../data24.bin':write(rom:csub(0x100000, 0x7fb2))		-- battleAnimScripts
+
+-- these are from `the-world-is-cube` script folder ... because atm I am taking the original map, wrapping it on a cube, then unwrapping each side into smaller blobs, and then putting the result in that folder.
+path'../data25.bin':write(
+	range(0,5):mapi(|i|
+		((assert(path('../the-world-is-cube/layout'..i..'.u16'):read())))
+	):concat()
+)
