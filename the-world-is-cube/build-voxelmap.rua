@@ -7,7 +7,62 @@ local touv = |t| ((t&0x1f)>>1, ((t>>5)&0x1f)>>1)
 local Image = require 'image'
 
 local tilemap = Image'wob-tilemap.png'			-- use ff6lib/maps/tilemap0.png for WoB
-local tilepropmap = Image'wob-maplayout.png'	-- use ff6lib/maps/maplayout0.png for WoB
+assert.eq(tilemap.width, 256)
+assert.eq(tilemap.height, 256)
+assert.eq(tilemap.channels, 3)
+assert.eq(ffi.sizeof(tilemap.format), 1)
+
+local tilepropmap = Image'wob-maplayout.png'	-- use ff6lib/maps/maplayout0.png for WoB .. holds the WorldTileProps_t
+assert.eq(tilepropmap.width, 256)
+assert.eq(tilepropmap.height, 256)
+assert.eq(tilepropmap.channels, 3)
+assert.eq(ffi.sizeof(tilepropmap.format), 1)
+
+local infn = assert(..., "expected ROM filename")
+local rom = assert(path(infn):read())
+local romExpectedSize = 0x300000
+if #rom == romExpectedSize + 0x200 then
+	print('rom has a header, chopping it off...')
+	rom = string.csub(rom, 0x200)
+end
+assert.len(rom, romExpectedSize)
+local ff6 = require 'ff6lib.ff6'(ffi.cast('uint8_t*', rom))
+
+-- I can convert the 32x32 random battle sections + tilepropmap tile types into a 256x256 -> 8 bits of wht battle group + 
+local battlemap = Image(256, 256, 3, 'uint16_t')
+for y=0,255 do
+	for x=0,255 do
+		local sectorIndex = (x >> 5) | ((y >> 5) << 3)
+		local sectorBattles = ff6.worldMapBattleGroups + sectorIndex
+		local encounterRates = ff6.worldBattleProbability + sectorIndex
+		-- now decide which of the 4 map types we're in
+		-- TODO how does the ff6 do that?
+		local tileprops = ffi.cast('WorldTileProps_t*', tilepropmap.buffer + 3 * (x + 256 * y))
+		local battleSetIndex = 0
+		if tileprops.battleBackground == 0	-- field WoB
+		or tileprops.battleBackground == 5	-- field WoR
+		then
+			battleSetIndex = sectorBattles.grass
+		elseif tileprops.battleBackground == 3	-- forest WoB
+		or tileprops.battleBackground == 1	-- forest WoR
+		then
+			battleSetIndex = sectorBattles.forest
+		elseif tileprops.battleBackground == 2	-- desert WoB
+		then
+			battleSetIndex = sectorBattles.desert
+		elseif tileprops.battleBackground == 6	-- veldt
+		then
+			battleSetIndex = sectorBattles.dirt
+		-- else 7 is clouds, 4 is zozo interior
+		-- I'm sure I got one wrong
+		end
+		local dstptr = battlemap.buffer + 3 * (x + 256 * y)
+		dstptr[0] = battleSetIndex
+		dstptr[1] = encounterRates[0]
+	end
+end
+
+
 
 local readTile = |srci,srcj| do
 	assert.le(0, srci)	assert.lt(srci, tilemap.width)
@@ -22,6 +77,14 @@ local readTileProps = |srci,srcj|do
 	local srcptr = tilepropmap.buffer + 3 * (srci + tilepropmap.width * srcj)
 	return ffi.cast('uint16_t*', srcptr)[0]
 end
+
+local readBattleProps = |srci,srcj|do
+	assert.le(0, srci)	assert.lt(srci, battlemap.width)
+	assert.le(0, srcj)	assert.lt(srcj, battlemap.height)
+	local srcptr = battlemap.buffer + 3 * (srci + battlemap.width * srcj)
+	return ffi.cast('uint16_t*', srcptr)[0]
+end
+
 
 local size = vec3i(144, 144, 144)
 
@@ -116,10 +179,14 @@ for regionIndex,region in ipairs{
 			-- TODO gotta incorporate my manual hand-tuning here ...
 			-- TODO stretch to edges also ...
 			local srcTileProps = readTileProps(srci, srcj)
-			dstTilePropsVox.v[dstindex] = srcTileProps
+			local srcBattleProps = readBattleProps(srci, srcj)
+			dstTilePropsVox.v[dstindex] = srcTileProps | (srcBattleProps << 16)
 		end
 	end
 end
 
+print'writing'
 path'wob-voxelmap.vox':write(dstVox:dataToStr())
 path'wob-voxelmaplayout.vox':write(dstTilePropsVox:dataToStr())
+
+print'done'

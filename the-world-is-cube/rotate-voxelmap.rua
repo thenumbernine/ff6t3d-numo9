@@ -193,7 +193,7 @@ end
 
 for _,info in ipairs{
 	{infn='wob-voxelmap.vox', outfn='voxelmap%d.vox'},
-	{infn='wob-voxelmaplayout.vox', outfn='layout%d.u16'},
+	{infn='wob-voxelmaplayout.vox', outfn='layout%d.u32'},
 } do
 	local cube = VoxelMap(info.infn)
 
@@ -205,13 +205,13 @@ for _,info in ipairs{
 		cube.voxelRotate = |:, v|v
 		saveFace = |side| do
 			local size = cube.size
-			local facev = ffi.new('uint16_t[?]', size.x * size.y)
+			local facev = ffi.new('uint32_t[?]', size.x * size.y)
 			--local img = require 'image'(256, 256, 3, 'uint8_t'):clear()
 			for y=0,size.y-1 do
 				for x=0,size.x-1 do
 					-- cast will truncate, right? not clamp or anything stupid like float-to-int does?
 					-- just in case ...
-					local v = 0xFFFF & cube:get(x, y, size.z-1)
+					local v = cube:get(x, y, size.z-1)
 					facev[x + size.x * y] = v
 					--ffi.cast('uint16_t*', img.buffer + (3 * (x + 256 * y)))[0] = v
 				end

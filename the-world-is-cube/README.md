@@ -12,10 +12,11 @@ in ff6lib ...
 4) ./savepal on sheet29.png to get palette22.png
 	- ./savepal on sheet30.png to get palette23.png
 
-5) run `./build-voxelmap.rua` to convert `wob-tilemap.png` into `ff6lib/the-world-is-cube/wob-voxelmap.vox`
+5) run `./build-voxelmap.rua path/to/ff6.smc` to convert `wob-tilemap.png` into `ff6lib/the-world-is-cube/wob-voxelmap.vox`
+	(this also creates `wob-voxelmaplayout.vox` to hold the world map properties and encounter properties)
 	- then copy it to `ff6lib/voxelmap5.vox`
 	- then open it in the game and touch up the edges and save the cart
-	- then re-extract the cart, and copy `ff6lib/voxelmap6.vox` back `ff6lib/the-world-is-cube/wob-voxelmap.vox`
+	- then re-extract the cart, and copy `ff6lib/voxelmap5.vox` back `ff6lib/the-world-is-cube/wob-voxelmap.vox`
 6) run ./rotate-voxelmap.rua to convert that into 6 copies of flat faces, because for now I'm too lazy to implement standing on arbitrary sides of blocks.
 	- this creates `ff6t3d/the-world-is-cube/voxelmap7.vox` ... 7-12.
 	- then copy them back over `ff6t3d/voxelmap7.vox` thru 12.

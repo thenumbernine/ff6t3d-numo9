@@ -2,15 +2,14 @@
 -- run from this dir
 -- put your fav ff 1.0 en headerless cart here
 
-local infn = assert(..., "expected filename")
+local infn = assert(..., "expected ROM filename")
 local rom = assert(path(infn):read())
-
-local expectedSize = 3145728
-if #rom == expectedSize + 0x200 then
+local romExpectedSize = 0x300000
+if #rom == romExpectedSize + 0x200 then
 	print('rom has a header, chopping it off...')
 	rom = string.csub(rom, 0x200)
 end
-assert.len(rom, expectedSize)
+assert.len(rom, romExpectedSize)
 
 -- TODO checksum would be nice
 
@@ -61,6 +60,16 @@ path'../data24.bin':write(rom:csub(0x100000, 0x7fb2))		-- battleAnimScripts
 -- these are from `the-world-is-cube` script folder ... because atm I am taking the original map, wrapping it on a cube, then unwrapping each side into smaller blobs, and then putting the result in that folder.
 path'../data25.bin':write(
 	range(0,5):mapi(|i|
-		((assert(path('../the-world-is-cube/layout'..i..'.u16'):read())))
+		((assert(path('../the-world-is-cube/layout'..i..'.u32'):read())))
 	):concat()
 )
+
+path'../data26.bin':write(rom:csub(0x0f6200, 0x21c0))		-- battle formations 0xf[0x240]
+path'../data27.bin':write(rom:csub(0x0f5900, 0x900))		-- battle formation2s 4[0x240]
+path'../data28.bin':write(rom:csub(0x1fb400, 0x200))		-- battle formation MP-given 2[0x200]
+-- do I need formation sizes?  I think not ... 
+path'../data29.bin':write(rom:csub(0x0f4800, 0x800))		-- monster random battle groups [0x100 dif groups][4 dif formation #s ... what for?  is one picked at random?][2 bytes, holds index to formation & bitflags]
+--[[ these are now baked into the the-world-is-cube/layoutX.u32 data.  first 2 bytes are the WorldMapTile_t, byte 3 is the battleGroup index, byte 4 is the probability of the groups
+path'../data30.bin':write(rom:csub(0x0f5400, 0x200))		-- world map battle groups [8 = x of 32x32 section][8 = y of 32x32 section][4 = grass/forest/desert/dirt] index into "monster random battle groups"
+path'../data31.bin':write(rom:csub(0x0f5800, 0x80))			-- probs that goes with "world map battle groups"
+--]]

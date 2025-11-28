@@ -1968,8 +1968,9 @@ Client.render = |:|do
 		x = math.clamp(x, 0, 143)
 		y = math.clamp(y, 0, 143)
 		local worldSide = stage.index - 7
-		local addr = blobaddr('data', 25) + 2 * (x + 144 * (y + 144 * worldSide))
+		local addr = blobaddr('data', 25) + 4 * (x + 144 * (y + 144 * worldSide))
 		local v = peekw(addr)
+		-- WorldMapTileProps_t:
 		local blocksChocobo = 0 ~= (v & 1)
 		local airshipCantLand = 0 ~= (v & 2)
 		local airshipShadow = (v >> 2) & 3
@@ -1981,6 +1982,10 @@ Client.render = |:|do
 		local veldt = 0 ~= (v & 0x2000)
 		local phoenixCave = 0 ~= (v & 0x4000)
 		local kefkasTower = 0 ~= (v & 0x8000)
+		-- battle group ... points into data 29 ... which then points into data in 26, 27, 28
+		local encounterOptionsIndex = (v >> 16) & 0xFF
+		local battleProbs = (v >> 24) & 0xFF
+
 		matpush()
 		local txt = |s|do
 			drawTextWithBorder(s, colors.grey, nil, 1, 1)
@@ -1998,6 +2003,38 @@ Client.render = |:|do
 		txt('veldt '..tostring(veldt))
 		txt('phoenixCave '..tostring(phoenixCave))
 		txt('kefkasTower '..tostring(kefkasTower))
+		txt('battleProbs '..tostring(battleProbs))
+		txt('encounterOptionsIndex '..tostring(encounterOptionsIndex))	-- 0-255
+
+		local formationOptsAddr = blobaddr('data', 29) + (encounterOptionsIndex << 3)
+		for i=0,3 do
+			local formationData = peekw(formationOptsAddr + (i << 1))
+			local formationIndex = 0x3ff & formationData
+			local chooseFromNextFour = (formationData & 0x800) ~= 0
+			if formationIndex == 0x3ff then
+				txt('formation '..i..': -')
+			else
+				txt('formationIndex '..tostring(formationIndex))
+				local formAddr = blobaddr('data', 26) + 0xf * formationIndex 
+				local s = ''
+				local sep = ''
+				for j=0,5 do
+					local monsterIndex = peek(formAddr + 2 + j)
+						| (((peek(formAddr + 0xe) >> j) & 1) << 8)
+					if monsterIndex == 0x1ff then
+					else
+						local name = monsterStats[monsterIndex+1]?.name
+						if name then
+							s ..= sep..tostring(name)
+						else
+							s ..= sep..tostring('monster '..monsterIndex)
+						end
+						sep = ', '
+					end
+				end
+				txt('formation '..i..':'..s)
+			end
+		end
 		matpop()
 	end
 
