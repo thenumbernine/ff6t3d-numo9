@@ -420,12 +420,12 @@ local stageArgs = {
 				)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side North Pole"]),
+					loadStage(stageIndexForName!["World of Balance Cube North Pole"]),
 					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 				)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side South Pole"]),
+					loadStage(stageIndexForName!["World of Balance Cube South Pole"]),
 					vec3(0, math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0)
 				)
 				ent.army:turnView(-1)
@@ -458,13 +458,13 @@ local stageArgs = {
 				)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side North Pole"]),
+					loadStage(stageIndexForName!["World of Balance Cube North Pole"]),
 					vec3(0, math.clamp(ent.standPos.x, 0, stage.size.x-1), 0)
 				)
 				ent.army:turnView(1)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side South Pole"]),
+					loadStage(stageIndexForName!["World of Balance Cube South Pole"]),
 					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 				)
 				ent.army:turnView(2)
@@ -488,13 +488,13 @@ local stageArgs = {
 				)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side North Pole"]),
+					loadStage(stageIndexForName!["World of Balance Cube North Pole"]),
 					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0, 0)
 				)
 				ent.army:turnView(2)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side South Pole"]),
+					loadStage(stageIndexForName!["World of Balance Cube South Pole"]),
 					vec3(stage.size.x-1, math.clamp(ent.standPos.x, 0, stage.size.x-1), 0)
 				)
 				ent.army:turnView(1)
@@ -518,13 +518,13 @@ local stageArgs = {
 				)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side North Pole"]),
+					loadStage(stageIndexForName!["World of Balance Cube North Pole"]),
 					vec3(stage.size.x-1, math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0)
 				)
 				ent.army:turnView(-1)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side South Pole"]),
+					loadStage(stageIndexForName!["World of Balance Cube South Pole"]),
 					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
 				)
 			end
