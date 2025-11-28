@@ -1968,8 +1968,8 @@ Client.render = |:|do
 		x = math.clamp(x, 0, 143)
 		y = math.clamp(y, 0, 143)
 		local worldSide = stage.index - 7
-		local addr = blobaddr('data', 25) + 4 * (x + 144 * (y + 144 * worldSide))
-		local v = peekw(addr)
+		local addr = blobaddr('data', 25) + ((x + 144 * (y + 144 * worldSide)) << 2)
+		local v = peekl(addr)
 		-- WorldMapTileProps_t:
 		local blocksChocobo = 0 ~= (v & 1)
 		local airshipCantLand = 0 ~= (v & 2)
@@ -1977,8 +1977,9 @@ Client.render = |:|do
 		local blocksWalking = 0 ~= (v & 0x10)
 		local forest = 0 ~= (v & 0x20)
 		local monsters = 0 ~= (v & 0x40)
-		local battleBG = (v >> 7) & 0xF
-		local unknown = (v >> 11) & 0x3
+		local unknown07 = 0 ~= (v & 0x80)
+		local battleBG = (v >> 8) & 0xF
+		local unknown = 0 ~= (v & 0x1000)
 		local veldt = 0 ~= (v & 0x2000)
 		local phoenixCave = 0 ~= (v & 0x4000)
 		local kefkasTower = 0 ~= (v & 0x8000)
@@ -1992,6 +1993,7 @@ Client.render = |:|do
 			mattrans(0,8,0)
 		end
 		txt('>'..tostring(clientEnt.standPos))
+		txt(('0x%04x'):format(v))
 		txt('blocksChocobo '..tostring(blocksChocobo))
 		txt('airshipCantLand'..tostring(airshipCantLand))
 		txt('airshipShadow '..tostring(airshipShadow))
