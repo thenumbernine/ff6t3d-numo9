@@ -87,33 +87,13 @@ Stage.init = |:, args| do
 
 	self.ents = table(args.ents)
 	self.particles = Particles()
+
+	-- TODO just copy all args?
 	self.onExitBorder = args.onExitBorder
 	self.exitBorderDestStageIndex = args.exitBorderDestStageIndex
 	self.exitBorderDestPos = args.exitBorderDestPos
 	self.onExitTurnDirIndex = args.onExitTurnDirIndex
-end
-
---[[ cube world:
-Stage.exitBorderDestStageIndex = "World of Balance Cube"
-Stage.exitBorderDestPos = vec3(60, 34, 143)	-- one south of Narshe ... TODO store this somewhere while you're in the city
---]]
--- [[ flat world:
-Stage.exitBorderDestStageIndex = "World of Balance Cube Side 1"
-Stage.exitBorderDestPos = vec3(60, 34, 0)		-- one south of Narshe ... TODO store this somewhere while you're in the city
---]]
--- (exitBorderDestStageIndex is remapped to a number after sceneArgs init in main.lua)
-
-Stage.onExitBorder = |:,ent| do
-trace('standPos', ent.standPos, 'leaving to world map')
-	local army = ent.army
-	army:moveToStage(
-		loadStage(self.exitBorderDestStageIndex),
-		self.exitBorderDestPos
-	)
-
-	if self.onExitTurnDirIndex then
-		army:turnView(self.onExitTurnDirIndex)
-	end
+	self.onClientStep = args.onClientStep 
 end
 
 -- TODO defaults for oob blocks?
@@ -663,3 +643,156 @@ Stage.pathSearchToPoint=|:,args|do
 	return path, bestDist
 end
 --]==]
+
+
+--[[ cube world:
+Stage.exitBorderDestStageIndex = "World of Balance Cube"
+Stage.exitBorderDestPos = vec3(60, 34, 143)	-- one south of Narshe ... TODO store this somewhere while you're in the city
+--]]
+-- [[ flat world:
+Stage.exitBorderDestStageIndex = "World of Balance Cube Side 1"
+Stage.exitBorderDestPos = vec3(60, 34, 0)		-- one south of Narshe ... TODO store this somewhere while you're in the city
+--]]
+-- (exitBorderDestStageIndex is remapped to a number after sceneArgs init in main.lua)
+
+Stage.onExitBorder = |:,ent| do
+trace('standPos', ent.standPos, 'leaving to world map')
+	local army = ent.army
+	army:moveToStage(
+		loadStage(self.exitBorderDestStageIndex),
+		self.exitBorderDestPos
+	)
+
+	if self.onExitTurnDirIndex then
+		army:turnView(self.onExitTurnDirIndex)
+	end
+end
+
+Stage.onClientStep = nil -- |:,ent| do end	-- nothing by default
+
+-- not called unless you assign onClientStep to this:
+Stage.onClientStepWorld = |:,ent| do
+	local client = ent!.army!.client
+	client.worldEncounterStepCounter += 192
+	local r = math.random(0,255)
+	if r >= (client.worldEncounterStepCounter >> 8) then return end
+	client.worldEncounterStepCounter = 0
+
+	-- insert some random monsters
+	-- start up a random battle 
+
+	local x,y,z = ent.standPos:unpack()
+	local cubeSideSize = 144
+	x = math.clamp(x, 0, cubeSideSize-1)
+	y = math.clamp(y, 0, cubeSideSize-1)
+	local worldSide = self.index - 7
+	local addr = blobaddr('data', 25) + ((x + cubeSideSize * (y + cubeSideSize * worldSide)) << 2)
+	local v = peekl(addr)
+
+	-- WorldMapTileProps_t:
+	local blocksChocobo = 0 ~= (v & 1)
+	local airshipCantLand = 0 ~= (v & 2)
+	local airshipShadow = (v >> 2) & 3
+	local blocksWalking = 0 ~= (v & 0x10)
+	local forest = 0 ~= (v & 0x20)
+	local monsters = 0 ~= (v & 0x40)
+	local unknown07 = 0 ~= (v & 0x80)
+	local battleBG = (v >> 8) & 0xF
+	local unknown = 0 ~= (v & 0x1000)
+	local veldt = 0 ~= (v & 0x2000)
+	local phoenixCave = 0 ~= (v & 0x4000)
+	local kefkasTower = 0 ~= (v & 0x8000)
+	-- battle group ... points into data 29 ... which then points into data in 26, 27, 28
+	local encounterOptionsIndex = (v >> 16) & 0xFF
+
+	local formationOptsAddr = blobaddr('data', 29) + (encounterOptionsIndex << 3)
+
+	--[[
+	pick a random formation ...
+	how do odds work?
+	do they even work?
+	what map sectors have non-zero probs?
+	world=0 x=2 y=1 has probs 01 00 01 01 - where Narshe is
+	world=0 x=1 y=2 has probs 01 01 01 01 - where Figaro Castle first is
+	world=0 x=5 y=0 has probs 01 01 01 01 - very north tip of Gau's dad's house ... has form opts: 6,7,1,6 just like its neighbors
+	world=0 x=4 y=1 has probs 01 01 01 01 - betwee Nikeah and Gau's dad's house ... has form opts: 5,5,0,5 just like its neighbors
+	world=0 x=4 y=2 has probs 01 01 01 01 - Doma and very west edge of land ... has form opts: 8,7,1,8 just like its neighbors
+	world=0 x=6 y=2 has probs 10 10 10 10 - mountains east opposite Doma, unwalkable ... has form opts: 8,7,1,8 just like its neighbors
+	world=0 x=5 y=3 has probs 10 10 10 10 - final walk from Phantom Forest to Baren Falls, and bomb forest south ... has form opts: 8,27,26,8 (26 is bombs, 27 is unusable cuz there's no desert here)
+	--]]
+	local formationIndex = range(0,3):mapi(|i,_,t|do
+		local formationData = peekw(formationOptsAddr + (i << 1))
+		local formationIndex = 0x3ff & formationData
+		-- TODO how to use chooseFromNextFour?
+		local chooseFromNextFour = (formationData & 0x800) ~= 0
+		if formationIndex == 0x3ff then return end
+		return formationIndex, #t+1
+	end):pickRandom()
+	if not formationIndex then return end
+
+	local monsterArmy = Army{
+		affiliation = 'evil',
+		player = Player(),	-- dummy player for enemies
+	}
+	local battleBox = box3(
+		(ent.standPos - Battle.radius):floor(),
+		(ent.standPos + Battle.radius):floor()
+	)
+
+	local formAddr = blobaddr('data', 26) + 0xf * formationIndex 
+	local s = ''
+	local sep = ''
+	for j=0,5 do
+		local monsterIndex = peek(formAddr + 2 + j)		-- low byte
+			| (((peek(formAddr + 0xe) >> j) & 1) << 8)	-- high bit
+		if monsterIndex < 0x180 then
+			-- add this monster
+			local stats = monsterStats[monsterIndex+1]
+			local sheetInfo = monsterSheetInfo![monsterSheetInfoIndex![1+monsterIndex]]
+		
+			local e = Monster(
+				table(
+					stats,
+					{
+						spriteIndex =
+							sheetInfo.pos[1]
+							| (sheetInfo.pos[2] << 5)
+							| (sheetInfo.sheet << 10),
+						palette = sheetInfo.sheet - 8,
+						spriteWidth = sheetInfo.size[1],
+						spriteHeight = sheetInfo.size[2],
+
+						stage = self,
+						standPos = ent.standPos + vec3(math.random(-5,5), math.random(-5, 5), 0),
+						dirIndex = math.random(0, 3),
+						army = monsterArmy, 
+					}
+				):setmetatable(nil)
+			)
+			-- TODO monster jobs
+			-- until then, just clear the anim to use the spriteIndex
+			e.anim = nil
+			if not battleBox:contains(e.standPos) then
+				battleBox:stretch(e.standPos)
+			end
+		end
+	end
+
+	if #monsterArmy.ents == 0 then return end
+
+	--[[ force only our new monters into our battle
+	Battle{
+		stage = self,
+		bbox = battleBBox,
+		armies = {
+			ent.army,
+			monsterArmy,
+			-- TODO include neighboring players ...
+			-- TODO use
+		},
+	}
+	--]]
+	-- [[ rope in other players nearby
+	ent:checkForBattleByProximity(5)
+	--]]
+end

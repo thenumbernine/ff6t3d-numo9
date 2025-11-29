@@ -378,6 +378,32 @@ local stageArgs = {
 		name = "World of Balance Cube Side 1",
 		sheet = 29,
 		palette = 22,
+		onClientStep = Stage.onClientStepWorld,
+		-- TODO all sides onExitBorder would be more concise if you had 2D<->3D mapping per-side somewhere ...
+		onExitBorder = |stage, ent|do	-- remap edges
+			if ent.standPos.x < 0 then
+				ent.army:moveToStage(
+					loadStage(stageIndexForName!["World of Balance Cube Side 2"]),
+					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+				)
+			elseif ent.standPos.x >= stage.size.x then
+				ent.army:moveToStage(
+					loadStage(stageIndexForName!["World of Balance Cube Side 4"]),
+					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+				)
+			elseif ent.standPos.y < 0 then
+				ent.army:moveToStage(
+					loadStage(stageIndexForName!["World of Balance Cube North Pole"]),
+					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
+				)
+			elseif ent.standPos.y >= stage.size.y then
+				ent.army:moveToStage(
+					loadStage(stageIndexForName!["World of Balance Cube South Pole"]),
+					vec3(0, math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0)
+				)
+				ent.army:turnView(-1)
+			end
+		end,
 		onload = |stage| do
 			-- can't make these until stage exists so gotta make them onload
 			-- TODO class=Entrance and then I can populate .stage and I can store them as a table
@@ -406,45 +432,12 @@ local stageArgs = {
 				turnDirIndex = 2,
 			}
 		end,
-		-- TODO all sides onExitBorder would be more concise if you had 2D<->3D mapping per-side somewhere ...
-		onExitBorder = |stage, ent|do	-- remap edges
-			if ent.standPos.x < 0 then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 2"]),
-					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
-				)
-			elseif ent.standPos.x >= stage.size.x then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 4"]),
-					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
-				)
-			elseif ent.standPos.y < 0 then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube North Pole"]),
-					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
-				)
-			elseif ent.standPos.y >= stage.size.y then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube South Pole"]),
-					vec3(0, math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0)
-				)
-				ent.army:turnView(-1)
-			end
-		end,
 	},
 	[8] = {
 		name = "World of Balance Cube Side 2",
 		sheet = 29,
 		palette = 22,
-		onload = |stage|do
-			Entrance{
-				stage = stage,
-				standPos = vec3(36, 128, 0),	-- where in the world map it is
-				destStageIndex = stageIndexForName!["Thamasa"],
-				destPos = vec3(24, 0, 3),		-- where it takes you to
-				turnDirIndex = 2,
-			}
-		end,
+		onClientStep = Stage.onClientStepWorld,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
@@ -470,11 +463,21 @@ local stageArgs = {
 				ent.army:turnView(2)
 			end
 		end,
+		onload = |stage|do
+			Entrance{
+				stage = stage,
+				standPos = vec3(36, 128, 0),	-- where in the world map it is
+				destStageIndex = stageIndexForName!["Thamasa"],
+				destPos = vec3(24, 0, 3),		-- where it takes you to
+				turnDirIndex = 2,
+			}
+		end,
 	},
 	[9] = {
 		name = "World of Balance Cube Side 3",
 		sheet = 29,
 		palette = 22,
+		onClientStep = Stage.onClientStepWorld,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
@@ -505,6 +508,7 @@ local stageArgs = {
 		name = "World of Balance Cube Side 4",
 		sheet = 29,
 		palette = 22,
+		onClientStep = Stage.onClientStepWorld,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
@@ -534,6 +538,7 @@ local stageArgs = {
 		name = "World of Balance Cube North Pole",
 		sheet = 29,
 		palette = 22,
+		onClientStep = Stage.onClientStepWorld,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
@@ -565,6 +570,7 @@ local stageArgs = {
 		name = "World of Balance Cube South Pole",
 		sheet = 29,
 		palette = 22,
+		onClientStep = Stage.onClientStepWorld,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(

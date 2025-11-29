@@ -1150,9 +1150,9 @@ BattleEnt.update = |:| do
 	end
 end
 
-BattleEnt.checkForBattleByProximity=|:|do
+BattleEnt.checkForBattleByProximity=|:, searchRadius|do
 	assert(not self.battle)
-	local searchRadius = 3
+	searchRadius ??= 3
 	local ipos = self.standPos:clone()
 
 	-- only check every time we step on a new tile

@@ -660,6 +660,13 @@ trace('Skill subskill', args.subskill?.name)
 end
 -- don't allow cancel
 Client.BattleWindow.cancel = |:|do end
+-- on close also close
+Client.BattleWindow.close = |:,...|do
+	if self.conciseStatsWin then
+		self.conciseStatsWin:close()
+	end
+	return Client.BattleWindow.super.close(self, ...)
+end
 
 
 -- expects input to be integer'd
@@ -1519,6 +1526,9 @@ Client.init = |:|do
 
 	-- put threads here to have them draw in this client
 	self.drawThreads = Threads()
+
+	-- used by world map for random battles
+	self.worldEncounterStepCounter = 0
 end
 
 -- fork for drawing
@@ -1650,7 +1660,6 @@ Client.update = |:|do
 
 
 	-- test horizontal movement first
-
 	local ioldX, ioldY, ioldZ = math.floor(oldX), math.floor(oldY), math.floor(oldZ)
 	local inewX, inewY, inewZ = math.floor(newX), math.floor(newY), math.floor(newZ)
 	local inewStandZ = ent.standPos.z
@@ -1750,12 +1759,20 @@ Client.update = |:|do
 			end
 		end
 	end
-	ent.lastpos:set(ent.pos:unpack())
-
 
 	-- handle map transitions here
 	-- see if we walked outside the stage
-	if not ent.battle
+	if not ent.battle 
+	and stage.onClientStep 
+	and (
+		math.floor(ent.lastpos.x) ~= math.floor(ent.pos.x)
+		or math.floor(ent.lastpos.y) ~= math.floor(ent.pos.y)
+		or math.floor(ent.lastpos.z) ~= math.floor(ent.pos.z)
+	) then 
+		stage:onClientStep(ent)
+	end
+	
+	if not ent.battle 
 	and stage.onExitBorder
 	and (ent.standPos.x < 0
 		or ent.standPos.y < 0
@@ -1764,6 +1781,8 @@ Client.update = |:|do
 	) then
 		stage:onExitBorder(ent)
 	end
+
+	ent.lastpos:set(ent.pos:unpack())
 end
 
 Client.render = |:|do
@@ -1960,7 +1979,7 @@ Client.render = |:|do
 	end
 --]]
 
-	-- hack for world maps
+--[[ hack for showing debug info on world maps
 	if clientEnt 
 	and stage.index >= 7 and stage.index <= 12 
 	then
@@ -1985,7 +2004,6 @@ Client.render = |:|do
 		local kefkasTower = 0 ~= (v & 0x8000)
 		-- battle group ... points into data 29 ... which then points into data in 26, 27, 28
 		local encounterOptionsIndex = (v >> 16) & 0xFF
-		local battleProbs = (v >> 24) & 0xFF
 
 		matpush()
 		local txt = |s|do
@@ -2005,7 +2023,6 @@ Client.render = |:|do
 		txt('veldt '..tostring(veldt))
 		txt('phoenixCave '..tostring(phoenixCave))
 		txt('kefkasTower '..tostring(kefkasTower))
-		txt('battleProbs '..tostring(battleProbs))
 		txt('encounterOptionsIndex '..tostring(encounterOptionsIndex))	-- 0-255
 
 		local formationOptsAddr = blobaddr('data', 29) + (encounterOptionsIndex << 3)
@@ -2039,6 +2056,7 @@ Client.render = |:|do
 		end
 		matpop()
 	end
+--]]
 
 	-- end of update, after GUI, turn on DoF and HDR so the post pass will apply it (to everything except the GUI)
 	poke(ramaddr'HD2DFlags', HD2DFlags_useDoF | HD2DFlags_useHDR)

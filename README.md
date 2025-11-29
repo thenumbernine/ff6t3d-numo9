@@ -216,3 +216,5 @@ pruning old data:
 
 - change background upon stage change
 - make sure daylight vs torchlight setup changes upon stage change
+
+- gotta add proper battle popups of what you won

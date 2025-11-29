@@ -35,7 +35,6 @@ for y=0,255 do
 		local dstindex = x | (y << 8)
 		local sectorIndex = ((x >> 5) & 7) | (((y >> 5) & 7) << 3)
 		local sectorBattles = ff6.worldMapBattleGroups + sectorIndex
-		local encounterRates = ff6.worldBattleProbability + sectorIndex
 		-- now decide which of the 4 map types we're in
 		-- TODO how does the ff6 do that?
 		local tileprops = ffi.cast('WorldTileProps_t*', tilepropmap.buffer + 3 * dstindex)
@@ -58,7 +57,8 @@ for y=0,255 do
 		end
 		local dstptr = battlemap.buffer + 3 * dstindex
 		dstptr[0] = battleSetIndex
-		dstptr[1] = encounterRates[0]
+		--local encounterRates = ff6.worldBattleProbability + sectorIndex
+		--dstptr[1] = encounterRates[0]	-- this value is 0 for 121 out of 128 of the sectors in the WoB+WoR ... so if I really do want then I'll hard-code it for its special case battles.
 	end
 end
 
