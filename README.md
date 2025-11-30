@@ -217,4 +217,5 @@ pruning old data:
 - change background upon stage change
 - make sure daylight vs torchlight setup changes upon stage change
 
-- gotta add proper battle popups of what you won
+- add monster bodies.  dont use the monsters sprite.  use a FFT sprite or something. or a treasure chest. idk.
+- add proper battle popups of what you won

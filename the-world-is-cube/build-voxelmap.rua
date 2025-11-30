@@ -6,13 +6,13 @@ local touv = |t| ((t&0x1f)>>1, ((t>>5)&0x1f)>>1)
 
 local Image = require 'image'
 
-local tilemap = Image'wob-tilemap.png'			-- use ff6lib/maps/tilemap0.png for WoB
+local tilemap = Image'wob-tilemap.png'			-- use ff6/maps/tilemap0.png for WoB
 assert.eq(tilemap.width, 256)
 assert.eq(tilemap.height, 256)
 assert.eq(tilemap.channels, 3)
 assert.eq(ffi.sizeof(tilemap.format), 1)
 
-local tilepropmap = Image'wob-tileprops.png'	-- use ff6lib/maps/maplayout0.png for WoB .. holds the WorldTileProps_t
+local tilepropmap = Image'wob-tileprops.png'	-- use ff6/maps/maplayout0.png for WoB .. holds the WorldTileProps_t
 assert.eq(tilepropmap.width, 256)
 assert.eq(tilepropmap.height, 256)
 assert.eq(tilepropmap.channels, 3)
@@ -26,7 +26,7 @@ if #rom == romExpectedSize + 0x200 then
 	rom = string.csub(rom, 0x200)
 end
 assert.len(rom, romExpectedSize)
-local ff6 = require 'ff6lib.ff6'(ffi.cast('uint8_t*', rom))
+local ff6 = require 'ff6'(ffi.cast('uint8_t*', rom))
 
 -- I can convert the 32x32 random battle sections + tilepropmap tile types into a 256x256 -> 8 bits of wht battle group + 
 local battlemap = Image(256, 256, 3, 'uint16_t')
