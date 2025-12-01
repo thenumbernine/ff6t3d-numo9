@@ -42,26 +42,27 @@ for y=0,255 do
 		-- now decide which of the 4 map types we're in
 		-- TODO how does the ff6 do that?
 		local tileprops = tilepropmap[dstindex]
-		local battleSetIndex = 0
+
+		-- inverse-map of "BattleBGGroupTbl" in src/field/battle.asm of everything8215's disasm
+		local terrain
 		if tileprops.battleBackground == 0	-- field WoB
-		or tileprops.battleBackground == 5	-- field WoR
+		or tileprops.battleBackground == 4	-- ???
+		or tileprops.battleBackground == 6	-- ???
+		or tileprops.battleBackground == 7	-- ???
 		then
-			battleSetIndex = sectorBattles.grass
+			terrain = 0
 		elseif tileprops.battleBackground == 3	-- forest WoB
-		or tileprops.battleBackground == 1	-- forest WoR
+		or tileprops.battleBackground == 1		-- forest WoR
 		then
-			battleSetIndex = sectorBattles.forest
-		elseif tileprops.battleBackground == 2	-- desert WoB
-		then
-			battleSetIndex = sectorBattles.desert
-		else--elseif tileprops.battleBackground == 6 then	-- veldt
-			battleSetIndex = sectorBattles.dirt
-		-- else 7 is clouds, 4 is zozo interior
-		-- I'm sure I got one wrong
+			terrain = 1
+		elseif tileprops.battleBackground == 2 then	-- desert WoB
+			terrain = 2
+		elseif tileprops.battleBackground == 5 then	-- field WoR
+			terrain = 3
 		end
-		battlemap[dstindex] = battleSetIndex
-		--local encounterRates = ff6.worldBattleProbability + sectorIndex
-		--battlemap[dstindex] |= encounterRates[0] << 8	-- this value is 0 for 121 out of 128 of the sectors in the WoB+WoR ... so if I really do want then I'll hard-code it for its special case battles.
+		battlemap[dstindex] = sectorBattles.s[terrain]
+		--local encounterRate = (ff6.worldSectorRandomBattleEncounterRatesPerTerrain[sectorIndex] >> (terrain << 1)) & 3
+		--battlemap[dstindex] |= encounterRate << 8	-- this value is barely ever used, and half the time it is used it looks like a mistake.  except maybe the first 3 sectors you walk through.
 	end
 end
 
