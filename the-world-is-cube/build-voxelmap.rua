@@ -4,40 +4,44 @@ require 'vec-ffi'
 
 local touv = |t| ((t&0x1f)>>1, ((t>>5)&0x1f)>>1)
 
-local Image = require 'image'
-
-local tilemap = Image'wob-tilemap.png'			-- use ff6/maps/tilemap0.png for WoB
-assert.eq(tilemap.width, 256)
-assert.eq(tilemap.height, 256)
-assert.eq(tilemap.channels, 3)
-assert.eq(ffi.sizeof(tilemap.format), 1)
-
-local tilepropmap = Image'wob-tileprops.png'	-- use ff6/maps/maplayout0.png for WoB .. holds the WorldTileProps_t
-assert.eq(tilepropmap.width, 256)
-assert.eq(tilepropmap.height, 256)
-assert.eq(tilepropmap.channels, 3)
-assert.eq(ffi.sizeof(tilepropmap.format), 1)
-
 local infn = assert(..., "expected ROM filename")
-local rom = assert(path(infn):read())
-local romExpectedSize = 0x300000
-if #rom == romExpectedSize + 0x200 then
-	print('rom has a header, chopping it off...')
-	rom = string.csub(rom, 0x200)
-end
-assert.len(rom, romExpectedSize)
-local ff6 = require 'ff6'(ffi.cast('uint8_t*', rom))
+local ff6 = require 'ff6'((assert(path(infn):read())))
+local map0 = assert(ff6.getMap(0))
+local map0width, map0height = map0!.layerSizes![1]:unpack()
+local map0volume = map0width * map0height
 
--- I can convert the 32x32 random battle sections + tilepropmap tile types into a 256x256 -> 8 bits of wht battle group + 
-local battlemap = Image(256, 256, 3, 'uint16_t')
+local tilemap = ffi.new('uint16_t[?]', map0volume)
+do
+	ffi.fill(tilemap, ffi.sizeof(tilemap))
+	local src = ffi.cast('uint8_t*', map0!.layouts![1]!.data)
+	for i=0,map0volume-1 do	-- map size
+		tilemap[i] =
+			((src[i] & 0xf) << 1)
+			| ((src[i] & 0xf0) << 2)
+	end
+end
+
+
+local tilepropmap = ffi.new('WorldTileProps_t[?]', map0volume)
+do
+	ffi.fill(tilepropmap, ffi.sizeof(tilepropmap))
+	local src = ffi.cast('uint8_t*', map0!.layouts![1]!.data)
+	local tilePropsPtr = ffi.cast('WorldTileProps_t*', map0.tilePropsData)
+	for i=0,map0volume-1 do	-- map size
+		tilepropmap[i] = tilePropsPtr[src[i]]
+	end
+end
+
+-- I can convert the 32x32 random battle sections + tilepropmap tile types into a 256x256 -> 8 bits of wht battle group +
+local battlemap = ffi.new('uint16_t[?]', map0volume)
 for y=0,255 do
 	for x=0,255 do
 		local dstindex = x | (y << 8)
 		local sectorIndex = ((x >> 5) & 7) | (((y >> 5) & 7) << 3)
-		local sectorBattles = ff6.worldMapBattleGroups + sectorIndex
+		local sectorBattles = ff6.worldSectorRandomBattlesPerTerrain + sectorIndex
 		-- now decide which of the 4 map types we're in
 		-- TODO how does the ff6 do that?
-		local tileprops = ffi.cast('WorldTileProps_t*', tilepropmap.buffer + 3 * dstindex)
+		local tileprops = tilepropmap[dstindex]
 		local battleSetIndex = 0
 		if tileprops.battleBackground == 0	-- field WoB
 		or tileprops.battleBackground == 5	-- field WoR
@@ -55,32 +59,28 @@ for y=0,255 do
 		-- else 7 is clouds, 4 is zozo interior
 		-- I'm sure I got one wrong
 		end
-		local dstptr = battlemap.buffer + 3 * dstindex
-		dstptr[0] = battleSetIndex
+		battlemap[dstindex] = battleSetIndex
 		--local encounterRates = ff6.worldBattleProbability + sectorIndex
-		--dstptr[1] = encounterRates[0]	-- this value is 0 for 121 out of 128 of the sectors in the WoB+WoR ... so if I really do want then I'll hard-code it for its special case battles.
+		--battlemap[dstindex] |= encounterRates[0] << 8	-- this value is 0 for 121 out of 128 of the sectors in the WoB+WoR ... so if I really do want then I'll hard-code it for its special case battles.
 	end
 end
 
 local readTile = |srci,srcj| do
-	assert.le(0, srci)	assert.lt(srci, tilemap.width)
-	assert.le(0, srcj)	assert.lt(srcj, tilemap.height)
-	local srcptr = tilemap.buffer + 3 * (srci + tilemap.width * srcj)
-	return ffi.cast('uint16_t*', srcptr)[0]
+	assert.le(0, srci)	assert.lt(srci, map0width)
+	assert.le(0, srcj)	assert.lt(srcj, map0height)
+	return tilemap[srci + map0width * srcj]
 end
 
 local readTileProps = |srci,srcj|do
-	assert.le(0, srci)	assert.lt(srci, tilepropmap.width)
-	assert.le(0, srcj)	assert.lt(srcj, tilepropmap.height)
-	local srcptr = tilepropmap.buffer + 3 * (srci + tilepropmap.width * srcj)
-	return ffi.cast('uint16_t*', srcptr)[0]
+	assert.le(0, srci)	assert.lt(srci, map0width)
+	assert.le(0, srcj)	assert.lt(srcj, map0height)
+	return ffi.cast('uint16_t*', tilepropmap)[srci + map0width * srcj]
 end
 
 local readBattleProps = |srci,srcj|do
-	assert.le(0, srci)	assert.lt(srci, battlemap.width)
-	assert.le(0, srcj)	assert.lt(srcj, battlemap.height)
-	local srcptr = battlemap.buffer + 3 * (srci + battlemap.width * srcj)
-	return ffi.cast('uint16_t*', srcptr)[0]
+	assert.le(0, srci)	assert.lt(srci, map0width)
+	assert.le(0, srcj)	assert.lt(srcj, map0height)
+	return battlemap[srci + map0width * srcj]
 end
 
 
