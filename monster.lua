@@ -1,5 +1,6 @@
 Monster = BattleEnt:subclass()
 Monster.wanderIdle = true
+Monster.spriteScale = vec2(.5, .5)
 Monster.init=|:,...|do
 --[[
 	local smallest

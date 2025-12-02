@@ -1112,7 +1112,13 @@ trace('spell cost',cost)
 								end))
 								-- wait half a second or so between animations per unit
 								sleep(.5)
-								calc:castSpell(hitUnit, caster, spell)
+								calc:castSpell(
+									hitUnit,	-- target
+									caster,		-- caster
+									spell,		-- spell
+									false,		-- inmenu
+									false		-- multiple targets <-> half damage ... should I even do this ever?
+								)
 							end
 						end
 					end

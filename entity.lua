@@ -2,6 +2,7 @@
 -- maybe move that to BattleEnt?
 Entity = class()
 Entity.name = 'Entity'
+Entity.spriteScale = vec2(1,1)
 Entity.init = |:,args| do
 	self.stage = args!.stage
 	self.stage.ents:insert(self)
@@ -370,11 +371,11 @@ end
 		-- now everything is mirrored
 		-- so to get left, we have to apply mirror to what is normal left
 		spr(spriteIndex,
-			4 * spriteWidth / 16,
-			-8 * spriteHeight / 16,
+			self.spriteScale.x * 4 * spriteWidth / 16,
+			-self.spriteScale.y * 8 * spriteHeight / 16,
 			spriteWidth, spriteHeight,
 			hflip and 1 or 0,
-			-1 / 16, 1 / 16
+			-self.spriteScale.x / 16, self.spriteScale.y / 16
 		)
 		poke(ramaddr'paletteBlobIndex', 0)
 	else

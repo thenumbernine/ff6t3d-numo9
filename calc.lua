@@ -98,7 +98,7 @@ end
 
 
 -- TODO move multiple item targets inside, as it is outside atm?
-function Calc:castSpell(target, caster, spell, inmenu)
+function Calc:castSpell(target, caster, spell, inmenu, multiTargetHalfDamgae)
 	assert(target)
 	assert(spell)
 	assert(caster)
@@ -116,7 +116,7 @@ trace('Calc:castSpell spell='..spell.name..' target='..(target.anim?.name or 'ni
 			self:miss(target)
 		end
 	else
-		self:dealDamage(target, caster, nil, spell, #targets > 1)
+		self:dealDamage(target, caster, nil, spell, multiTargetHalfDamgae)
 	end
 end
 
@@ -264,11 +264,11 @@ end
 args:
 	defender
 	attacker
-	weapon				-- optional
-	spell				-- optional
-						-- if neither weapon nor spell then we're fighting with our hands
-	multipleTargets		-- flag for halving damage if we are targetting multiple targets
-	weaponField			-- for attacking weapon, where it is equipped.  only used for breaking-on-attack
+	weapon					-- optional
+	spell					-- optional
+							-- if neither weapon nor spell then we're fighting with our hands
+	multiTargetHalfDamage	-- flag for halving damage if we are targetting multiple targets
+	weaponField				-- for attacking weapon, where it is equipped.  only used for breaking-on-attack
 
 TODO
 
@@ -279,7 +279,7 @@ otherwise just +1
 weapon.name == 'Sniper' ??? flags?
 ... works like 'Hawk Eye' bonus above
 --]]
-function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, weaponField)
+function Calc:dealDamage(defender, attacker, weapon, spell, multiTargetHalfDamage, weaponField)
 	trace('dealDamage weapon=',weapon and weapon.name,' spell=',spell and spell.name)
 
 	local attackIsMagic = spell and not spell.physical
@@ -405,7 +405,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multipleTargets, wea
 
 			if dmg > 0 and not spellFromUseAsItem then
 
-				if multipleTargets
+				if multiTargetHalfDamage
 				and not (spell and spell.noPenaltyForMultiple)
 				then
 					dmg = math.floor(dmg / 2)
