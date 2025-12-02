@@ -7,10 +7,9 @@
 
 4) run `./build-voxelmap.rua path/to/ff6.smc` 
 	- this converts the WoB tilemap into `ff6t3d/the-world-is-cube/wob-voxelmap.vox`
-	- this also creates `wob-voxelmaplayout.vox` to hold the world map properties and encounter properties
-4.1) then copy `wob-voxelmap.vox` to `ff6t3d/voxelmap5.vox`
-4.2) then open it in the game and touch up the edges and save the cart
-4.3) then re-extract the cart, and copy `ff6t3d/voxelmap5.vox` back `ff6t3d/the-world-is-cube/wob-voxelmap.vox`
-5) run ./rotate-voxelmap.rua to convert that into 6 copies of flat faces, because for now I'm too lazy to implement standing on arbitrary sides of blocks.
-	- this creates `ff6t3d/the-world-is-cube/voxelmap7.vox` ... 7-12.
-	- then copy them back over `ff6t3d/voxelmap7.vox` thru 12.
+		- copy it to `ff6t3d/voxelmap5.vox` for the in game's cube-world voxelmap.
+	- this also creates `ff6t3d/the-world-is-cube/voxelmap7.vox` thru `ff6t3d/the-world-is-cube/voxelmap12.vox`, for each for the sides (dragon, veldt, vector, empty, north pole, south pole)
+		- copy those over `ff6t3d/voxelmap7.vox` thru `ff6t3d/voxelmap12.vox`.
+	- this also creates `wob-voxelmaplayout.vox` to hold the world map properties and encounter properties ... but I don't use this anywhere at all right now.
+	- this also creates `layout0.u32` thru `layout5.u32`, for the tile properties / battle info for each side.
+		- these are then merged into a `data25.bin` blob using the `scripts/getblobs.rua` script.

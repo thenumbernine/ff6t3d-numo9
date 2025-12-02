@@ -184,8 +184,98 @@ for regionIndex,region in ipairs{
 	end
 end
 
+local dstVoxStr = dstVox:dataToStr()
+local dstTilePropsVoxStr = dstTilePropsVox:dataToStr()
+
 print'writing'
-path'wob-voxelmap.vox':write(dstVox:dataToStr())
-path'wob-voxelmaplayout.vox':write(dstTilePropsVox:dataToStr())
+path'wob-voxelmap.vox':write(dstVoxStr)
+path'wob-voxelmaplayout.vox':write(dstTilePropsVoxStr)
+
+
+-- now 
+-- for each side, rotate
+-- and then spit out that side to a 144x144x1 voxelmap file
+-- and then save as a separate face
+
+--[[
+weird require indexing but this is my current numo9 files relative to the projects path
+all because the typical numo9 require path is relative to the numo9/ path itself.
+and that because I want to put cart files in the numo9/ folder...
+... hmm maybe I should make a config folder for carts as well as save files?
+... or make one for both?
+--]]
+--local BlobVoxelMap = require 'numo9.numo9.blob.voxelmap'
+-- fails, but to include other files, I gotta tweak the path anyways
+package.path = package.path..';../../?.lua'
+local BlobVoxelMap = require 'numo9.blob.voxelmap'
+-- but in order to require this, I had to disable the global-scope search for font.png in numo9/video.lua ...
+local worldVox = BlobVoxelMap(dstVoxStr)
+local worldTilePropsVox = BlobVoxelMap(dstTilePropsVoxStr)
+
+
+-- just for this file
+BlobVoxelMap.saveTopFace=|:,fn| do
+	-- save the top face
+	local size = self:getVoxelSize()
+	local facev = ffi.new('uint32_t[?]', 3 + size.x * size.y)
+	facev[0], facev[1], facev[2] = size.x, size.y, 1
+	for y=0,size.y-1 do
+		for x=0,size.x-1 do
+			facev[3 + x + size.x * y] = self:getVoxelBlobPtr(x, y, size.z-1).intval
+		end
+	end
+	assert(path(fn):write(ffi.string(facev, ffi.sizeof(facev))))
+end
+
+
+for _,info in ipairs{
+	{create=|| BlobVoxelMap(dstVoxStr), outfn='voxelmap%d.vox'},
+	{create=|| BlobVoxelMap(dstTilePropsVoxStr), outfn='layout%d.u32', isLayout=true},
+} do
+	local cube = info.create()
+	local size = cube:getVoxelSize()
+	assert.eq(size, vec3i(144, 144, 144))
+
+	local saveTopFace = |side| cube:saveTopFace(info.outfn:format(7+side))
+	
+	-- hack the saveface output to write out uint16_t arrays
+	-- also hack it to not rotate voxel info, just keep it uint16
+	if info.isLayout then
+		cube.voxelRotate = |:, v| ffi.new('Voxel', v)	-- disable rotation for layout info
+		saveTopFace = |side| do
+			local facev = ffi.new('uint32_t[?]', size.x * size.y)
+			--local img = require 'image'(256, 256, 3, 'uint8_t'):clear()
+			for y=0,size.y-1 do
+				for x=0,size.x-1 do
+					-- cast will truncate, right? not clamp or anything stupid like float-to-int does?
+					-- just in case ...
+					local v = cube:getVoxelBlobPtr(x, y, size.z-1).intval
+					facev[x + size.x * y] = v
+					--ffi.cast('uint16_t*', img.buffer + (3 * (x + 256 * y)))[0] = v
+				end
+			end
+			assert(path(info.outfn:format(side)):write(ffi.string(facev, ffi.sizeof(facev))))
+			--img:save('tilemap'..(2+side)..'.png')
+		end
+	end
+
+	saveTopFace(4)	-- north pole is #11
+
+	cube:rotateVoxelsX()
+	saveTopFace(3)	-- equator side #1 is #10
+
+	cube:rotateVoxelsY()
+	saveTopFace(0)		-- equator side #2 is #7 - start map
+
+	cube:rotateVoxelsY()
+	saveTopFace(1)		-- equator side #3 is #8
+
+	cube:rotateVoxelsY()
+	saveTopFace(2)		-- equator side #4 is #9
+
+	cube:rotateVoxelsY()
+	cube:rotateVoxelsX()
+	saveTopFace(5)		-- south pole is #12
+end
 
 print'done'
