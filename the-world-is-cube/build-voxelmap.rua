@@ -85,6 +85,8 @@ local readBattleProps = |srci,srcj|do
 end
 
 
+-- TODO add padding z-layers, so each size is 144+2*epsilon
+-- then use this padding region to grow mountains/hills/etc
 local size = vec3i(144, 144, 144)
 
 -- our voxelmap

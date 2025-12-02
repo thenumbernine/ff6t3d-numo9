@@ -40,8 +40,8 @@ sheets 11-21 are monster sheets, goes with palettes 3-13.  TODO store tiles only
 
 sheets 22-28 are battle animation tile sheets, goes with palettes 14-21.  22-23 are 2bpp, 24-28 are 3bpp.  TODO bitplanes?
 
-sheet 29 goes with tilemap 0, which is the world map redone via ROM export.
-sheet 30 goes with tilemap 1, which is the world map redone via ROM export.
+sheet 29 goes with tilemap 0, which is the world map generated via ROM export.
+sheet 30 goes with tilemap 1, which is the world map generated via ROM export.
 
 ## voxelmaps:
 
