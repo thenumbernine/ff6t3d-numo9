@@ -100,6 +100,7 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 19 = cube like 0 but only bottom 1/4 is used.  honestly I made this with the intention of flipping it over and using it for a wood bridge.
 20 = narshe sloped chimney
 21 = thamasa square chimney (FIXME, put it on a wedge roof)
+22 = edges x- and y- are on z=0, then x+ and y+ slope up to z=1
 
 maybe make a ... cube like 0 except with no z- face.  great for optimizing bottom-borders where you never plan to see the bottom.
 either that or should I give all voxelmaps this flag, for which sides to occlude?
