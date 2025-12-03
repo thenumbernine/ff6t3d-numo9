@@ -2,7 +2,32 @@
 local vector = require 'ffi.cpp.vector-lua'
 require 'vec-ffi'
 
-local touv = |t| ((t&0x1f)>>1, ((t>>5)&0x1f)>>1)
+local tileIsWater = {}
+for k,v in ipairs{
+	74, 398, 796, 896,	-- UL
+	76, 396, 798, 898,	--    UR
+	138, 334, 860, 960,	--       LL
+	140, 332, 862, 962,	--          LR
+	16, 338, 606,			-- UL UR
+	144,- 466, 734, 		--       LL LR
+	78,						-- UL    LL
+	82,						--    UR    LR
+	14,						-- UL UR LL
+	18,						-- UL UR    LR
+	142,						-- UL    LL LR
+	146,						--    UR LL LR
+	12,						-- UL UR LL LR
+	400,						-- UL    LL
+	404,						--    UR    LR
+	336,						-- UL UR LL
+	340,						-- UL UR    LR
+	464,						-- UL    LL LR
+	468,						--    UR LL LR
+	402,						-- UL UR LL LR
+} do
+	tileIsWater[k] = true
+end
+
 
 local infn = assert(..., "expected ROM filename")
 local ff6 = require 'ff6'((assert(path(infn):read())))
@@ -15,9 +40,7 @@ do
 	ffi.fill(tilemap, ffi.sizeof(tilemap))
 	local src = ffi.cast('uint8_t*', map0!.layouts![1]!.data)
 	for i=0,map0volume-1 do	-- map size
-		tilemap[i] =
-			((src[i] & 0xf) << 1)
-			| ((src[i] & 0xf0) << 2)
+		tilemap[i] = ((src[i] & 0xf) << 1) | ((src[i] & 0xf0) << 2)
 	end
 end
 
@@ -72,10 +95,10 @@ local readTile = |srci,srcj| do
 	return tilemap[srci + map0width * srcj]
 end
 
-local readTileProps = |srci,srcj|do
+local readTilePropsPtr = |srci,srcj|do
 	assert.le(0, srci)	assert.lt(srci, map0width)
 	assert.le(0, srcj)	assert.lt(srcj, map0height)
-	return ffi.cast('uint16_t*', tilepropmap)[srci + map0width * srcj]
+	return ffi.cast('uint16_t*', tilepropmap) + (srci + map0width * srcj)
 end
 
 local readBattleProps = |srci,srcj|do
@@ -85,9 +108,14 @@ local readBattleProps = |srci,srcj|do
 end
 
 
+local worldSize = 144	-- size of world, without air
+local cubePadding = 5
 -- TODO add padding z-layers, so each size is 144+2*epsilon
 -- then use this padding region to grow mountains/hills/etc
-local size = vec3i(144, 144, 144)
+local size = vec3i(
+	worldSize + (cubePadding<<1),
+	worldSize + (cubePadding<<1),
+	worldSize + (cubePadding<<1))
 
 -- our voxelmap
 local dstVox = vector('uint32_t', size:volume() + 3)
@@ -98,7 +126,7 @@ ffi.fill(dstVox.v+3, ffi.sizeof'uint32_t' * size:volume())
 --]]
 -- [[ init to default value
 for i=0,size:volume()-1 do
-	dstVox.v[3+i] = 12	-- water
+	dstVox.v[3+i] = 0xffffffff	-- clear
 end
 --]]
 
@@ -113,7 +141,7 @@ for regionIndex,region in ipairs{
 	-- south continent will go on the side
 	{
 		x = 53, y = 136, w = 144, h = 110,
-		dst = |i,j| (size.x-1, i, size.z-1-(j+17)),	-- x+ face
+		dst = |i,j| (worldSize-1, i, size.z-1-(j+17)),	-- x+ face
 	},
 	-- TODO copy water over the corner of veldt that shows up here
 
@@ -123,23 +151,23 @@ for regionIndex,region in ipairs{
 -- or you can move the east continent up and screw up the connection point of the two (which nobody uses anyways)
 	{
 		x = 2, y = 1, w = 142, h = 142,	-- exclude right edge
-		dst = |i,j| (0,size.y-1-(i+1),size.z-1-(j+1)),					-- x- face
+		dst = |i,j| (0,worldSize-1-(i+1),worldSize-1-(j+1)),					-- x- face
 	},
 -- west continent opera house gets folded south
 	{
 		x = 2, y = 143, w = 48, h = 17,
-		dst = |i,j| (j+1,size.y-1-(i+1),0),					-- z- face
+		dst = |i,j| (j+1,worldSize-1-(i+1),0),					-- z- face
 		rot = 3,
 	},
 -- east edge will need custom mesh-voxels to properly have texcoords on both sides ... hmm ...
 	{
 		x = 145, y = 1, w = 1, h = 142,
-		dst = |i,j| (0,0,size.z-1-j, 0x14e),	-- x- face
+		dst = |i,j| (0,0,worldSize-1-j, 0x14e),	-- x- face
 	},
 -- east continent even with it, but veldt gets folded south
 	{
 		x = 144, y = 1, w = 108, h = 142,
-		dst = |i,j| (i+1,0,size.z-1-(j+1)),					-- y- face
+		dst = |i,j| (i+1,0,worldSize-1-(j+1)),					-- y- face
 	},
 -- east continent south edge custom voxels
 	{
@@ -165,33 +193,62 @@ for regionIndex,region in ipairs{
 		for i=0,region.w-1 do
 			local srci = i + region.x
 			local srcj = j + region.y
+			
+			local srcTilePropsPtr = readTilePropsPtr(srci, srcj)
+			local srcBattleProps = readBattleProps(srci, srcj)
+			local srctile = readTile(srci, srcj)
+			local tileprops = tilepropmap[srci | (srcj << 8)]
+
+			local alt = 0
+			if tileprops.battleBackground == 3	-- forest WoB
+			or tileprops.battleBackground == 1	-- forest WoR
+			then
+				alt = 1
+			-- I think there is no way to distinguish mountains from water based on tile properties
+			-- gotta use the tile image.
+			-- easier to use all blocking minus water (there's less water tiles ... because mountains is the default filler tile)
+			elseif tileprops.blocksWalking == 1
+			and not tileIsWater[srctile] 
+			then
+				alt = 1 + ffi.cast('WorldTileProps_t*', srcTilePropsPtr).airshipShadow
+			-- TODO elseif tileIsOcean then put water voxels...
+			end
 
 			local x,y,z, vox = region.dst(i,j, srci, srcj)
+			x += cubePadding
+			y += cubePadding
+			z += cubePadding
 			assert.le(0, x)	assert.lt(x, size.x)
 			assert.le(0, y)	assert.lt(y, size.y)
 			assert.le(0, z)	assert.lt(z, size.z)
-			local dstindex = 3 + x + size.x * (y + size.y * z)
-
-			local srctile = readTile(srci, srcj)
 			vox = vox or srctile | ((region.rot or 0) << 26)
-			dstVox.v[dstindex] = vox
 
 			-- copy tile properties over
 			-- TODO gotta incorporate my manual hand-tuning here ...
 			-- TODO stretch to edges also ...
-			local srcTileProps = readTileProps(srci, srcj)
-			local srcBattleProps = readBattleProps(srci, srcj)
-			dstTilePropsVox.v[dstindex] = srcTileProps | (srcBattleProps << 16)
+			dstTilePropsVox.v[3 + x + size.x * (y + size.y * z)] 
+			= srcTilePropsPtr[0] | (srcBattleProps << 16)
+
+error' TODO extrude along surface normal'
+			-- TODO traverse on side's normal
+			--for dz=0,alt do
+			--	local z2 = z + dz
+			--	assert.le(0, z2)
+			--	assert.lt(z2, size.z)
+				dstVox.v[3 + x + size.x * (y + size.y * z)] = vox
+			--end
 		end
 	end
 end
+
+-- TODO edges here somewhere or something
 
 local dstVoxStr = dstVox:dataToStr()
 local dstTilePropsVoxStr = dstTilePropsVox:dataToStr()
 
 print'writing'
-path'wob-voxelmap.vox':write(dstVoxStr)
-path'wob-voxelmaplayout.vox':write(dstTilePropsVoxStr)
+path'voxelmap5.vox':write(dstVoxStr)	-- goes to ../voxelmap5.vox
+--path'wob-voxelmaplayout.vox':write(dstTilePropsVoxStr)	-- not used
 
 
 -- now 
@@ -219,11 +276,14 @@ local worldTilePropsVox = BlobVoxelMap(dstTilePropsVoxStr)
 BlobVoxelMap.saveTopFace=|:,fn| do
 	-- save the top face
 	local size = self:getVoxelSize()
-	local facev = ffi.new('uint32_t[?]', 3 + size.x * size.y)
-	facev[0], facev[1], facev[2] = size.x, size.y, 1
-	for y=0,size.y-1 do
-		for x=0,size.x-1 do
-			facev[3 + x + size.x * y] = self:getVoxelBlobPtr(x, y, size.z-1).intval
+	local facev = ffi.new('uint32_t[?]', 3 + worldSize * worldSize * (cubePadding + 1))
+	facev[0], facev[1], facev[2] = worldSize, worldSize, (cubePadding + 1)
+	for z=0,cubePadding do
+		for y=0,worldSize-1 do
+			for x=0,worldSize-1 do
+				facev[3 + x + worldSize * (y + worldSize * z)]
+				= self:getVoxelBlobPtr(x + cubePadding, y + cubePadding, size.z-1-cubePadding+z).intval
+			end
 		end
 	end
 	assert(path(fn):write(ffi.string(facev, ffi.sizeof(facev))))
@@ -236,7 +296,6 @@ for _,info in ipairs{
 } do
 	local cube = info.create()
 	local size = cube:getVoxelSize()
-	assert.eq(size, vec3i(144, 144, 144))
 
 	local saveTopFace = |side| cube:saveTopFace(info.outfn:format(7+side))
 	
@@ -245,14 +304,14 @@ for _,info in ipairs{
 	if info.isLayout then
 		cube.voxelRotate = |:, v| ffi.new('Voxel', v)	-- disable rotation for layout info
 		saveTopFace = |side| do
-			local facev = ffi.new('uint32_t[?]', size.x * size.y)
+			local facev = ffi.new('uint32_t[?]', worldSize * worldSize)
 			--local img = require 'image'(256, 256, 3, 'uint8_t'):clear()
-			for y=0,size.y-1 do
-				for x=0,size.x-1 do
+			for y=0,worldSize-1 do
+				for x=0,worldSize-1 do
 					-- cast will truncate, right? not clamp or anything stupid like float-to-int does?
 					-- just in case ...
-					local v = cube:getVoxelBlobPtr(x, y, size.z-1).intval
-					facev[x + size.x * y] = v
+					local v = cube:getVoxelBlobPtr(x + cubePadding, y + cubePadding, size.z-cubePadding-1).intval
+					facev[x + worldSize * y] = v
 					--ffi.cast('uint16_t*', img.buffer + (3 * (x + 256 * y)))[0] = v
 				end
 			end

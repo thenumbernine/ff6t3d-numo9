@@ -99,7 +99,7 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 18 = cube like 0 but with ... x-axis mirrored, and handedness converted back to rhs.
 19 = cube like 0 but only bottom 1/4 is used.  honestly I made this with the intention of flipping it over and using it for a wood bridge.
 20 = narshe sloped chimney
-21 = thamasa square chimney
+21 = thamasa square chimney (FIXME, put it on a wedge roof)
 
 maybe make a ... cube like 0 except with no z- face.  great for optimizing bottom-borders where you never plan to see the bottom.
 either that or should I give all voxelmaps this flag, for which sides to occlude?
@@ -192,13 +192,9 @@ TODO:
 	- should I also bring back 'ok'/'no' to verify?
 	- or nah just do preview while choosing tile?
 
-- when an enemy dies, when the battle ends, it gets right back up.  but stays dead but standing. smh.
-
 - move .affiliation to player?
 
-- make battle menu disable while actions are going on ... or else itll let you fight twice.
-
-- show hp / stats of current unit
+- make battle menu disable while actions are going on ... or else itll let you Fight twice.
 
 
 - ok this is a mess:
@@ -217,7 +213,7 @@ pruning old data:
 - change background upon stage change
 - make sure daylight vs torchlight setup changes upon stage change
 
-- add monster bodies.  dont use the monsters sprite.  use a FFT sprite or something. or a treasure chest. idk.
+- change monster sprites when they die?  add monster bodies? skeleton sprite? treasure chest?
 - add proper battle popups of what you won
 
-- Fight isn't letting me select the tile ...
+- Fight isn't letting me select the tile ... only sometimes ... maybe it was the weapon I was equipped with?

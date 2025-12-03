@@ -49,9 +49,12 @@ Battle.updateCoroutine = |:|do
 		yield()
 	until self.done
 
+	-- finish battle
+
 	for _,army in ipairs(self.armies) do
 		-- unlink battle from the ents, armies, and players
 		army.battle = nil
+		army.currentEnt = nil
 		for _,ent in ipairs(army.ents) do
 			ent.battle = nil
 			-- reset attributes
@@ -59,7 +62,7 @@ Battle.updateCoroutine = |:|do
 		end
 	end
 
-	-- TODO here netcall finishBattle
+	-- TODO maybe, remove dead monsters / units?
 
 	for i=1,10 do
 		yield()
