@@ -219,3 +219,5 @@ pruning old data:
 
 - add monster bodies.  dont use the monsters sprite.  use a FFT sprite or something. or a treasure chest. idk.
 - add proper battle popups of what you won
+
+- Fight isn't letting me select the tile ...

@@ -33,3 +33,12 @@ blobNames = {
 	'worldTilePropLayout',	-- 25
 }
 blobIndex = table.map(blobNames, |name,i| (i,name)):setmetatable(nil)
+
+--[==[ TODO maybe
+-- I'm already sort of doing this with stageArgs in main.lua
+sheetNames = {}
+paletteNames = {}
+voxelmapNames = {}
+tilemapNames = {}
+meshNames = {}
+--]==]

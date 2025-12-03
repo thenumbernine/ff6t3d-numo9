@@ -83,22 +83,10 @@ scene_1.start = |:| do
 
 	for i=1,monsterCount do
 		local monsterIndex = math.random(0, #monsterStats-1)	-- 0-based
-		local stats = monsterStats![1+monsterIndex]
-		local sheetInfo = monsterSheetInfo![monsterSheetInfoIndex![1+monsterIndex]]
-
 		local e = Monster(
 			table(
-				stats,
+				monsterStats![1+monsterIndex],
 				{
-					stage = self.stage,
-					spriteIndex =
-						sheetInfo.pos[1]
-						| (sheetInfo.pos[2] << 5)
-						| (sheetInfo.sheet << 10),
-					palette = sheetInfo.sheet - 8,
-					spriteWidth = sheetInfo.size[1],
-					spriteHeight = sheetInfo.size[2],
-
 					-- TODO copy over attacks somehow
 					-- how to even register them as jobs?
 					-- as a spell? in one of the magic skills?
@@ -107,13 +95,13 @@ scene_1.start = |:| do
 					level = 20,
 					exp = table.sub(expForLevelUp, 1, 20):sum(),
 
+					stage = self.stage,
 					standPos = findPos(canStands),
 					dirIndex = math.random(0, 3),
 					army = Army{
 						affiliation = 'evil'..math.random(4),
 						player = Player(),	-- dummy player for enemies
 					},
-
 				}
 			):setmetatable(nil)
 		)

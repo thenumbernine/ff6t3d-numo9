@@ -747,21 +747,10 @@ Stage.onClientStepWorld = |:,ent| do
 			| (((peek(formAddr + 0xe) >> j) & 1) << 8)	-- high bit
 		if monsterIndex < 0x180 then
 			-- add this monster
-			local stats = monsterStats[monsterIndex+1]
-			local sheetInfo = monsterSheetInfo![monsterSheetInfoIndex![1+monsterIndex]]
-		
 			local e = Monster(
 				table(
-					stats,
+					monsterStats[monsterIndex+1],
 					{
-						spriteIndex =
-							sheetInfo.pos[1]
-							| (sheetInfo.pos[2] << 5)
-							| (sheetInfo.sheet << 10),
-						palette = sheetInfo.sheet - 8,
-						spriteWidth = sheetInfo.size[1],
-						spriteHeight = sheetInfo.size[2],
-
 						stage = self,
 						standPos = ent.standPos + vec3(math.random(-5,5), math.random(-5, 5), 0),
 						dirIndex = math.random(0, 3),

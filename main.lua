@@ -164,7 +164,6 @@ end
 --#include attributes.lua
 --#include skills.lua				-- bottom of skills will map jobs.skills to skills[] and map item.cast*  to spells[]
 --#include monsterstats.lua			-- needs to go after items and skills
---#include monster-sheet-info.lua
 --#include monster.lua
 --#include view.lua
 --#include client.lua
