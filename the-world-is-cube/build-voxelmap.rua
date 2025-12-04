@@ -2,23 +2,30 @@
 local vector = require 'ffi.cpp.vector-lua'
 require 'vec-ffi'
 
-local tc = |x,y| ((x<<1)|(y<<6))
+--[[
+weird require indexing but this is my current numo9 files relative to the projects path
+all because the typical numo9 require path is relative to the numo9/ path itself.
+and that because I want to put cart files in the numo9/ folder...
+... hmm maybe I should make a config folder for carts as well as save files?
+... or make one for both?
+--]]
+--local BlobVoxelMap = require 'numo9.numo9.blob.voxelmap'
+-- fails, but to include other files, I gotta tweak the path anyways
+package.path = package.path..';../../?.lua'
+local BlobVoxelMap = require 'numo9.blob.voxelmap'
+local Voxel = ffi.typeof'Voxel'
+-- but in order to require this, I had to disable the global-scope search for font.png in numo9/video.lua ...
 
+
+local tc4 = |x,y| (x|(y<<4))
+local tc5 = |x,y| ((x<<1)|(y<<6))
 
 local infn = assert(..., "expected ROM filename")
 local ff6 = require 'ff6'((assert(path(infn):read())))
 local map0 = assert(ff6.getMap(0))
 local map0width, map0height = map0!.layerSizes![1]:unpack()
 local map0volume = map0width * map0height
-
-local tilemap = ffi.new('uint16_t[?]', map0volume)
-do
-	ffi.fill(tilemap, ffi.sizeof(tilemap))
-	local src = ffi.cast('xy4b_t*', map0!.layouts![1]!.data)
-	for i=0,map0volume-1 do	-- map size
-		tilemap[i] = tc(src[i].x, src[i].y)	-- map from 4+4 to 5+5 bits
-	end
-end
+local map0tiles = ffi.cast('uint8_t*', map0!.layouts![1]!.data)
 
 local tilepropmap = ffi.new('WorldTileProps_t[?]', map0volume)
 do
@@ -64,98 +71,155 @@ for y=0,255 do
 end
 
 
+local voxels = {
+	clear = 0xffffffff,
+	grass = tc5(8,1),	-- tc5(15,10), tc5(2,15)	-- wow I expected more green grass tiles ...
+	forest = tc5(14,4)	-- forest-center tile
+		| (15 << 10),	-- mesh 15
+	ocean = tc5(6,0),
+}
 
-local altForTile = {}
-local meshForTile = {}	-- default is 0 = cube
-local orientationForTile = {}	-- default is whatever rot is
+local genForTile = {}		-- key is 4+4 bit tile index
 
 -- setup defaults
 for i=0,255 do
+	genForTile[i] = {}
 	local tileprops = ff6.WoBTileProps[i]
 	if tileprops.battleBackground == 3	-- forest WoB
 	or tileprops.battleBackground == 1	-- forest WoR
 	then
-		altForTile[i] = 1	-- forest
+		genForTile[i] = {
+			alt = 1,	-- forest
+			gen = |k, vox, region| do
+				if k == 0 then return voxels.grass end
+				return voxels.forest
+					| ((region.rot or 0) << 26)
+			end,
+		}
 
 	-- I think there is no way to distinguish mountains from water based on tile properties
 	-- gotta use the tile image.
 	-- easier to use all blocking minus water (there's less water tiles ... because mountains is the default filler tile)
 	-- TODO how come some waterfalls and rivers are still getting altitude?
 	elseif tileprops.blocksWalking == 1 then
-		altForTile[i] = tileprops.airshipShadow
+		genForTile[i].alt = tileprops.airshipShadow
+	else
+		genForTile[i].alt = 0
 	end
 end
 
 -- all water has 0 alt
 for _,k in ipairs{
-	tc(6,0), tc(7,0), tc(8,0), tc(9,0),
-	tc(7,1), tc(9,1),
-	tc(7,2), tc(8,2), tc(9,2),
-	tc(8,5), tc(9,5), tc(10,5),
-	tc(8,6), tc(9,6), tc(10,6),
-	tc(4,7), tc(5,7), tc(6,7), tc(8,7), tc(9,7), tc(10,7),
-	tc(4,8), tc(5,8), tc(6,8),
-	tc(4,9), tc(5,9), tc(6,9), tc(15,9),
-	tc(15,11),
+	tc4(6,0), tc4(7,0), tc4(8,0), tc4(9,0),
+	tc4(7,1), tc4(9,1),
+	tc4(7,2), tc4(8,2), tc4(9,2),
+	tc4(8,5), tc4(9,5), tc4(10,5),
+	tc4(8,6), tc4(9,6), tc4(10,6),
+	tc4(4,7), tc4(5,7), tc4(6,7), tc4(8,7), tc4(9,7), tc4(10,7),
+	tc4(4,8), tc4(5,8), tc4(6,8),
+	tc4(4,9), tc4(5,9), tc4(6,9), tc4(15,9),
+	tc4(15,11),
 } do
-	altForTile[k] = 0
+	genForTile[k].alt = 0
 end
 
 -- trees
 for _,k in ipairs{
-	tc(13,3), tc(14,3), tc(15,3),
-	tc(13,4), tc(14,4), tc(15,4),
-	tc(13,5), tc(14,5), tc(15,5),
+	tc4(13,3), tc4(14,3), tc4(15,3),
+	tc4(13,4), tc4(14,4), tc4(15,4),
+	tc4(13,5), tc4(14,5), tc4(15,5),
 } do
-	altForTile[k] = 1
+	genForTile[k].alt = 1
 end
 
 -- foothill mountains, aka 2-sides are mountains
 -- TODO use a voxel that is flat on 2 sides and slopes up to a corner on the opposite corner.
 for _,k in ipairs{
-	tc(1,1), tc(3,1), tc(1,3), tc(3,3),
-	tc(1,9), tc(3,9), tc(1,11), tc(3,11),
-	tc(7,12), tc(9,12),
+	tc4(1,1), tc4(3,1), tc4(1,3), tc4(3,3),
+	tc4(1,9), tc4(3,9), tc4(1,11), tc4(3,11),
+	tc4(7,12), tc4(9,12),
 } do
-	altForTile[k] = 1
+	--[[ TODO now that I've added backface culling, I now need to test handedness of occulded meshes
+	genForTile[k].alt = 1
+	genForTile[k].gen = |k, vox, region| do
+		if k > 0 then	-- for off-ground tile, use corner slope
+			return vox | (22 << 10)	-- use mesh 22
+		end
+	end
+	--]]
+	-- [[ until then just keep them on the ground I guess
+	genForTile[k].alt = 0
+	--]]
+end
+
+-- caves
+for _,k in ipairs{tc4(1,4), tc4(3,4)} do
+	genForTile[k] = {
+		alt = 2,
+		gen = |k, vox, region| do
+			if k == 0 then
+				return voxels.grass | ((region.rot or 0) << 26)
+			end
+			if k == 1 then
+				return (vox & 0x3ff)
+					| (
+						-- inv-rot orientation 0 on axis y=1 by amount 1
+						-- TODO I don't think it works for all sides ...
+						BlobVoxelMap.orientationInv[1+BlobVoxelMap.orientationRotations[
+							(region.rot or 0)
+							+1][1+1][1]
+						]
+						<< 26
+					)
+			end
+			if k == 2 then
+				return tc5(1,2) | ((region.rot or 0) << 26)
+			end
+		end,
+	}
 end
 
 -- plus mountain autotile
-for _,k in ipairs{tc(2,1), tc(1,2), tc(3,2), tc(2,3)} do
-	altForTile[k] = 2
+for _,k in ipairs{tc4(2,1), tc4(1,2), tc4(3,2), tc4(2,3)} do
+	genForTile[k].alt = 2
 end
 
-for _,k in ipairs{tc(2,2)} do
-	altForTile[k] = 3
+-- plus mountain autotile center
+for _,k in ipairs{tc4(2,2)} do
+	genForTile[k].alt = 3
 end
 
 -- white cap mountains
 for _,k in ipairs{
-	320, 322,
-	384, 386,
+	tc4(0,5), tc4(1,5),
+	tc4(0,6), tc4(1,6),
 } do
-	altForTile[k] = 4
+	genForTile[k].alt = 4
 end
 
 -- towns and castles.  TODO use a billboard sprite
 for _,k in ipairs{
-	tc(5,3), tc(6,3), tc(6,4),	-- towns
-	tc(5,4),					-- opera house
-	tc(7,3), tc(8,3), tc(7,4), tc(8,4),	-- desert Figaro
-	tc(2,5), tc(3,5), tc(2,6), tc(3,6),	-- doma? vector? idk?
-	tc(7,9), tc(8,9), tc(7,10), tc(8,10),	-- grass Figaro
+	tc4(5,3), tc4(6,3), tc4(6,4),	-- towns
+	tc4(5,4),					-- opera house
+	tc4(7,3), tc4(8,3), tc4(7,4), tc4(8,4),	-- desert Figaro
+	tc4(2,5), tc4(3,5), tc4(2,6), tc4(3,6),	-- doma? vector? idk?
+	tc4(7,9), tc4(8,9), tc4(7,10), tc4(8,10),	-- grass Figaro
 } do
-	altForTile[k] = 1
-	orientationForTile[k] = 20	-- xyz-aligned billboard
+	genForTile[k] = {
+		alt = 1,
+		gen = |k, vox, region| do
+			if k == 0 then return voxels.grass end
+			return (vox & 0x3ff)	-- maintain tex
+				| (2 << 10)		-- billboard voxel
+				| (20 << 26)	-- xyz-aligned billboard orientation
+		end,
+	}
 end
 
 -- individual tree tiles:
--- tc(9,3), tc(10,3), tc(11,3), tc(12,3),
--- tc(9,4), tc(10,4), tc(11,4), tc(12,4),
--- tc(11,5), tc(12,5),
-
-
-
+-- tc4(9,3), tc4(10,3), tc4(11,3), tc4(12,3),
+-- tc4(9,4), tc4(10,4), tc4(11,4), tc4(12,4),
+-- tc4(11,5), tc4(12,5),
 
 
 
@@ -174,14 +238,22 @@ local size = vec3i(
 local dstVox = vector('uint32_t', size:volume() + 3)
 assert.eq(#dstVox, size:volume() + 3)	-- cuz i forget my ctor args
 dstVox.v[0], dstVox.v[1], dstVox.v[2] = size:unpack()
---[[ init to zero, mesh 0 = cube, tile 0 = sea
-ffi.fill(dstVox.v+3, ffi.sizeof'uint32_t' * size:volume())
---]]
--- [[ init to default value
-for i=0,size:volume()-1 do
-	dstVox.v[3+i] = 0xffffffff	-- clear
+-- init to water inside worldSize, clear otherwise
+do
+	local i = 3
+	for z=0,size.z-1 do
+		for y=0,size.y-1 do
+			for x=0,size.x-1 do
+				dstVox.v[i] = (x >= cubePadding and x < cubePadding + worldSize)
+					and (y >= cubePadding and y < cubePadding + worldSize)
+					and (z >= cubePadding and z < cubePadding + worldSize)
+					and voxels.ocean
+					or voxels.clear
+				i += 1
+			end
+		end
+	end
 end
---]]
 
 -- our tile properties
 local dstTilePropsVox = vector('uint32_t', size:volume() + 3)
@@ -205,20 +277,30 @@ for regionIndex,region in ipairs{
 -- or you can move the east continent up and screw up the connection point of the two (which nobody uses anyways)
 	{
 		x = 2, y = 1, w = 142, h = 142,	-- exclude right edge
-		dst = |i,j| (0,worldSize-1-(i+1),worldSize-1-(j+1)),					-- x- face
+		dst = |i,j| do			-- x- face
+			return 0, worldSize-1-(i+1), worldSize-1-(j+1),
+				(i > 100 and j > 120 and 6 or nil)	-- 6 == srctile of ocean
+		end,
+		-- why does rot=0 work? but not for caves?
+		--       3 6 11 12 19 27 31 <- rots that work for caves' sides ... 
+		-- TODO I should be doing a y- rot applied to caves to put the top with proper orientation onto the side ...
+		-- 0 1 2 3 6 22 23 25 <- rots taht work for the ground 
+		--rot = 6,
+		--rot = 16,	-- x- rotation
+		--rot = 12,	-- y- rotation works
 		normal = vec3i(-1,0,0),
 	},
 -- west continent opera house gets folded south
 	{
 		x = 2, y = 143, w = 48, h = 17,
 		dst = |i,j| (j+1,worldSize-1-(i+1),0),					-- z- face
-		rot = 3,
+		rot = 3,	-- z- rotation
 		normal = vec3i(0,0,-1),
 	},
 -- east edge will need custom mesh-voxels to properly have texcoords on both sides ... hmm ...
 	{
 		x = 145, y = 1, w = 1, h = 142,
-		dst = |i,j| (0,0,worldSize-1-j, 0x14e),	-- x- face
+		dst = |i,j| (0,0,worldSize-1-j, tc5(14,8)),		-- x- face
 	},
 -- east continent even with it, but veldt gets folded south
 	{
@@ -229,7 +311,7 @@ for regionIndex,region in ipairs{
 -- east continent south edge custom voxels
 	{
 		x = 145, y = 1, w = 108, h = 142,
-		dst = |i,j| (i+1,0,0, 0x14e),
+		dst = |i,j| (i+1,0,0, tc5(14,8)),
 	},
 -- east continent half that gets folded down ...
 	{
@@ -251,45 +333,50 @@ for regionIndex,region in ipairs{
 		for i=0,region.w-1 do
 			local srci = i + region.x
 			local srcj = j + region.y
-			assert.le(0, srci)	assert.lt(srci, 256)
-			assert.le(0, srcj)	assert.lt(srcj, 256)
+			assert.le(0, srci) assert.lt(srci, 256)
+			assert.le(0, srcj) assert.lt(srcj, 256)
 
 			local srcindex = srci | (srcj << 8)
-			local srcBattleProps = battlemap[srcindex]
-			local srctile = tilemap[srcindex]
-			local tileprops = tilepropmap[srcindex]
+			local battleProps = battlemap[srcindex]
+			local tileProps = tilepropmap + srcindex
 
-			local alt = altForTile[srctile] or 0
+			local x,y,z, srctile = region.dst(i,j, srci, srcj)
 
-			local x,y,z, vox = region.dst(i,j, srci, srcj)
+			srctile = srctile or map0tiles[srcindex]
+			local gen = genForTile[srctile]
+
 			x += cubePadding
 			y += cubePadding
 			z += cubePadding
 			assert.le(0, x)	assert.lt(x, size.x)
 			assert.le(0, y)	assert.lt(y, size.y)
 			assert.le(0, z)	assert.lt(z, size.z)
-			vox = vox or srctile | ((region.rot or 0) << 26)
 
-			-- copy tile properties over
+			local tile55 = tc5(srctile&0xf, (srctile>>4)&0xf)	-- convert ff6's 44 tile to numo9's 55 tile
+			local vox = (tile55 | ((region.rot or 0) << 26))	-- TODO use Voxel type?
+
 			-- TODO gotta incorporate my manual hand-tuning here ...
 			-- TODO stretch to edges also ...
+
+			-- copy tile properties over
 			dstTilePropsVox.v[3 + x + size.x * (y + size.y * z)]
-			= ffi.cast('uint16_t*', tileprops)[0] | (srcBattleProps << 16)
+			= ffi.cast('uint16_t*', tileProps)[0] | (battleProps << 16)
 
 			-- TODO traverse on side's normal
 			local normal = region.normal
 			if normal then
-				for k=0,alt do
+				for k=0,gen.alt do
 					local x2 = x + normal.x * k
 					local y2 = y + normal.y * k
 					local z2 = z + normal.z * k
 					assert.le(0, x2) assert.lt(x2, size.x)
 					assert.le(0, y2) assert.lt(y2, size.y)
 					assert.le(0, z2) assert.lt(z2, size.z)
-					dstVox.v[3 + x2 + size.x * (y2 + size.y * z2)] = vox
+					dstVox.v[3 + x2 + size.x * (y2 + size.y * z2)] = gen.gen and gen.gen(k, vox, region) or vox
 				end
 			else
-				dstVox.v[3 + x + size.x * (y + size.y * z)] = vox
+				-- doesn't exist on edges
+				dstVox.v[3 + x + size.x * (y + size.y * z)] = gen.gen and gen.gen(0, vox, region) or vox
 			end
 		end
 	end
@@ -310,18 +397,7 @@ path'voxelmap5.vox':write(dstVoxStr)	-- goes to ../voxelmap5.vox
 -- and then spit out that side to a 144x144x1 voxelmap file
 -- and then save as a separate face
 
---[[
-weird require indexing but this is my current numo9 files relative to the projects path
-all because the typical numo9 require path is relative to the numo9/ path itself.
-and that because I want to put cart files in the numo9/ folder...
-... hmm maybe I should make a config folder for carts as well as save files?
-... or make one for both?
---]]
---local BlobVoxelMap = require 'numo9.numo9.blob.voxelmap'
--- fails, but to include other files, I gotta tweak the path anyways
-package.path = package.path..';../../?.lua'
-local BlobVoxelMap = require 'numo9.blob.voxelmap'
--- but in order to require this, I had to disable the global-scope search for font.png in numo9/video.lua ...
+
 local worldVox = BlobVoxelMap(dstVoxStr)
 local worldTilePropsVox = BlobVoxelMap(dstTilePropsVoxStr)
 
@@ -370,7 +446,6 @@ for _,info in ipairs{
 				end
 			end
 			assert(path(info.outfn:format(side)):write(ffi.string(facev, ffi.sizeof(facev))))
-			--img:save('tilemap'..(2+side)..'.png')
 		end
 	end
 
