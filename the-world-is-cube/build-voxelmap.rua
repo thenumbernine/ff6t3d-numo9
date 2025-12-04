@@ -182,6 +182,8 @@ for _,k in ipairs{tc4(2,2)} do
 end
 
 -- white cap mountains
+-- index #2 in the list has the identity rotation
+-- orientation3D's should be: 3 0 1 2, aka along the z-axis
 for rot,k in ipairs{
 	tc4(0,5), tc4(1,5),
 	tc4(1,6), tc4(0,6),
@@ -190,9 +192,11 @@ for rot,k in ipairs{
 		alt = 4,
 		gen = |k, vox, region| do
 			if k == 4 then
-				--vox |= (22 << 10)	-- use mesh 22 .  TODO don't until you fix the occlusion stuff.
+				vox |= (22 << 10)	-- use mesh 22 .  TODO don't until you fix the occlusion stuff.
 				-- TODO also rotate based on which of our 4 mountain peaks we're on
-				vox = BlobVoxelMap:voxelRotate(vox, 0, rot-1).intval
+				vox = BlobVoxelMap:voxelRotate(vox, 2, rot-1).intval
+				vox &= ~0x3ff
+				vox |= tc5(0,5)	-- just use upper-left, but rotated, since we have to rotate the mesh, and I don't have separate tile rot and mesh rot bits.
 				return vox
 			end
 		end,
@@ -264,6 +268,17 @@ ffi.fill(dstTilePropsVox.v+3, ffi.sizeof'uint32_t' * size:volume())
 
 -- ok now copy dif continent regions to dif sides
 for regionIndex,region in ipairs{
+
+	-- north side, white cap on top, so I can debug them...
+	{
+		x = 47, y = 41, w = 2, h = 2,
+		dst = |i,j| (i+71, j+71, worldSize-1, ({
+				{tc4(0,5), tc4(1,5)},
+				{tc4(0,6), tc4(1,6)},
+			})[j+1][i+1]
+		),
+		normal = vec3i(0,0,1),
+	},
 
 	-- south continent will go on the side
 	{
