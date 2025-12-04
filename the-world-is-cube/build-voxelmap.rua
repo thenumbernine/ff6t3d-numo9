@@ -161,16 +161,8 @@ for _,k in ipairs{tc4(1,4), tc4(3,4)} do
 				return voxels.grass | ((region.rot or 0) << 26)
 			end
 			if k == 1 then
-				return (vox & 0x3ff)
-					| (
-						-- inv-rot orientation 0 on axis y=1 by amount 1
-						-- TODO I don't think it works for all sides ...
-						BlobVoxelMap.orientationInv[1+BlobVoxelMap.orientationRotations[
-							(region.rot or 0)
-							+1][1+1][1]
-						]
-						<< 26
-					)
+				-- rot on axis y=1 by amount 1
+				return BlobVoxelMap:voxelRotate(vox, 1, 1).intval
 			end
 			if k == 2 then
 				return tc5(1,2) | ((region.rot or 0) << 26)
@@ -190,11 +182,21 @@ for _,k in ipairs{tc4(2,2)} do
 end
 
 -- white cap mountains
-for _,k in ipairs{
+for rot,k in ipairs{
 	tc4(0,5), tc4(1,5),
-	tc4(0,6), tc4(1,6),
+	tc4(1,6), tc4(0,6),
 } do
-	genForTile[k].alt = 4
+	genForTile[k] = {
+		alt = 4,
+		gen = |k, vox, region| do
+			if k == 4 then
+				--vox |= (22 << 10)	-- use mesh 22 .  TODO don't until you fix the occlusion stuff.
+				-- TODO also rotate based on which of our 4 mountain peaks we're on
+				vox = BlobVoxelMap:voxelRotate(vox, 0, rot-1).intval
+				return vox
+			end
+		end,
+	}
 end
 
 -- towns and castles.  TODO use a billboard sprite
@@ -300,7 +302,7 @@ for regionIndex,region in ipairs{
 -- east edge will need custom mesh-voxels to properly have texcoords on both sides ... hmm ...
 	{
 		x = 145, y = 1, w = 1, h = 142,
-		dst = |i,j| (0,0,worldSize-1-j, tc5(14,8)),		-- x- face
+		dst = |i,j| (0,0,worldSize-1-j, tc4(14,8)),		-- x- face
 	},
 -- east continent even with it, but veldt gets folded south
 	{
@@ -311,7 +313,7 @@ for regionIndex,region in ipairs{
 -- east continent south edge custom voxels
 	{
 		x = 145, y = 1, w = 108, h = 142,
-		dst = |i,j| (i+1,0,0, tc5(14,8)),
+		dst = |i,j| (i+1,0,0, tc4(14,8)),
 	},
 -- east continent half that gets folded down ...
 	{
@@ -343,7 +345,7 @@ for regionIndex,region in ipairs{
 			local x,y,z, srctile = region.dst(i,j, srci, srcj)
 
 			srctile = srctile or map0tiles[srcindex]
-			local gen = genForTile[srctile]
+			local gen = genForTile![srctile]
 
 			x += cubePadding
 			y += cubePadding
