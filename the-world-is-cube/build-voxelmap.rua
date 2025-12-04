@@ -4,21 +4,99 @@ require 'vec-ffi'
 
 local tc = |x,y| ((x<<1)|(y<<6))
 
+
+local infn = assert(..., "expected ROM filename")
+local ff6 = require 'ff6'((assert(path(infn):read())))
+local map0 = assert(ff6.getMap(0))
+local map0width, map0height = map0!.layerSizes![1]:unpack()
+local map0volume = map0width * map0height
+
+local tilemap = ffi.new('uint16_t[?]', map0volume)
+do
+	ffi.fill(tilemap, ffi.sizeof(tilemap))
+	local src = ffi.cast('xy4b_t*', map0!.layouts![1]!.data)
+	for i=0,map0volume-1 do	-- map size
+		tilemap[i] = tc(src[i].x, src[i].y)	-- map from 4+4 to 5+5 bits
+	end
+end
+
+local tilepropmap = ffi.new('WorldTileProps_t[?]', map0volume)
+do
+	ffi.fill(tilepropmap, ffi.sizeof(tilepropmap))
+	local src = ffi.cast('uint8_t*', map0!.layouts![1]!.data)
+	for i=0,map0volume-1 do	-- map size
+		tilepropmap[i] = map0.tilePropsData[src[i]]
+	end
+end
+
+-- I can convert the 32x32 random battle sections + tilepropmap tile types into a 256x256 -> 8 bits of wht battle group +
+local battlemap = ffi.new('uint16_t[?]', map0volume)
+for y=0,255 do
+	for x=0,255 do
+		local dstindex = x | (y << 8)
+		local sectorIndex = ((x >> 5) & 7) | (((y >> 5) & 7) << 3)
+		local sectorBattles = ff6.worldSectorRandomBattlesPerTerrain + sectorIndex
+		-- now decide which of the 4 map types we're in
+		-- TODO how does the ff6 do that?
+		local tileprops = tilepropmap[dstindex]
+
+		-- inverse-map of "BattleBGGroupTbl" in src/field/battle.asm of everything8215's disasm
+		local terrain
+		if tileprops.battleBackground == 0	-- field WoB
+		or tileprops.battleBackground == 4	-- ???
+		or tileprops.battleBackground == 6	-- ???
+		or tileprops.battleBackground == 7	-- ???
+		then
+			terrain = 0
+		elseif tileprops.battleBackground == 3	-- forest WoB
+		or tileprops.battleBackground == 1		-- forest WoR
+		then
+			terrain = 1
+		elseif tileprops.battleBackground == 2 then	-- desert WoB
+			terrain = 2
+		elseif tileprops.battleBackground == 5 then	-- field WoR
+			terrain = 3
+		end
+		battlemap[dstindex] = sectorBattles.s[terrain]
+		--local encounterRate = (ff6.worldSectorRandomBattleEncounterRatesPerTerrain[sectorIndex] >> (terrain << 1)) & 3
+		--battlemap[dstindex] |= encounterRate << 8	-- this value is barely ever used, and half the time it is used it looks like a mistake.  except maybe the first 3 sectors you walk through.
+	end
+end
+
+
+
 local altForTile = {}
 local meshForTile = {}	-- default is 0 = cube
 local orientationForTile = {}	-- default is whatever rot is
 
+-- setup defaults
+for i=0,255 do
+	local tileprops = ff6.WoBTileProps[i]
+	if tileprops.battleBackground == 3	-- forest WoB
+	or tileprops.battleBackground == 1	-- forest WoR
+	then
+		altForTile[i] = 1	-- forest
+
+	-- I think there is no way to distinguish mountains from water based on tile properties
+	-- gotta use the tile image.
+	-- easier to use all blocking minus water (there's less water tiles ... because mountains is the default filler tile)
+	-- TODO how come some waterfalls and rivers are still getting altitude?
+	elseif tileprops.blocksWalking == 1 then
+		altForTile[i] = tileprops.airshipShadow
+	end
+end
+
 -- all water has 0 alt
 for _,k in ipairs{
-	12, 14, 16, 18,
-	78, 82,
-	142, 144, 146,
-	336, 338, 340,
-	400, 402, 404,
-	456, 458, 460, 464, 466, 468,
-	520, 522, 524,
-	584, 586, 588, 606,
-	734,
+	tc(6,0), tc(7,0), tc(8,0), tc(9,0),
+	tc(7,1), tc(9,1),
+	tc(7,2), tc(8,2), tc(9,2),
+	tc(8,5), tc(9,5), tc(10,5),
+	tc(8,6), tc(9,6), tc(10,6),
+	tc(4,7), tc(5,7), tc(6,7), tc(8,7), tc(9,7), tc(10,7),
+	tc(4,8), tc(5,8), tc(6,8),
+	tc(4,9), tc(5,9), tc(6,9), tc(15,9),
+	tc(15,11),
 } do
 	altForTile[k] = 0
 end
@@ -29,6 +107,7 @@ for _,k in ipairs{
 	tc(13,4), tc(14,4), tc(15,4),
 	tc(13,5), tc(14,5), tc(15,5),
 } do
+	altForTile[k] = 1
 end
 
 -- foothill mountains, aka 2-sides are mountains
@@ -76,65 +155,10 @@ end
 -- tc(11,5), tc(12,5),
 
 
-local infn = assert(..., "expected ROM filename")
-local ff6 = require 'ff6'((assert(path(infn):read())))
-local map0 = assert(ff6.getMap(0))
-local map0width, map0height = map0!.layerSizes![1]:unpack()
-local map0volume = map0width * map0height
-
-local tilemap = ffi.new('uint16_t[?]', map0volume)
-do
-	ffi.fill(tilemap, ffi.sizeof(tilemap))
-	local src = ffi.cast('uint8_t*', map0!.layouts![1]!.data)
-	for i=0,map0volume-1 do	-- map size
-		tilemap[i] = ((src[i] & 0xf) << 1) | ((src[i] & 0xf0) << 2)
-	end
-end
 
 
-local tilepropmap = ffi.new('WorldTileProps_t[?]', map0volume)
-do
-	ffi.fill(tilepropmap, ffi.sizeof(tilepropmap))
-	local src = ffi.cast('uint8_t*', map0!.layouts![1]!.data)
-	local tilePropsPtr = ffi.cast('WorldTileProps_t*', map0.tilePropsData)
-	for i=0,map0volume-1 do	-- map size
-		tilepropmap[i] = tilePropsPtr[src[i]]
-	end
-end
 
--- I can convert the 32x32 random battle sections + tilepropmap tile types into a 256x256 -> 8 bits of wht battle group +
-local battlemap = ffi.new('uint16_t[?]', map0volume)
-for y=0,255 do
-	for x=0,255 do
-		local dstindex = x | (y << 8)
-		local sectorIndex = ((x >> 5) & 7) | (((y >> 5) & 7) << 3)
-		local sectorBattles = ff6.worldSectorRandomBattlesPerTerrain + sectorIndex
-		-- now decide which of the 4 map types we're in
-		-- TODO how does the ff6 do that?
-		local tileprops = tilepropmap[dstindex]
 
-		-- inverse-map of "BattleBGGroupTbl" in src/field/battle.asm of everything8215's disasm
-		local terrain
-		if tileprops.battleBackground == 0	-- field WoB
-		or tileprops.battleBackground == 4	-- ???
-		or tileprops.battleBackground == 6	-- ???
-		or tileprops.battleBackground == 7	-- ???
-		then
-			terrain = 0
-		elseif tileprops.battleBackground == 3	-- forest WoB
-		or tileprops.battleBackground == 1		-- forest WoR
-		then
-			terrain = 1
-		elseif tileprops.battleBackground == 2 then	-- desert WoB
-			terrain = 2
-		elseif tileprops.battleBackground == 5 then	-- field WoR
-			terrain = 3
-		end
-		battlemap[dstindex] = sectorBattles.s[terrain]
-		--local encounterRate = (ff6.worldSectorRandomBattleEncounterRatesPerTerrain[sectorIndex] >> (terrain << 1)) & 3
-		--battlemap[dstindex] |= encounterRate << 8	-- this value is barely ever used, and half the time it is used it looks like a mistake.  except maybe the first 3 sectors you walk through.
-	end
-end
 
 
 local worldSize = 144	-- size of world, without air
@@ -231,32 +255,11 @@ for regionIndex,region in ipairs{
 			assert.le(0, srcj)	assert.lt(srcj, 256)
 
 			local srcindex = srci | (srcj << 8)
-			local srcTilePropsPtr = tilepropmap + srcindex
 			local srcBattleProps = battlemap[srcindex]
 			local srctile = tilemap[srcindex]
 			local tileprops = tilepropmap[srcindex]
 
-			local alt = altForTile[srctile]
-			if alt then
-				-- ... then use it
-
-			-- should already be in altForTile but who knows if there's some forest background straggling tiles ...
-			elseif tileprops.battleBackground == 3	-- forest WoB
-			or tileprops.battleBackground == 1	-- forest WoR
-			then
-				alt = 1	-- forest
-
-			-- I think there is no way to distinguish mountains from water based on tile properties
-			-- gotta use the tile image.
-			-- easier to use all blocking minus water (there's less water tiles ... because mountains is the default filler tile)
-			-- TODO how come some waterfalls and rivers are still getting altitude?
-			elseif tileprops.blocksWalking == 1 then
-				-- blocks walking, is not river? is mountain ... and then it seems it always has airshipShadow == either 1 or 2
-				alt = srcTilePropsPtr.airshipShadow
-			-- TODO elseif tileIsOcean then put water voxels...
-			else
-				alt = 0
-			end
+			local alt = altForTile[srctile] or 0
 
 			local x,y,z, vox = region.dst(i,j, srci, srcj)
 			x += cubePadding
@@ -271,7 +274,7 @@ for regionIndex,region in ipairs{
 			-- TODO gotta incorporate my manual hand-tuning here ...
 			-- TODO stretch to edges also ...
 			dstTilePropsVox.v[3 + x + size.x * (y + size.y * z)]
-			= ffi.cast('uint16_t*', srcTilePropsPtr)[0] | (srcBattleProps << 16)
+			= ffi.cast('uint16_t*', tileprops)[0] | (srcBattleProps << 16)
 
 			-- TODO traverse on side's normal
 			local normal = region.normal

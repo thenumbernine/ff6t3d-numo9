@@ -1,0 +1,58 @@
+# double slope to one corner
+# vtxs: [-64,64]^3
+# texcoords: (16x16)/256
+# edges x- and y- are on z=0, then x+ and y+ slope up to z=1
+mtllib mesh3d.mtl
+usemtl m
+# x- doesn't exist
+# y- doesn't exist
+# x+
+v 64 64 -64
+v 64 -64 -64
+v 64 64 64
+# y+
+v -64 64 -64
+v 64 64 -64
+v 64 64 64
+# z-
+v -64 -64 -64
+v -64 64 -64
+v 64 64 -64
+v 64 -64 -64
+# z+
+v -64 -64 64
+v -64 64 64
+v 64 64 64
+v 64 -64 64
+# x- doesn't exist
+# y- doesn't exist
+# x+
+vt 0.060546875 0.060546875
+vt 0.001953125 0.060546875
+vt 0.060546875 0.001953125
+# y+
+vt 0.060546875 0.060546875
+vt 0.001953125 0.060546875
+vt 0.001953125 0.001953125
+# z-
+vt 0.001953125 0.001953125
+vt 0.001953125 0.060546875
+vt 0.060546875 0.060546875
+vt 0.060546875 0.001953125
+# z+
+vt 0.001953125 0.001953125
+vt 0.001953125 0.060546875
+vt 0.060546875 0.060546875
+vt 0.060546875 0.001953125
+# faces x- doesn't exist
+# faces y- doesn't exist
+# faces x+
+f 1 2 3
+# faces y+
+f 4 5 6
+# faces z-
+f 7 8 9
+f 8 9 10
+# faces z+
+f 11 12 13
+f 12 13 14
