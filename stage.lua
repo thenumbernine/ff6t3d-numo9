@@ -171,8 +171,8 @@ Stage.getBlockSurfacePlane = |:, x, y, z| do
 		-- solid but with no defined plane, use z+ plane
 		return 0, 0, 1, -.5
 	end
-	if scaleX == 1 then nx = -nx end
 	local nx, ny, nz = p.n:unpack()
+	if scaleX == 1 then nx = -nx end
 	for i=0,rotZ-1 do
 		nx, ny = -ny, nx
 	end
