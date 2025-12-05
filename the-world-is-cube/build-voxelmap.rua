@@ -131,6 +131,16 @@ for _,k in ipairs{
 	genForTile[k].alt = 1
 end
 
+-- mountain autotile 1-sided
+-- I guess some get caught up in can't-move so I'll still make sure all are 0 alt
+for _,k in ipairs{
+	tc4(2,0), tc4(0,2), tc4(4,2), tc4(2,4),
+	tc4(2,8), tc4(0,10), tc4(4,10), tc4(2,12),
+	tc4(8,11), tc4(6,13), tc4(10,13), tc4(8,15),
+} do
+	genForTile[k].alt = 0
+end
+
 -- foothill mountains, aka 2-sides are mountains
 -- TODO use a voxel that is flat on 2 sides and slopes up to a corner on the opposite corner.
 for _,k in ipairs{
@@ -151,34 +161,16 @@ for _,k in ipairs{
 	--]]
 end
 
--- caves
-for _,k in ipairs{tc4(1,4), tc4(3,4)} do
-	genForTile[k] = {
-		alt = 2,
-		gen = |k, vox| do
-			if k == 0 then
-				return voxels.grass
-			end
-			if k == 1 then
-				return vox
-			end
-			if k == 2 then
-				return tc5(1,2)
-			end
-		end,
-	}
-end
-
--- plus mountain autotile
+-- mountain autotile 4-sided plus 
 for _,k in ipairs{
 	tc4(2,1), tc4(1,2), tc4(3,2), tc4(2,3),		-- (1,1)-(5,5) autotile template
-	tc4(2,8), tc4(0,10), tc4(4,10), tc4(2,12),	-- (0,8)-(4,12) " "
-	tc4(6,13), tc4(8,11), tc4(10,13),			-- (6,11)-(8,13) " "
+	tc4(2,9), tc4(1,10), tc4(3,10), tc4(2,11),	-- (0,8)-(4,12) " "
+	tc4(8,12), tc4(7,13), tc4(9,13),			-- (6,11)-(8,13) " "
 } do
 	genForTile[k].alt = 2
 end
 
--- plus mountain autotile center
+-- mountain autotile plus center
 for _,k in ipairs{tc4(2,2)} do
 	genForTile[k].alt = 3
 end
@@ -205,6 +197,25 @@ for rot,k in ipairs{
 		end,
 	}
 end
+
+-- caves
+for _,k in ipairs{tc4(1,4), tc4(3,4)} do
+	genForTile[k] = {
+		alt = 2,
+		gen = |k, vox| do
+			if k == 0 then
+				return voxels.grass
+			end
+			if k == 1 then
+				return vox
+			end
+			if k == 2 then
+				return tc5(1,2)
+			end
+		end,
+	}
+end
+
 
 -- towns and castles.  TODO use a billboard sprite
 for _,k in ipairs{
