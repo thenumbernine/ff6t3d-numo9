@@ -160,15 +160,7 @@ for _,k in ipairs{tc4(1,4), tc4(3,4)} do
 				return voxels.grass
 			end
 			if k == 1 then
-				-- apply a local rotation of y=1 by 1
-				return (vox & 0x3ffffff)
-					--	| (BlobVoxelMap.orientationMul[
-					--		(vox >> 26) + 1
-					--	][
-					--		(1<<2)+1	-- 1 y-axis rotation
-					--	] << 26)
-				-- rot on axis y=1 by amount 1
-				--return BlobVoxelMap:voxelRotateAngleAxis(vox, 1, 1).intval
+				return vox
 			end
 			if k == 2 then
 				return tc5(1,2)
@@ -202,6 +194,8 @@ for rot,k in ipairs{
 		alt = 4,
 		gen = |k, vox| do
 			if k == 4 then
+				-- TODO this is working on the north pole, but not on the other continents ....
+				-- (maybe the other continent tiles are y-flipped instead of x-flipped?)
 				vox |= (22 << 10)	-- use mesh 22 .  TODO don't until you fix the occlusion stuff.
 				vox = BlobVoxelMap:voxelRotateAngleAxis(vox, 2, 1-rot).intval
 				vox &= ~0x3ff
@@ -290,7 +284,7 @@ for regionIndex,region in ipairs{
 		normal = vec3i(0,0,1),
 		rot = 0,	-- our identity rotation
 	},
-	-- [[ temp for debugging, put the dragon continent on the norht pole so I know what orientaiton everythign sohudl be in before folding it down
+	--[[ temp for debugging, put the dragon continent on the norht pole so I know what orientaiton everythign sohudl be in before folding it down
 	{
 		x = 2, y = 1, w = 142, h = 142,	-- exclude right edge
 		dst = |i,j| do			-- x- face
@@ -417,7 +411,7 @@ for regionIndex,region in ipairs{
 					assert.le(0, y2) assert.lt(y2, size.y)
 					assert.le(0, z2) assert.lt(z2, size.z)
 					local v = gen.gen and gen.gen(k, vox) or vox
-					if region.rot then v = BlobVoxelMap:voxelRotateOrientation(v, region.rot).intval end
+if region.rot then v = BlobVoxelMap:voxelRotateOrientation(v, region.rot).intval end
 -- apply x-scale to change from LHS to RHS
 v = BlobVoxelMap:voxelRotateOrientation(v, 32).intval
 					dstVox.v[3 + x2 + size.x * (y2 + size.y * z2)] = v
@@ -425,7 +419,7 @@ v = BlobVoxelMap:voxelRotateOrientation(v, 32).intval
 			else
 				-- doesn't exist on edges
 				local v = gen.gen and gen.gen(0, vox) or vox
-				if region.rot then v = BlobVoxelMap:voxelRotateOrientation(v, region.rot).intval end
+if region.rot then v = BlobVoxelMap:voxelRotateOrientation(v, region.rot).intval end
 -- apply x-scale to change from LHS to RHS
 v = BlobVoxelMap:voxelRotateOrientation(v, 32).intval
 				dstVox.v[3 + x + size.x * (y + size.y * z)] = v
