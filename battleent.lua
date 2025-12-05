@@ -1201,6 +1201,11 @@ self.showTiles = tiles
 					stretchedBBox:stretch(ent.pos)
 				end
 			end
+			if not stretchedBBox then
+				-- THIS SHOULD NEVER HIT ... BUT IT DOES
+				-- This will only get hit if there are no battleEnts in the battle .... hmmmmmmm
+				break
+			end
 			local size = stretchedBBox:size()
 			for _,i in ipairs(vec3.fields) do
 				local width = 2 * Battle.radius + 1

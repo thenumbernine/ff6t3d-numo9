@@ -1842,7 +1842,7 @@ Client.render = |:|do
 --]]
 	end
 
-	poke(ramaddr'cullFace', 1)
+	poke(ramaddr'cullFace', useCullFace)
 
 	if not hideVoxelMap then
 		poke(ramaddr'paletteBlobIndex', stage.palette)

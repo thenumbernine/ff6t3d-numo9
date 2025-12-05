@@ -36,6 +36,7 @@ pokef(ramaddr'dofFocalRange', 1)
 pokef(ramaddr'dofAperature', .3)
 pokef(ramaddr'dofBlurMax', 1)
 
+useCullFace = true
 
 
 do

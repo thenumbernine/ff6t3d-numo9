@@ -47,5 +47,8 @@ f 4 6 5
 f 7 8 9
 f 9 10 7
 # faces z+
-f 12 11 14
-f 13 12 14
+#f 12 11 14
+#f 13 12 14
+# keep it this way because I don't want it occluded.  If you have it the other way you need to lift it off the plane a bit ... 
+f 14 13 11
+f 13 12 11

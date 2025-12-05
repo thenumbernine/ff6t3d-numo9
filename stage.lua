@@ -101,13 +101,48 @@ Stage.getBlock = |:, x, y, z|
 	vget(self.index, x, y, z)
 
 -- TODO defaults for oob blocks?
+--[[
+TODO TODO TODO
+This is going to change per tilesheet
+and that will change per stage
+--]]
 Stage.getBlockType = |:, x, y, z| do
 	local block = self:getBlock(x, y, z)
-	if block & 0x3ffffff == 0x84e 	-- mesh & tex = billboard quad tree top
-	or block & 0x3ffffff == 0x3c4e	-- mesh & tex = plus-quad tree top
+	if block & 0x3ffffff == 0x84e 	-- mesh & tex = billboard quad tree top (sheet 9)
+	or block & 0x3ffffff == 0x3c4e	-- mesh & tex = plus-quad tree top (sheet 9)
 	then
 		return blockTypes.treeTop
 	end
+	
+	-- these are based on sheet 29 <-> for the world stages only
+	if self.sheet == 29 then
+		local tile = block & 0x3ff
+		-- caves:
+		if tile == 0x102
+		or tile == 0x106
+		-- towns and castles:
+		or tile == 0xca
+		or tile == 0xcc
+		or tile == 0x10c
+		or tile == 0x10a
+		or tile == 0xce
+		or tile == 0xd0
+		or tile == 0x10e
+		or tile == 0x110
+		or tile == 0x144
+		or tile == 0x146
+		or tile == 0x184
+		or tile == 0x186
+		or tile == 0x24e
+		or tile == 0x250
+		or tile == 0x28e
+		or tile == 0x290
+		then
+			-- allow traversal into them so you can enter the stage
+			return blockTypes[0xffffffff]
+		end
+	end
+
 	return blockTypes[block] or blockTypes.wall
 end
 

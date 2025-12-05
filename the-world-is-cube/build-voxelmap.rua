@@ -90,10 +90,9 @@ for i=0,255 do
 	then
 		genForTile[i] = {
 			alt = 1,	-- forest
-			gen = |k, vox, region| do
+			gen = |k, vox| do
 				if k == 0 then return voxels.grass end
 				return voxels.forest
-					| ((region.rot or 0) << 26)
 			end,
 		}
 
@@ -141,7 +140,7 @@ for _,k in ipairs{
 } do
 	--[[ TODO now that I've added backface culling, I now need to test handedness of occulded meshes
 	genForTile[k].alt = 1
-	genForTile[k].gen = |k, vox, region| do
+	genForTile[k].gen = |k, vox| do
 		if k > 0 then	-- for off-ground tile, use corner slope
 			return vox | (22 << 10)	-- use mesh 22
 		end
@@ -156,23 +155,34 @@ end
 for _,k in ipairs{tc4(1,4), tc4(3,4)} do
 	genForTile[k] = {
 		alt = 2,
-		gen = |k, vox, region| do
+		gen = |k, vox| do
 			if k == 0 then
-				return voxels.grass | ((region.rot or 0) << 26)
+				return voxels.grass
 			end
 			if k == 1 then
+				-- apply a local rotation of y=1 by 1
+				return (vox & 0x3ffffff)
+					--	| (BlobVoxelMap.orientationMul[
+					--		(vox >> 26) + 1
+					--	][
+					--		(1<<2)+1	-- 1 y-axis rotation
+					--	] << 26)
 				-- rot on axis y=1 by amount 1
-				return BlobVoxelMap:voxelRotate(vox, 1, 1).intval
+				--return BlobVoxelMap:voxelRotateAngleAxis(vox, 1, 1).intval
 			end
 			if k == 2 then
-				return tc5(1,2) | ((region.rot or 0) << 26)
+				return tc5(1,2)
 			end
 		end,
 	}
 end
 
 -- plus mountain autotile
-for _,k in ipairs{tc4(2,1), tc4(1,2), tc4(3,2), tc4(2,3)} do
+for _,k in ipairs{
+	tc4(2,1), tc4(1,2), tc4(3,2), tc4(2,3),		-- (1,1)-(5,5) autotile template
+	tc4(2,8), tc4(0,10), tc4(4,10), tc4(2,12),	-- (0,8)-(4,12) " "
+	tc4(6,13), tc4(8,11), tc4(10,13),			-- (6,11)-(8,13) " "
+} do
 	genForTile[k].alt = 2
 end
 
@@ -190,11 +200,10 @@ for rot,k in ipairs{
 } do
 	genForTile[k] = {
 		alt = 4,
-		gen = |k, vox, region| do
+		gen = |k, vox| do
 			if k == 4 then
 				vox |= (22 << 10)	-- use mesh 22 .  TODO don't until you fix the occlusion stuff.
-				-- TODO also rotate based on which of our 4 mountain peaks we're on
-				vox = BlobVoxelMap:voxelRotate(vox, 2, rot-1).intval
+				vox = BlobVoxelMap:voxelRotateAngleAxis(vox, 2, 1-rot).intval
 				vox &= ~0x3ff
 				vox |= tc5(0,5)	-- just use upper-left, but rotated, since we have to rotate the mesh, and I don't have separate tile rot and mesh rot bits.
 				return vox
@@ -269,83 +278,99 @@ ffi.fill(dstTilePropsVox.v+3, ffi.sizeof'uint32_t' * size:volume())
 -- ok now copy dif continent regions to dif sides
 for regionIndex,region in ipairs{
 
+	-- saved 1st, face file +4
 	-- north side, white cap on top, so I can debug them...
 	{
 		x = 47, y = 41, w = 2, h = 2,
 		dst = |i,j| (i+71, j+71, worldSize-1, ({
 				{tc4(0,5), tc4(1,5)},
 				{tc4(0,6), tc4(1,6)},
-			})[j+1][i+1]
+			})[j+1][2-i]	-- i has to go max->min for map tile placement to be correct (to go from lhs to rhs)
 		),
 		normal = vec3i(0,0,1),
+		rot = 0,	-- our identity rotation
 	},
-
-	-- south continent will go on the side
+	-- [[ temp for debugging, put the dragon continent on the norht pole so I know what orientaiton everythign sohudl be in before folding it down
 	{
-		x = 53, y = 136, w = 144, h = 110,
-		dst = |i,j| (worldSize-1, i, size.z-1-(j+17)),	-- x+ face
-		normal = vec3i(1,0,0),
+		x = 2, y = 1, w = 142, h = 142,	-- exclude right edge
+		dst = |i,j| do			-- x- face
+			return worldSize-1-(i+1), j+1, worldSize-1,
+				(i > 100 and j > 120 and 6 or nil)	-- 6 == srctile of ocean
+		end,
+		normal = vec3i(0,0,1),
+		rot = 0,
 	},
-	-- TODO copy water over the corner of veldt that shows up here
+	--]]
 
--- [[
--- west continent but with opera house folded into south
--- leaves east continent needing to be folded south right at the veldt or so
--- or you can move the east continent up and screw up the connection point of the two (which nobody uses anyways)
+	-- saved 2nd, face file +3, but it's ocean so it doesnt get a region
+	-- rot = 26
+
+	-- saved 3rd, face file +0
+	-- west continent but with opera house folded into south
+	-- leaves east continent needing to be folded south right at the veldt or so
+	-- or you can move the east continent up and screw up the connection point of the two (which nobody uses anyways)
 	{
 		x = 2, y = 1, w = 142, h = 142,	-- exclude right edge
 		dst = |i,j| do			-- x- face
 			return 0, worldSize-1-(i+1), worldSize-1-(j+1),
 				(i > 100 and j > 120 and 6 or nil)	-- 6 == srctile of ocean
 		end,
-		-- why does rot=0 work? but not for caves?
-		--       3 6 11 12 19 27 31 <- rots that work for caves' sides ... 
-		-- TODO I should be doing a y- rot applied to caves to put the top with proper orientation onto the side ...
-		-- 0 1 2 3 6 22 23 25 <- rots taht work for the ground 
-		--rot = 6,
-		--rot = 16,	-- x- rotation
-		--rot = 12,	-- y- rotation works
 		normal = vec3i(-1,0,0),
+		rot = 27,
 	},
--- west continent opera house gets folded south
-	{
-		x = 2, y = 143, w = 48, h = 17,
-		dst = |i,j| (j+1,worldSize-1-(i+1),0),					-- z- face
-		rot = 3,	-- z- rotation
-		normal = vec3i(0,0,-1),
-	},
--- east edge will need custom mesh-voxels to properly have texcoords on both sides ... hmm ...
-	{
-		x = 145, y = 1, w = 1, h = 142,
-		dst = |i,j| (0,0,worldSize-1-j, tc4(14,8)),		-- x- face
-	},
--- east continent even with it, but veldt gets folded south
+
+	-- east continent even with it, but veldt gets folded south
+	-- saved 4th, face file +1
 	{
 		x = 144, y = 1, w = 108, h = 142,
 		dst = |i,j| (i+1,0,worldSize-1-(j+1)),					-- y- face
 		normal = vec3i(0,-1,0),
+		rot = 24,
 	},
+
+
+	-- saved 5th, face file +2
+	-- south continent (vector) will go on the side
+	{
+		x = 53, y = 136, w = 144, h = 110,
+		dst = |i,j| (worldSize-1, i, size.z-1-(j+17)),	-- x+ face
+		normal = vec3i(1,0,0),
+		rot = 25,
+	},
+	-- TODO copy water over the corner of veldt that shows up here
+
+
+
 -- east continent south edge custom voxels
 	{
 		x = 145, y = 1, w = 108, h = 142,
 		dst = |i,j| (i+1,0,0, tc4(14,8)),
 	},
--- east continent half that gets folded down ...
+	
+	-- saved 6th, face file +5, south pole:
+	-- east continent half that gets folded down ...
 	{
 		x = 144, y = 143, w = 108, h = 17,
 		dst = |i,j| (i+1,j+1,0),			-- z- face
 		normal = vec3i(0,0,-1),
+		rot = 10,
 	},
---]]
---[[ west continent but with dragon head folded into north
--- but nothing is up there anyways
--- leaves east continent aligning well
+	-- west continent opera house gets folded south
 	{
-		x = 2, y = 16, w = 144, h = 144,
+		-- aka "face 5" saved 6th
+		x = 2, y = 143, w = 48, h = 17,
+		dst = |i,j| (j+1,worldSize-1-(i+1),0),					-- z- face
+		normal = vec3i(0,0,-1),
+		rot = 10,
 	},
---]]
+
+-- east edge will need custom mesh-voxels to properly have texcoords on both sides ... hmm ...
+	{
+		x = 145, y = 1, w = 1, h = 142,
+		dst = |i,j| (0,0,worldSize-1-j, tc4(14,8)),		-- x- face
+	},
 } do
-	print("gen region", regionIndex)
+	print("gen region", regionIndex, "with orientation", region.rot)
 	for j=0,region.h-1 do
 		for i=0,region.w-1 do
 			local srci = i + region.x
@@ -369,8 +394,10 @@ for regionIndex,region in ipairs{
 			assert.le(0, y)	assert.lt(y, size.y)
 			assert.le(0, z)	assert.lt(z, size.z)
 
-			local tile55 = tc5(srctile&0xf, (srctile>>4)&0xf)	-- convert ff6's 44 tile to numo9's 55 tile
-			local vox = (tile55 | ((region.rot or 0) << 26))	-- TODO use Voxel type?
+			-- convert ff6's 44 tile to numo9's 55 tile
+			-- use it as our default voxel type
+			local tile55 = tc5(srctile&0xf, (srctile>>4)&0xf)
+			local vox = tile55 -- TODO use Voxel type?
 
 			-- TODO gotta incorporate my manual hand-tuning here ...
 			-- TODO stretch to edges also ...
@@ -389,11 +416,19 @@ for regionIndex,region in ipairs{
 					assert.le(0, x2) assert.lt(x2, size.x)
 					assert.le(0, y2) assert.lt(y2, size.y)
 					assert.le(0, z2) assert.lt(z2, size.z)
-					dstVox.v[3 + x2 + size.x * (y2 + size.y * z2)] = gen.gen and gen.gen(k, vox, region) or vox
+					local v = gen.gen and gen.gen(k, vox) or vox
+					if region.rot then v = BlobVoxelMap:voxelRotateOrientation(v, region.rot).intval end
+-- apply x-scale to change from LHS to RHS
+v = BlobVoxelMap:voxelRotateOrientation(v, 32).intval
+					dstVox.v[3 + x2 + size.x * (y2 + size.y * z2)] = v
 				end
 			else
 				-- doesn't exist on edges
-				dstVox.v[3 + x + size.x * (y + size.y * z)] = gen.gen and gen.gen(0, vox, region) or vox
+				local v = gen.gen and gen.gen(0, vox) or vox
+				if region.rot then v = BlobVoxelMap:voxelRotateOrientation(v, region.rot).intval end
+-- apply x-scale to change from LHS to RHS
+v = BlobVoxelMap:voxelRotateOrientation(v, 32).intval
+				dstVox.v[3 + x + size.x * (y + size.y * z)] = v
 			end
 		end
 	end
@@ -406,7 +441,6 @@ local dstTilePropsVoxStr = dstTilePropsVox:dataToStr()
 
 print'writing'
 path'voxelmap5.vox':write(dstVoxStr)	-- goes to ../voxelmap5.vox
---path'wob-voxelmaplayout.vox':write(dstTilePropsVoxStr)	-- not used
 
 
 -- now
@@ -449,7 +483,7 @@ for _,info in ipairs{
 	-- hack the saveface output to write out uint16_t arrays
 	-- also hack it to not rotate voxel info, just keep it uint16
 	if info.isLayout then
-		cube.voxelRotate = |:, v| ffi.new('Voxel', v)	-- disable rotation for layout info
+		cube.voxelRotateAngleAxis = |:, v| ffi.new('Voxel', v)	-- disable rotation for layout info
 		saveTopFace = |side| do
 			local facev = ffi.new('uint32_t[?]', worldSize * worldSize)
 			--local img = require 'image'(256, 256, 3, 'uint8_t'):clear()
@@ -466,23 +500,77 @@ for _,info in ipairs{
 		end
 	end
 
+local orientation = 0
+print('saving face 4 with orientation ', orientation, 'inv', BlobVoxelMap.orientationInv[orientation+1])
+	-- orientation == 0
 	saveTopFace(4)	-- north pole is #11
 
+	-- rot-x puts z+ i.e. north pole on the y+ axis
+	-- rotateVoxelsX: {0,1,2,3} becomes {16,13,24,7}
+	-- orientationMul[0,1,2,3][16 == rotX=1] becomes {16,13,24,7}
 	cube:rotateVoxelsX()
-	saveTopFace(3)	-- equator side #1 is #10
+orientation = BlobVoxelMap.orientationMul[16+1][orientation+1]
+print('saving face 3 with orientation ', orientation, 'inv', BlobVoxelMap.orientationInv[orientation+1])
+	-- orientation == 16
+	saveTopFace(3)	-- equator side #1 is #10 - ocean
 
+	-- now subsequent y+ rots will rotate around the north pole
+	-- rotateVoxelsY: {16,13,24,7} becomes {7,16,13,24}
+	-- orientationMul[16,13,24,7][4 == rotY=1] becomes {7,16,13,24}
+	-- rot-x is 16 ... rot-x-inv is 26
+	-- rot-y is 4
+	-- rot-x times rot-y is 17
+	-- rot-x is 16 ... rot-x-inv is 26
+	-- rot-y is 4
+	-- rot-x times rot-y is 17
+	-- what times 17 gives us 0,1,2,3?
+	-- x_i * r17 = r_i <-> x_i * r17 * rinv17 = r_i * rinv17
+	-- <-> x_i = r_i * rinv17 = r_i * r15
+	-- {15, 12, 13, 14} * 17 = {0, 1, 2, 3}
+	
+	-- R? * rotX * rotY = R0
+	-- R? * R16 * R4 = R0
+	-- R? * R16 = R0 * RInv4
+	-- R? = R0 * 
+	-- R? = RInv4 * RInv16
+	-- R? = R12 * R26 = R15
+	-- R15 * R16 * R4 = R0 ... TRUE
+	-- RInv16 == R15 TRUE
+	-- SO WHY DOESN'T IT ORIENTAITON CORRECLTY?q?!?!??
+	-- because "orientationRotation" i.e. rotateVoxelsI ... is left-apply ...
+	-- 
+	-- rotY * rotX * R? = R0
+	-- R4 * R16 * R? = R0
+	-- R16 * R? = RInv4 * R0
+	-- R? = RInv16 * RInv4 * R0
+	-- R? = R26 * R12
+	-- R? = R27
+	
 	cube:rotateVoxelsY()
+orientation = BlobVoxelMap.orientationMul[4+1][orientation+1]
+print('saving face 0 with orientation ', orientation, 'inv', BlobVoxelMap.orientationInv[orientation+1])
+	-- orientation == 17
 	saveTopFace(0)		-- equator side #2 is #7 - start map
 
 	cube:rotateVoxelsY()
-	saveTopFace(1)		-- equator side #3 is #8
+orientation = BlobVoxelMap.orientationMul[4+1][orientation+1]
+print('saving face 1 with orientation ', orientation, 'inv', BlobVoxelMap.orientationInv[orientation+1])
+	-- orientation == 18
+	saveTopFace(1)		-- equator side #3 is #8 - veldt
 
 	cube:rotateVoxelsY()
-	saveTopFace(2)		-- equator side #4 is #9
+orientation = BlobVoxelMap.orientationMul[4+1][orientation+1]
+print('saving face 2 with orientation ', orientation, 'inv', BlobVoxelMap.orientationInv[orientation+1])
+	-- orientation == 19
+	saveTopFace(2)		-- equator side #4 is #9 - vector
 
 	cube:rotateVoxelsY()
+orientation = BlobVoxelMap.orientationMul[4+1][orientation+1]
 	cube:rotateVoxelsX()
-	saveTopFace(5)		-- south pole is #12
+orientation = BlobVoxelMap.orientationMul[16+1][orientation+1]
+print('saving face 5 with orientation ', orientation, 'inv', BlobVoxelMap.orientationInv[orientation+1])
+	-- orientation == 10
+	saveTopFace(5)		-- south pole is #12 - opera and crescent mountain
 end
 
 print'done'

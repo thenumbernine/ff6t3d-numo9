@@ -124,6 +124,7 @@ trace('Army.moveToStage', destStandPos)
 		ent.standPos:set(destStandPos:unpack())
 		ent.pos:set((destStandPos + vec3(.5, .5, 1)):unpack())
 		ent:setStandPos(destStandPos:unpack())
+		ent.followBuffer = table()
 trace('relocated ent to stage', destStage.index, 'standPos', ent.standPos)
 	end
 
