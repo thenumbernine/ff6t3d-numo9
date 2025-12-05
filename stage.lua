@@ -100,6 +100,7 @@ end
 Stage.getBlock = |:, x, y, z| do
 	local block = vget(self.index, x, y, z)
 
+	-- TODO subclass and put in that function
 	-- these are based on sheet 29 <-> for the world stages only
 	if self.index >= 7 and self.index <= 12 then
 		local tile = block & 0x3ff
