@@ -478,8 +478,6 @@ BattleEnt.stat = |:, statField| do
 end
 
 
-
-
 BattleEnt.addExp = |:,exp|do
 	assert(exp)
 
@@ -1338,4 +1336,10 @@ local recruitableOnAct = |ent, otherEnt, client| do
 
 		ent.wanderIdle = pushWanderIdle
 	end)
+end
+
+BattleEnt.getEncounterRate = |:, fv|do
+	-- should it stack uniquely? do so as an attribute? idk.
+	if self:stat'reducedRandomBattles' then fv.value *= .5 end
+	if self:stat'preventRandomBattles' then fv.value *= 0 end
 end

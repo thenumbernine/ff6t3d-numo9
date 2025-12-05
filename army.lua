@@ -151,3 +151,12 @@ trace('turning', turnDirIndex)
 		view.destAngle %= 360
 	end
 end
+
+-- modifier function like I am doing for stats in BattleEnt....
+Army.getEncounterRate = |:|do
+	local rate = {value=1}
+	for _,ent in ipairs(self.ents) do
+		ent:getEncounterRate(rate)
+	end
+	return rate.value
+end

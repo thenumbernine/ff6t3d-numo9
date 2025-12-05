@@ -720,9 +720,12 @@ end
 Stage.onClientStep = nil -- |:,ent| do end	-- nothing by default
 
 -- not called unless you assign onClientStep to this:
-Stage.onClientStepWorld = |:,ent| do
-	local client = ent!.army!.client
-	client.worldEncounterStepCounter += 192
+Stage.onClientStepWorld = |:,leader| do
+	local army = leader!.army
+	local client = army!.client
+	-- encounter rate is based on tile properties (rarely ... but it is at least in the first Narshe & Figaro zones ...)
+	-- and on whether you have charm bangle equipped.
+	client.worldEncounterStepCounter += 192 * army:getEncounterRate()
 	local r = math.random(0,255)
 	if r >= (client.worldEncounterStepCounter >> 8) then return end
 	client.worldEncounterStepCounter = 0
@@ -730,7 +733,7 @@ Stage.onClientStepWorld = |:,ent| do
 	-- insert some random monsters
 	-- start up a random battle 
 
-	local x,y,z = ent.standPos:unpack()
+	local x,y,z = leader.standPos:unpack()
 	local cubeSideSize = 144
 	x = math.clamp(x, 0, cubeSideSize-1)
 	y = math.clamp(y, 0, cubeSideSize-1)
@@ -784,8 +787,8 @@ Stage.onClientStepWorld = |:,ent| do
 		player = Player(),	-- dummy player for enemies
 	}
 	local battleBox = box3(
-		(ent.standPos - Battle.radius):floor(),
-		(ent.standPos + Battle.radius):floor()
+		(leader.standPos - Battle.radius):floor(),
+		(leader.standPos + Battle.radius):floor()
 	)
 
 	local formAddr = blobaddr('data', 26) + 0xf * formationIndex 
@@ -801,7 +804,7 @@ Stage.onClientStepWorld = |:,ent| do
 					monsterStats[monsterIndex+1],
 					{
 						stage = self,
-						standPos = ent.standPos + vec3(math.random(-5,5), math.random(-5, 5), 0),
+						standPos = leader.standPos + vec3(math.random(-5,5), math.random(-5, 5), 0),
 						dirIndex = math.random(0, 3),
 						army = monsterArmy, 
 					}
@@ -823,7 +826,7 @@ Stage.onClientStepWorld = |:,ent| do
 		stage = self,
 		bbox = battleBBox,
 		armies = {
-			ent.army,
+			army,
 			monsterArmy,
 			-- TODO include neighboring players ...
 			-- TODO use
@@ -831,6 +834,6 @@ Stage.onClientStepWorld = |:,ent| do
 	}
 	--]]
 	-- [[ rope in other players nearby
-	ent:checkForBattleByProximity(5)
+	leader:checkForBattleByProximity(5)
 	--]]
 end

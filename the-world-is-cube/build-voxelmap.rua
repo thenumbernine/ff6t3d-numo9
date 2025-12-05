@@ -19,6 +19,7 @@ local Voxel = ffi.typeof'Voxel'
 
 local tc4 = |x,y| (x|(y<<4))
 local tc5 = |x,y| ((x<<1)|(y<<6))
+local tc8 = |x,y| (x|(y<<8))
 
 local infn = assert(..., "expected ROM filename")
 local ff6 = require 'ff6'((assert(path(infn):read())))
@@ -40,7 +41,7 @@ end
 local battlemap = ffi.new('uint16_t[?]', map0volume)
 for y=0,255 do
 	for x=0,255 do
-		local dstindex = x | (y << 8)
+		local dstindex = tc8(x,y)
 		local sectorIndex = ((x >> 5) & 7) | (((y >> 5) & 7) << 3)
 		local sectorBattles = ff6.worldSectorRandomBattlesPerTerrain + sectorIndex
 		-- now decide which of the 4 map types we're in
@@ -101,9 +102,9 @@ for i=0,255 do
 	-- easier to use all blocking minus water (there's less water tiles ... because mountains is the default filler tile)
 	-- TODO how come some waterfalls and rivers are still getting altitude?
 	elseif tileprops.blocksWalking == 1 then
-		genForTile[i].alt = tileprops.airshipShadow
+		genForTile[i].alt = || tileprops.airshipShadow
 	else
-		genForTile[i].alt = 0
+		genForTile[i].alt = || 0
 	end
 end
 
@@ -119,7 +120,7 @@ for _,k in ipairs{
 	tc4(4,9), tc4(5,9), tc4(6,9), tc4(15,9),
 	tc4(15,11),
 } do
-	genForTile[k].alt = 0
+	genForTile[k].alt = || 0
 end
 
 -- trees
@@ -128,7 +129,7 @@ for _,k in ipairs{
 	tc4(13,4), tc4(14,4), tc4(15,4),
 	tc4(13,5), tc4(14,5), tc4(15,5),
 } do
-	genForTile[k].alt = 1
+	genForTile[k].alt = || 1
 end
 
 -- mountain autotile 1-sided
@@ -138,7 +139,7 @@ for _,k in ipairs{
 	tc4(2,8), tc4(0,10), tc4(4,10), tc4(2,12),
 	tc4(8,11), tc4(6,13), tc4(10,13), tc4(8,15),
 } do
-	genForTile[k].alt = 0
+	genForTile[k].alt = || 0
 end
 
 -- foothill mountains, aka 2-sides are mountains
@@ -149,7 +150,7 @@ for _,k in ipairs{
 	tc4(7,12), tc4(9,12),
 } do
 	--[[ TODO now that I've added backface culling, I now need to test handedness of occulded meshes
-	genForTile[k].alt = 1
+	genForTile[k].alt = || 1
 	genForTile[k].gen = |k, vox| do
 		if k > 0 then	-- for off-ground tile, use corner slope
 			return vox | (22 << 10)	-- use mesh 22
@@ -157,7 +158,7 @@ for _,k in ipairs{
 	end
 	--]]
 	-- [[ until then just keep them on the ground I guess
-	genForTile[k].alt = 0
+	genForTile[k].alt = || 0
 	--]]
 end
 
@@ -167,12 +168,12 @@ for _,k in ipairs{
 	tc4(2,9), tc4(1,10), tc4(3,10), tc4(2,11),	-- (0,8)-(4,12) " "
 	tc4(8,12), tc4(7,13), tc4(9,13),			-- (6,11)-(8,13) " "
 } do
-	genForTile[k].alt = 2
+	genForTile[k].alt = || 2
 end
 
 -- mountain autotile plus center
 for _,k in ipairs{tc4(2,2)} do
-	genForTile[k].alt = 3
+	genForTile[k].alt = || 3
 end
 
 -- white cap mountains
@@ -183,7 +184,7 @@ for rot,k in ipairs{
 	tc4(1,6), tc4(0,6),
 } do
 	genForTile[k] = {
-		alt = 4,
+		alt = || 4,
 		gen = |k, vox| do
 			if k == 4 then
 				-- TODO this is working on the north pole, but not on the other continents ....
@@ -202,7 +203,7 @@ end
 for _,k in ipairs{tc4(1,4), tc4(3,4)} do
 	genForTile[k] = {
 		--[[ put a cap on top.  looks nice.  but blocks movement in.
-		alt = 2,
+		alt = || 2,
 		gen = |k, vox| do
 			if k == 0 then
 				return voxels.grass
@@ -216,7 +217,7 @@ for _,k in ipairs{tc4(1,4), tc4(3,4)} do
 		end,
 		--]]
 		-- [[  don't put a cap on top, allows movement in.
-		alt = 1,
+		alt = || 1,
 		--]]
 	}
 end
@@ -231,7 +232,7 @@ for _,k in ipairs{
 	tc4(7,9), tc4(8,9), tc4(7,10), tc4(8,10),	-- grass Figaro
 } do
 	genForTile[k] = {
-		alt = 1,
+		alt = || 1,
 		gen = |k, vox, region| do
 			if k == 0 then return voxels.grass end
 			return (vox & 0x3ff)	-- maintain tex
@@ -246,6 +247,32 @@ end
 -- tc4(9,4), tc4(10,4), tc4(11,4), tc4(12,4),
 -- tc4(11,5), tc4(12,5),
 
+-- now patch all generators for the region of the falls and give it an elevation of 3 or so
+local isBaronFalls = table(
+	table{
+		[85]={187,188},
+		[86]={186,189},
+		[87]={185,191},
+		[88]={185,192},
+		[89]={186,192},
+		[90]={186,192},
+		[91]={186,192},
+		[92]={187,192},
+		[93]={188,192},
+		[94]={189,191},
+		[96]={189,191},
+	}:mapi(|xrange,y|
+		range(table.unpack(xrange)):mapi(|x| (true, tc8(x,y)))
+	):unpack()
+):setmetatable(nil)
+for k=0,255 do
+	local g = genForTile[k]
+	local oldalt = g.alt
+	g.alt = |i, j, srci, srcj, vox, regoin| do
+		if isBaronFalls[tc8(srci, srcj)] then return 3 end
+		return oldalt(i, j, srci, srcj, vox, regoin)
+	end
+end
 
 
 
@@ -388,7 +415,7 @@ for regionIndex,region in ipairs{
 			assert.le(0, srci) assert.lt(srci, 256)
 			assert.le(0, srcj) assert.lt(srcj, 256)
 
-			local srcindex = srci | (srcj << 8)
+			local srcindex = tc8(srci, srcj)
 			local battleProps = battlemap[srcindex]
 			local tileProps = tilepropmap + srcindex
 
@@ -419,7 +446,7 @@ for regionIndex,region in ipairs{
 			-- TODO traverse on side's normal
 			local normal = region.normal
 			if normal then
-				for k=0,gen.alt do
+				for k=0,gen.alt(i, j, srci, srcj, vox, region)  do
 					local x2 = x + normal.x * k
 					local y2 = y + normal.y * k
 					local z2 = z + normal.z * k
@@ -427,17 +454,17 @@ for regionIndex,region in ipairs{
 					assert.le(0, y2) assert.lt(y2, size.y)
 					assert.le(0, z2) assert.lt(z2, size.z)
 					local v = gen.gen and gen.gen(k, vox) or vox
--- apply x-scale to change from LHS to RHS
-v = BlobVoxelMap:voxelRotateOrientationL(v, 32).intval
-if region.rot then v = BlobVoxelMap:voxelRotateOrientationL(v, region.rot).intval end
+					-- apply x-scale to change from LHS to RHS
+					v = BlobVoxelMap:voxelRotateOrientationL(v, 32).intval
+					if region.rot then v = BlobVoxelMap:voxelRotateOrientationL(v, region.rot).intval end
 					dstVox.v[3 + x2 + size.x * (y2 + size.y * z2)] = v
 				end
 			else
 				-- doesn't exist on edges
 				local v = gen.gen and gen.gen(0, vox) or vox
--- apply x-scale to change from LHS to RHS
-v = BlobVoxelMap:voxelRotateOrientationL(v, 32).intval
-if region.rot then v = BlobVoxelMap:voxelRotateOrientationL(v, region.rot).intval end
+				-- apply x-scale to change from LHS to RHS
+				v = BlobVoxelMap:voxelRotateOrientationL(v, 32).intval
+				if region.rot then v = BlobVoxelMap:voxelRotateOrientationL(v, region.rot).intval end
 				dstVox.v[3 + x + size.x * (y + size.y * z)] = v
 			end
 		end
