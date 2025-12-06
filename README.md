@@ -111,7 +111,7 @@ Adding the monster database increased the langfix parser load time from 10s to 3
 I will speed up langfix eventaully.
 But until then, using raw data is faster and smaller.
 
-List of blobs is in `scripts/getblobs.rua`
+List of blobs is in `scripts/getblobs.rua` and in `blobs.lua`.
 
 # utilities:
 
@@ -120,11 +120,9 @@ List of blobs is in `scripts/getblobs.rua`
 - resets meshes from their `meshes-with-comments/` version.
 - rebuilds the `voxelplanes.lua` file using the `regen-voxelplanes.rua` script (`.rua` is the lua-langfix extension).
 
-`the-world-is-cube/` = full of scripts for generating the cube-world based on the original 4k x 4k world.
-	- `build-voxelmap.rua` = builds `wob-voxelmap.vox` from `wob-tilemap.png` and sheet #22.
-	- `rotate-voxelmap.rua` = builds `voxelmap#.vox` for # from 7-12.  keeps them in cwd, so you have to copy them back.
+`scripts/build-voxelmap.rua` = script for generating the cube-world based on the original ROM.
 
-[tile quantizer)[https://github.com/thenumbernine/quantize-tiles] = used by it and is useful.
+[tile quantizer)[https://github.com/thenumbernine/quantize-tiles] = is useful.
 
 NuMo9's `extra-scripts/multi-atlas.rua` is also useful.
 

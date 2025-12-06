@@ -2,6 +2,14 @@
 local vector = require 'ffi.cpp.vector-lua'
 require 'vec-ffi'
 
+-- load ROM relative to exec path
+local infn = assert(..., "expected ROM filename")
+local ff6 = require 'ff6'((assert(path(infn):read())))
+
+-- then chdir to the script's location
+path(arg[0]):getdir():cd()
+
+
 --[[
 weird require indexing but this is my current numo9 files relative to the projects path
 all because the typical numo9 require path is relative to the numo9/ path itself.
@@ -21,8 +29,6 @@ local tc4 = |x,y| (x|(y<<4))
 local tc5 = |x,y| ((x<<1)|(y<<6))
 local tc8 = |x,y| (x|(y<<8))
 
-local infn = assert(..., "expected ROM filename")
-local ff6 = require 'ff6'((assert(path(infn):read())))
 local map0 = assert(ff6.getMap(0))
 local map0width, map0height = map0!.layerSizes![1]:unpack()
 local map0volume = map0width * map0height
@@ -76,7 +82,7 @@ local voxels = {
 	clear = 0xffffffff,
 	grass = tc5(8,1),	-- tc5(15,10), tc5(2,15)	-- wow I expected more green grass tiles ...
 	forest = tc5(14,4)	-- forest-center tile
-		| (15 << 10),	-- mesh 15
+		| (15 << 10),	-- mesh 15 = + mesh used with trees
 	ocean = tc5(6,0),
 }
 
@@ -476,7 +482,7 @@ end
 local dstVoxStr = dstVox:dataToStr()
 local dstTilePropsVoxStr = dstTilePropsVox:dataToStr()
 
-print'writing'
+print'writing voxelmap5.vox'
 path'voxelmap5.vox':write(dstVoxStr)	-- goes to ../voxelmap5.vox
 
 

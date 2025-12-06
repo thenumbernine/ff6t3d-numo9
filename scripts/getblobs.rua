@@ -1,17 +1,10 @@
 #!/usr/bin/env rua
 -- run from this dir
--- put your fav ff 1.0 en headerless cart here
+-- put your fav ff 1.0 en cart here
 
 local infn = assert(..., "expected ROM filename")
-local rom = assert(path(infn):read())
-local romExpectedSize = 0x300000
-if #rom == romExpectedSize + 0x200 then
-	print('rom has a header, chopping it off...')
-	rom = string.csub(rom, 0x200)
-end
-assert.len(rom, romExpectedSize)
-
--- TODO checksum would be nice
+local ff6 = require 'ff6'((assert(path(infn):read())))
+local rom = ff6.romstr
 
 -- chdir to the script's dir
 path(arg[0]):getdir():cd()
