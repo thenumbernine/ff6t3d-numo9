@@ -92,7 +92,8 @@ local corners = {
 	vec2i(1,1),	-- lower-right
 }
 
-local isFixed = {}
+local isFixed = Image(257, 257, 1, 'uint8_t'):clear()
+local fixedValue = Image(257, 257, 1, 'uint8_t'):clear()
 
 for y=0,255 do
 	for x=0,255 do
@@ -102,7 +103,8 @@ for y=0,255 do
 
 		-- use the lower-right whitecap
 		if tile55 == whitecapRD then
-			isFixed[x + 257 * y] = 4
+			isFixed.buffer[x + 257 * y] = 1
+			fixedValue.buffer[x + 257 * y] = 4
 		end
 
 		local sides = mountains.tinv[tile55]
@@ -155,24 +157,53 @@ for y=0,256 do
 				or sy < 0 or sy >= cornerImg.height
 				or cornerImg.buffer[sx + cornerImg.width * sy] == 0
 				then
-					isFixed[ci] = isFixed[ci] or 0
+					if isFixed.buffer[ci] == 0 then
+						isFixed.buffer[ci] = 1
+						fixedValue.buffer[ci] = 0
+					end
 					break
 				end
 			end
 		else
-			isFixed[ci] = isFixed[ci] or 0
+			if isFixed.buffer[ci] == 0 then
+				isFixed.buffer[ci] = 1
+				fixedValue.buffer[ci] = 0
+			end		
 		end
 	end
 end
 
 local matrix = require 'matrix.ffi'
-local phi = matrix.lambda({257, 257}, |i,j| (isFixed[(i-1) + 257 * (j-1)] or 0))
+local x = matrix.lambda({257, 257}, |i,j| do
+	if isFixed.buffer[(i-1) + 257 * (j-1)] ~= 0 then
+		return fixedValue.buffer[(i-1) + 257 * (j-1)]
+	end
+	return 3
+end)
 
--- [[
+-- same as fixedValue really
+local phi = matrix.lambda({257, 257}, |i,j| do
+	if isFixed.buffer[(i-1) + 257 * (j-1)] ~= 0 then
+		return fixedValue.buffer[(i-1) + 257 * (j-1)]
+	end
+	return 0
+end)
+
+
+--[[
+d/dx^2 x + d/dy^2 x = phi
+(x[i+1] - 2*x[i] + x[i-1]) / dx^2 + (x[i+w] - 2*x[i] + x[i-w]) / dy^2 = phi
+... using dx = dy
+(x[i+1] + x[i-1] + x[i+w] + x[i-w] - 4*x[i]) / dx^2 = phi
+
+--]]
+
+--[[
 -- now poisson solver
---local x = require 'solver.conjres'{
-local x = require 'solver.gmres'{
-	x = phi,
+--x = require 'solver.conjgrad'{
+--x = require 'solver.conjres'{
+x = require 'solver.gmres'{
+	x = x,
 	b = phi,
 	A = |x| x:map(|xij, i,j|do
 		if i==1 or i==257
@@ -181,17 +212,17 @@ local x = require 'solver.gmres'{
 			return 0
 		end
 
-		local fixed = isFixed[(i-1) + 257 * (j-1)]
-		if fixed then return fixed end
-		--if fixed then return 1 end
+		if isFixed.buffer[(i-1) + 257 * (j-1)] ~= 0 then
+			return fixedValue.buffer[(i-1) + 257 * (j-1)]
+		end
 
 		return (
-			x[{i+1,j}]
-			+ x[{i-1,j}]
-			+ x[{i,j+1}]
-			+ x[{i,j-1}]
+			x.ptr[i+1 - 1 + 257*(j - 1)]
+			+ x.ptr[i-1 - 1 + 257*(j - 1)]
+			+ x.ptr[i - 1 + 257*(j+1 - 1)]
+			+ x.ptr[i - 1 + 257*(j-1 - 1)]
 			- 4 * xij
-		)  -- / h^2
+		) * 1e-2
 	end),
 	clone = matrix.clone,
 	dot = matrix.dot,
@@ -200,12 +231,46 @@ local x = require 'solver.gmres'{
 		print(iter, err)
 	end,
 	epsilon = 1e-5,
-	maxiter = phi:size():prod(),
+	maxiter = 10,--phi:size():prod(),
 	restart = 100,	--gmres-only
 }
 --]]
---[[
-local x = phi
+-- [[ heat diffusion
+-- bleh why can't I get gmres poisson working?  blehhhh
+local dt = .1
+local dx = 1
+local alpha = 1
+local k = (dt * alpha / dx^2)
+for i=1,10 do
+	local normdx = 0
+	local xn = x:clone()
+	for j=0,256 do
+		for i=0,256 do
+			local index = i + 257 * j
+			local xnij = 0
+			if i==0 or i==256
+			or j==0 or j==256
+			then
+				xnij = 0
+			elseif isFixed.buffer[index] ~= 0 then
+				xnij = fixedValue.buffer[index]
+			else
+				local dx = k * (
+					x.ptr[index + 1]
+					+ x.ptr[index - 1]
+					+ x.ptr[index + 257]
+					+ x.ptr[index - 257]
+					- 4 * x.ptr[index]
+				)
+				normdx += dx * dx
+				xnij = x.ptr[index] + dx
+			end
+			xn.ptr[index] = xnij
+		end
+	end
+	x = xn
+	print('i', i, 'normdx', normdx)
+end
 --]]
 
 local xl = x:toLuaMatrix()
@@ -213,6 +278,18 @@ local xmin = xl:min()
 local xmax = xl:max()
 print('xmin', xmin)
 print('xmax', xmax)
+
+-- save image
+local img = Image(257, 257, 1, 'uint8_t')
+for j=0,256 do
+	for i=0,256 do
+		img.buffer[i + 257 * j] = (x.ptr[i + 257 * j] - xmin) / (xmax - xmin) * (256 - 1e-7)
+	end
+end
+img:save'scripts/mountaingrad.png'
+
+local tmp = isFixed:setFormat'double':normalize():save'scripts/mountains-isfixed.png'
+local tmp = fixedValue:setFormat'double':normalize():save'scripts/mountains-fixedvalue.png'
 
 -- now save for gnuplot
 local f = assert(path'scripts/mountaindata.txt':open'w')
