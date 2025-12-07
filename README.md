@@ -102,7 +102,7 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 21 = thamasa square chimney (FIXME, put it on a wedge roof)
 22 = edges x- and y- are on z=0, then x+ and y+ slope up to z=1 (1 corner up)
 23 = center edge along x=y is at z=1, other two corners are at z=-1 (2 corners up saddle)
-TODO 24 = `z=x+y+1`, so one corner is z=-1, the next two neighbors are z=1, and the last is z=3. (2:1 sloped corner).
+24 = `z=x+y+1`, so one corner is z=-1, the next two neighbors are z=1, and the last is z=3. (2:1 sloped corner).
 
 maybe make a ... cube like 0 except with no z- face.  great for optimizing bottom-borders where you never plan to see the bottom.
 either that or should I give all voxelmaps this flag, for which sides to occlude?
