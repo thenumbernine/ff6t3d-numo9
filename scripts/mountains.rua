@@ -368,7 +368,7 @@ for tries=0,20 do
 		-- 0 0 1 1
 		-- 0 1 0 1
 		-- 0 1 1 1
-		-- 0 1 2 1
+		-- 0 1 2 1	<- this is going to be split into two voxels
 		assert.eq(relalts[minindex], 0)
 		for k=0,3 do
 			-- 0-based is so much cleaner.
@@ -401,13 +401,14 @@ end
 local img = Image((n+1), (n+1), 1, 'uint8_t')
 for j=0,n do
 	for i=0,n do
-		img.buffer[i + (n+1) * j] = (x.ptr[i + (n+1) * j] - xmin) / (xmax - xmin) * (n - 1e-7)
+		img.buffer[i + (n+1) * j] = x.ptr[i + (n+1) * j]
 	end
 end
-img:save'scripts/mountaingrad.png'
+img.palette = range(0,255):mapi(|i| i <= 4 and {i/4*255, i/4*255, i/4*255} or {255,0,255})
+img:save'scripts/mountain-vertex-alts.png'
 
 
--- [[ now save for gnuplot
+--[[ save for gnuplot?
 do
 	local f = assert(path'scripts/mountaindata.txt':open'w')
 	for i=1,n+1 do

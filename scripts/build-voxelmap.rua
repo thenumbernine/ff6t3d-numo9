@@ -1,5 +1,6 @@
 #!/usr/bin/env rua
 local vector = require 'ffi.cpp.vector-lua'
+local Image = require 'image'
 require 'vec-ffi'
 
 -- load ROM relative to exec path
@@ -8,6 +9,7 @@ local ff6 = require 'ff6'((assert(path(infn):read())))
 
 -- then chdir to the script's location
 path(arg[0]):getdir():cd()
+
 
 
 --[[
@@ -77,6 +79,22 @@ for y=0,255 do
 	end
 end
 
+-- see if we've done heat diffusion / poisson / whatever on the mountain to get smoothed vertex heights:
+local vertexAltImg
+do
+	local f = path'mountain-vertex-alts.png'
+	if f:exists() then
+		vertexAltImg = assert(Image(f.path))
+		assert.eq(vertexAltImg.width, 257)
+		assert.eq(vertexAltImg.height, 257)
+		assert.eq(vertexAltImg.channels, 1)
+		assert.eq(ffi.sizeof(vertexAltImg.format), 1)
+	else
+		print("Couldn't find "..f)
+		vertexAltImg = Image(257, 257, 1, 'uint8_t'):clear()
+	end
+end
+
 
 local voxels = {
 	clear = 0xffffffff,
@@ -97,7 +115,7 @@ for i=0,255 do
 	then
 		genForTile[i] = {
 			alt = 1,	-- forest
-			gen = |k, vox| do
+			gen = |k, vox, alt, srci, srcj| do
 				if k == 0 then return voxels.grass end
 				return voxels.forest
 			end,
@@ -138,79 +156,12 @@ for _,k in ipairs{
 	genForTile[k].alt = || 1
 end
 
--- mountain autotile 1-sided
--- I guess some get caught up in can't-move so I'll still make sure all are 0 alt
-for _,k in ipairs{
-	tc4(2,0), tc4(0,2), tc4(4,2), tc4(2,4),
-	tc4(2,8), tc4(0,10), tc4(4,10), tc4(2,12),
-	tc4(8,11), tc4(6,13), tc4(10,13), tc4(8,15),
-} do
-	genForTile[k].alt = || 0
-end
-
--- foothill mountains, aka 2-sides are mountains
--- TODO use a voxel that is flat on 2 sides and slopes up to a corner on the opposite corner.
-for _,k in ipairs{
-	tc4(1,1), tc4(3,1), tc4(1,3), tc4(3,3),
-	tc4(1,9), tc4(3,9), tc4(1,11), tc4(3,11),
-	tc4(7,12), tc4(9,12),
-} do
-	--[[ TODO now that I've added backface culling, I now need to test handedness of occulded meshes
-	genForTile[k].alt = || 1
-	genForTile[k].gen = |k, vox| do
-		if k > 0 then	-- for off-ground tile, use corner slope
-			return vox | (22 << 10)	-- use mesh 22
-		end
-	end
-	--]]
-	-- [[ until then just keep them on the ground I guess
-	genForTile[k].alt = || 0
-	--]]
-end
-
--- mountain autotile 4-sided plus 
-for _,k in ipairs{
-	tc4(2,1), tc4(1,2), tc4(3,2), tc4(2,3),		-- (1,1)-(5,5) autotile template
-	tc4(2,9), tc4(1,10), tc4(3,10), tc4(2,11),	-- (0,8)-(4,12) " "
-	tc4(8,12), tc4(7,13), tc4(9,13),			-- (6,11)-(8,13) " "
-} do
-	genForTile[k].alt = || 2
-end
-
--- mountain autotile plus center
-for _,k in ipairs{tc4(2,2)} do
-	genForTile[k].alt = || 3
-end
-
--- white cap mountains
--- index #2 in the list has the identity rotation
--- orientation3D's should be: 3 0 1 2, aka along the z-axis
-for rot,k in ipairs{
-	tc4(0,5), tc4(1,5),
-	tc4(1,6), tc4(0,6),
-} do
-	genForTile[k] = {
-		alt = || 4,
-		gen = |k, vox| do
-			if k == 4 then
-				-- TODO this is working on the north pole, but not on the other continents ....
-				-- (maybe the other continent tiles are y-flipped instead of x-flipped?)
-				vox |= (22 << 10)	-- use mesh 22 .  TODO don't until you fix the occlusion stuff.
-				vox = BlobVoxelMap:voxelRotateAngleAxis(vox, 2, rot-1).intval
-				vox &= ~0x3ff
-				vox |= tc5(0,5)	-- just use upper-left, but rotated, since we have to rotate the mesh, and I don't have separate tile rot and mesh rot bits.
-				return vox
-			end
-		end,
-	}
-end
-
 -- caves
 for _,k in ipairs{tc4(1,4), tc4(3,4)} do
 	genForTile[k] = {
 		--[[ put a cap on top.  looks nice.  but blocks movement in.
 		alt = || 2,
-		gen = |k, vox| do
+		gen = |k, vox, alt, srci, srcj| do
 			if k == 0 then
 				return voxels.grass
 			end
@@ -228,7 +179,6 @@ for _,k in ipairs{tc4(1,4), tc4(3,4)} do
 	}
 end
 
-
 -- towns and castles.  TODO use a billboard sprite
 for _,k in ipairs{
 	tc4(5,3), tc4(6,3), tc4(6,4),	-- towns
@@ -239,7 +189,7 @@ for _,k in ipairs{
 } do
 	genForTile[k] = {
 		alt = || 1,
-		gen = |k, vox, region| do
+		gen = |k, vox, alt, srci, srcj| do
 			if k == 0 then return voxels.grass end
 			return (vox & 0x3ff)	-- maintain tex
 				| (2 << 10)		-- billboard voxel
@@ -247,6 +197,196 @@ for _,k in ipairs{
 		end,
 	}
 end
+
+
+local getMountainAlt = |i, j, srci, srcj, vox, region| do
+	return math.min(
+		vertexAltImg.buffer[srci + 257 * srcj],
+		vertexAltImg.buffer[(srci+1) + 257 * srcj],
+		vertexAltImg.buffer[(srci+1) + 257 * (srcj+1)],
+		vertexAltImg.buffer[srci + 257 * (srcj+1)]
+	)
+end
+
+-- same as in scripts/mountains.rua
+-- in a Y+-down LHS system, (0,0) is upper-left corner
+-- goes 45', 135', 225', 315'
+local corners = table{
+	vec2i(1,0),	-- upper-right
+	vec2i(0,0),	-- upper-left
+	vec2i(0,1),	-- lower-left
+	vec2i(1,1),	-- lower-right
+}
+
+local getMountainVoxel = |k, vox, alt, srci, srcj| do
+	if k < alt then return end
+	-- replace mountaintops / peaks with quantized surface mesh
+	local indexes = corners:mapi(|corner| ( (srci + corner.x) + 257 * (srcj + corner.y) ) )
+	local alts = indexes:mapi(|index| tonumber(vertexAltImg.buffer[index]))
+	local minvalue, minindex = alts:inf()
+	local relalts = alts:mapi(|alt| alt - minvalue)
+	assert.eq(relalts[minindex], 0)
+	-- now depending on the relalts starting at the min,
+	-- determine what voxel mesh to use
+	--[=[
+	local minindex1 = (minindex & 3) + 1
+	local minindex2 = (minindex1 & 3) + 1
+	local minindex3 = (minindex2 & 3) + 1
+	local minindexes = table{minindex, minindex1, minindex2, minindex3}		
+	local rotrelalts = minindexes:mapi(|i| relalts[i])
+	--]=]
+	local meshkey = relalts[1]
+		| (relalts[2] << 8)
+		| (relalts[3] << 16)
+		| (relalts[4] << 24)
+	if meshkey == 0 then
+		-- flat ground means empty tile.
+		-- in fact, in that case, altitude shouldn't even reach this high (right?)
+		print("!!! warning returning flat top for mountain mesh, shouldn't the altitude be one less?  shouldn't flat tiles be excluded from mountain tiles?")
+		return 0xffffffff
+	end
+	local mesh
+	local rot
+	-- 1 corner up
+	if meshkey == 0x01000000 then
+		mesh = 22	-- one-corner-up, with edge along corner diagonal
+		rot = 0
+	elseif meshkey == 0x00010000 then
+		mesh = 22	-- one-corner-up, with edge along corner diagonal
+		rot = 1
+	elseif meshkey == 0x00000100 then
+		mesh = 22	-- one-corner-up, with edge along corner diagonal
+		rot = 2
+	elseif meshkey == 0x00000001 then
+		mesh = 22	-- one-corner-up, with edge along corner diagonal
+		rot = 3
+	else
+		mesh = 0
+		rot = 0
+	end
+	-- replace mesh
+	vox &= 0x3fffc00
+	vox |= mesh << 10
+	-- apply rotation to previous orientations
+	vox = BlobVoxelMap:voxelRotateOrientationL(vox, rot).intval
+	return vox
+end
+
+-- mountain autotile 1-sided
+-- I guess some get caught up in can't-move so I'll still make sure all are 0 alt
+for _,k in ipairs{
+	tc4(2,0), tc4(0,2), tc4(4,2), tc4(2,4),
+	tc4(2,8), tc4(0,10), tc4(4,10), tc4(2,12),
+	tc4(8,11), tc4(6,13), tc4(10,13), tc4(8,15),
+} do
+	--[[
+	genForTile[k].alt = || 0
+	--]]
+	-- [[ use mountain alt map
+	genForTile[k] = {
+		alt = getMountainAlt,
+		gen = getMountainVoxel,
+	}
+	--]]
+end
+
+-- foothill mountains, aka 2-sides are mountains
+-- TODO use a voxel that is flat on 2 sides and slopes up to a corner on the opposite corner.
+for _,k in ipairs{
+	tc4(1,1), tc4(3,1), tc4(1,3), tc4(3,3),
+	tc4(1,9), tc4(3,9), tc4(1,11), tc4(3,11),
+	tc4(7,12), tc4(9,12),
+} do
+	--[[ TODO now that I've added backface culling, I now need to test handedness of occulded meshes
+	genForTile[k].alt = || 1
+	genForTile[k].gen = |k, vox, alt, srci, srcj| do
+		if k > 0 then	-- for off-ground tile, use corner slope
+			return vox | (22 << 10)	-- use mesh 22
+		end
+	end
+	--]]
+	--[[ until then just keep them on the ground I guess
+	genForTile[k].alt = || 0
+	--]]
+	-- [[ use mountain alt map
+	genForTile[k] = {
+		alt = getMountainAlt,
+		gen = getMountainVoxel,
+	}
+	--]]
+end
+
+-- mountain autotile 4-sided plus 
+for _,k in ipairs{
+	tc4(2,1), tc4(1,2), tc4(3,2), tc4(2,3),		-- (1,1)-(5,5) autotile template
+	tc4(2,9), tc4(1,10), tc4(3,10), tc4(2,11),	-- (0,8)-(4,12) " "
+	tc4(8,12), tc4(7,13), tc4(9,13),			-- (6,11)-(8,13) " "
+} do
+	--[[
+	genForTile[k].alt = || 2
+	--]]
+	-- [[ use mountain alt map
+	genForTile[k] = {
+		alt = getMountainAlt,
+		gen = getMountainVoxel,
+	}
+	--]]
+end
+
+-- mountain autotile plus center
+for _,k in ipairs{tc4(2,2)} do
+	--[[
+	genForTile[k].alt = || 3
+	--]]
+	-- [[ use mountain alt map
+	genForTile[k] = {
+		alt = getMountainAlt,
+		gen = getMountainVoxel,
+	}
+	--]]
+end
+
+-- white cap mountains
+-- index #2 in the list has the identity rotation
+-- orientation3D's should be: 3 0 1 2, aka along the z-axis
+for rot,k in ipairs{
+	tc4(0,5), tc4(1,5),
+	tc4(1,6), tc4(0,6),
+} do
+	--[[
+	genForTile[k] = {
+		alt = || 4,
+		gen = |k, vox, alt, srci, srcj| do
+			if k == 4 then
+				-- TODO this is working on the north pole, but not on the other continents ....
+				-- (maybe the other continent tiles are y-flipped instead of x-flipped?)
+				vox |= (22 << 10)	-- use mesh 22 .  TODO don't until you fix the occlusion stuff.
+				vox = BlobVoxelMap:voxelRotateAngleAxis(vox, 2, rot-1).intval
+				vox &= ~0x3ff
+				vox |= tc5(0,5)	-- just use upper-left, but rotated, since we have to rotate the mesh, and I don't have separate tile rot and mesh rot bits.
+				return vox
+			end
+		end,
+	}
+	--]]
+	-- [[ use mountain alt map
+	genForTile[k] = {
+		alt = getMountainAlt,
+		gen = |k, vox, alt, srci, srcj| do
+			if k == 4 then
+				vox |= (22 << 10)	-- use mesh 22. doesn't matter, the next call will throw it away. 
+				vox = BlobVoxelMap:voxelRotateAngleAxis(vox, 2, rot-1).intval
+				vox &= ~0x3ff
+				vox |= tc5(0,5)	-- just use upper-left, but rotated, since we have to rotate the mesh, and I don't have separate tile rot and mesh rot bits.
+				return getMountainVoxel(k, vox, alt, srci, srcj)
+			end
+		end,
+	}
+	--]]
+end
+
+
+
 
 -- individual tree tiles:
 -- tc4(9,3), tc4(10,3), tc4(11,3), tc4(12,3),
@@ -271,6 +411,9 @@ local isBaronFalls = table(
 		range(table.unpack(xrange)):mapi(|x| (true, tc8(x,y)))
 	):unpack()
 ):setmetatable(nil)
+for _,k in ipairs(table.keys(isBaronFalls):sort()) do
+	print('isBaronFalls:', '0x'..k:hex())
+end
 for k=0,255 do
 	local g = genForTile[k]
 	local oldalt = g.alt
@@ -451,15 +594,17 @@ for regionIndex,region in ipairs{
 
 			-- TODO traverse on side's normal
 			local normal = region.normal
+			local alt = 0
 			if normal then
-				for k=0,gen.alt(i, j, srci, srcj, vox, region)  do
+				alt = gen.alt(i, j, srci, srcj, vox, region)
+				for k=0,alt  do
 					local x2 = x + normal.x * k
 					local y2 = y + normal.y * k
 					local z2 = z + normal.z * k
 					assert.le(0, x2) assert.lt(x2, size.x)
 					assert.le(0, y2) assert.lt(y2, size.y)
 					assert.le(0, z2) assert.lt(z2, size.z)
-					local v = gen.gen and gen.gen(k, vox) or vox
+					local v = gen.gen and gen.gen(k, vox, alt, srci, srcj) or vox
 					-- apply x-scale to change from LHS to RHS
 					v = BlobVoxelMap:voxelRotateOrientationL(v, 32).intval
 					if region.rot then v = BlobVoxelMap:voxelRotateOrientationL(v, region.rot).intval end
@@ -467,7 +612,7 @@ for regionIndex,region in ipairs{
 				end
 			else
 				-- doesn't exist on edges
-				local v = gen.gen and gen.gen(0, vox) or vox
+				local v = gen.gen and gen.gen(0, vox, alt, srci, srcj) or vox
 				-- apply x-scale to change from LHS to RHS
 				v = BlobVoxelMap:voxelRotateOrientationL(v, 32).intval
 				if region.rot then v = BlobVoxelMap:voxelRotateOrientationL(v, region.rot).intval end
