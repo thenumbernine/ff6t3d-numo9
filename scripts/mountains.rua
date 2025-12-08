@@ -34,9 +34,9 @@ load(
 		[[
 local tc5 = |x,y| ((x<<1)|(y<<6))
 autotile_sheet9_mountains_sides4bit = {
-	[ 1] = {tc5(0,2), tc5(0,10), tc5(6,13)},		-- R
+	[ 1] = {tc5(0,2), tc5(0,10), tc5(6,13), tc5(6,7), tc5(6,8), tc5(6,9)},		-- R
 	[ 2] = {tc5(2,4), tc5(2,12), tc5(8,15)},		--   U
-	[ 4] = {tc5(4,2), tc5(4,10), tc5(10,13)},		--     L
+	[ 4] = {tc5(4,2), tc5(4,10), tc5(10,13), tc5(4,7), tc5(4,8), tc5(4,9)},		--     L
 	[ 8] = {tc5(2,0), tc5(2,8), tc5(8,11)},			--       D
 
 	[ 3] = {tc5(1,3), tc5(1,11)},					-- R U
@@ -80,12 +80,8 @@ local map0 = assert(ff6.getMap(0))
 local map0tiles = ffi.cast('uint8_t*', map0!.layouts![1]!.data)	-- index into the world tilemap
 local n = 256	-- as in, n x n grid size / n+1 x n+1 dual grid size
 
--- [[ make a grid of corners
-local cornerImg = Image(n+1, n+1, 1, 'uint8_t'):clear()
---]]
---[[ fill in corners of sub-tiles for debugging
-local cornerImg = Image(n*16, n*16, 1, 'uint8_t'):clear()
---]]
+-- make a grid out of the original grid's vertexes (aka dual grid)
+local vertexImg = Image(n+1, n+1, 1, 'uint8_t'):clear()
 
 -- sides are right up left down
 local corners = table{
@@ -94,6 +90,26 @@ local corners = table{
 	vec2i(0,1),	-- lower-left
 	vec2i(1,1),	-- lower-right
 }
+
+-- here's the tiles associated with Baron falls, so idk about the vertexes
+local isBaronFalls = {}
+for y,xrange in pairs{
+	[85]={187,188},
+	[86]={186,189},
+	[87]={185,191},
+	[88]={185,192},
+	[89]={186,192},
+	[90]={186,192},
+	[91]={186,192},
+	[92]={187,192},
+	[93]={188,192},
+	[94]={189,191},
+	[96]={189,191},
+} do
+	for x=xrange[1],xrange[2] do
+		isBaronFalls[x|(y<<8)] = true
+	end
+end
 
 local isFixed = Image(n+1, n+1, 1, 'uint8_t'):clear()
 local fixedValue = Image(n+1, n+1, 1, 'uint8_t'):clear()
@@ -111,28 +127,18 @@ for y=0,n-1 do
 		end
 
 		local sides = mountains.tinv[tile55]
+		
+		if isBaronFalls[x | (y << 8)] then sides = 0xf end
+
 		if sides then
 			for side=0,3 do	-- right up down left
 				if sides & (1 << side) ~= 0 then
 					for i=0,1 do
 						local corner = corners[((side+i-1)&3)+1]
-						-- [[ matching corners across neighboring tiles
+						-- matching corners across neighboring tiles
 						local cx = x + corner.x
 						local cy = y + corner.y
-						cornerImg.buffer[cx + cornerImg.width * cy] = 255
-						--]]
-						--[[
-						for cy=0,7 do
-							for cx=0,7 do
-								cornerImg.buffer[
-									x*16 + corner.x*8 + cx
-									+ cornerImg.width * (
-									y*16 + corner.y*8 + cy
-									)
-								] = 255
-							end
-						end
-						--]]
+						vertexImg.buffer[cx + vertexImg.width * cy] = 255
 					end
 				end
 			end
@@ -140,7 +146,9 @@ for y=0,n-1 do
 	end
 end
 
---cornerImg:save'scripts/mountain-corners.png'
+--[[
+vertexImg:save'scripts/mountain-corners.png'
+--]]
 
 local sideVecs = {
 	vec2i(1,0),
@@ -152,31 +160,39 @@ local sideVecs = {
 for y=0,n do
 	for x=0,n do
 		local ci = x + (n+1) * y
-		if cornerImg.buffer[x + cornerImg.width * y] ~= 0 then
-			for _,sideVec in ipairs(sideVecs) do
-				local sx = x + sideVec.x
-				local sy = y + sideVec.y
-				if sx < 0 or sx >= cornerImg.width
-				or sy < 0 or sy >= cornerImg.height
-				or cornerImg.buffer[sx + cornerImg.width * sy] == 0
-				then
-					if isFixed.buffer[ci] == 0 then
-						isFixed.buffer[ci] = 1
-						fixedValue.buffer[ci] = 0
-					end
+		if vertexImg.buffer[x + vertexImg.width * y] == 0 then
+		-- if the vertex is not a mountain vertex
+		-- then fix it at zero
+			isFixed.buffer[ci] = 1
+			fixedValue.buffer[ci] = 0
+		else
+		-- if it is mountain vertex
+		-- then if it has a non-mountain neighbor
+		-- then set it to fixed at zero.
+			for _,side in ipairs(sideVecs) do
+				local cx = side.x + x
+				local cy = side.y + y
+				if cx < 0 or cx > n
+				or cy < 0 or cy > n
+				or vertexImg.buffer[cx + vertexImg.width * cy] == 0 then
+					isFixed.buffer[ci] = 1
+					fixedValue.buffer[ci] = 0
 					break
 				end
-			end
-		else
-			if isFixed.buffer[ci] == 0 then
-				isFixed.buffer[ci] = 1
-				fixedValue.buffer[ci] = 0
 			end
 		end
 	end
 end
 
+--[[ if you want to see the solver mask and solver b values...
+isFixed:setFormat'double':normalize():save'scripts/mountains-isfixed.png'
+fixedValue:setFormat'double':normalize():save'scripts/mountains-fixedvalue.png'
+--]]
+
+
 local matrix = require 'matrix.ffi'
+
+--[[
 local x = matrix.lambda({n+1, n+1}, |i,j| do
 	if isFixed.buffer[(i-1) + (n+1) * (j-1)] ~= 0 then
 		return fixedValue.buffer[(i-1) + (n+1) * (j-1)]
@@ -191,6 +207,7 @@ local phi = matrix.lambda({n+1, n+1}, |i,j| do
 	end
 	return 0
 end)
+--]]
 
 
 --[[
@@ -198,7 +215,6 @@ d/dx^2 x + d/dy^2 x = phi
 (x[i+1] - 2*x[i] + x[i-1]) / dx^2 + (x[i+w] - 2*x[i] + x[i-w]) / dy^2 = phi
 ... using dx = dy
 (x[i+1] + x[i-1] + x[i+w] + x[i-w] - 4*x[i]) / dx^2 = phi
-
 --]]
 
 --[[
@@ -302,12 +318,41 @@ end
 
 local maxAlt = 4	-- remap to 0-4
 
+-- init for manhattan distance.
+local x = matrix.lambda({n+1, n+1}, |i,j| do
+	if isFixed.buffer[(i-1) + (n+1) * (j-1)] ~= 0 then
+		return fixedValue.buffer[(i-1) + (n+1) * (j-1)]
+	end
+	return 1
+end)
+
+local getRange = ||do
+	local xl = x:toLuaMatrix()
+	local xmin = xl:min()
+	local xmax = xl:max()
+	print('x range', xmin, xmax)
+	return xmin, xmax
+end
+
+--[[ clamp to integer
+local xmin, xmax = getRange()
+for i=0,(n+1)*(n+1)-1 do
+	x.ptr[i] = ((x.ptr[i] - xmin) / (xmax - xmin) * (maxAlt + 1 - 1e-7) - .5):round()
+	local xi = x.ptr[i]
+	assert.ge(xi, 0)
+	assert.le(xi, maxAlt)
+end
+--]]
+
 -- [[ I give up.  just manhattan distance from the closest fixed value=0 corner.  propagate inwards.
 do
 	local curTiles = {}
 	-- add all unfixed to our to-process list
 	for index=0,(n+1)*(n+1)-1 do
-		if isFixed.buffer[index] == 0 then
+		-- if it isn't the ground then add it.
+		if not (isFixed.buffer[index] ~= 0
+			and fixedValue.buffer[index] == 0)
+		then
 			curTiles[index] = true
 		end
 	end
@@ -351,24 +396,9 @@ do
 end
 --]]
 
-local getRange = ||do
-	local xl = x:toLuaMatrix()
-	local xmin = xl:min()
-	local xmax = xl:max()
-	print('x range', xmin, xmax)
-	return xmin, xmax
-end
+
+
 local xmin, xmax = getRange()
-
--- clamp to integer
-for i=0,(n+1)*(n+1)-1 do
-	x.ptr[i] = ((x.ptr[i] - xmin) / (xmax - xmin) * (maxAlt + 1 - 1e-7) - .5):round()
-	local xi = x.ptr[i]
-	assert.ge(xi, 0)
-	assert.le(xi, maxAlt)
-end
-
-xmin, xmax = getRange()
 
 local printHist = ||do
 	local hist = {}
@@ -393,13 +423,8 @@ end
 constrainToFixed()
 
 
---[[ if you want to see the solver mask and solver b values...
-local tmp = isFixed:setFormat'double':normalize():save'scripts/mountains-isfixed.png'
-local tmp = fixedValue:setFormat'double':normalize():save'scripts/mountains-fixedvalue.png'
---]]
-
--- now try to eliminate them
-for tries=0,20 do
+-- [===[ now try to eliminate invalid quantized meshes
+for tries=1,30 do
 	local invalid = 0
 	local ijs = table()
 	for j=0,n-1 do
@@ -458,6 +483,7 @@ for tries=0,20 do
 	if invalid == 0 then break end
 	printHist()
 end
+--]===]
 
 --[[ this causes too many invalid tiles....
 -- TODO get the constraint algorithm above to avoid them
@@ -472,7 +498,17 @@ for j=0,n do
 		img.buffer[i + (n+1) * j] = x.ptr[i + (n+1) * j]
 	end
 end
-img.palette = range(0,255):mapi(|i| i <= 4 and {i/4*255, i/4*255, i/4*255} or {255,0,255})
+
+do
+	local palette = range(256):mapi(||{255,0,255})
+	assert.eq(maxAlt, 4)
+	palette[1] = {0,0,0}
+	palette[2] = {255,0,0}
+	palette[3] = {255,255,0}
+	palette[4] = {0,255,0}
+	palette[5] = {0,255,255}
+	img.palette = palette
+end
 img:save'scripts/mountain-vertex-alts.png'
 
 

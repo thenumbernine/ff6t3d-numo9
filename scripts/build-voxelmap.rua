@@ -245,9 +245,10 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 		-- flat ground means empty tile... but hmm don't do that... hmmm... TODO FIXME.
 		return -- 0xffffffff
 	end
+	local tile = vox & 0x3ff
 	local mesh
 	local rot
-	-- TODO rots are off
+	-- TODO replace tiles with the tile that corresponds to the identity-orientation (upper-left or so orientation)
 	-- 1 corner up
 	if meshkey == 0x01000000 then
 		mesh = 22	-- one-corner-up, with edge along corner diagonal
@@ -264,16 +265,16 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 	-- 2 neighboring corners up <-> mesh slope from x- to z-
 	elseif meshkey == 0x01010000 then
 		mesh = 1
-		rot = 0
+		rot = 1
 	elseif meshkey == 0x00010100 then
 		mesh = 1
-		rot = 1
+		rot = 2
 	elseif meshkey == 0x00000101 then
 		mesh = 1
-		rot = 2
+		rot = 3
 	elseif meshkey == 0x01000001 then
 		mesh = 1
-		rot = 3
+		rot = 0
 	-- 2 opposite corners up <-> saddle mesh.
 	elseif meshkey == 0x01000100 then
 		mesh = 23
@@ -284,26 +285,28 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 	-- 3 corners up
 	elseif meshkey == 0x00010101 then
 		mesh = 25
-		rot = 0
+		rot = 2
 	elseif meshkey == 0x01000101 then
 		mesh = 25
-		rot = 1
+		rot = 3
 	elseif meshkey == 0x01010001 then
 		mesh = 25
-		rot = 2
+		rot = 0
 	elseif meshkey == 0x01010100 then
 		mesh = 25
-		rot = 3
+		rot = 1
 	-- idk
 	else
 		mesh = 0
 		rot = 0
 	end
-	-- replace mesh
-	vox &= ~0x3fffc00
-	vox |= mesh << 10
+
+	vox &= ~0x3ffffff			-- clear tile and mesh (only keep old rot)
+	vox |= tile | (mesh << 10)	-- replace tile and mesh
+	
 	-- apply rotation to previous orientations
 	vox = BlobVoxelMap:voxelRotateOrientationL(vox, rot).intval
+
 	return vox
 end
 --]===]
@@ -430,32 +433,40 @@ end
 -- tc4(11,5), tc4(12,5),
 
 -- now patch all generators for the region of the falls and give it an elevation of 3 or so
-local isBaronFalls = table(
-	table{
-		[85]={187,188},
-		[86]={186,189},
-		[87]={185,191},
-		[88]={185,192},
-		[89]={186,192},
-		[90]={186,192},
-		[91]={186,192},
-		[92]={187,192},
-		[93]={188,192},
-		[94]={189,191},
-		[96]={189,191},
-	}:mapi(|xrange,y|
-		range(table.unpack(xrange)):mapi(|x| (true, tc8(x,y)))
-	):unpack()
-):setmetatable(nil)
-for _,k in ipairs(table.keys(isBaronFalls):sort()) do
-	print('isBaronFalls:', '0x'..k:hex())
+local isBaronFalls = {}
+for y,xrange in pairs{
+	[85]={187,188},
+	[86]={186,189},
+	[87]={185,191},
+	[88]={185,192},
+	[89]={186,192},
+	[90]={186,192},
+	[91]={186,192},
+	[92]={187,192},
+	[93]={188,192},
+	[94]={189,191},
+	[96]={189,191},
+} do
+	for x=xrange[1],xrange[2] do
+		isBaronFalls[x|(y<<8)] = true
+	end
 end
+
 for k=0,255 do
 	local g = genForTile[k]
+
 	local oldalt = g.alt
-	g.alt = |i, j, srci, srcj, vox, regoin| do
-		if isBaronFalls[tc8(srci, srcj)] then return 3 end
-		return oldalt(i, j, srci, srcj, vox, regoin)
+	g.alt = |...| do
+		local i, j, srci, srcj = ...
+		if isBaronFalls[tc8(srci, srcj)] then return getMountainAlt(...) end
+		return oldalt(...)
+	end
+
+	local oldgen = g.gen
+	g.gen = |...| do
+		local k, vox, alt, srci, srcj = ...
+		if isBaronFalls[tc8(srci, srcj)] then return getMountainVoxel(...) end
+		if oldgen then return oldgen(...) end
 	end
 end
 
