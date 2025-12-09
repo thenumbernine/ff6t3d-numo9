@@ -1,5 +1,4 @@
 #!/usr/bin/env rua
-error'TODO make sure the grassToPlains maps to getMountainAlt/Voxel'
 local vector = require 'ffi.cpp.vector-lua'
 local Image = require 'image'
 require 'vec-ffi'
@@ -234,19 +233,22 @@ local mountainTiles2SidedInv = tableInv(mountainTiles2Sided)
 local whitecapTiles = {tc5(0,5), tc5(0,5), tc5(0,5), tc5(0,5)}
 local whitecapTilesInv = tableInv(whitecapTiles)
 
-local grassToPlains1Sided = {tc5(12,1), tc5(11,0), tc5(10,1), tc5(11,2)},
+local grassToPlains1Sided = {tc5(12,1), tc5(11,0), tc5(10,1), tc5(11,2)}
 local grassToPlains1SidedInv = tableInv(grassToPlains1Sided)
 
-local grassToPlains2Sided = {tc5(12,0), tc5(10,0), tc5(10,2), tc5(12,2)},
+local grassToPlains2Sided = {tc5(12,0), tc5(10,0), tc5(10,2), tc5(12,2)}
 local grassToPlains2SidedInv = tableInv(grassToPlains2Sided)
 
+-- for 1+water 3+grass corners, what corner goes first?  water or opposite-water?
+local grassToWater1Corner = {tc5(5,2), tc5(6,2), tc5(6,1), tc5(5,1)}	-- starting at water-in-lower-left aka opposite grass goes in upper-right
+local grassToWater1CornerInv = tableInv(grassToWater1Corner)
 
 -- why not remap these
 -- especially since the template at (6,11) is incomplete ...
 local mountainTileRemap = {
-	
+
 	-- mountains 1-side
-	
+
 	[tc5(4,10)] = tc5(4,2),
 	[tc5(2,8)] = tc5(2,0),
 	[tc5(0,10)] = tc5(0,2),
@@ -258,12 +260,12 @@ local mountainTileRemap = {
 	[tc5(10,15)] = tc5(2,4),
 
 	-- mountains 2-side
-	
+
 	[tc5(3,9)] = tc5(3,1),
 	[tc5(1,9)] = tc5(1,1),
 	[tc5(1,11)] = tc5(1,3),
 	[tc5(3,11)] = tc5(3,3),
-	
+
 	[tc5(9,12)] = tc5(3,1),
 	[tc5(7,12)] = tc5(1,1),
 	-- these are missing from the template, hence the remapping to a complete template.
@@ -276,17 +278,44 @@ local mountainTileRemap = {
 	[tc5(1,6)] = tc5(0,5),
 	--[tc5(0,5)] = tc5(0,5),
 
-	-- grass 1 sided
+	-- grass-to-plains 1 sided
 	[tc5(13,14)] = tc5(12,1),
 	[tc5(12,13)] = tc5(11,0),
 	[tc5(11,14)] = tc5(10,1),
 	[tc5(12,15)] = tc5(11,2),
 
-	-- grass 2 sided
+	-- grass-to-plains 2 sided
 	[tc5(13,13)] = tc5(12,0),
 	[tc5(11,13)] = tc5(10,0),
 	[tc5(11,15)] = tc5(10,2),
 	[tc5(13,15)] = tc5(12,2),
+
+	-- plains
+	[tc5(13,6)] = tc5(11,1),
+	[tc5(14,6)] = tc5(11,1),
+	[tc5(13,7)] = tc5(11,1),
+	[tc5(14,7)] = tc5(11,1),
+	[tc5(12,14)] = tc5(11,1),
+	[tc5(14,14)] = tc5(11,1),
+	[tc5(15,14)] = tc5(11,1),
+	[tc5(14,15)] = tc5(11,1),
+	[tc5(15,15)] = tc5(11,1),
+
+	-- grass to water 1-corner
+	[tc5(7,5)] = tc5(5,2),
+	[tc5(6,5)] = tc5(6,2),
+	[tc5(6,6)] = tc5(6,1),
+	[tc5(7,6)] = tc5(5,1),
+
+	[tc5(14,13)] = tc5(5,2),
+	[tc5(15,13)] = tc5(6,2),
+	[tc5(15,12)] = tc5(6,1),
+	[tc5(14,12)] = tc5(5,1),
+
+	[tc5(0,15)] = tc5(5,2),
+	[tc5(1,15)] = tc5(6,2),
+	[tc5(1,14)] = tc5(6,1),
+	[tc5(0,14)] = tc5(5,1),
 }
 
 -- [===[
@@ -323,12 +352,12 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 
 	local mesh = 0
 	local rot = 0
-	
+
 	-- one-corner-up, with edge along corner diagonal (used in 0,0,0,1 corner profile)
 	if meshkey == 0x01000000
 	or meshkey == 0x00010000
 	or meshkey == 0x00000100
-	or meshkey == 0x00000001 
+	or meshkey == 0x00000001
 	then
 		if k < alt then return end
 
@@ -352,7 +381,8 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 		-- 1-side mountains:
 		for _,ts in ipairs{
 			{mountainTiles1Sided, mountainTiles1SidedInv},
-			{grassToPlains1Sided, mountainTiles1SidedInv},
+			{grassToPlains1Sided, grassToPlains1SidedInv},
+			{grassToWater1Corner, grassToWater1CornerInv},
 		} do
 			local t, tinv = table.unpack(ts)
 			local tileRotPlus1 = tinv[tile]
@@ -398,7 +428,8 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 		-- 1-side mountains:
 		for _,ts in ipairs{
 			{mountainTiles1Sided, mountainTiles1SidedInv},
-			{grassToPlains1Sided, mountainTiles1SidedInv},
+			{grassToPlains1Sided, grassToPlains1SidedInv},
+			{grassToWater1Corner, grassToWater1CornerInv},
 		} do
 			local t, tinv = table.unpack(ts)
 			local tileRotPlus1 = tinv[tile]
@@ -439,7 +470,8 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 		-- 1-side mountains:
 		for _,ts in ipairs{
 			{mountainTiles1Sided, mountainTiles1SidedInv},
-			{grassToPlains1Sided, mountainTiles1SidedInv},
+			{grassToPlains1Sided, grassToPlains1SidedInv},
+			{grassToWater1Corner, grassToWater1CornerInv},
 		} do
 			local t, tinv = table.unpack(ts)
 			local tileRotPlus1 = tinv[tile]
@@ -486,7 +518,8 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 		-- 1-side mountains:
 		for _,ts in ipairs{
 			{mountainTiles1Sided, mountainTiles1SidedInv},
-			{grassToPlains1Sided, mountainTiles1SidedInv},
+			{grassToPlains1Sided, grassToPlains1SidedInv},
+			{grassToWater1Corner, grassToWater1CornerInv},
 		} do
 			local t, tinv = table.unpack(ts)
 			local tileRotPlus1 = tinv[tile]
@@ -537,7 +570,8 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 		-- 1-side mountains:
 		for _,ts in ipairs{
 			{mountainTiles1Sided, mountainTiles1SidedInv},
-			{grassToPlains1Sided, mountainTiles1SidedInv},
+			{grassToPlains1Sided, grassToPlains1SidedInv},
+			{grassToWater1Corner, grassToWater1CornerInv},
 		} do
 			local t, tinv = table.unpack(ts)
 			local tileRotPlus1 = tinv[tile]
@@ -687,6 +721,62 @@ for _,k in ipairs{tc4(8,1), tc4(15,10), tc4(2,15)} do
 	g.gen = getMountainVoxel
 end
 
+-- grass-to-plains
+for _,k in ipairs{
+	tc4(12,1), tc4(11,0), tc4(10,1), tc4(11,2),
+	tc4(12,0), tc4(10,0), tc4(10,2), tc4(12,2),
+	tc4(13,14), tc4(12,13), tc4(11,14), tc4(12,15),
+	tc4(13,13), tc4(11,13), tc4(11,15), tc4(13,15),
+} do
+	local g = genForTile[k]
+	g.alt = getMountainAlt
+	g.gen = getMountainVoxel
+end
+
+-- plains
+for _,k in ipairs{
+	tc4(11,1),
+	tc4(13,6),
+	tc4(14,6),
+	tc4(13,7),
+	tc4(14,7),
+	tc4(12,14),
+	tc4(14,14),
+	tc4(15,14),
+	tc4(14,15),
+	tc4(15,15),
+} do
+	genForTile[k] = {
+		alt = getMountainAlt,
+		gen = getMountainVoxel,
+	}
+end
+
+-- grass-to-water 1-corner
+for _,k in ipairs{
+	tc4(5,2),
+    tc4(6,2),
+    tc4(6,1),
+    tc4(5,1),
+	tc4(7,5),
+	tc4(6,5),
+	tc4(6,6),
+	tc4(7,6),
+	tc4(14,13),
+	tc4(15,13),
+	tc4(15,12),
+	tc4(14,12),
+	tc4(0,15),
+	tc4(1,15),
+	tc4(1,14),
+	tc4(0,14),
+} do
+	genForTile[k] = {
+		alt = getMountainAlt,
+		gen = getMountainVoxel,
+	}
+end
+
 
 local worldSize = 144	-- size of world, without air
 local cubePadding = 9
@@ -832,7 +922,13 @@ for regionIndex,region in ipairs{
 
 			local x,y,z, srctile = region.dst(i,j, srci, srcj)
 
+			-- read our srctile from the section remapper
 			srctile = srctile or map0tiles[srcindex]
+
+			-- convert ff6's 44 tile to numo9's 55 tile
+			local tile55 = tc5(srctile&0xf, (srctile>>4)&0xf)
+
+			-- look up our generator
 			local gen = genForTile![srctile]
 
 			x += cubePadding
@@ -842,9 +938,7 @@ for regionIndex,region in ipairs{
 			assert.le(0, y)	assert.lt(y, size.y)
 			assert.le(0, z)	assert.lt(z, size.z)
 
-			-- convert ff6's 44 tile to numo9's 55 tile
-			-- use it as our default voxel type
-			local tile55 = tc5(srctile&0xf, (srctile>>4)&0xf)
+			-- use 55 tile as our default voxel type
 			local vox = tile55 -- TODO use Voxel type?
 
 			-- TODO gotta incorporate my manual hand-tuning here ...
