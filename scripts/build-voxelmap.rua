@@ -1,4 +1,5 @@
 #!/usr/bin/env rua
+error'TODO make sure the grassToPlains maps to getMountainAlt/Voxel'
 local vector = require 'ffi.cpp.vector-lua'
 local Image = require 'image'
 require 'vec-ffi'
@@ -219,16 +220,32 @@ local corners = table{
 	vec2i(1,1),	-- lower-right
 }
 
+local tableInv = |t| table.map(t, |v,k| (k,v)):setmetatable(nil)
 
--- used for orientations of slopes
-local mountainTiles1Sided		= table{tc5(4,2), tc5(2,0), tc5(0,2), tc5(2,4)}
-local mountainTiles2Sided		= table{tc5(3,1), tc5(1,1), tc5(1,3), tc5(3,3)}
+-- used for orientations of slopes:
+
+local mountainTiles1Sided = {tc5(4,2), tc5(2,0), tc5(0,2), tc5(2,4)}
+local mountainTiles1SidedInv = tableInv(mountainTiles1Sided)
+
+local mountainTiles2Sided = {tc5(3,1), tc5(1,1), tc5(1,3), tc5(3,3)}
+local mountainTiles2SidedInv = tableInv(mountainTiles2Sided)
+
+-- whitecaps are all remapped to (0,5), so just store it and its inverse here
+local whitecapTiles = {tc5(0,5), tc5(0,5), tc5(0,5), tc5(0,5)}
+local whitecapTilesInv = tableInv(whitecapTiles)
+
+local grassToPlains1Sided = {tc5(12,1), tc5(11,0), tc5(10,1), tc5(11,2)},
+local grassToPlains1SidedInv = tableInv(grassToPlains1Sided)
+
+local grassToPlains2Sided = {tc5(12,0), tc5(10,0), tc5(10,2), tc5(12,2)},
+local grassToPlains2SidedInv = tableInv(grassToPlains2Sided)
+
 
 -- why not remap these
 -- especially since the template at (6,11) is incomplete ...
 local mountainTileRemap = {
 	
-	-- 1-side
+	-- mountains 1-side
 	
 	[tc5(4,10)] = tc5(4,2),
 	[tc5(2,8)] = tc5(2,0),
@@ -240,7 +257,7 @@ local mountainTileRemap = {
 	[tc5(6,13)] = tc5(0,2),
 	[tc5(10,15)] = tc5(2,4),
 
-	-- 2-side
+	-- mountains 2-side
 	
 	[tc5(3,9)] = tc5(3,1),
 	[tc5(1,9)] = tc5(1,1),
@@ -252,6 +269,24 @@ local mountainTileRemap = {
 	-- these are missing from the template, hence the remapping to a complete template.
 	--[tc5(7,14)] = tc5(1,3),
 	--[tc5(9,14)] = tc5(3,3),
+
+	-- white caps
+	[tc5(1,5)] = tc5(0,5),
+	[tc5(0,6)] = tc5(0,5),
+	[tc5(1,6)] = tc5(0,5),
+	--[tc5(0,5)] = tc5(0,5),
+
+	-- grass 1 sided
+	[tc5(13,14)] = tc5(12,1),
+	[tc5(12,13)] = tc5(11,0),
+	[tc5(11,14)] = tc5(10,1),
+	[tc5(12,15)] = tc5(11,2),
+
+	-- grass 2 sided
+	[tc5(13,13)] = tc5(12,0),
+	[tc5(11,13)] = tc5(10,0),
+	[tc5(11,15)] = tc5(10,2),
+	[tc5(13,15)] = tc5(12,2),
 }
 
 -- [===[
@@ -315,19 +350,30 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 		-- then rotate it according to whichever our rot is
 
 		-- 1-side mountains:
-		local t = mountainTiles1Sided
-		local tileRotPlus1 = t:find(tile)
-		if tileRotPlus1 then
-			tile = t[((tileRotPlus1-1 + rot) & 3) + 1]
-			goto donetile
+		for _,ts in ipairs{
+			{mountainTiles1Sided, mountainTiles1SidedInv},
+			{grassToPlains1Sided, mountainTiles1SidedInv},
+		} do
+			local t, tinv = table.unpack(ts)
+			local tileRotPlus1 = tinv[tile]
+			if tileRotPlus1 then
+				tile = t[((tileRotPlus1-1 + rot) & 3) + 1]
+				goto donetile
+			end
 		end
 
 		-- 2-side mountains:
-		local t = mountainTiles2Sided
-		local tileRotPlus1 = t:find(tile)
-		if tileRotPlus1 then
-			tile = t[((tileRotPlus1-1 + rot) & 3) + 1]
-			goto donetile
+		for _,ts in ipairs{
+			{mountainTiles2Sided, mountainTiles2SidedInv},
+			{whitecapTiles, whitecapTilesInv},
+			{grassToPlains2Sided, grassToPlains2SidedInv},
+		} do
+			local t, tinv = table.unpack(ts)
+			local tileRotPlus1 = tinv[tile]
+			if tileRotPlus1 then
+				tile = t[((tileRotPlus1-1 + rot) & 3) + 1]
+				goto donetile
+			end
 		end
 
 	-- 2 neighboring corners up <-> mesh slope from x- to z-
@@ -350,19 +396,30 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 		end
 
 		-- 1-side mountains:
-		local t = mountainTiles1Sided
-		local tileRotPlus1 = t:find(tile)
-		if tileRotPlus1 then
-			tile = t[(( 3 - rot - (tileRotPlus1-1) ) & 3) + 1]
-			goto donetile
+		for _,ts in ipairs{
+			{mountainTiles1Sided, mountainTiles1SidedInv},
+			{grassToPlains1Sided, mountainTiles1SidedInv},
+		} do
+			local t, tinv = table.unpack(ts)
+			local tileRotPlus1 = tinv[tile]
+			if tileRotPlus1 then
+				tile = t[(( 3 - rot - (tileRotPlus1-1) ) & 3) + 1]
+				goto donetile
+			end
 		end
 
 		-- 2-side mountains:
-		local t = mountainTiles2Sided
-		local tileRotPlus1 = t:find(tile)
-		if tileRotPlus1 then
-			tile = t[(( 2 - rot - (tileRotPlus1-1) ) & 3) + 1]
-			goto donetile
+		for _,ts in ipairs{
+			{mountainTiles2Sided, mountainTiles2SidedInv},
+			{whitecapTiles, whitecapTilesInv},
+			{grassToPlains2Sided, grassToPlains2SidedInv},
+		} do
+			local t, tinv = table.unpack(ts)
+			local tileRotPlus1 = tinv[tile]
+			if tileRotPlus1 then
+				tile = t[(( 2 - rot - (tileRotPlus1-1) ) & 3) + 1]
+				goto donetile
+			end
 		end
 
 	-- 2 opposite corners up <-> saddle mesh.
@@ -380,19 +437,30 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 		end
 
 		-- 1-side mountains:
-		local t = mountainTiles1Sided
-		local tileRotPlus1 = t:find(tile)
-		if tileRotPlus1 then
-			tile = t[((tileRotPlus1-1 + rot) & 3) + 1]
-			goto donetile
+		for _,ts in ipairs{
+			{mountainTiles1Sided, mountainTiles1SidedInv},
+			{grassToPlains1Sided, mountainTiles1SidedInv},
+		} do
+			local t, tinv = table.unpack(ts)
+			local tileRotPlus1 = tinv[tile]
+			if tileRotPlus1 then
+				tile = t[((tileRotPlus1-1 + rot) & 3) + 1]
+				goto donetile
+			end
 		end
 
 		-- 2-side mountains:
-		local t = mountainTiles2Sided
-		local tileRotPlus1 = t:find(tile)
-		if tileRotPlus1 then
-			tile = t[((tileRotPlus1-1 + rot) & 3) + 1]
-			goto donetile
+		for _,ts in ipairs{
+			{mountainTiles2Sided, mountainTiles2SidedInv},
+			{whitecapTiles, whitecapTilesInv},
+			{grassToPlains2Sided, grassToPlains2SidedInv},
+		} do
+			local t, tinv = table.unpack(ts)
+			local tileRotPlus1 = tinv[tile]
+			if tileRotPlus1 then
+				tile = t[((tileRotPlus1-1 + rot) & 3) + 1]
+				goto donetile
+			end
 		end
 
 	-- 3 corners up
@@ -402,7 +470,8 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 	or meshkey == 0x01000101
 	then
 		if k < alt then return end
-		mesh=25
+
+		mesh = 25
 
 		if meshkey == 0x01010001 then
 			rot=0
@@ -415,19 +484,30 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 		end
 
 		-- 1-side mountains:
-		local t = mountainTiles1Sided
-		local tileRotPlus1 = t:find(tile)
-		if tileRotPlus1 then
-			tile = t[((tileRotPlus1-1 + rot) & 3) + 1]
-			goto donetile
+		for _,ts in ipairs{
+			{mountainTiles1Sided, mountainTiles1SidedInv},
+			{grassToPlains1Sided, mountainTiles1SidedInv},
+		} do
+			local t, tinv = table.unpack(ts)
+			local tileRotPlus1 = tinv[tile]
+			if tileRotPlus1 then
+				tile = t[((tileRotPlus1-1 + rot) & 3) + 1]
+				goto donetile
+			end
 		end
 
 		-- 2-side mountains:
-		local t = mountainTiles2Sided
-		local tileRotPlus1 = t:find(tile)
-		if tileRotPlus1 then
-			tile = t[((tileRotPlus1-1 + rot) & 3) + 1]
-			goto donetile
+		for _,ts in ipairs{
+			{mountainTiles2Sided, mountainTiles2SidedInv},
+			{whitecapTiles, whitecapTilesInv},
+			{grassToPlains2Sided, grassToPlains2SidedInv},
+		} do
+			local t, tinv = table.unpack(ts)
+			local tileRotPlus1 = tinv[tile]
+			if tileRotPlus1 then
+				tile = t[((tileRotPlus1-1 + rot) & 3) + 1]
+				goto donetile
+			end
 		end
 
 	-- 2:1 corner slope.  bottom is 3 up, top is 1-up with half empty (quad fold along the 0's).
@@ -436,6 +516,14 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 	or meshkey == 0x00010201
 	or meshkey == 0x01000102
 	then
+		if k == alt then
+			mesh = 24
+		elseif k == alt-1 then
+			mesh = 25
+		else
+			return
+		end
+
 		if meshkey == 0x02010001 then
 			rot=0
 		elseif meshkey == 0x01020100 then
@@ -446,26 +534,31 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 			rot=3
 		end
 
-		if k == alt then
-			mesh = 24
-		elseif k == alt-1 then
-			mesh = 25
-		end
-
 		-- 1-side mountains:
-		local t = mountainTiles1Sided
-		local tileRotPlus1 = t:find(tile)
-		if tileRotPlus1 then
-			tile = t[((tileRotPlus1-1 + rot) & 3) + 1]
-			goto donetile
+		for _,ts in ipairs{
+			{mountainTiles1Sided, mountainTiles1SidedInv},
+			{grassToPlains1Sided, mountainTiles1SidedInv},
+		} do
+			local t, tinv = table.unpack(ts)
+			local tileRotPlus1 = tinv[tile]
+			if tileRotPlus1 then
+				tile = t[((tileRotPlus1-1 + rot) & 3) + 1]
+				goto donetile
+			end
 		end
 
 		-- 2-side mountains:
-		local t = mountainTiles2Sided
-		local tileRotPlus1 = t:find(tile)
-		if tileRotPlus1 then
-			tile = t[((tileRotPlus1-1 + rot) & 3) + 1]
-			goto donetile
+		for _,ts in ipairs{
+			{mountainTiles2Sided, mountainTiles2SidedInv},
+			{whitecapTiles, whitecapTilesInv},
+			{grassToPlains2Sided, grassToPlains2SidedInv},
+		} do
+			local t, tinv = table.unpack(ts)
+			local tileRotPlus1 = tinv[tile]
+			if tileRotPlus1 then
+				tile = t[((tileRotPlus1-1 + rot) & 3) + 1]
+				goto donetile
+			end
 		end
 	else
 		return
@@ -490,15 +583,10 @@ for _,k in ipairs{
 	tc4(2,8), tc4(0,10), tc4(4,10), tc4(2,12),
 	tc4(8,11), tc4(6,13), tc4(10,13), tc4(8,15),
 } do
-	--[[
-	genForTile[k].alt = || 0
-	--]]
-	-- [[ use mountain alt map
 	genForTile[k] = {
 		alt = getMountainAlt,
 		gen = getMountainVoxel,
 	}
-	--]]
 end
 
 -- foothill mountains, aka 2-sides are mountains
@@ -508,23 +596,10 @@ for _,k in ipairs{
 	tc4(1,9), tc4(3,9), tc4(1,11), tc4(3,11),
 	tc4(7,12), tc4(9,12),
 } do
-	--[[ TODO now that I've added backface culling, I now need to test handedness of occulded meshes
-	genForTile[k].alt = || 1
-	genForTile[k].gen = |k, vox, alt, srci, srcj| do
-		if k > 0 then	-- for off-ground tile, use corner slope
-			return vox | (22 << 10)	-- use mesh 22
-		end
-	end
-	--]]
-	--[[ until then just keep them on the ground I guess
-	genForTile[k].alt = || 0
-	--]]
-	-- [[ use mountain alt map
 	genForTile[k] = {
 		alt = getMountainAlt,
 		gen = getMountainVoxel,
 	}
-	--]]
 end
 
 -- mountain autotile 4-sided plus
@@ -533,68 +608,28 @@ for _,k in ipairs{
 	tc4(2,9), tc4(1,10), tc4(3,10), tc4(2,11),	-- (0,8)-(4,12) " "
 	tc4(8,12), tc4(7,13), tc4(9,13),			-- (6,11)-(8,13) " "
 } do
-	--[[
-	genForTile[k].alt = || 2
-	--]]
-	-- [[ use mountain alt map
 	genForTile[k] = {
 		alt = getMountainAlt,
 		gen = getMountainVoxel,
 	}
-	--]]
 end
 
 -- mountain autotile plus center
 for _,k in ipairs{tc4(2,2)} do
-	--[[
-	genForTile[k].alt = || 3
-	--]]
-	-- [[ use mountain alt map
 	genForTile[k] = {
 		alt = getMountainAlt,
 		gen = getMountainVoxel,
 	}
-	--]]
 end
 
 -- white cap mountains
 -- index #2 in the list has the identity rotation
 -- orientation3D's should be: 3 0 1 2, aka along the z-axis
-for rot,k in ipairs{
-	tc4(0,5), tc4(1,5),
-	tc4(1,6), tc4(0,6),
-} do
-	--[[
-	genForTile[k] = {
-		alt = || 4,
-		gen = |k, vox, alt, srci, srcj| do
-			if k == 4 then
-				-- TODO this is working on the north pole, but not on the other continents ....
-				-- (maybe the other continent tiles are y-flipped instead of x-flipped?)
-				vox |= (22 << 10)	-- use mesh 22 .  TODO don't until you fix the occlusion stuff.
-				vox = BlobVoxelMap:voxelRotateAngleAxis(vox, 2, rot-1).intval
-				vox &= ~0x3ff
-				vox |= tc5(0,5)	-- just use upper-left, but rotated, since we have to rotate the mesh, and I don't have separate tile rot and mesh rot bits.
-				return vox
-			end
-		end,
-	}
-	--]]
-	-- [[ use mountain alt map
+for _,k in ipairs{tc4(1,5), tc4(0,5), tc4(0,6), tc4(1,6)} do
 	genForTile[k] = {
 		alt = getMountainAlt,
-		gen = |k, vox, alt, srci, srcj| do
-			if k == 4 then
-				vox |= 22 << 10	-- use mesh 22. doesn't matter, the next call will throw it away.
-				-- don't use orientation
-				--vox = BlobVoxelMap:voxelRotateAngleAxis(vox, 2, rot-1).intval
-				vox &= ~0x3ff
-				vox |= tc5(0,5)	-- just use upper-left, but rotated, since we have to rotate the mesh, and I don't have separate tile rot and mesh rot bits.
-				return getMountainVoxel(k, vox, alt, srci, srcj)
-			end
-		end,
+		gen = getMountainVoxel,
 	}
-	--]]
 end
 
 
@@ -643,7 +678,14 @@ for k=0,255 do
 	end
 end
 
-
+-- Also make sure grass tiles do 'getMountainVoxel' so they can contribute to the mesh surface.
+-- Hmm everything seems to be getting wedged into this function...
+-- So much for per-tile generators.
+for _,k in ipairs{tc4(8,1), tc4(15,10), tc4(2,15)} do
+	local g = genForTile[k]
+	g.alt = getMountainAlt
+	g.gen = getMountainVoxel
+end
 
 
 local worldSize = 144	-- size of world, without air
@@ -696,7 +738,7 @@ for regionIndex,region in ipairs{
 		normal = vec3i(0,0,1),
 		rot = 0,	-- our identity rotation
 	},
-	-- [[ temp for debugging, put the dragon continent on the norht pole so I know what orientaiton everythign sohudl be in before folding it down
+	--[[ temp for debugging, put the dragon continent on the norht pole so I know what orientaiton everythign sohudl be in before folding it down
 	{
 		x = 2, y = 1, w = 142, h = 142,	-- exclude right edge
 		dst = |i,j| do			-- x- face
