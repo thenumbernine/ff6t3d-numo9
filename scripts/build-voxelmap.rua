@@ -219,9 +219,35 @@ local corners = table{
 	vec2i(1,1),	-- lower-right
 }
 
+-- maps to mesh 22
+local mountainMeshInfos = {
+	-- one-corner-up, with edge along corner diagonal
+	[0x01000000] = {{rot=0, mesh=22}},
+	[0x00010000] = {{rot=1, mesh=22}},
+	[0x00000100] = {{rot=2, mesh=22}},
+	[0x00000001] = {{rot=3, mesh=22}},
+	-- 2 neighboring corners up <-> mesh slope from x- to z-
+	[0x01000001] = {{rot=0, mesh=1}},
+	[0x01010000] = {{rot=1, mesh=1}},
+	[0x00010100] = {{rot=2, mesh=1}},
+	[0x00000101] = {{rot=3, mesh=1}},
+	-- 2 opposite corners up <-> saddle mesh.
+	[0x01000100] = {{rot=0, mesh=23}},
+	[0x00010001] = {{rot=1, mesh=23}},
+	-- 3 corners up
+	[0x01010001] = {{rot=0, mesh=25}},
+	[0x01010100] = {{rot=1, mesh=25}},
+	[0x00010101] = {{rot=2, mesh=25}},
+	[0x01000101] = {{rot=3, mesh=25}},
+	-- 2:1 corner slope.  bottom is 3 up, top is 1-up with half empty (quad fold along the 0's).
+	[0x02010001] = {{rot=0, mesh=24}, {rot=0, mesh=25}},
+	[0x01020100] = {{rot=1, mesh=24}, {rot=1, mesh=25}},
+	[0x00010201] = {{rot=2, mesh=24}, {rot=2, mesh=25}},
+	[0x01000102] = {{rot=3, mesh=24}, {rot=3, mesh=25}},
+}
+
 -- [===[
 local getMountainVoxel = |k, vox, alt, srci, srcj| do
-	if k < alt then return end
 	-- replace mountaintops / peaks with quantized surface mesh
 	local indexes = corners:mapi(|corner| ( (srci + corner.x) + 257 * (srcj + corner.y) ) )
 	local alts = indexes:mapi(|index| tonumber(vertexAltImg.buffer[index]))
@@ -234,7 +260,7 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 	local minindex1 = (minindex & 3) + 1
 	local minindex2 = (minindex1 & 3) + 1
 	local minindex3 = (minindex2 & 3) + 1
-	local minindexes = table{minindex, minindex1, minindex2, minindex3}		
+	local minindexes = table{minindex, minindex1, minindex2, minindex3}
 	local rotrelalts = minindexes:mapi(|i| relalts[i])
 	--]=]
 	local meshkey = relalts[1]
@@ -245,67 +271,27 @@ local getMountainVoxel = |k, vox, alt, srci, srcj| do
 		-- flat ground means empty tile... but hmm don't do that... hmmm... TODO FIXME.
 		return -- 0xffffffff
 	end
-	local tile = vox & 0x3ff
-	local mesh
-	local rot
-	-- TODO replace tiles with the tile that corresponds to the identity-orientation (upper-left or so orientation)
-	-- 1 corner up
-	if meshkey == 0x01000000 then
-		mesh = 22	-- one-corner-up, with edge along corner diagonal
-		rot = 0
-	elseif meshkey == 0x00010000 then
-		mesh = 22	-- one-corner-up, with edge along corner diagonal
-		rot = 1
-	elseif meshkey == 0x00000100 then
-		mesh = 22	-- one-corner-up, with edge along corner diagonal
-		rot = 2
-	elseif meshkey == 0x00000001 then
-		mesh = 22	-- one-corner-up, with edge along corner diagonal
-		rot = 3
-	-- 2 neighboring corners up <-> mesh slope from x- to z-
-	elseif meshkey == 0x01010000 then
-		mesh = 1
-		rot = 1
-	elseif meshkey == 0x00010100 then
-		mesh = 1
-		rot = 2
-	elseif meshkey == 0x00000101 then
-		mesh = 1
-		rot = 3
-	elseif meshkey == 0x01000001 then
-		mesh = 1
-		rot = 0
-	-- 2 opposite corners up <-> saddle mesh.
-	elseif meshkey == 0x01000100 then
-		mesh = 23
-		rot = 0
-	elseif meshkey == 0x00010001 then
-		mesh = 23
-		rot = 1
-	-- 3 corners up
-	elseif meshkey == 0x00010101 then
-		mesh = 25
-		rot = 2
-	elseif meshkey == 0x01000101 then
-		mesh = 25
-		rot = 3
-	elseif meshkey == 0x01010001 then
-		mesh = 25
-		rot = 0
-	elseif meshkey == 0x01010100 then
-		mesh = 25
-		rot = 1
-	-- idk
-	else
-		mesh = 0
-		rot = 0
-	end
 
-	vox &= ~0x3ffffff			-- clear tile and mesh (only keep old rot)
-	vox |= tile | (mesh << 10)	-- replace tile and mesh
-	
-	-- apply rotation to previous orientations
-	vox = BlobVoxelMap:voxelRotateOrientationL(vox, rot).intval
+	-- TODO replace tiles with the tile that corresponds to the identity-orientation (upper-left or so orientation)
+
+	-- 1 corner up
+	local meshAltInfo = mountainMeshInfos[meshkey]
+	if meshAltInfo then
+		local zIndex = alt - k + 1
+		local meshZInfo = meshAltInfo[zIndex]
+		if meshZInfo then
+			local tile = vox & 0x3ff
+			-- preserve old vox mesh and rot?  is there even one?
+			local mesh = meshZInfo.mesh or 0
+			local rot = meshZInfo.rot or 0
+
+			vox &= ~0x3ffffff			-- clear tile and mesh (only keep old rot)
+			vox |= tile | (mesh << 10)	-- replace tile and mesh
+
+			-- apply rotation to previous orientations
+			vox = BlobVoxelMap:voxelRotateOrientationL(vox, rot).intval
+		end
+	end
 
 	return vox
 end
@@ -355,7 +341,7 @@ for _,k in ipairs{
 	--]]
 end
 
--- mountain autotile 4-sided plus 
+-- mountain autotile 4-sided plus
 for _,k in ipairs{
 	tc4(2,1), tc4(1,2), tc4(3,2), tc4(2,3),		-- (1,1)-(5,5) autotile template
 	tc4(2,9), tc4(1,10), tc4(3,10), tc4(2,11),	-- (0,8)-(4,12) " "
@@ -413,7 +399,7 @@ for rot,k in ipairs{
 		alt = getMountainAlt,
 		gen = |k, vox, alt, srci, srcj| do
 			if k == 4 then
-				vox |= (22 << 10)	-- use mesh 22. doesn't matter, the next call will throw it away. 
+				vox |= (22 << 10)	-- use mesh 22. doesn't matter, the next call will throw it away.
 				vox = BlobVoxelMap:voxelRotateAngleAxis(vox, 2, rot-1).intval
 				vox &= ~0x3ff
 				vox |= tc5(0,5)	-- just use upper-left, but rotated, since we have to rotate the mesh, and I don't have separate tile rot and mesh rot bits.
@@ -579,7 +565,7 @@ for regionIndex,region in ipairs{
 		x = 145, y = 1, w = 108, h = 142,
 		dst = |i,j| (i+1,0,0, tc4(14,8)),
 	},
-	
+
 	-- saved 6th, face file +5, south pole:
 	-- east continent half that gets folded down ...
 	{
@@ -764,25 +750,25 @@ print('saving face 3 with orientation ', orientation, 'inv', BlobVoxelMap.orient
 	-- x_i * r17 = r_i <-> x_i * r17 * rinv17 = r_i * rinv17
 	-- <-> x_i = r_i * rinv17 = r_i * r15
 	-- {15, 12, 13, 14} * 17 = {0, 1, 2, 3}
-	
+
 	-- R? * rotX * rotY = R0
 	-- R? * R16 * R4 = R0
 	-- R? * R16 = R0 * RInv4
-	-- R? = R0 * 
+	-- R? = R0 *
 	-- R? = RInv4 * RInv16
 	-- R? = R12 * R26 = R15
 	-- R15 * R16 * R4 = R0 ... TRUE
 	-- RInv16 == R15 TRUE
 	-- SO WHY DOESN'T IT ORIENTAITON CORRECLTY?q?!?!??
 	-- because "orientationRotation" i.e. rotateVoxelsI ... is left-apply ...
-	-- 
+	--
 	-- rotY * rotX * R? = R0
 	-- R4 * R16 * R? = R0
 	-- R16 * R? = RInv4 * R0
 	-- R? = RInv16 * RInv4 * R0
 	-- R? = R26 * R12
 	-- R? = R27
-	
+
 	cube:rotateVoxelsY()
 orientation = BlobVoxelMap.orientationMul[4+1][orientation+1]
 print('saving face 0 with orientation ', orientation, 'inv', BlobVoxelMap.orientationInv[orientation+1])
