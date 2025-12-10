@@ -3,8 +3,9 @@
 -- author = Chris Moore
 -- description = idk
 -- editTilemap.draw16Sprites = true
+-- editTilemap.sheetBlobIndex = 29
+-- editTilemap.paletteBlobIndex = 22
 -- editBrushmap.draw16Sprites = true
--- editTilemap.sheetBlobIndex = 8
 -- editBrushmap.sheetBlobIndex = 8
 -- editMesh3D.sheetBlobIndex = 8
 -- editVoxelmap.voxelmapBlobIndex = 7

@@ -675,7 +675,7 @@ end
 -- tc4(11,5), tc4(12,5),
 
 -- now patch all generators for the region of the falls and give it an elevation of 3 or so
-local isBaronFalls = {}
+local isBarenFalls = {}
 for y,xrange in pairs{
 	[85]={187,188},
 	[86]={186,189},
@@ -690,7 +690,7 @@ for y,xrange in pairs{
 	[96]={189,191},
 } do
 	for x=xrange[1],xrange[2] do
-		isBaronFalls[x|(y<<8)] = true
+		isBarenFalls[x|(y<<8)] = true
 	end
 end
 
@@ -700,14 +700,14 @@ for k=0,255 do
 	local oldalt = g.alt
 	g.alt = |...| do
 		local i, j, srci, srcj = ...
-		if isBaronFalls[tc8(srci, srcj)] then return getMountainAlt(...) end
+		if isBarenFalls[tc8(srci, srcj)] then return getMountainAlt(...) end
 		return oldalt(...)
 	end
 
 	local oldgen = g.gen
 	g.gen = |...| do
 		local k, vox, alt, srci, srcj = ...
-		if isBaronFalls[tc8(srci, srcj)] then return getMountainVoxel(...) end
+		if isBarenFalls[tc8(srci, srcj)] then return getMountainVoxel(...) end
 		if oldgen then return oldgen(...) end
 	end
 end

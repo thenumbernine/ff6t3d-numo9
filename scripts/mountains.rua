@@ -22,56 +22,17 @@ _G.ff6 = ff6 -- don't GC
 -- then chdir to the script's location
 path(arg[0]):getdir()'..':cd()
 
+local map0 = assert(ff6.getMap(0))
+local map0tiles = ffi.cast('uint8_t*', map0!.layouts![1]!.data)	-- index into the world tilemap
+local n = 256	-- as in, n x n grid size / n+1 x n+1 dual grid size
+
+
+local untc5 = |i| ((i>>1)&0xf, (i>>6)&0xf)
+local tc4 = |x,y| (x|(y<<4))
 local tc5 = |x,y| ((x<<1)|(y<<6))
+local tc8 = |x,y| (x|(y<<8))
+local tc5to4 = |i| tc4(untc5(i))
 
---[=[
-load(
-	table{
-		path'../include/numo9/autotile.lua':read(),
-		--[[ original
-		path'autotile.lua':read(),
-		--]]
-		-- but I want all tiles ...
-		[[
-local tc5 = |x,y| ((x<<1)|(y<<6))
-autotile_sheet9_mountains_sides4bit = {
-	[ 1] = {tc5(0,2), tc5(0,10), tc5(6,13), tc5(6,7), tc5(6,8), tc5(6,9)},		-- R
-	[ 2] = {tc5(2,4), tc5(2,12), tc5(8,15)},		--   U
-	[ 4] = {tc5(4,2), tc5(4,10), tc5(10,13), tc5(4,7), tc5(4,8), tc5(4,9)},		--     L
-	[ 8] = {tc5(2,0), tc5(2,8), tc5(8,11)},			--       D
-
-	[ 3] = {tc5(1,3), tc5(1,11)},					-- R U
-	[ 9] = {tc5(1,1), tc5(1,9), tc5(7,12)},			-- R     D
-	[ 6] = {tc5(3,3), tc5(3,11)},					--  U L
-	[12] = {tc5(3,1), tc5(3,9), tc5(9,12)},			--     L D
-	--  5 is R L is undefined
-	-- 10 is U D is undefined
-	-- any 3 sides is undefined
-
-	[15] = {		-- R U L D
-		-- here's that center-plus that should be its own autotile ...
-		tc5(2,1), tc5(1,2), tc5(3,2), tc5(2,3), tc5(2,2),		-- (1,1)-(5,5) autotile template
-		tc5(2,9), tc5(1,10), tc5(3,10), tc5(2,11), tc5(2,10),	-- (0,8)-(4,12) " "
-		tc5(8,12), tc5(7,13), tc5(9,13), 	tc5(8,13),			-- (6,11)-(8,13) " "
-
-		-- here's the whitecap that should be its own autotile... or just use it as a stamp...
-		tc5(0,5), tc5(1,5),
-		tc5(1,6), tc5(0,6),
-		-- and then there's a bunch of these that were probably the default tile before the artists filled the rest in ...
-		--0
-	},
-}
-numo9_autotile = {
-	[5] = AutotileSides4bit{
-		t = autotile_sheet9_mountains_sides4bit,
-	},
-}
-]]
-	}:concat'\n'
-)()
-local mountains = numo9_autotile[5].tinv -- magic numbers...
---]=]
--- [[
 local mountains = {}
 for k,v in pairs{
 	[ 1] = {tc5(0,2), tc5(0,10), tc5(6,13), tc5(6,7), tc5(6,8), tc5(6,9)},		-- R
@@ -104,7 +65,152 @@ for k,v in pairs{
 		mountains[i] = k
 	end
 end
+
+-- NOTICE these bits don't match autotile
+-- autotile I chose UL UR LL LR, so each bit is each dim
+-- but these are rearranged to UR UL LL LR to be clockwise orientation -- for corner profile's sake
+-- I guess that means bits 0 and 1 are swizzled.
+oceanCornerFlags = {}
+
+-- corner batch #1
+oceanCornerFlags[tc5(6,1)] = 1		-- UR
+oceanCornerFlags[tc5(5,1)] = 2		--    UL
+oceanCornerFlags[tc5(5,2)] = 4		--       LL
+oceanCornerFlags[tc5(6,2)] = 8		--          LR
+
+-- corner batch #2
+oceanCornerFlags[tc5(9,0)] = 11		-- UR UL    LR
+oceanCornerFlags[tc5(8,0)] = 3		-- UR UL
+oceanCornerFlags[tc5(7,0)] = 7		-- UR UL LL
+oceanCornerFlags[tc5(7,1)] = 6		--    UL LL
+oceanCornerFlags[tc5(7,2)] = 14		--    UL LL LR
+oceanCornerFlags[tc5(8,2)] = 12		--       LL LR
+oceanCornerFlags[tc5(9,2)] = 13		-- UR    LL LR
+oceanCornerFlags[tc5(9,1)] = 9		-- UR       LR
+
+-- corner batch #3 - just up and down.  veldt ocean up/down.
+-- notice how veldt has no left-right ocean borders.
+-- now you know why.
+oceanCornerFlags[tc5(15,9)] = 3		-- UR UL
+oceanCornerFlags[tc5(15,11)] = 12		--       LL LR
+
+-- corner batch #4 ... veldt ocean corners.
+oceanCornerFlags[tc5(15,12)] = 1		-- UR
+oceanCornerFlags[tc5(14,12)] = 2		--    UL
+oceanCornerFlags[tc5(14,13)] = 4		--       LL
+oceanCornerFlags[tc5(15,13)] = 8		--          LR
+
+--[[ corner batch #5 .... is never used, so don't include it, so the inverse map won't use it.
+oceanCornerFlags[tc5(1,14)] = 1		-- UR
+oceanCornerFlags[tc5(0,14)] = 2		--    UL
+oceanCornerFlags[tc5(0,15)] = 4		--       LL
+oceanCornerFlags[tc5(1,15)] = 8		--          LR
 --]]
+
+-- solid ocean water
+oceanCornerFlags[tc5(6,0)] = 15		-- UR UL LL LR
+
+
+local tableInv = |t| table.map(t, |v,k| (k,v)):setmetatable(nil)
+local oceanCornerFlagsInv = tableInv(oceanCornerFlags)	-- TODO this is one-to-many so ... tableInv how ... right now first-come-first-serve, or last, meh.
+
+
+-- the following are freshwater:
+
+local riverCornerFlags = {}
+-- corner batch #1 (goes with freshwater autotile?)
+riverCornerFlags[tc5(6,6)] = 1		-- UR
+riverCornerFlags[tc5(7,6)] = 2		--    UL
+riverCornerFlags[tc5(7,5)] = 4		--       LL
+riverCornerFlags[tc5(6,5)] = 8		--          LR
+
+-- corner batch #2 (freshwater corner tiles)
+riverCornerFlags[tc5(10,5)] = 11	-- UR UL    LR
+riverCornerFlags[tc5( 9,5)] = 3		-- UR UL
+riverCornerFlags[tc5( 8,5)] = 7		-- UR UL LL
+riverCornerFlags[tc5( 8,6)] = 6		--    UL LL
+riverCornerFlags[tc5( 8,7)] = 14	--    UL LL LR
+riverCornerFlags[tc5( 9,7)] = 12	--       LL LR
+riverCornerFlags[tc5(10,7)] = 13	-- UR    LL LR
+riverCornerFlags[tc5(10,6)] = 9		-- UR       LR
+
+-- solid fresh water
+riverCornerFlags[tc5(9,6)] = 15		-- UR UL LL LR
+
+local riverCornerFlagsInv = tableInv(riverCornerFlags)
+
+local oceanShouldBeRiver = {}
+oceanShouldBeRiver[tc8(113,46)] = true
+for y=47,51 do
+	for x=158,161 do
+		oceanShouldBeRiver[tc8(x,y)] = true
+	end
+end
+oceanShouldBeRiver[tc8(191,63)] = true
+oceanShouldBeRiver[tc8(188,103)] = true
+oceanShouldBeRiver[tc8(187,104)] = true
+
+
+-- this river tiles sould be ocean ... and any tile with x>=199 ... and any tile with y>=130
+local riverShouldBeOcean = {}
+riverShouldBeOcean[tc8(177,62)] = true
+riverShouldBeOcean[tc8(178,62)] = true
+riverShouldBeOcean[tc8(177,63)] = true
+riverShouldBeOcean[tc8(178,63)] = true
+riverShouldBeOcean[tc8(176,64)] = true
+riverShouldBeOcean[tc8(178,64)] = true
+riverShouldBeOcean[tc8(177,65)] = true
+
+-- ok so
+-- the above are used for freshwater 99% of the time
+-- but at the end of the WoB the devs got lazy and started using freshwater borders for saltwater borders.
+-- luckily I can swap them back fairly easily.
+do
+	local remapCount = 0
+	for y=0,n-1 do
+		for x=0,n-1 do
+			local i = tc8(x,y)
+			local tile44 = map0tiles[i]
+			local tile55 = ((tile44&0xf)<<1) | ((tile44&0xf0)<<2)
+			if oceanShouldBeRiver[i] then
+				-- if it's an ocean tile but it's used for a river then remap to a river tile
+				local corners = oceanCornerFlags[tile55]
+				if corners then
+					remapCount+=1
+					map0tiles[i] = tc5to4(riverCornerFlagsInv![corners])
+					goto waterTileRemapped
+				end
+			end
+
+			-- Baren falls borders set for veldt.  but I want to treat them like freshwater tiles.
+			if x >= 183 and x <= 195
+			and y >= 103 and y <= 131
+			then
+				local corners = oceanCornerFlags[tile55]
+				if corners then
+					remapCount+=1
+					map0tiles[i] = tc5to4(riverCornerFlagsInv![corners])
+					goto waterTileRemapped
+				end
+			end
+
+			if x > 199
+			or y > 130
+			or riverShouldBeOcean[i]
+			then
+				-- if it's a river tile but it's applied to the ocean then remap to an ocean tile
+				local corners = riverCornerFlags[tile55]
+				if corners then
+					remapCount+=1
+					map0tiles[i] = tc5to4(oceanCornerFlagsInv![corners])	-- really this isn't the inv, it's the autotile fwd map.
+					goto waterTileRemapped
+				end
+			end
+::waterTileRemapped::
+		end
+	end
+	print('remapped', remapCount, 'water edge tiles from river to ocean')
+end
 
 local whitecapRD = tc5(1,6)
 local whitecaps = table{
@@ -112,23 +218,17 @@ local whitecaps = table{
 	tc5(0,6), whitecapRD,
 }:mapi(|v| (true, v)):setmetatable(nil)
 
-local map0 = assert(ff6.getMap(0))
-local map0tiles = ffi.cast('uint8_t*', map0!.layouts![1]!.data)	-- index into the world tilemap
-local n = 256	-- as in, n x n grid size / n+1 x n+1 dual grid size
-
--- make a grid out of the original grid's vertexes (aka dual grid)
-local vertexImg = Image(n+1, n+1, 1, 'uint8_t'):clear()
 
 -- sides are right up left down
-local corners = table{
+local cornerVecs = table{
 	vec2i(1,0),	-- upper-right
 	vec2i(0,0),	-- upper-left
 	vec2i(0,1),	-- lower-left
 	vec2i(1,1),	-- lower-right
 }
 
--- [[ here's the tiles associated with Baron falls, so idk about the vertexes
-local isBaronFalls = {}
+-- [[ here's the tiles associated with Baren falls, so idk about the vertexes
+local isBarenFalls = {}
 for y,xrange in pairs{
 	[85]={187,188},
 	[86]={186,189},
@@ -143,47 +243,64 @@ for y,xrange in pairs{
 	[96]={189,191},
 } do
 	for x=xrange[1],xrange[2] do
-		isBaronFalls[x|(y<<8)] = true
+		isBarenFalls[tc8(x,y)] = true
 	end
 end
 --]]
 
-local isFixed = Image(n+1, n+1, 1, 'uint8_t'):clear()
-local fixedValue = Image(n+1, n+1, 1, 'uint8_t'):clear()
+-- make a grid out of the original grid's vertexes (aka dual grid)
+-- this is used to flag corners of affixed sides to build 'isFixed' + 'fixedValue' matrices
+local vertexIsMountainImg = Image(n+1, n+1, 1, 'uint8_t'):clear()
+-- ...annnnd I went and turned this into the vertex-is-mountain map.
+
+-- now to make a new vertex-map for boundarie of mountains and of oceans.
+-- or maybe of just oceans since that's what I'm going to use the new one for.
+local vertexIsOceanImg = Image(n+1, n+1, 1, 'uint8_t'):clear()
 
 for y=0,n-1 do
 	for x=0,n-1 do
-		local tile44 = map0tiles[x|(y<<8)]
+		local tileIndex = tc8(x,y)
+		local tile44 = map0tiles[tileIndex]
 		local tile55 = ((tile44&0xf)<<1) | ((tile44&0xf0)<<2)
-		local tileprops = ff6.WoBTileProps[tile44]
 
-		-- use the lower-right whitecap
-		if tile55 == whitecapRD then
-			isFixed.buffer[x + (n+1) * y] = 1
-			fixedValue.buffer[x + (n+1) * y] = 4
+		local sideFlags = mountains[tile55]
+
+		-- force Baren Falls to be in the mountains
+		if isBarenFalls[tileIndex] then
+			sideFlags = 0xf
 		end
 
-		local sides = mountains[tile55]
-		
-		if isBaronFalls[x | (y << 8)] then sides = 0xf end
-
-		if sides then
+		if sideFlags then
 			for side=0,3 do	-- right up down left
-				if sides & (1 << side) ~= 0 then
+				if sideFlags & (1 << side) ~= 0 then
 					for i=0,1 do
-						local corner = corners[((side+i-1)&3)+1]
+						local corner = cornerVecs[((side+i-1)&3)+1]
 						-- matching corners across neighboring tiles
 						local cx = x + corner.x
 						local cy = y + corner.y
-						vertexImg.buffer[cx + vertexImg.width * cy] = 255
+						vertexIsMountainImg.buffer[cx + (n+1) * cy] = 255
 					end
+				end
+			end
+		end
+
+		local cornerFlags = oceanCornerFlags[tile55]
+		if cornerFlags then
+			for corner=0,3 do	-- upper-right
+				if cornerFlags & (1 << corner) ~= 0 then
+					local cornerVec = cornerVecs[(corner&3)+1]
+					-- matching corners across neighboring tiles
+					local cx = x + cornerVec.x
+					local cy = y + cornerVec.y
+					vertexIsOceanImg.buffer[cx + (n+1) * cy] = 255
 				end
 			end
 		end
 	end
 end
 
---vertexImg:save'scripts/mountain-corners.png'
+vertexIsMountainImg:save'scripts/vertex-ismountain.png'
+vertexIsOceanImg:save'scripts/vertex-isocean.png'
 
 local sideVecs = {
 	vec2i(1,0),
@@ -192,34 +309,52 @@ local sideVecs = {
 	vec2i(0,-1),
 }
 
+local isFixed = Image(n+1, n+1, 1, 'uint8_t'):clear()
+local fixedValue = Image(n+1, n+1, 1, 'uint8_t'):clear()
 for y=0,n do
 	for x=0,n do
+		-- first apply any vertex heights immediately based on the src tile
+		if x < n and y < n then
+			local tileIndex = tc8(x,y)
+			local tile44 = map0tiles[tileIndex]
+			local tile55 = ((tile44 & 0xf) << 1) | ((tile44 & 0xf0) << 2)
+
+			-- set the corner of the upper-left whitecap's lower-right vertex
+			if tile55 == whitecapRD then
+				isFixed.buffer[x + (n+1) * y] = 1
+				fixedValue.buffer[x + (n+1) * y] = 4
+				goto setFixedDone
+			end
+		end
+
 		local ci = x + (n+1) * y
-		if vertexImg.buffer[x + vertexImg.width * y] == 0 then
+		if vertexIsMountainImg.buffer[x + (n+1) * y] == 0 then
 		-- if the vertex is not a mountain vertex
 		-- then fix it at zero
 			isFixed.buffer[ci] = 1
 			fixedValue.buffer[ci] = 0
+			goto setFixedDone
 		else
-		-- if it is mountain vertex
-		-- then if it has a non-mountain neighbor
-		-- then set it to fixed at zero.
+			-- if it is mountain vertex
+			-- then if it has a non-mountain neighbor
+			-- then set it to fixed at zero.
 			for _,side in ipairs(sideVecs) do
 				local cx = side.x + x
 				local cy = side.y + y
 				if cx < 0 or cx > n
 				or cy < 0 or cy > n
-				or vertexImg.buffer[cx + vertexImg.width * cy] == 0 then
+				or vertexIsMountainImg.buffer[cx + (n+1) * cy] == 0 then
 					isFixed.buffer[ci] = 1
 					fixedValue.buffer[ci] = 0
-					break
+					goto setFixedDone
 				end
 			end
 		end
+::setFixedDone::
 	end
 end
 
---[[ if you want to see the solver mask and solver b values...
+-- [[ if you want to see the solver mask and solver b values...
 isFixed:setFormat'double':normalize():save'scripts/mountains-isfixed.png'
 fixedValue:setFormat'double':normalize():save'scripts/mountains-fixedvalue.png'
 --]]
@@ -353,7 +488,7 @@ end
 
 local maxAlt = 4	-- remap to 0-4
 
--- init for manhattan distance.
+-- init for our calculations of manhattan distance.
 local x = matrix.lambda({n+1, n+1}, |i,j| do
 	if isFixed.buffer[(i-1) + (n+1) * (j-1)] ~= 0 then
 		return fixedValue.buffer[(i-1) + (n+1) * (j-1)]
@@ -369,7 +504,7 @@ local getRange = ||do
 	return xmin, xmax
 end
 
---[[ clamp to integer
+--[[ clamp to integer -- do this for the Poisson and heat-diffusion solvers above.
 local xmin, xmax = getRange()
 for i=0,(n+1)*(n+1)-1 do
 	x.ptr[i] = ((x.ptr[i] - xmin) / (xmax - xmin) * (maxAlt + 1 - 1e-7) - .5):round()
@@ -379,12 +514,13 @@ for i=0,(n+1)*(n+1)-1 do
 end
 --]]
 
--- [[ I give up.  just manhattan distance from the closest fixed value=0 corner.  propagate inwards.
+-- [[ I give up.  The others look too ugly with what constraints I'm working with.
+-- Just manhattan distance from the closest fixed value=0 corner.  propagate inwards.
 do
 	local curTiles = {}
 	-- add all unfixed to our to-process list
 	for index=0,(n+1)*(n+1)-1 do
-		-- if it isn't the ground then add it.
+		-- if it isn't fixed to the ground then add it.
 		if not (isFixed.buffer[index] ~= 0
 			and fixedValue.buffer[index] == 0)
 		then
@@ -470,7 +606,7 @@ for tries=1,30 do
 	ijs = ijs:shuffle()
 	for _,ij in ipairs(ijs) do
 		local i,j = ij:unpack()
-		local indexes = corners:mapi(|corner| ( (i + corner.x) + (n+1) * (j + corner.y) ) )
+		local indexes = cornerVecs:mapi(|corner| ( (i + corner.x) + (n+1) * (j + corner.y) ) )
 		-- make sure corners are in correct order.
 		local alts = indexes:mapi(|index| x.ptr[index])
 		local minvalue, minindex = alts:inf()
@@ -564,10 +700,10 @@ end
 local meshhist = {}
 for j=0,n-1 do
 	for i=0,n-1 do
-		local az = x.ptr[(i + corners[1].x) + (n+1) * (j + corners[1].y)]
-		local bz = x.ptr[(i + corners[2].x) + (n+1) * (j + corners[2].y)]
-		local cz = x.ptr[(i + corners[3].x) + (n+1) * (j + corners[3].y)]
-		local dz = x.ptr[(i + corners[4].x) + (n+1) * (j + corners[4].y)]
+		local az = x.ptr[(i + cornerVecs[1].x) + (n+1) * (j + cornerVecs[1].y)]
+		local bz = x.ptr[(i + cornerVecs[2].x) + (n+1) * (j + cornerVecs[2].y)]
+		local cz = x.ptr[(i + cornerVecs[3].x) + (n+1) * (j + cornerVecs[3].y)]
+		local dz = x.ptr[(i + cornerVecs[4].x) + (n+1) * (j + cornerVecs[4].y)]
 		local min = math.min(az, bz, cz, dz)
 		az -= min
 		bz -= min
