@@ -1,5 +1,5 @@
 #!/usr/bin/env rua
-local vector = require 'ffi.cpp.vector-lua'
+local vector = require 'stl.vector-lua'
 local Image = require 'image'
 require 'vec-ffi'
 
