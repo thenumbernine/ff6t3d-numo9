@@ -1,3 +1,5 @@
+do	-- file scope block
+
 -- autotile between sand and dark-green grass
 local autotile_sheet9_sand_corners4bit = {
 	-- 0 = no corners = undefined
@@ -19,7 +21,7 @@ local autotile_sheet9_sand_corners4bit = {
 	[15] = 92,			-- UL UR LL LR
 }
 
-autotile_sheet9_field_corners4bit = {
+local autotile_sheet9_field_corners4bit = {
 	[ 1] = 152,-- 986},		-- UL
 	[ 2] = 148,-- 982},		--    UR
 	[ 4] = 24,-- 858},		--       LL
@@ -35,7 +37,7 @@ autotile_sheet9_field_corners4bit = {
 	[15] = 86,-- 920},		-- UL UR LL LR
 }
 
-autotile_sheet9_saltwater_corners4bit = {
+local autotile_sheet9_saltwater_corners4bit = {
 	[ 1] = 74,-- 398, 796, 896},	-- UL
 	[ 2] = 76,-- 396, 798, 898},	--    UR
 	[ 4] = 138,-- 334, 860, 960},	--       LL
@@ -51,7 +53,7 @@ autotile_sheet9_saltwater_corners4bit = {
 	[15] = 12,						-- UL UR LL LR
 }
 
-autotile_sheet9_freshwater_corners4bit = {
+local autotile_sheet9_freshwater_corners4bit = {
 	-- 1-corner is same as saltwater
 	[ 1] = 74,-- 398, 796, 896},	-- UL
 	[ 2] = 76,-- 396, 798, 898},	--    UR
@@ -70,7 +72,7 @@ autotile_sheet9_freshwater_corners4bit = {
 }
 
 -- forest - 4bit-side template ... has the opposite 3bit vs 1bit than mountains provided ...
-autotile_sheet9_forest_sides4bit = {
+local autotile_sheet9_forest_sides4bit = {
 	-- any 1 side is undefined
 	-- 2 sides:
 	[ 3] = 346,		-- R U
@@ -97,7 +99,7 @@ autotile_sheet9_forest_sides4bit = {
 -- so
 -- I'm going to skip the whitecap and skip the 1x1 repeating mountain tile, and just use the one with the center-plus since it is most used.
 
-autotile_sheet9_mountains_sides4bit = {
+local autotile_sheet9_mountains_sides4bit = {
 	[ 1] = 128,		-- R
 	[ 2] = 260,		--   U
 	[ 4] = 136,		--     L
@@ -164,3 +166,5 @@ local _9patch = |x,y,w,h, ul, u, c|
 numo9_brushes = {
 	|x,y,w,h| _9patch(x,y,w,h, 384, 385, 386),	-- window border, goes with sheet 8, used in client.lua
 }
+
+end	-- file scope block

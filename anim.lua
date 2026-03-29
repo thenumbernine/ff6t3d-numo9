@@ -1,3 +1,5 @@
+do	-- file scope block
+
 animGetFrame = |anim, seqName, frameIndex, angle| do
 	local seq = anim.seqs[seqName] or anim.seq0
 	frameIndex = frameIndex or math.floor(time() * 6)
@@ -283,3 +285,5 @@ table.insert(anims, buildStillAnim{
 })
 
 applyNamedFields(anims)
+
+end	-- file scope block

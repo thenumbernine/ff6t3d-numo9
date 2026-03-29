@@ -1,3 +1,5 @@
+do	-- file scope block
+
 local spellStatBlobAddr = blobaddr('data', blobIndex.spells)
 local spellEsperDanceNameBlobAddr = blobaddr('data', blobIndex.spellEsperDanceNames)
 local swdtechNameBlobAddr = blobaddr('data', blobIndex.swdtechNames)
@@ -875,7 +877,7 @@ local battleAnimFrame16x16TilesBlobSize = blobsize('data', blobIndex.battleAnimF
 local battleAnimFrame16x16TileBlobAddr = blobaddr('data', blobIndex.battleAnimFrame16x16Tiles)	-- 2[0x74cb]
 
 local battleAnimScriptOffsetsBlobAddr = blobaddr('data', blobIndex.battleAnimScriptOffsets)	-- 2[0x294], 1:1 with battleAnimEffects[]
-local battleAnimScriptsBlobAddr = blobaddr('data', blobIndex.battleAnimScripts)			-- [0x7ff4] offset into by battleAnimScriptOffsets 
+local battleAnimScriptsBlobAddr = blobaddr('data', blobIndex.battleAnimScripts)			-- [0x7ff4] offset into by battleAnimScriptOffsets
 
 local numBattleAnimPalettes = 0xf0
 
@@ -987,7 +989,7 @@ BattleAnimEffect.draw = |animeffect, frameIndex|do
 	-- addrs are relative to 0x110000
 	-- but they only exist in blob 0x110141
 	-- so all I did was copy blob 0x110141
-	-- so re-offset them from 0x110000 to 0x110141 
+	-- so re-offset them from 0x110000 to 0x110141
 	-- + 0x110000 - 0x110141
 	local animFrame16x16TileOffset = peekw(effect.frame16x16TileOffsetAddr + (frameIndex << 1)) - 0x141
 	assert.le(0, animFrame16x16TileOffset, 'animFrame16x16TileOffset')
@@ -997,7 +999,7 @@ BattleAnimEffect.draw = |animeffect, frameIndex|do
 	local lastTileOrder
 	for frameTile16x16Index=0,math.huge-1 do
 		local battleAnim16x16Tile = peekw(frame16x16TilesAddr + (frameTile16x16Index << 1))
-		local y = 0xf & battleAnim16x16Tile 
+		local y = 0xf & battleAnim16x16Tile
 		local x = 0xf & (battleAnim16x16Tile >> 4)
 		local tile16 = 0x3f & (battleAnim16x16Tile >> 8)
 		local hflip16 = 0 ~= 0x4000 & battleAnim16x16Tile
@@ -1065,3 +1067,5 @@ BattleAnimEffect.draw = |animeffect, frameIndex|do
 
 	return true
 end
+
+end	-- file scope block
