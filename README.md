@@ -51,7 +51,7 @@ sheet 30 goes with tilemap 1, which is the world map generated via ROM export.
 3 = temp procedural world I made
 4 = figaro castle library
 5 = world of balance cube-world map, goes with sheet #29 and palette #22)
-6 = narshe, lower, outside.
+6 = narshe, lower, outside. (sheet #10, palette #2)
 
 7-12 = world of balance faces as 144x144x1 voxelmaps, because i'm too lazy to implement walking on walls.
 	they all go with sheet #29 and palette #22
@@ -61,6 +61,8 @@ sheet 30 goes with tilemap 1, which is the world map generated via ROM export.
 10 = all ocean, back of the world
 11 = all ocean north pole
 12 = all ocean south pole
+
+13 = narshe 2nd area that leads up to the mines ... and maybe narshe 3rd area snow plains ... and maybe 4th area snowy rocky cliff
 
 ## tilemaps:
 

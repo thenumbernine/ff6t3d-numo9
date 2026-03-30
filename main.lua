@@ -631,7 +631,7 @@ end
 
 -- TODO game holds multipel stages? idk how should server setup work?
 -- then scene:start should be per-client ... i.e. use startClient more
-scene = scene_1				-- mess around thamasa
+scene = scene_1				-- Narshe 
 --scene = scene_2			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
 --scene = scene_3			-- WoB flat side outside Narshe
 scene:start()
