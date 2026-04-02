@@ -470,7 +470,7 @@ Client.BattleWindow.refresh = |:|do
 
 	lines:insert{
 		text = 'Move',
-		disabled = || currentEnt.movesLeft == 0,
+		disabled = || self.runningSkill or currentEnt.movesLeft == 0,
 		onSelect = || BattleMoveWindow{
 			client = client,
 			ent = currentEnt,
@@ -485,8 +485,13 @@ Client.BattleWindow.refresh = |:|do
 		addedSoFar:insert(skill)
 		lines:insert{
 			text = skill.name,
-			disabled = || currentEnt.acted,
+			disabled = || self.runningSkill or currentEnt.acted,
 			onSelect = || do
+
+				-- while running a skill, disable all menus
+				self.runningSkill = true
+				self:refresh()
+
 				skill:onClick{
 					client = client,
 					battle = client.army.battle,
@@ -544,13 +549,24 @@ trace('Skill subskill', args.subskill?.name)
 
 									currentEnt.acted = true
 
+									-- while running a skill, disable all menus
+									self.runningSkill = false
+									self:refresh()
+
 									if not battle:entCanContinueTurn(currentEnt) then
 										battle:endTurn()
 										return
 									end
 								end)
 							end,
-							cancel = cancel,
+							cancel = |...|do
+
+								-- while running a skill, disable all menus
+								self.runningSkill = false
+								self:refresh()
+
+								return cancel?(...)
+							end,
 						}
 					end,
 				}
@@ -592,6 +608,7 @@ trace('Skill subskill', args.subskill?.name)
 --]]
 	lines:insert{
 		text = 'Done',
+		disabled = || self.runningSkill,
 		onSelect = || do
 			fork(||do
 				Window{
@@ -647,10 +664,12 @@ trace('Skill subskill', args.subskill?.name)
 	}
 	lines:insert{
 		text = 'Party',
+		disabled = || self.runningSkill,
 		onSelect = || Client.PartyWindow{client = client},
 	}
 	lines:insert{
 		text = 'Inspect',
+		disabled = || self.runningSkill,
 		onSelect = || Client.InspectTileWindow{
 			client = client,
 			cursorPos = self.army.leader.standPos,
@@ -1762,17 +1781,17 @@ Client.update = |:|do
 
 	-- handle map transitions here
 	-- see if we walked outside the stage
-	if not ent.battle 
-	and stage.onClientStep 
+	if not ent.battle
+	and stage.onClientStep
 	and (
 		math.floor(ent.lastpos.x) ~= math.floor(ent.pos.x)
 		or math.floor(ent.lastpos.y) ~= math.floor(ent.pos.y)
 		or math.floor(ent.lastpos.z) ~= math.floor(ent.pos.z)
-	) then 
+	) then
 		stage:onClientStep(ent)
 	end
-	
-	if not ent.battle 
+
+	if not ent.battle
 	and stage.onExitBorder
 	and (ent.standPos.x < 0
 		or ent.standPos.y < 0
@@ -1980,8 +1999,8 @@ Client.render = |:|do
 --]]
 
 --[[ hack for showing debug info on world maps
-	if clientEnt 
-	and stage.index >= 7 and stage.index <= 12 
+	if clientEnt
+	and stage.index >= 7 and stage.index <= 12
 	then
 		local x,y,z = clientEnt.standPos:unpack()
 		x = math.clamp(x, 0, 143)
@@ -2034,7 +2053,7 @@ Client.render = |:|do
 				txt('formation '..i..': -')
 			else
 				txt('formationIndex '..tostring(formationIndex))
-				local formAddr = blobaddr('data', 26) + 0xf * formationIndex 
+				local formAddr = blobaddr('data', 26) + 0xf * formationIndex
 				local s = ''
 				local sep = ''
 				for j=0,5 do
