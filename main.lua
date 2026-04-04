@@ -623,7 +623,13 @@ local stageArgs = {
 			-- TODO load NPCs
 		end,
 		exitBorderDestStageIndex = "Narshe",
-		onExitTurnDirIndex = 0,
+		exitBorderDestPos = vec3(38, 63, 7),
+	},
+	[14] = {
+		name = "Narshe Weapon Shop",
+		sheet = 31,
+		palette = 25,	-- or 24?
+		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(38, 63, 7),
 	},
 }

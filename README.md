@@ -47,7 +47,7 @@ sheet 30 goes with tilemap 1, which is the world map generated via ROM export.
 
 0 = sabin's house (sheet #8, palette #0)
 1 = thamasa (sheet #8, palette #0)
-2 = orbonne monestary (sheet #8, palette #0
+2 = orbonne monestary (sheet #8, palette #0)
 3 = temp procedural world I made
 4 = figaro castle library
 5 = world of balance cube-world map, goes with sheet #29 and palette #22)
@@ -63,6 +63,18 @@ sheet 30 goes with tilemap 1, which is the world map generated via ROM export.
 12 = all ocean south pole
 
 13 = narshe 2nd area that leads up to the mines ... and maybe narshe 3rd area snow plains ... and maybe 4th area snowy rocky cliff
+
+14 = narshe weapon shop (1st row 2nd col in sheet ... and 2nd row 2nd's bed)
+16 = narshe armor shop (1st row 1st in sheet)
+17 = narshe item shop (1st row 3rd in sheet)
+18 = narshe relic shop (1st row 4th in sheet)
+19 = narshe inn (2nd row, 1st col, in sheet
+20 = narshe elder's house 
+21 = narshe treasure room
+22 = narshe argus's house
+23 = narshe house of old man in bed downstairs
+
+24 = chocobo stable
 
 ## tilemaps:
 
