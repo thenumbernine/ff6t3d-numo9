@@ -367,7 +367,12 @@ local stageArgs = {
 		sheet = 10,
 		palette = 2,
 		onload = |stage|do
-			-- TODO load NPCs
+			Entrance{
+				stage = stage,
+				standPos = vec3(32, 32, 5),
+				destStageIndex = stageIndexForName!["Narshe Weapon Shop"],
+				destPos = vec3(8, 12, 0),
+			}
 		end,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0
@@ -630,7 +635,7 @@ local stageArgs = {
 		sheet = 31,
 		palette = 25,	-- or 24?
 		exitBorderDestStageIndex = "Narshe",
-		exitBorderDestPos = vec3(38, 63, 7),
+		exitBorderDestPos = vec3(32, 31, 5),	-- can I do same as where I came from?
 	},
 }
 stageIndexForName = table.map(stageArgs, |arg,i| (i, arg!.name))
