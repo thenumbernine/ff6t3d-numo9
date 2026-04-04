@@ -371,7 +371,7 @@ local stageArgs = {
 				stage = stage,
 				standPos = vec3(32, 32, 5),
 				destStageIndex = stageIndexForName!["Narshe Weapon Shop"],
-				destPos = vec3(8, 12, 0),
+				destPos = vec3(3, 15, 0),
 			}
 		end,
 		onExitBorder = |stage, ent|do	-- remap edges
@@ -636,6 +636,14 @@ local stageArgs = {
 		palette = 25,	-- or 24?
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(32, 31, 5),	-- can I do same as where I came from?
+		onload = |stage|do
+			Entrance{
+				stage = stage,
+				standPos = vec3(3, 14, 0),
+				destStageIndex = stageIndexForName!["Narshe"],
+				destPos = vec3(32, 31, 5),
+			}
+		end,
 	},
 }
 stageIndexForName = table.map(stageArgs, |arg,i| (i, arg!.name))

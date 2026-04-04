@@ -11,6 +11,7 @@ Entity.init = |:,args| do
 	self.vel = vec3()	-- so far only used for jumping/falling
 	self.lastpos = vec3()	-- not used?
 	self.standPos = vec3()	-- contains integer position of the block we're standing on.  it could be floor(pos.z), it could be floor(pos.z-1)
+	self.lastStandPos = vec3()
 	if args.pos then
 		self:setPos(args.pos)
 	elseif args.standPos then
@@ -87,6 +88,7 @@ Entity.setStandPos = |:,ix,iy,iz|do
 		return
 	end
 
+	self.lastStandPos:set(self.standPos)
 	self.standPos:set(ix, iy, iz)
 	self:setPos(vec3(x,y,z))
 end
@@ -566,6 +568,9 @@ Entrance.touch = |:,who|do
 	if not army then return end
 	local client = army.client
 	if not client then return end
+
+	if self.standPos == self.lastStandPos then return end
+
 	local view = client.view
 	local newStage = loadStage(self.destStageIndex)
 	army:moveToStage(

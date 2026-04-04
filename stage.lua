@@ -138,6 +138,15 @@ Stage.getBlock = |:, x, y, z| do
 			-- allow traversal into them so you can enter the stage
 			return 0xffffffff
 		end
+	elseif self.index == 6 then
+		-- NARSHE
+		local tile = block & 0x3ff
+		-- door:
+		if tile == 0xa
+		or tile == 0x4a
+		then
+			return 0xffffffff
+		end
 	end
 
 	return block
