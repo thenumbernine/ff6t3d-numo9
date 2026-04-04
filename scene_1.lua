@@ -15,7 +15,7 @@ local findPos = |canStands| do
 	error'failed to find a place to stand'
 end
 
-local monsterCount = 5
+local monsterCount = 0
 local treasureCount = 5
 local npcCount = 20
 

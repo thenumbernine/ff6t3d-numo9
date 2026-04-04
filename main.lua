@@ -366,11 +366,25 @@ local stageArgs = {
 		name = "Narshe",
 		sheet = 10,
 		palette = 2,
-		exitBorderDestStageIndex = "World of Balance Cube Side 1",	-- Entrance's map
-		onExitTurnDirIndex = 2,						-- opposite of Entrance's turnDirIndex
-		exitBorderDestPos = vec3(60, 34, 0),		-- one south of Entrance's standPos ... TODO store this somewhere while you're in the city
 		onload = |stage|do
 			-- TODO load NPCs
+		end,
+		onExitBorder = |stage, ent|do	-- remap edges
+			if ent.standPos.x < 0
+			or ent.standPos.x >= stage.size.x
+			or ent.standPos.y < 0
+			then
+				ent.army:moveToStage(
+					loadStage(stageIndexForName!["World of Balance Cube Side 1"]),
+					vec3(60, 34, 0)
+				)
+				ent.army:turnView(2)
+			elseif ent.standPos.y >= stage.size.y then
+				ent.army:moveToStage(
+					loadStage(stageIndexForName!["Narshe 2"]),
+					vec3(10, 0, 1)
+				)
+			end
 		end,
 	},
 
@@ -409,7 +423,9 @@ local stageArgs = {
 			-- TODO class=Entrance and then I can populate .stage and I can store them as a table
 			Entrance{
 				stage = stage,
-				standPos = vec3(60, 33, 0),
+				-- TODO it's not working...
+				-- maybe because the tile below is empty?
+				standPos = vec3(60, 33, 0),	-- solid?
 				destStageIndex = stageIndexForName!["Narshe"],
 				destPos = vec3(38, 0, 1),
 				turnDirIndex = 2,
@@ -599,6 +615,17 @@ local stageArgs = {
 			end
 		end,
 	},
+	[13] = {
+		name = "Narshe 2",
+		sheet = 10,
+		palette = 2,
+		onload = |stage|do
+			-- TODO load NPCs
+		end,
+		exitBorderDestStageIndex = "Narshe",
+		onExitTurnDirIndex = 0,
+		exitBorderDestPos = vec3(38, 63, 7),
+	},
 }
 stageIndexForName = table.map(stageArgs, |arg,i| (i, arg!.name))
 
@@ -631,7 +658,7 @@ end
 
 -- TODO game holds multipel stages? idk how should server setup work?
 -- then scene:start should be per-client ... i.e. use startClient more
-scene = scene_1				-- Narshe 
+scene = scene_1				-- Narshe
 --scene = scene_2			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
 --scene = scene_3			-- WoB flat side outside Narshe
 scene:start()

@@ -8,9 +8,9 @@
 	- `./savepal` on `sheet30.png` to get `palette23.png`
 
 4) run `scripts/mountains.rua path/to/ff6.smc` to build the `scripts/mountain-vertex-alts.png` file based on the original map, mountain tile detection, white cap and boundary fixing, and some poisson krylov / heat diffusion / other algo and voxel mesh surface discretization.
-	- It can be used later with `scripts/build-voxelmap.rua` for determining surface voxels of mountains.
+	- It can be used later with `scripts/build-world-voxelmap.rua` for determining surface voxels of mountains.
 
-4) run `scripts/build-voxelmap.rua path/to/ff6.smc` 
+4) run `scripts/build-world-voxelmap.rua path/to/ff6.smc` 
 	- this converts the WoB tilemap into `ff6t3d/the-world-is-cube/voxelmap5.vox`
 		- copy it to `ff6t3d/` for the in game's cube-world voxelmap.
 	- this also creates `ff6t3d/the-world-is-cube/voxelmap7.vox` thru `ff6t3d/the-world-is-cube/voxelmap12.vox`, for each for the sides (dragon, veldt, vector, empty, north pole, south pole)

@@ -126,7 +126,7 @@ List of blobs is in `scripts/getblobs.rua` and in `blobs.lua`.
 - resets meshes from their `meshes-with-comments/` version.
 - rebuilds the `voxelplanes.lua` file using the `regen-voxelplanes.rua` script (`.rua` is the lua-langfix extension).
 
-`scripts/build-voxelmap.rua` = script for generating the cube-world based on the original ROM.
+`scripts/build-world-voxelmap.rua` = script for generating the cube-world based on the original ROM.
 
 [tile quantizer)[https://github.com/thenumbernine/quantize-tiles] = is useful.
 

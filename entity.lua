@@ -564,11 +564,9 @@ Entrance.touch = |:,who|do
 	-- only operate on human players
 	local army = who.army
 	if not army then return end
-	if not army then return end
 	local client = army.client
 	if not client then return end
 	local view = client.view
-
 	local newStage = loadStage(self.destStageIndex)
 	army:moveToStage(
 		newStage,
