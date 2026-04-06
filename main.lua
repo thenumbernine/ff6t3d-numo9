@@ -385,7 +385,25 @@ local stageArgs = {
 				destStageIndex = stageIndexForName!["Narshe Armor Shop"],
 				destPos = vec3(8, 15, 0),
 			}
-
+			Entrance{
+				stage = stage,
+				standPos = vec3(41, 40, 5),
+				destStageIndex = stageIndexForName!["Narshe Item Shop"],
+				destPos = vec3(3, 2, 0),
+			}
+			Entrance{
+				stage = stage,
+				standPos = vec3(29, 37, 5),
+				destStageIndex = stageIndexForName!["Narshe Relic Shop"],
+				--destPos = vec3(3, 4, 0),	-- once i make the door walk-through-able
+				destPos = vec3(3, 5, 0),
+			}
+			Entrance{
+				stage = stage,
+				standPos = vec3(41, 26, 2),
+				destStageIndex = stageIndexForName!["Narshe Inn"],
+				destPos = vec3(6, 2, 0),
+			}
 		end,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0
@@ -663,7 +681,7 @@ local stageArgs = {
 		sheet = 31,
 		palette = 25,	-- or 24?
 		exitBorderDestStageIndex = "Narshe",
-		exitBorderDestPos = vec3(32, 31, 5),	-- TODO
+		exitBorderDestPos = vec3(43, 46, 11),
 		onload = |stage|do
 			Entrance{
 				stage = stage,
@@ -679,6 +697,53 @@ local stageArgs = {
 			}
 		end,
 	},
+	[16] = {
+		name = "Narshe Item Shop",
+		sheet = 31,
+		palette = 25,
+		exitBorderDestStageIndex = "Narshe",
+		exitBorderDestPos = vec3(41, 39, 5),
+		onload = |stage|do
+			Entrance{
+				stage = stage,
+				standPos = vec3(3, 1, 0),
+				destStageIndex = stageIndexForName!["Narshe"],
+				destPos = vec3(41, 39, 5),
+			}
+		end,
+	},
+	[17] = {
+		name = "Narshe Relic Shop",
+		sheet = 31,
+		palette = 25,
+		exitBorderDestStageIndex = "Narshe",
+		exitBorderDestPos = vec3(29, 36, 5),
+		onload = |stage|do
+			Entrance{
+				stage = stage,
+				--standPos = vec3(3, 3, 0),	-- once i make the door walk-through-able
+				standPos = vec3(3, 4, 0),
+				destStageIndex = stageIndexForName!["Narshe"],
+				destPos = vec3(29, 36, 5),
+			}
+		end,
+	},
+	[18] = {
+		name = "Narshe Inn",
+		sheet = 31,
+		palette = 25,
+		exitBorderDestStageIndex = "Narshe",
+		exitBorderDestPos = vec3(41, 25, 2),
+		onload = |stage|do
+			Entrance{
+				stage = stage,
+				standPos = vec3(6, 1, 0),
+				destStageIndex = stageIndexForName!["Narshe"],
+				destPos = vec3(41, 25, 2),
+			}
+		end,
+	},
+
 }
 stageIndexForName = table.map(stageArgs, |arg,i| (i, arg!.name))
 
