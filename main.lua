@@ -306,6 +306,9 @@ local stageArgs = {
 		exitBorderDestStageIndex = "World of Balance Cube Side 1",	-- Entrance's map
 		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
 		exitBorderDestPos = vec3(54, 100, 0),	-- Entrance's standPos - 1
+		onload=|stage|do
+			scene_1.drawBackground = scene_1.drawBackground_sky
+		end,
 	},
 	[1] = {
 		name = "Thamasa",
@@ -315,6 +318,7 @@ local stageArgs = {
 		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
 		exitBorderDestPos = vec3(36, 127, 0),	-- Entrance's standPos - 1
 		onload=|stage|do
+			scene_1.drawBackground = scene_1.drawBackground_sky
 			-- TODO load NPCs
 		end,
 	},
@@ -322,11 +326,17 @@ local stageArgs = {
 		name = "Orbonne Monestary",
 		sheet = 8,
 		palette = 0,
+		onload=|stage|do
+			scene_1.drawBackground = scene_1.drawBackground_sky
+		end,
 	},
 	[3] = {
 		name = "Temp Procedural World",
 		sheet = 8,
 		palette = 0,
+		onload=|stage|do
+			scene_1.drawBackground = scene_1.drawBackground_sky
+		end,
 	},
 	[4] = {
 		name = "Figaro Castle Library",
@@ -335,12 +345,16 @@ local stageArgs = {
 		exitBorderDestStageIndex = "World of Balance Cube Side 1",	-- Entrance's map
 		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
 		exitBorderDestPos = vec3(80, 77, 0),	-- Entrance's standPos - 1
+		onload=|stage|do
+			scene_1.drawBackground = scene_1.drawBackground_black
+		end,
 	},
 	[5] = {
 		name = "World of Balance Cube",
 		sheet = 9,
 		palette = 1,
 		onload = |stage| do
+			scene_1.drawBackground = scene_1.drawBackground_sky
 -- TODO TODO TODO
 -- onload here is temporary
 -- instead to be truly multiplayer, I can't rotate the world stage...
@@ -367,6 +381,7 @@ local stageArgs = {
 		sheet = 10,
 		palette = 2,
 		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_sky
 			Entrance{
 				stage = stage,
 				standPos = vec3(32, 32, 5),
@@ -455,6 +470,7 @@ local stageArgs = {
 			end
 		end,
 		onload = |stage| do
+			scene_1.drawBackground = scene_1.drawBackground_sky
 			-- can't make these until stage exists so gotta make them onload
 			-- TODO class=Entrance and then I can populate .stage and I can store them as a table
 			Entrance{
@@ -490,6 +506,9 @@ local stageArgs = {
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
+		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_sky
+		end,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
@@ -530,6 +549,9 @@ local stageArgs = {
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
+		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_sky
+		end,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
@@ -561,6 +583,9 @@ local stageArgs = {
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
+		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_sky
+		end,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
@@ -591,6 +616,9 @@ local stageArgs = {
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
+		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_sky
+		end,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
@@ -623,6 +651,9 @@ local stageArgs = {
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
+		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_sky
+		end,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
@@ -656,6 +687,7 @@ local stageArgs = {
 		sheet = 10,
 		palette = 2,
 		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_sky
 			-- TODO load NPCs
 		end,
 		exitBorderDestStageIndex = "Narshe",
@@ -668,6 +700,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(32, 31, 5),	-- can I do same as where I came from?
 		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_black
 			Entrance{
 				stage = stage,
 				standPos = vec3(3, 14, 0),
@@ -683,6 +716,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(43, 46, 11),
 		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_black
 			Entrance{
 				stage = stage,
 				standPos = vec3(3, 10, 0),
@@ -704,6 +738,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(41, 39, 5),
 		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_black
 			Entrance{
 				stage = stage,
 				standPos = vec3(3, 1, 0),
@@ -719,6 +754,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(29, 36, 5),
 		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_black
 			Entrance{
 				stage = stage,
 				--standPos = vec3(3, 3, 0),	-- once i make the door walk-through-able
@@ -735,6 +771,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(41, 25, 2),
 		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_black
 			Entrance{
 				stage = stage,
 				standPos = vec3(6, 1, 0),
