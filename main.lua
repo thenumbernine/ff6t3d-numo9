@@ -679,7 +679,6 @@ local stageArgs = {
 			}
 		end,
 	},
-
 }
 stageIndexForName = table.map(stageArgs, |arg,i| (i, arg!.name))
 

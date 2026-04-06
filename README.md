@@ -72,7 +72,7 @@ TODO:
 18 = narshe inn (2nd row, 1st col, in sheet
 19 = narshe elder's house
 20 = narshe treasure room
-21 = narshe argus's house
+21 = narshe arvis's house
 22 = narshe house of old man in bed downstairs
 
 23 = chocobo stable
