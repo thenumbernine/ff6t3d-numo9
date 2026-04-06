@@ -29,7 +29,7 @@ HD2DFlags = 0xff
 -- these don't look so great at the moment:
 HD2DFlags &= ~4				-- disable SSAO
 HD2DFlags &= ~0x40			-- disable HDR
-HD2DFlags &= ~0x80				-- disable DoF
+HD2DFlags &= ~0x80			-- disable DoF
 
 pokef(ramaddr'dofFocalDist', 9)
 pokef(ramaddr'dofFocalRange', 1)
@@ -418,6 +418,30 @@ local stageArgs = {
 				destStageIndex = stageIndexForName!["Narshe Inn"],
 				destPos = vec3(6, 2, 0),
 			}
+			Entrance{
+				stage = stage,
+				standPos = vec3(18, 40, 12),
+				destStageIndex = stageIndexForName!["Narshe Elder's House"],
+				destPos = vec3(8, 2, 0),
+			}
+			Entrance{
+				stage = stage,
+				standPos = vec3(52, 21, 11),
+				destStageIndex = stageIndexForName!["Narshe Treasure House"],
+				destPos = vec3(4, 2, 0),
+			}
+			Entrance{
+				stage = stage,
+				standPos = vec3(49, 46, 11),
+				destStageIndex = stageIndexForName!["Narshe Arvis' House"],
+				destPos = vec3(3, 7, 0),
+			}
+			Entrance{
+				stage = stage,
+				standPos = vec3(32, 46, 7),
+				destStageIndex = stageIndexForName!["Narshe Old Man's House"],
+				destPos = vec3(3, 13, 3),
+			}
 		end,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0
@@ -778,7 +802,70 @@ local stageArgs = {
 			}
 		end,
 	},
-
+	[19] = {
+		name = "Narshe Elder's House",
+		sheet = 31,
+		palette = 25,
+		exitBorderDestStageIndex = "Narshe",
+		exitBorderDestPos = vec3(18, 39, 12),
+		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_black
+			Entrance{
+				stage = stage,
+				standPos = vec3(8, 1, 0),
+				destStageIndex = stageIndexForName!["Narshe"],
+				destPos = vec3(18, 39, 12),
+			}
+		end,
+	},
+	[20] = {
+		name = "Narshe Treasure House",
+		sheet = 31,
+		palette = 25,
+		exitBorderDestStageIndex = "Narshe",
+		exitBorderDestPos = vec3(52, 20, 11),
+		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_black
+			Entrance{
+				stage = stage,
+				standPos = vec3(4, 1, 0),
+				destStageIndex = stageIndexForName!["Narshe"],
+				destPos = vec3(52, 20, 11),
+			}
+		end,
+	},
+	[21] = {
+		name = "Narshe Arvis' House",
+		sheet = 31,
+		palette = 25,
+		exitBorderDestStageIndex = "Narshe",
+		exitBorderDestPos = vec3(49, 45, 11),
+		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_black
+			Entrance{
+				stage = stage,
+				standPos = vec3(3, 6, 0),
+				destStageIndex = stageIndexForName!["Narshe"],
+				destPos = vec3(49, 45, 11),
+			}
+		end,
+	},
+	[22] = {
+		name = "Narshe Old Man's House",
+		sheet = 31,
+		palette = 25,
+		exitBorderDestStageIndex = "Narshe",
+		exitBorderDestPos = vec3(32, 45, 7),
+		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_black
+			Entrance{
+				stage = stage,
+				standPos = vec3(3, 12, 3),
+				destStageIndex = stageIndexForName!["Narshe"],
+				destPos = vec3(32, 45, 7),
+			}
+		end,
+	},
 }
 stageIndexForName = table.map(stageArgs, |arg,i| (i, arg!.name))
 

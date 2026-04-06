@@ -65,8 +65,6 @@ sheet 30 goes with tilemap 1, which is the world map generated via ROM export.
 13 = narshe 2nd area that leads up to the mines ... and maybe narshe 3rd area snow plains ... and maybe 4th area snowy rocky cliff
 14 = narshe weapon shop (1st row 2nd col in sheet ... and 2nd row 2nd's bed)
 15 = narshe armor shop (1st row 1st in sheet)
-
-TODO:
 16 = narshe item shop (1st row 3rd in sheet)
 17 = narshe relic shop (1st row 4th in sheet)
 18 = narshe inn (2nd row, 1st col, in sheet
@@ -75,6 +73,7 @@ TODO:
 21 = narshe arvis's house
 22 = narshe house of old man in bed downstairs
 
+TODO:
 23 = chocobo stable
 
 ## tilemaps:
