@@ -373,6 +373,19 @@ local stageArgs = {
 				destStageIndex = stageIndexForName!["Narshe Weapon Shop"],
 				destPos = vec3(3, 15, 0),
 			}
+			Entrance{
+				stage = stage,
+				standPos = vec3(43, 47, 11),
+				destStageIndex = stageIndexForName!["Narshe Armor Shop"],
+				destPos = vec3(3, 11, 0),
+			}
+			Entrance{
+				stage = stage,
+				standPos = vec3(46, 48, 11),
+				destStageIndex = stageIndexForName!["Narshe Armor Shop"],
+				destPos = vec3(8, 15, 0),
+			}
+
 		end,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0
@@ -645,6 +658,28 @@ local stageArgs = {
 			}
 		end,
 	},
+	[15] = {
+		name = "Narshe Armor Shop",
+		sheet = 31,
+		palette = 25,	-- or 24?
+		exitBorderDestStageIndex = "Narshe",
+		exitBorderDestPos = vec3(32, 31, 5),	-- TODO
+		onload = |stage|do
+			Entrance{
+				stage = stage,
+				standPos = vec3(3, 10, 0),
+				destStageIndex = stageIndexForName!["Narshe"],
+				destPos = vec3(43, 46, 11),
+			}
+			Entrance{
+				stage = stage,
+				standPos = vec3(8, 14, 0),
+				destStageIndex = stageIndexForName!["Narshe"],
+				destPos = vec3(46, 47, 11),
+			}
+		end,
+	},
+
 }
 stageIndexForName = table.map(stageArgs, |arg,i| (i, arg!.name))
 
