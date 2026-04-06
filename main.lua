@@ -27,8 +27,8 @@ HD2DFlags_useDoF = 0x80
 HD2DFlags = 0xff
 
 -- these don't look so great at the moment:
-HD2DFlags &= ~4					-- disable SSAO
-HD2DFlags &= ~0x40				-- disable HDR
+HD2DFlags &= ~4				-- disable SSAO
+HD2DFlags &= ~0x40			-- disable HDR
 HD2DFlags &= ~0x80				-- disable DoF
 
 pokef(ramaddr'dofFocalDist', 9)
@@ -410,8 +410,7 @@ local stageArgs = {
 				stage = stage,
 				standPos = vec3(29, 37, 5),
 				destStageIndex = stageIndexForName!["Narshe Relic Shop"],
-				--destPos = vec3(3, 4, 0),	-- once i make the door walk-through-able
-				destPos = vec3(3, 5, 0),
+				destPos = vec3(10, 4, 0),
 			}
 			Entrance{
 				stage = stage,
@@ -757,8 +756,7 @@ local stageArgs = {
 			scene_1.drawBackground = scene_1.drawBackground_black
 			Entrance{
 				stage = stage,
-				--standPos = vec3(3, 3, 0),	-- once i make the door walk-through-able
-				standPos = vec3(3, 4, 0),
+				standPos = vec3(10, 3, 0),
 				destStageIndex = stageIndexForName!["Narshe"],
 				destPos = vec3(29, 36, 5),
 			}
