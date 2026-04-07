@@ -31,6 +31,8 @@ HD2DFlags &= ~4				-- disable SSAO
 HD2DFlags &= ~0x40			-- disable HDR
 HD2DFlags &= ~0x80			-- disable DoF
 
+poke(ramaddr'voxelmapCullSideFlags', 0xff)
+
 pokef(ramaddr'dofFocalDist', 9)
 pokef(ramaddr'dofFocalRange', 1)
 pokef(ramaddr'dofAperature', .3)
