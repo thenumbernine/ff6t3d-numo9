@@ -444,6 +444,12 @@ local stageArgs = {
 				destStageIndex = stageIndexForName!["Narshe Old Man's House"],
 				destPos = vec3(3, 13, 3),
 			}
+			Entrance{
+				stage = stage,
+				standPos = vec3(33, 8, 1),
+				destStageIndex = stageIndexForName!["Narshe Tutorial House"],
+				destPos = vec3(26, 2, 0),
+			}
 		end,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0
@@ -865,6 +871,22 @@ local stageArgs = {
 				standPos = vec3(3, 12, 3),
 				destStageIndex = stageIndexForName!["Narshe"],
 				destPos = vec3(32, 45, 7),
+			}
+		end,
+	},
+	[23] = {
+		name = "Narshe Tutorial House",
+		sheet = 31,
+		palette = 25,
+		exitBorderDestStageIndex = "Narshe",
+		exitBorderDestPos = vec3(33, 7, 1),
+		onload = |stage|do
+			scene_1.drawBackground = scene_1.drawBackground_black
+			Entrance{
+				stage = stage,
+				standPos = vec3(26, 1, 0),
+				destStageIndex = stageIndexForName!["Narshe"],
+				destPos = vec3(33, 7, 1),
 			}
 		end,
 	},
