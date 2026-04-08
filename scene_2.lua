@@ -1,6 +1,6 @@
 scene_2 = {}
 scene_2.start = |:|do
-	
+
 	-- TODO instead of a global, have main collect stages , create and destroy as clients request them.
 	self.stage = loadStage(stageIndexForName!["Figaro Castle Library"])		-- figaro castle library
 
@@ -47,7 +47,7 @@ client:skipWithX{||do
 	-- TODO stop it with matlookat ?
 --	client.view.alt = 3
 --	client.view.tiltUpAngle = 90
-	
+
 	-- you can't dither voxelmaps (right?)
 	-- unless I move dither into a uniform (tempting)
 	-- but you can subtract-blend across greyscale solid sheets
@@ -67,7 +67,7 @@ client:skipWithX{||do
 	client:dialog"And this ancient text says that the world is built on the back of a giant serpent Jormungandr."	-- Jörmungandr ... unicode
 	player:walkTo(4,16,2, 'N')
 	client:dialog"And here and here and here are carvings of seven-headed-serpents that go back millenia."
-	
+
 	player:look'E'					-- look at camera ... look dir = cam dir ...
 	client:dialog"Could it be true?"
 	player:runAnim'blink'
@@ -104,7 +104,7 @@ client:skipWithX{||do
 	client:dialog"Yahweh also instructed Solomon in the design of His temple, including menorahs and cherubims."
 	player:walkTo(12,20,2, 'N')
 	client:dialog"And carvings of Menorahs are found throughout ancient Israel."
-	
+
 	player:look'W'	-- towards camera
 	client:dialog"Are menorahs depictions of seraphims?"
 	player:runAnim'blink'
@@ -115,7 +115,7 @@ client:skipWithX{||do
 	client:dialog"But it would make sense, Satan was a seraphim, a seven-headed-serpent-angel that went rogue."
 	player:runAnim'blink'
 	player:runAnim'blink'
-	
+
 -- shelf 4
 	player:walkTo(12,16,2, 'N')
 	client:dialog"And from his rebellion, Yahweh slain him, striking a mortal wound to one of his seven heads."
@@ -143,7 +143,7 @@ end
 SCENE NOTES
 
 start at 8,5,0, facing N, camera facing N
-	
+
 	shelf 1, side 1:
 walk to 7,16,2, facing N
 		6,16,2, facing N
@@ -151,9 +151,9 @@ walk to 7,16,2, facing N
 		4,16,2, facing N
 			side 2:
 		4,18,2, facing S (and camera facing S also)
-		5,18,2 " " 
-		6,18,2 " " 
-		7,18,2 " " 
+		5,18,2 " "
+		6,18,2 " "
+		7,18,2 " "
 shelf 2:
 walk to 4,20,2, facing N
 	5,20,2, facing N

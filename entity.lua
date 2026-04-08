@@ -26,6 +26,7 @@ Entity.init = |:,args| do
 	self.spriteWidth = args.spriteWidth ?? self.spriteWidth
 	self.spriteHeight = args.spriteHeight ?? self.spriteHeight
 	self.palette = args.palette ?? self.palette
+	self.magitech = args.magitech
 
 	self.name = args.name ?? self.name
 
@@ -361,8 +362,7 @@ end
 		spriteHeight = frame.spriteHeight
 	end
 
-	local magitech = true
-	if magitech then
+	if self.magitech then
 		local magitechPalette = 24
 		local frame, hflip = animGetFrame(anims.magitech, self.seq, self.frameIndex, viewRelAngle)
 		if frame then
