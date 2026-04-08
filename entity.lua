@@ -344,22 +344,40 @@ end
 		matpop()
 	end
 
+	matrot(math.rad(view.angle + 90), 0, 0, 1)
+	matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
+
+	local viewRelAngle = 90 * (self.dirIndex + 2) - view.angle
+
+	local magitech = true
+	if magitech then
+		local magitechPalette = 24
+		local frame, hflip = animGetFrame(anims.magitech, self.seq, self.frameIndex, viewRelAngle)
+		if frame then
+			poke(ramaddr'paletteBlobIndex', magitechPalette)
+			spr(frame.spriteIndex,
+				self.spriteScale.x * 4 * frame.spriteWidth / 16,
+				-self.spriteScale.y * 8 * frame.spriteHeight / 16,
+				frame.spriteWidth, frame.spriteHeight,
+				hflip and 1 or 0,
+				-self.spriteScale.x / 16, self.spriteScale.y / 16
+			)
+			poke(ramaddr'paletteBlobIndex', 0)
+		end
+		mattrans(0, -16)
+	end
+
 	local spriteIndex = self.spriteIndex
 	local spriteWidth = self.spriteWidth or 2
 	local spriteHeight = self.spriteHeight or 3
 	local hflip
 	if self.anim then
 		local frame
-		frame, hflip = animGetFrame(self.anim, self.seq, self.frameIndex,
-			90 * (self.dirIndex + 2) - view.angle	-- angle
-		)
+		frame, hflip = animGetFrame(self.anim, self.seq, self.frameIndex, viewRelAngle)
 		spriteIndex = frame.spriteIndex
 		spriteWidth = frame.spriteWidth
 		spriteHeight = frame.spriteHeight
 	end
-
-	matrot(math.rad(view.angle + 90), 0, 0, 1)
-	matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
 	if spriteIndex then
 		poke(ramaddr'paletteBlobIndex', self.palette or 0)
 		-- left should be left
