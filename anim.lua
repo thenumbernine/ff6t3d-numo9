@@ -284,6 +284,78 @@ table.insert(anims, buildStillAnim{
 	size = vec2(2,2),
 })
 
+do
+	local anim = {
+		name = 'magitech',
+		frames = {
+			stand_d = {
+				spriteIndex = 0 | (0 << 5) | (32 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			walk_d_1 = {
+				spriteIndex = 2 | (0 << 5) | (32 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			walk_d_2 = {
+				spriteIndex = 4 | (0 << 5) | (32 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			stand_u = {
+				spriteIndex = 0 | (2 << 5) | (32 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			walk_u_1 = {
+				spriteIndex = 2 | (2 << 5) | (32 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			walk_u_2 = {
+				spriteIndex = 4 | (2 << 5) | (32 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			stand_l = {
+				spriteIndex = 0 | (4 << 5) | (32 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			walk_l_1 = {
+				spriteIndex = 2 | (4 << 5) | (32 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			walk_l_2 = {
+				spriteIndex = 4 | (4 << 5) | (32 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			walk_l_3 = {
+				spriteIndex = 6 | (4 << 5) | (32 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+		},
+		seqs = {
+			stand = {
+				SeqFrame{n='stand_u', s='stand_d', w='stand_l'},
+			},
+			walk = {
+				SeqFrame{n='walk_u_1', s='walk_d_1', w='walk_l_1'},
+				SeqFrame{n='stand_u', s='stand_d', w='walk_l_2'},
+				SeqFrame{n='walk_u_2', s='walk_d_2', w='walk_l_3'},
+				SeqFrame{n='stand_u', s='stand_d', w='walk_l_2'},
+			},
+		},
+	}
+	anim.frame0 = anim.frames!.stand_d
+	anim.seq0 = anim.seqs!.stand
+	table.insert(anims, anim)
+end
+
 applyNamedFields(anims)
 
 end	-- file scope block

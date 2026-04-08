@@ -207,7 +207,7 @@ Entity.walkTo = |:, x,y,z,finalDir| do
 	if not path then
 		error("failed to find path from "..self.standPos.." to "..dst)
 	end
-	
+
 	-- now walk down the path, just like battle movement animation
 	-- TODO merge the two
 	self:walkAlongPath(path)
@@ -220,7 +220,7 @@ end
 --[[
 walk the entity along the path.
 blocks.
-path = table of vec3 for the tiles to walk along 
+path = table of vec3 for the tiles to walk along
 --]]
 Entity.walkAlongPath = |:, path| do
 
@@ -258,7 +258,7 @@ Entity.walkAlongPath = |:, path| do
 			or self.pos.z	-- TODO what if getSurfaceZ fails us?
 		yield()
 	end
-	
+
 	self.seq = lastSeq
 	self.frameIndex = lastFrame
 	self:setStandPos(table.last(path):unpack())
@@ -330,10 +330,10 @@ end
 
 		-- draw chargeTime gauge:
 		matpush()
-		
+
 		matrot(math.rad(view.angle + 90), 0, 0, 1)
 		matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
-		
+
 		local gauge = self.chargeTime / defs.battleChargeTimeMax
 		mattrans(-.5 * gauge, 0, 2/16)
 		local color = colors.yellow
@@ -349,16 +349,10 @@ end
 	local spriteHeight = self.spriteHeight or 3
 	local hflip
 	if self.anim then
-		-- TODO this calcs in anim
-		local anim = self.anim
-		local seq = anim.seqs[self.seq] or anim.seq0
-		local frameIndex = self.frameIndex or math.floor(time() * 6)
-		frameIndex %= #seq
-		local seqFrame = assert.index(seq, frameIndex+1, "seq[frameIndex+1]")
-		local frameForAngle = seqFrame:forAngle(90 * (self.dirIndex + 2) - view.angle)
-		local frameName = assert.index(frameForAngle, 'frame', "frameForAngle.frame")
-		hflip = frameForAngle.hflip
-		local frame = assert.index(anim.frames, frameName, "anim.frames[frameName]")
+		local frame
+		frame, hflip = animGetFrame(self.anim, self.seq, self.frameIndex,
+			90 * (self.dirIndex + 2) - view.angle	-- angle
+		)
 		spriteIndex = frame.spriteIndex
 		spriteWidth = frame.spriteWidth
 		spriteHeight = frame.spriteHeight
@@ -478,8 +472,8 @@ Light.init = |:, args| do
 end
 Light.draw=|:|do
 	-- copied from lights.lua cuz that might be too rigid...
-	-- TODO update frequency ... 
-	-- on same frames, leave the light on for calcs, 
+	-- TODO update frequency ...
+	-- on same frames, leave the light on for calcs,
 	--  but dont render over it
 
 	local znear, zfar, tanHalfFOV = self.zrange[1], self.zrange[2], self.tanHalfFOV
