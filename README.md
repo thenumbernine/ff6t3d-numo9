@@ -24,6 +24,7 @@ palette 22 goes with world map sheet #29 and tilemap #0
 palette 23 goes with world map sheet #30 and tilemap #1
 palette 24 goes with sheet #32 for chocobo, magitech, and raft
 palette 25 goes with indoors voxelmaps 13-23 sheet #31
+palette 26 goes with sheet #33 the narshe cliff background
 
 ## sheets
 
@@ -44,6 +45,11 @@ sheets 22-28 are battle animation tile sheets, goes with palettes 14-21.  22-23 
 
 sheet 29 goes with tilemap 0, which is the world map generated via ROM export.
 sheet 30 goes with tilemap 1, which is the world map generated via ROM export.
+
+sheet 31 is tile sheet for narshe indoors
+sheet 32 is movement sprites: chocobo, magitech, raft
+sheet 33 is the narshe cliff background
+
 
 ## voxelmaps:
 
