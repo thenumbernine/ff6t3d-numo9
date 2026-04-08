@@ -1,6 +1,9 @@
 scene_4 = {}
 scene_4.start = |:|do
 	self.stage = loadStage(stageIndexForName!["Narshe Intro Cliff"])
+
+	-- outdoors voxelmap = render all sides (except bottom)
+	poke(ramaddr'voxelmapCullSideFlags', 0x20)
 end
 
 scene_4.startClient = |:, client|do
@@ -80,7 +83,17 @@ Move out!]]
 	end}
 end
 
--- TODO proper intro background plz
 scene_4.drawBackground = |:, screenWidth, screenHeight| do
-	cls(colors.black)
+	--cls(colors.black)
+	local pushPal = peek(ramaddr'paletteBlobIndex', magitechPalette)
+	poke(ramaddr'paletteBlobIndex', 26)
+	spr(
+		33 << 10,
+		0, -4,		-- x, y
+		32, 32,		-- w, h
+		0,
+		screenWidth / 256,			-- scaleX
+		screenHeight / 256 * 1.25	-- scaleY
+	)
+	poke(ramaddr'paletteBlobIndex', pushPal)
 end
