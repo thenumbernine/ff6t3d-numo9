@@ -73,6 +73,7 @@ sheet 30 goes with tilemap 1, which is the world map generated via ROM export.
 21 = narshe arvis's house
 22 = narshe house of old man in bed downstairs
 23 = narshe tutorial house
+24 = narshe intro cliff
 
 TODO:
 - caves ... lots of caves ...

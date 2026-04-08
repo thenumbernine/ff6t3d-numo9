@@ -890,6 +890,11 @@ local stageArgs = {
 			}
 		end,
 	},
+	[24] = {
+		name = 'Narshe Intro Cliff',
+		sheet = 10,
+		palette = 2,
+	},
 }
 stageIndexForName = table.map(stageArgs, |arg,i| (i, arg!.name))
 
