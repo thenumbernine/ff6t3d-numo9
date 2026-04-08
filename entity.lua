@@ -349,24 +349,6 @@ end
 
 	local viewRelAngle = 90 * (self.dirIndex + 2) - view.angle
 
-	local magitech = true
-	if magitech then
-		local magitechPalette = 24
-		local frame, hflip = animGetFrame(anims.magitech, self.seq, self.frameIndex, viewRelAngle)
-		if frame then
-			poke(ramaddr'paletteBlobIndex', magitechPalette)
-			spr(frame.spriteIndex,
-				self.spriteScale.x * 4 * frame.spriteWidth / 16,
-				-self.spriteScale.y * 8 * frame.spriteHeight / 16,
-				frame.spriteWidth, frame.spriteHeight,
-				hflip and 1 or 0,
-				-self.spriteScale.x / 16, self.spriteScale.y / 16
-			)
-			poke(ramaddr'paletteBlobIndex', 0)
-		end
-		mattrans(0, -16)
-	end
-
 	local spriteIndex = self.spriteIndex
 	local spriteWidth = self.spriteWidth or 2
 	local spriteHeight = self.spriteHeight or 3
@@ -378,6 +360,32 @@ end
 		spriteWidth = frame.spriteWidth
 		spriteHeight = frame.spriteHeight
 	end
+
+	local magitech = true
+	if magitech then
+		local magitechPalette = 24
+		local frame, hflip = animGetFrame(anims.magitech, self.seq, self.frameIndex, viewRelAngle)
+		if frame then
+			-- TODO maybe
+			-- override char's seq to be riding the magitech ... but only to override stand or walk?
+			-- we still want other anims to do their thing?
+			-- but we will still have to clip them all?
+			spriteWidth = math.min(spriteWidth, 2)
+			spriteHeight = math.min(spriteHeight, 2)
+
+			poke(ramaddr'paletteBlobIndex', magitechPalette)
+			spr(frame.spriteIndex,
+				self.spriteScale.x * 4 * frame.spriteWidth / 16,
+				-self.spriteScale.y * 8 * frame.spriteHeight / 16,
+				frame.spriteWidth, frame.spriteHeight,
+				hflip and 1 or 0,
+				-self.spriteScale.x / 16, self.spriteScale.y / 16
+			)
+			poke(ramaddr'paletteBlobIndex', 0)
+		end
+		mattrans(0, -1.5, 1e-3)
+	end
+
 	if spriteIndex then
 		poke(ramaddr'paletteBlobIndex', self.palette or 0)
 		-- left should be left
