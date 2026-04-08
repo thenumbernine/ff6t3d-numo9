@@ -895,6 +895,9 @@ local stageArgs = {
 		name = 'Narshe Intro Cliff',
 		sheet = 10,
 		palette = 2,
+		exitBorderDestStageIndex = "Narshe",
+		exitBorderDestPos = vec3(38, 0, 1),
+		turnDirIndex = 2,
 	},
 }
 stageIndexForName = table.map(stageArgs, |arg,i| (i, arg!.name))

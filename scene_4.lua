@@ -19,6 +19,7 @@ scene_4.startClient = |:, client|do
 		job = jobs.BlackMage,
 	}
 
+	local vicksArmy = Army{affiliation='good', player=Player()}
 	local vicks = BattleEnt{
 		stage = self.stage,
 		magitech = true,
@@ -26,9 +27,10 @@ scene_4.startClient = |:, client|do
 		standPos = vec3(7, 0, 8),
 		dirIndex = 1,
 		--army = client.army,
-		army = Army{affiliation='good', player=Player()},
+		army = vicksArmy,
 	}
 
+	local wedgeArmy = Army{affiliation='good', player=Player()}
 	local wedge = BattleEnt{
 		stage = self.stage,
 		magitech = true,
@@ -36,7 +38,7 @@ scene_4.startClient = |:, client|do
 		standPos = vec3(5, 0, 8),
 		dirIndex = 1,
 		--army = client.army,
-		army = Army{affiliation='good', player=Player()},
+		army = wedgeArmy,
 	}
 
 	client:skipWithX{||do
@@ -77,10 +79,41 @@ Move out!]]
 			end)
 		)
 	end, finally=||do
-		client.canTurnCamera = true
-		client.canControlLeader = true
 		for k in pairs(client.winstack) do client.winstack[k] = nil end	-- erase all
 	end}
+
+	local narshe = loadStage(stageIndexForName!["Narshe"])	-- stageArgs[24].exitBorderDestStageIndex
+	client.army:moveToStage(narshe, vec3(38, 0, 1))			-- stageArgs[24].exitBorderDestPos
+	vicksArmy:moveToStage(narshe, vec3(37, 0, 1))
+	wedgeArmy:moveToStage(narshe, vec3(39, 0, 1))
+	terra:look'N'
+	vicks:look'N'
+	wedge:look'N'
+
+	join(
+		fork(|| vicks:walkTo(37, 23, 2)),
+		fork(|| wedge:walkTo(39, 23, 2)),
+		fork(|| do
+			sleep(.5)
+			terra:walkTo(38, 23, 2)
+		end)
+	)
+
+	client:dialog[[WEDGE: Let's put her on point.
+No sense taking any risks.
+Forward!
+]]
+
+	join(
+		fork(|| vicks:walkTo(terra.standPos:unpack())),
+		fork(|| wedge:walkTo(terra.standPos:unpack()))
+	)
+
+	client.army:mergeArmy(vicksArmy)
+	client.army:mergeArmy(wedgeArmy)
+
+	client.canTurnCamera = true
+	client.canControlLeader = true
 end
 
 scene_4.drawBackground = |:, screenWidth, screenHeight| do
