@@ -22,6 +22,8 @@ palettes 3-13 go with monster sheets #11-21
 palettes 14-21 go with battle animation sheets #22-28
 palette 22 goes with world map sheet #29 and tilemap #0
 palette 23 goes with world map sheet #30 and tilemap #1
+palette 24 goes with sheet #32 for chocobo, magitech, and raft
+palette 25 goes with indoors voxelmaps 13-23 sheet #31
 
 ## sheets
 
