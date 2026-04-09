@@ -1836,7 +1836,7 @@ Client.render = |:|do
 	lights_beginFrame()
 	-- daytime?
 	if self.useSunlight then
-		makeSunLight()		-- TODO this looks bad
+		makeSunLight(stage)		-- TODO this looks bad
 	else
 --[[ light on main player only
 	if self.useTorch == 2 then

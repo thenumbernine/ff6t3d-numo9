@@ -82,7 +82,7 @@ end
 -- for now, one giant map
 -- TODO eventually make it use a bunch of 128x128 blocks like point lights below do
 -- for now this will overwrite any dir lights (or vice versa)
-makeSunLight = ||do
+makeSunLight = |stage|do
 	local lightAddr, lx, ly, lw, lh = newLight(lightmapWidthInSubRegions, lightmapHeightInSubRegions)
 
 	-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?

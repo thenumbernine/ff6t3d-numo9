@@ -114,6 +114,26 @@ Forward!
 
 	client.canTurnCamera = true
 	client.canControlLeader = true
+
+	--[[
+	and now ... throw in some floor triggers that make monsters spawn to fight you ... dogs, soldiers, and mammoths ...
+	if you want to use the narshe guard character sprite ... it is sheet 7 sprites 124, 126, 192, 194, 196,... 204 every 2
+	small dog sprite is sheet 5 sprites 598..606, 672..678
+	mammoth is ???
+	or just use the large sprites with no animation?
+
+	monsters to deal with ...
+	- first trigger is 2x Guard
+	- then if you go right, Lobo
+	- then go up further, 2x Lobo
+	- then up more, Guard, 2x Lobo
+	next stage north ...
+	- first set of steps, 2x Guard, 2x Vomammoth
+	- then at the mouth of the cave,
+	next inside of caves
+	- random monsters of rats etc
+	- then whelk when you go to walk to the next north cave.
+	--]]
 end
 
 scene_4.drawBackground = |:, screenWidth, screenHeight| do
