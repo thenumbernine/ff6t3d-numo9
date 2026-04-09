@@ -60,7 +60,7 @@ scene_1.start = |:| do
 	-- this is for rnadom monster generation ... hmm ... 
 	-- ...
 	-- how to do random monters on the world map?
-	local canStands = self.stage:buildCanStands()
+	self.stage.canStands ??= self.stage:buildCanStands()
 	--self.drawBackground = drawBackground_black
 	self.drawBackground = drawBackground_sky
 	--[[ world map
@@ -96,7 +96,7 @@ scene_1.start = |:| do
 					exp = table.sub(expForLevelUp, 1, 20):sum(),
 
 					stage = self.stage,
-					standPos = findPos(canStands),
+					standPos = findPos(self.stage.canStands),
 					dirIndex = math.random(0, 3),
 					army = Army{
 						affiliation = 'evil'..math.random(4),
@@ -114,17 +114,15 @@ scene_1.start = |:| do
 	for i=1,treasureCount do
 		local e = Treasure{
 			stage = self.stage,
-			standPos = findPos(canStands),
+			standPos = findPos(self.stage.canStands),
 			gold = math.random(100) + 10,
 			items = {table.pickRandom(items)},
 		}
 	end
 
 	for i=1,npcCount do
-		makeGoodNPC(self.stage, canStands)
+		makeGoodNPC(self.stage, self.stage.canStands)
 	end
-
-	self.canStands = canStands
 end
 
 scene_1.startClient = |:, client, loaded| do
@@ -139,7 +137,7 @@ scene_1.startClient = |:, client, loaded| do
 		--client.player:addItems(range(20):mapi(|| table.pickRandom(items)))
 		client.player:addItems(items)
 
-		local npc = makeGoodNPC(self.stage, self.canStands)
+		local npc = makeGoodNPC(self.stage, self.stage.canStands)
 		client.army:mergeArmy(npc.army)
 		assert.eq(npc, npc.army.leader)
 	end

@@ -1142,7 +1142,9 @@ BattleEnt.update = |:| do
 		end
 		-- this goes slow so
 		-- for now I'll only do it with the leader
-		if self.army.leader == self then
+		if self.army.leader == self
+		and not self.battle	-- if ent:touch entered a battle the dont enter another
+		then
 			self:checkForBattleByProximity()
 		end
 	end

@@ -57,13 +57,15 @@ Entity.setPos = |:,pos|do
 		math.floor(self.pos.x),
 		math.floor(self.pos.y),
 		math.floor(self.pos.z))
-	while self.standPos.z > 0 do
-		local blockType = self.stage:getBlockType(self.standPos:unpack())
-		if not blockType or not blockType.solid or blockType.cantStand then
-			-- TODO use canStand / setStandPos instead
-			self.standPos.z -= 1
-		else
-			break
+	if not self.noGravity then
+		while self.standPos.z > 0 do
+			local blockType = self.stage:getBlockType(self.standPos:unpack())
+			if not blockType or not blockType.solid or blockType.cantStand then
+				-- TODO use canStand / setStandPos instead
+				self.standPos.z -= 1
+			else
+				break
+			end
 		end
 	end
 
@@ -79,7 +81,7 @@ end
 -- TODO rename ent.standPos to ent.tilePos and setStandPos to setTilePos
 Entity.setStandPos = |:,ix,iy,iz|do
 	if not self.stage:canStand(ix,iy,iz) then
-		trace("*** tried to setStandPos on a tile that you can't stand *** ... reverting to previous standPos", ix, iy, iz)
+		trace("*** "..tostring(self.name).." tried to setStandPos on a tile that you can't stand *** ... reverting to previous standPos", ix, iy, iz)
 		return
 	end
 
@@ -87,7 +89,7 @@ Entity.setStandPos = |:,ix,iy,iz|do
 	local y = iy + .5
 	local z = self.stage:getSurfaceZ(x,y,iz)
 	if not z then
-		trace("*** tile has no z even though it is canStand ***", x,y,z)
+		trace("*** "..tostring(self.name).." tile has no z even though it is canStand ***", x,y,z)
 		return
 	end
 
@@ -570,7 +572,38 @@ PointLight.sideTransform = |:, lightIndex| do
 	end
 end
 
+TouchTrigger = Entity:subclass()
+TouchTrigger.name = 'TouchTrigger'
+TouchTrigger.noGravity = true
+TouchTrigger.solid = false
+TouchTrigger.canBattle = false
+TouchTrigger.init = |:,args|do
+	TouchTrigger.super.init(self, args)
+	self.onPlayerTouch = args!.onPlayerTouch
+	self.once = args.once	-- once means remove this once its touched
+end
+TouchTrigger.touch = |:,who|do
+	-- only operate on human players
+	local army = who.army
+	if not army then return end
+	local client = army.client
+	if not client then return end
+
+--	if who.standPos == who.lastStandPos then return end
+
+	if self!:onPlayerTouch(who) == false then
+		-- if callback returns false explicitly then dont remove even if .once is set
+		return
+	end
+
+	if self.once then
+		self:delete()
+	end
+end
+
+
 Entrance = Entity:subclass()
+Entrance.name = 'Entrance'
 Entrance.init = |:,args|do
 	Entrance.super.init(self, args)
 	self.destStageIndex = args!.destStageIndex
@@ -592,7 +625,7 @@ Entrance.touch = |:,who|do
 	local client = army.client
 	if not client then return end
 
-	if self.standPos == self.lastStandPos then return end
+--	if who.standPos == who.lastStandPos then return end
 
 	local destPos = self!.destPos
 	if self.offsetDest then destPos += who.standPos - self.standPos end

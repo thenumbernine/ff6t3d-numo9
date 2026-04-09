@@ -40,9 +40,10 @@ scene_4.startClient = |:, client|do
 		army = wedgeArmy,
 	}
 
+	local ths = table()
 	client:skipWithX{||do
 
-		join(
+		ths = table{
 			fork(||do
 				vicks:walkTo(3,7,7,'W')
 			end),
@@ -54,7 +55,8 @@ scene_4.startClient = |:, client|do
 				sleep(1)
 				terra:walkTo(3,6,7,'W')
 			end)
-		)
+		}
+		join(ths:unpack())
 
 		client:dialog[[VICKS: There's the town...]]
 		client:dialog[[WEDGE: Hard to believe an Esper's been found intact there, 1000 years after the War of the Magi...]]
@@ -68,54 +70,66 @@ WEDGE: Probably...
 		wedge:walkTo(5,0,8,'S')
 		client:dialog[[WEDGE: We'll approach from the east.
 Move out!]]
-		join(
+
+		ths = table{
 			fork(||do
 				vicks:walkTo(5,0,8,'S')
 			end),
 			fork(||do
 				sleep(.5)
 				terra:walkTo(5,0,8,'S')
-			end)
-		)
+			end),
+		}
+		join(ths:unpack())
 	end, finally=||do
 		-- close all windows
 		for k in pairs(client.winstack) do client.winstack[k] = nil end
-		-- TODO also stop walkTo threads / any thread created within the skipWithX block ... hmm ... auto tracking or manual?
+		-- also stop walkTo threads / any thread created within the skipWithX block ... hmm ... auto tracking or manual?
+		ths?:mapi(|th| threads:remove(th))
 	end}
 
-	local narshe = loadStage(stageIndexForName!["Narshe"])	-- stageArgs[24].exitBorderDestStageIndex
-	client.army:moveToStage(narshe, vec3(38, 0, 1))			-- stageArgs[24].exitBorderDestPos
-	vicksArmy:moveToStage(narshe, vec3(37, 0, 1))
-	wedgeArmy:moveToStage(narshe, vec3(39, 0, 1))
+	self.stage = loadStage(stageIndexForName!["Narshe"])	-- stageArgs[24].exitBorderDestStageIndex
+	client.army:moveToStage(self.stage, vec3(38, 0, 1))			-- stageArgs[24].exitBorderDestPos
+	vicksArmy:moveToStage(self.stage, vec3(37, 0, 1))
+	wedgeArmy:moveToStage(self.stage, vec3(39, 0, 1))
 	terra:look'N'
 	vicks:look'N'
 	wedge:look'N'
 
+print'TODO TODO TODO get rid of the Entrances'
+
 	client:skipWithX{||do
 
-		join(
+		ths = table{
 			fork(|| vicks:walkTo(37, 23, 2)),
 			fork(|| wedge:walkTo(39, 23, 2)),
 			fork(|| do
 				sleep(.5)
 				terra:walkTo(38, 23, 2)
 			end)
-		)
+		}
+		join(ths:unpack())
 
 		client:dialog[[WEDGE: Let's put her on point.
 No sense taking any risks.
 Forward!
 ]]
 
-		join(
+		ths = table{
 			fork(|| vicks:walkTo(terra.standPos:unpack())),
-			fork(|| wedge:walkTo(terra.standPos:unpack()))
-		)
+			fork(|| wedge:walkTo(terra.standPos:unpack())),
+		}
+		join(ths:unpack())
 	end, finally=||do
 		-- close all windows
 		for k in pairs(client.winstack) do client.winstack[k] = nil end
-		-- TODO also stop all walkTo's
+		-- also stop all walkTo's
+		ths?:mapi(|th| threads:remove(th))
 	end}
+
+	terra:setStandPos(38, 23, 2)
+	vicks:setStandPos(38, 23, 2)
+	wedge:setStandPos(38, 23, 2)
 
 	client.army:mergeArmy(vicksArmy)
 	client.army:mergeArmy(wedgeArmy)
@@ -142,4 +156,45 @@ Forward!
 	- random monsters of rats etc
 	- then whelk when you go to walk to the next north cave.
 	--]]
+
+	-- TODO ... touch triggers dont want to stand, they will need to float in the air or something
+	TouchTrigger{
+		stage = self.stage,
+		pos = vec3(37, 25, 2),
+		size = vec3(3, 1, 2),
+		once = true,
+		onPlayerTouch = |triggerEnt,playerEnt|do
+			playerFightRandomPlacement(client, 'Guard', 'Guard')	-- TODO use formation #? meh.
+		end,
+	}
+
+	TouchTrigger{
+		stage = self.stage,
+		pos = vec3(42, 24, 2),
+		size = vec3(1, 2, 2),
+		once = true,
+		onPlayerTouch = |triggerEnt,playerEnt|do
+			playerFightRandomPlacement(client, 'Lobo')
+		end,
+	}
+
+	TouchTrigger{
+		stage = self.stage,
+		pos = vec3(37, 37, 5),
+		size = vec3(3, 3, 2),
+		once = true,
+		onPlayerTouch = |triggerEnt, playerEnt|do
+			playerFightRandomPlacement(client, 'Lobo', 'Lobo')
+		end,
+	}
+
+	TouchTrigger{
+		stage = self.stage,
+		pos = vec3(37, 46, 6),
+		size = vec3(3, 1, 2),
+		once = true,
+		onPlayerTouch = |triggerEnt, playerEnt|do
+			playerFightRandomPlacement(client, 'Guard', 'Lobo', 'Lobo')
+		end,
+	}
 end

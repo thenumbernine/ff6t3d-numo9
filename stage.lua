@@ -804,6 +804,7 @@ Stage.onClientStepWorld = |:,leader| do
 		local monsterIndex = peek(formAddr + 2 + j)		-- low byte
 			| (((peek(formAddr + 0xe) >> j) & 1) << 8)	-- high bit
 		if monsterIndex < 0x180 then
+
 			-- add this monster
 			local e = Monster(
 				table(
@@ -830,6 +831,71 @@ Stage.onClientStepWorld = |:,leader| do
 	--[[ force only our new monters into our battle
 	Battle{
 		stage = self,
+		bbox = battleBBox,
+		armies = {
+			army,
+			monsterArmy,
+			-- TODO include neighboring players ...
+			-- TODO use
+		},
+	}
+	--]]
+	-- [[ rope in other players nearby
+	leader:checkForBattleByProximity(5)
+	--]]
+end
+
+
+-- similar to sage world map on client step ...
+playerFightRandomPlacement = |
+	client,
+	...
+|do
+	local leader = client.army.leader
+	local stage = leader.stage
+
+	stage.canStands ??= stage:buildCanStands()
+
+	local monsterArmy = Army{
+		affiliation = 'evil',
+		player = Player(),	-- dummy player for enemies
+	}
+	local battleBox = box3(
+		(leader.standPos - Battle.radius):floor(),
+		(leader.standPos + Battle.radius):floor()
+	)
+
+	local s = ''
+	local sep = ''
+	for j=1,select('#', ...) do
+		local monsterIndex = select(j, ...)	-- 1-based integer or name
+		-- add this monster
+		local e = Monster(
+			table(
+				monsterStats[monsterIndex],
+				{
+					stage = stage,
+					standPos = stage.canStands:filteri(|canStand|
+						((canStand - leader.standPos):lInfLength() <= 5)
+					):pickRandom(),
+					dirIndex = math.random(0, 3),
+					army = monsterArmy,
+				}
+			):setmetatable(nil)
+		)
+		-- TODO monster jobs
+		-- until then, just clear the anim to use the spriteIndex
+		e.anim = nil
+		if not battleBox:contains(e.standPos) then
+			battleBox:stretch(e.standPos)
+		end
+	end
+
+	if #monsterArmy.ents == 0 then return false end
+
+	--[[ force only our new monters into our battle
+	Battle{
+		stage = stage,
 		bbox = battleBBox,
 		armies = {
 			army,
