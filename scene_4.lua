@@ -81,7 +81,9 @@ Move out!]]
 			end)
 		)
 	end, finally=||do
-		for k in pairs(client.winstack) do client.winstack[k] = nil end	-- erase all
+		-- close all windows
+		for k in pairs(client.winstack) do client.winstack[k] = nil end
+		-- TODO also stop walkTo threads / any thread created within the skipWithX block ... hmm ... auto tracking or manual?
 	end}
 
 	local narshe = loadStage(stageIndexForName!["Narshe"])	-- stageArgs[24].exitBorderDestStageIndex
@@ -92,24 +94,31 @@ Move out!]]
 	vicks:look'N'
 	wedge:look'N'
 
-	join(
-		fork(|| vicks:walkTo(37, 23, 2)),
-		fork(|| wedge:walkTo(39, 23, 2)),
-		fork(|| do
-			sleep(.5)
-			terra:walkTo(38, 23, 2)
-		end)
-	)
+	client:skipWithX{||do
 
-	client:dialog[[WEDGE: Let's put her on point.
+		join(
+			fork(|| vicks:walkTo(37, 23, 2)),
+			fork(|| wedge:walkTo(39, 23, 2)),
+			fork(|| do
+				sleep(.5)
+				terra:walkTo(38, 23, 2)
+			end)
+		)
+
+		client:dialog[[WEDGE: Let's put her on point.
 No sense taking any risks.
 Forward!
 ]]
 
-	join(
-		fork(|| vicks:walkTo(terra.standPos:unpack())),
-		fork(|| wedge:walkTo(terra.standPos:unpack()))
-	)
+		join(
+			fork(|| vicks:walkTo(terra.standPos:unpack())),
+			fork(|| wedge:walkTo(terra.standPos:unpack()))
+		)
+	end, finally=||do
+		-- close all windows
+		for k in pairs(client.winstack) do client.winstack[k] = nil end
+		-- TODO also stop all walkTo's
+	end}
 
 	client.army:mergeArmy(vicksArmy)
 	client.army:mergeArmy(wedgeArmy)

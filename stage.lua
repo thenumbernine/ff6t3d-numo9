@@ -563,18 +563,15 @@ Stage.entsAtPos=|:,x,y,z|do
 	local z = math.floor(z)
 	local t = table()
 	for _,e in ipairs(self.ents) do
-assert.is(e.pos, vec3, "somehow this guy lost his position")
-assert.type(e.pos.x, 'number')
-assert.type(e.pos.y, 'number')
-assert.type(e.pos.y, 'number')
--- still crashing ... is this a write oob memory error?
-		local eiz = math.floor(e.pos.z)
-		if math.floor(e.pos.x) == x
-		and math.floor(e.pos.y) == y
-		and (
-			eiz == z
-			or eiz-1 == z
-		)
+		local exmin = math.floor(e.pos.x)
+		local eymin = math.floor(e.pos.y)
+		local ezmin = math.floor(e.pos.z) - 1	-- minus one because that's where standPos is I guess? idk
+		local exmax = exmin + e.size.x - 1
+		local eymax = eymin + e.size.y - 1
+		local ezmax = ezmin + e.size.z - 1
+		if exmin <= x and x <= exmax
+		and eymin <= y and y <= eymax
+		and ezmin <= z and z <= ezmax
 		then
 			t:insert(e)
 		end

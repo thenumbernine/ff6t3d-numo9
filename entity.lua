@@ -3,6 +3,7 @@
 Entity = class()
 Entity.name = 'Entity'
 Entity.spriteScale = vec2(1,1)
+Entity.size = vec3(1,1,2)	-- integer size for axis-aligned-bounding-box touch
 Entity.init = |:,args| do
 	self.stage = args!.stage
 	self.stage.ents:insert(self)
