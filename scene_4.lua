@@ -97,6 +97,9 @@ Move out!]]
 	wedge:look'N'
 
 print'TODO TODO TODO get rid of the Entrances'
+-- and replace with our own onload for the next stage that loads the next stage's scripted whateve
+-- whatever
+-- I shouldn't use stage onload, i should use unique scenes so that I don't get myself into this very situation.
 
 	client:skipWithX{||do
 
