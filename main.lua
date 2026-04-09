@@ -526,7 +526,8 @@ local stageArgs = {
 			Entrance{
 				stage = stage,
 				standPos = vec3(80, 76, 0),
-				--size = vec3(2, 1, 1),	-- TODO
+				size = vec3(2, 1, 2),
+				offsetDest = true,	-- 3x1 entrance => 3x1 exit
 				destStageIndex = stageIndexForName!["Figaro Castle Library"],
 				destPos = vec3(8, 0, 0),
 				turnDirIndex = 2,
@@ -723,21 +724,10 @@ local stageArgs = {
 			Entrance{
 				stage = stage,
 				standPos = vec3(14, 29, 3),
+				size = vec3(3, 1, 2),
+				offsetDest = true,	-- 3x1 entrance => 3x1 exit
 				destStageIndex = stageIndexForName!["Narshe North Caves 1"],
 				destPos = vec3(10, 3, 0),
-			}
-			-- TODO Entrance size, until then ...
-			Entrance{
-				stage = stage,
-				standPos = vec3(15, 29, 3),
-				destStageIndex = stageIndexForName!["Narshe North Caves 1"],
-				destPos = vec3(11, 3, 0),
-			}
-			Entrance{
-				stage = stage,
-				standPos = vec3(16, 29, 3),
-				destStageIndex = stageIndexForName!["Narshe North Caves 1"],
-				destPos = vec3(12, 3, 0),
 			}
 		end,
 		exitBorderDestStageIndex = "Narshe",
@@ -930,42 +920,20 @@ local stageArgs = {
 			Entrance{
 				stage = stage,
 				standPos = vec3(10, 2, 0),
+				size = vec3(3, 1, 2),
+				offsetDest = true,	-- 3x1 entrance => 3x1 exit
 				destStageIndex = stageIndexForName!["Narshe 2"],
 				destPos = vec3(14, 28, 3),
-			}
-			-- TODO Entrance size, until then ...
-			Entrance{
-				stage = stage,
-				standPos = vec3(11, 2, 0),
-				destStageIndex = stageIndexForName!["Narshe 2"],
-				destPos = vec3(15, 28, 3),
-			}
-			Entrance{
-				stage = stage,
-				standPos = vec3(12, 2, 0),
-				destStageIndex = stageIndexForName!["Narshe 2"],
-				destPos = vec3(16, 28, 3),
 			}
 
 			-- exit to Tritoch
 			Entrance{
 				stage = stage,
 				standPos = vec3(14, 33, 0),
+				size = vec3(3, 1, 2),
+				offsetDest = true,	-- 3x1 entrance => 3x1 exit
 				destStageIndex = stageIndexForName!["Narshe Tritoch Cave"],
 				destPos = vec3(8, 1, 0),
-			}
-			-- TODO Entrance size, until then ...
-			Entrance{
-				stage = stage,
-				standPos = vec3(15, 33, 0),
-				destStageIndex = stageIndexForName!["Narshe Tritoch Cave"],
-				destPos = vec3(9, 1, 0),
-			}
-			Entrance{
-				stage = stage,
-				standPos = vec3(16, 33, 0),
-				destStageIndex = stageIndexForName!["Narshe Tritoch Cave"],
-				destPos = vec3(10, 1, 0),
 			}
 		end,
 	},
@@ -982,21 +950,10 @@ local stageArgs = {
 			Entrance{
 				stage = stage,
 				standPos = vec3(8, 0, 0),
+				size = vec3(3, 1, 2),
+				offsetDest = true,	-- 3x1 entrance => 3x1 exit
 				destStageIndex = stageIndexForName!["Narshe North Caves 1"],
 				destPos = vec3(14, 32, 0),
-			}
-			-- TODO Entrance size, until then ...
-			Entrance{
-				stage = stage,
-				standPos = vec3(9, 0, 0),
-				destStageIndex = stageIndexForName!["Narshe North Caves 1"],
-				destPos = vec3(15, 32, 0),
-			}
-			Entrance{
-				stage = stage,
-				standPos = vec3(10, 0, 0),
-				destStageIndex = stageIndexForName!["Narshe North Caves 1"],
-				destPos = vec3(16, 32, 0),
 			}
 		end,
 	},

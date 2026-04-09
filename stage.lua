@@ -93,7 +93,7 @@ Stage.init = |:, args| do
 	self.exitBorderDestStageIndex = args.exitBorderDestStageIndex
 	self.exitBorderDestPos = args.exitBorderDestPos
 	self.onExitTurnDirIndex = args.onExitTurnDirIndex
-	self.onClientStep = args.onClientStep 
+	self.onClientStep = args.onClientStep
 end
 
 -- TODO defaults for oob blocks?
@@ -286,7 +286,7 @@ Stage.buildHistogram=|:|do
 				histogram[b] = (histogram[b] or 0) + 1
 			end
 		end
-	end	
+	end
 	trace('histogram:')
 	for _,k in ipairs(table.keys(histogram):sort()) do
 		trace(' '..('0x%08x'):format(k)..' has '..histogram[k])
@@ -737,7 +737,7 @@ Stage.onClientStepWorld = |:,leader| do
 	client.worldEncounterStepCounter = 0
 
 	-- insert some random monsters
-	-- start up a random battle 
+	-- start up a random battle
 
 	local x,y,z = leader.standPos:unpack()
 	local cubeSideSize = 144
@@ -797,7 +797,7 @@ Stage.onClientStepWorld = |:,leader| do
 		(leader.standPos + Battle.radius):floor()
 	)
 
-	local formAddr = blobaddr('data', 26) + 0xf * formationIndex 
+	local formAddr = blobaddr('data', 26) + 0xf * formationIndex
 	local s = ''
 	local sep = ''
 	for j=0,5 do
@@ -812,7 +812,7 @@ Stage.onClientStepWorld = |:,leader| do
 						stage = self,
 						standPos = leader.standPos + vec3(math.random(-5,5), math.random(-5, 5), 0),
 						dirIndex = math.random(0, 3),
-						army = monsterArmy, 
+						army = monsterArmy,
 					}
 				):setmetatable(nil)
 			)

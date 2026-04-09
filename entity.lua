@@ -13,6 +13,7 @@ Entity.init = |:,args| do
 	self.lastpos = vec3()	-- not used?
 	self.standPos = vec3()	-- contains integer position of the block we're standing on.  it could be floor(pos.z), it could be floor(pos.z-1)
 	self.lastStandPos = vec3()
+	self.size = vec3(args.size or self.size)
 	if args.pos then
 		self:setPos(args.pos)
 	elseif args.standPos then
@@ -576,6 +577,7 @@ Entrance.init = |:,args|do
 	self.destPos = args!.destPos:clone()
 	self.viewAngle = args.viewAngle
 	self.turnDirIndex = args.turnDirIndex
+	self.offsetDest = args.offsetDest	-- set to let touching bbox entrances offset into the destination
 end
 Entrance.solid = false
 Entrance.canBattle = false
@@ -592,12 +594,12 @@ Entrance.touch = |:,who|do
 
 	if self.standPos == self.lastStandPos then return end
 
+	local destPos = self!.destPos
+	if self.offsetDest then destPos += who.standPos - self.standPos end
+
 	local view = client.view
 	local newStage = loadStage(self.destStageIndex)
-	army:moveToStage(
-		newStage,
-		self!.destPos
-	)
+	army:moveToStage(newStage, destPos)
 
 	if self.turnDirIndex then
 		army:turnView(self.turnDirIndex)
