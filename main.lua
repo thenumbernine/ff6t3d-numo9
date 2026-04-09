@@ -309,6 +309,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "World of Balance Cube Side 1",	-- Entrance's map
 		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
 		exitBorderDestPos = vec3(54, 100, 0),	-- Entrance's standPos - 1
+		voxelmapCullSideFlags = 0x20,	-- outdoors
 		onload=|stage|do
 			scene.drawBackground = drawBackground_sky
 		end,
@@ -320,6 +321,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "World of Balance Cube Side 2",	-- Entrance's map
 		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
 		exitBorderDestPos = vec3(36, 127, 0),	-- Entrance's standPos - 1
+		voxelmapCullSideFlags = 0x20,	-- outdoors
 		onload=|stage|do
 			scene.drawBackground = drawBackground_sky
 			-- TODO load NPCs
@@ -329,6 +331,7 @@ local stageArgs = {
 		name = "Orbonne Monestary",
 		sheet = 8,
 		palette = 0,
+		voxelmapCullSideFlags = 0x20,	-- outdoors
 		onload=|stage|do
 			scene.drawBackground = drawBackground_sky
 		end,
@@ -337,6 +340,7 @@ local stageArgs = {
 		name = "Temp Procedural World",
 		sheet = 8,
 		palette = 0,
+		voxelmapCullSideFlags = 0x20,	-- outdoors
 		onload=|stage|do
 			scene.drawBackground = drawBackground_sky
 		end,
@@ -348,6 +352,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "World of Balance Cube Side 1",	-- Entrance's map
 		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
 		exitBorderDestPos = vec3(80, 77, 0),	-- Entrance's standPos - 1
+		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload=|stage|do
 			scene.drawBackground = drawBackground_black
 		end,
@@ -356,6 +361,7 @@ local stageArgs = {
 		name = "World of Balance Cube",
 		sheet = 9,
 		palette = 1,
+		voxelmapCullSideFlags = 0x20,	-- outdoors
 		onload = |stage| do
 			scene.drawBackground = drawBackground_sky
 -- TODO TODO TODO
@@ -383,6 +389,7 @@ local stageArgs = {
 		name = "Narshe",
 		sheet = 10,
 		palette = 2,
+		voxelmapCullSideFlags = 0x20,	-- outdoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_sky
 			Entrance{
@@ -476,6 +483,7 @@ local stageArgs = {
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
+		voxelmapCullSideFlags = 0x20,	-- outdoors
 		-- TODO all sides onExitBorder would be more concise if you had 2D<->3D mapping per-side somewhere ...
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
@@ -539,6 +547,7 @@ local stageArgs = {
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
+		voxelmapCullSideFlags = 0x20,	-- outdoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_sky
 		end,
@@ -582,6 +591,7 @@ local stageArgs = {
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
+		voxelmapCullSideFlags = 0x20,	-- outdoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_sky
 		end,
@@ -616,6 +626,7 @@ local stageArgs = {
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
+		voxelmapCullSideFlags = 0x20,	-- outdoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_sky
 		end,
@@ -649,6 +660,7 @@ local stageArgs = {
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
+		voxelmapCullSideFlags = 0x20,	-- outdoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_sky
 		end,
@@ -684,6 +696,7 @@ local stageArgs = {
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
+		voxelmapCullSideFlags = 0x20,	-- outdoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_sky
 		end,
@@ -719,6 +732,7 @@ local stageArgs = {
 		name = "Narshe 2",
 		sheet = 10,
 		palette = 2,
+		voxelmapCullSideFlags = 0x20,	-- outdoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_sky
 			Entrance{
@@ -739,6 +753,7 @@ local stageArgs = {
 		palette = 25,	-- or 24?
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(32, 31, 5),	-- can I do same as where I came from?
+		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 			Entrance{
@@ -755,6 +770,7 @@ local stageArgs = {
 		palette = 25,	-- or 24?
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(43, 46, 11),
+		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 			Entrance{
@@ -777,6 +793,7 @@ local stageArgs = {
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(41, 39, 5),
+		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 			Entrance{
@@ -793,6 +810,7 @@ local stageArgs = {
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(29, 36, 5),
+		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 			Entrance{
@@ -809,6 +827,7 @@ local stageArgs = {
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(41, 25, 2),
+		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 			Entrance{
@@ -825,6 +844,7 @@ local stageArgs = {
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(18, 39, 12),
+		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 			Entrance{
@@ -841,6 +861,7 @@ local stageArgs = {
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(52, 20, 11),
+		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 			Entrance{
@@ -857,6 +878,7 @@ local stageArgs = {
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(49, 45, 11),
+		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 			Entrance{
@@ -873,6 +895,7 @@ local stageArgs = {
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(32, 45, 7),
+		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 			Entrance{
@@ -889,6 +912,8 @@ local stageArgs = {
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(33, 7, 1),
+		voxelmapCullSideFlags = 0xff,	-- indoors
+		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 			Entrance{
@@ -906,6 +931,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(38, 0, 1),
 		turnDirIndex = 2,
+		voxelmapCullSideFlags = 0x20,	-- outdoors voxelmap = render all sides (except bottom)
 	},
 	[25] = {
 		name = "Narshe North Caves 1",
@@ -913,6 +939,7 @@ local stageArgs = {
 		palette = 27,
 		exitBorderDestStageIndex = "Narshe 2",
 		exitBorderDestPos = vec3(15, 28, 1),
+		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 
@@ -943,6 +970,7 @@ local stageArgs = {
 		palette = 27,
 		exitBorderDestStageIndex = "Narshe North Caves 1",
 		exitBorderDestPos = vec3(15, 32, 0),
+		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 
@@ -976,6 +1004,11 @@ loadStage = |index|do
 	local onload = args.onload
 	args.onload = nil
 	stage = Stage(args)
+
+	if args.voxelmapCullSideFlags then
+		poke(ramaddr'voxelmapCullSideFlags', args.voxelmapCullSideFlags)
+	end
+
 	onload?(stage)
 	stages[index] = stage
 	return stage

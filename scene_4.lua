@@ -3,9 +3,6 @@ scene_4.start = |:|do
 	self.drawBackground = drawBackground_narsheIntro
 
 	self.stage = loadStage(stageIndexForName!["Narshe Intro Cliff"])
-
-	-- outdoors voxelmap = render all sides (except bottom)
-	poke(ramaddr'voxelmapCullSideFlags', 0x20)
 end
 
 scene_4.startClient = |:, client|do
