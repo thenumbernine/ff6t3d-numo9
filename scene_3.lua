@@ -28,14 +28,15 @@ do
 	end
 
 	scene_3.start = |:| do
+		self.drawBackground = drawBackground_sky
+
 		self.stage = loadStage(stageIndexForName!["World of Balance Cube Side 1"])
-	
 
 		-- daytime lighting
 		pokef(ramaddr'lightAmbientColor', .6)
 		pokef(ramaddr'lightAmbientColor'+4, .5)
 		pokef(ramaddr'lightAmbientColor'+8, .4)
-	
+
 		-- TODO also change the sunlight ortho size to just fit the 144x144
 	end
 
@@ -55,16 +56,5 @@ do
 			client.army:mergeArmy(npc.army)
 			assert.eq(npc, npc.army.leader)
 		end
-	end
-
-	-- also in scene_1
-	scene_3.drawBackground = |:, screenWidth, screenHeight| do
-		spr(
-			716 | (8 << 10),
-			0, 0, 20, 10,
-			0,
-			screenWidth / 160,
-			screenHeight / 80
-		)
 	end
 end

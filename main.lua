@@ -310,7 +310,7 @@ local stageArgs = {
 		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
 		exitBorderDestPos = vec3(54, 100, 0),	-- Entrance's standPos - 1
 		onload=|stage|do
-			scene_1.drawBackground = scene_1.drawBackground_sky
+			scene.drawBackground = drawBackground_sky
 		end,
 	},
 	[1] = {
@@ -321,7 +321,7 @@ local stageArgs = {
 		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
 		exitBorderDestPos = vec3(36, 127, 0),	-- Entrance's standPos - 1
 		onload=|stage|do
-			scene_1.drawBackground = scene_1.drawBackground_sky
+			scene.drawBackground = drawBackground_sky
 			-- TODO load NPCs
 		end,
 	},
@@ -330,7 +330,7 @@ local stageArgs = {
 		sheet = 8,
 		palette = 0,
 		onload=|stage|do
-			scene_1.drawBackground = scene_1.drawBackground_sky
+			scene.drawBackground = drawBackground_sky
 		end,
 	},
 	[3] = {
@@ -338,7 +338,7 @@ local stageArgs = {
 		sheet = 8,
 		palette = 0,
 		onload=|stage|do
-			scene_1.drawBackground = scene_1.drawBackground_sky
+			scene.drawBackground = drawBackground_sky
 		end,
 	},
 	[4] = {
@@ -349,7 +349,7 @@ local stageArgs = {
 		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
 		exitBorderDestPos = vec3(80, 77, 0),	-- Entrance's standPos - 1
 		onload=|stage|do
-			scene_1.drawBackground = scene_1.drawBackground_black
+			scene.drawBackground = drawBackground_black
 		end,
 	},
 	[5] = {
@@ -357,7 +357,7 @@ local stageArgs = {
 		sheet = 9,
 		palette = 1,
 		onload = |stage| do
-			scene_1.drawBackground = scene_1.drawBackground_sky
+			scene.drawBackground = drawBackground_sky
 -- TODO TODO TODO
 -- onload here is temporary
 -- instead to be truly multiplayer, I can't rotate the world stage...
@@ -384,7 +384,7 @@ local stageArgs = {
 		sheet = 10,
 		palette = 2,
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_sky
+			scene.drawBackground = drawBackground_sky
 			Entrance{
 				stage = stage,
 				standPos = vec3(32, 32, 5),
@@ -501,8 +501,8 @@ local stageArgs = {
 				ent.army:turnView(-1)
 			end
 		end,
-		onload = |stage| do
-			scene_1.drawBackground = scene_1.drawBackground_sky
+		onload = |stage|do
+			scene.drawBackground = drawBackground_sky
 			-- can't make these until stage exists so gotta make them onload
 			-- TODO class=Entrance and then I can populate .stage and I can store them as a table
 			Entrance{
@@ -539,7 +539,7 @@ local stageArgs = {
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_sky
+			scene.drawBackground = drawBackground_sky
 		end,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
@@ -582,7 +582,7 @@ local stageArgs = {
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_sky
+			scene.drawBackground = drawBackground_sky
 		end,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
@@ -616,7 +616,7 @@ local stageArgs = {
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_sky
+			scene.drawBackground = drawBackground_sky
 		end,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
@@ -649,7 +649,7 @@ local stageArgs = {
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_sky
+			scene.drawBackground = drawBackground_sky
 		end,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
@@ -684,7 +684,7 @@ local stageArgs = {
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_sky
+			scene.drawBackground = drawBackground_sky
 		end,
 		onExitBorder = |stage, ent|do	-- remap edges
 			if ent.standPos.x < 0 then
@@ -719,8 +719,26 @@ local stageArgs = {
 		sheet = 10,
 		palette = 2,
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_sky
-			-- TODO load NPCs
+			scene.drawBackground = drawBackground_sky
+			Entrance{
+				stage = stage,
+				standPos = vec3(14, 29, 3),
+				destStageIndex = stageIndexForName!["Narshe North Caves 1"],
+				destPos = vec3(10, 3, 0),
+			}
+			-- TODO Entrance size, until then ...
+			Entrance{
+				stage = stage,
+				standPos = vec3(15, 29, 3),
+				destStageIndex = stageIndexForName!["Narshe North Caves 1"],
+				destPos = vec3(11, 3, 0),
+			}
+			Entrance{
+				stage = stage,
+				standPos = vec3(16, 29, 3),
+				destStageIndex = stageIndexForName!["Narshe North Caves 1"],
+				destPos = vec3(12, 3, 0),
+			}
 		end,
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(38, 63, 7),
@@ -732,7 +750,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(32, 31, 5),	-- can I do same as where I came from?
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_black
+			scene.drawBackground = drawBackground_black
 			Entrance{
 				stage = stage,
 				standPos = vec3(3, 14, 0),
@@ -748,7 +766,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(43, 46, 11),
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_black
+			scene.drawBackground = drawBackground_black
 			Entrance{
 				stage = stage,
 				standPos = vec3(3, 10, 0),
@@ -770,7 +788,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(41, 39, 5),
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_black
+			scene.drawBackground = drawBackground_black
 			Entrance{
 				stage = stage,
 				standPos = vec3(3, 1, 0),
@@ -786,7 +804,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(29, 36, 5),
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_black
+			scene.drawBackground = drawBackground_black
 			Entrance{
 				stage = stage,
 				standPos = vec3(10, 3, 0),
@@ -802,7 +820,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(41, 25, 2),
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_black
+			scene.drawBackground = drawBackground_black
 			Entrance{
 				stage = stage,
 				standPos = vec3(6, 1, 0),
@@ -818,7 +836,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(18, 39, 12),
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_black
+			scene.drawBackground = drawBackground_black
 			Entrance{
 				stage = stage,
 				standPos = vec3(8, 1, 0),
@@ -834,7 +852,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(52, 20, 11),
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_black
+			scene.drawBackground = drawBackground_black
 			Entrance{
 				stage = stage,
 				standPos = vec3(4, 1, 0),
@@ -850,7 +868,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(49, 45, 11),
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_black
+			scene.drawBackground = drawBackground_black
 			Entrance{
 				stage = stage,
 				standPos = vec3(3, 6, 0),
@@ -866,7 +884,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(32, 45, 7),
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_black
+			scene.drawBackground = drawBackground_black
 			Entrance{
 				stage = stage,
 				standPos = vec3(3, 12, 3),
@@ -882,7 +900,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(33, 7, 1),
 		onload = |stage|do
-			scene_1.drawBackground = scene_1.drawBackground_black
+			scene.drawBackground = drawBackground_black
 			Entrance{
 				stage = stage,
 				standPos = vec3(26, 1, 0),
@@ -898,6 +916,89 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(38, 0, 1),
 		turnDirIndex = 2,
+	},
+	[25] = {
+		name = "Narshe North Caves 1",
+		sheet = 34,
+		palette = 27,
+		exitBorderDestStageIndex = "Narshe 2",
+		exitBorderDestPos = vec3(15, 28, 1),
+		onload = |stage|do
+			scene.drawBackground = drawBackground_black
+
+			-- exit outside
+			Entrance{
+				stage = stage,
+				standPos = vec3(10, 2, 0),
+				destStageIndex = stageIndexForName!["Narshe 2"],
+				destPos = vec3(14, 28, 3),
+			}
+			-- TODO Entrance size, until then ...
+			Entrance{
+				stage = stage,
+				standPos = vec3(11, 2, 0),
+				destStageIndex = stageIndexForName!["Narshe 2"],
+				destPos = vec3(15, 28, 3),
+			}
+			Entrance{
+				stage = stage,
+				standPos = vec3(12, 2, 0),
+				destStageIndex = stageIndexForName!["Narshe 2"],
+				destPos = vec3(16, 28, 3),
+			}
+
+			-- exit to Tritoch
+			Entrance{
+				stage = stage,
+				standPos = vec3(14, 33, 0),
+				destStageIndex = stageIndexForName!["Narshe Tritoch Cave"],
+				destPos = vec3(8, 1, 0),
+			}
+			-- TODO Entrance size, until then ...
+			Entrance{
+				stage = stage,
+				standPos = vec3(15, 33, 0),
+				destStageIndex = stageIndexForName!["Narshe Tritoch Cave"],
+				destPos = vec3(9, 1, 0),
+			}
+			Entrance{
+				stage = stage,
+				standPos = vec3(16, 33, 0),
+				destStageIndex = stageIndexForName!["Narshe Tritoch Cave"],
+				destPos = vec3(10, 1, 0),
+			}
+		end,
+	},
+	[26] = {
+		name = "Narshe Tritoch Cave",
+		sheet = 34,
+		palette = 27,
+		exitBorderDestStageIndex = "Narshe North Caves 1",
+		exitBorderDestPos = vec3(15, 32, 0),
+		onload = |stage|do
+			scene.drawBackground = drawBackground_black
+
+			-- exit to first cave
+			Entrance{
+				stage = stage,
+				standPos = vec3(8, 0, 0),
+				destStageIndex = stageIndexForName!["Narshe North Caves 1"],
+				destPos = vec3(14, 32, 0),
+			}
+			-- TODO Entrance size, until then ...
+			Entrance{
+				stage = stage,
+				standPos = vec3(9, 0, 0),
+				destStageIndex = stageIndexForName!["Narshe North Caves 1"],
+				destPos = vec3(15, 32, 0),
+			}
+			Entrance{
+				stage = stage,
+				standPos = vec3(10, 0, 0),
+				destStageIndex = stageIndexForName!["Narshe North Caves 1"],
+				destPos = vec3(16, 32, 0),
+			}
+		end,
 	},
 }
 stageIndexForName = table.map(stageArgs, |arg,i| (i, arg!.name))
@@ -928,6 +1029,34 @@ unloadStage = |index|do
 	stages[index] = nil
 end
 
+
+-- where to put backgrounds...
+drawBackground_black = |:, screenWidth, screenHeight| do
+	cls(colors.black)
+end
+drawBackground_narsheIntro = |:, screenWidth, screenHeight| do
+	--cls(colors.black)
+	local pushPal = peek(ramaddr'paletteBlobIndex', magitechPalette)
+	poke(ramaddr'paletteBlobIndex', 26)
+	spr(
+		33 << 10,
+		0, -4,		-- x, y
+		32, 32,		-- w, h
+		0,
+		screenWidth / 256,			-- scaleX
+		screenHeight / 256 * 1.25	-- scaleY
+	)
+	poke(ramaddr'paletteBlobIndex', pushPal)
+end
+drawBackground_sky = |:, screenWidth, screenHeight| do
+	spr(
+		716 | (8 << 10),
+		0, 0, 20, 10,
+		0,
+		screenWidth / 160,
+		screenHeight / 80
+	)
+end
 
 -- TODO game holds multipel stages? idk how should server setup work?
 -- then scene:start should be per-client ... i.e. use startClient more

@@ -61,8 +61,8 @@ scene_1.start = |:| do
 	-- ...
 	-- how to do random monters on the world map?
 	local canStands = self.stage:buildCanStands()
-	--self.drawBackground = self.drawBackground_black
-	self.drawBackground = self.drawBackground_sky
+	--self.drawBackground = drawBackground_black
+	self.drawBackground = drawBackground_sky
 	--[[ world map
 	self.stage = loadStage(stageIndexForName!["World of Balance Cube"])
 	-- don't buildCanStands here
@@ -144,21 +144,5 @@ scene_1.startClient = |:, client, loaded| do
 		assert.eq(npc, npc.army.leader)
 	end
 end
-
--- TODO superclass? since scene_2 uses this too
-scene_1.drawBackground_black = |:, screenWidth, screenHeight| do
-	cls(colors.black)
-end
-
-scene_1.drawBackground_sky = |:, screenWidth, screenHeight| do
-	spr(
-		716 | (8 << 10),
-		0, 0, 20, 10,
-		0,
-		screenWidth / 160,
-		screenHeight / 80
-	)
-end
-scene_1.drawBackground = scene_1.drawBackground_sky
 
 end

@@ -1,5 +1,6 @@
 scene_2 = {}
 scene_2.start = |:|do
+	self.drawBackground = drawBackground_black
 
 	-- TODO instead of a global, have main collect stages , create and destroy as clients request them.
 	self.stage = loadStage(stageIndexForName!["Figaro Castle Library"])		-- figaro castle library
@@ -133,10 +134,6 @@ end, finally=||do
 	for k in pairs(client.winstack) do client.winstack[k] = nil end	-- erase all
 end}
 
-end
-
-scene_2.drawBackground = |:, screenWidth, screenHeight| do
-	cls(colors.black)
 end
 
 --[[
