@@ -507,8 +507,8 @@ Light.draw=|:|do
 	--  but dont render over it
 
 	local znear, zfar, tanHalfFOV = self.zrange[1], self.zrange[2], self.tanHalfFOV
-	matpush(Lights.projMatrixIndex)	-- push proj mat
-	matpush(Lights.viewMatrixIndex)	-- push view mat
+	matpush(projMatrixIndex)	-- push proj mat
+	matpush(viewMatrixIndex)	-- push view mat
 	-- set up a torch point light at the player
 	-- TODO lightmap block allocation system ...
 	for lightIndex=0,self.numSides-1 do
@@ -522,7 +522,7 @@ Light.draw=|:|do
 		pokew(lightAddr + Lights.lightRegionOffset+4, lw)
 		pokew(lightAddr + Lights.lightRegionOffset+6, lh)
 
-		matident(Lights.projMatrixIndex)
+		matident(projMatrixIndex)
 		matfrustum(
 			-tanHalfFOV * znear,
 			tanHalfFOV * znear,
@@ -531,9 +531,9 @@ Light.draw=|:|do
 			znear,
 			zfar)	-- matfrustum sets projMatrixIndex by default
 
-		matident(Lights.viewMatrixIndex)
+		matident(viewMatrixIndex)
 		self:sideTransform(lightIndex)
-		mattrans(-self.pos.x, -self.pos.y, -self.pos.z, Lights.viewMatrixIndex)
+		mattrans(-self.pos.x, -self.pos.y, -self.pos.z, viewMatrixIndex)
 
 		memcpy(lightAddr + Lights.lightViewMatOffset, ramaddr'viewMat', 64)	-- matrix #1
 		memcpy(lightAddr + Lights.lightProjMatOffset, ramaddr'projMat', 64)	-- matrix #2
@@ -555,20 +555,20 @@ Light.draw=|:|do
 		pokef(lightAddr + Lights.lightCosAngleRangeOffset, self.cosAngleRange[1])
 		pokef(lightAddr + Lights.lightCosAngleRangeOffset+4, self.cosAngleRange[2])
 	end
-	matpop(Lights.viewMatrixIndex)	-- pop view mat
-	matpop(Lights.projMatrixIndex)	-- pop proj mat
+	matpop(viewMatrixIndex)	-- pop view mat
+	matpop(projMatrixIndex)	-- pop proj mat
 end
 
 PointLight = Light:subclass()
 PointLight.numSides = 6
 PointLight.sideTransform = |:, lightIndex| do
 	if lightIndex < 4 then
-		matrot(-math.rad(90), 1, 0, 0, Lights.viewMatrixIndex)	-- initial view angle is straight down ...
-		matrot(-math.rad(lightIndex * 90), 0, 0, 1, Lights.viewMatrixIndex)
+		matrot(-math.rad(90), 1, 0, 0, viewMatrixIndex)	-- initial view angle is straight down ...
+		matrot(-math.rad(lightIndex * 90), 0, 0, 1, viewMatrixIndex)
 	elseif lightIndex == 4 then	-- down
 		-- init dir is down
 	elseif lightIndex == 5 then	-- up
-		matrot(-math.rad(180), 1, 0, 0, Lights.viewMatrixIndex)
+		matrot(-math.rad(180), 1, 0, 0, viewMatrixIndex)
 	end
 end
 
