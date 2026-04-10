@@ -1103,7 +1103,7 @@ trace('spell cost',cost)
 													-- also add a light or something?
 													-- but only if it's not daytime?
 													if not client.useSunlight then
-														makePointLight(x, y, z - 3)
+														Lights.makePointLight(x, y, z - 3)
 													end
 
 													yield()

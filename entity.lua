@@ -507,22 +507,22 @@ Light.draw=|:|do
 	--  but dont render over it
 
 	local znear, zfar, tanHalfFOV = self.zrange[1], self.zrange[2], self.tanHalfFOV
-	matpush(projMatrixIndex)	-- push proj mat
-	matpush(viewMatrixIndex)	-- push view mat
+	matpush(Lights.projMatrixIndex)	-- push proj mat
+	matpush(Lights.viewMatrixIndex)	-- push view mat
 	-- set up a torch point light at the player
 	-- TODO lightmap block allocation system ...
 	for lightIndex=0,self.numSides-1 do
-		local lightAddr, lx, ly, lw, lh = newLight()
+		local lightAddr, lx, ly, lw, lh = Lights:new()
 		-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?
 
-		poke(lightAddr + lightEnabledOffset, 0xff)	-- light is enabled for depth-write and for surface-calculations
+		poke(lightAddr + Lights.lightEnabledOffset, 0xff)	-- light is enabled for depth-write and for surface-calculations
 		-- subimage/viewport on the lightmap
-		pokew(lightAddr + lightRegionOffset, lx)
-		pokew(lightAddr + lightRegionOffset+2, ly)
-		pokew(lightAddr + lightRegionOffset+4, lw)
-		pokew(lightAddr + lightRegionOffset+6, lh)
+		pokew(lightAddr + Lights.lightRegionOffset, lx)
+		pokew(lightAddr + Lights.lightRegionOffset+2, ly)
+		pokew(lightAddr + Lights.lightRegionOffset+4, lw)
+		pokew(lightAddr + Lights.lightRegionOffset+6, lh)
 
-		matident(projMatrixIndex)
+		matident(Lights.projMatrixIndex)
 		matfrustum(
 			-tanHalfFOV * znear,
 			tanHalfFOV * znear,
@@ -531,44 +531,44 @@ Light.draw=|:|do
 			znear,
 			zfar)	-- matfrustum sets projMatrixIndex by default
 
-		matident(viewMatrixIndex)
+		matident(Lights.viewMatrixIndex)
 		self:sideTransform(lightIndex)
-		mattrans(-self.pos.x, -self.pos.y, -self.pos.z, viewMatrixIndex)
+		mattrans(-self.pos.x, -self.pos.y, -self.pos.z, Lights.viewMatrixIndex)
 
-		memcpy(lightAddr + lightViewMatOffset, ramaddr'viewMat', 64)	-- matrix #1
-		memcpy(lightAddr + lightProjMatOffset, ramaddr'projMat', 64)	-- matrix #2
+		memcpy(lightAddr + Lights.lightViewMatOffset, ramaddr'viewMat', 64)	-- matrix #1
+		memcpy(lightAddr + Lights.lightProjMatOffset, ramaddr'projMat', 64)	-- matrix #2
 
-		pokef(lightAddr + lightAmbientColorOffset, self.ambient[1])
-		pokef(lightAddr + lightAmbientColorOffset+4, self.ambient[2])
-		pokef(lightAddr + lightAmbientColorOffset+8, self.ambient[3])
+		pokef(lightAddr + Lights.lightAmbientColorOffset, self.ambient[1])
+		pokef(lightAddr + Lights.lightAmbientColorOffset+4, self.ambient[2])
+		pokef(lightAddr + Lights.lightAmbientColorOffset+8, self.ambient[3])
 		local ampl = math.random() * (self.diffuseNoise[2] - self.diffuseNoise[1]) + self.diffuseNoise[1]
-		pokef(lightAddr + lightDiffuseColorOffset, self.diffuse[1] * ampl)
-		pokef(lightAddr + lightDiffuseColorOffset+4, self.diffuse[2] * ampl)
-		pokef(lightAddr + lightDiffuseColorOffset+8, self.diffuse[3] * ampl)
-		pokef(lightAddr + lightSpecularColorOffset, self.specular[1])
-		pokef(lightAddr + lightSpecularColorOffset+4, self.specular[2])
-		pokef(lightAddr + lightSpecularColorOffset+8, self.specular[3])
-		pokef(lightAddr + lightSpecularColorOffset+12, self.specular[4])
-		pokef(lightAddr + lightDistAttenOffset, self.distAtten[1])
-		pokef(lightAddr + lightDistAttenOffset+4, self.distAtten[2])
-		pokef(lightAddr + lightDistAttenOffset+8, self.distAtten[3])
-		pokef(lightAddr + lightCosAngleRangeOffset, self.cosAngleRange[1])
-		pokef(lightAddr + lightCosAngleRangeOffset+4, self.cosAngleRange[2])
+		pokef(lightAddr + Lights.lightDiffuseColorOffset, self.diffuse[1] * ampl)
+		pokef(lightAddr + Lights.lightDiffuseColorOffset+4, self.diffuse[2] * ampl)
+		pokef(lightAddr + Lights.lightDiffuseColorOffset+8, self.diffuse[3] * ampl)
+		pokef(lightAddr + Lights.lightSpecularColorOffset, self.specular[1])
+		pokef(lightAddr + Lights.lightSpecularColorOffset+4, self.specular[2])
+		pokef(lightAddr + Lights.lightSpecularColorOffset+8, self.specular[3])
+		pokef(lightAddr + Lights.lightSpecularColorOffset+12, self.specular[4])
+		pokef(lightAddr + Lights.lightDistAttenOffset, self.distAtten[1])
+		pokef(lightAddr + Lights.lightDistAttenOffset+4, self.distAtten[2])
+		pokef(lightAddr + Lights.lightDistAttenOffset+8, self.distAtten[3])
+		pokef(lightAddr + Lights.lightCosAngleRangeOffset, self.cosAngleRange[1])
+		pokef(lightAddr + Lights.lightCosAngleRangeOffset+4, self.cosAngleRange[2])
 	end
-	matpop(viewMatrixIndex)	-- pop view mat
-	matpop(projMatrixIndex)	-- pop proj mat
+	matpop(Lights.viewMatrixIndex)	-- pop view mat
+	matpop(Lights.projMatrixIndex)	-- pop proj mat
 end
 
 PointLight = Light:subclass()
 PointLight.numSides = 6
 PointLight.sideTransform = |:, lightIndex| do
 	if lightIndex < 4 then
-		matrot(-math.rad(90), 1, 0, 0, viewMatrixIndex)	-- initial view angle is straight down ...
-		matrot(-math.rad(lightIndex * 90), 0, 0, 1, viewMatrixIndex)
+		matrot(-math.rad(90), 1, 0, 0, Lights.viewMatrixIndex)	-- initial view angle is straight down ...
+		matrot(-math.rad(lightIndex * 90), 0, 0, 1, Lights.viewMatrixIndex)
 	elseif lightIndex == 4 then	-- down
 		-- init dir is down
 	elseif lightIndex == 5 then	-- up
-		matrot(-math.rad(180), 1, 0, 0, viewMatrixIndex)
+		matrot(-math.rad(180), 1, 0, 0, Lights.viewMatrixIndex)
 	end
 end
 

@@ -1833,14 +1833,14 @@ Client.render = |:|do
 	end
 	view:setup()
 
-	lights_beginFrame()
+	Lights:beginFrame()
 	-- daytime?
 	if self.useSunlight then
-		makeSunLight(stage)		-- TODO this looks bad
+		Lights:makeSunLight(stage.size)		-- TODO this looks bad
 	else
 --[[ light on main player only
 	if self.useTorch == 2 then
-		makeSpotLight(
+		Lights.makeSpotLight(
 			-- pos
 			clientEnt.pos.x - 2 * view.fwdx,
 			clientEnt.pos.y - 2 * view.fwdy,
@@ -1851,7 +1851,7 @@ Client.render = |:|do
 			30					-- spotlight inner angle
 		)
 	elseif self.useTorch then
-		makePointLight(
+		Lights.makePointLight(
 			-- pos
 			clientEnt.pos.x - view.fwdx,
 			clientEnt.pos.y - view.fwdy,
@@ -1880,7 +1880,7 @@ Client.render = |:|do
 		and not self.useSunlight
 		then
 			if self.useTorch == 2 then
-				makeSpotLight(
+				Lights.makeSpotLight(
 					-- pos
 					ent.pos.x - 2 * view.fwdx,
 					ent.pos.y - 2 * view.fwdy,
@@ -1894,7 +1894,7 @@ Client.render = |:|do
 				-- nothing
 			else -- 1 or non-nil
 				-- [=[ cube sides
-				makePointLight(
+				Lights.makePointLight(
 					-- pos
 					ent.pos.x - view.fwdx,
 					ent.pos.y - view.fwdy,
@@ -1902,7 +1902,7 @@ Client.render = |:|do
 				)
 				--]=]
 				--[=[ tetrahedron sides
-				makePointLightTetrahedron(
+				Lights.makePointLightTetrahedron(
 					-- pos
 					ent.pos.x - view.fwdx,
 					ent.pos.y - view.fwdy,
@@ -1918,7 +1918,7 @@ Client.render = |:|do
 
 	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
 	poke(ramaddr'HD2DFlags', 0)
-	lights_endFrame()
+	Lights:endFrame()
 
 
 	for _,particle in ipairs(stage.particles) do

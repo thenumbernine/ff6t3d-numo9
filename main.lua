@@ -8,6 +8,7 @@
 --#include numo9/matstack.lua
 --#include numo9/screen.lua
 --#include numo9/autotile.lua
+--#include numo9/lights.lua
 
 
 -- verify this works:
@@ -150,7 +151,6 @@ end
 --#include anim.lua
 --#include voxelplanes.lua
 --#include stage.lua
---#include lights.lua
 --#include battle.lua
 --#include entity.lua
 --#include army.lua
@@ -295,11 +295,44 @@ update=||do
 end
 
 
--- index these by stage-index
--- allocate them upon request and free them when all client-players have left
+-- voxelmap name for key
+local voxelmapNameForIndex = table{
+	[0] = "Sabin's House",
+	"Thamasa",
+	"Orbonne Monestary",
+	"Temp Procedural World",
+	"Figaro Castle Library",
+	"World of Balance Cube",			-- 5
+	"Narshe",
+	"World of Balance Cube Side 1",
+	"World of Balance Cube Side 2",
+	"World of Balance Cube Side 3",
+	"World of Balance Cube Side 4",		-- 10
+	"World of Balance Cube North Pole",
+	"World of Balance Cube South Pole",
+	"Narshe 2",
+	"Narshe Weapon Shop",
+	"Narshe Armor Shop",				-- 15
+	"Narshe Item Shop",
+	"Narshe Relic Shop",
+	"Narshe Inn",
+	"Narshe Elder's House",
+	"Narshe Treasure House",		-- 20
+	"Narshe Arvis' House",
+	"Narshe Old Man's House",
+	"Narshe Tutorial House",
+	'Narshe Intro Cliff',
+	"Narshe North Caves 1",			-- 25
+	"Narshe Tritoch Cave",
+}
+voxelmapIndexForName = voxelmapNameForIndex:map(|v,k| (k,v)):setmetatable(nil)
+
+-- These are currently indexed by stage-index.
+-- Allocate them upon request and free them when all client-players have left
 -- TODO make this 'maps' , and make cached 'mapArgs' that has stage, sheet, and palette, so you can switch them, like the original game.
 -- then again, maybe I only ever want this 1:1 stages to maps to palettes to sheets
 -- and then I can add extra vars for changing palettes etc later
+-- TODO this should becomes the `scene` list.  merge scenes and this.
 stages = table()
 local stageArgs = {
 	[0] = {
