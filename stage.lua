@@ -701,19 +701,16 @@ end
 --]==]
 
 
---[[ cube world:
-Stage.exitBorderDestStageIndex = "World of Balance Cube"
-Stage.exitBorderDestPos = vec3(60, 34, 143)	-- one south of Narshe ... TODO store this somewhere while you're in the city
---]]
--- [[ flat world:
-Stage.exitBorderDestStageIndex = "World of Balance Cube Side 1"
-Stage.exitBorderDestPos = vec3(60, 34, 0)		-- one south of Narshe ... TODO store this somewhere while you're in the city
---]]
--- (exitBorderDestStageIndex is remapped to a number after sceneArgs init in main.lua)
-
 Stage.onExitBorder = |:,ent| do
+	if not (self.exitBorderDestStageIndex or self.exitBorderDestPos) then return end
+	if not (self.exitBorderDestStageIndex and self.exitBorderDestPos) then 
+trace('standPos', ent.standPos, "got one of exitBorderDestStageIndex or exitBorderDestPos but without both")
+		return 
+	end
+
 trace('standPos', ent.standPos, 'leaving to world map')
 	local army = ent.army
+
 	army:moveToStage(
 		loadStage(self.exitBorderDestStageIndex),
 		self.exitBorderDestPos

@@ -2,7 +2,7 @@ scene_4 = {}
 scene_4.start = |:|do
 	self.drawBackground = drawBackground_narsheIntro
 
-	self.stage = loadStage(stageIndexForName!["Narshe Intro Cliff"])
+	self.stage = loadStage(stageIndexForName!["Narshe Intro Cliff - Intro"])
 end
 
 scene_4.startClient = |:, client|do
@@ -88,18 +88,13 @@ Move out!]]
 		ths?:mapi(|th| threads:remove(th))
 	end}
 
-	self.stage = loadStage(stageIndexForName!["Narshe"])	-- stageArgs[24].exitBorderDestStageIndex
+	self.stage = loadStage(stageIndexForName!["Narshe - Intro"])	-- stageArgs[24].exitBorderDestStageIndex
 	client.army:moveToStage(self.stage, vec3(38, 0, 1))			-- stageArgs[24].exitBorderDestPos
 	vicksArmy:moveToStage(self.stage, vec3(37, 0, 1))
 	wedgeArmy:moveToStage(self.stage, vec3(39, 0, 1))
 	terra:look'N'
 	vicks:look'N'
 	wedge:look'N'
-
-print'TODO TODO TODO get rid of the Entrances'
--- and replace with our own onload for the next stage that loads the next stage's scripted whateve
--- whatever
--- I shouldn't use stage onload, i should use unique scenes so that I don't get myself into this very situation.
 
 	client:skipWithX{||do
 
@@ -160,44 +155,4 @@ Forward!
 	- then whelk when you go to walk to the next north cave.
 	--]]
 
-	-- TODO ... touch triggers dont want to stand, they will need to float in the air or something
-	TouchTrigger{
-		stage = self.stage,
-		pos = vec3(37, 25, 2),
-		size = vec3(3, 1, 2),
-		once = true,
-		onPlayerTouch = |triggerEnt,playerEnt|do
-			playerFightRandomPlacement(client, 'Guard', 'Guard')	-- TODO use formation #? meh.
-		end,
-	}
-
-	TouchTrigger{
-		stage = self.stage,
-		pos = vec3(42, 24, 2),
-		size = vec3(1, 2, 2),
-		once = true,
-		onPlayerTouch = |triggerEnt,playerEnt|do
-			playerFightRandomPlacement(client, 'Lobo')
-		end,
-	}
-
-	TouchTrigger{
-		stage = self.stage,
-		pos = vec3(37, 37, 5),
-		size = vec3(3, 3, 2),
-		once = true,
-		onPlayerTouch = |triggerEnt, playerEnt|do
-			playerFightRandomPlacement(client, 'Lobo', 'Lobo')
-		end,
-	}
-
-	TouchTrigger{
-		stage = self.stage,
-		pos = vec3(37, 46, 6),
-		size = vec3(3, 1, 2),
-		once = true,
-		onPlayerTouch = |triggerEnt, playerEnt|do
-			playerFightRandomPlacement(client, 'Guard', 'Lobo', 'Lobo')
-		end,
-	}
 end
