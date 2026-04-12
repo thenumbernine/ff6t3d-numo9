@@ -357,7 +357,7 @@ local stageArgs = {
 	},
 
 	-------------------------------- WOB WORLD MAP --------------------------------
-	
+
 	{
 		name = "World of Balance Cube",
 		voxelmap = "World of Balance Cube",
@@ -1141,9 +1141,9 @@ local stageArgs = {
 				destStageIndex = stageIndexForName!["Narshe Tritoch Cave - Intro"],
 				destPos = vec3(8, 1, 0),
 			}
-		
+
 			-- TODO where there's torch voxels,
-			-- insert PointLight's over them. 
+			-- insert PointLight's over them.
 		end,
 	},
 	{
@@ -1213,7 +1213,7 @@ local stageArgs = {
 			scene.drawBackground = drawBackground_black
 		end,
 	},
-	
+
 }
 for index,args in ipairs(stageArgs) do
 	args.index = index
@@ -1236,8 +1236,19 @@ end
 -- hmm, should loadStage be for server pre-client (as 'scene' has been designed so far?)
 -- but then we still want a separate 'onClientLoad' or whatever for assigning 'useSunlight' etc client properties ...
 loadStage = |index, client|do
-	if stages[index] then return stages[index] end
-	local args = table(stageArgs[index])
+	local args = stageArgs![index]
+
+	-- lazy hack for now, if a client enters a stage then set its lighting stuff up
+	if client then
+		client.useSunlight = args.useSunlight ?? true	-- default to true? or only set if args has set?
+	end
+
+	-- already loaded
+	if stages[index] then
+		return stages[index]
+	end
+
+	args = table(args)
 	-- take out 'onload' before passing to stage
 	local onload = args.onload
 	args.onload = nil
@@ -1245,11 +1256,6 @@ loadStage = |index, client|do
 
 	if args.voxelmapCullSideFlags then
 		poke(ramaddr'voxelmapCullSideFlags', args.voxelmapCullSideFlags)
-	end
-
-	-- lazy hack for now, if a client enters a stage then set its lighting stuff up
-	if client then
-		client.useSunlight = args.useSunlight ?? true	-- default to true? or only set if args has set?
 	end
 
 	onload?(stage)
