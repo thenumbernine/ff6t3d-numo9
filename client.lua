@@ -1865,7 +1865,7 @@ Client.render = |:|do
 
 	if not hideVoxelMap then
 		poke(ramaddr'paletteBlobIndex', stage.palette)
-		voxelmap(stage.index, stage.sheet)
+		voxelmap(stage.voxelmapIndex, stage.sheet)
 		poke(ramaddr'paletteBlobIndex', 0)
 	end
 
@@ -2000,12 +2000,12 @@ Client.render = |:|do
 
 --[[ hack for showing debug info on world maps
 	if clientEnt
-	and stage.index >= 7 and stage.index <= 12
+	and stage.voxelmapIndex >= 7 and stage.voxelmapIndex <= 12
 	then
 		local x,y,z = clientEnt.standPos:unpack()
 		x = math.clamp(x, 0, 143)
 		y = math.clamp(y, 0, 143)
-		local worldSide = stage.index - 7
+		local worldSide = stage.voxelmapIndex - 7
 		local addr = blobaddr('data', 25) + ((x + 144 * (y + 144 * worldSide)) << 2)
 		local v = peekl(addr)
 		-- WorldMapTileProps_t:

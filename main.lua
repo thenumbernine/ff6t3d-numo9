@@ -333,10 +333,12 @@ voxelmapIndexForName = voxelmapNameForIndex:map(|v,k| (k,v)):setmetatable(nil)
 -- then again, maybe I only ever want this 1:1 stages to maps to palettes to sheets
 -- and then I can add extra vars for changing palettes etc later
 -- TODO this should becomes the `scene` list.  merge scenes and this.
+--  or wait nah, we should have multiple stages loaded and cached as well, and they should be separate of multiple voxelmaps.
 stages = table()
 local stageArgs = {
 	[0] = {
 		name = "Sabin's House",
+		voxelmap = "Sabin's House",
 		sheet = 8,
 		palette = 0,
 		exitBorderDestStageIndex = "World of Balance Cube Side 1",	-- Entrance's map
@@ -349,6 +351,7 @@ local stageArgs = {
 	},
 	[1] = {
 		name = "Thamasa",
+		voxelmap = "Thamasa",
 		sheet = 8,
 		palette = 0,
 		exitBorderDestStageIndex = "World of Balance Cube Side 2",	-- Entrance's map
@@ -362,6 +365,7 @@ local stageArgs = {
 	},
 	[2] = {
 		name = "Orbonne Monestary",
+		voxelmap = "Orbonne Monestary",
 		sheet = 8,
 		palette = 0,
 		voxelmapCullSideFlags = 0x20,	-- outdoors
@@ -371,6 +375,7 @@ local stageArgs = {
 	},
 	[3] = {
 		name = "Temp Procedural World",
+		voxelmap = "Temp Procedural World",
 		sheet = 8,
 		palette = 0,
 		voxelmapCullSideFlags = 0x20,	-- outdoors
@@ -380,6 +385,7 @@ local stageArgs = {
 	},
 	[4] = {
 		name = "Figaro Castle Library",
+		voxelmap = "Figaro Castle Library",
 		sheet = 8,
 		palette = 0,
 		exitBorderDestStageIndex = "World of Balance Cube Side 1",	-- Entrance's map
@@ -392,6 +398,7 @@ local stageArgs = {
 	},
 	[5] = {
 		name = "World of Balance Cube",
+		voxelmap = "World of Balance Cube",
 		sheet = 9,
 		palette = 1,
 		voxelmapCullSideFlags = 0x20,	-- outdoors
@@ -420,6 +427,7 @@ local stageArgs = {
 
 	[6] = {
 		name = "Narshe",
+		voxelmap = "Narshe",
 		sheet = 10,
 		palette = 2,
 		voxelmapCullSideFlags = 0x20,	-- outdoors
@@ -513,6 +521,7 @@ local stageArgs = {
 
 	[7] = {
 		name = "World of Balance Cube Side 1",
+		voxelmap = "World of Balance Cube Side 1",
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
@@ -577,6 +586,7 @@ local stageArgs = {
 	},
 	[8] = {
 		name = "World of Balance Cube Side 2",
+		voxelmap = "World of Balance Cube Side 2",
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
@@ -621,6 +631,7 @@ local stageArgs = {
 	},
 	[9] = {
 		name = "World of Balance Cube Side 3",
+		voxelmap = "World of Balance Cube Side 3",
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
@@ -656,6 +667,7 @@ local stageArgs = {
 	},
 	[10] = {
 		name = "World of Balance Cube Side 4",
+		voxelmap = "World of Balance Cube Side 4",
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
@@ -690,6 +702,7 @@ local stageArgs = {
 	},
 	[11] = {
 		name = "World of Balance Cube North Pole",
+		voxelmap = "World of Balance Cube North Pole",
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
@@ -726,6 +739,7 @@ local stageArgs = {
 	},
 	[12] = {
 		name = "World of Balance Cube South Pole",
+		voxelmap = "World of Balance Cube South Pole",
 		sheet = 29,
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
@@ -763,6 +777,7 @@ local stageArgs = {
 	},
 	[13] = {
 		name = "Narshe 2",
+		voxelmap = "Narshe 2",
 		sheet = 10,
 		palette = 2,
 		voxelmapCullSideFlags = 0x20,	-- outdoors
@@ -782,6 +797,7 @@ local stageArgs = {
 	},
 	[14] = {
 		name = "Narshe Weapon Shop",
+		voxelmap = "Narshe Weapon Shop",
 		sheet = 31,
 		palette = 25,	-- or 24?
 		exitBorderDestStageIndex = "Narshe",
@@ -799,6 +815,7 @@ local stageArgs = {
 	},
 	[15] = {
 		name = "Narshe Armor Shop",
+		voxelmap = "Narshe Armor Shop",
 		sheet = 31,
 		palette = 25,	-- or 24?
 		exitBorderDestStageIndex = "Narshe",
@@ -822,6 +839,7 @@ local stageArgs = {
 	},
 	[16] = {
 		name = "Narshe Item Shop",
+		voxelmap = "Narshe Item Shop",
 		sheet = 31,
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
@@ -839,6 +857,7 @@ local stageArgs = {
 	},
 	[17] = {
 		name = "Narshe Relic Shop",
+		voxelmap = "Narshe Relic Shop",
 		sheet = 31,
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
@@ -856,6 +875,7 @@ local stageArgs = {
 	},
 	[18] = {
 		name = "Narshe Inn",
+		voxelmap = "Narshe Inn",
 		sheet = 31,
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
@@ -873,6 +893,7 @@ local stageArgs = {
 	},
 	[19] = {
 		name = "Narshe Elder's House",
+		voxelmap = "Narshe Elder's House",
 		sheet = 31,
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
@@ -890,6 +911,7 @@ local stageArgs = {
 	},
 	[20] = {
 		name = "Narshe Treasure House",
+		voxelmap = "Narshe Treasure House",
 		sheet = 31,
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
@@ -907,6 +929,7 @@ local stageArgs = {
 	},
 	[21] = {
 		name = "Narshe Arvis' House",
+		voxelmap = "Narshe Arvis' House",
 		sheet = 31,
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
@@ -924,6 +947,7 @@ local stageArgs = {
 	},
 	[22] = {
 		name = "Narshe Old Man's House",
+		voxelmap = "Narshe Old Man's House",
 		sheet = 31,
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
@@ -941,6 +965,7 @@ local stageArgs = {
 	},
 	[23] = {
 		name = "Narshe Tutorial House",
+		voxelmap = "Narshe Tutorial House",
 		sheet = 31,
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
@@ -959,6 +984,7 @@ local stageArgs = {
 	},
 	[24] = {
 		name = 'Narshe Intro Cliff',
+		voxelmap = 'Narshe Intro Cliff',
 		sheet = 10,
 		palette = 2,
 		exitBorderDestStageIndex = "Narshe",
@@ -968,6 +994,7 @@ local stageArgs = {
 	},
 	[25] = {
 		name = "Narshe North Caves 1",
+		voxelmap = "Narshe North Caves 1",
 		sheet = 34,
 		palette = 27,
 		exitBorderDestStageIndex = "Narshe 2",
@@ -999,6 +1026,7 @@ local stageArgs = {
 	},
 	[26] = {
 		name = "Narshe Tritoch Cave",
+		voxelmap = "Narshe Tritoch Cave",
 		sheet = 34,
 		palette = 27,
 		exitBorderDestStageIndex = "Narshe North Caves 1",
@@ -1019,6 +1047,10 @@ local stageArgs = {
 		end,
 	},
 }
+for index,args in pairs(stageArgs) do
+	args.index = index
+	args.voxelmapIndex = voxelmapIndexForName![args.voxelmap]
+end
 stageIndexForName = table.map(stageArgs, |arg,i| (i, arg!.name))
 
 -- [[ remap since I can't remap sooner due to chicken-and-the-egg problem
@@ -1032,7 +1064,7 @@ Stage.exitBorderDestStageIndex = stageIndexForName![Stage.exitBorderDestStageInd
 
 loadStage = |index|do
 	if stages[index] then return stages[index] end
-	local args = table(stageArgs[index] or {}, {index=index}):setmetatable(nil)
+	local args = table(stageArgs[index])
 	-- take out 'onload' before passing to stage
 	local onload = args.onload
 	args.onload = nil

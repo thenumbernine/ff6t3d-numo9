@@ -78,8 +78,9 @@ Stage = class()
 
 Stage.init = |:, args| do
 	args ??= {}
-	self.index = args.index or 0	-- voxelmap id
-	local addr = blobaddr('voxelmap', self.index)
+	self.index = args!.index 	-- stage index, used for saving
+	self.voxelmapIndex = args.voxelmapIndex 	-- voxelmap index
+	local addr = blobaddr('voxelmap', self.voxelmapIndex)
 	self.size = vec3(peekl(addr),peekl(addr+4),peekl(addr+8)):map(|x| tonumber(x))
 	self.bbox = box3(vec3(0,0,0), self.size-1)	-- TODO this is only for floor()'d coordinates, not float ones
 	self.sheet = args.sheet or 8
@@ -98,11 +99,11 @@ end
 
 -- TODO defaults for oob blocks?
 Stage.getBlock = |:, x, y, z| do
-	local block = vget(self.index, x, y, z)
+	local block = vget(self.voxelmapIndex, x, y, z)
 
 	-- TODO subclass and put in that function
 	-- these are based on sheet 29 <-> for the world stages only
-	if self.index >= 7 and self.index <= 12 then
+	if self.voxelmapIndex >= 7 and self.voxelmapIndex <= 12 then
 		local tile = block & 0x3ff
 		-- forests:
 		if tile == 0xda
@@ -138,7 +139,7 @@ Stage.getBlock = |:, x, y, z| do
 			-- allow traversal into them so you can enter the stage
 			return 0xffffffff
 		end
-	elseif self.index == 6 then
+	elseif self.voxelmapIndex == 6 then
 		-- NARSHE
 		local tile = block & 0x3ff
 		-- door:
@@ -516,14 +517,14 @@ Stage.rotateVoxelsZ = |:, amount|do
 				local i2, j2 = size.x-1-j1, i1
 				local i3, j3 = size.x-1-j2, i2
 				local i4, j4 = size.x-1-j3, i3
-				local v1 = vget(self.index, i1, j1, k)
-				local v2 = vget(self.index, i2, j2, k)
-				local v3 = vget(self.index, i3, j3, k)
-				local v4 = vget(self.index, i4, j4, k)
-				vset(self.index, i1, j1, k, voxelRotate(v4, 2, amount))
-				vset(self.index, i2, j2, k, voxelRotate(v1, 2, amount))
-				vset(self.index, i3, j3, k, voxelRotate(v2, 2, amount))
-				vset(self.index, i4, j4, k, voxelRotate(v3, 2, amount))
+				local v1 = vget(self.voxelmapIndex, i1, j1, k)
+				local v2 = vget(self.voxelmapIndex, i2, j2, k)
+				local v3 = vget(self.voxelmapIndex, i3, j3, k)
+				local v4 = vget(self.voxelmapIndex, i4, j4, k)
+				vset(self.voxelmapIndex, i1, j1, k, voxelRotate(v4, 2, amount))
+				vset(self.voxelmapIndex, i2, j2, k, voxelRotate(v1, 2, amount))
+				vset(self.voxelmapIndex, i3, j3, k, voxelRotate(v2, 2, amount))
+				vset(self.voxelmapIndex, i4, j4, k, voxelRotate(v3, 2, amount))
 			end
 		end
 	end
@@ -538,14 +539,14 @@ Stage.rotateVoxelsX = |:, amount|do
 				local j2, k2 = size.y-1-k1, j1
 				local j3, k3 = size.y-1-k2, j2
 				local j4, k4 = size.y-1-k3, j3
-				local v1 = vget(self.index, i, j1, k1)
-				local v2 = vget(self.index, i, j2, k2)
-				local v3 = vget(self.index, i, j3, k3)
-				local v4 = vget(self.index, i, j4, k4)
-				vset(self.index, i, j1, k1, voxelRotate(v4, 0, amount))
-				vset(self.index, i, j2, k2, voxelRotate(v1, 0, amount))
-				vset(self.index, i, j3, k3, voxelRotate(v2, 0, amount))
-				vset(self.index, i, j4, k4, voxelRotate(v3, 0, amount))
+				local v1 = vget(self.voxelmapIndex, i, j1, k1)
+				local v2 = vget(self.voxelmapIndex, i, j2, k2)
+				local v3 = vget(self.voxelmapIndex, i, j3, k3)
+				local v4 = vget(self.voxelmapIndex, i, j4, k4)
+				vset(self.voxelmapIndex, i, j1, k1, voxelRotate(v4, 0, amount))
+				vset(self.voxelmapIndex, i, j2, k2, voxelRotate(v1, 0, amount))
+				vset(self.voxelmapIndex, i, j3, k3, voxelRotate(v2, 0, amount))
+				vset(self.voxelmapIndex, i, j4, k4, voxelRotate(v3, 0, amount))
 			end
 		end
 	end
@@ -743,7 +744,7 @@ Stage.onClientStepWorld = |:,leader| do
 	local cubeSideSize = 144
 	x = math.clamp(x, 0, cubeSideSize-1)
 	y = math.clamp(y, 0, cubeSideSize-1)
-	local worldSide = self.index - 7
+	local worldSide = self.voxelmapIndex - 7
 	local addr = blobaddr('data', 25) + ((x + cubeSideSize * (y + cubeSideSize * worldSide)) << 2)
 	local v = peekl(addr)
 
