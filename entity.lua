@@ -631,7 +631,7 @@ Entrance.touch = |:,who|do
 	if self.offsetDest then destPos += who.standPos - self.standPos end
 
 	local view = client.view
-	local newStage = loadStage(self.destStageIndex)
+	local newStage = loadStage(self.destStageIndex, client)
 	army:moveToStage(newStage, destPos)
 
 	if self.turnDirIndex then

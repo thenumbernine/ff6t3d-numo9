@@ -1792,13 +1792,13 @@ Client.update = |:|do
 	end
 
 	if not ent.battle
-	and stage.onExitBorder
+	and stage.onClientExitBorder
 	and (ent.standPos.x < 0
 		or ent.standPos.y < 0
 		or ent.standPos.x >= stage.size.x
 		or ent.standPos.y >= stage.size.y
 	) then
-		stage:onExitBorder(ent)
+		stage:onClientExitBorder(ent)
 	end
 
 	ent.lastpos:set(ent.pos:unpack())
@@ -1835,7 +1835,7 @@ Client.render = |:|do
 
 	Lights:beginFrame()
 	-- daytime?
-	if self.useSunlight then
+	if stage and self.useSunlight then
 		Lights:makeSunLight(stage.size)		-- TODO this looks bad
 	else
 --[[ light on main player only
@@ -1863,7 +1863,7 @@ Client.render = |:|do
 
 	poke(ramaddr'cullFace', useCullFace)
 
-	if not hideVoxelMap then
+	if stage and not hideVoxelMap then
 		poke(ramaddr'paletteBlobIndex', stage.palette)
 		voxelmap(stage.voxelmapIndex, stage.sheet)
 		poke(ramaddr'paletteBlobIndex', 0)
@@ -1871,47 +1871,49 @@ Client.render = |:|do
 
 	poke(ramaddr'cullFace', 0)
 
-	for _,ent in ipairs(stage.ents) do
-		ent:draw(self)
+	if stage then
+		for _,ent in ipairs(stage.ents) do
+			ent:draw(self)
 
-		-- [[ spotlight on any ent you have
-		if ent.army
-		and ent.army.client
-		and not self.useSunlight
-		then
-			if self.useTorch == 2 then
-				Lights.makeSpotLight(
-					-- pos
-					ent.pos.x - 2 * view.fwdx,
-					ent.pos.y - 2 * view.fwdy,
-					ent.pos.z + 2,
-					view.angle - 90,	-- yaw angle
-					-60,				-- pitch angle
-					60,					-- spotlight outer angle & frustum FOV angle
-					20					-- spotlight inner angle
-				)
-			elseif not self.useTorch then
-				-- nothing
-			else -- 1 or non-nil
-				-- [=[ cube sides
-				Lights.makePointLight(
-					-- pos
-					ent.pos.x - view.fwdx,
-					ent.pos.y - view.fwdy,
-					ent.pos.z + 1
-				)
-				--]=]
-				--[=[ tetrahedron sides
-				Lights.makePointLightTetrahedron(
-					-- pos
-					ent.pos.x - view.fwdx,
-					ent.pos.y - view.fwdy,
-					ent.pos.z + 1
-				)
-				--]=]
+			-- [[ spotlight on any ent you have
+			if ent.army
+			and ent.army.client
+			and not self.useSunlight
+			then
+				if self.useTorch == 2 then
+					Lights.makeSpotLight(
+						-- pos
+						ent.pos.x - 2 * view.fwdx,
+						ent.pos.y - 2 * view.fwdy,
+						ent.pos.z + 2,
+						view.angle - 90,	-- yaw angle
+						-60,				-- pitch angle
+						60,					-- spotlight outer angle & frustum FOV angle
+						20					-- spotlight inner angle
+					)
+				elseif not self.useTorch then
+					-- nothing
+				else -- 1 or non-nil
+					-- [=[ cube sides
+					Lights.makePointLight(
+						-- pos
+						ent.pos.x - view.fwdx,
+						ent.pos.y - view.fwdy,
+						ent.pos.z + 1
+					)
+					--]=]
+					--[=[ tetrahedron sides
+					Lights.makePointLightTetrahedron(
+						-- pos
+						ent.pos.x - view.fwdx,
+						ent.pos.y - view.fwdy,
+						ent.pos.z + 1
+					)
+					--]=]
+				end
 			end
+			--]]
 		end
-		--]]
 	end
 
 	self.drawThreads:update()
@@ -1921,8 +1923,10 @@ Client.render = |:|do
 	Lights:endFrame()
 
 
-	for _,particle in ipairs(stage.particles) do
-		particle:draw(view)
+	if stage then
+		for _,particle in ipairs(stage.particles) do
+			particle:draw(view)
+		end
 	end
 	-- particles will turn on blending, so turn it off here
 	blend(-1)
@@ -1931,9 +1935,11 @@ Client.render = |:|do
 	-- should we store battles in stage?
 	-- should we draw battle borders at all?
 	-- should we someday enforce battle borders?
-	for _,battle in ipairs(battles) do
-		if battle.stage == stage then
-			battle:drawBorder()
+	if stage then
+		for _,battle in ipairs(battles) do
+			if battle.stage == stage then
+				battle:drawBorder()
+			end
 		end
 	end
 

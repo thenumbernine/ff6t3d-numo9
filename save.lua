@@ -215,7 +215,7 @@ trace(tstamp(), 'readfields() end')
 		}
 		--]]
 
-		local stage = loadStage(o.stage)
+		local stage = loadStage(o.stage, self)
 
 		local entForIndex = {}
 		for i,srcent in ipairs(o.ents) do

@@ -285,10 +285,9 @@ update=||do
 					ents:remove(i)
 				end
 			end
-		end
 
-		-- TODO this per stage?
-		stage.particles:update()
+			stage.particles:update()
+		end
 
 		threads:update()
 	end
@@ -394,26 +393,27 @@ local stageArgs = {
 		palette = 22,
 		onClientStep = Stage.onClientStepWorld,
 		voxelmapCullSideFlags = 0x20,	-- outdoors
-		-- TODO all sides onExitBorder would be more concise if you had 2D<->3D mapping per-side somewhere ...
-		onExitBorder = |stage, ent|do	-- remap edges
+		-- TODO all sides onClientExitBorder would be more concise if you had 2D<->3D mapping per-side somewhere ...
+		onClientExitBorder = |stage, ent|do	-- remap edges
+			local client = ent!.army!.client
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 2"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 2"], client),
 					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 				)
 			elseif ent.standPos.x >= stage.size.x then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 4"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 4"], client),
 					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 				)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube North Pole"]),
+					loadStage(stageIndexForName!["World of Balance Cube North Pole"], client),
 					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 				)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube South Pole"]),
+					loadStage(stageIndexForName!["World of Balance Cube South Pole"], client),
 					vec3(0, math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0)
 				)
 				ent.army:turnView(-1)
@@ -462,26 +462,27 @@ local stageArgs = {
 		onload = |stage|do
 			scene.drawBackground = drawBackground_sky
 		end,
-		onExitBorder = |stage, ent|do	-- remap edges
+		onClientExitBorder = |stage, ent|do	-- remap edges
+			local client = ent!.army!.client
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 3"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 3"], client),
 					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 				)
 			elseif ent.standPos.x >= stage.size.x then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 1"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
 					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 				)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube North Pole"]),
+					loadStage(stageIndexForName!["World of Balance Cube North Pole"], client),
 					vec3(0, math.clamp(ent.standPos.x, 0, stage.size.x-1), 0)
 				)
 				ent.army:turnView(1)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube South Pole"]),
+					loadStage(stageIndexForName!["World of Balance Cube South Pole"], client),
 					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 				)
 				ent.army:turnView(2)
@@ -507,26 +508,27 @@ local stageArgs = {
 		onload = |stage|do
 			scene.drawBackground = drawBackground_sky
 		end,
-		onExitBorder = |stage, ent|do	-- remap edges
+		onClientExitBorder = |stage, ent|do	-- remap edges
+			local client = ent!.army!.client
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 4"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 4"], clietn),
 					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 				)
 			elseif ent.standPos.x >= stage.size.x then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 2"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 2"], client),
 					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 				)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube North Pole"]),
+					loadStage(stageIndexForName!["World of Balance Cube North Pole"], client),
 					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0, 0)
 				)
 				ent.army:turnView(2)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube South Pole"]),
+					loadStage(stageIndexForName!["World of Balance Cube South Pole"], client),
 					vec3(stage.size.x-1, math.clamp(ent.standPos.x, 0, stage.size.x-1), 0)
 				)
 				ent.army:turnView(1)
@@ -543,26 +545,27 @@ local stageArgs = {
 		onload = |stage|do
 			scene.drawBackground = drawBackground_sky
 		end,
-		onExitBorder = |stage, ent|do	-- remap edges
+		onClientExitBorder = |stage, ent|do	-- remap edges
+			local client = ent!.army!.client
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 1"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
 					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 				)
 			elseif ent.standPos.x >= stage.size.x then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 3"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 3"], client),
 					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 				)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube North Pole"]),
+					loadStage(stageIndexForName!["World of Balance Cube North Pole"], client),
 					vec3(stage.size.x-1, math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0)
 				)
 				ent.army:turnView(-1)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube South Pole"]),
+					loadStage(stageIndexForName!["World of Balance Cube South Pole"], client),
 					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
 				)
 			end
@@ -578,28 +581,29 @@ local stageArgs = {
 		onload = |stage|do
 			scene.drawBackground = drawBackground_sky
 		end,
-		onExitBorder = |stage, ent|do	-- remap edges
+		onClientExitBorder = |stage, ent|do	-- remap edges
+			local client = ent!.army!.client
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 2"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 2"], client),
 					vec3(math.clamp(ent.standPos.y, 0, stage.size.y-1), 0, 0)
 				)
 				ent.army:turnView(-1)
 			elseif ent.standPos.x >= stage.size.x then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 4"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 4"], client),
 					vec3(math.clamp(stage.size.y-1-ent.standPos.y, 0, stage.size.y-1), 0, 0)
 				)
 				ent.army:turnView(1)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 3"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 3"], client),
 					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0, 0)
 				)
 				ent.army:turnView(2)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 1"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
 					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
 				)
 			end
@@ -615,28 +619,29 @@ local stageArgs = {
 		onload = |stage|do
 			scene.drawBackground = drawBackground_sky
 		end,
-		onExitBorder = |stage, ent|do	-- remap edges
+		onClientExitBorder = |stage, ent|do	-- remap edges
+			local client = ent!.army!.client
 			if ent.standPos.x < 0 then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 1"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
 					vec3(math.clamp(stage.size.y-1-ent.standPos.y, 0, stage.size.y-1), stage.size.x-1, 0)
 				)
 				ent.army:turnView(1)
 			elseif ent.standPos.x >= stage.size.x then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 3"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 3"], client),
 					vec3(math.clamp(ent.standPos.y, 0, stage.size.y-1), stage.size.y-1, 0)
 				)
 				ent.army:turnView(-1)
 			elseif ent.standPos.y < 0 then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 4"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 4"], client),
 					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 				)
 				--ent.army:turnView(-1)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 2"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 2"], client),
 					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 				)
 				ent.army:turnView(2)
@@ -722,19 +727,20 @@ local stageArgs = {
 				destPos = vec3(26, 2, 0),
 			}
 		end,
-		onExitBorder = |stage, ent|do	-- remap edges
+		onClientExitBorder = |stage, ent|do	-- remap edges
+			local client = ent!.army!.client
 			if ent.standPos.x < 0
 			or ent.standPos.x >= stage.size.x
 			or ent.standPos.y < 0
 			then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 1"]),
+					loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
 					vec3(60, 34, 0)
 				)
 				ent.army:turnView(2)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["Narshe 2"]),
+					loadStage(stageIndexForName!["Narshe 2"], client),
 					vec3(10, 0, 1)
 				)
 			end
@@ -948,16 +954,6 @@ local stageArgs = {
 		end,
 	},
 	{
-		name = 'Narshe Intro Cliff - Intro',
-		voxelmap = 'Narshe Intro Cliff',
-		sheet = 10,
-		palette = 2,
-		exitBorderDestStageIndex = "Narshe",
-		exitBorderDestPos = vec3(38, 0, 1),
-		turnDirIndex = 2,
-		voxelmapCullSideFlags = 0x20,	-- outdoors voxelmap = render all sides (except bottom)
-	},
-	{
 		name = "Narshe North Caves 1",
 		voxelmap = "Narshe North Caves 1",
 		sheet = 34,
@@ -1015,11 +1011,23 @@ local stageArgs = {
 	-------------------------------- INTRO NARSHE --------------------------------
 
 	{
+		name = 'Narshe Intro Cliff - Intro',
+		voxelmap = 'Narshe Intro Cliff',
+		sheet = 10,
+		palette = 2,
+		exitBorderDestStageIndex = "Narshe",
+		exitBorderDestPos = vec3(38, 0, 1),
+		turnDirIndex = 2,
+		voxelmapCullSideFlags = 0x20,	-- outdoors voxelmap = render all sides (except bottom)
+		useSunlight = true,
+	},
+	{
 		name = "Narshe - Intro",
 		voxelmap = "Narshe",
 		sheet = 10,
 		palette = 2,
 		voxelmapCullSideFlags = 0x20,	-- outdoors
+		useSunlight = true,
 		onload = |stage|do
 			scene.drawBackground = drawBackground_sky
 
@@ -1064,7 +1072,8 @@ local stageArgs = {
 				end,
 			}
 		end,
-		onExitBorder = |stage, ent|do	-- remap edges
+		onClientExitBorder = |stage, ent|do	-- remap edges
+			local client = ent!.army!.client
 			if ent.standPos.x < 0
 			or ent.standPos.x >= stage.size.x
 			or ent.standPos.y < 0
@@ -1074,7 +1083,7 @@ local stageArgs = {
 				ent.standPos:set(ent.lastStandPos)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["Narshe 2 - Intro"]),
+					loadStage(stageIndexForName!["Narshe 2 - Intro"], client),
 					vec3(10, 0, 1)
 				)
 			end
@@ -1086,6 +1095,7 @@ local stageArgs = {
 		sheet = 10,
 		palette = 2,
 		voxelmapCullSideFlags = 0x20,	-- outdoors
+		useSunlight = true,
 		onload = |stage|do
 			scene.drawBackground = drawBackground_sky
 			Entrance{
@@ -1099,8 +1109,6 @@ local stageArgs = {
 				destPos = vec3(10, 3, 0),
 			}
 		end,
-		-- no exit border, right?
-		onExitBorder = |stage, ent| do end,	-- default exits to world so
 	},
 	{
 		name = "Narshe North Caves 1 - Intro",
@@ -1110,6 +1118,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe 2",
 		exitBorderDestPos = vec3(15, 28, 1),
 		voxelmapCullSideFlags = 0xff,	-- indoors
+		useSunlight = false,
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 
@@ -1132,9 +1141,10 @@ local stageArgs = {
 				destStageIndex = stageIndexForName!["Narshe Tritoch Cave - Intro"],
 				destPos = vec3(8, 1, 0),
 			}
+		
+			-- TODO where there's torch voxels,
+			-- insert PointLight's over them. 
 		end,
-		-- no exit border, right?
-		onExitBorder = |stage, ent| do end,	-- default exits to world so
 	},
 	{
 		name = "Narshe Tritoch Cave - Intro",
@@ -1144,6 +1154,7 @@ local stageArgs = {
 		exitBorderDestStageIndex = "Narshe North Caves 1 - Intro",
 		exitBorderDestPos = vec3(15, 32, 0),
 		voxelmapCullSideFlags = 0xff,	-- indoors
+		useSunlight = false,
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 
@@ -1157,8 +1168,6 @@ local stageArgs = {
 				destPos = vec3(14, 32, 0),
 			}
 		end,
-		-- no exit border, right?
-		onExitBorder = |stage, ent| do end,	-- default exits to world so
 	},
 
 	-------------------------------- WOB REST --------------------------------
@@ -1224,16 +1233,23 @@ for _,args in pairs(stageArgs) do
 end
 --]]
 
-loadStage = |index|do
+-- hmm, should loadStage be for server pre-client (as 'scene' has been designed so far?)
+-- but then we still want a separate 'onClientLoad' or whatever for assigning 'useSunlight' etc client properties ...
+loadStage = |index, client|do
 	if stages[index] then return stages[index] end
 	local args = table(stageArgs[index])
 	-- take out 'onload' before passing to stage
 	local onload = args.onload
 	args.onload = nil
-	stage = Stage(args)
+	local stage = Stage(args)
 
 	if args.voxelmapCullSideFlags then
 		poke(ramaddr'voxelmapCullSideFlags', args.voxelmapCullSideFlags)
+	end
+
+	-- lazy hack for now, if a client enters a stage then set its lighting stuff up
+	if client then
+		client.useSunlight = args.useSunlight ?? true	-- default to true? or only set if args has set?
 	end
 
 	onload?(stage)

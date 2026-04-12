@@ -90,7 +90,7 @@ Stage.init = |:, args| do
 	self.particles = Particles()
 
 	-- TODO just copy all args?
-	self.onExitBorder = args.onExitBorder
+	self.onClientExitBorder = args.onClientExitBorder
 	self.exitBorderDestStageIndex = args.exitBorderDestStageIndex
 	self.exitBorderDestPos = args.exitBorderDestPos
 	self.onExitTurnDirIndex = args.onExitTurnDirIndex
@@ -701,7 +701,10 @@ end
 --]==]
 
 
-Stage.onExitBorder = |:,ent| do
+Stage.onClientExitBorder = |:,ent| do
+	local army = ent!.army
+	local client = army!.client
+
 	if not (self.exitBorderDestStageIndex or self.exitBorderDestPos) then return end
 	if not (self.exitBorderDestStageIndex and self.exitBorderDestPos) then 
 trace('standPos', ent.standPos, "got one of exitBorderDestStageIndex or exitBorderDestPos but without both")
@@ -709,10 +712,9 @@ trace('standPos', ent.standPos, "got one of exitBorderDestStageIndex or exitBord
 	end
 
 trace('standPos', ent.standPos, 'leaving to world map')
-	local army = ent.army
 
 	army:moveToStage(
-		loadStage(self.exitBorderDestStageIndex),
+		loadStage(self.exitBorderDestStageIndex, client),
 		self.exitBorderDestPos
 	)
 
