@@ -498,6 +498,13 @@ Client.BattleWindow.refresh = |:|do
 					battle = client.army.battle,
 					ent = currentEnt,
 
+					-- subskill-selection cancel?
+					-- TODO not working...
+					cancel = ||do
+						self.runningSkill = false
+						self:refresh()
+					end,
+
 					-- comes from skill:onClick
 					doSkill = |args|do
 						-- ironically this is just forwarded anways so... its in the scope above us.

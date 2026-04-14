@@ -1112,6 +1112,18 @@ local stageArgs = {
 				destStageIndex = stageIndexForName!["Narshe North Caves 1 - Intro"],
 				destPos = vec3(10, 3, 0),
 			}
+
+			TouchTrigger{
+				stage = stage,
+				pos = vec3(13, 16, 1),
+				size = vec3(3, 1, 3),
+				once = true,
+				onPlayerTouch = |triggerEnt, playerEnt|do
+					local client = playerEnt!.army!.client
+					playerFightRandomPlacement(client, 'Guard', 'Guard', 'Vomammoth', 'Vomammoth')
+				end,
+			}
+
 		end,
 	},
 	{
@@ -1123,6 +1135,33 @@ local stageArgs = {
 		exitBorderDestPos = vec3(15, 28, 1),
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		useSunlight = false,
+
+		onClientStep = |:, playerEnt|do
+			local battleGroupIndex = 57 -- aka in ff6.lua 'monsterRandomBattles[0x39]'
+			-- that has uint16[4],
+			-- and the lower 10 bits are the formation #
+			-- into formations[]
+			-- which has .monster1 thru .monster6
+			-- TODO rip those blobs and use them here
+			-- and then support battle-groups and batlte-formations
+			-- until then ...
+			local army = playerEnt!.army
+			local client = army!.client
+			-- encounter rate is based on tile properties (rarely ... but it is at least in the first Narshe & Figaro zones ...)
+			-- and on whether you have charm bangle equipped.
+			client.worldEncounterStepCounter += 192 * army:getEncounterRate()
+			local r = math.random(0,255)
+			if r >= (client.worldEncounterStepCounter >> 8) then return end
+			client.worldEncounterStepCounter = 0
+
+
+			if math.random() < .5 then
+				playerFightRandomPlacement(client, 'Were-Rat', 'Were-Rat', 'Were-Rat')
+			else
+				playerFightRandomPlacement(client, 'Were-Rat', 'Repo Man')
+			end
+		end,
+
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 
@@ -1172,6 +1211,21 @@ local stageArgs = {
 				destStageIndex = stageIndexForName!["Narshe North Caves 1 - Intro"],
 				destPos = vec3(14, 32, 0),
 			}
+
+			TouchTrigger{
+				stage = stage,
+				pos = vec3(8, 2, 0),
+				size = vec3(3, 1, 2),
+				once = true,
+				onPlayerTouch = |triggerEnt, playerEnt|do
+					local client = playerEnt!.army!.client
+					playerFightRandomPlacement(client, 'Whelk', 'Whelk Head')
+				end,
+			}
+
+
+			-- TODO put Tritoch up there too, doing nothing
+
 
 			-- where there's torch voxels,
 			-- insert PointLight's over them.

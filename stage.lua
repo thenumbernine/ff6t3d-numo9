@@ -262,7 +262,12 @@ end
 -- TODO also build walk/jump map?  for battle move pathfinding later
 Stage.buildCanStands=|:|do
 	local canStands = table()
-	for k=0,self.size.z-1 do
+	local zmax = self.size.z
+	if 0 ~= peek(ramaddr'voxelmapCullSideFlags') & 0x10 then
+		-- occlude top side ...
+		zmax -= 1
+	end
+	for k=0,zmax-1 do
 		for j=0,self.size.y-1 do
 			for i=0,self.size.x-1 do
 				local b = self:getBlock(i,j,k)
