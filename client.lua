@@ -575,9 +575,13 @@ trace('Skill subskill', args.subskill?.name)
 		}
 	end
 
-	addSkill(skills.Fight)
+	if currentEnt.magitech then
+		addSkill(skills.MagiTech)
+	else
+		addSkill(skills.Fight)
+	end
 
-	-- shoudl everyone get Item?
+	-- should everyone get Item?
 	addSkill(skills.Item)
 
 	for _,skill in ipairs(battle:entGetPotentialActions(currentEnt)) do
@@ -690,7 +694,7 @@ end
 
 
 -- expects input to be integer'd
-hiliteTileSurface = |x,y,z, color| do
+hiliteTileSurface = |stage, x,y,z, color| do
 	color = color or colors.white
 	local a,b,c,d = stage:getBlockSurfacePlane(x,y,z)
 	if not a then
@@ -752,18 +756,20 @@ TileWindow.init = |:,args|do
 	self?:onMove()
 end
 TileWindow.update = |:|do
-	if self.client:btnp'a' then
+	local client = self.client
+	if client:btnp'a' then
 		self?:chooseTile()
 		return true
 	end
-	if self.client:btnp'b' then
+	if client:btnp'b' then
 		self:cancel()
 		return true
 	end
+	local stage = client:getStage()
 	for _,dirname in ipairs{'up', 'down', 'left', 'right'} do
-		if self.client:btnp(dirname) then
+		if client:btnp(dirname) then
 
-			local view = self.client.view
+			local view = client.view
 			local dirIndex = (dirIndexForName[dirname] + math.round(view.destAngle / 90) - 1) & 3
 			self.cursorPos += dirForIndex![dirIndex]
 			if self.cursorPos.x >= 0
@@ -803,7 +809,7 @@ end
 TileWindow.draw3D = |:|do
 	--if (time() * 10) % 2 >= 1 then return end
 	local x,y,z = self.cursorPos:unpack()
-	hiliteTileSurface(x,y,z, colors.red)
+	hiliteTileSurface(self.client:getStage(), x,y,z, colors.red)
 end
 
 
@@ -936,7 +942,7 @@ TileWithOptionsWindow.draw3D = |:|do
 	-- show selected tiles
 	blend(1)	-- average
 	for _,tile in ipairs(self.tiles) do
-		hiliteTileSurface(tile.pos:unpack())
+		hiliteTileSurface(self.client:getStage(), tile.pos:unpack())
 	end
 	blend(-1)
 end
@@ -1499,9 +1505,7 @@ end
 Client.InspectTileWindow.onMove = |:| do
 	local client = self.client
 
-	-- TODO do we ever want the client on a stage that its lead ent isn't on?
-	local stage = (client.army.currentEnt or client.army.leader).stage
-
+	local stage = client:getStage()
 	local ents = stage:entsAtPos(self.cursorPos:unpack())
 	if #ents > 0 then
 		local ent = ents[math.floor(time() % #ents) + 1]
@@ -1832,6 +1836,9 @@ Client.update = |:|do
 	ent.lastpos:set(ent.pos:unpack())
 end
 
+-- TODO do we ever want the client on a stage that its lead ent isn't on?
+Client.getStage = |:| self.army.leader.stage
+
 Client.render = |:|do
 	local view = self.view
 
@@ -1855,7 +1862,7 @@ Client.render = |:|do
 	cls(nil, true)
 
 	local clientEnt = self.army.currentEnt or self.army.leader
-	local stage = clientEnt and clientEnt.stage or scene.stage	-- TODO client.stage?
+	local stage = clientEnt and clientEnt.stage or scene.stage	-- TODO make this :getStage()
 	if clientEnt then
 		view.destCenter:set(clientEnt.pos)
 	end
@@ -1994,7 +2001,7 @@ Client.render = |:|do
 				--for z = math.max(0, cz - radius), math.min(cz + radius, stage.size.z-1) do
 				for z = 0,stage.size.z-1 do
 					if stage:canStand(x,y,z) then
-						hiliteTileSurface(x,y,z)
+						hiliteTileSurface(self.client:getStage(), x,y,z)
 					end
 				end
 			end
@@ -2007,7 +2014,7 @@ Client.render = |:|do
 	if leader then
 		pokew(ramaddr'blendColor', 0xffff)
 		blend(1)
-		hiliteTileSurface(leader.standPos.x, leader.standPos.y, leader.standPos.z, colors.red)
+		hiliteTileSurface(self.client:getStage(), leader.standPos.x, leader.standPos.y, leader.standPos.z, colors.red)
 		blend(-1)
 	end
 --]]

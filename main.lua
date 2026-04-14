@@ -1038,6 +1038,7 @@ local stageArgs = {
 				size = vec3(3, 1, 2),
 				once = true,
 				onPlayerTouch = |triggerEnt,playerEnt|do
+					local client = playerEnt!.army!.client
 					playerFightRandomPlacement(client, 'Guard', 'Guard')	-- TODO use formation #? meh.
 				end,
 			}
@@ -1048,6 +1049,7 @@ local stageArgs = {
 				size = vec3(1, 2, 2),
 				once = true,
 				onPlayerTouch = |triggerEnt,playerEnt|do
+					local client = playerEnt!.army!.client
 					playerFightRandomPlacement(client, 'Lobo')
 				end,
 			}
@@ -1058,6 +1060,7 @@ local stageArgs = {
 				size = vec3(3, 3, 2),
 				once = true,
 				onPlayerTouch = |triggerEnt, playerEnt|do
+					local client = playerEnt!.army!.client
 					playerFightRandomPlacement(client, 'Lobo', 'Lobo')
 				end,
 			}
@@ -1068,6 +1071,7 @@ local stageArgs = {
 				size = vec3(3, 1, 2),
 				once = true,
 				onPlayerTouch = |triggerEnt, playerEnt|do
+					local client = playerEnt!.army!.client
 					playerFightRandomPlacement(client, 'Guard', 'Lobo', 'Lobo')
 				end,
 			}
@@ -1144,25 +1148,7 @@ local stageArgs = {
 
 			-- where there's torch voxels,
 			-- insert PointLight's over them.
-			for k=0,stage.size.z-1 do
-				for j=0,stage.size.y-1 do
-					for i=0,stage.size.x-1 do
-						local b = vget(stage.voxelmapIndex, i,j,k)
-						if b == 0x50000b6c then
-							-- then insert light
-							PointLight{
-								stage = stage,
-								pos = vec3(i,j,k) + .5,
-								ambient = {0, 0, 0}, --{1, .7, .2},
-								diffuse = {1, .7, .5},
-								diffuseNoise = {.5, 1},	-- noise range.
-								specular = {1, 1, 1, 5},
-								distAtten = {.7, 0, .05},
-							}
-						end
-					end
-				end
-			end
+			stage:addLightsFor(|voxelIndex| voxelIndex == 0x50000b6c)
 		end,
 	},
 	{
@@ -1190,26 +1176,7 @@ local stageArgs = {
 			-- where there's torch voxels,
 			-- insert PointLight's over them.
 			-- TODO same as above, make it its own function
-			for k=0,stage.size.z-1 do
-				for j=0,stage.size.y-1 do
-					for i=0,stage.size.x-1 do
-						local b = vget(stage.voxelmapIndex, i,j,k)
-						if b == 0x50000b6c then
-							-- then insert light
-							PointLight{
-								stage = stage,
-								pos = vec3(i,j,k) + .5,
-								ambient = {0, 0, 0}, --{1, .7, .2},
-								diffuse = {1, .7, .5},
-								diffuseNoise = {.5, 1},	-- noise range.
-								specular = {1, 1, 1, 5},
-								distAtten = {.7, 0, .05},
-							}
-						end
-					end
-				end
-			end
-
+			stage:addLightsFor(|voxelIndex| voxelIndex == 0x50000b6c)
 		end,
 	},
 

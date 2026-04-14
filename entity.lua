@@ -300,7 +300,7 @@ if self.showTiles then
 	--blend(5)	-- average with constant color
 	for _,tile in ipairs(self.showTiles) do
 		local x,y,z = tile:unpack()
-		hiliteTileSurface(x,y,z)
+		hiliteTileSurface(client.stage, x,y,z)
 	end
 	blend(-1)
 end

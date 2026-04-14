@@ -909,3 +909,25 @@ playerFightRandomPlacement = |
 	leader:checkForBattleByProximity(5)
 	--]]
 end
+
+Stage.addLightsFor = |:, cb|do
+	for k=0,self.size.z-1 do
+		for j=0,self.size.y-1 do
+			for i=0,self.size.x-1 do
+				local b = vget(self.voxelmapIndex, i, j, k)
+				if cb(b, i, j, k) then
+					-- then insert light
+					PointLight{
+						stage = self,
+						pos = vec3(i,j,k) + .5,
+						ambient = {0, 0, 0}, --{1, .7, .2},
+						diffuse = {1, .7, .5},
+						diffuseNoise = {.5, 1},	-- noise range.
+						specular = {1, 1, 1, 5},
+						distAtten = {.7, 0, .05},
+					}
+				end
+			end
+		end
+	end
+end
