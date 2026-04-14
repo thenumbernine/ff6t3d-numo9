@@ -706,9 +706,9 @@ Stage.onClientExitBorder = |:,ent| do
 	local client = army!.client
 
 	if not (self.exitBorderDestStageIndex or self.exitBorderDestPos) then return end
-	if not (self.exitBorderDestStageIndex and self.exitBorderDestPos) then 
+	if not (self.exitBorderDestStageIndex and self.exitBorderDestPos) then
 trace('standPos', ent.standPos, "got one of exitBorderDestStageIndex or exitBorderDestPos but without both")
-		return 
+		return
 	end
 
 trace('standPos', ent.standPos, 'leaving to world map')

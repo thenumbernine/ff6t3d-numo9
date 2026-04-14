@@ -1142,8 +1142,27 @@ local stageArgs = {
 				destPos = vec3(8, 1, 0),
 			}
 
-			-- TODO where there's torch voxels,
+			-- where there's torch voxels,
 			-- insert PointLight's over them.
+			for k=0,stage.size.z-1 do
+				for j=0,stage.size.y-1 do
+					for i=0,stage.size.x-1 do
+						local b = vget(stage.voxelmapIndex, i,j,k)
+						if b == 0x50000b6c then
+							-- then insert light
+							PointLight{
+								stage = stage,
+								pos = vec3(i,j,k) + .5,
+								ambient = {0, 0, 0}, --{1, .7, .2},
+								diffuse = {1, .7, .5},
+								diffuseNoise = {.5, 1},	-- noise range.
+								specular = {1, 1, 1, 5},
+								distAtten = {.7, 0, .05},
+							}
+						end
+					end
+				end
+			end
 		end,
 	},
 	{
@@ -1167,6 +1186,30 @@ local stageArgs = {
 				destStageIndex = stageIndexForName!["Narshe North Caves 1 - Intro"],
 				destPos = vec3(14, 32, 0),
 			}
+
+			-- where there's torch voxels,
+			-- insert PointLight's over them.
+			-- TODO same as above, make it its own function
+			for k=0,stage.size.z-1 do
+				for j=0,stage.size.y-1 do
+					for i=0,stage.size.x-1 do
+						local b = vget(stage.voxelmapIndex, i,j,k)
+						if b == 0x50000b6c then
+							-- then insert light
+							PointLight{
+								stage = stage,
+								pos = vec3(i,j,k) + .5,
+								ambient = {0, 0, 0}, --{1, .7, .2},
+								diffuse = {1, .7, .5},
+								diffuseNoise = {.5, 1},	-- noise range.
+								specular = {1, 1, 1, 5},
+								distAtten = {.7, 0, .05},
+							}
+						end
+					end
+				end
+			end
+
 		end,
 	},
 
