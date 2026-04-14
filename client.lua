@@ -121,7 +121,8 @@ Window.init = |:,args|do
 	self.cancel = args.cancel
 	self.transparent = args.transparent
 	self.hidden = args.hidden
-	self.noInteraction = args.noInteraction
+	self.noInteraction = args.noInteraction	-- hides >, disables arrow input
+	self.hideCursor = args.hideCursor		-- hides > only
 	self:refreshBorder()
 	self:setLines(args.lines or {})
 
@@ -251,7 +252,7 @@ Window.draw = |:|do
 		end
 		local lhs
 		local sel = line == self.selectableLines[self.currentLine]
-		if not self.noInteraction and sel then
+		if not (self.noInteraction or self.hideCursor) and sel then
 			text('>', cursor.x * 8, cursor.y * 8, colors.white, colors.clear)
 		end
 		local x, y = (cursor.x + 1) * 8, cursor.y * 8
@@ -813,15 +814,52 @@ text = text to display
 --]]
 Client.dialog = |:, text| do
 
+	-- wait for user to press
+	local done
+	local win = Window{
+		client = self,
+		hideCursor = true,
+		lines = {},
+		ok = |:|do
+			-- TODO ok to skip to full window
+			done = true
+		end,
+		cancel = |:|do
+			-- same as ok? 
+			done = true
+		end,
+	}
+
 	-- auto wrap long lines?
 	local maxline = ui.size.x-4	-- 2 border on either side
 	local wrappedlines = table()
+	local addWrappedLine = |line|do
+		local frameDelayPerChar = 1			-- greater = slower, 1 = fastest
+		local charsToAdvancePerDelay = 1	-- greater = faster, 1 = slowest
+		local flip = ||do
+			if done then return end
+			for k=1,frameDelayPerChar do
+				yield()
+				if done then return end
+			end
+		end
+
+		local i = #wrappedlines+1
+		for j=1,#line-1,charsToAdvancePerDelay do
+			wrappedlines[i] = line:sub(1,j)
+			win:setLines(wrappedlines)
+			flip()
+			if done then break end
+		end
+		wrappedlines[i] = line
+		win:setLines(wrappedlines)
+	end
 	local lines = string.split(text, '\n')
 	local lineno = 1
 	while lineno <= #lines do
 		local line = lines[lineno]
 		if #line <= maxline then
-			wrappedlines:insert(line)
+			addWrappedLine(line)
 		else
 			local words = string.split(line, ' ')
 			local newline
@@ -830,24 +868,14 @@ Client.dialog = |:, text| do
 				nextline:insert(1, words:remove())
 				newline = words:concat' '
 			until #words == 1 or #newline <= maxline
-			wrappedlines:insert(newline)
 			lines:insert(lineno+1, nextline:concat' ')
+
+			addWrappedLine(newline)
 		end
 		lineno += 1
 	end
 
-	-- wait for user to press
-	local done
-	local win = Window{
-		client = self,
-		lines = wrappedlines,
-		ok = |:|do
-			done = true
-		end,
-		cancel = |:|do
-			done = true
-		end,
-	}
+	win:setLines(wrappedlines)
 	while not done do
 		yield()
 	end
