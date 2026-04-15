@@ -1219,7 +1219,7 @@ local stageArgs = {
 				once = true,
 				onPlayerTouch = |triggerEnt, playerEnt|do
 					local client = playerEnt!.army!.client
-					playerFightRandomPlacement(client, 'Whelk', 'Whelk Head')
+					playerFightRandomPlacement(client, 'Whelk', 'Head')
 				end,
 			}
 
