@@ -182,14 +182,14 @@ Skill.onClick = |:, args| do
 						-- we can assert this if disabled blocks it
 						if not entry.canUse then return end
 
-						-- does .cancel even ever exist?
-						args = table(args):setmetatable(nil)
-						local cancel = args.cancel
-						args.cancel = |...| do
+						local subargs = table(args):setmetatable(nil)
+						local cancel = subargs.cancel
+						subargs.cancel = |...| do
 							chooseWin:close()
+							cancel?()
 						end
-						args.subskill = entry.subskill
-						args:doSkill()
+						subargs.subskill = entry.subskill
+						subargs:doSkill()
 						chooseWin:close()
 					end,
 				})

@@ -513,7 +513,6 @@ Client.BattleWindow.refresh = |:|do
 						args.cancel = nil
 						args.ent = currentEnt
 						args.skill = skill	-- why isnt this saved?
-trace('Skill subskill', args.subskill?.name)
 
 						-- HERE clientBattleCurrentEntCalcActionRangeTiles
 						-- TODO pass it subskill, prompt client to choose that from a list if its availabe.
