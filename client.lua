@@ -583,15 +583,16 @@ Client.BattleWindow.refresh = |:|do
 
 	if currentEnt.magitech then
 		addSkill(skills.MagiTech)
+		addSkill(skills.Item)
 	else
 		addSkill(skills.Fight)
-	end
 
-	-- should everyone get Item?
-	addSkill(skills.Item)
+		-- should everyone get Item?
+		addSkill(skills.Item)
 
-	for _,skill in ipairs(battle:entGetPotentialActions(currentEnt)) do
-		addSkill(skill)
+		for _,skill in ipairs(battle:entGetPotentialActions(currentEnt)) do
+			addSkill(skill)
+		end
 	end
 
 --[[ TODO pick up ... move-find ... always enabled?

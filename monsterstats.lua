@@ -9,6 +9,17 @@ local monsterNameBlobAddr = blobaddr('data', blobIndex.monsterNames)
 local monsterAttackNameBlobAddr = blobaddr('data', blobIndex.monsterAttackNames)
 local morphSetBlobAddr = blobaddr('data', blobIndex.monsterMetamorphSets)
 
+local numMonsterBattleFormations = 0x240
+local monsterBattleFormationAddr = blobaddr('data', blobIndex.monsterBattleFormations)
+assert.eq(blobsize('data', blobIndex.monsterBattleFormations), numMonsterBattleFormations * 0xf)
+
+local monsterBattleFormation2Addr = blobaddr('data', blobIndex.monsterBattleFormation2s)
+local monsterBattleFormationMPGivenAddr = blobaddr('data', blobIndex.monsterBattleFormationMPGiven)
+
+local monsterRandomBattleAddr = blobaddr('data', blobIndex.monsterRandomBattles)
+assert.eq(blobsize('data', blobIndex.monsterRandomBattles), 0x100 * 4 * 2)	-- uint16_t[4]
+
+
 -- monster-sheet-info.lua:
 
 -- maps from 1-based monsterstats.lua index to unique monster index below (first of the same image)
@@ -319,5 +330,35 @@ applyNamedFields(monsterStats)
 -- no longer needed outside the scope of this file:
 monsterSheetInfoIndex = nil
 monsterSheetInfo = nil
+
+
+-- accepts randomBattleIndex, 0-0xff
+-- returns list of monsterStats
+getMonsterRandomBattle = |randomBattleIndex|do
+	-- odds of each are 5:5:5:1
+	local groupIndex = math.floor(math.random(0,15) / 5)
+	local formationEntry = peekw(monsterRandomBattleAddr + (randomBattleIndex << 3) + (groupIndex << 1))
+	local formationIndex = 0x7fff & formationEntry
+	local chooseFromNextFour = 0 ~= 0x8000 & formationEntry
+	-- TODO don't use names, use indexes
+	local stats = table()
+	if formationIndex >= numMonsterBattleFormations then
+print'formationIndex is OOB'
+	else
+		-- TODO what if OOB?
+		local addr = monsterBattleFormationAddr + 0xf * formationIndex
+		-- now pick monster info out of the formation_t ...
+		for k=0,5 do
+			local active = 0 ~= peek(addr + 1) & (1 << k)
+			if active then
+				local monsterIndex = peek(addr + 2 + k)
+					| (((peek(addr + 0xe) >> k) & 1) << 8)
+				local s = monsterStats[1+monsterIndex]
+				stats:insert(s)
+			end
+		end
+	end
+	return stats
+end
 
 end	-- file scope block

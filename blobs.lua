@@ -31,6 +31,11 @@ blobNames = {
 	'battleAnimScripts',	-- 24
 
 	'worldTilePropLayout',	-- 25
+
+	'monsterBattleFormations',		-- 26
+	'monsterBattleFormation2s',
+	'monsterBattleFormationMPGiven',
+	'monsterRandomBattles',			-- 29
 }
 blobIndex = table.map(blobNames, |name,i| (i,name)):setmetatable(nil)
 

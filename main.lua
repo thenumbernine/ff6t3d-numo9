@@ -1154,12 +1154,10 @@ local stageArgs = {
 			if r >= (client.worldEncounterStepCounter >> 8) then return end
 			client.worldEncounterStepCounter = 0
 
+			-- pick from monsterRandomBattles[0x39]
+			local monsterStats = getMonsterRandomBattle(0x39)
 
-			if math.random() < .5 then
-				playerFightRandomPlacement(client, 'Were-Rat', 'Were-Rat', 'Were-Rat')
-			else
-				playerFightRandomPlacement(client, 'Were-Rat', 'Repo Man')
-			end
+			playerFightRandomPlacement(client, monsterStats:mapi(|s| s.name):unpack())
 		end,
 
 		onload = |stage|do
