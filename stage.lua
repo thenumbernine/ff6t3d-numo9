@@ -873,11 +873,14 @@ playerFightRandomPlacement = |
 	local s = ''
 	local sep = ''
 	for j=1,select('#', ...) do
-		local monsterIndex = select(j, ...)	-- 1-based integer or name
+		local stat = select(j, ...)
+		if type(stat) ~= 'table' then
+			stat = monsterStats![stat]
+		end
 		-- add this monster
 		local e = Monster(
 			table(
-				monsterStats[monsterIndex],
+				stat,
 				{
 					stage = stage,
 					standPos = stage.canStands:filteri(|canStand|

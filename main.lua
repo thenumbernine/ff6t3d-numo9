@@ -1137,7 +1137,6 @@ local stageArgs = {
 		useSunlight = false,
 
 		onClientStep = |:, playerEnt|do
-			local battleGroupIndex = 57 -- aka in ff6.lua 'monsterRandomBattles[0x39]'
 			-- that has uint16[4],
 			-- and the lower 10 bits are the formation #
 			-- into formations[]
@@ -1155,9 +1154,7 @@ local stageArgs = {
 			client.worldEncounterStepCounter = 0
 
 			-- pick from monsterRandomBattles[0x39]
-			local monsterStats = getMonsterRandomBattle(0x39)
-
-			playerFightRandomPlacement(client, monsterStats:mapi(|s| s.name):unpack())
+			playerFightRandomPlacement(client, getMonsterRandomBattle(0x39):unpack())
 		end,
 
 		onload = |stage|do
