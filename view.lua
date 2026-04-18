@@ -3,8 +3,12 @@ View=class()
 View.init=|:|do
 	self.zNear = 1
 	self.zFar = 1000
-	self.dist = 5
-	self.alt = 7
+
+	--self.dist = 5
+	--self.alt = 7
+	self.zoomed = false
+	self.zoomScale = 1	-- from 0=zoomed to 1=unzoomed
+
 	-- don't use 45 because its perfectly aligned with our 1:1 slopes....
 	self.tiltUpAngle = 50
 	self.angle = 90
@@ -29,11 +33,16 @@ View.setup=|:|do
 	local screenWidth, screenHeight = getScreenSize()
 	local ar = screenWidth / screenHeight
 
+	-- do convergence here, means you should call setup() reguarly, i.e. once per frame
+	self.zoomScale += ((self.zoomed and 0 or 1) - self.zoomScale) * .1
+	local dist = math.mix(5/3, 5, self.zoomScale)
+	local alt = math.mix(7/3, 7, self.zoomScale)
+
 	self.fwdx = math.cos(math.rad(self.angle))
 	self.fwdy = math.sin(math.rad(self.angle))
-	local viewX = self.center.x - self.dist * self.fwdx
-	local viewY = self.center.y - self.dist * self.fwdy
-	local viewZ = self.center.z + self.alt
+	local viewX = self.center.x - dist * self.fwdx
+	local viewY = self.center.y - dist * self.fwdy
+	local viewZ = self.center.z + alt
 	matident()
 	matident(1)
 	matident(2)
@@ -46,7 +55,7 @@ View.setup=|:|do
 		self.zNear,
 		self.zFar
 	)
-	
+
 	-- view transform
 	-- TODO why isn't this inverse of the billboard functions? are they right?
 	-- TODO why -90 / +90?

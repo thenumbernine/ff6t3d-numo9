@@ -311,6 +311,11 @@ end
 	matpush()
 	mattrans(x, y, z)
 
+	do
+		local spriteZoomScale = math.mix(1/3, 1, view.zoomScale)
+		matscale(spriteZoomScale, spriteZoomScale, spriteZoomScale)
+	end
+
 	-- draw blinking square under battle active entity
 	-- TODO do this elsewhere too?
 	if self.battle then
@@ -467,6 +472,11 @@ TextObj.draw = |:, client|do
 
 	matpush()
 	mattrans(x, y, z)
+
+	do
+		local spriteZoomScale = math.mix(1/3, 1, view.zoomScale)
+		matscale(spriteZoomScale, spriteZoomScale, spriteZoomScale)
+	end
 
 	-- align to camera
 	matrot(math.rad(view.angle + 90), 0, 0, 1)

@@ -660,6 +660,12 @@ Client.BattleWindow.refresh = |:|do
 						-- maybe lightmap rendering isnt using model matrix?
 						matpush()
 						mattrans(currentEnt.pos:unpack())
+
+						do
+							local spriteZoomScale = math.mix(1/3, 1, view.zoomScale)
+							matscale(spriteZoomScale, spriteZoomScale, spriteZoomScale)
+						end
+
 						matrot(math.rad(90 * currentEnt.dirIndex), 0, 0, 1)
 						mattrans(0, -.25, 2)
 						matscale(1/8, 1/8, 1/8)
@@ -686,6 +692,12 @@ Client.BattleWindow.refresh = |:|do
 			client = client,
 			cursorPos = self.army.leader.standPos,
 		},
+	}
+	lines:insert{
+		text = 'Zoom',
+		onSelect = || do
+			client.view.zoomed = not client.view.zoomed
+		end,
 	}
 	self:setLines(lines)
 end
@@ -1553,6 +1565,12 @@ Client.MapOptionsWindow.init = |:,args|do
 			text = 'Save',
 			onSelect = || do
 				client:save()
+			end,
+		},
+		{
+			text = 'Zoom',
+			onSelect = || do
+				client.view.zoomed = not client.view.zoomed
 			end,
 		},
 		{
