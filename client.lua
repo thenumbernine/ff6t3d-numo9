@@ -421,6 +421,7 @@ Client.BattleWindow.init = |:, args| do
 end
 Client.BattleWindow.refresh = |:|do
 	local client = self.client
+	local view = client.view
 	local army = client.army
 	local currentEnt = army.currentEnt or army.leader	-- TODO on army init this is called when currentEnt doesn't yet exist
 	local stage = currentEnt.stage
@@ -632,14 +633,14 @@ Client.BattleWindow.refresh = |:|do
 						-- I AM ALREADY STICKING WITH THAT Y-DOWN CONVENTION
 						for dirIndex=0,3 do
 							if client:btnp(dirIndex) then
-								currentEnt.dirIndex = (dirIndex + math.round(client.view.destAngle / 90) - 1) & 3
+								currentEnt.dirIndex = (dirIndex + math.round(view.destAngle / 90) - 1) & 3
 							end
 						end
 						--]]
 						-- [[
 						for dirIndex=0,3 do
 							if client:btnp(dirNameForIndex[dirIndex]) then
-								currentEnt.dirIndex = (dirIndex + math.round(client.view.destAngle / 90) - 1) & 3
+								currentEnt.dirIndex = (dirIndex + math.round(view.destAngle / 90) - 1) & 3
 							end
 						end
 						--]]
@@ -692,7 +693,7 @@ Client.BattleWindow.refresh = |:|do
 	lines:insert{
 		text = 'Zoom',
 		onSelect = || do
-			client.view.zoomed = not client.view.zoomed
+			view.zoomed = not view.zoomed
 		end,
 	}
 	self:setLines(lines)
@@ -846,7 +847,7 @@ Client.dialog = |:, text| do
 			done = true
 		end,
 		cancel = |:|do
-			-- same as ok? 
+			-- same as ok?
 			done = true
 		end,
 	}
@@ -1063,7 +1064,9 @@ BattleMoveWindow.onPickTile = |:, tile| do
 		local result = client:prompt{'Ok', 'Cancel'}
 		if result == 'Ok' then
 			ent.movesLeft = 0
-		elseif result == 'Cancel' then
+		elseif result == 'Cancel'
+		or result == nil	-- cancel-button will produce nil result
+		then
 			ent:setStandPos(ent.turnStartPos:unpack())
 			ent.movesLeft = ent:stat'move'
 		end

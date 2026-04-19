@@ -1003,7 +1003,7 @@ Battle.castSpell = |:,caster, tile, spell|do
 		local targetUnit
 		if tileOrUnit == 'unit' then
 			if #unitsOnTile > 1 then
-				local _, unitIndex= caster.army.client:prompt(
+				local _, unitIndex = caster.army.client:prompt(
 					-- TODO serialize choice better
 					unitsOnTile:mapi(|unit| tostring(unit)),
 					'Which Unit?')
@@ -1142,7 +1142,9 @@ trace('spell cost',cost)
 		-- TODO what if it's not a client?
 		local tileOrUnit = caster.army.client:prompt(
 			{'Tile', 'Unit'},
-			'Tile or Unit?')
+			'Tile or Unit?',
+			{cancel=||nil}		-- disable cancel ... or TODO enable it and have cancelling fall through to refresh the menus
+		)
 		chooseTileOrUnit(tileOrUnit:lower())
 	end
 end

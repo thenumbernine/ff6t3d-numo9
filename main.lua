@@ -973,37 +973,6 @@ local stageArgs = {
 				destPos = vec3(14, 28, 3),
 			}
 
-			-- exit to Tritoch
-			Entrance{
-				stage = stage,
-				standPos = vec3(14, 33, 0),
-				size = vec3(3, 1, 2),
-				offsetDest = true,	-- 3x1 entrance => 3x1 exit
-				destStageIndex = stageIndexForName!["Narshe Tritoch Cave"],
-				destPos = vec3(8, 1, 0),
-			}
-		end,
-	},
-	{
-		name = "Narshe Tritoch Cave",
-		voxelmap = "Narshe Tritoch Cave",
-		sheet = 34,
-		palette = 27,
-		exitBorderDestStageIndex = "Narshe North Caves",
-		exitBorderDestPos = vec3(15, 32, 0),
-		voxelmapCullSideFlags = 0xff,	-- indoors
-		onload = |stage|do
-			scene.drawBackground = drawBackground_black
-
-			-- exit to first cave
-			Entrance{
-				stage = stage,
-				standPos = vec3(8, 0, 0),
-				size = vec3(3, 1, 2),
-				offsetDest = true,	-- 3x1 entrance => 3x1 exit
-				destStageIndex = stageIndexForName!["Narshe North Caves"],
-				destPos = vec3(14, 32, 0),
-			}
 		end,
 	},
 
