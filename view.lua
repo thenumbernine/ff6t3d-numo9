@@ -7,7 +7,7 @@ View.init=|:|do
 	--self.dist = 5
 	--self.alt = 7
 	self.zoomed = false
-	self.zoomScale = 1	-- from 0=zoomed to 1=unzoomed
+	self.zoomParam = 1	-- from 0=zoomed to 1=unzoomed
 
 	-- don't use 45 because its perfectly aligned with our 1:1 slopes....
 	self.tiltUpAngle = 50
@@ -34,9 +34,10 @@ View.setup=|:|do
 	local ar = screenWidth / screenHeight
 
 	-- do convergence here, means you should call setup() reguarly, i.e. once per frame
-	self.zoomScale += ((self.zoomed and 0 or 1) - self.zoomScale) * .1
-	local dist = math.mix(5/3, 5, self.zoomScale)
-	local alt = math.mix(7/3, 7, self.zoomScale)
+	self.zoomParam += ((self.zoomed and 0 or 1) - self.zoomParam) * .1
+	self.spriteZoomScale = math.mix(1/2, 1, self.zoomParam)
+	local dist = math.mix(5/2, 5, self.zoomParam)
+	local alt = math.mix(7/2, 7, self.zoomParam)
 
 	self.fwdx = math.cos(math.rad(self.angle))
 	self.fwdy = math.sin(math.rad(self.angle))

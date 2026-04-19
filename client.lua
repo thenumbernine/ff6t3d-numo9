@@ -660,11 +660,7 @@ Client.BattleWindow.refresh = |:|do
 						-- maybe lightmap rendering isnt using model matrix?
 						matpush()
 						mattrans(currentEnt.pos:unpack())
-
-						do
-							local spriteZoomScale = math.mix(1/3, 1, view.zoomScale)
-							matscale(spriteZoomScale, spriteZoomScale, spriteZoomScale)
-						end
+						matscale(view.spriteZoomScale, view.spriteZoomScale, view.spriteZoomScale)
 
 						matrot(math.rad(90 * currentEnt.dirIndex), 0, 0, 1)
 						mattrans(0, -.25, 2)
