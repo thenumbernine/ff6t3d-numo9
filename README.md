@@ -55,6 +55,8 @@ sheet 34 is narshe inner mines
 
 ## voxelmaps:
 
+`main.lua`'s `voxelmapNameForIndex` should be the definitive list of indexes.
+
 0 = sabin's house (sheet #8, palette #0)
 1 = thamasa (sheet #8, palette #0)
 2 = orbonne monestary (sheet #8, palette #0)
@@ -84,8 +86,7 @@ sheet 34 is narshe inner mines
 22 = narshe house of old man in bed downstairs
 23 = narshe tutorial house
 24 = narshe intro cliff
-25 = narshe caves inside #1
-26 = narshe caves inside #2 with Tritoch
+25 = narshe north caves
 
 TODO:
 - caves ... lots of caves ...

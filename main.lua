@@ -321,8 +321,7 @@ local voxelmapNameForIndex = table{
 	"Narshe Old Man's House",
 	"Narshe Tutorial House",
 	'Narshe Intro Cliff',
-	"Narshe North Caves 1",			-- 25
-	"Narshe Tritoch Cave",
+	"Narshe North Caves",			-- 25
 }
 voxelmapIndexForName = voxelmapNameForIndex:map(|v,k| (k,v)):setmetatable(nil)
 
@@ -759,7 +758,7 @@ local stageArgs = {
 				standPos = vec3(14, 29, 3),
 				size = vec3(3, 1, 2),
 				offsetDest = true,	-- 3x1 entrance => 3x1 exit
-				destStageIndex = stageIndexForName!["Narshe North Caves 1"],
+				destStageIndex = stageIndexForName!["Narshe North Caves"],
 				destPos = vec3(10, 3, 0),
 			}
 		end,
@@ -954,8 +953,8 @@ local stageArgs = {
 		end,
 	},
 	{
-		name = "Narshe North Caves 1",
-		voxelmap = "Narshe North Caves 1",
+		name = "Narshe North Caves",
+		voxelmap = "Narshe North Caves",
 		sheet = 34,
 		palette = 27,
 		exitBorderDestStageIndex = "Narshe 2",
@@ -990,7 +989,7 @@ local stageArgs = {
 		voxelmap = "Narshe Tritoch Cave",
 		sheet = 34,
 		palette = 27,
-		exitBorderDestStageIndex = "Narshe North Caves 1",
+		exitBorderDestStageIndex = "Narshe North Caves",
 		exitBorderDestPos = vec3(15, 32, 0),
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
@@ -1002,7 +1001,7 @@ local stageArgs = {
 				standPos = vec3(8, 0, 0),
 				size = vec3(3, 1, 2),
 				offsetDest = true,	-- 3x1 entrance => 3x1 exit
-				destStageIndex = stageIndexForName!["Narshe North Caves 1"],
+				destStageIndex = stageIndexForName!["Narshe North Caves"],
 				destPos = vec3(14, 32, 0),
 			}
 		end,
@@ -1109,7 +1108,7 @@ local stageArgs = {
 				offsetDest = true,	-- 3x1 entrance => 3x1 exit
 
 				-- TODO make this the intro version of this stage:
-				destStageIndex = stageIndexForName!["Narshe North Caves 1 - Intro"],
+				destStageIndex = stageIndexForName!["Narshe North Caves - Intro"],
 				destPos = vec3(10, 3, 0),
 			}
 
@@ -1127,8 +1126,8 @@ local stageArgs = {
 		end,
 	},
 	{
-		name = "Narshe North Caves 1 - Intro",
-		voxelmap = "Narshe North Caves 1",
+		name = "Narshe North Caves - Intro",
+		voxelmap = "Narshe North Caves",
 		sheet = 34,
 		palette = 27,
 		exitBorderDestStageIndex = "Narshe 2",
@@ -1170,46 +1169,9 @@ local stageArgs = {
 				destPos = vec3(14, 28, 3),
 			}
 
-			-- exit to Tritoch
-			Entrance{
-				stage = stage,
-				standPos = vec3(14, 33, 0),
-				size = vec3(3, 1, 2),
-				offsetDest = true,	-- 3x1 entrance => 3x1 exit
-				destStageIndex = stageIndexForName!["Narshe Tritoch Cave - Intro"],
-				destPos = vec3(8, 1, 0),
-			}
-
-			-- where there's torch voxels,
-			-- insert PointLight's over them.
-			stage:addLightsFor(|voxelIndex| voxelIndex == 0x50000b6c)
-		end,
-	},
-	{
-		name = "Narshe Tritoch Cave - Intro",
-		voxelmap = "Narshe Tritoch Cave",
-		sheet = 34,
-		palette = 27,
-		exitBorderDestStageIndex = "Narshe North Caves 1 - Intro",
-		exitBorderDestPos = vec3(15, 32, 0),
-		voxelmapCullSideFlags = 0xff,	-- indoors
-		useSunlight = false,
-		onload = |stage|do
-			scene.drawBackground = drawBackground_black
-
-			-- exit to first cave
-			Entrance{
-				stage = stage,
-				standPos = vec3(8, 0, 0),
-				size = vec3(3, 1, 2),
-				offsetDest = true,	-- 3x1 entrance => 3x1 exit
-				destStageIndex = stageIndexForName!["Narshe North Caves 1 - Intro"],
-				destPos = vec3(14, 32, 0),
-			}
-
 			TouchTrigger{
 				stage = stage,
-				pos = vec3(8, 2, 0),
+				pos = vec3(14, 33, 0),
 				size = vec3(3, 1, 2),
 				once = true,
 				onPlayerTouch = |triggerEnt, playerEnt|do
@@ -1218,13 +1180,11 @@ local stageArgs = {
 				end,
 			}
 
-
 			-- TODO put Tritoch up there too, doing nothing
 
 
 			-- where there's torch voxels,
 			-- insert PointLight's over them.
-			-- TODO same as above, make it its own function
 			stage:addLightsFor(|voxelIndex| voxelIndex == 0x50000b6c)
 		end,
 	},
