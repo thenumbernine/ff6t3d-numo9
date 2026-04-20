@@ -1892,10 +1892,14 @@ Client.render = |:|do
 	end
 	view:setup()
 
+	updateLightsThisFrame = 0 == 0xf & peekl(ramaddr'romUpdateCounter')
+	--updateLightsThisFrame = true
+
 	Lights:beginFrame()
+
 	-- daytime?
 	if stage and self.useSunlight then
-		Lights:makeSunLight(stage.size)		-- TODO this looks bad
+		Lights:makeSunLight(stage.size)
 	else
 --[[ light on main player only
 	if self.useTorch == 2 then
@@ -1979,8 +1983,18 @@ Client.render = |:|do
 
 	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
 	poke(ramaddr'HD2DFlags', 0)
+
 	Lights:endFrame()
 
+	if not updateLightsThisFrame then
+		-- not updating the lights?  then set all light flags to just enabled-for-calculations (clearing the update-depth-texture flag)
+		--local LightEnabledFlags_updateDepthTex = 2
+		local LightEnabledFlags_updateCalcs = 2
+		for i=0,Lights.count-1 do
+			local lightAddr = Lights.lightsAddr + i * Lights.lightStructSize
+			poke(lightAddr + Lights.lightEnabledOffset, LightEnabledFlags_updateCalcs)
+		end
+	end
 
 	if stage then
 		for _,particle in ipairs(stage.particles) do
