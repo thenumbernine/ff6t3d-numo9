@@ -697,7 +697,7 @@ local stageArgs = {
 			}
 			Entrance{
 				stage = stage,
-				standPos = vec3(18, 40, 12),
+				standPos = vec3(18, 39, 14),
 				destStageIndex = stageIndexForName!["Narshe Elder's House"],
 				destPos = vec3(8, 2, 0),
 			}
@@ -867,7 +867,7 @@ local stageArgs = {
 		sheet = 31,
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
-		exitBorderDestPos = vec3(18, 39, 12),
+		exitBorderDestPos = vec3(18, 38, 14),
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
