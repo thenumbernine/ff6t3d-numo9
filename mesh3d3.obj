@@ -1,5 +1,11 @@
 # quad facing z+, (8x8)/256 texcoords
 # y-flipped so in a RHS system with x-right y-up the sprites will look correct
+#
+# ok the original was just rhs facing side,
+# but now I'm using this in enough non-billboard situations
+# and I've enabled culling for the voxelmap
+# so now this needs both facing sides to be visible in all orientations...
+#
 mtllib mesh3d.mtl
 usemtl m
 v -64 -64 0
@@ -10,5 +16,9 @@ vt 0.001953125 0.033203125
 vt 0.033203125 0.033203125
 vt 0.001953125 0.001953125
 vt 0.033203125 0.001953125
+# front facing:
 f 1 2 3
 f 3 2 4
+# back facing:
+f 1 3 2
+f 2 3 4

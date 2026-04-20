@@ -697,7 +697,7 @@ local stageArgs = {
 			}
 			Entrance{
 				stage = stage,
-				standPos = vec3(18, 39, 14),
+				standPos = vec3(18, 39, 13),
 				destStageIndex = stageIndexForName!["Narshe Elder's House"],
 				destPos = vec3(8, 2, 0),
 			}
@@ -867,7 +867,7 @@ local stageArgs = {
 		sheet = 31,
 		palette = 25,
 		exitBorderDestStageIndex = "Narshe",
-		exitBorderDestPos = vec3(18, 38, 14),
+		exitBorderDestPos = vec3(18, 38, 13),
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
@@ -1287,8 +1287,8 @@ end
 
 -- TODO game holds multipel stages? idk how should server setup work?
 -- then scene:start should be per-client ... i.e. use startClient more
---scene = scene_1			-- testing map, in Narshe atm
+scene = scene_1			-- testing map, in Narshe atm
 --scene = scene_2			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
 --scene = scene_3			-- WoB flat side outside Narshe
-scene = scene_4				-- Narshe Intro
+--scene = scene_4				-- Narshe Intro
 scene:start()

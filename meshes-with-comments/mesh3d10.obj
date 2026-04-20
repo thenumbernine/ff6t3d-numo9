@@ -4,6 +4,12 @@
 # texcoords: (16x16)/256
 # y-flipped so in a RHS system with x-right y-up the sprites will look correct
 # surfacePlane 0 0 1 -.5
+#
+# ok the original was just rhs facing side,
+# but now I'm using this in enough non-billboard situations
+# and I've enabled culling for the voxelmap
+# so now this needs both facing sides to be visible in all orientations...
+#
 mtllib mesh3d.mtl
 usemtl m
 # x+
