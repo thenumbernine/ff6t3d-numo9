@@ -1061,7 +1061,7 @@ local stageArgs = {
 			-- one boiler steaming
 			ChimneySmoke{
 				stage = stage,
-				pos = {40, 8, 3},
+				pos = {40, 7.9, 2},
 			}
 		
 			for _,v in ipairs{
