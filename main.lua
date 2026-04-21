@@ -1058,6 +1058,25 @@ local stageArgs = {
 				end
 			end)
 
+			-- one boiler steaming
+			ChimneySmoke{
+				stage = stage,
+				pos = {40, 8, 3},
+			}
+		
+			for _,v in ipairs{
+				vec3(44,8,2) + .5,
+				vec3(45,38,7) + .5,
+				vec3(34,40,6) + .5,
+				vec3(31,43,8) + .5,
+				vec3(39,48,9) + .5,
+				vec3(37.5,50,8) + .5,
+			} do
+				PipeSteam{
+					stage = stage,
+					pos = v,
+				}
+			end
 		end,
 		onClientExitBorder = |stage, ent|do	-- remap edges
 			local client = ent!.army!.client

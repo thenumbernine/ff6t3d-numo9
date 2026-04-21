@@ -358,7 +358,7 @@ do
 	table.insert(anims, anim)
 end
 
-do
+do	-- narshe chimney smoke
 	local anim = {
 		name = 'ChimneySmoke',
 		frames = {
@@ -397,9 +397,9 @@ do
 	table.insert(anims, anim)
 end
 
-do
+do	-- narshe pipe steam
 	local anim = {
-		name = 'Steam',
+		name = 'PipeSteam',
 		frames = {
 			stand1 = {
 				spriteIndex = 12 | (0 << 5) | (35 << 10),

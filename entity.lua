@@ -4,6 +4,7 @@ Entity = class()
 Entity.name = 'Entity'
 Entity.spriteScale = vec2(1,1)
 Entity.size = vec3(1,1,2)	-- integer size for axis-aligned-bounding-box touch
+Entity.animSpeed = 6
 Entity.init = |:,args| do
 	self.stage = args!.stage
 	self.stage.ents:insert(self)
@@ -24,6 +25,7 @@ Entity.init = |:,args| do
 
 	-- allow args to override self, which could have been set from job
 	self.anim = args.anim ?? self.anim
+	self.animSpeed = args.animSpeed ?? self.animSpeed
 	self.spriteIndex = args.spriteIndex ?? self.spriteIndex
 	self.spriteWidth = args.spriteWidth ?? self.spriteWidth
 	self.spriteHeight = args.spriteHeight ?? self.spriteHeight
@@ -582,11 +584,12 @@ ChimneySmoke.solid = false
 ChimneySmoke.canBattle = false
 ChimneySmoke.anim = anims.ChimneySmoke
 ChimneySmoke.palette = 28
+ChimneySmoke.animSpeed = 12
 ChimneySmoke.draw = |:, client|do
 	local view = client.view
 
 	local x,y,z = self.pos:unpack()
-	local frame = animGetFrame(self.anim, self.seq, self.frameIndex, 0, 12)
+	local frame = animGetFrame(self.anim, self.seq, self.frameIndex, 0, self.animSpeed)
 	local spriteWidth = frame.spriteWidth
 	local spriteHeight = frame.spriteHeight
 		
@@ -619,6 +622,17 @@ ChimneySmoke.draw = |:, client|do
 
 	matpop()
 end
+
+
+PipeSteam = Entity:subclass()
+PipeSteam.name = 'PipeSteam'
+PipeSteam.noGravity = true
+PipeSteam.solid = false
+PipeSteam.canBattle = false
+PipeSteam.anim = anims.PipeSteam
+PipeSteam.animSpeed = 12
+PipeSteam.palette = 28
+
 
 TouchTrigger = Entity:subclass()
 TouchTrigger.name = 'TouchTrigger'
