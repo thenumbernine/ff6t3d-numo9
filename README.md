@@ -50,8 +50,8 @@ sheet 30 goes with tilemap 1, which is the world map generated via ROM export.
 sheet 31 is tile sheet for narshe indoors
 sheet 32 is movement sprites: chocobo, magitech, raft
 sheet 33 is the narshe cliff background
-sheet 34 is narshe inner mines
-
+sheet 34 is narshe inner mines, goes with palette 27
+sheet 35 is narshe steam, goes with palette 28.  both the palette and the sheet can probably be put somewhere else to save space...
 
 ## voxelmaps:
 
