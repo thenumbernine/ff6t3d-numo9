@@ -1080,9 +1080,9 @@ local stageArgs = {
 	
 			-- top-center anchor points:
 			for _,v in ipairs{
-				vec3d(38 + .5, 14, 9 + .5),
-				vec3d(38 + .5, 30, 7 + .5),
-				vec3d(44 + .5, 41, 10 + .5),
+				vec3(38 + .5, 14, 9 + .5),
+				vec3(38 + .5, 30, 7 + .5),
+				vec3(44 + .5, 41, 10 + .5),
 			} do
 				NarsheWindmill{
 					stage = stage,
@@ -1092,9 +1092,9 @@ local stageArgs = {
 
 			-- lower-left anchor points, big wheel on the right?
 			for _,v in ipairs{
-				vec3d(48, 13, 10),
-				vec3d(54, 36, 11),
-				vec3d(47, 53, 14),
+				vec3(48, 13, 10),
+				vec3(54, 36, 11),
+				vec3(47, 53, 14),
 			} do
 				MineGears{
 					stage = stage,
@@ -1104,10 +1104,10 @@ local stageArgs = {
 		
 			-- lower-right anchor points, big wheel on the left:
 			for _,v in ipairs{
-				vec3d(37, 12, 2),
-				vec3d(16, 29, 10),	-- will change
-				vec3d(18, 33, 10),	-- will change
-				vec3d(28, 47, 9),
+				vec3(37, 12, 2),
+				vec3(16, 29, 10),	-- will change
+				vec3(18, 33, 10),	-- will change
+				vec3(28, 47, 9),
 			} do
 				MineGears{
 					stage = stage,
