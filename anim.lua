@@ -436,6 +436,87 @@ do	-- narshe pipe steam
 	table.insert(anims, anim)
 end
 
+do	-- narshe chimney smoke
+	local anim = {
+		name = 'MineGears',
+		frames = {
+			stand1 = {
+				spriteIndex = 0 | (16 << 5) | (35 << 10),
+				spriteWidth = 6,
+				spriteHeight = 6,
+			},
+			stand2 = {
+				spriteIndex = 6 | (16 << 5) | (35 << 10),
+				spriteWidth = 6,
+				spriteHeight = 6,
+			},
+			stand3 = {
+				spriteIndex = 12 | (16 << 5) | (35 << 10),
+				spriteWidth = 6,
+				spriteHeight = 6,
+			},
+			stand4 = {
+				spriteIndex = 18 | (16 << 5) | (35 << 10),
+				spriteWidth = 6,
+				spriteHeight = 6,
+			},
+		},
+		seqs = {
+			stand = {
+				SeqFrame'stand1',
+				SeqFrame'stand2',
+				SeqFrame'stand3',
+				SeqFrame'stand4',
+			},
+		},
+	}
+	anim.frame0 = anim.frames!.stand1
+	anim.seq0 = anim.seqs!.stand
+	table.insert(anims, anim)
+end
+
+do	-- narshe windmill
+	local anim = {
+		name = 'NarsheWindmill',
+		frames = {
+			stand1 = {
+				spriteIndex = 0 | (22 << 5) | (35 << 10),
+				spriteWidth = 6,
+				spriteHeight = 4,
+			},
+			stand2 = {
+				spriteIndex = 6 | (22 << 5) | (35 << 10),
+				spriteWidth = 6,
+				spriteHeight = 4,
+			},
+			stand3 = {
+				spriteIndex = 12 | (22 << 5) | (35 << 10),
+				spriteWidth = 6,
+				spriteHeight = 4,
+			},
+			stand4 = {
+				spriteIndex = 18 | (22 << 5) | (35 << 10),
+				spriteWidth = 6,
+				spriteHeight = 4,
+			},
+		},
+		seqs = {
+			stand = {
+				SeqFrame'stand1',
+				SeqFrame'stand2',
+				SeqFrame'stand3',
+				SeqFrame'stand4',
+			},
+		},
+	}
+	anim.frame0 = anim.frames!.stand1
+	anim.seq0 = anim.seqs!.stand
+	table.insert(anims, anim)
+end
+
+
+
+
 applyNamedFields(anims)
 
 end	-- file scope block

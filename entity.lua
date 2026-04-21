@@ -585,6 +585,9 @@ ChimneySmoke.canBattle = false
 ChimneySmoke.anim = anims.ChimneySmoke
 ChimneySmoke.palette = 28
 ChimneySmoke.animSpeed = 12
+
+-- separate draw cuz its a fixed alignment
+-- TODO ... hmm ... how to let others use this ... hmm
 ChimneySmoke.draw = |:, client|do
 	local view = client.view
 
@@ -632,6 +635,27 @@ PipeSteam.canBattle = false
 PipeSteam.anim = anims.PipeSteam
 PipeSteam.animSpeed = 12
 PipeSteam.palette = 28
+
+
+MineGears = Entity:subclass()
+MineGears.name = 'MineGears'
+MineGears.noGravity = true
+MineGears.solid = false
+MineGears.canBattle = false
+MineGears.anim = anims.MineGears
+MineGears.animSpeed = 12
+MineGears.palette = 28
+
+
+NarsheWindmill = Entity:subclass()
+NarsheWindmill.name = 'NarsheWindmill'
+NarsheWindmill.noGravity = true
+NarsheWindmill.solid = false
+NarsheWindmill.canBattle = false
+NarsheWindmill.anim = anims.NarsheWindmill
+NarsheWindmill.animSpeed = 12
+NarsheWindmill.palette = 28
+
 
 
 TouchTrigger = Entity:subclass()

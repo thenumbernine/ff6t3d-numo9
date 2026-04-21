@@ -26,6 +26,7 @@ palette 24 goes with sheet #32 for chocobo, magitech, and raft
 palette 25 goes with indoors voxelmaps 13-23 sheet #31
 palette 26 goes with sheet #33 the narshe cliff background
 palette 27 goes with sheet 34 the narshe inner mines
+palette 28 goes with sheet 35
 
 ## sheets
 

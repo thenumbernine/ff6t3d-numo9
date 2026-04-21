@@ -1063,7 +1063,7 @@ local stageArgs = {
 				stage = stage,
 				pos = {40, 7.9, 2},
 			}
-		
+
 			for _,v in ipairs{
 				vec3(44,8,2) + .5,
 				vec3(45,38,7) + .5,
@@ -1075,6 +1075,44 @@ local stageArgs = {
 				PipeSteam{
 					stage = stage,
 					pos = v,
+				}
+			end
+	
+			-- top-center anchor points:
+			for _,v in ipairs{
+				vec3d(38 + .5, 14, 9 + .5),
+				vec3d(38 + .5, 30, 7 + .5),
+				vec3d(44 + .5, 41, 10 + .5),
+			} do
+				NarsheWindmill{
+					stage = stage,
+					pos = v,
+				}
+			end
+
+			-- lower-left anchor points, big wheel on the right?
+			for _,v in ipairs{
+				vec3d(48, 13, 10),
+				vec3d(54, 36, 11),
+				vec3d(47, 53, 14),
+			} do
+				MineGears{
+					stage = stage,
+					pos = v + vec3(1,0,0),
+				}
+			end
+		
+			-- lower-right anchor points, big wheel on the left:
+			for _,v in ipairs{
+				vec3d(37, 12, 2),
+				vec3d(16, 29, 10),	-- will change
+				vec3d(18, 33, 10),	-- will change
+				vec3d(28, 47, 9),
+			} do
+				MineGears{
+					stage = stage,
+					pos = v - vec3(1,0,0),
+					spriteScale = vec2(-1, 1),	-- specify hflip ...
 				}
 			end
 		end,
