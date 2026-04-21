@@ -397,6 +397,45 @@ do
 	table.insert(anims, anim)
 end
 
+do
+	local anim = {
+		name = 'Steam',
+		frames = {
+			stand1 = {
+				spriteIndex = 12 | (0 << 5) | (35 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			stand2 = {
+				spriteIndex = 14 | (0 << 5) | (35 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			stand3 = {
+				spriteIndex = 12 | (0 << 5) | (35 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			stand4 = {
+				spriteIndex = 16 | (0 << 5) | (35 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+		},
+		seqs = {
+			stand = {
+				SeqFrame'stand1',
+				SeqFrame'stand2',
+				SeqFrame'stand3',
+				SeqFrame'stand4',
+			},
+		},
+	}
+	anim.frame0 = anim.frames!.stand1
+	anim.seq0 = anim.seqs!.stand
+	table.insert(anims, anim)
+end
+
 applyNamedFields(anims)
 
 end	-- file scope block

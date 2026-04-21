@@ -586,23 +586,21 @@ ChimneySmoke.draw = |:, client|do
 	local view = client.view
 
 	local x,y,z = self.pos:unpack()
+	local frame = animGetFrame(self.anim, self.seq, self.frameIndex, 0, 12)
+	local spriteWidth = frame.spriteWidth
+	local spriteHeight = frame.spriteHeight
 		
 	blend(1)
 
 	matpush()
 	-- sprite is 12 x 4 sprite-tiles = 6 x 2 map-tiles in size
 	-- so offset by half to get it to center on chimney correctly
-	mattrans(x + 3, y, z + 1)
+	mattrans(x + spriteWidth/4, y + .5, z + spriteHeight/4)
 	matrot(-.5 * math.pi, 1, 0, 0)
-
-	local frame = animGetFrame(self.anim, self.seq, self.frameIndex, 0, 12)
-	local spriteIndex = frame.spriteIndex
-	local spriteWidth = frame.spriteWidth
-	local spriteHeight = frame.spriteHeight
 	
 	poke(ramaddr'paletteBlobIndex', self.palette or 0)
 	
-	spr(spriteIndex,
+	spr(frame.spriteIndex,
 		self.spriteScale.x * 4 * spriteWidth / 16,
 		-self.spriteScale.y * 8 * spriteHeight / 16,
 		spriteWidth, spriteHeight,
@@ -610,8 +608,13 @@ ChimneySmoke.draw = |:, client|do
 		-self.spriteScale.x / 16, self.spriteScale.y / 16
 	)
 
+	-- TODO maybe don't "shut down" state, 
+	-- because if the next object has matching state 
+	-- (and if I created them in seqence then this is more often than not)
+	-- then there will be less state transitions
 	poke(ramaddr'paletteBlobIndex', 0)
-	
+
+	-- TODO same for blend
 	blend(0xff)	-- none
 
 	matpop()
