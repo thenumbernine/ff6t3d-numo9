@@ -5,6 +5,8 @@ Entity.name = 'Entity'
 Entity.spriteScale = vec2(1,1)
 Entity.size = vec3(1,1,2)	-- integer size for axis-aligned-bounding-box touch
 Entity.animSpeed = 6
+Entity.billboardPitch = true
+Entity.billboardYaw = true
 Entity.init = |:,args| do
 	self.stage = args!.stage
 	self.stage.ents:insert(self)
@@ -25,11 +27,19 @@ Entity.init = |:,args| do
 
 	-- allow args to override self, which could have been set from job
 	self.anim = args.anim ?? self.anim
-	self.animSpeed = args.animSpeed ?? self.animSpeed
+	self.animSpeed = args.animSpeed ?? self.animSpeed	
 	self.spriteIndex = args.spriteIndex ?? self.spriteIndex
 	self.spriteWidth = args.spriteWidth ?? self.spriteWidth
 	self.spriteHeight = args.spriteHeight ?? self.spriteHeight
 	self.palette = args.palette ?? self.palette
+	if args.spriteScale then
+		self.spriteScale = vec2(args.spriteScale)
+	end
+
+	self.billboardPitch = args.billboardPitch ?? self.billboardPitch
+	self.billboardYaw = args.billboardYaw ?? self.billboardYaw
+	self.anglePitch = args.anglePitch
+
 	self.magitech = args.magitech
 
 	self.name = args.name ?? self.name
@@ -352,8 +362,14 @@ end
 		matpop()
 	end
 
-	matrot(math.rad(view.angle + 90), 0, 0, 1)
-	matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
+	if self.billboardYaw then
+		matrot(math.rad(view.angle + 90), 0, 0, 1)
+	end
+	if self.billboardPitch then
+		matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
+	elseif self.anglePitch then
+		matrot(self.anglePitch, 1, 0, 0)
+	end
 
 	local viewRelAngle = 90 * (self.dirIndex + 2) - view.angle
 

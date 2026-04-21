@@ -1087,6 +1087,8 @@ local stageArgs = {
 				NarsheWindmill{
 					stage = stage,
 					pos = v,
+					billboardPitch = false,
+					billboardYaw = false,
 				}
 			end
 
@@ -1098,7 +1100,11 @@ local stageArgs = {
 			} do
 				MineGears{
 					stage = stage,
-					pos = v + vec3(1,0,0),
+					pos = v + vec3(1.5, .5, 0),
+					spriteScale = vec2(-1, 1),	-- specify hflip ...
+					billboardPitch = false,
+					anglePitch = -.5 * math.pi,
+					billboardYaw = false,
 				}
 			end
 		
@@ -1106,13 +1112,15 @@ local stageArgs = {
 			for _,v in ipairs{
 				vec3(37, 12, 2),
 				vec3(16, 29, 10),	-- will change
-				vec3(18, 33, 10),	-- will change
+				vec3(16, 33, 10),	-- will change
 				vec3(28, 47, 9),
 			} do
 				MineGears{
 					stage = stage,
-					pos = v - vec3(1,0,0),
-					spriteScale = vec2(-1, 1),	-- specify hflip ...
+					pos = v + vec3(-.5, .5, 0),
+					billboardPitch = false,
+					anglePitch = -.5 * math.pi,
+					billboardYaw = false,
 				}
 			end
 		end,
