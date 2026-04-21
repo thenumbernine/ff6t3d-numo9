@@ -1043,6 +1043,21 @@ local stageArgs = {
 					playerFightRandomPlacement(client, 'Guard', 'Lobo', 'Lobo')
 				end,
 			}
+		
+
+			-- for all chimneys, add steam animation overhead...
+			-- TODO same with pipes, and then extra for the first boiler
+			-- TODO here and in Narshe main
+			stage:voxeliter(|b,x,y,z|do
+				-- mesh == 20 i.e. chimeny, tex == 832 i.e. chimney
+				if b & 0x3ffffff == 832 | (20 << 10) then	
+					ChimneySmoke{
+						stage = stage,
+						pos = {x,y,z},
+					}
+				end
+			end)
+
 		end,
 		onClientExitBorder = |stage, ent|do	-- remap edges
 			local client = ent!.army!.client

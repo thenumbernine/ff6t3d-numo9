@@ -574,6 +574,49 @@ PointLight.sideTransform = |:, lightIndex| do
 	end
 end
 
+
+ChimneySmoke = Entity:subclass()
+ChimneySmoke.name = 'ChimneySmoke'
+ChimneySmoke.noGravity = true
+ChimneySmoke.solid = false
+ChimneySmoke.canBattle = false
+ChimneySmoke.anim = anims.ChimneySmoke
+ChimneySmoke.palette = 28
+ChimneySmoke.draw = |:, client|do
+	local view = client.view
+
+	local x,y,z = self.pos:unpack()
+		
+	blend(1)
+
+	matpush()
+	-- sprite is 12 x 4 sprite-tiles = 6 x 2 map-tiles in size
+	-- so offset by half to get it to center on chimney correctly
+	mattrans(x + 3, y, z + 1)
+	matrot(-.5 * math.pi, 1, 0, 0)
+
+	local frame = animGetFrame(self.anim, self.seq, self.frameIndex, 0, 12)
+	local spriteIndex = frame.spriteIndex
+	local spriteWidth = frame.spriteWidth
+	local spriteHeight = frame.spriteHeight
+	
+	poke(ramaddr'paletteBlobIndex', self.palette or 0)
+	
+	spr(spriteIndex,
+		self.spriteScale.x * 4 * spriteWidth / 16,
+		-self.spriteScale.y * 8 * spriteHeight / 16,
+		spriteWidth, spriteHeight,
+		1,	-- orientation==1 <=> hflip
+		-self.spriteScale.x / 16, self.spriteScale.y / 16
+	)
+
+	poke(ramaddr'paletteBlobIndex', 0)
+	
+	blend(0xff)	-- none
+
+	matpop()
+end
+
 TouchTrigger = Entity:subclass()
 TouchTrigger.name = 'TouchTrigger'
 TouchTrigger.noGravity = true

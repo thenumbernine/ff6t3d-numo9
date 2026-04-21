@@ -1,8 +1,10 @@
 do	-- file scope block
 
-animGetFrame = |anim, seqName, frameIndex, angle| do
+animGetFrame = |anim, seqName, frameIndex, angle, animSpeed| do
 	local seq = anim.seqs[seqName] or anim.seq0
-	frameIndex = frameIndex or math.floor(time() * 6)
+	if not frameIndex then
+		frameIndex = frameIndex or math.floor(time() * (animSpeed or 6))
+	end
 	frameIndex %= #seq
 	local seqFrame = assert.index(seq, frameIndex+1, "seq[frameIndex+1]")
 	local frameForAngle = seqFrame:forAngle(angle)
@@ -352,6 +354,45 @@ do
 		},
 	}
 	anim.frame0 = anim.frames!.stand_d
+	anim.seq0 = anim.seqs!.stand
+	table.insert(anims, anim)
+end
+
+do
+	local anim = {
+		name = 'ChimneySmoke',
+		frames = {
+			stand1 = {
+				spriteIndex = 0 | (0 << 5) | (35 << 10),
+				spriteWidth = 12,
+				spriteHeight = 4,
+			},
+			stand2 = {
+				spriteIndex = 0 | (4 << 5) | (35 << 10),
+				spriteWidth = 12,
+				spriteHeight = 4,
+			},
+			stand3 = {
+				spriteIndex = 0 | (8 << 5) | (35 << 10),
+				spriteWidth = 12,
+				spriteHeight = 4,
+			},
+			stand4 = {
+				spriteIndex = 0 | (12 << 5) | (35 << 10),
+				spriteWidth = 12,
+				spriteHeight = 4,
+			},
+		},
+		seqs = {
+			stand = {
+				SeqFrame'stand1',
+				SeqFrame'stand2',
+				SeqFrame'stand3',
+				SeqFrame'stand4',
+			},
+		},
+	}
+	anim.frame0 = anim.frames!.stand1
 	anim.seq0 = anim.seqs!.stand
 	table.insert(anims, anim)
 end
