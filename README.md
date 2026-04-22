@@ -64,17 +64,17 @@ sheet 35 is narshe steam / chimney smoke, goes with palette 28.  both the palett
 3 = temp procedural world I made
 4 = figaro castle library
 5 = world of balance cube-world map, goes with sheet #29 and palette #22)
-6 = narshe, lower, outside. (sheet #10, palette #2)
 
-7-12 = world of balance faces as 144x144x1 voxelmaps, because i'm too lazy to implement walking on walls.
+6-11 = world of balance faces as 144x144x1 voxelmaps, because i'm too lazy to implement walking on walls.
 	they all go with sheet #29 and palette #22
-7 = start side
-8 = east of it
-9 = west of it (where I put vector)
-10 = all ocean, back of the world
-11 = all ocean north pole
-12 = all ocean south pole
+6 = start side
+7 = east of it
+8 = west of it (where I put vector)
+9 = all ocean, back of the world
+10 = all ocean north pole
+11 = all ocean south pole
 
+12 = narshe, lower, outside. (sheet #10, palette #2)
 13 = narshe 2nd area that leads up to the mines ... and maybe narshe 3rd area snow plains ... and maybe 4th area snowy rocky cliff
 14 = narshe weapon shop (1st row 2nd col in sheet ... and 2nd row 2nd's bed)
 15 = narshe armor shop (1st row 1st in sheet)

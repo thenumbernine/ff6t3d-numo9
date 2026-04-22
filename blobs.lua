@@ -1,3 +1,5 @@
+-- TODO this is data-blobs, maybe I should put all the other blobs in here as well?
+
 -- used by the game and by scripts/getblobs.rua
 blobNames = {
 	[0] = 'monsters',
@@ -38,6 +40,38 @@ blobNames = {
 	'monsterRandomBattles',			-- 29
 }
 blobIndex = table.map(blobNames, |name,i| (i,name)):setmetatable(nil)
+
+-- voxelmap name for key
+voxelmapNameForIndex = table{
+	[0] = "Sabin's House",
+	"Thamasa",
+	"Orbonne Monestary",
+	"Temp Procedural World",
+	"Figaro Castle Library",
+	"World of Balance Cube",			-- 5
+	"World of Balance Cube Side 1",
+	"World of Balance Cube Side 2",
+	"World of Balance Cube Side 3",
+	"World of Balance Cube Side 4",
+	"World of Balance Cube North Pole",	-- 10
+	"World of Balance Cube South Pole",
+	"Narshe",
+	"Narshe 2",
+	"Narshe Weapon Shop",
+	"Narshe Armor Shop",				-- 15
+	"Narshe Item Shop",
+	"Narshe Relic Shop",
+	"Narshe Inn",
+	"Narshe Elder's House",
+	"Narshe Treasure House",		-- 20
+	"Narshe Arvis' House",
+	"Narshe Old Man's House",
+	"Narshe Tutorial House",
+	'Narshe Intro Cliff',
+	"Narshe North Caves",			-- 25
+}
+voxelmapIndexForName = voxelmapNameForIndex:map(|v,k| (k,v)):setmetatable(nil)
+
 
 --[==[ TODO maybe
 -- I'm already sort of doing this with stageArgs in main.lua

@@ -103,7 +103,9 @@ Stage.getBlock = |:, x, y, z| do
 
 	-- TODO subclass and put in that function
 	-- these are based on sheet 29 <-> for the world stages only
-	if self.voxelmapIndex >= 7 and self.voxelmapIndex <= 12 then
+	if self.voxelmapIndex >= voxelmapIndexForName['World of Balance Cube Side 1']
+	and self.voxelmapIndex <= voxelmapIndexForName['World of Balance Cube South Pole']
+	then
 		local tile = block & 0x3ff
 		-- forests:
 		if tile == 0xda
@@ -139,7 +141,7 @@ Stage.getBlock = |:, x, y, z| do
 			-- allow traversal into them so you can enter the stage
 			return 0xffffffff
 		end
-	elseif self.voxelmapIndex == 6 then
+	elseif self.voxelmapIndex == voxelmapIndexForName.Narshe then
 		-- NARSHE
 		local tile = block & 0x3ff
 		-- door:
@@ -748,7 +750,7 @@ Stage.onClientStepWorld = |:,leader| do
 	local cubeSideSize = 144
 	x = math.clamp(x, 0, cubeSideSize-1)
 	y = math.clamp(y, 0, cubeSideSize-1)
-	local worldSide = self.voxelmapIndex - 7
+	local worldSide = self.voxelmapIndex - voxelmapIndexForName['World of Balance Cube Side 1']
 	local addr = blobaddr('data', 25) + ((x + cubeSideSize * (y + cubeSideSize * worldSide)) << 2)
 	local v = peekl(addr)
 

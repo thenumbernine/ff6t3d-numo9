@@ -2079,12 +2079,13 @@ Client.render = |:|do
 
 --[[ hack for showing debug info on world maps
 	if clientEnt
-	and stage.voxelmapIndex >= 7 and stage.voxelmapIndex <= 12
+	and stage.voxelmapIndex >= voxelmapIndexForName['World of Balance Cube Side 1']
+	and stage.voxelmapIndex <= voxelmapIndexForName['World of Balance Cube SouthPole']
 	then
 		local x,y,z = clientEnt.standPos:unpack()
 		x = math.clamp(x, 0, 143)
 		y = math.clamp(y, 0, 143)
-		local worldSide = stage.voxelmapIndex - 7
+		local worldSide = stage.voxelmapIndex - voxelmapIndexForName['World of Balance Cube Side 1']
 		local addr = blobaddr('data', 25) + ((x + 144 * (y + 144 * worldSide)) << 2)
 		local v = peekl(addr)
 		-- WorldMapTileProps_t:

@@ -293,38 +293,6 @@ update=||do
 	end
 end
 
-
--- voxelmap name for key
-local voxelmapNameForIndex = table{
-	[0] = "Sabin's House",
-	"Thamasa",
-	"Orbonne Monestary",
-	"Temp Procedural World",
-	"Figaro Castle Library",
-	"World of Balance Cube",			-- 5
-	"Narshe",
-	"World of Balance Cube Side 1",
-	"World of Balance Cube Side 2",
-	"World of Balance Cube Side 3",
-	"World of Balance Cube Side 4",		-- 10
-	"World of Balance Cube North Pole",
-	"World of Balance Cube South Pole",
-	"Narshe 2",
-	"Narshe Weapon Shop",
-	"Narshe Armor Shop",				-- 15
-	"Narshe Item Shop",
-	"Narshe Relic Shop",
-	"Narshe Inn",
-	"Narshe Elder's House",
-	"Narshe Treasure House",		-- 20
-	"Narshe Arvis' House",
-	"Narshe Old Man's House",
-	"Narshe Tutorial House",
-	'Narshe Intro Cliff',
-	"Narshe North Caves",			-- 25
-}
-voxelmapIndexForName = voxelmapNameForIndex:map(|v,k| (k,v)):setmetatable(nil)
-
 -- These are currently indexed by stage-index.
 -- Allocate them upon request and free them when all client-players have left
 -- TODO make this 'maps' , and make cached 'mapArgs' that has stage, sheet, and palette, so you can switch them, like the original game.
@@ -333,331 +301,418 @@ voxelmapIndexForName = voxelmapNameForIndex:map(|v,k| (k,v)):setmetatable(nil)
 -- TODO this should becomes the `scene` list.  merge scenes and this.
 --  or wait nah, we should have multiple stages loaded and cached as well, and they should be separate of multiple voxelmaps.
 stages = table()
-local stageArgs = {
-	{
-		name = "Orbonne Monestary",
-		voxelmap = "Orbonne Monestary",
-		sheet = 8,
-		palette = 0,
-		voxelmapCullSideFlags = 0x20,	-- outdoors
-		onload=|stage|do
-			scene.drawBackground = drawBackground_sky
-		end,
-	},
-	{
-		name = "Temp Procedural World",
-		voxelmap = "Temp Procedural World",
-		sheet = 8,
-		palette = 0,
-		voxelmapCullSideFlags = 0x20,	-- outdoors
-		onload=|stage|do
-			scene.drawBackground = drawBackground_sky
-		end,
-	},
+local stageArgs = table()
+stageArgs:insert{
+	name = "Orbonne Monestary",
+	voxelmap = "Orbonne Monestary",
+	sheet = 8,
+	palette = 0,
+	voxelmapCullSideFlags = 0x20,	-- outdoors
+	onload=|stage|do
+		scene.drawBackground = drawBackground_sky
+	end,
+}
+stageArgs:insert{
+	name = "Temp Procedural World",
+	voxelmap = "Temp Procedural World",
+	sheet = 8,
+	palette = 0,
+	voxelmapCullSideFlags = 0x20,	-- outdoors
+	onload=|stage|do
+		scene.drawBackground = drawBackground_sky
+	end,
+}
 
-	-------------------------------- WOB WORLD MAP --------------------------------
+-------------------------------- WOB WORLD MAP --------------------------------
 
-	{
-		name = "World of Balance Cube",
-		voxelmap = "World of Balance Cube",
-		sheet = 9,
-		palette = 1,
-		voxelmapCullSideFlags = 0x20,	-- outdoors
-		onload = |stage| do
-			scene.drawBackground = drawBackground_sky
+stageArgs:insert{
+	name = "World of Balance Cube",
+	voxelmap = "World of Balance Cube",
+	sheet = 9,
+	palette = 1,
+	voxelmapCullSideFlags = 0x20,	-- outdoors
+	onload = |stage| do
+		scene.drawBackground = drawBackground_sky
 -- TODO TODO TODO
 -- onload here is temporary
 -- instead to be truly multiplayer, I can't rotate the world stage...
 -- I could make one world per cube side
 -- or I could change the up-direction (that'd require a lot of underlying monkeying around)
-			-- world of balance as a cube (needs the lightmap to step back a bit)
-			-- so i could rotate the voxelmap model and then rotate the stand direction and rotate the surfaces or...
-			-- ... or just rotate the voxels inside
-			-- rot ident = north side
-			-- rot X = idk which longitude side
-			-- rot Z X = vector side
-			-- rot Z(2) X = veldt side
-			-- rot Z(3) X = west / dragon side
-			error"don't use the cube world, use individual sides, until I get walking-on-walls implemented"
-			stage:rotateVoxelsZ()	-- why doesn't Z(3) do the same as Z three times?
-			stage:rotateVoxelsZ()
-			stage:rotateVoxelsZ()
-			stage:rotateVoxelsX()
-		end,
-	},
-	{
-		name = "World of Balance Cube Side 1",
-		voxelmap = "World of Balance Cube Side 1",
-		sheet = 29,
-		palette = 22,
-		onClientStep = Stage.onClientStepWorld,
-		voxelmapCullSideFlags = 0x20,	-- outdoors
-		-- TODO all sides onClientExitBorder would be more concise if you had 2D<->3D mapping per-side somewhere ...
-		onClientExitBorder = |stage, ent|do	-- remap edges
-			local client = ent!.army!.client
-			if ent.standPos.x < 0 then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 2"], client),
-					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
-				)
-			elseif ent.standPos.x >= stage.size.x then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 4"], client),
-					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
-				)
-			elseif ent.standPos.y < 0 then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube North Pole"], client),
-					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
-				)
-			elseif ent.standPos.y >= stage.size.y then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube South Pole"], client),
-					vec3(0, math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0)
-				)
-				ent.army:turnView(-1)
-			end
-		end,
-		onload = |stage|do
-			scene.drawBackground = drawBackground_sky
-			-- can't make these until stage exists so gotta make them onload
-			-- TODO class=Entrance and then I can populate .stage and I can store them as a table
-			Entrance{
-				stage = stage,
-				-- TODO it's not working...
-				-- maybe because the tile below is empty?
-				standPos = vec3(60, 33, 0),	-- solid?
-				destStageIndex = stageIndexForName!["Narshe"],
-				destPos = vec3(38, 0, 1),
-				turnDirIndex = 2,
-			}
+		-- world of balance as a cube (needs the lightmap to step back a bit)
+		-- so i could rotate the voxelmap model and then rotate the stand direction and rotate the surfaces or...
+		-- ... or just rotate the voxels inside
+		-- rot ident = north side
+		-- rot X = idk which longitude side
+		-- rot Z X = vector side
+		-- rot Z(2) X = veldt side
+		-- rot Z(3) X = west / dragon side
+		error"don't use the cube world, use individual sides, until I get walking-on-walls implemented"
+		stage:rotateVoxelsZ()	-- why doesn't Z(3) do the same as Z three times?
+		stage:rotateVoxelsZ()
+		stage:rotateVoxelsZ()
+		stage:rotateVoxelsX()
+	end,
+}
+stageArgs:insert{
+	name = "World of Balance Cube Side 1",
+	voxelmap = "World of Balance Cube Side 1",
+	sheet = 29,
+	palette = 22,
+	onClientStep = Stage.onClientStepWorld,
+	voxelmapCullSideFlags = 0x20,	-- outdoors
+	-- TODO all sides onClientExitBorder would be more concise if you had 2D<->3D mapping per-side somewhere ...
+	onClientExitBorder = |stage, ent|do	-- remap edges
+		local client = ent!.army!.client
+		if ent.standPos.x < 0 then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube Side 2"], client),
+				vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+			)
+		elseif ent.standPos.x >= stage.size.x then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube Side 4"], client),
+				vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+			)
+		elseif ent.standPos.y < 0 then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube North Pole"], client),
+				vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
+			)
+		elseif ent.standPos.y >= stage.size.y then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube South Pole"], client),
+				vec3(0, math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0)
+			)
+			ent.army:turnView(-1)
+		end
+	end,
+	onload = |stage|do
+		scene.drawBackground = drawBackground_sky
+		-- can't make these until stage exists so gotta make them onload
+		-- TODO class=Entrance and then I can populate .stage and I can store them as a table
+		Entrance{
+			stage = stage,
+			-- TODO it's not working...
+			-- maybe because the tile below is empty?
+			standPos = vec3(60, 33, 0),	-- solid?
+			destStageIndex = stageIndexForName!["Narshe"],
+			destPos = vec3(38, 0, 1),
+			turnDirIndex = 2,
+		}
 
-			Entrance{
-				stage = stage,
-				standPos = vec3(54, 99, 0),
-				destStageIndex = stageIndexForName!["Sabin's House"],
-				destPos = vec3(7, 0, 1),
-				turnDirIndex = 2,
-			}
+		Entrance{
+			stage = stage,
+			standPos = vec3(54, 99, 0),
+			destStageIndex = stageIndexForName!["Sabin's House"],
+			destPos = vec3(7, 0, 1),
+			turnDirIndex = 2,
+		}
 
-			Entrance{
+		Entrance{
+			stage = stage,
+			standPos = vec3(80, 76, 0),
+			size = vec3(2, 1, 2),
+			offsetDest = true,	-- 3x1 entrance => 3x1 exit
+			destStageIndex = stageIndexForName!["Figaro Castle Library"],
+			destPos = vec3(8, 0, 0),
+			turnDirIndex = 2,
+		}
+	end,
+}
+stageArgs:insert{
+	name = "World of Balance Cube Side 2",
+	voxelmap = "World of Balance Cube Side 2",
+	sheet = 29,
+	palette = 22,
+	onClientStep = Stage.onClientStepWorld,
+	voxelmapCullSideFlags = 0x20,	-- outdoors
+	onload = |stage|do
+		scene.drawBackground = drawBackground_sky
+	end,
+	onClientExitBorder = |stage, ent|do	-- remap edges
+		local client = ent!.army!.client
+		if ent.standPos.x < 0 then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube Side 3"], client),
+				vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+			)
+		elseif ent.standPos.x >= stage.size.x then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
+				vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+			)
+		elseif ent.standPos.y < 0 then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube North Pole"], client),
+				vec3(0, math.clamp(ent.standPos.x, 0, stage.size.x-1), 0)
+			)
+			ent.army:turnView(1)
+		elseif ent.standPos.y >= stage.size.y then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube South Pole"], client),
+				vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
+			)
+			ent.army:turnView(2)
+		end
+	end,
+	onload = |stage|do
+		Entrance{
+			stage = stage,
+			standPos = vec3(36, 128, 0),	-- where in the world map it is
+			destStageIndex = stageIndexForName!["Thamasa"],
+			destPos = vec3(24, 0, 3),		-- where it takes you to
+			turnDirIndex = 2,
+		}
+	end,
+}
+stageArgs:insert{
+	name = "World of Balance Cube Side 3",
+	voxelmap = "World of Balance Cube Side 3",
+	sheet = 29,
+	palette = 22,
+	onClientStep = Stage.onClientStepWorld,
+	voxelmapCullSideFlags = 0x20,	-- outdoors
+	onload = |stage|do
+		scene.drawBackground = drawBackground_sky
+	end,
+	onClientExitBorder = |stage, ent|do	-- remap edges
+		local client = ent!.army!.client
+		if ent.standPos.x < 0 then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube Side 4"], clietn),
+				vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+			)
+		elseif ent.standPos.x >= stage.size.x then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube Side 2"], client),
+				vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+			)
+		elseif ent.standPos.y < 0 then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube North Pole"], client),
+				vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0, 0)
+			)
+			ent.army:turnView(2)
+		elseif ent.standPos.y >= stage.size.y then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube South Pole"], client),
+				vec3(stage.size.x-1, math.clamp(ent.standPos.x, 0, stage.size.x-1), 0)
+			)
+			ent.army:turnView(1)
+		end
+	end,
+}
+stageArgs:insert{
+	name = "World of Balance Cube Side 4",
+	voxelmap = "World of Balance Cube Side 4",
+	sheet = 29,
+	palette = 22,
+	onClientStep = Stage.onClientStepWorld,
+	voxelmapCullSideFlags = 0x20,	-- outdoors
+	onload = |stage|do
+		scene.drawBackground = drawBackground_sky
+	end,
+	onClientExitBorder = |stage, ent|do	-- remap edges
+		local client = ent!.army!.client
+		if ent.standPos.x < 0 then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
+				vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+			)
+		elseif ent.standPos.x >= stage.size.x then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube Side 3"], client),
+				vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
+			)
+		elseif ent.standPos.y < 0 then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube North Pole"], client),
+				vec3(stage.size.x-1, math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0)
+			)
+			ent.army:turnView(-1)
+		elseif ent.standPos.y >= stage.size.y then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube South Pole"], client),
+				vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+			)
+		end
+	end,
+}
+stageArgs:insert{
+	name = "World of Balance Cube North Pole",
+	voxelmap = "World of Balance Cube North Pole",
+	sheet = 29,
+	palette = 22,
+	onClientStep = Stage.onClientStepWorld,
+	voxelmapCullSideFlags = 0x20,	-- outdoors
+	onload = |stage|do
+		scene.drawBackground = drawBackground_sky
+	end,
+	onClientExitBorder = |stage, ent|do	-- remap edges
+		local client = ent!.army!.client
+		if ent.standPos.x < 0 then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube Side 2"], client),
+				vec3(math.clamp(ent.standPos.y, 0, stage.size.y-1), 0, 0)
+			)
+			ent.army:turnView(-1)
+		elseif ent.standPos.x >= stage.size.x then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube Side 4"], client),
+				vec3(math.clamp(stage.size.y-1-ent.standPos.y, 0, stage.size.y-1), 0, 0)
+			)
+			ent.army:turnView(1)
+		elseif ent.standPos.y < 0 then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube Side 3"], client),
+				vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0, 0)
+			)
+			ent.army:turnView(2)
+		elseif ent.standPos.y >= stage.size.y then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
+				vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
+			)
+		end
+	end,
+}
+stageArgs:insert{
+	name = "World of Balance Cube South Pole",
+	voxelmap = "World of Balance Cube South Pole",
+	sheet = 29,
+	palette = 22,
+	onClientStep = Stage.onClientStepWorld,
+	voxelmapCullSideFlags = 0x20,	-- outdoors
+	onload = |stage|do
+		scene.drawBackground = drawBackground_sky
+	end,
+	onClientExitBorder = |stage, ent|do	-- remap edges
+		local client = ent!.army!.client
+		if ent.standPos.x < 0 then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
+				vec3(math.clamp(stage.size.y-1-ent.standPos.y, 0, stage.size.y-1), stage.size.x-1, 0)
+			)
+			ent.army:turnView(1)
+		elseif ent.standPos.x >= stage.size.x then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube Side 3"], client),
+				vec3(math.clamp(ent.standPos.y, 0, stage.size.y-1), stage.size.y-1, 0)
+			)
+			ent.army:turnView(-1)
+		elseif ent.standPos.y < 0 then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube Side 4"], client),
+				vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
+			)
+			--ent.army:turnView(-1)
+		elseif ent.standPos.y >= stage.size.y then
+			ent.army:moveToStage(
+				loadStage(stageIndexForName!["World of Balance Cube Side 2"], client),
+				vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
+			)
+			ent.army:turnView(2)
+		end
+	end,
+}
+
+do
+	-------------------------------- NARSHE - COMMON --------------------------------
+	-- stuff shared between Intro, WOB, and WOR
+
+	local Narshe_onload = |stage| do
+		scene.drawBackground = drawBackground_sky
+
+		-- for all chimneys, add steam animation overhead...
+		-- TODO same with pipes, and then extra for the first boiler
+		-- TODO here and in Narshe main
+		stage:voxeliter(|b,x,y,z|do
+			-- mesh == 20 i.e. chimeny, tex == 832 i.e. chimney
+			if b & 0x3ffffff == 832 | (20 << 10) then
+				ChimneySmoke{
+					stage = stage,
+					pos = {x,y,z},
+				}
+			end
+		end)
+
+		-- one boiler steaming
+		ChimneySmoke{
+			stage = stage,
+			pos = {40, 7.9, 2},
+		}
+
+		for _,v in ipairs{
+			vec3(44,8,2) + .5,
+			vec3(45,38,7) + .5,
+			vec3(34,40,6) + .5,
+			vec3(31,43,8) + .5,
+			vec3(39,48,9) + .5,
+			vec3(37.5,50,8) + .5,
+		} do
+			PipeSteam{
 				stage = stage,
-				standPos = vec3(80, 76, 0),
-				size = vec3(2, 1, 2),
-				offsetDest = true,	-- 3x1 entrance => 3x1 exit
-				destStageIndex = stageIndexForName!["Figaro Castle Library"],
-				destPos = vec3(8, 0, 0),
-				turnDirIndex = 2,
+				pos = v,
 			}
-		end,
-	},
-	{
-		name = "World of Balance Cube Side 2",
-		voxelmap = "World of Balance Cube Side 2",
-		sheet = 29,
-		palette = 22,
-		onClientStep = Stage.onClientStepWorld,
-		voxelmapCullSideFlags = 0x20,	-- outdoors
-		onload = |stage|do
-			scene.drawBackground = drawBackground_sky
-		end,
-		onClientExitBorder = |stage, ent|do	-- remap edges
-			local client = ent!.army!.client
-			if ent.standPos.x < 0 then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 3"], client),
-					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
-				)
-			elseif ent.standPos.x >= stage.size.x then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
-					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
-				)
-			elseif ent.standPos.y < 0 then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube North Pole"], client),
-					vec3(0, math.clamp(ent.standPos.x, 0, stage.size.x-1), 0)
-				)
-				ent.army:turnView(1)
-			elseif ent.standPos.y >= stage.size.y then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube South Pole"], client),
-					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
-				)
-				ent.army:turnView(2)
-			end
-		end,
-		onload = |stage|do
-			Entrance{
+		end
+
+		-- top-center anchor points:
+		for _,v in ipairs{
+			vec3(38 + .5, 14, 9 + .5),
+			vec3(38 + .5, 30, 7 + .5),
+			vec3(44 + .5, 41, 10 + .5),
+		} do
+			NarsheWindmill{
 				stage = stage,
-				standPos = vec3(36, 128, 0),	-- where in the world map it is
-				destStageIndex = stageIndexForName!["Thamasa"],
-				destPos = vec3(24, 0, 3),		-- where it takes you to
-				turnDirIndex = 2,
+				pos = v,
+				billboardPitch = false,
+				billboardYaw = false,
 			}
-		end,
-	},
-	{
-		name = "World of Balance Cube Side 3",
-		voxelmap = "World of Balance Cube Side 3",
-		sheet = 29,
-		palette = 22,
-		onClientStep = Stage.onClientStepWorld,
-		voxelmapCullSideFlags = 0x20,	-- outdoors
-		onload = |stage|do
-			scene.drawBackground = drawBackground_sky
-		end,
-		onClientExitBorder = |stage, ent|do	-- remap edges
-			local client = ent!.army!.client
-			if ent.standPos.x < 0 then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 4"], clietn),
-					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
-				)
-			elseif ent.standPos.x >= stage.size.x then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 2"], client),
-					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
-				)
-			elseif ent.standPos.y < 0 then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube North Pole"], client),
-					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0, 0)
-				)
-				ent.army:turnView(2)
-			elseif ent.standPos.y >= stage.size.y then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube South Pole"], client),
-					vec3(stage.size.x-1, math.clamp(ent.standPos.x, 0, stage.size.x-1), 0)
-				)
-				ent.army:turnView(1)
-			end
-		end,
-	},
-	{
-		name = "World of Balance Cube Side 4",
-		voxelmap = "World of Balance Cube Side 4",
-		sheet = 29,
-		palette = 22,
-		onClientStep = Stage.onClientStepWorld,
-		voxelmapCullSideFlags = 0x20,	-- outdoors
-		onload = |stage|do
-			scene.drawBackground = drawBackground_sky
-		end,
-		onClientExitBorder = |stage, ent|do	-- remap edges
-			local client = ent!.army!.client
-			if ent.standPos.x < 0 then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
-					vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
-				)
-			elseif ent.standPos.x >= stage.size.x then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 3"], client),
-					vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
-				)
-			elseif ent.standPos.y < 0 then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube North Pole"], client),
-					vec3(stage.size.x-1, math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0)
-				)
-				ent.army:turnView(-1)
-			elseif ent.standPos.y >= stage.size.y then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube South Pole"], client),
-					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
-				)
-			end
-		end,
-	},
-	{
-		name = "World of Balance Cube North Pole",
-		voxelmap = "World of Balance Cube North Pole",
-		sheet = 29,
-		palette = 22,
-		onClientStep = Stage.onClientStepWorld,
-		voxelmapCullSideFlags = 0x20,	-- outdoors
-		onload = |stage|do
-			scene.drawBackground = drawBackground_sky
-		end,
-		onClientExitBorder = |stage, ent|do	-- remap edges
-			local client = ent!.army!.client
-			if ent.standPos.x < 0 then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 2"], client),
-					vec3(math.clamp(ent.standPos.y, 0, stage.size.y-1), 0, 0)
-				)
-				ent.army:turnView(-1)
-			elseif ent.standPos.x >= stage.size.x then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 4"], client),
-					vec3(math.clamp(stage.size.y-1-ent.standPos.y, 0, stage.size.y-1), 0, 0)
-				)
-				ent.army:turnView(1)
-			elseif ent.standPos.y < 0 then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 3"], client),
-					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0, 0)
-				)
-				ent.army:turnView(2)
-			elseif ent.standPos.y >= stage.size.y then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
-					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
-				)
-			end
-		end,
-	},
-	{
-		name = "World of Balance Cube South Pole",
-		voxelmap = "World of Balance Cube South Pole",
-		sheet = 29,
-		palette = 22,
-		onClientStep = Stage.onClientStepWorld,
-		voxelmapCullSideFlags = 0x20,	-- outdoors
-		onload = |stage|do
-			scene.drawBackground = drawBackground_sky
-		end,
-		onClientExitBorder = |stage, ent|do	-- remap edges
-			local client = ent!.army!.client
-			if ent.standPos.x < 0 then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
-					vec3(math.clamp(stage.size.y-1-ent.standPos.y, 0, stage.size.y-1), stage.size.x-1, 0)
-				)
-				ent.army:turnView(1)
-			elseif ent.standPos.x >= stage.size.x then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 3"], client),
-					vec3(math.clamp(ent.standPos.y, 0, stage.size.y-1), stage.size.y-1, 0)
-				)
-				ent.army:turnView(-1)
-			elseif ent.standPos.y < 0 then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 4"], client),
-					vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
-				)
-				--ent.army:turnView(-1)
-			elseif ent.standPos.y >= stage.size.y then
-				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 2"], client),
-					vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
-				)
-				ent.army:turnView(2)
-			end
-		end,
-	},
+		end
+
+		-- lower-left anchor points, big wheel on the right?
+		for _,v in ipairs{
+			vec3(48, 13, 10),
+			vec3(54, 36, 11),
+			vec3(47, 53, 14),
+		} do
+			MineGears{
+				stage = stage,
+				pos = v + vec3(1.5, .5, 0),
+				spriteScale = vec2(-1, 1),	-- specify hflip ...
+				billboardPitch = false,
+				anglePitch = -.5 * math.pi,
+				billboardYaw = false,
+			}
+		end
+
+		-- lower-right anchor points, big wheel on the left:
+		for _,v in ipairs{
+			vec3(37, 12, 2),
+			vec3(16, 29, 10),	-- will change
+			vec3(16, 33, 10),	-- will change
+			vec3(28, 47, 9),
+		} do
+			MineGears{
+				stage = stage,
+				pos = v + vec3(-.5, .5, 0),
+				billboardPitch = false,
+				anglePitch = -.5 * math.pi,
+				billboardYaw = false,
+			}
+		end
+	end
 
 	-------------------------------- WOB NARSHE --------------------------------
 
-	{
+	stageArgs:insert{
 		name = "Narshe",
 		voxelmap = "Narshe",
 		sheet = 10,
 		palette = 2,
 		voxelmapCullSideFlags = 0x20,	-- outdoors
 		onload = |stage|do
-			scene.drawBackground = drawBackground_sky
+			Narshe_onload(stage)
 
 			Entrance{
 				stage = stage,
@@ -744,15 +799,22 @@ local stageArgs = {
 				)
 			end
 		end,
-	},
-	{
+	}
+
+	local Narshe2_onload = |stage|do
+		scene.drawBackground = drawBackground_sky
+	end
+
+	-- tempted to merge this with Narshe ...
+	stageArgs:insert{
 		name = "Narshe 2",
 		voxelmap = "Narshe 2",
 		sheet = 10,
 		palette = 2,
 		voxelmapCullSideFlags = 0x20,	-- outdoors
 		onload = |stage|do
-			scene.drawBackground = drawBackground_sky
+			Narshe2_onload(stage)
+
 			Entrance{
 				stage = stage,
 				standPos = vec3(14, 29, 3),
@@ -764,8 +826,8 @@ local stageArgs = {
 		end,
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(38, 63, 7),
-	},
-	{
+	}
+	stageArgs:insert{
 		name = "Narshe Weapon Shop",
 		voxelmap = "Narshe Weapon Shop",
 		sheet = 31,
@@ -782,8 +844,8 @@ local stageArgs = {
 				destPos = vec3(32, 31, 5),
 			}
 		end,
-	},
-	{
+	}
+	stageArgs:insert{
 		name = "Narshe Armor Shop",
 		voxelmap = "Narshe Armor Shop",
 		sheet = 31,
@@ -806,8 +868,8 @@ local stageArgs = {
 				destPos = vec3(46, 47, 11),
 			}
 		end,
-	},
-	{
+	}
+	stageArgs:insert{
 		name = "Narshe Item Shop",
 		voxelmap = "Narshe Item Shop",
 		sheet = 31,
@@ -824,8 +886,8 @@ local stageArgs = {
 				destPos = vec3(41, 39, 5),
 			}
 		end,
-	},
-	{
+	}
+	stageArgs:insert{
 		name = "Narshe Relic Shop",
 		voxelmap = "Narshe Relic Shop",
 		sheet = 31,
@@ -842,8 +904,8 @@ local stageArgs = {
 				destPos = vec3(29, 36, 5),
 			}
 		end,
-	},
-	{
+	}
+	stageArgs:insert{
 		name = "Narshe Inn",
 		voxelmap = "Narshe Inn",
 		sheet = 31,
@@ -860,8 +922,8 @@ local stageArgs = {
 				destPos = vec3(41, 25, 2),
 			}
 		end,
-	},
-	{
+	}
+	stageArgs:insert{
 		name = "Narshe Elder's House",
 		voxelmap = "Narshe Elder's House",
 		sheet = 31,
@@ -878,8 +940,8 @@ local stageArgs = {
 				destPos = vec3(18, 39, 12),
 			}
 		end,
-	},
-	{
+	}
+	stageArgs:insert{
 		name = "Narshe Treasure House",
 		voxelmap = "Narshe Treasure House",
 		sheet = 31,
@@ -896,8 +958,8 @@ local stageArgs = {
 				destPos = vec3(52, 20, 11),
 			}
 		end,
-	},
-	{
+	}
+	stageArgs:insert{
 		name = "Narshe Arvis' House",
 		voxelmap = "Narshe Arvis' House",
 		sheet = 31,
@@ -914,8 +976,8 @@ local stageArgs = {
 				destPos = vec3(49, 45, 11),
 			}
 		end,
-	},
-	{
+	}
+	stageArgs:insert{
 		name = "Narshe Old Man's House",
 		voxelmap = "Narshe Old Man's House",
 		sheet = 31,
@@ -932,8 +994,8 @@ local stageArgs = {
 				destPos = vec3(32, 45, 7),
 			}
 		end,
-	},
-	{
+	}
+	stageArgs:insert{
 		name = "Narshe Tutorial House",
 		voxelmap = "Narshe Tutorial House",
 		sheet = 31,
@@ -951,8 +1013,8 @@ local stageArgs = {
 				destPos = vec3(33, 7, 1),
 			}
 		end,
-	},
-	{
+	}
+	stageArgs:insert{
 		name = "Narshe North Caves",
 		voxelmap = "Narshe North Caves",
 		sheet = 34,
@@ -974,11 +1036,11 @@ local stageArgs = {
 			}
 
 		end,
-	},
+	}
 
 	-------------------------------- INTRO NARSHE --------------------------------
 
-	{
+	stageArgs:insert{
 		name = 'Narshe Intro Cliff - Intro',
 		voxelmap = 'Narshe Intro Cliff',
 		sheet = 10,
@@ -988,8 +1050,8 @@ local stageArgs = {
 		turnDirIndex = 2,
 		voxelmapCullSideFlags = 0x20,	-- outdoors voxelmap = render all sides (except bottom)
 		useSunlight = true,
-	},
-	{
+	}
+	stageArgs:insert{
 		name = "Narshe - Intro",
 		voxelmap = "Narshe",
 		sheet = 10,
@@ -997,7 +1059,7 @@ local stageArgs = {
 		voxelmapCullSideFlags = 0x20,	-- outdoors
 		useSunlight = true,
 		onload = |stage|do
-			scene.drawBackground = drawBackground_sky
+			Narshe_onload(stage)
 
 			-- TODO ... touch triggers dont want to stand, they will need to float in the air or something
 			TouchTrigger{
@@ -1043,86 +1105,6 @@ local stageArgs = {
 					playerFightRandomPlacement(client, 'Guard', 'Lobo', 'Lobo')
 				end,
 			}
-		
-
-			-- for all chimneys, add steam animation overhead...
-			-- TODO same with pipes, and then extra for the first boiler
-			-- TODO here and in Narshe main
-			stage:voxeliter(|b,x,y,z|do
-				-- mesh == 20 i.e. chimeny, tex == 832 i.e. chimney
-				if b & 0x3ffffff == 832 | (20 << 10) then	
-					ChimneySmoke{
-						stage = stage,
-						pos = {x,y,z},
-					}
-				end
-			end)
-
-			-- one boiler steaming
-			ChimneySmoke{
-				stage = stage,
-				pos = {40, 7.9, 2},
-			}
-
-			for _,v in ipairs{
-				vec3(44,8,2) + .5,
-				vec3(45,38,7) + .5,
-				vec3(34,40,6) + .5,
-				vec3(31,43,8) + .5,
-				vec3(39,48,9) + .5,
-				vec3(37.5,50,8) + .5,
-			} do
-				PipeSteam{
-					stage = stage,
-					pos = v,
-				}
-			end
-	
-			-- top-center anchor points:
-			for _,v in ipairs{
-				vec3(38 + .5, 14, 9 + .5),
-				vec3(38 + .5, 30, 7 + .5),
-				vec3(44 + .5, 41, 10 + .5),
-			} do
-				NarsheWindmill{
-					stage = stage,
-					pos = v,
-					billboardPitch = false,
-					billboardYaw = false,
-				}
-			end
-
-			-- lower-left anchor points, big wheel on the right?
-			for _,v in ipairs{
-				vec3(48, 13, 10),
-				vec3(54, 36, 11),
-				vec3(47, 53, 14),
-			} do
-				MineGears{
-					stage = stage,
-					pos = v + vec3(1.5, .5, 0),
-					spriteScale = vec2(-1, 1),	-- specify hflip ...
-					billboardPitch = false,
-					anglePitch = -.5 * math.pi,
-					billboardYaw = false,
-				}
-			end
-		
-			-- lower-right anchor points, big wheel on the left:
-			for _,v in ipairs{
-				vec3(37, 12, 2),
-				vec3(16, 29, 10),	-- will change
-				vec3(16, 33, 10),	-- will change
-				vec3(28, 47, 9),
-			} do
-				MineGears{
-					stage = stage,
-					pos = v + vec3(-.5, .5, 0),
-					billboardPitch = false,
-					anglePitch = -.5 * math.pi,
-					billboardYaw = false,
-				}
-			end
 		end,
 		onClientExitBorder = |stage, ent|do	-- remap edges
 			local client = ent!.army!.client
@@ -1140,8 +1122,8 @@ local stageArgs = {
 				)
 			end
 		end,
-	},
-	{
+	}
+	stageArgs:insert{
 		name = "Narshe 2 - Intro",
 		voxelmap = "Narshe 2",
 		sheet = 10,
@@ -1149,7 +1131,8 @@ local stageArgs = {
 		voxelmapCullSideFlags = 0x20,	-- outdoors
 		useSunlight = true,
 		onload = |stage|do
-			scene.drawBackground = drawBackground_sky
+			Narshe2_onload(stage)
+
 			Entrance{
 				stage = stage,
 				standPos = vec3(14, 29, 3),
@@ -1171,10 +1154,10 @@ local stageArgs = {
 					playerFightRandomPlacement(client, 'Guard', 'Guard', 'Vomammoth', 'Vomammoth')
 				end,
 			}
-
 		end,
-	},
-	{
+	}
+
+	stageArgs:insert{
 		name = "Narshe North Caves - Intro",
 		voxelmap = "Narshe North Caves",
 		sheet = 34,
@@ -1236,11 +1219,11 @@ local stageArgs = {
 			-- insert PointLight's over them.
 			stage:addLightsFor(|voxelIndex| voxelIndex == 0x50000b6c)
 		end,
-	},
+	}
 
 	-------------------------------- WOB REST --------------------------------
 
-	{
+	stageArgs:insert{
 		name = "Sabin's House",
 		voxelmap = "Sabin's House",
 		sheet = 8,
@@ -1252,8 +1235,8 @@ local stageArgs = {
 		onload=|stage|do
 			scene.drawBackground = drawBackground_sky
 		end,
-	},
-	{
+	}
+	stageArgs:insert{
 		name = "Thamasa",
 		voxelmap = "Thamasa",
 		sheet = 8,
@@ -1266,9 +1249,9 @@ local stageArgs = {
 			scene.drawBackground = drawBackground_sky
 			-- TODO load NPCs
 		end,
-	},
+	}
 
-	{
+	stageArgs:insert{
 		name = "Figaro Castle Library",
 		voxelmap = "Figaro Castle Library",
 		sheet = 8,
@@ -1280,9 +1263,9 @@ local stageArgs = {
 		onload=|stage|do
 			scene.drawBackground = drawBackground_black
 		end,
-	},
+	}
+end
 
-}
 for index,args in ipairs(stageArgs) do
 	args.index = index
 	args.voxelmapIndex = voxelmapIndexForName![args.voxelmap]
@@ -1367,8 +1350,8 @@ end
 
 -- TODO game holds multipel stages? idk how should server setup work?
 -- then scene:start should be per-client ... i.e. use startClient more
---scene = scene_1			-- testing map, in Narshe atm
+scene = scene_1			-- testing map, in Narshe atm
 --scene = scene_2			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
 --scene = scene_3			-- WoB flat side outside Narshe
-scene = scene_4				-- Narshe Intro
+--scene = scene_4				-- Narshe Intro
 scene:start()
