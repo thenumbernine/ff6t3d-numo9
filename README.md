@@ -135,6 +135,7 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 23 = corner profile: 0,1,0,1.  center edge along x=y is at z=1, other two corners are at z=-1 (2 corners up saddle)
 24 = corner profile: 0,0,0,1.  `z=x+y+1`, same as 22 but with edge flipped so that 1/2 is empty and the other 1/2 is a slope from z=-1 to z=1 at the corner.
 25 = corner profile: 0,1,1,1.  slope from x-,y- at z- up to middle edge, fits with 24 to make a 2:1 slope along diagonal, also fits with one-corner-down.
+26 = tombstone for thamasa
 TODO MAYBE 26 = 23 saddle but with top quad's edges flipped so low has the folding edge, not high.
 
 maybe make a ... cube like 0 except with no z- face.  great for optimizing bottom-borders where you never plan to see the bottom.
