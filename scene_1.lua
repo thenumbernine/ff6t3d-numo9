@@ -50,11 +50,11 @@ scene_1.start = |:| do
 	-- TODO instead of a global, have main collect stages , create and destroy as clients request them.
 
 	--self.stage = loadStage(stageIndexForName!["Sabin's House"])
-	--self.stage = loadStage(stageIndexForName!["Thamasa"])
+	self.stage = loadStage(stageIndexForName!["Thamasa"])
 	--self.stage = loadStage(stageIndexForName!["Orbonne Monestary"])
 	--self.stage = loadStage(stageIndexForName!["Temp Procedural World"])
 	--self.stage = loadStage(stageIndexForName!["Figaro Castle Library"])
-	self.stage = loadStage(stageIndexForName!["Narshe"])
+	--self.stage = loadStage(stageIndexForName!["Narshe"])
 	--self.stage = loadStage(stageIndexForName!["World of Balance Cube Side 1"])
 
 	-- this is for rnadom monster generation ... hmm ... 
