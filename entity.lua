@@ -27,7 +27,7 @@ Entity.init = |:,args| do
 
 	-- allow args to override self, which could have been set from job
 	self.anim = args.anim ?? self.anim
-	self.animSpeed = args.animSpeed ?? self.animSpeed	
+	self.animSpeed = args.animSpeed ?? self.animSpeed
 	self.spriteIndex = args.spriteIndex ?? self.spriteIndex
 	self.spriteWidth = args.spriteWidth ?? self.spriteWidth
 	self.spriteHeight = args.spriteHeight ?? self.spriteHeight
@@ -611,7 +611,7 @@ ChimneySmoke.draw = |:, client|do
 	local frame = animGetFrame(self.anim, self.seq, self.frameIndex, 0, self.animSpeed)
 	local spriteWidth = frame.spriteWidth
 	local spriteHeight = frame.spriteHeight
-		
+
 	blend(1)
 
 	matpush()
@@ -619,9 +619,9 @@ ChimneySmoke.draw = |:, client|do
 	-- so offset by half to get it to center on chimney correctly
 	mattrans(x + spriteWidth/4, y + .5, z + spriteHeight/4)
 	matrot(-.5 * math.pi, 1, 0, 0)
-	
+
 	poke(ramaddr'paletteBlobIndex', self.palette or 0)
-	
+
 	spr(frame.spriteIndex,
 		self.spriteScale.x * 4 * spriteWidth / 16,
 		-self.spriteScale.y * 8 * spriteHeight / 16,
@@ -630,8 +630,8 @@ ChimneySmoke.draw = |:, client|do
 		-self.spriteScale.x / 16, self.spriteScale.y / 16
 	)
 
-	-- TODO maybe don't "shut down" state, 
-	-- because if the next object has matching state 
+	-- TODO maybe don't "shut down" state,
+	-- because if the next object has matching state
 	-- (and if I created them in seqence then this is more often than not)
 	-- then there will be less state transitions
 	poke(ramaddr'paletteBlobIndex', 0)
@@ -679,14 +679,14 @@ NarsheMinesTorch.anim = anims.NarsheMinesTorch
 NarsheMinesTorch.animSpeed = 12
 NarsheMinesTorch.palette = 27
 
-NarsheMineLamp = Entity:subclass()
-NarsheMineLamp.name = 'NarsheMineLamp'
-NarsheMineLamp.noGravity = true
-NarsheMineLamp.solid = false
-NarsheMineLamp.canBattle = false
-NarsheMineLamp.anim = anims.NarsheMineLamp
-NarsheMineLamp.animSpeed = 12
-NarsheMineLamp.palette = 27
+NarsheMinesLamp = Entity:subclass()
+NarsheMinesLamp.name = 'NarsheMinesLamp'
+NarsheMinesLamp.noGravity = true
+NarsheMinesLamp.solid = false
+NarsheMinesLamp.canBattle = false
+NarsheMinesLamp.anim = anims.NarsheMinesLamp
+NarsheMinesLamp.animSpeed = 12
+NarsheMinesLamp.palette = 27
 
 
 

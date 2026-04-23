@@ -727,7 +727,7 @@ do
 				billboardYaw = false,
 			}
 		end
-	
+
 		-- lower-right anchor points, big wheel on the left:
 		for _,v in ipairs{
 			vec3(21, 18, 8),
@@ -740,22 +740,46 @@ do
 				billboardYaw = false,
 			}
 		end
-	
+
 		stage:voxeliter(|b,x,y,z|do
 			-- mesh == 2 i.e. billboard, tex == 0 i.e. torch
 			if b & 0x3ffffff == 0 | (2 << 10) then
-				NarsheMineTorch{
+				NarsheMinesTorch{
 					stage = stage,
-					pos = {x,y,z},
+					pos = {x+.5,y+.5,z},
 				}
+
+				-- TODO or add the light-insertion to the lamp update
+				PointLight{
+					stage = stage,
+					pos = vec3(x,y,z) + .5,
+					ambient = {0, 0, 0}, --{1, .7, .2},
+					diffuse = {1, .7, .5},
+					diffuseNoise = {.5, 1},	-- noise range.
+					specular = {1, 1, 1, 5},
+					distAtten = {.7, 0, .05},
+				}
+				return 0xffffffff
 			end
 			-- mesh == 2 i.e. billboard, tex == 3<<5 i.e. lamp
 			if b & 0x3ffffff == 0 | (4 << 5) | (2 << 10) then
-				NarsheMineLamp{
+				NarsheMinesLamp{
 					stage = stage,
-					pos = {x,y,z},
+					pos = {x+.5,y+.5,z},
 				}
-			end	
+
+				-- TODO or add the light-insertion to the lamp update
+				PointLight{
+					stage = stage,
+					pos = vec3(x,y,z) + .5,
+					ambient = {0, 0, 0}, --{1, .7, .2},
+					diffuse = {1, .7, .5},
+					diffuseNoise = {.5, 1},	-- noise range.
+					specular = {1, 1, 1, 5},
+					distAtten = {.7, 0, .05},
+				}
+				return 0xffffffff
+			end
 		end)
 	end
 
