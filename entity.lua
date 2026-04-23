@@ -652,7 +652,6 @@ PipeSteam.anim = anims.PipeSteam
 PipeSteam.animSpeed = 12
 PipeSteam.palette = 28
 
-
 MineGears = Entity:subclass()
 MineGears.name = 'MineGears'
 MineGears.noGravity = true
@@ -662,7 +661,6 @@ MineGears.anim = anims.MineGears
 MineGears.animSpeed = 12
 MineGears.palette = 28
 
-
 NarsheWindmill = Entity:subclass()
 NarsheWindmill.name = 'NarsheWindmill'
 NarsheWindmill.noGravity = true
@@ -671,6 +669,24 @@ NarsheWindmill.canBattle = false
 NarsheWindmill.anim = anims.NarsheWindmill
 NarsheWindmill.animSpeed = 12
 NarsheWindmill.palette = 28
+
+NarsheMinesTorch = Entity:subclass()
+NarsheMinesTorch.name = 'NarsheMinesTorch'
+NarsheMinesTorch.noGravity = true
+NarsheMinesTorch.solid = false
+NarsheMinesTorch.canBattle = false
+NarsheMinesTorch.anim = anims.NarsheMinesTorch
+NarsheMinesTorch.animSpeed = 12
+NarsheMinesTorch.palette = 27
+
+NarsheMineLamp = Entity:subclass()
+NarsheMineLamp.name = 'NarsheMineLamp'
+NarsheMineLamp.noGravity = true
+NarsheMineLamp.solid = false
+NarsheMineLamp.canBattle = false
+NarsheMineLamp.anim = anims.NarsheMineLamp
+NarsheMineLamp.animSpeed = 12
+NarsheMineLamp.palette = 27
 
 
 

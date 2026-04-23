@@ -558,22 +558,22 @@ do	-- narshe mines lamp, sheet 34, palette 27
 		name = 'NarsheMinesLamp',
 		frames = {
 			stand1 = {
-				spriteIndex = 0 | (3 << 5) | (34 << 10),
+				spriteIndex = 0 | (4 << 5) | (34 << 10),
 				spriteWidth = 2,
 				spriteHeight = 2,
 			},
 			stand2 = {
-				spriteIndex = 2 | (3 << 5) | (34 << 10),
+				spriteIndex = 2 | (4 << 5) | (34 << 10),
 				spriteWidth = 2,
 				spriteHeight = 2,
 			},
 			stand3 = {
-				spriteIndex = 4 | (3 << 5) | (34 << 10),
+				spriteIndex = 4 | (4 << 5) | (34 << 10),
 				spriteWidth = 2,
 				spriteHeight = 2,
 			},
 			stand4 = {
-				spriteIndex = 6 | (3 << 5) | (34 << 10),
+				spriteIndex = 6 | (4 << 5) | (34 << 10),
 				spriteWidth = 2,
 				spriteHeight = 2,
 			},

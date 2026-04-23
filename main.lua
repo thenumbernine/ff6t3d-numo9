@@ -703,6 +703,63 @@ do
 		end
 	end
 
+	local Narshe2_onload = |stage|do
+		scene.drawBackground = drawBackground_sky
+	end
+
+	local NarsheNorthCaves_onload = |stage|do
+		scene.drawBackground = drawBackground_black
+
+		-- where there's torch voxels,
+		-- insert PointLight's over them.
+		stage:addLightsFor(|voxelIndex| voxelIndex == 0x50000b6c)
+
+		-- lower-left anchor points, big wheel on the right:
+		for _,v in ipairs{
+			vec3(29, 19, 1),
+		} do
+			MineGears{
+				stage = stage,
+				pos = v + vec3(1.5, .5, 0),
+				spriteScale = vec2(-1, 1),	-- specify hflip ...
+				billboardPitch = false,
+				anglePitch = -.5 * math.pi,
+				billboardYaw = false,
+			}
+		end
+	
+		-- lower-right anchor points, big wheel on the left:
+		for _,v in ipairs{
+			vec3(21, 18, 8),
+		} do
+			MineGears{
+				stage = stage,
+				pos = v + vec3(-.5, .5, 0),
+				billboardPitch = false,
+				anglePitch = -.5 * math.pi,
+				billboardYaw = false,
+			}
+		end
+	
+		stage:voxeliter(|b,x,y,z|do
+			-- mesh == 2 i.e. billboard, tex == 0 i.e. torch
+			if b & 0x3ffffff == 0 | (2 << 10) then
+				NarsheMineTorch{
+					stage = stage,
+					pos = {x,y,z},
+				}
+			end
+			-- mesh == 2 i.e. billboard, tex == 3<<5 i.e. lamp
+			if b & 0x3ffffff == 0 | (4 << 5) | (2 << 10) then
+				NarsheMineLamp{
+					stage = stage,
+					pos = {x,y,z},
+				}
+			end	
+		end)
+	end
+
+
 	-------------------------------- WOB NARSHE --------------------------------
 
 	stageArgs:insert{
@@ -800,10 +857,6 @@ do
 			end
 		end,
 	}
-
-	local Narshe2_onload = |stage|do
-		scene.drawBackground = drawBackground_sky
-	end
 
 	-- tempted to merge this with Narshe ...
 	stageArgs:insert{
@@ -1155,41 +1208,6 @@ do
 			}
 		end,
 	}
-
-	local NarsheNorthCaves_onload = |stage|do
-		scene.drawBackground = drawBackground_black
-
-		-- where there's torch voxels,
-		-- insert PointLight's over them.
-		stage:addLightsFor(|voxelIndex| voxelIndex == 0x50000b6c)
-
-		-- lower-left anchor points, big wheel on the right:
-		for _,v in ipairs{
-			vec3(29, 19, 1),
-		} do
-			MineGears{
-				stage = stage,
-				pos = v + vec3(1.5, .5, 0),
-				spriteScale = vec2(-1, 1),	-- specify hflip ...
-				billboardPitch = false,
-				anglePitch = -.5 * math.pi,
-				billboardYaw = false,
-			}
-		end
-	
-		-- lower-right anchor points, big wheel on the left:
-		for _,v in ipairs{
-			vec3(21, 18, 8),
-		} do
-			MineGears{
-				stage = stage,
-				pos = v + vec3(-.5, .5, 0),
-				billboardPitch = false,
-				anglePitch = -.5 * math.pi,
-				billboardYaw = false,
-			}
-		end
-	end
 
 	stageArgs:insert{
 		name = "Narshe North Caves - Intro",
