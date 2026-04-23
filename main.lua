@@ -670,7 +670,7 @@ do
 			}
 		end
 
-		-- lower-left anchor points, big wheel on the right?
+		-- lower-left anchor points, big wheel on the right:
 		for _,v in ipairs{
 			vec3(48, 13, 10),
 			vec3(54, 36, 11),
@@ -1023,7 +1023,7 @@ do
 		exitBorderDestPos = vec3(15, 28, 1),
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
-			scene.drawBackground = drawBackground_black
+			NarsheNorthCaves_onload(stage)
 
 			-- exit outside
 			Entrance{
@@ -1034,7 +1034,6 @@ do
 				destStageIndex = stageIndexForName!["Narshe 2"],
 				destPos = vec3(14, 28, 3),
 			}
-
 		end,
 	}
 
@@ -1157,6 +1156,41 @@ do
 		end,
 	}
 
+	local NarsheNorthCaves_onload = |stage|do
+		scene.drawBackground = drawBackground_black
+
+		-- where there's torch voxels,
+		-- insert PointLight's over them.
+		stage:addLightsFor(|voxelIndex| voxelIndex == 0x50000b6c)
+
+		-- lower-left anchor points, big wheel on the right:
+		for _,v in ipairs{
+			vec3(29, 19, 1),
+		} do
+			MineGears{
+				stage = stage,
+				pos = v + vec3(1.5, .5, 0),
+				spriteScale = vec2(-1, 1),	-- specify hflip ...
+				billboardPitch = false,
+				anglePitch = -.5 * math.pi,
+				billboardYaw = false,
+			}
+		end
+	
+		-- lower-right anchor points, big wheel on the left:
+		for _,v in ipairs{
+			vec3(21, 18, 8),
+		} do
+			MineGears{
+				stage = stage,
+				pos = v + vec3(-.5, .5, 0),
+				billboardPitch = false,
+				anglePitch = -.5 * math.pi,
+				billboardYaw = false,
+			}
+		end
+	end
+
 	stageArgs:insert{
 		name = "Narshe North Caves - Intro",
 		voxelmap = "Narshe North Caves",
@@ -1189,7 +1223,7 @@ do
 		end,
 
 		onload = |stage|do
-			scene.drawBackground = drawBackground_black
+			NarsheNorthCaves_onload(stage)
 
 			-- exit outside
 			Entrance{
@@ -1213,11 +1247,6 @@ do
 			}
 
 			-- TODO put Tritoch up there too, doing nothing
-
-
-			-- where there's torch voxels,
-			-- insert PointLight's over them.
-			stage:addLightsFor(|voxelIndex| voxelIndex == 0x50000b6c)
 		end,
 	}
 
@@ -1350,8 +1379,8 @@ end
 
 -- TODO game holds multipel stages? idk how should server setup work?
 -- then scene:start should be per-client ... i.e. use startClient more
-scene = scene_1			-- testing map, in Narshe atm
+--scene = scene_1			-- testing map, in Narshe atm
 --scene = scene_2			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
 --scene = scene_3			-- WoB flat side outside Narshe
---scene = scene_4				-- Narshe Intro
+scene = scene_4				-- Narshe Intro
 scene:start()
