@@ -1199,6 +1199,7 @@ do
 			end
 		end,
 	}
+	-- merge this and Narshe?
 	stageArgs:insert{
 		name = "Narshe 2 - Intro",
 		voxelmap = "Narshe 2",
