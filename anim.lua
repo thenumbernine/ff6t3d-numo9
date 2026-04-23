@@ -358,7 +358,7 @@ do
 	table.insert(anims, anim)
 end
 
-do	-- narshe chimney smoke
+do	-- narshe chimney smoke, sheet 35, palette 28
 	local anim = {
 		name = 'ChimneySmoke',
 		frames = {
@@ -397,7 +397,7 @@ do	-- narshe chimney smoke
 	table.insert(anims, anim)
 end
 
-do	-- narshe pipe steam
+do	-- narshe pipe steam, sheet 35, palette 28
 	local anim = {
 		name = 'PipeSteam',
 		frames = {
@@ -436,7 +436,7 @@ do	-- narshe pipe steam
 	table.insert(anims, anim)
 end
 
-do	-- narshe chimney smoke
+do	-- narshe chimney smoke, sheet 35, palette 28
 	local anim = {
 		name = 'MineGears',
 		frames = {
@@ -475,7 +475,7 @@ do	-- narshe chimney smoke
 	table.insert(anims, anim)
 end
 
-do	-- narshe windmill
+do	-- narshe windmill, sheet 35, palette 28
 	local anim = {
 		name = 'NarsheWindmill',
 		frames = {
@@ -514,8 +514,83 @@ do	-- narshe windmill
 	table.insert(anims, anim)
 end
 
+do	-- narshe mines torch, sheet 34, palette 27
+	local anim = {
+		name = 'NarsheMinesTorch',
+		frames = {
+			stand1 = {
+				spriteIndex = 0 | (0 << 5) | (34 << 10),
+				spriteWidth = 2,
+				spriteHeight = 3,
+			},
+			stand2 = {
+				spriteIndex = 2 | (0 << 5) | (34 << 10),
+				spriteWidth = 2,
+				spriteHeight = 3,
+			},
+			stand3 = {
+				spriteIndex = 4 | (0 << 5) | (34 << 10),
+				spriteWidth = 2,
+				spriteHeight = 3,
+			},
+			stand4 = {
+				spriteIndex = 6 | (0 << 5) | (34 << 10),
+				spriteWidth = 2,
+				spriteHeight = 3,
+			},
+		},
+		seqs = {
+			stand = {
+				SeqFrame'stand1',
+				SeqFrame'stand2',
+				SeqFrame'stand3',
+				SeqFrame'stand4',
+			},
+		},
+	}
+	anim.frame0 = anim.frames!.stand1
+	anim.seq0 = anim.seqs!.stand
+	table.insert(anims, anim)
+end
 
-
+do	-- narshe mines lamp, sheet 34, palette 27
+	local anim = {
+		name = 'NarsheMinesLamp',
+		frames = {
+			stand1 = {
+				spriteIndex = 0 | (3 << 5) | (34 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			stand2 = {
+				spriteIndex = 2 | (3 << 5) | (34 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			stand3 = {
+				spriteIndex = 4 | (3 << 5) | (34 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			stand4 = {
+				spriteIndex = 6 | (3 << 5) | (34 << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+		},
+		seqs = {
+			stand = {
+				SeqFrame'stand1',
+				SeqFrame'stand2',
+				SeqFrame'stand3',
+				SeqFrame'stand4',
+			},
+		},
+	}
+	anim.frame0 = anim.frames!.stand1
+	anim.seq0 = anim.seqs!.stand
+	table.insert(anims, anim)
+end
 
 applyNamedFields(anims)
 
