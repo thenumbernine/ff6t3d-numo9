@@ -301,7 +301,7 @@ end
 -- TODO this should becomes the `scene` list.  merge scenes and this.
 --  or wait nah, we should have multiple stages loaded and cached as well, and they should be separate of multiple voxelmaps.
 stages = table()
-local stageArgs = table()
+stageArgs = table()
 stageArgs:insert{
 	name = "Orbonne Monestary",
 	voxelmap = "Orbonne Monestary",
@@ -900,6 +900,30 @@ do
 				destStageIndex = stageIndexForName!["Narshe North Caves"],
 				destPos = vec3(10, 3, 0),
 			}
+	
+			-- upper bridge exit, to caves loop-around-stairs	
+			Entrance{
+				stage = stage,
+				standPos = vec3(22, 19, 8),
+				destStageIndex = stageIndexForName!["Narshe North Caves"],
+				destPos = vec3(17, 15, 4),
+			}
+	
+			-- exit bypass of the collapsed bridge, Narshe side
+			Entrance{
+				stage = stage,
+				standPos = vec3(9, 31, 11),
+				destStageIndex = stageIndexForName!["Narshe North Caves"],
+				destPos = vec3(21, 31, 4),
+			}
+		
+			-- exit bypass of the collapsed bridge, Cliff side
+			Entrance{
+				stage = stage,
+				standPos = vec3(14, 31, 11),
+				destStageIndex = stageIndexForName!["Narshe North Caves"],
+				destPos = vec3(29, 31, 4),
+			}
 		end,
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(38, 63, 7),
@@ -1102,7 +1126,7 @@ do
 		onload = |stage|do
 			NarsheNorthCaves_onload(stage)
 
-			-- exit outside
+			-- exit front door to outside
 			Entrance{
 				stage = stage,
 				standPos = vec3(10, 2, 0),
@@ -1111,6 +1135,31 @@ do
 				destStageIndex = stageIndexForName!["Narshe 2"],
 				destPos = vec3(14, 28, 3),
 			}
+
+			-- exit loop-around-stairs to upper bridge
+			Entrance{
+				stage = stage,
+				standPos = vec3(16, 15, 4),
+				destStageIndex = stageIndexForName!["Narshe 2"],
+				destPos = vec3(21, 19, 8),
+			}
+
+			-- exit bypass of the collapsed bridge Narshe-to-Cliff, Narshe-side
+			Entrance{
+				stage = stage,
+				standPos = vec3(20, 31, 4),
+				destStageIndex = stageIndexForName!["Narshe 2"],
+				destPos = vec3(8, 31, 11),
+			}
+
+			-- exit bypass of the collapsed bridge Narshe-to-Cliff, Cliff-side
+			Entrance{
+				stage = stage,
+				standPos = vec3(30, 31, 4),
+				destStageIndex = stageIndexForName!["Narshe 2"],
+				destPos = vec3(15, 31, 11),
+			}
+
 		end,
 	}
 
@@ -1268,6 +1317,18 @@ do
 		onload = |stage|do
 			NarsheNorthCaves_onload(stage)
 
+			-- add the wall to the esper
+			-- hmm if voxels are in stages are shared in multiplayer, 
+			-- maybe I should add this as an ent that is only drawn in client update?
+			local setTritochCaveDoor = |v|do
+				for i=0,2 do
+					for j=0,2 do
+						vset(stage.voxelmapIndex, 14+i, 32, 1+j, v)
+					end
+				end
+			end
+			setTritochCaveDoor(0x40000bda)
+
 			-- exit outside
 			Entrance{
 				stage = stage,
@@ -1278,6 +1339,20 @@ do
 				destPos = vec3(14, 28, 3),
 			}
 
+			-- break down the wall
+			TouchTrigger{
+				stage = stage,
+				pos = vec3(14, 31, 0),
+				size = vec3(3, 1, 2),
+				once = true,
+				onPlayerTouch = |triggerEnt, playerEnt|do
+					local client = playerEnt!.army!.client
+					-- TODO "let me handle this" etc
+					setTritochCaveDoor(0xffffffff)
+				end,
+			}
+
+			-- fight whelk
 			TouchTrigger{
 				stage = stage,
 				pos = vec3(14, 33, 0),
@@ -1422,8 +1497,8 @@ end
 
 -- TODO game holds multipel stages? idk how should server setup work?
 -- then scene:start should be per-client ... i.e. use startClient more
---scene = scene_1			-- testing map, in Narshe atm
+scene = scene_1			-- testing map, in Narshe atm
 --scene = scene_2			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
 --scene = scene_3			-- WoB flat side outside Narshe
-scene = scene_4				-- Narshe Intro
+--scene = scene_4				-- Narshe Intro
 scene:start()
