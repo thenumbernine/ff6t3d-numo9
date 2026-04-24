@@ -811,6 +811,7 @@ do
 		sheet = 10,
 		palette = 2,
 		voxelmapCullSideFlags = 0x20,	-- outdoors
+		useSunlight = true,
 		onload = |stage|do
 			Narshe_onload(stage)
 
@@ -908,6 +909,7 @@ do
 		sheet = 10,
 		palette = 2,
 		voxelmapCullSideFlags = 0x20,	-- outdoors
+		useSunlight = true,
 		onload = |stage|do
 			Narshe2_onload(stage)
 
