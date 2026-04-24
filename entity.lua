@@ -36,8 +36,9 @@ Entity.init = |:,args| do
 		self.spriteScale = vec2(args.spriteScale)
 	end
 
-	self.billboardPitch = args.billboardPitch ?? self.billboardPitch
 	self.billboardYaw = args.billboardYaw ?? self.billboardYaw
+	self.billboardPitch = args.billboardPitch ?? self.billboardPitch
+	self.angleYaw = args.angleYaw
 	self.anglePitch = args.anglePitch
 
 	self.magitech = args.magitech
@@ -362,13 +363,20 @@ end
 		matpop()
 	end
 
+	local angleYaw = self.angleYaw
 	if self.billboardYaw then
-		matrot(math.rad(view.angle + 90), 0, 0, 1)
+		angleYaw = (angleYaw or 0) + view.angle + 90	-- or should 90 be the default?
 	end
+	if angleYaw then
+		matrot(math.rad(angleYaw), 0, 0, 1)
+	end
+
+	local anglePitch = self.anglePitch
 	if self.billboardPitch then
-		matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
-	elseif self.anglePitch then
-		matrot(self.anglePitch, 1, 0, 0)
+		anglePitch = (anglePitch or 0) - view.tiltUpAngle
+	end
+	if anglePitch then
+		matrot(math.rad(anglePitch), 1, 0, 0)
 	end
 
 	local viewRelAngle = 90 * (self.dirIndex + 2) - view.angle
@@ -590,6 +598,30 @@ PointLight.sideTransform = |:, lightIndex| do
 	elseif lightIndex == 5 then	-- up
 		matrot(-math.rad(180), 1, 0, 0, viewMatrixIndex)
 	end
+end
+
+--- NARSHE STUFF:
+
+NarsheDoor = Entity:subclass()
+NarsheDoor.name = 'NarsheDoor'
+NarsheDoor.noGravity = true
+NarsheDoor.solid = false
+NarsheDoor.canBattle = false
+NarsheDoor.billboardPitch = false
+NarsheDoor.billboardYaw = false
+NarsheDoor.spriteIndex = 0xa | (10 << 10)	-- Narshe tile sheet
+NarsheDoor.spriteWidth = 2
+NarsheDoor.spriteHeight = 4
+NarsheDoor.palette = 2		-- Narshe tile palette
+NarsheDoor.anglePitch = -90	-- rotate up off the ground
+NarsheDoor.touch = |:,who|do
+	-- only operate on human players
+	local army = who.army
+	if not army then return end
+	local client = army.client
+	if not client then return end
+
+	self:delete()
 end
 
 

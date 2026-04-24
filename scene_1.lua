@@ -57,7 +57,7 @@ scene_1.start = |:| do
 	self.stage = loadStage(stageIndexForName!["Narshe"])
 	--self.stage = loadStage(stageIndexForName!["World of Balance Cube Side 1"])
 
-	-- this is for rnadom monster generation ... hmm ... 
+	-- this is for rnadom monster generation ... hmm ...
 	-- ...
 	-- how to do random monters on the world map?
 	self.stage.canStands ??= self.stage:buildCanStands()
@@ -66,7 +66,7 @@ scene_1.start = |:| do
 	--[[ world map
 	self.stage = loadStage(stageIndexForName!["World of Balance Cube"])
 	-- don't buildCanStands here
-	-- insetad just make a grid of them. much faster. 
+	-- insetad just make a grid of them. much faster.
 	HD2DFlags=0
 	--]]
 
@@ -128,6 +128,9 @@ end
 scene_1.startClient = |:, client, loaded| do
 	client.canTurnCamera = true
 	client.canControlLeader = true
+
+	-- maybe this should be stageArgs:startClient?
+	-- maybe scene should turn into stageArgs, or stageArgs turn into sceneArgs?
 	client.useSunlight = stageArgs[stageIndexForName!["Narshe"]].useSunlight
 	--client.useTorch = 1	-- point light around player
 	--client.useTorch = 2	-- spot light on player

@@ -76,6 +76,7 @@ sheet 35 is narshe steam / chimney smoke, goes with palette 28.  both the palett
 
 12 = narshe, lower, outside. (sheet #10, palette #2)
 13 = narshe 2nd area that leads up to the mines ... and maybe narshe 3rd area snow plains ... and maybe 4th area snowy rocky cliff
+
 14 = narshe weapon shop (1st row 2nd col in sheet ... and 2nd row 2nd's bed)
 15 = narshe armor shop (1st row 1st in sheet)
 16 = narshe item shop (1st row 3rd in sheet)
@@ -86,6 +87,7 @@ sheet 35 is narshe steam / chimney smoke, goes with palette 28.  both the palett
 21 = narshe arvis's house
 22 = narshe house of old man in bed downstairs
 23 = narshe tutorial house
+
 24 = narshe intro cliff
 25 = narshe north caves
 

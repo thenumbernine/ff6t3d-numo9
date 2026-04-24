@@ -620,8 +620,27 @@ do
 	-------------------------------- NARSHE - COMMON --------------------------------
 	-- stuff shared between Intro, WOB, and WOR
 
+	local replaceNarsheDoors = |stage|do
+		-- turn all map type 0x4a bottom 0xa for top (i.e. doors) into a touch-trigger that erases their voxels
+		-- or better, replace them with an entity that displays the door, and touch-to-delete
+		stage:voxeliter(|b,x,y,z|do
+			if 0x3ff & b == 0xa then
+				return 0xffffffff
+			elseif 0x3ff & b == 0x4a then
+				NarsheDoor{
+					stage = stage,
+					pos = vec3(x+.5, y+.5, z),
+				}
+				return 0xffffffff
+			end
+		end)
+
+	end
+
 	local Narshe_onload = |stage| do
 		scene.drawBackground = drawBackground_sky
+
+		replaceNarsheDoors(stage)
 
 		-- for all chimneys, add steam animation overhead...
 		-- TODO same with pipes, and then extra for the first boiler
@@ -681,7 +700,7 @@ do
 				pos = v + vec3(1.5, .5, 0),
 				spriteScale = vec2(-1, 1),	-- specify hflip ...
 				billboardPitch = false,
-				anglePitch = -.5 * math.pi,
+				anglePitch = -90,
 				billboardYaw = false,
 			}
 		end
@@ -697,7 +716,7 @@ do
 				stage = stage,
 				pos = v + vec3(-.5, .5, 0),
 				billboardPitch = false,
-				anglePitch = -.5 * math.pi,
+				anglePitch = -90,
 				billboardYaw = false,
 			}
 		end
@@ -723,7 +742,7 @@ do
 				pos = v + vec3(1.5, .5, 0),
 				spriteScale = vec2(-1, 1),	-- specify hflip ...
 				billboardPitch = false,
-				anglePitch = -.5 * math.pi,
+				anglePitch = -90,
 				billboardYaw = false,
 			}
 		end
@@ -736,7 +755,7 @@ do
 				stage = stage,
 				pos = v + vec3(-.5, .5, 0),
 				billboardPitch = false,
-				anglePitch = -.5 * math.pi,
+				anglePitch = -90,
 				billboardYaw = false,
 			}
 		end
@@ -900,15 +919,15 @@ do
 				destStageIndex = stageIndexForName!["Narshe North Caves"],
 				destPos = vec3(10, 3, 0),
 			}
-	
-			-- upper bridge exit, to caves loop-around-stairs	
+
+			-- upper bridge exit, to caves loop-around-stairs
 			Entrance{
 				stage = stage,
 				standPos = vec3(22, 19, 8),
 				destStageIndex = stageIndexForName!["Narshe North Caves"],
 				destPos = vec3(17, 15, 4),
 			}
-	
+
 			-- exit bypass of the collapsed bridge, Narshe side
 			Entrance{
 				stage = stage,
@@ -916,7 +935,7 @@ do
 				destStageIndex = stageIndexForName!["Narshe North Caves"],
 				destPos = vec3(21, 31, 4),
 			}
-		
+
 			-- exit bypass of the collapsed bridge, Cliff side
 			Entrance{
 				stage = stage,
@@ -938,6 +957,13 @@ do
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
+
+			replaceNarsheDoors(stage)
+			stage:addLightsFor(|voxelIndex|
+				voxelIndex & 0x3ff == 0x84
+				or voxelIndex & 0x3ff == 0x296
+			)
+
 			Entrance{
 				stage = stage,
 				standPos = vec3(3, 14, 0),
@@ -956,6 +982,13 @@ do
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
+
+			replaceNarsheDoors(stage)
+			stage:addLightsFor(|voxelIndex|
+				voxelIndex & 0x3ff == 0x84
+				or voxelIndex & 0x3ff == 0x296
+			)
+
 			Entrance{
 				stage = stage,
 				standPos = vec3(3, 10, 0),
@@ -980,6 +1013,13 @@ do
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
+
+			replaceNarsheDoors(stage)
+			stage:addLightsFor(|voxelIndex|
+				voxelIndex & 0x3ff == 0x84
+				or voxelIndex & 0x3ff == 0x296
+			)
+
 			Entrance{
 				stage = stage,
 				standPos = vec3(3, 1, 0),
@@ -998,6 +1038,13 @@ do
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
+
+			replaceNarsheDoors(stage)
+			stage:addLightsFor(|voxelIndex|
+				voxelIndex & 0x3ff == 0x84
+				or voxelIndex & 0x3ff == 0x296
+			)
+
 			Entrance{
 				stage = stage,
 				standPos = vec3(10, 3, 0),
@@ -1016,6 +1063,13 @@ do
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
+
+			replaceNarsheDoors(stage)
+			stage:addLightsFor(|voxelIndex|
+				voxelIndex & 0x3ff == 0x84
+				or voxelIndex & 0x3ff == 0x296
+			)
+
 			Entrance{
 				stage = stage,
 				standPos = vec3(6, 1, 0),
@@ -1034,6 +1088,13 @@ do
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
+
+			replaceNarsheDoors(stage)
+			stage:addLightsFor(|voxelIndex|
+				voxelIndex & 0x3ff == 0x84
+				or voxelIndex & 0x3ff == 0x296
+			)
+
 			Entrance{
 				stage = stage,
 				standPos = vec3(8, 1, 0),
@@ -1052,6 +1113,13 @@ do
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
+
+			replaceNarsheDoors(stage)
+			stage:addLightsFor(|voxelIndex|
+				voxelIndex & 0x3ff == 0x84
+				or voxelIndex & 0x3ff == 0x296
+			)
+
 			Entrance{
 				stage = stage,
 				standPos = vec3(4, 1, 0),
@@ -1070,6 +1138,13 @@ do
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
+
+			replaceNarsheDoors(stage)
+			stage:addLightsFor(|voxelIndex|
+				voxelIndex & 0x3ff == 0x84
+				or voxelIndex & 0x3ff == 0x296
+			)
+
 			Entrance{
 				stage = stage,
 				standPos = vec3(3, 6, 0),
@@ -1088,6 +1163,13 @@ do
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
+
+			replaceNarsheDoors(stage)
+			stage:addLightsFor(|voxelIndex|
+				voxelIndex & 0x3ff == 0x84
+				or voxelIndex & 0x3ff == 0x296
+			)
+
 			Entrance{
 				stage = stage,
 				standPos = vec3(3, 12, 3),
@@ -1107,6 +1189,13 @@ do
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
+
+			replaceNarsheDoors(stage)
+			stage:addLightsFor(|voxelIndex|
+				voxelIndex & 0x3ff == 0x84
+				or voxelIndex & 0x3ff == 0x296
+			)
+
 			Entrance{
 				stage = stage,
 				standPos = vec3(26, 1, 0),
@@ -1318,7 +1407,7 @@ do
 			NarsheNorthCaves_onload(stage)
 
 			-- add the wall to the esper
-			-- hmm if voxels are in stages are shared in multiplayer, 
+			-- hmm if voxels are in stages are shared in multiplayer,
 			-- maybe I should add this as an ent that is only drawn in client update?
 			local setTritochCaveDoor = |v|do
 				for i=0,2 do
