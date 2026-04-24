@@ -955,6 +955,7 @@ do
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(32, 31, 5),	-- can I do same as where I came from?
 		voxelmapCullSideFlags = 0xff,	-- indoors
+		useSunlight = false,
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 
@@ -980,6 +981,7 @@ do
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(43, 46, 11),
 		voxelmapCullSideFlags = 0xff,	-- indoors
+		useSunlight = false,
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 
@@ -1011,6 +1013,7 @@ do
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(41, 39, 5),
 		voxelmapCullSideFlags = 0xff,	-- indoors
+		useSunlight = false,
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 
@@ -1036,6 +1039,7 @@ do
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(29, 36, 5),
 		voxelmapCullSideFlags = 0xff,	-- indoors
+		useSunlight = false,
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 
@@ -1061,6 +1065,7 @@ do
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(41, 25, 2),
 		voxelmapCullSideFlags = 0xff,	-- indoors
+		useSunlight = false,
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 
@@ -1086,6 +1091,7 @@ do
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(18, 38, 13),
 		voxelmapCullSideFlags = 0xff,	-- indoors
+		useSunlight = false,
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 
@@ -1111,6 +1117,7 @@ do
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(52, 20, 11),
 		voxelmapCullSideFlags = 0xff,	-- indoors
+		useSunlight = false,
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 
@@ -1136,6 +1143,7 @@ do
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(49, 45, 11),
 		voxelmapCullSideFlags = 0xff,	-- indoors
+		useSunlight = false,
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 
@@ -1161,6 +1169,7 @@ do
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(32, 45, 7),
 		voxelmapCullSideFlags = 0xff,	-- indoors
+		useSunlight = false,
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 
@@ -1187,6 +1196,7 @@ do
 		exitBorderDestPos = vec3(33, 7, 1),
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		voxelmapCullSideFlags = 0xff,	-- indoors
+		useSunlight = false,
 		onload = |stage|do
 			scene.drawBackground = drawBackground_black
 
