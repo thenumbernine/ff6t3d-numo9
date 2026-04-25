@@ -38,7 +38,9 @@ there are 4 chars per sprite sheet
 so there are 40 frames per char x 4 chars per sprite sheet
 
 sheet 8 is the tilemap sheet.  goes with palette #0.
+
 sheet 9 TODO DELETEME is the old quantized world tilesheet which is no longer used, goes with palette #1.
+
 sheet 10 is the narshe tilesheet, goes with palette #2
 
 sheets 11-21 are monster sheets, goes with palettes 3-13.  TODO store tiles only, like battle anim.  TODO bitplanes.  TODO better palettes?
@@ -255,6 +257,8 @@ map indexes per gfx sets:
 	["73/3/15/15"]={231, 233, 235, 239},
 	["73/3/75/75"]={234},
 	["75/76/14/77"]={391}
+... in fact, it's not the map index that I should be correlating with the gfx indexes,
+ it's the tile data index, because that is the map.  the "map" in ff6tools is really my "scene" object, i.e. tiles, palettes, objects, etc.
 
 mountain outdoors:
 - in-game-maps
