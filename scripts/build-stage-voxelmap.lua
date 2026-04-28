@@ -1,4 +1,8 @@
 #!/usr/bin/env luajit
+local ffi = require 'ffi'
+local path = require 'ext.path'
+local table = require 'ext.table'
+
 --[[
 similar idea as build-world-voxelmap except builds each stage
 
@@ -430,25 +434,112 @@ local mapVolume = mapWidth * mapHeight
 local mapTiles = ffi.cast('uint8_t*', map!.layouts![1]!.data)
 --]]
 
--- ok trial run ... 
--- load objects of tutorial rooms, and merge them for the tutorial map
---0x0068,			-- "Narshe: Beginner's House (main room)",
---0x0069,			-- "Narshe: Beginner's House (left room)",
---0x006A,			-- "Narshe: Beginner's House (middle room)",
---0x006B,			-- "Narshe: Beginner's House (right room)",
+--[[
+ok trial run ...
+ load objects of tutorial rooms, and merge them for the tutorial map
+0x68    "Narshe: Beginner's House (main room)",
+	- has no treasures
+	- has one event trigger in the outside doorway
+	- four entrance triggers: one outside, three for one to each room (proly just toggles the door opening)
+	- npcs: 6
+		- healing water
+		- guy behind the counter
+		- ghost asking about magicite
+		- one scholar per doorway
+0x69    "Narshe: Beginner's House (left room)",
+	- 1 treasure where the treasure tile is
+	- no event triggers
+	- 1 entrance trigger where the door is
+	- 10 NPCs
+0x6A    "Narshe: Beginner's House (middle room)",
+	- 1 treasure " " "
+	- 0 event triggers
+	- 1 entrance trigger
+	- 8 NPCs
+0x6B    "Narshe: Beginner's House (right room)",
+	- 2 treasures: treasure chest and urn
+	- 1 event trigger - save point
+	- 1 entrance trigger at the doorway
+	- 9 NPCs
+--]]
 
-for _,i in ipairs{0x68, 0x69, 0x6a, 0x6b} do
-	local map = ff6.getMap(i)
+local addrsInOrder = table.keys(ff6.eventScriptAddrs):sort()
+
+local mapIndexes = table{0x68, 0x69, 0x6a, 0x6b}
+for _,mapIndex in ipairs(mapIndexes) do
+	local map = ff6.getMap(mapIndex)
 	for _,n in ipairs(map.npcs) do
-		print(n)
-	end
-	for _,t in ipairs(map.treasures) do
-		print(t)
-	end
-	for _,e in ipairs(map.entranceTriggers) do
-		print(e)
-	end
-	for _,e in ipairs(map.mapEventTriggers) do
-		print(e)
+		local x, y = n.x, n.y
+		-- 104: offset if it's x <= each doors, because i had to space them out
+		-- 105-107: offset y by first room length, and offset their x by some amount
+		if mapIndex == 104 then
+		elseif mapIndex == 105 then
+		elseif mapIndex == 106 then
+		elseif mapIndex == 107 then
+		end
+--		print('--map #'..mapIndex..' npc', n)
+		print('NPC{')
+		print('\tpos={'..n.x..', '..n.y..'},')
+		print('\tsprite='..n.graphics..',')
+		print('\tpalette='..n.palette..',')	-- TODO gotta regen my sprite-sheets now to use original palettes....
+		print('\tdirection='..n.direction_or_type..',')	-- TODO how to tell which...
+		print('\tmovement='..n.movement..',')
+		print('\tspeed='..n.speed..',')
+		print('\tonAct = function(ent, clientEnt, client)')
+			local addr = n:getScriptAddr()
+			local nextaddr = addrsInOrder[addrsInOrder:find(addr)+1]
+
+			local startCmdIndex = ff6.eventScriptCmdIndexForAddr[addr]
+			local endCmdIndex = (ff6.eventScriptCmdIndexForAddr[nextaddr] or #ff6.eventScriptCmds+1)-1
+
+			for i=startCmdIndex, endCmdIndex do
+				print('\t\t'..tostring(ff6.eventScriptCmds[i]))
+			end
+
+		print('\tend,')
+		print'}'
 	end
 end
+for _,mapIndex in ipairs(mapIndexes) do
+	local map = ff6.getMap(mapIndex)
+	for _,t in ipairs(map.treasures) do
+		print'Treasure{'
+		print('\tpos={'..t.pos.x..', '..t.pos.y..'},')	-- TODO offset based on map
+		print('\tstateFlagIndex='..t.switch..',')
+		if t.type == 1 then
+			-- points to ff6.formations[0]
+			--print("\tmonsterFormationIndex="..t.battleOrItemOrGP..",")
+			print('\tbattle={')
+			local formation = ff6.formations + t.battleOrItemOrGP
+			for j=1,6 do
+				if formation:getMonsterActive(j) then
+					print("\t\t{name='"..ff6.monsterNames[formation:getMonsterIndex(j)].."'},")
+				end
+			end
+			-- then if you want, ff6.formation2s[i] holds all the extra info, like music, back, pincer, etc
+			print('\t},')
+		elseif t.type == 2 then
+			--print("\titemIndex="..t.battleOrItemOrGP..',')
+			print("\titem='"..ff6.itemNames[t.battleOrItemOrGP].."',")
+		else
+			error("TODO t.type=="..tostring(t.type))
+		end
+		print'}'
+		--print('map #'..mapIndex..' treasure', t)
+	end
+end
+--[[ event on map 104 is the entry script, event on map 107 is the save point:
+for _,mapIndex in ipairs(mapIndexes) do
+	local map = ff6.getMap(mapIndex)
+	for _,e in ipairs(map.eventTriggers) do
+		print('map #'..mapIndex..' event', e)
+	end
+end
+--]]
+--[[ don't need these:
+for _,mapIndex in ipairs(mapIndexes) do
+	for _,e in ipairs(map.entranceTriggers) do
+		print('entrance', e)
+	end
+end
+--]]
