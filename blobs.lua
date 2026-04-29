@@ -1,7 +1,7 @@
 -- TODO this is data-blobs, maybe I should put all the other blobs in here as well?
 
 -- used by the game and by scripts/getblobs.rua
-blobNames = {
+dataBlobNameForIndex = {
 	[0] = 'monsters',
 	'monsterItems',
 	'monsterSpells',
@@ -39,7 +39,7 @@ blobNames = {
 	'monsterBattleFormationMPGiven',
 	'monsterRandomBattles',			-- 29
 }
-blobIndex = table.map(blobNames, |name,i| (i,name)):setmetatable(nil)
+dataBlobIndexForName = table.map(dataBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 
 -- voxelmap name for key
 voxelmapNameForIndex = table{

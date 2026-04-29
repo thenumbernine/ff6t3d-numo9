@@ -4,9 +4,9 @@ Or should I associate it per job?
 Or should I just dice roll all stats?
 --]]
 
-local charNameBlobAddr = blobaddr('data', blobIndex.characterNames)
-local charStatBlobAddr = blobaddr('data', blobIndex.characterStats)
-local skillNameBlobAddr = blobaddr('data', blobIndex.skillMenuNames)
+local charNameBlobAddr = blobaddr('data', dataBlobIndexForName.characterNames)
+local charStatBlobAddr = blobaddr('data', dataBlobIndexForName.characterStats)
+local skillNameBlobAddr = blobaddr('data', dataBlobIndexForName.skillMenuNames)
 
 local numSkillNames = 0x1E
 local skillNameLen = 7

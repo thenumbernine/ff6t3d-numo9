@@ -31,11 +31,12 @@ palette 28 goes with sheet 35
 ## sheets
 
 sheets 0 - 7 is characters, goes with palette #0.
-char sprites are 24x16
-so there are 16 x 10 char sprites per sprite sheet
-so there are 160 frames in a sprite sheet
-there are 4 chars per sprite sheet
-so there are 40 frames per char x 4 chars per sprite sheet
+	char sprites are 24x16
+	so there are 16 x 10 char sprites per sprite sheet
+	so there are 160 frames in a sprite sheet
+	there are 4 chars per sprite sheet
+	so there are 40 frames per char x 4 chars per sprite sheet
+	( I had to cut out riding animation, and now I regret that, TODO maybe reduce it to 3 per frame ... then I have to move everything around ...)
 
 sheet 8 is the tilemap sheet.  goes with palette #0.
 

@@ -1,8 +1,8 @@
 do	-- file scope block
 
-local spellStatBlobAddr = blobaddr('data', blobIndex.spells)
-local spellEsperDanceNameBlobAddr = blobaddr('data', blobIndex.spellEsperDanceNames)
-local swdtechNameBlobAddr = blobaddr('data', blobIndex.swdtechNames)
+local spellStatBlobAddr = blobaddr('data', dataBlobIndexForName.spells)
+local spellEsperDanceNameBlobAddr = blobaddr('data', dataBlobIndexForName.spellEsperDanceNames)
+local swdtechNameBlobAddr = blobaddr('data', dataBlobIndexForName.swdtechNames)
 
 -- these are in the same binary blob:
 local spellNameBlobAddr = spellEsperDanceNameBlobAddr
@@ -856,28 +856,28 @@ end
 
 local battleAnimSetSize = 0xe
 local numBattleAnimSets = 0x1bc
-local battleAnimSetBlobAddr = blobaddr('data', blobIndex.battleAnimSets)	-- 0x1e[0x1bc]
-assert.eq(battleAnimSetSize * numBattleAnimSets, blobsize('data', blobIndex.battleAnimSets), 'battleAnimSetBlobSize')
+local battleAnimSetBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimSets)	-- 0x1e[0x1bc]
+assert.eq(battleAnimSetSize * numBattleAnimSets, blobsize('data', dataBlobIndexForName.battleAnimSets), 'battleAnimSetBlobSize')
 
 local battleAnimEffectSize = 6
 local numBattleAnimEffects = 0x28a
-local battleAnimEffectBlobAddr = blobaddr('data', blobIndex.battleAnimEffects)	-- 6[0x28a]
-assert.eq(battleAnimEffectSize * numBattleAnimEffects, blobsize('data', blobIndex.battleAnimEffects), 'battleAnimEffectBlobSize')
+local battleAnimEffectBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimEffects)	-- 6[0x28a]
+assert.eq(battleAnimEffectSize * numBattleAnimEffects, blobsize('data', dataBlobIndexForName.battleAnimEffects), 'battleAnimEffectBlobSize')
 
 -- the size is 2, its a uint16, meh im not saving that
 local numBattleAnimFrame16x16TileOffsetBlobAddr = 0x1062
-local battleAnimFrame16x16TileOffsetBlobAddr = blobaddr('data', blobIndex.battleAnimFrame16x16TileOffsets)	-- 2[0x1062]
-local battleAnimFrame16x16TileOffsetBlobSize = blobsize('data', blobIndex.battleAnimFrame16x16TileOffsets)
+local battleAnimFrame16x16TileOffsetBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimFrame16x16TileOffsets)	-- 2[0x1062]
+local battleAnimFrame16x16TileOffsetBlobSize = blobsize('data', dataBlobIndexForName.battleAnimFrame16x16TileOffsets)
 assert.eq(2 * numBattleAnimFrame16x16TileOffsetBlobAddr, battleAnimFrame16x16TileOffsetBlobSize, 'battleAnimFrame16x16TileOffsetBlobSize')
 
-local battleAnimGraphicsSets2bppBlobAddr = blobaddr('data', blobIndex.battleAnimGraphicsSets2bpp)	-- 2[0x20][0xb0]
-local battleAnimGraphicsSets3bppBlobAddr = blobaddr('data', blobIndex.battleAnimGraphicsSets3bpp)	-- 2[0x20][0x180]
+local battleAnimGraphicsSets2bppBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimGraphicsSets2bpp)	-- 2[0x20][0xb0]
+local battleAnimGraphicsSets3bppBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimGraphicsSets3bpp)	-- 2[0x20][0x180]
 
-local battleAnimFrame16x16TilesBlobSize = blobsize('data', blobIndex.battleAnimFrame16x16Tiles)
-local battleAnimFrame16x16TileBlobAddr = blobaddr('data', blobIndex.battleAnimFrame16x16Tiles)	-- 2[0x74cb]
+local battleAnimFrame16x16TilesBlobSize = blobsize('data', dataBlobIndexForName.battleAnimFrame16x16Tiles)
+local battleAnimFrame16x16TileBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimFrame16x16Tiles)	-- 2[0x74cb]
 
-local battleAnimScriptOffsetsBlobAddr = blobaddr('data', blobIndex.battleAnimScriptOffsets)	-- 2[0x294], 1:1 with battleAnimEffects[]
-local battleAnimScriptsBlobAddr = blobaddr('data', blobIndex.battleAnimScripts)			-- [0x7ff4] offset into by battleAnimScriptOffsets
+local battleAnimScriptOffsetsBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimScriptOffsets)	-- 2[0x294], 1:1 with battleAnimEffects[]
+local battleAnimScriptsBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimScripts)			-- [0x7ff4] offset into by battleAnimScriptOffsets
 
 local numBattleAnimPalettes = 0xf0
 

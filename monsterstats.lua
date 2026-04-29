@@ -1,23 +1,23 @@
 do	-- file scope block
 
-local monsterStatBlobAddr = blobaddr('data', blobIndex.monsters)
-local monsterItemBlobAddr = blobaddr('data', blobIndex.monsterItems)
-local monsterAttackBlobAddr = blobaddr('data', blobIndex.monsterSpells)
-local monsterSketchBlobAddr = blobaddr('data', blobIndex.monsterSketches)
-local monsterRageBlobAddr = blobaddr('data', blobIndex.monsterRages)
-local monsterNameBlobAddr = blobaddr('data', blobIndex.monsterNames)
-local monsterAttackNameBlobAddr = blobaddr('data', blobIndex.monsterAttackNames)
-local morphSetBlobAddr = blobaddr('data', blobIndex.monsterMetamorphSets)
+local monsterStatBlobAddr = blobaddr('data', dataBlobIndexForName.monsters)
+local monsterItemBlobAddr = blobaddr('data', dataBlobIndexForName.monsterItems)
+local monsterAttackBlobAddr = blobaddr('data', dataBlobIndexForName.monsterSpells)
+local monsterSketchBlobAddr = blobaddr('data', dataBlobIndexForName.monsterSketches)
+local monsterRageBlobAddr = blobaddr('data', dataBlobIndexForName.monsterRages)
+local monsterNameBlobAddr = blobaddr('data', dataBlobIndexForName.monsterNames)
+local monsterAttackNameBlobAddr = blobaddr('data', dataBlobIndexForName.monsterAttackNames)
+local morphSetBlobAddr = blobaddr('data', dataBlobIndexForName.monsterMetamorphSets)
 
 local numMonsterBattleFormations = 0x240
-local monsterBattleFormationAddr = blobaddr('data', blobIndex.monsterBattleFormations)
-assert.eq(blobsize('data', blobIndex.monsterBattleFormations), numMonsterBattleFormations * 0xf)
+local monsterBattleFormationAddr = blobaddr('data', dataBlobIndexForName.monsterBattleFormations)
+assert.eq(blobsize('data', dataBlobIndexForName.monsterBattleFormations), numMonsterBattleFormations * 0xf)
 
-local monsterBattleFormation2Addr = blobaddr('data', blobIndex.monsterBattleFormation2s)
-local monsterBattleFormationMPGivenAddr = blobaddr('data', blobIndex.monsterBattleFormationMPGiven)
+local monsterBattleFormation2Addr = blobaddr('data', dataBlobIndexForName.monsterBattleFormation2s)
+local monsterBattleFormationMPGivenAddr = blobaddr('data', dataBlobIndexForName.monsterBattleFormationMPGiven)
 
-local monsterRandomBattleAddr = blobaddr('data', blobIndex.monsterRandomBattles)
-assert.eq(blobsize('data', blobIndex.monsterRandomBattles), 0x100 * 4 * 2)	-- uint16_t[4]
+local monsterRandomBattleAddr = blobaddr('data', dataBlobIndexForName.monsterRandomBattles)
+assert.eq(blobsize('data', dataBlobIndexForName.monsterRandomBattles), 0x100 * 4 * 2)	-- uint16_t[4]
 
 
 -- monster-sheet-info.lua:
