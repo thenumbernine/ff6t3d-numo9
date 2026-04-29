@@ -14,7 +14,7 @@ local paletteBlobNameForIndex = {
 	[0] = 'generic',
 	'old quantized world map palette TODO DELETE ME',	-- 1
 	'Narshe',	-- 2
-	
+
 	'Monster Sheet #1',	-- 3
 	'Monster Sheet #2',	-- 4
 	'Monster Sheet #3',	-- 5
@@ -26,7 +26,7 @@ local paletteBlobNameForIndex = {
 	'Monster Sheet #9',	-- 11
 	'Monster Sheet #10',	-- 12
 	'Monster Sheet #11',	-- 13
-	
+
 	'Battle Sheet #1',		-- 14
 	'Battle Sheet #2',		-- 15
 	'Battle Sheet #3',		-- 16

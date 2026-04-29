@@ -1892,7 +1892,7 @@ Client.render = |:|do
 	end
 	view:setup()
 
-	updateLightsThisFrame = 0 == 0xf & peekl(ramaddr'romUpdateCounter')
+	updateLightsThisFrame = 0 == 0x1f & peekl(ramaddr'romUpdateCounter')
 	--updateLightsThisFrame = true
 
 	Lights:beginFrame()
