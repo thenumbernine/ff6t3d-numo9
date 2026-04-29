@@ -173,10 +173,11 @@ end
 --#include save.lua					-- must go after client
 
 -- scenes:
---#include scene_1.lua				-- testing scene
---#include scene_2.lua				-- Figaro Castle Library cutscene
---#include scene_3.lua				-- start on the "world map" (flat faces for now)
---#include scene_4.lua				-- FF6 Intro
+--#include scene_1.lua					-- testing scene
+--#include scene_2.lua					-- Figaro Castle Library cutscene
+--#include scene_3.lua					-- start on the "world map" (flat face stages for now, maybe one giant cube later...)
+--#include scene_4.lua					-- FF6 Intro
+--#include scene_tutorial_house.lua		-- testing the tutorial house
 
 game = {
 	time = 0,
@@ -295,11 +296,7 @@ end
 
 -- These are currently indexed by stage-index.
 -- Allocate them upon request and free them when all client-players have left
--- TODO make this 'maps' , and make cached 'mapArgs' that has stage, sheet, and palette, so you can switch them, like the original game.
--- then again, maybe I only ever want this 1:1 stages to maps to palettes to sheets
--- and then I can add extra vars for changing palettes etc later
--- TODO this should becomes the `scene` list.  merge scenes and this.
---  or wait nah, we should have multiple stages loaded and cached as well, and they should be separate of multiple voxelmaps.
+-- TODO rename this to `scene` list, and replace 'scenes' with something about loading startup configurations or something
 stages = table()
 stageArgs = table()
 stageArgs:insert{
@@ -1189,33 +1186,9 @@ do
 			}
 		end,
 	}
-	stageArgs:insert{
-		name = "Narshe Tutorial House",
-		voxelmap = "Narshe Tutorial House",
-		sheet = 31,
-		palette = 25,
-		exitBorderDestStageIndex = "Narshe",
-		exitBorderDestPos = vec3(33, 7, 1),
-		voxelmapCullSideFlags = 0xff,	-- indoors
-		voxelmapCullSideFlags = 0xff,	-- indoors
-		useSunlight = false,
-		onload = |stage|do
-			scene.drawBackground = drawBackground_black
 
-			replaceNarsheDoors(stage)
-			stage:addLightsFor(|voxelIndex|
-				voxelIndex & 0x3ff == 0x84
-				or voxelIndex & 0x3ff == 0x296
-			)
+--#include stageargs_tutorial_house.lua
 
-			Entrance{
-				stage = stage,
-				standPos = vec3(26, 1, 0),
-				destStageIndex = stageIndexForName!["Narshe"],
-				destPos = vec3(33, 7, 1),
-			}
-		end,
-	}
 	stageArgs:insert{
 		name = "Narshe North Caves",
 		voxelmap = "Narshe North Caves",
@@ -1598,8 +1571,10 @@ end
 
 -- TODO game holds multipel stages? idk how should server setup work?
 -- then scene:start should be per-client ... i.e. use startClient more
-scene = scene_1			-- testing map, in Narshe atm
+--scene = scene_1			-- testing map, in Narshe atm
 --scene = scene_2			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
 --scene = scene_3			-- WoB flat side outside Narshe
 --scene = scene_4				-- Narshe Intro
+scene = scene_tutorial_house
+
 scene:start()

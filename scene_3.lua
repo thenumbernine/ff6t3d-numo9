@@ -1,6 +1,5 @@
 scene_3 = {}
 do
-
 	-- also in scene_1.lua
 	local makeGoodNPC = |stage, standPos|do
 		local npc

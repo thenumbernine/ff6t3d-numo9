@@ -479,13 +479,29 @@ for _,mapIndex in ipairs(mapIndexes) do
 		end
 --		print('--map #'..mapIndex..' npc', n)
 		print('NPC{')
-		print('\tpos={'..n.x..', '..n.y..'},')
-		print('\tsprite='..n.graphics..',')
-		print('\tpalette='..n.palette..',')	-- TODO gotta regen my sprite-sheets now to use original palettes....
-		print('\tdirection='..n.direction_or_type..',')	-- TODO how to tell which...
-		print('\tmovement='..n.movement..',')
-		print('\tspeed='..n.speed..',')
-		print('\tonAct = function(ent, clientEnt, client)')
+		print('', 'stage = stage,')
+		print('', 'standPos = {'..n.x..', '..n.y..', 0},')
+		
+		-- TODO a lot for these:
+		print('', 'sprite = '..n.graphics..',')
+		print('', 'palette = '..n.palette..',')	-- TODO gotta regen my sprite-sheets now to use original palettes....
+		
+		-- ff: up, right, down, left
+		-- mine ... ??? angles I think?
+		print('', 'direction = '..n.direction_or_type..',')	-- TODO how to tell which...
+		
+		if n.movement == 0 then	-- none
+		elseif n.movement == 1 then -- user
+			print('', 'movementIsUserControlled_TODO = true,')
+		elseif n.movement = 2 then	-- script (address?)
+			print('', 'movementIsScriptControlled_TODO = true,')
+		elseif n.movement == 3 then	-- random
+			print('', 'wanderIdle = true,')
+		else
+			print('', 'movementIsUnknown_TODO = '..n.movement..',')
+		end
+		print('', 'walkSpeed = 6 * '..n.speed..',')
+		print('', 'onAct = function(ent, clientEnt, client)')
 			local addr = n:getScriptAddr()
 			local nextaddr = addrsInOrder[addrsInOrder:find(addr)+1]
 
@@ -493,10 +509,10 @@ for _,mapIndex in ipairs(mapIndexes) do
 			local endCmdIndex = (ff6.eventScriptCmdIndexForAddr[nextaddr] or #ff6.eventScriptCmds+1)-1
 
 			for i=startCmdIndex, endCmdIndex do
-				print('\t\t'..tostring(ff6.eventScriptCmds[i]))
+				print('', '', ''..tostring(ff6.eventScriptCmds[i]))
 			end
 
-		print('\tend,')
+		print('', 'end,')
 		print'}'
 	end
 end
@@ -504,25 +520,31 @@ for _,mapIndex in ipairs(mapIndexes) do
 	local map = ff6.getMap(mapIndex)
 	for _,t in ipairs(map.treasures) do
 		print'Treasure{'
-		print('\tpos={'..t.pos.x..', '..t.pos.y..'},')	-- TODO offset based on map
-		print('\tstateFlagIndex='..t.switch..',')
+		print('', 'stage = stage,')
+		print('', 'standPos = {'..t.pos.x..', '..t.pos.y..', 0},')	-- TODO offset based on map
+
+-- wait are script 'switches' and treasure 'switches' the same?
+		print('', "gameStateKey = 'flag"..t.switch.."',")
 		if t.type == 1 then
 			-- points to ff6.formations[0]
 			--print("\tmonsterFormationIndex="..t.battleOrItemOrGP..",")
-			print('\tbattle={')
+			print('', 'battle = {')
 			local formation = ff6.formations + t.battleOrItemOrGP
 			for j=1,6 do
 				if formation:getMonsterActive(j) then
-					print("\t\t{name='"..ff6.monsterNames[formation:getMonsterIndex(j)].."'},")
+					print('', '', "{monster = monsters['"..ff6.monsterNames[formation:getMonsterIndex(j)].."'},")
 				end
 			end
 			-- then if you want, ff6.formation2s[i] holds all the extra info, like music, back, pincer, etc
-			print('\t},')
+			print('', '},')
 		elseif t.type == 2 then
 			--print("\titemIndex="..t.battleOrItemOrGP..',')
-			print("\titem='"..ff6.itemNames[t.battleOrItemOrGP].."',")
+			print('', "items = {items['"..ff6.itemNames[t.battleOrItemOrGP].."']},")
+		elseif t.type == 3 then
+			print('', "gold = "..(t.battleOrItemOrGP * 100)..",")
+
 		else
-			error("TODO t.type=="..tostring(t.type))
+			error("error('TODO t.type=="..tostring(t.type).."',")
 		end
 		print'}'
 		--print('map #'..mapIndex..' treasure', t)

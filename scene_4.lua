@@ -1,4 +1,6 @@
-scene_4 = {} scene_4.start = |:|do
+scene_4 = {}
+
+scene_4.start = |:|do
 	self.drawBackground = drawBackground_narsheIntro
 end
 
@@ -8,6 +10,7 @@ scene_4.startClient = |:, client|do
 	-- init cutscene or whatever
 	local terra = BattleEnt{
 		stage = self.stage,
+		name = 'Terra',	-- TODO full baseline
 		magitech = true,
 		standPos = vec3(6, 0, 8),
 		dirIndex = 1,
@@ -18,6 +21,7 @@ scene_4.startClient = |:, client|do
 	local vicksArmy = Army{affiliation='good', player=Player()}
 	local vicks = BattleEnt{
 		stage = self.stage,
+		name = 'Vicks',	-- TODO full baseline
 		magitech = true,
 		job = jobs.Soldier,
 		standPos = vec3(7, 0, 8),
@@ -29,6 +33,7 @@ scene_4.startClient = |:, client|do
 	local wedgeArmy = Army{affiliation='good', player=Player()}
 	local wedge = BattleEnt{
 		stage = self.stage,
+		name = 'Wedge',	-- TODO full baseline
 		magitech = true,
 		job = jobs.Soldier,
 		standPos = vec3(5, 0, 8),
@@ -150,6 +155,7 @@ Forward!
 	next inside of caves
 	- random monsters of rats etc
 	- then whelk when you go to walk to the next north cave.
+	
+	.. those are all implemented as touch-triggers in each of the intro stages
 	--]]
-
 end
