@@ -1,5 +1,51 @@
 -- TODO this is data-blobs, maybe I should put all the other blobs in here as well?
 
+local sheetBlobNameForIndex = {
+}
+sheetBlobIndexForName = table.map(sheetBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
+
+local tilemapBlobNameForIndex = {
+	[0] = 'World of Balance',
+	'World of Ruin',		-- 1
+}
+tilemapBlobIndexForName = table.map(tilemapBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
+
+local paletteBlobNameForIndex = {
+	[0] = 'generic',
+	'old quantized world map palette TODO DELETE ME',	-- 1
+	'Narshe',	-- 2
+	
+	'Monster Sheet #1',	-- 3
+	'Monster Sheet #2',	-- 4
+	'Monster Sheet #3',	-- 5
+	'Monster Sheet #4',	-- 6
+	'Monster Sheet #5',	-- 7
+	'Monster Sheet #6',	-- 8
+	'Monster Sheet #7',	-- 9
+	'Monster Sheet #8',	-- 10
+	'Monster Sheet #9',	-- 11
+	'Monster Sheet #10',	-- 12
+	'Monster Sheet #11',	-- 13
+	
+	'Battle Sheet #1',		-- 14
+	'Battle Sheet #2',		-- 15
+	'Battle Sheet #3',		-- 16
+	'Battle Sheet #4',		-- 17
+	'Battle Sheet #5',		-- 18
+	'Battle Sheet #6',		-- 19
+	'Battle Sheet #7',		-- 20
+	'Battle Sheet #8',		-- 21
+
+	'World of Balance',		-- 22
+	'World of Ruin',		-- 23
+	'Vehicles',				-- 24 .. chocobo, magitech, raft
+	'Narshe Indoors',		-- 25 .. goes with sheet 31 used in voxelmaps 13-23
+	'Narshe Cliff Background',	-- 26
+	'Narshe Mines',			-- 27 .. sheet 34
+	'Narshe Animations',	-- 28 .. sheet 35: narshe town steam, gears, windmill
+}
+paletteBlobIndexForName = table.map(paletteBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
+
 -- used by the game and by scripts/getblobs.rua
 dataBlobNameForIndex = {
 	[0] = 'monsters',
@@ -41,8 +87,42 @@ dataBlobNameForIndex = {
 }
 dataBlobIndexForName = table.map(dataBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 
+mesh3DNameForIndex = table{
+	[0] = 'cube',
+	'slope',	-- 1
+	'quad',		-- 2
+	'quad uv8',	-- 3
+	'cube with top',	-- 4
+	'slope with sides',	-- 5
+	'cube half high with top',	-- 6
+	'slope half high', -- 7
+	'solid bottom half, slope top half',	-- 8
+	'cube with top and xy edge clipped',	-- 9
+	'quad on x+ side',	-- 10
+	'barrel',			-- 11
+	'half-high wedge for rooftops',	-- 12
+	'well',	-- 13
+	'half-tile high stairs',	-- 14
+	'plus quad', 	-- 15
+	'cube without bottom',	-- 16		-- TODO not needed anymore now that I have voxelmap cull faces
+	'cube with top, mirrored',	-- 17 ... can't 3D orientations do this?
+	'cube mirrored',		-- 18
+	'quarter cube',			-- 19
+	'Narshe sloped chimney',	-- 20
+	'Thamasa square chimney',	-- 21
+	'corner 0,0,0,1',	-- 22
+	'corner 0,1,0,1',	-- 23
+	'corner 0,0,0,1 edgeflip',	-- 24
+	'corner 0,1,1,1',	-- 25
+	'Thamasa tombstone', 	-- 26
+	'offset plus quad',	-- 27, used for world single trees
+	'double plus quad',	-- 28 used for world double trees
+	'offset double plus quad',	-- 29 used for world forests
+}
+mesh3DIndexForName = table.map(mesh3DNameForIndex, |name, i| (i, name)):setmetatable(nil)
+
 -- voxelmap name for key
-voxelmapNameForIndex = table{
+voxelmapNameForIndex = {
 	[0] = "Sabin's House",
 	"Thamasa",
 	"Orbonne Monestary",
@@ -70,14 +150,4 @@ voxelmapNameForIndex = table{
 	'Narshe Intro Cliff',
 	"Narshe North Caves",			-- 25
 }
-voxelmapIndexForName = voxelmapNameForIndex:map(|v,k| (k,v)):setmetatable(nil)
-
-
---[==[ TODO maybe
--- I'm already sort of doing this with stageArgs in main.lua
-sheetNames = {}
-paletteNames = {}
-voxelmapNames = {}
-tilemapNames = {}
-meshNames = {}
---]==]
+voxelmapIndexForName = table.map(voxelmapNameForIndex, |name, i| (i, name)):setmetatable(nil)

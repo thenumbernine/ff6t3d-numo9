@@ -105,12 +105,12 @@ TODO:
 
 ## meshes:
 
-mesh vertex are from ([-32768,32767]+1/2)/256.
+mesh vertex are from ([-32768, 32767] + 1/2) / 256.
 on load vertexes are scaled up by 256
 voxels use unit meshes within [-16384,16384] mapped to [-1/2, 1/2]
 such that in .obj files, -64 maps to mesh coord -16384 maps to voxel coord -1/2
 	and 64 maps to mesh coord 16384 maps to voxel coord 1/2
-mesh texcoords are float [0,1] from ([0,255]+1/2)/256
+mesh texcoords are float [0,1] from ([-128, 127] + 1/2) / 256
 
 0 = cube
 1 = slope from x-=z- to x+=z+, with 16x16 texcoords
@@ -135,7 +135,7 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 18 = cube like 0 but with ... x-axis mirrored, and handedness converted back to rhs.
 19 = cube like 0 but only bottom 1/4 is used.  honestly I made this with the intention of flipping it over and using it for a wood bridge.
 20 = narshe sloped chimney
-21 = thamasa square chimney (FIXME, put it on a wedge roof)
+21 = thamasa square chimney
 22 = corner profile: 0,0,0,1.  edges x- and y- are on z=0, then x+ and y+ slope up to z=1 (1 corner up)
 23 = corner profile: 0,1,0,1.  center edge along x=y is at z=1, other two corners are at z=-1 (2 corners up saddle)
 24 = corner profile: 0,0,0,1.  `z=x+y+1`, same as 22 but with edge flipped so that 1/2 is empty and the other 1/2 is a slope from z=-1 to z=1 at the corner.
@@ -145,7 +145,7 @@ mesh texcoords are float [0,1] from ([0,255]+1/2)/256
 28 = quad + like 15 but double, used for double trees in the world map
 29 = quad double + like 27, used for forests in the world map
 
-TODO MAYBE 26 = 23 saddle but with top quad's edges flipped so low has the folding edge, not high.
+TODO MAYBE one like 23 saddle but with top quad's edges flipped so low has the folding edge, not high.
 
 maybe make a ... cube like 0 except with no z- face.  great for optimizing bottom-borders where you never plan to see the bottom.
 either that or should I give all voxelmaps this flag, for which sides to occlude?
