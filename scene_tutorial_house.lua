@@ -11,7 +11,6 @@ scene_tutorial_house.startClient = |:, client|do
 	local terra = BattleEnt{
 		stage = self.stage,
 		name = 'Terra',	-- TODO full baseline
-		magitech = true,
 		standPos = vec3(6, 0, 8),
 		dirIndex = 1,
 		army = client.army,

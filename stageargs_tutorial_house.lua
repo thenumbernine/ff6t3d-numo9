@@ -19,7 +19,7 @@ stageArgs:insert{
 
 		Entrance{
 			stage = stage,
-			standPos = vec3(26, 1, 1),
+			standPos = vec3(26, 1, 0),
 			destStageIndex = stageIndexForName!["Narshe"],
 			destPos = vec3(33, 7, 1),
 		}
@@ -30,6 +30,8 @@ stageArgs:insert{
 			player = Player(),
 		}
 		local NPC = |args|do
+			--sprite=27,
+			args.job = jobs.Dancer -- mog for now
 			args.army = npcArmy
 			-- TODO make a proper NPC non-battle-entity class that can walk and talk
 			-- or make battle a behavior/component
@@ -40,8 +42,7 @@ stageArgs:insert{
 
 NPC{
 	stage = stage,
-	standPos = vec3(104, 47, 1),
-	anim = 'mog', --sprite=27,
+	standPos = vec3(104, 47, 0),
 	--palette=1,
 	dirIndex = 2,
 	wanderIdle = true,
@@ -62,7 +63,7 @@ We'll be here for you even if the world should crumble.]]
 
 NPC{
 	stage = stage,
-	standPos = vec3(107, 47, 1),
+	standPos = vec3(107, 47, 0),
 	----sprite=27,
 	--palette=1,
 	dirIndex = 3,
@@ -92,7 +93,7 @@ end
 
 NPC{
 	stage = stage,
-	standPos = vec3(106, 47, 1),
+	standPos = vec3(106, 47, 0),
 	--sprite=101,
 	--palette=5,
 	dirIndex = 0,
@@ -106,7 +107,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(94, 47, 1),
+	standPos = vec3(94, 47, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 3,
@@ -117,7 +118,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(109, 49, 1),
+	standPos = vec3(109, 49, 0),
 	--sprite=20,
 	--palette=0,
 	dirIndex = 2,
@@ -138,7 +139,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(98, 47, 1),
+	standPos = vec3(98, 47, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 2,
@@ -150,7 +151,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(56, 33, 1),
+	standPos = vec3(56, 33, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 0,
@@ -173,7 +174,7 @@ You'll revert to normal when struck by a weapon.
 }
 NPC{
 	stage = stage,
-	standPos = vec3(58, 33, 1),
+	standPos = vec3(58, 33, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 0,
@@ -184,7 +185,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(59, 32, 1),
+	standPos = vec3(59, 32, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 3,
@@ -200,7 +201,7 @@ HP gradually come back.
 }
 NPC{
 	stage = stage,
-	standPos = vec3(56, 31, 1),
+	standPos = vec3(56, 31, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 2,
@@ -211,7 +212,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(57, 31, 1),
+	standPos = vec3(57, 31, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 2,
@@ -222,7 +223,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(58, 31, 1),
+	standPos = vec3(58, 31, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 2,
@@ -241,7 +242,7 @@ Once selected, will continue until the battle is over.
 }
 NPC{
 	stage = stage,
-	standPos = vec3(55, 32, 1),
+	standPos = vec3(55, 32, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 1,
@@ -252,7 +253,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(58, 29, 1),
+	standPos = vec3(58, 29, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 3,
@@ -264,7 +265,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(54, 30, 1),
+	standPos = vec3(54, 30, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 2,
@@ -277,7 +278,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(59, 29, 1),
+	standPos = vec3(59, 29, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 0,
@@ -295,7 +296,7 @@ Try bouncing an attack off a Rflect-protected individual in your party!
 }
 NPC{
 	stage = stage,
-	standPos = vec3(57, 30, 1),
+	standPos = vec3(57, 30, 0),
 	--sprite=27,
 	--palette=6,
 	dirIndex = 2,
@@ -306,7 +307,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(56, 30, 1),
+	standPos = vec3(56, 30, 0),
 	--sprite=27,
 	--palette=6,
 	dirIndex = 2,
@@ -318,7 +319,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(55, 30, 1),
+	standPos = vec3(55, 30, 0),
 	--sprite=27,
 	--palette=6,
 	dirIndex = 2,
@@ -329,7 +330,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(54, 30, 1),
+	standPos = vec3(54, 30, 0),
 	--sprite=27,
 	--palette=6,
 	dirIndex = 2,
@@ -341,7 +342,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(60, 28, 1),
+	standPos = vec3(60, 28, 0),
 	--sprite=27,
 	--palette=6,
 	dirIndex = 2,
@@ -355,7 +356,7 @@ Use care when running!
 }
 NPC{
 	stage = stage,
-	standPos = vec3(59, 32, 1),
+	standPos = vec3(59, 32, 0),
 	--sprite=27,
 	--palette=6,
 	dirIndex = 2,
@@ -369,7 +370,7 @@ White numerals appearing during battle are damage points. Green numerals are rec
 }
 NPC{
 	stage = stage,
-	standPos = vec3(61, 31, 1),
+	standPos = vec3(61, 31, 0),
 	--sprite=27,
 	--palette=6,
 	dirIndex = 3,
@@ -381,7 +382,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(54, 33, 1),
+	standPos = vec3(54, 33, 0),
 	--sprite=27,
 	--palette=6,
 	dirIndex = 1,
@@ -499,7 +500,7 @@ Time stops!
 }
 NPC{
 	stage = stage,
-	standPos = vec3(60, 32, 1),
+	standPos = vec3(60, 32, 0),
 	--sprite=111,
 	--palette=6,
 	dirIndex = 3,
@@ -510,7 +511,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(59, 32, 1),
+	standPos = vec3(59, 32, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 1,
@@ -522,7 +523,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(60, 29, 1),
+	standPos = vec3(60, 29, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 1,
@@ -533,7 +534,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(56, 29, 1),
+	standPos = vec3(56, 29, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 0,
@@ -544,7 +545,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(53, 28, 1),
+	standPos = vec3(53, 28, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 1,
@@ -557,7 +558,7 @@ Sometimes monsters lurk inside of treasure chests!
 }
 NPC{
 	stage = stage,
-	standPos = vec3(58, 29, 1),
+	standPos = vec3(58, 29, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 0,
@@ -569,7 +570,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(55, 31, 1),
+	standPos = vec3(55, 31, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 1,
@@ -581,7 +582,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(55, 32, 1),
+	standPos = vec3(55, 32, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 3,
@@ -597,7 +598,7 @@ NPC{
 }
 NPC{
 	stage = stage,
-	standPos = vec3(54, 32, 1),
+	standPos = vec3(54, 32, 0),
 	--sprite=27,
 	--palette=1,
 	dirIndex = 1,
@@ -613,19 +614,19 @@ Steer with the Control Pad.
 }
 		Treasure{
 			stage = stage,
-			standPos={54, 28},
+			standPos = vec3(54, 28, 0),
 			gameStateKey = 'flag140',	-- which state flag to determine if the chest is open or not
 			items = {items['Tonic']},
 		}
 		Treasure{
 			stage = stage,
-			standPos={54, 28},
+			standPos = vec3(54, 28, 0),
 			gameStateKey = 'flag139',
 			items = {items['Sleeping Bag']},
 		}
 		Treasure{
 			stage = stage,
-			standPos={54, 28},
+			standPos = vec3(54, 28, 0),
 			gameStateKey = 'flag138',
 			battle={
 				{name='Lobo'},
@@ -633,7 +634,7 @@ Steer with the Control Pad.
 		}
 		Treasure{
 			stage = stage,
-			standPos={61, 28},
+			standPos = vec3(61, 28, 0),
 			gameStateKey = 'flag141',
 			items = {items['Tincture']},
 		}
