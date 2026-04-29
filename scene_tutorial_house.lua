@@ -19,4 +19,9 @@ scene_tutorial_house.startClient = |:, client|do
 
 	client.canTurnCamera = true
 	client.canControlLeader = true
+
+	-- I'm losing track of where I am putting all these vars ...
+	pokef(ramaddr'lightAmbientColor', 0)
+	pokef(ramaddr'lightAmbientColor'+4, 0)
+	pokef(ramaddr'lightAmbientColor'+8, 0)
 end

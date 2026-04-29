@@ -12,10 +12,30 @@ stageArgs:insert{
 
 		replaceNarsheDoors(stage)
 
+		--[[
 		stage:addLightsFor(|voxelIndex|
 			voxelIndex & 0x3ff == 0x84
 			or voxelIndex & 0x3ff == 0x296
 		)
+		--]]
+		-- [[
+		stage:voxeliter(|voxelIndex,i,j,k|do
+			local cond = voxelIndex & 0x3ff == 0x84
+				or voxelIndex & 0x3ff == 0x296
+			if voxelIndex then
+				-- then insert light
+				PointLight{
+					stage = self,
+					pos = vec3(i,j,k) + .5,
+					ambient = {0, 0, 0}, --{1, .7, .2},
+					diffuse = {1, .7, .5},
+					diffuseNoise = {.8, 1},	-- noise range.
+					specular = {1, 1, 1, 25},
+					distAtten = {.7, 0, .2},
+				}
+			end
+		end)
+		--]]
 
 		Entrance{
 			stage = stage,
@@ -80,10 +100,11 @@ stageArgs:insert{
 				ent.wanderIdle = false
 				ent:lookAt(clientEnt.pos)
 
+				-- TODO hmm, 'skipWithX' and progressively-filled-out dialogs are clashing...
 				client:skipWithX{||do
 					cb(ent, clientEnt, client)
 				end}
-				
+
 				ent.wanderIdle = pushWanderIdle
 			end
 		end
