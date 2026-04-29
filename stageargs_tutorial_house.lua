@@ -24,6 +24,12 @@ stageArgs:insert{
 			destPos = vec3(33, 7, 1),
 		}
 
+
+		-- begin glue code for generated code
+
+		local gameState = {}
+
+
 		-- TODO make a proper NPC
 		local npcArmy =  Army{
 			affiliation = 'good',
@@ -31,23 +37,74 @@ stageArgs:insert{
 		}
 		local NPC = |args|do
 			--sprite=27,
-			args.job = jobs.Dancer -- mog for now
+			args.job ??= jobs.Dancer -- mog for now
 			args.army = npcArmy
 			-- TODO make a proper NPC non-battle-entity class that can walk and talk
 			-- or make battle a behavior/component
 			return BattleEnt(args)
 		end
-	
+
+		local map104pos = |x,y,z|do
+			local v = vec3(x,y,z)
+			v = v - vec3(106, 47, 0)	-- subtract wrt bucket
+			v.y = -v.y					-- y-flip coordinate system
+			v = v + vec3(23, 9, 0)		-- add wrt bucket
+			return v
+		end
+		local map105pos = |x,y,z|do
+			local v = vec3(x,y,z)
+			v = v - vec3(54, 28, 0)		-- subtract wrt upper-left chest
+			v.y = -v.y
+			v = v + vec3(2, 21, 0)		-- add wrt upper-left chest
+			return v
+		end
+		local map106pos = |x,y,z|do
+			local v = vec3(x,y,z)
+			v = v - vec3(54, 28, 0)		-- subtract wrt upper-left chest
+			v.y = -v.y
+			v = v + vec3(12, 21, 0)		-- add wrt upper-left chest
+			return v
+		end
+		local map107pos = |x,y,z|do
+			local v = vec3(x,y,z)
+			v = v - vec3(54, 28, 0)		-- subtract wrt upper-left chest
+			v.y = -v.y
+			v = v + vec3(22, 21, 0)		-- add wrt upper-left chest
+			return v
+		end
+
+		-- hmm, flag for Entity? put this function in Entity?
+		local stopAndTurn = |cb|do
+			return |ent, clientEnt, client|do
+				local pushWanderIdle = rawget(ent, 'wanderIdle')
+				ent.wanderIdle = false
+				ent:lookAt(clientEnt.pos)
+
+				client:skipWithX{||do
+					cb(ent, clientEnt, client)
+				end}
+				
+				ent.wanderIdle = pushWanderIdle
+			end
+		end
+
+		-- game dirs: 0=up, 1=right, 2=down, 3=left
+		-- my dirs: 0=right, 1=up, 2=left, 3=down
+		local getDirIndexForOrigDir = |origDir|do
+			return 3 & (1 - origDir)
+		end
+
 		-- BEGIN generated with scripts/build-stage-voxelmap.lua (really it just builds npcs for now...)
 
+--map #104 npc	{script=0x2339c, unknown_2_2=0x1, switch=0x390, vramAddr=0x1c, hflip=true, masterNPC=0x13, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x68, y=0x2f, speed=0x1, graphics=0x1b, movement=0x3, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(104, 47, 0),
+	standPos = map104pos(104, 47, 0),
 	--palette=1,
-	dirIndex = 2,
+	dirIndex = getDirIndexForOrigDir(2),
 	wanderIdle = true,
 	walkSpeed = 6 * 1,	-- 1 == slow
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		if not gameState.flag164_inWorldOfRuin then
 			client:dialog[[
 This is a classroom for the beginner. Here we answer your questions about the world.
@@ -58,19 +115,20 @@ Think of us as your advisors...
 Welcome to this classroom.
 We'll be here for you even if the world should crumble.]]
 		end
-	end,
+	end),
 }
 
+--map #104 npc	{script=0x233aa, unknown_2_2=0x1, switch=0x390, vramAddr=0x2a, hflip=true, masterNPC=0x13, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x6b, y=0x2f, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(107, 47, 0),
+	standPos = map104pos(107, 47, 0),
 	----sprite=27,
 	--palette=1,
-	dirIndex = 3,
+	dirIndex = getDirIndexForOrigDir(3),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"This is water from a recovery spring. It'll restore your HP and MP. Such springs are located throughout the world."
-	end,
+	end),
 }
 
 local script_0ce499 = ||do
@@ -91,40 +149,46 @@ local script_0ce499 = ||do
 end
 
 
+--map #104 npc	{script=0x233ae, unknown_2_2=0x5, switch=0x390, vramAddr=0x2e, hflip=true, masterNPC=0x13, offset=0x1, slaveNPC=true, palette=0x5, unused_2_5=0x0, x=0x6a, y=0x2f, speed=0x2, graphics=0x65, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, size_or_talkDoesntTurn=true, layerPriority=0x0, animation=0x2}
 NPC{
 	stage = stage,
-	standPos = vec3(106, 47, 0),
+	standPos = map104pos(106, 47, 0),
 	--sprite=101,
 	--palette=5,
-	dirIndex = 0,
+	dirIndex = getDirIndexForOrigDir(0),
 	walkSpeed = 6 * 2,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		--flash_screen_color(128)
 		--playSound(233)
 		script_0ce499()
 		--enable_user_control()
-	end,
+	end),
 }
+
+--map #104 npc	{script=0x2369e, unknown_2_2=0x1, switch=0x390, vramAddr=0x1e, hflip=true, masterNPC=0x16, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x5e, y=0x2f, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(94, 47, 0),
+	standPos = map104pos(94, 47, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 3,
+	dirIndex = getDirIndexForOrigDir(3),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Might want to go out and get some experience in the world before coming in here!"
-	end,
+	end),
 }
+
+--map #104 npc	{script=0x236a6, unknown_2_2=0x0, switch=0x391, vramAddr=0x26, hflip=true, masterNPC=0x16, offset=0x1, slaveNPC=true, palette=0x0, unused_2_5=0x2, x=0x6d, y=0x31, speed=0x1, graphics=0x14, movement=0x3, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(109, 49, 0),
+	standPos = map104pos(109, 49, 0),
+	job = jobs.Ghost,
 	--sprite=20,
 	--palette=0,
-	dirIndex = 2,
+	dirIndex = getDirIndexForOrigDir(2),
 	wanderIdle = true,
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[Seems you have a piece of Magicite.]]
 		if client:prompt({'Yes', 'No'}, [[Want to learn more about Espers?]]) == 'No' then return end
 
@@ -135,28 +199,32 @@ NPC{
 		client:dialog[[Learn new spells by equipping Espers. Switch Espers to learn different sets of spells.]]
 		client:dialog[[The higher the "Learning Speed" the faster a spell is learned.]]
 		client:dialog[[When equipped, some Espers will raise qualities (Strength, HP, MP etc.) to their maximum limits at the next "level up."]]
-	end,
+	end),
 }
+
+--map #104 npc	{script=0x23403, unknown_2_2=0x1, switch=0x390, vramAddr=0x03, masterNPC=0x14, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x62, y=0x2f, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(98, 47, 0),
+	standPos = map104pos(98, 47, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 2,
+	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[If you select the "Wait" Battle Mode from the Config Menu...]]
 		client:dialog[[You can take all the time you need to select spells or items without being attacked.]]
-	end,
+	end),
 }
+
+--map #105 npc	{script=0x23677, unknown_2_2=0x1, switch=0x390, vramAddr=0x77, masterNPC=0x16, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x38, y=0x21, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(56, 33, 0),
+	standPos = map105pos(56, 33, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 0,
+	dirIndex = getDirIndexForOrigDir(0),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		if client:prompt({'Yes', 'No'}, [[Need status info?]]) == 'No' then return end
 
 		client:dialog[["Clear"
@@ -170,65 +238,75 @@ HP drops to 0, and you attack party members. Use "Revivify" to reverse.
 		client:dialog[[For "Muddled" and "Psyche"
 You'll revert to normal when struck by a weapon.
 ]]
-	end,
+	end),
 }
+
+--map #105 npc	{script=0x23686, unknown_2_2=0x1, switch=0x390, vramAddr=0x06, hflip=true, masterNPC=0x16, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x3a, y=0x21, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(58, 33, 0),
+	standPos = map105pos(58, 33, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 0,
+	dirIndex = getDirIndexForOrigDir(0),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Use a curative spell or item on an undead creature for maximum damage."
-	end,
+	end),
 }
+
+--map #105 npc	{script=0x2368a, unknown_2_2=0x1, switch=0x390, vramAddr=0x0a, hflip=true, masterNPC=0x16, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x3b, y=0x20, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(59, 32, 0),
+	standPos = map105pos(59, 32, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 3,
+	dirIndex = getDirIndexForOrigDir(3),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[["Life 3"
 Automatically brought back even if status is affected.
 ]]
 		client:dialog[["Regen"
 HP gradually come back.
 ]]
-	end,
+	end),
 }
+
+--map #105 npc	{script=0x2368e, unknown_2_2=0x1, switch=0x390, vramAddr=0x0e, hflip=true, masterNPC=0x16, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x38, y=0x1f, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(56, 31, 0),
+	standPos = map105pos(56, 31, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 2,
+	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"3-way attack indicates a fire, ice and lightning attack."
-	end,
+	end),
 }
+
+--map #105 npc	{script=0x23692, unknown_2_2=0x1, switch=0x390, vramAddr=0x12, hflip=true, masterNPC=0x16, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x39, y=0x1f, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(57, 31, 0),
+	standPos = map105pos(57, 31, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 2,
+	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[["Rflect" spells will fade over time, and can't block certain magic attacks.]]
-	end,
+	end),
 }
+
+--map #105 npc	{script=0x23696, unknown_2_2=0x1, switch=0x390, vramAddr=0x16, hflip=true, masterNPC=0x16, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x3a, y=0x1f, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(58, 31, 0),
+	standPos = map105pos(58, 31, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 2,
+	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[["Runic"
 Turns many magic attacks into MP! Can be used repeatedly.
 ]]
@@ -238,52 +316,60 @@ Increases Attack and Magic power. Duration increases with battles fought.
 		client:dialog[["Dance" and "Rage"
 Once selected, will continue until the battle is over.
 ]]
-	end,
+	end),
 }
+
+--map #105 npc	{script=0x2369a, unknown_2_2=0x1, switch=0x390, vramAddr=0x1a, hflip=true, masterNPC=0x16, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x37, y=0x20, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x1, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(55, 32, 0),
+	standPos = map105pos(55, 32, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 1,
+	dirIndex = getDirIndexForOrigDir(1),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"When multiple images of your characters flash on the screen, weapons won't touch you."
-	end,
+	end),
 }
+
+--map #105 npc	{script=0x236a2, unknown_2_2=0x1, switch=0x390, vramAddr=0x22, hflip=true, masterNPC=0x16, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x3a, y=0x1d, speed=0x1, graphics=0x1b, movement=0x3, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(58, 29, 0),
+	standPos = map105pos(58, 29, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 3,
+	dirIndex = getDirIndexForOrigDir(3),
 	wanderIdle = true,
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[Near-fatal status can result in special hidden skills. See what happens if you select command "Fight"...]]
-	end,
+	end),
 }
+
+--map #105 npc	{script=0x236b5, unknown_2_2=0x1, switch=0x390, vramAddr=0x35, hflip=true, masterNPC=0x16, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x36, y=0x1e, speed=0x1, graphics=0x1b, movement=0x3, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(54, 30, 0),
+	standPos = map105pos(54, 30, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 2,
+	dirIndex = getDirIndexForOrigDir(2),
 	wanderIdle = true,
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Each SwdTech sword has its own unique name."
 		client:dialog"You'll gain more SwdTech skills over time."
-	end,
+	end),
 }
+
+--map #105 npc	{script=0x236b9, unknown_2_2=0x1, switch=0x390, vramAddr=0x39, hflip=true, masterNPC=0x16, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x3b, y=0x1d, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(59, 29, 0),
+	standPos = map105pos(59, 29, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 0,
+	dirIndex = getDirIndexForOrigDir(0),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[
 "About Rflect"
 "Rflect" doesn't block spells that have been "Rflected" off others.
@@ -292,102 +378,118 @@ NPC{
 Enemy protected by Rflect?
 Try bouncing an attack off a Rflect-protected individual in your party!
 ]]
-	end,
+	end),
 }
+
+--map #106 npc	{script=0x23407, unknown_2_2=0x6, switch=0x390, vramAddr=0x07, masterNPC=0x14, offset=0x1, slaveNPC=true, palette=0x6, unused_2_5=0x0, x=0x39, y=0x1e, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(57, 30, 0),
+	standPos = map106pos(57, 30, 0),
 	--sprite=27,
 	--palette=6,
-	dirIndex = 2,
+	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Run from some battles by pressing (and holding) both the L and R Buttons."
-	end,
+	end),
 }
+
+--map #106 npc	{script=0x2340b, unknown_2_2=0x6, switch=0x390, vramAddr=0x0b, masterNPC=0x14, offset=0x1, slaveNPC=true, palette=0x6, unused_2_5=0x0, x=0x38, y=0x1e, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(56, 30, 0),
+	standPos = map106pos(56, 30, 0),
 	--sprite=27,
 	--palette=6,
-	dirIndex = 2,
+	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"A full meter in the lower right means that character will be next to accept battle commands."
 		client:dialog"Press the X or Y button to pass that character's battle opportunity to the next character."
-	end,
+	end),
 }
+
+--map #106 npc	{script=0x2340f, unknown_2_2=0x6, switch=0x390, vramAddr=0x0f, masterNPC=0x14, offset=0x1, slaveNPC=true, palette=0x6, unused_2_5=0x0, x=0x37, y=0x1e, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(55, 30, 0),
+	standPos = map106pos(55, 30, 0),
 	--sprite=27,
 	--palette=6,
-	dirIndex = 2,
+	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"When selecting a spell, press the L or R Button to select multiple targets."
-	end,
+	end),
 }
+
+--map #106 npc	{script=0x23413, unknown_2_2=0x6, switch=0x390, vramAddr=0x13, masterNPC=0x14, offset=0x1, slaveNPC=true, palette=0x6, unused_2_5=0x0, x=0x36, y=0x1e, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(54, 30, 0),
+	standPos = map106pos(54, 30, 0),
 	--sprite=27,
 	--palette=6,
-	dirIndex = 2,
+	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[During a battle, press left or right on the control pad to select "Row" or "Defense."]]
 		client:dialog[["Defense" cuts received damage in half, and works until your next command input.]]
-	end,
+	end),
 }
+
+--map #106 npc	{script=0x23417, unknown_2_2=0x6, switch=0x390, vramAddr=0x17, masterNPC=0x14, offset=0x1, slaveNPC=true, palette=0x6, unused_2_5=0x0, x=0x3c, y=0x1c, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x2, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(60, 28, 0),
+	standPos = map106pos(60, 28, 0),
 	--sprite=27,
 	--palette=6,
-	dirIndex = 2,
+	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[
 Damage is more severe when caught in a pincer attack!
 Use care when running!
 ]]
-	end,
+	end),
 }
+
+--map #106 npc	{script=0x2341b, unknown_2_2=0x6, switch=0x390, vramAddr=0x1b, masterNPC=0x14, offset=0x1, slaveNPC=true, palette=0x6, unused_2_5=0x0, x=0x3b, y=0x20, speed=0x1, graphics=0x1b, movement=0x3, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(59, 32, 0),
+	standPos = map106pos(59, 32, 0),
 	--sprite=27,
 	--palette=6,
-	dirIndex = 2,
+	dirIndex = getDirIndexForOrigDir(2),
 	wanderIdle = true,
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[
 White numerals appearing during battle are damage points. Green numerals are recovery points.
 ]]
-	end,
+	end),
 }
+
+--map #106 npc	{script=0x2341f, unknown_2_2=0x6, switch=0x390, vramAddr=0x1f, masterNPC=0x14, offset=0x1, slaveNPC=true, palette=0x6, unused_2_5=0x0, x=0x3d, y=0x1f, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(61, 31, 0),
+	standPos = map106pos(61, 31, 0),
 	--sprite=27,
 	--palette=6,
-	dirIndex = 3,
+	dirIndex = getDirIndexForOrigDir(3),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"In the back row, damage and attack power are halved."
 		client:dialog"Change rows using the Main Menu: press left on the Control Pad, then press the A Button."
-	end,
+	end),
 }
+
+--map #106 npc	{script=0x23423, unknown_2_2=0x6, switch=0x390, vramAddr=0x23, masterNPC=0x14, offset=0x1, slaveNPC=true, palette=0x6, unused_2_5=0x0, x=0x36, y=0x21, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x1, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(54, 33, 0),
+	standPos = map106pos(54, 33, 0),
 	--sprite=27,
 	--palette=6,
-	dirIndex = 1,
+	dirIndex = getDirIndexForOrigDir(1),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 --[[
 		local script_0c34f3 = ||do
 			change range of color palettes 255 1 1
@@ -496,145 +598,172 @@ Time stops!
 		end repeat
 		script_0c34f3()
 --]]		
-	end,
+	end),
 }
+
+--map #107 npc	{script=0x05eb3, unknown_2_2=0x6, switch=0x390, vramAddr=0x33, hflip=true, masterNPC=0x1e, offset=0x2, palette=0x6, unused_2_5=0x0, x=0x3c, y=0x20, speed=0x2, graphics=0x6f, movement=0x0, spritePriority=0x1, vehicle_or_speed=0x0, direction_or_type=0x3, size_or_talkDoesntTurn=true, layerPriority=0x0, animation=0x2}
 NPC{
 	stage = stage,
-	standPos = vec3(60, 32, 0),
+	standPos = map107pos(60, 32, 0),
 	--sprite=111,
 	--palette=6,
-	dirIndex = 3,
+	dirIndex = getDirIndexForOrigDir(3),
 	walkSpeed = 6 * 2,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		-- something here?
-	end,
+	end),
 }
+
+--map #107 npc	{script=0x233e1, unknown_2_2=0x1, switch=0x390, vramAddr=0x61, hflip=true, masterNPC=0x13, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x3b, y=0x20, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x1, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(59, 32, 0),
+	standPos = map107pos(59, 32, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 1,
+	dirIndex = getDirIndexForOrigDir(1),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"This is a Save Point."
 		client:dialog"re the pits!"
-	end,
+	end),
 }
+
+--map #107 npc	{script=0x233e8, unknown_2_2=0x1, switch=0x390, vramAddr=0x68, hflip=true, masterNPC=0x13, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x3c, y=0x1d, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x1, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(60, 29, 0),
+	standPos = map107pos(60, 29, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 1,
+	dirIndex = getDirIndexForOrigDir(1),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Valuables are often hidden in pots such as this one."
-	end,
+	end),
 }
+
+--map #107 npc	{script=0x233ec, unknown_2_2=0x1, switch=0x390, vramAddr=0x6c, hflip=true, masterNPC=0x13, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x38, y=0x1d, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(56, 29, 0),
+	standPos = map107pos(56, 29, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 0,
+	dirIndex = getDirIndexForOrigDir(0),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Use curative items to restore your HP. Staying at an Inn will revive your party in full."
-	end,
+	end),
 }
+
+--map #107 npc	{script=0x233f0, unknown_2_2=0x1, switch=0x390, vramAddr=0x70, hflip=true, masterNPC=0x13, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x35, y=0x1c, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x1, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(53, 28, 0),
+	standPos = map107pos(53, 28, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 1,
+	dirIndex = getDirIndexForOrigDir(1),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[Ha!
 Sometimes monsters lurk inside of treasure chests!
 ]]
-	end,
+	end),
 }
+
+--map #107 npc	{script=0x233f4, unknown_2_2=0x1, switch=0x390, vramAddr=0x74, hflip=true, masterNPC=0x13, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x3a, y=0x1d, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(58, 29, 0),
+	standPos = map107pos(58, 29, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 0,
+	dirIndex = getDirIndexForOrigDir(0),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Heard about Relics?"
 		client:dialog'FIXME'
-	end,
+	end),
 }
+
+--map #107 npc	{script=0x233fb, unknown_2_2=0x1, switch=0x390, vramAddr=0x7b, hflip=true, masterNPC=0x13, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x37, y=0x1f, speed=0x1, graphics=0x1b, movement=0x3, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x1, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(55, 31, 0),
+	standPos = map107pos(55, 31, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 1,
+	dirIndex = getDirIndexForOrigDir(1),
 	wanderIdle = true,
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Choose with the A Button. Cancel a choice with the B Button. View the Main Menu with the X Button."
-	end,
+	end),
 }
+
+--map #107 npc	{script=0x233ff, unknown_2_2=0x1, switch=0x390, vramAddr=0x7f, hflip=true, masterNPC=0x13, offset=0x1, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x37, y=0x20, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(55, 32, 0),
+	standPos = map107pos(55, 32, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 3,
+	dirIndex = getDirIndexForOrigDir(3),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[When buying armor and weapons you'll see some symbols next to your characters:]]
 		client:dialog[[Triangles pointing up indicate increasing battle power.]]
 		client:dialog[[Triangles pointing down indicate decreasing battle power.]]
 		client:dialog[["=" indicates no change in battle power.]]
 		client:dialog[["E" means the item is already equipped on that character.]]
 		client:dialog[[A symbol under a character means that person is now in your party.]]
-	end,
+	end),
 }
+
+--map #107 npc	{script=0x2d2ee, unknown_2_2=0x1, switch=0x390, vramAddr=0x6e, hflip=true, masterNPC=0x12, offset=0x6, slaveNPC=true, palette=0x1, unused_2_5=0x0, x=0x36, y=0x20, speed=0x1, graphics=0x1b, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x1, layerPriority=0x0, animation=0x0}
 NPC{
 	stage = stage,
-	standPos = vec3(54, 32, 0),
+	standPos = map107pos(54, 32, 0),
 	--sprite=27,
 	--palette=1,
-	dirIndex = 1,
+	dirIndex = getDirIndexForOrigDir(1),
 	walkSpeed = 6 * 1,
-	onAct = function(ent, clientEnt, client)
+	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Wanna know how to ride a chocobo?"
 		sleep(.5)
 		client:dialog[[Press the A Button, or up on the Control Pad, to go forward.
 Steer with the Control Pad.
 ]]
 		client:dialog[[Press the B Button to dismount. Careful! Once you get off, the bird'll return to its pen!]]
-	end,
+	end),
 }
+		--map #105 treasure	{pos={x=0x36, y=0x1c}, switch=140, type=2, battleOrItemOrGP=0xe8}
+		-- in mine, map #105 treasure standPos (2, 21, 0)
 		Treasure{
 			stage = stage,
-			standPos = vec3(54, 28, 0),
+			standPos = map105pos(54, 28, 0),
 			gameStateKey = 'flag140',	-- which state flag to determine if the chest is open or not
 			items = {items['Tonic']},
 		}
+		--map #106 treasure	{pos={x=0x36, y=0x1c}, switch=139, type=2, battleOrItemOrGP=0xf6}
+		-- in mine, map #106 treasure standPos (12, 21, 0)
 		Treasure{
 			stage = stage,
-			standPos = vec3(54, 28, 0),
+			standPos = map106pos(54, 28, 0),
 			gameStateKey = 'flag139',
 			items = {items['Sleeping Bag']},
 		}
+		--map #107 treasure	{pos={x=0x36, y=0x1c}, switch=138, type=1, battleOrItemOrGP=0x00}
+		-- from there, in ff6, y is back (towards the camera)
+		-- in mine, map #107 treasure standPos (22, 21, 0) and y is fwd (away from the camera)
 		Treasure{
 			stage = stage,
-			standPos = vec3(54, 28, 0),
+			standPos = map107pos(54, 28, 0),
 			gameStateKey = 'flag138',
 			battle={
 				{name='Lobo'},
 			},
 		}
+		--map #107 treasure	{pos={x=0x3d, y=0x1c}, switch=141, type=2, battleOrItemOrGP=0xeb}
+		-- (urn)
 		Treasure{
 			stage = stage,
-			standPos = vec3(61, 28, 0),
+			standPos = map107pos(61, 28, 0),
 			gameStateKey = 'flag141',
 			items = {items['Tincture']},
 		}

@@ -10,11 +10,11 @@ scene_tutorial_house.startClient = |:, client|do
 	-- init cutscene or whatever
 	local terra = BattleEnt{
 		stage = self.stage,
-		name = 'Terra',	-- TODO full baseline
-		standPos = vec3(6, 0, 8),
+		name = charBaselineStats[1],--'Terra',	-- TODO full baseline?
+		job = jobs.BlackMage,
+		standPos = vec3(26, 2, 0),
 		dirIndex = 1,
 		army = client.army,
-		job = jobs.BlackMage,
 	}
 
 	client.canTurnCamera = true

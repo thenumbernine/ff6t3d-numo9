@@ -477,7 +477,7 @@ for _,mapIndex in ipairs(mapIndexes) do
 		elseif mapIndex == 106 then
 		elseif mapIndex == 107 then
 		end
---		print('--map #'..mapIndex..' npc', n)
+		print('--map #'..mapIndex..' npc', n)
 		print('NPC{')
 		print('', 'stage = stage,')
 		print('', 'standPos = {'..n.x..', '..n.y..', 0},')
@@ -493,7 +493,7 @@ for _,mapIndex in ipairs(mapIndexes) do
 		if n.movement == 0 then	-- none
 		elseif n.movement == 1 then -- user
 			print('', 'movementIsUserControlled_TODO = true,')
-		elseif n.movement = 2 then	-- script (address?)
+		elseif n.movement == 2 then	-- script (address?)
 			print('', 'movementIsScriptControlled_TODO = true,')
 		elseif n.movement == 3 then	-- random
 			print('', 'wanderIdle = true,')
@@ -519,6 +519,7 @@ end
 for _,mapIndex in ipairs(mapIndexes) do
 	local map = ff6.getMap(mapIndex)
 	for _,t in ipairs(map.treasures) do
+		print('--map #'..mapIndex..' treasure', t)
 		print'Treasure{'
 		print('', 'stage = stage,')
 		print('', 'standPos = {'..t.pos.x..', '..t.pos.y..', 0},')	-- TODO offset based on map
