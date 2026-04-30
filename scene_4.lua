@@ -19,28 +19,34 @@ scene_4.startClient = |:, client|do
 	}
 
 	local vicksArmy = Army{affiliation='good', player=Player()}
-	local vicks = BattleEnt{
-		stage = self.stage,
-		name = 'Vicks',	-- TODO full baseline
-		magitech = true,
-		job = jobs.Soldier,
-		standPos = vec3(7, 0, 8),
-		dirIndex = 1,
-		--army = client.army,
-		army = vicksArmy,
-	}
+	local vicks = BattleEnt(table.union({},
+		charBaselineStats[33],
+		{
+			stage = self.stage,
+			--name = 'Vicks',	-- TODO full baseline
+			--job = jobs.Knight,
+			paletteOffset = 1 << 4,
+			magitech = true,
+			standPos = vec3(7, 0, 8),
+			dirIndex = 1,
+			army = vicksArmy,
+		}
+	))
 
 	local wedgeArmy = Army{affiliation='good', player=Player()}
-	local wedge = BattleEnt{
-		stage = self.stage,
-		name = 'Wedge',	-- TODO full baseline
-		magitech = true,
-		job = jobs.Soldier,
-		standPos = vec3(5, 0, 8),
-		dirIndex = 1,
-		--army = client.army,
-		army = wedgeArmy,
-	}
+	local wedge = BattleEnt(table.union({},
+		charBaselineStats[34],
+		{
+			--name = 'Wedge',
+			--job = jobs.Knight,
+			paletteOffset = 1 << 4,
+			stage = self.stage,
+			magitech = true,
+			standPos = vec3(5, 0, 8),
+			dirIndex = 1,
+			army = wedgeArmy,
+		}
+	)) 
 
 	local ths = table()
 	client:skipWithX{||do
