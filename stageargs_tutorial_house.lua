@@ -22,10 +22,10 @@ stageArgs:insert{
 		stage:voxeliter(|voxelIndex,i,j,k|do
 			local cond = voxelIndex & 0x3ff == 0x84
 				or voxelIndex & 0x3ff == 0x296
-			if voxelIndex then
+			if cond then
 				-- then insert light
 				PointLight{
-					stage = self,
+					stage = stage,
 					pos = vec3(i,j,k) + .5,
 					ambient = {0, 0, 0}, --{1, .7, .2},
 					diffuse = {1, .7, .5},

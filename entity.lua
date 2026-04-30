@@ -541,47 +541,49 @@ Light.draw=|:|do
 	-- TODO lightmap block allocation system ...
 	for lightIndex=0,self.numSides-1 do
 		local lightAddr, lx, ly, lw, lh = Lights:new()
-		-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?
+		if lightAddr then
+			-- TODO using mat for our light math causes tri buf flushes and mat dirty bit flags ... meh?
 
-		poke(lightAddr + Lights.lightEnabledOffset, 0xff)	-- light is enabled for depth-write and for surface-calculations
-		-- subimage/viewport on the lightmap
-		pokew(lightAddr + Lights.lightRegionOffset, lx)
-		pokew(lightAddr + Lights.lightRegionOffset+2, ly)
-		pokew(lightAddr + Lights.lightRegionOffset+4, lw)
-		pokew(lightAddr + Lights.lightRegionOffset+6, lh)
+			poke(lightAddr + Lights.lightEnabledOffset, 0xff)	-- light is enabled for depth-write and for surface-calculations
+			-- subimage/viewport on the lightmap
+			pokew(lightAddr + Lights.lightRegionOffset, lx)
+			pokew(lightAddr + Lights.lightRegionOffset+2, ly)
+			pokew(lightAddr + Lights.lightRegionOffset+4, lw)
+			pokew(lightAddr + Lights.lightRegionOffset+6, lh)
 
-		matident(projMatrixIndex)
-		matfrustum(
-			-tanHalfFOV * znear,
-			tanHalfFOV * znear,
-			-tanHalfFOV * znear,
-			tanHalfFOV * znear,
-			znear,
-			zfar)	-- matfrustum sets projMatrixIndex by default
+			matident(projMatrixIndex)
+			matfrustum(
+				-tanHalfFOV * znear,
+				tanHalfFOV * znear,
+				-tanHalfFOV * znear,
+				tanHalfFOV * znear,
+				znear,
+				zfar)	-- matfrustum sets projMatrixIndex by default
 
-		matident(viewMatrixIndex)
-		self:sideTransform(lightIndex)
-		mattrans(-self.pos.x, -self.pos.y, -self.pos.z, viewMatrixIndex)
+			matident(viewMatrixIndex)
+			self:sideTransform(lightIndex)
+			mattrans(-self.pos.x, -self.pos.y, -self.pos.z, viewMatrixIndex)
 
-		memcpy(lightAddr + Lights.lightViewMatOffset, ramaddr'viewMat', 64)	-- matrix #1
-		memcpy(lightAddr + Lights.lightProjMatOffset, ramaddr'projMat', 64)	-- matrix #2
+			memcpy(lightAddr + Lights.lightViewMatOffset, ramaddr'viewMat', 64)	-- matrix #1
+			memcpy(lightAddr + Lights.lightProjMatOffset, ramaddr'projMat', 64)	-- matrix #2
 
-		pokef(lightAddr + Lights.lightAmbientColorOffset, self.ambient[1])
-		pokef(lightAddr + Lights.lightAmbientColorOffset+4, self.ambient[2])
-		pokef(lightAddr + Lights.lightAmbientColorOffset+8, self.ambient[3])
-		local ampl = math.random() * (self.diffuseNoise[2] - self.diffuseNoise[1]) + self.diffuseNoise[1]
-		pokef(lightAddr + Lights.lightDiffuseColorOffset, self.diffuse[1] * ampl)
-		pokef(lightAddr + Lights.lightDiffuseColorOffset+4, self.diffuse[2] * ampl)
-		pokef(lightAddr + Lights.lightDiffuseColorOffset+8, self.diffuse[3] * ampl)
-		pokef(lightAddr + Lights.lightSpecularColorOffset, self.specular[1])
-		pokef(lightAddr + Lights.lightSpecularColorOffset+4, self.specular[2])
-		pokef(lightAddr + Lights.lightSpecularColorOffset+8, self.specular[3])
-		pokef(lightAddr + Lights.lightSpecularColorOffset+12, self.specular[4])
-		pokef(lightAddr + Lights.lightDistAttenOffset, self.distAtten[1])
-		pokef(lightAddr + Lights.lightDistAttenOffset+4, self.distAtten[2])
-		pokef(lightAddr + Lights.lightDistAttenOffset+8, self.distAtten[3])
-		pokef(lightAddr + Lights.lightCosAngleRangeOffset, self.cosAngleRange[1])
-		pokef(lightAddr + Lights.lightCosAngleRangeOffset+4, self.cosAngleRange[2])
+			pokef(lightAddr + Lights.lightAmbientColorOffset, self.ambient[1])
+			pokef(lightAddr + Lights.lightAmbientColorOffset+4, self.ambient[2])
+			pokef(lightAddr + Lights.lightAmbientColorOffset+8, self.ambient[3])
+			local ampl = math.random() * (self.diffuseNoise[2] - self.diffuseNoise[1]) + self.diffuseNoise[1]
+			pokef(lightAddr + Lights.lightDiffuseColorOffset, self.diffuse[1] * ampl)
+			pokef(lightAddr + Lights.lightDiffuseColorOffset+4, self.diffuse[2] * ampl)
+			pokef(lightAddr + Lights.lightDiffuseColorOffset+8, self.diffuse[3] * ampl)
+			pokef(lightAddr + Lights.lightSpecularColorOffset, self.specular[1])
+			pokef(lightAddr + Lights.lightSpecularColorOffset+4, self.specular[2])
+			pokef(lightAddr + Lights.lightSpecularColorOffset+8, self.specular[3])
+			pokef(lightAddr + Lights.lightSpecularColorOffset+12, self.specular[4])
+			pokef(lightAddr + Lights.lightDistAttenOffset, self.distAtten[1])
+			pokef(lightAddr + Lights.lightDistAttenOffset+4, self.distAtten[2])
+			pokef(lightAddr + Lights.lightDistAttenOffset+8, self.distAtten[3])
+			pokef(lightAddr + Lights.lightCosAngleRangeOffset, self.cosAngleRange[1])
+			pokef(lightAddr + Lights.lightCosAngleRangeOffset+4, self.cosAngleRange[2])
+		end
 	end
 	matpop(viewMatrixIndex)	-- pop view mat
 	matpop(projMatrixIndex)	-- pop proj mat
