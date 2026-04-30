@@ -85,6 +85,9 @@ local paletteBlobNameForIndex = {
 	'Narshe Cliff Background',	-- 26
 	'Narshe Mines',			-- 27 .. sheet 34
 	'Narshe Animations',	-- 28 .. sheet 35: narshe town steam, gears, windmill
+
+	'Characters #1',		-- 29 \_ sheets: Characters #1-8
+	'Characters #2',		-- 30 /
 }
 paletteBlobIndexForName = table.map(paletteBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 

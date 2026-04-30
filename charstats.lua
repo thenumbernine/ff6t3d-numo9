@@ -16,6 +16,7 @@ local charNames = makeUniqueNameList(numChars, {
 	{offset=charNameBlobAddr, size=6, count=numChars},
 })
 
+
 -- have to line this up with the chars
 -- this has gotta be in there somewhere...
 local spritesForChars = {

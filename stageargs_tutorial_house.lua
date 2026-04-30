@@ -10,6 +10,12 @@ stageArgs:insert{
 	onload = |stage|do
 		scene.drawBackground = drawBackground_black
 
+-- hmm...
+Lights.lightSubSize = 512
+Lights.lightmapWidthInSubRegions = math.floor(Lights.lightmapWidth / Lights.lightSubSize)
+Lights.lightmapHeightInSubRegions = math.floor(Lights.lightmapHeight / Lights.lightSubSize)
+
+
 		replaceNarsheDoors(stage)
 
 		--[[
@@ -37,15 +43,15 @@ stageArgs:insert{
 				-- [[
 				Light{
 					stage = stage,
-					tanHalfFOV = math.tan(math.rad(.5 * 145)),
-					pos = vec3(i+.5, j+.5, k+2),
-					zrange = {.01, 20},
+					tanHalfFOV = math.tan(math.rad(.5 * 170)),
+					pos = vec3(i+.5, j+.5, k+.5),
+					zrange = {.01, 30},
 					ambient = {0, 0, 0},
 					diffuse = {1, .7, .5},
 					diffuseNoise = {.8, 1},	-- noise range.
 					specular = {3, 3, 3, 25},
-					distAtten = {.9, 0, .05},
-					cosAngleRange = {math.cos(60), math.cos(30)},
+					distAtten = {.9, 0, .04},
+					cosAngleRange = {math.cos(80), math.cos(70)},
 				}
 				--]]
 
