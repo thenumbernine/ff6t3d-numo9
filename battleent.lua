@@ -1237,6 +1237,10 @@ BattleEnt.setJob = |:, job| do
 	self.job = job
 	self.anim = anims![job.sprite]
 
+	local _, ch = table.findi(charBaselineStats, nil, |ch| ch.job == job)
+	self.palette = ch?.palette ?? self.palette
+	self.paletteOffset = ch?.paletteOffset ?? self.paletteOffset
+
 	self:checkEquip()
 	self:checkAttributes()
 end

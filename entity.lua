@@ -32,6 +32,7 @@ Entity.init = |:,args| do
 	self.spriteWidth = args.spriteWidth ?? self.spriteWidth
 	self.spriteHeight = args.spriteHeight ?? self.spriteHeight
 	self.palette = args.palette ?? self.palette
+	self.paletteOffset = args.paletteOffset ?? self.paletteOffset
 	if args.spriteScale then
 		self.spriteScale = vec2(args.spriteScale)
 	end
@@ -428,7 +429,8 @@ end
 			-self.spriteScale.y * 8 * spriteHeight / 16,
 			spriteWidth, spriteHeight,
 			hflip and 1 or 0,
-			-self.spriteScale.x / 16, self.spriteScale.y / 16
+			-self.spriteScale.x / 16, self.spriteScale.y / 16,
+			self.paletteOffset
 		)
 		poke(ramaddr'paletteBlobIndex', 0)
 	else
