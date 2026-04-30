@@ -1,8 +1,8 @@
 stageArgs:insert{
 	name = "Narshe Tutorial House",
 	voxelmap = "Narshe Tutorial House",
-	sheet = 31,
-	palette = 25,
+	sheet = sheetBlobIndexForName!['Narshe Indoors'],
+	palette = paletteBlobIndexForName!['Narshe Indoors'],
 	exitBorderDestStageIndex = "Narshe",
 	exitBorderDestPos = vec3(33, 7, 1),
 	voxelmapCullSideFlags = 0xff,	-- indoors
@@ -23,7 +23,7 @@ stageArgs:insert{
 			local cond = voxelIndex & 0x3ff == 0x84
 				or voxelIndex & 0x3ff == 0x296
 			if cond then
-				-- then insert light
+				--[[ then insert light
 				PointLight{
 					stage = stage,
 					pos = vec3(i,j,k) + .5,
@@ -31,8 +31,26 @@ stageArgs:insert{
 					diffuse = {1, .7, .5},
 					diffuseNoise = {.8, 1},	-- noise range.
 					specular = {1, 1, 1, 25},
-					distAtten = {.7, 0, .2},
+					distAtten = {1.1, 0, .05},
 				}
+				--]]
+				-- [[
+				Light{
+					stage = stage,
+					tanHalfFOV = math.tan(math.rad(.5 * 145)),
+					pos = vec3(i+.5, j+.5, k+2),
+					zrange = {.01, 20},
+					ambient = {0, 0, 0},
+					diffuse = {1, .7, .5},
+					diffuseNoise = {.8, 1},	-- noise range.
+					specular = {3, 3, 3, 25},
+					distAtten = {.9, 0, .05},
+					cosAngleRange = {math.cos(60), math.cos(30)},
+				}
+				--]]
+
+				-- TODO return a lamp entity that just sits in place and renders a billboard'd lamp tile
+				-- ... and doesn't use lighting...
 			end
 		end)
 		--]]
@@ -544,7 +562,7 @@ Yellow = "Safe"
 
 Defense up!
 ]], {dontWait=true, showTextOnly=true, bottomOfScreen=true})
---[[		
+--[[
 		repeat x31
 		change range of color palettes 59 1 1
 		change range of color palettes 59 17 17
@@ -554,13 +572,13 @@ Defense up!
 		change range of color palettes 59 81 81
 		end repeat
 		script_0c34f3()
---]]		
+--]]
 		client:dialog([[
 Green = "Shell"
 
 Magic defense up!
 ]], {dontWait=true, showTextOnly=true, bottomOfScreen=true})
---[[		
+--[[
 		repeat x31
 		change range of color palettes 43 1 1
 		change range of color palettes 43 17 17
@@ -570,13 +588,13 @@ Magic defense up!
 		change range of color palettes 43 81 81
 		end repeat
 		script_0c34f3()
---]]		
+--]]
 		client:dialog([[
 Red = "Haste"
 
 Speed up!
 ]], {dontWait=true, showTextOnly=true, bottomOfScreen=true})
---[[		
+--[[
 		repeat x31
 		change range of color palettes 51 1 1
 		change range of color palettes 51 17 17
@@ -586,13 +604,13 @@ Speed up!
 		change range of color palettes 51 81 81
 		end repeat
 		script_0c34f3()
---]]		
+--]]
 		client:dialog([[
 White = "Slow"
 
 Speed way down!
 ]], {dontWait=true, showTextOnly=true, bottomOfScreen=true})
---[[		
+--[[
 		repeat x31
 		change range of color palettes 63 1 1
 		change range of color palettes 63 17 17
@@ -602,13 +620,13 @@ Speed way down!
 		change range of color palettes 63 81 81
 		end repeat
 		script_0c34f3()
---]]		
+--]]
 		client:dialog([[
 Pink = "Stop"
 
 Time stops!
 ]], {dontWait=true, showTextOnly=true, bottomOfScreen=true})
---[[		
+--[[
 		repeat x31
 		change range of color palettes 55 1 1
 		change range of color palettes 55 17 17
@@ -618,7 +636,7 @@ Time stops!
 		change range of color palettes 55 81 81
 		end repeat
 		script_0c34f3()
---]]		
+--]]
 	end),
 }
 
@@ -645,7 +663,6 @@ NPC{
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"This is a Save Point."
-		client:dialog"re the pits!"
 	end),
 }
 
@@ -788,7 +805,7 @@ Steer with the Control Pad.
 			gameStateKey = 'flag141',
 			items = {items['Tincture']},
 		}
-		
+
 		-- END generated with scripts/build-stage-voxelmap.lua
 	end,
 }

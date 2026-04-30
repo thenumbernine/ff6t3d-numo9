@@ -517,6 +517,7 @@ Light.specular = {.6, .5, .4, 30}
 Light.distAtten = {.7, 0, .01}	-- quadratic attenuation
 Light.cosAngleRange = {-2, -1}			-- don't set equal so we don't get divide-by-zero
 Light.diffuseNoise = {1, 1}
+Light.numSides = 1		-- default just the one
 Light.init = |:, args| do
 	Light.super.init(self, args)
 	self.zrange = args.zrange
@@ -561,7 +562,9 @@ Light.draw=|:|do
 				zfar)	-- matfrustum sets projMatrixIndex by default
 
 			matident(viewMatrixIndex)
-			self:sideTransform(lightIndex)
+			if self.sideTransform then
+				self:sideTransform(lightIndex)
+			end
 			mattrans(-self.pos.x, -self.pos.y, -self.pos.z, viewMatrixIndex)
 
 			memcpy(lightAddr + Lights.lightViewMatOffset, ramaddr'viewMat', 64)	-- matrix #1
@@ -694,6 +697,9 @@ MineGears.canBattle = false
 MineGears.anim = anims.MineGears
 MineGears.animSpeed = 12
 MineGears.palette = 28
+MineGears.anglePitch = -90
+MineGears.billboardPitch = false
+MineGears.billboardYaw = false
 
 NarsheWindmill = Entity:subclass()
 NarsheWindmill.name = 'NarsheWindmill'
@@ -703,6 +709,9 @@ NarsheWindmill.canBattle = false
 NarsheWindmill.anim = anims.NarsheWindmill
 NarsheWindmill.animSpeed = 12
 NarsheWindmill.palette = 28
+NarsheWindmill.anglePitch = -90
+NarsheWindmill.billboardPitch = false
+NarsheWindmill.billboardYaw = false
 
 NarsheMinesTorch = Entity:subclass()
 NarsheMinesTorch.name = 'NarsheMinesTorch'

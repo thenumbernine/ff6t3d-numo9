@@ -1,6 +1,47 @@
 -- TODO this is data-blobs, maybe I should put all the other blobs in here as well?
 
 local sheetBlobNameForIndex = {
+	[0] = 'Characters #1',	-- 0
+	'Characters #2',
+	'Characters #3',
+	'Characters #4',
+	'Characters #5',
+	'Characters #6',		-- 5
+	'Characters #7',
+	'Characters #8',		-- 7
+
+	'generic',				-- 8, goes with palette "generic"
+	'old quantized world map',	-- 9
+	'Narshe',				-- 10
+
+	'Monsters #1',			-- 11
+	'Monsters #2',			-- 12
+	'Monsters #3',			-- 13
+	'Monsters #4',			-- 14
+	'Monsters #5',			-- 15
+	'Monsters #6',			-- 16
+	'Monsters #7',			-- 17
+	'Monsters #8',			-- 18
+	'Monsters #9',			-- 19
+	'Monsters #10',			-- 20
+	'Monsters #11',			-- 21
+
+	'Battle Animations #1',	-- 22
+	'Battle Animations #2',	-- 23
+	'Battle Animations #3',	-- 24
+	'Battle Animations #4',	-- 25
+	'Battle Animations #5',	-- 26
+	'Battle Animations #6',	-- 27
+	'Battle Animations #7',	-- 28
+
+	'World of Balance',		-- 29
+	'World of Ruin',		-- 30
+
+	'Narshe Indoors',		-- 31
+	'Vehicles',				-- 32 .. chocobo, magitech, raft
+	'Narshe Cliff Background',	-- 33
+	'Narshe Mines',			-- 34
+	'Narshe Animations',		-- 35	steam, smoke, gears
 }
 sheetBlobIndexForName = table.map(sheetBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 
@@ -12,32 +53,33 @@ tilemapBlobIndexForName = table.map(tilemapBlobNameForIndex, |name,i| (i,name)):
 
 local paletteBlobNameForIndex = {
 	[0] = 'generic',
-	'old quantized world map palette TODO DELETE ME',	-- 1
+	'old quantized world map',	-- 1
 	'Narshe',	-- 2
 
-	'Monster Sheet #1',	-- 3
-	'Monster Sheet #2',	-- 4
-	'Monster Sheet #3',	-- 5
-	'Monster Sheet #4',	-- 6
-	'Monster Sheet #5',	-- 7
-	'Monster Sheet #6',	-- 8
-	'Monster Sheet #7',	-- 9
-	'Monster Sheet #8',	-- 10
-	'Monster Sheet #9',	-- 11
-	'Monster Sheet #10',	-- 12
-	'Monster Sheet #11',	-- 13
+	'Monsters #1',	-- 3
+	'Monsters #2',	-- 4
+	'Monsters #3',	-- 5
+	'Monsters #4',	-- 6
+	'Monsters #5',	-- 7
+	'Monsters #6',	-- 8
+	'Monsters #7',	-- 9
+	'Monsters #8',	-- 10
+	'Monsters #9',	-- 11
+	'Monsters #10',	-- 12
+	'Monsters #11',	-- 13
 
-	'Battle Sheet #1',		-- 14
-	'Battle Sheet #2',		-- 15
-	'Battle Sheet #3',		-- 16
-	'Battle Sheet #4',		-- 17
-	'Battle Sheet #5',		-- 18
-	'Battle Sheet #6',		-- 19
-	'Battle Sheet #7',		-- 20
-	'Battle Sheet #8',		-- 21
+	'Battle Animations #1',		-- 14
+	'Battle Animations #2',		-- 15
+	'Battle Animations #3',		-- 16
+	'Battle Animations #4',		-- 17
+	'Battle Animations #5',		-- 18
+	'Battle Animations #6',		-- 19
+	'Battle Animations #7',		-- 20
+	'Battle Animations #8',		-- 21
 
 	'World of Balance',		-- 22
 	'World of Ruin',		-- 23
+
 	'Vehicles',				-- 24 .. chocobo, magitech, raft
 	'Narshe Indoors',		-- 25 .. goes with sheet 31 used in voxelmaps 13-23
 	'Narshe Cliff Background',	-- 26
@@ -146,7 +188,7 @@ voxelmapNameForIndex = {
 	"Narshe Treasure House",		-- 20
 	"Narshe Arvis' House",
 	"Narshe Old Man's House",
-	"Narshe Tutorial House",
+	"Narshe Tutorial House",		-- 23
 	'Narshe Intro Cliff',
 	"Narshe North Caves",			-- 25
 }

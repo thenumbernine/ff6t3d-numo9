@@ -83,8 +83,8 @@ Stage.init = |:, args| do
 	local addr = blobaddr('voxelmap', self.voxelmapIndex)
 	self.size = vec3(peekl(addr),peekl(addr+4),peekl(addr+8)):map(|x| tonumber(x))
 	self.bbox = box3(vec3(0,0,0), self.size-1)	-- TODO this is only for floor()'d coordinates, not float ones
-	self.sheet = args.sheet or 8
-	self.palette = args.palette or 0
+	self.sheet = args.sheet or sheetBlobIndexForName!['generic']
+	self.palette = args.palette or paletteBlobIndexForName!['generic']
 
 	self.ents = table(args.ents)
 	self.particles = Particles()

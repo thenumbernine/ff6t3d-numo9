@@ -302,8 +302,8 @@ stageArgs = table()
 stageArgs:insert{
 	name = "Orbonne Monestary",
 	voxelmap = "Orbonne Monestary",
-	sheet = 8,
-	palette = 0,
+	sheet = sheetBlobIndexForName!['generic'],
+	palette = paletteBlobIndexForName!['generic'],
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	onload=|stage|do
 		scene.drawBackground = drawBackground_sky
@@ -312,8 +312,8 @@ stageArgs:insert{
 stageArgs:insert{
 	name = "Temp Procedural World",
 	voxelmap = "Temp Procedural World",
-	sheet = 8,
-	palette = 0,
+	sheet = sheetBlobIndexForName!['generic'],
+	palette = paletteBlobIndexForName!['generic'],
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	onload=|stage|do
 		scene.drawBackground = drawBackground_sky
@@ -325,8 +325,8 @@ stageArgs:insert{
 stageArgs:insert{
 	name = "World of Balance Cube",
 	voxelmap = "World of Balance Cube",
-	sheet = 9,
-	palette = 1,
+	sheet = sheetBlobIndexForName!['old quantized world map'],
+	palette = paletteBlobIndexForName!['old quantized world map'],
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	onload = |stage| do
 		scene.drawBackground = drawBackground_sky
@@ -353,8 +353,8 @@ stageArgs:insert{
 stageArgs:insert{
 	name = "World of Balance Cube Side 1",
 	voxelmap = "World of Balance Cube Side 1",
-	sheet = 29,
-	palette = 22,
+	sheet = sheetBlobIndexForName!['World of Balance'],
+	palette = paletteBlobIndexForName!['World of Balance'],
 	onClientStep = Stage.onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	-- TODO all sides onClientExitBorder would be more concise if you had 2D<->3D mapping per-side somewhere ...
@@ -419,8 +419,8 @@ stageArgs:insert{
 stageArgs:insert{
 	name = "World of Balance Cube Side 2",
 	voxelmap = "World of Balance Cube Side 2",
-	sheet = 29,
-	palette = 22,
+	sheet = sheetBlobIndexForName!['World of Balance'],
+	palette = paletteBlobIndexForName!['World of Balance'],
 	onClientStep = Stage.onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	onload = |stage|do
@@ -465,8 +465,8 @@ stageArgs:insert{
 stageArgs:insert{
 	name = "World of Balance Cube Side 3",
 	voxelmap = "World of Balance Cube Side 3",
-	sheet = 29,
-	palette = 22,
+	sheet = sheetBlobIndexForName!['World of Balance'],
+	palette = paletteBlobIndexForName!['World of Balance'],
 	onClientStep = Stage.onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	onload = |stage|do
@@ -502,8 +502,8 @@ stageArgs:insert{
 stageArgs:insert{
 	name = "World of Balance Cube Side 4",
 	voxelmap = "World of Balance Cube Side 4",
-	sheet = 29,
-	palette = 22,
+	sheet = sheetBlobIndexForName!['World of Balance'],
+	palette = paletteBlobIndexForName!['World of Balance'],
 	onClientStep = Stage.onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	onload = |stage|do
@@ -538,8 +538,8 @@ stageArgs:insert{
 stageArgs:insert{
 	name = "World of Balance Cube North Pole",
 	voxelmap = "World of Balance Cube North Pole",
-	sheet = 29,
-	palette = 22,
+	sheet = sheetBlobIndexForName!['World of Balance'],
+	palette = paletteBlobIndexForName!['World of Balance'],
 	onClientStep = Stage.onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	onload = |stage|do
@@ -576,8 +576,8 @@ stageArgs:insert{
 stageArgs:insert{
 	name = "World of Balance Cube South Pole",
 	voxelmap = "World of Balance Cube South Pole",
-	sheet = 29,
-	palette = 22,
+	sheet = sheetBlobIndexForName!['World of Balance'],
+	palette = paletteBlobIndexForName!['World of Balance'],
 	onClientStep = Stage.onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	onload = |stage|do
@@ -681,8 +681,6 @@ do
 			NarsheWindmill{
 				stage = stage,
 				pos = v,
-				billboardPitch = false,
-				billboardYaw = false,
 			}
 		end
 
@@ -696,9 +694,6 @@ do
 				stage = stage,
 				pos = v + vec3(1.5, .5, 0),
 				spriteScale = vec2(-1, 1),	-- specify hflip ...
-				billboardPitch = false,
-				anglePitch = -90,
-				billboardYaw = false,
 			}
 		end
 
@@ -712,9 +707,6 @@ do
 			MineGears{
 				stage = stage,
 				pos = v + vec3(-.5, .5, 0),
-				billboardPitch = false,
-				anglePitch = -90,
-				billboardYaw = false,
 			}
 		end
 	end
@@ -738,9 +730,6 @@ do
 				stage = stage,
 				pos = v + vec3(1.5, .5, 0),
 				spriteScale = vec2(-1, 1),	-- specify hflip ...
-				billboardPitch = false,
-				anglePitch = -90,
-				billboardYaw = false,
 			}
 		end
 
@@ -751,9 +740,6 @@ do
 			MineGears{
 				stage = stage,
 				pos = v + vec3(-.5, .5, 0),
-				billboardPitch = false,
-				anglePitch = -90,
-				billboardYaw = false,
 			}
 		end
 
@@ -805,8 +791,8 @@ do
 	stageArgs:insert{
 		name = "Narshe",
 		voxelmap = "Narshe",
-		sheet = 10,
-		palette = 2,
+		sheet = sheetBlobIndexForName!['Narshe'],
+		palette = paletteBlobIndexForName!['Narshe'],
 		voxelmapCullSideFlags = 0x20,	-- outdoors
 		useSunlight = true,
 		onload = |stage|do
@@ -903,8 +889,8 @@ do
 	stageArgs:insert{
 		name = "Narshe 2",
 		voxelmap = "Narshe 2",
-		sheet = 10,
-		palette = 2,
+		sheet = sheetBlobIndexForName!['Narshe'],
+		palette = paletteBlobIndexForName!['Narshe'],
 		voxelmapCullSideFlags = 0x20,	-- outdoors
 		useSunlight = true,
 		onload = |stage|do
@@ -949,8 +935,8 @@ do
 	stageArgs:insert{
 		name = "Narshe Weapon Shop",
 		voxelmap = "Narshe Weapon Shop",
-		sheet = 31,
-		palette = 25,	-- or 24?
+		sheet = sheetBlobIndexForName!['Narshe Indoors'],
+		palette = paletteBlobIndexForName!['Narshe Indoors'],
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(32, 31, 5),	-- can I do same as where I came from?
 		voxelmapCullSideFlags = 0xff,	-- indoors
@@ -975,8 +961,8 @@ do
 	stageArgs:insert{
 		name = "Narshe Armor Shop",
 		voxelmap = "Narshe Armor Shop",
-		sheet = 31,
-		palette = 25,	-- or 24?
+		sheet = sheetBlobIndexForName!['Narshe Indoors'],
+		palette = paletteBlobIndexForName!['Narshe Indoors'],
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(43, 46, 11),
 		voxelmapCullSideFlags = 0xff,	-- indoors
@@ -1007,8 +993,8 @@ do
 	stageArgs:insert{
 		name = "Narshe Item Shop",
 		voxelmap = "Narshe Item Shop",
-		sheet = 31,
-		palette = 25,
+		sheet = sheetBlobIndexForName!['Narshe Indoors'],
+		palette = paletteBlobIndexForName!['Narshe Indoors'],
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(41, 39, 5),
 		voxelmapCullSideFlags = 0xff,	-- indoors
@@ -1033,8 +1019,8 @@ do
 	stageArgs:insert{
 		name = "Narshe Relic Shop",
 		voxelmap = "Narshe Relic Shop",
-		sheet = 31,
-		palette = 25,
+		sheet = sheetBlobIndexForName!['Narshe Indoors'],
+		palette = paletteBlobIndexForName!['Narshe Indoors'],
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(29, 36, 5),
 		voxelmapCullSideFlags = 0xff,	-- indoors
@@ -1059,8 +1045,8 @@ do
 	stageArgs:insert{
 		name = "Narshe Inn",
 		voxelmap = "Narshe Inn",
-		sheet = 31,
-		palette = 25,
+		sheet = sheetBlobIndexForName!['Narshe Indoors'],
+		palette = paletteBlobIndexForName!['Narshe Indoors'],
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(41, 25, 2),
 		voxelmapCullSideFlags = 0xff,	-- indoors
@@ -1085,8 +1071,8 @@ do
 	stageArgs:insert{
 		name = "Narshe Elder's House",
 		voxelmap = "Narshe Elder's House",
-		sheet = 31,
-		palette = 25,
+		sheet = sheetBlobIndexForName!['Narshe Indoors'],
+		palette = paletteBlobIndexForName!['Narshe Indoors'],
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(18, 38, 13),
 		voxelmapCullSideFlags = 0xff,	-- indoors
@@ -1111,8 +1097,8 @@ do
 	stageArgs:insert{
 		name = "Narshe Treasure House",
 		voxelmap = "Narshe Treasure House",
-		sheet = 31,
-		palette = 25,
+		sheet = sheetBlobIndexForName!['Narshe Indoors'],
+		palette = paletteBlobIndexForName!['Narshe Indoors'],
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(52, 20, 11),
 		voxelmapCullSideFlags = 0xff,	-- indoors
@@ -1137,8 +1123,8 @@ do
 	stageArgs:insert{
 		name = "Narshe Arvis' House",
 		voxelmap = "Narshe Arvis' House",
-		sheet = 31,
-		palette = 25,
+		sheet = sheetBlobIndexForName!['Narshe Indoors'],
+		palette = paletteBlobIndexForName!['Narshe Indoors'],
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(49, 45, 11),
 		voxelmapCullSideFlags = 0xff,	-- indoors
@@ -1163,8 +1149,8 @@ do
 	stageArgs:insert{
 		name = "Narshe Old Man's House",
 		voxelmap = "Narshe Old Man's House",
-		sheet = 31,
-		palette = 25,
+		sheet = sheetBlobIndexForName!['Narshe Indoors'],
+		palette = paletteBlobIndexForName!['Narshe Indoors'],
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(32, 45, 7),
 		voxelmapCullSideFlags = 0xff,	-- indoors
@@ -1192,8 +1178,8 @@ do
 	stageArgs:insert{
 		name = "Narshe North Caves",
 		voxelmap = "Narshe North Caves",
-		sheet = 34,
-		palette = 27,
+		sheet = sheetBlobIndexForName!['Narshe Mines'],
+		palette = paletteBlobIndexForName!['Narshe Mines'],
 		exitBorderDestStageIndex = "Narshe 2",
 		exitBorderDestPos = vec3(15, 28, 1),
 		voxelmapCullSideFlags = 0xff,	-- indoors
@@ -1242,8 +1228,8 @@ do
 	stageArgs:insert{
 		name = 'Narshe Intro Cliff - Intro',
 		voxelmap = 'Narshe Intro Cliff',
-		sheet = 10,
-		palette = 2,
+		sheet = sheetBlobIndexForName!['Narshe'],
+		palette = paletteBlobIndexForName!['Narshe'],
 		exitBorderDestStageIndex = "Narshe",
 		exitBorderDestPos = vec3(38, 0, 1),
 		turnDirIndex = 2,
@@ -1253,8 +1239,8 @@ do
 	stageArgs:insert{
 		name = "Narshe - Intro",
 		voxelmap = "Narshe",
-		sheet = 10,
-		palette = 2,
+		sheet = sheetBlobIndexForName!['Narshe'],
+		palette = paletteBlobIndexForName!['Narshe'],
 		voxelmapCullSideFlags = 0x20,	-- outdoors
 		useSunlight = true,
 		onload = |stage|do
@@ -1326,8 +1312,8 @@ do
 	stageArgs:insert{
 		name = "Narshe 2 - Intro",
 		voxelmap = "Narshe 2",
-		sheet = 10,
-		palette = 2,
+		sheet = sheetBlobIndexForName!['Narshe'],
+		palette = paletteBlobIndexForName!['Narshe'],
 		voxelmapCullSideFlags = 0x20,	-- outdoors
 		useSunlight = true,
 		onload = |stage|do
@@ -1360,8 +1346,8 @@ do
 	stageArgs:insert{
 		name = "Narshe North Caves - Intro",
 		voxelmap = "Narshe North Caves",
-		sheet = 34,
-		palette = 27,
+		sheet = sheetBlobIndexForName!['Narshe Mines'],
+		palette = paletteBlobIndexForName!['Narshe Mines'],
 		exitBorderDestStageIndex = "Narshe 2",
 		exitBorderDestPos = vec3(15, 28, 1),
 		voxelmapCullSideFlags = 0xff,	-- indoors
@@ -1447,8 +1433,8 @@ do
 	stageArgs:insert{
 		name = "Sabin's House",
 		voxelmap = "Sabin's House",
-		sheet = 8,
-		palette = 0,
+		sheet = sheetBlobIndexForName!['generic'],
+		palette = paletteBlobIndexForName!['generic'],
 		exitBorderDestStageIndex = "World of Balance Cube Side 1",	-- Entrance's map
 		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
 		exitBorderDestPos = vec3(54, 100, 0),	-- Entrance's standPos - 1
@@ -1460,8 +1446,8 @@ do
 	stageArgs:insert{
 		name = "Thamasa",
 		voxelmap = "Thamasa",
-		sheet = 8,
-		palette = 0,
+		sheet = sheetBlobIndexForName!['generic'],
+		palette = paletteBlobIndexForName!['generic'],
 		exitBorderDestStageIndex = "World of Balance Cube Side 2",	-- Entrance's map
 		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
 		exitBorderDestPos = vec3(36, 127, 0),	-- Entrance's standPos - 1
@@ -1475,8 +1461,8 @@ do
 	stageArgs:insert{
 		name = "Figaro Castle Library",
 		voxelmap = "Figaro Castle Library",
-		sheet = 8,
-		palette = 0,
+		sheet = sheetBlobIndexForName!['generic'],
+		palette = paletteBlobIndexForName!['generic'],
 		exitBorderDestStageIndex = "World of Balance Cube Side 1",	-- Entrance's map
 		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
 		exitBorderDestPos = vec3(80, 77, 0),	-- Entrance's standPos - 1
