@@ -152,10 +152,6 @@ either that or should I give all voxelmaps this flag, for which sides to occlude
 
 # data blobs
 
-Adding the monster database increased the langfix parser load time from 10s to 30s.
-I will speed up langfix eventaully.
-But until then, using raw data is faster and smaller.
-
 List of blobs is in `scripts/getblobs.rua` and in `blobs.lua`.
 
 # utilities:

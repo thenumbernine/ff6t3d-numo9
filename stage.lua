@@ -881,7 +881,8 @@ playerFightRandomPlacement = |
 		end
 		-- add this monster
 		local e = Monster(
-			table(
+			table.union(
+				{},
 				stat,
 				{
 					stage = stage,

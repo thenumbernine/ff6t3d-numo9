@@ -1,0 +1,71 @@
+#!/usr/bin/env rua
+local struct = require 'struct'
+
+-- load ROM relative to exec path
+local infn = assert(..., "expected ROM filename")
+local ff6 = require 'ff6'((assert(path(infn):read())))
+
+local countof = ff6.countof
+
+-- then chdir to the script's location
+path(arg[0]):getdir():cd()
+
+print(countof(ff6.monsterSprites)..' monster sprites')
+
+local UniqueIndex = struct{
+	ctypeOnly = true,
+	union = true,
+	fields = {
+		{name='intval', type='uint32_t', no_iter=true},
+		{type=struct{
+			anonymous = true,	-- 'anonymous-inner' means 'do generate code', which is necessary for the bitfield types that it has or something? idk?
+			fields = {
+				{name='offset', type='uint32_t:15'},
+				{name='tileMaskIndex', type='uint32_t:8'},
+				{name='_3bpp', type='uint32_t:1'},
+				{name='tile16', type='uint32_t:1'},
+			},
+		}},
+	},
+}
+
+-- now cycle through all monsters
+-- and only save unique combinations of monster sprites' offset, _3bpp, tile16, tileMaskIndex
+local monsterSpriteIndexesPerUniqueImage = table()
+for monsterSpriteIndex=0,countof(ff6.monsterSprites)-1 do
+	local monsterSprite = ff6.monsterSprites + monsterSpriteIndex
+	local uniqueIndex = UniqueIndex()
+	uniqueIndex.offset = monsterSprite.offset
+	uniqueIndex.tileMaskIndex = monsterSprite.tileMaskIndex
+	uniqueIndex._3bpp = monsterSprite._3bpp
+	uniqueIndex.tile16 = monsterSprite.tile16
+	local k = tonumber(uniqueIndex.intval)
+	monsterSpriteIndexesPerUniqueImage[k] = monsterSpriteIndexesPerUniqueImage[k] or table()
+	monsterSpriteIndexesPerUniqueImage[k]:insert(monsterSpriteIndex)
+end
+
+local uniqueIndexes = monsterSpriteIndexesPerUniqueImage:keys():sort()
+print(#uniqueIndexes..' unique images (regardless of palette)')
+
+local readMonsterSprite = require 'ff6.monstersprite'
+
+-- ok keys for 'monsterSpriteIndexesPerUniqueImage' are our unique images
+for _,k in ipairs(uniqueIndexes) do
+	local monsterSpriteIndex = monsterSpriteIndexesPerUniqueImage[k][1]
+	local monsterSprite = ff6.monsterSprites + monsterSpriteIndex 
+	local im = readMonsterSprite(ff6, monsterSpriteIndex) 
+
+	im:save(
+		('monsterSprite_%04x_%02x_%d_%d.png'):format(
+			monsterSprite.offset,
+			monsterSprite.tileMaskIndex,
+			monsterSprite._3bpp,
+			monsterSprite.tile16
+		)
+	)
+end
+
+-- 416 monster sprites
+-- 176 unique sprites (regardless of palette)
+-- and after this is done, run the make-atlas.rua script
+print('now run ../../extra-scripts/multi-atlas.rua')

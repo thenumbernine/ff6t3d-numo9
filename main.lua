@@ -1560,7 +1560,7 @@ end
 --scene = scene_1			-- testing map, in Narshe atm
 --scene = scene_2			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
 --scene = scene_3			-- WoB flat side outside Narshe
---scene = scene_4			-- Narshe Intro
-scene = scene_tutorial_house
+scene = scene_4			-- Narshe Intro
+--scene = scene_tutorial_house
 
 scene:start()
