@@ -68,4 +68,4 @@ end
 -- 416 monster sprites
 -- 176 unique sprites (regardless of palette)
 -- and after this is done, run the make-atlas.rua script
-print('now run ../../extra-scripts/multi-atlas.rua')
+print('now run ../../extra-scripts/multi-atlas.rua sort=heightMax startIndex=11')

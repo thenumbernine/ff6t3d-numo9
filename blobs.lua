@@ -24,7 +24,7 @@ local sheetBlobNameForIndex = {
 	'Monsters #8',			-- 18
 	'Monsters #9',			-- 19
 	'Monsters #10',			-- 20
-	'Monsters #11',			-- 21
+	'Monsters #11 NO LONGER USED TODO DELETEME',	-- 21
 
 	'Battle Animations #1',	-- 22
 	'Battle Animations #2',	-- 23
@@ -56,17 +56,17 @@ local paletteBlobNameForIndex = {
 	'old quantized world map',	-- 1
 	'Narshe',	-- 2
 
-	'Monsters #1',	-- 3
-	'Monsters #2',	-- 4
-	'Monsters #3',	-- 5
-	'Monsters #4',	-- 6
-	'Monsters #5',	-- 7
-	'Monsters #6',	-- 8
-	'Monsters #7',	-- 9
-	'Monsters #8',	-- 10
-	'Monsters #9',	-- 11
-	'Monsters #10',	-- 12
-	'Monsters #11',	-- 13
+	'OLD TODO DELETEME Monsters #1',	-- 3
+	'OLD TODO DELETEME Monsters #2',	-- 4
+	'OLD TODO DELETEME Monsters #3',	-- 5
+	'OLD TODO DELETEME Monsters #4',	-- 6
+	'OLD TODO DELETEME Monsters #5',	-- 7
+	'OLD TODO DELETEME Monsters #6',	-- 8
+	'OLD TODO DELETEME Monsters #7',	-- 9
+	'OLD TODO DELETEME Monsters #8',	-- 10
+	'OLD TODO DELETEME Monsters #9',	-- 11
+	'OLD TODO DELETEME Monsters #10',	-- 12
+	'OLD TODO DELETEME Monsters #11',	-- 13
 
 	'Battle Animations #1',		-- 14
 	'Battle Animations #2',		-- 15
@@ -88,6 +88,28 @@ local paletteBlobNameForIndex = {
 
 	'Characters #1',		-- 29 \_ sheets: Characters #1-8
 	'Characters #2',		-- 30 /
+
+	'Monsters #1',		-- 31
+	'Monsters #2',		-- 32
+	'Monsters #3',		-- 33
+	'Monsters #4',		-- 34
+	'Monsters #5',		-- 35
+	'Monsters #6',		-- 36
+	'Monsters #7',		-- 37
+	'Monsters #8',		-- 38
+	'Monsters #9',		-- 39
+	'Monsters #10',		-- 40
+	'Monsters #11',		-- 41
+	'Monsters #12',		-- 42
+	'Monsters #13',		-- 43
+	'Monsters #14',		-- 44
+	'Monsters #15',		-- 45
+	'Monsters #16',		-- 46
+	'Monsters #17',		-- 47
+	'Monsters #18',		-- 48
+	'Monsters #19',		-- 49
+	'Monsters #20',		-- 50
+	'Monsters #21',		-- 51
 }
 paletteBlobIndexForName = table.map(paletteBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 
@@ -125,10 +147,12 @@ dataBlobNameForIndex = {
 
 	'worldTilePropLayout',	-- 25
 
-	'monsterBattleFormations',		-- 26
+	'monsterBattleFormations',		-- 26 ... this is world-specific and map tile specific stuff, so meh it goes here?
 	'monsterBattleFormation2s',
 	'monsterBattleFormationMPGiven',
 	'monsterRandomBattles',			-- 29
+
+	'monsterSprites',				-- 30 (belongs up with monsterStats)
 }
 dataBlobIndexForName = table.map(dataBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 

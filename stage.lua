@@ -892,7 +892,7 @@ playerFightRandomPlacement = |
 					dirIndex = math.random(0, 3),
 					army = monsterArmy,
 				}
-			):setmetatable(nil)
+			)
 		)
 		-- TODO monster jobs
 		-- until then, just clear the anim to use the spriteIndex

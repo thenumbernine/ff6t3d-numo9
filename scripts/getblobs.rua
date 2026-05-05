@@ -51,11 +51,15 @@ path'../data23.bin':write(rom:csub(0x11ead8, 2*0x294))		-- battleAnimScriptOffse
 path'../data24.bin':write(rom:csub(0x100000, 0x7fb2))		-- battleAnimScripts
 
 -- these are from `the-world-is-cube` script folder ... because atm I am taking the original map, wrapping it on a cube, then unwrapping each side into smaller blobs, and then putting the result in that folder.
-path'../data25.bin':write(
-	range(0,5):mapi(|i|
-		((assert(path('../the-world-is-cube/layout'..i..'.u32'):read())))
-	):concat()
-)
+if path'../the-world-is-cube':exists() then
+	path'../data25.bin':write(
+		range(0,5):mapi(|i|
+			((assert(path('../the-world-is-cube/layout'..i..'.u32'):read())))
+		):concat()
+	)
+else
+	print("can't find the-world-is-cube dir -- can't write data25.bin")
+end
 
 path'../data26.bin':write(rom:csub(0x0f6200, 0x21c0))		-- battle formations 0xf[0x240]
 path'../data27.bin':write(rom:csub(0x0f5900, 0x900))		-- battle formation2s 4[0x240]
@@ -66,3 +70,6 @@ path'../data29.bin':write(rom:csub(0x0f4800, 0x800))		-- monster random battle g
 path'../data30.bin':write(rom:csub(0x0f5400, 0x200))		-- world map battle groups [8 = x of 32x32 section][8 = y of 32x32 section][4 = grass/forest/desert/dirt] index into "monster random battle groups"
 path'../data31.bin':write(rom:csub(0x0f5800, 0x80))			-- probs that goes with "world map battle groups"
 --]]
+
+-- I should move this up next to data7 ...
+path'../data30.bin':write(rom:csub(0x127000, 0x820))		-- monsterSprites 5[0x1a0]
