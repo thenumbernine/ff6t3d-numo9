@@ -12,5 +12,6 @@
 -- editVoxelmap.sheetBlobIndex = 29
 -- editVoxelmap.paletteBlobIndex = 22
 -- archive.paletteForSheet = {0,0,0,0,0, 0,0,0,0,1,   2,3,4,5,6, 7,8,9,10,11,   12,13,14,14,14, 14,14,14,14,22,   23,25,24,26,27, 28}
+-- codeSaveMethod = transpiled-lua
 
 --#include main.lua
