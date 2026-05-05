@@ -55,60 +55,48 @@ local paletteBlobNameForIndex = {
 	'old quantized world map',	-- 1
 	'Narshe',	-- 2
 
-	'OLD TODO DELETEME Monsters #1',	-- 3
-	'OLD TODO DELETEME Monsters #2',	-- 4
-	'OLD TODO DELETEME Monsters #3',	-- 5
-	'OLD TODO DELETEME Monsters #4',	-- 6
-	'OLD TODO DELETEME Monsters #5',	-- 7
-	'OLD TODO DELETEME Monsters #6',	-- 8
-	'OLD TODO DELETEME Monsters #7',	-- 9
-	'OLD TODO DELETEME Monsters #8',	-- 10
-	'OLD TODO DELETEME Monsters #9',	-- 11
-	'OLD TODO DELETEME Monsters #10',	-- 12
-	'OLD TODO DELETEME Monsters #11',	-- 13
+	'Battle Animations #1',		-- 3
+	'Battle Animations #2',		-- 4
+	'Battle Animations #3',		-- 5
+	'Battle Animations #4',		-- 6
+	'Battle Animations #5',		-- 7
+	'Battle Animations #6',		-- 8
+	'Battle Animations #7',		-- 9
+	'Battle Animations #8',		-- 10
 
-	'Battle Animations #1',		-- 14
-	'Battle Animations #2',		-- 15
-	'Battle Animations #3',		-- 16
-	'Battle Animations #4',		-- 17
-	'Battle Animations #5',		-- 18
-	'Battle Animations #6',		-- 19
-	'Battle Animations #7',		-- 20
-	'Battle Animations #8',		-- 21
+	'World of Balance',			-- 11
+	'World of Ruin',			-- 12
 
-	'World of Balance',		-- 22
-	'World of Ruin',		-- 23
+	'Vehicles',					-- 13 .. chocobo, magitech, raft
+	'Narshe Indoors',			-- 14 .. goes with sheet "Narshe Indoors" used in voxelmaps 13-23
+	'Narshe Cliff Background',	-- 15
+	'Narshe Mines',				-- 16 .. sheet "Narshe Mines"
+	'Narshe Animations',		-- 17 .. sheet "Narshe Animations": narshe town steam, gears, windmill
 
-	'Vehicles',				-- 24 .. chocobo, magitech, raft
-	'Narshe Indoors',		-- 25 .. goes with sheet 31 used in voxelmaps 13-23
-	'Narshe Cliff Background',	-- 26
-	'Narshe Mines',			-- 27 .. sheet 34
-	'Narshe Animations',	-- 28 .. sheet 35: narshe town steam, gears, windmill
+	'Characters #1',			-- 18 \_ sheets: "Characters #1"-8
+	'Characters #2',			-- 19 /
 
-	'Characters #1',		-- 29 \_ sheets: Characters #1-8
-	'Characters #2',		-- 30 /
-
-	'Monsters #1',		-- 31
-	'Monsters #2',		-- 32
-	'Monsters #3',		-- 33
-	'Monsters #4',		-- 34
-	'Monsters #5',		-- 35
-	'Monsters #6',		-- 36
-	'Monsters #7',		-- 37
-	'Monsters #8',		-- 38
-	'Monsters #9',		-- 39
-	'Monsters #10',		-- 40
-	'Monsters #11',		-- 41
-	'Monsters #12',		-- 42
-	'Monsters #13',		-- 43
-	'Monsters #14',		-- 44
-	'Monsters #15',		-- 45
-	'Monsters #16',		-- 46
-	'Monsters #17',		-- 47
-	'Monsters #18',		-- 48
-	'Monsters #19',		-- 49
-	'Monsters #20',		-- 50
-	'Monsters #21',		-- 51
+	'Monsters #1',				-- 20
+	'Monsters #2',				-- 21
+	'Monsters #3',				-- 22
+	'Monsters #4',				-- 23
+	'Monsters #5',				-- 24
+	'Monsters #6',				-- 25
+	'Monsters #7',				-- 26
+	'Monsters #8',				-- 27
+	'Monsters #9',				-- 28
+	'Monsters #10',				-- 29
+	'Monsters #11',				-- 30
+	'Monsters #12',				-- 31
+	'Monsters #13',				-- 32
+	'Monsters #14',				-- 33
+	'Monsters #15',				-- 34
+	'Monsters #16',				-- 35
+	'Monsters #17',				-- 36
+	'Monsters #18',				-- 37
+	'Monsters #19',				-- 38
+	'Monsters #20',				-- 39
+	'Monsters #21',				-- 40
 }
 paletteBlobIndexForName = table.map(paletteBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 

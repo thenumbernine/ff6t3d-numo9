@@ -142,7 +142,7 @@ charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
 	}
 
 	-- I could combine them, let paletteOffset be the low byte ...
-	ch.palette = paletteBlobIndexForName!['Characters #1']
+	ch.palette = paletteBlobIndexForName!['Characters #1'] + ((0x7f & characterPaletteIndexes![1+charIndex]) >> 4)
 	ch.paletteOffset = (0xf & characterPaletteIndexes![1+charIndex]) << 4
 
 	if job then

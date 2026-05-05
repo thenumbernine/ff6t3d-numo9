@@ -619,7 +619,7 @@ NarsheDoor.billboardYaw = false
 NarsheDoor.spriteIndex = 0xa | (10 << 10)	-- Narshe tile sheet
 NarsheDoor.spriteWidth = 2
 NarsheDoor.spriteHeight = 4
-NarsheDoor.palette = 2		-- Narshe tile palette
+NarsheDoor.palette = paletteBlobIndexForName!['Narshe']
 NarsheDoor.anglePitch = -90	-- rotate up off the ground
 NarsheDoor.touch = |:,who|do
 	-- only operate on human players
@@ -638,7 +638,7 @@ ChimneySmoke.noGravity = true
 ChimneySmoke.solid = false
 ChimneySmoke.canBattle = false
 ChimneySmoke.anim = anims.ChimneySmoke
-ChimneySmoke.palette = 28
+ChimneySmoke.palette = paletteBlobIndexForName!['Narshe Animations']
 ChimneySmoke.animSpeed = 12
 
 -- separate draw cuz its a fixed alignment
@@ -689,7 +689,7 @@ PipeSteam.solid = false
 PipeSteam.canBattle = false
 PipeSteam.anim = anims.PipeSteam
 PipeSteam.animSpeed = 12
-PipeSteam.palette = 28
+PipeSteam.palette = paletteBlobIndexForName!['Narshe Animations']
 
 MineGears = Entity:subclass()
 MineGears.name = 'MineGears'
@@ -698,7 +698,7 @@ MineGears.solid = false
 MineGears.canBattle = false
 MineGears.anim = anims.MineGears
 MineGears.animSpeed = 12
-MineGears.palette = 28
+MineGears.palette = paletteBlobIndexForName!['Narshe Animations']
 MineGears.anglePitch = -90
 MineGears.billboardPitch = false
 MineGears.billboardYaw = false
@@ -710,7 +710,7 @@ NarsheWindmill.solid = false
 NarsheWindmill.canBattle = false
 NarsheWindmill.anim = anims.NarsheWindmill
 NarsheWindmill.animSpeed = 12
-NarsheWindmill.palette = 28
+NarsheWindmill.palette = paletteBlobIndexForName!['Narshe Animations']
 NarsheWindmill.anglePitch = -90
 NarsheWindmill.billboardPitch = false
 NarsheWindmill.billboardYaw = false
@@ -722,7 +722,7 @@ NarsheMinesTorch.solid = false
 NarsheMinesTorch.canBattle = false
 NarsheMinesTorch.anim = anims.NarsheMinesTorch
 NarsheMinesTorch.animSpeed = 12
-NarsheMinesTorch.palette = 27
+NarsheMinesTorch.palette = paletteBlobIndexForName!['Narshe Mines']
 
 NarsheMinesLamp = Entity:subclass()
 NarsheMinesLamp.name = 'NarsheMinesLamp'
@@ -731,7 +731,7 @@ NarsheMinesLamp.solid = false
 NarsheMinesLamp.canBattle = false
 NarsheMinesLamp.anim = anims.NarsheMinesLamp
 NarsheMinesLamp.animSpeed = 12
-NarsheMinesLamp.palette = 27
+NarsheMinesLamp.palette = paletteBlobIndexForName!['Narshe Mines']
 
 
 
