@@ -29,14 +29,22 @@ local drawJob = |job, x,y, seq|do
 		90
 	)
 	if not frame then return end
+
+	local palette = job.palette or 0
+	local paletteOffset = job.paletteOffset or 0
+	poke(ramaddr'paletteBlobIndex', palette)
+
 	spr(
 		frame.spriteIndex,
-		x,
-		y,
-		frame.spriteWidth,
-		frame.spriteHeight,
-		1	-- hflip
+		x, y,	-- x, y
+		frame.spriteWidth,	-- w
+		frame.spriteHeight,	-- h
+		1,				-- orientation = hflip
+		1, 1,			-- scaleX, scaleY
+		paletteOffset	-- paletteOffset
 	)
+
+	poke(ramaddr'paletteBlobIndex', 0)
 end
 
 

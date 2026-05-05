@@ -900,7 +900,9 @@ local battleAnimEffects = range(0,numBattleAnimEffects-1):mapi(|effectIndex|do
 	local graphicSetIndex = peek(effectAddr + 1) | ((peek(effectAddr) & 0x40) << 2)
 	local numFrames = peek(effectAddr) & 0x3f
 	local bpp = (peek(effectAddr) & 0x80) ~= 0 and 2 or 3
-	local sheetBlobBaseIndex = bpp == 2 and 22 or 24
+	local sheetBlobBaseIndex = bpp == 2
+		and sheetBlobIndexForName!['Battle Animations #1']
+		or sheetBlobIndexForName!['Battle Animations #3']
 	local width = peek(effectAddr + 4)
 	local height = peek(effectAddr + 5)
 
@@ -956,7 +958,8 @@ battleAnimSets = range(0,numBattleAnimSets-1):mapi(|animIndex|do
 			assert.lt(palette, numBattleAnimPalettes, 'palette')
 			local paletteIndex = palette << 3
 			local paletteOffset = paletteIndex & 0xff
-			local paletteBlobIndex = (paletteIndex >> 8) + 14
+			local paletteBlobIndex = (paletteIndex >> 8)
+				+ paletteBlobIndexForName!['Battle Animations #1']
 
 			return setmetatable({
 				--number = effectNo,	-- 0-2

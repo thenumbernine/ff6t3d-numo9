@@ -1235,11 +1235,10 @@ end
 BattleEnt.setJob = |:, job| do
 	assert.is(job, Job, "tried to set job to a non-job")
 	self.job = job
-	self.anim = anims![job.sprite]
 
-	local _, ch = table.findi(charBaselineStats, nil, |ch| ch.job == job)
-	self.palette = ch?.palette ?? self.palette
-	self.paletteOffset = ch?.paletteOffset ?? self.paletteOffset
+	self.anim = anims![job.sprite]
+	self.palette = job.palette ?? self.palette
+	self.paletteOffset = job.paletteOffset ?? self.paletteOffset
 
 	self:checkEquip()
 	self:checkAttributes()

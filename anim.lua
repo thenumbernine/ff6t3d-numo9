@@ -319,7 +319,7 @@ anims = {
 
 table.insert(anims, buildStillAnim{
 	name = 'treasure',
-	sprite = 8 << 10 | 2,
+	sprite = (sheetBlobIndexForName!['Narshe'] << 10) | 2,
 	size = vec2(2,2),
 })
 
@@ -328,52 +328,52 @@ do
 		name = 'magitech',
 		frames = {
 			stand_d = {
-				spriteIndex = 0 | (0 << 5) | (32 << 10),
+				spriteIndex = 0 | (0 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
 			walk_d_1 = {
-				spriteIndex = 4 | (0 << 5) | (32 << 10),
+				spriteIndex = 4 | (0 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
 			walk_d_2 = {
-				spriteIndex = 8 | (0 << 5) | (32 << 10),
+				spriteIndex = 8 | (0 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
 			stand_u = {
-				spriteIndex = 0 | (4 << 5) | (32 << 10),
+				spriteIndex = 0 | (4 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
 			walk_u_1 = {
-				spriteIndex = 4 | (4 << 5) | (32 << 10),
+				spriteIndex = 4 | (4 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
 			walk_u_2 = {
-				spriteIndex = 8 | (4 << 5) | (32 << 10),
+				spriteIndex = 8 | (4 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
 			stand_l = {
-				spriteIndex = 0 | (8 << 5) | (32 << 10),
+				spriteIndex = 0 | (8 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
 			walk_l_1 = {
-				spriteIndex = 4 | (8 << 5) | (32 << 10),
+				spriteIndex = 4 | (8 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
 			walk_l_2 = {
-				spriteIndex = 8 | (8 << 5) | (32 << 10),
+				spriteIndex = 8 | (8 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
 			walk_l_3 = {
-				spriteIndex = 12 | (8 << 5) | (32 << 10),
+				spriteIndex = 12 | (8 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
@@ -395,27 +395,27 @@ do
 	table.insert(anims, anim)
 end
 
-do	-- narshe chimney smoke, sheet 35, palette 28
+do	-- narshe chimney smoke, palette "Narshe Animations"
 	local anim = {
 		name = 'ChimneySmoke',
 		frames = {
 			stand1 = {
-				spriteIndex = 0 | (0 << 5) | (35 << 10),
+				spriteIndex = 0 | (0 << 5) | (sheetBlobIndexForName!['Narshe Animations'] << 10),
 				spriteWidth = 12,
 				spriteHeight = 4,
 			},
 			stand2 = {
-				spriteIndex = 0 | (4 << 5) | (35 << 10),
+				spriteIndex = 0 | (4 << 5) | (sheetBlobIndexForName!['Narshe Animations'] << 10),
 				spriteWidth = 12,
 				spriteHeight = 4,
 			},
 			stand3 = {
-				spriteIndex = 0 | (8 << 5) | (35 << 10),
+				spriteIndex = 0 | (8 << 5) | (sheetBlobIndexForName!['Narshe Animations'] << 10),
 				spriteWidth = 12,
 				spriteHeight = 4,
 			},
 			stand4 = {
-				spriteIndex = 0 | (12 << 5) | (35 << 10),
+				spriteIndex = 0 | (12 << 5) | (sheetBlobIndexForName!['Narshe Animations'] << 10),
 				spriteWidth = 12,
 				spriteHeight = 4,
 			},
@@ -434,27 +434,27 @@ do	-- narshe chimney smoke, sheet 35, palette 28
 	table.insert(anims, anim)
 end
 
-do	-- narshe pipe steam, sheet 35, palette 28
+do	-- narshe pipe steam, palette "Narshe Animations"
 	local anim = {
 		name = 'PipeSteam',
 		frames = {
 			stand1 = {
-				spriteIndex = 12 | (0 << 5) | (35 << 10),
+				spriteIndex = 12 | (0 << 5) | (sheetBlobIndexForName!['Narshe Animations'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 2,
 			},
 			stand2 = {
-				spriteIndex = 14 | (0 << 5) | (35 << 10),
+				spriteIndex = 14 | (0 << 5) | (sheetBlobIndexForName!['Narshe Animations'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 2,
 			},
 			stand3 = {
-				spriteIndex = 12 | (0 << 5) | (35 << 10),
+				spriteIndex = 12 | (0 << 5) | (sheetBlobIndexForName!['Narshe Animations'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 2,
 			},
 			stand4 = {
-				spriteIndex = 16 | (0 << 5) | (35 << 10),
+				spriteIndex = 16 | (0 << 5) | (sheetBlobIndexForName!['Narshe Animations'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 2,
 			},
@@ -473,27 +473,27 @@ do	-- narshe pipe steam, sheet 35, palette 28
 	table.insert(anims, anim)
 end
 
-do	-- narshe chimney smoke, sheet 35, palette 28
+do	-- narshe chimney smoke, palette "Narshe Animations"
 	local anim = {
 		name = 'MineGears',
 		frames = {
 			stand1 = {
-				spriteIndex = 0 | (16 << 5) | (35 << 10),
+				spriteIndex = 0 | (16 << 5) | (sheetBlobIndexForName!['Narshe Animations'] << 10),
 				spriteWidth = 6,
 				spriteHeight = 6,
 			},
 			stand2 = {
-				spriteIndex = 6 | (16 << 5) | (35 << 10),
+				spriteIndex = 6 | (16 << 5) | (sheetBlobIndexForName!['Narshe Animations'] << 10),
 				spriteWidth = 6,
 				spriteHeight = 6,
 			},
 			stand3 = {
-				spriteIndex = 12 | (16 << 5) | (35 << 10),
+				spriteIndex = 12 | (16 << 5) | (sheetBlobIndexForName!['Narshe Animations'] << 10),
 				spriteWidth = 6,
 				spriteHeight = 6,
 			},
 			stand4 = {
-				spriteIndex = 18 | (16 << 5) | (35 << 10),
+				spriteIndex = 18 | (16 << 5) | (sheetBlobIndexForName!['Narshe Animations'] << 10),
 				spriteWidth = 6,
 				spriteHeight = 6,
 			},
@@ -512,27 +512,27 @@ do	-- narshe chimney smoke, sheet 35, palette 28
 	table.insert(anims, anim)
 end
 
-do	-- narshe windmill, sheet 35, palette 28
+do	-- narshe windmill, palette "Narshe Animations"
 	local anim = {
 		name = 'NarsheWindmill',
 		frames = {
 			stand1 = {
-				spriteIndex = 0 | (22 << 5) | (35 << 10),
+				spriteIndex = 0 | (22 << 5) | (sheetBlobIndexForName!['Narshe Animations'] << 10),
 				spriteWidth = 6,
 				spriteHeight = 4,
 			},
 			stand2 = {
-				spriteIndex = 6 | (22 << 5) | (35 << 10),
+				spriteIndex = 6 | (22 << 5) | (sheetBlobIndexForName!['Narshe Animations'] << 10),
 				spriteWidth = 6,
 				spriteHeight = 4,
 			},
 			stand3 = {
-				spriteIndex = 12 | (22 << 5) | (35 << 10),
+				spriteIndex = 12 | (22 << 5) | (sheetBlobIndexForName!['Narshe Animations'] << 10),
 				spriteWidth = 6,
 				spriteHeight = 4,
 			},
 			stand4 = {
-				spriteIndex = 18 | (22 << 5) | (35 << 10),
+				spriteIndex = 18 | (22 << 5) | (sheetBlobIndexForName!['Narshe Animations'] << 10),
 				spriteWidth = 6,
 				spriteHeight = 4,
 			},
@@ -551,27 +551,27 @@ do	-- narshe windmill, sheet 35, palette 28
 	table.insert(anims, anim)
 end
 
-do	-- narshe mines torch, sheet 34, palette 27
+do	-- narshe mines torch, palette "Narshe Mines"
 	local anim = {
 		name = 'NarsheMinesTorch',
 		frames = {
 			stand1 = {
-				spriteIndex = 0 | (0 << 5) | (34 << 10),
+				spriteIndex = 0 | (0 << 5) | (sheetBlobIndexForName!['Narshe Mines'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 3,
 			},
 			stand2 = {
-				spriteIndex = 2 | (0 << 5) | (34 << 10),
+				spriteIndex = 2 | (0 << 5) | (sheetBlobIndexForName!['Narshe Mines'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 3,
 			},
 			stand3 = {
-				spriteIndex = 4 | (0 << 5) | (34 << 10),
+				spriteIndex = 4 | (0 << 5) | (sheetBlobIndexForName!['Narshe Mines'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 3,
 			},
 			stand4 = {
-				spriteIndex = 6 | (0 << 5) | (34 << 10),
+				spriteIndex = 6 | (0 << 5) | (sheetBlobIndexForName!['Narshe Mines'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 3,
 			},
@@ -590,27 +590,27 @@ do	-- narshe mines torch, sheet 34, palette 27
 	table.insert(anims, anim)
 end
 
-do	-- narshe mines lamp, sheet 34, palette 27
+do	-- narshe mines lamp, palette "Narshe Mines"
 	local anim = {
 		name = 'NarsheMinesLamp',
 		frames = {
 			stand1 = {
-				spriteIndex = 0 | (4 << 5) | (34 << 10),
+				spriteIndex = 0 | (4 << 5) | (sheetBlobIndexForName!['Narshe Mines'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 2,
 			},
 			stand2 = {
-				spriteIndex = 2 | (4 << 5) | (34 << 10),
+				spriteIndex = 2 | (4 << 5) | (sheetBlobIndexForName!['Narshe Mines'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 2,
 			},
 			stand3 = {
-				spriteIndex = 4 | (4 << 5) | (34 << 10),
+				spriteIndex = 4 | (4 << 5) | (sheetBlobIndexForName!['Narshe Mines'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 2,
 			},
 			stand4 = {
-				spriteIndex = 6 | (4 << 5) | (34 << 10),
+				spriteIndex = 6 | (4 << 5) | (sheetBlobIndexForName!['Narshe Mines'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 2,
 			},

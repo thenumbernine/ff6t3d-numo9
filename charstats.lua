@@ -87,17 +87,22 @@ local characterPaletteIndexes = {
 charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
 	local charStatAddr = charStatBlobAddr + charIndex * 0x16
 	local sprite = spritesForChars[1+charIndex]
+
+	local job
+	for _,findjob in ipairs(jobs) do
+		if findjob.sprite == sprite then
+			job = findjob
+			break
+		end
+	end
+--else trace('failed to find job for charBaselineStats #'..charIndex)
+
 	local ch = {
 		name = charNames[1+charIndex],
 		sprite = sprite,
 		move = 4,
 		jump = 3,
-		job = (||do
-			for _,job in ipairs(jobs) do
-				if job.sprite == sprite then return job end
-			end
---trace('failed to find job for charBaselineStats #'..charIndex)
-		end)(),
+		job = job,
 		hpMax = peek(0 + charStatAddr),
 		mpMax = peek(1 + charStatAddr),
 
@@ -139,6 +144,11 @@ charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
 	-- I could combine them, let paletteOffset be the low byte ...
 	ch.palette = paletteBlobIndexForName!['Characters #1']
 	ch.paletteOffset = (0xf & characterPaletteIndexes![1+charIndex]) << 4
+
+	if job then
+		job.palette = ch.palette
+		job.paletteOffset = ch.paletteOffset
+	end
 
 	return ch
 end):setmetatable(nil)

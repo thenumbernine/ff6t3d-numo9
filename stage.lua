@@ -940,7 +940,7 @@ end
 Stage.addLightsFor = |:, cb|do
 	self:voxeliter(|b,i,j,k|do
 		if cb(b,i,j,k) then
-			-- then insert light
+			--[[ then insert light
 			PointLight{
 				stage = self,
 				pos = vec3(i,j,k) + .5,
@@ -949,6 +949,22 @@ Stage.addLightsFor = |:, cb|do
 				diffuseNoise = {.5, 1},	-- noise range.
 				specular = {1, 1, 1, 5},
 				distAtten = {.7, 0, .05},
+			}
+			--]]
+			-- ok TODO point lights go way too slow since they are 6x
+			-- here's my cheap fix
+
+			Light{
+				stage = self,
+				tanHalfFOV = math.tan(math.rad(.5 * 170)),
+				pos = vec3(i+.5, j+.5, k+2.5),
+				zrange = {.01, 30},
+				ambient = {0, 0, 0},
+				diffuse = {1, .7, .5},
+				diffuseNoise = {.5, 1},	-- noise range.
+				specular = {1, 1, 1, 5},
+				distAtten = {.9, 0, .04},
+				cosAngleRange = {math.cos(60), math.cos(30)},
 			}
 		end
 	end)

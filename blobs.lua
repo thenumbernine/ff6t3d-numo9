@@ -24,24 +24,23 @@ local sheetBlobNameForIndex = {
 	'Monsters #8',			-- 18
 	'Monsters #9',			-- 19
 	'Monsters #10',			-- 20
-	'Monsters #11 NO LONGER USED TODO DELETEME',	-- 21
 
-	'Battle Animations #1',	-- 22
-	'Battle Animations #2',	-- 23
-	'Battle Animations #3',	-- 24
-	'Battle Animations #4',	-- 25
-	'Battle Animations #5',	-- 26
-	'Battle Animations #6',	-- 27
-	'Battle Animations #7',	-- 28
+	'Battle Animations #1',	-- 21
+	'Battle Animations #2',	-- 22
+	'Battle Animations #3',	-- 23
+	'Battle Animations #4',	-- 24
+	'Battle Animations #5',	-- 25
+	'Battle Animations #6',	-- 26
+	'Battle Animations #7',	-- 27
 
-	'World of Balance',		-- 29
-	'World of Ruin',		-- 30
+	'World of Balance',		-- 28
+	'World of Ruin',		-- 29
 
-	'Narshe Indoors',		-- 31
-	'Vehicles',				-- 32 .. chocobo, magitech, raft
-	'Narshe Cliff Background',	-- 33
-	'Narshe Mines',			-- 34
-	'Narshe Animations',		-- 35	steam, smoke, gears
+	'Narshe Indoors',		-- 30
+	'Vehicles',				-- 31 .. chocobo, magitech, raft
+	'Narshe Cliff Background',	-- 32
+	'Narshe Mines',			-- 33
+	'Narshe Animations',	-- 34	steam, smoke, gears
 }
 sheetBlobIndexForName = table.map(sheetBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 

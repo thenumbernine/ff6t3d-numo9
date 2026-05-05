@@ -395,7 +395,7 @@ end
 	end
 
 	if self.magitech then
-		local magitechPalette = 24
+		local magitechPalette = paletteBlobIndexForName!['Vehicles']
 		local frame, hflip = animGetFrame(anims.magitech, self.seq, self.frameIndex, viewRelAngle)
 		if frame then
 			-- TODO maybe

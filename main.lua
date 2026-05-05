@@ -325,6 +325,7 @@ stageArgs:insert{
 stageArgs:insert{
 	name = "World of Balance Cube",
 	voxelmap = "World of Balance Cube",
+		-- TODO rebuild this but with the better world tiles
 	sheet = sheetBlobIndexForName!['old quantized world map'],
 	palette = paletteBlobIndexForName!['old quantized world map'],
 	voxelmapCullSideFlags = 0x20,	-- outdoors
@@ -1536,7 +1537,7 @@ drawBackground_narsheIntro = |:, screenWidth, screenHeight| do
 	local pushPal = peek(ramaddr'paletteBlobIndex', magitechPalette)
 	poke(ramaddr'paletteBlobIndex', 26)
 	spr(
-		33 << 10,
+		sheetBlobIndexForName!['Narshe Cliff Background'] << 10,
 		0, -4,		-- x, y
 		32, 32,		-- w, h
 		0,
@@ -1547,7 +1548,7 @@ drawBackground_narsheIntro = |:, screenWidth, screenHeight| do
 end
 drawBackground_sky = |:, screenWidth, screenHeight| do
 	spr(
-		716 | (8 << 10),
+		716 | (sheetBlobIndexForName!['generic'] << 10),
 		0, 0, 20, 10,
 		0,
 		screenWidth / 160,
@@ -1560,7 +1561,7 @@ end
 --scene = scene_1			-- testing map, in Narshe atm
 --scene = scene_2			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
 --scene = scene_3			-- WoB flat side outside Narshe
-scene = scene_4			-- Narshe Intro
---scene = scene_tutorial_house
+--scene = scene_4			-- Narshe Intro
+scene = scene_tutorial_house
 
 scene:start()
