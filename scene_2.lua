@@ -1,7 +1,5 @@
 scene_2 = {}
 scene_2.start = |:|do
-	self.drawBackground = drawBackground_black
-
 	-- TODO instead of a global, have main collect stages , create and destroy as clients request them.
 	self.stage = loadStage(stageIndexForName!["Figaro Castle Library"])		-- figaro castle library
 

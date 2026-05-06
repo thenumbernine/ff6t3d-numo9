@@ -74,7 +74,10 @@ Entity.setPos = |:,pos|do
 	if not self.noGravity then
 		while self.standPos.z > 0 do
 			local blockType = self.stage:getBlockType(self.standPos:unpack())
-			if not blockType or not blockType.solid or blockType.cantStand then
+			if not blockType
+			or not blockType.solid
+			or blockType.cantStand
+			then
 				-- TODO use canStand / setStandPos instead
 				self.standPos.z -= 1
 			else
@@ -200,13 +203,8 @@ Entity.walk = |:,dirIndex|do
 	-- TODO how to determine 'canStand' for 'walk' ...
 	if not self.stage:canStand(newStandPos:unpack()) then return end
 
-	for _,ent in ipairs(self.stage:entsAtPos(newStandPos:unpack())) do
-		if ent.army
-		and not ent.army:isFriends(self.army)
-		and ent.solid
-		then
-			return
-		end
+	if self.stage:hasBlockingEntAtStandPos(self, newStandPos:unpack()) then
+		return
 	end
 
 	self:setStandPos(newStandPos:unpack())
@@ -324,7 +322,9 @@ end
 
 	matpush()
 	mattrans(x, y, z)
-	matscale(view.spriteZoomScale, view.spriteZoomScale, view.spriteZoomScale)
+	if self.doesZoom then
+		matscale(view.spriteZoomScale, view.spriteZoomScale, view.spriteZoomScale)
+	end
 
 	-- draw blinking square under battle active entity
 	-- TODO do this elsewhere too?
@@ -794,7 +794,13 @@ Entrance.touch = |:,who|do
 	if self.offsetDest then destPos += who.standPos - self.standPos end
 
 	local view = client.view
-	local newStage = loadStage(self.destStageIndex, client)
+
+	-- TODO don't do client in loadStage, since thats a server-only function
+	local newStage = loadStage(self.destStageIndex)
+
+	-- move the army to the new stage
+	-- this will check if army is the client's main .army
+	-- and if so call client:refreshStage
 	army:moveToStage(newStage, destPos)
 
 	if self.turnDirIndex then

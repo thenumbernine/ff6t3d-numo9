@@ -294,6 +294,36 @@ update=||do
 	end
 end
 
+
+-- where to put backgrounds...
+drawBackground_black = |client, screenWidth, screenHeight| do
+	cls(colors.black)
+end
+drawBackground_narsheIntro = |client, screenWidth, screenHeight| do
+	--cls(colors.black)
+	local pushPal = peek(ramaddr'paletteBlobIndex', magitechPalette)
+	poke(ramaddr'paletteBlobIndex', 26)
+	spr(
+		sheetBlobIndexForName!['Narshe Cliff Background'] << 10,
+		0, -4,		-- x, y
+		32, 32,		-- w, h
+		0,
+		screenWidth / 256,			-- scaleX
+		screenHeight / 256 * 1.25	-- scaleY
+	)
+	poke(ramaddr'paletteBlobIndex', pushPal)
+end
+drawBackground_sky = |client, screenWidth, screenHeight| do
+	spr(
+		716 | (sheetBlobIndexForName!['generic'] << 10),
+		0, 0, 20, 10,
+		0,
+		screenWidth / 160,
+		screenHeight / 80
+	)
+end
+
+
 -- These are currently indexed by stage-index.
 -- Allocate them upon request and free them when all client-players have left
 -- TODO rename this to `scene` list, and replace 'scenes' with something about loading startup configurations or something
@@ -305,9 +335,7 @@ stageArgs:insert{
 	sheet = sheetBlobIndexForName!['generic'],
 	palette = paletteBlobIndexForName!['generic'],
 	voxelmapCullSideFlags = 0x20,	-- outdoors
-	onload=|stage|do
-		scene.drawBackground = drawBackground_sky
-	end,
+	drawBackground = drawBackground_sky,
 }
 stageArgs:insert{
 	name = "Temp Procedural World",
@@ -315,9 +343,7 @@ stageArgs:insert{
 	sheet = sheetBlobIndexForName!['generic'],
 	palette = paletteBlobIndexForName!['generic'],
 	voxelmapCullSideFlags = 0x20,	-- outdoors
-	onload=|stage|do
-		scene.drawBackground = drawBackground_sky
-	end,
+	drawBackground = drawBackground_sky,
 }
 
 -------------------------------- WOB WORLD MAP --------------------------------
@@ -329,8 +355,8 @@ stageArgs:insert{
 	sheet = sheetBlobIndexForName!['old quantized world map'],
 	palette = paletteBlobIndexForName!['old quantized world map'],
 	voxelmapCullSideFlags = 0x20,	-- outdoors
+	drawBackground = drawBackground_sky,
 	onload = |stage| do
-		scene.drawBackground = drawBackground_sky
 -- TODO TODO TODO
 -- onload here is temporary
 -- instead to be truly multiplayer, I can't rotate the world stage...
@@ -358,34 +384,34 @@ stageArgs:insert{
 	palette = paletteBlobIndexForName!['World of Balance'],
 	onClientStep = Stage.onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
+	drawBackground = drawBackground_sky,
 	-- TODO all sides onClientExitBorder would be more concise if you had 2D<->3D mapping per-side somewhere ...
 	onClientExitBorder = |stage, ent|do	-- remap edges
 		local client = ent!.army!.client
 		if ent.standPos.x < 0 then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube Side 2"], client),
+				loadStage(stageIndexForName!["World of Balance Cube Side 2"]),
 				vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 			)
 		elseif ent.standPos.x >= stage.size.x then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube Side 4"], client),
+				loadStage(stageIndexForName!["World of Balance Cube Side 4"]),
 				vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 			)
 		elseif ent.standPos.y < 0 then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube North Pole"], client),
+				loadStage(stageIndexForName!["World of Balance Cube North Pole"]),
 				vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 			)
 		elseif ent.standPos.y >= stage.size.y then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube South Pole"], client),
+				loadStage(stageIndexForName!["World of Balance Cube South Pole"]),
 				vec3(0, math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0)
 			)
 			ent.army:turnView(-1)
 		end
 	end,
 	onload = |stage|do
-		scene.drawBackground = drawBackground_sky
 		-- can't make these until stage exists so gotta make them onload
 		-- TODO class=Entrance and then I can populate .stage and I can store them as a table
 		Entrance{
@@ -424,30 +450,28 @@ stageArgs:insert{
 	palette = paletteBlobIndexForName!['World of Balance'],
 	onClientStep = Stage.onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
-	onload = |stage|do
-		scene.drawBackground = drawBackground_sky
-	end,
+	drawBackground = drawBackground_sky,
 	onClientExitBorder = |stage, ent|do	-- remap edges
 		local client = ent!.army!.client
 		if ent.standPos.x < 0 then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube Side 3"], client),
+				loadStage(stageIndexForName!["World of Balance Cube Side 3"]),
 				vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 			)
 		elseif ent.standPos.x >= stage.size.x then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
+				loadStage(stageIndexForName!["World of Balance Cube Side 1"]),
 				vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 			)
 		elseif ent.standPos.y < 0 then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube North Pole"], client),
+				loadStage(stageIndexForName!["World of Balance Cube North Pole"]),
 				vec3(0, math.clamp(ent.standPos.x, 0, stage.size.x-1), 0)
 			)
 			ent.army:turnView(1)
 		elseif ent.standPos.y >= stage.size.y then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube South Pole"], client),
+				loadStage(stageIndexForName!["World of Balance Cube South Pole"]),
 				vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 			)
 			ent.army:turnView(2)
@@ -470,30 +494,28 @@ stageArgs:insert{
 	palette = paletteBlobIndexForName!['World of Balance'],
 	onClientStep = Stage.onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
-	onload = |stage|do
-		scene.drawBackground = drawBackground_sky
-	end,
+	drawBackground = drawBackground_sky,
 	onClientExitBorder = |stage, ent|do	-- remap edges
 		local client = ent!.army!.client
 		if ent.standPos.x < 0 then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube Side 4"], clietn),
+				loadStage(stageIndexForName!["World of Balance Cube Side 4"]),
 				vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 			)
 		elseif ent.standPos.x >= stage.size.x then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube Side 2"], client),
+				loadStage(stageIndexForName!["World of Balance Cube Side 2"]),
 				vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 			)
 		elseif ent.standPos.y < 0 then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube North Pole"], client),
+				loadStage(stageIndexForName!["World of Balance Cube North Pole"]),
 				vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0, 0)
 			)
 			ent.army:turnView(2)
 		elseif ent.standPos.y >= stage.size.y then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube South Pole"], client),
+				loadStage(stageIndexForName!["World of Balance Cube South Pole"]),
 				vec3(stage.size.x-1, math.clamp(ent.standPos.x, 0, stage.size.x-1), 0)
 			)
 			ent.army:turnView(1)
@@ -507,30 +529,28 @@ stageArgs:insert{
 	palette = paletteBlobIndexForName!['World of Balance'],
 	onClientStep = Stage.onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
-	onload = |stage|do
-		scene.drawBackground = drawBackground_sky
-	end,
+	drawBackground = drawBackground_sky,
 	onClientExitBorder = |stage, ent|do	-- remap edges
 		local client = ent!.army!.client
 		if ent.standPos.x < 0 then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
+				loadStage(stageIndexForName!["World of Balance Cube Side 1"]),
 				vec3(stage.size.x-1, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 			)
 		elseif ent.standPos.x >= stage.size.x then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube Side 3"], client),
+				loadStage(stageIndexForName!["World of Balance Cube Side 3"]),
 				vec3(0, math.clamp(ent.standPos.y, 0, stage.size.y-1), 0)
 			)
 		elseif ent.standPos.y < 0 then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube North Pole"], client),
+				loadStage(stageIndexForName!["World of Balance Cube North Pole"]),
 				vec3(stage.size.x-1, math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0)
 			)
 			ent.army:turnView(-1)
 		elseif ent.standPos.y >= stage.size.y then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube South Pole"], client),
+				loadStage(stageIndexForName!["World of Balance Cube South Pole"]),
 				vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
 			)
 		end
@@ -543,32 +563,30 @@ stageArgs:insert{
 	palette = paletteBlobIndexForName!['World of Balance'],
 	onClientStep = Stage.onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
-	onload = |stage|do
-		scene.drawBackground = drawBackground_sky
-	end,
+	drawBackground = drawBackground_sky,
 	onClientExitBorder = |stage, ent|do	-- remap edges
 		local client = ent!.army!.client
 		if ent.standPos.x < 0 then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube Side 2"], client),
+				loadStage(stageIndexForName!["World of Balance Cube Side 2"]),
 				vec3(math.clamp(ent.standPos.y, 0, stage.size.y-1), 0, 0)
 			)
 			ent.army:turnView(-1)
 		elseif ent.standPos.x >= stage.size.x then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube Side 4"], client),
+				loadStage(stageIndexForName!["World of Balance Cube Side 4"]),
 				vec3(math.clamp(stage.size.y-1-ent.standPos.y, 0, stage.size.y-1), 0, 0)
 			)
 			ent.army:turnView(1)
 		elseif ent.standPos.y < 0 then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube Side 3"], client),
+				loadStage(stageIndexForName!["World of Balance Cube Side 3"]),
 				vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), 0, 0)
 			)
 			ent.army:turnView(2)
 		elseif ent.standPos.y >= stage.size.y then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
+				loadStage(stageIndexForName!["World of Balance Cube Side 1"]),
 				vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), 0, 0)
 			)
 		end
@@ -581,32 +599,30 @@ stageArgs:insert{
 	palette = paletteBlobIndexForName!['World of Balance'],
 	onClientStep = Stage.onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
-	onload = |stage|do
-		scene.drawBackground = drawBackground_sky
-	end,
+	drawBackground = drawBackground_sky,
 	onClientExitBorder = |stage, ent|do	-- remap edges
 		local client = ent!.army!.client
 		if ent.standPos.x < 0 then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
+				loadStage(stageIndexForName!["World of Balance Cube Side 1"]),
 				vec3(math.clamp(stage.size.y-1-ent.standPos.y, 0, stage.size.y-1), stage.size.x-1, 0)
 			)
 			ent.army:turnView(1)
 		elseif ent.standPos.x >= stage.size.x then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube Side 3"], client),
+				loadStage(stageIndexForName!["World of Balance Cube Side 3"]),
 				vec3(math.clamp(ent.standPos.y, 0, stage.size.y-1), stage.size.y-1, 0)
 			)
 			ent.army:turnView(-1)
 		elseif ent.standPos.y < 0 then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube Side 4"], client),
+				loadStage(stageIndexForName!["World of Balance Cube Side 4"]),
 				vec3(math.clamp(ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 			)
 			--ent.army:turnView(-1)
 		elseif ent.standPos.y >= stage.size.y then
 			ent.army:moveToStage(
-				loadStage(stageIndexForName!["World of Balance Cube Side 2"], client),
+				loadStage(stageIndexForName!["World of Balance Cube Side 2"]),
 				vec3(math.clamp(stage.size.x-1-ent.standPos.x, 0, stage.size.x-1), stage.size.y-1, 0)
 			)
 			ent.army:turnView(2)
@@ -636,8 +652,6 @@ do
 	end
 
 	local Narshe_onload = |stage| do
-		scene.drawBackground = drawBackground_sky
-
 		replaceNarsheDoors(stage)
 
 		-- for all chimneys, add steam animation overhead...
@@ -712,13 +726,7 @@ do
 		end
 	end
 
-	local Narshe2_onload = |stage|do
-		scene.drawBackground = drawBackground_sky
-	end
-
 	local NarsheNorthCaves_onload = |stage|do
-		scene.drawBackground = drawBackground_black
-
 		-- where there's torch voxels,
 		-- insert PointLight's over them.
 		stage:addLightsFor(|voxelIndex| voxelIndex == 0x50000b6c)
@@ -786,7 +794,6 @@ do
 		end)
 	end
 
-
 	-------------------------------- WOB NARSHE --------------------------------
 
 	stageArgs:insert{
@@ -796,6 +803,7 @@ do
 		palette = paletteBlobIndexForName!['Narshe'],
 		voxelmapCullSideFlags = 0x20,	-- outdoors
 		useSunlight = true,
+		drawBackground = drawBackground_sky,
 		onload = |stage|do
 			Narshe_onload(stage)
 
@@ -873,13 +881,13 @@ do
 			or ent.standPos.y < 0
 			then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["World of Balance Cube Side 1"], client),
+					loadStage(stageIndexForName!["World of Balance Cube Side 1"]),
 					vec3(60, 34, 0)
 				)
 				ent.army:turnView(2)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["Narshe 2"], client),
+					loadStage(stageIndexForName!["Narshe 2"]),
 					vec3(10, 0, 1)
 				)
 			end
@@ -894,9 +902,8 @@ do
 		palette = paletteBlobIndexForName!['Narshe'],
 		voxelmapCullSideFlags = 0x20,	-- outdoors
 		useSunlight = true,
+		drawBackground = drawBackground_sky,
 		onload = |stage|do
-			Narshe2_onload(stage)
-
 			Entrance{
 				stage = stage,
 				standPos = vec3(14, 29, 3),
@@ -942,8 +949,8 @@ do
 		exitBorderDestPos = vec3(32, 31, 5),	-- can I do same as where I came from?
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		useSunlight = false,
+		drawBackground = drawBackground_black,
 		onload = |stage|do
-			scene.drawBackground = drawBackground_black
 
 			replaceNarsheDoors(stage)
 			stage:addLightsFor(|voxelIndex|
@@ -968,8 +975,8 @@ do
 		exitBorderDestPos = vec3(43, 46, 11),
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		useSunlight = false,
+		drawBackground = drawBackground_black,
 		onload = |stage|do
-			scene.drawBackground = drawBackground_black
 
 			replaceNarsheDoors(stage)
 			stage:addLightsFor(|voxelIndex|
@@ -1000,8 +1007,8 @@ do
 		exitBorderDestPos = vec3(41, 39, 5),
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		useSunlight = false,
+		drawBackground = drawBackground_black,
 		onload = |stage|do
-			scene.drawBackground = drawBackground_black
 
 			replaceNarsheDoors(stage)
 			stage:addLightsFor(|voxelIndex|
@@ -1026,8 +1033,8 @@ do
 		exitBorderDestPos = vec3(29, 36, 5),
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		useSunlight = false,
+		drawBackground = drawBackground_black,
 		onload = |stage|do
-			scene.drawBackground = drawBackground_black
 
 			replaceNarsheDoors(stage)
 			stage:addLightsFor(|voxelIndex|
@@ -1052,8 +1059,8 @@ do
 		exitBorderDestPos = vec3(41, 25, 2),
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		useSunlight = false,
+		drawBackground = drawBackground_black,
 		onload = |stage|do
-			scene.drawBackground = drawBackground_black
 
 			replaceNarsheDoors(stage)
 			stage:addLightsFor(|voxelIndex|
@@ -1078,8 +1085,8 @@ do
 		exitBorderDestPos = vec3(18, 38, 13),
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		useSunlight = false,
+		drawBackground = drawBackground_black,
 		onload = |stage|do
-			scene.drawBackground = drawBackground_black
 
 			replaceNarsheDoors(stage)
 			stage:addLightsFor(|voxelIndex|
@@ -1104,8 +1111,8 @@ do
 		exitBorderDestPos = vec3(52, 20, 11),
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		useSunlight = false,
+		drawBackground = drawBackground_black,
 		onload = |stage|do
-			scene.drawBackground = drawBackground_black
 
 			replaceNarsheDoors(stage)
 			stage:addLightsFor(|voxelIndex|
@@ -1130,8 +1137,8 @@ do
 		exitBorderDestPos = vec3(49, 45, 11),
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		useSunlight = false,
+		drawBackground = drawBackground_black,
 		onload = |stage|do
-			scene.drawBackground = drawBackground_black
 
 			replaceNarsheDoors(stage)
 			stage:addLightsFor(|voxelIndex|
@@ -1156,8 +1163,8 @@ do
 		exitBorderDestPos = vec3(32, 45, 7),
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		useSunlight = false,
+		drawBackground = drawBackground_black,
 		onload = |stage|do
-			scene.drawBackground = drawBackground_black
 
 			replaceNarsheDoors(stage)
 			stage:addLightsFor(|voxelIndex|
@@ -1184,6 +1191,7 @@ do
 		exitBorderDestStageIndex = "Narshe 2",
 		exitBorderDestPos = vec3(15, 28, 1),
 		voxelmapCullSideFlags = 0xff,	-- indoors
+		drawBackground = drawBackground_black,
 		onload = |stage|do
 			NarsheNorthCaves_onload(stage)
 
@@ -1244,6 +1252,7 @@ do
 		palette = paletteBlobIndexForName!['Narshe'],
 		voxelmapCullSideFlags = 0x20,	-- outdoors
 		useSunlight = true,
+		drawBackground = drawBackground_sky,
 		onload = |stage|do
 			Narshe_onload(stage)
 
@@ -1303,7 +1312,7 @@ do
 				ent.standPos:set(ent.lastStandPos)
 			elseif ent.standPos.y >= stage.size.y then
 				ent.army:moveToStage(
-					loadStage(stageIndexForName!["Narshe 2 - Intro"], client),
+					loadStage(stageIndexForName!["Narshe 2 - Intro"]),
 					vec3(10, 0, 1)
 				)
 			end
@@ -1317,9 +1326,8 @@ do
 		palette = paletteBlobIndexForName!['Narshe'],
 		voxelmapCullSideFlags = 0x20,	-- outdoors
 		useSunlight = true,
+		drawBackground = drawBackground_sky,
 		onload = |stage|do
-			Narshe2_onload(stage)
-
 			Entrance{
 				stage = stage,
 				standPos = vec3(14, 29, 3),
@@ -1353,6 +1361,7 @@ do
 		exitBorderDestPos = vec3(15, 28, 1),
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		useSunlight = false,
+		drawBackground = drawBackground_black,
 
 		onClientStep = |:, playerEnt|do
 			-- that has uint16[4],
@@ -1440,9 +1449,7 @@ do
 		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
 		exitBorderDestPos = vec3(54, 100, 0),	-- Entrance's standPos - 1
 		voxelmapCullSideFlags = 0x20,	-- outdoors
-		onload=|stage|do
-			scene.drawBackground = drawBackground_sky
-		end,
+		drawBackground = drawBackground_sky,
 	}
 	stageArgs:insert{
 		name = "Thamasa",
@@ -1453,8 +1460,8 @@ do
 		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
 		exitBorderDestPos = vec3(36, 127, 0),	-- Entrance's standPos - 1
 		voxelmapCullSideFlags = 0x20,	-- outdoors
+		drawBackground = drawBackground_sky,
 		onload=|stage|do
-			scene.drawBackground = drawBackground_sky
 			-- TODO load NPCs
 		end,
 	}
@@ -1468,9 +1475,7 @@ do
 		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
 		exitBorderDestPos = vec3(80, 77, 0),	-- Entrance's standPos - 1
 		voxelmapCullSideFlags = 0xff,	-- indoors
-		onload=|stage|do
-			scene.drawBackground = drawBackground_black
-		end,
+		drawBackground = drawBackground_black,
 	}
 end
 
@@ -1494,13 +1499,8 @@ end
 
 -- hmm, should loadStage be for server pre-client (as 'scene' has been designed so far?)
 -- but then we still want a separate 'onClientLoad' or whatever for assigning 'useSunlight' etc client properties ...
-loadStage = |index, client|do
+loadStage = |index|do
 	local args = stageArgs![index]
-
-	-- lazy hack for now, if a client enters a stage then set its lighting stuff up
-	if client then
-		client.useSunlight = args.useSunlight ?? true	-- default to true? or only set if args has set?
-	end
 
 	-- already loaded
 	if stages[index] then
@@ -1513,10 +1513,6 @@ loadStage = |index, client|do
 	args.onload = nil
 	local stage = Stage(args)
 
-	if args.voxelmapCullSideFlags then
-		poke(ramaddr'voxelmapCullSideFlags', args.voxelmapCullSideFlags)
-	end
-
 	onload?(stage)
 	stages[index] = stage
 	return stage
@@ -1528,34 +1524,6 @@ unloadStage = |index|do
 end
 
 
--- where to put backgrounds...
-drawBackground_black = |:, screenWidth, screenHeight| do
-	cls(colors.black)
-end
-drawBackground_narsheIntro = |:, screenWidth, screenHeight| do
-	--cls(colors.black)
-	local pushPal = peek(ramaddr'paletteBlobIndex', magitechPalette)
-	poke(ramaddr'paletteBlobIndex', 26)
-	spr(
-		sheetBlobIndexForName!['Narshe Cliff Background'] << 10,
-		0, -4,		-- x, y
-		32, 32,		-- w, h
-		0,
-		screenWidth / 256,			-- scaleX
-		screenHeight / 256 * 1.25	-- scaleY
-	)
-	poke(ramaddr'paletteBlobIndex', pushPal)
-end
-drawBackground_sky = |:, screenWidth, screenHeight| do
-	spr(
-		716 | (sheetBlobIndexForName!['generic'] << 10),
-		0, 0, 20, 10,
-		0,
-		screenWidth / 160,
-		screenHeight / 80
-	)
-end
-
 -- TODO game holds multipel stages? idk how should server setup work?
 -- then scene:start should be per-client ... i.e. use startClient more
 --scene = scene_1			-- testing map, in Narshe atm
@@ -1564,4 +1532,4 @@ end
 --scene = scene_4			-- Narshe Intro
 scene = scene_tutorial_house
 
-scene:start()
+scene?:start()

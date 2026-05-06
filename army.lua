@@ -128,11 +128,18 @@ trace('Army.moveToStage', destStandPos)
 trace('relocated ent to stage', destStage.index, 'standPos', ent.standPos)
 	end
 
-	local view = self?.client?.view
+	local client = self.client
+	local view = client?.view
 	local clientEnt = self.currentEnt or self.leader
 	if view and clientEnt then
 		view.destCenter:set(clientEnt.pos)
 		view.center:set(view.destCenter)
+	end
+
+	if client
+	and client.army == self
+	then
+		client:refreshStage(destStage)
 	end
 end
 

@@ -309,12 +309,57 @@ anims = {
 	buildCharAnim40('ghost', 40*20),
 	buildCharAnim40('kefka', 40*21),
 	-- from here on our they are 9-frames:
-	buildCharAnim9('gesthal', 40*22),
+	buildCharAnim9('gestahl', 40*22),
 	buildCharAnim9('elder', 40*22 + 9),
 	buildCharAnim9('man', 40*22 + 9*2),
 	buildCharAnim9('dog', 40*22 + 9*3),
-	buildCharAnim9('celesInDress', 40*22 + 9*4),
+	buildCharAnim9('celes_in_dress', 40*22 + 9*4),
 	buildCharAnim9('scholar', 40*22 + 9*5),
+	--[[ TODO
+	-- 9x animations:
+	draco
+	arvis
+	returner
+	ultros
+	gau_dressed_up
+	hooker
+	figaro_chancellor
+	clyde
+	matron
+	blonde
+	boy
+	girl
+	bird
+	brunette
+	woman
+	opera_impressario
+	elder_esper
+	madiun
+	seigfreid
+	cid
+	maduin_or_idk
+	zozo_thief
+	another_madiun_or_idk
+	lone_wolf_or_esper
+	narshe_guard
+	phantom_train_conductor
+	sailor
+	bubbles_the_esper
+	another_lone_wolf
+	dragon
+	fish
+	some_guard
+	daryl
+	hidon_or_chupon
+	emperial_elite_guard
+	-- 1x animations:
+	ramuh
+	riding_returner
+	celes_in_chains
+	gau_dressed_1
+	gau_dressed_2
+	etc there's too many
+	--]]
 }
 
 table.insert(anims, buildStillAnim{

@@ -27,8 +27,6 @@ do
 	end
 
 	scene_3.start = |:| do
-		self.drawBackground = drawBackground_sky
-
 		self.stage = loadStage(stageIndexForName!["World of Balance Cube Side 1"])
 
 		-- daytime lighting

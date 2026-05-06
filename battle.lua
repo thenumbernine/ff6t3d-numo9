@@ -1088,6 +1088,7 @@ trace('spell cost',cost)
 													poke(ramaddr'HD2DFlags', 0)
 													matpush()
 													mattrans(x,y,z)
+													matscale(view.spriteZoomScale, view.spriteZoomScale, view.spriteZoomScale)
 													matrot(math.rad(view.angle + 90), 0, 0, 1)
 													matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
 													-- right-align with sprite

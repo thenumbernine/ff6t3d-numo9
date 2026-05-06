@@ -59,6 +59,7 @@ BattleEnt.maxNameLen = 16
 BattleEnt.canBattle = true
 BattleEnt.solid = true
 BattleEnt.walkSpeed  =  7
+BattleEnt.doesZoom = true
 
 -- stats init value (TODO baseline? per job? idk?)
 BattleEnt.chargeTime = 0
@@ -1084,12 +1085,15 @@ BattleEnt.update = |:| do
 		and time() > (self.nextMoveTime or 0)
 		then
 			local newDir = math.random(0,3)
-			local newPos = self.standPos + dirForIndex[newDir]
-			if self.stage:canStand(newPos:unpack()) then
+			local newStandPos = self.standPos + dirForIndex[newDir]
+			if self.stage:canStand(newStandPos:unpack())
+			-- and no solid ents at the position to block you
+			and self.stage:hasBlockingEntAtStandPos(self, newStandPos:unpack())
+			then
 				if not self.walkThread then
 					self.walkThread = fork(||do
 						self.dirIndex = newDir
-						self:walkAlongPath{self.standPos, newPos}
+						self:walkAlongPath{self.standPos, newStandPos}
 						self.nextMoveTime = time() + 1 + math.random()
 						self.walkThread = nil
 					end)

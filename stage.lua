@@ -95,6 +95,11 @@ Stage.init = |:, args| do
 	self.exitBorderDestPos = args.exitBorderDestPos
 	self.onExitTurnDirIndex = args.onExitTurnDirIndex
 	self.onClientStep = args.onClientStep
+
+	-- copy these so client can get them in its :refreshStage()
+	self.useSunlight = args.useSunlight
+	self.drawBackground = args.drawBackground
+	self.voxelmapCullSideFlags = args.voxelmapCullSideFlags
 end
 
 -- TODO defaults for oob blocks?
@@ -324,6 +329,20 @@ Stage.canStand=|:, x,y,z| do
 	if blockAbove and blockAbove.solid then return false end
 
 	return true
+end
+
+Stage.hasBlockingEntAtStandPos = |:, movingEnt, x,y,z| do
+	for _,ent in ipairs(self:entsAtPos(x,y,z)) do
+		if ent.solid then
+			-- if the solid ent is a friendly then it wont block you
+			-- so only if it either has no army, or if its army is unfriendly
+			--  then it blocks, and we bail out of tests.
+			if not (ent.army and ent.army:isFriends(movingEnt.army)) then
+				return true
+			end
+		end
+	end
+	return false
 end
 
 --[[
@@ -721,7 +740,7 @@ trace('standPos', ent.standPos, "got one of exitBorderDestStageIndex or exitBord
 trace('standPos', ent.standPos, 'leaving to world map')
 
 	army:moveToStage(
-		loadStage(self.exitBorderDestStageIndex, client),
+		loadStage(self.exitBorderDestStageIndex),
 		self.exitBorderDestPos
 	)
 

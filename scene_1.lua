@@ -61,8 +61,6 @@ scene_1.start = |:| do
 	-- ...
 	-- how to do random monters on the world map?
 	self.stage.canStands ??= self.stage:buildCanStands()
-	--self.drawBackground = drawBackground_black
-	self.drawBackground = drawBackground_sky
 	--[[ world map
 	self.stage = loadStage(stageIndexForName!["World of Balance Cube"])
 	-- don't buildCanStands here
@@ -131,7 +129,7 @@ scene_1.startClient = |:, client, loaded| do
 
 	-- maybe this should be stageArgs:startClient?
 	-- maybe scene should turn into stageArgs, or stageArgs turn into sceneArgs?
-	client.useSunlight = stageArgs[stageIndexForName!["Narshe"]].useSunlight
+	--client.useSunlight = stageArgs[stageIndexForName!["Narshe"]].useSunlight
 	--client.useTorch = 1	-- point light around player
 	--client.useTorch = 2	-- spot light on player
 

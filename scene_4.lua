@@ -1,11 +1,8 @@
 scene_4 = {}
 
-scene_4.start = |:|do
-	self.drawBackground = drawBackground_narsheIntro
-end
-
 scene_4.startClient = |:, client|do
-	self.stage = loadStage(stageIndexForName!["Narshe Intro Cliff - Intro"], client)
+	self.stage = loadStage(stageIndexForName!["Narshe Intro Cliff - Intro"])
+	client:refreshStage(self.stage)
 
 	-- init cutscene or whatever
 	local terra = BattleEnt{

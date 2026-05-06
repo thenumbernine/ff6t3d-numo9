@@ -1,11 +1,8 @@
 scene_tutorial_house = {}
 
-scene_tutorial_house.start = |:|do
-	self.drawBackground = drawBackground_black
-end
-
 scene_tutorial_house.startClient = |:, client|do
-	self.stage = loadStage(stageIndexForName!["Narshe Tutorial House"], client)
+	self.stage = loadStage(stageIndexForName!["Narshe Tutorial House"])
+	client:refreshStage(self.stage)
 
 	-- init cutscene or whatever
 	local terra = BattleEnt(table.union({},

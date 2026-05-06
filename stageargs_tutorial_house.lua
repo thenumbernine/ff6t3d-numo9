@@ -7,9 +7,8 @@ stageArgs:insert{
 	exitBorderDestPos = vec3(33, 7, 1),
 	voxelmapCullSideFlags = 0xff,	-- indoors
 	useSunlight = false,	-- applies to client
+	drawBackground = drawBackground_black,
 	onload = |stage|do
-		scene.drawBackground = drawBackground_black
-
 -- hmm...
 Lights.lightSubSize = 512
 Lights.lightmapWidthInSubRegions = math.floor(Lights.lightmapWidth / Lights.lightSubSize)

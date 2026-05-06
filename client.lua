@@ -1871,6 +1871,20 @@ end
 -- TODO do we ever want the client on a stage that its lead ent isn't on?
 Client.getStage = |:| self.army.leader.stage
 
+Client.refreshStage = |:, stage|do
+	-- instead do it here
+	-- "stage:onClientLoad(client)" or something:
+	self.drawBackground = stage.drawBackground
+
+	-- lazy hack for now, if a client enters a stage then set its lighting stuff up
+	self.useSunlight = stage.useSunlight ?? true	-- default to true? or only set if args has set?
+
+	-- or maybe set it to the stage and poke it every frame?
+	if stage.voxelmapCullSideFlags then
+		poke(ramaddr'voxelmapCullSideFlags', stage.voxelmapCullSideFlags)
+	end
+end
+
 Client.render = |:|do
 	local view = self.view
 
@@ -1884,7 +1898,9 @@ Client.render = |:|do
 	-- TODO scene ... scene will be for scripted sequences?  for act-scene play format?
 	-- what about when the player is in control and they are moving between stages?
 	-- should the scene's .stage be updated?
-	scene:drawBackground(screenWidth, screenHeight)
+	if self.drawBackground then
+		self:drawBackground(screenWidth, screenHeight)
+	end
 
 	-- turn on lighting for view setup & drawing the illuminated scene.
 	-- now our next viewMatrix is our permanent viewMatrix for lighting for the rest of this scene.

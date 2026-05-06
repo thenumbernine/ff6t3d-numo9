@@ -19,7 +19,7 @@ local charNames = makeUniqueNameList(numChars, {
 
 -- have to line this up with the chars
 -- this has gotta be in there somewhere...
-local spritesForChars = {
+local charsForBaselines = {
 	'terra',
 	'locke',
 	'cyan',
@@ -69,7 +69,60 @@ local spritesForChars = {
 	'kefka',
 }
 
+-- order of animation characters
+local spritesForChars = {
+	'terra',
+	'locke',
+	'cyan',
+	'shadow',
+	'edgar',
+	'sabin',
+	'celes',
+	'strago',
+	'relm',
+	'setzer',
+	'mog',
+	'gau',
+	'gogo',
+	'umaro',
+	'soldier',
+	'imp',
+	'leo',
+	'banon',
+	'morphed_terra',
+	'merchant',
+	'ghost',
+	'kefka',
+	'gestahl',
+	'elder',
+	'man',
+	'dog',
+	'celes_in_dress',
+	'scholar',
+	'draco',
+	'arvis',
+	'returner',
+	'ultros',
+	'gau_dressed_up',
+	'hooker',
+	'figaro_chancellor',
+	'clyde',
+	'matron',
+	'blonde',
+	'boy',
+	'girl',
+	'bird',
+	'brunette',
+	'woman',
+	'opera_impressario',
+	'elder_esper',
+	'madiun',
+	'segifreid',
+}
+
+
 -- 1-based, table from ff6.characterPaletteIndexes at 0x02ce2b - 0x02ced0
+-- matches spritesForChars
 local characterPaletteIndexes = {
 0x02, 0x01, 0x04, 0x04, 0x00, 0x00, 0x00, 0x03, 0x03, 0x04, 0x05, 0x03, 0x03, 0x05, 0x01, 0x00,
 0x00, 0x03, 0x06, 0x01, 0x00, 0x03, 0x03, 0x00, 0x00, 0x00, 0xd5, 0xa0, 0x16, 0xd5, 0x40, 0x2d,
@@ -142,8 +195,9 @@ charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
 	}
 
 	-- I could combine them, let paletteOffset be the low byte ...
-	ch.palette = paletteBlobIndexForName!['Characters #1'] + ((0x7f & characterPaletteIndexes![1+charIndex]) >> 4)
-	ch.paletteOffset = (0xf & characterPaletteIndexes![1+charIndex]) << 4
+	local palIndex = 7 & characterPaletteIndexes![1+charIndex]
+	ch.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
+	ch.paletteOffset = palIndex << 4
 
 	if job then
 		job.palette = ch.palette
