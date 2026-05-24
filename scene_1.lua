@@ -57,6 +57,8 @@ scene_1.start = |:| do
 	self.stage = loadStage(stageIndexForName!["Narshe"])
 	--self.stage = loadStage(stageIndexForName!["World of Balance Cube Side 1"])
 
+	self.stage.drawBackground = drawBackground_sky
+
 	-- this is for rnadom monster generation ... hmm ...
 	-- ...
 	-- how to do random monters on the world map?

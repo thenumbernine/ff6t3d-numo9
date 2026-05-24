@@ -481,15 +481,15 @@ for _,mapIndex in ipairs(mapIndexes) do
 		print('NPC{')
 		print('', 'stage = stage,')
 		print('', 'standPos = {'..n.x..', '..n.y..', 0},')
-		
+
 		-- TODO a lot for these:
 		print('', 'sprite = '..n.graphics..',')
 		print('', 'palette = '..n.palette..',')	-- TODO gotta regen my sprite-sheets now to use original palettes....
-		
+
 		-- ff: up, right, down, left
 		-- mine ... ??? angles I think?
 		print('', 'direction = '..n.direction_or_type..',')	-- TODO how to tell which...
-		
+
 		if n.movement == 0 then	-- none
 		elseif n.movement == 1 then -- user
 			print('', 'movementIsUserControlled_TODO = true,')
@@ -554,15 +554,18 @@ end
 --[[ event on map 104 is the entry script, event on map 107 is the save point:
 for _,mapIndex in ipairs(mapIndexes) do
 	local map = ff6.getMap(mapIndex)
-	for _,e in ipairs(map.eventTriggers) do
-		print('map #'..mapIndex..' event', e)
+	for _,t in ipairs(map.touchTriggers) do
+		print('map #'..mapIndex..' event', t)
 	end
 end
 --]]
 --[[ don't need these:
 for _,mapIndex in ipairs(mapIndexes) do
-	for _,e in ipairs(map.entranceTriggers) do
-		print('entrance', e)
+	for _,d in ipairs(map.doors) do
+		print('doors', d)
+	end
+	for _,d in ipairs(map.bigDoors) do
+		print('doors', d)
 	end
 end
 --]]

@@ -9,11 +9,11 @@ stageArgs:insert{
 	useSunlight = false,	-- applies to client
 	drawBackground = drawBackground_black,
 	onload = |stage|do
--- hmm...
-Lights.lightSubSize = 512
-Lights.lightmapWidthInSubRegions = math.floor(Lights.lightmapWidth / Lights.lightSubSize)
-Lights.lightmapHeightInSubRegions = math.floor(Lights.lightmapHeight / Lights.lightSubSize)
-
+		--[[ hmm... trying to speed up lighting...
+		Lights.lightSubSize = 512
+		Lights.lightmapWidthInSubRegions = math.floor(Lights.lightmapWidth / Lights.lightSubSize)
+		Lights.lightmapHeightInSubRegions = math.floor(Lights.lightmapHeight / Lights.lightSubSize)
+		--]]
 
 		replaceNarsheDoors(stage)
 
