@@ -1,3 +1,210 @@
+-- tutorial house
+
+map104_npc0=||do
+	if not gameState.mapFlag164_inWoR then
+		dialog"This is a classroom for the beginner. Here we answer your questions about the world.\nThink of us as your advisors..."
+	else
+		dialog"Welcome to this classroom.\nWe'll be here for you even if the world should crumble."
+	end
+end
+map104_npc1=||do
+	dialog"This is water from a recovery spring. It'll restore your HP and MP. Such springs are located throughout the world."
+end
+map104_npc2=||do
+	flashScreenColor(128)
+	playSound(233)
+	_0ce499()
+	userControl = true
+end
+map104_npc3=||do
+	dialog"Might want to go out and get some experience in the world before coming in here!"
+end
+map104_npc4=MagiciteGhost
+map104_npc5=||do
+	dialog"If you select the \"Wait\" Battle Mode from the Config Menu...\n[CLEAR]\nYou can take all the time you need to select spells or items without being attacked."
+end
+
+map104_touch0=||do
+	if not gameState.mapFlag164_inWoR then return end
+	setMap{mapIndex=32, dir=2, pos={0x21, 0x38}, vehicle=0, enableEapEvent=true}
+end
+
+
+map105_npc0=||do
+	if prompt{
+		"Need status info?",
+		{"Yes", "No"},
+	} == 'Yes' then
+		dialog"\"Clear\"\nEnemy can't strike you, but you're an easy target for spells."
+		dialog"You'll revert to normal if a spell hits you."
+		dialog"\"Imp\"\nLose use of spells and commands."
+		dialog"\"Zombie\"\nHP drops to 0, and you attack party members. Use \"Revivify\" to reverse."
+		dialog"For \"Muddled\" and \"Psyche\"\nYou'll revert to normal when struck by a weapon."
+	end
+end
+map105_npc1=||do
+	dialog"Use a curative spell or item on an undead creature for maximum damage."
+end
+map105_npc2=||do
+	dialog"\"Life 3\"\nAutomatically brought back even if status is affected."
+	dialog"\"Regen\"\nHP gradually come back."
+end
+map105_npc3=||do
+	dialog"3-way attack indicates a fire, ice and lightning attack."
+end
+map105_npc4=||do
+	dialog"\"Rflect\" spells will fade over time, and can't block certain magic attacks."
+end
+map105_npc5=||do
+	dialog"\"Runic\"\nTurns many magic attacks into MP! Can be used repeatedly.\n[CLEAR]\n\"Morph\"\nIncreases Attack and Magic power. Duration increases with battles fought.\n[CLEAR]\n\"Dance\" and \"Rage\"\nOnce selected, will continue until the battle is over."
+end
+map105_npc6=||do
+	dialog"When multiple images of your characters flash on the screen, weapons won't touch you."
+end
+map105_npc7=||do
+	dialog"Near-fatal status can result in special hidden skills. See what happens if you select command \"Fight\"..."
+end
+map105_npc8=||do
+	dialog"Each SwdTech sword has its own unique name.\n[CLEAR]\nYou'll gain more SwdTech skills over time."
+end
+map105_npc9=||do
+	dialog"\"About Rflect\"\n\"Rflect\" doesn't block spells that have been \"Rflected\" off others.\n[CLEAR]\nEnemy protected by Rflect?\nTry bouncing an attack off a Rflect-protected individual in your party!"
+end
+
+
+map106_start=||do
+	changeMapPalette(14, 1)
+end
+map106_npc0=||do
+	dialog"Run from some battles by pressing (and holding) both the L and R Buttons."
+end
+map106_npc1=||do
+	dialog"A full meter in the lower right means that character will be next to accept battle commands.\n[CLEAR]\nPress the X or Y button to pass that character's battle opportunity to the next character."
+end
+map106_npc2=||do
+	dialog"When selecting a spell, press the L or R Button to select multiple targets."
+end
+map106_npc3=||do
+	dialog"During a battle, press left or right on the control pad to select \"Row\" or \"Defense.\"\n[CLEAR]\n\"Defense\" cuts received damage in half, and works until your next command input."
+end
+map106_npc4=||do
+	dialog"Damage is more severe when caught in a pincer attack!\nUse care when running!"
+end
+map106_npc5=||do
+	dialog"White numerals appearing during battle are damage points. Green numerals are recovery points."
+end
+map106_npc6=||do
+	dialog"In the back row, damage and attack power are halved.\n[CLEAR]\nChange rows using the Main Menu: press left on the Control Pad, then press the A Button."
+end
+map106_npc7=||do
+	dialog"Color changes indicate changes in status."
+	dialog("Blue = Rflect\n\nSpells are reflected. [17][CELES][18]", {dontWait=true,showTextOnly=true,bottomOfScreen=true})
+
+	local _0c34f3=||do
+		changeSpritePalette{func=3, color=7, intensity=3, 1, 1}
+		changeSpritePalette{func=3, color=7, intensity=3, 17, 17}
+		changeSpritePalette{func=3, color=7, intensity=3, 33, 33}
+		changeSpritePalette{func=3, color=7, intensity=3, 49, 49}
+		changeSpritePalette{func=3, color=7, intensity=3, 65, 65}
+		changeSpritePalette{func=3, color=7, intensity=3, 81, 81}
+	end
+
+	for i=1,32 do
+		changeSpritePalette{func=0, color=1, intensity=3, 1, 1}
+		changeSpritePalette{func=0, color=1, intensity=3, 17, 17}
+		changeSpritePalette{func=0, color=1, intensity=3, 33, 33}
+		changeSpritePalette{func=0, color=1, intensity=3, 49, 49}
+		changeSpritePalette{func=0, color=1, intensity=3, 65, 65}
+		changeSpritePalette{func=0, color=1, intensity=3, 81, 81}
+	end--for
+	_0c34f3()
+	dialog("Yellow = \"Safe\"\n\nDefense up! [17][CELES][18]", {dontWait=true,showTextOnly=true,bottomOfScreen=true})
+	for i=1,32 do
+		changeSpritePalette{func=0, color=6, intensity=3, 1, 1}
+		changeSpritePalette{func=0, color=6, intensity=3, 17, 17}
+		changeSpritePalette{func=0, color=6, intensity=3, 33, 33}
+		changeSpritePalette{func=0, color=6, intensity=3, 49, 49}
+		changeSpritePalette{func=0, color=6, intensity=3, 65, 65}
+		changeSpritePalette{func=0, color=6, intensity=3, 81, 81}
+	end--for
+	_0c34f3()
+	dialog("Green = \"Shell\"\n\nMagic defense up! [17][CELES][18]", {dontWait=true,showTextOnly=true,bottomOfScreen=true})
+	for i=1,32 do
+		changeSpritePalette{func=0, color=2, intensity=3, 1, 1}
+		changeSpritePalette{func=0, color=2, intensity=3, 17, 17}
+		changeSpritePalette{func=0, color=2, intensity=3, 33, 33}
+		changeSpritePalette{func=0, color=2, intensity=3, 49, 49}
+		changeSpritePalette{func=0, color=2, intensity=3, 65, 65}
+		changeSpritePalette{func=0, color=2, intensity=3, 81, 81}
+	end--for
+	_0c34f3()
+	dialog("Red = \"Haste\"\n\nSpeed up! [17][CELES][18]", {dontWait=true,showTextOnly=true,bottomOfScreen=true})
+	for i=1,32 do
+		changeSpritePalette{func=0, color=4, intensity=3, 1, 1}
+		changeSpritePalette{func=0, color=4, intensity=3, 17, 17}
+		changeSpritePalette{func=0, color=4, intensity=3, 33, 33}
+		changeSpritePalette{func=0, color=4, intensity=3, 49, 49}
+		changeSpritePalette{func=0, color=4, intensity=3, 65, 65}
+		changeSpritePalette{func=0, color=4, intensity=3, 81, 81}
+	end--for
+	_0c34f3()
+	dialog("White = \"Slow\"\n\nSpeed way down! [17][CELES][18]", {dontWait=true,showTextOnly=true,bottomOfScreen=true})
+	for i=1,32 do
+		changeSpritePalette{func=0, color=7, intensity=3, 1, 1}
+		changeSpritePalette{func=0, color=7, intensity=3, 17, 17}
+		changeSpritePalette{func=0, color=7, intensity=3, 33, 33}
+		changeSpritePalette{func=0, color=7, intensity=3, 49, 49}
+		changeSpritePalette{func=0, color=7, intensity=3, 65, 65}
+		changeSpritePalette{func=0, color=7, intensity=3, 81, 81}
+	end--for
+	_0c34f3()
+	dialog("Pink = \"Stop\"\n\nTime stops! [17][CELES][18]", {dontWait=true,showTextOnly=true,bottomOfScreen=true})
+	for i=1,32 do
+		changeSpritePalette{func=0, color=5, intensity=3, 1, 1}
+		changeSpritePalette{func=0, color=5, intensity=3, 17, 17}
+		changeSpritePalette{func=0, color=5, intensity=3, 33, 33}
+		changeSpritePalette{func=0, color=5, intensity=3, 49, 49}
+		changeSpritePalette{func=0, color=5, intensity=3, 65, 65}
+		changeSpritePalette{func=0, color=5, intensity=3, 81, 81}
+	end--for
+	_0c34f3()
+end
+
+
+map107_npc1=||do
+	dialog"This is a Save Point."
+	dialog"At Save Points you can use a \"Sleeping Bag\" or \"Tent\", and also save a game.\n[CLEAR]\nIf you should perish, you'll automatically be able to play from your last save.\n[CLEAR]\nThough any GP, treasures, etc. you found will have to be found again, your Level and Exp. data will be retained.\n[CLEAR]\nYou can save a game anywhere on the world map."
+end
+map107_npc2=||do
+	dialog"Valuables are often hidden in pots such as this one."
+end
+map107_npc3=||do
+	dialog"Use curative items to restore your HP. Staying at an Inn will revive your party in full."
+end
+map107_npc4=||do
+	dialog"Ha!\nSometimes monsters lurk inside of treasure chests!"
+end
+map107_npc5=||do
+	dialog"Heard about Relics?"
+	dialog"Relics give your party members a variety of abilities.\nFor example.\n[CLEAR]\n\"Sprint Shoes\" double your speed.\n\"True Knight\" lets you shield others during battle.\n[CLEAR]\n\"Dragoon Boots\" add the \"Jump\" command to your battle list.\n[CLEAR]\n\"Gauntlet\" allows you to hold a sword with both hands.\nUse the Main Menu to equip up to 2 relics per person."
+end
+map107_npc6=||do
+	dialog"Choose with the A Button. Cancel a choice with the B Button. View the Main Menu with the X Button."
+end
+map107_npc7=||do
+	dialog"When buying armor and weapons you'll see some symbols next to your characters:\n[CLEAR]\nTriangles pointing up indicate increasing battle power.\n[CLEAR]\nTriangles pointing down indicate decreasing battle power.\n[CLEAR]\n\"=\" indicates no change in battle power.\n[CLEAR]\n\"E\" means the item is already equipped on that character.\n[CLEAR]\nA symbol under a character means that person is now in your party."
+end
+map107_npc8=||do
+	dialog"Wanna know how to ride a chocobo?"
+	sleep(1/2)
+	dialog"Press the A Button, or up on the Control Pad, to go forward.\nSteer with the Control Pad.\n[CLEAR]\nPress the B Button to dismount. Careful! Once you get off, the bird'll return to its pen!"
+end
+map107_touch0=SavePoint
+
+
+
+
+
 RandomBattle=||do
 	objScript{obj=party[1], cb=|obj|do
 	    obj:scrollTo()
@@ -103,7 +310,7 @@ end
 
 AirshipDeck=||do
 	gameState.mapFlag582 = true
-	if gameState.mapFlag164 then
+	if gameState.mapFlag164_inWoR then
 		FalconDeck()
 	else
 		setMap{mapIndex=6, setParentMap=true, dir=2, pos={0x10, 0x06}, vehicle=0, enableEapEvent=true}
@@ -11658,7 +11865,7 @@ _0a48d6=||do
 	    sleep(32 * 4 / 60)
 	    obj:look(2)
 	end}
-	gameState.mapFlag164 = true
+	gameState.mapFlag164_inWoR = true
 	setParentMap{map=1, dir=76, x=240, y=2}
 	vars[7] = 120
 	_0a534a()
@@ -14383,23 +14590,20 @@ _0a5fba=||do
 	endScript()
 end
 
-_0a652b:
+_0a652b=||do
 	setMapLayer{layer=1, x=21, y=19, w=16, h=13, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, refresh=true}
-	return
+end
 
 map58_npc2=||do
-	if gameState.mapFlag164 then goto ::_0a661b:: end
-	if gameState.mapFlag72 then goto ::_0a6617:: end
-	if not gameState.mapFlag4 then goto ::map55_npc8:: end
-	dialog"Feel free to wander about."
-end
-
-_0a6617=||do
-	dialog"The Empire is no longer our ally!"
-end
-
-_0a661b=||do
-	dialog"No more Returners...no more Empire. Now who am I gonna side with?"
+	if gameState.mapFlag164_inWoR then
+		dialog"No more Returners...no more Empire. Now who am I gonna side with?"
+	elseif gameState.mapFlag72 then
+		dialog"The Empire is no longer our ally!"
+	elseif not gameState.mapFlag4 then
+		map55_npc8()
+	else
+		dialog"Feel free to wander about."
+	end
 end
 
 map55_npc8=||do
@@ -14652,7 +14856,7 @@ map59_npc8=||do
 		[4] = _0a67de,
 		[5] = _0a67e2,
 	})
-	if gameState.mapFlag164 then
+	if gameState.mapFlag164_inWoR then
 		openShopMenu(64)
 	elseif gameState.mapFlag72 then
 		openShopMenu(47)
@@ -14667,7 +14871,7 @@ map59_npc9=||do
 		[4] = _0a67de,
 		[5] = _0a67e2,
 	})
-	if gameState.mapFlag164 then
+	if gameState.mapFlag164_inWoR then
 		openShopMenu(84)
 	elseif gameState.mapFlag72 then
 		openShopMenu(83)
@@ -14705,17 +14909,13 @@ _0a67f0=||do
 end
 
 map61_npc0=||do
-	if gameState.mapFlag735 then goto ::_0a681b:: end
-	if gameState.mapFlag164 then goto ::_0a6817:: end
-	dialog"These thieves have been\nterrorizing the vicinity.\nStay away from 'em!"
-end
-
-_0a6817=||do
-	dialog"I know someone who deserves to be locked up in here!"
-end
-
-_0a681b=||do
-	dialog"You found an ancient text at the library, right?"
+	if gameState.mapFlag735 then
+		dialog"You found an ancient text at the library, right?"
+	elseif gameState.mapFlag164_inWoR then
+		dialog"I know someone who deserves to be locked up in here!"
+	else
+		dialog"These thieves have been\nterrorizing the vicinity.\nStay away from 'em!"
+	end
 end
 
 map61_npc1=||do
@@ -14735,25 +14935,45 @@ map61_npc4=||do
 end
 
 map61_npc5=||do
-map61_npc5:
-	if gameState.mapFlag164 then goto ::_0a68dc:: end
-	if not gameState.mapFlag72 then goto ::_0a68d8:: end
-	dialog"Lots of requests this month!\nIf it's your wish, I'll take you beyond the mountains."
-	if not gameState.mapFlag267 then goto ::_0a684f:: end
-	dialog{
-		"[PROMPT] (Go to Kohlingen?)\n[PROMPT] (Stop?)",
-		options={_0a685a, ||do end},
-	}
+	if gameState.mapFlag164_inWoR then
+		if not gameState.mapFlag198 then
+			dialog"I...it was awful..."
+		else
+			if gameState.mapFlag623 then
+				_0a695e()
+			elseif not gameState.mapFlag262 then
+				dialog{
+					"[PROMPT] (Go to Figaro?)\n[PROMPT] (Stop?)",
+					options={_0a6986, ||do end},
+				}
+			else
+				dialog{
+					"[PROMPT] (Go to Kohlingen?)\n[PROMPT] (Stop?)",
+					options={_0a6908, ||do end},
+				}
+			end
+		end
+	else
+		if not gameState.mapFlag72 then
+			dialog"Beyond is the Figaro Castle Engine Room.\nWe're ready to leave at a moment's notice!"
+		else
+			dialog"Lots of requests this month!\nIf it's your wish, I'll take you beyond the mountains."
+			if not gameState.mapFlag267 then
+				dialog{
+					"[PROMPT] (Go to Figaro?)\n[PROMPT] (Stop?)",
+					options={_0a6899, ||do end},
+				}
+			else
+				dialog{
+					"[PROMPT] (Go to Kohlingen?)\n[PROMPT] (Stop?)",
+					options={_0a685a, ||do end},
+				}
+			end
+		end
+	end
 end
 
-_0a684f:
-	dialog{
-		"[PROMPT] (Go to Figaro?)\n[PROMPT] (Stop?)",
-		options={_0a6899, ||do end},
-	}
-	return
-
-_0a685a:
+_0a685a=||do
 	objScript{obj=npc[5], block=true, cb=|obj|do
 	    obj.dir = 0 obj:walkForward(3)
 	end}
@@ -14792,9 +15012,9 @@ _0a685a:
 	obj:moveDiagonal(170)
 	obj:moveDiagonal(170)
 	obj:moveDiagonal(170)
-	return
+end
 
-_0a6899:
+_0a6899=||do
 	objScript{obj=npc[5], block=true, cb=|obj|do
 	    obj.dir = 0 obj:walkForward(3)
 	end}
@@ -14833,34 +15053,9 @@ _0a6899:
 	obj:moveDiagonal(166)
 	obj:moveDiagonal(166)
 	obj:moveDiagonal(166)
-	return
-
-_0a68d8=||do
-	dialog"Beyond is the Figaro Castle Engine Room.\nWe're ready to leave at a moment's notice!"
 end
 
-_0a68dc:
-	if gameState.mapFlag198 then goto ::_0a68e6:: end
-	dialog"I...it was awful..."
-	return
-
-_0a68e6:
-	if gameState.mapFlag623 then goto ::_0a695e:: end
-	if not gameState.mapFlag262 then goto ::_0a68fd:: end
-	dialog{
-		"[PROMPT] (Go to Kohlingen?)\n[PROMPT] (Stop?)",
-		options={_0a6908, ||do end},
-	}
-	return
-
-_0a68fd:
-	dialog{
-		"[PROMPT] (Go to Figaro?)\n[PROMPT] (Stop?)",
-		options={_0a6986, ||do end},
-	}
-	return
-
-_0a6908:
+_0a6908=||do
 	objScript{obj=npc[5], block=true, cb=|obj|do
 	    obj.dir = 0 obj:walkForward(3)
 	end}
@@ -14876,7 +15071,7 @@ _0a6908:
 	obj:moveDiagonal(163)
 	obj:moveDiagonal(163)
 	obj:moveDiagonal(163)
-	if gameState.mapFlag205 then goto ::_0a694f:: end
+	if gameState.mapFlag205 then return _0a694f() end
 	obj:moveDiagonal(163)
 	obj:moveDiagonal(163)
 	obj:moveDiagonal(163)
@@ -14887,56 +15082,40 @@ _0a6908:
 	obj:moveDiagonal(163)
 	obj:moveDiagonal(163)
 	obj:moveDiagonal(163)
+	_0a6931()
+end
 
-_0a6931:
+_0a6931=||do
 	obj:moveDiagonal(163)
+	obj:moveDiagonal(163)
+	obj:moveDiagonal(163)
+	obj:moveDiagonal(163)
+	obj:moveDiagonal(163)
+	obj:moveDiagonal(163)
+	obj:moveDiagonal(163)
+	obj:moveDiagonal(163)
+	obj:moveDiagonal(163)
+	obj:moveDiagonal(163)
+	obj:moveDiagonal(163)
+	obj:moveDiagonal(163)
+end
 
-_0a6931:
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	obj:moveDiagonal(163)
-	return
-	return
-
-_0a694f:
+_0a694f=||do
 	setMap{mapIndex=61, zLevel=1, dir=0, pos={0x06, 0x22}, vehicle=0}
 	gameState.mapFlag460 = false
 	gameState.mapFlag695 = true
 	gameState.mapFlag623 = true
 	gameState.mapFlag919 = true
 	sleep(1/2)
+	_0a695e()
+end
 
-_0a695e:
-	dialog"There's something odd about this stratum...\n[CLEAR]\nIt's as if we've bumped into something...\n[PROMPT] (Continue journey)\n[PROMPT] (Stop and explore)"
-
-_0a695e:
+_0a695e=||do
 	dialog{
 		"There's something odd about this stratum...\n[CLEAR]\nIt's as if we've bumped into something...\n[PROMPT] (Continue journey)\n[PROMPT] (Stop and explore)",
 		options={_0a6969, ||do end},
 	}
-	return
+end
 
 _0a6969:
 	gameState.mapFlag695 = false
@@ -14946,8 +15125,8 @@ _0a6969:
 	setMap{mapIndex=1, dir=0, pos={0x43, 0x47}, vehicle=0}
 	obj:setSpeed(1)
 	obj.visible = false
-	if not gameState.mapFlag697 then goto ::_0a69ad:: end
-	if not gameState.mapFlag295 then goto ::_0a6931:: end
+	if not gameState.mapFlag697 then return _0a69ad() end
+	if not gameState.mapFlag295 then return _0a6931() end
 	endScript()
 
 _0a6986:
@@ -14966,7 +15145,7 @@ _0a6986:
 	obj:moveDiagonal(161)
 	obj:moveDiagonal(161)
 	obj:moveDiagonal(161)
-	if gameState.mapFlag205 then goto ::_0a694f:: end
+	if gameState.mapFlag205 then return _0a694f() end
 	obj:moveDiagonal(161)
 	obj:moveDiagonal(161)
 	obj:moveDiagonal(161)
@@ -14975,93 +15154,73 @@ _0a6986:
 	obj:moveDiagonal(161)
 	obj:moveDiagonal(161)
 	obj:moveDiagonal(161)
-
-_0a69ad:
-	obj:moveDiagonal(161)
-
-_0a69ad:
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	obj:moveDiagonal(161)
-	return
-	return
-
-map61_touch0=||do
-map61_touch0:
-	if gameState.mapFlag198 and not gameState.mapFlag199 then goto ::_0a69fd:: end
-	if gameState.mapFlag164 then return end
-	party[0].solid = false
-	npc[5].solid = false
-	objScript{obj=npc[5], block=true, cb=|obj|do
-	    obj:moveDiagonal(162)
-	end}
-	objScript{obj=npc[5], cb=|obj|do
-	    obj.dir = 2 obj:walkForward(1)
-	    obj:look(1)
-	end}
-	objScript{obj=party[0], block=true, cb=|obj|do
-	    obj:setSpeed(2)
-	    obj:disableAnimation()
-	    obj.dir = 1 obj:walkForward(1)
-	    obj:enableAnimation()
-	end}
-	dialog"That's dangerous!"
-	objScript{obj=npc[5], block=true, cb=|obj|do
-	    obj.dir = 0 obj:walkForward(1)
-	    obj:moveDiagonal(160)
-	    obj:look(2)
-	end}
-	party[0].solid = true
-	npc[5].solid = true
+	_0a69ad()
 end
 
-_0a69fd:
-	objScript{obj=npc[5], block=true, cb=|obj|do
-	    obj.dir = 2 obj:walkForward(2)
-	    obj:look(3)
-	end}
-	dialog"Nonsense!\nIt's been fixed!\nNext stop, the surface!"
-	objScript{obj=npc[5], block=true, cb=|obj|do
-	    obj:setSpeed(3)
-	    obj.dir = 0 obj:walkForward(5)
-	end}
-	setMap{mapIndex=1, dir=0, pos={0x51, 0x54}, vehicle=0}
-	obj:setSpeed(1)
-	obj.visible = false
-	return
+_0a69ad=||do
+	obj:moveDiagonal(161)
+	obj:moveDiagonal(161)
+	obj:moveDiagonal(161)
+	obj:moveDiagonal(161)
+	obj:moveDiagonal(161)
+	obj:moveDiagonal(161)
+	obj:moveDiagonal(161)
+	obj:moveDiagonal(161)
+	obj:moveDiagonal(161)
+	obj:moveDiagonal(161)
+	obj:moveDiagonal(161)
+	obj:moveDiagonal(161)
+	obj:moveDiagonal(161)
+	obj:moveDiagonal(161)
+	obj:moveDiagonal(161)
+end
+
+map61_touch0=||do
+	if gameState.mapFlag198 and not gameState.mapFlag199 then
+		objScript{obj=npc[5], block=true, cb=|obj|do
+			obj.dir = 2 obj:walkForward(2)
+			obj:look(3)
+		end}
+		dialog"Nonsense!\nIt's been fixed!\nNext stop, the surface!"
+		objScript{obj=npc[5], block=true, cb=|obj|do
+			obj:setSpeed(3)
+			obj.dir = 0 obj:walkForward(5)
+		end}
+		setMap{mapIndex=1, dir=0, pos={0x51, 0x54}, vehicle=0}
+		obj:setSpeed(1)
+		obj.visible = false
+	elseif not gameState.mapFlag164_inWoR then
+		party[0].solid = false
+		npc[5].solid = false
+		objScript{obj=npc[5], block=true, cb=|obj|do
+			obj:moveDiagonal(162)
+		end}
+		objScript{obj=npc[5], cb=|obj|do
+			obj.dir = 2 obj:walkForward(1)
+			obj:look(1)
+		end}
+		objScript{obj=party[0], block=true, cb=|obj|do
+			obj:setSpeed(2)
+			obj:disableAnimation()
+			obj.dir = 1 obj:walkForward(1)
+			obj:enableAnimation()
+		end}
+		dialog"That's dangerous!"
+		objScript{obj=npc[5], block=true, cb=|obj|do
+			obj.dir = 0 obj:walkForward(1)
+			obj:moveDiagonal(160)
+			obj:look(2)
+		end}
+		party[0].solid = true
+		npc[5].solid = true
+	end
+end
 
 map63_npc0=||do
 	dialog"I...it was awful..."
 end
 
 map61_touch1=||do
-map61_touch1:
 	if gameState.mapFlag622 then return end
 	objScript{obj=npc[7], block=true, cb=|obj|do
 	    obj:doAction(9)
@@ -15370,67 +15529,60 @@ map59_npc4=||do
 end
 
 map59_npc5=||do
-	if gameState.mapFlag164 then goto ::_0a6c42:: end
-	if gameState.mapFlag72 then goto ::_0a6c3a:: end
-	dialog"He recently tried to hit on the high priestess...\nSurely, he's...talked to you?"
-	setControlFlag(0xde)
-	if not gameState.mapFlag420 then goto ::_0a6c3e:: end
-	dialog"Ah! King [EDGAR]!"
-end
-
-_0a6c3a=||do
-	dialog"Who'd have thought a person could fly over a mountain range?"
-end
-
-_0a6c3e=||do
-	dialog"[TERRA]: ......"
-end
-
-_0a6c42=||do
-	dialog"Several of the castle's citizens left to join the Cult of Kefka.\n[CLEAR]\nIf a loved one should call out a cult member's name, however..."
+	if gameState.mapFlag164_inWoR then
+		dialog"Several of the castle's citizens left to join the Cult of Kefka."
+		dialog"If a loved one should call out a cult member's name, however..."
+	elseif gameState.mapFlag72 then
+		dialog"Who'd have thought a person could fly over a mountain range?"
+	else
+		dialog"He recently tried to hit on the high priestess...\nSurely, he's...talked to you?"
+		setControlFlag(0xde)
+		if not gameState.mapFlag420 then
+			dialog"[TERRA]: ......"
+		else
+			dialog"Ah! King [EDGAR]!"
+		end
+	end
 end
 
 map60_npc0=||do
-	if gameState.mapFlag164 then goto ::_0a6c5a:: end
-	if gameState.mapFlag72 then goto ::_0a6c56:: end
-	dialog"Long ago, a force called \"magic\" existed.\n[CLEAR]\nPeople who used magic were called \"Mage Knights.\""
-end
-
-_0a6c56=||do
-	dialog"Wanna get past the mountains?\nThis castle can't fly, but it can submerge! Find the person in charge of the Engine Room!"
-end
-
-_0a6c5a=||do
-	dialog"Magicite gives humans magical powers?\nAmazing!"
+	if gameState.mapFlag164_inWoR then
+		dialog"Magicite gives humans magical powers?\nAmazing!"
+	elseif gameState.mapFlag72 then
+		dialog"Wanna get past the mountains?\nThis castle can't fly, but it can submerge! Find the person in charge of the Engine Room!"
+	else
+		dialog"Long ago, a force called \"magic\" existed.\n[CLEAR]\nPeople who used magic were called \"Mage Knights.\""
+	end
 end
 
 map60_npc1=||do
-	if gameState.mapFlag735 then goto ::_0a6c72:: end
-	if gameState.mapFlag164 then goto ::_0a6c6e:: end
-	dialog"Scholars the world over are doing research on magic.\nSilly people, scholars..."
-end
-
-_0a6c6e=||do
-	dialog"Has magic really made a comeback..."
-end
-
-_0a6c72=||do
-	dialog"Ancient texts I'm studying speak of a \"1000 year-old city beneath the sand.\"\n[CLEAR]\nI wonder what this means, \n[CLEAR]\n\"...when the queen stands and takes 5 steps...\""
+	if gameState.mapFlag735 then
+		dialog"Ancient texts I'm studying speak of a \"1000 year-old city beneath the sand.\"\n[CLEAR]\nI wonder what this means, \n[CLEAR]\n\"...when the queen stands and takes 5 steps...\""
+	elseif gameState.mapFlag164_inWoR then
+		dialog"Has magic really made a comeback..."
+	else
+		dialog"Scholars the world over are doing research on magic.\nSilly people, scholars..."
+	end
 end
 
 map57_npc0=||do
 	setControlFlag(0xde)
-	if gameState.mapFlag420 then goto ::_0a6c81:: end
-	dialog"His highness said he'd marry me when I get older!"
-end
-
-_0a6c81=||do
-	dialog"I wanna marry the king!"
+	if gameState.mapFlag420 then
+		dialog"I wanna marry the king!"
+	else
+		dialog"His highness said he'd marry me when I get older!"
+	end
 end
 
 map57_npc1=||do
-	if gameState.mapFlag73 then goto ::_0a6d5f:: end
-	if gameState.mapFlag5 then goto ::_0a6d5b:: end
+	if gameState.mapFlag73 then
+		dialog"MATRON: [SABIN]...\nEvery bit an adult, now...\n[CLEAR]\nI remember that time so vividly. I was so angry...\n[CLEAR]\nI learned something important on that day..."
+		return
+	end
+	if gameState.mapFlag5 then
+		dialog"MATRON: [EDGAR]'s at it again!? He hits on anything that moves!"
+		return
+	end
 	gameState.mapFlag776 = true
 	gameState.mapFlag790 = true
 	gameState.mapFlag460 = true
@@ -15547,14 +15699,6 @@ map57_npc1=||do
 	dialog"MATRON: Yes...\nHis name is [SABIN]. Oh, he looked so like his father!\n[CLEAR]\nWhen he ran away, he was a sweet little child.\nI wonder what he's like now?"
 	fadeInPrevSong{speed=128}
 	gameState.mapFlag460 = false
-end
-
-_0a6d5b=||do
-	dialog"MATRON: [EDGAR]'s at it again!? He hits on anything that moves!"
-end
-
-_0a6d5f=||do
-	dialog"MATRON: [SABIN]...\nEvery bit an adult, now...\n[CLEAR]\nI remember that time so vividly. I was so angry...\n[CLEAR]\nI learned something important on that day..."
 end
 
 _0a6d63:
@@ -16266,13 +16410,11 @@ end
 map59_touch0=||do
 	if gameState.mapFlag437 or not gameState.mapFlag432 then return end
 	gameState.mapFlag437 = true
-	dialog{
-		"Need a rest?\n[PROMPT](Yes)\n[PROMPT](No)",
-		options={_0a71d9, ||do end},
-	}
-end
 
-_0a71d9:
+	if string.trim(prompt{"Need a rest?",
+		{"Yes", "No"},
+	} or '') ~= 'No' then return end
+
 	objScript{obj=party[0], block=true, cb=|obj|do
 	    obj:setSpeed(3)
 	    obj.dir = 0 obj:walkForward(3)
@@ -16872,7 +17014,9 @@ map55_npc1=||do
 		callForCharacter{
 			{4, _0a71ba},
 		}
-		if gameState.mapFlag164 then return _0a75b0() end
+		if gameState.mapFlag164_inWoR then
+			return _0a75b0()
+		end
 		dialog"We sighted Kefka in the area."
 	else
 		if gameState.mapFlag504 then return _0a75c4() end
@@ -16886,7 +17030,9 @@ map55_npc2=||do
 		callForCharacter{
 			{4, _0a71ba},
 		}
-		if gameState.mapFlag164 then return _0a75b0() end
+		if gameState.mapFlag164_inWoR then
+			return _0a75b0()
+		end
 		dialog"That girl...\nwrapped in a fireball...\nHeaded off to the west..."
 	else
 		if gameState.mapFlag504 then return _0a75c4() end
@@ -16907,16 +17053,19 @@ map55_npc9=||do
 end
 
 map55_npc10=||do
-	if gameState.mapFlag164 then goto ::_0a75e6:: end
-	dialog"The Empire has smashed the 3 cities on the southern continent. Just a matter of time 'til they come up here."
-end
-
-_0a75e6=||do
-	dialog"Kefka's \"one shy of a six pack!\""
+	if gameState.mapFlag164_inWoR then
+		dialog"Kefka's \"one shy of a six pack!\""
+	else
+		dialog"The Empire has smashed the 3 cities on the southern continent. Just a matter of time 'til they come up here."
+	end
 end
 
 map71_npc2=||do
-	if not gameState.mapFlag264 then goto ::_0a7668:: end
+	if not gameState.mapFlag264 then
+		dialog"This cave leads to South Figaro. It's closed now due to construction."
+		return
+	end
+
 	_0aca8d()
 	objScript{obj=npc[2], cb=|obj|do
 	    obj:look(2)
@@ -16992,10 +17141,6 @@ map71_npc2=||do
 	_0acb95()
 	gameState.mapFlag786 = false
 	gameState.mapFlag460 = false
-end
-
-_0a7668=||do
-	dialog"This cave leads to South Figaro. It's closed now due to construction."
 end
 
 map72_touch0=||do
@@ -17225,12 +17370,11 @@ map75_npc6=||do
 end
 
 map75_npc7=||do
-	if gameState.mapFlag630 then goto ::_0a77cf:: end
-	dialog"I can't believe it!\nThe Empire'll smash us!"
-end
-
-_0a77cf=||do
-	dialog"There's nothing like being free!"
+	if gameState.mapFlag630 then
+		dialog"There's nothing like being free!"
+	else
+		dialog"I can't believe it!\nThe Empire'll smash us!"
+	end
 end
 
 map75_npc8=||do
@@ -17238,16 +17382,28 @@ map75_npc8=||do
 end
 
 map91_npc1=||do
-	if gameState.mapFlag164 then goto ::_0a77e1:: end
-	dialog"The ship isn't going anywhere."
-end
+	if not gameState.mapFlag164_inWoR then
+		dialog"The ship isn't going anywhere."
+		return
+	end
 
-_0a77e1:
-	dialog{
-		"Nikeah-bound ferry.\n[PROMPT] (Still need to shop.)\n[PROMPT] (Hop aboard?)",
-		options={||do end, _0a931c},
-	}
-	return
+	if prompt{
+		"Nikeah-bound ferry.",
+		{"Still need to shop.", "Hop aboard?"},
+	} ~= "Hop aboard?" then return end
+
+	setMap{mapIndex=1, dir=0, pos={0x71, 0x5b}, vehicle=0}
+	obj:setSpeed(1)
+	changeToShip()
+	obj.dir = 0 obj:walkForward(7)
+	obj.dir = 0 obj:walkForward(6)
+	obj.dir = 1 obj:walkForward(7)
+	obj.dir = 1 obj:walkForward(7)
+	obj.dir = 1 obj:walkForward(7)
+	obj.dir = 1 obj:walkForward(4)
+	setMap{mapIndex=187, zLevel=1, dir=3, pos={0x10, 0x10}, vehicle=0}
+	setParentMap{map=1, dir=147, x=76, y=0}
+end
 
 map91_touch4=||do
 	if not gameState.mapFlag72 or gameState.mapFlag630 then return end
@@ -17326,44 +17482,36 @@ map91_touch4=||do
 end
 
 map77_npc2=||do
-map77_npc2:
-	if gameState.mapFlag164 then goto ::_0a7869:: end
-	openShopMenu(5)
+	if gameState.mapFlag164_inWoR then
+		openShopMenu(60)
+	else
+		openShopMenu(5)
+	end
 end
-
-_0a7869:
-	openShopMenu(60)
-	return
 
 map77_npc3=||do
-map77_npc3:
-	if gameState.mapFlag164 then goto ::_0a7875:: end
-	openShopMenu(6)
+	if gameState.mapFlag164_inWoR then
+		openShopMenu(61)
+	else
+		openShopMenu(6)
+	end
 end
-
-_0a7875:
-	openShopMenu(61)
-	return
 
 map76_npc2=||do
-map76_npc2:
-	if gameState.mapFlag164 then goto ::_0a7881:: end
-	openShopMenu(7)
+	if gameState.mapFlag164_inWoR then
+		openShopMenu(62)
+	else
+		openShopMenu(7)
+	end
 end
-
-_0a7881:
-	openShopMenu(62)
-	return
 
 map85_npc2=||do
-map85_npc2:
-	if gameState.mapFlag164 then goto ::_0a788d:: end
-	openShopMenu(8)
+	if gameState.mapFlag164_inWoR then
+		openShopMenu(63)
+	else
+		openShopMenu(8)
+	end
 end
-
-_0a788d:
-	openShopMenu(63)
-	return
 
 map76_npc1=||do
 	dialog"The Empire attacked Figaro Castle?!\n[CLEAR]\nNow we'll all be drawn into the battle!"
@@ -17471,21 +17619,20 @@ end
 
 map86_touch1=||do
 map86_touch1:
-	if gameState.mapFlag164 then goto ::_0a7965:: end
-	setMap{mapIndex=75, zLevel=1, dir=2, pos={0x21, 0x25}, vehicle=0, manualFadeIn=true}
-	_0a797a()
-	setMap{mapIndex=86, zLevel=1, dir=0, pos={0x06, 0x24}, vehicle=0, manualFadeIn=true}
-	_0a79d2()
+	if gameState.mapFlag164_inWoR then
+		setMap{mapIndex=74, zLevel=1, dir=2, pos={0x21, 0x25}, vehicle=0, manualFadeIn=true}
+		_0a797a()
+		setMap{mapIndex=86, zLevel=1, dir=0, pos={0x06, 0x24}, vehicle=0, manualFadeIn=true}
+		_0a79d2()
+	else
+		setMap{mapIndex=75, zLevel=1, dir=2, pos={0x21, 0x25}, vehicle=0, manualFadeIn=true}
+		_0a797a()
+		setMap{mapIndex=86, zLevel=1, dir=0, pos={0x06, 0x24}, vehicle=0, manualFadeIn=true}
+		_0a79d2()
+	end
 end
 
-_0a7965:
-	setMap{mapIndex=74, zLevel=1, dir=2, pos={0x21, 0x25}, vehicle=0, manualFadeIn=true}
-	_0a797a()
-	setMap{mapIndex=86, zLevel=1, dir=0, pos={0x06, 0x24}, vehicle=0, manualFadeIn=true}
-	_0a79d2()
-	return
-
-_0a797a:
+_0a797a=||do
 	party[0].visible = false
 	fadeIn()
 	objScript{obj=party[0], block=true, cb=|obj|do
@@ -17503,25 +17650,23 @@ _0a797a:
 	    obj:moveDiagonal(171)
 	    obj:moveDiagonal(171)
 	end}
-	return
+end
 
 map86_touch2=||do
-map86_touch2:
-	if gameState.mapFlag164 then goto ::_0a79a9:: end
-	setMap{mapIndex=75, zLevel=1, dir=2, pos={0x16, 0x0d}, vehicle=0, manualFadeIn=true}
-	_0a79be()
-	setMap{mapIndex=86, zLevel=1, dir=1, pos={0x04, 0x34}, vehicle=0, manualFadeIn=true}
-	_0a79d2()
+	if gameState.mapFlag164_inWoR then
+		setMap{mapIndex=74, zLevel=1, dir=2, pos={0x16, 0x0d}, vehicle=0, manualFadeIn=true}
+		_0a79be()
+		setMap{mapIndex=86, zLevel=1, dir=1, pos={0x04, 0x34}, vehicle=0, manualFadeIn=true}
+		_0a79d2()
+	else
+		setMap{mapIndex=75, zLevel=1, dir=2, pos={0x16, 0x0d}, vehicle=0, manualFadeIn=true}
+		_0a79be()
+		setMap{mapIndex=86, zLevel=1, dir=1, pos={0x04, 0x34}, vehicle=0, manualFadeIn=true}
+		_0a79d2()
+	end
 end
 
-_0a79a9:
-	setMap{mapIndex=74, zLevel=1, dir=2, pos={0x16, 0x0d}, vehicle=0, manualFadeIn=true}
-	_0a79be()
-	setMap{mapIndex=86, zLevel=1, dir=1, pos={0x04, 0x34}, vehicle=0, manualFadeIn=true}
-	_0a79d2()
-	return
-
-_0a79be:
+_0a79be=||do
 	party[0].visible = false
 	fadeIn()
 	objScript{obj=party[0], block=true, cb=|obj|do
@@ -17539,28 +17684,25 @@ _0a79be:
 	    obj:moveDiagonal(167)
 	    obj:moveDiagonal(167)
 	end}
-	return
+end
 
-_0a79d2:
+_0a79d2=||do
 	party[0].visible = true
 	fadeIn()
 	userControl = true
-	return
+end
 
 map81_npc0=||do
-	if gameState.mapFlag164 then goto ::_0a79f4:: end
-	if gameState.mapFlag630 then goto ::_0a7d75:: end
-	if gameState.mapFlag261 then goto ::_0a79f0:: end
-	dialog"Attack from the east.\nThat way, [PAUSE]......?!\n[CLEAR]\nHey! Whaddaya think you're doin'? Barging in here while I'm trying to write a letter! Harumph!"
-	dialog"Oh, uh, sorry...\nEven a millionaire can be.\nstartled."
-end
-
-_0a79f0=||do
-	dialog"Oh, what have I done?!\nI betrayed the town, and I didn't even need the money!"
-end
-
-_0a79f4=||do
-	dialog"Just when we thought the Empire was gone...heeeeeres Kefka!"
+	if gameState.mapFlag164_inWoR then
+		dialog"Just when we thought the Empire was gone...heeeeeres Kefka!"
+	elseif gameState.mapFlag630 then
+		_0a7d75()
+	elseif gameState.mapFlag261 then
+		dialog"Oh, what have I done?!\nI betrayed the town, and I didn't even need the money!"
+	else
+		dialog"Attack from the east.\nThat way, [PAUSE]......?!\n[CLEAR]\nHey! Whaddaya think you're doin'? Barging in here while I'm trying to write a letter! Harumph!"
+		dialog"Oh, uh, sorry...\nEven a millionaire can be.\nstartled."
+	end
 end
 
 map81_npc1=||do
@@ -17568,17 +17710,13 @@ map81_npc1=||do
 end
 
 map81_npc2=||do
-	if gameState.mapFlag164 then goto ::_0a7a10:: end
-	if gameState.mapFlag261 then goto ::_0a7a0c:: end
-	dialog"My Dad's VERY important! Why, not so long ago he even dined with General Leo... [PAUSE]...\n[CLEAR]\nUh, I, uh, just made that up!"
-end
-
-_0a7a0c=||do
-	dialog"Wind the clock!\nWind the clock!\n[CLEAR]\nUh, that was just a jump-rope rhyme!"
-end
-
-_0a7a10=||do
-	dialog"Jump on the turtle.\nOh, jump on the turtle...\n[CLEAR]\nOops...never mind."
+	if gameState.mapFlag164_inWoR then
+		dialog"Jump on the turtle.\nOh, jump on the turtle...\n[CLEAR]\nOops...never mind."
+	elseif gameState.mapFlag261 then
+		dialog"Wind the clock!\nWind the clock!\n[CLEAR]\nUh, that was just a jump-rope rhyme!"
+	else
+		dialog"My Dad's VERY important! Why, not so long ago he even dined with General Leo... [PAUSE]...\n[CLEAR]\nUh, I, uh, just made that up!"
+	end
 end
 
 map81_npc3=||do
@@ -17586,39 +17724,34 @@ map81_npc3=||do
 end
 
 map81_npc4=||do
-	if gameState.mapFlag164 then goto ::_0a7a32:: end
-	if gameState.mapFlag630 then goto ::_0a7d75:: end
-	if gameState.mapFlag261 then goto ::_0a7a2e:: end
-	dialog"Has war really begun?\nI'd better return home..."
-end
-
-_0a7a2e=||do
-	dialog"The Imperial Troops have turned this house into their headquarters."
-end
-
-_0a7a32=||do
-	dialog"There's nothing left of my home town."
+	if gameState.mapFlag164_inWoR then
+		dialog"There's nothing left of my home town."
+	elseif gameState.mapFlag630 then
+		_0a7d75()
+	elseif gameState.mapFlag261 then
+		dialog"The Imperial Troops have turned this house into their headquarters."
+	else
+		dialog"Has war really begun?\nI'd better return home..."
+	end
 end
 
 map80_npc1=||do
-	dialog{
-		"Chocobo ride for 80 GP.\nHop aboard?\n[PROMPT] Yes\n[PROMPT] No",
-		options={_0a7a41, ||do end},
-	}
-end
+	if prompt{
+		"Chocobo ride for 80 GP.\nHop aboard?",
+		{"Yes", "No"},
+	} ~= 'Yes' then return end
 
-_0a7a41:
-	if gameState.mapFlag308 then goto ::_0a7a4b:: end
-	_0cd2e4()
+	if not gameState.mapFlag308 then
+		_0cd2e4()
+	end
 
-_0a7a4b:
 	takeGP(80)
 	if gameState.mapFlag446 then return NotEnoughGP() end
 	objScript{obj=party[0], block=true, cb=|obj|do
 	    obj:moveDiagonal(161)
 	    obj.dir = 2 obj:walkForward(1)
 	end}
-	if gameState.mapFlag164 then goto ::_0a7a6b:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a7a6b:: end
 	setMap{mapIndex=75, zLevel=1, dir=2, pos={0x09, 0x20}, vehicle=0, manualFadeIn=true}
 	if not gameState.mapFlag295 then goto ::_0a7a71:: end
 
@@ -17651,7 +17784,7 @@ end
 
 map86_npc0=||do
 map86_npc0:
-	if gameState.mapFlag164 then goto ::_0a7b2c:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a7b2c:: end
 	if gameState.mapFlag630 then goto ::_0a7b30:: end
 	if gameState.mapFlag261 then goto ::_0a7b28:: end
 	if gameState.mapFlag76 then goto ::_0a7b24:: end
@@ -17781,7 +17914,7 @@ end
 
 map86_npc1=||do
 map86_npc1:
-	if gameState.mapFlag164 then goto ::_0a7bc1:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a7bc1:: end
 	if gameState.mapFlag630 then goto ::_0a7bc5:: end
 	if gameState.mapFlag464 then goto ::_0a7bae:: end
 	if gameState.mapFlag260 then goto ::_0a7baa:: end
@@ -17820,7 +17953,7 @@ end
 
 map86_npc4=||do
 map86_npc4:
-	if gameState.mapFlag164 then goto ::_0a79f4:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a79f4:: end
 	if gameState.mapFlag497 then goto ::_0a7c36:: end
 	if gameState.mapFlag263 then goto ::_0a7c03:: end
 	dialog"My grandfather was a servant for the richest man in town."
@@ -18007,7 +18140,7 @@ end
 
 map78_npc7=||do
 map78_npc7:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	dialog"That sweet little girl stopped coming around right after the world ended..."
 end
 
@@ -18023,7 +18156,7 @@ end
 
 map78_npc3=||do
 map78_npc3:
-	if gameState.mapFlag164 then goto ::_0a7d45:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a7d45:: end
 	if gameState.mapFlag630 then goto ::_0a7d49:: end
 	if gameState.mapFlag16 then goto ::_0a7d41:: end
 	dialog"Duncan's students have no peers!"
@@ -18043,7 +18176,7 @@ end
 
 map78_npc4=||do
 map78_npc4:
-	if gameState.mapFlag164 then goto ::_0a7d5d:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a7d5d:: end
 	if gameState.mapFlag630 then goto ::_0a7d61:: end
 	dialog"Duncan made his son, Vargas, practice a strict martial arts lifestyle. Vargas resented it."
 end
@@ -18057,8 +18190,8 @@ _0a7d61=||do
 end
 
 map78_npc5=||do
-	if gameState.mapFlag164 then goto ::_0a7d79:: end
-	if gameState.mapFlag630 then goto ::_0a7d75:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a7d79:: end
+	if gameState.mapFlag630 then return _0a7d75() end
 	dialog"The Empire's been invading one town after the next.\nWe're not safe here!"
 end
 
@@ -18369,81 +18502,81 @@ _0a7f74=||do
 end
 
 map78_touch0=||do
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=74, zLevel=1, dir=2, pos={0x16, 0x2c}, vehicle=0, enableEapEvent=true}
 end
 
 map91_touch2=||do
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=74, zLevel=1, dir=0, pos={0x13, 0x36}, vehicle=0, enableEapEvent=true}
 end
 
 map76_touch0=||do
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=74, zLevel=1, dir=2, pos={0x0f, 0x27}, vehicle=0, enableEapEvent=true}
 end
 
 map81_touch10=||do
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=74, zLevel=1, dir=2, pos={0x0f, 0x14}, vehicle=0, enableEapEvent=true}
 end
 
 map81_touch11=||do
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=74, zLevel=1, dir=2, pos={0x17, 0x11}, vehicle=0, enableEapEvent=true}
 end
 
 map86_touch3=||do
 map86_touch3:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=74, zLevel=1, dir=0, pos={0x16, 0x0d}, vehicle=0, enableEapEvent=true}
 end
 
 map77_touch0=||do
 map77_touch0:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=74, zLevel=1, dir=2, pos={0x1d, 0x13}, vehicle=0, enableEapEvent=true}
 end
 
 map77_touch1=||do
 map77_touch1:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=74, zLevel=1, dir=2, pos={0x23, 0x13}, vehicle=0, enableEapEvent=true}
 end
 
 map86_touch4=||do
 map86_touch4:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=74, zLevel=1, dir=2, pos={0x22, 0x22}, vehicle=0, enableEapEvent=true}
 end
 
 map86_touch5=||do
 map86_touch5:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=74, zLevel=1, dir=2, pos={0x25, 0x2a}, vehicle=0, enableEapEvent=true}
 end
 
 map86_touch6=||do
 map86_touch6:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=74, zLevel=1, dir=2, pos={0x2e, 0x29}, vehicle=0, enableEapEvent=true}
 end
 
 map85_touch0=||do
 map85_touch0:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=74, zLevel=1, dir=2, pos={0x2c, 0x20}, vehicle=0, enableEapEvent=true}
 end
 
 map86_touch7=||do
 map86_touch7:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=74, zLevel=1, dir=2, pos={0x30, 0x24}, vehicle=0, enableEapEvent=true}
 end
 
 map80_touch2=||do
 map80_touch2:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=74, zLevel=1, dir=2, pos={0x09, 0x21}, vehicle=0, enableEapEvent=true}
 end
 
@@ -20351,7 +20484,7 @@ end
 
 map187_npc0=||do
 map187_npc0:
-	if gameState.mapFlag164 then goto ::_0a8cda:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a8cda:: end
 	dialog"South Figaro-bound ferry.\n[PROMPT] (Still need to shop.)\n[PROMPT] (Hop aboard?)"
 	if not gameState.mapFlag68 then goto ::_0a8cd2:: end
 	callForDialogChoice(||do end, _0a8cf7)
@@ -20515,7 +20648,7 @@ _0a8ef0:
 
 map169_npc1=||do
 map169_npc1:
-	if gameState.mapFlag164 then goto ::_0a8f2c:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a8f2c:: end
 	openShopMenu(13)
 end
 
@@ -20525,7 +20658,7 @@ _0a8f2c:
 
 map169_npc2=||do
 	dialog"You took one look at me and thought I was a loser, right?\n[CLEAR]\nYou're obligated to buy from me, now!"
-	if gameState.mapFlag164 then goto ::_0a8f3b:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a8f3b:: end
 	openShopMenu(16)
 end
 
@@ -20534,7 +20667,7 @@ _0a8f3b:
 	return
 
 map169_npc3=||do
-	if gameState.mapFlag164 then goto ::_0a8f47:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a8f47:: end
 	openShopMenu(14)
 end
 
@@ -20543,7 +20676,7 @@ _0a8f47:
 	return
 
 map169_npc0=||do
-	if gameState.mapFlag164 then goto ::_0a8f53:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a8f53:: end
 	openShopMenu(15)
 end
 
@@ -20552,7 +20685,7 @@ _0a8f53:
 	return
 
 map169_npc4=||do
-	if gameState.mapFlag164 then goto ::_0a8f60:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a8f60:: end
 	dialog"Looks like junk, but..."
 end
 
@@ -20561,7 +20694,7 @@ _0a8f60=||do
 end
 
 map169_npc5=||do
-	if gameState.mapFlag164 then goto ::_0a8f6e:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a8f6e:: end
 	dialog"Have any imported goods?"
 end
 
@@ -20570,7 +20703,7 @@ _0a8f6e=||do
 end
 
 map169_npc6=||do
-	if gameState.mapFlag164 then goto ::_0a8f7c:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a8f7c:: end
 	dialog"The land to the east, Doma, fell to the Empire."
 end
 
@@ -20579,7 +20712,7 @@ _0a8f7c=||do
 end
 
 map169_npc7=||do
-	if gameState.mapFlag164 then goto ::_0a8f8a:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a8f8a:: end
 	dialog"Move along, now.\nYou're in the way!"
 end
 
@@ -20588,7 +20721,7 @@ _0a8f8a=||do
 end
 
 map169_npc8=||do
-	if gameState.mapFlag164 then goto ::_0a8f98:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a8f98:: end
 	dialog"No one can reach Nikeah unless they have a ship!"
 end
 
@@ -20597,7 +20730,7 @@ _0a8f98=||do
 end
 
 map169_npc9=||do
-	if gameState.mapFlag164 then goto ::_0a8fb0:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a8fb0:: end
 	if gameState.mapFlag68 then goto ::_0a8fac:: end
 	dialog"A rock slide has blocked the path leading north."
 end
@@ -20647,7 +20780,7 @@ _0a8fc9:
 	endScript()
 
 map172_npc0=||do
-	if gameState.mapFlag164 then
+	if gameState.mapFlag164_inWoR then
 		dialog"I understand they escaped from Figaro Castle's prison."
 	else
 		dialog"There used to be ships sailing to the southern continent.\nTzen, Albrook, Maranda...\nThey've all been smashed."
@@ -20659,7 +20792,7 @@ map172_npc1=||do
 end
 
 map172_npc2=||do
-	if gameState.mapFlag164 then goto ::_0a9185:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a9185:: end
 	dialog"DANCER: Yoo hoo!\nYou handsome thing.\nHow 'bout joining me?\nTee hee!"
 	setControlFlag(0xde)
 	if gameState.mapFlag67 or not gameState.mapFlag418 then return end
@@ -21206,20 +21339,6 @@ _0a92ca:
 	gameState.mapFlag894 = true
 end
 
-_0a931c:
-	setMap{mapIndex=1, dir=0, pos={0x71, 0x5b}, vehicle=0}
-	obj:setSpeed(1)
-	changeToShip()
-	obj.dir = 0 obj:walkForward(7)
-	obj.dir = 0 obj:walkForward(6)
-	obj.dir = 1 obj:walkForward(7)
-	obj.dir = 1 obj:walkForward(7)
-	obj.dir = 1 obj:walkForward(7)
-	obj.dir = 1 obj:walkForward(4)
-	setMap{mapIndex=187, zLevel=1, dir=3, pos={0x10, 0x10}, vehicle=0}
-	setParentMap{map=1, dir=147, x=76, y=0}
-	return
-
 map209_npc0=||do
 	dialog"IMPRESARIO: Maria!?"
 	objScript{obj=party[0], block=true, cb=|obj|do
@@ -21590,7 +21709,7 @@ map225_npc9=||do
 end
 
 map225_npc0=||do
-	if gameState.mapFlag164 then goto ::_0a9590:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a9590:: end
 	dialog"Girl?\nHaven't seen any girls here. Might wanna check the top of this building."
 end
 
@@ -26572,7 +26691,7 @@ _0ab46c:
 	return
 
 _0ab476:
-	if gameState.mapFlag164 then goto ::_0ab480:: end
+	if gameState.mapFlag164_inWoR then goto ::_0ab480:: end
 	dialog"STAGE MASTER: Enter the room to the far left of the stage, then make for the framework above the stage."
 	return
 
@@ -33503,7 +33622,7 @@ _0aec4d:
 _0aec4f:
 	if gameState.mapFlag438 then return end
 	if not gameState.mapFlag771 then return end
-	if gameState.mapFlag164 then return end
+	if gameState.mapFlag164_inWoR then return end
 	objScript{obj=npc[8], cb=|obj|do
 	    sleep(255 * 4 / 60)
 	    obj:setPos(26, 53)
@@ -33670,7 +33789,7 @@ end
 
 map169_start=||do
 map169_start:
-	if not gameState.mapFlag164 then goto ::_0aed9b:: end
+	if not gameState.mapFlag164_inWoR then goto ::_0aed9b:: end
 	gameState.mapFlag688 = true
 	playSong(29)
 	if not gameState.mapFlag295 then goto ::_0aed9d:: end
@@ -33730,7 +33849,7 @@ end
 
 map171_start=||do
 map171_start:
-	if not gameState.mapFlag164 then goto ::_0aedfd:: end
+	if not gameState.mapFlag164_inWoR then goto ::_0aedfd:: end
 	playSong(29)
 end
 
@@ -33741,7 +33860,7 @@ _0aedfd:
 map172_start=||do
 map172_start:
 	if gameState.mapFlag438 then return end
-	if not gameState.mapFlag164 then goto ::_0aee0f:: end
+	if not gameState.mapFlag164_inWoR then goto ::_0aee0f:: end
 	playSong(29)
 end
 
@@ -33751,7 +33870,7 @@ _0aee0f:
 
 map173_start=||do
 map173_start:
-	if not gameState.mapFlag164 then goto ::_0aee1b:: end
+	if not gameState.mapFlag164_inWoR then goto ::_0aee1b:: end
 	playSong(29)
 end
 
@@ -33771,7 +33890,7 @@ end
 
 map187_start=||do
 map187_start:
-	if not gameState.mapFlag164 then goto ::_0aee93:: end
+	if not gameState.mapFlag164_inWoR then goto ::_0aee93:: end
 	playSong(29)
 end
 
@@ -34657,7 +34776,7 @@ _0af59d:
 	return
 
 _0af5a8:
-	if gameState.mapFlag164 then goto ::_0a047d:: end
+	if gameState.mapFlag164_inWoR then goto ::_0a047d:: end
 	_0b0e1c()
 	if not gameState.mapFlag106 then goto ::_0af5bc:: end
 	_0acb9f()
@@ -38068,7 +38187,7 @@ _0b0b2a:
 map115_start=||do
 map115_start:
 	if gameState.mapFlag438 then return end
-	if not gameState.mapFlag164 then goto ::_0b0b51:: end
+	if not gameState.mapFlag164_inWoR then goto ::_0b0b51:: end
 	if not gameState.mapFlag374 then goto ::_0b0b6b:: end
 
 _0b0b51:
@@ -45411,7 +45530,7 @@ map198_start=||do
 map198_start:
 	if gameState.mapFlag438 then return end
 	_0b441d()
-	if not gameState.mapFlag164 then goto ::_0b4408:: end
+	if not gameState.mapFlag164_inWoR then goto ::_0b4408:: end
 	_0b4456()
 	spcInterrupt 16711809
 	changeBackgroundPalette{func=3, color=7, intensity=3}
@@ -45433,7 +45552,7 @@ _0b441a:
 	return
 
 _0b441d:
-	if gameState.mapFlag164 then goto ::_0b4426:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b4426:: end
 	playSong(42)
 	return
 
@@ -45475,7 +45594,7 @@ _0b4456:
 
 map201_npc0=||do
 map201_npc0:
-	if gameState.mapFlag164 then goto ::_0b4469:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b4469:: end
 	openShopMenu(22)
 end
 
@@ -45485,7 +45604,7 @@ _0b4469:
 
 map204_npc0=||do
 map204_npc0:
-	if gameState.mapFlag164 then goto ::_0b4475:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b4475:: end
 	openShopMenu(20)
 end
 
@@ -45495,7 +45614,7 @@ _0b4475:
 
 map203_npc0=||do
 map203_npc0:
-	if gameState.mapFlag164 then goto ::_0b4481:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b4481:: end
 	openShopMenu(21)
 end
 
@@ -45505,7 +45624,7 @@ _0b4481:
 
 map202_npc0=||do
 map202_npc0:
-	if gameState.mapFlag164 then goto ::_0b448d:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b448d:: end
 	openShopMenu(23)
 end
 
@@ -45577,14 +45696,14 @@ _0b44e2:
 
 map198_npc0=||do
 	dialog"This is Jidoor, the western most town on the world map!"
-	if not gameState.mapFlag164 then goto ::_0b4518:: end
+	if not gameState.mapFlag164_inWoR then goto ::_0b4518:: end
 	dialog"The world's so different now..."
 
 _0b4518:
 end
 
 map198_npc1=||do
-	if gameState.mapFlag164 then goto ::_0b452d:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b452d:: end
 	if gameState.mapFlag84 then goto ::_0b4529:: end
 	dialog"This region is very class-conscious.\n[CLEAR]\nIn the south part of town live the middle classes. The rich folks live to the north."
 end
@@ -45598,7 +45717,7 @@ _0b452d=||do
 end
 
 map198_npc2=||do
-	if gameState.mapFlag164 then goto ::_0b453b:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b453b:: end
 	dialog"The poor people have all left here for the mountains to the north. There they've built a town."
 end
 
@@ -45607,7 +45726,7 @@ _0b453b=||do
 end
 
 map198_npc3=||do
-	if gameState.mapFlag164 then goto ::_0b4554:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b4554:: end
 	setControlFlag(0xde)
 	if not gameState.mapFlag422 then goto ::_0b4550:: end
 	dialog"Maria, the opera singer, is gorgeous!"
@@ -45655,7 +45774,7 @@ _0b458e=||do
 end
 
 map198_npc6=||do
-	if gameState.mapFlag164 then goto ::_0b459c:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b459c:: end
 	dialog"To the north is the town of Zozo. Watch out for the people there."
 end
 
@@ -45678,11 +45797,11 @@ map206_npc1:
 end
 
 _0b45b2:
-	if gameState.mapFlag164 then goto ::_0b45bb:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b45bb:: end
 	dialog"The gambler likes flashy shows. He's always at the opera. I think he likes the beautiful divas..."
 
 _0b45bb:
-	if not gameState.mapFlag164 then goto ::_0b45c4:: end
+	if not gameState.mapFlag164_inWoR then goto ::_0b45c4:: end
 	dialog"You're gonna love this!\n[CLEAR]\nDoom Gaze can't restore his HP after battle!\nJust keep fighting him, and in time you'll defeat him!"
 
 _0b45c4:
@@ -45693,7 +45812,7 @@ map200_npc0=||do
 end
 
 map200_npc1=||do
-	if gameState.mapFlag164 then goto ::_0b45d3:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b45d3:: end
 	dialog"I need something that will bring back wayward spirits.\n[CLEAR]\nI heard only in the Imperial capital of Vector does such a thing exist."
 end
 
@@ -45702,7 +45821,7 @@ _0b45d3=||do
 end
 
 map200_npc2=||do
-	if gameState.mapFlag164 then goto ::_0b45e1:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b45e1:: end
 	dialog"You like art?\nNo?! Philistines!"
 end
 
@@ -45720,7 +45839,7 @@ map200_npc3=||do
 end
 
 map198_npc7=||do
-	if gameState.mapFlag164 then goto ::_0b45fd:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b45fd:: end
 	dialog"Once in a while one of the idiots from Zozo'll wander down here, lookin' for an easy mark. Watch your wallet!"
 end
 
@@ -45905,7 +46024,7 @@ map209_touch8=||do
 map209_touch8:
 	if gameState.mapFlag595 then return end
 	if not gameState.mapFlag435 then return end
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	if gameState.mapFlag579 then return end
 	if gameState.mapFlag607 then goto ::_0b479a:: end
 	if not gameState.mapFlag374 then return end
@@ -45929,7 +46048,7 @@ map209_touch0=||do
 map209_touch0:
 	if not gameState.mapFlag432 or not gameState.mapFlag436 then return end
 	if gameState.mapFlag594 then return end
-	if not gameState.mapFlag164 then goto ::_0b482c:: end
+	if not gameState.mapFlag164_inWoR then goto ::_0b482c:: end
 	if gameState.mapFlag607 then goto ::_0b47ce:: end
 	if not gameState.mapFlag374 then goto ::_0b482c:: end
 
@@ -45959,7 +46078,7 @@ map209_touch1:
 	if not gameState.mapFlag432 or not gameState.mapFlag436 then return end
 	if gameState.mapFlag595 then goto ::_0b4838:: end
 	if gameState.mapFlag342 then goto ::_0b4838:: end
-	if not gameState.mapFlag164 then goto ::_0b4838:: end
+	if not gameState.mapFlag164_inWoR then goto ::_0b4838:: end
 	if gameState.mapFlag607 then goto ::_0b481a:: end
 	if not gameState.mapFlag374 then goto ::_0b4838:: end
 
@@ -46092,7 +46211,7 @@ _0b4928:
 
 map209_touch9=||do
 map209_touch9:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	if gameState.mapFlag595 then return end
 	if not gameState.mapFlag432 or not gameState.mapFlag436 then return end
 	if gameState.mapFlag593 then goto ::_0b4956:: end
@@ -46369,7 +46488,7 @@ _0b4b4b:
 map209_touch7=||do
 map209_touch7:
 	if not gameState.mapFlag432 or not gameState.mapFlag436 then return end
-	if gameState.mapFlag164 then goto ::_0b4b62:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b4b62:: end
 	dialog("\n   Looks awfully familiar...", {bottomOfScreen=true})
 end
 
@@ -46381,7 +46500,7 @@ _0b4b62:
 	return
 
 _0b4b74:
-	if not gameState.mapFlag164 then goto ::_0b4b82:: end
+	if not gameState.mapFlag164_inWoR then goto ::_0b4b82:: end
 	playSound(27)
 	dialog("\n[20][RELM]Received the\n[20][EDGAR]\"Emperor's Letter.\"\n[CLEAR]\n\nThe letter reads as follows:\n[CLEAR]\n\nThe treasure is hidden where the mountains form a star...", {bottomOfScreen=true})
 	gameState.mapFlag474 = true
@@ -46819,7 +46938,7 @@ _0b4ec3:
 	return
 
 _0b4ecc:
-	if gameState.mapFlag164 then goto ::_0b55b0:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b55b0:: end
 	if math.random() < .5 then goto ::_0b501d:: end
 	objScript{obj=npc[4], block=true, cb=|obj|do
 	    obj:look(1)
@@ -49617,7 +49736,7 @@ end
 
 map209_start=||do
 map209_start:
-	if gameState.mapFlag164 then goto ::_0b5f05:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b5f05:: end
 	if gameState.mapFlag438 then goto ::_0b5eff:: end
 	objScript{obj=npc[0], cb=|obj|do
 	    obj.dir = 1 obj:walkForward(1)
@@ -49686,7 +49805,7 @@ end
 map116_touch2=||do
 map116_touch2:
 	if gameState.mapFlag432 then return end
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	objScript{obj=party[0], block=true, cb=|obj|do
 	    obj:look(2)
 	end}
@@ -51293,7 +51412,7 @@ _0b6824:
 
 map116_npc0=||do
 map116_npc0:
-	if gameState.mapFlag164 then goto ::_0b645b:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b645b:: end
 	setControlFlag(0xe2)
 	if gameState.mapFlag416 then goto ::_0b689c:: end
 	setControlFlag(0xe2)
@@ -51417,7 +51536,7 @@ map116_touch0:
 	if not gameState.mapFlag432 or not gameState.mapFlag436 then return end
 	setControlFlag(0xe2)
 	if not gameState.mapFlag421 and not gameState.mapFlag419 then goto ::_0b6902:: end
-	if gameState.mapFlag164 then goto ::_0b6902:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b6902:: end
 	if gameState.mapFlag34 then goto ::_0b6902:: end
 	_0b6902()
 	objScript{obj=npc[0], block=true, cb=|obj|do
@@ -53132,7 +53251,7 @@ map340_npc12=||do
 map340_npc12:
 	if gameState.mapFlag376 then goto ::_0b7850:: end
 	dialog("I am Gungho.\nWarrior extraordinaire from the town of Thamasa.", {bottomOfScreen=true})
-	if gameState.mapFlag164 then goto ::_0b77da:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b77da:: end
 	dialog("First time I've been back in a while, and the village looks trashed.\nWhat on earth happened?", {bottomOfScreen=true})
 
 _0b77da:
@@ -54758,7 +54877,7 @@ _0b8294:
 _0b82b1:
 	setControlFlag(0xde)
 	update character objects
-	if gameState.mapFlag218 or not gameState.mapFlag164 or not gameState.mapFlag418 then goto ::_0b8294:: end
+	if gameState.mapFlag218 or not gameState.mapFlag164_inWoR or not gameState.mapFlag418 then goto ::_0b8294:: end
 	_0ac5c1()
 	if not gameState.mapFlag419 then goto ::_0b8294:: end
 	objScript{obj=party[0], block=true, cb=|obj|do
@@ -57014,7 +57133,7 @@ end
 
 map153_touch6=||do
 map153_touch6:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=143, dir=2, pos={0x30, 0x09}, vehicle=0, enableEapEvent=true}
 end
 
@@ -59734,7 +59853,7 @@ map133_touch5:
 end
 
 map153_touch5=||do
-	if gameState.mapFlag164 or gameState.mapFlag437 then return end
+	if gameState.mapFlag164_inWoR or gameState.mapFlag437 then return end
 	gameState.mapFlag437 = true
 	continueSong()
 end
@@ -59793,7 +59912,7 @@ map146_start=||do
 	_0bb90e()
 	_0bb922()
 	_0bb936()
-	if gameState.mapFlag164 then goto ::_0b6a55:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b6a55:: end
 end
 
 map149_start=||do
@@ -59805,10 +59924,10 @@ end
 
 map153_start=||do
 map153_start:
-	if gameState.mapFlag164 then goto ::_0b6a55:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b6a55:: end
 	setMapLayer{layer=1, x=20, y=6, w=2, h=2, data={113, 114, 24, 25}, refresh=true}
 	_0ba5d6()
-	if gameState.mapFlag164 then goto ::map320_start:: end
+	if gameState.mapFlag164_inWoR then goto ::map320_start:: end
 end
 
 _0ba5d6:
@@ -60078,7 +60197,7 @@ _0ba7fd:
 
 map146_touch2=||do
 map146_touch2:
-	if gameState.mapFlag164 then goto ::_0b93bf:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b93bf:: end
 	setMap{mapIndex=141, dir=2, pos={0x26, 0x09}, vehicle=0}
 end
 
@@ -62593,7 +62712,7 @@ _0bb9b7:
 	return
 
 map146_touch8=||do
-	if gameState.mapFlag164 or not gameState.mapFlag436 or not gameState.mapFlag435 then return end
+	if gameState.mapFlag164_inWoR or not gameState.mapFlag436 or not gameState.mapFlag435 then return end
 	dialog"Something's written here!\n[CLEAR]\nWhat? What? [PAUSE]\n[CLEAR]\nTo stop the train, shut the first and third pressure valves, and operate the switch outside, near the smoke stack."
 end
 map146_touch6=map146_touch8
@@ -64919,7 +65038,7 @@ end
 map168_touch0=map168_touch1
 
 map332_touch1=||do
-	if gameState.mapFlag164 then goto ::_0bc887:: end
+	if gameState.mapFlag164_inWoR then goto ::_0bc887:: end
 	setMap{mapIndex=323, dir=0, pos={0x2c, 0x1c}, vehicle=0, enableEapEvent=true}
 end
 map332_touch0=map332_touch1
@@ -64929,7 +65048,7 @@ _0bc887:
 	return
 
 _0bc88e:
-	if gameState.mapFlag164 then return end
+	if gameState.mapFlag164_inWoR then return end
 	if not gameState.mapFlag158 then return end
 	for i=1,7 do
 		changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -66231,7 +66350,7 @@ _0bd308:
 
 map345_touch0=||do
 map345_touch0:
-	if gameState.mapFlag164 then goto ::_0bd328:: end
+	if gameState.mapFlag164_inWoR then goto ::_0bd328:: end
 	if gameState.mapFlag156 then goto ::_0bd32f:: end
 	if not gameState.mapFlag153 then return end
 	setMap{mapIndex=341, dir=2, pos={0x0e, 0x27}, vehicle=0, enableEapEvent=true}
@@ -66247,7 +66366,7 @@ _0bd32f:
 
 map345_touch1=||do
 map345_touch1:
-	if gameState.mapFlag164 then goto ::_0bd34f:: end
+	if gameState.mapFlag164_inWoR then goto ::_0bd34f:: end
 	if gameState.mapFlag156 then goto ::_0bd356:: end
 	if not gameState.mapFlag153 then return end
 	setMap{mapIndex=341, dir=2, pos={0x14, 0x27}, vehicle=0, enableEapEvent=true}
@@ -66263,7 +66382,7 @@ _0bd356:
 
 map346_touch0=||do
 map346_touch0:
-	if gameState.mapFlag164 then goto ::_0bd376:: end
+	if gameState.mapFlag164_inWoR then goto ::_0bd376:: end
 	if gameState.mapFlag156 then goto ::_0bd37d:: end
 	if not gameState.mapFlag153 then return end
 	setMap{mapIndex=341, dir=2, pos={0x0c, 0x15}, vehicle=0, enableEapEvent=true}
@@ -66279,7 +66398,7 @@ _0bd37d:
 
 map347_touch0=||do
 map347_touch0:
-	if gameState.mapFlag164 then goto ::_0bd39d:: end
+	if gameState.mapFlag164_inWoR then goto ::_0bd39d:: end
 	if gameState.mapFlag156 then goto ::_0bd3a4:: end
 	if not gameState.mapFlag153 then return end
 	setMap{mapIndex=341, dir=2, pos={0x1a, 0x27}, vehicle=0, enableEapEvent=true}
@@ -66295,7 +66414,7 @@ _0bd3a4:
 
 map348_touch0=||do
 map348_touch0:
-	if gameState.mapFlag164 then goto ::_0bd3c4:: end
+	if gameState.mapFlag164_inWoR then goto ::_0bd3c4:: end
 	if gameState.mapFlag156 then goto ::_0bd3cb:: end
 	if not gameState.mapFlag153 then return end
 	setMap{mapIndex=341, dir=2, pos={0x10, 0x09}, vehicle=0, enableEapEvent=true}
@@ -66310,7 +66429,7 @@ _0bd3cb:
 	return
 
 _0bd3d2:
-	if gameState.mapFlag164 then goto ::_0bd3e5:: end
+	if gameState.mapFlag164_inWoR then goto ::_0bd3e5:: end
 	if gameState.mapFlag156 then goto ::_0bd3ec:: end
 	setMap{mapIndex=341, dir=2, pos={0x1d, 0x0f}, vehicle=0, enableEapEvent=true}
 	return
@@ -66325,7 +66444,7 @@ _0bd3ec:
 
 map350_touch0=||do
 map350_touch0:
-	if gameState.mapFlag164 then goto ::_0bd40c:: end
+	if gameState.mapFlag164_inWoR then goto ::_0bd40c:: end
 	if gameState.mapFlag156 then goto ::_0bd413:: end
 	if not gameState.mapFlag153 then return end
 	setMap{mapIndex=341, dir=2, pos={0x28, 0x20}, vehicle=0, enableEapEvent=true}
@@ -66404,7 +66523,7 @@ _0bd51e:
 	return
 
 _0bd65f:
-	if gameState.mapFlag164 then goto ::_0bd68b:: end
+	if gameState.mapFlag164_inWoR then goto ::_0bd68b:: end
 	if gameState.mapFlag156 then goto ::_0bd688:: end
 	if gameState.mapFlag394 then goto ::_0bd685:: end
 	if gameState.mapFlag459 then goto ::_0bd682:: end
@@ -66473,21 +66592,21 @@ end
 
 map345_npc0=||do
 map345_npc0:
-	if gameState.mapFlag164 then goto ::_0b7552:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b7552:: end
 	if not gameState.mapFlag125 then return _0bd801() end
 	openShopMenu(33)
 end
 
 map345_npc1=||do
 map345_npc1:
-	if gameState.mapFlag164 then goto ::_0b7555:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b7555:: end
 	if not gameState.mapFlag125 then return _0bd801() end
 	openShopMenu(34)
 end
 
 map347_npc0=||do
 map347_npc0:
-	if gameState.mapFlag164 then goto ::_0b7558:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b7558:: end
 	if not gameState.mapFlag125 then return _0bd801() end
 	openShopMenu(35)
 end
@@ -66534,7 +66653,7 @@ _0bd774:
 
 map350_npc0=||do
 map350_npc0:
-	if gameState.mapFlag164 then goto ::_0b755b:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b755b:: end
 	if not gameState.mapFlag125 then return _0bd801() end
 	openShopMenu(45)
 end
@@ -73097,7 +73216,7 @@ map344_start=||do
 	setMapLayer{layer=1, x=50, y=18, w=2, h=7, data={2, 2, 2, 2, 2, 2, 61, 61, 240, 240, 240, 59, 240, 240}}
 	setMapLayer{layer=2, x=50, y=18, w=2, h=7, data={207, 174, 159, 190, 201, 205, 153, 157, 169, 173, 185, 189, 201, 201}}
 	refreshMapLayerChanges()
-	if gameState.mapFlag164 then return end
+	if gameState.mapFlag164_inWoR then return end
 	playSong(29)
 end
 map340_start=map344_start
@@ -74707,25 +74826,25 @@ end
 map340_touch0=map344_touch0
 
 map344_npc2=||do
-	if gameState.mapFlag164 then goto ::_0b7d83:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b7d83:: end
 	dialog"Curse the Empire...Curse Kefka!"
 end
 map340_npc9=map344_npc2
 
 map344_npc3=||do
-	if gameState.mapFlag164 then goto ::_0b7562:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b7562:: end
 	dialog"It hurts..."
 end
 map340_npc10=map344_npc3
 
 map344_npc4=||do
-	if gameState.mapFlag164 then goto ::_0b7566:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b7566:: end
 	dialog"The Espers...are they all...?"
 end
 map340_npc11=map344_npc4
 
 map348_npc1=||do
-	if gameState.mapFlag164 then goto ::_0b756a:: end
+	if gameState.mapFlag164_inWoR then goto ::_0b756a:: end
 	dialog"MAYOR: I can only take some comfort in the fact that there were so few casualties."
 end
 
@@ -80560,7 +80679,7 @@ _0c3188:
 	gameState.mapFlag496 = true
 end
 
-_0c3297:
+_0c3297=||do
 	for i=1,3 do
 		changeBackgroundPalette{func=0, color=4, intensity=3, 7, 7}
 	end--for
@@ -80573,9 +80692,9 @@ _0c3297:
 		changeBackgroundPalette{func=0, color=4, intensity=3, 6, 6}
 		changeBackgroundPalette{func=0, color=4, intensity=3, 5, 5}
 	end--for
-	return
+end
 
-_0c32b9:
+_0c32b9=||do
 	for i=1,3 do
 		changeBackgroundPalette{func=2, color=4, intensity=3, 7, 7}
 	end--for
@@ -80588,9 +80707,9 @@ _0c32b9:
 		changeBackgroundPalette{func=2, color=4, intensity=3, 6, 6}
 		changeBackgroundPalette{func=2, color=4, intensity=3, 5, 5}
 	end--for
-	return
+end
 
-_0c32db:
+_0c32db=||do
 	for i=1,3 do
 		changeBackgroundPalette{func=0, color=4, intensity=3, 7, 7}
 		sleep(1/2)
@@ -80606,45 +80725,45 @@ _0c32db:
 		changeBackgroundPalette{func=0, color=4, intensity=3, 5, 5}
 		sleep(1/2)
 	end--for
-	return
+end
 
 map195_npc14=||do
 	dialog"Have you heard of something called the Exp. Egg?\nHuh? Have ya?\n[CLEAR]\nLong ago it was buried in a tomb to the west."
 end
 
 map15_npc1=||do
-map15_npc1:
-	if gameState.mapFlag308 then goto ::_0c330f:: end
-	_0cd2e4()
-	sleep(1/2)
+	if not gameState.mapFlag308 then
+		_0cd2e4()
+		sleep(1/2)
+	end
 
-_0c330f:
-	if not gameState.mapFlag164 then goto ::_0c3332:: end
-	dialog"The Chocobo is the noblest of creatures!"
-	sleep(1/4)
-	playSound(106)
-	objScript{obj=npc[1], cb=|obj|do
-	    changeLayerPriority(2)
-	    obj:jumpHigh()
-	    obj:look(0)
-	    sleep(1 * 4 / 60)
-	    obj:look(3)
-	    sleep(1 * 4 / 60)
-	    obj:look(2)
-	    sleep(1 * 4 / 60)
-	    obj:look(1)
-	    sleep(6 * 4 / 60)
-	    changeLayerPriority(0)
-	end}
-	waitFor(npc[1])
-	sleep(1/2)
+	if gameState.mapFlag164_inWoR then
+		dialog"The Chocobo is the noblest of creatures!"
+		sleep(1/4)
+		playSound(106)
+		objScript{obj=npc[1], cb=|obj|do
+			changeLayerPriority(2)
+			obj:jumpHigh()
+			obj:look(0)
+			sleep(1 * 4 / 60)
+			obj:look(3)
+			sleep(1 * 4 / 60)
+			obj:look(2)
+			sleep(1 * 4 / 60)
+			obj:look(1)
+			sleep(6 * 4 / 60)
+			changeLayerPriority(0)
+		end}
+		waitFor(npc[1])
+		sleep(1/2)
+	end
 
-_0c3332:
-	dialog("Chocobo ride, 100 GP!\nHow about it?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-	callForDialogChoice(_0c333d, ||do end)
-end
+	if prompt{
+		"Chocobo ride, 100 GP!\nHow about it?",
+		{"Yes", "No"},
+		bottomOfScreen = true,
+	} ~= 'Yes' then return end
 
-_0c333d:
 	takeGP(100)
 	if gameState.mapFlag446 then return NotEnoughGP() end
 	objScript{obj=party[0], block=true, cb=|obj|do
@@ -80652,15 +80771,13 @@ _0c333d:
 	    obj.dir = 1 obj:walkForward(1)
 	    obj.dir = 2 obj:walkForward(3)
 	end}
-	if not gameState.mapFlag164 then goto ::_0c335f:: end
-	setMap{mapIndex=16, dir=2, pos={0x08, 0x08}, vehicle=0}
-	if not gameState.mapFlag559 then goto ::_0c3365:: end
-	return
+	if not gameState.mapFlag164_inWoR then
+		setMap{mapIndex=14, dir=2, pos={0x08, 0x08}, vehicle=0}
+	else
+		setMap{mapIndex=16, dir=2, pos={0x08, 0x08}, vehicle=0}
+		if gameState.mapFlag559 then return end
+	end
 
-_0c335f:
-	setMap{mapIndex=14, dir=2, pos={0x08, 0x08}, vehicle=0}
-
-_0c3365:
 	change object #49 to vehicle #1, show rider
 	fadeIn()
 	objScript{obj=party[0], block=true, cb=|obj|do
@@ -80687,6 +80804,7 @@ _0c3365:
 	userControl = true
 	setMap{mapIndex=511, zLevel=1, dir=2, pos={0x00, 0x00}, vehicle=2}
 	endScript()
+end
 
 map15_npc2=||do
 	playSound(217)
@@ -80694,31 +80812,11 @@ map15_npc2=||do
 end
 
 map15_touch2=||do
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=16, dir=2, pos={0x08, 0x09}, vehicle=0}
 end
 map15_touch0=map15_touch2
 map15_touch1=map15_touch2
-
-map104_npc0=||do
-	if gameState.mapFlag164 then goto ::_0c33a6:: end
-	dialog"This is a classroom for the beginner. Here we answer your questions about the world.\nThink of us as your advisors..."
-end
-
-_0c33a6=||do
-	dialog"Welcome to this classroom.\nWe'll be here for you even if the world should crumble."
-end
-
-map104_npc1=||do
-	dialog"This is water from a recovery spring. It'll restore your HP and MP. Such springs are located throughout the world."
-end
-
-map104_npc2=||do
-	flashScreenColor(128)
-	playSound(233)
-	_0ce499()
-	userControl = true
-end
 
 map20_npc26=||do
 	_0aca8d()
@@ -80743,145 +80841,6 @@ map20_npc26=||do
 	npc[26].visible = false
 	gameState.mapFlag1698 = false
 	userControl = true
-end
-
-map107_npc1=||do
-	dialog"This is a Save Point."
-	dialog"At Save Points you can use a \"Sleeping Bag\" or \"Tent\", and also save a game.\n[CLEAR]\nIf you should perish, you'll automatically be able to play from your last save.\n[CLEAR]\nThough any GP, treasures, etc. you found will have to be found again, your Level and Exp. data will be retained.\n[CLEAR]\nYou can save a game anywhere on the world map."
-end
-
-map107_npc2=||do
-	dialog"Valuables are often hidden in pots such as this one."
-end
-
-map107_npc3=||do
-	dialog"Use curative items to restore your HP. Staying at an Inn will revive your party in full."
-end
-
-map107_npc4=||do
-	dialog"Ha!\nSometimes monsters lurk inside of treasure chests!"
-end
-
-map107_npc5=||do
-	dialog"Heard about Relics?"
-	dialog"Relics give your party members a variety of abilities.\nFor example.\n[CLEAR]\n\"Sprint Shoes\" double your speed.\n\"True Knight\" lets you shield others during battle.\n[CLEAR]\n\"Dragoon Boots\" add the \"Jump\" command to your battle list.\n[CLEAR]\n\"Gauntlet\" allows you to hold a sword with both hands.\nUse the Main Menu to equip up to 2 relics per person."
-end
-
-map107_npc6=||do
-	dialog"Choose with the A Button. Cancel a choice with the B Button. View the Main Menu with the X Button."
-end
-
-map107_npc7=||do
-	dialog"When buying armor and weapons you'll see some symbols next to your characters:\n[CLEAR]\nTriangles pointing up indicate increasing battle power.\n[CLEAR]\nTriangles pointing down indicate decreasing battle power.\n[CLEAR]\n\"=\" indicates no change in battle power.\n[CLEAR]\n\"E\" means the item is already equipped on that character.\n[CLEAR]\nA symbol under a character means that person is now in your party."
-end
-
-map104_npc5=||do
-	dialog"If you select the \"Wait\" Battle Mode from the Config Menu...\n[CLEAR]\nYou can take all the time you need to select spells or items without being attacked."
-end
-
-map106_npc0=||do
-	dialog"Run from some battles by pressing (and holding) both the L and R Buttons."
-end
-
-map106_npc1=||do
-	dialog"A full meter in the lower right means that character will be next to accept battle commands.\n[CLEAR]\nPress the X or Y button to pass that character's battle opportunity to the next character."
-end
-
-map106_npc2=||do
-	dialog"When selecting a spell, press the L or R Button to select multiple targets."
-end
-
-map106_npc3=||do
-	dialog"During a battle, press left or right on the control pad to select \"Row\" or \"Defense.\"\n[CLEAR]\n\"Defense\" cuts received damage in half, and works until your next command input."
-end
-
-map106_npc4=||do
-	dialog"Damage is more severe when caught in a pincer attack!\nUse care when running!"
-end
-
-map106_npc5=||do
-	dialog"White numerals appearing during battle are damage points. Green numerals are recovery points."
-end
-
-map106_npc6=||do
-	dialog"In the back row, damage and attack power are halved.\n[CLEAR]\nChange rows using the Main Menu: press left on the Control Pad, then press the A Button."
-end
-
-map106_npc7=||do
-	dialog"Color changes indicate changes in status."
-	dialog("Blue = Rflect\n\nSpells are reflected. [17][CELES][18]", {dontWait=true,showTextOnly=true,bottomOfScreen=true})
-	for i=1,32 do
-		changeSpritePalette{func=0, color=1, intensity=3, 1, 1}
-		changeSpritePalette{func=0, color=1, intensity=3, 17, 17}
-		changeSpritePalette{func=0, color=1, intensity=3, 33, 33}
-		changeSpritePalette{func=0, color=1, intensity=3, 49, 49}
-		changeSpritePalette{func=0, color=1, intensity=3, 65, 65}
-		changeSpritePalette{func=0, color=1, intensity=3, 81, 81}
-	end--for
-	_0c34f3()
-	dialog("Yellow = \"Safe\"\n\nDefense up! [17][CELES][18]", {dontWait=true,showTextOnly=true,bottomOfScreen=true})
-	for i=1,32 do
-		changeSpritePalette{func=0, color=6, intensity=3, 1, 1}
-		changeSpritePalette{func=0, color=6, intensity=3, 17, 17}
-		changeSpritePalette{func=0, color=6, intensity=3, 33, 33}
-		changeSpritePalette{func=0, color=6, intensity=3, 49, 49}
-		changeSpritePalette{func=0, color=6, intensity=3, 65, 65}
-		changeSpritePalette{func=0, color=6, intensity=3, 81, 81}
-	end--for
-	_0c34f3()
-	dialog("Green = \"Shell\"\n\nMagic defense up! [17][CELES][18]", {dontWait=true,showTextOnly=true,bottomOfScreen=true})
-	for i=1,32 do
-		changeSpritePalette{func=0, color=2, intensity=3, 1, 1}
-		changeSpritePalette{func=0, color=2, intensity=3, 17, 17}
-		changeSpritePalette{func=0, color=2, intensity=3, 33, 33}
-		changeSpritePalette{func=0, color=2, intensity=3, 49, 49}
-		changeSpritePalette{func=0, color=2, intensity=3, 65, 65}
-		changeSpritePalette{func=0, color=2, intensity=3, 81, 81}
-	end--for
-	_0c34f3()
-	dialog("Red = \"Haste\"\n\nSpeed up! [17][CELES][18]", {dontWait=true,showTextOnly=true,bottomOfScreen=true})
-	for i=1,32 do
-		changeSpritePalette{func=0, color=4, intensity=3, 1, 1}
-		changeSpritePalette{func=0, color=4, intensity=3, 17, 17}
-		changeSpritePalette{func=0, color=4, intensity=3, 33, 33}
-		changeSpritePalette{func=0, color=4, intensity=3, 49, 49}
-		changeSpritePalette{func=0, color=4, intensity=3, 65, 65}
-		changeSpritePalette{func=0, color=4, intensity=3, 81, 81}
-	end--for
-	_0c34f3()
-	dialog("White = \"Slow\"\n\nSpeed way down! [17][CELES][18]", {dontWait=true,showTextOnly=true,bottomOfScreen=true})
-	for i=1,32 do
-		changeSpritePalette{func=0, color=7, intensity=3, 1, 1}
-		changeSpritePalette{func=0, color=7, intensity=3, 17, 17}
-		changeSpritePalette{func=0, color=7, intensity=3, 33, 33}
-		changeSpritePalette{func=0, color=7, intensity=3, 49, 49}
-		changeSpritePalette{func=0, color=7, intensity=3, 65, 65}
-		changeSpritePalette{func=0, color=7, intensity=3, 81, 81}
-	end--for
-	_0c34f3()
-	dialog("Pink = \"Stop\"\n\nTime stops! [17][CELES][18]", {dontWait=true,showTextOnly=true,bottomOfScreen=true})
-	for i=1,32 do
-		changeSpritePalette{func=0, color=5, intensity=3, 1, 1}
-		changeSpritePalette{func=0, color=5, intensity=3, 17, 17}
-		changeSpritePalette{func=0, color=5, intensity=3, 33, 33}
-		changeSpritePalette{func=0, color=5, intensity=3, 49, 49}
-		changeSpritePalette{func=0, color=5, intensity=3, 65, 65}
-		changeSpritePalette{func=0, color=5, intensity=3, 81, 81}
-	end--for
-	_0c34f3()
-end
-
-_0c34f3:
-	changeSpritePalette{func=3, color=7, intensity=3, 1, 1}
-	changeSpritePalette{func=3, color=7, intensity=3, 17, 17}
-	changeSpritePalette{func=3, color=7, intensity=3, 33, 33}
-	changeSpritePalette{func=3, color=7, intensity=3, 49, 49}
-	changeSpritePalette{func=3, color=7, intensity=3, 65, 65}
-	changeSpritePalette{func=3, color=7, intensity=3, 81, 81}
-	return
-
-map106_start=||do
-	changeMapPalette(14, 1)
 end
 
 map189_npc8=||do
@@ -81063,70 +81022,24 @@ _0c3664:
 	characters[12]:removeEquipment()
 	sleep(1/2)
 	userControl = true
-	return
-
-map105_npc0=||do
-	dialog{
-		"Need status info?\n[PROMPT] Yes\n[PROMPT] No",
-		options={_0c3682, ||do end},
-	}
 end
 
-_0c3682=||do
-	dialog"\"Clear\"\nEnemy can't strike you, but you're an easy target for spells.\n[CLEAR]\nYou'll revert to normal if a spell hits you.\n[CLEAR]\n\"Imp\"\nLose use of spells and commands.\n[CLEAR]\n\"Zombie\"\nHP drops to 0, and you attack party members. Use \"Revivify\" to reverse.\n[CLEAR]\nFor \"Muddled\" and \"Psyche\"\nYou'll revert to normal when struck by a weapon."
-end
+MagiciteGhost=||do
+	dialog"Seems you have a piece of Magicite."
+	if prompt{
+		"Want to learn more about Espers?",
+		{'Yes', 'No'},
+	} ~= 'Yes' then return end
 
-map105_npc1=||do
-	dialog"Use a curative spell or item on an undead creature for maximum damage."
+	dialog"To use an Esper it must be equipped. Choose \"Skills\" from the menu, then select \"Espers.\""
+	dialog"During battle, select Magic, and press up on the Control Pad. Press the A Button to use the Esper."
+	dialog"Remember, an Esper can only be used once per battle."
+	dialog"\n[20][STRAGO]Learning Magic"
+	dialog"Learn new spells by equipping Espers. Switch Espers to learn different sets of spells."
+	dialog"The higher the \"Learning Speed\" the faster a spell is learned."
+	dialog"When equipped, some Espers will raise qualities (Strength, HP, MP etc.) to their maximum limits at the next \"level up.\""
 end
-
-map105_npc2=||do
-	dialog"\"Life 3\"\nAutomatically brought back even if status is affected.\n[CLEAR]\n\"Regen\"\nHP gradually come back."
-end
-
-map105_npc3=||do
-	dialog"3-way attack indicates a fire, ice and lightning attack."
-end
-
-map105_npc4=||do
-	dialog"\"Rflect\" spells will fade over time, and can't block certain magic attacks."
-end
-
-map105_npc5=||do
-	dialog"\"Runic\"\nTurns many magic attacks into MP! Can be used repeatedly.\n[CLEAR]\n\"Morph\"\nIncreases Attack and Magic power. Duration increases with battles fought.\n[CLEAR]\n\"Dance\" and \"Rage\"\nOnce selected, will continue until the battle is over."
-end
-
-map105_npc6=||do
-	dialog"When multiple images of your characters flash on the screen, weapons won't touch you."
-end
-
-map104_npc3=||do
-	dialog"Might want to go out and get some experience in the world before coming in here!"
-end
-
-map105_npc7=||do
-	dialog"Near-fatal status can result in special hidden skills. See what happens if you select command \"Fight\"..."
-end
-
-map221_npc18=||do
-	dialog{
-		"Seems you have a piece of Magicite.\n[CLEAR]\nWant to learn more about Espers?\n[PROMPT] Yes\n[PROMPT] No",
-		options={_0c36b1, ||do end},
-	}
-end
-map104_npc4=map221_npc18
-
-_0c36b1=||do
-	dialog"To use an Esper it must be equipped. Choose \"Skills\" from the menu, then select \"Espers.\"\n[CLEAR]\nDuring battle, select Magic, and press up on the Control Pad. Press the A Button to use the Esper.\n[CLEAR]\nRemember, an Esper can only be used once per battle.\n[CLEAR]\n\n[20][STRAGO]Learning Magic\n[CLEAR]\nLearn new spells by equipping Espers. Switch Espers to learn different sets of spells.\n[CLEAR]\nThe higher the \"Learning Speed\" the faster a spell is learned.\n[CLEAR]\nWhen equipped, some Espers will raise qualities (Strength, HP, MP etc.) to their maximum limits at the next \"level up.\""
-end
-
-map105_npc8=||do
-	dialog"Each SwdTech sword has its own unique name.\n[CLEAR]\nYou'll gain more SwdTech skills over time."
-end
-
-map105_npc9=||do
-	dialog"\"About Rflect\"\n\"Rflect\" doesn't block spells that have been \"Rflected\" off others.\n[CLEAR]\nEnemy protected by Rflect?\nTry bouncing an attack off a Rflect-protected individual in your party!"
-end
+map221_npc18=MagiciteGhost
 
 map33_start=||do
 	gameState.mapFlag672 = true
@@ -81394,79 +81307,73 @@ end
 
 map24_touch0=||do
 map24_touch0:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=32, dir=2, pos={0x20, 0x20}, vehicle=0, enableEapEvent=true}
 end
 
 map25_touch0=||do
 map25_touch0:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=32, dir=2, pos={0x2e, 0x0c}, vehicle=0, enableEapEvent=true}
 end
 
 map25_touch1=||do
 map25_touch1:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=32, dir=2, pos={0x2b, 0x0d}, vehicle=0, enableEapEvent=true}
 end
 
 map26_touch0=||do
 map26_touch0:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=32, dir=2, pos={0x29, 0x18}, vehicle=0, enableEapEvent=true}
 end
 
 map27_touch0=||do
 map27_touch0:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=32, dir=2, pos={0x1d, 0x1b}, vehicle=0, enableEapEvent=true}
 end
 
 map28_touch0=||do
 map28_touch0:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=32, dir=2, pos={0x29, 0x26}, vehicle=0, enableEapEvent=true}
 end
 
 map30_touch2=||do
 map30_touch2:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=32, dir=2, pos={0x12, 0x18}, vehicle=0, enableEapEvent=true}
 end
 
 map30_touch3=||do
 map30_touch3:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=32, dir=2, pos={0x31, 0x0e}, vehicle=0, enableEapEvent=true}
 end
 
 map30_touch4=||do
 map30_touch4:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=32, dir=2, pos={0x35, 0x08}, vehicle=0, enableEapEvent=true}
 end
 
 map30_touch5=||do
 map30_touch5:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=32, dir=2, pos={0x34, 0x27}, vehicle=0, enableEapEvent=true}
-end
-
-map104_touch0=||do
-map104_touch0:
-	if not gameState.mapFlag164 then return end
-	setMap{mapIndex=32, dir=2, pos={0x21, 0x38}, vehicle=0, enableEapEvent=true}
 end
 
 map30_touch6=||do
 map30_touch6:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=32, dir=2, pos={0x20, 0x12}, vehicle=0, enableEapEvent=true}
 end
 
 map30_start=||do
 	if gameState.mapFlag460 then return end
-	if gameState.mapFlag164 then
+	if gameState.mapFlag164_inWoR then
 		playSong(79)
 	else
 		playSong(23)
@@ -85145,7 +85052,7 @@ end
 
 map162_touch0=||do
 map162_touch0:
-	if gameState.mapFlag164 then goto ::_0c508f:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c508f:: end
 	setMap{mapIndex=157, dir=2, pos={0x0d, 0x0c}, vehicle=0, enableEapEvent=true}
 end
 
@@ -85156,7 +85063,7 @@ _0c508f:
 
 map163_touch0=||do
 map163_touch0:
-	if gameState.mapFlag164 then goto ::_0c50a7:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c50a7:: end
 	setMap{mapIndex=157, dir=2, pos={0x10, 0x12}, vehicle=0, enableEapEvent=true}
 end
 
@@ -85167,7 +85074,7 @@ _0c50a7:
 
 map165_touch0=||do
 map165_touch0:
-	if gameState.mapFlag164 then goto ::_0c50bf:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c50bf:: end
 	setMap{mapIndex=157, dir=2, pos={0x06, 0x16}, vehicle=0, enableEapEvent=true}
 end
 
@@ -85190,7 +85097,7 @@ map150_start=map154_start
 
 map165_start=||do
 	map163_start()
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMapLayer{layer=1, x=10, y=43, w=3, h=3, data={7, 160, 160, 23, 176, 176, 211, 224, 224}}
 	setMapLayer{layer=2, x=10, y=42, w=3, h=4, data={196, 186, 186, 188, 186, 186, 188, 68, 68, 68, 68, 68}}
 	refreshMapLayerChanges()
@@ -85202,7 +85109,7 @@ end
 
 map163_start=||do
 	if gameState.mapFlag460 then return end
-	if not gameState.mapFlag164 then
+	if not gameState.mapFlag164_inWoR then
 		playSong(42)
 	end
 	if not gameState.mapFlag191 then
@@ -86607,7 +86514,7 @@ end
 
 map307_touch0=||do
 map307_touch0:
-	if gameState.mapFlag164 then goto ::_0c5c16:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c5c16:: end
 	setMap{mapIndex=306, dir=2, pos={0x15, 0x17}, vehicle=0, enableEapEvent=true}
 end
 
@@ -86617,7 +86524,7 @@ _0c5c16:
 
 map308_touch0=||do
 map308_touch0:
-	if gameState.mapFlag164 then goto ::_0c5c2a:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c5c2a:: end
 	setMap{mapIndex=306, dir=2, pos={0x1c, 0x14}, vehicle=0, enableEapEvent=true}
 end
 
@@ -86627,7 +86534,7 @@ _0c5c2a:
 
 map309_touch0=||do
 map309_touch0:
-	if gameState.mapFlag164 then goto ::_0c5c3e:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c5c3e:: end
 	setMap{mapIndex=306, dir=2, pos={0x06, 0x18}, vehicle=0, enableEapEvent=true}
 end
 
@@ -86637,7 +86544,7 @@ _0c5c3e:
 
 map310_touch0=||do
 map310_touch0:
-	if gameState.mapFlag164 then goto ::_0c5c52:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c5c52:: end
 	setMap{mapIndex=306, dir=2, pos={0x08, 0x13}, vehicle=0, enableEapEvent=true}
 end
 
@@ -86647,7 +86554,7 @@ _0c5c52:
 
 map311_touch0=||do
 map311_touch0:
-	if gameState.mapFlag164 then goto ::_0c5c66:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c5c66:: end
 	setMap{mapIndex=306, dir=2, pos={0x10, 0x09}, vehicle=0, enableEapEvent=true}
 end
 
@@ -86657,7 +86564,7 @@ _0c5c66:
 
 map312_touch0=||do
 map312_touch0:
-	if gameState.mapFlag164 then goto ::_0c5c7a:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c5c7a:: end
 	setMap{mapIndex=306, dir=2, pos={0x19, 0x09}, vehicle=0, enableEapEvent=true}
 end
 
@@ -86666,32 +86573,30 @@ _0c5c7a:
 	return
 
 map307_npc0=||do
-map307_npc0:
-	if gameState.mapFlag164 then goto ::_0c5c8a:: end
-	openShopMenu(31)
+	if gameState.mapFlag164_inWoR then
+		openShopMenu(54)
+	else
+		openShopMenu(31)
+	end
 end
-
-_0c5c8a:
-	openShopMenu(54)
-	return
 
 map308_npc0=||do
-map308_npc0:
-	if not gameState.mapFlag637 or gameState.mapFlag650 then goto ::_0c5ca3:: end
-	flashScreenColor(128)
-	playSound(233)
-	sleep(1/2)
-	dialog"All I can do now is restore your health.\nPlease...go back inside and save that child!!"
-	_0ce499()
-	userControl = true
-end
+	if not (not gameState.mapFlag637 or gameState.mapFlag650) then
+		flashScreenColor(128)
+		playSound(233)
+		sleep(1/2)
+		dialog"All I can do now is restore your health.\nPlease...go back inside and save that child!!"
+		_0ce499()
+		userControl = true
+		return
+	end
 
-_0c5ca3:
-	dialog("350 GP per night!\nRest a while?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-	callForDialogChoice(_0c5cae, ||do end)
-	return
+	if string.trim(prompt{
+		"350 GP per night!\nRest a while?",
+		{'Yes', 'No'},
+		{bottomOfScreen=true}
+	} or '') ~= 'Yes' then return end
 
-_0c5cae:
 	takeGP(350)
 	if gameState.mapFlag446 then return NotEnoughGP() end
 	objScript{obj=party[0], block=true, cb=|obj|do
@@ -86714,31 +86619,27 @@ _0c5cae:
 	end}
 	InnFadeIn()
 	userControl = true
-	return
+end
 
 map309_npc0=||do
-map309_npc0:
-	if gameState.mapFlag164 then goto ::_0c5ceb:: end
-	openShopMenu(29)
+	if gameState.mapFlag164_inWoR then
+		openShopMenu(52)
+	else
+		openShopMenu(29)
+	end
 end
-
-_0c5ceb:
-	openShopMenu(52)
-	return
 
 map310_npc0=||do
-map310_npc0:
-	if gameState.mapFlag164 then goto ::_0c5cf7:: end
-	openShopMenu(30)
+	if gameState.mapFlag164_inWoR then
+		openShopMenu(53)
+	else
+		openShopMenu(30)
+	end
 end
-
-_0c5cf7:
-	openShopMenu(53)
-	return
 
 map312_npc0=||do
 map312_npc0:
-	if gameState.mapFlag164 then goto ::_0c5d03:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c5d03:: end
 	openShopMenu(32)
 end
 
@@ -86815,7 +86716,7 @@ end
 
 map312_start=||do
 	if gameState.mapFlag460 then return end
-	if gameState.mapFlag164 then goto ::_0c5d86:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c5d86:: end
 	if gameState.mapFlag155 then goto ::_0c5d83:: end
 	if not gameState.mapFlag125 then goto ::_0c5d83:: end
 	playSong(42)
@@ -86890,7 +86791,7 @@ end
 
 map306_npc6=||do
 	if gameState.mapFlag636 then goto ::_0c5e27:: end
-	if gameState.mapFlag164 then goto ::_0c5df4:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c5df4:: end
 	dialog{
 		"Oh, NO! [PAUSE]\nWhew...don't SCARE people like that! I thought you were a trooper!\n[CLEAR]\nA while ago someone broke into the Magitek Research Facility, and raised a ruckus! I took the opportunity to grab this.\n[CLEAR]\nFor 3000 GP this glowing stone's yours.\n[PROMPT] Yes\n[PROMPT] No",
 		options={_0c5dff, ||do end},
@@ -86951,7 +86852,7 @@ end
 
 map323_start=||do
 	map328_start()
-	if not (gameState.mapFlag164 or not gameState.mapFlag158) then
+	if not (gameState.mapFlag164_inWoR or not gameState.mapFlag158) then
 		for i=1,7 do
 			changeBackgroundPalette{func=2, color=7, intensity=3}
 		end--for
@@ -86970,7 +86871,7 @@ map323_start=||do
 end
 
 map330_start=||do
-	if gameState.mapFlag164 then
+	if gameState.mapFlag164_inWoR then
 		spcInterrupt 16712065
 		playSong(52)
 	elseif gameState.mapFlag125 then
@@ -87090,7 +86991,7 @@ _0c5e72=||do
 end
 
 map328_start=||do
-	if gameState.mapFlag164 then
+	if gameState.mapFlag164_inWoR then
 		spcInterrupt 16712065
 		playSong(52)
 	elseif gameState.mapFlag155 then
@@ -87121,7 +87022,7 @@ map289_start=||do
 end
 
 map288_start=||do
-	if gameState.mapFlag164 then
+	if gameState.mapFlag164_inWoR then
 		playSong(52)
 	elseif gameState.mapFlag155 or not gameState.mapFlag125 then
 		playSong(29)
@@ -87145,7 +87046,7 @@ map330_touch2=||do
 end
 
 map327_npc1=||do
-	if gameState.mapFlag164 then goto ::_0c5fb9:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c5fb9:: end
 	dialog"Emperor Gestahl himself asked me to do his portrait...\nWhat if he doesn't like it...?"
 end
 
@@ -87283,7 +87184,7 @@ map330_npc7=||do
 end
 
 map330_npc1=||do
-	if gameState.mapFlag164 then
+	if gameState.mapFlag164_inWoR then
 		dialog"Oh...I think back on how nice the world used to be..."
 		sleep(1/2)
 		pixelateScreen(2)
@@ -87345,7 +87246,7 @@ map330_npc3=map330_npc5
 map330_npc4=map330_npc5
 
 map326_npc0=||do
-	if not gameState.mapFlag164 then
+	if not gameState.mapFlag164_inWoR then
 		openShopMenu(25)
 	else
 		openShopMenu(49)
@@ -87353,7 +87254,7 @@ map326_npc0=||do
 end
 
 map330_npc0=||do
-	if not gameState.mapFlag164 then
+	if not gameState.mapFlag164_inWoR then
 		openShopMenu(40)
 	else
 		openShopMenu(51)
@@ -87361,7 +87262,7 @@ map330_npc0=||do
 end
 
 map328_npc0=||do
-	if gameState.mapFlag164 then goto ::_0c60c3:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c60c3:: end
 	openShopMenu(24)
 end
 
@@ -87370,7 +87271,7 @@ _0c60c3:
 	return
 
 map327_npc0=||do
-	if gameState.mapFlag164 then goto ::_0c60cf:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c60cf:: end
 	openShopMenu(26)
 end
 
@@ -87379,7 +87280,7 @@ _0c60cf:
 	return
 
 map325_touch0=||do
-	if gameState.mapFlag164 then goto ::_0c60df:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c60df:: end
 	setMap{mapIndex=323, dir=2, pos={0x36, 0x0e}, vehicle=0, enableEapEvent=true}
 end
 
@@ -87388,7 +87289,7 @@ _0c60df:
 	return
 
 map326_touch0=||do
-	if gameState.mapFlag164 then goto ::_0c60f3:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c60f3:: end
 	setMap{mapIndex=323, dir=2, pos={0x17, 0x15}, vehicle=0, enableEapEvent=true}
 end
 
@@ -87397,7 +87298,7 @@ _0c60f3:
 	return
 
 map327_touch0=||do
-	if gameState.mapFlag164 then goto ::_0c6107:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c6107:: end
 	setMap{mapIndex=323, dir=2, pos={0x27, 0x15}, vehicle=0, enableEapEvent=true}
 end
 
@@ -87406,7 +87307,7 @@ _0c6107:
 	return
 
 map328_touch0=||do
-	if gameState.mapFlag164 then goto ::_0c611b:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c611b:: end
 	setMap{mapIndex=323, dir=2, pos={0x07, 0x0f}, vehicle=0, enableEapEvent=true}
 end
 
@@ -87415,7 +87316,7 @@ _0c611b:
 	return
 
 map330_touch3=||do
-	if gameState.mapFlag164 then goto ::_0c612f:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c612f:: end
 	setMap{mapIndex=323, dir=2, pos={0x12, 0x0d}, vehicle=0, enableEapEvent=true}
 end
 
@@ -87424,7 +87325,7 @@ _0c612f:
 	return
 
 map330_touch4=||do
-	if gameState.mapFlag164 then goto ::_0c6143:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c6143:: end
 	setMap{mapIndex=323, dir=2, pos={0x2c, 0x0e}, vehicle=0, enableEapEvent=true}
 end
 
@@ -87990,7 +87891,7 @@ map284_start=||do
 end
 
 map284_npc0=||do
-	if gameState.mapFlag164 then goto ::_0c64c2:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c64c2:: end
 	if gameState.mapFlag125 then goto ::_0c64be:: end
 	dialog"Say, you wanna get hitched?"
 end
@@ -88032,7 +87933,7 @@ map284_npc9=||do
 end
 
 map284_npc10=||do
-	if gameState.mapFlag164 then goto ::_0c64f6:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c64f6:: end
 	if gameState.mapFlag125 then goto ::_0c64f2:: end
 	dialog"Maranda used to be this continent's most beautiful town! Look what the Empire's done to it!"
 end
@@ -88046,7 +87947,7 @@ _0c64f6=||do
 end
 
 map284_npc2=||do
-	if gameState.mapFlag164 then goto ::_0c09ab:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c09ab:: end
 	if gameState.mapFlag125 then goto ::_0c650a:: end
 	dialog"My son's being forced to serve in the Empire's army."
 end
@@ -88056,7 +87957,7 @@ _0c650a=||do
 end
 
 map284_npc12=||do
-	if gameState.mapFlag164 then goto ::_0c6522:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c6522:: end
 	if gameState.mapFlag125 then goto ::_0c651e:: end
 	dialog"These troopers are crazy!\nHow long can things keep going on like this?"
 end
@@ -88070,7 +87971,7 @@ _0c6522=||do
 end
 
 map284_npc11=||do
-	if gameState.mapFlag164 then goto ::_0c653a:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c653a:: end
 	if gameState.mapFlag125 then goto ::_0c6536:: end
 	dialog"Tzen and Albrook, too, fell to the Empire."
 end
@@ -88094,7 +87995,7 @@ map284_npc15=||do
 end
 
 map284_npc16=||do
-	if gameState.mapFlag164 then goto ::_0c655f:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c655f:: end
 	dialog"I was forced into the Empire's army. They made me do some awful things..."
 end
 
@@ -88115,7 +88016,7 @@ map284_npc19=||do
 end
 
 map289_npc0=||do
-	if gameState.mapFlag164 then goto ::_0c6578:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c6578:: end
 	openShopMenu(37)
 end
 
@@ -88124,7 +88025,7 @@ _0c6578:
 	return
 
 map290_npc0=||do
-	if gameState.mapFlag164 then goto ::_0c6584:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c6584:: end
 	openShopMenu(38)
 end
 
@@ -88690,43 +88591,43 @@ end
 
 map197_touch1=||do
 map197_touch1:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=189, dir=2, pos={0x04, 0x09}, vehicle=0, enableEapEvent=true}
 end
 
 map195_touch0=||do
 map195_touch0:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=189, dir=2, pos={0x1a, 0x09}, vehicle=0, enableEapEvent=true}
 end
 
 map195_touch1=||do
 map195_touch1:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=189, dir=2, pos={0x1a, 0x03}, vehicle=0, enableEapEvent=true}
 end
 
 map194_touch0=||do
 map194_touch0:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=189, dir=2, pos={0x0e, 0x0f}, vehicle=0, enableEapEvent=true}
 end
 
 map194_touch1=||do
 map194_touch1:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=189, dir=2, pos={0x0b, 0x0d}, vehicle=0, enableEapEvent=true}
 end
 
 map191_touch0=||do
 map191_touch0:
-	if not gameState.mapFlag164 then return end
+	if not gameState.mapFlag164_inWoR then return end
 	setMap{mapIndex=189, dir=2, pos={0x10, 0x18}, vehicle=0, enableEapEvent=true}
 end
 
 map194_npc0=||do
 map194_npc0:
-	if gameState.mapFlag164 then goto ::_0c69af:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c69af:: end
 	openShopMenu(17)
 end
 
@@ -88736,7 +88637,7 @@ _0c69af:
 
 map194_npc1=||do
 map194_npc1:
-	if gameState.mapFlag164 then goto ::_0c69bb:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c69bb:: end
 	openShopMenu(18)
 end
 
@@ -88746,7 +88647,7 @@ _0c69bb:
 
 map194_npc2=||do
 map194_npc2:
-	if gameState.mapFlag164 then goto ::_0c69c7:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c69c7:: end
 	openShopMenu(19)
 end
 
@@ -88821,7 +88722,7 @@ _0c6a2d:
 	return
 
 map197_touch0=||do
-	if gameState.mapFlag164 then return end
+	if gameState.mapFlag164_inWoR then return end
 	if gameState.mapFlag77 then return end
 	setControlFlag(0xde)
 	if not gameState.mapFlag417 then return end
@@ -89275,7 +89176,7 @@ map195_touch2=||do
 	    obj.dir = 2 obj:walkForward(1)
 	    obj.dir = 1 obj:walkForward(3)
 	end}
-	if not gameState.mapFlag164 then
+	if not gameState.mapFlag164_inWoR then
 		setControlFlag(0xde)
 
 		if gameState.mapFlag417 then
@@ -89310,7 +89211,7 @@ map195_touch2=||do
 end
 
 map197_npc2=||do
-	if not gameState.mapFlag164 then
+	if not gameState.mapFlag164_inWoR then
 		dialog"Are we through here?\nAll done? Finished?\nMwa, ha, ha!"
 	else
 		setControlFlag(0xde)
@@ -89559,7 +89460,7 @@ end
 
 map191_npc2=||do
 	if gameState.mapFlag202 then goto ::_0c6f25:: end
-	if gameState.mapFlag164 then goto ::_0c6f21:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c6f21:: end
 	if gameState.mapFlag398 then goto ::_0c6f1d:: end
 	dialog"Stay away from that guy.\nHe's an assasin!"
 end
@@ -89578,7 +89479,7 @@ end
 
 map191_npc4=||do
 	if gameState.mapFlag202 then goto ::_0c6f47:: end
-	if gameState.mapFlag164 then goto ::_0c6f43:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c6f43:: end
 	if gameState.mapFlag398 then goto ::_0c6f3f:: end
 	dialog"Some pretty bad sorts come in here. That guy's an assasin!"
 end
@@ -89597,7 +89498,7 @@ end
 
 map191_start=||do
 	if gameState.mapFlag215 then return playSong(42) end
-	if gameState.mapFlag164 then goto ::_0c6f7b:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c6f7b:: end
 	if gameState.mapFlag398 then goto ::map197_start:: end
 	if gameState.mapFlag93 then goto ::map197_start:: end
 	playSong(7)
@@ -89606,7 +89507,7 @@ end
 map197_start=||do
 	if gameState.mapFlag729 then return end
 	if gameState.mapFlag215 then return playSong(42) end
-	if gameState.mapFlag164 then goto ::_0c6f7b:: end
+	if gameState.mapFlag164_inWoR then goto ::_0c6f7b:: end
 	playSong(42)
 end
 map192_start=map197_start
@@ -96606,7 +96507,6 @@ map50_touch1=SavePoint
 map84_touch2=SavePoint
 map88_touch0=SavePoint
 map103_touch0=SavePoint
-map107_touch0=SavePoint
 map110_touch1=SavePoint
 map114_touch0=SavePoint
 map114_touch1=SavePoint
@@ -100717,7 +100617,7 @@ _0cb37f:
 
 map30_touch0=||do
 map30_touch0:
-	if gameState.mapFlag164 then return end
+	if gameState.mapFlag164_inWoR then return end
 	if not gameState.mapFlag25 or gameState.mapFlag33 then return end
 	objScript{obj=party[0], block=true, cb=|obj|do
 	    obj:setSpeed(2)
@@ -105703,7 +105603,7 @@ _0cd249=||do
 end
 
 map24_npc0=||do
-	if gameState.mapFlag164 then goto ::_0cd25f:: end
+	if gameState.mapFlag164_inWoR then goto ::_0cd25f:: end
 	if gameState.mapFlag107 then goto ::_0cd25c:: end
 	openShopMenu(0)
 end
@@ -105718,7 +105618,7 @@ _0cd25f:
 
 map25_npc0=||do
 map25_npc0:
-	if gameState.mapFlag164 then goto ::_0cd274:: end
+	if gameState.mapFlag164_inWoR then goto ::_0cd274:: end
 	if gameState.mapFlag107 then goto ::_0cd271:: end
 	openShopMenu(1)
 end
@@ -105733,7 +105633,7 @@ _0cd274:
 
 map27_npc0=||do
 map27_npc0:
-	if gameState.mapFlag164 then goto ::_0cd289:: end
+	if gameState.mapFlag164_inWoR then goto ::_0cd289:: end
 	if gameState.mapFlag107 then goto ::_0cd286:: end
 	openShopMenu(2)
 end
@@ -105748,7 +105648,7 @@ _0cd289:
 
 map26_npc0=||do
 map26_npc0:
-	if gameState.mapFlag164 then goto ::_0cd29e:: end
+	if gameState.mapFlag164_inWoR then goto ::_0cd29e:: end
 	if gameState.mapFlag107 then goto ::_0cd29b:: end
 	openShopMenu(3)
 end
@@ -105799,17 +105699,11 @@ _0cd2b2:
 	userControl = true
 	return
 
-_0cd2e4:
+_0cd2e4=||do
 	dialog"Wanna know how to ride a chocobo?"
 	sleep(1/2)
 	dialog"Press the A Button, or up on the Control Pad, to go forward.\nSteer with the Control Pad.\n[CLEAR]\nPress the B Button to dismount. Careful! Once you get off, the bird'll return to its pen!"
 	gameState.mapFlag308 = true
-	return
-
-map107_npc8=||do
-	dialog"Wanna know how to ride a chocobo?"
-	sleep(1/2)
-	dialog"Press the A Button, or up on the Control Pad, to go forward.\nSteer with the Control Pad.\n[CLEAR]\nPress the B Button to dismount. Careful! Once you get off, the bird'll return to its pen!"
 end
 
 _0cd2f6:
@@ -105944,7 +105838,7 @@ end
 map30_npc19=map311_npc0
 
 map30_touch1=||do
-	if gameState.mapFlag164 then return end
+	if gameState.mapFlag164_inWoR then return end
 	if not gameState.mapFlag112 or gameState.mapFlag569 then return end
 	npc[19].visible = false
 	npc[20].visible = false
