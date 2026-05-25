@@ -1,3 +1,14 @@
+--[[
+objects:
+0-15 = characters
+	0-13 = game characters
+	14 = vicks
+	15 = wedge
+16-47 = stage npcs
+48 = view
+49-52 = current party
+--]]
+
 -- start of script
 
 GameStart=||do
@@ -6,6 +17,7 @@ GameStart=||do
 
 		characters[0].name = charInitNames[29]		-- set terra's name to ??????
 		characters[0]:setInitStats(0)		-- set terra's props to baseline[0]
+
 		createObject(0)
 
 		--remove character #0 from party
@@ -13,7 +25,7 @@ GameStart=||do
 		-- are all my remove-char commands broken?
 		characters[0].party = 1
 
-		characters[0].anim = anims.terra	-- sprite = 0
+		characters[0].anim = anims[0+1]	-- sprite == 0 <-> terra
 		object[0].palette = 2
 
 		gameState.mapFlag736 = true
@@ -23,22 +35,23 @@ GameStart=||do
 		characters[14]:setInitStats(32)
 		createObject(14)
 		characters[14].party = 1
-		character[14].sprite = 14
+		characters[14].anim = anims[1+14]
 		objs[14].palette = 1
 
 		characters[15].name = charInitNames[33]
 		characters[15]:setInitStats(33)
 		createObject(15)
 		characters[15].party = 1
-		character[15].sprite = 14
+		characters[15].anim = anims[1+14]
 		objs[15].palette = 1
 
 		setPartyCharacters(0)	-- terra
 		setActiveParty(1)
 
-		characters[0].status |= 0x0008
-		characters[14].status |= 0x0008
-		characters[15].status |= 0x0008
+		-- status 0x0008 <-> magitech so ...
+		characters[0].magitech = true
+		characters[14].magitech = true
+		characters[15].magitech = true
 
 		gameState.mapFlag267 = true
 		gameState.mapFlag483 = true
@@ -12813,9 +12826,9 @@ _0a48d6=||do
 	vars[7] = 120
 	_0a534a()
 	characters[6]:setFullHPMP()
-	characters[6].hp max
-	characters[6].mp max
-	characters[6].status &= ~0x0000
+	characters[6]:setHPMax()
+	characters[6]:setMPMax()
+	characters[6].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	gameState.mapFlag752 = false
 	gameState.mapFlag753 = false
 	gameState.mapFlag754 = false
@@ -15596,7 +15609,7 @@ map58_npc0=||do
 	sleep(1/2)
 	giveItem("🏹AutoCrossbow")
 	characters[4].name = charInitNames[4]
-	character[4].sprite = 4
+	characters[4].anim = anims[1+4]
 	objs[4].palette = 0
 	characterNameChange(4)
 	changeBackgroundPalette{func=2, color=7, intensity=0}
@@ -15667,7 +15680,7 @@ map58_npc0=||do
 	deleteObject(1)
 	sortObjects()
 	characters[0].status &= ~0x4008
-	characters[0].hp max
+	characters[0]:setHPMax()
 	dialog"[EDGAR]: So...you're an Imperial soldier! No problem. Figaro and the Empire are allies!"
 	dialog"Please, relax while you're here.\nIt's not in my blood to harm a lady."
 	sleep(1/2)
@@ -16227,9 +16240,9 @@ map64_npc10=||do
 	    obj:setPos(23, 8)
 	end}
 	characters[4]:setFullHPMP()
-	characters[4].hp max
-	characters[4].mp max
-	characters[4].status &= ~0x0000
+	characters[4]:setHPMax()
+	characters[4]:setMPMax()
+	characters[4].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	gameState.mapFlag756 = true
 	characters[4].party = 1
 	characters[4]:optimizeEquipment()
@@ -16508,7 +16521,7 @@ map57_npc1=||do
 	gameState.mapFlag1022 = true
 	setMap{mapIndex=60, zLevel=1, dir=2, pos={0x64, 0x14}, vehicle=0, manualFadeIn=true}
 	fadeInSong{song=139, speed=127, altStart=true}
-	character[0].sprite = 4
+	characters[0].anim = anims[1+4]
 	objs[0].palette = 0
 	npc[0].visible = false
 	npc[1].visible = false
@@ -16592,7 +16605,7 @@ map57_npc1=||do
 	dialog("[EDGAR]'s twin brother, who traded the throne for his own freedom...", {showTextOnly=true,bottomOfScreen=true})
 	sleep(1/2)
 	characters[5].name = charInitNames[5]
-	character[5].sprite = 5
+	characters[5].anim = anims[1+5]
 	objs[5].palette = 0
 	characterNameChange(5)
 	changeBackgroundPalette{func=2, color=7, intensity=0}
@@ -16607,7 +16620,7 @@ map57_npc1=||do
 	objScript{obj=party[0], block=true, cb=|obj|do
 	    changeLayerPriority(0)
 	end}
-	character[0].sprite = 0
+	characters[0].anim = anims[1+0]
 	objs[0].palette = 2
 	party[0].visible = true
 	fadeIn()
@@ -16645,7 +16658,7 @@ _0a6d63:
 	setMap{mapIndex=55, zLevel=1, dir=2, pos={0x1c, 0x33}, vehicle=0, manualFadeIn=true}
 	characters[4]:setInitStats(4)
 	characters[4].status &= ~0x4008
-	characters[4].hp max
+	characters[4]:setHPMax()
 	createObject(4)
 	characters[4].party = 1
 	gameState.mapFlag740 = true
@@ -17324,8 +17337,8 @@ map55_touch4:
 	gameState.mapFlag73 = false
 	gameState.mapFlag770 = false
 	characters[5].status &= ~0x4008
-	characters[5].hp max
-	characters[5].mp max
+	characters[5]:setHPMax()
+	characters[5]:setMPMax()
 end
 
 map55_npc20=||do
@@ -19032,7 +19045,7 @@ map78_npc0=||do
 	sleep(1/2)
 	characters[3]:setInitStats(3)
 	characters[3].name = charInitNames[3]
-	character[3].sprite = 3
+	characters[3].anim = anims[1+3]
 	objs[3].palette = 4
 	characterNameChange(3)
 	gameState.mapFlag11 = true
@@ -19209,7 +19222,7 @@ end
 
 _0a7dcf:
 	if gameState.battleFlag76 then goto ::_0a7dde:: end
-	character[1].sprite = 19
+	characters[1].anim = anims[1+19]
 	objs[1].palette = 1
 	gameState.mapFlag259 = false
 	gameState.mapFlag260 = true
@@ -19349,7 +19362,7 @@ _0a7eb9:
 
 _0a7ec0:
 	if gameState.battleFlag77 then goto ::_0a7ecf:: end
-	character[1].sprite = 14
+	characters[1].anim = anims[1+14]
 	objs[1].palette = 0
 	gameState.mapFlag259 = true
 	gameState.mapFlag260 = false
@@ -20019,7 +20032,7 @@ map98_npc0=||do
 	dialog"VARGAS: And how unlucky it is that you have run into me.!"
 	characters[5]:setInitStats(5)
 	characters[5].status &= ~0x4008
-	characters[5].hp max
+	characters[5]:setHPMax()
 	createObject(5)
 	characters[5].party = 0
 	gameState.mapFlag741 = true
@@ -20331,8 +20344,8 @@ map9_npc0=||do
 	createObject(1)
 	deleteObject(13)
 	characters[1].status &= ~0x4008
-	characters[1].hp max
-	characters[1].mp max
+	characters[1]:setHPMax()
+	characters[1]:setMPMax()
 	setPartyCharacters(1)
 	_0acb95()
 	userControl = false
@@ -20454,7 +20467,7 @@ _0a85b3:
 _0a85ba:
 	clearOverlay()
 	setMap{mapIndex=75, zLevel=1, dir=0, pos={0x2f, 0x2b}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
-	character[1].sprite = 1
+	characters[1].anim = anims[1+1]
 	objs[1].palette = 1
 	objScript{obj=party[0], block=true, cb=|obj|do
 	    obj:doAction(40)
@@ -20467,7 +20480,7 @@ _0a85ba:
 	gameState.mapFlag792 = true
 	gameState.mapFlag793 = true
 	characters[1].status &= ~0x4008
-	characters[1].hp max
+	characters[1]:setHPMax()
 	return
 
 map75_npc23=||do
@@ -20490,7 +20503,7 @@ end
 
 _0a8608:
 	if gameState.battleFlag76 then goto ::_0a8617:: end
-	character[1].sprite = 19
+	characters[1].anim = anims[1+19]
 	objs[1].palette = 1
 	gameState.mapFlag260 = true
 	gameState.mapFlag259 = false
@@ -20558,7 +20571,7 @@ map83_touch2=||do
 end
 
 ResetLockesOutfit=||do
-	character[1].sprite = 1
+	characters[1].anim = anims[1+1]
 	objs[1].palette = 1
 	gameState.mapFlag260 = false
 	gameState.mapFlag259 = false
@@ -20633,8 +20646,8 @@ _0a86a4:
 	characters[6].name = charInitNames[6]
 	characters[6]:setInitStats(6)
 	characters[6].status &= ~0x4008
-	characters[6].hp max
-	character[6].sprite = 6
+	characters[6]:setHPMax()
+	characters[6].anim = anims[1+6]
 	objs[6].palette = 0
 	characterNameChange(6)
 	changeBackgroundPalette{func=2, color=7, intensity=0}
@@ -22516,10 +22529,10 @@ map209_npc2=||do
 	playSong(16)
 	gameState.mapFlag460 = true
 	characters[9].name = charInitNames[9]
-	character[9].sprite = 9
+	characters[9].anim = anims[1+9]
 	objs[9].palette = 4
 	characters[9].status &= ~0x4008
-	characters[9].hp max
+	characters[9]:setHPMax()
 	setMap{mapIndex=10, zLevel=1, dir=2, pos={0x12, 0x06}, vehicle=0, manualFadeIn=true}
 	screenLocked = true
 	party[0].visible = false
@@ -26468,7 +26481,7 @@ _0aad4c:
 	characters[13].name = charInitNames[28]
 	characters[13]:setInitStats(28)
 	createObject(13)
-	character[13].sprite = 10
+	characters[13].anim = anims[1+10]
 	objs[13].palette = 5
 	character[13].visible = true
 	remove character #0 from party
@@ -27495,7 +27508,7 @@ _0ab383:
 
 _0ab392:
 	createObject(6)
-	character[6].sprite = 26
+	characters[6].anim = anims[1+26]
 	objs[6].palette = 0
 	party[7]:setMap(238)
 	_0acfbd()
@@ -29182,7 +29195,7 @@ _0abe19:
 
 _0abe21:
 	gameState.mapFlag275 = true
-	character[6].sprite = 6
+	characters[6].anim = anims[1+6]
 	objs[6].palette = 0
 	_0acb95()
 	screenLocked = false
@@ -29753,7 +29766,7 @@ _0ac128:
 	end
 	dialog("What a performance!!", {showTextOnly=true})
 	playSound(186)
-	character[6].sprite = 6
+	characters[6].anim = anims[1+6]
 	objs[6].palette = 0
 	characters[6].party = 1
 	createObject(6)
@@ -30056,33 +30069,33 @@ _0ac3c7:
 	setControlFlag(0xde)
 	if gameState.mapFlag427 then goto ::_0ac474:: end
 	characters[11]:setFullHPMP()
-	characters[11].hp max
-	characters[11].mp max
-	characters[11].status &= ~0x0000
+	characters[11]:setHPMax()
+	characters[11]:setMPMax()
+	characters[11].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	gameState.mapFlag822 = true
 
 _0ac474:
 	if gameState.mapFlag418 then goto ::_0ac488:: end
 	characters[2]:setFullHPMP()
-	characters[2].hp max
-	characters[2].mp max
-	characters[2].status &= ~0x0000
+	characters[2]:setHPMax()
+	characters[2]:setMPMax()
+	characters[2].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	gameState.mapFlag819 = true
 
 _0ac488:
 	if gameState.mapFlag420 then goto ::_0ac49c:: end
 	characters[4]:setFullHPMP()
-	characters[4].hp max
-	characters[4].mp max
-	characters[4].status &= ~0x0000
+	characters[4]:setHPMax()
+	characters[4]:setMPMax()
+	characters[4].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	gameState.mapFlag820 = true
 
 _0ac49c:
 	if gameState.mapFlag421 then goto ::_0ac4b0:: end
 	characters[5]:setFullHPMP()
-	characters[5].hp max
-	characters[5].mp max
-	characters[5].status &= ~0x0000
+	characters[5]:setHPMax()
+	characters[5]:setMPMax()
+	characters[5].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	gameState.mapFlag821 = true
 
 _0ac4b0:
@@ -30183,7 +30196,7 @@ _0ac4b0:
 	fadeOut(2)
 	waitForFade()
 	characters[14]:setInitStats(30)
-	character[14].sprite = 48
+	characters[14].anim = anims[1+48]
 	objs[14].palette = 4
 	characters[1].party = 0
 	characters[14].party = 1
@@ -31040,85 +31053,85 @@ _0acbaf:
 	if not gameState.mapFlag416 then goto ::_0acbdf:: end
 	createObject(0)
 	characters[0].status &= ~0x4008
-	characters[0].hp max
+	characters[0]:setHPMax()
 
 _0acbdf:
 	if not gameState.mapFlag417 then goto ::_0acbee:: end
 	createObject(1)
 	characters[1].status &= ~0x4008
-	characters[1].hp max
+	characters[1]:setHPMax()
 
 _0acbee:
 	if not gameState.mapFlag418 then goto ::_0acbfd:: end
 	createObject(2)
 	characters[2].status &= ~0x4008
-	characters[2].hp max
+	characters[2]:setHPMax()
 
 _0acbfd:
 	if not gameState.mapFlag419 then goto ::_0acc0c:: end
 	createObject(3)
 	characters[3].status &= ~0x4008
-	characters[3].hp max
+	characters[3]:setHPMax()
 
 _0acc0c:
 	if not gameState.mapFlag420 then goto ::_0acc1b:: end
 	createObject(4)
 	characters[4].status &= ~0x4008
-	characters[4].hp max
+	characters[4]:setHPMax()
 
 _0acc1b:
 	if not gameState.mapFlag421 then goto ::_0acc2a:: end
 	createObject(5)
 	characters[5].status &= ~0x4008
-	characters[5].hp max
+	characters[5]:setHPMax()
 
 _0acc2a:
 	if not gameState.mapFlag422 then goto ::_0acc39:: end
 	createObject(6)
 	characters[6].status &= ~0x4008
-	characters[6].hp max
+	characters[6]:setHPMax()
 
 _0acc39:
 	if not gameState.mapFlag423 then goto ::_0acc48:: end
 	createObject(7)
 	characters[7].status &= ~0x4008
-	characters[7].hp max
+	characters[7]:setHPMax()
 
 _0acc48:
 	if not gameState.mapFlag424 then goto ::_0acc57:: end
 	createObject(8)
 	characters[8].status &= ~0x4008
-	characters[8].hp max
+	characters[8]:setHPMax()
 
 _0acc57:
 	if not gameState.mapFlag425 then goto ::_0acc66:: end
 	createObject(9)
 	characters[9].status &= ~0x4008
-	characters[9].hp max
+	characters[9]:setHPMax()
 
 _0acc66:
 	if not gameState.mapFlag427 then goto ::_0acc75:: end
 	createObject(11)
 	characters[11].status &= ~0x4008
-	characters[11].hp max
+	characters[11]:setHPMax()
 
 _0acc75:
 	if not gameState.mapFlag428 then goto ::_0acc84:: end
 	createObject(12)
 	characters[12].status &= ~0x4008
-	characters[12].hp max
+	characters[12]:setHPMax()
 
 _0acc84:
 	if not gameState.mapFlag429 then goto ::_0acc93:: end
 	createObject(13)
 	characters[13].status &= ~0x4008
-	characters[13].hp max
+	characters[13]:setHPMax()
 
 _0acc93:
 	if not gameState.mapFlag426 then goto ::_0acca2:: end
 	createObject(10)
 	characters[10].status &= ~0x4008
-	characters[10].hp max
+	characters[10]:setHPMax()
 
 _0acca2:
 	sortObjects()
@@ -31599,14 +31612,14 @@ _0acfbd:
 	characters[50].status &= ~0x4008
 	characters[51].status &= ~0x4008
 	characters[52].status &= ~0x4008
-	characters[49].hp max
-	characters[50].hp max
-	characters[51].hp max
-	characters[52].hp max
-	characters[49].mp max
-	characters[50].mp max
-	characters[51].mp max
-	characters[52].mp max
+	characters[49]:setHPMax()
+	characters[50]:setHPMax()
+	characters[51]:setHPMax()
+	characters[52]:setHPMax()
+	characters[49]:setMPMax()
+	characters[50]:setMPMax()
+	characters[51]:setMPMax()
+	characters[52]:setMPMax()
 	return
 
 _0acfe6:
@@ -36959,7 +36972,7 @@ _0afdb9:
 	characters[14].name = charInitNames[14]
 	createObject(14)
 	characters[14].party = 1
-	character[14].sprite = 17
+	characters[14].anim = anims[1+17]
 	objs[14].palette = 3
 	return
 
@@ -38289,14 +38302,14 @@ map113_npc1=||do
 	characters[0].status &= ~0xfff7
 	characters[5].status &= ~0xfff7
 	characters[14].status &= ~0xfff7
-	characters[4].hp max
-	characters[4].mp max
-	characters[0].hp max
-	characters[0].mp max
-	characters[5].hp max
-	characters[5].mp max
-	characters[14].hp max
-	characters[14].mp max
+	characters[4]:setHPMax()
+	characters[4]:setMPMax()
+	characters[0]:setHPMax()
+	characters[0]:setMPMax()
+	characters[5]:setHPMax()
+	characters[5]:setMPMax()
+	characters[14]:setHPMax()
+	characters[14]:setMPMax()
 	dialog"Here we go!\nThis raft'll take us to Narshe!"
 
 _0b05dc:
@@ -38892,14 +38905,14 @@ map9_npc4=||do
 	_0aadc9()
 	_0aade5()
 	characters[0].status &= ~0x4004
-	characters[0].hp max
-	characters[0].mp max
+	characters[0]:setHPMax()
+	characters[0]:setMPMax()
 	characters[4].status &= ~0x4004
-	characters[4].hp max
-	characters[4].mp max
+	characters[4]:setHPMax()
+	characters[4]:setMPMax()
 	characters[14].status &= ~0x4004
-	characters[14].hp max
-	characters[14].mp max
+	characters[14]:setHPMax()
+	characters[14]:setMPMax()
 	screenLocked = true
 	character[13].visible = false
 	objScript{obj=view, block=true, cb=|obj|do
@@ -39030,8 +39043,8 @@ map9_npc1=||do
 	createObject(5)
 	characters[5].party = 1
 	characters[5].status &= ~0x4004
-	characters[5].hp max
-	characters[5].mp max
+	characters[5]:setHPMax()
+	characters[5]:setMPMax()
 	setPartyCharacters(5)
 	_0acb95()
 	gameState.mapFlag460 = false
@@ -39041,65 +39054,61 @@ end
 
 map115_npc0=||do
 	setControlFlag(0xde)
-	if gameState.mapFlag11 then goto ::_0b0ab9:: end
 	dialog"[SABIN]: You...on a journey?\nI got separated from my friends. Say, can you tell me how to get to Narshe?"
-	dialog"MAN: The Empire has set up a base somewhere beyond the forest, and to the east.\n[SABIN]: ...Empire!?"
-	dialog"MAN: They seem to have their sights set on Doma Castle."
-	dialog"[SABIN]: Doma, huh?\nI have to reach Narshe immediately!"
-	dialog"MAN: Your only chance is through Doma.\nI'll show you the way."
-	dialog"Just know that I may take off at any time, if I feel like it."
-	_0ad00f()
-	character[5].visible = false
-	npc[1].visible = false
-	objScript{obj=npc[0], cb=|obj|do
-	    obj:setSpeed(2)
-	    obj:disableAnimation()
-	    obj:moveDiagonal(160)
-	    obj:moveDiagonal(160)
-	    obj:moveDiagonal(160)
-	    obj:moveDiagonal(160)
-	end}
-	sleep(6)
-	dialog("He owes allegiance to no one, \nand will do anything for money.\nHe comes and goes like the wind...", {showTextOnly=true,bottomOfScreen=true})
-	sleep(2)
-	characters[3]:setInitStats(3)
-	createObject(3)
-	sortObjects()
-	character[3].sprite = 3
-	objs[3].palette = 4
-	characters[3].name = charInitNames[3]
-	characterNameChange(3)
-	fadeIn(8)
-	objScript{obj=npc[0], cb=|obj|do
-	    obj:setPos(4, 12)
-	    obj:enableAnimation()
-	end}
-	character[5].visible = true
-	npc[1].visible = true
-	objScript{obj=character[5], block=true, cb=|obj|do
-	    obj:look(2)
-	end}
-	_0ad015()
-	sleep(6)
-	gameState.mapFlag11 = true
+	--local shadowsName = gameState.mapFlag11 and '[SHADOW]' or 'MAN'
+	-- but the actual dialog differs...
+	if gameState.mapFlag11 then
+		dialog"[SHADOW]: Imperial soldiers have built a base somewhere beyond the forest."
+		dialog"[SABIN]: ...Already!?\n[SHADOW]: They seem to have their sights set on Doma Castle."
+		dialog"[SABIN]: So Doma's next, huh?\nI have to reach Narshe immediately!"
+		dialog"[SHADOW]: Your only hope is through Doma.\nI'll show you the way."
+		dialog"Just know that I may take off at any time, if I feel like it."
+	else
+		dialog"MAN: The Empire has set up a base somewhere beyond the forest, and to the east.\n[SABIN]: ...Empire!?"
+		dialog"MAN: They seem to have their sights set on Doma Castle."
+		dialog"[SABIN]: Doma, huh?\nI have to reach Narshe immediately!"
+		dialog"MAN: Your only chance is through Doma.\nI'll show you the way."
+		dialog"Just know that I may take off at any time, if I feel like it."
+		_0ad00f()
+		character[5].visible = false
+		npc[1].visible = false
+		objScript{obj=npc[0], cb=|obj|do
+			obj:setSpeed(2)
+			obj:disableAnimation()
+			obj:moveDiagonal(160)
+			obj:moveDiagonal(160)
+			obj:moveDiagonal(160)
+			obj:moveDiagonal(160)
+		end}
+		sleep(6)
+		dialog("He owes allegiance to no one, \nand will do anything for money.\nHe comes and goes like the wind...", {showTextOnly=true,bottomOfScreen=true})
+		sleep(2)
+		characters[3]:setInitStats(3)
+		createObject(3)
+		sortObjects()
+		characters[3].anim = anims[1+3]
+		objs[3].palette = 4
+		characters[3].name = charInitNames[3]
+		characterNameChange(3)
+		fadeIn(8)
+		objScript{obj=npc[0], cb=|obj|do
+			obj:setPos(4, 12)
+			obj:enableAnimation()
+		end}
+		character[5].visible = true
+		npc[1].visible = true
+		objScript{obj=character[5], block=true, cb=|obj|do
+			obj:look(2)
+		end}
+		_0ad015()
+		sleep(6)
+		gameState.mapFlag11 = true
+	end
 	dialog{
 		"Welcome a partner?\n[PROMPT] Yes\n[PROMPT] No",
 		options={_0b0aca _0b0b07},
 	}
 end
-
-_0b0ab9:
-	dialog"[SABIN]: You...on a journey?\nI got separated from my friends. Say, can you tell me how to get to Narshe?"
-	dialog"[SHADOW]: Imperial soldiers have built a base somewhere beyond the forest."
-	dialog"[SABIN]: ...Already!?\n[SHADOW]: They seem to have their sights set on Doma Castle."
-	dialog"[SABIN]: So Doma's next, huh?\nI have to reach Narshe immediately!"
-	dialog"[SHADOW]: Your only hope is through Doma.\nI'll show you the way."
-	dialog"Just know that I may take off at any time, if I feel like it."
-	dialog{
-		"Welcome a partner?\n[PROMPT] Yes\n[PROMPT] No",
-		options={_0b0aca _0b0b07},
-	}
-	return
 
 _0b0aca:
 	dialog"[SHADOW]: The Reaper is always just a step behind me..."
@@ -39111,10 +39120,10 @@ _0b0aca:
 	sortObjects()
 	characters[3]:setFullHPMP()
 	gameState.mapFlag755 = true
-	characters[3].status &= ~0x0000
-	characters[3].status |= 0x4000
-	characters[3].hp max
-	characters[3].mp max
+	characters[3].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
+	characters[3].hasInterceptor = true -- status flag 0x4000
+	characters[3]:setHPMax()
+	characters[3]:setMPMax()
 	fadeOut()
 	waitForFade()
 	objScript{obj=party[0], block=true, cb=|obj|do
@@ -40173,7 +40182,7 @@ map117_npc5:
 	createObject(15)
 	sortObjects()
 	characters[15].name = charInitNames[41]
-	character[15].sprite = 21
+	characters[15].anim = anims[1+21]
 	objs[15].palette = 3
 	characters[15].status &= ~0xfff7
 	_0b0e1c()
@@ -40232,8 +40241,8 @@ _0b1193:
 	if gameState.mapFlag47 then goto ::map117_npc7:: end
 	dialog"KEFKA: Ha, ha, ha!\n...What a toad!"
 	characters[15].status &= ~0xff7f
-	characters[15].hp max
-	characters[15].mp max
+	characters[15]:setHPMax()
+	characters[15]:setMPMax()
 	_0b0e1c()
 	battle{eventBattleOptionsIndex=56, background=14}
 	deleteObject(15)
@@ -41399,11 +41408,11 @@ _0b1743:
 	    obj.dir=2 obj:walkForward(1)
 	end}
 	playSound(120)
-	characters[5].status |= 0x0008
-	characters[2].status |= 0x0008
+	characters[5].magitech = true
+	characters[2].magitech = true
 	setControlFlag(0xde)
 	if not gameState.mapFlag419 then goto ::_0b1886:: end
-	characters[3].status |= 0x0008
+	characters[3].magitech = true
 
 _0b1886:
 	gameState.mapFlag1074 = false
@@ -42988,14 +42997,14 @@ map7_npc20=||do
 	characters[50].status &= ~0x4008
 	characters[51].status &= ~0x4008
 	characters[52].status &= ~0x4008
-	characters[49].hp max
-	characters[50].hp max
-	characters[51].hp max
-	characters[52].hp max
-	characters[49].mp max
-	characters[50].mp max
-	characters[51].mp max
-	characters[52].mp max
+	characters[49]:setHPMax()
+	characters[50]:setHPMax()
+	characters[51]:setHPMax()
+	characters[52]:setHPMax()
+	characters[49]:setMPMax()
+	characters[50]:setMPMax()
+	characters[51]:setMPMax()
+	characters[52]:setMPMax()
 	deleteObject(36)
 	sortObjects()
 	npc[20].visible = false
@@ -44957,7 +44966,7 @@ _0b38c8:
 		changeSpritePalette{func=3, color=1, intensity=3, 33, 47}
 	end
 	character[0].visible = false
-	character[0].sprite = 18
+	characters[0].anim = anims[1+18]
 	objs[0].palette = 6
 	changeMapPalette(14, 8)
 	character[0].visible = true
@@ -45189,11 +45198,11 @@ map391_npc8=||do
 	createObject(15)
 	sortObjects()
 	characters[15].name = charInitNames[42]
-	character[15].sprite = 21
+	characters[15].anim = anims[1+21]
 	objs[15].palette = 3
 	characters[15].status &= ~0xfff7
-	characters[15].hp max
-	characters[15].mp max
+	characters[15]:setHPMax()
+	characters[15]:setMPMax()
 	_0acfbd()
 	battle{eventBattleOptionsIndex=121, background=63, noSound=true}
 	post_battle()
@@ -45277,8 +45286,8 @@ map391_npc8=||do
 	sleep(1)
 	sleep(6)
 	characters[15].status &= ~0xfff7
-	characters[15].hp max
-	characters[15].mp max
+	characters[15]:setHPMax()
+	characters[15]:setMPMax()
 	battle{eventBattleOptionsIndex=122, background=63, noSound=true, noBlur=true}
 	post_battle()
 	playSound(199)
@@ -45292,7 +45301,7 @@ map391_npc8=||do
 	remove character #0 from party
 	setPartyCharacters(0)
 	fadeInPrevSong{speed=32}
-	character[0].sprite = 0
+	characters[0].anim = anims[1+0]
 	objs[0].palette = 2
 	_0b3980()
 	objScript{obj=character[0], cb=|obj|do
@@ -47880,9 +47889,9 @@ map208_touch0:
 
 _0b4e0e:
 	characters[8]:setFullHPMP()
-	characters[8].hp max
-	characters[8].mp max
-	characters[8].status &= ~0x0000
+	characters[8]:setHPMax()
+	characters[8]:setMPMax()
+	characters[8].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	gameState.mapFlag760 = true
 	updateParty()
 	gameState.mapFlag217 = true
@@ -51211,7 +51220,7 @@ _0b61c8:
 	npc[10].visible = false
 	deleteObject(26)
 	sortObjects()
-	character[11].sprite = 32
+	characters[11].anim = anims[1+32]
 	character[11].visible = true
 	objScript{obj=character[5], block=true, cb=|obj|do
 	    obj:doAction(31)
@@ -51824,7 +51833,7 @@ _0b65cc:
 	_0b606b()
 	gameState.mapFlag460 = false
 	setMap{mapIndex=131, dir=0, pos={0x07, 0x0c}, vehicle=0, manualFadeIn=true}
-	character[11].sprite = 32
+	characters[11].anim = anims[1+32]
 	_0ac6ac()
 	setPartyCharacters(11, 5)
 	objScript{obj=character[11], cb=|obj|do
@@ -52155,8 +52164,8 @@ _0b67d3:
 	waitForFade()
 	gameState.mapFlag1166 = false
 	gameState.mapFlag1166 = false
-	character[11].sprite = 11
-	character[11].sprite = 11
+	characters[11].anim = anims[1+11]
+	characters[11].anim = anims[1+11]
 	createObject(11)
 	createObject(11)
 	sortObjects()
@@ -52375,14 +52384,14 @@ _0b6965:
 	characters[50].status &= ~0x4008
 	characters[51].status &= ~0x4008
 	characters[52].status &= ~0x4008
-	characters[49].hp max
-	characters[50].hp max
-	characters[51].hp max
-	characters[52].hp max
-	characters[49].mp max
-	characters[50].mp max
-	characters[51].mp max
-	characters[52].mp max
+	characters[49]:setHPMax()
+	characters[50]:setHPMax()
+	characters[51]:setHPMax()
+	characters[52]:setHPMax()
+	characters[49]:setMPMax()
+	characters[50]:setMPMax()
+	characters[51]:setMPMax()
+	characters[52]:setMPMax()
 	playSong(184)
 	waitForSPC{port=3}
 	fadeInPrevSong{speed=128}
@@ -54299,7 +54308,7 @@ _0b78d9:
 
 _0b7954:
 	characters[3]:setFullHPMP()
-	characters[3].status |= 0x4000
+	characters[3].hasInterceptor = true -- status flag 0x4000
 	gameState.mapFlag755 = true
 	_0acfbd()
 	npc[11].solid = true
@@ -55586,13 +55595,13 @@ map278_npc0=||do
 	sleep(1/2)
 	characters[12]:setInitStats(12)
 	createObject(12)
-	character[12].sprite = 12
+	characters[12].anim = anims[1+12]
 	objs[12].palette = 3
 	characters[12].name = charInitNames[12]
 	characterNameChange(12)
 	characters[12].status &= ~0x4008
-	characters[12].hp max
-	characters[12].mp max
+	characters[12]:setHPMax()
+	characters[12]:setMPMax()
 	changeBackgroundPalette{func=2, color=7, intensity=0}
 	fadeIn(16)
 	sleep(1/2)
@@ -59114,7 +59123,7 @@ _0b9aae:
 	setControlFlag(0xde)
 	callForCharacter{{3, _0ba3b9}}
 	characters[2]:setInitStats(2)
-	character[2].sprite = 2
+	characters[2].anim = anims[1+2]
 	objs[2].palette = 4
 	createObject(2)
 	characters[2].party = 1
@@ -61540,12 +61549,12 @@ _0bab1f=||do
 	characters[7]:setInitStats(16)
 	createObject(7)
 	characters[7].party = 1
-	character[7].sprite = 20
+	characters[7].anim = anims[1+20]
 	objs[7].palette = 0
 	characters[7].name = charInitNames[16]
 	characters[7].status &= ~0x4008
-	characters[7].hp max
-	characters[7].mp max
+	characters[7]:setHPMax()
+	characters[7]:setMPMax()
 	npc[0].visible = false
 end
 
@@ -61553,12 +61562,12 @@ _0bab4e:
 	characters[8]:setInitStats(17)
 	createObject(8)
 	characters[8].party = 1
-	character[8].sprite = 20
+	characters[8].anim = anims[1+20]
 	objs[8].palette = 0
 	characters[8].name = charInitNames[17]
 	characters[8].status &= ~0x4008
-	characters[8].hp max
-	characters[8].mp max
+	characters[8]:setHPMax()
+	characters[8]:setMPMax()
 	npc[0].visible = false
 	return
 
@@ -61570,12 +61579,12 @@ _0bab6c=||do
 	characters[7]:setInitStats(16)
 	createObject(7)
 	characters[7].party = 1
-	character[7].sprite = 20
+	characters[7].anim = anims[1+20]
 	objs[7].palette = 0
 	characters[7].name = charInitNames[16]
 	characters[7].status &= ~0x4008
-	characters[7].hp max
-	characters[7].mp max
+	characters[7]:setHPMax()
+	characters[7]:setMPMax()
 	npc[8].visible = false
 end
 
@@ -61583,12 +61592,12 @@ _0bab9b:
 	characters[8]:setInitStats(17)
 	createObject(8)
 	characters[8].party = 1
-	character[8].sprite = 20
+	characters[8].anim = anims[1+20]
 	objs[8].palette = 0
 	characters[8].name = charInitNames[17]
 	characters[8].status &= ~0x4008
-	characters[8].hp max
-	characters[8].mp max
+	characters[8]:setHPMax()
+	characters[8]:setMPMax()
 	npc[8].visible = false
 	return
 
@@ -61600,12 +61609,12 @@ _0babb9=||do
 	characters[7]:setInitStats(16)
 	createObject(7)
 	characters[7].party = 1
-	character[7].sprite = 20
+	characters[7].anim = anims[1+20]
 	objs[7].palette = 0
 	characters[7].name = charInitNames[16]
 	characters[7].status &= ~0x4008
-	characters[7].hp max
-	characters[7].mp max
+	characters[7]:setHPMax()
+	characters[7]:setMPMax()
 	npc[7].visible = false
 end
 
@@ -61613,12 +61622,12 @@ _0babe8:
 	characters[8]:setInitStats(17)
 	createObject(8)
 	characters[8].party = 1
-	character[8].sprite = 20
+	characters[8].anim = anims[1+20]
 	objs[8].palette = 0
 	characters[8].name = charInitNames[17]
 	characters[8].status &= ~0x4008
-	characters[8].hp max
-	characters[8].mp max
+	characters[8]:setHPMax()
+	characters[8]:setMPMax()
 	npc[7].visible = false
 	return
 
@@ -61630,12 +61639,12 @@ _0bac06=||do
 	characters[7]:setInitStats(16)
 	createObject(7)
 	characters[7].party = 1
-	character[7].sprite = 20
+	characters[7].anim = anims[1+20]
 	objs[7].palette = 0
 	characters[7].name = charInitNames[16]
 	characters[7].status &= ~0x4008
-	characters[7].hp max
-	characters[7].mp max
+	characters[7]:setHPMax()
+	characters[7]:setMPMax()
 	npc[6].visible = false
 end
 
@@ -61643,12 +61652,12 @@ _0bac35:
 	characters[8]:setInitStats(17)
 	createObject(8)
 	characters[8].party = 1
-	character[8].sprite = 20
+	characters[8].anim = anims[1+20]
 	objs[8].palette = 0
 	characters[8].name = charInitNames[17]
 	characters[8].status &= ~0x4008
-	characters[8].hp max
-	characters[8].mp max
+	characters[8]:setHPMax()
+	characters[8]:setMPMax()
 	npc[6].visible = false
 	return
 
@@ -61660,12 +61669,12 @@ _0bac53=||do
 	characters[7]:setInitStats(16)
 	createObject(7)
 	characters[7].party = 1
-	character[7].sprite = 20
+	characters[7].anim = anims[1+20]
 	objs[7].palette = 0
 	characters[7].name = charInitNames[16]
 	characters[7].status &= ~0x4008
-	characters[7].hp max
-	characters[7].mp max
+	characters[7]:setHPMax()
+	characters[7]:setMPMax()
 	npc[1].visible = false
 end
 
@@ -61673,12 +61682,12 @@ _0bac82:
 	characters[8]:setInitStats(17)
 	createObject(8)
 	characters[8].party = 1
-	character[8].sprite = 20
+	characters[8].anim = anims[1+20]
 	objs[8].palette = 0
 	characters[8].name = charInitNames[17]
 	characters[8].status &= ~0x4008
-	characters[8].hp max
-	characters[8].mp max
+	characters[8]:setHPMax()
+	characters[8]:setMPMax()
 	npc[1].visible = false
 	return
 
@@ -61690,12 +61699,12 @@ _0baca0=||do
 	characters[7]:setInitStats(16)
 	createObject(7)
 	characters[7].party = 1
-	character[7].sprite = 20
+	characters[7].anim = anims[1+20]
 	objs[7].palette = 0
 	characters[7].name = charInitNames[16]
 	characters[7].status &= ~0x4008
-	characters[7].hp max
-	characters[7].mp max
+	characters[7]:setHPMax()
+	characters[7]:setMPMax()
 	npc[0].visible = false
 end
 
@@ -61703,12 +61712,12 @@ _0baccf:
 	characters[8]:setInitStats(17)
 	createObject(8)
 	characters[8].party = 1
-	character[8].sprite = 20
+	characters[8].anim = anims[1+20]
 	objs[8].palette = 0
 	characters[8].name = charInitNames[17]
 	characters[8].status &= ~0x4008
-	characters[8].hp max
-	characters[8].mp max
+	characters[8]:setHPMax()
+	characters[8]:setMPMax()
 	npc[0].visible = false
 	return
 
@@ -64740,15 +64749,15 @@ map156_touch18=||do
 		sleep(1/2)
 		characters[11]:setInitStats(11)
 		createObject(11)
-		character[11].sprite = 11
+		characters[11].anim = anims[1+11]
 		objs[11].palette = 3
 		characters[11].party = 0
 		gameState.mapFlag747 = true
 		characters[11].name = charInitNames[11]
 		characterNameChange(11)
 		characters[11].status &= ~0x4008
-		characters[11].hp max
-		characters[11].mp max
+		characters[11]:setHPMax()
+		characters[11]:setMPMax()
 		changeBackgroundPalette{func=2, color=7, intensity=0}
 		fadeIn(16)
 		sleep(1/2)
@@ -66279,7 +66288,7 @@ _0bcd24:
 	sleep(1/2)
 	characters[3]:setInitStats(3)
 	createObject(3)
-	character[3].sprite = 3
+	characters[3].anim = anims[1+3]
 	objs[3].palette = 4
 	sortObjects()
 	characters[3].name = charInitNames[3]
@@ -67168,8 +67177,8 @@ map332_npc13=||do
 	characters[3]:setFullHPMP()
 	gameState.mapFlag755 = true
 	characters[3].status &= ~0x4000
-	characters[3].hp max
-	characters[3].mp max
+	characters[3]:setHPMax()
+	characters[3]:setMPMax()
 	_0acfbd()
 	screenLocked = false
 	npc[13].solid = true
@@ -67839,7 +67848,7 @@ map349_npc0:
 	sleep(1)
 	dialog("An elderly gentleman, pure of heart, and learned in the ways of monsters...", {showTextOnly=true,bottomOfScreen=true})
 	sleep(1/2)
-	character[7].sprite = 7
+	characters[7].anim = anims[1+7]
 	objs[7].palette = 3
 	characters[7].name = charInitNames[7]
 	characterNameChange(7)
@@ -68019,7 +68028,7 @@ map349_npc0:
 	dialog("In her pictures she captures everything:\nforests, water, light...\nthe very essence of life...", {showTextOnly=true,bottomOfScreen=true})
 	sleep(1/2)
 	gameState.mapFlag459 = true
-	character[8].sprite = 8
+	characters[8].anim = anims[1+8]
 	objs[8].palette = 3
 	characters[8].name = charInitNames[8]
 	characterNameChange(8)
@@ -69663,15 +69672,15 @@ map343_npc4=||do
 	userControl = false
 	characters[7]:setInitStats(7)
 	createObject(7)
-	character[7].sprite = 7
+	characters[7].anim = anims[1+7]
 	objs[7].palette = 3
 	characters[7].party = 1
 	sortObjects()
 	gameState.mapFlag743 = true
 	gameState.mapFlag759 = true
 	characters[7].status &= ~0x4008
-	characters[7].hp max
-	characters[7].mp max
+	characters[7]:setHPMax()
+	characters[7]:setMPMax()
 	sortObjects()
 	playSound(137)
 	shakeScreen(251)
@@ -71524,8 +71533,8 @@ map371_touch0:
 	end}
 	characters[8]:setInitStats(8)
 	characters[8].status &= ~0x4008
-	characters[8].hp max
-	characters[8].mp max
+	characters[8]:setHPMax()
+	characters[8]:setMPMax()
 	createObject(8)
 	characters[8].party = 1
 	gameState.mapFlag460 = true
@@ -74092,7 +74101,7 @@ map375_touch6=||do
 	characters[14]:setInitStats(15)
 	createObject(14)
 	characters[14].party = 1
-	character[14].sprite = 16
+	characters[14].anim = anims[1+16]
 	objs[14].palette = 0
 	characters[14].name = charInitNames[15]
 	sortObjects()
@@ -74187,11 +74196,11 @@ map341_npc17=||do
 	createObject(15)
 	sortObjects()
 	characters[15].name = charInitNames[44]
-	character[15].sprite = 21
+	characters[15].anim = anims[1+21]
 	objs[15].palette = 3
-	characters[15].status &= ~0x0000
-	characters[15].hp max
-	characters[15].mp max
+	characters[15].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
+	characters[15]:setHPMax()
+	characters[15]:setMPMax()
 	battle{eventBattleOptionsIndex=124, background=63}
 	post_battle()
 	playSong(0)
@@ -74664,11 +74673,11 @@ map341_npc17=||do
 	createObject(15)
 	sortObjects()
 	characters[15].name = charInitNames[43]
-	character[15].sprite = 21
+	characters[15].anim = anims[1+21]
 	objs[15].palette = 3
-	characters[15].status &= ~0x0000
-	characters[15].hp max
-	characters[15].mp max
+	characters[15].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
+	characters[15]:setHPMax()
+	characters[15]:setMPMax()
 	battle{eventBattleOptionsIndex=97, background=63}
 	fadeIn(4)
 	waitForFade()
@@ -75653,7 +75662,7 @@ map341_npc17=||do
 	gameState.mapFlag763 = true
 	gameState.mapFlag758 = true
 	_0c0935()
-	characters[3].status &= ~0x0000
+	characters[3].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	gameState.mapFlag460 = false
 	gameState.mapFlag157 = true
 	gameState.mapFlag442 = true
@@ -81446,9 +81455,9 @@ _0c3178=||do
 
 _0c3188:
 	characters[1]:setFullHPMP()
-	characters[1].hp max
-	characters[1].mp max
-	characters[1].status &= ~0x0000
+	characters[1]:setHPMax()
+	characters[1]:setMPMax()
+	characters[1].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	gameState.mapFlag753 = true
 	character[1].visible = false
 	character[6].visible = false
@@ -82455,9 +82464,9 @@ map44_npc0=||do
 
 _0c3a32:
 	characters[10]:setFullHPMP()
-	characters[10].hp max
-	characters[10].mp max
-	characters[10].status &= ~0x0000
+	characters[10]:setHPMax()
+	characters[10]:setMPMax()
+	characters[10].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	gameState.mapFlag762 = true
 	npc[0].visible = false
 	sortObjects()
@@ -82472,7 +82481,7 @@ end
 _0c3a4c:
 	characters[10]:setInitStats(10)
 	createObject(10)
-	character[10].sprite = 10
+	characters[10].anim = anims[1+10]
 	objs[10].palette = 5
 	gameState.mapFlag762 = true
 	gameState.mapFlag746 = true
@@ -82563,9 +82572,9 @@ _0c3a4c:
 	sortObjects()
 
 _0c3ade:
-	characters[10].hp max
-	characters[10].mp max
-	characters[10].status &= ~0x0000
+	characters[10]:setHPMax()
+	characters[10]:setMPMax()
+	characters[10].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	fadeOut()
 	waitForFade()
 	npc[0].visible = false
@@ -82970,9 +82979,9 @@ map191_npc5=||do
 
 _0c3d52:
 	characters[9]:setFullHPMP()
-	characters[9].hp max
-	characters[9].mp max
-	characters[9].status &= ~0x0000
+	characters[9]:setHPMax()
+	characters[9]:setMPMax()
+	characters[9].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	gameState.mapFlag761 = true
 	sleep(12)
 	updateParty()
@@ -83899,9 +83908,9 @@ _0c427b:
 
 _0c42a1:
 	characters[2]:setFullHPMP()
-	characters[2].hp max
-	characters[2].mp max
-	characters[2].status &= ~0x0000
+	characters[2]:setHPMax()
+	characters[2]:setMPMax()
+	characters[2].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	gameState.mapFlag754 = true
 	setMap{mapIndex=180, dir=2, pos={0x2a, 0x38}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	updateParty()
@@ -84870,7 +84879,7 @@ map154_touch1=||do
 	for i=1,11 do
 		characters[0].hp +1
 	end
-	characters[0].status &= ~0x0000
+	characters[0].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	setMap{mapIndex=158, dir=0, pos={0x10, 0x14}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	updateParty()
 	screenLocked = true
@@ -85365,9 +85374,9 @@ map150_touch1:
 	characters[0]:setFullHPMP()
 	characters[0]:optimizeEquipment()
 	gameState.mapFlag752 = true
-	characters[0].hp max
-	characters[0].mp max
-	characters[0].status &= ~0x0000
+	characters[0]:setHPMax()
+	characters[0]:setMPMax()
+	characters[0].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	characters[0].status |= 0x0800
 	gameState.battleFlag58 = true
 	gameState.battleFlag57 = true
@@ -85975,9 +85984,9 @@ map150_touch1:
 	sortObjects()
 	gameState.mapFlag752 = true
 	characters[0]:setFullHPMP()
-	characters[0].hp max
-	characters[0].mp max
-	characters[0].status &= ~0x0000
+	characters[0]:setHPMax()
+	characters[0]:setMPMax()
+	characters[0].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	updateParty()
 	fadeIn(4)
 	waitForFade()
@@ -86558,9 +86567,9 @@ map362_touch0:
 
 _0c541d:
 	characters[7]:setFullHPMP()
-	characters[7].hp max
-	characters[7].mp max
-	characters[7].status &= ~0x0000
+	characters[7]:setHPMax()
+	characters[7]:setMPMax()
+	characters[7].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	gameState.mapFlag759 = true
 	_0acb95()
 	userControl = false
@@ -87342,9 +87351,9 @@ _0c5a6b:
 
 _0c5aad:
 	characters[5]:setFullHPMP()
-	characters[5].hp max
-	characters[5].mp max
-	characters[5].status &= ~0x0000
+	characters[5]:setHPMax()
+	characters[5]:setMPMax()
+	characters[5].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	gameState.mapFlag757 = true
 	setMap{mapIndex=305, dir=2, pos={0x0f, 0x0e}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	updateParty()
@@ -90566,7 +90575,7 @@ map191_npc0=||do
 	waitForFade()
 	characters[3]:setInitStats(3)
 	createObject(3)
-	character[3].sprite = 3
+	characters[3].anim = anims[1+3]
 	objs[3].palette = 4
 	sortObjects()
 	characters[3].name = charInitNames[3]
@@ -90670,10 +90679,10 @@ _0c704f:
 	characters[3]:setFullHPMP()
 	gameState.mapFlag739 = true
 	gameState.mapFlag755 = true
-	characters[3].status &= ~0x0000
-	characters[3].status |= 0x4000
-	characters[3].hp max
-	characters[3].mp max
+	characters[3].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
+	characters[3].hasInterceptor = true -- status flag 0x4000
+	characters[3]:setHPMax()
+	characters[3]:setMPMax()
 	updateParty()
 	gameState.mapFlag1617 = false
 	gameState.mapFlag398 = true
@@ -97556,11 +97565,11 @@ map42_touch0:
 	battle{eventBattleOptionsIndex=77, background=63, noSound=true, noBlur=true}
 	character[14].solid = true
 	character[15].solid = true
-	characters[14].status &= ~0x0000
-	characters[15].status &= ~0x0000
-	characters[0].status &= ~0x0000
-	characters[0].hp max
-	characters[0].mp max
+	characters[14].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
+	characters[15].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
+	characters[0].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
+	characters[0]:setHPMax()
+	characters[0]:setMPMax()
 	giveItem("Sleeping Bag")
 	giveItem("Sleeping Bag")
 	gameState.mapFlag449 = false
@@ -97636,10 +97645,10 @@ map30_npc10=||do
 		return
 	end
 
-	characters[49].hp max
-	characters[50].hp max
-	characters[51].hp max
-	characters[52].hp max
+	characters[49]:setHPMax()
+	characters[50]:setHPMax()
+	characters[51]:setHPMax()
+	characters[52]:setHPMax()
 	npc[1].solid = false
 	dialog"GIRL: Where am I...?"
 	sleep(1/2)
@@ -98029,7 +98038,6 @@ map20_touch3=||do
 end
 
 map50_touch0=||do
-map50_touch0:
 	if gameState.mapFlag302 then return end
 	objScript{obj=character[0], block=true, cb=|obj|do
 	    obj:setSpeed(2)
@@ -98339,13 +98347,13 @@ map50_touch0:
 	characters[15].name = charInitNames[41]
 	characters[15]:setInitStats(41)
 	createObject(15)
-	character[15].sprite = 21
+	characters[15].anim = anims[1+21]
 	objs[15].palette = 3
 	characters[15].party = 1
 	sortObjects()
-	characters[0].status |= 0x0008
+	characters[0].magitech = true
 	battle{eventBattleOptionsIndex=115, background=63, noSound=true, noBlur=true}
-	characters[0].status &= ~0x0000
+	characters[0].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	playSong(27)
 	characters[15].party = 0
 	sortObjects()
@@ -98551,7 +98559,7 @@ map50_touch0:
 	setMap{mapIndex=30, dir=2, pos={0x40, 0x21}, vehicle=0, manualFadeIn=true}
 	characters[1]:setInitStats(1)
 	createObject(1)
-	character[1].sprite = 1
+	characters[1].anim = anims[1+1]
 	objs[1].palette = 1
 	sortObjects()
 	gameState.mapFlag737 = true
@@ -99088,57 +99096,57 @@ _0ca93d:
 	characters[10].name = charInitNames[10]
 	characters[10]:setInitStats(10)
 	createObject(10)
-	character[10].sprite = 10
+	characters[10].anim = anims[1+10]
 	objs[10].palette = 5
 	characters[2].name = charInitNames[18]
 	characters[2]:setInitStats(18)
 	createObject(2)
-	character[2].sprite = 10
+	characters[2].anim = anims[1+10]
 	objs[2].palette = 5
 	characters[3].name = charInitNames[19]
 	characters[3]:setInitStats(19)
 	createObject(3)
-	character[3].sprite = 10
+	characters[3].anim = anims[1+10]
 	objs[3].palette = 5
 	characters[4].name = charInitNames[20]
 	characters[4]:setInitStats(20)
 	createObject(4)
-	character[4].sprite = 10
+	characters[4].anim = anims[1+10]
 	objs[4].palette = 5
 	characters[5].name = charInitNames[21]
 	characters[5]:setInitStats(21)
 	createObject(5)
-	character[5].sprite = 10
+	characters[5].anim = anims[1+10]
 	objs[5].palette = 5
 	characters[6].name = charInitNames[22]
 	characters[6]:setInitStats(22)
 	createObject(6)
-	character[6].sprite = 10
+	characters[6].anim = anims[1+10]
 	objs[6].palette = 5
 	characters[7].name = charInitNames[23]
 	characters[7]:setInitStats(23)
 	createObject(7)
-	character[7].sprite = 10
+	characters[7].anim = anims[1+10]
 	objs[7].palette = 5
 	characters[8].name = charInitNames[24]
 	characters[8]:setInitStats(24)
 	createObject(8)
-	character[8].sprite = 10
+	characters[8].anim = anims[1+10]
 	objs[8].palette = 5
 	characters[9].name = charInitNames[25]
 	characters[9]:setInitStats(25)
 	createObject(9)
-	character[9].sprite = 10
+	characters[9].anim = anims[1+10]
 	objs[9].palette = 5
 	characters[11].name = charInitNames[26]
 	characters[11]:setInitStats(26)
 	createObject(11)
-	character[11].sprite = 10
+	characters[11].anim = anims[1+10]
 	objs[11].palette = 5
 	characters[12].name = charInitNames[27]
 	characters[12]:setInitStats(27)
 	createObject(12)
-	character[12].sprite = 10
+	characters[12].anim = anims[1+10]
 	objs[12].palette = 5
 	characters[1].party = 1
 	characters[14].party = 0
@@ -99241,10 +99249,10 @@ _0caaba:
 	characters[50].hp +1
 	characters[51].hp +1
 	characters[52].hp +1
-	characters[49].status &= ~0x0000
-	characters[50].status &= ~0x0000
-	characters[51].status &= ~0x0000
-	characters[52].status &= ~0x0000
+	characters[49].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
+	characters[50].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
+	characters[51].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
+	characters[52].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	currentParty.pos = {14, 11}
 	objScript{obj=party[0], block=true, cb=|obj|do
 	    obj:doAction(40)
@@ -100113,12 +100121,12 @@ _0cadbf:
 	shakeScreen(243)
 	sleep(1)
 	gameState.mapFlag303 = true
-	characters[0].hp max
-	characters[1].hp max
-	characters[10].hp max
-	characters[0].status &= ~0x0000
-	characters[1].status &= ~0x0000
-	characters[10].status &= ~0x0000
+	characters[0]:setHPMax()
+	characters[1]:setHPMax()
+	characters[10]:setHPMax()
+	characters[0].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
+	characters[1].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
+	characters[10].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	character[1].solid = true
 	objScript{obj=party[0], block=true, cb=|obj|do
 	    obj:setSpeed(3)
@@ -104265,10 +104273,10 @@ _0cc8e7:
 	characters[50].hp +1
 	characters[51].hp +1
 	characters[52].hp +1
-	characters[49].status &= ~0x0000
-	characters[50].status &= ~0x0000
-	characters[51].status &= ~0x0000
-	characters[52].status &= ~0x0000
+	characters[49].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
+	characters[50].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
+	characters[51].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
+	characters[52].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	currentParty.pos = {25, 5}
 	objScript{obj=party[0], block=true, cb=|obj|do
 	    obj:doAction(40)
@@ -106448,7 +106456,7 @@ map23_npc12=||do
 	if not gameState.mapFlag575 then return end
 	characters[10]:setInitStats(10)
 	createObject(10)
-	character[10].sprite = 10
+	characters[10].anim = anims[1+10]
 	objs[10].palette = 5
 	gameState.mapFlag762 = true
 	gameState.mapFlag746 = true
@@ -106747,7 +106755,7 @@ map283_npc1=||do
 	if not gameState.mapFlag426 then goto ::_0cd88e:: end
 	characters[13]:setInitStats(13)
 	createObject(13)
-	character[13].sprite = 13
+	characters[13].anim = anims[1+13]
 	objs[13].palette = 5
 	gameState.mapFlag749 = true
 	gameState.mapFlag765 = true
@@ -108864,14 +108872,14 @@ map49_npc4=map49_npc7
 map49_npc5=map49_npc7
 
 _0ce499=||do
-	characters[49].hp max
-	characters[50].hp max
-	characters[51].hp max
-	characters[52].hp max
-	characters[49].mp max
-	characters[50].mp max
-	characters[51].mp max
-	characters[52].mp max
+	characters[49]:setHPMax()
+	characters[50]:setHPMax()
+	characters[51]:setHPMax()
+	characters[52]:setHPMax()
+	characters[49]:setMPMax()
+	characters[50]:setMPMax()
+	characters[51]:setMPMax()
+	characters[52]:setMPMax()
 	characters[49].status &= ~0x4000
 	characters[50].status &= ~0x4000
 	characters[51].status &= ~0x4000

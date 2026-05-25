@@ -126,6 +126,9 @@ scene_1.start = |:| do
 end
 
 scene_1.startClient = |:, client, loaded| do
+	-- give client background, voxel flags, etc
+	client:refreshStage(self.stage)
+
 	client.canTurnCamera = true
 	client.canControlLeader = true
 

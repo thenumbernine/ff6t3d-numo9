@@ -279,88 +279,97 @@ local buildCharAnim9=|name,sheetFrameIndex|do
 end
 
 
-anims = {
-	-- sheet 0
-	buildCharAnim40('terra', 40*0),
-	buildCharAnim40('locke', 40*1),	-- in 8x8 tiles, 16 tiles right, 6 tiles down
-	buildCharAnim40('cyan', 40*2),
-	buildCharAnim40('shadow', 40*3),
-	-- sheet 1
-	buildCharAnim40('edgar', 40*4),
-	buildCharAnim40('sabin', 40*5),
-	buildCharAnim40('celes', 40*6),
-	buildCharAnim40('strago', 40*7),
-	-- sheet 2
-	buildCharAnim40('relm', 40*8),
-	buildCharAnim40('setzer', 40*9),
-	buildCharAnim40('mog', 40*10),
-	buildCharAnim40('gau', 40*11),
-	-- sheet 3
-	buildCharAnim40('gogo', 40*12),
-	buildCharAnim40('umaro', 40*13),
-	buildCharAnim40('soldier', 40*14),
-	buildCharAnim40('imp', 40*15),
-	-- sheet 4
-	buildCharAnim40('leo', 40*16),
-	buildCharAnim40('banon', 40*17),
-	buildCharAnim40('morphed_terra', 40*18),
-	buildCharAnim40('merchant', 40*19),
-	-- sheet 5
-	buildCharAnim40('ghost', 40*20),
-	buildCharAnim40('kefka', 40*21),
-	-- from here on our they are 9-frames:
-	buildCharAnim9('gestahl', 40*22),
-	buildCharAnim9('elder', 40*22 + 9),
-	buildCharAnim9('man', 40*22 + 9*2),
-	buildCharAnim9('dog', 40*22 + 9*3),
-	buildCharAnim9('celes_in_dress', 40*22 + 9*4),
-	buildCharAnim9('scholar', 40*22 + 9*5),
-	--[[ TODO
-	-- 9x animations:
-	draco
-	arvis
-	returner
-	ultros
-	gau_dressed_up
-	hooker
-	figaro_chancellor
-	clyde
-	matron
-	blonde
-	boy
-	girl
-	bird
-	brunette
-	woman
-	opera_impressario
-	elder_esper
-	madiun
-	seigfreid
-	cid
-	maduin_or_idk
-	zozo_thief
-	another_madiun_or_idk
-	lone_wolf_or_esper
-	narshe_guard
-	phantom_train_conductor
-	sailor
-	bubbles_the_esper
-	another_lone_wolf
-	dragon
-	fish
-	some_guard
-	daryl
-	hidon_or_chupon
-	emperial_elite_guard
-	-- 1x animations:
-	ramuh
-	riding_returner
-	celes_in_chains
-	gau_dressed_1
-	gau_dressed_2
-	etc there's too many
-	--]]
-}
+do
+	local i = 0
+	-- +:= returns the value *after* increment
+	-- do I need to introduce ++i and i++ operators?
+	local inc = |d| do
+		local oldi = i
+		i += d
+		return oldi
+	end
+	anims = {
+		-- sheet 0
+		buildCharAnim40('terra', inc(40)),
+		buildCharAnim40('locke', inc(40)),	-- in 8x8 tiles, 16 tiles right, 6 tiles down
+		buildCharAnim40('cyan', inc(40)),
+		buildCharAnim40('shadow', inc(40)),
+		-- sheet 1
+		buildCharAnim40('edgar', inc(40)),
+		buildCharAnim40('sabin', inc(40)),
+		buildCharAnim40('celes', inc(40)),
+		buildCharAnim40('strago', inc(40)),
+		-- sheet 2
+		buildCharAnim40('relm', inc(40)),
+		buildCharAnim40('setzer', inc(40)),
+		buildCharAnim40('mog', inc(40)),
+		buildCharAnim40('gau', inc(40)),
+		-- sheet 3
+		buildCharAnim40('gogo', inc(40)),
+		buildCharAnim40('umaro', inc(40)),
+		buildCharAnim40('soldier', inc(40)),
+		buildCharAnim40('imp', inc(40)),
+		-- sheet 4
+		buildCharAnim40('leo', inc(40)),
+		buildCharAnim40('banon', inc(40)),
+		buildCharAnim40('morphed_terra', inc(40)),
+		buildCharAnim40('merchant', inc(40)),
+		-- sheet 5
+		buildCharAnim40('ghost', inc(40)),
+		buildCharAnim40('kefka', inc(40)),
+		buildCharAnim9('gestahl', inc(9)),
+		buildCharAnim9('elder', inc(9)),
+		buildCharAnim9('man', inc(9)),
+		buildCharAnim9('dog', inc(9)),
+		buildCharAnim9('celes_in_dress', inc(9)),
+		buildCharAnim9('scholar', inc(9)),
+		buildCharAnim9('draco', inc(9)),
+		buildCharAnim9('arvis', inc(9)),
+		buildCharAnim9('returner', inc(9)),
+		-- sheet 6
+		buildCharAnim9('ultros', inc(9)),
+		buildCharAnim9('gau_dressed_up', inc(9)),
+		buildCharAnim9('hooker', inc(9)),
+		buildCharAnim9('figaro_chancellor', inc(9)),
+		buildCharAnim9('clyde', inc(9)),
+		buildCharAnim9('matron', inc(9)),
+		buildCharAnim9('blonde', inc(9)),
+		buildCharAnim9('boy', inc(9)),
+		buildCharAnim9('girl', inc(9)),
+		buildCharAnim9('bird', inc(9)),
+		buildCharAnim9('brunette', inc(9)),
+		buildCharAnim9('woman', inc(9)),
+		buildCharAnim9('opera_impressario', inc(9)),
+		buildCharAnim9('elder_esper', inc(9)),
+		buildCharAnim9('madiun', inc(9)),
+		buildCharAnim9('seigfreid', inc(9)),
+		buildCharAnim9('cid', inc(9)),
+		buildCharAnim9('maduin_or_idk', inc(9)),
+		-- sheet 7
+		buildCharAnim9('zozo_thief', inc(9)),
+		buildCharAnim9('another_madiun_or_idk', inc(9)),
+		buildCharAnim9('lone_wolf_or_esper', inc(9)),
+		buildCharAnim9('narshe_guard', inc(9)),
+		buildCharAnim9('phantom_train_conductor', inc(9)),
+		buildCharAnim9('sailor', inc(9)),
+		buildCharAnim9('bubbles_the_esper', inc(9)),
+		buildCharAnim9('another_lone_wolf', inc(9)),
+		buildCharAnim9('dragon', inc(9)),
+		buildCharAnim9('fish', inc(9)),
+		buildCharAnim9('some_guard', inc(9)),
+		buildCharAnim9('daryl', inc(9)),
+		buildCharAnim9('hidon_or_chupon', inc(9)),
+		buildCharAnim9('emperial_elite_guard', inc(9)),
+		--[[ 1x animations:
+		buildCharAnim1('ramuh', inc(1))
+		buildCharAnim1('riding_returner', inc(1))
+		buildCharAnim1('celes_in_chains', inc(1))
+		buildCharAnim1('gau_dressed_1', inc(1))
+		buildCharAnim1('gau_dressed_2', inc(1))
+		--]]
+		-- etc there's too many, and they change after a while, especially for animated sprites liek save pionts or multi sized like owzer etc
+	}
+end
 
 table.insert(anims, buildStillAnim{
 	name = 'treasure',
