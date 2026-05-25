@@ -373,7 +373,7 @@ end
 
 table.insert(anims, buildStillAnim{
 	name = 'treasure',
-	sprite = (sheetBlobIndexForName!['Narshe'] << 10) | 2,
+	sprite = (sheetBlobIndexForName!['generic'] << 10) | 2,
 	size = vec2(2,2),
 })
 

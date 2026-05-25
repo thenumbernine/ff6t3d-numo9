@@ -376,8 +376,21 @@ end
 	if self.billboardPitch then
 		anglePitch = (anglePitch or 0) - view.tiltUpAngle
 	end
+	local radAnglePitch
 	if anglePitch then
-		matrot(math.rad(anglePitch), 1, 0, 0)
+		radAnglePitch = math.rad(anglePitch)
+		matrot(radAnglePitch, 1, 0, 0)
+	end
+	if self.billboardPitch then
+		-- will this help with heads in walls due to camera tilt?
+		-- TODO base this on the view.tiltUpAngle
+		mattrans(0, .3, .5)
+		-- tiltUpAngle == 90 <-> mattrans(0, 0, .5)
+		-- tiltUpAngle == 0 <-> mattrans(0, -.5, 0)
+		-- tiltUpAngle between <-> mattrans(0, cos(pitch), .5 * (1 - sin(pitch)))
+		--local cospitch = math.cos(radAnglePitch)
+		--local sinpitch = math.sin(radAnglePitch)
+		--mattrans(0, -.5 * sinpitch, .5 * cospitch)
 	end
 
 	local viewRelAngle = 90 * (self.dirIndex + 2) - view.angle

@@ -10,8 +10,12 @@ View.init=|:|do
 	self.zoomParam = 1	-- from 0=zoomed to 1=unzoomed
 
 	-- don't use 45 because its perfectly aligned with our 1:1 slopes....
+	-- tiltUpAngle = 0 <-> looking straight down
+	-- tiltUpAngle = 90 <-> looking along the horizon
 	self.tiltUpAngle = 50
-	self.angle = 90
+
+	self.angle = 90		-- yaw angle
+
 	self.destAngle = self.angle
 	self.center = vec3()
 	self.destCenter = vec3()

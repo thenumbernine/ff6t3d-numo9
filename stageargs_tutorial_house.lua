@@ -81,8 +81,12 @@ stageArgs:insert{
 		local NPC = |args|do
 			--args.job ??= jobs.Dancer -- mog for now
 			args.anim ??= anims.scholar
-			args.palette ??= paletteBlobIndexForName!['Characters #1']
-			args.paletteOffset ??= 1 << 4
+
+			-- map the game palette index to the charact
+			local paletteIndex = args.palette or 1
+			args.palette = paletteBlobIndexForName!['Characters #1'] + (paletteIndex >> 4)
+			args.paletteOffset = (paletteIndex & 0xf) << 4
+
 			args.army = npcArmy
 			-- TODO make a proper NPC non-battle-entity class that can walk and talk
 			-- or make battle a behavior/component
@@ -146,7 +150,7 @@ stageArgs:insert{
 NPC{
 	stage = stage,
 	standPos = map104pos(104, 47, 0),
-	--palette=1,
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(2),
 	wanderIdle = true,
 	walkSpeed = 6 * 1,	-- 1 == slow
@@ -168,6 +172,7 @@ We'll be here for you even if the world should crumble.]]
 NPC{
 	stage = stage,
 	standPos = map104pos(107, 47, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(3),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -198,7 +203,7 @@ NPC{
 	stage = stage,
 	standPos = map104pos(106, 47, 0),
 	--sprite=101,
-	--palette=5,
+	palette=5,
 	dirIndex = getDirIndexForOrigDir(0),
 	walkSpeed = 6 * 2,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -213,6 +218,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map104pos(94, 47, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(3),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -224,6 +230,7 @@ NPC{
 BattleEnt{
 	stage = stage,
 	standPos = map104pos(109, 49, 0),
+	--palette=0,
 	job = jobs.Ghost,
 	army = npcArmy,
 	dirIndex = getDirIndexForOrigDir(2),
@@ -247,6 +254,7 @@ BattleEnt{
 NPC{
 	stage = stage,
 	standPos = map104pos(98, 47, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -259,6 +267,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map105pos(56, 33, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(0),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -282,6 +291,7 @@ You'll revert to normal when struck by a weapon.
 NPC{
 	stage = stage,
 	standPos = map105pos(58, 33, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(0),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -293,6 +303,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map105pos(59, 32, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(3),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -309,6 +320,7 @@ HP gradually come back.
 NPC{
 	stage = stage,
 	standPos = map105pos(56, 31, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -320,6 +332,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map105pos(57, 31, 0),
+	paletet=1,
 	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -331,6 +344,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map105pos(58, 31, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -350,6 +364,7 @@ Once selected, will continue until the battle is over.
 NPC{
 	stage = stage,
 	standPos = map105pos(55, 32, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(1),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -361,6 +376,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map105pos(58, 29, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(3),
 	wanderIdle = true,
 	walkSpeed = 6 * 1,
@@ -373,6 +389,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map105pos(54, 30, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(2),
 	wanderIdle = true,
 	walkSpeed = 6 * 1,
@@ -386,6 +403,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map105pos(59, 29, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(0),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -404,7 +422,7 @@ Try bouncing an attack off a Rflect-protected individual in your party!
 NPC{
 	stage = stage,
 	standPos = map106pos(57, 30, 0),
-	--paletteOffset = 6 << 4,
+	palette = 1, -- 6,
 	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -416,7 +434,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map106pos(56, 30, 0),
-	--paletteOffset = 6 << 4,
+	palette = 1, -- 6,
 	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -429,7 +447,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map106pos(55, 30, 0),
-	--paletteOffset = 6 << 4,
+	palette = 1, -- 6,
 	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -441,7 +459,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map106pos(54, 30, 0),
-	--paletteOffset = 6 << 4,
+	palette = 1, -- 6,
 	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -454,7 +472,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map106pos(60, 28, 0),
-	--paletteOffset = 6 << 4,
+	palette = 1, -- 6,
 	dirIndex = getDirIndexForOrigDir(2),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -469,7 +487,7 @@ Use care when running!
 NPC{
 	stage = stage,
 	standPos = map106pos(59, 32, 0),
-	--paletteOffset = 6 << 4,
+	palette = 1, -- 6,
 	dirIndex = getDirIndexForOrigDir(2),
 	wanderIdle = true,
 	walkSpeed = 6 * 1,
@@ -484,7 +502,7 @@ White numerals appearing during battle are damage points. Green numerals are rec
 NPC{
 	stage = stage,
 	standPos = map106pos(61, 31, 0),
-	--paletteOffset = 6 << 4,
+	palette = 1, -- 6,
 	dirIndex = getDirIndexForOrigDir(3),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -497,7 +515,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map106pos(54, 33, 0),
-	--paletteOffset = 6 << 4,
+	palette = 1, -- 6,
 	dirIndex = getDirIndexForOrigDir(1),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -616,8 +634,8 @@ Time stops!
 NPC{
 	stage = stage,
 	standPos = map107pos(60, 32, 0),
+	palette = 1, -- 6,
 	--sprite=111,
-	--paletteOffset = 6 << 4,
 	dirIndex = getDirIndexForOrigDir(3),
 	walkSpeed = 6 * 2,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -629,6 +647,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map107pos(59, 32, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(1),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -640,6 +659,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map107pos(60, 29, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(1),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -651,6 +671,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map107pos(56, 29, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(0),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -662,6 +683,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map107pos(53, 28, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(1),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -675,6 +697,7 @@ Sometimes monsters lurk inside of treasure chests!
 NPC{
 	stage = stage,
 	standPos = map107pos(58, 29, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(0),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -687,6 +710,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map107pos(55, 31, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(1),
 	wanderIdle = true,
 	walkSpeed = 6 * 1,
@@ -699,6 +723,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map107pos(55, 32, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(3),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -715,6 +740,7 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map107pos(54, 32, 0),
+	palette=1,
 	dirIndex = getDirIndexForOrigDir(1),
 	walkSpeed = 6 * 1,
 	onAct = stopAndTurn(|ent, clientEnt, client|do
