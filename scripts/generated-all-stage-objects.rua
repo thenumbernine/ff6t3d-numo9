@@ -641,6 +641,7 @@ stageArgs[0] = {
 			setParentMap = 1,
 			showDestName = 0,
 		}
+
 		map0_start?()
 	end,
 }
@@ -1126,6 +1127,7 @@ stageArgs[1] = {
 			setParentMap = 1,
 			showDestName = 0,
 		}
+
 		map1_start?()
 	end,
 }
@@ -1158,6 +1160,7 @@ stageArgs[2] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map2_start?()
 	end,
 }
@@ -1248,6 +1251,7 @@ stageArgs[3] = {
 				map3_touch1()
 			end,
 		}
+
 		map3_start?()
 	end,
 }
@@ -1307,6 +1311,7 @@ stageArgs[4] = {
 				map4_npc2()
 			end,
 		}
+
 		map4_start?()
 	end,
 }
@@ -1340,6 +1345,7 @@ stageArgs[5] = {
 				map5_npc0()
 			end,
 		}
+
 		map5_start?()
 	end,
 }
@@ -1407,6 +1413,7 @@ stageArgs[6] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map6_start?()
 	end,
 }
@@ -1834,6 +1841,7 @@ stageArgs[7] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map7_start?()
 	end,
 }
@@ -1879,6 +1887,7 @@ stageArgs[8] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map8_start?()
 	end,
 }
@@ -1986,6 +1995,7 @@ stageArgs[9] = {
 				map9_touch0()
 			end,
 		}
+
 		map9_start?()
 	end,
 }
@@ -2241,6 +2251,7 @@ stageArgs[10] = {
 				map10_touch2()
 			end,
 		}
+
 		map10_start?()
 	end,
 }
@@ -2295,6 +2306,7 @@ stageArgs[11] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map11_start?()
 	end,
 }
@@ -2578,6 +2590,7 @@ stageArgs[12] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map12_start?()
 	end,
 }
@@ -2767,6 +2780,7 @@ stageArgs[13] = {
 				map13_npc12()
 			end,
 		}
+
 		map13_start?()
 	end,
 }
@@ -2813,6 +2827,7 @@ stageArgs[14] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map14_start?()
 	end,
 }
@@ -2913,6 +2928,7 @@ stageArgs[15] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map15_start?()
 	end,
 }
@@ -2959,6 +2975,7 @@ stageArgs[16] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map16_start?()
 	end,
 }
@@ -3175,6 +3192,7 @@ stageArgs[17] = {
 				map17_touch2()
 			end,
 		}
+
 		map17_start?()
 	end,
 }
@@ -3195,6 +3213,7 @@ stageArgs[18] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map18_start?()
 	end,
 }
@@ -3347,6 +3366,7 @@ stageArgs[19] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map19_start?()
 	end,
 }
@@ -4115,6 +4135,7 @@ stageArgs[20] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map20_start?()
 	end,
 }
@@ -4263,6 +4284,7 @@ stageArgs[21] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map21_start?()
 	end,
 }
@@ -4617,6 +4639,7 @@ stageArgs[22] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map22_start?()
 	end,
 }
@@ -4895,6 +4918,7 @@ stageArgs[23] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map23_start?()
 	end,
 }
@@ -5008,6 +5032,7 @@ stageArgs[24] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map24_start?()
 	end,
 }
@@ -5083,6 +5108,7 @@ stageArgs[25] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map25_start?()
 	end,
 }
@@ -5137,6 +5163,7 @@ stageArgs[26] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map26_start?()
 	end,
 }
@@ -5191,6 +5218,7 @@ stageArgs[27] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map27_start?()
 	end,
 }
@@ -5245,6 +5273,7 @@ stageArgs[28] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map28_start?()
 	end,
 }
@@ -5265,6 +5294,7 @@ stageArgs[29] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map29_start?()
 	end,
 }
@@ -5827,6 +5857,7 @@ stageArgs[30] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map30_start?()
 	end,
 }
@@ -5847,6 +5878,7 @@ stageArgs[31] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map31_start?()
 	end,
 }
@@ -6212,6 +6244,7 @@ stageArgs[32] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map32_start?()
 	end,
 }
@@ -6307,6 +6340,7 @@ stageArgs[33] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map33_start?()
 	end,
 }
@@ -6389,6 +6423,7 @@ stageArgs[34] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map34_start?()
 	end,
 }
@@ -6466,6 +6501,7 @@ stageArgs[35] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map35_start?()
 	end,
 }
@@ -6631,6 +6667,7 @@ stageArgs[36] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map36_start?()
 	end,
 }
@@ -6675,6 +6712,7 @@ stageArgs[37] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map37_start?()
 	end,
 }
@@ -6807,6 +6845,7 @@ stageArgs[38] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map38_start?()
 	end,
 }
@@ -6941,6 +6980,7 @@ stageArgs[39] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map39_start?()
 	end,
 }
@@ -6961,6 +7001,7 @@ stageArgs[40] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map40_start?()
 	end,
 }
@@ -7152,6 +7193,7 @@ stageArgs[41] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map41_start?()
 	end,
 }
@@ -7206,6 +7248,7 @@ stageArgs[42] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map42_start?()
 	end,
 }
@@ -7275,6 +7318,7 @@ stageArgs[43] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map43_start?()
 	end,
 }
@@ -7348,6 +7392,7 @@ stageArgs[44] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map44_start?()
 	end,
 }
@@ -7368,6 +7413,7 @@ stageArgs[45] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map45_start?()
 	end,
 }
@@ -7388,6 +7434,7 @@ stageArgs[46] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map46_start?()
 	end,
 }
@@ -7434,6 +7481,7 @@ stageArgs[47] = {
 				map47_npc1()
 			end,
 		}
+
 		map47_start?()
 	end,
 }
@@ -7478,6 +7526,7 @@ stageArgs[48] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map48_start?()
 	end,
 }
@@ -7806,6 +7855,7 @@ stageArgs[49] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map49_start?()
 	end,
 }
@@ -7973,6 +8023,7 @@ stageArgs[50] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map50_start?()
 	end,
 }
@@ -8173,6 +8224,7 @@ stageArgs[51] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map51_start?()
 	end,
 }
@@ -8378,6 +8430,7 @@ stageArgs[52] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map52_start?()
 	end,
 }
@@ -8444,6 +8497,7 @@ stageArgs[53] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map53_start?()
 	end,
 }
@@ -8503,6 +8557,7 @@ stageArgs[54] = {
 				map54_npc2()
 			end,
 		}
+
 		map54_start?()
 	end,
 }
@@ -9051,6 +9106,7 @@ stageArgs[55] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map55_start?()
 	end,
 }
@@ -9240,6 +9296,7 @@ stageArgs[56] = {
 				map56_npc12()
 			end,
 		}
+
 		map56_start?()
 	end,
 }
@@ -9337,6 +9394,7 @@ stageArgs[57] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map57_start?()
 	end,
 }
@@ -9448,6 +9506,7 @@ stageArgs[58] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map58_start?()
 	end,
 }
@@ -9956,6 +10015,7 @@ stageArgs[59] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map59_start?()
 	end,
 }
@@ -10053,6 +10113,7 @@ stageArgs[60] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map60_start?()
 	end,
 }
@@ -10244,6 +10305,7 @@ stageArgs[61] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map61_start?()
 	end,
 }
@@ -10349,6 +10411,7 @@ stageArgs[62] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map62_start?()
 	end,
 }
@@ -10498,6 +10561,7 @@ stageArgs[63] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map63_start?()
 	end,
 }
@@ -10737,6 +10801,7 @@ stageArgs[64] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map64_start?()
 	end,
 }
@@ -10777,6 +10842,7 @@ stageArgs[65] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map65_start?()
 	end,
 }
@@ -10817,6 +10883,7 @@ stageArgs[66] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map66_start?()
 	end,
 }
@@ -10850,6 +10917,7 @@ stageArgs[67] = {
 				map67_npc0()
 			end,
 		}
+
 		map67_start?()
 	end,
 }
@@ -10983,6 +11051,7 @@ stageArgs[68] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map68_start?()
 	end,
 }
@@ -11121,6 +11190,7 @@ stageArgs[69] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map69_start?()
 	end,
 }
@@ -11225,6 +11295,7 @@ stageArgs[70] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map70_start?()
 	end,
 }
@@ -11328,6 +11399,7 @@ stageArgs[71] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map71_start?()
 	end,
 }
@@ -11457,6 +11529,7 @@ stageArgs[72] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map72_start?()
 	end,
 }
@@ -11552,6 +11625,7 @@ stageArgs[73] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map73_start?()
 	end,
 }
@@ -12006,6 +12080,7 @@ stageArgs[74] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map74_start?()
 	end,
 }
@@ -12629,6 +12704,7 @@ stageArgs[75] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map75_start?()
 	end,
 }
@@ -12797,6 +12873,7 @@ stageArgs[76] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map76_start?()
 	end,
 }
@@ -12913,6 +12990,7 @@ stageArgs[77] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map77_start?()
 	end,
 }
@@ -13177,6 +13255,7 @@ stageArgs[78] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map78_start?()
 	end,
 }
@@ -13197,6 +13276,7 @@ stageArgs[79] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map79_start?()
 	end,
 }
@@ -13283,6 +13363,7 @@ stageArgs[80] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map80_start?()
 	end,
 }
@@ -13627,6 +13708,7 @@ stageArgs[81] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map81_start?()
 	end,
 }
@@ -13647,6 +13729,7 @@ stageArgs[82] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map82_start?()
 	end,
 }
@@ -13860,6 +13943,7 @@ stageArgs[83] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map83_start?()
 	end,
 }
@@ -13988,6 +14072,7 @@ stageArgs[84] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map84_start?()
 	end,
 }
@@ -14069,6 +14154,7 @@ stageArgs[85] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map85_start?()
 	end,
 }
@@ -14375,6 +14461,7 @@ stageArgs[86] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map86_start?()
 	end,
 }
@@ -14463,6 +14550,7 @@ stageArgs[87] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map87_start?()
 	end,
 }
@@ -14517,6 +14605,7 @@ stageArgs[88] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map88_start?()
 	end,
 }
@@ -14601,6 +14690,7 @@ stageArgs[89] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map89_start?()
 	end,
 }
@@ -14783,6 +14873,7 @@ stageArgs[90] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map90_start?()
 	end,
 }
@@ -14965,6 +15056,7 @@ stageArgs[91] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map91_start?()
 	end,
 }
@@ -15009,6 +15101,7 @@ stageArgs[92] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map92_start?()
 	end,
 }
@@ -15079,6 +15172,7 @@ stageArgs[93] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map93_start?()
 	end,
 }
@@ -15191,6 +15285,7 @@ stageArgs[94] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map94_start?()
 	end,
 }
@@ -15249,6 +15344,7 @@ stageArgs[95] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map95_start?()
 	end,
 }
@@ -15401,6 +15497,7 @@ stageArgs[96] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map96_start?()
 	end,
 }
@@ -15483,6 +15580,7 @@ stageArgs[97] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map97_start?()
 	end,
 }
@@ -15558,6 +15656,7 @@ stageArgs[98] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map98_start?()
 	end,
 }
@@ -15578,6 +15677,7 @@ stageArgs[99] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map99_start?()
 	end,
 }
@@ -15783,6 +15883,7 @@ stageArgs[100] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map100_start?()
 	end,
 }
@@ -15855,6 +15956,7 @@ stageArgs[101] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map101_start?()
 	end,
 }
@@ -15924,6 +16026,7 @@ stageArgs[102] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map102_start?()
 	end,
 }
@@ -15990,6 +16093,7 @@ stageArgs[103] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map103_start?()
 	end,
 }
@@ -16147,6 +16251,7 @@ stageArgs[104] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map104_start?()
 	end,
 }
@@ -16319,6 +16424,7 @@ stageArgs[105] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map105_start?()
 	end,
 }
@@ -16464,6 +16570,7 @@ stageArgs[106] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map106_start?()
 	end,
 }
@@ -16641,6 +16748,7 @@ stageArgs[107] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map107_start?()
 	end,
 }
@@ -16700,6 +16808,7 @@ stageArgs[108] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map108_start?()
 	end,
 }
@@ -16968,6 +17077,7 @@ stageArgs[109] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map109_start?()
 	end,
 }
@@ -17225,6 +17335,7 @@ stageArgs[110] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map110_start?()
 	end,
 }
@@ -17270,6 +17381,7 @@ stageArgs[111] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map111_start?()
 	end,
 }
@@ -17314,6 +17426,7 @@ stageArgs[112] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map112_start?()
 	end,
 }
@@ -17382,6 +17495,7 @@ stageArgs[113] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map113_start?()
 	end,
 }
@@ -17490,6 +17604,7 @@ stageArgs[114] = {
 				map114_touch3()
 			end,
 		}
+
 		map114_start?()
 	end,
 }
@@ -17574,6 +17689,7 @@ stageArgs[115] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map115_start?()
 	end,
 }
@@ -17646,6 +17762,7 @@ stageArgs[116] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map116_start?()
 	end,
 }
@@ -18211,6 +18328,7 @@ stageArgs[117] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map117_start?()
 	end,
 }
@@ -18231,6 +18349,7 @@ stageArgs[118] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map118_start?()
 	end,
 }
@@ -18981,6 +19100,7 @@ stageArgs[119] = {
 				map119_touch57()
 			end,
 		}
+
 		map119_start?()
 	end,
 }
@@ -19289,6 +19409,7 @@ stageArgs[120] = {
 				map120_touch5()
 			end,
 		}
+
 		map120_start?()
 	end,
 }
@@ -19500,6 +19621,7 @@ stageArgs[121] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map121_start?()
 	end,
 }
@@ -19520,6 +19642,7 @@ stageArgs[122] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map122_start?()
 	end,
 }
@@ -19989,6 +20112,7 @@ stageArgs[123] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map123_start?()
 	end,
 }
@@ -20064,6 +20188,7 @@ stageArgs[124] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map124_start?()
 	end,
 }
@@ -20246,6 +20371,7 @@ stageArgs[125] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map125_start?()
 	end,
 }
@@ -20819,6 +20945,7 @@ stageArgs[126] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map126_start?()
 	end,
 }
@@ -20898,6 +21025,7 @@ stageArgs[127] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map127_start?()
 	end,
 }
@@ -20956,6 +21084,7 @@ stageArgs[128] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map128_start?()
 	end,
 }
@@ -21106,6 +21235,7 @@ stageArgs[129] = {
 				map129_npc9()
 			end,
 		}
+
 		map129_start?()
 	end,
 }
@@ -21243,6 +21373,7 @@ stageArgs[130] = {
 				map130_npc8()
 			end,
 		}
+
 		map130_start?()
 	end,
 }
@@ -21310,6 +21441,7 @@ stageArgs[131] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map131_start?()
 	end,
 }
@@ -21355,6 +21487,7 @@ stageArgs[132] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map132_start?()
 	end,
 }
@@ -21453,6 +21586,7 @@ stageArgs[133] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map133_start?()
 	end,
 }
@@ -21518,6 +21652,7 @@ stageArgs[134] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map134_start?()
 	end,
 }
@@ -21562,6 +21697,7 @@ stageArgs[135] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map135_start?()
 	end,
 }
@@ -21634,6 +21770,7 @@ stageArgs[136] = {
 				map136_npc3()
 			end,
 		}
+
 		map136_start?()
 	end,
 }
@@ -21680,6 +21817,7 @@ stageArgs[137] = {
 				map137_npc1()
 			end,
 		}
+
 		map137_start?()
 	end,
 }
@@ -21700,6 +21838,7 @@ stageArgs[138] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map138_start?()
 	end,
 }
@@ -21967,6 +22106,7 @@ stageArgs[139] = {
 				map139_npc18()
 			end,
 		}
+
 		map139_start?()
 	end,
 }
@@ -22035,6 +22175,7 @@ stageArgs[140] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map140_start?()
 	end,
 }
@@ -22193,6 +22334,7 @@ stageArgs[141] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map141_start?()
 	end,
 }
@@ -22552,6 +22694,7 @@ stageArgs[142] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map142_start?()
 	end,
 }
@@ -22752,6 +22895,7 @@ stageArgs[143] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map143_start?()
 	end,
 }
@@ -23046,6 +23190,7 @@ stageArgs[144] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map144_start?()
 	end,
 }
@@ -23342,6 +23487,7 @@ stageArgs[145] = {
 				map145_touch8()
 			end,
 		}
+
 		map145_start?()
 	end,
 }
@@ -23507,6 +23653,7 @@ stageArgs[146] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map146_start?()
 	end,
 }
@@ -23631,6 +23778,7 @@ stageArgs[147] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map147_start?()
 	end,
 }
@@ -23729,6 +23877,7 @@ stageArgs[148] = {
 				map148_npc5()
 			end,
 		}
+
 		map148_start?()
 	end,
 }
@@ -23891,6 +24040,7 @@ stageArgs[149] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map149_start?()
 	end,
 }
@@ -24014,6 +24164,7 @@ stageArgs[150] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map150_start?()
 	end,
 }
@@ -24172,6 +24323,7 @@ stageArgs[151] = {
 				map151_touch5()
 			end,
 		}
+
 		map151_start?()
 	end,
 }
@@ -24278,6 +24430,7 @@ stageArgs[152] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map152_start?()
 	end,
 }
@@ -24450,6 +24603,7 @@ stageArgs[153] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map153_start?()
 	end,
 }
@@ -24777,6 +24931,7 @@ stageArgs[154] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map154_start?()
 	end,
 }
@@ -24839,6 +24994,7 @@ stageArgs[155] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map155_start?()
 	end,
 }
@@ -25185,6 +25341,7 @@ stageArgs[156] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map156_start?()
 	end,
 }
@@ -25541,6 +25698,7 @@ stageArgs[157] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map157_start?()
 	end,
 }
@@ -25831,6 +25989,7 @@ stageArgs[158] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map158_start?()
 	end,
 }
@@ -25890,6 +26049,7 @@ stageArgs[159] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map159_start?()
 	end,
 }
@@ -25935,6 +26095,7 @@ stageArgs[160] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map160_start?()
 	end,
 }
@@ -26005,6 +26166,7 @@ stageArgs[161] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map161_start?()
 	end,
 }
@@ -26056,6 +26218,7 @@ stageArgs[162] = {
 				map162_touch1()
 			end,
 		}
+
 		map162_start?()
 	end,
 }
@@ -26118,6 +26281,7 @@ stageArgs[163] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map163_start?()
 	end,
 }
@@ -26163,6 +26327,7 @@ stageArgs[164] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map164_start?()
 	end,
 }
@@ -26300,6 +26465,7 @@ stageArgs[165] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map165_start?()
 	end,
 }
@@ -26346,6 +26512,7 @@ stageArgs[166] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map166_start?()
 	end,
 }
@@ -26496,6 +26663,7 @@ stageArgs[167] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map167_start?()
 	end,
 }
@@ -26565,6 +26733,7 @@ stageArgs[168] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map168_start?()
 	end,
 }
@@ -26862,6 +27031,7 @@ stageArgs[169] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map169_start?()
 	end,
 }
@@ -26908,6 +27078,7 @@ stageArgs[170] = {
 				map170_npc1()
 			end,
 		}
+
 		map170_start?()
 	end,
 }
@@ -26961,6 +27132,7 @@ stageArgs[171] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map171_start?()
 	end,
 }
@@ -27086,6 +27258,7 @@ stageArgs[172] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map172_start?()
 	end,
 }
@@ -27146,6 +27319,7 @@ stageArgs[173] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map173_start?()
 	end,
 }
@@ -27192,6 +27366,7 @@ stageArgs[174] = {
 				map174_npc1()
 			end,
 		}
+
 		map174_start?()
 	end,
 }
@@ -27288,6 +27463,7 @@ stageArgs[175] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map175_start?()
 	end,
 }
@@ -27344,6 +27520,7 @@ stageArgs[176] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map176_start?()
 	end,
 }
@@ -27384,6 +27561,7 @@ stageArgs[177] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map177_start?()
 	end,
 }
@@ -27428,6 +27606,7 @@ stageArgs[178] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map178_start?()
 	end,
 }
@@ -27584,6 +27763,7 @@ stageArgs[179] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map179_start?()
 	end,
 }
@@ -27775,6 +27955,7 @@ stageArgs[180] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map180_start?()
 	end,
 }
@@ -27860,6 +28041,7 @@ stageArgs[181] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map181_start?()
 	end,
 }
@@ -27971,6 +28153,7 @@ stageArgs[182] = {
 				map182_npc6()
 			end,
 		}
+
 		map182_start?()
 	end,
 }
@@ -28134,6 +28317,7 @@ stageArgs[183] = {
 				map183_npc10()
 			end,
 		}
+
 		map183_start?()
 	end,
 }
@@ -28232,6 +28416,7 @@ stageArgs[184] = {
 				map184_npc5()
 			end,
 		}
+
 		map184_start?()
 	end,
 }
@@ -28303,6 +28488,7 @@ stageArgs[185] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map185_start?()
 	end,
 }
@@ -28357,6 +28543,7 @@ stageArgs[186] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map186_start?()
 	end,
 }
@@ -28477,6 +28664,7 @@ stageArgs[187] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map187_start?()
 	end,
 }
@@ -28874,6 +29062,7 @@ stageArgs[188] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map188_start?()
 	end,
 }
@@ -29123,6 +29312,7 @@ stageArgs[189] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map189_start?()
 	end,
 }
@@ -29156,6 +29346,7 @@ stageArgs[190] = {
 				map190_npc0()
 			end,
 		}
+
 		map190_start?()
 	end,
 }
@@ -29275,6 +29466,7 @@ stageArgs[191] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map191_start?()
 	end,
 }
@@ -29295,6 +29487,7 @@ stageArgs[192] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map192_start?()
 	end,
 }
@@ -29315,6 +29508,7 @@ stageArgs[193] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map193_start?()
 	end,
 }
@@ -29416,6 +29610,7 @@ stageArgs[194] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map194_start?()
 	end,
 }
@@ -29716,6 +29911,7 @@ stageArgs[195] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map195_start?()
 	end,
 }
@@ -29931,6 +30127,7 @@ stageArgs[196] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map196_start?()
 	end,
 }
@@ -30042,6 +30239,7 @@ stageArgs[197] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map197_start?()
 	end,
 }
@@ -30336,6 +30534,7 @@ stageArgs[198] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map198_start?()
 	end,
 }
@@ -30356,6 +30555,7 @@ stageArgs[199] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map199_start?()
 	end,
 }
@@ -30622,6 +30822,7 @@ stageArgs[200] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map200_start?()
 	end,
 }
@@ -30810,6 +31011,7 @@ stageArgs[201] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map201_start?()
 	end,
 }
@@ -30855,6 +31057,7 @@ stageArgs[202] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map202_start?()
 	end,
 }
@@ -30900,6 +31103,7 @@ stageArgs[203] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map203_start?()
 	end,
 }
@@ -30945,6 +31149,7 @@ stageArgs[204] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map204_start?()
 	end,
 }
@@ -31004,6 +31209,7 @@ stageArgs[205] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map205_start?()
 	end,
 }
@@ -31179,6 +31385,7 @@ stageArgs[206] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map206_start?()
 	end,
 }
@@ -31607,6 +31814,7 @@ stageArgs[207] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map207_start?()
 	end,
 }
@@ -31735,6 +31943,7 @@ stageArgs[208] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map208_start?()
 	end,
 }
@@ -31951,6 +32160,7 @@ stageArgs[209] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map209_start?()
 	end,
 }
@@ -32023,6 +32233,7 @@ stageArgs[210] = {
 				map210_npc3()
 			end,
 		}
+
 		map210_start?()
 	end,
 }
@@ -32095,6 +32306,7 @@ stageArgs[211] = {
 				map211_npc3()
 			end,
 		}
+
 		map211_start?()
 	end,
 }
@@ -32167,6 +32379,7 @@ stageArgs[212] = {
 				map212_npc3()
 			end,
 		}
+
 		map212_start?()
 	end,
 }
@@ -32239,6 +32452,7 @@ stageArgs[213] = {
 				map213_npc3()
 			end,
 		}
+
 		map213_start?()
 	end,
 }
@@ -32259,6 +32473,7 @@ stageArgs[214] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map214_start?()
 	end,
 }
@@ -32461,6 +32676,7 @@ stageArgs[215] = {
 				map215_npc13()
 			end,
 		}
+
 		map215_start?()
 	end,
 }
@@ -32533,6 +32749,7 @@ stageArgs[216] = {
 				map216_npc3()
 			end,
 		}
+
 		map216_start?()
 	end,
 }
@@ -32764,6 +32981,7 @@ stageArgs[217] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map217_start?()
 	end,
 }
@@ -33052,6 +33270,7 @@ stageArgs[218] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map218_start?()
 	end,
 }
@@ -33251,6 +33470,7 @@ stageArgs[219] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map219_start?()
 	end,
 }
@@ -33271,6 +33491,7 @@ stageArgs[220] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map220_start?()
 	end,
 }
@@ -33876,6 +34097,7 @@ stageArgs[221] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map221_start?()
 	end,
 }
@@ -33896,6 +34118,7 @@ stageArgs[222] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map222_start?()
 	end,
 }
@@ -33916,6 +34139,7 @@ stageArgs[223] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map223_start?()
 	end,
 }
@@ -33936,6 +34160,7 @@ stageArgs[224] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map224_start?()
 	end,
 }
@@ -34462,6 +34687,7 @@ stageArgs[225] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map225_start?()
 	end,
 }
@@ -34719,6 +34945,7 @@ stageArgs[226] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map226_start?()
 	end,
 }
@@ -34739,6 +34966,7 @@ stageArgs[227] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map227_start?()
 	end,
 }
@@ -34759,6 +34987,7 @@ stageArgs[228] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map228_start?()
 	end,
 }
@@ -34779,6 +35008,7 @@ stageArgs[229] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map229_start?()
 	end,
 }
@@ -34799,6 +35029,7 @@ stageArgs[230] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map230_start?()
 	end,
 }
@@ -35193,6 +35424,7 @@ stageArgs[231] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map231_start?()
 	end,
 }
@@ -35311,6 +35543,7 @@ stageArgs[232] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map232_start?()
 	end,
 }
@@ -35705,6 +35938,7 @@ stageArgs[233] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map233_start?()
 	end,
 }
@@ -35916,6 +36150,7 @@ stageArgs[234] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map234_start?()
 	end,
 }
@@ -36148,6 +36383,7 @@ stageArgs[235] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map235_start?()
 	end,
 }
@@ -36229,6 +36465,7 @@ stageArgs[236] = {
 				map236_touch0()
 			end,
 		}
+
 		map236_start?()
 	end,
 }
@@ -36458,6 +36695,7 @@ stageArgs[237] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map237_start?()
 	end,
 }
@@ -36571,6 +36809,7 @@ stageArgs[238] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map238_start?()
 	end,
 }
@@ -36773,6 +37012,7 @@ stageArgs[239] = {
 				map239_npc13()
 			end,
 		}
+
 		map239_start?()
 	end,
 }
@@ -36972,6 +37212,7 @@ stageArgs[240] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map240_start?()
 	end,
 }
@@ -37174,6 +37415,7 @@ stageArgs[241] = {
 				map241_npc13()
 			end,
 		}
+
 		map241_start?()
 	end,
 }
@@ -37741,6 +37983,7 @@ stageArgs[242] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map242_start?()
 	end,
 }
@@ -38124,6 +38367,7 @@ stageArgs[243] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map243_start?()
 	end,
 }
@@ -38519,6 +38763,7 @@ stageArgs[244] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map244_start?()
 	end,
 }
@@ -38587,6 +38832,7 @@ stageArgs[245] = {
 				map245_touch0()
 			end,
 		}
+
 		map245_start?()
 	end,
 }
@@ -38629,6 +38875,7 @@ stageArgs[246] = {
 				map246_touch0()
 			end,
 		}
+
 		map246_start?()
 	end,
 }
@@ -38739,6 +38986,7 @@ stageArgs[247] = {
 				map247_touch0()
 			end,
 		}
+
 		map247_start?()
 	end,
 }
@@ -38781,6 +39029,7 @@ stageArgs[248] = {
 				map248_touch0()
 			end,
 		}
+
 		map248_start?()
 	end,
 }
@@ -38849,6 +39098,7 @@ stageArgs[249] = {
 				map249_touch0()
 			end,
 		}
+
 		map249_start?()
 	end,
 }
@@ -39553,6 +39803,7 @@ stageArgs[250] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map250_start?()
 	end,
 }
@@ -39738,6 +39989,7 @@ stageArgs[251] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map251_start?()
 	end,
 }
@@ -39873,6 +40125,7 @@ stageArgs[252] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map252_start?()
 	end,
 }
@@ -40189,6 +40442,7 @@ stageArgs[253] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map253_start?()
 	end,
 }
@@ -40404,6 +40658,7 @@ stageArgs[254] = {
 				map254_npc14()
 			end,
 		}
+
 		map254_start?()
 	end,
 }
@@ -40489,6 +40744,7 @@ stageArgs[255] = {
 				map255_npc4()
 			end,
 		}
+
 		map255_start?()
 	end,
 }
@@ -40509,6 +40765,7 @@ stageArgs[256] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map256_start?()
 	end,
 }
@@ -40529,6 +40786,7 @@ stageArgs[257] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map257_start?()
 	end,
 }
@@ -40549,6 +40807,7 @@ stageArgs[258] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map258_start?()
 	end,
 }
@@ -40608,6 +40867,7 @@ stageArgs[259] = {
 				map259_npc2()
 			end,
 		}
+
 		map259_start?()
 	end,
 }
@@ -40654,6 +40914,7 @@ stageArgs[260] = {
 				map260_npc1()
 			end,
 		}
+
 		map260_start?()
 	end,
 }
@@ -40830,6 +41091,7 @@ stageArgs[261] = {
 				map261_npc11()
 			end,
 		}
+
 		map261_start?()
 	end,
 }
@@ -41289,6 +41551,7 @@ stageArgs[262] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map262_start?()
 	end,
 }
@@ -41641,6 +41904,7 @@ stageArgs[263] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map263_start?()
 	end,
 }
@@ -41798,6 +42062,7 @@ stageArgs[264] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map264_start?()
 	end,
 }
@@ -41818,6 +42083,7 @@ stageArgs[265] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map265_start?()
 	end,
 }
@@ -41864,6 +42130,7 @@ stageArgs[266] = {
 				map266_npc1()
 			end,
 		}
+
 		map266_start?()
 	end,
 }
@@ -41908,6 +42175,7 @@ stageArgs[267] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map267_start?()
 	end,
 }
@@ -41993,6 +42261,7 @@ stageArgs[268] = {
 				map268_npc4()
 			end,
 		}
+
 		map268_start?()
 	end,
 }
@@ -42037,6 +42306,7 @@ stageArgs[269] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map269_start?()
 	end,
 }
@@ -42091,6 +42361,7 @@ stageArgs[270] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map270_start?()
 	end,
 }
@@ -42143,6 +42414,7 @@ stageArgs[271] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map271_start?()
 	end,
 }
@@ -42263,6 +42535,7 @@ stageArgs[272] = {
 				map272_touch0()
 			end,
 		}
+
 		map272_start?()
 	end,
 }
@@ -42320,6 +42593,7 @@ stageArgs[273] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map273_start?()
 	end,
 }
@@ -42617,6 +42891,7 @@ stageArgs[274] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map274_start?()
 	end,
 }
@@ -42637,6 +42912,7 @@ stageArgs[275] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map275_start?()
 	end,
 }
@@ -43195,6 +43471,7 @@ stageArgs[276] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map276_start?()
 	end,
 }
@@ -43239,6 +43516,7 @@ stageArgs[277] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map277_start?()
 	end,
 }
@@ -43284,6 +43562,7 @@ stageArgs[278] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map278_start?()
 	end,
 }
@@ -43350,6 +43629,7 @@ stageArgs[279] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map279_start?()
 	end,
 }
@@ -43822,6 +44102,7 @@ stageArgs[280] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map280_start?()
 	end,
 }
@@ -43967,6 +44248,7 @@ stageArgs[281] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map281_start?()
 	end,
 }
@@ -44073,6 +44355,7 @@ stageArgs[282] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map282_start?()
 	end,
 }
@@ -44141,6 +44424,7 @@ stageArgs[283] = {
 				map283_touch0()
 			end,
 		}
+
 		map283_start?()
 	end,
 }
@@ -44530,6 +44814,7 @@ stageArgs[284] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map284_start?()
 	end,
 }
@@ -44650,6 +44935,7 @@ stageArgs[285] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map285_start?()
 	end,
 }
@@ -44670,6 +44956,7 @@ stageArgs[286] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map286_start?()
 	end,
 }
@@ -44744,6 +45031,7 @@ stageArgs[287] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map287_start?()
 	end,
 }
@@ -44803,6 +45091,7 @@ stageArgs[288] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map288_start?()
 	end,
 }
@@ -44848,6 +45137,7 @@ stageArgs[289] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map289_start?()
 	end,
 }
@@ -44893,6 +45183,7 @@ stageArgs[290] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map290_start?()
 	end,
 }
@@ -45133,6 +45424,7 @@ stageArgs[291] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map291_start?()
 	end,
 }
@@ -45219,6 +45511,7 @@ stageArgs[292] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map292_start?()
 	end,
 }
@@ -45287,6 +45580,7 @@ stageArgs[293] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map293_start?()
 	end,
 }
@@ -45331,6 +45625,7 @@ stageArgs[294] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map294_start?()
 	end,
 }
@@ -45375,6 +45670,7 @@ stageArgs[295] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map295_start?()
 	end,
 }
@@ -45423,6 +45719,7 @@ stageArgs[296] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map296_start?()
 	end,
 }
@@ -45478,6 +45775,7 @@ stageArgs[297] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map297_start?()
 	end,
 }
@@ -45522,6 +45820,7 @@ stageArgs[298] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map298_start?()
 	end,
 }
@@ -45878,6 +46177,7 @@ stageArgs[299] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map299_start?()
 	end,
 }
@@ -46144,6 +46444,7 @@ stageArgs[300] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map300_start?()
 	end,
 }
@@ -46238,6 +46539,7 @@ stageArgs[301] = {
 				map301_touch0()
 			end,
 		}
+
 		map301_start?()
 	end,
 }
@@ -46431,6 +46733,7 @@ stageArgs[302] = {
 				map302_npc12()
 			end,
 		}
+
 		map302_start?()
 	end,
 }
@@ -46511,6 +46814,7 @@ stageArgs[303] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map303_start?()
 	end,
 }
@@ -46563,6 +46867,7 @@ stageArgs[304] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map304_start?()
 	end,
 }
@@ -46938,6 +47243,7 @@ stageArgs[305] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map305_start?()
 	end,
 }
@@ -47191,6 +47497,7 @@ stageArgs[306] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map306_start?()
 	end,
 }
@@ -47233,6 +47540,7 @@ stageArgs[307] = {
 				map307_touch0()
 			end,
 		}
+
 		map307_start?()
 	end,
 }
@@ -47275,6 +47583,7 @@ stageArgs[308] = {
 				map308_touch0()
 			end,
 		}
+
 		map308_start?()
 	end,
 }
@@ -47317,6 +47626,7 @@ stageArgs[309] = {
 				map309_touch0()
 			end,
 		}
+
 		map309_start?()
 	end,
 }
@@ -47359,6 +47669,7 @@ stageArgs[310] = {
 				map310_touch0()
 			end,
 		}
+
 		map310_start?()
 	end,
 }
@@ -47515,6 +47826,7 @@ stageArgs[311] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map311_start?()
 	end,
 }
@@ -47557,6 +47869,7 @@ stageArgs[312] = {
 				map312_touch0()
 			end,
 		}
+
 		map312_start?()
 	end,
 }
@@ -48004,6 +48317,7 @@ stageArgs[313] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map313_start?()
 	end,
 }
@@ -48036,6 +48350,7 @@ stageArgs[314] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map314_start?()
 	end,
 }
@@ -48877,6 +49192,7 @@ stageArgs[315] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map315_start?()
 	end,
 }
@@ -48909,6 +49225,7 @@ stageArgs[316] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map316_start?()
 	end,
 }
@@ -49568,6 +49885,7 @@ stageArgs[317] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map317_start?()
 	end,
 }
@@ -49674,6 +49992,7 @@ stageArgs[318] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map318_start?()
 	end,
 }
@@ -49786,6 +50105,7 @@ stageArgs[319] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map319_start?()
 	end,
 }
@@ -49916,6 +50236,7 @@ stageArgs[320] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map320_start?()
 	end,
 }
@@ -50078,6 +50399,7 @@ stageArgs[321] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map321_start?()
 	end,
 }
@@ -50168,6 +50490,7 @@ stageArgs[322] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map322_start?()
 	end,
 }
@@ -50511,6 +50834,7 @@ stageArgs[323] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map323_start?()
 	end,
 }
@@ -50825,6 +51149,7 @@ stageArgs[324] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map324_start?()
 	end,
 }
@@ -50867,6 +51192,7 @@ stageArgs[325] = {
 				map325_touch0()
 			end,
 		}
+
 		map325_start?()
 	end,
 }
@@ -50931,6 +51257,7 @@ stageArgs[326] = {
 				map326_touch0()
 			end,
 		}
+
 		map326_start?()
 	end,
 }
@@ -51003,6 +51330,7 @@ stageArgs[327] = {
 				map327_touch0()
 			end,
 		}
+
 		map327_start?()
 	end,
 }
@@ -51045,6 +51373,7 @@ stageArgs[328] = {
 				map328_touch0()
 			end,
 		}
+
 		map328_start?()
 	end,
 }
@@ -51089,6 +51418,7 @@ stageArgs[329] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map329_start?()
 	end,
 }
@@ -51346,6 +51676,7 @@ stageArgs[330] = {
 				map330_touch4()
 			end,
 		}
+
 		map330_start?()
 	end,
 }
@@ -51422,6 +51753,7 @@ stageArgs[331] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map331_start?()
 	end,
 }
@@ -51733,6 +52065,7 @@ stageArgs[332] = {
 				map332_touch3()
 			end,
 		}
+
 		map332_start?()
 	end,
 }
@@ -51753,6 +52086,7 @@ stageArgs[333] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map333_start?()
 	end,
 }
@@ -52398,6 +52732,7 @@ stageArgs[334] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map334_start?()
 	end,
 }
@@ -52455,6 +52790,7 @@ stageArgs[335] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map335_start?()
 	end,
 }
@@ -52540,6 +52876,7 @@ stageArgs[336] = {
 				map336_npc4()
 			end,
 		}
+
 		map336_start?()
 	end,
 }
@@ -52799,6 +53136,7 @@ stageArgs[337] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map337_start?()
 	end,
 }
@@ -52904,6 +53242,7 @@ stageArgs[338] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map338_start?()
 	end,
 }
@@ -52972,6 +53311,7 @@ stageArgs[339] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map339_start?()
 	end,
 }
@@ -53389,6 +53729,7 @@ stageArgs[340] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map340_start?()
 	end,
 }
@@ -54027,6 +54368,7 @@ stageArgs[341] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map341_start?()
 	end,
 }
@@ -54073,6 +54415,7 @@ stageArgs[342] = {
 				map342_npc1()
 			end,
 		}
+
 		map342_start?()
 	end,
 }
@@ -54628,6 +54971,7 @@ stageArgs[343] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map343_start?()
 	end,
 }
@@ -55050,6 +55394,7 @@ stageArgs[344] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map344_start?()
 	end,
 }
@@ -55138,6 +55483,7 @@ stageArgs[345] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map345_start?()
 	end,
 }
@@ -55218,6 +55564,7 @@ stageArgs[346] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map346_start?()
 	end,
 }
@@ -55286,6 +55633,7 @@ stageArgs[347] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map347_start?()
 	end,
 }
@@ -55355,6 +55703,7 @@ stageArgs[348] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map348_start?()
 	end,
 }
@@ -55730,6 +56079,7 @@ stageArgs[349] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map349_start?()
 	end,
 }
@@ -55784,6 +56134,7 @@ stageArgs[350] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map350_start?()
 	end,
 }
@@ -56323,6 +56674,7 @@ stageArgs[351] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map351_start?()
 	end,
 }
@@ -56367,6 +56719,7 @@ stageArgs[352] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map352_start?()
 	end,
 }
@@ -56773,6 +57126,7 @@ stageArgs[353] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map353_start?()
 	end,
 }
@@ -56990,6 +57344,7 @@ stageArgs[354] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map354_start?()
 	end,
 }
@@ -57299,6 +57654,7 @@ stageArgs[355] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map355_start?()
 	end,
 }
@@ -57423,6 +57779,7 @@ stageArgs[356] = {
 				map356_npc7()
 			end,
 		}
+
 		map356_start?()
 	end,
 }
@@ -57508,6 +57865,7 @@ stageArgs[357] = {
 				map357_npc4()
 			end,
 		}
+
 		map357_start?()
 	end,
 }
@@ -57559,6 +57917,7 @@ stageArgs[358] = {
 				map358_touch1()
 			end,
 		}
+
 		map358_start?()
 	end,
 }
@@ -57615,6 +57974,7 @@ stageArgs[359] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map359_start?()
 	end,
 }
@@ -57671,6 +58031,7 @@ stageArgs[360] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map360_start?()
 	end,
 }
@@ -57727,6 +58088,7 @@ stageArgs[361] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map361_start?()
 	end,
 }
@@ -57938,6 +58300,7 @@ stageArgs[362] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map362_start?()
 	end,
 }
@@ -58006,6 +58369,7 @@ stageArgs[363] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map363_start?()
 	end,
 }
@@ -58306,6 +58670,7 @@ stageArgs[364] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map364_start?()
 	end,
 }
@@ -58355,6 +58720,7 @@ stageArgs[365] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map365_start?()
 	end,
 }
@@ -58404,6 +58770,7 @@ stageArgs[366] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map366_start?()
 	end,
 }
@@ -58444,6 +58811,7 @@ stageArgs[367] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map367_start?()
 	end,
 }
@@ -58498,6 +58866,7 @@ stageArgs[368] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map368_start?()
 	end,
 }
@@ -58538,6 +58907,7 @@ stageArgs[369] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map369_start?()
 	end,
 }
@@ -58578,6 +58948,7 @@ stageArgs[370] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map370_start?()
 	end,
 }
@@ -58718,6 +59089,7 @@ stageArgs[371] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map371_start?()
 	end,
 }
@@ -58868,6 +59240,7 @@ stageArgs[372] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map372_start?()
 	end,
 }
@@ -58954,6 +59327,7 @@ stageArgs[373] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map373_start?()
 	end,
 }
@@ -58994,6 +59368,7 @@ stageArgs[374] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map374_start?()
 	end,
 }
@@ -59425,6 +59800,7 @@ stageArgs[375] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map375_start?()
 	end,
 }
@@ -59614,6 +59990,7 @@ stageArgs[376] = {
 				map376_npc12()
 			end,
 		}
+
 		map376_start?()
 	end,
 }
@@ -59848,6 +60225,7 @@ stageArgs[377] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map377_start?()
 	end,
 }
@@ -60021,6 +60399,7 @@ stageArgs[378] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map378_start?()
 	end,
 }
@@ -60041,6 +60420,7 @@ stageArgs[379] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map379_start?()
 	end,
 }
@@ -60061,6 +60441,7 @@ stageArgs[380] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map380_start?()
 	end,
 }
@@ -60159,6 +60540,7 @@ stageArgs[381] = {
 				map381_npc5()
 			end,
 		}
+
 		map381_start?()
 	end,
 }
@@ -60211,6 +60593,7 @@ stageArgs[382] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map382_start?()
 	end,
 }
@@ -60263,6 +60646,7 @@ stageArgs[383] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map383_start?()
 	end,
 }
@@ -60675,6 +61059,7 @@ stageArgs[384] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map384_start?()
 	end,
 }
@@ -61107,6 +61492,7 @@ stageArgs[385] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map385_start?()
 	end,
 }
@@ -61169,6 +61555,7 @@ stageArgs[386] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map386_start?()
 	end,
 }
@@ -61189,6 +61576,7 @@ stageArgs[387] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map387_start?()
 	end,
 }
@@ -61209,6 +61597,7 @@ stageArgs[388] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map388_start?()
 	end,
 }
@@ -61333,6 +61722,7 @@ stageArgs[389] = {
 				map389_npc7()
 			end,
 		}
+
 		map389_start?()
 	end,
 }
@@ -61418,6 +61808,7 @@ stageArgs[390] = {
 				map390_npc4()
 			end,
 		}
+
 		map390_start?()
 	end,
 }
@@ -61771,6 +62162,7 @@ stageArgs[391] = {
 			setParentMap = 0,
 			showDestName = 1,
 		}
+
 		map391_start?()
 	end,
 }
@@ -61830,6 +62222,7 @@ stageArgs[392] = {
 				map392_npc2()
 			end,
 		}
+
 		map392_start?()
 	end,
 }
@@ -62046,6 +62439,7 @@ stageArgs[393] = {
 				map393_touch17()
 			end,
 		}
+
 		map393_start?()
 	end,
 }
@@ -62561,6 +62955,7 @@ stageArgs[394] = {
 				map394_touch22()
 			end,
 		}
+
 		map394_start?()
 	end,
 }
@@ -62646,6 +63041,7 @@ stageArgs[395] = {
 				map395_npc4()
 			end,
 		}
+
 		map395_start?()
 	end,
 }
@@ -62756,6 +63152,7 @@ stageArgs[396] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map396_start?()
 	end,
 }
@@ -62880,6 +63277,7 @@ stageArgs[397] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map397_start?()
 	end,
 }
@@ -62996,6 +63394,7 @@ stageArgs[398] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map398_start?()
 	end,
 }
@@ -63121,6 +63520,7 @@ stageArgs[399] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map399_start?()
 	end,
 }
@@ -63232,6 +63632,7 @@ stageArgs[400] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map400_start?()
 	end,
 }
@@ -63428,6 +63829,7 @@ stageArgs[401] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map401_start?()
 	end,
 }
@@ -63494,6 +63896,7 @@ stageArgs[402] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map402_start?()
 	end,
 }
@@ -63514,6 +63917,7 @@ stageArgs[403] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map403_start?()
 	end,
 }
@@ -63680,6 +64084,7 @@ stageArgs[404] = {
 				map404_touch8()
 			end,
 		}
+
 		map404_start?()
 	end,
 }
@@ -63828,6 +64233,7 @@ stageArgs[405] = {
 				map405_touch6()
 			end,
 		}
+
 		map405_start?()
 	end,
 }
@@ -64287,6 +64693,7 @@ stageArgs[406] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map406_start?()
 	end,
 }
@@ -64512,6 +64919,7 @@ stageArgs[407] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map407_start?()
 	end,
 }
@@ -64629,6 +65037,7 @@ stageArgs[408] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map408_start?()
 	end,
 }
@@ -64721,6 +65130,7 @@ stageArgs[409] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map409_start?()
 	end,
 }
@@ -64955,6 +65365,7 @@ stageArgs[410] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map410_start?()
 	end,
 }
@@ -65077,6 +65488,7 @@ stageArgs[411] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map411_start?()
 	end,
 }
@@ -65140,6 +65552,7 @@ stageArgs[412] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map412_start?()
 	end,
 }
@@ -65409,6 +65822,7 @@ stageArgs[413] = {
 			setParentMap = 0,
 			showDestName = 0,
 		}
+
 		map413_start?()
 	end,
 }
@@ -65429,6 +65843,7 @@ stageArgs[414] = {
 	showTimer=true,
 	enableBattles=true,
 	onload = |stage|do
+
 		map414_start?()
 	end,
 }
