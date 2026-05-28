@@ -7,6 +7,7 @@ this script is gonna pop out entities for *everything*
 ( to do with the hand tuned script of everything)
 ... but not doing anything for voxelmaps just yet.
 --]]
+local ffi = require 'ffi'
 local path = require 'ext.path'
 local range = require 'ext.range'
 
@@ -26,6 +27,78 @@ local BlobVoxelMap = require 'numo9.blob.voxelmap'
 local Voxel = ffi.typeof'Voxel'
 --]=]
 
+--[[
+for palettes ... maps have 16*8*48 = 6144 = 256*24 palettes...
+- WoB & WoR
+- serpent trench
+- WoB airship & WoR airship
+--]]
+local paletteFileIndex = 41
+local dstpath = path'out'
+local function copyPals(title)
+	for i=1,math.huge do
+		local src = dstpath/('palette'..i..'.png')
+		if not src:exists() then break end
+		local dst = 'palette'..paletteFileIndex..'.png'
+		src:move(dst)
+		print("\t'"..title..' #'..i.."',	-- "..paletteFileIndex)
+		paletteFileIndex = paletteFileIndex + 1
+	end
+end
+
+local makePaletteSets = require 'ff6.graphics'.makePaletteSets
+-- map palettes 1-24 ...
+makePaletteSets(
+	game,
+	dstpath,
+	game.mapPalettes,
+	ffi.sizeof(game.mapPalettes) / ffi.sizeof(game.RGBA5551),
+	function(index) return bit.band(0xf, index) == 0 end
+)
+copyPals'maps'
+
+makePaletteSets(
+	game,
+	dstpath,
+	game.WoBPalettes,
+	(
+		ffi.sizeof(game.WoBPalettes)
+		+ ffi.sizeof(game.WoRPalettes)
+	) / ffi.sizeof(game.RGBA5551),
+	function(index) return bit.band(0xf, index) == 0 end
+)
+copyPals'world'
+
+makePaletteSets(
+	game,
+	dstpath,
+	game.setzerAirshipPalette,
+	(
+		ffi.sizeof(game.setzerAirshipPalette)
+		+ ffi.sizeof(game.darylAirshipPalette)
+	) / ffi.sizeof(game.RGBA5551),
+	function(index) return bit.band(0xf, index) == 0 end
+)
+copyPals'airship'
+
+do
+	local serpentTrenchPalette = game.decompress(
+		game.SerpentTrenchPalettesCompressed,
+		ffi.sizeof(game.SerpentTrenchPalettesCompressed)
+	)
+	makePaletteSets(
+		game,
+		dstpath,
+		serpentTrenchPalette,
+		#serpentTrenchPalette / ffi.sizeof(game.RGBA5551),
+		function(index) return bit.band(0xf, index) == 0 end
+	)
+	copyPals'serpent trench'
+end
+
+os.exit()
+
+
 -- TODO output this one file per map
 for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	local map = game.getMap(mapIndex)
@@ -35,9 +108,10 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	print()
 	print('-- map '..mapIndex)
 
+	-- this is the name to be used for stageIndexForName, voxelmapIndexForName, sheetBlobIndexForName, paletteBlobIndexForName, etc
 	local ident = 'Generated - '..mapIndex..' '..tostring(game.mapNames[mapIndex])
 
-	print('stageArgs['..mapIndex..'] = {')
+	print('stageArgs:insert{')
 	-- game args:
 	print('', 'name = "'..ident..'",')
 	print('', 'voxelmap = "'..ident..'",')
