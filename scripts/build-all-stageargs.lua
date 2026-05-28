@@ -27,6 +27,11 @@ local BlobVoxelMap = require 'numo9.blob.voxelmap'
 local Voxel = ffi.typeof'Voxel'
 --]=]
 
+--------------------------  palettes --------------------------
+print()
+print'-- paletteBlobNameForIndex entries:'
+print()
+
 --[[
 for palettes ... maps have 16*8*48 = 6144 = 256*24 palettes...
 - WoB & WoR
@@ -96,8 +101,10 @@ do
 	copyPals'serpent trench'
 end
 
-os.exit()
-
+--------------------------  stage args --------------------------
+print()
+print'-- stageArgs entries:'
+print()
 
 -- TODO output this one file per map
 for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
