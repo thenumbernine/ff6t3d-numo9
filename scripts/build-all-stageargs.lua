@@ -117,6 +117,7 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	print('-- map '..mapIndex)
 
 	-- this is the name to be used for stageIndexForName, voxelmapIndexForName, sheetBlobIndexForName, paletteBlobIndexForName, etc
+	error('TODO FIXME the name is wrong, get it from a better place')
 	local name = game.mapNames[mapIndex]
 	name = name and tostring(name) or nil
 	if name == '' then name = nil end

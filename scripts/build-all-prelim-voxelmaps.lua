@@ -38,8 +38,7 @@ prelimDir:mkdir(true)
 local voxelmapIndex = 27
 local nextSheetIndex = 35
 local sheetIndexes = {}
--- skip WoB and WoR ... (and serpent trench?)
-for mapIndex=2,game.countof(game.maps)-1 do
+for mapIndex=0,game.countof(game.maps)-1 do
 	-- now 1) we need to reduce from 512 to 256 tiles, so count them up
 	-- and 2) output a voxelmap per FF6 map, and maybe trim them down to traversable region
 	local mapInfo = game.getMap(mapIndex)
@@ -94,7 +93,12 @@ for mapIndex=2,game.countof(game.maps)-1 do
 	I'll just output layer1 and go from there
 	--]]
 
-	local size = vec3i(mapWidth, mapHeight, 1)
+	-- remove layer-3's ... right?
+	local zAndLayers = table.mapi(mapInfo.zAndLayers, function(v,k,t)
+		if v[2] ~= 3 then return v, #t+1 end
+	end)
+
+	local size = vec3i(mapWidth, mapHeight, #zAndLayers)
 	local voxelmap
 	local v = vector(Voxel, 3 + size:volume())
 	ffi.cast('vec3i*', v.v)[0] = size
@@ -103,94 +107,102 @@ for mapIndex=2,game.countof(game.maps)-1 do
 	end
 	voxelmap = BlobVoxelMap(v:dataToStr())
 
-	local layerIndex = 1
-	local layout = layouts[layerIndex]
-	local layoutData = layout and layout.data
-	if not layoutData then
-		print('!!! WARNING !!! missing layoutData for map '..mapIndex)
-	else
-		local posx, posy = 0, 0
-		if layerPos[layerIndex]
-		-- if we have a position for the layer, but we're using parallax, then the position is going to be relative to the view
-		--and map.parallax == 0
-		then
-			posx, posy = layerPos[layerIndex]:unpack()
-		end
+	for z=0,tonumber(size.z)-1 do
+		local zIndex, layerIndex = table.unpack(zAndLayers[z+1])
 
-		local layoutptr = ffi.cast('uint8_t*', layoutData)
-		local layerSize = layerSizes[layerIndex]
-
-
-		for y=0,tonumber(size.y)-1 do	-- from bottom to top of 2D map, per-row (important for north-facing-stairs sake)
-			for x=0,tonumber(size.x)-1 do
-				local srcX = (x - posx) % layerSize.x
-				local srcY = (y - posy) % layerSize.y
-				tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
-
-				local vox = voxelmap:getVoxelBlobPtr(x, y, 0)
-				vox.intval = 0
-				vox.spriteIndex = tile44to55(tile16x16Index)		--TODO
-				vox.mesh3DIndex = 0		-- cube
-				vox.orientation = 34	-- flip y
+		local layout = layouts[layerIndex]
+		local layoutData = layout and layout.data
+		if not layoutData then
+			print('!!! WARNING !!! missing layoutData for map '..mapIndex)
+		else
+			local posx, posy = 0, 0
+			if layerPos[layerIndex]
+			-- if we have a position for the layer, but we're using parallax, then the position is going to be relative to the view
+			--and map.parallax == 0
+			then
+				posx, posy = layerPos[layerIndex]:unpack()
 			end
-		end
 
-		path(prelimDir/('voxelmap'..voxelmapIndex..'.vox')):write(voxelmap:toBinStr())
+			local layoutptr = ffi.cast('uint8_t*', layoutData)
+			local layerSize = layerSizes[layerIndex]
 
-		local tilesetIndex = map.tileset1	-- 'tileset'..layerIndex
-		local tilesheetIdent = table{tilesetIndex}:append(mapInfo.gfxIndexes):mapi(tostring):concat'_'
+			for y=0,tonumber(size.y)-1 do	-- from bottom to top of 2D map, per-row (important for north-facing-stairs sake)
+				for x=0,tonumber(size.x)-1 do
+					local mapX = x
+					local mapY = mapHeight-1 - y
+					local srcX = (mapX - posx) % layerSize.x
+					local srcY = (mapY - posy) % layerSize.y
+					tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
 
-		local sheetIndex = sheetIndexes[tilesheetIdent]
-		if not sheetIndex then
-			sheetIndex = nextSheetIndex
-			sheetIndexes[tilesheetIdent] = sheetIndex
-			nextSheetIndex = nextSheetIndex + 1
-
-			local gfxDatas = mapInfo.gfxIndexes:mapi(function(i)
-				local gfx = game.getMapTileGraphics(i)
-				if not gfx then return end
-				return gfx.data
-			end)
-
-			local size = vec2d(16, 16)
-			local img = Image(16 * size.x, 16 * size.y, 1, 'uint8_t'):clear()
-			-- what is its format?
-			local tile16x16 = 0
-			local worldInfo = game.worldInfos[mapIndex+1]	-- worldInfos is 1-based
-			for j=0,size.y-1 do
-				local y = bit.lshift(j, 4)
-				for i=0,size.x-1 do
-					local x = bit.lshift(i, 4)
-
-					if worldInfo then
-						game.layer1worlddrawtile16x16(
-							img, x, y,
-							tile16x16,
-							worldInfo.tilesetdata,	--game.tilesetDatas[layer],
-										--game.mapTilesetCache[tilesetIndex].data,
-							worldInfo.gfxdata	--gfxDatas[layer]
-						)
-					else
-						game.layer1and2drawtile16x16(
-							img, x, y,
-							tile16x16,
-							--map.tilesetDatas[layer]
-							game.mapTilesetCache[tilesetIndex].data,
-							nil,
-							gfxDatas,
-							nil -- mapInfo.gfxLayer3 and mapInfo.gfxLayer3.data
-						)
-					end
-
-					tile16x16 = tile16x16 + 1
+					local vox = voxelmap:getVoxelBlobPtr(x, y, z)
+					vox.intval = 0
+					vox.spriteIndex = tile44to55(tile16x16Index)		--TODO
+					vox.mesh3DIndex = 0		-- cube
+					vox.orientation = 34	-- flip y
 				end
 			end
-			img.palette = mapInfo.palette
-			img:save(prelimDir/('sheet'..sheetIndex..'.png'))
 		end
-		print('map '..mapIndex..' uses sheet '..sheetIndex)
-
-		voxelmapIndex = voxelmapIndex + 1
-	--	break
+		path(prelimDir/('voxelmap'..voxelmapIndex..'.vox')):write(voxelmap:toBinStr())
 	end
+
+	-- voxelmaps just get one 256x256
+	-- so somehow I gotta cram two into one here...
+	--local tilesetIndex = map['tileset'..layerIndex]
+	local tilesetIndex = map.tileset1	-- 'tileset'..layerIndex
+
+	-- cache identifier
+	local tilesheetIdent = table{tilesetIndex}:append(mapInfo.gfxIndexes):mapi(tostring):concat'_'
+	local sheetIndex = sheetIndexes[tilesheetIdent]
+	if not sheetIndex then
+		sheetIndex = nextSheetIndex
+		sheetIndexes[tilesheetIdent] = sheetIndex
+		nextSheetIndex = nextSheetIndex + 1
+
+		local gfxDatas = mapInfo.gfxIndexes:mapi(function(i)
+			local gfx = game.getMapTileGraphics(i)
+			if not gfx then return end
+			return gfx.data
+		end)
+
+		local size = vec2d(16, 16)
+		local img = Image(16 * size.x, 16 * size.y, 1, 'uint8_t'):clear()
+		-- what is its format?
+		local tile16x16 = 0
+		local worldInfo = game.worldInfos[mapIndex+1]	-- worldInfos is 1-based
+		for j=0,size.y-1 do
+			local y = bit.lshift(j, 4)
+			for i=0,size.x-1 do
+				local x = bit.lshift(i, 4)
+
+				if worldInfo then
+					game.layer1worlddrawtile16x16(
+						img, x, y,
+						tile16x16,
+						worldInfo.tilesetdata,	--game.tilesetDatas[layer],
+									--game.mapTilesetCache[tilesetIndex].data,
+						worldInfo.gfxdata	--gfxDatas[layer]
+					)
+				else
+					game.layer1and2drawtile16x16(
+						img, x, y,
+						tile16x16,
+						--map.tilesetDatas[layer]
+						game.mapTilesetCache[tilesetIndex].data,
+						nil,
+						gfxDatas,
+						nil -- mapInfo.gfxLayer3 and mapInfo.gfxLayer3.data
+					)
+				end
+
+				tile16x16 = tile16x16 + 1
+			end
+		end
+		img.palette = mapInfo.palette
+		img:save(prelimDir/('sheet'..sheetIndex..'.png'))
+	end
+
+	print('map '..mapIndex..' uses sheet '..sheetIndex)
+
+	voxelmapIndex = voxelmapIndex + 1
+--	break
 end
