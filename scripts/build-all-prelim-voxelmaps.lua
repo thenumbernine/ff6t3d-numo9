@@ -7,6 +7,10 @@ local ffi = require 'ffi'
 local path = require 'ext.path'
 local table = require 'ext.table'
 local range = require 'ext.range'
+local vec2d = require 'vec-ffi.vec2d'
+local vec3i = require 'vec-ffi.vec3i'
+local vector = require 'stl.vector-lua'
+local Image = require 'image'
 
 -- load ROM relative to exec path
 local infn = assert(..., "expected ROM filename")
@@ -15,18 +19,40 @@ local game = require 'ff6'((assert(path(infn):read())))
 -- then chdir to the script's location
 path(arg[0]):getdir():cd()
 
-for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
+-- then add numo9s location to the requires...
+package.path = package.path..';../../?.lua'
+local BlobVoxelMap = require 'numo9.blob.voxelmap'
+local Voxel = ffi.typeof'Voxel'
+
+-- convert from 4-bit xy ff6 16x16 tilemap index to numo9 5-bit xy 8x8 tilemap index
+local function tile44to55(index)
+	return bit.bor(
+		bit.lshift(bit.band(0x0f, index), 1),
+		bit.lshift(bit.band(0xf0, index), 2)
+	)
+end
+
+local prelimDir = path'prelim-voxelmaps'
+prelimDir:mkdir(true)
+
+local voxelmapIndex = 27
+local nextSheetIndex = 35
+local sheetIndexes = {}
+-- skip WoB and WoR ... (and serpent trench?)
+for mapIndex=2,game.countof(game.maps)-1 do
 	-- now 1) we need to reduce from 512 to 256 tiles, so count them up
 	-- and 2) output a voxelmap per FF6 map, and maybe trim them down to traversable region
-	local map = game.getMap(mapIndex)
-	local layerSizes = map.layerSizes
-	local layerPos = map.layerPos
-	local layouts = map.layouts
+	local mapInfo = game.getMap(mapIndex)
+	local map = mapInfo.map
+	local layerSizes = mapInfo.layerSizes
+	local layerPos = mapInfo.layerPos
+	local layouts = mapInfo.layouts
 
 	local mapWidth, mapHeight = layerSizes[1].x, layerSizes[1].y
 
 	print('map', mapIndex)
 	-- hist per layer
+	--[[
 	local hists = {}
 	for layerIndex=1,2 do
 		local hist = {}
@@ -38,7 +64,7 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 					local posx, posy = 0, 0
 					if layerPos[layerIndex]
 					-- if we have a position for the layer, but we're using parallax, then the position is going to be relative to the view
-					--and map.parallax == 0
+					--and mapInfo.parallax == 0
 					then
 						posx, posy = layerPos[layerIndex]:unpack()
 					end
@@ -60,4 +86,111 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	end
 	print('', 'total unique keys', #table.keys(hists[1]) + #table.keys(hists[2]))
 	print('', 'total overlapping keys', #table(table.unpack(hists)):keys())
+	--]]
+	--[[
+	hmm, each layer has a sepate tilesheetIndex ... and the {tilesheet[layer], gfx1, gfx2, gfx3, gfx4} tuple is what determines the tiles to be drawn ...
+	so snes ff6 has 2 x 256x256 sheets ... but mine just has 1 x 256x256 ...
+	hmm so should I even bother make a histogram, or nah?
+	I'll just output layer1 and go from there
+	--]]
+
+	local size = vec3i(mapWidth, mapHeight, 1)
+	local voxelmap
+	local v = vector(Voxel, 3 + size:volume())
+	ffi.cast('vec3i*', v.v)[0] = size
+	for i=3,3+size:volume()-1 do
+		v.v[i].intval = 0xffffffff
+	end
+	voxelmap = BlobVoxelMap(v:dataToStr())
+
+	local layerIndex = 1
+	local layout = layouts[layerIndex]
+	local layoutData = layout and layout.data
+	if not layoutData then
+		print('!!! WARNING !!! missing layoutData for map '..mapIndex)
+	else
+		local posx, posy = 0, 0
+		if layerPos[layerIndex]
+		-- if we have a position for the layer, but we're using parallax, then the position is going to be relative to the view
+		--and map.parallax == 0
+		then
+			posx, posy = layerPos[layerIndex]:unpack()
+		end
+
+		local layoutptr = ffi.cast('uint8_t*', layoutData)
+		local layerSize = layerSizes[layerIndex]
+
+
+		for y=0,tonumber(size.y)-1 do	-- from bottom to top of 2D map, per-row (important for north-facing-stairs sake)
+			for x=0,tonumber(size.x)-1 do
+				local srcX = (x - posx) % layerSize.x
+				local srcY = (y - posy) % layerSize.y
+				tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
+
+				local vox = voxelmap:getVoxelBlobPtr(x, y, 0)
+				vox.intval = 0
+				vox.spriteIndex = tile44to55(tile16x16Index)		--TODO
+				vox.mesh3DIndex = 0		-- cube
+				vox.orientation = 34	-- flip y
+			end
+		end
+
+		path(prelimDir/('voxelmap'..voxelmapIndex..'.vox')):write(voxelmap:toBinStr())
+
+		local tilesetIndex = map.tileset1	-- 'tileset'..layerIndex
+		local tilesheetIdent = table{tilesetIndex}:append(mapInfo.gfxIndexes):mapi(tostring):concat'_'
+
+		local sheetIndex = sheetIndexes[tilesheetIdent]
+		if not sheetIndex then
+			sheetIndex = nextSheetIndex
+			sheetIndexes[tilesheetIdent] = sheetIndex
+			nextSheetIndex = nextSheetIndex + 1
+
+			local gfxDatas = mapInfo.gfxIndexes:mapi(function(i)
+				local gfx = game.getMapTileGraphics(i)
+				if not gfx then return end
+				return gfx.data
+			end)
+
+			local size = vec2d(16, 16)
+			local img = Image(16 * size.x, 16 * size.y, 1, 'uint8_t'):clear()
+			-- what is its format?
+			local tile16x16 = 0
+			local worldInfo = game.worldInfos[mapIndex+1]	-- worldInfos is 1-based
+			for j=0,size.y-1 do
+				local y = bit.lshift(j, 4)
+				for i=0,size.x-1 do
+					local x = bit.lshift(i, 4)
+
+					if worldInfo then
+						game.layer1worlddrawtile16x16(
+							img, x, y,
+							tile16x16,
+							worldInfo.tilesetdata,	--game.tilesetDatas[layer],
+										--game.mapTilesetCache[tilesetIndex].data,
+							worldInfo.gfxdata	--gfxDatas[layer]
+						)
+					else
+						game.layer1and2drawtile16x16(
+							img, x, y,
+							tile16x16,
+							--map.tilesetDatas[layer]
+							game.mapTilesetCache[tilesetIndex].data,
+							nil,
+							gfxDatas,
+							nil -- mapInfo.gfxLayer3 and mapInfo.gfxLayer3.data
+						)
+					end
+
+					tile16x16 = tile16x16 + 1
+				end
+			end
+			img.palette = mapInfo.palette
+			img:save(prelimDir/('sheet'..sheetIndex..'.png'))
+		end
+		print('map '..mapIndex..' uses sheet '..sheetIndex)
+
+		voxelmapIndex = voxelmapIndex + 1
+	--	break
+	end
 end

@@ -9,6 +9,7 @@ this script is gonna pop out entities for *everything*
 --]]
 local ffi = require 'ffi'
 local path = require 'ext.path'
+local table = require 'ext.table'
 local range = require 'ext.range'
 
 -- load ROM relative to exec path
@@ -108,15 +109,18 @@ print()
 
 -- TODO output this one file per map
 for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
-	local map = game.getMap(mapIndex)
-	local layerSizes = map.layerSizes
+	local mapInfo = game.getMap(mapIndex)
+	local layerSizes = mapInfo.layerSizes
 	local mapWidth, mapHeight = layerSizes[1].x, layerSizes[1].y
 
 	print()
 	print('-- map '..mapIndex)
 
 	-- this is the name to be used for stageIndexForName, voxelmapIndexForName, sheetBlobIndexForName, paletteBlobIndexForName, etc
-	local ident = 'Generated - '..mapIndex..' '..tostring(game.mapNames[mapIndex])
+	local name = game.mapNames[mapIndex]
+	name = name and tostring(name) or nil
+	if name == '' then name = nil end
+	local ident = table{'Generated', tostring(mapIndex), name}:concat' - '
 
 	print('stageArgs:insert{')
 	-- game args:
@@ -125,7 +129,8 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	-- TODO based on tiles
 	print('', 'sheet = sheetBlobIndexForName!["'..ident..'"],')
 	-- TODO based on palette
-	print('', 'palette = paletteBlobIndexForName!["'..ident..'"],')
+	print('', 'palette = paletteBlobIndexForName!["maps #1"] + ('..mapInfo.map.palette..' >> 4),')
+	print('', 'paletteOffset = '..mapInfo.map.palette..' & 0xf,')
 	--[[
 exit border will turn into parent map
 	exitBorderDestStageIndex = "Narshe",
@@ -164,14 +169,14 @@ these are all outside vs inside flags:
 		'showTimer',
 		'enableBattles',
 	} do
-		if map[field] ~= 0 then
+		if mapInfo.map[field] ~= 0 then
 			print('', field..'=true,')
 		end
 	end
 	-- game args:
 	print('', 'onload = |stage|do')
 
-	for npcIndexPlus1,n in ipairs(map.npcs) do
+	for npcIndexPlus1,n in ipairs(mapInfo.npcs) do
 		local npcIndex = npcIndexPlus1 - 1
 		local x, y = n.x, mapHeight-1 - n.y
 		print('', '', '-- maps['..mapIndex..'].npcs['..npcIndex..'] = '..n)
@@ -202,7 +207,7 @@ these are all outside vs inside flags:
 		print('', '', '}')
 	end
 
-	for treasureIndexPlus1,t in ipairs(map.treasures) do
+	for treasureIndexPlus1,t in ipairs(mapInfo.treasures) do
 		local treasureIndex = treasureIndexPlus1-1
 		local x = t.pos.x
 		local y = mapHeight-1 - t.pos.y
@@ -238,7 +243,7 @@ these are all outside vs inside flags:
 		print('', '', '}')
 	end
 
-	for touchTriggerIndexPlus1,t in ipairs(map.touchTriggers) do
+	for touchTriggerIndexPlus1,t in ipairs(mapInfo.touchTriggers) do
 		local touchTriggerIndex = touchTriggerIndexPlus1-1
 		local x = t.pos.x
 		local y = mapHeight-1 - t.pos.y
@@ -253,7 +258,7 @@ these are all outside vs inside flags:
 		print('', '', '}')
 	end
 
-	for doorIndexPlus1,d in ipairs(map.doors) do
+	for doorIndexPlus1,d in ipairs(mapInfo.doors) do
 		local doorIndex = doorIndexPlus1-1
 		local x = d.pos.x
 		local y = mapHeight-1 - d.pos.y
@@ -280,7 +285,7 @@ these are all outside vs inside flags:
 		print('', '', '}')
 	end
 
-	for doorIndexPlus1,d in ipairs(map.bigDoors) do
+	for doorIndexPlus1,d in ipairs(mapInfo.bigDoors) do
 		local doorIndex = doorIndexPlus1-1
 		local x = d.pos.x
 		local y = mapHeight-1 - d.pos.y
