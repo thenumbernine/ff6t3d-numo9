@@ -50,65 +50,22 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	local layerPos = mapInfo.layerPos
 	local layouts = mapInfo.layouts
 
-	local gfxDatas = mapInfo.gfxIndexes:mapi(function(i)
-		local gfx = game.getMapTileGraphics(i)
-		if not gfx then return end
-		return gfx.data
+	local gfxDatas = range(4):mapi(function(i)
+		local gfx = mapInfo.gfxs[i]
+		return gfx and gfx.data
 	end)
 
 	local mapWidth, mapHeight = layerSizes[1].x, layerSizes[1].y
 
 	print('map', mapIndex)
-	-- hist per layer
-	--[[
-	local hists = {}
-	for layerIndex=1,2 do
-		local hist = {}
-		for y=0,mapHeight-1 do
-			for x=0,mapWidth-1 do
-				local layout = layouts[layerIndex]
-				local layoutData = layout and layout.data
-				if layoutData then
-					local posx, posy = 0, 0
-					if layerPos[layerIndex]
-					-- if we have a position for the layer, but we're using parallax, then the position is going to be relative to the view
-					--and mapInfo.parallax == 0
-					then
-						posx, posy = layerPos[layerIndex]:unpack()
-					end
 
-					local layoutptr = ffi.cast('uint8_t*', layoutData)
-					local layerSize = layerSizes[layerIndex]
-					local srcX = (x - posx) % layerSize.x
-					local srcY = (y - posy) % layerSize.y
-					local tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
-					hist[tile16x16Index] = (hist[tile16x16Index] or 0) + 1
-					-- record histogram of tile16x16's per each layer (since they use different sheets)
-
-					-- next time through map this tile16x16Index to our known used ones
-				end
-			end
-		end
-		print('', 'layer', layerIndex, 'unique tiles used', #table.keys(hist)) --'hist', require 'ext.tolua'(hist, {indent=false}))
-		hists[layerIndex] = hist
-	end
-	print('', 'total unique keys', #table.keys(hists[1]) + #table.keys(hists[2]))
-	print('', 'total overlapping keys', #table(table.unpack(hists)):keys())
-	--]]
-	--[[
-	hmm, each layer has a sepate tilesheetIndex ... and the {tilesheet[layer], gfx1, gfx2, gfx3, gfx4} tuple is what determines the tiles to be drawn ...
-	so snes ff6 has 2 x 256x256 sheets ... but mine just has 1 x 256x256 ...
-	hmm so should I even bother make a histogram, or nah?
-	I'll just output layer1 and go from there
-	--]]
-
-	-- remove layer-3's ... right?
+	-- remove layer-3's
 	local zAndLayers = table.mapi(mapInfo.zAndLayers, function(v,k,t)
 		if v[2] ~= 3 then return v, #t+1 end
 	end)
 	--:reverse()
 
-	local size = vec3i(mapWidth, mapHeight, #zAndLayers)
+	local size = vec3i(mapWidth, mapHeight, 1)
 	local voxelmap
 	local v = vector(Voxel, 3 + size:volume())
 	ffi.cast('vec3i*', v.v)[0] = size
@@ -123,15 +80,17 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	local tileSheetIndexForSrcIndex = {}
 	local tileSheetIndexForTileStr = {}
 
-	for z=0,tonumber(size.z)-1 do
-		local zIndex, layerIndex = table.unpack(zAndLayers[z+1])
+	for _,zAndLayer in ipairs(zAndLayers) do
+		local zIndex, layerIndex = table.unpack(zAndLayer)
 
 		-- map from layer & tilesheet (9 bits) to index in the new tile sheet (8 bits)
 		-- 	... or maps to false if it's an empty/black/transparent tile
 		local function getVoxelmapSheetTileIndex(tile16x16Index)
 			local srcIndex = bit.bor(tile16x16Index, bit.lshift(layerIndex-1, 8))
 			local result = tileSheetIndexForSrcIndex[srcIndex]
-			if result ~= nil then return result end
+			if result ~= nil then
+				return result
+			end
 
 			if mapIndex < 3 then
 				if zIndex ~= 0 or layerIndex ~= 1 then
@@ -148,16 +107,19 @@ for mapIndex=0,game.countof(game.maps)-1 do
 					worldInfo.gfxdata
 				)
 			else
+				-- non-animation:
+				local gfxLayer3Data = mapInfo.gfxLayer3 and mapInfo.gfxLayer3.data
+				local gfxLayer3Ofs = 0x40
 				-- non-world maps
 				game.layer1and2drawtile16x16(
 					tileImg,
 					0, 0,
 					tile16x16Index,
 					mapInfo.tilesetDatas[layerIndex],
-					bit.lshift(1, zIndex),
+					nil,--bit.lshift(1, zIndex),
 					gfxDatas,
-					nil, --gfxLayer3Data, 	-- should this be the default gfx-layer3-data, or should it be the layer3-animated data?
-					nil --gfxLayer3Ofs
+					nil,--gfxLayer3Data, 	-- should this be the default gfx-layer3-data, or should it be the layer3-animated data?
+					nil--gfxLayer3Ofs
 				)
 			end
 
@@ -176,13 +138,18 @@ for mapIndex=0,game.countof(game.maps)-1 do
 				end
 			end
 			if isTileTransparent then
-				tileSheetIndexForSrcIndex[srcIndex] = false
-				return false
+				result = false
+				tileSheetIndexForSrcIndex[srcIndex] = result
+				return result
 			end
 
+			-- see if we already have this identical tile but from somewhere else in the tile sheet
 			local tileStr = tileImg:bufferToStr()
 			result = tileSheetIndexForTileStr[tileStr]
-			if result ~= nil then return result end
+			if result ~= nil then
+				tileSheetIndexForSrcIndex[srcIndex] = result
+				return result
+			end
 
 			-- then allocate a new tile in the dest tilesheet
 			-- unless its the world map in which case just use the original coordinates
@@ -224,10 +191,10 @@ for mapIndex=0,game.countof(game.maps)-1 do
 
 					-- now if the tile16x16 is transparent then don't write it
 					local tileIndex = getVoxelmapSheetTileIndex(tile16x16Index)
+					local vox = voxelmap:getVoxelBlobPtr(x, y, 0)
 					if tileIndex then
-						local vox = voxelmap:getVoxelBlobPtr(x, y, z)
-						vox.intval = 0
-						vox.spriteIndex = tile44to55(tileIndex)		--TODO
+						vox.intval = 0	-- clear voxel properties
+						vox.spriteIndex = tile44to55(tileIndex)
 						vox.mesh3DIndex = 0		-- cube
 						vox.orientation = 34	-- flip y
 					end
