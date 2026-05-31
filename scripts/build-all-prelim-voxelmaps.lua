@@ -242,10 +242,26 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	end
 
 	-- [=[
-	print('map '..mapIndex..' uses sheet '..nextSheetIndex)
 	sheetImg.palette = mapInfo.palette
 	sheetImg:save(prelimDir/('sheet'..nextSheetIndex..'.png'))
 	nextSheetIndex = nextSheetIndex + 1
+	--]=]
+	--[=[
+	-- only save unique sheets
+	-- but dif maps have dif used sheets so ... i'd have to reduce sheets across all maps
+	-- .... nah bad idea
+	local tilesheetIdent = table{map.tileset1, map.tileset2}:append(mapInfo.gfxIndexes):mapi(tostring):concat'_'
+	local sheetIndex = sheetIndexes[tilesheetIdent]
+	if not sheetIndex then
+		sheetIndex = nextSheetIndex
+		sheetIndexes[tilesheetIdent] = sheetIndex
+		nextSheetIndex = nextSheetIndex + 1
+
+		sheetImg.palette = mapInfo.palette
+		sheetImg:save(prelimDir/('sheet'..sheetIndex..'.png'))
+		nextSheetIndex = nextSheetIndex + 1
+	end
+	print('map '..mapIndex..' uses sheet '..sheetIndex)
 	--]=]
 	--[=[
 	-- voxelmaps just get one 256x256
