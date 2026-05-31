@@ -47,6 +47,12 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	local layerPos = mapInfo.layerPos
 	local layouts = mapInfo.layouts
 
+	local gfxDatas = mapInfo.gfxIndexes:mapi(function(i)
+		local gfx = game.getMapTileGraphics(i)
+		if not gfx then return end
+		return gfx.data
+	end)
+
 	local mapWidth, mapHeight = layerSizes[1].x, layerSizes[1].y
 
 	print('map', mapIndex)
@@ -97,6 +103,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	local zAndLayers = table.mapi(mapInfo.zAndLayers, function(v,k,t)
 		if v[2] ~= 3 then return v, #t+1 end
 	end)
+	--:reverse()
 
 	local size = vec3i(mapWidth, mapHeight, #zAndLayers)
 	local voxelmap
@@ -107,8 +114,46 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	end
 	voxelmap = BlobVoxelMap(v:dataToStr())
 
+	local foundTransparent = 0
+	local tileImg = Image(16, 16, 1, 'uint8_t')
 	for z=0,tonumber(size.z)-1 do
 		local zIndex, layerIndex = table.unpack(zAndLayers[z+1])
+
+		local isTileTransparentCache = {}
+		local function isTileTransparent(tile16x16Index)
+			if mapIndex < 3 then return false end
+			local result = isTileTransparentCache[tile16x16Index]
+			if result == nil then
+				tileImg:clear()
+				game.layer1and2drawtile16x16(
+					tileImg,
+					0, 0,
+					tile16x16Index,
+					mapInfo.tilesetDatas[layerIndex],
+					bit.lshift(1, zIndex),
+					gfxDatas,
+					nil, --gfxLayer3Data, 	-- should this be the default gfx-layer3-data, or should it be the layer3-animated data?
+					nil --gfxLayer3Ofs
+				)
+
+				-- if all the tiles are clear (... or black?)
+				-- then flag this as transparent
+				result = true
+				for i=0,255 do
+					local color = mapInfo.palette[1+tileImg.buffer[i]]
+					if (color[4] == nil or color[4] >= 128)
+					-- [[ exclude black as well?
+					and not (color[1] < 10 and color[2] < 10 and color[3] < 10)
+					--]]
+					then
+						result = false
+						break
+					end
+				end
+				isTileTransparentCache[tile16x16Index] = result
+			end
+			return result
+		end
 
 		local layout = layouts[layerIndex]
 		local layoutData = layout and layout.data
@@ -134,11 +179,16 @@ for mapIndex=0,game.countof(game.maps)-1 do
 					local srcY = (mapY - posy) % layerSize.y
 					tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
 
-					local vox = voxelmap:getVoxelBlobPtr(x, y, z)
-					vox.intval = 0
-					vox.spriteIndex = tile44to55(tile16x16Index)		--TODO
-					vox.mesh3DIndex = 0		-- cube
-					vox.orientation = 34	-- flip y
+					-- now if the tile16x16 is transparent then don't write it
+					if not isTileTransparent(tile16x16Index) then
+						local vox = voxelmap:getVoxelBlobPtr(x, y, z)
+						vox.intval = 0
+						vox.spriteIndex = tile44to55(tile16x16Index)		--TODO
+						vox.mesh3DIndex = 0		-- cube
+						vox.orientation = 34	-- flip y
+					else
+						foundTransparent = foundTransparent + 1
+					end
 				end
 			end
 		end
@@ -157,12 +207,6 @@ for mapIndex=0,game.countof(game.maps)-1 do
 		sheetIndex = nextSheetIndex
 		sheetIndexes[tilesheetIdent] = sheetIndex
 		nextSheetIndex = nextSheetIndex + 1
-
-		local gfxDatas = mapInfo.gfxIndexes:mapi(function(i)
-			local gfx = game.getMapTileGraphics(i)
-			if not gfx then return end
-			return gfx.data
-		end)
 
 		local size = vec2d(16, 16)
 		local img = Image(16 * size.x, 16 * size.y, 1, 'uint8_t'):clear()
@@ -202,6 +246,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	end
 
 	print('map '..mapIndex..' uses sheet '..sheetIndex)
+	print('found', foundTransparent, 'transparent tiles')
 
 	voxelmapIndex = voxelmapIndex + 1
 --	break
