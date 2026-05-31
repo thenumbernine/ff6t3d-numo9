@@ -3,7 +3,11 @@
 ok so
 - build-world-voxelmap.rua was just the world map ... but no entities
 - build-tutorial-house-voxelmap was the tut house merging 104-107 into a single map, and also popping out entities
-this script is gonna pop out entities for *everything*
+
+this script is gonna ...
+- pop out args for Stage ctor, including their onLoad which creates entities for everything ... npcs, treasures, doors, bigdoors, touch-triggers.
+- make palettes, and print out the paletteBlobNameForIndex
+
 ( to do with the hand tuned script of everything)
 ... but not doing anything for voxelmaps just yet.
 --]]

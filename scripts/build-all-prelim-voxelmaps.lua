@@ -1,7 +1,10 @@
 #!/usr/bin/env luajit
 --[[
-this is gonna spit out prelim voxelmaps of every single stage in ff6
-maybe i'll incorporate flood-fill and passability to restrict tile dimensions...
+this is gonna spit out ...
+- prelim voxelmaps of every single stage in ff6
+- tile sheets to go with them.
+
+TODO merge this with build-all-stageargs to make one single scripts/build-prelim that generates voxelmaps, sheets, palettes, and stageargs with objs
 --]]
 local ffi = require 'ffi'
 local path = require 'ext.path'
@@ -114,17 +117,38 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	end
 	voxelmap = BlobVoxelMap(v:dataToStr())
 
-	local foundTransparent = 0
 	local tileImg = Image(16, 16, 1, 'uint8_t')
+	local sheetImg = Image(256, 256, 1, 'uint8_t')
+	local uniqueTileCount = 0
+	local tileSheetIndexForSrcIndex = {}
+	local tileSheetIndexForTileStr = {}
+
 	for z=0,tonumber(size.z)-1 do
 		local zIndex, layerIndex = table.unpack(zAndLayers[z+1])
 
-		local isTileTransparentCache = {}
-		local function isTileTransparent(tile16x16Index)
-			if mapIndex < 3 then return false end
-			local result = isTileTransparentCache[tile16x16Index]
-			if result == nil then
-				tileImg:clear()
+		-- map from layer & tilesheet (9 bits) to index in the new tile sheet (8 bits)
+		-- 	... or maps to false if it's an empty/black/transparent tile
+		local function getVoxelmapSheetTileIndex(tile16x16Index)
+			local srcIndex = bit.bor(tile16x16Index, bit.lshift(layerIndex-1, 8))
+			local result = tileSheetIndexForSrcIndex[srcIndex]
+			if result ~= nil then return result end
+
+			if mapIndex < 3 then
+				if zIndex ~= 0 or layerIndex ~= 1 then
+					tileSheetIndexForSrcIndex[srcIndex] = false
+					return false
+				end
+				local worldInfo = game.worldInfos[mapIndex+1]	-- worldInfos is 1-based
+				-- world maps
+				game.layer1worlddrawtile16x16(
+					tileImg,
+					0, 0,
+					tile16x16Index,
+					worldInfo.tilesetdata,
+					worldInfo.gfxdata
+				)
+			else
+				-- non-world maps
 				game.layer1and2drawtile16x16(
 					tileImg,
 					0, 0,
@@ -135,23 +159,42 @@ for mapIndex=0,game.countof(game.maps)-1 do
 					nil, --gfxLayer3Data, 	-- should this be the default gfx-layer3-data, or should it be the layer3-animated data?
 					nil --gfxLayer3Ofs
 				)
-
-				-- if all the tiles are clear (... or black?)
-				-- then flag this as transparent
-				result = true
-				for i=0,255 do
-					local color = mapInfo.palette[1+tileImg.buffer[i]]
-					if (color[4] == nil or color[4] >= 128)
-					-- [[ exclude black as well?
-					and not (color[1] < 10 and color[2] < 10 and color[3] < 10)
-					--]]
-					then
-						result = false
-						break
-					end
-				end
-				isTileTransparentCache[tile16x16Index] = result
 			end
+
+			-- if all the tiles are clear (... or black?)
+			-- then flag this as transparent
+			local isTileTransparent = true
+			for i=0,tileImg.width*tileImg.height-1 do
+				local color = mapInfo.palette[1+tileImg.buffer[i]]
+				if (color[4] == nil or color[4] >= 128)
+				-- [[ exclude black as well?
+				and not (color[1] < 10 and color[2] < 10 and color[3] < 10)
+				--]]
+				then
+					isTileTransparent = false
+					break
+				end
+			end
+			if isTileTransparent then
+				tileSheetIndexForSrcIndex[srcIndex] = false
+				return false
+			end
+
+			local tileStr = tileImg:bufferToStr()
+			result = tileSheetIndexForTileStr[tileStr]
+			if result ~= nil then return result end
+
+			-- then allocate a new tile in the dest tilesheet
+			-- unless its the world map in which case just use the original coordinates
+			sheetImg:pasteInto{
+				image = tileImg,
+				x = 16 * bit.band(uniqueTileCount, 0xf),
+				y = 16 * bit.rshift(uniqueTileCount, 4),
+			}
+			local result = uniqueTileCount
+			uniqueTileCount = uniqueTileCount + 1
+			tileSheetIndexForSrcIndex[srcIndex] = result
+			tileSheetIndexForTileStr[tileStr] = result
 			return result
 		end
 
@@ -180,14 +223,13 @@ for mapIndex=0,game.countof(game.maps)-1 do
 					tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
 
 					-- now if the tile16x16 is transparent then don't write it
-					if not isTileTransparent(tile16x16Index) then
+					local tileIndex = getVoxelmapSheetTileIndex(tile16x16Index)
+					if tileIndex then
 						local vox = voxelmap:getVoxelBlobPtr(x, y, z)
 						vox.intval = 0
 						vox.spriteIndex = tile44to55(tile16x16Index)		--TODO
 						vox.mesh3DIndex = 0		-- cube
 						vox.orientation = 34	-- flip y
-					else
-						foundTransparent = foundTransparent + 1
 					end
 				end
 			end
@@ -195,6 +237,17 @@ for mapIndex=0,game.countof(game.maps)-1 do
 		path(prelimDir/('voxelmap'..voxelmapIndex..'.vox')):write(voxelmap:toBinStr())
 	end
 
+	if uniqueTileCount > 16*16 then
+		print('!!! WARNING !!! generated tilesheet overflow ... needed '..uniqueTileCount..' tiles')
+	end
+
+	-- [=[
+	print('map '..mapIndex..' uses sheet '..nextSheetIndex)
+	sheetImg.palette = mapInfo.palette
+	sheetImg:save(prelimDir/('sheet'..nextSheetIndex..'.png'))
+	nextSheetIndex = nextSheetIndex + 1
+	--]=]
+	--[=[
 	-- voxelmaps just get one 256x256
 	-- so somehow I gotta cram two into one here...
 	--local tilesetIndex = map['tileset'..layerIndex]
@@ -244,9 +297,8 @@ for mapIndex=0,game.countof(game.maps)-1 do
 		img.palette = mapInfo.palette
 		img:save(prelimDir/('sheet'..sheetIndex..'.png'))
 	end
-
 	print('map '..mapIndex..' uses sheet '..sheetIndex)
-	print('found', foundTransparent, 'transparent tiles')
+	--]=]
 
 	voxelmapIndex = voxelmapIndex + 1
 --	break
