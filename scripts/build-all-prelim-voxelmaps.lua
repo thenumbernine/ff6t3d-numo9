@@ -227,7 +227,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 					if tileIndex then
 						local vox = voxelmap:getVoxelBlobPtr(x, y, z)
 						vox.intval = 0
-						vox.spriteIndex = tile44to55(tile16x16Index)		--TODO
+						vox.spriteIndex = tile44to55(tileIndex)		--TODO
 						vox.mesh3DIndex = 0		-- cube
 						vox.orientation = 34	-- flip y
 					end
