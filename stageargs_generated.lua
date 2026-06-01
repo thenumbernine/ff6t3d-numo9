@@ -1,3 +1,15 @@
+-- dummy stage for hiding objects
+stageArgs:insert{
+	name = "generated dummy",
+	voxelmap = "generated maps #3",	-- is this a good empty map?
+	sheet = sheetBlobIndexForName!["generated maps #0"] + 3,
+	palette = paletteBlobIndexForName!["generated maps #0"] + 3,
+	voxelmapCullSideFlags = 0,
+	useSunlight = false,
+	drawBackground = drawBackground_black,
+	onload = ||do end,
+}
+
 -- map 18
 stageArgs:insert{
 	name = "generated maps #18",
@@ -14,6 +26,6 @@ stageArgs:insert{
 	drawBackground = drawBackground_sky,
 
 	onload = |stage|do
-		--map18_start?()
+		--map18_start?()	-- doesn't exist anyways so ...
 	end,
 }
