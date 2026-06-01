@@ -32,7 +32,19 @@ local BlobVoxelMap = require 'numo9.blob.voxelmap'
 local Voxel = ffi.typeof'Voxel'
 --]=]
 
+--[[
+ok so the airship palette will be useful
+but all the others ... hmm ...
+right now you can't use paletteOffset with voxelmap()
+because the offset is baked into the vtxs and that'd mean redoing the cache every time it changes
+maybe i'll do that
+or maybe i'll make paletteOffset a uniform like maybe i shouldve stuck with
+(i made it a vertex so i could save a few ms when rendering thousands of sprites that all had dif paletteOffsets)
+either way, now i gotta make a palette blob per voxelmap
+find that code in scripts/build-all-prelim-voxelmaps.lua
+--]]
 --------------------------  palettes --------------------------
+--[==[
 print()
 print'-- paletteBlobNameForIndex entries:'
 print()
@@ -105,6 +117,7 @@ do
 	)
 	copyPals'serpent trench'
 end
+--]==]
 
 --------------------------  stage args --------------------------
 print()
@@ -117,24 +130,24 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	local layerSizes = mapInfo.layerSizes
 	local mapWidth, mapHeight = layerSizes[1].x, layerSizes[1].y
 
-	print()
-	print('-- map '..mapIndex)
 
 	-- this is the name to be used for stageIndexForName, voxelmapIndexForName, sheetBlobIndexForName, paletteBlobIndexForName, etc
 	local nameIndex = mapInfo.map.name.i
 	local name = nameIndex >= 0 and nameIndex < #game.mapNames and game.mapNames[nameIndex] or nil
 	name = name and tostring(name) or nil
 	if name == '' then name = nil end
-	local ident = table{'Generated', tostring(mapIndex), name}:concat' - '
+	local ident = table{tostring(mapIndex), name}:concat' - '
 
+	print()
+	print('-- map '..ident)
 	print('stageArgs:insert{')
 	-- game args:
-	print('', 'name = "'..ident..'",')
-	print('', 'voxelmap = "'..ident..'",')
+	print('', 'name = "generated maps #'..mapIndex..'",')
+	print('', 'voxelmap = "generated maps #'..mapIndex..'",')
 	-- TODO based on tiles
-	print('', 'sheet = sheetBlobIndexForName!["'..ident..'"],')
+	print('', 'sheet = sheetBlobIndexForName!["generated maps #'..mapIndex..'"],')
 	-- TODO based on palette
-	print('', 'palette = paletteBlobIndexForName!["maps #1"] + ('..mapInfo.map.palette..' >> 4),')
+	print('', 'palette = paletteBlobIndexForName!["generated maps #1"] + ('..mapInfo.map.palette..' >> 4),')
 	print('', 'paletteOffset = '..mapInfo.map.palette..' & 0xf,')
 	--[[
 exit border will turn into parent map

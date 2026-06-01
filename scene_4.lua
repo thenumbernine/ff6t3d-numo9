@@ -43,7 +43,7 @@ scene_4.startClient = |:, client|do
 			dirIndex = 1,
 			army = wedgeArmy,
 		}
-	)) 
+	))
 
 	local ths = table()
 	client:skipWithX{||do
@@ -158,7 +158,7 @@ Forward!
 	next inside of caves
 	- random monsters of rats etc
 	- then whelk when you go to walk to the next north cave.
-	
+
 	.. those are all implemented as touch-triggers in each of the intro stages
 	--]]
 end

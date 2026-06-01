@@ -40,6 +40,7 @@ prelimDir:mkdir(true)
 
 local voxelmapIndex = 27
 local nextSheetIndex = 35
+local paletteFileIndex = 41
 local sheetIndexes = {}
 for mapIndex=0,game.countof(game.maps)-1 do
 	-- now 1) we need to reduce from 512 to 256 tiles, so count them up
@@ -210,8 +211,15 @@ for mapIndex=0,game.countof(game.maps)-1 do
 
 	-- [=[
 	sheetImg.palette = mapInfo.palette
-	sheetImg:save(prelimDir/('sheet'..nextSheetIndex..'.png'))
+	local sheetPath = prelimDir/('sheet'..nextSheetIndex..'.png')
+	sheetImg:save(sheetPath)
 	nextSheetIndex = nextSheetIndex + 1
+	--[==[ don't run this again, its way too slow, instead just code the routein in here, or whtever the ff6.graphics has.
+	-- now that it's saved, make a palette out of it
+	local palettePath = prelimDir/('palette'..paletteFileIndex..'.png')
+	assert(os.execute('../../extra-scripts/savepal.rua '..sheetPath:escape()..' '..palettePath:escape()))
+	paletteFileIndex = paletteFileIndex + 1
+	--]==]
 	--]=]
 	--[=[
 	-- only save unique sheets
