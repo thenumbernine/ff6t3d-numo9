@@ -30,7 +30,7 @@ sha256	10eccc5d2fab81346dd759f6be478dcb682eef981e8d3d662da176e1f9a996bc
 	'maps #22',	-- 62
 	'maps #23',	-- 63
 	'maps #24',	-- 64
-	'world #1',	-- 65 ... i think this is duplicate of the old world map palette i've already got ... or maybe that one is missing WoR ...
+	'world #1',	-- 65
 	'airship #1',	-- 66
 	'serpent trench #1',	-- 67
 
@@ -673,9 +673,9 @@ stageArgs:insert{
 
 -- map 1
 stageArgs:insert{
-	name = "Generated - 1 - INN",
-	voxelmap = "Generated - 1 - INN",
-	sheet = sheetBlobIndexForName!["Generated - 1 - INN"],
+	name = "Generated - 1",
+	voxelmap = "Generated - 1",
+	sheet = sheetBlobIndexForName!["Generated - 1"],
 	palette = paletteBlobIndexForName!["maps #1"] + (0 >> 4),
 	paletteOffset = 0 & 0xf,
 	onload = |stage|do
@@ -1151,9 +1151,9 @@ stageArgs:insert{
 
 -- map 2
 stageArgs:insert{
-	name = "Generated - 2 - WEAPON SHOP",
-	voxelmap = "Generated - 2 - WEAPON SHOP",
-	sheet = sheetBlobIndexForName!["Generated - 2 - WEAPON SHOP"],
+	name = "Generated - 2",
+	voxelmap = "Generated - 2",
+	sheet = sheetBlobIndexForName!["Generated - 2"],
 	palette = paletteBlobIndexForName!["maps #1"] + (0 >> 4),
 	paletteOffset = 0 & 0xf,
 	onload = |stage|do
@@ -1176,9 +1176,9 @@ stageArgs:insert{
 
 -- map 3
 stageArgs:insert{
-	name = "Generated - 3 - ARMOR SHOP",
-	voxelmap = "Generated - 3 - ARMOR SHOP",
-	sheet = sheetBlobIndexForName!["Generated - 3 - ARMOR SHOP"],
+	name = "Generated - 3",
+	voxelmap = "Generated - 3",
+	sheet = sheetBlobIndexForName!["Generated - 3"],
 	palette = paletteBlobIndexForName!["maps #1"] + (15 >> 4),
 	paletteOffset = 15 & 0xf,
 	enableBattles=true,
@@ -1260,9 +1260,9 @@ stageArgs:insert{
 
 -- map 4
 stageArgs:insert{
-	name = "Generated - 4 - ARSENAL",
-	voxelmap = "Generated - 4 - ARSENAL",
-	sheet = sheetBlobIndexForName!["Generated - 4 - ARSENAL"],
+	name = "Generated - 4",
+	voxelmap = "Generated - 4",
+	sheet = sheetBlobIndexForName!["Generated - 4"],
 	palette = paletteBlobIndexForName!["maps #1"] + (15 >> 4),
 	paletteOffset = 15 & 0xf,
 	enableBattles=true,
@@ -1313,9 +1313,9 @@ stageArgs:insert{
 
 -- map 5
 stageArgs:insert{
-	name = "Generated - 5 - RELICS",
-	voxelmap = "Generated - 5 - RELICS",
-	sheet = sheetBlobIndexForName!["Generated - 5 - RELICS"],
+	name = "Generated - 5",
+	voxelmap = "Generated - 5",
+	sheet = sheetBlobIndexForName!["Generated - 5"],
 	palette = paletteBlobIndexForName!["maps #1"] + (15 >> 4),
 	paletteOffset = 15 & 0xf,
 	onload = |stage|do
@@ -1339,9 +1339,9 @@ stageArgs:insert{
 
 -- map 6
 stageArgs:insert{
-	name = "Generated - 6 - ITEM SHOP",
-	voxelmap = "Generated - 6 - ITEM SHOP",
-	sheet = sheetBlobIndexForName!["Generated - 6 - ITEM SHOP"],
+	name = "Generated - 6",
+	voxelmap = "Generated - 6",
+	sheet = sheetBlobIndexForName!["Generated - 6"],
 	palette = paletteBlobIndexForName!["maps #1"] + (25 >> 4),
 	paletteOffset = 25 & 0xf,
 	onload = |stage|do
@@ -1399,9 +1399,9 @@ stageArgs:insert{
 
 -- map 7
 stageArgs:insert{
-	name = "Generated - 7 - CAFE",
-	voxelmap = "Generated - 7 - CAFE",
-	sheet = sheetBlobIndexForName!["Generated - 7 - CAFE"],
+	name = "Generated - 7",
+	voxelmap = "Generated - 7",
+	sheet = sheetBlobIndexForName!["Generated - 7"],
 	palette = paletteBlobIndexForName!["maps #1"] + (26 >> 4),
 	paletteOffset = 26 & 0xf,
 	onload = |stage|do
@@ -1819,9 +1819,9 @@ stageArgs:insert{
 
 -- map 8
 stageArgs:insert{
-	name = "Generated - 8 - ENGINE ROOM",
-	voxelmap = "Generated - 8 - ENGINE ROOM",
-	sheet = sheetBlobIndexForName!["Generated - 8 - ENGINE ROOM"],
+	name = "Generated - 8 - WEAPON SHOP",
+	voxelmap = "Generated - 8 - WEAPON SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 8 - WEAPON SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (26 >> 4),
 	paletteOffset = 26 & 0xf,
 	onload = |stage|do
@@ -1857,9 +1857,9 @@ stageArgs:insert{
 
 -- map 9
 stageArgs:insert{
-	name = "Generated - 9 - BASEMENT 1",
-	voxelmap = "Generated - 9 - BASEMENT 1",
-	sheet = sheetBlobIndexForName!["Generated - 9 - BASEMENT 1"],
+	name = "Generated - 9",
+	voxelmap = "Generated - 9",
+	sheet = sheetBlobIndexForName!["Generated - 9"],
 	palette = paletteBlobIndexForName!["maps #1"] + (15 >> 4),
 	paletteOffset = 15 & 0xf,
 	onload = |stage|do
@@ -1957,9 +1957,9 @@ stageArgs:insert{
 
 -- map 10
 stageArgs:insert{
-	name = "Generated - 10 - BASEMENT 2",
-	voxelmap = "Generated - 10 - BASEMENT 2",
-	sheet = sheetBlobIndexForName!["Generated - 10 - BASEMENT 2"],
+	name = "Generated - 10",
+	voxelmap = "Generated - 10",
+	sheet = sheetBlobIndexForName!["Generated - 10"],
 	palette = paletteBlobIndexForName!["maps #1"] + (25 >> 4),
 	paletteOffset = 25 & 0xf,
 	onload = |stage|do
@@ -2205,9 +2205,9 @@ stageArgs:insert{
 
 -- map 11
 stageArgs:insert{
-	name = "Generated - 11 - BASEMENT 3",
-	voxelmap = "Generated - 11 - BASEMENT 3",
-	sheet = sheetBlobIndexForName!["Generated - 11 - BASEMENT 3"],
+	name = "Generated - 11",
+	voxelmap = "Generated - 11",
+	sheet = sheetBlobIndexForName!["Generated - 11"],
 	palette = paletteBlobIndexForName!["maps #1"] + (45 >> 4),
 	paletteOffset = 45 & 0xf,
 	onload = |stage|do
@@ -2252,9 +2252,9 @@ stageArgs:insert{
 
 -- map 12
 stageArgs:insert{
-	name = "Generated - 12 - BASEMENT 4",
-	voxelmap = "Generated - 12 - BASEMENT 4",
-	sheet = sheetBlobIndexForName!["Generated - 12 - BASEMENT 4"],
+	name = "Generated - 12",
+	voxelmap = "Generated - 12",
+	sheet = sheetBlobIndexForName!["Generated - 12"],
 	palette = paletteBlobIndexForName!["maps #1"] + (26 >> 4),
 	paletteOffset = 26 & 0xf,
 	onload = |stage|do
@@ -2528,9 +2528,9 @@ stageArgs:insert{
 
 -- map 13
 stageArgs:insert{
-	name = "Generated - 13 - 1ST FLOOR",
-	voxelmap = "Generated - 13 - 1ST FLOOR",
-	sheet = sheetBlobIndexForName!["Generated - 13 - 1ST FLOOR"],
+	name = "Generated - 13",
+	voxelmap = "Generated - 13",
+	sheet = sheetBlobIndexForName!["Generated - 13"],
 	palette = paletteBlobIndexForName!["maps #1"] + (25 >> 4),
 	paletteOffset = 25 & 0xf,
 	onload = |stage|do
@@ -2710,9 +2710,9 @@ stageArgs:insert{
 
 -- map 14
 stageArgs:insert{
-	name = "Generated - 14 - 2ND FLOOR",
-	voxelmap = "Generated - 14 - 2ND FLOOR",
-	sheet = sheetBlobIndexForName!["Generated - 14 - 2ND FLOOR"],
+	name = "Generated - 14 - CHOCOBO STABLE",
+	voxelmap = "Generated - 14 - CHOCOBO STABLE",
+	sheet = sheetBlobIndexForName!["Generated - 14 - CHOCOBO STABLE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (38 >> 4),
 	paletteOffset = 38 & 0xf,
 	onload = |stage|do
@@ -2749,9 +2749,9 @@ stageArgs:insert{
 
 -- map 15
 stageArgs:insert{
-	name = "Generated - 15 - 3RD FLOOR",
-	voxelmap = "Generated - 15 - 3RD FLOOR",
-	sheet = sheetBlobIndexForName!["Generated - 15 - 3RD FLOOR"],
+	name = "Generated - 15",
+	voxelmap = "Generated - 15",
+	sheet = sheetBlobIndexForName!["Generated - 15"],
 	palette = paletteBlobIndexForName!["maps #1"] + (36 >> 4),
 	paletteOffset = 36 & 0xf,
 	onload = |stage|do
@@ -2842,9 +2842,9 @@ stageArgs:insert{
 
 -- map 16
 stageArgs:insert{
-	name = "Generated - 16 - 4TH FLOOR",
-	voxelmap = "Generated - 16 - 4TH FLOOR",
-	sheet = sheetBlobIndexForName!["Generated - 16 - 4TH FLOOR"],
+	name = "Generated - 16 - CHOCOBO STABLE",
+	voxelmap = "Generated - 16 - CHOCOBO STABLE",
+	sheet = sheetBlobIndexForName!["Generated - 16 - CHOCOBO STABLE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (22 >> 4),
 	paletteOffset = 22 & 0xf,
 	onload = |stage|do
@@ -2881,9 +2881,9 @@ stageArgs:insert{
 
 -- map 17
 stageArgs:insert{
-	name = "Generated - 17 - 5TH FLOOR",
-	voxelmap = "Generated - 17 - 5TH FLOOR",
-	sheet = sheetBlobIndexForName!["Generated - 17 - 5TH FLOOR"],
+	name = "Generated - 17",
+	voxelmap = "Generated - 17",
+	sheet = sheetBlobIndexForName!["Generated - 17"],
 	palette = paletteBlobIndexForName!["maps #1"] + (45 >> 4),
 	paletteOffset = 45 & 0xf,
 	onload = |stage|do
@@ -3090,9 +3090,9 @@ stageArgs:insert{
 
 -- map 18
 stageArgs:insert{
-	name = "Generated - 18 - 6TH FLOOR",
-	voxelmap = "Generated - 18 - 6TH FLOOR",
-	sheet = sheetBlobIndexForName!["Generated - 18 - 6TH FLOOR"],
+	name = "Generated - 18",
+	voxelmap = "Generated - 18",
+	sheet = sheetBlobIndexForName!["Generated - 18"],
 	palette = paletteBlobIndexForName!["maps #1"] + (13 >> 4),
 	paletteOffset = 13 & 0xf,
 	onload = |stage|do
@@ -3103,9 +3103,9 @@ stageArgs:insert{
 
 -- map 19
 stageArgs:insert{
-	name = "Generated - 19 - 7TH FLOOR",
-	voxelmap = "Generated - 19 - 7TH FLOOR",
-	sheet = sheetBlobIndexForName!["Generated - 19 - 7TH FLOOR"],
+	name = "Generated - 19 - NARSHE",
+	voxelmap = "Generated - 19 - NARSHE",
+	sheet = sheetBlobIndexForName!["Generated - 19 - NARSHE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (12 >> 4),
 	paletteOffset = 12 & 0xf,
 	onload = |stage|do
@@ -3248,9 +3248,9 @@ stageArgs:insert{
 
 -- map 20
 stageArgs:insert{
-	name = "Generated - 20 - 8TH FLOOR",
-	voxelmap = "Generated - 20 - 8TH FLOOR",
-	sheet = sheetBlobIndexForName!["Generated - 20 - 8TH FLOOR"],
+	name = "Generated - 20 - NARSHE",
+	voxelmap = "Generated - 20 - NARSHE",
+	sheet = sheetBlobIndexForName!["Generated - 20 - NARSHE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (12 >> 4),
 	paletteOffset = 12 & 0xf,
 	onload = |stage|do
@@ -4009,9 +4009,9 @@ stageArgs:insert{
 
 -- map 21
 stageArgs:insert{
-	name = "Generated - 21 - 9TH FLOOR",
-	voxelmap = "Generated - 21 - 9TH FLOOR",
-	sheet = sheetBlobIndexForName!["Generated - 21 - 9TH FLOOR"],
+	name = "Generated - 21",
+	voxelmap = "Generated - 21",
+	sheet = sheetBlobIndexForName!["Generated - 21"],
 	palette = paletteBlobIndexForName!["maps #1"] + (12 >> 4),
 	paletteOffset = 12 & 0xf,
 	onload = |stage|do
@@ -4150,9 +4150,9 @@ stageArgs:insert{
 
 -- map 22
 stageArgs:insert{
-	name = "Generated - 22 - 10TH FLOOR",
-	voxelmap = "Generated - 22 - 10TH FLOOR",
-	sheet = sheetBlobIndexForName!["Generated - 22 - 10TH FLOOR"],
+	name = "Generated - 22",
+	voxelmap = "Generated - 22",
+	sheet = sheetBlobIndexForName!["Generated - 22"],
 	palette = paletteBlobIndexForName!["maps #1"] + (13 >> 4),
 	paletteOffset = 13 & 0xf,
 	onload = |stage|do
@@ -4497,9 +4497,9 @@ stageArgs:insert{
 
 -- map 23
 stageArgs:insert{
-	name = "Generated - 23 - CHOCOBO STABLE",
-	voxelmap = "Generated - 23 - CHOCOBO STABLE",
-	sheet = sheetBlobIndexForName!["Generated - 23 - CHOCOBO STABLE"],
+	name = "Generated - 23",
+	voxelmap = "Generated - 23",
+	sheet = sheetBlobIndexForName!["Generated - 23"],
 	palette = paletteBlobIndexForName!["maps #1"] + (13 >> 4),
 	paletteOffset = 13 & 0xf,
 	onload = |stage|do
@@ -4768,9 +4768,9 @@ stageArgs:insert{
 
 -- map 24
 stageArgs:insert{
-	name = "Generated - 24 - FIGARO CASTLE",
-	voxelmap = "Generated - 24 - FIGARO CASTLE",
-	sheet = sheetBlobIndexForName!["Generated - 24 - FIGARO CASTLE"],
+	name = "Generated - 24 - WEAPON SHOP",
+	voxelmap = "Generated - 24 - WEAPON SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 24 - WEAPON SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (37 >> 4),
 	paletteOffset = 37 & 0xf,
 	onload = |stage|do
@@ -4874,9 +4874,9 @@ stageArgs:insert{
 
 -- map 25
 stageArgs:insert{
-	name = "Generated - 25 - SOUTH FIGARO",
-	voxelmap = "Generated - 25 - SOUTH FIGARO",
-	sheet = sheetBlobIndexForName!["Generated - 25 - SOUTH FIGARO"],
+	name = "Generated - 25 - ARMOR SHOP",
+	voxelmap = "Generated - 25 - ARMOR SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 25 - ARMOR SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (37 >> 4),
 	paletteOffset = 37 & 0xf,
 	onload = |stage|do
@@ -4942,9 +4942,9 @@ stageArgs:insert{
 
 -- map 26
 stageArgs:insert{
-	name = "Generated - 26 - RETURNERS' HIDEOUT",
-	voxelmap = "Generated - 26 - RETURNERS' HIDEOUT",
-	sheet = sheetBlobIndexForName!["Generated - 26 - RETURNERS' HIDEOUT"],
+	name = "Generated - 26 - ITEM SHOP",
+	voxelmap = "Generated - 26 - ITEM SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 26 - ITEM SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (37 >> 4),
 	paletteOffset = 37 & 0xf,
 	onload = |stage|do
@@ -4989,9 +4989,9 @@ stageArgs:insert{
 
 -- map 27
 stageArgs:insert{
-	name = "Generated - 27 - ELDER'S HOUSE",
-	voxelmap = "Generated - 27 - ELDER'S HOUSE",
-	sheet = sheetBlobIndexForName!["Generated - 27 - ELDER'S HOUSE"],
+	name = "Generated - 27 - RELICS",
+	voxelmap = "Generated - 27 - RELICS",
+	sheet = sheetBlobIndexForName!["Generated - 27 - RELICS"],
 	palette = paletteBlobIndexForName!["maps #1"] + (37 >> 4),
 	paletteOffset = 37 & 0xf,
 	onload = |stage|do
@@ -5036,9 +5036,9 @@ stageArgs:insert{
 
 -- map 28
 stageArgs:insert{
-	name = "Generated - 28 - DUNCAN'S HOUSE",
-	voxelmap = "Generated - 28 - DUNCAN'S HOUSE",
-	sheet = sheetBlobIndexForName!["Generated - 28 - DUNCAN'S HOUSE"],
+	name = "Generated - 28 - INN",
+	voxelmap = "Generated - 28 - INN",
+	sheet = sheetBlobIndexForName!["Generated - 28 - INN"],
 	palette = paletteBlobIndexForName!["maps #1"] + (37 >> 4),
 	paletteOffset = 37 & 0xf,
 	onload = |stage|do
@@ -5083,9 +5083,9 @@ stageArgs:insert{
 
 -- map 29
 stageArgs:insert{
-	name = "Generated - 29 - MT. KOLTS",
-	voxelmap = "Generated - 29 - MT. KOLTS",
-	sheet = sheetBlobIndexForName!["Generated - 29 - MT. KOLTS"],
+	name = "Generated - 29 - CAFE",
+	voxelmap = "Generated - 29 - CAFE",
+	sheet = sheetBlobIndexForName!["Generated - 29 - CAFE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (37 >> 4),
 	paletteOffset = 37 & 0xf,
 	onload = |stage|do
@@ -5096,9 +5096,9 @@ stageArgs:insert{
 
 -- map 30
 stageArgs:insert{
-	name = "Generated - 30 - KING'S ROOM",
-	voxelmap = "Generated - 30 - KING'S ROOM",
-	sheet = sheetBlobIndexForName!["Generated - 30 - KING'S ROOM"],
+	name = "Generated - 30 - ELDER'S HOUSE",
+	voxelmap = "Generated - 30 - ELDER'S HOUSE",
+	sheet = sheetBlobIndexForName!["Generated - 30 - ELDER'S HOUSE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (37 >> 4),
 	paletteOffset = 37 & 0xf,
 	onload = |stage|do
@@ -5651,9 +5651,9 @@ stageArgs:insert{
 
 -- map 31
 stageArgs:insert{
-	name = "Generated - 31 - MOOGLE'S CAVE",
-	voxelmap = "Generated - 31 - MOOGLE'S CAVE",
-	sheet = sheetBlobIndexForName!["Generated - 31 - MOOGLE'S CAVE"],
+	name = "Generated - 31 - CHOCOBO STABLE",
+	voxelmap = "Generated - 31 - CHOCOBO STABLE",
+	sheet = sheetBlobIndexForName!["Generated - 31 - CHOCOBO STABLE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (37 >> 4),
 	paletteOffset = 37 & 0xf,
 	onload = |stage|do
@@ -6024,9 +6024,9 @@ stageArgs:insert{
 
 -- map 33
 stageArgs:insert{
-	name = "Generated - 33 - AUCTION HOUSE",
-	voxelmap = "Generated - 33 - AUCTION HOUSE",
-	sheet = sheetBlobIndexForName!["Generated - 33 - AUCTION HOUSE"],
+	name = "Generated - 33",
+	voxelmap = "Generated - 33",
+	sheet = sheetBlobIndexForName!["Generated - 33"],
 	palette = paletteBlobIndexForName!["maps #1"] + (12 >> 4),
 	paletteOffset = 12 & 0xf,
 	allowWarp=true,
@@ -6114,9 +6114,9 @@ stageArgs:insert{
 
 -- map 34
 stageArgs:insert{
-	name = "Generated - 34 - OWZER'S HOUSE",
-	voxelmap = "Generated - 34 - OWZER'S HOUSE",
-	sheet = sheetBlobIndexForName!["Generated - 34 - OWZER'S HOUSE"],
+	name = "Generated - 34",
+	voxelmap = "Generated - 34",
+	sheet = sheetBlobIndexForName!["Generated - 34"],
 	palette = paletteBlobIndexForName!["maps #1"] + (13 >> 4),
 	paletteOffset = 13 & 0xf,
 	allowWarp=true,
@@ -6191,9 +6191,9 @@ stageArgs:insert{
 
 -- map 35
 stageArgs:insert{
-	name = "Generated - 35 - BAREN FALLS",
-	voxelmap = "Generated - 35 - BAREN FALLS",
-	sheet = sheetBlobIndexForName!["Generated - 35 - BAREN FALLS"],
+	name = "Generated - 35",
+	voxelmap = "Generated - 35",
+	sheet = sheetBlobIndexForName!["Generated - 35"],
 	palette = paletteBlobIndexForName!["maps #1"] + (13 >> 4),
 	paletteOffset = 13 & 0xf,
 	allowWarp=true,
@@ -6263,9 +6263,9 @@ stageArgs:insert{
 
 -- map 36
 stageArgs:insert{
-	name = "Generated - 36 - MOBLIZ",
-	voxelmap = "Generated - 36 - MOBLIZ",
-	sheet = sheetBlobIndexForName!["Generated - 36 - MOBLIZ"],
+	name = "Generated - 36",
+	voxelmap = "Generated - 36",
+	sheet = sheetBlobIndexForName!["Generated - 36"],
 	palette = paletteBlobIndexForName!["maps #1"] + (21 >> 4),
 	paletteOffset = 21 & 0xf,
 	allowWarp=true,
@@ -6423,9 +6423,9 @@ stageArgs:insert{
 
 -- map 37
 stageArgs:insert{
-	name = "Generated - 37 - NIKEAH",
-	voxelmap = "Generated - 37 - NIKEAH",
-	sheet = sheetBlobIndexForName!["Generated - 37 - NIKEAH"],
+	name = "Generated - 37",
+	voxelmap = "Generated - 37",
+	sheet = sheetBlobIndexForName!["Generated - 37"],
 	palette = paletteBlobIndexForName!["maps #1"] + (5 >> 4),
 	paletteOffset = 5 & 0xf,
 	allowWarp=true,
@@ -6462,9 +6462,9 @@ stageArgs:insert{
 
 -- map 38
 stageArgs:insert{
-	name = "Generated - 38 - TZEN",
-	voxelmap = "Generated - 38 - TZEN",
-	sheet = sheetBlobIndexForName!["Generated - 38 - TZEN"],
+	name = "Generated - 38 - MOOGLE'S CAVE",
+	voxelmap = "Generated - 38 - MOOGLE'S CAVE",
+	sheet = sheetBlobIndexForName!["Generated - 38 - MOOGLE'S CAVE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (21 >> 4),
 	paletteOffset = 21 & 0xf,
 	allowWarp=true,
@@ -6589,9 +6589,9 @@ stageArgs:insert{
 
 -- map 39
 stageArgs:insert{
-	name = "Generated - 39 - RETURNERS' HIDEOUT",
-	voxelmap = "Generated - 39 - RETURNERS' HIDEOUT",
-	sheet = sheetBlobIndexForName!["Generated - 39 - RETURNERS' HIDEOUT"],
+	name = "Generated - 39",
+	voxelmap = "Generated - 39",
+	sheet = sheetBlobIndexForName!["Generated - 39"],
 	palette = paletteBlobIndexForName!["maps #1"] + (12 >> 4),
 	paletteOffset = 12 & 0xf,
 	onload = |stage|do
@@ -6716,9 +6716,9 @@ stageArgs:insert{
 
 -- map 40
 stageArgs:insert{
-	name = "Generated - 40 - LETE RIVER",
-	voxelmap = "Generated - 40 - LETE RIVER",
-	sheet = sheetBlobIndexForName!["Generated - 40 - LETE RIVER"],
+	name = "Generated - 40",
+	voxelmap = "Generated - 40",
+	sheet = sheetBlobIndexForName!["Generated - 40"],
 	palette = paletteBlobIndexForName!["maps #1"] + (21 >> 4),
 	paletteOffset = 21 & 0xf,
 	onload = |stage|do
@@ -6729,9 +6729,9 @@ stageArgs:insert{
 
 -- map 41
 stageArgs:insert{
-	name = "Generated - 41 - IMPERIAL CAMP",
-	voxelmap = "Generated - 41 - IMPERIAL CAMP",
-	sheet = sheetBlobIndexForName!["Generated - 41 - IMPERIAL CAMP"],
+	name = "Generated - 41",
+	voxelmap = "Generated - 41",
+	sheet = sheetBlobIndexForName!["Generated - 41"],
 	palette = paletteBlobIndexForName!["maps #1"] + (21 >> 4),
 	paletteOffset = 21 & 0xf,
 	enableBattles=true,
@@ -6914,9 +6914,9 @@ stageArgs:insert{
 
 -- map 42
 stageArgs:insert{
-	name = "Generated - 42 - DOMA CASTLE",
-	voxelmap = "Generated - 42 - DOMA CASTLE",
-	sheet = sheetBlobIndexForName!["Generated - 42 - DOMA CASTLE"],
+	name = "Generated - 42",
+	voxelmap = "Generated - 42",
+	sheet = sheetBlobIndexForName!["Generated - 42"],
 	palette = paletteBlobIndexForName!["maps #1"] + (21 >> 4),
 	paletteOffset = 21 & 0xf,
 	enableBattles=true,
@@ -6962,9 +6962,9 @@ stageArgs:insert{
 
 -- map 43
 stageArgs:insert{
-	name = "Generated - 43 - PHANTOM FOREST",
-	voxelmap = "Generated - 43 - PHANTOM FOREST",
-	sheet = sheetBlobIndexForName!["Generated - 43 - PHANTOM FOREST"],
+	name = "Generated - 43",
+	voxelmap = "Generated - 43",
+	sheet = sheetBlobIndexForName!["Generated - 43"],
 	palette = paletteBlobIndexForName!["maps #1"] + (21 >> 4),
 	paletteOffset = 21 & 0xf,
 	onload = |stage|do
@@ -7024,9 +7024,9 @@ stageArgs:insert{
 
 -- map 44
 stageArgs:insert{
-	name = "Generated - 44 - SERPENT TRENCH",
-	voxelmap = "Generated - 44 - SERPENT TRENCH",
-	sheet = sheetBlobIndexForName!["Generated - 44 - SERPENT TRENCH"],
+	name = "Generated - 44",
+	voxelmap = "Generated - 44",
+	sheet = sheetBlobIndexForName!["Generated - 44"],
 	palette = paletteBlobIndexForName!["maps #1"] + (5 >> 4),
 	paletteOffset = 5 & 0xf,
 	allowWarp=true,
@@ -7091,9 +7091,9 @@ stageArgs:insert{
 
 -- map 45
 stageArgs:insert{
-	name = "Generated - 45 - KOHLINGEN",
-	voxelmap = "Generated - 45 - KOHLINGEN",
-	sheet = sheetBlobIndexForName!["Generated - 45 - KOHLINGEN"],
+	name = "Generated - 45",
+	voxelmap = "Generated - 45",
+	sheet = sheetBlobIndexForName!["Generated - 45"],
 	palette = paletteBlobIndexForName!["maps #1"] + (0 >> 4),
 	paletteOffset = 0 & 0xf,
 	onload = |stage|do
@@ -7104,9 +7104,9 @@ stageArgs:insert{
 
 -- map 46
 stageArgs:insert{
-	name = "Generated - 46 - ZOZO",
-	voxelmap = "Generated - 46 - ZOZO",
-	sheet = sheetBlobIndexForName!["Generated - 46 - ZOZO"],
+	name = "Generated - 46",
+	voxelmap = "Generated - 46",
+	sheet = sheetBlobIndexForName!["Generated - 46"],
 	palette = paletteBlobIndexForName!["maps #1"] + (0 >> 4),
 	paletteOffset = 0 & 0xf,
 	onload = |stage|do
@@ -7117,9 +7117,9 @@ stageArgs:insert{
 
 -- map 47
 stageArgs:insert{
-	name = "Generated - 47 - JIDOOR",
-	voxelmap = "Generated - 47 - JIDOOR",
-	sheet = sheetBlobIndexForName!["Generated - 47 - JIDOOR"],
+	name = "Generated - 47 - SOUTH FIGARO",
+	voxelmap = "Generated - 47 - SOUTH FIGARO",
+	sheet = sheetBlobIndexForName!["Generated - 47 - SOUTH FIGARO"],
 	palette = paletteBlobIndexForName!["maps #1"] + (3 >> 4),
 	paletteOffset = 3 & 0xf,
 	wavyLayer3=true,
@@ -7157,9 +7157,9 @@ stageArgs:insert{
 
 -- map 48
 stageArgs:insert{
-	name = "Generated - 48 - OPERA HOUSE",
-	voxelmap = "Generated - 48 - OPERA HOUSE",
-	sheet = sheetBlobIndexForName!["Generated - 48 - OPERA HOUSE"],
+	name = "Generated - 48",
+	voxelmap = "Generated - 48",
+	sheet = sheetBlobIndexForName!["Generated - 48"],
 	palette = paletteBlobIndexForName!["maps #1"] + (21 >> 4),
 	paletteOffset = 21 & 0xf,
 	enableBattles=true,
@@ -7195,9 +7195,9 @@ stageArgs:insert{
 
 -- map 49
 stageArgs:insert{
-	name = "Generated - 49 - VECTOR",
-	voxelmap = "Generated - 49 - VECTOR",
-	sheet = sheetBlobIndexForName!["Generated - 49 - VECTOR"],
+	name = "Generated - 49",
+	voxelmap = "Generated - 49",
+	sheet = sheetBlobIndexForName!["Generated - 49"],
 	palette = paletteBlobIndexForName!["maps #1"] + (21 >> 4),
 	paletteOffset = 21 & 0xf,
 	onload = |stage|do
@@ -7516,9 +7516,9 @@ stageArgs:insert{
 
 -- map 50
 stageArgs:insert{
-	name = "Generated - 50 - IMPERIAL CASTLE",
-	voxelmap = "Generated - 50 - IMPERIAL CASTLE",
-	sheet = sheetBlobIndexForName!["Generated - 50 - IMPERIAL CASTLE"],
+	name = "Generated - 50",
+	voxelmap = "Generated - 50",
+	sheet = sheetBlobIndexForName!["Generated - 50"],
 	palette = paletteBlobIndexForName!["maps #1"] + (21 >> 4),
 	paletteOffset = 21 & 0xf,
 	enableBattles=true,
@@ -7677,9 +7677,9 @@ stageArgs:insert{
 
 -- map 51
 stageArgs:insert{
-	name = "Generated - 51 - MAGITEK RES. FACILITY",
-	voxelmap = "Generated - 51 - MAGITEK RES. FACILITY",
-	sheet = sheetBlobIndexForName!["Generated - 51 - MAGITEK RES. FACILITY"],
+	name = "Generated - 51 - MOOGLE'S CAVE",
+	voxelmap = "Generated - 51 - MOOGLE'S CAVE",
+	sheet = sheetBlobIndexForName!["Generated - 51 - MOOGLE'S CAVE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (5 >> 4),
 	paletteOffset = 5 & 0xf,
 	onload = |stage|do
@@ -7870,9 +7870,9 @@ stageArgs:insert{
 
 -- map 52
 stageArgs:insert{
-	name = "Generated - 52 - MARANDA",
-	voxelmap = "Generated - 52 - MARANDA",
-	sheet = sheetBlobIndexForName!["Generated - 52 - MARANDA"],
+	name = "Generated - 52",
+	voxelmap = "Generated - 52",
+	sheet = sheetBlobIndexForName!["Generated - 52"],
 	palette = paletteBlobIndexForName!["maps #1"] + (5 >> 4),
 	paletteOffset = 5 & 0xf,
 	allowWarp=true,
@@ -8069,9 +8069,9 @@ stageArgs:insert{
 
 -- map 53
 stageArgs:insert{
-	name = "Generated - 53 - ALBROOK",
-	voxelmap = "Generated - 53 - ALBROOK",
-	sheet = sheetBlobIndexForName!["Generated - 53 - ALBROOK"],
+	name = "Generated - 53",
+	voxelmap = "Generated - 53",
+	sheet = sheetBlobIndexForName!["Generated - 53"],
 	palette = paletteBlobIndexForName!["maps #1"] + (5 >> 4),
 	paletteOffset = 5 & 0xf,
 	allowWarp=true,
@@ -8130,9 +8130,9 @@ stageArgs:insert{
 
 -- map 54
 stageArgs:insert{
-	name = "Generated - 54 - IMPERIAL BASE",
-	voxelmap = "Generated - 54 - IMPERIAL BASE",
-	sheet = sheetBlobIndexForName!["Generated - 54 - IMPERIAL BASE"],
+	name = "Generated - 54",
+	voxelmap = "Generated - 54",
+	sheet = sheetBlobIndexForName!["Generated - 54"],
 	palette = paletteBlobIndexForName!["maps #1"] + (0 >> 4),
 	paletteOffset = 0 & 0xf,
 	onload = |stage|do
@@ -8182,9 +8182,9 @@ stageArgs:insert{
 
 -- map 55
 stageArgs:insert{
-	name = "Generated - 55 - SEALED GATE",
-	voxelmap = "Generated - 55 - SEALED GATE",
-	sheet = sheetBlobIndexForName!["Generated - 55 - SEALED GATE"],
+	name = "Generated - 55 - FIGARO CASTLE",
+	voxelmap = "Generated - 55 - FIGARO CASTLE",
+	sheet = sheetBlobIndexForName!["Generated - 55 - FIGARO CASTLE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (0 >> 4),
 	paletteOffset = 0 & 0xf,
 	onload = |stage|do
@@ -8723,9 +8723,9 @@ stageArgs:insert{
 
 -- map 56
 stageArgs:insert{
-	name = "Generated - 56 - THAMASA",
-	voxelmap = "Generated - 56 - THAMASA",
-	sheet = sheetBlobIndexForName!["Generated - 56 - THAMASA"],
+	name = "Generated - 56",
+	voxelmap = "Generated - 56",
+	sheet = sheetBlobIndexForName!["Generated - 56"],
 	palette = paletteBlobIndexForName!["maps #1"] + (0 >> 4),
 	paletteOffset = 0 & 0xf,
 	onload = |stage|do
@@ -8905,9 +8905,9 @@ stageArgs:insert{
 
 -- map 57
 stageArgs:insert{
-	name = "Generated - 57 - COLOSSEUM",
-	voxelmap = "Generated - 57 - COLOSSEUM",
-	sheet = sheetBlobIndexForName!["Generated - 57 - COLOSSEUM"],
+	name = "Generated - 57",
+	voxelmap = "Generated - 57",
+	sheet = sheetBlobIndexForName!["Generated - 57"],
 	palette = paletteBlobIndexForName!["maps #1"] + (6 >> 4),
 	paletteOffset = 6 & 0xf,
 	onload = |stage|do
@@ -8995,9 +8995,9 @@ stageArgs:insert{
 
 -- map 58
 stageArgs:insert{
-	name = "Generated - 58 - DARILL'S TOMB/B1",
-	voxelmap = "Generated - 58 - DARILL'S TOMB/B1",
-	sheet = sheetBlobIndexForName!["Generated - 58 - DARILL'S TOMB/B1"],
+	name = "Generated - 58",
+	voxelmap = "Generated - 58",
+	sheet = sheetBlobIndexForName!["Generated - 58"],
 	palette = paletteBlobIndexForName!["maps #1"] + (6 >> 4),
 	paletteOffset = 6 & 0xf,
 	onload = |stage|do
@@ -9099,9 +9099,9 @@ stageArgs:insert{
 
 -- map 59
 stageArgs:insert{
-	name = "Generated - 59 - THE FLOATING LAND",
-	voxelmap = "Generated - 59 - THE FLOATING LAND",
-	sheet = sheetBlobIndexForName!["Generated - 59 - THE FLOATING LAND"],
+	name = "Generated - 59",
+	voxelmap = "Generated - 59",
+	sheet = sheetBlobIndexForName!["Generated - 59"],
 	palette = paletteBlobIndexForName!["maps #1"] + (6 >> 4),
 	paletteOffset = 6 & 0xf,
 	onload = |stage|do
@@ -9600,9 +9600,9 @@ stageArgs:insert{
 
 -- map 60
 stageArgs:insert{
-	name = "Generated - 60 - ESPERVILLE",
-	voxelmap = "Generated - 60 - ESPERVILLE",
-	sheet = sheetBlobIndexForName!["Generated - 60 - ESPERVILLE"],
+	name = "Generated - 60",
+	voxelmap = "Generated - 60",
+	sheet = sheetBlobIndexForName!["Generated - 60"],
 	palette = paletteBlobIndexForName!["maps #1"] + (6 >> 4),
 	paletteOffset = 6 & 0xf,
 	onload = |stage|do
@@ -9690,9 +9690,9 @@ stageArgs:insert{
 
 -- map 61
 stageArgs:insert{
-	name = "Generated - 61 - MT. ZOZO",
-	voxelmap = "Generated - 61 - MT. ZOZO",
-	sheet = sheetBlobIndexForName!["Generated - 61 - MT. ZOZO"],
+	name = "Generated - 61 - BASEMENT 1",
+	voxelmap = "Generated - 61 - BASEMENT 1",
+	sheet = sheetBlobIndexForName!["Generated - 61 - BASEMENT 1"],
 	palette = paletteBlobIndexForName!["maps #1"] + (6 >> 4),
 	paletteOffset = 6 & 0xf,
 	onload = |stage|do
@@ -9874,9 +9874,9 @@ stageArgs:insert{
 
 -- map 62
 stageArgs:insert{
-	name = "Generated - 62 - MAGITEK FACTORY",
-	voxelmap = "Generated - 62 - MAGITEK FACTORY",
-	sheet = sheetBlobIndexForName!["Generated - 62 - MAGITEK FACTORY"],
+	name = "Generated - 62 - BASEMENT 2",
+	voxelmap = "Generated - 62 - BASEMENT 2",
+	sheet = sheetBlobIndexForName!["Generated - 62 - BASEMENT 2"],
 	palette = paletteBlobIndexForName!["maps #1"] + (6 >> 4),
 	paletteOffset = 6 & 0xf,
 	enableBattles=true,
@@ -9973,9 +9973,9 @@ stageArgs:insert{
 
 -- map 63
 stageArgs:insert{
-	name = "Generated - 63 - MT. CRESCENT",
-	voxelmap = "Generated - 63 - MT. CRESCENT",
-	sheet = sheetBlobIndexForName!["Generated - 63 - MT. CRESCENT"],
+	name = "Generated - 63 - BASEMENT 3",
+	voxelmap = "Generated - 63 - BASEMENT 3",
+	sheet = sheetBlobIndexForName!["Generated - 63 - BASEMENT 3"],
 	palette = paletteBlobIndexForName!["maps #1"] + (6 >> 4),
 	paletteOffset = 6 & 0xf,
 	enableBattles=true,
@@ -10116,9 +10116,9 @@ stageArgs:insert{
 
 -- map 64
 stageArgs:insert{
-	name = "Generated - 64 - CLASSROOM",
-	voxelmap = "Generated - 64 - CLASSROOM",
-	sheet = sheetBlobIndexForName!["Generated - 64 - CLASSROOM"],
+	name = "Generated - 64 - ENGINE ROOM",
+	voxelmap = "Generated - 64 - ENGINE ROOM",
+	sheet = sheetBlobIndexForName!["Generated - 64 - ENGINE ROOM"],
 	palette = paletteBlobIndexForName!["maps #1"] + (6 >> 4),
 	paletteOffset = 6 & 0xf,
 	enableBattles=true,
@@ -10349,9 +10349,9 @@ stageArgs:insert{
 
 -- map 65
 stageArgs:insert{
-	name = "Generated - 65 - KEFKA'S TOWER",
-	voxelmap = "Generated - 65 - KEFKA'S TOWER",
-	sheet = sheetBlobIndexForName!["Generated - 65 - KEFKA'S TOWER"],
+	name = "Generated - 65",
+	voxelmap = "Generated - 65",
+	sheet = sheetBlobIndexForName!["Generated - 65"],
 	palette = paletteBlobIndexForName!["maps #1"] + (6 >> 4),
 	paletteOffset = 6 & 0xf,
 	onload = |stage|do
@@ -10382,9 +10382,9 @@ stageArgs:insert{
 
 -- map 66
 stageArgs:insert{
-	name = "Generated - 66 - ADV. BATTLE TACTICS",
-	voxelmap = "Generated - 66 - ADV. BATTLE TACTICS",
-	sheet = sheetBlobIndexForName!["Generated - 66 - ADV. BATTLE TACTICS"],
+	name = "Generated - 66 - BASEMENT 1",
+	voxelmap = "Generated - 66 - BASEMENT 1",
+	sheet = sheetBlobIndexForName!["Generated - 66 - BASEMENT 1"],
 	palette = paletteBlobIndexForName!["maps #1"] + (6 >> 4),
 	paletteOffset = 6 & 0xf,
 	onload = |stage|do
@@ -10415,9 +10415,9 @@ stageArgs:insert{
 
 -- map 67
 stageArgs:insert{
-	name = "Generated - 67 - BATTLE TACTICS",
-	voxelmap = "Generated - 67 - BATTLE TACTICS",
-	sheet = sheetBlobIndexForName!["Generated - 67 - BATTLE TACTICS"],
+	name = "Generated - 67",
+	voxelmap = "Generated - 67",
+	sheet = sheetBlobIndexForName!["Generated - 67"],
 	palette = paletteBlobIndexForName!["maps #1"] + (0 >> 4),
 	paletteOffset = 0 & 0xf,
 	onload = |stage|do
@@ -10441,9 +10441,9 @@ stageArgs:insert{
 
 -- map 68
 stageArgs:insert{
-	name = "Generated - 68 - ENVIRONMENTAL SCIENCE",
-	voxelmap = "Generated - 68 - ENVIRONMENTAL SCIENCE",
-	sheet = sheetBlobIndexForName!["Generated - 68 - ENVIRONMENTAL SCIENCE"],
+	name = "Generated - 68",
+	voxelmap = "Generated - 68",
+	sheet = sheetBlobIndexForName!["Generated - 68"],
 	palette = paletteBlobIndexForName!["maps #1"] + (5 >> 4),
 	paletteOffset = 5 & 0xf,
 	allowWarp=true,
@@ -10569,9 +10569,9 @@ stageArgs:insert{
 
 -- map 69
 stageArgs:insert{
-	name = "Generated - 69 - CAVE TO THE SEALED GATE",
-	voxelmap = "Generated - 69 - CAVE TO THE SEALED GATE",
-	sheet = sheetBlobIndexForName!["Generated - 69 - CAVE TO THE SEALED GATE"],
+	name = "Generated - 69",
+	voxelmap = "Generated - 69",
+	sheet = sheetBlobIndexForName!["Generated - 69"],
 	palette = paletteBlobIndexForName!["maps #1"] + (5 >> 4),
 	paletteOffset = 5 & 0xf,
 	allowWarp=true,
@@ -10702,9 +10702,9 @@ stageArgs:insert{
 
 -- map 70
 stageArgs:insert{
-	name = "Generated - 70 - GENERAL STORE",
-	voxelmap = "Generated - 70 - GENERAL STORE",
-	sheet = sheetBlobIndexForName!["Generated - 70 - GENERAL STORE"],
+	name = "Generated - 70",
+	voxelmap = "Generated - 70",
+	sheet = sheetBlobIndexForName!["Generated - 70"],
 	palette = paletteBlobIndexForName!["maps #1"] + (5 >> 4),
 	paletteOffset = 5 & 0xf,
 	allowWarp=true,
@@ -10802,9 +10802,9 @@ stageArgs:insert{
 
 -- map 71
 stageArgs:insert{
-	name = "Generated - 71 - PHOENIX CAVE",
-	voxelmap = "Generated - 71 - PHOENIX CAVE",
-	sheet = sheetBlobIndexForName!["Generated - 71 - PHOENIX CAVE"],
+	name = "Generated - 71",
+	voxelmap = "Generated - 71",
+	sheet = sheetBlobIndexForName!["Generated - 71"],
 	palette = paletteBlobIndexForName!["maps #1"] + (23 >> 4),
 	paletteOffset = 23 & 0xf,
 	onload = |stage|do
@@ -10898,9 +10898,9 @@ stageArgs:insert{
 
 -- map 72
 stageArgs:insert{
-	name = "Generated - 72 - CAVE IN THE VELDT",
-	voxelmap = "Generated - 72 - CAVE IN THE VELDT",
-	sheet = sheetBlobIndexForName!["Generated - 72 - CAVE IN THE VELDT"],
+	name = "Generated - 72",
+	voxelmap = "Generated - 72",
+	sheet = sheetBlobIndexForName!["Generated - 72"],
 	palette = paletteBlobIndexForName!["maps #1"] + (5 >> 4),
 	paletteOffset = 5 & 0xf,
 	enableBattles=true,
@@ -11111,9 +11111,9 @@ stageArgs:insert{
 
 -- map 74
 stageArgs:insert{
-	name = "Generated - 74",
-	voxelmap = "Generated - 74",
-	sheet = sheetBlobIndexForName!["Generated - 74"],
+	name = "Generated - 74 - SOUTH FIGARO",
+	voxelmap = "Generated - 74 - SOUTH FIGARO",
+	sheet = sheetBlobIndexForName!["Generated - 74 - SOUTH FIGARO"],
 	palette = paletteBlobIndexForName!["maps #1"] + (41 >> 4),
 	paletteOffset = 41 & 0xf,
 	wavyLayer3=true,
@@ -11559,9 +11559,9 @@ stageArgs:insert{
 
 -- map 75
 stageArgs:insert{
-	name = "Generated - 75",
-	voxelmap = "Generated - 75",
-	sheet = sheetBlobIndexForName!["Generated - 75"],
+	name = "Generated - 75 - SOUTH FIGARO",
+	voxelmap = "Generated - 75 - SOUTH FIGARO",
+	sheet = sheetBlobIndexForName!["Generated - 75 - SOUTH FIGARO"],
 	palette = paletteBlobIndexForName!["maps #1"] + (3 >> 4),
 	paletteOffset = 3 & 0xf,
 	wavyLayer3=true,
@@ -12176,9 +12176,9 @@ stageArgs:insert{
 
 -- map 76
 stageArgs:insert{
-	name = "Generated - 76",
-	voxelmap = "Generated - 76",
-	sheet = sheetBlobIndexForName!["Generated - 76"],
+	name = "Generated - 76 - INN",
+	voxelmap = "Generated - 76 - INN",
+	sheet = sheetBlobIndexForName!["Generated - 76 - INN"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -12337,9 +12337,9 @@ stageArgs:insert{
 
 -- map 77
 stageArgs:insert{
-	name = "Generated - 77",
-	voxelmap = "Generated - 77",
-	sheet = sheetBlobIndexForName!["Generated - 77"],
+	name = "Generated - 77 - ARSENAL",
+	voxelmap = "Generated - 77 - ARSENAL",
+	sheet = sheetBlobIndexForName!["Generated - 77 - ARSENAL"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -12446,9 +12446,9 @@ stageArgs:insert{
 
 -- map 78
 stageArgs:insert{
-	name = "Generated - 78",
-	voxelmap = "Generated - 78",
-	sheet = sheetBlobIndexForName!["Generated - 78"],
+	name = "Generated - 78 - CAFE",
+	voxelmap = "Generated - 78 - CAFE",
+	sheet = sheetBlobIndexForName!["Generated - 78 - CAFE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -12703,9 +12703,9 @@ stageArgs:insert{
 
 -- map 79
 stageArgs:insert{
-	name = "Generated - 79",
-	voxelmap = "Generated - 79",
-	sheet = sheetBlobIndexForName!["Generated - 79"],
+	name = "Generated - 79 - RELICS",
+	voxelmap = "Generated - 79 - RELICS",
+	sheet = sheetBlobIndexForName!["Generated - 79 - RELICS"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -12716,9 +12716,9 @@ stageArgs:insert{
 
 -- map 80
 stageArgs:insert{
-	name = "Generated - 80",
-	voxelmap = "Generated - 80",
-	sheet = sheetBlobIndexForName!["Generated - 80"],
+	name = "Generated - 80 - CHOCOBO STABLE",
+	voxelmap = "Generated - 80 - CHOCOBO STABLE",
+	sheet = sheetBlobIndexForName!["Generated - 80 - CHOCOBO STABLE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -13145,9 +13145,9 @@ stageArgs:insert{
 
 -- map 83
 stageArgs:insert{
-	name = "Generated - 83",
-	voxelmap = "Generated - 83",
-	sheet = sheetBlobIndexForName!["Generated - 83"],
+	name = "Generated - 83 - BASEMENT 1",
+	voxelmap = "Generated - 83 - BASEMENT 1",
+	sheet = sheetBlobIndexForName!["Generated - 83 - BASEMENT 1"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -13472,9 +13472,9 @@ stageArgs:insert{
 
 -- map 85
 stageArgs:insert{
-	name = "Generated - 85",
-	voxelmap = "Generated - 85",
-	sheet = sheetBlobIndexForName!["Generated - 85"],
+	name = "Generated - 85 - ITEM SHOP",
+	voxelmap = "Generated - 85 - ITEM SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 85 - ITEM SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -13546,9 +13546,9 @@ stageArgs:insert{
 
 -- map 86
 stageArgs:insert{
-	name = "Generated - 86",
-	voxelmap = "Generated - 86",
-	sheet = sheetBlobIndexForName!["Generated - 86"],
+	name = "Generated - 86 - DUNCAN'S HOUSE",
+	voxelmap = "Generated - 86 - DUNCAN'S HOUSE",
+	sheet = sheetBlobIndexForName!["Generated - 86 - DUNCAN'S HOUSE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -13845,9 +13845,9 @@ stageArgs:insert{
 
 -- map 87
 stageArgs:insert{
-	name = "Generated - 87",
-	voxelmap = "Generated - 87",
-	sheet = sheetBlobIndexForName!["Generated - 87"],
+	name = "Generated - 87 - BASEMENT 1",
+	voxelmap = "Generated - 87 - BASEMENT 1",
+	sheet = sheetBlobIndexForName!["Generated - 87 - BASEMENT 1"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	enableBattles=true,
@@ -13974,9 +13974,9 @@ stageArgs:insert{
 
 -- map 89
 stageArgs:insert{
-	name = "Generated - 89",
-	voxelmap = "Generated - 89",
-	sheet = sheetBlobIndexForName!["Generated - 89"],
+	name = "Generated - 89 - BASEMENT 2",
+	voxelmap = "Generated - 89 - BASEMENT 2",
+	sheet = sheetBlobIndexForName!["Generated - 89 - BASEMENT 2"],
 	palette = paletteBlobIndexForName!["maps #1"] + (6 >> 4),
 	paletteOffset = 6 & 0xf,
 	onload = |stage|do
@@ -14612,9 +14612,9 @@ stageArgs:insert{
 
 -- map 95
 stageArgs:insert{
-	name = "Generated - 95",
-	voxelmap = "Generated - 95",
-	sheet = sheetBlobIndexForName!["Generated - 95"],
+	name = "Generated - 95 - MT. KOLTS",
+	voxelmap = "Generated - 95 - MT. KOLTS",
+	sheet = sheetBlobIndexForName!["Generated - 95 - MT. KOLTS"],
 	palette = paletteBlobIndexForName!["maps #1"] + (23 >> 4),
 	paletteOffset = 23 & 0xf,
 	onload = |stage|do
@@ -15172,9 +15172,9 @@ stageArgs:insert{
 
 -- map 101
 stageArgs:insert{
-	name = "Generated - 101",
-	voxelmap = "Generated - 101",
-	sheet = sheetBlobIndexForName!["Generated - 101"],
+	name = "Generated - 101 - MT. KOLTS",
+	voxelmap = "Generated - 101 - MT. KOLTS",
+	sheet = sheetBlobIndexForName!["Generated - 101 - MT. KOLTS"],
 	palette = paletteBlobIndexForName!["maps #1"] + (23 >> 4),
 	paletteOffset = 23 & 0xf,
 	enableBattles=true,
@@ -15362,9 +15362,9 @@ stageArgs:insert{
 
 -- map 104
 stageArgs:insert{
-	name = "Generated - 104",
-	voxelmap = "Generated - 104",
-	sheet = sheetBlobIndexForName!["Generated - 104"],
+	name = "Generated - 104 - CLASSROOM",
+	voxelmap = "Generated - 104 - CLASSROOM",
+	sheet = sheetBlobIndexForName!["Generated - 104 - CLASSROOM"],
 	palette = paletteBlobIndexForName!["maps #1"] + (37 >> 4),
 	paletteOffset = 37 & 0xf,
 	onload = |stage|do
@@ -15512,9 +15512,9 @@ stageArgs:insert{
 
 -- map 105
 stageArgs:insert{
-	name = "Generated - 105",
-	voxelmap = "Generated - 105",
-	sheet = sheetBlobIndexForName!["Generated - 105"],
+	name = "Generated - 105 - ADV. BATTLE TACTICS",
+	voxelmap = "Generated - 105 - ADV. BATTLE TACTICS",
+	sheet = sheetBlobIndexForName!["Generated - 105 - ADV. BATTLE TACTICS"],
 	palette = paletteBlobIndexForName!["maps #1"] + (37 >> 4),
 	paletteOffset = 37 & 0xf,
 	onload = |stage|do
@@ -15677,9 +15677,9 @@ stageArgs:insert{
 
 -- map 106
 stageArgs:insert{
-	name = "Generated - 106",
-	voxelmap = "Generated - 106",
-	sheet = sheetBlobIndexForName!["Generated - 106"],
+	name = "Generated - 106 - BATTLE TACTICS",
+	voxelmap = "Generated - 106 - BATTLE TACTICS",
+	sheet = sheetBlobIndexForName!["Generated - 106 - BATTLE TACTICS"],
 	palette = paletteBlobIndexForName!["maps #1"] + (37 >> 4),
 	paletteOffset = 37 & 0xf,
 	onload = |stage|do
@@ -15815,9 +15815,9 @@ stageArgs:insert{
 
 -- map 107
 stageArgs:insert{
-	name = "Generated - 107",
-	voxelmap = "Generated - 107",
-	sheet = sheetBlobIndexForName!["Generated - 107"],
+	name = "Generated - 107 - ENVIRONMENTAL SCIENCE",
+	voxelmap = "Generated - 107 - ENVIRONMENTAL SCIENCE",
+	sheet = sheetBlobIndexForName!["Generated - 107 - ENVIRONMENTAL SCIENCE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (37 >> 4),
 	paletteOffset = 37 & 0xf,
 	onload = |stage|do
@@ -16037,9 +16037,9 @@ stageArgs:insert{
 
 -- map 109
 stageArgs:insert{
-	name = "Generated - 109",
-	voxelmap = "Generated - 109",
-	sheet = sheetBlobIndexForName!["Generated - 109"],
+	name = "Generated - 109 - RETURNERS' HIDEOUT",
+	voxelmap = "Generated - 109 - RETURNERS' HIDEOUT",
+	sheet = sheetBlobIndexForName!["Generated - 109 - RETURNERS' HIDEOUT"],
 	palette = paletteBlobIndexForName!["maps #1"] + (18 >> 4),
 	paletteOffset = 18 & 0xf,
 	onload = |stage|do
@@ -16548,9 +16548,9 @@ stageArgs:insert{
 
 -- map 111
 stageArgs:insert{
-	name = "Generated - 111",
-	voxelmap = "Generated - 111",
-	sheet = sheetBlobIndexForName!["Generated - 111"],
+	name = "Generated - 111 - INN",
+	voxelmap = "Generated - 111 - INN",
+	sheet = sheetBlobIndexForName!["Generated - 111 - INN"],
 	palette = paletteBlobIndexForName!["maps #1"] + (18 >> 4),
 	paletteOffset = 18 & 0xf,
 	onload = |stage|do
@@ -16623,9 +16623,9 @@ stageArgs:insert{
 
 -- map 113
 stageArgs:insert{
-	name = "Generated - 113",
-	voxelmap = "Generated - 113",
-	sheet = sheetBlobIndexForName!["Generated - 113"],
+	name = "Generated - 113 - LETE RIVER",
+	voxelmap = "Generated - 113 - LETE RIVER",
+	sheet = sheetBlobIndexForName!["Generated - 113 - LETE RIVER"],
 	palette = paletteBlobIndexForName!["maps #1"] + (7 >> 4),
 	paletteOffset = 7 & 0xf,
 	onload = |stage|do
@@ -16927,9 +16927,9 @@ stageArgs:insert{
 
 -- map 117
 stageArgs:insert{
-	name = "Generated - 117",
-	voxelmap = "Generated - 117",
-	sheet = sheetBlobIndexForName!["Generated - 117"],
+	name = "Generated - 117 - IMPERIAL CAMP",
+	voxelmap = "Generated - 117 - IMPERIAL CAMP",
+	sheet = sheetBlobIndexForName!["Generated - 117 - IMPERIAL CAMP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (8 >> 4),
 	paletteOffset = 8 & 0xf,
 	onload = |stage|do
@@ -17485,9 +17485,9 @@ stageArgs:insert{
 
 -- map 118
 stageArgs:insert{
-	name = "Generated - 118",
-	voxelmap = "Generated - 118",
-	sheet = sheetBlobIndexForName!["Generated - 118"],
+	name = "Generated - 118 - IMPERIAL CAMP",
+	voxelmap = "Generated - 118 - IMPERIAL CAMP",
+	sheet = sheetBlobIndexForName!["Generated - 118 - IMPERIAL CAMP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (8 >> 4),
 	paletteOffset = 8 & 0xf,
 	onload = |stage|do
@@ -18241,9 +18241,9 @@ stageArgs:insert{
 
 -- map 120
 stageArgs:insert{
-	name = "Generated - 120",
-	voxelmap = "Generated - 120",
-	sheet = sheetBlobIndexForName!["Generated - 120"],
+	name = "Generated - 120 - DOMA CASTLE",
+	voxelmap = "Generated - 120 - DOMA CASTLE",
+	sheet = sheetBlobIndexForName!["Generated - 120 - DOMA CASTLE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (2 >> 4),
 	paletteOffset = 2 & 0xf,
 	onload = |stage|do
@@ -18542,9 +18542,9 @@ stageArgs:insert{
 
 -- map 121
 stageArgs:insert{
-	name = "Generated - 121",
-	voxelmap = "Generated - 121",
-	sheet = sheetBlobIndexForName!["Generated - 121"],
+	name = "Generated - 121 - DOMA CASTLE",
+	voxelmap = "Generated - 121 - DOMA CASTLE",
+	sheet = sheetBlobIndexForName!["Generated - 121 - DOMA CASTLE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (2 >> 4),
 	paletteOffset = 2 & 0xf,
 	onload = |stage|do
@@ -18759,9 +18759,9 @@ stageArgs:insert{
 
 -- map 123
 stageArgs:insert{
-	name = "Generated - 123",
-	voxelmap = "Generated - 123",
-	sheet = sheetBlobIndexForName!["Generated - 123"],
+	name = "Generated - 123 - KING'S ROOM",
+	voxelmap = "Generated - 123 - KING'S ROOM",
+	sheet = sheetBlobIndexForName!["Generated - 123 - KING'S ROOM"],
 	palette = paletteBlobIndexForName!["maps #1"] + (6 >> 4),
 	paletteOffset = 6 & 0xf,
 	onload = |stage|do
@@ -20489,9 +20489,9 @@ stageArgs:insert{
 
 -- map 132
 stageArgs:insert{
-	name = "Generated - 132",
-	voxelmap = "Generated - 132",
-	sheet = sheetBlobIndexForName!["Generated - 132"],
+	name = "Generated - 132 - PHANTOM FOREST",
+	voxelmap = "Generated - 132 - PHANTOM FOREST",
+	sheet = sheetBlobIndexForName!["Generated - 132 - PHANTOM FOREST"],
 	palette = paletteBlobIndexForName!["maps #1"] + (28 >> 4),
 	paletteOffset = 28 & 0xf,
 	allowWarp=true,
@@ -20622,9 +20622,9 @@ stageArgs:insert{
 
 -- map 134
 stageArgs:insert{
-	name = "Generated - 134",
-	voxelmap = "Generated - 134",
-	sheet = sheetBlobIndexForName!["Generated - 134"],
+	name = "Generated - 134 - PHANTOM FOREST",
+	voxelmap = "Generated - 134 - PHANTOM FOREST",
+	sheet = sheetBlobIndexForName!["Generated - 134 - PHANTOM FOREST"],
 	palette = paletteBlobIndexForName!["maps #1"] + (28 >> 4),
 	paletteOffset = 28 & 0xf,
 	allowWarp=true,
@@ -23865,9 +23865,9 @@ stageArgs:insert{
 
 -- map 156
 stageArgs:insert{
-	name = "Generated - 156",
-	voxelmap = "Generated - 156",
-	sheet = sheetBlobIndexForName!["Generated - 156"],
+	name = "Generated - 156 - BAREN FALLS",
+	voxelmap = "Generated - 156 - BAREN FALLS",
+	sheet = sheetBlobIndexForName!["Generated - 156 - BAREN FALLS"],
 	palette = paletteBlobIndexForName!["maps #1"] + (23 >> 4),
 	paletteOffset = 23 & 0xf,
 	onload = |stage|do
@@ -24204,9 +24204,9 @@ stageArgs:insert{
 
 -- map 157
 stageArgs:insert{
-	name = "Generated - 157",
-	voxelmap = "Generated - 157",
-	sheet = sheetBlobIndexForName!["Generated - 157"],
+	name = "Generated - 157 - MOBLIZ",
+	voxelmap = "Generated - 157 - MOBLIZ",
+	sheet = sheetBlobIndexForName!["Generated - 157 - MOBLIZ"],
 	palette = paletteBlobIndexForName!["maps #1"] + (38 >> 4),
 	paletteOffset = 38 & 0xf,
 	wavyLayer3=true,
@@ -24554,9 +24554,9 @@ stageArgs:insert{
 
 -- map 158
 stageArgs:insert{
-	name = "Generated - 158",
-	voxelmap = "Generated - 158",
-	sheet = sheetBlobIndexForName!["Generated - 158"],
+	name = "Generated - 158 - MOBLIZ",
+	voxelmap = "Generated - 158 - MOBLIZ",
+	sheet = sheetBlobIndexForName!["Generated - 158 - MOBLIZ"],
 	palette = paletteBlobIndexForName!["maps #1"] + (22 >> 4),
 	paletteOffset = 22 & 0xf,
 	wavyLayer3=true,
@@ -24891,9 +24891,9 @@ stageArgs:insert{
 
 -- map 160
 stageArgs:insert{
-	name = "Generated - 160",
-	voxelmap = "Generated - 160",
-	sheet = sheetBlobIndexForName!["Generated - 160"],
+	name = "Generated - 160 - INN",
+	voxelmap = "Generated - 160 - INN",
+	sheet = sheetBlobIndexForName!["Generated - 160 - INN"],
 	palette = paletteBlobIndexForName!["maps #1"] + (36 >> 4),
 	paletteOffset = 36 & 0xf,
 	onload = |stage|do
@@ -24929,9 +24929,9 @@ stageArgs:insert{
 
 -- map 161
 stageArgs:insert{
-	name = "Generated - 161",
-	voxelmap = "Generated - 161",
-	sheet = sheetBlobIndexForName!["Generated - 161"],
+	name = "Generated - 161 - ARSENAL",
+	voxelmap = "Generated - 161 - ARSENAL",
+	sheet = sheetBlobIndexForName!["Generated - 161 - ARSENAL"],
 	palette = paletteBlobIndexForName!["maps #1"] + (36 >> 4),
 	paletteOffset = 36 & 0xf,
 	onload = |stage|do
@@ -24992,9 +24992,9 @@ stageArgs:insert{
 
 -- map 162
 stageArgs:insert{
-	name = "Generated - 162",
-	voxelmap = "Generated - 162",
-	sheet = sheetBlobIndexForName!["Generated - 162"],
+	name = "Generated - 162 - RELICS",
+	voxelmap = "Generated - 162 - RELICS",
+	sheet = sheetBlobIndexForName!["Generated - 162 - RELICS"],
 	palette = paletteBlobIndexForName!["maps #1"] + (36 >> 4),
 	paletteOffset = 36 & 0xf,
 	onload = |stage|do
@@ -25036,9 +25036,9 @@ stageArgs:insert{
 
 -- map 163
 stageArgs:insert{
-	name = "Generated - 163",
-	voxelmap = "Generated - 163",
-	sheet = sheetBlobIndexForName!["Generated - 163"],
+	name = "Generated - 163 - ARMOR SHOP",
+	voxelmap = "Generated - 163 - ARMOR SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 163 - ARMOR SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (36 >> 4),
 	paletteOffset = 36 & 0xf,
 	onload = |stage|do
@@ -25091,9 +25091,9 @@ stageArgs:insert{
 
 -- map 164
 stageArgs:insert{
-	name = "Generated - 164",
-	voxelmap = "Generated - 164",
-	sheet = sheetBlobIndexForName!["Generated - 164"],
+	name = "Generated - 164 - ITEM SHOP",
+	voxelmap = "Generated - 164 - ITEM SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 164 - ITEM SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (36 >> 4),
 	paletteOffset = 36 & 0xf,
 	onload = |stage|do
@@ -25298,9 +25298,9 @@ stageArgs:insert{
 
 -- map 167
 stageArgs:insert{
-	name = "Generated - 167",
-	voxelmap = "Generated - 167",
-	sheet = sheetBlobIndexForName!["Generated - 167"],
+	name = "Generated - 167 - MT. CRESCENT",
+	voxelmap = "Generated - 167 - MT. CRESCENT",
+	sheet = sheetBlobIndexForName!["Generated - 167 - MT. CRESCENT"],
 	palette = paletteBlobIndexForName!["maps #1"] + (9 >> 4),
 	paletteOffset = 9 & 0xf,
 	onload = |stage|do
@@ -25503,9 +25503,9 @@ stageArgs:insert{
 
 -- map 169
 stageArgs:insert{
-	name = "Generated - 169",
-	voxelmap = "Generated - 169",
-	sheet = sheetBlobIndexForName!["Generated - 169"],
+	name = "Generated - 169 - NIKEAH",
+	voxelmap = "Generated - 169 - NIKEAH",
+	sheet = sheetBlobIndexForName!["Generated - 169 - NIKEAH"],
 	palette = paletteBlobIndexForName!["maps #1"] + (3 >> 4),
 	paletteOffset = 3 & 0xf,
 	wavyLayer3=true,
@@ -25833,9 +25833,9 @@ stageArgs:insert{
 
 -- map 171
 stageArgs:insert{
-	name = "Generated - 171",
-	voxelmap = "Generated - 171",
-	sheet = sheetBlobIndexForName!["Generated - 171"],
+	name = "Generated - 171 - INN",
+	voxelmap = "Generated - 171 - INN",
+	sheet = sheetBlobIndexForName!["Generated - 171 - INN"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -25879,9 +25879,9 @@ stageArgs:insert{
 
 -- map 172
 stageArgs:insert{
-	name = "Generated - 172",
-	voxelmap = "Generated - 172",
-	sheet = sheetBlobIndexForName!["Generated - 172"],
+	name = "Generated - 172 - CAFE",
+	voxelmap = "Generated - 172 - CAFE",
+	sheet = sheetBlobIndexForName!["Generated - 172 - CAFE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -25997,9 +25997,9 @@ stageArgs:insert{
 
 -- map 173
 stageArgs:insert{
-	name = "Generated - 173",
-	voxelmap = "Generated - 173",
-	sheet = sheetBlobIndexForName!["Generated - 173"],
+	name = "Generated - 173 - CHOCOBO STABLE",
+	voxelmap = "Generated - 173 - CHOCOBO STABLE",
+	sheet = sheetBlobIndexForName!["Generated - 173 - CHOCOBO STABLE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -26305,9 +26305,9 @@ stageArgs:insert{
 
 -- map 179
 stageArgs:insert{
-	name = "Generated - 179",
-	voxelmap = "Generated - 179",
-	sheet = sheetBlobIndexForName!["Generated - 179"],
+	name = "Generated - 179 - MT. ZOZO",
+	voxelmap = "Generated - 179 - MT. ZOZO",
+	sheet = sheetBlobIndexForName!["Generated - 179 - MT. ZOZO"],
 	palette = paletteBlobIndexForName!["maps #1"] + (9 >> 4),
 	paletteOffset = 9 & 0xf,
 	allowWarp=true,
@@ -26456,9 +26456,9 @@ stageArgs:insert{
 
 -- map 180
 stageArgs:insert{
-	name = "Generated - 180",
-	voxelmap = "Generated - 180",
-	sheet = sheetBlobIndexForName!["Generated - 180"],
+	name = "Generated - 180 - MT. ZOZO",
+	voxelmap = "Generated - 180 - MT. ZOZO",
+	sheet = sheetBlobIndexForName!["Generated - 180 - MT. ZOZO"],
 	palette = paletteBlobIndexForName!["maps #1"] + (9 >> 4),
 	paletteOffset = 9 & 0xf,
 	allowWarp=true,
@@ -26720,9 +26720,9 @@ stageArgs:insert{
 
 -- map 182
 stageArgs:insert{
-	name = "Generated - 182",
-	voxelmap = "Generated - 182",
-	sheet = sheetBlobIndexForName!["Generated - 182"],
+	name = "Generated - 182 - THAMASA",
+	voxelmap = "Generated - 182 - THAMASA",
+	sheet = sheetBlobIndexForName!["Generated - 182 - THAMASA"],
 	palette = paletteBlobIndexForName!["maps #1"] + (1 >> 4),
 	paletteOffset = 1 & 0xf,
 	onload = |stage|do
@@ -26980,9 +26980,9 @@ stageArgs:insert{
 
 -- map 184
 stageArgs:insert{
-	name = "Generated - 184",
-	voxelmap = "Generated - 184",
-	sheet = sheetBlobIndexForName!["Generated - 184"],
+	name = "Generated - 184 - MOBLIZ",
+	voxelmap = "Generated - 184 - MOBLIZ",
+	sheet = sheetBlobIndexForName!["Generated - 184 - MOBLIZ"],
 	palette = paletteBlobIndexForName!["maps #1"] + (22 >> 4),
 	paletteOffset = 22 & 0xf,
 	wavyLayer3=true,
@@ -27298,9 +27298,9 @@ stageArgs:insert{
 
 -- map 188
 stageArgs:insert{
-	name = "Generated - 188",
-	voxelmap = "Generated - 188",
-	sheet = sheetBlobIndexForName!["Generated - 188"],
+	name = "Generated - 188 - KOHLINGEN",
+	voxelmap = "Generated - 188 - KOHLINGEN",
+	sheet = sheetBlobIndexForName!["Generated - 188 - KOHLINGEN"],
 	palette = paletteBlobIndexForName!["maps #1"] + (38 >> 4),
 	paletteOffset = 38 & 0xf,
 	wavyLayer3=true,
@@ -27689,9 +27689,9 @@ stageArgs:insert{
 
 -- map 189
 stageArgs:insert{
-	name = "Generated - 189",
-	voxelmap = "Generated - 189",
-	sheet = sheetBlobIndexForName!["Generated - 189"],
+	name = "Generated - 189 - KOHLINGEN",
+	voxelmap = "Generated - 189 - KOHLINGEN",
+	sheet = sheetBlobIndexForName!["Generated - 189 - KOHLINGEN"],
 	palette = paletteBlobIndexForName!["maps #1"] + (22 >> 4),
 	paletteOffset = 22 & 0xf,
 	wavyLayer3=true,
@@ -27932,9 +27932,9 @@ stageArgs:insert{
 
 -- map 190
 stageArgs:insert{
-	name = "Generated - 190",
-	voxelmap = "Generated - 190",
-	sheet = sheetBlobIndexForName!["Generated - 190"],
+	name = "Generated - 190 - LETE RIVER",
+	voxelmap = "Generated - 190 - LETE RIVER",
+	sheet = sheetBlobIndexForName!["Generated - 190 - LETE RIVER"],
 	palette = paletteBlobIndexForName!["maps #1"] + (7 >> 4),
 	paletteOffset = 7 & 0xf,
 	onload = |stage|do
@@ -27958,9 +27958,9 @@ stageArgs:insert{
 
 -- map 191
 stageArgs:insert{
-	name = "Generated - 191",
-	voxelmap = "Generated - 191",
-	sheet = sheetBlobIndexForName!["Generated - 191"],
+	name = "Generated - 191 - INN",
+	voxelmap = "Generated - 191 - INN",
+	sheet = sheetBlobIndexForName!["Generated - 191 - INN"],
 	palette = paletteBlobIndexForName!["maps #1"] + (36 >> 4),
 	paletteOffset = 36 & 0xf,
 	onload = |stage|do
@@ -28083,9 +28083,9 @@ stageArgs:insert{
 
 -- map 193
 stageArgs:insert{
-	name = "Generated - 193",
-	voxelmap = "Generated - 193",
-	sheet = sheetBlobIndexForName!["Generated - 193"],
+	name = "Generated - 193 - ARSENAL",
+	voxelmap = "Generated - 193 - ARSENAL",
+	sheet = sheetBlobIndexForName!["Generated - 193 - ARSENAL"],
 	palette = paletteBlobIndexForName!["maps #1"] + (36 >> 4),
 	paletteOffset = 36 & 0xf,
 	onload = |stage|do
@@ -28096,9 +28096,9 @@ stageArgs:insert{
 
 -- map 194
 stageArgs:insert{
-	name = "Generated - 194",
-	voxelmap = "Generated - 194",
-	sheet = sheetBlobIndexForName!["Generated - 194"],
+	name = "Generated - 194 - GENERAL STORE",
+	voxelmap = "Generated - 194 - GENERAL STORE",
+	sheet = sheetBlobIndexForName!["Generated - 194 - GENERAL STORE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (36 >> 4),
 	paletteOffset = 36 & 0xf,
 	onload = |stage|do
@@ -28795,9 +28795,9 @@ stageArgs:insert{
 
 -- map 198
 stageArgs:insert{
-	name = "Generated - 198",
-	voxelmap = "Generated - 198",
-	sheet = sheetBlobIndexForName!["Generated - 198"],
+	name = "Generated - 198 - JIDOOR",
+	voxelmap = "Generated - 198 - JIDOOR",
+	sheet = sheetBlobIndexForName!["Generated - 198 - JIDOOR"],
 	palette = paletteBlobIndexForName!["maps #1"] + (3 >> 4),
 	paletteOffset = 3 & 0xf,
 	onload = |stage|do
@@ -29095,9 +29095,9 @@ stageArgs:insert{
 
 -- map 200
 stageArgs:insert{
-	name = "Generated - 200",
-	voxelmap = "Generated - 200",
-	sheet = sheetBlobIndexForName!["Generated - 200"],
+	name = "Generated - 200 - AUCTION HOUSE",
+	voxelmap = "Generated - 200 - AUCTION HOUSE",
+	sheet = sheetBlobIndexForName!["Generated - 200 - AUCTION HOUSE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -29354,9 +29354,9 @@ stageArgs:insert{
 
 -- map 201
 stageArgs:insert{
-	name = "Generated - 201",
-	voxelmap = "Generated - 201",
-	sheet = sheetBlobIndexForName!["Generated - 201"],
+	name = "Generated - 201 - ITEM SHOP",
+	voxelmap = "Generated - 201 - ITEM SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 201 - ITEM SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -29535,9 +29535,9 @@ stageArgs:insert{
 
 -- map 202
 stageArgs:insert{
-	name = "Generated - 202",
-	voxelmap = "Generated - 202",
-	sheet = sheetBlobIndexForName!["Generated - 202"],
+	name = "Generated - 202 - RELICS",
+	voxelmap = "Generated - 202 - RELICS",
+	sheet = sheetBlobIndexForName!["Generated - 202 - RELICS"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -29573,9 +29573,9 @@ stageArgs:insert{
 
 -- map 203
 stageArgs:insert{
-	name = "Generated - 203",
-	voxelmap = "Generated - 203",
-	sheet = sheetBlobIndexForName!["Generated - 203"],
+	name = "Generated - 203 - ARMOR SHOP",
+	voxelmap = "Generated - 203 - ARMOR SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 203 - ARMOR SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -29611,9 +29611,9 @@ stageArgs:insert{
 
 -- map 204
 stageArgs:insert{
-	name = "Generated - 204",
-	voxelmap = "Generated - 204",
-	sheet = sheetBlobIndexForName!["Generated - 204"],
+	name = "Generated - 204 - WEAPON SHOP",
+	voxelmap = "Generated - 204 - WEAPON SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 204 - WEAPON SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -29649,9 +29649,9 @@ stageArgs:insert{
 
 -- map 205
 stageArgs:insert{
-	name = "Generated - 205",
-	voxelmap = "Generated - 205",
-	sheet = sheetBlobIndexForName!["Generated - 205"],
+	name = "Generated - 205 - CHOCOBO STABLE",
+	voxelmap = "Generated - 205 - CHOCOBO STABLE",
+	sheet = sheetBlobIndexForName!["Generated - 205 - CHOCOBO STABLE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -29701,9 +29701,9 @@ stageArgs:insert{
 
 -- map 206
 stageArgs:insert{
-	name = "Generated - 206",
-	voxelmap = "Generated - 206",
-	sheet = sheetBlobIndexForName!["Generated - 206"],
+	name = "Generated - 206 - INN",
+	voxelmap = "Generated - 206 - INN",
+	sheet = sheetBlobIndexForName!["Generated - 206 - INN"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -29869,9 +29869,9 @@ stageArgs:insert{
 
 -- map 207
 stageArgs:insert{
-	name = "Generated - 207",
-	voxelmap = "Generated - 207",
-	sheet = sheetBlobIndexForName!["Generated - 207"],
+	name = "Generated - 207 - OWZER'S HOUSE",
+	voxelmap = "Generated - 207 - OWZER'S HOUSE",
+	sheet = sheetBlobIndexForName!["Generated - 207 - OWZER'S HOUSE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	enableBattles=true,
@@ -30291,9 +30291,9 @@ stageArgs:insert{
 
 -- map 208
 stageArgs:insert{
-	name = "Generated - 208",
-	voxelmap = "Generated - 208",
-	sheet = sheetBlobIndexForName!["Generated - 208"],
+	name = "Generated - 208 - OWZER'S HOUSE",
+	voxelmap = "Generated - 208 - OWZER'S HOUSE",
+	sheet = sheetBlobIndexForName!["Generated - 208 - OWZER'S HOUSE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -30412,9 +30412,9 @@ stageArgs:insert{
 
 -- map 209
 stageArgs:insert{
-	name = "Generated - 209",
-	voxelmap = "Generated - 209",
-	sheet = sheetBlobIndexForName!["Generated - 209"],
+	name = "Generated - 209 - OWZER'S HOUSE",
+	voxelmap = "Generated - 209 - OWZER'S HOUSE",
+	sheet = sheetBlobIndexForName!["Generated - 209 - OWZER'S HOUSE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -30621,9 +30621,9 @@ stageArgs:insert{
 
 -- map 210
 stageArgs:insert{
-	name = "Generated - 210",
-	voxelmap = "Generated - 210",
-	sheet = sheetBlobIndexForName!["Generated - 210"],
+	name = "Generated - 210 - DOMA CASTLE",
+	voxelmap = "Generated - 210 - DOMA CASTLE",
+	sheet = sheetBlobIndexForName!["Generated - 210 - DOMA CASTLE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (2 >> 4),
 	paletteOffset = 2 & 0xf,
 	onload = |stage|do
@@ -30816,9 +30816,9 @@ stageArgs:insert{
 
 -- map 213
 stageArgs:insert{
-	name = "Generated - 213",
-	voxelmap = "Generated - 213",
-	sheet = sheetBlobIndexForName!["Generated - 213"],
+	name = "Generated - 213 - MT. CRESCENT",
+	voxelmap = "Generated - 213 - MT. CRESCENT",
+	sheet = sheetBlobIndexForName!["Generated - 213 - MT. CRESCENT"],
 	palette = paletteBlobIndexForName!["maps #1"] + (9 >> 4),
 	paletteOffset = 9 & 0xf,
 	onload = |stage|do
@@ -31156,9 +31156,9 @@ stageArgs:insert{
 
 -- map 217
 stageArgs:insert{
-	name = "Generated - 217",
-	voxelmap = "Generated - 217",
-	sheet = sheetBlobIndexForName!["Generated - 217"],
+	name = "Generated - 217 - ESPERVILLE",
+	voxelmap = "Generated - 217 - ESPERVILLE",
+	sheet = sheetBlobIndexForName!["Generated - 217 - ESPERVILLE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (22 >> 4),
 	paletteOffset = 22 & 0xf,
 	wavyLayer3=true,
@@ -31867,9 +31867,9 @@ stageArgs:insert{
 
 -- map 221
 stageArgs:insert{
-	name = "Generated - 221",
-	voxelmap = "Generated - 221",
-	sheet = sheetBlobIndexForName!["Generated - 221"],
+	name = "Generated - 221 - ZOZO",
+	voxelmap = "Generated - 221 - ZOZO",
+	sheet = sheetBlobIndexForName!["Generated - 221 - ZOZO"],
 	palette = paletteBlobIndexForName!["maps #1"] + (16 >> 4),
 	paletteOffset = 16 & 0xf,
 	allowWarp=true,
@@ -34721,9 +34721,9 @@ stageArgs:insert{
 
 -- map 237
 stageArgs:insert{
-	name = "Generated - 237",
-	voxelmap = "Generated - 237",
-	sheet = sheetBlobIndexForName!["Generated - 237"],
+	name = "Generated - 237 - OPERA HOUSE",
+	voxelmap = "Generated - 237 - OPERA HOUSE",
+	sheet = sheetBlobIndexForName!["Generated - 237 - OPERA HOUSE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (6 >> 4),
 	paletteOffset = 6 & 0xf,
 	showTimer=true,
@@ -35635,9 +35635,9 @@ stageArgs:insert{
 
 -- map 242
 stageArgs:insert{
-	name = "Generated - 242",
-	voxelmap = "Generated - 242",
-	sheet = sheetBlobIndexForName!["Generated - 242"],
+	name = "Generated - 242 - VECTOR",
+	voxelmap = "Generated - 242 - VECTOR",
+	sheet = sheetBlobIndexForName!["Generated - 242 - VECTOR"],
 	palette = paletteBlobIndexForName!["maps #1"] + (17 >> 4),
 	paletteOffset = 17 & 0xf,
 	allowWarp=true,
@@ -36196,9 +36196,9 @@ stageArgs:insert{
 
 -- map 243
 stageArgs:insert{
-	name = "Generated - 243",
-	voxelmap = "Generated - 243",
-	sheet = sheetBlobIndexForName!["Generated - 243"],
+	name = "Generated - 243 - IMPERIAL CASTLE",
+	voxelmap = "Generated - 243 - IMPERIAL CASTLE",
+	sheet = sheetBlobIndexForName!["Generated - 243 - IMPERIAL CASTLE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (29 >> 4),
 	paletteOffset = 29 & 0xf,
 	showTimer=true,
@@ -36962,9 +36962,9 @@ stageArgs:insert{
 
 -- map 245
 stageArgs:insert{
-	name = "Generated - 245",
-	voxelmap = "Generated - 245",
-	sheet = sheetBlobIndexForName!["Generated - 245"],
+	name = "Generated - 245 - INN",
+	voxelmap = "Generated - 245 - INN",
+	sheet = sheetBlobIndexForName!["Generated - 245 - INN"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	allowWarp=true,
@@ -37024,9 +37024,9 @@ stageArgs:insert{
 
 -- map 246
 stageArgs:insert{
-	name = "Generated - 246",
-	voxelmap = "Generated - 246",
-	sheet = sheetBlobIndexForName!["Generated - 246"],
+	name = "Generated - 246 - WEAPON SHOP",
+	voxelmap = "Generated - 246 - WEAPON SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 246 - WEAPON SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	allowWarp=true,
@@ -37060,9 +37060,9 @@ stageArgs:insert{
 
 -- map 247
 stageArgs:insert{
-	name = "Generated - 247",
-	voxelmap = "Generated - 247",
-	sheet = sheetBlobIndexForName!["Generated - 247"],
+	name = "Generated - 247 - CAFE",
+	voxelmap = "Generated - 247 - CAFE",
+	sheet = sheetBlobIndexForName!["Generated - 247 - CAFE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	allowWarp=true,
@@ -37164,9 +37164,9 @@ stageArgs:insert{
 
 -- map 248
 stageArgs:insert{
-	name = "Generated - 248",
-	voxelmap = "Generated - 248",
-	sheet = sheetBlobIndexForName!["Generated - 248"],
+	name = "Generated - 248 - ARMOR SHOP",
+	voxelmap = "Generated - 248 - ARMOR SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 248 - ARMOR SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	allowWarp=true,
@@ -38268,9 +38268,9 @@ stageArgs:insert{
 
 -- map 253
 stageArgs:insert{
-	name = "Generated - 253",
-	voxelmap = "Generated - 253",
-	sheet = sheetBlobIndexForName!["Generated - 253"],
+	name = "Generated - 253 - VECTOR",
+	voxelmap = "Generated - 253 - VECTOR",
+	sheet = sheetBlobIndexForName!["Generated - 253 - VECTOR"],
 	palette = paletteBlobIndexForName!["maps #1"] + (17 >> 4),
 	paletteOffset = 17 & 0xf,
 	onload = |stage|do
@@ -39162,9 +39162,9 @@ stageArgs:insert{
 
 -- map 262
 stageArgs:insert{
-	name = "Generated - 262",
-	voxelmap = "Generated - 262",
-	sheet = sheetBlobIndexForName!["Generated - 262"],
+	name = "Generated - 262 - MAGITEK FACTORY",
+	voxelmap = "Generated - 262 - MAGITEK FACTORY",
+	sheet = sheetBlobIndexForName!["Generated - 262 - MAGITEK FACTORY"],
 	palette = paletteBlobIndexForName!["maps #1"] + (24 >> 4),
 	paletteOffset = 24 & 0xf,
 	enableBattles=true,
@@ -40373,9 +40373,9 @@ stageArgs:insert{
 
 -- map 271
 stageArgs:insert{
-	name = "Generated - 271",
-	voxelmap = "Generated - 271",
-	sheet = sheetBlobIndexForName!["Generated - 271"],
+	name = "Generated - 271 - MAGITEK RES. FACILITY",
+	voxelmap = "Generated - 271 - MAGITEK RES. FACILITY",
+	sheet = sheetBlobIndexForName!["Generated - 271 - MAGITEK RES. FACILITY"],
 	palette = paletteBlobIndexForName!["maps #1"] + (24 >> 4),
 	paletteOffset = 24 & 0xf,
 	allowWarp=true,
@@ -40875,9 +40875,9 @@ stageArgs:insert{
 
 -- map 275
 stageArgs:insert{
-	name = "Generated - 275",
-	voxelmap = "Generated - 275",
-	sheet = sheetBlobIndexForName!["Generated - 275"],
+	name = "Generated - 275 - BASEMENT 3",
+	voxelmap = "Generated - 275 - BASEMENT 3",
+	sheet = sheetBlobIndexForName!["Generated - 275 - BASEMENT 3"],
 	palette = paletteBlobIndexForName!["maps #1"] + (32 >> 4),
 	paletteOffset = 32 & 0xf,
 	enableBattles=true,
@@ -42351,9 +42351,9 @@ stageArgs:insert{
 
 -- map 284
 stageArgs:insert{
-	name = "Generated - 284",
-	voxelmap = "Generated - 284",
-	sheet = sheetBlobIndexForName!["Generated - 284"],
+	name = "Generated - 284 - MARANDA",
+	voxelmap = "Generated - 284 - MARANDA",
+	sheet = sheetBlobIndexForName!["Generated - 284 - MARANDA"],
 	palette = paletteBlobIndexForName!["maps #1"] + (3 >> 4),
 	paletteOffset = 3 & 0xf,
 	wavyLayer3=true,
@@ -42734,9 +42734,9 @@ stageArgs:insert{
 
 -- map 285
 stageArgs:insert{
-	name = "Generated - 285",
-	voxelmap = "Generated - 285",
-	sheet = sheetBlobIndexForName!["Generated - 285"],
+	name = "Generated - 285 - DOMA CASTLE",
+	voxelmap = "Generated - 285 - DOMA CASTLE",
+	sheet = sheetBlobIndexForName!["Generated - 285 - DOMA CASTLE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (2 >> 4),
 	paletteOffset = 2 & 0xf,
 	onload = |stage|do
@@ -42929,9 +42929,9 @@ stageArgs:insert{
 
 -- map 288
 stageArgs:insert{
-	name = "Generated - 288",
-	voxelmap = "Generated - 288",
-	sheet = sheetBlobIndexForName!["Generated - 288"],
+	name = "Generated - 288 - INN",
+	voxelmap = "Generated - 288 - INN",
+	sheet = sheetBlobIndexForName!["Generated - 288 - INN"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -42981,9 +42981,9 @@ stageArgs:insert{
 
 -- map 289
 stageArgs:insert{
-	name = "Generated - 289",
-	voxelmap = "Generated - 289",
-	sheet = sheetBlobIndexForName!["Generated - 289"],
+	name = "Generated - 289 - WEAPON SHOP",
+	voxelmap = "Generated - 289 - WEAPON SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 289 - WEAPON SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -43019,9 +43019,9 @@ stageArgs:insert{
 
 -- map 290
 stageArgs:insert{
-	name = "Generated - 290",
-	voxelmap = "Generated - 290",
-	sheet = sheetBlobIndexForName!["Generated - 290"],
+	name = "Generated - 290 - ARMOR SHOP",
+	voxelmap = "Generated - 290 - ARMOR SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 290 - ARMOR SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -43605,9 +43605,9 @@ stageArgs:insert{
 
 -- map 298
 stageArgs:insert{
-	name = "Generated - 298",
-	voxelmap = "Generated - 298",
-	sheet = sheetBlobIndexForName!["Generated - 298"],
+	name = "Generated - 298 - DARILL'S TOMB/B1",
+	voxelmap = "Generated - 298 - DARILL'S TOMB/B1",
+	sheet = sheetBlobIndexForName!["Generated - 298 - DARILL'S TOMB/B1"],
 	palette = paletteBlobIndexForName!["maps #1"] + (40 >> 4),
 	paletteOffset = 40 & 0xf,
 	allowWarp=true,
@@ -43645,9 +43645,9 @@ stageArgs:insert{
 
 -- map 299
 stageArgs:insert{
-	name = "Generated - 299",
-	voxelmap = "Generated - 299",
-	sheet = sheetBlobIndexForName!["Generated - 299"],
+	name = "Generated - 299 - BASEMENT 2",
+	voxelmap = "Generated - 299 - BASEMENT 2",
+	sheet = sheetBlobIndexForName!["Generated - 299 - BASEMENT 2"],
 	palette = paletteBlobIndexForName!["maps #1"] + (40 >> 4),
 	paletteOffset = 40 & 0xf,
 	allowWarp=true,
@@ -43997,9 +43997,9 @@ stageArgs:insert{
 
 -- map 300
 stageArgs:insert{
-	name = "Generated - 300",
-	voxelmap = "Generated - 300",
-	sheet = sheetBlobIndexForName!["Generated - 300"],
+	name = "Generated - 300 - BASEMENT 3",
+	voxelmap = "Generated - 300 - BASEMENT 3",
+	sheet = sheetBlobIndexForName!["Generated - 300 - BASEMENT 3"],
 	palette = paletteBlobIndexForName!["maps #1"] + (40 >> 4),
 	paletteOffset = 40 & 0xf,
 	allowWarp=true,
@@ -44259,9 +44259,9 @@ stageArgs:insert{
 
 -- map 301
 stageArgs:insert{
-	name = "Generated - 301",
-	voxelmap = "Generated - 301",
-	sheet = sheetBlobIndexForName!["Generated - 301"],
+	name = "Generated - 301 - BASEMENT 2",
+	voxelmap = "Generated - 301 - BASEMENT 2",
+	sheet = sheetBlobIndexForName!["Generated - 301 - BASEMENT 2"],
 	palette = paletteBlobIndexForName!["maps #1"] + (46 >> 4),
 	paletteOffset = 46 & 0xf,
 	wavyLayer3=true,
@@ -44347,9 +44347,9 @@ stageArgs:insert{
 
 -- map 302
 stageArgs:insert{
-	name = "Generated - 302",
-	voxelmap = "Generated - 302",
-	sheet = sheetBlobIndexForName!["Generated - 302"],
+	name = "Generated - 302 - THAMASA",
+	voxelmap = "Generated - 302 - THAMASA",
+	sheet = sheetBlobIndexForName!["Generated - 302 - THAMASA"],
 	palette = paletteBlobIndexForName!["maps #1"] + (1 >> 4),
 	paletteOffset = 1 & 0xf,
 	onload = |stage|do
@@ -44655,9 +44655,9 @@ stageArgs:insert{
 
 -- map 305
 stageArgs:insert{
-	name = "Generated - 305",
-	voxelmap = "Generated - 305",
-	sheet = sheetBlobIndexForName!["Generated - 305"],
+	name = "Generated - 305 - TZEN",
+	voxelmap = "Generated - 305 - TZEN",
+	sheet = sheetBlobIndexForName!["Generated - 305 - TZEN"],
 	palette = paletteBlobIndexForName!["maps #1"] + (41 >> 4),
 	paletteOffset = 41 & 0xf,
 	showTimer=true,
@@ -45024,9 +45024,9 @@ stageArgs:insert{
 
 -- map 306
 stageArgs:insert{
-	name = "Generated - 306",
-	voxelmap = "Generated - 306",
-	sheet = sheetBlobIndexForName!["Generated - 306"],
+	name = "Generated - 306 - TZEN",
+	voxelmap = "Generated - 306 - TZEN",
+	sheet = sheetBlobIndexForName!["Generated - 306 - TZEN"],
 	palette = paletteBlobIndexForName!["maps #1"] + (3 >> 4),
 	paletteOffset = 3 & 0xf,
 	showTimer=true,
@@ -45271,9 +45271,9 @@ stageArgs:insert{
 
 -- map 307
 stageArgs:insert{
-	name = "Generated - 307",
-	voxelmap = "Generated - 307",
-	sheet = sheetBlobIndexForName!["Generated - 307"],
+	name = "Generated - 307 - ITEM SHOP",
+	voxelmap = "Generated - 307 - ITEM SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 307 - ITEM SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	showTimer=true,
@@ -45307,9 +45307,9 @@ stageArgs:insert{
 
 -- map 308
 stageArgs:insert{
-	name = "Generated - 308",
-	voxelmap = "Generated - 308",
-	sheet = sheetBlobIndexForName!["Generated - 308"],
+	name = "Generated - 308 - INN",
+	voxelmap = "Generated - 308 - INN",
+	sheet = sheetBlobIndexForName!["Generated - 308 - INN"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	showTimer=true,
@@ -45343,9 +45343,9 @@ stageArgs:insert{
 
 -- map 309
 stageArgs:insert{
-	name = "Generated - 309",
-	voxelmap = "Generated - 309",
-	sheet = sheetBlobIndexForName!["Generated - 309"],
+	name = "Generated - 309 - WEAPON SHOP",
+	voxelmap = "Generated - 309 - WEAPON SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 309 - WEAPON SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	showTimer=true,
@@ -45379,9 +45379,9 @@ stageArgs:insert{
 
 -- map 310
 stageArgs:insert{
-	name = "Generated - 310",
-	voxelmap = "Generated - 310",
-	sheet = sheetBlobIndexForName!["Generated - 310"],
+	name = "Generated - 310 - ARMOR SHOP",
+	voxelmap = "Generated - 310 - ARMOR SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 310 - ARMOR SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	showTimer=true,
@@ -45566,9 +45566,9 @@ stageArgs:insert{
 
 -- map 312
 stageArgs:insert{
-	name = "Generated - 312",
-	voxelmap = "Generated - 312",
-	sheet = sheetBlobIndexForName!["Generated - 312"],
+	name = "Generated - 312 - RELICS",
+	voxelmap = "Generated - 312 - RELICS",
+	sheet = sheetBlobIndexForName!["Generated - 312 - RELICS"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	showTimer=true,
@@ -46069,9 +46069,9 @@ stageArgs:insert{
 
 -- map 315
 stageArgs:insert{
-	name = "Generated - 315",
-	voxelmap = "Generated - 315",
-	sheet = sheetBlobIndexForName!["Generated - 315"],
+	name = "Generated - 315 - PHOENIX CAVE",
+	voxelmap = "Generated - 315 - PHOENIX CAVE",
+	sheet = sheetBlobIndexForName!["Generated - 315 - PHOENIX CAVE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (5 >> 4),
 	paletteOffset = 5 & 0xf,
 	wavyLayer3=true,
@@ -48154,9 +48154,9 @@ stageArgs:insert{
 
 -- map 323
 stageArgs:insert{
-	name = "Generated - 323",
-	voxelmap = "Generated - 323",
-	sheet = sheetBlobIndexForName!["Generated - 323"],
+	name = "Generated - 323 - ALBROOK",
+	voxelmap = "Generated - 323 - ALBROOK",
+	sheet = sheetBlobIndexForName!["Generated - 323 - ALBROOK"],
 	palette = paletteBlobIndexForName!["maps #1"] + (3 >> 4),
 	paletteOffset = 3 & 0xf,
 	wavyLayer3=true,
@@ -48491,9 +48491,9 @@ stageArgs:insert{
 
 -- map 324
 stageArgs:insert{
-	name = "Generated - 324",
-	voxelmap = "Generated - 324",
-	sheet = sheetBlobIndexForName!["Generated - 324"],
+	name = "Generated - 324 - ALBROOK",
+	voxelmap = "Generated - 324 - ALBROOK",
+	sheet = sheetBlobIndexForName!["Generated - 324 - ALBROOK"],
 	palette = paletteBlobIndexForName!["maps #1"] + (41 >> 4),
 	paletteOffset = 41 & 0xf,
 	wavyLayer3=true,
@@ -48799,9 +48799,9 @@ stageArgs:insert{
 
 -- map 325
 stageArgs:insert{
-	name = "Generated - 325",
-	voxelmap = "Generated - 325",
-	sheet = sheetBlobIndexForName!["Generated - 325"],
+	name = "Generated - 325 - INN",
+	voxelmap = "Generated - 325 - INN",
+	sheet = sheetBlobIndexForName!["Generated - 325 - INN"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -48834,9 +48834,9 @@ stageArgs:insert{
 
 -- map 326
 stageArgs:insert{
-	name = "Generated - 326",
-	voxelmap = "Generated - 326",
-	sheet = sheetBlobIndexForName!["Generated - 326"],
+	name = "Generated - 326 - WEAPON SHOP",
+	voxelmap = "Generated - 326 - WEAPON SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 326 - WEAPON SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -48891,9 +48891,9 @@ stageArgs:insert{
 
 -- map 327
 stageArgs:insert{
-	name = "Generated - 327",
-	voxelmap = "Generated - 327",
-	sheet = sheetBlobIndexForName!["Generated - 327"],
+	name = "Generated - 327 - ARMOR SHOP",
+	voxelmap = "Generated - 327 - ARMOR SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 327 - ARMOR SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -48956,9 +48956,9 @@ stageArgs:insert{
 
 -- map 328
 stageArgs:insert{
-	name = "Generated - 328",
-	voxelmap = "Generated - 328",
-	sheet = sheetBlobIndexForName!["Generated - 328"],
+	name = "Generated - 328 - ITEM SHOP",
+	voxelmap = "Generated - 328 - ITEM SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 328 - ITEM SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (10 >> 4),
 	paletteOffset = 10 & 0xf,
 	onload = |stage|do
@@ -50857,9 +50857,9 @@ stageArgs:insert{
 
 -- map 340
 stageArgs:insert{
-	name = "Generated - 340",
-	voxelmap = "Generated - 340",
-	sheet = sheetBlobIndexForName!["Generated - 340"],
+	name = "Generated - 340 - THAMASA",
+	voxelmap = "Generated - 340 - THAMASA",
+	sheet = sheetBlobIndexForName!["Generated - 340 - THAMASA"],
 	palette = paletteBlobIndexForName!["maps #1"] + (1 >> 4),
 	paletteOffset = 1 & 0xf,
 	onload = |stage|do
@@ -51267,9 +51267,9 @@ stageArgs:insert{
 
 -- map 341
 stageArgs:insert{
-	name = "Generated - 341",
-	voxelmap = "Generated - 341",
-	sheet = sheetBlobIndexForName!["Generated - 341"],
+	name = "Generated - 341 - THAMASA",
+	voxelmap = "Generated - 341 - THAMASA",
+	sheet = sheetBlobIndexForName!["Generated - 341 - THAMASA"],
 	palette = paletteBlobIndexForName!["maps #1"] + (1 >> 4),
 	paletteOffset = 1 & 0xf,
 	onload = |stage|do
@@ -51898,9 +51898,9 @@ stageArgs:insert{
 
 -- map 342
 stageArgs:insert{
-	name = "Generated - 342",
-	voxelmap = "Generated - 342",
-	sheet = sheetBlobIndexForName!["Generated - 342"],
+	name = "Generated - 342 - THAMASA",
+	voxelmap = "Generated - 342 - THAMASA",
+	sheet = sheetBlobIndexForName!["Generated - 342 - THAMASA"],
 	palette = paletteBlobIndexForName!["maps #1"] + (1 >> 4),
 	paletteOffset = 1 & 0xf,
 	onload = |stage|do
@@ -51937,9 +51937,9 @@ stageArgs:insert{
 
 -- map 343
 stageArgs:insert{
-	name = "Generated - 343",
-	voxelmap = "Generated - 343",
-	sheet = sheetBlobIndexForName!["Generated - 343"],
+	name = "Generated - 343 - THAMASA",
+	voxelmap = "Generated - 343 - THAMASA",
+	sheet = sheetBlobIndexForName!["Generated - 343 - THAMASA"],
 	palette = paletteBlobIndexForName!["maps #1"] + (38 >> 4),
 	paletteOffset = 38 & 0xf,
 	onload = |stage|do
@@ -52485,9 +52485,9 @@ stageArgs:insert{
 
 -- map 344
 stageArgs:insert{
-	name = "Generated - 344",
-	voxelmap = "Generated - 344",
-	sheet = sheetBlobIndexForName!["Generated - 344"],
+	name = "Generated - 344 - THAMASA",
+	voxelmap = "Generated - 344 - THAMASA",
+	sheet = sheetBlobIndexForName!["Generated - 344 - THAMASA"],
 	palette = paletteBlobIndexForName!["maps #1"] + (22 >> 4),
 	paletteOffset = 22 & 0xf,
 	onload = |stage|do
@@ -52900,9 +52900,9 @@ stageArgs:insert{
 
 -- map 345
 stageArgs:insert{
-	name = "Generated - 345",
-	voxelmap = "Generated - 345",
-	sheet = sheetBlobIndexForName!["Generated - 345"],
+	name = "Generated - 345 - ARSENAL",
+	voxelmap = "Generated - 345 - ARSENAL",
+	sheet = sheetBlobIndexForName!["Generated - 345 - ARSENAL"],
 	palette = paletteBlobIndexForName!["maps #1"] + (36 >> 4),
 	paletteOffset = 36 & 0xf,
 	onload = |stage|do
@@ -52981,9 +52981,9 @@ stageArgs:insert{
 
 -- map 346
 stageArgs:insert{
-	name = "Generated - 346",
-	voxelmap = "Generated - 346",
-	sheet = sheetBlobIndexForName!["Generated - 346"],
+	name = "Generated - 346 - INN",
+	voxelmap = "Generated - 346 - INN",
+	sheet = sheetBlobIndexForName!["Generated - 346 - INN"],
 	palette = paletteBlobIndexForName!["maps #1"] + (36 >> 4),
 	paletteOffset = 36 & 0xf,
 	onload = |stage|do
@@ -53054,9 +53054,9 @@ stageArgs:insert{
 
 -- map 347
 stageArgs:insert{
-	name = "Generated - 347",
-	voxelmap = "Generated - 347",
-	sheet = sheetBlobIndexForName!["Generated - 347"],
+	name = "Generated - 347 - ITEM SHOP",
+	voxelmap = "Generated - 347 - ITEM SHOP",
+	sheet = sheetBlobIndexForName!["Generated - 347 - ITEM SHOP"],
 	palette = paletteBlobIndexForName!["maps #1"] + (36 >> 4),
 	paletteOffset = 36 & 0xf,
 	onload = |stage|do
@@ -53115,9 +53115,9 @@ stageArgs:insert{
 
 -- map 348
 stageArgs:insert{
-	name = "Generated - 348",
-	voxelmap = "Generated - 348",
-	sheet = sheetBlobIndexForName!["Generated - 348"],
+	name = "Generated - 348 - ELDER'S HOUSE",
+	voxelmap = "Generated - 348 - ELDER'S HOUSE",
+	sheet = sheetBlobIndexForName!["Generated - 348 - ELDER'S HOUSE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (36 >> 4),
 	paletteOffset = 36 & 0xf,
 	onload = |stage|do
@@ -53545,9 +53545,9 @@ stageArgs:insert{
 
 -- map 350
 stageArgs:insert{
-	name = "Generated - 350",
-	voxelmap = "Generated - 350",
-	sheet = sheetBlobIndexForName!["Generated - 350"],
+	name = "Generated - 350 - RELICS",
+	voxelmap = "Generated - 350 - RELICS",
+	sheet = sheetBlobIndexForName!["Generated - 350 - RELICS"],
 	palette = paletteBlobIndexForName!["maps #1"] + (36 >> 4),
 	paletteOffset = 36 & 0xf,
 	onload = |stage|do
@@ -54165,9 +54165,9 @@ stageArgs:insert{
 
 -- map 353
 stageArgs:insert{
-	name = "Generated - 353",
-	voxelmap = "Generated - 353",
-	sheet = sheetBlobIndexForName!["Generated - 353"],
+	name = "Generated - 353 - CAVE IN THE VELDT",
+	voxelmap = "Generated - 353 - CAVE IN THE VELDT",
+	sheet = sheetBlobIndexForName!["Generated - 353 - CAVE IN THE VELDT"],
 	palette = paletteBlobIndexForName!["maps #1"] + (5 >> 4),
 	paletteOffset = 5 & 0xf,
 	allowWarp=true,
@@ -57270,9 +57270,9 @@ stageArgs:insert{
 
 -- map 377
 stageArgs:insert{
-	name = "Generated - 377",
-	voxelmap = "Generated - 377",
-	sheet = sheetBlobIndexForName!["Generated - 377"],
+	name = "Generated - 377 - IMPERIAL BASE",
+	voxelmap = "Generated - 377 - IMPERIAL BASE",
+	sheet = sheetBlobIndexForName!["Generated - 377 - IMPERIAL BASE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (17 >> 4),
 	paletteOffset = 17 & 0xf,
 	onload = |stage|do
@@ -57782,9 +57782,9 @@ stageArgs:insert{
 
 -- map 382
 stageArgs:insert{
-	name = "Generated - 382",
-	voxelmap = "Generated - 382",
-	sheet = sheetBlobIndexForName!["Generated - 382"],
+	name = "Generated - 382 - CAVE TO THE SEALED GATE",
+	voxelmap = "Generated - 382 - CAVE TO THE SEALED GATE",
+	sheet = sheetBlobIndexForName!["Generated - 382 - CAVE TO THE SEALED GATE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (5 >> 4),
 	paletteOffset = 5 & 0xf,
 	allowWarp=true,
@@ -57829,9 +57829,9 @@ stageArgs:insert{
 
 -- map 383
 stageArgs:insert{
-	name = "Generated - 383",
-	voxelmap = "Generated - 383",
-	sheet = sheetBlobIndexForName!["Generated - 383"],
+	name = "Generated - 383 - BASEMENT 1",
+	voxelmap = "Generated - 383 - BASEMENT 1",
+	sheet = sheetBlobIndexForName!["Generated - 383 - BASEMENT 1"],
 	palette = paletteBlobIndexForName!["maps #1"] + (5 >> 4),
 	paletteOffset = 5 & 0xf,
 	allowWarp=true,
@@ -57876,9 +57876,9 @@ stageArgs:insert{
 
 -- map 384
 stageArgs:insert{
-	name = "Generated - 384",
-	voxelmap = "Generated - 384",
-	sheet = sheetBlobIndexForName!["Generated - 384"],
+	name = "Generated - 384 - BASEMENT 3",
+	voxelmap = "Generated - 384 - BASEMENT 3",
+	sheet = sheetBlobIndexForName!["Generated - 384 - BASEMENT 3"],
 	palette = paletteBlobIndexForName!["maps #1"] + (32 >> 4),
 	paletteOffset = 32 & 0xf,
 	allowWarp=true,
@@ -58283,9 +58283,9 @@ stageArgs:insert{
 
 -- map 385
 stageArgs:insert{
-	name = "Generated - 385",
-	voxelmap = "Generated - 385",
-	sheet = sheetBlobIndexForName!["Generated - 385"],
+	name = "Generated - 385 - BASEMENT 2",
+	voxelmap = "Generated - 385 - BASEMENT 2",
+	sheet = sheetBlobIndexForName!["Generated - 385 - BASEMENT 2"],
 	palette = paletteBlobIndexForName!["maps #1"] + (32 >> 4),
 	paletteOffset = 32 & 0xf,
 	allowWarp=true,
@@ -58710,9 +58710,9 @@ stageArgs:insert{
 
 -- map 386
 stageArgs:insert{
-	name = "Generated - 386",
-	voxelmap = "Generated - 386",
-	sheet = sheetBlobIndexForName!["Generated - 386"],
+	name = "Generated - 386 - BASEMENT 4",
+	voxelmap = "Generated - 386 - BASEMENT 4",
+	sheet = sheetBlobIndexForName!["Generated - 386 - BASEMENT 4"],
 	palette = paletteBlobIndexForName!["maps #1"] + (32 >> 4),
 	paletteOffset = 32 & 0xf,
 	allowWarp=true,
@@ -58766,9 +58766,9 @@ stageArgs:insert{
 
 -- map 387
 stageArgs:insert{
-	name = "Generated - 387",
-	voxelmap = "Generated - 387",
-	sheet = sheetBlobIndexForName!["Generated - 387"],
+	name = "Generated - 387 - BASEMENT 4",
+	voxelmap = "Generated - 387 - BASEMENT 4",
+	sheet = sheetBlobIndexForName!["Generated - 387 - BASEMENT 4"],
 	palette = paletteBlobIndexForName!["maps #1"] + (32 >> 4),
 	paletteOffset = 32 & 0xf,
 	allowWarp=true,
@@ -58991,9 +58991,9 @@ stageArgs:insert{
 
 -- map 391
 stageArgs:insert{
-	name = "Generated - 391",
-	voxelmap = "Generated - 391",
-	sheet = sheetBlobIndexForName!["Generated - 391"],
+	name = "Generated - 391 - SEALED GATE",
+	voxelmap = "Generated - 391 - SEALED GATE",
+	sheet = sheetBlobIndexForName!["Generated - 391 - SEALED GATE"],
 	palette = paletteBlobIndexForName!["maps #1"] + (33 >> 4),
 	paletteOffset = 33 & 0xf,
 	onload = |stage|do
@@ -59600,9 +59600,9 @@ stageArgs:insert{
 
 -- map 394
 stageArgs:insert{
-	name = "Generated - 394",
-	voxelmap = "Generated - 394",
-	sheet = sheetBlobIndexForName!["Generated - 394"],
+	name = "Generated - 394 - THE FLOATING LAND",
+	voxelmap = "Generated - 394 - THE FLOATING LAND",
+	sheet = sheetBlobIndexForName!["Generated - 394 - THE FLOATING LAND"],
 	palette = paletteBlobIndexForName!["maps #1"] + (19 >> 4),
 	paletteOffset = 19 & 0xf,
 	enableBattles=true,
@@ -61304,9 +61304,9 @@ stageArgs:insert{
 
 -- map 406
 stageArgs:insert{
-	name = "Generated - 406",
-	voxelmap = "Generated - 406",
-	sheet = sheetBlobIndexForName!["Generated - 406"],
+	name = "Generated - 406 - BASEMENT 1",
+	voxelmap = "Generated - 406 - BASEMENT 1",
+	sheet = sheetBlobIndexForName!["Generated - 406 - BASEMENT 1"],
 	palette = paletteBlobIndexForName!["maps #1"] + (6 >> 4),
 	paletteOffset = 6 & 0xf,
 	enableBattles=true,
@@ -61976,9 +61976,9 @@ stageArgs:insert{
 
 -- map 408
 stageArgs:insert{
-	name = "Generated - 408",
-	voxelmap = "Generated - 408",
-	sheet = sheetBlobIndexForName!["Generated - 408"],
+	name = "Generated - 408 - BASEMENT 1",
+	voxelmap = "Generated - 408 - BASEMENT 1",
+	sheet = sheetBlobIndexForName!["Generated - 408 - BASEMENT 1"],
 	palette = paletteBlobIndexForName!["maps #1"] + (6 >> 4),
 	paletteOffset = 6 & 0xf,
 	onload = |stage|do
@@ -62575,9 +62575,9 @@ stageArgs:insert{
 
 -- map 413
 stageArgs:insert{
-	name = "Generated - 413",
-	voxelmap = "Generated - 413",
-	sheet = sheetBlobIndexForName!["Generated - 413"],
+	name = "Generated - 413 - COLOSSEUM",
+	voxelmap = "Generated - 413 - COLOSSEUM",
+	sheet = sheetBlobIndexForName!["Generated - 413 - COLOSSEUM"],
 	palette = paletteBlobIndexForName!["maps #1"] + (6 >> 4),
 	paletteOffset = 6 & 0xf,
 	onload = |stage|do
@@ -62837,9 +62837,9 @@ stageArgs:insert{
 
 -- map 414
 stageArgs:insert{
-	name = "Generated - 414",
-	voxelmap = "Generated - 414",
-	sheet = sheetBlobIndexForName!["Generated - 414"],
+	name = "Generated - 414 - SERPENT TRENCH",
+	voxelmap = "Generated - 414 - SERPENT TRENCH",
+	sheet = sheetBlobIndexForName!["Generated - 414 - SERPENT TRENCH"],
 	palette = paletteBlobIndexForName!["maps #1"] + (22 >> 4),
 	paletteOffset = 22 & 0xf,
 	onload = |stage|do

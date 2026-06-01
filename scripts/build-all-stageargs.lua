@@ -121,8 +121,8 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	print('-- map '..mapIndex)
 
 	-- this is the name to be used for stageIndexForName, voxelmapIndexForName, sheetBlobIndexForName, paletteBlobIndexForName, etc
-	error('TODO FIXME the name is wrong, get it from a better place')
-	local name = game.mapNames[mapIndex]
+	local nameIndex = mapInfo.map.name.i
+	local name = nameIndex >= 0 and nameIndex < #game.mapNames and game.mapNames[nameIndex] or nil
 	name = name and tostring(name) or nil
 	if name == '' then name = nil end
 	local ident = table{'Generated', tostring(mapIndex), name}:concat' - '

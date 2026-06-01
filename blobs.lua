@@ -236,33 +236,33 @@ local paletteBlobNameForIndex = {
 
 	-- generated from scripts/build-all-stageargs.lua
 
-	'generated maps #1',	-- 41
-	'generated maps #2',	-- 42
-	'generated maps #3',	-- 43
-	'generated maps #4',	-- 44
-	'generated maps #5',	-- 45
-	'generated maps #6',	-- 46
-	'generated maps #7',	-- 47
-	'generated maps #8',	-- 48
-	'generated maps #9',	-- 49
-	'generated maps #10',	-- 50
-	'generated maps #11',	-- 51
-	'generated maps #12',	-- 52
-	'generated maps #13',	-- 53
-	'generated maps #14',	-- 54
-	'generated maps #15',	-- 55
-	'generated maps #16',	-- 56
-	'generated maps #17',	-- 57
-	'generated maps #18',	-- 58
-	'generated maps #19',	-- 59
-	'generated maps #20',	-- 60
-	'generated maps #21',	-- 61
-	'generated maps #22',	-- 62
-	'generated maps #23',	-- 63
-	'generated maps #24',	-- 64
-	'generated maps #25',	-- 65
-	'generated maps #26',	-- 66
-	'generated maps #27',	-- 67
+	'generated maps #1',		-- 41
+	'generated maps #2',		-- 42
+	'generated maps #3',		-- 43
+	'generated maps #4',		-- 44
+	'generated maps #5',		-- 45
+	'generated maps #6',		-- 46
+	'generated maps #7',		-- 47
+	'generated maps #8',		-- 48
+	'generated maps #9',		-- 49
+	'generated maps #10',		-- 50
+	'generated maps #11',		-- 51
+	'generated maps #12',		-- 52
+	'generated maps #13',		-- 53
+	'generated maps #14',		-- 54
+	'generated maps #15',		-- 55
+	'generated maps #16',		-- 56
+	'generated maps #17',		-- 57
+	'generated maps #18',		-- 58
+	'generated maps #19',		-- 59
+	'generated maps #20',		-- 60
+	'generated maps #21',		-- 61
+	'generated maps #22',		-- 62
+	'generated maps #23',		-- 63
+	'generated maps #24',		-- 64
+	'generated world',			-- 65
+	'generated airship',		-- 66
+	'generated serpent trench',	-- 67
 }
 paletteBlobIndexForName = table.map(paletteBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 

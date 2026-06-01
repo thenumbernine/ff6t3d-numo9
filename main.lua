@@ -1477,6 +1477,9 @@ do
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		drawBackground = drawBackground_black,
 	}
+
+--#include stageargs_generated.lua
+
 end
 
 for index,args in ipairs(stageArgs) do
