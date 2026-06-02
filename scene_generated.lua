@@ -18,6 +18,10 @@ local characters = {}
 -- same with view? make a temp obj?  cuz i'm lazy? hmm
 local view
 
+-- upon setmap, make this a 0-based array of npc objects in the stage
+-- hmm ... that means storing them upon creation ... which needs to be done in code-gen ...
+local npcs
+
 -- I think my current system keeps all ents in an army on the same stage so
 -- so this is 1:1 with inactive characters while
 local charArmies = {}
@@ -124,8 +128,8 @@ local objSetDir = |obj, ff6dir|do
 end
 
 local objMove = |obj, dir, dist| do
-	local v = dirvecs[obj.dirIndex]
 	objSetDir(obj, dir)
+	local v = dirvecs[obj.dirIndex]
 	obj:walkTo(
 		obj.standPos.x + v.x * dist,
 		obj.standPos.y + v.y * dist,
@@ -133,7 +137,23 @@ local objMove = |obj, dir, dist| do
 	)
 end
 
+local diags = {
+	[0] = {1, 1},	-- up 1 right 1
+	{1, -1},		-- down 1 right 1
+	{-1, -1},		-- down 1 left 1
+	{-1, 1},		-- up 1 left 1
+	{1, 2},			-- up 1 right 2
+	{2, 1},			-- up 2 right 1
+	{2, -1},		-- down 1 right 2
+	{1, -2},		-- down 2 right 1
+	{-1, -2},		-- down 2 left 1
+	{-2, -1},		-- down 1 left 2
+	{-2, 1},		-- up 1 left 2
+	{-1, 2},		-- up 2 left 1
+}
 local objMoveDiag = |obj, moveCmd| do
+	local x, y = table.unpack(diags[moveCmd])
+	obj:walkTo(x, y, 0)
 end
 
 local objScriptThreads = table()	-- keys = objects ... should be object-index?
@@ -339,9 +359,9 @@ Prologue=||do
 	end}
 	objScript{obj=npc[23], cb=|obj|do
 	    objMove(obj, 2, 2)
-	    objMoveDiag(obj, 161)
+	    objMoveDiag(obj, 1)
 	    objMove(obj, 2, 3)
-	    objMoveDiag(obj, 162)
+	    objMoveDiag(obj, 2)
 	    objMove(obj, 2, 2)
 	end}
 	objScript{obj=npc[24], cb=|obj|do
@@ -363,14 +383,14 @@ Prologue=||do
 	objScript{obj=view, cb=|obj|do
 	    objMove(obj, 0, 8)
 	    objMove(obj, 0, 3)
-	    objMoveDiag(obj, 160)
-	    objMoveDiag(obj, 160)
-	    objMoveDiag(obj, 160)
-	    objMoveDiag(obj, 160)
-	    objMoveDiag(obj, 160)
-	    objMoveDiag(obj, 160)
-	    objMoveDiag(obj, 160)
-	    objMoveDiag(obj, 160)
+	    objMoveDiag(obj, 0)
+	    objMoveDiag(obj, 0)
+	    objMoveDiag(obj, 0)
+	    objMoveDiag(obj, 0)
+	    objMoveDiag(obj, 0)
+	    objMoveDiag(obj, 0)
+	    objMoveDiag(obj, 0)
+	    objMoveDiag(obj, 0)
 	    objMove(obj, 1, 3)
 	    objMove(obj, 2, 8)
 	    objMove(obj, 2, 6)
@@ -452,7 +472,7 @@ Prologue=||do
 	    sleep(4 * 4 / 60)
 	    objMove(obj, 0, 6)
 	    objSetSpeed(obj, 1)
-	    objMoveDiag(obj, 160)
+	    objMoveDiag(obj, 0)
 	    objMove(obj, 0, 1)
 	    objMove(obj, 0, 2)
 	    objSetDir(obj, 3)
@@ -541,7 +561,7 @@ Prologue=||do
 	    objSetSpeed(obj, 2)
 	    objSetDir(obj, 2)
 	    sleep(1 * 4 / 60)
-	    objMoveDiag(obj, 162)
+	    objMoveDiag(obj, 2)
 	    objMove(obj, 2, 3)
 	    objSetSpeed(obj, 1)
 	    objMove(obj, 2, 1)
@@ -563,7 +583,7 @@ Prologue=||do
 	objScript{obj=character[15], cb=|obj|do
 	    objSetSpeed(obj, 2)
 	    objMove(obj, 2, 2)
-	    objMoveDiag(obj, 161)
+	    objMoveDiag(obj, 1)
 	    objMove(obj, 2, 4)
 	end}
 	objScript{obj=character[14], cb=|obj|do
