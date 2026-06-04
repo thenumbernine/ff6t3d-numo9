@@ -1,0 +1,129 @@
+local range = require 'ext.range'
+local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
+local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
+local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
+
+
+local battleAnimGraphicsSets2bppBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimGraphicsSets2bpp)	-- 2[0x20][0xb0]
+local battleAnimGraphicsSets3bppBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimGraphicsSets3bpp)	-- 2[0x20][0x180]
+
+local battleAnimFrame16x16TilesBlobSize = blobsize('data', dataBlobIndexForName.battleAnimFrame16x16Tiles)
+local battleAnimFrame16x16TileBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimFrame16x16Tiles)	-- 2[0x74cb]
+
+local battleAnimScriptOffsetsBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimScriptOffsets)	-- 2[0x294], 1:1 with battleAnimEffects[]
+local battleAnimScriptsBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimScripts)			-- [0x7ff4] offset into by battleAnimScriptOffsets
+
+local numBattleAnimPalettes = 0xf0
+
+		-- 16x16 info in 8x8 partitions
+local battleAnimGraphicSetBaseAddrPerBpp = {
+	[2] = battleAnimGraphicsSets2bppBlobAddr,
+	[3] = battleAnimGraphicsSets3bppBlobAddr,
+}
+
+
+local battleAnimEffectSize = 6
+local numBattleAnimEffects = 0x28a
+local battleAnimEffectBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimEffects)	-- 6[0x28a]
+assert.eq(battleAnimEffectSize * numBattleAnimEffects, blobsize('data', dataBlobIndexForName.battleAnimEffects), 'battleAnimEffectBlobSize')
+
+-- the size is 2, its a uint16, meh im not saving that
+local numBattleAnimFrame16x16TileOffsetBlobAddr = 0x1062
+local battleAnimFrame16x16TileOffsetBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimFrame16x16TileOffsets)	-- 2[0x1062]
+local battleAnimFrame16x16TileOffsetBlobSize = blobsize('data', dataBlobIndexForName.battleAnimFrame16x16TileOffsets)
+assert.eq(2 * numBattleAnimFrame16x16TileOffsetBlobAddr, battleAnimFrame16x16TileOffsetBlobSize, 'battleAnimFrame16x16TileOffsetBlobSize')
+
+-- 0-based, doesn't include the palette or wait info, that is in the battleAnimSets[] and their .effect[]s
+local battleAnimEffects = range(0,numBattleAnimEffects-1):mapi(|effectIndex|do
+	local effectAddr = battleAnimEffectBlobAddr + battleAnimEffectSize * effectIndex
+
+	local effectFrameIndexBase = peekw(effectAddr + 2)
+	assert.le(0, effectFrameIndexBase, 'effectFrameIndexBase')
+	assert.lt(effectFrameIndexBase, numBattleAnimFrame16x16TileOffsetBlobAddr, 'effectFrameIndexBase')
+	local frame16x16TileOffsetAddr = battleAnimFrame16x16TileOffsetBlobAddr + (effectFrameIndexBase << 1)
+
+	local graphicSetIndex = peek(effectAddr + 1) | ((peek(effectAddr) & 0x40) << 2)
+	local numFrames = peek(effectAddr) & 0x3f
+	local bpp = (peek(effectAddr) & 0x80) ~= 0 and 2 or 3
+	local sheetBlobBaseIndex = bpp == 2
+		and sheetBlobIndexForName!['Battle Animations #1']
+		or sheetBlobIndexForName!['Battle Animations #3']
+	local width = peek(effectAddr + 4)
+	local height = peek(effectAddr + 5)
+
+	-- depends on graphicSetIndex and bpp
+	local graphicSetAddr = battleAnimGraphicSetBaseAddrPerBpp[bpp] + (graphicSetIndex * 0x40)	-- each 8x8 tile info is 2 bytes, there are 0x20 per graphicSet
+
+	local scriptOffset = peekw(battleAnimScriptOffsetsBlobAddr + (effectIndex<<1))
+	-- offset to add to battleAnimScriptsBlobAddr to find ...
+	-- ... first two bytes are speed and alignment
+	-- ... rest is the effect script.
+	local scriptAddr = battleAnimScriptsBlobAddr + scriptOffset
+	local speedAndAlignment = peekw(scriptAddr)
+	-- low nibble not used:
+	local animSpeed = 1 + (0xf & (speedAndAlignment >> 4))
+	-- low nibble not used:
+	local imageAlignment = 0xf & (speedAndAlignment >> 12)
+	scriptAddr += 2
+
+	return {
+		numFrames = numFrames,
+		bpp = bpp,
+		sheetBlobBaseIndex = sheetBlobBaseIndex,	-- derived from bpp
+		graphicSetIndex = graphicSetIndex,
+		width = width,
+		height = height,
+
+		-- derived from the 'effectFrameIndexBase' field
+		frame16x16TileOffsetAddr = frame16x16TileOffsetAddr,
+
+		graphicSetAddr = graphicSetAddr,
+
+		animSpeed = animSpeed,
+		imageAlignment = imageAlignment,
+		scriptAddr = scriptAddr,
+	}, effectIndex
+end)
+
+
+local battleAnimSetSize = 0xe
+local numBattleAnimSets = 0x1bc
+assert.eq(battleAnimSetSize * numBattleAnimSets, blobsize('data', dataBlobIndexForName.battleAnimSets), 'battleAnimSetBlobSize')
+local battleAnimSetBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimSets)	-- 0x1e[0x1bc]
+
+-- 0-based, global scope
+local battleAnimSets = range(0,numBattleAnimSets-1):mapi(|animIndex|do
+	local animAddr = battleAnimSetBlobAddr + battleAnimSetSize * animIndex
+	return {
+		effects = range(0,2):mapi(|effectNo,_,t| do
+			local effectIndex = peekw(animAddr + (effectNo << 1))
+			if effectIndex == 0xffff then return end
+			local dontRunScript = effectIndex & 0xffff ~= 0
+			effectIndex &= 0x7fff
+
+			local palette = peek(animAddr + 6 + effectNo)	-- palette * 8 = color offset into sheets 14-21
+			if palette == 0xff then palette = 0 end	-- so TODO idk what to do with this palette
+			assert.le(0, palette, 'palette')
+			assert.lt(palette, numBattleAnimPalettes, 'palette')
+			local paletteIndex = palette << 3
+			local paletteOffset = paletteIndex & 0xff
+			local paletteBlobIndex = (paletteIndex >> 8)
+				+ paletteBlobIndexForName!['Battle Animations #1']
+
+			return setmetatable({
+				--number = effectNo,	-- 0-2
+				--index = effectIndex,
+				effect = battleAnimEffects![effectIndex],	-- animeffect.effect always exists
+				dontRunScript = dontRunScript,
+				paletteBlobIndex = paletteBlobIndex,	-- palette index in the cart file
+				paletteOffset = paletteOffset,			-- palette offset in the palette blob in the cart file
+			}, BattleAnimEffect), effectNo
+		end),
+		sound = peek(animAddr + 9),
+		--unknown10 = peek(animAddr + 0xa),
+		--unknown11 = peekw(animAddr + 0xb),
+		wait = peek(animAddr + 0xd),
+	}, animIndex
+end):setmetatable(nil)
+
+return battleAnimSets

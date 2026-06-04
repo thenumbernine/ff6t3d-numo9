@@ -15,7 +15,7 @@ GameStart=||do
 	repeat
 		cutscene'title'
 
-		characters[0].name = charInitNames[29]		-- set terra's name to ??????
+		charSetName(0, 29)		-- set terra's name to ??????
 		setCharInitStats(0, 0)		-- set terra's props to baseline[0]
 
 		createObj(0)
@@ -31,14 +31,14 @@ GameStart=||do
 		gameState.mapFlag736 = true
 		gameState.mapFlag752 = true
 
-		characters[14].name = charInitNames[32]
+		charSetName(14, 32)
 		setCharInitStats(14, 32)
 		createObj(14)
 		setCharParty(14, 1)
 		characters[14].anim = anims[1+14]
 		objSetPal(14, 1)
 
-		characters[15].name = charInitNames[33]
+		charSetName(15, 33)
 		setCharInitStats(15, 33)
 		createObj(15)
 		setCharParty(15, 1)
@@ -15608,7 +15608,7 @@ map58_npc0=||do
 	dialog("The young king of Figaro Castle, ally to the Empire, and a master designer of machinery...", {showTextOnly=true,bottomOfScreen=true})
 	sleep(1/2)
 	giveItem("🏹AutoCrossbow")
-	characters[4].name = charInitNames[4]
+	charSetName(4, 4)
 	characters[4].anim = anims[1+4]
 	objSetPal(4, 0)
 	characterNameChange(4)
@@ -16604,7 +16604,7 @@ map57_npc1=||do
 	sleep(1)
 	dialog("[EDGAR]'s twin brother, who traded the throne for his own freedom...", {showTextOnly=true,bottomOfScreen=true})
 	sleep(1/2)
-	characters[5].name = charInitNames[5]
+	charSetName(5, 5)
 	characters[5].anim = anims[1+5]
 	objSetPal(5, 0)
 	characterNameChange(5)
@@ -19044,7 +19044,7 @@ map78_npc0=||do
 	dialog("He owes allegiance to no one, \nand will do anything for money.\nHe comes and goes like the wind...", {showTextOnly=true,bottomOfScreen=true})
 	sleep(1/2)
 	setCharInitStats(3, 3)
-	characters[3].name = charInitNames[3]
+	charSetName(3, 3)
 	characters[3].anim = anims[1+3]
 	objSetPal(3, 4)
 	characterNameChange(3)
@@ -20643,7 +20643,7 @@ _0a86a4:
 	sleep(6)
 	dialog("Product of genetic engineering,\nbattle-hardened Magitek Knight, with a spirit as pure as snow...", {showTextOnly=true,bottomOfScreen=true})
 	sleep(1/2)
-	characters[6].name = charInitNames[6]
+	charSetName(6, 6)
 	setCharInitStats(6, 6)
 	characters[6].status &= ~0x4008
 	characters[6]:setHPMax()
@@ -22528,7 +22528,7 @@ map209_npc2=||do
 	dialog("MASTER: You born on a farm, son?", {bottomOfScreen=true})
 	playSong(16)
 	gameState.mapFlag460 = true
-	characters[9].name = charInitNames[9]
+	charSetName(9, 9)
 	characters[9].anim = anims[1+9]
 	objSetPal(9, 4)
 	characters[9].status &= ~0x4008
@@ -26478,7 +26478,7 @@ _0aad4c:
 	waitForFade()
 	gameState.mapFlag460 = false
 	fadeOutSong{speed=208}
-	characters[13].name = charInitNames[28]
+	charSetName(13, 28)
 	setCharInitStats(13, 28)
 	createObj(13)
 	characters[13].anim = anims[1+10]
@@ -36969,7 +36969,7 @@ _0afd9e:
 
 _0afdb9:
 	setCharInitStats(14, 14)
-	characters[14].name = charInitNames[14]
+	charSetName(14, 14)
 	createObj(14)
 	setCharParty(14, 1)
 	characters[14].anim = anims[1+17]
@@ -39088,7 +39088,7 @@ map115_npc0=||do
 		sortObjects()
 		characters[3].anim = anims[1+3]
 		objSetPal(3, 4)
-		characters[3].name = charInitNames[3]
+		charSetName(3, 3)
 		characterNameChange(3)
 		fadeIn(8)
 		objScript{obj=npc[0], cb=|obj|do
@@ -40181,7 +40181,7 @@ map117_npc5:
 	setCharInitStats(15, 41)
 	createObj(15)
 	sortObjects()
-	characters[15].name = charInitNames[41]
+	charSetName(15, 41)
 	characters[15].anim = anims[1+21]
 	objSetPal(15, 3)
 	characters[15].status &= ~0xfff7
@@ -45197,7 +45197,7 @@ map391_npc8=||do
 	setCharInitStats(15, 42)
 	createObj(15)
 	sortObjects()
-	characters[15].name = charInitNames[42]
+	charSetName(15, 42)
 	characters[15].anim = anims[1+21]
 	objSetPal(15, 3)
 	characters[15].status &= ~0xfff7
@@ -55597,7 +55597,7 @@ map278_npc0=||do
 	createObj(12)
 	characters[12].anim = anims[1+12]
 	objSetPal(12, 3)
-	characters[12].name = charInitNames[12]
+	charSetName(12, 12)
 	characterNameChange(12)
 	characters[12].status &= ~0x4008
 	characters[12]:setHPMax()
@@ -59514,7 +59514,7 @@ _0b9aae:
 	sleep(1)
 	dialog("Faithful retainer to his family's liege, with the courage and strength of a hundred men...", {showTextOnly=true,bottomOfScreen=true})
 	sleep(1/2)
-	characters[2].name = charInitNames[2]
+	charSetName(2, 2)
 	characterNameChange(2)
 	_0acfbd()
 	changeBackgroundPalette{func=2, color=7, intensity=0}
@@ -61551,7 +61551,7 @@ _0bab1f=||do
 	setCharParty(7, 1)
 	characters[7].anim = anims[1+20]
 	objSetPal(7, 0)
-	characters[7].name = charInitNames[16]
+	charSetName(7, 16)
 	characters[7].status &= ~0x4008
 	characters[7]:setHPMax()
 	characters[7]:setMPMax()
@@ -61564,7 +61564,7 @@ _0bab4e:
 	setCharParty(8, 1)
 	characters[8].anim = anims[1+20]
 	objSetPal(8, 0)
-	characters[8].name = charInitNames[17]
+	charSetName(8, 17)
 	characters[8].status &= ~0x4008
 	characters[8]:setHPMax()
 	characters[8]:setMPMax()
@@ -61581,7 +61581,7 @@ _0bab6c=||do
 	setCharParty(7, 1)
 	characters[7].anim = anims[1+20]
 	objSetPal(7, 0)
-	characters[7].name = charInitNames[16]
+	charSetName(7, 16)
 	characters[7].status &= ~0x4008
 	characters[7]:setHPMax()
 	characters[7]:setMPMax()
@@ -61594,7 +61594,7 @@ _0bab9b:
 	setCharParty(8, 1)
 	characters[8].anim = anims[1+20]
 	objSetPal(8, 0)
-	characters[8].name = charInitNames[17]
+	charSetName(8, 17)
 	characters[8].status &= ~0x4008
 	characters[8]:setHPMax()
 	characters[8]:setMPMax()
@@ -61611,7 +61611,7 @@ _0babb9=||do
 	setCharParty(7, 1)
 	characters[7].anim = anims[1+20]
 	objSetPal(7, 0)
-	characters[7].name = charInitNames[16]
+	charSetName(7, 16)
 	characters[7].status &= ~0x4008
 	characters[7]:setHPMax()
 	characters[7]:setMPMax()
@@ -61624,7 +61624,7 @@ _0babe8:
 	setCharParty(8, 1)
 	characters[8].anim = anims[1+20]
 	objSetPal(8, 0)
-	characters[8].name = charInitNames[17]
+	charSetName(8, 17)
 	characters[8].status &= ~0x4008
 	characters[8]:setHPMax()
 	characters[8]:setMPMax()
@@ -61641,7 +61641,7 @@ _0bac06=||do
 	setCharParty(7, 1)
 	characters[7].anim = anims[1+20]
 	objSetPal(7, 0)
-	characters[7].name = charInitNames[16]
+	charSetName(7, 16)
 	characters[7].status &= ~0x4008
 	characters[7]:setHPMax()
 	characters[7]:setMPMax()
@@ -61654,7 +61654,7 @@ _0bac35:
 	setCharParty(8, 1)
 	characters[8].anim = anims[1+20]
 	objSetPal(8, 0)
-	characters[8].name = charInitNames[17]
+	charSetName(8, 17)
 	characters[8].status &= ~0x4008
 	characters[8]:setHPMax()
 	characters[8]:setMPMax()
@@ -61671,7 +61671,7 @@ _0bac53=||do
 	setCharParty(7, 1)
 	characters[7].anim = anims[1+20]
 	objSetPal(7, 0)
-	characters[7].name = charInitNames[16]
+	charSetName(7, 16)
 	characters[7].status &= ~0x4008
 	characters[7]:setHPMax()
 	characters[7]:setMPMax()
@@ -61684,7 +61684,7 @@ _0bac82:
 	setCharParty(8, 1)
 	characters[8].anim = anims[1+20]
 	objSetPal(8, 0)
-	characters[8].name = charInitNames[17]
+	charSetName(8, 17)
 	characters[8].status &= ~0x4008
 	characters[8]:setHPMax()
 	characters[8]:setMPMax()
@@ -61701,7 +61701,7 @@ _0baca0=||do
 	setCharParty(7, 1)
 	characters[7].anim = anims[1+20]
 	objSetPal(7, 0)
-	characters[7].name = charInitNames[16]
+	charSetName(7, 16)
 	characters[7].status &= ~0x4008
 	characters[7]:setHPMax()
 	characters[7]:setMPMax()
@@ -61714,7 +61714,7 @@ _0baccf:
 	setCharParty(8, 1)
 	characters[8].anim = anims[1+20]
 	objSetPal(8, 0)
-	characters[8].name = charInitNames[17]
+	charSetName(8, 17)
 	characters[8].status &= ~0x4008
 	characters[8]:setHPMax()
 	characters[8]:setMPMax()
@@ -64753,7 +64753,7 @@ map156_touch18=||do
 		objSetPal(11, 3)
 		setCharParty(11, 0)
 		gameState.mapFlag747 = true
-		characters[11].name = charInitNames[11]
+		charSetName(11, 11)
 		characterNameChange(11)
 		characters[11].status &= ~0x4008
 		characters[11]:setHPMax()
@@ -66291,7 +66291,7 @@ _0bcd24:
 	characters[3].anim = anims[1+3]
 	objSetPal(3, 4)
 	sortObjects()
-	characters[3].name = charInitNames[3]
+	charSetName(3, 3)
 	characterNameChange(3)
 	playSong(7)
 	gameState.mapFlag11 = true
@@ -67850,7 +67850,7 @@ map349_npc0:
 	sleep(1/2)
 	characters[7].anim = anims[1+7]
 	objSetPal(7, 3)
-	characters[7].name = charInitNames[7]
+	charSetName(7, 7)
 	characterNameChange(7)
 	changeBackgroundPalette{func=2, color=7, intensity=0}
 	fadeIn(16)
@@ -68030,7 +68030,7 @@ map349_npc0:
 	gameState.mapFlag459 = true
 	characters[8].anim = anims[1+8]
 	objSetPal(8, 3)
-	characters[8].name = charInitNames[8]
+	charSetName(8, 8)
 	characterNameChange(8)
 	changeBackgroundPalette{func=2, color=7, intensity=0}
 	fadeIn(16)
@@ -74103,7 +74103,7 @@ map375_touch6=||do
 	setCharParty(14, 1)
 	characters[14].anim = anims[1+16]
 	objSetPal(14, 0)
-	characters[14].name = charInitNames[15]
+	charSetName(14, 15)
 	sortObjects()
 	setCharParty(8, 0)
 	setCharParty(7, 0)
@@ -74195,7 +74195,7 @@ map341_npc17=||do
 	setCharInitStats(15, 44)
 	createObj(15)
 	sortObjects()
-	characters[15].name = charInitNames[44]
+	charSetName(15, 44)
 	characters[15].anim = anims[1+21]
 	objSetPal(15, 3)
 	characters[15].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
@@ -74672,7 +74672,7 @@ map341_npc17=||do
 	setCharInitStats(15, 43)
 	createObj(15)
 	sortObjects()
-	characters[15].name = charInitNames[43]
+	charSetName(15, 43)
 	characters[15].anim = anims[1+21]
 	objSetPal(15, 3)
 	characters[15].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
@@ -82543,7 +82543,7 @@ _0c3a4c:
 	fadeOut()
 	waitForFade()
 	screenLocked = false
-	characters[10].name = charInitNames[10]
+	charSetName(10, 10)
 	characterNameChange(10)
 	partySetVisible(0, true)
 	sortObjects()
@@ -90578,7 +90578,7 @@ map191_npc0=||do
 	characters[3].anim = anims[1+3]
 	objSetPal(3, 4)
 	sortObjects()
-	characters[3].name = charInitNames[3]
+	charSetName(3, 3)
 	characterNameChange(3)
 	npc[2].visible = true
 	npc[4].visible = true
@@ -97729,7 +97729,7 @@ map30_npc10=||do
 	sleep(1/2)
 	fadeOut()
 	waitForFade()
-	characters[0].name = charInitNames[0]
+	charSetName(0, 0)
 	characterNameChange(0)
 	createObj(17)
 	objScript{obj=npc[1], block=true, cb=|obj|do
@@ -98344,7 +98344,7 @@ map50_touch0=||do
 	sortObjects()
 	fadeIn()
 	waitForFade()
-	characters[15].name = charInitNames[41]
+	charSetName(15, 41)
 	setCharInitStats(15, 41)
 	createObj(15)
 	characters[15].anim = anims[1+21]
@@ -98652,7 +98652,7 @@ map50_touch0=||do
 	sleep(1/2)
 	fadeOut()
 	waitForFade()
-	characters[1].name = charInitNames[1]
+	charSetName(1, 1)
 	characterNameChange(1)
 	createObj(17)
 	objScript{obj=npc[1], block=true, cb=|obj|do
@@ -99093,57 +99093,57 @@ _0ca938:
 	waitForFade()
 
 _0ca93d:
-	characters[10].name = charInitNames[10]
+	charSetName(10, 10)
 	setCharInitStats(10, 10)
 	createObj(10)
 	characters[10].anim = anims[1+10]
 	objSetPal(10, 5)
-	characters[2].name = charInitNames[18]
+	charSetName(2, 18)
 	setCharInitStats(2, 18)
 	createObj(2)
 	characters[2].anim = anims[1+10]
 	objSetPal(2, 5)
-	characters[3].name = charInitNames[19]
+	charSetName(3, 19)
 	setCharInitStats(3, 19)
 	createObj(3)
 	characters[3].anim = anims[1+10]
 	objSetPal(3, 5)
-	characters[4].name = charInitNames[20]
+	charSetName(4, 20)
 	setCharInitStats(4, 20)
 	createObj(4)
 	characters[4].anim = anims[1+10]
 	objSetPal(4, 5)
-	characters[5].name = charInitNames[21]
+	charSetName(5, 21)
 	setCharInitStats(5, 21)
 	createObj(5)
 	characters[5].anim = anims[1+10]
 	objSetPal(5, 5)
-	characters[6].name = charInitNames[22]
+	charSetName(6, 22)
 	setCharInitStats(6, 22)
 	createObj(6)
 	characters[6].anim = anims[1+10]
 	objSetPal(6, 5)
-	characters[7].name = charInitNames[23]
+	charSetName(7, 23)
 	setCharInitStats(7, 23)
 	createObj(7)
 	characters[7].anim = anims[1+10]
 	objSetPal(7, 5)
-	characters[8].name = charInitNames[24]
+	charSetName(8, 24)
 	setCharInitStats(8, 24)
 	createObj(8)
 	characters[8].anim = anims[1+10]
 	objSetPal(8, 5)
-	characters[9].name = charInitNames[25]
+	charSetName(9, 25)
 	setCharInitStats(9, 25)
 	createObj(9)
 	characters[9].anim = anims[1+10]
 	objSetPal(9, 5)
-	characters[11].name = charInitNames[26]
+	charSetName(11, 26)
 	setCharInitStats(11, 26)
 	createObj(11)
 	characters[11].anim = anims[1+10]
 	objSetPal(11, 5)
-	characters[12].name = charInitNames[27]
+	charSetName(12, 27)
 	setCharInitStats(12, 27)
 	createObj(12)
 	characters[12].anim = anims[1+10]
@@ -106528,7 +106528,7 @@ map23_npc12=||do
 	    objMove(obj, 1, 2)
 	end}
 	screenLocked = false
-	characters[10].name = charInitNames[10]
+	charSetName(10, 10)
 	characterNameChange(10)
 	createObj(16)
 	createObj(27)
@@ -106834,7 +106834,7 @@ map283_npc1=||do
 	sleep(1/2)
 	fadeOut()
 	waitForFade()
-	characters[13].name = charInitNames[13]
+	charSetName(13, 13)
 	characterNameChange(13)
 	createObj(16)
 	npc[0].visible = true

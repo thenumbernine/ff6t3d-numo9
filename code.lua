@@ -14,4 +14,4 @@
 -- archive.paletteForSheet = {18,18,18,18,18, 18,18,18,0,1,   2,20,21,22,23, 24,25,26,27,28,  29,3,3,3,3, 3,3,3,11,12,  14,13,15,16,17}
 -- codeSaveMethod = transpiled-lua
 
---#include main.lua
+require 'main'

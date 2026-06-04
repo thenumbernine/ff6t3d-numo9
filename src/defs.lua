@@ -1,0 +1,18 @@
+-- this is supposed to be a sort of master config file
+
+local defs = {}
+
+-- false is default, which means attribute battle ticks happen continuously wth a frequency proportional to the charge timers
+-- true means only handle them on turn end
+defs.battleTimedAttributesOnTurnEnd = false
+
+-- tick max is 65536.  30 ticks/second is standard, scaled by the player's speed
+defs.battleTicksPerSecond = 250		-- 30
+
+-- max ticks before a turn ends
+defs.battleChargeTimeMax = 65536
+
+-- whether we reset hp & mp (& stats plz) on start
+defs.battleResetStatsOnStart = true	-- false
+
+return defs

@@ -1,0 +1,1039 @@
+local range = require 'ext.range'
+local class = require 'ext.class'
+local vec3 = require 'vec.vec3'
+local box3 = require 'vec.box3'
+local matpush = require 'numo9.matstack'.push
+local matpop = require 'numo9.matstack'.pop
+local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
+local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
+local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
+local voxelPlanes = require 'voxelplanes'
+local Battle = require 'battle'
+local Player = require 'player'
+local Monster = require 'monster'
+local dirForIndex = require 'util'.dirForIndex
+local colors = require 'util'.colors
+
+
+local Particle = class()
+
+Particle.color = colors.red
+Particle.thickness = 2
+Particle.radius = 1
+Particle.blend = 0
+Particle.draw = |:, view|do
+	blend(self.blend)
+
+	line3d(
+		self.pos.x,
+		self.pos.y,
+		self.pos.z,
+		self.lastPos.x,
+		self.lastPos.y,
+		self.lastPos.z,
+		self.thickness,
+		self.color)
+
+	matpush()
+	mattrans(self.pos:unpack())
+	matrot(math.rad(view.angle + 90), 0, 0, 1)
+	matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
+
+	elli(-.5 * self.radius, -.5 * self.radius, self.radius, self.radius, self.color)
+
+	matpop()
+end
+
+
+local Particles = class(table)
+
+Particles.add = |:, args| do
+	setmetatable(args, Particle)
+	args.endTime = args.endTime or (time() + 3)
+	assert.index(args, 'pos')
+	assert.index(args, 'vel')
+	args.lastPos = args.pos:clone()
+	self:insert(args)
+end
+
+Particles.update = |:|do
+	for i=#self,1,-1 do
+		local p = self[i]
+		if p.endTime < time() then
+			self:remove(i)
+		else
+			p.lastPos.x = p.pos.x
+			p.lastPos.y = p.pos.y
+			p.lastPos.z = p.pos.z
+
+			p.pos.x += p.vel.x * dt
+			p.pos.y += p.vel.y * dt
+			p.pos.z += p.vel.z * dt
+
+			if p.update then p:update() end
+		end
+	end
+end
+
+
+
+
+local blockTypes = {
+	[0xffffffff] = {
+		empty = true,
+	},
+	wall = {
+		solid = true,
+	},
+	treeTop = {
+		solid = true,
+		cantStand = true,
+	},
+}
+
+local Stage = class()
+
+Stage.init = |:, args| do
+	args ??= {}
+	self.index = args!.index 	-- stage index, used for saving
+	self.voxelmapIndex = args.voxelmapIndex 	-- voxelmap index
+	local addr = blobaddr('voxelmap', self.voxelmapIndex)
+	self.size = vec3(peekl(addr),peekl(addr+4),peekl(addr+8)):map(|x| tonumber(x))
+	self.bbox = box3(vec3(0,0,0), self.size-1)	-- TODO this is only for floor()'d coordinates, not float ones
+	self.sheet = args.sheet or sheetBlobIndexForName!['generic']
+	self.palette = args.palette or paletteBlobIndexForName!['generic']
+
+	self.ents = table(args.ents)
+	self.particles = Particles()
+
+	-- TODO just copy all args?
+	self.onClientExitBorder = args.onClientExitBorder
+	self.exitBorderDestStageIndex = args.exitBorderDestStageIndex
+	self.exitBorderDestPos = args.exitBorderDestPos
+	self.onExitTurnDirIndex = args.onExitTurnDirIndex
+	self.onClientStep = args.onClientStep
+
+	-- copy these so client can get them in its :refreshStage()
+	self.useSunlight = args.useSunlight
+	self.drawBackground = args.drawBackground
+	self.voxelmapCullSideFlags = args.voxelmapCullSideFlags
+end
+
+-- TODO defaults for oob blocks?
+Stage.getBlock = |:, x, y, z| do
+	local block = vget(self.voxelmapIndex, x, y, z)
+
+	-- TODO subclass and put in that function
+	-- these are based on sheet 29 <-> for the world stages only
+	if self.voxelmapIndex >= voxelmapIndexForName['World of Balance Cube Side 1']
+	and self.voxelmapIndex <= voxelmapIndexForName['World of Balance Cube South Pole']
+	then
+		local tile = block & 0x3ff
+		-- forests:
+		if tile == 0xda
+		or tile == 0xdc
+		or tile == 0xde
+		or tile == 0x11a
+		or tile == 0x11c
+		or tile == 0x11e
+		or tile == 0x15a
+		or tile == 0x15c
+		or tile == 0x15e
+		-- caves:
+		or tile == 0x102
+		or tile == 0x106
+		-- towns and castles:
+		or tile == 0xca
+		or tile == 0xcc
+		or tile == 0x10c
+		or tile == 0x10a
+		or tile == 0xce
+		or tile == 0xd0
+		or tile == 0x10e
+		or tile == 0x110
+		or tile == 0x144
+		or tile == 0x146
+		or tile == 0x184
+		or tile == 0x186
+		or tile == 0x24e
+		or tile == 0x250
+		or tile == 0x28e
+		or tile == 0x290
+		then
+			-- allow traversal into them so you can enter the stage
+			return 0xffffffff
+		end
+	elseif self.voxelmapIndex == voxelmapIndexForName.Narshe then
+		-- NARSHE
+		local tile = block & 0x3ff
+		-- door:
+		if tile == 0xa
+		or tile == 0x4a
+		then
+			return 0xffffffff
+		end
+	end
+
+	return block
+end
+
+-- TODO defaults for oob blocks?
+--[[
+TODO TODO TODO
+This is going to change per tilesheet
+and that will change per stage
+--]]
+Stage.getBlockType = |:, x, y, z| do
+	local block = self:getBlock(x, y, z)
+	if block & 0x3ffffff == 0x84e 	-- mesh & tex = billboard quad tree top (sheet 9)
+	or block & 0x3ffffff == 0x3c4e	-- mesh & tex = plus-quad tree top (sheet 9)
+	then
+		return blockTypes.treeTop
+	end
+
+	return blockTypes[block] or blockTypes.wall
+end
+
+-- returns the `a b c d` coeffs of the plane stored in voxelPlanes associated with this block.
+-- also rotates the normal according to the voxel orientation
+-- if the block is not solid or has no plane then returns nothing.
+-- if the block is solid with no plane found, or if the block has been rotated on its Y or X axis, returns `0 0 1 -1/2` corresponding with the z+ plane of a [-.5, .5]^3 cube.
+Stage.getBlockSurfacePlane = |:, x, y, z| do
+	local block = self:getBlock(x, y, z)
+	local blockType = blockTypes[block] or blockTypes.wall
+	if not blockType.solid then
+		-- empty, use no plane
+		return
+	end
+	local meshIndex = (block >> 10) & 0xffff
+	local rotZ = (block >> 26) & 3
+	local rotY = (block >> 28) & 3
+	local rotX = (block >> 30) & 1
+	local scaleX = (block >> 31) & 1
+	if rotX ~= 0 or rotY ~= 0 then
+		-- rotated pitch or roll, use z+ plane
+		return 0, 0, 1, -.5
+	end
+	local p = voxelPlanes[meshIndex]
+	if not p then
+		-- solid but with no defined plane, use z+ plane
+		return 0, 0, 1, -.5
+	end
+	local nx, ny, nz = p.n:unpack()
+	if scaleX == 1 then nx = -nx end
+	for i=0,rotZ-1 do
+		nx, ny = -ny, nx
+	end
+	return nx, ny, nz, p.negDist
+end
+
+-- returns an integer 0-n for our map position, or nil for out of bounds positions
+Stage.ravelIndex=|:,x,y,z| do
+	x = math.floor(x)
+	y = math.floor(y)
+	z = math.floor(z)
+	if x < 0 or x >= self.size.x
+	or y < 0 or y >= self.size.y
+	or z < 0 or z >= self.size.z
+	then
+		return
+	end
+	return x + self.size.x * (y + self.size.y * z)
+end
+
+Stage.unravelIndex=|:,posIndex|do
+	posIndex = math.floor(posIndex)
+	if posIndex < 0 or posIndex >= self.size:product() then return end
+	local x = posIndex % self.size.x
+	posIndex -= x
+	posIndex /= self.size.x
+	local y = posIndex % self.size.y
+	posIndex -= y
+	posIndex /= self.size.y
+	local z = posIndex
+	return x, y, z
+end
+
+-- expects floor()'d input pos
+Stage.floodFillTiles=|:, pos, bbox|do
+	pos = pos:clone()
+	local positions = table{pos}
+	local posIndex = self:ravelIndex(pos:unpack())
+	if not posIndex then return positions end	-- oob = no tiles
+
+	bbox = box3(bbox):clamp(self.bbox)
+	local allpositionset = table()
+	allpositionset[posIndex] = true
+	while #positions > 0 do
+		local srcpos = positions:remove(1)
+		-- TODO here include jumping (climbing) etc movements
+		for dirIndex=0,3 do
+			local newpos = srcpos + dirForIndex[dirIndex]
+			if bbox:contains(newpos) then
+				if self:canStand(newpos:unpack()) then
+					if not allpositionset[self:ravelIndex(newpos:unpack())]
+					then
+						positions:insert(newpos)
+						allpositionset[self:ravelIndex(newpos:unpack())] = true
+					end
+				end
+			end
+		end
+	end
+	return allpositionset:keys():mapi(|posIndex| vec3(self:unravelIndex(posIndex)))
+end
+
+-- TODO also build walk/jump map?  for battle move pathfinding later
+Stage.buildCanStands=|:|do
+	local canStands = table()
+	local zmax = self.size.z
+	if 0 ~= peek(ramaddr'voxelmapCullSideFlags') & 0x10 then
+		-- occlude top side ...
+		zmax -= 1
+	end
+	for k=0,zmax-1 do
+		for j=0,self.size.y-1 do
+			for i=0,self.size.x-1 do
+				local b = self:getBlock(i,j,k)
+				if self:canStand(i,j,k) then
+					canStands:insert(vec3(i,j,k))
+				end
+			end
+		end
+	end
+	trace('got', #canStands, 'canStands')
+	assert.gt(#canStands, 0, "TODO nowhere to stand, it'll crash")
+	return canStands
+end
+
+--[[
+Stage.buildHistogram=|:|do
+	local histogram = {}
+	for k=0,self.size.z-1 do
+		for j=0,self.size.y-1 do
+			for i=0,self.size.x-1 do
+				local b = self:getBlock(i,j,k)
+				histogram[b] = (histogram[b] or 0) + 1
+			end
+		end
+	end
+	trace('histogram:')
+	for _,k in ipairs(table.keys(histogram):sort()) do
+		trace(' '..('0x%08x'):format(k)..' has '..histogram[k])
+	end
+end
+--]]
+
+-- expects integers
+-- TODO should I allow tiles above the top to be walkable?
+Stage.canStand=|:, x,y,z| do
+	if not self.bbox:contains(x,y,z) then return z == 0 end
+
+	local blockType = self:getBlockType(x,y,z)
+
+	-- out of bounds?
+	if not blockType then return end
+
+	if not blockType.solid then return end
+	if blockType.cantStand then return end
+
+	local a,b,c,d = self:getBlockSurfacePlane(x,y,z)
+	-- if pos's voxel has a plane ...
+	if not a then return end
+
+	-- then if the block above us is solid then this is no good
+	local blockAbove = self:getBlockType(x, y, z+1)
+	if blockAbove and blockAbove.solid then return false end
+
+	return true
+end
+
+Stage.hasBlockingEntAtStandPos = |:, movingEnt, x,y,z| do
+	for _,ent in ipairs(self:entsAtPos(x,y,z)) do
+		if ent.solid then
+			-- if the solid ent is a friendly then it wont block you
+			-- so only if it either has no army, or if its army is unfriendly
+			--  then it blocks, and we bail out of tests.
+			if not (ent.army and ent.army:isFriends(movingEnt.army)) then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+--[[
+x is float
+y is float
+z will be clamped to int to determine which tile to lookup
+the z plane on top of that tile is returned
+if the tile has no plane ...
+... should I return the z- plane?
+... should I return nothing?
+
+NOTICE the z plane *can* (and for [-.5, .5]^3 solid cubes, *will*)
+ push up into the next block.
+--]]
+Stage.getSurfaceZ=|:,x,y,z|do
+	local iz = math.floor(z)
+	if z < 0 then return iz end
+	if z >= self.size.z then return end
+	if x < 0 or x >= self.size.x then return end
+	if y < 0 or y >= self.size.y then return end
+	local ix = math.floor(x)
+	local iy = math.floor(y)
+	local a,b,c,d = self:getBlockSurfacePlane(x,y,z)
+	if not a then return end
+	local fx = x - (ix + .5)
+	local fy = y - (iy + .5)
+	local fz = -(a * fx + b * fy + d) / c
+	local z = fz + (iz + .5)
+	return z
+end
+
+--[[
+calcs the walking path in tiles from 'from' to 'to'
+used with Entity:walkAlongPath
+You must guarnatee that args.from and args.to are stage:canStand()-able or no promises this wont deadlock.
+
+args:
+	from = initial stand pos
+	to = final stand pos
+
+returns vec3 list from 'from' to 'to', including 'from' and 'to'
+--]]
+Stage.calcPath = |:, args| do
+	local from = args!.from:clone()
+	local to = args!.to:clone()
+
+	if not self:canStand(to:unpack()) then
+		error("tried to calcPath to a tile that you can't stand on")
+	end
+
+	local firstTile = {
+		pos = from:clone(),
+		path = table{from:clone()},
+	}
+
+	local oldTiles = table()
+	local lastNewTiles = table()
+	lastNewTiles:insert(firstTile)
+
+	while #lastNewTiles > 0 do
+		local newTiles = table()
+		for _,tile in ipairs(lastNewTiles) do
+			for dirIndex=0,3 do
+				local dir = dirForIndex[dirIndex]
+				local x = tile.pos.x + dir.x
+				local y = tile.pos.y + dir.y
+
+				-- how far to vertical move walk?
+				for z=math.max(0, tile.pos.z-1),math.min(self.size.z-1, tile.pos.z+1) do
+					if self:canStand(x,y,z) then
+						local nexttile = {
+							pos = vec3(x,y,z),
+							path = table(tile!.path),
+						}
+						nexttile.path:insert(nexttile.pos:clone())
+
+						if nexttile.pos == to then
+							return nexttile.path
+						end
+
+
+						local compareTiles = |a,b| a.pos == b.pos
+
+						if not oldTiles:find(nexttile, compareTiles)
+						and not lastNewTiles:find(nexttile, compareTiles)
+						and not newTiles:find(nexttile, compareTiles)
+						then
+							newTiles:insert(nexttile)
+						end
+					end
+				end
+			end
+		end
+
+		for _,tile in ipairs(lastNewTiles) do
+			oldTiles:insert(tile)
+		end
+
+		lastNewTiles = newTiles
+	end
+
+	-- exhausted all tiles and couldn't find a path
+end
+
+-- if you want to flip the world on its side ...
+-- TODO this proly goes in its own include file
+
+-- (also in numo9/blob/voxelmap.lua tho its not used there)
+-- orientation rotations for the upper 6 rotation bits of the voxel
+-- indexed[orientation+1][axis+1][angle in 90 degree increments +1] = 0-based orientation
+-- the first 3 axis are for rotations, and have 3 entries for each 90 degree rotation
+-- the second 3 are for scales, and have 1 entry for the scale in the x, y, and z direction.
+local orientationRotations = {
+	{{16, 10, 26},{4, 8, 12},{1, 2, 3},{32},{34},{40}},
+	{{13, 9, 5},{17, 11, 27},{2, 3, 0},{35},{33},{41}},
+	{{24, 8, 18},{14, 10, 6},{3, 0, 1},{34},{32},{42}},
+	{{7, 11, 15},{25, 9, 19},{0, 1, 2},{33},{35},{43}},
+	{{17, 14, 25},{8, 12, 0},{5, 6, 7},{44},{46},{36}},
+	{{1, 13, 9},{18, 15, 26},{6, 7, 4},{47},{45},{37}},
+	{{27, 12, 19},{2, 14, 10},{7, 4, 5},{46},{44},{38}},
+	{{11, 15, 3},{24, 13, 16},{4, 5, 6},{45},{47},{39}},
+	{{18, 2, 24},{12, 0, 4},{9, 10, 11},{40},{42},{32}},
+	{{5, 1, 13},{19, 3, 25},{10, 11, 8},{43},{41},{33}},
+	{{26, 0, 16},{6, 2, 14},{11, 8, 9},{42},{40},{34}},
+	{{15, 3, 7},{27, 1, 17},{8, 9, 10},{41},{43},{35}},
+	{{19, 6, 27},{0, 4, 8},{13, 14, 15},{36},{38},{44}},
+	{{9, 5, 1},{16, 7, 24},{14, 15, 12},{39},{37},{45}},
+	{{25, 4, 17},{10, 6, 2},{15, 12, 13},{38},{36},{46}},
+	{{3, 7, 11},{26, 5, 18},{12, 13, 14},{37},{39},{47}},
+	{{10, 26, 0},{7, 24, 13},{17, 18, 19},{48},{50},{56}},
+	{{14, 25, 4},{11, 27, 1},{18, 19, 16},{51},{49},{57}},
+	{{2, 24, 8},{15, 26, 5},{19, 16, 17},{50},{48},{58}},
+	{{6, 27, 12},{3, 25, 9},{16, 17, 18},{49},{51},{59}},
+	{{11, 15, 3},{24, 13, 16},{4, 5, 6},{45},{47},{39}},
+	{{17, 14, 25},{8, 12, 0},{5, 6, 7},{44},{46},{36}},
+	{{1, 13, 9},{18, 15, 26},{6, 7, 4},{47},{45},{37}},
+	{{27, 12, 19},{2, 14, 10},{7, 4, 5},{46},{44},{38}},
+	{{8, 18, 2},{13, 16, 7},{25, 26, 27},{56},{58},{48}},
+	{{4, 17, 14},{9, 19, 3},{26, 27, 24},{59},{57},{49}},
+	{{0, 16, 10},{5, 18, 15},{27, 24, 25},{58},{56},{50}},
+	{{12, 19, 6},{1, 17, 11},{24, 25, 26},{57},{59},{51}},
+	{{9, 5, 1},{16, 7, 24},{14, 15, 12},{39},{37},{45}},
+	{{25, 4, 17},{10, 6, 2},{15, 12, 13},{38},{36},{46}},
+	{{3, 7, 11},{26, 5, 18},{12, 13, 14},{37},{39},{47}},
+	{{19, 6, 27},{0, 4, 8},{13, 14, 15},{36},{38},{44}},
+	{{48, 42, 58},{36, 40, 44},{33, 34, 35},{0},{2},{8}},
+	{{45, 41, 37},{49, 43, 59},{34, 35, 32},{3},{1},{9}},
+	{{56, 40, 50},{46, 42, 38},{35, 32, 33},{2},{0},{10}},
+	{{39, 43, 47},{57, 41, 51},{32, 33, 34},{1},{3},{11}},
+	{{49, 46, 57},{40, 44, 32},{37, 38, 39},{12},{14},{4}},
+	{{33, 45, 41},{50, 47, 58},{38, 39, 36},{15},{13},{5}},
+	{{59, 44, 51},{34, 46, 42},{39, 36, 37},{14},{12},{6}},
+	{{43, 47, 35},{56, 45, 48},{36, 37, 38},{13},{15},{7}},
+	{{50, 34, 56},{44, 32, 36},{41, 42, 43},{8},{10},{0}},
+	{{37, 33, 45},{51, 35, 57},{42, 43, 40},{11},{9},{1}},
+	{{58, 32, 48},{38, 34, 46},{43, 40, 41},{10},{8},{2}},
+	{{47, 35, 39},{59, 33, 49},{40, 41, 42},{9},{11},{3}},
+	{{51, 38, 59},{32, 36, 40},{45, 46, 47},{4},{6},{12}},
+	{{41, 37, 33},{48, 39, 56},{46, 47, 44},{7},{5},{13}},
+	{{57, 36, 49},{42, 38, 34},{47, 44, 45},{6},{4},{14}},
+	{{35, 39, 43},{58, 37, 50},{44, 45, 46},{5},{7},{15}},
+	{{42, 58, 32},{39, 56, 45},{49, 50, 51},{16},{18},{24}},
+	{{46, 57, 36},{43, 59, 33},{50, 51, 48},{19},{17},{25}},
+	{{34, 56, 40},{47, 58, 37},{51, 48, 49},{18},{16},{26}},
+	{{38, 59, 44},{35, 57, 41},{48, 49, 50},{17},{19},{27}},
+	{{43, 47, 35},{56, 45, 48},{36, 37, 38},{13},{15},{7}},
+	{{49, 46, 57},{40, 44, 32},{37, 38, 39},{12},{14},{4}},
+	{{33, 45, 41},{50, 47, 58},{38, 39, 36},{15},{13},{5}},
+	{{59, 44, 51},{34, 46, 42},{39, 36, 37},{14},{12},{6}},
+	{{40, 50, 34},{45, 48, 39},{57, 58, 59},{24},{26},{16}},
+	{{36, 49, 46},{41, 51, 35},{58, 59, 56},{27},{25},{17}},
+	{{32, 48, 42},{37, 50, 47},{59, 56, 57},{26},{24},{18}},
+	{{44, 51, 38},{33, 49, 43},{56, 57, 58},{25},{27},{19}},
+	{{41, 37, 33},{48, 39, 56},{46, 47, 44},{7},{5},{13}},
+	{{57, 36, 49},{42, 38, 34},{47, 44, 45},{6},{4},{14}},
+	{{35, 39, 43},{58, 37, 50},{44, 45, 46},{5},{7},{15}},
+	{{51, 38, 59},{32, 36, 40},{45, 46, 47},{4},{6},{12}},
+}
+
+local specialOrientation = table{20, 21, 22, 23, 28, 29, 30, 31, 52, 53, 54, 55, 60, 61, 62, 63}:mapi(|i| (true, i)):setmetatable(nil)
+
+-- vox = voxelmap int32, axis = 012 xyz
+local voxelRotate = |vox, axis, amount| do
+	if vox == 0xffffffff then return vox end
+	amount = amount or 1
+	local orientation = (vox >> 26) & 0x1f
+	if specialOrientation[orientation] then return vox end
+	orientation = orientationRotations![orientation+1]![axis+1]![amount]
+	return (vox & ((1 << 26) - 1)) | (orientation << 26)
+end
+
+Stage.rotateVoxelsZ = |:, amount|do
+	local size = self.size
+	assert.eq(size.x, size.y, "you can't rotate on z axis unless size x and y match")
+	for k=0,size.x-1 do
+		for i1=0,math.ceil(size.x/2)-1 do
+			for j1=0,math.ceil(size.y/2)-1 do
+				local i2, j2 = size.x-1-j1, i1
+				local i3, j3 = size.x-1-j2, i2
+				local i4, j4 = size.x-1-j3, i3
+				local v1 = vget(self.voxelmapIndex, i1, j1, k)
+				local v2 = vget(self.voxelmapIndex, i2, j2, k)
+				local v3 = vget(self.voxelmapIndex, i3, j3, k)
+				local v4 = vget(self.voxelmapIndex, i4, j4, k)
+				vset(self.voxelmapIndex, i1, j1, k, voxelRotate(v4, 2, amount))
+				vset(self.voxelmapIndex, i2, j2, k, voxelRotate(v1, 2, amount))
+				vset(self.voxelmapIndex, i3, j3, k, voxelRotate(v2, 2, amount))
+				vset(self.voxelmapIndex, i4, j4, k, voxelRotate(v3, 2, amount))
+			end
+		end
+	end
+end
+
+Stage.rotateVoxelsX = |:, amount|do
+	local size = self.size
+	assert.eq(size.y, size.z, "you can't rotate on x axis unless size y and z match")
+	for i=0,size.x-1 do
+		for j1=0,math.ceil(size.y/2)-1 do
+			for k1=0,math.ceil(size.z/2)-1 do
+				local j2, k2 = size.y-1-k1, j1
+				local j3, k3 = size.y-1-k2, j2
+				local j4, k4 = size.y-1-k3, j3
+				local v1 = vget(self.voxelmapIndex, i, j1, k1)
+				local v2 = vget(self.voxelmapIndex, i, j2, k2)
+				local v3 = vget(self.voxelmapIndex, i, j3, k3)
+				local v4 = vget(self.voxelmapIndex, i, j4, k4)
+				vset(self.voxelmapIndex, i, j1, k1, voxelRotate(v4, 0, amount))
+				vset(self.voxelmapIndex, i, j2, k2, voxelRotate(v1, 0, amount))
+				vset(self.voxelmapIndex, i, j3, k3, voxelRotate(v2, 0, amount))
+				vset(self.voxelmapIndex, i, j4, k4, voxelRotate(v3, 0, amount))
+			end
+		end
+	end
+end
+
+
+
+
+-- TODO might have to switch this to a bbox touching routine
+-- TODO cache ents per tile? cache only tiles used?
+-- TODO include tile+- 1 for non-cube voxels?
+Stage.entsAtPos=|:,x,y,z|do
+	local x = math.floor(x)
+	local y = math.floor(y)
+	local z = math.floor(z)
+	local t = table()
+	for _,e in ipairs(self.ents) do
+		local exmin = math.floor(e.pos.x)
+		local eymin = math.floor(e.pos.y)
+		local ezmin = math.floor(e.pos.z) - 1	-- minus one because that's where standPos is I guess? idk
+		local exmax = exmin + e.size.x - 1
+		local eymax = eymin + e.size.y - 1
+		local ezmax = ezmin + e.size.z - 1
+		if exmin <= x and x <= exmax
+		and eymin <= y and y <= eymax
+		and ezmin <= z and z <= ezmax
+		then
+			t:insert(e)
+		end
+	end
+	return t
+end
+
+-- expects ints
+Stage.entsAtStandPos=|:,x,y,z|do
+	local t = table()
+	for _,e in ipairs(self.ents) do
+		if e.standPos	-- TODO should I make sure all ents have this?
+		and e.standPos.x == x
+		and e.standPos.y == y
+		and e.standPos.z == z
+		then
+			t:insert(e)
+		end
+	end
+	return t
+end
+
+Stage.entsAtPositions=|:,positions|do
+	local es = table()
+	for _,pos in ipairs(positions) do
+		es:append(self:entsAtPos(pos:unpack()))
+	end
+	return es
+end
+
+Stage.entsWithinRadius=|:, pos, radius|do
+	assert(pos)
+	assert(radius)
+	local mins = (pos - radius):clamp(stage.bbox)
+	local maxs = (pos + radius):clamp(stage.bbox)
+
+	local closeEnts = table()
+	for x=mins.x,maxs.x do
+		for y=mins.y,maxs.y do
+			for z=mins.z,maxs.z do
+				closeEnts:append(self:entsAtPos(x,y,z))
+			end
+		end
+	end
+	return closeEnts
+end
+
+--[==[ TODO harvest its guts for the battle movement stuff
+-- 		so battle movement ldoesnt let you wlak OOB
+-- TODO this versus calcMovementTiles' paths-per-tile ... hmm
+-- also TODO this doesn't use standPos yet
+Stage.pathSearchToPoint=|:,args|do
+	local stage = self
+	local bbox = args!.bbox
+	local start = args!.src:clone():floor()
+	local dest = args!.dst:clone():floor()
+	local entBlocking = args.entBlocking
+	--assert(bbox:contains(start))		-- TODO error here
+	if not bbox:contains(start) then
+		error("bbox "..bbox.." failed to contain start "..start)
+	end
+	--assert(bbox:contains(dest))
+	if not bbox:contains(dest) then
+		error("bbox "..bbox.." failed to contain dest "..dest)
+	end
+	local states = table{
+		{pos = start:clone()}
+	}
+	local allpositions = table()
+	allpositions[tostring(start)] = true
+	local bestState
+	local bestDist
+	repeat
+		local laststate = states:remove(1)
+		for dirIndex=0,3 do
+			local newstate = {
+				pos = laststate.pos + dirForIndex[dirIndex],
+				laststate = laststate,
+				dirIndex = dirIndex,
+			}
+			local dist = (newstate.pos - dest):l1Length()
+			if not bestDist or dist < bestDist then
+				bestDist = dist
+				bestState = newstate
+				if bestDist == 0 then break end
+			end
+--trace('adding newstate', newstate.pos, 'bestDist', bestDist)
+			if bbox:contains(newstate.pos)
+			and stage.bbox:contains(newstate.pos)
+			then
+				local blockType = stage:getBlockType(newstate.pos:unpack())
+				if not (blockType and blockType.solid) then
+					local blocked
+					for _,ent in ipairs(entsAtPos(newstate.pos:unpack())) do
+						if entBlocking(ent) then
+							blocked = true
+							break
+						end
+					end
+					if not blocked
+					and not allpositions[tostring(newstate.pos)]
+					then
+						states:insert(newstate)
+						allpositions[tostring(newstate.pos)] = true
+					end
+				end
+			end
+		end
+	until bestDist == 0 or #states == 0
+	local path
+	if bestState then
+		path = table()
+		local state = bestState
+		while state do
+			path:insert(1, state)
+			state = state.laststate
+		end
+		for i=1,#path-1 do
+			path[i].dirIndex = path[i+1].dirIndex
+		end
+		path[#path].dirIndex = nil
+		path:remove()
+	end
+	return path, bestDist
+end
+--]==]
+
+
+Stage.onClientExitBorder = |:,ent| do
+	local army = ent!.army
+	local client = army!.client
+
+	if not (self.exitBorderDestStageIndex or self.exitBorderDestPos) then return end
+	if not (self.exitBorderDestStageIndex and self.exitBorderDestPos) then
+trace('standPos', ent.standPos, "got one of exitBorderDestStageIndex or exitBorderDestPos but without both")
+		return
+	end
+
+trace('standPos', ent.standPos, 'leaving to world map')
+
+	army:moveToStage(
+		loadStage(self.exitBorderDestStageIndex),
+		self.exitBorderDestPos
+	)
+
+	if self.onExitTurnDirIndex then
+		army:turnView(self.onExitTurnDirIndex)
+	end
+end
+
+Stage.onClientStep = nil -- |:,ent| do end	-- nothing by default
+
+-- not called unless you assign onClientStep to this:
+Stage.onClientStepWorld = |:,leader| do
+	local army = leader!.army
+	local client = army!.client
+	-- encounter rate is based on tile properties (rarely ... but it is at least in the first Narshe & Figaro zones ...)
+	-- and on whether you have charm bangle equipped.
+	client.worldEncounterStepCounter += 192 * army:getEncounterRate()
+	local r = math.random(0,255)
+	if r >= (client.worldEncounterStepCounter >> 8) then return end
+	client.worldEncounterStepCounter = 0
+
+	-- insert some random monsters
+	-- start up a random battle
+
+	local x,y,z = leader.standPos:unpack()
+	local cubeSideSize = 144
+	x = math.clamp(x, 0, cubeSideSize-1)
+	y = math.clamp(y, 0, cubeSideSize-1)
+	local worldSide = self.voxelmapIndex - voxelmapIndexForName['World of Balance Cube Side 1']
+	local addr = blobaddr('data', 25) + ((x + cubeSideSize * (y + cubeSideSize * worldSide)) << 2)
+	local v = peekl(addr)
+
+	-- WorldMapTileProps_t:
+	local blocksChocobo = 0 ~= (v & 1)
+	local airshipCantLand = 0 ~= (v & 2)
+	local airshipShadow = (v >> 2) & 3
+	local blocksWalking = 0 ~= (v & 0x10)
+	local forest = 0 ~= (v & 0x20)
+	local monsters = 0 ~= (v & 0x40)
+	local unknown07 = 0 ~= (v & 0x80)
+	local battleBG = (v >> 8) & 0xF
+	local unknown = 0 ~= (v & 0x1000)
+	local veldt = 0 ~= (v & 0x2000)
+	local phoenixCave = 0 ~= (v & 0x4000)
+	local kefkasTower = 0 ~= (v & 0x8000)
+	-- battle group ... points into data 29 ... which then points into data in 26, 27, 28
+	local encounterOptionsIndex = (v >> 16) & 0xFF
+
+	local formationOptsAddr = blobaddr('data', 29) + (encounterOptionsIndex << 3)
+
+	--[[
+	pick a random formation ...
+	how do odds work?
+	do they even work?
+	what map sectors have non-zero probs?
+	world=0 x=2 y=1 has probs 01 00 01 01 - where Narshe is
+	world=0 x=1 y=2 has probs 01 01 01 01 - where Figaro Castle first is
+	world=0 x=5 y=0 has probs 01 01 01 01 - very north tip of Gau's dad's house ... has form opts: 6,7,1,6 just like its neighbors
+	world=0 x=4 y=1 has probs 01 01 01 01 - betwee Nikeah and Gau's dad's house ... has form opts: 5,5,0,5 just like its neighbors
+	world=0 x=4 y=2 has probs 01 01 01 01 - Doma and very west edge of land ... has form opts: 8,7,1,8 just like its neighbors
+	world=0 x=6 y=2 has probs 10 10 10 10 - mountains east opposite Doma, unwalkable ... has form opts: 8,7,1,8 just like its neighbors
+	world=0 x=5 y=3 has probs 10 10 10 10 - final walk from Phantom Forest to Baren Falls, and bomb forest south ... has form opts: 8,27,26,8 (26 is bombs, 27 is unusable cuz there's no desert here)
+	--]]
+	local formationIndex = range(0,3):mapi(|i,_,t|do
+		local formationData = peekw(formationOptsAddr + (i << 1))
+		local formationIndex = 0x3ff & formationData
+		-- TODO how to use chooseFromNextFour?
+		local chooseFromNextFour = (formationData & 0x800) ~= 0
+		if formationIndex == 0x3ff then return end
+		return formationIndex, #t+1
+	end):pickRandom()
+	if not formationIndex then return end
+
+	local monsterArmy = Army{
+		affiliation = 'evil',
+		player = Player(),	-- dummy player for enemies
+	}
+	local battleBox = box3(
+		(leader.standPos - Battle.radius):floor(),
+		(leader.standPos + Battle.radius):floor()
+	)
+
+	local formAddr = blobaddr('data', 26) + 0xf * formationIndex
+	local s = ''
+	local sep = ''
+	for j=0,5 do
+		local monsterIndex = peek(formAddr + 2 + j)		-- low byte
+			| (((peek(formAddr + 0xe) >> j) & 1) << 8)	-- high bit
+		if monsterIndex < 0x180 then
+
+			-- add this monster
+			local e = Monster(
+				table(
+					monsterStats[monsterIndex+1],
+					{
+						stage = self,
+						standPos = leader.standPos + vec3(math.random(-5,5), math.random(-5, 5), 0),
+						dirIndex = math.random(0, 3),
+						army = monsterArmy,
+					}
+				):setmetatable(nil)
+			)
+			-- TODO monster jobs
+			-- until then, just clear the anim to use the spriteIndex
+			e.anim = nil
+			if not battleBox:contains(e.standPos) then
+				battleBox:stretch(e.standPos)
+			end
+		end
+	end
+
+	if #monsterArmy.ents == 0 then return end
+
+	--[[ force only our new monters into our battle
+	Battle{
+		stage = self,
+		bbox = battleBBox,
+		armies = {
+			army,
+			monsterArmy,
+			-- TODO include neighboring players ...
+			-- TODO use
+		},
+	}
+	--]]
+	-- [[ rope in other players nearby
+	leader:checkForBattleByProximity(5)
+	--]]
+end
+
+
+-- similar to sage world map on client step ...
+playerFightRandomPlacement = |
+	client,
+	...
+|do
+	local leader = client.army.leader
+	local stage = leader.stage
+
+	stage.canStands ??= stage:buildCanStands()
+
+	local monsterArmy = Army{
+		affiliation = 'evil',
+		player = Player(),	-- dummy player for enemies
+	}
+	local battleBox = box3(
+		(leader.standPos - Battle.radius):floor(),
+		(leader.standPos + Battle.radius):floor()
+	)
+
+	local s = ''
+	local sep = ''
+	for j=1,select('#', ...) do
+		local stat = select(j, ...)
+		if type(stat) ~= 'table' then
+			stat = monsterStats![stat]
+		end
+		-- add this monster
+		local e = Monster(
+			table.union(
+				{},
+				stat,
+				{
+					stage = stage,
+					standPos = stage.canStands:filteri(|canStand|
+						((canStand - leader.standPos):lInfLength() <= 5)
+					):pickRandom(),
+					dirIndex = math.random(0, 3),
+					army = monsterArmy,
+				}
+			)
+		)
+		-- TODO monster jobs
+		-- until then, just clear the anim to use the spriteIndex
+		e.anim = nil
+		if not battleBox:contains(e.standPos) then
+			battleBox:stretch(e.standPos)
+		end
+	end
+
+	if #monsterArmy.ents == 0 then return false end
+
+	--[[ force only our new monters into our battle
+	Battle{
+		stage = stage,
+		bbox = battleBBox,
+		armies = {
+			army,
+			monsterArmy,
+			-- TODO include neighboring players ...
+			-- TODO use
+		},
+	}
+	--]]
+	-- [[ rope in other players nearby
+	leader:checkForBattleByProximity(5)
+	--]]
+end
+
+-- iterate all voxels, call 'cb'
+-- if it returns a value then replace the voxel with that value
+Stage.voxeliter = |:, cb|do
+	for k=0,self.size.z-1 do
+		for j=0,self.size.y-1 do
+			for i=0,self.size.x-1 do
+				local b = vget(self.voxelmapIndex, i, j, k)
+				local result = cb(b, i, j, k)
+				if result then
+					vset(self.voxelmapIndex, i, j, k, result)
+				end
+			end
+		end
+	end
+end
+
+Stage.addLightsFor = |:, cb|do
+	self:voxeliter(|b,i,j,k|do
+		if cb(b,i,j,k) then
+			--[[ then insert light
+			PointLight{
+				stage = self,
+				pos = vec3(i,j,k) + .5,
+				ambient = {0, 0, 0}, --{1, .7, .2},
+				diffuse = {1, .7, .5},
+				diffuseNoise = {.5, 1},	-- noise range.
+				specular = {1, 1, 1, 5},
+				distAtten = {.7, 0, .05},
+			}
+			--]]
+			-- ok TODO point lights go way too slow since they are 6x
+			-- here's my cheap fix
+
+			Light{
+				stage = self,
+				tanHalfFOV = math.tan(math.rad(.5 * 170)),
+				pos = vec3(i+.5, j+.5, k+2.5),
+				zrange = {.01, 30},
+				ambient = {0, 0, 0},
+				diffuse = {1, .7, .5},
+				diffuseNoise = {.5, 1},	-- noise range.
+				specular = {1, 1, 1, 5},
+				distAtten = {.9, 0, .04},
+				cosAngleRange = {math.cos(60), math.cos(30)},
+			}
+		end
+	end)
+end
+
+
+-- putting these here just to make them accessible
+Stage.drawBackground_black = |client, screenWidth, screenHeight| do
+	cls(colors.black)
+end
+Stage.drawBackground_narsheIntro = |client, screenWidth, screenHeight| do
+	--cls(colors.black)
+	local pushPal = peek(ramaddr'paletteBlobIndex', magitechPalette)
+	poke(ramaddr'paletteBlobIndex', 26)
+	spr(
+		sheetBlobIndexForName!['Narshe Cliff Background'] << 10,
+		0, -4,		-- x, y
+		32, 32,		-- w, h
+		0,
+		screenWidth / 256,			-- scaleX
+		screenHeight / 256 * 1.25	-- scaleY
+	)
+	poke(ramaddr'paletteBlobIndex', pushPal)
+end
+Stage.drawBackground_sky = |client, screenWidth, screenHeight| do
+	spr(
+		716 | (sheetBlobIndexForName!['generic'] << 10),
+		0, 0, 20, 10,
+		0,
+		screenWidth / 160,
+		screenHeight / 80
+	)
+end
+
+
+return Stage

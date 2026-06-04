@@ -6,9 +6,10 @@ local ObjLoader = require 'mesh.objloader'
 local vec3d = require 'vec-ffi.vec3d'
 local plane3d = require 'vec-ffi.create_plane'{ctype='double', dim=3}
 
-local out = path'voxelplanes.lua':open'w'
+local out = assert(path'voxelplanes.lua':open'w')
 
-out:write'voxelPlanes = {\n'
+out:write"local vec3 = require 'vec.vec3'\n"
+out:write'local voxelPlanes = {\n'
 local planesForBlocks = table.wrapfor(path:dir())
 	:mapi(|p| p[1])
 	:filter(|f| f.path:match'^mesh3d%d*%.obj$')
@@ -62,13 +63,13 @@ local planesForBlocks = table.wrapfor(path:dir())
 								--  (maybe I should)
 								if p.n.z < 0 then
 									p.n = -p.n
-	--print('flipping normal to', p.n)
+--print('flipping normal to', p.n)
 								end
 
-								-- now that we know the normal is pointing upwards, 
+								-- now that we know the normal is pointing upwards,
 								-- enforce a maximum slope ... 60' ?
 								if p.n.z <= math.cos(math.rad(60)) then	-- no sideways faces
-	--print('failed, normal', p.n, 'too low')
+--print('failed, normal', p.n, 'too low')
 								else
 									if math.abs(p.n.x) < epsilon then p.n.x = 0 end
 									if math.abs(p.n.y) < epsilon then p.n.y = 0 end
@@ -76,26 +77,26 @@ local planesForBlocks = table.wrapfor(path:dir())
 									p:setPt((a + b + c) / 3)
 									if math.abs(p.negDist) < epsilon then p.negDist = 0 end
 
-	--print('plane', p, 'vtxs', i, j, k, a, b, c)
+--print('plane', p, 'vtxs', i, j, k, a, b, c)
 
-	--local dists = table()
+--local dists = table()
 									local failed
 									for l=0,#mesh.vtxs-1 do
 										local v = mesh.vtxs.v[l].pos
 										local dist = p:dist(v)
-	--dists:insert(dist)
-	--print('plane', p, 'dist', dist, 'indexes', i, j, k, a, b, c)
+--dists:insert(dist)
+--print('plane', p, 'dist', dist, 'indexes', i, j, k, a, b, c)
 										-- [[
 										if dist > epsilon then
-	--print('...failed on vertex', v, 'dist', dist)
+--print('...failed on vertex', v, 'dist', dist)
 											failed = true
 											--break
 										end
 										--]]
 									end
 									if not failed then
-	--print('dists', dists:sort():concat', ')						
-	--print('dividing plane', p, i, j, k, a, b, c)
+--print('dists', dists:sort():concat', ')
+--print('dividing plane', p, i, j, k, a, b, c)
 										-- this generates a lot of redundancies (108 top-planes found for the 24-vertex cube ...)
 										-- should I just grab the first?
 										-- or the furthest from origin?
@@ -118,7 +119,7 @@ local planesForBlocks = table.wrapfor(path:dir())
 		out:write('\t['..meshIndex..'] = ')
 		if bestP then
 --print('best plane', bestP)
-			
+
 			if not math.isfinite(bestP.n.x)
 			or not math.isfinite(bestP.n.y)
 			or not math.isfinite(bestP.n.z)
@@ -134,4 +135,5 @@ local planesForBlocks = table.wrapfor(path:dir())
 		out:write',\n'
 	end)
 out:write'}\n'
+out:write'return voxelPlanes\n'
 out:close()
