@@ -11,6 +11,8 @@ local calc = require 'calc'
 local fork = require 'util'.fork
 local sleep = require 'util'.sleep
 local join = require 'util'.join
+local BattleEnt = require 'battleent'	-- only for statFields, skillFields, equipFields ... maybe move to util or dbgen?
+local Window = require 'window'
 
 
 -- singleton

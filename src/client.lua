@@ -18,6 +18,10 @@ local animGetFrame = require 'anim'.animGetFrame
 local anims = require 'anims'
 local Battle = require 'battle'	-- for Battle.battles
 local Window = require 'window'
+local Army = require 'army'
+
+-- I'm writing and reading .size and .bbox to this between main.lua and window.lua ...
+local UI = require 'ui'
 
 
 -- global for console's sake but  meh
@@ -26,7 +30,6 @@ useCullFace = true
 local epsilon = 1e-7
 
 
-local ui = UI()
 
 -- used a lot by the window system
 local drawJob = |job, x,y, seq|do
@@ -220,7 +223,7 @@ Client.EquipFieldWindow.refresh = |:|do
 					equipField = equipField,
 					equipFieldWindow = self,
 					statWin = self.statWin,
-					pos = vec2(math.floor(ui.size.x / 2), 1),
+					pos = vec2(math.floor(UI.size.x / 2), 1),
 				}
 			end,
 		}
@@ -674,7 +677,7 @@ Client.dialog = |:, text| do
 	}
 
 	-- auto wrap long lines?
-	local maxline = ui.size.x-4	-- 2 border on either side
+	local maxline = UI.size.x-4	-- 2 border on either side
 	local wrappedlines = table()
 	local addWrappedLine = |line|do
 		local frameDelayPerChar = 1			-- greater = slower, 1 = fastest
@@ -1155,7 +1158,7 @@ Client.UnitWindow.refresh = |:|do
 			Client.UseItemWindow{
 				client = client,
 				ent = ent,
-				pos = vec2(math.floor(ui.size.x / 2), 1),
+				pos = vec2(math.floor(UI.size.x / 2), 1),
 			},
 	}
 	lines:insert{
@@ -1165,7 +1168,7 @@ Client.UnitWindow.refresh = |:|do
 			Client.DropItemWindow{
 				ent = ent,
 				client = client,
-				pos = vec2(math.floor(ui.size.x / 2), 1),
+				pos = vec2(math.floor(UI.size.x / 2), 1),
 			},
 	}
 	if #client.army.ents > 1 then
@@ -1915,6 +1918,7 @@ Client.render = |:|do
 --]]
 
 --[[ hack for showing debug info on world maps
+local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
 	if clientEnt
 	and stage.voxelmapIndex >= voxelmapIndexForName['World of Balance Cube Side 1']
 	and stage.voxelmapIndex <= voxelmapIndexForName['World of Balance Cube SouthPole']
@@ -1978,7 +1982,7 @@ Client.render = |:|do
 						| (((peek(formAddr + 0xe) >> j) & 1) << 8)
 					if monsterIndex == 0x1ff then
 					else
-						local monsterStast = require 'monsterstats'
+						local monsterStats = require 'monsterstats'
 						local name = monsterStats[monsterIndex+1]?.name
 						if name then
 							s ..= sep..tostring(name)

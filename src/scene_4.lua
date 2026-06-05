@@ -1,10 +1,14 @@
 local vec3 = require 'vec.vec3'
-local Player = require 'player'
-local jobs = require 'jobs'
 local threads = require 'util'.threads
 local fork = require 'util'.fork
 local sleep = require 'util'.sleep
 local join = require 'util'.join
+local Player = require 'player'
+local jobs = require 'jobs'
+local loadStage = require 'stages'.loadStage
+local stageIndexForName = require 'stages'.stageIndexForName
+local Army = require 'army'
+local BattleEnt = require 'battleent'
 
 
 local scene_4 = {}

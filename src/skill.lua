@@ -1,6 +1,7 @@
 -- skill.lua is the class, while skills.lua is the list
 local class = require 'ext.class'
 local vec3 = require 'vec.vec3'
+local Window = require 'window'
 
 
 local buildChooseListEntries = |skill, ent, job| do

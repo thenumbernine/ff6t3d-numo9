@@ -4,6 +4,8 @@ return |Client|do
 local vec3 = require 'vec.vec3'
 local jobs = require 'jobs'
 local getItem = require 'dbgen'.getItem
+local Army = require 'army'
+local BattleEnt = require 'battleent'
 
 --[[
 what to save?
@@ -220,6 +222,7 @@ trace(tstamp(), 'readfields() end')
 		}
 		--]]
 
+		local loadStage = require 'stages'.loadStage
 		local stage = loadStage(o.stage, self)
 
 		local entForIndex = {}

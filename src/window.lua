@@ -1,6 +1,12 @@
 local class = require 'ext.class'
 local vec2 = require 'vec.vec2'
 local box2 = require 'vec.box2'
+local colors = require 'util'.colors
+
+-- I'm writing and reading .size and .bbox to this between main.lua and window.lua ...
+local UI = require 'ui'
+local ui = UI()
+
 
 local WindowLine = class()
 
@@ -215,4 +221,4 @@ Window.doModal = |:| do	-- :run() or nah?
 	end
 end
 
-return WindowLine
+return Window

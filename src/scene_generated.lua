@@ -5,6 +5,11 @@ local join = require 'util'.join
 local Player = require 'player'
 local Entity = require 'entity'
 local anims = require 'anims'
+local loadStage = require 'stages'.loadStage
+local stageIndexForName = require 'stages'.stageIndexForName
+local BattleEnt = require 'battleent'
+local Army = require 'army'
+local Window = require 'window'
 
 
 local client		-- welp the game was only ever one player at a time so ...

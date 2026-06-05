@@ -14,7 +14,6 @@ local dirForIndex = require 'util'.dirForIndex
 local colors = require 'util'.colors
 local animGetFrame = require 'anim'.animGetFrame
 local anims = require 'anims'
-local Battle = require 'battle'	-- for Battle.battles
 
 
 local compassDirs = {
@@ -28,12 +27,14 @@ local compassDirs = {
 -- TODO does Entity need all this? like chargeTime, level, etc?
 -- maybe move that to BattleEnt?
 local Entity = class()
+
 Entity.name = 'Entity'
 Entity.spriteScale = vec2(1,1)
 Entity.size = vec3(1,1,2)	-- integer size for axis-aligned-bounding-box touch
 Entity.animSpeed = 6
 Entity.billboardPitch = true
 Entity.billboardYaw = true
+
 Entity.init = |:,args| do
 	self.stage = args!.stage
 	self.stage.ents:insert(self)
@@ -219,6 +220,8 @@ end
 -- maybe get rid of it?
 Entity.walk = |:,dirIndex|do
 	if self.dead then return end
+
+	local Battle = require 'battle'	-- only for Battle.battles
 
 	local newStandPos = (self.standPos + dirForIndex[dirIndex]):floor()
 	for _,battle in ipairs(Battle.battles) do
@@ -837,6 +840,7 @@ Entrance.touch = |:,who|do
 	local view = client.view
 
 	-- TODO don't do client in loadStage, since thats a server-only function
+	local loadStage = require 'stages'.loadStage
 	local newStage = loadStage(self.destStageIndex)
 
 	-- move the army to the new stage

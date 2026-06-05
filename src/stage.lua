@@ -8,12 +8,13 @@ local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
 local voxelPlanes = require 'voxelplanes'
+local Army = require 'army'
 local Battle = require 'battle'
 local Player = require 'player'
 local Monster = require 'monster'
 local dirForIndex = require 'util'.dirForIndex
 local colors = require 'util'.colors
-local monsterStast = require 'monsterstats'
+local monsterStats = require 'monsterstats'
 
 
 local Particle = class()
@@ -757,6 +758,7 @@ trace('standPos', ent.standPos, "got one of exitBorderDestStageIndex or exitBord
 
 trace('standPos', ent.standPos, 'leaving to world map')
 
+	local loadStage = require 'stages'.loadStage
 	army:moveToStage(
 		loadStage(self.exitBorderDestStageIndex),
 		self.exitBorderDestPos

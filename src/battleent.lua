@@ -4,8 +4,6 @@ local box3 = require 'vec.box3'
 local jobs = require 'jobs'
 local elements = require 'dbgen'.elements
 local Entity = require 'entity'
-local Battle = require 'battle'
-local Client = require 'client'
 local dirForIndex = require 'util'.dirForIndex
 local fork = require 'util'.fork
 local hpOnLevelUp = require 'charstats'.hpOnLevelUp
@@ -15,6 +13,7 @@ local Skill = require 'skill'
 local Item = require 'item'
 local Job = require 'job'
 local anims = require 'anims'
+local skills = require 'skills'
 
 
 local setUnion = |a,b| do
@@ -123,7 +122,7 @@ BattleEnt.statFields = table{
 BattleEnt.statFieldSet = BattleEnt.statFields:mapi(|field| (true, field)):setmetatable(nil)
 BattleEnt.statWindowFields = table(BattleEnt.statFields)
 
-BattleEnt.equipFields = require 'util'.equipField
+BattleEnt.equipFields = require 'util'.equipFields
 
 BattleEnt.skillFields = table{
 	'skillCommand',
@@ -316,6 +315,9 @@ end
 
 BattleEnt.delete = |:|do
 	if self.army then self.army:removeEnt(self) end
+
+	local Battle = require 'battle'
+
 	for _,battle in ipairs(Battle.battles) do
 		battle:removeEnt(self)
 	end
@@ -1165,6 +1167,8 @@ BattleEnt.update = |:| do
 end
 
 BattleEnt.checkForBattleByProximity=|:, searchRadius|do
+	local Battle = require 'battle'
+
 	assert(not self.battle)
 	searchRadius ??= 3
 	local ipos = self.standPos:clone()
@@ -1331,6 +1335,7 @@ local recruitableOnAct = |ent, otherEnt, client| do
 				"Can I join your party?"
 			)
 			if result == 'Yes' then
+				local Client = require 'client'
 				if #client.army.ents >= Client.maxArmySize then
 					client:dialog"Sorry, your party is full."
 				else

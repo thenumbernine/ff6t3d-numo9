@@ -1,8 +1,8 @@
 local class = require 'ext.class'
 local vec3 = require 'vec.vec3'
-local Client = require 'client'
 
 local Army = class()
+
 Army.init = |:,args|do
 	args ??= {}
 	self.ents = table()
@@ -90,6 +90,7 @@ Army.beginBattle = |:,battle|do
 			client.winstack[k] = nil
 		end
 
+		local Client = require 'client'
 		self.battleWin = Client.BattleWindow{client = client}
 	end
 end

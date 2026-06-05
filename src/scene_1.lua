@@ -4,7 +4,12 @@ local Player = require 'player'
 local Treasure = require 'treasure'
 local jobs = require 'jobs'
 local Monster = require 'monster'
-local monsterStast = require 'monsterstats'
+local monsterStats = require 'monsterstats'
+local loadStage = require 'stages'.loadStage
+local stageIndexForName = require 'stages'.stageIndexForName
+local Army = require 'army'
+local BattleEnt = require 'battleent'
+
 
 local scene_1 = {}
 -- just a random voxelmap / battle tester

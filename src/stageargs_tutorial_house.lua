@@ -1,11 +1,16 @@
 return |stageArgs|do
 
 local vec3 = require 'vec.vec3'
+local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
+local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local jobs = require 'jobs'
 local anims = require 'anims'
 local Player = require 'player'
 local Treasure = require 'treasure'
 local View = require 'view'
+local Stage = require 'stage'
+local Army = require 'army'
+local BattleEnt = require 'battleent'
 
 
 stageArgs:insert{
@@ -17,7 +22,7 @@ stageArgs:insert{
 	exitBorderDestPos = vec3(33, 7, 1),
 	voxelmapCullSideFlags = 0xff,	-- indoors
 	useSunlight = false,	-- applies to client
-	drawBackground = drawBackground_black,
+	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do
 		--[[ hmm... trying to speed up lighting...
 		local Lights = require 'numo9.lights'
@@ -71,6 +76,7 @@ stageArgs:insert{
 		end)
 		--]]
 
+		local stageIndexForName = require 'stages'.stageIndexForName
 		Entrance{
 			stage = stage,
 			standPos = vec3(26, 1, 0),
