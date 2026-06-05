@@ -184,10 +184,10 @@ end
 
 -- TODO game holds multipel stages? idk how should server setup work?
 -- then scene:start should be per-client ... i.e. use startClient more
---scene = require 'scene_1'			-- testing map, in Narshe atm
+scene = require 'scene_1'			-- testing map, in Narshe atm
 --scene = require 'scene_2'			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
 --scene = require 'scene_3'			-- WoB flat side outside Narshe
-scene = require 'scene_4'			-- my start at a Narshe Intro
+--scene = require 'scene_4'			-- my start at a Narshe Intro
 --scene = require 'scene_tutorial_house'
 --scene = require 'scene_generated'		-- my attempt to auto-generated the whole game
 scene?:start()

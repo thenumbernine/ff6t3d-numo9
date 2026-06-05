@@ -594,8 +594,6 @@ local paletteBlobNameForIndex = {
 	'Monsters #21',				-- 40
 
 	-- generated from scripts/build-all-stageargs.lua
-	-- ... should I start this count at #0 as well?
-	-- TODO until then these names are invalid and i'm just doing another 415 palettes off of "generated maps #0" like all other blobs
 	'generated maps #0',		-- 41
 	'generated maps #1',		-- 42
 	'generated maps #2',		-- 43

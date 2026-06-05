@@ -35,16 +35,9 @@ local Voxel = ffi.typeof'Voxel'
 --[[
 ok so the airship palette will be useful
 but all the others ... hmm ...
-right now you can't use paletteOffset with voxelmap()
-because the offset is baked into the vtxs and that'd mean redoing the cache every time it changes
-maybe i'll do that
-or maybe i'll make paletteOffset a uniform like maybe i shouldve stuck with
-(i made it a vertex so i could save a few ms when rendering thousands of sprites that all had dif paletteOffsets)
-either way, now i gotta make a palette blob per voxelmap
-find that code in scripts/build-all-prelim-voxelmaps.lua
 --]]
 --------------------------  palettes --------------------------
---[==[
+-- [==[
 print()
 print'-- paletteBlobNameForIndex entries:'
 print()
