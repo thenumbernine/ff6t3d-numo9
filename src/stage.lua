@@ -13,6 +13,7 @@ local Player = require 'player'
 local Monster = require 'monster'
 local dirForIndex = require 'util'.dirForIndex
 local colors = require 'util'.colors
+local monsterStast = require 'monsterstats'
 
 
 local Particle = class()

@@ -8,6 +8,10 @@ local Battle = require 'battle'
 local Client = require 'client'
 local dirForIndex = require 'util'.dirForIndex
 local fork = require 'util'.fork
+local hpOnLevelUp = require 'charstats'.hpOnLevelUp
+local mpOnLevelUp = require 'charstats'.mpOnLevelUp
+local expForLevelUp = require 'charstats'.expForLevelUp
+local Skill = require 'skill'
 
 
 local setUnion = |a,b| do

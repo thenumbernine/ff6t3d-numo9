@@ -2190,6 +2190,7 @@ Client.render = |:|do
 						| (((peek(formAddr + 0xe) >> j) & 1) << 8)
 					if monsterIndex == 0x1ff then
 					else
+						local monsterStast = require 'monsterstats'
 						local name = monsterStats[monsterIndex+1]?.name
 						if name then
 							s ..= sep..tostring(name)

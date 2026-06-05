@@ -1,9 +1,11 @@
--- require these in-order for their setup ... right?
--- generated, requires dbgen:
+-- require these at least once for their initial setup.
+require 'jobs'					-- first?
 require 'charstats'				-- needs to go before items, because items uses job list for flags
 require 'items'					-- bottom of items will map charBaselineStats.equip* to items
+require 'spells'				-- goes before skills
 require 'skills'				-- bottom of skills will map jobs.skills to skills[] and map item.cast*  to spells[]
 require 'monsterstats'			-- needs to go after items and skills
+require 'autotile'				-- setup FC API autotile
 
 local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
@@ -11,8 +13,6 @@ local getAspectRatio = require 'numo9.screen'.getAspectRatio
 local threads = require 'util'.threads
 local fork = require 'util'.fork
 
--- setup FC API autotile
-require 'autotile'
 
 
 -- verify this works:
@@ -1209,6 +1209,39 @@ require 'stageargs_tutorial_house'(stageArgs)
 			}
 		end,
 	}
+
+	-- TODO where to put this ...
+	-- accepts randomBattleIndex, 0-0xff
+	-- returns list of monsterStats
+	local monsterStats = require 'monsterstats'
+	local getMonsterRandomBattle = |randomBattleIndex|do
+		-- odds of each are 5:5:5:1
+		local groupIndex = math.floor(math.random(0,15) / 5)
+		local formationEntry = peekw(monsterRandomBattleAddr + (randomBattleIndex << 3) + (groupIndex << 1))
+		local formationIndex = 0x7fff & formationEntry
+		local chooseFromNextFour = 0 ~= 0x8000 & formationEntry
+		-- TODO don't use names, use indexes
+		local stats = table()
+		if formationIndex >= numMonsterBattleFormations then
+	print'formationIndex is OOB'
+		else
+			-- TODO what if OOB?
+			local addr = monsterBattleFormationAddr + 0xf * formationIndex
+			-- now pick monster info out of the formation_t ...
+			for k=0,5 do
+				local active = 0 ~= peek(addr + 1) & (1 << k)
+				if active then
+					local monsterIndex = peek(addr + 2 + k)
+						| (((peek(addr + 0xe) >> k) & 1) << 8)
+					local s = monsterStats[1+monsterIndex]
+					stats:insert(s)
+				end
+			end
+		end
+		return stats
+	end
+
+
 
 	stageArgs:insert{
 		name = "Narshe North Caves - Intro",

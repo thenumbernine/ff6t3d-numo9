@@ -11,6 +11,7 @@ local buildTableFromField = require 'dbgen'.buildTableFromField
 local buildAttributes = require 'dbgen'.buildAttributes
 local buildRangeFromTargetting = require 'dbgen'.buildRangeFromTargetting
 local getItem = require 'dbgen'.getItem
+-- items goes after charstats...
 local charBaselineStats = require 'charstats'.charBaselineStats
 
 
