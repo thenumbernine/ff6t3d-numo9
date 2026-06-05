@@ -140,8 +140,9 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	-- TODO based on tiles
 	print('', 'sheet = sheetBlobIndexForName!["generated maps #'..mapIndex..'"],')
 	-- TODO based on palette
-	print('', 'palette = paletteBlobIndexForName!["generated maps #0"] + ('..mapInfo.map.palette..' >> 4),')
-	print('', 'paletteOffset = ('..mapInfo.map.palette..' & 0xf) << 4,')
+	local paletteIndex = bit.lshift(mapInfo.map.palette, 7)	-- map palettes are 16 x 8 x 48 ... each map palette index is 16x8=128 rgba entries
+	print('', 'palette = paletteBlobIndexForName!["generated maps #0"] + ('..('0x%x'):format(paletteIndex)..' >> 8),')
+	print('', 'paletteOffset = '..('0x%x'):format(paletteIndex)..' & 0xff,')
 	--[[
 exit border will turn into parent map
 	exitBorderDestStageIndex = "Narshe",
