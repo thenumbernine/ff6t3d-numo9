@@ -11,6 +11,7 @@ local View = require 'view'
 local Stage = require 'stage'
 local Army = require 'army'
 local BattleEnt = require 'battleent'
+local items = require 'items'
 
 
 stageArgs:insert{

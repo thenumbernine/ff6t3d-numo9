@@ -65,7 +65,7 @@ local createJumpSkill = |name, numJumps, area| do
 		performSkill = |:, args| do
 			-- show jump anim
 			-- flag the ent as removed-from-battle (i.e. invincible and invisible)
-			args.ent:setAttribute(attributeClasses.Jumping)
+			args.ent:setAttribute'Jumping'
 			args.ent.chargeSkillTime = 5000
 			args.ent.chargeSkill = ||do
 				-- TODO where is calcRangeTiles?
@@ -80,7 +80,7 @@ local createJumpSkill = |name, numJumps, area| do
 				end
 
 				-- land back where we were standing
-				args.ent:removeAttribute(attributeClasses.Jumping)
+				args.ent:removeAttribute'Jumping'
 			end
 		end,
 	}
@@ -188,15 +188,15 @@ local skills = table{
 		name='Morph',
 		type='active',
 		getName = |:, args|
-			args.ent:hasAttribute(attributeClasses.Morph)
+			args.ent:hasAttribute'Morph'
 			and 'Revert'
 			or self.name
 		,
 		performSkill = |:, args| do
-			if args.ent:hasAttribute(attributeClasses.Morph) then
-				args.ent:removeAttribute(attributeClasses.Morph)
+			if args.ent:hasAttribute'Morph' then
+				args.ent:removeAttribute'Morph'
 			else
-				args.ent:setAttribute(attributeClasses.Morph)
+				args.ent:setAttribute'Morph'
 			end
 		end,
 	},
@@ -263,7 +263,7 @@ local skills = table{
 		-- make sure the horz range here lines up with the horz range in Attributes.Runic
 		getTargetArea = |:, args| {2,99},
 		performSkill = |:, args| do
-			args.ent:setAttribute(attributeClasses.Runic)
+			args.ent:setAttribute'Runic'
 		end,
 	},
 	{

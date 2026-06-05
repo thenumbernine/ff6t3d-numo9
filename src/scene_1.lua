@@ -2,13 +2,14 @@ local range = require 'ext.range'
 local vec3 = require 'vec.vec3'
 local Player = require 'player'
 local Treasure = require 'treasure'
-local jobs = require 'jobs'
 local Monster = require 'monster'
 local monsterStats = require 'monsterstats'
-local loadStage = require 'stages'.loadStage
-local stageIndexForName = require 'stages'.stageIndexForName
 local Army = require 'army'
 local BattleEnt = require 'battleent'
+local charBaselineStats = require 'charstats'.charBaselineStats
+local expForLevelUp = require 'charstats'.expForLevelUp
+local items = require 'items'
+local jobs = require 'jobs'
 
 
 local scene_1 = {}
@@ -20,7 +21,8 @@ local findPos = |canStands| do
 	local stage = scene_1!.stage
 	for try=1,100 do
 		local x,y,z = canStands:pickRandom():unpack()
-		if #stage:entsAtPos(x,y,z) == 0 then
+		local entsAtPos = stage:entsAtPos(x,y,z)
+		if #entsAtPos == 0 then
 			return vec3(x,y,z)
 		end
 	end
@@ -58,6 +60,8 @@ end
 
 scene_1.start = |:| do
 	-- set the global here
+	local loadStage = require 'stages'.loadStage
+	local stageIndexForName = require 'stages'.stageIndexForName
 
 	-- TODO instead of a global, have main collect stages , create and destroy as clients request them.
 
@@ -69,7 +73,8 @@ scene_1.start = |:| do
 	self.stage = loadStage(stageIndexForName!["Narshe"])
 	--self.stage = loadStage(stageIndexForName!["World of Balance Cube Side 1"])
 
-	self.stage.drawBackground = drawBackground_sky
+	local Stage = require 'stage'
+	self.stage.drawBackground = Stage.drawBackground_sky
 
 	-- this is for rnadom monster generation ... hmm ...
 	-- ...

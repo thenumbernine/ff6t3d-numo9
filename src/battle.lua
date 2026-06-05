@@ -5,14 +5,20 @@ local box3 = require 'vec.box3'
 local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
 local Lights = require 'numo9.lights'
-local battleAnimSets = require 'battleanimsets'
 local defs = require 'defs'
-local calc = require 'calc'
+local dt = require 'util'.dt
 local fork = require 'util'.fork
 local sleep = require 'util'.sleep
 local join = require 'util'.join
 local BattleEnt = require 'battleent'	-- only for statFields, skillFields, equipFields ... maybe move to util or dbgen?
 local Window = require 'window'
+local calc = require 'calc'
+local skills = require 'skills'
+
+-- hmm spells[] is only for finding the index of a spell and then finding the equivalent battleAnimSets ...
+-- ... so ... just do the mapping beforehand, and make it a spells[] memeber?
+local battleAnimSets = require 'battleanimsets'
+local spells = require 'spells'
 
 
 -- singleton

@@ -10,6 +10,7 @@ local stageIndexForName = require 'stages'.stageIndexForName
 local BattleEnt = require 'battleent'
 local Army = require 'army'
 local Window = require 'window'
+local charBaselineStats = require 'charstats'.charBaselineStats
 
 
 local client		-- welp the game was only ever one player at a time so ...

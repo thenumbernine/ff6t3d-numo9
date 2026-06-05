@@ -14,6 +14,7 @@ local Item = require 'item'
 local Job = require 'job'
 local anims = require 'anims'
 local skills = require 'skills'
+local attributeClasses = require 'attributes'
 
 
 local setUnion = |a,b| do

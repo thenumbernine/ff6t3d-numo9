@@ -2,7 +2,6 @@
 local Audio = require 'audio'
 local AudioBuffer = require 'audio.buffer'
 local AudioSource = require 'audio.source'
-local spells = require 'mod.ff6.db.spelldb'
 local threads = require 'threads'
 
 -- TODO move to client
@@ -14,6 +13,7 @@ local attackSound = AudioSource()
 local class = require 'ext.class'
 local threads = require 'util'.threads
 local colors = require 'util'.colors
+local spells = require 'spells'
 
 
 --singleton of damage calculations

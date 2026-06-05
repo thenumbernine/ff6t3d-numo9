@@ -12,6 +12,7 @@ local Army = require 'army'
 local Battle = require 'battle'
 local Player = require 'player'
 local Monster = require 'monster'
+local dt = require 'util'.dt
 local dirForIndex = require 'util'.dirForIndex
 local colors = require 'util'.colors
 local monsterStats = require 'monsterstats'

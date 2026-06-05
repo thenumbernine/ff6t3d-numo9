@@ -22,6 +22,8 @@ local matpop = require 'numo9.matstack'.pop
 local applyNamedFields = require 'util'.applyNamedFields
 local calc = require 'calc'
 local elements = require 'dbgen'.elements
+local equipFields = require 'util'.equipFields
+local skills = require 'skills'	-- skills and attributes are circular so ...
 
 
 local Attribute = class()
@@ -749,7 +751,6 @@ local attributeClasses = table{
 }:mapi(|desc| Attribute:subclass(desc))
 	:setmetatable(nil)
 
-local equipFields = require 'util'.equipFields
 for i,field in ipairs(equipFields) do
 	local attribute = Attribute:subclass{
 		name = 'Disable '..field:sub(6),

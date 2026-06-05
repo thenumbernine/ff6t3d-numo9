@@ -2,10 +2,12 @@
 return |Client|do
 
 local vec3 = require 'vec.vec3'
-local jobs = require 'jobs'
 local getItem = require 'dbgen'.getItem
 local Army = require 'army'
 local BattleEnt = require 'battleent'
+local items = require 'items'
+local jobs = require 'jobs'
+local skills = require 'skills'
 
 --[[
 what to save?

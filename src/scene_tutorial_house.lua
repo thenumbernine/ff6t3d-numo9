@@ -1,7 +1,9 @@
 local vec3 = require 'vec.vec3'
-local jobs = require 'jobs'
+local BattleEnt = require 'battleent'
 local loadStage = require 'stages'.loadStage
 local stageIndexForName = require 'stages'.stageIndexForName
+local jobs = require 'jobs'
+local charBaselineStats = require 'charstats'.charBaselineStats
 
 
 local scene_tutorial_house = {}

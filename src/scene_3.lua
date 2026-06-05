@@ -1,10 +1,12 @@
 local vec3 = require 'vec.vec3'
 local Player = require 'player'
-local jobs = require 'jobs'
-local loadStage = require 'stages'.loadStage
 local stageIndexForName = require 'stages'.stageIndexForName
 local Army = require 'army'
 local BattleEnt = require 'battleent'
+local jobs = require 'jobs'
+local items = require 'items'
+local charBaselineStats = require 'charstats'.charBaselineStats
+local expForLevelUp = require 'charstats'.expForLevelUp
 
 
 local scene_3 = {}
@@ -36,6 +38,7 @@ local makeGoodNPC = |stage, standPos|do
 end
 
 scene_3.start = |:| do
+	local loadStage = require 'stages'.loadStage
 	self.stage = loadStage(stageIndexForName!["World of Balance Cube Side 1"])
 
 	-- daytime lighting

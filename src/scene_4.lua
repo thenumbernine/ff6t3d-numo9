@@ -4,11 +4,12 @@ local fork = require 'util'.fork
 local sleep = require 'util'.sleep
 local join = require 'util'.join
 local Player = require 'player'
-local jobs = require 'jobs'
 local loadStage = require 'stages'.loadStage
 local stageIndexForName = require 'stages'.stageIndexForName
 local Army = require 'army'
 local BattleEnt = require 'battleent'
+local jobs = require 'jobs'
+local charBaselineStats = require 'charstats'.charBaselineStats
 
 
 local scene_4 = {}

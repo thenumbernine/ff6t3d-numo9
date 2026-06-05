@@ -8,6 +8,7 @@ local Player = require 'player'
 local jobs = require 'jobs'
 local View = require 'view'
 local Threads = require 'ext.threads'
+local dt = require 'util'.dt
 local threads = require 'util'.threads
 local fork = require 'util'.fork
 local join = require 'util'.join
@@ -19,6 +20,7 @@ local anims = require 'anims'
 local Battle = require 'battle'	-- for Battle.battles
 local Window = require 'window'
 local Army = require 'army'
+local skills = require 'skills'
 
 -- I'm writing and reading .size and .bbox to this between main.lua and window.lua ...
 local UI = require 'ui'
