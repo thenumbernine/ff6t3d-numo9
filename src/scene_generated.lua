@@ -746,7 +746,7 @@ local scene_generated = {}
 
 scene_generated.startClient = |:, client_|do
 	client = client_
-	-- [=[ do things through the generated game script
+	--[=[ do things through the generated game script
 	-- to do this, make sure the 0-15 characters are first generated
 	-- even if they aren't put in any stage
 	-- but they need a stage
@@ -773,7 +773,7 @@ scene_generated.startClient = |:, client_|do
 	GameStart()
 	--]=]
 
-	--[=[ my engine's stuff that works but doesnt follow the game script perfectly so ....
+	-- [=[ my engine's stuff that works but doesnt follow the game script perfectly so ....
 
 	local jobs = require 'jobs'
 
