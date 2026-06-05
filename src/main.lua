@@ -119,13 +119,14 @@ onconnect=|connID|do
 	end)
 end
 
+local UI = require 'ui'
+
 --[[
 client vs server separation:
 draw() is run serverside, per-connection.
 --]]
 -- FC API:
 draw=|connID, ...|do
-
 	-- resize ui
 	-- fun fact, server handles rendering and streams down commands to render
 	-- so the ui needs update once here

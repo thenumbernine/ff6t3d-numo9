@@ -1,0 +1,218 @@
+local class = require 'ext.class'
+local vec2 = require 'vec.vec2'
+local box2 = require 'vec.box2'
+
+local WindowLine = class()
+
+WindowLine.text = ''
+WindowLine.init = |:,args|do
+	if type(args) == 'string' then args = {text = args} end
+	self.text = args.text
+	self.cantSelect = args.cantSelect		-- true <-> cursor skips this line
+	self.onMove = args.onMove				-- callback <-> on up/down, call this
+	self.onDraw = args.onDraw				-- callback ....
+	self.onSelect = args.onSelect			-- callback <-> on pressing 'a' on this line
+	self.disabled = args.disabled			-- callback <-> if 'true', shows grey and can't 'a' on this line (but still can select hmm....)
+--trace('WindowLine', self.text, self.cantSelect, self.onSelect, self.disabled)
+end
+
+local Window = class()
+
+Window.canCancel = true	-- override with args canCancel=false
+
+--[[
+args:
+	lines = lines to show.
+		lines[i] = string for text, or args for WindowLine ctor above.
+		TODO just use [i] for the lines
+	a lot more, eventually all fields
+--]]
+Window.init = |:,args|do
+	args ??= {}
+
+	self.client = args!.client
+	self.client.winstack:insert(self)
+
+	-- if the caller gave us a client, store the army ...
+	-- TODO ArmyWindow does this for a dif army, so don't do this.
+	self.army = self.client?.army
+	-- if the caller wants us to hold it ...
+	self.ent = args.ent
+
+	self.fixed = args.fixed
+	self.currentLine = args.currentLine or 1
+	self.firstLine = 1	-- for scrolling
+	self.pos = args.pos
+		and args.pos:clone()
+		or (vec2() + (1 + #self.client.winstack))
+	self.size = (args.size or vec2(1,1)):clone()
+	self.canCancel = args.canCancel
+	self.update = args.update
+	self.draw = args.draw
+	self.draw3D = args.draw3D
+	self.ok = args.ok
+	self.cancel = args.cancel
+	self.transparent = args.transparent
+	self.hidden = args.hidden
+	self.noInteraction = args.noInteraction	-- hides >, disables arrow input
+	self.hideCursor = args.hideCursor		-- hides > only
+	self:refreshBorder()
+	self:setLines(args.lines or {})
+
+	-- start off any line:onMove()
+	self:moveCursor(0)
+end
+
+Window.setPos = |:,pos|do
+	self.pos:set(assert(pos))
+	self:refreshBorder()
+end
+
+Window.refreshBorder = |:|do
+	self.border = box2(self.pos, self.pos + self.size - 1)
+end
+
+Window.setLines = |:,lines|do
+--trace('setLines', table.unpack(lines))
+	self.lines = table.map(lines, |line|((WindowLine(line))))
+	self.textWidth = 0
+	self.selectableLines = table()
+	for index,line in ipairs(self.lines) do
+		self.textWidth = math.max(self.textWidth, #line.text)
+		line.row = index
+		if not line.cantSelect then
+			self.selectableLines:insert(line)
+		end
+	end
+	if not self.fixed then
+		self.size = (vec2(self.textWidth + 1, #self.lines) + 2):clamp(ui.bbox)
+		self:refreshBorder()
+	end
+end
+
+Window.update = |:|do
+	if self.hidden then return end
+	if self.noInteraction then return end
+
+	if self.client:btnp'up' then
+		self:moveCursor(-1)
+		return true
+	elseif self.client:btnp'down' then
+		self:moveCursor(1)
+		return true
+	elseif self.client:btnp'a' then
+		self:ok()
+		return true
+	elseif self.client:btnp'b' then
+		self:cancel()
+		return true
+	elseif self.client:btnp'x' then
+		self?:onMenu()
+		return true
+	end
+
+	-- if a menu option became disabled ... advance
+	local line = self.selectableLines[self.currentLine]
+	if line and line?:disabled() then
+		self:moveCursor(0)
+	end
+end
+
+Window.cancel = |:| do
+	if self.canCancel then
+		self:close()
+	end
+end
+
+Window.close = |:| do
+	self.closed = true
+	self.client.winstack:removeObject(self)
+end
+
+Window.moveCursor = |:,step|do
+	if #self.selectableLines == 0 then
+		self.currentLine = 1
+		return
+	end
+
+	local line
+	local startLine = self.currentLine
+	repeat
+		self.currentLine = (self.currentLine - 1 + step) % #self.selectableLines + 1
+		line = self.selectableLines[self.currentLine]
+
+		-- TODO hmm if a window is bigger than the screen, hmm
+		-- we will also need to setSize
+		-- and if we're setting size by lines and lines overflows window,
+		--  we should position the window up ....
+		local visibleLines = ui.size.y - self.pos.y - 2
+
+		local row = line.row
+		if row < self.firstLine then
+			self.firstLine = row
+		elseif row > self.firstLine + visibleLines then
+			self.firstLine = math.max(1, row - visibleLines)
+		end
+
+		-- if we got a moveCursor(0) to refresh disabled, then cycle fwd if it's disabled:
+		if step == 0 then step = 1 end
+	until not line?:disabled()
+	or self.currentLine == startLine
+
+	line.onMove?()
+end
+
+Window.ok = |:|do
+	if #self.selectableLines > 0 then
+		self.currentLine = (self.currentLine - 1) % #self.selectableLines + 1
+		local line = self.selectableLines[self.currentLine]
+		if not line.disabled?() then
+			line.onSelect?(self)
+		end
+	end
+end
+
+Window.draw = |:|do
+	if self.hidden then return end
+	if self.transparent then
+		blend(0)	-- add
+		--blend(1)	-- avg
+	end
+	ui:drawWindow(self.border)
+	local box = box2(self.border.min+1, self.border.max-1)
+	local cursor = box.min - 1
+	-- TODO some (more) and (less) display
+	local i = math.max(1, self.firstLine)
+	while
+	--cursor.y < self.border.max.y and
+	i <= #self.lines
+	do
+		local line = self.lines[i]
+		local disabled
+		if line.disabled then
+			disabled = line:disabled()
+		end
+		local lhs
+		local sel = line == self.selectableLines[self.currentLine]
+		if not (self.noInteraction or self.hideCursor) and sel then
+			text('>', cursor.x * 8, cursor.y * 8, colors.white, colors.clear)
+		end
+		local x, y = (cursor.x + 1) * 8, cursor.y * 8
+		text(line.text, x, y, disabled and colors.grey or colors.white, colors.clear)
+		line?:onDraw(x,y, sel)
+		cursor.y += 1
+		i += 1
+	end
+	if self.transparent then
+		blend(-1)
+	end
+end
+
+Window.doModal = |:| do	-- :run() or nah?
+	-- modal wait for close
+	while not self.closed do
+		yield()
+	end
+end
+
+return WindowLine
