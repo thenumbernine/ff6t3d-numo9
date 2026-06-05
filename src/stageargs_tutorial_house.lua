@@ -1,10 +1,12 @@
 return |stageArgs|do
 
 local vec3 = require 'vec.vec3'
+local jobs = require 'jobs'
+local anims = require 'anims'
 local Player = require 'player'
 local Treasure = require 'treasure'
-local jobs = require 'jobs'
 local View = require 'view'
+
 
 stageArgs:insert{
 	name = "Narshe Tutorial House",

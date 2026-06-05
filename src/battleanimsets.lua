@@ -1,3 +1,4 @@
+local class = require 'ext.class'
 local range = require 'ext.range'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName

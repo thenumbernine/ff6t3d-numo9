@@ -14,8 +14,11 @@ local join = require 'util'.join
 local colors = require 'util'.colors
 local dirIndexForName = require 'util'.dirIndexForName
 local dirForIndex = require 'util'.dirForIndex
+local animGetFrame = require 'anim'.animGetFrame
+local anims = require 'anims'
 local Battle = require 'battle'	-- for Battle.battles
 local Window = require 'window'
+
 
 -- global for console's sake but  meh
 useCullFace = true

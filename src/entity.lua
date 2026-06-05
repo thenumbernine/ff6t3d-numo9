@@ -7,10 +7,13 @@ local modelMatrixIndex = require 'numo9.matstack'.modelMatrixIndex
 local viewMatrixIndex = require 'numo9.matstack'.viewMatrixIndex
 local projMatrixIndex = require 'numo9.matstack'.projMatrixIndex
 local Lights = require 'numo9.lights'
+local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local defs = require 'defs'
 local dirIndexForName = require 'util'.dirIndexForName
 local dirForIndex = require 'util'.dirForIndex
 local colors = require 'util'.colors
+local animGetFrame = require 'anim'.animGetFrame
+local anims = require 'anims'
 local Battle = require 'battle'	-- for Battle.battles
 
 

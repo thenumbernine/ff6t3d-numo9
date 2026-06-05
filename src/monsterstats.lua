@@ -1,8 +1,15 @@
 local range = require 'ext.range'
+local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
+local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
+local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local applyNamedFields = require 'util'.applyNamedFields
 local elementSection = require 'dbgen'.elementSection
 local makeUniqueNameList = require 'dbgen'.makeUniqueNameList
 local buildAttributes = require 'dbgen'.buildAttributes
+-- make sure getItem and getSpell are defined
+local items = require 'items'
+local spells = require 'spells'
+-- this goes after items and spells so that they will define this function...
 local getItem = require 'dbgen'.getItem
 local getSpell = require 'dbgen'.getSpell
 

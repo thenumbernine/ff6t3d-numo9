@@ -1,12 +1,9 @@
-local _ENV = setmetatable({}, {__index=_G})
-setfenv(1, _ENV)
-
-ifNot0 = |x| x ~= 0 and x or nil
-ifLessThan255 = |x| x < 255 and x or nil
+local ifNot0 = |x| x ~= 0 and x or nil
+local ifLessThan255 = |x| x < 255 and x or nil
 
 -- mod/ff6/dbgen/text.lua:
 
-gameToAsciiChar = {
+local gameToAsciiChar = {
 'A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P',
 'Q','R','S','T','U','V','W','X','Y','Z','a','b','c','d','e','f',
 'g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v',
@@ -22,7 +19,7 @@ nil,nil,nil,nil,nil,nil,nil,nil,nil,'{','}',' ',' ',' ',' ',nil};
 188,189,190,191,192,193,194,195,196,'{','}',' ',' ',' ',' ',nil};
 --]]
 
-gameToAsciiStr = |s|do
+local gameToAsciiStr = |s|do
 	return (s:gsub('.', |x| do
 		x = x:byte()
 		if x < 0x80 then return '' end
@@ -36,7 +33,7 @@ end
 
 -- TODO are these somewhere else? main.lua? common.lua?
 
-makeFlagSection = |flags| do
+local makeFlagSection = |flags| do
 	return |x|do
 		local set = {}
 		for i=1,#flags do
@@ -48,7 +45,7 @@ makeFlagSection = |flags| do
 	end
 end
 
-elements = table{
+local elements = table{
 	'fire',
 	'ice',
 	'thunder',
@@ -59,7 +56,7 @@ elements = table{
 	'water',
 }
 
-attributes = {
+local attributes = {
 	'Dark',
 	'Zombie',
 	'Poison',
@@ -99,10 +96,10 @@ attributes = {
 
 
 
-elementSection = makeFlagSection(elements)
-attributeSection = makeFlagSection(attributes)
+local elementSection = makeFlagSection(elements)
+local attributeSection = makeFlagSection(attributes)
 
-makeUniqueName = |name, names| do
+local makeUniqueName = |name, names| do
 	local check
 	for ch=1,100 do
 		check = name
@@ -124,7 +121,7 @@ makeUniqueName = |name, names| do
 end
 
 -- index is 1-based
-getNameFromRanges = |index, ranges| do
+local getNameFromRanges = |index, ranges| do
 	for _,range in ipairs(ranges) do
 		local rangeStartIndex = (range.indexOffset or 0) + 1
 		if index >= rangeStartIndex
@@ -137,7 +134,7 @@ getNameFromRanges = |index, ranges| do
 end
 
 
-makeUniqueNameList = |num, ranges| do
+local makeUniqueNameList = |num, ranges| do
 	local list = {}
 	for i=1,num do
 		list[i] = makeUniqueName(
@@ -147,7 +144,7 @@ makeUniqueNameList = |num, ranges| do
 	return list
 end
 
-targettingSection = |x| do
+local targettingSection = |x| do
 	local t = table()
 	if 1 == 1 & x then t:insert'chooseTarget' end
 	if 2 == 2 & x then t:insert'cantChangeParty' end
@@ -165,7 +162,7 @@ end
 
 -- mod/ff6/dbgen/database.lua
 
-valueForData = |addr, byteOffset, byteSize, bitOffset, bitSize| do
+local valueForData = |addr, byteOffset, byteSize, bitOffset, bitSize| do
 	if not byteSize then byteSize = 1 end
 	local value = 0
 	for j=byteSize,1,-1 do
@@ -179,7 +176,7 @@ end
 
 
 -- returns f1=true, f2=true, ...
-buildFlagsFromField = |addr, len, flags, flagStart, flagEnd| do
+local buildFlagsFromField = |addr, len, flags, flagStart, flagEnd| do
 	local s = {}
 	local flagIndex = flagStart or 1
 	for xpos=0,len-1 do
@@ -200,7 +197,7 @@ buildFlagsFromField = |addr, len, flags, flagStart, flagEnd| do
 end
 
 -- returns {f1, f2, ...}
-buildTableFromField = |addr, len, flags, flagStart, flagEnd| do
+local buildTableFromField = |addr, len, flags, flagStart, flagEnd| do
 	local s = table()
 	local flagIndex = flagStart or 1
 	for xpos=0,len-1 do
@@ -220,7 +217,7 @@ buildTableFromField = |addr, len, flags, flagStart, flagEnd| do
 	return next(s) and s or nil
 end
 
-buildAttributes = |fieldname, addr, len, flagStart, flagEnd| do
+local buildAttributes = |fieldname, addr, len, flagStart, flagEnd| do
 	local t = buildTableFromField(addr, len, attributes, flagStart, flagEnd)
 
 	local s = {}
@@ -267,7 +264,7 @@ buildAttributes = |fieldname, addr, len, flagStart, flagEnd| do
 	return next(s) and s or nil
 end
 
-buildRangeFromTargetting = |addr| do
+local buildRangeFromTargetting = |addr| do
 	local range = {5,99}
 	local area = {0,0}
 	local choose = valueForData(addr, 0, 1, 0, 1) ~= 0
@@ -315,16 +312,23 @@ end
 
 -- just used with dbgen
 
-getItem = |index|do
-	local items = require 'items'
-	if index == 0xff then return end
-	return items![index+1]
-end
-
-getSpell = |index| do
-	if index == 0xff then return end
-	return spells![index+1]
-end
-
-setmetatable(_ENV, nil)
-return _ENV
+return {
+	ifNot0 = ifNot0,
+	ifLessThan255 = ifLessThan255,
+	gameToAsciiChar = gameToAsciiChar,
+	gameToAsciiStr = gameToAsciiStr,
+	makeFlagSection = makeFlagSection,
+	elements = elements,
+	attributes = attributes,
+	elementSection = elementSection,
+	attributeSection = attributeSection,
+	makeUniqueName = makeUniqueName,
+	getNameFromRanges = getNameFromRanges,
+	makeUniqueNameList = makeUniqueNameList,
+	targettingSection = targettingSection,
+	valueForData = valueForData,
+	buildFlagsFromField = buildFlagsFromField,
+	buildTableFromField = buildTableFromField,
+	buildAttributes = buildAttributes,
+	buildRangeFromTargetting = buildRangeFromTargetting,
+}

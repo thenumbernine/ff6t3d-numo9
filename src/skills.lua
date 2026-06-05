@@ -1,13 +1,13 @@
 local range = require 'ext.range'
-local class = require 'ext.class'
 local applyNamedFields = require 'util'.applyNamedFields
 local calc = require 'calc'
-local getSpell = require 'dbgen'.getSpell
 local Skill = require 'skill'
 -- skills goes after jobs and items and spells...
 local jobs = require 'jobs'
 local items = require 'items'
 local spells = require 'spells'
+-- spells defines dbgen.getSpell, so require after ...
+local getSpell = require 'dbgen'.getSpell
 
 
 

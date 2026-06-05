@@ -1,38 +1,35 @@
-local _ENV = setmetatable({}, {__index=_G})
-setfenv(1, _ENV)
-
 local vec3 = require 'vec.vec3'
 
-dt = 1/60
+local dt = 1/60
 
-applyNamedFields = |t| do
+local applyNamedFields = |t| do
 	for _,x in ipairs(t) do
 		t[x!.name] = x
 	end
 end
 
 
-dirNameForIndex = table{
+local dirNameForIndex = table{
 	[0] = 'right',
 	'up',
 	'left',
 	'down',
 }
 
-dirIndexForName = dirNameForIndex:map(|name,dirIndex| (dirIndex,name))
+local dirIndexForName = dirNameForIndex:map(|name,dirIndex| (dirIndex,name))
 
-dirForName = {
+local dirForName = {
 	right = vec3(1,0,0),
 	up = vec3(0,1,0),
 	left = vec3(-1,0,0),
 	down = vec3(0,-1,0),
 }
 
-dirForIndex = dirNameForIndex:map(|name,dirIndex| (dirForName[name], dirIndex))
+local dirForIndex = dirNameForIndex:map(|name,dirIndex| (dirForName[name], dirIndex))
 
 
 -- this used to be BattleEnt, but is read by Attribute, so I want to prevent circular dependency
-equipFields = table{
+local equipFields = table{
 	'equipLHand',
 	'equipRHand',
 	'equipHead',
@@ -44,15 +41,15 @@ equipFields = table{
 
 
 local Threads = require 'ext.threads'
-threads = Threads()
-fork = |...| threads:add(...)
+local threads = Threads()
+local fork = |...| threads:add(...)
 
-sleep = |dt| do
+local sleep = |dt| do
 	local endTime = time() + dt
 	repeat yield() until time() >= endTime
 end
 
-join = |...| do
+local join = |...| do
 	local threads = setmetatable({...}, table)
 	while #threads > 0 do
 		for i=#threads,1,-1 do
@@ -67,7 +64,7 @@ join = |...| do
 end
 
 
-colors = {
+local colors = {
 	clear = 0,
 	black = 1,
 	white = 0xe8,
@@ -86,5 +83,17 @@ colors.healsMP = colors.lightBlue
 colors.damageHP = colors.white
 colors.damageMP = colors.lightPurple
 
-setmetatable(_ENV, nil)
-return _ENV
+return {
+	dt = dt,
+	applyNamedFields = applyNamedFields,
+	dirNameForIndex = dirNameForIndex,
+	dirIndexForName = dirIndexForName,
+	dirForName = dirForName,
+	dirForIndex = dirForIndex,
+	equipFields = equipFields,
+	threads = threads,
+	fork = fork,
+	sleep = sleep,
+	join = join,
+	colors = colors,
+}

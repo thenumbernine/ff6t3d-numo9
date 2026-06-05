@@ -6,9 +6,10 @@ Or should I just dice roll all stats?
 local range = require 'ext.range'
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
+local gameToAsciiStr = require 'dbgen'.gameToAsciiStr
 local makeUniqueNameList = require 'dbgen'.makeUniqueNameList
 local applyNamedFields = require 'util'.applyNamedFields
-local gameToAsciiStr = require 'util'.gameToAsciiStr
+local equipFields = require 'util'.equipFields
 local jobs = require 'jobs'
 
 
@@ -223,7 +224,7 @@ for _,stats in ipairs(charBaselineStats) do
 	-- that gets passed through ctor now via args.skillsUnlocked[] or args.jobInfo[]
 	stats.skills = nil
 	-- also idk about initial equipment so much
-	for _,field in ipairs(BattleEnt.equipFields) do
+	for _,field in ipairs(equipFields) do
 		stats[field] = nil
 	end
 	-- also start everyone at level ... 1?

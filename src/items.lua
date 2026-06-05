@@ -1,5 +1,6 @@
 local range = require 'ext.range'
 local applyNamedFields = require 'util'.applyNamedFields
+local equipFields = require 'util'.equipFields
 local ifNot0 = require 'dbgen'.ifNot0
 local makeFlagSection = require 'dbgen'.makeFlagSection
 local elements = require 'dbgen'.elements
@@ -10,7 +11,8 @@ local buildFlagsFromField = require 'dbgen'.buildFlagsFromField
 local buildTableFromField = require 'dbgen'.buildTableFromField
 local buildAttributes = require 'dbgen'.buildAttributes
 local buildRangeFromTargetting = require 'dbgen'.buildRangeFromTargetting
-local getItem = require 'dbgen'.getItem
+local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
+local Item = require 'item'
 -- items goes after charstats...
 local charBaselineStats = require 'charstats'.charBaselineStats
 
@@ -124,12 +126,6 @@ local esperCharModifier = {
 	{onLevelUp=|char| do char.magicPower += 1 end},
 	{onLevelUp=|char| do char.magicPower += 2 end},
 }
-
-
-
-
-local Item = class()
-Item.__lt=|a,b|((items:find(getmetatable(a)) or 0)<(items:find(getmetatable(b)) or 0))
 
 local items = range(0,numItems-1):mapi(|itemIndex| do
 	local itemStatAddr = itemStatBlobAddr + itemIndex * itemStatSize
@@ -467,8 +463,21 @@ end))
 
 applyNamedFields(items)
 
+-- here define Item.__lt so it can local scope reference items without a require circular dependency...
+Item.__lt=|a,b|do
+	return (items:find(getmetatable(a)) or 0) < (items:find(getmetatable(b)) or 0)
+end
+
+-- also this for scope's sake ...
+-- that means now I have to take special care with require order ...
+local getItem = |index|do
+	if index == 0xff then return end
+	return items![index+1]
+end
+require 'dbgen'.getItem = getItem
+
 for _,char in ipairs(charBaselineStats) do
-	for _,field in ipairs(BattleEnt.equipFields) do
+	for _,field in ipairs(equipFields) do
 		if char[field] then	-- equipEsper is missing
 			char[field] = getItem(char[field])
 		end

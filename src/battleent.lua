@@ -12,6 +12,9 @@ local hpOnLevelUp = require 'charstats'.hpOnLevelUp
 local mpOnLevelUp = require 'charstats'.mpOnLevelUp
 local expForLevelUp = require 'charstats'.expForLevelUp
 local Skill = require 'skill'
+local Item = require 'item'
+local Job = require 'job'
+local anims = require 'anims'
 
 
 local setUnion = |a,b| do
@@ -992,6 +995,7 @@ end
 
 
 -- TODO spill over 1/4 jp here, or the calling function?
+-- TODO this needs getJobLevelForTotalJP to be defined somewhere...
 BattleEnt.addJP = |:, deltaJP, job| do
 	assert(job)
 	assert(job.name)

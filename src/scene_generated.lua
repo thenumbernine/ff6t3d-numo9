@@ -1,9 +1,10 @@
 local vec3 = require 'vec.vec3'
-local Player = require 'player'
-local Entity = require 'entity'
 local fork = require 'util'.fork
 local sleep = require 'util'.sleep
 local join = require 'util'.join
+local Player = require 'player'
+local Entity = require 'entity'
+local anims = require 'anims'
 
 
 local client		-- welp the game was only ever one player at a time so ...

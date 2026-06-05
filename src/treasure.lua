@@ -1,5 +1,7 @@
-local Entity = require 'entity'
 local fork = require 'util'.fork
+local anims = require 'anims'
+local Entity = require 'entity'
+
 
 local Treasure = Entity:subclass()
 Treasure.name = 'Treasure'

@@ -1,4 +1,5 @@
 local range = require 'ext.range'
+local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local applyNamedFields = require 'util'.applyNamedFields
 local makeUniqueNameList = require 'dbgen'.makeUniqueNameList
 local ifLessThan255 = require 'dbgen'.ifLessThan255
@@ -89,5 +90,12 @@ end)
 :setmetatable(nil)
 
 applyNamedFields(spells)
+
+-- define here for scope's sake
+local getSpell = |index| do
+	if index == 0xff then return end
+	return spells![index+1]
+end
+require 'dbgen'.getSpell = getSpell
 
 return spells
