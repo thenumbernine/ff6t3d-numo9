@@ -242,7 +242,7 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 				end
 
 				srcent.standPos = vec3(srcent.posx, srcent.posy, srcent.posz)
-				srcent.onAct = recruitableOnAct
+				srcent.onAct = BattleEnt.recruitableOnAct
 				srcent.stage = stage
 				entForIndex[i-1] = BattleEnt(srcent)
 			end

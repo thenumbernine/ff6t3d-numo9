@@ -1039,5 +1039,4 @@ Stage.drawBackground_sky = |client, screenWidth, screenHeight| do
 	)
 end
 
-
 return Stage

@@ -1101,7 +1101,7 @@ BattleEnt.update = |:| do
 			local newStandPos = self.standPos + dirForIndex[newDir]
 			if self.stage:canStand(newStandPos:unpack())
 			-- and no solid ents at the position to block you
-			and self.stage:hasBlockingEntAtStandPos(self, newStandPos:unpack())
+			and not self.stage:hasBlockingEntAtStandPos(self, newStandPos:unpack())
 			then
 				if not self.walkThread then
 					self.walkThread = fork(||do
@@ -1315,7 +1315,8 @@ end
 
 
 -- helper function for onAct of a character in your party
-local recruitableOnAct = |ent, otherEnt, client| do
+-- static method
+BattleEnt.recruitableOnAct = |ent, otherEnt, client| do
 
 	-- if we're in our client's current-army's ents then do nothing, cuz we're following
 	-- otherwise, if we're a client, but in a dif army, then let him choose to steal us to the clients current army

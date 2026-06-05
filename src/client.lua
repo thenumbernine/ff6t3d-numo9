@@ -1538,7 +1538,8 @@ Client.update = |:|do
 	if self:btnp'a' then
 		ent.seq = nil
 		local standPos = ent.standPos + dirForIndex![ent.dirIndex]
-		for _,o in ipairs(stage:entsAtStandPos(standPos:unpack())) do
+		local entsAtPos = stage:entsAtStandPos(standPos:unpack())
+		for _,o in ipairs(entsAtPos) do
 			if o.say then
 				walking = false
 				fork(|| do
