@@ -15,7 +15,7 @@ local Monster = require 'monster'
 local dt = require 'util'.dt
 local dirForIndex = require 'util'.dirForIndex
 local colors = require 'util'.colors
-local monsterStats = require 'monsterstats'
+local monsterStats = require 'monsterstats'.monsterStats
 
 
 local Particle = class()
@@ -162,6 +162,11 @@ Stage.getBlock = |:, x, y, z| do
 		or tile == 0x250
 		or tile == 0x28e
 		or tile == 0x290
+		-- transparent billboard towns and castles
+		or tile == 0x344
+		or tile == 0x346
+		or tile == 0x384
+		or tile == 0x386
 		then
 			-- allow traversal into them so you can enter the stage
 			return 0xffffffff
@@ -1018,7 +1023,7 @@ end
 Stage.drawBackground_narsheIntro = |client, screenWidth, screenHeight| do
 	--cls(colors.black)
 	local pushPal = peek(ramaddr'paletteBlobIndex', magitechPalette)
-	poke(ramaddr'paletteBlobIndex', 26)
+	poke(ramaddr'paletteBlobIndex', paletteBlobIndexForName!['Narshe Cliff Background'])
 	spr(
 		sheetBlobIndexForName!['Narshe Cliff Background'] << 10,
 		0, -4,		-- x, y

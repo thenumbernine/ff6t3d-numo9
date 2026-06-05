@@ -15,6 +15,7 @@ local join = require 'util'.join
 local colors = require 'util'.colors
 local dirIndexForName = require 'util'.dirIndexForName
 local dirForIndex = require 'util'.dirForIndex
+local dirNameForIndex = require 'util'.dirNameForIndex
 local animGetFrame = require 'anim'.animGetFrame
 local anims = require 'anims'
 local Battle = require 'battle'	-- for Battle.battles
@@ -31,6 +32,8 @@ useCullFace = true
 
 local epsilon = 1e-7
 
+
+local BattleMoveWindow	-- defined later
 
 
 -- used a lot by the window system
@@ -870,7 +873,7 @@ Client.pickTile = |:, args| do
 end
 
 
-local BattleMoveWindow = TileWithOptionsWindow:subclass()
+BattleMoveWindow = TileWithOptionsWindow:subclass()
 BattleMoveWindow.getTiles = |:|do
 	local ent = self!.ent
 	--local searchRadius = 3	-- TODO bounding bbox?
@@ -1985,7 +1988,7 @@ local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
 						| (((peek(formAddr + 0xe) >> j) & 1) << 8)
 					if monsterIndex == 0x1ff then
 					else
-						local monsterStats = require 'monsterstats'
+						local monsterStats = require 'monsterstats'.monsterStats
 						local name = monsterStats[monsterIndex+1]?.name
 						if name then
 							s ..= sep..tostring(name)

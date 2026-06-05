@@ -40,6 +40,9 @@ scene_2.start = |:|do
 end
 
 scene_2.startClient = |:, client| do
+	-- give client background, voxel flags, etc
+	client:refreshStage(self.stage)
+
 	local player = BattleEnt{
 		stage = self.stage,
 		standPos = vec3(8, 4, 0),

@@ -5,6 +5,9 @@ local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
 local Stage = require 'stage'
 
+-- defined later
+local loadStage, unloadStage
+
 -- These are currently indexed by stage-index.
 -- Allocate them upon request and free them when all client-players have left
 -- TODO rename this to `scene` list, and replace 'scenes' with something about loading startup configurations or something
@@ -928,6 +931,7 @@ require 'stageargs_tutorial_house'(stageArgs)
 		turnDirIndex = 2,
 		voxelmapCullSideFlags = 0x20,	-- outdoors voxelmap = render all sides (except bottom)
 		useSunlight = true,
+		drawBackground = Stage.drawBackground_narsheIntro,
 	}
 	stageArgs:insert{
 		name = "Narshe - Intro",
@@ -1036,38 +1040,7 @@ require 'stageargs_tutorial_house'(stageArgs)
 		end,
 	}
 
-	-- TODO where to put this ...
-	-- accepts randomBattleIndex, 0-0xff
-	-- returns list of monsterStats
-	local monsterStats = require 'monsterstats'
-	local getMonsterRandomBattle = |randomBattleIndex|do
-		-- odds of each are 5:5:5:1
-		local groupIndex = math.floor(math.random(0,15) / 5)
-		local formationEntry = peekw(monsterRandomBattleAddr + (randomBattleIndex << 3) + (groupIndex << 1))
-		local formationIndex = 0x7fff & formationEntry
-		local chooseFromNextFour = 0 ~= 0x8000 & formationEntry
-		-- TODO don't use names, use indexes
-		local stats = table()
-		if formationIndex >= numMonsterBattleFormations then
-	print'formationIndex is OOB'
-		else
-			-- TODO what if OOB?
-			local addr = monsterBattleFormationAddr + 0xf * formationIndex
-			-- now pick monster info out of the formation_t ...
-			for k=0,5 do
-				local active = 0 ~= peek(addr + 1) & (1 << k)
-				if active then
-					local monsterIndex = peek(addr + 2 + k)
-						| (((peek(addr + 0xe) >> k) & 1) << 8)
-					local s = monsterStats[1+monsterIndex]
-					stats:insert(s)
-				end
-			end
-		end
-		return stats
-	end
-
-
+	local getMonsterRandomBattle = require 'monsterstats'.getMonsterRandomBattle
 
 	stageArgs:insert{
 		name = "Narshe North Caves - Intro",
@@ -1218,7 +1191,7 @@ end
 
 -- hmm, should loadStage be for server pre-client (as 'scene' has been designed so far?)
 -- but then we still want a separate 'onClientLoad' or whatever for assigning 'useSunlight' etc client properties ...
-local loadStage = |index|do
+loadStage = |index|do
 	local args = stageArgs![index]
 
 	-- already loaded
@@ -1236,7 +1209,7 @@ local loadStage = |index|do
 	stages[index] = stage
 	return stage
 end
-local unloadStage = |index|do
+unloadStage = |index|do
 	-- TODO don't do this if there are players active?
 	-- or dont have this function? and only auto-unload when no players are active?
 	stages[index] = nil
