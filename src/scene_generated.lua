@@ -102,6 +102,11 @@ local charSetName = |charIndex, nameIndex|do
 	characters![1+charIndex].name = charNames![1+nameIndex]
 end
 
+local giveGP = |gp|do
+	-- is it "give gp" or is it "set gp" ?
+	client.player.gold += gp
+end
+
 local partySetVisible = |partyIndex, visible|do
 end
 
@@ -173,25 +178,43 @@ end
 local objMove = |obj, ff6dir, dist| do
 	objSetDir(obj, ff6dir)
 	local v = dirForIndex[obj.dirIndex]
+	--[[ skipping pathfinding so ...
 	obj:walkTo((obj.standPos + v * dist):unpack())
+	--]]
+	-- [[
+	obj:walkAlongPath(
+		range(0,dist):mapi(
+			|i| obj.standPos + v * i
+		)
+	)
+	--]]
 end
 
 local diags = {
 	[0] = vec3(1, 1, 0),	-- up 1 right 1
-	vec3(1, -1, 0),		-- down 1 right 1
+	vec3(1, -1, 0),			-- down 1 right 1
 	vec3(-1, -1, 0),		-- down 1 left 1
-	vec3(-1, 1, 0),		-- up 1 left 1
+	vec3(-1, 1, 0),			-- up 1 left 1
 	vec3(1, 2, 0),			-- up 1 right 2
 	vec3(2, 1, 0),			-- up 2 right 1
-	vec3(2, -1, 0),		-- down 1 right 2
-	vec3(1, -2, 0),		-- down 2 right 1
+	vec3(2, -1, 0),			-- down 1 right 2
+	vec3(1, -2, 0),			-- down 2 right 1
 	vec3(-1, -2, 0),		-- down 2 left 1
 	vec3(-2, -1, 0),		-- down 1 left 2
-	vec3(-2, 1, 0),		-- up 1 left 2
-	vec3(-1, 2, 0),		-- up 2 left 1
+	vec3(-2, 1, 0),			-- up 1 left 2
+	vec3(-1, 2, 0),			-- up 2 left 1
 }
 local objMoveDiag = |obj, moveCmd| do
-	obj:walkTo((obj.standPos + diags[moveCmd]):unpack())
+	local delta = diags[moveCmd]
+	--[[ doesn't handle diag so ...
+	obj:walkTo((obj.standPos + delta):unpack())
+	--]]
+	-- [[
+	obj:walkAlongPath(table{
+		obj.standPos:clone(),
+		obj.standPos + delta
+	})
+	--]]
 end
 
 local objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
@@ -285,10 +308,12 @@ local setMap = |info|do
 	client.stage = currentStage
 end
 
+local screenLocked 	-- ???
 local playSong = |songIndex| do end
 local playSound = |sfxIndex| do end
 local spcInterrupt = ||do end
 local fadeInSong = |args|do end	-- TODO
+local fadeOutSong = |args|do end
 
 local fadeThread
 local fadeIn = |dt| do
@@ -800,6 +825,8 @@ StartNarsheIntro=||do
 	end}
 	objSetSolid(14, true)
 	objSetSolid(15, true)
+
+	-- player has control?
 	gameState.mapFlag449 = true
 end
 
@@ -838,6 +865,8 @@ scene_generated.startClient = |:, client_, loaded|do
 	}
 	-- even when the party is nonzero the view will move, so ...
 	client.view.tiltUpAngle = 10
+	client.view.distBase = 1
+	client.view.altBase = 8
 	-- TODO dist and alt, but they are now based on zoomParam...
 	client.view.manual = true
 

@@ -287,6 +287,7 @@ Entity.walkAlongPath = |:, path| do
 		local t = time()
 		local elapsed = t - startTime
 		elapsed *= 4	-- 1/4 a second on each tile
+-- TODO entity walk speed
 		local index = math.floor(elapsed)
 		local frac = elapsed - index
 		index += 1		-- because lua is 1-based

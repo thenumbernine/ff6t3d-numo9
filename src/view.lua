@@ -26,6 +26,12 @@ View.init=|:|do
 	self.destCenter = vec3()
 end
 
+-- how far behind the fwd-dir the cam should be
+View.distBase = 5
+
+-- how far up in the air the cam should be
+View.altBase = 7
+
 View.setup=|:|do
 	local deltaAngle = self.destAngle - self.angle
 	if math.abs(deltaAngle) > 1 then
@@ -45,8 +51,8 @@ View.setup=|:|do
 	-- do convergence here, means you should call setup() reguarly, i.e. once per frame
 	self.zoomParam += ((self.zoomed and 0 or 1) - self.zoomParam) * .1
 	self.spriteZoomScale = math.mix(1/2, 1, self.zoomParam)
-	local dist = math.mix(5/2, 5, self.zoomParam)
-	local alt = math.mix(7/2, 7, self.zoomParam)
+	local dist = math.mix(1/2 * self.distBase, self.distBase, self.zoomParam)
+	local alt = math.mix(1/2 * self.altBase, self.altBase, self.zoomParam)
 
 	self.fwdx = math.cos(math.rad(self.angle))
 	self.fwdy = math.sin(math.rad(self.angle))
