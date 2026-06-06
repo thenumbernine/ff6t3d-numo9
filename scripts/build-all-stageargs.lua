@@ -135,14 +135,14 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	print('-- map '..ident)
 	print('stageArgs:insert{')
 	-- game args:
-	print('', 'name = "generated maps #'..mapIndex..'",')
-	print('', 'voxelmap = "generated maps #'..mapIndex..'",')
+	print('\tname = "generated maps #'..mapIndex..'",')
+	print('\tvoxelmap = "generated maps #'..mapIndex..'",')
 	-- TODO based on tiles
-	print('', 'sheet = sheetBlobIndexForName!["generated maps #'..mapIndex..'"],')
+	print('\tsheet = sheetBlobIndexForName!["generated maps #'..mapIndex..'"],')
 	-- TODO based on palette
 	local paletteIndex = bit.lshift(mapInfo.map.palette, 7)	-- map palettes are 16 x 8 x 48 ... each map palette index is 16x8=128 rgba entries
-	print('', 'palette = paletteBlobIndexForName!["generated maps #0"] + ('..('0x%x'):format(paletteIndex)..' >> 8),')
-	print('', 'paletteOffset = '..('0x%x'):format(paletteIndex)..' & 0xff,')
+	print('\tpalette = paletteBlobIndexForName!["generated maps #0"] + ('..('0x%x'):format(paletteIndex)..' >> 8),')
+	print('\tpaletteOffset = '..('0x%x'):format(paletteIndex)..' & 0xff,')
 	--[[
 exit border will turn into parent map
 	exitBorderDestStageIndex = "Narshe",
@@ -186,37 +186,39 @@ these are all outside vs inside flags:
 		end
 	end
 	-- game args:
-	print('', 'onload = |stage|do')
+	print('\tonload = |stage|do')
+	print('\t\tlocal npcs = {}')	-- keep track of npcs for the generated script's object commands
+	print('\t\tstage.npcs = npcs')
 
 	for npcIndexPlus1,n in ipairs(mapInfo.npcs) do
 		local npcIndex = npcIndexPlus1 - 1
 		local x, y = n.x, mapHeight-1 - n.y
-		print('', '', '-- maps['..mapIndex..'].npcs['..npcIndex..'] = '..n)
-		print('', '', 'NPC{')
-		print('', '', '', 'stage = stage,')
-		print('', '', '', 'standPos = {'..x..', '..y..', 0},')
+		print('\t\t-- maps['..mapIndex..'].npcs['..npcIndex..'] = '..n)
+		print('\t\tnpcs['..npcIndexPlus1..'] = NPC{')
+		print('\t\t\tstage = stage,')
+		print('\t\t\tstandPos = {'..x..', '..y..', 0},')
 
-		print('', '', '', 'anim = anims[1+'..n.graphics..'],')
-		print('', '', '', "palette = paletteBlobIndexForName!['Characters #1'] + ("..n.palette.." >> 4)")
-		print('', '', '', 'paletteOffset = ('..n.palette..' & 0xf) << 4,')
+		print('\t\t\tanim = anims[1+'..n.graphics..'],')
+		print('\t\t', "palette = paletteBlobIndexForName!['Characters #1'] + ("..n.palette.." >> 4)")
+		print('\t\t\tpaletteOffset = ('..n.palette..' & 0xf) << 4,')
 
-		print('', '', '', 'dirIndex = 3 & (1 - '..n.direction_or_type..'),')
+		print('\t\t\tdirIndex = 3 & (1 - '..n.direction_or_type..'),')
 
 		if n.movement == 0 then	-- none
 		elseif n.movement == 1 then -- user
-			print('', '', '', 'movementIsUserControlled_TODO = true,')
+			print('\t\t\tmovementIsUserControlled_TODO = true,')
 		elseif n.movement == 2 then	-- script (address?)
-			print('', '', '', 'movementIsScriptControlled_TODO = true,')
+			print('\t\t\tmovementIsScriptControlled_TODO = true,')
 		elseif n.movement == 3 then	-- random
-			print('', '', '', 'wanderIdle = true,')
+			print('\t\t\twanderIdle = true,')
 		else
-			print('', '', '', 'movementIsUnknown_TODO = '..n.movement..',')
+			print('\t\t\tmovementIsUnknown_TODO = '..n.movement..',')
 		end
-		print('', '', '', 'walkSpeed = 6 * '..n.speed..',')
-		print('', '', '', 'onAct = |ent, clientEnt, client|do')
-		print('', '', '', '', 'map'..mapIndex..'_npc'..npcIndex..'()')
-		print('', '', '', 'end,')
-		print('', '', '}')
+		print('\t\t\twalkSpeed = 6 * '..n.speed..',')
+		print('\t\t\tonAct = |ent, clientEnt, client|do')
+		print('\t\t\t\tmap'..mapIndex..'_npc'..npcIndex..'()')
+		print('\t\t\tend,')
+		print('\t\t}')
 	end
 
 	for treasureIndexPlus1,t in ipairs(mapInfo.treasures) do
@@ -224,35 +226,34 @@ these are all outside vs inside flags:
 		local x = t.pos.x
 		local y = mapHeight-1 - t.pos.y
 		print()
-		print('', '', '-- maps['..mapIndex..'].treasures['..treasureIndex..'] = '..t)
-		print('', '', 'Treasure{')
-		print('', '', '', 'stage = stage,')
-		print('', '', '', 'standPos = {'..x..', '..y..', 0},')
-		print('', '', '', "gameStateKey = 'treasureFlag"..t.flag.."',")
+		print('\t\t-- maps['..mapIndex..'].treasures['..treasureIndex..'] = '..t)
+		print('\t\tTreasure{')
+		print('\t\t\tstage = stage,')
+		print('\t\t\tstandPos = {'..x..', '..y..', 0},')
+		print('\t\t', "gameStateKey = 'treasureFlag"..t.flag.."',")
 		if t.type == 0 then
-		print('', '', '', 'onAct = |ent, clientEnt, client| client:dialog"Empty!",')
+		print('\t\t\tonAct = |ent, clientEnt, client| client:dialog"Empty!",')
 		elseif t.type == 1 then
 			-- points to game.formations[0]
-			--print('', '', "\tmonsterFormationIndex="..t.battleOrItemOrGP..",")
-			print('', '', '', 'battle = {')
+			--print('\t', "\tmonsterFormationIndex="..t.battleOrItemOrGP..",")
+			print('\t\t\tbattle = {')
 			local formation = game.formations + t.battleOrItemOrGP
 			for k=1,6 do
 				if formation:getMonsterActive(k) then
-					print('', '', '', '', "monsters['"..game.monsterNames[formation:getMonsterIndex(k)].."',")
+					print("\t\t\t\tmonsters['"..game.monsterNames[formation:getMonsterIndex(k)].."',")
 				end
 			end
 			-- then if you want, game.formation2s[i] holds all the extra info, like music, back, pincer, etc
-			print('', '', '', '},')
+			print('\t\t\t},')
 		elseif t.type == 2 then
-			--print('', '', "\titemIndex="..t.battleOrItemOrGP..',')
-			print('', '', '', "items = {items['"..game.itemNames[t.battleOrItemOrGP].."']},")
+			--print("\t\t\titemIndex="..t.battleOrItemOrGP..',')
+			print("\t\t\titems = {items['"..game.itemNames[t.battleOrItemOrGP].."']},")
 		elseif t.type == 3 then
-			print('', '', '', "gold = "..(t.battleOrItemOrGP * 100)..",")
-
+			print("\t\t\tgold = "..(t.battleOrItemOrGP * 100)..",")
 		else
 			error("error('TODO t.type=="..tostring(t.type).."',")
 		end
-		print('', '', '}')
+		print('\t\t}')
 	end
 
 	for touchTriggerIndexPlus1,t in ipairs(mapInfo.touchTriggers) do
@@ -260,14 +261,14 @@ these are all outside vs inside flags:
 		local x = t.pos.x
 		local y = mapHeight-1 - t.pos.y
 		print()
-		print('', '', '-- maps['..mapIndex..'].touchTriggers['..touchTriggerIndex..'] = '..t)
-		print('', '', 'TouchTrigger{')
-		print('', '', '', 'stage = stage,')
-		print('', '', '', 'standPos = {'..x..', '..y..', 0},')
-		print('', '', '', 'onPlayerTouch = |triggerEnt, playerEnt| do')
-		print('', '', '', '', 'map'..mapIndex..'_touch'..touchTriggerIndex..'()')
-		print('', '', '', 'end,')
-		print('', '', '}')
+		print('\t\t-- maps['..mapIndex..'].touchTriggers['..touchTriggerIndex..'] = '..t)
+		print('\t\tTouchTrigger{')
+		print('\t\t\tstage = stage,')
+		print('\t\t\tstandPos = {'..x..', '..y..', 0},')
+		print('\t\t\tonPlayerTouch = |triggerEnt, playerEnt| do')
+		print('\t\t\t\tmap'..mapIndex..'_touch'..touchTriggerIndex..'()')
+		print('\t\t\tend,')
+		print('\t\t}')
 	end
 
 	for doorIndexPlus1,d in ipairs(mapInfo.doors) do
@@ -283,18 +284,18 @@ these are all outside vs inside flags:
 		local destY = -d.dest.y
 
 		print()
-		print('', '', '-- maps['..mapIndex..'].doors['..doorIndex..'] = '..d)
-		print('', '', 'Entrance{')
-		print('', '', '', 'stage = stage,')
-		print('', '', '', 'standPos = {'..x..', '..y..', 0},')
-		print('', '', '', 'destStageIndex = '..d.mapIndex..',')
-		print('', '', '', 'destPos = {'..destX..', '..destY..', 0},')
-		print('', '', '', 'turnDirIndex = 3 & (1 - '..d.destFacingDir..'),')	-- TODO this also needs the current direction factored out of it ... or a new arg for Entrance for direclty-setting the direciton (instead of offsetting it)
+		print('\t\t-- maps['..mapIndex..'].doors['..doorIndex..'] = '..d)
+		print('\t\tEntrance{')
+		print('\t\t\tstage = stage,')
+		print('\t\t\tstandPos = {'..x..', '..y..', 0},')
+		print('\t\t\tdestStageIndex = '..d.mapIndex..',')
+		print('\t\t\tdestPos = {'..destX..', '..destY..', 0},')
+		print('\t\t\tturnDirIndex = 3 & (1 - '..d.destFacingDir..'),')	-- TODO this also needs the current direction factored out of it ... or a new arg for Entrance for direclty-setting the direciton (instead of offsetting it)
 		-- TODO implement these
-		print('', '', '', 'zLevel = '..d.zLevel..',')
-		print('', '', '', 'setParentMap = '..d.setParentMap..',')
-		print('', '', '', 'showDestName = '..d.showDestName..',')
-		print('', '', '}')
+		print('\t\t\tzLevel = '..d.zLevel..',')
+		print('\t\t\tsetParentMap = '..d.setParentMap..',')
+		print('\t\t\tshowDestName = '..d.showDestName..',')
+		print('\t\t}')
 	end
 
 	for doorIndexPlus1,d in ipairs(mapInfo.bigDoors) do
@@ -317,22 +318,22 @@ these are all outside vs inside flags:
 			y = y + d.length
 		end
 		print()
-		print('', '', '-- maps['..mapIndex..'].bigdoors['..doorIndex..'] = '..d)
-		print('', '', 'Entrance{')
-		print('', '', '', 'stage = stage,')
-		print('', '', '', 'standPos = {'..x..', '..y..', 0},')
-		print('', '', '', 'size = {'..sizeX..', '..sizeY..', 2},')
-		print('', '', '', 'destStageIndex = '..d.mapIndex..',')
-		print('', '', '', 'destPos = {'..destX..', '..destY..', 0},')
-		print('', '', '', 'turnDirIndex = 3 & (1 - '..d.destFacingDir..'),')
+		print('\t\t-- maps['..mapIndex..'].bigdoors['..doorIndex..'] = '..d)
+		print('\t\tEntrance{')
+		print('\t\t\tstage = stage,')
+		print('\t\t\tstandPos = {'..x..', '..y..', 0},')
+		print('\t\t\tsize = {'..sizeX..', '..sizeY..', 2},')
+		print('\t\t\tdestStageIndex = '..d.mapIndex..',')
+		print('\t\t\tdestPos = {'..destX..', '..destY..', 0},')
+		print('\t\t\tturnDirIndex = 3 & (1 - '..d.destFacingDir..'),')
 		-- TODO implement these
-		print('', '', '', 'zLevel = '..d.zLevel..',')
-		print('', '', '', 'setParentMap = '..d.setParentMap..',')
-		print('', '', '', 'showDestName = '..d.showDestName..',')
-		print('', '', '}')
+		print('\t\t\tzLevel = '..d.zLevel..',')
+		print('\t\t\tsetParentMap = '..d.setParentMap..',')
+		print('\t\t\tshowDestName = '..d.showDestName..',')
+		print('\t\t}')
 	end
 	print()
-	print('', '', 'map'..mapIndex..'_start?()')
-	print('', 'end,')
+	print('\t\tmap'..mapIndex..'_start?()')
+	print('\tend,')
 	print'}'
 end

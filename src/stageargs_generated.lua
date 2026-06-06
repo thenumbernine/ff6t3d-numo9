@@ -25,12 +25,11 @@ stageArgs:insert{
 	sheet = sheetBlobIndexForName!["generated maps #18"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x680 >> 8),
 	paletteOffset = 0x680 & 0xff,
-	voxelmapCullSideFlags = 0x20,
-	useSunlight = true,
-	drawBackground = Stage.drawBackground_sky,
-
 	onload = |stage|do
-		--map18_start?()	-- doesn't exist anyways so ...
+		local npcs = {}
+		stage.npcs = npcs
+
+		map18_start?()
 	end,
 }
 

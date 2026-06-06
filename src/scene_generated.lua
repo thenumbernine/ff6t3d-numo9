@@ -1,3 +1,4 @@
+local range = require 'ext.range'
 local vec3 = require 'vec.vec3'
 local fork = require 'util'.fork
 local sleep = require 'util'.sleep
@@ -11,6 +12,8 @@ local BattleEnt = require 'battleent'
 local Army = require 'army'
 local Window = require 'window'
 local charBaselineStats = require 'charstats'.charBaselineStats
+local charNames = require 'charstats'.charNames	-- 1-based
+local jobs = require 'jobs'
 
 
 local client		-- welp the game was only ever one player at a time so ...
@@ -27,6 +30,7 @@ local gameState = {}
 
 -- in the game i wrote, there was no master ent list per client, just clients -> armies -> ents
 -- so I'll store the master list here separately
+-- 1-based because lua
 local characters = {}
 
 -- same with view? make a temp obj?  cuz i'm lazy? hmm
@@ -55,7 +59,7 @@ objects:
 --]]
 local getObj = |index| do
 	if index < 16 then
-		return characters[index]
+		return characters[1+index]
 	end
 	if index < 48 then
 		return stageNPCs[index - 16]
@@ -71,29 +75,32 @@ local getObj = |index| do
 end
 
 local setCharInitStats = |charIndex, statsIndex|do
-	local char = characters![charIndex]
-	local stats = charBaselineStats![statsIndex]
+	local char = characters![1+charIndex]
+	local stats = charBaselineStats![1+statsIndex]
 	for k,v in pairs(stats) do
 		-- TODO setters? for jobs?
 		char[k] = v
 	end
 end
 
+local setCharSprite = |charIndex, spriteIndex| do
+	characters![1+charIndex].anim = anims![1+spriteIndex]
+end
+
 local setCharParty = |charIndex, partyIndex|do
 	-- 1,2,3 = controllable parties
 	-- 0 = not in a party
 	if partyIndex == 0 then
-		charArmies[charIndex]:addEnt(characters[charIndex])
+		charArmies[charIndex]:addEnt(characters[1+charIndex])
 		charArmies[charIndex]:moveToStage(dummyStage)
 	else
-		client.armies[partyIndex]:addEnt(characters[charIndex])
+		client.armies[partyIndex]:addEnt(characters[1+charIndex])
 		-- and move to current stage
 	end
 end
 
-local charNames = require 'charstats'.charNames	-- 1-based
 local charSetName = |charIndex, nameIndex|do
-	characters![charIndex].name = charNames![1+nameIndex]
+	characters![1+charIndex].name = charNames![1+nameIndex]
 end
 
 
@@ -267,7 +274,7 @@ local GameStart=||do
 		-- are all my remove-char commands broken?
 		setCharParty(0, 1)
 
-		characters[0].anim = anims[0+1]	-- sprite == 0 <-> terra
+		setCharSprite(0, 0)	-- sprite == 0 <-> terra
 		objSetPal(0, 2)
 
 		gameState.mapFlag736 = true
@@ -277,14 +284,14 @@ local GameStart=||do
 		setCharInitStats(14, 32)
 		createObj(14)
 		setCharParty(14, 1)
-		characters[14].anim = anims[1+14]
+		setCharSprite(14, 14)
 		objSetPal(14, 1)
 
 		charSetName(15, 33)
 		setCharInitStats(15, 33)
 		createObj(15)
 		setCharParty(15, 1)
-		characters[15].anim = anims[1+14]
+		setCharSprite(15, 14)
 		objSetPal(15, 1)
 
 		partySetChars(0)	-- terra
@@ -746,7 +753,7 @@ local scene_generated = {}
 
 scene_generated.startClient = |:, client_|do
 	client = client_
-	--[=[ do things through the generated game script
+	-- [=[ do things through the generated game script
 	-- to do this, make sure the 0-15 characters are first generated
 	-- even if they aren't put in any stage
 	-- but they need a stage
@@ -760,6 +767,15 @@ scene_generated.startClient = |:, client_|do
 		army = Army{affiliation='good', player=Player()},
 	}
 	-- how to even handle view-as-ent ...
+	local initJobs = range(16):mapi(|i|do
+		-- match init jobs by the anim names
+		local k,v = table.findi(jobs, nil, |j| do
+			assert.type(j.sprite, 'string')
+			assert.type(anims[i].name, 'string')
+			return j.sprite == anims[i].name
+		end)
+		return v
+	end)
 	for i=0,15 do
 		charArmies[i] = Army{affiliation='good', player=Player()}
 		characters[i] = BattleEnt{
@@ -768,14 +784,12 @@ scene_generated.startClient = |:, client_|do
 			standPos = vec3(0, 0, 0),
 			dirIndex = 0,
 			army = charArmies[i],
+			job = initJobs[i+1],
 		}
 	end
 	GameStart()
 	--]=]
-
-	-- [=[ my engine's stuff that works but doesnt follow the game script perfectly so ....
-
-	local jobs = require 'jobs'
+	--[=[ my engine's stuff that works but doesnt follow the game script perfectly so ....
 
 	-- load server intro stage <-> #18
 	self.stage = loadStage(stageIndexForName!["generated maps #18"])

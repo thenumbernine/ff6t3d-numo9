@@ -25,7 +25,7 @@ GameStart=||do
 		-- are all my remove-char commands broken?
 		setCharParty(0, 1)
 
-		characters[0].anim = anims[0+1]	-- sprite == 0 <-> terra
+		setCharSprite(0, 0)	-- sprite == 0 <-> terra
 		objSetPal(0, 2)
 
 		gameState.mapFlag736 = true
@@ -35,14 +35,14 @@ GameStart=||do
 		setCharInitStats(14, 32)
 		createObj(14)
 		setCharParty(14, 1)
-		characters[14].anim = anims[1+14]
+		setCharSprite(14, 14)
 		objSetPal(14, 1)
 
 		charSetName(15, 33)
 		setCharInitStats(15, 33)
 		createObj(15)
 		setCharParty(15, 1)
-		characters[15].anim = anims[1+14]
+		setCharSprite(15, 14)
 		objSetPal(15, 1)
 
 		partySetChars(0)	-- terra
@@ -15609,7 +15609,7 @@ map58_npc0=||do
 	sleep(1/2)
 	giveItem("🏹AutoCrossbow")
 	charSetName(4, 4)
-	characters[4].anim = anims[1+4]
+	setCharSprite(4, 4)
 	objSetPal(4, 0)
 	characterNameChange(4)
 	changeBackgroundPalette{func=2, color=7, intensity=0}
@@ -16521,7 +16521,7 @@ map57_npc1=||do
 	gameState.mapFlag1022 = true
 	setMap{mapIndex=60, zLevel=1, dir=2, pos={0x64, 0x14}, vehicle=0, manualFadeIn=true}
 	fadeInSong{song=139, speed=127, altStart=true}
-	characters[0].anim = anims[1+4]
+	setCharSprite(0, 4)
 	objSetPal(0, 0)
 	npc[0].visible = false
 	npc[1].visible = false
@@ -16605,7 +16605,7 @@ map57_npc1=||do
 	dialog("[EDGAR]'s twin brother, who traded the throne for his own freedom...", {showTextOnly=true,bottomOfScreen=true})
 	sleep(1/2)
 	charSetName(5, 5)
-	characters[5].anim = anims[1+5]
+	setCharSprite(5, 5)
 	objSetPal(5, 0)
 	characterNameChange(5)
 	changeBackgroundPalette{func=2, color=7, intensity=0}
@@ -16620,7 +16620,7 @@ map57_npc1=||do
 	objScript{obj=party[0], block=true, cb=|obj|do
 	    changeLayerPriority(0)
 	end}
-	characters[0].anim = anims[1+0]
+	setCharSprite(0, 0)
 	objSetPal(0, 2)
 	partySetVisible(0, true)
 	fadeIn()
@@ -19045,7 +19045,7 @@ map78_npc0=||do
 	sleep(1/2)
 	setCharInitStats(3, 3)
 	charSetName(3, 3)
-	characters[3].anim = anims[1+3]
+	setCharSprite(3, 3)
 	objSetPal(3, 4)
 	characterNameChange(3)
 	gameState.mapFlag11 = true
@@ -19222,7 +19222,7 @@ end
 
 _0a7dcf:
 	if gameState.battleFlag76 then goto ::_0a7dde:: end
-	characters[1].anim = anims[1+19]
+	setCharSprite(1, 19)
 	objSetPal(1, 1)
 	gameState.mapFlag259 = false
 	gameState.mapFlag260 = true
@@ -19362,7 +19362,7 @@ _0a7eb9:
 
 _0a7ec0:
 	if gameState.battleFlag77 then goto ::_0a7ecf:: end
-	characters[1].anim = anims[1+14]
+	setCharSprite(1, 14)
 	objSetPal(1, 0)
 	gameState.mapFlag259 = true
 	gameState.mapFlag260 = false
@@ -20467,7 +20467,7 @@ _0a85b3:
 _0a85ba:
 	clearOverlay()
 	setMap{mapIndex=75, zLevel=1, dir=0, pos={0x2f, 0x2b}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
-	characters[1].anim = anims[1+1]
+	setCharSprite(1, 1)
 	objSetPal(1, 1)
 	objScript{obj=party[0], block=true, cb=|obj|do
 	    obj:doAction(40)
@@ -20503,7 +20503,7 @@ end
 
 _0a8608:
 	if gameState.battleFlag76 then goto ::_0a8617:: end
-	characters[1].anim = anims[1+19]
+	setCharSprite(1, 19)
 	objSetPal(1, 1)
 	gameState.mapFlag260 = true
 	gameState.mapFlag259 = false
@@ -20571,7 +20571,7 @@ map83_touch2=||do
 end
 
 ResetLockesOutfit=||do
-	characters[1].anim = anims[1+1]
+	setCharSprite(1, 1)
 	objSetPal(1, 1)
 	gameState.mapFlag260 = false
 	gameState.mapFlag259 = false
@@ -20647,7 +20647,7 @@ _0a86a4:
 	setCharInitStats(6, 6)
 	characters[6].status &= ~0x4008
 	characters[6]:setHPMax()
-	characters[6].anim = anims[1+6]
+	setCharSprite(6, 6)
 	objSetPal(6, 0)
 	characterNameChange(6)
 	changeBackgroundPalette{func=2, color=7, intensity=0}
@@ -22529,7 +22529,7 @@ map209_npc2=||do
 	playSong(16)
 	gameState.mapFlag460 = true
 	charSetName(9, 9)
-	characters[9].anim = anims[1+9]
+	setCharSprite(9, 9)
 	objSetPal(9, 4)
 	characters[9].status &= ~0x4008
 	characters[9]:setHPMax()
@@ -26481,7 +26481,7 @@ _0aad4c:
 	charSetName(13, 28)
 	setCharInitStats(13, 28)
 	createObj(13)
-	characters[13].anim = anims[1+10]
+	setCharSprite(13, 10)
 	objSetPal(13, 5)
 	character[13].visible = true
 	remove character #0 from party
@@ -27508,7 +27508,7 @@ _0ab383:
 
 _0ab392:
 	createObj(6)
-	characters[6].anim = anims[1+26]
+	setCharSprite(6, 26)
 	objSetPal(6, 0)
 	party[7]:setMap(238)
 	_0acfbd()
@@ -29195,7 +29195,7 @@ _0abe19:
 
 _0abe21:
 	gameState.mapFlag275 = true
-	characters[6].anim = anims[1+6]
+	setCharSprite(6, 6)
 	objSetPal(6, 0)
 	_0acb95()
 	screenLocked = false
@@ -29766,7 +29766,7 @@ _0ac128:
 	end
 	dialog("What a performance!!", {showTextOnly=true})
 	playSound(186)
-	characters[6].anim = anims[1+6]
+	setCharSprite(6, 6)
 	objSetPal(6, 0)
 	setCharParty(6, 1)
 	createObj(6)
@@ -30196,7 +30196,7 @@ _0ac4b0:
 	fadeOut(2)
 	waitForFade()
 	setCharInitStats(14, 30)
-	characters[14].anim = anims[1+48]
+	setCharSprite(14, 48)
 	objSetPal(14, 4)
 	setCharParty(1, 0)
 	setCharParty(14, 1)
@@ -36972,7 +36972,7 @@ _0afdb9:
 	charSetName(14, 14)
 	createObj(14)
 	setCharParty(14, 1)
-	characters[14].anim = anims[1+17]
+	setCharSprite(14, 17)
 	objSetPal(14, 3)
 	return
 
@@ -39086,7 +39086,7 @@ map115_npc0=||do
 		setCharInitStats(3, 3)
 		createObj(3)
 		sortObjects()
-		characters[3].anim = anims[1+3]
+		setCharSprite(3, 3)
 		objSetPal(3, 4)
 		charSetName(3, 3)
 		characterNameChange(3)
@@ -40182,7 +40182,7 @@ map117_npc5:
 	createObj(15)
 	sortObjects()
 	charSetName(15, 41)
-	characters[15].anim = anims[1+21]
+	setCharSprite(15, 21)
 	objSetPal(15, 3)
 	characters[15].status &= ~0xfff7
 	_0b0e1c()
@@ -44966,7 +44966,7 @@ _0b38c8:
 		changeSpritePalette{func=3, color=1, intensity=3, 33, 47}
 	end
 	character[0].visible = false
-	characters[0].anim = anims[1+18]
+	setCharSprite(0, 18)
 	objSetPal(0, 6)
 	changeMapPalette(14, 8)
 	character[0].visible = true
@@ -45198,7 +45198,7 @@ map391_npc8=||do
 	createObj(15)
 	sortObjects()
 	charSetName(15, 42)
-	characters[15].anim = anims[1+21]
+	setCharSprite(15, 21)
 	objSetPal(15, 3)
 	characters[15].status &= ~0xfff7
 	characters[15]:setHPMax()
@@ -45301,7 +45301,7 @@ map391_npc8=||do
 	remove character #0 from party
 	partySetChars(0)
 	fadeInPrevSong{speed=32}
-	characters[0].anim = anims[1+0]
+	setCharSprite(0, 0)
 	objSetPal(0, 2)
 	_0b3980()
 	objScript{obj=character[0], cb=|obj|do
@@ -51220,7 +51220,7 @@ _0b61c8:
 	npc[10].visible = false
 	deleteObject(26)
 	sortObjects()
-	characters[11].anim = anims[1+32]
+	setCharSprite(11, 32)
 	character[11].visible = true
 	objScript{obj=character[5], block=true, cb=|obj|do
 	    obj:doAction(31)
@@ -51833,7 +51833,7 @@ _0b65cc:
 	_0b606b()
 	gameState.mapFlag460 = false
 	setMap{mapIndex=131, dir=0, pos={0x07, 0x0c}, vehicle=0, manualFadeIn=true}
-	characters[11].anim = anims[1+32]
+	setCharSprite(11, 32)
 	_0ac6ac()
 	partySetChars(11, 5)
 	objScript{obj=character[11], cb=|obj|do
@@ -52164,8 +52164,8 @@ _0b67d3:
 	waitForFade()
 	gameState.mapFlag1166 = false
 	gameState.mapFlag1166 = false
-	characters[11].anim = anims[1+11]
-	characters[11].anim = anims[1+11]
+	setCharSprite(11, 11)
+	setCharSprite(11, 11)
 	createObj(11)
 	createObj(11)
 	sortObjects()
@@ -55595,7 +55595,7 @@ map278_npc0=||do
 	sleep(1/2)
 	setCharInitStats(12, 12)
 	createObj(12)
-	characters[12].anim = anims[1+12]
+	setCharSprite(12, 12)
 	objSetPal(12, 3)
 	charSetName(12, 12)
 	characterNameChange(12)
@@ -59123,7 +59123,7 @@ _0b9aae:
 	setControlFlag(0xde)
 	callForCharacter{{3, _0ba3b9}}
 	setCharInitStats(2, 2)
-	characters[2].anim = anims[1+2]
+	setCharSprite(2, 2)
 	objSetPal(2, 4)
 	createObj(2)
 	setCharParty(2, 1)
@@ -61549,7 +61549,7 @@ _0bab1f=||do
 	setCharInitStats(7, 16)
 	createObj(7)
 	setCharParty(7, 1)
-	characters[7].anim = anims[1+20]
+	setCharSprite(7, 20)
 	objSetPal(7, 0)
 	charSetName(7, 16)
 	characters[7].status &= ~0x4008
@@ -61562,7 +61562,7 @@ _0bab4e:
 	setCharInitStats(8, 17)
 	createObj(8)
 	setCharParty(8, 1)
-	characters[8].anim = anims[1+20]
+	setCharSprite(8, 20)
 	objSetPal(8, 0)
 	charSetName(8, 17)
 	characters[8].status &= ~0x4008
@@ -61579,7 +61579,7 @@ _0bab6c=||do
 	setCharInitStats(7, 16)
 	createObj(7)
 	setCharParty(7, 1)
-	characters[7].anim = anims[1+20]
+	setCharSprite(7, 20)
 	objSetPal(7, 0)
 	charSetName(7, 16)
 	characters[7].status &= ~0x4008
@@ -61592,7 +61592,7 @@ _0bab9b:
 	setCharInitStats(8, 17)
 	createObj(8)
 	setCharParty(8, 1)
-	characters[8].anim = anims[1+20]
+	setCharSprite(8, 20)
 	objSetPal(8, 0)
 	charSetName(8, 17)
 	characters[8].status &= ~0x4008
@@ -61609,7 +61609,7 @@ _0babb9=||do
 	setCharInitStats(7, 16)
 	createObj(7)
 	setCharParty(7, 1)
-	characters[7].anim = anims[1+20]
+	setCharSprite(7, 20)
 	objSetPal(7, 0)
 	charSetName(7, 16)
 	characters[7].status &= ~0x4008
@@ -61622,7 +61622,7 @@ _0babe8:
 	setCharInitStats(8, 17)
 	createObj(8)
 	setCharParty(8, 1)
-	characters[8].anim = anims[1+20]
+	setCharSprite(8, 20)
 	objSetPal(8, 0)
 	charSetName(8, 17)
 	characters[8].status &= ~0x4008
@@ -61639,7 +61639,7 @@ _0bac06=||do
 	setCharInitStats(7, 16)
 	createObj(7)
 	setCharParty(7, 1)
-	characters[7].anim = anims[1+20]
+	setCharSprite(7, 20)
 	objSetPal(7, 0)
 	charSetName(7, 16)
 	characters[7].status &= ~0x4008
@@ -61652,7 +61652,7 @@ _0bac35:
 	setCharInitStats(8, 17)
 	createObj(8)
 	setCharParty(8, 1)
-	characters[8].anim = anims[1+20]
+	setCharSprite(8, 20)
 	objSetPal(8, 0)
 	charSetName(8, 17)
 	characters[8].status &= ~0x4008
@@ -61669,7 +61669,7 @@ _0bac53=||do
 	setCharInitStats(7, 16)
 	createObj(7)
 	setCharParty(7, 1)
-	characters[7].anim = anims[1+20]
+	setCharSprite(7, 20)
 	objSetPal(7, 0)
 	charSetName(7, 16)
 	characters[7].status &= ~0x4008
@@ -61682,7 +61682,7 @@ _0bac82:
 	setCharInitStats(8, 17)
 	createObj(8)
 	setCharParty(8, 1)
-	characters[8].anim = anims[1+20]
+	setCharSprite(8, 20)
 	objSetPal(8, 0)
 	charSetName(8, 17)
 	characters[8].status &= ~0x4008
@@ -61699,7 +61699,7 @@ _0baca0=||do
 	setCharInitStats(7, 16)
 	createObj(7)
 	setCharParty(7, 1)
-	characters[7].anim = anims[1+20]
+	setCharSprite(7, 20)
 	objSetPal(7, 0)
 	charSetName(7, 16)
 	characters[7].status &= ~0x4008
@@ -61712,7 +61712,7 @@ _0baccf:
 	setCharInitStats(8, 17)
 	createObj(8)
 	setCharParty(8, 1)
-	characters[8].anim = anims[1+20]
+	setCharSprite(8, 20)
 	objSetPal(8, 0)
 	charSetName(8, 17)
 	characters[8].status &= ~0x4008
@@ -64749,7 +64749,7 @@ map156_touch18=||do
 		sleep(1/2)
 		setCharInitStats(11, 11)
 		createObj(11)
-		characters[11].anim = anims[1+11]
+		setCharSprite(11, 11)
 		objSetPal(11, 3)
 		setCharParty(11, 0)
 		gameState.mapFlag747 = true
@@ -66288,7 +66288,7 @@ _0bcd24:
 	sleep(1/2)
 	setCharInitStats(3, 3)
 	createObj(3)
-	characters[3].anim = anims[1+3]
+	setCharSprite(3, 3)
 	objSetPal(3, 4)
 	sortObjects()
 	charSetName(3, 3)
@@ -67848,7 +67848,7 @@ map349_npc0:
 	sleep(1)
 	dialog("An elderly gentleman, pure of heart, and learned in the ways of monsters...", {showTextOnly=true,bottomOfScreen=true})
 	sleep(1/2)
-	characters[7].anim = anims[1+7]
+	setCharSprite(7, 7)
 	objSetPal(7, 3)
 	charSetName(7, 7)
 	characterNameChange(7)
@@ -68028,7 +68028,7 @@ map349_npc0:
 	dialog("In her pictures she captures everything:\nforests, water, light...\nthe very essence of life...", {showTextOnly=true,bottomOfScreen=true})
 	sleep(1/2)
 	gameState.mapFlag459 = true
-	characters[8].anim = anims[1+8]
+	setCharSprite(8, 8)
 	objSetPal(8, 3)
 	charSetName(8, 8)
 	characterNameChange(8)
@@ -69672,7 +69672,7 @@ map343_npc4=||do
 	userControl = false
 	setCharInitStats(7, 7)
 	createObj(7)
-	characters[7].anim = anims[1+7]
+	setCharSprite(7, 7)
 	objSetPal(7, 3)
 	setCharParty(7, 1)
 	sortObjects()
@@ -74101,7 +74101,7 @@ map375_touch6=||do
 	setCharInitStats(14, 15)
 	createObj(14)
 	setCharParty(14, 1)
-	characters[14].anim = anims[1+16]
+	setCharSprite(14, 16)
 	objSetPal(14, 0)
 	charSetName(14, 15)
 	sortObjects()
@@ -74196,7 +74196,7 @@ map341_npc17=||do
 	createObj(15)
 	sortObjects()
 	charSetName(15, 44)
-	characters[15].anim = anims[1+21]
+	setCharSprite(15, 21)
 	objSetPal(15, 3)
 	characters[15].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	characters[15]:setHPMax()
@@ -74673,7 +74673,7 @@ map341_npc17=||do
 	createObj(15)
 	sortObjects()
 	charSetName(15, 43)
-	characters[15].anim = anims[1+21]
+	setCharSprite(15, 21)
 	objSetPal(15, 3)
 	characters[15].status &= ~0x0000	-- why do I think this is exceptionally clear-all and not clear-none ...
 	characters[15]:setHPMax()
@@ -82481,7 +82481,7 @@ end
 _0c3a4c:
 	setCharInitStats(10, 10)
 	createObj(10)
-	characters[10].anim = anims[1+10]
+	setCharSprite(10, 10)
 	objSetPal(10, 5)
 	gameState.mapFlag762 = true
 	gameState.mapFlag746 = true
@@ -90575,7 +90575,7 @@ map191_npc0=||do
 	waitForFade()
 	setCharInitStats(3, 3)
 	createObj(3)
-	characters[3].anim = anims[1+3]
+	setCharSprite(3, 3)
 	objSetPal(3, 4)
 	sortObjects()
 	charSetName(3, 3)
@@ -98347,7 +98347,7 @@ map50_touch0=||do
 	charSetName(15, 41)
 	setCharInitStats(15, 41)
 	createObj(15)
-	characters[15].anim = anims[1+21]
+	setCharSprite(15, 21)
 	objSetPal(15, 3)
 	setCharParty(15, 1)
 	sortObjects()
@@ -98559,7 +98559,7 @@ map50_touch0=||do
 	setMap{mapIndex=30, dir=2, pos={0x40, 0x21}, vehicle=0, manualFadeIn=true}
 	setCharInitStats(1, 1)
 	createObj(1)
-	characters[1].anim = anims[1+1]
+	setCharSprite(1, 1)
 	objSetPal(1, 1)
 	sortObjects()
 	gameState.mapFlag737 = true
@@ -99096,57 +99096,57 @@ _0ca93d:
 	charSetName(10, 10)
 	setCharInitStats(10, 10)
 	createObj(10)
-	characters[10].anim = anims[1+10]
+	setCharSprite(10, 10)
 	objSetPal(10, 5)
 	charSetName(2, 18)
 	setCharInitStats(2, 18)
 	createObj(2)
-	characters[2].anim = anims[1+10]
+	setCharSprite(2, 10)
 	objSetPal(2, 5)
 	charSetName(3, 19)
 	setCharInitStats(3, 19)
 	createObj(3)
-	characters[3].anim = anims[1+10]
+	setCharSprite(3, 10)
 	objSetPal(3, 5)
 	charSetName(4, 20)
 	setCharInitStats(4, 20)
 	createObj(4)
-	characters[4].anim = anims[1+10]
+	setCharSprite(4, 10)
 	objSetPal(4, 5)
 	charSetName(5, 21)
 	setCharInitStats(5, 21)
 	createObj(5)
-	characters[5].anim = anims[1+10]
+	setCharSprite(5, 10)
 	objSetPal(5, 5)
 	charSetName(6, 22)
 	setCharInitStats(6, 22)
 	createObj(6)
-	characters[6].anim = anims[1+10]
+	setCharSprite(6, 10)
 	objSetPal(6, 5)
 	charSetName(7, 23)
 	setCharInitStats(7, 23)
 	createObj(7)
-	characters[7].anim = anims[1+10]
+	setCharSprite(7, 10)
 	objSetPal(7, 5)
 	charSetName(8, 24)
 	setCharInitStats(8, 24)
 	createObj(8)
-	characters[8].anim = anims[1+10]
+	setCharSprite(8, 10)
 	objSetPal(8, 5)
 	charSetName(9, 25)
 	setCharInitStats(9, 25)
 	createObj(9)
-	characters[9].anim = anims[1+10]
+	setCharSprite(9, 10)
 	objSetPal(9, 5)
 	charSetName(11, 26)
 	setCharInitStats(11, 26)
 	createObj(11)
-	characters[11].anim = anims[1+10]
+	setCharSprite(11, 10)
 	objSetPal(11, 5)
 	charSetName(12, 27)
 	setCharInitStats(12, 27)
 	createObj(12)
-	characters[12].anim = anims[1+10]
+	setCharSprite(12, 10)
 	objSetPal(12, 5)
 	setCharParty(1, 1)
 	setCharParty(14, 0)
@@ -106456,7 +106456,7 @@ map23_npc12=||do
 	if not gameState.mapFlag575 then return end
 	setCharInitStats(10, 10)
 	createObj(10)
-	characters[10].anim = anims[1+10]
+	setCharSprite(10, 10)
 	objSetPal(10, 5)
 	gameState.mapFlag762 = true
 	gameState.mapFlag746 = true
@@ -106755,7 +106755,7 @@ map283_npc1=||do
 	if not gameState.mapFlag426 then goto ::_0cd88e:: end
 	setCharInitStats(13, 13)
 	createObj(13)
-	characters[13].anim = anims[1+13]
+	setCharSprite(13, 13)
 	objSetPal(13, 5)
 	gameState.mapFlag749 = true
 	gameState.mapFlag765 = true
