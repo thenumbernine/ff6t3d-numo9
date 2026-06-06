@@ -54,9 +54,9 @@ local function copyPals(title)
 	for i=1,math.huge do
 		local src = dstpath/('palette'..i..'.png')
 		if not src:exists() then break end
-		local dst = 'palette'..paletteFileIndex..'.png'
+		local dst = 'prelim/voxelmaps/palette'..paletteFileIndex..'.png'
 		src:move(dst)
-		print("\t'"..title..' #'..i.."',	-- "..paletteFileIndex)
+		print("\t'"..title..' #'..(i-1).."',	-- "..paletteFileIndex)
 		paletteFileIndex = paletteFileIndex + 1
 	end
 end
@@ -70,7 +70,7 @@ makePaletteSets(
 	ffi.sizeof(game.mapPalettes) / ffi.sizeof(game.RGBA5551),
 	function(index) return bit.band(0xf, index) == 0 end
 )
-copyPals'maps'
+copyPals'generated maps'
 
 makePaletteSets(
 	game,
@@ -186,6 +186,8 @@ these are all outside vs inside flags:
 		end
 	end
 	-- game args:
+	print('\tvoxelmapCullSideFlags = 0,')
+	print('\tdrawBackground = Stage.drawBackground_black,')
 	print('\tonload = |stage|do')
 	print('\t\tlocal npcs = {}')	-- keep track of npcs for the generated script's object commands
 	print('\t\tstage.npcs = npcs')
@@ -196,10 +198,10 @@ these are all outside vs inside flags:
 		print('\t\t-- maps['..mapIndex..'].npcs['..npcIndex..'] = '..n)
 		print('\t\tnpcs['..npcIndexPlus1..'] = NPC{')
 		print('\t\t\tstage = stage,')
-		print('\t\t\tstandPos = {'..x..', '..y..', 0},')
+		print('\t\t\tstandPos = vec3('..x..', '..y..', 0),')
 
 		print('\t\t\tanim = anims[1+'..n.graphics..'],')
-		print('\t\t', "palette = paletteBlobIndexForName!['Characters #1'] + ("..n.palette.." >> 4)")
+		print("\t\t\tpalette = paletteBlobIndexForName!['Characters #1'] + ("..n.palette.." >> 4),")
 		print('\t\t\tpaletteOffset = ('..n.palette..' & 0xf) << 4,')
 
 		print('\t\t\tdirIndex = 3 & (1 - '..n.direction_or_type..'),')
@@ -229,7 +231,7 @@ these are all outside vs inside flags:
 		print('\t\t-- maps['..mapIndex..'].treasures['..treasureIndex..'] = '..t)
 		print('\t\tTreasure{')
 		print('\t\t\tstage = stage,')
-		print('\t\t\tstandPos = {'..x..', '..y..', 0},')
+		print('\t\t\tstandPos = vec3('..x..', '..y..', 0),')
 		print('\t\t', "gameStateKey = 'treasureFlag"..t.flag.."',")
 		if t.type == 0 then
 		print('\t\t\tonAct = |ent, clientEnt, client| client:dialog"Empty!",')
@@ -264,7 +266,7 @@ these are all outside vs inside flags:
 		print('\t\t-- maps['..mapIndex..'].touchTriggers['..touchTriggerIndex..'] = '..t)
 		print('\t\tTouchTrigger{')
 		print('\t\t\tstage = stage,')
-		print('\t\t\tstandPos = {'..x..', '..y..', 0},')
+		print('\t\t\tstandPos = vec3('..x..', '..y..', 0),')
 		print('\t\t\tonPlayerTouch = |triggerEnt, playerEnt| do')
 		print('\t\t\t\tmap'..mapIndex..'_touch'..touchTriggerIndex..'()')
 		print('\t\t\tend,')
@@ -287,9 +289,9 @@ these are all outside vs inside flags:
 		print('\t\t-- maps['..mapIndex..'].doors['..doorIndex..'] = '..d)
 		print('\t\tEntrance{')
 		print('\t\t\tstage = stage,')
-		print('\t\t\tstandPos = {'..x..', '..y..', 0},')
+		print('\t\t\tstandPos = vec3('..x..', '..y..', 0),')
 		print('\t\t\tdestStageIndex = '..d.mapIndex..',')
-		print('\t\t\tdestPos = {'..destX..', '..destY..', 0},')
+		print('\t\t\tdestPos = vec3('..destX..', '..destY..', 0),')
 		print('\t\t\tturnDirIndex = 3 & (1 - '..d.destFacingDir..'),')	-- TODO this also needs the current direction factored out of it ... or a new arg for Entrance for direclty-setting the direciton (instead of offsetting it)
 		-- TODO implement these
 		print('\t\t\tzLevel = '..d.zLevel..',')
@@ -321,10 +323,10 @@ these are all outside vs inside flags:
 		print('\t\t-- maps['..mapIndex..'].bigdoors['..doorIndex..'] = '..d)
 		print('\t\tEntrance{')
 		print('\t\t\tstage = stage,')
-		print('\t\t\tstandPos = {'..x..', '..y..', 0},')
+		print('\t\t\tstandPos = vec3('..x..', '..y..', 0),')
 		print('\t\t\tsize = {'..sizeX..', '..sizeY..', 2},')
 		print('\t\t\tdestStageIndex = '..d.mapIndex..',')
-		print('\t\t\tdestPos = {'..destX..', '..destY..', 0},')
+		print('\t\t\tdestPos = vec3('..destX..', '..destY..', 0),')
 		print('\t\t\tturnDirIndex = 3 & (1 - '..d.destFacingDir..'),')
 		-- TODO implement these
 		print('\t\t\tzLevel = '..d.zLevel..',')

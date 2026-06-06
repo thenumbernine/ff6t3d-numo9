@@ -12,6 +12,7 @@ local dt = require 'util'.dt
 local threads = require 'util'.threads
 local fork = require 'util'.fork
 local join = require 'util'.join
+local sleep = require 'util'.sleep
 local colors = require 'util'.colors
 local dirIndexForName = require 'util'.dirIndexForName
 local dirForIndex = require 'util'.dirForIndex
@@ -662,8 +663,11 @@ end
 open a dialog box
 wait for client to push a button
 text = text to display
+args =
+	dontWait = returns immediately while still progressively showing the text
+	showTextOnly = set the background to transparent <-> don't draw the window background and border
 --]]
-Client.dialog = |:, text| do
+Client.dialog = |:, text, args| do
 
 	-- wait for user to press
 	local done
@@ -727,8 +731,14 @@ Client.dialog = |:, text| do
 	end
 
 	win:setLines(wrappedlines)
-	while not done do
-		yield()
+	if args?.dontWait then
+		-- just sleep
+		sleep(1)
+	else
+		-- wait for keypress
+		while not done do
+			yield()
+		end
 	end
 	win:close()
 end
@@ -1484,7 +1494,10 @@ Client.update = |:|do
 	end
 
 	-- TODO do we ever want the client on a stage that its lead ent isn't on?
-	local stage = ent.stage
+	-- ... yes
+	local stage =
+		self.stage	-- manual override, only used in scene_generated so far...
+		or ent.stage
 
 	local walkSpeed = ent.walkSpeed * dt
 	local walking = false
@@ -1733,7 +1746,7 @@ Client.render = |:|do
 
 	local clientEnt = self.army.currentEnt or self.army.leader
 	local stage = clientEnt and clientEnt.stage or scene.stage	-- TODO make this :getStage()
-	if clientEnt then
+	if not view.manual and clientEnt then
 		view.destCenter:set(clientEnt.pos)
 	end
 	view:setup()
@@ -1774,7 +1787,7 @@ Client.render = |:|do
 
 	if stage and not hideVoxelMap then
 		poke(ramaddr'paletteBlobIndex', stage.palette)
-		voxelmap(stage.voxelmapIndex, stage.sheet)
+		voxelmap(stage.voxelmapIndex, stage.sheet, stage.paletteOffset)
 		poke(ramaddr'paletteBlobIndex', 0)
 	end
 

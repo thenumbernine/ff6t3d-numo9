@@ -105,6 +105,7 @@ Stage.init = |:, args| do
 	self.bbox = box3(vec3(0,0,0), self.size-1)	-- TODO this is only for floor()'d coordinates, not float ones
 	self.sheet = args.sheet or sheetBlobIndexForName!['generic']
 	self.palette = args.palette or paletteBlobIndexForName!['generic']
+	self.paletteOffset = args.paletteOffset
 
 	self.ents = table(args.ents)
 	self.particles = Particles()

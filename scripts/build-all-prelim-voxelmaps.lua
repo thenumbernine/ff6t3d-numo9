@@ -71,13 +71,13 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	local v = vector(Voxel, 3 + size:volume())
 	ffi.cast('vec3i*', v.v)[0] = size
 	for i=3,3+size:volume()-1 do
-		v.v[i].intval = 0xffffffff
+		v.v[i].intval = 0	-- init to zero blank solid tile, not to -1 clear tile.
 	end
 	voxelmap = BlobVoxelMap(v:dataToStr())
 
-	local tileImg = Image(16, 16, 1, 'uint8_t')
-	local sheetImg = Image(256, 256, 1, 'uint8_t')
-	local uniqueTileCount = 0
+	local tileImg = Image(16, 16, 1, 'uint8_t'):clear()
+	local sheetImg = Image(256, 256, 1, 'uint8_t'):clear()
+	local uniqueTileCount = 1	-- leave the first tile blank
 	local tileSheetIndexForSrcIndex = {}
 	local tileSheetIndexForTileStr = {}
 

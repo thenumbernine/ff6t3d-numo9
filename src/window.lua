@@ -80,7 +80,7 @@ end
 
 Window.setLines = |:,lines|do
 --trace('setLines', table.unpack(lines))
-	self.lines = table.map(lines, |line|((WindowLine(line))))
+	self.lines = table.mapi(lines, |line|((WindowLine(line))))
 	self.textWidth = 0
 	self.selectableLines = table()
 	for index,line in ipairs(self.lines) do

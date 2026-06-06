@@ -151,6 +151,8 @@ draw=|connID, ...|do
 		end
 	end
 
+	if scene.updateClient then scene:updateClient(client) end
+
 	-- update here or in update()?
 	client:update()
 
@@ -177,6 +179,7 @@ update=||do
 			stage.particles:update()
 		end
 
+		if scene.update then scene:update() end
 		threads:update()
 	end
 end

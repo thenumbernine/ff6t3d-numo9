@@ -1370,4 +1370,9 @@ BattleEnt.getEncounterRate = |:, fv|do
 	if self:stat'preventRandomBattles' then fv.value *= 0 end
 end
 
+BattleEnt.moveToStage = |:,...|do
+	BattleEnt.super.moveToStage(self, ...)
+	self.followBuffer = table()
+end
+
 return BattleEnt

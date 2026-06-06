@@ -489,6 +489,17 @@ end
 	matpop()
 end
 
+Entity.moveToStage = |:, destStage, destStandPos|do
+	self.stage.ents:removeObject(self)
+	destStage.ents:insertUnique(self)
+	self.stage = destStage
+	-- might complain if it's a bad tile so...
+	self.standPos:set(destStandPos:unpack())
+	self.pos:set((destStandPos + vec3(.5, .5, 1)):unpack())
+	self:setStandPos(destStandPos:unpack())
+trace('relocated ent to stage', destStage.index, 'standPos', self.standPos)
+end
+
 -- used for drawing text in 3D env
 -- aligns to view, pushes lighting state
 -- will permute the matrix, better push/pop in the caller
