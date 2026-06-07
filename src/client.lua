@@ -665,7 +665,7 @@ wait for client to push a button
 text = text to display
 args =
 	dontWait = returns immediately while still progressively showing the text
-	showTextOnly = set the background to transparent <-> don't draw the window background and border
+	hideBG = set the background to transparent <-> don't draw the window background and border
 --]]
 Client.dialog = |:, text, args| do
 
@@ -674,6 +674,7 @@ Client.dialog = |:, text, args| do
 	local win = Window{
 		client = self,
 		hideCursor = true,
+		hideBG = args?.hideBG,
 		lines = {},
 		ok = |:|do
 			-- TODO ok to skip to full window
@@ -704,7 +705,11 @@ Client.dialog = |:, text, args| do
 			wrappedlines[i] = line:sub(1,j)
 			win:setLines(wrappedlines)
 			flip()
-			if done then break end
+			-- push mid text then it'll full text, push again to close
+			if done then
+				done = false
+				break
+			end
 		end
 		wrappedlines[i] = line
 		win:setLines(wrappedlines)

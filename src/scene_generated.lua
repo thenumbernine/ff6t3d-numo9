@@ -143,7 +143,7 @@ local createObj = |objIndex|do
 end
 
 local objSetVisible = |objIndex, visible|do
-	getObj(objIndex).visible = visible
+	getObj(objIndex).hidden = not visible
 end
 local objSetSolid = |objIndex, solid|do
 	getObj(objIndex).solid = solid
@@ -162,12 +162,13 @@ local objSetSpeed = |objIndex, walkSpeed|do
 	obj.walkSpeed = walkSpeed
 end
 
-local objSetPos = |obj, x, y|do
+local objSetPos = |objIndex, x, y|do
 	if not currentStage then
 		print('need to y-flip this...')
 	else
 		y = currentStage.size.y - 1 - y
 	end
+	local obj = getObj(objIndex)
 	obj:setStandPos(x, y, 0)
 end
 
@@ -176,9 +177,9 @@ local objScrollTo = |objIndex|do
 	view:walkTo(obj.standPos:unpack())	-- TODO walkAlongPath cuz it just lerps
 end
 
-local objSetDir = |obj, ff6dir|do
-	-- convert from theirs to mine
-	obj.dirIndex = (1 - ff6dir) & 3
+local objSetDir = |objIndex, ff6dir|do
+	-- convert from theirs (clock hand) to mine (graph angle)
+	getObj(objIndex).dirIndex = (1 - ff6dir) & 3
 end
 
 local objMove = |objIndex, ff6dir, dist| do
@@ -229,8 +230,7 @@ local objScriptThreads = table()	-- keys = 0-63 to correspond with object indexe
 local objScript = |args|do
 	local objIndex = args!.objIndex
 	local block = args.block
-	local obj = getObj(objIndex)
-	local th = fork(args!.cb, obj)
+	local th = fork(args!.cb, objIndex)
 	-- what if two are issued for the same object?
 	-- do we block until the first is finished?
 	local oldth = objScriptThreads[objIndex]
@@ -253,16 +253,16 @@ end
 local sortObjects = ||do end
 
 -- in fact this function can be called from event-cmds and object-cmds, so TODO obj->objIndex
-local objSetVehicle = |args| do
-	local obj = args.objIndex and getObj(args.objIndex) or args!.obj
+local objSetVehicle = |objIndex, vehicleIndex, showRider| do
+	local obj = getObj(objIndex)
 	-- should this set magitech or should status flag 8 set magitech?
-	if args.vehicle == 2 then
+	if vehicleIndex == 2 then
 		obj.magitech = true
 	-- TODO other vehicles?
 	else
 		obj.magitech = nil
 	end
-	-- TODO .showRider or not
+	-- TODO showRider or not
 end
 
 -- character commands ... but are all character commands really object commands, that htey can be chars 0-15 and also objs 49-52 ?
@@ -369,8 +369,8 @@ local GameStart=||do
 		objSetSprite(0, 0)	-- sprite == 0 <-> terra
 		objSetPal(0, 2)
 
-		gameState.mapFlag736 = true
-		gameState.mapFlag752 = true
+		gameState.mapFlag736 = true		-- "Terra initialized" ... etc for following bits and following characters
+		gameState.mapFlag752 = true		-- "Terra available" ... etc
 
 		objSetName(14, 32)
 		charResetStats(14, 32)
@@ -394,18 +394,18 @@ local GameStart=||do
 		objSetStatus(14, 0x0008)
 		objSetStatus(15, 0x0008)
 
-		gameState.mapFlag267 = true
-		gameState.mapFlag483 = true
+		gameState.mapFlag267 = true	-- "WoB / Figaro Castle is East"
+		gameState.mapFlag483 = true	-- "pendant"
 
 		setParentMap{mapIndex=0, dir=84, pos={33, 0}}
 
-		if gameState.mapFlag767 then
+		if gameState.mapFlag767 then		-- "at least one save game"
 			loadGame()
-			if gameState.mapFlag767 then
+			if gameState.mapFlag767 then		-- "at least one save game"
 				restoreGame()
 				return
 			end
-			gameState.mapFlag766 = true
+			gameState.mapFlag766 = true	-- "go to Narshe scene after Magitech march"
 		end
 
 --_0a5e8e
@@ -414,12 +414,12 @@ local GameStart=||do
 		-- play the credits while showing the magitek walking in the snow
 		cutscene"intro"
 
-		if not gameState.mapFlag766 then break end
-	until gameState.mapFlag767
+		if not gameState.mapFlag766 then break end	-- "go to Narshe scene after Magitech march"
+	until gameState.mapFlag767	-- "at least one save game"
 
-	if gameState.mapFlag766 then
+	if gameState.mapFlag766 then	-- "go to Narshe scene after Magitech march"
 		loadGame()
-		if gameState.mapFlag767 then
+		if gameState.mapFlag767 then	-- "at least one save game"
 			restoreGame()
 			return
 		end
@@ -431,32 +431,32 @@ end
 -- "Long ago..."
 --_0c985b
 Prologue=||do
-	gameState.mapFlag460 = true
+	gameState.mapFlag460 = true	-- "song override"
 	playSong(0)
 	setMap{mapIndex=23, dir=2, pos={0x12, 0x19}, vehicle=0, manualFadeIn=true}
 	screenLocked = true
 	objScript{objIndex=48, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 4)
-	    objMove(objIndex, 0, 8)
-	    objMove(objIndex, 0, 8)
-	    objMove(objIndex, 0, 2)
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 0, 8)
+		objMove(objIndex, 0, 8)
+		objMove(objIndex, 0, 2)
 	end}
-	dialog(" Long ago, the War of the Magi\n     reduced the world to a\nscorched wasteland, and magic\n   simply ceased to exist. [17]e.[18]", {dontWait=true,showTextOnly=true})
+	dialog(" Long ago, the War of the Magi\n     reduced the world to a\nscorched wasteland, and magic\n   simply ceased to exist. [17]e.[18]", {dontWait=true,hideBG=true})
 	objSetVisible(49+0, false)
 	sortObjects()
 	objScript{objIndex=48, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 1)
+		objSetSpeed(objIndex, 1)
 	end}
 	sleep(1/2)
 	playSong(3)
 	sleep(1/2)
 	fadeIn(2)
 	objScript{objIndex=48, cb=|objIndex|do
-	    objMove(objIndex, 2, 8)
-	    objMove(objIndex, 2, 8)
-	    objMove(objIndex, 2, 2)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 2)
 	end}
-	sleep(36/15)
+	sleep(36/4)
 	fadeOut(8)
 	objWaitFor(48)
 	gameState.mapFlag1578 = true
@@ -465,27 +465,27 @@ Prologue=||do
 	sortObjects()
 	screenLocked = true
 	objScript{objIndex=48, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 1)
+		objSetSpeed(objIndex, 1)
 	end}
-	dialog("1000 years have passed... Iron,\ngunpowder, and steam engines\n  have been rediscovered, and\n   high technology reigns... [17]e.[18]", {dontWait=true,showTextOnly=true})
+	dialog("1000 years have passed... Iron,\ngunpowder, and steam engines\n  have been rediscovered, and\n   high technology reigns... [17]e.[18]", {dontWait=true,hideBG=true})
 	sleep(3/2)
 	fadeIn(2)
 	objScript{objIndex=48, cb=|objIndex|do
-	    objMove(objIndex, 0, 8)
-	    objMove(objIndex, 0, 8)
-	    objMove(objIndex, 0, 8)
+		objMove(objIndex, 0, 8)
+		objMove(objIndex, 0, 8)
+		objMove(objIndex, 0, 8)
 	end}
 	objScript{objIndex=16+23, cb=|objIndex|do
-	    objMove(objIndex, 2, 2)
-	    objMoveDiag(objIndex, 1)
-	    objMove(objIndex, 2, 3)
-	    objMoveDiag(objIndex, 2)
-	    objMove(objIndex, 2, 2)
+		objMove(objIndex, 2, 2)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 2, 3)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 2, 2)
 	end}
 	objScript{objIndex=16+24, cb=|objIndex|do
-	    objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 8)
 	end}
-	sleep(49/15)
+	sleep(49/4)
 	fadeOut(8)
 	objWaitFor(48)
 	setMap{mapIndex=244, dir=2, pos={0x07, 0x1b}, vehicle=0, manualFadeIn=true}
@@ -493,33 +493,33 @@ Prologue=||do
 	sortObjects()
 	screenLocked = true
 	objScript{objIndex=48, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 1)
+		objSetSpeed(objIndex, 1)
 	end}
-	dialog("    But there are some who\n  would enslave the world by\nreviving the dread destructive\n    force known as \"magic.\" [17]e.[18]", {dontWait=true,showTextOnly=true})
+	dialog("    But there are some who\n  would enslave the world by\nreviving the dread destructive\n    force known as \"magic.\" [17]e.[18]", {dontWait=true,hideBG=true})
 	sleep(2)
 	fadeIn(2)
 	objScript{objIndex=48, cb=|objIndex|do
-	    objMove(objIndex, 0, 8)
-	    objMove(objIndex, 0, 3)
-	    objMoveDiag(objIndex, 0)
-	    objMoveDiag(objIndex, 0)
-	    objMoveDiag(objIndex, 0)
-	    objMoveDiag(objIndex, 0)
-	    objMoveDiag(objIndex, 0)
-	    objMoveDiag(objIndex, 0)
-	    objMoveDiag(objIndex, 0)
-	    objMoveDiag(objIndex, 0)
-	    objMove(objIndex, 1, 3)
-	    objMove(objIndex, 2, 8)
-	    objMove(objIndex, 2, 6)
+		objMove(objIndex, 0, 8)
+		objMove(objIndex, 0, 3)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMove(objIndex, 1, 3)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 6)
 	end}
-	sleep(27/15)
+	sleep(27/4)
 	objScript{objIndex=16+0, cb=|objIndex|do
-	    objMove(objIndex, 2, 8)
-	    objMove(objIndex, 2, 8)
-	    objMove(objIndex, 2, 2)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 2)
 	end}
-	sleep(48/15)
+	sleep(48/4)
 	fadeOut(8)
 	objWaitFor(48)
 	gameState.mapFlag1578 = false
@@ -530,32 +530,32 @@ Prologue=||do
 	sortObjects()
 	screenLocked = true
 	objScript{objIndex=48, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 1)
+		objSetSpeed(objIndex, 1)
 	end}
-	dialog("      Can it be that those\n  in power are on the verge of\n     repeating a senseless\n      and deadly mistake? [17]K[18]", {dontWait=true,showTextOnly=true})
+	dialog("      Can it be that those\n  in power are on the verge of\n     repeating a senseless\n      and deadly mistake? [17]K[18]", {dontWait=true,hideBG=true})
 	sleep(2)
 	fadeIn(2)
-	sleep(20/15)
+	sleep(20/4)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
-	    objMove(objIndex, 2, 5)
+		objMove(objIndex, 2, 5)
 	end}
 	waitForFade()
-	sleep(40/15)
+	sleep(40/4)
 	fadeInSong{song=57, speed=32, altStart=true}
-	sleep(16/15)
+	sleep(16/4)
 	createObj(0)
 	createObj(14)
 	createObj(15)
 	sortObjects()
 	objScript{objIndex=14, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 12, 21)
+		objSetPos(objIndex, 12, 21)
 	end}
 	partySetChars(14, 15, 0)	-- vicks, wedge, terra
 	objScript{objIndex=15, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 10, 21)
+		objSetPos(objIndex, 10, 21)
 	end}
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 11, 23)
+		objSetPos(objIndex, 11, 23)
 	end}
 	objSetVisible(0, true)
 	objSetVisible(14, true)
@@ -565,49 +565,49 @@ Prologue=||do
 	objSetSolid(14, false)
 	objSetSolid(15, false)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 0)
-	    objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 0)
+		objSetSpeed(objIndex, 2)
 	end}
 	objScript{objIndex=14, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 0)
-	    objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 0)
+		objSetSpeed(objIndex, 2)
 	end}
 	objScript{objIndex=15, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 0)
-	    objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 0)
+		objSetSpeed(objIndex, 2)
 	end}
-	objSetVehicle{objIndex=0, vehicle=2, showRider=true}
-	objSetVehicle{objIndex=14, vehicle=2, showRider=true}
-	objSetVehicle{objIndex=15, vehicle=2, showRider=true}
+	objSetVehicle(0, 2, true)
+	objSetVehicle(14, 2, true)
+	objSetVehicle(15, 2, true)
 	objScript{objIndex=15, cb=|objIndex|do
-	    sleep(4/15)
-	    objMove(objIndex, 0, 5)
-	    objSetSpeed(objIndex, 1)
-	    objMove(objIndex, 0, 2)
-	    objSetDir(objIndex, 3)
+		sleep(4/15)
+		objMove(objIndex, 0, 5)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 0, 2)
+		objSetDir(objIndex, 3)
 	end}
 	objScript{objIndex=0, cb=|objIndex|do
-	    sleep(4/15)
-	    objMove(objIndex, 0, 6)
-	    objSetSpeed(objIndex, 1)
-	    objMoveDiag(objIndex, 0)
-	    objMove(objIndex, 0, 1)
-	    objMove(objIndex, 0, 2)
-	    objSetDir(objIndex, 3)
+		sleep(4/15)
+		objMove(objIndex, 0, 6)
+		objSetSpeed(objIndex, 1)
+		objMoveDiag(objIndex, 0)
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 0, 2)
+		objSetDir(objIndex, 3)
 	end}
 	objScript{objIndex=14, cb=|objIndex|do
-	    sleep(4/15)
-	    objMove(objIndex, 0, 8)
-	    objSetSpeed(objIndex, 1)
-	    objMove(objIndex, 0, 1)
-	    objMove(objIndex, 3, 1)
-	    sleep(16/15)
+		sleep(4/15)
+		objMove(objIndex, 0, 8)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 3, 1)
+		sleep(16/15)
 	end}
-	for i=1,7 do
+	for i=1,7-1 do
 		playSound(153)
 		sleep(1/4)
 	end
-	for i=1,5 do
+	for i=1,5-1 do
 		playSound(153)
 		sleep(1/2)
 	end
@@ -618,10 +618,10 @@ Prologue=||do
 	sleep(1)
 	screenLocked = false
 	objScript{objIndex=14, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objMove(objIndex, 3, 1)
-	    objSetSpeed(objIndex, 1)
-	    objMove(objIndex, 3, 1)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 1)
 	end}
 	playSound(153)
 	sleep(3/4)
@@ -633,8 +633,8 @@ Prologue=||do
 	dialog"WEDGE: Hard to believe an Esper's been found intact there, 1000 years after the War of the Magi...[22][24][18]"
 	sleep(1)
 	objScript{objIndex=15, cb=|objIndex|do
-	    objSetSpeed(objIndex, 1)
-	    objMove(objIndex, 3, 1)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 1)
 	end}
 	playSound(153)
 	sleep(1/4)
@@ -643,19 +643,19 @@ Prologue=||do
 	sleep(1)
 	dialog"VICKS: Think it's still alive?\nWEDGE: Probably...\n...judging from the urgency of our orders. [22][24][18]"
 	objScript{objIndex=14, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
-	    sleep(1/15)
-	    objSetDir(objIndex, 1)
+		objSetDir(objIndex, 2)
+		sleep(1/15)
+		objSetDir(objIndex, 1)
 	end}
 	sleep(1/2)
 	objScript{objIndex=15, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
-	    sleep(1/15)
-	    objSetDir(objIndex, 1)
+		objSetDir(objIndex, 2)
+		sleep(1/15)
+		objSetDir(objIndex, 1)
 	end}
 	sleep(1)
 	objScript{objIndex=15, cb=|objIndex|do
-	    objMove(objIndex, 1, 2)
+		objMove(objIndex, 1, 2)
 	end}
 	playSound(153)
 	sleep(1/2)
@@ -668,7 +668,7 @@ Prologue=||do
 	dialog"I heard she fried 50 of our Magitek Armored soldiers in under 3 minutes.[22][24][18]"
 	sleep(1)
 	objScript{objIndex=14, cb=|objIndex|do
-	    objMove(objIndex, 1, 1)
+		objMove(objIndex, 1, 1)
 	end}
 	playSound(153)
 	objWaitFor(14)
@@ -676,15 +676,15 @@ Prologue=||do
 	dialog"WEDGE: Not to worry. The Slave Crown on her head robs her of all conscious thought. She'll follow orders.[22][24][18]"
 	sleep(1)
 	objScript{objIndex=14, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objSetDir(objIndex, 2)
-	    sleep(1/15)
-	    objMoveDiag(objIndex, 2)
-	    objMove(objIndex, 2, 3)
-	    objSetSpeed(objIndex, 1)
-	    objMove(objIndex, 2, 1)
+		objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 2)
+		sleep(1/15)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 2, 3)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 2, 1)
 	end}
-	for i=1,5 do
+	for i=1,5-1 do
 		playSound(153)
 		sleep(1/4)
 	end
@@ -695,32 +695,32 @@ Prologue=||do
 	dialog"WEDGE: We'll approach from the east.\nMove out![22][MOG][18]"
 	sleep(1/2)
 	objScript{objIndex=15, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 	sleep(1/2)
 	objScript{objIndex=15, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objMove(objIndex, 2, 2)
-	    objMoveDiag(objIndex, 1)
-	    objMove(objIndex, 2, 4)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 2)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 2, 4)
 	end}
 	objScript{objIndex=14, cb=|objIndex|do
-	    sleep(3/15)
-	    objMove(objIndex, 2, 2)
-	    objSetSpeed(objIndex, 2)
-	    objMove(objIndex, 2, 3)
+		sleep(3/15)
+		objMove(objIndex, 2, 2)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 3)
 	end}
 	objScript{objIndex=0, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objMove(objIndex, 3, 1)
-	    objSetDir(objIndex, 2)
-	    sleep(1/15)
-	    objMove(objIndex, 2, 8)
-	    objMove(objIndex, 2, 2)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 2)
+		sleep(1/15)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 2)
 	end}
 	playSound(153)
 	playSound(153)
-	for i=1,15 do
+	for i=1,15-1 do
 		playSound(153)
 		sleep(1/4)
 	end
@@ -758,83 +758,83 @@ StartNarsheIntro=||do
 	setMap{mapIndex=19, dir=0, pos={0x26, 0x3a}, vehicle=0, manualFadeIn=true}
 	sleep(1/2)
 	fadeInSong{song=57, speed=32, altStart=true}
-	gameState.mapFlag460 = false
+	gameState.mapFlag460 = false	-- "song override"
 	spcInterrupt(16711810)
 	sleep(1/2)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objScrollTo(objIndex)
+		objScrollTo(objIndex)
 	end}
 	partySetChars(0, 14, 15)	-- terra, vicks, wedge
 	objSetVisible(0, true)
 	objScript{objIndex=14, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 37, 60)
-	    objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 37, 60)
+		objSetSpeed(objIndex, 2)
 	end}
 	objScript{objIndex=15, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 39, 60)
-	    objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 39, 60)
+		objSetSpeed(objIndex, 2)
 	end}
 	objSetVisible(14, true)
 	objSetVisible(15, true)
 	sortObjects()
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 0)
+		objSetDir(objIndex, 0)
 	end}
 	objScript{objIndex=14, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 0)
+		objSetDir(objIndex, 0)
 	end}
 	objScript{objIndex=15, cb=|objIndex|do
-	    objSetDir(objIndex, 0)
+		objSetDir(objIndex, 0)
 	end}
-	objSetVehicle{objIndex=0, vehicle=2, showRider=true}
-	objSetVehicle{objIndex=14, vehicle=2, showRider=true}
-	objSetVehicle{objIndex=15, vehicle=2, showRider=true}
+	objSetVehicle(0, 2, true)
+	objSetVehicle(14, 2, true)
+	objSetVehicle(15, 2, true)
 	giveGP(3000)
 	screenLocked = false
 	fadeIn(4)
 	objScript{objIndex=0, cb=|objIndex|do
-	    objMove(objIndex, 0, 8)
+		objMove(objIndex, 0, 8)
 	end}
 	objScript{objIndex=15, cb=|objIndex|do
-	    objMove(objIndex, 0, 6)
-	    objMove(objIndex, 1, 1)
-	    objMove(objIndex, 0, 1)
+		objMove(objIndex, 0, 6)
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 0, 1)
 	end}
 	objScript{objIndex=14, block=true, cb=|objIndex|do
-	    objMove(objIndex, 0, 3)
-	    objSetDir(objIndex, 3)
-	    sleep(10/15)
-	    objMove(objIndex, 0, 3)
-	    objMove(objIndex, 1, 1)
-	    objSetDir(objIndex, 0)
+		objMove(objIndex, 0, 3)
+		objSetDir(objIndex, 3)
+		sleep(10/15)
+		objMove(objIndex, 0, 3)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 0)
 	end}
 	objScript{objIndex=15, block=true, cb=|objIndex|do
-	    sleep(8/15)
-	    objSetDir(objIndex, 3)
+		sleep(8/15)
+		objSetDir(objIndex, 3)
 	end}
 	dialog"WEDGE: Let's put her on point.\nNo sense taking any risks.\nForward!"
 	objSetSolid(14, false)
 	objSetSolid(15, false)
 	objScript{objIndex=14, block=true, cb=|objIndex|do
-	    objMove(objIndex, 0, 1)
+		objMove(objIndex, 0, 1)
 	end}
 	objScript{objIndex=14, cb=|objIndex|do
-	    objMove(objIndex, 0, 3)
-	    obj.visible = false
+		objMove(objIndex, 0, 3)
+		objSetVisible(objIndex, false)
 	end}
 	objScript{objIndex=15, block=true, cb=|objIndex|do
-	    objMove(objIndex, 3, 2)
-	    objMove(objIndex, 0, 3)
-	    obj.visible = false
+		objMove(objIndex, 3, 2)
+		objMove(objIndex, 0, 3)
+		objSetVisible(objIndex, false)
 	end}
 	sortObjects()
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objMove(objIndex, 0, 1)
+		objMove(objIndex, 0, 1)
 	end}
 	objSetSolid(14, true)
 	objSetSolid(15, true)
 
-	-- player has control?
+	-- "disable sprint shoes"
 	gameState.mapFlag449 = true
 end
 
@@ -868,8 +868,9 @@ scene_generated.startClient = |:, client_, loaded|do
 		standPos = vec3(0, 0, 0),
 		dirIndex = 0,
 		-- we do want the view with the client, just for setting and drawing the stage...
+		-- or should I have a separate army for the view, and another separate army for the non-party characters?
 		army = client.armies[4],--Army{affiliation='good', player=Player()},
-		anim = anims.imp,
+		hidden = true,
 	}
 	-- even when the party is nonzero the view will move, so ...
 	client.view.tiltUpAngle = 10

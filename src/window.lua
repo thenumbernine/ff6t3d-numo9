@@ -62,6 +62,7 @@ Window.init = |:,args|do
 	self.hidden = args.hidden
 	self.noInteraction = args.noInteraction	-- hides >, disables arrow input
 	self.hideCursor = args.hideCursor		-- hides > only
+	self.hideBG = args.hideBG
 	self:refreshBorder()
 	self:setLines(args.lines or {})
 
@@ -184,7 +185,9 @@ Window.draw = |:|do
 		blend(0)	-- add
 		--blend(1)	-- avg
 	end
-	ui:drawWindow(self.border)
+	if not self.hideBG then
+		ui:drawWindow(self.border)
+	end
 	local box = box2(self.border.min+1, self.border.max-1)
 	local cursor = box.min - 1
 	-- TODO some (more) and (less) display

@@ -55,6 +55,7 @@ Entity.init = |:,args| do
 
 	-- allow args to override self, which could have been set from job
 	self.anim = args.anim ?? self.anim
+	self.hidden = args.hidden
 	self.animSpeed = args.animSpeed ?? self.animSpeed
 	self.spriteIndex = args.spriteIndex ?? self.spriteIndex
 	self.spriteWidth = args.spriteWidth ?? self.spriteWidth
@@ -336,6 +337,8 @@ end
 
 
 Entity.draw = |:,client|do
+	if self.hidden then return end
+
 	local view = client.view
 
 --[[ TODO debugging, or merge this with battle stuff?
@@ -498,7 +501,7 @@ Entity.moveToStage = |:, destStage, destStandPos|do
 	self.standPos:set(destStandPos:unpack())
 	self.pos:set((destStandPos + vec3(.5, .5, 1)):unpack())
 	self:setStandPos(destStandPos:unpack())
-trace('relocated ent to stage', destStage.index, 'standPos', self.standPos)
+--trace('relocated ent to stage', destStage.index, 'standPos', self.standPos)
 end
 
 -- used for drawing text in 3D env

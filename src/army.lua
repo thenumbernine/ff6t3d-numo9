@@ -120,7 +120,7 @@ Army.isFriends = |:, otherArmy| do
 end
 
 Army.moveToStage = |:, destStage, destStandPos| do
-trace('Army.moveToStage', destStandPos)
+--trace('Army.moveToStage', destStandPos)
 	for _,ent in ipairs(self.ents) do
 		ent:moveToStage(destStage, destStandPos)
 	end
