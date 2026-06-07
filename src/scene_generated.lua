@@ -46,6 +46,57 @@ local charArmies = {}
 -- and here's where we hide characters while they are not being used
 local dummyStage
 
+local mapFlagIndex_inWoR = 164
+local mapFlagIndex_charSwitchFlags = 416
+local mapFlagIndex_partyDir = 432
+local mapFlagIndex_charInitFlags = 736
+local mapFlagIndex_charAvailFlags = 752
+
+-- map flag getter
+-- this is its own function because some flags double as vars, so I'll need to conditionally read/write their values
+local mapFlagSet = |flagIndex, value|do
+	-- 164 is 'inWoR'
+	-- 416-431 are the 'charSwitch' options
+	if flagIndex == 432 then	-- "party is facing up"
+		client.army.leader.dirIndex = 1
+	elseif flagIndex == 433 then	-- "party is facing right"
+		client.army.leader.dirIndex = 0
+	elseif flagIndex == 434 then	-- "party is facing down"
+		client.army.leader.dirIndex = 3
+	elseif flagIndex == 435 then	-- "party is facing left"
+		client.army.leader.dirIndex = 2
+	else
+		gameState['mapFlags'..flagIndex] = value
+	end
+end
+
+local mapFlagGet = |flagIndex|do
+	if flagIndex == 432 then	-- "party is facing up"
+		return client.army.leader.dirIndex == 1
+	elseif flagIndex == 433 then	-- "party is facing right"
+		return client.army.leader.dirIndex == 0
+	elseif flagIndex == 434 then	-- "party is facing down"
+		return client.army.leader.dirIndex == 3
+	elseif flagIndex == 435 then	-- "party is facing left"
+		return client.army.leader.dirIndex == 2
+	else
+		return gameState['mapFlags'..flagIndex]
+	end
+end
+
+-- call a callback associated with a character-index
+--  based on whether that character's flag is set (flags 416-431)
+local charSwitch = |opts|do
+	for _,opt in ipairs(opts) do
+		local charIndex, cb = table.unpack(opt)
+		assert.ge(charIndex, 0)
+		assert.lt(charIndex, 16)	-- or do party indexes work?
+		if mapFlagGet(mapFlagIndex_charSwitchFlags+charIndex) then
+			return cb()
+		end
+	end
+end
+
 --[[
 objects:
 0-15 = characters
@@ -80,6 +131,10 @@ local charResetStats = |charIndex, statsIndex|do
 		-- TODO setters? for jobs?
 		char[k] = v
 	end
+
+	-- is this the same as "initializing" the character?
+	-- should I set mapFlagIndex_charInitFlags ?
+	mapFlagSet(mapFlagIndex_charInitFlags+charIndex, true)
 end
 
 local objSetSprite = |objIndex, spriteIndex| do
@@ -112,11 +167,86 @@ local giveGP = |gp|do
 	client.player.gold += gp
 end
 
---[[
-there's 4 parties ... 0 is uncontrolled?  1 is primary, 2,3 are also used in phoenix cave, kefka's tower ...
-which is this for?  active party?  but this call is before partySetActive ...
---]]
+local setUserControl = |value|do
+	client.canTurnCamera = value
+	client.canControlLeader = value
+end
+
+local charEntGetIndex=|e|(
+	 (table.find(characters, e)
+		or error("couldn't find army ent in characters...")
+	)-1
+)
+
+local setCharSwitchFlags=|cond|do
+	for i=0,15 do
+		mapFlagSet(mapFlagIndex_charSwitchFlags+i, 0)
+	end
+	if cond == 0xde then
+	--0xde = all characters in the current active party.
+		for _,ent in ipairs(client.army.ents) do
+			mapFlagSet(charEntGetIndex(ent)-1, true)
+		end
+	elseif cond == 0xdf then
+	--0xdf = all characters that are currently active objects.
+		-- "current active objects"
+		-- does that mean objects that have objScripts running and are characters?
+		-- or does it mean objects that are characters that had 'createObject' called?
+		error("not used and idk?")
+	elseif cond == 0xe0 then
+	--0xe0 = all initialied characters (name, properties, etc)
+		for i=0,15 do
+			mapFlagSet(mapFlagIndex_charSwitchFlags+i,
+				mapFlagGet(mapFlagIndex_charInitFlags+i)
+			)
+		end
+	elseif cond == 0xe1 then
+	--0xe1 = all characters available in the party select screen
+		for i=0,15 do
+			mapFlagSet(mapFlagIndex_charSwitchFlags+i,
+				mapFlagGet(mapFlagIndex_charAvailFlags+i)
+			)
+		end
+	elseif cond == 0xe2 then
+	--0xe2 = the topmost character in the party (/ leader)
+		mapFlagSet(mapFlagIndex_charSwitchFlags + getEntGetIndex(client.army.leader), true)
+	elseif cond == 0xe3 then
+	--0xe3 = all characters in all parties
+		for i=1,3 do
+			for _,e in ipairs(client.armies[i].ents) do
+				mapFlagSet(
+					mapFlagIndex_charSwitchFlags + getEntGetIndex(e),
+					true
+				)
+			end
+		end
+	elseif cond == 0xe4 then
+	--0xe4 = "sets a switch for the current active party index"
+	-- looks like 416-431 are referenced after
+	-- and 708-719 are referenced after
+	-- party #1-3 flag #0-3
+		error("idk and not yet?")
+	else
+		error("setCharSwitchFlags unknown cond "..cond)
+	end
+end
+
 local partySetChars = |...|do
+	-- there's 4 parties ... 0 is uncontrolled?  1 is primary, 2,3 are also used in phoenix cave, kefka's tower ...
+	-- which is this for?  active party?  but this call is before partySetActive ...
+	-- where should I store active party?
+	-- what about when the view is the active party?
+	local clientArmy = client.armies[1]
+	-- first give all characters in party back
+	while #clientArmy.ents > 0 do
+		local e = clientArmy.ents[1]
+		charArmies[1+charEntGetIndex(e)]:addEnt(e)
+	end
+	-- next take the ents requested
+	for i=1,select('#', ...) do
+		local charIndex = select(i, ...)
+		clientArmy:addEnt(characters![1+charIndex])
+	end
 end
 
 local partySetActive = |partyIndex|do
@@ -145,6 +275,7 @@ end
 local objSetVisible = |objIndex, visible|do
 	getObj(objIndex).hidden = not visible
 end
+
 local objSetSolid = |objIndex, solid|do
 	getObj(objIndex).solid = solid
 end
@@ -265,6 +396,24 @@ local objSetVehicle = |objIndex, vehicleIndex, showRider| do
 	-- TODO showRider or not
 end
 
+local objIncHP=|objIndex, x|do
+	local obj = getObj(objIndex)
+	if x == math.huge then
+		obj.hp = obj:stat'hpMax'
+	else
+		obj.hp += x
+	end
+end
+
+local objIncMP=|objIndex, x|do
+	local obj = getObj(objIndex)
+	if x == math.huge then
+		obj.mp = obj:stat'mpMax'
+	else
+		obj.mp += x
+	end
+end
+
 -- character commands ... but are all character commands really object commands, that htey can be chars 0-15 and also objs 49-52 ?
 -- TODO map flags to attributes and add/remove those.
 local objSetStatus = |objIndex, statusFlags|do
@@ -277,6 +426,7 @@ local objSetStatus = |objIndex, statusFlags|do
 		obj.magitech = true
 	end
 end
+
 local objRemoveStatus = |objIndex, statusFlags|do
 	--getObj(objIndex).statusFlags &= ~statusFlags
 	local obj = getObj(objIndex)
@@ -284,6 +434,7 @@ local objRemoveStatus = |objIndex, statusFlags|do
 		obj.magitech = false
 	end
 end
+
 local objToggleStatus = |objIndex, statusFlags|do
 	--getObj(objIndex).statusFlags ~~= statusFlags
 	local obj = getObj(objIndex)
@@ -350,6 +501,164 @@ end
 -- THE GENERATED GAME SCRIPT                                  --
 ----------------------------------------------------------------
 
+---------------- Generic ----------------
+
+--[[
+sets the for-chracacter-flags 416-419
+based on the party-direction flags 432-435
+
+This means a subsequent charSwitch() indexes imply...
+	0 = up
+	1 = right
+	2 = down
+	3 = left
+...instead of the typcial TERRA->UMARO
+--]]
+--_0aca64:
+SetCharFlagForDir=||do
+	-- ahhh, flags 416-431 are the "charSwitch" flags
+	-- this clears the first 4 ...
+	mapFlagSet(416, false)	-- "TERRA"
+	mapFlagSet(417, false)	-- "LOCKE"
+	mapFlagSet(418, false)	-- "CYAN"
+	mapFlagSet(419, false)	-- "SHADOW"
+
+	-- and this sets the first 4 based on the dir
+	if mapFlagGet(432) then	-- "party is facing up"
+		mapFlagSet(416, true)	-- set "TERRA"
+	end
+	if mapFlagGet(433) then	-- "party is facing right"
+		mapFlagSet(417, true)	-- set "LOCKE"
+	end
+	if mapFlagGet(434) then	-- "party is facing down"
+		mapFlagSet(418, true)	-- set "CYAN"
+	end
+	if mapFlagGet(435) then	-- "party is facing left"
+		mapFlagSet(419, true)	-- set "SHADOW"
+	end
+end
+
+-- "this is a classroom for beginners" calls this ...
+-- and celes "grandad you have to eat"
+-- and edgar "get ready" "yes sir"
+--_0aca8d:
+MoveToFaceUpAtNPC=||do
+	SetCharFlagForDir()
+	charSwitch{
+		-- if facing down
+		{2, ||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMoveDiag(objIndex, 2)
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 0)
+			end}
+		end},
+		-- if facing right
+		{1, ||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 0)
+			end}
+		end},
+		-- if facing left
+		{3, ||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 3, 1)
+				objSetDir(objIndex, 0)
+			end}
+		end},
+	}
+end
+
+--_0ac766:
+UpdateAndShowParty=||do
+	updateParty()
+	objSetVisible(49, true)
+	objSetVisible(50, true)
+	objSetVisible(51, true)
+	objSetVisible(52, true)
+end
+
+-- set party to the character whose flag is set
+-- I guess this is proof charSwitch is just one and not all
+-- now is it sync or async?
+--_0ac6ac:
+SetPartyForCharFlag=||do
+	setCharSwitchFlags(0xde)
+	for i=0,13 do
+		if mapFlagGet(mapFlagIndex_charSwitchFlags + i) then
+			UpdateAndShowParty()
+			partySetChars(i)
+			return
+		end
+	end
+end
+
+--_0b2e2b:
+PartySetSolid=||do
+	objSetSolid(49, true)
+	objSetSolid(50, true)
+	objSetSolid(51, true)
+	objSetSolid(52, true)
+end
+
+--_0b2e34:
+PartySetNotSolid=||do
+	objSetSolid(49, false)
+	objSetSolid(50, false)
+	objSetSolid(51, false)
+	objSetSolid(52, false)
+end
+
+--_0acb95:
+PartyHideAllExceptLeaderAndGiveUserControl=||do
+	objSetVisible(50, false)
+	objSetVisible(51, false)
+	objSetVisible(52, false)
+	sortObjects()
+	updateParty()
+	setUserControl(true)
+end
+
+--_0ce499:
+RestoreParty=||do
+	-- why not use objSetFullHPMP?
+	objIncHP(49, math.huge)
+	objIncHP(50, math.huge)
+	objIncHP(51, math.huge)
+	objIncHP(52, math.huge)
+	objIncMP(49, math.huge)
+	objIncMP(50, math.huge)
+	objIncMP(51, math.huge)
+	objIncMP(52, math.huge)
+	objRemoveStatus(49, 0x4000)	-- "interceptor" flag
+	objRemoveStatus(50, 0x4000)
+	objRemoveStatus(51, 0x4000)
+	objRemoveStatus(52, 0x4000)
+end
+
+--_0c36a6:
+MagiciteGhost=||do
+	dialog"Seems you have a piece of Magicite."
+	if prompt{
+		"Want to learn more about Espers?",
+		{'Yes', 'No'},
+	} ~= 'Yes' then return end
+
+	dialog"To use an Esper it must be equipped. Choose \"Skills\" from the menu, then select \"Espers.\""
+	dialog"During battle, select Magic, and press up on the Control Pad. Press the A Button to use the Esper."
+	dialog"Remember, an Esper can only be used once per battle."
+	dialog"\n[CENTERED]Learning Magic"
+	dialog"Learn new spells by equipping Espers. Switch Espers to learn different sets of spells."
+	dialog"The higher the \"Learning Speed\" the faster a spell is learned."
+	dialog"When equipped, some Espers will raise qualities (Strength, HP, MP etc.) to their maximum limits at the next \"level up.\""
+end
+
+---------------- Start ----------------
+
 --_0a5e33
 local GameStart=||do
 	repeat
@@ -369,8 +678,8 @@ local GameStart=||do
 		objSetSprite(0, 0)	-- sprite == 0 <-> terra
 		objSetPal(0, 2)
 
-		gameState.mapFlag736 = true		-- "Terra initialized" ... etc for following bits and following characters
-		gameState.mapFlag752 = true		-- "Terra available" ... etc
+		mapFlagSet(736, true)		-- "Terra initialized" ... etc for following bits and following characters
+		mapFlagSet(752, true)		-- "Terra available" ... etc
 
 		objSetName(14, 32)
 		charResetStats(14, 32)
@@ -394,18 +703,18 @@ local GameStart=||do
 		objSetStatus(14, 0x0008)
 		objSetStatus(15, 0x0008)
 
-		gameState.mapFlag267 = true	-- "WoB / Figaro Castle is East"
-		gameState.mapFlag483 = true	-- "pendant"
+		mapFlagSet(267, true)	-- "WoB / Figaro Castle is East"
+		mapFlagSet(483, true)	-- "pendant"
 
 		setParentMap{mapIndex=0, dir=84, pos={33, 0}}
 
-		if gameState.mapFlag767 then		-- "at least one save game"
+		if mapFlagGet(767) then		-- "at least one save game"
 			loadGame()
-			if gameState.mapFlag767 then		-- "at least one save game"
+			if mapFlagGet(767) then		-- "at least one save game"
 				restoreGame()
 				return
 			end
-			gameState.mapFlag766 = true	-- "go to Narshe scene after Magitech march"
+			mapFlagSet(766, true)	-- "go to Narshe scene after Magitech march"
 		end
 
 --_0a5e8e
@@ -414,12 +723,12 @@ local GameStart=||do
 		-- play the credits while showing the magitek walking in the snow
 		cutscene"intro"
 
-		if not gameState.mapFlag766 then break end	-- "go to Narshe scene after Magitech march"
-	until gameState.mapFlag767	-- "at least one save game"
+		if not mapFlagGet(766) then break end	-- "go to Narshe scene after Magitech march"
+	until mapFlagGet(767)	-- "at least one save game"
 
-	if gameState.mapFlag766 then	-- "go to Narshe scene after Magitech march"
+	if mapFlagGet(766) then	-- "go to Narshe scene after Magitech march"
 		loadGame()
-		if gameState.mapFlag767 then	-- "at least one save game"
+		if mapFlagGet(767) then	-- "at least one save game"
 			restoreGame()
 			return
 		end
@@ -431,7 +740,7 @@ end
 -- "Long ago..."
 --_0c985b
 Prologue=||do
-	gameState.mapFlag460 = true	-- "song override"
+	mapFlagSet(460, true)	-- "song override"
 	playSong(0)
 	setMap{mapIndex=23, dir=2, pos={0x12, 0x19}, vehicle=0, manualFadeIn=true}
 	screenLocked = true
@@ -442,7 +751,7 @@ Prologue=||do
 		objMove(objIndex, 0, 2)
 	end}
 	dialog(" Long ago, the War of the Magi\n     reduced the world to a\nscorched wasteland, and magic\n   simply ceased to exist. [17]e.[18]", {dontWait=true,hideBG=true})
-	objSetVisible(49+0, false)
+	objSetVisible(49, false)
 	sortObjects()
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
@@ -459,9 +768,9 @@ Prologue=||do
 	sleep(36/4)
 	fadeOut(8)
 	objWaitFor(48)
-	gameState.mapFlag1578 = true
+	mapFlagSet(1578, true)
 	setMap{mapIndex=20, dir=2, pos={0x26, 0x36}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
-	objSetVisible(49+0, false)
+	objSetVisible(49, false)
 	sortObjects()
 	screenLocked = true
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -489,7 +798,7 @@ Prologue=||do
 	fadeOut(8)
 	objWaitFor(48)
 	setMap{mapIndex=244, dir=2, pos={0x07, 0x1b}, vehicle=0, manualFadeIn=true}
-	objSetVisible(49+0, false)
+	objSetVisible(49, false)
 	sortObjects()
 	screenLocked = true
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -522,11 +831,11 @@ Prologue=||do
 	sleep(48/4)
 	fadeOut(8)
 	objWaitFor(48)
-	gameState.mapFlag1578 = false
+	mapFlagSet(1578, false)
 
 	-- Narshe Cliff Intro:
 	setMap{mapIndex=18, dir=0, pos={0x0b, 0x07}, vehicle=0, manualFadeIn=true}
-	objSetVisible(49+0, false)
+	objSetVisible(49, false)
 	sortObjects()
 	screenLocked = true
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -758,7 +1067,7 @@ StartNarsheIntro=||do
 	setMap{mapIndex=19, dir=0, pos={0x26, 0x3a}, vehicle=0, manualFadeIn=true}
 	sleep(1/2)
 	fadeInSong{song=57, speed=32, altStart=true}
-	gameState.mapFlag460 = false	-- "song override"
+	mapFlagSet(460, false)	-- "song override"
 	spcInterrupt(16711810)
 	sleep(1/2)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -835,16 +1144,28 @@ StartNarsheIntro=||do
 	objSetSolid(15, true)
 
 	-- "disable sprint shoes"
-	gameState.mapFlag449 = true
+	mapFlagSet(449, true)
 end
 
+-- TODO make a 'narshe' script section for all the narshe maps...
+--_0cb1e7:
+NarsheOpenSecretCave=||do
+	setMapLayer{layer=1, x=14, y=54, w=3, h=3, data={246, 247, 210, 82, 0, 248, 98, 0, 97}}
+	setMapLayer{layer=2, x=14, y=54, w=3, h=3, data={219, 219, 1, 219, 219, 219, 219, 251, 240}}
+	refreshMapLayerChanges()
+end
+
+---------------- map18_ ----------------
+-- Narshe mountaintop
+
 ---------------- map19_ ----------------
+-- Narshe South Exterior Intro
 
 map19_touch0=||do
 	objSetSolid(14, false)
 	objSetSolid(15, false)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objScrollTo(objIndex)
+		objScrollTo(objIndex)
 	end}
 	partySetChars(0)
 	objSetVisible(0, true)
@@ -852,402 +1173,403 @@ map19_touch0=||do
 	createObj(14)
 	createObj(15)
 	objScript{objIndex=14, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 38, 50)
-	    objSetDir(objIndex, 2)
-	    objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 38, 50)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
 	end}
 	objScript{objIndex=15, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 38, 50)
-	    objSetDir(objIndex, 2)
-	    objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 38, 50)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
 	end}
 	objSetVisible(14, true)
 	objSetVisible(15, true)
 	sortObjects()
 	objScript{objIndex=14, cb=|objIndex|do
-	    objMove(objIndex, 2, 2)
-	    objSetDir(objIndex, 0)
+		objMove(objIndex, 2, 2)
+		objSetDir(objIndex, 0)
 	end}
 	objScript{objIndex=15, block=true, cb=|objIndex|do
-	    objMove(objIndex, 2, 1)
-	    objMove(objIndex, 1, 2)
-	    objSetDir(objIndex, 2)
-	    sleep(2/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 3)
+		objMove(objIndex, 2, 1)
+		objMove(objIndex, 1, 2)
+		objSetDir(objIndex, 2)
+		sleep(2/15)
+		objSetDir(objIndex, 3)
 	end}
 	dialog"WEDGE: The Esper's gotta be in here.\nMove out!"
 	objScript{objIndex=14, cb=|objIndex|do
-	    objMove(objIndex, 0, 2)
-	    objSetVisible(objIndex, false)
+		objMove(objIndex, 0, 2)
+		objSetVisible(objIndex, false)
 	end}
 	objScript{objIndex=15, block=true, cb=|objIndex|do
-	    objMove(objIndex, 3, 2)
-	    objMove(objIndex, 0, 1)
-	    objSetVisible(objIndex, false)
+		objMove(objIndex, 3, 2)
+		objMove(objIndex, 0, 1)
+		objSetVisible(objIndex, false)
 	end}
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 1)
-	    sleep(2/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 0)
-	    sleep(6/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 1)
+		sleep(2/15)
+		objSetDir(objIndex, 0)
+		sleep(6/15)
+		objMove(objIndex, 0, 1)
 	end}
 	objSetSolid(14, true)
 	objSetSolid(15, true)
 end
 
 map19_touch1=||do
-	if gameState.mapFlag296 then return end
+	if mapFlagGet(296) then return end
 	createObj(16)
 	createObj(17)
 	objScript{objIndex=16+0, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 37, 32)
+		objSetPos(objIndex, 37, 32)
 	end}
 	objScript{objIndex=16+1, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 39, 32)
+		objSetPos(objIndex, 39, 32)
 	end}
-	objSetVisible(49+0, true)
-	objSetVisible(49+1, true)
+	objSetVisible(49, true)
+	objSetVisible(50, true)
 	sortObjects()
 	objScript{objIndex=16+0, cb=|objIndex|do
-	    objMove(objIndex, 2, 3)
+		objMove(objIndex, 2, 3)
 	end}
 	objScript{objIndex=16+1, block=true, cb=|objIndex|do
-	    objMove(objIndex, 2, 3)
+		objMove(objIndex, 2, 3)
 	end}
 	dialog("GUARD: Imperial Magitek Armor?\nNot even Narshe's safe anymore!", {bottomOfScreen=true})
 	objScript{objIndex=16+0, cb=|objIndex|do
-	    objMove(objIndex, 2, 3)
-	    objSetDir(objIndex, 1)
+		objMove(objIndex, 2, 3)
+		objSetDir(objIndex, 1)
 	end}
 	objScript{objIndex=16+1, block=true, cb=|objIndex|do
-	    objMove(objIndex, 2, 3)
-	    objSetDir(objIndex, 3)
+		objMove(objIndex, 2, 3)
+		objSetDir(objIndex, 3)
 	end}
 	battle{eventBattleOptionsIndex=1, background=63}
 	post_battle()
-	objSetVisible(49+0, false)
-	objSetVisible(49+1, false)
+	objSetVisible(49, false)
+	objSetVisible(50, false)
 	sortObjects()
 	fadeIn()
 	waitForFade()
-	gameState.mapFlag296 = true
-	userControl = true
+	mapFlagSet(296, true)
+	setUserControl(true)
 end
 
 map19_touch2=||do
-	if gameState.mapFlag297 then return end
+	if mapFlagGet(297) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 1)
+		objSetDir(objIndex, 1)
 	end}
 	createObj(16)
 	createObj(18)
 	objScript{objIndex=16+0, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 46, 30)
-	    objSetDir(objIndex, 2)
+		objSetPos(objIndex, 46, 30)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=16+2, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 46, 31)
-	    objSetDir(objIndex, 2)
+		objSetPos(objIndex, 46, 31)
+		objSetDir(objIndex, 2)
 	end}
-	objSetVisible(49+0, true)
-	objSetVisible(49+2, true)
+	objSetVisible(49, true)
+	objSetVisible(51, true)
 	sortObjects()
 	objScript{objIndex=16+0, cb=|objIndex|do
-	    objMove(objIndex, 2, 4)
+		objMove(objIndex, 2, 4)
 	end}
 	objScript{objIndex=16+2, block=true, cb=|objIndex|do
-	    objMove(objIndex, 2, 4)
+		objMove(objIndex, 2, 4)
 	end}
 	dialog("GUARD: Machine-riding,\nself-important swine!\nTake this!", {bottomOfScreen=true})
 	objScript{objIndex=16+2, block=true, cb=|objIndex|do
-	    objMove(objIndex, 2, 1)
-	    objMoveDiag(objIndex, 2)
-	    objMove(objIndex, 3, 1)
-	    objMove(objIndex, 2, 2)
-	    objSetDir(objIndex, 3)
+		objMove(objIndex, 2, 1)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 2, 2)
+		objSetDir(objIndex, 3)
 	end}
 	sleep(1/2)
 	playSound(151)
-	sleep(1/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+	sleep(1/4)
 	playSound(151)
 	objScript{objIndex=16+2, block=true, cb=|objIndex|do
-	    objMove(objIndex, 3, 2)
+		objMove(objIndex, 3, 2)
 	end}
 	battle{eventBattleOptionsIndex=0, background=63}
 	post_battle()
-	objSetVisible(49+2, false)
+	objSetVisible(51, false)
 	sortObjects()
 	fadeIn()
 	waitForFade()
 	sleep(1/2)
 	objScript{objIndex=16+0, block=true, cb=|objIndex|do
-	    objMove(objIndex, 0, 4)
-	    objSetVisible(objIndex, false)
+		objMove(objIndex, 0, 4)
+		objSetVisible(objIndex, false)
 	end}
 	sortObjects()
-	gameState.mapFlag297 = true
-	userControl = true
+	mapFlagSet(297, true)
+	setUserControl(true)
 end
 map19_touch3=map19_touch2
 
 map19_touch4=||do
-	if gameState.mapFlag298 then return end
+	if mapFlagGet(298) then return end
 	createObj(16)	-- getObj(16) <-> npcs[0]
 	createObj(17)
 	createObj(18)
 	createObj(19)
 	objScript{objIndex=16+0, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 44, 19)
-	    objSetDir(objIndex, 2)
+		objSetPos(objIndex, 44, 19)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=16+1, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 45, 19)
-	    objSetDir(objIndex, 2)
+		objSetPos(objIndex, 45, 19)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=16+2, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 44, 20)
-	    objSetDir(objIndex, 2)
+		objSetPos(objIndex, 44, 20)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=16+3, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 45, 20)
-	    objSetDir(objIndex, 2)
+		objSetPos(objIndex, 45, 20)
+		objSetDir(objIndex, 2)
 	end}
-	objSetVisible(49+0, true)
-	objSetVisible(49+1, true)
-	objSetVisible(49+2, true)
-	objSetVisible(49+3, true)
+	objSetVisible(49, true)
+	objSetVisible(50, true)
+	objSetVisible(51, true)
+	objSetVisible(52, true)
 	sortObjects()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 1)
+		objSetDir(objIndex, 1)
 	end}
 	objScript{objIndex=16+2, cb=|objIndex|do
-	    objMove(objIndex, 2, 6)
-	    objMove(objIndex, 3, 1)
+		objMove(objIndex, 2, 6)
+		objMove(objIndex, 3, 1)
 	end}
 	objScript{objIndex=16+3, cb=|objIndex|do
-	    objMove(objIndex, 2, 4)
-	    objMoveDiag(objIndex, 2)
-	    objMove(objIndex, 3, 1)
+		objMove(objIndex, 2, 4)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 3, 1)
 	end}
 	objScript{objIndex=16+0, cb=|objIndex|do
-	    objMove(objIndex, 2, 7)
-	    objSetDir(objIndex, 3)
+		objMove(objIndex, 2, 7)
+		objSetDir(objIndex, 3)
 	end}
 	objScript{objIndex=16+1, block=true, cb=|objIndex|do
-	    objMove(objIndex, 2, 6)
-	    objMove(objIndex, 3, 1)
+		objMove(objIndex, 2, 6)
+		objMove(objIndex, 3, 1)
 	end}
 	dialog"GUARD: Narshe's freedom depends on us!"
 	sleep(1/2)
 	playSound(151)
 	objScript{objIndex=16+2, cb=|objIndex|do
-	    objMove(objIndex, 3, 4)
+		objMove(objIndex, 3, 4)
 	end}
 	objScript{objIndex=16+3, block=true, cb=|objIndex|do
-	    objMove(objIndex, 3, 4)
+		objMove(objIndex, 3, 4)
 	end}
 	battle{eventBattleOptionsIndex=2, background=63}
 	post_battle()
-	objSetVisible(49+2, false)
-	objSetVisible(49+3, false)
+	objSetVisible(51, false)
+	objSetVisible(52, false)
 	sortObjects()
 	fadeIn()
 	waitForFade()
 	sleep(1/2)
 	objScript{objIndex=16+0, cb=|objIndex|do
-	    objMove(objIndex, 3, 1)
+		objMove(objIndex, 3, 1)
 	end}
 	objScript{objIndex=16+1, block=true, cb=|objIndex|do
-	    objMove(objIndex, 3, 1)
+		objMove(objIndex, 3, 1)
 	end}
 	sleep(1/2)
 	objScript{objIndex=16+0, cb=|objIndex|do
-	    objMove(objIndex, 3, 4)
+		objMove(objIndex, 3, 4)
 	end}
 	objScript{objIndex=16+1, block=true, cb=|objIndex|do
-	    objMove(objIndex, 3, 4)
+		objMove(objIndex, 3, 4)
 	end}
 	battle{eventBattleOptionsIndex=1, background=63}
 	post_battle()
-	objSetVisible(49+0, false)
-	objSetVisible(49+1, false)
+	objSetVisible(49, false)
+	objSetVisible(50, false)
 	sortObjects()
 	fadeIn()
 	waitForFade()
-	gameState.mapFlag298 = true
-	userControl = true
+	mapFlagSet(298, true)
+	setUserControl(true)
 end
 
 map19_touch5=||do
-	if gameState.mapFlag304 then return end
+	if mapFlagGet(304) then return end
 	createObj(16)
 	createObj(17)
 	createObj(18)
 	createObj(19)
 	objScript{objIndex=16+0, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 38, 9)
-	    objSetDir(objIndex, 2)
-	    objSetSpeed(objIndex, 3)
+		objSetPos(objIndex, 38, 9)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 3)
 	end}
 	objScript{objIndex=16+2, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 38, 10)
-	    objSetDir(objIndex, 2)
-	    objSetSpeed(objIndex, 3)
+		objSetPos(objIndex, 38, 10)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 3)
 	end}
 	objScript{objIndex=16+3, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 38, 24)
-	    objSetDir(objIndex, 0)
-	    objSetSpeed(objIndex, 3)
+		objSetPos(objIndex, 38, 24)
+		objSetDir(objIndex, 0)
+		objSetSpeed(objIndex, 3)
 	end}
 	objScript{objIndex=16+1, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 38, 25)
-	    objSetDir(objIndex, 0)
-	    objSetSpeed(objIndex, 3)
+		objSetPos(objIndex, 38, 25)
+		objSetDir(objIndex, 0)
+		objSetSpeed(objIndex, 3)
 	end}
-	objSetVisible(49+0, true)
-	objSetVisible(49+1, true)
-	objSetVisible(49+2, true)
-	objSetVisible(49+3, true)
+	objSetVisible(49, true)
+	objSetVisible(50, true)
+	objSetVisible(51, true)
+	objSetVisible(52, true)
 	sortObjects()
 	objScript{objIndex=16+2, cb=|objIndex|do
-	    objMove(objIndex, 2, 2)
+		objMove(objIndex, 2, 2)
 	end}
 	objScript{objIndex=16+0, cb=|objIndex|do
-	    objMove(objIndex, 2, 2)
+		objMove(objIndex, 2, 2)
 	end}
 	objScript{objIndex=16+3, cb=|objIndex|do
-	    objMove(objIndex, 0, 2)
+		objMove(objIndex, 0, 2)
 	end}
 	objScript{objIndex=16+1, block=true, cb=|objIndex|do
-	    objMove(objIndex, 0, 2)
+		objMove(objIndex, 0, 2)
 	end}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 1)
+		objSetDir(objIndex, 1)
 	end}
 	dialog"GUARD: We've got 'em trapped, now!"
 	playSound(151)
-	sleep(1/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+	sleep(1/4)
 	playSound(151)
 	objScript{objIndex=16+2, cb=|objIndex|do
-	    objMove(objIndex, 2, 3)
+		objMove(objIndex, 2, 3)
 	end}
 	objScript{objIndex=16+0, cb=|objIndex|do
-	    objMove(objIndex, 2, 3)
+		objMove(objIndex, 2, 3)
 	end}
 	objScript{objIndex=16+3, cb=|objIndex|do
-	    objMove(objIndex, 0, 3)
+		objMove(objIndex, 0, 3)
 	end}
 	objScript{objIndex=16+1, block=true, cb=|objIndex|do
-	    objMove(objIndex, 0, 3)
+		objMove(objIndex, 0, 3)
 	end}
 	battle{eventBattleOptionsIndex=3, background=63}
 	post_battle()
-	objSetVisible(49+2, false)
-	objSetVisible(49+3, false)
-	objSetVisible(49+0, false)
-	objSetVisible(49+1, false)
+	objSetVisible(51, false)
+	objSetVisible(52, false)
+	objSetVisible(49, false)
+	objSetVisible(50, false)
 	sortObjects()
 	fadeIn()
 	waitForFade()
-	gameState.mapFlag304 = true
-	userControl = true
+	mapFlagSet(304, true)
+	setUserControl(true)
 end
 
 ---------------- map20_ ----------------
+-- Narshe South Exterior WoB
 
 map20_npc26=||do
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=16+26, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 	dialog"This is a classroom for the beginner. Here we answer your questions about the world.\nThink of us as your advisors..."
 	sleep(1/2)
 	objScript{objIndex=16+26, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 1)
-	    sleep(1/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 0)
+		objSetDir(objIndex, 1)
+		sleep(1/15)
+		objSetDir(objIndex, 0)
 	end}
-	sleep(1/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+	sleep(1/4)
 	playSound(44)
 	setMapLayer{layer=1, x=33, y=54, w=1, h=2, data={4, 20}, refresh=true}
 	sleep(1/2)
 	objScript{objIndex=16+26, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objMove(objIndex, 0, 3)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 3)
 	end}
 	objSetVisible(49+26, false)
-	gameState.mapFlag1698 = false
-	userControl = true
+	mapFlagSet(1698, false)
+	setUserControl(true)
 end
 
 map20_touch8=||do
-	if gameState.mapFlag118 or not gameState.mapFlag107 then return end
+	if mapFlagGet(118) or not mapFlagGet(107) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objMove(objIndex, 1, 1)
-	    objSetDir(objIndex, 0)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 0)
 	end}
-	if gameState.mapFlag559 then return end
+	if mapFlagGet(559) then return end
 	map20_touch9()
 end
 
 map20_touch10=||do
-	if gameState.mapFlag118 or not gameState.mapFlag107 then return end
+	if mapFlagGet(118) or not mapFlagGet(107) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objMove(objIndex, 3, 1)
-	    objSetDir(objIndex, 0)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 0)
 	end}
-	if gameState.mapFlag559 then return end
+	if mapFlagGet(559) then return end
 	map20_touch9()
 end
 
 map20_touch9=||do
-	if gameState.mapFlag118 or not gameState.mapFlag107 then return end
+	if mapFlagGet(118) or not mapFlagGet(107) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 0)
+		objSetDir(objIndex, 0)
 	end}
 	createObj(22)
 	objScript{objIndex=16+6, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 38, 46)
-	    objSetDir(objIndex, 2)
-	    objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 38, 46)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
 	end}
 	objSetVisible(49+6, true)
 	sortObjects()
-	objSetSolid(49+6, false)
+	objSetSolid(49+6, false) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objScript{objIndex=16+6, block=true, cb=|objIndex|do
-	    objMove(objIndex, 2, 4)
+		objMove(objIndex, 2, 4)
 	end}
 	sleep(1/2)
 	dialog"We've been waiting for you.\nThis way, please..."
 	sleep(1/2)
 	objScript{objIndex=16+6, cb=|objIndex|do
-	    objSetSpeed(objIndex, 1)
-	    objMove(objIndex, 0, 4)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 0, 4)
 	end}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 1)
-	    sleep(4/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objMove(objIndex, 0, 4)
+		objSetSpeed(objIndex, 1)
+		sleep(4/15)
+		objMove(objIndex, 0, 4)
 	end}
 	fadeOut(8)
 	waitForFade()
-	gameState.mapFlag1614 = true
-	gameState.mapFlag1538 = false
+	mapFlagSet(1614, true)
+	mapFlagSet(1538, false)
 	setMap{mapIndex=30, dir=0, pos={0x6e, 0x1a}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	fadeIn()
 	waitForFade()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objMove(objIndex, 0, 6)
-	    objMove(objIndex, 3, 2)
-	    objMove(objIndex, 0, 1)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 6)
+		objMove(objIndex, 3, 2)
+		objMove(objIndex, 0, 1)
 	end}
 	screenLocked = true
-	_0ac6ac()
-	setControlFlag(0xde)
+	SetPartyForCharFlag()
+	setCharSwitchFlags(0xde)
 
-	if gameState.mapFlag416 then
+	if mapFlagGet(416) then
 		partySetChars(0)
 		objScript{objIndex=50, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -1268,7 +1590,7 @@ map20_touch9=||do
 			objMove(objIndex, 1, 1)
 			objSetDir(objIndex, 0)
 		end}
-		if gameState.mapFlag559 then return end
+		if mapFlagGet(559) then return end
 	else
 		objScript{objIndex=50, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -1293,7 +1615,7 @@ map20_touch9=||do
 
 	sleep(1/2)
 	objScript{objIndex=16+23, block=true, cb=|objIndex|do
-	    objMove(objIndex, 2, 1)
+		objMove(objIndex, 2, 1)
 	end}
 	sleep(1/2)
 	dialog"BANON: Oh, you're here!\nThe people of Narshe have finally decided to battle the Empire."
@@ -1302,19 +1624,19 @@ map20_touch9=||do
 	for i=1,3-1 do
 		objScript{objIndex=16+23, block=true, cb=|objIndex|do
 			objAction(objIndex, 32)
-			sleep(2/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+			sleep(2/15)
 			objSetDir(objIndex, 2)
-			sleep(2/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+			sleep(2/15)
 		end}
 		objScript{objIndex=16+23, block=true, cb=|objIndex|do
 			objAction(objIndex, 32)
-			sleep(2/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+			sleep(2/15)
 			objSetDir(objIndex, 2)
-			sleep(2/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+			sleep(2/15)
 		end}
 		objScript{objIndex=16+23, block=true, cb=|objIndex|do
 			objAction(objIndex, 32)
-			sleep(2/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+			sleep(2/15)
 			objSetDir(objIndex, 2)
 		end}
 		sleep(1)
@@ -1324,14 +1646,14 @@ map20_touch9=||do
 	dialog("not enough manpower, though...", {bottomOfScreen=true})
 	sleep(1)
 	objScript{objIndex=16+23, block=true, cb=|objIndex|do
-	    objAction(objIndex, 32)
+		objAction(objIndex, 32)
 	end}
 	sleep(6)
 	dialog("BANON: We have to open the sealed gate...", {bottomOfScreen=true})
 	sleep(1/2)
-	setControlFlag(0xde)
+	setCharSwitchFlags(0xde)
 
-	if not gameState.mapFlag416 then
+	if not mapFlagGet(416) then
 		createObj(0)
 		sortObjects()
 		objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -1366,81 +1688,81 @@ map20_touch9=||do
 			objSetDir(objIndex, 2)
 		end}
 		dialog("[TERRA]!?", {bottomOfScreen=true})
-		if not gameState.mapFlag559 then goto ::_0c71c9:: end
+		if not mapFlagGet(559) then goto _0c71c9 end
 	end
 
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objMove(objIndex, 1, 1)
-	    objMove(objIndex, 0, 1)
-	    objSetDir(objIndex, 3)
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 3)
 	end}
 	objScript{objIndex=50, cb=|objIndex|do
-	    objSetDir(objIndex, 1)
+		objSetDir(objIndex, 1)
 	end}
 	objScript{objIndex=51, cb=|objIndex|do
-	    objSetDir(objIndex, 1)
+		objSetDir(objIndex, 1)
 	end}
 	objScript{objIndex=52, cb=|objIndex|do
-	    objSetDir(objIndex, 1)
+		objSetDir(objIndex, 1)
 	end}
 	objScript{objIndex=16+22, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 1)
+		objSetDir(objIndex, 1)
 	end}
 	objScript{objIndex=16+23, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 1)
+		objSetDir(objIndex, 1)
 	end}
 	objScript{objIndex=16+24, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 
-_0c71c9:
+::_0c71c9::
 	sleep(6)
 	dialog("[TERRA]: To the Esper World...?", {bottomOfScreen=true})
 	sleep(1)
 	objScript{objIndex=16+24, block=true, cb=|objIndex|do
-	    objMove(objIndex, 2, 1)
+		objMove(objIndex, 2, 1)
 	end}
 	sleep(1/2)
 	dialog("ARVIS: We'll never beat the Empire without them.", {bottomOfScreen=true})
 	sleep(1/2)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 0)
+		objSetDir(objIndex, 0)
 	end}
 	sleep(1)
 	dialog"BANON: When the gate has been opened, the Espers can attack from the east."
 	dialog("We'll storm in at the same time, from the north.", {bottomOfScreen=true})
 	sleep(1/2)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 3)
+		objSetDir(objIndex, 3)
 	end}
 	sleep(1)
-	setControlFlag(0xde)
+	setCharSwitchFlags(0xde)
 
-	if not gameState.mapFlag416 then
+	if not mapFlagGet(416) then
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 0)
 		end}
 	end
 
 	objScript{objIndex=50, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 0)
+		objSetDir(objIndex, 0)
 	end}
 	objScript{objIndex=51, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 0)
+		objSetDir(objIndex, 0)
 	end}
 	objScript{objIndex=52, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 0)
+		objSetDir(objIndex, 0)
 	end}
 	dialog("No way around it.", {bottomOfScreen=true})
 	sleep(1/2)
 	objScript{objIndex=16+23, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 	sleep(1)
 	objScript{objIndex=16+23, block=true, cb=|objIndex|do
-	    objAction(objIndex, 32)
-	    sleep(2/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 2)
+		objAction(objIndex, 32)
+		sleep(2/15)
+		objSetDir(objIndex, 2)
 	end}
 	sleep(1)
 	dialog"BANON: We MUST get the Espers to understand."
@@ -1448,29 +1770,29 @@ _0c71c9:
 	fadeOutSong{speed=128}
 	sleep(1/2)
 	objScript{objIndex=16+23, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 1)
+		objSetDir(objIndex, 1)
 	end}
 	sleep(1/2)
-	setControlFlag(0xde)
+	setCharSwitchFlags(0xde)
 
-	if not gameState.mapFlag416 then
+	if not mapFlagGet(416) then
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 1)
 		end}
 	end
 
 	objScript{objIndex=50, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 1)
+		objSetDir(objIndex, 1)
 	end}
 	objScript{objIndex=51, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 1)
+		objSetDir(objIndex, 1)
 	end}
 	objScript{objIndex=52, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 1)
+		objSetDir(objIndex, 1)
 	end}
 	sleep(1)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objAction(objIndex, 34)
+		objAction(objIndex, 34)
 	end}
 	sleep(6)
 	playSong(5)
@@ -1480,77 +1802,77 @@ _0c71c9:
 	dialog("Half human, half Esper...\nMy existence is proof\nthat such a bond CAN exist...", {hideBG=true})
 	sleep(2)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 3)
+		objSetDir(objIndex, 3)
 	end}
 	sleep(6)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objAction(objIndex, 34)
-	    sleep(2/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 3)
+		objAction(objIndex, 34)
+		sleep(2/15)
+		objSetDir(objIndex, 3)
 	end}
 	sleep(6)
 	dialog("[TERRA]: I'll do it.\nI'm the only one who can!", {bottomOfScreen=true})
 	sleep(6)
 	fadeOut(2)
 	waitForFade()
-	gameState.mapFlag1614 = true
-	setControlFlag(0xde)
-	if not gameState.mapFlag416 then
+	mapFlagSet(1614, true)
+	setCharSwitchFlags(0xde)
+	if not mapFlagGet(416) then
 		objSetVisible(0, false)
 		deleteObject(0)
 		sortObjects()
 	end
 
-	_0b2e34()
+	PartySetNotSolid()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 108, 19)
+		objSetPos(objIndex, 108, 19)
 	end}
 	objScript{objIndex=50, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 108, 19)
+		objSetPos(objIndex, 108, 19)
 	end}
 	objScript{objIndex=51, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 108, 19)
+		objSetPos(objIndex, 108, 19)
 	end}
 	objScript{objIndex=52, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 108, 19)
+		objSetPos(objIndex, 108, 19)
 	end}
-	_0acb95()
-	userControl = false
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setUserControl(false)
 	updateParty()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 0)
+		objSetDir(objIndex, 0)
 	end}
-	_0b2e2b()
+	PartySetSolid()
 	objScript{objIndex=16+24, block=true, cb=|objIndex|do
-	    objMove(objIndex, 0, 1)
-	    objSetDir(objIndex, 2)
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=16+23, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=16+22, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 	fadeIn()
 	waitForFade()
-	gameState.mapFlag118 = true
-	gameState.mapFlag1118 = false
-	gameState.mapFlag1119 = false
-	gameState.mapFlag1120 = false
-	gameState.mapFlag1121 = false
-	gameState.mapFlag1122 = false
-	gameState.mapFlag1123 = false
-	gameState.mapFlag1124 = false
-	gameState.mapFlag1125 = false
-	gameState.mapFlag1126 = false
-	gameState.mapFlag1127 = false
+	mapFlagSet(118, true)
+	mapFlagSet(1118, false)
+	mapFlagSet(1119, false)
+	mapFlagSet(1120, false)
+	mapFlagSet(1121, false)
+	mapFlagSet(1122, false)
+	mapFlagSet(1123, false)
+	mapFlagSet(1124, false)
+	mapFlagSet(1125, false)
+	mapFlagSet(1126, false)
+	mapFlagSet(1127, false)
 	screenLocked = false
-	userControl = true
+	setUserControl(true)
 end
 
 map20_touch3=||do
-	if gameState.mapFlag72 then return end
-	if gameState.mapFlag301 then return end
+	if mapFlagGet(72) then return end
+	if mapFlagGet(301) then return end
 	createObj(29)
 	createObj(30)
 	createObj(31)
@@ -1562,135 +1884,135 @@ map20_touch3=||do
 	sortObjects()
 	dialog"She's up there!"
 	objScript{objIndex=16+16, cb=|objIndex|do
-	    objMove(objIndex, 2, 4)
-	    objMoveDiag(objIndex, 2)
-	    objSetDir(objIndex, 2)
+		objMove(objIndex, 2, 4)
+		objMoveDiag(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=16+15, cb=|objIndex|do
-	    objMove(objIndex, 2, 3)
-	    objMoveDiag(objIndex, 1)
-	    objSetDir(objIndex, 2)
+		objMove(objIndex, 2, 3)
+		objMoveDiag(objIndex, 1)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=16+13, cb=|objIndex|do
-	    objMove(objIndex, 0, 3)
-	    objMoveDiag(objIndex, 3)
-	    objSetDir(objIndex, 0)
+		objMove(objIndex, 0, 3)
+		objMoveDiag(objIndex, 3)
+		objSetDir(objIndex, 0)
 	end}
 	objScript{objIndex=16+14, block=true, cb=|objIndex|do
-	    objMove(objIndex, 0, 4)
-	    objMoveDiag(objIndex, 0)
-	    objSetDir(objIndex, 0)
+		objMove(objIndex, 0, 4)
+		objMoveDiag(objIndex, 0)
+		objSetDir(objIndex, 0)
 	end}
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
-	sleep(1/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+	sleep(1/4)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 0)
+		objSetDir(objIndex, 0)
 	end}
-	sleep(1/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+	sleep(1/4)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 	sleep(1)
-	objSetSolid(49+13, false)
+	objSetSolid(49+13, false) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objScript{objIndex=16+16, cb=|objIndex|do
-	    objMove(objIndex, 0, 5)
+		objMove(objIndex, 0, 5)
 	end}
 	objScript{objIndex=16+13, cb=|objIndex|do
-	    objMove(objIndex, 2, 5)
+		objMove(objIndex, 2, 5)
 	end}
 	objScript{objIndex=16+14, cb=|objIndex|do
-	    objMove(objIndex, 2, 5)
+		objMove(objIndex, 2, 5)
 	end}
 	objScript{objIndex=16+15, block=true, cb=|objIndex|do
-	    objJump(objIndex)
-	    objMove(objIndex, 0, 6)
+		objJump(objIndex)
+		objMove(objIndex, 0, 6)
 	end}
 	objSetVisible(49+13, false)
 	objSetVisible(49+14, false)
 	objSetVisible(49+15, false)
 	objSetVisible(49+16, false)
 	sortObjects()
-	objSetSolid(49+13, true)
-	gameState.mapFlag301 = true
-	gameState.mapFlag1542 = false
-	gameState.mapFlag1672 = false
+	objSetSolid(49+13, true) -- TODO another correction mistake, this might be 16+ instead of 49+
+	mapFlagSet(301, true)
+	mapFlagSet(1542, false)
+	mapFlagSet(1672, false)
 end
 
 map20_touch0=||do
-	if gameState.mapFlag72 then return end
-	if not gameState.mapFlag3 then return end
+	if mapFlagGet(72) then return end
+	if not mapFlagGet(3) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objMove(objIndex, 1, 1)
-	    objSetDir(objIndex, 0)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 0)
 	end}
 	map20_touch1()
 end
 
 map20_touch2=||do
-	if gameState.mapFlag72 then return end
-	if not gameState.mapFlag3 then return end
+	if mapFlagGet(72) then return end
+	if not mapFlagGet(3) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objMove(objIndex, 3, 1)
-	    objSetDir(objIndex, 0)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 0)
 	end}
 	map20_touch1()
 end
 
 map20_touch1=||do
-	if gameState.mapFlag72 then return end
-	if not gameState.mapFlag3 then return end
+	if mapFlagGet(72) then return end
+	if not mapFlagGet(3) then return end
 	screenLocked = true
 	objScript{objIndex=48, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 3)
-	    objMove(objIndex, 0, 8)
-	    objMove(objIndex, 0, 1)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 8)
+		objMove(objIndex, 0, 1)
 	end}
 	createObj(22)
 	sortObjects()
-	objSetSolid(49+6, false)
-	_0b2e34()
+	objSetSolid(49+6, false) -- TODO another correction mistake, this might be 16+ instead of 49+
+	PartySetNotSolid()
 	objScript{objIndex=16+6, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 39, 32)
+		objSetPos(objIndex, 39, 32)
 	end}
 	objSetVisible(49+6, true)
 	objScript{objIndex=16+6, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 3)
-	    objMove(objIndex, 2, 7)
-	    objMoveDiag(objIndex, 2)
-	    objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 7)
+		objMoveDiag(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 	dialog"Eh?......\nWho [17]\nmight [17]\nyou [17]\nbe?"
 	objScript{objIndex=48, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 3)
-	    objMove(objIndex, 2, 8)
-	    objMove(objIndex, 2, 1)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 1)
 	end}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objAction(objIndex, 31)
+		objAction(objIndex, 31)
 	end}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objAction(objIndex, 31)
+		objAction(objIndex, 31)
 	end}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 	screenLocked = false
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 3)
-	    objMove(objIndex, 1, 1)
-	    objMove(objIndex, 2, 2)
-	    objMove(objIndex, 1, 1)
-	    objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 2, 2)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 2)
 	end}
-	sleep(3/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+	sleep(3/4)
 
-	if not gameState.mapFlag4 then
-		_0ac6ac()
+	if not mapFlagGet(4) then
+		SetPartyForCharFlag()
 		objScript{objIndex=50, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 2, 1)
@@ -1709,7 +2031,7 @@ map20_touch1=||do
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objSetDir(objIndex, 2)
-			sleep(6/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+			sleep(6/15)
 		end}
 		dialog"[LOCKE]: This is the pits.\nWe'd better hightail it southward, to Figaro."
 		sleep(1/2)
@@ -1728,52 +2050,52 @@ map20_touch1=||do
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objSetDir(objIndex, 2)
-			sleep(6/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+			sleep(6/15)
 		end}
-		_0acb95()
-		userControl = false
+		PartyHideAllExceptLeaderAndGiveUserControl()
+		setUserControl(false)
 	end
 
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objAction(objIndex, 19)
+		objAction(objIndex, 19)
 	end}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 	sleep(1/2)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objAction(objIndex, 19)
+		objAction(objIndex, 19)
 	end}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objAction(objIndex, 19)
+		objAction(objIndex, 19)
 	end}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 	objSetVisible(49+6, false)
 	sortObjects()
-	objSetSolid(49+6, true)
-	_0b2e2b()
-	userControl = true
+	objSetSolid(49+6, true) -- TODO another correction mistake, this might be 16+ instead of 49+
+	PartySetSolid()
+	setUserControl(true)
 end
 
 map20_touch4=||do
-	if gameState.mapFlag496
-	or not gameState.mapFlag436
-	or not gameState.mapFlag432
-	or not gameState.mapFlag32
+	if mapFlagGet(496)
+	or not mapFlagGet(436)
+	or not mapFlagGet(432)
+	or not mapFlagGet(32)
 	then
 --_0cb154:
-		if not gameState.mapFlag25
-		or gameState.mapFlag496
-		or not gameState.mapFlag436
-		or not gameState.mapFlag432
+		if not mapFlagGet(25)
+		or mapFlagGet(496)
+		or not mapFlagGet(436)
+		or not mapFlagGet(432)
 		then return end
 
 		objScript{objIndex=4, block=true, cb=|objIndex|do
@@ -1818,7 +2140,7 @@ map20_touch4=||do
 		sleep(1/2)
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objAction(objIndex, 32)
-			sleep(2/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+			sleep(2/15)
 			objSetDir(objIndex, 2)
 		end}
 		sleep(1/2)
@@ -1832,13 +2154,13 @@ map20_touch4=||do
 		sleep(1/2)
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objAction(objIndex, 28)
-			sleep(1/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+			sleep(1/15)
 			objAction(objIndex, 27)
 		end}
 		sleep(1/2)
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objAction(objIndex, 28)
-			sleep(1/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+			sleep(1/15)
 			objAction(objIndex, 27)
 		end}
 		sleep(1/2)
@@ -1846,7 +2168,7 @@ map20_touch4=||do
 			objSetDir(objIndex, 0)
 		end}
 		sleep(1/2)
-		_0cb1e7()
+		NarsheOpenSecretCave()
 		shakeScreen(243)
 		playSound(187)
 		sleep(1/2)
@@ -1857,41 +2179,35 @@ map20_touch4=||do
 			objMoveDiag(objIndex, 0)
 			changeLayerPriority(0)
 		end}
-		_0acb95()
+		PartyHideAllExceptLeaderAndGiveUserControl()
 		objSetSolid(0, true)
 		objSetSolid(14, true)
-		gameState.mapFlag496 = true
-		gameState.mapFlag32 = true
-		gameState.mapFlag1544 = false
+		mapFlagSet(496, true)
+		mapFlagSet(32, true)
+		mapFlagSet(1544, false)
 
-	elseif gameState.mapFlag118
-	or not gameState.mapFlag107
+	elseif mapFlagGet(118)
+	or not mapFlagGet(107)
 	then
 --_0cb148:
-		_0cb1e7()
+		NarsheOpenSecretCave()
 		shakeScreen(243)
 		playSound(187)
 		sleep(1/2)
-		gameState.mapFlag496 = true
+		mapFlagSet(496, true)
 	end
 end
 
-_0cb1e7=||do
-	setMapLayer{layer=1, x=14, y=54, w=3, h=3, data={246, 247, 210, 82, 0, 248, 98, 0, 97}}
-	setMapLayer{layer=2, x=14, y=54, w=3, h=3, data={219, 219, 1, 219, 219, 219, 219, 251, 240}}
-	refreshMapLayerChanges()
-end
-
 map20_touch5=||do
-	if gameState.mapFlag72 then return end
+	if mapFlagGet(72) then return end
 
-	if not gameState.mapFlag25
-	or gameState.mapFlag31
+	if not mapFlagGet(25)
+	or mapFlagGet(31)
 	then
 --_0cb35c:
-		if not gameState.mapFlag25
-		or not gameState.mapFlag31
-		or gameState.mapFlag33
+		if not mapFlagGet(25)
+		or not mapFlagGet(31)
+		or mapFlagGet(33)
 		then return end
 
 		objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -1910,13 +2226,13 @@ map20_touch5=||do
 end
 
 map20_touch7=||do
-	if gameState.mapFlag72 then return end
+	if mapFlagGet(72) then return end
 
-	if not gameState.mapFlag25 or gameState.mapFlag31 then
+	if not mapFlagGet(25) or mapFlagGet(31) then
 		--_0cb370:
-		if not gameState.mapFlag25
-		or not gameState.mapFlag31
-		or gameState.mapFlag33
+		if not mapFlagGet(25)
+		or not mapFlagGet(31)
+		or mapFlagGet(33)
 		then return end
 
 		objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -1934,49 +2250,49 @@ map20_touch7=||do
 end
 
 map20_touch6=||do
-	if gameState.mapFlag72 then return end
+	if mapFlagGet(72) then return end
 
-	if not gameState.mapFlag25
-	or gameState.mapFlag31
+	if not mapFlagGet(25)
+	or mapFlagGet(31)
 	then return map20_0cb37f() end
 
 	createObj(29)
 	createObj(30)
 	createObj(31)
 	objScript{objIndex=16+13, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 37, 46)
-	    objSetDir(objIndex, 2)
-	    objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 37, 46)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
 	end}
 	objScript{objIndex=16+14, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 38, 46)
-	    objSetDir(objIndex, 2)
-	    objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 38, 46)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
 	end}
 	objScript{objIndex=16+15, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 39, 46)
-	    objSetDir(objIndex, 2)
-	    objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 39, 46)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
 	end}
 	objSetVisible(49+13, true)
 	objSetVisible(49+14, true)
 	objSetVisible(49+15, true)
 	sortObjects()
-	objSetSolid(49+13, false)
-	objSetSolid(49+14, false)
-	objSetSolid(49+15, false)
+	objSetSolid(49+13, false) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(49+14, false) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(49+15, false) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objScript{objIndex=16+13, cb=|objIndex|do
-	    objMove(objIndex, 2, 1)
+		objMove(objIndex, 2, 1)
 	end}
 	objScript{objIndex=16+14, cb=|objIndex|do
-	    objMove(objIndex, 2, 2)
+		objMove(objIndex, 2, 2)
 	end}
 	objScript{objIndex=16+15, block=true, cb=|objIndex|do
-	    objMove(objIndex, 2, 1)
+		objMove(objIndex, 2, 1)
 	end}
 	dialog("Hey, lady...didn't you just bust in here wearing Magitek armor?", {bottomOfScreen=true})
 	updateParty()
-	objSetVisible(49+0, false)
+	objSetVisible(49, false)
 	objSetVisible(0, true)
 	objSetVisible(4, true)
 	objSetVisible(14, true)
@@ -1986,399 +2302,408 @@ map20_touch6=||do
 	objSetSolid(4, false)
 	objSetSolid(14, false)
 	objScript{objIndex=14, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objSetDir(objIndex, 0)
+		objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 0)
 	end}
 	objScript{objIndex=4, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objMove(objIndex, 1, 1)
-	    objSetDir(objIndex, 0)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 0)
 	end}
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objMove(objIndex, 3, 1)
-	    objSetDir(objIndex, 0)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 0)
 	end}
 	sleep(1)
 	objScript{objIndex=14, block=true, cb=|objIndex|do
-	    objMove(objIndex, 0, 1)
+		objMove(objIndex, 0, 1)
 	end}
 	sleep(1/2)
 	dialog("BANON: Wait a sec!", {bottomOfScreen=true})
 	sleep(1/2)
 	objScript{objIndex=16+13, cb=|objIndex|do
-	    objMove(objIndex, 2, 1)
+		objMove(objIndex, 2, 1)
 	end}
 	objScript{objIndex=16+15, block=true, cb=|objIndex|do
-	    objMove(objIndex, 2, 1)
+		objMove(objIndex, 2, 1)
 	end}
 	sleep(1/2)
 	dialog("Get out of here!\nIf you don't...", {bottomOfScreen=true})
 	sleep(1/2)
 	playSound(230)
 	objScript{objIndex=14, block=true, cb=|objIndex|do
-	    objDisableAnimation(objIndex)
-	    objAction(objIndex, 11)
-	    objSetSpeed(objIndex, 4)
-	    objMove(objIndex, 2, 6)
-	    objSetSpeed(objIndex, 2)
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 11)
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 2, 6)
+		objSetSpeed(objIndex, 2)
 	end}
 	sleep(1)
 	objScript{objIndex=4, block=true, cb=|objIndex|do
-	    objMove(objIndex, 3, 1)
-	    objMove(objIndex, 0, 1)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 0, 1)
 	end}
 	sleep(1/2)
 	dialog("[EDGAR]: Hold on.\nI'm King [EDGAR] of Figaro...\nGUARD: Liar!!!", {bottomOfScreen=true})
 	sleep(1/2)
 	playSound(230)
 	objScript{objIndex=4, block=true, cb=|objIndex|do
-	    objDisableAnimation(objIndex)
-	    objAction(objIndex, 11)
-	    objSetSpeed(objIndex, 4)
-	    objMove(objIndex, 2, 5)
-	    objSetSpeed(objIndex, 2)
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 11)
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 2, 5)
+		objSetSpeed(objIndex, 2)
 	end}
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objMoveDiag(objIndex, 1)
-	    objMoveDiag(objIndex, 1)
-	    objMove(objIndex, 2, 2)
-	    objSetDir(objIndex, 3)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 2, 2)
+		objSetDir(objIndex, 3)
 	end}
 	sleep(1/2)
 	objScript{objIndex=14, block=true, cb=|objIndex|do
-	    objEnableAnimation(objIndex)
-	    objSetDir(objIndex, 0)
+		objEnableAnimation(objIndex)
+		objSetDir(objIndex, 0)
 	end}
 	objScript{objIndex=4, block=true, cb=|objIndex|do
-	    objEnableAnimation(objIndex)
-	    objSetDir(objIndex, 2)
+		objEnableAnimation(objIndex)
+		objSetDir(objIndex, 2)
 	end}
 	sleep(1/2)
 	objScript{objIndex=4, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 1)
-	    sleep(4/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 2)
+		objSetDir(objIndex, 1)
+		sleep(4/15)
+		objSetDir(objIndex, 2)
 	end}
 	sleep(1/2)
 	dialog"BANON: Aye yai yai...\n[EDGAR]: That kind of attitude is deadly!\nHe won't even listen!"
 	dialog"[TERRA]: It's all my fault..."
 	sleep(1/2)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objAction(objIndex, 34)
+		objAction(objIndex, 34)
 	end}
 	sleep(1/2)
 	objScript{objIndex=4, cb=|objIndex|do
-	    objSetDir(objIndex, 1)
+		objSetDir(objIndex, 1)
 	end}
 	objScript{objIndex=14, block=true, cb=|objIndex|do
-	    objMove(objIndex, 1, 1)
-	    objSetDir(objIndex, 0)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 0)
 	end}
 	objScript{objIndex=16+13, cb=|objIndex|do
-	    objMove(objIndex, 0, 3)
+		objMove(objIndex, 0, 3)
 	end}
 	objScript{objIndex=16+14, cb=|objIndex|do
-	    objMove(objIndex, 0, 3)
+		objMove(objIndex, 0, 3)
 	end}
 	objScript{objIndex=16+15, block=true, cb=|objIndex|do
-	    objMove(objIndex, 0, 3)
+		objMove(objIndex, 0, 3)
 	end}
 	objSetVisible(49+13, false)
 	objSetVisible(49+14, false)
 	objSetVisible(49+15, false)
 	sortObjects()
 	objScript{objIndex=4, block=true, cb=|objIndex|do
-	    objMove(objIndex, 0, 1)
-	    objMove(objIndex, 1, 1)
-	    objSetDir(objIndex, 2)
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 2)
 	end}
 	sleep(1/2)
 	for i=1,3-1 do
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objAction(objIndex, 35)
-			sleep(1/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+			sleep(1/15)
 		end}
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			obj.hflip=true objAction(objIndex, 35)
-			sleep(1/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+			sleep(1/15)
 		end}
 	end
 	objScript{objIndex=4, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 	sleep(1)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 3)
-	    sleep(4/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 0)
+		objSetDir(objIndex, 3)
+		sleep(4/15)
+		objSetDir(objIndex, 0)
 	end}
 	sleep(1/2)
 	objScript{objIndex=0, cb=|objIndex|do
-	    objMove(objIndex, 0, 1)
-	    objSetDir(objIndex, 2)
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=14, cb=|objIndex|do
-	    objMove(objIndex, 0, 2)
-	    objSetDir(objIndex, 2)
+		objMove(objIndex, 0, 2)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=48, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objMoveDiag(objIndex, 1)
-	    objMove(objIndex, 2, 1)
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 2, 1)
 	end}
 	partySetChars(4)
-	_0acb95()
+	PartyHideAllExceptLeaderAndGiveUserControl()
 	screenLocked = false
-	objSetSolid(49+13, true)
-	objSetSolid(49+14, true)
-	objSetSolid(49+15, true)
+	objSetSolid(49+13, true) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(49+14, true) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(49+15, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetSolid(0, true)
 	objSetSolid(4, true)
 	objSetSolid(14, true)
-	gameState.mapFlag31 = true
+	mapFlagSet(31, true)
 end
 
 map20_0cb37f=||do
-	if not gameState.mapFlag25 or not gameState.mapFlag31 or gameState.mapFlag33 then return end
+	if not mapFlagGet(25) or not mapFlagGet(31) or mapFlagGet(33) then return end
 	createObj(29)
 	createObj(30)
 	createObj(31)
 	objScript{objIndex=16+13, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 37, 46)
-	    objSetDir(objIndex, 2)
-	    objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 37, 46)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
 	end}
 	objScript{objIndex=16+14, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 38, 46)
-	    objSetDir(objIndex, 2)
-	    objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 38, 46)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
 	end}
 	objScript{objIndex=16+15, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 39, 46)
-	    objSetDir(objIndex, 2)
-	    objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 39, 46)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
 	end}
 	objSetVisible(49+13, true)
 	objSetVisible(49+14, true)
 	objSetVisible(49+15, true)
 	sortObjects()
-	objSetSolid(49+13, false)
-	objSetSolid(49+14, false)
-	objSetSolid(49+15, false)
+	objSetSolid(49+13, false) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(49+14, false) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(49+15, false) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objScript{objIndex=16+13, cb=|objIndex|do
-	    objMove(objIndex, 2, 4)
-	    objSetDir(objIndex, 1)
+		objMove(objIndex, 2, 4)
+		objSetDir(objIndex, 1)
 	end}
 	objScript{objIndex=16+14, cb=|objIndex|do
-	    objMove(objIndex, 2, 3)
+		objMove(objIndex, 2, 3)
 	end}
 	objScript{objIndex=16+15, block=true, cb=|objIndex|do
-	    objMove(objIndex, 2, 4)
-	    objSetDir(objIndex, 3)
+		objMove(objIndex, 2, 4)
+		objSetDir(objIndex, 3)
 	end}
 	dialog"Get out of here!\nIf you don't..."
 	sleep(1/2)
 	screenLocked = true
 	playSound(230)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objDisableAnimation(objIndex)
-	    objAction(objIndex, 11)
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 11)
 	end}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 4)
-	    objMove(objIndex, 2, 5)
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 2, 5)
 	end}
 	sleep(1)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objEnableAnimation(objIndex)
-	    objSetDir(objIndex, 2)
+		objEnableAnimation(objIndex)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=16+13, cb=|objIndex|do
-	    objMove(objIndex, 0, 4)
+		objMove(objIndex, 0, 4)
 	end}
 	objScript{objIndex=16+14, cb=|objIndex|do
-	    objMove(objIndex, 0, 3)
+		objMove(objIndex, 0, 3)
 	end}
 	objScript{objIndex=16+15, cb=|objIndex|do
-	    objMove(objIndex, 0, 4)
+		objMove(objIndex, 0, 4)
 	end}
 	objScript{objIndex=48, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objMove(objIndex, 2, 5)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 5)
 	end}
-	objSetSolid(49+13, true)
-	objSetSolid(49+14, true)
-	objSetSolid(49+15, true)
+	objSetSolid(49+13, true) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(49+14, true) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(49+15, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+13, false)
 	objSetVisible(49+14, false)
 	objSetVisible(49+15, false)
 	sortObjects()
 	screenLocked = false
-	userControl = true
+	setUserControl(true)
 end
 
 map20_start=||do
-	if gameState.mapFlag496 then
+	if mapFlagGet(496) then
 		setMapLayer{layer=1, x=14, y=54, w=3, h=3, data={246, 247, 210, 82, 0, 248, 98, 0, 97}, refresh=true}
 		setMapLayer{layer=2, x=14, y=54, w=3, h=3, data={219, 219, 1, 219, 219, 219, 219, 251, 240}, refresh=true}
 	end
 
-	if gameState.mapFlag438 then return end
+	if mapFlagGet(438) then return end
 	objScript{objIndex=16+0, cb=|objIndex|do
-	    objAction(objIndex, 44)
-	    sleep(32/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 2)
-	    sleep(16/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objMove(objIndex, 1, 3)
-	    objMove(objIndex, 2, 2)
-	    objMove(objIndex, 3, 2)
-	    objSetDir(objIndex, 0)
-	    sleep(32/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objMove(objIndex, 1, 2)
-	    objMove(objIndex, 0, 2)
-	    objMove(objIndex, 3, 3)
-	    objSetDir(objIndex, 2)
-	    sleep(16/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    goto PC-18
+::_0cd111::
+		objAction(objIndex, 44)
+		sleep(32/15)
+		objSetDir(objIndex, 2)
+		sleep(16/15)
+		objMove(objIndex, 1, 3)
+		objMove(objIndex, 2, 2)
+		objMove(objIndex, 3, 2)
+		objSetDir(objIndex, 0)
+		sleep(32/15)
+		objMove(objIndex, 1, 2)
+		objMove(objIndex, 0, 2)
+		objMove(objIndex, 3, 3)
+		objSetDir(objIndex, 2)
+		sleep(16/15)
+		goto _0cd111
 	end}
 	objScript{objIndex=16+1, cb=|objIndex|do
-	    objAction(objIndex, 44)
-	    sleep(32/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objMove(objIndex, 1, 2)
-	    objMove(objIndex, 2, 3)
-	    objMoveDiag(objIndex, 2)
-	    objMoveDiag(objIndex, 2)
-	    objMove(objIndex, 3, 4)
-	    objMove(objIndex, 0, 4)
-	    objMove(objIndex, 3, 3)
-	    sleep(32/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objMove(objIndex, 1, 3)
-	    objMove(objIndex, 2, 4)
-	    objMove(objIndex, 1, 4)
-	    objMoveDiag(objIndex, 0)
-	    objMoveDiag(objIndex, 0)
-	    objMove(objIndex, 0, 3)
-	    objMove(objIndex, 3, 2)
-	    objSetDir(objIndex, 2)
-	    sleep(4/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    goto PC-22
+::_0cd128::
+		objAction(objIndex, 44)
+		sleep(32/15)
+		objMove(objIndex, 1, 2)
+		objMove(objIndex, 2, 3)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 3, 4)
+		objMove(objIndex, 0, 4)
+		objMove(objIndex, 3, 3)
+		sleep(32/15)
+		objMove(objIndex, 1, 3)
+		objMove(objIndex, 2, 4)
+		objMove(objIndex, 1, 4)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMove(objIndex, 0, 3)
+		objMove(objIndex, 3, 2)
+		objSetDir(objIndex, 2)
+		sleep(4/15)
+		goto _0cd128
 	end}
 	objScript{objIndex=16+2, cb=|objIndex|do
-	    sleep(48/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 1)
-	    sleep(48/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objMove(objIndex, 2, 2)
-	    objMove(objIndex, 1, 2)
-	    sleep(16/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 0)
-	    sleep(32/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 1)
-	    sleep(16/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 0)
-	    sleep(32/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 1)
-	    objSetDir(objIndex, 0)
-	    sleep(32/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objMove(objIndex, 3, 2)
-	    objMove(objIndex, 0, 2)
-	    goto PC-24
+::_0cd143::
+		sleep(48/15)
+		objSetDir(objIndex, 1)
+		sleep(48/15)
+		objMove(objIndex, 2, 2)
+		objMove(objIndex, 1, 2)
+		sleep(16/15)
+		objSetDir(objIndex, 0)
+		sleep(32/15)
+		objSetDir(objIndex, 1)
+		sleep(16/15)
+		objSetDir(objIndex, 0)
+		sleep(32/15)
+		objSetDir(objIndex, 1)
+		objSetDir(objIndex, 0)
+		sleep(32/15)
+		objMove(objIndex, 3, 2)
+		objMove(objIndex, 0, 2)
+		goto _0cd143
 	end}
 	objScript{objIndex=16+3, cb=|objIndex|do
-	    objAction(objIndex, 44)
-	    sleep(48/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 2)
-	    sleep(16/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objMove(objIndex, 2, 1)
-	    sleep(32/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objAction(objIndex, 44)
-	    sleep(48/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 2)
-	    sleep(16/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objMove(objIndex, 0, 1)
-	    sleep(4/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 2)
-	    sleep(16/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    goto PC-21
+::_0cd160::
+		objAction(objIndex, 44)
+		sleep(48/15)
+		objSetDir(objIndex, 2)
+		sleep(16/15)
+		objMove(objIndex, 2, 1)
+		sleep(32/15)
+		objAction(objIndex, 44)
+		sleep(48/15)
+		objSetDir(objIndex, 2)
+		sleep(16/15)
+		objMove(objIndex, 0, 1)
+		sleep(4/15)
+		objSetDir(objIndex, 2)
+		sleep(16/15)
+		goto _0cd160
 	end}
 	objScript{objIndex=16+4, cb=|objIndex|do
-	    objMove(objIndex, 3, 5)
-	    objMove(objIndex, 0, 1)
-	    sleep(64/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objMove(objIndex, 2, 1)
-	    objMove(objIndex, 1, 5)
-	    sleep(48/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    goto PC-8
+::_0cd17a::
+		objMove(objIndex, 3, 5)
+		objMove(objIndex, 0, 1)
+		sleep(64/15)
+		objMove(objIndex, 2, 1)
+		objMove(objIndex, 1, 5)
+		sleep(48/15)
+		goto _0cd17a
 	end}
 	objScript{objIndex=16+5, cb=|objIndex|do
-	    objMove(objIndex, 1, 2)
-	    objMove(objIndex, 2, 2)
-	    objMove(objIndex, 1, 1)
-	    objMove(objIndex, 2, 1)
-	    objMove(objIndex, 1, 1)
-	    objMove(objIndex, 2, 1)
-	    objMove(objIndex, 1, 2)
-	    objSetDir(objIndex, 0)
-	    sleep(16/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 2)
-	    sleep(16/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objMove(objIndex, 3, 2)
-	    objMove(objIndex, 0, 1)
-	    objMove(objIndex, 3, 1)
-	    objMove(objIndex, 0, 1)
-	    objMove(objIndex, 3, 1)
-	    objMove(objIndex, 0, 2)
-	    objMove(objIndex, 3, 2)
-	    sleep(47/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    goto PC-22
+::_0cd187::
+		objMove(objIndex, 1, 2)
+		objMove(objIndex, 2, 2)
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 2, 1)
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 2, 1)
+		objMove(objIndex, 1, 2)
+		objSetDir(objIndex, 0)
+		sleep(16/15)
+		objSetDir(objIndex, 2)
+		sleep(16/15)
+		objMove(objIndex, 3, 2)
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 0, 2)
+		objMove(objIndex, 3, 2)
+		sleep(47/15)
+		goto _0cd187
 	end}
 	objScript{objIndex=16+21, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objMove(objIndex, 0, 1)
-	    objMove(objIndex, 1, 6)
-	    objSetDir(objIndex, 0)
-	    sleep(8/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 1)
-	    sleep(8/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 2)
-	    sleep(8/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objAction(objIndex, 44)
-	    sleep(2/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 2)
-	    sleep(2/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objAction(objIndex, 44)
-	    sleep(2/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 2)
-	    sleep(2/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objMove(objIndex, 3, 6)
-	    objMove(objIndex, 2, 1)
-	    sleep(8/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    goto PC-27
+		objSetSpeed(objIndex, 2)
+::_0cd1a3::
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 1, 6)
+		objSetDir(objIndex, 0)
+		sleep(8/15)
+		objSetDir(objIndex, 1)
+		sleep(8/15)
+		objSetDir(objIndex, 2)
+		sleep(8/15)
+		objAction(objIndex, 44)
+		sleep(2/15)
+		objSetDir(objIndex, 2)
+		sleep(2/15)
+		objAction(objIndex, 44)
+		sleep(2/15)
+		objSetDir(objIndex, 2)
+		sleep(2/15)
+		objMove(objIndex, 3, 6)
+		objMove(objIndex, 2, 1)
+		sleep(8/15)
+		goto _0cd1a3
 	end}
 	objScript{objIndex=16+22, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objMove(objIndex, 3, 2)
-	    objMove(objIndex, 0, 7)
-	    objMove(objIndex, 3, 1)
-	    objSetDir(objIndex, 2)
-	    sleep(32/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objMove(objIndex, 1, 1)
-	    objMove(objIndex, 2, 7)
-	    objMove(objIndex, 1, 2)
-	    sleep(16/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    goto PC-12
+::_0cd1c3::
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 2)
+		objMove(objIndex, 0, 7)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 2)
+		sleep(32/15)
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 2, 7)
+		objMove(objIndex, 1, 2)
+		sleep(16/15)
+		goto _0cd1c3
 	end}
 	objScript{objIndex=16+19, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    sleep(16/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objMove(objIndex, 2, 2)
-	    objMove(objIndex, 1, 5)
-	    objMove(objIndex, 2, 4)
-	    sleep(16/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objMove(objIndex, 0, 4)
-	    objMove(objIndex, 3, 5)
-	    objMove(objIndex, 0, 2)
-	    goto PC-10
+		objSetSpeed(objIndex, 2)
+::_0cd1d5::
+		sleep(16/15)
+		objMove(objIndex, 2, 2)
+		objMove(objIndex, 1, 5)
+		objMove(objIndex, 2, 4)
+		sleep(16/15)
+		objMove(objIndex, 0, 4)
+		objMove(objIndex, 3, 5)
+		objMove(objIndex, 0, 2)
+		goto _0cd1d5
 	end}
 end
 
@@ -2408,7 +2733,7 @@ map20_npc5=||do
 end
 
 map20_npc18=||do
-	if gameState.mapFlag118 then
+	if mapFlagGet(118) then
 --_0cd211:
 		dialog"Looks like war's a'comin'!"
 	else
@@ -2417,7 +2742,7 @@ map20_npc18=||do
 end
 
 map20_npc19=||do
-	if gameState.mapFlag118 then
+	if mapFlagGet(118) then
 		dialog"There's a sasquatch that lives inside the mine...or so I heard."
 	else
 		dialog"Figaro Castle can burrow under the desert, and take you to Kohlingen!"
@@ -2425,7 +2750,7 @@ map20_npc19=||do
 end
 
 map20_npc20=||do
-	if gameState.mapFlag118 then
+	if mapFlagGet(118) then
 		dialog"Lone Wolf, the infamous thief, has been sighted here.\nAre my treasures safe?"
 	else
 		dialog"The house to the far right contains the treasures I've collected! Take them, before the Empire does!"
@@ -2434,7 +2759,7 @@ map20_npc20=||do
 end
 
 map20_npc21=||do
-	if gameState.mapFlag118 then
+	if mapFlagGet(118) then
 		dialog"Weapon and Armor shops are selling some new stuff for the coming war."
 	else
 		dialog"A glowing form soared off toward Figaro Castle.\nIt seemed almost...human."
@@ -2442,7 +2767,7 @@ map20_npc21=||do
 end
 
 map20_npc22=||do
-	if gameState.mapFlag118 then
+	if mapFlagGet(118) then
 		dialog"Can we harness the Esper's power? I think not...!"
 	else
 		dialog"Curse the day we dug up that Esper! That's what brought the Empire here!"
@@ -2450,160 +2775,162 @@ map20_npc22=||do
 end
 
 map20_touch11=||do
-	setControlFlag(0xde)
-	if not gameState.mapFlag419 then return end
-	if gameState.mapFlag93 then return end
+	setCharSwitchFlags(0xde)
+	if not mapFlagGet(419) then return end
+	if mapFlagGet(93) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objMove(objIndex, 1, 1)
-	    objSetDir(objIndex, 2)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 2)
 	end}
-	if not gameState.mapFlag559 then return map20_touch14() end
+	if not mapFlagGet(559) then return map20_touch14() end
 end
 
 map20_touch13=||do
-	setControlFlag(0xde)
-	if not gameState.mapFlag419 then return end
-	if gameState.mapFlag93 then return end
+	setCharSwitchFlags(0xde)
+	if not mapFlagGet(419) then return end
+	if mapFlagGet(93) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objMove(objIndex, 3, 1)
-	    objSetDir(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 2)
 	end}
 	map20_touch14()
 end
 
 map20_touch14=||do
-	setControlFlag(0xde)
-	if not gameState.mapFlag419 then return end
-	if gameState.mapFlag93 then return end
+	setCharSwitchFlags(0xde)
+	if not mapFlagGet(419) then return end
+	if mapFlagGet(93) then return end
 	updateParty()
-	_0ac6ac()
+	SetPartyForCharFlag()
 	partySetChars(255, 3)
-	_0b2e34()
+	PartySetNotSolid()
 	screenLocked = true
 	objScript{objIndex=49, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=51, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objMove(objIndex, 1, 1)
-	    objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=52, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objMove(objIndex, 3, 1)
-	    objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=3, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 2)
-	    objMove(objIndex, 2, 1)
-	    objSetDir(objIndex, 0)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 1)
+		objSetDir(objIndex, 0)
 	end}
 	sleep(1/2)
 	dialog"[SHADOW]: I've worn out my welcome..."
 	objScript{objIndex=3, block=true, cb=|objIndex|do
-	    objMove(objIndex, 2, 3)
+		objMove(objIndex, 2, 3)
 	end}
 	sleep(1)
 	objScript{objIndex=3, block=true, cb=|objIndex|do
-	    obj.hflip=true objAction(objIndex, 35)
+		obj.hflip=true objAction(objIndex, 35)
 	end}
 	sleep(1)
 	objScript{objIndex=3, block=true, cb=|objIndex|do
-	    objMove(objIndex, 2, 7)
+		objMove(objIndex, 2, 7)
 	end}
 	objSetVisible(3, false)
 	sortObjects()
 	objScript{objIndex=51, cb=|objIndex|do
-	    objMove(objIndex, 3, 1)
-	    objSetDir(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=52, cb=|objIndex|do
-	    objMove(objIndex, 1, 1)
-	    objSetDir(objIndex, 2)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 2)
 	end}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 2)
-	    sleep(8/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+		objSetDir(objIndex, 2)
+		sleep(8/15)
 	end}
 	charSetParty(3, 0)
 	deleteObject(3)
 	sortObjects()
-	gameState.mapFlag755 = false
-	_0acb95()
-	_0ce499()
+	mapFlagSet(755, false)
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	RestoreParty()
 	screenLocked = false
 end
 map20_touch12=map20_touch14
 
 map20_touch15=||do
-	if not gameState.mapFlag569 or gameState.mapFlag570 then return end
-	objSetSolid(49+25, false)
+	if not mapFlagGet(569) or mapFlagGet(570) then return end
+	objSetSolid(49+25, false) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objScript{objIndex=16+25, block=true, cb=|objIndex|do
-	    changeLayerPriority(2)
-	    objSetDir(objIndex, 1)
-	    sleep(1/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
-	    objSetDir(objIndex, 2)
+		changeLayerPriority(2)
+		objSetDir(objIndex, 1)
+		sleep(1/15)
+		objSetDir(objIndex, 2)
 	end}
 	dialog("G'heh!", {bottomOfScreen=true})
 	sleep(1/2)
 	objScript{objIndex=16+25, block=true, cb=|objIndex|do
-	    objMove(objIndex, 0, 1)
-	    objJumpHigh(objIndex)
-	    objMove(objIndex, 3, 2)
+		objMove(objIndex, 0, 1)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 3, 2)
 	end}
-	userControl = true
+	setUserControl(true)
 	sleep(1)
 	objScript{objIndex=16+25, block=true, cb=|objIndex|do
-	    changeLayerPriority(3)
-	    objMove(objIndex, 0, 3)
-	    objMoveDiag(objIndex, 3)
-	    objMove(objIndex, 3, 8)
-	    objMove(objIndex, 3, 4)
+		changeLayerPriority(3)
+		objMove(objIndex, 0, 3)
+		objMoveDiag(objIndex, 3)
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 4)
 	end}
 	objSetVisible(49+25, false)
 	sortObjects()
-	gameState.mapFlag1599 = false
-	gameState.mapFlag570 = true
-	objSetSolid(49+25, true)
+	mapFlagSet(1599, false)
+	mapFlagSet(570, true)
+	objSetSolid(49+25, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 end
 
 map20_touch18=||do
-	if not gameState.mapFlag570 or gameState.mapFlag571 then return end
+	if not mapFlagGet(570) or mapFlagGet(571) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
-	    objSetDir(objIndex, 0)
+		objSetDir(objIndex, 0)
 	end}
 	createObj(41)
-	objSetSolid(49+25, false)
+	objSetSolid(49+25, false) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objScript{objIndex=16+25, block=true, cb=|objIndex|do
-	    objSetPos(objIndex, 38, 13)
-	    objSetSpeed(objIndex, 3)
+		objSetPos(objIndex, 38, 13)
+		objSetSpeed(objIndex, 3)
 	end}
 	objSetVisible(49+25, true)
 	sortObjects()
 	objScript{objIndex=16+25, block=true, cb=|objIndex|do
-	    objMove(objIndex, 2, 3)
+		objMove(objIndex, 2, 3)
 	end}
 	sleep(1/2)
 	objScript{objIndex=16+25, block=true, cb=|objIndex|do
-	    objJump(objIndex)
-	    objSetDir(objIndex, 2)
-	    sleep(4/4) -- TODO if this isnt obj then it should be div 15 ... in fact all the sleeps are messed up
+		objJump(objIndex)
+		objSetDir(objIndex, 2)
+		sleep(4/15)
 	end}
 	objScript{objIndex=16+25, block=true, cb=|objIndex|do
-	    objSetSpeed(objIndex, 4)
-	    objMove(objIndex, 0, 3)
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 0, 3)
 	end}
 	objSetVisible(49+25, false)
-	objSetSolid(49+25, true)
-	gameState.mapFlag571 = true
+	objSetSolid(49+25, true) -- TODO another correction mistake, this might be 16+ instead of 49+
+	mapFlagSet(571, true)
 	sortObjects()
-	userControl = true
+	setUserControl(true)
 end
 map20_touch16=map20_touch18
 map20_touch17=map20_touch18
 
 ---------------- map224_ ----------------
+-- blank map
+
 
 ----------------------------------------------------------------
 -- THE SCENE OBJECT.  IDK WHY I HAVE SCENE OBJECTS.           --
