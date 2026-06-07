@@ -218,7 +218,7 @@ these are all outside vs inside flags:
 		end
 		print('\t\t\twalkSpeed = 6 * '..n.speed..',')
 		print('\t\t\tonAct = |ent, clientEnt, client|do')
-		print('\t\t\t\tmap'..mapIndex..'_npc'..npcIndex..'()')
+		print('\t\t\t\tmap'..mapIndex..'_npc'..npcIndex..'?()')
 		print('\t\t\tend,')
 		print('\t\t}')
 	end
@@ -268,7 +268,7 @@ these are all outside vs inside flags:
 		print('\t\t\tstage = stage,')
 		print('\t\t\tstandPos = vec3('..x..', '..y..', 0),')
 		print('\t\t\tonPlayerTouch = |triggerEnt, playerEnt| do')
-		print('\t\t\t\tmap'..mapIndex..'_touch'..touchTriggerIndex..'()')
+		print('\t\t\t\tmap'..mapIndex..'_touch'..touchTriggerIndex..'?()')
 		print('\t\t\tend,')
 		print('\t\t}')
 	end

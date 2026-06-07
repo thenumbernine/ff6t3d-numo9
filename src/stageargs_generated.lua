@@ -68,7 +68,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map19_npc0()
+				map19_npc0?()
 			end,
 		}
 		-- maps[19].npcs[1] = {script=0x05eb3, palette=0x1, flag=0x304, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x3, graphics=52, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -81,7 +81,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map19_npc1()
+				map19_npc1?()
 			end,
 		}
 		-- maps[19].npcs[2] = {script=0x05eb3, palette=0x4, flag=0x304, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x3, graphics=25, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -94,7 +94,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map19_npc2()
+				map19_npc2?()
 			end,
 		}
 		-- maps[19].npcs[3] = {script=0x05eb3, palette=0x4, flag=0x304, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x3, graphics=25, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -107,7 +107,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map19_npc3()
+				map19_npc3?()
 			end,
 		}
 		-- maps[19].npcs[4] = {script=0x05eb3, palette=0x0, flag=0x304, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x3, graphics=23, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -120,7 +120,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map19_npc4()
+				map19_npc4?()
 			end,
 		}
 
@@ -129,7 +129,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(38, 13, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map19_touch0()
+				map19_touch0?()
 			end,
 		}
 
@@ -138,7 +138,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(38, 25, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map19_touch1()
+				map19_touch1?()
 			end,
 		}
 
@@ -147,7 +147,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(41, 24, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map19_touch2()
+				map19_touch2?()
 			end,
 		}
 
@@ -156,7 +156,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(41, 23, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map19_touch3()
+				map19_touch3?()
 			end,
 		}
 
@@ -165,7 +165,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(38, 37, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map19_touch4()
+				map19_touch4?()
 			end,
 		}
 
@@ -174,7 +174,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(38, 46, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map19_touch5()
+				map19_touch5?()
 			end,
 		}
 
@@ -217,7 +217,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map20_npc0()
+				map20_npc0?()
 			end,
 		}
 		-- maps[20].npcs[1] = {script=0x2d1f3, palette=0x1, flag=0x300, vramAddr=0x73, hflip=true, masterNPC=0x11, masterOffset=0x6, isSlave=true, x=0x2b, y=0x22, speed=0x2, graphics=24, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -230,7 +230,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map20_npc1()
+				map20_npc1?()
 			end,
 		}
 		-- maps[20].npcs[2] = {script=0x2d1f7, palette=0x1, flag=0x300, vramAddr=0x77, hflip=true, masterNPC=0x11, masterOffset=0x6, isSlave=true, x=0x25, y=0x0f, speed=0x2, graphics=24, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -243,7 +243,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map20_npc2()
+				map20_npc2?()
 			end,
 		}
 		-- maps[20].npcs[3] = {script=0x2d1fb, palette=0x0, flag=0x300, vramAddr=0x7b, hflip=true, masterNPC=0x11, masterOffset=0x6, isSlave=true, x=0x25, y=0x25, speed=0x2, graphics=23, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -256,7 +256,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map20_npc3()
+				map20_npc3?()
 			end,
 		}
 		-- maps[20].npcs[4] = {script=0x2d1ff, palette=0x0, flag=0x300, vramAddr=0x7f, hflip=true, masterNPC=0x11, masterOffset=0x6, isSlave=true, x=0x2a, y=0x19, speed=0x2, graphics=23, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x1, layerPriority=0x0, animation=0x0}
@@ -269,7 +269,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 1),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map20_npc4()
+				map20_npc4?()
 			end,
 		}
 		-- maps[20].npcs[5] = {script=0x2d203, palette=0x0, flag=0x300, vramAddr=0x03, masterNPC=0x12, masterOffset=0x6, isSlave=true, x=0x2b, y=0x19, speed=0x2, graphics=23, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
@@ -282,7 +282,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 3),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map20_npc5()
+				map20_npc5?()
 			end,
 		}
 		-- maps[20].npcs[6] = {script=0x2d1ef, palette=0x1, flag=0x301, vramAddr=0x6f, hflip=true, masterNPC=0x11, masterOffset=0x6, isSlave=true, x=0x27, y=0x20, speed=0x2, graphics=52, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -295,7 +295,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map20_npc6()
+				map20_npc6?()
 			end,
 		}
 		-- maps[20].npcs[7] = {script=0x05eb3, palette=0x5, flag=0x308, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x35, y=0x09, speed=0x2, graphics=101, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, size_or_talkDoesntTurn=true, layerPriority=0x0, animation=0x2}
@@ -308,7 +308,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map20_npc7()
+				map20_npc7?()
 			end,
 		}
 		-- maps[20].npcs[8] = {script=0x05eb3, palette=0x0, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x2, graphics=23, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -321,7 +321,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map20_npc8()
+				map20_npc8?()
 			end,
 		}
 		-- maps[20].npcs[9] = {script=0x05eb3, palette=0x0, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x2, graphics=23, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -334,7 +334,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map20_npc9()
+				map20_npc9?()
 			end,
 		}
 		-- maps[20].npcs[10] = {script=0x05eb3, palette=0x0, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x2, graphics=23, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -347,7 +347,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map20_npc10()
+				map20_npc10?()
 			end,
 		}
 		-- maps[20].npcs[11] = {script=0x05eb3, palette=0x0, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x2, graphics=23, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x1, layerPriority=0x0, animation=0x0}
@@ -360,7 +360,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 1),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map20_npc11()
+				map20_npc11?()
 			end,
 		}
 		-- maps[20].npcs[12] = {script=0x05eb3, palette=0x0, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x2, graphics=23, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
@@ -373,7 +373,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 3),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map20_npc12()
+				map20_npc12?()
 			end,
 		}
 		-- maps[20].npcs[13] = {script=0x05eb3, palette=0x1, flag=0x304, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x26, y=0x10, speed=0x3, graphics=52, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -386,7 +386,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map20_npc13()
+				map20_npc13?()
 			end,
 		}
 		-- maps[20].npcs[14] = {script=0x05eb3, palette=0x1, flag=0x304, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x26, y=0x11, speed=0x3, graphics=52, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -399,7 +399,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map20_npc14()
+				map20_npc14?()
 			end,
 		}
 		-- maps[20].npcs[15] = {script=0x05eb3, palette=0x1, flag=0x304, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x26, y=0x01, speed=0x3, graphics=52, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -412,7 +412,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map20_npc15()
+				map20_npc15?()
 			end,
 		}
 		-- maps[20].npcs[16] = {script=0x05eb3, palette=0x1, flag=0x304, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x26, y=0x00, speed=0x3, graphics=52, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -425,7 +425,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map20_npc16()
+				map20_npc16?()
 			end,
 		}
 		-- maps[20].npcs[17] = {script=0x05eb3, palette=0x5, flag=0x329, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x2, graphics=101, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, size_or_talkDoesntTurn=true, layerPriority=0x0, animation=0x2}
@@ -438,7 +438,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map20_npc17()
+				map20_npc17?()
 			end,
 		}
 		-- maps[20].npcs[18] = {script=0x2d207, palette=0x1, flag=0x300, vramAddr=0x07, masterNPC=0x12, masterOffset=0x6, isSlave=true, x=0x2d, y=0x16, speed=0x1, graphics=24, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -451,7 +451,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 1,
 			onAct = |ent, clientEnt, client|do
-				map20_npc18()
+				map20_npc18?()
 			end,
 		}
 		-- maps[20].npcs[19] = {script=0x2d215, palette=0x3, flag=0x300, vramAddr=0x15, masterNPC=0x12, masterOffset=0x6, isSlave=true, x=0x22, y=0x18, speed=0x1, graphics=49, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -464,7 +464,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 1,
 			onAct = |ent, clientEnt, client|do
-				map20_npc19()
+				map20_npc19?()
 			end,
 		}
 		-- maps[20].npcs[20] = {script=0x2d223, palette=0x0, flag=0x300, vramAddr=0x23, masterNPC=0x12, masterOffset=0x6, isSlave=true, x=0x2e, y=0x24, speed=0x1, graphics=23, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -477,7 +477,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 1,
 			onAct = |ent, clientEnt, client|do
-				map20_npc20()
+				map20_npc20?()
 			end,
 		}
 		-- maps[20].npcs[21] = {script=0x2d231, palette=0x1, flag=0x300, vramAddr=0x31, masterNPC=0x12, masterOffset=0x6, isSlave=true, x=0x24, y=0x2a, speed=0x1, graphics=24, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -490,7 +490,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 1,
 			onAct = |ent, clientEnt, client|do
-				map20_npc21()
+				map20_npc21?()
 			end,
 		}
 		-- maps[20].npcs[22] = {script=0x2d23f, palette=0x1, flag=0x300, vramAddr=0x3f, masterNPC=0x12, masterOffset=0x6, isSlave=true, x=0x21, y=0x1a, speed=0x1, graphics=24, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -503,7 +503,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 1,
 			onAct = |ent, clientEnt, client|do
-				map20_npc22()
+				map20_npc22?()
 			end,
 		}
 		-- maps[20].npcs[23] = {script=0x05eb3, palette=0x1, flag=0x32a, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x25, y=0x2f, speed=0x1, graphics=52, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -516,7 +516,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 1,
 			onAct = |ent, clientEnt, client|do
-				map20_npc23()
+				map20_npc23?()
 			end,
 		}
 		-- maps[20].npcs[24] = {script=0x05eb3, palette=0x1, flag=0x32a, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x27, y=0x2f, speed=0x1, graphics=52, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -529,7 +529,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 1,
 			onAct = |ent, clientEnt, client|do
-				map20_npc24()
+				map20_npc24?()
 			end,
 		}
 		-- maps[20].npcs[25] = {script=0x05eb3, palette=0x4, flag=0x33f, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x31, y=0x20, speed=0x3, graphics=56, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -542,7 +542,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map20_npc25()
+				map20_npc25?()
 			end,
 		}
 		-- maps[20].npcs[26] = {script=0x233b8, palette=0x1, flag=0x3a2, vramAddr=0x38, hflip=true, masterNPC=0x13, masterOffset=0x1, isSlave=true, x=0x21, y=0x38, speed=0x2, graphics=27, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -555,7 +555,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map20_npc26()
+				map20_npc26?()
 			end,
 		}
 
@@ -572,7 +572,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(37, 14, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch0()
+				map20_touch0?()
 			end,
 		}
 
@@ -581,7 +581,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(38, 14, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch1()
+				map20_touch1?()
 			end,
 		}
 
@@ -590,7 +590,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(39, 14, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch2()
+				map20_touch2?()
 			end,
 		}
 
@@ -599,7 +599,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(38, 55, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch3()
+				map20_touch3?()
 			end,
 		}
 
@@ -608,7 +608,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(15, 6, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch4()
+				map20_touch4?()
 			end,
 		}
 
@@ -617,7 +617,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(37, 13, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch5()
+				map20_touch5?()
 			end,
 		}
 
@@ -626,7 +626,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(38, 13, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch6()
+				map20_touch6?()
 			end,
 		}
 
@@ -635,7 +635,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(39, 13, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch7()
+				map20_touch7?()
 			end,
 		}
 
@@ -644,7 +644,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(37, 12, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch8()
+				map20_touch8?()
 			end,
 		}
 
@@ -653,7 +653,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(38, 12, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch9()
+				map20_touch9?()
 			end,
 		}
 
@@ -662,7 +662,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(39, 12, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch10()
+				map20_touch10?()
 			end,
 		}
 
@@ -671,7 +671,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(37, 15, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch11()
+				map20_touch11?()
 			end,
 		}
 
@@ -680,7 +680,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(38, 15, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch12()
+				map20_touch12?()
 			end,
 		}
 
@@ -689,7 +689,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(39, 15, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch13()
+				map20_touch13?()
 			end,
 		}
 
@@ -698,7 +698,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(15, 5, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch14()
+				map20_touch14?()
 			end,
 		}
 
@@ -707,7 +707,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(49, 26, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch15()
+				map20_touch15?()
 			end,
 		}
 
@@ -716,7 +716,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(37, 43, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch16()
+				map20_touch16?()
 			end,
 		}
 
@@ -725,7 +725,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(38, 43, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch17()
+				map20_touch17?()
 			end,
 		}
 
@@ -734,7 +734,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(39, 43, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map20_touch18()
+				map20_touch18?()
 			end,
 		}
 
@@ -982,7 +982,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map23_npc0()
+				map23_npc0?()
 			end,
 		}
 		-- maps[23].npcs[1] = {script=0x05eb3, palette=0x6, flag=0x314, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x09, y=0x0e, speed=0x2, graphics=18, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x2, animation=0x0}
@@ -995,7 +995,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map23_npc1()
+				map23_npc1?()
 			end,
 		}
 		-- maps[23].npcs[2] = {script=0x05eb3, palette=0x6, flag=0x314, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x0b, y=0x07, speed=0x1, graphics=111, movement=0x0, spritePriority=0x1, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x2}
@@ -1008,7 +1008,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 3),
 			walkSpeed = 6 * 1,
 			onAct = |ent, clientEnt, client|do
-				map23_npc2()
+				map23_npc2?()
 			end,
 		}
 		-- maps[23].npcs[3] = {script=0x05eb3, palette=0x3, flag=0x314, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x19, y=0x1b, speed=0x2, graphics=21, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -1021,7 +1021,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map23_npc3()
+				map23_npc3?()
 			end,
 		}
 		-- maps[23].npcs[4] = {script=0x05eb3, palette=0x1, flag=0x314, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x11, y=0x14, speed=0x3, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
@@ -1034,7 +1034,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 3),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map23_npc4()
+				map23_npc4?()
 			end,
 		}
 		-- maps[23].npcs[5] = {script=0x05eb3, palette=0x1, flag=0x314, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x12, y=0x14, speed=0x3, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
@@ -1047,7 +1047,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 3),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map23_npc5()
+				map23_npc5?()
 			end,
 		}
 		-- maps[23].npcs[6] = {script=0x05eb3, palette=0x1, flag=0x314, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x13, y=0x14, speed=0x3, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
@@ -1060,7 +1060,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 3),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map23_npc6()
+				map23_npc6?()
 			end,
 		}
 		-- maps[23].npcs[7] = {script=0x05eb3, palette=0x1, flag=0x314, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x14, y=0x14, speed=0x3, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
@@ -1073,7 +1073,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 3),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map23_npc7()
+				map23_npc7?()
 			end,
 		}
 		-- maps[23].npcs[8] = {script=0x05eb3, palette=0x1, flag=0x314, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x15, y=0x14, speed=0x3, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
@@ -1086,7 +1086,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 3),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map23_npc8()
+				map23_npc8?()
 			end,
 		}
 		-- maps[23].npcs[9] = {script=0x05eb3, palette=0x1, flag=0x314, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x16, y=0x14, speed=0x3, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
@@ -1099,7 +1099,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 3),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map23_npc9()
+				map23_npc9?()
 			end,
 		}
 		-- maps[23].npcs[10] = {script=0x05eb3, palette=0x4, flag=0x33f, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x0e, y=0x14, speed=0x3, graphics=56, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
@@ -1112,7 +1112,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 3),
 			walkSpeed = 6 * 3,
 			onAct = |ent, clientEnt, client|do
-				map23_npc10()
+				map23_npc10?()
 			end,
 		}
 		-- maps[23].npcs[11] = {script=0x2d594, palette=0x4, flag=0x340, vramAddr=0x14, hflip=true, masterNPC=0x15, masterOffset=0x6, isSlave=true, x=0x09, y=0x0f, speed=0x2, graphics=56, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -1125,7 +1125,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map23_npc11()
+				map23_npc11?()
 			end,
 		}
 		-- maps[23].npcs[12] = {script=0x2d5df, palette=0x5, flag=0x340, vramAddr=0x5f, hflip=true, masterNPC=0x15, masterOffset=0x6, isSlave=true, x=0x09, y=0x10, speed=0x2, graphics=10, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -1138,7 +1138,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map23_npc12()
+				map23_npc12?()
 			end,
 		}
 		-- maps[23].npcs[13] = {script=0x05eb3, palette=0x4, flag=0x341, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x0e, y=0x14, speed=0x2, graphics=101, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, size_or_talkDoesntTurn=true, layerPriority=0x0, animation=0x2}
@@ -1151,7 +1151,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map23_npc13()
+				map23_npc13?()
 			end,
 		}
 
@@ -1160,7 +1160,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(22, 11, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map23_touch0()
+				map23_touch0?()
 			end,
 		}
 
@@ -1169,7 +1169,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(8, 13, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map23_touch1()
+				map23_touch1?()
 			end,
 		}
 
@@ -1178,7 +1178,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(9, 13, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map23_touch2()
+				map23_touch2?()
 			end,
 		}
 
@@ -1187,7 +1187,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(10, 13, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map23_touch3()
+				map23_touch3?()
 			end,
 		}
 
@@ -1196,7 +1196,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(8, 12, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map23_touch4()
+				map23_touch4?()
 			end,
 		}
 
@@ -1205,7 +1205,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(10, 12, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map23_touch5()
+				map23_touch5?()
 			end,
 		}
 
@@ -1214,7 +1214,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(9, 11, 0),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-				map23_touch6()
+				map23_touch6?()
 			end,
 		}
 
@@ -1258,7 +1258,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc0()
+				map244_npc0?()
 			end,
 		}
 		-- maps[244].npcs[1] = {script=0x05eb3, palette=0x3, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x12, y=0x11, speed=0x2, graphics=22, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -1271,7 +1271,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc1()
+				map244_npc1?()
 			end,
 		}
 		-- maps[244].npcs[2] = {script=0x05eb3, palette=0x0, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x11, y=0x0e, speed=0x2, graphics=16, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -1284,7 +1284,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc2()
+				map244_npc2?()
 			end,
 		}
 		-- maps[244].npcs[3] = {script=0x05eb3, palette=0x0, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x13, y=0x0e, speed=0x2, graphics=6, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -1297,7 +1297,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc3()
+				map244_npc3?()
 			end,
 		}
 		-- maps[244].npcs[4] = {script=0x05eb3, palette=0x2, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x14, y=0x0d, speed=0x2, graphics=0, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -1310,7 +1310,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc4()
+				map244_npc4?()
 			end,
 		}
 		-- maps[244].npcs[5] = {script=0x05eb3, palette=0x1, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x15, y=0x0e, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x2, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -1323,7 +1323,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc5()
+				map244_npc5?()
 			end,
 		}
 		-- maps[244].npcs[6] = {script=0x05eb3, palette=0x1, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x13, y=0x17, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -1336,7 +1336,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc6()
+				map244_npc6?()
 			end,
 		}
 		-- maps[244].npcs[7] = {script=0x05eb3, palette=0x1, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x14, y=0x17, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -1349,7 +1349,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc7()
+				map244_npc7?()
 			end,
 		}
 		-- maps[244].npcs[8] = {script=0x05eb3, palette=0x1, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x15, y=0x17, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -1362,7 +1362,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc8()
+				map244_npc8?()
 			end,
 		}
 		-- maps[244].npcs[9] = {script=0x05eb3, palette=0x1, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x16, y=0x17, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -1375,7 +1375,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc9()
+				map244_npc9?()
 			end,
 		}
 		-- maps[244].npcs[10] = {script=0x05eb3, palette=0x1, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x17, y=0x17, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -1388,7 +1388,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc10()
+				map244_npc10?()
 			end,
 		}
 		-- maps[244].npcs[11] = {script=0x05eb3, palette=0x1, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x18, y=0x17, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -1401,7 +1401,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc11()
+				map244_npc11?()
 			end,
 		}
 		-- maps[244].npcs[12] = {script=0x05eb3, palette=0x1, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x19, y=0x17, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -1414,7 +1414,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc12()
+				map244_npc12?()
 			end,
 		}
 		-- maps[244].npcs[13] = {script=0x05eb3, palette=0x1, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x0b, y=0x17, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -1427,7 +1427,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc13()
+				map244_npc13?()
 			end,
 		}
 		-- maps[244].npcs[14] = {script=0x05eb3, palette=0x1, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x0c, y=0x17, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -1440,7 +1440,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc14()
+				map244_npc14?()
 			end,
 		}
 		-- maps[244].npcs[15] = {script=0x05eb3, palette=0x1, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x0d, y=0x17, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -1453,7 +1453,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc15()
+				map244_npc15?()
 			end,
 		}
 		-- maps[244].npcs[16] = {script=0x05eb3, palette=0x1, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x0e, y=0x17, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -1466,7 +1466,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc16()
+				map244_npc16?()
 			end,
 		}
 		-- maps[244].npcs[17] = {script=0x05eb3, palette=0x1, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x0f, y=0x17, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -1479,7 +1479,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc17()
+				map244_npc17?()
 			end,
 		}
 		-- maps[244].npcs[18] = {script=0x05eb3, palette=0x1, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x10, y=0x17, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -1492,7 +1492,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc18()
+				map244_npc18?()
 			end,
 		}
 		-- maps[244].npcs[19] = {script=0x05eb3, palette=0x1, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x11, y=0x17, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
@@ -1505,7 +1505,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc19()
+				map244_npc19?()
 			end,
 		}
 		-- maps[244].npcs[20] = {script=0x286eb, palette=0x1, flag=0x32f, vramAddr=0x6b, hflip=true, masterNPC=0x06, masterOffset=0x4, isSlave=true, x=0x0b, showRider_or_specialGraphics=true, y=0x17, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x2, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -1518,7 +1518,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc20()
+				map244_npc20?()
 			end,
 		}
 		-- maps[244].npcs[21] = {script=0x286ff, palette=0x1, flag=0x32f, vramAddr=0x7f, hflip=true, masterNPC=0x06, masterOffset=0x4, isSlave=true, x=0x19, showRider_or_specialGraphics=true, y=0x17, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x2, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -1531,7 +1531,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc21()
+				map244_npc21?()
 			end,
 		}
 		-- maps[244].npcs[22] = {script=0x28713, palette=0x1, flag=0x32f, vramAddr=0x13, masterNPC=0x07, masterOffset=0x4, isSlave=true, x=0x10, showRider_or_specialGraphics=true, y=0x0e, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x2, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -1544,7 +1544,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc22()
+				map244_npc22?()
 			end,
 		}
 		-- maps[244].npcs[23] = {script=0x28727, palette=0x1, flag=0x32f, vramAddr=0x27, masterNPC=0x07, masterOffset=0x4, isSlave=true, x=0x14, showRider_or_specialGraphics=true, y=0x0e, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x2, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -1557,7 +1557,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 2,
 			onAct = |ent, clientEnt, client|do
-				map244_npc23()
+				map244_npc23?()
 			end,
 		}
 		-- maps[244].npcs[24] = {script=0x287a6, palette=0x1, flag=0x334, vramAddr=0x26, hflip=true, masterNPC=0x07, masterOffset=0x4, isSlave=true, x=0x0a, y=0x11, speed=0x1, graphics=14, movement=0x3, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
@@ -1571,7 +1571,7 @@ stageArgs:insert{
 			wanderIdle = true,
 			walkSpeed = 6 * 1,
 			onAct = |ent, clientEnt, client|do
-				map244_npc24()
+				map244_npc24?()
 			end,
 		}
 		-- maps[244].npcs[25] = {script=0x292b1, palette=0x3, flag=0x336, vramAddr=0x31, hflip=true, masterNPC=0x12, masterOffset=0x4, isSlave=true, x=0x12, y=0x18, speed=0x1, graphics=22, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -1584,7 +1584,7 @@ stageArgs:insert{
 			dirIndex = 3 & (1 - 2),
 			walkSpeed = 6 * 1,
 			onAct = |ent, clientEnt, client|do
-				map244_npc25()
+				map244_npc25?()
 			end,
 		}
 
