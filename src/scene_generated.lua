@@ -5,6 +5,7 @@ local dirForIndex = require 'util'.dirForIndex
 local fork = require 'util'.fork
 local sleep = require 'util'.sleep
 local join = require 'util'.join
+local threads = require 'util'.threads
 local Player = require 'player'
 local Entity = require 'entity'
 local anims = require 'anims'
@@ -97,6 +98,18 @@ local charSwitch = |opts|do
 	end
 end
 
+-- ... oof ...
+-- my armies dont have empty slots
+-- but ff6 does ...
+-- gotta store that mapping separately as well...
+local partyCharIndexes = {
+	[0] = range(16):mapi(function() return 0 end),
+	{255, 255, 255, 255},
+	{255, 255, 255, 255},
+	{255, 255, 255, 255},
+}
+local currentPartyIndex = 1
+
 --[[
 objects:
 0-15 = characters
@@ -112,6 +125,8 @@ local getObj = |index| do
 		return characters[1+index]
 	end
 	if index < 48 then
+--print('getting NPCs', index-16)
+--print('currentStage has', #currentStage.npcs)
 		return currentStage.npcs[1 + index - 16]
 	end
 	if index == 48 then
@@ -119,7 +134,13 @@ local getObj = |index| do
 		return view
 	end
 	if index < 53 then
-		return client.army.ents[1 + index - 49]
+--print('getting party')
+--print('currentPartyIndex', currentPartyIndex)
+--print('parties')
+--print(getfenv(0).require'ext.tolua'(partyCharIndexes))
+		local charIndex = partyCharIndexes[currentPartyIndex][1 + index - 49]
+		if charIndex == 255 then return end
+		return characters![1+charIndex]
 	end
 	error("got unknown objIndex "..tostring(index))
 end
@@ -146,13 +167,41 @@ local objAction = |objIndex, actionIndex, hflip| do
 	--getObj(objIndex):runAction(actionIndex)
 end
 
+-- 1,2,3 = controllable parties
+-- 0 = not in a party
+-- ... wait does this do the same as partySetChars,
+--  or is it separate?
 local charSetParty = |charIndex, partyIndex|do
-	-- 1,2,3 = controllable parties
-	-- 0 = not in a party
+--print('charSetParty', charIndex, partyIndex)
+	-- remove from old
+	for j=1,3 do
+		for i=1,4 do
+			if partyCharIndexes[j][i] == charIndex then
+				if j == partyIndex then
+					-- setting the party to its current party ... just return
+					return
+				end
+				-- clear
+				partyCharIndexes[j][i] = 255
+			end
+		end
+	end
+	-- store our dest index in the new party
+	local k
+	if partyIndex > 0 then
+		k = table.find(partyCharIndexes[partyIndex], 255)
+		if not k then
+			error("tried to set to a party that was full")
+			return
+		end
+	end
+
+	-- add to new
 	if partyIndex == 0 then
 		charArmies![1+charIndex]:addEnt(characters[1+charIndex])
 		charArmies![1+charIndex]:moveToStage(dummyStage)
 	else
+		partyCharIndexes[partyIndex][k] = charIndex
 		client.armies[partyIndex]:addEnt(characters[1+charIndex])
 		-- and move to current stage
 	end
@@ -184,8 +233,10 @@ local setCharSwitchFlags=|cond|do
 	end
 	if cond == 0xde then
 	--0xde = all characters in the current active party.
-		for _,ent in ipairs(client.army.ents) do
-			mapFlagSet(charEntGetIndex(ent)-1, true)
+		for _,charIndex in ipairs(partyCharIndexes[currentPartyIndex]) do
+			if charIndex ~= 255 then
+				mapFlagSet(charIndex, true)
+			end
 		end
 	elseif cond == 0xdf then
 	--0xdf = all characters that are currently active objects.
@@ -209,15 +260,20 @@ local setCharSwitchFlags=|cond|do
 		end
 	elseif cond == 0xe2 then
 	--0xe2 = the topmost character in the party (/ leader)
-		mapFlagSet(mapFlagIndex_charSwitchFlags + getEntGetIndex(client.army.leader), true)
+		for _,charIndex in ipairs(partyCharIndexes[currentPartyIndex]) do
+			if charIndex ~= 255 then
+				mapFlagSet(charIndex, true)
+				break
+			end
+		end
 	elseif cond == 0xe3 then
 	--0xe3 = all characters in all parties
 		for i=1,3 do
-			for _,e in ipairs(client.armies[i].ents) do
-				mapFlagSet(
-					mapFlagIndex_charSwitchFlags + getEntGetIndex(e),
-					true
-				)
+			for _,charIndex in ipairs(partyCharIndexes[i]) do
+				if charIndex ~= 255 then
+					mapFlagSet(charIndex, true)
+					break
+				end
 			end
 		end
 	elseif cond == 0xe4 then
@@ -231,27 +287,39 @@ local setCharSwitchFlags=|cond|do
 	end
 end
 
+-- this is different from charSetParty ...
+-- what does it even do?
 local partySetChars = |...|do
+--print('partySetChars', ...)
+--[[
 	-- there's 4 parties ... 0 is uncontrolled?  1 is primary, 2,3 are also used in phoenix cave, kefka's tower ...
 	-- which is this for?  active party?  but this call is before partySetActive ...
 	-- where should I store active party?
 	-- what about when the view is the active party?
-	local clientArmy = client.armies[1]
+	local clientArmy = client.armies[currentPartyIndex]
 	-- first give all characters in party back
 	while #clientArmy.ents > 0 do
 		local e = clientArmy.ents[1]
-		charArmies[1+charEntGetIndex(e)]:addEnt(e)
+		local charIndex = charEntGetIndex(e)
+		charArmies![1+charIndex]:addEnt(e)
+		charArmies![1+charIndex]:moveToStage(dummyStage)
 	end
 	-- next take the ents requested
-	for i=1,select('#', ...) do
-		local charIndex = select(i, ...)
-		clientArmy:addEnt(characters![1+charIndex])
+	for i=1,4 do
+		local charIndex = select(i, ...) or 255
+		partyCharIndexes[currentPartyIndex][i] = charIndex
+		if charIndex ~= 255 then
+			clientArmy:addEnt(characters![1+charIndex])
+		end
 	end
+--]]
 end
 
 local partySetActive = |partyIndex|do
 	-- what does partySetActive(0) mean?
+	currentPartyIndex = partyIndex
 	if partyIndex == 0 then
+		error"TODO partySetActive(0)"
 		client.army = client.armies[4]
 	else
 		client.army = client.armies[partyIndex]
@@ -273,14 +341,23 @@ local createObj = |objIndex|do
 end
 
 local objSetVisible = |objIndex, visible|do
+--print'objSetVisible'
+--print('currentPartyIndex', currentPartyIndex)
+--print('objIndex', objIndex, 'obj', getObj(objIndex))
 	getObj(objIndex).hidden = not visible
 end
 
 local objSetSolid = |objIndex, solid|do
+--print'objSetSolid'
+--print('currentPartyIndex', currentPartyIndex)
+--print('objIndex', objIndex, 'obj', getObj(objIndex))
 	getObj(objIndex).solid = solid
 end
 
 local objSetPal = |objIndex, palIndex|do
+--print'objSetPal'
+--print('currentPartyIndex', currentPartyIndex)
+--print('objIndex', objIndex, 'obj', getObj(objIndex))
 	local obj = getObj(objIndex)
 	obj.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
 	obj.paletteOffset = (palIndex & 0xf) << 4
@@ -289,11 +366,17 @@ end
 -- TODO convert the object-commands to objIndex for consistency
 
 local objSetSpeed = |objIndex, walkSpeed|do
+--print'objSetSpeed'
+--print('currentPartyIndex', currentPartyIndex)
+--print('objIndex', objIndex, 'obj', getObj(objIndex))
 	local obj = getObj(objIndex)
 	obj.walkSpeed = walkSpeed
 end
 
 local objSetPos = |objIndex, x, y|do
+--print'objSetPos'
+--print('currentPartyIndex', currentPartyIndex)
+--print('objIndex', objIndex, 'obj', getObj(objIndex))
 	if not currentStage then
 		print('need to y-flip this...')
 	else
@@ -366,6 +449,7 @@ local objScript = |args|do
 	-- do we block until the first is finished?
 	local oldth = objScriptThreads[objIndex]
 	if oldth and coroutine.status(oldth) == 'suspended' then
+		threads:remove(oldth)
 		print('!!! WARNING !!! objScript called when the object already had a script')
 		print(traceback())
 	end
@@ -452,8 +536,17 @@ local parentMapInfo
 local setParentMap = |info|do parentMapInfo = info end
 
 local setMap = |info|do
+-- [[ if we're changing maps then kill all our obj scripts ... ? or not?
+-- hmm but will setMap be called mid-obj-thread?
+	for _,th in ipairs(objScriptThreads) do
+		threads:remove(th)
+	end
+	objScriptThreads = table()
+--]]
+
 	--{mapIndex=23, dir=2, pos={0x12, 0x19}, vehicle=0, manualFadeIn=true}
 	currentStage = loadStage(stageIndexForName!["generated maps #"..math.floor(info!.mapIndex)])
+print('setMap', info.mapIndex)
 	-- and move all previously createObj'd objs into it ...
 	-- or just move the clients army into it?
 	-- note there is a separate move-party-to-map command...
@@ -465,6 +558,13 @@ local setMap = |info|do
 	client.army?:moveToStage(currentStage, destPos)
 	client:refreshStage(currentStage)
 	client.stage = currentStage
+
+-- [[ only here after we have assigned currentStage should we run the start functions...
+-- how come this is stalling things?
+-- should it get its own thread?
+-- I guess it needs to for the narshe npcs to walk around
+	_G['map'..info.mapIndex..'_start']?()
+--]]
 end
 
 local screenLocked 	-- ???
@@ -1498,7 +1598,7 @@ map20_npc26=||do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 3)
 	end}
-	objSetVisible(49+26, false)
+	objSetVisible(16+26, false)
 	mapFlagSet(1698, false)
 	setUserControl(true)
 end
@@ -1534,9 +1634,9 @@ map20_touch9=||do
 		objSetDir(objIndex, 2)
 		objSetSpeed(objIndex, 2)
 	end}
-	objSetVisible(49+6, true)
+	objSetVisible(16+6, true)
 	sortObjects()
-	objSetSolid(49+6, false) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(16+6, false)
 	objScript{objIndex=16+6, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 4)
 	end}
@@ -1877,10 +1977,10 @@ map20_touch3=||do
 	createObj(30)
 	createObj(31)
 	createObj(32)
-	objSetVisible(49+13, true)
-	objSetVisible(49+14, true)
-	objSetVisible(49+15, true)
-	objSetVisible(49+16, true)
+	objSetVisible(16+13, true)
+	objSetVisible(16+14, true)
+	objSetVisible(16+15, true)
+	objSetVisible(16+16, true)
 	sortObjects()
 	dialog"She's up there!"
 	objScript{objIndex=16+16, cb=|objIndex|do
@@ -1915,7 +2015,7 @@ map20_touch3=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1)
-	objSetSolid(49+13, false) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(16+13, false)
 	objScript{objIndex=16+16, cb=|objIndex|do
 		objMove(objIndex, 0, 5)
 	end}
@@ -1929,12 +2029,12 @@ map20_touch3=||do
 		objJump(objIndex)
 		objMove(objIndex, 0, 6)
 	end}
-	objSetVisible(49+13, false)
-	objSetVisible(49+14, false)
-	objSetVisible(49+15, false)
-	objSetVisible(49+16, false)
+	objSetVisible(16+13, false)
+	objSetVisible(16+14, false)
+	objSetVisible(16+15, false)
+	objSetVisible(16+16, false)
 	sortObjects()
-	objSetSolid(49+13, true) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(16+13, true)
 	mapFlagSet(301, true)
 	mapFlagSet(1542, false)
 	mapFlagSet(1672, false)
@@ -1971,12 +2071,12 @@ map20_touch1=||do
 	end}
 	createObj(22)
 	sortObjects()
-	objSetSolid(49+6, false) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(16+6, false)
 	PartySetNotSolid()
 	objScript{objIndex=16+6, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 39, 32)
 	end}
-	objSetVisible(49+6, true)
+	objSetVisible(16+6, true)
 	objScript{objIndex=16+6, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 2, 7)
@@ -2078,9 +2178,9 @@ map20_touch1=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
-	objSetVisible(49+6, false)
+	objSetVisible(16+6, false)
 	sortObjects()
-	objSetSolid(49+6, true) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(16+6, true)
 	PartySetSolid()
 	setUserControl(true)
 end
@@ -2274,13 +2374,13 @@ map20_touch6=||do
 		objSetDir(objIndex, 2)
 		objSetSpeed(objIndex, 2)
 	end}
-	objSetVisible(49+13, true)
-	objSetVisible(49+14, true)
-	objSetVisible(49+15, true)
+	objSetVisible(16+13, true)
+	objSetVisible(16+14, true)
+	objSetVisible(16+15, true)
 	sortObjects()
-	objSetSolid(49+13, false) -- TODO another correction mistake, this might be 16+ instead of 49+
-	objSetSolid(49+14, false) -- TODO another correction mistake, this might be 16+ instead of 49+
-	objSetSolid(49+15, false) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(16+13, false)
+	objSetSolid(16+14, false)
+	objSetSolid(16+15, false)
 	objScript{objIndex=16+13, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
 	end}
@@ -2400,9 +2500,9 @@ map20_touch6=||do
 	objScript{objIndex=16+15, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 3)
 	end}
-	objSetVisible(49+13, false)
-	objSetVisible(49+14, false)
-	objSetVisible(49+15, false)
+	objSetVisible(16+13, false)
+	objSetVisible(16+14, false)
+	objSetVisible(16+15, false)
 	sortObjects()
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
@@ -2416,7 +2516,7 @@ map20_touch6=||do
 			sleep(1/15)
 		end}
 		objScript{objIndex=4, block=true, cb=|objIndex|do
-			obj.hflip=true objAction(objIndex, 35)
+			objAction(objIndex, 35, true)
 			sleep(1/15)
 		end}
 	end
@@ -2446,9 +2546,9 @@ map20_touch6=||do
 	partySetChars(4)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	screenLocked = false
-	objSetSolid(49+13, true) -- TODO another correction mistake, this might be 16+ instead of 49+
-	objSetSolid(49+14, true) -- TODO another correction mistake, this might be 16+ instead of 49+
-	objSetSolid(49+15, true) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(16+13, true)
+	objSetSolid(16+14, true)
+	objSetSolid(16+15, true)
 	objSetSolid(0, true)
 	objSetSolid(4, true)
 	objSetSolid(14, true)
@@ -2460,36 +2560,36 @@ map20_0cb37f=||do
 	createObj(29)
 	createObj(30)
 	createObj(31)
-	objScript{objIndex=16+13, block=true, cb=|objIndex|do
+	objScript{objIndex=29, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 37, 46)
 		objSetDir(objIndex, 2)
 		objSetSpeed(objIndex, 2)
 	end}
-	objScript{objIndex=16+14, block=true, cb=|objIndex|do
+	objScript{objIndex=30, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 38, 46)
 		objSetDir(objIndex, 2)
 		objSetSpeed(objIndex, 2)
 	end}
-	objScript{objIndex=16+15, block=true, cb=|objIndex|do
+	objScript{objIndex=31, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 39, 46)
 		objSetDir(objIndex, 2)
 		objSetSpeed(objIndex, 2)
 	end}
-	objSetVisible(49+13, true)
-	objSetVisible(49+14, true)
-	objSetVisible(49+15, true)
+	objSetVisible(16+13, true)
+	objSetVisible(16+14, true)
+	objSetVisible(16+15, true)
 	sortObjects()
-	objSetSolid(49+13, false) -- TODO another correction mistake, this might be 16+ instead of 49+
-	objSetSolid(49+14, false) -- TODO another correction mistake, this might be 16+ instead of 49+
-	objSetSolid(49+15, false) -- TODO another correction mistake, this might be 16+ instead of 49+
-	objScript{objIndex=16+13, cb=|objIndex|do
+	objSetSolid(16+13, false)
+	objSetSolid(16+14, false)
+	objSetSolid(16+15, false)
+	objScript{objIndex=29, cb=|objIndex|do
 		objMove(objIndex, 2, 4)
 		objSetDir(objIndex, 1)
 	end}
-	objScript{objIndex=16+14, cb=|objIndex|do
+	objScript{objIndex=30, cb=|objIndex|do
 		objMove(objIndex, 2, 3)
 	end}
-	objScript{objIndex=16+15, block=true, cb=|objIndex|do
+	objScript{objIndex=31, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 4)
 		objSetDir(objIndex, 3)
 	end}
@@ -2510,25 +2610,25 @@ map20_0cb37f=||do
 		objEnableAnimation(objIndex)
 		objSetDir(objIndex, 2)
 	end}
-	objScript{objIndex=16+13, cb=|objIndex|do
+	objScript{objIndex=29, cb=|objIndex|do
 		objMove(objIndex, 0, 4)
 	end}
-	objScript{objIndex=16+14, cb=|objIndex|do
+	objScript{objIndex=30, cb=|objIndex|do
 		objMove(objIndex, 0, 3)
 	end}
-	objScript{objIndex=16+15, cb=|objIndex|do
+	objScript{objIndex=31, cb=|objIndex|do
 		objMove(objIndex, 0, 4)
 	end}
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 5)
 	end}
-	objSetSolid(49+13, true) -- TODO another correction mistake, this might be 16+ instead of 49+
-	objSetSolid(49+14, true) -- TODO another correction mistake, this might be 16+ instead of 49+
-	objSetSolid(49+15, true) -- TODO another correction mistake, this might be 16+ instead of 49+
-	objSetVisible(49+13, false)
-	objSetVisible(49+14, false)
-	objSetVisible(49+15, false)
+	objSetSolid(16+13, true)
+	objSetSolid(16+14, true)
+	objSetSolid(16+15, true)
+	objSetVisible(16+13, false)
+	objSetVisible(16+14, false)
+	objSetVisible(16+15, false)
 	sortObjects()
 	screenLocked = false
 	setUserControl(true)
@@ -2541,169 +2641,169 @@ map20_start=||do
 	end
 
 	if mapFlagGet(438) then return end
-	objScript{objIndex=16+0, cb=|objIndex|do
-::_0cd111::
-		objAction(objIndex, 44)
-		sleep(32/15)
-		objSetDir(objIndex, 2)
-		sleep(16/15)
-		objMove(objIndex, 1, 3)
-		objMove(objIndex, 2, 2)
-		objMove(objIndex, 3, 2)
-		objSetDir(objIndex, 0)
-		sleep(32/15)
-		objMove(objIndex, 1, 2)
-		objMove(objIndex, 0, 2)
-		objMove(objIndex, 3, 3)
-		objSetDir(objIndex, 2)
-		sleep(16/15)
-		goto _0cd111
+	objScript{objIndex=16, cb=|objIndex|do
+		while true do
+			objAction(objIndex, 44)
+			sleep(32/15)
+			objSetDir(objIndex, 2)
+			sleep(16/15)
+			objMove(objIndex, 1, 3)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objSetDir(objIndex, 0)
+			sleep(32/15)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 3, 3)
+			objSetDir(objIndex, 2)
+			sleep(16/15)
+		end
 	end}
-	objScript{objIndex=16+1, cb=|objIndex|do
-::_0cd128::
-		objAction(objIndex, 44)
-		sleep(32/15)
-		objMove(objIndex, 1, 2)
-		objMove(objIndex, 2, 3)
-		objMoveDiag(objIndex, 2)
-		objMoveDiag(objIndex, 2)
-		objMove(objIndex, 3, 4)
-		objMove(objIndex, 0, 4)
-		objMove(objIndex, 3, 3)
-		sleep(32/15)
-		objMove(objIndex, 1, 3)
-		objMove(objIndex, 2, 4)
-		objMove(objIndex, 1, 4)
-		objMoveDiag(objIndex, 0)
-		objMoveDiag(objIndex, 0)
-		objMove(objIndex, 0, 3)
-		objMove(objIndex, 3, 2)
-		objSetDir(objIndex, 2)
-		sleep(4/15)
-		goto _0cd128
+	objScript{objIndex=17, cb=|objIndex|do
+		while true do
+			objAction(objIndex, 44)
+			sleep(32/15)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 3)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMove(objIndex, 3, 4)
+			objMove(objIndex, 0, 4)
+			objMove(objIndex, 3, 3)
+			sleep(32/15)
+			objMove(objIndex, 1, 3)
+			objMove(objIndex, 2, 4)
+			objMove(objIndex, 1, 4)
+			objMoveDiag(objIndex, 0)
+			objMoveDiag(objIndex, 0)
+			objMove(objIndex, 0, 3)
+			objMove(objIndex, 3, 2)
+			objSetDir(objIndex, 2)
+			sleep(4/15)
+		end
 	end}
-	objScript{objIndex=16+2, cb=|objIndex|do
-::_0cd143::
-		sleep(48/15)
-		objSetDir(objIndex, 1)
-		sleep(48/15)
-		objMove(objIndex, 2, 2)
-		objMove(objIndex, 1, 2)
-		sleep(16/15)
-		objSetDir(objIndex, 0)
-		sleep(32/15)
-		objSetDir(objIndex, 1)
-		sleep(16/15)
-		objSetDir(objIndex, 0)
-		sleep(32/15)
-		objSetDir(objIndex, 1)
-		objSetDir(objIndex, 0)
-		sleep(32/15)
-		objMove(objIndex, 3, 2)
-		objMove(objIndex, 0, 2)
-		goto _0cd143
+	objScript{objIndex=18, cb=|objIndex|do
+		while true do
+			sleep(48/15)
+			objSetDir(objIndex, 1)
+			sleep(48/15)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 1, 2)
+			sleep(16/15)
+			objSetDir(objIndex, 0)
+			sleep(32/15)
+			objSetDir(objIndex, 1)
+			sleep(16/15)
+			objSetDir(objIndex, 0)
+			sleep(32/15)
+			objSetDir(objIndex, 1)
+			objSetDir(objIndex, 0)
+			sleep(32/15)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+		end
 	end}
-	objScript{objIndex=16+3, cb=|objIndex|do
-::_0cd160::
-		objAction(objIndex, 44)
-		sleep(48/15)
-		objSetDir(objIndex, 2)
-		sleep(16/15)
-		objMove(objIndex, 2, 1)
-		sleep(32/15)
-		objAction(objIndex, 44)
-		sleep(48/15)
-		objSetDir(objIndex, 2)
-		sleep(16/15)
-		objMove(objIndex, 0, 1)
-		sleep(4/15)
-		objSetDir(objIndex, 2)
-		sleep(16/15)
-		goto _0cd160
+	objScript{objIndex=19, cb=|objIndex|do
+		while true do
+			objAction(objIndex, 44)
+			sleep(48/15)
+			objSetDir(objIndex, 2)
+			sleep(16/15)
+			objMove(objIndex, 2, 1)
+			sleep(32/15)
+			objAction(objIndex, 44)
+			sleep(48/15)
+			objSetDir(objIndex, 2)
+			sleep(16/15)
+			objMove(objIndex, 0, 1)
+			sleep(4/15)
+			objSetDir(objIndex, 2)
+			sleep(16/15)
+		end
 	end}
-	objScript{objIndex=16+4, cb=|objIndex|do
-::_0cd17a::
-		objMove(objIndex, 3, 5)
-		objMove(objIndex, 0, 1)
-		sleep(64/15)
-		objMove(objIndex, 2, 1)
-		objMove(objIndex, 1, 5)
-		sleep(48/15)
-		goto _0cd17a
+	objScript{objIndex=20, cb=|objIndex|do
+		while true do
+			objMove(objIndex, 3, 5)
+			objMove(objIndex, 0, 1)
+			sleep(64/15)
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 1, 5)
+			sleep(48/15)
+		end
 	end}
-	objScript{objIndex=16+5, cb=|objIndex|do
-::_0cd187::
-		objMove(objIndex, 1, 2)
-		objMove(objIndex, 2, 2)
-		objMove(objIndex, 1, 1)
-		objMove(objIndex, 2, 1)
-		objMove(objIndex, 1, 1)
-		objMove(objIndex, 2, 1)
-		objMove(objIndex, 1, 2)
-		objSetDir(objIndex, 0)
-		sleep(16/15)
-		objSetDir(objIndex, 2)
-		sleep(16/15)
-		objMove(objIndex, 3, 2)
-		objMove(objIndex, 0, 1)
-		objMove(objIndex, 3, 1)
-		objMove(objIndex, 0, 1)
-		objMove(objIndex, 3, 1)
-		objMove(objIndex, 0, 2)
-		objMove(objIndex, 3, 2)
-		sleep(47/15)
-		goto _0cd187
+	objScript{objIndex=21, cb=|objIndex|do
+		while true do
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 1, 1)
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 1, 1)
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 1, 2)
+			objSetDir(objIndex, 0)
+			sleep(16/15)
+			objSetDir(objIndex, 2)
+			sleep(16/15)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 3, 1)
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 3, 1)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 3, 2)
+			sleep(47/15)
+		end
 	end}
-	objScript{objIndex=16+21, cb=|objIndex|do
+	objScript{objIndex=37, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
-::_0cd1a3::
-		objMove(objIndex, 0, 1)
-		objMove(objIndex, 1, 6)
-		objSetDir(objIndex, 0)
-		sleep(8/15)
-		objSetDir(objIndex, 1)
-		sleep(8/15)
-		objSetDir(objIndex, 2)
-		sleep(8/15)
-		objAction(objIndex, 44)
-		sleep(2/15)
-		objSetDir(objIndex, 2)
-		sleep(2/15)
-		objAction(objIndex, 44)
-		sleep(2/15)
-		objSetDir(objIndex, 2)
-		sleep(2/15)
-		objMove(objIndex, 3, 6)
-		objMove(objIndex, 2, 1)
-		sleep(8/15)
-		goto _0cd1a3
+		while true do
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 6)
+			objSetDir(objIndex, 0)
+			sleep(8/15)
+			objSetDir(objIndex, 1)
+			sleep(8/15)
+			objSetDir(objIndex, 2)
+			sleep(8/15)
+			objAction(objIndex, 44)
+			sleep(2/15)
+			objSetDir(objIndex, 2)
+			sleep(2/15)
+			objAction(objIndex, 44)
+			sleep(2/15)
+			objSetDir(objIndex, 2)
+			sleep(2/15)
+			objMove(objIndex, 3, 6)
+			objMove(objIndex, 2, 1)
+			sleep(8/15)
+		end
 	end}
-	objScript{objIndex=16+22, cb=|objIndex|do
-::_0cd1c3::
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 3, 2)
-		objMove(objIndex, 0, 7)
-		objMove(objIndex, 3, 1)
-		objSetDir(objIndex, 2)
-		sleep(32/15)
-		objMove(objIndex, 1, 1)
-		objMove(objIndex, 2, 7)
-		objMove(objIndex, 1, 2)
-		sleep(16/15)
-		goto _0cd1c3
+	objScript{objIndex=38, cb=|objIndex|do
+		while true do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 7)
+			objMove(objIndex, 3, 1)
+			objSetDir(objIndex, 2)
+			sleep(32/15)
+			objMove(objIndex, 1, 1)
+			objMove(objIndex, 2, 7)
+			objMove(objIndex, 1, 2)
+			sleep(16/15)
+		end
 	end}
-	objScript{objIndex=16+19, cb=|objIndex|do
+	objScript{objIndex=35, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
-::_0cd1d5::
-		sleep(16/15)
-		objMove(objIndex, 2, 2)
-		objMove(objIndex, 1, 5)
-		objMove(objIndex, 2, 4)
-		sleep(16/15)
-		objMove(objIndex, 0, 4)
-		objMove(objIndex, 3, 5)
-		objMove(objIndex, 0, 2)
-		goto _0cd1d5
+		while true do
+			sleep(16/15)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 1, 5)
+			objMove(objIndex, 2, 4)
+			sleep(16/15)
+			objMove(objIndex, 0, 4)
+			objMove(objIndex, 3, 5)
+			objMove(objIndex, 0, 2)
+		end
 	end}
 end
 
@@ -2831,7 +2931,7 @@ map20_touch14=||do
 	end}
 	sleep(1)
 	objScript{objIndex=3, block=true, cb=|objIndex|do
-		obj.hflip=true objAction(objIndex, 35)
+		objAction(objIndex, 35, true)
 	end}
 	sleep(1)
 	objScript{objIndex=3, block=true, cb=|objIndex|do
@@ -2863,7 +2963,7 @@ map20_touch12=map20_touch14
 
 map20_touch15=||do
 	if not mapFlagGet(569) or mapFlagGet(570) then return end
-	objSetSolid(49+25, false) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(16+25, false)
 	objScript{objIndex=16+25, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 		objSetDir(objIndex, 1)
@@ -2886,11 +2986,11 @@ map20_touch15=||do
 		objMove(objIndex, 3, 8)
 		objMove(objIndex, 3, 4)
 	end}
-	objSetVisible(49+25, false)
+	objSetVisible(16+25, false)
 	sortObjects()
 	mapFlagSet(1599, false)
 	mapFlagSet(570, true)
-	objSetSolid(49+25, true) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(16+25, true)
 end
 
 map20_touch18=||do
@@ -2899,12 +2999,12 @@ map20_touch18=||do
 		objSetDir(objIndex, 0)
 	end}
 	createObj(41)
-	objSetSolid(49+25, false) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetSolid(16+25, false)
 	objScript{objIndex=16+25, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 38, 13)
 		objSetSpeed(objIndex, 3)
 	end}
-	objSetVisible(49+25, true)
+	objSetVisible(16+25, true)
 	sortObjects()
 	objScript{objIndex=16+25, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 3)
@@ -2919,14 +3019,390 @@ map20_touch18=||do
 		objSetSpeed(objIndex, 4)
 		objMove(objIndex, 0, 3)
 	end}
-	objSetVisible(49+25, false)
-	objSetSolid(49+25, true) -- TODO another correction mistake, this might be 16+ instead of 49+
+	objSetVisible(16+25, false)
+	objSetSolid(16+25, true)
 	mapFlagSet(571, true)
 	sortObjects()
 	setUserControl(true)
 end
 map20_touch16=map20_touch18
 map20_touch17=map20_touch18
+
+---------------- map23_ ----------------
+
+map23_touch0=||do
+	if not mapFlagGet(572) or mapFlagGet(573) then return end
+	createObj(26)
+	objSetVisible(16+10, true)
+	sortObjects()
+	objScript{objIndex=16+10, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 3)
+	end}
+	objScript{objIndex=16+10, block=true, cb=|objIndex|do
+		objJump(objIndex)
+		objSetDir(objIndex, 1)
+		sleep(4/15)
+	end}
+	objScript{objIndex=16+10, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 3)
+	end}
+	objSetVisible(16+10, false)
+	sortObjects()
+	mapFlagSet(573, true)
+	mapFlagSet(1600, true)
+	createObj(28)
+	createObj(27)
+	objSetVisible(16+12, true)
+	objSetVisible(16+11, true)
+	sortObjects()
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 9)
+	end}
+	mapFlagSet(1603, false)
+	setUserControl(true)
+end
+
+map23_touch1=||do
+	if not mapFlagGet(573) or mapFlagGet(575) then return end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 0)
+	end}
+	if not mapFlagGet(559) then return map23_touch2() end
+end
+
+map23_touch3=||do
+	if not mapFlagGet(573) or mapFlagGet(575) then return end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 0)
+	end}
+	map23_touch2()
+end
+
+map23_touch2=||do
+	if not mapFlagGet(573) or mapFlagGet(575) then return end
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objDisableAnimation(objIndex)
+		objMove(objIndex, 2, 1)
+		objEnableAnimation(objIndex)
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1/2)
+	dialog"Halt!\nDon't move or this one's dust...!"
+	sleep(1/2)
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 9)
+	end}
+	setUserControl(true)
+	mapFlagSet(574, true)
+	startTimer{duration=240, flags=2, cb=||do
+		if not mapFlagGet(574) or mapFlagGet(575) then return end
+		setUserControl(false)
+		stopTimer(0)
+		objScript{objIndex=16+12, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		sleep(1/2)
+		for i=1,5-1 do
+			objScript{objIndex=16+12, block=true, cb=|objIndex|do
+				objAction(objIndex, 35)
+			end}
+			objScript{objIndex=16+12, block=true, cb=|objIndex|do
+				objAction(objIndex, 35, true)
+			end}
+		end
+		objScript{objIndex=16+12, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		dialog("Kupo!!", {bottomOfScreen=true})
+		objScript{objIndex=16+12, cb=|objIndex|do
+			while true do
+				objAction(objIndex, 26)
+				sleep(1/15)
+				objAction(objIndex, 13, true)
+				sleep(1/15)
+				objAction(objIndex, 28)
+				sleep(1/15)
+				objAction(objIndex, 14)
+				sleep(1/15)
+			end
+		end}
+		dialog("G'heh!\nGot a wild one, here...!\nUwaaa!", {bottomOfScreen=true})
+		sleep(6)
+		objSetSolid(16+11, false)
+		objSetSolid(16+12, false)
+		objScript{objIndex=16+11, cb=|objIndex|do
+			objDisableAnimation(objIndex)
+			objSetDir(objIndex, 3)
+			objSetSpeed(objIndex, 4)
+			objJump(objIndex)
+			objMove(objIndex, 1, 3)
+			objSetDir(objIndex, 0)
+			objDisableAnimation(objIndex)
+		end}
+		objScript{objIndex=16+12, block=true, cb=|objIndex|do
+			objDisableAnimation(objIndex)
+			objAction(objIndex, 31)
+			objSetSpeed(objIndex, 4)
+			objJump(objIndex)
+			objMove(objIndex, 3, 4)
+			objAction(objIndex, 9)
+			objDisableAnimation(objIndex)
+		end}
+		playSound(187)
+		shakeScreen(243)
+		sleep(1)
+		dialog("\n   Grrrr...\n   You'll never get this\n   \"Gold Hairpin\"!", {hideBG=true,bottomOfScreen=true})
+		mapFlagSet(1601, true)
+		createObj(29)
+		objSetVisible(16+13, true)
+		sortObjects()
+		mapFlagSet(575, true)
+		objSetSolid(16+11, true)
+		objSetSolid(16+12, true)
+		setUserControl(true)
+	end}
+end
+
+map23_touch6=||do
+	if mapFlagGet(575) then return end
+	stopTimer(0)
+	setUserControl(true)
+end
+map23_touch4=map23_touch6
+map23_touch5=map23_touch6
+
+map23_npc11=||do
+	if not mapFlagGet(575) then return end
+	dialog"Took the treasure from Lone Wolf, the pickpocket!"
+	dialog"\n    Got \"Gold Hairpin\"!"
+	sleep(1/2)
+	giveItem("💍Gold Hairpin")
+	dialog("\n\n\nKupo...", {hideBG=true,bottomOfScreen=true})
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+	end}
+	sleep(1/2)
+	playSound(186)
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		changeLayerPriority(2)
+		objSetSpeed(objIndex, 4)
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 22)
+		objMove(objIndex, 2, 8)
+	end}
+	objSetVisible(16+12, false)
+	sortObjects()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 4)
+		objSetSpeed(objIndex, 2)
+	end}
+	sleep(1)
+	dialog"WOLF: Hmmm...if this is how it's gonna be then...take this!"
+	objSetSolid(16+11, false)
+	playSound(186)
+	objScript{objIndex=16+11, block=true, cb=|objIndex|do
+		changeLayerPriority(3)
+		objDisableAnimation(objIndex)
+		objSetSpeed(objIndex, 3)
+		objSetDir(objIndex, 1)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 1, 2)
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 2, 4)
+	end}
+	objSetVisible(16+11, false)
+	sortObjects()
+	objSetVisible(16+13, false)
+	sortObjects()
+	mapFlagSet(1600, false)
+	mapFlagSet(1601, false)
+	objSetSolid(16+11, true)
+	setUserControl(true)
+end
+
+map23_npc12=||do
+	if not mapFlagGet(575) then return end
+	charResetStats(10, 10)
+	createObj(10)
+	objSetSprite(10, 10)
+	objSetPal(10, 5)
+	mapFlagSet(762, true)
+	mapFlagSet(746, true)
+	sortObjects()
+	objScript{objIndex=49, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 3)
+		objEnableAnimation(objIndex)
+	end}
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+		objJump(objIndex)
+		objMove(objIndex, 1, 1)
+		sleep(6/15)
+	end}
+	mapFlagSet(460, true)
+	playSong(49)
+	dialog"Thankupo!"
+	sleep(1/2)
+	for i=1,7-1 do
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objAction(objIndex, 31)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+	end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	dialog"Can you talk?!"
+	sleep(1/2)
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	for i=1,13-1 do
+		objScript{objIndex=16+12, block=true, cb=|objIndex|do
+			objAction(objIndex, 29)
+		end}
+		objScript{objIndex=16+12, block=true, cb=|objIndex|do
+			objAction(objIndex, 30)
+		end}
+	end
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		objAction(objIndex, 29)
+	end}
+	objSetVisible(49, false)
+	objSetVisible(16+11, false)
+	objSetVisible(49, false)
+	sortObjects()
+	_0ad00f()
+	screenLocked = true
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 2)
+	end}
+	dialog("Human-loving, fast-talking,\nstreet-smart, SLAM-dancing...\nMoogle...", {hideBG=true,bottomOfScreen=true})
+	sleep(1/2)
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	fadeOut()
+	waitForFade()
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 1, 2)
+	end}
+	screenLocked = false
+	charSetName(10, 10)
+	characterNameChange(10)
+	createObj(16)
+	createObj(27)
+	objSetVisible(49, true)
+	objSetVisible(16+11, true)
+	objSetVisible(49, true)
+	sortObjects()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=16+11, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	fadeIn()
+	waitForFade()
+	_0ad015()
+	sleep(1/2)
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	sleep(1/2)
+	dialog"That old psycho, Ramuh, came to me in a dream and told me to be expectin' you!"
+	dialog"And now... [PAUSE] I'm... [PAUSE]\ngonna join your party!"
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		objJumpHigh(objIndex)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		objAction(objIndex, 25)
+	end}
+	sleep(6)
+	dialog"WOLF: Hmmm...if this is how it's gonna be then...take this!"
+	objSetSolid(16+11, false)
+	playSound(186)
+	objScript{objIndex=16+11, block=true, cb=|objIndex|do
+		changeLayerPriority(3)
+		objDisableAnimation(objIndex)
+		objSetSpeed(objIndex, 3)
+		objSetDir(objIndex, 1)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 1, 2)
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 2, 4)
+	end}
+	objSetVisible(16+11, false)
+	sortObjects()
+	objSetSolid(16+11, true)
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 2)
+	end}
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 4)
+	end}
+	sleep(2)
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"I'll wait in the airship, kupo!"
+	sleep(1/2)
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		objAction(objIndex, 25)
+	end}
+	sleep(1)
+	objSetSolid(16+12, false)
+	objScript{objIndex=16+12, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 2, 4)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 2)
+	end}
+	objSetVisible(16+12, false)
+	sortObjects()
+	mapFlagSet(460, false)
+	mapFlagSet(671, true)
+	objSetVisible(16+13, false)
+	sortObjects()
+	mapFlagSet(1600, false)
+	mapFlagSet(1601, false)
+	setUserControl(true)
+end
+
 
 ---------------- map224_ ----------------
 -- blank map

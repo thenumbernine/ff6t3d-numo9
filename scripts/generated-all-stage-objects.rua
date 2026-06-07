@@ -740,7 +740,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map0_start?()
 	end,
 }
 
@@ -1222,7 +1221,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map1_start?()
 	end,
 }
 
@@ -1251,7 +1249,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map2_start?()
 	end,
 }
 
@@ -1339,7 +1336,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map3_start?()
 	end,
 }
 
@@ -1396,7 +1392,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map4_start?()
 	end,
 }
 
@@ -1426,7 +1421,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map5_start?()
 	end,
 }
 
@@ -1490,7 +1484,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map6_start?()
 	end,
 }
 
@@ -1914,7 +1907,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map7_start?()
 	end,
 }
 
@@ -1956,7 +1948,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map8_start?()
 	end,
 }
 
@@ -2060,7 +2051,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map9_start?()
 	end,
 }
 
@@ -2312,7 +2302,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map10_start?()
 	end,
 }
 
@@ -2363,7 +2352,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map11_start?()
 	end,
 }
 
@@ -2643,7 +2631,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map12_start?()
 	end,
 }
 
@@ -2829,7 +2816,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map13_start?()
 	end,
 }
 
@@ -2872,7 +2858,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map14_start?()
 	end,
 }
 
@@ -2969,7 +2954,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map15_start?()
 	end,
 }
 
@@ -3012,7 +2996,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map16_start?()
 	end,
 }
 
@@ -3225,7 +3208,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map17_start?()
 	end,
 }
 
@@ -3242,7 +3224,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map18_start?()
 	end,
 }
 
@@ -3391,7 +3372,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map19_start?()
 	end,
 }
 
@@ -4156,7 +4136,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map20_start?()
 	end,
 }
 
@@ -4301,7 +4280,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map21_start?()
 	end,
 }
 
@@ -4652,7 +4630,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map22_start?()
 	end,
 }
 
@@ -4927,7 +4904,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map23_start?()
 	end,
 }
 
@@ -5037,7 +5013,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map24_start?()
 	end,
 }
 
@@ -5109,7 +5084,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map25_start?()
 	end,
 }
 
@@ -5160,7 +5134,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map26_start?()
 	end,
 }
 
@@ -5211,7 +5184,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map27_start?()
 	end,
 }
 
@@ -5262,7 +5234,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map28_start?()
 	end,
 }
 
@@ -5279,7 +5250,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map29_start?()
 	end,
 }
 
@@ -5838,7 +5808,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map30_start?()
 	end,
 }
 
@@ -5855,7 +5824,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map31_start?()
 	end,
 }
 
@@ -6219,7 +6187,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map32_start?()
 	end,
 }
 
@@ -6313,7 +6280,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map33_start?()
 	end,
 }
 
@@ -6394,7 +6360,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map34_start?()
 	end,
 }
 
@@ -6470,7 +6435,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map35_start?()
 	end,
 }
 
@@ -6634,7 +6598,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map36_start?()
 	end,
 }
 
@@ -6677,7 +6640,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map37_start?()
 	end,
 }
 
@@ -6808,7 +6770,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map38_start?()
 	end,
 }
 
@@ -6939,7 +6900,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map39_start?()
 	end,
 }
 
@@ -6956,7 +6916,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map40_start?()
 	end,
 }
 
@@ -7145,7 +7104,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map41_start?()
 	end,
 }
 
@@ -7197,7 +7155,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map42_start?()
 	end,
 }
 
@@ -7263,7 +7220,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map43_start?()
 	end,
 }
 
@@ -7334,7 +7290,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map44_start?()
 	end,
 }
 
@@ -7351,7 +7306,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map45_start?()
 	end,
 }
 
@@ -7368,7 +7322,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map46_start?()
 	end,
 }
 
@@ -7412,7 +7365,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map47_start?()
 	end,
 }
 
@@ -7454,7 +7406,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map48_start?()
 	end,
 }
 
@@ -7779,7 +7730,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map49_start?()
 	end,
 }
 
@@ -7944,7 +7894,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map50_start?()
 	end,
 }
 
@@ -8141,7 +8090,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map51_start?()
 	end,
 }
 
@@ -8344,7 +8292,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map52_start?()
 	end,
 }
 
@@ -8409,7 +8356,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map53_start?()
 	end,
 }
 
@@ -8465,7 +8411,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map54_start?()
 	end,
 }
 
@@ -9010,7 +8955,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map55_start?()
 	end,
 }
 
@@ -9196,7 +9140,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map56_start?()
 	end,
 }
 
@@ -9290,7 +9233,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map57_start?()
 	end,
 }
 
@@ -9398,7 +9340,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map58_start?()
 	end,
 }
 
@@ -9903,7 +9844,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map59_start?()
 	end,
 }
 
@@ -9997,7 +9937,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map60_start?()
 	end,
 }
 
@@ -10185,7 +10124,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map61_start?()
 	end,
 }
 
@@ -10288,7 +10226,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map62_start?()
 	end,
 }
 
@@ -10435,7 +10372,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map63_start?()
 	end,
 }
 
@@ -10672,7 +10608,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map64_start?()
 	end,
 }
 
@@ -10709,7 +10644,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map65_start?()
 	end,
 }
 
@@ -10746,7 +10680,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map66_start?()
 	end,
 }
 
@@ -10776,7 +10709,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map67_start?()
 	end,
 }
 
@@ -10908,7 +10840,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map68_start?()
 	end,
 }
 
@@ -11045,7 +10976,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map69_start?()
 	end,
 }
 
@@ -11149,7 +11079,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map70_start?()
 	end,
 }
 
@@ -11249,7 +11178,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map71_start?()
 	end,
 }
 
@@ -11376,7 +11304,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map72_start?()
 	end,
 }
 
@@ -11470,7 +11397,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map73_start?()
 	end,
 }
 
@@ -11922,7 +11848,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map74_start?()
 	end,
 }
 
@@ -12543,7 +12468,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map75_start?()
 	end,
 }
 
@@ -12708,7 +12632,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map76_start?()
 	end,
 }
 
@@ -12821,7 +12744,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map77_start?()
 	end,
 }
 
@@ -13082,7 +13004,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map78_start?()
 	end,
 }
 
@@ -13099,7 +13020,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map79_start?()
 	end,
 }
 
@@ -13182,7 +13102,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map80_start?()
 	end,
 }
 
@@ -13523,7 +13442,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map81_start?()
 	end,
 }
 
@@ -13540,7 +13458,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map82_start?()
 	end,
 }
 
@@ -13750,7 +13667,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map83_start?()
 	end,
 }
 
@@ -13875,7 +13791,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map84_start?()
 	end,
 }
 
@@ -13953,7 +13868,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map85_start?()
 	end,
 }
 
@@ -14256,7 +14170,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map86_start?()
 	end,
 }
 
@@ -14342,7 +14255,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map87_start?()
 	end,
 }
 
@@ -14393,7 +14305,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map88_start?()
 	end,
 }
 
@@ -14474,7 +14385,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map89_start?()
 	end,
 }
 
@@ -14656,7 +14566,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map90_start?()
 	end,
 }
 
@@ -14836,7 +14745,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map91_start?()
 	end,
 }
 
@@ -14879,7 +14787,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map92_start?()
 	end,
 }
 
@@ -14946,7 +14853,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map93_start?()
 	end,
 }
 
@@ -15055,7 +14961,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map94_start?()
 	end,
 }
 
@@ -15110,7 +15015,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map95_start?()
 	end,
 }
 
@@ -15261,7 +15165,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map96_start?()
 	end,
 }
 
@@ -15342,7 +15245,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map97_start?()
 	end,
 }
 
@@ -15416,7 +15318,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map98_start?()
 	end,
 }
 
@@ -15435,7 +15336,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map99_start?()
 	end,
 }
 
@@ -15639,7 +15539,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map100_start?()
 	end,
 }
 
@@ -15709,7 +15608,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map101_start?()
 	end,
 }
 
@@ -15777,7 +15675,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map102_start?()
 	end,
 }
 
@@ -15841,7 +15738,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map103_start?()
 	end,
 }
 
@@ -15995,7 +15891,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map104_start?()
 	end,
 }
 
@@ -16164,7 +16059,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map105_start?()
 	end,
 }
 
@@ -16306,7 +16200,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map106_start?()
 	end,
 }
 
@@ -16480,7 +16373,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map107_start?()
 	end,
 }
 
@@ -16536,7 +16428,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map108_start?()
 	end,
 }
 
@@ -16801,7 +16692,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map109_start?()
 	end,
 }
 
@@ -17055,7 +16945,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map110_start?()
 	end,
 }
 
@@ -17097,7 +16986,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map111_start?()
 	end,
 }
 
@@ -17138,7 +17026,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map112_start?()
 	end,
 }
 
@@ -17203,7 +17090,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map113_start?()
 	end,
 }
 
@@ -17308,7 +17194,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map114_start?()
 	end,
 }
 
@@ -17389,7 +17274,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map115_start?()
 	end,
 }
 
@@ -17458,7 +17342,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map116_start?()
 	end,
 }
 
@@ -18020,7 +17903,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map117_start?()
 	end,
 }
 
@@ -18037,7 +17919,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map118_start?()
 	end,
 }
 
@@ -18784,7 +18665,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map119_start?()
 	end,
 }
 
@@ -19089,7 +18969,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map120_start?()
 	end,
 }
 
@@ -19297,7 +19176,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map121_start?()
 	end,
 }
 
@@ -19314,7 +19192,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map122_start?()
 	end,
 }
 
@@ -19780,7 +19657,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map123_start?()
 	end,
 }
 
@@ -19852,7 +19728,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map124_start?()
 	end,
 }
 
@@ -20032,7 +19907,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map125_start?()
 	end,
 }
 
@@ -20603,7 +20477,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map126_start?()
 	end,
 }
 
@@ -20679,7 +20552,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map127_start?()
 	end,
 }
 
@@ -20734,7 +20606,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map128_start?()
 	end,
 }
 
@@ -20881,7 +20752,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map129_start?()
 	end,
 }
 
@@ -21016,7 +20886,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map130_start?()
 	end,
 }
 
@@ -21080,7 +20949,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map131_start?()
 	end,
 }
 
@@ -21124,7 +20992,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map132_start?()
 	end,
 }
 
@@ -21221,7 +21088,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map133_start?()
 	end,
 }
 
@@ -21285,7 +21151,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map134_start?()
 	end,
 }
 
@@ -21328,7 +21193,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map135_start?()
 	end,
 }
 
@@ -21397,7 +21261,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map136_start?()
 	end,
 }
 
@@ -21440,7 +21303,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map137_start?()
 	end,
 }
 
@@ -21457,7 +21319,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map138_start?()
 	end,
 }
 
@@ -21721,7 +21582,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map139_start?()
 	end,
 }
 
@@ -21786,7 +21646,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map140_start?()
 	end,
 }
 
@@ -21942,7 +21801,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map141_start?()
 	end,
 }
 
@@ -22299,7 +22157,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map142_start?()
 	end,
 }
 
@@ -22496,7 +22353,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map143_start?()
 	end,
 }
 
@@ -22788,7 +22644,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map144_start?()
 	end,
 }
 
@@ -23082,7 +22937,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map145_start?()
 	end,
 }
 
@@ -23244,7 +23098,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map146_start?()
 	end,
 }
 
@@ -23365,7 +23218,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map147_start?()
 	end,
 }
 
@@ -23460,7 +23312,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map148_start?()
 	end,
 }
 
@@ -23620,7 +23471,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map149_start?()
 	end,
 }
 
@@ -23740,7 +23590,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map150_start?()
 	end,
 }
 
@@ -23896,7 +23745,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map151_start?()
 	end,
 }
 
@@ -24000,7 +23848,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map152_start?()
 	end,
 }
 
@@ -24169,7 +24016,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map153_start?()
 	end,
 }
 
@@ -24493,7 +24339,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map154_start?()
 	end,
 }
 
@@ -24552,7 +24397,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map155_start?()
 	end,
 }
 
@@ -24895,7 +24739,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map156_start?()
 	end,
 }
 
@@ -25249,7 +25092,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map157_start?()
 	end,
 }
 
@@ -25537,7 +25379,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map158_start?()
 	end,
 }
 
@@ -25594,7 +25435,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map159_start?()
 	end,
 }
 
@@ -25636,7 +25476,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map160_start?()
 	end,
 }
 
@@ -25703,7 +25542,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map161_start?()
 	end,
 }
 
@@ -25751,7 +25589,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map162_start?()
 	end,
 }
 
@@ -25810,7 +25647,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map163_start?()
 	end,
 }
 
@@ -25852,7 +25688,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map164_start?()
 	end,
 }
 
@@ -25986,7 +25821,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map165_start?()
 	end,
 }
 
@@ -26029,7 +25863,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map166_start?()
 	end,
 }
 
@@ -26176,7 +26009,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map167_start?()
 	end,
 }
 
@@ -26242,7 +26074,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map168_start?()
 	end,
 }
 
@@ -26537,7 +26368,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map169_start?()
 	end,
 }
 
@@ -26580,7 +26410,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map170_start?()
 	end,
 }
 
@@ -26630,7 +26459,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map171_start?()
 	end,
 }
 
@@ -26752,7 +26580,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map172_start?()
 	end,
 }
 
@@ -26809,7 +26636,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map173_start?()
 	end,
 }
 
@@ -26853,7 +26679,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map174_start?()
 	end,
 }
 
@@ -26947,7 +26772,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map175_start?()
 	end,
 }
 
@@ -27002,7 +26826,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map176_start?()
 	end,
 }
 
@@ -27041,7 +26864,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map177_start?()
 	end,
 }
 
@@ -27084,7 +26906,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map178_start?()
 	end,
 }
 
@@ -27239,7 +27060,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map179_start?()
 	end,
 }
 
@@ -27428,7 +27248,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map180_start?()
 	end,
 }
 
@@ -27511,7 +27330,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map181_start?()
 	end,
 }
 
@@ -27619,7 +27437,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map182_start?()
 	end,
 }
 
@@ -27779,7 +27596,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map183_start?()
 	end,
 }
 
@@ -27875,7 +27691,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map184_start?()
 	end,
 }
 
@@ -27944,7 +27759,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map185_start?()
 	end,
 }
 
@@ -27995,7 +27809,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map186_start?()
 	end,
 }
 
@@ -28113,7 +27926,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map187_start?()
 	end,
 }
 
@@ -28508,7 +28320,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map188_start?()
 	end,
 }
 
@@ -28755,7 +28566,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map189_start?()
 	end,
 }
 
@@ -28785,7 +28595,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map190_start?()
 	end,
 }
 
@@ -28901,7 +28710,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map191_start?()
 	end,
 }
 
@@ -28918,7 +28726,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map192_start?()
 	end,
 }
 
@@ -28935,7 +28742,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map193_start?()
 	end,
 }
 
@@ -29033,7 +28839,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map194_start?()
 	end,
 }
 
@@ -29330,7 +29135,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map195_start?()
 	end,
 }
 
@@ -29542,7 +29346,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map196_start?()
 	end,
 }
 
@@ -29650,7 +29453,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map197_start?()
 	end,
 }
 
@@ -29941,7 +29743,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map198_start?()
 	end,
 }
 
@@ -29958,7 +29759,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map199_start?()
 	end,
 }
 
@@ -30221,7 +30021,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map200_start?()
 	end,
 }
 
@@ -30406,7 +30205,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map201_start?()
 	end,
 }
 
@@ -30448,7 +30246,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map202_start?()
 	end,
 }
 
@@ -30490,7 +30287,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map203_start?()
 	end,
 }
 
@@ -30532,7 +30328,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map204_start?()
 	end,
 }
 
@@ -30588,7 +30383,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map205_start?()
 	end,
 }
 
@@ -30760,7 +30554,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map206_start?()
 	end,
 }
 
@@ -31186,7 +30979,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map207_start?()
 	end,
 }
 
@@ -31311,7 +31103,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map208_start?()
 	end,
 }
 
@@ -31524,7 +31315,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map209_start?()
 	end,
 }
 
@@ -31593,7 +31383,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map210_start?()
 	end,
 }
 
@@ -31662,7 +31451,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map211_start?()
 	end,
 }
 
@@ -31731,7 +31519,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map212_start?()
 	end,
 }
 
@@ -31800,7 +31587,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map213_start?()
 	end,
 }
 
@@ -31819,7 +31605,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map214_start?()
 	end,
 }
 
@@ -32018,7 +31803,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map215_start?()
 	end,
 }
 
@@ -32087,7 +31871,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map216_start?()
 	end,
 }
 
@@ -32316,7 +32099,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map217_start?()
 	end,
 }
 
@@ -32601,7 +32383,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map218_start?()
 	end,
 }
 
@@ -32797,7 +32578,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map219_start?()
 	end,
 }
 
@@ -32814,7 +32594,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map220_start?()
 	end,
 }
 
@@ -33418,7 +33197,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map221_start?()
 	end,
 }
 
@@ -33435,7 +33213,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map222_start?()
 	end,
 }
 
@@ -33452,7 +33229,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map223_start?()
 	end,
 }
 
@@ -33469,7 +33245,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map224_start?()
 	end,
 }
 
@@ -33994,7 +33769,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map225_start?()
 	end,
 }
 
@@ -34249,7 +34023,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map226_start?()
 	end,
 }
 
@@ -34266,7 +34039,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map227_start?()
 	end,
 }
 
@@ -34283,7 +34055,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map228_start?()
 	end,
 }
 
@@ -34300,7 +34071,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map229_start?()
 	end,
 }
 
@@ -34317,7 +34087,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map230_start?()
 	end,
 }
 
@@ -34709,7 +34478,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map231_start?()
 	end,
 }
 
@@ -34825,7 +34593,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map232_start?()
 	end,
 }
 
@@ -35216,7 +34983,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map233_start?()
 	end,
 }
 
@@ -35424,7 +35190,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map234_start?()
 	end,
 }
 
@@ -35654,7 +35419,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map235_start?()
 	end,
 }
 
@@ -35732,7 +35496,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map236_start?()
 	end,
 }
 
@@ -35959,7 +35722,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map237_start?()
 	end,
 }
 
@@ -36070,7 +35832,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map238_start?()
 	end,
 }
 
@@ -36270,7 +36031,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map239_start?()
 	end,
 }
 
@@ -36467,7 +36227,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map240_start?()
 	end,
 }
 
@@ -36666,7 +36425,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map241_start?()
 	end,
 }
 
@@ -37231,7 +36989,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map242_start?()
 	end,
 }
 
@@ -37612,7 +37369,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map243_start?()
 	end,
 }
 
@@ -38005,7 +37761,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map244_start?()
 	end,
 }
 
@@ -38071,7 +37826,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map245_start?()
 	end,
 }
 
@@ -38111,7 +37865,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map246_start?()
 	end,
 }
 
@@ -38219,7 +37972,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map247_start?()
 	end,
 }
 
@@ -38259,7 +38011,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map248_start?()
 	end,
 }
 
@@ -38325,7 +38076,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map249_start?()
 	end,
 }
 
@@ -39027,7 +38777,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map250_start?()
 	end,
 }
 
@@ -39210,7 +38959,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map251_start?()
 	end,
 }
 
@@ -39343,7 +39091,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map252_start?()
 	end,
 }
 
@@ -39656,7 +39403,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map253_start?()
 	end,
 }
 
@@ -39868,7 +39614,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map254_start?()
 	end,
 }
 
@@ -39950,7 +39695,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map255_start?()
 	end,
 }
 
@@ -39967,7 +39711,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map256_start?()
 	end,
 }
 
@@ -39984,7 +39727,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map257_start?()
 	end,
 }
 
@@ -40001,7 +39743,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map258_start?()
 	end,
 }
 
@@ -40057,7 +39798,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map259_start?()
 	end,
 }
 
@@ -40100,7 +39840,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map260_start?()
 	end,
 }
 
@@ -40273,7 +40012,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map261_start?()
 	end,
 }
 
@@ -40730,7 +40468,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map262_start?()
 	end,
 }
 
@@ -41081,7 +40818,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map263_start?()
 	end,
 }
 
@@ -41237,7 +40973,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map264_start?()
 	end,
 }
 
@@ -41256,7 +40991,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map265_start?()
 	end,
 }
 
@@ -41300,7 +41034,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map266_start?()
 	end,
 }
 
@@ -41343,7 +41076,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map267_start?()
 	end,
 }
 
@@ -41426,7 +41158,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map268_start?()
 	end,
 }
 
@@ -41468,7 +41199,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map269_start?()
 	end,
 }
 
@@ -41520,7 +41250,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map270_start?()
 	end,
 }
 
@@ -41571,7 +41300,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map271_start?()
 	end,
 }
 
@@ -41688,7 +41416,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map272_start?()
 	end,
 }
 
@@ -41744,7 +41471,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map273_start?()
 	end,
 }
 
@@ -42038,7 +41764,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map274_start?()
 	end,
 }
 
@@ -42056,7 +41781,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map275_start?()
 	end,
 }
 
@@ -42613,7 +42337,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map276_start?()
 	end,
 }
 
@@ -42656,7 +42379,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map277_start?()
 	end,
 }
 
@@ -42700,7 +42422,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map278_start?()
 	end,
 }
 
@@ -42764,7 +42485,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map279_start?()
 	end,
 }
 
@@ -43234,7 +42954,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map280_start?()
 	end,
 }
 
@@ -43378,7 +43097,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map281_start?()
 	end,
 }
 
@@ -43483,7 +43201,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map282_start?()
 	end,
 }
 
@@ -43550,7 +43267,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map283_start?()
 	end,
 }
 
@@ -43937,7 +43653,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map284_start?()
 	end,
 }
 
@@ -44054,7 +43769,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map285_start?()
 	end,
 }
 
@@ -44071,7 +43785,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map286_start?()
 	end,
 }
 
@@ -44144,7 +43857,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map287_start?()
 	end,
 }
 
@@ -44200,7 +43912,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map288_start?()
 	end,
 }
 
@@ -44242,7 +43953,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map289_start?()
 	end,
 }
 
@@ -44284,7 +43994,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map290_start?()
 	end,
 }
 
@@ -44523,7 +44232,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map291_start?()
 	end,
 }
 
@@ -44608,7 +44316,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map292_start?()
 	end,
 }
 
@@ -44675,7 +44382,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map293_start?()
 	end,
 }
 
@@ -44718,7 +44424,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map294_start?()
 	end,
 }
 
@@ -44761,7 +44466,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map295_start?()
 	end,
 }
 
@@ -44808,7 +44512,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map296_start?()
 	end,
 }
 
@@ -44860,7 +44563,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map297_start?()
 	end,
 }
 
@@ -44904,7 +44606,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map298_start?()
 	end,
 }
 
@@ -45260,7 +44961,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map299_start?()
 	end,
 }
 
@@ -45526,7 +45226,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map300_start?()
 	end,
 }
 
@@ -45618,7 +45317,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map301_start?()
 	end,
 }
 
@@ -45808,7 +45506,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map302_start?()
 	end,
 }
 
@@ -45887,7 +45584,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map303_start?()
 	end,
 }
 
@@ -45938,7 +45634,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map304_start?()
 	end,
 }
 
@@ -46311,7 +46006,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map305_start?()
 	end,
 }
 
@@ -46562,7 +46256,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map306_start?()
 	end,
 }
 
@@ -46602,7 +46295,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map307_start?()
 	end,
 }
 
@@ -46642,7 +46334,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map308_start?()
 	end,
 }
 
@@ -46682,7 +46373,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map309_start?()
 	end,
 }
 
@@ -46722,7 +46412,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map310_start?()
 	end,
 }
 
@@ -46877,7 +46566,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map311_start?()
 	end,
 }
 
@@ -46917,7 +46605,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map312_start?()
 	end,
 }
 
@@ -47363,7 +47050,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map313_start?()
 	end,
 }
 
@@ -47392,7 +47078,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map314_start?()
 	end,
 }
 
@@ -48232,7 +47917,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map315_start?()
 	end,
 }
 
@@ -48262,7 +47946,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map316_start?()
 	end,
 }
 
@@ -48920,7 +48603,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map317_start?()
 	end,
 }
 
@@ -49023,7 +48705,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map318_start?()
 	end,
 }
 
@@ -49133,7 +48814,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map319_start?()
 	end,
 }
 
@@ -49261,7 +48941,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map320_start?()
 	end,
 }
 
@@ -49421,7 +49100,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map321_start?()
 	end,
 }
 
@@ -49509,7 +49187,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map322_start?()
 	end,
 }
 
@@ -49850,7 +49527,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map323_start?()
 	end,
 }
 
@@ -50162,7 +49838,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map324_start?()
 	end,
 }
 
@@ -50201,7 +49876,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map325_start?()
 	end,
 }
 
@@ -50262,7 +49936,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map326_start?()
 	end,
 }
 
@@ -50331,7 +50004,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map327_start?()
 	end,
 }
 
@@ -50370,7 +50042,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map328_start?()
 	end,
 }
 
@@ -50413,7 +50084,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map329_start?()
 	end,
 }
 
@@ -50667,7 +50337,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map330_start?()
 	end,
 }
 
@@ -50742,7 +50411,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map331_start?()
 	end,
 }
 
@@ -51051,7 +50719,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map332_start?()
 	end,
 }
 
@@ -51069,7 +50736,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map333_start?()
 	end,
 }
 
@@ -51714,7 +51380,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map334_start?()
 	end,
 }
 
@@ -51770,7 +51435,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map335_start?()
 	end,
 }
 
@@ -51852,7 +51516,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map336_start?()
 	end,
 }
 
@@ -52109,7 +51772,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map337_start?()
 	end,
 }
 
@@ -52213,7 +51875,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map338_start?()
 	end,
 }
 
@@ -52280,7 +51941,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map339_start?()
 	end,
 }
 
@@ -52694,7 +52354,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map340_start?()
 	end,
 }
 
@@ -53329,7 +52988,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map341_start?()
 	end,
 }
 
@@ -53372,7 +53030,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map342_start?()
 	end,
 }
 
@@ -53924,7 +53581,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map343_start?()
 	end,
 }
 
@@ -54343,7 +53999,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map344_start?()
 	end,
 }
 
@@ -54428,7 +54083,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map345_start?()
 	end,
 }
 
@@ -54505,7 +54159,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map346_start?()
 	end,
 }
 
@@ -54570,7 +54223,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map347_start?()
 	end,
 }
 
@@ -54636,7 +54288,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map348_start?()
 	end,
 }
 
@@ -55008,7 +54659,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map349_start?()
 	end,
 }
 
@@ -55059,7 +54709,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map350_start?()
 	end,
 }
 
@@ -55597,7 +55246,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map351_start?()
 	end,
 }
 
@@ -55640,7 +55288,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map352_start?()
 	end,
 }
 
@@ -56045,7 +55692,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map353_start?()
 	end,
 }
 
@@ -56261,7 +55907,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map354_start?()
 	end,
 }
 
@@ -56569,7 +56214,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map355_start?()
 	end,
 }
 
@@ -56690,7 +56334,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map356_start?()
 	end,
 }
 
@@ -56772,7 +56415,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map357_start?()
 	end,
 }
 
@@ -56820,7 +56462,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map358_start?()
 	end,
 }
 
@@ -56874,7 +56515,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map359_start?()
 	end,
 }
 
@@ -56928,7 +56568,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map360_start?()
 	end,
 }
 
@@ -56982,7 +56621,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map361_start?()
 	end,
 }
 
@@ -57190,7 +56828,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map362_start?()
 	end,
 }
 
@@ -57256,7 +56893,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map363_start?()
 	end,
 }
 
@@ -57554,7 +57190,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map364_start?()
 	end,
 }
 
@@ -57601,7 +57236,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map365_start?()
 	end,
 }
 
@@ -57648,7 +57282,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map366_start?()
 	end,
 }
 
@@ -57686,7 +57319,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map367_start?()
 	end,
 }
 
@@ -57738,7 +57370,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map368_start?()
 	end,
 }
 
@@ -57776,7 +57407,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map369_start?()
 	end,
 }
 
@@ -57814,7 +57444,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map370_start?()
 	end,
 }
 
@@ -57951,7 +57580,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map371_start?()
 	end,
 }
 
@@ -58100,7 +57728,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map372_start?()
 	end,
 }
 
@@ -58185,7 +57812,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map373_start?()
 	end,
 }
 
@@ -58224,7 +57850,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map374_start?()
 	end,
 }
 
@@ -58654,7 +58279,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map375_start?()
 	end,
 }
 
@@ -58841,7 +58465,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map376_start?()
 	end,
 }
 
@@ -59072,7 +58695,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map377_start?()
 	end,
 }
 
@@ -59242,7 +58864,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map378_start?()
 	end,
 }
 
@@ -59259,7 +58880,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map379_start?()
 	end,
 }
 
@@ -59277,7 +58897,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map380_start?()
 	end,
 }
 
@@ -59373,7 +58992,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map381_start?()
 	end,
 }
 
@@ -59424,7 +59042,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map382_start?()
 	end,
 }
 
@@ -59475,7 +59092,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map383_start?()
 	end,
 }
 
@@ -59886,7 +59502,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map384_start?()
 	end,
 }
 
@@ -60317,7 +59932,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map385_start?()
 	end,
 }
 
@@ -60377,7 +59991,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map386_start?()
 	end,
 }
 
@@ -60396,7 +60009,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map387_start?()
 	end,
 }
 
@@ -60415,7 +60027,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map388_start?()
 	end,
 }
 
@@ -60536,7 +60147,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map389_start?()
 	end,
 }
 
@@ -60618,7 +60228,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map390_start?()
 	end,
 }
 
@@ -60968,7 +60577,6 @@ stageArgs:insert{
 			showDestName = 1,
 		}
 
-		map391_start?()
 	end,
 }
 
@@ -61024,7 +60632,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map392_start?()
 	end,
 }
 
@@ -61239,7 +60846,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map393_start?()
 	end,
 }
 
@@ -61752,7 +61358,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map394_start?()
 	end,
 }
 
@@ -61834,7 +61439,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map395_start?()
 	end,
 }
 
@@ -61941,7 +61545,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map396_start?()
 	end,
 }
 
@@ -62062,7 +61665,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map397_start?()
 	end,
 }
 
@@ -62175,7 +61777,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map398_start?()
 	end,
 }
 
@@ -62297,7 +61898,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map399_start?()
 	end,
 }
 
@@ -62405,7 +62005,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map400_start?()
 	end,
 }
 
@@ -62599,7 +62198,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map401_start?()
 	end,
 }
 
@@ -62662,7 +62260,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map402_start?()
 	end,
 }
 
@@ -62679,7 +62276,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map403_start?()
 	end,
 }
 
@@ -62844,7 +62440,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map404_start?()
 	end,
 }
 
@@ -62991,7 +62586,6 @@ stageArgs:insert{
 			end,
 		}
 
-		map405_start?()
 	end,
 }
 
@@ -63448,7 +63042,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map406_start?()
 	end,
 }
 
@@ -63671,7 +63264,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map407_start?()
 	end,
 }
 
@@ -63785,7 +63377,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map408_start?()
 	end,
 }
 
@@ -63876,7 +63467,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map409_start?()
 	end,
 }
 
@@ -64109,7 +63699,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map410_start?()
 	end,
 }
 
@@ -64229,7 +63818,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map411_start?()
 	end,
 }
 
@@ -64290,7 +63878,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map412_start?()
 	end,
 }
 
@@ -64556,7 +64143,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map413_start?()
 	end,
 }
 
@@ -64573,6 +64159,5 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map414_start?()
 	end,
 }

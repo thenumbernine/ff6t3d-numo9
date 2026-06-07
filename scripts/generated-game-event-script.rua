@@ -1,7 +1,62 @@
-md5	544311e104805e926083acf29ec664da
-sha256	10eccc5d2fab81346dd759f6be478dcb682eef981e8d3d662da176e1f9a996bc
+---------------- Generic ----------------
 
-BEGIN EVENT SCRIPT
+--_0aca64:
+SetCharFlagForDir=||do
+	mapFlagSet(416, false)
+	mapFlagSet(417, false)
+	mapFlagSet(418, false)
+	mapFlagSet(419, false)
+	if gameState.mapFlag432 then
+		mapFlagSet(416, true)
+	end
+	if gameState.mapFlag433 then
+		mapFlagSet(417, true)
+	end
+	if gameState.mapFlag434 then
+		mapFlagSet(418, true)
+	end
+	if gameState.mapFlag435 then
+		mapFlagSet(419, true)
+	end
+end
+
+--_0aca8d:
+MoveToFaceUpAtNPC=||do
+	SetCharFlagForDir()
+	charSwitch{
+		{2, ||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMoveDiag(objIndex, 2)
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 0)
+			end}
+		end},
+		{1, ||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 0)
+			end}
+		end},
+		{3, ||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 3, 1)
+				objSetDir(objIndex, 0)
+			end}
+		end},
+	}
+end
+
+--_0ac766:
+UpdateAndShowParty=||do
+	updateParty()
+	objSetVisible(49, true)
+	objSetVisible(50, true)
+	objSetVisible(51, true)
+	objSetVisible(52, true)
+end
 
 ::no_event::
 no_event=||do
@@ -12222,7 +12277,7 @@ end
 	if gameState.mapFlag178 then return end
 	mapFlagSet(178, true)
 	stopTimer(0)
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	dialog"[CELES]: Granddad.\nYou have to eat, or else...\n[CLEAR]\nW...what's the matter?"
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -15106,7 +15161,7 @@ map55_npc3=||do
 end
 
 _0a5fba=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	objScript{objIndex=19, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -16012,7 +16067,7 @@ end
 
 ::map58_npc0::
 map58_npc0=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	if gameState.mapFlag4 then goto _0a6d63 end
 	_0ac6ac()
 	screenLocked = true
@@ -16677,7 +16732,7 @@ end
 ::map64_npc10::
 map64_npc10=||do
 	setMapLayer{layer=1, x=29, y=5, w=1, h=2, data={6, 22}, refresh=true}
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	_0ac6ac()
 	partySetChars(6, 255, 255, 255)
 	objScript{objIndex=50, cb=|objIndex|do
@@ -17514,7 +17569,7 @@ end
 map55_npc11=||do
 	if gameState.mapFlag511 then return end
 	if not gameState.mapFlag6 then return end
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	objScript{objIndex=27, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -17621,7 +17676,7 @@ end
 
 ::map59_npc3::
 map59_npc3=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	objScript{objIndex=19, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -18564,7 +18619,7 @@ end
 ::map71_npc2::
 map71_npc2=||do
 	if not gameState.mapFlag264 then goto _0a7668 end
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	objScript{objIndex=18, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -19102,7 +19157,7 @@ end
 
 ::map76_npc4::
 map76_npc4=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	objScript{objIndex=20, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -20497,7 +20552,7 @@ end
 ::map93_npc0::
 map93_npc0=||do
 	if gameState.mapFlag496 then return end
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -21576,7 +21631,7 @@ map83_npc3=||do
 end
 
 _0a8842=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	createObject(16)
 	sortObjects()
 	objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -23108,7 +23163,7 @@ map209_npc0=||do
 		sleep(6/15)
 		objSetSpeed(objIndex, 2)
 	end}
-	check_facing_direction()
+	SetCharFlagForDir()
 	charSwitch{{0, goto _0a93df}, {1, goto _0a93e5}, {3, goto _0a93ea}}
 	_0ac6ac()
 	partySetChars(6, 255, 255, 255)
@@ -23232,7 +23287,7 @@ map209_npc2=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 	end}
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	dialog"That PERSON dropped it off."
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 4)
@@ -25044,7 +25099,7 @@ map219_npc0=||do
 		objSetDir(objIndex, 3)
 		sleep(1/15)
 	end}
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	dialog"MADUIN: Did I awaken you?"
 	screenLocked = true
 	objScript{objIndex=48, cb=|objIndex|do
@@ -26128,7 +26183,7 @@ end
 	playSong(5)
 	sleep(12/4)
 	objSetVisible(0, true)
-	_0ac766()
+	UpdateAndShowParty()
 	partySetChars(1, 9, 255, 255)
 	objScript{objIndex=0, cb=|objIndex|do
 		objSetPos(objIndex, 81, 17)
@@ -31223,96 +31278,88 @@ end
 	return
 
 _0ac6da=||do
-	_0ac766()
+	UpdateAndShowParty()
 	partySetChars(0, 255, 255, 255)
 	return
 end
 
 _0ac6e4=||do
-	_0ac766()
+	UpdateAndShowParty()
 	partySetChars(1, 255, 255, 255)
 	return
 end
 
 _0ac6ee=||do
-	_0ac766()
+	UpdateAndShowParty()
 	partySetChars(2, 255, 255, 255)
 	return
 end
 
 _0ac6f8=||do
-	_0ac766()
+	UpdateAndShowParty()
 	partySetChars(3, 255, 255, 255)
 	return
 end
 
 _0ac702=||do
-	_0ac766()
+	UpdateAndShowParty()
 	partySetChars(4, 255, 255, 255)
 	return
 end
 
 _0ac70c=||do
-	_0ac766()
+	UpdateAndShowParty()
 	partySetChars(5, 255, 255, 255)
 	return
 end
 
 _0ac716=||do
-	_0ac766()
+	UpdateAndShowParty()
 	partySetChars(6, 255, 255, 255)
 	return
 end
 
 _0ac720=||do
-	_0ac766()
+	UpdateAndShowParty()
 	partySetChars(7, 255, 255, 255)
 	return
 end
 
 _0ac72a=||do
-	_0ac766()
+	UpdateAndShowParty()
 	partySetChars(8, 255, 255, 255)
 	return
 end
 
 _0ac734=||do
-	_0ac766()
+	UpdateAndShowParty()
 	partySetChars(9, 255, 255, 255)
 	return
 end
 
 _0ac73e=||do
-	_0ac766()
+	UpdateAndShowParty()
 	partySetChars(10, 255, 255, 255)
 	return
 end
 
 _0ac748=||do
-	_0ac766()
+	UpdateAndShowParty()
 	partySetChars(11, 255, 255, 255)
 	return
 end
 
 _0ac752=||do
-	_0ac766()
+	UpdateAndShowParty()
 	partySetChars(12, 255, 255, 255)
 	return
 end
 
 _0ac75c=||do
-	_0ac766()
+	UpdateAndShowParty()
 	partySetChars(13, 255, 255, 255)
 	return
 end
-
-::_0ac766::
-	updateParty()
-	objSetVisible(49, true)
-	objSetVisible(50, true)
-	objSetVisible(51, true)
-	objSetVisible(52, true)
-	return
 
 ::_0ac770::
 	charSwitch{{0, goto _0ac79d}, {1, goto _0ac7a3}, {4, goto _0ac7a9}, {6, goto _0ac7af}, {5, goto _0ac7b5}, {2, goto _0ac7bb}, {3, goto _0ac7c1}, {7, goto _0ac7c7}, {8, goto _0ac7cd}, {9, goto _0ac7d3}, {10, goto _0ac7d9}, {11, goto _0ac7df}, {12, goto _0ac7e5}, {13, goto _0ac7eb}}
@@ -31684,64 +31731,8 @@ end
 ::_0aca63::
 	return
 
-::check_facing_direction::
-check_facing_direction=||do
-	mapFlagSet(416, false)
-	mapFlagSet(417, false)
-	mapFlagSet(418, false)
-	mapFlagSet(419, false)
-	if not gameState.mapFlag432 then goto _0aca74 end
-	mapFlagSet(416, true)
-
-::_0aca74::
-	if not gameState.mapFlag433 then goto _0aca7c end
-	mapFlagSet(417, true)
-
-::_0aca7c::
-	if not gameState.mapFlag434 then goto _0aca84 end
-	mapFlagSet(418, true)
-
-::_0aca84::
-	if not gameState.mapFlag435 then goto _0aca8c end
-	mapFlagSet(419, true)
-
-::_0aca8c::
-	return
-end
-
-_0aca8d=||do
-	check_facing_direction()
-	charSwitch{{2, goto _0aca9d}, {1, goto _0acaa5}, {3, goto _0acaac}}
-	return
-end
-
-::_0aca9d::
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objMoveDiag(objIndex, 2)
-		objMove(objIndex, 2, 1)
-		objMove(objIndex, 1, 1)
-		objSetDir(objIndex, 0)
-	end}
-	return
-
-::_0acaa5::
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objMove(objIndex, 2, 1)
-		objMove(objIndex, 1, 1)
-		objSetDir(objIndex, 0)
-	end}
-	return
-
-::_0acaac::
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objMove(objIndex, 2, 1)
-		objMove(objIndex, 3, 1)
-		objSetDir(objIndex, 0)
-	end}
-	return
-
 _0acab3=||do
-	check_facing_direction()
+	SetCharFlagForDir()
 	charSwitch{{0, goto _0acac3}, {1, goto _0acacb}, {3, goto _0acad2}}
 	return
 end
@@ -31772,7 +31763,7 @@ end
 	return
 
 _0acad9=||do
-	check_facing_direction()
+	SetCharFlagForDir()
 	charSwitch{{2, goto _0acae9}, {0, goto _0acaf0}, {3, goto _0acaf7}}
 	return
 end
@@ -31803,7 +31794,7 @@ end
 	return
 
 _0acaff=||do
-	check_facing_direction()
+	SetCharFlagForDir()
 	charSwitch{{2, goto _0acb0f}, {0, goto _0acb16}, {1, goto _0acb1d}}
 	return
 end
@@ -54851,7 +54842,7 @@ end
 ::map340_npc18::
 ::map344_npc6::
 map340_npc18=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	objScript{objIndex=22, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -55233,7 +55224,7 @@ map340_npc12=||do
 end
 
 _0b77e8=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	objScript{objIndex=7, block=true, cb=|objIndex|do
 		objScrollTo(objIndex)
 	end}
@@ -55389,7 +55380,7 @@ end
 
 ::map413_npc9::
 map413_npc9=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	objScript{objIndex=25, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -56804,7 +56795,7 @@ end
 
 ::map278_npc0::
 map278_npc0=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -69539,7 +69530,7 @@ end
 map349_npc0=||do
 	if not gameState.mapFlag125 then goto _0bd97e end
 	mapFlagSet(1283, true)
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -76073,7 +76064,7 @@ end
 
 ::map341_npc17::
 map341_npc17=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	objScript{objIndex=33, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -79963,7 +79954,7 @@ end
 
 ::map335_npc0::
 map335_npc0=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	for i=1,4 do
 		objScript{objIndex=16, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 3)
@@ -79994,7 +79985,7 @@ end
 
 ::map354_npc4::
 map354_npc4=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	for i=1,4 do
 		objScript{objIndex=20, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 3)
@@ -80968,7 +80959,7 @@ end
 ::map408_npc1::
 map408_npc1=||do
 	if not gameState.mapFlag200 or gameState.mapFlag733 then return end
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objDisableAnimation(objIndex)
@@ -83881,7 +83872,7 @@ end
 
 ::map20_npc26::
 map20_npc26=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	objScript{objIndex=42, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -84728,7 +84719,7 @@ end
 
 ::map44_npc0::
 map44_npc0=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	mapFlagSet(460, true)
 	playSong(49)
 	if not gameState.mapFlag671 then goto _0c3a4c end
@@ -85191,7 +85182,7 @@ end
 
 ::map191_npc5::
 map191_npc5=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	sleep(1/2)
 	objScript{objIndex=21, block=true, cb=|objIndex|do
 		objAction(objIndex, 19, false)
@@ -85574,7 +85565,7 @@ map180_npc0=||do
 end
 
 _0c3e45=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -86355,7 +86346,7 @@ map180_npc9=||do
 end
 
 _0c42c9=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	playSound(166)
 	setMapLayer{layer=1, x=42, y=54, w=1, h=1, data={18}, refresh=true}
 	sleep(1/2)
@@ -86802,7 +86793,7 @@ end
 ::map154_npc1::
 map154_npc1=||do
 	if gameState.mapFlag656 then goto _0c498c end
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -96283,7 +96274,7 @@ end
 
 ::map272_npc0::
 map272_npc0=||do
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	sleep(1/2)
 	dialog"CID: [CELES]...\nI've known her since she was a baby. I raised her as if she was my own daughter!\n[CLEAR]\nBut she was forced to become a Magitek Knight, and has done some awful things.\n[CLEAR]\nIf I could only talk to her...\nI'd apologize for the way her life has turned out."
 	sleep(1/2)
@@ -101456,7 +101447,7 @@ end
 ::map30_npc9::
 ::map30_npc10::
 map30_npc1=||do
-	check_facing_direction()
+	SetCharFlagForDir()
 	charSwitch{{2, goto _0ca059}, {0, goto _0ca060}, {3, goto _0ca067}}
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
@@ -110438,7 +110429,7 @@ end
 ::map283_npc0::
 map283_npc0=||do
 	if gameState.mapFlag634 then return end
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	dialog"What's with this carving?\nLooks like bone.\n[CLEAR]\nSomething...in that eye.\n... [PAUSE]Magicite?!"
 	sleep(1/2)
 	playSound(103)
@@ -110552,7 +110543,7 @@ map283_npc1=||do
 	mapFlagSet(749, true)
 	mapFlagSet(765, true)
 	sortObjects()
-	_0aca8d()
+	MoveToFaceUpAtNPC()
 	_0ac6ac()
 	partySetChars(10, 255, 255, 255)
 	_0b2e34()

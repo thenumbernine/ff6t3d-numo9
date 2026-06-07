@@ -335,7 +335,8 @@ these are all outside vs inside flags:
 		print('\t\t}')
 	end
 	print()
-	print('\t\tmap'..mapIndex..'_start?()')
+	-- don't call start onload, call it after the shim layer is set up
+	--print('\t\tmap'..mapIndex..'_start?()')
 	print('\tend,')
 	print'}'
 end

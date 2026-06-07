@@ -42,7 +42,6 @@ stageArgs:insert{
 		local npcs = {}
 		stage.npcs = npcs
 
-		map18_start?()
 	end,
 }
 
@@ -191,7 +190,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map19_start?()
 	end,
 }
 
@@ -956,7 +954,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map20_start?()
 	end,
 }
 
@@ -1231,7 +1228,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map23_start?()
 	end,
 }
 
@@ -1624,7 +1620,6 @@ stageArgs:insert{
 			showDestName = 0,
 		}
 
-		map244_start?()
 	end,
 }
 
