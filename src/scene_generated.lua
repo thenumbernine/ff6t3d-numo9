@@ -144,7 +144,6 @@ local party_moveCharTo = |charIndex, partyIndex, slotIndex|do
 				local partyArmy = client.armies![partyIndex]
 				partyArmy:addEnt(char)
 				partyArmy.leader = partyArmy.ents[1]
-				--partyArmy:moveToStage(currentStage, partyArmy.leader.standPos)
 			end
 			return
 		end
@@ -227,20 +226,26 @@ local giveGP = |gp|do
 	client.player.gold += gp
 end
 
-local userControl
-local screenLocked
+--local userControl
+--local screenLocked
 local refreshClientControl = ||do
-	local value = userControl and not screenLocked
+	local value = not screenLocked
+		--and userControl
 	client.canTurnCamera = value
 	client.canControlLeader = value
+	client.view.manual = not value
 end
-local setUserControl = |value|do	-- "true" means "can control" right?
+local setUserControl = |value|do
+	-- "true" means "can control" right?
+	-- idk that this is what I think it is ...
 	userControl = value
-	refreshClientControl()
+	--refreshClientControl()
 end
-local setScreenLocked = |value|do	-- "false" means "can control" right?
+local setScreenLocked = |value|do
+-- "false" means "can control" right? no.
+	-- "false" means "follows party" ... ?
 	screenLocked = value
-	refreshClientControl()
+	--refreshClientControl()
 end
 
 local charEntGetIndex=|e|(
@@ -324,17 +329,16 @@ local partySetChars = |...|do
 	end
 end
 
+-- everything8215's docs say this should "give user control"
+-- but this is called lots in the intro script while there isnt yet given control...
+-- maybe it means "set the user-controlled party" ?
 local partySetActive = |partyIndex|do
 trace('partySetActive('..partyIndex..')')
+	assert.ge(partyIndex, 1)
+	assert.le(partyIndex, 3)
 	-- what does partySetActive(0) mean?
 	currentPartyIndex = partyIndex
-	if partyIndex == 0 then
-		error"TODO partySetActive(0)"
-		client.army = client.armies[4]
-	else
-		client.army = client.armies[partyIndex]
-		--client.army:moveToStage(currentStage, client.army.leader.standPos)
-	end
+	client.army = client.armies[currentPartyIndex]
 end
 
 --[[
@@ -400,15 +404,15 @@ end
 local objScrollTo = |objIndex|do
 	local obj = getObj(objIndex)
 	-- skip pathfinding:
-	local l = math.ceil(math.sqrt(
-		(view.standPos.x - obj.standPos.x)^2
-		+ (view.standPos.y - obj.standPos.y)^2
-	))
+	local l = math.max(1, math.ceil(math.sqrt(
+		(obj.standPos.x - view.standPos.x)^2
+		+ (obj.standPos.y - view.standPos.y)^2
+	)))
 	view:walkAlongPath(range(0, l):mapi(|i| do
 		local f = i / l
 		return vec3(
-			(obj.standPos.x - view.standPos.x) * f,
-			(obj.standPos.y - view.standPos.y) * f,
+			view.standPos.x + (obj.standPos.x - view.standPos.x) * f,
+			view.standPos.y + (obj.standPos.y - view.standPos.y) * f,
 			0
 		)
 	end))
@@ -577,18 +581,24 @@ print('setMap', info.mapIndex)
 		info.pos[1],
 		currentStage.size.y-1-info.pos[2],
 		0)
-	view.army:moveToStage(currentStage, destPos)
+	view.army:moveToStage(currentStage, destPos)	-- necessary or nah?
 	client.stage = currentStage	-- client always use this stage, regardless of his army/ents
+	client.view.destCenter:set(destPos)
 	-- move all? current? any?
 	-- hmm but don't set the entities positions? I guess? or do?
 	local charPoss = characters:mapi(|ch| ch.standPos:clone())
 	for i=1,3 do
+		-- only move client armies to currentStage upon setMap
 		client.armies[i]:moveToStage(currentStage, destPos)
 	end
 	for i=1,16 do
-		characters[i]:setStandPos(charPoss[i]:unpack())
+		-- preserve characater positions?
+		--characters[i]:setStandPos(charPoss[i]:unpack())
+		-- or reset all to map start pos?
+		characters[i]:setStandPos(destPos:unpack())
 	end
-	client:refreshStage(currentStage)	-- setup voxel flags, bg, etc
+	-- setup voxel flags, bg, etc
+	client:refreshStage(currentStage)
 
 -- [[ only here after we have assigned currentStage should we run the start functions...
 -- how come this is stalling things?
@@ -3501,7 +3511,19 @@ assert.type(anims![1+i].name, 'string')
 		}
 	end
 
-	GameStart()
+	mainThread = fork(||do
+		GameStart()
+		-- do we always regain party control after the event script ends?
+		client.canTurnCamera = true
+		client.canControlLeader = true
+		--- have view follow party
+		client.view.manual = false
+		-- reset walk speed ...
+		for _,ent in ipairs(characters) do
+			ent.walkSpeed = 7
+		end
+	end)
+
 	--]=]
 	--[=[ my engine's stuff that works but doesnt follow the game script perfectly so ....
 
@@ -3562,7 +3584,7 @@ end
 scene_generated.updateClient = |:, client|do
 	-- manual update view until I do this in client.lua ...
 	if view
-	and not (userControl and not screenLocked)
+	and client.view.manual
 	then
 		client.view.destCenter:set(view.pos)
 	end
