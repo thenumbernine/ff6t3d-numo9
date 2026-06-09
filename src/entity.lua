@@ -805,6 +805,7 @@ TouchTrigger.init = |:,args|do
 	self.once = args.once	-- once means remove this once its touched
 end
 TouchTrigger.touch = |:,who|do
+print('touchtrigger!')
 	-- only operate on human players
 	local army = who.army
 	if not army then return end

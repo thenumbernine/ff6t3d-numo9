@@ -126,10 +126,9 @@ stageArgs:insert{
 		-- maps[19].touchTriggers[0] = {pos={x=38, y=50}, script={lo=39709, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(38, 13, 1),
+			pos = vec3(38, 13, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-print('touchtrigger 0')
 				map19_touch0?()
 			end,
 		}
@@ -137,10 +136,9 @@ print('touchtrigger 0')
 		-- maps[19].touchTriggers[1] = {pos={x=38, y=38}, script={lo=39793, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(38, 25, 1),
+			pos = vec3(38, 25, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-print('touchtrigger 1')
 				map19_touch1?()
 			end,
 		}
@@ -148,10 +146,9 @@ print('touchtrigger 1')
 		-- maps[19].touchTriggers[2] = {pos={x=41, y=39}, script={lo=39859, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(41, 24, 1),
+			pos = vec3(41, 24, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-print('touchtrigger 2')
 				map19_touch2?()
 			end,
 		}
@@ -159,10 +156,9 @@ print('touchtrigger 2')
 		-- maps[19].touchTriggers[3] = {pos={x=41, y=40}, script={lo=39859, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(41, 23, 1),
+			pos = vec3(41, 23, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-print('touchtrigger 3')
 				map19_touch3?()
 			end,
 		}
@@ -170,10 +166,9 @@ print('touchtrigger 3')
 		-- maps[19].touchTriggers[4] = {pos={x=38, y=26}, script={lo=39944, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(38, 37, 1),
+			pos = vec3(38, 37, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-print('touchtrigger 4')
 				map19_touch4?()
 			end,
 		}
@@ -181,10 +176,9 @@ print('touchtrigger 4')
 		-- maps[19].touchTriggers[5] = {pos={x=38, y=17}, script={lo=40084, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(38, 46, 1),
+			pos = vec3(38, 46, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
-print('touchtrigger 5')
 				map19_touch5?()
 			end,
 		}
@@ -580,7 +574,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[0] = {pos={x=37, y=49}, script={lo=45140, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(37, 14, 1),
+			pos = vec3(37, 14, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch0?()
@@ -590,7 +584,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[1] = {pos={x=38, y=49}, script={lo=45179, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(38, 14, 1),
+			pos = vec3(38, 14, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch1?()
@@ -600,7 +594,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[2] = {pos={x=39, y=49}, script={lo=45162, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(39, 14, 1),
+			pos = vec3(39, 14, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch2?()
@@ -610,7 +604,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[3] = {pos={x=38, y=8}, script={lo=41593, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(38, 55, 1),
+			pos = vec3(38, 55, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch3?()
@@ -620,7 +614,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[4] = {pos={x=15, y=57}, script={lo=45363, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(15, 6, 1),
+			pos = vec3(15, 6, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch4?()
@@ -630,7 +624,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[5] = {pos={x=37, y=50}, script={lo=45573, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(37, 13, 1),
+			pos = vec3(37, 13, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch5?()
@@ -640,7 +634,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[6] = {pos={x=38, y=50}, script={lo=45616, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(38, 13, 1),
+			pos = vec3(38, 13, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch6?()
@@ -650,7 +644,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[7] = {pos={x=39, y=50}, script={lo=45597, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(39, 13, 1),
+			pos = vec3(39, 13, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch7?()
@@ -660,7 +654,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[8] = {pos={x=37, y=51}, script={lo=28803, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(37, 12, 1),
+			pos = vec3(37, 12, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch8?()
@@ -670,7 +664,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[9] = {pos={x=38, y=51}, script={lo=28843, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(38, 12, 1),
+			pos = vec3(38, 12, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch9?()
@@ -680,7 +674,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[10] = {pos={x=39, y=51}, script={lo=28823, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(39, 12, 1),
+			pos = vec3(39, 12, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch10?()
@@ -690,7 +684,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[11] = {pos={x=37, y=48}, script={lo=54065, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(37, 15, 1),
+			pos = vec3(37, 15, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch11?()
@@ -700,7 +694,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[12] = {pos={x=38, y=48}, script={lo=54108, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(38, 15, 1),
+			pos = vec3(38, 15, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch12?()
@@ -710,7 +704,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[13] = {pos={x=39, y=48}, script={lo=54090, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(39, 15, 1),
+			pos = vec3(39, 15, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch13?()
@@ -720,7 +714,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[14] = {pos={x=15, y=58}, script={lo=54108, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(15, 5, 1),
+			pos = vec3(15, 5, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch14?()
@@ -730,7 +724,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[15] = {pos={x=49, y=37}, script={lo=54308, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(49, 26, 1),
+			pos = vec3(49, 26, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch15?()
@@ -740,7 +734,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[16] = {pos={x=37, y=20}, script={lo=54358, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(37, 43, 1),
+			pos = vec3(37, 43, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch16?()
@@ -750,7 +744,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[17] = {pos={x=38, y=20}, script={lo=54358, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(38, 43, 1),
+			pos = vec3(38, 43, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch17?()
@@ -760,7 +754,7 @@ stageArgs:insert{
 		-- maps[20].touchTriggers[18] = {pos={x=39, y=20}, script={lo=54358, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(39, 43, 1),
+			pos = vec3(39, 43, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map20_touch18?()
@@ -1186,7 +1180,7 @@ stageArgs:insert{
 		-- maps[23].touchTriggers[0] = {pos={x=22, y=20}, script={lo=54440, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(22, 11, 1),
+			pos = vec3(22, 11, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map23_touch0?()
@@ -1196,7 +1190,7 @@ stageArgs:insert{
 		-- maps[23].touchTriggers[1] = {pos={x=8, y=18}, script={lo=54493, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(8, 13, 1),
+			pos = vec3(8, 13, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map23_touch1?()
@@ -1206,7 +1200,7 @@ stageArgs:insert{
 		-- maps[23].touchTriggers[2] = {pos={x=9, y=18}, script={lo=54526, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(9, 13, 1),
+			pos = vec3(9, 13, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map23_touch2?()
@@ -1216,7 +1210,7 @@ stageArgs:insert{
 		-- maps[23].touchTriggers[3] = {pos={x=10, y=18}, script={lo=54513, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(10, 13, 1),
+			pos = vec3(10, 13, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map23_touch3?()
@@ -1226,7 +1220,7 @@ stageArgs:insert{
 		-- maps[23].touchTriggers[4] = {pos={x=8, y=19}, script={lo=54563, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(8, 12, 1),
+			pos = vec3(8, 12, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map23_touch4?()
@@ -1236,7 +1230,7 @@ stageArgs:insert{
 		-- maps[23].touchTriggers[5] = {pos={x=10, y=19}, script={lo=54563, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(10, 12, 1),
+			pos = vec3(10, 12, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map23_touch5?()
@@ -1246,7 +1240,7 @@ stageArgs:insert{
 		-- maps[23].touchTriggers[6] = {pos={x=9, y=20}, script={lo=54563, hi=2}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(9, 11, 1),
+			pos = vec3(9, 11, 0),
 			size = vec3(1, 1, 2),
 			onPlayerTouch = |triggerEnt, playerEnt| do
 				map23_touch6?()
