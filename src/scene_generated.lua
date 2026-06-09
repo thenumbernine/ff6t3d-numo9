@@ -20,7 +20,7 @@ local jobs = require 'jobs'
 
 
 local client		-- welp the game was only ever one player at a time so ...
-local currentStage
+local currentStage	-- TODO just use client.stage always?
 
 -- ok I'll stuff the generated functions here I guess
 
@@ -573,6 +573,7 @@ local setMap = |info|do
 
 	--{mapIndex=23, dir=2, pos={0x12, 0x19}, vehicle=0, manualFadeIn=true}
 	currentStage = loadStage(stageIndexForName!["generated maps #"..math.floor(info!.mapIndex)])
+	currentStage.onClientExitBorder = ||do end -- instead, there should be touch-triggers everywhere ...
 print('setMap', info.mapIndex)
 	-- and move all previously createObj'd objs into it ...
 	-- or just move the clients army into it?
@@ -3467,7 +3468,8 @@ scene_generated.startClient = |:, client_, loaded|do
 	-- time to put them in a dummy loaded stage
 	dummyStage = loadStage(stageIndexForName!["generated dummy"])
 	currentStage = dummyStage	-- for charSetParty on GameStart before setMap is called
-	client.currentStage = currentStage
+	client.stage = currentStage
+	client.stage.onClientExitBorder = nil -- instead, there should be touch-triggers everywhere ...
 
 	-- also make dummy armies.  1-3 is typical 1-3, 4 is view-only?
 	for i=1,4 do
