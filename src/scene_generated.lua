@@ -35,14 +35,14 @@ local gameState = {}
 -- in the game i wrote, there was no master ent list per client, just clients -> armies -> ents
 -- so I'll store the master list here separately
 -- 1-based because lua
-local characters = {}
-
--- same with view? make a temp obj?  cuz i'm lazy? hmm
-local view
+characters = table()	-- global for console
 
 -- I think my current system keeps all ents in an army on the same stage so
 -- so this is 1:1 with inactive characters while
-local charArmies = {}
+charArmies = table()	-- global for console
+
+-- same with view? make a temp obj?  cuz i'm lazy? hmm
+local view
 
 -- and here's where we hide characters while they are not being used
 local dummyStage
@@ -110,6 +110,48 @@ local partyCharIndexes = {
 }
 local currentPartyIndex = 1
 
+-- charIndex, partyIndex, slotIndex all 0-based
+-- if slotIndex is nil then first slot is assigned
+-- errors if the party is full
+local party_moveCharTo = |charIndex, partyIndex, slotIndex|do
+	if charIndex == 255 then return end
+	local char = characters![1+charIndex]
+	local charArmy = charArmies![1+charIndex]
+	-- remove from all
+	for i,p in pairs(partyCharIndexes) do
+		for j=1,#p do
+			if p[j] == charIndex then
+				p[j] = 255
+			end
+		end
+	end
+	-- move the char ent to its individual army
+	charArmy:addEnt(char)
+	charArmy:moveToStage(dummyStage, char.standPos)
+	-- add to party
+	local p = partyCharIndexes![partyIndex]
+	for _,j in ipairs(
+		slotIndex
+		and range(slotIndex+1, slotIndex+1)
+		or range(1, #p)
+	) do
+		if p[j] == 255 then
+			p[j] = charIndex
+			-- set ent to party-army
+			if partyIndex > 0 then
+				-- TODO ... what positions?  char prev pos? party leader pos?
+				char:moveToStage(currentStage, char.standPos)
+				local partyArmy = client.armies![partyIndex]
+				partyArmy:addEnt(char)
+				partyArmy.leader = partyArmy.ents[1]
+				--partyArmy:moveToStage(currentStage, partyArmy.leader.standPos)
+			end
+			return
+		end
+	end
+	error("failed to move char "..charIndex.." to party "..partyIndex)
+end
+
 --[[
 objects:
 0-15 = characters
@@ -122,7 +164,7 @@ objects:
 --]]
 local getObj = |index| do
 	if index < 16 then
-		return characters[1+index]
+		return characters![1+index]
 	end
 	if index < 48 then
 --print('getting NPCs', index-16)
@@ -173,38 +215,7 @@ end
 --  or is it separate?
 local charSetParty = |charIndex, partyIndex|do
 --print('charSetParty', charIndex, partyIndex)
-	-- remove from old
-	for j=1,3 do
-		for i=1,4 do
-			if partyCharIndexes[j][i] == charIndex then
-				if j == partyIndex then
-					-- setting the party to its current party ... just return
-					return
-				end
-				-- clear
-				partyCharIndexes[j][i] = 255
-			end
-		end
-	end
-	-- store our dest index in the new party
-	local k
-	if partyIndex > 0 then
-		k = table.find(partyCharIndexes[partyIndex], 255)
-		if not k then
-			error("tried to set to a party that was full")
-			return
-		end
-	end
-
-	-- add to new
-	if partyIndex == 0 then
-		charArmies![1+charIndex]:addEnt(characters[1+charIndex])
-		charArmies![1+charIndex]:moveToStage(dummyStage)
-	else
-		partyCharIndexes[partyIndex][k] = charIndex
-		client.armies[partyIndex]:addEnt(characters[1+charIndex])
-		-- and move to current stage
-	end
+	party_moveCharTo(charIndex, partyIndex)
 end
 
 local objSetName = |objIndex, nameIndex|do
@@ -216,13 +227,24 @@ local giveGP = |gp|do
 	client.player.gold += gp
 end
 
-local setUserControl = |value|do
+local userControl
+local screenLocked
+local refreshClientControl = ||do
+	local value = userControl and not screenLocked
 	client.canTurnCamera = value
 	client.canControlLeader = value
 end
+local setUserControl = |value|do	-- "true" means "can control" right?
+	userControl = value
+	refreshClientControl()
+end
+local setScreenLocked = |value|do	-- "false" means "can control" right?
+	screenLocked = value
+	refreshClientControl()
+end
 
 local charEntGetIndex=|e|(
-	 (table.find(characters, e)
+	 (characters:findi(e)
 		or error("couldn't find army ent in characters...")
 	)-1
 )
@@ -291,31 +313,19 @@ end
 -- what does it even do?
 local partySetChars = |...|do
 --print('partySetChars', ...)
---[[
-	-- there's 4 parties ... 0 is uncontrolled?  1 is primary, 2,3 are also used in phoenix cave, kefka's tower ...
-	-- which is this for?  active party?  but this call is before partySetActive ...
-	-- where should I store active party?
-	-- what about when the view is the active party?
-	local clientArmy = client.armies[currentPartyIndex]
-	-- first give all characters in party back
-	while #clientArmy.ents > 0 do
-		local e = clientArmy.ents[1]
-		local charIndex = charEntGetIndex(e)
-		charArmies![1+charIndex]:addEnt(e)
-		charArmies![1+charIndex]:moveToStage(dummyStage)
+	-- first remove all in currentPartyIndex
+	for i=1,4 do
+		party_moveCharTo(partyCharIndexes[currentPartyIndex][i], 0)
 	end
-	-- next take the ents requested
+	-- then add the ones in the args to currentPartyIndex
 	for i=1,4 do
 		local charIndex = select(i, ...) or 255
-		partyCharIndexes[currentPartyIndex][i] = charIndex
-		if charIndex ~= 255 then
-			clientArmy:addEnt(characters![1+charIndex])
-		end
+		party_moveCharTo(charIndex, currentPartyIndex, i-1)
 	end
---]]
 end
 
 local partySetActive = |partyIndex|do
+trace('partySetActive('..partyIndex..')')
 	-- what does partySetActive(0) mean?
 	currentPartyIndex = partyIndex
 	if partyIndex == 0 then
@@ -323,6 +333,7 @@ local partySetActive = |partyIndex|do
 		client.army = client.armies[4]
 	else
 		client.army = client.armies[partyIndex]
+		--client.army:moveToStage(currentStage, client.army.leader.standPos)
 	end
 end
 
@@ -388,7 +399,19 @@ end
 
 local objScrollTo = |objIndex|do
 	local obj = getObj(objIndex)
-	view:walkTo(obj.standPos:unpack())	-- TODO walkAlongPath cuz it just lerps
+	-- skip pathfinding:
+	local l = math.ceil(math.sqrt(
+		(view.standPos.x - obj.standPos.x)^2
+		+ (view.standPos.y - obj.standPos.y)^2
+	))
+	view:walkAlongPath(range(0, l):mapi(|i| do
+		local f = i / l
+		return vec3(
+			(obj.standPos.x - view.standPos.x) * f,
+			(obj.standPos.y - view.standPos.y) * f,
+			0
+		)
+	end))
 end
 
 local objSetDir = |objIndex, ff6dir|do
@@ -554,10 +577,18 @@ print('setMap', info.mapIndex)
 		info.pos[1],
 		currentStage.size.y-1-info.pos[2],
 		0)
-	view:moveToStage(currentStage, destPos)
-	client.army?:moveToStage(currentStage, destPos)
-	client:refreshStage(currentStage)
-	client.stage = currentStage
+	view.army:moveToStage(currentStage, destPos)
+	client.stage = currentStage	-- client always use this stage, regardless of his army/ents
+	-- move all? current? any?
+	-- hmm but don't set the entities positions? I guess? or do?
+	local charPoss = characters:mapi(|ch| ch.standPos:clone())
+	for i=1,3 do
+		client.armies[i]:moveToStage(currentStage, destPos)
+	end
+	for i=1,16 do
+		characters[i]:setStandPos(charPoss[i]:unpack())
+	end
+	client:refreshStage(currentStage)	-- setup voxel flags, bg, etc
 
 -- [[ only here after we have assigned currentStage should we run the start functions...
 -- how come this is stalling things?
@@ -567,7 +598,7 @@ print('setMap', info.mapIndex)
 --]]
 end
 
-local screenLocked 	-- ???
+local screenLocked 	-- ??? on = follow 'view', off = follow party ... ?
 local playSong = |songIndex| do end
 local playSound = |sfxIndex| do end
 local spcInterrupt = ||do end
@@ -843,7 +874,7 @@ Prologue=||do
 	mapFlagSet(460, true)	-- "song override"
 	playSong(0)
 	setMap{mapIndex=23, dir=2, pos={0x12, 0x19}, vehicle=0, manualFadeIn=true}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)
 		objMove(objIndex, 0, 8)
@@ -872,7 +903,7 @@ Prologue=||do
 	setMap{mapIndex=20, dir=2, pos={0x26, 0x36}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	objSetVisible(49, false)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 	end}
@@ -900,7 +931,7 @@ Prologue=||do
 	setMap{mapIndex=244, dir=2, pos={0x07, 0x1b}, vehicle=0, manualFadeIn=true}
 	objSetVisible(49, false)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 	end}
@@ -937,7 +968,7 @@ Prologue=||do
 	setMap{mapIndex=18, dir=0, pos={0x0b, 0x07}, vehicle=0, manualFadeIn=true}
 	objSetVisible(49, false)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 	end}
@@ -1025,7 +1056,7 @@ Prologue=||do
 	playSound(153)
 	objWaitFor(14)
 	sleep(1)
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=14, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 3, 1)
@@ -1037,7 +1068,7 @@ Prologue=||do
 	playSound(153)
 	objWaitFor(14)
 	sleep(6)
-	screenLocked = true
+	setScreenLocked(true)
 	dialog"VICKS: There's the town...[22][24][18]"
 	dialog"WEDGE: Hard to believe an Esper's been found intact there, 1000 years after the War of the Magi...[22][24][18]"
 	sleep(1)
@@ -1156,7 +1187,7 @@ Prologue=||do
 	fadeOut(2)
 	waitForFade()
 	sleep(2)
-	screenLocked = false
+	setScreenLocked(false)
 	spcInterrupt(16711810)
 end
 
@@ -1199,7 +1230,7 @@ StartNarsheIntro=||do
 	objSetVehicle(14, 2, true)
 	objSetVehicle(15, 2, true)
 	giveGP(3000)
-	screenLocked = false
+	setScreenLocked(false)
 	fadeIn(4)
 	objScript{objIndex=0, cb=|objIndex|do
 		objMove(objIndex, 0, 8)
@@ -1665,7 +1696,7 @@ map20_touch9=||do
 		objMove(objIndex, 3, 2)
 		objMove(objIndex, 0, 1)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	SetPartyForCharFlag()
 	setCharSwitchFlags(0xde)
 
@@ -1966,7 +1997,7 @@ map20_touch9=||do
 	mapFlagSet(1125, false)
 	mapFlagSet(1126, false)
 	mapFlagSet(1127, false)
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 end
 
@@ -2063,7 +2094,7 @@ end
 map20_touch1=||do
 	if mapFlagGet(72) then return end
 	if not mapFlagGet(3) then return end
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 0, 8)
@@ -2101,7 +2132,7 @@ map20_touch1=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 1, 1)
@@ -2397,7 +2428,7 @@ map20_touch6=||do
 	objSetVisible(4, true)
 	objSetVisible(14, true)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	objSetSolid(0, false)
 	objSetSolid(4, false)
 	objSetSolid(14, false)
@@ -2545,7 +2576,7 @@ map20_touch6=||do
 	end}
 	partySetChars(4)
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	screenLocked = false
+	setScreenLocked(false)
 	objSetSolid(16+13, true)
 	objSetSolid(16+14, true)
 	objSetSolid(16+15, true)
@@ -2595,7 +2626,7 @@ map20_0cb37f=||do
 	end}
 	dialog"Get out of here!\nIf you don't..."
 	sleep(1/2)
-	screenLocked = true
+	setScreenLocked(true)
 	playSound(230)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
@@ -2630,7 +2661,7 @@ map20_0cb37f=||do
 	objSetVisible(16+14, false)
 	objSetVisible(16+15, false)
 	sortObjects()
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 end
 
@@ -2905,7 +2936,7 @@ map20_touch14=||do
 	SetPartyForCharFlag()
 	partySetChars(255, 3)
 	PartySetNotSolid()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objSetDir(objIndex, 2)
@@ -2958,7 +2989,7 @@ map20_touch14=||do
 	mapFlagSet(755, false)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	RestoreParty()
-	screenLocked = false
+	setScreenLocked(false)
 end
 map20_touch12=map20_touch14
 
@@ -3287,7 +3318,7 @@ map23_npc12=||do
 	objSetVisible(49, false)
 	sortObjects()
 	_0ad00f()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 3, 2)
@@ -3304,7 +3335,7 @@ map23_npc12=||do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 1, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	charSetName(10, 10)
 	characterNameChange(10)
 	createObj(16)
@@ -3425,12 +3456,14 @@ scene_generated.startClient = |:, client_, loaded|do
 	-- but they need a stage
 	-- time to put them in a dummy loaded stage
 	dummyStage = loadStage(stageIndexForName!["generated dummy"])
+	currentStage = dummyStage	-- for charSetParty on GameStart before setMap is called
+	client.currentStage = currentStage
 
 	-- also make dummy armies.  1-3 is typical 1-3, 4 is view-only?
 	for i=1,4 do
 		client.armies[i] = Army{affiliation='good', player=client.player}
 	end
-	client.army = client.armies[4]
+	client.army = client.armies[1]
 
 	view = BattleEnt{	-- BattleEnt just so it can go in an army, just so it can have a stage, just so client can have a stage ...
 		stage = dummyStage,
@@ -3439,7 +3472,8 @@ scene_generated.startClient = |:, client_, loaded|do
 		dirIndex = 0,
 		-- we do want the view with the client, just for setting and drawing the stage...
 		-- or should I have a separate army for the view, and another separate army for the non-party characters?
-		army = client.armies[4],--Army{affiliation='good', player=Player()},
+		--army = client.armies[4],
+		army = Army{affiliation='good', player=Player()},
 		hidden = true,
 	}
 	-- even when the party is nonzero the view will move, so ...
@@ -3527,7 +3561,9 @@ end
 
 scene_generated.updateClient = |:, client|do
 	-- manual update view until I do this in client.lua ...
-	if view then
+	if view
+	and not (userControl and not screenLocked)
+	then
 		client.view.destCenter:set(view.pos)
 	end
 end

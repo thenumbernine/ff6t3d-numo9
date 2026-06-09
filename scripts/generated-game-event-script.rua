@@ -390,7 +390,7 @@ kefka_s_tower=||do
 	moveVehicle{dir=64, dist=56}
 	airship:setPos(137, 199)
 	setMap{mapIndex=17, setParentMap=true, zLevel=1, dir=3, pos={0x0f, 0x08}, vehicle=0, manualFadeIn=true}
-	screenLocked = true
+	setScreenLocked(true)
 	_0ac90b()
 	_0ac9ed()
 	if not gameState.mapFlag752 then goto _0a01d5 end
@@ -578,7 +578,7 @@ kefka_s_tower=||do
 	mapFlagSet(460, true)
 	setMap{mapIndex=334, zLevel=1, dir=3, pos={0x0b, 0x07}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	mapFlagSet(460, false)
-	screenLocked = true
+	setScreenLocked(true)
 	objSetVisible(49, false)
 	party[2]:setMap(334)
 	party[3]:setMap(334)
@@ -680,7 +680,7 @@ kefka_s_tower=||do
 	sortObjects()
 	updateParty()
 	setMap{mapIndex=334, zLevel=1, dir=3, pos={0x09, 0x10}, vehicle=0, enableEapEvent=true}
-	screenLocked = false
+	setScreenLocked(false)
 	if gameState.mapFlag41 then goto _0a03b0 end
 	dialog"The Statues are up ahead..."
 
@@ -714,7 +714,7 @@ map334_touch2=||do
 end
 
 ::_0a03e7::
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=16, cb=|objIndex|do
 		sleep(1/15)
 	end}
@@ -760,7 +760,7 @@ _0a0429=||do
 	party[1]:setMap(17)
 	party[2]:setMap(17)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	setActiveParty(1)
 	sortObjects()
 	updateParty()
@@ -863,7 +863,7 @@ end
 ::final_battle_ending::
 final_battle_ending=||do
 	setMap{mapIndex=336, zLevel=1, dir=2, pos={0x0f, 0x14}, vehicle=0, manualFadeIn=true}
-	screenLocked = true
+	setScreenLocked(true)
 	playSong(0)
 	spcInterrupt 10505489
 	playSound(251)
@@ -922,7 +922,7 @@ final_battle_ending=||do
 		objSetDir(objIndex, 0)
 	end}
 	sleep(3/4)
-	screenLocked = true
+	setScreenLocked(true)
 	setActiveParty(2)
 	sortObjects()
 	_0a0553()
@@ -1695,7 +1695,7 @@ final_battle_ending=||do
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objAction(objIndex, 22, false)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)
 		objMove(objIndex, 0, 6)
@@ -2296,7 +2296,7 @@ final_battle_ending=||do
 ::map357_npc0::
 map356_npc0=||do
 	mapFlagSet(460, true)
-	screenLocked = true
+	setScreenLocked(true)
 	_0af61a()
 	_0ac97c()
 	charSetParty(0, 1)
@@ -5505,7 +5505,7 @@ end
 	sortObjects()
 	mapFlagSet(755, false)
 	setMap{mapIndex=17, zLevel=1, dir=0, pos={0x0b, 0x08}, vehicle=0, manualFadeIn=true}
-	screenLocked = true
+	setScreenLocked(true)
 	changeMapPalette(14, 8)
 	changeMapPalette(15, 26)
 	changeBackgroundPalette{func=2, color=7, intensity=0, 96, 111}
@@ -7580,7 +7580,7 @@ end
 	setMap{mapIndex=129, zLevel=1, dir=0, pos={0x0e, 0x0e}, vehicle=0, manualFadeIn=true}
 	_0ac97c()
 	fadeIn()
-	screenLocked = true
+	setScreenLocked(true)
 	objSetSolid(21, false)
 	objSetSolid(22, false)
 	objSetSolid(23, false)
@@ -10448,13 +10448,13 @@ map299_touch1=||do
 	changeBackgroundPalette{func=2, color=7, intensity=0, 40, 40}
 	mapFlagSet(449, true)
 	mapFlagSet(450, true)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 28, 6)
 		objSetDir(objIndex, 3)
 	end}
 	for i=1,31 do _0a434e() end
-	screenLocked = false
+	setScreenLocked(false)
 	fadeIn()
 	sleep(1/2)
 	objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -10585,7 +10585,7 @@ end
 		objMoveDiag(objIndex, 2)
 		objMoveDiag(objIndex, 2)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	sleep(1/2)
 	objScript{objIndex=49, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
@@ -10627,7 +10627,7 @@ end
 	objSetVisible(objIndex, true)
 	setMap{mapIndex=10, zLevel=1, dir=3, pos={0x08, 0x06}, vehicle=0, manualFadeIn=true}
 	changeMapPalette(15, 20)
-	screenLocked = true
+	setScreenLocked(true)
 	objSetVisible(49, false)
 	objScript{objIndex=29, cb=|objIndex|do
 		objSetPos(objIndex, 1, 3)
@@ -10939,7 +10939,7 @@ end
 	end}
 	playSong(76)
 	dialog"[SETZER]: I put it in storage.\nI couldn't bear to look at it.\nBut now it just may save us...\n[CLEAR]\n\n          The Falcon.[END]"
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=4, cb=|objIndex|do
 		objMove(objIndex, 3, 5)
 	end}
@@ -10969,7 +10969,7 @@ end
 	changeMoveDir(100)
 	showFalconRiseFromWater()
 	setMap{mapIndex=17, zLevel=1, dir=3, pos={0x10, 0x08}, vehicle=0, manualFadeIn=true}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=9, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 15, 8)
 		objSetDir(objIndex, 3)
@@ -11106,7 +11106,7 @@ end
 	mapFlagSet(841, false)
 	mapFlagSet(923, true)
 	objSetFullHPMP(11])
-	screenLocked = false
+	setScreenLocked(false)
 	_0a0159()
 	setMap{mapIndex=1, dir=0, pos={0x19, 0xa0}, vehicle=1}
 	airship.alt = 32256
@@ -11813,7 +11813,7 @@ end
 	deleteObject(12)
 	deleteObject(13)
 	fadeIn()
-	screenLocked = false
+	setScreenLocked(false)
 	dialog("[SETZER]: Hang on!", {bottomOfScreen=true})
 	flashScreenColor(128)
 	createObject(18)
@@ -11906,7 +11906,7 @@ end
 		objSetVisible(objIndex, false)
 	end}
 	sleep(1/2)
-	screenLocked = true
+	setScreenLocked(true)
 	playSound(18)
 	for i=1,2 do _0ad033() end
 	objScript{objIndex=23, cb=|objIndex|do
@@ -12028,7 +12028,7 @@ end
 		objSetPos(objIndex, 100, 46)
 		changeLayerPriority(0)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	fadeIn(4)
 	sleep(48/4)
 	playSound(44)
@@ -12326,7 +12326,7 @@ end
 		objAction(objIndex, 33, false)
 	end}
 	sleep(2)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objAction(objIndex, 11, true)
 		objDisableAnimation(objIndex)
@@ -12358,7 +12358,7 @@ end
 		objMove(objIndex, 2, 2)
 	end}
 	sleep(1)
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(880, true)
 	mapFlagSet(881, false)
 	mapFlagSet(460, true)
@@ -12408,7 +12408,7 @@ map399_npc0=||do
 		changeBackgroundPalette{func=2, color=7, intensity=3, 80, 95}
 		sleep(1/60)
 		end--for
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objAction(objIndex, 11, true)
 		objDisableAnimation(objIndex)
@@ -12481,7 +12481,7 @@ map399_npc0=||do
 	mapFlagSet(874, false)
 	mapFlagSet(875, false)
 	mapFlagSet(876, false)
-	screenLocked = false
+	setScreenLocked(false)
 	setMap{mapIndex=400, zLevel=1, dir=0, pos={0x0a, 0x09}, vehicle=0, manualFadeIn=true}
 	objScript{objIndex=49, cb=|objIndex|do
 		objAction(objIndex, 40, false)
@@ -12932,7 +12932,7 @@ end
 	return
 
 ::_0a5806::
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objAction(objIndex, 9, true)
@@ -12971,7 +12971,7 @@ end
 	sleep(1)
 	fadeOut()
 	waitForFade()
-	screenLocked = false
+	setScreenLocked(false)
 	setMap{mapIndex=0, dir=0, pos={0xb4, 0xd8}, vehicle=1}
 	moveVehicle{dir=36, dist=96}
 	setMap{mapIndex=10, zLevel=1, dir=3, pos={0x0e, 0x06}, vehicle=0}
@@ -13205,7 +13205,7 @@ end
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 2)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	_0a5abe()
 	_0a5a42()
 	return
@@ -13322,7 +13322,7 @@ map10_touch0=||do
 ::_0a5a42::
 	setMap{mapIndex=394, zLevel=1, dir=2, pos={0x04, 0x08}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	objSetVisible(49, true)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetPos(objIndex, 4, 0)
 		objAction(objIndex, 22, false)
@@ -13339,7 +13339,7 @@ map10_touch0=||do
 	end}
 	objWaitFor(48)
 	objWaitFor(49)
-	screenLocked = false
+	setScreenLocked(false)
 	sleep(1)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 10, true)
@@ -13353,7 +13353,7 @@ end
 map394_touch21=||do
 	if gameState.mapFlag437 then return end
 	mapFlagSet(437, true)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 2, 3)
@@ -13362,7 +13362,7 @@ map394_touch21=||do
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 3)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	callForDialogChoice(return, _0a5a8a)
 	return
 end
@@ -13373,7 +13373,7 @@ end
 	_0a5abe()
 	mapFlagSet(582, true)
 	setMap{mapIndex=6, zLevel=1, dir=0, pos={0x10, 0x06}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 		objSetPos(objIndex, 14, 0)
@@ -13391,7 +13391,7 @@ end
 		objEnableAnimation(objIndex)
 		changeLayerPriority(0)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	if not gameState.mapFlag863 then return end
 	mapFlagSet(862, true)
 	return
@@ -13461,7 +13461,7 @@ floating_island__cinematic=||do
 		changeLayerPriority(2)
 	end}
 	fadeIn()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 2, 5)
@@ -13658,7 +13658,7 @@ floating_island__cinematic=||do
 	shakeScreen(249)
 	setMap{mapIndex=392, zLevel=1, dir=2, pos={0x0e, 0x28}, vehicle=0, manualFadeIn=true}
 	spcInterrupt 7356546
-	screenLocked = true
+	setScreenLocked(true)
 	changeBackgroundPalette{func=2, color=7, intensity=0, 5, 7}
 	for i=1,4 do
 		changeBackgroundPalette{func=3, color=7, intensity=0, 5, 7}
@@ -13768,7 +13768,7 @@ floating_island__cinematic=||do
 		objSetPos(objIndex, 16, 8)
 		objSetDir(objIndex, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=7, cb=|objIndex|do
 		objSetPos(objIndex, 15, 7)
 		objSetDir(objIndex, 2)
@@ -15274,7 +15274,7 @@ _0a5fba=||do
 		objMove(objIndex, 0, 3)
 	end}
 	dialog"[EDGAR]: Or maybe I do!"
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 4)
@@ -16023,7 +16023,7 @@ _0a5fba=||do
 				sleep(1/2)
 				fadeOut()
 				waitForFade()
-				screenLocked = false
+				setScreenLocked(false)
 				objSetVehicle(4, 0, nil)
 				objSetVehicle(1, 0, nil)
 				objSetVehicle(0, 0, nil)
@@ -16070,7 +16070,7 @@ map58_npc0=||do
 	MoveToFaceUpAtNPC()
 	if gameState.mapFlag4 then goto _0a6d63 end
 	_0ac6ac()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=0, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 2)
@@ -16193,7 +16193,7 @@ map58_npc0=||do
 		objMove(objIndex, 2, 1)
 	end}
 	dialog("[LOCKE]: Surprised someone like me knows a king?", {bottomOfScreen=true})
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}
@@ -16744,7 +16744,7 @@ map64_npc10=||do
 		objSetDir(objIndex, 0)
 	end}
 	sleep(1/4)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 6)
 	end}
@@ -16944,7 +16944,7 @@ map64_npc10=||do
 		objMoveDiag(objIndex, 4)
 		objMoveDiag(objIndex, 4)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=50, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 2)
@@ -17153,7 +17153,7 @@ map57_npc1=||do
 		objMove(objIndex, 3, 2)
 		objMove(objIndex, 2, 1)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	dialog("YOUTH: Brother!", {bottomOfScreen=true})
 	sleep(3/4)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -17203,7 +17203,7 @@ map57_npc1=||do
 	sleep(1)
 	mapFlagSet(1022, false)
 	setMap{mapIndex=57, zLevel=1, dir=3, pos={0x3b, 0x15}, vehicle=0, manualFadeIn=true}
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(0)
 	end}
@@ -17262,7 +17262,7 @@ end
 	partySetChars(4, 255, 255, 255)
 	charSetParty(0, 0)
 	deleteObject(0)
-	screenLocked = true
+	setScreenLocked(true)
 	objSetVisible(4, true)
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 28, 16)
@@ -17479,7 +17479,7 @@ end
 		objMove(objIndex, 0, 8)
 		objMove(objIndex, 0, 3)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	mapFlagSet(776, false)
 	return
@@ -17620,7 +17620,7 @@ map55_npc11=||do
 		objMove(objIndex, 0, 3)
 	end}
 	dialog("[EDGAR]: I'd love to chat with you, but the Chancellor and I must plan our strategy.\n[CLEAR]\nSometimes I hate being a king!\nIf you'll excuse me.", {bottomOfScreen=true})
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 1)
@@ -17641,7 +17641,7 @@ map55_npc11=||do
 	deleteObject(4)
 	sortObjects()
 	sortObjects()
-	screenLocked = false
+	setScreenLocked(false)
 	partySetChars(0, 255, 255, 255)
 	objScript{objIndex=0, cb=|objIndex|do
 		objSetDir(objIndex, 1)
@@ -17796,7 +17796,7 @@ map59_npc3=||do
 	mapFlagSet(222, true)
 	setMap{mapIndex=55, zLevel=1, dir=2, pos={0x1c, 0x09}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	map55_start()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=25, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -17857,7 +17857,7 @@ map59_npc3=||do
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=21, cb=|objIndex|do
 		objSetPos(objIndex, 27, 31)
 		objMove(objIndex, 0, 2)
@@ -17985,7 +17985,7 @@ end
 	createObject(5)
 	charSetParty(5, 1)
 	partySetChars(5, 255, 255, 255)
-	screenLocked = true
+	setScreenLocked(true)
 	mapFlagSet(460, true)
 	setMap{mapIndex=58, zLevel=1, dir=2, pos={0x66, 0x36}, vehicle=0, manualFadeIn=true}
 	objSetVisible(17, false)
@@ -18775,7 +18775,7 @@ end
 ::map90_touch2::
 map90_touch2=||do
 	if not gameState.mapFlag895 then return end
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
 		sleep(4/15)
@@ -18869,7 +18869,7 @@ map90_touch2=||do
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 6)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 45, 27)
 	end}
@@ -19708,7 +19708,7 @@ map78_npc0=||do
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objAction(objIndex, 35, true)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 1, 3)
@@ -19775,7 +19775,7 @@ map78_npc0=||do
 	objSetSolid(1, true)
 	objSetSolid(4, true)
 	objSetSolid(0, true)
-	screenLocked = false
+	setScreenLocked(false)
 	_0acb95()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
@@ -21099,7 +21099,7 @@ map9_npc0=||do
 	objSetVisible(21, false)
 	_0aadd5()
 	_0aade5()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 3, 3)
@@ -21157,7 +21157,7 @@ map9_npc0=||do
 		objMove(objIndex, 1, 1)
 		objMove(objIndex, 0, 6)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 2)
@@ -21385,7 +21385,7 @@ map83_touch0=||do
 		sleep(1/15)
 		objSetDir(objIndex, 0)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	fadeOut(4)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -21585,7 +21585,7 @@ end
 	end}
 
 ::_0a880a::
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(28, true)
 	setUserControl(true)
 	return
@@ -22665,7 +22665,7 @@ map172_npc2=||do
 	end}
 	objSetSolid(2, false)
 	objSetSolid(18, false)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=18, cb=|objIndex|do
 		objMove(objIndex, 1, 2)
 		objEnableAnimation(objIndex)
@@ -22810,7 +22810,7 @@ map172_npc2=||do
 		objMoveDiag(objIndex, 3)
 	end}
 	sleep(1/4)
-	screenLocked = false
+	setScreenLocked(false)
 	objSetSolid(49, true)
 	objSetSolid(50, true)
 	objSetSolid(51, true)
@@ -23049,7 +23049,7 @@ map187_touch0=||do
 		objAction(objIndex, 9, true)
 		objEnableAnimation(objIndex)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 8)
@@ -23070,7 +23070,7 @@ map187_touch0=||do
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 8)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 7)
@@ -23350,7 +23350,7 @@ map209_npc2=||do
 	objRemoveStatus(9, 0x4008)
 	objIncHP(9, math.huge)
 	setMap{mapIndex=10, zLevel=1, dir=2, pos={0x12, 0x06}, vehicle=0, manualFadeIn=true}
-	screenLocked = true
+	setScreenLocked(true)
 	objSetVisible(49, false)
 	objSetVisible(50, false)
 	objSetVisible(51, false)
@@ -23380,7 +23380,7 @@ map209_npc2=||do
 	mapFlagSet(817, false)
 	setMap{mapIndex=209, zLevel=1, dir=0, pos={0x76, 0x18}, vehicle=0, manualFadeIn=true}
 	mapFlagSet(460, false)
-	screenLocked = false
+	setScreenLocked(false)
 	deleteObject(9)
 	objSetVisible(49, true)
 	objSetVisible(50, true)
@@ -23480,7 +23480,7 @@ map221_npc16=||do
 		objSetPos(objIndex, 59, 44)
 	end}
 	deleteObject(32)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=33, cb=|objIndex|do
 		objMoveDiag(objIndex, 3)
 		objMoveDiag(objIndex, 3)
@@ -23517,7 +23517,7 @@ map221_npc16=||do
 		objMoveDiag(objIndex, 1)
 		objMoveDiag(objIndex, 1)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(900, false)
 	return
 end
@@ -23962,7 +23962,7 @@ map226_npc0=||do
 		objSetVisible(17, true)
 		sortObjects()
 		end--for
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 1, 2)
@@ -24714,7 +24714,7 @@ map226_npc0=||do
 	mapFlagSet(801, true)
 	mapFlagSet(802, true)
 	mapFlagSet(83, true)
-	screenLocked = false
+	setScreenLocked(false)
 	objSetSolid(49, true)
 	objSetSolid(50, true)
 	objSetSolid(51, true)
@@ -25050,7 +25050,7 @@ end
 	mapFlagSet(825, true)
 	mapFlagSet(826, true)
 	setMap{mapIndex=219, zLevel=1, dir=2, pos={0x2e, 0x2c}, vehicle=0, manualFadeIn=true}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=19, cb=|objIndex|do
 		objSetPos(objIndex, 41, 51)
 		objSetDir(objIndex, 2)
@@ -25084,7 +25084,7 @@ end
 		objMoveDiag(objIndex, 4)
 		objSetDir(objIndex, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(108, true)
 	mapFlagSet(824, false)
 	mapFlagSet(823, true)
@@ -25101,7 +25101,7 @@ map219_npc0=||do
 	end}
 	MoveToFaceUpAtNPC()
 	dialog"MADUIN: Did I awaken you?"
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 0, 1)
@@ -25164,7 +25164,7 @@ map219_npc0=||do
 	mapFlagSet(830, true)
 	waitForFade()
 	setMap{mapIndex=219, zLevel=1, dir=2, pos={0x1f, 0x0a}, vehicle=0, manualFadeIn=true}
-	screenLocked = false
+	setScreenLocked(false)
 	fadeIn(4)
 	waitForFade()
 	return
@@ -25212,7 +25212,7 @@ map218_npc12=||do
 		changeBackgroundPalette{func=2, color=7, intensity=3, 16, 112}
 		sleep(4/60)
 		end--for
-	screenLocked = true
+	setScreenLocked(true)
 	_0a9fa6()
 	objSetSolid(28, false)
 	objSetSolid(49, false)
@@ -25999,7 +25999,7 @@ map218_npc12=||do
 	mapFlagSet(859, true)
 	shakeScreen(248)
 	objSetVisible(49, true)
-	screenLocked = false
+	setScreenLocked(false)
 	setMap{mapIndex=219, zLevel=1, dir=0, pos={0x2e, 0x2c}, vehicle=0, manualFadeIn=true}
 	objScript{objIndex=18, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 41, 56)
@@ -26013,7 +26013,7 @@ end
 	dialog("MADONNA: Maduin...\nI'm not their friend...\n[CLEAR]\nMADUIN: I understand that!\n[CLEAR]\nMADONNA: Thank you...\nMADUIN: Can you make it back here?\n[CLEAR]\nMADONNA: Sure.", {bottomOfScreen=true})
 	objSetSolid(49, false)
 	objSetSolid(28, false)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objDisableAnimation(objIndex)
@@ -26067,7 +26067,7 @@ end
 	sleep(3/4)
 	objWaitFor(49)
 	setMap{mapIndex=216, zLevel=1, dir=0, pos={0x08, 0x07}, vehicle=0, manualFadeIn=true}
-	screenLocked = false
+	setScreenLocked(false)
 	shakeScreen(253)
 	objSetSolid(17, false)
 	objScript{objIndex=16, cb=|objIndex|do
@@ -26288,7 +26288,7 @@ end
 ::map6_npc1::
 blackjack_book=||do
 	setMap{mapIndex=6, dir=3, pos={0x10, 0x06}, vehicle=0, manualFadeIn=true}
-	screenLocked = true
+	setScreenLocked(true)
 	_0ac5c1()
 	_0ac6ac()
 	objSetVisible(50, false)
@@ -26393,7 +26393,7 @@ blackjack_book=||do
 	objSetSolid(51, true)
 	objSetSolid(52, true)
 	_0acb95()
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(367, true)
 	mapFlagSet(1116, false)
 	deleteObject(17)
@@ -26412,7 +26412,7 @@ map218_touch0=||do
 		objMoveDiag(objIndex, 3)
 		objMove(objIndex, 0, 1)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	playSong(57)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -26474,7 +26474,7 @@ map218_touch0=||do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 4)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(861, false)
 	mapFlagSet(280, true)
 	return
@@ -26582,7 +26582,7 @@ map226_npc6=||do
 	mapFlagSet(460, true)
 	setMap{mapIndex=221, zLevel=1, dir=2, pos={0x21, 0x06}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	mapFlagSet(460, false)
-	screenLocked = true
+	setScreenLocked(true)
 	createObject(4)
 	createObject(2)
 	createObject(5)
@@ -27187,7 +27187,7 @@ _0aab51=||do
 	mapFlagSet(818, false)
 	mapFlagSet(816, true)
 	mapFlagSet(901, true)
-	screenLocked = false
+	setScreenLocked(false)
 	fadeOut()
 	waitForFade()
 	mapFlagSet(84, true)
@@ -27885,7 +27885,7 @@ map237_npc2=||do
 	end}
 	sleep(3/4)
 	dialog"[LOCKE]: Not bad, [CELES]!"
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 3, 5)
@@ -27977,7 +27977,7 @@ map237_npc2=||do
 	charSetParty(6, 7)
 	setMap{mapIndex=234, zLevel=1, dir=0, pos={0x10, 0x1c}, vehicle=0, manualFadeIn=true}
 	playSong(65)
-	screenLocked = true
+	setScreenLocked(true)
 	partySetChars(1, 255, 255, 255)
 	sleep(32/4)
 	objScript{objIndex=16, cb=|objIndex|do
@@ -28321,7 +28321,7 @@ map237_npc2=||do
 	mapFlagSet(836, true)
 	mapFlagSet(1617, false)
 	mapFlagSet(398, true)
-	screenLocked = false
+	setScreenLocked(false)
 	_0acfe6()
 	setUserControl(true)
 	return
@@ -28573,7 +28573,7 @@ map232_touch1=||do
 		end--for
 	sleep(1/4)
 	playSound(186)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		changeLayerPriority(3)
 		objSetSpeed(objIndex, 4)
@@ -28594,7 +28594,7 @@ map232_touch1=||do
 	objWaitFor(49)
 	waitForFade()
 	setMap{mapIndex=231, zLevel=1, dir=0, pos={0x16, 0x16}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
-	screenLocked = false
+	setScreenLocked(false)
 	objSetVisible(49, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
@@ -28998,7 +28998,7 @@ end
 ::_0ab744::
 	fadeOutSong{speed=48}
 	dialog"IMPRESARIO: What!!!?"
-	screenLocked = true
+	setScreenLocked(true)
 	if gameState.mapFlag698 then goto _0ab95f end
 	playSong(68)
 	sleep(13/4)
@@ -29429,7 +29429,7 @@ end
 		objSetDir(objIndex, 2)
 		changeLayerPriority(0)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	dialog"[LOCKE]: We haven't a second to lose!\n[CLEAR]\nIMPRESARIO: Talk to the man in the room to the far right!\nHe'll help you get up there!\n[CLEAR]\n[LOCKE]: It's as good as done!"
 	_0b2e34()
 	objScript{objIndex=50, cb=|objIndex|do
@@ -29551,7 +29551,7 @@ end
 	dialog("[CELES]: On with the show!\nThis is a big scene in which Maria senses that something's happened to Draco!", {bottomOfScreen=true})
 
 ::_0abaa8::
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 11)
@@ -29565,7 +29565,7 @@ end
 	sortObjects()
 	party[6]:setMap(238)
 	objSetScript(1, _0abaca)
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(86, true)
 	mapFlagSet(449, true)
 	mapFlagSet(450, true)
@@ -29911,7 +29911,7 @@ end
 		objSetDir(objIndex, 1)
 		sleep(84/15)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 0, 4)
@@ -29924,7 +29924,7 @@ end
 		objSetSpeed(objIndex, 2)
 	end}
 	sleep(16/4)
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=19, cb=|objIndex|do
 		objMove(objIndex, 2, 5)
 		objSetDir(objIndex, 3)
@@ -30096,7 +30096,7 @@ end
 	objSetSprite(6, 6)
 	change object #6 palette to #0
 	_0acb95()
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(281, false)
 	setMap{mapIndex=0, dir=0, pos={0x2d, 0x9b}, vehicle=0}
 	endScript()
@@ -30132,7 +30132,7 @@ end
 map236_touch0=||do
 	if not gameState.mapFlag87 then return end
 	stopTimer(0)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
 		objMove(objIndex, 0, 1)
@@ -30231,7 +30231,7 @@ map236_touch0=||do
 	setMap{mapIndex=238, zLevel=1, dir=3, pos={0x62, 0x07}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	objSetVisible(49, true)
 	fadeIn()
-	screenLocked = false
+	setScreenLocked(false)
 	sleep(6/4)
 	dialog"[LOCKE]: Well done, [CELES]."
 	setUserControl(true)
@@ -30337,7 +30337,7 @@ map235_npc7=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1/2)
-	screenLocked = true
+	setScreenLocked(true)
 	playSound(186)
 	objScript{objIndex=23, cb=|objIndex|do
 		objAction(objIndex, 45, false)
@@ -30835,7 +30835,7 @@ end
 	mapFlagSet(460, false)
 	charResetStats(9, 9)
 	map8_npc0()
-	screenLocked = false
+	setScreenLocked(false)
 	return
 
 ::map235_npc8::
@@ -31130,7 +31130,7 @@ end
 	deleteObject(9)
 	setMap{mapIndex=217, zLevel=1, dir=2, pos={0x20, 0x0c}, vehicle=0, enableEapEvent=true}
 	shakeScreen(253)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
 		objMove(objIndex, 2, 3)
@@ -31158,7 +31158,7 @@ end
 	fadeOut()
 	objWaitFor(48)
 	updateParty()
-	screenLocked = false
+	setScreenLocked(false)
 	setMap{mapIndex=219, zLevel=1, dir=2, pos={0x22, 0x0a}, vehicle=0}
 	shakeScreen(248)
 	setUserControl(true)
@@ -32430,7 +32430,7 @@ inn__fade_out=||do
 	fadeOutSong{speed=96}
 	_0ac6ac()
 	_0b2e34()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 4)
@@ -32488,7 +32488,7 @@ inn__fade_in=||do
 	sleep(1)
 	_0b2e2b()
 	_0acb95()
-	screenLocked = false
+	setScreenLocked(false)
 	return
 end
 
@@ -33015,7 +33015,7 @@ end
 ::map394_touch13::
 map394_touch13=||do
 	if gameState.mapFlag503 then return end
-	screenLocked = true
+	setScreenLocked(true)
 	playSound(44)
 	_0adc1e()
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -33031,14 +33031,14 @@ map394_touch13=||do
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 5)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	return
 end
 
 ::map394_touch14::
 map394_touch14=||do
 	if gameState.mapFlag504 then return end
-	screenLocked = true
+	setScreenLocked(true)
 	playSound(44)
 	_0adc5e()
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -33053,14 +33053,14 @@ map394_touch14=||do
 		objMove(objIndex, 0, 8)
 		objMove(objIndex, 0, 3)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	return
 end
 
 ::map394_touch15::
 map394_touch15=||do
 	if gameState.mapFlag505 then return end
-	screenLocked = true
+	setScreenLocked(true)
 	playSound(44)
 	_0adcc1()
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -33082,7 +33082,7 @@ map394_touch15=||do
 		objMoveDiag(objIndex, 9)
 		objMoveDiag(objIndex, 9)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	return
 end
 
@@ -33103,7 +33103,7 @@ map394_touch22=||do
 	sleep(1)
 	setMap{mapIndex=358, zLevel=1, dir=2, pos={0x08, 0x07}, vehicle=0, manualFadeIn=true}
 	objSetVisible(49, true)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 8, 0)
 		objAction(objIndex, 22, false)
@@ -33116,7 +33116,7 @@ map394_touch22=||do
 		objAction(objIndex, 9, false)
 		objEnableAnimation(objIndex)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(437, true)
 	return
 end
@@ -33124,7 +33124,7 @@ end
 ::map358_touch1::
 map358_touch1=||do
 	if gameState.mapFlag437 then return end
-	screenLocked = true
+	setScreenLocked(true)
 	playSound(48)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 22, false)
@@ -33150,7 +33150,7 @@ map358_touch1=||do
 	sleep(1/4)
 	_0ad995()
 	objWaitFor(49)
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(0)
 	end}
@@ -33451,7 +33451,7 @@ map394_touch19=||do
 	sortObjects()
 
 ::_0add37::
-	screenLocked = true
+	setScreenLocked(true)
 	updateParty()
 	partySetChars(6, 255, 255, 255)
 	objSetVisible(50, true)
@@ -34616,7 +34616,7 @@ map394_touch19=||do
 	fadeOut()
 	waitForFade()
 	setMap{mapIndex=393, zLevel=1, dir=2, pos={0x43, 0x10}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=49, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 		sleep(10/15)
@@ -34652,7 +34652,7 @@ end
 ::_0ae414::
 	stopTimer(0)
 	stopTimer(2)
-	screenLocked = true
+	setScreenLocked(true)
 	playSound(165)
 	shakeScreen(247)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -34748,7 +34748,7 @@ end
 ::map393_touch5::
 map393_touch5=||do
 	if gameState.mapFlag497 then return end
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objAction(objIndex, 35, true)
 	end}
@@ -34771,7 +34771,7 @@ map393_touch5=||do
 		objMoveDiag(objIndex, 11)
 		objMoveDiag(objIndex, 3)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(497, true)
 	startTimer{duration=180, flags=8, cb=goto _0ae4d4}
 	return
@@ -37206,7 +37206,7 @@ end
 
 ::_0af7dc::
 	playSong(23)
-	screenLocked = true
+	setScreenLocked(true)
 	_0ac6ac()
 	sortObjects()
 	sleep(8/60)
@@ -37381,7 +37381,7 @@ end
 		objAction(objIndex, 33, false)
 		sleep(24/15)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(17, true)
 	mapFlagSet(18, true)
 	fadeOut(5)
@@ -38165,7 +38165,7 @@ end
 	objSetVisible(18, false)
 	mapFlagSet(1047, true)
 	createObject(20)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 		sleep(8/15)
@@ -38178,7 +38178,7 @@ end
 	end}
 	fadeOutSong{speed=255}
 	mapFlagSet(460, false)
-	screenLocked = true
+	setScreenLocked(true)
 	mapFlagSet(1052, true)
 	createObject(25)
 	objSetVisible(20, true)
@@ -38493,7 +38493,7 @@ _0affe8=||do
 end
 
 ::_0afff0::
-	screenLocked = false
+	setScreenLocked(false)
 	fadeOut()
 	_0afd9e()
 	createObject(4)
@@ -38616,7 +38616,7 @@ map109_npc4=||do
 		sleep(8/15)
 	end}
 	fadeIn(8)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		sleep(16/15)
@@ -39908,7 +39908,7 @@ end
 		objMoveDiag(objIndex, 1)
 	end}
 	objWaitFor(49)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 2, 8)
@@ -39926,7 +39926,7 @@ end
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 6)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 1)
@@ -40054,13 +40054,13 @@ map9_npc2=||do
 	objRemoveStatus(14, 0x4004)
 	objIncHP(14, math.huge)
 	objIncMP(14, math.huge)
-	screenLocked = true
+	setScreenLocked(true)
 	objSetVisible(13, false)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 2, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	dialog("Fleeing the Empire's troops,\nBanon, [EDGAR] and [TERRA] ride the rapids toward Narshe.\nBut the going won't be easy...", {hideBG=true})
 	sleep(1/2)
 	createObject(0)
@@ -40167,7 +40167,7 @@ map9_npc1=||do
 	objSetVisible(21, false)
 	_0aadc9()
 	_0aadd5()
-	screenLocked = true
+	setScreenLocked(true)
 	objSetVisible(13, false)
 	charSetParty(13, 0)
 	deleteObject(13)
@@ -40176,7 +40176,7 @@ map9_npc1=||do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 1, 3)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	dialog("What dire fate has befallen [SABIN], who fell from the raft after the fight with Ultros?...", {hideBG=true})
 	fadeOutSong{speed=128}
 	sleep(2)
@@ -40992,7 +40992,7 @@ end
 ::map117_npc12::
 map117_touch3=||do
 	if gameState.mapFlag43 then return end
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objAction(objIndex, 31, false)
 		sleep(6/15)
@@ -41147,7 +41147,7 @@ map117_touch3=||do
 		objMoveDiag(objIndex, 11)
 		objMove(objIndex, 0, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(1029, true)
 	createObject(21)
 	objSetVisible(21, true)
@@ -41162,7 +41162,7 @@ end
 ::map117_touch4::
 map117_touch4=||do
 	if gameState.mapFlag44 then return end
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
 		sleep(6/15)
@@ -41284,7 +41284,7 @@ map117_touch4=||do
 		objMove(objIndex, 3, 3)
 		objSetDir(objIndex, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	dialog"That's inhuman!"
 	mapFlagSet(1030, false)
 	deleteObject(22)
@@ -41470,7 +41470,7 @@ map117_npc7=||do
 	objSetVisible(23, false)
 	mapFlagSet(341, true)
 	sleep(1/2)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMoveDiag(objIndex, 2)
@@ -41521,7 +41521,7 @@ map117_npc7=||do
 		objMoveDiag(objIndex, 0)
 		objMoveDiag(objIndex, 0)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	sleep(6/4)
 	disableFixedColorMath()
 	mapFlagSet(505, true)
@@ -41552,7 +41552,7 @@ map124_touch0=||do
 	end}
 	dialog("[CYAN]: Elayne!\n[PAUSE]Elayne! Wake up!", {bottomOfScreen=true})
 	sleep(2)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=2, cb=|objIndex|do
 		objAction(objIndex, 34, true)
 	end}
@@ -41637,7 +41637,7 @@ map124_touch0=||do
 		objMove(objIndex, 1, 3)
 		objMove(objIndex, 0, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(1298, true)
 	mapFlagSet(1297, false)
 	mapFlagSet(1291, false)
@@ -41661,7 +41661,7 @@ map124_touch0=||do
 	mapFlagSet(1069, true)
 	setMap{mapIndex=119, dir=1, pos={0x08, 0x19}, vehicle=0, manualFadeIn=true}
 	fadeIn(8)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=5, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 8, 33)
 	end}
@@ -41719,7 +41719,7 @@ map124_touch0=||do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 4)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(51, true)
 	setUserControl(true)
 	_0b13ff()
@@ -42424,7 +42424,7 @@ _0b16f8=||do
 	objSetSolid(5, true)
 	objSetVehicle(5, 2, true)
 	dialog("[CYAN]: Sir [SABIN]!!\nIt is I who is in your debt!", {dontWait=true})
-	screenLocked = true
+	setScreenLocked(true)
 	for i=1,8 do
 		objScript{objIndex=2, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 4)
@@ -42435,7 +42435,7 @@ _0b16f8=||do
 		end}
 		playSound(120)
 		end--for
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(1074, true)
 	createObject(25)
 	objSetVisible(25, true)
@@ -42835,7 +42835,7 @@ end
 ::map119_touch56::
 map119_touch56=||do
 	if gameState.mapFlag55 then return end
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 1)
@@ -42935,7 +42935,7 @@ map119_touch56=||do
 	end}
 
 ::_0b1ad5::
-	screenLocked = false
+	setScreenLocked(false)
 	objSetSolid(2, false)
 	objScript{objIndex=2, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
@@ -42957,11 +42957,11 @@ _0b1ae6=||do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 0, 3)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 6)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(460, false)
 	gameState.battleFlag75 = nil
 	updateParty()
@@ -42974,7 +42974,7 @@ end
 map8_npc0=||do
 	setMap{mapIndex=8, dir=2, pos={0x6d, 0x2c}, vehicle=0, manualFadeIn=true}
 	spcInterrupt 8522369
-	screenLocked = true
+	setScreenLocked(true)
 	_0b39ac()
 	mapFlagSet(1112, true)
 	createObject(16)
@@ -43069,7 +43069,7 @@ map8_npc0=||do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 2, 3)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	playSound(141)
 	objScript{objIndex=6, block=true, cb=|objIndex|do
 		objAction(objIndex, 20, false)
@@ -43082,7 +43082,7 @@ map8_npc0=||do
 		objMove(objIndex, 3, 3)
 		objMove(objIndex, 2, 4)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 3, 1)
@@ -43448,7 +43448,7 @@ map8_npc0=||do
 	mapFlagSet(1112, false)
 	deleteObject(16)
 	sleep(1)
-	screenLocked = false
+	setScreenLocked(false)
 	setMap{mapIndex=7, dir=0, pos={0x0c, 0x0a}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	mapFlagSet(582, true)
 	playSong(16)
@@ -43825,7 +43825,7 @@ map7_npc1=||do
 	end}
 
 ::_0b2041::
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMoveDiag(objIndex, 3)
@@ -44292,7 +44292,7 @@ end
 	objWaitFor(48)
 	fadeOutSong{speed=64}
 	mapFlagSet(1113, false)
-	screenLocked = false
+	setScreenLocked(false)
 	_0acb95()
 	sleep(6/4)
 	playSong(27)
@@ -45026,7 +45026,7 @@ end
 	_0b2e34()
 	_0ac6ac()
 	partySetChars(9, 255, 255, 255)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=50, cb=|objIndex|do
 		objSetPos(objIndex, 13, 4)
 		objSetDir(objIndex, 2)
@@ -45061,7 +45061,7 @@ end
 	_0acb95()
 	setUserControl(false)
 	_0b2e2b()
-	screenLocked = false
+	setScreenLocked(false)
 	partySetChars(0, 9, 255, 255)
 	if not gameState.mapFlag374 then goto _0b2948 end
 
@@ -45074,7 +45074,7 @@ end
 	objSetVisible(16, true)
 	_0b2e34()
 	_0ac6ac()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 14, 6)
 		objSetDir(objIndex, 3)
@@ -45111,7 +45111,7 @@ end
 	_0acb95()
 	setUserControl(false)
 	_0b2e2b()
-	screenLocked = false
+	setScreenLocked(false)
 
 ::_0b2948::
 	fadeInSong{song=50, speed=32}
@@ -46286,7 +46286,7 @@ map391_touch0=||do
 	partySetChars(0, 255, 255, 255)
 	_0ac6ac()
 	_0b2e34()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=0, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
 	end}
@@ -46327,7 +46327,7 @@ map391_touch0=||do
 	_0b3f9a()
 	spcInterrupt 13120129
 	sleep(6/4)
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=0, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 0, 5)
@@ -46366,7 +46366,7 @@ map391_touch0=||do
 		changeLayerPriority(2)
 	end}
 	sleep(3/4)
-	screenLocked = true
+	setScreenLocked(true)
 	sleep(1)
 	spcInterrupt 129
 	playSound(205)
@@ -46614,7 +46614,7 @@ map391_touch0=||do
 	end}
 	sleep(5/4)
 	_0b2e2b()
-	screenLocked = false
+	setScreenLocked(false)
 	_0acb95()
 	setUserControl(false)
 	mapFlagSet(1134, false)
@@ -46940,7 +46940,7 @@ end
 	playSound(243)
 	waitforSound()
 	sleep(10/4)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
 		objMove(objIndex, 0, 6)
@@ -47196,7 +47196,7 @@ end
 	_0b38ac()
 	fadeOut()
 	waitForFade()
-	screenLocked = false
+	setScreenLocked(false)
 	playSong(31)
 	mapFlagSet(460, true)
 	mapFlagSet(1278, false)
@@ -47261,7 +47261,7 @@ end
 ::_0b3ff1::
 	setMap{mapIndex=6, dir=3, pos={0x14, 0x06}, vehicle=0, manualFadeIn=true}
 	mapFlagSet(582, true)
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 3, 5)
@@ -49023,7 +49023,7 @@ end
 map208_npc4=||do
 	if not gameState.mapFlag432 then return end
 	if gameState.mapFlag595 then goto _0b4cd7 end
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
 		objMove(objIndex, 0, 2)
@@ -49042,7 +49042,7 @@ map208_npc4=||do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 2, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	sleep(3/4)
 	_0ac6ac()
 	partySetChars(255, 255, 255, 255)
@@ -49262,7 +49262,7 @@ end
 		objSetDir(objIndex, 0)
 	end}
 	objSetSolid(49, true)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 11)
@@ -49273,7 +49273,7 @@ end
 		objMoveDiag(objIndex, 7)
 		objMove(objIndex, 2, 1)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(496, true)
 	return
 
@@ -52191,7 +52191,7 @@ end
 		sleep(8/15)
 	end}
 	_0b637c()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 0, 2)
@@ -52465,7 +52465,7 @@ end
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 2, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	_0acb95()
 	_0b6288()
 	return
@@ -53657,7 +53657,7 @@ end
 	end}
 	sleep(1/2)
 	playSound(186)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 2, 2)
@@ -53693,7 +53693,7 @@ end
 	waitForFade()
 	objWaitFor(49)
 	sleep(3/4)
-	screenLocked = false
+	setScreenLocked(false)
 	_0b6a09()
 	return
 
@@ -54316,7 +54316,7 @@ map405_npc3=||do
 		end}
 		end--for
 	dialog("[STRAGO]: I have to tell Gungho he is avenged!", {bottomOfScreen=true})
-	screenLocked = true
+	setScreenLocked(true)
 	objSetSolid(49, false)
 	objSetSolid(20, false)
 	objScript{objIndex=49, cb=|objIndex|do
@@ -54338,7 +54338,7 @@ map405_npc3=||do
 	waitForSPC{port=3}
 	objSetSolid(49, true)
 	objSetSolid(20, true)
-	screenLocked = false
+	setScreenLocked(false)
 	setMap{mapIndex=1, dir=0, pos={0xfb, 0xe7}, vehicle=1}
 	airship:setPos(250, 231)
 	setMap{mapIndex=349, setParentMap=true, zLevel=1, dir=0, pos={0x3f, 0x0c}, vehicle=0, manualFadeIn=true}
@@ -55080,7 +55080,7 @@ map344_touch2=||do
 	setMap{mapIndex=349, dir=0, pos={0x27, 0x0a}, vehicle=0}
 	mapFlagSet(1526, true)
 	createObject(31)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=30, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 2)
@@ -55201,7 +55201,7 @@ map344_touch2=||do
 	mapFlagSet(1527, false)
 	objSetSolid(23, true)
 	objSetSolid(24, true)
-	screenLocked = false
+	setScreenLocked(false)
 	vars[7] = 0
 	mapFlagSet(1374, true)
 	setMap{mapIndex=344, dir=2, pos={0x1d, 0x0f}, vehicle=0}
@@ -55397,7 +55397,7 @@ end
 	if not gameState.mapFlag495 then goto _0b796c end
 	colosseumBattle()
 	if not gameState.mapFlag415 or gameState.mapFlag755 or not gameState.mapFlag699 then goto _0b7972 end
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 1)
@@ -55465,7 +55465,7 @@ end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	return
 
 ::_0b796c::
@@ -55583,14 +55583,14 @@ map353_touch3=||do
 		sleep(4/15)
 		objAction(objIndex, 10, false)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 4)
 		sleep(8/15)
 		objMove(objIndex, 0, 4)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=21, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 2)
@@ -55693,7 +55693,7 @@ map353_touch3=||do
 	fadeOutSong{speed=64}
 	waitForSPC{port=3}
 	playSong(0)
-	screenLocked = true
+	setScreenLocked(true)
 	objSetVisible(49, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
@@ -55740,7 +55740,7 @@ map353_touch3=||do
 	fadeIn(4)
 	pixelateScreen(13)
 	sleep(2)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=42, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 3)
@@ -56017,7 +56017,7 @@ end
 	for i=1,2 do _0ac7fe() end
 	sleep(1/2)
 	dialog"Let's rest here for a moment."
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(409, true)
 	mapFlagSet(496, true)
 	return
@@ -56890,7 +56890,7 @@ map276_npc0=||do
 	waitForDialogWindow()
 	waitForFade()
 	setMap{mapIndex=276, dir=0, pos={0x25, 0x11}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 37, 9)
 	end}
@@ -56946,7 +56946,7 @@ end
 	partySetChars(2, 255, 255, 255)
 	sortObjects()
 	_0b2e34()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=2, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 8)
@@ -57234,7 +57234,7 @@ end
 	fadeOut(2)
 	waitForFade()
 	mapFlagSet(1527, false)
-	screenLocked = false
+	setScreenLocked(false)
 	objSetSolid(49, true)
 	_0b84ff()
 	_0b854f()
@@ -59330,7 +59330,7 @@ end
 	fadeOut(5)
 	waitForFade()
 	setMap{mapIndex=320, dir=2, pos={0x06, 0x0a}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 6, 4)
 	end}
@@ -59380,7 +59380,7 @@ end
 	sortObjects()
 	mapFlagSet(1527, false)
 	setUserControl(true)
-	screenLocked = false
+	setScreenLocked(false)
 	sleep(3/4)
 	mapFlagSet(1348, true)
 	changeMapPalette(14, 4)
@@ -59507,7 +59507,7 @@ end
 map319_touch0=||do
 	playSound(169)
 	setMapLayer{layer=1, x=13, y=25, w=4, h=1, data={248, 249, 250, 251}, refresh=true}
-	screenLocked = true
+	setScreenLocked(true)
 	sleep(1/2)
 	mapFlagSet(391, false)
 	playSound(186)
@@ -59524,7 +59524,7 @@ map319_touch0=||do
 	objRemoveStatus(51, 0xfff7)
 	sleep(2)
 	objSetVehicle(49, 0, nil)
-	screenLocked = false
+	setScreenLocked(false)
 	setMap{mapIndex=126, dir=2, pos={0x08, 0x08}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 40, false)
@@ -60019,7 +60019,7 @@ map126_touch2=||do
 		objMove(objIndex, 0, 1)
 	end}
 	dialog("You must be Wrexsoul!\n[PAUSE]We want [CYAN] back!!", {bottomOfScreen=true})
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 2)
@@ -60037,7 +60037,7 @@ map126_touch2=||do
 	_0ac6ac()
 	_0b2e34()
 	partySetChars(2, 255, 255, 255)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
 	end}
@@ -60349,7 +60349,7 @@ map126_touch2=||do
 	pixelateScreen(8)
 	fadeOut(4)
 	waitForFade()
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(1350, false)
 	mapFlagSet(1315, false)
 	sleep(5/4)
@@ -60365,7 +60365,7 @@ map126_touch2=||do
 	end}
 	sleep(2)
 	pixelateScreen(8)
-	screenLocked = true
+	setScreenLocked(true)
 	_0ac6ac()
 	partySetChars(2, 255, 255, 255)
 	sortObjects()
@@ -60440,7 +60440,7 @@ map126_touch2=||do
 	_0b2e2b()
 	mapFlagSet(460, false)
 	unlockAllSwdTechs()
-	screenLocked = false
+	setScreenLocked(false)
 	_0acb95()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -60511,7 +60511,7 @@ end
 	deleteObject(5)
 	setMap{mapIndex=120, dir=0, pos={0x21, 0x2a}, vehicle=0, enableEapEvent=true}
 	objSetVisible(49, false)
-	screenLocked = true
+	setScreenLocked(true)
 	sleep(2)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -61187,7 +61187,7 @@ end
 		objMove(objIndex, 2, 7)
 	end}
 	_0b6a37()
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	return
 
@@ -61654,7 +61654,7 @@ end
 	fadeIn()
 	sleep(12/4)
 	dialog"DOMA SENTRY: Sir [CYAN]!"
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=2, cb=|objIndex|do
 		sleep(4/15)
 		objSetDir(objIndex, 2)
@@ -61890,7 +61890,7 @@ end
 		sleep(3/15)
 		objSetDir(objIndex, 0)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	return
 
@@ -61949,7 +61949,7 @@ map123_touch0=||do
 		objAction(objIndex, 31, false)
 	end}
 	sleep(3/4)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=2, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 0, 4)
@@ -62047,7 +62047,7 @@ map123_touch0=||do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	return
 end
@@ -62606,7 +62606,7 @@ end
 ::map140_touch1::
 map140_touch1=||do
 	if gameState.mapFlag56 then return end
-	screenLocked = true
+	setScreenLocked(true)
 	_0ac6ac()
 	objScript{objIndex=2, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -62683,7 +62683,7 @@ map140_touch1=||do
 	_0b2e2b()
 	_0acb95()
 	setUserControl(false)
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
@@ -62794,7 +62794,7 @@ map140_touch2=||do
 	mapFlagSet(1063, false)
 	waitForFade()
 	setMap{mapIndex=145, dir=0, pos={0x1a, 0x0b}, vehicle=0}
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=5, cb=|objIndex|do
 		objScrollTo(objIndex)
 	end}
@@ -63924,7 +63924,7 @@ end
 		objSetDir(objIndex, 3)
 	end}
 	sleep(3/4)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 2)
@@ -63954,7 +63954,7 @@ end
 	end}
 	objSetSolid(18, true)
 	mapFlagSet(1527, false)
-	screenLocked = false
+	setScreenLocked(false)
 	if not gameState.mapFlag295 then goto _0bb140 end
 	return
 
@@ -65267,7 +65267,7 @@ map141_touch7=||do
 	setMap{mapIndex=153, dir=0, pos={0x08, 0x09}, vehicle=0, manualFadeIn=true}
 	_0ac6ac()
 	_0b2e34()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=2, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 3, 1)
@@ -65863,7 +65863,7 @@ map141_touch7=||do
 	sleep(5/4)
 	fadeOut(2)
 	waitForFade()
-	screenLocked = false
+	setScreenLocked(false)
 	sleep(1)
 	gameState.battleFlag75 = nil
 	mapFlagSet(460, false)
@@ -66065,7 +66065,7 @@ end
 
 ::_0bbfa5::
 	mapFlagSet(60, true)
-	screenLocked = true
+	setScreenLocked(true)
 	_0ac6ac()
 	objScript{objIndex=3, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -66105,7 +66105,7 @@ end
 		objSetDir(objIndex, 2)
 	end}
 	setUserControl(true)
-	screenLocked = false
+	setScreenLocked(false)
 	return
 
 ::_0bbfe9::
@@ -66201,7 +66201,7 @@ end
 	scrollBackgroundLayer{layer=2, 1sCompliment=true, hscroll=0, vscroll=0}
 	scrollBackgroundLayer{layer=3, 1sCompliment=true, hscroll=0, vscroll=0}
 	sleep(6/4)
-	screenLocked = true
+	setScreenLocked(true)
 	scrollBackgroundLayer{layer=1, 1sCompliment=true, hscroll=0, vscroll=-6}
 	scrollBackgroundLayer{layer=2, 1sCompliment=true, hscroll=0, vscroll=4}
 	scrollBackgroundLayer{layer=3, 1sCompliment=true, hscroll=0, vscroll=4}
@@ -66222,7 +66222,7 @@ end
 	scrollBackgroundLayer{layer=2, 1sCompliment=true, hscroll=0, vscroll=0}
 	scrollBackgroundLayer{layer=3, 1sCompliment=true, hscroll=0, vscroll=0}
 	objWaitFor(49)
-	screenLocked = false
+	setScreenLocked(false)
 	fadeOutSong{speed=15}
 	waitForSPC{port=3}
 	sleep(6/4)
@@ -66241,7 +66241,7 @@ end
 	sleep(10/4)
 	fadeIn(1)
 	waitForFade()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objAction(objIndex, 40, false)
@@ -66437,7 +66437,7 @@ end
 	sortObjects()
 	mapFlagSet(460, false)
 	mapFlagSet(63, true)
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	mapFlagSet(1292, false)
 	return
@@ -66916,7 +66916,7 @@ map167_touch3=||do
 	_0ac6ac()
 	partySetChars(5, 2, 11, 255)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	_0b2e34()
 	objScript{objIndex=5, cb=|objIndex|do
 		objSetDir(objIndex, 3)
@@ -67082,7 +67082,7 @@ map167_touch3=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(379, true)
 	setUserControl(true)
 	return
@@ -67132,7 +67132,7 @@ end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(379, true)
 	setUserControl(true)
 	return
@@ -67164,7 +67164,7 @@ map167_touch4=||do
 	objWaitFor(5)
 	objWaitFor(2)
 	objWaitFor(11)
-	screenLocked = true
+	setScreenLocked(true)
 	sleep(1/2)
 	createObject(18)
 	sortObjects()
@@ -67336,7 +67336,7 @@ map167_touch4=||do
 	map167_touch5()
 	sleep(1/2)
 	_0ac6ac()
-	screenLocked = true
+	setScreenLocked(true)
 	_0b2e34()
 	objScript{objIndex=2, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -67515,7 +67515,7 @@ map167_touch4=||do
 		objSetPos(objIndex, 1, 5)
 		objEnableAnimation(objIndex)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	_0b6a37()
 	_0b2e2b()
 	_0acb95()
@@ -67536,7 +67536,7 @@ map168_touch0=||do
 end
 
 ::_0bc866::
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 22, false)
 		objDisableAnimation(objIndex)
@@ -67545,7 +67545,7 @@ end
 		objMove(objIndex, 2, 8)
 		objEnableAnimation(objIndex)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(443, false)
 	if not gameState.mapFlag295 then goto _0a8ae3 end
 	return
@@ -67948,7 +67948,7 @@ end
 	objSetVisible(1, false)
 	sortObjects()
 	_0ad00f()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=21, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objDisableAnimation(objIndex)
@@ -67986,7 +67986,7 @@ end
 	objSetVisible(0, true)
 	objSetVisible(1, true)
 	sortObjects()
-	screenLocked = false
+	setScreenLocked(false)
 	fadeOutSong{speed=21}
 	waitForSPC{port=3}
 	deleteObject(3)
@@ -68146,7 +68146,7 @@ end
 	sortObjects()
 	changeBackgroundPalette{func=3, color=6, intensity=3}
 	_0b6a77()
-	screenLocked = true
+	setScreenLocked(true)
 	sleep(2)
 	mapFlagSet(1346, true)
 	createObject(16)
@@ -68230,13 +68230,13 @@ end
 	sleep(2)
 	fadeIn(8)
 	waitForFade()
-	screenLocked = false
+	setScreenLocked(false)
 	return
 
 ::map332_npc17::
 map332_npc17=||do
 	playSong(5)
-	screenLocked = true
+	setScreenLocked(true)
 	dialog"LEO: You all right?"
 	sleep(1/2)
 	if gameState.mapFlag433 then goto _0bcf1c end
@@ -68662,7 +68662,7 @@ end
 	mapFlagSet(1299, false)
 	mapFlagSet(1346, true)
 	mapFlagSet(1381, true)
-	screenLocked = false
+	setScreenLocked(false)
 	sleep(1)
 	playSong(58)
 	sleep(1/2)
@@ -68797,7 +68797,7 @@ map332_npc13=||do
 		objSetDir(objIndex, 1)
 	end}
 	dialog("[LOCKE]: Come on.", {bottomOfScreen=true})
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 2)
@@ -68863,7 +68863,7 @@ map332_npc13=||do
 	objIncHP(3, math.huge)
 	objIncMP(3, math.huge)
 	_0acfbd()
-	screenLocked = false
+	setScreenLocked(false)
 	objSetSolid(29, true)
 	objSetSolid(21, true)
 	objSetSolid(22, true)
@@ -69748,7 +69748,7 @@ map349_npc0=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(3/4)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objDisableAnimation(objIndex)
@@ -70040,7 +70040,7 @@ map349_npc0=||do
 	mapFlagSet(1302, false)
 	mapFlagSet(1379, true)
 	mapFlagSet(1283, false)
-	screenLocked = false
+	setScreenLocked(false)
 	_0acb95()
 	setUserControl(false)
 	_0b2e2b()
@@ -70098,7 +70098,7 @@ end
 	objSetVisible(18, true)
 	_0b2e34()
 	objSetSolid(18, false)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=1, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 4)
@@ -70323,7 +70323,7 @@ end
 	deleteObject(3)
 	sortObjects()
 	mapFlagSet(755, false)
-	screenLocked = false
+	setScreenLocked(false)
 	_0b2e2b()
 	objSetSolid(18, true)
 	mapFlagSet(1304, false)
@@ -70361,7 +70361,7 @@ map343_npc4=||do
 	end}
 	dialog"[STRAGO]: [RELM]'s inside that house!"
 	sleep(5/4)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 0)
@@ -70499,7 +70499,7 @@ map343_npc4=||do
 	objSetSolid(36, false)
 	sleep(1/4)
 	playSound(23)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 5)
@@ -70701,7 +70701,7 @@ map343_npc4=||do
 	dialog"Flames be GONE!!! [SLEEP 2][KEYPRESS][END]"
 	sleep(1/4)
 	playSound(23)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 4)
@@ -70933,7 +70933,7 @@ map343_npc4=||do
 	dialog"Flames be GONE!!! [SLEEP 2][KEYPRESS][END]"
 	sleep(1/4)
 	playSound(23)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 0)
@@ -71066,7 +71066,7 @@ map343_npc4=||do
 	dialog"Flames be GONE!!! [SLEEP 2][KEYPRESS][END]"
 	sleep(1/4)
 	playSound(23)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=28, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 0, 5)
@@ -71192,7 +71192,7 @@ map343_npc4=||do
 	dialog"Flames be GONE!!! [SLEEP 2][KEYPRESS][END]"
 	sleep(1/4)
 	playSound(23)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=28, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 0, 5)
@@ -71481,7 +71481,7 @@ map343_npc4=||do
 		objMove(objIndex, 0, 1)
 	end}
 	fadeOut()
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(1289, false)
 	mapFlagSet(1286, false)
 	mapFlagSet(1304, true)
@@ -71819,7 +71819,7 @@ map351_touch2=||do
 		sleep(1/15)
 		objSetDir(objIndex, 2)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=7, block=true, cb=|objIndex|do
 		objJumpHigh(objIndex)
 		objMove(objIndex, 1, 2)
@@ -72270,7 +72270,7 @@ map351_touch2=||do
 	mapFlagSet(1286, false)
 	mapFlagSet(1302, true)
 	mapFlagSet(1290, true)
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 51, 34)
 	end}
@@ -72289,7 +72289,7 @@ map351_touch2=||do
 	_0ac6ac()
 	partySetChars(0, 1, 7, 255)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 65, 13)
 		objSetDir(objIndex, 2)
@@ -72651,7 +72651,7 @@ map351_touch2=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	objWaitFor(22)
 	objWaitFor(23)
@@ -72675,7 +72675,7 @@ map349_touch0=||do
 	sleep(2)
 	fadeIn(4)
 	waitForFade()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
 	end}
@@ -72950,7 +72950,7 @@ map349_touch0=||do
 	objSetSolid(40, true)
 	objSetSolid(41, true)
 	_0b2e2b()
-	screenLocked = false
+	setScreenLocked(false)
 	playSong(8)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -73019,7 +73019,7 @@ map375_touch3=||do
 	refreshMapLayerChanges()
 	_0b6a83()
 	setMap{mapIndex=375, dir=2, pos={0x27, 0x33}, vehicle=0, manualFadeIn=true}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 39, 43)
 	end}
@@ -73052,7 +73052,7 @@ map375_touch5=||do
 	refreshMapLayerChanges()
 	_0b6a83()
 	setMap{mapIndex=375, dir=2, pos={0x2c, 0x31}, vehicle=0, manualFadeIn=true}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 44, 41)
 	end}
@@ -73161,7 +73161,7 @@ map371_touch0=||do
 		objSetSpeed(objIndex, 4)
 		objMove(objIndex, 2, 8)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	_0ac6ac()
 	shakeScreen(251)
 	playSound(187)
@@ -73351,7 +73351,7 @@ map371_touch0=||do
 	post_battle()
 	mapFlagSet(1313, false)
 	setMap{mapIndex=371, dir=2, pos={0x10, 0x16}, vehicle=0, manualFadeIn=true}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(460, false)
 	_0ac6ac()
 	partySetChars(7, 0, 1, 8)
@@ -73456,7 +73456,7 @@ map371_touch1=||do
 		objMove(objIndex, 0, 1)
 	end}
 	_0ac6ac()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=7, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 1)
@@ -73647,7 +73647,7 @@ map371_touch1=||do
 	mapFlagSet(150, true)
 	mapFlagSet(151, true)
 	mapFlagSet(1313, false)
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 1)
@@ -73701,7 +73701,7 @@ map375_touch6=||do
 	mapFlagSet(380, false)
 	mapFlagSet(381, false)
 	mapFlagSet(388, false)
-	screenLocked = true
+	setScreenLocked(true)
 	fadeOutSong{speed=80}
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
@@ -74817,14 +74817,14 @@ map375_touch6=||do
 	mapFlagSet(1311, true)
 	mapFlagSet(1307, false)
 	mapFlagSet(1527, false)
-	screenLocked = false
+	setScreenLocked(false)
 	setMap{mapIndex=341, dir=0, pos={0x18, 0x1b}, vehicle=0, manualFadeIn=true}
 	playSong(42)
 	_0ac6ac()
 	partySetChars(0, 1, 7, 8)
 	sortObjects()
 	_0b2e34()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 2)
@@ -75959,7 +75959,7 @@ map375_touch6=||do
 	waitForFade()
 	sortObjects()
 	sleep(3/4)
-	screenLocked = false
+	setScreenLocked(false)
 	_0b2e2b()
 	charSetParty(1, 0)
 	charSetParty(0, 0)
@@ -75983,7 +75983,7 @@ map375_touch6=||do
 	_0acfbd()
 	updateParty()
 	setMap{mapIndex=341, dir=2, pos={0x16, 0x16}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 22, 22)
 		objAction(objIndex, 40, false)
@@ -76085,7 +76085,7 @@ map341_npc17=||do
 		objAction(objIndex, 40, false)
 	end}
 	fadeIn()
-	screenLocked = true
+	setScreenLocked(true)
 	waitForFade()
 	sleep(1)
 	objScript{objIndex=33, block=true, cb=|objIndex|do
@@ -76205,7 +76205,7 @@ map341_npc17=||do
 		objSetDir(objIndex, 2)
 	end}
 	shakeScreen(252)
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(155, true)
 	sleep(6/4)
 	_0b3f08()
@@ -76868,7 +76868,7 @@ map341_npc17=||do
 	mapFlagSet(1593, false)
 	mapFlagSet(1594, false)
 	mapFlagSet(1592, false)
-	screenLocked = false
+	setScreenLocked(false)
 	createObject(1)
 	createObject(0)
 	sortObjects()
@@ -76925,7 +76925,7 @@ map341_npc17=||do
 	end}
 	fadeIn(4)
 	waitForFade()
-	screenLocked = true
+	setScreenLocked(true)
 	sleep(2)
 	dialog("[TERRA]: General Leo...", {bottomOfScreen=true})
 	mapFlagSet(156, true)
@@ -76942,7 +76942,7 @@ map341_npc17=||do
 		objAction(objIndex, 33, false)
 	end}
 	sleep(6/4)
-	screenLocked = false
+	setScreenLocked(false)
 	dialog("[TERRA]: People only seem to want power. Do they really want to be like me?", {bottomOfScreen=true})
 	sleep(2)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -77113,7 +77113,7 @@ map341_npc17=||do
 	fadeOut()
 	sleep(2/60)
 	setMap{mapIndex=340, zLevel=1, dir=2, pos={0x16, 0x1c}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
-	screenLocked = true
+	setScreenLocked(true)
 	mapFlagSet(460, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 2)
@@ -77529,7 +77529,7 @@ map341_npc17=||do
 		objMove(objIndex, 3, 8)
 	end}
 	_0b2e2b()
-	screenLocked = false
+	setScreenLocked(false)
 	fadeOut(4)
 	objWaitFor(22)
 	waitForFade()
@@ -78208,7 +78208,7 @@ map127_touch0=||do
 	sleep(1/2)
 	dialog("Put 'em up!", {bottomOfScreen=true})
 	sleep(1)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=5, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 1, 3)
@@ -78618,7 +78618,7 @@ map127_touch0=||do
 	_0acb95()
 	setUserControl(false)
 	_0b2e2b()
-	screenLocked = false
+	setScreenLocked(false)
 	objSetVisible(16, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -78687,7 +78687,7 @@ end
 		objAction(objIndex, 28, false)
 		changeLayerPriority(2)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=19, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 8)
@@ -78736,7 +78736,7 @@ end
 	if gameState.mapFlag116 then return end
 	mapFlagSet(1711, true)
 	mapFlagSet(1714, false)
-	screenLocked = false
+	setScreenLocked(false)
 	return
 
 ::map334_touch6::
@@ -79133,7 +79133,7 @@ map412_touch0=||do
 		objMove(objIndex, 2, 2)
 	end}
 	setMap{mapIndex=411, dir=2, pos={0x6d, 0x2a}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)
 		objMove(objIndex, 0, 8)
@@ -79152,7 +79152,7 @@ map412_touch0=||do
 		changeLayerPriority(0)
 	end}
 	playSound(181)
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	return
 end
@@ -79431,7 +79431,7 @@ map337_npc2=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objEnableAnimation(objIndex)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 8)
@@ -79442,7 +79442,7 @@ map337_npc2=||do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 8)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	_0b2e2b()
 	mapFlagSet(99, true)
 	setUserControl(true)
@@ -79487,7 +79487,7 @@ map337_npc3=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objEnableAnimation(objIndex)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 8)
@@ -79498,7 +79498,7 @@ map337_npc3=||do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 8)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	_0b2e2b()
 	mapFlagSet(100, true)
 	setUserControl(true)
@@ -80177,7 +80177,7 @@ map407_touch1=||do
 	end}
 	sleep(1/2)
 	dialog"What the...?"
-	screenLocked = true
+	setScreenLocked(true)
 	sleep(1/2)
 	fadeOutSong{speed=240}
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -80513,7 +80513,7 @@ map407_touch1=||do
 	fadeIn(8)
 	waitForFade()
 	sleep(1)
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
 		objMove(objIndex, 0, 2)
@@ -80803,7 +80803,7 @@ map407_touch1=||do
 	setMap{mapIndex=407, dir=0, pos={0x10, 0x1e}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	shakeScreen(244)
 	objSetVisible(49, true)
-	screenLocked = false
+	setScreenLocked(false)
 	sleep(1)
 	fadeIn(4)
 	waitForFade()
@@ -81124,7 +81124,7 @@ map318_start=||do
 end
 
 ::_0c2090::
-	screenLocked = true
+	setScreenLocked(true)
 	party[1]:setMap(318)
 	party[2]:setMap(318)
 	setActiveParty(2)
@@ -81177,7 +81177,7 @@ end
 	sortObjects()
 	updateParty()
 	sleep(1/2)
-	screenLocked = false
+	setScreenLocked(false)
 	dialog("Split up into 2 parties.\nUse the Y Button to switch between groups.", {hideBG=true,bottomOfScreen=true})
 	mapFlagSet(462, true)
 	setUserControl(true)
@@ -81186,7 +81186,7 @@ end
 ::map318_touch0::
 map318_touch0=||do
 	if not gameState.mapFlag435 or not gameState.mapFlag436 then return end
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objJump(objIndex)
@@ -81244,7 +81244,7 @@ map318_touch0=||do
 	mapFlagSet(679, false)
 	fadeIn()
 	waitForFade()
-	screenLocked = false
+	setScreenLocked(false)
 	return
 end
 
@@ -82146,7 +82146,7 @@ map315_touch16=||do
 	refreshMapLayerChanges()
 	_0cd994()
 	setMap{mapIndex=313, dir=2, pos={0x19, 0x2c}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
-	screenLocked = true
+	setScreenLocked(true)
 	objSetVisible(49, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)
@@ -82164,7 +82164,7 @@ map315_touch16=||do
 		objEnableAnimation(objIndex)
 		changeLayerPriority(0)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(460, false)
 	setUserControl(true)
 	return
@@ -82435,7 +82435,7 @@ map315_touch58=||do
 		objAction(objIndex, 23, false)
 	end}
 	playSound(150)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 8)
@@ -82453,7 +82453,7 @@ map315_touch58=||do
 	setMapLayer{layer=1, x=24, y=26, w=1, h=1, data={28}}
 	setMapLayer{layer=1, x=13, y=29, w=4, h=1, data={95, 175, 175, 95}}
 	refreshMapLayerChanges()
-	screenLocked = false
+	setScreenLocked(false)
 	setMap{mapIndex=313, dir=0, pos={0x0a, 0x10}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	objSetVisible(49, false)
 	fadeIn()
@@ -82715,7 +82715,7 @@ map313_touch20=||do
 		objDisableAnimation(objIndex)
 		objAction(objIndex, 45, false)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objSetSolid(1, false)
 	objSetSolid(18, false)
 	objSetSolid(19, false)
@@ -83439,7 +83439,7 @@ map313_touch20=||do
 	waitForFade()
 	sleep(16/4)
 	mapFlagSet(1671, false)
-	screenLocked = false
+	setScreenLocked(false)
 	setMap{mapIndex=195, dir=3, pos={0x25, 0x39}, vehicle=0, manualFadeIn=true}
 	playSong(0)
 	objSetVisible(49, false)
@@ -83458,7 +83458,7 @@ map313_touch20=||do
 	end}
 	objSetVisible(1, true)
 	objSetVisible(6, true)
-	screenLocked = true
+	setScreenLocked(true)
 	fadeIn(4)
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objMoveDiag(objIndex, 0)
@@ -83540,14 +83540,14 @@ _0c3178=||do
 	updateParty()
 	objSetVisible(49, true)
 	sortObjects()
-	screenLocked = false
+	setScreenLocked(false)
 	fadeIn()
 	waitForFade()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 6)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	_0ac6ac()
 	_0b2e34()
 	partySetChars(1, 6, 255, 255)
@@ -83681,7 +83681,7 @@ _0c3178=||do
 		objMove(objIndex, 0, 1)
 		objSetDir(objIndex, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	_0b2e2b()
 	_0acb95()
 	giveItem(234)
@@ -84505,7 +84505,7 @@ end
 
 ::_0c37fe::
 	sleep(1/2)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
 	end}
@@ -84912,7 +84912,7 @@ end
 	end}
 	objSetVisible(49, false)
 	_0ad00f()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 4)
@@ -84935,7 +84935,7 @@ end
 	sleep(1)
 	fadeOut()
 	waitForFade()
-	screenLocked = false
+	setScreenLocked(false)
 	objSetName(10, 10)
 	characterNameChange(10)
 	objSetVisible(49, true)
@@ -85310,7 +85310,7 @@ map191_npc5=||do
 		objAction(objIndex, 35, true)
 	end}
 	sleep(3/4)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 3, 5)
@@ -85357,7 +85357,7 @@ map191_npc5=||do
 	waitForFade()
 	sleep(1/2)
 	objWaitFor(48)
-	screenLocked = false
+	setScreenLocked(false)
 	_0b2e2b()
 	objSetVisible(49, false)
 	objSetVisible(50, false)
@@ -85716,7 +85716,7 @@ map284_npc17=||do
 	objSetVisible(33, false)
 	objSetSolid(34, false)
 	sleep(1/2)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 		sleep(2/15)
@@ -85775,7 +85775,7 @@ map284_npc17=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	fadeIn(8)
 	waitForFade()
 	setUserControl(true)
@@ -85791,7 +85791,7 @@ map180_touch0=||do
 	playSong(0)
 	fadeIn(8)
 	waitForFade()
-	screenLocked = true
+	setScreenLocked(true)
 	createObject(17)
 	sortObjects()
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -85969,7 +85969,7 @@ map180_touch0=||do
 	objSetVisible(51, false)
 	objSetVisible(52, false)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	createObject(24)
 	fadeIn(8)
 	waitForFade()
@@ -86125,7 +86125,7 @@ map180_touch0=||do
 		sleep(4/15)
 		objEnableAnimation(objIndex)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 44, 55)
 		objSetSpeed(objIndex, 2)
@@ -86305,7 +86305,7 @@ map180_touch0=||do
 	fadeOut(4)
 	waitForFade()
 	sleep(6/4)
-	screenLocked = false
+	setScreenLocked(false)
 	_0b2e2b()
 	mapFlagSet(460, false)
 	mapFlagSet(210, true)
@@ -86554,7 +86554,7 @@ map158_touch0=||do
 	sleep(1/4)
 	playSound(151)
 	playSound(151)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 3, 3)
@@ -86590,7 +86590,7 @@ map158_touch0=||do
 		objMove(objIndex, 0, 4)
 	end}
 	objSetVisible(18, false)
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(654, true)
 	setUserControl(true)
 	return
@@ -86819,7 +86819,7 @@ map154_npc1=||do
 	playSong(0)
 	shakeScreen(246)
 	objSetVisible(49, false)
-	screenLocked = true
+	setScreenLocked(true)
 	fadeIn(4)
 	waitForFade()
 	sleep(1)
@@ -87128,7 +87128,7 @@ map154_npc1=||do
 	waitForFade()
 	scrollBackgroundLayer{layer=2, 1sCompliment=true, hscroll=0, vscroll=0}
 	shakeScreen(240)
-	screenLocked = false
+	setScreenLocked(false)
 	setMap{mapIndex=154, dir=0, pos={0x32, 0x2d}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	objSetVisible(49, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -87143,7 +87143,7 @@ map154_npc1=||do
 	waitForFade()
 	sleep(1/2)
 	dialog"[TERRA]: There were only children here. [PAUSE]\nThe moment I arrived, I felt needed..."
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=29, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}
@@ -87247,7 +87247,7 @@ map154_npc1=||do
 	dialog"[TERRA]: I can honestly say I don't know what's going on inside of me...\n[CLEAR]\nAnd the more I try to understand it, the less inclined I am to fight."
 	playSong(0)
 	mapFlagSet(656, true)
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	return
 end
@@ -87259,7 +87259,7 @@ end
 ::map154_touch1::
 map154_touch1=||do
 	if not gameState.mapFlag656 or gameState.mapFlag657 then return end
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 2)
@@ -87313,7 +87313,7 @@ map154_touch1=||do
 	objRemoveStatus(0, 0x0000)
 	setMap{mapIndex=158, dir=0, pos={0x10, 0x14}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	updateParty()
-	screenLocked = true
+	setScreenLocked(true)
 	objSetVisible(49, false)
 	fadeIn()
 	waitForFade()
@@ -87364,7 +87364,7 @@ map154_touch1=||do
 	end}
 	objSetVisible(0, true)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	updateParty()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 24, 16)
@@ -87437,7 +87437,7 @@ map154_touch1=||do
 	mapFlagSet(460, false)
 	fadeInSong{song=52, speed=112, altStart=true}
 	mapFlagSet(657, true)
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	return
 end
@@ -87556,7 +87556,7 @@ map150_touch0=||do
 	if gameState.mapFlag658 then return end
 	createObject(18)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMoveDiag(objIndex, 2)
@@ -87574,7 +87574,7 @@ map150_touch0=||do
 		objMove(objIndex, 2, 3)
 		objMove(objIndex, 3, 3)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	sleep(1/2)
 	dialog"[TERRA]: Katarin's having a baby."
 	sleep(1/2)
@@ -87718,7 +87718,7 @@ end
 ::map150_touch1::
 map150_touch1=||do
 	if gameState.mapFlag191 or not gameState.mapFlag658 then return end
-	screenLocked = false
+	setScreenLocked(false)
 	setMap{mapIndex=158, dir=2, pos={0x06, 0x14}, vehicle=0, manualFadeIn=true}
 	objSetVisible(49, false)
 	fadeIn()
@@ -87844,7 +87844,7 @@ map150_touch1=||do
 	setMap{mapIndex=158, dir=2, pos={0x0b, 0x15}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	updateParty()
 	playSong(57)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 3)
 		objSetDir(objIndex, 2)
@@ -88444,7 +88444,7 @@ map150_touch1=||do
 	updateParty()
 	fadeIn(4)
 	waitForFade()
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	return
 end
@@ -89707,7 +89707,7 @@ end
 		objAction(objIndex, 9, false)
 		sleep(2/15)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objDisableAnimation(objIndex)
 		objSetSpeed(objIndex, 2)
@@ -89790,7 +89790,7 @@ end
 		objMove(objIndex, 2, 6)
 		sleep(8/15)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	setCharSwitchFlags(0xde)
 	if not gameState.mapFlag422 then goto _0c5a27 end
 	dialog"[CELES]: [SABIN]!\nYou're alive!"
@@ -90024,7 +90024,7 @@ end
 	_0c5e72()
 	objSetVisible(49, false)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	tintColors{fixed=3, first=4, last=119}
 	tintColors{fixed=3, first=128, last=255}
 	fadeIn(4)
@@ -90046,7 +90046,7 @@ end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	fadeIn(4)
 	waitForFade()
 	sleep(1/2)
@@ -91171,7 +91171,7 @@ map325_npc0=||do
 	for i=1,7 do
 		changeBackgroundPalette{func=2, color=6, intensity=3}
 		end--for
-	screenLocked = true
+	setScreenLocked(true)
 	fadeIn()
 	waitForFade()
 	sleep(1)
@@ -91189,7 +91189,7 @@ map325_npc0=||do
 		objMove(objIndex, 3, 4)
 		objSetDir(objIndex, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	sleep(6/4)
 	dialog"[LOCKE]: [CELES]..."
 	sleep(6/4)
@@ -91250,7 +91250,7 @@ map325_npc0=||do
 	mapFlagSet(1632, false)
 	setMap{mapIndex=325, dir=2, pos={0x37, 0x27}, vehicle=0, manualFadeIn=true}
 	updateParty()
-	screenLocked = true
+	setScreenLocked(true)
 	objSetVisible(0, true)
 	objSetVisible(1, true)
 	sortObjects()
@@ -91287,7 +91287,7 @@ map325_npc0=||do
 	mapFlagSet(460, false)
 	playSong(42)
 	mapFlagSet(135, true)
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	return
 end
@@ -92727,7 +92727,7 @@ map197_touch0=||do
 	sleep(1/2)
 	dialog"RACHEL: [LOCKE]!\nLook out!"
 	sleep(1/2)
-	screenLocked = true
+	setScreenLocked(true)
 	objSetSolid(16, false)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -92784,7 +92784,7 @@ map197_touch0=||do
 		objEnableAnimation(objIndex)
 		objAction(objIndex, 34, false)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	createObject(16)
 	objSetVisible(16, true)
 	sortObjects()
@@ -92839,7 +92839,7 @@ map197_touch0=||do
 	mapFlagSet(1615, false)
 	setMap{mapIndex=188, dir=0, pos={0x04, 0x07}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	_0c6ce4()
-	screenLocked = true
+	setScreenLocked(true)
 	objSetVisible(50, false)
 	objSetVisible(51, false)
 	objSetVisible(52, false)
@@ -92937,7 +92937,7 @@ map197_touch0=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 2, 4)
@@ -92950,7 +92950,7 @@ map197_touch0=||do
 	updateParty()
 	mapFlagSet(1615, true)
 	setMap{mapIndex=197, dir=0, pos={0x27, 0x11}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
-	screenLocked = false
+	setScreenLocked(false)
 	_0ac6ac()
 	_0b2e34()
 	partySetChars(1, 255, 255, 255)
@@ -93258,7 +93258,7 @@ _0c6e5c=||do
 	sleep(6/4)
 	dialog"I... [PAUSE]\nfailed her..."
 	sleep(2)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=51, cb=|objIndex|do
 		objMoveDiag(objIndex, 1)
 		objSetDir(objIndex, 0)
@@ -93346,7 +93346,7 @@ _0c6e5c=||do
 	waitForFade()
 	setMap{mapIndex=195, dir=1, pos={0x22, 0x39}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	_0acb95()
-	screenLocked = false
+	setScreenLocked(false)
 	fadeIn()
 	waitForFade()
 	mapFlagSet(460, false)
@@ -93646,7 +93646,7 @@ map20_touch9=||do
 		objMove(objIndex, 3, 2)
 		objMove(objIndex, 0, 1)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	_0ac6ac()
 	setCharSwitchFlags(0xde)
 	if not gameState.mapFlag416 then goto _0c7120 end
@@ -93942,7 +93942,7 @@ _0c7268=||do
 	mapFlagSet(1125, false)
 	mapFlagSet(1126, false)
 	mapFlagSet(1127, false)
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	return
 end
@@ -94293,7 +94293,7 @@ map263_touch0=||do
 		objMove(objIndex, 2, 1)
 		objMove(objIndex, 3, 1)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=23, cb=|objIndex|do
 		objMove(objIndex, 2, 4)
 		objMove(objIndex, 3, 1)
@@ -94437,7 +94437,7 @@ map263_touch0=||do
 	objSetVisible(23, false)
 	sortObjects()
 	mapFlagSet(95, true)
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	return
 end
@@ -94545,7 +94545,7 @@ map263_touch7=||do
 		objMove(objIndex, 1, 7)
 	end}
 	objSetVisible(49, false)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 8)
@@ -94555,7 +94555,7 @@ map263_touch7=||do
 		objSetSpeed(objIndex, 2)
 		objAction(objIndex, 9, true)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	objSetVisible(49, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 3)
@@ -95380,7 +95380,7 @@ map274_touch0=||do
 	sortObjects()
 	sleep(1)
 	dialog"CID: What are you doing there?"
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}
@@ -95624,7 +95624,7 @@ map274_touch0=||do
 	giveEsper(61)
 	giveEsper(73)
 	giveEsper(59)
-	screenLocked = false
+	setScreenLocked(false)
 	sleep(1)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -95886,7 +95886,7 @@ map274_touch0=||do
 		changeSpritePalette{func=2, color=2, intensity=3}
 		end--for
 	sleep(1)
-	screenLocked = true
+	setScreenLocked(true)
 	fadeOutSong{speed=128}
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
@@ -96095,7 +96095,7 @@ map274_touch0=||do
 	end}
 	dialog"CID: Quick! Over here!"
 	_0b2e2b()
-	screenLocked = false
+	setScreenLocked(false)
 	createObject(32)
 	objSetVisible(32, true)
 	sortObjects()
@@ -96616,7 +96616,7 @@ map240_touch1=||do
 		objSetDir(objIndex, 3)
 	end}
 	sleep(1/2)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=50, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 3, 1)
@@ -96651,7 +96651,7 @@ map240_touch1=||do
 	objSetVisible(51, false)
 	sortObjects()
 	mapFlagSet(106, true)
-	screenLocked = false
+	setScreenLocked(false)
 	setMap{mapIndex=244, dir=0, pos={0x12, 0x10}, vehicle=0, manualFadeIn=true}
 	updateParty()
 	objSetVisible(49, false)
@@ -96793,7 +96793,7 @@ map240_touch1=||do
 	mapFlagSet(1595, false)
 	mapFlagSet(107, true)
 	shakeScreen(248)
-	screenLocked = false
+	setScreenLocked(false)
 	updateParty()
 	objSetVisible(49, true)
 	_0b3ff1()
@@ -96939,7 +96939,7 @@ map250_touch3=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 5)
@@ -97035,7 +97035,7 @@ map250_touch3=||do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 2, 6)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 19, false)
 	end}
@@ -97062,7 +97062,7 @@ map250_touch0=||do
 	objSetSolid(21, false)
 	dialog("GESTAHL: I've lost my will to fight...", {bottomOfScreen=true})
 	sleep(1/2)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 0, 2)
@@ -97179,7 +97179,7 @@ map250_touch0=||do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 2, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	dialog"TROOPER: Please talk to as many soldiers as you can. You have 4 minutes until dinner."
 	objScript{objIndex=50, cb=|objIndex|do
 		objMoveDiag(objIndex, 3)
@@ -97928,7 +97928,7 @@ end
 	objSetSolid(23, true)
 	_0b2e2b()
 	sleep(1/2)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=22, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 3)
 	end}
@@ -98338,7 +98338,7 @@ end
 		objMove(objIndex, 2, 5)
 	end}
 	sleep(1/2)
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	_0b2e2b()
 	mapFlagSet(437, true)
@@ -98387,7 +98387,7 @@ end
 		objSetDir(objIndex, 0)
 		sleep(16/15)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 5)
@@ -98871,7 +98871,7 @@ end
 	mapFlagSet(1633, false)
 	mapFlagSet(1635, false)
 	setMap{mapIndex=251, dir=2, pos={0x50, 0x19}, vehicle=0, enableEapEvent=true}
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	return
 
@@ -99266,7 +99266,7 @@ _0c93f4=||do
 	post_battle()
 	setMap{mapIndex=242, dir=0, pos={0x22, 0x3a}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	updateParty()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 39, 49)
 		objSetSpeed(objIndex, 2)
@@ -99284,7 +99284,7 @@ _0c93f4=||do
 	end}
 	sleep(1/2)
 	dialog"Danger...danger..."
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	return
 end
@@ -99362,7 +99362,7 @@ end
 		objMove(objIndex, 1, 4)
 		objSetDir(objIndex, 2)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	_0b2e34()
 	_0ac6ac()
 	objScript{objIndex=52, cb=|objIndex|do
@@ -99495,7 +99495,7 @@ end
 	_0b2e2b()
 	_0acb95()
 	fadeInPrevSong{speed=64}
-	screenLocked = false
+	setScreenLocked(false)
 	return
 
 ::map242_start::
@@ -99772,7 +99772,7 @@ end
 		objEnableAnimation(objIndex)
 		objSetDir(objIndex, 1)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 4)
@@ -99799,7 +99799,7 @@ end
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 3, 4)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	objSetSolid(16, true)
 	mapFlagSet(496, true)
 	return
@@ -99982,7 +99982,7 @@ map243_touch2=||do
 	createObject(18)
 	objSetVisible(18, true)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)
 		objMove(objIndex, 0, 8)
@@ -100089,7 +100089,7 @@ map243_touch2=||do
 	battle{eventBattleOptionsIndex=75, background=63}
 	post_battle()
 	setMap{mapIndex=242, dir=0, pos={0x1d, 0x00}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
-	screenLocked = false
+	setScreenLocked(false)
 	fadeIn(8)
 	waitForFade()
 	sleep(6/4)
@@ -100126,7 +100126,7 @@ prologue=||do
 	mapFlagSet(460, true)
 	playSong(0)
 	setMap{mapIndex=23, dir=2, pos={0x12, 0x19}, vehicle=0, manualFadeIn=true}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)
 		objMove(objIndex, 0, 8)
@@ -100155,7 +100155,7 @@ prologue=||do
 	setMap{mapIndex=20, dir=2, pos={0x26, 0x36}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	objSetVisible(49, false)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 	end}
@@ -100183,7 +100183,7 @@ prologue=||do
 	setMap{mapIndex=244, dir=2, pos={0x07, 0x1b}, vehicle=0, manualFadeIn=true}
 	objSetVisible(49, false)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 	end}
@@ -100218,7 +100218,7 @@ prologue=||do
 	setMap{mapIndex=18, dir=0, pos={0x0b, 0x07}, vehicle=0, manualFadeIn=true}
 	objSetVisible(49, false)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 	end}
@@ -100306,7 +100306,7 @@ prologue=||do
 	playSound(153)
 	objWaitFor(14)
 	sleep(1)
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=14, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 3, 1)
@@ -100318,7 +100318,7 @@ prologue=||do
 	playSound(153)
 	objWaitFor(14)
 	sleep(6/4)
-	screenLocked = true
+	setScreenLocked(true)
 	dialog"VICKS: There's the town...[22][24][KEYPRESS]\n[CLEAR]\nWEDGE: Hard to believe an Esper's been found intact there, 1000 years after the War of the Magi...[22][24][KEYPRESS]"
 	sleep(1)
 	objScript{objIndex=15, cb=|objIndex|do
@@ -100435,7 +100435,7 @@ prologue=||do
 	fadeOut(2)
 	waitForFade()
 	sleep(2)
-	screenLocked = false
+	setScreenLocked(false)
 	spcInterrupt 16711810
 	return
 end
@@ -100476,7 +100476,7 @@ end
 	objSetVehicle(14, 2, true)
 	objSetVehicle(15, 2, true)
 	giveGP(3000)
-	screenLocked = false
+	setScreenLocked(false)
 	fadeIn(4)
 	objScript{objIndex=0, cb=|objIndex|do
 		objMove(objIndex, 0, 8)
@@ -100520,7 +100520,7 @@ end
 	objSetSolid(14, true)
 	objSetSolid(15, true)
 	mapFlagSet(449, true)
-	return
+return
 
 ::_0c9ad5::
 	for i=1,20 do
@@ -101313,7 +101313,7 @@ map42_touch0=||do
 	objSetVisible(14, true)
 	objSetVisible(15, true)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=0, cb=|objIndex|do
 		objDisableAnimation(objIndex)
 		objMove(objIndex, 2, 1)
@@ -101389,7 +101389,7 @@ map42_touch0=||do
 	sortObjects()
 	_0acb95()
 	setUserControl(false)
-	screenLocked = false
+	setScreenLocked(false)
 	setMap{mapIndex=30, zLevel=1, dir=3, pos={0x3d, 0x1d}, vehicle=0, manualFadeIn=true}
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
@@ -101684,7 +101684,7 @@ map30_npc1=||do
 		objMove(objIndex, 2, 2)
 		objMoveDiag(objIndex, 2)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 2)
@@ -101730,7 +101730,7 @@ map30_npc1=||do
 		objMove(objIndex, 1, 2)
 		sleep(4/15)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	dialog"OLD MAN: Over here!"
 	setUserControl(true)
 	sleep(1/2)
@@ -101994,7 +101994,7 @@ map50_touch0=||do
 	objSetVisible(0, false)
 	sortObjects()
 	fadeOut(4)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=16, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
 		objSetDir(objIndex, 1)
@@ -102016,7 +102016,7 @@ map50_touch0=||do
 		objMove(objIndex, 2, 8)
 	end}
 	waitForFade()
-	screenLocked = false
+	setScreenLocked(false)
 	objSetSolid(16, true)
 	objSetSolid(17, true)
 	objSetVisible(16, false)
@@ -102026,7 +102026,7 @@ map50_touch0=||do
 	sortObjects()
 	sleep(1/2)
 	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0b}, vehicle=0, manualFadeIn=true}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objSetPos(objIndex, 14, 4)
@@ -102048,7 +102048,7 @@ map50_touch0=||do
 		changeLayerPriority(3)
 	end}
 	sleep(1)
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 2, 1)
@@ -102075,7 +102075,7 @@ map50_touch0=||do
 	setMap{mapIndex=250, dir=2, pos={0x70, 0x31}, vehicle=0, manualFadeIn=true}
 	objSetVisible(49, false)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	fadeInSong{song=27, speed=64}
 	tintColors{fixed=3, first=4, last=119}
 	tintColors{fixed=3, first=128, last=255}
@@ -102177,7 +102177,7 @@ map50_touch0=||do
 	setMap{mapIndex=244, dir=2, pos={0x12, 0x07}, vehicle=0, manualFadeIn=true}
 	objSetVisible(49, false)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	createObject(16)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 16, 14)
@@ -102384,7 +102384,7 @@ map50_touch0=||do
 	fadeOutSong{speed=160}
 	fadeOut(2)
 	waitForFade()
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(1580, false)
 	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0c}, vehicle=0, manualFadeIn=true}
 	objSetVisible(0, true)
@@ -102421,7 +102421,7 @@ map50_touch0=||do
 	objSetVisible(0, false)
 	sortObjects()
 	_0ce499()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 67, 25)
 		objSetSpeed(objIndex, 2)
@@ -102482,7 +102482,7 @@ map50_touch0=||do
 	objSetVisible(17, false)
 	sortObjects()
 	_0ad00f()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMoveDiag(objIndex, 1)
@@ -102585,7 +102585,7 @@ map50_touch0=||do
 	end}
 	sleep(1/2)
 	dialog"OLD MAN: Agreed.\nMake your way first to Figaro, and talk to the king."
-	screenLocked = false
+	setScreenLocked(false)
 	fadeOut(4)
 	waitForFade()
 	sleep(6/4)
@@ -102599,7 +102599,7 @@ map50_touch0=||do
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 13, 2)
 		objSetSpeed(objIndex, 3)
@@ -102663,7 +102663,7 @@ map50_touch0=||do
 		objMove(objIndex, 1, 1)
 		objMove(objIndex, 2, 1)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)
 		objMove(objIndex, 2, 8)
@@ -102774,7 +102774,7 @@ map50_touch0=||do
 		objMove(objIndex, 0, 8)
 		objMove(objIndex, 0, 6)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	sleep(1/2)
 	dialog"[LOCKE]: Wonderful...\nThere's a whole bunch of 'em..."
 	sleep(6/4)
@@ -103612,7 +103612,7 @@ end
 	mapFlagSet(1550, false)
 	mapFlagSet(1551, false)
 	mapFlagSet(1552, false)
-	screenLocked = true
+	setScreenLocked(true)
 	fadeOut(2)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
@@ -103661,7 +103661,7 @@ end
 		objScrollTo(objIndex)
 	end}
 	partySetChars(1, 255, 255, 255)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 13, 12)
 		objSetSpeed(objIndex, 3)
@@ -103705,7 +103705,7 @@ end
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1/4)
-	screenLocked = true
+	setScreenLocked(true)
 	objSetSolid(0, false)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
@@ -103714,7 +103714,7 @@ end
 	end}
 	objSetVisible(0, false)
 	sortObjects()
-	screenLocked = false
+	setScreenLocked(false)
 	objSetSolid(1, true)
 	objSetSolid(0, true)
 	objScript{objIndex=1, block=true, cb=|objIndex|do
@@ -103733,7 +103733,7 @@ end
 		objScrollTo(objIndex)
 	end}
 	partySetChars(1, 255, 255, 255)
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objSetDir(objIndex, 3)
@@ -103808,7 +103808,7 @@ end
 	shakeScreen(243)
 	sleep(1)
 	setMap{mapIndex=41, dir=2, pos={0x05, 0x1d}, vehicle=0, manualFadeIn=true}
-	screenLocked = true
+	setScreenLocked(true)
 	createObject(1)
 	createObject(0)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -103943,7 +103943,7 @@ end
 	objSetVisible(0, false)
 	sortObjects()
 	partySetChars(1, 0, 255, 255)
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 3)
 	end}
@@ -104016,7 +104016,7 @@ map20_touch2=||do
 map20_touch1=||do
 	if gameState.mapFlag72 then return end
 	if not gameState.mapFlag3 then return end
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 0, 8)
@@ -104054,7 +104054,7 @@ map20_touch1=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 1, 1)
@@ -104317,7 +104317,7 @@ map20_touch6=||do
 	objSetVisible(4, true)
 	objSetVisible(14, true)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	objSetSolid(0, false)
 	objSetSolid(4, false)
 	objSetSolid(14, false)
@@ -104464,7 +104464,7 @@ map20_touch6=||do
 	end}
 	partySetChars(4, 255, 255, 255)
 	_0acb95()
-	screenLocked = false
+	setScreenLocked(false)
 	objSetSolid(29, true)
 	objSetSolid(30, true)
 	objSetSolid(31, true)
@@ -104531,7 +104531,7 @@ end
 	end}
 	dialog"Get out of here!\nIf you don't..."
 	sleep(1/2)
-	screenLocked = true
+	setScreenLocked(true)
 	playSound(230)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
@@ -104566,7 +104566,7 @@ end
 	objSetVisible(30, false)
 	objSetVisible(31, false)
 	sortObjects()
-	screenLocked = false
+	setScreenLocked(false)
 	setUserControl(true)
 	return
 
@@ -104602,7 +104602,7 @@ map30_touch0=||do
 		objMove(objIndex, 3, 1)
 	end}
 	_0ac6ac()
-	screenLocked = true
+	setScreenLocked(true)
 	objSetSolid(0, false)
 	objSetSolid(4, false)
 	objSetSolid(14, false)
@@ -104713,7 +104713,7 @@ map30_touch0=||do
 	objSetVisible(51, false)
 	objSetVisible(52, false)
 	sortObjects()
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(811, false)
 	mapFlagSet(812, false)
 	mapFlagSet(813, false)
@@ -105018,7 +105018,7 @@ end
 	objSetVisible(1, true)
 	objSetVisible(6, true)
 	sortObjects()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=1, cb=|objIndex|do
 		objMove(objIndex, 0, 3)
 		objMoveDiag(objIndex, 3)
@@ -105688,7 +105688,7 @@ end
 		sleep(2/15)
 		objSetDir(objIndex, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	setMap{mapIndex=19, dir=2, pos={0x17, 0x14}, vehicle=0, manualFadeIn=true}
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objScrollTo(objIndex)
@@ -105818,7 +105818,7 @@ end
 		objSetDir(objIndex, 2)
 	end}
 	partySetChars(0, 255, 255, 255)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=5, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 21, 26)
 		objSetSpeed(objIndex, 2)
@@ -105917,7 +105917,7 @@ end
 		objSetDir(objIndex, 2)
 	end}
 	partySetChars(0, 255, 255, 255)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 35, 6)
 		objSetSpeed(objIndex, 2)
@@ -106032,7 +106032,7 @@ end
 	partySetChars(0, 255, 255, 255)
 	objSetVisible(0, true)
 	sortObjects()
-	screenLocked = false
+	setScreenLocked(false)
 	charSetParty(1, 0)
 	charSetParty(4, 0)
 	charSetParty(5, 0)
@@ -106138,7 +106138,7 @@ end
 	mapFlagSet(449, false)
 	setMap{mapIndex=23, dir=0, pos={0x19, 0x19}, vehicle=0, manualFadeIn=true}
 	objSetVisible(49, true)
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 9, 16)
 		objSetSpeed(objIndex, 2)
@@ -106399,7 +106399,7 @@ end
 	_0c9ad5()
 	sleep(1)
 	dialog"[SABIN]: [TERRA] 'n the Esper...\n[EDGAR]: There's...some kinda reaction!"
-	screenLocked = false
+	setScreenLocked(false)
 	playSong(33)
 	mapFlagSet(460, true)
 	sleep(1)
@@ -106552,7 +106552,7 @@ end
 	fadeOutSong{speed=8}
 	mapFlagSet(460, false)
 	mapFlagSet(700, false)
-	screenLocked = false
+	setScreenLocked(false)
 	createObject(0)
 	createObject(1)
 	createObject(4)
@@ -107638,7 +107638,7 @@ end
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objAction(objIndex, 10, true)
 	end}
-	screenLocked = true
+	setScreenLocked(true)
 	sleep(2)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)
@@ -107847,7 +107847,7 @@ end
 	mapFlagSet(1575, true)
 	mapFlagSet(1564, true)
 	setMap{mapIndex=22, dir=3, pos={0x14, 0x0a}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
-	screenLocked = false
+	setScreenLocked(false)
 	setActiveParty(1)
 	sortObjects()
 	updateParty()
@@ -109803,7 +109803,7 @@ map20_touch12=||do
 	_0ac6ac()
 	partySetChars(255, 3, 255, 255)
 	_0b2e34()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objSetDir(objIndex, 2)
@@ -109856,7 +109856,7 @@ map20_touch12=||do
 	mapFlagSet(755, false)
 	_0acb95()
 	_0ce499()
-	screenLocked = false
+	setScreenLocked(false)
 	return
 end
 
@@ -110288,7 +110288,7 @@ map23_npc12=||do
 	objSetVisible(16, false)
 	sortObjects()
 	_0ad00f()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 3, 2)
@@ -110305,7 +110305,7 @@ map23_npc12=||do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 1, 2)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	objSetName(10, 10)
 	characterNameChange(10)
 	createObject(16)
@@ -110604,7 +110604,7 @@ map283_npc1=||do
 	objSetVisible(16, false)
 	sortObjects()
 	_0ad00f()
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
 		objMove(objIndex, 1, 1)
@@ -110637,7 +110637,7 @@ map283_npc1=||do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 3, 1)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	sleep(1/2)
 	dialog"Ooh...me [UMARO]...\nYes, boss...\nMe join you!\n[CLEAR]\n[MOG]: [UMARO]!\nNo slouching, now!"
 	sleep(1/2)
@@ -110819,7 +110819,7 @@ end
 	return
 
 ::_0cd9a6::
-	screenLocked = true
+	setScreenLocked(true)
 	objSetVisible(49, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)
@@ -110838,7 +110838,7 @@ end
 		changeLayerPriority(0)
 	end}
 	playSound(181)
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(460, false)
 	setUserControl(true)
 	return
@@ -110846,7 +110846,7 @@ end
 ::map49_touch18::
 map49_touch18=||do
 	if gameState.mapFlag496 then return end
-	screenLocked = true
+	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 0, 7)
@@ -110885,7 +110885,7 @@ map49_touch18=||do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 2, 7)
 	end}
-	screenLocked = false
+	setScreenLocked(false)
 	mapFlagSet(496, true)
 	vars[0] = 0
 	vars[1] = 0
@@ -113140,7 +113140,7 @@ game_over=||do
 	objSetVisible(51, false)
 	objSetVisible(52, false)
 	sortObjects()
-	screenLocked = false
+	setScreenLocked(false)
 	reloadSavedGame()
 	return
 
