@@ -456,8 +456,8 @@ local objScript = |args|do
 
 	objScriptThreads[objIndex] = th
 	if block then
-		join(objScriptThreads:values():unpack())
-		objScriptThreads = table()
+		join(th)
+		objScriptThreads[objIndex] = nil
 	end
 end
 local objWaitFor = |objIndex| do
@@ -538,7 +538,7 @@ local setParentMap = |info|do parentMapInfo = info end
 local setMap = |info|do
 -- [[ if we're changing maps then kill all our obj scripts ... ? or not?
 -- hmm but will setMap be called mid-obj-thread?
-	for _,th in ipairs(objScriptThreads) do
+	for _,th in ipairs(objScriptThreads:values()) do
 		threads:remove(th)
 	end
 	objScriptThreads = table()
@@ -2641,6 +2641,7 @@ map20_start=||do
 	end
 
 	if mapFlagGet(438) then return end
+
 	objScript{objIndex=16, cb=|objIndex|do
 		while true do
 			objAction(objIndex, 44)
