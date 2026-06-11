@@ -317,11 +317,12 @@ stageArgs:insert{
 	end,
 }
 
+local replaceNarsheDoors
 do
 	-------------------------------- NARSHE - COMMON --------------------------------
 	-- stuff shared between Intro, WOB, and WOR
 
-	local replaceNarsheDoors = |stage|do
+	replaceNarsheDoors = |stage|do
 		-- turn all map type 0x4a bottom 0xa for top (i.e. doors) into a touch-trigger that erases their voxels
 		-- or better, replace them with an entity that displays the door, and touch-to-delete
 		stage:voxeliter(|b,x,y,z|do
@@ -1220,4 +1221,5 @@ return {
 	stages = stages,	-- only used by main's update loop:
 	loadStage = loadStage,
 	stageIndexForName = stageIndexForName,
+	replaceNarsheDoors = replaceNarsheDoors,
 }

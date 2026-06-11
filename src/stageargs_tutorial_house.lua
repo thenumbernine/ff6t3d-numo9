@@ -32,7 +32,7 @@ stageArgs:insert{
 		Lights.lightmapHeightInSubRegions = math.floor(Lights.lightmapHeight / Lights.lightSubSize)
 		--]]
 
-		replaceNarsheDoors(stage)
+		require 'stages'.replaceNarsheDoors(stage)
 
 		--[[
 		stage:addLightsFor(|voxelIndex|
