@@ -53,6 +53,7 @@ local join = |...| do
 	local threads = setmetatable({...}, table)
 	while #threads > 0 do
 		for i=#threads,1,-1 do
+			assert.type(threads[i], 'thread')
 			local status = coroutine.status(threads[i])
 			-- wait until thread is done
 			if status == 'dead' then

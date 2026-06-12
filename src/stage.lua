@@ -955,7 +955,7 @@ Stage.playerFightRandomPlacement = |
 	-- [[ force only our new monters into our battle
 	return Battle{
 		stage = stage,
-		bbox = battleBBox,
+		bbox = battleBox,
 		armies = {
 			army,
 			monsterArmy,

@@ -696,7 +696,7 @@ local battle = |args|do
 		getFormationMonsters(formationIndex):unpack()
 	)
 	-- wait for battle to finish
-	join(battle.updateCoroutine)
+	join(battle.updateThread)
 
 	onStartScript()	-- back you go
 end
