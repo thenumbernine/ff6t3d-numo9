@@ -99,6 +99,7 @@ local Stage = class()
 Stage.init = |:, args| do
 	args ??= {}
 	self.index = args!.index 	-- stage index, used for saving
+	self.name = args.name	-- debugging?
 	self.voxelmapIndex = args.voxelmapIndex 	-- voxelmap index
 	local addr = blobaddr('voxelmap', self.voxelmapIndex)
 	self.size = vec3(peekl(addr),peekl(addr+4),peekl(addr+8)):map(|x| tonumber(x))
@@ -900,7 +901,8 @@ end
 
 
 -- similar to sage world map on client step ...
-playerFightRandomPlacement = |
+-- static and helper
+Stage.playerFightRandomPlacement = |
 	client,
 	...
 |do
@@ -950,8 +952,8 @@ playerFightRandomPlacement = |
 
 	if #monsterArmy.ents == 0 then return false end
 
-	--[[ force only our new monters into our battle
-	Battle{
+	-- [[ force only our new monters into our battle
+	return Battle{
 		stage = stage,
 		bbox = battleBBox,
 		armies = {
@@ -962,7 +964,7 @@ playerFightRandomPlacement = |
 		},
 	}
 	--]]
-	-- [[ rope in other players nearby
+	--[[ rope in other players nearby
 	leader:checkForBattleByProximity(5)
 	--]]
 end

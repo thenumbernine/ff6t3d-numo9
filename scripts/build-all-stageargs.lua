@@ -268,9 +268,7 @@ these are all outside vs inside flags:
 		print('\t\t\tstage = stage,')
 		print('\t\t\tpos = vec3('..x..', '..y..', 1),')
 		print('\t\t\tsize = vec3(1, 1, 2),')
-		print('\t\t\tonPlayerTouch = |triggerEnt, playerEnt| do')
-		print('\t\t\t\tmap'..mapIndex..'_touch'..touchTriggerIndex..'?()')
-		print('\t\t\tend,')
+		print('\t\t\tonPlayerTouch = |...| mapTouch("map'..mapIndex..'_touch'..touchTriggerIndex..'", ...),')
 		print('\t\t}')
 	end
 

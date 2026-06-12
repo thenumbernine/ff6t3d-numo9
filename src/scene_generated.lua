@@ -161,29 +161,41 @@ objects:
 48 = view
 49-52 = current party
 --]]
-local getObj = |index| do
-	if index < 16 then
-		return characters![1+index]
+local getObj = |objIndex| do
+	if objIndex < 16 then
+		local ch = characters[1+objIndex]
+		if not ch then error("failed to find character "..objIndex) end
+		return ch
 	end
-	if index < 48 then
---print('getting NPCs', index-16)
+	if objIndex < 48 then
+--print('getting NPCs', objIndex-16)
 --print('currentStage has', #currentStage.npcs)
-		return currentStage.npcs[1 + index - 16]
+		local charIndex = 1 + objIndex - 16
+		local ch = currentStage.npcs[charIndex]
+		if not ch then error("failed to find obj "..objIndex.." == character "..charIndex) end
+		return ch
 	end
-	if index == 48 then
+	if objIndex == 48 then
 		-- hmm how to handle view-as-object stuff...
+		if not view then error("how did you lose the view?") end
 		return view
 	end
-	if index < 53 then
+	if objIndex < 53 then
 --print('getting party')
 --print('currentPartyIndex', currentPartyIndex)
 --print('parties')
 --print(getfenv(0).require'ext.tolua'(partyCharIndexes))
-		local charIndex = partyCharIndexes[currentPartyIndex][1 + index - 49]
-		if charIndex == 255 then return end
-		return characters![1+charIndex]
+		local partyCharIndex = 1 + objIndex - 49
+		local charIndex = partyCharIndexes[currentPartyIndex][partyCharIndex]
+		if charIndex == 255 then
+print("!!! getting empty party slot! obj "..objIndex.." partyCharIndex "..partyCharIndex.." charIndex "..charIndex)
+			return
+		end
+		local ch = characters[1+charIndex]
+		if ch == nil then error("failed to find obj "..objIndex.." partyCharIndex "..partyCharIndex.." charIndex "..charIndex) end
+		return ch
 	end
-	error("got unknown objIndex "..tostring(index))
+	error("got unknown objIndex "..tostring(objIndex))
 end
 
 local charResetStats = |charIndex, statsIndex|do
@@ -618,6 +630,8 @@ local fadeOutSong = |args|do end
 
 local fadeThread
 local fadeIn = |dt| do
+	-- what's the default fade time?
+	dt ??= 1
 	-- need to block old fadeThread?
 	fadeThread = fork(|| do
 		-- TODO
@@ -625,6 +639,8 @@ local fadeIn = |dt| do
 	end)
 end
 local fadeOut = |dt| do
+	-- what's the default fade time?
+	dt ??= 1
 	fadeThread = fork(|| do
 		-- TODO
 		sleep(dt)
@@ -638,6 +654,57 @@ end
 local dialog = |text, args| do
 	client:dialog(text, args)
 end
+
+-- global for stageargs to call
+onStartScript=||do
+	-- on start thread
+	client.canTurnCamera = false
+	client.canControlLeader = false
+	client.view.manual = true
+	client.armies[currentPartyIndex].client = nil	-- don't do auto-follow or touch-triggers
+end
+
+onFinishScript=||do
+	-- do we always regain party control after the event script ends?
+	client.canTurnCamera = true
+	client.canControlLeader = true
+	--- have view follow party
+	client.view.manual = false
+	-- reset walk speed ...
+	for _,ent in ipairs(characters) do
+		ent.walkSpeed = 7
+	end
+	-- set the current army to the client's armies so that the touch-triggers register (TODO such a mess...)
+	client.armies[currentPartyIndex].client = client
+end
+
+-- I should put this somewhere else I bet ...
+-- TODO maybe a whole folder for the ff6 stuff?
+
+
+
+local battle = |args|do
+	local eventBattleOptions = require 'monsterstats'.eventBattleOptions
+	local getFormationMonsters = require 'monsterstats'.getFormationMonsters
+	local formationIndex = table.pickRandom(eventBattleOptions![args!.eventBattleOptionsIndex])
+	local Stage = require 'stage'
+
+	onFinishScript()	-- regain control for battle
+
+	local battle = Stage.playerFightRandomPlacement(
+		client,
+		getFormationMonsters(formationIndex):unpack()
+	)
+	-- wait for battle to finish
+	join(battle.updateCoroutine)
+
+	onStartScript()	-- back you go
+end
+
+local post_battle = ||do
+end
+
+
 
 ----------------------------------------------------------------
 -- THE GENERATED GAME SCRIPT                                  --
@@ -3473,7 +3540,11 @@ scene_generated.startClient = |:, client_, loaded|do
 
 	-- also make dummy armies.  1-3 is typical 1-3, 4 is view-only?
 	for i=1,4 do
-		client.armies[i] = Army{affiliation='good', player=client.player}
+		client.armies[i] = Army{
+			affiliation = 'good',
+			player = client.player,
+			-- don't set client tho, cuz that is atm tied to party-follow stuff, and don't do that? idk, it's a mess wip
+		}
 	end
 	client.army = client.armies[1]
 
@@ -3514,16 +3585,9 @@ assert.type(anims![1+i].name, 'string')
 	end
 
 	mainThread = fork(||do
+		onStartScript()
 		GameStart()
-		-- do we always regain party control after the event script ends?
-		client.canTurnCamera = true
-		client.canControlLeader = true
-		--- have view follow party
-		client.view.manual = false
-		-- reset walk speed ...
-		for _,ent in ipairs(characters) do
-			ent.walkSpeed = 7
-		end
+		onFinishScript()
 	end)
 
 	--]=]

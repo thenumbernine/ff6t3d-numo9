@@ -953,7 +953,7 @@ require 'stageargs_tutorial_house'(stageArgs)
 				once = true,
 				onPlayerTouch = |triggerEnt,playerEnt|do
 					local client = playerEnt!.army!.client
-					playerFightRandomPlacement(client, 'Guard', 'Guard')	-- TODO use formation #? meh.
+					Stage.playerFightRandomPlacement(client, 'Guard', 'Guard')	-- TODO use formation #? meh.
 				end,
 			}
 
@@ -964,7 +964,7 @@ require 'stageargs_tutorial_house'(stageArgs)
 				once = true,
 				onPlayerTouch = |triggerEnt,playerEnt|do
 					local client = playerEnt!.army!.client
-					playerFightRandomPlacement(client, 'Lobo')
+					Stage.playerFightRandomPlacement(client, 'Lobo')
 				end,
 			}
 
@@ -975,7 +975,7 @@ require 'stageargs_tutorial_house'(stageArgs)
 				once = true,
 				onPlayerTouch = |triggerEnt, playerEnt|do
 					local client = playerEnt!.army!.client
-					playerFightRandomPlacement(client, 'Lobo', 'Lobo')
+					Stage.playerFightRandomPlacement(client, 'Lobo', 'Lobo')
 				end,
 			}
 
@@ -986,7 +986,7 @@ require 'stageargs_tutorial_house'(stageArgs)
 				once = true,
 				onPlayerTouch = |triggerEnt, playerEnt|do
 					local client = playerEnt!.army!.client
-					playerFightRandomPlacement(client, 'Guard', 'Lobo', 'Lobo')
+					Stage.playerFightRandomPlacement(client, 'Guard', 'Lobo', 'Lobo')
 				end,
 			}
 		end,
@@ -1035,7 +1035,7 @@ require 'stageargs_tutorial_house'(stageArgs)
 				once = true,
 				onPlayerTouch = |triggerEnt, playerEnt|do
 					local client = playerEnt!.army!.client
-					playerFightRandomPlacement(client, 'Guard', 'Guard', 'Vomammoth', 'Vomammoth')
+					Stage.playerFightRandomPlacement(client, 'Guard', 'Guard', 'Vomammoth', 'Vomammoth')
 				end,
 			}
 		end,
@@ -1072,7 +1072,7 @@ require 'stageargs_tutorial_house'(stageArgs)
 			client.worldEncounterStepCounter = 0
 
 			-- pick from monsterRandomBattles[0x39]
-			playerFightRandomPlacement(client, getMonsterRandomBattle(0x39):unpack())
+			Stage.playerFightRandomPlacement(client, getMonsterRandomBattle(0x39):unpack())
 		end,
 
 		onload = |stage|do
@@ -1121,7 +1121,7 @@ require 'stageargs_tutorial_house'(stageArgs)
 				once = true,
 				onPlayerTouch = |triggerEnt, playerEnt|do
 					local client = playerEnt!.army!.client
-					playerFightRandomPlacement(client, 'Whelk', 'Head')
+					Stage.playerFightRandomPlacement(client, 'Whelk', 'Head')
 				end,
 			}
 
