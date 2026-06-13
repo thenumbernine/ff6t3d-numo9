@@ -26,7 +26,7 @@ path(arg[0]):getdir():cd()
 
 -- output to scripts/stageargs/
 -- TODO organize autogen of ff6 stuff, like 'dbgen' in old TacticsLua
-local outSrcDir = path'stages'
+local outSrcDir = path'stage'
 outSrcDir:mkdir()
 
 local outPalDir = path'palettes'
@@ -127,7 +127,19 @@ end
 
 -- TODO output this one file per map
 for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
-	local f = assert((outSrcDir/('stage'..mapIndex..'.lua')):open'w')
+	local f = assert((outSrcDir/(mapIndex..'.lua')):open'w')
+
+	f:write[[
+return |stageArgs|do
+local vec3 = require 'vec.vec3'
+local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
+local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
+local Stage = require 'stage'
+local anims = require 'anims'
+local items = require 'items'
+local Treasure = require 'treasure'
+local Entity = require 'entity'
+]]
 
 	local mapInfo = game.getMap(mapIndex)
 	local layerSizes = mapInfo.layerSizes
@@ -192,7 +204,7 @@ these are all outside vs inside flags:
 		'enableBattles',
 	} do
 		if mapInfo.map[field] ~= 0 then
-			f:write('', field..'=true,\n')
+			f:write('\t', field..'=true,\n')
 		end
 	end
 	-- game args:
@@ -206,7 +218,7 @@ these are all outside vs inside flags:
 		local npcIndex = npcIndexPlus1 - 1
 		local x, y = n.x, mapHeight-1 - n.y
 		f:write('\t\t-- maps['..mapIndex..'].npcs['..npcIndex..'] = '..n, '\n')
-		f:write('\t\tnpcs['..npcIndexPlus1..'] = NPC{\n')
+		f:write('\t\tnpcs['..npcIndexPlus1..'] = Entity{\n')
 		f:write('\t\t\tstage = stage,\n')
 		f:write('\t\t\tstandPos = vec3('..x..', '..y..', 0),\n')
 
@@ -343,10 +355,12 @@ these are all outside vs inside flags:
 		f:write('\t\t\tshowDestName = '..d.showDestName..',\n')
 		f:write('\t\t}\n')
 	end
-	f:write('\n')
-	-- don't call start onload, call it after the shim layer is set up
-	--f:write('\t\tmap'..mapIndex..'_start?()\n')
-	f:write('\tend,\n')
-	f:write('},\n')
+	f:write[[
+	end,
+}
+
+end
+]]
+
 	f:close()
 end

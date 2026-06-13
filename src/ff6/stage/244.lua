@@ -396,7 +396,6 @@ stageArgs:insert{
 			setParentMap = 0,
 			showDestName = 0,
 		}
-
 	end,
 }
 

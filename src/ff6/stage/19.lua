@@ -91,9 +91,7 @@ stageArgs:insert{
 			stage = stage,
 			pos = vec3(38, 13, 1),
 			size = vec3(1, 1, 2),
-			onPlayerTouch = |...| do
-				mapTouch("map19_touch0", ...)
-			end,
+			onPlayerTouch = |...| mapTouch("map19_touch0", ...),
 		}
 
 		-- maps[19].touchTriggers[1] = {pos={x=38, y=38}, script={lo=39793, hi=2}}
@@ -101,9 +99,7 @@ stageArgs:insert{
 			stage = stage,
 			pos = vec3(38, 25, 1),
 			size = vec3(1, 1, 2),
-			onPlayerTouch = |...| do
-				mapTouch("map19_touch1", ...)
-			end,
+			onPlayerTouch = |...| mapTouch("map19_touch1", ...),
 		}
 
 		-- maps[19].touchTriggers[2] = {pos={x=41, y=39}, script={lo=39859, hi=2}}
@@ -111,9 +107,7 @@ stageArgs:insert{
 			stage = stage,
 			pos = vec3(41, 24, 1),
 			size = vec3(1, 1, 2),
-			onPlayerTouch = |...| do
-				mapTouch("map19_touch2", ...)
-			end,
+			onPlayerTouch = |...| mapTouch("map19_touch2", ...),
 		}
 
 		-- maps[19].touchTriggers[3] = {pos={x=41, y=40}, script={lo=39859, hi=2}}
@@ -121,9 +115,7 @@ stageArgs:insert{
 			stage = stage,
 			pos = vec3(41, 23, 1),
 			size = vec3(1, 1, 2),
-			onPlayerTouch = |...| do
-				mapTouch("map19_touch3", ...)
-			end,
+			onPlayerTouch = |...| mapTouch("map19_touch3", ...),
 		}
 
 		-- maps[19].touchTriggers[4] = {pos={x=38, y=26}, script={lo=39944, hi=2}}
@@ -131,9 +123,7 @@ stageArgs:insert{
 			stage = stage,
 			pos = vec3(38, 37, 1),
 			size = vec3(1, 1, 2),
-			onPlayerTouch = |...| do
-				mapTouch("map19_touch4", ...)
-			end,
+			onPlayerTouch = |...| mapTouch("map19_touch4", ...),
 		}
 
 		-- maps[19].touchTriggers[5] = {pos={x=38, y=17}, script={lo=40084, hi=2}}
@@ -141,9 +131,7 @@ stageArgs:insert{
 			stage = stage,
 			pos = vec3(38, 46, 1),
 			size = vec3(1, 1, 2),
-			onPlayerTouch = |...| do
-				mapTouch("map19_touch5", ...)
-			end,
+			onPlayerTouch = |...| mapTouch("map19_touch5", ...),
 		}
 
 		-- maps[19].bigdoors[0] = {pos={x=35, y=1}, length=0x05, mapIndex=0x027, destFacingDir=0x0, unknown_3_6=0x0, dest={x=26, y=52}}
@@ -158,7 +146,6 @@ stageArgs:insert{
 			setParentMap = 0,
 			showDestName = 0,
 		}
-
 	end,
 }
 

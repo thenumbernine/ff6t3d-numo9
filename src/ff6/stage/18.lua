@@ -20,7 +20,6 @@ stageArgs:insert{
 	onload = |stage|do
 		local npcs = {}
 		stage.npcs = npcs
-
 	end,
 }
 

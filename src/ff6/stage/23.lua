@@ -208,9 +208,7 @@ stageArgs:insert{
 			stage = stage,
 			pos = vec3(22, 11, 1),
 			size = vec3(1, 1, 2),
-			onPlayerTouch = |...| do
-				mapTouch("map23_touch0", ...)
-			end,
+			onPlayerTouch = |...| mapTouch("map23_touch0", ...),
 		}
 
 		-- maps[23].touchTriggers[1] = {pos={x=8, y=18}, script={lo=54493, hi=2}}
@@ -218,9 +216,7 @@ stageArgs:insert{
 			stage = stage,
 			pos = vec3(8, 13, 1),
 			size = vec3(1, 1, 2),
-			onPlayerTouch = |...| do
-				mapTouch("map23_touch1", ...)
-			end,
+			onPlayerTouch = |...| mapTouch("map23_touch1", ...),
 		}
 
 		-- maps[23].touchTriggers[2] = {pos={x=9, y=18}, script={lo=54526, hi=2}}
@@ -228,9 +224,7 @@ stageArgs:insert{
 			stage = stage,
 			pos = vec3(9, 13, 1),
 			size = vec3(1, 1, 2),
-			onPlayerTouch = |...| do
-				mapTouch("map23_touch2", ...)
-			end,
+			onPlayerTouch = |...| mapTouch("map23_touch2", ...),
 		}
 
 		-- maps[23].touchTriggers[3] = {pos={x=10, y=18}, script={lo=54513, hi=2}}
@@ -238,9 +232,7 @@ stageArgs:insert{
 			stage = stage,
 			pos = vec3(10, 13, 1),
 			size = vec3(1, 1, 2),
-			onPlayerTouch = |...| do
-				mapTouch("map23_touch3", ...)
-			end,
+			onPlayerTouch = |...| mapTouch("map23_touch3", ...),
 		}
 
 		-- maps[23].touchTriggers[4] = {pos={x=8, y=19}, script={lo=54563, hi=2}}
@@ -248,9 +240,7 @@ stageArgs:insert{
 			stage = stage,
 			pos = vec3(8, 12, 1),
 			size = vec3(1, 1, 2),
-			onPlayerTouch = |...| do
-				mapTouch("map23_touch4", ...)
-			end,
+			onPlayerTouch = |...| mapTouch("map23_touch4", ...),
 		}
 
 		-- maps[23].touchTriggers[5] = {pos={x=10, y=19}, script={lo=54563, hi=2}}
@@ -258,9 +248,7 @@ stageArgs:insert{
 			stage = stage,
 			pos = vec3(10, 12, 1),
 			size = vec3(1, 1, 2),
-			onPlayerTouch = |...| do
-				mapTouch("map23_touch5", ...)
-			end,
+			onPlayerTouch = |...| mapTouch("map23_touch5", ...),
 		}
 
 		-- maps[23].touchTriggers[6] = {pos={x=9, y=20}, script={lo=54563, hi=2}}
@@ -268,9 +256,7 @@ stageArgs:insert{
 			stage = stage,
 			pos = vec3(9, 11, 1),
 			size = vec3(1, 1, 2),
-			onPlayerTouch = |...| do
-				mapTouch("map23_touch6", ...)
-			end,
+			onPlayerTouch = |...| mapTouch("map23_touch6", ...),
 		}
 
 		-- maps[23].bigdoors[0] = {pos={x=23, y=32}, length=0x04, mapIndex=0x016, destFacingDir=0x2, unknown_3_6=0x0, dest={x=20, y=2}}
@@ -285,7 +271,6 @@ stageArgs:insert{
 			setParentMap = 0,
 			showDestName = 0,
 		}
-
 	end,
 }
 
