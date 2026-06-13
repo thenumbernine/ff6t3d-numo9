@@ -1934,6 +1934,9 @@ Client.render = |:|do
 	matortho(0, UI.size.x * 8, UI.size.y * 8, 0)
 	cls(nil, true)
 
+	-- hmm hack for ff6 script fade at the moment...
+	if scene.preDrawUI then scene:preDrawUI(client) end
+
 	for _,win in ipairs(self.winstack) do
 		if win.draw then
 			win:draw()

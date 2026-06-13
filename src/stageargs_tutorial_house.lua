@@ -173,7 +173,8 @@ NPC{
 	wanderIdle = true,
 	walkSpeed = 6 * 1,	-- 1 == slow
 	onAct = stopAndTurn(|ent, clientEnt, client|do
-		if not gameState.flag164_inWorldOfRuin then
+		--if not gameState[mapFlagIndex_inWoR] then
+		if false then
 			client:dialog[[
 This is a classroom for the beginner. Here we answer your questions about the world.
 Think of us as your advisors...

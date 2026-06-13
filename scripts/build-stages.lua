@@ -130,7 +130,7 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	local f = assert((outSrcDir/(mapIndex..'.lua')):open'w')
 
 	f:write[[
-return |stageArgs|do
+return |stageArgs, mapTouch|do
 local vec3 = require 'vec.vec3'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName

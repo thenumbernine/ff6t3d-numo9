@@ -19,8 +19,19 @@ local charNames = require 'charstats'.charNames	-- 1-based
 local jobs = require 'jobs'
 
 
+--[[
+when integrating with save(), what to save ...
+- current 16 character stats
+- current map
+- gameState's mapFlags
+- view position? or nah?
+- currentPartyIndex
+- partyCharIndexes ... and maybe a mapping between them and the underlying entity system? or to the client.armies[i].ents[j] ?
+- and then the underlying save-player-armies system
+--]]
+
 local client		-- welp the game was only ever one player at a time so ...
-local currentStage	-- TODO just use client.stage always?
+local currentStage
 
 -- ok I'll stuff the generated functions here I guess
 
@@ -30,7 +41,7 @@ local currentStage	-- TODO just use client.stage always?
 -- here's where functions that the generated code calls to intermediate with my F.C."ROM"s stuff.
 
 -- holds game-state flags
-local gameState = {}
+gameState = {}
 
 -- in the game i wrote, there was no master ent list per client, just clients -> armies -> ents
 -- so I'll store the master list here separately
@@ -102,13 +113,13 @@ end
 -- my armies dont have empty slots
 -- but ff6 does ...
 -- gotta store that mapping separately as well...
-local partyCharIndexes = {
+partyCharIndexes = {
 	[0] = range(16):mapi(function() return 0 end),
 	{255, 255, 255, 255},
 	{255, 255, 255, 255},
 	{255, 255, 255, 255},
 }
-local currentPartyIndex = 1
+currentPartyIndex = 1
 
 -- charIndex, partyIndex, slotIndex all 0-based
 -- if slotIndex is nil then first slot is assigned
@@ -628,24 +639,31 @@ local spcInterrupt = ||do end
 local fadeInSong = |args|do end	-- TODO
 local fadeOutSong = |args|do end
 
-local fadeThread
-local fadeIn = |dt| do
+local fadeThread	-- drawThreads
+local fadeAmount = 1	--- start fully black
+local fadeOver = |dt, from, to|do
+	if fadeThread then
+		client.drawThreads:remove(fadeThread)
+		fadeThread = nil
+	end
 	-- what's the default fade time?
 	dt ??= 1
-	-- need to block old fadeThread?
-	fadeThread = fork(|| do
-		-- TODO
-		sleep(dt)
+	if dt <= 0 then return end	-- error?
+	local startTime = time()
+	local endTime = startTime + dt
+	-- drawThreads are called right before clearing HD2DFlags and Lights:endFrame
+	-- so go ahead and do that anyways?
+	fadeThread = client:fork(|| do
+		while true do
+			fadeAmount = math.clamp(1 - (time() - startTime) / dt, 0, 1)
+			if fadeAmount <= 0 then return end
+			yield()
+		end
 	end)
 end
-local fadeOut = |dt| do
-	-- what's the default fade time?
-	dt ??= 1
-	fadeThread = fork(|| do
-		-- TODO
-		sleep(dt)
-	end)
-end
+local fadeIn = |dt| fadeOver(dt, 1, 0)
+local fadeOut = |dt| fadeOver(dt, 0, 1)
+
 local waitForFade = ||do
 	if fadeThread then join(fadeThread) end
 	fadeThread = nil
@@ -3649,12 +3667,32 @@ assert.type(anims![1+i].name, 'string')
 	--]=]
 end
 
+-- TODO just do a drawThread?
 scene.updateClient = |:, client|do
 	-- manual update view until I do this in client.lua ...
 	if view
 	and client.view.manual
 	then
 		client.view.destCenter:set(view.pos)
+	end
+end
+
+local matpush = require 'numo9.matstack'.push
+local matpop = require 'numo9.matstack'.pop
+local colors = require 'util'.colors
+local UI = require 'ui'
+scene.preDrawUI = |:, client|do
+-- TODO TODO TODO why is the lightmap being drawn with the solid rect?
+	do --if fadeAmount > 0 then
+		local l = math.floor(31 * fadeAmount)
+		local c = l
+			| (l << 5)
+			| (l << 10)
+			| 0x8000	-- does alpha matter for subtract blend with constant color?
+		pokew(ramaddr'blendColor', c)
+		blend(6)	-- subtract from constant color
+		rect(0, 0, UI.size.x * 8, UI.size.y * 8, colors.white)	-- push/pop palette also?
+		blend(-1)
 	end
 end
 

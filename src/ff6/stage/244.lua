@@ -1,4 +1,4 @@
-return |stageArgs|do
+return |stageArgs, mapTouch|do
 local vec3 = require 'vec.vec3'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName

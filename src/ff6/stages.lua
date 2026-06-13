@@ -36,10 +36,10 @@ stageArgs:insert{
 
 -- used in intro scene:
 
-require 'ff6.stage.18'(stageArgs)
-require 'ff6.stage.19'(stageArgs)
-require 'ff6.stage.20'(stageArgs)
-require 'ff6.stage.23'(stageArgs)
-require 'ff6.stage.244'(stageArgs)
+require 'ff6.stage.18'(stageArgs, mapTouch)
+require 'ff6.stage.19'(stageArgs, mapTouch)
+require 'ff6.stage.20'(stageArgs, mapTouch)
+require 'ff6.stage.23'(stageArgs, mapTouch)
+require 'ff6.stage.244'(stageArgs, mapTouch)
 
 end
