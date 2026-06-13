@@ -10,6 +10,7 @@ local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local mapTouch = |callbackKey, triggerEnt, playerEnt|do
 	if inScript then return end	-- if we're mid-cutscene then return
 
+print(callbackKey)
 	local f = _G[callbackKey]
 	if not f then return end
 

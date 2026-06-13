@@ -236,7 +236,7 @@ end
 -- ... wait does this do the same as partySetChars,
 --  or is it separate?
 local charSetParty = |charIndex, partyIndex|do
---print('charSetParty', charIndex, partyIndex)
+print('charSetParty', charIndex, partyIndex)
 	party_moveCharTo(charIndex, partyIndex)
 end
 
@@ -337,11 +337,21 @@ local setCharSwitchFlags=|cond|do
 	end
 end
 
--- this is different from charSetParty ...
--- what does it even do?
+--[[
+this is different from charSetParty ...
+what does it even do?
+
+looks like charSetParty is called once and is permanent SRAM modification
+while partySetChars is temporary for cutscenes
+(and then after the script is done, restore the party)
+
+but sometimes this is called with preceding/interspersed 255's,
+meaning it looks like it is used for rearranging the party?
+--]]
 local partySetChars = |...|do
---print('partySetChars', ...)
-	-- first remove all in currentPartyIndex
+	partyCharacterIndexes = {...}
+print('partySetChars', ...)
+	--[[ first remove all in currentPartyIndex
 	for i=1,4 do
 		party_moveCharTo(partyCharIndexes[currentPartyIndex][i], 0)
 	end
@@ -350,6 +360,7 @@ local partySetChars = |...|do
 		local charIndex = select(i, ...) or 255
 		party_moveCharTo(charIndex, currentPartyIndex, i-1)
 	end
+	--]]
 end
 
 -- everything8215's docs say this should "give user control"
@@ -711,6 +722,12 @@ local battle = |args|do
 	local Stage = require 'stage'
 
 	scriptStopUserControl()	-- regain control for battle
+	local hiddens = characters:map(|ch| ch.hidden)	-- push hidden
+	local solids = characters:map(|ch| ch.solid)	-- push solid
+	for _,ch in ipairs(characters) do
+		ch.hidden = false
+		ch.solid = true
+	end
 
 	local battle = Stage.playerFightRandomPlacement(
 		client,
@@ -719,6 +736,11 @@ local battle = |args|do
 	-- wait for battle to finish
 	join(battle.updateThread)
 
+	-- pop hidden and solid
+	for k,ch in ipairs(characters) do
+		ch.hidden = hiddens[k]
+		ch.solid = solids[k]
+	end
 	scriptStartUserControl()	-- back you go
 end
 
@@ -1397,7 +1419,9 @@ map19_touch0=||do
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objScrollTo(objIndex)
 	end}
-	partySetChars(0)
+	partySetChars(0)	-- terra (what happened to vicks and wedge?)
+						-- or maybe when script is done, we restore the party to the char party flags?
+						-- then that means partySetChars shouldn't modify those flags?????!??L!JW?KLEJWLK
 	objSetVisible(0, true)
 	sortObjects()
 	createObj(14)
