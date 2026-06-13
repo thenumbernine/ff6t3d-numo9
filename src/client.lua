@@ -1501,7 +1501,7 @@ Client.update = |:|do
 	-- TODO do we ever want the client on a stage that its lead ent isn't on?
 	-- ... yes
 	local stage =
-		self.stage	-- manual override, only used in scene_generated so far...
+		self.stage	-- manual override, only used in ff6.scene so far...
 		or ent.stage
 
 	local walkSpeed = ent.walkSpeed * dt

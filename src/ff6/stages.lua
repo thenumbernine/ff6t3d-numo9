@@ -18,13 +18,17 @@ local NPC = Entity:subclass()
 
 -- binding layer
 local mapTouch = |callbackKey, triggerEnt, playerEnt|do
+	if inScript then return end	-- if we're mid-cutscene then return
+
 	local f = _G[callbackKey]
 	if not f then return end
 
 	local th = fork(||do
-		onStartScript()	-- disables client, disables further touches ...
+		inScript = true
+		scriptStartUserControl()	-- disables client, disables further touches ...
 		f()
-		onFinishScript()
+		scriptStopUserControl()
+		inScript = false
 	end)
 end
 

@@ -192,5 +192,5 @@ end
 --scene = require 'scene_3'			-- WoB flat side outside Narshe
 --scene = require 'scene_4'			-- my start at a Narshe Intro
 --scene = require 'scene_tutorial_house'
-scene = require 'scene_generated'		-- my attempt to auto-generated the whole game
+scene = require 'ff6.scene'		-- my attempt to auto-generated the whole game
 scene?:start()

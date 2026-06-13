@@ -1169,7 +1169,7 @@ require 'stageargs_tutorial_house'(stageArgs)
 		drawBackground = Stage.drawBackground_black,
 	}
 
-require 'stageargs_generated'(stageArgs)
+require 'ff6.stages'(stageArgs)
 
 end
 

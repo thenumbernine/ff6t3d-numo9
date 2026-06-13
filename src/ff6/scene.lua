@@ -656,7 +656,7 @@ local dialog = |text, args| do
 end
 
 -- global for stageargs to call
-onStartScript=||do
+scriptStartUserControl=||do
 	-- on start thread
 	client.canTurnCamera = false
 	client.canControlLeader = false
@@ -664,7 +664,7 @@ onStartScript=||do
 	client.armies[currentPartyIndex].client = nil	-- don't do auto-follow or touch-triggers
 end
 
-onFinishScript=||do
+scriptStopUserControl=||do
 	-- do we always regain party control after the event script ends?
 	client.canTurnCamera = true
 	client.canControlLeader = true
@@ -689,7 +689,7 @@ local battle = |args|do
 	local formationIndex = table.pickRandom(eventBattleOptions![args!.eventBattleOptionsIndex])
 	local Stage = require 'stage'
 
-	onFinishScript()	-- regain control for battle
+	scriptStopUserControl()	-- regain control for battle
 
 	local battle = Stage.playerFightRandomPlacement(
 		client,
@@ -698,7 +698,7 @@ local battle = |args|do
 	-- wait for battle to finish
 	join(battle.updateThread)
 
-	onStartScript()	-- back you go
+	scriptStartUserControl()	-- back you go
 end
 
 local post_battle = ||do
@@ -3524,9 +3524,9 @@ end
 
 
 -- TODO get rid of scenes, just use the game script start function
-local scene_generated = {}
+local scene = {}
 
-scene_generated.startClient = |:, client_, loaded|do
+scene.startClient = |:, client_, loaded|do
 	client = client_
 	-- [=[ do things through the generated game script
 	-- to do this, make sure the 0-15 characters are first generated
@@ -3585,9 +3585,11 @@ assert.type(anims![1+i].name, 'string')
 	end
 
 	mainThread = fork(||do
-		onStartScript()
+		inScript = true
+		scriptStartUserControl()
 		GameStart()
-		onFinishScript()
+		scriptStopUserControl()
+		inScript = false
 	end)
 
 	--]=]
@@ -3647,7 +3649,7 @@ assert.type(anims![1+i].name, 'string')
 	--]=]
 end
 
-scene_generated.updateClient = |:, client|do
+scene.updateClient = |:, client|do
 	-- manual update view until I do this in client.lua ...
 	if view
 	and client.view.manual
@@ -3656,4 +3658,4 @@ scene_generated.updateClient = |:, client|do
 	end
 end
 
-return scene_generated
+return scene
