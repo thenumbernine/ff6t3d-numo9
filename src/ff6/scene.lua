@@ -96,6 +96,10 @@ local mapFlagGet = |flagIndex|do
 	end
 end
 
+local battleFlagGet = |flagIndex|do
+	if flagIndex == 64 then return true end	-- something about losing
+end
+
 -- call a callback associated with a character-index
 --  based on whether that character's flag is set (flags 416-431)
 local charSwitch = |opts|do
@@ -744,10 +748,6 @@ local battle = |args|do
 	scriptStartUserControl()	-- back you go
 end
 
-local post_battle = ||do
-end
-
-
 
 ----------------------------------------------------------------
 -- THE GENERATED GAME SCRIPT                                  --
@@ -890,6 +890,90 @@ RestoreParty=||do
 	objRemoveStatus(50, 0x4000)
 	objRemoveStatus(51, 0x4000)
 	objRemoveStatus(52, 0x4000)
+end
+
+--_0ce566:
+GameOver=||do
+	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, vehicle=0, manualFadeIn=true}
+	fadeOutSong{speed=160}
+	objSetVehicle(49, 0, nil)
+	objSetVehicle(50, 0, nil)
+	objSetVehicle(51, 0, nil)
+	objSetVehicle(52, 0, nil)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+		changeLayerPriority(0)
+	end}
+	objScript{objIndex=50, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+		changeLayerPriority(0)
+	end}
+	objScript{objIndex=51, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+		changeLayerPriority(0)
+	end}
+	objScript{objIndex=52, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+		changeLayerPriority(0)
+	end}
+	objSetVisible(49, true)
+	objSetVisible(50, false)
+	objSetVisible(51, false)
+	objSetVisible(52, false)
+	updateParty()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	clearOverlay()
+	shakeScreen(244)
+	if not (
+		gameState.mapFlag683
+		or gameState.mapFlag684
+		or gameState.mapFlag685
+		or gameState.mapFlag686
+	) then
+		stopTimer(0)
+		stopTimer(1)
+		stopTimer(2)
+		stopTimer(3)
+	end
+
+	fadeIn(4)
+	waitForFade()
+	sleep(1)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 21, false)
+	end}
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 34, false)
+	end}
+	sleep(1/4)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+	end}
+	sleep(1)
+	playSong(62)
+	sleep(1)
+	dialog("[22]/[KEYPRESS]", {hideBG=true,bottomOfScreen=true})
+	fadeOutSong{speed=128}
+	fadeOut(4)
+	waitForFade()
+	sleep(6/4)
+	objSetVisible(49, false)
+	objSetVisible(50, false)
+	objSetVisible(51, false)
+	objSetVisible(52, false)
+	sortObjects()
+	setScreenLocked(false)
+	reloadSavedGame()
+end
+
+--_0a5ea9:
+PostBattle=||do
+	if not battleFlagGet(64) then
+		GameOver()
+	end
 end
 
 --_0c36a6:
@@ -1500,7 +1584,7 @@ map19_touch1=||do
 		objSetDir(objIndex, 3)
 	end}
 	battle{eventBattleOptionsIndex=1, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49, false)
 	objSetVisible(50, false)
 	sortObjects()
@@ -1550,7 +1634,7 @@ map19_touch2=||do
 		objMove(objIndex, 3, 2)
 	end}
 	battle{eventBattleOptionsIndex=0, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(51, false)
 	sortObjects()
 	fadeIn()
@@ -1623,7 +1707,7 @@ map19_touch4=||do
 		objMove(objIndex, 3, 4)
 	end}
 	battle{eventBattleOptionsIndex=2, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(51, false)
 	objSetVisible(52, false)
 	sortObjects()
@@ -1644,7 +1728,7 @@ map19_touch4=||do
 		objMove(objIndex, 3, 4)
 	end}
 	battle{eventBattleOptionsIndex=1, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49, false)
 	objSetVisible(50, false)
 	sortObjects()
@@ -1717,7 +1801,7 @@ map19_touch5=||do
 		objMove(objIndex, 0, 3)
 	end}
 	battle{eventBattleOptionsIndex=3, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(51, false)
 	objSetVisible(52, false)
 	objSetVisible(49, false)
