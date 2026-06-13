@@ -6,7 +6,7 @@ ok so
 
 this script is gonna ...
 - pop out args for Stage ctor, including their onLoad which creates entities for everything ... npcs, treasures, doors, bigdoors, touch-triggers.
-- make palettes, and print out the paletteBlobNameForIndex
+- make palettes, and output the paletteBlobNameForIndex
 
 ( to do with the hand tuned script of everything)
 ... but not doing anything for voxelmaps just yet.
@@ -17,13 +17,20 @@ local table = require 'ext.table'
 local range = require 'ext.range'
 
 -- load ROM relative to exec path
-print'--[['
-local infn = assert(..., "expected ROM filename")
+local infn = ... or '../../../ff6/ff3usa.sfc'
+assert(infn, "expected ROM filename")
 local game = require 'ff6'((assert(path(infn):read())))
-print'--]]'
 
 -- then chdir to the script's location
 path(arg[0]):getdir():cd()
+
+-- output to scripts/stageargs/
+-- TODO organize autogen of ff6 stuff, like 'dbgen' in old TacticsLua
+local outSrcDir = path'stages'
+outSrcDir:mkdir()
+
+local outPalDir = path'palettes'
+outPalDir:mkdir()
 
 --[=[
 -- then add numo9s location to the requires...
@@ -38,87 +45,90 @@ but all the others ... hmm ...
 --]]
 --------------------------  palettes --------------------------
 -- [==[
-print()
-print'-- paletteBlobNameForIndex entries:'
-print()
-
---[[
-for palettes ... maps have 16*8*48 = 6144 = 256*24 palettes...
-- WoB & WoR
-- serpent trench
-- WoB airship & WoR airship
---]]
-local paletteFileIndex = 41
-local dstpath = path'out'
-local function copyPals(title)
-	for i=1,math.huge do
-		local src = dstpath/('palette'..i..'.png')
-		if not src:exists() then break end
-		local dst = 'prelim/voxelmaps/palette'..paletteFileIndex..'.png'
-		src:move(dst)
-		print("\t'"..title..' #'..(i-1).."',	-- "..paletteFileIndex)
-		paletteFileIndex = paletteFileIndex + 1
-	end
-end
-
-local makePaletteSets = require 'ff6.graphics'.makePaletteSets
--- map palettes 1-24 ...
-makePaletteSets(
-	game,
-	dstpath,
-	game.mapPalettes,
-	ffi.sizeof(game.mapPalettes) / ffi.sizeof(game.RGBA5551),
-	function(index) return bit.band(0xf, index) == 0 end
-)
-copyPals'generated maps'
-
-makePaletteSets(
-	game,
-	dstpath,
-	game.WoBPalettes,
-	(
-		ffi.sizeof(game.WoBPalettes)
-		+ ffi.sizeof(game.WoRPalettes)
-	) / ffi.sizeof(game.RGBA5551),
-	function(index) return bit.band(0xf, index) == 0 end
-)
-copyPals'world'
-
-makePaletteSets(
-	game,
-	dstpath,
-	game.setzerAirshipPalette,
-	(
-		ffi.sizeof(game.setzerAirshipPalette)
-		+ ffi.sizeof(game.darylAirshipPalette)
-	) / ffi.sizeof(game.RGBA5551),
-	function(index) return bit.band(0xf, index) == 0 end
-)
-copyPals'airship'
-
 do
-	local serpentTrenchPalette = game.decompress(
-		game.SerpentTrenchPalettesCompressed,
-		ffi.sizeof(game.SerpentTrenchPalettesCompressed)
-	)
+	local f = assert((outSrcDir/'palettes.lua'):open'w')
+	f:write'\n'
+	f:write'-- paletteBlobNameForIndex entries:\n'
+	f:write'\n'
+
+	--[[
+	for palettes ... maps have 16*8*48 = 6144 = 256*24 palettes...
+	- WoB & WoR
+	- serpent trench
+	- WoB airship & WoR airship
+	--]]
+	local paletteFileIndex = 41
+	local tmpDir = path'tmp'	-- because makePaletteSets uses fixed filenames and i'm too lazy to rework it right now
+	local function copyPals(title)
+		for i=1,math.huge do
+			local src = tmpDir/('palette'..i..'.png')
+			if not src:exists() then break end
+			src:move(outPalDir/('palette'..paletteFileIndex..'.png'))
+			f:write("\t'"..title..' #'..(i-1).."',	-- "..paletteFileIndex..'\n')
+			paletteFileIndex = paletteFileIndex + 1
+		end
+	end
+
+	local makePaletteSets = require 'ff6.graphics'.makePaletteSets
+	-- map palettes 1-24 ...
 	makePaletteSets(
 		game,
-		dstpath,
-		serpentTrenchPalette,
-		#serpentTrenchPalette / ffi.sizeof(game.RGBA5551),
+		tmpDir,
+		game.mapPalettes,
+		ffi.sizeof(game.mapPalettes) / ffi.sizeof(game.RGBA5551),
 		function(index) return bit.band(0xf, index) == 0 end
 	)
-	copyPals'serpent trench'
+	copyPals'generated maps'
+
+	makePaletteSets(
+		game,
+		tmpDir,
+		game.WoBPalettes,
+		(
+			ffi.sizeof(game.WoBPalettes)
+			+ ffi.sizeof(game.WoRPalettes)
+		) / ffi.sizeof(game.RGBA5551),
+		function(index) return bit.band(0xf, index) == 0 end
+	)
+	copyPals'world'
+
+	makePaletteSets(
+		game,
+		tmpDir,
+		game.setzerAirshipPalette,
+		(
+			ffi.sizeof(game.setzerAirshipPalette)
+			+ ffi.sizeof(game.darylAirshipPalette)
+		) / ffi.sizeof(game.RGBA5551),
+		function(index) return bit.band(0xf, index) == 0 end
+	)
+	copyPals'airship'
+
+	do
+		local serpentTrenchPalette = game.decompress(
+			game.SerpentTrenchPalettesCompressed,
+			ffi.sizeof(game.SerpentTrenchPalettesCompressed)
+		)
+		makePaletteSets(
+			game,
+			tmpDir,
+			serpentTrenchPalette,
+			#serpentTrenchPalette / ffi.sizeof(game.RGBA5551),
+			function(index) return bit.band(0xf, index) == 0 end
+		)
+		copyPals'serpent trench'
+	end
+
+	f:close()
 end
 --]==]
 
 --------------------------  stage args --------------------------
-print()
-print'-- stageArgs entries:'
-print()
 
 -- TODO output this one file per map
 for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
+	local f = assert((outSrcDir/('stage'..mapIndex..'.lua')):open'w')
+
 	local mapInfo = game.getMap(mapIndex)
 	local layerSizes = mapInfo.layerSizes
 	local mapWidth, mapHeight = layerSizes[1].x, layerSizes[1].y
@@ -131,18 +141,18 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	if name == '' then name = nil end
 	local ident = table{tostring(mapIndex), name}:concat' - '
 
-	print()
-	print('-- map '..ident)
-	print('stageArgs:insert{')
+	f:write'\n'
+	f:write('-- map ', ident, '\n')
+	f:write('stageArgs:insert{\n')
 	-- game args:
-	print('\tname = "generated maps #'..mapIndex..'",')
-	print('\tvoxelmap = "generated maps #'..mapIndex..'",')
+	f:write('\tname = "generated maps #'..mapIndex..'",\n')
+	f:write('\tvoxelmap = "generated maps #'..mapIndex..'",\n')
 	-- TODO based on tiles
-	print('\tsheet = sheetBlobIndexForName!["generated maps #'..mapIndex..'"],')
+	f:write('\tsheet = sheetBlobIndexForName!["generated maps #'..mapIndex..'"],\n')
 	-- TODO based on palette
 	local paletteIndex = bit.lshift(mapInfo.map.palette, 7)	-- map palettes are 16 x 8 x 48 ... each map palette index is 16x8=128 rgba entries
-	print('\tpalette = paletteBlobIndexForName!["generated maps #0"] + ('..('0x%x'):format(paletteIndex)..' >> 8),')
-	print('\tpaletteOffset = '..('0x%x'):format(paletteIndex)..' & 0xff,')
+	f:write('\tpalette = paletteBlobIndexForName!["generated maps #0"] + ('..('0x%x'):format(paletteIndex)..' >> 8),\n')
+	f:write('\tpaletteOffset = '..('0x%x'):format(paletteIndex)..' & 0xff,\n')
 	--[[
 exit border will turn into parent map
 	exitBorderDestStageIndex = "Narshe",
@@ -182,94 +192,94 @@ these are all outside vs inside flags:
 		'enableBattles',
 	} do
 		if mapInfo.map[field] ~= 0 then
-			print('', field..'=true,')
+			f:write('', field..'=true,\n')
 		end
 	end
 	-- game args:
-	print('\tvoxelmapCullSideFlags = 0,')
-	print('\tdrawBackground = Stage.drawBackground_black,')
-	print('\tonload = |stage|do')
-	print('\t\tlocal npcs = {}')	-- keep track of npcs for the generated script's object commands
-	print('\t\tstage.npcs = npcs')
+	f:write('\tvoxelmapCullSideFlags = 0,\n')
+	f:write('\tdrawBackground = Stage.drawBackground_black,\n')
+	f:write('\tonload = |stage|do\n')
+	f:write('\t\tlocal npcs = {}\n')	-- keep track of npcs for the generated script's object commands
+	f:write('\t\tstage.npcs = npcs\n')
 
 	for npcIndexPlus1,n in ipairs(mapInfo.npcs) do
 		local npcIndex = npcIndexPlus1 - 1
 		local x, y = n.x, mapHeight-1 - n.y
-		print('\t\t-- maps['..mapIndex..'].npcs['..npcIndex..'] = '..n)
-		print('\t\tnpcs['..npcIndexPlus1..'] = NPC{')
-		print('\t\t\tstage = stage,')
-		print('\t\t\tstandPos = vec3('..x..', '..y..', 0),')
+		f:write('\t\t-- maps['..mapIndex..'].npcs['..npcIndex..'] = '..n, '\n')
+		f:write('\t\tnpcs['..npcIndexPlus1..'] = NPC{\n')
+		f:write('\t\t\tstage = stage,\n')
+		f:write('\t\t\tstandPos = vec3('..x..', '..y..', 0),\n')
 
-		print('\t\t\tanim = anims[1+'..n.graphics..'],')
-		print("\t\t\tpalette = paletteBlobIndexForName!['Characters #1'] + ("..n.palette.." >> 4),")
-		print('\t\t\tpaletteOffset = ('..n.palette..' & 0xf) << 4,')
+		f:write('\t\t\tanim = anims[1+'..n.graphics..'],\n')
+		f:write("\t\t\tpalette = paletteBlobIndexForName!['Characters #1'] + ("..n.palette.." >> 4),\n")
+		f:write('\t\t\tpaletteOffset = ('..n.palette..' & 0xf) << 4,\n')
 
-		print('\t\t\tdirIndex = 3 & (1 - '..n.direction_or_type..'),')
+		f:write('\t\t\tdirIndex = 3 & (1 - '..n.direction_or_type..'),\n')
 
 		if n.movement == 0 then	-- none
 		elseif n.movement == 1 then -- user
-			print('\t\t\tmovementIsUserControlled_TODO = true,')
+			f:write('\t\t\tmovementIsUserControlled_TODO = true,\n')
 		elseif n.movement == 2 then	-- script (address?)
-			print('\t\t\tmovementIsScriptControlled_TODO = true,')
+			f:write('\t\t\tmovementIsScriptControlled_TODO = true,\n')
 		elseif n.movement == 3 then	-- random
-			print('\t\t\twanderIdle = true,')
+			f:write('\t\t\twanderIdle = true,\n')
 		else
-			print('\t\t\tmovementIsUnknown_TODO = '..n.movement..',')
+			f:write('\t\t\tmovementIsUnknown_TODO = '..n.movement..',\n')
 		end
-		print('\t\t\twalkSpeed = 6 * '..n.speed..',')
-		print('\t\t\tonAct = |ent, clientEnt, client|do')
-		print('\t\t\t\tmap'..mapIndex..'_npc'..npcIndex..'?()')
-		print('\t\t\tend,')
-		print('\t\t}')
+		f:write('\t\t\twalkSpeed = 6 * '..n.speed..',\n')
+		f:write('\t\t\tonAct = |ent, clientEnt, client|do\n')
+		f:write('\t\t\t\tmap'..mapIndex..'_npc'..npcIndex..'?()\n')
+		f:write('\t\t\tend,\n')
+		f:write('\t\t}\n')
 	end
 
 	for treasureIndexPlus1,t in ipairs(mapInfo.treasures) do
 		local treasureIndex = treasureIndexPlus1-1
 		local x = t.pos.x
 		local y = mapHeight-1 - t.pos.y
-		print()
-		print('\t\t-- maps['..mapIndex..'].treasures['..treasureIndex..'] = '..t)
-		print('\t\tTreasure{')
-		print('\t\t\tstage = stage,')
-		print('\t\t\tstandPos = vec3('..x..', '..y..', 0),')
-		print('\t\t', "gameStateKey = 'treasureFlag"..t.flag.."',")
+		f:write('\n')
+		f:write('\t\t-- maps['..mapIndex..'].treasures['..treasureIndex..'] = '..t, '\n')
+		f:write('\t\tTreasure{\n')
+		f:write('\t\t\tstage = stage,\n')
+		f:write('\t\t\tstandPos = vec3('..x..', '..y..', 0),\n')
+		f:write('\t\t', "gameStateKey = 'treasureFlag"..t.flag.."',\n")
 		if t.type == 0 then
-		print('\t\t\tonAct = |ent, clientEnt, client| client:dialog"Empty!",')
+		f:write('\t\t\tonAct = |ent, clientEnt, client| client:dialog"Empty!",\n')
 		elseif t.type == 1 then
 			-- points to game.formations[0]
-			--print('\t', "\tmonsterFormationIndex="..t.battleOrItemOrGP..",")
-			print('\t\t\tbattle = {')
+			--f:write('\t', "\tmonsterFormationIndex="..t.battleOrItemOrGP..",\n")
+			f:write('\t\t\tbattle = {\n')
 			local formation = game.formations + t.battleOrItemOrGP
 			for k=1,6 do
 				if formation:getMonsterActive(k) then
-					print("\t\t\t\tmonsters['"..game.monsterNames[formation:getMonsterIndex(k)].."',")
+					f:write("\t\t\t\tmonsters['"..game.monsterNames[formation:getMonsterIndex(k)].."',\n")
 				end
 			end
 			-- then if you want, game.formation2s[i] holds all the extra info, like music, back, pincer, etc
-			print('\t\t\t},')
+			f:write('\t\t\t},\n')
 		elseif t.type == 2 then
-			--print("\t\t\titemIndex="..t.battleOrItemOrGP..',')
-			print("\t\t\titems = {items['"..game.itemNames[t.battleOrItemOrGP].."']},")
+			--f:write("\t\t\titemIndex="..t.battleOrItemOrGP..',\n')
+			f:write("\t\t\titems = {items['"..game.itemNames[t.battleOrItemOrGP].."']},\n")
 		elseif t.type == 3 then
-			print("\t\t\tgold = "..(t.battleOrItemOrGP * 100)..",")
+			f:write("\t\t\tgold = "..(t.battleOrItemOrGP * 100)..",\n")
 		else
 			error("error('TODO t.type=="..tostring(t.type).."',")
 		end
-		print('\t\t}')
+		f:write('\t\t}\n')
 	end
 
 	for touchTriggerIndexPlus1,t in ipairs(mapInfo.touchTriggers) do
 		local touchTriggerIndex = touchTriggerIndexPlus1-1
 		local x = t.pos.x
 		local y = mapHeight-1 - t.pos.y
-		print()
-		print('\t\t-- maps['..mapIndex..'].touchTriggers['..touchTriggerIndex..'] = '..t)
-		print('\t\tTouchTrigger{')
-		print('\t\t\tstage = stage,')
-		print('\t\t\tpos = vec3('..x..', '..y..', 1),')
-		print('\t\t\tsize = vec3(1, 1, 2),')
-		print('\t\t\tonPlayerTouch = |...| mapTouch("map'..mapIndex..'_touch'..touchTriggerIndex..'", ...),')
-		print('\t\t}')
+		f:write('\n')
+		f:write('\t\t-- maps['..mapIndex..'].touchTriggers['..touchTriggerIndex..'] = '..t, '\n')
+		f:write('\t\tTouchTrigger{\n')
+		f:write('\t\t\tstage = stage,\n')
+		f:write('\t\t\tpos = vec3('..x..', '..y..', 1),\n')
+		f:write('\t\t\tsize = vec3(1, 1, 2),\n')
+		f:write('\t\t\tonPlayerTouch = |...| mapTouch("map'..mapIndex..'_touch'..touchTriggerIndex..'", ...),\n')
+		f:write('\t\t}\n')
 	end
 
 	for doorIndexPlus1,d in ipairs(mapInfo.doors) do
@@ -284,19 +294,19 @@ these are all outside vs inside flags:
 		local destX = d.dest.x
 		local destY = -d.dest.y
 
-		print()
-		print('\t\t-- maps['..mapIndex..'].doors['..doorIndex..'] = '..d)
-		print('\t\tEntrance{')
-		print('\t\t\tstage = stage,')
-		print('\t\t\tstandPos = vec3('..x..', '..y..', 0),')
-		print('\t\t\tdestStageIndex = '..d.mapIndex..',')
-		print('\t\t\tdestPos = vec3('..destX..', '..destY..', 0),')
-		print('\t\t\tturnDirIndex = 3 & (1 - '..d.destFacingDir..'),')	-- TODO this also needs the current direction factored out of it ... or a new arg for Entrance for direclty-setting the direciton (instead of offsetting it)
+		f:write('\n')
+		f:write('\t\t-- maps['..mapIndex..'].doors['..doorIndex..'] = '..d, '\n')
+		f:write('\t\tEntrance{\n')
+		f:write('\t\t\tstage = stage,\n')
+		f:write('\t\t\tstandPos = vec3('..x..', '..y..', 0),\n')
+		f:write('\t\t\tdestStageIndex = '..d.mapIndex..',\n')
+		f:write('\t\t\tdestPos = vec3('..destX..', '..destY..', 0),\n')
+		f:write('\t\t\tturnDirIndex = 3 & (1 - '..d.destFacingDir..'),\n')	-- TODO this also needs the current direction factored out of it ... or a new arg for Entrance for direclty-setting the direciton (instead of offsetting it)
 		-- TODO implement these
-		print('\t\t\tzLevel = '..d.zLevel..',')
-		print('\t\t\tsetParentMap = '..d.setParentMap..',')
-		print('\t\t\tshowDestName = '..d.showDestName..',')
-		print('\t\t}')
+		f:write('\t\t\tzLevel = '..d.zLevel..',\n')
+		f:write('\t\t\tsetParentMap = '..d.setParentMap..',\n')
+		f:write('\t\t\tshowDestName = '..d.showDestName..',\n')
+		f:write('\t\t}\n')
 	end
 
 	for doorIndexPlus1,d in ipairs(mapInfo.bigDoors) do
@@ -318,24 +328,25 @@ these are all outside vs inside flags:
 			sizeY = sizeY + d.length
 			y = y + d.length
 		end
-		print()
-		print('\t\t-- maps['..mapIndex..'].bigdoors['..doorIndex..'] = '..d)
-		print('\t\tEntrance{')
-		print('\t\t\tstage = stage,')
-		print('\t\t\tstandPos = vec3('..x..', '..y..', 0),')
-		print('\t\t\tsize = {'..sizeX..', '..sizeY..', 2},')
-		print('\t\t\tdestStageIndex = '..d.mapIndex..',')
-		print('\t\t\tdestPos = vec3('..destX..', '..destY..', 0),')
-		print('\t\t\tturnDirIndex = 3 & (1 - '..d.destFacingDir..'),')
+		f:write('\n')
+		f:write('\t\t-- maps['..mapIndex..'].bigdoors['..doorIndex..'] = '..d, '\n')
+		f:write('\t\tEntrance{\n')
+		f:write('\t\t\tstage = stage,\n')
+		f:write('\t\t\tstandPos = vec3('..x..', '..y..', 0),\n')
+		f:write('\t\t\tsize = {'..sizeX..', '..sizeY..', 2},\n')
+		f:write('\t\t\tdestStageIndex = '..d.mapIndex..',\n')
+		f:write('\t\t\tdestPos = vec3('..destX..', '..destY..', 0),\n')
+		f:write('\t\t\tturnDirIndex = 3 & (1 - '..d.destFacingDir..'),\n')
 		-- TODO implement these
-		print('\t\t\tzLevel = '..d.zLevel..',')
-		print('\t\t\tsetParentMap = '..d.setParentMap..',')
-		print('\t\t\tshowDestName = '..d.showDestName..',')
-		print('\t\t}')
+		f:write('\t\t\tzLevel = '..d.zLevel..',\n')
+		f:write('\t\t\tsetParentMap = '..d.setParentMap..',\n')
+		f:write('\t\t\tshowDestName = '..d.showDestName..',\n')
+		f:write('\t\t}\n')
 	end
-	print()
+	f:write('\n')
 	-- don't call start onload, call it after the shim layer is set up
-	--print('\t\tmap'..mapIndex..'_start?()')
-	print('\tend,')
-	print'}'
+	--f:write('\t\tmap'..mapIndex..'_start?()\n')
+	f:write('\tend,\n')
+	f:write('},\n')
+	f:close()
 end
