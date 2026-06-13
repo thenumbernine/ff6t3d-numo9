@@ -957,7 +957,7 @@ Stage.playerFightRandomPlacement = |
 		stage = stage,
 		bbox = battleBox,
 		armies = {
-			army,
+			client.army,
 			monsterArmy,
 			-- TODO include neighboring players ...
 			-- TODO use
