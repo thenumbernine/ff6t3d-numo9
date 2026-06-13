@@ -641,28 +641,31 @@ local fadeOutSong = |args|do end
 
 local fadeThread	-- drawThreads
 local fadeAmount = 1	--- start fully black
-local fadeOver = |dt, from, to|do
+local fadeTo = |dt, fadeEnd|do
 	if fadeThread then
 		client.drawThreads:remove(fadeThread)
 		fadeThread = nil
 	end
 	-- what's the default fade time?
-	dt ??= 1
-	if dt <= 0 then return end	-- error?
+	if not dt then
+		fadeAmount = fadeEnd
+		return
+	end
 	local startTime = time()
-	local endTime = startTime + dt
+	local fadeStart = fadeAmount
 	-- drawThreads are called right before clearing HD2DFlags and Lights:endFrame
 	-- so go ahead and do that anyways?
 	fadeThread = client:fork(|| do
 		while true do
-			fadeAmount = math.clamp(1 - (time() - startTime) / dt, 0, 1)
-			if fadeAmount <= 0 then return end
+			local f = (time() - startTime) / dt
+			fadeAmount = math.mix(fadeStart, fadeEnd, f)
+			if f > 1 then return end
 			yield()
 		end
 	end)
 end
-local fadeIn = |dt| fadeOver(dt, 1, 0)
-local fadeOut = |dt| fadeOver(dt, 0, 1)
+local fadeIn = |dt| fadeTo(dt, 0)
+local fadeOut = |dt| fadeTo(dt, 1)
 
 local waitForFade = ||do
 	if fadeThread then join(fadeThread) end
@@ -3682,18 +3685,66 @@ local matpop = require 'numo9.matstack'.pop
 local colors = require 'util'.colors
 local UI = require 'ui'
 scene.preDrawUI = |:, client|do
+-- [=[
 -- TODO TODO TODO why is the lightmap being drawn with the solid rect?
-	do --if fadeAmount > 0 then
-		local l = math.floor(31 * fadeAmount)
-		local c = l
-			| (l << 5)
-			| (l << 10)
-			| 0x8000	-- does alpha matter for subtract blend with constant color?
-		pokew(ramaddr'blendColor', c)
-		blend(6)	-- subtract from constant color
-		rect(0, 0, UI.size.x * 8, UI.size.y * 8, colors.white)	-- push/pop palette also?
-		blend(-1)
+	if fadeAmount <= 0 then return end
+poke(ramaddr'HD2DFlags', 1) -- this fixes the lightmap bug but kills shadows ...
+	local l = math.floor(31 * math.clamp(fadeAmount, 0, 1))
+	local c = l
+		| (l << 5)
+		| (l << 10)
+		| 0x8000	-- does alpha matter for subtract blend with constant color?
+	pokew(ramaddr'blendColor', c)
+	blend(6)	-- subtract from constant color
+	rect(0, 0, UI.size.x * 8, UI.size.y * 8, colors.white)	-- push/pop palette also?
+	--[[
+	TODO this will fade black but notice, the lighting is in post-processing, so it hasnnt been applied yet.
+	so specular can still make this lighter
+	so i really need a 'flush lighting' peek function ...
+	--]]
+	blend(-1)
+poke(ramaddr'HD2DFlags', 0)
+--]=]
+--[=[ does using spr() over rect() fix anything?
+-- this is all probably because i have multiple color attachments and blend with multiple color attachments is undefined
+--  unless you use glEnablei(GL_BLEND, attachment#), but that's not available until GLES 3.2, which means it's not in WebGL 2....
+	--if fadeAmount <= 0 then return end
+	local l = math.floor(31 * fadeAmount)
+	local c = l
+		| (l << 5)
+		| (l << 10)
+		| 0x8000	-- does alpha matter for subtract blend with constant color?
+	--pokew(ramaddr'blendColor', c)
+	blend(6)	-- subtract from constant color
+	-- is solid color my lightmap problem?
+	local blendColorIndex = 0
+	local palAddr = blobaddr('palette', 0)
+	pokew(palAddr + (blendColorIndex << 1), c)
+	--[[
+	rect(0, 0, UI.size.x * 8, UI.size.y * 8, colors.white)	-- push/pop palette also?
+	--]]
+	-- [[
+	local sheetAddr = blobaddr('sheet', 8)
+	for i=0,15 do
+		for j=0,15 do
+			poke(sheetAddr + (i + 256 * (j + 240)), blendColorIndex)
+		end
 	end
+	spr(
+		(0 << 1) | (15 << 6) | (8 << 10),	-- lower left sheet 8 is empty...
+		2, 2,
+		nil,
+		UI.size.x / 8, UI.size.y / 8,
+		nil, nil, nil, nil
+	)
+	--]]
+	--[[
+	TODO this will fade black but notice, the lighting is in post-processing, so it hasnnt been applied yet.
+	so specular can still make this lighter
+	so i really need a 'flush lighting' peek function ...
+	--]]
+	blend(-1)
+--]=]
 end
 
 return scene
