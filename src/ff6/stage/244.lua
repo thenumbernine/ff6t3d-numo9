@@ -365,7 +365,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(13, 44, 0),
-			destStageIndex = 250,
+			destStage = "generated maps #250",
 			destPos = vec3(9, -51, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
@@ -377,7 +377,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(23, 44, 0),
-			destStageIndex = 250,
+			destStage = "generated maps #250",
 			destPos = vec3(65, -52, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
@@ -389,7 +389,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(18, 52, 0),
-			destStageIndex = 250,
+			destStage = "generated maps #250",
 			destPos = vec3(112, -61, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,

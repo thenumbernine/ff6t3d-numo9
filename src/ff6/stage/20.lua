@@ -536,7 +536,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(41, 27, 0),
-			destStageIndex = 28,
+			destStage = "generated maps #28",
 			destPos = vec3(8, -45, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
@@ -548,7 +548,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(52, 26, 0),
-			destStageIndex = 30,
+			destStage = "generated maps #30",
 			destPos = vec3(79, -17, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
@@ -560,7 +560,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(32, 33, 0),
-			destStageIndex = 24,
+			destStage = "generated maps #24",
 			destPos = vec3(25, -13, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
@@ -572,7 +572,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(29, 38, 0),
-			destStageIndex = 27,
+			destStage = "generated maps #27",
 			destPos = vec3(64, -13, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
@@ -584,7 +584,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(18, 41, 0),
-			destStageIndex = 30,
+			destStage = "generated maps #30",
 			destPos = vec3(110, -25, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
@@ -596,7 +596,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(32, 47, 0),
-			destStageIndex = 30,
+			destStage = "generated maps #30",
 			destPos = vec3(80, -35, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
@@ -608,7 +608,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(41, 41, 0),
-			destStageIndex = 26,
+			destStage = "generated maps #26",
 			destPos = vec3(44, -13, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
@@ -620,7 +620,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(43, 52, 0),
-			destStageIndex = 25,
+			destStage = "generated maps #25",
 			destPos = vec3(6, -14, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
@@ -632,7 +632,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(46, 53, 0),
-			destStageIndex = 25,
+			destStage = "generated maps #25",
 			destPos = vec3(11, -11, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
@@ -644,7 +644,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(49, 51, 0),
-			destStageIndex = 30,
+			destStage = "generated maps #30",
 			destPos = vec3(55, -34, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
@@ -656,7 +656,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(53, 54, 0),
-			destStageIndex = 30,
+			destStage = "generated maps #30",
 			destPos = vec3(67, -28, 0),
 			turnDirIndex = 3 & (1 - 2),
 			zLevel = 0,
@@ -668,7 +668,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(15, 7, 0),
-			destStageIndex = 41,
+			destStage = "generated maps #41",
 			destPos = vec3(7, -33, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
@@ -680,7 +680,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(22, 19, 0),
-			destStageIndex = 41,
+			destStage = "generated maps #41",
 			destPos = vec3(20, -9, 0),
 			turnDirIndex = 3 & (1 - 3),
 			zLevel = 0,
@@ -692,7 +692,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(10, 27, 0),
-			destStageIndex = 48,
+			destStage = "generated maps #48",
 			destPos = vec3(87, -31, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
@@ -704,7 +704,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(26, 55, 0),
-			destStageIndex = 50,
+			destStage = "generated maps #50",
 			destPos = vec3(78, -58, 0),
 			turnDirIndex = 3 & (1 - 3),
 			zLevel = 0,
@@ -716,7 +716,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(33, 9, 0),
-			destStageIndex = 104,
+			destStage = "generated maps #104",
 			destPos = vec3(108, -52, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
@@ -729,7 +729,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(0, 1, 0),
 			size = {44, 1, 2},
-			destStageIndex = 511,
+			destStage = "generated maps #511",
 			destPos = vec3(83, -36, 0),
 			turnDirIndex = 3 & (1 - 2),
 			zLevel = 0,
@@ -742,7 +742,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(34, 62, 0),
 			size = {7, 1, 2},
-			destStageIndex = 21,
+			destStage = "generated maps #21",
 			destPos = vec3(26, -50, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,

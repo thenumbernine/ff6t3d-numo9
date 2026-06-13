@@ -306,26 +306,23 @@ TODO:
 
 - make battle menu disable while actions are going on ... or else itll let you Fight twice.
 
-
-- ok this is a mess:
-	- client vs player
-	- who holds stage?  client.stage, ent.stage, battle.stage ....
-
-
 pruning old data:
 - get rid of the procedural world, voxelmap #3? or nah, and build another game off this? or nah and do that in another repo?
 - get rid of the cube world for now.
 
-- trees now need to be double-sided because cull face
-
-- world map, mountains, water trees, in the vertical
-
-- change background upon stage change
 - make sure daylight vs torchlight setup changes upon stage change
-
-- change monster sprites when they die?  add monster bodies? skeleton sprite? treasure chest?
-- add proper battle popups of what you won
 
 - Fight isn't letting me select the tile ... only sometimes ... maybe it was the weapon I was equipped with?
 
 - battle unit hp/mp/status window doesnt update immediately upon damage
+
+--------------------------------------------------------------------- TODO LIST RESET ---------------------------------------------------------------------
+
+- NPCs should be hidden but aren't
+- tombstones for dead entities
+- "got exp" announcements at the end of battle
+- after-battle, party should be visible but it isn't ... until it hits another touch-trigger
+- regen the dialog text with proper escape codes in place
+- npcs with no sprite should be .hidden, instead of showing "?"
+- integrate with Save so I don't have to watch the intro over and over...
+- sometimes script shoudl be tracking player but isn't ?  is that right?  like intro to 19?

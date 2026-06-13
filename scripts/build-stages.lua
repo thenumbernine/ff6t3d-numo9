@@ -311,7 +311,7 @@ these are all outside vs inside flags:
 		f:write('\t\tEntrance{\n')
 		f:write('\t\t\tstage = stage,\n')
 		f:write('\t\t\tstandPos = vec3('..x..', '..y..', 0),\n')
-		f:write('\t\t\tdestStageIndex = '..d.mapIndex..',\n')
+		f:write('\t\t\tdestStage = "generated maps #'..d.mapIndex..'",\n')
 		f:write('\t\t\tdestPos = vec3('..destX..', '..destY..', 0),\n')
 		f:write('\t\t\tturnDirIndex = 3 & (1 - '..d.destFacingDir..'),\n')	-- TODO this also needs the current direction factored out of it ... or a new arg for Entrance for direclty-setting the direciton (instead of offsetting it)
 		-- TODO implement these
@@ -346,7 +346,7 @@ these are all outside vs inside flags:
 		f:write('\t\t\tstage = stage,\n')
 		f:write('\t\t\tstandPos = vec3('..x..', '..y..', 0),\n')
 		f:write('\t\t\tsize = {'..sizeX..', '..sizeY..', 2},\n')
-		f:write('\t\t\tdestStageIndex = '..d.mapIndex..',\n')
+		f:write('\t\t\tdestStage = "generated maps #'..d.mapIndex..'",\n')
 		f:write('\t\t\tdestPos = vec3('..destX..', '..destY..', 0),\n')
 		f:write('\t\t\tturnDirIndex = 3 & (1 - '..d.destFacingDir..'),\n')
 		-- TODO implement these

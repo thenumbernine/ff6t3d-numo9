@@ -264,7 +264,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(23, -1, 0),
 			size = {5, 1, 2},
-			destStageIndex = 22,
+			destStage = "generated maps #22",
 			destPos = vec3(20, -2, 0),
 			turnDirIndex = 3 & (1 - 2),
 			zLevel = 0,

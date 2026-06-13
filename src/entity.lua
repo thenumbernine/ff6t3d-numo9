@@ -828,7 +828,20 @@ Entrance = Entity:subclass()
 Entrance.name = 'Entrance'
 Entrance.init = |:,args|do
 	Entrance.super.init(self, args)
-	self.destStageIndex = args!.destStageIndex
+	if args.destStageIndex then
+		self.destStageIndex = args.destStageIndex
+	elseif args.destStage then
+		local stageIndexForName = require 'stages'.stageIndexForName
+		self.destStageIndex = stageIndexForName[args.destStage]
+		if not self.destStageIndex then
+			print(("!!! WARNING !!! destStage %q does not exist -- removing entrance"):format(args.destStage))
+		else
+			self:delete()
+			return
+		end
+	else
+		error("Entrance needs either destStage or destStageIndex")
+	end
 	self.destPos = args!.destPos:clone()
 	self.viewAngle = args.viewAngle
 	self.turnDirIndex = args.turnDirIndex
