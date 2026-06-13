@@ -226,15 +226,6 @@ local charResetStats = |charIndex, statsIndex|do
 	mapFlagSet(mapFlagIndex_charInitFlags+charIndex, true)
 end
 
-local objSetSprite = |objIndex, spriteIndex| do
-	getObj(objIndex).anim = anims![1+spriteIndex]
-end
-
-local objAction = |objIndex, actionIndex, hflip| do
-	getObj(objIndex).hflip = hflip
-	--getObj(objIndex):runAction(actionIndex)
-end
-
 -- 1,2,3 = controllable parties
 -- 0 = not in a party
 -- ... wait does this do the same as partySetChars,
@@ -242,10 +233,6 @@ end
 local charSetParty = |charIndex, partyIndex|do
 print('charSetParty', charIndex, partyIndex)
 	party_moveCharTo(charIndex, partyIndex)
-end
-
-local objSetName = |objIndex, nameIndex|do
-	getObj(objIndex).name = charNames![1+nameIndex]
 end
 
 local giveGP = |gp|do
@@ -393,18 +380,46 @@ local createObj = |objIndex|do
 	--ent.army:moveToStage(currentStage)
 end
 
+local objSetSprite = |objIndex, spriteIndex| do
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.anim = anims![1+spriteIndex]
+end
+
+local objAction = |objIndex, actionIndex, hflip| do
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.hflip = hflip
+	--obj:runAction(actionIndex)
+end
+
+local objSetName = |objIndex, nameIndex|do
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.name = charNames![1+nameIndex]
+end
+
+
+-- map19_touch4 is a great example that obj setters for empty objects just do nothing
+--  who knows maybe they set the state without the object present, and that means I'll have to start tracking the object state here even if there's no object...
 local objSetVisible = |objIndex, visible|do
 --print'objSetVisible'
 --print('currentPartyIndex', currentPartyIndex)
 --print('objIndex', objIndex, 'obj', getObj(objIndex))
-	getObj(objIndex).hidden = not visible
+	-- TODO lhs ?. that just skips the statement on fail
+	--getObj(objIndex).hidden = not visible
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.hidden = not visible
 end
 
 local objSetSolid = |objIndex, solid|do
 --print'objSetSolid'
 --print('currentPartyIndex', currentPartyIndex)
 --print('objIndex', objIndex, 'obj', getObj(objIndex))
-	getObj(objIndex).solid = solid
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.solid = solid
 end
 
 local objSetPal = |objIndex, palIndex|do
@@ -412,6 +427,7 @@ local objSetPal = |objIndex, palIndex|do
 --print('currentPartyIndex', currentPartyIndex)
 --print('objIndex', objIndex, 'obj', getObj(objIndex))
 	local obj = getObj(objIndex)
+	if not obj then return end
 	obj.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
 	obj.paletteOffset = (palIndex & 0xf) << 4
 end
@@ -423,6 +439,7 @@ local objSetSpeed = |objIndex, walkSpeed|do
 --print('currentPartyIndex', currentPartyIndex)
 --print('objIndex', objIndex, 'obj', getObj(objIndex))
 	local obj = getObj(objIndex)
+	if not obj then return end
 	obj.walkSpeed = walkSpeed
 end
 
@@ -436,11 +453,13 @@ local objSetPos = |objIndex, x, y|do
 		y = currentStage.size.y - 1 - y
 	end
 	local obj = getObj(objIndex)
+	if not obj then return end
 	obj:setStandPos(x, y, 0)
 end
 
 local objScrollTo = |objIndex|do
 	local obj = getObj(objIndex)
+	if not obj then return end
 	-- skip pathfinding:
 	local l = math.max(1, math.ceil(math.sqrt(
 		(obj.standPos.x - view.standPos.x)^2
@@ -458,12 +477,15 @@ end
 
 local objSetDir = |objIndex, ff6dir|do
 	-- convert from theirs (clock hand) to mine (graph angle)
-	getObj(objIndex).dirIndex = (1 - ff6dir) & 3
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.dirIndex = (1 - ff6dir) & 3
 end
 
 local objMove = |objIndex, ff6dir, dist| do
 	objSetDir(objIndex, ff6dir)
 	local obj = getObj(objIndex)
+	if not obj then return end
 	local v = dirForIndex[obj.dirIndex]
 	--[[ skipping pathfinding so ...
 	obj:walkTo((obj.standPos + v * dist):unpack())
@@ -493,6 +515,7 @@ local diags = {
 }
 local objMoveDiag = |objIndex, moveCmd| do
 	local obj = getObj(objIndex)
+	if not obj then return end
 	local delta = diags[moveCmd]
 	--[[ doesn't handle diag so ...
 	obj:walkTo((obj.standPos + delta):unpack())
@@ -535,6 +558,7 @@ local sortObjects = ||do end
 -- in fact this function can be called from event-cmds and object-cmds, so TODO obj->objIndex
 local objSetVehicle = |objIndex, vehicleIndex, showRider| do
 	local obj = getObj(objIndex)
+	if not obj then return end
 	-- should this set magitech or should status flag 8 set magitech?
 	if vehicleIndex == 2 then
 		obj.magitech = true
@@ -547,6 +571,7 @@ end
 
 local objIncHP=|objIndex, x|do
 	local obj = getObj(objIndex)
+	if not obj then return end
 	if x == math.huge then
 		obj.hp = obj:stat'hpMax'
 	else
@@ -556,6 +581,7 @@ end
 
 local objIncMP=|objIndex, x|do
 	local obj = getObj(objIndex)
+	if not obj then return end
 	if x == math.huge then
 		obj.mp = obj:stat'mpMax'
 	else
@@ -568,6 +594,7 @@ end
 local objSetStatus = |objIndex, statusFlags|do
 	--getObj(objIndex).statusFlags |= statusFlags
 	local obj = getObj(objIndex)
+	if not obj then return end
 	if 0 ~= statusFlags & 8 then
 		-- wait is magitech status-8 or is it vehicle-2 ?
 		-- or is it both?
@@ -579,6 +606,7 @@ end
 local objRemoveStatus = |objIndex, statusFlags|do
 	--getObj(objIndex).statusFlags &= ~statusFlags
 	local obj = getObj(objIndex)
+	if not obj then return end
 	if 0 ~= statusFlags & 8 then
 		obj.magitech = false
 	end
@@ -3784,7 +3812,14 @@ scene.updateClient = |:, client|do
 	if view
 	and client.view.manual
 	then
+		-- manual means client tracks view-ent
 		client.view.destCenter:set(view.pos)
+	else
+		-- not-manual means view-ent tracks client?
+		local leader = client?.army?.leader
+		if leader then
+			view:setStandPos(leader.standPos:unpack())
+		end
 	end
 end
 
