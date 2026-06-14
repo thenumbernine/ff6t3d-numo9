@@ -1,4 +1,4 @@
-return |stageArgs, mapTouch|do
+return |stageArgs, mapTouch, npcAct|do
 local vec3 = require 'vec.vec3'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
@@ -29,9 +29,7 @@ stageArgs:insert{
 			paletteOffset = (1 & 0xf) << 4,
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 3,
-			onAct = |ent, clientEnt, client|do
-				map19_npc0?()
-			end,
+			onAct = |...| npcAct("map19_npc0", ...)
 		}
 		-- maps[19].npcs[1] = {script=0x05eb3, palette=0x1, flag=0x304, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x3, graphics=52, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
 		npcs[2] = Entity{
@@ -42,9 +40,7 @@ stageArgs:insert{
 			paletteOffset = (1 & 0xf) << 4,
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 3,
-			onAct = |ent, clientEnt, client|do
-				map19_npc1?()
-			end,
+			onAct = |...| npcAct("map19_npc1", ...)
 		}
 		-- maps[19].npcs[2] = {script=0x05eb3, palette=0x4, flag=0x304, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x3, graphics=25, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
 		npcs[3] = Entity{
@@ -55,9 +51,7 @@ stageArgs:insert{
 			paletteOffset = (4 & 0xf) << 4,
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 3,
-			onAct = |ent, clientEnt, client|do
-				map19_npc2?()
-			end,
+			onAct = |...| npcAct("map19_npc2", ...)
 		}
 		-- maps[19].npcs[3] = {script=0x05eb3, palette=0x4, flag=0x304, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x3, graphics=25, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
 		npcs[4] = Entity{
@@ -68,9 +62,7 @@ stageArgs:insert{
 			paletteOffset = (4 & 0xf) << 4,
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 3,
-			onAct = |ent, clientEnt, client|do
-				map19_npc3?()
-			end,
+			onAct = |...| npcAct("map19_npc3", ...)
 		}
 		-- maps[19].npcs[4] = {script=0x05eb3, palette=0x0, flag=0x304, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x3, graphics=23, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
 		npcs[5] = Entity{
@@ -81,9 +73,7 @@ stageArgs:insert{
 			paletteOffset = (0 & 0xf) << 4,
 			dirIndex = 3 & (1 - 0),
 			walkSpeed = 6 * 3,
-			onAct = |ent, clientEnt, client|do
-				map19_npc4?()
-			end,
+			onAct = |...| npcAct("map19_npc4", ...)
 		}
 
 		-- maps[19].touchTriggers[0] = {pos={x=38, y=50}, script={lo=39709, hi=2}}

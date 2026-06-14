@@ -240,7 +240,6 @@ these are all outside vs inside flags:
 		end
 		f:write('\t\t\twalkSpeed = 6 * '..n.speed..',\n')
 		f:write('\t\t\tonAct = |...| npcAct("map'..mapIndex..'_npc'..npcIndex..'", ...)\n')
-		f:write('\t\t\tend,\n')
 		f:write('\t\t}\n')
 	end
 
