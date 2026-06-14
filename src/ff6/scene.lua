@@ -974,7 +974,7 @@ GameOver=||do
 	sleep(1)
 	playSong(62)
 	sleep(1)
-	dialog("[22]/[KEYPRESS]", {hideBG=true,bottomOfScreen=true})
+	dialog("[KEYPRESS 96][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
 	fadeOutSong{speed=128}
 	fadeOut(4)
 	waitForFade()
@@ -1105,7 +1105,7 @@ Prologue=||do
 		objMove(objIndex, 0, 8)
 		objMove(objIndex, 0, 2)
 	end}
-	dialog(" Long ago, the War of the Magi\n     reduced the world to a\nscorched wasteland, and magic\n   simply ceased to exist. [17]e.[18]", {dontWait=true,hideBG=true})
+	dialog(" Long ago, the War of the Magi\n     reduced the world to a\nscorched wasteland, and magic\n     simply ceased to exist. [SLEEP 255][KEYPRESS][END]1", {dontWait=true,hideBG=true})
 	objSetVisible(49, false)
 	sortObjects()
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -1131,8 +1131,8 @@ Prologue=||do
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 	end}
-	dialog("1000 years have passed... Iron,\ngunpowder, and steam engines\n  have been rediscovered, and\n   high technology reigns... [17]e.[18]", {dontWait=true,hideBG=true})
-	sleep(3/2)
+	dialog("1000 years have passed… Iron,\ngunpowder, and steam engines\n  have been rediscovered, and\n     high technology reigns… [SLEEP 255][KEYPRESS][END] ", {dontWait=true,hideBG=true})
+	sleep(6/4)
 	fadeIn(2)
 	objScript{objIndex=48, cb=|objIndex|do
 		objMove(objIndex, 0, 8)
@@ -1159,7 +1159,7 @@ Prologue=||do
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 	end}
-	dialog("    But there are some who\n  would enslave the world by\nreviving the dread destructive\n    force known as \"magic.\" [17]e.[18]", {dontWait=true,hideBG=true})
+	dialog("    But there are some who\n  would enslave the world by\nreviving the dread destructive\n    force known as “magic.” [SLEEP 255][KEYPRESS][END]", {dontWait=true,hideBG=true})
 	sleep(2)
 	fadeIn(2)
 	objScript{objIndex=48, cb=|objIndex|do
@@ -1196,7 +1196,7 @@ Prologue=||do
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 	end}
-	dialog("      Can it be that those\n  in power are on the verge of\n     repeating a senseless\n      and deadly mistake? [17]K[18]", {dontWait=true,hideBG=true})
+	dialog("        Can it be that those\n  in power are on the verge of\n       repeating a senseless\n        and deadly mistake? [SLEEP 42][KEYPRESS][END]An ", {dontWait=true,hideBG=true})
 	sleep(2)
 	fadeIn(2)
 	sleep(20/4)
@@ -1293,8 +1293,8 @@ Prologue=||do
 	objWaitFor(14)
 	sleep(6)
 	setScreenLocked(true)
-	dialog"VICKS: There's the town...[22][24][18]"
-	dialog"WEDGE: Hard to believe an Esper's been found intact there, 1000 years after the War of the Magi...[22][24][18]"
+	dialog"VICKS: There's the town…[KEYPRESS 24][KEYPRESS]"
+	dialog"WEDGE: Hard to believe an Esper's been found intact there, 1000 years after the War of the Magi…[KEYPRESS 24][KEYPRESS][END]V"
 	sleep(1)
 	objScript{objIndex=15, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
@@ -1305,7 +1305,7 @@ Prologue=||do
 	playSound(153)
 	objWaitFor(15)
 	sleep(1)
-	dialog"VICKS: Think it's still alive?\nWEDGE: Probably...\n...judging from the urgency of our orders. [22][24][18]"
+	dialog"VICKS: Think it's still alive?\nWEDGE: Probably…\n…judging from the urgency of our orders. [KEYPRESS 24][KEYPRESS][END]"
 	objScript{objIndex=14, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 		sleep(1/15)
@@ -1328,8 +1328,8 @@ Prologue=||do
 	playSound(153)
 	objWaitFor(15)
 	sleep(1/2)
-	dialog"VICKS: And this woman, this...sorcerer. Why's she here?[22][24][18]"
-	dialog"I heard she fried 50 of our Magitek Armored soldiers in under 3 minutes.[22][24][18]"
+	dialog"VICKS: And this woman, this…sorcerer. Why's she here?[KEYPRESS 24][KEYPRESS]"
+	dialog"I heard she fried 50 of our Magitek Armored soldiers in under 3 minutes.[KEYPRESS 24][KEYPRESS][END]W"
 	sleep(1)
 	objScript{objIndex=14, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
@@ -1337,7 +1337,7 @@ Prologue=||do
 	playSound(153)
 	objWaitFor(14)
 	sleep(1/2)
-	dialog"WEDGE: Not to worry. The Slave Crown on her head robs her of all conscious thought. She'll follow orders.[22][24][18]"
+	dialog"WEDGE: Not to worry. The Slave Crown on her head robs her of all conscious thought. She'll follow orders.[KEYPRESS 24][KEYPRESS][END]"
 	sleep(1)
 	objScript{objIndex=14, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -1356,7 +1356,7 @@ Prologue=||do
 	playSound(153)
 	objWaitFor(14)
 	sleep(1/2)
-	dialog"WEDGE: We'll approach from the east.\nMove out![22][MOG][18]"
+	dialog"WEDGE: We'll approach from the east.\nMove out![KEYPRESS 12][KEYPRESS][END]"
 	sleep(1/2)
 	objScript{objIndex=15, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -1840,7 +1840,7 @@ map20_npc26=||do
 	objScript{objIndex=16+26, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
-	dialog"This is a classroom for the beginner. Here we answer your questions about the world.\nThink of us as your advisors..."
+	dialog"This is a classroom for the beginner. Here we answer your questions about the world.\nThink of us as your advisors…"
 	sleep(1/2)
 	objScript{objIndex=16+26, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
@@ -1898,7 +1898,7 @@ map20_touch9=||do
 		objMove(objIndex, 2, 4)
 	end}
 	sleep(1/2)
-	dialog"We've been waiting for you.\nThis way, please..."
+	dialog"We've been waiting for you.\nThis way, please…"
 	sleep(1/2)
 	objScript{objIndex=16+6, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
@@ -1976,7 +1976,7 @@ map20_touch9=||do
 	end}
 	sleep(1/2)
 	dialog"BANON: Oh, you're here!\nThe people of Narshe have finally decided to battle the Empire."
-	dialog("How did it go at Vector...?", {bottomOfScreen=true})
+	dialog("How did it go at Vector…?", {bottomOfScreen=true})
 	sleep(1/2)
 	for i=1,3-1 do
 		objScript{objIndex=16+23, block=true, cb=|objIndex|do
@@ -1999,14 +1999,14 @@ map20_touch9=||do
 		sleep(1)
 	end
 	sleep(1/2)
-	dialog"ARVIS: I see... Your plan would combine Narshe's money with Figaro's machinery to storm the Empire..."
-	dialog("not enough manpower, though...", {bottomOfScreen=true})
+	dialog"ARVIS: I see… Your plan would combine Narshe's money with Figaro's machinery to storm the Empire…"
+	dialog("not enough manpower, though…", {bottomOfScreen=true})
 	sleep(1)
 	objScript{objIndex=16+23, block=true, cb=|objIndex|do
 		objAction(objIndex, 32)
 	end}
 	sleep(6)
-	dialog("BANON: We have to open the sealed gate...", {bottomOfScreen=true})
+	dialog("BANON: We have to open the sealed gate…", {bottomOfScreen=true})
 	sleep(1/2)
 	setCharSwitchFlags(0xde)
 
@@ -2074,7 +2074,7 @@ map20_touch9=||do
 
 ::_0c71c9::
 	sleep(6)
-	dialog("[TERRA]: To the Esper World...?", {bottomOfScreen=true})
+	dialog("[TERRA]: To the Esper World…?", {bottomOfScreen=true})
 	sleep(1)
 	objScript{objIndex=16+24, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
@@ -2123,7 +2123,7 @@ map20_touch9=||do
 	end}
 	sleep(1)
 	dialog"BANON: We MUST get the Espers to understand."
-	dialog("We have to establish a bond of trust between humans and Espers. Only one person can do this...", {bottomOfScreen=true})
+	dialog("We have to establish a bond of trust between humans and Espers. Only one person can do this…", {bottomOfScreen=true})
 	fadeOutSong{speed=128}
 	sleep(1/2)
 	objScript{objIndex=16+23, block=true, cb=|objIndex|do
@@ -2154,9 +2154,9 @@ map20_touch9=||do
 	sleep(6)
 	playSong(5)
 	sleep(2)
-	dialog("[TERRA]...", {bottomOfScreen=true})
+	dialog("[TERRA]…", {bottomOfScreen=true})
 	sleep(14)
-	dialog("Half human, half Esper...\nMy existence is proof\nthat such a bond CAN exist...", {hideBG=true})
+	dialog("Half human, half Esper…\nMy existence is proof\nthat such a bond CAN exist…", {hideBG=true})
 	sleep(2)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
@@ -2340,7 +2340,7 @@ map20_touch1=||do
 		objMoveDiag(objIndex, 2)
 		objSetDir(objIndex, 2)
 	end}
-	dialog"Eh?......\nWho [17]\nmight [17]\nyou [17]\nbe?"
+	dialog"Eh?……\nWho [SLEEP 1]might [SLEEP 1]you [SLEEP 1]be?[END][LOCKE]: "
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 2, 8)
@@ -2501,7 +2501,7 @@ map20_touch4=||do
 			objSetDir(objIndex, 2)
 		end}
 		sleep(1/2)
-		dialog"[EDGAR]: Knowing him there's probably some secret switch in this rock wall..."
+		dialog"[EDGAR]: Knowing him there's probably some secret switch in this rock wall…"
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 1)
 		end}
@@ -2647,7 +2647,7 @@ map20_touch6=||do
 	objScript{objIndex=16+15, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
 	end}
-	dialog("Hey, lady...didn't you just bust in here wearing Magitek armor?", {bottomOfScreen=true})
+	dialog("Hey, lady…didn't you just bust in here wearing Magitek armor?", {bottomOfScreen=true})
 	updateParty()
 	objSetVisible(49, false)
 	objSetVisible(0, true)
@@ -2686,7 +2686,7 @@ map20_touch6=||do
 		objMove(objIndex, 2, 1)
 	end}
 	sleep(1/2)
-	dialog("Get out of here!\nIf you don't...", {bottomOfScreen=true})
+	dialog("Get out of here!\nIf you don't…", {bottomOfScreen=true})
 	sleep(1/2)
 	playSound(230)
 	objScript{objIndex=14, block=true, cb=|objIndex|do
@@ -2702,7 +2702,7 @@ map20_touch6=||do
 		objMove(objIndex, 0, 1)
 	end}
 	sleep(1/2)
-	dialog("[EDGAR]: Hold on.\nI'm King [EDGAR] of Figaro...\nGUARD: Liar!!!", {bottomOfScreen=true})
+	dialog("[EDGAR]: Hold on.\nI'm King [EDGAR] of Figaro…\nGUARD: Liar!!!", {bottomOfScreen=true})
 	sleep(1/2)
 	playSound(230)
 	objScript{objIndex=4, block=true, cb=|objIndex|do
@@ -2734,8 +2734,8 @@ map20_touch6=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1/2)
-	dialog"BANON: Aye yai yai...\n[EDGAR]: That kind of attitude is deadly!\nHe won't even listen!"
-	dialog"[TERRA]: It's all my fault..."
+	dialog"BANON: Aye yai yai…\n[EDGAR]: That kind of attitude is deadly!\nHe won't even listen!"
+	dialog"[TERRA]: It's all my fault…"
 	sleep(1/2)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objAction(objIndex, 34)
@@ -2850,7 +2850,7 @@ map20_0cb37f=||do
 		objMove(objIndex, 2, 4)
 		objSetDir(objIndex, 3)
 	end}
-	dialog"Get out of here!\nIf you don't..."
+	dialog"Get out of here!\nIf you don't…"
 	sleep(1/2)
 	setScreenLocked(true)
 	playSound(230)
@@ -3083,7 +3083,7 @@ map20_npc3=||do
 end
 
 map20_npc4=||do
-	dialog"So...magic really DOES exist!?"
+	dialog"So…magic really DOES exist!?"
 end
 
 map20_npc5=||do
@@ -3095,13 +3095,13 @@ map20_npc18=||do
 --_0cd211:
 		dialog"Looks like war's a'comin'!"
 	else
-		dialog"Narshe is a neutral city.\nWe want no war here.\nBut that #[0]%!* Empire won't\nlisten..."
+		dialog"Narshe is a neutral city.\nWe want no war here.\nBut that #@%!* Empire won't\nlisten…"
 	end
 end
 
 map20_npc19=||do
 	if mapFlagGet(118) then
-		dialog"There's a sasquatch that lives inside the mine...or so I heard."
+		dialog"There's a sasquatch that lives inside the mine…or so I heard."
 	else
 		dialog"Figaro Castle can burrow under the desert, and take you to Kohlingen!"
 	end
@@ -3112,7 +3112,7 @@ map20_npc20=||do
 		dialog"Lone Wolf, the infamous thief, has been sighted here.\nAre my treasures safe?"
 	else
 		dialog"The house to the far right contains the treasures I've collected! Take them, before the Empire does!"
-		dialog"Only one of them is locked. Now what do ya suppose is inside...?!"
+		dialog"Only one of them is locked. Now what do ya suppose is inside…?!"
 	end
 end
 
@@ -3120,13 +3120,13 @@ map20_npc21=||do
 	if mapFlagGet(118) then
 		dialog"Weapon and Armor shops are selling some new stuff for the coming war."
 	else
-		dialog"A glowing form soared off toward Figaro Castle.\nIt seemed almost...human."
+		dialog"A glowing form soared off toward Figaro Castle.\nIt seemed almost…human."
 	end
 end
 
 map20_npc22=||do
 	if mapFlagGet(118) then
-		dialog"Can we harness the Esper's power? I think not...!"
+		dialog"Can we harness the Esper's power? I think not…!"
 	else
 		dialog"Curse the day we dug up that Esper! That's what brought the Empire here!"
 	end
@@ -3183,7 +3183,7 @@ map20_touch14=||do
 		objSetDir(objIndex, 0)
 	end}
 	sleep(1/2)
-	dialog"[SHADOW]: I've worn out my welcome..."
+	dialog"[SHADOW]: I've worn out my welcome…"
 	objScript{objIndex=3, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 3)
 	end}
@@ -3350,7 +3350,7 @@ map23_touch2=||do
 		objSetDir(objIndex, 0)
 	end}
 	sleep(1/2)
-	dialog"Halt!\nDon't move or this one's dust...!"
+	dialog"Halt!\nDon't move or this one's dust…!"
 	sleep(1/2)
 	objScript{objIndex=16+12, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
@@ -3390,7 +3390,7 @@ map23_touch2=||do
 				sleep(1/15)
 			end
 		end}
-		dialog("G'heh!\nGot a wild one, here...!\nUwaaa!", {bottomOfScreen=true})
+		dialog("G'heh!\nGot a wild one, here…!\nUwaaa!", {bottomOfScreen=true})
 		sleep(6)
 		objSetSolid(16+11, false)
 		objSetSolid(16+12, false)
@@ -3415,7 +3415,7 @@ map23_touch2=||do
 		playSound(187)
 		shakeScreen(243)
 		sleep(1)
-		dialog("\n   Grrrr...\n   You'll never get this\n   \"Gold Hairpin\"!", {hideBG=true,bottomOfScreen=true})
+		dialog("\n     Grrrr…\n     You'll never get this\n     “Gold Hairpin”![END]Ku", {hideBG=true,bottomOfScreen=true})
 		mapFlagSet(1601, true)
 		createObj(29)
 		objSetVisible(16+13, true)
@@ -3441,7 +3441,7 @@ map23_npc11=||do
 	dialog"\n    Got \"Gold Hairpin\"!"
 	sleep(1/2)
 	giveItem("💍Gold Hairpin")
-	dialog("\n\n\nKupo...", {hideBG=true,bottomOfScreen=true})
+	dialog("\n\n\nKupo…", {hideBG=true,bottomOfScreen=true})
 	sleep(1/2)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
@@ -3463,7 +3463,7 @@ map23_npc11=||do
 		objSetSpeed(objIndex, 2)
 	end}
 	sleep(1)
-	dialog"WOLF: Hmmm...if this is how it's gonna be then...take this!"
+	dialog"WOLF: Hmmm…if this is how it's gonna be then…take this!"
 	objSetSolid(16+11, false)
 	playSound(186)
 	objScript{objIndex=16+11, block=true, cb=|objIndex|do
@@ -3549,7 +3549,7 @@ map23_npc12=||do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 3, 2)
 	end}
-	dialog("Human-loving, fast-talking,\nstreet-smart, SLAM-dancing...\nMoogle...", {hideBG=true,bottomOfScreen=true})
+	dialog("Human-loving, fast-talking,\nstreet-smart, SLAM-dancing…\nMoogle…", {hideBG=true,bottomOfScreen=true})
 	sleep(1/2)
 	objScript{objIndex=16+12, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -3585,7 +3585,7 @@ map23_npc12=||do
 	end}
 	sleep(1/2)
 	dialog"That old psycho, Ramuh, came to me in a dream and told me to be expectin' you!"
-	dialog"And now... [PAUSE] I'm... [PAUSE]\ngonna join your party!"
+	dialog"And now… [PAUSE] I'm… [PAUSE]\ngonna join your party!"
 	objScript{objIndex=16+12, block=true, cb=|objIndex|do
 		objJumpHigh(objIndex)
 		objSetDir(objIndex, 1)
@@ -3603,7 +3603,7 @@ map23_npc12=||do
 		objAction(objIndex, 25)
 	end}
 	sleep(6)
-	dialog"WOLF: Hmmm...if this is how it's gonna be then...take this!"
+	dialog"WOLF: Hmmm…if this is how it's gonna be then…take this!"
 	objSetSolid(16+11, false)
 	playSound(186)
 	objScript{objIndex=16+11, block=true, cb=|objIndex|do

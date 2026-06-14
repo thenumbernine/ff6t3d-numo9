@@ -35722,7 +35722,6 @@ end
 	return
 
 map393_touch7=||do
-map393_touch7:
 	if mapFlagGet(498) then return end
 	playSound(18)
 	_0ad033()
@@ -35734,6 +35733,7 @@ map393_touch7:
 	end}
 	mapFlagSet(498, true)
 end
+map393_touch7=map393_touch6
 
 map393_touch9=||do
 map393_touch9:

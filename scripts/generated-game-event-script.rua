@@ -33941,7 +33941,6 @@ end -- return
 	scrollBackgroundLayer{layer=2, 1sCompliment=true, hscroll=0, vscroll=0}
 	return
 
-::map393_touch7::
 map393_touch6=||do
 	if mapFlagGet(498) then return end
 	playSound(18)
@@ -33954,6 +33953,7 @@ map393_touch6=||do
 	end}
 	mapFlagSet(498, true)
 end -- return
+map393_touch7=map393_touch6
 
 ::map393_touch9::
 map393_touch8=||do
