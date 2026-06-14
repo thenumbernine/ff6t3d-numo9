@@ -3,6 +3,8 @@
 
 ---------------- Generic ----------------
 
+local mapFlagIndex_charSwitchFlags = 416
+
 --[[
 sets the for-chracacter-flags 416-419
 based on the party-direction flags 432-435
@@ -13,28 +15,16 @@ This means a subsequent charSwitch() indexes imply...
 	2 = down
 	3 = left
 ...instead of the typcial TERRA->UMARO
+
+"party is facing up" -> "TERRA"
+"party is facing right" -> "LOCKE"
+"party is facing down" -> "CYAN"
+"party is facing left" -> "SHADOW"
 --]]
 --_0aca64:
 SetCharFlagForDir=||do
-	-- ahhh, flags 416-431 are the "charSwitch" flags
-	-- this clears the first 4 ...
-	mapFlagSet(416, false)	-- "TERRA"
-	mapFlagSet(417, false)	-- "LOCKE"
-	mapFlagSet(418, false)	-- "CYAN"
-	mapFlagSet(419, false)	-- "SHADOW"
-
-	-- and this sets the first 4 based on the dir
-	if mapFlagGet(432) then	-- "party is facing up"
-		mapFlagSet(416, true)	-- set "TERRA"
-	end
-	if mapFlagGet(433) then	-- "party is facing right"
-		mapFlagSet(417, true)	-- set "LOCKE"
-	end
-	if mapFlagGet(434) then	-- "party is facing down"
-		mapFlagSet(418, true)	-- set "CYAN"
-	end
-	if mapFlagGet(435) then	-- "party is facing left"
-		mapFlagSet(419, true)	-- set "SHADOW"
+	for i=0,3 do
+		mapFlagSet(416+i, mapFlagGet(432+i))
 	end
 end
 
@@ -87,7 +77,6 @@ end
 -- now is it sync or async?
 --_0ac6ac:
 SetPartyForCharFlag=||do
-	local mapFlagIndex_charSwitchFlags = 416
 	setCharSwitchFlags(0xde)
 	for i=0,13 do
 		if mapFlagGet(mapFlagIndex_charSwitchFlags + i) then
@@ -139,6 +128,88 @@ RestoreParty=||do
 	objRemoveStatus(50, 0x4000)
 	objRemoveStatus(51, 0x4000)
 	objRemoveStatus(52, 0x4000)
+end
+
+--_0ce566:
+GameOver=||do
+	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, vehicle=0, manualFadeIn=true}
+	fadeOutSong{speed=160}
+	objSetVehicle(49, 0)
+	objSetVehicle(50, 0)
+	objSetVehicle(51, 0)
+	objSetVehicle(52, 0)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+		changeLayerPriority(0)
+	end}
+	objScript{objIndex=50, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+		changeLayerPriority(0)
+	end}
+	objScript{objIndex=51, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+		changeLayerPriority(0)
+	end}
+	objScript{objIndex=52, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+		changeLayerPriority(0)
+	end}
+	objSetVisible(49, true)
+	objSetVisible(50, false)
+	objSetVisible(51, false)
+	objSetVisible(52, false)
+	updateParty()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	clearOverlay()
+	shakeScreen(244)
+	if not mapFlagGet(683)
+	and not mapFlagGet(684)
+	and not mapFlagGet(685)
+	and not mapFlagGet(686)
+	then
+		stopTimer(0)
+		stopTimer(1)
+		stopTimer(2)
+		stopTimer(3)
+	end
+
+	fadeIn(4)
+	waitForFade()
+	sleep(1)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 21)
+	end}
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 34)
+	end}
+	sleep(1/4) -- TODO obj div 15, non-obj div 60
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 9)
+	end}
+	sleep(1)
+	playSong(62)
+	sleep(1)
+	dialog("[22]/[18]", {hideBG=true,bottomOfScreen=true})
+	fadeOutSong{speed=128}
+	fadeOut(4)
+	waitForFade()
+	sleep(6)
+	objSetVisible(49, false)
+	objSetVisible(50, false)
+	objSetVisible(51, false)
+	objSetVisible(52, false)
+	sortObjects()
+	screenLocked = false
+	reloadSavedGame()
+end
+
+PostBattle=||do
+	if not gameState.battleFlag64 then
+		GameOver()
+	end
 end
 
 --_0c36a6:
@@ -736,7 +807,7 @@ map19_touch1=||do
 		objSetDir(objIndex, 3)
 	end}
 	battle{eventBattleOptionsIndex=1, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49, false)
 	objSetVisible(50, false)
 	sortObjects()
@@ -786,7 +857,7 @@ map19_touch2=||do
 		objMove(objIndex, 3, 2)
 	end}
 	battle{eventBattleOptionsIndex=0, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(51, false)
 	sortObjects()
 	fadeIn()
@@ -859,7 +930,7 @@ map19_touch4=||do
 		objMove(objIndex, 3, 4)
 	end}
 	battle{eventBattleOptionsIndex=2, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(51, false)
 	objSetVisible(52, false)
 	sortObjects()
@@ -880,7 +951,7 @@ map19_touch4=||do
 		objMove(objIndex, 3, 4)
 	end}
 	battle{eventBattleOptionsIndex=1, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49, false)
 	objSetVisible(50, false)
 	sortObjects()
@@ -953,7 +1024,7 @@ map19_touch5=||do
 		objMove(objIndex, 0, 3)
 	end}
 	battle{eventBattleOptionsIndex=3, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(51, false)
 	objSetVisible(52, false)
 	objSetVisible(49, false)
@@ -1142,6 +1213,32 @@ map20_touch9=||do
 	sleep(1/2)
 	setCharSwitchFlags(0xde)
 
+	local _c071ab=||do
+		objScript{objIndex=0, block=true, cb=|objIndex|do
+			objMove(objIndex, 1, 1)
+			objMove(objIndex, 0, 1)
+			objSetDir(objIndex, 3)
+		end}
+		objScript{objIndex=50, cb=|objIndex|do
+			objSetDir(objIndex, 1)
+		end}
+		objScript{objIndex=51, cb=|objIndex|do
+			objSetDir(objIndex, 1)
+		end}
+		objScript{objIndex=52, cb=|objIndex|do
+			objSetDir(objIndex, 1)
+		end}
+		objScript{objIndex=16+22, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 1)
+		end}
+		objScript{objIndex=16+23, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 1)
+		end}
+		objScript{objIndex=16+24, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+	end
+
 	if not mapFlagGet(416) then
 		createObj(0)
 		sortObjects()
@@ -1177,34 +1274,14 @@ map20_touch9=||do
 			objSetDir(objIndex, 2)
 		end}
 		dialog("[TERRA]!?", {bottomOfScreen=true})
-		if not mapFlagGet(559) then goto _0c71c9 end
+		if mapFlagGet(559) then
+			_c071ab()
+		end
+	else
+		_c071ab()
 	end
 
-	objScript{objIndex=0, block=true, cb=|objIndex|do
-		objMove(objIndex, 1, 1)
-		objMove(objIndex, 0, 1)
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=50, cb=|objIndex|do
-		objSetDir(objIndex, 1)
-	end}
-	objScript{objIndex=51, cb=|objIndex|do
-		objSetDir(objIndex, 1)
-	end}
-	objScript{objIndex=52, cb=|objIndex|do
-		objSetDir(objIndex, 1)
-	end}
-	objScript{objIndex=16+22, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 1)
-	end}
-	objScript{objIndex=16+23, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 1)
-	end}
-	objScript{objIndex=16+24, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-
-::_0c71c9::
+--_0c71c9
 	sleep(6)
 	dialog("[TERRA]: To the Esper World...?", {bottomOfScreen=true})
 	sleep(1)
@@ -3036,7 +3113,7 @@ RandomBattle=||do
 	end}
 	randomBattle()
 	if not gameState.battleFlag64 then
-		game_over()
+		GameOver()
 	end
 
 	updateParty()
@@ -3062,7 +3139,7 @@ ChestMonsterInABox=||do
 	dialog"\n   Monster-in-a-box! [22][CYAN][18]"
 	_0b0e1c()
 	monsterInABoxBattle()
-	post_battle()
+	PostBattle()
 	updateParty()
 	fadeIn()
 end
@@ -5776,7 +5853,7 @@ FinalBattleEnding=||do
 	hidePyramidObject()
 	disableFixedColorMath()
 	battle{eventBattleOptionsIndex=101, background=51}
-	post_battle()
+	PostBattle()
 	deleteObject(16)
 	playSong(0)
 	changeMapPalette(14, 8)
@@ -13071,7 +13148,7 @@ map299_touch2:
 	end}
 	sleep(1/2)
 	battle{eventBattleOptionsIndex=85, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn()
 	sleep(1)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -15372,7 +15449,7 @@ map397_npc3=||do
 		objMove(objIndex, 2, 3)
 	end}
 	objSetSolid(49, true)
-	getObj(6):setVehicle(0)
+	objSetVehicle(6, 0)
 	setMap{mapIndex=1, dir=1, pos={0x4b, 0xf5}, vehicle=1}
 	objSetVisible(objIndex, false)
 	miniMapVisible = true
@@ -15759,7 +15836,7 @@ _0a583a=||do
 	dialog"Uh, oh!!!\nThe Imperial Airforce (IAF)!"
 	dialog"We're surrounded!\nLet's give 'em a bloody lip!"
 	battle{eventBattleOptionsIndex=126, background=37}
-	post_battle()
+	PostBattle()
 	fadeIn()
 	objScript{objIndex=16+9, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)
@@ -15811,7 +15888,7 @@ end
 _0a598f=||do
 	stopTimer(0)
 	battle{eventBattleOptionsIndex=126, background=37}
-	post_battle()
+	PostBattle()
 	fadeIn()
 	startTimer{duration=384, flags=8, cb=_0a59a0}
 end
@@ -15819,7 +15896,7 @@ end
 _0a59a0=||do
 	stopTimer(0)
 	battle{eventBattleOptionsIndex=126, background=37}
-	post_battle()
+	PostBattle()
 	fadeIn()
 	startTimer{duration=320, flags=8, cb=_0a59b1}
 end
@@ -15827,7 +15904,7 @@ end
 _0a59b1=||do
 	stopTimer(0)
 	battle{eventBattleOptionsIndex=126, background=37}
-	post_battle()
+	PostBattle()
 	fadeIn()
 	sleep(3/4) -- TODO obj div 15, non-obj div 60
 	dialog"Something...\ncurious...approaches!!"
@@ -15879,7 +15956,7 @@ end
 _0a59fa=||do
 	stopTimer(0)
 	battle{eventBattleOptionsIndex=126, background=37}
-	post_battle()
+	PostBattle()
 	fadeIn()
 	startTimer{duration=512, flags=8, cb=_0a5a0b}
 end
@@ -15887,7 +15964,7 @@ end
 _0a5a0b=||do
 	stopTimer(0)
 	battle{eventBattleOptionsIndex=126, background=37}
-	post_battle()
+	PostBattle()
 	fadeIn()
 end
 
@@ -15895,7 +15972,7 @@ map10_touch2=||do
 	if not mapFlagGet(496) then return end
 	objSetSolid(49, true)
 	battle{eventBattleOptionsIndex=107, background=48}
-	post_battle()
+	PostBattle()
 	fadeIn()
 	clearOverlay()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -15912,7 +15989,7 @@ map10_touch2=||do
 	mapFlagSet(460, false)
 	_0acfbd()
 	battle{eventBattleOptionsIndex=89, background=7}
-	post_battle()
+	PostBattle()
 	_0a5a42()
 end
 map10_touch0=map10_touch2
@@ -16407,7 +16484,7 @@ FloatingIslandCinematic=||do
 	_0af579()
 end
 
-::_0a5d94::
+_0a5d94=||do
 	createObj(6)
 	createObj(9)
 	createObj(7)
@@ -16450,14 +16527,6 @@ end
 
 ::_0a5e01::
 	setMapLayer{layer=1, x=9, y=10, w=7, h=4, data={78, 0, 0, 0, 0, 0, 0, 93, 172, 0, 0, 0, 0, 0, 240, 93, 171, 171, 171, 79, 0, 240, 240, 240, 240, 240, 62, 171}, refresh=true}
-	return
-
-post_battle=||do
-post_battle:
-	if gameState.battleFlag64 then goto _0a5eb2 end
-	game_over()
-
-::_0a5eb2::
 end
 
 -- I think a lot more labels are here that didn't get exported...
@@ -16641,9 +16710,9 @@ _0a5fba=||do
 	objSetVisible(0, true)
 	objSetVisible(49+14, true) -- TODO another correction mistake
 	sortObjects()
-	getObj(30):setVehicle(1)
-	getObj(1):setVehicle(1)
-	getObj(0):setVehicle(1)
+	objSetVehicle(30, 1)
+	objSetVehicle(1, 1)
+	objSetVehicle(0, 1)
 	objScript{objIndex=16+4, cb=|objIndex|do
 		sleep(8/4) -- TODO obj div 15, non-obj div 60
 		objMove(objIndex, 0, 4)
@@ -17161,7 +17230,7 @@ _0a5fba=||do
 	gameState.battleFlag65 = true
 	objWaitFor(48)
 	battle{eventBattleOptionsIndex=65, background=2}
-	post_battle()
+	PostBattle()
 	mapFlagSet(1022, false)
 	setMap{mapIndex=55, zLevel=1, dir=2, pos={0x23, 0x32}, vehicle=0, manualFadeIn=true}
 	createObj(20)
@@ -17445,9 +17514,9 @@ _0a5fba=||do
 	fadeOut()
 	waitForFade()
 	screenLocked = false
-	getObj(4):setVehicle(0)
-	getObj(1):setVehicle(0)
-	getObj(0):setVehicle(0)
+	objSetVehicle(4, 0)
+	objSetVehicle(1, 0)
+	objSetVehicle(0, 0)
 	mapFlagSet(779, true)
 	mapFlagSet(264, true)
 	mapFlagSet(222, false)
@@ -18214,7 +18283,7 @@ map64_npc10=||do
 	charSetParty(4, 1)
 	objOptEquip(4)
 	battle{eventBattleOptionsIndex=84, background=55}
-	post_battle()
+	PostBattle()
 	charSwitch{
 		{5, ||do
 			partySetChars(6, 5)
@@ -20706,7 +20775,7 @@ map80_npc1=||do
 	end}
 	fadeOut()
 	waitForFade()
-	getObj(49):setVehicle(0)
+	objSetVehicle(49, 0)
 	setUserControl(true)
 	setMap{mapIndex=511, zLevel=1, dir=2, pos={0x00, 0x00}, vehicle=2}
 	endScript()
@@ -22005,7 +22074,7 @@ map98_npc0=||do
 	mapFlagSet(741, true)
 	mapFlagSet(757, true)
 	battle{eventBattleOptionsIndex=66, background=11}
-	post_battle()
+	PostBattle()
 	charSetParty(5, 1)
 	objSetVisible(49, false)
 	objScript{objIndex=5, block=true, cb=|objIndex|do
@@ -23056,7 +23125,7 @@ map70_touch0:
 	shakeScreen(244)
 	spcInterrupt(16711810)
 	battle{eventBattleOptionsIndex=67, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn()
 	sleep(1)
 	dialog"[LOCKE]: Whew!!!\nLooks like we're in the clear!"
@@ -23739,7 +23808,7 @@ end
 	end}
 	fadeOut()
 	waitForFade()
-	getObj(49):setVehicle(0)
+	objSetVehicle(49, 0)
 	setUserControl(true)
 	setMap{mapIndex=511, zLevel=1, dir=2, pos={0x00, 0x00}, vehicle=2}
 	endScript()
@@ -24897,7 +24966,7 @@ map221_npc13=||do
 	dialog"Good day, gentle folks.\nCan I be of service?\nI hate fighting, so I'd better let you pass!"
 	gameState.battleFlag75 = true
 	battle{eventBattleOptionsIndex=69, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49+13, false) -- TODO another correction mistake
 	gameState.battleFlag75 = nil
 	mapFlagSet(842, false)
@@ -29965,7 +30034,7 @@ end
 		objMove(objIndex, 0, 2)
 	end}
 	battle{eventBattleOptionsIndex=134, background=63}
-	post_battle()
+	PostBattle()
 	mapFlagSet(903, false)
 	mapFlagSet(879, false)
 	mapFlagSet(818, true)
@@ -30183,7 +30252,7 @@ end
 		objEnableAnimation(objIndex)
 	end}
 	objWaitFor(49+18)
-	getObj(34):setVehicle(1)
+	objSetVehicle(34, 1)
 	objSetVisible(51, true)
 	sortObjects()
 	objScript{objIndex=16+18, cb=|objIndex|do
@@ -31147,8 +31216,8 @@ end
 	fadeIn()
 	dialog("You don't have enough acting ability to convince your own mama!", {hideBG=true})
 	dialog("You don't have enough acting ability to convince your own mama!", {hideBG=true})
-	game_over()
-	game_over()
+	GameOver()
+	GameOver()
 	return
 	return
 
@@ -34169,7 +34238,7 @@ end
 
 map394_npc0=||do
 	battle{eventBattleOptionsIndex=80, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49, false)
 	deleteObject(16)
 	sortObjects()
@@ -34182,7 +34251,7 @@ end
 
 map393_npc0=||do
 	battle{eventBattleOptionsIndex=81, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49, false)
 	mapFlagSet(865, false)
 	fadeIn()
@@ -35541,7 +35610,7 @@ _0ae414=||do
 	fadeOut(8)
 	sleep(32)
 	objWaitFor(48)
-	game_over()
+	GameOver()
 end
 
 ::_0ae437::
@@ -35800,7 +35869,7 @@ map393_touch0:
 	stopTimer(1)
 	spcInterrupt(16711810)
 	battle{eventBattleOptionsIndex=141, background=63}
-	post_battle()
+	PostBattle()
 	mapFlagSet(506, true)
 	fadeIn()
 end
@@ -35811,7 +35880,7 @@ map393_touch1:
 	stopTimer(1)
 	spcInterrupt(16711810)
 	battle{eventBattleOptionsIndex=142, background=63}
-	post_battle()
+	PostBattle()
 	mapFlagSet(507, true)
 	fadeIn()
 end
@@ -35822,7 +35891,7 @@ map393_touch2:
 	stopTimer(1)
 	spcInterrupt(16711810)
 	battle{eventBattleOptionsIndex=143, background=63}
-	post_battle()
+	PostBattle()
 	mapFlagSet(508, true)
 	fadeIn()
 end
@@ -39955,21 +40024,21 @@ end
 
 ::_0b0498::
 	battle{eventBattleOptionsIndex=7, background=13}
-	post_battle()
+	PostBattle()
 	fadeIn()
 	return
 
 ::_0b04a1::
 	battle{eventBattleOptionsIndex=8, background=13}
-	post_battle()
+	PostBattle()
 	fadeIn()
 	return
 
 ::_0b04aa::
-	getObj(49):setVehicle(0)
-	getObj(50):setVehicle(0)
-	getObj(51):setVehicle(0)
-	getObj(52):setVehicle(0)
+	objSetVehicle(49, 0)
+	objSetVehicle(50, 0)
+	objSetVehicle(51, 0)
+	objSetVehicle(52, 0)
 	return
 
 ::_0b04b7::
@@ -40662,10 +40731,10 @@ end
 	end}
 	dialog"What? WHAT IS IT?"
 	battle{eventBattleOptionsIndex=103, background=13}
-	post_battle()
+	PostBattle()
 	deleteObject(16)
 	objSetVisible(49, false)
-	getObj(5):setVehicle(0)
+	objSetVehicle(5, 0)
 	objSetVisible(5, false)
 	updateParty()
 	charSetParty(5, 0)
@@ -40714,9 +40783,9 @@ end
 	waitForFade()
 	deleteObject(5)
 	sortObjects()
-	getObj(0):setVehicle(0)
-	getObj(4):setVehicle(0)
-	getObj(14):setVehicle(0)
+	objSetVehicle(0, 0)
+	objSetVehicle(4, 0)
+	objSetVehicle(14, 0)
 	_0aad4c()
 	return
 
@@ -40786,7 +40855,7 @@ map9_npc4=||do
 	end}
 	waitFor(party[0])
 	battle{eventBattleOptionsIndex=8, background=13}
-	post_battle()
+	PostBattle()
 	fadeIn()
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -40835,9 +40904,9 @@ map9_npc4=||do
 		objMove(objIndex, 0, 3)
 	end}
 	waitFor(party[0])
-	getObj(0):setVehicle(0)
-	getObj(4):setVehicle(0)
-	getObj(14):setVehicle(0)
+	objSetVehicle(0, 0)
+	objSetVehicle(4, 0)
+	objSetVehicle(14, 0)
 	setUserControl(true)
 	setMap{mapIndex=0, dir=3, pos={0x5d, 0x29}, vehicle=0}
 	endScript()
@@ -41381,7 +41450,7 @@ end
 	end}
 	_0b0e1c()
 	battle{eventBattleOptionsIndex=16, background=14}
-	post_battle()
+	PostBattle()
 	updateParty()
 	fadeIn()
 	return
@@ -41445,7 +41514,7 @@ _0b0dcc=||do
 	end}
 	_0b0e1c()
 	battle{eventBattleOptionsIndex=42, background=14}
-	post_battle()
+	PostBattle()
 	updateParty()
 	objScript{objIndex=16+10, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 46, 11)
@@ -42011,7 +42080,7 @@ map117_npc5:
 	battle{eventBattleOptionsIndex=56, background=14}
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
-	post_battle()
+	PostBattle()
 	updateParty()
 	fadeIn()
 	objScript{objIndex=16+5, block=true, cb=|objIndex|do
@@ -42068,7 +42137,7 @@ end
 	_0b0e1c()
 	battle{eventBattleOptionsIndex=56, background=14}
 	deleteObject(15)
-	post_battle()
+	PostBattle()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	updateParty()
@@ -42137,7 +42206,7 @@ map117_npc7:
 	end}
 	_0b0e1c()
 	battle{eventBattleOptionsIndex=44, background=14}
-	post_battle()
+	PostBattle()
 	playSong(0)
 	updateParty()
 	objSetVisible(49+7, false) -- TODO another correction mistake
@@ -42587,7 +42656,7 @@ map119_npc2:
 	dialog"[CYAN]: Thank you...\nwhomever you are."
 	_0b0e1c()
 	battle{eventBattleOptionsIndex=13, background=14}
-	post_battle()
+	PostBattle()
 	updateParty()
 	mapFlagSet(1068, false)
 	deleteObject(19)
@@ -42694,7 +42763,7 @@ end
 	dialog"[CYAN]: What a mess!!\nBe careful, Sir!!"
 	_0b0e1c()
 	battle{eventBattleOptionsIndex=13, background=14}
-	post_battle()
+	PostBattle()
 	updateParty()
 	mapFlagSet(1070, false)
 	deleteObject(21)
@@ -42811,7 +42880,7 @@ end
 	dialog"[CYAN]: The thought had occurred to me as well!"
 	_0b0e1c()
 	battle{eventBattleOptionsIndex=14, background=14}
-	post_battle()
+	PostBattle()
 	updateParty()
 	mapFlagSet(700, false)
 	mapFlagSet(1072, false)
@@ -43384,10 +43453,10 @@ map119_npc12=||do
 	dialog"End of the line!"
 	_0b0e1c()
 	battle{eventBattleOptionsIndex=15, background=14}
-	post_battle()
+	PostBattle()
 	updateParty()
 	fadeIn()
-	getObj(28):setVehicle(2)
+	objSetVehicle(28, 2)
 	mapFlagSet(500, true)
 	mapFlagSet(1081, true)
 	createObj(31)
@@ -43403,11 +43472,11 @@ map119_npc15:
 	dialog"End of the line!"
 	_0b0e1c()
 	battle{eventBattleOptionsIndex=17, background=14}
-	post_battle()
+	PostBattle()
 	updateParty()
 	setMapLayer{layer=1, x=16, y=30, w=1, h=1, data={60}, refresh=true}
 	fadeIn()
-	getObj(31):setVehicle(2)
+	objSetVehicle(31, 2)
 	mapFlagSet(369, true)
 	objSetSolid(49, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -43434,10 +43503,10 @@ map119_npc13=||do
 	end}
 	_0b0e1c()
 	battle{eventBattleOptionsIndex=16, background=14}
-	post_battle()
+	PostBattle()
 	updateParty()
 	fadeIn()
-	getObj(29):setVehicle(2)
+	objSetVehicle(29, 2)
 	mapFlagSet(1078, false)
 	deleteObject(28)
 	objSetVisible(49+12, false) -- TODO another correction mistake
@@ -43456,10 +43525,10 @@ map119_npc14=||do
 	dialog"Who said anything about running?!"
 	_0b0e1c()
 	battle{eventBattleOptionsIndex=17, background=14}
-	post_battle()
+	PostBattle()
 	updateParty()
 	fadeIn()
-	getObj(30):setVehicle(2)
+	objSetVehicle(30, 2)
 	objScript{objIndex=16+14, block=true, cb=|objIndex|do
 		changeLayerPriority(3)
 	end}
@@ -43525,7 +43594,7 @@ map119_touch56:
 		sleep(1/4) -- TODO obj div 15, non-obj div 60
 		objSetDir(objIndex, 0)
 	end}
-	getObj(5):setVehicle(0)
+	objSetVehicle(5, 0)
 	mapFlagSet(1065, true)
 	createObj(16)
 	objSetVisible(49, true)
@@ -43554,7 +43623,7 @@ map119_touch56:
 		objSetDir(objIndex, 0)
 	end}
 	dialog("[SABIN]: All right!\nIt's decided.\nLet's get going!", {bottomOfScreen=true})
-	getObj(2):setVehicle(0)
+	objSetVehicle(2, 0)
 	mapFlagSet(1066, true)
 	createObj(17)
 	objSetVisible(50, true)
@@ -43574,7 +43643,7 @@ map119_touch56:
 	mapFlagSet(1080, true)
 	createObj(30)
 	playSound(40)
-	getObj(3):setVehicle(0)
+	objSetVehicle(3, 0)
 	objScript{objIndex=16+14, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 36, 14)
 		objSetDir(objIndex, 0)
@@ -45255,7 +45324,7 @@ end
 _0b2569=||do
 	_0b0e1c()
 	battle{eventBattleOptionsIndex=39, background=63}
-	post_battle()
+	PostBattle()
 	updateParty()
 	setMap{mapIndex=377, dir=3, pos={0x06, 0x11}, vehicle=0}
 	objScript{objIndex=49, cb=|objIndex|do
@@ -45286,7 +45355,7 @@ end
 map377_npc0=||do
 	_0b0e1c()
 	battle{eventBattleOptionsIndex=40, background=63}
-	post_battle()
+	PostBattle()
 	updateParty()
 	setMap{mapIndex=377, dir=3, pos={0x06, 0x11}, vehicle=0}
 	objScript{objIndex=49, cb=|objIndex|do
@@ -46405,7 +46474,7 @@ map384_npc3=||do
 		objSetDir(objIndex, 3)
 	end}
 	battle{eventBattleOptionsIndex=149, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn(4)
 	waitForFade()
 	dialog"N...nuts!!! I thought I had the monopoly on the stuff buried in the plaza beneath the grand stairway..."
@@ -47013,7 +47082,7 @@ map391_npc8=||do
 	objIncMP(15, math.huge)
 	_0acfbd()
 	battle{eventBattleOptionsIndex=121, background=63, noSound=true}
-	post_battle()
+	PostBattle()
 	charSetParty(15, 0)
 	spcInterrupt(9845008)
 	objScript{objIndex=51, cb=|objIndex|do
@@ -47097,7 +47166,7 @@ map391_npc8=||do
 	objIncHP(15, math.huge)
 	objIncMP(15, math.huge)
 	battle{eventBattleOptionsIndex=122, background=63, noSound=true, noBlur=true}
-	post_battle()
+	PostBattle()
 	playSound(199)
 	deleteObject(15)
 	deleteObject(23)
@@ -48009,7 +48078,7 @@ end
 	setUserControl(false)
 	_0acfbd()
 	battle{eventBattleOptionsIndex=71, background=37}
-	post_battle()
+	PostBattle()
 	for i=1,7-1 do
 		changeBackgroundPalette{func=3, color=7, intensity=3}
 	end
@@ -48527,7 +48596,7 @@ end
 	end}
 	fadeOut()
 	waitForFade()
-	getObj(49):setVehicle(0)
+	objSetVehicle(49, 0)
 	setUserControl(true)
 	setMap{mapIndex=511, zLevel=1, dir=2, pos={0x00, 0x00}, vehicle=2}
 	endScript()
@@ -48904,7 +48973,7 @@ map209_touch0:
 		objEnableAnimation(objIndex)
 	end}
 	battle{eventBattleOptionsIndex=146, background=32}
-	post_battle()
+	PostBattle()
 	_0b4728()
 	playSound(45)
 	fadeIn()
@@ -48930,7 +48999,7 @@ map209_touch1:
 	playSound(61)
 	flashScreenColor'red'
 	battle{eventBattleOptionsIndex=147, background=32}
-	post_battle()
+	PostBattle()
 	mapFlagSet(342, true)
 	fadeIn()
 end
@@ -49165,7 +49234,7 @@ map207_npc10=||do
 		objAction(objIndex, 35, true)
 	end}
 	battle{eventBattleOptionsIndex=151, background=63}
-	post_battle()
+	PostBattle()
 	mapFlagSet(600, true)
 	objScript{objIndex=16+10, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -49208,7 +49277,7 @@ map207_npc6=||do
 		changeLayerPriority(0)
 	end}
 	battle{eventBattleOptionsIndex=151, background=63}
-	post_battle()
+	PostBattle()
 	mapFlagSet(1197, false)
 	deleteObject(22)
 	sortObjects()
@@ -49242,7 +49311,7 @@ map207_npc7=||do
 		changeLayerPriority(0)
 	end}
 	battle{eventBattleOptionsIndex=151, background=63}
-	post_battle()
+	PostBattle()
 	mapFlagSet(1198, false)
 	deleteObject(23)
 	sortObjects()
@@ -49276,7 +49345,7 @@ map207_npc8=||do
 		changeLayerPriority(0)
 	end}
 	battle{eventBattleOptionsIndex=151, background=63}
-	post_battle()
+	PostBattle()
 	mapFlagSet(1199, false)
 	deleteObject(24)
 	sortObjects()
@@ -49310,7 +49379,7 @@ map207_npc9=||do
 		changeLayerPriority(0)
 	end}
 	battle{eventBattleOptionsIndex=151, background=63}
-	post_battle()
+	PostBattle()
 	mapFlagSet(1200, false)
 	deleteObject(25)
 	sortObjects()
@@ -49456,7 +49525,7 @@ map207_touch6:
 		objEnableAnimation(objIndex)
 	end}
 	battle{eventBattleOptionsIndex=148, background=32}
-	post_battle()
+	PostBattle()
 	sleep(3/4) -- TODO obj div 15, non-obj div 60
 	setMapLayer{layer=1, x=75, y=47, w=3, h=5, data={223, 52, 220, 239, 145, 236, 239, 242, 236, 239, 5, 236, 108, 21, 104}}
 	setMapLayer{layer=2, x=75, y=47, w=3, h=5, data={0, 0, 0, 249, 0, 0, 249, 249, 0, 249, 188, 249, 138, 218, 138}}
@@ -49542,7 +49611,7 @@ map208_npc4:
 	dialog"CHADARNOOK: G'fu, fu, fu... [PAUSE]\nWho're these numbskulls?"
 	dialog("No one...NO ONE...is going to remove me from this fine new painting!!", {bottomOfScreen=true})
 	battle{eventBattleOptionsIndex=86, background=32, noSound=true}
-	post_battle()
+	PostBattle()
 	playSong(15)
 	changeBackgroundPalette{func=3, color=7, intensity=3}
 	fadeIn(8)
@@ -54985,7 +55054,7 @@ end
 
 map405_npc3=||do
 	battle{eventBattleOptionsIndex=94, background=63}
-	post_battle()
+	PostBattle()
 	mapFlagSet(1374, false)
 	objSetVisible(52, false)
 	deleteObject(19)
@@ -56293,7 +56362,7 @@ map353_touch3:
 		objMove(objIndex, 3, 1)
 	end}
 	battle{eventBattleOptionsIndex=82, background=63}
-	post_battle()
+	PostBattle()
 	mapFlagSet(1365, false)
 	objSetVisible(49+4, false) -- TODO another correction mistake
 	deleteObject(20)
@@ -57315,7 +57384,7 @@ _0b8149=||do
 	sleep(1)
 	fadeOut(1)
 	waitForFade()
-	game_over()
+	GameOver()
 end
 
 _0b8170=||do
@@ -59086,7 +59155,7 @@ map317_touch7=||do
 	end}
 	dialog("Good, everyone's here!\nLet's rumble!", {bottomOfScreen=true})
 	battle{eventBattleOptionsIndex=90, background=63}
-	post_battle()
+	PostBattle()
 	mapFlagSet(1342, false)
 	mapFlagSet(1343, false)
 	mapFlagSet(1344, false)
@@ -59988,7 +60057,7 @@ map319_touch0=||do
 	objRemoveStatus(50, 0xfff7)
 	objRemoveStatus(51, 0xfff7)
 	sleep(2)
-	getObj(49):setVehicle(0)
+	objSetVehicle(49, 0)
 	screenLocked = false
 	setMap{mapIndex=126, dir=2, pos={0x08, 0x08}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -60459,7 +60528,7 @@ map126_touch2=||do
 	dialog("I grow stronger now, with his anger, [PAUSE]hatred [PAUSE]and guilt!\nAnd I hunger for... [PAUSE]you!", {bottomOfScreen=true})
 	battle{eventBattleOptionsIndex=92, background=63}
 	playSong(0)
-	post_battle()
+	PostBattle()
 	mapFlagSet(460, true)
 	mapFlagSet(1352, false)
 	setMap{mapIndex=126, dir=2, pos={0x19, 0x0d}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
@@ -61629,7 +61698,7 @@ map120_touch4=map120_touch5
 map120_npc0=||do
 	dialog"[CYAN]: I am [CYAN],\nretainer to the King of Doma.\nI am your worst nightmare."
 	battle{eventBattleOptionsIndex=46, background=63}
-	post_battle()
+	PostBattle()
 	objScript{objIndex=16+0, cb=|objIndex|do
 		objAction(objIndex, 40)
 	end}
@@ -61850,77 +61919,77 @@ end
 
 map120_npc1=||do
 	battle{eventBattleOptionsIndex=43, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn(4)
 	objSetVisible(50, false)
 end
 
 map120_npc2=||do
 	battle{eventBattleOptionsIndex=43, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn(4)
 	objSetVisible(51, false)
 end
 
 map120_npc3=||do
 	battle{eventBattleOptionsIndex=43, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn(4)
 	objSetVisible(52, false)
 end
 
 map120_npc4=||do
 	battle{eventBattleOptionsIndex=43, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn(4)
 	objSetVisible(49+4, false) -- TODO another correction mistake
 end
 
 map120_npc5=||do
 	battle{eventBattleOptionsIndex=43, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn(4)
 	objSetVisible(49+5, false) -- TODO another correction mistake
 end
 
 map120_npc6=||do
 	battle{eventBattleOptionsIndex=43, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn(4)
 	objSetVisible(49+6, false) -- TODO another correction mistake
 end
 
 map120_npc7=||do
 	battle{eventBattleOptionsIndex=43, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn(4)
 	objSetVisible(49+7, false) -- TODO another correction mistake
 end
 
 map120_npc8=||do
 	battle{eventBattleOptionsIndex=43, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn(4)
 	objSetVisible(49+8, false) -- TODO another correction mistake
 end
 
 map120_npc9=||do
 	battle{eventBattleOptionsIndex=43, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn(4)
 	objSetVisible(49+9, false) -- TODO another correction mistake
 end
 
 map120_npc10=||do
 	battle{eventBattleOptionsIndex=43, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn(4)
 	objSetVisible(49+10, false) -- TODO another correction mistake
 end
 
 map120_npc11=||do
 	battle{eventBattleOptionsIndex=43, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn(4)
 	objSetVisible(49+11, false) -- TODO another correction mistake
 end
@@ -63533,7 +63602,7 @@ end
 	dialog"Look out!"
 	_0b69d8()
 	battle{eventBattleOptionsIndex=47, background=63}
-	post_battle()
+	PostBattle()
 	updateParty()
 	fadeIn()
 	return
@@ -64400,7 +64469,7 @@ map145_npc0=||do
 	dialog("\n     N.o...e.s.c.a.p.e.!", {hideBG=true,bottomOfScreen=true})
 	_0b69d8()
 	battle{eventBattleOptionsIndex=47, background=63}
-	post_battle()
+	PostBattle()
 	updateParty()
 	setMap{mapIndex=142, dir=2, pos={0x29, 0x09}, vehicle=0}
 	dialog"Ha, ha ha...\nWhat ever did you think you were doing?"
@@ -65247,7 +65316,7 @@ map153_touch3:
 		objMove(objIndex, 3, 1)
 	end}
 	battle{eventBattleOptionsIndex=109, background=63}
-	post_battle()
+	PostBattle()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -65414,7 +65483,7 @@ map141_touch8=||do
 	playSound(146)
 	sleep(2)
 	battle{eventBattleOptionsIndex=68, background=33}
-	post_battle()
+	PostBattle()
 	fadeIn()
 	mapFlagSet(59, true)
 	mapFlagSet(1303, false)
@@ -66421,7 +66490,7 @@ map156_touch18=||do
 		mapFlagSet(460, true)
 		_0acfbd()
 		battle{eventBattleOptionsIndex=18, background=63}
-		post_battle()
+		PostBattle()
 		mapFlagSet(1292, true)
 		setMap{mapIndex=159, dir=2, pos={0x0f, 0x00}, vehicle=0, manualFadeIn=true}
 		mapFlagSet(460, false)
@@ -71678,7 +71747,7 @@ map351_touch1=||do
 	objWaitFor(49+6)
 	sleep(3/4) -- TODO obj div 15, non-obj div 60
 	battle{eventBattleOptionsIndex=45, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(52, false)
 	objSetVisible(49+4, false) -- TODO another correction mistake
 	objSetVisible(49+5, false) -- TODO another correction mistake
@@ -71698,7 +71767,7 @@ end
 
 map351_npc0=||do
 	battle{eventBattleOptionsIndex=31, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49, false)
 	deleteObject(16)
 	fadeIn()
@@ -71706,7 +71775,7 @@ end
 
 map351_npc1=||do
 	battle{eventBattleOptionsIndex=31, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(50, false)
 	deleteObject(17)
 	fadeIn()
@@ -71714,7 +71783,7 @@ end
 
 map351_npc2=||do
 	battle{eventBattleOptionsIndex=31, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(51, false)
 	deleteObject(18)
 	fadeIn()
@@ -71722,7 +71791,7 @@ end
 
 map351_npc7=||do
 	battle{eventBattleOptionsIndex=31, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49+7, false) -- TODO another correction mistake
 	deleteObject(23)
 	fadeIn()
@@ -71730,7 +71799,7 @@ end
 
 map351_npc9=||do
 	battle{eventBattleOptionsIndex=31, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49+9, false) -- TODO another correction mistake
 	deleteObject(25)
 	fadeIn()
@@ -71738,7 +71807,7 @@ end
 
 map351_npc10=||do
 	battle{eventBattleOptionsIndex=31, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49+10, false) -- TODO another correction mistake
 	deleteObject(26)
 	fadeIn()
@@ -71746,7 +71815,7 @@ end
 
 map351_npc14=||do
 	battle{eventBattleOptionsIndex=31, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49+14, false) -- TODO another correction mistake
 	deleteObject(30)
 	fadeIn()
@@ -71754,7 +71823,7 @@ end
 
 map351_npc15=||do
 	battle{eventBattleOptionsIndex=31, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49+15, false) -- TODO another correction mistake
 	deleteObject(31)
 	fadeIn()
@@ -71762,7 +71831,7 @@ end
 
 map351_npc16=||do
 	battle{eventBattleOptionsIndex=31, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49+16, false) -- TODO another correction mistake
 	deleteObject(32)
 	fadeIn()
@@ -71770,7 +71839,7 @@ end
 
 map351_npc17=||do
 	battle{eventBattleOptionsIndex=31, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49+17, false) -- TODO another correction mistake
 	deleteObject(33)
 	fadeIn()
@@ -71778,7 +71847,7 @@ end
 
 map351_npc18=||do
 	battle{eventBattleOptionsIndex=31, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49+18, false) -- TODO another correction mistake
 	deleteObject(34)
 	fadeIn()
@@ -71786,7 +71855,7 @@ end
 
 map351_npc19=||do
 	battle{eventBattleOptionsIndex=31, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49+19, false) -- TODO another correction mistake
 	deleteObject(35)
 	fadeIn()
@@ -71821,7 +71890,7 @@ map351_touch2=||do
 		objMove(objIndex, 2, 2)
 	end}
 	battle{eventBattleOptionsIndex=79, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49+8, false) -- TODO another correction mistake
 	deleteObject(24)
 	fadeIn()
@@ -73349,7 +73418,7 @@ map371_touch0:
 	mapFlagSet(744, true)
 	mapFlagSet(760, true)
 	battle{eventBattleOptionsIndex=125, background=63}
-	post_battle()
+	PostBattle()
 	mapFlagSet(1313, false)
 	setMap{mapIndex=371, dir=2, pos={0x10, 0x16}, vehicle=0, manualFadeIn=true}
 	screenLocked = false
@@ -76010,7 +76079,7 @@ map341_npc17=||do
 	objIncHP(15, math.huge)
 	objIncMP(15, math.huge)
 	battle{eventBattleOptionsIndex=124, background=63}
-	post_battle()
+	PostBattle()
 	playSong(0)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 40)
@@ -77543,7 +77612,7 @@ map341_touch15=map341_npc8
 	if mapFlagGet(155) or not mapFlagGet(394) then return end
 	dialog"M.TEK TROOPER: General Leo, prepare yourself!"
 	battle{eventBattleOptionsIndex=75, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn()
 	dialog"LEO: No.\nI won't let this happen!"
 	return
@@ -79427,7 +79496,7 @@ map355_touch6=||do
 map355_touch6:
 	if mapFlagGet(114) then return end
 	battle{eventBattleOptionsIndex=98, background=63}
-	post_battle()
+	PostBattle()
 	createObj(22)
 	sortObjects()
 	fadeIn()
@@ -79464,7 +79533,7 @@ end
 map354_touch2=||do
 	if mapFlagGet(115) then return end
 	battle{eventBattleOptionsIndex=99, background=63}
-	post_battle()
+	PostBattle()
 	createObj(19)
 	sortObjects()
 	fadeIn()
@@ -79498,7 +79567,7 @@ map354_touch1=map354_touch2
 map334_touch5=||do
 	if mapFlagGet(116) then return end
 	battle{eventBattleOptionsIndex=100, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn()
 	waitForFade()
 	playSound(187)
@@ -79649,7 +79718,7 @@ map291_touch0:
 	_0c9ae0()
 	sleep(1/2)
 	battle{eventBattleOptionsIndex=140, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49, false)
 	objSetVisible(50, false)
 	objSetVisible(51, false)
@@ -79706,7 +79775,7 @@ map410_touch2:
 	end}
 	sleep(1/4) -- TODO obj div 15, non-obj div 60
 	battle{eventBattleOptionsIndex=114, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49, false)
 	mapFlagSet(1724, false)
 	fadeIn()
@@ -79717,7 +79786,7 @@ end
 
 map331_npc0=||do
 	battle{eventBattleOptionsIndex=112, background=63}
-	post_battle()
+	PostBattle()
 	createObj(17)
 	sortObjects()
 	objSetVisible(49, false)
@@ -79758,7 +79827,7 @@ map335_npc0=||do
 		sleep(8/4) -- TODO obj div 15, non-obj div 60
 	end}
 	battle{eventBattleOptionsIndex=135, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49, false)
 	mapFlagSet(1715, false)
 	fadeIn()
@@ -79787,7 +79856,7 @@ map354_npc4=||do
 		sleep(8/4) -- TODO obj div 15, non-obj div 60
 	end}
 	battle{eventBattleOptionsIndex=136, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49+4, false) -- TODO another correction mistake
 	mapFlagSet(1716, false)
 	fadeIn()
@@ -80851,7 +80920,7 @@ end
 
 map315_npc0=||do
 	battle{eventBattleOptionsIndex=138, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49, false)
 	mapFlagSet(1692, false)
 	fadeIn()
@@ -80862,7 +80931,7 @@ end
 
 map408_npc3=||do
 	battle{eventBattleOptionsIndex=137, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(52, false)
 	mapFlagSet(1697, false)
 	fadeIn()
@@ -83560,7 +83629,7 @@ map15_npc1=||do
 	end}
 	fadeOut()
 	waitForFade()
-	getObj(49):setVehicle(0)
+	objSetVehicle(49, 0)
 	setUserControl(true)
 	setMap{mapIndex=511, zLevel=1, dir=2, pos={0x00, 0x00}, vehicle=2}
 	endScript()
@@ -83784,7 +83853,7 @@ end
 
 map34_npc1=||do
 	battle{eventBattleOptionsIndex=132, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(50, false)
 	mapFlagSet(1685, false)
 	fadeIn()
@@ -83839,7 +83908,7 @@ map35_touch0=||do
 	end
 	sleep(12)
 	battle{eventBattleOptionsIndex=119, background=63}
-	post_battle()
+	PostBattle()
 	setMapLayer{layer=3, x=8, y=9, w=3, h=4, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, refresh=true}
 	createObj(17)
 	sortObjects()
@@ -85882,7 +85951,7 @@ end
 
 map179_npc0=||do
 	battle{eventBattleOptionsIndex=133, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49, false)
 	mapFlagSet(1670, false)
 	mapFlagSet(666, true)
@@ -86744,7 +86813,7 @@ map154_touch1=||do
 	end}
 	sleep(1/2)
 	battle{eventBattleOptionsIndex=129, background=63}
-	post_battle()
+	PostBattle()
 	playSong(0)
 	mapFlagSet(1648, true)
 	mapFlagSet(1649, false)
@@ -87078,7 +87147,7 @@ map150_touch1:
 	end
 	mapFlagSet(460, false)
 	battle{eventBattleOptionsIndex=130, background=63}
-	post_battle()
+	PostBattle()
 	updateParty()
 	setMapLayer{layer=1, x=6, y=19, w=1, h=2, data={4, 20}, refresh=true}
 	createObj(29)
@@ -87163,7 +87232,7 @@ map150_touch1:
 	gameState.battleFlag58 = true
 	gameState.battleFlag57 = true
 	battle{eventBattleOptionsIndex=131, background=63}
-	post_battle()
+	PostBattle()
 	deleteObject(0)
 	-- TODO bug in codegen, when char was terra this said 'remove char from party'...
 	sortObjects()
@@ -88614,7 +88683,7 @@ map364_touch0:
 	end}
 	sleep(1/2)
 	battle{eventBattleOptionsIndex=145, background=63}
-	post_battle()
+	PostBattle()
 	mapFlagSet(731, true)
 	mapFlagSet(1689, false)
 	setMap{mapIndex=364, dir=2, pos={0x08, 0x08}, vehicle=0, enableEapEvent=true}
@@ -88623,7 +88692,7 @@ end
 
 map368_npc0=||do
 	battle{eventBattleOptionsIndex=139, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49, false)
 	mapFlagSet(1684, false)
 	fadeIn()
@@ -88903,7 +88972,7 @@ end
 	mapFlagSet(700, false)
 	fadeOut(4)
 	waitForFade()
-	game_over()
+	GameOver()
 	return
 
 map311_touch1=||do
@@ -93696,7 +93765,7 @@ map264_npc4=||do
 	flashScreenColor'red'
 	sleep(1)
 	battle{eventBattleOptionsIndex=70, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn()
 	waitForFade()
 	sleep(1)
@@ -93791,7 +93860,7 @@ end
 
 map273_npc0=||do
 	battle{eventBattleOptionsIndex=72, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(49, false)
 	sortObjects()
 	mapFlagSet(1609, false)
@@ -94900,7 +94969,7 @@ map272_npc0=||do
 	playSong(26)
 	mapFlagSet(700, true)
 	cutscene'magitech factory'
-	post_battle()
+	PostBattle()
 	mapFlagSet(460, true)
 	mapFlagSet(700, false)
 	mapFlagSet(1699, true)
@@ -95320,7 +95389,7 @@ map242_touch5=||do
 	playSound(50)
 	sleep(1)
 	battle{eventBattleOptionsIndex=75, background=63}
-	post_battle()
+	PostBattle()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
 		objSetDir(objIndex, 0)
@@ -97523,7 +97592,7 @@ _0c9382=||do
 	end}
 	sleep(3/4) -- TODO obj div 15, non-obj div 60
 	battle{eventBattleOptionsIndex=1, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(50, false)
 	objSetVisible(51, false)
 	sortObjects()
@@ -97574,7 +97643,7 @@ map242_npc5=map242_npc15
 map242_npc14=map242_npc15
 
 _0c93f4=||do
-	post_battle()
+	PostBattle()
 	setMap{mapIndex=242, dir=0, pos={0x22, 0x3a}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	updateParty()
 	screenLocked = true
@@ -98280,8 +98349,8 @@ _0c9798=||do
 	objSetVisible(50, true)
 	objSetVisible(49+5, true) -- TODO another correction mistake
 	sortObjects()
-	getObj(19):setVehicle(2)
-	getObj(20):setVehicle(2)
+	objSetVehicle(19, 2)
+	objSetVehicle(20, 2)
 	objScript{objIndex=16+1, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objDisableAnimation(objIndex)
@@ -98367,7 +98436,7 @@ _0c9798=||do
 		objMove(objIndex, 2, 8)
 	end}
 	battle{eventBattleOptionsIndex=75, background=63}
-	post_battle()
+	PostBattle()
 	setMap{mapIndex=242, dir=0, pos={0x1d, 0x00}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	screenLocked = false
 	fadeIn(8)
@@ -98561,7 +98630,7 @@ map39_touch3:
 		objMove(objIndex, 2, 1)
 	end}
 	battle{eventBattleOptionsIndex=4, background=63}
-	post_battle()
+	PostBattle()
 	objSetVisible(51, false)
 	objSetVisible(52, false)
 	objSetVisible(49, false)
@@ -98889,7 +98958,7 @@ map41_touch2:
 	dialog"GUARD: Whelk! Get them!"
 	mapFlagSet(700, false)
 	battle{eventBattleOptionsIndex=64, background=63}
-	post_battle()
+	PostBattle()
 	fadeIn()
 	waitForFade()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -98992,9 +99061,9 @@ map42_touch0:
 	giveItem("Sleeping Bag")
 	giveItem("Sleeping Bag")
 	mapFlagSet(449, false)
-	getObj(0):setVehicle(0)
-	getObj(14):setVehicle(0)
-	getObj(15):setVehicle(0)
+	objSetVehicle(0, 0)
+	objSetVehicle(14, 0)
+	objSetVehicle(15, 0)
 	objSetVisible(14, false)
 	objSetVisible(15, false)
 	sortObjects()
@@ -99920,7 +99989,7 @@ map50_touch0=||do
 	sortObjects()
 	deleteObject(0)
 	sortObjects()
-	getObj(1):setVehicle(0)
+	objSetVehicle(1, 0)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	objSetVisible(0, false)
@@ -105369,7 +105438,7 @@ end
 	fadeOut(8)
 	waitForFade()
 	_0ccbd2()
-	game_over()
+	GameOver()
 	return
 
 ::_0ccbaa::
@@ -105393,7 +105462,7 @@ end
 	fadeOut(8)
 	waitForFade()
 	_0ccbd2()
-	game_over()
+	GameOver()
 	return
 
 ::_0ccbd2::
@@ -106594,7 +106663,7 @@ map283_npc0:
 	end
 	objWaitFor(50)
 	battle{eventBattleOptionsIndex=117, background=63}
-	post_battle()
+	PostBattle()
 	objScript{objIndex=16+1, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 59, 13)
 		objAction(objIndex, 9)
@@ -108716,7 +108785,7 @@ end
 
 map49_npc7=||do
 	battle{eventBattleOptionsIndex=38, background=63}
-	post_battle()
+	PostBattle()
 	mapFlagSet(437, false)
 	setMap{mapIndex=49, dir=0, pos={0x6f, 0x1b}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	fadeIn()
@@ -108793,79 +108862,4 @@ _0ce4d9=||do
 	mapFlagSet(1675, true)
 	mapFlagSet(1709, true)
 	mapFlagSet(1620, false)
-end
-
-game_over=||do
-	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, vehicle=0, manualFadeIn=true}
-	fadeOutSong{speed=160}
-	getObj(49):setVehicle(0)
-	getObj(50):setVehicle(0)
-	getObj(51):setVehicle(0)
-	getObj(52):setVehicle(0)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objEnableAnimation(objIndex)
-		changeLayerPriority(0)
-	end}
-	objScript{objIndex=50, block=true, cb=|objIndex|do
-		objEnableAnimation(objIndex)
-		changeLayerPriority(0)
-	end}
-	objScript{objIndex=51, block=true, cb=|objIndex|do
-		objEnableAnimation(objIndex)
-		changeLayerPriority(0)
-	end}
-	objScript{objIndex=52, block=true, cb=|objIndex|do
-		objEnableAnimation(objIndex)
-		changeLayerPriority(0)
-	end}
-	objSetVisible(49, true)
-	objSetVisible(50, false)
-	objSetVisible(51, false)
-	objSetVisible(52, false)
-	updateParty()
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	clearOverlay()
-	shakeScreen(244)
-	if not mapFlagGet(683)
-	and not mapFlagGet(684)
-	and not mapFlagGet(685)
-	and not mapFlagGet(686)
-	then
-		stopTimer(0)
-		stopTimer(1)
-		stopTimer(2)
-		stopTimer(3)
-	end
-
-	fadeIn(4)
-	waitForFade()
-	sleep(1)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 21)
-	end}
-	sleep(1/2)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 34)
-	end}
-	sleep(1/4) -- TODO obj div 15, non-obj div 60
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 9)
-	end}
-	sleep(1)
-	playSong(62)
-	sleep(1)
-	dialog("[22]/[18]", {hideBG=true,bottomOfScreen=true})
-	fadeOutSong{speed=128}
-	fadeOut(4)
-	waitForFade()
-	sleep(6)
-	objSetVisible(49, false)
-	objSetVisible(50, false)
-	objSetVisible(51, false)
-	objSetVisible(52, false)
-	sortObjects()
-	screenLocked = false
-	reloadSavedGame()
 end

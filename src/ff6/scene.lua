@@ -715,6 +715,14 @@ local waitForFade = ||do
 	fadeThread = nil
 end
 
+-- flags is 4 bits, so each flag for each timer?
+local startTimer=|args|do
+end
+
+-- 0-3
+local stopTimer=|timerIndex|do
+end
+
 local dialog = |text, args| do
 	client:dialog(text, args)
 end
@@ -796,25 +804,8 @@ This means a subsequent charSwitch() indexes imply...
 --]]
 --_0aca64:
 SetCharFlagForDir=||do
-	-- ahhh, flags 416-431 are the "charSwitch" flags
-	-- this clears the first 4 ...
-	mapFlagSet(416, false)	-- "TERRA"
-	mapFlagSet(417, false)	-- "LOCKE"
-	mapFlagSet(418, false)	-- "CYAN"
-	mapFlagSet(419, false)	-- "SHADOW"
-
-	-- and this sets the first 4 based on the dir
-	if mapFlagGet(432) then	-- "party is facing up"
-		mapFlagSet(416, true)	-- set "TERRA"
-	end
-	if mapFlagGet(433) then	-- "party is facing right"
-		mapFlagSet(417, true)	-- set "LOCKE"
-	end
-	if mapFlagGet(434) then	-- "party is facing down"
-		mapFlagSet(418, true)	-- set "CYAN"
-	end
-	if mapFlagGet(435) then	-- "party is facing left"
-		mapFlagSet(419, true)	-- set "SHADOW"
+	for i=0,3 do
+		mapFlagSet(mapFlagIndex_charSwitchFlags+i, mapFlagGet(mapFlagIndex_partyDir+i))
 	end
 end
 
@@ -877,6 +868,16 @@ SetPartyForCharFlag=||do
 	end
 end
 
+--_0acb95:
+PartyHideAllExceptLeaderAndGiveUserControl=||do
+	objSetVisible(50, false)
+	objSetVisible(51, false)
+	objSetVisible(52, false)
+	sortObjects()
+	updateParty()
+	setUserControl(true)
+end
+
 --_0b2e2b:
 PartySetSolid=||do
 	objSetSolid(49, true)
@@ -891,16 +892,6 @@ PartySetNotSolid=||do
 	objSetSolid(50, false)
 	objSetSolid(51, false)
 	objSetSolid(52, false)
-end
-
---_0acb95:
-PartyHideAllExceptLeaderAndGiveUserControl=||do
-	objSetVisible(50, false)
-	objSetVisible(51, false)
-	objSetVisible(52, false)
-	sortObjects()
-	updateParty()
-	setUserControl(true)
 end
 
 --_0ce499:
@@ -955,10 +946,10 @@ GameOver=||do
 	clearOverlay()
 	shakeScreen(244)
 	if not (
-		gameState.mapFlag683
-		or gameState.mapFlag684
-		or gameState.mapFlag685
-		or gameState.mapFlag686
+		mapFlagGet(683)
+		or mapFlagGet(684)
+		or mapFlagGet(685)
+		or mapFlagGet(686)
 	) then
 		stopTimer(0)
 		stopTimer(1)
