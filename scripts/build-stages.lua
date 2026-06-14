@@ -130,7 +130,7 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	local f = assert((outSrcDir/(mapIndex..'.lua')):open'w')
 
 	f:write[[
-return |stageArgs, mapTouch|do
+return |stageArgs, mapTouch, npcAct|do
 local vec3 = require 'vec.vec3'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
@@ -239,8 +239,7 @@ these are all outside vs inside flags:
 			f:write('\t\t\tmovementIsUnknown_TODO = '..n.movement..',\n')
 		end
 		f:write('\t\t\twalkSpeed = 6 * '..n.speed..',\n')
-		f:write('\t\t\tonAct = |ent, clientEnt, client|do\n')
-		f:write('\t\t\t\tmap'..mapIndex..'_npc'..npcIndex..'?()\n')
+		f:write('\t\t\tonAct = |...| npcAct("map'..mapIndex..'_npc'..npcIndex..'", ...)\n')
 		f:write('\t\t\tend,\n')
 		f:write('\t\t}\n')
 	end
@@ -256,8 +255,10 @@ these are all outside vs inside flags:
 		f:write('\t\t\tstandPos = vec3('..x..', '..y..', 0),\n')
 		f:write('\t\t', "gameStateKey = 'treasureFlag"..t.flag.."',\n")
 		if t.type == 0 then
-		f:write('\t\t\tonAct = |ent, clientEnt, client| client:dialog"Empty!",\n')
+			f:write('\t\t\tonAct = |ent, clientEnt, client| client:dialog"Empty!",\n')
 		elseif t.type == 1 then
+			-- TODO onAct, 'runScript(|| battle{eventBattleOptionsIndex='..t.battleOrItemOrGP..'}'	-- and background too?
+
 			-- points to game.formations[0]
 			--f:write('\t', "\tmonsterFormationIndex="..t.battleOrItemOrGP..",\n")
 			f:write('\t\t\tbattle = {\n')

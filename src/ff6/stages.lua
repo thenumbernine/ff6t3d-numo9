@@ -6,29 +6,39 @@ local Stage = require 'stage'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 
--- binding layer
-local mapTouch = |callbackKey, triggerEnt, playerEnt|do
-	if inScript then return end	-- if we're mid-cutscene then return
-
-print(callbackKey)
-	local f = _G[callbackKey]
-	if not f then return end
-
-	local th = fork(||do
+-- here and in ff6/scene.lua's mainThread ...
+local runScript = |f|
+	fork(||do
 		inScript = true
 		scriptStartUserControl()	-- disables client, disables further touches ...
 		f()
 		scriptStopUserControl()
 		inScript = false
 	end)
+
+local runScriptName = |key|do
+print(callbackKey)
+	local f = _G[callbackKey]
+	if not f then return end
+	runScript(f)
+end
+
+-- binding layer
+local mapTouch = |callbackKey, triggerEnt, playerEnt|do
+	if inScript then return end	-- if we're mid-cutscene then return
+	runScriptName(callbackKey)
+end
+
+local npcAct = |callbackKey, npcEnt, clientEnt, client|do
+	runScriptName(callbackKey)
 end
 
 -- dummy stage for hiding objects
 stageArgs:insert{
 	name = "generated dummy",
 	voxelmap = "generated maps #3",	-- is this a good empty map?
-	sheet = sheetBlobIndexForName!["generated maps #0"] + 3,
-	palette = paletteBlobIndexForName!["generated maps #0"] + 3,
+	sheet = sheetBlobIndexForName!["generated maps #3"],
+	palette = paletteBlobIndexForName!["generated maps #3"],
 	voxelmapCullSideFlags = 0,
 	useSunlight = false,
 	drawBackground = Stage.drawBackground_black,
@@ -37,10 +47,10 @@ stageArgs:insert{
 
 -- used in intro scene:
 
-require 'ff6.stage.18'(stageArgs, mapTouch)
-require 'ff6.stage.19'(stageArgs, mapTouch)
-require 'ff6.stage.20'(stageArgs, mapTouch)
-require 'ff6.stage.23'(stageArgs, mapTouch)
-require 'ff6.stage.244'(stageArgs, mapTouch)
+require 'ff6.stage.18'(stageArgs, mapTouch, npcAct)
+require 'ff6.stage.19'(stageArgs, mapTouch, npcAct)
+require 'ff6.stage.20'(stageArgs, mapTouch, npcAct)
+require 'ff6.stage.23'(stageArgs, mapTouch, npcAct)
+require 'ff6.stage.244'(stageArgs, mapTouch, npcAct)
 
 end

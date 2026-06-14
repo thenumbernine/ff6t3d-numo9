@@ -94366,172 +94366,105 @@ map252_npc5=||do
 end -- return
 
 _0c88bf=||do
-	if mapFlagGet(335) then goto _0c88cf end
-	mapFlagSet(335, true)
-	vars[0] = vars[0] + 1
-	dialog("         1 person[END]", {hideBG=true})
-end -- return
-
-::_0c88cf::
-	if mapFlagGet(512) then goto _0c88df end
-	mapFlagSet(512, true)
-	vars[0] = vars[0] + 1
-	dialog("         2 people[END]", {hideBG=true})
-	return
-
-::_0c88df::
-	if mapFlagGet(513) then goto _0c88ef end
-	mapFlagSet(513, true)
-	vars[0] = vars[0] + 1
-	dialog("         3 people[END]", {hideBG=true})
-	return
-
-::_0c88ef::
-	if mapFlagGet(514) then goto _0c88ff end
-	mapFlagSet(514, true)
-	vars[0] = vars[0] + 1
-	dialog("         4 people[END]", {hideBG=true})
-	return
-
-::_0c88ff::
-	if mapFlagGet(515) then goto _0c890f end
-	mapFlagSet(515, true)
-	vars[0] = vars[0] + 1
-	dialog("         5 people[END]", {hideBG=true})
-	return
-
-::_0c890f::
-	if mapFlagGet(516) then goto _0c891f end
-	mapFlagSet(516, true)
-	vars[0] = vars[0] + 1
-	dialog("         6 people[END]", {hideBG=true})
-	return
-
-::_0c891f::
-	if mapFlagGet(517) then goto _0c892f end
-	mapFlagSet(517, true)
-	vars[0] = vars[0] + 1
-	dialog("         7 people[END]", {hideBG=true})
-	return
-
-::_0c892f::
-	if mapFlagGet(518) then goto _0c893f end
-	mapFlagSet(518, true)
-	vars[0] = vars[0] + 1
-	dialog("         8 people[END]", {hideBG=true})
-	return
-
-::_0c893f::
-	if mapFlagGet(519) then goto _0c894f end
-	mapFlagSet(519, true)
-	vars[0] = vars[0] + 1
-	dialog("         9 people[END]", {hideBG=true})
-	return
-
-::_0c894f::
-	if mapFlagGet(520) then goto _0c895f end
-	mapFlagSet(520, true)
-	vars[0] = vars[0] + 1
-	dialog("         10 people[END]", {hideBG=true})
-	return
-
-::_0c895f::
-	if mapFlagGet(521) then goto _0c896f end
-	mapFlagSet(521, true)
-	vars[0] = vars[0] + 1
-	dialog("         11 people[END]", {hideBG=true})
-	return
-
-::_0c896f::
-	if mapFlagGet(522) then goto _0c897f end
-	mapFlagSet(522, true)
-	vars[0] = vars[0] + 1
-	dialog("         12 people[END]", {hideBG=true})
-	return
-
-::_0c897f::
-	if mapFlagGet(523) then goto _0c898f end
-	mapFlagSet(523, true)
-	vars[0] = vars[0] + 1
-	dialog("         13 people[END]", {hideBG=true})
-	return
-
-::_0c898f::
-	if mapFlagGet(524) then goto _0c899f end
-	mapFlagSet(524, true)
-	vars[0] = vars[0] + 1
-	dialog("         14 people[END]", {hideBG=true})
-	return
-
-::_0c899f::
-	if mapFlagGet(525) then goto _0c89af end
-	mapFlagSet(525, true)
-	vars[0] = vars[0] + 1
-	dialog("         15 people[END]", {hideBG=true})
-	return
-
-::_0c89af::
-	if mapFlagGet(526) then goto _0c89bf end
-	mapFlagSet(526, true)
-	vars[0] = vars[0] + 1
-	dialog("         16 people[END]", {hideBG=true})
-	return
-
-::_0c89bf::
-	if mapFlagGet(527) then goto _0c89cf end
-	mapFlagSet(527, true)
-	vars[0] = vars[0] + 1
-	dialog("         17 people[END]", {hideBG=true})
-	return
-
-::_0c89cf::
-	if mapFlagGet(528) then goto _0c89df end
-	mapFlagSet(528, true)
-	vars[0] = vars[0] + 1
-	dialog("         18 people[END]", {hideBG=true})
-	return
-
-::_0c89df::
-	if mapFlagGet(529) then goto _0c89ef end
-	mapFlagSet(529, true)
-	vars[0] = vars[0] + 1
-	dialog("         19 people[END]", {hideBG=true})
-	return
-
-::_0c89ef::
-	if mapFlagGet(530) then goto _0c89ff end
-	mapFlagSet(530, true)
-	vars[0] = vars[0] + 1
-	dialog("         20 people[END]", {hideBG=true})
-	return
-
-::_0c89ff::
-	if mapFlagGet(531) then goto _0c8a0f end
-	mapFlagSet(531, true)
-	vars[0] = vars[0] + 1
-	dialog("         21 people[END]", {hideBG=true})
-	return
-
-::_0c8a0f::
-	if mapFlagGet(532) then goto _0c8a1f end
-	mapFlagSet(532, true)
-	vars[0] = vars[0] + 1
-	dialog("         22 people[END]", {hideBG=true})
-	return
-
-::_0c8a1f::
-	if mapFlagGet(533) then goto _0c8a2f end
-	mapFlagSet(533, true)
-	vars[0] = vars[0] + 1
-	dialog("         23 people[END]", {hideBG=true})
-	return
-
-::_0c8a2f::
-	if mapFlagGet(534) then return end
-	mapFlagSet(534, true)
-	vars[0] = vars[0] + 1
-	dialog("         24 people[END]", {hideBG=true})
-	return
+	if not mapFlagGet(335) then
+		mapFlagSet(335, true)
+		vars[0] = vars[0] + 1
+		dialog("         1 person[END]", {hideBG=true})
+	elseif not mapFlagGet(512) then
+		mapFlagSet(512, true)
+		vars[0] = vars[0] + 1
+		dialog("         2 people[END]", {hideBG=true})
+	elseif not mapFlagGet(513) then
+		mapFlagSet(513, true)
+		vars[0] = vars[0] + 1
+		dialog("         3 people[END]", {hideBG=true})
+	elseif not mapFlagGet(514) then
+		mapFlagSet(514, true)
+		vars[0] = vars[0] + 1
+		dialog("         4 people[END]", {hideBG=true})
+	elseif not mapFlagGet(515) then
+		mapFlagSet(515, true)
+		vars[0] = vars[0] + 1
+		dialog("         5 people[END]", {hideBG=true})
+	elseif not mapFlagGet(516) then
+		mapFlagSet(516, true)
+		vars[0] = vars[0] + 1
+		dialog("         6 people[END]", {hideBG=true})
+	elseif not mapFlagGet(517) then
+		mapFlagSet(517, true)
+		vars[0] = vars[0] + 1
+		dialog("         7 people[END]", {hideBG=true})
+	elseif not mapFlagGet(518) then
+		mapFlagSet(518, true)
+		vars[0] = vars[0] + 1
+		dialog("         8 people[END]", {hideBG=true})
+	elseif not mapFlagGet(519) then
+		mapFlagSet(519, true)
+		vars[0] = vars[0] + 1
+		dialog("         9 people[END]", {hideBG=true})
+	elseif not mapFlagGet(520) then
+		mapFlagSet(520, true)
+		vars[0] = vars[0] + 1
+		dialog("         10 people[END]", {hideBG=true})
+	elseif not mapFlagGet(521) then
+		mapFlagSet(521, true)
+		vars[0] = vars[0] + 1
+		dialog("         11 people[END]", {hideBG=true})
+	elseif not mapFlagGet(522) then
+		mapFlagSet(522, true)
+		vars[0] = vars[0] + 1
+		dialog("         12 people[END]", {hideBG=true})
+	elseif not mapFlagGet(523) then
+		mapFlagSet(523, true)
+		vars[0] = vars[0] + 1
+		dialog("         13 people[END]", {hideBG=true})
+	elseif not mapFlagGet(524) then
+		mapFlagSet(524, true)
+		vars[0] = vars[0] + 1
+		dialog("         14 people[END]", {hideBG=true})
+	elseif not mapFlagGet(525) then
+		mapFlagSet(525, true)
+		vars[0] = vars[0] + 1
+		dialog("         15 people[END]", {hideBG=true})
+	elseif not mapFlagGet(526) then
+		mapFlagSet(526, true)
+		vars[0] = vars[0] + 1
+		dialog("         16 people[END]", {hideBG=true})
+	elseif not mapFlagGet(527) then
+		mapFlagSet(527, true)
+		vars[0] = vars[0] + 1
+		dialog("         17 people[END]", {hideBG=true})
+	elseif not mapFlagGet(528) then
+		mapFlagSet(528, true)
+		vars[0] = vars[0] + 1
+		dialog("         18 people[END]", {hideBG=true})
+	elseif not mapFlagGet(529) then
+		mapFlagSet(529, true)
+		vars[0] = vars[0] + 1
+		dialog("         19 people[END]", {hideBG=true})
+	elseif not mapFlagGet(530) then
+		mapFlagSet(530, true)
+		vars[0] = vars[0] + 1
+		dialog("         20 people[END]", {hideBG=true})
+	elseif not mapFlagGet(531) then
+		mapFlagSet(531, true)
+		vars[0] = vars[0] + 1
+		dialog("         21 people[END]", {hideBG=true})
+	elseif not mapFlagGet(532) then
+		mapFlagSet(532, true)
+		vars[0] = vars[0] + 1
+		dialog("         22 people[END]", {hideBG=true})
+	elseif not mapFlagGet(533) then
+		mapFlagSet(533, true)
+		vars[0] = vars[0] + 1
+		dialog("         23 people[END]", {hideBG=true})
+	elseif not mapFlagGet(534) then
+		mapFlagSet(534, true)
+		vars[0] = vars[0] + 1
+		dialog("         24 people[END]", {hideBG=true})
+		return
+	end
+end
 
 map251_npc0=||do
 	dialog"GESTAHL: ……"

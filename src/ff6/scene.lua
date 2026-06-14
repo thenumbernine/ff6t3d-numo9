@@ -3065,10 +3065,10 @@ map20_start=||do
 	end}
 end
 
-map20_npc6=||do
+map20_npc0=||do
 	dialog"I saw some Moogles walkin' with a sasquatch."
 end
-map20_npc0=map20_npc6
+map20_npc6=map20_npc0
 
 map20_npc1=||do
 	dialog"Geothermal devices keep this town warm!"
@@ -3154,7 +3154,7 @@ map20_touch13=||do
 	map20_touch14()
 end
 
-map20_touch14=||do
+map20_touch12=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(419) then return end
 	if mapFlagGet(93) then return end
@@ -3217,7 +3217,7 @@ map20_touch14=||do
 	RestoreParty()
 	setScreenLocked(false)
 end
-map20_touch12=map20_touch14
+map20_touch14=map20_touch12
 
 map20_touch15=||do
 	if not mapFlagGet(569) or mapFlagGet(570) then return end
@@ -3251,7 +3251,7 @@ map20_touch15=||do
 	objSetSolid(16+25, true)
 end
 
-map20_touch18=||do
+map20_touch16=||do
 	if not mapFlagGet(570) or mapFlagGet(571) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
@@ -3283,8 +3283,8 @@ map20_touch18=||do
 	sortObjects()
 	setUserControl(true)
 end
-map20_touch16=map20_touch18
-map20_touch17=map20_touch18
+map20_touch17=map20_touch16
+map20_touch18=map20_touch16
 
 ---------------- map23_ ----------------
 
@@ -3427,13 +3427,13 @@ map23_touch2=||do
 	end}
 end
 
-map23_touch6=||do
+map23_touch4=||do
 	if mapFlagGet(575) then return end
 	stopTimer(0)
 	setUserControl(true)
 end
-map23_touch4=map23_touch6
-map23_touch5=map23_touch6
+map23_touch5=map23_touch4
+map23_touch6=map23_touch4
 
 map23_npc11=||do
 	if not mapFlagGet(575) then return end
@@ -3662,8 +3662,60 @@ map23_npc12=||do
 end
 
 
----------------- map224_ ----------------
--- blank map
+---------------- map244_ (vector ziggurat roof) ----------------
+
+--_0c88bf:
+VectorRoof_0c88bf=||do
+	for i=0,23 do
+		local flag = i == 0 and 335 or 511 + i
+		if not mapFlagGet(flag) then
+			mapFlagSet(flag, true)
+			vars[0] += 1
+			-- TODO I don't really know if vars[0] holds the # of people talked to...
+			dialog("         "..vars[0].." person[END]", {hideBG=true})
+			return
+		end
+	end
+end
+
+map244_npc20=||do
+	dialog"Kefka's scum…\nIt serves him right!"
+	if mapFlagGet(544) or not mapFlagGet(124) or mapFlagGet(316) then return end
+	VectorRoof_0c88bf()
+	mapFlagSet(544, true)
+end -- return
+
+map244_npc21=||do
+	dialog"My whole family was lost in the war…"
+	if mapFlagGet(545) or not mapFlagGet(124) or mapFlagGet(316) then return end
+	VectorRoof_0c88bf()
+	mapFlagSet(545, true)
+end -- return
+
+map244_npc22=||do
+	dialog"The war ended before we could use this machine…"
+	if mapFlagGet(546) or not mapFlagGet(124) or mapFlagGet(316) then return end
+	VectorRoof_0c88bf()
+	mapFlagSet(546, true)
+end -- return
+
+map244_npc23=||do
+	dialog"Kefka's in jail!"
+	if mapFlagGet(547) or not mapFlagGet(124) or mapFlagGet(316) then return end
+	VectorRoof_0c88bf()
+	mapFlagSet(547, true)
+end -- return
+
+map244_npc24=||do
+	dialog"You're not wanted!"
+	if mapFlagGet(549) then return end
+	VectorRoof_0c88bf()
+	mapFlagSet(549, true)
+end -- return
+
+map244_npc25=||do
+	dialog"MAJESTY: General Leo's waiting in Albrook. Please head for Crescent Island and look for the Espers…"
+end -- return
 
 
 ----------------------------------------------------------------
