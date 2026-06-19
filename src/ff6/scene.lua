@@ -394,6 +394,12 @@ local objAction = |objIndex, actionIndex, hflip| do
 	--obj:runAction(actionIndex)
 end
 
+local objDisableAnimation = |objIndex|do
+end
+
+local objEnableAnimation = |objIndex|do
+end
+
 local objSetName = |objIndex, nameIndex|do
 	local obj = getObj(objIndex)
 	if not obj then return end
@@ -682,6 +688,10 @@ print('setMap', info.mapIndex)
 --]]
 end
 
+-- this is supposed to modify tiles, but meh
+local setMapLayer = ||do end
+local refreshMapLayerChanges = ||do end
+
 local screenLocked 	-- ??? on = follow 'view', off = follow party ... ?
 local playSong = |songIndex| do end
 local playSound = |sfxIndex| do end
@@ -722,6 +732,13 @@ local waitForFade = ||do
 	fadeThread = nil
 end
 
+local shakeScreen = |arg|do
+	-- is arg the duration?
+end
+
+local flashScreenColor = |colorIndex|do
+end
+
 -- flags is 4 bits, so each flag for each timer?
 local startTimer=|args|do
 end
@@ -730,28 +747,116 @@ end
 local stopTimer=|timerIndex|do
 end
 
-local dialog = |text, args| do
-	client:dialog(text, args)
+local promptIndex
+local dialog
+dialog = |text, args| do
+	--[[
+	TODO probably best to turn this function into a parser...
+	- parse control codes
+	- parse unicode -> convert to whatever font i'm using
+	- properly handle win / threads / async / keypresses
+	--]]
+	-- wait does 'async' mean don't close the window until the [END] command?
+
+	-- replace [TAB]
+	text = text:gsub('%[TAB (%d+)%]', |i| ((' '):rep((tonumber(i)))))
+
+	-- clip to [END]
+	text = text:match'^(.*)%[END%]' or text
+
+	-- handle SLEEP's in client.lua and don't close the window until the sleep is done
+	-- does [SLEEP][KEYPRESS] mean that the user can interrupt the sleep with a keypress?
+	local i,j = text:find'%[SLEEP (%d+)%]'
+	if i then
+		local before = text:sub(1, i-1)
+		local frames = assert(tonumber(assert(text:sub(i,j):match'^%[SLEEP (%d+)%]$')))
+		local after = text:sub(j+1)
+
+		-- assuming it is async ... ? or nah?
+		assert(args?.async, "expected args.async")
+		local win, th = dialog(before, args)
+
+		sleep(frames/60)
+		win:close()
+		join(th)
+
+		dialog(after, table(args, {async=false}):setmetatable(nil))
+		return
+	end
+
+	-- handle [CLEAR]
+	if text:find'%[CLEAR%]' then
+		local parts = string.split(text, '%[CLEAR%]')
+		for _,part in ipairs(parts) do
+			dialog(part, args)
+		end
+		return
+	end
+
+	-- handle [PROMPT]
+	if text:find'%[PROMPT%]' then
+		local parts = string.split(text, '%[PROMPT%]')
+		local _, k = client:prompt(parts:sub(2), parts[1], args)
+print('got promptIndex', promptIndex)
+		promptIndex = k
+		return
+	end
+
+	-- regular dialog
+	-- if it's async then we are gonna wanna run it on another thread tho right?
+	if args?.async then
+		local th = fork(||do
+			local win = client:dialog(text, args)
+			while not win.closed do
+				yield()
+			end
+		end)
+		local _, win = coroutine.resume(th)
+		assert(win, "expected win")	-- it has to run to the first yield, right?
+		return win, th
+	else
+		client:dialog(text, args)
+	end
+end
+
+local callForDialogResult = |...|do
+	-- TODO
+	-- if dialog() got a [PROMPT] then we gotta break it into a prompt()
+	-- and store its result
+	-- and call according to this ...
+	assert.type(promptIndex, 'number')
+	local choice = select(promptIndex, ...)
+	assert.type(choice, 'function')
+	-- can you have multiple callForDialogResult's after a dialog-PROMPT?
+	choice()
 end
 
 -- global for stageargs to call
-scriptStartUserControl=||do
+scriptStopUserControl=||do
 	-- on start thread
 	client.canTurnCamera = false
 	client.canControlLeader = false
 	client.view.manual = true
+	for _,ent in ipairs(characters) do
+		-- reset walk speed ...
+		ent.walkSpeed = 7
+		-- reset all our animations before entering into script
+		ent.seq = nil
+	end
 	client.armies[currentPartyIndex].client = nil	-- don't do auto-follow or touch-triggers
 end
 
-scriptStopUserControl=||do
+scriptStartUserControl=||do
 	-- do we always regain party control after the event script ends?
 	client.canTurnCamera = true
 	client.canControlLeader = true
 	--- have view follow party
 	client.view.manual = false
-	-- reset walk speed ...
 	for _,ent in ipairs(characters) do
+		-- reset walk speed ...
 		ent.walkSpeed = 7
+		-- reset all our animations before entering into script
+		ent.seq = nil
 	end
 	-- set the current army to the client's armies so that the touch-triggers register (TODO such a mess...)
 	client.armies[currentPartyIndex].client = client
@@ -768,12 +873,20 @@ local battle = |args|do
 	local formationIndex = table.pickRandom(eventBattleOptions![args!.eventBattleOptionsIndex])
 	local Stage = require 'stage'
 
-	scriptStopUserControl()	-- regain control for battle
-	local hiddens = characters:map(|ch| ch.hidden)	-- push hidden
-	local solids = characters:map(|ch| ch.solid)	-- push solid
-	for _,ch in ipairs(characters) do
+	scriptStartUserControl()	-- regain control for battle
+
+	-- push hidden and solid
+	local charPush = {}
+	for i,ch in ipairs(characters) do
+		charPush[i] = {hidden = ch.hidden, solid = ch.solid}
 		ch.hidden = false
 		ch.solid = true
+	end
+	local npcPush = {}
+	for i,n in ipairs(currentStage.npcs) do
+		npcPush[i] = {hidden = n.hidden, solid = n.solid}
+		n.hidden = true
+		n.solid = false
 	end
 
 	local battle = Stage.playerFightRandomPlacement(
@@ -784,11 +897,16 @@ local battle = |args|do
 	join(battle.updateThread)
 
 	-- pop hidden and solid
-	for k,ch in ipairs(characters) do
-		ch.hidden = hiddens[k]
-		ch.solid = solids[k]
+	for i,ch in ipairs(characters) do
+		ch.hidden = charPush[i].hidden
+		ch.solid = charPush[i].solid
 	end
-	scriptStartUserControl()	-- back you go
+	for i,n in ipairs(currentStage.npcs) do
+		n.hidden = npcPush[i].hidden
+		n.solid = npcPush[i].solid
+	end
+
+	scriptStopUserControl()	-- back you go
 end
 
 
@@ -1138,7 +1256,7 @@ Prologue=||do
 		objMove(objIndex, 0, 8)
 		objMove(objIndex, 0, 2)
 	end}
-	dialog(" Long ago, the War of the Magi\n     reduced the world to a\nscorched wasteland, and magic\n[TAB 5]simply ceased to exist. [SLEEP 255][KEYPRESS][END]1", {dontWait=true,hideBG=true})
+	dialog(" Long ago, the War of the Magi\n     reduced the world to a\nscorched wasteland, and magic\n[TAB 5]simply ceased to exist. [SLEEP 255][KEYPRESS][END]1", {async=true,hideBG=true})
 	objSetVisible(49, false)
 	sortObjects()
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -1164,7 +1282,7 @@ Prologue=||do
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 	end}
-	dialog("1000 years have passed… Iron,\ngunpowder, and steam engines\n  have been rediscovered, and\n[TAB 5]high technology reigns… [SLEEP 255][KEYPRESS][END] ", {dontWait=true,hideBG=true})
+	dialog("1000 years have passed… Iron,\ngunpowder, and steam engines\n  have been rediscovered, and\n[TAB 5]high technology reigns… [SLEEP 255][KEYPRESS][END] ", {async=true,hideBG=true})
 	sleep(6/4)
 	fadeIn(2)
 	objScript{objIndex=48, cb=|objIndex|do
@@ -1192,7 +1310,7 @@ Prologue=||do
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 	end}
-	dialog("    But there are some who\n  would enslave the world by\nreviving the dread destructive\n    force known as “magic.” [SLEEP 255][KEYPRESS][END]", {dontWait=true,hideBG=true})
+	dialog("    But there are some who\n  would enslave the world by\nreviving the dread destructive\n    force known as “magic.” [SLEEP 255][KEYPRESS][END]", {async=true,hideBG=true})
 	sleep(2)
 	fadeIn(2)
 	objScript{objIndex=48, cb=|objIndex|do
@@ -1229,7 +1347,7 @@ Prologue=||do
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 	end}
-	dialog("[TAB 8]Can it be that those\n  in power are on the verge of\n[TAB 7]repeating a senseless\n[TAB 8]and deadly mistake? [SLEEP 42][KEYPRESS][END]An ", {dontWait=true,hideBG=true})
+	dialog("[TAB 8]Can it be that those\n  in power are on the verge of\n[TAB 7]repeating a senseless\n[TAB 8]and deadly mistake? [SLEEP 42][KEYPRESS][END]An ", {async=true,hideBG=true})
 	sleep(2)
 	fadeIn(2)
 	sleep(20/4)
@@ -4197,9 +4315,9 @@ assert.type(anims![1+i].name, 'string')
 
 	mainThread = fork(||do
 		inScript = true
-		scriptStartUserControl()
-		GameStart()
 		scriptStopUserControl()
+		GameStart()
+		scriptStartUserControl()
 		inScript = false
 	end)
 

@@ -664,20 +664,22 @@ open a dialog box
 wait for client to push a button
 text = text to display
 args =
-	dontWait = returns immediately while still progressively showing the text
+	async = returns immediately while still progressively showing the text
 	hideBG = set the background to transparent <-> don't draw the window background and border
 --]]
 Client.dialog = |:, text, args| do
 
 	-- wait for user to press
 	local done
-	local win = Window{
+	local win
+	win = Window{
 		client = self,
 		hideCursor = true,
 		hideBG = args?.hideBG,
 		lines = {},
 		ok = |:|do
 			-- TODO ok to skip to full window
+			-- TODO just use win.closed?
 			done = true
 		end,
 		cancel = |:|do
@@ -695,7 +697,7 @@ Client.dialog = |:, text, args| do
 		local flip = ||do
 			if done then return end
 			for k=1,frameDelayPerChar do
-				yield()
+				yield(win)
 				if done then return end
 			end
 		end
@@ -704,7 +706,7 @@ Client.dialog = |:, text, args| do
 		for j=1,#line-1,charsToAdvancePerDelay do
 			wrappedlines[i] = line:sub(1,j)
 			win:setLines(wrappedlines)
-			flip()
+			yield(win)
 			-- push mid text then it'll full text, push again to close
 			if done then
 				done = false
@@ -736,13 +738,14 @@ Client.dialog = |:, text, args| do
 	end
 
 	win:setLines(wrappedlines)
-	if args?.dontWait then
-		-- just sleep
-		sleep(1)
+	-- async = async = let the calling thread mess with the window?
+	-- but that means you should run the window on a new thread?
+	if args?.async then
+		return win
 	else
 		-- wait for keypress
 		while not done do
-			yield()
+			yield(win)
 		end
 	end
 	win:close()
@@ -1750,7 +1753,7 @@ Client.render = |:|do
 	cls(nil, true)
 
 	local clientEnt = self.army.currentEnt or self.army.leader
-	local stage = clientEnt and clientEnt.stage or scene.stage	-- TODO make this :getStage()
+	local stage = clientEnt and clientEnt.stage or (scene and scene.stage)	-- TODO make this :getStage()
 	if not view.manual and clientEnt then
 		view.destCenter:set(clientEnt.pos)
 	end
@@ -1935,7 +1938,7 @@ Client.render = |:|do
 	cls(nil, true)
 
 	-- hmm hack for ff6 script fade at the moment...
-	if scene.preDrawUI then scene:preDrawUI(client) end
+	if scene and scene.preDrawUI then scene:preDrawUI(client) end
 
 	for _,win in ipairs(self.winstack) do
 		if win.draw then

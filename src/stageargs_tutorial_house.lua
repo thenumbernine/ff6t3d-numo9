@@ -554,7 +554,7 @@ NPC{
 Blue = Rflect
 
 Spells are reflected.
-]], {dontWait=true, showTextOnly=true, bottomOfScreen=true})
+]], {async=true, showTextOnly=true, bottomOfScreen=true})
 --[[
 		repeat x31
 		change range of color palettes 39 1 1
@@ -570,7 +570,7 @@ Spells are reflected.
 Yellow = "Safe"
 
 Defense up!
-]], {dontWait=true, showTextOnly=true, bottomOfScreen=true})
+]], {async=true, showTextOnly=true, bottomOfScreen=true})
 --[[
 		repeat x31
 		change range of color palettes 59 1 1
@@ -586,7 +586,7 @@ Defense up!
 Green = "Shell"
 
 Magic defense up!
-]], {dontWait=true, showTextOnly=true, bottomOfScreen=true})
+]], {async=true, showTextOnly=true, bottomOfScreen=true})
 --[[
 		repeat x31
 		change range of color palettes 43 1 1
@@ -602,7 +602,7 @@ Magic defense up!
 Red = "Haste"
 
 Speed up!
-]], {dontWait=true, showTextOnly=true, bottomOfScreen=true})
+]], {async=true, showTextOnly=true, bottomOfScreen=true})
 --[[
 		repeat x31
 		change range of color palettes 51 1 1
@@ -618,7 +618,7 @@ Speed up!
 White = "Slow"
 
 Speed way down!
-]], {dontWait=true, showTextOnly=true, bottomOfScreen=true})
+]], {async=true, showTextOnly=true, bottomOfScreen=true})
 --[[
 		repeat x31
 		change range of color palettes 63 1 1
@@ -634,7 +634,7 @@ Speed way down!
 Pink = "Stop"
 
 Time stops!
-]], {dontWait=true, showTextOnly=true, bottomOfScreen=true})
+]], {async=true, showTextOnly=true, bottomOfScreen=true})
 --[[
 		repeat x31
 		change range of color palettes 55 1 1

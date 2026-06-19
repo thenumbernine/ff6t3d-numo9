@@ -725,11 +725,14 @@ function Calc:adjustPoints(defender, dmg, affectsMP, givesLife)
 end
 
 function Calc:entDied(ent)
-	ent:resetSeq()
+	ent:setDead(true)
+	--[[
 	-- also in part of Entity:setDead
 	-- not sure how to straighten things out
+	ent:resetSeq()
 	ent.canBattle = false	-- whether they can trigger a battle
 	ent:setSolid(false)
+	--]]
 
 	--attackSound:setBuffer(attackDeadSoundBuffer)
 

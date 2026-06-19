@@ -30,7 +30,23 @@ Monster.init=|:,...|do
 	self.name = self.speciesType.name
 --]]
 	Monster.super.init(self, ...)
+	self.defaultSpriteIndex = self.spriteIndex	-- save from MonsterStats for toggle upon dead...
 	self.army.player.gold += (math.random(11) - 1) * 10
+end
+
+Monster.setDead = |:,dead, ...|do
+	Monster.super.setDead(self, dead, ...)
+
+	if dead then
+		-- tombstone
+		self.spriteIndex = nil
+		self.voxelIndex = 0x040068c2
+		self.sheetIndex = 8	-- usu this is the 10th bit of spriteIndex, but spriteIndex is also my sprite-indicator, and I want to use the voxelmap pathway....
+		self.palette = 0
+	else
+		self.spriteIndex = self.defaultSpriteIndex
+		self.voxelIndex = nil
+	end
 end
 
 return Monster

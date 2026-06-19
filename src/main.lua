@@ -94,16 +94,91 @@ onconnect=|connID|do
 					cantSelect = true,
 				},
 				{
-					text = 'New Game',
+					text = ' Auto-Generated Game',
 					onSelect = |win|do
 						-- close = continue
 						win:close()
+
+						-- global
+						scene = require 'ff6.scene'		-- my attempt to auto-generated the whole game
+						scene?:start()
+					end,
+				},
+				{
+					text = ' Voxel Handmade Game',
+					onSelect = |win|do
+						-- close = continue
+						win:close()
+
+						-- global
+						scene = require 'scene_4'			-- my start at a Narshe Intro
+						scene?:start()
+					end,
+				},
+				{
+					text = ' Testing',
+					onSelect = |win|do
+						-- close = continue
+						win:close()
+
+						-- global
+						scene = require 'scene_1'			-- testing map, in Narshe atm
+						--[[ TODO options:
+set scene.stageName to these, or pass into start() or something:
+"Sabin's House",
+"Thamasa",
+"Orbonne Monestary",
+"Temp Procedural World",
+"Figaro Castle Library",
+"Narshe",
+"World of Balance Cube Side 1",
+
+
+... and then options for day vs night
+... and then options for monsters or not
+						--]]
+
+						scene?:start()
+					end,
+				},
+				{
+					text = ' Tutorial House',
+					onSelect = |win|do
+						-- close = continue
+						win:close()
+
+						-- global
+						scene = require 'scene_tutorial_house'
+						scene?:start()
+					end,
+				},
+				{
+					text = ' Sabin in Figaro Library',
+					onSelect = |win|do
+						-- close = continue
+						win:close()
+
+						-- global
+						scene = require 'scene_2'			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
+						scene?:start()
+					end,
+				},
+				{
+					text = ' WoB Outside Narshe',
+					onSelect = |win|do
+						-- close = continue
+						win:close()
+
+						-- global
+						scene = require 'scene_3'			-- WoB flat side outside Narshe
+						scene?:start()
 					end,
 				},
 			}:append(hasSaveData and {
 				{
 					text = 'Load Game',
 					onSelect = |win|do
+						-- does this still work?
 						client:load()
 						loaded = true
 
@@ -151,7 +226,7 @@ draw=|connID, ...|do
 		end
 	end
 
-	if scene.updateClient then scene:updateClient(client) end
+	if scene and scene.updateClient then scene:updateClient(client) end
 
 	-- update here or in update()?
 	client:update()
@@ -179,18 +254,7 @@ update=||do
 			stage.particles:update()
 		end
 
-		if scene.update then scene:update() end
+		if scene and scene.update then scene:update() end
 		threads:update()
 	end
 end
-
-
--- TODO game holds multipel stages? idk how should server setup work?
--- then scene:start should be per-client ... i.e. use startClient more
---scene = require 'scene_1'			-- testing map, in Narshe atm
---scene = require 'scene_2'			-- sabin in figaro library discovers how Yahweh killed Satan to create Earth
---scene = require 'scene_3'			-- WoB flat side outside Narshe
---scene = require 'scene_4'			-- my start at a Narshe Intro
---scene = require 'scene_tutorial_house'
-scene = require 'ff6.scene'		-- my attempt to auto-generated the whole game
-scene?:start()

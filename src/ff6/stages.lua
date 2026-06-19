@@ -10,14 +10,13 @@ local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local runScript = |f|
 	fork(||do
 		inScript = true
-		scriptStartUserControl()	-- disables client, disables further touches ...
+		scriptStopUserControl()	-- disables client, disables further touches ...
 		f()
-		scriptStopUserControl()
+		scriptStartUserControl()
 		inScript = false
 	end)
 
 local runScriptName = |callbackKey|do
-print(callbackKey)
 	local f = _G[callbackKey]
 	if not f then return end
 	runScript(f)

@@ -481,6 +481,14 @@ end
 			self.paletteOffset
 		)
 		poke(ramaddr'paletteBlobIndex', 0)
+	elseif self.voxelIndex then
+		matpush()
+		mattrans(.5, .5, .5)
+		matscale(1/32768, 1/32768, 1/32768)
+		poke(ramaddr'paletteBlobIndex', self.palette or 0)
+		drawvoxel(self.voxelIndex, self.sheetIndex or 0, self.paletteOffset or 0)
+		poke(ramaddr'paletteBlobIndex', 0)
+		matpop()
 	else
 		-- let me know something is there ...
 		matpush()
