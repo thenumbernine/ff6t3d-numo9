@@ -529,6 +529,12 @@ local objMoveDiag = |objIndex, moveCmd| do
 	--]]
 end
 
+local objJump = |objIndex|do
+end
+
+local objJumpHigh = |objIndex|do
+end
+
 local objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
 local objScript = |args|do
 	local objIndex = args!.objIndex
@@ -994,6 +1000,38 @@ PostBattle=||do
 	if not battleFlagGet(64) then
 		GameOver()
 	end
+end
+
+--_0c9aeb:
+SavePoint=map9_touch0:=map34_touch0:=map41_touch3:=map50_touch1:=map84_touch2:=map88_touch0:=map103_touch0:=map107_touch0:=map110_touch1:=map114_touch0:=map114_touch1:=map126_touch0:=map146_touch10:=map149_touch6:=map153_touch4:=map179_touch1:=map207_touch5:=map240_touch3:=map270_touch0:=map272_touch0:=map279_touch0:=map291_touch1:=map300_touch6:=map315_touch63:=map317_touch8:=map322_touch0:=map331_touch1:=map353_touch0:=map354_touch3:=map355_touch7:=map358_touch0:=map375_touch2:=map386_touch0:=map394_touch20:=map402_touch0:=map405_touch4:=map410_touch3:=map412_touch1:=||do
+	if mapFlagGet(437) then return end
+	if mapFlagGet(307) then
+		playSound(209)
+		flashScreenColor(128)
+		mapFlagSet(437, true)
+		mapFlagSet(447, true)
+		setUserControl(true)
+		return
+	end
+--_0c9b01:
+	playSound(209)
+	flashScreenColor(128)
+	sleep(1)
+	mapFlagSet(437, true)
+	mapFlagSet(307, true)
+	mapFlagSet(447, true)
+	dialog"An eerie glow surrounds you.\n[CLEAR]\nWant info about Save Points?\n [PROMPT] Yes\n [PROMPT] No"
+	callForDialogResult(
+		||do
+			dialog"At Save Points you can use a “Sleeping Bag” or “Tent”, and also save a game.\n[CLEAR]\nIf you should perish, you'll automatically be able to play from your last save.\n[CLEAR]\nThough any GP, treasures, etc. you found will have to be found again, your Level and Exp. data will be retained.\n[CLEAR]\nYou can save a game anywhere on the world map."
+			setUserControl(true)
+			-- wait does this's "return" return from this lambda or return to SavePoint()
+			-- i.e. is this call-for-dialog-result
+			-- or is it goto-for-dialog-result?
+		end,
+		||do end
+	)
+	setUserControl(true)
 end
 
 --_0c36a6:
@@ -3864,6 +3902,168 @@ map39_touch0=||do
 	objSetSolid(14, true)
 	objSetSolid(15, true)
 	mapFlagSet(299, true)
+end
+
+---------------- map41_ ----------------
+-- Narshe Mines Intro
+
+--_0c9e23:
+map41_touch0=||do
+	if mapFlagGet(300) then return end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1/4)
+	objScript{objIndex=14, block=true, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+	partySetChars(14, 15, 0, 255)
+	objSetVehicle(14, 2, true)
+	objScript{objIndex=14, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objSetVisible(14, true)
+	createObj(15)
+	objSetSolid(0, false)
+	objSetSolid(15, false)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 42, 9)
+		objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=15, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 42, 9)
+		objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 0)
+	end}
+	objSetVehicle(0, 2, true)
+	objSetVehicle(15, 2, true)
+	objSetVisible(0, true)
+	objSetVisible(15, true)
+	sortObjects()
+	objScript{objIndex=15, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 2)
+		objMove(objIndex, 3, 2)
+		objSetDir(objIndex, 2)
+		sleep(2/15)
+		objSetDir(objIndex, 1)
+	end}
+	sleep(3/4)
+	objScript{objIndex=14, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+		sleep(2/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"VICKS: I'll handle this.\nStand back!"
+	objScript{objIndex=14, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+		sleep(2/15)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=15, cb=|objIndex|do
+		objMove(objIndex, 3, 3)
+		objMove(objIndex, 2, 1)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 2, 2)
+		objSetDir(objIndex, 1)
+		sleep(2/15)
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1)
+	objScript{objIndex=14, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 2)
+		objSetDir(objIndex, 0)
+	end}
+	sleep(6/4)
+	objScript{objIndex=14, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 3)
+	end}
+	setMapLayer{layer=1, x=41, y=5, w=3, h=4, data={17, 13, 17, 17, 146, 17, 146, 146, 146, 146, 146, 146}}
+	setMapLayer{layer=2, x=41, y=5, w=3, h=3, data={28, 135, 12, 135, 135, 28, 146, 146, 146}}
+	playSound(25)
+	refreshMapLayerChanges()
+	shakeScreen(243)
+	objScript{objIndex=15, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 1, 3)
+		objMove(objIndex, 0, 2)
+	end}
+	sortObjects()
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 3)
+		objMove(objIndex, 1, 3)
+		objMove(objIndex, 0, 2)
+	end}
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+	partySetChars(0, 14, 15, 255)
+	objSetVisible(14, false)
+	objSetVisible(15, false)
+	sortObjects()
+	objSetSolid(0, true)
+	objSetSolid(15, true)
+	mapFlagSet(300, true)
+end
+
+--_0c9ef2:
+map41_start=||do
+	if not mapFlagGet(300) then
+		setMapLayer{layer=1, x=41, y=5, w=3, h=4, data={29, 13, 13, 150, 146, 12, 91, 91, 91, 17, 17, 17}, refresh=true}
+		setMapLayer{layer=2, x=41, y=5, w=3, h=4, data={95, 95, 95, 95, 95, 95, 146, 146, 146, 146, 146, 146}, refresh=true}
+	end
+	if mapFlagGet(1) then return end
+	objSetVehicle(0, 2, true)
+	objSetVehicle(14, 2, true)
+	objSetVehicle(15, 2, true)
+end
+
+map41_touch1=||do
+	if mapFlagGet(1) then return end
+	setMap{mapIndex=39, dir=2, pos={0x1f, 0x16}}
+end
+
+map41_touch2=||do
+	if mapFlagGet(309) then return end
+	createObj(16)
+	objSetVisible(16, true)
+	sortObjects()
+	objScript{objIndex=16, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objMove(objIndex, 2, 2)
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1/2)
+	dialog"GUARD: We won't hand over the Esper!!"
+	sleep(1/2)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+	end}
+	objSetVisible(16, false)
+	sortObjects()
+	dialog"GUARD: Whelk! Get them!"
+	mapFlagSet(700, false)
+	battle{eventBattleOptionsIndex=64, background=63}
+	PostBattle()
+	fadeIn()
+	waitForFade()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+	end}
+	mapFlagSet(309, true)
 end
 
 ---------------- map244_ ----------------
