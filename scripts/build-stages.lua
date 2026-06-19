@@ -303,12 +303,17 @@ these are all outside vs inside flags:
 		local x = d.pos.x
 		local y = mapHeight-1 - d.pos.y
 
-		--local destMap = game.getMap(d.mapIndex)
-		--local destLayerSizes = destMap and destMap.destLayerSizes
-		--local destMapWidth = destLayerSizes and destLayerSizes[1].x
-		--local destMapHeight = destLayerSizes and destLayerSizes[1].y
-		local destX = d.dest.x
-		local destY = -d.dest.y
+		local destX, destY
+		if d.mapIndex ~= 511 then
+			local destMapInfo = game.getMap(d.mapIndex)
+			local destLayerSizes = destMapInfo.layerSizes
+			local destMapWidth, destMapHeight = destLayerSizes[1].x, layerSizes[1].y
+			destX = d.dest.x
+			destY = destMapHeight-1 - d.dest.y
+		else
+			-- TODO separate handler for when it's setting to the parent-map...
+			destX, destY = d.dest.x, d.dest.y
+		end
 
 		f:write('\n')
 		f:write('\t\t-- maps['..mapIndex..'].doors['..doorIndex..'] = '..d, '\n')
@@ -330,12 +335,17 @@ these are all outside vs inside flags:
 		local x = d.pos.x
 		local y = mapHeight-1 - d.pos.y
 
-		--local destMap = game.getMap(d.mapIndex)
-		--local destLayerSizes = destMap and destMap.destLayerSizes
-		--local destMapWidth = destLayerSizes and destLayerSizes[1].x
-		--local destMapHeight = destLayerSizes and destLayerSizes[1].y
-		local destX = d.dest.x
-		local destY = -d.dest.y
+		local destX, destY
+		if d.mapIndex ~= 511 then
+			local destMapInfo = game.getMap(d.mapIndex)
+			local destLayerSizes = destMapInfo.layerSizes
+			local destMapWidth, destMapHeight = destLayerSizes[1].x, layerSizes[1].y
+			destX = d.dest.x
+			destY = destMapHeight-1 - d.dest.y
+		else
+			-- TODO separate handler for when it's setting to the parent-map...
+			destX, destY = d.dest.x, d.dest.y
+		end
 
 		local sizeX, sizeY = 1, 1
 		if d.vertical == 0 then

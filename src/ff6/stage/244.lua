@@ -1,3 +1,4 @@
+-- generated with ff6t3d/scripts/build-stages.lua
 return |stageArgs, mapTouch, npcAct|do
 local vec3 = require 'vec.vec3'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
@@ -314,7 +315,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(13, 44, 0),
 			destStage = "generated maps #250",
-			destPos = vec3(9, -51, 0),
+			destPos = vec3(9, 12, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
 			setParentMap = 0,
@@ -326,7 +327,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(23, 44, 0),
 			destStage = "generated maps #250",
-			destPos = vec3(65, -52, 0),
+			destPos = vec3(65, 11, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
 			setParentMap = 0,
@@ -338,7 +339,7 @@ stageArgs:insert{
 			stage = stage,
 			standPos = vec3(18, 52, 0),
 			destStage = "generated maps #250",
-			destPos = vec3(112, -61, 0),
+			destPos = vec3(112, 2, 0),
 			turnDirIndex = 3 & (1 - 0),
 			zLevel = 0,
 			setParentMap = 0,

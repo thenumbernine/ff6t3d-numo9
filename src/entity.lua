@@ -835,7 +835,6 @@ Entrance.init = |:,args|do
 		self.destStageIndex = stageIndexForName[args.destStage]
 		if not self.destStageIndex then
 			print(("!!! WARNING !!! destStage %q does not exist -- removing entrance"):format(args.destStage))
-		else
 			self:delete()
 			return
 		end
