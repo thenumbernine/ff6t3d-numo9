@@ -130,6 +130,7 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	local f = assert((outSrcDir/(mapIndex..'.lua')):open'w')
 
 	f:write[[
+-- generated with ff6t3d/scripts/build-stages.lua
 return |stageArgs, mapTouch, npcAct|do
 local vec3 = require 'vec.vec3'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
@@ -140,6 +141,9 @@ local items = require 'items'
 local Treasure = require 'treasure'
 local Entity = require 'entity'
 ]]
+
+	-- TODO here include the script-gen for this level
+
 
 	local mapInfo = game.getMap(mapIndex)
 	local layerSizes = mapInfo.layerSizes

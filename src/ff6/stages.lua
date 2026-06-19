@@ -16,7 +16,7 @@ local runScript = |f|
 		inScript = false
 	end)
 
-local runScriptName = |key|do
+local runScriptName = |callbackKey|do
 print(callbackKey)
 	local f = _G[callbackKey]
 	if not f then return end
@@ -51,6 +51,7 @@ require 'ff6.stage.18'(stageArgs, mapTouch, npcAct)
 require 'ff6.stage.19'(stageArgs, mapTouch, npcAct)
 require 'ff6.stage.20'(stageArgs, mapTouch, npcAct)
 require 'ff6.stage.23'(stageArgs, mapTouch, npcAct)
+require 'ff6.stage.39'(stageArgs, mapTouch, npcAct)
 require 'ff6.stage.244'(stageArgs, mapTouch, npcAct)
 
 end

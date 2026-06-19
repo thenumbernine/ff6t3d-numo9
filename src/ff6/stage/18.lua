@@ -1,3 +1,4 @@
+-- generated with ff6t3d/scripts/build-stages.lua
 return |stageArgs, mapTouch, npcAct|do
 local vec3 = require 'vec.vec3'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
