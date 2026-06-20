@@ -736,7 +736,22 @@ local shakeScreen = |arg|do
 	-- is arg the duration?
 end
 
+local flashAmount = 0		-- 0 to 1
+local flashColorIndex = 0	-- colorIndex ... but which palette?
 local flashScreenColor = |colorIndex|do
+	flashColorIndex = colorIndex
+	local dt = 1
+	local startTime = time()
+	local endTime = startTime + dt
+	client:fork(||do
+		local frac
+		repeat
+			frac = math.clamp((time() - startTime) / dt, 0, 1)
+			flashAmount = .5 - .5 * math.cos(frac * 2 * math.pi)	-- 0 -> 1 -> 0
+			yield()
+		until frac == 1
+		flashAmount = 0
+	end)
 end
 
 -- flags is 4 bits, so each flag for each timer?
@@ -4402,23 +4417,38 @@ local UI = require 'ui'
 scene.preDrawUI = |:, client|do
 -- [=[
 -- TODO TODO TODO why is the lightmap being drawn with the solid rect?
-	if fadeAmount <= 0 then return end
-poke(ramaddr'HD2DFlags', 1) -- this fixes the lightmap bug but kills shadows ...
-	local l = math.floor(31 * math.clamp(fadeAmount, 0, 1))
-	local c = l
-		| (l << 5)
-		| (l << 10)
-		| 0x8000	-- does alpha matter for subtract blend with constant color?
-	pokew(ramaddr'blendColor', c)
-	blend(6)	-- subtract from constant color
-	rect(0, 0, UI.size.x * 8, UI.size.y * 8, colors.white)	-- push/pop palette also?
-	--[[
-	TODO this will fade black but notice, the lighting is in post-processing, so it hasnnt been applied yet.
-	so specular can still make this lighter
-	so i really need a 'flush lighting' peek function ...
-	--]]
-	blend(-1)
-poke(ramaddr'HD2DFlags', 0)
+	if fadeAmount > 0 then
+		poke(ramaddr'HD2DFlags', 1) -- this fixes the lightmap bug but kills shadows ...
+		local l = math.floor(31 * math.clamp(fadeAmount, 0, 1))
+		local c = l
+			| (l << 5)
+			| (l << 10)
+			| 0x8000	-- does alpha matter for subtract blend with constant color?
+		pokew(ramaddr'blendColor', c)
+		blend(6)	-- subtract from constant color
+		rect(0, 0, UI.size.x * 8, UI.size.y * 8, colors.white)	-- push/pop palette also?
+		--[[
+		TODO this will fade black but notice, the lighting is in post-processing, so it hasnnt been applied yet.
+		so specular can still make this lighter
+		so i really need a 'flush lighting' peek function ...
+		--]]
+		blend(-1)
+		poke(ramaddr'HD2DFlags', 0)
+	end
+	-- flash before fade or after?
+	if flashAmount > 0 then
+		poke(ramaddr'HD2DFlags', 1) -- this fixes the lightmap bug but kills shadows ...
+		local c = peekw(blobaddr'palette' + (flashColorIndex << 1))	-- TODO which blob
+		local r = (c & 0x1f) * flashAmount
+		local g = ((c >> 5) & 0x1f) * flashAmount
+		local b = ((c >> 10) & 0x1f) * flashAmount
+		pokew(ramaddr'blendColor', r | (g << 5) | (b << 10) | 0x8000)
+		blend(4)	-- add with constant color
+		rect(0, 0, UI.size.x * 8, UI.size.y * 8, colors.black)
+		blend(-1)
+		poke(ramaddr'HD2DFlags', 0)
+	end
+
 --]=]
 --[=[ does using spr() over rect() fix anything?
 -- this is all probably because i have multiple color attachments and blend with multiple color attachments is undefined
