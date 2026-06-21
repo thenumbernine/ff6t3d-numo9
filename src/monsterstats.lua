@@ -12,7 +12,7 @@ local spells = require 'spells'
 -- this goes after items and spells so that they will define this function...
 local getItem = require 'dbgen'.getItem
 local getSpell = require 'dbgen'.getSpell
-
+local monsterScripts = require 'ff6.monster-battle-script'
 
 local monsterStatBlobAddr = blobaddr('data', dataBlobIndexForName.monsters)
 local monsterItemBlobAddr = blobaddr('data', dataBlobIndexForName.monsterItems)
@@ -368,6 +368,22 @@ local monsterStats = range(0,numMonsters-1):mapi(|monsterIndex| do
 		| (sheetInfo.sheet << 10)
 	e.spriteWidth = sheetInfo.size[1]
 	e.spriteHeight = sheetInfo.size[2]
+
+	e.battleAIAct = |...|do
+		-- clear here, if act() sets it then the post-battleAIAct callback will know to Fight
+		-- TODO maybe instead check the chargeTime?
+		monsterScripts.didAct = false
+		-- save here instead of inserting in every single call
+		monsterScripts.currentEnt = self
+		monsterScripts[monsterIndex]?.act(...)
+	end
+	e.battleAICounter = |self, battle, attacker, tile|do
+		monsterScripts.currentEnt = self
+		monsterScripts.battle = battle
+		monsterScripts.attacker = attacker
+		monsterScripts.tile = tile
+		monsterScripts[monsterIndex]?.counter(...)
+	end
 
 	return e
 end):setmetatable(nil)

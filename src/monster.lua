@@ -8,7 +8,7 @@ Monster.wanderIdle = true
 
 Monster.spriteScale = vec2(.75, .75)
 
-Monster.init=|:,...|do
+Monster.init=|:, args, ...|do
 --[[
 	local smallest
 	for _,speciesType in ipairs(BattleEnt.speciesType) do
@@ -29,7 +29,11 @@ Monster.init=|:,...|do
 	end
 	self.name = self.speciesType.name
 --]]
-	Monster.super.init(self, ...)
+	Monster.super.init(self, args, ...)
+
+	self.battleAIAct = args?.battleAIAct
+	self.battleAICounter = args?.battleAICounter
+
 	self.defaultSpriteIndex = self.spriteIndex	-- save from MonsterStats for toggle upon dead...
 	self.defaultPaletteOffset = self.paletteOffset
 	self.army.player.gold += (math.random(11) - 1) * 10

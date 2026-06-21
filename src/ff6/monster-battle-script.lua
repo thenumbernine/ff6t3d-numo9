@@ -1,31 +1,136 @@
---[[
-md5	544311e104805e926083acf29ec664da
-sha256	10eccc5d2fab81346dd759f6be478dcb682eef981e8d3d662da176e1f9a996bc
+----------------------------------------------------------------
+-- THE GENERATED SCRIPT'S BINDING LAYER                       --
+----------------------------------------------------------------
 
---]]
-local monsterScripts = {
+-- I'm writing state vars to this as well:
+-- number indexes are AI gen funcs
+-- name indexes are state vars
+local monsterScripts
+
+local doAttack = |attackIndex|do
+	-- cleared upon monsterScripts state setup
+	-- in src/monsterstats.lua's e.battleAIAct=...
+	if monsterScripts.didAct then return end
+
+	if not attackIndex then return end
+	if attackIndex >= 254 then return end	-- Lagomorph and empty is nothing...
+	local getSpell = require 'spells'.getSpell
+	local attack = getSpell(attackIndex)
+	if not attack then
+		print("!!! couldn't find spell "..attackIndex)
+		return
+	end
+
+	local ent = monsterScripts!.currentEnt
+	local battle = monsterScripts!.battle
+	local attack = monsterScripts.attacker
+	local tile = monsterScripts.tile
+
+	if not attacker.standPos then
+		print("!!! tried to counter an attacker but it had no standPos")
+		return
+	end
+
+	if spell.name == 'Battle' then
+		local skills = require 'skills'
+		battle:performSkill{
+			ent = ent,
+			skill = skills.Fight,
+			tile = attacker.standPos,
+		}
+	else
+		battle:castSpell(
+			ent,
+			attacker.standPos,
+			spell
+		)
+	end
+
+	monsterScripts.didAct = true
+end
+
+local pickAttack=|...| doAttack(table{...}:pickRandom())
+
+local randomTarget=||do
+	local battle = monsterScripts!.battle
+	local ent = monsterScripts!.currentEnt
+
+	local options = table()
+	for _,army in ipairs(battle.armies) do
+		if not ent.army:isFriends(army) then
+			options:append(army.ents)
+		end
+	end
+	return options:pickRandom()
+end
+
+local randomTargetsLevelGt=|level| ((randomTarget()?.level or 0) > level)
+
+local changeAttackTarget=|...|do
+	print('TODO changeAttackTarget', ...)
+end
+
+-- TODO hwo to do this along with the battleAIAct() callback....
+-- cuz thsi will need a separate thread
+-- but all monster behavior should be done on its own thread...
+-- or all unit behavior at all?
+-- or all player behavior?
+local passTurn=|...|do
+	print'TODO passTurn'
+end
+
+-- TODO I guess the callbacks run always for all monsters, and not just for the targeted ones...
+local wasTargeted=|...|
+	monsterScripts.hitEnts:find(monsterScripts.currentEnt)
+
+local numEnemiesAlive=|...|do
+	monsterScripts!.battle.armies:mapi(|army| #army.ents):sum()
+
+local battleFlagToggle=|i|do end
+local battleFlagGet=|i|do end
+local battleFlagSet=|i|do end
+
+local enemyIsDead=|i|do
+	-- TODO but this means remembering what formation index each monster army ent is
+end
+
+local isDead=|i|do end	-- same as enemyIsDead?
+local isAlive=|i|do end
+
+local dialog=|...|do
+	print'TODO dialog'
+end
+
+local show=|...|do end
+local hideAndDisableTargeting=|...|do end
+
+local monsterTimer=|...|do end
+
+local resetMonsterTimer=|...|do end
+
+----------------------------------------------------------------
+-- THE GENERATED GAME SCRIPT                                  --
+----------------------------------------------------------------
+
+monsterScripts = {
 	[0] = {	--  0x0f8700-0x0f8706 Guard
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[25] = {	--  0x0f8706-0x0f8716 Lobo
 		act=|:|do
-			if randomTarget().level > 7
+			if randomTargetsLevelGt(7)
 			then
 				pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
-		end,
 	},
 	[27] = {	--  0x0f8716-0x0f872a Vomammoth
 		act=|:|do
-			if randomTarget().level > 5
+			if randomTargetsLevelGt(5)
 			then
 				changeAttackTarget(67)
 				doAttack(186)	-- Blizzard
@@ -35,16 +140,12 @@ local monsterScripts = {
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
-		end,
 	},
 	[19] = {	--  0x0f872a-0x0f8735 Were-Rat
 		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[70] = {	--  0x0f8735-0x0f8745 Vaporite
@@ -54,8 +155,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[77] = {	--  0x0f8745-0x0f8756 Repo Man
@@ -86,16 +185,12 @@ local monsterScripts = {
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
-		end,
 	},
 	[23] = {	--  0x0f8770-0x0f877b Leafer
 		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[40] = {	--  0x0f877b-0x0f8786 Dark Wind
@@ -104,14 +199,10 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[92] = {	--  0x0f8786-0x0f878c Sand Ray
 		act=|:|do
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[93] = {	--  0x0f878c-0x0f879a Areneid
@@ -124,16 +215,12 @@ local monsterScripts = {
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
-		end,
 	},
 	[46] = {	--  0x0f879a-0x0f87a5 Hornet
 		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[98] = {	--  0x0f87a5-0x0f87b0 Crawly
@@ -142,8 +229,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(239, 238, 254)	-- options: Special, Battle, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[99] = {	--  0x0f87b0-0x0f87bb Bleary
 		act=|:|do
@@ -151,14 +236,10 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[18] = {	--  0x0f87bb-0x0f87c1 Rhodox
 		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[21] = {	--  0x0f87c1-0x0f87d4 Rhinotaur
@@ -182,16 +263,12 @@ local monsterScripts = {
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[11] = {	--  0x0f87e3-0x0f87ee Brawler
 		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[50] = {	--  0x0f87ee-0x0f87fe Trilium
@@ -201,8 +278,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[122] = {	--  0x0f87fe-0x0f880e Tusker
@@ -231,8 +306,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[34] = {	--  0x0f8824-0x0f8848 Pterodon
 		act=|:|do
@@ -251,8 +324,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 179)	-- options: Battle, Battle, Fire Ball
 			battleVarInc(0, 1)
 		end,
-		counter=|:|do
-		end,
 	},
 	[56] = {	--  0x0f8848-0x0f885c Nautiloid
 		act=|:|do
@@ -264,8 +335,6 @@ local monsterScripts = {
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			battleVarInc(0, 1)
-		end,
-		counter=|:|do
 		end,
 	},
 	[57] = {	--  0x0f885c-0x0f8875 Exocite
@@ -280,8 +349,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			battleVarInc(0, 1)
-		end,
-		counter=|:|do
 		end,
 	},
 	[159] = {	--  0x0f8875-0x0f889b HeavyArmor
@@ -303,8 +370,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 181, 239)	-- options: Battle, Tek Laser, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[17] = {	--  0x0f889b-0x0f88a8 Commander
 		act=|:|do
@@ -314,8 +379,6 @@ local monsterScripts = {
 				pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			end--if
 			doAttack(238)	-- Battle
-		end,
-		counter=|:|do
 		end,
 	},
 	[113] = {	--  0x0f88a8-0x0f88c0 Vector Pup
@@ -345,8 +408,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[148] = {	--  0x0f88d0-0x0f88dc Primordite
 		act=|:|do
@@ -358,8 +419,6 @@ local monsterScripts = {
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
-		end,
 	},
 	[245] = {	--  0x0f88dc-0x0f88ec Gold Bear
 		act=|:|do
@@ -369,16 +428,12 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[96] = {	--  0x0f88ec-0x0f88f7 Dark Side
 		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[182] = {	--  0x0f88f7-0x0f8904 Spectre
@@ -389,16 +444,12 @@ local monsterScripts = {
 			passTurn()
 			doAttack(239)	-- Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[207] = {	--  0x0f8904-0x0f890f Rinn
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[239] = {	--  0x0f890f-0x0f891a 1st Class
@@ -407,16 +458,12 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[244] = {	--  0x0f891a-0x0f8925 Wild Rat
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[24] = {	--  0x0f8925-0x0f8935 Stray Cat
@@ -426,8 +473,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[41] = {	--  0x0f8935-0x0f894e Beakor
@@ -454,16 +499,12 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[118] = {	--  0x0f8959-0x0f8964 Rhobite
 		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[1] = {	--  0x0f8964-0x0f896f Soldier
@@ -575,16 +616,12 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 239, 236)	-- options: Battle, Special, Fire Wall
 		end,
-		counter=|:|do
-		end,
 	},
 	[162] = {	--  0x0f8a22-0x0f8a2d Poplium
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[8] = {	--  0x0f8a2d-0x0f8a38 Hazer
@@ -593,8 +630,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(239, 4, 254)	-- options: Special, 🔴Drain, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[14] = {	--  0x0f8a38-0x0f8a45 Whisper
 		act=|:|do
@@ -602,8 +637,6 @@ local monsterScripts = {
 			pickAttack(16, 238, 254)	-- options: 🔴Demi, Battle, nothing
 			passTurn()
 			pickAttack(238, 16, 254)	-- options: Battle, 🔴Demi, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[15] = {	--  0x0f8a45-0x0f8a56 Over-Mind
@@ -615,8 +648,6 @@ local monsterScripts = {
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(226, 238, 254)	-- options: Dread, Battle, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[79] = {	--  0x0f8a56-0x0f8a69 Bomb
@@ -639,8 +670,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[58] = {	--  0x0f8a74-0x0f8a8d Anguiform
 		act=|:|do
@@ -653,8 +682,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[89] = {	--  0x0f8a8d-0x0f8aa9 Aspik
@@ -680,8 +707,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[28] = {	--  0x0f8ab4-0x0f8ac1 Fidor
 		act=|:|do
@@ -691,8 +716,6 @@ local monsterScripts = {
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
-		end,
-		counter=|:|do
 		end,
 	},
 	[63] = {	--  0x0f8ac1-0x0f8ae6 Rider
@@ -741,8 +764,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[120] = {	--  0x0f8b09-0x0f8b18 Red Fang
 		act=|:|do
@@ -751,8 +772,6 @@ local monsterScripts = {
 				pickAttack(239, 238, 238)	-- options: Special, Battle, Battle
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[42] = {	--  0x0f8b18-0x0f8b2c Vulture
@@ -765,8 +784,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[108] = {	--  0x0f8b2c-0x0f8b40 Iron Fist
 		act=|:|do
@@ -777,8 +794,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[140] = {	--  0x0f8b40-0x0f8b57 Mind Candy
@@ -804,8 +819,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[35] = {	--  0x0f8b68-0x0f8b76 FossilFang
@@ -846,8 +859,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[83] = {	--  0x0f8ba7-0x0f8bc1 HadesGigas
 		act=|:|do
@@ -870,8 +881,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 38)	-- options: Battle, Battle, 🔵Vanish
-		end,
-		counter=|:|do
 		end,
 	},
 	[115] = {	--  0x0f8bcc-0x0f8be2 Sewer Rat
@@ -906,8 +915,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[170] = {	--  0x0f8c0b-0x0f8c28 Grenade
 		act=|:|do
@@ -939,8 +946,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[107] = {	--  0x0f8c41-0x0f8c5a Joker
 		act=|:|do
@@ -954,16 +959,12 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 169, 169)	-- options: Battle, Acid Rain, Acid Rain
 		end,
-		counter=|:|do
-		end,
 	},
 	[123] = {	--  0x0f8c5a-0x0f8c65 Ralph
 		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[61] = {	--  0x0f8c65-0x0f8c7e ChickenLip
@@ -978,8 +979,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[141] = {	--  0x0f8c7e-0x0f8c8e WeedFeeder
 		act=|:|do
@@ -988,8 +987,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[232] = {	--  0x0f8c8e-0x0f8c9d Bug
@@ -1028,8 +1025,6 @@ local monsterScripts = {
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
-		end,
 	},
 	[203] = {	--  0x0f8cc1-0x0f8ccd Garm
 		act=|:|do
@@ -1038,8 +1033,6 @@ local monsterScripts = {
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
 			doAttack(238)	-- Battle
-		end,
-		counter=|:|do
 		end,
 	},
 	[357] = {	--  0x0f8ccd-0x0f8ce9 ProtoArmor
@@ -1101,8 +1094,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 46)	-- options: Battle, Battle, ⚪Cure 2
 		end,
-		counter=|:|do
-		end,
 	},
 	[117] = {	--  0x0f8d51-0x0f8d65 Rhinox
 		act=|:|do
@@ -1114,8 +1105,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[136] = {	--  0x0f8d65-0x0f8d71 Gobbler
 		act=|:|do
@@ -1124,8 +1113,6 @@ local monsterScripts = {
 				doAttack(231)	-- Shimsham
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[160] = {	--  0x0f8d71-0x0f8dcd Chaser
@@ -1173,8 +1160,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(239, 150, 254)	-- options: Special, L.3 Muddle, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[6] = {	--  0x0f8ddd-0x0f8de8 Mag Roader
 		act=|:|do
@@ -1182,16 +1167,12 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(0, 5, 5)	-- options: 🔴Fire, 🔴Fire 2, 🔴Fire 2
 		end,
-		counter=|:|do
-		end,
 	},
 	[175] = {	--  0x0f8de8-0x0f8df3 Mag Roader
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(1, 6, 6)	-- options: 🔴Ice, 🔴Ice 2, 🔴Ice 2
-		end,
-		counter=|:|do
 		end,
 	},
 	[258] = {	--  0x0f8df3-0x0f8e0f Mega Armor
@@ -1220,8 +1201,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[150] = {	--  0x0f8e1f-0x0f8e2c Cephaler
 		act=|:|do
@@ -1230,8 +1209,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(208, 254, 254)	-- options: Tentacle, nothing, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[29] = {	--  0x0f8e2c-0x0f8e45 Baskervor
@@ -1267,8 +1244,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 142)	-- options: Battle, Battle, Aqua Rake
 		end,
-		counter=|:|do
-		end,
 	},
 	[222] = {	--  0x0f8e65-0x0f8e82 Balloon
 		act=|:|do
@@ -1294,16 +1269,12 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[208] = {	--  0x0f8e8d-0x0f8e95 Insecare
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			doAttack(238)	-- Battle
-		end,
-		counter=|:|do
 		end,
 	},
 	[214] = {	--  0x0f8e95-0x0f8ea5 Adamanchyt
@@ -1330,8 +1301,6 @@ local monsterScripts = {
 			doAttack(238)	-- Battle
 			passTurn()
 			doAttack(147)	-- Pearl Wind
-		end,
-		counter=|:|do
 		end,
 	},
 	[238] = {	--  0x0f8eb5-0x0f8ecd Mandrake
@@ -1412,8 +1381,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[229] = {	--  0x0f8f2f-0x0f8f52 Lich
 		act=|:|do
@@ -1431,8 +1398,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(0, 5, 9)	-- options: 🔴Fire, 🔴Fire 2, 🔴Fire 3
 		end,
-		counter=|:|do
-		end,
 	},
 	[67] = {	--  0x0f8f52-0x0f8f66 Sky Armor
 		act=|:|do
@@ -1444,8 +1409,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(181, 239, 254)	-- options: Tek Laser, Special, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[227] = {	--  0x0f8f66-0x0f8f75 Spit Fire
 		act=|:|do
@@ -1454,8 +1417,6 @@ local monsterScripts = {
 				pickAttack(182, 254, 254)	-- options: Diffuser, nothing, nothing
 			end--if
 			pickAttack(187, 239, 254)	-- options: Absolute 0, Special, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[32] = {	--  0x0f8f75-0x0f8f90 Behemoth
@@ -1516,8 +1477,6 @@ local monsterScripts = {
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[164] = {	--  0x0f8fd5-0x0f8fe5 Misfit
 		act=|:|do
@@ -1527,8 +1486,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[216] = {	--  0x0f8fe5-0x0f8ff4 Wirey Drgn
 		act=|:|do
@@ -1537,8 +1494,6 @@ local monsterScripts = {
 				pickAttack(238, 238, 178)	-- options: Battle, Battle, Cyclonic
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[131] = {	--  0x0f8ff4-0x0f9016 Dragon
@@ -1585,14 +1540,10 @@ local monsterScripts = {
 		act=|:|do
 			pickAttack(238, 147, 239)	-- options: Battle, Pearl Wind, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[178] = {	--  0x0f902f-0x0f9032 EarthGuard
 		act=|:|do
 			doAttack(239)	-- Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[213] = {	--  0x0f9032-0x0f903d Black Drgn
@@ -1600,8 +1551,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 105)	-- options: Battle, Battle, Sand Storm
 			passTurn()
 			pickAttack(238, 239, 105)	-- options: Battle, Special, Sand Storm
-		end,
-		counter=|:|do
 		end,
 	},
 	[33] = {	--  0x0f903d-0x0f905b Mesosaur
@@ -1659,16 +1608,12 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 158)	-- options: Battle, Battle, Rippler
 		end,
-		counter=|:|do
-		end,
 	},
 	[202] = {	--  0x0f9095-0x0f909d Lunaris
 		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[230] = {	--  0x0f909d-0x0f90b4 Osprey
@@ -1750,8 +1695,6 @@ local monsterScripts = {
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
-		end,
 	},
 	[192] = {	--  0x0f9101-0x0f9119 Pm Stalker
 		act=|:|do
@@ -1777,8 +1720,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 184)	-- options: Battle, Battle, Mega Volt
 		end,
-		counter=|:|do
-		end,
 	},
 	[60] = {	--  0x0f9126-0x0f9130 Lizard
 		act=|:|do
@@ -1788,8 +1729,6 @@ local monsterScripts = {
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
-		end,
 	},
 	[53] = {	--  0x0f9130-0x0f913d Bloompire
 		act=|:|do
@@ -1798,8 +1737,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(8, 8, 238)	-- options: 🔴Bio, 🔴Bio, Battle
-		end,
-		counter=|:|do
 		end,
 	},
 	[88] = {	--  0x0f913d-0x0f9152 Buffalax
@@ -1850,8 +1787,6 @@ local monsterScripts = {
 			doAttack(144)	-- Blow Fish
 			doAttack(144)	-- Blow Fish
 		end,
-		counter=|:|do
-		end,
 	},
 	[195] = {	--  0x0f9174-0x0f9186 Nohrabbit
 		act=|:|do
@@ -1873,8 +1808,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(239, 188, 188)	-- options: Special, Magnitude8, Magnitude8
 		end,
-		counter=|:|do
-		end,
 	},
 	[151] = {	--  0x0f9191-0x0f91a6 Maliga
 		act=|:|do
@@ -1887,8 +1820,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[95] = {	--  0x0f91a6-0x0f91ba Sand Horse
 		act=|:|do
@@ -1900,8 +1831,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(239, 105, 105)	-- options: Special, Sand Storm, Sand Storm
 		end,
-		counter=|:|do
-		end,
 	},
 	[73] = {	--  0x0f91ba-0x0f91c7 Humpty
 		act=|:|do
@@ -1911,8 +1840,6 @@ local monsterScripts = {
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
-		end,
 	},
 	[75] = {	--  0x0f91c7-0x0f91d7 Cruller
 		act=|:|do
@@ -1921,8 +1848,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 174)	-- options: Battle, Battle, Slimer
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[215] = {	--  0x0f91d7-0x0f91ec Dante
@@ -1965,8 +1890,6 @@ local monsterScripts = {
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
-		end,
 	},
 	[137] = {	--  0x0f9208-0x0f921d Harpiai
 		act=|:|do
@@ -1977,8 +1900,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 147)	-- options: Battle, Battle, Pearl Wind
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[219] = {	--  0x0f921d-0x0f9246 Muus
@@ -2010,8 +1931,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[167] = {	--  0x0f9251-0x0f925e Deep Eye
 		act=|:|do
@@ -2019,8 +1938,6 @@ local monsterScripts = {
 			passTurn()
 			changeAttackTarget(self)
 			pickAttack(254, 254, 194)	-- options: nothing, nothing, Escape
-		end,
-		counter=|:|do
 		end,
 	},
 	[62] = {	--  0x0f925e-0x0f927f Hoover
@@ -2070,8 +1987,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[97] = {	--  0x0f92b3-0x0f92c0 Mad Oscar
 		act=|:|do
@@ -2081,16 +1996,12 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[111] = {	--  0x0f92c0-0x0f92cb PowerDemon
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 229)	-- options: Battle, Battle, Soul Out
-		end,
-		counter=|:|do
 		end,
 	},
 	[145] = {	--  0x0f92cb-0x0f92da Exoray
@@ -2101,21 +2012,15 @@ local monsterScripts = {
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[55] = {	--  0x0f92da-0x0f92e0 Siegfried
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[64] = {	--  0x0f92e0-0x0f92e3 Chupon
 		act=|:|do
 			doAttack(203)	-- Sneeze
-		end,
-		counter=|:|do
 		end,
 	},
 	[84] = {	--  0x0f92e3-0x0f92ec Pug
@@ -2136,16 +2041,12 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[201] = {	--  0x0f92f4-0x0f92ff Poppers
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 159)	-- options: Battle, Battle, Stone
-		end,
-		counter=|:|do
 		end,
 	},
 	[158] = {	--  0x0f92ff-0x0f9311 Tomb Thumb
@@ -2158,14 +2059,10 @@ local monsterScripts = {
 			changeAttackTarget(self)
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[198] = {	--  0x0f9311-0x0f9317 Ceritops
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[180] = {	--  0x0f9317-0x0f932f Anemone
@@ -2236,8 +2133,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[242] = {	--  0x0f937f-0x0f939b Borras
 		act=|:|do
@@ -2249,8 +2144,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[197] = {	--  0x0f939b-0x0f93b0 Scrapper
@@ -2312,8 +2205,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[156] = {	--  0x0f93f9-0x0f940f Test Rider
 		act=|:|do
@@ -2352,8 +2243,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[218] = {	--  0x0f9432-0x0f943d Psychot
 		act=|:|do
@@ -2361,16 +2250,12 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[231] = {	--  0x0f943d-0x0f9448 Mag Roader
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(1, 6, 6)	-- options: 🔴Ice, 🔴Ice 2, 🔴Ice 2
-		end,
-		counter=|:|do
 		end,
 	},
 	[243] = {	--  0x0f9448-0x0f9452 Mag Roader
@@ -2392,8 +2277,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[146] = {	--  0x0f9466-0x0f9482 Crusher
@@ -2422,8 +2305,6 @@ local monsterScripts = {
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[173] = {	--  0x0f9493-0x0f94b0 SoulDancer
@@ -2465,8 +2346,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[80] = {	--  0x0f94d3-0x0f94ea Still Life
 		act=|:|do
@@ -2492,8 +2371,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[181] = {	--  0x0f94fa-0x0f951b Hipocampus
@@ -2526,8 +2403,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(239, 239, 14)	-- options: Special, Special, 🔴Pearl
 		end,
-		counter=|:|do
-		end,
 	},
 	[112] = {	--  0x0f952c-0x0f953c Displayer
 		act=|:|do
@@ -2536,8 +2411,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 166)	-- options: Battle, Battle, ChokeSmoke
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[154] = {	--  0x0f953c-0x0f9550 Cluck
@@ -2550,16 +2423,12 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[165] = {	--  0x0f9550-0x0f955b Eland
 		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[200] = {	--  0x0f955b-0x0f9575 Opinicus
@@ -2596,8 +2465,6 @@ local monsterScripts = {
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[69] = {	--  0x0f9589-0x0f9598 Lethal Wpn
 		act=|:|do
@@ -2606,8 +2473,6 @@ local monsterScripts = {
 				pickAttack(182, 205, 221)	-- options: Diffuser, Launcher, Missile
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[81] = {	--  0x0f9598-0x0f95a7 Boxed Set
@@ -2618,8 +2483,6 @@ local monsterScripts = {
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[166] = {	--  0x0f95a7-0x0f95b6 Enuo
 		act=|:|do
@@ -2628,8 +2491,6 @@ local monsterScripts = {
 				pickAttack(141, 142, 239)	-- options: CleanSweep, Aqua Rake, Special
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[87] = {	--  0x0f95b6-0x0f95c5 Figaliz
@@ -2640,16 +2501,12 @@ local monsterScripts = {
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[4] = {	--  0x0f95c5-0x0f95d0 Samurai
 		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[10] = {	--  0x0f95d0-0x0f95e4 Rain Man
@@ -2661,8 +2518,6 @@ local monsterScripts = {
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 			passTurn()
 			pickAttack(238, 190, 190)	-- options: Battle, Flash Rain, Flash Rain
-		end,
-		counter=|:|do
 		end,
 	},
 	[30] = {	--  0x0f95e4-0x0f9601 Suriander
@@ -2686,8 +2541,6 @@ local monsterScripts = {
 	[133] = {	--  0x0f9601-0x0f9607 Allosaurus
 		act=|:|do
 			pickAttack(239, 254, 165)	-- options: Special, nothing, Virite
-		end,
-		counter=|:|do
 		end,
 	},
 	[177] = {	--  0x0f9607-0x0f9624 Parasite
@@ -2751,8 +2604,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 139)	-- options: Battle, Battle, Condemned
 		end,
-		counter=|:|do
-		end,
 	},
 	[149] = {	--  0x0f9668-0x0f967c Sky Cap
 		act=|:|do
@@ -2763,8 +2614,6 @@ local monsterScripts = {
 			pickAttack(181, 181, 201)	-- options: Tek Laser, Tek Laser, R.Polarity
 			passTurn()
 			pickAttack(181, 201, 254)	-- options: Tek Laser, R.Polarity, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[157] = {	--  0x0f967c-0x0f9698 PlutoArmor
@@ -2795,8 +2644,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(183, 183, 182)	-- options: WaveCannon, WaveCannon, Diffuser
 		end,
-		counter=|:|do
-		end,
 	},
 	[39] = {	--  0x0f96ad-0x0f96bd Tyranosaur
 		act=|:|do
@@ -2805,8 +2652,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 19)	-- options: Battle, Battle, 🔴Meteor
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[38] = {	--  0x0f96bd-0x0f96e0 Brachosaur
@@ -2824,8 +2669,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[59] = {	--  0x0f96e0-0x0f96f0 Reach Frog
 		act=|:|do
@@ -2835,8 +2678,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 158)	-- options: Battle, Battle, Rippler
 		end,
-		counter=|:|do
-		end,
 	},
 	[91] = {	--  0x0f96f0-0x0f96ff Crawler
 		act=|:|do
@@ -2845,8 +2686,6 @@ local monsterScripts = {
 				pickAttack(155, 189, 239)	-- options: Dischord, Raid, Special
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[52] = {	--  0x0f96ff-0x0f971b TumbleWeed
@@ -2872,8 +2711,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(239, 238, 238)	-- options: Special, Battle, Battle
 		end,
-		counter=|:|do
-		end,
 	},
 	[153] = {	--  0x0f9726-0x0f9736 Geckorex
 		act=|:|do
@@ -2882,8 +2719,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[135] = {	--  0x0f9736-0x0f9743 Sprinter
@@ -2894,16 +2729,12 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 147)	-- options: Battle, Battle, Pearl Wind
 		end,
-		counter=|:|do
-		end,
 	},
 	[176] = {	--  0x0f9743-0x0f974e Spek Tor
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[43] = {	--  0x0f974e-0x0f976b Harpy
@@ -2929,8 +2760,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[138] = {	--  0x0f9776-0x0f978f GloomShell
@@ -2978,8 +2807,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 190, 190)	-- options: Battle, Flash Rain, Flash Rain
 		end,
-		counter=|:|do
-		end,
 	},
 	[226] = {	--  0x0f97bf-0x0f97d3 Chaos Drgn
 		act=|:|do
@@ -2996,8 +2823,6 @@ local monsterScripts = {
 			passTurn()
 			passTurn()
 		end,
-		counter=|:|do
-		end,
 	},
 	[233] = {	--  0x0f97d3-0x0f97e3 Sea Flower
 		act=|:|do
@@ -3006,8 +2831,6 @@ local monsterScripts = {
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[236] = {	--  0x0f97e3-0x0f9805 Aquila
@@ -3062,8 +2885,6 @@ local monsterScripts = {
 			end--if
 			pickAttack(5, 254, 254)	-- options: 🔴Fire 2, nothing, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[36] = {	--  0x0f983e-0x0f9860 White Drgn
 		act=|:|do
@@ -3093,8 +2914,6 @@ local monsterScripts = {
 			pickAttack(238, 254, 254)	-- options: Battle, nothing, nothing
 			passTurn()
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[103] = {	--  0x0f9875-0x0f9893 Covert
@@ -3420,8 +3239,6 @@ local monsterScripts = {
 		act=|:|do
 			pickAttack(239, 155, 238)	-- options: Special, Dischord, Battle
 		end,
-		counter=|:|do
-		end,
 	},
 	[237] = {	--  0x0f9a8d-0x0f9aa0 Junk
 		act=|:|do
@@ -3433,8 +3250,6 @@ local monsterScripts = {
 			passTurn()
 			changeAttackTarget(self)
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[234] = {	--  0x0f9aa0-0x0f9ab0 Fortis
@@ -3475,8 +3290,6 @@ local monsterScripts = {
 			pickAttack(207, 112, 254)	-- options: Cold Dust, Plasma, nothing
 			passTurn()
 			pickAttack(207, 112, 152)	-- options: Cold Dust, Plasma, L? Pearl
-		end,
-		counter=|:|do
 		end,
 	},
 	[252] = {	--  0x0f9ada-0x0f9b0a Sky Base
@@ -3707,8 +3520,6 @@ local monsterScripts = {
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[7] = {	--  0x0f9cbf-0x0f9ce9 Retainer
 		act=|:|do
@@ -3747,8 +3558,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(158, 159, 160)	-- options: Rippler, Stone, Quasar
 		end,
-		counter=|:|do
-		end,
 	},
 	[22] = {	--  0x0f9d0d-0x0f9d27 Steroidite
 		act=|:|do
@@ -3761,8 +3570,6 @@ local monsterScripts = {
 			pickAttack(185, 186, 207)	-- options: Giga Volt, Blizzard, Cold Dust
 			passTurn()
 			pickAttack(197, 254, 254)	-- options: N. Cross, nothing, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[189] = {	--  0x0f9d27-0x0f9d5e Outsider
@@ -3850,8 +3657,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 179, 239)	-- options: Battle, Fire Ball, Special
 		end,
-		counter=|:|do
-		end,
 	},
 	[183] = {	--  0x0f9dcd-0x0f9de6 Evil Oscar
 		act=|:|do
@@ -3878,8 +3683,6 @@ local monsterScripts = {
 			pickAttack(188, 188, 232)	-- options: Magnitude8, Magnitude8, Lode Stone
 			passTurn()
 			pickAttack(188, 239, 232)	-- options: Magnitude8, Special, Lode Stone
-		end,
-		counter=|:|do
 		end,
 	},
 	[228] = {	--  0x0f9df6-0x0f9e18 Vectagoyle
@@ -3914,8 +3717,6 @@ local monsterScripts = {
 			pickAttack(180, 235, 239)	-- options: Atomic Ray, Lifeshaver, Special
 			passTurn()
 			pickAttack(180, 235, 239)	-- options: Atomic Ray, Lifeshaver, Special
-		end,
-		counter=|:|do
 		end,
 	},
 	[224] = {	--  0x0f9e36-0x0f9e4b GtBehemoth
@@ -4964,16 +4765,12 @@ local monsterScripts = {
 			doAttack(4)	-- 🔴Drain
 			endBattle()
 		end,
-		counter=|:|do
-		end,
 	},
 	[277] = {	--  0x0fa6c6-0x0fa6cd Tritoch
 		act=|:|do
 			doBattleEvent(18)
 			doAttack(18)	-- 🔴X-Zone
 			endBattle()
-		end,
-		counter=|:|do
 		end,
 	},
 	[278] = {	--  0x0fa6cd-0x0fa7ae FlameEater
@@ -5287,8 +5084,6 @@ local monsterScripts = {
 			then
 				changeBattle{exitEffect=15, scrollBG=true, battleIndex=514, restoreMonsters=true}
 			end--if
-		end,
-		counter=|:|do
 		end,
 	},
 	[283] = {	--  0x0fa97a-0x0fa9e7 Tentacle
@@ -6465,8 +6260,6 @@ local monsterScripts = {
 		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
-		end,
 	},
 	[312] = {	--  0x0fb354-0x0fb3e6 Master Pug
 		act=|:|do
@@ -6561,8 +6354,6 @@ local monsterScripts = {
 			dialog("Wh…whew!!F")	-- 8
 			changeAttackTarget(self)
 			pickAttack(194, 194, 194)	-- options: Escape, Escape, Escape
-		end,
-		counter=|:|do
 		end,
 	},
 	[316] = {	--  0x0fb40e-0x0fb47b Tentacle
@@ -6871,12 +6662,7 @@ local monsterScripts = {
 			end--if
 		end,
 	},
-	[326] = {	--  0x0fb660-0x0fb662 Speck
-		act=|:|do
-		end,
-		counter=|:|do
-		end,
-	},
+	[326] = {},	--  0x0fb660-0x0fb662 Speck
 	[327] = {	--  0x0fb662-0x0fb680 MissileBay
 		act=|:|do
 			if self.hp < 1536
@@ -7076,8 +6862,6 @@ local monsterScripts = {
 	[335] = {	--  0x0fb7bb-0x0fb7be Grunt
 		act=|:|do
 			doAttack(238)	-- Battle
-		end,
-		counter=|:|do
 		end,
 	},
 	[336] = {	--  0x0fb7be-0x0fb87a Gold Drgn
@@ -7517,8 +7301,6 @@ local monsterScripts = {
 			passTurn()
 			pickAttack(238, 254, 254)	-- options: Battle, nothing, nothing
 		end,
-		counter=|:|do
-		end,
 	},
 	[347] = {	--  0x0fbb62-0x0fbb8b Tools
 		act=|:|do
@@ -7538,8 +7320,6 @@ local monsterScripts = {
 			pickAttack(182, 221, 180)	-- options: Diffuser, Missile, Atomic Ray
 			passTurn()
 			pickAttack(175, 212, 180)	-- options: Delta Hit, Grav Bomb, Atomic Ray
-		end,
-		counter=|:|do
 		end,
 	},
 	[348] = {	--  0x0fbb8b-0x0fbc00 Magic
@@ -7631,8 +7411,6 @@ local monsterScripts = {
 			pickAttack(147, 239, 254)	-- options: Pearl Wind, Special, nothing
 			passTurn()
 			pickAttack(147, 254, 254)	-- options: Pearl Wind, nothing, nothing
-		end,
-		counter=|:|do
 		end,
 	},
 	[351] = {	--  0x0fbc35-0x0fbc62 Sleep
@@ -7936,8 +7714,6 @@ local monsterScripts = {
 			doAttack(17)	-- 🔴Quartr
 			endBattle()
 		end,
-		counter=|:|do
-		end,
 	},
 	[367] = {	--  0x0fbe79-0x0fbe85
 		act=|:|do
@@ -8077,29 +7853,18 @@ local monsterScripts = {
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
 		end,
-		counter=|:|do
-		end,
 	},
 	[375] = {	--  0x0fbf5d-0x0fbf60
 		act=|:|do
 			doAttack(238)	-- Battle
-		end,
-		counter=|:|do
 		end,
 	},
 	[376] = {	--  0x0fbf60-0x0fbf63
 		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
-		end,
 	},
-	[377] = {	--  0x0fbf63-0x0fbf65 Soldier
-		act=|:|do
-		end,
-		counter=|:|do
-		end,
-	},
+	[377] = {},	--  0x0fbf63-0x0fbf65 Soldier
 	[378] = {	--  0x0fbf65-0x0fbf71
 		act=|:|do
 			changeAttackTarget(43)
@@ -8109,8 +7874,6 @@ local monsterScripts = {
 			doBattleEvent(26)
 			doAttack(26)	-- 🔵Rasp
 			endBattle()
-		end,
-		counter=|:|do
 		end,
 	},
 	[379] = {	--  0x0fbf71-0x0fbfb3
@@ -8153,14 +7916,10 @@ local monsterScripts = {
 				endBattle()
 			end--if
 		end,
-		counter=|:|do
-		end,
 	},
 	[380] = {	--  0x0fbfb3-0x0fbfb6
 		act=|:|do
 			doAttack(238)	-- Battle
-		end,
-		counter=|:|do
 		end,
 	},
 	[381] = {	--  0x0fbfb6-0x0fc043 Atma
@@ -8229,14 +7988,10 @@ local monsterScripts = {
 		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
-		end,
 	},
 	[383] = {	--  0x0fc046-0x0fc050
 		act=|:|do
 			doAttack(238)	-- Battle
-		end,
-		counter=|:|do
 		end,
 -- !!! battle script at 0fc046 only has 9 returns, expected 2
 	},

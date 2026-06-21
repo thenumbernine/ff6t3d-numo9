@@ -471,6 +471,11 @@ Battle.runAITurn = |:|do
 	end
 
 	for _,enemy in ipairs(enemies) do
+		-- TODO here, if the monster has a ent.battleAIAct then run it instead
+		-- and probably consider the AI in the movement, maybe it doesn't want to run up to its enemy?
+
+		-- TODO ent.battleAICounter for counter-attacks...
+
 		if ent.standPos:distL1(enemy.standPos) == 1 then
 			self:attackTile(ent, enemy.standPos)
 			ent.acted = true
@@ -1030,7 +1035,7 @@ Battle.attackTile = |:,attacker, tile|do
 
 	attacker:runAnim'waitForAttack'
 
-	local hitUnits = table()
+	local hitEnts = table()
 	for _,swing in ipairs(getSwings(attacker)) do
 		attacker:runAnim'attack'
 
@@ -1038,31 +1043,46 @@ Battle.attackTile = |:,attacker, tile|do
 		for _,defender in ipairs(unitsAtTilePos(self, tile)) do
 			local hit = calc:physAttackWithWeapon(defender, attacker, swing.weapon, swing.field)
 			if hit then
-				hitUnits:insertUnique(defender)
+				hitEnts:insertUnique(defender)
 			end
 		end
 
 		-- pause here between swings, if this isn't the last
 	end	-- TODO can we counter each swing?  or does counter resolve after all swings
 
-	for _,unit in ipairs(hitUnits) do
-		if unit:stat'randomlyCounterAttacks'
+	for _,ent in ipairs(hitEnts) do
+		if ent:stat'randomlyCounterAttacks'
 			-- can't counterattack a teammate ... or can we?
-		and unit.army ~= attacker.army
+		and ent.army ~= attacker.army
 			-- can't counterattack if dead or if unable to do a turn in any sense (petrify, stop, sleep, etc)
-		and self:entCanContinueTurn(unit)		-- rename this to "can do turn" or something?
+		and self:entCanContinueTurn(ent)		-- rename this to "can do turn" or something?
 			-- can't counterattack if we're crazy ...
 			-- now this flag covers Zombie, Confuse, and Berzerk
 			-- however official ff6 counter will work with Berzerk ...
 			-- something to consider for furthering the AI side of things
-		and not unit:getAttributeField'chooseRandomAction'
+		and not ent:getAttributeField'chooseRandomAction'
 		and math.random(4) == 4
 		then
 			self:performSkill{
-				ent = unit,
+				ent = ent,
 				skill = skills.Fight,
 				tile = attacker.standPos,
 			}
+
+		-- does it have a game script? found in src/ff6/monster-battle-script.lua
+		elseif ent.battleAICounter then
+			-- [[ TODO this is gonna conflict with the randomlyCounterAttacks attribute above...
+			-- but FF6's monster AI is to run all for all actions...
+			-- ...TODO TODO
+			--    don't do this in attackTile()
+			--  do it post-skill, and do all counters there ...
+			--  ... looks like attackTile() is called in a few places...
+			-- and if we gotta do this there then I might as well do all the monsterScripts state setup here too instead of in src/monsterstats.lua
+			local monsterScripts = require 'ff6.monster-battle-script'
+			monsterScripts.hitEnts = hitEnts
+			--]]
+
+			ent:battleAICounter(battle, attacker, tile)
 		end
 	end
 end
@@ -1114,7 +1134,7 @@ trace('spell cost',cost)
 					self:tellAllClients'Not enough MP!'
 					return
 				end
-				caster.mp = caster.mp - cost
+				caster.mp -= cost
 			end
 
 
