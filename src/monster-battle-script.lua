@@ -3,16 +3,16 @@ md5	544311e104805e926083acf29ec664da
 sha256	10eccc5d2fab81346dd759f6be478dcb682eef981e8d3d662da176e1f9a996bc
 
 --]]
-monsterScripts = {
+local monsterScripts = {
 	[0] = {	--  0x0f8700-0x0f8706 Guard
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[25] = {	--  0x0f8706-0x0f8716 Lobo
-		think=||do
+		act=|:|do
 			if randomTarget().level > 7
 			then
 				pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
@@ -20,14 +20,14 @@ monsterScripts = {
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[27] = {	--  0x0f8716-0x0f872a Vomammoth
-		think=||do
+		act=|:|do
 			if randomTarget().level > 5
 			then
-				setTarget(67)
+				changeAttackTarget(67)
 				doAttack(186)	-- Blizzard
 				passTurn()
 				pickAttack(238, 254, 239)	-- options: Battle, nothing, Special
@@ -35,49 +35,49 @@ monsterScripts = {
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[19] = {	--  0x0f872a-0x0f8735 Were-Rat
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[70] = {	--  0x0f8735-0x0f8745 Vaporite
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[77] = {	--  0x0f8745-0x0f8756 Repo Man
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			end--if
 		end,
 	},
 	[100] = {	--  0x0f8756-0x0f8770 Marshal
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 239, 239)	-- options: Battle, Special, Special
 			end--if
-			setTarget(68)
+			changeAttackTarget(68)
 			pickAttack(238, 173, 238)	-- options: Battle, Net, Battle
 			passTurn()
 			doAttack(238)	-- Battle
@@ -86,36 +86,36 @@ monsterScripts = {
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[23] = {	--  0x0f8770-0x0f877b Leafer
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[40] = {	--  0x0f877b-0x0f8786 Dark Wind
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[92] = {	--  0x0f8786-0x0f878c Sand Ray
-		think=||do
+		act=|:|do
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[93] = {	--  0x0f878c-0x0f879a Areneid
-		think=||do
+		act=|:|do
 			if getObj(0).level > 7
 			then
 				pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
@@ -124,50 +124,50 @@ monsterScripts = {
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[46] = {	--  0x0f879a-0x0f87a5 Hornet
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[98] = {	--  0x0f87a5-0x0f87b0 Crawly
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(239, 238, 254)	-- options: Special, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[99] = {	--  0x0f87b0-0x0f87bb Bleary
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[18] = {	--  0x0f87bb-0x0f87c1 Rhodox
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[21] = {	--  0x0f87c1-0x0f87d4 Rhinotaur
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Magic")
 			then
 				pickAttack(184, 254, 254)	-- options: Mega Volt, nothing, nothing
@@ -175,42 +175,42 @@ monsterScripts = {
 		end,
 	},
 	[168] = {	--  0x0f87d4-0x0f87e3 GreaseMonk
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 239, 239)	-- options: Battle, Special, Special
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[11] = {	--  0x0f87e3-0x0f87ee Brawler
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[50] = {	--  0x0f87ee-0x0f87fe Trilium
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[122] = {	--  0x0f87fe-0x0f880e Tusker
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -220,7 +220,7 @@ monsterScripts = {
 		end,
 	},
 	[134] = {	--  0x0f880e-0x0f8824 Cirpius
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				doAttack(238)	-- Battle
@@ -231,15 +231,15 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[34] = {	--  0x0f8824-0x0f8848 Pterodon
-		think=||do
-			if var[0] > 3
+		act=|:|do
+			if battleVarGet(0) >= 3
 			then
 				battleVarSet(0, 0)
-				setTarget(14)
+				changeAttackTarget(14)
 				pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			end--if
 			doAttack(238)	-- Battle
@@ -251,29 +251,29 @@ monsterScripts = {
 			pickAttack(238, 238, 179)	-- options: Battle, Battle, Fire Ball
 			battleVarInc(0, 1)
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[56] = {	--  0x0f8848-0x0f885c Nautiloid
-		think=||do
-			if var[0] > 3
+		act=|:|do
+			if battleVarGet(0) >= 3
 			then
 				battleVarSet(0, 0)
-				setTarget(14)
+				changeAttackTarget(14)
 				doAttack(238)	-- Battle
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			battleVarInc(0, 1)
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[57] = {	--  0x0f885c-0x0f8875 Exocite
-		think=||do
-			if var[0] > 3
+		act=|:|do
+			if battleVarGet(0) >= 3
 			then
 				battleVarSet(0, 0)
-				setTarget(14)
+				changeAttackTarget(14)
 				doAttack(238)	-- Battle
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
@@ -281,16 +281,16 @@ monsterScripts = {
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			battleVarInc(0, 1)
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[159] = {	--  0x0f8875-0x0f889b HeavyArmor
-		think=||do
+		act=|:|do
 			if not battleFlagGet(0)
 			and targetIsValid(6)
 			then
 				battleFlagSet(0)
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(191)	-- TekBarrier
 			end--if
 			if numPartyAlive() >= 4
@@ -303,11 +303,11 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 181, 239)	-- options: Battle, Tek Laser, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[17] = {	--  0x0f889b-0x0f88a8 Commander
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				doAttack(239)	-- Special
@@ -315,20 +315,20 @@ monsterScripts = {
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[113] = {	--  0x0f88a8-0x0f88c0 Vector Pup
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(194)	-- Escape
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -338,18 +338,18 @@ monsterScripts = {
 		end,
 	},
 	[54] = {	--  0x0f88c0-0x0f88d0 Trilobiter
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[148] = {	--  0x0f88d0-0x0f88dc Primordite
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
@@ -358,84 +358,84 @@ monsterScripts = {
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[245] = {	--  0x0f88dc-0x0f88ec Gold Bear
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[96] = {	--  0x0f88ec-0x0f88f7 Dark Side
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[182] = {	--  0x0f88f7-0x0f8904 Spectre
-		think=||do
+		act=|:|do
 			pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 			passTurn()
 			pickAttack(0, 1, 2)	-- options: 🔴Fire, 🔴Ice, 🔴Bolt
 			passTurn()
 			doAttack(239)	-- Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[207] = {	--  0x0f8904-0x0f890f Rinn
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[239] = {	--  0x0f890f-0x0f891a 1st Class
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[244] = {	--  0x0f891a-0x0f8925 Wild Rat
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[24] = {	--  0x0f8925-0x0f8935 Stray Cat
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[41] = {	--  0x0f8935-0x0f894e Beakor
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -449,28 +449,28 @@ monsterScripts = {
 		end,
 	},
 	[47] = {	--  0x0f894e-0x0f8959 CrassHoppr
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[118] = {	--  0x0f8959-0x0f8964 Rhobite
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[1] = {	--  0x0f8964-0x0f896f Soldier
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
 			then
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
@@ -478,10 +478,10 @@ monsterScripts = {
 		end,
 	},
 	[2] = {	--  0x0f896f-0x0f897a Templar
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
 			then
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
@@ -489,16 +489,16 @@ monsterScripts = {
 		end,
 	},
 	[26] = {	--  0x0f897a-0x0f8992 Doberman
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(194)	-- Escape
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -508,10 +508,10 @@ monsterScripts = {
 		end,
 	},
 	[66] = {	--  0x0f8992-0x0f89aa M-TekArmor
-		think=||do
+		act=|:|do
 			pickAttack(239, 239, 181)	-- options: Special, Special, Tek Laser
 		end,
-		counter=||do
+		counter=|:|do
 			if battleFlagGet(97)
 			and wasTargetedWithAction("Magic")
 			and not battleFlagGet(73)
@@ -523,17 +523,17 @@ monsterScripts = {
 		end,
 	},
 	[68] = {	--  0x0f89aa-0x0f8a17 Telstar
-		think=||do
-			if monsterTimer() < 200
+		act=|:|do
+			if monsterTimer(self) > 400
 			and not battleFlagGet(0)
 			then
 				battleFlagSet(0)
 				playSound(241, 48)
 				dialog("Alarm's ringing!F")	-- 68
 				showAndSetHPToMax{target=59, anim=3}
-				misc(0, 0)
+				resetMonsterTimer(self)
 			end--if
-			if monsterTimer() < 80
+			if monsterTimer(self) > 160
 			and not battleFlagGet(1)
 			then
 				battleFlagSet(1)
@@ -541,7 +541,7 @@ monsterScripts = {
 				dialog("Alarm's ringing!F")	-- 68
 				showAndSetHPToMax{target=27, anim=3}
 			end--if
-			if monsterTimer() < 25
+			if monsterTimer(self) > 50
 			and not battleFlagGet(2)
 			then
 				battleFlagSet(2)
@@ -549,7 +549,7 @@ monsterScripts = {
 				dialog("Alarm's ringing!F")	-- 68
 				showAndSetHPToMax{target=11, anim=3}
 			end--if
-			if var[3] > 3
+			if battleVarGet(3) >= 3
 			then
 				doAttack(155)	-- Dischord
 				battleVarSet(3, 0)
@@ -562,7 +562,7 @@ monsterScripts = {
 			passTurn()
 			battleVarInc(3, 1)
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Blitz")
 			then
 				doAttack(171)	-- Megazerk
@@ -570,44 +570,44 @@ monsterScripts = {
 		end,
 	},
 	[90] = {	--  0x0f8a17-0x0f8a22 Ghost
-		think=||do
+		act=|:|do
 			pickAttack(0, 0, 254)	-- options: 🔴Fire, 🔴Fire, nothing
 			passTurn()
 			pickAttack(238, 239, 236)	-- options: Battle, Special, Fire Wall
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[162] = {	--  0x0f8a22-0x0f8a2d Poplium
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[8] = {	--  0x0f8a2d-0x0f8a38 Hazer
-		think=||do
+		act=|:|do
 			pickAttack(4, 254, 254)	-- options: 🔴Drain, nothing, nothing
 			passTurn()
 			pickAttack(239, 4, 254)	-- options: Special, 🔴Drain, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[14] = {	--  0x0f8a38-0x0f8a45 Whisper
-		think=||do
-			setTarget(68)
+		act=|:|do
+			changeAttackTarget(68)
 			pickAttack(16, 238, 254)	-- options: 🔴Demi, Battle, nothing
 			passTurn()
 			pickAttack(238, 16, 254)	-- options: Battle, 🔴Demi, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[15] = {	--  0x0f8a45-0x0f8a56 Over-Mind
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
@@ -616,15 +616,15 @@ monsterScripts = {
 			passTurn()
 			pickAttack(226, 238, 254)	-- options: Dread, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[79] = {	--  0x0f8a56-0x0f8a69 Bomb
-		think=||do
+		act=|:|do
 			pickAttack(228, 254, 254)	-- options: Blaze, nothing, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -634,16 +634,16 @@ monsterScripts = {
 		end,
 	},
 	[186] = {	--  0x0f8a69-0x0f8a74 StillGoing
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[58] = {	--  0x0f8a74-0x0f8a8d Anguiform
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 238, 142)	-- options: Battle, Battle, Aqua Rake
@@ -654,16 +654,16 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[89] = {	--  0x0f8a8d-0x0f8aa9 Aspik
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Fight")
 			then
 				pickAttack(238, 254, 254)	-- options: Battle, nothing, nothing
@@ -675,16 +675,16 @@ monsterScripts = {
 		end,
 	},
 	[94] = {	--  0x0f8aa9-0x0f8ab4 Actaneon
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[28] = {	--  0x0f8ab4-0x0f8ac1 Fidor
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				doAttack(239)	-- Special
@@ -692,11 +692,11 @@ monsterScripts = {
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[63] = {	--  0x0f8ac1-0x0f8ae6 Rider
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
@@ -705,10 +705,10 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 165)	-- options: Battle, Battle, Virite
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Steal", "Capture")
 			then
-				setTarget(69)
+				changeAttackTarget(69)
 				doAttack(239)	-- Special
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -718,12 +718,12 @@ monsterScripts = {
 		end,
 	},
 	[101] = {	--  0x0f8ae6-0x0f8af6 Trooper
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Fight")
 			then
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
@@ -731,32 +731,32 @@ monsterScripts = {
 		end,
 	},
 	[121] = {	--  0x0f8af6-0x0f8b09 Bounty Man
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(194)	-- Escape
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[120] = {	--  0x0f8b09-0x0f8b18 Red Fang
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(239, 238, 238)	-- options: Special, Battle, Battle
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[42] = {	--  0x0f8b18-0x0f8b2c Vulture
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(239, 231, 231)	-- options: Special, Shimsham, Shimsham
@@ -765,11 +765,11 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[108] = {	--  0x0f8b2c-0x0f8b40 Iron Fist
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 159, 159)	-- options: Battle, Stone, Stone
@@ -778,16 +778,16 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[140] = {	--  0x0f8b40-0x0f8b57 Mind Candy
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 			if numEnemiesAlive() <= 1
 			and wasTargetedWithAction("Steal", "Capture")
 			then
@@ -796,7 +796,7 @@ monsterScripts = {
 		end,
 	},
 	[144] = {	--  0x0f8b57-0x0f8b68 Over Grunk
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				doAttack(238)	-- Battle
@@ -805,14 +805,14 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[35] = {	--  0x0f8b68-0x0f8b76 FossilFang
-		think=||do
+		act=|:|do
 			pickAttack(238, 105, 239)	-- options: Battle, Sand Storm, Special
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Fight")
 			then
 				pickAttack(105, 254, 254)	-- options: Sand Storm, nothing, nothing
@@ -820,7 +820,7 @@ monsterScripts = {
 		end,
 	},
 	[78] = {	--  0x0f8b76-0x0f8b93 Harvester
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			useItem("Potion", "Potion")
@@ -829,7 +829,7 @@ monsterScripts = {
 			passTurn()
 			throwItem("🔪MithrilKnife", "🔪MithrilKnife")
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Steal", "Capture")
 			then
 				cmd(5, 5, 6)
@@ -837,7 +837,7 @@ monsterScripts = {
 		end,
 	},
 	[82] = {	--  0x0f8b93-0x0f8ba7 SlamDancer
-		think=||do
+		act=|:|do
 			if onlyOneTypeOfEnemyAlive()
 			then
 				pickAttack(5, 6, 7)	-- options: 🔴Fire 2, 🔴Ice 2, 🔴Bolt 2
@@ -846,51 +846,51 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[83] = {	--  0x0f8ba7-0x0f8bc1 HadesGigas
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
-				setTarget(67)
+				changeAttackTarget(67)
 				pickAttack(188, 254, 254)	-- options: Magnitude8, nothing, nothing
 			end--if
 		end,
 	},
 	[223] = {	--  0x0f8bc1-0x0f8bcc Gabbldegak
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 38)	-- options: Battle, Battle, 🔵Vanish
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[115] = {	--  0x0f8bcc-0x0f8be2 Sewer Rat
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 			if onlyOneTypeOfEnemyAlive()
 			and wasTargetedWithAction("Magic")
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(194)	-- Escape
 			end--if
 		end,
 	},
 	[209] = {	--  0x0f8be2-0x0f8c0b Vermin
-		think=||do
+		act=|:|do
 			if onlyOneTypeOfEnemyAlive()
 			and battleIndex[28699]
 			and onlyOneTypeOfEnemyAlive()
@@ -906,19 +906,19 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[170] = {	--  0x0f8c0b-0x0f8c28 Grenade
-		think=||do
+		act=|:|do
 			pickAttack(228, 254, 239)	-- options: Blaze, nothing, Special
 			passTurn()
 			pickAttack(228, 179, 254)	-- options: Blaze, Fire Ball, nothing
 			passTurn()
 			pickAttack(228, 179, 254)	-- options: Blaze, Fire Ball, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -928,7 +928,7 @@ monsterScripts = {
 		end,
 	},
 	[129] = {	--  0x0f8c28-0x0f8c41 Wyvern
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 238, 178)	-- options: Battle, Battle, Cyclonic
@@ -939,11 +939,11 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[107] = {	--  0x0f8c41-0x0f8c5a Joker
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 7, 7)	-- options: Battle, 🔴Bolt 2, 🔴Bolt 2
@@ -954,20 +954,20 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 169, 169)	-- options: Battle, Acid Rain, Acid Rain
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[123] = {	--  0x0f8c5a-0x0f8c65 Ralph
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[61] = {	--  0x0f8c65-0x0f8c7e ChickenLip
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 238, 21)	-- options: Battle, Battle, 🔴Quake
@@ -978,25 +978,25 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[141] = {	--  0x0f8c7e-0x0f8c8e WeedFeeder
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[232] = {	--  0x0f8c8e-0x0f8c9d Bug
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 			if numEnemiesAlive() <= 1
 			and wasTargetedWithAction("Fight")
 			then
@@ -1005,13 +1005,13 @@ monsterScripts = {
 		end,
 	},
 	[65] = {	--  0x0f8c9d-0x0f8cb5 Pipsqueak
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -1021,37 +1021,37 @@ monsterScripts = {
 		end,
 	},
 	[199] = {	--  0x0f8cb5-0x0f8cc1 Commando
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[203] = {	--  0x0f8cc1-0x0f8ccd Garm
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[357] = {	--  0x0f8ccd-0x0f8ce9 ProtoArmor
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(205, 167, 181)	-- options: Launcher, Schiller, Tek Laser
 			end--if
 			pickAttack(181, 181, 239)	-- options: Tek Laser, Tek Laser, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -1061,13 +1061,13 @@ monsterScripts = {
 		end,
 	},
 	[71] = {	--  0x0f8ce9-0x0f8d46 Flan
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 174)	-- options: Battle, Battle, Slimer
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			and battleIndex[25627]
 			and battlePlaceAvailable(0)
 			then
@@ -1075,7 +1075,7 @@ monsterScripts = {
 				showAndSetHPToMax{target=33, anim=2}
 				hideAndDisableTargeting{target=0, anim=0}
 			end--if
-			if thisEnemyIsDead()
+			if isDead(self)
 			and battleIndex[25627]
 			and battlePlaceAvailable(1)
 			and numEnemiesAlive() <= 0
@@ -1084,7 +1084,7 @@ monsterScripts = {
 				showAndSetHPToMax{target=27, anim=2}
 				hideAndDisableTargeting{target=1, anim=0}
 			end--if
-			if thisEnemyIsDead()
+			if isDead(self)
 			and battleIndex[25627]
 			and battlePlaceAvailable(31)
 			and numEnemiesAlive() <= 0
@@ -1096,16 +1096,16 @@ monsterScripts = {
 		end,
 	},
 	[102] = {	--  0x0f8d46-0x0f8d51 General
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 46)	-- options: Battle, Battle, ⚪Cure 2
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[117] = {	--  0x0f8d51-0x0f8d65 Rhinox
-		think=||do
+		act=|:|do
 			if onlyOneTypeOfEnemyAlive()
 			then
 				pickAttack(238, 238, 53)	-- options: Battle, Battle, ⚪Life 3
@@ -1114,22 +1114,22 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[136] = {	--  0x0f8d65-0x0f8d71 Gobbler
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				doAttack(231)	-- Shimsham
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[160] = {	--  0x0f8d71-0x0f8dcd Chaser
-		think=||do
+		act=|:|do
 			if battleIndex[31515]
 			and numEnemiesAlive() <= 1
 			then
@@ -1139,7 +1139,7 @@ monsterScripts = {
 				showAndSetHPToMax{target=7, anim=2}
 				showAndSetHPToMax{target=15, anim=2}
 			end--if
-			setTarget(self)
+			changeAttackTarget(self)
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			passTurn()
 			pickAttack(238, 238, 112)	-- options: Battle, Battle, Plasma
@@ -1148,9 +1148,9 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 181)	-- options: Battle, Battle, Tek Laser
 		end,
-		counter=||do
+		counter=|:|do
 			if battleIndex[31259]
-			and thisEnemyIsDead()
+			and isDead(self)
 			then
 				hideButDontEndBattle{target=0, anim=11}
 				playSound(241, 48)
@@ -1166,40 +1166,40 @@ monsterScripts = {
 		end,
 	},
 	[45] = {	--  0x0f8dcd-0x0f8ddd Trapper
-		think=||do
+		act=|:|do
 			pickAttack(239, 148, 254)	-- options: Special, L.5 Doom, nothing
 			passTurn()
 			pickAttack(239, 149, 254)	-- options: Special, L.4 Flare, nothing
 			passTurn()
 			pickAttack(239, 150, 254)	-- options: Special, L.3 Muddle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[6] = {	--  0x0f8ddd-0x0f8de8 Mag Roader
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(0, 5, 5)	-- options: 🔴Fire, 🔴Fire 2, 🔴Fire 2
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[175] = {	--  0x0f8de8-0x0f8df3 Mag Roader
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(1, 6, 6)	-- options: 🔴Ice, 🔴Ice 2, 🔴Ice 2
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[258] = {	--  0x0f8df3-0x0f8e0f Mega Armor
-		think=||do
+		act=|:|do
 			pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -1213,35 +1213,35 @@ monsterScripts = {
 		end,
 	},
 	[194] = {	--  0x0f8e0f-0x0f8e1f Sp Forces
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[150] = {	--  0x0f8e1f-0x0f8e2c Cephaler
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(208, 254, 254)	-- options: Tentacle, nothing, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[29] = {	--  0x0f8e2c-0x0f8e45 Baskervor
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if numEnemiesAlive() <= 1
@@ -1252,7 +1252,7 @@ monsterScripts = {
 		end,
 	},
 	[31] = {	--  0x0f8e45-0x0f8e65 Chimera
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 238, 186)	-- options: Battle, Battle, Blizzard
@@ -1267,19 +1267,19 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 142)	-- options: Battle, Battle, Aqua Rake
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[222] = {	--  0x0f8e65-0x0f8e82 Balloon
-		think=||do
+		act=|:|do
 			pickAttack(254, 238, 238)	-- options: nothing, Battle, Battle
 			passTurn()
 			pickAttack(254, 238, 238)	-- options: nothing, Battle, Battle
 			passTurn()
 			pickAttack(254, 254, 162)	-- options: nothing, nothing, Exploder
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasHitByElement(1)
@@ -1289,30 +1289,30 @@ monsterScripts = {
 		end,
 	},
 	[184] = {	--  0x0f8e82-0x0f8e8d Slurm
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[208] = {	--  0x0f8e8d-0x0f8e95 Insecare
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[214] = {	--  0x0f8e95-0x0f8ea5 Adamanchyt
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Fight")
 			then
 				pickAttack(203, 254, 254)	-- options: Sneeze, nothing, nothing
@@ -1320,7 +1320,7 @@ monsterScripts = {
 		end,
 	},
 	[235] = {	--  0x0f8ea5-0x0f8eb5 Abolisher
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
@@ -1331,18 +1331,18 @@ monsterScripts = {
 			passTurn()
 			doAttack(147)	-- Pearl Wind
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[238] = {	--  0x0f8eb5-0x0f8ecd Mandrake
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
 			then
 				pickAttack(189, 254, 254)	-- options: Raid, nothing, nothing
@@ -1350,7 +1350,7 @@ monsterScripts = {
 		end,
 	},
 	[179] = {	--  0x0f8ecd-0x0f8ee7 Coelecite
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				doAttack(238)	-- Battle
@@ -1359,22 +1359,22 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 			if numEnemiesAlive() <= 1
-			and thisEnemyIsDead()
+			and isDead(self)
 			then
 				pickAttack(188, 254, 254)	-- options: Magnitude8, nothing, nothing
 			end--if
 		end,
 	},
 	[72] = {	--  0x0f8ee7-0x0f8f03 Ing
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 235)	-- options: Battle, Battle, Lifeshaver
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -1385,15 +1385,15 @@ monsterScripts = {
 		end,
 	},
 	[110] = {	--  0x0f8f03-0x0f8f1a Apparite
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -1403,7 +1403,7 @@ monsterScripts = {
 		end,
 	},
 	[130] = {	--  0x0f8f1a-0x0f8f2f Zombone
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
@@ -1412,11 +1412,11 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[229] = {	--  0x0f8f2f-0x0f8f52 Lich
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(9, 9, 254)	-- options: 🔴Fire 3, 🔴Fire 3, nothing
@@ -1431,11 +1431,11 @@ monsterScripts = {
 			passTurn()
 			pickAttack(0, 5, 9)	-- options: 🔴Fire, 🔴Fire 2, 🔴Fire 3
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[67] = {	--  0x0f8f52-0x0f8f66 Sky Armor
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(239, 181, 221)	-- options: Special, Tek Laser, Missile
@@ -1444,25 +1444,25 @@ monsterScripts = {
 			passTurn()
 			pickAttack(181, 239, 254)	-- options: Tek Laser, Special, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[227] = {	--  0x0f8f66-0x0f8f75 Spit Fire
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(182, 254, 254)	-- options: Diffuser, nothing, nothing
 			end--if
 			pickAttack(187, 239, 254)	-- options: Absolute 0, Special, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[32] = {	--  0x0f8f75-0x0f8f90 Behemoth
-		think=||do
+		act=|:|do
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Summon")
 			then
 				pickAttack(223, 223, 254)	-- options: Meteo, Meteo, nothing
@@ -1475,11 +1475,11 @@ monsterScripts = {
 		end,
 	},
 	[12] = {	--  0x0f8f90-0x0f8fa7 Apokryphos
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if numEnemiesAlive() <= 1
@@ -1490,59 +1490,59 @@ monsterScripts = {
 		end,
 	},
 	[3] = {	--  0x0f8fa7-0x0f8fc6 Ninja
-		think=||do
+		act=|:|do
 			pickAttack(81, 82, 238)	-- options: Fire Skean, Water Edge, Battle
 			passTurn()
 			pickAttack(81, 238, 83)	-- options: Fire Skean, Battle, Bolt Edge
 			passTurn()
 			pickAttack(238, 82, 83)	-- options: Battle, Water Edge, Bolt Edge
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			end--if
 		end,
 	},
 	[74] = {	--  0x0f8fc6-0x0f8fd5 Brainpan
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 238, 144)	-- options: Battle, Battle, Blow Fish
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[164] = {	--  0x0f8fd5-0x0f8fe5 Misfit
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 235)	-- options: Battle, Battle, Lifeshaver
 			passTurn()
 			pickAttack(238, 235, 235)	-- options: Battle, Lifeshaver, Lifeshaver
 			passTurn()
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[216] = {	--  0x0f8fe5-0x0f8ff4 Wirey Drgn
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 238, 178)	-- options: Battle, Battle, Cyclonic
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[131] = {	--  0x0f8ff4-0x0f9016 Dragon
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 146)	-- options: Battle, Battle, Revenge
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
@@ -1551,8 +1551,8 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 207)	-- options: Battle, Battle, Cold Dust
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -1562,15 +1562,15 @@ monsterScripts = {
 		end,
 	},
 	[174] = {	--  0x0f9016-0x0f9029 Gigantos
-		think=||do
+		act=|:|do
 			doAttack(239)	-- Special
 			doAttack(239)	-- Special
 			doAttack(239)	-- Special
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -1582,39 +1582,39 @@ monsterScripts = {
 		end,
 	},
 	[114] = {	--  0x0f9029-0x0f902f Peepers
-		think=||do
+		act=|:|do
 			pickAttack(238, 147, 239)	-- options: Battle, Pearl Wind, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[178] = {	--  0x0f902f-0x0f9032 EarthGuard
-		think=||do
+		act=|:|do
 			doAttack(239)	-- Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[213] = {	--  0x0f9032-0x0f903d Black Drgn
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 105)	-- options: Battle, Battle, Sand Storm
 			passTurn()
 			pickAttack(238, 239, 105)	-- options: Battle, Special, Sand Storm
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[33] = {	--  0x0f903d-0x0f905b Mesosaur
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 239, 239)	-- options: Battle, Special, Special
 			end--if
-			setTarget(self)
+			changeAttackTarget(self)
 			pickAttack(194, 194, 254)	-- options: Escape, Escape, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -1624,11 +1624,11 @@ monsterScripts = {
 		end,
 	},
 	[49] = {	--  0x0f905b-0x0f906e Gilomantis
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -1638,10 +1638,10 @@ monsterScripts = {
 		end,
 	},
 	[124] = {	--  0x0f906e-0x0f9080 Chitonid
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 			if numEnemiesAlive() <= 1
 			and wasTargeted()
 			then
@@ -1650,7 +1650,7 @@ monsterScripts = {
 		end,
 	},
 	[152] = {	--  0x0f9080-0x0f9095 Gigan Toad
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
@@ -1659,28 +1659,28 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 158)	-- options: Battle, Battle, Rippler
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[202] = {	--  0x0f9095-0x0f909d Lunaris
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[230] = {	--  0x0f909d-0x0f90b4 Osprey
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Magic")
@@ -1690,14 +1690,14 @@ monsterScripts = {
 		end,
 	},
 	[44] = {	--  0x0f90b4-0x0f90ca HermitCrab
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 173)	-- options: Battle, Battle, Net
 		end,
-		counter=||do
+		counter=|:|do
 			if numEnemiesAlive() <= 1
 			and wasTargeted()
 			then
@@ -1706,22 +1706,22 @@ monsterScripts = {
 		end,
 	},
 	[163] = {	--  0x0f90ca-0x0f90ef Intangir
-		think=||do
+		act=|:|do
 			if self.hp < 1280
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(194)	-- Escape
 			end--if
 			if battleFlagGet(288)
 			then
 				doAttack(223)	-- Meteo
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(239)	-- Special
 				battleFlagClear(288)
 			end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				doAttack(223)	-- Meteo
 			end--if
@@ -1732,7 +1732,7 @@ monsterScripts = {
 		end,
 	},
 	[225] = {	--  0x0f90ef-0x0f9101 Scorpion
-		think=||do
+		act=|:|do
 			doAttack(239)	-- Special
 			doAttack(238)	-- Battle
 			passTurn()
@@ -1750,17 +1750,17 @@ monsterScripts = {
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[192] = {	--  0x0f9101-0x0f9119 Pm Stalker
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 4)	-- options: Battle, Battle, 🔴Drain
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -1770,40 +1770,40 @@ monsterScripts = {
 		end,
 	},
 	[48] = {	--  0x0f9119-0x0f9126 Delta Bug
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 184)	-- options: Battle, Battle, Mega Volt
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[60] = {	--  0x0f9126-0x0f9130 Lizard
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			doAttack(238)	-- Battle
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[53] = {	--  0x0f9130-0x0f913d Bloompire
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(8, 8, 238)	-- options: 🔴Bio, 🔴Bio, Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[88] = {	--  0x0f913d-0x0f9152 Buffalax
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			doAttack(238)	-- Battle
@@ -1816,7 +1816,7 @@ monsterScripts = {
 			doAttack(238)	-- Battle
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Magic")
 			then
 				pickAttack(102, 254, 254)	-- options: Sun Bath, nothing, nothing
@@ -1824,7 +1824,7 @@ monsterScripts = {
 		end,
 	},
 	[76] = {	--  0x0f9152-0x0f9174 Cactrot
-		think=||do
+		act=|:|do
 			dialog("Bundling up somethingF")	-- 134
 			passTurn()
 			doAttack(144)	-- Blow Fish
@@ -1850,34 +1850,34 @@ monsterScripts = {
 			doAttack(144)	-- Blow Fish
 			doAttack(144)	-- Blow Fish
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[195] = {	--  0x0f9174-0x0f9186 Nohrabbit
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Fight")
 			then
-				setTarget(68)
+				changeAttackTarget(68)
 				pickAttack(45, 46, 51)	-- options: ⚪Cure, ⚪Cure 2, ⚪Remedy
 			end--if
 		end,
 	},
 	[185] = {	--  0x0f9186-0x0f9191 Latimeria
-		think=||do
+		act=|:|do
 			pickAttack(188, 254, 254)	-- options: Magnitude8, nothing, nothing
 			passTurn()
 			pickAttack(239, 188, 188)	-- options: Special, Magnitude8, Magnitude8
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[151] = {	--  0x0f9191-0x0f91a6 Maliga
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(239, 239, 254)	-- options: Special, Special, nothing
@@ -1887,11 +1887,11 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[95] = {	--  0x0f91a6-0x0f91ba Sand Horse
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
@@ -1900,39 +1900,39 @@ monsterScripts = {
 			passTurn()
 			pickAttack(239, 105, 105)	-- options: Special, Sand Storm, Sand Storm
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[73] = {	--  0x0f91ba-0x0f91c7 Humpty
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[75] = {	--  0x0f91c7-0x0f91d7 Cruller
-		think=||do
+		act=|:|do
 			pickAttack(5, 238, 254)	-- options: 🔴Fire 2, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 174)	-- options: Battle, Battle, Slimer
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[215] = {	--  0x0f91d7-0x0f91ec Dante
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Magic")
@@ -1942,11 +1942,11 @@ monsterScripts = {
 		end,
 	},
 	[139] = {	--  0x0f91ec-0x0f91fc Drop
-		think=||do
+		act=|:|do
 			pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -1956,7 +1956,7 @@ monsterScripts = {
 		end,
 	},
 	[169] = {	--  0x0f91fc-0x0f9208 NeckHunter
-		think=||do
+		act=|:|do
 			pickAttack(239, 238, 254)	-- options: Special, Battle, nothing
 			passTurn()
 			doAttack(238)	-- Battle
@@ -1965,11 +1965,11 @@ monsterScripts = {
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[137] = {	--  0x0f9208-0x0f921d Harpiai
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 143)	-- options: Battle, Battle, Aero
@@ -1978,19 +1978,19 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[219] = {	--  0x0f921d-0x0f9246 Muus
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
 			pickAttack(238, 239, 157)	-- options: Battle, Special, Pep Up
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if numEnemiesAlive() <= 1
@@ -2005,34 +2005,34 @@ monsterScripts = {
 		end,
 	},
 	[211] = {	--  0x0f9246-0x0f9251 Bogy
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[167] = {	--  0x0f9251-0x0f925e Deep Eye
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
-			setTarget(self)
+			changeAttackTarget(self)
 			pickAttack(254, 254, 194)	-- options: nothing, nothing, Escape
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[62] = {	--  0x0f925e-0x0f927f Hoover
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 203)	-- options: Battle, Battle, Sneeze
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -2043,13 +2043,13 @@ monsterScripts = {
 		end,
 	},
 	[5] = {	--  0x0f927f-0x0f92a3 Orog
-		think=||do
+		act=|:|do
 			pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Magic")
@@ -2063,66 +2063,66 @@ monsterScripts = {
 		end,
 	},
 	[16] = {	--  0x0f92a3-0x0f92b3 Osteosaur
-		think=||do
+		act=|:|do
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 			passTurn()
 			pickAttack(238, 238, 166)	-- options: Battle, Battle, ChokeSmoke
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[97] = {	--  0x0f92b3-0x0f92c0 Mad Oscar
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 156)	-- options: Battle, Battle, Sour Mouth
 			passTurn()
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[111] = {	--  0x0f92c0-0x0f92cb PowerDemon
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 229)	-- options: Battle, Battle, Soul Out
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[145] = {	--  0x0f92cb-0x0f92da Exoray
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 238, 165)	-- options: Battle, Battle, Virite
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[55] = {	--  0x0f92da-0x0f92e0 Siegfried
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[64] = {	--  0x0f92e0-0x0f92e3 Chupon
-		think=||do
+		act=|:|do
 			doAttack(203)	-- Sneeze
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[84] = {	--  0x0f92e3-0x0f92ec Pug
-		think=||do
+		act=|:|do
 			doAttack(153)	-- Step Mine
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
 			then
 				doAttack(239)	-- Special
@@ -2131,64 +2131,64 @@ monsterScripts = {
 		end,
 	},
 	[205] = {	--  0x0f92ec-0x0f92f4 Kiwok
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[201] = {	--  0x0f92f4-0x0f92ff Poppers
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 159)	-- options: Battle, Battle, Stone
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[158] = {	--  0x0f92ff-0x0f9311 Tomb Thumb
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				doAttack(163)	-- Imp Song
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-			setTarget(self)
+			changeAttackTarget(self)
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[198] = {	--  0x0f9311-0x0f9317 Ceritops
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[180] = {	--  0x0f9317-0x0f932f Anemone
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				doAttack(185)	-- Giga Volt
 			end--if
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(184)	-- Mega Volt
 			end--if
 		end,
 	},
 	[221] = {	--  0x0f932f-0x0f9351 Punisher
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
@@ -2197,8 +2197,8 @@ monsterScripts = {
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Steal")
@@ -2208,14 +2208,14 @@ monsterScripts = {
 		end,
 	},
 	[20] = {	--  0x0f9351-0x0f9368 Ursus
-		think=||do
+		act=|:|do
 			cmd(5, 5, 254)
 			passTurn()
-			setTarget(self)
+			changeAttackTarget(self)
 			doAttack(194)	-- Escape
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -2225,7 +2225,7 @@ monsterScripts = {
 		end,
 	},
 	[142] = {	--  0x0f9368-0x0f937f Luridan
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
@@ -2236,11 +2236,11 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[242] = {	--  0x0f937f-0x0f939b Borras
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 			passTurn()
@@ -2250,17 +2250,17 @@ monsterScripts = {
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[197] = {	--  0x0f939b-0x0f93b0 Scrapper
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -2270,11 +2270,11 @@ monsterScripts = {
 		end,
 	},
 	[143] = {	--  0x0f93b0-0x0f93c3 Toe Cutter
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -2284,7 +2284,7 @@ monsterScripts = {
 		end,
 	},
 	[126] = {	--  0x0f93c3-0x0f93ee Rhyos
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
@@ -2296,8 +2296,8 @@ monsterScripts = {
 			pickAttack(188, 142, 185)	-- options: Magnitude8, Aqua Rake, Giga Volt
 			pickAttack(188, 186, 179)	-- options: Magnitude8, Blizzard, Fire Ball
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -2307,22 +2307,22 @@ monsterScripts = {
 		end,
 	},
 	[248] = {	--  0x0f93ee-0x0f93f9 Red Wolf
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[156] = {	--  0x0f93f9-0x0f940f Test Rider
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Steal", "Capture")
 			then
-				setTarget(69)
+				changeAttackTarget(69)
 				doAttack(239)	-- Special
 			end--if
 			if wasTargeted()
@@ -2332,14 +2332,14 @@ monsterScripts = {
 		end,
 	},
 	[196] = {	--  0x0f940f-0x0f9427 Wizard
-		think=||do
+		act=|:|do
 			pickAttack(27, 41, 254)	-- options: 🔵Mute, 🔵Osmose, nothing
 			passTurn()
 			pickAttack(26, 32, 254)	-- options: 🔵Rasp, 🔵Stop, nothing
 			passTurn()
 			pickAttack(30, 29, 254)	-- options: 🔵Muddle, 🔵Sleep, nothing
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Magic")
 			then
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
@@ -2347,44 +2347,44 @@ monsterScripts = {
 		end,
 	},
 	[206] = {	--  0x0f9427-0x0f9432 Nastidon
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[218] = {	--  0x0f9432-0x0f943d Psychot
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[231] = {	--  0x0f943d-0x0f9448 Mag Roader
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(1, 6, 6)	-- options: 🔴Ice, 🔴Ice 2, 🔴Ice 2
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[243] = {	--  0x0f9448-0x0f9452 Mag Roader
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(0, 5, 5)	-- options: 🔴Fire, 🔴Fire 2, 🔴Fire 2
 		end,
-		counter=||do
+		counter=|:|do
 -- !!! battle script at 0f9448 only has 1 returns, expected 2
 		end,
 	},
 	[119] = {	--  0x0f9452-0x0f9466 Wild Cat
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(179, 254, 254)	-- options: Fire Ball, nothing, nothing
@@ -2393,17 +2393,17 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[146] = {	--  0x0f9466-0x0f9482 Crusher
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if numEnemiesAlive() <= 1
@@ -2414,7 +2414,7 @@ monsterScripts = {
 		end,
 	},
 	[204] = {	--  0x0f9482-0x0f9493 Vindr
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
@@ -2423,11 +2423,11 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[173] = {	--  0x0f9493-0x0f94b0 SoulDancer
-		think=||do
+		act=|:|do
 			throwItem("🔪Dirk", "🔪MithrilKnife")
 			passTurn()
 			throwItem("🔪MithrilKnife", "🔪Guardian")
@@ -2436,7 +2436,7 @@ monsterScripts = {
 			passTurn()
 			throwItem("🔪ThiefKnife", "🔪Assassin")
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
 			then
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
@@ -2444,13 +2444,13 @@ monsterScripts = {
 		end,
 	},
 	[9] = {	--  0x0f94b0-0x0f94c8 Dahling
-		think=||do
+		act=|:|do
 			pickAttack(239, 27, 254)	-- options: Special, 🔵Mute, nothing
 			passTurn()
 			pickAttack(6, 7, 254)	-- options: 🔴Ice 2, 🔴Bolt 2, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -2460,50 +2460,50 @@ monsterScripts = {
 		end,
 	},
 	[51] = {	--  0x0f94c8-0x0f94d3 Nightshade
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 206)	-- options: Battle, Battle, Charm
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[80] = {	--  0x0f94d3-0x0f94ea Still Life
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 168)	-- options: Battle, Battle, Lullaby
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(139)	-- Condemned
 			end--if
 		end,
 	},
 	[116] = {	--  0x0f94ea-0x0f94fa Slatter
-		think=||do
+		act=|:|do
 			pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[181] = {	--  0x0f94fa-0x0f951b Hipocampus
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Magic")
@@ -2517,7 +2517,7 @@ monsterScripts = {
 		end,
 	},
 	[105] = {	--  0x0f951b-0x0f952c Warlock
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				doAttack(14)	-- 🔴Pearl
@@ -2526,22 +2526,22 @@ monsterScripts = {
 			passTurn()
 			pickAttack(239, 239, 14)	-- options: Special, Special, 🔴Pearl
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[112] = {	--  0x0f952c-0x0f953c Displayer
-		think=||do
+		act=|:|do
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 			passTurn()
 			pickAttack(238, 238, 166)	-- options: Battle, Battle, ChokeSmoke
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[154] = {	--  0x0f953c-0x0f9550 Cluck
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 238, 21)	-- options: Battle, Battle, 🔴Quake
@@ -2550,20 +2550,20 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[165] = {	--  0x0f9550-0x0f955b Eland
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[200] = {	--  0x0f955b-0x0f9575 Opinicus
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			doAttack(238)	-- Battle
@@ -2576,8 +2576,8 @@ monsterScripts = {
 			doAttack(238)	-- Battle
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Magic")
@@ -2587,7 +2587,7 @@ monsterScripts = {
 		end,
 	},
 	[109] = {	--  0x0f9575-0x0f9589 Goblin
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(148, 149, 150)	-- options: L.5 Doom, L.4 Flare, L.3 Muddle
@@ -2596,64 +2596,64 @@ monsterScripts = {
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[69] = {	--  0x0f9589-0x0f9598 Lethal Wpn
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(182, 205, 221)	-- options: Diffuser, Launcher, Missile
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[81] = {	--  0x0f9598-0x0f95a7 Boxed Set
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 223, 207)	-- options: Battle, Meteo, Cold Dust
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[166] = {	--  0x0f95a7-0x0f95b6 Enuo
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(141, 142, 239)	-- options: CleanSweep, Aqua Rake, Special
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[87] = {	--  0x0f95b6-0x0f95c5 Figaliz
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(155, 189, 239)	-- options: Dischord, Raid, Special
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[4] = {	--  0x0f95c5-0x0f95d0 Samurai
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[10] = {	--  0x0f95d0-0x0f95e4 Rain Man
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 11, 11)	-- options: Battle, 🔴Bolt 3, 🔴Bolt 3
@@ -2662,19 +2662,19 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 190, 190)	-- options: Battle, Flash Rain, Flash Rain
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[30] = {	--  0x0f95e4-0x0f9601 Suriander
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -2684,22 +2684,22 @@ monsterScripts = {
 		end,
 	},
 	[133] = {	--  0x0f9601-0x0f9607 Allosaurus
-		think=||do
+		act=|:|do
 			pickAttack(239, 254, 165)	-- options: Special, nothing, Virite
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[177] = {	--  0x0f9607-0x0f9624 Parasite
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -2709,15 +2709,15 @@ monsterScripts = {
 		end,
 	},
 	[172] = {	--  0x0f9624-0x0f9641 Pan Dora
-		think=||do
+		act=|:|do
 			pickAttack(146, 211, 254)	-- options: Revenge, Evil Toot, nothing
 			passTurn()
 			pickAttack(146, 187, 254)	-- options: Revenge, Absolute 0, nothing
 			passTurn()
 			pickAttack(211, 187, 254)	-- options: Evil Toot, Absolute 0, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -2727,14 +2727,14 @@ monsterScripts = {
 		end,
 	},
 	[190] = {	--  0x0f9641-0x0f9658 Barb-e
-		think=||do
-			setTarget(68)
+		act=|:|do
+			changeAttackTarget(68)
 			doAttack(35)	-- 🔵Imp
 			passTurn()
 			pickAttack(4, 199, 254)	-- options: 🔴Drain, Love Token, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -2744,18 +2744,18 @@ monsterScripts = {
 		end,
 	},
 	[171] = {	--  0x0f9658-0x0f9668 Critic
-		think=||do
+		act=|:|do
 			pickAttack(238, 140, 239)	-- options: Battle, Roulette, Special
 			passTurn()
 			pickAttack(238, 152, 168)	-- options: Battle, L? Pearl, Lullaby
 			passTurn()
 			pickAttack(238, 238, 139)	-- options: Battle, Battle, Condemned
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[149] = {	--  0x0f9668-0x0f967c Sky Cap
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(239, 181, 221)	-- options: Special, Tek Laser, Missile
@@ -2764,19 +2764,19 @@ monsterScripts = {
 			passTurn()
 			pickAttack(181, 201, 254)	-- options: Tek Laser, R.Polarity, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[157] = {	--  0x0f967c-0x0f9698 PlutoArmor
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(205, 215, 181)	-- options: Launcher, Shrapnel, Tek Laser
 			end--if
 			pickAttack(181, 238, 239)	-- options: Tek Laser, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -2786,7 +2786,7 @@ monsterScripts = {
 		end,
 	},
 	[254] = {	--  0x0f9698-0x0f96ad Io
-		think=||do
+		act=|:|do
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			passTurn()
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
@@ -2795,22 +2795,22 @@ monsterScripts = {
 			passTurn()
 			pickAttack(183, 183, 182)	-- options: WaveCannon, WaveCannon, Diffuser
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[39] = {	--  0x0f96ad-0x0f96bd Tyranosaur
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 19)	-- options: Battle, Battle, 🔴Meteor
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[38] = {	--  0x0f96bd-0x0f96e0 Brachosaur
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 214)	-- options: Battle, Battle, Disaster
 			passTurn()
 			pickAttack(238, 238, 19)	-- options: Battle, Battle, 🔴Meteor
@@ -2824,39 +2824,39 @@ monsterScripts = {
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[59] = {	--  0x0f96e0-0x0f96f0 Reach Frog
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			cmd(22, 22, 22)
 			passTurn()
 			pickAttack(238, 238, 158)	-- options: Battle, Battle, Rippler
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[91] = {	--  0x0f96f0-0x0f96ff Crawler
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(155, 189, 239)	-- options: Dischord, Raid, Special
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[52] = {	--  0x0f96ff-0x0f971b TumbleWeed
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if numEnemiesAlive() <= 1
@@ -2867,55 +2867,55 @@ monsterScripts = {
 		end,
 	},
 	[210] = {	--  0x0f971b-0x0f9726 Mantodea
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(239, 238, 238)	-- options: Special, Battle, Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[153] = {	--  0x0f9726-0x0f9736 Geckorex
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[135] = {	--  0x0f9736-0x0f9743 Sprinter
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 147)	-- options: Battle, Battle, Pearl Wind
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[176] = {	--  0x0f9743-0x0f974e Spek Tor
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[43] = {	--  0x0f974e-0x0f976b Harpy
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 239, 143)	-- options: Battle, Special, Aero
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Magic")
@@ -2925,22 +2925,22 @@ monsterScripts = {
 		end,
 	},
 	[212] = {	--  0x0f976b-0x0f9776 Prussian
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[138] = {	--  0x0f9776-0x0f978f GloomShell
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 173)	-- options: Battle, Battle, Net
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if numEnemiesAlive() <= 1
@@ -2951,15 +2951,15 @@ monsterScripts = {
 		end,
 	},
 	[188] = {	--  0x0f978f-0x0f97ab Phase
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 238, 144)	-- options: Battle, Battle, Blow Fish
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -2969,7 +2969,7 @@ monsterScripts = {
 		end,
 	},
 	[191] = {	--  0x0f97ab-0x0f97bf Parasoul
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(238, 111, 111)	-- options: Battle, El Nino, El Nino
@@ -2978,11 +2978,11 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 190, 190)	-- options: Battle, Flash Rain, Flash Rain
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[226] = {	--  0x0f97bf-0x0f97d3 Chaos Drgn
-		think=||do
+		act=|:|do
 			passTurn()
 			pickAttack(214, 254, 254)	-- options: Disaster, nothing, nothing
 			passTurn()
@@ -2996,22 +2996,22 @@ monsterScripts = {
 			passTurn()
 			passTurn()
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[233] = {	--  0x0f97d3-0x0f97e3 Sea Flower
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[236] = {	--  0x0f97e3-0x0f9805 Aquila
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
@@ -3020,8 +3020,8 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -3031,7 +3031,7 @@ monsterScripts = {
 		end,
 	},
 	[241] = {	--  0x0f9805-0x0f9826 Necromancr
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(13, 18, 15)	-- options: 🔴Doom, 🔴X-Zone, 🔴Flare
@@ -3040,7 +3040,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Fight")
 			then
 			end--if
@@ -3051,7 +3051,7 @@ monsterScripts = {
 		end,
 	},
 	[247] = {	--  0x0f9826-0x0f983e Trixter
-		think=||do
+		act=|:|do
 			if targetHasStatus{target=56, status=23}
 			then
 				pickAttack(0, 5, 9)	-- options: 🔴Fire, 🔴Fire 2, 🔴Fire 3
@@ -3062,30 +3062,30 @@ monsterScripts = {
 			end--if
 			pickAttack(5, 254, 254)	-- options: 🔴Fire 2, nothing, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[36] = {	--  0x0f983e-0x0f9860 White Drgn
-		think=||do
+		act=|:|do
 			pickAttack(14, 14, 254)	-- options: 🔴Pearl, 🔴Pearl, nothing
 			pickAttack(14, 14, 254)	-- options: 🔴Pearl, 🔴Pearl, nothing
 			pickAttack(14, 254, 254)	-- options: 🔴Pearl, nothing, nothing
 			passTurn()
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
 			if wasTargetedWithAction("Magic")
 			then
-				setTarget(67)
+				changeAttackTarget(67)
 				pickAttack(44, 44, 254)	-- options: 🔵Dispel, 🔵Dispel, nothing
 			end--if
 		end,
 	},
 	[147] = {	--  0x0f9860-0x0f9875 Uroburos
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(8, 8, 238)	-- options: 🔴Bio, 🔴Bio, Battle
@@ -3094,33 +3094,33 @@ monsterScripts = {
 			passTurn()
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[103] = {	--  0x0f9875-0x0f9893 Covert
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 101)	-- options: Battle, Battle, Wind Slash
 			passTurn()
 			pickAttack(81, 82, 83)	-- options: Fire Skean, Water Edge, Bolt Edge
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Throw")
 			then
 				throwItem("𖣘Shuriken", "𖣘Ninja Star")
 			end--if
 			if wasTargetedWithAction("Fight")
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			end--if
 		end,
 	},
 	[125] = {	--  0x0f9893-0x0f98a6 Wart Puck
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -3130,10 +3130,10 @@ monsterScripts = {
 		end,
 	},
 	[250] = {	--  0x0f98a6-0x0f98b1 Woolly
-		think=||do
+		act=|:|do
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Fight")
 			then
 				doAttack(238)	-- Battle
@@ -3141,11 +3141,11 @@ monsterScripts = {
 		end,
 	},
 	[220] = {	--  0x0f98b1-0x0f98d3 Karkass
-		think=||do
+		act=|:|do
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -3163,10 +3163,10 @@ monsterScripts = {
 		end,
 	},
 	[240] = {	--  0x0f98d3-0x0f98e1 Tap Dancer
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Throw")
 			then
 				throwItem("🗡️Enhancer", "🗡️Crystal")
@@ -3174,12 +3174,12 @@ monsterScripts = {
 		end,
 	},
 	[104] = {	--  0x0f98e1-0x0f9900 Ogor
-		think=||do
+		act=|:|do
 			pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Magic")
 			then
 				pickAttack(8, 254, 254)	-- options: 🔴Bio, nothing, nothing
@@ -3191,48 +3191,48 @@ monsterScripts = {
 		end,
 	},
 	[85] = {	--  0x0f9900-0x0f9950 Magic Urn
-		think=||do
+		act=|:|do
 			if targetHasStatus{target=67, status=7}
 			then
 				pickAttack(48, 48, 49)	-- options: ⚪Life, ⚪Life, ⚪Life 2
-				setTarget(self)
+				changeAttackTarget(self)
 				pickAttack(194, 254, 254)	-- options: Escape, nothing, nothing
 			end--if
 			if targetHasStatus{target=67, status=6}
 			then
 				useItem("Soft", "Soft")
-				setTarget(self)
+				changeAttackTarget(self)
 				pickAttack(194, 254, 254)	-- options: Escape, nothing, nothing
 			end--if
-			setTarget(68)
+			changeAttackTarget(68)
 			useItem("Remedy", "Tincture")
-			setTarget(self)
+			changeAttackTarget(self)
 			pickAttack(194, 254, 254)	-- options: Escape, nothing, nothing
 			passTurn()
-			setTarget(68)
+			changeAttackTarget(68)
 			useItem("Potion", "Elixir")
-			setTarget(self)
+			changeAttackTarget(self)
 			pickAttack(194, 254, 254)	-- options: Escape, nothing, nothing
 			passTurn()
-			setTarget(68)
+			changeAttackTarget(68)
 			useItem("Tincture", "Ether")
-			setTarget(self)
+			changeAttackTarget(self)
 			pickAttack(194, 254, 254)	-- options: Escape, nothing, nothing
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				pickAttack(194, 254, 254)	-- options: Escape, nothing, nothing
 			end--if
 		end,
 	},
 	[306] = {	--  0x0f9950-0x0f9963 L.10 Magic
-		think=||do
+		act=|:|do
 			pickAttack(0, 1, 2)	-- options: 🔴Fire, 🔴Ice, 🔴Bolt
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -3242,13 +3242,13 @@ monsterScripts = {
 		end,
 	},
 	[304] = {	--  0x0f9963-0x0f997b L.20 Magic
-		think=||do
+		act=|:|do
 			pickAttack(16, 17, 12)	-- options: 🔴Demi, 🔴Quartr, 🔴Break
 			passTurn()
 			pickAttack(16, 17, 18)	-- options: 🔴Demi, 🔴Quartr, 🔴X-Zone
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -3258,11 +3258,11 @@ monsterScripts = {
 		end,
 	},
 	[293] = {	--  0x0f997b-0x0f998e L.30 Magic
-		think=||do
+		act=|:|do
 			pickAttack(5, 6, 7)	-- options: 🔴Fire 2, 🔴Ice 2, 🔴Bolt 2
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -3272,11 +3272,11 @@ monsterScripts = {
 		end,
 	},
 	[299] = {	--  0x0f998e-0x0f99a1 L.40 Magic
-		think=||do
+		act=|:|do
 			pickAttack(4, 12, 38)	-- options: 🔴Drain, 🔴Break, 🔵Vanish
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -3286,14 +3286,14 @@ monsterScripts = {
 		end,
 	},
 	[307] = {	--  0x0f99a1-0x0f99bb L.50 Magic
-		think=||do
+		act=|:|do
 			pickAttack(3, 8, 13)	-- options: 🔴Poison, 🔴Bio, 🔴Doom
 			passTurn()
-			setTarget(56)
+			changeAttackTarget(56)
 			pickAttack(51, 44, 44)	-- options: ⚪Remedy, 🔵Dispel, 🔵Dispel
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -3303,11 +3303,11 @@ monsterScripts = {
 		end,
 	},
 	[313] = {	--  0x0f99bb-0x0f99ce L.60 Magic
-		think=||do
+		act=|:|do
 			pickAttack(21, 22, 14)	-- options: 🔴Quake, 🔴W Wind, 🔴Pearl
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -3317,11 +3317,11 @@ monsterScripts = {
 		end,
 	},
 	[323] = {	--  0x0f99ce-0x0f99e1 L.70 Magic
-		think=||do
+		act=|:|do
 			pickAttack(9, 10, 11)	-- options: 🔴Fire 3, 🔴Ice 3, 🔴Bolt 3
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -3331,7 +3331,7 @@ monsterScripts = {
 		end,
 	},
 	[355] = {	--  0x0f99e1-0x0f9a17 L.80 Magic
-		think=||do
+		act=|:|do
 			if targetHasStatus{target=67, status=23}
 			then
 				pickAttack(46, 51, 31)	-- options: ⚪Cure 2, ⚪Remedy, 🔵Haste
@@ -3342,8 +3342,8 @@ monsterScripts = {
 			end--if
 			pickAttack(8, 8, 3)	-- options: 🔴Bio, 🔴Bio, 🔴Poison
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -3359,21 +3359,21 @@ monsterScripts = {
 		end,
 	},
 	[356] = {	--  0x0f9a17-0x0f9a44 L.90 Magic
-		think=||do
+		act=|:|do
 			pickAttack(19, 23, 15)	-- options: 🔴Meteor, 🔴Merton, 🔴Flare
 			passTurn()
 			pickAttack(19, 23, 15)	-- options: 🔴Meteor, 🔴Merton, 🔴Flare
 			passTurn()
 			pickAttack(19, 23, 15)	-- options: 🔴Meteor, 🔴Merton, 🔴Flare
 			passTurn()
-			setTarget(71)
+			changeAttackTarget("nothing")
 			doAttack(44)	-- 🔵Dispel
 			pickAttack(15, 15, 254)	-- options: 🔴Flare, 🔴Flare, nothing
 			pickAttack(15, 15, 254)	-- options: 🔴Flare, 🔴Flare, nothing
 			pickAttack(15, 15, 254)	-- options: 🔴Flare, 🔴Flare, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -3383,7 +3383,7 @@ monsterScripts = {
 		end,
 	},
 	[358] = {	--  0x0f9a44-0x0f9a87 MagiMaster
-		think=||do
+		act=|:|do
 			if targetHasStatus{target=56, status=23}
 			then
 				pickAttack(9, 10, 11)	-- options: 🔴Fire 3, 🔴Ice 3, 🔴Bolt 3
@@ -3403,45 +3403,45 @@ monsterScripts = {
 			pickAttack(13, 27, 8)	-- options: 🔴Doom, 🔵Mute, 🔴Bio
 			pickAttack(13, 27, 8)	-- options: 🔴Doom, 🔵Mute, 🔴Bio
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(20)	-- 🔴Ultima
 			end--if
 			if wasTargeted()
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(193)	-- WallChange
 			end--if
 		end,
 	},
 	[253] = {	--  0x0f9a87-0x0f9a8d IronHitman
-		think=||do
+		act=|:|do
 			pickAttack(239, 155, 238)	-- options: Special, Dischord, Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[237] = {	--  0x0f9a8d-0x0f9aa0 Junk
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				doAttack(162)	-- Exploder
 			end--if
 			pickAttack(157, 162, 254)	-- options: Pep Up, Exploder, nothing
 			passTurn()
-			setTarget(self)
+			changeAttackTarget(self)
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[234] = {	--  0x0f9aa0-0x0f9ab0 Fortis
-		think=||do
+		act=|:|do
 			pickAttack(115, 179, 221)	-- options: Snowball, Fire Ball, Missile
 		end,
-		counter=||do
+		counter=|:|do
 			if wasHitByElement(4)
 			and wasTargeted()
 			then
@@ -3451,11 +3451,11 @@ monsterScripts = {
 		end,
 	},
 	[217] = {	--  0x0f9ab0-0x0f9ac3 Dueller
-		think=||do
+		act=|:|do
 			pickAttack(148, 149, 239)	-- options: L.5 Doom, L.4 Flare, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
@@ -3465,7 +3465,7 @@ monsterScripts = {
 		end,
 	},
 	[246] = {	--  0x0f9ac3-0x0f9ada Innoc
-		think=||do
+		act=|:|do
 			doAttack(239)	-- Special
 			passTurn()
 			pickAttack(207, 112, 254)	-- options: Cold Dust, Plasma, nothing
@@ -3476,11 +3476,11 @@ monsterScripts = {
 			passTurn()
 			pickAttack(207, 112, 152)	-- options: Cold Dust, Plasma, L? Pearl
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[252] = {	--  0x0f9ada-0x0f9b0a Sky Base
-		think=||do
+		act=|:|do
 			doAttack(148)	-- L.5 Doom
 			passTurn()
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
@@ -3489,8 +3489,8 @@ monsterScripts = {
 			passTurn()
 			pickAttack(13, 254, 254)	-- options: 🔴Doom, nothing, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -3506,7 +3506,7 @@ monsterScripts = {
 		end,
 	},
 	[274] = {	--  0x0f9b0a-0x0f9c2c Guardian
-		think=||do
+		act=|:|do
 			if battleFlagGet(289)
 			then
 				dialog("Included battle program!F")	-- 130
@@ -3533,7 +3533,7 @@ monsterScripts = {
 				useItem("Tonic", "Potion")
 				useItem("Tonic", "Potion")
 				useItem("Tonic", "Potion")
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(191)	-- TekBarrier
 				battleFlagClear(290)
 				battleFlagClear(0)
@@ -3569,34 +3569,34 @@ monsterScripts = {
 				anim(12, 1, 0)
 				anim(12, 1, 0)
 				anim(12, 1, 0)
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(198)	-- Flare Star
 				battleFlagClear(292)
 				battleFlagClear(0)
 			end--if
 			if battleFlagGet(0)
-			and var[3] > 3
+			and battleVarGet(3) >= 3
 			then
 				battleVarSet(3, 0)
 				battleVarSet(36, 0)
 				battleFlagSet(292)
 			end--if
 			if battleFlagGet(0)
-			and var[3] > 2
+			and battleVarGet(3) >= 2
 			then
 				battleVarInc(3, 1)
 				battleVarSet(36, 0)
 				battleFlagSet(291)
 			end--if
 			if battleFlagGet(0)
-			and var[3] > 1
+			and battleVarGet(3) >= 1
 			then
 				battleVarInc(3, 1)
 				battleVarSet(36, 0)
 				battleFlagSet(290)
 			end--if
 			if battleFlagGet(0)
-			and var[3] > 0
+			and battleVarGet(3) >= 0
 			then
 				battleVarInc(3, 1)
 				battleVarSet(36, 0)
@@ -3608,8 +3608,8 @@ monsterScripts = {
 			pickAttack(180, 221, 181)	-- options: Atomic Ray, Missile, Tek Laser
 			battleFlagSet(0)
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -3620,11 +3620,11 @@ monsterScripts = {
 		end,
 	},
 	[261] = {	--  0x0f9c2c-0x0f9c48 Prometheus
-		think=||do
+		act=|:|do
 			pickAttack(239, 215, 254)	-- options: Special, Shrapnel, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -3638,7 +3638,7 @@ monsterScripts = {
 		end,
 	},
 	[161] = {	--  0x0f9c48-0x0f9c64 Scullion
-		think=||do
+		act=|:|do
 			doAttack(239)	-- Special
 			passTurn()
 			pickAttack(183, 212, 205)	-- options: WaveCannon, Grav Bomb, Launcher
@@ -3649,23 +3649,23 @@ monsterScripts = {
 			passTurn()
 			pickAttack(239, 183, 205)	-- options: Special, WaveCannon, Launcher
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				doAttack(180)	-- Atomic Ray
 			end--if
 		end,
 	},
 	[251] = {	--  0x0f9c64-0x0f9c81 Veteran
-		think=||do
+		act=|:|do
 			pickAttack(238, 139, 139)	-- options: Battle, Condemned, Condemned
 			passTurn()
 			pickAttack(238, 139, 238)	-- options: Battle, Condemned, Battle
 			passTurn()
 			pickAttack(238, 226, 226)	-- options: Battle, Dread, Dread
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Magic")
@@ -3675,7 +3675,7 @@ monsterScripts = {
 		end,
 	},
 	[249] = {	--  0x0f9c81-0x0f9cb0 Didalos
-		think=||do
+		act=|:|do
 			if not battleFlagGet(288)
 			and targetHasStatus{target=67, status=23}
 			then
@@ -3689,8 +3689,8 @@ monsterScripts = {
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			battleFlagClear(288)
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -3700,18 +3700,18 @@ monsterScripts = {
 		end,
 	},
 	[86] = {	--  0x0f9cb0-0x0f9cbf Mover
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(145, 144, 144)	-- options: Big Guard, Blow Fish, Blow Fish
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[7] = {	--  0x0f9cbf-0x0f9ce9 Retainer
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
@@ -3724,15 +3724,15 @@ monsterScripts = {
 			pickAttack(101, 238, 254)	-- options: Wind Slash, Battle, nothing
 			pickAttack(101, 238, 254)	-- options: Wind Slash, Battle, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				doAttack(239)	-- Special
 			end--if
 		end,
 	},
 	[13] = {	--  0x0f9ce9-0x0f9d0d Dark Force
-		think=||do
+		act=|:|do
 			pickAttack(139, 140, 142)	-- options: Condemned, Roulette, Aqua Rake
 			passTurn()
 			pickAttack(146, 147, 148)	-- options: Revenge, Pearl Wind, L.5 Doom
@@ -3747,11 +3747,11 @@ monsterScripts = {
 			passTurn()
 			pickAttack(158, 159, 160)	-- options: Rippler, Stone, Quasar
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[22] = {	--  0x0f9d0d-0x0f9d27 Steroidite
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(185, 186, 207)	-- options: Giga Volt, Blizzard, Cold Dust
@@ -3762,11 +3762,11 @@ monsterScripts = {
 			passTurn()
 			pickAttack(197, 254, 254)	-- options: N. Cross, nothing, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[189] = {	--  0x0f9d27-0x0f9d5e Outsider
-		think=||do
+		act=|:|do
 			throwItem("🔪Imperial", "🔱Ashura")
 			passTurn()
 			throwItem("🔪Kodachi", "🔱Kotetsu")
@@ -3777,11 +3777,11 @@ monsterScripts = {
 			passTurn()
 			throwItem("🔪Striker", "🔱Murasame")
 			passTurn()
-			setTarget(self)
+			changeAttackTarget(self)
 			pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -3795,7 +3795,7 @@ monsterScripts = {
 		end,
 	},
 	[193] = {	--  0x0f9d5e-0x0f9d82 Hemophyte
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				pickAttack(227, 227, 254)	-- options: Shock Wave, Shock Wave, nothing
@@ -3804,16 +3804,16 @@ monsterScripts = {
 			end--if
 			pickAttack(238, 238, 166)	-- options: Battle, Battle, ChokeSmoke
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
-			and thisEnemyIsDead()
+			and isDead(self)
 			then
 			end--if
 			pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 		end,
 	},
 	[106] = {	--  0x0f9d82-0x0f9dc5 Madam
-		think=||do
+		act=|:|do
 			if targetHasStatus{target=56, status=23}
 			then
 				doAttack(47)	-- ⚪Cure 3
@@ -3832,37 +3832,37 @@ monsterScripts = {
 			pickAttack(52, 51, 31)	-- options: ⚪Regen, ⚪Remedy, 🔵Haste
 			pickAttack(9, 10, 11)	-- options: 🔴Fire 3, 🔴Ice 3, 🔴Bolt 3
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(46, 254, 254)	-- options: ⚪Cure 2, nothing, nothing
 				pickAttack(19, 254, 254)	-- options: 🔴Meteor, nothing, nothing
 			end--if
 		end,
 	},
 	[128] = {	--  0x0f9dc5-0x0f9dcd Vectaur
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 179, 239)	-- options: Battle, Fire Ball, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[183] = {	--  0x0f9dcd-0x0f9de6 Evil Oscar
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
 				doAttack(156)	-- Sour Mouth
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Magic")
@@ -3872,18 +3872,18 @@ monsterScripts = {
 		end,
 	},
 	[155] = {	--  0x0f9de6-0x0f9df6 Land Worm
-		think=||do
+		act=|:|do
 			pickAttack(188, 188, 232)	-- options: Magnitude8, Magnitude8, Lode Stone
 			passTurn()
 			pickAttack(188, 188, 232)	-- options: Magnitude8, Magnitude8, Lode Stone
 			passTurn()
 			pickAttack(188, 239, 232)	-- options: Magnitude8, Special, Lode Stone
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[228] = {	--  0x0f9df6-0x0f9e18 Vectagoyle
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(185, 186, 228)	-- options: Giga Volt, Blizzard, Blaze
@@ -3892,8 +3892,8 @@ monsterScripts = {
 			passTurn()
 			pickAttack(142, 185, 228)	-- options: Aqua Rake, Giga Volt, Blaze
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -3903,7 +3903,7 @@ monsterScripts = {
 		end,
 	},
 	[132] = {	--  0x0f9e18-0x0f9e36 Brontaur
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(235, 235, 254)	-- options: Lifeshaver, Lifeshaver, nothing
@@ -3915,25 +3915,25 @@ monsterScripts = {
 			passTurn()
 			pickAttack(180, 235, 239)	-- options: Atomic Ray, Lifeshaver, Special
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[224] = {	--  0x0f9e36-0x0f9e4b GtBehemoth
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
 			pickAttack(238, 238, 19)	-- options: Battle, Battle, 🔴Meteor
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			end--if
 		end,
 	},
 	[37] = {	--  0x0f9e4b-0x0f9e7a Doom Drgn
-		think=||do
+		act=|:|do
 			pickAttack(204, 238, 238)	-- options: S. Cross, Battle, Battle
 			passTurn()
 			pickAttack(204, 238, 238)	-- options: S. Cross, Battle, Battle
@@ -3943,45 +3943,45 @@ monsterScripts = {
 			pickAttack(204, 238, 238)	-- options: S. Cross, Battle, Battle
 			passTurn()
 			pickAttack(197, 198, 238)	-- options: N. Cross, Flare Star, Battle
-			setTarget(self)
+			changeAttackTarget(self)
 			pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 			end--if
 			if wasTargeted()
 			then
-				setTarget(67)
+				changeAttackTarget(67)
 				pickAttack(192, 254, 254)	-- options: Fallen One, nothing, nothing
 			end--if
 		end,
 	},
 	[187] = {	--  0x0f9e7a-0x0f9ea8 Allo Ver
-		think=||do
-			if monsterTimer() < 60
+		act=|:|do
+			if monsterTimer(self) > 120
 			then
-				setTarget(67)
+				changeAttackTarget(67)
 				doAttack(180)	-- Atomic Ray
-				setTarget(67)
+				changeAttackTarget(67)
 				doAttack(180)	-- Atomic Ray
-				setTarget(67)
+				changeAttackTarget(67)
 				doAttack(180)	-- Atomic Ray
-				setTarget(67)
+				changeAttackTarget(67)
 				doAttack(180)	-- Atomic Ray
-				setTarget(67)
+				changeAttackTarget(67)
 				doAttack(180)	-- Atomic Ray
-				setTarget(67)
+				changeAttackTarget(67)
 				doAttack(180)	-- Atomic Ray
-				setTarget(67)
+				changeAttackTarget(67)
 				doAttack(180)	-- Atomic Ray
-				setTarget(67)
+				changeAttackTarget(67)
 				doAttack(180)	-- Atomic Ray
-				misc(0, 0)
+				resetMonsterTimer(self)
 			end--if
 			pickAttack(13, 139, 254)	-- options: 🔴Doom, Condemned, nothing
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
 			then
 				pickAttack(254, 254, 13)	-- options: nothing, nothing, 🔴Doom
@@ -3989,12 +3989,12 @@ monsterScripts = {
 		end,
 	},
 	[127] = {	--  0x0f9ea8-0x0f9f11 SrBehemoth
-		think=||do
+		act=|:|do
 			if targetHasStatus{target=72, status=15}
 			and targetDoesntHaveStatus{target=72, status=7}
 			then
 				dialog("4 attacks!!")	-- 138
-				setTarget(72)
+				changeAttackTarget(72)
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
@@ -4004,7 +4004,7 @@ monsterScripts = {
 			and targetDoesntHaveStatus{target=73, status=7}
 			then
 				dialog("4 attacks!!")	-- 138
-				setTarget(73)
+				changeAttackTarget(73)
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
@@ -4014,7 +4014,7 @@ monsterScripts = {
 			and targetDoesntHaveStatus{target=74, status=7}
 			then
 				dialog("4 attacks!!")	-- 138
-				setTarget(74)
+				changeAttackTarget(74)
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
@@ -4024,7 +4024,7 @@ monsterScripts = {
 			and targetDoesntHaveStatus{target=75, status=7}
 			then
 				dialog("4 attacks!!")	-- 138
-				setTarget(75)
+				changeAttackTarget(75)
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
@@ -4036,8 +4036,8 @@ monsterScripts = {
 			passTurn()
 			pickAttack(254, 223, 239)	-- options: nothing, Meteo, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=11}
 			end--if
@@ -4048,9 +4048,9 @@ monsterScripts = {
 		end,
 	},
 	[255] = {	--  0x0f9f11-0x0f9fef Pugs
-		think=||do
+		act=|:|do
 			if battlePlaceAvailable(3)
-			and var[36] > 8
+			and battleVarGet(36) >= 8
 			then
 				doAttack(239)	-- Special
 				battleVarSet(36, 0)
@@ -4065,7 +4065,7 @@ monsterScripts = {
 				battleVarInc(36, 1)
 			end--if
 			if battlePlaceAvailable(7)
-			and var[36] > 8
+			and battleVarGet(36) >= 8
 			then
 				doAttack(239)	-- Special
 				battleVarSet(36, 0)
@@ -4080,7 +4080,7 @@ monsterScripts = {
 				battleVarInc(36, 1)
 			end--if
 			if battlePlaceAvailable(15)
-			and var[36] > 8
+			and battleVarGet(36) >= 8
 			then
 				doAttack(239)	-- Special
 				battleVarSet(36, 0)
@@ -4095,8 +4095,8 @@ monsterScripts = {
 				battleVarInc(36, 1)
 			end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target=self, anim=11}
 			end--if
@@ -4105,8 +4105,8 @@ monsterScripts = {
 			then
 				battleVarInc(0, 1)
 			end--if
-			if var[36] > 2
-			and var[0] > 3
+			if battleVarGet(36) >= 2
+			and battleVarGet(0) >= 3
 			then
 				battleVarSet(0, 0)
 				anim(3, 4, 0)
@@ -4117,8 +4117,8 @@ monsterScripts = {
 			then
 				battleVarInc(1, 1)
 			end--if
-			if var[36] > 2
-			and var[1] > 3
+			if battleVarGet(36) >= 2
+			and battleVarGet(1) >= 3
 			then
 				battleVarSet(1, 0)
 				anim(3, 8, 0)
@@ -4129,8 +4129,8 @@ monsterScripts = {
 			then
 				battleVarInc(2, 1)
 			end--if
-			if var[36] > 2
-			and var[2] > 3
+			if battleVarGet(36) >= 2
+			and battleVarGet(2) >= 3
 			then
 				battleVarSet(2, 0)
 				anim(3, 16, 0)
@@ -4138,48 +4138,48 @@ monsterScripts = {
 			end--if
 			if wasTargetedWithAction("Magic")
 			then
-				setTarget(69)
+				changeAttackTarget(69)
 				doAttack(14)	-- 🔴Pearl
 			end--if
 		end,
 	},
 	[256] = {	--  0x0f9fef-0x0fa032 Whelk
-		think=||do
+		act=|:|do
 			if not battleFlagGet(24)
 			then
 				battleFlagToggle(24)
 				doBattleEvent(5)
 				doAttack(5)	-- 🔴Fire 2
 			end--if
-			if monsterTimer() < 10
+			if monsterTimer(self) > 20
 			and enemyIsDead(1)
 			then
 				dialog("Gruuu……F")	-- 5
 				show{target=1, anim=9}
-				misc(0, 0)
+				resetMonsterTimer(self)
 			end--if
-			if monsterTimer() < 10
+			if monsterTimer(self) > 20
 			and enemyIsAlive(1)
 			then
 				dialog("Gruuu……F")	-- 5
 				hideAndDisableTargeting{target=1, anim=8}
-				misc(0, 0)
+				resetMonsterTimer(self)
 			end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(184)	-- Mega Volt
 			end--if
 		end,
 	},
 	[257] = {	--  0x0fa032-0x0fa05f Presenter
-		think=||do
+		act=|:|do
 			if battleFlagGet(0)
 			then
 				pickAttack(254, 188, 188)	-- options: nothing, Magnitude8, Magnitude8
@@ -4188,9 +4188,9 @@ monsterScripts = {
 			passTurn()
 			pickAttack(254, 184, 144)	-- options: nothing, Mega Volt, Blow Fish
 		end,
-		counter=||do
+		counter=|:|do
 			if not battleFlagGet(24)
-			and thisEnemyIsDead()
+			and isDead(self)
 			then
 				battleFlagSet(24)
 				hideAndDisableTargeting{target="all enemies", anim=12}
@@ -4202,7 +4202,7 @@ monsterScripts = {
 		end,
 	},
 	[259] = {	--  0x0fa05f-0x0fa0e0 Vargas
-		think=||do
+		act=|:|do
 			if battleFlagGet(0)
 			and not battleFlagGet(4)
 			and targetDoesntHaveStatus{target=5, status=8}
@@ -4218,9 +4218,9 @@ monsterScripts = {
 				battleFlagSet(2)
 				dialog("Come on, CF!FBThere's no going back!F")	-- 67
 			end--if
-			if monsterTimer() < 50
+			if monsterTimer(self) > 100
 			then
-				misc(0, 0)
+				resetMonsterTimer(self)
 				dialog("Come on.F What's the matter?F")	-- 10
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
@@ -4231,8 +4231,8 @@ monsterScripts = {
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -4263,7 +4263,7 @@ monsterScripts = {
 		end,
 	},
 	[260] = {	--  0x0fa0e0-0x0fa119 TunnelArmr
-		think=||do
+		act=|:|do
 			if not battleFlagGet(0)
 			then
 				doBattleEvent(16)
@@ -4272,18 +4272,18 @@ monsterScripts = {
 			end--if
 			if self.hp < 384
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 0, 238)	-- options: Battle, 🔴Fire, Battle
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(181, 239, 2)	-- options: Tek Laser, Special, 🔴Bolt
 			end--if
 			pickAttack(238, 2, 0)	-- options: Battle, 🔴Bolt, 🔴Fire
 			passTurn()
 			pickAttack(3, 239, 0)	-- options: 🔴Poison, Special, 🔴Fire
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -4294,29 +4294,29 @@ monsterScripts = {
 		end,
 	},
 	[262] = {	--  0x0fa119-0x0fa15d GhostTrain
-		think=||do
+		act=|:|do
 			if not battleFlagGet(0)
 			then
 				battleFlagToggle(0)
 				pickAttack(238, 239, 211)	-- options: Battle, Special, Evil Toot
 			end--if
-			if var[3] > 2
+			if battleVarGet(3) >= 2
 			and numPartyAlive() >= 2
 			then
 				battleVarSet(3, 0)
 				doAttack(211)	-- Evil Toot
 			end--if
-			if monsterTimer() < 15
+			if monsterTimer(self) > 30
 			then
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(169, 169, 233)	-- options: Acid Rain, Acid Rain, Scar Beam
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			battleVarInc(3, 1)
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -4327,11 +4327,11 @@ monsterScripts = {
 		end,
 	},
 	[263] = {	--  0x0fa15d-0x0fa1f2 Dadaluma
-		think=||do
+		act=|:|do
 			if targetDoesntHaveStatus{target=54, status=11}
-			and monsterTimer() < 30
+			and monsterTimer(self) > 60
 			then
-				misc(0, 0)
+				resetMonsterTimer(self)
 			end--if
 			if enemyIsDead(5)
 			then
@@ -4341,38 +4341,38 @@ monsterScripts = {
 			if not battleFlagGet(0)
 			and self.hp < 1920
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				useItem("Potion", "Tonic")
 				useItem("Potion", "Tonic")
 				useItem("Potion", "Tonic")
 				doAttack(28)	-- 🔵Safe
 				battleFlagSet(0)
 			end--if
-			if var[3] > 4
+			if battleVarGet(3) >= 4
 			then
-				setTarget(68)
+				changeAttackTarget(68)
 				throwItem("🔪Dirk", "🔪MithrilKnife")
-				setTarget(68)
+				changeAttackTarget(68)
 				throwItem("🔪Dirk", "🔪MithrilKnife")
 				battleVarSet(3, 0)
 			end--if
-			if var[2] > 2
+			if battleVarGet(2) >= 2
 			and targetDoesntHaveStatus{target=54, status=18}
 			then
-				setTarget(67)
+				changeAttackTarget(67)
 				throwItem("🔪Dirk", "🔪MithrilKnife")
 				passTurn()
-				setTarget(68)
+				changeAttackTarget(68)
 				cmd(22, 22, 22)
 				battleVarSet(2, 0)
 			end--if
-			setTarget(71)
+			changeAttackTarget("nothing")
 			pickAttack(238, 238, 227)	-- options: Battle, Battle, Shock Wave
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -4384,7 +4384,7 @@ monsterScripts = {
 			if wasTargetedWithAction("Magic")
 			then
 				battleVarInc(2, 1)
-				setTarget(68)
+				changeAttackTarget(68)
 			end--if
 			if wasTargetedWithAction("Steal")
 			then
@@ -4393,38 +4393,38 @@ monsterScripts = {
 		end,
 	},
 	[264] = {	--  0x0fa1f2-0x0fa261 Shiva
-		think=||do
-			if var[3] > 5
+		act=|:|do
+			if battleVarGet(3) >= 5
 			then
 				battleVarSet(3, 0)
 				hideButDontEndBattle{target=1, anim=10}
 				show{target=0, anim=10}
 				hideAndDisableTargeting{target=1, anim=0}
 			end--if
-			if var[36] > 3
+			if battleVarGet(36) >= 3
 			then
 				battleVarSet(36, 0)
 				hideButDontEndBattle{target=1, anim=10}
 				show{target=7, anim=10}
-				setTarget(68)
+				changeAttackTarget(68)
 				doAttack(36)	-- 🔵Rflect
 				hideButDontEndBattle{target=7, anim=10}
 				show{target=1, anim=10}
 				hideAndDisableTargeting{target=7, anim=0}
 			end--if
-			setTarget(71)
+			changeAttackTarget("nothing")
 			pickAttack(1, 1, 6)	-- options: 🔴Ice, 🔴Ice, 🔴Ice 2
 			passTurn()
 			pickAttack(1, 6, 186)	-- options: 🔴Ice, 🔴Ice 2, Blizzard
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				dialog("Who're you…?F")	-- 27
 				showAndSetHPToMax{target=2, anim=0}
 				dialog("I sensed a kindred spirit…F")	-- 28
 				dialog("You have Ramuh's power…?FBWait!FBWe're…FBEspers…F")	-- 29
-				misc(2, 0)
+				endBattle()
 			end--if
 			if wasTargetedWithAction("Magic")
 			then
@@ -4440,20 +4440,20 @@ monsterScripts = {
 		end,
 	},
 	[265] = {	--  0x0fa261-0x0fa2d1 Ifrit
-		think=||do
-			if var[3] > 5
+		act=|:|do
+			if battleVarGet(3) >= 5
 			then
 				battleVarSet(3, 0)
 				hideButDontEndBattle{target=0, anim=10}
 				show{target=1, anim=10}
 				hideAndDisableTargeting{target=0, anim=0}
 			end--if
-			if var[36] > 3
+			if battleVarGet(36) >= 3
 			then
 				battleVarSet(36, 0)
 				hideButDontEndBattle{target=0, anim=10}
 				show{target=3, anim=10}
-				setTarget(68)
+				changeAttackTarget(68)
 				doAttack(9)	-- 🔴Fire 3
 				hideButDontEndBattle{target=3, anim=10}
 				show{target=0, anim=10}
@@ -4464,14 +4464,14 @@ monsterScripts = {
 			pickAttack(238, 228, 5)	-- options: Battle, Blaze, 🔴Fire 2
 			battleVarInc(2, 1)
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				dialog("I sensed a kindred spirit…F")	-- 28
 				showAndSetHPToMax{target=2, anim=0}
 				dialog("Who're you…?F")	-- 27
 				dialog("You have Ramuh's power…?FBWait!FBWe're…FBEspers…F")	-- 29
-				misc(2, 0)
+				endBattle()
 			end--if
 			if wasTargetedWithAction("Magic")
 			then
@@ -4487,70 +4487,70 @@ monsterScripts = {
 		end,
 	},
 	[266] = {	--  0x0fa2d1-0x0fa3d3 Number 024
-		think=||do
-			if monsterTimer() < 30
+		act=|:|do
+			if monsterTimer(self) > 60
 			then
-				misc(0, 0)
+				resetMonsterTimer(self)
 				doAttack(193)	-- WallChange
 				battleVarInc(3, 1)
 			end--if
-			if var[3] > 3
+			if battleVarGet(3) >= 3
 			then
 				dialog("System error!F")	-- 0
-				setTarget(self)
+				changeAttackTarget(self)
 				pickAttack(102, 124, 24)	-- options: Sun Bath, Ice Rabbit, 🔵Scan
 				passTurn()
-				setTarget(self)
+				changeAttackTarget(self)
 				pickAttack(102, 124, 24)	-- options: Sun Bath, Ice Rabbit, 🔵Scan
 				passTurn()
-				setTarget(self)
+				changeAttackTarget(self)
 				pickAttack(102, 124, 24)	-- options: Sun Bath, Ice Rabbit, 🔵Scan
 				battleVarSet(3, 0)
 			end--if
 			if wasHitWithElement(54, 1)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(1, 1, 6)	-- options: 🔴Ice, 🔴Ice, 🔴Ice 2
 			end--if
 			if wasHitWithElement(54, 2)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(0, 5, 179)	-- options: 🔴Fire, 🔴Fire 2, Fire Ball
 			end--if
 			if wasHitWithElement(54, 4)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(142, 169, 169)	-- options: Aqua Rake, Acid Rain, Acid Rain
 			end--if
 			if wasHitWithElement(54, 8)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(45, 45, 46)	-- options: ⚪Cure, ⚪Cure, ⚪Cure 2
 			end--if
 			if wasHitWithElement(54, 16)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(188, 188, 114)	-- options: Magnitude8, Magnitude8, Cave In
 			end--if
 			if wasHitWithElement(54, 32)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 238, 201)	-- options: Battle, Battle, R.Polarity
 			end--if
 			if wasHitWithElement(54, 64)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(110, 230, 230)	-- options: Sonic Boom, Gale Cut, Gale Cut
 			end--if
 			if wasHitWithElement(54, 128)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(2, 2, 7)	-- options: 🔴Bolt, 🔴Bolt, 🔴Bolt 2
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -4609,12 +4609,12 @@ monsterScripts = {
 		end,
 	},
 	[267] = {	--  0x0fa3d3-0x0fa411 Number 128
-		think=||do
+		act=|:|do
 			if not battleFlagGet(288)
 			and numEnemiesAlive() <= 1
 			and targetDoesntHaveStatus{target=54, status=19}
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(31)	-- 🔵Haste
 				battleFlagSet(288)
 			end--if
@@ -4628,8 +4628,8 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 239, 173)	-- options: Battle, Special, Net
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -4640,18 +4640,18 @@ monsterScripts = {
 		end,
 	},
 	[268] = {	--  0x0fa411-0x0fa461 Inferno
-		think=||do
+		act=|:|do
 			if battleTimer() < 30
 			and enemyIsAlive(10)
 			then
 				doAttack(175)	-- Delta Hit
-				misc(4, 0)
+				resetBattleTimer()
 			end--if
 			if not battleFlagGet(288)
 			and numEnemiesAlive() <= 1
 			and targetDoesntHaveStatus{target=54, status=19}
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(191)	-- TekBarrier
 				battleFlagSet(288)
 			end--if
@@ -4667,8 +4667,8 @@ monsterScripts = {
 			passTurn()
 			pickAttack(7, 180, 227)	-- options: 🔴Bolt 2, Atomic Ray, Shock Wave
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -4679,23 +4679,23 @@ monsterScripts = {
 		end,
 	},
 	[269] = {	--  0x0fa461-0x0fa4d1 Crane
-		think=||do
-			if var[1] > 3
+		act=|:|do
+			if battleVarGet(1) >= 3
 			then
 				battleVarSet(1, 0)
-				setTarget(49)
+				changeAttackTarget(49)
 				doAttack(5)	-- 🔴Fire 2
 			end--if
 			if not battleFlagGet(288)
 			and numEnemiesAlive() <= 1
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(191)	-- TekBarrier
 				battleFlagSet(288)
 			end--if
 			if battleTimer() < 60
 			then
-				misc(4, 0)
+				resetBattleTimer()
 				dialog("The crane shook the deck!F")	-- 31
 				doAttack(188)	-- Magnitude8
 			end--if
@@ -4703,24 +4703,24 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 7, 239)	-- options: Battle, 🔴Bolt 2, Special
 		end,
-		counter=||do
+		counter=|:|do
 			if wasHitByElement(4)
-			and var[3] > 2
+			and battleVarGet(3) >= 2
 			then
 				dialog("Electrified LV 3")	-- 49
 				dialog("Unleashed electric energy!F")	-- 38
 				battleVarSet(3, 0)
-				setTarget(67)
+				changeAttackTarget(67)
 				doAttack(185)	-- Giga Volt
 			end--if
 			if wasHitByElement(4)
-			and var[3] > 1
+			and battleVarGet(3) >= 1
 			then
 				battleVarInc(3, 1)
 				dialog("Electrified LV 2")	-- 45
 			end--if
 			if wasHitByElement(4)
-			and var[3] > 0
+			and battleVarGet(3) >= 0
 			then
 				battleVarInc(3, 1)
 				dialog("Electrified LV 1")	-- 44
@@ -4733,23 +4733,23 @@ monsterScripts = {
 		end,
 	},
 	[270] = {	--  0x0fa4d1-0x0fa541 Crane
-		think=||do
-			if var[0] > 3
+		act=|:|do
+			if battleVarGet(0) >= 3
 			then
 				battleVarSet(0, 0)
-				setTarget(48)
+				changeAttackTarget(48)
 				doAttack(7)	-- 🔴Bolt 2
 			end--if
 			if not battleFlagGet(288)
 			and numEnemiesAlive() <= 1
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(191)	-- TekBarrier
 				battleFlagSet(288)
 			end--if
 			if battleTimer() < 60
 			then
-				misc(4, 0)
+				resetBattleTimer()
 				dialog("The crane shook the deck!F")	-- 31
 				doAttack(188)	-- Magnitude8
 			end--if
@@ -4757,24 +4757,24 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 5, 239)	-- options: Battle, 🔴Fire 2, Special
 		end,
-		counter=||do
+		counter=|:|do
 			if wasHitByElement(1)
-			and var[2] > 2
+			and battleVarGet(2) >= 2
 			then
 				dialog("Heat source LV 3")	-- 71
 				dialog("Unleashed thermal energy!F")	-- 50
 				battleVarSet(2, 0)
-				setTarget(67)
+				changeAttackTarget(67)
 				doAttack(9)	-- 🔴Fire 3
 			end--if
 			if wasHitByElement(1)
-			and var[2] > 1
+			and battleVarGet(2) >= 1
 			then
 				battleVarInc(2, 1)
 				dialog("Heat source LV 2")	-- 70
 			end--if
 			if wasHitByElement(1)
-			and var[2] > 0
+			and battleVarGet(2) >= 0
 			then
 				battleVarInc(2, 1)
 				dialog("Heat source LV 1")	-- 51
@@ -4787,19 +4787,19 @@ monsterScripts = {
 		end,
 	},
 	[271] = {	--  0x0fa541-0x0fa568 Umaro
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(238, 238, 186)	-- options: Battle, Battle, Blizzard
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
 			if wasHitByElement(1)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(254, 239, 186)	-- options: nothing, Special, Blizzard
 			end--if
 			if wasTargeted()
@@ -4809,30 +4809,30 @@ monsterScripts = {
 		end,
 	},
 	[272] = {	--  0x0fa568-0x0fa607 Umaro
-		think=||do
+		act=|:|do
 			if not battleFlagGet(0)
 			and not battleFlagGet(1)
 			and self.hp < 10240
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				useItem("Green Cherry", "Green Cherry")
 				anim(0, 1, 0)
 				dialog("Power 100 times up!FBDefense upFBMag Def upFBSpeed upFBRecovery upF")	-- 73
-				misc(11, 22)
-				misc(11, 21)
-				misc(11, 19)
-				misc(11, 17)
+				setStatus(self, 22)
+				setStatus(self, 21)
+				setStatus(self, 19)
+				setStatus(self, 17)
 				battleFlagSet(0)
 			end--if
-			if var[36] > 3
+			if battleVarGet(36) >= 3
 			then
 				cmd(22, 22, 22)
 				battleVarSet(36, 0)
 			end--if
 			if numPartyAlive() >= 2
-			and monsterTimer() < 40
+			and monsterTimer(self) > 80
 			then
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(115, 116, 232)	-- options: Snowball, Surge, Lode Stone
 			end--if
 			if numPartyAlive() >= 2
@@ -4842,8 +4842,8 @@ monsterScripts = {
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -4853,10 +4853,10 @@ monsterScripts = {
 			then
 				anim(0, 1, 0)
 				dialog("Power 100 times up!FBDefense upFBMag Def upFBSpeed upFBRecovery upF")	-- 73
-				misc(11, 22)
-				misc(11, 21)
-				misc(11, 19)
-				misc(11, 17)
+				setStatus(self, 22)
+				setStatus(self, 21)
+				setStatus(self, 19)
+				setStatus(self, 17)
 				battleFlagSet(1)
 			end--if
 			if wasTargetedWithAction("Magic")
@@ -4874,17 +4874,17 @@ monsterScripts = {
 		end,
 	},
 	[273] = {	--  0x0fa607-0x0fa632 Guardian
-		think=||do
+		act=|:|do
 			if not battleFlagGet(0)
 			then
-				misc(1, 54)
+				makeInvisible(54)
 				dialog("Won't let you pass!!F")	-- 48
 				battleFlagSet(0)
 			end--if
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Fight")
-			and var[1] > 2
+			and battleVarGet(1) >= 2
 			then
 				battleVarSet(1, 0)
 				dialog("No use!F")	-- 47
@@ -4898,49 +4898,49 @@ monsterScripts = {
 		end,
 	},
 	[275] = {	--  0x0fa632-0x0fa6bf Air Force
-		think=||do
+		act=|:|do
 			if battleFlagGet(0)
-			and var[1] > 6
+			and battleVarGet(1) >= 6
 			then
 				hideAndDisableTargeting{target=7, anim=2}
 				doAttack(183)	-- WaveCannon
 				battleVarSet(1, 0)
 			end--if
 			if battleFlagGet(0)
-			and var[1] > 5
+			and battleVarGet(1) >= 5
 			then
 				dialog("Count 1!F")	-- 69
 				battleVarInc(1, 1)
 			end--if
 			if battleFlagGet(0)
-			and var[1] > 4
+			and battleVarGet(1) >= 4
 			then
 				dialog("Count 2!F")	-- 60
 				battleVarInc(1, 1)
 			end--if
 			if battleFlagGet(0)
-			and var[1] > 3
+			and battleVarGet(1) >= 3
 			then
 				dialog("Count 3!F")	-- 59
 				battleVarInc(1, 1)
 			end--if
 			if battleFlagGet(0)
-			and var[1] > 2
+			and battleVarGet(1) >= 2
 			then
 				dialog("Count 4!F")	-- 58
 				battleVarInc(1, 1)
 			end--if
 			if battleFlagGet(0)
-			and var[1] > 1
+			and battleVarGet(1) >= 1
 			then
 				dialog("Count 5!F")	-- 57
 				battleVarInc(1, 1)
 			end--if
 			if battleFlagGet(0)
-			and var[1] > 0
+			and battleVarGet(1) >= 0
 			then
 				showAndSetHPToMax{target=7, anim=3}
-				misc(11, 19)
+				setStatus(self, 19)
 				dialog("Air Force launched a Speck.FBA Speck absorbs magic!F")	-- 34
 				dialog("Count 6!F")	-- 56
 				battleVarInc(1, 1)
@@ -4951,59 +4951,59 @@ monsterScripts = {
 			end--if
 			pickAttack(181, 181, 254)	-- options: Tek Laser, Tek Laser, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
 		end,
 	},
 	[276] = {	--  0x0fa6bf-0x0fa6c6 Tritoch
-		think=||do
+		act=|:|do
 			doBattleEvent(4)
 			doAttack(4)	-- 🔴Drain
-			misc(2, 0)
+			endBattle()
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[277] = {	--  0x0fa6c6-0x0fa6cd Tritoch
-		think=||do
+		act=|:|do
 			doBattleEvent(18)
 			doAttack(18)	-- 🔴X-Zone
-			misc(2, 0)
+			endBattle()
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[278] = {	--  0x0fa6cd-0x0fa7ae FlameEater
-		think=||do
+		act=|:|do
 			if not battleFlagGet(288)
 			then
 				battleFlagSet(288)
 				doAttack(216)	-- Bomblet
 				showAndSetHPToMax{target=59, anim=1}
 			end--if
-			if monsterTimer() < 15
+			if monsterTimer(self) > 30
 			then
-				misc(0, 0)
+				resetMonsterTimer(self)
 				battleVarInc(3, 1)
 			end--if
-			if var[3] > 6
+			if battleVarGet(3) >= 6
 			then
 				battleVarSet(3, 0)
 			end--if
-			if var[2] > 6
+			if battleVarGet(2) >= 6
 			and targetDoesntHaveStatus{target=54, status=23}
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(28)	-- 🔵Safe
 				doAttack(36)	-- 🔵Rflect
 				battleVarSet(2, 0)
 			end--if
 			if not battleFlagGet(289)
 			and numEnemiesAlive() <= 1
-			and var[3] > 5
+			and battleVarGet(3) >= 5
 			then
 				doAttack(216)	-- Bomblet
 				showAndSetHPToMax{target=1, anim=1}
@@ -5011,7 +5011,7 @@ monsterScripts = {
 			end--if
 			if not battleFlagGet(289)
 			and numEnemiesAlive() <= 1
-			and var[3] > 4
+			and battleVarGet(3) >= 4
 			then
 				doAttack(216)	-- Bomblet
 				showAndSetHPToMax{target=35, anim=1}
@@ -5019,7 +5019,7 @@ monsterScripts = {
 			end--if
 			if not battleFlagGet(289)
 			and numEnemiesAlive() <= 1
-			and var[3] > 3
+			and battleVarGet(3) >= 3
 			then
 				doAttack(216)	-- Bomblet
 				showAndSetHPToMax{target=59, anim=1}
@@ -5027,7 +5027,7 @@ monsterScripts = {
 			end--if
 			if not battleFlagGet(289)
 			and numEnemiesAlive() <= 1
-			and var[3] > 2
+			and battleVarGet(3) >= 2
 			then
 				doAttack(216)	-- Bomblet
 				showAndSetHPToMax{target=51, anim=1}
@@ -5035,7 +5035,7 @@ monsterScripts = {
 			end--if
 			if not battleFlagGet(289)
 			and numEnemiesAlive() <= 1
-			and var[3] > 1
+			and battleVarGet(3) >= 1
 			then
 				doAttack(216)	-- Bomblet
 				showAndSetHPToMax{target=39, anim=1}
@@ -5054,14 +5054,14 @@ monsterScripts = {
 			pickAttack(0, 179, 254)	-- options: 🔴Fire, Fire Ball, nothing
 			battleFlagClear(289)
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
 			if wasTargetedWithFight(16, 17)
 			then
-				setTarget(67)
+				changeAttackTarget(67)
 				pickAttack(17, 15, 17)	-- options: 🔴Quartr, 🔴Flare, 🔴Quartr
 			end--if
 			if wasTargeted()
@@ -5072,7 +5072,7 @@ monsterScripts = {
 		end,
 	},
 	[279] = {	--  0x0fa7ae-0x0fa847 AtmaWeapon
-		think=||do
+		act=|:|do
 			if not battleFlagGet(295)
 			then
 				dialog("My name is Atma……FBI am pure energy…FBand as ancient as the cosmos.FBFeeble creatures,F GO!F")	-- 133
@@ -5081,9 +5081,9 @@ monsterScripts = {
 			if battleFlagGet(288)
 			then
 				dialog("Vast energy focusedF")	-- 101
-				misc(11, 21)
-				misc(11, 22)
-				misc(11, 19)
+				setStatus(self, 21)
+				setStatus(self, 22)
+				setStatus(self, 19)
 				anim(12, 1, 0)
 				pickAttack(254, 254, 254)	-- options: nothing, nothing, nothing
 				passTurn()
@@ -5091,31 +5091,31 @@ monsterScripts = {
 				pickAttack(254, 254, 254)	-- options: nothing, nothing, nothing
 				passTurn()
 				anim(11, 1, 0)
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(198)	-- Flare Star
 				battleFlagClear(288)
 				battleFlagClear(289)
 			end--if
 			if self.hp < 6144
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 17, 17)	-- options: Battle, 🔴Quartr, 🔴Quartr
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(26, 22, 228)	-- options: 🔵Rasp, 🔴W Wind, Blaze
 			end--if
 			if self.hp < 12800
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(8, 21, 223)	-- options: 🔴Bio, 🔴Quake, Meteo
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 239, 239)	-- options: Battle, Special, Special
 				passTurn()
-				setTarget(67)
+				changeAttackTarget(67)
 				doAttack(5)	-- 🔴Fire 2
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(196)	-- Mind Blast
 				battleFlagSet(288)
 				battleFlagSet(289)
@@ -5124,8 +5124,8 @@ monsterScripts = {
 			passTurn()
 			pickAttack(15, 238, 228)	-- options: 🔴Flare, Battle, Blaze
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -5133,27 +5133,27 @@ monsterScripts = {
 			and not battleFlagGet(289)
 			and self.hp < 6144
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(254, 15, 254)	-- options: nothing, 🔴Flare, nothing
 			end--if
 		end,
 	},
 	[280] = {	--  0x0fa847-0x0fa883 Nerapa
-		think=||do
+		act=|:|do
 			if not battleFlagGet(288)
 			then
 				dialog("Mwa ha ha……FYou can't run!F")	-- 102
-				setTarget(72)
+				changeAttackTarget(72)
 				doAttack(139)	-- Condemned
-				setTarget(73)
+				changeAttackTarget(73)
 				doAttack(139)	-- Condemned
-				setTarget(74)
+				changeAttackTarget(74)
 				doAttack(139)	-- Condemned
-				setTarget(75)
+				changeAttackTarget(75)
 				doAttack(139)	-- Condemned
 				battleFlagSet(288)
 			end--if
-			if var[0] > 6
+			if battleVarGet(0) >= 6
 			then
 				battleVarSet(0, 0)
 				doAttack(140)	-- Roulette
@@ -5164,7 +5164,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 5)	-- options: Battle, Battle, 🔴Fire 2
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Fight")
 			then
 				pickAttack(238, 254, 254)	-- options: Battle, nothing, nothing
@@ -5173,31 +5173,31 @@ monsterScripts = {
 		end,
 	},
 	[281] = {	--  0x0fa883-0x0fa945 SrBehemoth
-		think=||do
+		act=|:|do
 			if targetHasStatus{target=54, status=5}
 			then
-				setTarget(68)
+				changeAttackTarget(68)
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				passTurn()
-				setTarget(68)
+				changeAttackTarget(68)
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				passTurn()
-				setTarget(68)
+				changeAttackTarget(68)
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				passTurn()
 			end--if
 			if targetDoesntHaveStatus{target=54, status=23}
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(35)	-- 🔵Imp
 			end--if
 			if not battleFlagGet(288)
 			and targetHasStatus{target=72, status=23}
 			then
-				setTarget(72)
+				changeAttackTarget(72)
 				doAttack(239)	-- Special
 				dialog("Effect of “Rflect” vanished")	-- 90
 				battleFlagSet(288)
@@ -5205,7 +5205,7 @@ monsterScripts = {
 			if not battleFlagGet(288)
 			and targetHasStatus{target=73, status=23}
 			then
-				setTarget(73)
+				changeAttackTarget(73)
 				doAttack(239)	-- Special
 				dialog("Effect of “Rflect” vanished")	-- 90
 				battleFlagSet(288)
@@ -5213,7 +5213,7 @@ monsterScripts = {
 			if not battleFlagGet(288)
 			and targetHasStatus{target=74, status=23}
 			then
-				setTarget(74)
+				changeAttackTarget(74)
 				doAttack(239)	-- Special
 				dialog("Effect of “Rflect” vanished")	-- 90
 				battleFlagSet(288)
@@ -5221,20 +5221,20 @@ monsterScripts = {
 			if not battleFlagGet(288)
 			and targetHasStatus{target=75, status=23}
 			then
-				setTarget(75)
+				changeAttackTarget(75)
 				doAttack(239)	-- Special
 				dialog("Effect of “Rflect” vanished")	-- 90
 				battleFlagSet(288)
 			end--if
 			if self.hp < 10240
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 10, 10)	-- options: Battle, 🔴Ice 3, 🔴Ice 3
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 223, 14)	-- options: Battle, Meteo, 🔴Pearl
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 6, 223)	-- options: Battle, 🔴Ice 2, Meteo
 				battleFlagClear(288)
 			end--if
@@ -5243,7 +5243,7 @@ monsterScripts = {
 			pickAttack(238, 10, 254)	-- options: Battle, 🔴Ice 3, nothing
 			battleFlagClear(288)
 		end,
-		counter=||do
+		counter=|:|do
 			if enemyIsDead(0)
 			then
 				battleFlagSet(80)
@@ -5256,7 +5256,7 @@ monsterScripts = {
 			end--if
 			if wasTargetedWithFight(14, 15)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(223)	-- Meteo
 			end--if
 			if wasTargeted()
@@ -5266,10 +5266,10 @@ monsterScripts = {
 		end,
 	},
 	[282] = {	--  0x0fa945-0x0fa97a Kefka
-		think=||do
+		act=|:|do
 			if not battleFlagGet(288)
 			then
-				misc(7, 54)
+				makeUntargetable(54)
 				battleFlagSet(288)
 			end--if
 			if battleIndex[55067]
@@ -5288,13 +5288,13 @@ monsterScripts = {
 				changeBattle{exitEffect=15, scrollBG=true, battleIndex=514, restoreMonsters=true}
 			end--if
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[283] = {	--  0x0fa97a-0x0fa9e7 Tentacle
-		think=||do
+		act=|:|do
 			if battleFlagGet(295)
-			and monsterTimer() < 30
+			and monsterTimer(self) > 60
 			then
 				doAttack(219)	-- Discard
 			end--if
@@ -5320,21 +5320,21 @@ monsterScripts = {
 			end--if
 			if not battleFlagGet(295)
 			then
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(239, 3, 239)	-- options: Special, 🔴Poison, Special
 				passTurn()
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(176, 176, 239)	-- options: Entwine, Entwine, Special
 				passTurn()
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(238, 8, 239)	-- options: Battle, 🔴Bio, Special
 				passTurn()
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(3, 239, 176)	-- options: 🔴Poison, Special, Entwine
 			end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			and battleFlagGet(295)
 			then
 				doAttack(219)	-- Discard
@@ -5347,7 +5347,7 @@ monsterScripts = {
 		end,
 	},
 	[284] = {	--  0x0fa9e7-0x0faa5c Dullahan
-		think=||do
+		act=|:|do
 			if not battleFlagGet(288)
 			then
 				doAttack(152)	-- L? Pearl
@@ -5356,11 +5356,11 @@ monsterScripts = {
 			if not battleFlagGet(290)
 			and self.hp < 10240
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(46)	-- ⚪Cure 2
 				battleFlagSet(290)
 			end--if
-			if var[1] > 8
+			if battleVarGet(1) >= 8
 			then
 				pickAttack(197, 239, 254)	-- options: N. Cross, Special, nothing
 				passTurn()
@@ -5388,8 +5388,8 @@ monsterScripts = {
 			battleFlagClear(290)
 			--end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -5401,22 +5401,22 @@ monsterScripts = {
 		end,
 	},
 	[285] = {	--  0x0faa5c-0x0faa8f Doom Gaze
-		think=||do
+		act=|:|do
 			if not battleFlagGet(288)
 			then
 				doAttack(148)	-- L.5 Doom
 				battleFlagSet(288)
 			end--if
-			setTarget(71)
+			changeAttackTarget("nothing")
 			pickAttack(238, 13, 10)	-- options: Battle, 🔴Doom, 🔴Ice 3
 			passTurn()
 			pickAttack(13, 143, 143)	-- options: 🔴Doom, Aero, Aero
 			passTurn()
-			setTarget(self)
+			changeAttackTarget(self)
 			pickAttack(254, 194, 194)	-- options: nothing, Escape, Escape
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				battleFlagSet(104)
 				hideAndDisableTargeting{target="all enemies", anim=12}
@@ -5428,13 +5428,13 @@ monsterScripts = {
 		end,
 	},
 	[286] = {	--  0x0faa8f-0x0faae6 Chadarnook
-		think=||do
+		act=|:|do
 			if not battleFlagGet(288)
 			then
 				dialog("DEMON:FBThe girl in the picture is mine!FBYou can't have her!F")	-- 95
 				battleFlagSet(288)
 			end--if
-			if var[3] > 1
+			if battleVarGet(3) >= 1
 			then
 				pickAttack(238, 238, 206)	-- options: Battle, Battle, Charm
 				passTurn()
@@ -5445,7 +5445,7 @@ monsterScripts = {
 				show{target=1, anim=14}
 				hideAndDisableTargeting{target=0, anim=14}
 			end--if
-			if var[3] > 0
+			if battleVarGet(3) >= 0
 			then
 				pickAttack(238, 206, 238)	-- options: Battle, Charm, Battle
 				battleVarSet(3, 0)
@@ -5453,48 +5453,48 @@ monsterScripts = {
 				hideAndDisableTargeting{target=0, anim=14}
 			end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndAllowTargeting{target=0, anim=8}
 				showAndSetHPToMax{target=0, anim=9}
 			end--if
 			if wasTargeted()
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(254, 238, 225)	-- options: nothing, Battle, Phantasm
 			end--if
 		end,
 	},
 	[287] = {	--  0x0faae6-0x0fab50 Curley
-		think=||do
+		act=|:|do
 			if enemyIsAlive(6)
 			and battleTimer() < 30
 			then
-				misc(4, 0)
-				setTarget(68)
+				resetBattleTimer()
+				changeAttackTarget(68)
 				doAttack(175)	-- Delta Hit
 			end--if
-			if var[3] > 4
+			if battleVarGet(3) >= 4
 			and targetDoesntHaveStatus{target=54, status=23}
 			then
 				battleVarSet(3, 0)
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(36)	-- 🔵Rflect
 			end--if
 			if targetHasStatus{target=54, status=23}
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				pickAttack(5, 9, 9)	-- options: 🔴Fire 2, 🔴Fire 3, 🔴Fire 3
 			end--if
 			if enemyIsDead(1)
 			then
-				setTarget(49)
+				changeAttackTarget(49)
 				doAttack(49)	-- ⚪Life 2
 			end--if
 			if enemyIsDead(3)
 			then
-				setTarget(50)
+				changeAttackTarget(50)
 				doAttack(49)	-- ⚪Life 2
 			end--if
 			if numEnemiesAlive() <= 2
@@ -5507,44 +5507,44 @@ monsterScripts = {
 			passTurn()
 			pickAttack(32, 27, 254)	-- options: 🔵Stop, 🔵Mute, nothing
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Magic")
 			then
 				battleVarInc(3, 1)
-				setTarget(17)
+				changeAttackTarget(17)
 				pickAttack(254, 254, 5)	-- options: nothing, nothing, 🔴Fire 2
 			end--if
 			if wasTargeted()
 			then
-				setTarget(17)
+				changeAttackTarget(17)
 				pickAttack(254, 5, 254)	-- options: nothing, 🔴Fire 2, nothing
 			end--if
 		end,
 	},
 	[288] = {	--  0x0fab50-0x0fabf5 Larry
-		think=||do
+		act=|:|do
 			if enemyIsAlive(6)
 			and battleTimer() < 30
 			then
-				misc(4, 0)
-				setTarget(68)
+				resetBattleTimer()
+				changeAttackTarget(68)
 				doAttack(175)	-- Delta Hit
 			end--if
-			if var[3] > 4
+			if battleVarGet(3) >= 4
 			and targetDoesntHaveStatus{target=54, status=23}
 			then
 				battleVarSet(3, 0)
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(36)	-- 🔵Rflect
 			end--if
 			if targetHasStatus{target=54, status=23}
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				pickAttack(6, 10, 10)	-- options: 🔴Ice 2, 🔴Ice 3, 🔴Ice 3
 			end--if
 			if battleFlagGet(288)
 			and not battleFlagGet(289)
-			and monsterTimer() < 30
+			and monsterTimer(self) > 60
 			then
 				battleFlagSet(289)
 				battleFlagSet(290)
@@ -5555,12 +5555,12 @@ monsterScripts = {
 			if not battleFlagGet(288)
 			and not battleFlagGet(290)
 			and numEnemiesAlive() <= 2
-			and var[2] > 4
+			and battleVarGet(2) >= 4
 			then
 				battleVarSet(2, 0)
 				dialog("Larry ran awayF")	-- 91
 				battleFlagSet(288)
-				misc(0, 0)
+				resetMonsterTimer(self)
 				hideAndAllowTargeting{target=1, anim=2}
 			end--if
 			if not battleFlagGet(288)
@@ -5577,40 +5577,40 @@ monsterScripts = {
 				doAttack(238)	-- Battle
 			end--if
 		end,
-		counter=||do
+		counter=|:|do
 			if numEnemiesAlive() <= 2
 			and wasTargeted()
 			then
-				setTarget(17)
+				changeAttackTarget(17)
 				pickAttack(254, 6, 254)	-- options: nothing, 🔴Ice 2, nothing
 				battleVarInc(2, 1)
 			end--if
 			if wasTargeted()
 			then
-				setTarget(17)
+				changeAttackTarget(17)
 				pickAttack(254, 6, 254)	-- options: nothing, 🔴Ice 2, nothing
 			end--if
 		end,
 	},
 	[289] = {	--  0x0fabf5-0x0fac54 Moe
-		think=||do
+		act=|:|do
 			if enemyIsAlive(6)
 			and battleTimer() < 30
 			then
-				misc(4, 0)
-				setTarget(68)
+				resetBattleTimer()
+				changeAttackTarget(68)
 				doAttack(175)	-- Delta Hit
 			end--if
-			if var[3] > 4
+			if battleVarGet(3) >= 4
 			and targetDoesntHaveStatus{target=54, status=23}
 			then
 				battleVarSet(3, 0)
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(36)	-- 🔵Rflect
 			end--if
 			if targetHasStatus{target=54, status=23}
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				pickAttack(7, 11, 11)	-- options: 🔴Bolt 2, 🔴Bolt 3, 🔴Bolt 3
 			end--if
 			if numEnemiesAlive() <= 2
@@ -5625,22 +5625,22 @@ monsterScripts = {
 			passTurn()
 			pickAttack(37, 46, 254)	-- options: 🔵Shell, ⚪Cure 2, nothing
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Magic")
 			then
 				battleVarInc(3, 1)
-				setTarget(17)
+				changeAttackTarget(17)
 				pickAttack(254, 254, 7)	-- options: nothing, nothing, 🔴Bolt 2
 			end--if
 			if wasTargeted()
 			then
-				setTarget(17)
+				changeAttackTarget(17)
 				pickAttack(254, 7, 254)	-- options: nothing, 🔴Bolt 2, nothing
 			end--if
 		end,
 	},
 	[290] = {	--  0x0fac54-0x0fac98 Wrexsoul
-		think=||do
+		act=|:|do
 			if not battleFlagGet(1)
 			then
 				battleFlagSet(1)
@@ -5650,13 +5650,13 @@ monsterScripts = {
 			end--if
 			if battleFlagGet(0)
 			then
-				setTarget(65)
+				changeAttackTarget(65)
 				pickAttack(254, 11, 11)	-- options: nothing, 🔴Bolt 3, 🔴Bolt 3
 				passTurn()
-				setTarget(65)
+				changeAttackTarget(65)
 				pickAttack(254, 11, 11)	-- options: nothing, 🔴Bolt 3, 🔴Bolt 3
 				passTurn()
-				setTarget(68)
+				changeAttackTarget(68)
 				pickAttack(254, 218, 218)	-- options: nothing, Zinger, Zinger
 			end--if
 			doAttack(238)	-- Battle
@@ -5664,8 +5664,8 @@ monsterScripts = {
 			doAttack(238)	-- Battle
 			battleFlagSet(0)
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -5677,7 +5677,7 @@ monsterScripts = {
 		end,
 	},
 	[291] = {	--  0x0fac98-0x0fad38 Hidon
-		think=||do
+		act=|:|do
 			if enemyIsDead(59)
 			and battleTimer() < 80
 			then
@@ -5687,7 +5687,7 @@ monsterScripts = {
 				showAndSetHPToMax{target=31, anim=9}
 				battleFlagClear(288)
 			end--if
-			if var[3] > 10
+			if battleVarGet(3) >= 10
 			then
 				battleFlagSet(0)
 				battleVarSet(3, 0)
@@ -5696,14 +5696,14 @@ monsterScripts = {
 			and numEnemiesAlive() <= 1
 			then
 				anim(12, 1, 0)
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(161)	-- GrandTrain
 				battleFlagClear(0)
 				battleFlagSet(288)
 			end--if
 			if numEnemiesAlive() <= 1
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(165, 238, 189)	-- options: Virite, Battle, Raid
 				passTurn()
 				pickAttack(238, 189, 238)	-- options: Battle, Raid, Battle
@@ -5713,31 +5713,31 @@ monsterScripts = {
 			if targetHasStatus{target=72, status=7}
 			and targetDoesntHaveStatus{target=72, status=1}
 			then
-				setTarget(72)
+				changeAttackTarget(72)
 				doAttack(166)	-- ChokeSmoke
 			end--if
 			if targetHasStatus{target=73, status=7}
 			and targetDoesntHaveStatus{target=73, status=1}
 			then
-				setTarget(73)
+				changeAttackTarget(73)
 				doAttack(166)	-- ChokeSmoke
 			end--if
 			if targetHasStatus{target=74, status=7}
 			and targetDoesntHaveStatus{target=74, status=1}
 			then
-				setTarget(74)
+				changeAttackTarget(74)
 				doAttack(166)	-- ChokeSmoke
 			end--if
 			if targetHasStatus{target=75, status=7}
 			and targetDoesntHaveStatus{target=75, status=1}
 			then
-				setTarget(75)
+				changeAttackTarget(75)
 				doAttack(166)	-- ChokeSmoke
 			end--if
 			pickAttack(238, 238, 8)	-- options: Battle, Battle, 🔴Bio
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -5749,30 +5749,30 @@ monsterScripts = {
 		end,
 	},
 	[292] = {	--  0x0fad38-0x0fadab KatanaSoul
-		think=||do
+		act=|:|do
 			if not battleFlagGet(288)
 			and battleTimer() < 40
 			then
 				anim(12, 1, 0)
 				dialog("KatanaSoul's power up!F")	-- 99
-				setTarget(self)
-				misc(11, 10)
-				misc(11, 23)
-				misc(11, 19)
+				changeAttackTarget(self)
+				setStatus(self, 10)
+				setStatus(self, 23)
+				setStatus(self, 19)
 				battleFlagSet(288)
 			end--if
-			if var[3] > 3
+			if battleVarGet(3) >= 3
 			then
 				throwItem("🔱Ashura", "🔪Imperial")
 				passTurn()
-				setTarget(67)
+				changeAttackTarget(67)
 				cmd(24, 24, 24)
 				battleVarSet(3, 0)
 			end--if
-			if var[1] > 6
+			if battleVarGet(1) >= 6
 			then
 				battleVarSet(1, 0)
-				setTarget(68)
+				changeAttackTarget(68)
 				doAttack(239)	-- Special
 			end--if
 			pickAttack(82, 238, 230)	-- options: Water Edge, Battle, Gale Cut
@@ -5783,8 +5783,8 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 144, 81)	-- options: Battle, Blow Fish, Fire Skean
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -5801,17 +5801,17 @@ monsterScripts = {
 		end,
 	},
 	[294] = {	--  0x0fadab-0x0fadcb Hidonite
-		think=||do
+		act=|:|do
 			pickAttack(238, 254, 238)	-- options: Battle, nothing, Battle
 			passTurn()
 			pickAttack(238, 254, 239)	-- options: Battle, nothing, Special
 			passTurn()
 			pickAttack(238, 254, 254)	-- options: Battle, nothing, nothing
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
-				misc(4, 0)
+				resetBattleTimer()
 			end--if
 			if wasTargeted()
 			then
@@ -5820,23 +5820,23 @@ monsterScripts = {
 		end,
 	},
 	[295] = {	--  0x0fadcb-0x0fae57 Doom
-		think=||do
+		act=|:|do
 			if targetIsValid(77)
 			then
 				doAttack(239)	-- Special
 			end--if
 			if battleFlagGet(288)
-			and monsterTimer() < 20
-			and var[2] < 8
+			and monsterTimer(self) > 40
+			and battleVarGet(2) < 8
 			then
 				doAttack(154)	-- ForceField
 				battleVarInc(2, 1)
-				misc(0, 0)
+				resetMonsterTimer(self)
 			end--if
-			if var[3] > 8
+			if battleVarGet(3) >= 8
 			then
 				battleVarSet(3, 0)
-				setTarget(67)
+				changeAttackTarget(67)
 				doAttack(201)	-- R.Polarity
 			end--if
 			if battleFlagGet(288)
@@ -5857,8 +5857,8 @@ monsterScripts = {
 			passTurn()
 			pickAttack(254, 10, 187)	-- options: nothing, 🔴Ice 3, Absolute 0
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -5873,37 +5873,37 @@ monsterScripts = {
 				anim(12, 1, 0)
 				anim(12, 1, 0)
 				dialog("Doom's aura is shaking!F")	-- 136
-				setTarget(self)
-				misc(11, 10)
-				misc(11, 23)
-				misc(11, 19)
+				changeAttackTarget(self)
+				setStatus(self, 10)
+				setStatus(self, 23)
+				setStatus(self, 19)
 				battleFlagSet(288)
 				battleFlagSet(289)
 			end--if
 		end,
 	},
 	[296] = {	--  0x0fae57-0x0faeba Goddess
-		think=||do
+		act=|:|do
 			if not battleFlagGet(0)
-			and var[3] > 8
+			and battleVarGet(3) >= 8
 			then
 				battleVarSet(3, 0)
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(220)	-- Overcast
 				battleFlagSet(0)
 			end--if
 			if self.hp < 32640
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(11, 190, 254)	-- options: 🔴Bolt 3, Flash Rain, nothing
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(11, 11, 190)	-- options: 🔴Bolt 3, 🔴Bolt 3, Flash Rain
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(11, 160, 160)	-- options: 🔴Bolt 3, Quasar, Quasar
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(11, 11, 190)	-- options: 🔴Bolt 3, 🔴Bolt 3, Flash Rain
 			end--if
 			pickAttack(7, 238, 168)	-- options: 🔴Bolt 2, Battle, Lullaby
@@ -5912,8 +5912,8 @@ monsterScripts = {
 			passTurn()
 			pickAttack(7, 238, 11)	-- options: 🔴Bolt 2, Battle, 🔴Bolt 3
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -5930,8 +5930,8 @@ monsterScripts = {
 		end,
 	},
 	[297] = {	--  0x0faeba-0x0faf14 Poltrgeist
-		think=||do
-			if var[3] > 8
+		act=|:|do
+			if battleVarGet(3) >= 8
 			then
 				battleVarSet(3, 0)
 				doAttack(183)	-- WaveCannon
@@ -5954,21 +5954,21 @@ monsterScripts = {
 			end--if
 			if self.hp < 32640
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(198, 204, 254)	-- options: Flare Star, S. Cross, nothing
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(223, 143, 254)	-- options: Meteo, Aero, nothing
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(143, 198, 254)	-- options: Aero, Flare Star, nothing
 			end--if
 			pickAttack(238, 215, 32)	-- options: Battle, Shrapnel, 🔵Stop
 			passTurn()
 			pickAttack(238, 215, 239)	-- options: Battle, Shrapnel, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -5980,7 +5980,7 @@ monsterScripts = {
 		end,
 	},
 	[298] = {	--  0x0faf14-0x0fafcc Kefka
-		think=||do
+		act=|:|do
 			if not battleFlagGet(288)
 			then
 				doBattleEvent(32)
@@ -5994,10 +5994,10 @@ monsterScripts = {
 				battleFlagSet(0)
 				anim(10, 1, 0)
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(222)	-- Goner
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(19)	-- 🔴Meteor
 				battleFlagClear(0)
 			end--if
@@ -6008,23 +6008,23 @@ monsterScripts = {
 				battleFlagSet(1)
 				anim(10, 1, 0)
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(222)	-- Goner
 				passTurn()
 				battleFlagClear(0)
 				battleFlagClear(1)
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(239, 210, 224)	-- options: Special, Train, Revenger
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(210, 239, 224)	-- options: Train, Special, Revenger
 				pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 			end--if
-			setTarget(67)
+			changeAttackTarget(67)
 			doAttack(192)	-- Fallen One
 			passTurn()
-			setTarget(71)
+			changeAttackTarget("nothing")
 			pickAttack(238, 254, 239)	-- options: Battle, nothing, Special
 			passTurn()
 			pickAttack(9, 210, 239)	-- options: 🔴Fire 3, Train, Special
@@ -6037,8 +6037,8 @@ monsterScripts = {
 			passTurn()
 			pickAttack(11, 254, 239)	-- options: 🔴Bolt 3, nothing, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				anim(13, 1, 0)
 				hideAndDisableTargeting{target="all enemies", anim=17}
@@ -6047,20 +6047,20 @@ monsterScripts = {
 			and not battleFlagGet(0)
 			and wasTargeted()
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(254, 238, 20)	-- options: nothing, Battle, 🔴Ultima
 			end--if
 			if self.hp < 30080
 			and not battleFlagGet(0)
 			and wasTargeted()
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(254, 238, 209)	-- options: nothing, Battle, HyperDrive
 			end--if
 		end,
 	},
 	[300] = {	--  0x0fafcc-0x0fb037 Ultros
-		think=||do
+		act=|:|do
 			if not battleFlagGet(0)
 			then
 				dialog("Uwee hee hee…FBGame over!FBDon't tease the octopus, kids!F")	-- 12
@@ -6068,37 +6068,37 @@ monsterScripts = {
 				doAttack(238)	-- Battle
 			end--if
 			if not battleFlagGet(1)
-			and monsterTimer() < 10
+			and monsterTimer(self) > 20
 			and getObj(0).level > 0
 			then
 				dialog("Delicious morsel!FBLet me get my bib…!F")	-- 13
 				doAttack(208)	-- Tentacle
 				battleFlagToggle(1)
-				misc(0, 0)
+				resetMonsterTimer(self)
 			end--if
 			if not battleFlagGet(2)
-			and monsterTimer() < 10
+			and monsterTimer(self) > 20
 			and getObj(5).level > 0
 			then
 				dialog("Muscle-heads? Hate 'em!F")	-- 14
 				doAttack(208)	-- Tentacle
 				battleFlagToggle(2)
-				misc(0, 0)
+				resetMonsterTimer(self)
 			end--if
-			setTarget(67)
+			changeAttackTarget(67)
 			doAttack(208)	-- Tentacle
-			setTarget(68)
+			changeAttackTarget(68)
 			pickAttack(238, 239, 208)	-- options: Battle, Special, Tentacle
 			passTurn()
 			doAttack(238)	-- Battle
 			pickAttack(238, 239, 208)	-- options: Battle, Special, Tentacle
 			passTurn()
 			dialog("Y…you frighten me!F")	-- 77
-			setTarget(14)
+			changeAttackTarget(14)
 			doAttack(208)	-- Tentacle
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndAllowTargeting{target=self, anim=4}
 				dialog("Th…that's all, friends!F")	-- 9
@@ -6113,7 +6113,7 @@ monsterScripts = {
 		end,
 	},
 	[301] = {	--  0x0fb037-0x0fb198 Ultros
-		think=||do
+		act=|:|do
 			if not battleFlagGet(0)
 			then
 				dialog("Long time no see!FBYou've changed!FBDid ya miss me?F")	-- 19
@@ -6121,7 +6121,7 @@ monsterScripts = {
 			end--if
 			if battleTimer() < 60
 			then
-				misc(4, 0)
+				resetBattleTimer()
 				dialog("Imp! Pal! Buddy!F")	-- 98
 				pickAttack(163, 163, 163)	-- options: Imp Song, Imp Song, Imp Song
 			end--if
@@ -6146,8 +6146,8 @@ monsterScripts = {
 				battleVarInc(3, 1)
 			end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				dialog("What an unlucky day!FBAdios!F")	-- 4
 				hideAndDisableTargeting{target="all enemies", anim=3}
@@ -6157,7 +6157,7 @@ monsterScripts = {
 				doAttack(169)	-- Acid Rain
 			end--if
 			if battlePlaceAvailable(1)
-			and var[3] > 16
+			and battleVarGet(3) >= 16
 			and not battleFlagGet(23)
 			then
 				battleFlagSet(23)
@@ -6168,7 +6168,7 @@ monsterScripts = {
 				battleVarSet(3, 0)
 			end--if
 			if battlePlaceAvailable(7)
-			and var[3] > 14
+			and battleVarGet(3) >= 14
 			and not battleFlagGet(22)
 			then
 				battleFlagSet(22)
@@ -6178,7 +6178,7 @@ monsterScripts = {
 				hideAndDisableTargeting{target=7, anim=0}
 			end--if
 			if battlePlaceAvailable(0)
-			and var[3] > 12
+			and battleVarGet(3) >= 12
 			and not battleFlagGet(21)
 			then
 				battleFlagSet(21)
@@ -6188,7 +6188,7 @@ monsterScripts = {
 				hideAndDisableTargeting{target=0, anim=0}
 			end--if
 			if battlePlaceAvailable(1)
-			and var[3] > 10
+			and battleVarGet(3) >= 10
 			and not battleFlagGet(20)
 			then
 				battleFlagSet(20)
@@ -6198,7 +6198,7 @@ monsterScripts = {
 				hideAndDisableTargeting{target=1, anim=0}
 			end--if
 			if battlePlaceAvailable(7)
-			and var[3] > 8
+			and battleVarGet(3) >= 8
 			and not battleFlagGet(19)
 			then
 				battleFlagSet(19)
@@ -6208,7 +6208,7 @@ monsterScripts = {
 				hideAndDisableTargeting{target=7, anim=0}
 			end--if
 			if battlePlaceAvailable(1)
-			and var[3] > 6
+			and battleVarGet(3) >= 6
 			and not battleFlagGet(18)
 			then
 				battleFlagSet(18)
@@ -6218,7 +6218,7 @@ monsterScripts = {
 				hideAndDisableTargeting{target=1, anim=0}
 			end--if
 			if battlePlaceAvailable(3)
-			and var[3] > 4
+			and battleVarGet(3) >= 4
 			and not battleFlagGet(17)
 			then
 				battleFlagSet(17)
@@ -6228,7 +6228,7 @@ monsterScripts = {
 				hideAndDisableTargeting{target=3, anim=0}
 			end--if
 			if battlePlaceAvailable(0)
-			and var[3] > 2
+			and battleVarGet(3) >= 2
 			and not battleFlagGet(16)
 			then
 				battleFlagSet(16)
@@ -6240,7 +6240,7 @@ monsterScripts = {
 		end,
 	},
 	[302] = {	--  0x0fb198-0x0fb286 Ultros
-		think=||do
+		act=|:|do
 			if not battleFlagGet(6)
 			then
 				dialog("I was just thinking about you!FBI've more lives than I do arms!F")	-- 79
@@ -6249,28 +6249,28 @@ monsterScripts = {
 			if not battleFlagGet(5)
 			and self.hp < 15360
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(31)	-- 🔵Haste
 				doAttack(28)	-- 🔵Safe
 				battleFlagSet(5)
 				dialog("Hope I'm not making a nuisanceFBof myself!F So sorry!F")	-- 78
 			end--if
-			if monsterTimer() < 60
+			if monsterTimer(self) > 120
 			then
-				misc(0, 0)
-				setTarget(68)
+				resetMonsterTimer(self)
+				changeAttackTarget(68)
 				doAttack(232)	-- Lode Stone
 			end--if
-			if var[1] < 8
+			if battleVarGet(1) < 8
 			then
 				battleVarInc(1, 1)
 				anim(2, 1, 0)
 				pickAttack(238, 239, 208)	-- options: Battle, Special, Tentacle
 				passTurn()
-				setTarget(68)
+				changeAttackTarget(68)
 				pickAttack(238, 238, 159)	-- options: Battle, Battle, Stone
 			end--if
-			if var[1] > 8
+			if battleVarGet(1) >= 8
 			then
 				pickAttack(188, 142, 188)	-- options: Magnitude8, Aqua Rake, Magnitude8
 				hideButDontEndBattle{target=0, anim=6}
@@ -6280,7 +6280,7 @@ monsterScripts = {
 				battleFlagClear(1)
 			end--if
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
 			and not battleFlagGet(4)
 			and self.hp < 10240
@@ -6289,7 +6289,7 @@ monsterScripts = {
 				doAttack(22)	-- 🔴W Wind
 				battleFlagSet(4)
 			end--if
-			if thisEnemyIsDead()
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=6}
 			end--if
@@ -6298,8 +6298,8 @@ monsterScripts = {
 				dialog("How can this be?FBI…I'm nothing more than aFBstupid octopus!F")	-- 80
 				hideAndDisableTargeting{target="all enemies", anim=6}
 			end--if
-			if var[3] > 8
-			and var[1] > 2
+			if battleVarGet(3) >= 8
+			and battleVarGet(1) >= 2
 			then
 				battleVarSet(3, 0)
 				anim(1, 1, 0)
@@ -6335,7 +6335,7 @@ monsterScripts = {
 				battleVarInc(3, 4)
 			end--if
 			if not battleFlagGet(2)
-			and var[2] > 4
+			and battleVarGet(2) >= 4
 			then
 				battleFlagSet(2)
 				battleFlagSet(3)
@@ -6345,22 +6345,22 @@ monsterScripts = {
 		end,
 	},
 	[303] = {	--  0x0fb286-0x0fb298 Chupon
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 179)	-- options: Battle, Battle, Fire Ball
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
-				setTarget(67)
+				changeAttackTarget(67)
 				doAttack(203)	-- Sneeze
-				misc(2, 0)
+				endBattle()
 			end--if
 		end,
 	},
 	[305] = {	--  0x0fb298-0x0fb2bb Siegfried
-		think=||do
+		act=|:|do
 			if not battleFlagGet(0)
 			then
 				dialog("Go!F Guys!!FBHa,F ha,F ha!FBGive up?F")	-- 93
@@ -6377,37 +6377,37 @@ monsterScripts = {
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=11}
 			end--if
 		end,
 	},
 	[308] = {	--  0x0fb2bb-0x0fb2c9 Head
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
 		end,
 	},
 	[309] = {	--  0x0fb2c9-0x0fb314 Whelk Head
-		think=||do
+		act=|:|do
 			if battleFlagGet(0)
-			and monsterTimer() < 20
+			and monsterTimer(self) > 40
 			then
 				show{target=1, anim=9}
 				battleFlagClear(0)
 			end--if
-			if var[36] > 2
+			if battleVarGet(36) >= 2
 			then
 				battleVarSet(36, 0)
 				hideAndAllowTargeting{target=1, anim=8}
-				misc(0, 0)
+				resetMonsterTimer(self)
 				battleFlagSet(0)
 			end--if
 			if not battleFlagGet(0)
@@ -6417,9 +6417,9 @@ monsterScripts = {
 				pickAttack(238, 111, 239)	-- options: Battle, El Nino, Special
 			end--if
 		end,
-		counter=||do
+		counter=|:|do
 			if not battleFlagGet(24)
-			and thisEnemyIsDead()
+			and isDead(self)
 			then
 				battleFlagSet(24)
 				hideAndDisableTargeting{target="all enemies", anim=12}
@@ -6431,56 +6431,56 @@ monsterScripts = {
 		end,
 	},
 	[310] = {	--  0x0fb314-0x0fb351 Colossus
-		think=||do
+		act=|:|do
 			if wasTargetedWithAction("Blitz", "SwdTech")
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 239, 232)	-- options: Battle, Special, Lode Stone
 				passTurn()
 				pickAttack(236, 188, 232)	-- options: Fire Wall, Magnitude8, Lode Stone
 			end--if
 			if targetIsValid(11)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 236, 239)	-- options: Battle, Fire Wall, Special
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 188, 232)	-- options: Battle, Magnitude8, Lode Stone
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 238, 236)	-- options: Battle, Battle, Fire Wall
 			end--if
 			pickAttack(238, 236, 239)	-- options: Battle, Fire Wall, Special
 			passTurn()
 			pickAttack(238, 238, 236)	-- options: Battle, Battle, Fire Wall
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
 		end,
 	},
 	[311] = {	--  0x0fb351-0x0fb354 CzarDragon
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[312] = {	--  0x0fb354-0x0fb3e6 Master Pug
-		think=||do
-			if monsterTimer() < 15
+		act=|:|do
+			if monsterTimer(self) > 30
 			then
-				misc(0, 0)
+				resetMonsterTimer(self)
 				doAttack(193)	-- WallChange
 				anim(4, 4, 0)
 				battleVarInc(3, 1)
 			end--if
-			if var[3] > 7
+			if battleVarGet(3) >= 7
 			then
 				battleVarSet(3, 0)
-				setTarget(68)
+				changeAttackTarget(68)
 				doAttack(239)	-- Special
 				hideButDontEndBattle{target=3, anim=10}
 				anim(7, 4, 0)
@@ -6488,48 +6488,48 @@ monsterScripts = {
 			end--if
 			if wasHitWithElement(54, 2)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(254, 9, 9)	-- options: nothing, 🔴Fire 3, 🔴Fire 3
 			end--if
 			if wasHitWithElement(54, 1)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(254, 10, 10)	-- options: nothing, 🔴Ice 3, 🔴Ice 3
 			end--if
 			if wasHitWithElement(54, 16)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(254, 11, 11)	-- options: nothing, 🔴Bolt 3, 🔴Bolt 3
 			end--if
 			if wasHitWithElement(54, 32)
 			then
-				setTarget(67)
+				changeAttackTarget(67)
 				pickAttack(254, 8, 8)	-- options: nothing, 🔴Bio, 🔴Bio
 			end--if
 			if wasHitWithElement(54, 4)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(254, 22, 22)	-- options: nothing, 🔴W Wind, 🔴W Wind
 			end--if
 			if wasHitWithElement(54, 8)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(254, 14, 14)	-- options: nothing, 🔴Pearl, 🔴Pearl
 			end--if
 			if wasHitWithElement(54, 128)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(254, 21, 21)	-- options: nothing, 🔴Quake, 🔴Quake
 			end--if
 			if wasHitWithElement(54, 64)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(254, 141, 141)	-- options: nothing, CleanSweep, CleanSweep
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -6540,10 +6540,10 @@ monsterScripts = {
 		end,
 	},
 	[314] = {	--  0x0fb3e6-0x0fb403 Merchant
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Steal")
 			then
 				battleFlagSet(108)
@@ -6557,18 +6557,18 @@ monsterScripts = {
 		end,
 	},
 	[315] = {	--  0x0fb403-0x0fb40e B.Day Suit
-		think=||do
+		act=|:|do
 			dialog("Wh…whew!!F")	-- 8
-			setTarget(self)
+			changeAttackTarget(self)
 			pickAttack(194, 194, 194)	-- options: Escape, Escape, Escape
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[316] = {	--  0x0fb40e-0x0fb47b Tentacle
-		think=||do
+		act=|:|do
 			if battleFlagGet(295)
-			and monsterTimer() < 30
+			and monsterTimer(self) > 60
 			then
 				doAttack(219)	-- Discard
 			end--if
@@ -6594,21 +6594,21 @@ monsterScripts = {
 			end--if
 			if not battleFlagGet(295)
 			then
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(238, 8, 239)	-- options: Battle, 🔴Bio, Special
 				passTurn()
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(239, 176, 239)	-- options: Special, Entwine, Special
 				passTurn()
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(238, 8, 239)	-- options: Battle, 🔴Bio, Special
 				passTurn()
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(3, 239, 176)	-- options: 🔴Poison, Special, Entwine
 			end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			and battleFlagGet(295)
 			then
 				doAttack(219)	-- Discard
@@ -6621,9 +6621,9 @@ monsterScripts = {
 		end,
 	},
 	[317] = {	--  0x0fb47b-0x0fb4e8 Tentacle
-		think=||do
+		act=|:|do
 			if battleFlagGet(295)
-			and monsterTimer() < 30
+			and monsterTimer(self) > 60
 			then
 				doAttack(219)	-- Discard
 			end--if
@@ -6649,21 +6649,21 @@ monsterScripts = {
 			end--if
 			if not battleFlagGet(295)
 			then
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 				passTurn()
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(238, 176, 239)	-- options: Battle, Entwine, Special
 				passTurn()
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(238, 8, 239)	-- options: Battle, 🔴Bio, Special
 				passTurn()
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(3, 239, 176)	-- options: 🔴Poison, Special, Entwine
 			end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			and battleFlagGet(295)
 			then
 				doAttack(219)	-- Discard
@@ -6676,9 +6676,9 @@ monsterScripts = {
 		end,
 	},
 	[318] = {	--  0x0fb4e8-0x0fb555 Tentacle
-		think=||do
+		act=|:|do
 			if battleFlagGet(295)
-			and monsterTimer() < 30
+			and monsterTimer(self) > 60
 			then
 				doAttack(219)	-- Discard
 			end--if
@@ -6704,21 +6704,21 @@ monsterScripts = {
 			end--if
 			if not battleFlagGet(295)
 			then
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(238, 8, 239)	-- options: Battle, 🔴Bio, Special
 				passTurn()
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(238, 176, 239)	-- options: Battle, Entwine, Special
 				passTurn()
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 				passTurn()
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(3, 239, 176)	-- options: 🔴Poison, Special, Entwine
 			end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			and battleFlagGet(295)
 			then
 				doAttack(219)	-- Discard
@@ -6731,9 +6731,9 @@ monsterScripts = {
 		end,
 	},
 	[319] = {	--  0x0fb555-0x0fb57c RightBlade
-		think=||do
+		act=|:|do
 			if enemyIsDead(7)
-			and monsterTimer() < 15
+			and monsterTimer(self) > 30
 			then
 				showAndSetHPToMax{target=7, anim=8}
 			end--if
@@ -6742,19 +6742,19 @@ monsterScripts = {
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				showAndSetHPToMax{target=7, anim=0}
 				hideAndAllowTargeting{target=7, anim=9}
-				misc(0, 0)
+				resetMonsterTimer(self)
 			end--if
 		end,
 	},
 	[320] = {	--  0x0fb57c-0x0fb5a8 Left Blade
-		think=||do
+		act=|:|do
 			if enemyIsDead(1)
-			and monsterTimer() < 30
+			and monsterTimer(self) > 60
 			then
 				showAndSetHPToMax{target=1, anim=8}
 			end--if
@@ -6765,19 +6765,19 @@ monsterScripts = {
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				showAndSetHPToMax{target=1, anim=0}
 				hideAndAllowTargeting{target=1, anim=9}
-				misc(0, 0)
+				resetMonsterTimer(self)
 			end--if
 		end,
 	},
 	[321] = {	--  0x0fb5a8-0x0fb5cf Rough
-		think=||do
+		act=|:|do
 			if enemyIsDead(7)
-			and monsterTimer() < 20
+			and monsterTimer(self) > 40
 			then
 				showAndSetHPToMax{target=7, anim=8}
 			end--if
@@ -6786,19 +6786,19 @@ monsterScripts = {
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				showAndSetHPToMax{target=7, anim=0}
 				hideAndAllowTargeting{target=7, anim=9}
-				misc(0, 0)
+				resetMonsterTimer(self)
 			end--if
 		end,
 	},
 	[322] = {	--  0x0fb5cf-0x0fb5f6 Striker
-		think=||do
+		act=|:|do
 			if enemyIsDead(1)
-			and monsterTimer() < 40
+			and monsterTimer(self) > 80
 			then
 				showAndSetHPToMax{target=1, anim=8}
 			end--if
@@ -6807,25 +6807,25 @@ monsterScripts = {
 				pickAttack(238, 238, 215)	-- options: Battle, Battle, Shrapnel
 			end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				showAndSetHPToMax{target=1, anim=0}
 				hideAndAllowTargeting{target=1, anim=9}
-				misc(0, 0)
+				resetMonsterTimer(self)
 			end--if
 		end,
 	},
 	[324] = {	--  0x0fb5f6-0x0fb638 Tritoch
-		think=||do
+		act=|:|do
 			pickAttack(26, 26, 10)	-- options: 🔵Rasp, 🔵Rasp, 🔴Ice 3
 			passTurn()
 			pickAttack(10, 10, 26)	-- options: 🔴Ice 3, 🔴Ice 3, 🔵Rasp
 			passTurn()
 			pickAttack(26, 207, 10)	-- options: 🔵Rasp, Cold Dust, 🔴Ice 3
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -6835,35 +6835,35 @@ monsterScripts = {
 			end--if
 			if wasTargetedWithAction("SwdTech", "Tools")
 			then
-				setTarget(69)
+				changeAttackTarget(69)
 				pickAttack(254, 254, 207)	-- options: nothing, nothing, Cold Dust
 			end--if
 			if wasTargetedWithAction("Blitz", "Lore")
 			then
-				setTarget(69)
+				changeAttackTarget(69)
 				pickAttack(254, 254, 207)	-- options: nothing, nothing, Cold Dust
 			end--if
 			if wasTargetedWithAction("Sketch", "Rage")
 			then
-				setTarget(69)
+				changeAttackTarget(69)
 				pickAttack(254, 254, 207)	-- options: nothing, nothing, Cold Dust
 			end--if
 		end,
 	},
 	[325] = {	--  0x0fb638-0x0fb660 Laser Gun
-		think=||do
+		act=|:|do
 			if self.hp < 1536
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(182, 182, 181)	-- options: Diffuser, Diffuser, Tek Laser
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(182, 182, 181)	-- options: Diffuser, Diffuser, Tek Laser
 			end--if
 			pickAttack(180, 181, 181)	-- options: Atomic Ray, Tek Laser, Tek Laser
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			and numEnemiesAlive() <= 2
 			then
 				battleFlagSet(0)
@@ -6872,54 +6872,54 @@ monsterScripts = {
 		end,
 	},
 	[326] = {	--  0x0fb660-0x0fb662 Speck
-		think=||do
+		act=|:|do
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[327] = {	--  0x0fb662-0x0fb680 MissileBay
-		think=||do
+		act=|:|do
 			if self.hp < 1536
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(221)	-- Missile
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(205, 221, 221)	-- options: Launcher, Missile, Missile
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(205)	-- Launcher
 			end--if
 			doAttack(221)	-- Missile
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target=15, anim=1}
 			end--if
 		end,
 	},
 	[328] = {	--  0x0fb680-0x0fb6f2 Chadarnook
-		think=||do
-			if monsterTimer() < 40
+		act=|:|do
+			if monsterTimer(self) > 80
 			then
-				misc(0, 0)
+				resetMonsterTimer(self)
 				battleVarSet(3, 1)
 				show{target=0, anim=14}
 				hideAndDisableTargeting{target=1, anim=14}
 			end--if
 			if self.hp < 15360
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 190, 11)	-- options: Battle, Flash Rain, 🔴Bolt 3
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(190, 11, 190)	-- options: Flash Rain, 🔴Bolt 3, Flash Rain
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(190, 238, 11)	-- options: Flash Rain, Battle, 🔴Bolt 3
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(190, 11, 238)	-- options: Flash Rain, 🔴Bolt 3, Battle
 			end--if
 			pickAttack(238, 238, 11)	-- options: Battle, Battle, 🔴Bolt 3
@@ -6931,8 +6931,8 @@ monsterScripts = {
 			pickAttack(238, 7, 254)	-- options: Battle, 🔴Bolt 2, nothing
 			--end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				dialog("I…I'm…FBThis can't be……F")	-- 122
 				hideAndDisableTargeting{target="all enemies", anim=12}
@@ -6942,7 +6942,7 @@ monsterScripts = {
 				pickAttack(254, 254, 7)	-- options: nothing, nothing, 🔴Bolt 2
 				battleVarInc(0, 1)
 			end--if
-			if var[0] > 4
+			if battleVarGet(0) >= 4
 			then
 				battleVarSet(0, 0)
 				battleVarSet(3, 0)
@@ -6952,7 +6952,7 @@ monsterScripts = {
 		end,
 	},
 	[329] = {	--  0x0fb6f2-0x0fb720 Ice Dragon
-		think=||do
+		act=|:|do
 			pickAttack(238, 197, 197)	-- options: Battle, N. Cross, N. Cross
 			passTurn()
 			pickAttack(238, 187, 187)	-- options: Battle, Absolute 0, Absolute 0
@@ -6960,14 +6960,14 @@ monsterScripts = {
 			pickAttack(238, 116, 187)	-- options: Battle, Surge, Absolute 0
 			--end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
-			if thisEnemyIsDead()
+			if isDead(self)
 			then
-				misc(4, 0)
+				resetBattleTimer()
 				pickAttack(254, 254, 116)	-- options: nothing, nothing, Surge
 			end--if
 			if wasTargeted()
@@ -6977,7 +6977,7 @@ monsterScripts = {
 		end,
 	},
 	[330] = {	--  0x0fb720-0x0fb73c Kefka
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 			passTurn()
 			pickAttack(238, 238, 3)	-- options: Battle, Battle, 🔴Poison
@@ -6986,31 +6986,31 @@ monsterScripts = {
 			passTurn()
 			pickAttack(30, 4, 1)	-- options: 🔵Muddle, 🔴Drain, 🔴Ice
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				dialog("Don't think you won.FBI'll be back!F")	-- 21
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(194)	-- Escape
 			end--if
 		end,
 	},
 	[331] = {	--  0x0fb73c-0x0fb76a Storm Drgn
-		think=||do
+		act=|:|do
 			if self.hp < 15360
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 238, 143)	-- options: Battle, Battle, Aero
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 239, 178)	-- options: Battle, Special, Cyclonic
 			end--if
 			pickAttack(238, 101, 103)	-- options: Battle, Wind Slash, Rage
 			passTurn()
 			pickAttack(238, 101, 238)	-- options: Battle, Wind Slash, Battle
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -7021,14 +7021,14 @@ monsterScripts = {
 		end,
 	},
 	[332] = {	--  0x0fb76a-0x0fb7a0 Dirt Drgn
-		think=||do
-			if monsterTimer() < 20
+		act=|:|do
+			if monsterTimer(self) > 40
 			then
-				misc(0, 0)
+				resetMonsterTimer(self)
 			end--if
 			if targetHasStatus{target=68, status=31}
 			then
-				setTarget(67)
+				changeAttackTarget(67)
 				doAttack(195)	-- 50 Gs
 			end--if
 			pickAttack(238, 21, 21)	-- options: Battle, 🔴Quake, 🔴Quake
@@ -7040,8 +7040,8 @@ monsterScripts = {
 			pickAttack(238, 238, 237)	-- options: Battle, Battle, Slide
 			--end--if
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -7052,21 +7052,21 @@ monsterScripts = {
 		end,
 	},
 	[333] = {	--  0x0fb7a0-0x0fb7ad Ipooh
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 			if enemyIsDead(5)
 			then
-				misc(6, 48)
+				makeTargetable(48)
 			end--if
 		end,
 	},
 	[334] = {	--  0x0fb7ad-0x0fb7bb Leader
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
 			then
 				pickAttack(254, 254, 239)	-- options: nothing, nothing, Special
@@ -7074,21 +7074,21 @@ monsterScripts = {
 		end,
 	},
 	[335] = {	--  0x0fb7bb-0x0fb7be Grunt
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[336] = {	--  0x0fb7be-0x0fb87a Gold Drgn
-		think=||do
+		act=|:|do
 			if battleFlagGet(0)
-			and var[3] > 2
+			and battleVarGet(3) >= 2
 			then
 				battleFlagClear(0)
 				battleVarSet(36, 0)
 				battleVarSet(3, 0)
-				setTarget(67)
+				changeAttackTarget(67)
 				doAttack(11)	-- 🔴Bolt 3
 			end--if
 			if battleFlagGet(0)
@@ -7121,17 +7121,17 @@ monsterScripts = {
 			end--if
 			if targetHasStatus{target=54, status=23}
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(238)	-- Battle
 				passTurn()
-				setTarget(self)
+				changeAttackTarget(self)
 				pickAttack(7, 7, 2)	-- options: 🔴Bolt 2, 🔴Bolt 2, 🔴Bolt
 				passTurn()
 				battleFlagClear(1)
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(238)	-- Battle
 				passTurn()
-				setTarget(self)
+				changeAttackTarget(self)
 				pickAttack(254, 7, 2)	-- options: nothing, 🔴Bolt 2, 🔴Bolt
 				battleFlagClear(1)
 			end--if
@@ -7142,8 +7142,8 @@ monsterScripts = {
 			battleFlagClear(1)
 			pickAttack(7, 2, 2)	-- options: 🔴Bolt 2, 🔴Bolt, 🔴Bolt
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -7152,7 +7152,7 @@ monsterScripts = {
 			then
 				battleVarInc(36, 1)
 			end--if
-			if var[36] > 4
+			if battleVarGet(36) >= 4
 			and not battleFlagGet(0)
 			then
 				battleFlagSet(0)
@@ -7166,21 +7166,21 @@ monsterScripts = {
 		end,
 	},
 	[337] = {	--  0x0fb87a-0x0fb8a5 Skull Drgn
-		think=||do
-			setTarget(71)
+		act=|:|do
+			changeAttackTarget("nothing")
 			pickAttack(238, 139, 107)	-- options: Battle, Condemned, Elf Fire
 			passTurn()
-			setTarget(71)
+			changeAttackTarget("nothing")
 			pickAttack(238, 139, 108)	-- options: Battle, Condemned, Specter
 			passTurn()
-			setTarget(71)
+			changeAttackTarget("nothing")
 			pickAttack(238, 139, 107)	-- options: Battle, Condemned, Elf Fire
 			passTurn()
-			setTarget(68)
+			changeAttackTarget(68)
 			doAttack(214)	-- Disaster
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target=self, anim=12}
 			end--if
@@ -7191,7 +7191,7 @@ monsterScripts = {
 		end,
 	},
 	[338] = {	--  0x0fb8a5-0x0fb963 Blue Drgn
-		think=||do
+		act=|:|do
 			if not battleFlagGet(288)
 			then
 				doAttack(141)	-- CleanSweep
@@ -7199,7 +7199,7 @@ monsterScripts = {
 			end--if
 			if battleTimer() < 40
 			then
-				misc(4, 0)
+				resetBattleTimer()
 				doAttack(141)	-- CleanSweep
 			end--if
 			if not battleFlagGet(289)
@@ -7207,9 +7207,9 @@ monsterScripts = {
 			and targetDoesntHaveStatus{target=54, status=19}
 			and targetDoesntHaveStatus{target=54, status=22}
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(25)	-- 🔵Slow
-				setTarget(72)
+				changeAttackTarget(72)
 				doAttack(158)	-- Rippler
 				battleFlagSet(289)
 			end--if
@@ -7218,9 +7218,9 @@ monsterScripts = {
 			and targetDoesntHaveStatus{target=54, status=19}
 			and targetDoesntHaveStatus{target=54, status=22}
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(25)	-- 🔵Slow
-				setTarget(73)
+				changeAttackTarget(73)
 				doAttack(158)	-- Rippler
 				battleFlagSet(289)
 			end--if
@@ -7229,9 +7229,9 @@ monsterScripts = {
 			and targetDoesntHaveStatus{target=54, status=19}
 			and targetDoesntHaveStatus{target=54, status=22}
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(25)	-- 🔵Slow
-				setTarget(74)
+				changeAttackTarget(74)
 				doAttack(158)	-- Rippler
 				battleFlagSet(289)
 			end--if
@@ -7240,18 +7240,18 @@ monsterScripts = {
 			and targetDoesntHaveStatus{target=54, status=19}
 			and targetDoesntHaveStatus{target=54, status=22}
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(25)	-- 🔵Slow
-				setTarget(75)
+				changeAttackTarget(75)
 				doAttack(158)	-- Rippler
 				battleFlagSet(289)
 			end--if
 			if self.hp < 16384
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 142, 142)	-- options: Battle, Aqua Rake, Aqua Rake
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 190, 190)	-- options: Battle, Flash Rain, Flash Rain
 				battleFlagClear(289)
 			end--if
@@ -7260,8 +7260,8 @@ monsterScripts = {
 			pickAttack(238, 238, 169)	-- options: Battle, Battle, Acid Rain
 			battleFlagClear(289)
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target=self, anim=12}
 			end--if
@@ -7276,16 +7276,16 @@ monsterScripts = {
 		end,
 	},
 	[339] = {	--  0x0fb963-0x0fb9f5 Red Dragon
-		think=||do
-			if monsterTimer() < 40
+		act=|:|do
+			if monsterTimer(self) > 80
 			then
-				misc(0, 0)
+				resetMonsterTimer(self)
 				pickAttack(204, 149, 198)	-- options: S. Cross, L.4 Flare, Flare Star
 			end--if
 			if not battleFlagGet(288)
 			and targetHasStatus{target=72, status=23}
 			then
-				setTarget(72)
+				changeAttackTarget(72)
 				doAttack(239)	-- Special
 				dialog("Remove “Rflect”")	-- 118
 				battleFlagSet(288)
@@ -7293,7 +7293,7 @@ monsterScripts = {
 			if not battleFlagGet(288)
 			and targetHasStatus{target=73, status=23}
 			then
-				setTarget(73)
+				changeAttackTarget(73)
 				doAttack(239)	-- Special
 				dialog("Remove “Rflect”")	-- 118
 				battleFlagSet(288)
@@ -7301,7 +7301,7 @@ monsterScripts = {
 			if not battleFlagGet(288)
 			and targetHasStatus{target=74, status=23}
 			then
-				setTarget(74)
+				changeAttackTarget(74)
 				doAttack(239)	-- Special
 				dialog("Remove “Rflect”")	-- 118
 				battleFlagSet(288)
@@ -7309,17 +7309,17 @@ monsterScripts = {
 			if not battleFlagGet(288)
 			and targetHasStatus{target=75, status=23}
 			then
-				setTarget(75)
+				changeAttackTarget(75)
 				doAttack(239)	-- Special
 				dialog("Remove “Rflect”")	-- 118
 				battleFlagSet(288)
 			end--if
 			if self.hp < 10240
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(15, 9, 15)	-- options: 🔴Flare, 🔴Fire 3, 🔴Flare
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(15, 9, 15)	-- options: 🔴Flare, 🔴Fire 3, 🔴Flare
 				battleFlagClear(288)
 			end--if
@@ -7328,8 +7328,8 @@ monsterScripts = {
 			pickAttack(5, 5, 179)	-- options: 🔴Fire 2, 🔴Fire 2, Fire Ball
 			battleFlagClear(288)
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target=self, anim=12}
 				battleFlagClear(288)
@@ -7341,94 +7341,94 @@ monsterScripts = {
 		end,
 	},
 	[340] = {	--  0x0fb9f5-0x0fba6f Piranha
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			and battleTimer() < 60
 			and numEnemiesAlive() <= 0
 			then
-				misc(13, 0)
+				hideMonster(self)
 				showAndSetHPToMax{target=31, anim=4}
 			end--if
 			if numEnemiesAlive() <= 0
-			and thisEnemyIsDead()
+			and isDead(self)
 			and battlePlaceAvailable(0)
 			then
-				misc(13, 0)
+				hideMonster(self)
 				showAndSetHPToMax{target=21, anim=4}
 			end--if
 			if numEnemiesAlive() <= 0
-			and thisEnemyIsDead()
+			and isDead(self)
 			and battlePlaceAvailable(1)
 			then
-				misc(13, 0)
+				hideMonster(self)
 				showAndSetHPToMax{target=16, anim=4}
 			end--if
 			if numEnemiesAlive() <= 0
-			and thisEnemyIsDead()
+			and isDead(self)
 			and battlePlaceAvailable(3)
 			then
-				misc(13, 0)
+				hideMonster(self)
 				showAndSetHPToMax{target=25, anim=4}
 			end--if
 			if numEnemiesAlive() <= 0
-			and thisEnemyIsDead()
+			and isDead(self)
 			and battlePlaceAvailable(7)
 			then
-				misc(13, 0)
+				hideMonster(self)
 				showAndSetHPToMax{target=4, anim=4}
 			end--if
 			if numEnemiesAlive() <= 0
-			and thisEnemyIsDead()
+			and isDead(self)
 			and battlePlaceAvailable(15)
 			then
-				misc(13, 0)
+				hideMonster(self)
 				showAndSetHPToMax{target=13, anim=4}
 			end--if
 		end,
 	},
 	[341] = {	--  0x0fba6f-0x0fba87 Rizopas
-		think=||do
+		act=|:|do
 			pickAttack(238, 239, 184)	-- options: Battle, Special, Mega Volt
 			pickAttack(238, 1, 1)	-- options: Battle, 🔴Ice, 🔴Ice
 			passTurn()
 			pickAttack(111, 238, 238)	-- options: El Nino, Battle, Battle
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
 		end,
 	},
 	[342] = {	--  0x0fba87-0x0fbaa1 Specter
-		think=||do
+		act=|:|do
 			pickAttack(1, 238, 254)	-- options: 🔴Ice, Battle, nothing
 			passTurn()
 			pickAttack(238, 1, 254)	-- options: Battle, 🔴Ice, nothing
 			passTurn()
 			pickAttack(254, 238, 189)	-- options: nothing, Battle, Raid
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
 			then
-				setTarget(69)
+				changeAttackTarget(69)
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			end--if
 		end,
 	},
 	[343] = {	--  0x0fbaa1-0x0fbaba Short Arm
-		think=||do
+		act=|:|do
 			if self.hp < 10112
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
 			then
 				pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
@@ -7436,12 +7436,12 @@ monsterScripts = {
 		end,
 	},
 	[344] = {	--  0x0fbaba-0x0fbaea Long Arm
-		think=||do
+		act=|:|do
 			if self.hp < 10240
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			end--if
 			doAttack(238)	-- Battle
@@ -7450,10 +7450,10 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 227, 227)	-- options: Battle, Shock Wave, Shock Wave
 		end,
-		counter=||do
+		counter=|:|do
 			if numEnemiesAlive() <= 0
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(254, 227, 227)	-- options: nothing, Shock Wave, Shock Wave
 				pickAttack(227, 254, 227)	-- options: Shock Wave, nothing, Shock Wave
 				pickAttack(227, 227, 254)	-- options: Shock Wave, Shock Wave, nothing
@@ -7461,21 +7461,21 @@ monsterScripts = {
 		end,
 	},
 	[345] = {	--  0x0fbaea-0x0fbb3e Face
-		think=||do
+		act=|:|do
 			if self.hp < 10240
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(239, 239, 226)	-- options: Special, Special, Dread
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(239, 239, 226)	-- options: Special, Special, Dread
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(239, 239, 226)	-- options: Special, Special, Dread
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(239, 239, 226)	-- options: Special, Special, Dread
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(226, 188, 201)	-- options: Dread, Magnitude8, R.Polarity
 			end--if
 			pickAttack(201, 254, 254)	-- options: R.Polarity, nothing, nothing
@@ -7486,26 +7486,26 @@ monsterScripts = {
 			passTurn()
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			passTurn()
-			setTarget(57)
+			changeAttackTarget(57)
 			pickAttack(28, 28, 31)	-- options: 🔵Safe, 🔵Safe, 🔵Haste
 			passTurn()
-			setTarget(71)
+			changeAttackTarget("nothing")
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=||do
+		counter=|:|do
 			if numEnemiesAlive() <= 0
-			and thisEnemyIsDead()
+			and isDead(self)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(21)	-- 🔴Quake
 			end--if
 		end,
 	},
 	[346] = {	--  0x0fbb3e-0x0fbb62 Tiger
-		think=||do
+		act=|:|do
 			if self.hp < 11520
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(204, 197, 198)	-- options: S. Cross, N. Cross, Flare Star
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			end--if
@@ -7517,20 +7517,20 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 254, 254)	-- options: Battle, nothing, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[347] = {	--  0x0fbb62-0x0fbb8b Tools
-		think=||do
+		act=|:|do
 			if self.hp < 11520
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(182, 212, 181)	-- options: Diffuser, Grav Bomb, Tek Laser
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(182, 221, 187)	-- options: Diffuser, Missile, Absolute 0
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(175, 212, 187)	-- options: Delta Hit, Grav Bomb, Absolute 0
 			end--if
 			pickAttack(182, 212, 181)	-- options: Diffuser, Grav Bomb, Tek Laser
@@ -7539,69 +7539,69 @@ monsterScripts = {
 			passTurn()
 			pickAttack(175, 212, 180)	-- options: Delta Hit, Grav Bomb, Atomic Ray
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[348] = {	--  0x0fbb8b-0x0fbc00 Magic
-		think=||do
+		act=|:|do
 			if self.hp < 20096
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(11, 11, 27)	-- options: 🔴Bolt 3, 🔴Bolt 3, 🔵Mute
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(14, 15, 26)	-- options: 🔴Pearl, 🔴Flare, 🔵Rasp
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(9, 6, 11)	-- options: 🔴Fire 3, 🔴Ice 2, 🔴Bolt 3
 			end--if
 			if self.hp < 30720
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(36, 32, 53)	-- options: 🔵Rflect, 🔵Stop, ⚪Life 3
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(10, 11, 29)	-- options: 🔴Ice 3, 🔴Bolt 3, 🔵Sleep
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(14, 15, 40)	-- options: 🔴Pearl, 🔴Flare, 🔵Slow 2
 			end--if
-			setTarget(71)
+			changeAttackTarget("nothing")
 			pickAttack(39, 31, 35)	-- options: 🔵Haste2, 🔵Haste, 🔵Imp
 			passTurn()
 			pickAttack(9, 9, 30)	-- options: 🔴Fire 3, 🔴Fire 3, 🔵Muddle
 			passTurn()
 			pickAttack(3, 4, 8)	-- options: 🔴Poison, 🔴Drain, 🔴Bio
-			setTarget(68)
+			changeAttackTarget(68)
 			pickAttack(44, 254, 254)	-- options: 🔵Dispel, nothing, nothing
 			pickAttack(44, 254, 254)	-- options: 🔵Dispel, nothing, nothing
 		end,
-		counter=||do
+		counter=|:|do
 			if self.hp < 5120
 			and wasTargeted()
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(17, 254, 254)	-- options: 🔴Quartr, nothing, nothing
-				setTarget(68)
+				changeAttackTarget(68)
 				pickAttack(44, 44, 254)	-- options: 🔵Dispel, 🔵Dispel, nothing
 				pickAttack(44, 44, 254)	-- options: 🔵Dispel, 🔵Dispel, nothing
 			end--if
 			if self.hp < 10240
 			and wasTargeted()
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(17, 254, 254)	-- options: 🔴Quartr, nothing, nothing
 			end--if
 		end,
 	},
 	[349] = {	--  0x0fbc00-0x0fbc13 Hit
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(239)	-- Special
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
@@ -7616,10 +7616,10 @@ monsterScripts = {
 		end,
 	},
 	[350] = {	--  0x0fbc13-0x0fbc35 Girl
-		think=||do
+		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
-				setTarget(61)
+				changeAttackTarget(61)
 				doAttack(49)	-- ⚪Life 2
 			end--if
 			pickAttack(147, 147, 254)	-- options: Pearl Wind, Pearl Wind, nothing
@@ -7632,37 +7632,37 @@ monsterScripts = {
 			passTurn()
 			pickAttack(147, 254, 254)	-- options: Pearl Wind, nothing, nothing
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[351] = {	--  0x0fbc35-0x0fbc62 Sleep
-		think=||do
+		act=|:|do
 			if self.hp < 10240
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(223)	-- Meteo
 			end--if
 			pickAttack(22, 23, 254)	-- options: 🔴W Wind, 🔴Merton, nothing
 			passTurn()
 			pickAttack(238, 238, 139)	-- options: Battle, Battle, Condemned
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(239)	-- Special
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			end--if
 			if self.hp < 10240
 			and wasTargeted()
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(223, 210, 254)	-- options: Meteo, Train, nothing
 			end--if
 		end,
 	},
 	[352] = {	--  0x0fbc62-0x0fbc87 Hidonite
-		think=||do
+		act=|:|do
 			pickAttack(238, 254, 239)	-- options: Battle, nothing, Special
 			passTurn()
 			pickAttack(254, 238, 238)	-- options: nothing, Battle, Battle
@@ -7671,10 +7671,10 @@ monsterScripts = {
 			passTurn()
 			pickAttack(239, 254, 238)	-- options: Special, nothing, Battle
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
-				misc(4, 0)
+				resetBattleTimer()
 			end--if
 			if wasTargeted()
 			then
@@ -7683,7 +7683,7 @@ monsterScripts = {
 		end,
 	},
 	[353] = {	--  0x0fbc87-0x0fbcac Hidonite
-		think=||do
+		act=|:|do
 			pickAttack(238, 254, 254)	-- options: Battle, nothing, nothing
 			passTurn()
 			pickAttack(238, 254, 239)	-- options: Battle, nothing, Special
@@ -7692,10 +7692,10 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 254, 239)	-- options: Battle, nothing, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
-				misc(4, 0)
+				resetBattleTimer()
 			end--if
 			if wasTargeted()
 			then
@@ -7704,7 +7704,7 @@ monsterScripts = {
 		end,
 	},
 	[354] = {	--  0x0fbcac-0x0fbcd1 Hidonite
-		think=||do
+		act=|:|do
 			pickAttack(254, 238, 238)	-- options: nothing, Battle, Battle
 			passTurn()
 			pickAttack(238, 254, 239)	-- options: Battle, nothing, Special
@@ -7713,10 +7713,10 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 254, 239)	-- options: Battle, nothing, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
-				misc(4, 0)
+				resetBattleTimer()
 			end--if
 			if wasTargeted()
 			then
@@ -7725,17 +7725,17 @@ monsterScripts = {
 		end,
 	},
 	[359] = {	--  0x0fbcd1-0x0fbd36 SoulSaver
-		think=||do
+		act=|:|do
 			if enemyIsAlive(0)
 			and targetDoesntHaveStatus{target=54, status=23}
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(36)	-- 🔵Rflect
 			end--if
 			if not battleFlagGet(288)
 			and self.mp < 16
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(239)	-- Special
 				battleFlagSet(288)
 			end--if
@@ -7748,10 +7748,10 @@ monsterScripts = {
 				pickAttack(9, 10, 254)	-- options: 🔴Fire 3, 🔴Ice 3, nothing
 				battleFlagClear(288)
 			end--if
-			setTarget(48)
+			changeAttackTarget(48)
 			pickAttack(45, 254, 254)	-- options: ⚪Cure, nothing, nothing
 		end,
-		counter=||do
+		counter=|:|do
 			if battlePlaceAvailable(7)
 			and enemyIsDead(7)
 			then
@@ -7771,7 +7771,7 @@ monsterScripts = {
 		end,
 	},
 	[360] = {	--  0x0fbd36-0x0fbdb5 Ultros
-		think=||do
+		act=|:|do
 			if not battleFlagGet(288)
 			then
 				dialog("No, really,FBthis is our LAST battle!FBTrust me!F")	-- 81
@@ -7779,21 +7779,21 @@ monsterScripts = {
 			end--if
 			if battleFlagGet(289)
 			and not battleFlagGet(292)
-			and var[0] > 2
+			and battleVarGet(0) >= 2
 			then
 				dialog("Ultros:FBI was drowsing the other dayFBwhen Mr. Chupon gnawed onFBmy head!FBHe needed something toFBpolish his teeth on!F")	-- 86
 				battleFlagSet(292)
 			end--if
 			if battleFlagGet(289)
 			and not battleFlagGet(291)
-			and var[0] > 1
+			and battleVarGet(0) >= 1
 			then
 				dialog("Ultros:FBBetter not irritate him!FBHe gets hungry when he'sFBirritated…F")	-- 82
 				battleFlagSet(291)
 			end--if
 			if battleFlagGet(289)
 			and not battleFlagGet(290)
-			and var[0] > 0
+			and battleVarGet(0) >= 0
 			then
 				dialog("Ultros:FBMr. Chupon's taciturn,FBbut terribly powerful!F")	-- 84
 				battleFlagSet(290)
@@ -7809,7 +7809,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 208, 239)	-- options: Battle, Tentacle, Special
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
 			and not battleFlagGet(289)
 			and self.hp < 12800
@@ -7822,10 +7822,10 @@ monsterScripts = {
 		end,
 	},
 	[361] = {	--  0x0fbdb5-0x0fbdd8 Naughty
-		think=||do
+		act=|:|do
 			if targetHasStatus{target=54, status=5}
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(35)	-- 🔵Imp
 				doAttack(194)	-- Escape
 			end--if
@@ -7835,19 +7835,19 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 6, 186)	-- options: Battle, 🔴Ice 2, Blizzard
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Magic")
 			then
-				setTarget(69)
+				changeAttackTarget(69)
 				pickAttack(254, 254, 172)	-- options: nothing, nothing, Mute
 			end--if
 		end,
 	},
 	[362] = {	--  0x0fbdd8-0x0fbdfd Phunbaba
-		think=||do
+		act=|:|do
 			if not battleFlagGet(0)
 			then
-				misc(1, 54)
+				makeInvisible(54)
 				battleFlagSet(0)
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
@@ -7856,70 +7856,70 @@ monsterScripts = {
 			passTurn()
 			pickAttack(7, 144, 239)	-- options: 🔴Bolt 2, Blow Fish, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
 		end,
 	},
 	[363] = {	--  0x0fbdfd-0x0fbe22 Phunbaba
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(7, 7, 11)	-- options: 🔴Bolt 2, 🔴Bolt 2, 🔴Bolt 3
 			passTurn()
 			pickAttack(7, 144, 239)	-- options: 🔴Bolt 2, Blow Fish, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			and self.hp < 20480
 			then
-				setTarget(self)
+				changeAttackTarget(self)
 				doAttack(194)	-- Escape
 			end--if
 		end,
 	},
 	[364] = {	--  0x0fbe22-0x0fbe50 Phunbaba
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(7, 7, 11)	-- options: 🔴Bolt 2, 🔴Bolt 2, 🔴Bolt 3
 			passTurn()
 			pickAttack(7, 144, 239)	-- options: 🔴Bolt 2, Blow Fish, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
-				setTarget(68)
+				changeAttackTarget(68)
 				doAttack(234)	-- BabaBreath
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			and self.hp < 15360
 			then
-				setTarget(68)
+				changeAttackTarget(68)
 				doAttack(234)	-- BabaBreath
-				setTarget(68)
+				changeAttackTarget(68)
 				doAttack(234)	-- BabaBreath
-				misc(2, 0)
+				endBattle()
 			end--if
 		end,
 	},
 	[365] = {	--  0x0fbe50-0x0fbe71 Phunbaba
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 			pickAttack(7, 7, 11)	-- options: 🔴Bolt 2, 🔴Bolt 2, 🔴Bolt 3
 			passTurn()
 			pickAttack(7, 144, 239)	-- options: 🔴Bolt 2, Blow Fish, Special
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -7930,33 +7930,33 @@ monsterScripts = {
 		end,
 	},
 	[366] = {	--  0x0fbe71-0x0fbe79
-		think=||do
+		act=|:|do
 			doAttack(131)	-- Fire Beam
 			doBattleEvent(17)
 			doAttack(17)	-- 🔴Quartr
-			misc(2, 0)
+			endBattle()
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[367] = {	--  0x0fbe79-0x0fbe85
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
 			then
 				doBattleEvent(29)
 				doAttack(29)	-- 🔵Sleep
-				misc(2, 0)
+				endBattle()
 			end--if
 		end,
 	},
 	[368] = {	--  0x0fbe85-0x0fbe93
-		think=||do
+		act=|:|do
 			pickAttack(85, 238, 238)	-- options: Joker Doom, Battle, Battle
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargeted()
 			then
 				pickAttack(254, 254, 238)	-- options: nothing, nothing, Battle
@@ -7964,12 +7964,12 @@ monsterScripts = {
 		end,
 	},
 	[369] = {	--  0x0fbe93-0x0fbeb0 Zone Eater
-		think=||do
+		act=|:|do
 			pickAttack(16, 213, 213)	-- options: 🔴Demi, Engulf, Engulf
 			passTurn()
 			pickAttack(16, 213, 213)	-- options: 🔴Demi, Engulf, Engulf
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Magic")
 			then
 				pickAttack(254, 254, 213)	-- options: nothing, nothing, Engulf
@@ -7981,57 +7981,57 @@ monsterScripts = {
 		end,
 	},
 	[370] = {	--  0x0fbeb0-0x0fbee1
-		think=||do
+		act=|:|do
 			if not battleFlagGet(105)
 			then
 				dialog("Ooh…I'm hungry!F")	-- 35
 			end--if
-			misc(3, 0)
+			addGauToParty()
 			dialog("Uwao, aooh!F I'm CL!FBI'm your friend!FBLet's travel together!F")	-- 36
-			misc(9, 0)
+			sendGauToVeldt()
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithItem("Dried Meat")
 			and not battleFlagGet(105)
 			then
-				misc(3, 0)
+				addGauToParty()
 				battleFlagSet(105)
 				doBattleEvent(13)
 				doAttack(13)	-- 🔴Doom
-				misc(2, 0)
+				endBattle()
 			end--if
 			if wasTargeted()
 			then
 				doBattleEvent(28)
 				doAttack(28)	-- 🔵Safe
-				misc(2, 0)
+				endBattle()
 			end--if
 		end,
 	},
 	[371] = {	--  0x0fbee1-0x0fbefe
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 3)	-- options: Battle, Battle, 🔴Poison
 			passTurn()
 			pickAttack(238, 9, 2)	-- options: Battle, 🔴Fire 3, 🔴Bolt
 			passTurn()
 			pickAttack(8, 4, 8)	-- options: 🔴Bio, 🔴Drain, 🔴Bio
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndAllowTargeting{target=1, anim=11}
 				doBattleEvent(23)
 				doAttack(23)	-- 🔴Merton
-				misc(2, 0)
+				endBattle()
 			end--if
 		end,
 	},
 	[372] = {	--  0x0fbefe-0x0fbf32
-		think=||do
-			if var[0] > 3
+		act=|:|do
+			if battleVarGet(0) >= 3
 			then
 				battleVarSet(0, 0)
-				setTarget(self)
+				changeAttackTarget(self)
 				useItem("Tonic", "Potion")
 			end--if
 			pickAttack(3, 5, 155)	-- options: 🔴Poison, 🔴Fire 2, Dischord
@@ -8040,11 +8040,11 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 26, 25)	-- options: Battle, 🔵Rasp, 🔵Slow
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				dialog("Look!FBThe, the door's opening!F")	-- 75
-				misc(2, 0)
+				endBattle()
 			end--if
 			if wasTargeted()
 			then
@@ -8054,10 +8054,10 @@ monsterScripts = {
 		end,
 	},
 	[373] = {	--  0x0fbf32-0x0fbf52 Officer
-		think=||do
+		act=|:|do
 			pickAttack(238, 238, 238)	-- options: Battle, Battle, Battle
 		end,
-		counter=||do
+		counter=|:|do
 			if wasTargetedWithAction("Steal")
 			then
 				battleFlagSet(109)
@@ -8071,51 +8071,51 @@ monsterScripts = {
 		end,
 	},
 	[374] = {	--  0x0fbf52-0x0fbf5d Cadet
-		think=||do
+		act=|:|do
 			if battleIndex[15131]
 			then
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[375] = {	--  0x0fbf5d-0x0fbf60
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[376] = {	--  0x0fbf60-0x0fbf63
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[377] = {	--  0x0fbf63-0x0fbf65 Soldier
-		think=||do
+		act=|:|do
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[378] = {	--  0x0fbf65-0x0fbf71
-		think=||do
-			setTarget(43)
+		act=|:|do
+			changeAttackTarget(43)
 			doAttack(0)	-- 🔴Fire
 			doAttack(5)	-- 🔴Fire 2
 			doAttack(9)	-- 🔴Fire 3
 			doBattleEvent(26)
 			doAttack(26)	-- 🔵Rasp
-			misc(2, 0)
+			endBattle()
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[379] = {	--  0x0fbf71-0x0fbfb3
-		think=||do
-			misc(7, 54)
+		act=|:|do
+			makeUntargetable(54)
 			if battleIndex[32795]
 			then
 				doBattleEvent(19)
@@ -8126,45 +8126,45 @@ monsterScripts = {
 			then
 				doBattleEvent(20)
 				doAttack(20)	-- 🔴Ultima
-				misc(2, 0)
+				endBattle()
 			end--if
 			if battleIndex[33307]
 			then
 				doBattleEvent(21)
 				doAttack(21)	-- 🔴Quake
-				misc(2, 0)
+				endBattle()
 			end--if
 			if battleIndex[34075]
 			then
 				doBattleEvent(24)
 				doAttack(24)	-- 🔵Scan
-				misc(2, 0)
+				endBattle()
 			end--if
 			if battleIndex[34331]
 			then
 				doBattleEvent(25)
 				doAttack(25)	-- 🔵Slow
-				misc(2, 0)
+				endBattle()
 			end--if
 			if battleIndex[35099]
 			then
 				doBattleEvent(30)
 				doAttack(30)	-- 🔵Muddle
-				misc(2, 0)
+				endBattle()
 			end--if
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[380] = {	--  0x0fbfb3-0x0fbfb6
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[381] = {	--  0x0fbfb6-0x0fc043 Atma
-		think=||do
+		act=|:|do
 			if battleFlagGet(288)
 			then
 				dialog("Unknown light surrounded Atma!F")	-- 131
@@ -8175,22 +8175,22 @@ monsterScripts = {
 				pickAttack(254, 254, 254)	-- options: nothing, nothing, nothing
 				passTurn()
 				anim(11, 1, 0)
-				setTarget(71)
+				changeAttackTarget("nothing")
 				doAttack(20)	-- 🔴Ultima
 				battleFlagClear(288)
 			end--if
 			if self.hp < 32640
 			then
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(9, 141, 21)	-- options: 🔴Fire 3, CleanSweep, 🔴Quake
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(9, 19, 198)	-- options: 🔴Fire 3, 🔴Meteor, Flare Star
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(19, 21, 141)	-- options: 🔴Meteor, 🔴Quake, CleanSweep
 				passTurn()
-				setTarget(71)
+				changeAttackTarget("nothing")
 				pickAttack(9, 9, 198)	-- options: 🔴Fire 3, 🔴Fire 3, Flare Star
 			end--if
 			if not battleFlagGet(291)
@@ -8207,8 +8207,8 @@ monsterScripts = {
 			passTurn()
 			pickAttack(9, 197, 197)	-- options: 🔴Fire 3, N. Cross, N. Cross
 		end,
-		counter=||do
-			if thisEnemyIsDead()
+		counter=|:|do
+			if isDead(self)
 			then
 				hideAndDisableTargeting{target="all enemies", anim=12}
 			end--if
@@ -8218,7 +8218,7 @@ monsterScripts = {
 				pickAttack(238, 254, 254)	-- options: Battle, nothing, nothing
 				battleVarInc(3, 1)
 			end--if
-			if var[3] > 12
+			if battleVarGet(3) >= 12
 			then
 				battleFlagSet(288)
 				battleVarSet(3, 0)
@@ -8226,18 +8226,20 @@ monsterScripts = {
 		end,
 	},
 	[382] = {	--  0x0fc043-0x0fc046
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 	},
 	[383] = {	--  0x0fc046-0x0fc050
-		think=||do
+		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=||do
+		counter=|:|do
 		end,
 -- !!! battle script at 0fc046 only has 9 returns, expected 2
 	},
 }
+
+return monsterScripts

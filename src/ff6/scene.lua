@@ -884,7 +884,6 @@ end
 
 local battle = |args|do
 	local eventBattleOptions = require 'monsterstats'.eventBattleOptions
-	local getFormationMonsters = require 'monsterstats'.getFormationMonsters
 	local formationIndex = table.pickRandom(eventBattleOptions![args!.eventBattleOptionsIndex])
 	local Stage = require 'stage'
 
@@ -904,12 +903,17 @@ local battle = |args|do
 		n.solid = false
 	end
 
-	local battle = Stage.playerFightRandomPlacement(
-		client,
-		getFormationMonsters(formationIndex):unpack()
-	)
+	local battle = Stage.battleAgainstFormation(client, formationIndex)
+
 	-- wait for battle to finish
 	join(battle.updateThread)
+
+	--[[ here or in battle.lua?
+	if we lost then
+		death animation
+		reload / new game
+	end
+	--]]
 
 	-- pop hidden and solid
 	for i,ch in ipairs(characters) do
@@ -4328,7 +4332,7 @@ assert.type(anims![1+i].name, 'string')
 		}
 	end
 
-	mainThread = fork(||do
+	mainThread = not loaded and fork(||do
 		inScript = true
 		scriptStopUserControl()
 		GameStart()

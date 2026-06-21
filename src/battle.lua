@@ -32,6 +32,10 @@ Battle.radius = 4
 Battle.battles = battles
 
 Battle.init = |:,args|do
+	-- optional
+	self.expGiven = args.expGiven
+	self.jpGiven = args.jpGiven
+
 	self.stage = args!.stage
 	if args.bbox then
 		self.bbox = box3(args.bbox)
@@ -234,10 +238,59 @@ Battle.runBattleTicks = |:|do
 					army:endBattle(self)
 				end
 
+				--[[ TODO
+				cheer animation start
+
+				-- cycle thru loot messages?
+				-- or I could do this
+
+				cheer animation stop
+				--]]
+
+				local winningClients = table()
+				local winningEnts = table()
+				for _,affiliation in ipairs(affiliationsAlive) do
+					for _,army in ipairs(armiesAliveForAffiliation[affiliation]) do
+						winningClients:insertUnique(army.client)
+						for _,ent in ipairs(army.ents) do
+							winningEnts:insertUnique(ent)
+						end
+					end
+				end
+
+
 				-- TODO collect items and gold
 				--  and exp? or exp per action?  or both at action and at end of battle?
+				-- [[
+				if self.expGiven and self.expGiven > 0 then
+					self:tellClients('Got '..self.expGiven..' Exp!')
+					for _,ent in ipairs(winningEnts) do
+						local oldLevel = ent.level
+						ent:addExp(self.expGiven)
+						local newLevel = ent.level
+						if newLevel > oldLevel then
+							-- it blocks, right?
+							local entClient = ent.army.client
+							if entClient then
+								Window{
+									client = entClient ,
+									lines = {tostring(ent.name)..' is now level '..newLevel..'!'},
+								}:doModal()
+							end
+						end
+					end
+				end
+				if self.jpGiven and self.jpGiven > 0 then
+					self:tellClients('Got '..self.jpGiven..' JP!')
+					for _,ent in ipairs(winningEnts) do
+						if ent.job then
+							ent:addJP(self.jpGiven, ent.job)
+						end
+					end
+				end
+				--]]
 
-				-- raise everyone from the dead on the winning team
+				--[[ FFT rule: raise everyone from the dead on the winning team
 				for _,affiliation in ipairs(affiliationsAlive) do
 					for _,army in ipairs(armiesAliveForAffiliation[affiliation]) do
 						for _,ent in ipairs(army.ents) do
@@ -247,6 +300,7 @@ Battle.runBattleTicks = |:|do
 						end
 					end
 				end
+				--]]
 				--[[ perm kill all dead ents? or nah?
 				for _,army in ipairs(self.armies) do
 					if army:hasLost() then
@@ -1016,9 +1070,7 @@ Battle.clientiter = |:| do
 	-- maybe I should store this upon battle init?
 	local clients = table()
 	for _,army in ipairs(self.armies) do
-		if army.client then
-			clients:insertUnique(army.client)
-		end
+		clients:insertUnique(army.client)
 	end
 	return coroutine.wrap(||do
 		for _,client in ipairs(clients) do
@@ -1232,6 +1284,16 @@ Battle.stealFrom = |:,target, thief|do
 
 	-- and say something too
 	thief:runAnim'attack'
+end
+
+Battle.tellClients = |:, clients, text| do
+	for _,client in ipairs(clients) do
+		Window{
+			client = client,
+			lines = {text},
+			-- TODO close after 'n' seconds if no 'a'
+		}:doModal()
+	end
 end
 
 Battle.tellAllClients = |:,text|do

@@ -900,12 +900,15 @@ Stage.onClientStepWorld = |:,leader| do
 end
 
 
--- similar to sage world map on client step ...
--- static and helper
-Stage.playerFightRandomPlacement = |
-	client,
-	...
-|do
+--[[
+similar to stage world map on client step ...
+static and helper
+args:
+	client
+	monsters = table of names of monsters
+--]]
+Stage.placeMonstersAndFightClient = |args|do
+	local client = args!.client
 	local leader = client.army.leader
 	local stage = leader.stage
 
@@ -922,8 +925,7 @@ Stage.playerFightRandomPlacement = |
 
 	local s = ''
 	local sep = ''
-	for j=1,select('#', ...) do
-		local stat = select(j, ...)
+	for j,stat in ipairs(args!.monsters) do
 		if type(stat) ~= 'table' then
 			stat = monsterStats![stat]
 		end
@@ -967,6 +969,17 @@ Stage.playerFightRandomPlacement = |
 	--[[ rope in other players nearby
 	leader:checkForBattleByProximity(5)
 	--]]
+end
+
+-- static helper
+Stage.battleAgainstFormation = |client, formationIndex|do
+	local getFormationMonsters = require 'monsterstats'.getFormationMonsters
+	return Stage.placeMonstersAndFightClient(table(
+		{client = client},
+		-- this is gonna get all the battle info ...
+		-- .monsters, .exp, .jp ...
+		getFormationMonsters(formationIndex)
+	))
 end
 
 -- iterate all voxels, call 'cb'

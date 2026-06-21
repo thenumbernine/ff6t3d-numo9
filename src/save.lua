@@ -58,8 +58,8 @@ what to save?
 xpcall(||do
 	local currentSaveVer = 1
 
-	local persistBlobAddr = blobaddr'persist'
-	local persistBlobSize = blobsize'persist'
+	local persistBlobAddr = assert(blobaddr'persist')
+	local persistBlobSize = assert(blobsize'persist')
 
 	Client.canLoad = |:|do
 		return persistBlobAddr
@@ -393,7 +393,7 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 -- extra debugging, to validate what is being written
 trace('writing', addr-persistBlobAddr, name, x)
 			reportfield(name, 1)
-			poke(addr, x)
+			poke(addr, tonumber(x) or 0)
 trace('verifying', ('0x%02x'):format(peek(addr)))
 			addr += 1
 		end
@@ -401,7 +401,7 @@ trace('verifying', ('0x%02x'):format(peek(addr)))
 -- extra debugging, to validate what is being written
 trace('writing', addr-persistBlobAddr, name, x)
 			reportfield(name, 2)
-			pokew(addr, x)
+			pokew(addr, tonumber(x) or 0)
 trace('verifying', ('0x%04x'):format(peekw(addr)))
 			addr += 2
 		end
@@ -409,7 +409,7 @@ trace('verifying', ('0x%04x'):format(peekw(addr)))
 -- extra debugging, to validate what is being written
 trace('writing', addr-persistBlobAddr, name, x)
 			reportfield(name, 4)
-			pokel(addr, x)
+			pokel(addr, tonumber(x) or 0)
 trace('verifying', ('0x%08x'):format(peekl(addr)))
 			addr += 4
 		end
@@ -540,7 +540,7 @@ trace('writing', addr-persistBlobAddr, name, i, item?.name)
 		end
 
 		local stage = self.army.leader.stage
-		pushbyte(stage.index, 'stage')
+		pushbyte(stage!.index, 'stage')
 
 		reportfield('done', 0)
 		-- then save items ...

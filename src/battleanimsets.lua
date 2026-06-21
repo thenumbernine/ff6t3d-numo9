@@ -193,6 +193,8 @@ assert.eq(battleAnimSetSize * numBattleAnimSets, blobsize('data', dataBlobIndexF
 local battleAnimSetBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimSets)	-- 0x1e[0x1bc]
 
 -- 0-based, global scope
+-- wait ... if battleAnimSets is 0..443 ... but spells is 0..255 ...
+-- why are there 188 extra animations?
 local battleAnimSets = range(0,numBattleAnimSets-1):mapi(|animIndex|do
 	local animAddr = battleAnimSetBlobAddr + battleAnimSetSize * animIndex
 	return {

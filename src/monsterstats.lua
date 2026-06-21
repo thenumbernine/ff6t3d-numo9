@@ -376,24 +376,35 @@ applyNamedFields(monsterStats)
 
 
 local getFormationMonsters=|formationIndex|do
-	local stats = table()
+	-- args passed to Stage.placeMonstersAndFightClient
+	local makeBattleArgs = {}
 	if formationIndex >= numMonsterBattleFormations then
-print'formationIndex is OOB'
+		print'formationIndex is OOB'
 	else
 		-- TODO what if OOB?
 		local addr = monsterBattleFormationAddr + 0xf * formationIndex
 		-- now pick monster info out of the formation_t ...
+		makeBattleArgs.monsters = table()
+		-- should I give exp upon monster death or all at once at the end?
+		makeBattleArgs.expGiven = 0
 		for k=0,5 do
 			local active = 0 ~= peek(addr + 1) & (1 << k)
 			if active then
 				local monsterIndex = peek(addr + 2 + k)
 					| (((peek(addr + 0xe) >> k) & 1) << 8)
 				local s = monsterStats[1+monsterIndex]
-				stats:insert(s)
+				makeBattleArgs.monsters:insert(s)
+				makeBattleArgs.expGiven += s.expGiven
 			end
 		end
+		if formationIndex < 0x200 then
+			-- "MP"? "JP"?
+			makeBattleArgs.jpGiven = peek(monsterBattleFormationMPGivenAddr + formationIndex)
+		end
+		-- TODO Formation2 .normal .back .pincer .side battle type ...
+		-- TODO Formation2.event ?
 	end
-	return stats
+	return makeBattleArgs
 end
 
 -- TODO where to put this ...

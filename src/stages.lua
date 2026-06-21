@@ -953,7 +953,10 @@ require 'stageargs_tutorial_house'(stageArgs)
 				once = true,
 				onPlayerTouch = |triggerEnt,playerEnt|do
 					local client = playerEnt!.army!.client
-					Stage.playerFightRandomPlacement(client, 'Guard', 'Guard')	-- TODO use formation #? meh.
+					Stage.placeMonstersAndFightClient{
+						client = client,
+						monsters = {'Guard', 'Guard'},
+					}	-- TODO use formation #? meh.
 				end,
 			}
 
@@ -964,7 +967,10 @@ require 'stageargs_tutorial_house'(stageArgs)
 				once = true,
 				onPlayerTouch = |triggerEnt,playerEnt|do
 					local client = playerEnt!.army!.client
-					Stage.playerFightRandomPlacement(client, 'Lobo')
+					Stage.placeMonstersAndFightClient{
+						client = client,
+						monsters = {'Lobo'},
+					}
 				end,
 			}
 
@@ -975,7 +981,10 @@ require 'stageargs_tutorial_house'(stageArgs)
 				once = true,
 				onPlayerTouch = |triggerEnt, playerEnt|do
 					local client = playerEnt!.army!.client
-					Stage.playerFightRandomPlacement(client, 'Lobo', 'Lobo')
+					Stage.placeMonstersAndFightClient{
+						client = client,
+						monsters = {'Lobo', 'Lobo'},
+					}
 				end,
 			}
 
@@ -986,7 +995,10 @@ require 'stageargs_tutorial_house'(stageArgs)
 				once = true,
 				onPlayerTouch = |triggerEnt, playerEnt|do
 					local client = playerEnt!.army!.client
-					Stage.playerFightRandomPlacement(client, 'Guard', 'Lobo', 'Lobo')
+					Stage.placeMonstersAndFightClient{
+						client = client,
+						monsters = {'Guard', 'Lobo', 'Lobo'},
+					}
 				end,
 			}
 		end,
@@ -1035,7 +1047,10 @@ require 'stageargs_tutorial_house'(stageArgs)
 				once = true,
 				onPlayerTouch = |triggerEnt, playerEnt|do
 					local client = playerEnt!.army!.client
-					Stage.playerFightRandomPlacement(client, 'Guard', 'Guard', 'Vomammoth', 'Vomammoth')
+					Stage.placeMonstersAndFightClient{
+						client = client,
+						monsters = {'Guard', 'Guard', 'Vomammoth', 'Vomammoth'},
+					}
 				end,
 			}
 		end,
@@ -1072,7 +1087,7 @@ require 'stageargs_tutorial_house'(stageArgs)
 			client.worldEncounterStepCounter = 0
 
 			-- pick from monsterRandomBattles[0x39]
-			Stage.playerFightRandomPlacement(client, getMonsterRandomBattle(0x39):unpack())
+			Stage.battleAgainstFormation(client, 0x39)
 		end,
 
 		onload = |stage|do
@@ -1121,7 +1136,10 @@ require 'stageargs_tutorial_house'(stageArgs)
 				once = true,
 				onPlayerTouch = |triggerEnt, playerEnt|do
 					local client = playerEnt!.army!.client
-					Stage.playerFightRandomPlacement(client, 'Whelk', 'Head')
+					Stage.placeMonstersAndFightClient{
+						client = client,
+						monsters = {'Whelk', 'Head'},
+					}
 				end,
 			}
 
