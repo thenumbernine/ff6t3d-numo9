@@ -263,7 +263,8 @@ Battle.runBattleTicks = |:|do
 				--  and exp? or exp per action?  or both at action and at end of battle?
 				-- [[
 				if self.expGiven and self.expGiven > 0 then
-					self:tellClients('Got '..self.expGiven..' Exp!')
+					-- TODO or just tell per winning army's clients?
+					self:tellClients(winningClients, 'Got '..self.expGiven..' Exp!')
 					for _,ent in ipairs(winningEnts) do
 						local oldLevel = ent.level
 						ent:addExp(self.expGiven)
@@ -281,7 +282,7 @@ Battle.runBattleTicks = |:|do
 					end
 				end
 				if self.jpGiven and self.jpGiven > 0 then
-					self:tellClients('Got '..self.jpGiven..' JP!')
+					self:tellClients(winningClients, 'Got '..self.jpGiven..' JP!')
 					for _,ent in ipairs(winningEnts) do
 						if ent.job then
 							ent:addJP(self.jpGiven, ent.job)

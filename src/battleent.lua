@@ -500,12 +500,13 @@ BattleEnt.addExp = |:,exp|do
 		local equip = self[field]
 		if equip and equip.onExpGain then exp = equip.onExpGain(exp, self) or exp end
 	end
+	exp = math.floor(exp)
 
 	-- now do level ups
-	self.expForLevelUp = self.expForLevelUp - exp
+	self.expForLevelUp -= exp
 	while self.expForLevelUp <= 0 do
 		self.level = self.level + 1
-		self.expForLevelUp = self.expForLevelUp + (expForLevelUp[self.level] or 0)
+		self.expForLevelUp += expForLevelUp[self.level] or 0
 		self.hpMax = self.hpMax + (hpOnLevelUp[self.level-1] or 0)
 		self.mpMax = self.mpMax + (mpOnLevelUp[self.level-1] or 0)
 		for _,field in ipairs(self.equipFields) do
@@ -516,12 +517,12 @@ BattleEnt.addExp = |:,exp|do
 		end
 	end
 
-	--[[
+	self.exp += exp
+
 	-- idk something I was doing on my own I guess
 	-- maybe I'll do more of this with curve fitting to the FF6 #s or something
 	-- later
-	exp = math.floor(exp)
-	self.exp = self.exp + exp
+	--[[
 	local oldLevel = self.level
 	self.level = 10 * math.log(self.exp + 1) / math.log(1.1) + 1
 	if math.floor(self.level) > math.floor(oldLevel) then

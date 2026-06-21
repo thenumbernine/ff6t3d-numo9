@@ -906,6 +906,8 @@ static and helper
 args:
 	client
 	monsters = table of names of monsters
+	expGiven = fwded to battle
+	jpGiven = fwded to battle
 --]]
 Stage.placeMonstersAndFightClient = |args|do
 	local client = args!.client
@@ -962,8 +964,10 @@ Stage.placeMonstersAndFightClient = |args|do
 			client.army,
 			monsterArmy,
 			-- TODO include neighboring players ...
-			-- TODO use
 		},
+		-- TODO determine this in Battle based on winners and loser?
+		expGiven = args.expGiven,
+		jpGiven = args.jpGiven,
 	}
 	--]]
 	--[[ rope in other players nearby
