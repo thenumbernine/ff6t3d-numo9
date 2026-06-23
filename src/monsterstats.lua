@@ -408,7 +408,8 @@ local getFormationMonsters=|formationIndex|do
 			if active then
 				local monsterIndex = peek(addr + 2 + k)
 					| (((peek(addr + 0xe) >> k) & 1) << 8)
-				local s = monsterStats[1+monsterIndex]
+				local s = table.union({}, monsterStats[1+monsterIndex])
+				s.formationPlace = k
 				makeBattleArgs.monsters:insert(s)
 				makeBattleArgs.expGiven += s.expGiven
 			end

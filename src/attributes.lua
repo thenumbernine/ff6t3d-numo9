@@ -541,7 +541,9 @@ local attributeClasses = table{
 			args.ent:removeAttribute(self)
 		end,
 	},
-
+	{
+		name='RemovedFromBattle',
+	},
 
 	-- skill-specific attributes:
 

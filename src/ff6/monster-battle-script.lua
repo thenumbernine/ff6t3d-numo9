@@ -86,27 +86,108 @@ local wasTargeted=|...|
 local numEnemiesAlive=|...|
 	monsterScripts!.battle.armies:mapi(|army| #army.ents):sum()
 
-local battleFlagToggle=|i|do end
-local battleFlagGet=|i|do end
-local battleFlagSet=|i|do end
-
-local enemyIsDead=|i|do
-	-- TODO but this means remembering what formation index each monster army ent is
+local battleFlagToggle=|i|do
+	gameState['battleFlags'..i] ~~= true
+end
+local battleFlagGet=|i|do
+	return not not gameState['battleFlags'..i]
+end
+local battleFlagSet=|i,v|do
+	gameState['battleFlags'..i] = not not v
 end
 
-local isDead=|i|do end	-- same as enemyIsDead?
-local isAlive=|i|do end
-
-local dialog=|...|do
-	print'TODO dialog'
+-- do they all use the same number codes?
+local getTarget=|i|do
+	local battle = monsterScripts!.battle
+	local ent = monsterScripts!.currentEnt
+	local army = ent.army
+	if i < 6 then	--formation place #?
+		local ent = select(2, army.ents:find(nil, |e| e.formationPlace == i))
+		if not ent then
+			print('getTarget: '..i..' not found')
+		else
+			return ent
+		end
+	else
+		print('!!! getTarget idk '..i)
+	end
 end
 
-local show=|...|do end
-local hideAndDisableTargeting=|...|do end
+-- dead? or counts-towards-loss?
+-- cuz if it's a zombie it's not inactive but counts towards loss?
+local isDead=|x|do
+	if type(x) == 'number' then
+		-- TODO but this means remembering what formation index each monster army ent is
+		print'!!! TODO isDead on formation #'
+		return false
+	elseif x == "all enemies" then
+		print'!!! TODO isDead on all enemies'
+		return false
+	end
+	local BattleEnt = require 'battleent'
+	assert.is(x, BattleEnt)
+	return x.dead
+end
 
-local monsterTimer=|...|do end
+-- TODO what about edge states like zombie, petrify, etc?
+local isAlive=|...| not isDead(...)
 
-local resetMonsterTimer=|...|do end
+local dialog=|text|do
+	local battle = monsterScripts!.battle
+	battle:tellAllClients(text)
+end
+
+--[[
+args
+.target = target
+.visible = false for hide cmds, = true for show cmds
+.anim = anim
+.allowTargeting = true for hide-and-allow-targeting, false for the hide-and-disable-targeting cmd
+.restoreHP = show-and-set-HP-to-max
+.dontEndBattle = hide-but-dont-end-battle
+--]]
+local setVis=|args|do
+	local target = args!.target
+	local visible = args!.visible
+	if target == 'all enemies' then
+		-- remove all from battle?
+		-- instant win?
+		local battle = monsterScripts!.battle
+		local ent = monsterScripts!.currentEnt
+		for _,army in ipairs(battle.armies) do
+			if army.affiliation ~= 'good' then
+				for _,ent in ipairs(army.ents) do
+					if visible then
+						ent:removeAttribute'RemovedFromBattle'
+					else
+						ent:setAttribute'RemovedFromBattle'
+					end
+				end
+			end
+		end
+		return
+	elseif type(target) == 'number' then
+		-- some value 0-31, idk what it means
+		target = getTarget(target)
+		if not target then return end
+	end
+	local BattleEnt = require 'battleent'
+	assert.is(target, BattleEnt)
+	target:setAttribute'removeFromBattle'
+end
+
+local monsterTimer=|ent|do
+	-- TODO reset this upon battle start
+	ent.monsterTimer ??= time()
+
+	return time() - ent.monsterTimer
+end
+
+local resetMonsterTimer=|ent|do
+	local BattleEnt = require 'battleent'
+	assert.is(ent, BattleEnt)
+	ent.monsterTimer = time()
+end
 
 ----------------------------------------------------------------
 -- THE GENERATED GAME SCRIPT                                  --
@@ -571,7 +652,7 @@ monsterScripts = {
 				battleFlagSet(0)
 				playSound(241, 48)
 				dialog("Alarm's ringing!F")	-- 68
-				showAndSetHPToMax{target=59, anim=3}
+				setVis{visible=true, restoreHP=true, target=59, anim=3}
 				resetMonsterTimer(self)
 			end--if
 			if monsterTimer(self) > 160
@@ -580,7 +661,7 @@ monsterScripts = {
 				battleFlagSet(1)
 				playSound(241, 48)
 				dialog("Alarm's ringing!F")	-- 68
-				showAndSetHPToMax{target=27, anim=3}
+				setVis{visible=true, restoreHP=true, target=27, anim=3}
 			end--if
 			if monsterTimer(self) > 50
 			and not battleFlagGet(2)
@@ -588,7 +669,7 @@ monsterScripts = {
 				battleFlagSet(2)
 				playSound(241, 48)
 				dialog("Alarm's ringing!F")	-- 68
-				showAndSetHPToMax{target=11, anim=3}
+				setVis{visible=true, restoreHP=true, target=11, anim=3}
 			end--if
 			if battleVarGet(3) >= 3
 			then
@@ -904,12 +985,12 @@ monsterScripts = {
 			and battleIndex[28699]
 			and onlyOneTypeOfEnemyAlive()
 			then
-				showAndSetHPToMax{target=23, anim=3}
+				setVis{visible=true, restoreHP=true, target=23, anim=3}
 			end--if
 			if battleIndex[28955]
 			and onlyOneTypeOfEnemyAlive()
 			then
-				showAndSetHPToMax{target=25, anim=3}
+				setVis{visible=true, restoreHP=true, target=25, anim=3}
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
@@ -1064,27 +1145,27 @@ monsterScripts = {
 			and battleIndex[25627]
 			and battlePlaceAvailable(0)
 			then
-				hideAndAllowTargeting{target=0, anim=8}
-				showAndSetHPToMax{target=33, anim=2}
-				hideAndDisableTargeting{target=0, anim=0}
+				setVis{visible=false, allowTargeting=true, target=0, anim=8}
+				setVis{visible=true, restoreHP=true, target=33, anim=2}
+				setVis{visible=false, allowTargeting=false, target=0, anim=0}
 			end--if
 			if isDead(self)
 			and battleIndex[25627]
 			and battlePlaceAvailable(1)
 			and numEnemiesAlive() <= 0
 			then
-				hideAndAllowTargeting{target=1, anim=8}
-				showAndSetHPToMax{target=27, anim=2}
-				hideAndDisableTargeting{target=1, anim=0}
+				setVis{visible=false, allowTargeting=true, target=1, anim=8}
+				setVis{visible=true, restoreHP=true, target=27, anim=2}
+				setVis{visible=false, allowTargeting=false, target=1, anim=0}
 			end--if
 			if isDead(self)
 			and battleIndex[25627]
 			and battlePlaceAvailable(31)
 			and numEnemiesAlive() <= 0
 			then
-				hideAndAllowTargeting{target=31, anim=8}
-				showAndSetHPToMax{target=27, anim=2}
-				hideAndDisableTargeting{target=31, anim=0}
+				setVis{visible=false, allowTargeting=true, target=31, anim=8}
+				setVis{visible=true, restoreHP=true, target=27, anim=2}
+				setVis{visible=false, allowTargeting=false, target=31, anim=0}
 			end--if
 		end,
 	},
@@ -1122,9 +1203,9 @@ monsterScripts = {
 			then
 				battleVarSet(0, 0)
 				playSound(241, 48)
-				showAndSetHPToMax{target=3, anim=2}
-				showAndSetHPToMax{target=7, anim=2}
-				showAndSetHPToMax{target=15, anim=2}
+				setVis{visible=true, restoreHP=true, target=3, anim=2}
+				setVis{visible=true, restoreHP=true, target=7, anim=2}
+				setVis{visible=true, restoreHP=true, target=15, anim=2}
 			end--if
 			changeAttackTarget(self)
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
@@ -1139,12 +1220,12 @@ monsterScripts = {
 			if battleIndex[31259]
 			and isDead(self)
 			then
-				hideButDontEndBattle{target=0, anim=11}
+				setVis{visible=false, dontEndBattle=true, target=0, anim=11}
 				playSound(241, 48)
-				showAndSetHPToMax{target=15, anim=2}
-				showAndSetHPToMax{target=7, anim=2}
-				showAndSetHPToMax{target=3, anim=2}
-				hideAndDisableTargeting{target=0, anim=0}
+				setVis{visible=true, restoreHP=true, target=15, anim=2}
+				setVis{visible=true, restoreHP=true, target=7, anim=2}
+				setVis{visible=true, restoreHP=true, target=3, anim=2}
+				setVis{visible=false, allowTargeting=false, target=0, anim=0}
 			end--if
 			if wasTargetedWithAction("SwdTech", "Blitz")
 			then
@@ -2896,7 +2977,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargetedWithAction("Magic")
 			then
@@ -3424,7 +3505,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -3840,7 +3921,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=11}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=11}
 			end--if
 			if wasTargeted()
 			then
@@ -3855,9 +3936,9 @@ monsterScripts = {
 			then
 				doAttack(239)	-- Special
 				battleVarSet(36, 0)
-				hideButDontEndBattle{target=3, anim=10}
+				setVis{visible=false, dontEndBattle=true, target=3, anim=10}
 				anim(7, 4, 0)
-				show{target=3, anim=10}
+				setVis{visible=true, target=3, anim=10}
 			end--if
 			if battlePlaceAvailable(3)
 			then
@@ -3870,9 +3951,9 @@ monsterScripts = {
 			then
 				doAttack(239)	-- Special
 				battleVarSet(36, 0)
-				hideButDontEndBattle{target=7, anim=10}
+				setVis{visible=false, dontEndBattle=true, target=7, anim=10}
 				anim(7, 8, 0)
-				show{target=7, anim=10}
+				setVis{visible=true, target=7, anim=10}
 			end--if
 			if battlePlaceAvailable(7)
 			then
@@ -3885,9 +3966,9 @@ monsterScripts = {
 			then
 				doAttack(239)	-- Special
 				battleVarSet(36, 0)
-				hideButDontEndBattle{target=15, anim=10}
+				setVis{visible=false, dontEndBattle=true, target=15, anim=10}
 				anim(7, 16, 0)
-				show{target=15, anim=10}
+				setVis{visible=true, target=15, anim=10}
 			end--if
 			if battlePlaceAvailable(15)
 			then
@@ -3899,7 +3980,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target=self, anim=11}
+				setVis{visible=false, allowTargeting=false, target=self, anim=11}
 			end--if
 			if battlePlaceAvailable(3)
 			and wasTargetedWithAction("Fight")
@@ -3953,24 +4034,24 @@ monsterScripts = {
 				doAttack(5)	-- 🔴Fire 2
 			end--if
 			if monsterTimer(self) > 20
-			and enemyIsDead(1)
+			and isDead(1)
 			then
 				dialog("Gruuu……F")	-- 5
-				show{target=1, anim=9}
+				setVis{visible=true, target=1, anim=9}
 				resetMonsterTimer(self)
 			end--if
 			if monsterTimer(self) > 20
-			and enemyIsAlive(1)
+			and isAlive(1)
 			then
 				dialog("Gruuu……F")	-- 5
-				hideAndDisableTargeting{target=1, anim=8}
+				setVis{visible=false, allowTargeting=false, target=1, anim=8}
 				resetMonsterTimer(self)
 			end--if
 		end,
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -3994,7 +4075,7 @@ monsterScripts = {
 			and isDead(self)
 			then
 				battleFlagSet(24)
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -4035,13 +4116,13 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargetedWithFight(93, 93)
 			then
 				doBattleEvent(9)
 				doAttack(9)	-- 🔴Fire 3
-				hideAndDisableTargeting{target="all enemies", anim=11}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=11}
 			end--if
 			if wasTargeted()
 			and self.hp < 10880
@@ -4086,7 +4167,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -4119,7 +4200,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -4134,10 +4215,10 @@ monsterScripts = {
 			then
 				resetMonsterTimer(self)
 			end--if
-			if enemyIsDead(5)
+			if isDead(5)
 			then
 				playSound(64, 184)
-				showAndSetHPToMax{target=5, anim=3}
+				setVis{visible=true, restoreHP=true, target=5, anim=3}
 			end--if
 			if not battleFlagGet(0)
 			and self.hp < 1920
@@ -4175,7 +4256,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargetedWithAction("Fight")
 			then
@@ -4198,20 +4279,20 @@ monsterScripts = {
 			if battleVarGet(3) >= 5
 			then
 				battleVarSet(3, 0)
-				hideButDontEndBattle{target=1, anim=10}
-				show{target=0, anim=10}
-				hideAndDisableTargeting{target=1, anim=0}
+				setVis{visible=false, dontEndBattle=true, target=1, anim=10}
+				setVis{visible=true, target=0, anim=10}
+				setVis{visible=false, allowTargeting=false, target=1, anim=0}
 			end--if
 			if battleVarGet(36) >= 3
 			then
 				battleVarSet(36, 0)
-				hideButDontEndBattle{target=1, anim=10}
-				show{target=7, anim=10}
+				setVis{visible=false, dontEndBattle=true, target=1, anim=10}
+				setVis{visible=true, target=7, anim=10}
 				changeAttackTarget(68)
 				doAttack(36)	-- 🔵Rflect
-				hideButDontEndBattle{target=7, anim=10}
-				show{target=1, anim=10}
-				hideAndDisableTargeting{target=7, anim=0}
+				setVis{visible=false, dontEndBattle=true, target=7, anim=10}
+				setVis{visible=true, target=1, anim=10}
+				setVis{visible=false, allowTargeting=false, target=7, anim=0}
 			end--if
 			changeAttackTarget("nothing")
 			pickAttack(1, 1, 6)	-- options: 🔴Ice, 🔴Ice, 🔴Ice 2
@@ -4222,7 +4303,7 @@ monsterScripts = {
 			if isDead(self)
 			then
 				dialog("Who're you…?F")	-- 27
-				showAndSetHPToMax{target=2, anim=0}
+				setVis{visible=true, restoreHP=true, target=2, anim=0}
 				dialog("I sensed a kindred spirit…F")	-- 28
 				dialog("You have Ramuh's power…?FBWait!FBWe're…FBEspers…F")	-- 29
 				endBattle()
@@ -4245,20 +4326,20 @@ monsterScripts = {
 			if battleVarGet(3) >= 5
 			then
 				battleVarSet(3, 0)
-				hideButDontEndBattle{target=0, anim=10}
-				show{target=1, anim=10}
-				hideAndDisableTargeting{target=0, anim=0}
+				setVis{visible=false, dontEndBattle=true, target=0, anim=10}
+				setVis{visible=true, target=1, anim=10}
+				setVis{visible=false, allowTargeting=false, target=0, anim=0}
 			end--if
 			if battleVarGet(36) >= 3
 			then
 				battleVarSet(36, 0)
-				hideButDontEndBattle{target=0, anim=10}
-				show{target=3, anim=10}
+				setVis{visible=false, dontEndBattle=true, target=0, anim=10}
+				setVis{visible=true, target=3, anim=10}
 				changeAttackTarget(68)
 				doAttack(9)	-- 🔴Fire 3
-				hideButDontEndBattle{target=3, anim=10}
-				show{target=0, anim=10}
-				hideAndDisableTargeting{target=3, anim=0}
+				setVis{visible=false, dontEndBattle=true, target=3, anim=10}
+				setVis{visible=true, target=0, anim=10}
+				setVis{visible=false, allowTargeting=false, target=3, anim=0}
 			end--if
 			pickAttack(238, 0, 0)	-- options: Battle, 🔴Fire, 🔴Fire
 			passTurn()
@@ -4269,7 +4350,7 @@ monsterScripts = {
 			if isDead(self)
 			then
 				dialog("I sensed a kindred spirit…F")	-- 28
-				showAndSetHPToMax{target=2, anim=0}
+				setVis{visible=true, restoreHP=true, target=2, anim=0}
 				dialog("Who're you…?F")	-- 27
 				dialog("You have Ramuh's power…?FBWait!FBWe're…FBEspers…F")	-- 29
 				endBattle()
@@ -4353,7 +4434,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasHitByElement(1)
 			and wasHitWithElement(54, 1)
@@ -4432,7 +4513,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -4443,7 +4524,7 @@ monsterScripts = {
 	[268] = {	--  0x0fa411-0x0fa461 Inferno
 		act=|:|do
 			if battleTimer() < 30
-			and enemyIsAlive(10)
+			and isAlive(10)
 			then
 				doAttack(175)	-- Delta Hit
 				resetBattleTimer()
@@ -4471,7 +4552,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -4596,7 +4677,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasHitByElement(1)
 			then
@@ -4646,7 +4727,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if not battleFlagGet(0)
 			and not battleFlagGet(1)
@@ -4703,7 +4784,7 @@ monsterScripts = {
 			if battleFlagGet(0)
 			and battleVarGet(1) >= 6
 			then
-				hideAndDisableTargeting{target=7, anim=2}
+				setVis{visible=false, allowTargeting=false, target=7, anim=2}
 				doAttack(183)	-- WaveCannon
 				battleVarSet(1, 0)
 			end--if
@@ -4740,7 +4821,7 @@ monsterScripts = {
 			if battleFlagGet(0)
 			and battleVarGet(1) >= 0
 			then
-				showAndSetHPToMax{target=7, anim=3}
+				setVis{visible=true, restoreHP=true, target=7, anim=3}
 				setStatus(self, 19)
 				dialog("Air Force launched a Speck.FBA Speck absorbs magic!F")	-- 34
 				dialog("Count 6!F")	-- 56
@@ -4755,7 +4836,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 		end,
 	},
@@ -4779,7 +4860,7 @@ monsterScripts = {
 			then
 				battleFlagSet(288)
 				doAttack(216)	-- Bomblet
-				showAndSetHPToMax{target=59, anim=1}
+				setVis{visible=true, restoreHP=true, target=59, anim=1}
 			end--if
 			if monsterTimer(self) > 30
 			then
@@ -4803,7 +4884,7 @@ monsterScripts = {
 			and battleVarGet(3) >= 5
 			then
 				doAttack(216)	-- Bomblet
-				showAndSetHPToMax{target=1, anim=1}
+				setVis{visible=true, restoreHP=true, target=1, anim=1}
 				battleFlagSet(289)
 			end--if
 			if not battleFlagGet(289)
@@ -4811,7 +4892,7 @@ monsterScripts = {
 			and battleVarGet(3) >= 4
 			then
 				doAttack(216)	-- Bomblet
-				showAndSetHPToMax{target=35, anim=1}
+				setVis{visible=true, restoreHP=true, target=35, anim=1}
 				battleFlagSet(289)
 			end--if
 			if not battleFlagGet(289)
@@ -4819,7 +4900,7 @@ monsterScripts = {
 			and battleVarGet(3) >= 3
 			then
 				doAttack(216)	-- Bomblet
-				showAndSetHPToMax{target=59, anim=1}
+				setVis{visible=true, restoreHP=true, target=59, anim=1}
 				battleFlagSet(289)
 			end--if
 			if not battleFlagGet(289)
@@ -4827,7 +4908,7 @@ monsterScripts = {
 			and battleVarGet(3) >= 2
 			then
 				doAttack(216)	-- Bomblet
-				showAndSetHPToMax{target=51, anim=1}
+				setVis{visible=true, restoreHP=true, target=51, anim=1}
 				battleFlagSet(289)
 			end--if
 			if not battleFlagGet(289)
@@ -4835,7 +4916,7 @@ monsterScripts = {
 			and battleVarGet(3) >= 1
 			then
 				doAttack(216)	-- Bomblet
-				showAndSetHPToMax{target=39, anim=1}
+				setVis{visible=true, restoreHP=true, target=39, anim=1}
 				battleFlagSet(289)
 			end--if
 			if targetHasStatus{target=54, status=23}
@@ -4854,7 +4935,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargetedWithFight(16, 17)
 			then
@@ -4924,7 +5005,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			and not battleFlagGet(289)
@@ -5041,10 +5122,10 @@ monsterScripts = {
 			battleFlagClear(288)
 		end,
 		counter=|:|do
-			if enemyIsDead(0)
+			if isDead(0)
 			then
 				battleFlagSet(80)
-				hideAndAllowTargeting{target=self, anim=11}
+				setVis{visible=false, allowTargeting=true, target=self, anim=11}
 				dialog("Enemy's coming from behind!F")	-- 124
 				anim(6, 0, 0)
 				dialog("Another monster appeared!F")	-- 125
@@ -5186,7 +5267,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -5214,7 +5295,7 @@ monsterScripts = {
 			if isDead(self)
 			then
 				battleFlagSet(104)
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -5237,22 +5318,22 @@ monsterScripts = {
 				passTurn()
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 				battleVarSet(3, 0)
-				show{target=1, anim=14}
-				hideAndDisableTargeting{target=0, anim=14}
+				setVis{visible=true, target=1, anim=14}
+				setVis{visible=false, allowTargeting=false, target=0, anim=14}
 			end--if
 			if battleVarGet(3) >= 0
 			then
 				pickAttack(238, 206, 238)	-- options: Battle, Charm, Battle
 				battleVarSet(3, 0)
-				show{target=1, anim=14}
-				hideAndDisableTargeting{target=0, anim=14}
+				setVis{visible=true, target=1, anim=14}
+				setVis{visible=false, allowTargeting=false, target=0, anim=14}
 			end--if
 		end,
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndAllowTargeting{target=0, anim=8}
-				showAndSetHPToMax{target=0, anim=9}
+				setVis{visible=false, allowTargeting=true, target=0, anim=8}
+				setVis{visible=true, restoreHP=true, target=0, anim=9}
 			end--if
 			if wasTargeted()
 			then
@@ -5263,7 +5344,7 @@ monsterScripts = {
 	},
 	[287] = {	--  0x0faae6-0x0fab50 Curley
 		act=|:|do
-			if enemyIsAlive(6)
+			if isAlive(6)
 			and battleTimer() < 30
 			then
 				resetBattleTimer()
@@ -5282,12 +5363,12 @@ monsterScripts = {
 				changeAttackTarget(self)
 				pickAttack(5, 9, 9)	-- options: 🔴Fire 2, 🔴Fire 3, 🔴Fire 3
 			end--if
-			if enemyIsDead(1)
+			if isDead(1)
 			then
 				changeAttackTarget(49)
 				doAttack(49)	-- ⚪Life 2
 			end--if
-			if enemyIsDead(3)
+			if isDead(3)
 			then
 				changeAttackTarget(50)
 				doAttack(49)	-- ⚪Life 2
@@ -5318,7 +5399,7 @@ monsterScripts = {
 	},
 	[288] = {	--  0x0fab50-0x0fabf5 Larry
 		act=|:|do
-			if enemyIsAlive(6)
+			if isAlive(6)
 			and battleTimer() < 30
 			then
 				resetBattleTimer()
@@ -5345,7 +5426,7 @@ monsterScripts = {
 				battleFlagSet(290)
 				battleFlagClear(288)
 				dialog("Larry came backF")	-- 100
-				showAndSetHPToMax{target=1, anim=2}
+				setVis{visible=true, restoreHP=true, target=1, anim=2}
 			end--if
 			if not battleFlagGet(288)
 			and not battleFlagGet(290)
@@ -5356,7 +5437,7 @@ monsterScripts = {
 				dialog("Larry ran awayF")	-- 91
 				battleFlagSet(288)
 				resetMonsterTimer(self)
-				hideAndAllowTargeting{target=1, anim=2}
+				setVis{visible=false, allowTargeting=true, target=1, anim=2}
 			end--if
 			if not battleFlagGet(288)
 			and numEnemiesAlive() <= 2
@@ -5389,7 +5470,7 @@ monsterScripts = {
 	},
 	[289] = {	--  0x0fabf5-0x0fac54 Moe
 		act=|:|do
-			if enemyIsAlive(6)
+			if isAlive(6)
 			and battleTimer() < 30
 			then
 				resetBattleTimer()
@@ -5462,7 +5543,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if battleFlagGet(0)
 			and wasTargetedWithAction("Fight")
@@ -5473,13 +5554,13 @@ monsterScripts = {
 	},
 	[291] = {	--  0x0fac98-0x0fad38 Hidon
 		act=|:|do
-			if enemyIsDead(59)
+			if isDead(59)
 			and battleTimer() < 80
 			then
-				showAndSetHPToMax{target=3, anim=9}
-				showAndSetHPToMax{target=7, anim=9}
-				showAndSetHPToMax{target=15, anim=9}
-				showAndSetHPToMax{target=31, anim=9}
+				setVis{visible=true, restoreHP=true, target=3, anim=9}
+				setVis{visible=true, restoreHP=true, target=7, anim=9}
+				setVis{visible=true, restoreHP=true, target=15, anim=9}
+				setVis{visible=true, restoreHP=true, target=31, anim=9}
 				battleFlagClear(288)
 			end--if
 			if battleVarGet(3) >= 10
@@ -5534,7 +5615,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -5581,7 +5662,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargetedWithAction("Fight")
 			then
@@ -5655,7 +5736,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -5710,7 +5791,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargetedWithAction("Fight")
 			then
@@ -5765,7 +5846,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -5836,7 +5917,7 @@ monsterScripts = {
 			if isDead(self)
 			then
 				anim(13, 1, 0)
-				hideAndDisableTargeting{target="all enemies", anim=17}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=17}
 			end--if
 			if self.hp < 10240
 			and not battleFlagGet(0)
@@ -5895,7 +5976,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndAllowTargeting{target=self, anim=4}
+				setVis{visible=false, allowTargeting=true, target=self, anim=4}
 				dialog("Th…that's all, friends!F")	-- 9
 				doBattleEvent(10)
 				doAttack(10)	-- 🔴Ice 3
@@ -5945,7 +6026,7 @@ monsterScripts = {
 			if isDead(self)
 			then
 				dialog("What an unlucky day!FBAdios!F")	-- 4
-				hideAndDisableTargeting{target="all enemies", anim=3}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=3}
 			end--if
 			if wasTargetedWithAction("SwdTech", "Blitz")
 			then
@@ -5956,10 +6037,10 @@ monsterScripts = {
 			and not battleFlagGet(23)
 			then
 				battleFlagSet(23)
-				hideAndAllowTargeting{target=1, anim=6}
-				show{target=3, anim=6}
+				setVis{visible=false, allowTargeting=true, target=1, anim=6}
+				setVis{visible=true, target=3, anim=6}
 				dialog("I ain't ready ta go yet.F")	-- 30
-				hideAndDisableTargeting{target=1, anim=0}
+				setVis{visible=false, allowTargeting=false, target=1, anim=0}
 				battleVarSet(3, 0)
 			end--if
 			if battlePlaceAvailable(7)
@@ -5967,70 +6048,70 @@ monsterScripts = {
 			and not battleFlagGet(22)
 			then
 				battleFlagSet(22)
-				hideAndAllowTargeting{target=7, anim=6}
-				show{target=1, anim=6}
+				setVis{visible=false, allowTargeting=true, target=7, anim=6}
+				setVis{visible=true, target=1, anim=6}
 				dialog("I ain't no…FBgarden-variety octopus!F")	-- 25
-				hideAndDisableTargeting{target=7, anim=0}
+				setVis{visible=false, allowTargeting=false, target=7, anim=0}
 			end--if
 			if battlePlaceAvailable(0)
 			and battleVarGet(3) >= 12
 			and not battleFlagGet(21)
 			then
 				battleFlagSet(21)
-				hideAndAllowTargeting{target=0, anim=6}
-				show{target=7, anim=6}
+				setVis{visible=false, allowTargeting=true, target=0, anim=6}
+				setVis{visible=true, target=7, anim=6}
 				dialog("Here! Over here!F")	-- 22
-				hideAndDisableTargeting{target=0, anim=0}
+				setVis{visible=false, allowTargeting=false, target=0, anim=0}
 			end--if
 			if battlePlaceAvailable(1)
 			and battleVarGet(3) >= 10
 			and not battleFlagGet(20)
 			then
 				battleFlagSet(20)
-				hideAndAllowTargeting{target=1, anim=6}
-				show{target=0, anim=6}
+				setVis{visible=false, allowTargeting=true, target=1, anim=6}
+				setVis{visible=true, target=0, anim=6}
 				dialog("How sweet it is!F")	-- 26
-				hideAndDisableTargeting{target=1, anim=0}
+				setVis{visible=false, allowTargeting=false, target=1, anim=0}
 			end--if
 			if battlePlaceAvailable(7)
 			and battleVarGet(3) >= 8
 			and not battleFlagGet(19)
 			then
 				battleFlagSet(19)
-				hideAndAllowTargeting{target=7, anim=6}
-				show{target=1, anim=6}
+				setVis{visible=false, allowTargeting=true, target=7, anim=6}
+				setVis{visible=true, target=1, anim=6}
 				dialog("Have ya read it?F")	-- 24
-				hideAndDisableTargeting{target=7, anim=0}
+				setVis{visible=false, allowTargeting=false, target=7, anim=0}
 			end--if
 			if battlePlaceAvailable(1)
 			and battleVarGet(3) >= 6
 			and not battleFlagGet(18)
 			then
 				battleFlagSet(18)
-				hideAndAllowTargeting{target=1, anim=6}
-				show{target=7, anim=6}
+				setVis{visible=false, allowTargeting=true, target=1, anim=6}
+				setVis{visible=true, target=7, anim=6}
 				dialog("Havin' fun?F")	-- 23
-				hideAndDisableTargeting{target=1, anim=0}
+				setVis{visible=false, allowTargeting=false, target=1, anim=0}
 			end--if
 			if battlePlaceAvailable(3)
 			and battleVarGet(3) >= 4
 			and not battleFlagGet(17)
 			then
 				battleFlagSet(17)
-				hideAndAllowTargeting{target=3, anim=6}
-				show{target=1, anim=6}
+				setVis{visible=false, allowTargeting=true, target=3, anim=6}
+				setVis{visible=true, target=1, anim=6}
 				dialog("I ain't no…FBgarden-variety octopus!F")	-- 25
-				hideAndDisableTargeting{target=3, anim=0}
+				setVis{visible=false, allowTargeting=false, target=3, anim=0}
 			end--if
 			if battlePlaceAvailable(0)
 			and battleVarGet(3) >= 2
 			and not battleFlagGet(16)
 			then
 				battleFlagSet(16)
-				hideAndAllowTargeting{target=0, anim=6}
-				show{target=3, anim=6}
+				setVis{visible=false, allowTargeting=true, target=0, anim=6}
+				setVis{visible=true, target=3, anim=6}
 				dialog("Here! Over here!F")	-- 22
-				hideAndDisableTargeting{target=0, anim=0}
+				setVis{visible=false, allowTargeting=false, target=0, anim=0}
 			end--if
 		end,
 	},
@@ -6068,9 +6149,9 @@ monsterScripts = {
 			if battleVarGet(1) >= 8
 			then
 				pickAttack(188, 142, 188)	-- options: Magnitude8, Aqua Rake, Magnitude8
-				hideButDontEndBattle{target=0, anim=6}
+				setVis{visible=false, dontEndBattle=true, target=0, anim=6}
 				anim(7, 1, 0)
-				show{target=0, anim=6}
+				setVis{visible=true, target=0, anim=6}
 				battleVarSet(1, 0)
 				battleFlagClear(1)
 			end--if
@@ -6086,12 +6167,12 @@ monsterScripts = {
 			end--if
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=6}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=6}
 			end--if
 			if wasTargetedWithFight(208, 208)
 			then
 				dialog("How can this be?FBI…I'm nothing more than aFBstupid octopus!F")	-- 80
-				hideAndDisableTargeting{target="all enemies", anim=6}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=6}
 			end--if
 			if battleVarGet(3) >= 8
 			and battleVarGet(1) >= 2
@@ -6175,7 +6256,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=11}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=11}
 			end--if
 		end,
 	},
@@ -6186,7 +6267,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 		end,
 	},
@@ -6195,13 +6276,13 @@ monsterScripts = {
 			if battleFlagGet(0)
 			and monsterTimer(self) > 40
 			then
-				show{target=1, anim=9}
+				setVis{visible=true, target=1, anim=9}
 				battleFlagClear(0)
 			end--if
 			if battleVarGet(36) >= 2
 			then
 				battleVarSet(36, 0)
-				hideAndAllowTargeting{target=1, anim=8}
+				setVis{visible=false, allowTargeting=true, target=1, anim=8}
 				resetMonsterTimer(self)
 				battleFlagSet(0)
 			end--if
@@ -6217,7 +6298,7 @@ monsterScripts = {
 			and isDead(self)
 			then
 				battleFlagSet(24)
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -6252,7 +6333,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 		end,
 	},
@@ -6275,9 +6356,9 @@ monsterScripts = {
 				battleVarSet(3, 0)
 				changeAttackTarget(68)
 				doAttack(239)	-- Special
-				hideButDontEndBattle{target=3, anim=10}
+				setVis{visible=false, dontEndBattle=true, target=3, anim=10}
 				anim(7, 4, 0)
-				show{target=3, anim=10}
+				setVis{visible=true, target=3, anim=10}
 			end--if
 			if wasHitWithElement(54, 2)
 			then
@@ -6324,7 +6405,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -6341,11 +6422,11 @@ monsterScripts = {
 			then
 				battleFlagSet(108)
 				battleFlagClear(109)
-				hideAndAllowTargeting{target=0, anim=0}
-				showAndSetHPToMax{target=1, anim=0}
+				setVis{visible=false, allowTargeting=true, target=0, anim=0}
+				setVis{visible=true, restoreHP=true, target=1, anim=0}
 				doBattleEvent(15)
 				doAttack(15)	-- 🔴Flare
-				hideAndDisableTargeting{target=0, anim=0}
+				setVis{visible=false, allowTargeting=false, target=0, anim=0}
 			end--if
 		end,
 	},
@@ -6523,12 +6604,12 @@ monsterScripts = {
 	},
 	[319] = {	--  0x0fb555-0x0fb57c RightBlade
 		act=|:|do
-			if enemyIsDead(7)
+			if isDead(7)
 			and monsterTimer(self) > 30
 			then
-				showAndSetHPToMax{target=7, anim=8}
+				setVis{visible=true, restoreHP=true, target=7, anim=8}
 			end--if
-			if enemyIsAlive(7)
+			if isAlive(7)
 			then
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
@@ -6536,20 +6617,20 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				showAndSetHPToMax{target=7, anim=0}
-				hideAndAllowTargeting{target=7, anim=9}
+				setVis{visible=true, restoreHP=true, target=7, anim=0}
+				setVis{visible=false, allowTargeting=true, target=7, anim=9}
 				resetMonsterTimer(self)
 			end--if
 		end,
 	},
 	[320] = {	--  0x0fb57c-0x0fb5a8 Left Blade
 		act=|:|do
-			if enemyIsDead(1)
+			if isDead(1)
 			and monsterTimer(self) > 60
 			then
-				showAndSetHPToMax{target=1, anim=8}
+				setVis{visible=true, restoreHP=true, target=1, anim=8}
 			end--if
-			if enemyIsAlive(1)
+			if isAlive(1)
 			then
 				pickAttack(238, 238, 231)	-- options: Battle, Battle, Shimsham
 				passTurn()
@@ -6559,20 +6640,20 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				showAndSetHPToMax{target=1, anim=0}
-				hideAndAllowTargeting{target=1, anim=9}
+				setVis{visible=true, restoreHP=true, target=1, anim=0}
+				setVis{visible=false, allowTargeting=true, target=1, anim=9}
 				resetMonsterTimer(self)
 			end--if
 		end,
 	},
 	[321] = {	--  0x0fb5a8-0x0fb5cf Rough
 		act=|:|do
-			if enemyIsDead(7)
+			if isDead(7)
 			and monsterTimer(self) > 40
 			then
-				showAndSetHPToMax{target=7, anim=8}
+				setVis{visible=true, restoreHP=true, target=7, anim=8}
 			end--if
-			if enemyIsAlive(7)
+			if isAlive(7)
 			then
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
@@ -6580,20 +6661,20 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				showAndSetHPToMax{target=7, anim=0}
-				hideAndAllowTargeting{target=7, anim=9}
+				setVis{visible=true, restoreHP=true, target=7, anim=0}
+				setVis{visible=false, allowTargeting=true, target=7, anim=9}
 				resetMonsterTimer(self)
 			end--if
 		end,
 	},
 	[322] = {	--  0x0fb5cf-0x0fb5f6 Striker
 		act=|:|do
-			if enemyIsDead(1)
+			if isDead(1)
 			and monsterTimer(self) > 80
 			then
-				showAndSetHPToMax{target=1, anim=8}
+				setVis{visible=true, restoreHP=true, target=1, anim=8}
 			end--if
-			if enemyIsAlive(1)
+			if isAlive(1)
 			then
 				pickAttack(238, 238, 215)	-- options: Battle, Battle, Shrapnel
 			end--if
@@ -6601,8 +6682,8 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				showAndSetHPToMax{target=1, anim=0}
-				hideAndAllowTargeting{target=1, anim=9}
+				setVis{visible=true, restoreHP=true, target=1, anim=0}
+				setVis{visible=false, allowTargeting=true, target=1, anim=9}
 				resetMonsterTimer(self)
 			end--if
 		end,
@@ -6618,7 +6699,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasHitByElement(1)
 			then
@@ -6658,7 +6739,7 @@ monsterScripts = {
 			and numEnemiesAlive() <= 2
 			then
 				battleFlagSet(0)
-				hideAndDisableTargeting{target=3, anim=1}
+				setVis{visible=false, allowTargeting=false, target=3, anim=1}
 			end--if
 		end,
 	},
@@ -6681,7 +6762,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target=15, anim=1}
+				setVis{visible=false, allowTargeting=false, target=15, anim=1}
 			end--if
 		end,
 	},
@@ -6691,8 +6772,8 @@ monsterScripts = {
 			then
 				resetMonsterTimer(self)
 				battleVarSet(3, 1)
-				show{target=0, anim=14}
-				hideAndDisableTargeting{target=1, anim=14}
+				setVis{visible=true, target=0, anim=14}
+				setVis{visible=false, allowTargeting=false, target=1, anim=14}
 			end--if
 			if self.hp < 15360
 			then
@@ -6721,7 +6802,7 @@ monsterScripts = {
 			if isDead(self)
 			then
 				dialog("I…I'm…FBThis can't be……F")	-- 122
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -6732,8 +6813,8 @@ monsterScripts = {
 			then
 				battleVarSet(0, 0)
 				battleVarSet(3, 0)
-				show{target=0, anim=14}
-				hideAndDisableTargeting{target=1, anim=14}
+				setVis{visible=true, target=0, anim=14}
+				setVis{visible=false, allowTargeting=false, target=1, anim=14}
 			end--if
 		end,
 	},
@@ -6749,7 +6830,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if isDead(self)
 			then
@@ -6798,7 +6879,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -6829,7 +6910,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -6842,7 +6923,7 @@ monsterScripts = {
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
 		counter=|:|do
-			if enemyIsDead(5)
+			if isDead(5)
 			then
 				makeTargetable(48)
 			end--if
@@ -6929,7 +7010,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargetedWithAction("Fight")
 			and not battleFlagGet(0)
@@ -6966,7 +7047,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target=self, anim=12}
+				setVis{visible=false, allowTargeting=false, target=self, anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -7047,7 +7128,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target=self, anim=12}
+				setVis{visible=false, allowTargeting=false, target=self, anim=12}
 			end--if
 			if wasTargetedWithAction("Magic")
 			then
@@ -7115,7 +7196,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target=self, anim=12}
+				setVis{visible=false, allowTargeting=false, target=self, anim=12}
 				battleFlagClear(288)
 			end--if
 			if wasTargeted()
@@ -7133,43 +7214,43 @@ monsterScripts = {
 			and battleTimer() < 60
 			and numEnemiesAlive() <= 0
 			then
-				hideMonster(self)
-				showAndSetHPToMax{target=31, anim=4}
+				setVis{visible=false, target=self}
+				setVis{visible=true, restoreHP=true, target=31, anim=4}
 			end--if
 			if numEnemiesAlive() <= 0
 			and isDead(self)
 			and battlePlaceAvailable(0)
 			then
-				hideMonster(self)
-				showAndSetHPToMax{target=21, anim=4}
+				setVis{visible=false, target=self}
+				setVis{visible=true, restoreHP=true, target=21, anim=4}
 			end--if
 			if numEnemiesAlive() <= 0
 			and isDead(self)
 			and battlePlaceAvailable(1)
 			then
-				hideMonster(self)
-				showAndSetHPToMax{target=16, anim=4}
+				setVis{visible=false, target=self}
+				setVis{visible=true, restoreHP=true, target=16, anim=4}
 			end--if
 			if numEnemiesAlive() <= 0
 			and isDead(self)
 			and battlePlaceAvailable(3)
 			then
-				hideMonster(self)
-				showAndSetHPToMax{target=25, anim=4}
+				setVis{visible=false, target=self}
+				setVis{visible=true, restoreHP=true, target=25, anim=4}
 			end--if
 			if numEnemiesAlive() <= 0
 			and isDead(self)
 			and battlePlaceAvailable(7)
 			then
-				hideMonster(self)
-				showAndSetHPToMax{target=4, anim=4}
+				setVis{visible=false, target=self}
+				setVis{visible=true, restoreHP=true, target=4, anim=4}
 			end--if
 			if numEnemiesAlive() <= 0
 			and isDead(self)
 			and battlePlaceAvailable(15)
 			then
-				hideMonster(self)
-				showAndSetHPToMax{target=13, anim=4}
+				setVis{visible=false, target=self}
+				setVis{visible=true, restoreHP=true, target=13, anim=4}
 			end--if
 		end,
 	},
@@ -7183,7 +7264,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 		end,
 	},
@@ -7504,7 +7585,7 @@ monsterScripts = {
 	},
 	[359] = {	--  0x0fbcd1-0x0fbd36 SoulSaver
 		act=|:|do
-			if enemyIsAlive(0)
+			if isAlive(0)
 			and targetDoesntHaveStatus{target=54, status=23}
 			then
 				changeAttackTarget(self)
@@ -7531,16 +7612,16 @@ monsterScripts = {
 		end,
 		counter=|:|do
 			if battlePlaceAvailable(7)
-			and enemyIsDead(7)
+			and isDead(7)
 			then
-				hideAndAllowTargeting{target=7, anim=8}
-				showAndSetHPToMax{target=7, anim=9}
+				setVis{visible=false, allowTargeting=true, target=7, anim=8}
+				setVis{visible=true, restoreHP=true, target=7, anim=9}
 			end--if
 			if battlePlaceAvailable(15)
-			and enemyIsDead(15)
+			and isDead(15)
 			then
-				hideAndAllowTargeting{target=15, anim=8}
-				showAndSetHPToMax{target=15, anim=9}
+				setVis{visible=false, allowTargeting=true, target=15, anim=8}
+				setVis{visible=true, restoreHP=true, target=15, anim=9}
 			end--if
 			if wasTargeted()
 			then
@@ -7593,7 +7674,7 @@ monsterScripts = {
 			and self.hp < 12800
 			then
 				dialog("Ultros:FBI lose AGAIN!FBWell, today I've brought a pal!FBMr. Chupon! Come on down!F")	-- 83
-				showAndSetHPToMax{target=0, anim=3}
+				setVis{visible=true, restoreHP=true, target=0, anim=3}
 				dialog("Chupon:FBFungahhh!F")	-- 87
 				battleFlagSet(289)
 			end--if
@@ -7637,7 +7718,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 		end,
 	},
@@ -7652,7 +7733,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			and self.hp < 20480
@@ -7675,7 +7756,7 @@ monsterScripts = {
 			then
 				changeAttackTarget(68)
 				doAttack(234)	-- BabaBreath
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			and self.hp < 15360
@@ -7699,7 +7780,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			then
@@ -7795,7 +7876,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndAllowTargeting{target=1, anim=11}
+				setVis{visible=false, allowTargeting=true, target=1, anim=11}
 				doBattleEvent(23)
 				doAttack(23)	-- 🔴Merton
 				endBattle()
@@ -7838,11 +7919,11 @@ monsterScripts = {
 			then
 				battleFlagSet(109)
 				battleFlagClear(108)
-				hideAndAllowTargeting{target=3, anim=0}
-				showAndSetHPToMax{target=7, anim=0}
+				setVis{visible=false, allowTargeting=true, target=3, anim=0}
+				setVis{visible=true, restoreHP=true, target=7, anim=0}
 				doBattleEvent(14)
 				doAttack(14)	-- 🔴Pearl
-				hideAndDisableTargeting{target=3, anim=0}
+				setVis{visible=false, allowTargeting=false, target=3, anim=0}
 			end--if
 		end,
 	},
@@ -7883,7 +7964,7 @@ monsterScripts = {
 			then
 				doBattleEvent(19)
 				doAttack(19)	-- 🔴Meteor
-				hideAndDisableTargeting{target=0, anim=0}
+				setVis{visible=false, allowTargeting=false, target=0, anim=0}
 			end--if
 			if battleIndex[33051]
 			then
@@ -7969,7 +8050,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				hideAndDisableTargeting{target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
 			end--if
 			if wasTargeted()
 			and not battleFlagGet(288)

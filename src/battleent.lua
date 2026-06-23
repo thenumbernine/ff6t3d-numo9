@@ -1310,9 +1310,11 @@ end
 
 BattleEnt.countsTowardsLose = |:| do
 	return self:getAttributeField'countsTowardsLose'
+		-- this means it's not counting towards a win ...
+		-- hmm how to handle this ...
+		or self:hasAttribute'RemovedFromBattle'
 		or self.hp == 0
 end
-
 
 
 -- helper function for onAct of a character in your party

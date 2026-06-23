@@ -31,6 +31,9 @@ Monster.init=|:, args, ...|do
 --]]
 	Monster.super.init(self, args, ...)
 
+	-- for vanilla game battle scripts that reference monsters by their formation place
+	self.formationPlace = args?.formationPlace
+
 	self.battleAIAct = args?.battleAIAct
 	self.battleAICounter = args?.battleAICounter
 

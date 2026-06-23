@@ -96,6 +96,7 @@ local mapFlagGet = |flagIndex|do
 	end
 end
 
+-- TODO connect with monster-battle-script
 local battleFlagGet = |flagIndex|do
 	if flagIndex == 64 then return true end	-- something about losing
 end
