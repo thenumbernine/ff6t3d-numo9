@@ -83,7 +83,7 @@ end
 local wasTargeted=|...|
 	monsterScripts.hitEnts:find(monsterScripts.currentEnt)
 
-local numEnemiesAlive=|...|do
+local numEnemiesAlive=|...|
 	monsterScripts!.battle.armies:mapi(|army| #army.ents):sum()
 
 local battleFlagToggle=|i|do end

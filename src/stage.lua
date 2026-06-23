@@ -925,6 +925,8 @@ Stage.placeMonstersAndFightClient = |args|do
 		(leader.standPos + Battle.radius):floor()
 	)
 
+	print('starting battle with: '..args.monsters:mapi(|m| m.name or '(no name)'):concat', ')
+
 	local s = ''
 	local sep = ''
 	for j,stat in ipairs(args!.monsters) do

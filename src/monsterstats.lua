@@ -369,20 +369,20 @@ local monsterStats = range(0,numMonsters-1):mapi(|monsterIndex| do
 	e.spriteWidth = sheetInfo.size[1]
 	e.spriteHeight = sheetInfo.size[2]
 
-	e.battleAIAct = |...|do
+	e.battleAIAct = |:, ...|do
 		-- clear here, if act() sets it then the post-battleAIAct callback will know to Fight
 		-- TODO maybe instead check the chargeTime?
 		monsterScripts.didAct = false
 		-- save here instead of inserting in every single call
 		monsterScripts.currentEnt = self
-		monsterScripts[monsterIndex]?.act(...)
+		monsterScripts[monsterIndex]?.act(self)
 	end
 	e.battleAICounter = |self, battle, attacker, tile|do
 		monsterScripts.currentEnt = self
 		monsterScripts.battle = battle
 		monsterScripts.attacker = attacker
 		monsterScripts.tile = tile
-		monsterScripts[monsterIndex]?.counter(...)
+		monsterScripts[monsterIndex]?.counter(self)
 	end
 
 	return e
