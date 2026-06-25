@@ -998,8 +998,10 @@ BattleEnt.setSkill = |:, field, skill| do
 end
 
 
--- TODO spill over 1/4 jp here, or the calling function?
 -- TODO this needs getJobLevelForTotalJP to be defined somewhere...
+local getJobLevelForTotalJP=|totalJPForJob| 0
+
+-- TODO spill over 1/4 jp here, or the calling function?
 BattleEnt.addJP = |:, deltaJP, job| do
 	assert(job)
 	assert(job.name)

@@ -20,6 +20,14 @@ local characterFormationSlot = range(0,3):mapi(|i| ({}, i)):setmetatable(nil)
 -- name indexes are state vars
 local monsterScripts
 
+local doBattleEvent=|eventIndex|do
+	-- lemme guess that Whelk's `doBattleEvent(5)` is where the "remember your training!" goes on?
+end
+
+-- TODO use this for the next doAttack...
+-- notice Whelk, sets target to 'nothing' before 'Mega Volt' and it hits either all or one random party member...
+local nextAttackTargets
+
 local doAttack = |attackIndex|do
 	local ent = monsterScripts!.currentEnt
 
@@ -50,6 +58,8 @@ local doAttack = |attackIndex|do
 		return
 	end
 	--]]
+
+	-- TODO battle:aiBehavior_moveToAndAttackTargets(getTargetIter(nextAttackTargets))
 
 	battle:aiBehavior_moveAndRun(ent, |tile, enemy|do
 		if spell.name == 'Battle' then
@@ -92,7 +102,7 @@ end
 local randomTargetsLevelGt=|level| ((randomTarget()?.level or 0) > level)
 
 local setTargets=|...|do
-	print('TODO setTargets', ...)
+	nextAttackTargets = table.pack(...)
 end
 
 -- TODO hwo to do this along with the battleAIAct() callback....
@@ -157,7 +167,10 @@ local getTargetIter=|...|do
 			return
 		end
 		if arg == 'nothing' then
-			-- noting
+			-- noting ... ?
+			-- however ...
+			-- Whelk: setTargets'nothing' doAttack'Mega Volt'
+			-- that will attack either one random character or all characters...
 			return
 		end
 		if arg == 'attacker'
@@ -771,7 +784,6 @@ monsterScripts = {
 			then
 				battleFlagToggle(73)
 				doBattleEvent(6)
-				doAttack(6)	-- 🔴Ice 2
 			end--if
 		end,
 	},
@@ -4162,7 +4174,6 @@ monsterScripts = {
 			then
 				battleFlagToggle(24)
 				doBattleEvent(5)
-				doAttack(5)	-- 🔴Fire 2
 			end--if
 			if monsterTimer(self) > 20
 			and isDead(enemyFormationSlot[1])
@@ -4252,7 +4263,6 @@ monsterScripts = {
 			if wasTargetedWithFight(93, 93)
 			then
 				doBattleEvent(9)
-				doAttack(9)	-- 🔴Fire 3
 				setVis{visible=false, allowTargeting=false, anim=11, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
@@ -4262,7 +4272,6 @@ monsterScripts = {
 				battleFlagSet(0)
 				dialog("Enough!!FBOff with ya now!F")	-- 66
 				doBattleEvent(7)
-				doAttack(7)	-- 🔴Bolt 2
 			end--if
 			if wasTargeted()
 			and battleFlagGet(0)
@@ -4270,7 +4279,6 @@ monsterScripts = {
 			and self.hp < 10368
 			then
 				doBattleEvent(8)
-				doAttack(8)	-- 🔴Bio
 				battleFlagSet(1)
 			end--if
 		end,
@@ -4280,7 +4288,6 @@ monsterScripts = {
 			if not battleFlagGet(0)
 			then
 				doBattleEvent(16)
-				doAttack(16)	-- 🔴Demi
 				battleFlagToggle(0)
 			end--if
 			if self.hp < 384
@@ -4974,14 +4981,12 @@ monsterScripts = {
 	[276] = {	--  0x0fa6bf-0x0fa6c6 Tritoch
 		act=|:|do
 			doBattleEvent(4)
-			doAttack(4)	-- 🔴Drain
 			endBattle()
 		end,
 	},
 	[277] = {	--  0x0fa6c6-0x0fa6cd Tritoch
 		act=|:|do
 			doBattleEvent(18)
-			doAttack(18)	-- 🔴X-Zone
 			endBattle()
 		end,
 	},
@@ -5652,7 +5657,6 @@ monsterScripts = {
 			then
 				battleFlagSet(1)
 				doBattleEvent(31)
-				doAttack(31)	-- 🔵Haste
 				doAttack(218)	-- Zinger
 			end--if
 			if battleFlagGet(0)
@@ -5991,7 +5995,6 @@ monsterScripts = {
 			if not battleFlagGet(288)
 			then
 				doBattleEvent(32)
-				doAttack(32)	-- 🔵Stop
 				battleFlagSet(288)
 			end--if
 			if self.hp < 7680
@@ -6110,7 +6113,6 @@ monsterScripts = {
 				setVis{visible=false, allowTargeting=true, anim=4, targets={self}}
 				dialog("Th…that's all, friends!F")	-- 9
 				doBattleEvent(10)
-				doAttack(10)	-- 🔴Ice 3
 			end--if
 			if wasHitByElement(1)
 			then
@@ -6293,7 +6295,6 @@ monsterScripts = {
 			and self.hp < 10240
 			then
 				doBattleEvent(22)
-				doAttack(22)	-- 🔴W Wind
 				battleFlagSet(4)
 			end--if
 			if isDead(self)
@@ -6556,7 +6557,6 @@ monsterScripts = {
 				setVis{visible=false, allowTargeting=true, anim=0, targets={enemyFormationSlot[0]}}
 				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[1]}}
 				doBattleEvent(15)
-				doAttack(15)	-- 🔴Flare
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[0]}}
 			end--if
 		end,
@@ -7924,7 +7924,6 @@ monsterScripts = {
 		act=|:|do
 			doAttack(131)	-- Fire Beam
 			doBattleEvent(17)
-			doAttack(17)	-- 🔴Quartr
 			endBattle()
 		end,
 	},
@@ -7936,7 +7935,6 @@ monsterScripts = {
 			if wasTargeted()
 			then
 				doBattleEvent(29)
-				doAttack(29)	-- 🔵Sleep
 				endBattle()
 			end--if
 		end,
@@ -7986,13 +7984,11 @@ monsterScripts = {
 				addGauToParty()
 				battleFlagSet(105)
 				doBattleEvent(13)
-				doAttack(13)	-- 🔴Doom
 				endBattle()
 			end--if
 			if wasTargeted()
 			then
 				doBattleEvent(28)
-				doAttack(28)	-- 🔵Safe
 				endBattle()
 			end--if
 		end,
@@ -8010,7 +8006,6 @@ monsterScripts = {
 			then
 				setVis{visible=false, allowTargeting=true, anim=11, targets={enemyFormationSlot[1]}}
 				doBattleEvent(23)
-				doAttack(23)	-- 🔴Merton
 				endBattle()
 			end--if
 		end,
@@ -8054,7 +8049,6 @@ monsterScripts = {
 				setVis{visible=false, allowTargeting=true, anim=0, targets={enemyFormationSlot[2]}}
 				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[3]}}
 				doBattleEvent(14)
-				doAttack(14)	-- 🔴Pearl
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[2]}}
 			end--if
 		end,
@@ -8086,7 +8080,6 @@ monsterScripts = {
 			doAttack(5)	-- 🔴Fire 2
 			doAttack(9)	-- 🔴Fire 3
 			doBattleEvent(26)
-			doAttack(26)	-- 🔵Rasp
 			endBattle()
 		end,
 	},
@@ -8096,37 +8089,31 @@ monsterScripts = {
 			if battleIndex[32795]
 			then
 				doBattleEvent(19)
-				doAttack(19)	-- 🔴Meteor
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[0]}}
 			end--if
 			if battleIndex[33051]
 			then
 				doBattleEvent(20)
-				doAttack(20)	-- 🔴Ultima
 				endBattle()
 			end--if
 			if battleIndex[33307]
 			then
 				doBattleEvent(21)
-				doAttack(21)	-- 🔴Quake
 				endBattle()
 			end--if
 			if battleIndex[34075]
 			then
 				doBattleEvent(24)
-				doAttack(24)	-- 🔵Scan
 				endBattle()
 			end--if
 			if battleIndex[34331]
 			then
 				doBattleEvent(25)
-				doAttack(25)	-- 🔵Slow
 				endBattle()
 			end--if
 			if battleIndex[35099]
 			then
 				doBattleEvent(30)
-				doAttack(30)	-- 🔵Muddle
 				endBattle()
 			end--if
 		end,

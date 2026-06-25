@@ -46,6 +46,7 @@ stageArgs:insert{
 
 -- used in intro scene:
 
+require 'ff6.stage.5'(stageArgs, mapTouch, npcAct)	-- game over / black generic stage
 require 'ff6.stage.18'(stageArgs, mapTouch, npcAct)	-- intro cliff
 require 'ff6.stage.19'(stageArgs, mapTouch, npcAct)	-- intro narshe
 require 'ff6.stage.20'(stageArgs, mapTouch, npcAct)	-- narshe cliff?

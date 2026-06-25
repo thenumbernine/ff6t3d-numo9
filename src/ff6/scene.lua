@@ -45,6 +45,7 @@ local battleFlagGet = require 'ff6.gamestate'.battleFlagGet
 local characters = require 'ff6.gamestate'.characters
 
 -- tracking NPC state separate of NPCs between-maps, because I'm betting FF6 doesn't clear NPC state on map change...
+-- maybe setMap just resets it?
 local npcState = range(32):mapi(|| {})
 
 -- I think my current system keeps all ents in an army on the same stage so
