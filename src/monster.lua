@@ -63,4 +63,10 @@ Monster.setDead = |:,dead, ...|do
 	end
 end
 
+Monster.beginBattle = |:, battle| do
+	Monster.super.beginBattle(self, battle)
+	-- reset our monsterTimer used in ff6/monster-battle-script.lua
+	self.monsterTimer = time()
+end
+
 return Monster

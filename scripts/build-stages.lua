@@ -293,7 +293,7 @@ these are all outside vs inside flags:
 		f:write('\t\tTouchTrigger{\n')
 		f:write('\t\t\tstage = stage,\n')
 		f:write('\t\t\tpos = vec3('..x..', '..y..', 1),\n')
-		f:write('\t\t\tsize = vec3(1, 1, 2),\n')
+		f:write('\t\t\tsize = vec3(1, 1, 1),\n')
 		f:write('\t\t\tonPlayerTouch = |...| mapTouch("map'..mapIndex..'_touch'..touchTriggerIndex..'", ...),\n')
 		f:write('\t\t}\n')
 	end
@@ -359,7 +359,7 @@ these are all outside vs inside flags:
 		f:write('\t\tEntrance{\n')
 		f:write('\t\t\tstage = stage,\n')
 		f:write('\t\t\tstandPos = vec3('..x..', '..y..', 0),\n')
-		f:write('\t\t\tsize = {'..sizeX..', '..sizeY..', 2},\n')
+		f:write('\t\t\tsize = vec3('..sizeX..', '..sizeY..', 1),\n')
 		f:write('\t\t\tdestStage = "generated maps #'..d.mapIndex..'",\n')
 		f:write('\t\t\tdestPos = vec3('..destX..', '..destY..', 0),\n')
 		f:write('\t\t\tturnDirIndex = 3 & (1 - '..d.destFacingDir..'),\n')

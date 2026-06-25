@@ -180,7 +180,7 @@ stageArgs:insert{
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(22, 11, 1),
-			size = vec3(1, 1, 2),
+			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map23_touch0", ...),
 		}
 
@@ -188,7 +188,7 @@ stageArgs:insert{
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(8, 13, 1),
-			size = vec3(1, 1, 2),
+			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map23_touch1", ...),
 		}
 
@@ -196,7 +196,7 @@ stageArgs:insert{
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(9, 13, 1),
-			size = vec3(1, 1, 2),
+			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map23_touch2", ...),
 		}
 
@@ -204,7 +204,7 @@ stageArgs:insert{
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(10, 13, 1),
-			size = vec3(1, 1, 2),
+			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map23_touch3", ...),
 		}
 
@@ -212,7 +212,7 @@ stageArgs:insert{
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(8, 12, 1),
-			size = vec3(1, 1, 2),
+			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map23_touch4", ...),
 		}
 
@@ -220,7 +220,7 @@ stageArgs:insert{
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(10, 12, 1),
-			size = vec3(1, 1, 2),
+			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map23_touch5", ...),
 		}
 
@@ -228,7 +228,7 @@ stageArgs:insert{
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(9, 11, 1),
-			size = vec3(1, 1, 2),
+			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map23_touch6", ...),
 		}
 
@@ -236,7 +236,7 @@ stageArgs:insert{
 		Entrance{
 			stage = stage,
 			standPos = vec3(23, -1, 0),
-			size = {5, 1, 2},
+			size = vec3(5, 1, 1),
 			destStage = "generated maps #22",
 			destPos = vec3(20, 29, 0),
 			turnDirIndex = 3 & (1 - 2),

@@ -29,9 +29,9 @@ local findPos = |canStands| do
 	error'failed to find a place to stand'
 end
 
-local monsterCount = 10
-local treasureCount = 5
-local npcCount = 20
+scene_1.monsterCount = 10
+scene_1.treasureCount = 5
+scene_1.npcCount = 20
 
 local makeGoodNPC = |stage, canStands|do
 	local npc
@@ -58,6 +58,17 @@ local makeGoodNPC = |stage, canStands|do
 	return npc
 end
 
+scene_1.stageName = "Narshe"
+--self.stage = loadStage(stageIndexForName!["Sabin's House"])
+--self.stage = loadStage(stageIndexForName!["Thamasa"])
+--self.stage = loadStage(stageIndexForName!["Orbonne Monestary"])
+--self.stage = loadStage(stageIndexForName!["Temp Procedural World"])
+--self.stage = loadStage(stageIndexForName!["Figaro Castle Library"])
+--self.stage = loadStage(stageIndexForName!["Narshe"])
+--self.stage = loadStage(stageIndexForName!["World of Balance Cube Side 1"])
+
+scene_1.isDay = true
+
 scene_1.start = |:| do
 	-- set the global here
 	local loadStage = require 'stages'.loadStage
@@ -65,13 +76,7 @@ scene_1.start = |:| do
 
 	-- TODO instead of a global, have main collect stages , create and destroy as clients request them.
 
-	--self.stage = loadStage(stageIndexForName!["Sabin's House"])
-	--self.stage = loadStage(stageIndexForName!["Thamasa"])
-	--self.stage = loadStage(stageIndexForName!["Orbonne Monestary"])
-	--self.stage = loadStage(stageIndexForName!["Temp Procedural World"])
-	--self.stage = loadStage(stageIndexForName!["Figaro Castle Library"])
-	self.stage = loadStage(stageIndexForName!["Narshe"])
-	--self.stage = loadStage(stageIndexForName!["World of Balance Cube Side 1"])
+	self.stage = loadStage(stageIndexForName![self.stageName])
 
 	local Stage = require 'stage'
 	self.stage.drawBackground = Stage.drawBackground_sky
@@ -87,18 +92,17 @@ scene_1.start = |:| do
 	HD2DFlags=0
 	--]]
 
-	-- [[ daytime?
-	pokef(ramaddr'lightAmbientColor', .6)
-	pokef(ramaddr'lightAmbientColor'+4, .5)
-	pokef(ramaddr'lightAmbientColor'+8, .4)
-	--]]
-	--[[ night time?  below in startClient, set useTorch
-	pokef(ramaddr'lightAmbientColor', .4)
-	pokef(ramaddr'lightAmbientColor'+4, .3)
-	pokef(ramaddr'lightAmbientColor'+8, .2)
-	--]]
+	if self.isDay then
+		pokef(ramaddr'lightAmbientColor', .6)
+		pokef(ramaddr'lightAmbientColor'+4, .5)
+		pokef(ramaddr'lightAmbientColor'+8, .4)
+	else
+		pokef(ramaddr'lightAmbientColor', .4)
+		pokef(ramaddr'lightAmbientColor'+4, .3)
+		pokef(ramaddr'lightAmbientColor'+8, .2)
+	end
 
-	for i=1,monsterCount do
+	for i=1,self.monsterCount do
 		local monsterIndex = math.random(0, #monsterStats-1)	-- 0-based
 		local e = Monster(
 			table(
@@ -128,7 +132,7 @@ scene_1.start = |:| do
 	end
 
 	-- TODO enumerate stand-able-surfaces, or flood-fill by movement ...
-	for i=1,treasureCount do
+	for i=1,self.treasureCount do
 		local e = Treasure{
 			stage = self.stage,
 			standPos = findPos(self.stage.canStands),
@@ -137,7 +141,7 @@ scene_1.start = |:| do
 		}
 	end
 
-	for i=1,npcCount do
+	for i=1,self.npcCount do
 		makeGoodNPC(self.stage, self.stage.canStands)
 	end
 end
@@ -151,9 +155,12 @@ scene_1.startClient = |:, client, loaded| do
 
 	-- maybe this should be stageArgs:startClient?
 	-- maybe scene should turn into stageArgs, or stageArgs turn into sceneArgs?
+	client.useSunlight = self.isDay
 	--client.useSunlight = stageArgs[stageIndexForName!["Narshe"]].useSunlight
-	--client.useTorch = 1	-- point light around player
-	--client.useTorch = 2	-- spot light on player
+	if not self.isDay then
+		--client.useTorch = 1	-- point light around player
+		client.useTorch = 2	-- spot light on player
+	end
 
 	-- new game?
 	if not loaded then

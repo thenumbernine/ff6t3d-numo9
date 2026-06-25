@@ -8,48 +8,60 @@
 local monsterScripts
 
 local doAttack = |attackIndex|do
-	-- cleared upon monsterScripts state setup
-	-- in src/monsterstats.lua's e.battleAIAct=...
-	if monsterScripts.didAct then return end
+	local ent = monsterScripts!.currentEnt
+
+	-- if a previous .acted / doAttack in this thread has already ran then block and wait until the next turn...
+	-- so that two or more attacks in a row means what to do in two successive turns ... right?
+	while ent.acted do
+		coroutine.yield()
+	end
 
 	if not attackIndex then return end
 	if attackIndex >= 254 then return end	-- Lagomorph and empty is nothing...
-	local getSpell = require 'spells'.getSpell
-	local attack = getSpell(attackIndex)
-	if not attack then
+	local spells = require 'spells'
+	local spell = spells[1+attackIndex]
+	if not spell then
 		print("!!! couldn't find spell "..attackIndex)
 		return
 	end
 
-	local ent = monsterScripts!.currentEnt
 	local battle = monsterScripts!.battle
-	local attack = monsterScripts.attacker
+	--[[ TODO more ai behavior but with attacker as our target?
+	-- or nah for counter-attack we shouldn't be moving?
+	-- .attacker and .tile only exists for counter-attacks
+	local attacker = monsterScripts.attacker
 	local tile = monsterScripts.tile
 
 	if not attacker.standPos then
 		print("!!! tried to counter an attacker but it had no standPos")
 		return
 	end
+	--]]
 
-	if spell.name == 'Battle' then
-		local skills = require 'skills'
-		battle:performSkill{
-			ent = ent,
-			skill = skills.Fight,
-			tile = attacker.standPos,
-		}
-	else
-		battle:castSpell(
-			ent,
-			attacker.standPos,
-			spell
-		)
-	end
-
-	monsterScripts.didAct = true
+	battle:aiBehavior_moveAndRun(ent, |tile, enemy|do
+		if spell.name == 'Battle' then
+			local skills = require 'skills'
+			battle:performSkill{
+				ent = ent,
+				skill = skills.Fight,
+				tile = tile,
+			}
+			ent.acted = true
+		else
+			battle:castSpell(
+				ent,
+				tile,
+				spell
+			)
+			ent.acted = true
+		end
+	end)
 end
 
-local pickAttack=|...| doAttack(table{...}:pickRandom())
+local pickAttack=|...| do
+	print('pickAttack', ...)
+	doAttack(table{...}:pickRandom())
+end
 
 local randomTarget=||do
 	local battle = monsterScripts!.battle
@@ -176,17 +188,20 @@ local setVis=|args|do
 	target:setAttribute'removeFromBattle'
 end
 
-local monsterTimer=|ent|do
-	-- TODO reset this upon battle start
-	ent.monsterTimer ??= time()
-
-	return time() - ent.monsterTimer
-end
+local monsterTimer=|ent|
+	time() - ent.monsterTimer
 
 local resetMonsterTimer=|ent|do
 	local BattleEnt = require 'battleent'
 	assert.is(ent, BattleEnt)
 	ent.monsterTimer = time()
+end
+
+local battleTimer=||
+	time() - monsterScripts!.battle.battleTimer
+
+local resetBattleTimer=||do
+	monsterScripts!.battle.battleTimer = time()
 end
 
 ----------------------------------------------------------------

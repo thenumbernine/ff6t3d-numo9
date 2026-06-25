@@ -118,27 +118,86 @@ onconnect=|connID|do
 				{
 					text = ' Testing',
 					onSelect = |win|do
-						-- close = continue
-						win:close()
+						-- how come doing a second modal window is messing things up?
+						fork(||do
+							local scene_1 = require 'scene_1'
+							local monsterCountIndex = 2
+							local treasureCountIndex = 1
+							local npcCountIndex = 3
+							local options = table{5,10,20,40}
 
-						-- global
-						scene = require 'scene_1'			-- testing map, in Narshe atm
-						--[[ TODO options:
-set scene.stageName to these, or pass into start() or something:
-"Sabin's House",
-"Thamasa",
-"Orbonne Monestary",
-"Temp Procedural World",
-"Figaro Castle Library",
-"Narshe",
-"World of Balance Cube Side 1",
+							local optionsWin, refresh
+							refresh=||do
+								scene_1.monsterCount = options[monsterCountIndex]
+								scene_1.treasureCount = options[treasureCountIndex]
+								scene_1.npcCount = options[npcCountIndex]
+								optionsWin:setLines(
+									table{
+										{
+											text = 'Monsters: '..scene_1.monsterCount,
+											onSelect = ||do
+												monsterCountIndex %= #options
+												monsterCountIndex += 1
+												refresh()
+											end,
+										},
+										{
+											text = 'Treasures: : '..scene_1.treasureCount,
+											onSelect = ||do
+												treasureCountIndex %= #options
+												treasureCountIndex += 1
+												refresh()
+											end,
+										},
+										{
+											text = 'NPCs : : '..scene_1.npcCount,
+											onSelect = ||do
+												npcCountIndex %= #options
+												npcCountIndex += 1
+												refresh()
+											end,
+										},
+										{
+											text = scene_1.isDay and 'day' or 'night',
+											onSelect = ||do
+												scene_1.isDay = not scene_1.isDay
+												refresh()
+											end,
+										},
+									}:append(table{
+										"Sabin's House",
+										"Thamasa",
+										"Orbonne Monestary",
+										"Figaro Castle Library",
+										"Narshe",
+										"World of Balance Cube Side 1",
+									}:mapi(|text|{
+										text = text,
+										onSelect = |optionsWin|do
+											-- close = continue
+											optionsWin:close()
+											win:close()
 
+											scene_1.stageName = text
 
-... and then options for day vs night
-... and then options for monsters or not
-						--]]
+											-- set global
+											scene = scene_1
 
-						scene?:start()
+											--[[ TODO options:
+											... and then options for day vs night
+											... and then options for monsters or not
+											--]]
+											scene?:start()
+										end,
+									}))
+								)
+							end
+							optionsWin = Window{
+								client = client,
+							}
+							refresh()
+							optionsWin:doModal()
+						end)
 					end,
 				},
 				{

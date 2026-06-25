@@ -830,7 +830,22 @@ TouchTrigger.touch = |:,who|do
 		self:delete()
 	end
 end
-
+-- TODO this is debugging...
+TouchTrigger.draw=|:,client|do
+	matpush()
+	for k=0,self.size.z-1 do
+		for j=0,self.size.y-1 do
+			for i=0,self.size.x-1 do
+				local x,y,z = self.pos:unpack()
+				mattrans(x+i, y+j, z+k)
+				drawvoxel(18, 8)
+				matpop()
+				matpush()
+			end
+		end
+	end
+	matpop()
+end
 
 Entrance = Entity:subclass()
 Entrance.name = 'Entrance'
@@ -857,7 +872,9 @@ end
 Entrance.solid = false
 Entrance.canBattle = false
 
-Entrance.draw = || nil
+--Entrance.draw = || nil
+-- TODO debugging...
+Entrance.draw = TouchTrigger.draw
 
 -- how about .touch instead?
 Entrance.touch = |:,who|do

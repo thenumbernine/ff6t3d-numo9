@@ -66,6 +66,8 @@ Battle.init = |:,args|do
 		end
 	end
 
+	-- reset our battleTimer used in ff6/monster-battle-script.lua
+	self.battleTimer = time()
 
 	self.turnReadyEnts = table()
 	self.running = true
@@ -431,9 +433,7 @@ trace('battle.endTurn')
 	self.running = true
 end
 
-Battle.runAITurn = |:|do
-	local ent = self!.currentEnt
-
+Battle.aiBehavior_moveAndRun=|:,ent,actCB|do
 	local tiles = self:calcCurrentEntMoveTiles()
 
 	-- sort by their dist to any other enemy ent in the battle
@@ -454,34 +454,84 @@ Battle.runAITurn = |:|do
 
 	for _,tile in ipairs(tiles) do
 		local closestDist = distToAnyEnemy(tile.pos)
---trace('tile', tile.pos, 'has closest dist to enemy', closestDist)
+		--trace('tile', tile.pos, 'has closest dist to enemy', closestDist)
 		if bestClosestDist > closestDist then
 			bestClosestDist = closestDist
 			bestTile = tile
---trace('...and its the best')
+			--trace('...and its the best')
 		end
 	end
 
-	if bestTile then
+	if bestTile and ent.movesLeft > 0 then
 		local path = bestTile.path
---trace('travelling from ', ent.standPos, 'to', bestTile.pos)
+		--trace('travelling from ', ent.standPos, 'to', bestTile.pos)
 
 		-- TODO coroutine or something here?
 		ent:walkAlongPath(path)
+		ent.movesLeft = 0
 	end
 
 	for _,enemy in ipairs(enemies) do
-		-- TODO here, if the monster has a ent.battleAIAct then run it instead
-		-- and probably consider the AI in the movement, maybe it doesn't want to run up to its enemy?
-
-		-- TODO ent.battleAICounter for counter-attacks...
-
 		if ent.standPos:distL1(enemy.standPos) == 1 then
-			self:attackTile(ent, enemy.standPos)
+			actCB(enemy.standPos, enemy)
 			ent.acted = true
-			ent.movesLeft = 0
 			break
 		end
+	end
+
+end
+
+-- default AI behavior
+Battle.aiBehavior_default=|:,ent|do
+	self:aiBehavior_moveAndRun(ent, |tile, enemy|do
+		self:attackTile(ent, tile)
+	end)
+end
+
+--[[
+TODO here, if the monster has a ent.battleAIAct then run it instead
+and probably consider the AI in the movement, maybe it doesn't want to run up to its enemy?
+
+TODO ent.battleAICounter for counter-attacks...
+
+battleAIAct functions are designed to span multiple turns...
+so I will have to start them as coroutines, or continue them if coroutine is still active...
+--]]
+Battle.runAITurn = |:|do
+	local ent = self!.currentEnt
+
+	-- so tempted to do my debug.setmetatables on the Lua primitive types...
+	ent.battleAIThread ??= coroutine.create(ent.battleAIAct or self.aiBehavior_default, self, ent)
+
+	assert(ent.battleAIThread)
+	--assert.eq(coroutine.status(ent.battleAIThread), 'suspended')	-- but it'll be 'normal' if it is blocked because it resumed another coroutine that itself is suspended, is that right?
+	assert.ne(coroutine.status(ent.battleAIThread), 'dead')
+
+	-- setup state before resuming
+	local monsterScripts = require 'ff6.monster-battle-script'
+	monsterScripts.battle = self
+	monsterScripts.currentEnt = ent
+
+	-- keep spinning the monster battle ai thread until it finally acts ... or finishes ... or errors
+	while not ent.acted do
+		local success, msg = coroutine.resume(ent.battleAIThread)
+
+		if not success then
+		-- same?  but this doesn't get the error...
+		-- coroutine.status(ent.battleAIThread) == 'dead' then
+			print('Battle.runAITurn ent.battleAIThread failed:', msg)
+			print(traceback(ent.battleAIThread))
+			ent.battleAIThread = nil
+			break
+		else	-- did run successfully... could be finished ("dead"), or blocking ("suspended" or "normal")
+			-- clear if it's finished
+			if coroutine.status(ent.battleAIThread) == 'dead' then
+				ent.battleAIThread = nil
+				break
+			end
+		end
+
+		coroutine.yield()
 	end
 
 	self:endTurn()

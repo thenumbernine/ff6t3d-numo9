@@ -48,6 +48,9 @@ gameState = {}
 -- 1-based because lua
 characters = table()	-- global for console
 
+-- tracking NPC state separate of NPCs between-maps, because I'm betting FF6 doesn't clear NPC state on map change...
+local npcState = range(32):mapi(|| {})
+
 -- I think my current system keeps all ents in an army on the same stage so
 -- so this is 1:1 with inactive characters while
 charArmies = table()	-- global for console
@@ -58,24 +61,154 @@ local view
 -- and here's where we hide characters while they are not being used
 local dummyStage
 
-local mapFlagIndex_inWoR = 164
-local mapFlagIndex_charSwitchFlags = 416
-local mapFlagIndex_partyDir = 432
-local mapFlagIndex_charInitFlags = 736
-local mapFlagIndex_charAvailFlags = 752
+local mapFlagIndex = {
+	intro_locke = 3,
+	intro_edgar = 4,
+
+	LeteRiver_FirstBattle = 25,
+
+	Narshe_BanonGuard = 31,
+	Narshe_SecretEntrance = 32,
+	Narshe_BanonElder = 33,
+
+	FigaroCastle_SabinWandering = 72,
+	-- 93 affects Narshe
+	MagitekResearchLab_CraneBattle = 107,
+	-- 118 affects Narshe, affects dialog incl Lone Wolf
+	inWoR = 164,
+	WoBFigaroCastleIsEast = 267,
+	NarsheGuards1 = 296,
+	NarsheGuards2 = 297,
+	NarsheGuards3 = 298,
+	-- 301 affects Narshe
+	NarsheGuards4 = 304,
+	somethingAboutSavePoints_307 = 307,
+
+	charSwitchFlags = 416,		-- 16 flags, 416-431 - used in charSwitch() based on which characters are present
+	charSwitch_terra = 416,
+	charSwitch_locke = 417,
+	charSwitch_cyan = 418,
+	charSwitch_shadow = 419,
+	charSwitch_edgar = 420,
+	charSwitch_sabin = 421,
+	charSwitch_celes = 422,
+	charSwitch_strago = 423,
+	charSwitch_relm = 424,
+	charSwitch_setzer = 425,
+	charSwitch_mog = 426,
+	charSwitch_gau = 427,
+	charSwitch_gogo = 428,
+	charSwitch_umaro = 429,
+	charSwitch_char15 = 430,
+	charSwitch_char16 = 431,
+
+	partyDir = 432,				-- 4 flags, 432-435
+	partyDirUp = 432,
+	partyDirRight = 433,
+	partyDirDown = 434,
+	partyDirLeft = 435,
+
+	anyButtonPressed = 436,
+	somethingAboutSavePoints_437 = 437,
+	-- 438 = affects Narshe
+	partyIsOnASavePoint = 447,
+	disableSprintShoes = 449,
+	songOverride = 460,
+
+	rareItem = 464,				-- 28 flags, 464-491
+	rareItem_pendant = 483,
+
+	localControl = 496,			-- 16 flags, 496-511 = local control flags
+
+	-- 559 affects Narshe
+	-- 569 affects Narshe
+	-- 570 affects Narshe
+	-- 571 affects Narshe
+	-- 572 affects Narshe
+	-- 573 affects Narshe
+
+	timer = 683,				-- 4 flags, 683-686
+	timer1 = 683,
+	timer2 = 684,
+	timer3 = 685,
+	timer4 = 686,
+
+	charInitFlags = 736,		-- 16 flags, 736-751
+	charInit_terra = 736,
+	charInit_locke = 737,
+	charInit_cyan = 738,
+	charInit_shadow = 739,
+	charInit_edgar = 740,
+	charInit_sabin = 741,
+	charInit_celes = 742,
+	charInit_strago = 743,
+	charInit_relm = 744,
+	charInit_setzer = 745,
+	charInit_mog = 746,
+	charInit_gau = 747,
+	charInit_gogo = 748,
+	charInit_umaro = 749,
+	charInit_char15 = 750,
+	charInit_char16 = 751,
+
+	charAvailFlags = 752,		-- 14 flags, 752-765
+	charAvail_terra = 752,
+	charAvail_locke = 753,
+	charAvail_cyan = 754,
+	charAvail_shadow = 755,
+	charAvail_edgar = 756,
+	charAvail_sabin = 757,
+	charAvail_celes = 758,
+	charAvail_strago = 759,
+	charAvail_relm = 760,
+	charAvail_setzer = 761,
+	charAvail_mog = 762,
+	charAvail_gau = 763,
+	charAvail_gogo = 764,
+	charAvail_umaro = 765,
+
+	gotoNarsheAfterMagitekMarch = 766,
+	atLeastOneSaveGame = 767,
+
+	-- npc flags 0-1023 are map flags 768-1791
+
+	-- everything8215 doesn't have 1127 assigned to a 10th soldier,
+	-- but map20_touch9 does clear flags 1118 thru 1127
+	-- hmm
+	ImperialBase_Soldier1 = 1118,
+	ImperialBase_Soldier2 = 1119,
+	ImperialBase_Soldier3 = 1120,
+	ImperialBase_Soldier4 = 1121,
+	ImperialBase_Soldier5 = 1122,
+	ImperialBase_Soldier6 = 1123,
+	ImperialBase_Soldier7 = 1124,
+	ImperialBase_Soldier8 = 1125,
+	ImperialBase_Soldier9 = 1126,
+
+	Narshe_ArvisHouse_ArvisBanon = 1538,
+	Narshe_ArvisHouseInside_LockedBackDoor = 1542,
+	Narshe_ArvisHouseOutside_LockedBackDoor = 1544,
+	Narshe_GuardsAtFrontEntrance = 1578,
+	WoB_Narshe_LoneWolf = 1599,
+	Narshe_Cliffs_LoneWolfMog = 1600,
+	Narshe_Cliffs_BlockedBridge = 1601,
+	Narshe_GuyOutsideTutorialHouse = 1698,
+	Narshe_EldersHouse_ArvisBanonElder = 1614,
+	Narshe_ArvisHouse_LockedFrontDoor = 1672,
+}
 
 -- map flag getter
 -- this is its own function because some flags double as vars, so I'll need to conditionally read/write their values
 local mapFlagSet = |flagIndex, value|do
 	-- 164 is 'inWoR'
 	-- 416-431 are the 'charSwitch' options
-	if flagIndex == 432 then	-- "party is facing up"
+	if flagIndex == mapFlagIndex.partyDirUp then
 		client.army.leader.dirIndex = 1
-	elseif flagIndex == 433 then	-- "party is facing right"
+	elseif flagIndex == mapFlagIndex.partyDirRight then
 		client.army.leader.dirIndex = 0
-	elseif flagIndex == 434 then	-- "party is facing down"
+	elseif flagIndex == mapFlagIndex.partyDirDown then
 		client.army.leader.dirIndex = 3
-	elseif flagIndex == 435 then	-- "party is facing left"
+	elseif flagIndex == mapFlagIndex.partyDirLeft then
 		client.army.leader.dirIndex = 2
 	else
 		gameState['mapFlags'..flagIndex] = value
@@ -83,14 +216,16 @@ local mapFlagSet = |flagIndex, value|do
 end
 
 local mapFlagGet = |flagIndex|do
-	if flagIndex == 432 then	-- "party is facing up"
+	if flagIndex == mapFlagIndex.partyDirUp then
 		return client.army.leader.dirIndex == 1
-	elseif flagIndex == 433 then	-- "party is facing right"
+	elseif flagIndex == mapFlagIndex.partyDirRight then
 		return client.army.leader.dirIndex == 0
-	elseif flagIndex == 434 then	-- "party is facing down"
+	elseif flagIndex == mapFlagIndex.partyDirDown then
 		return client.army.leader.dirIndex == 3
-	elseif flagIndex == 435 then	-- "party is facing left"
+	elseif flagIndex == mapFlagIndex.partyDirLeft then
 		return client.army.leader.dirIndex == 2
+	elseif flagIndex == anyButtonPressed then
+		return btnp'a' or btnp'b' or btnp'x' or btnp'y'
 	else
 		return gameState['mapFlags'..flagIndex]
 	end
@@ -109,7 +244,7 @@ local charSwitch = |opts|do
 		local charIndex, cb = table.unpack(opt)
 		assert.ge(charIndex, 0)
 		assert.lt(charIndex, 16)	-- or do party indexes work?
-		if mapFlagGet(mapFlagIndex_charSwitchFlags+charIndex) then
+		if mapFlagGet(mapFlagIndex.charSwitchFlags+charIndex) then
 			return cb()
 		end
 	end
@@ -224,8 +359,8 @@ local charResetStats = |charIndex, statsIndex|do
 	end
 
 	-- is this the same as "initializing" the character?
-	-- should I set mapFlagIndex_charInitFlags ?
-	mapFlagSet(mapFlagIndex_charInitFlags+charIndex, true)
+	-- should I set mapFlagIndex.charInitFlags ?
+	mapFlagSet(mapFlagIndex.charInitFlags+charIndex, true)
 end
 
 -- 1,2,3 = controllable parties
@@ -272,7 +407,7 @@ local charEntGetIndex=|e|(
 
 local setCharSwitchFlags=|cond|do
 	for i=0,15 do
-		mapFlagSet(mapFlagIndex_charSwitchFlags+i, 0)
+		mapFlagSet(mapFlagIndex.charSwitchFlags+i, 0)
 	end
 	if cond == 0xde then
 	--0xde = all characters in the current active party.
@@ -290,15 +425,15 @@ local setCharSwitchFlags=|cond|do
 	elseif cond == 0xe0 then
 	--0xe0 = all initialied characters (name, properties, etc)
 		for i=0,15 do
-			mapFlagSet(mapFlagIndex_charSwitchFlags+i,
-				mapFlagGet(mapFlagIndex_charInitFlags+i)
+			mapFlagSet(mapFlagIndex.charSwitchFlags+i,
+				mapFlagGet(mapFlagIndex.charInitFlags+i)
 			)
 		end
 	elseif cond == 0xe1 then
 	--0xe1 = all characters available in the party select screen
 		for i=0,15 do
-			mapFlagSet(mapFlagIndex_charSwitchFlags+i,
-				mapFlagGet(mapFlagIndex_charAvailFlags+i)
+			mapFlagSet(mapFlagIndex.charSwitchFlags+i,
+				mapFlagGet(mapFlagIndex.charAvailFlags+i)
 			)
 		end
 	elseif cond == 0xe2 then
@@ -416,9 +551,15 @@ local objSetVisible = |objIndex, visible|do
 --print('objIndex', objIndex, 'obj', getObj(objIndex))
 	-- TODO lhs ?. that just skips the statement on fail
 	--getObj(objIndex).hidden = not visible
+	local hidden = not visible
 	local obj = getObj(objIndex)
-	if not obj then return end
-	obj.hidden = not visible
+	if obj then
+		obj.hidden = hidden
+	end
+	-- save npc state inter-maps as well
+	if objIndex >= 16 and objIndex < 48 then
+		npcState[objIndex-16+1].hidden = hidden
+	end
 end
 
 local objSetSolid = |objIndex, solid|do
@@ -426,8 +567,13 @@ local objSetSolid = |objIndex, solid|do
 --print('currentPartyIndex', currentPartyIndex)
 --print('objIndex', objIndex, 'obj', getObj(objIndex))
 	local obj = getObj(objIndex)
-	if not obj then return end
-	obj.solid = solid
+	if obj then
+		obj.solid = solid
+	end
+	-- save npc state inter-maps as well
+	if objIndex >= 16 and objIndex < 48 then
+		npcState[objIndex-16+1].solid = solid
+	end
 end
 
 local objSetPal = |objIndex, palIndex|do
@@ -640,9 +786,9 @@ local loadGame = ||do end
 local restoreGame = ||do end
 
 local parentMapInfo
-local setParentMap = |info|do parentMapInfo = info end
+local setParentMap = |args|do parentMapInfo = args end
 
-local setMap = |info|do
+local setMap = |args|do
 -- [[ if we're changing maps then kill all our obj scripts ... ? or not?
 -- hmm but will setMap be called mid-obj-thread?
 	for _,th in ipairs(objScriptThreads:values()) do
@@ -652,15 +798,15 @@ local setMap = |info|do
 --]]
 
 	--{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
-	currentStage = loadStage(stageIndexForName!["generated maps #"..math.floor(info!.mapIndex)])
+	currentStage = loadStage(stageIndexForName!["generated maps #"..math.floor(args!.mapIndex)])
 	currentStage.onClientExitBorder = ||do end -- instead, there should be touch-triggers everywhere ...
-print('setMap', info.mapIndex)
+print('setMap', args.mapIndex)
 	-- and move all previously createObj'd objs into it ...
 	-- or just move the clients army into it?
 	-- note there is a separate move-party-to-map command...
 	local destPos = vec3(
-		info.pos[1],
-		currentStage.size.y-1-info.pos[2],
+		args.pos[1],
+		currentStage.size.y-1-args.pos[2],
 		0)
 	view.army:moveToStage(currentStage, destPos)	-- necessary or nah?
 	client.stage = currentStage	-- client always use this stage, regardless of his army/ents
@@ -685,7 +831,28 @@ print('setMap', info.mapIndex)
 -- how come this is stalling things?
 -- should it get its own thread?
 -- I guess it needs to for the narshe npcs to walk around
-	_G['map'..info.mapIndex..'_start']?()
+	if args.useStartEvent then
+		for i,n in ipairs(currentStage.npcs) do
+			n.hidden = false
+			n.solid = true
+		end
+		-- store in npcState as well?
+		for _,n in ipairs(npcState) do
+			n.hidden = false
+			n.solid = true
+		end
+		_G['map'..args.mapIndex..'_start']?()
+	-- if this isn't set then do I clear all entities? maybe?
+	else
+		for i,n in ipairs(currentStage.npcs) do
+			n.hidden = true
+			n.solid = false
+		end
+		for _,n in ipairs(npcState) do
+			n.hidden = true
+			n.solid = false
+		end
+	end
 --]]
 end
 
@@ -755,12 +922,30 @@ local flashScreenColor = |colorIndex|do
 	end)
 end
 
--- flags is 4 bits, so each flag for each timer?
+local timers = range(4):mapi(|| {})
+
+--[[
+args:
+.cb .flags .duration
+flags is 4 bits, so each flag for each timer?
+--]]
 local startTimer=|args|do
+	local flags = args!.flags	-- always has flags, right?
+	local duration = args!.duration
+	for i=0,3 do
+		if 0 ~= bit.band(1, bit.rshift(flags, i)) then
+			local t = timers[1+i]
+			t.duration = duration
+			t.startTime = time()
+			t.endTime = t.startTime + duration
+			t.cb = cb
+		end
+	end
 end
 
 -- 0-3
 local stopTimer=|timerIndex|do
+	timers[1+timerIndex] = {}
 end
 
 local promptIndex
@@ -893,13 +1078,16 @@ local battle = |args|do
 	-- push hidden and solid
 	local charPush = {}
 	for i,ch in ipairs(characters) do
-		charPush[i] = {hidden = ch.hidden, solid = ch.solid}
+		charPush[i] = {
+			hidden = ch.hidden,
+			solid = ch.solid,
+			standPos = ch.standPos:clone(),
+		}
 		ch.hidden = false
 		ch.solid = true
 	end
-	local npcPush = {}
+	-- just clear it from npc since we're already saving state outside the entites
 	for i,n in ipairs(currentStage.npcs) do
-		npcPush[i] = {hidden = n.hidden, solid = n.solid}
 		n.hidden = true
 		n.solid = false
 	end
@@ -918,12 +1106,15 @@ local battle = |args|do
 
 	-- pop hidden and solid
 	for i,ch in ipairs(characters) do
-		ch.hidden = charPush[i].hidden
-		ch.solid = charPush[i].solid
+		local pop = charPush[i]
+		ch.hidden = pop.hidden
+		ch.solid = pop.solid
+		ch:setStandPos(pop.standPos:unpack())
 	end
+	-- restore
 	for i,n in ipairs(currentStage.npcs) do
-		n.hidden = npcPush[i].hidden
-		n.solid = npcPush[i].solid
+		n.hidden = npcState[i].hidden
+		n.solid = npcState[i].solid
 	end
 
 	scriptStopUserControl()	-- back you go
@@ -950,7 +1141,7 @@ This means a subsequent charSwitch() indexes imply...
 --_0aca64:
 SetCharFlagForDir=||do
 	for i=0,3 do
-		mapFlagSet(mapFlagIndex_charSwitchFlags+i, mapFlagGet(mapFlagIndex_partyDir+i))
+		mapFlagSet(mapFlagIndex.charSwitchFlags+i, mapFlagGet(mapFlagIndex.partyDir+i))
 	end
 end
 
@@ -1005,7 +1196,7 @@ end
 SetPartyForCharFlag=||do
 	setCharSwitchFlags(0xde)
 	for i=0,13 do
-		if mapFlagGet(mapFlagIndex_charSwitchFlags + i) then
+		if mapFlagGet(mapFlagIndex.charSwitchFlags + i) then
 			UpdateAndShowParty()
 			partySetChars(i)
 			return
@@ -1091,10 +1282,10 @@ GameOver=||do
 	clearOverlay()
 	shakeScreen(244)
 	if not (
-		mapFlagGet(683)
-		or mapFlagGet(684)
-		or mapFlagGet(685)
-		or mapFlagGet(686)
+		mapFlagGet(mapFlagIndex.timer1)
+		or mapFlagGet(mapFlagIndex.timer2)
+		or mapFlagGet(mapFlagIndex.timer3)
+		or mapFlagGet(mapFlagIndex.timer4)
 	) then
 		stopTimer(0)
 		stopTimer(1)
@@ -1142,12 +1333,12 @@ end
 
 --_0c9aeb:
 SavePoint=map9_touch0:=map34_touch0:=map41_touch3:=map50_touch1:=map84_touch2:=map88_touch0:=map103_touch0:=map107_touch0:=map110_touch1:=map114_touch0:=map114_touch1:=map126_touch0:=map146_touch10:=map149_touch6:=map153_touch4:=map179_touch1:=map207_touch5:=map240_touch3:=map270_touch0:=map272_touch0:=map279_touch0:=map291_touch1:=map300_touch6:=map315_touch63:=map317_touch8:=map322_touch0:=map331_touch1:=map353_touch0:=map354_touch3:=map355_touch7:=map358_touch0:=map375_touch2:=map386_touch0:=map394_touch20:=map402_touch0:=map405_touch4:=map410_touch3:=map412_touch1:=||do
-	if mapFlagGet(437) then return end
-	if mapFlagGet(307) then
+	if mapFlagGet(mapFlagIndex.somethingAboutSavePoints_437) then return end
+	if mapFlagGet(mapFlagIndex.somethingAboutSavePoints_307) then
 		playSound(209)
 		flashScreenColor(128)
-		mapFlagSet(437, true)
-		mapFlagSet(447, true)
+		mapFlagSet(mapFlagIndex.somethingAboutSavePoints_437, true)
+		mapFlagSet(mapFlagIndex.partyIsOnASavePoint, true)
 		setUserControl(true)
 		return
 	end
@@ -1155,9 +1346,9 @@ SavePoint=map9_touch0:=map34_touch0:=map41_touch3:=map50_touch1:=map84_touch2:=m
 	playSound(209)
 	flashScreenColor(128)
 	sleep(1)
-	mapFlagSet(437, true)
-	mapFlagSet(307, true)
-	mapFlagSet(447, true)
+	mapFlagSet(mapFlagIndex.somethingAboutSavePoints_437, true)
+	mapFlagSet(mapFlagIndex.somethingAboutSavePoints_307, true)
+	mapFlagSet(mapFlagIndex.partyIsOnASavePoint, true)
 	dialog"An eerie glow surrounds you.\n[CLEAR]\nWant info about Save Points?\n [PROMPT] Yes\n [PROMPT] No"
 	callForDialogResult(
 		||do
@@ -1204,8 +1395,8 @@ local GameStart=||do
 		objSetSprite(0, 0)	-- sprite == 0 <-> terra
 		objSetPal(0, 2)
 
-		mapFlagSet(736, true)		-- "Terra initialized" ... etc for following bits and following characters
-		mapFlagSet(752, true)		-- "Terra available" ... etc
+		mapFlagSet(mapFlagIndex.charInit_terra, true)		-- "Terra initialized" ... etc for following bits and following characters
+		mapFlagSet(mapFlagIndex.charAvail_terra, true)		-- "Terra available" ... etc
 
 		objSetName(14, 32)
 		charResetStats(14, 32)
@@ -1229,18 +1420,18 @@ local GameStart=||do
 		objSetStatus(14, 0x0008)
 		objSetStatus(15, 0x0008)
 
-		mapFlagSet(267, true)	-- "WoB / Figaro Castle is East"
-		mapFlagSet(483, true)	-- "pendant"
+		mapFlagSet(mapFlagIndex.WoBFigaroCastleIsEast, true)
+		mapFlagSet(mapFlagIndex.rareItem_pendant, true)
 
 		setParentMap{mapIndex=0, dir=84, pos={33, 0}}
 
-		if mapFlagGet(767) then		-- "at least one save game"
+		if mapFlagGet(mapFlagIndex.atLeastOneSaveGame) then
 			loadGame()
-			if mapFlagGet(767) then		-- "at least one save game"
+			if mapFlagGet(mapFlagIndex.atLeastOneSaveGame) then
 				restoreGame()
 				return
 			end
-			mapFlagSet(766, true)	-- "go to Narshe scene after Magitech march"
+			mapFlagSet(mapFlagIndex.gotoNarsheAfterMagitekMarch, true)
 		end
 
 --_0a5e8e
@@ -1249,12 +1440,12 @@ local GameStart=||do
 		-- play the credits while showing the magitek walking in the snow
 		cutscene"intro"
 
-		if not mapFlagGet(766) then break end	-- "go to Narshe scene after Magitech march"
-	until mapFlagGet(767)	-- "at least one save game"
+		if not mapFlagGet(mapFlagIndex.gotoNarsheAfterMagitekMarch) then break end
+	until mapFlagGet(mapFlagIndex.atLeastOneSaveGame)
 
-	if mapFlagGet(766) then	-- "go to Narshe scene after Magitech march"
+	if mapFlagGet(mapFlagIndex.gotoNarsheAfterMagitekMarch) then
 		loadGame()
-		if mapFlagGet(767) then	-- "at least one save game"
+		if mapFlagGet(mapFlagIndex.atLeastOneSaveGame) then
 			restoreGame()
 			return
 		end
@@ -1266,7 +1457,7 @@ end
 -- "Long ago..."
 --_0c985b
 Prologue=||do
-	mapFlagSet(460, true)	-- "song override"
+	mapFlagSet(mapFlagIndex.songOverride, true)
 	playSong(0)
 	setMap{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
 	setScreenLocked(true)
@@ -1294,9 +1485,9 @@ Prologue=||do
 	sleep(36/4)
 	fadeOut(8)
 	objWaitFor(48)
-	mapFlagSet(1578, true)
+	mapFlagSet(mapFlagIndex.Narshe_GuardsAtFrontEntrance, true)	-- wait if there's only 768 map flags, and only 1024 npc flags ... is this a npc flag?
 	setMap{mapIndex=20, dir=2, pos={0x26, 0x36}, noFadeIn=true, useStartEvent=true}
-	objSetVisible(49, false)
+	objSetVisible(49, false)	-- does setMap auto visible the lead party member?
 	sortObjects()
 	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -1357,7 +1548,7 @@ Prologue=||do
 	sleep(48/4)
 	fadeOut(8)
 	objWaitFor(48)
-	mapFlagSet(1578, false)
+	mapFlagSet(mapFlagIndex.Narshe_GuardsAtFrontEntrance, false)
 
 	-- Narshe Cliff Intro:
 	setMap{mapIndex=18, dir=0, pos={0x0b, 0x07}, noFadeIn=true}
@@ -1592,7 +1783,7 @@ StartNarsheIntro=||do
 	setMap{mapIndex=19, dir=0, pos={0x26, 0x3a}, noFadeIn=true}
 	sleep(1/2)
 	fadeInSong{song=57, speed=32, altStart=true}
-	mapFlagSet(460, false)	-- "song override"
+	mapFlagSet(mapFlagIndex.songOverride, false)
 	spcInterrupt(0xff0082)
 	sleep(1/2)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -1668,8 +1859,7 @@ StartNarsheIntro=||do
 	objSetSolid(14, true)
 	objSetSolid(15, true)
 
-	-- "disable sprint shoes"
-	mapFlagSet(449, true)
+	mapFlagSet(mapFlagIndex.disableSprintShoes, true)
 end
 
 -- TODO make a 'narshe' script section for all the narshe maps...
@@ -1747,7 +1937,7 @@ end
 
 --_0c9b71:
 map19_touch1=||do
-	if mapFlagGet(296) then return end
+	if mapFlagGet(mapFlagIndex.NarsheGuards1) then return end
 	createObj(16)
 	createObj(17)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -1781,13 +1971,13 @@ map19_touch1=||do
 	sortObjects()
 	fadeIn()
 	waitForFade()
-	mapFlagSet(296, true)
+	mapFlagSet(mapFlagIndex.NarsheGuards1, true)
 	setUserControl(true)
 end
 
 --_0c9bb3:
 map19_touch2=map19_touch3:=||do
-	if mapFlagGet(297) then return end
+	if mapFlagGet(mapFlagIndex.NarsheGuards2) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}
@@ -1837,13 +2027,13 @@ map19_touch2=map19_touch3:=||do
 		objSetVisible(objIndex, false)
 	end}
 	sortObjects()
-	mapFlagSet(297, true)
+	mapFlagSet(mapFlagIndex.NarsheGuards2, true)
 	setUserControl(true)
 end
 
 --_0c9c08:
 map19_touch4=||do
-	if mapFlagGet(298) then return end
+	if mapFlagGet(mapFlagIndex.NarsheGuards3) then return end
 	createObj(16)	-- getObj(16) <-> npcs[0]
 	createObj(17)
 	createObj(18)
@@ -1926,13 +2116,13 @@ map19_touch4=||do
 	sortObjects()
 	fadeIn()
 	waitForFade()
-	mapFlagSet(298, true)
+	mapFlagSet(mapFlagIndex.NarsheGuards3, true)
 	setUserControl(true)
 end
 
 --_0c9c94:
 map19_touch5=||do
-	if mapFlagGet(304) then return end
+	if mapFlagGet(mapFlagIndex.NarsheGuards4) then return end
 	createObj(16)
 	createObj(17)
 	createObj(18)
@@ -2002,7 +2192,7 @@ map19_touch5=||do
 	sortObjects()
 	fadeIn()
 	waitForFade()
-	mapFlagSet(304, true)
+	mapFlagSet(mapFlagIndex.NarsheGuards4, true)
 	setUserControl(true)
 end
 
@@ -2024,6 +2214,7 @@ map20_npc26=||do
 	end}
 	sleep(1/4)
 	playSound(44)
+	-- open the door
 	setMapLayer{layer=1, x=33, y=54, w=1, h=2, data={4, 20}, refresh=true}
 	sleep(1/2)
 	objScript{objIndex=42, block=true, cb=|objIndex|do
@@ -2031,13 +2222,13 @@ map20_npc26=||do
 		objMove(objIndex, 0, 3)
 	end}
 	objSetVisible(42, false)
-	mapFlagSet(1698, false)
+	mapFlagSet(mapFlagIndex.Narshe_GuyOutsideTutorialHouse, false)
 	setUserControl(true)
 end
 
 --_0c70ab:
 map20_touch9=||do
-	if mapFlagGet(118) or not mapFlagGet(107) then return end
+	if mapFlagGet(118) or not mapFlagGet(mapFlagIndex.MagitekResearchLab_CraneBattle) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
@@ -2067,8 +2258,8 @@ map20_touch9=||do
 	end}
 	fadeOut(8)
 	waitForFade()
-	mapFlagSet(1614, true)
-	mapFlagSet(1538, false)
+	mapFlagSet(mapFlagIndex.Narshe_EldersHouse_ArvisBanonElder, true)
+	mapFlagSet(mapFlagIndex.Narshe_ArvisHouse_ArvisBanon, false)
 	setMap{mapIndex=30, dir=0, pos={0x6e, 0x1a}, noFadeIn=true, useStartEvent=true}
 	fadeIn()
 	waitForFade()
@@ -2082,7 +2273,7 @@ map20_touch9=||do
 	SetPartyForCharFlag()
 	setCharSwitchFlags(0xde)
 
-	if mapFlagGet(416) then
+	if mapFlagGet(mapFlagIndex.charSwitch_terra) then
 		partySetChars(0)
 		objScript{objIndex=50, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -2164,7 +2355,7 @@ map20_touch9=||do
 	sleep(1/2)
 	setCharSwitchFlags(0xde)
 
-	if not mapFlagGet(416) then
+	if not mapFlagGet(mapFlagIndex.charSwitch_terra) then
 		createObj(0)
 		sortObjects()
 		objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -2248,7 +2439,7 @@ map20_touch9=||do
 	sleep(1)
 	setCharSwitchFlags(0xde)
 
-	if not mapFlagGet(416) then
+	if not mapFlagGet(mapFlagIndex.charSwitch_terra) then
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 0)
 		end}
@@ -2284,7 +2475,7 @@ map20_touch9=||do
 	sleep(1/2)
 	setCharSwitchFlags(0xde)
 
-	if not mapFlagGet(416) then
+	if not mapFlagGet(mapFlagIndex.charSwitch_terra) then
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 1)
 		end}
@@ -2324,9 +2515,9 @@ map20_touch9=||do
 	sleep(6/4)
 	fadeOut(2)
 	waitForFade()
-	mapFlagSet(1614, true)
+	mapFlagSet(mapFlagIndex.Narshe_EldersHouse_ArvisBanonElder, true)
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(416) then
+	if not mapFlagGet(mapFlagIndex.charSwitch_terra) then
 		objSetVisible(0, false)
 		deleteObject(0)
 		sortObjects()
@@ -2381,7 +2572,7 @@ end
 
 --_0c7083:
 map20_touch8=||do
-	if mapFlagGet(118) or not mapFlagGet(107) then return end
+	if mapFlagGet(118) or not mapFlagGet(mapFlagIndex.MagitekResearchLab_CraneBattle) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 0)
@@ -2391,7 +2582,7 @@ end
 
 --_0c7097:
 map20_touch10=||do
-	if mapFlagGet(118) or not mapFlagGet(107) then return end
+	if mapFlagGet(118) or not mapFlagGet(mapFlagIndex.MagitekResearchLab_CraneBattle) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 0)
@@ -2401,7 +2592,7 @@ end
 
 --_0ca279:
 map20_touch3=||do
-	if mapFlagGet(72) then return end
+	if mapFlagGet(mapFlagIndex.FigaroCastle_SabinWandering) then return end
 	if mapFlagGet(301) then return end
 	createObj(29)
 	createObj(30)
@@ -2466,14 +2657,14 @@ map20_touch3=||do
 	sortObjects()
 	objSetSolid(29, true)
 	mapFlagSet(301, true)
-	mapFlagSet(1542, false)
-	mapFlagSet(1672, false)
+	mapFlagSet(mapFlagIndex.Narshe_ArvisHouseInside_LockedBackDoor, false)
+	mapFlagSet(mapFlagIndex.Narshe_ArvisHouse_LockedFrontDoor, false)
 end
 
 --_0cb054:
 map20_touch0=||do
-	if mapFlagGet(72) then return end
-	if not mapFlagGet(3) then return end
+	if mapFlagGet(mapFlagIndex.FigaroCastle_SabinWandering) then return end
+	if not mapFlagGet(mapFlagIndex.intro_locke) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 0)
@@ -2483,8 +2674,8 @@ end
 
 --_0cb06a:
 map20_touch2=||do
-	if mapFlagGet(72) then return end
-	if not mapFlagGet(3) then return end
+	if mapFlagGet(mapFlagIndex.FigaroCastle_SabinWandering) then return end
+	if not mapFlagGet(mapFlagIndex.intro_locke) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 0)
@@ -2494,8 +2685,8 @@ end
 
 --_0cb07b:
 map20_touch1=||do
-	if mapFlagGet(72) then return end
-	if not mapFlagGet(3) then return end
+	if mapFlagGet(mapFlagIndex.FigaroCastle_SabinWandering) then return end
+	if not mapFlagGet(mapFlagIndex.intro_locke) then return end
 	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -2544,7 +2735,7 @@ map20_touch1=||do
 	end}
 	sleep(3/4)
 
-	if not mapFlagGet(4) then
+	if not mapFlagGet(mapFlagIndex.intro_edgar) then
 		SetPartyForCharFlag()
 		objScript{objIndex=50, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -2621,16 +2812,16 @@ end
 
 --_0cb133:
 map20_touch4=||do
-	if mapFlagGet(496)
-	or not mapFlagGet(436)
-	or not mapFlagGet(432)
-	or not mapFlagGet(32)
+	if mapFlagGet(mapFlagIndex.localControl)
+	or not mapFlagGet(mapFlagIndex.anyButtonPressed)
+	or not mapFlagGet(mapFlagIndex.partyDirUp)
+	or not mapFlagGet(mapFlagIndex.Narshe_SecretEntrance)
 	then
 --_0cb154:
-		if not mapFlagGet(25)
-		or mapFlagGet(496)
-		or not mapFlagGet(436)
-		or not mapFlagGet(432)
+		if not mapFlagGet(mapFlagIndex.LeteRiver_FirstBattle)
+		or mapFlagGet(mapFlagIndex.localControl)
+		or not mapFlagGet(mapFlagIndex.anyButtonPressed)
+		or not mapFlagGet(mapFlagIndex.partyDirUp)
 		then return end
 
 		objScript{objIndex=4, block=true, cb=|objIndex|do
@@ -2717,33 +2908,33 @@ map20_touch4=||do
 		PartyHideAllExceptLeaderAndGiveUserControl()
 		objSetSolid(0, true)
 		objSetSolid(14, true)
-		mapFlagSet(496, true)
-		mapFlagSet(32, true)
-		mapFlagSet(1544, false)
+		mapFlagSet(mapFlagIndex.localControl, true)
+		mapFlagSet(mapFlagIndex.Narshe_SecretEntrance, true)
+		mapFlagSet(mapFlagIndex.Narshe_ArvisHouseOutside_LockedBackDoor, false)
 
 	elseif mapFlagGet(118)
-	or not mapFlagGet(107)
+	or not mapFlagGet(mapFlagIndex.MagitekResearchLab_CraneBattle)
 	then
 --_0cb148:
 		NarsheOpenSecretCave()
 		shakeScreen(243)
 		playSound(187)
 		sleep(1/2)
-		mapFlagSet(496, true)
+		mapFlagSet(mapFlagIndex.localControl, true)
 	end
 end
 
 --_0cb205:
 map20_touch5=||do
-	if mapFlagGet(72) then return end
+	if mapFlagGet(mapFlagIndex.FigaroCastle_SabinWandering) then return end
 
-	if not mapFlagGet(25)
-	or mapFlagGet(31)
+	if not mapFlagGet(mapFlagIndex.LeteRiver_FirstBattle)
+	or mapFlagGet(mapFlagIndex.Narshe_BanonGuard)
 	then
 --_0cb35c:
-		if not mapFlagGet(25)
-		or not mapFlagGet(31)
-		or mapFlagGet(33)
+		if not mapFlagGet(mapFlagIndex.LeteRiver_FirstBattle)
+		or not mapFlagGet(mapFlagIndex.Narshe_BanonGuard)
+		or mapFlagGet(mapFlagIndex.Narshe_BanonElder)
 		then return end
 
 		objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -2764,13 +2955,15 @@ end
 
 --_0cb21d:
 map20_touch7=||do
-	if mapFlagGet(72) then return end
+	if mapFlagGet(mapFlagIndex.FigaroCastle_SabinWandering) then return end
 
-	if not mapFlagGet(25) or mapFlagGet(31) then
+	if not mapFlagGet(mapFlagIndex.LeteRiver_FirstBattle)
+	or mapFlagGet(mapFlagIndex.Narshe_BanonGuard)
+	then
 		--_0cb370:
-		if not mapFlagGet(25)
-		or not mapFlagGet(31)
-		or mapFlagGet(33)
+		if not mapFlagGet(mapFlagIndex.LeteRiver_FirstBattle)
+		or not mapFlagGet(mapFlagIndex.Narshe_BanonGuard)
+		or mapFlagGet(mapFlagIndex.Narshe_BanonElder)
 		then return end
 
 		objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -2788,7 +2981,11 @@ map20_touch7=||do
 end
 
 map20_0cb37f=||do
-	if not mapFlagGet(25) or not mapFlagGet(31) or mapFlagGet(33) then return end
+	if not mapFlagGet(mapFlagIndex.LeteRiver_FirstBattle)
+	or not mapFlagGet(mapFlagIndex.Narshe_BanonGuard)
+	or mapFlagGet(mapFlagIndex.Narshe_BanonElder)
+	then return end
+
 	createObj(29)
 	createObj(30)
 	createObj(31)
@@ -2870,10 +3067,10 @@ end
 
 --_0cb230:
 map20_touch6=||do
-	if mapFlagGet(72) then return end
+	if mapFlagGet(mapFlagIndex.FigaroCastle_SabinWandering) then return end
 
-	if not mapFlagGet(25)
-	or mapFlagGet(31)
+	if not mapFlagGet(mapFlagIndex.LeteRiver_FirstBattle)
+	or mapFlagGet(mapFlagIndex.Narshe_BanonGuard)
 	then return map20_0cb37f() end
 
 	createObj(29)
@@ -3071,11 +3268,11 @@ map20_touch6=||do
 	objSetSolid(0, true)
 	objSetSolid(4, true)
 	objSetSolid(14, true)
-	mapFlagSet(31, true)
+	mapFlagSet(mapFlagIndex.Narshe_BanonGuard, true)
 end
 
 map20_start=||do
-	if mapFlagGet(496) then
+	if mapFlagGet(mapFlagIndex.localControl) then
 		setMapLayer{layer=1, x=14, y=54, w=3, h=3, data={246, 247, 210, 82, 0, 248, 98, 0, 97}, refresh=true}
 		setMapLayer{layer=2, x=14, y=54, w=3, h=3, data={219, 219, 1, 219, 219, 219, 219, 251, 240}, refresh=true}
 	end
@@ -3328,7 +3525,7 @@ end
 --_0cd331:
 map20_touch11=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(419) then return end
+	if not mapFlagGet(mapFlagIndex.charSwitch_shadow) then return end
 	if mapFlagGet(93) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
@@ -3340,7 +3537,7 @@ end
 --_0cd34a:
 map20_touch13=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(419) then return end
+	if not mapFlagGet(mapFlagIndex.charSwitch_shadow) then return end
 	if mapFlagGet(93) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
@@ -3352,7 +3549,7 @@ end
 --_0cd35c:
 map20_touch12=map20_touch14:=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(419) then return end
+	if not mapFlagGet(mapFlagIndex.charSwitch_shadow) then return end
 	if mapFlagGet(93) then return end
 	updateParty()
 	SetPartyForCharFlag()
@@ -3408,7 +3605,7 @@ map20_touch12=map20_touch14:=||do
 	charSetParty(3, 0)
 	deleteObject(3)
 	sortObjects()
-	mapFlagSet(755, false)
+	mapFlagSet(mapFlagIndex.charAvailFlag_shadow, false)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	RestoreParty()
 	setScreenLocked(false)
@@ -3442,7 +3639,7 @@ map20_touch15=||do
 	end}
 	objSetVisible(41, false)
 	sortObjects()
-	mapFlagSet(1599, false)
+	mapFlagSet(mapFlagIndex.WoB_Narshe_LoneWolf, false)
 	mapFlagSet(570, true)
 	objSetSolid(41, true)
 end
@@ -3503,7 +3700,7 @@ map23_touch0=||do
 	objSetVisible(26, false)
 	sortObjects()
 	mapFlagSet(573, true)
-	mapFlagSet(1600, true)
+	mapFlagSet(mapFlagIndex.Narshe_Cliffs_LoneWolfMog, true)
 	createObj(28)
 	createObj(27)
 	objSetVisible(28, true)
@@ -3615,7 +3812,7 @@ map23_touch2=||do
 		shakeScreen(243)
 		sleep(1)
 		dialog("\n[TAB 5]Grrrr…\n[TAB 5]You'll never get this\n[TAB 5]“Gold Hairpin”![END]Ku", {hideBG=true,bottomOfScreen=true})
-		mapFlagSet(1601, true)
+		mapFlagSet(mapFlagIndex.Narshe_Cliffs_BlockedBridge, true)
 		createObj(29)
 		objSetVisible(29, true)
 		sortObjects()
@@ -3678,8 +3875,8 @@ map23_npc11=||do
 	sortObjects()
 	objSetVisible(29, false)
 	sortObjects()
-	mapFlagSet(1600, false)
-	mapFlagSet(1601, false)
+	mapFlagSet(mapFlagIndex.Narshe_Cliffs_LoneWolfMog, false)
+	mapFlagSet(mapFlagIndex.Narshe_Cliffs_BlockedBridge, false)
 	objSetSolid(27, true)
 	setUserControl(true)
 end
@@ -3706,7 +3903,7 @@ map23_npc12=||do
 		objMove(objIndex, 1, 1)
 		sleep(6/15)
 	end}
-	mapFlagSet(460, true)
+	mapFlagSet(mapFlagIndex.songOverride, true)
 	playSong(49)
 	dialog"Thankupo!"
 	sleep(1/2)
@@ -3850,12 +4047,12 @@ map23_npc12=||do
 	end}
 	objSetVisible(28, false)
 	sortObjects()
-	mapFlagSet(460, false)
+	mapFlagSet(mapFlagIndex.songOverride, false)
 	mapFlagSet(671, true)
 	objSetVisible(29, false)
 	sortObjects()
-	mapFlagSet(1600, false)
-	mapFlagSet(1601, false)
+	mapFlagSet(mapFlagIndex.Narshe_Cliffs_LoneWolfMog, false)
+	mapFlagSet(mapFlagIndex.Narshe_Cliffs_BlockedBridge, false)
 	setUserControl(true)
 end
 
@@ -4277,7 +4474,7 @@ local scene = {}
 
 scene.startClient = |:, client_, loaded|do
 	client = client_
-	-- [=[ do things through the generated game script
+	-- do things through the generated game script
 	-- to do this, make sure the 0-15 characters are first generated
 	-- even if they aren't put in any stage
 	-- but they need a stage
@@ -4331,6 +4528,19 @@ assert.type(anims![1+i].name, 'string')
 				return j.sprite == anims![1+i].name
 			end)),
 		}
+		-- should we start all characters invisible, or just the party characters?
+		characters[1+i].hidden = true
+	end
+
+	--[[
+	same with NPCs?
+	in fact when we switch maps should we copy across NPC flags?
+	and should I be tracking NPC state for slots beyond the map NPC limit?
+	i.e. there's room for 32 NPCs, but a map has just 8, if the map sets flags on the 9th then I'll need to save them for when the next map starts?
+	--]]
+	for _,ns in ipairs(npcState) do
+		ns.hidden = true
+		ns.solid = false
 	end
 
 	mainThread = not loaded and fork(||do
@@ -4340,62 +4550,18 @@ assert.type(anims![1+i].name, 'string')
 		scriptStartUserControl()
 		inScript = false
 	end)
+end
 
-	--]=]
-	--[=[ my engine's stuff that works but doesnt follow the game script perfectly so ....
-
-	-- load server intro stage <-> #18
-	self.stage = loadStage(stageIndexForName!["generated maps #18"])
-	-- refresh client for stage
-	client:refreshStage(self.stage)
-
-	-- init cutscene or whatever
-	local terra = BattleEnt{
-		stage = self.stage,
-		name = 'Terra',	-- TODO full baseline
-		magitech = true,
-		standPos = vec3(6, 0, 0),
-		dirIndex = 1,
-		army = client.army,
-		job = jobs.BlackMage,
-	}
-
-	local vicksArmy = Army{affiliation='good', player=Player()}
-	local vicks = BattleEnt(table.union({},
-		charBaselineStats[33],
-		{
-			stage = self.stage,
-			--name = 'Vicks',	-- TODO full baseline
-			--job = jobs.Knight,
-			paletteOffset = 1 << 4,
-			magitech = true,
-			standPos = vec3(7, 0, 0),
-			dirIndex = 1,
-			army = vicksArmy,
-		}
-	))
-
-	local wedgeArmy = Army{affiliation='good', player=Player()}
-	local wedge = BattleEnt(table.union({},
-		charBaselineStats[34],
-		{
-			--name = 'Wedge',
-			--job = jobs.Knight,
-			paletteOffset = 1 << 4,
-			stage = self.stage,
-			magitech = true,
-			standPos = vec3(5, 0, 0),
-			dirIndex = 1,
-			army = wedgeArmy,
-		}
-	))
-
-	client.army:mergeArmy(vicksArmy)
-	client.army:mergeArmy(wedgeArmy)
-
-	client.canTurnCamera = true
-	client.canControlLeader = true
-	--]=]
+scene.update = |:|do
+	local t = time()
+	for i,timer in ipairs(timers) do
+		if timer.cb
+		and timer.endTime <= t then
+			timer.cb()
+			-- clear? or multiple callbacks?
+			timers[i] = {}
+		end
+	end
 end
 
 -- TODO just do a drawThread?
