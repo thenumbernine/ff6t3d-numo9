@@ -1,6 +1,19 @@
 ----------------------------------------------------------------
 -- THE GENERATED SCRIPT'S BINDING LAYER                       --
 ----------------------------------------------------------------
+local range = require 'ext.range'
+
+local gameState = require 'ff6.gamestate'.gameState
+local battleFlagGet = require 'ff6.gamestate'.battleFlagGet
+local battleFlagSet = require 'ff6.gamestate'.battleFlagSet
+local battleFlagToggle = require 'ff6.gamestate'.battleFlagToggle
+local characters = require 'ff6.gamestate'.characters
+
+-- 0-5 placeholder for targeting to do a lookup in the battle's monster's .formationPlace
+local enemyFormationSlot = range(0,5):mapi(|i| ({}, i)):setmetatable(nil)
+
+-- 0-3 placeholder
+local characterFormationSlot = range(0,3):mapi(|i| ({}, i)):setmetatable(nil)
 
 -- I'm writing state vars to this as well:
 -- number indexes are AI gen funcs
@@ -78,8 +91,8 @@ end
 
 local randomTargetsLevelGt=|level| ((randomTarget()?.level or 0) > level)
 
-local changeAttackTarget=|...|do
-	print('TODO changeAttackTarget', ...)
+local setTargets=|...|do
+	print('TODO setTargets', ...)
 end
 
 -- TODO hwo to do this along with the battleAIAct() callback....
@@ -88,42 +101,17 @@ end
 -- or all unit behavior at all?
 -- or all player behavior?
 local passTurn=|...|do
-	print'TODO passTurn'
+	-- wait until not act is clear...
+	while ent.acted do
+		coroutine.yield()
+	end
+	-- do nothing this turn.
+	ent.acted = true
 end
 
 -- TODO I guess the callbacks run always for all monsters, and not just for the targeted ones...
 local wasTargeted=|...|
 	monsterScripts.hitEnts:find(monsterScripts.currentEnt)
-
-local numEnemiesAlive=|...|
-	monsterScripts!.battle.armies:mapi(|army| #army.ents):sum()
-
-local battleFlagToggle=|i|do
-	gameState['battleFlags'..i] ~~= true
-end
-local battleFlagGet=|i|do
-	return not not gameState['battleFlags'..i]
-end
-local battleFlagSet=|i,v|do
-	gameState['battleFlags'..i] = not not v
-end
-
--- do they all use the same number codes?
-local getTarget=|i|do
-	local battle = monsterScripts!.battle
-	local ent = monsterScripts!.currentEnt
-	local army = ent.army
-	if i < 6 then	--formation place #?
-		local ent = select(2, army.ents:find(nil, |e| e.formationPlace == i))
-		if not ent then
-			print('getTarget: '..i..' not found')
-		else
-			return ent
-		end
-	else
-		print('!!! getTarget idk '..i)
-	end
-end
 
 -- dead? or counts-towards-loss?
 -- cuz if it's a zombie it's not inactive but counts towards loss?
@@ -144,6 +132,150 @@ end
 -- TODO what about edge states like zombie, petrify, etc?
 local isAlive=|...| not isDead(...)
 
+local numEnemiesAlive=|...|
+	#table():append(
+		monsterScripts!.battle.armies:mapi(|army| army.ents)
+	):filter(|ent| isAlive(ent))
+
+-- do they all use the same number codes?
+local getTargetIter=|...|do
+	local BattleEnt = require 'battleent'
+	local args = table.pack(...)
+	local battle = monsterScripts!.battle
+	local ent = monsterScripts!.currentEnt
+	local army = ent.army
+
+	-- yield arg if you can
+	local yieldArg=|arg|do
+		if BattleEnt:isa(arg) then
+			coroutine.yield(arg)	-- namely 'self'
+			return
+		end
+		if type(arg) == 'number' then
+			-- TODO only if they are in the battle... hmmm....
+			coroutine.yield(characters[1+arg])
+			return
+		end
+		if arg == 'nothing' then
+			-- noting
+			return
+		end
+		if arg == 'attacker'
+		or arg == 'targeting target' -- ??? same as attacker?
+		then
+			-- only assigned for counter-attacks ... hmmm
+			if monsterScripts.attacker then
+				coroutine.yield(monsterScripts.attacker)
+			end
+			return
+		end
+
+		-- check for enemyFormationSlot
+		for j=0,5 do
+			if arg == enemyFormationSlot[j] then
+				local targetEnt = select(2, army.ents:find(nil, |e| e.formationPlace == i))
+				if targetEnt then
+					coroutine.yield(targetEnt)
+				end
+				-- just do one
+				return
+			end
+		end
+
+		-- check for characterFormationSlot
+		for j=0,3 do
+			if arg == characterFormationSlot[j] then
+				-- TODO select client army ent where the party index matches ... until then ...
+				for _,army in ipairs(battle.armies) do
+					if army.affiliation == 'good' then
+						local targetEnt = army.ents[1+j]
+						if targetEnt then
+							coroutine.yield(targetEnt)
+						end
+						-- just do one
+						return
+					end
+				end
+			end
+		end
+
+		-- if it's a remaining descriptor string
+		local oents = table()
+		for _,oarmy in ipairs(battle.armies) do
+			if (
+				-- enemy flag
+				oarmy.affiliation ~= 'good' and (
+					arg == 'all other enemies'
+					or arg == 'all enemies'
+					or arg == 'random other enemy'
+					or arg == 'random enemy'
+					or arg == 'all dead enemmies'
+					or arg == 'random dead enemy'
+					or arg == 'all enemies with reflect'
+					or arg == 'random enemy with reflect'
+				)
+			) or (
+				-- ally flag
+				oarmy.affiliation == 'good' and (
+					arg == 'all dead characters'
+					or arg == 'random dead character'
+					or arg == 'all characters with reflect'
+					or arg == 'random character with reflect'
+					or arg == 'all characters'
+					or arg == 'random character'
+				)
+			) or (
+				arg == 'all targets'
+			)
+			then
+				for _,oent in ipairs(oarmy.ents) do
+					-- dead flag
+					if (
+						arg == 'all dead characters'
+						or arg == 'random dead character'
+						or arg == 'all dead enemies'
+						or arg == 'random dead enemy'
+					) == isDead(oent)
+					then
+						-- non-self flag:
+						if (
+							arg == 'all other enemies'
+							or arg == 'random other enemy'
+						) and oent == ent then
+							-- skip
+						else
+							oents:insert(oent)
+						end
+					end
+				end
+			end
+		end
+		-- random flag
+		if arg == 'random other enemy'
+		or arg == 'random enemy'
+		or arg == 'random dead character'
+		or arg == 'random dead enemy'
+		or arg == 'random character with reflect'
+		or arg == 'random enemy with reflect'
+		or arg == 'random character'
+		then
+			if #oents > 0 then
+				coroutine.yield(oents:pickRandom())
+			end
+		else
+			for _,oent in ipairs(oents) do
+				coroutine.yield(oent)
+			end
+		end
+	end
+
+	return coroutine.wrap(||do
+		for i=1,args.n do
+			yieldArg(args[i])
+		end
+	end)
+end
+
 local dialog=|text|do
 	local battle = monsterScripts!.battle
 	battle:tellAllClients(text)
@@ -159,33 +291,17 @@ args
 .dontEndBattle = hide-but-dont-end-battle
 --]]
 local setVis=|args|do
-	local target = args!.target
 	local visible = args!.visible
-	if target == 'all enemies' then
+	for _,targetEnt in getTargetIter(args!.targets) do
 		-- remove all from battle?
 		-- instant win?
-		local battle = monsterScripts!.battle
-		local ent = monsterScripts!.currentEnt
-		for _,army in ipairs(battle.armies) do
-			if army.affiliation ~= 'good' then
-				for _,ent in ipairs(army.ents) do
-					if visible then
-						ent:removeAttribute'RemovedFromBattle'
-					else
-						ent:setAttribute'RemovedFromBattle'
-					end
-				end
-			end
+		if visible then
+			targetEnt:removeAttribute'RemovedFromBattle'
+		else
+			targetEnt:setAttribute'RemovedFromBattle'
 		end
 		return
-	elseif type(target) == 'number' then
-		-- some value 0-31, idk what it means
-		target = getTarget(target)
-		if not target then return end
 	end
-	local BattleEnt = require 'battleent'
-	assert.is(target, BattleEnt)
-	target:setAttribute'removeFromBattle'
 end
 
 local monsterTimer=|ent|
@@ -228,7 +344,7 @@ monsterScripts = {
 		act=|:|do
 			if randomTargetsLevelGt(5)
 			then
-				changeAttackTarget(67)
+				setTargets("all characters")
 				doAttack(186)	-- Blizzard
 				passTurn()
 				pickAttack(238, 254, 239)	-- options: Battle, nothing, Special
@@ -261,7 +377,7 @@ monsterScripts = {
 		counter=|:|do
 			if wasTargeted()
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			end--if
 		end,
@@ -272,7 +388,7 @@ monsterScripts = {
 			then
 				pickAttack(238, 239, 239)	-- options: Battle, Special, Special
 			end--if
-			changeAttackTarget(68)
+			setTargets("random character")
 			pickAttack(238, 173, 238)	-- options: Battle, Net, Battle
 			passTurn()
 			doAttack(238)	-- Battle
@@ -408,7 +524,7 @@ monsterScripts = {
 			if battleVarGet(0) >= 3
 			then
 				battleVarSet(0, 0)
-				changeAttackTarget(14)
+				setTargets(characters[1+14])
 				pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			end--if
 			doAttack(238)	-- Battle
@@ -426,7 +542,7 @@ monsterScripts = {
 			if battleVarGet(0) >= 3
 			then
 				battleVarSet(0, 0)
-				changeAttackTarget(14)
+				setTargets(characters[1+14])
 				doAttack(238)	-- Battle
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
@@ -438,7 +554,7 @@ monsterScripts = {
 			if battleVarGet(0) >= 3
 			then
 				battleVarSet(0, 0)
-				changeAttackTarget(14)
+				setTargets(characters[1+14])
 				doAttack(238)	-- Battle
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
@@ -453,7 +569,7 @@ monsterScripts = {
 			and targetIsValid(6)
 			then
 				battleFlagSet(0)
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(191)	-- TekBarrier
 			end--if
 			if numPartyAlive() >= 4
@@ -481,7 +597,7 @@ monsterScripts = {
 		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(194)	-- Escape
 			end--if
 			doAttack(238)	-- Battle
@@ -629,7 +745,7 @@ monsterScripts = {
 		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(194)	-- Escape
 			end--if
 			doAttack(238)	-- Battle
@@ -667,7 +783,7 @@ monsterScripts = {
 				battleFlagSet(0)
 				playSound(241, 48)
 				dialog("Alarm's ringing!F")	-- 68
-				setVis{visible=true, restoreHP=true, target=59, anim=3}
+				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[2], enemyFormationSlot[3], enemyFormationSlot[4], enemyFormationSlot[5]}}
 				resetMonsterTimer(self)
 			end--if
 			if monsterTimer(self) > 160
@@ -676,7 +792,7 @@ monsterScripts = {
 				battleFlagSet(1)
 				playSound(241, 48)
 				dialog("Alarm's ringing!F")	-- 68
-				setVis{visible=true, restoreHP=true, target=27, anim=3}
+				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[2], enemyFormationSlot[3], enemyFormationSlot[4]}}
 			end--if
 			if monsterTimer(self) > 50
 			and not battleFlagGet(2)
@@ -684,7 +800,7 @@ monsterScripts = {
 				battleFlagSet(2)
 				playSound(241, 48)
 				dialog("Alarm's ringing!F")	-- 68
-				setVis{visible=true, restoreHP=true, target=11, anim=3}
+				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[2], enemyFormationSlot[3]}}
 			end--if
 			if battleVarGet(3) >= 3
 			then
@@ -729,7 +845,7 @@ monsterScripts = {
 	},
 	[14] = {	--  0x0f8a38-0x0f8a45 Whisper
 		act=|:|do
-			changeAttackTarget(68)
+			setTargets("random character")
 			pickAttack(16, 238, 254)	-- options: 🔴Demi, Battle, nothing
 			passTurn()
 			pickAttack(238, 16, 254)	-- options: Battle, 🔴Demi, nothing
@@ -827,7 +943,7 @@ monsterScripts = {
 		counter=|:|do
 			if wasTargetedWithAction("Steal", "Capture")
 			then
-				changeAttackTarget(69)
+				setTargets("attacker")
 				doAttack(239)	-- Special
 			end--if
 			if wasTargetedWithAction("Fight")
@@ -853,7 +969,7 @@ monsterScripts = {
 		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(194)	-- Escape
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
@@ -967,7 +1083,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				changeAttackTarget(67)
+				setTargets("all characters")
 				pickAttack(188, 254, 254)	-- options: Magnitude8, nothing, nothing
 			end--if
 		end,
@@ -989,7 +1105,7 @@ monsterScripts = {
 			if onlyOneTypeOfEnemyAlive()
 			and wasTargetedWithAction("Magic")
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(194)	-- Escape
 			end--if
 		end,
@@ -1000,12 +1116,12 @@ monsterScripts = {
 			and battleIndex[28699]
 			and onlyOneTypeOfEnemyAlive()
 			then
-				setVis{visible=true, restoreHP=true, target=23, anim=3}
+				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[3], enemyFormationSlot[4]}}
 			end--if
 			if battleIndex[28955]
 			and onlyOneTypeOfEnemyAlive()
 			then
-				setVis{visible=true, restoreHP=true, target=25, anim=3}
+				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[1], enemyFormationSlot[3], enemyFormationSlot[4]}}
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			passTurn()
@@ -1160,27 +1276,27 @@ monsterScripts = {
 			and battleIndex[25627]
 			and battlePlaceAvailable(0)
 			then
-				setVis{visible=false, allowTargeting=true, target=0, anim=8}
-				setVis{visible=true, restoreHP=true, target=33, anim=2}
-				setVis{visible=false, allowTargeting=false, target=0, anim=0}
+				setVis{visible=false, allowTargeting=true, anim=8, targets={enemyFormationSlot[0]}}
+				setVis{visible=true, restoreHP=true, anim=2, targets={enemyFormationSlot[1], enemyFormationSlot[5]}}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[0]}}
 			end--if
 			if isDead(self)
 			and battleIndex[25627]
 			and battlePlaceAvailable(1)
 			and numEnemiesAlive() <= 0
 			then
-				setVis{visible=false, allowTargeting=true, target=1, anim=8}
-				setVis{visible=true, restoreHP=true, target=27, anim=2}
-				setVis{visible=false, allowTargeting=false, target=1, anim=0}
+				setVis{visible=false, allowTargeting=true, anim=8, targets={enemyFormationSlot[1]}}
+				setVis{visible=true, restoreHP=true, anim=2, targets={enemyFormationSlot[2], enemyFormationSlot[3], enemyFormationSlot[4]}}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[1]}}
 			end--if
 			if isDead(self)
 			and battleIndex[25627]
 			and battlePlaceAvailable(31)
 			and numEnemiesAlive() <= 0
 			then
-				setVis{visible=false, allowTargeting=true, target=31, anim=8}
-				setVis{visible=true, restoreHP=true, target=27, anim=2}
-				setVis{visible=false, allowTargeting=false, target=31, anim=0}
+				setVis{visible=false, allowTargeting=true, anim=8, targets={enemyFormationSlot[5]}}
+				setVis{visible=true, restoreHP=true, anim=2, targets={enemyFormationSlot[2], enemyFormationSlot[3], enemyFormationSlot[4]}}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[5]}}
 			end--if
 		end,
 	},
@@ -1218,11 +1334,11 @@ monsterScripts = {
 			then
 				battleVarSet(0, 0)
 				playSound(241, 48)
-				setVis{visible=true, restoreHP=true, target=3, anim=2}
-				setVis{visible=true, restoreHP=true, target=7, anim=2}
-				setVis{visible=true, restoreHP=true, target=15, anim=2}
+				setVis{visible=true, restoreHP=true, anim=2, targets={enemyFormationSlot[2]}}
+				setVis{visible=true, restoreHP=true, anim=2, targets={enemyFormationSlot[3]}}
+				setVis{visible=true, restoreHP=true, anim=2, targets={enemyFormationSlot[4]}}
 			end--if
-			changeAttackTarget(self)
+			setTargets(self)
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			passTurn()
 			pickAttack(238, 238, 112)	-- options: Battle, Battle, Plasma
@@ -1235,12 +1351,12 @@ monsterScripts = {
 			if battleIndex[31259]
 			and isDead(self)
 			then
-				setVis{visible=false, dontEndBattle=true, target=0, anim=11}
+				setVis{visible=false, dontEndBattle=true, anim=11, targets={enemyFormationSlot[0]}}
 				playSound(241, 48)
-				setVis{visible=true, restoreHP=true, target=15, anim=2}
-				setVis{visible=true, restoreHP=true, target=7, anim=2}
-				setVis{visible=true, restoreHP=true, target=3, anim=2}
-				setVis{visible=false, allowTargeting=false, target=0, anim=0}
+				setVis{visible=true, restoreHP=true, anim=2, targets={enemyFormationSlot[4]}}
+				setVis{visible=true, restoreHP=true, anim=2, targets={enemyFormationSlot[3]}}
+				setVis{visible=true, restoreHP=true, anim=2, targets={enemyFormationSlot[2]}}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[0]}}
 			end--if
 			if wasTargetedWithAction("SwdTech", "Blitz")
 			then
@@ -1560,7 +1676,7 @@ monsterScripts = {
 			end--if
 			if wasTargetedWithAction("Fight")
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			end--if
 		end,
@@ -1655,7 +1771,7 @@ monsterScripts = {
 			then
 				pickAttack(238, 239, 239)	-- options: Battle, Special, Special
 			end--if
-			changeAttackTarget(self)
+			setTargets(self)
 			pickAttack(194, 194, 254)	-- options: Escape, Escape, nothing
 		end,
 		counter=|:|do
@@ -1750,13 +1866,13 @@ monsterScripts = {
 		act=|:|do
 			if self.hp < 1280
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(194)	-- Escape
 			end--if
 			if battleFlagGet(288)
 			then
 				doAttack(223)	-- Meteo
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(239)	-- Special
 				battleFlagClear(288)
 			end--if
@@ -1893,7 +2009,7 @@ monsterScripts = {
 		counter=|:|do
 			if wasTargetedWithAction("Fight")
 			then
-				changeAttackTarget(68)
+				setTargets("random character")
 				pickAttack(45, 46, 51)	-- options: ⚪Cure, ⚪Cure 2, ⚪Remedy
 			end--if
 		end,
@@ -2032,7 +2148,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
-			changeAttackTarget(self)
+			setTargets(self)
 			pickAttack(254, 254, 194)	-- options: nothing, nothing, Escape
 		end,
 	},
@@ -2152,7 +2268,7 @@ monsterScripts = {
 				doAttack(163)	-- Imp Song
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-			changeAttackTarget(self)
+			setTargets(self)
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
 	},
@@ -2175,7 +2291,7 @@ monsterScripts = {
 			end--if
 			if wasTargeted()
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(184)	-- Mega Volt
 			end--if
 		end,
@@ -2204,7 +2320,7 @@ monsterScripts = {
 		act=|:|do
 			cmd(5, 5, 254)
 			passTurn()
-			changeAttackTarget(self)
+			setTargets(self)
 			doAttack(194)	-- Escape
 		end,
 		counter=|:|do
@@ -2309,7 +2425,7 @@ monsterScripts = {
 		counter=|:|do
 			if wasTargetedWithAction("Steal", "Capture")
 			then
-				changeAttackTarget(69)
+				setTargets("attacker")
 				doAttack(239)	-- Special
 			end--if
 			if wasTargeted()
@@ -2455,7 +2571,7 @@ monsterScripts = {
 			end--if
 			if wasTargeted()
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(139)	-- Condemned
 			end--if
 		end,
@@ -2677,7 +2793,7 @@ monsterScripts = {
 	},
 	[190] = {	--  0x0f9641-0x0f9658 Barb-e
 		act=|:|do
-			changeAttackTarget(68)
+			setTargets("random character")
 			doAttack(35)	-- 🔵Imp
 			passTurn()
 			pickAttack(4, 199, 254)	-- options: 🔴Drain, Love Token, nothing
@@ -2971,11 +3087,11 @@ monsterScripts = {
 	},
 	[247] = {	--  0x0f9826-0x0f983e Trixter
 		act=|:|do
-			if targetHasStatus{target=56, status=23}
+			if 0 ~= targetStatus("all enemies") & (1 << 0x0217)
 			then
 				pickAttack(0, 5, 9)	-- options: 🔴Fire, 🔴Fire 2, 🔴Fire 3
 			end--if
-			if targetHasStatus{target=67, status=23}
+			if 0 ~= targetStatus("all characters") & (1 << 0x0217)
 			then
 				pickAttack(46, 36, 31)	-- options: ⚪Cure 2, 🔵Rflect, 🔵Haste
 			end--if
@@ -2992,11 +3108,11 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargetedWithAction("Magic")
 			then
-				changeAttackTarget(67)
+				setTargets("all characters")
 				pickAttack(44, 44, 254)	-- options: 🔵Dispel, 🔵Dispel, nothing
 			end--if
 		end,
@@ -3025,7 +3141,7 @@ monsterScripts = {
 			end--if
 			if wasTargetedWithAction("Fight")
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			end--if
 		end,
@@ -3107,37 +3223,37 @@ monsterScripts = {
 	},
 	[85] = {	--  0x0f9900-0x0f9950 Magic Urn
 		act=|:|do
-			if targetHasStatus{target=67, status=7}
+			if 0 ~= targetStatus("all characters") & (1 << 0x027)
 			then
 				pickAttack(48, 48, 49)	-- options: ⚪Life, ⚪Life, ⚪Life 2
-				changeAttackTarget(self)
+				setTargets(self)
 				pickAttack(194, 254, 254)	-- options: Escape, nothing, nothing
 			end--if
-			if targetHasStatus{target=67, status=6}
+			if 0 ~= targetStatus("all characters") & (1 << 0x026)
 			then
 				useItem("Soft", "Soft")
-				changeAttackTarget(self)
+				setTargets(self)
 				pickAttack(194, 254, 254)	-- options: Escape, nothing, nothing
 			end--if
-			changeAttackTarget(68)
+			setTargets("random character")
 			useItem("Remedy", "Tincture")
-			changeAttackTarget(self)
+			setTargets(self)
 			pickAttack(194, 254, 254)	-- options: Escape, nothing, nothing
 			passTurn()
-			changeAttackTarget(68)
+			setTargets("random character")
 			useItem("Potion", "Elixir")
-			changeAttackTarget(self)
+			setTargets(self)
 			pickAttack(194, 254, 254)	-- options: Escape, nothing, nothing
 			passTurn()
-			changeAttackTarget(68)
+			setTargets("random character")
 			useItem("Tincture", "Ether")
-			changeAttackTarget(self)
+			setTargets(self)
 			pickAttack(194, 254, 254)	-- options: Escape, nothing, nothing
 		end,
 		counter=|:|do
 			if wasTargeted()
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				pickAttack(194, 254, 254)	-- options: Escape, nothing, nothing
 			end--if
 		end,
@@ -3204,7 +3320,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(3, 8, 13)	-- options: 🔴Poison, 🔴Bio, 🔴Doom
 			passTurn()
-			changeAttackTarget(56)
+			setTargets("all enemies")
 			pickAttack(51, 44, 44)	-- options: ⚪Remedy, 🔵Dispel, 🔵Dispel
 		end,
 		counter=|:|do
@@ -3247,11 +3363,11 @@ monsterScripts = {
 	},
 	[355] = {	--  0x0f99e1-0x0f9a17 L.80 Magic
 		act=|:|do
-			if targetHasStatus{target=67, status=23}
+			if 0 ~= targetStatus("all characters") & (1 << 0x0217)
 			then
 				pickAttack(46, 51, 31)	-- options: ⚪Cure 2, ⚪Remedy, 🔵Haste
 			end--if
-			if targetHasStatus{target=56, status=23}
+			if 0 ~= targetStatus("all enemies") & (1 << 0x0217)
 			then
 				pickAttack(9, 10, 11)	-- options: 🔴Fire 3, 🔴Ice 3, 🔴Bolt 3
 			end--if
@@ -3262,12 +3378,12 @@ monsterScripts = {
 			then
 			end--if
 			if wasTargeted()
-			and targetHasStatus{target=67, status=23}
+			and 0 ~= targetStatus("all characters") & (1 << 0x0217)
 			then
 				pickAttack(47, 45, 53)	-- options: ⚪Cure 3, ⚪Cure, ⚪Life 3
 			end--if
 			if wasTargeted()
-			and targetHasStatus{target=56, status=23}
+			and 0 ~= targetStatus("all enemies") & (1 << 0x0217)
 			then
 				pickAttack(32, 44, 14)	-- options: 🔵Stop, 🔵Dispel, 🔴Pearl
 			end--if
@@ -3281,7 +3397,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(19, 23, 15)	-- options: 🔴Meteor, 🔴Merton, 🔴Flare
 			passTurn()
-			changeAttackTarget("nothing")
+			setTargets("nothing")
 			doAttack(44)	-- 🔵Dispel
 			pickAttack(15, 15, 254)	-- options: 🔴Flare, 🔴Flare, nothing
 			pickAttack(15, 15, 254)	-- options: 🔴Flare, 🔴Flare, nothing
@@ -3299,7 +3415,7 @@ monsterScripts = {
 	},
 	[358] = {	--  0x0f9a44-0x0f9a87 MagiMaster
 		act=|:|do
-			if targetHasStatus{target=56, status=23}
+			if 0 ~= targetStatus("all enemies") & (1 << 0x0217)
 			then
 				pickAttack(9, 10, 11)	-- options: 🔴Fire 3, 🔴Ice 3, 🔴Bolt 3
 			end--if
@@ -3321,12 +3437,12 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(20)	-- 🔴Ultima
 			end--if
 			if wasTargeted()
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(193)	-- WallChange
 			end--if
 		end,
@@ -3344,7 +3460,7 @@ monsterScripts = {
 			end--if
 			pickAttack(157, 162, 254)	-- options: Pep Up, Exploder, nothing
 			passTurn()
-			changeAttackTarget(self)
+			setTargets(self)
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
 	},
@@ -3442,7 +3558,7 @@ monsterScripts = {
 				useItem("Tonic", "Potion")
 				useItem("Tonic", "Potion")
 				useItem("Tonic", "Potion")
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(191)	-- TekBarrier
 				battleFlagClear(290)
 				battleFlagClear(0)
@@ -3478,7 +3594,7 @@ monsterScripts = {
 				anim(12, 1, 0)
 				anim(12, 1, 0)
 				anim(12, 1, 0)
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(198)	-- Flare Star
 				battleFlagClear(292)
 				battleFlagClear(0)
@@ -3520,7 +3636,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -3586,7 +3702,7 @@ monsterScripts = {
 	[249] = {	--  0x0f9c81-0x0f9cb0 Didalos
 		act=|:|do
 			if not battleFlagGet(288)
-			and targetHasStatus{target=67, status=23}
+			and 0 ~= targetStatus("all characters") & (1 << 0x0217)
 			then
 				doAttack(151)	-- Reflect???
 				battleFlagSet(288)
@@ -3680,7 +3796,7 @@ monsterScripts = {
 			passTurn()
 			throwItem("🔪Striker", "🔱Murasame")
 			passTurn()
-			changeAttackTarget(self)
+			setTargets(self)
 			pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 		end,
 		counter=|:|do
@@ -3717,7 +3833,7 @@ monsterScripts = {
 	},
 	[106] = {	--  0x0f9d82-0x0f9dc5 Madam
 		act=|:|do
-			if targetHasStatus{target=56, status=23}
+			if 0 ~= targetStatus("all enemies") & (1 << 0x0217)
 			then
 				doAttack(47)	-- ⚪Cure 3
 			end--if
@@ -3741,7 +3857,7 @@ monsterScripts = {
 			end--if
 			if wasTargeted()
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(46, 254, 254)	-- options: ⚪Cure 2, nothing, nothing
 				pickAttack(19, 254, 254)	-- options: 🔴Meteor, nothing, nothing
 			end--if
@@ -3824,7 +3940,7 @@ monsterScripts = {
 		counter=|:|do
 			if wasTargeted()
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			end--if
 		end,
@@ -3840,7 +3956,7 @@ monsterScripts = {
 			pickAttack(204, 238, 238)	-- options: S. Cross, Battle, Battle
 			passTurn()
 			pickAttack(197, 198, 238)	-- options: N. Cross, Flare Star, Battle
-			changeAttackTarget(self)
+			setTargets(self)
 			pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 		end,
 		counter=|:|do
@@ -3849,7 +3965,7 @@ monsterScripts = {
 			end--if
 			if wasTargeted()
 			then
-				changeAttackTarget(67)
+				setTargets("all characters")
 				pickAttack(192, 254, 254)	-- options: Fallen One, nothing, nothing
 			end--if
 		end,
@@ -3858,21 +3974,21 @@ monsterScripts = {
 		act=|:|do
 			if monsterTimer(self) > 120
 			then
-				changeAttackTarget(67)
+				setTargets("all characters")
 				doAttack(180)	-- Atomic Ray
-				changeAttackTarget(67)
+				setTargets("all characters")
 				doAttack(180)	-- Atomic Ray
-				changeAttackTarget(67)
+				setTargets("all characters")
 				doAttack(180)	-- Atomic Ray
-				changeAttackTarget(67)
+				setTargets("all characters")
 				doAttack(180)	-- Atomic Ray
-				changeAttackTarget(67)
+				setTargets("all characters")
 				doAttack(180)	-- Atomic Ray
-				changeAttackTarget(67)
+				setTargets("all characters")
 				doAttack(180)	-- Atomic Ray
-				changeAttackTarget(67)
+				setTargets("all characters")
 				doAttack(180)	-- Atomic Ray
-				changeAttackTarget(67)
+				setTargets("all characters")
 				doAttack(180)	-- Atomic Ray
 				resetMonsterTimer(self)
 			end--if
@@ -3887,41 +4003,41 @@ monsterScripts = {
 	},
 	[127] = {	--  0x0f9ea8-0x0f9f11 SrBehemoth
 		act=|:|do
-			if targetHasStatus{target=72, status=15}
-			and targetDoesntHaveStatus{target=72, status=7}
+			if 0 ~= targetStatus(characterFormationSlot[0]) & (1 << 0x02f)
+			and 0 == targetStatus(characterFormationSlot[0]) & (1 << 0x07)
 			then
 				dialog("4 attacks!!")	-- 138
-				changeAttackTarget(72)
+				setTargets(characterFormationSlot[0])
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 			end--if
-			if targetHasStatus{target=73, status=15}
-			and targetDoesntHaveStatus{target=73, status=7}
+			if 0 ~= targetStatus(characterFormationSlot[1]) & (1 << 0x02f)
+			and 0 == targetStatus(characterFormationSlot[1]) & (1 << 0x07)
 			then
 				dialog("4 attacks!!")	-- 138
-				changeAttackTarget(73)
+				setTargets(characterFormationSlot[1])
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 			end--if
-			if targetHasStatus{target=74, status=15}
-			and targetDoesntHaveStatus{target=74, status=7}
+			if 0 ~= targetStatus(characterFormationSlot[2]) & (1 << 0x02f)
+			and 0 == targetStatus(characterFormationSlot[2]) & (1 << 0x07)
 			then
 				dialog("4 attacks!!")	-- 138
-				changeAttackTarget(74)
+				setTargets(characterFormationSlot[2])
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 			end--if
-			if targetHasStatus{target=75, status=15}
-			and targetDoesntHaveStatus{target=75, status=7}
+			if 0 ~= targetStatus(characterFormationSlot[3]) & (1 << 0x02f)
+			and 0 == targetStatus(characterFormationSlot[3]) & (1 << 0x07)
 			then
 				dialog("4 attacks!!")	-- 138
-				changeAttackTarget(75)
+				setTargets(characterFormationSlot[3])
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
@@ -3936,7 +4052,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=11}
+				setVis{visible=false, allowTargeting=false, anim=11, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -3951,9 +4067,9 @@ monsterScripts = {
 			then
 				doAttack(239)	-- Special
 				battleVarSet(36, 0)
-				setVis{visible=false, dontEndBattle=true, target=3, anim=10}
+				setVis{visible=false, dontEndBattle=true, anim=10, targets={enemyFormationSlot[2]}}
 				anim(7, 4, 0)
-				setVis{visible=true, target=3, anim=10}
+				setVis{visible=true, anim=10, targets={enemyFormationSlot[2]}}
 			end--if
 			if battlePlaceAvailable(3)
 			then
@@ -3966,9 +4082,9 @@ monsterScripts = {
 			then
 				doAttack(239)	-- Special
 				battleVarSet(36, 0)
-				setVis{visible=false, dontEndBattle=true, target=7, anim=10}
+				setVis{visible=false, dontEndBattle=true, anim=10, targets={enemyFormationSlot[3]}}
 				anim(7, 8, 0)
-				setVis{visible=true, target=7, anim=10}
+				setVis{visible=true, anim=10, targets={enemyFormationSlot[3]}}
 			end--if
 			if battlePlaceAvailable(7)
 			then
@@ -3981,9 +4097,9 @@ monsterScripts = {
 			then
 				doAttack(239)	-- Special
 				battleVarSet(36, 0)
-				setVis{visible=false, dontEndBattle=true, target=15, anim=10}
+				setVis{visible=false, dontEndBattle=true, anim=10, targets={enemyFormationSlot[4]}}
 				anim(7, 16, 0)
-				setVis{visible=true, target=15, anim=10}
+				setVis{visible=true, anim=10, targets={enemyFormationSlot[4]}}
 			end--if
 			if battlePlaceAvailable(15)
 			then
@@ -3995,7 +4111,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target=self, anim=11}
+				setVis{visible=false, allowTargeting=false, anim=11, targets={self}}
 			end--if
 			if battlePlaceAvailable(3)
 			and wasTargetedWithAction("Fight")
@@ -4035,7 +4151,7 @@ monsterScripts = {
 			end--if
 			if wasTargetedWithAction("Magic")
 			then
-				changeAttackTarget(69)
+				setTargets("attacker")
 				doAttack(14)	-- 🔴Pearl
 			end--if
 		end,
@@ -4049,28 +4165,28 @@ monsterScripts = {
 				doAttack(5)	-- 🔴Fire 2
 			end--if
 			if monsterTimer(self) > 20
-			and isDead(1)
+			and isDead(enemyFormationSlot[1])
 			then
 				dialog("Gruuu……F")	-- 5
-				setVis{visible=true, target=1, anim=9}
+				setVis{visible=true, anim=9, targets={enemyFormationSlot[1]}}
 				resetMonsterTimer(self)
 			end--if
 			if monsterTimer(self) > 20
-			and isAlive(1)
+			and isAlive(enemyFormationSlot[1])
 			then
 				dialog("Gruuu……F")	-- 5
-				setVis{visible=false, allowTargeting=false, target=1, anim=8}
+				setVis{visible=false, allowTargeting=false, anim=8, targets={enemyFormationSlot[1]}}
 				resetMonsterTimer(self)
 			end--if
 		end,
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(184)	-- Mega Volt
 			end--if
 		end,
@@ -4090,7 +4206,7 @@ monsterScripts = {
 			and isDead(self)
 			then
 				battleFlagSet(24)
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -4102,7 +4218,7 @@ monsterScripts = {
 		act=|:|do
 			if battleFlagGet(0)
 			and not battleFlagGet(4)
-			and targetDoesntHaveStatus{target=5, status=8}
+			and 0 == targetStatus(characters[1+5]) & (1 << 0x08)
 			then
 				doAttack(239)	-- Special
 				dialog("Phew…FBI tire of this!F")	-- 18
@@ -4110,7 +4226,7 @@ monsterScripts = {
 			end--if
 			if battleFlagGet(4)
 			and not battleFlagGet(2)
-			and targetHasStatus{target=5, status=8}
+			and 0 ~= targetStatus(characters[1+5]) & (1 << 0x028)
 			then
 				battleFlagSet(2)
 				dialog("Come on, CF!FBThere's no going back!F")	-- 67
@@ -4131,13 +4247,13 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargetedWithFight(93, 93)
 			then
 				doBattleEvent(9)
 				doAttack(9)	-- 🔴Fire 3
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=11}
+				setVis{visible=false, allowTargeting=false, anim=11, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			and self.hp < 10880
@@ -4169,10 +4285,10 @@ monsterScripts = {
 			end--if
 			if self.hp < 384
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 0, 238)	-- options: Battle, 🔴Fire, Battle
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(181, 239, 2)	-- options: Tek Laser, Special, 🔴Bolt
 			end--if
 			pickAttack(238, 2, 0)	-- options: Battle, 🔴Bolt, 🔴Fire
@@ -4182,7 +4298,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -4215,7 +4331,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -4225,20 +4341,20 @@ monsterScripts = {
 	},
 	[263] = {	--  0x0fa15d-0x0fa1f2 Dadaluma
 		act=|:|do
-			if targetDoesntHaveStatus{target=54, status=11}
+			if 0 == targetStatus(self) & (1 << 0x0b)
 			and monsterTimer(self) > 60
 			then
 				resetMonsterTimer(self)
 			end--if
-			if isDead(5)
+			if isDead(enemyFormationSlot[1], enemyFormationSlot[2])
 			then
 				playSound(64, 184)
-				setVis{visible=true, restoreHP=true, target=5, anim=3}
+				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[1], enemyFormationSlot[2]}}
 			end--if
 			if not battleFlagGet(0)
 			and self.hp < 1920
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				useItem("Potion", "Tonic")
 				useItem("Potion", "Tonic")
 				useItem("Potion", "Tonic")
@@ -4247,23 +4363,23 @@ monsterScripts = {
 			end--if
 			if battleVarGet(3) >= 4
 			then
-				changeAttackTarget(68)
+				setTargets("random character")
 				throwItem("🔪Dirk", "🔪MithrilKnife")
-				changeAttackTarget(68)
+				setTargets("random character")
 				throwItem("🔪Dirk", "🔪MithrilKnife")
 				battleVarSet(3, 0)
 			end--if
 			if battleVarGet(2) >= 2
-			and targetDoesntHaveStatus{target=54, status=18}
+			and 0 == targetStatus(self) & (1 << 0x12)
 			then
-				changeAttackTarget(67)
+				setTargets("all characters")
 				throwItem("🔪Dirk", "🔪MithrilKnife")
 				passTurn()
-				changeAttackTarget(68)
+				setTargets("random character")
 				cmd(22, 22, 22)
 				battleVarSet(2, 0)
 			end--if
-			changeAttackTarget("nothing")
+			setTargets("nothing")
 			pickAttack(238, 238, 227)	-- options: Battle, Battle, Shock Wave
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
@@ -4271,7 +4387,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargetedWithAction("Fight")
 			then
@@ -4281,7 +4397,7 @@ monsterScripts = {
 			if wasTargetedWithAction("Magic")
 			then
 				battleVarInc(2, 1)
-				changeAttackTarget(68)
+				setTargets("random character")
 			end--if
 			if wasTargetedWithAction("Steal")
 			then
@@ -4294,22 +4410,22 @@ monsterScripts = {
 			if battleVarGet(3) >= 5
 			then
 				battleVarSet(3, 0)
-				setVis{visible=false, dontEndBattle=true, target=1, anim=10}
-				setVis{visible=true, target=0, anim=10}
-				setVis{visible=false, allowTargeting=false, target=1, anim=0}
+				setVis{visible=false, dontEndBattle=true, anim=10, targets={enemyFormationSlot[1]}}
+				setVis{visible=true, anim=10, targets={enemyFormationSlot[0]}}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[1]}}
 			end--if
 			if battleVarGet(36) >= 3
 			then
 				battleVarSet(36, 0)
-				setVis{visible=false, dontEndBattle=true, target=1, anim=10}
-				setVis{visible=true, target=7, anim=10}
-				changeAttackTarget(68)
+				setVis{visible=false, dontEndBattle=true, anim=10, targets={enemyFormationSlot[1]}}
+				setVis{visible=true, anim=10, targets={enemyFormationSlot[3]}}
+				setTargets("random character")
 				doAttack(36)	-- 🔵Rflect
-				setVis{visible=false, dontEndBattle=true, target=7, anim=10}
-				setVis{visible=true, target=1, anim=10}
-				setVis{visible=false, allowTargeting=false, target=7, anim=0}
+				setVis{visible=false, dontEndBattle=true, anim=10, targets={enemyFormationSlot[3]}}
+				setVis{visible=true, anim=10, targets={enemyFormationSlot[1]}}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[3]}}
 			end--if
-			changeAttackTarget("nothing")
+			setTargets("nothing")
 			pickAttack(1, 1, 6)	-- options: 🔴Ice, 🔴Ice, 🔴Ice 2
 			passTurn()
 			pickAttack(1, 6, 186)	-- options: 🔴Ice, 🔴Ice 2, Blizzard
@@ -4318,7 +4434,7 @@ monsterScripts = {
 			if isDead(self)
 			then
 				dialog("Who're you…?F")	-- 27
-				setVis{visible=true, restoreHP=true, target=2, anim=0}
+				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[0], enemyFormationSlot[1]}}
 				dialog("I sensed a kindred spirit…F")	-- 28
 				dialog("You have Ramuh's power…?FBWait!FBWe're…FBEspers…F")	-- 29
 				endBattle()
@@ -4341,20 +4457,20 @@ monsterScripts = {
 			if battleVarGet(3) >= 5
 			then
 				battleVarSet(3, 0)
-				setVis{visible=false, dontEndBattle=true, target=0, anim=10}
-				setVis{visible=true, target=1, anim=10}
-				setVis{visible=false, allowTargeting=false, target=0, anim=0}
+				setVis{visible=false, dontEndBattle=true, anim=10, targets={enemyFormationSlot[0]}}
+				setVis{visible=true, anim=10, targets={enemyFormationSlot[1]}}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[0]}}
 			end--if
 			if battleVarGet(36) >= 3
 			then
 				battleVarSet(36, 0)
-				setVis{visible=false, dontEndBattle=true, target=0, anim=10}
-				setVis{visible=true, target=3, anim=10}
-				changeAttackTarget(68)
+				setVis{visible=false, dontEndBattle=true, anim=10, targets={enemyFormationSlot[0]}}
+				setVis{visible=true, anim=10, targets={enemyFormationSlot[2]}}
+				setTargets("random character")
 				doAttack(9)	-- 🔴Fire 3
-				setVis{visible=false, dontEndBattle=true, target=3, anim=10}
-				setVis{visible=true, target=0, anim=10}
-				setVis{visible=false, allowTargeting=false, target=3, anim=0}
+				setVis{visible=false, dontEndBattle=true, anim=10, targets={enemyFormationSlot[2]}}
+				setVis{visible=true, anim=10, targets={enemyFormationSlot[0]}}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[2]}}
 			end--if
 			pickAttack(238, 0, 0)	-- options: Battle, 🔴Fire, 🔴Fire
 			passTurn()
@@ -4365,7 +4481,7 @@ monsterScripts = {
 			if isDead(self)
 			then
 				dialog("I sensed a kindred spirit…F")	-- 28
-				setVis{visible=true, restoreHP=true, target=2, anim=0}
+				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[0], enemyFormationSlot[1]}}
 				dialog("Who're you…?F")	-- 27
 				dialog("You have Ramuh's power…?FBWait!FBWe're…FBEspers…F")	-- 29
 				endBattle()
@@ -4394,54 +4510,54 @@ monsterScripts = {
 			if battleVarGet(3) >= 3
 			then
 				dialog("System error!F")	-- 0
-				changeAttackTarget(self)
+				setTargets(self)
 				pickAttack(102, 124, 24)	-- options: Sun Bath, Ice Rabbit, 🔵Scan
 				passTurn()
-				changeAttackTarget(self)
+				setTargets(self)
 				pickAttack(102, 124, 24)	-- options: Sun Bath, Ice Rabbit, 🔵Scan
 				passTurn()
-				changeAttackTarget(self)
+				setTargets(self)
 				pickAttack(102, 124, 24)	-- options: Sun Bath, Ice Rabbit, 🔵Scan
 				battleVarSet(3, 0)
 			end--if
 			if wasHitWithElement(54, 1)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(1, 1, 6)	-- options: 🔴Ice, 🔴Ice, 🔴Ice 2
 			end--if
 			if wasHitWithElement(54, 2)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(0, 5, 179)	-- options: 🔴Fire, 🔴Fire 2, Fire Ball
 			end--if
 			if wasHitWithElement(54, 4)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(142, 169, 169)	-- options: Aqua Rake, Acid Rain, Acid Rain
 			end--if
 			if wasHitWithElement(54, 8)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(45, 45, 46)	-- options: ⚪Cure, ⚪Cure, ⚪Cure 2
 			end--if
 			if wasHitWithElement(54, 16)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(188, 188, 114)	-- options: Magnitude8, Magnitude8, Cave In
 			end--if
 			if wasHitWithElement(54, 32)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 238, 201)	-- options: Battle, Battle, R.Polarity
 			end--if
 			if wasHitWithElement(54, 64)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(110, 230, 230)	-- options: Sonic Boom, Gale Cut, Gale Cut
 			end--if
 			if wasHitWithElement(54, 128)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(2, 2, 7)	-- options: 🔴Bolt, 🔴Bolt, 🔴Bolt 2
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
@@ -4449,7 +4565,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasHitByElement(1)
 			and wasHitWithElement(54, 1)
@@ -4509,9 +4625,9 @@ monsterScripts = {
 		act=|:|do
 			if not battleFlagGet(288)
 			and numEnemiesAlive() <= 1
-			and targetDoesntHaveStatus{target=54, status=19}
+			and 0 == targetStatus(self) & (1 << 0x13)
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(31)	-- 🔵Haste
 				battleFlagSet(288)
 			end--if
@@ -4528,7 +4644,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -4539,16 +4655,16 @@ monsterScripts = {
 	[268] = {	--  0x0fa411-0x0fa461 Inferno
 		act=|:|do
 			if battleTimer() < 30
-			and isAlive(10)
+			and isAlive(enemyFormationSlot[0], enemyFormationSlot[1], enemyFormationSlot[3])
 			then
 				doAttack(175)	-- Delta Hit
 				resetBattleTimer()
 			end--if
 			if not battleFlagGet(288)
 			and numEnemiesAlive() <= 1
-			and targetDoesntHaveStatus{target=54, status=19}
+			and 0 == targetStatus(self) & (1 << 0x13)
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(191)	-- TekBarrier
 				battleFlagSet(288)
 			end--if
@@ -4567,7 +4683,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -4580,13 +4696,13 @@ monsterScripts = {
 			if battleVarGet(1) >= 3
 			then
 				battleVarSet(1, 0)
-				changeAttackTarget(49)
+				setTargets(enemyFormationSlot[1])
 				doAttack(5)	-- 🔴Fire 2
 			end--if
 			if not battleFlagGet(288)
 			and numEnemiesAlive() <= 1
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(191)	-- TekBarrier
 				battleFlagSet(288)
 			end--if
@@ -4607,7 +4723,7 @@ monsterScripts = {
 				dialog("Electrified LV 3")	-- 49
 				dialog("Unleashed electric energy!F")	-- 38
 				battleVarSet(3, 0)
-				changeAttackTarget(67)
+				setTargets("all characters")
 				doAttack(185)	-- Giga Volt
 			end--if
 			if wasHitByElement(4)
@@ -4634,13 +4750,13 @@ monsterScripts = {
 			if battleVarGet(0) >= 3
 			then
 				battleVarSet(0, 0)
-				changeAttackTarget(48)
+				setTargets(enemyFormationSlot[0])
 				doAttack(7)	-- 🔴Bolt 2
 			end--if
 			if not battleFlagGet(288)
 			and numEnemiesAlive() <= 1
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(191)	-- TekBarrier
 				battleFlagSet(288)
 			end--if
@@ -4661,7 +4777,7 @@ monsterScripts = {
 				dialog("Heat source LV 3")	-- 71
 				dialog("Unleashed thermal energy!F")	-- 50
 				battleVarSet(2, 0)
-				changeAttackTarget(67)
+				setTargets("all characters")
 				doAttack(9)	-- 🔴Fire 3
 			end--if
 			if wasHitByElement(1)
@@ -4692,11 +4808,11 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasHitByElement(1)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(254, 239, 186)	-- options: nothing, Special, Blizzard
 			end--if
 			if wasTargeted()
@@ -4711,7 +4827,7 @@ monsterScripts = {
 			and not battleFlagGet(1)
 			and self.hp < 10240
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				useItem("Green Cherry", "Green Cherry")
 				anim(0, 1, 0)
 				dialog("Power 100 times up!FBDefense upFBMag Def upFBSpeed upFBRecovery upF")	-- 73
@@ -4742,7 +4858,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if not battleFlagGet(0)
 			and not battleFlagGet(1)
@@ -4799,7 +4915,7 @@ monsterScripts = {
 			if battleFlagGet(0)
 			and battleVarGet(1) >= 6
 			then
-				setVis{visible=false, allowTargeting=false, target=7, anim=2}
+				setVis{visible=false, allowTargeting=false, anim=2, targets={enemyFormationSlot[3]}}
 				doAttack(183)	-- WaveCannon
 				battleVarSet(1, 0)
 			end--if
@@ -4836,7 +4952,7 @@ monsterScripts = {
 			if battleFlagGet(0)
 			and battleVarGet(1) >= 0
 			then
-				setVis{visible=true, restoreHP=true, target=7, anim=3}
+				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[3]}}
 				setStatus(self, 19)
 				dialog("Air Force launched a Speck.FBA Speck absorbs magic!F")	-- 34
 				dialog("Count 6!F")	-- 56
@@ -4851,7 +4967,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 		end,
 	},
@@ -4875,7 +4991,7 @@ monsterScripts = {
 			then
 				battleFlagSet(288)
 				doAttack(216)	-- Bomblet
-				setVis{visible=true, restoreHP=true, target=59, anim=1}
+				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[2], enemyFormationSlot[3], enemyFormationSlot[4], enemyFormationSlot[5]}}
 			end--if
 			if monsterTimer(self) > 30
 			then
@@ -4887,9 +5003,9 @@ monsterScripts = {
 				battleVarSet(3, 0)
 			end--if
 			if battleVarGet(2) >= 6
-			and targetDoesntHaveStatus{target=54, status=23}
+			and 0 == targetStatus(self) & (1 << 0x17)
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(28)	-- 🔵Safe
 				doAttack(36)	-- 🔵Rflect
 				battleVarSet(2, 0)
@@ -4899,7 +5015,7 @@ monsterScripts = {
 			and battleVarGet(3) >= 5
 			then
 				doAttack(216)	-- Bomblet
-				setVis{visible=true, restoreHP=true, target=1, anim=1}
+				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[1]}}
 				battleFlagSet(289)
 			end--if
 			if not battleFlagGet(289)
@@ -4907,7 +5023,7 @@ monsterScripts = {
 			and battleVarGet(3) >= 4
 			then
 				doAttack(216)	-- Bomblet
-				setVis{visible=true, restoreHP=true, target=35, anim=1}
+				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[2], enemyFormationSlot[5]}}
 				battleFlagSet(289)
 			end--if
 			if not battleFlagGet(289)
@@ -4915,7 +5031,7 @@ monsterScripts = {
 			and battleVarGet(3) >= 3
 			then
 				doAttack(216)	-- Bomblet
-				setVis{visible=true, restoreHP=true, target=59, anim=1}
+				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[2], enemyFormationSlot[3], enemyFormationSlot[4], enemyFormationSlot[5]}}
 				battleFlagSet(289)
 			end--if
 			if not battleFlagGet(289)
@@ -4923,7 +5039,7 @@ monsterScripts = {
 			and battleVarGet(3) >= 2
 			then
 				doAttack(216)	-- Bomblet
-				setVis{visible=true, restoreHP=true, target=51, anim=1}
+				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[2], enemyFormationSlot[4], enemyFormationSlot[5]}}
 				battleFlagSet(289)
 			end--if
 			if not battleFlagGet(289)
@@ -4931,10 +5047,10 @@ monsterScripts = {
 			and battleVarGet(3) >= 1
 			then
 				doAttack(216)	-- Bomblet
-				setVis{visible=true, restoreHP=true, target=39, anim=1}
+				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[3], enemyFormationSlot[5]}}
 				battleFlagSet(289)
 			end--if
-			if targetHasStatus{target=54, status=23}
+			if 0 ~= targetStatus(self) & (1 << 0x0217)
 			then
 				pickAttack(5, 9, 5)	-- options: 🔴Fire 2, 🔴Fire 3, 🔴Fire 2
 				battleVarInc(3, 1)
@@ -4950,11 +5066,11 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargetedWithFight(16, 17)
 			then
-				changeAttackTarget(67)
+				setTargets("all characters")
 				pickAttack(17, 15, 17)	-- options: 🔴Quartr, 🔴Flare, 🔴Quartr
 			end--if
 			if wasTargeted()
@@ -4984,31 +5100,31 @@ monsterScripts = {
 				pickAttack(254, 254, 254)	-- options: nothing, nothing, nothing
 				passTurn()
 				anim(11, 1, 0)
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(198)	-- Flare Star
 				battleFlagClear(288)
 				battleFlagClear(289)
 			end--if
 			if self.hp < 6144
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 17, 17)	-- options: Battle, 🔴Quartr, 🔴Quartr
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(26, 22, 228)	-- options: 🔵Rasp, 🔴W Wind, Blaze
 			end--if
 			if self.hp < 12800
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(8, 21, 223)	-- options: 🔴Bio, 🔴Quake, Meteo
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 239, 239)	-- options: Battle, Special, Special
 				passTurn()
-				changeAttackTarget(67)
+				setTargets("all characters")
 				doAttack(5)	-- 🔴Fire 2
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(196)	-- Mind Blast
 				battleFlagSet(288)
 				battleFlagSet(289)
@@ -5020,13 +5136,13 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			and not battleFlagGet(289)
 			and self.hp < 6144
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(254, 15, 254)	-- options: nothing, 🔴Flare, nothing
 			end--if
 		end,
@@ -5036,13 +5152,13 @@ monsterScripts = {
 			if not battleFlagGet(288)
 			then
 				dialog("Mwa ha ha……FYou can't run!F")	-- 102
-				changeAttackTarget(72)
+				setTargets(characterFormationSlot[0])
 				doAttack(139)	-- Condemned
-				changeAttackTarget(73)
+				setTargets(characterFormationSlot[1])
 				doAttack(139)	-- Condemned
-				changeAttackTarget(74)
+				setTargets(characterFormationSlot[2])
 				doAttack(139)	-- Condemned
-				changeAttackTarget(75)
+				setTargets(characterFormationSlot[3])
 				doAttack(139)	-- Condemned
 				battleFlagSet(288)
 			end--if
@@ -5067,67 +5183,67 @@ monsterScripts = {
 	},
 	[281] = {	--  0x0fa883-0x0fa945 SrBehemoth
 		act=|:|do
-			if targetHasStatus{target=54, status=5}
+			if 0 ~= targetStatus(self) & (1 << 0x025)
 			then
-				changeAttackTarget(68)
+				setTargets("random character")
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				passTurn()
-				changeAttackTarget(68)
+				setTargets("random character")
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				passTurn()
-				changeAttackTarget(68)
+				setTargets("random character")
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				passTurn()
 			end--if
-			if targetDoesntHaveStatus{target=54, status=23}
+			if 0 == targetStatus(self) & (1 << 0x17)
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(35)	-- 🔵Imp
 			end--if
 			if not battleFlagGet(288)
-			and targetHasStatus{target=72, status=23}
+			and 0 ~= targetStatus(characterFormationSlot[0]) & (1 << 0x0217)
 			then
-				changeAttackTarget(72)
+				setTargets(characterFormationSlot[0])
 				doAttack(239)	-- Special
 				dialog("Effect of “Rflect” vanished")	-- 90
 				battleFlagSet(288)
 			end--if
 			if not battleFlagGet(288)
-			and targetHasStatus{target=73, status=23}
+			and 0 ~= targetStatus(characterFormationSlot[1]) & (1 << 0x0217)
 			then
-				changeAttackTarget(73)
+				setTargets(characterFormationSlot[1])
 				doAttack(239)	-- Special
 				dialog("Effect of “Rflect” vanished")	-- 90
 				battleFlagSet(288)
 			end--if
 			if not battleFlagGet(288)
-			and targetHasStatus{target=74, status=23}
+			and 0 ~= targetStatus(characterFormationSlot[2]) & (1 << 0x0217)
 			then
-				changeAttackTarget(74)
+				setTargets(characterFormationSlot[2])
 				doAttack(239)	-- Special
 				dialog("Effect of “Rflect” vanished")	-- 90
 				battleFlagSet(288)
 			end--if
 			if not battleFlagGet(288)
-			and targetHasStatus{target=75, status=23}
+			and 0 ~= targetStatus(characterFormationSlot[3]) & (1 << 0x0217)
 			then
-				changeAttackTarget(75)
+				setTargets(characterFormationSlot[3])
 				doAttack(239)	-- Special
 				dialog("Effect of “Rflect” vanished")	-- 90
 				battleFlagSet(288)
 			end--if
 			if self.hp < 10240
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 10, 10)	-- options: Battle, 🔴Ice 3, 🔴Ice 3
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 223, 14)	-- options: Battle, Meteo, 🔴Pearl
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 6, 223)	-- options: Battle, 🔴Ice 2, Meteo
 				battleFlagClear(288)
 			end--if
@@ -5137,10 +5253,10 @@ monsterScripts = {
 			battleFlagClear(288)
 		end,
 		counter=|:|do
-			if isDead(0)
+			if isDead(enemyFormationSlot[0])
 			then
 				battleFlagSet(80)
-				setVis{visible=false, allowTargeting=true, target=self, anim=11}
+				setVis{visible=false, allowTargeting=true, anim=11, targets={self}}
 				dialog("Enemy's coming from behind!F")	-- 124
 				anim(6, 0, 0)
 				dialog("Another monster appeared!F")	-- 125
@@ -5149,7 +5265,7 @@ monsterScripts = {
 			end--if
 			if wasTargetedWithFight(14, 15)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(223)	-- Meteo
 			end--if
 			if wasTargeted()
@@ -5190,22 +5306,22 @@ monsterScripts = {
 				doAttack(219)	-- Discard
 			end--if
 			if not battleFlagGet(295)
-			and targetHasStatus{target=72, status=18}
+			and 0 ~= targetStatus(characterFormationSlot[0]) & (1 << 0x0212)
 			then
 				doAttack(200)	-- Seize
 			end--if
 			if not battleFlagGet(295)
-			and targetHasStatus{target=73, status=18}
+			and 0 ~= targetStatus(characterFormationSlot[1]) & (1 << 0x0212)
 			then
 				doAttack(200)	-- Seize
 			end--if
 			if not battleFlagGet(295)
-			and targetHasStatus{target=74, status=18}
+			and 0 ~= targetStatus(characterFormationSlot[2]) & (1 << 0x0212)
 			then
 				doAttack(200)	-- Seize
 			end--if
 			if not battleFlagGet(295)
-			and targetHasStatus{target=75, status=18}
+			and 0 ~= targetStatus(characterFormationSlot[3]) & (1 << 0x0212)
 			then
 				doAttack(200)	-- Seize
 			end--if
@@ -5247,7 +5363,7 @@ monsterScripts = {
 			if not battleFlagGet(290)
 			and self.hp < 10240
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(46)	-- ⚪Cure 2
 				battleFlagSet(290)
 			end--if
@@ -5263,7 +5379,7 @@ monsterScripts = {
 				battleVarSet(1, 0)
 			end--if
 			if not battleFlagGet(289)
-			and targetHasStatus{target=67, status=23}
+			and 0 ~= targetStatus("all characters") & (1 << 0x0217)
 			then
 				doAttack(151)	-- Reflect???
 				battleFlagSet(289)
@@ -5282,7 +5398,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -5298,19 +5414,19 @@ monsterScripts = {
 				doAttack(148)	-- L.5 Doom
 				battleFlagSet(288)
 			end--if
-			changeAttackTarget("nothing")
+			setTargets("nothing")
 			pickAttack(238, 13, 10)	-- options: Battle, 🔴Doom, 🔴Ice 3
 			passTurn()
 			pickAttack(13, 143, 143)	-- options: 🔴Doom, Aero, Aero
 			passTurn()
-			changeAttackTarget(self)
+			setTargets(self)
 			pickAttack(254, 194, 194)	-- options: nothing, Escape, Escape
 		end,
 		counter=|:|do
 			if isDead(self)
 			then
 				battleFlagSet(104)
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -5333,59 +5449,59 @@ monsterScripts = {
 				passTurn()
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 				battleVarSet(3, 0)
-				setVis{visible=true, target=1, anim=14}
-				setVis{visible=false, allowTargeting=false, target=0, anim=14}
+				setVis{visible=true, anim=14, targets={enemyFormationSlot[1]}}
+				setVis{visible=false, allowTargeting=false, anim=14, targets={enemyFormationSlot[0]}}
 			end--if
 			if battleVarGet(3) >= 0
 			then
 				pickAttack(238, 206, 238)	-- options: Battle, Charm, Battle
 				battleVarSet(3, 0)
-				setVis{visible=true, target=1, anim=14}
-				setVis{visible=false, allowTargeting=false, target=0, anim=14}
+				setVis{visible=true, anim=14, targets={enemyFormationSlot[1]}}
+				setVis{visible=false, allowTargeting=false, anim=14, targets={enemyFormationSlot[0]}}
 			end--if
 		end,
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=true, target=0, anim=8}
-				setVis{visible=true, restoreHP=true, target=0, anim=9}
+				setVis{visible=false, allowTargeting=true, anim=8, targets={enemyFormationSlot[0]}}
+				setVis{visible=true, restoreHP=true, anim=9, targets={enemyFormationSlot[0]}}
 			end--if
 			if wasTargeted()
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(254, 238, 225)	-- options: nothing, Battle, Phantasm
 			end--if
 		end,
 	},
 	[287] = {	--  0x0faae6-0x0fab50 Curley
 		act=|:|do
-			if isAlive(6)
+			if isAlive(enemyFormationSlot[0], enemyFormationSlot[1], enemyFormationSlot[2])
 			and battleTimer() < 30
 			then
 				resetBattleTimer()
-				changeAttackTarget(68)
+				setTargets("random character")
 				doAttack(175)	-- Delta Hit
 			end--if
 			if battleVarGet(3) >= 4
-			and targetDoesntHaveStatus{target=54, status=23}
+			and 0 == targetStatus(self) & (1 << 0x17)
 			then
 				battleVarSet(3, 0)
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(36)	-- 🔵Rflect
 			end--if
-			if targetHasStatus{target=54, status=23}
+			if 0 ~= targetStatus(self) & (1 << 0x0217)
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				pickAttack(5, 9, 9)	-- options: 🔴Fire 2, 🔴Fire 3, 🔴Fire 3
 			end--if
-			if isDead(1)
+			if isDead(enemyFormationSlot[1])
 			then
-				changeAttackTarget(49)
+				setTargets(enemyFormationSlot[1])
 				doAttack(49)	-- ⚪Life 2
 			end--if
-			if isDead(3)
+			if isDead(enemyFormationSlot[2])
 			then
-				changeAttackTarget(50)
+				setTargets(enemyFormationSlot[2])
 				doAttack(49)	-- ⚪Life 2
 			end--if
 			if numEnemiesAlive() <= 2
@@ -5402,35 +5518,35 @@ monsterScripts = {
 			if wasTargetedWithAction("Magic")
 			then
 				battleVarInc(3, 1)
-				changeAttackTarget(17)
+				setTargets(17)
 				pickAttack(254, 254, 5)	-- options: nothing, nothing, 🔴Fire 2
 			end--if
 			if wasTargeted()
 			then
-				changeAttackTarget(17)
+				setTargets(17)
 				pickAttack(254, 5, 254)	-- options: nothing, 🔴Fire 2, nothing
 			end--if
 		end,
 	},
 	[288] = {	--  0x0fab50-0x0fabf5 Larry
 		act=|:|do
-			if isAlive(6)
+			if isAlive(enemyFormationSlot[0], enemyFormationSlot[1], enemyFormationSlot[2])
 			and battleTimer() < 30
 			then
 				resetBattleTimer()
-				changeAttackTarget(68)
+				setTargets("random character")
 				doAttack(175)	-- Delta Hit
 			end--if
 			if battleVarGet(3) >= 4
-			and targetDoesntHaveStatus{target=54, status=23}
+			and 0 == targetStatus(self) & (1 << 0x17)
 			then
 				battleVarSet(3, 0)
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(36)	-- 🔵Rflect
 			end--if
-			if targetHasStatus{target=54, status=23}
+			if 0 ~= targetStatus(self) & (1 << 0x0217)
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				pickAttack(6, 10, 10)	-- options: 🔴Ice 2, 🔴Ice 3, 🔴Ice 3
 			end--if
 			if battleFlagGet(288)
@@ -5441,7 +5557,7 @@ monsterScripts = {
 				battleFlagSet(290)
 				battleFlagClear(288)
 				dialog("Larry came backF")	-- 100
-				setVis{visible=true, restoreHP=true, target=1, anim=2}
+				setVis{visible=true, restoreHP=true, anim=2, targets={enemyFormationSlot[1]}}
 			end--if
 			if not battleFlagGet(288)
 			and not battleFlagGet(290)
@@ -5452,7 +5568,7 @@ monsterScripts = {
 				dialog("Larry ran awayF")	-- 91
 				battleFlagSet(288)
 				resetMonsterTimer(self)
-				setVis{visible=false, allowTargeting=true, target=1, anim=2}
+				setVis{visible=false, allowTargeting=true, anim=2, targets={enemyFormationSlot[1]}}
 			end--if
 			if not battleFlagGet(288)
 			and numEnemiesAlive() <= 2
@@ -5472,36 +5588,36 @@ monsterScripts = {
 			if numEnemiesAlive() <= 2
 			and wasTargeted()
 			then
-				changeAttackTarget(17)
+				setTargets(17)
 				pickAttack(254, 6, 254)	-- options: nothing, 🔴Ice 2, nothing
 				battleVarInc(2, 1)
 			end--if
 			if wasTargeted()
 			then
-				changeAttackTarget(17)
+				setTargets(17)
 				pickAttack(254, 6, 254)	-- options: nothing, 🔴Ice 2, nothing
 			end--if
 		end,
 	},
 	[289] = {	--  0x0fabf5-0x0fac54 Moe
 		act=|:|do
-			if isAlive(6)
+			if isAlive(enemyFormationSlot[0], enemyFormationSlot[1], enemyFormationSlot[2])
 			and battleTimer() < 30
 			then
 				resetBattleTimer()
-				changeAttackTarget(68)
+				setTargets("random character")
 				doAttack(175)	-- Delta Hit
 			end--if
 			if battleVarGet(3) >= 4
-			and targetDoesntHaveStatus{target=54, status=23}
+			and 0 == targetStatus(self) & (1 << 0x17)
 			then
 				battleVarSet(3, 0)
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(36)	-- 🔵Rflect
 			end--if
-			if targetHasStatus{target=54, status=23}
+			if 0 ~= targetStatus(self) & (1 << 0x0217)
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				pickAttack(7, 11, 11)	-- options: 🔴Bolt 2, 🔴Bolt 3, 🔴Bolt 3
 			end--if
 			if numEnemiesAlive() <= 2
@@ -5520,12 +5636,12 @@ monsterScripts = {
 			if wasTargetedWithAction("Magic")
 			then
 				battleVarInc(3, 1)
-				changeAttackTarget(17)
+				setTargets(17)
 				pickAttack(254, 254, 7)	-- options: nothing, nothing, 🔴Bolt 2
 			end--if
 			if wasTargeted()
 			then
-				changeAttackTarget(17)
+				setTargets(17)
 				pickAttack(254, 7, 254)	-- options: nothing, 🔴Bolt 2, nothing
 			end--if
 		end,
@@ -5541,13 +5657,13 @@ monsterScripts = {
 			end--if
 			if battleFlagGet(0)
 			then
-				changeAttackTarget(65)
+				setTargets("all enemies with reflect")
 				pickAttack(254, 11, 11)	-- options: nothing, 🔴Bolt 3, 🔴Bolt 3
 				passTurn()
-				changeAttackTarget(65)
+				setTargets("all enemies with reflect")
 				pickAttack(254, 11, 11)	-- options: nothing, 🔴Bolt 3, 🔴Bolt 3
 				passTurn()
-				changeAttackTarget(68)
+				setTargets("random character")
 				pickAttack(254, 218, 218)	-- options: nothing, Zinger, Zinger
 			end--if
 			doAttack(238)	-- Battle
@@ -5558,7 +5674,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if battleFlagGet(0)
 			and wasTargetedWithAction("Fight")
@@ -5569,13 +5685,13 @@ monsterScripts = {
 	},
 	[291] = {	--  0x0fac98-0x0fad38 Hidon
 		act=|:|do
-			if isDead(59)
+			if isDead(enemyFormationSlot[2], enemyFormationSlot[3], enemyFormationSlot[4], enemyFormationSlot[5])
 			and battleTimer() < 80
 			then
-				setVis{visible=true, restoreHP=true, target=3, anim=9}
-				setVis{visible=true, restoreHP=true, target=7, anim=9}
-				setVis{visible=true, restoreHP=true, target=15, anim=9}
-				setVis{visible=true, restoreHP=true, target=31, anim=9}
+				setVis{visible=true, restoreHP=true, anim=9, targets={enemyFormationSlot[2]}}
+				setVis{visible=true, restoreHP=true, anim=9, targets={enemyFormationSlot[3]}}
+				setVis{visible=true, restoreHP=true, anim=9, targets={enemyFormationSlot[4]}}
+				setVis{visible=true, restoreHP=true, anim=9, targets={enemyFormationSlot[5]}}
 				battleFlagClear(288)
 			end--if
 			if battleVarGet(3) >= 10
@@ -5587,42 +5703,42 @@ monsterScripts = {
 			and numEnemiesAlive() <= 1
 			then
 				anim(12, 1, 0)
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(161)	-- GrandTrain
 				battleFlagClear(0)
 				battleFlagSet(288)
 			end--if
 			if numEnemiesAlive() <= 1
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(165, 238, 189)	-- options: Virite, Battle, Raid
 				passTurn()
 				pickAttack(238, 189, 238)	-- options: Battle, Raid, Battle
 				passTurn()
 				pickAttack(165, 238, 189)	-- options: Virite, Battle, Raid
 			end--if
-			if targetHasStatus{target=72, status=7}
-			and targetDoesntHaveStatus{target=72, status=1}
+			if 0 ~= targetStatus(characterFormationSlot[0]) & (1 << 0x027)
+			and 0 == targetStatus(characterFormationSlot[0]) & (1 << 0x01)
 			then
-				changeAttackTarget(72)
+				setTargets(characterFormationSlot[0])
 				doAttack(166)	-- ChokeSmoke
 			end--if
-			if targetHasStatus{target=73, status=7}
-			and targetDoesntHaveStatus{target=73, status=1}
+			if 0 ~= targetStatus(characterFormationSlot[1]) & (1 << 0x027)
+			and 0 == targetStatus(characterFormationSlot[1]) & (1 << 0x01)
 			then
-				changeAttackTarget(73)
+				setTargets(characterFormationSlot[1])
 				doAttack(166)	-- ChokeSmoke
 			end--if
-			if targetHasStatus{target=74, status=7}
-			and targetDoesntHaveStatus{target=74, status=1}
+			if 0 ~= targetStatus(characterFormationSlot[2]) & (1 << 0x027)
+			and 0 == targetStatus(characterFormationSlot[2]) & (1 << 0x01)
 			then
-				changeAttackTarget(74)
+				setTargets(characterFormationSlot[2])
 				doAttack(166)	-- ChokeSmoke
 			end--if
-			if targetHasStatus{target=75, status=7}
-			and targetDoesntHaveStatus{target=75, status=1}
+			if 0 ~= targetStatus(characterFormationSlot[3]) & (1 << 0x027)
+			and 0 == targetStatus(characterFormationSlot[3]) & (1 << 0x01)
 			then
-				changeAttackTarget(75)
+				setTargets(characterFormationSlot[3])
 				doAttack(166)	-- ChokeSmoke
 			end--if
 			pickAttack(238, 238, 8)	-- options: Battle, Battle, 🔴Bio
@@ -5630,7 +5746,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -5646,7 +5762,7 @@ monsterScripts = {
 			then
 				anim(12, 1, 0)
 				dialog("KatanaSoul's power up!F")	-- 99
-				changeAttackTarget(self)
+				setTargets(self)
 				setStatus(self, 10)
 				setStatus(self, 23)
 				setStatus(self, 19)
@@ -5656,14 +5772,14 @@ monsterScripts = {
 			then
 				throwItem("🔱Ashura", "🔪Imperial")
 				passTurn()
-				changeAttackTarget(67)
+				setTargets("all characters")
 				cmd(24, 24, 24)
 				battleVarSet(3, 0)
 			end--if
 			if battleVarGet(1) >= 6
 			then
 				battleVarSet(1, 0)
-				changeAttackTarget(68)
+				setTargets("random character")
 				doAttack(239)	-- Special
 			end--if
 			pickAttack(82, 238, 230)	-- options: Water Edge, Battle, Gale Cut
@@ -5677,7 +5793,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargetedWithAction("Fight")
 			then
@@ -5727,7 +5843,7 @@ monsterScripts = {
 			if battleVarGet(3) >= 8
 			then
 				battleVarSet(3, 0)
-				changeAttackTarget(67)
+				setTargets("all characters")
 				doAttack(201)	-- R.Polarity
 			end--if
 			if battleFlagGet(288)
@@ -5751,7 +5867,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -5764,7 +5880,7 @@ monsterScripts = {
 				anim(12, 1, 0)
 				anim(12, 1, 0)
 				dialog("Doom's aura is shaking!F")	-- 136
-				changeAttackTarget(self)
+				setTargets(self)
 				setStatus(self, 10)
 				setStatus(self, 23)
 				setStatus(self, 19)
@@ -5779,22 +5895,22 @@ monsterScripts = {
 			and battleVarGet(3) >= 8
 			then
 				battleVarSet(3, 0)
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(220)	-- Overcast
 				battleFlagSet(0)
 			end--if
 			if self.hp < 32640
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(11, 190, 254)	-- options: 🔴Bolt 3, Flash Rain, nothing
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(11, 11, 190)	-- options: 🔴Bolt 3, 🔴Bolt 3, Flash Rain
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(11, 160, 160)	-- options: 🔴Bolt 3, Quasar, Quasar
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(11, 11, 190)	-- options: 🔴Bolt 3, 🔴Bolt 3, Flash Rain
 			end--if
 			pickAttack(7, 238, 168)	-- options: 🔴Bolt 2, Battle, Lullaby
@@ -5806,7 +5922,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargetedWithAction("Fight")
 			then
@@ -5827,31 +5943,31 @@ monsterScripts = {
 				battleVarSet(3, 0)
 				doAttack(183)	-- WaveCannon
 			end--if
-			if targetHasStatus{target=72, status=20}
+			if 0 ~= targetStatus(characterFormationSlot[0]) & (1 << 0x0214)
 			then
 				doAttack(177)	-- Blaster
 			end--if
-			if targetHasStatus{target=73, status=20}
+			if 0 ~= targetStatus(characterFormationSlot[1]) & (1 << 0x0214)
 			then
 				doAttack(177)	-- Blaster
 			end--if
-			if targetHasStatus{target=74, status=20}
+			if 0 ~= targetStatus(characterFormationSlot[2]) & (1 << 0x0214)
 			then
 				doAttack(177)	-- Blaster
 			end--if
-			if targetHasStatus{target=75, status=20}
+			if 0 ~= targetStatus(characterFormationSlot[3]) & (1 << 0x0214)
 			then
 				doAttack(177)	-- Blaster
 			end--if
 			if self.hp < 32640
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(198, 204, 254)	-- options: Flare Star, S. Cross, nothing
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(223, 143, 254)	-- options: Meteo, Aero, nothing
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(143, 198, 254)	-- options: Aero, Flare Star, nothing
 			end--if
 			pickAttack(238, 215, 32)	-- options: Battle, Shrapnel, 🔵Stop
@@ -5861,7 +5977,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -5885,10 +6001,10 @@ monsterScripts = {
 				battleFlagSet(0)
 				anim(10, 1, 0)
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(222)	-- Goner
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(19)	-- 🔴Meteor
 				battleFlagClear(0)
 			end--if
@@ -5899,23 +6015,23 @@ monsterScripts = {
 				battleFlagSet(1)
 				anim(10, 1, 0)
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(222)	-- Goner
 				passTurn()
 				battleFlagClear(0)
 				battleFlagClear(1)
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(239, 210, 224)	-- options: Special, Train, Revenger
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(210, 239, 224)	-- options: Train, Special, Revenger
 				pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 			end--if
-			changeAttackTarget(67)
+			setTargets("all characters")
 			doAttack(192)	-- Fallen One
 			passTurn()
-			changeAttackTarget("nothing")
+			setTargets("nothing")
 			pickAttack(238, 254, 239)	-- options: Battle, nothing, Special
 			passTurn()
 			pickAttack(9, 210, 239)	-- options: 🔴Fire 3, Train, Special
@@ -5932,20 +6048,20 @@ monsterScripts = {
 			if isDead(self)
 			then
 				anim(13, 1, 0)
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=17}
+				setVis{visible=false, allowTargeting=false, anim=17, targets={"all enemies"}}
 			end--if
 			if self.hp < 10240
 			and not battleFlagGet(0)
 			and wasTargeted()
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(254, 238, 20)	-- options: nothing, Battle, 🔴Ultima
 			end--if
 			if self.hp < 30080
 			and not battleFlagGet(0)
 			and wasTargeted()
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(254, 238, 209)	-- options: nothing, Battle, HyperDrive
 			end--if
 		end,
@@ -5976,22 +6092,22 @@ monsterScripts = {
 				battleFlagToggle(2)
 				resetMonsterTimer(self)
 			end--if
-			changeAttackTarget(67)
+			setTargets("all characters")
 			doAttack(208)	-- Tentacle
-			changeAttackTarget(68)
+			setTargets("random character")
 			pickAttack(238, 239, 208)	-- options: Battle, Special, Tentacle
 			passTurn()
 			doAttack(238)	-- Battle
 			pickAttack(238, 239, 208)	-- options: Battle, Special, Tentacle
 			passTurn()
 			dialog("Y…you frighten me!F")	-- 77
-			changeAttackTarget(14)
+			setTargets(characters[1+14])
 			doAttack(208)	-- Tentacle
 		end,
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=true, target=self, anim=4}
+				setVis{visible=false, allowTargeting=true, anim=4, targets={self}}
 				dialog("Th…that's all, friends!F")	-- 9
 				doBattleEvent(10)
 				doAttack(10)	-- 🔴Ice 3
@@ -6041,7 +6157,7 @@ monsterScripts = {
 			if isDead(self)
 			then
 				dialog("What an unlucky day!FBAdios!F")	-- 4
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=3}
+				setVis{visible=false, allowTargeting=false, anim=3, targets={"all enemies"}}
 			end--if
 			if wasTargetedWithAction("SwdTech", "Blitz")
 			then
@@ -6052,10 +6168,10 @@ monsterScripts = {
 			and not battleFlagGet(23)
 			then
 				battleFlagSet(23)
-				setVis{visible=false, allowTargeting=true, target=1, anim=6}
-				setVis{visible=true, target=3, anim=6}
+				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[1]}}
+				setVis{visible=true, anim=6, targets={enemyFormationSlot[2]}}
 				dialog("I ain't ready ta go yet.F")	-- 30
-				setVis{visible=false, allowTargeting=false, target=1, anim=0}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[1]}}
 				battleVarSet(3, 0)
 			end--if
 			if battlePlaceAvailable(7)
@@ -6063,70 +6179,70 @@ monsterScripts = {
 			and not battleFlagGet(22)
 			then
 				battleFlagSet(22)
-				setVis{visible=false, allowTargeting=true, target=7, anim=6}
-				setVis{visible=true, target=1, anim=6}
+				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[3]}}
+				setVis{visible=true, anim=6, targets={enemyFormationSlot[1]}}
 				dialog("I ain't no…FBgarden-variety octopus!F")	-- 25
-				setVis{visible=false, allowTargeting=false, target=7, anim=0}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[3]}}
 			end--if
 			if battlePlaceAvailable(0)
 			and battleVarGet(3) >= 12
 			and not battleFlagGet(21)
 			then
 				battleFlagSet(21)
-				setVis{visible=false, allowTargeting=true, target=0, anim=6}
-				setVis{visible=true, target=7, anim=6}
+				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[0]}}
+				setVis{visible=true, anim=6, targets={enemyFormationSlot[3]}}
 				dialog("Here! Over here!F")	-- 22
-				setVis{visible=false, allowTargeting=false, target=0, anim=0}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[0]}}
 			end--if
 			if battlePlaceAvailable(1)
 			and battleVarGet(3) >= 10
 			and not battleFlagGet(20)
 			then
 				battleFlagSet(20)
-				setVis{visible=false, allowTargeting=true, target=1, anim=6}
-				setVis{visible=true, target=0, anim=6}
+				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[1]}}
+				setVis{visible=true, anim=6, targets={enemyFormationSlot[0]}}
 				dialog("How sweet it is!F")	-- 26
-				setVis{visible=false, allowTargeting=false, target=1, anim=0}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[1]}}
 			end--if
 			if battlePlaceAvailable(7)
 			and battleVarGet(3) >= 8
 			and not battleFlagGet(19)
 			then
 				battleFlagSet(19)
-				setVis{visible=false, allowTargeting=true, target=7, anim=6}
-				setVis{visible=true, target=1, anim=6}
+				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[3]}}
+				setVis{visible=true, anim=6, targets={enemyFormationSlot[1]}}
 				dialog("Have ya read it?F")	-- 24
-				setVis{visible=false, allowTargeting=false, target=7, anim=0}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[3]}}
 			end--if
 			if battlePlaceAvailable(1)
 			and battleVarGet(3) >= 6
 			and not battleFlagGet(18)
 			then
 				battleFlagSet(18)
-				setVis{visible=false, allowTargeting=true, target=1, anim=6}
-				setVis{visible=true, target=7, anim=6}
+				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[1]}}
+				setVis{visible=true, anim=6, targets={enemyFormationSlot[3]}}
 				dialog("Havin' fun?F")	-- 23
-				setVis{visible=false, allowTargeting=false, target=1, anim=0}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[1]}}
 			end--if
 			if battlePlaceAvailable(3)
 			and battleVarGet(3) >= 4
 			and not battleFlagGet(17)
 			then
 				battleFlagSet(17)
-				setVis{visible=false, allowTargeting=true, target=3, anim=6}
-				setVis{visible=true, target=1, anim=6}
+				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[2]}}
+				setVis{visible=true, anim=6, targets={enemyFormationSlot[1]}}
 				dialog("I ain't no…FBgarden-variety octopus!F")	-- 25
-				setVis{visible=false, allowTargeting=false, target=3, anim=0}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[2]}}
 			end--if
 			if battlePlaceAvailable(0)
 			and battleVarGet(3) >= 2
 			and not battleFlagGet(16)
 			then
 				battleFlagSet(16)
-				setVis{visible=false, allowTargeting=true, target=0, anim=6}
-				setVis{visible=true, target=3, anim=6}
+				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[0]}}
+				setVis{visible=true, anim=6, targets={enemyFormationSlot[2]}}
 				dialog("Here! Over here!F")	-- 22
-				setVis{visible=false, allowTargeting=false, target=0, anim=0}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[0]}}
 			end--if
 		end,
 	},
@@ -6140,7 +6256,7 @@ monsterScripts = {
 			if not battleFlagGet(5)
 			and self.hp < 15360
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(31)	-- 🔵Haste
 				doAttack(28)	-- 🔵Safe
 				battleFlagSet(5)
@@ -6149,7 +6265,7 @@ monsterScripts = {
 			if monsterTimer(self) > 120
 			then
 				resetMonsterTimer(self)
-				changeAttackTarget(68)
+				setTargets("random character")
 				doAttack(232)	-- Lode Stone
 			end--if
 			if battleVarGet(1) < 8
@@ -6158,15 +6274,15 @@ monsterScripts = {
 				anim(2, 1, 0)
 				pickAttack(238, 239, 208)	-- options: Battle, Special, Tentacle
 				passTurn()
-				changeAttackTarget(68)
+				setTargets("random character")
 				pickAttack(238, 238, 159)	-- options: Battle, Battle, Stone
 			end--if
 			if battleVarGet(1) >= 8
 			then
 				pickAttack(188, 142, 188)	-- options: Magnitude8, Aqua Rake, Magnitude8
-				setVis{visible=false, dontEndBattle=true, target=0, anim=6}
+				setVis{visible=false, dontEndBattle=true, anim=6, targets={enemyFormationSlot[0]}}
 				anim(7, 1, 0)
-				setVis{visible=true, target=0, anim=6}
+				setVis{visible=true, anim=6, targets={enemyFormationSlot[0]}}
 				battleVarSet(1, 0)
 				battleFlagClear(1)
 			end--if
@@ -6182,12 +6298,12 @@ monsterScripts = {
 			end--if
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=6}
+				setVis{visible=false, allowTargeting=false, anim=6, targets={"all enemies"}}
 			end--if
 			if wasTargetedWithFight(208, 208)
 			then
 				dialog("How can this be?FBI…I'm nothing more than aFBstupid octopus!F")	-- 80
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=6}
+				setVis{visible=false, allowTargeting=false, anim=6, targets={"all enemies"}}
 			end--if
 			if battleVarGet(3) >= 8
 			and battleVarGet(1) >= 2
@@ -6244,7 +6360,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				changeAttackTarget(67)
+				setTargets("all characters")
 				doAttack(203)	-- Sneeze
 				endBattle()
 			end--if
@@ -6271,7 +6387,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=11}
+				setVis{visible=false, allowTargeting=false, anim=11, targets={"all enemies"}}
 			end--if
 		end,
 	},
@@ -6282,7 +6398,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 		end,
 	},
@@ -6291,13 +6407,13 @@ monsterScripts = {
 			if battleFlagGet(0)
 			and monsterTimer(self) > 40
 			then
-				setVis{visible=true, target=1, anim=9}
+				setVis{visible=true, anim=9, targets={enemyFormationSlot[1]}}
 				battleFlagClear(0)
 			end--if
 			if battleVarGet(36) >= 2
 			then
 				battleVarSet(36, 0)
-				setVis{visible=false, allowTargeting=true, target=1, anim=8}
+				setVis{visible=false, allowTargeting=true, anim=8, targets={enemyFormationSlot[1]}}
 				resetMonsterTimer(self)
 				battleFlagSet(0)
 			end--if
@@ -6313,7 +6429,7 @@ monsterScripts = {
 			and isDead(self)
 			then
 				battleFlagSet(24)
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -6325,20 +6441,20 @@ monsterScripts = {
 		act=|:|do
 			if wasTargetedWithAction("Blitz", "SwdTech")
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 239, 232)	-- options: Battle, Special, Lode Stone
 				passTurn()
 				pickAttack(236, 188, 232)	-- options: Fire Wall, Magnitude8, Lode Stone
 			end--if
 			if targetIsValid(11)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 236, 239)	-- options: Battle, Fire Wall, Special
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 188, 232)	-- options: Battle, Magnitude8, Lode Stone
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 238, 236)	-- options: Battle, Battle, Fire Wall
 			end--if
 			pickAttack(238, 236, 239)	-- options: Battle, Fire Wall, Special
@@ -6348,7 +6464,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 		end,
 	},
@@ -6369,50 +6485,50 @@ monsterScripts = {
 			if battleVarGet(3) >= 7
 			then
 				battleVarSet(3, 0)
-				changeAttackTarget(68)
+				setTargets("random character")
 				doAttack(239)	-- Special
-				setVis{visible=false, dontEndBattle=true, target=3, anim=10}
+				setVis{visible=false, dontEndBattle=true, anim=10, targets={enemyFormationSlot[2]}}
 				anim(7, 4, 0)
-				setVis{visible=true, target=3, anim=10}
+				setVis{visible=true, anim=10, targets={enemyFormationSlot[2]}}
 			end--if
 			if wasHitWithElement(54, 2)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(254, 9, 9)	-- options: nothing, 🔴Fire 3, 🔴Fire 3
 			end--if
 			if wasHitWithElement(54, 1)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(254, 10, 10)	-- options: nothing, 🔴Ice 3, 🔴Ice 3
 			end--if
 			if wasHitWithElement(54, 16)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(254, 11, 11)	-- options: nothing, 🔴Bolt 3, 🔴Bolt 3
 			end--if
 			if wasHitWithElement(54, 32)
 			then
-				changeAttackTarget(67)
+				setTargets("all characters")
 				pickAttack(254, 8, 8)	-- options: nothing, 🔴Bio, 🔴Bio
 			end--if
 			if wasHitWithElement(54, 4)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(254, 22, 22)	-- options: nothing, 🔴W Wind, 🔴W Wind
 			end--if
 			if wasHitWithElement(54, 8)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(254, 14, 14)	-- options: nothing, 🔴Pearl, 🔴Pearl
 			end--if
 			if wasHitWithElement(54, 128)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(254, 21, 21)	-- options: nothing, 🔴Quake, 🔴Quake
 			end--if
 			if wasHitWithElement(54, 64)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(254, 141, 141)	-- options: nothing, CleanSweep, CleanSweep
 			end--if
 			doAttack(238)	-- Battle
@@ -6420,7 +6536,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -6437,18 +6553,18 @@ monsterScripts = {
 			then
 				battleFlagSet(108)
 				battleFlagClear(109)
-				setVis{visible=false, allowTargeting=true, target=0, anim=0}
-				setVis{visible=true, restoreHP=true, target=1, anim=0}
+				setVis{visible=false, allowTargeting=true, anim=0, targets={enemyFormationSlot[0]}}
+				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[1]}}
 				doBattleEvent(15)
 				doAttack(15)	-- 🔴Flare
-				setVis{visible=false, allowTargeting=false, target=0, anim=0}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[0]}}
 			end--if
 		end,
 	},
 	[315] = {	--  0x0fb403-0x0fb40e B.Day Suit
 		act=|:|do
 			dialog("Wh…whew!!F")	-- 8
-			changeAttackTarget(self)
+			setTargets(self)
 			pickAttack(194, 194, 194)	-- options: Escape, Escape, Escape
 		end,
 	},
@@ -6460,22 +6576,22 @@ monsterScripts = {
 				doAttack(219)	-- Discard
 			end--if
 			if not battleFlagGet(295)
-			and targetHasStatus{target=72, status=18}
+			and 0 ~= targetStatus(characterFormationSlot[0]) & (1 << 0x0212)
 			then
 				doAttack(200)	-- Seize
 			end--if
 			if not battleFlagGet(295)
-			and targetHasStatus{target=73, status=18}
+			and 0 ~= targetStatus(characterFormationSlot[1]) & (1 << 0x0212)
 			then
 				doAttack(200)	-- Seize
 			end--if
 			if not battleFlagGet(295)
-			and targetHasStatus{target=74, status=18}
+			and 0 ~= targetStatus(characterFormationSlot[2]) & (1 << 0x0212)
 			then
 				doAttack(200)	-- Seize
 			end--if
 			if not battleFlagGet(295)
-			and targetHasStatus{target=75, status=18}
+			and 0 ~= targetStatus(characterFormationSlot[3]) & (1 << 0x0212)
 			then
 				doAttack(200)	-- Seize
 			end--if
@@ -6515,22 +6631,22 @@ monsterScripts = {
 				doAttack(219)	-- Discard
 			end--if
 			if not battleFlagGet(295)
-			and targetHasStatus{target=72, status=18}
+			and 0 ~= targetStatus(characterFormationSlot[0]) & (1 << 0x0212)
 			then
 				doAttack(200)	-- Seize
 			end--if
 			if not battleFlagGet(295)
-			and targetHasStatus{target=73, status=18}
+			and 0 ~= targetStatus(characterFormationSlot[1]) & (1 << 0x0212)
 			then
 				doAttack(200)	-- Seize
 			end--if
 			if not battleFlagGet(295)
-			and targetHasStatus{target=74, status=18}
+			and 0 ~= targetStatus(characterFormationSlot[2]) & (1 << 0x0212)
 			then
 				doAttack(200)	-- Seize
 			end--if
 			if not battleFlagGet(295)
-			and targetHasStatus{target=75, status=18}
+			and 0 ~= targetStatus(characterFormationSlot[3]) & (1 << 0x0212)
 			then
 				doAttack(200)	-- Seize
 			end--if
@@ -6570,22 +6686,22 @@ monsterScripts = {
 				doAttack(219)	-- Discard
 			end--if
 			if not battleFlagGet(295)
-			and targetHasStatus{target=72, status=18}
+			and 0 ~= targetStatus(characterFormationSlot[0]) & (1 << 0x0212)
 			then
 				doAttack(200)	-- Seize
 			end--if
 			if not battleFlagGet(295)
-			and targetHasStatus{target=73, status=18}
+			and 0 ~= targetStatus(characterFormationSlot[1]) & (1 << 0x0212)
 			then
 				doAttack(200)	-- Seize
 			end--if
 			if not battleFlagGet(295)
-			and targetHasStatus{target=74, status=18}
+			and 0 ~= targetStatus(characterFormationSlot[2]) & (1 << 0x0212)
 			then
 				doAttack(200)	-- Seize
 			end--if
 			if not battleFlagGet(295)
-			and targetHasStatus{target=75, status=18}
+			and 0 ~= targetStatus(characterFormationSlot[3]) & (1 << 0x0212)
 			then
 				doAttack(200)	-- Seize
 			end--if
@@ -6619,12 +6735,12 @@ monsterScripts = {
 	},
 	[319] = {	--  0x0fb555-0x0fb57c RightBlade
 		act=|:|do
-			if isDead(7)
+			if isDead(enemyFormationSlot[3])
 			and monsterTimer(self) > 30
 			then
-				setVis{visible=true, restoreHP=true, target=7, anim=8}
+				setVis{visible=true, restoreHP=true, anim=8, targets={enemyFormationSlot[3]}}
 			end--if
-			if isAlive(7)
+			if isAlive(enemyFormationSlot[3])
 			then
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
@@ -6632,20 +6748,20 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=true, restoreHP=true, target=7, anim=0}
-				setVis{visible=false, allowTargeting=true, target=7, anim=9}
+				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[3]}}
+				setVis{visible=false, allowTargeting=true, anim=9, targets={enemyFormationSlot[3]}}
 				resetMonsterTimer(self)
 			end--if
 		end,
 	},
 	[320] = {	--  0x0fb57c-0x0fb5a8 Left Blade
 		act=|:|do
-			if isDead(1)
+			if isDead(enemyFormationSlot[1])
 			and monsterTimer(self) > 60
 			then
-				setVis{visible=true, restoreHP=true, target=1, anim=8}
+				setVis{visible=true, restoreHP=true, anim=8, targets={enemyFormationSlot[1]}}
 			end--if
-			if isAlive(1)
+			if isAlive(enemyFormationSlot[1])
 			then
 				pickAttack(238, 238, 231)	-- options: Battle, Battle, Shimsham
 				passTurn()
@@ -6655,20 +6771,20 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=true, restoreHP=true, target=1, anim=0}
-				setVis{visible=false, allowTargeting=true, target=1, anim=9}
+				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[1]}}
+				setVis{visible=false, allowTargeting=true, anim=9, targets={enemyFormationSlot[1]}}
 				resetMonsterTimer(self)
 			end--if
 		end,
 	},
 	[321] = {	--  0x0fb5a8-0x0fb5cf Rough
 		act=|:|do
-			if isDead(7)
+			if isDead(enemyFormationSlot[3])
 			and monsterTimer(self) > 40
 			then
-				setVis{visible=true, restoreHP=true, target=7, anim=8}
+				setVis{visible=true, restoreHP=true, anim=8, targets={enemyFormationSlot[3]}}
 			end--if
-			if isAlive(7)
+			if isAlive(enemyFormationSlot[3])
 			then
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
@@ -6676,20 +6792,20 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=true, restoreHP=true, target=7, anim=0}
-				setVis{visible=false, allowTargeting=true, target=7, anim=9}
+				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[3]}}
+				setVis{visible=false, allowTargeting=true, anim=9, targets={enemyFormationSlot[3]}}
 				resetMonsterTimer(self)
 			end--if
 		end,
 	},
 	[322] = {	--  0x0fb5cf-0x0fb5f6 Striker
 		act=|:|do
-			if isDead(1)
+			if isDead(enemyFormationSlot[1])
 			and monsterTimer(self) > 80
 			then
-				setVis{visible=true, restoreHP=true, target=1, anim=8}
+				setVis{visible=true, restoreHP=true, anim=8, targets={enemyFormationSlot[1]}}
 			end--if
-			if isAlive(1)
+			if isAlive(enemyFormationSlot[1])
 			then
 				pickAttack(238, 238, 215)	-- options: Battle, Battle, Shrapnel
 			end--if
@@ -6697,8 +6813,8 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=true, restoreHP=true, target=1, anim=0}
-				setVis{visible=false, allowTargeting=true, target=1, anim=9}
+				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[1]}}
+				setVis{visible=false, allowTargeting=true, anim=9, targets={enemyFormationSlot[1]}}
 				resetMonsterTimer(self)
 			end--if
 		end,
@@ -6714,7 +6830,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasHitByElement(1)
 			then
@@ -6722,17 +6838,17 @@ monsterScripts = {
 			end--if
 			if wasTargetedWithAction("SwdTech", "Tools")
 			then
-				changeAttackTarget(69)
+				setTargets("attacker")
 				pickAttack(254, 254, 207)	-- options: nothing, nothing, Cold Dust
 			end--if
 			if wasTargetedWithAction("Blitz", "Lore")
 			then
-				changeAttackTarget(69)
+				setTargets("attacker")
 				pickAttack(254, 254, 207)	-- options: nothing, nothing, Cold Dust
 			end--if
 			if wasTargetedWithAction("Sketch", "Rage")
 			then
-				changeAttackTarget(69)
+				setTargets("attacker")
 				pickAttack(254, 254, 207)	-- options: nothing, nothing, Cold Dust
 			end--if
 		end,
@@ -6741,10 +6857,10 @@ monsterScripts = {
 		act=|:|do
 			if self.hp < 1536
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(182, 182, 181)	-- options: Diffuser, Diffuser, Tek Laser
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(182, 182, 181)	-- options: Diffuser, Diffuser, Tek Laser
 			end--if
 			pickAttack(180, 181, 181)	-- options: Atomic Ray, Tek Laser, Tek Laser
@@ -6754,22 +6870,23 @@ monsterScripts = {
 			and numEnemiesAlive() <= 2
 			then
 				battleFlagSet(0)
-				setVis{visible=false, allowTargeting=false, target=3, anim=1}
+				setVis{visible=false, allowTargeting=false, anim=1, targets={enemyFormationSlot[2]}}
 			end--if
 		end,
 	},
-	[326] = {},	--  0x0fb660-0x0fb662 Speck
+	[326] = {	--  0x0fb660-0x0fb662 Speck
+	},
 	[327] = {	--  0x0fb662-0x0fb680 MissileBay
 		act=|:|do
 			if self.hp < 1536
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(221)	-- Missile
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(205, 221, 221)	-- options: Launcher, Missile, Missile
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(205)	-- Launcher
 			end--if
 			doAttack(221)	-- Missile
@@ -6777,7 +6894,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target=15, anim=1}
+				setVis{visible=false, allowTargeting=false, anim=1, targets={enemyFormationSlot[4]}}
 			end--if
 		end,
 	},
@@ -6787,21 +6904,21 @@ monsterScripts = {
 			then
 				resetMonsterTimer(self)
 				battleVarSet(3, 1)
-				setVis{visible=true, target=0, anim=14}
-				setVis{visible=false, allowTargeting=false, target=1, anim=14}
+				setVis{visible=true, anim=14, targets={enemyFormationSlot[0]}}
+				setVis{visible=false, allowTargeting=false, anim=14, targets={enemyFormationSlot[1]}}
 			end--if
 			if self.hp < 15360
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 190, 11)	-- options: Battle, Flash Rain, 🔴Bolt 3
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(190, 11, 190)	-- options: Flash Rain, 🔴Bolt 3, Flash Rain
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(190, 238, 11)	-- options: Flash Rain, Battle, 🔴Bolt 3
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(190, 11, 238)	-- options: Flash Rain, 🔴Bolt 3, Battle
 			end--if
 			pickAttack(238, 238, 11)	-- options: Battle, Battle, 🔴Bolt 3
@@ -6817,7 +6934,7 @@ monsterScripts = {
 			if isDead(self)
 			then
 				dialog("I…I'm…FBThis can't be……F")	-- 122
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -6828,8 +6945,8 @@ monsterScripts = {
 			then
 				battleVarSet(0, 0)
 				battleVarSet(3, 0)
-				setVis{visible=true, target=0, anim=14}
-				setVis{visible=false, allowTargeting=false, target=1, anim=14}
+				setVis{visible=true, anim=14, targets={enemyFormationSlot[0]}}
+				setVis{visible=false, allowTargeting=false, anim=14, targets={enemyFormationSlot[1]}}
 			end--if
 		end,
 	},
@@ -6845,7 +6962,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if isDead(self)
 			then
@@ -6872,7 +6989,7 @@ monsterScripts = {
 			if isDead(self)
 			then
 				dialog("Don't think you won.FBI'll be back!F")	-- 21
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(194)	-- Escape
 			end--if
 		end,
@@ -6881,10 +6998,10 @@ monsterScripts = {
 		act=|:|do
 			if self.hp < 15360
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 238, 143)	-- options: Battle, Battle, Aero
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 239, 178)	-- options: Battle, Special, Cyclonic
 			end--if
 			pickAttack(238, 101, 103)	-- options: Battle, Wind Slash, Rage
@@ -6894,7 +7011,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -6908,9 +7025,9 @@ monsterScripts = {
 			then
 				resetMonsterTimer(self)
 			end--if
-			if targetHasStatus{target=68, status=31}
+			if 0 ~= targetStatus("random character") & (1 << 0x021f)
 			then
-				changeAttackTarget(67)
+				setTargets("all characters")
 				doAttack(195)	-- 50 Gs
 			end--if
 			pickAttack(238, 21, 21)	-- options: Battle, 🔴Quake, 🔴Quake
@@ -6925,7 +7042,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -6938,7 +7055,7 @@ monsterScripts = {
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
 		counter=|:|do
-			if isDead(5)
+			if isDead(enemyFormationSlot[1], enemyFormationSlot[2])
 			then
 				makeTargetable(48)
 			end--if
@@ -6968,50 +7085,50 @@ monsterScripts = {
 				battleFlagClear(0)
 				battleVarSet(36, 0)
 				battleVarSet(3, 0)
-				changeAttackTarget(67)
+				setTargets("all characters")
 				doAttack(11)	-- 🔴Bolt 3
 			end--if
 			if battleFlagGet(0)
 			then
 				battleVarInc(3, 1)
 			end--if
-			if targetHasStatus{target=72, status=23}
-			and targetDoesntHaveStatus{target=72, status=7}
-			and targetDoesntHaveStatus{target=54, status=23}
+			if 0 ~= targetStatus(characterFormationSlot[0]) & (1 << 0x0217)
+			and 0 == targetStatus(characterFormationSlot[0]) & (1 << 0x07)
+			and 0 == targetStatus(self) & (1 << 0x17)
 			then
 				doAttack(36)	-- 🔵Rflect
 			end--if
-			if targetHasStatus{target=73, status=23}
-			and targetDoesntHaveStatus{target=73, status=7}
-			and targetDoesntHaveStatus{target=54, status=23}
+			if 0 ~= targetStatus(characterFormationSlot[1]) & (1 << 0x0217)
+			and 0 == targetStatus(characterFormationSlot[1]) & (1 << 0x07)
+			and 0 == targetStatus(self) & (1 << 0x17)
 			then
 				doAttack(36)	-- 🔵Rflect
 			end--if
-			if targetHasStatus{target=74, status=23}
-			and targetDoesntHaveStatus{target=74, status=7}
-			and targetDoesntHaveStatus{target=54, status=23}
+			if 0 ~= targetStatus(characterFormationSlot[2]) & (1 << 0x0217)
+			and 0 == targetStatus(characterFormationSlot[2]) & (1 << 0x07)
+			and 0 == targetStatus(self) & (1 << 0x17)
 			then
 				doAttack(36)	-- 🔵Rflect
 			end--if
-			if targetHasStatus{target=75, status=23}
-			and targetDoesntHaveStatus{target=75, status=7}
-			and targetDoesntHaveStatus{target=54, status=23}
+			if 0 ~= targetStatus(characterFormationSlot[3]) & (1 << 0x0217)
+			and 0 == targetStatus(characterFormationSlot[3]) & (1 << 0x07)
+			and 0 == targetStatus(self) & (1 << 0x17)
 			then
 				doAttack(36)	-- 🔵Rflect
 			end--if
-			if targetHasStatus{target=54, status=23}
+			if 0 ~= targetStatus(self) & (1 << 0x0217)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(238)	-- Battle
 				passTurn()
-				changeAttackTarget(self)
+				setTargets(self)
 				pickAttack(7, 7, 2)	-- options: 🔴Bolt 2, 🔴Bolt 2, 🔴Bolt
 				passTurn()
 				battleFlagClear(1)
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(238)	-- Battle
 				passTurn()
-				changeAttackTarget(self)
+				setTargets(self)
 				pickAttack(254, 7, 2)	-- options: nothing, 🔴Bolt 2, 🔴Bolt
 				battleFlagClear(1)
 			end--if
@@ -7025,7 +7142,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargetedWithAction("Fight")
 			and not battleFlagGet(0)
@@ -7047,22 +7164,22 @@ monsterScripts = {
 	},
 	[337] = {	--  0x0fb87a-0x0fb8a5 Skull Drgn
 		act=|:|do
-			changeAttackTarget("nothing")
+			setTargets("nothing")
 			pickAttack(238, 139, 107)	-- options: Battle, Condemned, Elf Fire
 			passTurn()
-			changeAttackTarget("nothing")
+			setTargets("nothing")
 			pickAttack(238, 139, 108)	-- options: Battle, Condemned, Specter
 			passTurn()
-			changeAttackTarget("nothing")
+			setTargets("nothing")
 			pickAttack(238, 139, 107)	-- options: Battle, Condemned, Elf Fire
 			passTurn()
-			changeAttackTarget(68)
+			setTargets("random character")
 			doAttack(214)	-- Disaster
 		end,
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target=self, anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={self}}
 			end--if
 			if wasTargeted()
 			then
@@ -7083,55 +7200,55 @@ monsterScripts = {
 				doAttack(141)	-- CleanSweep
 			end--if
 			if not battleFlagGet(289)
-			and targetHasStatus{target=72, status=19}
-			and targetDoesntHaveStatus{target=54, status=19}
-			and targetDoesntHaveStatus{target=54, status=22}
+			and 0 ~= targetStatus(characterFormationSlot[0]) & (1 << 0x0213)
+			and 0 == targetStatus(self) & (1 << 0x13)
+			and 0 == targetStatus(self) & (1 << 0x16)
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(25)	-- 🔵Slow
-				changeAttackTarget(72)
+				setTargets(characterFormationSlot[0])
 				doAttack(158)	-- Rippler
 				battleFlagSet(289)
 			end--if
 			if not battleFlagGet(289)
-			and targetHasStatus{target=73, status=19}
-			and targetDoesntHaveStatus{target=54, status=19}
-			and targetDoesntHaveStatus{target=54, status=22}
+			and 0 ~= targetStatus(characterFormationSlot[1]) & (1 << 0x0213)
+			and 0 == targetStatus(self) & (1 << 0x13)
+			and 0 == targetStatus(self) & (1 << 0x16)
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(25)	-- 🔵Slow
-				changeAttackTarget(73)
+				setTargets(characterFormationSlot[1])
 				doAttack(158)	-- Rippler
 				battleFlagSet(289)
 			end--if
 			if not battleFlagGet(289)
-			and targetHasStatus{target=74, status=19}
-			and targetDoesntHaveStatus{target=54, status=19}
-			and targetDoesntHaveStatus{target=54, status=22}
+			and 0 ~= targetStatus(characterFormationSlot[2]) & (1 << 0x0213)
+			and 0 == targetStatus(self) & (1 << 0x13)
+			and 0 == targetStatus(self) & (1 << 0x16)
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(25)	-- 🔵Slow
-				changeAttackTarget(74)
+				setTargets(characterFormationSlot[2])
 				doAttack(158)	-- Rippler
 				battleFlagSet(289)
 			end--if
 			if not battleFlagGet(289)
-			and targetHasStatus{target=75, status=19}
-			and targetDoesntHaveStatus{target=54, status=19}
-			and targetDoesntHaveStatus{target=54, status=22}
+			and 0 ~= targetStatus(characterFormationSlot[3]) & (1 << 0x0213)
+			and 0 == targetStatus(self) & (1 << 0x13)
+			and 0 == targetStatus(self) & (1 << 0x16)
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(25)	-- 🔵Slow
-				changeAttackTarget(75)
+				setTargets(characterFormationSlot[3])
 				doAttack(158)	-- Rippler
 				battleFlagSet(289)
 			end--if
 			if self.hp < 16384
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 142, 142)	-- options: Battle, Aqua Rake, Aqua Rake
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 190, 190)	-- options: Battle, Flash Rain, Flash Rain
 				battleFlagClear(289)
 			end--if
@@ -7143,7 +7260,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target=self, anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={self}}
 			end--if
 			if wasTargetedWithAction("Magic")
 			then
@@ -7163,43 +7280,43 @@ monsterScripts = {
 				pickAttack(204, 149, 198)	-- options: S. Cross, L.4 Flare, Flare Star
 			end--if
 			if not battleFlagGet(288)
-			and targetHasStatus{target=72, status=23}
+			and 0 ~= targetStatus(characterFormationSlot[0]) & (1 << 0x0217)
 			then
-				changeAttackTarget(72)
+				setTargets(characterFormationSlot[0])
 				doAttack(239)	-- Special
 				dialog("Remove “Rflect”")	-- 118
 				battleFlagSet(288)
 			end--if
 			if not battleFlagGet(288)
-			and targetHasStatus{target=73, status=23}
+			and 0 ~= targetStatus(characterFormationSlot[1]) & (1 << 0x0217)
 			then
-				changeAttackTarget(73)
+				setTargets(characterFormationSlot[1])
 				doAttack(239)	-- Special
 				dialog("Remove “Rflect”")	-- 118
 				battleFlagSet(288)
 			end--if
 			if not battleFlagGet(288)
-			and targetHasStatus{target=74, status=23}
+			and 0 ~= targetStatus(characterFormationSlot[2]) & (1 << 0x0217)
 			then
-				changeAttackTarget(74)
+				setTargets(characterFormationSlot[2])
 				doAttack(239)	-- Special
 				dialog("Remove “Rflect”")	-- 118
 				battleFlagSet(288)
 			end--if
 			if not battleFlagGet(288)
-			and targetHasStatus{target=75, status=23}
+			and 0 ~= targetStatus(characterFormationSlot[3]) & (1 << 0x0217)
 			then
-				changeAttackTarget(75)
+				setTargets(characterFormationSlot[3])
 				doAttack(239)	-- Special
 				dialog("Remove “Rflect”")	-- 118
 				battleFlagSet(288)
 			end--if
 			if self.hp < 10240
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(15, 9, 15)	-- options: 🔴Flare, 🔴Fire 3, 🔴Flare
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(15, 9, 15)	-- options: 🔴Flare, 🔴Fire 3, 🔴Flare
 				battleFlagClear(288)
 			end--if
@@ -7211,7 +7328,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target=self, anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={self}}
 				battleFlagClear(288)
 			end--if
 			if wasTargeted()
@@ -7229,43 +7346,43 @@ monsterScripts = {
 			and battleTimer() < 60
 			and numEnemiesAlive() <= 0
 			then
-				setVis{visible=false, target=self}
-				setVis{visible=true, restoreHP=true, target=31, anim=4}
+				hideMonster(self)
+				setVis{visible=true, restoreHP=true, anim=4, targets={enemyFormationSlot[5]}}
 			end--if
 			if numEnemiesAlive() <= 0
 			and isDead(self)
 			and battlePlaceAvailable(0)
 			then
-				setVis{visible=false, target=self}
-				setVis{visible=true, restoreHP=true, target=21, anim=4}
+				hideMonster(self)
+				setVis{visible=true, restoreHP=true, anim=4, targets={enemyFormationSlot[1], enemyFormationSlot[2], enemyFormationSlot[4]}}
 			end--if
 			if numEnemiesAlive() <= 0
 			and isDead(self)
 			and battlePlaceAvailable(1)
 			then
-				setVis{visible=false, target=self}
-				setVis{visible=true, restoreHP=true, target=16, anim=4}
+				hideMonster(self)
+				setVis{visible=true, restoreHP=true, anim=4, targets={enemyFormationSlot[0], enemyFormationSlot[4]}}
 			end--if
 			if numEnemiesAlive() <= 0
 			and isDead(self)
 			and battlePlaceAvailable(3)
 			then
-				setVis{visible=false, target=self}
-				setVis{visible=true, restoreHP=true, target=25, anim=4}
+				hideMonster(self)
+				setVis{visible=true, restoreHP=true, anim=4, targets={enemyFormationSlot[1], enemyFormationSlot[3], enemyFormationSlot[4]}}
 			end--if
 			if numEnemiesAlive() <= 0
 			and isDead(self)
 			and battlePlaceAvailable(7)
 			then
-				setVis{visible=false, target=self}
-				setVis{visible=true, restoreHP=true, target=4, anim=4}
+				hideMonster(self)
+				setVis{visible=true, restoreHP=true, anim=4, targets={enemyFormationSlot[0], enemyFormationSlot[2]}}
 			end--if
 			if numEnemiesAlive() <= 0
 			and isDead(self)
 			and battlePlaceAvailable(15)
 			then
-				setVis{visible=false, target=self}
-				setVis{visible=true, restoreHP=true, target=13, anim=4}
+				hideMonster(self)
+				setVis{visible=true, restoreHP=true, anim=4, targets={enemyFormationSlot[1], enemyFormationSlot[2], enemyFormationSlot[3]}}
 			end--if
 		end,
 	},
@@ -7279,7 +7396,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 		end,
 	},
@@ -7294,7 +7411,7 @@ monsterScripts = {
 		counter=|:|do
 			if wasTargeted()
 			then
-				changeAttackTarget(69)
+				setTargets("attacker")
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			end--if
 		end,
@@ -7303,7 +7420,7 @@ monsterScripts = {
 		act=|:|do
 			if self.hp < 10112
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
@@ -7319,9 +7436,9 @@ monsterScripts = {
 		act=|:|do
 			if self.hp < 10240
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			end--if
 			doAttack(238)	-- Battle
@@ -7333,7 +7450,7 @@ monsterScripts = {
 		counter=|:|do
 			if numEnemiesAlive() <= 0
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(254, 227, 227)	-- options: nothing, Shock Wave, Shock Wave
 				pickAttack(227, 254, 227)	-- options: Shock Wave, nothing, Shock Wave
 				pickAttack(227, 227, 254)	-- options: Shock Wave, Shock Wave, nothing
@@ -7344,18 +7461,18 @@ monsterScripts = {
 		act=|:|do
 			if self.hp < 10240
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(239, 239, 226)	-- options: Special, Special, Dread
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(239, 239, 226)	-- options: Special, Special, Dread
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(239, 239, 226)	-- options: Special, Special, Dread
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(239, 239, 226)	-- options: Special, Special, Dread
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(226, 188, 201)	-- options: Dread, Magnitude8, R.Polarity
 			end--if
 			pickAttack(201, 254, 254)	-- options: R.Polarity, nothing, nothing
@@ -7366,17 +7483,17 @@ monsterScripts = {
 			passTurn()
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			passTurn()
-			changeAttackTarget(57)
+			setTargets("random other enemy")
 			pickAttack(28, 28, 31)	-- options: 🔵Safe, 🔵Safe, 🔵Haste
 			passTurn()
-			changeAttackTarget("nothing")
+			setTargets("nothing")
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
 		counter=|:|do
 			if numEnemiesAlive() <= 0
 			and isDead(self)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(21)	-- 🔴Quake
 			end--if
 		end,
@@ -7385,7 +7502,7 @@ monsterScripts = {
 		act=|:|do
 			if self.hp < 11520
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(204, 197, 198)	-- options: S. Cross, N. Cross, Flare Star
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			end--if
@@ -7402,13 +7519,13 @@ monsterScripts = {
 		act=|:|do
 			if self.hp < 11520
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(182, 212, 181)	-- options: Diffuser, Grav Bomb, Tek Laser
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(182, 221, 187)	-- options: Diffuser, Missile, Absolute 0
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(175, 212, 187)	-- options: Delta Hit, Grav Bomb, Absolute 0
 			end--if
 			pickAttack(182, 212, 181)	-- options: Diffuser, Grav Bomb, Tek Laser
@@ -7422,33 +7539,33 @@ monsterScripts = {
 		act=|:|do
 			if self.hp < 20096
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(11, 11, 27)	-- options: 🔴Bolt 3, 🔴Bolt 3, 🔵Mute
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(14, 15, 26)	-- options: 🔴Pearl, 🔴Flare, 🔵Rasp
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(9, 6, 11)	-- options: 🔴Fire 3, 🔴Ice 2, 🔴Bolt 3
 			end--if
 			if self.hp < 30720
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(36, 32, 53)	-- options: 🔵Rflect, 🔵Stop, ⚪Life 3
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(10, 11, 29)	-- options: 🔴Ice 3, 🔴Bolt 3, 🔵Sleep
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(14, 15, 40)	-- options: 🔴Pearl, 🔴Flare, 🔵Slow 2
 			end--if
-			changeAttackTarget("nothing")
+			setTargets("nothing")
 			pickAttack(39, 31, 35)	-- options: 🔵Haste2, 🔵Haste, 🔵Imp
 			passTurn()
 			pickAttack(9, 9, 30)	-- options: 🔴Fire 3, 🔴Fire 3, 🔵Muddle
 			passTurn()
 			pickAttack(3, 4, 8)	-- options: 🔴Poison, 🔴Drain, 🔴Bio
-			changeAttackTarget(68)
+			setTargets("random character")
 			pickAttack(44, 254, 254)	-- options: 🔵Dispel, nothing, nothing
 			pickAttack(44, 254, 254)	-- options: 🔵Dispel, nothing, nothing
 		end,
@@ -7456,16 +7573,16 @@ monsterScripts = {
 			if self.hp < 5120
 			and wasTargeted()
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(17, 254, 254)	-- options: 🔴Quartr, nothing, nothing
-				changeAttackTarget(68)
+				setTargets("random character")
 				pickAttack(44, 44, 254)	-- options: 🔵Dispel, 🔵Dispel, nothing
 				pickAttack(44, 44, 254)	-- options: 🔵Dispel, 🔵Dispel, nothing
 			end--if
 			if self.hp < 10240
 			and wasTargeted()
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(17, 254, 254)	-- options: 🔴Quartr, nothing, nothing
 			end--if
 		end,
@@ -7477,7 +7594,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(239)	-- Special
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
@@ -7495,7 +7612,7 @@ monsterScripts = {
 		act=|:|do
 			if numEnemiesAlive() <= 1
 			then
-				changeAttackTarget(61)
+				setTargets("all dead enemies")
 				doAttack(49)	-- ⚪Life 2
 			end--if
 			pickAttack(147, 147, 254)	-- options: Pearl Wind, Pearl Wind, nothing
@@ -7513,7 +7630,7 @@ monsterScripts = {
 		act=|:|do
 			if self.hp < 10240
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(223)	-- Meteo
 			end--if
 			pickAttack(22, 23, 254)	-- options: 🔴W Wind, 🔴Merton, nothing
@@ -7523,14 +7640,14 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(239)	-- Special
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			end--if
 			if self.hp < 10240
 			and wasTargeted()
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(223, 210, 254)	-- options: Meteo, Train, nothing
 			end--if
 		end,
@@ -7600,16 +7717,16 @@ monsterScripts = {
 	},
 	[359] = {	--  0x0fbcd1-0x0fbd36 SoulSaver
 		act=|:|do
-			if isAlive(0)
-			and targetDoesntHaveStatus{target=54, status=23}
+			if isAlive(enemyFormationSlot[0])
+			and 0 == targetStatus(self) & (1 << 0x17)
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(36)	-- 🔵Rflect
 			end--if
 			if not battleFlagGet(288)
 			and self.mp < 16
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(239)	-- Special
 				battleFlagSet(288)
 			end--if
@@ -7622,21 +7739,21 @@ monsterScripts = {
 				pickAttack(9, 10, 254)	-- options: 🔴Fire 3, 🔴Ice 3, nothing
 				battleFlagClear(288)
 			end--if
-			changeAttackTarget(48)
+			setTargets(enemyFormationSlot[0])
 			pickAttack(45, 254, 254)	-- options: ⚪Cure, nothing, nothing
 		end,
 		counter=|:|do
 			if battlePlaceAvailable(7)
-			and isDead(7)
+			and isDead(enemyFormationSlot[3])
 			then
-				setVis{visible=false, allowTargeting=true, target=7, anim=8}
-				setVis{visible=true, restoreHP=true, target=7, anim=9}
+				setVis{visible=false, allowTargeting=true, anim=8, targets={enemyFormationSlot[3]}}
+				setVis{visible=true, restoreHP=true, anim=9, targets={enemyFormationSlot[3]}}
 			end--if
 			if battlePlaceAvailable(15)
-			and isDead(15)
+			and isDead(enemyFormationSlot[4])
 			then
-				setVis{visible=false, allowTargeting=true, target=15, anim=8}
-				setVis{visible=true, restoreHP=true, target=15, anim=9}
+				setVis{visible=false, allowTargeting=true, anim=8, targets={enemyFormationSlot[4]}}
+				setVis{visible=true, restoreHP=true, anim=9, targets={enemyFormationSlot[4]}}
 			end--if
 			if wasTargeted()
 			then
@@ -7689,7 +7806,7 @@ monsterScripts = {
 			and self.hp < 12800
 			then
 				dialog("Ultros:FBI lose AGAIN!FBWell, today I've brought a pal!FBMr. Chupon! Come on down!F")	-- 83
-				setVis{visible=true, restoreHP=true, target=0, anim=3}
+				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[0]}}
 				dialog("Chupon:FBFungahhh!F")	-- 87
 				battleFlagSet(289)
 			end--if
@@ -7697,9 +7814,9 @@ monsterScripts = {
 	},
 	[361] = {	--  0x0fbdb5-0x0fbdd8 Naughty
 		act=|:|do
-			if targetHasStatus{target=54, status=5}
+			if 0 ~= targetStatus(self) & (1 << 0x025)
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(35)	-- 🔵Imp
 				doAttack(194)	-- Escape
 			end--if
@@ -7712,7 +7829,7 @@ monsterScripts = {
 		counter=|:|do
 			if wasTargetedWithAction("Magic")
 			then
-				changeAttackTarget(69)
+				setTargets("attacker")
 				pickAttack(254, 254, 172)	-- options: nothing, nothing, Mute
 			end--if
 		end,
@@ -7733,7 +7850,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 		end,
 	},
@@ -7748,12 +7865,12 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			and self.hp < 20480
 			then
-				changeAttackTarget(self)
+				setTargets(self)
 				doAttack(194)	-- Escape
 			end--if
 		end,
@@ -7769,16 +7886,16 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				changeAttackTarget(68)
+				setTargets("random character")
 				doAttack(234)	-- BabaBreath
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			and self.hp < 15360
 			then
-				changeAttackTarget(68)
+				setTargets("random character")
 				doAttack(234)	-- BabaBreath
-				changeAttackTarget(68)
+				setTargets("random character")
 				doAttack(234)	-- BabaBreath
 				endBattle()
 			end--if
@@ -7795,7 +7912,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			then
@@ -7891,7 +8008,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=true, target=1, anim=11}
+				setVis{visible=false, allowTargeting=true, anim=11, targets={enemyFormationSlot[1]}}
 				doBattleEvent(23)
 				doAttack(23)	-- 🔴Merton
 				endBattle()
@@ -7903,7 +8020,7 @@ monsterScripts = {
 			if battleVarGet(0) >= 3
 			then
 				battleVarSet(0, 0)
-				changeAttackTarget(self)
+				setTargets(self)
 				useItem("Tonic", "Potion")
 			end--if
 			pickAttack(3, 5, 155)	-- options: 🔴Poison, 🔴Fire 2, Dischord
@@ -7934,11 +8051,11 @@ monsterScripts = {
 			then
 				battleFlagSet(109)
 				battleFlagClear(108)
-				setVis{visible=false, allowTargeting=true, target=3, anim=0}
-				setVis{visible=true, restoreHP=true, target=7, anim=0}
+				setVis{visible=false, allowTargeting=true, anim=0, targets={enemyFormationSlot[2]}}
+				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[3]}}
 				doBattleEvent(14)
 				doAttack(14)	-- 🔴Pearl
-				setVis{visible=false, allowTargeting=false, target=3, anim=0}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[2]}}
 			end--if
 		end,
 	},
@@ -7960,10 +8077,11 @@ monsterScripts = {
 			doAttack(238)	-- Battle
 		end,
 	},
-	[377] = {},	--  0x0fbf63-0x0fbf65 Soldier
+	[377] = {	--  0x0fbf63-0x0fbf65 Soldier
+	},
 	[378] = {	--  0x0fbf65-0x0fbf71
 		act=|:|do
-			changeAttackTarget(43)
+			setTargets(43)
 			doAttack(0)	-- 🔴Fire
 			doAttack(5)	-- 🔴Fire 2
 			doAttack(9)	-- 🔴Fire 3
@@ -7979,7 +8097,7 @@ monsterScripts = {
 			then
 				doBattleEvent(19)
 				doAttack(19)	-- 🔴Meteor
-				setVis{visible=false, allowTargeting=false, target=0, anim=0}
+				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[0]}}
 			end--if
 			if battleIndex[33051]
 			then
@@ -8030,22 +8148,22 @@ monsterScripts = {
 				pickAttack(254, 254, 254)	-- options: nothing, nothing, nothing
 				passTurn()
 				anim(11, 1, 0)
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				doAttack(20)	-- 🔴Ultima
 				battleFlagClear(288)
 			end--if
 			if self.hp < 32640
 			then
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(9, 141, 21)	-- options: 🔴Fire 3, CleanSweep, 🔴Quake
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(9, 19, 198)	-- options: 🔴Fire 3, 🔴Meteor, Flare Star
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(19, 21, 141)	-- options: 🔴Meteor, 🔴Quake, CleanSweep
 				passTurn()
-				changeAttackTarget("nothing")
+				setTargets("nothing")
 				pickAttack(9, 9, 198)	-- options: 🔴Fire 3, 🔴Fire 3, Flare Star
 			end--if
 			if not battleFlagGet(291)
@@ -8065,7 +8183,7 @@ monsterScripts = {
 		counter=|:|do
 			if isDead(self)
 			then
-				setVis{visible=false, allowTargeting=false, target="all enemies", anim=12}
+				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
 			and not battleFlagGet(288)
@@ -8089,7 +8207,6 @@ monsterScripts = {
 		act=|:|do
 			doAttack(238)	-- Battle
 		end,
--- !!! battle script at 0fc046 only has 9 returns, expected 2
 	},
 }
 

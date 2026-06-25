@@ -40,13 +40,9 @@ local currentStage
 ----------------------------------------------------------------
 -- here's where functions that the generated code calls to intermediate with my F.C."ROM"s stuff.
 
--- holds game-state flags
-gameState = {}
-
--- in the game i wrote, there was no master ent list per client, just clients -> armies -> ents
--- so I'll store the master list here separately
--- 1-based because lua
-characters = table()	-- global for console
+local gameState = require 'ff6.gamestate'.gameState
+local battleFlagGet = require 'ff6.gamestate'.battleFlagGet
+local characters = require 'ff6.gamestate'.characters
 
 -- tracking NPC state separate of NPCs between-maps, because I'm betting FF6 doesn't clear NPC state on map change...
 local npcState = range(32):mapi(|| {})
@@ -229,11 +225,6 @@ local mapFlagGet = |flagIndex|do
 	else
 		return gameState['mapFlags'..flagIndex]
 	end
-end
-
--- TODO connect with monster-battle-script
-local battleFlagGet = |flagIndex|do
-	if flagIndex == 64 then return true end	-- something about losing
 end
 
 -- call a callback associated with a character-index
