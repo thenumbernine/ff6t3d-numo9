@@ -1227,7 +1227,7 @@ trace('spell cost',cost)
 
 			-- if theres an animation for the spell to play ...
 			-- TODO specify per-unit animations vs per-spell animations, or both
-			local animIndex = table.find(spells, spell)
+			local animIndex = table.findi(spells, spell)
 			if animIndex then
 				animIndex -= 1
 				local animset = battleAnimSets[animIndex]
