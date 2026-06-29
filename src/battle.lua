@@ -501,7 +501,13 @@ Battle.runAITurn = |:|do
 	local ent = self!.currentEnt
 
 	-- so tempted to do my debug.setmetatables on the Lua primitive types...
-	ent.battleAIThread ??= coroutine.create(ent.battleAIAct or self.aiBehavior_default, self, ent)
+	if not ent.battleAIThread then
+		if ent.battleAIAct then
+			ent.battleAIThread = coroutine.create(ent.battleAIAct, ent)
+		else
+			ent.battleAIThread = coroutine.create(self.aiBehavior_default, self, ent)
+		end
+	end
 
 	assert(ent.battleAIThread)
 	--assert.eq(coroutine.status(ent.battleAIThread), 'suspended')	-- but it'll be 'normal' if it is blocked because it resumed another coroutine that itself is suspended, is that right?
@@ -1128,13 +1134,19 @@ Battle.attackTile = |:,attacker, tile|do
 			--  do it post-skill, and do all counters there ...
 			--  ... looks like attackTile() is called in a few places...
 			-- and if we gotta do this there then I might as well do all the monsterScripts state setup here too instead of in src/monsterstats.lua
-			local monsterScripts = require 'ff6.monster-battle-script'
-			monsterScripts.hitEnts = hitEnts
+			self:handleCounterAttack(ent, attacker, attacker.standPos, hitEnts)
 			--]]
-
-			ent:battleAICounter(battle, attacker, tile)
 		end
 	end
+end
+
+Battle.handleCounterAttack=|:,targetEnt, attacker, tile, hitEnts|do
+	if not targetEnt.battleAICounter then return end
+	local monsterScripts = require 'ff6.monster-battle-script'
+	monsterScripts.battle = self
+	monsterScripts.currentEnt = targetEnt
+	monsterScripts.hitEnts = hitEnts
+	targetEnt:battleAICounter()
 end
 
 Battle.clientiter = |:| do
@@ -1201,12 +1213,12 @@ trace('spell cost',cost)
 				vert = spell.area[2],
 			}
 
-			local hitUnits = self:unitsOnTiles(tiles)
-			for i=#hitUnits,1,-1 do
-				local hitUnit = hitUnits[i]
+			local hitEnts = self:unitsOnTiles(tiles)
+			for i=#hitEnts,1,-1 do
+				local hitEnt = hitEnts[i]
 				-- TODO HERE filter out live/dead units too
-				if spell.alliesOnly and hitUnit.army ~= caster.army then hitUnits:remove(i) end
-				if spell.enemiesOnly and hitUnit.army == caster.army then hitUnits:remove(i) end
+				if spell.alliesOnly and hitEnt.army ~= caster.army then hitEnts:remove(i) end
+				if spell.enemiesOnly and hitEnt.army == caster.army then hitEnts:remove(i) end
 			end
 
 			-- if theres an animation for the spell to play ...
@@ -1222,12 +1234,12 @@ trace('spell cost',cost)
 					for client in self:clientiter() do
 						local view = client.view
 						if view then
-							for _,hitUnit in ipairs(hitUnits) do
+							for _,hitEnt in ipairs(hitEnts) do
 								-- do spell animation
 								-- TODO how to get spell battle animation
 								-- TODO link spells to their anim data beforehand?
 								-- TODO extract anim data to tables beforehand?
-								local x,y,z = hitUnit.pos:unpack()
+								local x,y,z = hitEnt.pos:unpack()
 								clientDrawThreads:insert(client:fork(||do
 --trace('client fork spell anim begin')
 									for effectNo=0,2 do
@@ -1270,13 +1282,18 @@ trace('spell cost',cost)
 								end))
 								-- wait half a second or so between animations per unit
 								sleep(.5)
+								-- TODO TODO TODO this is single-player-only, it'll break for >1 player!
+								-- YOU NEED to rearrange the if-blocks and threads...
 								calc:castSpell(
-									hitUnit,	-- target
+									hitEnt,	-- target
 									caster,		-- caster
 									spell,		-- spell
 									false,		-- inmenu
 									false		-- multiple targets <-> half damage ... should I even do this ever?
 								)
+							
+								-- same as attackTile for physical attacks...
+								self:handleCounterAttack(hitEnt, caster, caster.standPos, hitEnts)
 							end
 						end
 					end

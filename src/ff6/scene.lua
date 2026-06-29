@@ -1084,10 +1084,15 @@ local battle = |args|do
 		n.solid = false
 	end
 
-	local battle = Stage.battleAgainstFormation(client, formationIndex)
+	local battle, monsterArmy = Stage.battleAgainstFormation(client, formationIndex)
 
 	-- wait for battle to finish
 	join(battle.updateThread)
+
+	-- remove monsters
+	for _,ent in ipairs(monsterArmy.ents) do
+		ent:delete()
+	end
 
 	--[[ here or in battle.lua?
 	if we lost then

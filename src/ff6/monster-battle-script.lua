@@ -105,11 +105,7 @@ local setTargets=|...|do
 	nextAttackTargets = table.pack(...)
 end
 
--- TODO hwo to do this along with the battleAIAct() callback....
--- cuz thsi will need a separate thread
--- but all monster behavior should be done on its own thread...
--- or all unit behavior at all?
--- or all player behavior?
+-- never called by counterattack
 local passTurn=|...|do
 	-- wait until not act is clear...
 	while ent.acted do
@@ -120,6 +116,7 @@ local passTurn=|...|do
 end
 
 -- TODO I guess the callbacks run always for all monsters, and not just for the targeted ones...
+-- I could just return true always...
 local wasTargeted=|...|
 	monsterScripts.hitEnts:find(monsterScripts.currentEnt)
 
@@ -308,6 +305,13 @@ local setVis=|args|do
 	for _,targetEnt in getTargetIter(args!.targets) do
 		-- remove all from battle?
 		-- instant win?
+		-- TODO allowTargeting?
+		-- what's an example of allowTargeting=true?
+		-- Flan, for doing its 1..2..3..4 progression...
+		-- SrBehemoth when it dies
+		-- Chadarnook
+		-- Larry (Moe Curly)
+		-- often paired with a setVis true & restoreHP
 		if visible then
 			targetEnt:removeAttribute'RemovedFromBattle'
 		else

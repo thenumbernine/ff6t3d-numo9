@@ -370,13 +370,7 @@ local monsterStats = range(0,numMonsters-1):mapi(|monsterIndex| do
 	e.spriteHeight = sheetInfo.size[2]
 
 	e.battleAIAct = monsterScripts[monsterIndex]?.act
-	e.battleAICounter = |self, battle, attacker, tile|do
-		monsterScripts.currentEnt = self
-		monsterScripts.battle = battle
-		monsterScripts.attacker = attacker
-		monsterScripts.tile = tile
-		monsterScripts[monsterIndex]?.counter(self)
-	end
+	e.battleAICounter = monsterScripts[monsterIndex]?.counter
 
 	return e
 end):setmetatable(nil)

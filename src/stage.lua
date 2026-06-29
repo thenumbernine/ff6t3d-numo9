@@ -959,7 +959,7 @@ Stage.placeMonstersAndFightClient = |args|do
 	if #monsterArmy.ents == 0 then return false end
 
 	-- [[ force only our new monters into our battle
-	return Battle{
+	local battle = Battle{
 		stage = stage,
 		bbox = battleBox,
 		armies = {
@@ -971,6 +971,7 @@ Stage.placeMonstersAndFightClient = |args|do
 		expGiven = args.expGiven,
 		jpGiven = args.jpGiven,
 	}
+	return battle, monsterArmy
 	--]]
 	--[[ rope in other players nearby
 	leader:checkForBattleByProximity(5)
