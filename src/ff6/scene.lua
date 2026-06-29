@@ -46,6 +46,7 @@ local setMap = gameState!.setMap
 local scriptStopUserControl = gameState!.scriptStopUserControl
 local scriptStartUserControl = gameState!.scriptStartUserControl
 
+-- there's 768 map flags, 1024 npc flags, total 1792 bits = 224 bytes
 local mapFlagIndex = {
 	intro_locke = 3,
 	intro_edgar = 4,
@@ -196,7 +197,14 @@ local mapFlagSet = |flagIndex, value|do
 	elseif flagIndex == mapFlagIndex.partyDirLeft then
 		gameState.client.army.leader.dirIndex = 2
 	else
-		gameState['mapFlags'..flagIndex] = value
+		local k = 'mapFlagBytes'..(flagIndex>>3)
+		local mask = 1<<(flagIndex&7)
+		gameState[k] ??= 0
+		if value then
+			gameState[k] |= mask
+		else
+			gameState[k] &= ~mask
+		end
 	end
 end
 
@@ -212,7 +220,7 @@ local mapFlagGet = |flagIndex|do
 	elseif flagIndex == anyButtonPressed then
 		return btnp'a' or btnp'b' or btnp'x' or btnp'y'
 	else
-		return gameState['mapFlags'..flagIndex]
+		return 0 ~= 1 & ((gameState['mapFlagBytes'..(flagIndex>>3)] ?? 0) >> (flagIndex&7))
 	end
 end
 
@@ -946,7 +954,7 @@ local callForDialogResult = |...|do
 end
 
 -- TODO rename to 'eventBattle'
--- only 'args.eventBattleOptionsIndex' used for eventBattleOptions getting formationIndex  
+-- only 'args.eventBattleOptionsIndex' used for eventBattleOptions getting formationIndex
 -- maybe I should call this 'eventBattle' ?
 local battle = |args|do
 	scriptStartUserControl()	-- regain control for battle

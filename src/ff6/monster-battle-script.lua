@@ -35,9 +35,10 @@ local doAttack = |attackIndex|do
 	-- if a previous .acted / doAttack in this thread has already ran then block and wait until the next turn...
 	-- so that two or more attacks in a row means what to do in two successive turns ... right?
 	-- nah.  counter uses doAttack as well and we want that to run immediately.
-	while ent.acted do
-		coroutine.yield()
-	end
+	-- ... maybe it's that if you already acted then skip?
+	-- or maybe since there's multiple doAttack's on Seigfried that we just always attack?
+	-- same for counterattack.
+	-- or maybe counterattacks have to wait for CT to fill?
 
 	if not attackIndex then return end
 	if attackIndex >= 254 then return end	-- Lagomorph and empty is nothing...
@@ -63,22 +64,31 @@ local doAttack = |attackIndex|do
 	-- TODO battle:aiBehavior_moveToAndAttackTargets(getTargetIter(nextAttackTargets))
 
 	local moveAndRunCB = |tile, enemy|do
-		if spell.name == 'Battle' then
+		if attackIndex == 238 then	-- spell.name == 'Battle'
 			local skills = require 'skills'
 			battle:performSkill{
 				ent = ent,
 				skill = skills.Fight,
 				tile = tile,
 			}
-			ent.acted = true
+		elseif attackIndex == 239 then	-- spell.name == 'Special'
+			-- TODO elseif it's 239 <-> "Special" then ...
+			--  use the ent's .specialAttack (and .specialAttackName)
+			--  ff6.lua has a list of what the modifiers do
+			local skills = require 'skills'
+			battle:performSkill{
+				ent = ent,
+				skill = skills.Fight,
+				tile = tile,
+			}
 		else
 			battle:castSpell(
 				ent,
 				tile,
 				spell
 			)
-			ent.acted = true
 		end
+		ent.acted = true
 	end
 
 	-- if it's our turn then move-and-run
@@ -96,7 +106,11 @@ local doAttack = |attackIndex|do
 end
 
 local pickAttack=|...| do
-	print('pickAttack', ...)
+print('pickAttack', ...)
+	local ent = monsterScripts!.currentEnt
+	-- maybe courtesy of Lobo's multiple pickAttack's
+	-- maybe this only runs if we haven't acted?
+	if ent.acted then return end
 	doAttack(table{...}:pickRandom())
 end
 
