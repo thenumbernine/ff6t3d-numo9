@@ -482,7 +482,7 @@ stageArgs:insert{
 		-- maps[20].doors[0] = {pos={x=41, y=36}, mapIndex=28, showDestName=true, destFacingDir=0, unknown_3_6=0, dest={x=8, y=45}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(41, 27, 0),
+			pos = vec3(41, 27, 1),
 			destStage = "generated maps #28",
 			destPos = vec3(8, 18, 0),
 			turnDirIndex = 3 & (1 - 0),
@@ -494,7 +494,7 @@ stageArgs:insert{
 		-- maps[20].doors[1] = {pos={x=52, y=37}, mapIndex=30, destFacingDir=0, unknown_3_6=0, dest={x=79, y=17}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(52, 26, 0),
+			pos = vec3(52, 26, 1),
 			destStage = "generated maps #30",
 			destPos = vec3(79, 46, 0),
 			turnDirIndex = 3 & (1 - 0),
@@ -506,7 +506,7 @@ stageArgs:insert{
 		-- maps[20].doors[2] = {pos={x=32, y=30}, mapIndex=24, showDestName=true, destFacingDir=0, unknown_3_6=0, dest={x=25, y=13}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(32, 33, 0),
+			pos = vec3(32, 33, 1),
 			destStage = "generated maps #24",
 			destPos = vec3(25, 50, 0),
 			turnDirIndex = 3 & (1 - 0),
@@ -518,7 +518,7 @@ stageArgs:insert{
 		-- maps[20].doors[3] = {pos={x=29, y=25}, mapIndex=27, showDestName=true, destFacingDir=0, unknown_3_6=0, dest={x=64, y=13}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(29, 38, 0),
+			pos = vec3(29, 38, 1),
 			destStage = "generated maps #27",
 			destPos = vec3(64, 50, 0),
 			turnDirIndex = 3 & (1 - 0),
@@ -530,7 +530,7 @@ stageArgs:insert{
 		-- maps[20].doors[4] = {pos={x=18, y=22}, mapIndex=30, showDestName=true, destFacingDir=0, unknown_3_6=0, dest={x=110, y=25}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(18, 41, 0),
+			pos = vec3(18, 41, 1),
 			destStage = "generated maps #30",
 			destPos = vec3(110, 38, 0),
 			turnDirIndex = 3 & (1 - 0),
@@ -542,7 +542,7 @@ stageArgs:insert{
 		-- maps[20].doors[5] = {pos={x=32, y=16}, mapIndex=30, destFacingDir=0, unknown_3_6=0, dest={x=80, y=35}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(32, 47, 0),
+			pos = vec3(32, 47, 1),
 			destStage = "generated maps #30",
 			destPos = vec3(80, 28, 0),
 			turnDirIndex = 3 & (1 - 0),
@@ -554,7 +554,7 @@ stageArgs:insert{
 		-- maps[20].doors[6] = {pos={x=41, y=22}, mapIndex=26, showDestName=true, destFacingDir=0, unknown_3_6=0, dest={x=44, y=13}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(41, 41, 0),
+			pos = vec3(41, 41, 1),
 			destStage = "generated maps #26",
 			destPos = vec3(44, 50, 0),
 			turnDirIndex = 3 & (1 - 0),
@@ -566,7 +566,7 @@ stageArgs:insert{
 		-- maps[20].doors[7] = {pos={x=43, y=11}, mapIndex=25, showDestName=true, destFacingDir=0, unknown_3_6=0, dest={x=6, y=14}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(43, 52, 0),
+			pos = vec3(43, 52, 1),
 			destStage = "generated maps #25",
 			destPos = vec3(6, 49, 0),
 			turnDirIndex = 3 & (1 - 0),
@@ -578,7 +578,7 @@ stageArgs:insert{
 		-- maps[20].doors[8] = {pos={x=46, y=10}, mapIndex=25, showDestName=true, destFacingDir=0, unknown_3_6=0, dest={x=11, y=11}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(46, 53, 0),
+			pos = vec3(46, 53, 1),
 			destStage = "generated maps #25",
 			destPos = vec3(11, 52, 0),
 			turnDirIndex = 3 & (1 - 0),
@@ -590,7 +590,7 @@ stageArgs:insert{
 		-- maps[20].doors[9] = {pos={x=49, y=12}, mapIndex=30, destFacingDir=0, unknown_3_6=0, dest={x=55, y=34}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(49, 51, 0),
+			pos = vec3(49, 51, 1),
 			destStage = "generated maps #30",
 			destPos = vec3(55, 29, 0),
 			turnDirIndex = 3 & (1 - 0),
@@ -602,7 +602,7 @@ stageArgs:insert{
 		-- maps[20].doors[10] = {pos={x=53, y=9}, mapIndex=30, destFacingDir=2, unknown_3_6=0, dest={x=67, y=28}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(53, 54, 0),
+			pos = vec3(53, 54, 1),
 			destStage = "generated maps #30",
 			destPos = vec3(67, 35, 0),
 			turnDirIndex = 3 & (1 - 2),
@@ -614,7 +614,7 @@ stageArgs:insert{
 		-- maps[20].doors[11] = {pos={x=15, y=56}, mapIndex=41, destFacingDir=0, unknown_3_6=0, dest={x=7, y=33}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(15, 7, 0),
+			pos = vec3(15, 7, 1),
 			destStage = "generated maps #41",
 			destPos = vec3(7, 30, 0),
 			turnDirIndex = 3 & (1 - 0),
@@ -626,7 +626,7 @@ stageArgs:insert{
 		-- maps[20].doors[12] = {pos={x=22, y=44}, mapIndex=41, destFacingDir=3, unknown_3_6=0, dest={x=20, y=9}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(22, 19, 0),
+			pos = vec3(22, 19, 1),
 			destStage = "generated maps #41",
 			destPos = vec3(20, 54, 0),
 			turnDirIndex = 3 & (1 - 3),
@@ -638,7 +638,7 @@ stageArgs:insert{
 		-- maps[20].doors[13] = {pos={x=10, y=36}, mapIndex=48, destFacingDir=0, unknown_3_6=0, dest={x=87, y=31}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(10, 27, 0),
+			pos = vec3(10, 27, 1),
 			destStage = "generated maps #48",
 			destPos = vec3(87, 32, 0),
 			turnDirIndex = 3 & (1 - 0),
@@ -650,7 +650,7 @@ stageArgs:insert{
 		-- maps[20].doors[14] = {pos={x=26, y=8}, mapIndex=50, destFacingDir=3, unknown_3_6=0, dest={x=78, y=58}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(26, 55, 0),
+			pos = vec3(26, 55, 1),
 			destStage = "generated maps #50",
 			destPos = vec3(78, 5, 0),
 			turnDirIndex = 3 & (1 - 3),
@@ -662,7 +662,7 @@ stageArgs:insert{
 		-- maps[20].doors[15] = {pos={x=33, y=54}, mapIndex=104, showDestName=true, destFacingDir=0, unknown_3_6=0, dest={x=108, y=52}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(33, 9, 0),
+			pos = vec3(33, 9, 1),
 			destStage = "generated maps #104",
 			destPos = vec3(108, 11, 0),
 			turnDirIndex = 3 & (1 - 0),
@@ -674,7 +674,7 @@ stageArgs:insert{
 		-- maps[20].bigdoors[0] = {pos={x=0, y=62}, length=0x2b, mapIndex=0x1ff, destFacingDir=0x2, unknown_3_6=0x0, dest={x=83, y=36}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(0, 1, 0),
+			pos = vec3(0, 1, 1),
 			size = vec3(44, 1, 1),
 			destStage = "generated maps #511",
 			destPos = vec3(83, 36, 0),
@@ -687,7 +687,7 @@ stageArgs:insert{
 		-- maps[20].bigdoors[1] = {pos={x=34, y=1}, length=0x06, mapIndex=0x015, destFacingDir=0x0, unknown_3_6=0x0, dest={x=26, y=50}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(34, 62, 0),
+			pos = vec3(34, 62, 1),
 			size = vec3(7, 1, 1),
 			destStage = "generated maps #21",
 			destPos = vec3(26, 13, 0),

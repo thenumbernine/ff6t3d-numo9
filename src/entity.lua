@@ -833,17 +833,9 @@ end
 -- TODO this is debugging...
 TouchTrigger.draw=|:,client|do
 	matpush()
-	for k=0,self.size.z-1 do
-		for j=0,self.size.y-1 do
-			for i=0,self.size.x-1 do
-				local x,y,z = self.pos:unpack()
-				mattrans(x+i, y+j, z+k)
-				drawvoxel(18, 8)
-				matpop()
-				matpush()
-			end
-		end
-	end
+	mattrans(self.pos:unpack())
+	matscale(self.size:unpack())
+	drawvoxel(18, 8)
 	matpop()
 end
 

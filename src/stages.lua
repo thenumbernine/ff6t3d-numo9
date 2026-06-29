@@ -1056,8 +1056,6 @@ require 'stageargs_tutorial_house'(stageArgs)
 		end,
 	}
 
-	local getMonsterRandomBattle = require 'monsterstats'.getMonsterRandomBattle
-
 	stageArgs:insert{
 		name = "Narshe North Caves - Intro",
 		voxelmap = "Narshe North Caves",
@@ -1218,7 +1216,7 @@ loadStage = |index|do
 		return stages[index]
 	end
 
-	args = table(args)
+	args = table.union({}, args)
 	-- take out 'onload' before passing to stage
 	local onload = args.onload
 	args.onload = nil
@@ -1226,6 +1224,31 @@ loadStage = |index|do
 
 	onload?(stage)
 	stages[index] = stage
+
+	local randomBattleIndex = args.randomBattleIndex
+	if randomBattleIndex then
+print('loadStage randomBattleIndex', randomBattleIndex) 		
+		assert.eq(stage.onClientStep, nil, "can't randomBattleIndex and onClientStep, TODO just fwd one to the other")
+		-- hmm why is this not getting called...
+		stage.onClientStep = |:, playerEnt|do
+print('stage onClientStep')			
+			local army = playerEnt!.army
+			local client = army!.client
+			-- encounter rate is based on tile properties (rarely ... but it is at least in the first Narshe & Figaro zones ...)
+			-- and on whether you have charm bangle equipped.
+			client.worldEncounterStepCounter += 192 * army:getEncounterRate()
+print('client.worldEncounterStepCounter', client.worldEncounterStepCounter)			
+			local r = math.random(0,255)
+			if r >= (client.worldEncounterStepCounter >> 8) then return end
+			client.worldEncounterStepCounter = 0
+
+print('doing random battle', randomBattleIndex)
+			local battleArgs = require 'monsterstats'.getMonsterRandomBattle(randomBattleIndex)
+			battleArgs.client = client
+			Stage.placeMonstersAndFightClient(battleArgs)
+		end
+	end
+
 	return stage
 end
 unloadStage = |index|do

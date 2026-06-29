@@ -29,10 +29,12 @@ end
 local nextAttackTargets
 
 local doAttack = |attackIndex|do
+	local battle = monsterScripts!.battle
 	local ent = monsterScripts!.currentEnt
 
 	-- if a previous .acted / doAttack in this thread has already ran then block and wait until the next turn...
 	-- so that two or more attacks in a row means what to do in two successive turns ... right?
+	-- nah.  counter uses doAttack as well and we want that to run immediately.
 	while ent.acted do
 		coroutine.yield()
 	end
@@ -46,7 +48,6 @@ local doAttack = |attackIndex|do
 		return
 	end
 
-	local battle = monsterScripts!.battle
 	--[[ TODO more ai behavior but with attacker as our target?
 	-- or nah for counter-attack we shouldn't be moving?
 	-- .attacker and .tile only exists for counter-attacks
@@ -61,7 +62,7 @@ local doAttack = |attackIndex|do
 
 	-- TODO battle:aiBehavior_moveToAndAttackTargets(getTargetIter(nextAttackTargets))
 
-	battle:aiBehavior_moveAndRun(ent, |tile, enemy|do
+	local moveAndRunCB = |tile, enemy|do
 		if spell.name == 'Battle' then
 			local skills = require 'skills'
 			battle:performSkill{
@@ -78,7 +79,20 @@ local doAttack = |attackIndex|do
 			)
 			ent.acted = true
 		end
-	end)
+	end
+
+	-- if it's our turn then move-and-run
+	-- otherwise just do a counterattack?
+	-- only counterattack if our charge timer is full/done?
+	if battle.currentEnt == ent then
+		battle:aiBehavior_moveAndRun(ent, moveAndRunCB)
+	else
+		-- counterattack?
+		-- will attacker always be there?
+		if attacker then
+			moveAndRunCB(attacker.standPos, attacker)
+		end
+	end
 end
 
 local pickAttack=|...| do
@@ -107,6 +121,7 @@ end
 
 -- never called by counterattack
 local passTurn=|...|do
+	local battle = monsterScripts!.battle
 	-- wait until not act is clear...
 	while ent.acted do
 		coroutine.yield()
@@ -122,18 +137,32 @@ local wasTargeted=|...|
 
 -- dead? or counts-towards-loss?
 -- cuz if it's a zombie it's not inactive but counts towards loss?
-local isDead=|x|do
-	if type(x) == 'number' then
-		-- TODO but this means remembering what formation index each monster army ent is
-		print'!!! TODO isDead on formation #'
-		return false
-	elseif x == "all enemies" then
-		print'!!! TODO isDead on all enemies'
-		return false
+local isDead=|ent|do
+	-- idk that isDead/isAlive ever operates on string-placeholders...
+	-- if so then maybe use getTargetIter ?
+	assert.type(ent, 'table')
+	for i=0,5 do
+		if ent == enemyFormationSlot[i] then
+			local army = monsterScripts.currentEnt.army
+			return select(2, army.ents:find(nil, |e| e.formationPlace == i))
+		end
+	end
+	for i=0,3 do
+		if ent == characterFormationSlot[i] then
+			for _,army in ipairs(battle.armies) do
+				if army.affiliation == 'good' then
+					local targetEnt = army.ents[1+j]
+					if targetEnt then
+						return targetEnt
+					end
+				end
+			end
+			return
+		end
 	end
 	local BattleEnt = require 'battleent'
-	assert.is(x, BattleEnt)
-	return x.dead
+	assert.is(ent, BattleEnt)
+	return ent.dead
 end
 
 -- TODO what about edge states like zombie, petrify, etc?
@@ -146,7 +175,6 @@ local numEnemiesAlive=|...|
 
 -- do they all use the same number codes?
 local getTargetIter=|...|do
-	local BattleEnt = require 'battleent'
 	local args = table.pack(...)
 	local battle = monsterScripts!.battle
 	local ent = monsterScripts!.currentEnt
@@ -154,6 +182,7 @@ local getTargetIter=|...|do
 
 	-- yield arg if you can
 	local yieldArg=|arg|do
+		local BattleEnt = require 'battleent'
 		if BattleEnt:isa(arg) then
 			coroutine.yield(arg)	-- namely 'self'
 			return
@@ -391,7 +420,7 @@ monsterScripts = {
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			then
 				setTargets(self)
@@ -477,7 +506,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Magic")
 			then
 				pickAttack(184, 254, 254)	-- options: Mega Volt, nothing, nothing
@@ -513,7 +542,7 @@ monsterScripts = {
 		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -619,7 +648,7 @@ monsterScripts = {
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -708,7 +737,7 @@ monsterScripts = {
 		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -740,7 +769,7 @@ monsterScripts = {
 		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			then
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
@@ -751,7 +780,7 @@ monsterScripts = {
 		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			then
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
@@ -767,7 +796,7 @@ monsterScripts = {
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -781,7 +810,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(239, 239, 181)	-- options: Special, Special, Tek Laser
 		end,
-		counter=|:|do
+		react=|:|do
 			if battleFlagGet(97)
 			and wasTargetedWithAction("Magic")
 			and not battleFlagGet(73)
@@ -831,7 +860,7 @@ monsterScripts = {
 			passTurn()
 			battleVarInc(3, 1)
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Blitz")
 			then
 				doAttack(171)	-- Megazerk
@@ -882,7 +911,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(228, 254, 254)	-- options: Blaze, nothing, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -918,7 +947,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Fight")
 			then
 				pickAttack(238, 254, 254)	-- options: Battle, nothing, nothing
@@ -956,7 +985,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 165)	-- options: Battle, Battle, Virite
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Steal", "Capture")
 			then
 				setTargets("attacker")
@@ -974,7 +1003,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Fight")
 			then
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
@@ -1030,7 +1059,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if numEnemiesAlive() <= 1
 			and wasTargetedWithAction("Steal", "Capture")
 			then
@@ -1053,7 +1082,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(238, 105, 239)	-- options: Battle, Sand Storm, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Fight")
 			then
 				pickAttack(105, 254, 254)	-- options: Sand Storm, nothing, nothing
@@ -1070,7 +1099,7 @@ monsterScripts = {
 			passTurn()
 			throwItem("🔪MithrilKnife", "🔪MithrilKnife")
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Steal", "Capture")
 			then
 				cmd(5, 5, 6)
@@ -1096,7 +1125,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setTargets("all characters")
@@ -1117,7 +1146,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if onlyOneTypeOfEnemyAlive()
 			and wasTargetedWithAction("Magic")
 			then
@@ -1152,7 +1181,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(228, 179, 254)	-- options: Blaze, Fire Ball, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -1221,7 +1250,7 @@ monsterScripts = {
 		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if numEnemiesAlive() <= 1
 			and wasTargetedWithAction("Fight")
 			then
@@ -1235,7 +1264,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -1271,7 +1300,7 @@ monsterScripts = {
 			end--if
 			pickAttack(181, 181, 239)	-- options: Tek Laser, Tek Laser, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -1287,7 +1316,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 174)	-- options: Battle, Battle, Slimer
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			and battleIndex[25627]
 			and battlePlaceAvailable(0)
@@ -1363,7 +1392,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 181)	-- options: Battle, Battle, Tek Laser
 		end,
-		counter=|:|do
+		react=|:|do
 			if battleIndex[31259]
 			and isDead(self)
 			then
@@ -1407,7 +1436,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -1445,7 +1474,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -1481,7 +1510,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(254, 254, 162)	-- options: nothing, nothing, Exploder
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -1511,7 +1540,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Fight")
 			then
 				pickAttack(203, 254, 254)	-- options: Sneeze, nothing, nothing
@@ -1539,7 +1568,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			then
 				pickAttack(189, 254, 254)	-- options: Raid, nothing, nothing
@@ -1556,7 +1585,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if numEnemiesAlive() <= 1
 			and isDead(self)
 			then
@@ -1570,7 +1599,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 235)	-- options: Battle, Battle, Lifeshaver
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -1589,7 +1618,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -1651,7 +1680,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(238, 239, 254)	-- options: Battle, Special, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Summon")
 			then
 				pickAttack(223, 223, 254)	-- options: Meteo, Meteo, nothing
@@ -1667,7 +1696,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -1686,7 +1715,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 82, 83)	-- options: Battle, Water Edge, Bolt Edge
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -1734,7 +1763,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 207)	-- options: Battle, Battle, Cold Dust
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -1752,7 +1781,7 @@ monsterScripts = {
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -1790,7 +1819,7 @@ monsterScripts = {
 			setTargets(self)
 			pickAttack(194, 194, 254)	-- options: Escape, Escape, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -1804,7 +1833,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -1818,7 +1847,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if numEnemiesAlive() <= 1
 			and wasTargeted()
 			then
@@ -1852,7 +1881,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -1870,7 +1899,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 173)	-- options: Battle, Battle, Net
 		end,
-		counter=|:|do
+		react=|:|do
 			if numEnemiesAlive() <= 1
 			and wasTargeted()
 			then
@@ -1893,7 +1922,7 @@ monsterScripts = {
 				battleFlagClear(288)
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				doAttack(223)	-- Meteo
@@ -1930,7 +1959,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -1981,7 +2010,7 @@ monsterScripts = {
 			doAttack(238)	-- Battle
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Magic")
 			then
 				pickAttack(102, 254, 254)	-- options: Sun Bath, nothing, nothing
@@ -2022,7 +2051,7 @@ monsterScripts = {
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Fight")
 			then
 				setTargets("random character")
@@ -2084,7 +2113,7 @@ monsterScripts = {
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2098,7 +2127,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2138,7 +2167,7 @@ monsterScripts = {
 			end--if
 			pickAttack(238, 239, 157)	-- options: Battle, Special, Pep Up
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2176,7 +2205,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 203)	-- options: Battle, Battle, Sneeze
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2193,7 +2222,7 @@ monsterScripts = {
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2255,7 +2284,7 @@ monsterScripts = {
 		act=|:|do
 			doAttack(153)	-- Step Mine
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			then
 				doAttack(239)	-- Special
@@ -2301,7 +2330,7 @@ monsterScripts = {
 			end--if
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2322,7 +2351,7 @@ monsterScripts = {
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2339,7 +2368,7 @@ monsterScripts = {
 			setTargets(self)
 			doAttack(194)	-- Escape
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2380,7 +2409,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2394,7 +2423,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2417,7 +2446,7 @@ monsterScripts = {
 			pickAttack(188, 142, 185)	-- options: Magnitude8, Aqua Rake, Giga Volt
 			pickAttack(188, 186, 179)	-- options: Magnitude8, Blizzard, Fire Ball
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2438,7 +2467,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Steal", "Capture")
 			then
 				setTargets("attacker")
@@ -2458,7 +2487,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(30, 29, 254)	-- options: 🔵Muddle, 🔵Sleep, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Magic")
 			then
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
@@ -2492,7 +2521,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(0, 5, 5)	-- options: 🔴Fire, 🔴Fire 2, 🔴Fire 2
 		end,
-		counter=|:|do
+		react=|:|do
 -- !!! battle script at 0f9448 only has 1 returns, expected 2
 		end,
 	},
@@ -2513,7 +2542,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2545,7 +2574,7 @@ monsterScripts = {
 			passTurn()
 			throwItem("🔪ThiefKnife", "🔪Assassin")
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			then
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
@@ -2558,7 +2587,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(6, 7, 254)	-- options: 🔴Ice 2, 🔴Bolt 2, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2581,7 +2610,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 168)	-- options: Battle, Battle, Lullaby
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2607,7 +2636,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2673,7 +2702,7 @@ monsterScripts = {
 			doAttack(238)	-- Battle
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2756,7 +2785,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2779,7 +2808,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2797,7 +2826,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(211, 187, 254)	-- options: Evil Toot, Absolute 0, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2814,7 +2843,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(4, 199, 254)	-- options: 🔴Drain, Love Token, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2852,7 +2881,7 @@ monsterScripts = {
 			end--if
 			pickAttack(181, 238, 239)	-- options: Tek Laser, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2922,7 +2951,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2973,7 +3002,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -2996,7 +3025,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 173)	-- options: Battle, Battle, Net
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3015,7 +3044,7 @@ monsterScripts = {
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3071,7 +3100,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3091,7 +3120,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Fight")
 			then
 			end--if
@@ -3121,7 +3150,7 @@ monsterScripts = {
 			pickAttack(14, 254, 254)	-- options: 🔴Pearl, nothing, nothing
 			passTurn()
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -3150,7 +3179,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(81, 82, 83)	-- options: Fire Skean, Water Edge, Bolt Edge
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Throw")
 			then
 				throwItem("𖣘Shuriken", "𖣘Ninja Star")
@@ -3166,7 +3195,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3180,7 +3209,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Fight")
 			then
 				doAttack(238)	-- Battle
@@ -3191,7 +3220,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3213,7 +3242,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Throw")
 			then
 				throwItem("🗡️Enhancer", "🗡️Crystal")
@@ -3226,7 +3255,7 @@ monsterScripts = {
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Magic")
 			then
 				pickAttack(8, 254, 254)	-- options: 🔴Bio, nothing, nothing
@@ -3266,7 +3295,7 @@ monsterScripts = {
 			setTargets(self)
 			pickAttack(194, 254, 254)	-- options: Escape, nothing, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			then
 				setTargets(self)
@@ -3278,7 +3307,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(0, 1, 2)	-- options: 🔴Fire, 🔴Ice, 🔴Bolt
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3294,7 +3323,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(16, 17, 18)	-- options: 🔴Demi, 🔴Quartr, 🔴X-Zone
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3308,7 +3337,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(5, 6, 7)	-- options: 🔴Fire 2, 🔴Ice 2, 🔴Bolt 2
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3322,7 +3351,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(4, 12, 38)	-- options: 🔴Drain, 🔴Break, 🔵Vanish
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3339,7 +3368,7 @@ monsterScripts = {
 			setTargets("all enemies")
 			pickAttack(51, 44, 44)	-- options: ⚪Remedy, 🔵Dispel, 🔵Dispel
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3353,7 +3382,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(21, 22, 14)	-- options: 🔴Quake, 🔴W Wind, 🔴Pearl
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3367,7 +3396,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(9, 10, 11)	-- options: 🔴Fire 3, 🔴Ice 3, 🔴Bolt 3
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3389,7 +3418,7 @@ monsterScripts = {
 			end--if
 			pickAttack(8, 8, 3)	-- options: 🔴Bio, 🔴Bio, 🔴Poison
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3419,7 +3448,7 @@ monsterScripts = {
 			pickAttack(15, 15, 254)	-- options: 🔴Flare, 🔴Flare, nothing
 			pickAttack(15, 15, 254)	-- options: 🔴Flare, 🔴Flare, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3450,7 +3479,7 @@ monsterScripts = {
 			pickAttack(13, 27, 8)	-- options: 🔴Doom, 🔵Mute, 🔴Bio
 			pickAttack(13, 27, 8)	-- options: 🔴Doom, 🔵Mute, 🔴Bio
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setTargets("nothing")
@@ -3484,7 +3513,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(115, 179, 221)	-- options: Snowball, Fire Ball, Missile
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasHitByElement(4)
 			and wasTargeted()
 			then
@@ -3497,7 +3526,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(148, 149, 239)	-- options: L.5 Doom, L.4 Flare, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3530,7 +3559,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(13, 254, 254)	-- options: 🔴Doom, nothing, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3649,7 +3678,7 @@ monsterScripts = {
 			pickAttack(180, 221, 181)	-- options: Atomic Ray, Missile, Tek Laser
 			battleFlagSet(0)
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -3664,7 +3693,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(239, 215, 254)	-- options: Special, Shrapnel, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3690,7 +3719,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(239, 183, 205)	-- options: Special, WaveCannon, Launcher
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				doAttack(180)	-- Atomic Ray
@@ -3705,7 +3734,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 226, 226)	-- options: Battle, Dread, Dread
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3730,7 +3759,7 @@ monsterScripts = {
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			battleFlagClear(288)
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3763,7 +3792,7 @@ monsterScripts = {
 			pickAttack(101, 238, 254)	-- options: Wind Slash, Battle, nothing
 			pickAttack(101, 238, 254)	-- options: Wind Slash, Battle, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				doAttack(239)	-- Special
@@ -3815,7 +3844,7 @@ monsterScripts = {
 			setTargets(self)
 			pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3839,7 +3868,7 @@ monsterScripts = {
 			end--if
 			pickAttack(238, 238, 166)	-- options: Battle, Battle, ChokeSmoke
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			and isDead(self)
 			then
@@ -3867,7 +3896,7 @@ monsterScripts = {
 			pickAttack(52, 51, 31)	-- options: ⚪Regen, ⚪Remedy, 🔵Haste
 			pickAttack(9, 10, 11)	-- options: 🔴Fire 3, 🔴Ice 3, 🔴Bolt 3
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3894,7 +3923,7 @@ monsterScripts = {
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3923,7 +3952,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(142, 185, 228)	-- options: Aqua Rake, Giga Volt, Blaze
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -3953,7 +3982,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 19)	-- options: Battle, Battle, 🔴Meteor
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			then
 				setTargets("nothing")
@@ -3975,7 +4004,7 @@ monsterScripts = {
 			setTargets(self)
 			pickAttack(239, 239, 254)	-- options: Special, Special, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 			end--if
@@ -4010,7 +4039,7 @@ monsterScripts = {
 			end--if
 			pickAttack(13, 139, 254)	-- options: 🔴Doom, Condemned, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			then
 				pickAttack(254, 254, 13)	-- options: nothing, nothing, 🔴Doom
@@ -4065,7 +4094,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(254, 223, 239)	-- options: nothing, Meteo, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=11, targets={"all enemies"}}
@@ -4124,7 +4153,7 @@ monsterScripts = {
 				battleVarInc(36, 1)
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=11, targets={self}}
@@ -4194,7 +4223,7 @@ monsterScripts = {
 				resetMonsterTimer(self)
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -4216,7 +4245,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(254, 184, 144)	-- options: nothing, Mega Volt, Blow Fish
 		end,
-		counter=|:|do
+		react=|:|do
 			if not battleFlagGet(24)
 			and isDead(self)
 			then
@@ -4259,7 +4288,7 @@ monsterScripts = {
 			passTurn()
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -4306,7 +4335,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(3, 239, 0)	-- options: 🔴Poison, Special, 🔴Fire
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -4339,7 +4368,7 @@ monsterScripts = {
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			battleVarInc(3, 1)
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -4395,7 +4424,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -4441,7 +4470,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(1, 6, 186)	-- options: 🔴Ice, 🔴Ice 2, Blizzard
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				dialog("Who're you…?F")	-- 27
@@ -4488,7 +4517,7 @@ monsterScripts = {
 			pickAttack(238, 228, 5)	-- options: Battle, Blaze, 🔴Fire 2
 			battleVarInc(2, 1)
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				dialog("I sensed a kindred spirit…F")	-- 28
@@ -4573,7 +4602,7 @@ monsterScripts = {
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -4652,7 +4681,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 239, 173)	-- options: Battle, Special, Net
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -4691,7 +4720,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(7, 180, 227)	-- options: 🔴Bolt 2, Atomic Ray, Shock Wave
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -4727,7 +4756,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 7, 239)	-- options: Battle, 🔴Bolt 2, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasHitByElement(4)
 			and battleVarGet(3) >= 2
 			then
@@ -4781,7 +4810,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 5, 239)	-- options: Battle, 🔴Fire 2, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasHitByElement(1)
 			and battleVarGet(2) >= 2
 			then
@@ -4816,7 +4845,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 186)	-- options: Battle, Battle, Blizzard
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -4866,7 +4895,7 @@ monsterScripts = {
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -4906,7 +4935,7 @@ monsterScripts = {
 				battleFlagSet(0)
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Fight")
 			and battleVarGet(1) >= 2
 			then
@@ -4975,7 +5004,7 @@ monsterScripts = {
 			end--if
 			pickAttack(181, 181, 254)	-- options: Tek Laser, Tek Laser, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -5072,7 +5101,7 @@ monsterScripts = {
 			pickAttack(0, 179, 254)	-- options: 🔴Fire, Fire Ball, nothing
 			battleFlagClear(289)
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -5142,7 +5171,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(15, 238, 228)	-- options: 🔴Flare, Battle, Blaze
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -5182,7 +5211,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 5)	-- options: Battle, Battle, 🔴Fire 2
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Fight")
 			then
 				pickAttack(238, 254, 254)	-- options: Battle, nothing, nothing
@@ -5261,7 +5290,7 @@ monsterScripts = {
 			pickAttack(238, 10, 254)	-- options: Battle, 🔴Ice 3, nothing
 			battleFlagClear(288)
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(enemyFormationSlot[0])
 			then
 				battleFlagSet(80)
@@ -5349,7 +5378,7 @@ monsterScripts = {
 				pickAttack(3, 239, 176)	-- options: 🔴Poison, Special, Entwine
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			and battleFlagGet(295)
 			then
@@ -5404,7 +5433,7 @@ monsterScripts = {
 			battleFlagClear(290)
 			--end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -5431,7 +5460,7 @@ monsterScripts = {
 			setTargets(self)
 			pickAttack(254, 194, 194)	-- options: nothing, Escape, Escape
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				battleFlagSet(104)
@@ -5469,7 +5498,7 @@ monsterScripts = {
 				setVis{visible=false, allowTargeting=false, anim=14, targets={enemyFormationSlot[0]}}
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=true, anim=8, targets={enemyFormationSlot[0]}}
@@ -5523,7 +5552,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(32, 27, 254)	-- options: 🔵Stop, 🔵Mute, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Magic")
 			then
 				battleVarInc(3, 1)
@@ -5593,7 +5622,7 @@ monsterScripts = {
 				doAttack(238)	-- Battle
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if numEnemiesAlive() <= 2
 			and wasTargeted()
 			then
@@ -5641,7 +5670,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(37, 46, 254)	-- options: 🔵Shell, ⚪Cure 2, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Magic")
 			then
 				battleVarInc(3, 1)
@@ -5679,7 +5708,7 @@ monsterScripts = {
 			doAttack(238)	-- Battle
 			battleFlagSet(0)
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -5751,7 +5780,7 @@ monsterScripts = {
 			end--if
 			pickAttack(238, 238, 8)	-- options: Battle, Battle, 🔴Bio
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -5798,7 +5827,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 144, 81)	-- options: Battle, Blow Fish, Fire Skean
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -5823,7 +5852,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 254, 254)	-- options: Battle, nothing, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				resetBattleTimer()
@@ -5872,7 +5901,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(254, 10, 187)	-- options: nothing, 🔴Ice 3, Absolute 0
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -5927,7 +5956,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(7, 238, 11)	-- options: 🔴Bolt 2, Battle, 🔴Bolt 3
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -5982,7 +6011,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 215, 239)	-- options: Battle, Shrapnel, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -6051,7 +6080,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(11, 254, 239)	-- options: 🔴Bolt 3, nothing, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				anim(13, 1, 0)
@@ -6111,7 +6140,7 @@ monsterScripts = {
 			setTargets(characters[1+14])
 			doAttack(208)	-- Tentacle
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=true, anim=4, targets={self}}
@@ -6159,7 +6188,7 @@ monsterScripts = {
 				battleVarInc(3, 1)
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				dialog("What an unlucky day!FBAdios!F")	-- 4
@@ -6293,7 +6322,7 @@ monsterScripts = {
 				battleFlagClear(1)
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			and not battleFlagGet(4)
 			and self.hp < 10240
@@ -6362,7 +6391,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 179)	-- options: Battle, Battle, Fire Ball
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setTargets("all characters")
@@ -6389,7 +6418,7 @@ monsterScripts = {
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=11, targets={"all enemies"}}
@@ -6400,7 +6429,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -6429,7 +6458,7 @@ monsterScripts = {
 				pickAttack(238, 111, 239)	-- options: Battle, El Nino, Special
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if not battleFlagGet(24)
 			and isDead(self)
 			then
@@ -6466,7 +6495,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 236)	-- options: Battle, Battle, Fire Wall
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -6538,7 +6567,7 @@ monsterScripts = {
 			end--if
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -6553,7 +6582,7 @@ monsterScripts = {
 		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Steal")
 			then
 				battleFlagSet(108)
@@ -6614,7 +6643,7 @@ monsterScripts = {
 				pickAttack(3, 239, 176)	-- options: 🔴Poison, Special, Entwine
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			and battleFlagGet(295)
 			then
@@ -6669,7 +6698,7 @@ monsterScripts = {
 				pickAttack(3, 239, 176)	-- options: 🔴Poison, Special, Entwine
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			and battleFlagGet(295)
 			then
@@ -6724,7 +6753,7 @@ monsterScripts = {
 				pickAttack(3, 239, 176)	-- options: 🔴Poison, Special, Entwine
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			and battleFlagGet(295)
 			then
@@ -6749,7 +6778,7 @@ monsterScripts = {
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[3]}}
@@ -6772,7 +6801,7 @@ monsterScripts = {
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[1]}}
@@ -6793,7 +6822,7 @@ monsterScripts = {
 				pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[3]}}
@@ -6814,7 +6843,7 @@ monsterScripts = {
 				pickAttack(238, 238, 215)	-- options: Battle, Battle, Shrapnel
 			end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[1]}}
@@ -6831,7 +6860,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(26, 207, 10)	-- options: 🔵Rasp, Cold Dust, 🔴Ice 3
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -6869,7 +6898,7 @@ monsterScripts = {
 			end--if
 			pickAttack(180, 181, 181)	-- options: Atomic Ray, Tek Laser, Tek Laser
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			and numEnemiesAlive() <= 2
 			then
@@ -6895,7 +6924,7 @@ monsterScripts = {
 			end--if
 			doAttack(221)	-- Missile
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=1, targets={enemyFormationSlot[4]}}
@@ -6934,7 +6963,7 @@ monsterScripts = {
 			pickAttack(238, 7, 254)	-- options: Battle, 🔴Bolt 2, nothing
 			--end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				dialog("I…I'm…FBThis can't be……F")	-- 122
@@ -6963,7 +6992,7 @@ monsterScripts = {
 			pickAttack(238, 116, 187)	-- options: Battle, Surge, Absolute 0
 			--end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -6989,7 +7018,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(30, 4, 1)	-- options: 🔵Muddle, 🔴Drain, 🔴Ice
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				dialog("Don't think you won.FBI'll be back!F")	-- 21
@@ -7012,7 +7041,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 101, 238)	-- options: Battle, Wind Slash, Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -7043,7 +7072,7 @@ monsterScripts = {
 			pickAttack(238, 238, 237)	-- options: Battle, Battle, Slide
 			--end--if
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -7058,7 +7087,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(enemyFormationSlot[1], enemyFormationSlot[2])
 			then
 				makeTargetable(48)
@@ -7069,7 +7098,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			then
 				pickAttack(254, 254, 239)	-- options: nothing, nothing, Special
@@ -7143,7 +7172,7 @@ monsterScripts = {
 			battleFlagClear(1)
 			pickAttack(7, 2, 2)	-- options: 🔴Bolt 2, 🔴Bolt, 🔴Bolt
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -7180,7 +7209,7 @@ monsterScripts = {
 			setTargets("random character")
 			doAttack(214)	-- Disaster
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={self}}
@@ -7261,7 +7290,7 @@ monsterScripts = {
 			pickAttack(238, 238, 169)	-- options: Battle, Battle, Acid Rain
 			battleFlagClear(289)
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={self}}
@@ -7329,7 +7358,7 @@ monsterScripts = {
 			pickAttack(5, 5, 179)	-- options: 🔴Fire 2, 🔴Fire 2, Fire Ball
 			battleFlagClear(288)
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={self}}
@@ -7345,7 +7374,7 @@ monsterScripts = {
 		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			and battleTimer() < 60
 			and numEnemiesAlive() <= 0
@@ -7397,7 +7426,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(111, 238, 238)	-- options: El Nino, Battle, Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -7412,7 +7441,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(254, 238, 189)	-- options: nothing, Battle, Raid
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			then
 				setTargets("attacker")
@@ -7429,7 +7458,7 @@ monsterScripts = {
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			then
 				pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
@@ -7451,7 +7480,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 227, 227)	-- options: Battle, Shock Wave, Shock Wave
 		end,
-		counter=|:|do
+		react=|:|do
 			if numEnemiesAlive() <= 0
 			then
 				setTargets("nothing")
@@ -7493,7 +7522,7 @@ monsterScripts = {
 			setTargets("nothing")
 			pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if numEnemiesAlive() <= 0
 			and isDead(self)
 			then
@@ -7573,7 +7602,7 @@ monsterScripts = {
 			pickAttack(44, 254, 254)	-- options: 🔵Dispel, nothing, nothing
 			pickAttack(44, 254, 254)	-- options: 🔵Dispel, nothing, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if self.hp < 5120
 			and wasTargeted()
 			then
@@ -7595,7 +7624,7 @@ monsterScripts = {
 		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setTargets("nothing")
@@ -7641,7 +7670,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 238, 139)	-- options: Battle, Battle, Condemned
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setTargets("nothing")
@@ -7666,7 +7695,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(239, 254, 238)	-- options: Special, nothing, Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				resetBattleTimer()
@@ -7687,7 +7716,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 254, 239)	-- options: Battle, nothing, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				resetBattleTimer()
@@ -7708,7 +7737,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 254, 239)	-- options: Battle, nothing, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				resetBattleTimer()
@@ -7746,7 +7775,7 @@ monsterScripts = {
 			setTargets(enemyFormationSlot[0])
 			pickAttack(45, 254, 254)	-- options: ⚪Cure, nothing, nothing
 		end,
-		counter=|:|do
+		react=|:|do
 			if battlePlaceAvailable(7)
 			and isDead(enemyFormationSlot[3])
 			then
@@ -7804,7 +7833,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 208, 239)	-- options: Battle, Tentacle, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			and not battleFlagGet(289)
 			and self.hp < 12800
@@ -7830,7 +7859,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 6, 186)	-- options: Battle, 🔴Ice 2, Blizzard
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Magic")
 			then
 				setTargets("attacker")
@@ -7851,7 +7880,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(7, 144, 239)	-- options: 🔴Bolt 2, Blow Fish, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -7866,7 +7895,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(7, 144, 239)	-- options: 🔴Bolt 2, Blow Fish, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -7887,7 +7916,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(7, 144, 239)	-- options: 🔴Bolt 2, Blow Fish, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setTargets("random character")
@@ -7913,7 +7942,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(7, 144, 239)	-- options: 🔴Bolt 2, Blow Fish, Special
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -7935,7 +7964,7 @@ monsterScripts = {
 		act=|:|do
 			doAttack(238)	-- Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			then
 				doBattleEvent(29)
@@ -7947,7 +7976,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(85, 238, 238)	-- options: Joker Doom, Battle, Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargeted()
 			then
 				pickAttack(254, 254, 238)	-- options: nothing, nothing, Battle
@@ -7960,7 +7989,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(16, 213, 213)	-- options: 🔴Demi, Engulf, Engulf
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Magic")
 			then
 				pickAttack(254, 254, 213)	-- options: nothing, nothing, Engulf
@@ -7981,7 +8010,7 @@ monsterScripts = {
 			dialog("Uwao, aooh!F I'm CL!FBI'm your friend!FBLet's travel together!F")	-- 36
 			sendGauToVeldt()
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithItem("Dried Meat")
 			and not battleFlagGet(105)
 			then
@@ -8005,7 +8034,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(8, 4, 8)	-- options: 🔴Bio, 🔴Drain, 🔴Bio
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=true, anim=11, targets={enemyFormationSlot[1]}}
@@ -8028,7 +8057,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(238, 26, 25)	-- options: Battle, 🔵Rasp, 🔵Slow
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				dialog("Look!FBThe, the door's opening!F")	-- 75
@@ -8045,7 +8074,7 @@ monsterScripts = {
 		act=|:|do
 			pickAttack(238, 238, 238)	-- options: Battle, Battle, Battle
 		end,
-		counter=|:|do
+		react=|:|do
 			if wasTargetedWithAction("Steal")
 			then
 				battleFlagSet(109)
@@ -8171,7 +8200,7 @@ monsterScripts = {
 			passTurn()
 			pickAttack(9, 197, 197)	-- options: 🔴Fire 3, N. Cross, N. Cross
 		end,
-		counter=|:|do
+		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}

@@ -35,7 +35,7 @@ Monster.init=|:, args, ...|do
 	self.formationPlace = args?.formationPlace
 
 	self.battleAIAct = args?.battleAIAct
-	self.battleAICounter = args?.battleAICounter
+	self.battleAIReact = args?.battleAIReact
 
 	self.defaultSpriteIndex = self.spriteIndex	-- save from MonsterStats for toggle upon dead...
 	self.defaultPaletteOffset = self.paletteOffset

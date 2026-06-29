@@ -205,11 +205,14 @@ these are all outside vs inside flags:
 		'enableSpotlights',
 		'unknown_1_6',
 		'showTimer',
-		'enableBattles',
 	} do
 		if mapInfo.map[field] ~= 0 then
 			f:write('\t', field..'=true,\n')
 		end
+	end
+	if mapInfo.map.enableBattles ~= 0 then
+		-- lookup into map's 4 formation options
+		f:write('\t', 'randomBattleIndex='..game.mapRandomBattleOptions[mapIndex]..',\n')
 	end
 	-- game args:
 	f:write('\tvoxelmapCullSideFlags = 0,\n')
@@ -319,7 +322,7 @@ these are all outside vs inside flags:
 		f:write('\t\t-- maps['..mapIndex..'].doors['..doorIndex..'] = '..d, '\n')
 		f:write('\t\tEntrance{\n')
 		f:write('\t\t\tstage = stage,\n')
-		f:write('\t\t\tstandPos = vec3('..x..', '..y..', 0),\n')
+		f:write('\t\t\tpos = vec3('..x..', '..y..', 1),\n')
 		f:write('\t\t\tdestStage = "generated maps #'..d.mapIndex..'",\n')
 		f:write('\t\t\tdestPos = vec3('..destX..', '..destY..', 0),\n')
 		f:write('\t\t\tturnDirIndex = 3 & (1 - '..d.destFacingDir..'),\n')	-- TODO this also needs the current direction factored out of it ... or a new arg for Entrance for direclty-setting the direciton (instead of offsetting it)
@@ -358,7 +361,7 @@ these are all outside vs inside flags:
 		f:write('\t\t-- maps['..mapIndex..'].bigdoors['..doorIndex..'] = '..d, '\n')
 		f:write('\t\tEntrance{\n')
 		f:write('\t\t\tstage = stage,\n')
-		f:write('\t\t\tstandPos = vec3('..x..', '..y..', 0),\n')
+		f:write('\t\t\tpos = vec3('..x..', '..y..', 1),\n')
 		f:write('\t\t\tsize = vec3('..sizeX..', '..sizeY..', 1),\n')
 		f:write('\t\t\tdestStage = "generated maps #'..d.mapIndex..'",\n')
 		f:write('\t\t\tdestPos = vec3('..destX..', '..destY..', 0),\n')

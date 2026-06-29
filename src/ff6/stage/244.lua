@@ -313,7 +313,7 @@ stageArgs:insert{
 		-- maps[244].doors[0] = {pos={x=13, y=19}, mapIndex=250, destFacingDir=0, unknown_3_6=0, dest={x=9, y=51}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(13, 44, 0),
+			pos = vec3(13, 44, 1),
 			destStage = "generated maps #250",
 			destPos = vec3(9, 12, 0),
 			turnDirIndex = 3 & (1 - 0),
@@ -325,7 +325,7 @@ stageArgs:insert{
 		-- maps[244].doors[1] = {pos={x=23, y=19}, mapIndex=250, destFacingDir=0, unknown_3_6=0, dest={x=65, y=52}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(23, 44, 0),
+			pos = vec3(23, 44, 1),
 			destStage = "generated maps #250",
 			destPos = vec3(65, 11, 0),
 			turnDirIndex = 3 & (1 - 0),
@@ -337,7 +337,7 @@ stageArgs:insert{
 		-- maps[244].doors[2] = {pos={x=18, y=11}, mapIndex=250, destFacingDir=0, unknown_3_6=0, dest={x=112, y=61}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(18, 52, 0),
+			pos = vec3(18, 52, 1),
 			destStage = "generated maps #250",
 			destPos = vec3(112, 2, 0),
 			turnDirIndex = 3 & (1 - 0),

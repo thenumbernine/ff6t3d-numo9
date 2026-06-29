@@ -973,7 +973,8 @@ dialog = |text, args| do
 		win:close()
 		join(th)
 
-		dialog(after, table(args, {async=false}):setmetatable(nil))
+		args = table.union({}, args, {async=false})
+		dialog(after, args)
 		return
 	end
 
@@ -981,6 +982,7 @@ dialog = |text, args| do
 	if text:find'%[CLEAR%]' then
 		local parts = string.split(text, '%[CLEAR%]')
 		for _,part in ipairs(parts) do
+			part = part:match'^\n*(.-)$'	-- remove \n after [CLEAR].  is one always there?
 			dialog(part, args)
 		end
 		return
@@ -989,6 +991,7 @@ dialog = |text, args| do
 	-- handle [PROMPT]
 	if text:find'%[PROMPT%]' then
 		local parts = string.split(text, '%[PROMPT%]')
+		args = table.union({}, args, {canCancel=false})
 		local _, k = client:prompt(parts:sub(2), parts[1], args)
 print('got promptIndex', promptIndex)
 		promptIndex = k

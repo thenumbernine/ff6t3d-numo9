@@ -235,7 +235,7 @@ stageArgs:insert{
 		-- maps[23].bigdoors[0] = {pos={x=23, y=32}, length=0x04, mapIndex=0x016, destFacingDir=0x2, unknown_3_6=0x0, dest={x=20, y=2}}
 		Entrance{
 			stage = stage,
-			standPos = vec3(23, -1, 0),
+			pos = vec3(23, -1, 1),
 			size = vec3(5, 1, 1),
 			destStage = "generated maps #22",
 			destPos = vec3(20, 29, 0),

@@ -980,13 +980,12 @@ end
 
 -- static helper
 Stage.battleAgainstFormation = |client, formationIndex|do
+	-- this is gonna get all the battle info ...
+	-- .monsters, .exp, .jp ...
 	local getFormationMonsters = require 'monsterstats'.getFormationMonsters
-	return Stage.placeMonstersAndFightClient(table(
-		{client = client},
-		-- this is gonna get all the battle info ...
-		-- .monsters, .exp, .jp ...
-		getFormationMonsters(formationIndex)
-	))
+	local battleArgs = getFormationMonsters(formationIndex)
+	battleArgs.client = client
+	return Stage.placeMonstersAndFightClient(battleArgs)
 end
 
 -- iterate all voxels, call 'cb'

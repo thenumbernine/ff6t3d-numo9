@@ -481,10 +481,10 @@ Battle.aiBehavior_moveAndRun=|:,ent,actCB|do
 
 end
 
--- default AI behavior
-Battle.aiBehavior_default=|:,ent|do
-	self:aiBehavior_moveAndRun(ent, |tile, enemy|do
-		self:attackTile(ent, tile)
+-- static method, default AI behavior coroutine
+Battle.aiBehavior_default=|ent, battle|do
+	battle:aiBehavior_moveAndRun(ent, |tile, enemy|do
+		battle:attackTile(ent, tile)
 	end)
 end
 
@@ -492,7 +492,7 @@ end
 TODO here, if the monster has a ent.battleAIAct then run it instead
 and probably consider the AI in the movement, maybe it doesn't want to run up to its enemy?
 
-TODO ent.battleAICounter for counter-attacks...
+TODO ent.battleAIReact for counter-attacks...
 
 battleAIAct functions are designed to span multiple turns...
 so I will have to start them as coroutines, or continue them if coroutine is still active...
@@ -503,9 +503,9 @@ Battle.runAITurn = |:|do
 	-- so tempted to do my debug.setmetatables on the Lua primitive types...
 	if not ent.battleAIThread then
 		if ent.battleAIAct then
-			ent.battleAIThread = coroutine.create(ent.battleAIAct, ent)
+			ent.battleAIThread = coroutine.create(ent.battleAIAct)
 		else
-			ent.battleAIThread = coroutine.create(self.aiBehavior_default, self, ent)
+			ent.battleAIThread = coroutine.create(self.aiBehavior_default)
 		end
 	end
 
@@ -519,8 +519,8 @@ Battle.runAITurn = |:|do
 	monsterScripts.currentEnt = ent
 
 	-- keep spinning the monster battle ai thread until it finally acts ... or finishes ... or errors
-	while not ent.acted do
-		local success, msg = coroutine.resume(ent.battleAIThread)
+	while self.currentEnt == ent and not ent.acted do
+		local success, msg = coroutine.resume(ent.battleAIThread, ent, self)
 
 		if not success then
 		-- same?  but this doesn't get the error...
@@ -540,7 +540,10 @@ Battle.runAITurn = |:|do
 		coroutine.yield()
 	end
 
-	self:endTurn()
+	-- assert?
+	if self.currentEnt == ent then
+		self:endTurn()
+	end
 end
 
 -- keep track of recursion / don't allow counters to counters
@@ -1126,7 +1129,7 @@ Battle.attackTile = |:,attacker, tile|do
 			}
 
 		-- does it have a game script? found in src/ff6/monster-battle-script.lua
-		elseif ent.battleAICounter then
+		elseif ent.battleAIReact then
 			-- [[ TODO this is gonna conflict with the randomlyCounterAttacks attribute above...
 			-- but FF6's monster AI is to run all for all actions...
 			-- ...TODO TODO
@@ -1140,13 +1143,14 @@ Battle.attackTile = |:,attacker, tile|do
 	end
 end
 
+-- TODO "handleReact" and run it whether targeted or not, and use script's "wasTargeted" to determine
 Battle.handleCounterAttack=|:,targetEnt, attacker, tile, hitEnts|do
-	if not targetEnt.battleAICounter then return end
+	if not targetEnt.battleAIReact then return end
 	local monsterScripts = require 'ff6.monster-battle-script'
 	monsterScripts.battle = self
 	monsterScripts.currentEnt = targetEnt
 	monsterScripts.hitEnts = hitEnts
-	targetEnt:battleAICounter()
+	targetEnt:battleAIReact(battle, attacker, tile, hitEnts)
 end
 
 Battle.clientiter = |:| do
@@ -1291,7 +1295,7 @@ trace('spell cost',cost)
 									false,		-- inmenu
 									false		-- multiple targets <-> half damage ... should I even do this ever?
 								)
-							
+
 								-- same as attackTile for physical attacks...
 								self:handleCounterAttack(hitEnt, caster, caster.standPos, hitEnts)
 							end
