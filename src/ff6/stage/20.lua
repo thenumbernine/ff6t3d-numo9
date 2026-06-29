@@ -20,6 +20,7 @@ stageArgs:insert{
 	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do
 		local npcs = {}
+		local entranceSetMap = require 'ff6.gamestate'.entranceSetMap
 		stage.npcs = npcs
 		-- maps[20].npcs[0] = {script=0x2d1ef, palette=0x0, flag=0x300, vramAddr=0x6f, hflip=true, masterNPC=0x11, masterOffset=0x6, isSlave=true, x=0x17, y=0x1e, speed=0x2, graphics=23, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
 		npcs[1] = Entity{

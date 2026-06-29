@@ -7,13 +7,11 @@ local sleep = require 'util'.sleep
 local join = require 'util'.join
 local threads = require 'util'.threads
 local Player = require 'player'
-local Entity = require 'entity'
 local anims = require 'anims'
 local loadStage = require 'stages'.loadStage
 local stageIndexForName = require 'stages'.stageIndexForName
 local BattleEnt = require 'battleent'
 local Army = require 'army'
-local Window = require 'window'
 local charBaselineStats = require 'charstats'.charBaselineStats
 local charNames = require 'charstats'.charNames	-- 1-based
 local jobs = require 'jobs'
@@ -30,9 +28,6 @@ when integrating with save(), what to save ...
 - and then the underlying save-player-armies system
 --]]
 
-local client		-- welp the game was only ever one player at a time so ...
-local currentStage
-
 -- ok I'll stuff the generated functions here I guess
 
 ----------------------------------------------------------------
@@ -40,23 +35,16 @@ local currentStage
 ----------------------------------------------------------------
 -- here's where functions that the generated code calls to intermediate with my F.C."ROM"s stuff.
 
-local gameState = require 'ff6.gamestate'.gameState
-local battleFlagGet = require 'ff6.gamestate'.battleFlagGet
-local characters = require 'ff6.gamestate'.characters
-
--- tracking NPC state separate of NPCs between-maps, because I'm betting FF6 doesn't clear NPC state on map change...
--- maybe setMap just resets it?
-local npcState = range(32):mapi(|| {})
-
--- I think my current system keeps all ents in an army on the same stage so
--- so this is 1:1 with inactive characters while
-charArmies = table()	-- global for console
-
--- same with view? make a temp obj?  cuz i'm lazy? hmm
-local view
-
--- and here's where we hide characters while they are not being used
-local dummyStage
+-- maybe just put these all in gameState?
+local gameState = require 'ff6.gamestate'
+local battleFlagSet = gameState!.battleFlagSet
+local battleFlagGet = gameState!.battleFlagGet
+local battleFlagToggle = gameState!.battleFlagToggle
+local npcState = gameState!.npcState
+local formationBattle = gameState!.formationBattle
+local setMap = gameState!.setMap
+local scriptStopUserControl = gameState!.scriptStopUserControl
+local scriptStartUserControl = gameState!.scriptStartUserControl
 
 local mapFlagIndex = {
 	intro_locke = 3,
@@ -200,13 +188,13 @@ local mapFlagSet = |flagIndex, value|do
 	-- 164 is 'inWoR'
 	-- 416-431 are the 'charSwitch' options
 	if flagIndex == mapFlagIndex.partyDirUp then
-		client.army.leader.dirIndex = 1
+		gameState.client.army.leader.dirIndex = 1
 	elseif flagIndex == mapFlagIndex.partyDirRight then
-		client.army.leader.dirIndex = 0
+		gameState.client.army.leader.dirIndex = 0
 	elseif flagIndex == mapFlagIndex.partyDirDown then
-		client.army.leader.dirIndex = 3
+		gameState.client.army.leader.dirIndex = 3
 	elseif flagIndex == mapFlagIndex.partyDirLeft then
-		client.army.leader.dirIndex = 2
+		gameState.client.army.leader.dirIndex = 2
 	else
 		gameState['mapFlags'..flagIndex] = value
 	end
@@ -214,13 +202,13 @@ end
 
 local mapFlagGet = |flagIndex|do
 	if flagIndex == mapFlagIndex.partyDirUp then
-		return client.army.leader.dirIndex == 1
+		return gameState.client.army.leader.dirIndex == 1
 	elseif flagIndex == mapFlagIndex.partyDirRight then
-		return client.army.leader.dirIndex == 0
+		return gameState.client.army.leader.dirIndex == 0
 	elseif flagIndex == mapFlagIndex.partyDirDown then
-		return client.army.leader.dirIndex == 3
+		return gameState.client.army.leader.dirIndex == 3
 	elseif flagIndex == mapFlagIndex.partyDirLeft then
-		return client.army.leader.dirIndex == 2
+		return gameState.client.army.leader.dirIndex == 2
 	elseif flagIndex == anyButtonPressed then
 		return btnp'a' or btnp'b' or btnp'x' or btnp'y'
 	else
@@ -246,21 +234,20 @@ end
 -- my armies dont have empty slots
 -- but ff6 does ...
 -- gotta store that mapping separately as well...
-partyCharIndexes = {
+local partyCharIndexes = {
 	[0] = range(16):mapi(function() return 0 end),
 	{255, 255, 255, 255},
 	{255, 255, 255, 255},
 	{255, 255, 255, 255},
 }
-currentPartyIndex = 1
 
 -- charIndex, partyIndex, slotIndex all 0-based
 -- if slotIndex is nil then first slot is assigned
 -- errors if the party is full
 local party_moveCharTo = |charIndex, partyIndex, slotIndex|do
 	if charIndex == 255 then return end
-	local char = characters![1+charIndex]
-	local charArmy = charArmies![1+charIndex]
+	local char = gameState.characters![1+charIndex]
+	local charArmy = gameState.charArmies![1+charIndex]
 	-- remove from all
 	for i,p in pairs(partyCharIndexes) do
 		for j=1,#p do
@@ -271,7 +258,7 @@ local party_moveCharTo = |charIndex, partyIndex, slotIndex|do
 	end
 	-- move the char ent to its individual army
 	charArmy:addEnt(char)
-	charArmy:moveToStage(dummyStage, char.standPos)
+	charArmy:moveToStage(gameState.dummyStage, char.standPos)
 	-- add to party
 	local p = partyCharIndexes![partyIndex]
 	for _,j in ipairs(
@@ -284,8 +271,8 @@ local party_moveCharTo = |charIndex, partyIndex, slotIndex|do
 			-- set ent to party-army
 			if partyIndex > 0 then
 				-- TODO ... what positions?  char prev pos? party leader pos?
-				char:moveToStage(currentStage, char.standPos)
-				local partyArmy = client.armies![partyIndex]
+				char:moveToStage(gameState.currentStage, char.standPos)
+				local partyArmy = gameState.client.armies![partyIndex]
 				partyArmy:addEnt(char)
 				partyArmy.leader = partyArmy.ents[1]
 			end
@@ -307,35 +294,35 @@ objects:
 --]]
 local getObj = |objIndex| do
 	if objIndex < 16 then
-		local ch = characters[1+objIndex]
+		local ch = gameState.characters[1+objIndex]
 		if not ch then error("failed to find character "..objIndex) end
 		return ch
 	end
 	if objIndex < 48 then
 --print('getting NPCs', objIndex-16)
---print('currentStage has', #currentStage.npcs)
+--print('currentStage has', #gameState.currentStage.npcs)
 		local charIndex = 1 + objIndex - 16
-		local ch = currentStage.npcs[charIndex]
-		if not ch then error("failed to find obj "..objIndex.." == character "..charIndex) end
+		local ch = gameState.currentStage.npcs[charIndex]
+		--if not ch then error("failed to find obj "..objIndex.." == npc "..charIndex) end
 		return ch
 	end
 	if objIndex == 48 then
 		-- hmm how to handle view-as-object stuff...
-		if not view then error("how did you lose the view?") end
-		return view
+		if not gameState.view then error("how did you lose the view?") end
+		return gameState.view
 	end
 	if objIndex < 53 then
 --print('getting party')
---print('currentPartyIndex', currentPartyIndex)
+--print('currentPartyIndex', gameState.currentPartyIndex)
 --print('parties')
 --print(getfenv(0).require'ext.tolua'(partyCharIndexes))
 		local partyCharIndex = 1 + objIndex - 49
-		local charIndex = partyCharIndexes[currentPartyIndex][partyCharIndex]
+		local charIndex = partyCharIndexes[gameState.currentPartyIndex][partyCharIndex]
 		if charIndex == 255 then
 print("!!! getting empty party slot! obj "..objIndex.." partyCharIndex "..partyCharIndex.." charIndex "..charIndex)
 			return
 		end
-		local ch = characters[1+charIndex]
+		local ch = gameState.characters[1+charIndex]
 		if ch == nil then error("failed to find obj "..objIndex.." partyCharIndex "..partyCharIndex.." charIndex "..charIndex) end
 		return ch
 	end
@@ -343,7 +330,7 @@ print("!!! getting empty party slot! obj "..objIndex.." partyCharIndex "..partyC
 end
 
 local charResetStats = |charIndex, statsIndex|do
-	local char = characters![1+charIndex]
+	local char = gameState.characters![1+charIndex]
 	local stats = charBaselineStats![1+statsIndex]
 	for k,v in pairs(stats) do
 		-- TODO setters? for jobs?
@@ -360,23 +347,23 @@ end
 -- ... wait does this do the same as partySetChars,
 --  or is it separate?
 local charSetParty = |charIndex, partyIndex|do
-print('charSetParty', charIndex, partyIndex)
+--print('charSetParty', charIndex, partyIndex)
 	party_moveCharTo(charIndex, partyIndex)
 end
 
 local giveGP = |gp|do
 	-- is it "give gp" or is it "set gp" ?
-	client.player.gold += gp
+	gameState.client.player.gold += gp
 end
 
---local userControl
---local screenLocked
+local userControl
+local screenLocked
 local refreshClientControl = ||do
 	local value = not screenLocked
 		--and userControl
-	client.canTurnCamera = value
-	client.canControlLeader = value
-	client.view.manual = not value
+	gameState.client.canTurnCamera = value
+	gameState.client.canControlLeader = value
+	gameState.client.view.manual = not value
 end
 local setUserControl = |value|do
 	-- "true" means "can control" right?
@@ -392,7 +379,7 @@ local setScreenLocked = |value|do
 end
 
 local charEntGetIndex=|e|(
-	 (characters:findi(e)
+	 (gameState.characters:findi(e)
 		or error("couldn't find army ent in characters...")
 	)-1
 )
@@ -403,7 +390,7 @@ local setCharSwitchFlags=|cond|do
 	end
 	if cond == 0xde then
 	--0xde = all characters in the current active party.
-		for _,charIndex in ipairs(partyCharIndexes[currentPartyIndex]) do
+		for _,charIndex in ipairs(partyCharIndexes[gameState.currentPartyIndex]) do
 			if charIndex ~= 255 then
 				mapFlagSet(charIndex, true)
 			end
@@ -430,7 +417,7 @@ local setCharSwitchFlags=|cond|do
 		end
 	elseif cond == 0xe2 then
 	--0xe2 = the topmost character in the party (/ leader)
-		for _,charIndex in ipairs(partyCharIndexes[currentPartyIndex]) do
+		for _,charIndex in ipairs(partyCharIndexes[gameState.currentPartyIndex]) do
 			if charIndex ~= 255 then
 				mapFlagSet(charIndex, true)
 				break
@@ -470,15 +457,15 @@ meaning it looks like it is used for rearranging the party?
 --]]
 local partySetChars = |...|do
 	partyCharacterIndexes = {...}
-print('partySetChars', ...)
+--print('partySetChars', ...)
 	--[[ first remove all in currentPartyIndex
 	for i=1,4 do
-		party_moveCharTo(partyCharIndexes[currentPartyIndex][i], 0)
+		party_moveCharTo(partyCharIndexes[gameState.currentPartyIndex][i], 0)
 	end
 	-- then add the ones in the args to currentPartyIndex
 	for i=1,4 do
 		local charIndex = select(i, ...) or 255
-		party_moveCharTo(charIndex, currentPartyIndex, i-1)
+		party_moveCharTo(charIndex, gameState.currentPartyIndex, i-1)
 	end
 	--]]
 end
@@ -487,12 +474,12 @@ end
 -- but this is called lots in the intro script while there isnt yet given control...
 -- maybe it means "set the user-controlled party" ?
 local partySetActive = |partyIndex|do
-trace('partySetActive('..partyIndex..')')
+--print('partySetActive('..partyIndex..')')
 	assert.ge(partyIndex, 1)
 	assert.le(partyIndex, 3)
 	-- what does partySetActive(0) mean?
-	currentPartyIndex = partyIndex
-	client.army = client.armies[currentPartyIndex]
+	gameState.currentPartyIndex = partyIndex
+	gameState.client.army = gameState.client.armies[gameState.currentPartyIndex]
 end
 
 --[[
@@ -506,7 +493,7 @@ so this function is just gonna flag objs as 'created' or not, idk what to do wit
 --]]
 local createObj = |objIndex|do
 	--local ent = getObj(objIndex)
-	--ent.army:moveToStage(currentStage)
+	--ent.army:moveToStage(gameState.currentStage)
 end
 
 local objSetSprite = |objIndex, spriteIndex| do
@@ -539,7 +526,7 @@ end
 --  who knows maybe they set the state without the object present, and that means I'll have to start tracking the object state here even if there's no object...
 local objSetVisible = |objIndex, visible|do
 --print'objSetVisible'
---print('currentPartyIndex', currentPartyIndex)
+--print('currentPartyIndex', gameState.currentPartyIndex)
 --print('objIndex', objIndex, 'obj', getObj(objIndex))
 	-- TODO lhs ?. that just skips the statement on fail
 	--getObj(objIndex).hidden = not visible
@@ -556,7 +543,7 @@ end
 
 local objSetSolid = |objIndex, solid|do
 --print'objSetSolid'
---print('currentPartyIndex', currentPartyIndex)
+--print('currentPartyIndex', gameState.currentPartyIndex)
 --print('objIndex', objIndex, 'obj', getObj(objIndex))
 	local obj = getObj(objIndex)
 	if obj then
@@ -570,7 +557,7 @@ end
 
 local objSetPal = |objIndex, palIndex|do
 --print'objSetPal'
---print('currentPartyIndex', currentPartyIndex)
+--print('currentPartyIndex', gameState.currentPartyIndex)
 --print('objIndex', objIndex, 'obj', getObj(objIndex))
 	local obj = getObj(objIndex)
 	if not obj then return end
@@ -582,7 +569,7 @@ end
 
 local objSetSpeed = |objIndex, walkSpeed|do
 --print'objSetSpeed'
---print('currentPartyIndex', currentPartyIndex)
+--print('currentPartyIndex', gameState.currentPartyIndex)
 --print('objIndex', objIndex, 'obj', getObj(objIndex))
 	local obj = getObj(objIndex)
 	if not obj then return end
@@ -591,12 +578,12 @@ end
 
 local objSetPos = |objIndex, x, y|do
 --print'objSetPos'
---print('currentPartyIndex', currentPartyIndex)
+--print('currentPartyIndex', gameState.currentPartyIndex)
 --print('objIndex', objIndex, 'obj', getObj(objIndex))
-	if not currentStage then
+	if not gameState.currentStage then
 		print('need to y-flip this...')
 	else
-		y = currentStage.size.y - 1 - y
+		y = gameState.currentStage.size.y - 1 - y
 	end
 	local obj = getObj(objIndex)
 	if not obj then return end
@@ -608,14 +595,14 @@ local objScrollTo = |objIndex|do
 	if not obj then return end
 	-- skip pathfinding:
 	local l = math.max(1, math.ceil(math.sqrt(
-		(obj.standPos.x - view.standPos.x)^2
-		+ (obj.standPos.y - view.standPos.y)^2
+		(obj.standPos.x - gameState.view.standPos.x)^2
+		+ (obj.standPos.y - gameState.view.standPos.y)^2
 	)))
-	view:walkAlongPath(range(0, l):mapi(|i| do
+	gameState.view:walkAlongPath(range(0, l):mapi(|i| do
 		local f = i / l
 		return vec3(
-			view.standPos.x + (obj.standPos.x - view.standPos.x) * f,
-			view.standPos.y + (obj.standPos.y - view.standPos.y) * f,
+			gameState.view.standPos.x + (obj.standPos.x - gameState.view.standPos.x) * f,
+			gameState.view.standPos.y + (obj.standPos.y - gameState.view.standPos.y) * f,
 			0
 		)
 	end))
@@ -680,29 +667,28 @@ end
 local objJumpHigh = |objIndex|do
 end
 
-local objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
 local objScript = |args|do
 	local objIndex = args!.objIndex
 	local block = args.block
 	local th = fork(args!.cb, objIndex)
 	-- what if two are issued for the same object?
 	-- do we block until the first is finished?
-	local oldth = objScriptThreads[objIndex]
+	local oldth = gameState.objScriptThreads[objIndex]
 	if oldth and coroutine.status(oldth) == 'suspended' then
 		threads:remove(oldth)
 		print('!!! WARNING !!! objScript called when the object already had a script')
 		print(traceback())
 	end
 
-	objScriptThreads[objIndex] = th
+	gameState.objScriptThreads[objIndex] = th
 	if block then
 		join(th)
-		objScriptThreads[objIndex] = nil
+		gameState.objScriptThreads[objIndex] = nil
 	end
 end
 local objWaitFor = |objIndex| do
-	join(objScriptThreads[objIndex])
-	objScriptThreads[objIndex] = nil
+	join(gameState.objScriptThreads[objIndex])
+	gameState.objScriptThreads[objIndex] = nil
 end
 
 local sortObjects = ||do end
@@ -780,93 +766,6 @@ local restoreGame = ||do end
 local parentMapInfo
 local setParentMap = |args|do parentMapInfo = args end
 
-local setMap = |args|do
--- [[ if we're changing maps then kill all our obj scripts ... ? or not?
--- hmm but will setMap be called mid-obj-thread?
-	for _,th in ipairs(objScriptThreads:values()) do
-		threads:remove(th)
-	end
-	objScriptThreads = table()
---]]
-
-	--{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
-	currentStage = loadStage(stageIndexForName!["generated maps #"..math.floor(args!.mapIndex)])
-	currentStage.onClientExitBorder = ||do end -- instead, there should be touch-triggers everywhere ...
-print('setMap', args.mapIndex)
-
-	-- and move all previously createObj'd objs into it ...
-	-- or just move the clients army into it?
-	-- note there is a separate move-party-to-map command...
-	local destPos = vec3(
-		args.pos[1],
-		currentStage.size.y-1-args.pos[2],
-		0)
-	view.army:moveToStage(currentStage, destPos)	-- necessary or nah?
-
-	client.stage = currentStage	-- client always use this stage, regardless of his army/ents
-
-	client.view.destCenter:set(destPos)
-	-- move all? current? any?
-	-- hmm but don't set the entities positions? I guess? or do?
-	local charPoss = characters:mapi(|ch| ch.standPos:clone())
-	for i=1,3 do
-		-- only move client armies to currentStage upon setMap
-		client.armies[i]:moveToStage(currentStage, destPos)
-	end
-	for i=1,16 do
-		-- preserve characater positions?
-		--characters[i]:setStandPos(charPoss[i]:unpack())
-		-- or reset all to map start pos?
-		characters[i]:setStandPos(destPos:unpack())
-	end
-	-- setup voxel flags, bg, etc
-	client:refreshStage(currentStage)
-
--- [[ only here after we have assigned currentStage should we run the start functions...
--- how come this is stalling things?
--- should it get its own thread?
--- I guess it needs to for the narshe npcs to walk around
-	if args.useStartEvent then
-		for i,n in ipairs(currentStage.npcs) do
-			n.hidden = false
-			n.solid = true
-		end
-		-- store in npcState as well?
-		for _,n in ipairs(npcState) do
-			n.hidden = false
-			n.solid = true
-		end
-		_G['map'..args.mapIndex..'_start']?()
-	-- if this isn't set then do I clear all entities? maybe?
-	else
-		for i,n in ipairs(currentStage.npcs) do
-			n.hidden = true
-			n.solid = false
-		end
-		for _,n in ipairs(npcState) do
-			n.hidden = true
-			n.solid = false
-		end
-	end
---]]
-end
-
--- global for src/ff6/stage/*.lua Entrance->TouchTrigger (so I can fix the client.stage)
-entranceSetMap = |getArgs, touchEnt, who|do
-	-- only operate on human players
-	local army = who.army
-	if not army then return end
-	local client = army.client
-	if not client then return end
-
-	local args = getArgs()
-	setMap{
-		mapIndex = args!.mapIndex,
-		pos = args!.pos,	-- not flipped so setMap() can flip it
-		dir = args!.dir,
-	}
-end
-
 -- this is supposed to modify tiles, but meh
 local setMapLayer = ||do end
 local refreshMapLayerChanges = ||do end
@@ -882,7 +781,7 @@ local fadeThread	-- drawThreads
 local fadeAmount = 1	--- start fully black
 local fadeTo = |dt, fadeEnd|do
 	if fadeThread then
-		client.drawThreads:remove(fadeThread)
+		gameState.client.drawThreads:remove(fadeThread)
 		fadeThread = nil
 	end
 	-- what's the default fade time?
@@ -894,7 +793,7 @@ local fadeTo = |dt, fadeEnd|do
 	local fadeStart = fadeAmount
 	-- drawThreads are called right before clearing HD2DFlags and Lights:endFrame
 	-- so go ahead and do that anyways?
-	fadeThread = client:fork(|| do
+	fadeThread = gameState.client:fork(|| do
 		while true do
 			local f = (time() - startTime) / dt
 			fadeAmount = math.mix(fadeStart, fadeEnd, f)
@@ -922,7 +821,7 @@ local flashScreenColor = |colorIndex|do
 	local dt = 1
 	local startTime = time()
 	local endTime = startTime + dt
-	client:fork(||do
+	gameState.client:fork(||do
 		local frac
 		repeat
 			frac = math.clamp((time() - startTime) / dt, 0, 1)
@@ -1011,7 +910,7 @@ dialog = |text, args| do
 	if text:find'%[PROMPT%]' then
 		local parts = string.split(text, '%[PROMPT%]')
 		args = table.union({}, args, {canCancel=false})
-		local _, k = client:prompt(parts:sub(2), parts[1], args)
+		local _, k = gameState.client:prompt(parts:sub(2), parts[1], args)
 print('got promptIndex', promptIndex)
 		promptIndex = k
 		return
@@ -1021,7 +920,7 @@ print('got promptIndex', promptIndex)
 	-- if it's async then we are gonna wanna run it on another thread tho right?
 	if args?.async then
 		local th = fork(||do
-			local win = client:dialog(text, args)
+			local win = gameState.client:dialog(text, args)
 			while not win.closed do
 				yield()
 			end
@@ -1030,7 +929,7 @@ print('got promptIndex', promptIndex)
 		assert(win, "expected win")	-- it has to run to the first yield, right?
 		return win, th
 	else
-		client:dialog(text, args)
+		gameState.client:dialog(text, args)
 	end
 end
 
@@ -1044,94 +943,6 @@ local callForDialogResult = |...|do
 	assert.type(choice, 'function')
 	-- can you have multiple callForDialogResult's after a dialog-PROMPT?
 	choice()
-end
-
--- global for stageargs to call
-scriptStopUserControl=||do
-	-- on start thread
-	client.canTurnCamera = false
-	client.canControlLeader = false
-	client.view.manual = true
-	for _,ent in ipairs(characters) do
-		-- reset walk speed ...
-		ent.walkSpeed = 7
-		-- reset all our animations before entering into script
-		ent.seq = nil
-	end
-	client.armies[currentPartyIndex].client = nil	-- don't do auto-follow or touch-triggers
-end
-
-scriptStartUserControl=||do
-	-- do we always regain party control after the event script ends?
-	client.canTurnCamera = true
-	client.canControlLeader = true
-	--- have view follow party
-	client.view.manual = false
-	for _,ent in ipairs(characters) do
-		-- reset walk speed ...
-		ent.walkSpeed = 7
-		-- reset all our animations before entering into script
-		ent.seq = nil
-	end
-	-- set the current army to the client's armies so that the touch-triggers register (TODO such a mess...)
-	client.armies[currentPartyIndex].client = client
-end
-
--- I should put this somewhere else I bet ...
--- TODO maybe a whole folder for the ff6 stuff?
-
-
--- global for src/stages.lua's loadStage args.randomBattleIndex (which is generated-stage-specific)
--- still autogen-centric
-formationBattle=|formationIndex|do
-	local Stage = require 'stage'
-
-	-- push hidden and solid
-	local charPush = {}
-	for i,ch in ipairs(characters) do
-		charPush[i] = {
-			hidden = ch.hidden,
-			solid = ch.solid,
-			standPos = ch.standPos:clone(),
-		}
-		ch.hidden = false
-		ch.solid = true
-	end
-	-- just clear it from npc since we're already saving state outside the entites
-	for i,n in ipairs(currentStage.npcs) do
-		n.hidden = true
-		n.solid = false
-	end
-
-	local battle, monsterArmy = Stage.battleAgainstFormation(client, formationIndex)
-
-	-- wait for battle to finish
-	join(battle.updateThread)
-
-	-- remove monsters
-	for _,ent in ipairs(monsterArmy.ents) do
-		ent:delete()
-	end
-
-	--[[ here or in battle.lua?
-	if we lost then
-		death animation
-		reload / new game
-	end
-	--]]
-
-	-- pop hidden and solid
-	for i,ch in ipairs(characters) do
-		local pop = charPush[i]
-		ch.hidden = pop.hidden
-		ch.solid = pop.solid
-		ch:setStandPos(pop.standPos:unpack())
-	end
-	-- restore
-	for i,n in ipairs(currentStage.npcs) do
-		n.hidden = npcState[i].hidden
-		n.solid = npcState[i].solid
-	end
 end
 
 -- TODO rename to 'eventBattle'
@@ -4499,30 +4310,33 @@ end -- return
 local scene = {}
 
 scene.startClient = |:, client_, loaded|do
-	client = client_
+	assert(client_)
+	gameState.client = client_
+
+	-- and here's where we hide characters while they are not being used
 	-- do things through the generated game script
 	-- to do this, make sure the 0-15 characters are first generated
 	-- even if they aren't put in any stage
 	-- but they need a stage
 	-- time to put them in a dummy loaded stage
-	dummyStage = loadStage(stageIndexForName!["generated dummy"])
-	dummyStage.onClientExitBorder = nil -- instead, there should be touch-triggers everywhere ...
-	currentStage = dummyStage	-- for charSetParty on GameStart before setMap is called
+	gameState.dummyStage = loadStage(stageIndexForName!["generated dummy"])
+	gameState.dummyStage.onClientExitBorder = nil -- instead, there should be touch-triggers everywhere ...
+	gameState.currentStage = gameState!.dummyStage	-- for charSetParty on GameStart before setMap is called
 
-	client.stage = currentStage
+	gameState.client.stage = gameState.currentStage
 
 	-- also make dummy armies.  1-3 is typical 1-3, 4 is view-only?
 	for i=1,4 do
-		client.armies[i] = Army{
+		gameState.client.armies[i] = Army{
 			affiliation = 'good',
-			player = client.player,
+			player = gameState.client.player,
 			-- don't set client tho, cuz that is atm tied to party-follow stuff, and don't do that? idk, it's a mess wip
 		}
 	end
-	client.army = client.armies[1]
+	gameState.client.army = gameState.client.armies[1]
 
-	view = BattleEnt{	-- BattleEnt just so it can go in an army, just so it can have a stage, just so client can have a stage ...
-		stage = dummyStage,
+	gameState.view = BattleEnt{	-- BattleEnt just so it can go in an army, just so it can have a stage, just so client can have a stage ...
+		stage = gameState.dummyStage,
 		name = 'view',
 		standPos = vec3(0, 0, 0),
 		dirIndex = 0,
@@ -4533,21 +4347,21 @@ scene.startClient = |:, client_, loaded|do
 		hidden = true,
 	}
 	-- even when the party is nonzero the view will move, so ...
-	client.view.tiltUpAngle = 10
-	client.view.distBase = 1
-	client.view.altBase = 8
+	gameState.client.view.tiltUpAngle = 10
+	gameState.client.view.distBase = 1
+	gameState.client.view.altBase = 8
 	-- TODO dist and alt, but they are now based on zoomParam...
-	client.view.manual = true
+	gameState.client.view.manual = true
 
 	-- how to even handle view-as-ent ...
 	for i=0,15 do
-		charArmies[1+i] = Army{affiliation='good', player=Player()}
-		characters[1+i] = BattleEnt{
-			stage = dummyStage,
+		gameState.charArmies[1+i] = Army{affiliation='good', player=Player()}
+		gameState.characters[1+i] = BattleEnt{
+			stage = gameState.dummyStage,
 			name = '??????',
 			standPos = vec3(0, 0, 0),
 			dirIndex = 0,
-			army = charArmies![1+i],
+			army = gameState.charArmies![1+i],
 			-- match init jobs by the anim names
 			job = select(2, table.findi(jobs, nil, |j| do
 assert.type(j.sprite, 'string')
@@ -4556,7 +4370,7 @@ assert.type(anims![1+i].name, 'string')
 			end)),
 		}
 		-- should we start all characters invisible, or just the party characters?
-		characters[1+i].hidden = true
+		gameState.characters[1+i].hidden = true
 	end
 
 	--[[
@@ -4594,16 +4408,16 @@ end
 -- TODO just do a drawThread?
 scene.updateClient = |:, client|do
 	-- manual update view until I do this in client.lua ...
-	if view
+	if gameState.view
 	and client.view.manual
 	then
 		-- manual means client tracks view-ent
-		client.view.destCenter:set(view.pos)
+		client.view.destCenter:set(gameState.view.pos)
 	else
 		-- not-manual means view-ent tracks client?
 		local leader = client?.army?.leader
 		if leader then
-			view:setStandPos(leader.standPos:unpack())
+			gameState.view:setStandPos(leader.standPos:unpack())
 		end
 	end
 end

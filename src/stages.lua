@@ -1243,7 +1243,8 @@ loadStage = |index|do
 			local fork = require 'util'.fork
 			fork(||do
 				local formationIndex, chooseNextFour = require 'monsterstats'.getMonsterRandomBattleArgs(randomBattleIndex)
-				formationBattle(formationIndex)
+				local gameState = require 'ff6.gamestate'
+				gameState.formationBattle(formationIndex)
 			end)
 		end
 	end

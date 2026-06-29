@@ -223,6 +223,7 @@ these are all outside vs inside flags:
 	f:write('\tdrawBackground = Stage.drawBackground_black,\n')
 	f:write('\tonload = |stage|do\n')
 	f:write('\t\tlocal npcs = {}\n')	-- keep track of npcs for the generated script's object commands
+	f:write("\t\tlocal entranceSetMap = require 'ff6.gamestate'.entranceSetMap\n")
 	f:write('\t\tstage.npcs = npcs\n')
 
 	for npcIndexPlus1,n in ipairs(mapInfo.npcs) do
