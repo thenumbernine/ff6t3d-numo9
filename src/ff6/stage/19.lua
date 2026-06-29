@@ -126,16 +126,18 @@ stageArgs:insert{
 		}
 
 		-- maps[19].bigdoors[0] = {pos={x=35, y=1}, length=0x05, mapIndex=0x027, destFacingDir=0x0, unknown_3_6=0x0, dest={x=26, y=52}}
-		Entrance{
+		TouchTrigger{
 			stage = stage,
 			pos = vec3(35, 62, 1),
 			size = vec3(6, 1, 1),
-			destStage = "generated maps #39",
-			destPos = vec3(26, 11, 0),
-			turnDirIndex = 3 & (1 - 0),
-			zLevel = 0,
-			setParentMap = 0,
-			showDestName = 0,
+			onPlayerTouch=|...| entranceSetMap(||{
+				mapIndex = 39,
+				pos = {26, 52},
+				dir = 0,
+				zLevel = 0,
+				setParentMap = 0,
+				showDestName = 0,
+			}, ...),
 		}
 	end,
 }

@@ -1688,13 +1688,6 @@ Client.update = |:|do
 
 	-- handle map transitions here
 	-- see if we walked outside the stage
-if not ent.battle and stage.onClientStep then
-	print('should be stepping of pos moves...',
-		math.floor(ent.lastpos.x) ~= math.floor(ent.pos.x),
-		math.floor(ent.lastpos.y) ~= math.floor(ent.pos.y),
-		math.floor(ent.lastpos.z) ~= math.floor(ent.pos.z)
-	)
-end
 	if not ent.battle
 	and stage.onClientStep
 	and (

@@ -122,6 +122,7 @@ end
 -- never called by counterattack
 local passTurn=|...|do
 	local battle = monsterScripts!.battle
+	local ent = monsterScripts!.currentEnt
 	-- wait until not act is clear...
 	while ent.acted do
 		coroutine.yield()

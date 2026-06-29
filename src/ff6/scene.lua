@@ -793,6 +793,7 @@ local setMap = |args|do
 	currentStage = loadStage(stageIndexForName!["generated maps #"..math.floor(args!.mapIndex)])
 	currentStage.onClientExitBorder = ||do end -- instead, there should be touch-triggers everywhere ...
 print('setMap', args.mapIndex)
+
 	-- and move all previously createObj'd objs into it ...
 	-- or just move the clients army into it?
 	-- note there is a separate move-party-to-map command...
@@ -801,7 +802,9 @@ print('setMap', args.mapIndex)
 		currentStage.size.y-1-args.pos[2],
 		0)
 	view.army:moveToStage(currentStage, destPos)	-- necessary or nah?
+
 	client.stage = currentStage	-- client always use this stage, regardless of his army/ents
+
 	client.view.destCenter:set(destPos)
 	-- move all? current? any?
 	-- hmm but don't set the entities positions? I guess? or do?
@@ -846,6 +849,22 @@ print('setMap', args.mapIndex)
 		end
 	end
 --]]
+end
+
+-- global for src/ff6/stage/*.lua Entrance->TouchTrigger (so I can fix the client.stage)
+entranceSetMap = |getArgs, touchEnt, who|do
+	-- only operate on human players
+	local army = who.army
+	if not army then return end
+	local client = army.client
+	if not client then return end
+
+	local args = getArgs()
+	setMap{
+		mapIndex = args!.mapIndex,
+		pos = args!.pos,	-- not flipped so setMap() can flip it
+		dir = args!.dir,
+	}
 end
 
 -- this is supposed to modify tiles, but meh
@@ -1062,13 +1081,10 @@ end
 -- TODO maybe a whole folder for the ff6 stuff?
 
 
-
-local battle = |args|do
-	local eventBattleOptions = require 'monsterstats'.eventBattleOptions
-	local formationIndex = table.pickRandom(eventBattleOptions![args!.eventBattleOptionsIndex])
+-- global for src/stages.lua's loadStage args.randomBattleIndex (which is generated-stage-specific)
+-- still autogen-centric
+formationBattle=|formationIndex|do
 	local Stage = require 'stage'
-
-	scriptStartUserControl()	-- regain control for battle
 
 	-- push hidden and solid
 	local charPush = {}
@@ -1116,6 +1132,16 @@ local battle = |args|do
 		n.hidden = npcState[i].hidden
 		n.solid = npcState[i].solid
 	end
+end
+
+-- TODO rename to 'eventBattle'
+-- only 'args.eventBattleOptionsIndex' used for eventBattleOptions getting formationIndex  
+-- maybe I should call this 'eventBattle' ?
+local battle = |args|do
+	scriptStartUserControl()	-- regain control for battle
+
+	local eventBattleOptions = require 'monsterstats'.eventBattleOptions
+	formationBattle(table.pickRandom(eventBattleOptions![args!.eventBattleOptionsIndex]))
 
 	scriptStopUserControl()	-- back you go
 end
@@ -4480,9 +4506,10 @@ scene.startClient = |:, client_, loaded|do
 	-- but they need a stage
 	-- time to put them in a dummy loaded stage
 	dummyStage = loadStage(stageIndexForName!["generated dummy"])
+	dummyStage.onClientExitBorder = nil -- instead, there should be touch-triggers everywhere ...
 	currentStage = dummyStage	-- for charSetParty on GameStart before setMap is called
+
 	client.stage = currentStage
-	client.stage.onClientExitBorder = nil -- instead, there should be touch-triggers everywhere ...
 
 	-- also make dummy armies.  1-3 is typical 1-3, 4 is view-only?
 	for i=1,4 do

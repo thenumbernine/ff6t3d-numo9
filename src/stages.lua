@@ -1225,27 +1225,26 @@ loadStage = |index|do
 	onload?(stage)
 	stages[index] = stage
 
+	-- currently only for generated stages, so I'll use some generated-stage-specific stuff here ...
 	local randomBattleIndex = args.randomBattleIndex
 	if randomBattleIndex then
-print('loadStage randomBattleIndex', randomBattleIndex) 		
 		assert.eq(stage.onClientStep, nil, "can't randomBattleIndex and onClientStep, TODO just fwd one to the other")
 		-- hmm why is this not getting called...
 		stage.onClientStep = |:, playerEnt|do
-print('stage onClientStep')			
 			local army = playerEnt!.army
 			local client = army!.client
 			-- encounter rate is based on tile properties (rarely ... but it is at least in the first Narshe & Figaro zones ...)
 			-- and on whether you have charm bangle equipped.
 			client.worldEncounterStepCounter += 192 * army:getEncounterRate()
-print('client.worldEncounterStepCounter', client.worldEncounterStepCounter)			
 			local r = math.random(0,255)
 			if r >= (client.worldEncounterStepCounter >> 8) then return end
 			client.worldEncounterStepCounter = 0
 
-print('doing random battle', randomBattleIndex)
-			local battleArgs = require 'monsterstats'.getMonsterRandomBattle(randomBattleIndex)
-			battleArgs.client = client
-			Stage.placeMonstersAndFightClient(battleArgs)
+			local fork = require 'util'.fork
+			fork(||do
+				local formationIndex, chooseNextFour = require 'monsterstats'.getMonsterRandomBattleArgs(randomBattleIndex)
+				formationBattle(formationIndex)
+			end)
 		end
 	end
 

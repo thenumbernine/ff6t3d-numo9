@@ -26,7 +26,7 @@ path(arg[0]):getdir():cd()
 
 -- output to scripts/stageargs/
 -- TODO organize autogen of ff6 stuff, like 'dbgen' in old TacticsLua
-local outSrcDir = path'stage'
+local outSrcDir = path'../src/ff6/stage'
 outSrcDir:mkdir()
 
 local outPalDir = path'palettes'
@@ -44,7 +44,7 @@ ok so the airship palette will be useful
 but all the others ... hmm ...
 --]]
 --------------------------  palettes --------------------------
--- [==[
+--[==[
 do
 	local f = assert((outSrcDir/'palettes.lua'):open'w')
 	f:write'\n'
@@ -125,8 +125,12 @@ end
 
 --------------------------  stage args --------------------------
 
--- TODO output this one file per map
+--[[ all
 for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
+--]]
+-- [[ needed so far
+for _,mapIndex in ipairs{5, 18, 19, 20, 23, 39, 41, 244} do
+--]]
 	local f = assert((outSrcDir/(mapIndex..'.lua')):open'w')
 
 	f:write[[
@@ -259,7 +263,7 @@ these are all outside vs inside flags:
 		f:write('\t\tTreasure{\n')
 		f:write('\t\t\tstage = stage,\n')
 		f:write('\t\t\tstandPos = vec3('..x..', '..y..', 0),\n')
-		f:write('\t\t', "gameStateKey = 'treasureFlag"..t.flag.."',\n")
+		f:write("\t\t\tgameStateKey = 'treasureFlag"..t.flag.."',\n")
 		if t.type == 0 then
 			f:write('\t\t\tonAct = |ent, clientEnt, client| client:dialog"Empty!",\n')
 		elseif t.type == 1 then
@@ -271,7 +275,7 @@ these are all outside vs inside flags:
 			local formation = game.formations + t.battleOrItemOrGP
 			for k=1,6 do
 				if formation:getMonsterActive(k) then
-					f:write("\t\t\t\tmonsters['"..game.monsterNames[formation:getMonsterIndex(k)].."',\n")
+					f:write("\t\t\t\tmonsters['"..game.monsterNames[formation:getMonsterIndex(k)].."'],\n")
 				end
 			end
 			-- then if you want, game.formation2s[i] holds all the extra info, like music, back, pincer, etc
@@ -306,30 +310,21 @@ these are all outside vs inside flags:
 		local x = d.pos.x
 		local y = mapHeight-1 - d.pos.y
 
-		local destX, destY
-		if d.mapIndex ~= 511 then
-			local destMapInfo = game.getMap(d.mapIndex)
-			local destLayerSizes = destMapInfo.layerSizes
-			local destMapWidth, destMapHeight = destLayerSizes[1].x, layerSizes[1].y
-			destX = d.dest.x
-			destY = destMapHeight-1 - d.dest.y
-		else
-			-- TODO separate handler for when it's setting to the parent-map...
-			destX, destY = d.dest.x, d.dest.y
-		end
-
 		f:write('\n')
 		f:write('\t\t-- maps['..mapIndex..'].doors['..doorIndex..'] = '..d, '\n')
-		f:write('\t\tEntrance{\n')
+		f:write('\t\tTouchTrigger{\n')
 		f:write('\t\t\tstage = stage,\n')
 		f:write('\t\t\tpos = vec3('..x..', '..y..', 1),\n')
-		f:write('\t\t\tdestStage = "generated maps #'..d.mapIndex..'",\n')
-		f:write('\t\t\tdestPos = vec3('..destX..', '..destY..', 0),\n')
-		f:write('\t\t\tturnDirIndex = 3 & (1 - '..d.destFacingDir..'),\n')	-- TODO this also needs the current direction factored out of it ... or a new arg for Entrance for direclty-setting the direciton (instead of offsetting it)
+		f:write('\t\t\t\tsize = vec3(1, 1, 1),\n')
+		f:write('\t\t\tonPlayerTouch=|...| entranceSetMap(||{\n')
+		f:write('\t\t\t\tmapIndex = '..d.mapIndex..',\n')
+		f:write('\t\t\t\tpos = {'..d.dest.x..', '..d.dest.y..'},\n')
+		f:write('\t\t\t\tdir = '..d.destFacingDir..',\n')
 		-- TODO implement these
-		f:write('\t\t\tzLevel = '..d.zLevel..',\n')
-		f:write('\t\t\tsetParentMap = '..d.setParentMap..',\n')
-		f:write('\t\t\tshowDestName = '..d.showDestName..',\n')
+		f:write('\t\t\t\tzLevel = '..d.zLevel..',\n')
+		f:write('\t\t\t\tsetParentMap = '..d.setParentMap..',\n')
+		f:write('\t\t\t\tshowDestName = '..d.showDestName..',\n')
+		f:write('\t\t\t}, ...),\n')
 		f:write('\t\t}\n')
 	end
 
@@ -337,18 +332,6 @@ these are all outside vs inside flags:
 		local doorIndex = doorIndexPlus1-1
 		local x = d.pos.x
 		local y = mapHeight-1 - d.pos.y
-
-		local destX, destY
-		if d.mapIndex ~= 511 then
-			local destMapInfo = game.getMap(d.mapIndex)
-			local destLayerSizes = destMapInfo.layerSizes
-			local destMapWidth, destMapHeight = destLayerSizes[1].x, layerSizes[1].y
-			destX = d.dest.x
-			destY = destMapHeight-1 - d.dest.y
-		else
-			-- TODO separate handler for when it's setting to the parent-map...
-			destX, destY = d.dest.x, d.dest.y
-		end
 
 		local sizeX, sizeY = 1, 1
 		if d.vertical == 0 then
@@ -359,17 +342,19 @@ these are all outside vs inside flags:
 		end
 		f:write('\n')
 		f:write('\t\t-- maps['..mapIndex..'].bigdoors['..doorIndex..'] = '..d, '\n')
-		f:write('\t\tEntrance{\n')
+		f:write('\t\tTouchTrigger{\n')
 		f:write('\t\t\tstage = stage,\n')
 		f:write('\t\t\tpos = vec3('..x..', '..y..', 1),\n')
 		f:write('\t\t\tsize = vec3('..sizeX..', '..sizeY..', 1),\n')
-		f:write('\t\t\tdestStage = "generated maps #'..d.mapIndex..'",\n')
-		f:write('\t\t\tdestPos = vec3('..destX..', '..destY..', 0),\n')
-		f:write('\t\t\tturnDirIndex = 3 & (1 - '..d.destFacingDir..'),\n')
+		f:write('\t\t\tonPlayerTouch=|...| entranceSetMap(||{\n')
+		f:write('\t\t\t\tmapIndex = '..d.mapIndex..',\n')
+		f:write('\t\t\t\tpos = {'..d.dest.x..', '..d.dest.y..'},\n')
+		f:write('\t\t\t\tdir = '..d.destFacingDir..',\n')
 		-- TODO implement these
-		f:write('\t\t\tzLevel = '..d.zLevel..',\n')
-		f:write('\t\t\tsetParentMap = '..d.setParentMap..',\n')
-		f:write('\t\t\tshowDestName = '..d.showDestName..',\n')
+		f:write('\t\t\t\tzLevel = '..d.zLevel..',\n')
+		f:write('\t\t\t\tsetParentMap = '..d.setParentMap..',\n')
+		f:write('\t\t\t\tshowDestName = '..d.showDestName..',\n')
+		f:write('\t\t\t}, ...),\n')
 		f:write('\t\t}\n')
 	end
 	f:write[[

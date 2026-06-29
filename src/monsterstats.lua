@@ -412,14 +412,14 @@ local getFormationMonsters=|formationIndex|do
 end
 
 -- TODO where to put this ...
-local getMonsterRandomBattle = |randomBattleIndex|do
+local getMonsterRandomBattleArgs = |randomBattleIndex|do
 	-- odds of each are 5:5:5:1
 	local groupIndex = math.floor(math.random(0,15) / 5)
 	local formationEntry = peekw(monsterRandomBattleAddr + (randomBattleIndex << 3) + (groupIndex << 1))
 	local formationIndex = 0x7fff & formationEntry
 	local chooseFromNextFour = 0 ~= 0x8000 & formationEntry
 	-- TODO don't use names, use indexes
-	return getFormationMonsters(formationIndex)
+	return formationIndex,  chooseFromNextFour
 end
 
 
@@ -688,7 +688,7 @@ local eventBattleOptions = {
 
 return {
 	monsterStats = monsterStats,
-	getMonsterRandomBattle = getMonsterRandomBattle,
+	getMonsterRandomBattleArgs = getMonsterRandomBattleArgs,
 	eventBattleOptions = eventBattleOptions,
 	getFormationMonsters = getFormationMonsters,
 }

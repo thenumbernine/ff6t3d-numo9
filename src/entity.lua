@@ -339,6 +339,9 @@ end
 Entity.draw = |:,client|do
 	if self.hidden then return end
 
+	-- this attr is used with monster-script's setVis for when an entity is part of a battle but removed from it by some means (sneeze, scripted event, etc)
+	if self.battle and self:hasAttribute'RemovedFromBattle' then return end
+
 	local view = client.view
 
 --[[ TODO debugging, or merge this with battle stuff?
