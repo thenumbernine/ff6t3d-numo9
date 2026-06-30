@@ -177,16 +177,16 @@ function Calc:attackHits(defender, attacker, weapon, spell)
 		hitChance = attacker:stat'hitChance'
 	end
 
-	trace('testing for dead...')
+print('testing for dead...')
 	-- can't target dead, unless we say so
 	if defender.hp == 0 and not (spell and spell.targetDead) then return false, 'nomiss' end
 
-	trace('hits if level divides')
+print('hits if level divides')
 	if spell and spell.hitsIfLevelDivides then
 		return defender.level % hitChance == 0
 	end
 
-	trace('testing attributes')
+print('testing attributes')
 
 	hitChance = defender:getAttributeMethodModifier{method='modifyHitChanceReceived', value=hitChance, attacker=attacker, weapon=weapon, spell=spell}
 	if hitChance == true or hitChance == false then return hitChance end
@@ -194,14 +194,14 @@ function Calc:attackHits(defender, attacker, weapon, spell)
 	hitChance = attacker:getAttributeMethodModifier{method='modifyHitChanceDealt', value=hitChance, defender=defender, weapon=weapon, spell=spell}
 	if hitChance == true or hitChance == false then return hitChance end
 
-	trace('testing mortal protection-from-death')
+print('testing mortal protection-from-death')
 	if spell and spell.mortalAttack then
 		if defender:stat'protectionFromDeath' then		-- technically this is immune-to-the-'dead'-attribute, but the game uses it as protection from mortal attacks
 			return false
 		end
 	end
 
-	trace('testing always hit')
+print('testing always hit')
 	if (weapon and weapon.alwaysHit) or (spell and spell.alwaysHit) then return true end
 
 	if not (spell and spell.evadeByStamina) then
@@ -241,7 +241,7 @@ function Calc:attackHits(defender, attacker, weapon, spell)
 	end
 
 	local frac = math.clamp((255 - evade * 2) + 1, 1, 255)
-	trace('testing atk hitChance '..hitChance..' * def evade '..evade..' frac '..frac)
+print('testing atk hitChance '..hitChance..' * def evade '..evade..' frac '..frac)
 	if hitChance * frac / 255 <= math.random(0,99) then return false end
 
 	if spell and spell.evadeByStamina then
@@ -249,7 +249,7 @@ function Calc:attackHits(defender, attacker, weapon, spell)
 		if not self:testStaminaHit(defender) then return false end
 	end
 
-	trace('passed')
+print('passed')
 	return true
 end
 
@@ -279,7 +279,7 @@ weapon.name == 'Sniper' ??? flags?
 ... works like 'Hawk Eye' bonus above
 --]]
 function Calc:dealDamage(defender, attacker, weapon, spell, multiTargetHalfDamage, weaponField)
-	trace('dealDamage weapon=',weapon and weapon.name,' spell=',spell and spell.name)
+print('dealDamage weapon=',weapon and weapon.name,' spell=',spell and spell.name)
 
 	local attackIsMagic = spell and not spell.physical
 
@@ -305,7 +305,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multiTargetHalfDamag
 	end
 
 	local attackElements = (weapon and weapon.elementsDamage) or (spell and spell.elements)
-	trace('attack elements', table.unpack(attackElements or {}))
+print('attack elements', table.unpack(attackElements or {}))
 
 	local critical = false
 	if not spell then
@@ -510,24 +510,24 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multiTargetHalfDamag
 	dmg = defender:getAttributeMethodModifier{method='modifyDamageReceived', value=dmg, attacker=attacker, weapon=weapon, spell=spell, attackElements=attackElements}
 	if not dmg then return end	-- if modifyDamageReceived explicitly returned 'false' then no more damage
 
-	trace('defender attributes:', table.unpack(table.mapi(defender.attributes, function(v) return v.name end)))
-	trace('after defender attributes: ',dmg)
+print('defender attributes:', table.unpack(table.mapi(defender.attributes, function(v) return v.name end)))
+print('after defender attributes: ',dmg)
 
 	-- setting and removing attributes
 
 	local damageAttributes = (spell and spell.attributes) or (weapon and weapon.attributes)
-	trace('setting attributes ', table.unpack(damageAttributes or {}))
+print('setting attributes ', table.unpack(damageAttributes or {}))
 	if damageAttributes then
 		defender:setAttributes(damageAttributes)
 	end
 
 	local attributesRemoved = (spell and spell.attributesRemoved) or (weapon and weapon.attributesRemoved)
-	trace('removingn attributes ', table.unpack(attributesRemoved or {}))
+print('removing attributes ', table.unpack(attributesRemoved or {}))
 	if attributesRemoved then
 		defender:removeAttributes(attributesRemoved)
 	end
 
-	trace('defender attributes:', table.unpack(table.mapi(defender.attributes, function(v) return v.name end)))
+print('defender attributes:', table.unpack(table.mapi(defender.attributes, function(v) return v.name end)))
 
 	-- taking life and killing things
 
@@ -726,13 +726,6 @@ end
 
 function Calc:entDied(ent)
 	ent:setDead(true)
-	--[[
-	-- also in part of Entity:setDead
-	-- not sure how to straighten things out
-	ent:resetSeq()
-	ent.canBattle = false	-- whether they can trigger a battle
-	ent:setSolid(false)
-	--]]
 
 	--attackSound:setBuffer(attackDeadSoundBuffer)
 

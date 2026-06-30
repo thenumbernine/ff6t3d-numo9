@@ -498,25 +498,24 @@ battleAIAct functions are designed to span multiple turns...
 so I will have to start them as coroutines, or continue them if coroutine is still active...
 --]]
 Battle.runAITurn = |:|do
+	local monsterBattleScriptEnv = require 'ff6.monster-battle-script-env'
 	local ent = self!.currentEnt
 
 	-- so tempted to do my debug.setmetatables on the Lua primitive types...
 	if not ent.battleAIThread then
-		if ent.battleAIAct then
-			ent.battleAIThread = coroutine.create(ent.battleAIAct)
-		else
-			ent.battleAIThread = coroutine.create(self.aiBehavior_default)
-		end
+		local cb = ent.battleAIAct or self.aiBehavior_default
+		ent.battleAIThread = coroutine.create(cb)
+
+		-- setup state before resuming
+		local ctx = {}
+		ctx.battle = self
+		ctx.currentEnt = ent
+		monsterBattleScriptEnv.contextPerThread[ent.battleAIThread] = ctx
 	end
 
 	assert(ent.battleAIThread)
 	--assert.eq(coroutine.status(ent.battleAIThread), 'suspended')	-- but it'll be 'normal' if it is blocked because it resumed another coroutine that itself is suspended, is that right?
 	assert.ne(coroutine.status(ent.battleAIThread), 'dead')
-
-	-- setup state before resuming
-	local monsterBattleScriptEnv = require 'ff6.monster-battle-script-env'
-	monsterBattleScriptEnv.battle = self
-	monsterBattleScriptEnv.currentEnt = ent
 
 	-- keep spinning the monster battle ai thread until it finally acts ... or finishes ... or errors
 	while self.currentEnt == ent and not ent.acted do
@@ -527,11 +526,13 @@ Battle.runAITurn = |:|do
 		-- coroutine.status(ent.battleAIThread) == 'dead' then
 			print('Battle.runAITurn ent.battleAIThread failed:', msg)
 			print(traceback(ent.battleAIThread))
+			monsterBattleScriptEnv.contextPerThread[ent.battleAIThread] = nil
 			ent.battleAIThread = nil
 			break
 		else	-- did run successfully... could be finished ("dead"), or blocking ("suspended" or "normal")
 			-- clear if it's finished
 			if coroutine.status(ent.battleAIThread) == 'dead' then
+				monsterBattleScriptEnv.contextPerThread[ent.battleAIThread] = nil
 				ent.battleAIThread = nil
 				break
 			end
@@ -1135,16 +1136,31 @@ end
 
 -- run on all enemies whether targeted or not, and use script's "wasTargeted" to determine
 Battle.handleAIReact=|:,attacker, hitEnts|do
-	local monsterBattleScriptEnv = require 'ff6.monster-battle-script-env'
-	monsterBattleScriptEnv.battle = self
-	monsterBattleScriptEnv.hitEnts = hitEnts
 	for _,army in ipairs(self.armies) do
-		-- do enemies react to other enemies spells?
+		-- do enemies react to other enemies actions?
+		-- or only to player actions?
 		if army ~= attacker.army then
 			for _,ent in ipairs(army.ents) do
-				if ent.battleAIReact then
-					monsterBattleScriptEnv.currentEnt = ent
-					ent:battleAIReact()
+				local cb = ent.battleAIReact
+				if cb then
+					-- needs a new thread for contextPerThread's sake
+					local th = fork(||do
+						yield()
+						cb(ent)
+					end)
+
+					local ctx = {}
+					ctx.battle = self
+					ctx.attacker = attacker
+					ctx.hitEnts = hitEnts
+					ctx.currentEnt = ent
+
+					local monsterBattleScriptEnv = require 'ff6.monster-battle-script-env'
+					monsterBattleScriptEnv.contextPerThread[th] = ctx
+
+					join(th)
+
+					monsterBattleScriptEnv.contextPerThread[th] = nil
 				end
 			end
 		end

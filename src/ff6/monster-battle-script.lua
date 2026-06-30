@@ -3835,6 +3835,7 @@ return {
 	},
 	[256] = {	--  0x0f9fef-0x0fa032 Whelk
 		act=|:|do
+print('Whelk shell act', self)
 			if not battleFlagGet(24)
 			then
 				battleFlagToggle(24)
@@ -3856,6 +3857,9 @@ return {
 			end--if
 		end,
 		react=|:|do
+print('Whelk shell react', self)
+print('Whelk shell isDead', isDead(self))
+print('Whelk shell wasTargeted', wasTargeted())
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -6059,11 +6063,15 @@ return {
 	},
 	[308] = {	--  0x0fb2bb-0x0fb2c9 Head
 		act=|:|do
+print('Whelk Head act', self)
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
 		react=|:|do
+print('Whelk Head react', self)
+print('Whelk Head isDead', isDead(self))
 			if isDead(self)
 			then
+print('hiding all enemies...')
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 		end,

@@ -2,7 +2,7 @@
 -- THE GENERATED SCRIPT'S BINDING LAYER                       --
 ----------------------------------------------------------------
 -- this provides the functions that will go into the setfenv() of the generated 'monster-battle-script'
--- so I can do all the glue code in one place 
+-- so I can do all the glue code in one place
 -- and only add one extra line in the generated code
 -- and not need to add namespace to every function call
 
@@ -11,6 +11,13 @@ local env = setmetatable({}, {__index=_G})
 
 setfenv(1, env)
 -- now non-locals will be written to 'env'
+
+-- extra trick to this, with 'act' and 'react' needing lots of state vars, and me not wanting to pass all them as a var each time ...
+-- i'll do a per-thread lookup for context-objects here as well
+-- and then run each act() and react() on a new thread, and prep it in advance
+-- and make sure to clean it up when the thread is done
+contextPerThread = {}
+ctx=||contextPerThread![coroutine.running()]
 
 local range = require 'ext.range'
 
@@ -35,8 +42,9 @@ end
 local nextAttackTargets
 
 doAttack = |attackIndex|do
-	local battle = env!.battle
-	local ent = env!.currentEnt
+	local battle = ctx()!.battle
+	local ent = ctx()!.currentEnt
+	local attacker = ctx().attacker	-- optional for react() only
 
 	-- if a previous .acted / doAttack in this thread has already ran then block and wait until the next turn...
 	-- so that two or more attacks in a row means what to do in two successive turns ... right?
@@ -54,18 +62,6 @@ doAttack = |attackIndex|do
 		print("!!! couldn't find spell "..attackIndex)
 		return
 	end
-
-	--[[ TODO more ai behavior but with attacker as our target?
-	-- or nah for counter-attack we shouldn't be moving?
-	-- .attacker and .tile only exists for counter-attacks
-	local attacker = env.attacker
-	local tile = env.tile
-
-	if not attacker.standPos then
-		print("!!! tried to counter an attacker but it had no standPos")
-		return
-	end
-	--]]
 
 	-- TODO battle:aiBehavior_moveToAndAttackTargets(getTargetIter(nextAttackTargets))
 
@@ -113,7 +109,7 @@ end
 
 pickAttack=|...| do
 print('pickAttack', ...)
-	local ent = env!.currentEnt
+	local ent = ctx()!.currentEnt
 	-- maybe courtesy of Lobo's multiple pickAttack's
 	-- maybe this only runs if we haven't acted?
 	if ent.acted then return end
@@ -121,8 +117,8 @@ print('pickAttack', ...)
 end
 
 local randomTarget=||do
-	local battle = env!.battle
-	local ent = env!.currentEnt
+	local battle = ctx()!.battle
+	local ent = ctx()!.currentEnt
 
 	local options = table()
 	for _,army in ipairs(battle.armies) do
@@ -141,8 +137,8 @@ end
 
 -- never called by counterattack
 passTurn=|...|do
-	local battle = env!.battle
-	local ent = env!.currentEnt
+	local battle = ctx()!.battle
+	local ent = ctx()!.currentEnt
 	-- wait until not act is clear...
 	while ent.acted do
 		coroutine.yield()
@@ -152,7 +148,7 @@ passTurn=|...|do
 end
 
 wasTargeted=|...|
-	not not env.hitEnts:find(env.currentEnt)
+	not not ctx()!.hitEnts:find(ctx()!.currentEnt)
 
 -- dead? or counts-towards-loss?
 -- cuz if it's a zombie it's not inactive but counts towards loss?
@@ -162,7 +158,7 @@ isDead=|ent|do
 	assert.type(ent, 'table')
 	for i=0,5 do
 		if ent == enemyFormationSlot[i] then
-			local army = env.currentEnt.army
+			local army = ctx()!.currentEnt.army
 			return select(2, army.ents:find(nil, |e| e.formationPlace == i))
 		end
 	end
@@ -189,14 +185,14 @@ isAlive=|...| not isDead(...)
 
 numEnemiesAlive=|...|
 	#table():append(
-		env!.battle.armies:mapi(|army| army.ents)
+		ctx()!.battle.armies:mapi(|army| army.ents)
 	):filter(|ent| isAlive(ent))
 
 -- do they all use the same number codes?
 local getTargetIter=|...|do
 	local args = table.pack(...)
-	local battle = env!.battle
-	local ent = env!.currentEnt
+	local battle = ctx()!.battle
+	local ent = ctx()!.currentEnt
 	local army = ent.army
 
 	-- yield arg if you can
@@ -222,8 +218,8 @@ local getTargetIter=|...|do
 		or arg == 'targeting target' -- ??? same as attacker?
 		then
 			-- only assigned for counter-attacks ... hmmm
-			if env.attacker then
-				coroutine.yield(env.attacker)
+			if ctx().attacker then
+				coroutine.yield(ctx().attacker)
 			end
 			return
 		end
@@ -335,7 +331,7 @@ local getTargetIter=|...|do
 end
 
 dialog=|text|do
-	local battle = env!.battle
+	local battle = ctx()!.battle
 	battle:tellAllClients(text)
 end
 
@@ -349,9 +345,9 @@ args
 .dontEndBattle = hide-but-dont-end-battle
 --]]
 setVis=|args|do
-print('setVis')
+print('setVis target=', args.targets)
 	local visible = args!.visible
-	for _,targetEnt in getTargetIter(args!.targets) do
+	for _,targetEnt in getTargetIter(table.unpack(args!.targets)) do
 print('setVis', visible, 'on', targetEnt)
 		-- remove all from battle?
 		-- instant win?
@@ -380,10 +376,10 @@ resetMonsterTimer=|ent|do
 end
 
 battleTimer=||
-	time() - env!.battle.battleTimer
+	time() - ctx()!.battle.battleTimer
 
 resetBattleTimer=||do
-	env!.battle.battleTimer = time()
+	ctx()!.battle.battleTimer = time()
 end
 
 return env
