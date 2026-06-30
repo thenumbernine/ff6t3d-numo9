@@ -1,7 +1,7 @@
 ----------------------------------------------------------------
 -- THE GENERATED GAME SCRIPT                                  --
 ----------------------------------------------------------------
-local env = require 'ff6.event-script-env'
+local env = setmetatable({}, {__index=require 'ff6.event-script-env'})
 setfenv(1, env)
 
 ---------------- Generic ----------------

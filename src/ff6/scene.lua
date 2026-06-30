@@ -16,8 +16,6 @@ local jobs = require 'jobs'
 
 local gameState = require 'ff6.gamestate'
 local eventScriptEnv = require 'ff6.event-script-env'
--- same obj as event-script-env but now loaded with the event-script functions
--- I could separate them and have event-script's fenv __index into event-script-env's ...
 local eventScript = require 'ff6.event-script'
 
 -- TODO get rid of scenes, just use the game script start function
