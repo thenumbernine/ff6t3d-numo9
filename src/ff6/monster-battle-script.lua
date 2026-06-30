@@ -3836,6 +3836,8 @@ return {
 	[256] = {	--  0x0f9fef-0x0fa032 Whelk
 		act=|:|do
 print('Whelk shell act', self)
+print('isDead(enemyFormationSlot[1])', isDead(enemyFormationSlot[1]))
+print('isAlive(enemyFormationSlot[1])', isAlive(enemyFormationSlot[1]))
 			if not battleFlagGet(24)
 			then
 				battleFlagToggle(24)
@@ -3844,28 +3846,29 @@ print('Whelk shell act', self)
 			if monsterTimer(self) > 20
 			and isDead(enemyFormationSlot[1])
 			then
+print('...dialog gruuu')
 				dialog("Gruuu……F")	-- 5
+print('...setting vis true')
 				setVis{visible=true, anim=9, targets={enemyFormationSlot[1]}}
+print('...reset timer')
 				resetMonsterTimer(self)
 			end--if
 			if monsterTimer(self) > 20
 			and isAlive(enemyFormationSlot[1])
 			then
+print('...dialog gruuu')
 				dialog("Gruuu……F")	-- 5
+print('...setting vis false')
 				setVis{visible=false, allowTargeting=false, anim=8, targets={enemyFormationSlot[1]}}
+print('...reset timer')
 				resetMonsterTimer(self)
 			end--if
 		end,
 		react=|:|do
 print('Whelk shell react, self=', self)
-print('isDead', isDead(self))
-print('ctx', ctx())
-print('currentEnt', ctx().currentEnt)
-print('currentEnt == self', ctx().currentEnt == self)
-print('hitEnts', ctx().hitEnts)
-print('#hitEnts', #ctx().hitEnts)
-print('hitEnts:find(currentEnt)', ctx().hitEnts:find(ctx().currentEnt))
+print('isDead(self)', isDead(self))
 print('Whelk shell wasTargeted', wasTargeted())
+-- two kinds of 'isDead' ...
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}

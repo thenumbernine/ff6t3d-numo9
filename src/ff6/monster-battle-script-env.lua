@@ -28,9 +28,19 @@ characters = require 'ff6.gamestate'.characters
 
 -- 0-5 placeholder for targeting to do a lookup in the battle's monster's .formationPlace
 enemyFormationSlot = range(0,5):mapi(|i| ({}, i)):setmetatable(nil)
+assert.index(enemyFormationSlot, 0)
+assert.index(enemyFormationSlot, 1)
+assert.index(enemyFormationSlot, 2)
+assert.index(enemyFormationSlot, 3)
+assert.index(enemyFormationSlot, 4)
+assert.index(enemyFormationSlot, 5)
 
 -- 0-3 placeholder
 characterFormationSlot = range(0,3):mapi(|i| ({}, i)):setmetatable(nil)
+assert.index(characterFormationSlot, 0)
+assert.index(characterFormationSlot, 1)
+assert.index(characterFormationSlot, 2)
+assert.index(characterFormationSlot, 3)
 
 
 doBattleEvent=|eventIndex|do
@@ -148,7 +158,7 @@ passTurn=|...|do
 end
 
 wasTargeted=|...|
-	not not ctx()!.targetedEnts:find(ctx()!.currentEnt)
+	not not ctx()!.targetedEnts:findi(ctx()!.currentEnt)
 
 -- dead? or counts-towards-loss?
 -- cuz if it's a zombie it's not inactive but counts towards loss?
@@ -159,25 +169,35 @@ isDead=|ent|do
 	for i=0,5 do
 		if ent == enemyFormationSlot[i] then
 			local army = ctx()!.currentEnt.army
-			return select(2, army.ents:find(nil, |e| e.formationPlace == i))
+			for _,oent in ipairs(army.ents) do
+				if oent.formationPlace == i then
+					ent = oent
+					goto done
+				end
+			end
+print('!!! supposed to iter enemyFormationSlot['..i.."] but couldn't find it")
+			return true -- not found .. is dead?
 		end
 	end
 	for i=0,3 do
 		if ent == characterFormationSlot[i] then
 			for _,army in ipairs(battle.armies) do
 				if army.affiliation == 'good' then
-					local targetEnt = army.ents[1+j]
-					if targetEnt then
-						return targetEnt
+					if army.ents[1+j] then
+						ent = army.ents[1+j]
+						goto done
 					end
 				end
 			end
-			return
+			return true	-- not found is dead?
 		end
 	end
+::done::
 	local BattleEnt = require 'battleent'
 	assert.is(ent, BattleEnt)
-	return ent.dead
+	--return ent.dead
+	-- setVis(false) => RemovedFromBattle => 'true'
+	return ent:countsTowardsLose()
 end
 
 -- TODO what about edge states like zombie, petrify, etc?
@@ -186,7 +206,7 @@ isAlive=|...| not isDead(...)
 numEnemiesAlive=|...|
 	#table():append(
 		ctx()!.battle.armies:mapi(|army| army.ents)
-	):filter(|ent| isAlive(ent))
+	):filteri(|ent| isAlive(ent))
 
 -- do they all use the same number codes?
 local getTargetIter=|...|do
@@ -227,9 +247,11 @@ local getTargetIter=|...|do
 		-- check for enemyFormationSlot
 		for j=0,5 do
 			if arg == enemyFormationSlot[j] then
-				local targetEnt = select(2, army.ents:find(nil, |e| e.formationPlace == i))
+				local targetEnt = select(2, army.ents:findi(nil, |e| e.formationPlace == j))
 				if targetEnt then
 					coroutine.yield(targetEnt)
+				else
+print('!!! supposed to iter enemyFormationSlot['..j.."] but couldn't find it")
 				end
 				-- just do one
 				return
@@ -250,6 +272,8 @@ local getTargetIter=|...|do
 						return
 					end
 				end
+print('!!! supposed to iter characterFormationSlot['..j.."] but couldn't find it")
+				return
 			end
 		end
 
@@ -345,9 +369,14 @@ args
 .dontEndBattle = hide-but-dont-end-battle
 --]]
 setVis=|args|do
-print('setVis target=', args.targets)
 	local visible = args!.visible
-	for _,targetEnt in getTargetIter(table.unpack(args!.targets)) do
+	-- there's no case of setVis{visible=true, allowTargeting=...
+	-- only of setVisible{visible=false, allowTargeting=...
+	-- so I'll assume the default allowTargeting is true unless specified
+	-- but then why ever have setVis{visible=false, allowTargeting=true} ?
+	local allowTargeting = args.allowTargeting ?? true
+print('setVis target=', args.targets, visible, allowTargeting)
+	for targetEnt in getTargetIter(table.unpack(args!.targets)) do
 print('setVis', visible, 'on', targetEnt)
 		-- remove all from battle?
 		-- instant win?
@@ -358,11 +387,13 @@ print('setVis', visible, 'on', targetEnt)
 		-- Chadarnook
 		-- Larry (Moe Curly)
 		-- often paired with a setVis true & restoreHP
-		if visible then
-			targetEnt:removeAttribute'RemovedFromBattle'
-		else
+		targetEnt.hidden = not visible
+		if allowTargeting == false then
 			targetEnt:setAttribute'RemovedFromBattle'
+		else
+			targetEnt:removeAttribute'RemovedFromBattle'
 		end
+print('setVis target attrs:', table.unpack(table.mapi(targetEnt.attributes, |v| v.name)))
 	end
 end
 

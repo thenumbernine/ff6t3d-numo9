@@ -103,11 +103,6 @@ local formationBattle = gameState.formationBattle := |formationIndex|do
 	local join = require 'util'.join
 	join(battle.updateThread)
 
-	-- remove monsters
-	for _,ent in ipairs(monsterArmy.ents) do
-		ent:delete()
-	end
-
 	--[[ here or in battle.lua?
 	if we lost then
 		death animation

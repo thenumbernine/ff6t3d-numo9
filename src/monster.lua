@@ -33,6 +33,7 @@ Monster.init=|:, args, ...|do
 
 	-- for vanilla game battle scripts that reference monsters by their formation place
 	self.formationPlace = args?.formationPlace
+print('!!! creating monster', self.name, 'formationPlace', self.formationPlace)
 
 	self.battleAIAct = args?.battleAIAct
 	self.battleAIReact = args?.battleAIReact

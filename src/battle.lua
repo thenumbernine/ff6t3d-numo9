@@ -123,7 +123,7 @@ Battle.runBattleTicks = |:|do
 			for unitIndex,unit in ipairs(army.ents) do
 
 				-- inc speed
-				if not self.turnReadyEnts:find(unit) then
+				if not self.turnReadyEnts:findi(unit) then
 
 					if not defs.battleTimedAttributesOnTurnEnd then
 						local speedScale = unit:getAttributeMethodModifier{method='modifySpeedScale', value=96}
@@ -292,6 +292,17 @@ Battle.runBattleTicks = |:|do
 					end
 				end
 				--]]
+
+				-- remove monsters after battle
+				if #winningClients > 0 then
+					for _,army in ipairs(self.armies) do
+						if not army.client then
+							for _,ent in ipairs(army.ents) do
+								ent:delete()
+							end
+						end
+					end
+				end
 
 				--[[ FFT rule: raise everyone from the dead on the winning team
 				for _,affiliation in ipairs(affiliationsAlive) do
@@ -870,9 +881,9 @@ Battle.calcMovementTiles = |:, args| do
 									local compareTiles = |a,b| a.pos == b.pos
 
 									if not occluded
-									and not oldTiles:find(nexttile, compareTiles)
-									and not lastNewTiles:find(nexttile, compareTiles)
-									and not newTiles:find(nexttile, compareTiles)
+									and not oldTiles:findi(nexttile, compareTiles)
+									and not lastNewTiles:findi(nexttile, compareTiles)
+									and not newTiles:findi(nexttile, compareTiles)
 									then
 										newTiles:insert(nexttile)
 									end
@@ -954,7 +965,7 @@ Battle.calcTargettingTiles = |:, args|do
 			local uz = ent.standPos.z
 			if vec2(ent.standPos:unpack()):distL1(start) <= horz
 			and math.abs(uz - startZ) <= vert
-			and (not entsToIgnore or not table.find(entsToIgnore, ent))
+			and (not entsToIgnore or not table.findi(entsToIgnore, ent))
 			then
 				tiles:insertUnique(ent.standPos:clone())
 			end
