@@ -229,13 +229,13 @@ Skill.getAreaGenerator = |:, args| do
 		end
 		if self.areaEnemiesOnly then
 			tiles = tiles:filteri(|tile|
-				unitsAtTilePos(tile)
+				battle:entsAtStandPos(tile)
 				:find(nil, |ent2| ent2.army ~= ent.army)
 			)
 		end
 		if self.areaAlliesOnly then
 			tiles = tiles:filteri(|tile|
-				unitsAtTilePos(tile)
+				battle:entsAtStandPos(tile)
 				:find(nil, |ent2| ent2.army == ent.army)
 			)
 		end
@@ -331,7 +331,7 @@ args matches performSkill except:
 called by performSkill / calls actOnTarget
 --]]
 Skill.actOnTile = |:, args| do
-	local ents = unitsAtTilePos(args.battle, args.tile)
+	local ents = args.battle:entsAtStandPos(args.tile)
 	for _,ent in ipairs(ents) do
 		args.target = ent
 		self:actOnTarget(args)
@@ -388,7 +388,7 @@ args:
 Skill.getTargettedUnits = |:, args| do
 	local areaGenerator = self:getAreaGenerator(args)
 	local tiles = areaGenerator(args.tile)
-	local units = unitsAtTilesPos(args.battle, tiles)	-- battlecommon
+	local units = args.battle:entsAtStandPositions(tiles)	-- battlecommon
 	return units
 end
 

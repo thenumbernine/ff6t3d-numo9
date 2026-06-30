@@ -102,10 +102,18 @@ Window.update = |:|do
 	if self.noInteraction then return end
 
 	if self.client:btnp'up' then
-		self:moveCursor(-1)
+		if self.client:btn'y' then
+			self:moveCursor(-ui.size.y)
+		else
+			self:moveCursor(-1)
+		end
 		return true
 	elseif self.client:btnp'down' then
-		self:moveCursor(1)
+		if self.client:btn'y' then
+			self:moveCursor(ui.size.y)
+		else
+			self:moveCursor(1)
+		end
 		return true
 	elseif self.client:btnp'a' then
 		self:ok()

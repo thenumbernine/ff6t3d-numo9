@@ -964,30 +964,32 @@ Battle.calcTargettingTiles = |:, args|do
 	return tiles
 end
 
--- TODO make this a Battle member
-local unitsAtTilePos = |battle, tilepos|do
+-- like stage.entsAtStandPos
+-- but only across battle's ents
+-- and it only tests standPos, not bbox bounds
+Battle.entsAtStandPos = |:,tilepos|do
 	local ents = table()
-	for _,army in ipairs(battle!.armies) do
-		for _,unit in ipairs(army.ents) do
-			if unit.standPos == tilepos then
-				ents:insert(unit)
+	for _,army in ipairs(self!.armies) do
+		for _,ent in ipairs(army.ents) do
+			if ent.standPos == tilepos then
+				ents:insert(ent)
 			end
 		end
 	end
 	return ents
 end
 
--- TODO make this a Battle member
-local unitsAtTilesPos = |battle, tilePositions|do
+Battle.entsAtStandPositions = |:, tilePositions|do
 	local ents = table()
 	for _,tilepos in ipairs(tilePositions) do
-		ents:append(unitsAtTilePos(battle, tilepos))
+		ents:append(self:entsAtStandPos(tilepos))
 	end
 	return ents
 end
 
 
-Battle.calcCurrentEntMoveTiles = |:| self:calcEntMoveTiles(self!.currentEnt)
+Battle.calcCurrentEntMoveTiles = |:|
+	self:calcEntMoveTiles(self!.currentEnt)
 
 -- this is like "calcEntMoveTiles"
 -- which was also like "currentUnitCalcMoveTiles"
@@ -1029,7 +1031,7 @@ Battle.unitsOnTiles = |:,tiles|do
 			error("tile didn't have pos: "..require'ext.tolua'(tile))
 		end
 		--]]
-		ents:append(unitsAtTilePos(self, tilePos))
+		ents:append(self.entsAtStandPos(tilePos))
 	end
 	return ents
 end
@@ -1100,7 +1102,7 @@ Battle.attackTile = |:,attacker, tile|do
 		attacker:runAnim'attack'
 
 		-- do the attack
-		for _,defender in ipairs(unitsAtTilePos(self, tile)) do
+		for _,defender in ipairs(self:entsAtStandPos(tile)) do
 			local hit = calc:physAttackWithWeapon(defender, attacker, swing.weapon, swing.field)
 			if hit then
 				hitEnts:insertUnique(defender)
@@ -1437,7 +1439,7 @@ end
 
 Battle.useItemOnTile = |:, attacker, item, tilepos| do
 	attacker:lookAt(tilepos + .5)
-	for _,unit in ipairs(unitsAtTilePos(self, tilepos)) do
+	for _,unit in ipairs(self:entsAtStandPos(tilepos)) do
 		calc:useItemOnUnit(unit, item, attacker)
 	end
 end

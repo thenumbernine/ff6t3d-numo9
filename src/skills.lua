@@ -150,7 +150,7 @@ local skills = table{
 			args.ent:runAnim'waitForAttack'
 			args.ent:runAnim'hurt'
 
-			for _,targetEnt in ipairs(unitsAtTilePos(args.battle, args.tile)) do
+			for _,targetEnt in ipairs(args.battle:entsAtStandPos(args.tile)) do
 				args.battle:stealFrom(targetEnt, args.ent)
 			end
 		end,
@@ -213,7 +213,7 @@ local skills = table{
 		getTargetArea = |:, args| args.subskill.item.area or {0,1},
 		performSkill = |:, args| do
 			args.ent:runAnim'handsup'
-			for _,defender in ipairs(unitsAtTilePos(args.battle, args.tile)) do
+			for _,defender in ipairs(args.battle:entsAtStandPos(args.tile)) do
 				calc:physAttackWithWeapon(defender, args.ent, args.subskill.item)
 			end
 		end,
@@ -231,7 +231,7 @@ local skills = table{
 		getTargetArea = |:, args| args.subskill.item.area or {3,2},
 		performSkill = |:, args| do
 			args.ent:runAnim'attack'
-			for _,defender in ipairs(unitsAtTilePos(args.battle, args.tile)) do
+			for _,defender in ipairs(args.battle:entsAtStandPos(args.tile)) do
 				calc:physAttackWithWeapon(defender, args.ent, args.subskill.item)
 			end
 		end

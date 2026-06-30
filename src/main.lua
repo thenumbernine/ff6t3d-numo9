@@ -121,10 +121,24 @@ onconnect=|connID|do
 						-- how come doing a second modal window is messing things up?
 						fork(||do
 							local scene_1 = require 'scene_1'
-							local monsterCountIndex = 2
-							local treasureCountIndex = 1
-							local npcCountIndex = 3
-							local options = table{5,10,20,40}
+							local monsterStats = require 'monsterstats'
+							local range = require 'ext.range'
+
+							local formationNames = range(-1,0x240-1)	-- numMonsterBattleFormations
+							:mapi(|formationIndex|do
+								if formationIndex == -1 then return '-1: none' end
+								return '#'..formationIndex..': '
+								..monsterStats.getFormationMonsters(formationIndex)
+									.monsters:mapi(|monster| monster.name)
+									:concat', '
+							end)
+
+							local formationName = formationNames[2+(scene_1.formationIndex or -1)]
+
+							local monsterCountIndex = 3
+							local treasureCountIndex = 2
+							local npcCountIndex = 4
+							local options = table{0,5,10,20,40}
 
 							local optionsWin, refresh
 							refresh=||do
@@ -139,6 +153,18 @@ onconnect=|connID|do
 												monsterCountIndex %= #options
 												monsterCountIndex += 1
 												refresh()
+											end,
+										},
+										{
+											text = 'Formation Battle: '..formationName,
+											onSelect = ||do
+												fork(||do
+													local formationIndexPlus2
+													formationName, formationIndexPlus2 = client:prompt(formationNames)
+													scene_1.formationIndex = formationIndexPlus2-2
+													if scene_1.formationIndex == -1 then scene_1.formationIndex = nil end
+													refresh()
+												end)
 											end,
 										},
 										{
@@ -164,6 +190,7 @@ onconnect=|connID|do
 												refresh()
 											end,
 										},
+										{},
 									}:append(table{
 										"Sabin's House",
 										"Thamasa",
