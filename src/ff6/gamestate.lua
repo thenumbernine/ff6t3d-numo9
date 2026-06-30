@@ -11,6 +11,7 @@ local vec3 = require 'vec.vec3'
 -- and gameState.client
 local gameState = {}
 
+-- things I will need to save ...
 gameState.currentPartyIndex = 1
 
 --[[

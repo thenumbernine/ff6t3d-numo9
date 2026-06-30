@@ -351,8 +351,10 @@ args
 .dontEndBattle = hide-but-dont-end-battle
 --]]
 setVis=|args|do
+print('setVis')
 	local visible = args!.visible
 	for _,targetEnt in getTargetIter(args!.targets) do
+print('setVis', visible, 'on', targetEnt)
 		-- remove all from battle?
 		-- instant win?
 		-- TODO allowTargeting?
@@ -367,7 +369,6 @@ setVis=|args|do
 		else
 			targetEnt:setAttribute'RemovedFromBattle'
 		end
-		return
 	end
 end
 

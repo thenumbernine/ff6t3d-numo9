@@ -12,17 +12,29 @@ this script is gonna ...
 ... but not doing anything for voxelmaps just yet.
 --]]
 local ffi = require 'ffi'
+local assert = require 'ext.assert'
 local path = require 'ext.path'
 local table = require 'ext.table'
 local range = require 'ext.range'
 
 -- load ROM relative to exec path
-local infn = ... or '../../../ff6/ff3usa.sfc'
-assert(infn, "expected ROM filename")
-local game = require 'ff6'((assert(path(infn):read())))
+local game
+local infn = ...
+if infn then
+	infn = path(infn)
+	assert(infn:exists(), "failed to find "..infn)
+	game = require 'ff6'((assert(infn:read())))
+end
 
 -- then chdir to the script's location
 path(arg[0]):getdir():cd()
+
+assert.eq(not infn, not game)
+if not infn then
+	infn = path'../../../ff6/ff3usa.sfc'
+	assert(infn:exists(), "failed to find default file "..infn)
+	game = require 'ff6'((assert(infn:read())))
+end
 
 -- output to scripts/stageargs/
 -- TODO organize autogen of ff6 stuff, like 'dbgen' in old TacticsLua
@@ -135,7 +147,7 @@ for _,mapIndex in ipairs{5, 18, 19, 20, 23, 39, 41, 244} do
 
 	f:write[[
 -- generated with ff6t3d/scripts/build-stages.lua
-return |stageArgs, mapTouch, npcAct|do
+return |mapTouch, npcAct|do
 local vec3 = require 'vec.vec3'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
@@ -163,7 +175,7 @@ local Entity = require 'entity'
 
 	f:write'\n'
 	f:write('-- map ', ident, '\n')
-	f:write('stageArgs:insert{\n')
+	f:write('return {\n')
 	-- game args:
 	f:write('\tname = "generated maps #'..mapIndex..'",\n')
 	f:write('\tvoxelmap = "generated maps #'..mapIndex..'",\n')

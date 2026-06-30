@@ -1153,14 +1153,18 @@ Battle.handleCounterAttack=|:,targetEnt, attacker, tile, hitEnts|do
 	targetEnt:battleAIReact(battle, attacker, tile, hitEnts)
 end
 
-Battle.clientiter = |:| do
+Battle.getAllClients = |:|do
 	-- maybe I should store this upon battle init?
 	local clients = table()
 	for _,army in ipairs(self.armies) do
 		clients:insertUnique(army.client)
 	end
+	return clients
+end
+
+Battle.clientiter = |:| do
 	return coroutine.wrap(||do
-		for _,client in ipairs(clients) do
+		for _,client in ipairs(self:getAllClients()) do
 			coroutine.yield(client)
 		end
 	end)
@@ -1225,86 +1229,104 @@ trace('spell cost',cost)
 				if spell.enemiesOnly and hitEnt.army == caster.army then hitEnts:remove(i) end
 			end
 
+			--[[
+			what this does:
+			- if anim / for all anim
+				- for all clients
+					- play anim
+					- deal damage
+				- block
+
+			what it should do
+			- for all clients
+				- if anim / for all anim
+					- play anim
+			- block
+			- deal damage
+			--]]
+
 			-- if theres an animation for the spell to play ...
 			-- TODO specify per-unit animations vs per-spell animations, or both
-			local animIndex = table.findi(spells, spell)
-			if animIndex then
-				animIndex -= 1
-				local animset = battleAnimSets[animIndex]
-				if animset then
+			local clientDrawThreads = table()
+			for client in self:clientiter() do
+				clientDrawThreads:insert(client:fork(||do
+
+				-- fork and block per client
+					local animIndex = table.findi(spells, spell)
+					if not animIndex then return end
+					animIndex -= 1
+					local animset = battleAnimSets[animIndex]
+					if not animset then return end
 --trace('casting spell', spell, 'has index', animIndex)
-					local clientDrawThreads = table()
-					-- fork per client
-					for client in self:clientiter() do
-						local view = client.view
-						if view then
-							for _,hitEnt in ipairs(hitEnts) do
-								-- do spell animation
-								-- TODO how to get spell battle animation
-								-- TODO link spells to their anim data beforehand?
-								-- TODO extract anim data to tables beforehand?
-								local x,y,z = hitEnt.pos:unpack()
-								clientDrawThreads:insert(client:fork(||do
+					local view = client.view
+					if not view then return end
+					for _,hitEnt in ipairs(hitEnts) do
+						-- do spell animation
+						-- TODO how to get spell battle animation
+						-- TODO link spells to their anim data beforehand?
+						-- TODO extract anim data to tables beforehand?
+						local x,y,z = hitEnt.pos:unpack()
 --trace('client fork spell anim begin')
-									for effectNo=0,2 do
-										local animeffect = animset.effects[effectNo]
-										if animeffect then
-											local effect = animeffect.effect
+						for effectNo=0,2 do
+							local animeffect = animset.effects[effectNo]
+							if animeffect then
+								local effect = animeffect.effect
 --trace('getBattleAnimSize', effect.width, effect.height, effect.numFrames, animset.wait)
-											for frameIndex=0,effect.numFrames-1 do
+								for frameIndex=0,effect.numFrames-1 do
 --trace('...drawing frame', frameIndex, 'at time', time())
-												for wait=1,effect.animSpeed do
-													local pushHD2DFlags = peek(ramaddr'HD2DFlags')
-													poke(ramaddr'HD2DFlags', 0)
-													matpush()
-													mattrans(x,y,z)
-													matscale(view.spriteZoomScale, view.spriteZoomScale, view.spriteZoomScale)
-													matrot(math.rad(view.angle + 90), 0, 0, 1)
-													matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
-													-- right-align with sprite
-													-- TODO what about sprite flip?
-													-- TODO figure out alignment with flip and with our weird billboard coordinate system
-													mattrans(-2, -effect.height, .1)
-													matscale(1/16, 1/16, 1/16)
-													local result = animeffect:draw(frameIndex)
+									for wait=1,effect.animSpeed do
+										local pushHD2DFlags = peek(ramaddr'HD2DFlags')
+										poke(ramaddr'HD2DFlags', 0)
+										matpush()
+										mattrans(x,y,z)
+										matscale(view.spriteZoomScale, view.spriteZoomScale, view.spriteZoomScale)
+										matrot(math.rad(view.angle + 90), 0, 0, 1)
+										matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
+										-- right-align with sprite
+										-- TODO what about sprite flip?
+										-- TODO figure out alignment with flip and with our weird billboard coordinate system
+										mattrans(-2, -effect.height, .1)
+										matscale(1/16, 1/16, 1/16)
+										local result = animeffect:draw(frameIndex)
 --trace('drawBattleAnim', animIndex, effectNo, frameIndex, 'result', result)
-													matpop()
-													poke(ramaddr'HD2DFlags', pushHD2DFlags)
+										matpop()
+										poke(ramaddr'HD2DFlags', pushHD2DFlags)
 
-													-- also add a light or something?
-													-- but only if it's not daytime?
-													if not client.useSunlight then
-														Lights.makePointLight(x, y, z - 3)
-													end
-
-													yield()
-												end
-											end
+										-- also add a light or something?
+										-- but only if it's not daytime?
+										if not client.useSunlight then
+											Lights.makePointLight(x, y, z - 3)
 										end
-									end
---trace('client fork spell anim end')
-								end))
-								-- wait half a second or so between animations per unit
-								sleep(.5)
-								-- TODO TODO TODO this is single-player-only, it'll break for >1 player!
-								-- YOU NEED to rearrange the if-blocks and threads...
-								calc:castSpell(
-									hitEnt,	-- target
-									caster,		-- caster
-									spell,		-- spell
-									false,		-- inmenu
-									false		-- multiple targets <-> half damage ... should I even do this ever?
-								)
 
-								-- same as attackTile for physical attacks...
-								self:handleCounterAttack(hitEnt, caster, caster.standPos, hitEnts)
+										yield()
+									end
+								end
 							end
 						end
+--trace('client fork spell anim end')
+						-- wait half a second or so between animations per unit
+						sleep(.5)
 					end
-					-- wait for all clientDrawThreads to finish
-					join(clientDrawThreads:unpack())
-				end
+				end))
 			end
+
+			-- wait for all clientDrawThreads to finish
+			join(clientDrawThreads:unpack())
+			-- last handle damage and counter-attack
+
+			-- after all clients are done showing effects...
+			for _,hitEnt in ipairs(hitEnts) do
+				calc:castSpell(
+					hitEnt,	-- target
+					caster,		-- caster
+					spell,		-- spell
+					false,		-- inmenu
+					false		-- multiple targets <-> half damage ... should I even do this ever?
+				)
+			end
+
+			-- same as attackTile for physical attacks...
+			self:handleCounterAttack(hitEnt, caster, caster.standPos, hitEnts)
 		end
 	end
 

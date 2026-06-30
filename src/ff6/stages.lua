@@ -48,13 +48,13 @@ stageArgs:insert{
 
 -- used in intro scene:
 
-require 'ff6.stage.5'(stageArgs, mapTouch, npcAct)	-- game over / black generic stage
-require 'ff6.stage.18'(stageArgs, mapTouch, npcAct)	-- intro cliff
-require 'ff6.stage.19'(stageArgs, mapTouch, npcAct)	-- intro narshe
-require 'ff6.stage.20'(stageArgs, mapTouch, npcAct)	-- narshe cliff?
-require 'ff6.stage.23'(stageArgs, mapTouch, npcAct)	-- narshe?
-require 'ff6.stage.39'(stageArgs, mapTouch, npcAct)	-- intro north narshe
-require 'ff6.stage.41'(stageArgs, mapTouch, npcAct)	-- intro narshe mines
-require 'ff6.stage.244'(stageArgs, mapTouch, npcAct)	-- vector top of ziggurat
+stageArgs:insert(require 'ff6.stage.5'(mapTouch, npcAct))	-- game over / black generic stage
+stageArgs:insert(require 'ff6.stage.18'(mapTouch, npcAct))	-- intro cliff
+stageArgs:insert(require 'ff6.stage.19'(mapTouch, npcAct))	-- intro narshe
+stageArgs:insert(require 'ff6.stage.20'(mapTouch, npcAct))	-- narshe cliff?
+stageArgs:insert(require 'ff6.stage.23'(mapTouch, npcAct))	-- narshe?
+stageArgs:insert(require 'ff6.stage.39'(mapTouch, npcAct))	-- intro north narshe
+stageArgs:insert(require 'ff6.stage.41'(mapTouch, npcAct))	-- intro narshe mines
+stageArgs:insert(require 'ff6.stage.244'(mapTouch, npcAct))	-- vector top of ziggurat
 
 end

@@ -1,5 +1,5 @@
 -- generated with ff6t3d/scripts/build-stages.lua
-return |stageArgs, mapTouch, npcAct|do
+return |mapTouch, npcAct|do
 local vec3 = require 'vec.vec3'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
@@ -10,7 +10,7 @@ local Treasure = require 'treasure'
 local Entity = require 'entity'
 
 -- map 20 - NARSHE
-stageArgs:insert{
+return {
 	name = "generated maps #20",
 	voxelmap = "generated maps #20",
 	sheet = sheetBlobIndexForName!["generated maps #20"],
