@@ -1,0 +1,1002 @@
+----------------------------------------------------------------
+-- THE GENERATED SCRIPT'S BINDING LAYER                       --
+----------------------------------------------------------------
+local range = require 'ext.range'
+local vec3 = require 'vec.vec3'
+local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
+local dirForIndex = require 'util'.dirForIndex
+local fork = require 'util'.fork
+local join = require 'util'.join
+local threads = require 'util'.threads
+local anims = require 'anims'
+local charBaselineStats = require 'charstats'.charBaselineStats
+local charNames = require 'charstats'.charNames	-- 1-based
+
+-- TODO if it is pulling a lot from require 'ff6.gamestate'
+--  then maybe don't put those functions in ff6.gamestate
+--  maybe just put them here
+--  and if both this and monster-battle-script use the same gamestate
+--  maybe they should use the same env binding layer? idk.
+
+--[[
+when integrating with save(), what to save ...
+- current 16 character stats
+- current map
+- gameState's mapFlags
+- view position? or nah?
+- currentPartyIndex
+- partyCharIndexes ... and maybe a mapping between them and the underlying entity system? or to the client.armies[i].ents[j] ?
+- and then the underlying save-player-armies system
+--]]
+
+-- ok I'll stuff the generated functions here I guess
+
+local env = setmetatable({}, {__index=_G})
+setfenv(1, env)
+
+-- here's where functions that the generated code calls to intermediate with my F.C."ROM"s stuff.
+
+-- TODO move gameState to here?
+-- or just put common envs between event-script-env and monster-battle-script-env in gameState?
+local gameState = require 'ff6.gamestate'
+local formationBattle = gameState!.formationBattle
+
+-- used by event-script env:
+sleep = require 'util'.sleep
+battleFlagSet = gameState!.battleFlagSet
+battleFlagGet = gameState!.battleFlagGet
+battleFlagToggle = gameState!.battleFlagToggle
+setMap = gameState!.setMap
+
+scriptStopUserControl = ||do
+	local gameState = require 'ff6.gamestate'
+	local client = gameState!.client
+	-- on start thread
+	client.canTurnCamera = false
+	client.canControlLeader = false
+	client.view.manual = true
+	for _,ent in ipairs(gameState.characters) do
+		-- reset walk speed ...
+		ent.walkSpeed = 7
+		-- reset all our animations before entering into script
+		ent.seq = nil
+	end
+	client.armies[gameState.currentPartyIndex].client = nil	-- don't do auto-follow or touch-triggers
+end
+
+scriptStartUserControl = ||do
+	local gameState = require 'ff6.gamestate'
+	local client = gameState!.client
+	-- do we always regain party control after the event script ends?
+	client.canTurnCamera = true
+	client.canControlLeader = true
+	--- have view follow party
+	client.view.manual = false
+	for _,ent in ipairs(gameState.characters) do
+		-- reset walk speed ...
+		ent.walkSpeed = 7
+		-- reset all our animations before entering into script
+		ent.seq = nil
+	end
+	-- set the current army to the client's armies so that the touch-triggers register (TODO such a mess...)
+	client!.armies[gameState.currentPartyIndex].client = client
+end
+
+-- there's 768 map flags, 1024 npc flags, total 1792 bits = 224 bytes
+mapFlagIndex = {
+	intro_locke = 3,
+	intro_edgar = 4,
+
+	LeteRiver_FirstBattle = 25,
+
+	Narshe_BanonGuard = 31,
+	Narshe_SecretEntrance = 32,
+	Narshe_BanonElder = 33,
+
+	FigaroCastle_SabinWandering = 72,
+	-- 93 affects Narshe
+	MagitekResearchLab_CraneBattle = 107,
+	-- 118 affects Narshe, affects dialog incl Lone Wolf
+	inWoR = 164,
+	WoBFigaroCastleIsEast = 267,
+	NarsheGuards1 = 296,
+	NarsheGuards2 = 297,
+	NarsheGuards3 = 298,
+	-- 301 affects Narshe
+	NarsheGuards4 = 304,
+	somethingAboutSavePoints_307 = 307,
+
+	charSwitchFlags = 416,		-- 16 flags, 416-431 - used in charSwitch() based on which characters are present
+	charSwitch_terra = 416,
+	charSwitch_locke = 417,
+	charSwitch_cyan = 418,
+	charSwitch_shadow = 419,
+	charSwitch_edgar = 420,
+	charSwitch_sabin = 421,
+	charSwitch_celes = 422,
+	charSwitch_strago = 423,
+	charSwitch_relm = 424,
+	charSwitch_setzer = 425,
+	charSwitch_mog = 426,
+	charSwitch_gau = 427,
+	charSwitch_gogo = 428,
+	charSwitch_umaro = 429,
+	charSwitch_char15 = 430,
+	charSwitch_char16 = 431,
+
+	partyDir = 432,				-- 4 flags, 432-435
+	partyDirUp = 432,
+	partyDirRight = 433,
+	partyDirDown = 434,
+	partyDirLeft = 435,
+
+	anyButtonPressed = 436,
+	somethingAboutSavePoints_437 = 437,
+	-- 438 = affects Narshe
+	partyIsOnASavePoint = 447,
+	disableSprintShoes = 449,
+	songOverride = 460,
+
+	rareItem = 464,				-- 28 flags, 464-491
+	rareItem_pendant = 483,
+
+	localControl = 496,			-- 16 flags, 496-511 = local control flags
+
+	-- 559 affects Narshe
+	-- 569 affects Narshe
+	-- 570 affects Narshe
+	-- 571 affects Narshe
+	-- 572 affects Narshe
+	-- 573 affects Narshe
+
+	timer = 683,				-- 4 flags, 683-686
+	timer1 = 683,
+	timer2 = 684,
+	timer3 = 685,
+	timer4 = 686,
+
+	charInitFlags = 736,		-- 16 flags, 736-751
+	charInit_terra = 736,
+	charInit_locke = 737,
+	charInit_cyan = 738,
+	charInit_shadow = 739,
+	charInit_edgar = 740,
+	charInit_sabin = 741,
+	charInit_celes = 742,
+	charInit_strago = 743,
+	charInit_relm = 744,
+	charInit_setzer = 745,
+	charInit_mog = 746,
+	charInit_gau = 747,
+	charInit_gogo = 748,
+	charInit_umaro = 749,
+	charInit_char15 = 750,
+	charInit_char16 = 751,
+
+	charAvailFlags = 752,		-- 14 flags, 752-765
+	charAvail_terra = 752,
+	charAvail_locke = 753,
+	charAvail_cyan = 754,
+	charAvail_shadow = 755,
+	charAvail_edgar = 756,
+	charAvail_sabin = 757,
+	charAvail_celes = 758,
+	charAvail_strago = 759,
+	charAvail_relm = 760,
+	charAvail_setzer = 761,
+	charAvail_mog = 762,
+	charAvail_gau = 763,
+	charAvail_gogo = 764,
+	charAvail_umaro = 765,
+
+	gotoNarsheAfterMagitekMarch = 766,
+	atLeastOneSaveGame = 767,
+
+	-- npc flags 0-1023 are map flags 768-1791
+
+	-- everything8215 doesn't have 1127 assigned to a 10th soldier,
+	-- but map20_touch9 does clear flags 1118 thru 1127
+	-- hmm
+	ImperialBase_Soldier1 = 1118,
+	ImperialBase_Soldier2 = 1119,
+	ImperialBase_Soldier3 = 1120,
+	ImperialBase_Soldier4 = 1121,
+	ImperialBase_Soldier5 = 1122,
+	ImperialBase_Soldier6 = 1123,
+	ImperialBase_Soldier7 = 1124,
+	ImperialBase_Soldier8 = 1125,
+	ImperialBase_Soldier9 = 1126,
+
+	Narshe_ArvisHouse_ArvisBanon = 1538,
+	Narshe_ArvisHouseInside_LockedBackDoor = 1542,
+	Narshe_ArvisHouseOutside_LockedBackDoor = 1544,
+	Narshe_GuardsAtFrontEntrance = 1578,
+	WoB_Narshe_LoneWolf = 1599,
+	Narshe_Cliffs_LoneWolfMog = 1600,
+	Narshe_Cliffs_BlockedBridge = 1601,
+	Narshe_GuyOutsideTutorialHouse = 1698,
+	Narshe_EldersHouse_ArvisBanonElder = 1614,
+	Narshe_ArvisHouse_LockedFrontDoor = 1672,
+}
+
+-- map flag getter
+-- this is its own function because some flags double as vars, so I'll need to conditionally read/write their values
+mapFlagSet = |flagIndex, value|do
+	-- 164 is 'inWoR'
+	-- 416-431 are the 'charSwitch' options
+	if flagIndex == mapFlagIndex.partyDirUp then
+		gameState.client.army.leader.dirIndex = 1
+	elseif flagIndex == mapFlagIndex.partyDirRight then
+		gameState.client.army.leader.dirIndex = 0
+	elseif flagIndex == mapFlagIndex.partyDirDown then
+		gameState.client.army.leader.dirIndex = 3
+	elseif flagIndex == mapFlagIndex.partyDirLeft then
+		gameState.client.army.leader.dirIndex = 2
+	else
+		local k = 'mapFlagBytes'..(flagIndex>>3)
+		local mask = 1<<(flagIndex&7)
+		gameState[k] ??= 0
+		if value then
+			gameState[k] |= mask
+		else
+			gameState[k] &= ~mask
+		end
+	end
+end
+
+mapFlagGet = |flagIndex|do
+	if flagIndex == mapFlagIndex.partyDirUp then
+		return gameState.client.army.leader.dirIndex == 1
+	elseif flagIndex == mapFlagIndex.partyDirRight then
+		return gameState.client.army.leader.dirIndex == 0
+	elseif flagIndex == mapFlagIndex.partyDirDown then
+		return gameState.client.army.leader.dirIndex == 3
+	elseif flagIndex == mapFlagIndex.partyDirLeft then
+		return gameState.client.army.leader.dirIndex == 2
+	elseif flagIndex == anyButtonPressed then
+		return btnp'a' or btnp'b' or btnp'x' or btnp'y'
+	else
+		return 0 ~= 1 & ((gameState['mapFlagBytes'..(flagIndex>>3)] ?? 0) >> (flagIndex&7))
+	end
+end
+
+-- call a callback associated with a character-index
+--  based on whether that character's flag is set (flags 416-431)
+-- this must be first-come first-serve because $0a0857 they do multiple charSwitch cmds for each chacter...
+charSwitch = |opts|do
+	for _,opt in ipairs(opts) do
+		local charIndex, cb = table.unpack(opt)
+		assert.ge(charIndex, 0)
+		assert.lt(charIndex, 16)	-- or do party indexes work?
+		if mapFlagGet(mapFlagIndex.charSwitchFlags+charIndex) then
+			return cb()
+		end
+	end
+end
+
+-- ... oof ...
+-- my armies dont have empty slots
+-- but ff6 does ...
+-- gotta store that mapping separately as well...
+local partyCharIndexes = {
+	[0] = range(16):mapi(function() return 0 end),
+	{255, 255, 255, 255},
+	{255, 255, 255, 255},
+	{255, 255, 255, 255},
+}
+
+-- charIndex, partyIndex, slotIndex all 0-based
+-- if slotIndex is nil then first slot is assigned
+-- errors if the party is full
+local party_moveCharTo = |charIndex, partyIndex, slotIndex|do
+	if charIndex == 255 then return end
+	local char = gameState.characters![1+charIndex]
+	local charArmy = gameState.charArmies![1+charIndex]
+	-- remove from all
+	for i,p in pairs(partyCharIndexes) do
+		for j=1,#p do
+			if p[j] == charIndex then
+				p[j] = 255
+			end
+		end
+	end
+	-- move the char ent to its individual army
+	charArmy:addEnt(char)
+	charArmy:moveToStage(gameState.dummyStage, char.standPos)
+	-- add to party
+	local p = partyCharIndexes![partyIndex]
+	for _,j in ipairs(
+		slotIndex
+		and range(slotIndex+1, slotIndex+1)
+		or range(1, #p)
+	) do
+		if p[j] == 255 then
+			p[j] = charIndex
+			-- set ent to party-army
+			if partyIndex > 0 then
+				-- TODO ... what positions?  char prev pos? party leader pos?
+				char:moveToStage(gameState.currentStage, char.standPos)
+				local partyArmy = gameState.client.armies![partyIndex]
+				partyArmy:addEnt(char)
+				partyArmy.leader = partyArmy.ents[1]
+			end
+			return
+		end
+	end
+	error("failed to move char "..charIndex.." to party "..partyIndex)
+end
+
+--[[
+objects:
+0-15 = characters
+	0-13 = game characters
+	14 = vicks
+	15 = wedge
+16-47 = stage npcs
+48 = view
+49-52 = current party
+--]]
+local getObj = |objIndex| do
+	if objIndex < 16 then
+		local ch = gameState.characters[1+objIndex]
+		if not ch then error("failed to find character "..objIndex) end
+		return ch
+	end
+	if objIndex < 48 then
+--print('getting NPCs', objIndex-16)
+--print('currentStage has', #gameState.currentStage.npcs)
+		local charIndex = 1 + objIndex - 16
+		local ch = gameState.currentStage.npcs[charIndex]
+		--if not ch then error("failed to find obj "..objIndex.." == npc "..charIndex) end
+		return ch
+	end
+	if objIndex == 48 then
+		-- hmm how to handle view-as-object stuff...
+		if not gameState.view then error("how did you lose the view?") end
+		return gameState.view
+	end
+	if objIndex < 53 then
+--print('getting party')
+--print('currentPartyIndex', gameState.currentPartyIndex)
+--print('parties')
+--print(getfenv(0).require'ext.tolua'(partyCharIndexes))
+		local partyCharIndex = 1 + objIndex - 49
+		local charIndex = partyCharIndexes[gameState.currentPartyIndex][partyCharIndex]
+		if charIndex == 255 then
+print("!!! getting empty party slot! obj "..objIndex.." partyCharIndex "..partyCharIndex.." charIndex "..charIndex)
+			return
+		end
+		local ch = gameState.characters[1+charIndex]
+		if ch == nil then error("failed to find obj "..objIndex.." partyCharIndex "..partyCharIndex.." charIndex "..charIndex) end
+		return ch
+	end
+	error("got unknown objIndex "..tostring(objIndex))
+end
+
+charResetStats = |charIndex, statsIndex|do
+	local char = gameState.characters![1+charIndex]
+	local stats = charBaselineStats![1+statsIndex]
+	for k,v in pairs(stats) do
+		-- TODO setters? for jobs?
+		char[k] = v
+	end
+
+	-- is this the same as "initializing" the character?
+	-- should I set mapFlagIndex.charInitFlags ?
+	mapFlagSet(mapFlagIndex.charInitFlags+charIndex, true)
+end
+
+-- 1,2,3 = controllable parties
+-- 0 = not in a party
+-- ... wait does this do the same as partySetChars,
+--  or is it separate?
+charSetParty = |charIndex, partyIndex|do
+--print('charSetParty', charIndex, partyIndex)
+	party_moveCharTo(charIndex, partyIndex)
+end
+
+giveGP = |gp|do
+	-- is it "give gp" or is it "set gp" ?
+	gameState.client.player.gold += gp
+end
+
+local userControl
+local screenLocked 	-- ??? on = follow 'view', off = follow party ... ?
+refreshClientControl = ||do
+	local value = not screenLocked
+		--and userControl
+	gameState.client.canTurnCamera = value
+	gameState.client.canControlLeader = value
+	gameState.client.view.manual = not value
+end
+setUserControl = |value|do
+	-- "true" means "can control" right?
+	-- idk that this is what I think it is ...
+	userControl = value
+	--refreshClientControl()
+end
+setScreenLocked = |value|do
+-- "false" means "can control" right? no.
+	-- "false" means "follows party" ... ?
+	screenLocked = value
+	--refreshClientControl()
+end
+
+-- what was I using this for?
+local charEntGetIndex=|e|(
+	 (gameState.characters:findi(e)
+		or error("couldn't find army ent in characters...")
+	)-1
+)
+
+setCharSwitchFlags=|cond|do
+	for i=0,15 do
+		mapFlagSet(mapFlagIndex.charSwitchFlags+i, 0)
+	end
+	if cond == 0xde then
+	--0xde = all characters in the current active party.
+		for _,charIndex in ipairs(partyCharIndexes[gameState.currentPartyIndex]) do
+			if charIndex ~= 255 then
+				mapFlagSet(charIndex, true)
+			end
+		end
+	elseif cond == 0xdf then
+	--0xdf = all characters that are currently active objects.
+		-- "current active objects"
+		-- does that mean objects that have objScripts running and are characters?
+		-- or does it mean objects that are characters that had 'createObject' called?
+		error("not used and idk?")
+	elseif cond == 0xe0 then
+	--0xe0 = all initialied characters (name, properties, etc)
+		for i=0,15 do
+			mapFlagSet(mapFlagIndex.charSwitchFlags+i,
+				mapFlagGet(mapFlagIndex.charInitFlags+i)
+			)
+		end
+	elseif cond == 0xe1 then
+	--0xe1 = all characters available in the party select screen
+		for i=0,15 do
+			mapFlagSet(mapFlagIndex.charSwitchFlags+i,
+				mapFlagGet(mapFlagIndex.charAvailFlags+i)
+			)
+		end
+	elseif cond == 0xe2 then
+	--0xe2 = the topmost character in the party (/ leader)
+		for _,charIndex in ipairs(partyCharIndexes[gameState.currentPartyIndex]) do
+			if charIndex ~= 255 then
+				mapFlagSet(charIndex, true)
+				break
+			end
+		end
+	elseif cond == 0xe3 then
+	--0xe3 = all characters in all parties
+		for i=1,3 do
+			for _,charIndex in ipairs(partyCharIndexes[i]) do
+				if charIndex ~= 255 then
+					mapFlagSet(charIndex, true)
+					break
+				end
+			end
+		end
+	elseif cond == 0xe4 then
+	--0xe4 = "sets a switch for the current active party index"
+	-- looks like 416-431 are referenced after
+	-- and 708-719 are referenced after
+	-- party #1-3 flag #0-3
+		error("idk and not yet?")
+	else
+		error("setCharSwitchFlags unknown cond "..cond)
+	end
+end
+
+--[[
+this is different from charSetParty ...
+what does it even do?
+
+looks like charSetParty is called once and is permanent SRAM modification
+while partySetChars is temporary for cutscenes
+(and then after the script is done, restore the party)
+
+but sometimes this is called with preceding/interspersed 255's,
+meaning it looks like it is used for rearranging the party?
+--]]
+partySetChars = |...|do
+	partyCharacterIndexes = {...}
+--print('partySetChars', ...)
+	--[[ first remove all in currentPartyIndex
+	for i=1,4 do
+		party_moveCharTo(partyCharIndexes[gameState.currentPartyIndex][i], 0)
+	end
+	-- then add the ones in the args to currentPartyIndex
+	for i=1,4 do
+		local charIndex = select(i, ...) or 255
+		party_moveCharTo(charIndex, gameState.currentPartyIndex, i-1)
+	end
+	--]]
+end
+
+-- everything8215's docs say this should "give user control"
+-- but this is called lots in the intro script while there isnt yet given control...
+-- maybe it means "set the user-controlled party" ?
+partySetActive = |partyIndex|do
+--print('partySetActive('..partyIndex..')')
+	assert.ge(partyIndex, 1)
+	assert.le(partyIndex, 3)
+	-- what does partySetActive(0) mean?
+	gameState.currentPartyIndex = partyIndex
+	gameState.client.army = gameState.client.armies[gameState.currentPartyIndex]
+end
+
+--[[
+since ff6 is assigning props to objs before 'creating' them,
+ this function just moves them from the void stage to the active stage
+
+but this is called before the stage is loaded
+whereas in my game, stages need to be loaded before you put ents in them
+
+so this function is just gonna flag objs as 'created' or not, idk what to do with that info
+--]]
+createObj = |objIndex|do
+	--local ent = getObj(objIndex)
+	--ent.army:moveToStage(gameState.currentStage)
+end
+
+objSetSprite = |objIndex, spriteIndex| do
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.anim = anims![1+spriteIndex]
+end
+
+objAction = |objIndex, actionIndex, hflip| do
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.hflip = hflip
+	--obj:runAction(actionIndex)
+end
+
+objDisableAnimation = |objIndex|do
+end
+
+objEnableAnimation = |objIndex|do
+end
+
+objSetName = |objIndex, nameIndex|do
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.name = charNames![1+nameIndex]
+end
+
+
+-- map19_touch4 is a great example that obj setters for empty objects just do nothing
+--  who knows maybe they set the state without the object present, and that means I'll have to start tracking the object state here even if there's no object...
+objSetVisible = |objIndex, visible|do
+--print'objSetVisible'
+--print('currentPartyIndex', gameState.currentPartyIndex)
+--print('objIndex', objIndex, 'obj', getObj(objIndex))
+	-- TODO lhs ?. that just skips the statement on fail
+	--getObj(objIndex).hidden = not visible
+	local hidden = not visible
+	local obj = getObj(objIndex)
+	if obj then
+		obj.hidden = hidden
+	end
+	-- save npc state inter-maps as well
+	if objIndex >= 16 and objIndex < 48 then
+		gameState.npcState[objIndex-16+1].hidden = hidden
+	end
+end
+
+objSetSolid = |objIndex, solid|do
+--print'objSetSolid'
+--print('currentPartyIndex', gameState.currentPartyIndex)
+--print('objIndex', objIndex, 'obj', getObj(objIndex))
+	local obj = getObj(objIndex)
+	if obj then
+		obj.solid = solid
+	end
+	-- save npc state inter-maps as well
+	if objIndex >= 16 and objIndex < 48 then
+		gameState.npcState[objIndex-16+1].solid = solid
+	end
+end
+
+objSetPal = |objIndex, palIndex|do
+--print'objSetPal'
+--print('currentPartyIndex', gameState.currentPartyIndex)
+--print('objIndex', objIndex, 'obj', getObj(objIndex))
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
+	obj.paletteOffset = (palIndex & 0xf) << 4
+end
+
+-- TODO convert the object-commands to objIndex for consistency
+
+objSetSpeed = |objIndex, walkSpeed|do
+--print'objSetSpeed'
+--print('currentPartyIndex', gameState.currentPartyIndex)
+--print('objIndex', objIndex, 'obj', getObj(objIndex))
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.walkSpeed = walkSpeed
+end
+
+objSetPos = |objIndex, x, y|do
+--print'objSetPos'
+--print('currentPartyIndex', gameState.currentPartyIndex)
+--print('objIndex', objIndex, 'obj', getObj(objIndex))
+	if not gameState.currentStage then
+		print('need to y-flip this...')
+	else
+		y = gameState.currentStage.size.y - 1 - y
+	end
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj:setStandPos(x, y, 0)
+end
+
+objScrollTo = |objIndex|do
+	local obj = getObj(objIndex)
+	if not obj then return end
+	-- skip pathfinding:
+	local l = math.max(1, math.ceil(math.sqrt(
+		(obj.standPos.x - gameState.view.standPos.x)^2
+		+ (obj.standPos.y - gameState.view.standPos.y)^2
+	)))
+	gameState.view:walkAlongPath(range(0, l):mapi(|i| do
+		local f = i / l
+		return vec3(
+			gameState.view.standPos.x + (obj.standPos.x - gameState.view.standPos.x) * f,
+			gameState.view.standPos.y + (obj.standPos.y - gameState.view.standPos.y) * f,
+			0
+		)
+	end))
+end
+
+objSetDir = |objIndex, ff6dir|do
+	-- convert from theirs (clock hand) to mine (graph angle)
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.dirIndex = (1 - ff6dir) & 3
+end
+
+objMove = |objIndex, ff6dir, dist| do
+	objSetDir(objIndex, ff6dir)
+	local obj = getObj(objIndex)
+	if not obj then return end
+	local v = dirForIndex[obj.dirIndex]
+	--[[ skipping pathfinding so ...
+	obj:walkTo((obj.standPos + v * dist):unpack())
+	--]]
+	-- [[
+	obj:walkAlongPath(
+		range(0,dist):mapi(
+			|i| obj.standPos + v * i
+		)
+	)
+	--]]
+end
+
+local diags = {
+	[0] = vec3(1, 1, 0),	-- up 1 right 1
+	vec3(1, -1, 0),			-- down 1 right 1
+	vec3(-1, -1, 0),		-- down 1 left 1
+	vec3(-1, 1, 0),			-- up 1 left 1
+	vec3(1, 2, 0),			-- up 1 right 2
+	vec3(2, 1, 0),			-- up 2 right 1
+	vec3(2, -1, 0),			-- down 1 right 2
+	vec3(1, -2, 0),			-- down 2 right 1
+	vec3(-1, -2, 0),		-- down 2 left 1
+	vec3(-2, -1, 0),		-- down 1 left 2
+	vec3(-2, 1, 0),			-- up 1 left 2
+	vec3(-1, 2, 0),			-- up 2 left 1
+}
+objMoveDiag = |objIndex, moveCmd| do
+	local obj = getObj(objIndex)
+	if not obj then return end
+	local delta = diags[moveCmd]
+	--[[ doesn't handle diag so ...
+	obj:walkTo((obj.standPos + delta):unpack())
+	--]]
+	-- [[
+	obj:walkAlongPath(table{
+		obj.standPos:clone(),
+		obj.standPos + delta
+	})
+	--]]
+end
+
+local objJump = |objIndex|do
+end
+
+objJumpHigh = |objIndex|do
+end
+
+objScript = |args|do
+	local objIndex = args!.objIndex
+	local block = args.block
+	local th = fork(args!.cb, objIndex)
+	-- what if two are issued for the same object?
+	-- do we block until the first is finished?
+	local oldth = gameState.objScriptThreads[objIndex]
+	if oldth and coroutine.status(oldth) == 'suspended' then
+		threads:remove(oldth)
+		print('!!! WARNING !!! objScript called when the object already had a script')
+		print(traceback())
+	end
+
+	gameState.objScriptThreads[objIndex] = th
+	if block then
+		join(th)
+		gameState.objScriptThreads[objIndex] = nil
+	end
+end
+objWaitFor = |objIndex| do
+	join(gameState.objScriptThreads[objIndex])
+	gameState.objScriptThreads[objIndex] = nil
+end
+
+sortObjects = ||do end
+
+-- in fact this function can be called from event-cmds and object-cmds, so TODO obj->objIndex
+objSetVehicle = |objIndex, vehicleIndex, showRider| do
+	local obj = getObj(objIndex)
+	if not obj then return end
+	-- should this set magitech or should status flag 8 set magitech?
+	if vehicleIndex == 2 then
+		obj.magitech = true
+	-- TODO other vehicles?
+	else
+		obj.magitech = nil
+	end
+	-- TODO showRider or not
+end
+
+objIncHP=|objIndex, x|do
+	local obj = getObj(objIndex)
+	if not obj then return end
+	if x == math.huge then
+		obj.hp = obj:stat'hpMax'
+	else
+		obj.hp += x
+	end
+end
+
+objIncMP=|objIndex, x|do
+	local obj = getObj(objIndex)
+	if not obj then return end
+	if x == math.huge then
+		obj.mp = obj:stat'mpMax'
+	else
+		obj.mp += x
+	end
+end
+
+-- character commands ... but are all character commands really object commands, that htey can be chars 0-15 and also objs 49-52 ?
+-- TODO map flags to attributes and add/remove those.
+objSetStatus = |objIndex, statusFlags|do
+	--getObj(objIndex).statusFlags |= statusFlags
+	local obj = getObj(objIndex)
+	if not obj then return end
+	if 0 ~= statusFlags & 8 then
+		-- wait is magitech status-8 or is it vehicle-2 ?
+		-- or is it both?
+		-- or is one the sprite and the other the battle command?
+		obj.magitech = true
+	end
+end
+
+objRemoveStatus = |objIndex, statusFlags|do
+	--getObj(objIndex).statusFlags &= ~statusFlags
+	local obj = getObj(objIndex)
+	if not obj then return end
+	if 0 ~= statusFlags & 8 then
+		obj.magitech = false
+	end
+end
+
+objToggleStatus = |objIndex, statusFlags|do
+	--getObj(objIndex).statusFlags ~~= statusFlags
+	local obj = getObj(objIndex)
+	if 0 ~= statusFlags & 8 then
+		obj.magitech = not obj.magitech
+	end
+end
+
+
+cutscene = ||do end
+loadGame = ||do end
+restoreGame = ||do end
+
+local parentMapInfo
+setParentMap = |args|do parentMapInfo = args end
+
+-- this is supposed to modify tiles, but meh
+setMapLayer = ||do end
+refreshMapLayerChanges = ||do end
+
+playSong = |songIndex| do end
+playSound = |sfxIndex| do end
+spcInterrupt = ||do end
+fadeInSong = |args|do end	-- TODO
+fadeOutSong = |args|do end
+
+local fadeThread	-- drawThreads
+fadeAmount = 1	--- start fully black
+fadeTo = |dt, fadeEnd|do
+	if fadeThread then
+		gameState.client.drawThreads:remove(fadeThread)
+		fadeThread = nil
+	end
+	-- what's the default fade time?
+	if not dt then
+		fadeAmount = fadeEnd
+		return
+	end
+	local startTime = time()
+	local fadeStart = fadeAmount
+	-- drawThreads are called right before clearing HD2DFlags and Lights:endFrame
+	-- so go ahead and do that anyways?
+	fadeThread = gameState.client:fork(|| do
+		while true do
+			local f = (time() - startTime) / dt
+			fadeAmount = math.mix(fadeStart, fadeEnd, f)
+			if f > 1 then return end
+			yield()
+		end
+	end)
+end
+fadeIn = |dt| fadeTo(dt, 0)
+fadeOut = |dt| fadeTo(dt, 1)
+
+waitForFade = ||do
+	if fadeThread then join(fadeThread) end
+	fadeThread = nil
+end
+
+shakeScreen = |arg|do
+	-- is arg the duration?
+end
+
+flashAmount = 0		-- 0 to 1
+flashColorIndex = 0	-- colorIndex ... but which palette?
+flashScreenColor = |colorIndex|do
+	flashColorIndex = colorIndex
+	local dt = 1
+	local startTime = time()
+	local endTime = startTime + dt
+	gameState.client:fork(||do
+		local frac
+		repeat
+			frac = math.clamp((time() - startTime) / dt, 0, 1)
+			flashAmount = .5 - .5 * math.cos(frac * 2 * math.pi)	-- 0 -> 1 -> 0
+			yield()
+		until frac == 1
+		flashAmount = 0
+	end)
+end
+
+timers = range(4):mapi(|| {})
+
+--[[
+args:
+.cb .flags .duration
+flags is 4 bits, so each flag for each timer?
+--]]
+startTimer=|args|do
+	local flags = args!.flags	-- always has flags, right?
+	local duration = args!.duration
+	for i=0,3 do
+		if 0 ~= bit.band(1, bit.rshift(flags, i)) then
+			local t = timers[1+i]
+			t.duration = duration
+			t.startTime = time()
+			t.endTime = t.startTime + duration
+			t.cb = cb
+		end
+	end
+end
+
+-- 0-3
+stopTimer=|timerIndex|do
+	timers[1+timerIndex] = {}
+end
+
+local promptIndex
+dialog = |text, args| do
+	--[[
+	TODO probably best to turn this function into a parser...
+	- parse control codes
+	- parse unicode -> convert to whatever font i'm using
+	- properly handle win / threads / async / keypresses
+	--]]
+	-- wait does 'async' mean don't close the window until the [END] command?
+
+	-- replace [TAB]
+	text = text:gsub('%[TAB (%d+)%]', |i| ((' '):rep((tonumber(i)))))
+
+	-- clip to [END]
+	text = text:match'^(.*)%[END%]' or text
+
+	-- handle SLEEP's in client.lua and don't close the window until the sleep is done
+	-- does [SLEEP][KEYPRESS] mean that the user can interrupt the sleep with a keypress?
+	local i,j = text:find'%[SLEEP (%d+)%]'
+	if i then
+		local before = text:sub(1, i-1)
+		local frames = assert(tonumber(assert(text:sub(i,j):match'^%[SLEEP (%d+)%]$')))
+		local after = text:sub(j+1)
+
+		-- assuming it is async ... ? or nah?
+		assert(args?.async, "expected args.async")
+		local win, th = dialog(before, args)
+
+		sleep(frames/60)
+		win:close()
+		join(th)
+
+		args = table.union({}, args, {async=false})
+		dialog(after, args)
+		return
+	end
+
+	-- handle [CLEAR]
+	if text:find'%[CLEAR%]' then
+		local parts = string.split(text, '%[CLEAR%]')
+		for _,part in ipairs(parts) do
+			part = part:match'^\n*(.-)$'	-- remove \n after [CLEAR].  is one always there?
+			dialog(part, args)
+		end
+		return
+	end
+
+	-- handle [PROMPT]
+	if text:find'%[PROMPT%]' then
+		local parts = string.split(text, '%[PROMPT%]')
+		args = table.union({}, args, {canCancel=false})
+		local _, k = gameState.client:prompt(parts:sub(2), parts[1], args)
+print('got promptIndex', promptIndex)
+		promptIndex = k
+		return
+	end
+
+	-- regular dialog
+	-- if it's async then we are gonna wanna run it on another thread tho right?
+	if args?.async then
+		local th = fork(||do
+			local win = gameState.client:dialog(text, args)
+			while not win.closed do
+				yield()
+			end
+		end)
+		local _, win = coroutine.resume(th)
+		assert(win, "expected win")	-- it has to run to the first yield, right?
+		return win, th
+	else
+		gameState.client:dialog(text, args)
+	end
+end
+
+callForDialogResult = |...|do
+	-- TODO
+	-- if dialog() got a [PROMPT] then we gotta break it into a prompt()
+	-- and store its result
+	-- and call according to this ...
+	assert.type(promptIndex, 'number')
+	local choice = select(promptIndex, ...)
+	assert.type(choice, 'function')
+	-- can you have multiple callForDialogResult's after a dialog-PROMPT?
+	choice()
+end
+
+-- only 'args.eventBattleOptionsIndex' used for eventBattleOptions getting formationIndex
+-- maybe I should call this 'eventBattle' ?
+eventBattle = |args|do
+	scriptStartUserControl()	-- regain control for battle
+
+	local eventBattleOptions = require 'monsterstats'.eventBattleOptions
+	formationBattle(table.pickRandom(eventBattleOptions![args!.eventBattleOptionsIndex]))
+
+	scriptStopUserControl()	-- back you go
+end
+
+return env

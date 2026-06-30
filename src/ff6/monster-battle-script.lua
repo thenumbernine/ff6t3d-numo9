@@ -1,11 +1,7 @@
 ----------------------------------------------------------------
 -- THE GENERATED GAME SCRIPT                                  --
 ----------------------------------------------------------------
-assert.eq(getfenv(1), _G)
-local env = require 'ff6.monster-battle-script-env'
-setfenv(1, env)
-assert.ne(getfenv(1), _G)
-assert.eq(getfenv(1), env)
+setfenv(1, require 'ff6.monster-battle-script-env')
 return {
 	[0] = {	--  0x0f8700-0x0f8706 Guard
 		act=|:|do

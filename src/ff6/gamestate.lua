@@ -2,7 +2,7 @@ local range = require 'ext.range'
 local vec3 = require 'vec.vec3'
 
 -- the event script glue layer and battle script glue layer have some overlaps...
--- maybe I should rename this to src/ff6/common or util or something...
+-- maybe I should rename this to src/ff6/common or util or env-common something...
 -- maybe I shouldn't put all the functions in gameState?
 -- or maybe I should give it a metatable for when I do load/save?
 
@@ -189,7 +189,8 @@ print('setMap', args.mapIndex)
 			n.hidden = false
 			n.solid = true
 		end
-		_G['map'..args.mapIndex..'_start']?()
+		local eventScript = require 'ff6.event-script'
+		eventScript['map'..args.mapIndex..'_start']?()
 	-- if this isn't set then do I clear all entities? maybe?
 	else
 		for i,n in ipairs(gameState.currentStage.npcs) do
@@ -218,40 +219,6 @@ local entranceSetMap = gameState.entranceSetMap := |getArgs, touchEnt, who|do
 		pos = args!.pos,	-- not flipped so setMap() can flip it
 		dir = args!.dir,
 	}
-end
-
-local scriptStopUserControl = gameState.scriptStopUserControl := ||do
-	assert(gameState, "how did you lose gameState?")
-	local client = gameState!.client
-	-- on start thread
-	client.canTurnCamera = false
-	client.canControlLeader = false
-	client.view.manual = true
-	for _,ent in ipairs(characters) do
-		-- reset walk speed ...
-		ent.walkSpeed = 7
-		-- reset all our animations before entering into script
-		ent.seq = nil
-	end
-	client.armies[gameState.currentPartyIndex].client = nil	-- don't do auto-follow or touch-triggers
-end
-
-local scriptStartUserControl = gameState.scriptStartUserControl := ||do
-	assert(gameState, "how did you lose gameState?")
-	local client = gameState!.client
-	-- do we always regain party control after the event script ends?
-	client.canTurnCamera = true
-	client.canControlLeader = true
-	--- have view follow party
-	client.view.manual = false
-	for _,ent in ipairs(characters) do
-		-- reset walk speed ...
-		ent.walkSpeed = 7
-		-- reset all our animations before entering into script
-		ent.seq = nil
-	end
-	-- set the current army to the client's armies so that the touch-triggers register (TODO such a mess...)
-	client!.armies[gameState.currentPartyIndex].client = client
 end
 
 return gameState

@@ -9,18 +9,17 @@ local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 -- here and in ff6/scene.lua's mainThread ...
 local runScript = |f|
 	fork(||do
-		local gameState = require 'ff6.gamestate'
-		local scriptStopUserControl = gameState.scriptStopUserControl
-		local scriptStartUserControl = gameState.scriptStartUserControl
+		local eventScriptEnv = require 'ff6.event-script-env'
 		inScript = true
-		scriptStopUserControl()	-- disables client, disables further touches ...
+		eventScriptEnv.scriptStopUserControl()	-- disables client, disables further touches ...
 		f()
-		scriptStartUserControl()
+		eventScriptEnv.scriptStartUserControl()
 		inScript = false
 	end)
 
 local runScriptName = |callbackKey|do
-	local f = _G[callbackKey]
+	local eventScript = require 'ff6.event-script'
+	local f = eventScript[callbackKey]
 	if not f then return end
 	runScript(f)
 end
