@@ -2,6 +2,7 @@
 -- even tho it's small
 
 local fork = require 'util'.fork
+local setMap = require 'ff6.gamestate'.setMap
 
 local env = setmetatable({}, {__index=_G})
 setfenv(1, env)
@@ -42,6 +43,23 @@ end
 
 npcAct = |callbackKey, npcEnt, clientEnt, client|do
 	runScriptName(callbackKey)
+end
+
+-- used in src/ff6/stage/*.lua Entrance->TouchTrigger (so I can fix the client.stage)
+entranceSetMap = |args|do
+	return |touchTriggerEnt, who|do
+		-- only operate on human players
+		local army = who.army
+		if not army then return end
+		local client = army.client
+		if not client then return end
+
+		setMap{
+			mapIndex = args!.mapIndex,
+			pos = args!.pos,	-- not flipped so setMap() can flip it
+			dir = args!.dir,
+		}
+	end
 end
 
 return env

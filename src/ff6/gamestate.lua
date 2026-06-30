@@ -206,20 +206,4 @@ print('setMap', args.mapIndex)
 --]]
 end
 
--- used in src/ff6/stage/*.lua Entrance->TouchTrigger (so I can fix the client.stage)
-local entranceSetMap = gameState.entranceSetMap := |getArgs, touchEnt, who|do
-	-- only operate on human players
-	local army = who.army
-	if not army then return end
-	local client = army.client
-	if not client then return end
-
-	local args = getArgs()
-	setMap{
-		mapIndex = args!.mapIndex,
-		pos = args!.pos,	-- not flipped so setMap() can flip it
-		dir = args!.dir,
-	}
-end
-
 return gameState

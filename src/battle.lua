@@ -1250,6 +1250,8 @@ trace('spell cost',cost)
 			local clientDrawThreads = table()
 			for client in self:clientiter() do
 				clientDrawThreads:insert(client:fork(||do
+					local view = client.view
+					if not view then return end
 
 				-- fork and block per client
 					local animIndex = table.findi(spells, spell)
@@ -1258,8 +1260,6 @@ trace('spell cost',cost)
 					local animset = battleAnimSets[animIndex]
 					if not animset then return end
 --trace('casting spell', spell, 'has index', animIndex)
-					local view = client.view
-					if not view then return end
 					for _,hitEnt in ipairs(hitEnts) do
 						-- do spell animation
 						-- TODO how to get spell battle animation

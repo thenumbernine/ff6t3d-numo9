@@ -13,7 +13,6 @@ return {
 	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do
 		local npcs = {}
-		local entranceSetMap = require 'ff6.gamestate'.entranceSetMap
 		stage.npcs = npcs
 		-- maps[41].npcs[0] = {script=0x05eb3, palette=0x0, flag=0x304, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x2a, y=0x04, speed=0x3, graphics=52, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
 		npcs[1] = Entity{
@@ -74,120 +73,120 @@ return {
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(57, 52, 1),
-				size = vec3(1, 1, 1),
-			onPlayerTouch=|...| entranceSetMap(||{
+			size = vec3(1, 1, 1),
+			onPlayerTouch = entranceSetMap{
 				mapIndex = 43,
 				pos = {112, 45},
 				dir = 3,
 				zLevel = 0,
 				setParentMap = 0,
 				showDestName = 0,
-			}, ...),
+			},
 		}
 
 		-- maps[41].doors[1] = {pos={x=57, y=21}, mapIndex=41, destFacingDir=0, unknown_3_6=0, dest={x=25, y=58}}
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(57, 42, 1),
-				size = vec3(1, 1, 1),
-			onPlayerTouch=|...| entranceSetMap(||{
+			size = vec3(1, 1, 1),
+			onPlayerTouch = entranceSetMap{
 				mapIndex = 41,
 				pos = {25, 58},
 				dir = 0,
 				zLevel = 0,
 				setParentMap = 0,
 				showDestName = 0,
-			}, ...),
+			},
 		}
 
 		-- maps[41].doors[2] = {pos={x=25, y=59}, mapIndex=41, destFacingDir=2, unknown_3_6=0, dest={x=57, y=23}}
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(25, 4, 1),
-				size = vec3(1, 1, 1),
-			onPlayerTouch=|...| entranceSetMap(||{
+			size = vec3(1, 1, 1),
+			onPlayerTouch = entranceSetMap{
 				mapIndex = 41,
 				pos = {57, 23},
 				dir = 2,
 				zLevel = 0,
 				setParentMap = 0,
 				showDestName = 0,
-			}, ...),
+			},
 		}
 
 		-- maps[41].doors[3] = {pos={x=18, y=51}, mapIndex=21, destFacingDir=3, unknown_3_6=0, dest={x=36, y=25}}
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(18, 12, 1),
-				size = vec3(1, 1, 1),
-			onPlayerTouch=|...| entranceSetMap(||{
+			size = vec3(1, 1, 1),
+			onPlayerTouch = entranceSetMap{
 				mapIndex = 21,
 				pos = {36, 25},
 				dir = 3,
 				zLevel = 0,
 				setParentMap = 0,
 				showDestName = 0,
-			}, ...),
+			},
 		}
 
 		-- maps[41].doors[4] = {pos={x=107, y=12}, mapIndex=21, destFacingDir=3, unknown_3_6=0, dest={x=23, y=10}}
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(107, 51, 1),
-				size = vec3(1, 1, 1),
-			onPlayerTouch=|...| entranceSetMap(||{
+			size = vec3(1, 1, 1),
+			onPlayerTouch = entranceSetMap{
 				mapIndex = 21,
 				pos = {23, 10},
 				dir = 3,
 				zLevel = 0,
 				setParentMap = 0,
 				showDestName = 0,
-			}, ...),
+			},
 		}
 
 		-- maps[41].doors[5] = {pos={x=117, y=12}, mapIndex=21, destFacingDir=1, unknown_3_6=0, dest={x=32, y=10}}
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(117, 51, 1),
-				size = vec3(1, 1, 1),
-			onPlayerTouch=|...| entranceSetMap(||{
+			size = vec3(1, 1, 1),
+			onPlayerTouch = entranceSetMap{
 				mapIndex = 21,
 				pos = {32, 10},
 				dir = 1,
 				zLevel = 0,
 				setParentMap = 0,
 				showDestName = 0,
-			}, ...),
+			},
 		}
 
 		-- maps[41].doors[6] = {pos={x=7, y=34}, mapIndex=20, destFacingDir=2, unknown_3_6=0, dest={x=15, y=57}}
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(7, 29, 1),
-				size = vec3(1, 1, 1),
-			onPlayerTouch=|...| entranceSetMap(||{
+			size = vec3(1, 1, 1),
+			onPlayerTouch = entranceSetMap{
 				mapIndex = 20,
 				pos = {15, 57},
 				dir = 2,
 				zLevel = 0,
 				setParentMap = 0,
 				showDestName = 0,
-			}, ...),
+			},
 		}
 
 		-- maps[41].doors[7] = {pos={x=21, y=9}, mapIndex=20, destFacingDir=1, unknown_3_6=0, dest={x=23, y=44}}
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(21, 54, 1),
-				size = vec3(1, 1, 1),
-			onPlayerTouch=|...| entranceSetMap(||{
+			size = vec3(1, 1, 1),
+			onPlayerTouch = entranceSetMap{
 				mapIndex = 20,
 				pos = {23, 44},
 				dir = 1,
 				zLevel = 0,
 				setParentMap = 0,
 				showDestName = 0,
-			}, ...),
+			},
 		}
 
 		-- maps[41].bigdoors[0] = {pos={x=41, y=4}, length=0x02, mapIndex=0x02a, destFacingDir=0x0, unknown_3_6=0x0, dest={x=86, y=28}}
@@ -195,14 +194,14 @@ return {
 			stage = stage,
 			pos = vec3(41, 59, 1),
 			size = vec3(3, 1, 1),
-			onPlayerTouch=|...| entranceSetMap(||{
+			onPlayerTouch = entranceSetMap{
 				mapIndex = 42,
 				pos = {86, 28},
 				dir = 0,
 				zLevel = 0,
 				setParentMap = 0,
 				showDestName = 0,
-			}, ...),
+			},
 		}
 	end,
 }

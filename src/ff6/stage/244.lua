@@ -13,7 +13,6 @@ return {
 	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do
 		local npcs = {}
-		local entranceSetMap = require 'ff6.gamestate'.entranceSetMap
 		stage.npcs = npcs
 		-- maps[244].npcs[0] = {script=0x05eb3, palette=0x3, flag=0x32a, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x12, y=0x0d, speed=0x2, graphics=21, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x0, animation=0x0}
 		npcs[1] = Entity{
@@ -307,45 +306,45 @@ return {
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(13, 44, 1),
-				size = vec3(1, 1, 1),
-			onPlayerTouch=|...| entranceSetMap(||{
+			size = vec3(1, 1, 1),
+			onPlayerTouch = entranceSetMap{
 				mapIndex = 250,
 				pos = {9, 51},
 				dir = 0,
 				zLevel = 0,
 				setParentMap = 0,
 				showDestName = 0,
-			}, ...),
+			},
 		}
 
 		-- maps[244].doors[1] = {pos={x=23, y=19}, mapIndex=250, destFacingDir=0, unknown_3_6=0, dest={x=65, y=52}}
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(23, 44, 1),
-				size = vec3(1, 1, 1),
-			onPlayerTouch=|...| entranceSetMap(||{
+			size = vec3(1, 1, 1),
+			onPlayerTouch = entranceSetMap{
 				mapIndex = 250,
 				pos = {65, 52},
 				dir = 0,
 				zLevel = 0,
 				setParentMap = 0,
 				showDestName = 0,
-			}, ...),
+			},
 		}
 
 		-- maps[244].doors[2] = {pos={x=18, y=11}, mapIndex=250, destFacingDir=0, unknown_3_6=0, dest={x=112, y=61}}
 		TouchTrigger{
 			stage = stage,
 			pos = vec3(18, 52, 1),
-				size = vec3(1, 1, 1),
-			onPlayerTouch=|...| entranceSetMap(||{
+			size = vec3(1, 1, 1),
+			onPlayerTouch = entranceSetMap{
 				mapIndex = 250,
 				pos = {112, 61},
 				dir = 0,
 				zLevel = 0,
 				setParentMap = 0,
 				showDestName = 0,
-			}, ...),
+			},
 		}
 	end,
 }

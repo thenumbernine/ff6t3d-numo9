@@ -12,7 +12,6 @@ return {
 	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do
 		local npcs = {}
-		local entranceSetMap = require 'ff6.gamestate'.entranceSetMap
 		stage.npcs = npcs
 		-- maps[23].npcs[0] = {script=0x08000, palette=0x2, flag=0x313, vramAddr=0x00, masterNPC=0x00, masterOffset=0x4, x=0x08, showRider_or_specialGraphics=true, y=0x0b, speed=0x2, graphics=153, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, size_or_talkDoesntTurn=true, layerPriority=0x0, animation=0x0}
 		npcs[1] = Entity{
@@ -230,14 +229,14 @@ return {
 			stage = stage,
 			pos = vec3(23, -1, 1),
 			size = vec3(5, 1, 1),
-			onPlayerTouch=|...| entranceSetMap(||{
+			onPlayerTouch = entranceSetMap{
 				mapIndex = 22,
 				pos = {20, 2},
 				dir = 2,
 				zLevel = 0,
 				setParentMap = 0,
 				showDestName = 0,
-			}, ...),
+			},
 		}
 	end,
 }

@@ -227,7 +227,6 @@ these are all outside vs inside flags:
 	f:write('\tdrawBackground = Stage.drawBackground_black,\n')
 	f:write('\tonload = |stage|do\n')
 	f:write('\t\tlocal npcs = {}\n')	-- keep track of npcs for the generated script's object commands
-	f:write("\t\tlocal entranceSetMap = require 'ff6.gamestate'.entranceSetMap\n")
 	f:write('\t\tstage.npcs = npcs\n')
 
 	for npcIndexPlus1,n in ipairs(mapInfo.npcs) do
@@ -320,8 +319,8 @@ these are all outside vs inside flags:
 		f:write('\t\tTouchTrigger{\n')
 		f:write('\t\t\tstage = stage,\n')
 		f:write('\t\t\tpos = vec3('..x..', '..y..', 1),\n')
-		f:write('\t\t\t\tsize = vec3(1, 1, 1),\n')
-		f:write('\t\t\tonPlayerTouch=|...| entranceSetMap(||{\n')
+		f:write('\t\t\tsize = vec3(1, 1, 1),\n')
+		f:write('\t\t\tonPlayerTouch = entranceSetMap{\n')
 		f:write('\t\t\t\tmapIndex = '..d.mapIndex..',\n')
 		f:write('\t\t\t\tpos = {'..d.dest.x..', '..d.dest.y..'},\n')
 		f:write('\t\t\t\tdir = '..d.destFacingDir..',\n')
@@ -329,7 +328,7 @@ these are all outside vs inside flags:
 		f:write('\t\t\t\tzLevel = '..d.zLevel..',\n')
 		f:write('\t\t\t\tsetParentMap = '..d.setParentMap..',\n')
 		f:write('\t\t\t\tshowDestName = '..d.showDestName..',\n')
-		f:write('\t\t\t}, ...),\n')
+		f:write('\t\t\t},\n')
 		f:write('\t\t}\n')
 	end
 
@@ -351,7 +350,7 @@ these are all outside vs inside flags:
 		f:write('\t\t\tstage = stage,\n')
 		f:write('\t\t\tpos = vec3('..x..', '..y..', 1),\n')
 		f:write('\t\t\tsize = vec3('..sizeX..', '..sizeY..', 1),\n')
-		f:write('\t\t\tonPlayerTouch=|...| entranceSetMap(||{\n')
+		f:write('\t\t\tonPlayerTouch = entranceSetMap{\n')
 		f:write('\t\t\t\tmapIndex = '..d.mapIndex..',\n')
 		f:write('\t\t\t\tpos = {'..d.dest.x..', '..d.dest.y..'},\n')
 		f:write('\t\t\t\tdir = '..d.destFacingDir..',\n')
@@ -359,7 +358,7 @@ these are all outside vs inside flags:
 		f:write('\t\t\t\tzLevel = '..d.zLevel..',\n')
 		f:write('\t\t\t\tsetParentMap = '..d.setParentMap..',\n')
 		f:write('\t\t\t\tshowDestName = '..d.showDestName..',\n')
-		f:write('\t\t\t}, ...),\n')
+		f:write('\t\t\t},\n')
 		f:write('\t\t}\n')
 	end
 	f:write[[

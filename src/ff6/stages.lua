@@ -1,9 +1,8 @@
-local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
-local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
-local Stage = require 'stage'
-
 return |stageArgs|do
 	-- dummy stage for hiding objects
+	local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
+	local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
+	local Stage = require 'stage'
 	stageArgs:insert{
 		name = "generated dummy",
 		voxelmap = "generated maps #3",	-- is this a good empty map?
@@ -17,7 +16,7 @@ return |stageArgs|do
 
 	-- used in intro scene:
 
-	stageArgs:insert(require 'ff6.stage.5')	-- game over / black generic stage
+	stageArgs:insert(require 'ff6.stage.5')		-- game over / black generic stage
 	stageArgs:insert(require 'ff6.stage.18')	-- intro cliff
 	stageArgs:insert(require 'ff6.stage.19')	-- intro narshe
 	stageArgs:insert(require 'ff6.stage.20')	-- narshe cliff?
