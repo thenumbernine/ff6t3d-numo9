@@ -147,15 +147,7 @@ for _,mapIndex in ipairs{5, 18, 19, 20, 23, 39, 41, 244} do
 
 	f:write[[
 -- generated with ff6t3d/scripts/build-stages.lua
-return |mapTouch, npcAct|do
-local vec3 = require 'vec.vec3'
-local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
-local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
-local Stage = require 'stage'
-local anims = require 'anims'
-local items = require 'items'
-local Treasure = require 'treasure'
-local Entity = require 'entity'
+setfenv(1, require 'ff6.stages-env')
 ]]
 
 	-- TODO here include the script-gen for this level
@@ -373,8 +365,6 @@ these are all outside vs inside flags:
 	f:write[[
 	end,
 }
-
-end
 ]]
 
 	f:close()

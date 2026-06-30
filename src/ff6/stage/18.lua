@@ -1,13 +1,5 @@
 -- generated with ff6t3d/scripts/build-stages.lua
-return |mapTouch, npcAct|do
-local vec3 = require 'vec.vec3'
-local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
-local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
-local Stage = require 'stage'
-local anims = require 'anims'
-local items = require 'items'
-local Treasure = require 'treasure'
-local Entity = require 'entity'
+setfenv(1, require 'ff6.stages-env')
 
 -- map 18
 return {
@@ -24,5 +16,3 @@ return {
 		stage.npcs = npcs
 	end,
 }
-
-end
