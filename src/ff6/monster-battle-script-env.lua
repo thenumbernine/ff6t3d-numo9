@@ -1,0 +1,390 @@
+---------------------------------------------------------------
+-- THE GENERATED SCRIPT'S BINDING LAYER                       --
+----------------------------------------------------------------
+-- this provides the functions that will go into the setfenv() of the generated 'monster-battle-script'
+-- so I can do all the glue code in one place 
+-- and only add one extra line in the generated code
+-- and not need to add namespace to every function call
+
+-- I'm writing state vars to this as well
+local env = setmetatable({}, {__index=_G})
+
+setfenv(1, env)
+-- now non-locals will be written to 'env'
+
+local range = require 'ext.range'
+
+battleFlagGet = require 'ff6.gamestate'.battleFlagGet
+battleFlagSet = require 'ff6.gamestate'.battleFlagSet
+battleFlagToggle = require 'ff6.gamestate'.battleFlagToggle
+characters = require 'ff6.gamestate'.characters
+
+-- 0-5 placeholder for targeting to do a lookup in the battle's monster's .formationPlace
+enemyFormationSlot = range(0,5):mapi(|i| ({}, i)):setmetatable(nil)
+
+-- 0-3 placeholder
+characterFormationSlot = range(0,3):mapi(|i| ({}, i)):setmetatable(nil)
+
+
+doBattleEvent=|eventIndex|do
+	-- lemme guess that Whelk's `doBattleEvent(5)` is where the "remember your training!" goes on?
+end
+
+-- TODO use this for the next doAttack...
+-- notice Whelk, sets target to 'nothing' before 'Mega Volt' and it hits either all or one random party member...
+local nextAttackTargets
+
+doAttack = |attackIndex|do
+	local battle = env!.battle
+	local ent = env!.currentEnt
+
+	-- if a previous .acted / doAttack in this thread has already ran then block and wait until the next turn...
+	-- so that two or more attacks in a row means what to do in two successive turns ... right?
+	-- nah.  counter uses doAttack as well and we want that to run immediately.
+	-- ... maybe it's that if you already acted then skip?
+	-- or maybe since there's multiple doAttack's on Seigfried that we just always attack?
+	-- same for counterattack.
+	-- or maybe counterattacks have to wait for CT to fill?
+
+	if not attackIndex then return end
+	if attackIndex >= 254 then return end	-- Lagomorph and empty is nothing...
+	local spells = require 'spells'
+	local spell = spells[1+attackIndex]
+	if not spell then
+		print("!!! couldn't find spell "..attackIndex)
+		return
+	end
+
+	--[[ TODO more ai behavior but with attacker as our target?
+	-- or nah for counter-attack we shouldn't be moving?
+	-- .attacker and .tile only exists for counter-attacks
+	local attacker = env.attacker
+	local tile = env.tile
+
+	if not attacker.standPos then
+		print("!!! tried to counter an attacker but it had no standPos")
+		return
+	end
+	--]]
+
+	-- TODO battle:aiBehavior_moveToAndAttackTargets(getTargetIter(nextAttackTargets))
+
+	local moveAndRunCB = |tile, enemy|do
+		if attackIndex == 238 then	-- spell.name == 'Battle'
+			local skills = require 'skills'
+			battle:performSkill{
+				ent = ent,
+				skill = skills.Fight,
+				tile = tile,
+			}
+		elseif attackIndex == 239 then	-- spell.name == 'Special'
+			-- TODO elseif it's 239 <-> "Special" then ...
+			--  use the ent's .specialAttack (and .specialAttackName)
+			--  ff6.lua has a list of what the modifiers do
+			local skills = require 'skills'
+			battle:performSkill{
+				ent = ent,
+				skill = skills.Fight,
+				tile = tile,
+			}
+		else
+			battle:castSpell(
+				ent,
+				tile,
+				spell
+			)
+		end
+		ent.acted = true
+	end
+
+	-- if it's our turn then move-and-run
+	-- otherwise just do a counterattack?
+	-- only counterattack if our charge timer is full/done?
+	if battle.currentEnt == ent then
+		battle:aiBehavior_moveAndRun(ent, moveAndRunCB)
+	else
+		-- counterattack?
+		-- will attacker always be there?
+		if attacker then
+			moveAndRunCB(attacker.standPos, attacker)
+		end
+	end
+end
+
+pickAttack=|...| do
+print('pickAttack', ...)
+	local ent = env!.currentEnt
+	-- maybe courtesy of Lobo's multiple pickAttack's
+	-- maybe this only runs if we haven't acted?
+	if ent.acted then return end
+	doAttack(table{...}:pickRandom())
+end
+
+local randomTarget=||do
+	local battle = env!.battle
+	local ent = env!.currentEnt
+
+	local options = table()
+	for _,army in ipairs(battle.armies) do
+		if not ent.army:isFriends(army) then
+			options:append(army.ents)
+		end
+	end
+	return options:pickRandom()
+end
+
+randomTargetsLevelGt=|level| ((randomTarget()?.level or 0) > level)
+
+setTargets=|...|do
+	nextAttackTargets = table.pack(...)
+end
+
+-- never called by counterattack
+passTurn=|...|do
+	local battle = env!.battle
+	local ent = env!.currentEnt
+	-- wait until not act is clear...
+	while ent.acted do
+		coroutine.yield()
+	end
+	-- do nothing this turn.
+	ent.acted = true
+end
+
+-- TODO I guess the callbacks run always for all monsters, and not just for the targeted ones...
+-- I could just return true always...
+wasTargeted=|...|
+	env.hitEnts:find(env.currentEnt)
+
+-- dead? or counts-towards-loss?
+-- cuz if it's a zombie it's not inactive but counts towards loss?
+isDead=|ent|do
+	-- idk that isDead/isAlive ever operates on string-placeholders...
+	-- if so then maybe use getTargetIter ?
+	assert.type(ent, 'table')
+	for i=0,5 do
+		if ent == enemyFormationSlot[i] then
+			local army = env.currentEnt.army
+			return select(2, army.ents:find(nil, |e| e.formationPlace == i))
+		end
+	end
+	for i=0,3 do
+		if ent == characterFormationSlot[i] then
+			for _,army in ipairs(battle.armies) do
+				if army.affiliation == 'good' then
+					local targetEnt = army.ents[1+j]
+					if targetEnt then
+						return targetEnt
+					end
+				end
+			end
+			return
+		end
+	end
+	local BattleEnt = require 'battleent'
+	assert.is(ent, BattleEnt)
+	return ent.dead
+end
+
+-- TODO what about edge states like zombie, petrify, etc?
+isAlive=|...| not isDead(...)
+
+numEnemiesAlive=|...|
+	#table():append(
+		env!.battle.armies:mapi(|army| army.ents)
+	):filter(|ent| isAlive(ent))
+
+-- do they all use the same number codes?
+local getTargetIter=|...|do
+	local args = table.pack(...)
+	local battle = env!.battle
+	local ent = env!.currentEnt
+	local army = ent.army
+
+	-- yield arg if you can
+	local yieldArg=|arg|do
+		local BattleEnt = require 'battleent'
+		if BattleEnt:isa(arg) then
+			coroutine.yield(arg)	-- namely 'self'
+			return
+		end
+		if type(arg) == 'number' then
+			-- TODO only if they are in the battle... hmmm....
+			coroutine.yield(characters[1+arg])
+			return
+		end
+		if arg == 'nothing' then
+			-- noting ... ?
+			-- however ...
+			-- Whelk: setTargets'nothing' doAttack'Mega Volt'
+			-- that will attack either one random character or all characters...
+			return
+		end
+		if arg == 'attacker'
+		or arg == 'targeting target' -- ??? same as attacker?
+		then
+			-- only assigned for counter-attacks ... hmmm
+			if env.attacker then
+				coroutine.yield(env.attacker)
+			end
+			return
+		end
+
+		-- check for enemyFormationSlot
+		for j=0,5 do
+			if arg == enemyFormationSlot[j] then
+				local targetEnt = select(2, army.ents:find(nil, |e| e.formationPlace == i))
+				if targetEnt then
+					coroutine.yield(targetEnt)
+				end
+				-- just do one
+				return
+			end
+		end
+
+		-- check for characterFormationSlot
+		for j=0,3 do
+			if arg == characterFormationSlot[j] then
+				-- TODO select client army ent where the party index matches ... until then ...
+				for _,army in ipairs(battle.armies) do
+					if army.affiliation == 'good' then
+						local targetEnt = army.ents[1+j]
+						if targetEnt then
+							coroutine.yield(targetEnt)
+						end
+						-- just do one
+						return
+					end
+				end
+			end
+		end
+
+		-- if it's a remaining descriptor string
+		local oents = table()
+		for _,oarmy in ipairs(battle.armies) do
+			if (
+				-- enemy flag
+				oarmy.affiliation ~= 'good' and (
+					arg == 'all other enemies'
+					or arg == 'all enemies'
+					or arg == 'random other enemy'
+					or arg == 'random enemy'
+					or arg == 'all dead enemmies'
+					or arg == 'random dead enemy'
+					or arg == 'all enemies with reflect'
+					or arg == 'random enemy with reflect'
+				)
+			) or (
+				-- ally flag
+				oarmy.affiliation == 'good' and (
+					arg == 'all dead characters'
+					or arg == 'random dead character'
+					or arg == 'all characters with reflect'
+					or arg == 'random character with reflect'
+					or arg == 'all characters'
+					or arg == 'random character'
+				)
+			) or (
+				arg == 'all targets'
+			)
+			then
+				for _,oent in ipairs(oarmy.ents) do
+					-- dead flag
+					if (
+						arg == 'all dead characters'
+						or arg == 'random dead character'
+						or arg == 'all dead enemies'
+						or arg == 'random dead enemy'
+					) == isDead(oent)
+					then
+						-- non-self flag:
+						if (
+							arg == 'all other enemies'
+							or arg == 'random other enemy'
+						) and oent == ent then
+							-- skip
+						else
+							oents:insert(oent)
+						end
+					end
+				end
+			end
+		end
+		-- random flag
+		if arg == 'random other enemy'
+		or arg == 'random enemy'
+		or arg == 'random dead character'
+		or arg == 'random dead enemy'
+		or arg == 'random character with reflect'
+		or arg == 'random enemy with reflect'
+		or arg == 'random character'
+		then
+			if #oents > 0 then
+				coroutine.yield(oents:pickRandom())
+			end
+		else
+			for _,oent in ipairs(oents) do
+				coroutine.yield(oent)
+			end
+		end
+	end
+
+	return coroutine.wrap(||do
+		for i=1,args.n do
+			yieldArg(args[i])
+		end
+	end)
+end
+
+dialog=|text|do
+	local battle = env!.battle
+	battle:tellAllClients(text)
+end
+
+--[[
+args
+.target = target
+.visible = false for hide cmds, = true for show cmds
+.anim = anim
+.allowTargeting = true for hide-and-allow-targeting, false for the hide-and-disable-targeting cmd
+.restoreHP = show-and-set-HP-to-max
+.dontEndBattle = hide-but-dont-end-battle
+--]]
+setVis=|args|do
+	local visible = args!.visible
+	for _,targetEnt in getTargetIter(args!.targets) do
+		-- remove all from battle?
+		-- instant win?
+		-- TODO allowTargeting?
+		-- what's an example of allowTargeting=true?
+		-- Flan, for doing its 1..2..3..4 progression...
+		-- SrBehemoth when it dies
+		-- Chadarnook
+		-- Larry (Moe Curly)
+		-- often paired with a setVis true & restoreHP
+		if visible then
+			targetEnt:removeAttribute'RemovedFromBattle'
+		else
+			targetEnt:setAttribute'RemovedFromBattle'
+		end
+		return
+	end
+end
+
+monsterTimer=|ent|
+	time() - ent.monsterTimer
+
+resetMonsterTimer=|ent|do
+	local BattleEnt = require 'battleent'
+	assert.is(ent, BattleEnt)
+	ent.monsterTimer = time()
+end
+
+battleTimer=||
+	time() - env!.battle.battleTimer
+
+resetBattleTimer=||do
+	env!.battle.battleTimer = time()
+end
+
+return env

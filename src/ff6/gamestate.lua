@@ -3,6 +3,8 @@ local vec3 = require 'vec.vec3'
 
 -- the event script glue layer and battle script glue layer have some overlaps...
 -- maybe I should rename this to src/ff6/common or util or something...
+-- maybe I shouldn't put all the functions in gameState?
+-- or maybe I should give it a metatable for when I do load/save?
 
 -- holds game-state flags
 -- and gameState.currentStage

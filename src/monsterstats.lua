@@ -12,7 +12,7 @@ local spells = require 'spells'
 -- this goes after items and spells so that they will define this function...
 local getItem = require 'dbgen'.getItem
 local getSpell = require 'dbgen'.getSpell
-local monsterScripts = require 'ff6.monster-battle-script'
+local monsterBattleScripts = require 'ff6.monster-battle-script'
 
 local monsterStatBlobAddr = blobaddr('data', dataBlobIndexForName.monsters)
 local monsterItemBlobAddr = blobaddr('data', dataBlobIndexForName.monsterItems)
@@ -369,8 +369,8 @@ local monsterStats = range(0,numMonsters-1):mapi(|monsterIndex| do
 	e.spriteWidth = sheetInfo.size[1]
 	e.spriteHeight = sheetInfo.size[2]
 
-	e.battleAIAct = monsterScripts[monsterIndex]?.act
-	e.battleAIReact = monsterScripts[monsterIndex]?.react
+	e.battleAIAct = monsterBattleScripts[monsterIndex]?.act
+	e.battleAIReact = monsterBattleScripts[monsterIndex]?.react
 
 	return e
 end):setmetatable(nil)

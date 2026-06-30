@@ -514,9 +514,9 @@ Battle.runAITurn = |:|do
 	assert.ne(coroutine.status(ent.battleAIThread), 'dead')
 
 	-- setup state before resuming
-	local monsterScripts = require 'ff6.monster-battle-script'
-	monsterScripts.battle = self
-	monsterScripts.currentEnt = ent
+	local monsterBattleScriptEnv = require 'ff6.monster-battle-script-env'
+	monsterBattleScriptEnv.battle = self
+	monsterBattleScriptEnv.currentEnt = ent
 
 	-- keep spinning the monster battle ai thread until it finally acts ... or finishes ... or errors
 	while self.currentEnt == ent and not ent.acted do
@@ -1136,7 +1136,7 @@ Battle.attackTile = |:,attacker, tile|do
 			--    don't do this in attackTile()
 			--  do it post-skill, and do all counters there ...
 			--  ... looks like attackTile() is called in a few places...
-			-- and if we gotta do this there then I might as well do all the monsterScripts state setup here too instead of in src/monsterstats.lua
+			-- and if we gotta do this there then I might as well do all the monsterBattleScriptEnv state setup here too instead of in src/monsterstats.lua
 			self:handleCounterAttack(ent, attacker, attacker.standPos, hitEnts)
 			--]]
 		end
@@ -1146,10 +1146,10 @@ end
 -- TODO "handleReact" and run it whether targeted or not, and use script's "wasTargeted" to determine
 Battle.handleCounterAttack=|:,targetEnt, attacker, tile, hitEnts|do
 	if not targetEnt.battleAIReact then return end
-	local monsterScripts = require 'ff6.monster-battle-script'
-	monsterScripts.battle = self
-	monsterScripts.currentEnt = targetEnt
-	monsterScripts.hitEnts = hitEnts
+	local monsterBattleScriptEnv = require 'ff6.monster-battle-script-env'
+	monsterBattleScriptEnv.battle = self
+	monsterBattleScriptEnv.currentEnt = targetEnt
+	monsterBattleScriptEnv.hitEnts = hitEnts
 	targetEnt:battleAIReact(battle, attacker, tile, hitEnts)
 end
 
