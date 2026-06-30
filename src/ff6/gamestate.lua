@@ -131,7 +131,7 @@ end
 
 gameState.objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
 
-local setMap = gameState.setMap := |args|do
+gameState.setMap = |args|do
 -- [[ if we're changing maps then kill all our obj scripts ... ? or not?
 -- hmm but will setMap be called mid-obj-thread?
 	local threads = require 'util'.threads

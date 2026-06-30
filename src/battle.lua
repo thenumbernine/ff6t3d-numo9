@@ -1127,30 +1127,28 @@ Battle.attackTile = |:,attacker, tile|do
 				skill = skills.Fight,
 				tile = attacker.standPos,
 			}
-
-		-- does it have a game script? found in src/ff6/monster-battle-script.lua
-		elseif ent.battleAIReact then
-			-- [[ TODO this is gonna conflict with the randomlyCounterAttacks attribute above...
-			-- but FF6's monster AI is to run all for all actions...
-			-- ...TODO TODO
-			--    don't do this in attackTile()
-			--  do it post-skill, and do all counters there ...
-			--  ... looks like attackTile() is called in a few places...
-			-- and if we gotta do this there then I might as well do all the monsterBattleScriptEnv state setup here too instead of in src/monsterstats.lua
-			self:handleCounterAttack(ent, attacker, attacker.standPos, hitEnts)
-			--]]
 		end
 	end
+
+	self:handleAIReact(attacker, attacker.standPos, hitEnts)
 end
 
--- TODO "handleReact" and run it whether targeted or not, and use script's "wasTargeted" to determine
-Battle.handleCounterAttack=|:,targetEnt, attacker, tile, hitEnts|do
-	if not targetEnt.battleAIReact then return end
+-- run on all enemies whether targeted or not, and use script's "wasTargeted" to determine
+Battle.handleAIReact=|:,attacker, hitEnts|do
 	local monsterBattleScriptEnv = require 'ff6.monster-battle-script-env'
 	monsterBattleScriptEnv.battle = self
-	monsterBattleScriptEnv.currentEnt = targetEnt
 	monsterBattleScriptEnv.hitEnts = hitEnts
-	targetEnt:battleAIReact(battle, attacker, tile, hitEnts)
+	for _,army in ipairs(self.armies) do
+		-- do enemies react to other enemies spells?
+		if army ~= attacker.army then
+			for _,ent in ipairs(army.ents) do
+				if ent.battleAIReact then
+					monsterBattleScriptEnv.currentEnt = ent
+					ent:battleAIReact()
+				end
+			end
+		end
+	end
 end
 
 Battle.getAllClients = |:|do
@@ -1325,8 +1323,9 @@ trace('spell cost',cost)
 				)
 			end
 
+			-- run any AI counters
 			-- same as attackTile for physical attacks...
-			self:handleCounterAttack(hitEnt, caster, caster.standPos, hitEnts)
+			self:handleAIReact(caster, hitEnts)
 		end
 	end
 

@@ -151,10 +151,8 @@ passTurn=|...|do
 	ent.acted = true
 end
 
--- TODO I guess the callbacks run always for all monsters, and not just for the targeted ones...
--- I could just return true always...
 wasTargeted=|...|
-	env.hitEnts:find(env.currentEnt)
+	not not env.hitEnts:find(env.currentEnt)
 
 -- dead? or counts-towards-loss?
 -- cuz if it's a zombie it's not inactive but counts towards loss?
