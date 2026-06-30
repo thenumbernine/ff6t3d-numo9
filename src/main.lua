@@ -133,9 +133,10 @@ onconnect=|connID|do
 									:concat', '
 							end)
 
+							scene_1.formationIndex = 432
 							local formationName = formationNames[2+(scene_1.formationIndex or -1)]
 
-							local monsterCountIndex = 3
+							local monsterCountIndex = 1	-- none
 							local treasureCountIndex = 2
 							local npcCountIndex = 4
 							local options = table{0,5,10,20,40}

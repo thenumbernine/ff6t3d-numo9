@@ -148,7 +148,7 @@ passTurn=|...|do
 end
 
 wasTargeted=|...|
-	not not ctx()!.hitEnts:find(ctx()!.currentEnt)
+	not not ctx()!.targetedEnts:find(ctx()!.currentEnt)
 
 -- dead? or counts-towards-loss?
 -- cuz if it's a zombie it's not inactive but counts towards loss?

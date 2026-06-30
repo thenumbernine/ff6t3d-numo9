@@ -98,9 +98,9 @@ end
 
 -- TODO move multiple item targets inside, as it is outside atm?
 function Calc:castSpell(target, caster, spell, inmenu, multiTargetHalfDamgae)
-	assert(target)
-	assert(spell)
-	assert(caster)
+	assert(target, 'castSpell missing target')
+	assert(spell, 'castSpell missing spell')
+	assert(caster, 'castSpell missing caster')
 trace('Calc:castSpell spell='..spell.name..' target='..(target.anim?.name or 'nil'))
 
 	local hit
@@ -114,8 +114,10 @@ trace('Calc:castSpell spell='..spell.name..' target='..(target.anim?.name or 'ni
 		if not dontshowmiss then
 			self:miss(target)
 		end
+		return false
 	else
 		self:dealDamage(target, caster, nil, spell, multiTargetHalfDamgae)
+		return true
 	end
 end
 

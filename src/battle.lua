@@ -1031,7 +1031,7 @@ Battle.unitsOnTiles = |:,tiles|do
 			error("tile didn't have pos: "..require'ext.tolua'(tile))
 		end
 		--]]
-		ents:append(self.entsAtStandPos(tilePos))
+		ents:append(self:entsAtStandPos(tilePos))
 	end
 	return ents
 end
@@ -1097,6 +1097,7 @@ Battle.attackTile = |:,attacker, tile|do
 
 	attacker:runAnim'waitForAttack'
 
+	local targetedEnts = table()
 	local hitEnts = table()
 	for _,swing in ipairs(getSwings(attacker)) do
 		attacker:runAnim'attack'
@@ -1104,6 +1105,7 @@ Battle.attackTile = |:,attacker, tile|do
 		-- do the attack
 		for _,defender in ipairs(self:entsAtStandPos(tile)) do
 			local hit = calc:physAttackWithWeapon(defender, attacker, swing.weapon, swing.field)
+			targetedEnts:insertUnique(defender)
 			if hit then
 				hitEnts:insertUnique(defender)
 			end
@@ -1133,15 +1135,20 @@ Battle.attackTile = |:,attacker, tile|do
 		end
 	end
 
-	self:handleAIReact(attacker, attacker.standPos, hitEnts)
+	self:handleAIReact{
+		attacker = attacker,
+		hitEnts = hitEnts,
+		targetedEnts = targetedEnts,
+	}
 end
 
 -- run on all enemies whether targeted or not, and use script's "wasTargeted" to determine
-Battle.handleAIReact=|:,attacker, hitEnts|do
+Battle.handleAIReact=|:,ctx|do
+	ctx.battle = self
 	for _,army in ipairs(self.armies) do
 		-- do enemies react to other enemies actions?
 		-- or only to player actions?
-		if army ~= attacker.army then
+		do--if army ~= ctx.attacker.army then
 			for _,ent in ipairs(army.ents) do
 				local cb = ent.battleAIReact
 				if cb then
@@ -1151,14 +1158,11 @@ Battle.handleAIReact=|:,attacker, hitEnts|do
 						cb(ent)
 					end)
 
-					local ctx = {}
-					ctx.battle = self
-					ctx.attacker = attacker
-					ctx.hitEnts = hitEnts
-					ctx.currentEnt = ent
+					local thisctx = table.union({}, ctx)
+					thisctx.currentEnt = ent
 
 					local monsterBattleScriptEnv = require 'ff6.monster-battle-script-env'
-					monsterBattleScriptEnv.contextPerThread[th] = ctx
+					monsterBattleScriptEnv.contextPerThread[th] = thisctx
 
 					join(th)
 
@@ -1237,10 +1241,11 @@ trace('spell cost',cost)
 				vert = spell.area[2],
 			}
 
-			local hitEnts = self:unitsOnTiles(tiles)
+			local targetedEnts = self:unitsOnTiles(tiles)
+			local hitEnts = table(targetedEnts)
 			for i=#hitEnts,1,-1 do
 				local hitEnt = hitEnts[i]
-				-- TODO HERE filter out live/dead units too
+				-- HERE filter out live/dead units too
 				if spell.alliesOnly and hitEnt.army ~= caster.army then hitEnts:remove(i) end
 				if spell.enemiesOnly and hitEnt.army == caster.army then hitEnts:remove(i) end
 			end
@@ -1331,19 +1336,28 @@ trace('spell cost',cost)
 			-- last handle damage and counter-attack
 
 			-- after all clients are done showing effects...
-			for _,hitEnt in ipairs(hitEnts) do
-				calc:castSpell(
-					hitEnt,	-- target
+			-- if castSpell says it missed then remove from hitEnts
+			-- (any harm in processing them in reverse-order?)
+			for i=#hitEnts,1,-1 do
+				local hitEnt = hitEnts[i]
+				if not calc:castSpell(
+					hitEnt,		-- target
 					caster,		-- caster
 					spell,		-- spell
 					false,		-- inmenu
 					false		-- multiple targets <-> half damage ... should I even do this ever?
-				)
+				) then
+					hitEnts:remove(i)
+				end
 			end
 
 			-- run any AI counters
 			-- same as attackTile for physical attacks...
-			self:handleAIReact(caster, hitEnts)
+			self:handleAIReact{
+				attacker = caster,
+				hitEnts = hitEnts,
+				targetedEnts = targetedEnts,
+			}
 		end
 	end
 

@@ -3857,8 +3857,14 @@ print('Whelk shell act', self)
 			end--if
 		end,
 		react=|:|do
-print('Whelk shell react', self)
-print('Whelk shell isDead', isDead(self))
+print('Whelk shell react, self=', self)
+print('isDead', isDead(self))
+print('ctx', ctx())
+print('currentEnt', ctx().currentEnt)
+print('currentEnt == self', ctx().currentEnt == self)
+print('hitEnts', ctx().hitEnts)
+print('#hitEnts', #ctx().hitEnts)
+print('hitEnts:find(currentEnt)', ctx().hitEnts:find(ctx().currentEnt))
 print('Whelk shell wasTargeted', wasTargeted())
 			if isDead(self)
 			then
