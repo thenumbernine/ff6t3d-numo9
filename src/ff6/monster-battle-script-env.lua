@@ -28,19 +28,9 @@ characters = require 'ff6.gamestate'.characters
 
 -- 0-5 placeholder for targeting to do a lookup in the battle's monster's .formationPlace
 enemyFormationSlot = range(0,5):mapi(|i| ({}, i)):setmetatable(nil)
-assert.index(enemyFormationSlot, 0)
-assert.index(enemyFormationSlot, 1)
-assert.index(enemyFormationSlot, 2)
-assert.index(enemyFormationSlot, 3)
-assert.index(enemyFormationSlot, 4)
-assert.index(enemyFormationSlot, 5)
 
 -- 0-3 placeholder
 characterFormationSlot = range(0,3):mapi(|i| ({}, i)):setmetatable(nil)
-assert.index(characterFormationSlot, 0)
-assert.index(characterFormationSlot, 1)
-assert.index(characterFormationSlot, 2)
-assert.index(characterFormationSlot, 3)
 
 
 doBattleEvent=|eventIndex|do
@@ -54,7 +44,6 @@ local nextAttackTargets
 doAttack = |attackIndex|do
 	local battle = ctx()!.battle
 	local ent = ctx()!.currentEnt
-	local attacker = ctx().attacker	-- optional for react() only
 
 	-- if a previous .acted / doAttack in this thread has already ran then block and wait until the next turn...
 	-- so that two or more attacks in a row means what to do in two successive turns ... right?
@@ -75,7 +64,7 @@ doAttack = |attackIndex|do
 
 	-- TODO battle:aiBehavior_moveToAndAttackTargets(getTargetIter(nextAttackTargets))
 
-	local moveAndRunCB = |tile, enemy|do
+	local performSkill = |tile, enemy|do
 		if attackIndex == 238 then	-- spell.name == 'Battle'
 			local skills = require 'skills'
 			battle:performSkill{
@@ -94,11 +83,13 @@ doAttack = |attackIndex|do
 				tile = tile,
 			}
 		else
-			battle:castSpell(
-				ent,
-				tile,
-				spell
-			)
+			if ctx()!.call == 'react' then
+				-- if it's a counter-attack then run immediatly
+				battle:castSpellNow(ent, spell, tile)
+			else
+				-- if it's an action then run after charge-time
+				battle:castSpell(ent, tile, spell)
+			end
 		end
 		ent.acted = true
 	end
@@ -106,13 +97,14 @@ doAttack = |attackIndex|do
 	-- if it's our turn then move-and-run
 	-- otherwise just do a counterattack?
 	-- only counterattack if our charge timer is full/done?
-	if battle.currentEnt == ent then
-		battle:aiBehavior_moveAndRun(ent, moveAndRunCB)
+	if ctx()!.call == 'act' then
+		battle:aiBehavior_moveAndRun(ent, performSkill)
 	else
 		-- counterattack?
+		local attacker = ctx().attacker	-- optional for react() only
 		-- will attacker always be there?
 		if attacker then
-			moveAndRunCB(attacker.standPos, attacker)
+			performSkill(attacker.standPos, attacker)
 		end
 	end
 end

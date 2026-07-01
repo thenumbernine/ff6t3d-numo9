@@ -519,6 +519,7 @@ Battle.runAITurn = |:|do
 
 		-- setup state before resuming
 		local ctx = {}
+		ctx.call = 'act'
 		ctx.battle = self
 		ctx.currentEnt = ent
 		monsterBattleScriptEnv.contextPerThread[ent.battleAIThread] = ctx
@@ -998,6 +999,22 @@ Battle.entsAtStandPositions = |:, tilePositions|do
 	return ents
 end
 
+-- I think this has become equal to entsAtStandPositions
+Battle.entsOnTiles = |:,tiles|do
+	local ents = table()
+	for _,tilePos in ipairs(tiles) do
+		--[[ TODO I suspect I was halfway through copying updates across from WebTactics...
+	for _,tile in ipairs(tiles) do
+		local tilePos = tile.pos
+		if not tilePos then
+			error("tile didn't have pos: "..require'ext.tolua'(tile))
+		end
+		--]]
+		ents:append(self:entsAtStandPos(tilePos))
+	end
+	return ents
+end
+
 
 Battle.calcCurrentEntMoveTiles = |:|
 	self:calcEntMoveTiles(self!.currentEnt)
@@ -1029,22 +1046,6 @@ Battle.calcEntMoveTiles = |:,ent|do
 	end
 
 	return tiles
-end
-
-
-Battle.unitsOnTiles = |:,tiles|do
-	local ents = table()
-	for _,tilePos in ipairs(tiles) do
-		--[[ TODO I suspect I was halfway through copying updates across from WebTactics...
-	for _,tile in ipairs(tiles) do
-		local tilePos = tile.pos
-		if not tilePos then
-			error("tile didn't have pos: "..require'ext.tolua'(tile))
-		end
-		--]]
-		ents:append(self:entsAtStandPos(tilePos))
-	end
-	return ents
 end
 
 Battle.entCanUseSkill = |:,ent, actionName|do
@@ -1155,6 +1156,7 @@ end
 
 -- run on all enemies whether targeted or not, and use script's "wasTargeted" to determine
 Battle.handleAIReact=|:,ctx|do
+	ctx.call = 'react'
 	ctx.battle = self
 	for _,army in ipairs(self.armies) do
 		-- do enemies react to other enemies actions?
@@ -1201,20 +1203,159 @@ Battle.clientiter = |:| do
 	end)
 end
 
-Battle.castSpell = |:,caster, tile, spell|do
-	local unitsOnTile
+-- no charge-timer, but still costs mp to use spell
+Battle.castSpellNow = |:,caster, spell, tile, targetEnt|do
+	caster:resetSeq()
+	caster:runAnim'waitForCast'
+	caster:runAnim'cast'
+
+	-- pay for spell
+	local cost = caster:modifySpellCost(spell.cost)
+trace('spell cost',cost)
+	if cost > 0 then
+		-- i.e. drain mp before the spell goes off
+		if caster.mp < cost then
+			self:tellAllClients'Not enough MP!'
+			return
+		end
+		caster.mp -= cost
+	end
+
+
+	local targetPos
+	if targetEnt then
+		targetPos = targetEnt.standPos
+	else
+		targetPos = tile
+	end
+
+	local tiles = self:calcTargettingTiles{
+		start = targetPos,
+		horz = spell.area[1],
+		vert = spell.area[2],
+	}
+
+	local targetedEnts = self:entsOnTiles(tiles)
+	local hitEnts = table(targetedEnts)
+	for i=#hitEnts,1,-1 do
+		local hitEnt = hitEnts[i]
+		-- HERE filter out live/dead units too
+		if spell.alliesOnly and hitEnt.army ~= caster.army then hitEnts:remove(i) end
+		if spell.enemiesOnly and hitEnt.army == caster.army then hitEnts:remove(i) end
+	end
+
+	-- if theres an animation for the spell to play ...
+	-- TODO specify per-unit animations vs per-spell animations, or both
+	local clientDrawThreads = table()
+	for client in self:clientiter() do
+		clientDrawThreads:insert(client:fork(||do
+			local view = client.view
+			if not view then return end
+
+		-- fork and block per client
+			local animIndex = table.findi(spells, spell)
+			if not animIndex then return end
+			animIndex -= 1
+			local animset = battleAnimSets[animIndex]
+			if not animset then return end
+--trace('casting spell', spell, 'has index', animIndex)
+			for _,hitEnt in ipairs(hitEnts) do
+				-- do spell animation
+				-- TODO how to get spell battle animation
+				-- TODO link spells to their anim data beforehand?
+				-- TODO extract anim data to tables beforehand?
+				local x,y,z = hitEnt.pos:unpack()
+--trace('client fork spell anim begin')
+				for effectNo=0,2 do
+					local animeffect = animset.effects[effectNo]
+					if animeffect then
+						local effect = animeffect.effect
+--trace('getBattleAnimSize', effect.width, effect.height, effect.numFrames, animset.wait)
+						for frameIndex=0,effect.numFrames-1 do
+--trace('...drawing frame', frameIndex, 'at time', time())
+							for wait=1,effect.animSpeed do
+								local pushHD2DFlags = peek(ramaddr'HD2DFlags')
+								poke(ramaddr'HD2DFlags', 0)
+								matpush()
+								mattrans(x,y,z)
+								matscale(view.spriteZoomScale, view.spriteZoomScale, view.spriteZoomScale)
+								matrot(math.rad(view.angle + 90), 0, 0, 1)
+								matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
+								-- right-align with sprite
+								-- TODO what about sprite flip?
+								-- TODO figure out alignment with flip and with our weird billboard coordinate system
+								mattrans(-2, -effect.height, .1)
+								matscale(1/16, 1/16, 1/16)
+								local result = animeffect:draw(frameIndex)
+--trace('drawBattleAnim', animIndex, effectNo, frameIndex, 'result', result)
+								matpop()
+								poke(ramaddr'HD2DFlags', pushHD2DFlags)
+
+								-- also add a light or something?
+								-- but only if it's not daytime?
+								if not client.useSunlight then
+									Lights.makePointLight(x, y, z - 3)
+								end
+
+								yield()
+							end
+						end
+					end
+				end
+--trace('client fork spell anim end')
+				-- wait half a second or so between animations per unit
+				sleep(.5)
+			end
+		end))
+	end
+
+	-- wait for all clientDrawThreads to finish
+	join(clientDrawThreads:unpack())
+	-- last handle damage and counter-attack
+
+	-- after all clients are done showing effects...
+	-- if castSpell says it missed then remove from hitEnts
+	-- (any harm in processing them in reverse-order?)
+	for i=#hitEnts,1,-1 do
+		local hitEnt = hitEnts[i]
+		if not calc:castSpell(
+			hitEnt,		-- target
+			caster,		-- caster
+			spell,		-- spell
+			false,		-- inmenu
+			false		-- multiple targets <-> half damage ... should I even do this ever?
+		) then
+			hitEnts:remove(i)
+		end
+	end
+
+	-- run any AI counters
+	-- same as attackTile for physical attacks...
+	self:handleAIReact{
+		attacker = caster,
+		hitEnts = hitEnts,
+		targetedEnts = targetedEnts,
+	}
+
+end
+
+-- cast spell, including charge-action delay (so it overwrites any previous charge-action)
+Battle.castSpell = |:, caster, tile, spell|do
+	local entsOnTile = self:entsOnTiles{tile}
+
 	local chooseTileOrUnit = |tileOrUnit| do
 		tileOrUnit ??= 'tile'	-- tile by default
-		local targetUnit
+		local targetEnt
 		if tileOrUnit == 'unit' then
-			if #unitsOnTile > 1 then
+			if #entsOnTile > 1 then
 				local _, unitIndex = caster.army.client:prompt(
 					-- TODO serialize choice better
-					unitsOnTile:mapi(|unit| tostring(unit)),
+					entsOnTile:mapi(|unit| tostring(unit)),
 					'Which Unit?')
-				targetUnit =  unitsOnTile[unitIndex]
+				-- TODO cancel = go back to tileOrUnit window
+				targetEnt =  entsOnTile[unitIndex]
 			else
-				targetUnit = unitsOnTile[1]
+				targetEnt = entsOnTile[1]
 			end
 		end
 
@@ -1222,169 +1363,21 @@ Battle.castSpell = |:,caster, tile, spell|do
 		caster.seq = 'waitForCast'
 		caster.chargeActionTime = spell.chargeActionTime or 5000
 		caster.chargeAction = ||do
-			caster:resetSeq()
-			caster:runAnim'waitForCast'
-			caster:runAnim'cast'
-
-			-- pay for spell
-			local cost = caster:modifySpellCost(spell.cost)
-trace('spell cost',cost)
-			if cost > 0 then
-				-- i.e. drain mp before the spell goes off
-				if caster.mp < cost then
-					self:tellAllClients'Not enough MP!'
-					return
-				end
-				caster.mp -= cost
-			end
-
-
-			local targetPos
-			if targetUnit then
-				targetPos = targetUnit.standPos
-			else
-				targetPos = tile
-			end
-
-			local tiles = self:calcTargettingTiles{
-				start = targetPos,
-				horz = spell.area[1],
-				vert = spell.area[2],
-			}
-
-			local targetedEnts = self:unitsOnTiles(tiles)
-			local hitEnts = table(targetedEnts)
-			for i=#hitEnts,1,-1 do
-				local hitEnt = hitEnts[i]
-				-- HERE filter out live/dead units too
-				if spell.alliesOnly and hitEnt.army ~= caster.army then hitEnts:remove(i) end
-				if spell.enemiesOnly and hitEnt.army == caster.army then hitEnts:remove(i) end
-			end
-
-			--[[
-			what this does:
-			- if anim / for all anim
-				- for all clients
-					- play anim
-					- deal damage
-				- block
-
-			what it should do
-			- for all clients
-				- if anim / for all anim
-					- play anim
-			- block
-			- deal damage
-			--]]
-
-			-- if theres an animation for the spell to play ...
-			-- TODO specify per-unit animations vs per-spell animations, or both
-			local clientDrawThreads = table()
-			for client in self:clientiter() do
-				clientDrawThreads:insert(client:fork(||do
-					local view = client.view
-					if not view then return end
-
-				-- fork and block per client
-					local animIndex = table.findi(spells, spell)
-					if not animIndex then return end
-					animIndex -= 1
-					local animset = battleAnimSets[animIndex]
-					if not animset then return end
---trace('casting spell', spell, 'has index', animIndex)
-					for _,hitEnt in ipairs(hitEnts) do
-						-- do spell animation
-						-- TODO how to get spell battle animation
-						-- TODO link spells to their anim data beforehand?
-						-- TODO extract anim data to tables beforehand?
-						local x,y,z = hitEnt.pos:unpack()
---trace('client fork spell anim begin')
-						for effectNo=0,2 do
-							local animeffect = animset.effects[effectNo]
-							if animeffect then
-								local effect = animeffect.effect
---trace('getBattleAnimSize', effect.width, effect.height, effect.numFrames, animset.wait)
-								for frameIndex=0,effect.numFrames-1 do
---trace('...drawing frame', frameIndex, 'at time', time())
-									for wait=1,effect.animSpeed do
-										local pushHD2DFlags = peek(ramaddr'HD2DFlags')
-										poke(ramaddr'HD2DFlags', 0)
-										matpush()
-										mattrans(x,y,z)
-										matscale(view.spriteZoomScale, view.spriteZoomScale, view.spriteZoomScale)
-										matrot(math.rad(view.angle + 90), 0, 0, 1)
-										matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
-										-- right-align with sprite
-										-- TODO what about sprite flip?
-										-- TODO figure out alignment with flip and with our weird billboard coordinate system
-										mattrans(-2, -effect.height, .1)
-										matscale(1/16, 1/16, 1/16)
-										local result = animeffect:draw(frameIndex)
---trace('drawBattleAnim', animIndex, effectNo, frameIndex, 'result', result)
-										matpop()
-										poke(ramaddr'HD2DFlags', pushHD2DFlags)
-
-										-- also add a light or something?
-										-- but only if it's not daytime?
-										if not client.useSunlight then
-											Lights.makePointLight(x, y, z - 3)
-										end
-
-										yield()
-									end
-								end
-							end
-						end
---trace('client fork spell anim end')
-						-- wait half a second or so between animations per unit
-						sleep(.5)
-					end
-				end))
-			end
-
-			-- wait for all clientDrawThreads to finish
-			join(clientDrawThreads:unpack())
-			-- last handle damage and counter-attack
-
-			-- after all clients are done showing effects...
-			-- if castSpell says it missed then remove from hitEnts
-			-- (any harm in processing them in reverse-order?)
-			for i=#hitEnts,1,-1 do
-				local hitEnt = hitEnts[i]
-				if not calc:castSpell(
-					hitEnt,		-- target
-					caster,		-- caster
-					spell,		-- spell
-					false,		-- inmenu
-					false		-- multiple targets <-> half damage ... should I even do this ever?
-				) then
-					hitEnts:remove(i)
-				end
-			end
-
-			-- run any AI counters
-			-- same as attackTile for physical attacks...
-			self:handleAIReact{
-				attacker = caster,
-				hitEnts = hitEnts,
-				targetedEnts = targetedEnts,
-			}
+			self:castSpellNow(caster, spell, tile, targetEnt)
 		end
 	end
 
-	unitsOnTile = self:unitsOnTiles{tile}
-
-	if #unitsOnTile == 0 then
+	if #entsOnTile == 0 then
 		chooseTileOrUnit'tile'
 	elseif not caster.army.client then
 		chooseTileOrUnit'unit'
 	else
-		-- TODO what if it's not a client?
 		local tileOrUnit = caster.army.client:prompt(
 			{'Tile', 'Unit'},
-			'Tile or Unit?',
-			{cancel=||nil}		-- disable cancel ... or TODO enable it and have cancelling fall through to refresh the menus
+			'Tile or Unit?'
 		)
+		-- cancel = don't follow through?
+		if not tileOrUnit then return end
 		chooseTileOrUnit(tileOrUnit:lower())
 	end
 end
