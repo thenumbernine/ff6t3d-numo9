@@ -193,6 +193,7 @@ onconnect=|connID|do
 										},
 										{},
 									}:append(table{
+										"Colosseum",
 										"Sabin's House",
 										"Thamasa",
 										"Orbonne Monestary",

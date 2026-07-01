@@ -1158,6 +1158,19 @@ require 'stageargs_tutorial_house'(stageArgs)
 		voxelmapCullSideFlags = 0x20,	-- outdoors
 		drawBackground = Stage.drawBackground_sky,
 	}
+
+	stageArgs:insert{
+		name = "Figaro Castle Library",
+		voxelmap = "Figaro Castle Library",
+		sheet = sheetBlobIndexForName!['generic'],
+		palette = paletteBlobIndexForName!['generic'],
+		exitBorderDestStageIndex = "World of Balance Cube Side 1",	-- Entrance's map
+		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
+		exitBorderDestPos = vec3(80, 77, 0),	-- Entrance's standPos - 1
+		voxelmapCullSideFlags = 0xff,	-- indoors
+		drawBackground = Stage.drawBackground_black,
+	}
+
 	stageArgs:insert{
 		name = "Thamasa",
 		voxelmap = "Thamasa",
@@ -1174,15 +1187,18 @@ require 'stageargs_tutorial_house'(stageArgs)
 	}
 
 	stageArgs:insert{
-		name = "Figaro Castle Library",
-		voxelmap = "Figaro Castle Library",
+		name = 'Colosseum',
+		voxelmap = 'Colosseum',
 		sheet = sheetBlobIndexForName!['generic'],
 		palette = paletteBlobIndexForName!['generic'],
-		exitBorderDestStageIndex = "World of Balance Cube Side 1",	-- Entrance's map
-		onExitTurnDirIndex = 2,	-- opposite the Entrance's turnDirIndex
-		exitBorderDestPos = vec3(80, 77, 0),	-- Entrance's standPos - 1
-		voxelmapCullSideFlags = 0xff,	-- indoors
-		drawBackground = Stage.drawBackground_black,
+		--exitBorderDestStageIndex = "World of Ruin Cube Side idk",
+		--exitBorderDestPos = idk
+		--onExitTurnDirIndex = idk
+		voxelmapCullSideFlags = 0x20,	-- outdoors? or nah? idk
+		drawBackground = Stage.drawBackground_sky,
+		onload=|stage|do
+			-- TODO load NPCs
+		end,
 	}
 
 require 'ff6.stages'(stageArgs)
