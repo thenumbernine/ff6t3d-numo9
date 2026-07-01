@@ -10,6 +10,7 @@ local charBaselineStats = require 'charstats'.charBaselineStats
 local expForLevelUp = require 'charstats'.expForLevelUp
 local items = require 'items'
 local jobs = require 'jobs'
+local fork = require 'util'.fork
 
 
 local scene = {}
@@ -136,7 +137,7 @@ scene.start = |:| do
 				local dest = vec3(32, 47, 0)
 				for _,ent in ipairs(client.army.ents) do
 					ent.standPos:set(dest:unpack())
-					ent.pos:st((dest + .5):unpack())
+					ent.pos:set((dest + .5):unpack())
 					ent:setStandPos(dest:unpack())
 				end
 
@@ -169,7 +170,7 @@ scene.startClient = |:, client, loaded| do
 		--client.player:addItems(range(20):mapi(|| table.pickRandom(items)))
 		client.player:addItems(items)
 
-		local npc = makeGoodNPC(self.stage, self.enterCanStands)
+		local npc = makeGoodNPC(self.stage, table{vec3(32,0,0)})
 		client.army:mergeArmy(npc.army)
 		assert.eq(npc, npc.army.leader)
 	end

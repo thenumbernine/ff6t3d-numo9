@@ -211,12 +211,16 @@ Window.draw = |:|do
 		end
 		local lhs
 		local sel = line == self.selectableLines[self.currentLine]
-		if not (self.noInteraction or self.hideCursor) and sel then
-			text('>', cursor.x * 8, cursor.y * 8, colors.white, colors.clear)
+		if cursor.y >= 0 and cursor.y < ui.size.y then
+			if not (self.noInteraction or self.hideCursor)
+			and sel
+			then
+				text('>', cursor.x * 8, cursor.y * 8, colors.white, colors.clear)
+			end
+			local x, y = (cursor.x + 1) * 8, cursor.y * 8
+			text(line.text, x, y, disabled and colors.grey or colors.white, colors.clear)
+			line?:onDraw(x,y, sel)
 		end
-		local x, y = (cursor.x + 1) * 8, cursor.y * 8
-		text(line.text, x, y, disabled and colors.grey or colors.white, colors.clear)
-		line?:onDraw(x,y, sel)
 		cursor.y += 1
 		i += 1
 	end
