@@ -115,6 +115,21 @@ onconnect=|connID|do
 						scene?:start()
 					end,
 				},
+				-- [[ TODO
+				-- put treasures and npcs on the entrance side
+				-- put the formation-battle guy at the doorway
+				-- and upon talking to him
+				--  have him pop up the formation select
+				-- and upon ok, teleport to the colosseum (or delay until you walk out yourself)
+				{
+					text = ' Colosseum Fight',
+					onSelect = |win|do
+						win:close()
+						scene = require 'scene_colosseum_testing'
+						scene?:start()
+					end,
+				},
+				--]]
 				{
 					text = ' Testing',
 					onSelect = |win|do

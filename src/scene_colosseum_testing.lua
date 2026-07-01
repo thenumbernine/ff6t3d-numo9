@@ -1,0 +1,178 @@
+local range = require 'ext.range'
+local vec3 = require 'vec.vec3'
+local Player = require 'player'
+local Treasure = require 'treasure'
+local Monster = require 'monster'
+local monsterStats = require 'monsterstats'.monsterStats
+local Army = require 'army'
+local BattleEnt = require 'battleent'
+local charBaselineStats = require 'charstats'.charBaselineStats
+local expForLevelUp = require 'charstats'.expForLevelUp
+local items = require 'items'
+local jobs = require 'jobs'
+
+
+local scene = {}
+-- just a random voxelmap / battle tester
+
+-- only call after/within :start
+-- (so that stage is set)
+local findPos = |canStands| do
+	local stage = scene!.stage
+	for try=1,100 do
+		local x,y,z = canStands:pickRandom():unpack()
+		local entsAtPos = stage:entsAtPos(x,y,z)
+		if #entsAtPos == 0 then
+			return vec3(x,y,z)
+		end
+	end
+	error'failed to find a place to stand'
+end
+
+scene.treasureCount = 10
+scene.npcCount = 20
+
+local makeGoodNPC = |stage, canStands|do
+	local npc
+	npc = BattleEnt(
+		table(
+			charBaselineStats[math.random(1,14)],
+			{
+				stage = stage,
+
+				level = 20,
+				exp = table.sub(expForLevelUp, 1, 20):sum(),
+				standPos = findPos(canStands),
+				wanderIdle = true,
+				dirIndex = math.random(0, 3),
+				job = table.pickRandom(jobs),
+				onAct = BattleEnt.recruitableOnAct,
+				army = Army{
+					affiliation = 'good',	-- TODO more affiliations than this, like teams
+					player = Player(),		-- dummy player for battle-able NPCs
+				},
+			}
+		)
+	)
+	return npc
+end
+
+scene.stageName = "Colosseum"
+
+scene.isDay = true
+
+scene.start = |:| do
+	-- set the global here
+	local loadStage = require 'stages'.loadStage
+	local stageIndexForName = require 'stages'.stageIndexForName
+
+	-- TODO instead of a global, have main collect stages , create and destroy as clients request them.
+
+	self.stage = loadStage(stageIndexForName![self.stageName])
+
+	local Stage = require 'stage'
+	self.stage.drawBackground = Stage.drawBackground_sky
+
+	-- this is for rnadom monster generation ... hmm ...
+	-- ...
+	-- how to do random monters on the world map?
+	self.stage.canStands ??= self.stage:buildCanStands()
+	--[[ world map
+	self.stage = loadStage(stageIndexForName!["World of Balance Cube"])
+	-- don't buildCanStands here
+	-- insetad just make a grid of them. much faster.
+	HD2DFlags=0
+	--]]
+
+	if self.isDay then
+		pokef(ramaddr'lightAmbientColor', .6)
+		pokef(ramaddr'lightAmbientColor'+4, .5)
+		pokef(ramaddr'lightAmbientColor'+8, .4)
+	else
+		pokef(ramaddr'lightAmbientColor', .4)
+		pokef(ramaddr'lightAmbientColor'+4, .3)
+		pokef(ramaddr'lightAmbientColor'+8, .2)
+	end
+
+	self.enterCanStands = self.stage.canStands:filteri(|v| v.y < 32)
+
+	-- TODO enumerate stand-able-surfaces, or flood-fill by movement ...
+	for i=1,self.treasureCount do
+		local e = Treasure{
+			stage = self.stage,
+			standPos = findPos(self.enterCanStands),
+			gold = math.random(100) + 10,
+			items = {table.pickRandom(items)},
+		}
+	end
+
+	for i=1,self.npcCount do
+		makeGoodNPC(self.stage, self.enterCanStands)
+	end
+
+	local Entity = require 'entity'
+	Entity{
+		stage = self.stage,
+		standPos = vec3(32, 11, 2),
+		anim = require 'anims'.merchant,
+		onAct = |ent, otherEnt, client|do
+			if not client then return end
+
+			local monsterStats = require 'monsterstats'
+			local formationNames = range(0,0x240-1)	-- numMonsterBattleFormations
+			:mapi(|formationIndex|do
+				return '#'..formationIndex..': '
+				..monsterStats.getFormationMonsters(formationIndex)
+					.monsters:mapi(|monster| monster.name)
+					:concat', '
+			end)
+			fork(||do
+				local formationIndexPlus1
+				formationName, formationIndexPlus1 = client:prompt(formationNames)
+				if not formationIndexPlus1 then return end
+				local formationIndex = formationIndexPlus1-1
+
+				-- warp player team to colosseum
+				local dest = vec3(32, 47, 0)
+				for _,ent in ipairs(client.army.ents) do
+					ent.standPos:set(dest:unpack())
+					ent.pos:st((dest + .5):unpack())
+					ent:setStandPos(dest:unpack())
+				end
+
+				-- start battle
+				-- formation battle with our formation index...
+				Stage.battleAgainstFormation(client, formationIndex)
+			end)
+		end,
+	}
+end
+
+scene.startClient = |:, client, loaded| do
+	-- give client background, voxel flags, etc
+	client:refreshStage(self.stage)
+
+	client.canTurnCamera = true
+	client.canControlLeader = true
+
+	-- maybe this should be stageArgs:startClient?
+	-- maybe scene should turn into stageArgs, or stageArgs turn into sceneArgs?
+	client.useSunlight = self.isDay
+	--client.useSunlight = stageArgs[stageIndexForName!["Narshe"]].useSunlight
+	if not self.isDay then
+		--client.useTorch = 1	-- point light around player
+		client.useTorch = 2	-- spot light on player
+	end
+
+	-- new game?
+	if not loaded then
+		--client.player:addItems(range(20):mapi(|| table.pickRandom(items)))
+		client.player:addItems(items)
+
+		local npc = makeGoodNPC(self.stage, self.enterCanStands)
+		client.army:mergeArmy(npc.army)
+		assert.eq(npc, npc.army.leader)
+	end
+end
+
+return scene
