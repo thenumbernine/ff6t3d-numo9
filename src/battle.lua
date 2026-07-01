@@ -51,6 +51,7 @@ Battle.init = |:,args|do
 	for _,army in ipairs(self.armies) do
 		for _,ent in ipairs(army.ents) do
 			self.ents:insert(ent)
+			-- remove attributes like death, RemovedFromBattle, etc here?
 		end
 	end
 	self.index = 1
@@ -84,6 +85,7 @@ Battle.updateCoroutine = |:|do
 			self:runBattleTicks()
 		end
 		yield()
+	-- when can we have self.running == false and B.done == nil?
 	until self.done
 
 	-- finish battle
@@ -119,52 +121,55 @@ Battle.runBattleTicks = |:|do
 	self.deltaTickCarryFrac = deltaticksFullPrecision - deltaticks
 
 	for i=1,deltaticks do
-		for armyIndex,army in ipairs(self.armies) do
-			for unitIndex,unit in ipairs(army.ents) do
+		for _,army in ipairs(self.armies) do
+			for _,ent in ipairs(army.ents) do
 
 				-- inc speed
-				if not self.turnReadyEnts:findi(unit) then
+				if not self.turnReadyEnts:findi(ent) then
 
 					if not defs.battleTimedAttributesOnTurnEnd then
-						local speedScale = unit:getAttributeMethodModifier{method='modifySpeedScale', value=96}
-						unit.attributeTicks = unit.attributeTicks + speedScale/24
-						if unit.attributeTicks >= 256 then
-							unit.attributeTicks = unit.attributeTicks - 256
+						local speedScale = ent:getAttributeMethodModifier{method='modifySpeedScale', value=96}
+						ent.attributeTicks = ent.attributeTicks + speedScale/24
+						if ent.attributeTicks >= 256 then
+							ent.attributeTicks = ent.attributeTicks - 256
 
 							-- this is where stop, petrify, sleep, etc, all come in and count down til they disappear
-							for _,attribute in ipairs(table(unit.attributes)) do
+							for _,attribute in ipairs(table(ent.attributes)) do
 								if attribute.battleTick then
 									-- if an attribute battleTick returns true then dont tick for any further
 									-- this lets 'stop' continue to count its own timer while suspending all other (lower priority) attribute tiemrs
-									if attribute:battleTick(unit) == true then break end
+									if attribute:battleTick(ent) == true then break end
 								end
 							end
 						end
 					end
 
-					if not unit:getAttributeField'stopChargeTimer' then
-						local deltaCharge = unit:getDeltaCharge()
+					if not (
+						ent:getAttributeField'stopChargeTimer'
+						or ent:hasAttribute'RemovedFromBattle'
+					) then
+						local deltaCharge = ent:getDeltaCharge()
 
 						-- are we in a charging action?
-						if unit.chargeAction then
-							unit.chargeActionTime = unit.chargeActionTime - deltaCharge
-							if unit.chargeActionTime <= 0 then
-								unit.chargeAction()
-								unit.chargeAction = nil
-								unit.chargeActionTime = nil
+						if ent.chargeAction then
+							ent.chargeActionTime = ent.chargeActionTime - deltaCharge
+							if ent.chargeActionTime <= 0 then
+								ent.chargeAction()
+								ent.chargeAction = nil
+								ent.chargeActionTime = nil
 							end
 						end
 
-						unit.chargeTime += deltaCharge
+						ent.chargeTime += deltaCharge
 
-						if unit.chargeTime >= defs.battleChargeTimeMax then
-							--unit.chargeTime = defs.battleChargeTimeMax
+						if ent.chargeTime >= defs.battleChargeTimeMax then
+							--ent.chargeTime = defs.battleChargeTimeMax
 							-- set charge time to 0 before performing skill
 							-- in case .... why?
 							-- do some skills set the charge time?
 							-- do skills use 'chargeTime' to run things delayed?
-							unit.chargeTime = 0
-							self.turnReadyEnts:insert(unit)
+							ent.chargeTime = 0
+							self.turnReadyEnts:insert(ent)
 						end
 					end
 				end
@@ -255,7 +260,10 @@ Battle.runBattleTicks = |:|do
 					for _,army in ipairs(armiesAliveForAffiliation[affiliation]) do
 						winningClients:insertUnique(army.client)
 						for _,ent in ipairs(army.ents) do
-							winningEnts:insertUnique(ent)
+							-- if it was removed from battle then it doesn't get a share in the exp...
+							if not ent:hasAttribute'RemovedFromBattle' then
+								winningEnts:insertUnique(ent)
+							end
 						end
 					end
 				end
@@ -333,45 +341,45 @@ Battle.runBattleTicks = |:|do
 		end
 --]=]
 
-		-- run next ready unit
+		-- run next ready ent
 
 		if #self.turnReadyEnts > 0 then
-			local unit = self.turnReadyEnts:remove(1)
+			local ent = self.turnReadyEnts:remove(1)
 
-			-- cam recenter on current unit on their turn
-			--self.view.targetPos:set(unit.standPos:unpack())
+			-- cam recenter on current ent on their turn
+			--self.view.targetPos:set(ent.standPos:unpack())
 
-			if unit.hp == 0 then
+			if ent.hp == 0 then
 				-- TODO - crystalize!
-				unit.chargeTime = 0
+				ent.chargeTime = 0
 			else
 
 				-- needs to be set for endTurn to work
 				if self.currentEnt then
-					error("tried to set current unit to "..tostring(unit.anim?.name).." but it's already "..tostring(self.currentEnt.anim?.name))
+					error("tried to set current ent to "..tostring(ent.anim?.name).." but it's already "..tostring(self.currentEnt.anim?.name))
 				end
-				self.currentEnt = unit
+				self.currentEnt = ent
 
-				unit.movesLeft = unit:stat'move'
-				unit.turnStartPos = unit.standPos:clone()
-				unit.acted = false
-				unit.army.currentEnt = unit
+				ent.movesLeft = ent:stat'move'
+				ent.turnStartPos = ent.standPos:clone()
+				ent.acted = false
+				ent.army.currentEnt = ent
 
 				-- needed for the ai to use coroutines
 				-- or else another turn will go
 				self.running = false		-- TODO - keep runnig if we're not wait-based
 
-				if unit:getAttributeField'chooseRandomAction' then
+				if ent:getAttributeField'chooseRandomAction' then
 					fork(|| self:chooseRandomAction())
-				elseif not unit.army.client then
+				elseif not ent.army.client then
 					fork(|| self:runAITurn())
 				else -- client:
 					--[=[ tell the player to start
 					-- and remind them what they can use
 					-- we should check their requests regardless
-					local actionNames = self:entGetPotentialActions(unit)
-					local usableFlags = table.mapi(actionNames, |actionName| ((self:entCanUseSkill(unit, actionName))))
-					-- TODO - ensure absolutely that the current unit has already been set
+					local actionNames = self:entGetPotentialActions(ent)
+					local usableFlags = table.mapi(actionNames, |actionName| ((self:entCanUseSkill(ent, actionName))))
+					-- TODO - ensure absolutely that the current ent has already been set
 					-- sure, it's called ten lines up, but what with threads and what not...
 					self.currentEnt.player.serverConn:netcall{
 						'battleStartTurn',
@@ -381,12 +389,12 @@ Battle.runBattleTicks = |:|do
 					}
 					--]=]
 					-- [=[
-					local _ = unit.army.battleWin:refresh()
+					local _ = ent.army.battleWin:refresh()
 					--]=]
 				end
 			end
 
-			-- if we're running a unit then no more delta ticks
+			-- if we're running a ent then no more delta ticks
 			break
 		end
 	end
@@ -405,7 +413,9 @@ Battle.enemiesOf=|:,ent|do
 	for _,army in ipairs(self.armies) do
 		if not army:isFriends(ent.army) then
 			for _,enemy in ipairs(army.ents) do
-				enemies:insert(enemy)
+				if not enemy:hasAttribute'RemovedFromBattle' then
+					enemies:insert(enemy)
+				end
 			end
 		end
 	end
@@ -601,19 +611,21 @@ Battle.performSkill = |:, args| do
 	local reactionResponse
 	for _,army in ipairs(self.armies) do
 		for _,reactingEnt in ipairs(army.ents) do
-			-- can people counter their own abilities?
-			-- sure!
-			-- but the real question is ... order precedence?
-			-- how about (TODO) using CT rather than just cycling through armies/ents
-			-- and then, cycle through each ent's attributes in (priority) order
-			-- if it returns non-nil then we no longer process this ents attributes
-			-- if it returns the string 'cancel' specifically then cancel the action
-			reactionResponse = self:entPerformSkillPreResponse(
-				table(args, {
-					actingEnt = ent,
-					ent = reactingEnt,
-				}))
-			if reactionResponse == 'cancel' then break end
+			if not reactingEnt:hasAttribute'RemovedFromBattle' then
+				-- can people counter their own abilities?
+				-- sure!
+				-- but the real question is ... order precedence?
+				-- how about (TODO) using CT rather than just cycling through armies/ents
+				-- and then, cycle through each ent's attributes in (priority) order
+				-- if it returns non-nil then we no longer process this ents attributes
+				-- if it returns the string 'cancel' specifically then cancel the action
+				reactionResponse = self:entPerformSkillPreResponse(
+					table(args, {
+						actingEnt = ent,
+						ent = reactingEnt,
+					}))
+				if reactionResponse == 'cancel' then break end
+			end
 		end
 		if reactionResponse == 'cancel' then break end
 	end
@@ -629,12 +641,14 @@ Battle.performSkill = |:, args| do
 
 		for _,army in ipairs(self.armies) do
 			for _,reactingEnt in ipairs(army.ents) do
-				reactionResponse = self:entPerformSkillPostResponse(
-					table(args, {
-						actingEnt = ent,
-						ent = reactingEnt,
-					}))
-				if reactionResponse == 'cancel' then break end
+				if not reactingEnt:hasAttribute'RemovedFromBattle' then
+					reactionResponse = self:entPerformSkillPostResponse(
+						table(args, {
+							actingEnt = ent,
+							ent = reactingEnt,
+						}))
+					if reactionResponse == 'cancel' then break end
+				end
 			end
 			if reactionResponse == 'cancel' then break end
 		end
@@ -869,9 +883,16 @@ Battle.calcMovementTiles = |:, args| do
 										for _,army in ipairs(armies) do
 											if not currentArmy?:isFriends(army) then
 												for _,ent in ipairs(army.ents) do
-													if ent.hp ~= 0 and ent.standPos == nexttile.pos then
-														occluded = true
-														break
+													-- should RemovedFromBattle ents block other ents?
+													-- - yes cuz they will reappear?
+													-- - no cuz they are removed from the battle?
+													if not ent:hasAttribute'RemovedFromBattle' then
+														if ent.hp ~= 0
+														and ent.standPos == nexttile.pos
+														then
+															occluded = true
+															break
+														end
 													end
 												end
 												if occluded then break end
@@ -957,18 +978,20 @@ Battle.calcTargettingTiles = |:, args|do
 
 	for _,army in ipairs(armies) do
 		for _,ent in ipairs(army.ents) do
-			-- pos will be .5 offset to the center of the tile, mind you
-			-- TODO z difference ...
-			-- if I use standPos then half-heights won't be factored in ...
-			-- if I use pos then out of battle it might be not surface aligned ...
-			-- flying off-tile means I can't use standPos and must use pos ...
-			-- but using pos.z could be off by epsilon ...
-			local uz = ent.standPos.z
-			if vec2(ent.standPos:unpack()):distL1(start) <= horz
-			and math.abs(uz - startZ) <= vert
-			and (not entsToIgnore or not table.findi(entsToIgnore, ent))
-			then
-				tiles:insertUnique(ent.standPos:clone())
+			if not ent:hasAttribute'RemovedFromBattle' then
+				-- pos will be .5 offset to the center of the tile, mind you
+				-- TODO z difference ...
+				-- if I use standPos then half-heights won't be factored in ...
+				-- if I use pos then out of battle it might be not surface aligned ...
+				-- flying off-tile means I can't use standPos and must use pos ...
+				-- but using pos.z could be off by epsilon ...
+				local uz = ent.standPos.z
+				if vec2(ent.standPos:unpack()):distL1(start) <= horz
+				and math.abs(uz - startZ) <= vert
+				and (not entsToIgnore or not table.findi(entsToIgnore, ent))
+				then
+					tiles:insertUnique(ent.standPos:clone())
+				end
 			end
 		end
 	end
@@ -983,8 +1006,10 @@ Battle.entsAtStandPos = |:,tilepos|do
 	local ents = table()
 	for _,army in ipairs(self!.armies) do
 		for _,ent in ipairs(army.ents) do
-			if ent.standPos == tilepos then
-				ents:insert(ent)
+			if not ent:hasAttribute'RemovedFromBattle' then
+				if ent.standPos == tilepos then
+					ents:insert(ent)
+				end
 			end
 		end
 	end
@@ -1035,10 +1060,12 @@ Battle.calcEntMoveTiles = |:,ent|do
 		local removed = false
 		for _,army in ipairs(self.armies) do
 			for _,ent in ipairs(army.ents) do
-				if ent.standPos == tile.pos then
-					tiles:remove(i)
-					removed = true
-					break
+				if not ent:hasAttribute'RemovedFromBattle' then
+					if ent.standPos == tile.pos then
+						tiles:remove(i)
+						removed = true
+						break
+					end
 				end
 			end
 			if removed then break end
@@ -1061,7 +1088,7 @@ Battle.entCanUseSkill = |:,ent, actionName|do
 end
 
 --[[
-returns a list of all actions the unit can potentially use
+returns a list of all actions the ent can potentially use
 each has to be called by entCanUseSkill for whether or not it's usable
 --]]
 Battle.entGetPotentialActions = |:,ent|do
@@ -1164,24 +1191,26 @@ Battle.handleAIReact=|:,ctx|do
 		-- or only to player actions?
 		do--if army ~= ctx.attacker.army then
 			for _,ent in ipairs(army.ents) do
-				if ent ~= attacker then
-					local cb = ent.battleAIReact
-					if cb then
-						-- needs a new thread for contextPerThread's sake
-						local th = fork(||do
-							yield()
-							cb(ent)
-						end)
+				if not ent:hasAttribute'RemovedFromBattle' then
+					if ent ~= attacker then
+						local cb = ent.battleAIReact
+						if cb then
+							-- needs a new thread for contextPerThread's sake
+							local th = fork(||do
+								yield()
+								cb(ent)
+							end)
 
-						local thisctx = table.union({}, ctx)
-						thisctx.currentEnt = ent
+							local thisctx = table.union({}, ctx)
+							thisctx.currentEnt = ent
 
-						local monsterBattleScriptEnv = require 'ff6.monster-battle-script-env'
-						monsterBattleScriptEnv.contextPerThread[th] = thisctx
+							local monsterBattleScriptEnv = require 'ff6.monster-battle-script-env'
+							monsterBattleScriptEnv.contextPerThread[th] = thisctx
 
-						join(th)
+							join(th)
 
-						monsterBattleScriptEnv.contextPerThread[th] = nil
+							monsterBattleScriptEnv.contextPerThread[th] = nil
+						end
 					end
 				end
 			end
@@ -1252,7 +1281,7 @@ trace('spell cost',cost)
 	end
 
 	-- if theres an animation for the spell to play ...
-	-- TODO specify per-unit animations vs per-spell animations, or both
+	-- TODO specify per-ent animations vs per-spell animations, or both
 	local clientDrawThreads = table()
 	for client in self:clientiter() do
 		clientDrawThreads:insert(client:fork(||do
@@ -1310,7 +1339,7 @@ trace('spell cost',cost)
 					end
 				end
 --trace('client fork spell anim end')
-				-- wait half a second or so between animations per unit
+				-- wait half a second or so between animations per ent
 				sleep(.5)
 			end
 		end))
@@ -1355,12 +1384,12 @@ Battle.castSpell = |:, caster, tile, spell|do
 		local targetEnt
 		if tileOrUnit == 'unit' then
 			if #entsOnTile > 1 then
-				local _, unitIndex = caster.army.client:prompt(
+				local _, entIndex = caster.army.client:prompt(
 					-- TODO serialize choice better
-					entsOnTile:mapi(|unit| tostring(unit)),
+					entsOnTile:mapi(|ent| ent.name or tostring(ent)),
 					'Which Unit?')
 				-- TODO cancel = go back to tileOrUnit window
-				targetEnt =  entsOnTile[unitIndex]
+				targetEnt =  entsOnTile[entIndex]
 			else
 				targetEnt = entsOnTile[1]
 			end
@@ -1469,8 +1498,8 @@ end
 
 Battle.useItemOnTile = |:, attacker, item, tilepos| do
 	attacker:lookAt(tilepos + .5)
-	for _,unit in ipairs(self:entsAtStandPos(tilepos)) do
-		calc:useItemOnUnit(unit, item, attacker)
+	for _,ent in ipairs(self:entsAtStandPos(tilepos)) do
+		calc:useItemOnUnit(ent, item, attacker)
 	end
 end
 
