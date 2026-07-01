@@ -653,6 +653,7 @@ local voxelmapNameForIndex = {
 	'Narshe Intro Cliff',
 	"Narshe North Caves",			-- 25
 	"Narshe West Caves",			-- 26
+	"Colosseum",					-- 27
 
 	-- generated with scripts/build-all-prelim-voxelmaps.lua
 
