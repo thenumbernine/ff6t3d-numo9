@@ -1158,28 +1158,31 @@ end
 Battle.handleAIReact=|:,ctx|do
 	ctx.call = 'react'
 	ctx.battle = self
+	local attacker = ctx!.attacker
 	for _,army in ipairs(self.armies) do
 		-- do enemies react to other enemies actions?
 		-- or only to player actions?
 		do--if army ~= ctx.attacker.army then
 			for _,ent in ipairs(army.ents) do
-				local cb = ent.battleAIReact
-				if cb then
-					-- needs a new thread for contextPerThread's sake
-					local th = fork(||do
-						yield()
-						cb(ent)
-					end)
+				if ent ~= attacker then
+					local cb = ent.battleAIReact
+					if cb then
+						-- needs a new thread for contextPerThread's sake
+						local th = fork(||do
+							yield()
+							cb(ent)
+						end)
 
-					local thisctx = table.union({}, ctx)
-					thisctx.currentEnt = ent
+						local thisctx = table.union({}, ctx)
+						thisctx.currentEnt = ent
 
-					local monsterBattleScriptEnv = require 'ff6.monster-battle-script-env'
-					monsterBattleScriptEnv.contextPerThread[th] = thisctx
+						local monsterBattleScriptEnv = require 'ff6.monster-battle-script-env'
+						monsterBattleScriptEnv.contextPerThread[th] = thisctx
 
-					join(th)
+						join(th)
 
-					monsterBattleScriptEnv.contextPerThread[th] = nil
+						monsterBattleScriptEnv.contextPerThread[th] = nil
+					end
 				end
 			end
 		end
@@ -1204,7 +1207,12 @@ Battle.clientiter = |:| do
 end
 
 -- no charge-timer, but still costs mp to use spell
-Battle.castSpellNow = |:,caster, spell, tile, targetEnt|do
+Battle.castSpellNow = |:,args|do
+	local caster = args!.caster
+	local spell = args!.spell
+	local tile = args.tile
+	local targetEnt = args.target
+
 	caster:resetSeq()
 	caster:runAnim'waitForCast'
 	caster:runAnim'cast'
@@ -1220,7 +1228,6 @@ trace('spell cost',cost)
 		end
 		caster.mp -= cost
 	end
-
 
 	local targetPos
 	if targetEnt then
@@ -1363,7 +1370,12 @@ Battle.castSpell = |:, caster, tile, spell|do
 		caster.seq = 'waitForCast'
 		caster.chargeActionTime = spell.chargeActionTime or 5000
 		caster.chargeAction = ||do
-			self:castSpellNow(caster, spell, tile, targetEnt)
+			self:castSpellNow{
+				caster = caster,
+				spell = spell,
+				tile = tile,
+				target = targetEnt,
+			}
 		end
 	end
 

@@ -85,7 +85,12 @@ doAttack = |attackIndex|do
 		else
 			if ctx()!.call == 'react' then
 				-- if it's a counter-attack then run immediatly
-				battle:castSpellNow(ent, spell, tile)
+				battle:castSpellNow{
+					caster = ent,
+					spell = spell,
+					tile = tile,			-- TODO only if in range
+					--target = attacker,	-- TODO only if in range
+				}
 			else
 				-- if it's an action then run after charge-time
 				battle:castSpell(ent, tile, spell)
