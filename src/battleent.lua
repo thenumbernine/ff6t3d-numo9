@@ -505,7 +505,7 @@ BattleEnt.addExp = |:,exp|do
 	-- now do level ups
 	self.expForLevelUp -= exp
 	while self.expForLevelUp <= 0 do
-		self.level = self.level + 1
+		self.level += 1
 		self.expForLevelUp += expForLevelUp[self.level] or 0
 		self.hpMax = self.hpMax + (hpOnLevelUp[self.level-1] or 0)
 		self.mpMax = self.mpMax + (mpOnLevelUp[self.level-1] or 0)

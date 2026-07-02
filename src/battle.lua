@@ -423,7 +423,7 @@ Battle.enemiesOf=|:,ent|do
 end
 
 Battle.endTurn=|:|do
-print('Battle.endTurn')
+--print('Battle.endTurn')
 	if defs.battleTimedAttributesOnTurnEnd then
 		local ent = self.currentEnt
 		-- this is where stop, petrify, sleep, etc, all come in and count down til they disappear
@@ -598,7 +598,7 @@ args:
 	subskill = if there's a subskill
 --]]
 Battle.performSkill = |:, args| do
-print('Battle.performSkill')
+--print('Battle.performSkill')
 	local ent = args!.ent
 	local tile = args!.tile:clone()
 	local skill = args!.skill
@@ -636,12 +636,12 @@ print('Battle.performSkill')
 	-- TODO make sure the skill is counted as run even if a counter cancels it (runic, hamedo, etc)
 	local menuResponse
 	if reactionResponse ~= 'cancel' then
-print('calling skill:performSkill...')
+--print('calling skill:performSkill...')
 		local skillPerformSkillResponse = skill:performSkill(args)
-print('Battle.performSkill skillPerformSkillResponse', skillPerformSkillResponse)
+--print('Battle.performSkill skillPerformSkillResponse', skillPerformSkillResponse)
 		if skillPerformSkillResponse == 'cancel' then
 			menuResponse = 'cancel'
-print('Battle.performSkill setting menuRespons', menuResponse)
+--print('Battle.performSkill setting menuRespons', menuResponse)
 		end
 	end
 
@@ -678,7 +678,7 @@ print('Battle.performSkill setting menuRespons', menuResponse)
 	-- TODO don't mix up reactionResponse == cancel with menuResponse == cancel
 	-- or do? are they the same?
 	if menuResponse == 'cancel' then
-print('Battle.performSkill returning menuResponse', menuResponse)
+--print('Battle.performSkill returning menuResponse', menuResponse)
 		return menuResponse
 	end
 end
@@ -1266,7 +1266,7 @@ Battle.castSpellNow = |:,args|do
 
 	-- pay for spell
 	local cost = caster:modifySpellCost(spell.cost)
-print('Battle.castSpellNow spell cost',cost)
+--print('Battle.castSpellNow spell cost',cost)
 	if cost > 0 then
 		-- i.e. drain mp before the spell goes off
 		if caster.mp < cost then
@@ -1395,7 +1395,7 @@ end
 
 -- cast spell, including charge-action delay (so it overwrites any previous charge-action)
 Battle.castSpell = |:, caster, tile, spell|do
-print('Battle.castSpell')
+--print('Battle.castSpell')
 	local entsOnTile = self:entsOnTiles{tile}
 
 	local chooseTileOrUnit = |tileOrUnit| do
@@ -1435,15 +1435,15 @@ print('Battle.castSpell')
 	elseif not caster.army.client then
 		return chooseTileOrUnit'unit'
 	else
-print('calling caster.army.client:prompt...')
+--print('calling caster.army.client:prompt...')
 		local tileOrUnit = caster.army.client:prompt(
 			{'Tile', 'Unit'},
 			'Tile or Unit?'
 		)
-print('caster.army.client:prompt tile-or-unit response:', tileOrUnit)
+--print('caster.army.client:prompt tile-or-unit response:', tileOrUnit)
 		-- cancel = don't follow through?
 		if not tileOrUnit then
-print('...tile-or-unit cancelling')
+--print('...tile-or-unit cancelling')
 			return 'cancel'
 		end
 

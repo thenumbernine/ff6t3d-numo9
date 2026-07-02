@@ -41,7 +41,7 @@ local makeGoodNPC = |stage, canStands|do
 			{
 				stage = stage,
 
-				level = 20,
+				--level = 20,
 				exp = table.sub(expForLevelUp, 1, 20):sum(),
 				standPos = findPos(canStands),
 				wanderIdle = true,
@@ -114,7 +114,7 @@ scene_1.start = |:| do
 					-- as a spell? in one of the magic skills?
 					-- hmm
 
-					level = 20,
+					--level = 20,
 					exp = table.sub(expForLevelUp, 1, 20):sum(),
 
 					stage = self.stage,

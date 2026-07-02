@@ -349,7 +349,7 @@ Client.BattleWindow.refresh = |:|do
 						local rangeTiles, areaGenerator, color = skill:getEntTargettingInfo(args)
 
 						-- done already?
-print('client:pickTiles...')
+--print('client:pickTiles...')
 						client:pickTile{
 							tiles = rangeTiles,
 							--[==[
@@ -377,7 +377,7 @@ print('client:pickTiles...')
 									-- have a unit act via a skill object
 									-- maybe performSkil should set .acted? idk...
 									local battlePerformSkillResponse = battle:performSkill(args)
-print('client turn battlePerformSkillResponse', battlePerformSkillResponse)
+--print('client turn battlePerformSkillResponse', battlePerformSkillResponse)
 									if battlePerformSkillResponse == 'cancel' then
 										-- while running a skill, disable all menus
 										self.runningSkill = false
@@ -908,11 +908,17 @@ BattleMoveWindow.onPickTile = |:, tile| do
 	-- TODO disable BattleMoveWindow while we wait ...
 	-- disalbe everything while we wait ...
 
+	-- wait for walk to finish
+	local pushUpdate = self.update
+	self.update = ||do end
+
 	-- fork needed?
 	fork(|| do
 		ent:walkAlongPath(tile.path)
 
 		local result = client:prompt{'Ok', 'Cancel'}
+		self.update = pushUpdate
+
 		if result == 'Ok' then
 			ent.movesLeft = 0
 		elseif result == 'Cancel'

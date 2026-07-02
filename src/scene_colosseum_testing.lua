@@ -41,7 +41,10 @@ local makeGoodNPC = |stage, canStands|do
 			{
 				stage = stage,
 
-				level = 20,
+				-- TODO why isn't it growing hp/mp?
+				-- I think setting level will short-circuit setting exp-for-leve
+				-- because the exp-for-level hp-mp up compmares current level with should-be level for the exp...
+				--level = 20,
 				exp = table.sub(expForLevelUp, 1, 20):sum(),
 				standPos = findPos(canStands),
 				wanderIdle = true,
