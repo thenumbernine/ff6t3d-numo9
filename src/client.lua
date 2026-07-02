@@ -374,7 +374,15 @@ Client.BattleWindow.refresh = |:|do
 									-- which then called netcom battleCurrentEntPerformedAction
 
 									-- have a unit act via a skill object
-									battle:performSkill(args)
+									-- maybe performSkil should set .acted? idk...
+									local battlePerformSkillResponse = battle:performSkill(args)
+print('client turn battlePerformSkillResponse', battlePerformSkillResponse)
+									if battlePerformSkillResponse == 'cancel' then
+										-- while running a skill, disable all menus
+										self.runningSkill = false
+										self:refresh()
+										return cancel?(win)
+									end
 
 									-- end turn?
 									-- refresh window?
@@ -395,11 +403,9 @@ Client.BattleWindow.refresh = |:|do
 								end)
 							end,
 							cancel = |...|do
-
 								-- while running a skill, disable all menus
 								self.runningSkill = false
 								self:refresh()
-
 								return cancel?(...)
 							end,
 						}

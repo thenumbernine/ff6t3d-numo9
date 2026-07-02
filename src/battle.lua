@@ -590,6 +590,7 @@ Battle.entPerformSkillPostResponse = |:, args|
 --[[
 used to be Battle:unitPerformAction
 now it blocks.
+calls skill:performSkill
 args:
 	ent = ent,
 	skill = skill
@@ -620,10 +621,11 @@ Battle.performSkill = |:, args| do
 				-- if it returns non-nil then we no longer process this ents attributes
 				-- if it returns the string 'cancel' specifically then cancel the action
 				reactionResponse = self:entPerformSkillPreResponse(
-					table(args, {
+					table.union({}, args, {
 						actingEnt = ent,
 						ent = reactingEnt,
-					}))
+					})
+				)
 				if reactionResponse == 'cancel' then break end
 			end
 		end
@@ -631,8 +633,14 @@ Battle.performSkill = |:, args| do
 	end
 
 	-- TODO make sure the skill is counted as run even if a counter cancels it (runic, hamedo, etc)
+	local menuResponse
 	if reactionResponse ~= 'cancel' then
-		skill:performSkill(args)
+		local skillPerformSkillResponse = skill:performSkill(args)
+print('Battle.performSkill skillPerformSkillResponse', skillPerformSkillResponse)
+		if skillPerformSkillResponse == 'cancel' then
+			menuResponse = 'cancel'
+print('Battle.performSkill setting menuRespons', menuResponse)
+		end
 	end
 
 	-- if we're at the bottom of our recursion stack ...
@@ -643,7 +651,7 @@ Battle.performSkill = |:, args| do
 			for _,reactingEnt in ipairs(army.ents) do
 				if not reactingEnt:hasAttribute'RemovedFromBattle' then
 					reactionResponse = self:entPerformSkillPostResponse(
-						table(args, {
+						table.union({}, args, {
 							actingEnt = ent,
 							ent = reactingEnt,
 						}))
@@ -663,6 +671,14 @@ Battle.performSkill = |:, args| do
 	end
 
 	self.entPerformSkillDepth -= 1
+
+	-- let the client asking to do a skill know if the menu cancelled
+	-- TODO don't mix up reactionResponse == cancel with menuResponse == cancel
+	-- or do? are they the same?
+	if menuResponse == 'cancel' then
+print('Battle.performSkill returning menuResponse', menuResponse)
+		return menuResponse
+	end
 end
 
 Battle.chooseRandomAction = |:|do
@@ -1388,7 +1404,10 @@ Battle.castSpell = |:, caster, tile, spell|do
 					-- TODO serialize choice better
 					entsOnTile:mapi(|ent| ent.name or tostring(ent)),
 					'Which Unit?')
+
 				-- TODO cancel = go back to tileOrUnit window
+				if not entIndex then return 'cancel' end
+
 				targetEnt =  entsOnTile[entIndex]
 			else
 				targetEnt = entsOnTile[1]
@@ -1409,17 +1428,22 @@ Battle.castSpell = |:, caster, tile, spell|do
 	end
 
 	if #entsOnTile == 0 then
-		chooseTileOrUnit'tile'
+		return chooseTileOrUnit'tile'
 	elseif not caster.army.client then
-		chooseTileOrUnit'unit'
+		return chooseTileOrUnit'unit'
 	else
 		local tileOrUnit = caster.army.client:prompt(
 			{'Tile', 'Unit'},
 			'Tile or Unit?'
 		)
+print('prompt tile or unit response:', tileOrUnit)
 		-- cancel = don't follow through?
-		if not tileOrUnit then return end
-		chooseTileOrUnit(tileOrUnit:lower())
+		if not tileOrUnit then
+print('...tile-or-unit cancelling')
+			return 'cancel'
+		end
+
+		return chooseTileOrUnit(tileOrUnit:lower())
 	end
 end
 
