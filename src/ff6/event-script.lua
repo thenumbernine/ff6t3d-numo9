@@ -3280,6 +3280,14 @@ map41_touch2=||do
 	mapFlagSet(309, true)
 end
 
+error'TODO'
+---------------- map42_ ----------------
+-- Narshe Tritoch Mines Intro
+
+error'TODO'
+---------------- map30_ ----------------
+-- Narshe Tritoch Mines Intro
+
 ---------------- map244_ ----------------
 -- Vector Ziggurat Roof
 

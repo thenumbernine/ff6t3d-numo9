@@ -141,7 +141,33 @@ end
 for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 --]]
 -- [[ needed so far
-for _,mapIndex in ipairs{5, 18, 19, 20, 23, 39, 41, 244} do
+for _,mapIndex in ipairs{
+	23,		-- narshe north cliff, "Long Ago"
+	20,		-- narshe, "1000 years"
+	244,	-- vector, "but there are some who..."
+	18,		-- intro cliff looking at narshe
+	5,		-- game-over map
+	19,		-- intro narshe
+	39,		-- intro north narshe
+	41,		-- intro narshe mines
+	-- todo add these maps to event-scripts:
+	42, 	-- intro tritoch
+	30,		-- arvis house
+	--[[
+	50,		-- narshe west caves from arvis house
+	51,		-- narshe caves defend-terra battle
+	250,	-- top of vector / terra's memory
+	41,		-- narshe leaving west caves
+	0,		-- world map
+	-- figaro castle etc
+	-- mt whatever
+	-- south figaro
+	(you can't access these until you return with banon...)
+	48,		-- narshe west caves from south
+	49,		-- narshe west caves moogle defense
+	52,		-- narshe west caves moogles
+	--]]
+} do
 --]]
 	local f = assert((outSrcDir/(mapIndex..'.lua')):open'w')
 

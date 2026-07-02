@@ -84,6 +84,7 @@ end
 
 -- there's 768 map flags, 1024 npc flags, total 1792 bits = 224 bytes
 mapFlagIndex = {
+	-- 1 is used for intro tritoch
 	intro_locke = 3,
 	intro_edgar = 4,
 
