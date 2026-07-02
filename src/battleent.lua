@@ -507,16 +507,12 @@ BattleEnt.addExp = |:,exp|do
 	while self.expForLevelUp <= 0 do
 		self.level += 1
 		self.expForLevelUp += expForLevelUp[self.level] or 0
-		self.hpMax = self.hpMax + (hpOnLevelUp[self.level-1] or 0)
-		self.mpMax = self.mpMax + (mpOnLevelUp[self.level-1] or 0)
+		self.hpMax += hpOnLevelUp[self.level-1] or 0
+		self.mpMax += mpOnLevelUp[self.level-1] or 0
 		for _,field in ipairs(self.equipFields) do
-			local equip = self[field]
-			if equip and equip.onLevelUp then
-				equip.onLevelUp(self)
-			end
+			self[field]?.onLevelUp?(self)
 		end
 	end
-
 	self.exp += exp
 
 	-- idk something I was doing on my own I guess

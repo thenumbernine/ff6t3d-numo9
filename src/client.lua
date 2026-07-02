@@ -909,7 +909,8 @@ BattleMoveWindow.onPickTile = |:, tile| do
 	-- disalbe everything while we wait ...
 
 	-- wait for walk to finish
-	local pushUpdate = self.update
+	--local pushUpdate = self.update
+	-- disable so we don't get multiple move-tile-pick mid-move
 	self.update = ||do end
 
 	-- fork needed?
@@ -917,7 +918,8 @@ BattleMoveWindow.onPickTile = |:, tile| do
 		ent:walkAlongPath(tile.path)
 
 		local result = client:prompt{'Ok', 'Cancel'}
-		self.update = pushUpdate
+		-- no need to even restore since we are about to close
+		--self.update = pushUpdate
 
 		if result == 'Ok' then
 			ent.movesLeft = 0
