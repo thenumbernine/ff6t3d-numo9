@@ -20,8 +20,7 @@ local makeGoodNPC = |stage, standPos|do
 			{
 				stage = stage,
 
-				level = 20,
-				exp = table.sub(expForLevelUp, 1, 20):sum(),
+				addExp = table.sub(expForLevelUp, 1, 20):sum(),
 				standPos = standPos,
 				wanderIdle = true,
 				dirIndex = math.random(0, 3),

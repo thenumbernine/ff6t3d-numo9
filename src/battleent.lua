@@ -285,7 +285,8 @@ BattleEnt.init = |:,args|do
 	self.exp = args.exp or 0
 	self.level = args.level or 0
 
-	self:addExp(0)
+	-- args.exp is directly set, args.addExp does the level-ups and hp-gains
+	self:addExp(args.addExp or 0)
 
 	-- battle
 	self.attributeTicks = 0

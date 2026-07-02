@@ -286,6 +286,7 @@ Battle.runBattleTicks = |:|do
 								Window{
 									client = entClient ,
 									lines = {tostring(ent.name)..' is now level '..newLevel..'!'},
+									ok = |win| win:close(),
 								}:doModal()
 							end
 						end
@@ -1509,7 +1510,7 @@ Battle.tellClients = |:, clients, text| do
 		Window{
 			client = client,
 			lines = {text},
-			-- TODO close after 'n' seconds if no 'a'
+			ok = |win| win:close(),
 		}:doModal()
 	end
 end
@@ -1519,7 +1520,7 @@ Battle.tellAllClients = |:,text|do
 		Window{
 			client = client,
 			lines = {text},
-			-- TODO close after 'n' seconds if no 'a'
+			ok = |win| win:close(),
 		}
 	end
 end

@@ -157,6 +157,12 @@ end
 wasTargeted=|...|
 	not not ctx()!.targetedEnts:findi(ctx()!.currentEnt)
 
+wasTargetedWithAction=|skillName|do
+	return wasTargeted()
+	-- and attacking-skill's name matches ...
+	-- notice "action" is ff6 menu name...
+end
+
 -- dead? or counts-towards-loss?
 -- cuz if it's a zombie it's not inactive but counts towards loss?
 isDead=|ent|do
@@ -200,10 +206,18 @@ end
 -- TODO what about edge states like zombie, petrify, etc?
 isAlive=|...| not isDead(...)
 
-numEnemiesAlive=|...|
-	#table():append(
-		ctx()!.battle.armies:mapi(|army| army.ents)
-	):filteri(|ent| isAlive(ent))
+numEnemiesAlive=|...| do
+	local numAlive = 0
+	local battle = ctx()!.battle
+	for _,army in ipairs(battle.armies) do
+		for _,ent in ipairs(army.ents) do
+			if not ent:countsTowardsLose() then
+				numAlive += 1
+			end
+		end
+	end
+	return numAlive
+end
 
 -- do they all use the same number codes?
 local getTargetIter=|...|do

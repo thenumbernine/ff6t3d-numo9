@@ -45,7 +45,7 @@ local makeGoodNPC = |stage, canStands|do
 				-- I think setting level will short-circuit setting exp-for-leve
 				-- because the exp-for-level hp-mp up compmares current level with should-be level for the exp...
 				--level = 20,
-				exp = table.sub(expForLevelUp, 1, 20):sum(),
+				addExp = table.sub(expForLevelUp, 1, 20):sum(),
 				standPos = findPos(canStands),
 				wanderIdle = true,
 				dirIndex = math.random(0, 3),
