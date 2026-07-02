@@ -193,6 +193,10 @@ mapFlagIndex = {
 	atLeastOneSaveGame = 767,
 
 	-- npc flags 0-1023 are map flags 768-1791
+	-- I wonder if there's a need to label them separately.
+	-- in event script the "npc flags" are still offset by 768, so why not just call them all "flags" ?
+
+	-- offset 0x90e <-> npc flags byte ofs 0x2e <-> npc flag #368-376 <-> map flags #1136 looks like it is the previous world map used
 
 	-- everything8215 doesn't have 1127 assigned to a 10th soldier,
 	-- but map20_touch9 does clear flags 1118 thru 1127

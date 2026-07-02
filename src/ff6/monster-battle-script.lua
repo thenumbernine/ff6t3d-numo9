@@ -1,8 +1,15 @@
+--[[
+md5	544311e104805e926083acf29ec664da
+sha1	057ada1c641e3e0b3ca34e6e4f4eb1b05a87143a
+sha256	10eccc5d2fab81346dd759f6be478dcb682eef981e8d3d662da176e1f9a996bc
+
+--]]
 ----------------------------------------------------------------
 -- THE GENERATED GAME SCRIPT                                  --
 ----------------------------------------------------------------
 setfenv(1, require 'ff6.monster-battle-script-env')
 return {
+
 	[0] = {	--  0x0f8700-0x0f8706 Guard
 		act=|:|do
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
@@ -3835,9 +3842,6 @@ return {
 	},
 	[256] = {	--  0x0f9fef-0x0fa032 Whelk
 		act=|:|do
-print('Whelk shell act', self)
-print('isDead(enemyFormationSlot[1])', isDead(enemyFormationSlot[1]))
-print('isAlive(enemyFormationSlot[1])', isAlive(enemyFormationSlot[1]))
 			if not battleFlagGet(24)
 			then
 				battleFlagToggle(24)
@@ -3846,29 +3850,19 @@ print('isAlive(enemyFormationSlot[1])', isAlive(enemyFormationSlot[1]))
 			if monsterTimer(self) > 20
 			and isDead(enemyFormationSlot[1])
 			then
-print('...dialog gruuu')
 				dialog("Gruuu……F")	-- 5
-print('...setting vis true')
 				setVis{visible=true, anim=9, targets={enemyFormationSlot[1]}}
-print('...reset timer')
 				resetMonsterTimer(self)
 			end--if
 			if monsterTimer(self) > 20
 			and isAlive(enemyFormationSlot[1])
 			then
-print('...dialog gruuu')
 				dialog("Gruuu……F")	-- 5
-print('...setting vis false')
 				setVis{visible=false, allowTargeting=false, anim=8, targets={enemyFormationSlot[1]}}
-print('...reset timer')
 				resetMonsterTimer(self)
 			end--if
 		end,
 		react=|:|do
-print('Whelk shell react, self=', self)
-print('isDead(self)', isDead(self))
-print('Whelk shell wasTargeted', wasTargeted())
--- two kinds of 'isDead' ...
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
@@ -6072,15 +6066,11 @@ print('Whelk shell wasTargeted', wasTargeted())
 	},
 	[308] = {	--  0x0fb2bb-0x0fb2c9 Head
 		act=|:|do
-print('Whelk Head act', self)
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 		end,
 		react=|:|do
-print('Whelk Head react', self)
-print('Whelk Head isDead', isDead(self))
 			if isDead(self)
 			then
-print('hiding all enemies...')
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 		end,

@@ -211,7 +211,7 @@ Window.draw = |:|do
 		end
 		local lhs
 		local sel = line == self.selectableLines[self.currentLine]
-		if cursor.y >= 0 and cursor.y < ui.size.y then
+		if cursor.y >= 0 and cursor.y <= ui.size.y then
 			if not (self.noInteraction or self.hideCursor)
 			and sel
 			then
