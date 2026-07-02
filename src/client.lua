@@ -349,6 +349,7 @@ Client.BattleWindow.refresh = |:|do
 						local rangeTiles, areaGenerator, color = skill:getEntTargettingInfo(args)
 
 						-- done already?
+print('client:pickTiles...')
 						client:pickTile{
 							tiles = rangeTiles,
 							--[==[
@@ -765,11 +766,10 @@ header = optional text that goes above the options
 NOTICE only run this in a separate thread, because it blocks
 --]]
 Client.prompt = |:, options, header, args| do
-	coroutine.yield()
+	yield()
 
 	local resultKey
 	local resultValue
-	local done
 
 	args ??= {}
 	args.client = self
@@ -783,17 +783,15 @@ Client.prompt = |:, options, header, args| do
 	for optionIndex,option in ipairs(options) do
 		args.lines:insert{
 			text = ' '..option,
-			onSelect = || do
+			onSelect = |win| do
 				resultKey = optionIndex
 				resultValue = option
-				done = true
+				win:close()
 			end,
 		}
 	end
 
-	local win = Window(args)
-	while not done do yield() end
-	win:close()
+	local win = Window(args):doModal()
 
 	return resultValue, resultKey
 end

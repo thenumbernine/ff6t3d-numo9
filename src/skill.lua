@@ -118,8 +118,8 @@ Skill.onClick = |:, args| do
 				})
 			),
 			cancel = ||do
-				args?.cancel?()
 				chooseWin:close()
+				args?.cancel?()
 			end,
 		}
 	else
@@ -165,7 +165,7 @@ args:
 	subskill = (optional) subskill
 --]]
 Skill.getTargetTiles = |:, args| do
-trace('Skill.getTargetTiles', args.skill?.name, args.subskill?.name)
+print('Skill.getTargetTiles', args.skill?.name, args.subskill?.name)
 	local ent = args!.ent
 	local battle = args!.battle
 

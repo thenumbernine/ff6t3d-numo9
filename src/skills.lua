@@ -46,13 +46,7 @@ local createSpellSkill = |actionName, jobName, spellIndexes| {
 	canUseSubSkill = |:, subskill, ent| ent:canUseSpell(subskill.spell),
 	getTargetRange = |:, args| args.subskill.spell.range,
 	getTargetArea = |:, args| args.subskill.spell.area,
-	performSkill = |:, args| do
-		args.battle:castSpell(
-			args.ent,
-			args.tile,
-			args.subskill.spell
-		)
-	end,
+	performSkill = |:, args| args.battle:castSpell(args.ent, args.tile, args.subskill.spell),
 }
 
 local createJumpSkill = |name, numJumps, area| do

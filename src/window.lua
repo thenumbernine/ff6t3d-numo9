@@ -232,8 +232,9 @@ end
 Window.doModal = |:| do	-- :run() or nah?
 	-- modal wait for close
 	while not self.closed do
-		yield()
+		yield(self)
 	end
+	return self
 end
 
 return Window

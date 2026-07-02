@@ -134,8 +134,8 @@ scene.start = |:| do
 				local formationIndex = formationIndexPlus1-1
 
 				-- warp player team to colosseum
-				local dest = vec3(32, 47, 0)
-				for _,ent in ipairs(client.army.ents) do
+				for i,ent in ipairs(client.army.ents) do
+					local dest = vec3(30+i, 47, 0)
 					ent.standPos:set(dest:unpack())
 					ent.pos:set((dest + .5):unpack())
 					ent:setStandPos(dest:unpack())
