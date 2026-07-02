@@ -746,12 +746,12 @@ sortObjects = ||do end
 objSetVehicle = |objIndex, vehicleIndex, showRider| do
 	local obj = getObj(objIndex)
 	if not obj then return end
-	-- should this set magitech or should status flag 8 set magitech?
+	-- should this set magitek or should status flag 8 set magitek?
 	if vehicleIndex == 2 then
-		obj.magitech = true
+		obj.magitek = true
 	-- TODO other vehicles?
 	else
-		obj.magitech = nil
+		obj.magitek = nil
 	end
 	-- TODO showRider or not
 end
@@ -783,10 +783,10 @@ objSetStatus = |objIndex, statusFlags|do
 	local obj = getObj(objIndex)
 	if not obj then return end
 	if 0 ~= statusFlags & 8 then
-		-- wait is magitech status-8 or is it vehicle-2 ?
+		-- wait is magitek status-8 or is it vehicle-2 ?
 		-- or is it both?
 		-- or is one the sprite and the other the battle command?
-		obj.magitech = true
+		obj.magitek = true
 	end
 end
 
@@ -795,7 +795,7 @@ objRemoveStatus = |objIndex, statusFlags|do
 	local obj = getObj(objIndex)
 	if not obj then return end
 	if 0 ~= statusFlags & 8 then
-		obj.magitech = false
+		obj.magitek = false
 	end
 end
 
@@ -803,7 +803,7 @@ objToggleStatus = |objIndex, statusFlags|do
 	--getObj(objIndex).statusFlags ~~= statusFlags
 	local obj = getObj(objIndex)
 	if 0 ~= statusFlags & 8 then
-		obj.magitech = not obj.magitech
+		obj.magitek = not obj.magitek
 	end
 end
 

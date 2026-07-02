@@ -1044,7 +1044,8 @@ Stage.drawBackground_black = |client, screenWidth, screenHeight| do
 end
 Stage.drawBackground_narsheIntro = |client, screenWidth, screenHeight| do
 	--cls(colors.black)
-	local pushPal = peek(ramaddr'paletteBlobIndex', magitechPalette)
+	local magitekPalette = paletteBlobIndexForName!['Vehicles']
+	local pushPal = peek(ramaddr'paletteBlobIndex', magitekPalette)
 	poke(ramaddr'paletteBlobIndex', paletteBlobIndexForName!['Narshe Cliff Background'])
 	spr(
 		sheetBlobIndexForName!['Narshe Cliff Background'] << 10,

@@ -170,9 +170,9 @@ local jobs = table{
 		undead=true,
 	},
 	{
-		name='MagiTech',
+		name='Magitek',
 		sprite = 'leo',	-- sprite plz?
-		primarySkill = 'MagiTech',
+		primarySkill = 'Magitek',
 	},
 }:mapi(|jobDesc| (Job:subclass(jobDesc))):setmetatable(nil)
 

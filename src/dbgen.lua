@@ -60,7 +60,7 @@ local attributes = {
 	'Dark',
 	'Zombie',
 	'Poison',
-	nil,			-- magitech for characters.  only ever shows up on (a lot of) enemies' immunities though (???)
+	nil,			-- magitek for characters.  only ever shows up on (a lot of) enemies' immunities though (???)
 	'Clear',
 	'Imp',
 	'Petrify',

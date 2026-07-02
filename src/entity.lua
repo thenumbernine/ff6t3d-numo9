@@ -71,7 +71,7 @@ Entity.init = |:,args| do
 	self.angleYaw = args.angleYaw
 	self.anglePitch = args.anglePitch
 
-	self.magitech = args.magitech
+	self.magitek = args.magitek
 
 	self.name = args.name ?? self.name
 
@@ -446,18 +446,18 @@ end
 		spriteHeight = frame.spriteHeight
 	end
 
-	if self.magitech then
-		local magitechPalette = paletteBlobIndexForName!['Vehicles']
-		local frame, hflip = animGetFrame(anims.magitech, self.seq, self.frameIndex, viewRelAngle)
+	if self.magitek then
+		local frame, hflip = animGetFrame(anims.magitek, self.seq, self.frameIndex, viewRelAngle)
 		if frame then
 			-- TODO maybe
-			-- override char's seq to be riding the magitech ... but only to override stand or walk?
+			-- override char's seq to be riding the magitek ... but only to override stand or walk?
 			-- we still want other anims to do their thing?
 			-- but we will still have to clip them all?
 			spriteWidth = math.min(spriteWidth, 2)
 			spriteHeight = math.min(spriteHeight, 2)
 
-			poke(ramaddr'paletteBlobIndex', magitechPalette)
+			local magitekPalette = paletteBlobIndexForName!['Vehicles']
+			poke(ramaddr'paletteBlobIndex', magitekPalette)
 			spr(frame.spriteIndex,
 				self.spriteScale.x * 4 * frame.spriteWidth / 16,
 				-self.spriteScale.y * 8 * frame.spriteHeight / 16,

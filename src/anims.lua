@@ -369,7 +369,7 @@ table.insert(anims, buildStillAnim{
 
 do
 	local anim = {
-		name = 'magitech',
+		name = 'magitek',
 		frames = {
 			stand_d = {
 				spriteIndex = 0 | (0 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),

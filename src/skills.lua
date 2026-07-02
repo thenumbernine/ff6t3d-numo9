@@ -181,7 +181,7 @@ local skills = table{
 	createSpellSkill('Luck', 'Gambler', {126, 127, 128, 129, 130, 131, 255}),
 	createSpellSkill('Dance', 'Dancer', range(102, 125)),
 	createSpellSkill('Summon', 'Summoner', range(55, 81)),
-	createSpellSkill('MagiTech', 'MagiTech', {132, 133, 134, 135, 136, 137, 138, 139}),
+	createSpellSkill('Magitek', 'Magitek', {132, 133, 134, 135, 136, 137, 138, 139}),
 
 	{
 		-- er ... need more callbacks: "Morph" goes to "Revert" when you have the attribute set

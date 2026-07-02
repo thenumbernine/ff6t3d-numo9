@@ -409,8 +409,8 @@ Client.BattleWindow.refresh = |:|do
 		}
 	end
 
-	if currentEnt.magitech then
-		addSkill(skills.MagiTech)
+	if currentEnt.magitek then
+		addSkill(skills.Magitek)
 		addSkill(skills.Item)
 	else
 		addSkill(skills.Fight)

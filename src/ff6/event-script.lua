@@ -294,7 +294,7 @@ GameStart=||do
 		partySetChars(0)	-- terra
 		partySetActive(1)
 
-		-- status 0x0008 <-> magitech so ...
+		-- status 0x0008 <-> magitek so ...
 		objSetStatus(0, 0x0008)
 		objSetStatus(14, 0x0008)
 		objSetStatus(15, 0x0008)

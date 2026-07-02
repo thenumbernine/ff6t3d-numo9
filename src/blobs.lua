@@ -120,7 +120,7 @@ local sheetBlobNameForIndex = {
 	'World of Ruin',		-- 29
 
 	'Narshe Indoors',		-- 30
-	'Vehicles',				-- 31 .. chocobo, magitech, raft
+	'Vehicles',				-- 31 .. chocobo, magitek, raft
 	'Narshe Cliff Background',	-- 32
 	'Narshe Mines',			-- 33
 	'Narshe Animations',	-- 34	steam, smoke, gears
@@ -562,7 +562,7 @@ local paletteBlobNameForIndex = {
 	'World of Balance',			-- 11
 	'World of Ruin',			-- 12
 
-	'Vehicles',					-- 13 .. chocobo, magitech, raft
+	'Vehicles',					-- 13 .. chocobo, magitek, raft
 	'Narshe Indoors',			-- 14 .. goes with sheet "Narshe Indoors" used in voxelmaps 13-23
 	'Narshe Cliff Background',	-- 15
 	'Narshe Mines',				-- 16 .. sheet "Narshe Mines"
