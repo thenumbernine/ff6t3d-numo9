@@ -28,4 +28,5 @@ return |stageArgs|do
 	stageArgs:insert(require 'ff6.stage.50')	-- narshe west caves
 	stageArgs:insert(require 'ff6.stage.51')	-- narshe west caves
 	stageArgs:insert(require 'ff6.stage.244')	-- vector top of ziggurat
+	stageArgs:insert(require 'ff6.stage.250')	-- vector indoor of top of ziggurat
 end
