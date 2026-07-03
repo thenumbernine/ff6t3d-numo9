@@ -564,6 +564,16 @@ end
 updateParty=||do
 end
 
+restorePreviousParty=||do
+end
+
+-- this is run from object-script mode I guess?
+-- or it can be (for the baddies walking to terra)
+-- but also can be in map npc events like map51_npc3
+curPartySetPos=|x,y|do
+	print('curPartySetPos', x, y)
+end
+
 --[[
 since ff6 is assigning props to objs before 'creating' them,
  this function just moves them from the void stage to the active stage
@@ -596,6 +606,14 @@ objAction = |objIndex, actionIndex, hflip| do
 	if not obj then return end
 	obj.hflip = hflip
 	--obj:runAction(actionIndex)
+end
+
+objEnableCollisionEvent = |objIndex, enabled|do
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.hflip = hflip
+	-- true means if we're next to this object then we trigger their event
+	obj.enableCollisionEvent = enabled
 end
 
 objDisableAnimation = |objIndex|do
@@ -816,6 +834,12 @@ objIncMP=|objIndex, x|do
 	end
 end
 
+objSetFullHPMP=|objIndex|do
+	objIncHP(objIndex, math.huge)
+	objIncMP(objIndex, math.huge)
+end
+
+
 -- character commands ... but are all character commands really object commands, that htey can be chars 0-15 and also objs 49-52 ?
 -- TODO map flags to attributes and add/remove those.
 objSetStatus = |objIndex, statusFlags|do
@@ -858,6 +882,7 @@ setParentMap = |args|do parentMapInfo = args end
 -- this is supposed to modify tiles, but meh
 setMapLayer = ||do end
 refreshMapLayerChanges = ||do end
+changeLayerPriority = |layerIndex|do end
 
 playSong = |songIndex| do end
 playSound = |sfxIndex| do end
@@ -920,6 +945,14 @@ flashScreenColor = |colorIndex|do
 	end)
 end
 
+--[[
+args:
+	fixed
+	first
+	last
+--]]
+tintColors=|args|do end
+
 timers = range(4):mapi(|| {})
 
 --[[
@@ -946,8 +979,11 @@ stopTimer=|timerIndex|do
 	timers[1+timerIndex] = {}
 end
 
+local lastWin
 local promptIndex
 dialog = |text, args| do
+	lastWin = nil	-- clear just in case
+
 	--[[
 	TODO probably best to turn this function into a parser...
 	- parse control codes
@@ -1014,6 +1050,8 @@ print('got promptIndex', promptIndex)
 		end)
 		local _, win = coroutine.resume(th)
 		assert(win, "expected win")	-- it has to run to the first yield, right?
+		-- save for async
+		lastWin = win
 		return win, th
 	else
 		gameState.client:dialog(text, args)
@@ -1032,6 +1070,8 @@ callForDialogResult = |...|do
 	choice()
 end
 
+waitForDialogWindow=|| lastWin?:doModal()
+
 -- only 'args.eventBattleOptionsIndex' used for eventBattleOptions getting formationIndex
 -- maybe I should call this 'eventBattle' ?
 eventBattle = |args|do
@@ -1045,6 +1085,13 @@ end
 
 disableFixedColorMath=|...|do end
 pixelateScreen=|...|do end
+
+--[[
+args:
+	func
+	color
+	intensity
+--]]
 changeBackgroundPalette=|...|do end
 
 return env

@@ -13491,7 +13491,7 @@ mapFlagSet(879, true)
 mapFlagSet(903, true)
 mapFlagSet(841, false)
 mapFlagSet(923, true)
-objSetFullHPMP(11])
+objSetFullHPMP(11)
 setScreenLocked(false)
 _0a0159()
 setMap{mapIndex=1, dir=0, pos={0x19, 0xa0}, vehicle=1}
@@ -14524,7 +14524,7 @@ _0a48d6=||do
 	setParentMap{mapIndex=1, dir=76, pos={240, 2}}
 	vars[7] = 120
 	_0a534a()
-	objSetFullHPMP(6])
+	objSetFullHPMP(6)
 	objIncHP(6, math.huge)
 	objIncMP(6, math.huge)
 	objRemoveStatus(6, 0x0000)
@@ -17722,7 +17722,7 @@ map64_npc10=||do
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 23, 8)
 	end}
-	objSetFullHPMP(4])
+	objSetFullHPMP(4)
 	objIncHP(4, math.huge)
 	objIncMP(4, math.huge)
 	objRemoveStatus(4, 0x0000)
@@ -26399,7 +26399,7 @@ mapFlagSet(820, false)
 mapFlagSet(821, false)
 mapFlagSet(822, false)
 mapFlagSet(857, false)
-objSetFullHPMP(0])
+objSetFullHPMP(0)
 mapFlagSet(752, true)
 mapFlagSet(112, true)
 battleFlagSet(66, true)
@@ -30754,28 +30754,28 @@ setCharSwitchFlags(0xe1)
 if not mapFlagGet(427) then goto _0ac474 end
 setCharSwitchFlags(0xde)
 if mapFlagGet(427) then goto _0ac474 end
-objSetFullHPMP(11])
+objSetFullHPMP(11)
 objIncHP(11, math.huge)
 objIncMP(11, math.huge)
 objRemoveStatus(11, 0x0000)
 mapFlagSet(822, true)
 ::_0ac474::
 if mapFlagGet(418) then goto _0ac488 end
-objSetFullHPMP(2])
+objSetFullHPMP(2)
 objIncHP(2, math.huge)
 objIncMP(2, math.huge)
 objRemoveStatus(2, 0x0000)
 mapFlagSet(819, true)
 ::_0ac488::
 if mapFlagGet(420) then goto _0ac49c end
-objSetFullHPMP(4])
+objSetFullHPMP(4)
 objIncHP(4, math.huge)
 objIncMP(4, math.huge)
 objRemoveStatus(4, 0x0000)
 mapFlagSet(820, true)
 ::_0ac49c::
 if mapFlagGet(421) then goto _0ac4b0 end
-objSetFullHPMP(5])
+objSetFullHPMP(5)
 objIncHP(5, math.huge)
 objIncMP(5, math.huge)
 objRemoveStatus(5, 0x0000)
@@ -32585,7 +32585,7 @@ map394_npc11=||do
 		sleep(3/15)
 		objSetDir(objIndex, 2)
 	end}
-	objSetFullHPMP(3])
+	objSetFullHPMP(3)
 	return _0ad9d3(objIndex)
 end
 _0ad9d3=||do
@@ -35400,11 +35400,11 @@ map235_start=||do
 	spcInterrupt(0xff1081)
 	_0ac8f6()
 	mapFlagSet(458, true)
-	collisionEvents[24].enabled = true
-	collisionEvents[25].enabled = true
-	collisionEvents[26].enabled = true
-	collisionEvents[27].enabled = true
-	collisionEvents[28].enabled = true
+	objEnableCollisionEvent(24, true)
+	objEnableCollisionEvent(25, true)
+	objEnableCollisionEvent(26, true)
+	objEnableCollisionEvent(27, true)
+	objEnableCollisionEvent(28, true)
 	for i=1,6 do
 		changeBackgroundPalette{func=2, color=7, intensity=3, 80, 111}
 		sleep(6/60)
@@ -39036,7 +39036,7 @@ _0b0aca=||do
 	createObj(3)
 	charSetParty(3, 1)
 	sortObjects()
-	objSetFullHPMP(3])
+	objSetFullHPMP(3)
 	mapFlagSet(755, true)
 	objRemoveStatus(3, 0x0000)
 	objSetStatus(3, 0x4000)
@@ -43111,15 +43111,15 @@ end
 ::_0b25b9::
 if mapFlagGet(437) then return end
 mapFlagSet(458, true)
-collisionEvents[16].enabled = true
-collisionEvents[17].enabled = true
-collisionEvents[18].enabled = true
-collisionEvents[19].enabled = true
-collisionEvents[20].enabled = true
-collisionEvents[21].enabled = true
-collisionEvents[22].enabled = true
-collisionEvents[23].enabled = true
-collisionEvents[24].enabled = true
+objEnableCollisionEvent(16, true)
+objEnableCollisionEvent(17, true)
+objEnableCollisionEvent(18, true)
+objEnableCollisionEvent(19, true)
+objEnableCollisionEvent(20, true)
+objEnableCollisionEvent(21, true)
+objEnableCollisionEvent(22, true)
+objEnableCollisionEvent(23, true)
+objEnableCollisionEvent(24, true)
 mapFlagSet(437, true)
 end -- return
 map377_touch0=map377_touch1:=map377_touch2:=||do
@@ -47041,7 +47041,7 @@ map208_touch0=||do
 		charSetParty(8, 1)
 		sortObjects()
 	end
-	objSetFullHPMP(8])
+	objSetFullHPMP(8)
 	objIncHP(8, math.huge)
 	objIncMP(8, math.huge)
 	objRemoveStatus(8, 0x0000)
@@ -52969,7 +52969,7 @@ map413_npc9=||do
 			charSetParty(3, 1)
 			sortObjects()
 ::_0b7954::
-			objSetFullHPMP(3])
+			objSetFullHPMP(3)
 			objSetStatus(3, 0x4000)
 			mapFlagSet(755, true)
 			_0acfbd()
@@ -53622,9 +53622,9 @@ end
 map276_start=||do
 	battleFlagSet(71, false)
 	mapFlagSet(458, false)
-	collisionEvents[16].enabled = true
-	collisionEvents[17].enabled = true
-	collisionEvents[18].enabled = true
+	objEnableCollisionEvent(16, true)
+	objEnableCollisionEvent(17, true)
+	objEnableCollisionEvent(18, true)
 	for i=1,31 do
 		changeBackgroundPalette{func=2, color=7, intensity=3, 46, 46}
 	end
@@ -65192,7 +65192,7 @@ map332_npc13=||do
 	charSetParty(3, 1)
 	sortObjects()
 	mapFlagSet(739, true)
-	objSetFullHPMP(3])
+	objSetFullHPMP(3)
 	mapFlagSet(755, true)
 	objRemoveStatus(3, 0x4000)
 	objIncHP(3, math.huge)
@@ -67668,18 +67668,18 @@ map343_npc4=||do
 	setUserControl(true)
 end
 map351_start=||do
-	collisionEvents[16].enabled = true
-	collisionEvents[17].enabled = true
-	collisionEvents[18].enabled = true
-	collisionEvents[23].enabled = true
-	collisionEvents[25].enabled = true
-	collisionEvents[26].enabled = true
-	collisionEvents[30].enabled = true
-	collisionEvents[31].enabled = true
-	collisionEvents[32].enabled = true
-	collisionEvents[33].enabled = true
-	collisionEvents[34].enabled = true
-	collisionEvents[35].enabled = true
+	objEnableCollisionEvent(16, true)
+	objEnableCollisionEvent(17, true)
+	objEnableCollisionEvent(18, true)
+	objEnableCollisionEvent(23, true)
+	objEnableCollisionEvent(25, true)
+	objEnableCollisionEvent(26, true)
+	objEnableCollisionEvent(30, true)
+	objEnableCollisionEvent(31, true)
+	objEnableCollisionEvent(32, true)
+	objEnableCollisionEvent(33, true)
+	objEnableCollisionEvent(34, true)
+	objEnableCollisionEvent(35, true)
 end
 map351_touch0=||do
 	mapFlagSet(1290, false)
@@ -73554,13 +73554,13 @@ map341_npc17=||do
 	mapFlagSet(761, false)
 	mapFlagSet(763, false)
 	mapFlagSet(758, false)
-	objSetFullHPMP(2])
-	objSetFullHPMP(3])
-	objSetFullHPMP(4])
-	objSetFullHPMP(5])
-	objSetFullHPMP(9])
-	objSetFullHPMP(11])
-	objSetFullHPMP(6])
+	objSetFullHPMP(2)
+	objSetFullHPMP(3)
+	objSetFullHPMP(4)
+	objSetFullHPMP(5)
+	objSetFullHPMP(9)
+	objSetFullHPMP(11)
+	objSetFullHPMP(6)
 	mapFlagSet(754, true)
 	mapFlagSet(756, true)
 	mapFlagSet(757, true)
@@ -73592,7 +73592,7 @@ end
 _0c0935=||do
 	if not mapFlagGet(762) then return end
 	mapFlagSet(762, false)
-	objSetFullHPMP(10])
+	objSetFullHPMP(10)
 	mapFlagSet(762, true)
 end
 map341_touch0=map341_touch1:=map341_touch2:=map341_touch3:=map341_touch4:=map341_touch5:=map341_npc6:=||do
@@ -75822,7 +75822,7 @@ end
 map408_start=||do
 	changeMapPalette(15, 0)
 	tintColors{fixed=7, first=240, last=255}
-	collisionEvents[19].enabled = true
+	objEnableCollisionEvent(19, true)
 	if not mapFlagGet(734) then return end
 	setMapLayer{layer=1, x=31, y=47, w=5, h=5, data={156, 110, 74, 74, 48, 30, 72, 73, 79, 48, 42, 88, 89, 73, 48, 15, 104, 15, 106, 15, 15, 1, 1, 15, 106}}
 	setMapLayer{layer=2, x=31, y=46, w=4, h=4, data={218, 155, 218, 218, 218, 140, 140, 140, 195, 196, 72, 218, 140, 137, 72, 153}}
@@ -77392,7 +77392,7 @@ map315_start=||do
 	end
 	if mapFlagGet(559) then
 ::_0c244f::
-		collisionEvents[16].enabled = true
+		objEnableCollisionEvent(16, true)
 		for i=1,31 do
 			changeBackgroundPalette{func=2, color=7, intensity=3, 5, 7}
 		end
@@ -78925,7 +78925,7 @@ map313_touch20=||do
 		charSetParty(1, 1)
 		sortObjects()
 	end
-	objSetFullHPMP(1])
+	objSetFullHPMP(1)
 	objIncHP(1, math.huge)
 	objIncMP(1, math.huge)
 	objRemoveStatus(1, 0x0000)
@@ -79566,7 +79566,7 @@ map32_start=map33_start:=||do
 	end
 end
 map34_start=||do
-	collisionEvents[17].enabled = true
+	objEnableCollisionEvent(17, true)
 end
 map34_npc1=||do
 	eventBattle{eventBattleOptionsIndex=132, background=63}
@@ -79989,7 +79989,7 @@ map44_npc0=||do
 		charSetParty(10, 1)
 		sortObjects()
 	end
-	objSetFullHPMP(10])
+	objSetFullHPMP(10)
 	objIncHP(10, math.huge)
 	objIncMP(10, math.huge)
 	objRemoveStatus(10, 0x0000)
@@ -80485,7 +80485,7 @@ map191_npc5=||do
 		charSetParty(9, 1)
 		sortObjects()
 	end
-	objSetFullHPMP(9])
+	objSetFullHPMP(9)
 	objIncHP(9, math.huge)
 	objIncMP(9, math.huge)
 	objRemoveStatus(9, 0x0000)
@@ -81362,7 +81362,7 @@ map180_touch0=||do
 		charSetParty(2, 1)
 		sortObjects()
 	end
-	objSetFullHPMP(2])
+	objSetFullHPMP(2)
 	objIncHP(2, math.huge)
 	objIncMP(2, math.huge)
 	objRemoveStatus(2, 0x0000)
@@ -81497,7 +81497,7 @@ map179_start=||do
 end
 _0c439f=||do
 	mapFlagSet(458, true)
-	collisionEvents[16].enabled = true
+	objEnableCollisionEvent(16, true)
 	objSetSolid(16, false)
 	objScript{objIndex=16, cb=|objIndex|do
 		repeat
@@ -82755,7 +82755,7 @@ map150_touch1=||do
 	createObj(0)
 	charSetParty(0, 1)
 	sortObjects()
-	objSetFullHPMP(0])
+	objSetFullHPMP(0)
 	objOptEquip(0)
 	mapFlagSet(752, true)
 	objIncHP(0, math.huge)
@@ -83365,7 +83365,7 @@ map150_touch1=||do
 	charSetParty(0, 1)
 	sortObjects()
 	mapFlagSet(752, true)
-	objSetFullHPMP(0])
+	objSetFullHPMP(0)
 	objIncHP(0, math.huge)
 	objIncMP(0, math.huge)
 	objRemoveStatus(0, 0x0000)
@@ -83918,7 +83918,7 @@ map362_touch0=||do
 		charSetParty(7, 1)
 		sortObjects()
 	end
-	objSetFullHPMP(7])
+	objSetFullHPMP(7)
 	objIncHP(7, math.huge)
 	objIncMP(7, math.huge)
 	objRemoveStatus(7, 0x0000)
@@ -84200,7 +84200,7 @@ map368_npc0=||do
 	setUserControl(true)
 end
 map368_start=||do
-	collisionEvents[16].enabled = true
+	objEnableCollisionEvent(16, true)
 end
 map365_touch0=||do
 	if mapFlagGet(732) or not mapFlagGet(432) or not mapFlagGet(436) then return end
@@ -84667,7 +84667,7 @@ createObj(5)
 charSetParty(5, 1)
 sortObjects()
 ::_0c5aad::
-objSetFullHPMP(5])
+objSetFullHPMP(5)
 objIncHP(5, math.huge)
 objIncMP(5, math.huge)
 objRemoveStatus(5, 0x0000)
@@ -87659,7 +87659,7 @@ _0c704f=||do
 	createObj(3)
 	charSetParty(3, 1)
 	sortObjects()
-	objSetFullHPMP(3])
+	objSetFullHPMP(3)
 	mapFlagSet(739, true)
 	mapFlagSet(755, true)
 	objRemoveStatus(3, 0x0000)
@@ -90317,7 +90317,7 @@ map240_touch1=||do
 	sleep(16/4)
 	fadeOut()
 	waitForFade()
-	objSetFullHPMP(9])
+	objSetFullHPMP(9)
 	createObj(9)
 	charSetParty(9, 1)
 	sortObjects()
@@ -91831,8 +91831,8 @@ _0c8f53=||do
 			mapFlagSet(755, false)
 			mapFlagSet(759, false)
 			mapFlagSet(760, false)
-			objSetFullHPMP(1])
-			objSetFullHPMP(0])
+			objSetFullHPMP(1)
+			objSetFullHPMP(0)
 			createObj(0)
 			createObj(1)
 			createObj(4)
@@ -92538,13 +92538,13 @@ end
 if mapFlagGet(438) then return end
 if mapFlagGet(123) then goto _0c955c end
 mapFlagSet(458, true)
-collisionEvents[21].enabled = true
-collisionEvents[26].enabled = true
-collisionEvents[27].enabled = true
-collisionEvents[28].enabled = true
-collisionEvents[29].enabled = true
-collisionEvents[30].enabled = true
-collisionEvents[31].enabled = true
+objEnableCollisionEvent(21, true)
+objEnableCollisionEvent(26, true)
+objEnableCollisionEvent(27, true)
+objEnableCollisionEvent(28, true)
+objEnableCollisionEvent(29, true)
+objEnableCollisionEvent(30, true)
+objEnableCollisionEvent(31, true)
 ::_0c955c::
 objScript{objIndex=20, cb=|objIndex|do
 	repeat
@@ -94641,156 +94641,157 @@ map50_touch0=||do
 			dialog"You'll fight using 3 different groups. Press the Y Button to switch between them.\n[CLEAR]\nYour job is to defeat the commander of the guards before his men reach [TERRA]. Save her, or else."
 			fadeOut()
 			waitForFade()
-			return _0ca93d(objIndex)
+			_0ca93d()
 		end,
-		||do
-			charSetName(10, 10)
-			charResetStats(10, 10)
-			createObj(10)
-			objSetSprite(10, 10)
-			objSetPal(10, 5)
-			charSetName(2, 18)
-			charResetStats(2, 18)
-			createObj(2)
-			objSetSprite(2, 10)
-			objSetPal(2, 5)
-			charSetName(3, 19)
-			charResetStats(3, 19)
-			createObj(3)
-			objSetSprite(3, 10)
-			objSetPal(3, 5)
-			charSetName(4, 20)
-			charResetStats(4, 20)
-			createObj(4)
-			objSetSprite(4, 10)
-			objSetPal(4, 5)
-			charSetName(5, 21)
-			charResetStats(5, 21)
-			createObj(5)
-			objSetSprite(5, 10)
-			objSetPal(5, 5)
-			charSetName(6, 22)
-			charResetStats(6, 22)
-			createObj(6)
-			objSetSprite(6, 10)
-			objSetPal(6, 5)
-			charSetName(7, 23)
-			charResetStats(7, 23)
-			createObj(7)
-			objSetSprite(7, 10)
-			objSetPal(7, 5)
-			charSetName(8, 24)
-			charResetStats(8, 24)
-			createObj(8)
-			objSetSprite(8, 10)
-			objSetPal(8, 5)
-			charSetName(9, 25)
-			charResetStats(9, 25)
-			createObj(9)
-			objSetSprite(9, 10)
-			objSetPal(9, 5)
-			charSetName(11, 26)
-			charResetStats(11, 26)
-			createObj(11)
-			objSetSprite(11, 10)
-			objSetPal(11, 5)
-			charSetName(12, 27)
-			charResetStats(12, 27)
-			createObj(12)
-			objSetSprite(12, 10)
-			objSetPal(12, 5)
-			charSetParty(1, 1)
-			charSetParty(14, 0)
-			charSetParty(15, 0)
-			charSetParty(0, 0)
-			charSetParty(2, 1)
-			charSetParty(3, 1)
-			charSetParty(4, 1)
-			charSetParty(10, 2)
-			charSetParty(5, 2)
-			charSetParty(6, 2)
-			charSetParty(7, 2)
-			charSetParty(8, 3)
-			charSetParty(9, 3)
-			charSetParty(11, 3)
-			charSetParty(12, 3)
-			sortObjects()
-			mapFlagSet(1545, false)
-			mapFlagSet(1585, true)
-			mapFlagSet(1546, true)
-			mapFlagSet(1547, true)
-			mapFlagSet(1548, true)
-			mapFlagSet(1549, true)
-			mapFlagSet(1550, true)
-			mapFlagSet(1551, true)
-			mapFlagSet(1552, true)
-			mapFlagSet(303, true)
-			setMap{mapIndex=51, dir=2, pos={0x0e, 0x0d}, noFadeIn=true, useStartEvent=true}
-			party[1]:setMap(51)
-			party[2]:setMap(51)
-			party[3]:setMap(51)
-			sortObjects()
-			partySetActive(1)
-			sortObjects()
-			updateParty()
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objSetPos(objIndex, 14, 14)
-				objSetDir(objIndex, 2)
-			end}
-			objSetVisible(49, true)
-			updateParty()
-			partySetActive(2)
-			sortObjects()
-			updateParty()
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objSetPos(objIndex, 13, 13)
-				objSetDir(objIndex, 2)
-				objSetSpeed(objIndex, 2)
-			end}
-			objSetVisible(49, true)
-			updateParty()
-			partySetActive(3)
-			sortObjects()
-			updateParty()
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objSetPos(objIndex, 15, 13)
-				objSetDir(objIndex, 2)
-				objSetSpeed(objIndex, 2)
-			end}
-			objSetVisible(49, true)
-			updateParty()
-			partySetActive(1)
-			sortObjects()
-			updateParty()
-			objSetScript(1, return)
-			objSetScript(10, return)
-			objSetScript(2, return)
-			objSetScript(3, return)
-			objSetScript(4, return)
-			objSetScript(5, return)
-			objSetScript(6, return)
-			objSetScript(7, return)
-			objSetScript(8, return)
-			objSetScript(9, return)
-			objSetScript(11, return)
-			objSetScript(12, return)
-			resetPreviousParty()
-			mapFlagSet(462, true)
-			mapFlagSet(458, true)
-			mapFlagSet(449, true)
-			collisionEvents[19].enabled = true
-			collisionEvents[20].enabled = true
-			collisionEvents[21].enabled = true
-			collisionEvents[22].enabled = true
-			collisionEvents[23].enabled = true
-			collisionEvents[24].enabled = true
-			mapFlagSet(302, true)
-			mapFlagSet(3, true)
-			fadeIn()
-			waitForFade()
-			setUserControl(true)
-		end
+		_0ca93d
 	)
+end
+_0ca93d=||do
+	charSetName(10, 10)
+	charResetStats(10, 10)
+	createObj(10)
+	objSetSprite(10, 10)
+	objSetPal(10, 5)
+	charSetName(2, 18)
+	charResetStats(2, 18)
+	createObj(2)
+	objSetSprite(2, 10)
+	objSetPal(2, 5)
+	charSetName(3, 19)
+	charResetStats(3, 19)
+	createObj(3)
+	objSetSprite(3, 10)
+	objSetPal(3, 5)
+	charSetName(4, 20)
+	charResetStats(4, 20)
+	createObj(4)
+	objSetSprite(4, 10)
+	objSetPal(4, 5)
+	charSetName(5, 21)
+	charResetStats(5, 21)
+	createObj(5)
+	objSetSprite(5, 10)
+	objSetPal(5, 5)
+	charSetName(6, 22)
+	charResetStats(6, 22)
+	createObj(6)
+	objSetSprite(6, 10)
+	objSetPal(6, 5)
+	charSetName(7, 23)
+	charResetStats(7, 23)
+	createObj(7)
+	objSetSprite(7, 10)
+	objSetPal(7, 5)
+	charSetName(8, 24)
+	charResetStats(8, 24)
+	createObj(8)
+	objSetSprite(8, 10)
+	objSetPal(8, 5)
+	charSetName(9, 25)
+	charResetStats(9, 25)
+	createObj(9)
+	objSetSprite(9, 10)
+	objSetPal(9, 5)
+	charSetName(11, 26)
+	charResetStats(11, 26)
+	createObj(11)
+	objSetSprite(11, 10)
+	objSetPal(11, 5)
+	charSetName(12, 27)
+	charResetStats(12, 27)
+	createObj(12)
+	objSetSprite(12, 10)
+	objSetPal(12, 5)
+	charSetParty(1, 1)
+	charSetParty(14, 0)
+	charSetParty(15, 0)
+	charSetParty(0, 0)
+	charSetParty(2, 1)
+	charSetParty(3, 1)
+	charSetParty(4, 1)
+	charSetParty(10, 2)
+	charSetParty(5, 2)
+	charSetParty(6, 2)
+	charSetParty(7, 2)
+	charSetParty(8, 3)
+	charSetParty(9, 3)
+	charSetParty(11, 3)
+	charSetParty(12, 3)
+	sortObjects()
+	mapFlagSet(1545, false)
+	mapFlagSet(1585, true)
+	mapFlagSet(1546, true)
+	mapFlagSet(1547, true)
+	mapFlagSet(1548, true)
+	mapFlagSet(1549, true)
+	mapFlagSet(1550, true)
+	mapFlagSet(1551, true)
+	mapFlagSet(1552, true)
+	mapFlagSet(303, true)
+	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0d}, noFadeIn=true, useStartEvent=true}
+	party[1]:setMap(51)
+	party[2]:setMap(51)
+	party[3]:setMap(51)
+	sortObjects()
+	partySetActive(1)
+	sortObjects()
+	updateParty()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 14, 14)
+		objSetDir(objIndex, 2)
+	end}
+	objSetVisible(49, true)
+	updateParty()
+	partySetActive(2)
+	sortObjects()
+	updateParty()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 13, 13)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
+	end}
+	objSetVisible(49, true)
+	updateParty()
+	partySetActive(3)
+	sortObjects()
+	updateParty()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 15, 13)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
+	end}
+	objSetVisible(49, true)
+	updateParty()
+	partySetActive(1)
+	sortObjects()
+	updateParty()
+	objSetScript(1, return)
+	objSetScript(10, return)
+	objSetScript(2, return)
+	objSetScript(3, return)
+	objSetScript(4, return)
+	objSetScript(5, return)
+	objSetScript(6, return)
+	objSetScript(7, return)
+	objSetScript(8, return)
+	objSetScript(9, return)
+	objSetScript(11, return)
+	objSetScript(12, return)
+	resetPreviousParty()
+	mapFlagSet(462, true)
+	mapFlagSet(458, true)
+	mapFlagSet(449, true)
+	objEnableCollisionEvent(19, true)
+	objEnableCollisionEvent(20, true)
+	objEnableCollisionEvent(21, true)
+	objEnableCollisionEvent(22, true)
+	objEnableCollisionEvent(23, true)
+	objEnableCollisionEvent(24, true)
+	mapFlagSet(302, true)
+	mapFlagSet(3, true)
+	fadeIn()
+	waitForFade()
+	setUserControl(true)
 end
 map51_npc9=||do
 	updateParty()
@@ -98891,18 +98892,18 @@ map22_npc8=||do
 					mapFlagSet(462, true)
 					mapFlagSet(458, true)
 					mapFlagSet(449, true)
-					collisionEvents[25].enabled = true
-					collisionEvents[26].enabled = true
-					collisionEvents[27].enabled = true
-					collisionEvents[28].enabled = true
-					collisionEvents[29].enabled = true
-					collisionEvents[30].enabled = true
-					collisionEvents[31].enabled = true
-					collisionEvents[32].enabled = true
-					collisionEvents[33].enabled = true
-					collisionEvents[34].enabled = true
-					collisionEvents[35].enabled = true
-					collisionEvents[36].enabled = true
+					objEnableCollisionEvent(25, true)
+					objEnableCollisionEvent(26, true)
+					objEnableCollisionEvent(27, true)
+					objEnableCollisionEvent(28, true)
+					objEnableCollisionEvent(29, true)
+					objEnableCollisionEvent(30, true)
+					objEnableCollisionEvent(31, true)
+					objEnableCollisionEvent(32, true)
+					objEnableCollisionEvent(33, true)
+					objEnableCollisionEvent(34, true)
+					objEnableCollisionEvent(35, true)
+					objEnableCollisionEvent(36, true)
 					fadeIn()
 					waitForFade()
 					setUserControl(true)

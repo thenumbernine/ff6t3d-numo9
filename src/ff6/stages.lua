@@ -23,7 +23,9 @@ return |stageArgs|do
 	stageArgs:insert(require 'ff6.stage.23')	-- narshe?
 	stageArgs:insert(require 'ff6.stage.30')	-- narshe indoors?
 	stageArgs:insert(require 'ff6.stage.39')	-- intro north narshe
-	stageArgs:insert(require 'ff6.stage.41')	-- intro narshe mines
+	stageArgs:insert(require 'ff6.stage.41')	-- narshe mines & west narshe cave to south exit
 	stageArgs:insert(require 'ff6.stage.42')	-- intro narshe tritoch mines
+	stageArgs:insert(require 'ff6.stage.50')	-- narshe west caves
+	stageArgs:insert(require 'ff6.stage.51')	-- narshe west caves
 	stageArgs:insert(require 'ff6.stage.244')	-- vector top of ziggurat
 end

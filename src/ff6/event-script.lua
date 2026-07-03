@@ -211,7 +211,7 @@ PostBattle=||do
 end
 
 --_0c9aeb:
-SavePoint=map9_touch0:=map34_touch0:=map41_touch3:=map50_touch1:=map84_touch2:=map88_touch0:=map103_touch0:=map107_touch0:=map110_touch1:=map114_touch0:=map114_touch1:=map126_touch0:=map146_touch10:=map149_touch6:=map153_touch4:=map179_touch1:=map207_touch5:=map240_touch3:=map270_touch0:=map272_touch0:=map279_touch0:=map291_touch1:=map300_touch6:=map315_touch63:=map317_touch8:=map322_touch0:=map331_touch1:=map353_touch0:=map354_touch3:=map355_touch7:=map358_touch0:=map375_touch2:=map386_touch0:=map394_touch20:=map402_touch0:=map405_touch4:=map410_touch3:=map412_touch1:=||do
+SavePoint=map9_touch0:=map34_touch0:=map84_touch2:=map88_touch0:=map103_touch0:=map107_touch0:=map110_touch1:=map114_touch0:=map114_touch1:=map126_touch0:=map146_touch10:=map149_touch6:=map153_touch4:=map179_touch1:=map207_touch5:=map240_touch3:=map270_touch0:=map272_touch0:=map279_touch0:=map291_touch1:=map300_touch6:=map315_touch63:=map317_touch8:=map322_touch0:=map331_touch1:=map353_touch0:=map354_touch3:=map355_touch7:=map358_touch0:=map375_touch2:=map386_touch0:=map394_touch20:=map402_touch0:=map405_touch4:=map410_touch3:=map412_touch1:=||do
 	if mapFlagGet(mapFlagIndex.somethingAboutSavePoints_437) then return end
 	if mapFlagGet(mapFlagIndex.somethingAboutSavePoints_307) then
 		playSound(209)
@@ -5072,7 +5072,9 @@ map39_touch0=||do
 end
 
 ---------------- map41_ ----------------
--- Narshe Mines Intro
+-- Narshe Caves: Intro North Mines & West Cave to south exit
+
+map41_touch3=SavePoint
 
 --_0c9e23:
 map41_touch0=||do
@@ -5377,10 +5379,2132 @@ map42_touch0=||do
 	end}
 end
 
+---------------- map50_ ----------------
+-- Narshe West Caves
+
+map50_touch1=SavePoint
+
+map50_touch0=||do
+	if mapFlagGet(302) then return end
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 2)
+	end}
+	dialog("Got her!", {bottomOfScreen=true})
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+		sleep(1/15)
+		objSetDir(objIndex, 2)
+	end}
+	createObj(16)
+	createObj(17)
+	objSetVisible(16, true)
+	objSetVisible(17, true)
+	sortObjects()
+	objSetSolid(16, false)
+	objSetSolid(17, false)
+	objScript{objIndex=16, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 4)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objSetDir(objIndex, 0)
+		sleep(1/15)
+	end}
+	objScript{objIndex=16, cb=|objIndex|do
+		objMoveDiag(objIndex, 3)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=0, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 0)
+		sleep(1/15)
+	end}
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 3)
+	end}
+	createObj(18)
+	createObj(19)
+	objSetVisible(18, true)
+	objSetVisible(19, true)
+	sortObjects()
+	objScript{objIndex=18, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 2)
+		objMoveDiag(objIndex, 0)
+	end}
+	objScript{objIndex=19, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 3)
+		objMove(objIndex, 1, 1)
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+	end}
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		sleep(1/15)
+		objMove(objIndex, 1, 2)
+		objSetDir(objIndex, 3)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=16, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+	end}
+	objScript{objIndex=17, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+	end}
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objMove(objIndex, 1, 2)
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		sleep(1/15)
+		objMove(objIndex, 1, 2)
+	end}
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		sleep(2/15)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1/2)
+	objScript{objIndex=16, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+	end}
+	objScript{objIndex=17, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=19, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objMoveDiag(objIndex, 0)
+		objSetDir(objIndex, 2)
+	end}
+	shakeScreen(242)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+	end}
+	setMapLayer{layer=1, x=55, y=5, w=3, h=3, data={148, 39, 39, 146, 1, 1, 150, 124, 51}}
+	setMapLayer{layer=2, x=55, y=5, w=3, h=3, data={164, 222, 222, 146, 164, 178, 146, 146, 146}}
+	refreshMapLayerChanges()
+	shakeScreen(243)
+	playSound(240)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 4)
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 22, false)
+		objMove(objIndex, 2, 1)
+		objEnableAnimation(objIndex)
+	end}
+	objSetVisible(0, false)
+	sortObjects()
+	fadeOut(4)
+	setScreenLocked(true)
+	objScript{objIndex=16, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=17, cb=|objIndex|do
+		objMove(objIndex, 0, 2)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objMoveDiag(objIndex, 0)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objMoveDiag(objIndex, 0)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 8)
+	end}
+	waitForFade()
+	setScreenLocked(false)
+	objSetSolid(16, true)
+	objSetSolid(17, true)
+	objSetVisible(16, false)
+	objSetVisible(17, false)
+	objSetVisible(18, false)
+	objSetVisible(19, false)
+	sortObjects()
+	sleep(1/2)
+	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0b}, noFadeIn=true}
+	setScreenLocked(true)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objSetPos(objIndex, 14, 4)
+	end}
+	fadeIn(2)
+	objSetVisible(0, true)
+	sortObjects()
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objAction(objIndex, 40, false)
+		objDisableAnimation(objIndex)
+		changeLayerPriority(2)
+		objMove(objIndex, 2, 7)
+	end}
+	waitForFade()
+	sleep(2)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+		objAction(objIndex, 9, false)
+		changeLayerPriority(3)
+	end}
+	sleep(1)
+	setScreenLocked(false)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 2, 1)
+	end}
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+	end}
+	sleep(2)
+	pixelateScreen(15)
+	sleep(1)
+	pixelateScreen(15)
+	sleep(1)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objAction(objIndex, 40, false)
+	end}
+	sleep(1/2)
+	pixelateScreen(1)
+	sleep(1)
+	fadeOutSong{speed=160}
+	fadeOut(2)
+	waitForFade()
+	mapFlagSet(460, true)
+	playSong(0)
+	setMap{mapIndex=250, dir=2, pos={0x70, 0x31}, noFadeIn=true}
+	objSetVisible(49, false)
+	sortObjects()
+	setScreenLocked(true)
+	fadeInSong{song=27, speed=64}
+	tintColors{fixed=3, first=4, last=119}
+	tintColors{fixed=3, first=128, last=255}
+	createObj(29)
+	createObj(26)
+	objScript{objIndex=26, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 112, 49)
+		objSetDir(objIndex, 0)
+		objSetSpeed(objIndex, 2)
+	end}
+	objScript{objIndex=29, block=true, cb=|objIndex|do
+		objAction(objIndex, 32, false)
+	end}
+	objSetVisible(29, true)
+	objSetVisible(26, true)
+	sortObjects()
+	fadeIn(4)
+	waitForFade()
+	dialog("KEFKA: My sweet little magic \nuser…! Uweee, he, he! With this Slave Crown I'll practically OWN you!!", {hideBG=true})
+	sleep(1/2)
+	objScript{objIndex=26, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 2)
+		objMove(objIndex, 1, 2)
+		objMove(objIndex, 2, 3)
+		objMove(objIndex, 3, 2)
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1)
+	objScript{objIndex=26, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+	end}
+	sleep(1/2)
+	objScript{objIndex=26, block=true, cb=|objIndex|do
+		objAction(objIndex, 23, false)
+	end}
+	sleep(2)
+	objScript{objIndex=26, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1)
+	flashScreenColor(32)
+	sleep(1)
+	objScript{objIndex=29, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1)
+	objScript{objIndex=26, block=true, cb=|objIndex|do
+		objAction(objIndex, 33, false)
+		sleep(2/15)
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1)
+	objScript{objIndex=29, block=true, cb=|objIndex|do
+		objAction(objIndex, 32, false)
+		sleep(1/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(6/4)
+	objScript{objIndex=26, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+		sleep(1/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=26, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 29, false)
+			sleep(1/15)
+			objAction(objIndex, 30, false)
+			sleep(1/15)
+		until false
+	end}
+	sleep(12/4)
+	fadeOut(4)
+	waitForFade()
+	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true}
+	objSetVisible(49, false)
+	sortObjects()
+	fadeIn()
+	waitForFade()
+	charSetName(15, 41)
+	charResetStats(15, 41)
+	createObj(15)
+	objSetSprite(15, 21)
+	objSetPal(15, 3)
+	charSetParty(15, 1)
+	sortObjects()
+	objSetStatus(0, 0x0008)
+	eventBattle{eventBattleOptionsIndex=115, background=63, noSound=true, noBlur=true}
+	objRemoveStatus(0, 0x0000)
+	playSong(27)
+	charSetParty(15, 0)
+	sortObjects()
+	deleteObj(15)
+	sortObjects()
+	fadeOut()
+	waitForFade()
+	mapFlagSet(1580, true)
+	setMap{mapIndex=244, dir=2, pos={0x12, 0x07}, noFadeIn=true}
+	objSetVisible(49, false)
+	sortObjects()
+	setScreenLocked(true)
+	createObj(16)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 16, 14)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
+	end}
+	objSetVisible(16, true)
+	sortObjects()
+	tintColors{fixed=3, first=4, last=119}
+	tintColors{fixed=3, first=128, last=255}
+	fadeIn(4)
+	waitForFade()
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+	end}
+	sleep(1/2)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objAction(objIndex, 42, false)
+	end}
+	sleep(1/2)
+	dialog("GESTAHL: We stand on the brink of a major breakthrough! In the days to come, we'll witness a total revival of magic!\n[CLEAR]\nGESTAHL: It is our destiny, and ours alone, to take this mystic force and claim what is rightfully ours!", {hideBG=true})
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objMove(objIndex, 2, 2)
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 2, 1)
+	end}
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 2, 1)
+		sleep(2/15)
+	end}
+	sleep(1/2)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objAction(objIndex, 42, false)
+	end}
+	sleep(1/2)
+	dialog("GESTAHL: With our new-found power, nothing can stand in our way!\n[CLEAR]\nHurrah!!!\nLong live Emperor Gestahl!!!", {async=true,hideBG=true})
+	objScript{objIndex=18, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 25, false)
+			sleep(4/15)
+			objSetDir(objIndex, 2)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=16, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 25, false)
+			sleep(4/15)
+			objSetDir(objIndex, 2)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 25, false)
+			sleep(4/15)
+			objSetDir(objIndex, 2)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=22, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 27, false)
+			sleep(4/15)
+			objSetDir(objIndex, 0)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=23, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 27, false)
+			sleep(4/15)
+			objSetDir(objIndex, 0)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=24, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 27, false)
+			sleep(4/15)
+			objSetDir(objIndex, 0)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=25, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 27, false)
+			sleep(4/15)
+			objSetDir(objIndex, 0)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=26, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 27, false)
+			sleep(4/15)
+			objSetDir(objIndex, 0)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=27, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 27, false)
+			sleep(4/15)
+			objSetDir(objIndex, 0)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=28, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 27, false)
+			sleep(4/15)
+			objSetDir(objIndex, 0)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=29, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 27, false)
+			sleep(4/15)
+			objSetDir(objIndex, 0)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=30, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 27, false)
+			sleep(4/15)
+			objSetDir(objIndex, 0)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=31, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 27, false)
+			sleep(4/15)
+			objSetDir(objIndex, 0)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=32, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 27, false)
+			sleep(4/15)
+			objSetDir(objIndex, 0)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=33, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 27, false)
+			sleep(4/15)
+			objSetDir(objIndex, 0)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=34, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 27, false)
+			sleep(4/15)
+			objSetDir(objIndex, 0)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=35, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 27, false)
+			sleep(4/15)
+			objSetDir(objIndex, 0)
+			sleep(4/15)
+		until false
+	end}
+	waitForDialogWindow()
+	sleep(16/4)
+	fadeOutSong{speed=160}
+	fadeOut(2)
+	waitForFade()
+	setScreenLocked(false)
+	mapFlagSet(1580, false)
+	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0c}, noFadeIn=true}
+	objSetVisible(0, true)
+	sortObjects()
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		changeLayerPriority(0)
+		objAction(objIndex, 40, false)
+	end}
+	fadeIn(2)
+	waitForFade()
+	sleep(16/4)
+	fadeOut(4)
+	waitForFade()
+	playSong(0)
+	sleep(2)
+	setMap{mapIndex=30, dir=2, pos={0x40, 0x21}, noFadeIn=true}
+	charResetStats(1, 1)
+	createObj(1)
+	objSetSprite(1, 1)
+	objSetPal(1, 1)
+	sortObjects()
+	mapFlagSet(737, true)
+	mapFlagSet(753, true)
+	charSetParty(1, 1)
+	charSetParty(0, 0)
+	charSetParty(14, 0)
+	charSetParty(15, 0)
+	sortObjects()
+	deleteObj(0)
+	sortObjects()
+	objSetVehicle(1, 0, false)
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setUserControl(false)
+	objSetVisible(0, false)
+	sortObjects()
+	RestoreParty()
+	setScreenLocked(true)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 67, 25)
+		objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 2)
+	end}
+	createObj(17)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 61, 36)
+		objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 0)
+	end}
+	objSetVisible(17, true)
+	objSetVisible(18, false)
+	sortObjects()
+	fadeIn(4)
+	waitForFade()
+	sleep(6/4)
+	playSound(44)
+	setMapLayer{layer=1, x=67, y=26, w=1, h=2, data={4, 20}, refresh=true}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 4)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 2, 3)
+	end}
+	playSound(44)
+	setMapLayer{layer=1, x=66, y=33, w=1, h=2, data={4, 20}, refresh=true}
+	objScript{objIndex=17, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 3)
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1/2)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+	end}
+	dialog"OLD MAN: Took you long enough!\nHow goes the robbing and plundering trade?"
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 1, false)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 1, false)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+	end}
+	sleep(1/2)
+	mapFlagSet(460, true)
+	mapFlagSet(700, true)
+	playSong(13)
+	objSetVisible(17, false)
+	sortObjects()
+	_0ad00f()
+	setScreenLocked(true)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+	end}
+	dialog("Treasure hunter and trail-worn traveler, searching the world over for relics of the past…", {hideBG=true,bottomOfScreen=true})
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	fadeOut()
+	waitForFade()
+	charSetName(1, 1)
+	charNameChange(1)
+	createObj(17)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 62, 36)
+		objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 1)
+	end}
+	objSetVisible(17, true)
+	objSetVisible(18, false)
+	sortObjects()
+	fadeIn()
+	waitForFade()
+	_0ad015()
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	sortObjects()
+	sleep(1/2)
+	dialog"[LOCKE]: I PREFER the term treasure hunting!\n[CLEAR]\nOLD MAN: Ha!\nSemantic nonsense!\n[LOCKE]: There's a HUGE difference!"
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+		sleep(2/15)
+	end}
+	for i=1,4 do
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objAction(objIndex, 36, false)
+			sleep(1/15)
+		end}
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objAction(objIndex, 37, false)
+			sleep(1/15)
+		end}
+	end
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+	end}
+	dialog"[LOCKE]: Anyway, were you the one who sent for me?\n[CLEAR]\nOLD MAN: Yeah.\nThere's a girl I'd like you to meet."
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 2)
+		objSetSpeed(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"[LOCKE]: ……!?\nThis better not have anything to do with that Magitek-riding, imperial…witch!!!"
+	sleep(1/2)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 2)
+		sleep(2/15)
+		objAction(objIndex, 45, false)
+		sleep(2/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"OLD MAN: Imperial troops are pursuing her even as we speak.\n[CLEAR]\nThis town is no match for the Empire.\n[CLEAR]\nOur independence can only be assured if we join forces with the Returners, an underground resistance movement.\n[CLEAR]\nThat girl wasn't responsible for her actions. We must get her to understand our dilemma!"
+	sleep(1/2)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objAction(objIndex, 45, false)
+	end}
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMoveDiag(objIndex, 1)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/4)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 32, false)
+		sleep(2/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	dialog"[LOCKE]: All right…\nI think we'd better help her…"
+	sleep(1/2)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+		objSetDir(objIndex, 1)
+	end}
+	sleep(1/2)
+	dialog"OLD MAN: Agreed.\nMake your way first to Figaro, and talk to the king."
+	setScreenLocked(false)
+	fadeOut(4)
+	waitForFade()
+	sleep(6/4)
+	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0b}, noFadeIn=true}
+	createObj(0)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 14, 12)
+	end}
+	objSetVisible(0, true)
+	sortObjects()
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objAction(objIndex, 40, false)
+	end}
+	setScreenLocked(true)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 13, 2)
+		objSetSpeed(objIndex, 3)
+		objSetDir(objIndex, 2)
+		changeLayerPriority(2)
+	end}
+	fadeIn(2)
+	waitForFade()
+	sleep(2)
+	playSound(186)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 25, false)
+		objDisableAnimation(objIndex)
+		objMove(objIndex, 2, 8)
+		objEnableAnimation(objIndex)
+		objAction(objIndex, 9, false)
+	end}
+	playSound(181)
+	sleep(3/4)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 2)
+		changeLayerPriority(0)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 2)
+		objSetDir(objIndex, 1)
+	end}
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 34, true)
+	end}
+	sleep(6/4)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 19, false)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	for i=1,3 do
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objAction(objIndex, 19, false)
+		end}
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+	end
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 1)
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 2, 1)
+	end}
+	setScreenLocked(true)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 1)
+	end}
+	createObj(18)
+	createObj(19)
+	createObj(20)
+	createObj(21)
+	createObj(22)
+	createObj(23)
+	createObj(24)
+	sortObjects()
+	objScript{objIndex=18, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 20, 34)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
+	end}
+	objSetVisible(18, true)
+	objScript{objIndex=18, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 5)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 3, 4)
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1/2)
+	objScript{objIndex=18, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 6)
+	end}
+	dialog("GUARD: Now we gotcha!", {bottomOfScreen=true})
+	objScript{objIndex=19, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 20, 33)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 3)
+	end}
+	objScript{objIndex=20, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 21, 33)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 3)
+	end}
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 22, 33)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 3)
+	end}
+	objScript{objIndex=22, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 23, 33)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 3)
+	end}
+	objScript{objIndex=23, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 24, 33)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 3)
+	end}
+	objScript{objIndex=24, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 25, 33)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 3)
+	end}
+	objSetVisible(19, true)
+	objSetVisible(20, true)
+	objSetVisible(21, true)
+	objSetVisible(22, true)
+	objSetVisible(23, true)
+	objSetVisible(24, true)
+	sortObjects()
+	objScript{objIndex=19, cb=|objIndex|do
+		objMove(objIndex, 2, 7)
+		objMove(objIndex, 3, 4)
+		objMoveDiag(objIndex, 3)
+		objMove(objIndex, 0, 1)
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 2, 7)
+		objMove(objIndex, 3, 4)
+		objMoveDiag(objIndex, 3)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=21, cb=|objIndex|do
+		objMove(objIndex, 3, 2)
+		objMove(objIndex, 2, 7)
+		objMove(objIndex, 3, 4)
+		objMoveDiag(objIndex, 3)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=22, cb=|objIndex|do
+		objMove(objIndex, 3, 3)
+		objMove(objIndex, 2, 7)
+		objMove(objIndex, 3, 4)
+		objMove(objIndex, 0, 1)
+	end}
+	objScript{objIndex=23, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 4)
+		objMove(objIndex, 2, 7)
+		objMove(objIndex, 3, 5)
+		objSetDir(objIndex, 0)
+		sleep(4/15)
+	end}
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 0, 8)
+		objMove(objIndex, 0, 8)
+		objMove(objIndex, 0, 6)
+	end}
+	setScreenLocked(false)
+	sleep(1/2)
+	dialog"[LOCKE]: Wonderful…\nThere's a whole bunch of 'em…"
+	sleep(6/4)
+	dialog("\n[TAB 15]Kupo…[END]", {hideBG=true})
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+		sleep(1/15)
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1/2)
+	createObj(16)
+	createObj(17)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 14, 7)
+	end}
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 14, 7)
+	end}
+	objSetSolid(16, false)
+	objSetSolid(17, false)
+	objSetVisible(16, true)
+	objSetVisible(17, true)
+	sortObjects()
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+	end}
+	objScript{objIndex=16, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+		objJump(objIndex)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 2, 1)
+	end}
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 2)
+		objJump(objIndex)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 2, 1)
+	end}
+	sleep(1/2)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+		objSetDir(objIndex, 1)
+		sleep(1/15)
+		objAction(objIndex, 34, true)
+	end}
+	sleep(1/2)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1/2)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objMoveDiag(objIndex, 2)
+		sleep(2/15)
+		objAction(objIndex, 25, false)
+	end}
+	sleep(1/2)
+	dialog("[LOCKE]: Moogles…!\nAre you saying you want to help me?", {bottomOfScreen=true})
+	sleep(1/2)
+	objScript{objIndex=16, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1)
+	objScript{objIndex=16, cb=|objIndex|do
+		objAction(objIndex, 32, false)
+	end}
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objAction(objIndex, 32, false)
+	end}
+	sleep(1/4)
+	objScript{objIndex=16, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1)
+	dialog("Kupo!!!", {async=true,bottomOfScreen=true})
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objJumpHigh(objIndex)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objAction(objIndex, 25, false)
+	end}
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objJumpHigh(objIndex)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objAction(objIndex, 25, false)
+	end}
+	sleep(1/2)
+	objSetSolid(16, true)
+	objSetSolid(17, true)
+	waitForDialogWindow()
+	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true}
+	objSetVisible(49, false)
+	objSetVisible(0, false)
+	sortObjects()
+	createObj(16)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 16, 7)
+		objSetSpeed(objIndex, 2)
+	end}
+	objSetVisible(16, true)
+	sortObjects()
+	fadeIn()
+	waitForFade()
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 8)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objAction(objIndex, 32, false)
+		sleep(3/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"MOOGLE: Use us to save [TERRA] from the guards!\n[CLEAR]\nNeed more information?\n[PROMPT] Yes\n[PROMPT] No"
+	callForDialogResult(
+		||do
+			dialog"You'll fight using 3 different groups. Press the Y Button to switch between them.\n[CLEAR]\nYour job is to defeat the commander of the guards before his men reach [TERRA]. Save her, or else."
+			fadeOut()
+			waitForFade()
+			_0ca93d()
+		end,
+		_0ca93d
+	)
+end
+_0ca93d=||do
+	charSetName(10, 10)
+	charResetStats(10, 10)
+	createObj(10)
+	objSetSprite(10, 10)
+	objSetPal(10, 5)
+	charSetName(2, 18)
+	charResetStats(2, 18)
+	createObj(2)
+	objSetSprite(2, 10)
+	objSetPal(2, 5)
+	charSetName(3, 19)
+	charResetStats(3, 19)
+	createObj(3)
+	objSetSprite(3, 10)
+	objSetPal(3, 5)
+	charSetName(4, 20)
+	charResetStats(4, 20)
+	createObj(4)
+	objSetSprite(4, 10)
+	objSetPal(4, 5)
+	charSetName(5, 21)
+	charResetStats(5, 21)
+	createObj(5)
+	objSetSprite(5, 10)
+	objSetPal(5, 5)
+	charSetName(6, 22)
+	charResetStats(6, 22)
+	createObj(6)
+	objSetSprite(6, 10)
+	objSetPal(6, 5)
+	charSetName(7, 23)
+	charResetStats(7, 23)
+	createObj(7)
+	objSetSprite(7, 10)
+	objSetPal(7, 5)
+	charSetName(8, 24)
+	charResetStats(8, 24)
+	createObj(8)
+	objSetSprite(8, 10)
+	objSetPal(8, 5)
+	charSetName(9, 25)
+	charResetStats(9, 25)
+	createObj(9)
+	objSetSprite(9, 10)
+	objSetPal(9, 5)
+	charSetName(11, 26)
+	charResetStats(11, 26)
+	createObj(11)
+	objSetSprite(11, 10)
+	objSetPal(11, 5)
+	charSetName(12, 27)
+	charResetStats(12, 27)
+	createObj(12)
+	objSetSprite(12, 10)
+	objSetPal(12, 5)
+	charSetParty(1, 1)
+	charSetParty(14, 0)
+	charSetParty(15, 0)
+	charSetParty(0, 0)
+	charSetParty(2, 1)
+	charSetParty(3, 1)
+	charSetParty(4, 1)
+	charSetParty(10, 2)
+	charSetParty(5, 2)
+	charSetParty(6, 2)
+	charSetParty(7, 2)
+	charSetParty(8, 3)
+	charSetParty(9, 3)
+	charSetParty(11, 3)
+	charSetParty(12, 3)
+	sortObjects()
+	mapFlagSet(1545, false)
+	mapFlagSet(1585, true)
+	mapFlagSet(1546, true)
+	mapFlagSet(1547, true)
+	mapFlagSet(1548, true)
+	mapFlagSet(1549, true)
+	mapFlagSet(1550, true)
+	mapFlagSet(1551, true)
+	mapFlagSet(1552, true)
+	mapFlagSet(303, true)
+	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0d}, noFadeIn=true, useStartEvent=true}
+	party[1]:setMap(51)
+	party[2]:setMap(51)
+	party[3]:setMap(51)
+	sortObjects()
+	partySetActive(1)
+	sortObjects()
+	updateParty()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 14, 14)
+		objSetDir(objIndex, 2)
+	end}
+	objSetVisible(49, true)
+	updateParty()
+	partySetActive(2)
+	sortObjects()
+	updateParty()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 13, 13)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
+	end}
+	objSetVisible(49, true)
+	updateParty()
+	partySetActive(3)
+	sortObjects()
+	updateParty()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 15, 13)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
+	end}
+	objSetVisible(49, true)
+	updateParty()
+	partySetActive(1)
+	sortObjects()
+	updateParty()
+	objSetScript(1, Return)
+	objSetScript(10, Return)
+	objSetScript(2, Return)
+	objSetScript(3, Return)
+	objSetScript(4, Return)
+	objSetScript(5, Return)
+	objSetScript(6, Return)
+	objSetScript(7, Return)
+	objSetScript(8, Return)
+	objSetScript(9, Return)
+	objSetScript(11, Return)
+	objSetScript(12, Return)
+	resetPreviousParty()
+	mapFlagSet(462, true)
+	mapFlagSet(458, true)
+	mapFlagSet(449, true)
+	objEnableCollisionEvent(19, true)
+	objEnableCollisionEvent(20, true)
+	objEnableCollisionEvent(21, true)
+	objEnableCollisionEvent(22, true)
+	objEnableCollisionEvent(23, true)
+	objEnableCollisionEvent(24, true)
+	mapFlagSet(302, true)
+	mapFlagSet(3, true)
+	fadeIn()
+	waitForFade()
+	setUserControl(true)
+end
+
+---------------- map51_ ----------------
+-- Narshe West Caves Defend-Terra Locke+Moogles Battle
+
+_0caaba=||do
+	objIncHP(49, 1)
+	objIncHP(50, 1)
+	objIncHP(51, 1)
+	objIncHP(52, 1)
+	objRemoveStatus(49, 0x0000)
+	objRemoveStatus(50, 0x0000)
+	objRemoveStatus(51, 0x0000)
+	objRemoveStatus(52, 0x0000)
+	curPartySetPos(14, 11)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 40, false)
+	end}
+	restorePreviousParty()
+end
+
+map51_npc9=||do
+	updateParty()
+end
+
+map51_npc3=||do
+	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
+	if not battleFlagGet(64) then return _0caaba() end
+--_0caaec:
+	fadeIn()
+	waitForFade()
+	playSound(45)
+	objSetVisible(19, false)
+	sortObjects()
+	mapFlagSet(1546, false)
+	restorePreviousParty()
+end
+
+map51_npc4=||do
+	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
+	if not battleFlagGet(64) then return _0caaba() end
+--_0cab04:
+	fadeIn()
+	waitForFade()
+	playSound(45)
+	objSetVisible(20, false)
+	sortObjects()
+	mapFlagSet(1547, false)
+	restorePreviousParty()
+end -- return
+
+map51_npc5=||do
+	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
+	if not battleFlagGet(64) then return _0caaba() end
+--_0cab1c:
+	fadeIn()
+	waitForFade()
+	playSound(45)
+	objSetVisible(21, false)
+	sortObjects()
+	mapFlagSet(1548, false)
+	restorePreviousParty()
+end -- return
+map51_npc6=||do
+	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
+	if not battleFlagGet(64) then return _0caaba() end
+--_0cab34:
+	fadeIn()
+	waitForFade()
+	playSound(45)
+	objSetVisible(22, false)
+	sortObjects()
+	mapFlagSet(1549, false)
+	restorePreviousParty()
+end -- return
+map51_npc7=||do
+	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
+	if not battleFlagGet(64) then return _0caaba() end
+--_0cab4c:
+	fadeIn()
+	waitForFade()
+	playSound(45)
+	objSetVisible(23, false)
+	sortObjects()
+	mapFlagSet(1550, false)
+	restorePreviousParty()
+end -- return
+map51_npc8=||do
+	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
+	if not battleFlagGet(64) then return _0caaba() end
+--_0cab64:
+	fadeIn()
+	waitForFade()
+	playSound(45)
+	objSetVisible(24, false)
+	sortObjects()
+	mapFlagSet(1551, false)
+	restorePreviousParty()
+end -- return
+
+_0ccb82=||do
+	fadeOutSong{speed=128}
+	sleep(1/2)
+	fadeOut()
+	waitForFade()
+	curPartySetPos(15, 12)
+	mapFlagSet(460, false)
+	mapFlagSet(462, false)
+	mapFlagSet(458, false)
+	mapFlagSet(449, false)
+	restorePreviousParty()
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+	end}
+	sleep(6/4)
+	dialog"[LOCKE]: Couldn't hold out…?!\nUh oh…"
+	sleep(1/2)
+	fadeOut(8)
+	waitForFade()
+	_0ccbd2()
+	GameOver()
+end
+
+map51_start=||do
+	if not mapFlagGet(303) then return end
+	if mapFlagGet(438) then return end
+	objScript{objIndex=19, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		objMove(objIndex, 0, 3)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 3)
+		_0ccb82()
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		sleep(32/15)
+		objMove(objIndex, 0, 4)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 3)
+		_0ccb82()
+	end}
+	objScript{objIndex=21, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		sleep(64/15)
+		objMove(objIndex, 0, 5)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 3)
+		_0ccb82()
+	end}
+	objScript{objIndex=22, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		sleep(128/15)
+		objMove(objIndex, 0, 6)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 3)
+		_0ccb82()
+	end}
+	objScript{objIndex=23, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		sleep(192/15)
+		objMove(objIndex, 0, 7)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 3)
+		_0ccb82()
+	end}
+	objScript{objIndex=24, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		sleep(240/15)
+		objMove(objIndex, 0, 8)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 1, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 1)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 3)
+		_0ccb82()
+	end}
+end
+
+map51_npc2=||do
+	mapFlagSet(460, false)
+	mapFlagSet(700, false)
+	eventBattle{eventBattleOptionsIndex=6, background=63}
+	if not battleFlagGet(64) then
+		playSong(13)
+		mapFlagSet(460, true)
+		mapFlagSet(700, true)
+		_0caaba()
+		return
+	end
+--_0cadbf:
+	objSetVisible(18, false)
+	objSetVisible(19, false)
+	objSetVisible(20, false)
+	objSetVisible(21, false)
+	objSetVisible(22, false)
+	objSetVisible(23, false)
+	objSetVisible(24, false)
+	objSetVisible(25, false)
+	objSetVisible(26, false)
+	sortObjects()
+	fadeIn()
+	waitForFade()
+	mapFlagSet(1585, false)
+	mapFlagSet(1546, false)
+	mapFlagSet(1547, false)
+	mapFlagSet(1548, false)
+	mapFlagSet(1549, false)
+	mapFlagSet(1550, false)
+	mapFlagSet(1551, false)
+	mapFlagSet(1552, false)
+	setScreenLocked(true)
+	fadeOut(2)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 0, 6)
+	end}
+	waitForFade()
+	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0b}, noFadeIn=true}
+	partySetActive(2)
+	sortObjects()
+	objSetVisible(49, false)
+	sortObjects()
+	partySetActive(3)
+	sortObjects()
+	objSetVisible(49, false)
+	sortObjects()
+	partySetActive(1)
+	sortObjects()
+	createObj(1)
+	createObj(0)
+	charSetParty(2, 0)
+	charSetParty(3, 0)
+	charSetParty(4, 0)
+	charSetParty(0, 1)
+	charSetParty(10, 0)
+	charSetParty(5, 0)
+	charSetParty(6, 0)
+	charSetParty(7, 0)
+	charSetParty(8, 0)
+	charSetParty(9, 0)
+	charSetParty(11, 0)
+	charSetParty(12, 0)
+	sortObjects()
+	deleteObj(10)
+	deleteObj(2)
+	deleteObj(3)
+	deleteObj(4)
+	deleteObj(5)
+	deleteObj(6)
+	deleteObj(7)
+	deleteObj(8)
+	deleteObj(9)
+	deleteObj(11)
+	deleteObj(12)
+	sortObjects()
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+	partySetChars(1, 255, 255, 255)
+	setScreenLocked(true)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 13, 12)
+		objSetSpeed(objIndex, 3)
+		objSetDir(objIndex, 1)
+	end}
+	objSetVisible(1, true)
+	sortObjects()
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 14, 12)
+	end}
+	objSetVisible(0, true)
+	sortObjects()
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objAction(objIndex, 40, false)
+	end}
+	fadeIn(8)
+	waitForFade()
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 34, true)
+	end}
+	sleep(1)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+		sleep(2/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1)
+	dialog"[LOCKE]: Thanks, Moogles!\nWe're in your debt!"
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 32, false)
+		sleep(2/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1)
+	objSetSolid(1, false)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/4)
+	setScreenLocked(true)
+	objSetSolid(0, false)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objMove(objIndex, 0, 1)
+		objEnableAnimation(objIndex)
+	end}
+	objSetVisible(0, false)
+	sortObjects()
+	setScreenLocked(false)
+	objSetSolid(1, true)
+	objSetSolid(0, true)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 4)
+	end}
+	fadeOut()
+	waitForFade()
+	mapFlagSet(462, false)
+	mapFlagSet(458, false)
+	mapFlagSet(449, false)
+	setMap{mapIndex=41, dir=3, pos={0x15, 0x09}, noFadeIn=true}
+	objSetVisible(0, false)
+	sortObjects()
+	createObj(1)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+	partySetChars(1, 255, 255, 255)
+	setScreenLocked(false)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objSetDir(objIndex, 3)
+	end}
+	objSetVisible(1, true)
+	sortObjects()
+	fadeIn()
+	waitForFade()
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 3)
+		objMove(objIndex, 2, 1)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 2, 2)
+		objJump(objIndex)
+		objMove(objIndex, 2, 5)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 2, 5)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 2, 1)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 2, 2)
+		objMove(objIndex, 3, 2)
+		objMove(objIndex, 2, 3)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 2, 2)
+		objMove(objIndex, 3, 5)
+		objSetDir(objIndex, 1)
+	end}
+	sleep(1)
+	createObj(0)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 6, 31)
+		objAction(objIndex, 40, false)
+		objSetSpeed(objIndex, 1)
+	end}
+	objSetVisible(0, true)
+	sortObjects()
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objMove(objIndex, 1, 1)
+	end}
+	sleep(1)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 9, true)
+	end}
+	sleep(2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	sleep(1)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 0, 2)
+	end}
+	sleep(1)
+	dialog"[LOCKE]: I think this switch'll…"
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 23, false)
+	end}
+	sleep(1/2)
+	playSound(150)
+	setMap{mapIndex=20, dir=2, pos={0x0f, 0x37}, noFadeIn=true, useStartEvent=true}
+	objSetVisible(49, false)
+	sortObjects()
+	fadeIn()
+	waitForFade()
+	sleep(1)
+	NarsheOpenSecretCave()
+	playSound(187)
+	shakeScreen(243)
+	sleep(1)
+	setMap{mapIndex=41, dir=2, pos={0x05, 0x1d}, noFadeIn=true}
+	setScreenLocked(true)
+	createObj(1)
+	createObj(0)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 7, 31)
+		objAction(objIndex, 40, false)
+		objSetSpeed(objIndex, 2)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 5, 29)
+		objAction(objIndex, 23, false)
+		objSetSpeed(objIndex, 2)
+	end}
+	objSetVisible(0, true)
+	objSetVisible(1, true)
+	sortObjects()
+	fadeIn()
+	waitForFade()
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1/2)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+	end}
+	sleep(6/4)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/4)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 2)
+		objMove(objIndex, 1, 1)
+	end}
+	dialog"[LOCKE]: Eh?\nYou back with us now?!"
+	sleep(1/2)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objAction(objIndex, 34, false)
+	end}
+	sleep(1)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	dialog"[TERRA]: You…saved me?\n[LOCKE]: Save your thanks for the Moogles!"
+	sleep(1/2)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+	end}
+	dialog"[TERRA]: Uhh…I can't remember anything…past or present…"
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	dialog"[LOCKE]: You have amnesia?!"
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objAction(objIndex, 32, false)
+	end}
+	sleep(1)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objAction(objIndex, 34, false)
+		sleep(2/15)
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1/4)
+	dialog"[TERRA]: A man said my memory would come back…\n[CLEAR]\n[LOCKE]: Give it time. You're safe with me! I give you my word!\n[TERRA]: ???\n[CLEAR]\n[LOCKE]: I won't leave you until your memory returns!!\n[CLEAR]\nBy the way, this secret entrance might be useful some day.\nDon't forget about it!"
+	sleep(1)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objAction(objIndex, 21, false)
+	end}
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1/2)
+	for i=1,4 do
+		objScript{objIndex=0, block=true, cb=|objIndex|do
+			objAction(objIndex, 21, false)
+		end}
+		objScript{objIndex=0, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+		end}
+	end
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 10, true)
+	end}
+	sleep(1)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	sleep(1)
+	objSetSolid(1, false)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+		objMove(objIndex, 1, 1)
+		changeLayerPriority(0)
+	end}
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+		changeLayerPriority(0)
+	end}
+	objSetVisible(0, false)
+	sortObjects()
+	partySetChars(1, 0, 255, 255)
+	setScreenLocked(false)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 3)
+	end}
+	fadeOut()
+	objSetVisible(1, false)
+	sortObjects()
+	setMap{mapIndex=20, dir=2, pos={0x0f, 0x38}, noFadeIn=true, useStartEvent=true}
+	updateParty()
+	objSetVisible(49, false)
+	sortObjects()
+	NarsheOpenSecretCave()
+	fadeIn(8)
+	waitForFade()
+	sleep(1/2)
+	objSetVisible(49, true)
+	sortObjects()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 2)
+	end}
+	sleep(1/2)
+	setMapLayer{layer=1, x=14, y=54, w=3, h=3, data={228, 177, 178, 245, 228, 225, 209, 194, 210}}
+	setMapLayer{layer=2, x=14, y=54, w=3, h=3, data={219, 240, 240, 219, 219, 219, 219, 251, 240}}
+	refreshMapLayerChanges()
+	playSound(187)
+	shakeScreen(243)
+	sleep(1)
+	mapFlagSet(303, true)
+	objIncHP(0, math.huge)
+	objIncHP(1, math.huge)
+	objIncHP(10, math.huge)
+	objRemoveStatus(0, 0x0000)
+	objRemoveStatus(1, 0x0000)
+	objRemoveStatus(10, 0x0000)
+	objSetSolid(1, true)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 2)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 7)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 2)
+	end}
+	setUserControl(true)
+	mapFlagSet(460, true)
+end -- return
+
 ---------------- map244_ ----------------
 -- Vector Ziggurat Roof
 
 -- used in a few vector maps for talking to soldiers
+-- in map244, map250, etc
 --_0c88bf:
 _0c88bf=||do
 	for i=0,23 do
@@ -5439,5 +7563,1741 @@ end -- return
 map244_npc25=||do
 	dialog"MAJESTY: General Leo's waiting in Albrook. Please head for Crescent Island and look for the Espers…"
 end -- return
+
+---------------- map250_ ----------------
+-- Vector Ziggurat Top Room
+
+map250_touch4=map250_touch5:=map250_touch6:=map250_touch7:=||do
+	if not mapFlagGet(436) or mapFlagGet(437) then return end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objJump(objIndex)
+		objMove(objIndex, 0, 1)
+		objAction(objIndex, 9, false)
+	end}
+	sleep(2)
+	playSound(95)
+	sleep(1)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objJump(objIndex)
+		objMove(objIndex, 2, 1)
+	end}
+	mapFlagSet(437, true)
+end
+
+map250_start=||do
+	if not mapFlagGet(314) or mapFlagGet(315) then return end
+	if mapFlagGet(438) then return end
+	objScript{objIndex=20, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+		sleep(4/15)
+		objMove(objIndex, 0, 8)
+		objMove(objIndex, 0, 7)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 1)
+	end}
+	setMapLayer{layer=1, x=22, y=29, w=3, h=2, data={8, 9, 10, 24, 25, 26}, refresh=true}
+	mapFlagSet(315, true)
+	mapFlagSet(1581, false)
+end
+map250_npc4=map250_npc11:=map250_npc12:=||do
+	dialog"Emperor Gestahl waits inside."
+end
+map250_npc7=||do
+	if mapFlagGet(124) then return _0c83de() end
+	dialog"The power of the Espers…\nPhenomenal…"
+end
+map250_npc8=||do
+	if mapFlagGet(124) then return _0c83de() end
+	dialog"Peace at last…"
+end
+_0c83de=||do
+	if mapFlagGet(316) then return map250_npc3() end
+	dialog"Dinner preparations underway.\nOne moment, please."
+end -- return
+map250_touch3=||do
+	if mapFlagGet(156) then return end
+	if mapFlagGet(157) then return end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	setScreenLocked(true)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 5)
+	end}
+	sleep(1)
+	objScript{objIndex=26, block=true, cb=|objIndex|do
+		objJump(objIndex)
+		objMoveDiag(objIndex, 3)
+		objAction(objIndex, 9, false)
+	end}
+	sleep(6/4)
+	dialog("KEFKA: Grrr!\nHow DARE they put me in a place like this!", {bottomOfScreen=true})
+	sleep(1/2)
+	objScript{objIndex=26, block=true, cb=|objIndex|do
+		objJumpHigh(objIndex)
+		objMove(objIndex, 2, 2)
+		objMoveDiag(objIndex, 1)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=26, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 36, false)
+			sleep(1/15)
+			objAction(objIndex, 37, false)
+			sleep(1/15)
+		until false
+	end}
+	dialog("KEFKA: I don't believe this!", {bottomOfScreen=true})
+	sleep(1/2)
+	for i=1,3 do
+		objScript{objIndex=26, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+			sleep(2/15)
+		end}
+		playSound(205)
+		objScript{objIndex=26, block=true, cb=|objIndex|do
+			objAction(objIndex, 29, false)
+		end}
+		objScript{objIndex=26, block=true, cb=|objIndex|do
+			objAction(objIndex, 30, false)
+		end}
+		objScript{objIndex=26, block=true, cb=|objIndex|do
+			objAction(objIndex, 29, false)
+		end}
+		objScript{objIndex=26, block=true, cb=|objIndex|do
+			objAction(objIndex, 30, false)
+		end}
+		objScript{objIndex=26, block=true, cb=|objIndex|do
+			objAction(objIndex, 29, false)
+		end}
+		objScript{objIndex=26, block=true, cb=|objIndex|do
+			objAction(objIndex, 30, false)
+		end}
+	end
+	for i=1,9 do
+		objScript{objIndex=26, block=true, cb=|objIndex|do
+			objAction(objIndex, 29, false)
+		end}
+		objScript{objIndex=26, block=true, cb=|objIndex|do
+			objAction(objIndex, 30, false)
+		end}
+	end
+	sleep(1)
+	objScript{objIndex=26, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 2)
+	end}
+	sleep(1)
+	objScript{objIndex=26, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+		sleep(1/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	for i=1,2 do
+		objScript{objIndex=26, block=true, cb=|objIndex|do
+			objAction(objIndex, 19, false)
+		end}
+		objScript{objIndex=26, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+	end
+	sleep(1/2)
+	dialog("KEFKA: What a bore.", {bottomOfScreen=true})
+	sleep(1/2)
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 1)
+	end}
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 6)
+	end}
+	setScreenLocked(false)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 19, false)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	for i=1,2 do
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objAction(objIndex, 19, false)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+	end
+end
+map250_touch0=||do
+	if not mapFlagGet(436) or not mapFlagGet(432) or mapFlagGet(124) then return end
+	PartySetNotSolid()
+	objSetSolid(22, false)
+	objSetSolid(21, false)
+	dialog("GESTAHL: I've lost my will to fight…", {bottomOfScreen=true})
+	sleep(1/2)
+	setScreenLocked(true)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 0, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objAction(objIndex, 44, false)
+	end}
+	sleep(6/4)
+	playSound(44)
+	setMapLayer{layer=1, x=53, y=9, w=1, h=2, data={4, 20}, refresh=true}
+	createObj(22)
+	objSetVisible(22, true)
+	sortObjects()
+	objScript{objIndex=22, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 4)
+	end}
+	sortObjects()
+	dialog("CID: The Emperor's had a change of heart…", {bottomOfScreen=true})
+	SetPartyForCharFlag()
+	PartySetNotSolid()
+	objScript{objIndex=50, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 0)
+		sleep(6/15)
+	end}
+	dialog("Cid!!", {bottomOfScreen=true})
+	sleep(1/2)
+	objScript{objIndex=22, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+	end}
+	sleep(1/2)
+	dialog("CID: The Espers came to save their friends. When they learned the others had perished, they went berserk,\n[CLEAR]\nand trashed the town…\nNever will I forget their shrieks of rage.", {bottomOfScreen=true})
+	sleep(6/4)
+	objScript{objIndex=23, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+	end}
+	objScript{objIndex=24, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+	end}
+	dialog("SENTRY: We're hanging up our weapons and armor for good.", {bottomOfScreen=true})
+	sleep(1)
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1)
+	dialog("GESTAHL: The power of those Espers…\nI had no idea…\n[CLEAR]\nThey'll shred the world…!\nWe must get them to understand that we are no longer at war.", {bottomOfScreen=true})
+	sleep(1/2)
+	objScript{objIndex=22, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 3, 1)
+	end}
+	sleep(6/4)
+	dialog("CID: No human's going to make them sit down and listen…", {bottomOfScreen=true})
+	sleep(1)
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 0, 4)
+	end}
+	sleep(1/2)
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+		sleep(1/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog("GESTAHL: But for now my friends…\nLet us feast and rejoice!", {bottomOfScreen=true})
+	sleep(1/2)
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1/2)
+	playSound(44)
+	setMapLayer{layer=1, x=55, y=9, w=1, h=2, data={4, 20}, refresh=true}
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 2)
+	end}
+	objSetVisible(21, false)
+	sortObjects()
+	playSound(44)
+	setMapLayer{layer=1, x=55, y=9, w=1, h=2, data={5, 21}, refresh=true}
+	sleep(1/2)
+	objScript{objIndex=22, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog("CID: There're some people here who'd prefer to keep fighting.\n[CLEAR]\nPlease, before we dine, talk to as many soldiers as you can! Make them understand!", {bottomOfScreen=true})
+	sleep(1/2)
+	objScript{objIndex=22, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 4)
+	end}
+	objSetVisible(22, false)
+	sortObjects()
+	playSound(44)
+	setMapLayer{layer=1, x=53, y=9, w=1, h=2, data={5, 21}, refresh=true}
+	sleep(1/2)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 2, 2)
+	end}
+	setScreenLocked(false)
+	dialog"TROOPER: Please talk to as many soldiers as you can. You have 4 minutes until dinner."
+	objScript{objIndex=50, cb=|objIndex|do
+		objMoveDiag(objIndex, 3)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objMoveDiag(objIndex, 0)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+		sleep(8/15)
+	end}
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setUserControl(false)
+	PartySetSolid()
+	sleep(1/2)
+	mapFlagSet(1582, false)
+	mapFlagSet(1584, false)
+	mapFlagSet(1588, true)
+	PartySetSolid()
+	mapFlagSet(124, true)
+	vars[0] = 0
+	startTimer{duration=14400, flags=7, cb=||do
+		stopTimer(0)
+		mapFlagSet(316, true)
+		objSetScript(0, Return)
+		objSetScript(1, Return)
+		objSetScript(4, Return)
+		objSetScript(5, Return)
+		objSetScript(2, Return)
+		objSetScript(11, Return)
+		objSetScript(9, Return)
+		setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true}
+		objSetVisible(49, false)
+		sortObjects()
+		fadeIn()
+		waitForFade()
+		dialog("\nThat evening, the banquet\nwith the Emperor took place.", {hideBG=true})
+		sleep(1/2)
+		mapFlagSet(1580, true)
+		mapFlagSet(460, true)
+		mapFlagSet(700, true)
+		playSong(46)
+		setMap{mapIndex=251, dir=0, pos={0x50, 0x19}, noFadeIn=true, useStartEvent=true}
+		updateParty()
+		fadeIn(4)
+		waitForFade()
+		objScript{objIndex=23, block=true, cb=|objIndex|do
+			objMove(objIndex, 1, 2)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMove(objIndex, 1, 2)
+			objMoveDiag(objIndex, 1)
+			objSetDir(objIndex, 1)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objSetDir(objIndex, 3)
+		end}
+		sleep(1/2)
+		dialog"TROOPER: This way, please."
+		objSetSolid(23, false)
+		objScript{objIndex=23, block=true, cb=|objIndex|do
+			objMove(objIndex, 0, 4)
+			objSetDir(objIndex, 2)
+			sleep(2/15)
+			objAction(objIndex, 25, true)
+		end}
+		sleep(1/2)
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objMove(objIndex, 0, 3)
+			objMoveDiag(objIndex, 0)
+			objSetDir(objIndex, 0)
+		end}
+		SetPartyForCharFlag()
+		PartySetNotSolid()
+		objScript{objIndex=49, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 3, 1)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=50, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 3, 1)
+			objMoveDiag(objIndex, 3)
+			objMove(objIndex, 3, 1)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=51, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 1, 1)
+			objMoveDiag(objIndex, 0)
+			objMove(objIndex, 3, 1)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=52, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 1, 3)
+			objMoveDiag(objIndex, 0)
+			objMove(objIndex, 3, 1)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=23, block=true, cb=|objIndex|do
+			objMove(objIndex, 2, 6)
+			sleep(6/15)
+		end}
+		objSetVisible(23, false)
+		sortObjects()
+		objSetSolid(23, true)
+		PartySetSolid()
+		sleep(1/2)
+		setScreenLocked(true)
+		objScript{objIndex=22, block=true, cb=|objIndex|do
+			objMove(objIndex, 1, 3)
+		end}
+		sleep(1/2)
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+		end}
+		objScript{objIndex=50, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+		end}
+		objScript{objIndex=51, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+		end}
+		objScript{objIndex=52, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+		end}
+		sleep(1/2)
+		dialog"CID: You can count me in as a Returner!"
+		sleep(1/2)
+		objScript{objIndex=22, block=true, cb=|objIndex|do
+			objMove(objIndex, 1, 2)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=50, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=51, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=52, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		sleep(1/2)
+		objScript{objIndex=48, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 0, 5)
+		end}
+		sleep(1)
+		dialog"GESTAHL: Imagine!\nAll of us here together, sharing a meal! First we must have a toast!"
+		sleep(1/2)
+		dialog"[PROMPT] To the Empire…\n[PROMPT] To the Returners…\n[PROMPT] To our hometowns…"
+		callForDialogResult(
+			||do
+				dialog"GESTAHL: Well then…\nTo the Empire!"
+				vars[0] += 2
+				_0c8bb7()
+				if not mapFlagGet(559) then _0c8be3() end
+			end,
+			||do
+				dialog"GESTAHL: Well then…\nTo the Returners!"
+				vars[0] += 1
+				_0c8bb7()
+				if not mapFlagGet(559) then _0c8be3() end
+			end,
+			||do
+				dialog"GESTAHL: Well then…\nTo our hometowns!"
+				vars[0] += 5
+				_0c8bb7()
+				if not mapFlagGet(559) then _0c8be3() end
+			end
+		)
+	end}
+	if mapFlagGet(496) then return _0c85bc() end
+	objScript{objIndex=23, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 2)
+	end}
+	if mapFlagGet(497) then return _0c85d5() end
+	objScript{objIndex=24, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 2)
+	end}
+	setUserControl(true)
+	objSetSolid(22, true)
+	objSetSolid(21, true)
+	setUserControl(true)
+end
+_0c85bc=||do
+	objScript{objIndex=23, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 2, 1)
+	end}
+	mapFlagSet(496, false)
+	if mapFlagGet(497) then return _0c85d5() end
+	objScript{objIndex=24, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 2)
+	end}
+	setUserControl(true)
+	objSetSolid(22, true)
+	objSetSolid(21, true)
+	setUserControl(true)
+end -- return
+_0c85d5=||do
+	objScript{objIndex=24, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 2, 1)
+	end}
+	mapFlagSet(497, false)
+	setUserControl(true)
+	objSetSolid(22, true)
+	objSetSolid(21, true)
+	setUserControl(true)
+end
+_0c8bb7=||do
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objAction(objIndex, 42, false)
+	end}
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 27, false)
+	end}
+	objScript{objIndex=50, block=true, cb=|objIndex|do
+		objAction(objIndex, 27, false)
+	end}
+	objScript{objIndex=51, block=true, cb=|objIndex|do
+		objAction(objIndex, 27, false)
+	end}
+	objScript{objIndex=52, block=true, cb=|objIndex|do
+		objAction(objIndex, 27, false)
+	end}
+	sleep(2)
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=50, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+end
+_0c8be3=||do
+	dialog"GESTAHL: As you know, Kefka's in jail for war crimes.\nWhat shall we do with him?"
+	sleep(1/2)
+	dialog"[PROMPT] Leave him in jail…\n[PROMPT] Pardon him…\n[PROMPT] Execute him…"
+	callForDialogResult(
+		||do
+			vars[0] += 5
+			if not mapFlagGet(559) then _0c8c16() end
+		end,
+		||do
+			vars[0] += 1
+			if not mapFlagGet(559) then _0c8c16() end
+		end,
+		||do
+			vars[0] += 3
+			if not mapFlagGet(559) then _0c8c16() end
+		end
+	)
+end -- return
+_0c8c16=||do
+	sleep(1/2)
+	dialog"GESTAHL: Hmm…\nWell, let's let him stew in his cell for a while. Then we'll decide what to do."
+	sleep(1)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objAction(objIndex, 44, false)
+	end}
+	sleep(6/4)
+	dialog"GESTAHL: I truly apologize about the poisoning of Doma.\nNo one dreamed Kefka would use poison."
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"[PROMPT] What's done is done…\n[PROMPT] That was inexcusable.\n[PROMPT] Apologize again!!"
+	callForDialogResult(
+		||do
+			vars[0] += 1
+			if not mapFlagGet(559) then _0c8c58() end
+		end,
+		||do
+			vars[0] += 5
+			if not mapFlagGet(559) then _0c8c58() end
+		end,
+		||do
+			vars[0] += 3
+			if not mapFlagGet(559) then _0c8c58() end
+		end
+	)
+end
+_0c8c58=||do
+	sleep(1/2)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objAction(objIndex, 44, false)
+	end}
+	sleep(1)
+	dialog"GESTAHL: I'm so terribly sorry! Kefka's being severely punished, and we're cleaning up the poison."
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"GESTAHL: By the way…\nWith regard to General [CELES]…"
+	sleep(3/4)
+	dialog"[PROMPT] Was she an Imperial spy?\n[PROMPT] [CELES] is one of us!\n[PROMPT] We trust [CELES]!"
+	callForDialogResult(
+		||do
+			vars[0] += 1
+			if not mapFlagGet(559) then _0c8c99() end
+		end,
+		||do
+			vars[0] += 5
+			if not mapFlagGet(559) then _0c8c99() end
+		end,
+		||do
+			vars[0] += 3
+			if not mapFlagGet(559) then _0c8c99() end
+		end
+	)
+end
+_0c8c99=||do
+	dialog"GESTAHL: Kefka was lying.\nGeneral [CELES] realized the war was stupid before anyone else.\n[CLEAR]\nThat's why she joined the returners. Any other questions for me?"
+	sleep(3/4)
+	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
+	callForDialogResult(
+		||do
+			dialog"GESTAHL: My desire for power got the best of me.\nNow I've come to my senses."
+			mapFlagSet(564, true)
+			vars[0] += 2
+			if not mapFlagGet(560) then
+				mapFlagSet(560, true)
+				mapFlagSet(561, true)
+			end
+			if not mapFlagGet(559) then _0c8cf9() end
+		end,
+		||do
+			dialog"GESTAHL: I feel we need each other's help at this time…"
+			mapFlagSet(565, true)
+			vars[0] += 2
+			if not mapFlagGet(560) then
+				mapFlagSet(560, true)
+				mapFlagSet(562, true)
+			end
+			if not mapFlagGet(559) then _0c8cf9() end
+		end,
+		||do
+			dialog"GESTAHL: Some of my men refuse to embrace peace. I felt they'd understand if they actually met you face to face."
+			mapFlagSet(566, true)
+			vars[0] += 2
+			if not mapFlagGet(560) then
+				mapFlagSet(560, true)
+				mapFlagSet(563, true)
+			end
+			if not mapFlagGet(559) then _0c8cf9() end
+		end
+	)
+end
+_0c8cf9=||do
+	sleep(1)
+	dialog"GESTAHL: With your permission, I'd like to talk about the Espers…"
+	sleep(1/2)
+	dialog"[PROMPT] One more question please!\n[PROMPT] Okay."
+	callForDialogResult(_0c8d09, _0c8d7d)
+end
+_0c8d09=||do
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objAction(objIndex, 42, false)
+		sleep(3/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1)
+	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
+	callForDialogResult(
+		||do
+			if mapFlagGet(564) then return _0c8d61() end
+			dialog"GESTAHL: My desire for power got the best of me.\nNow I've come to my senses."
+			vars[0] += 2
+			mapFlagSet(564, true)
+			if not mapFlagGet(559) then _0c8d71() end
+		end,
+		||do
+			if mapFlagGet(565) then return _0c8d61() end
+			dialog"GESTAHL: I feel we need each other's help at this time…"
+			vars[0] += 2
+			mapFlagSet(565, true)
+			if not mapFlagGet(559) then _0c8d71() end
+		end,
+		||do
+			if mapFlagGet(566) then return _0c8d61() end
+			dialog"GESTAHL: Some of my men refuse to embrace peace. I felt they'd understand if they actually met you face to face."
+			vars[0] += 2
+			mapFlagSet(566, true)
+			if not mapFlagGet(559) then _0c8d71() end
+		end
+	)
+end
+_0c8d61=||do
+	sleep(1/2)
+	dialog"GESTAHL: I assure you, I have answered your questions truthfully."
+	sleep(1/2)
+	vars[0] -= 10
+	if not mapFlagGet(559) then _0c8d71() end
+end -- return
+_0c8d71=||do
+	sleep(1/2)
+	dialog"[PROMPT] One more question please!\n[PROMPT] Let's talk about Espers…"
+	callForDialogResult(_0c8d09, _0c8d7d)
+end
+_0c8d7d=||do
+	sleep(1/2)
+	dialog"GESTAHL: My Empire's been decimated by the Espers that emerged from the sealed gate.\n[CLEAR]\nThey're acting spiteful. Unless they're stopped, they'll rip the world asunder!"
+	sleep(1/2)
+	dialog"[PROMPT] Yes, the Espers have gone\n[TAB 5]too far.\n[PROMPT] But you unleashed their\n[TAB 5]power!![END]G"
+	callForDialogResult(
+		||do
+			vars[0] += 5
+			if not mapFlagGet(559) then _0c8da3() end
+		end,
+		||do
+			vars[0] += 2
+			if not mapFlagGet(559) then _0c8da3() end
+		end
+	)
+end
+_0c8da3=||do
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objAction(objIndex, 44, false)
+		sleep(12/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"GESTAHL: After the Espers went on their rampage, I knew I couldn't go on with my war.\n[CLEAR]\nI asked myself why I had started it in the first place.\nBy the way…\n[CLEAR]\nAbout those questions you asked me…\nwhich did you ask first?"
+	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
+	callForDialogResult(
+		||do
+			if not mapFlagGet(561) then return _0c8def() end
+			vars[0] = vars[0] + 5
+			if not mapFlagGet(559) then return _0c8def() end
+		end,
+		||do
+			if not mapFlagGet(562) then return _0c8def() end
+			vars[0] = vars[0] + 5
+			if not mapFlagGet(559) then return _0c8def() end
+		end,
+		||do
+			if not mapFlagGet(563) then return _0c8def() end
+			vars[0] = vars[0] + 5
+			if not mapFlagGet(559) then return _0c8def() end
+		end
+	)
+end -- return
+_0c8def=||do
+	sleep(1/2)
+	dialog"GESTAHL: Right. Anyway, more than anything I want peace. That's my true dream. I want you to understand that!"
+	sleep(1/2)
+	objScript{objIndex=22, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 1)
+	end}
+	sleep(1/2)
+	dialog"CID: You seem a bit tired.\nCare for a rest break?"
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=50, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1)
+	dialog"[PROMPT] Yes, let's take a break.\n[PROMPT] Let's keep talking."
+	callForDialogResult(
+		||do
+			objScript{objIndex=22, block=true, cb=|objIndex|do
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=16, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 2)
+			end}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 0)
+			end}
+			PartySetNotSolid()
+			objScript{objIndex=51, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 3, 2)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=50, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 1, 2)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=52, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 3, 4)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 0)
+				sleep(16/15)
+			end}
+			objSetVisible(50, false)
+			objSetVisible(51, false)
+			objSetVisible(52, false)
+			sortObjects()
+			updateParty()
+			objScript{objIndex=48, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 2, 5)
+			end}
+			sleep(1/2)
+			setScreenLocked(false)
+			setUserControl(true)
+			PartySetSolid()
+			mapFlagSet(437, true)
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 2)
+			end}
+			setUserControl(true)
+		end,
+		||do
+			objScript{objIndex=16, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 2)
+			end}
+			objScript{objIndex=50, cb=|objIndex|do
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=51, cb=|objIndex|do
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=52, cb=|objIndex|do
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=22, block=true, cb=|objIndex|do
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 0)
+			end}
+			_0c8ece()
+		end
+	)
+end
+
+-- called by banquet's "yes take a break"
+--  and map251_touch0
+_0c8ece=||do
+	sleep(1/2)
+	dialog"GESTAHL: Is there anything you wish to hear me say?"
+	sleep(1/2)
+	dialog"[PROMPT] That all you really want\n[TAB 5]is peace.\n[PROMPT] That your war's truly over.\n[PROMPT] That you're sorry…[END]"
+	callForDialogResult(
+		||do
+			dialog"GESTAHL: I understand.\nMy only dream in life is…peace! Now I must ask for a favor…"
+			vars[0] += 3
+			if not mapFlagGet(559) then _0c8f0b() end
+		end,
+		||do
+			dialog"GESTAHL: I understand.\nI've ordered this war to be over! Now I must ask for a favor…"
+			vars[0] += 5
+			if not mapFlagGet(559) then _0c8f0b() end
+		end,
+		||do
+			dialog"GESTAHL: I understand.\nI'm truly sorry for what I've done! Now I must ask for a favor…"
+			vars[0] += 1
+			if not mapFlagGet(559) then _0c8f0b() end
+		end
+	)
+end
+_0c8f0b=||do
+	sleep(1)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 0, 1)
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+		sleep(1/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1)
+	dialog"GESTAHL: After they devastated my Empire, the Espers headed northward, toward Crescent Island.\n[CLEAR]\nThey must be found…!\nWe must tell them we're no longer their enemy.\n[CLEAR]\nAfter all that I have put them through, it is up to me to set things right.\n[CLEAR]\nThat is why… [PAUSE]\nI need to borrow [TERRA]'s power."
+	sleep(1/2)
+	objScript{objIndex=18, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"Only [TERRA] can bridge the gap between Esper and human."
+	sleep(1/2)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+	end}
+	sleep(1/2)
+	dialog"GESTAHL: We must make for Crescent Island aboard the freighter from Albrook.\n[CLEAR]\nWill you accompany me?\n[PROMPT] Yes\n[PROMPT] No"
+	callForDialogResult(
+		||do
+			vars[0] += 3
+			_0c8f62()
+		end,
+		_0c8f53
+	)
+end -- return
+_0c8f53=||do
+	dialog"GESTAHL: We cannot simply ignore the Espers!!\n[CLEAR]\nPlease…come with me!\n[PROMPT] Yes\n[PROMPT] No"
+	callForDialogResult(
+		_0c8f62,
+		_0c8f53
+	)
+end
+_0c8f62=||do
+	dialog"GESTAHL: I'll have my finest warrior accompany us!\nGeneral Leo!"
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	createObj(17)
+	objSetVisible(17, true)
+	sortObjects()
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 3)
+		objMoveDiag(objIndex, 0)
+		objMove(objIndex, 1, 4)
+	end}
+	sleep(1/2)
+	objScript{objIndex=16, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objAction(objIndex, 32, false)
+		sleep(7/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"LEO: I'm General Leo\nNice to meet you."
+	setCharSwitchFlags(0xde)
+	if mapFlagGet(421) then
+		sleep(1)
+		dialog("[SABIN]: Didn't I see you at Doma?\n…I'm SURE I did…\nSo that was General Leo…", {bottomOfScreen=true})
+	end
+	setCharSwitchFlags(0xde)
+	if mapFlagGet(418) then
+		sleep(6/4)
+		dialog"LEO: You! You're [CYAN], liege to the king of Doma!\nPlease forgive me for not being there to stop Kefka…\n[CLEAR]\n[CYAN]: ……\nThat wasn't your fault."
+	end
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 5)
+		objMove(objIndex, 2, 5)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=50, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=51, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=52, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1/2)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objAction(objIndex, 34, true)
+	end}
+	dialog"LEO: I'll be waiting for you in Albrook."
+	sleep(1/2)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	sleep(1/2)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+	end}
+	objSetVisible(17, false)
+	sortObjects()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=50, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=51, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=52, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1/2)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"GESTAHL: We must find the Espers and come to terms with them! You are our last hope!"
+	sleep(1)
+	fadeOut(4)
+	waitForFade()
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 5)
+	end}
+	objSetVisible(49, false)
+	objSetVisible(50, false)
+	objSetVisible(51, false)
+	objSetVisible(52, false)
+	sortObjects()
+	objSetVisible(16, false)
+	objSetVisible(18, false)
+	objSetVisible(19, false)
+	objSetVisible(20, false)
+	objSetVisible(21, false)
+	objSetVisible(22, false)
+	sortObjects()
+	setCharSwitchFlags(0xe1)
+	if mapFlagGet(427) then
+		createObj(11)
+		sortObjects()
+		objScript{objIndex=11, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objSetPos(objIndex, 77, 23)
+			objSetDir(objIndex, 1)
+		end}
+		objSetVisible(11, true)
+		objUnequipAll(11)
+	end
+	setCharSwitchFlags(0xe1)
+	if mapFlagGet(426) then
+		createObj(10)
+		sortObjects()
+		objScript{objIndex=10, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objSetPos(objIndex, 77, 21)
+			objSetDir(objIndex, 1)
+		end}
+		objSetVisible(10, true)
+		objUnequipAll(10)
+	end
+	mapFlagSet(752, true)
+	mapFlagSet(753, true)
+	mapFlagSet(754, true)
+	mapFlagSet(756, true)
+	mapFlagSet(757, true)
+	mapFlagSet(761, true)
+	mapFlagSet(758, false)
+	mapFlagSet(755, false)
+	mapFlagSet(759, false)
+	mapFlagSet(760, false)
+	objSetFullHPMP(1)
+	objSetFullHPMP(0)
+	createObj(0)
+	createObj(1)
+	createObj(4)
+	createObj(5)
+	createObj(2)
+	createObj(9)
+	sortObjects()
+	objUnequipAll(2)
+	objUnequipAll(4)
+	objUnequipAll(5)
+	objUnequipAll(9)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 81, 23)
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 79, 22)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=4, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 79, 23)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=5, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 80, 25)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=9, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 80, 21)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=2, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 78, 24)
+		objSetDir(objIndex, 1)
+	end}
+	objSetVisible(0, true)
+	objSetVisible(1, true)
+	objSetVisible(4, true)
+	objSetVisible(5, true)
+	objSetVisible(2, true)
+	objSetVisible(9, true)
+	fadeIn(8)
+	waitForFade()
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"[LOCKE]: If [TERRA] goes, I'll go."
+	sleep(1/2)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1/2)
+	dialog"[TERRA]: [LOCKE]…\nThank you…"
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1/2)
+	dialog"[LOCKE]: The rest of you wait here. I smell a rat…"
+	sleep(1/2)
+	objScript{objIndex=4, block=true, cb=|objIndex|do
+		objAction(objIndex, 34, true)
+		sleep(4/15)
+		objSetDir(objIndex, 1)
+	end}
+	sleep(1/2)
+	dialog"[EDGAR]: Agreed…\nIt's hard to trust the Emperor just like that…"
+	sleep(1/2)
+	objScript{objIndex=2, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+	end}
+	sleep(1/2)
+	dialog"[CYAN]: We'll stay here and investigate."
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 32, false)
+		sleep(4/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"[LOCKE]: Please do.\nLeave no stone unturned!"
+	objScript{objIndex=9, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+	end}
+	objScript{objIndex=5, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1/2)
+	dialog"[EDGAR]: Right.\nAnd you be careful!"
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 34, false)
+		sleep(4/15)
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	sleep(1)
+	fadeOut(8)
+	waitForFade()
+	_0acb25()
+	charSetParty(0, 1)
+	charSetParty(4, 0)
+	charSetParty(5, 0)
+	charSetParty(2, 0)
+	charSetParty(6, 0)
+	charSetParty(9, 0)
+	charSetParty(3, 0)
+	sortObjects()
+	setCharSwitchFlags(0xe1)
+	if mapFlagGet(427) then
+		charSetParty(11, 0)
+		objSetVisible(11, false)
+		deleteObj(11)
+		sortObjects()
+	end
+	setCharSwitchFlags(0xe1)
+	if mapFlagGet(426) then
+		charSetParty(10, 0)
+		objSetVisible(10, false)
+		deleteObj(10)
+		sortObjects()
+	end
+	charSetParty(1, 1)
+	sortObjects()
+	deleteObj(4)
+	deleteObj(5)
+	deleteObj(2)
+	deleteObj(9)
+	sortObjects()
+	objSetVisible(0, false)
+	objSetVisible(1, false)
+	objSetVisible(4, false)
+	objSetVisible(5, false)
+	objSetVisible(2, false)
+	objSetVisible(9, false)
+	updateParty()
+	RestoreParty()
+	mapFlagSet(1580, false)
+	mapFlagSet(1588, false)
+	mapFlagSet(1590, true)
+	mapFlagSet(1596, true)
+	mapFlagSet(1614, false)
+	setCharSwitchFlags(0xe1)
+	if mapFlagGet(427) then
+		mapFlagSet(1591, true)
+		charSetParty(11, 0)
+		objSetVisible(11, false)
+		deleteObj(11)
+		sortObjects()
+	end
+	setCharSwitchFlags(0xe1)
+	if mapFlagGet(426) then
+		mapFlagSet(1592, true)
+	end
+	mapFlagSet(125, true)
+	mapFlagSet(460, false)
+	mapFlagSet(700, false)
+	mapFlagSet(1300, false)
+	mapFlagSet(1301, true)
+	mapFlagSet(1628, false)
+	mapFlagSet(1629, true)
+	mapFlagSet(1633, false)
+	mapFlagSet(1635, false)
+	setMap{mapIndex=251, dir=2, pos={0x50, 0x19}, useStartEvent=true}
+	setScreenLocked(false)
+	setUserControl(true)
+end
+
+-- common function? called from banquet and others
+_0acb25=||do
+	_0ac5c1()
+	if not mapFlagGet(419) then return end
+	setCharSwitchFlags(0xde)
+	charSwitch{
+		{0, ||do
+			charSetParty(0, 0)
+		end},
+		{1, ||do
+			charSetParty(1, 0)
+		end},
+		{4, ||do
+			charSetParty(4, 0)
+		end},
+		{6, ||do
+			charSetParty(6, 0)
+		end},
+		{5, ||do
+			charSetParty(5, 0)
+		end},
+		{2, ||do
+			charSetParty(2, 0)
+		end},
+		{3, ||do
+			charSetParty(3, 0)
+		end},
+		{7, ||do
+			charSetParty(7, 0)
+		end},
+		{8, ||do
+			charSetParty(8, 0)
+		end},
+		{9, ||do
+			charSetParty(9, 0)
+		end},
+		{10, ||do
+			charSetParty(10, 0)
+		end},
+		{11, ||do
+			charSetParty(11, 0)
+		end},
+		{12, ||do
+			charSetParty(12, 0)
+		end},
+		{13, ||do
+			charSetParty(13, 0)
+		end},
+	}
+end
+
+-- another common function...
+_0ac5c1=||do
+	mapFlagSet(292, false)
+	mapFlagSet(293, false)
+	mapFlagSet(294, false)
+	setCharSwitchFlags(0xde)
+	if mapFlagGet(416) then
+		_0ac680()
+	end
+	if mapFlagGet(417) then
+		_0ac680()
+	end
+	if mapFlagGet(418) then
+		_0ac680()
+	end
+	if mapFlagGet(419) then
+		_0ac680()
+	end
+	if mapFlagGet(420) then
+		_0ac680()
+	end
+	if mapFlagGet(421) then
+		_0ac680()
+	end
+	if mapFlagGet(422) then
+		_0ac680()
+	end
+	if mapFlagGet(423) then
+		_0ac680()
+	end
+	if mapFlagGet(424) then
+		_0ac680()
+	end
+	if mapFlagGet(425) then
+		_0ac680()
+	end
+	if mapFlagGet(426) then
+		_0ac680()
+	end
+	if mapFlagGet(427) then
+		_0ac680()
+	end
+	if mapFlagGet(428) then
+		_0ac680()
+	end
+	if mapFlagGet(429) then
+		_0ac680()
+	end
+	mapFlagSet(419, false)
+	mapFlagSet(418, false)
+	mapFlagSet(417, false)
+	mapFlagSet(416, false)
+	if not mapFlagGet(293) or not mapFlagGet(294) then
+--_0ac667:
+		if not mapFlagGet(293) or mapFlagGet(294) then
+--_0ac672:
+			if mapFlagGet(293) or not mapFlagGet(294) then
+--_0ac67d:
+				mapFlagSet(416, true)
+			else
+				mapFlagSet(417, true)
+			end
+		else
+			mapFlagSet(418, true)
+		end
+	else
+		mapFlagSet(419, true)
+	end
+end
+_0ac680=||do
+	if not mapFlagGet(292) then
+--_0ac6a9:
+		mapFlagSet(292, true)
+	elseif not mapFlagGet(293) or mapFlagGet(294) then
+--_0ac691:
+		if mapFlagGet(293) or not mapFlagGet(294) then
+--_0ac69e:
+			if not (
+				mapFlagGet(293)
+				or mapFlagGet(294)
+			) then
+				mapFlagSet(294, true)
+			end
+		else
+			mapFlagSet(293, true)
+			mapFlagSet(294, false)
+		end
+	else
+		mapFlagSet(294, true)
+	end
+end
+
+map250_touch1=||do
+	if mapFlagGet(316) or mapFlagGet(496) then return end
+	objSetSolid(23, false)
+	objScript{objIndex=23, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 2)
+	end}
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=23, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	sleep(1/2)
+	objScript{objIndex=49, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objMove(objIndex, 1, 1)
+		objEnableAnimation(objIndex)
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=23, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+		sleep(3/15)
+		objSetDir(objIndex, 2)
+	end}
+	objSetSolid(23, true)
+	mapFlagSet(496, true)
+end
+map250_touch2=||do
+	if mapFlagGet(316) or mapFlagGet(497) then return end
+	objSetSolid(24, false)
+	objScript{objIndex=24, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 2)
+	end}
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=24, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1/2)
+	objScript{objIndex=49, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objMove(objIndex, 3, 1)
+		objEnableAnimation(objIndex)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=24, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+		sleep(3/15)
+		objSetDir(objIndex, 2)
+	end}
+	objSetSolid(24, true)
+	mapFlagSet(497, true)
+end
+map250_npc0=||do
+	dialog"The Espers that emerged from the gate are terrifying the Empire!"
+	if mapFlagGet(535) or not mapFlagGet(124) or mapFlagGet(316) then return end
+	_0c88bf()
+	mapFlagSet(535, true)
+end
+map250_npc1=||do
+	dialog"We've lost our will to fight."
+	if mapFlagGet(536) or not mapFlagGet(124) or mapFlagGet(316) then return end
+	_0c88bf()
+	mapFlagSet(536, true)
+end
+map250_npc2=||do
+	dialog"Kefka's been imprisoned for unspeakable war crimes.\nHe's on his last legs…"
+	if mapFlagGet(537) or not mapFlagGet(124) or mapFlagGet(316) then return end
+	_0c88bf()
+	mapFlagSet(537, true)
+end
+map250_npc3=||do
+	dialog"The war's over…"
+	if mapFlagGet(538) or not mapFlagGet(124) or mapFlagGet(316) then return end
+	_0c88bf()
+	mapFlagSet(538, true)
+end
+
+map250_npc9=||do
+	dialog"Kefka! Using poison…\nhow low can you get?!\nI've always hated you!"
+	if mapFlagGet(543) or not mapFlagGet(124) or mapFlagGet(316) then return end
+	_0c88bf()
+	mapFlagSet(543, true)
+end
+
+map250_npc14=||do
+	dialog"I oppose peace!"
+	if mapFlagGet(550) then return end
+	eventBattle{eventBattleOptionsIndex=27, background=63}
+	if not battleFlagGet(64) then
+		flashScreenColor(32)
+		if not mapFlagGet(559) then goto _0c87ed end
+	end
+--_0c87cf:
+	if not battleFlagGet(69) then
+		flashScreenColor(128)
+		if not mapFlagGet(559) then goto _0c87ed end
+	end
+--_0c87dc:
+	if not battleFlagGet(68) then
+		flashScreenColor(64)
+		if not mapFlagGet(559) then goto _0c87ed end
+	end
+--_0c87e9:
+	vars[0] += 5
+::_0c87ed::
+	fadeIn()
+	waitForFade()
+	dialog"Some people fight harder after they're cast down!"
+	_0c88bf()
+	mapFlagSet(550, true)
+end
+map250_npc15=||do
+	dialog"The Empire'll never die!"
+	if mapFlagGet(551) then return end
+	_0c88bf()
+	mapFlagSet(551, true)
+end
+map250_npc16=||do
+	dialog"You deserve a thrashing!"
+	if mapFlagGet(552) then return end
+	eventBattle{eventBattleOptionsIndex=27, background=63}
+	if not battleFlagGet(64) then
+		flashScreenColor(32)
+		if not mapFlagGet(559) then goto _0c8840 end
+	end
+--_0c8822:
+	if not battleFlagGet(69) then
+		flashScreenColor(128)
+		if not mapFlagGet(559) then goto _0c8840 end
+	end
+--_0c882f:
+	if not battleFlagGet(68) then
+		flashScreenColor(64)
+		if not mapFlagGet(559) then goto _0c8840 end
+	end
+--_0c883c:
+	vars[0] += 5
+::_0c8840::
+	fadeIn()
+	waitForFade()
+	dialog"You're strong…\nMaybe you really CAN defeat the Espers…"
+	_0c88bf()
+	mapFlagSet(552, true)
+end
+map250_npc17=||do
+	dialog"Espers…\nWho'd have dreamed they were that powerful…"
+	if mapFlagGet(553) then return end
+	_0c88bf()
+	mapFlagSet(553, true)
+end
+map250_npc18=||do
+	dialog"We'll never knuckle under…"
+	if mapFlagGet(554) then return end
+	_0c88bf()
+	mapFlagSet(554, true)
+end
+
+map250_touch8=||do
+	if not mapFlagGet(125) or mapFlagGet(568) then return end
+	setCharSwitchFlags(0xe1)
+	if mapFlagGet(427) then
+		mapFlagSet(1591, true)
+		charSetParty(11, 0)
+		objSetVisible(11, false)
+		deleteObj(11)
+		sortObjects()
+	end
+	createObj(20)
+	objScript{objIndex=20, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 23, 20)
+		objSetDir(objIndex, 0)
+	end}
+	objSetVisible(20, true)
+	sortObjects()
+	objSetSolid(20, false)
+	objScript{objIndex=20, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 7)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 19, false)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 19, false)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 19, false)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"A message from the Emperor…\nBecause you were able to talk to so many soldiers, you are to be rewarded as follows."
+	sleep(1/2)
+	dialog"Imperial troops have withdrawn from South Figaro."
+	_0ac7f1()
+	mapFlagSet(630, true)
+	vars[0] = vars[0] < 50 and 1 or 0
+	charSwitch{
+		{2, _0c926e},
+		{0, _0c9223},
+		{1, _0c9223},
+	}
+end
+_0c9223=||do
+	dialog"In addition, our troops have also pulled out of Doma."
+	mapFlagSet(1298, false)
+	mapFlagSet(631, true)
+	vars[0] = vars[0] < 67 and 1 or 0
+	charSwitch{
+		{2, _0c926e},
+		{0, _0c923b},
+		{1, _0c923b},
+	}
+end
+_0c923b=||do
+	dialog"We hereby give you the right to take any weapons you desire from the Imperial base to the east, near the sealed gate."
+	_0b2566()
+	mapFlagSet(632, true)
+	vars[0] = vars[0] < 77 and 1 or 0
+	charSwitch{
+		{2, _0c926e},
+		{0, _0c9254},
+		{1, _0c9254},
+	}
+end
+_0c9254=||do
+	dialog"And this is from the Emperor himself…\n[CLEAR]\n\n[TAB 5]Received “Tintinabar.”[END]"
+	giveItem(229)
+	vars[0] = vars[0] < 90 and 1 or 0
+	charSwitch{
+		{2, _0c926e},
+		{0, _0c9269},
+		{1, _0c9269},
+	}
+end
+_0c9269=||do
+	dialog"Your behavior at the banquet was impeccable. Please take this as well!\n[CLEAR]\n\n[TAB 5]Received “Charm Bangle.”[END]"
+	giveItem(223)
+	_0c926e()
+end
+_0c926e=||do
+	sleep(1/2)
+	dialog"Well…"
+	sleep(1/2)
+	objScript{objIndex=20, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 7)
+	end}
+	objSetVisible(20, false)
+	sortObjects()
+	objSetSolid(20, true)
+	vars[0] = 0
+	mapFlagSet(568, true)
+	setUserControl(true)
+end
+map250_npc19=||do
+	dialog"[EDGAR]: Albrook's a port to the south of the Empire.\nA Magitek Armor hauling ship plies the waters between……\n[CLEAR]\n……there and Crescent Island…\nWe'll penetrate the Imperial base. You deal with the Espers!"
+	deleteObj(4)
+	sortObjects()
+	objSetVisible(4, false)
+end
+map250_npc20=||do
+	dialog"[CYAN]: Never will I be able to forgive Kefka…"
+	deleteObj(2)
+	sortObjects()
+	objSetVisible(2, false)
+end
 
 return env

@@ -149,15 +149,13 @@ for _,mapIndex in ipairs{
 	5,		-- game-over map
 	19,		-- intro narshe
 	39,		-- intro north narshe
-	41,		-- intro narshe mines
-	-- todo add these maps to event-scripts:
+	41,		-- intro narshe mines & west narshe cave to south exit
 	42, 	-- intro tritoch
 	30,		-- arvis house
-	--[[
 	50,		-- narshe west caves from arvis house
 	51,		-- narshe caves defend-terra battle
 	250,	-- top of vector / terra's memory
-	41,		-- narshe leaving west caves
+	--[[
 	0,		-- world map
 	-- figaro castle etc
 	-- mt whatever
