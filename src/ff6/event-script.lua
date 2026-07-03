@@ -1398,7 +1398,7 @@ map20_touch9=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(mapFlagIndex.charSwitch_terra) then
 		objSetVisible(0, false)
-		deleteObject(0)
+		deleteObj(0)
 		sortObjects()
 	end
 
@@ -2480,7 +2480,7 @@ map20_touch12=map20_touch14:=||do
 		sleep(8/15)
 	end}
 	charSetParty(3, 0)
-	deleteObject(3)
+	deleteObj(3)
 	sortObjects()
 	mapFlagSet(mapFlagIndex.charAvailFlag_shadow, false)
 	PartyHideAllExceptLeaderAndGiveUserControl()
@@ -3526,14 +3526,14 @@ _0aad4c=||do
 	charSetParty(5, 0)
 	charSetParty(2, 0)
 	charSetParty(11, 0)
-	deleteObject(0)
-	deleteObject(14)
-	deleteObject(4)
-	deleteObject(1)
-	deleteObject(6)
-	deleteObject(5)
-	deleteObject(2)
-	deleteObject(11)
+	deleteObj(0)
+	deleteObj(14)
+	deleteObj(4)
+	deleteObj(1)
+	deleteObj(6)
+	deleteObj(5)
+	deleteObj(2)
+	deleteObj(11)
 	setMap{mapIndex=9, zUpper=true, dir=2, pos={0x08, 0x06}, noFadeIn=true}
 	if mapFlagGet(33) and mapFlagGet(30) and mapFlagGet(68) then
 --_0aadb9:
@@ -3568,7 +3568,7 @@ _0cb4da=||do
 	playSong(23)
 	mapFlagSet(460, true)
 	mapFlagSet(700, true)
-	deleteObject(13)
+	deleteObj(13)
 	createObj(0)
 	createObj(4)
 	createObj(14)
@@ -4844,7 +4844,7 @@ _0cb4da=||do
 	objSetVisible(6, false)
 	objSetVisible(11, false)
 	objSetVisible(14, false)
-	deleteObject(14)
+	deleteObj(14)
 	sortObjects()
 	setMap{mapIndex=22, dir=2, pos={0x14, 0x09}, noFadeIn=true}
 	createObj(0)
@@ -5341,8 +5341,8 @@ map42_touch0=||do
 	sortObjects()
 	charSetParty(14, 0)
 	charSetParty(15, 0)
-	deleteObject(14)
-	deleteObject(15)
+	deleteObj(14)
+	deleteObj(15)
 	sortObjects()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)

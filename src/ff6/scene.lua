@@ -21,9 +21,9 @@ local eventScript = require 'ff6.event-script'
 -- TODO get rid of scenes, just use the game script start function
 local scene = {}
 
-scene.startClient = |:, client_, loaded|do
-	assert(client_)
-	gameState.client = client_
+scene.startClient = |:, client, loaded|do
+	assert(client)
+	gameState.client = client
 
 	-- and here's where we hide characters while they are not being used
 	-- do things through the generated game script
@@ -33,71 +33,65 @@ scene.startClient = |:, client_, loaded|do
 	-- time to put them in a dummy loaded stage
 	gameState.dummyStage = loadStage(stageIndexForName!["generated dummy"])
 	gameState.dummyStage.onClientExitBorder = nil -- instead, there should be touch-triggers everywhere ...
-	gameState.currentStage = gameState!.dummyStage	-- for charSetParty on GameStart before setMap is called
 
-	gameState.client.stage = gameState.currentStage
-
-	-- also make dummy armies.  1-3 is typical 1-3, 4 is view-only?
-	for i=1,4 do
-		gameState.client.armies[i] = Army{
-			affiliation = 'good',
-			player = gameState.client.player,
-			-- don't set client tho, cuz that is atm tied to party-follow stuff, and don't do that? idk, it's a mess wip
-		}
-	end
-	gameState.client.army = gameState.client.armies[1]
-
-	gameState.view = BattleEnt{	-- BattleEnt just so it can go in an army, just so it can have a stage, just so client can have a stage ...
-		stage = gameState.dummyStage,
-		name = 'view',
-		standPos = vec3(0, 0, 0),
-		dirIndex = 0,
-		-- we do want the view with the client, just for setting and drawing the stage...
-		-- or should I have a separate army for the view, and another separate army for the non-party characters?
-		--army = client.armies[4],
-		army = Army{affiliation='good', player=Player()},
-		hidden = true,
-	}
 	-- even when the party is nonzero the view will move, so ...
-	gameState.client.view.tiltUpAngle = 10
-	gameState.client.view.distBase = 1
-	gameState.client.view.altBase = 8
-	-- TODO dist and alt, but they are now based on zoomParam...
-	gameState.client.view.manual = true
+	client.view.tiltUpAngle = 10
+	client.view.distBase = 1
+	client.view.altBase = 8
 
-	-- how to even handle view-as-ent ...
-	for i=0,15 do
-		gameState.charArmies[1+i] = Army{affiliation='good', player=Player()}
-		gameState.characters[1+i] = BattleEnt{
-			stage = gameState.dummyStage,
-			name = '??????',
-			standPos = vec3(0, 0, 0),
-			dirIndex = 0,
-			army = gameState.charArmies![1+i],
-			-- match init jobs by the anim names
-			job = select(2, table.findi(jobs, nil, |j| do
-assert.type(j.sprite, 'string')
-assert.type(anims![1+i].name, 'string')
-				return j.sprite == anims![1+i].name
-			end)),
-		}
-		-- should we start all characters invisible, or just the party characters?
-		gameState.characters[1+i].hidden = true
-	end
+	-- defaults:
+	if not loded then
 
-	if loaded then
-		-- should we run the loaded map thread?
-		-- yes but only if we entered the map using a 'run start script' flag, right?
+		gameState.currentStage = gameState!.dummyStage	-- for charSetParty on GameStart before setMap is called
+		client.stage = gameState.currentStage
 
-		local partyCharIndexSrc = table(gameState.partyCharIndexes):map(|t| table(t))
-		for j=0,3 do
-			for i=1,#partyCharIndexSrc[j] do
-				eventScriptEnv.party_moveCharTo(partyCharIndexSrc[j][i], j, i-1)
-			end
+		-- also make dummy armies.
+		-- 1-3 is typical 1-3
+		-- 4 is for characters (on dummy-stage only)
+		-- 5 is for the view entity (same stage as the lead stage)
+		for i=1,5 do
+			client.armies[i] = Army{
+				affiliation = 'good',
+				player = client.player,
+				-- don't set client tho, cuz that is atm tied to party-follow stuff, and don't do that? idk, it's a mess wip
+				hidden = true,
+			}
 		end
 
-		gameState.client.view.manual = false
-	else
+		gameState.currentPartyIndex = 1
+		client.army = client.armies[gameState.currentPartyIndex]
+		client.army.hidden = false
+
+		gameState.view = BattleEnt{	-- BattleEnt just so it can go in an army, just so it can have a stage, just so client can have a stage ...
+			stage = gameState.dummyStage,
+			name = 'view',
+			standPos = vec3(0, 0, 0),
+			dirIndex = 0,
+			army = client.armies[5],
+			hidden = true,
+		}
+		-- TODO dist and alt, but they are now based on zoomParam...
+		client.view.manual = true
+
+		-- how to even handle view-as-ent ...
+		for i=0,15 do
+			gameState.characters[1+i] = BattleEnt{
+				stage = gameState.dummyStage,
+				name = '??????',
+				standPos = vec3(0, 0, 0),
+				dirIndex = 0,
+				army = client.armies[4],
+				-- match init jobs by the anim names
+				job = select(2, table.findi(jobs, nil, |j| do
+	assert.type(j.sprite, 'string')
+	assert.type(anims![1+i].name, 'string')
+					return j.sprite == anims![1+i].name
+				end)),
+			}
+			-- should we start all characters invisible, or just the party characters?
+			gameState.characters[1+i].hidden = true
+		end
+
 		--[[
 		same with NPCs?
 		in fact when we switch maps should we copy across NPC flags?
@@ -116,6 +110,24 @@ assert.type(anims![1+i].name, 'string')
 			eventScriptEnv.scriptStartUserControl()
 			inScript = false
 		end)
+	else	-- if loaded
+		-- should we run the loaded map thread?
+		-- yes but only if we entered the map using a 'run start script' flag, right?
+
+		gameState.view = client.armies[5].ents[1]
+
+		-- [[ this should already be set up...
+		for partyIndex=1,4 do
+			for entIndex=1,#gameState.partyCharIndexes[partyIndex] do
+				local charIndex = gameState.partyCharIndexes[partyIndex][entIndex]
+				if charIndex < 16 then
+					gameState.characters[1+charIndex] = client.armies[partyIndex].ents[entIndex]
+				end
+			end
+		end
+		--]]
+
+		client.view.manual = false
 	end
 end
 

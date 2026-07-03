@@ -701,10 +701,10 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 
 		gameState.currentPartyIndex = o.gameState[1].currentPartyIndex
 
-		for j=0,3 do
-			local imax = j == 0 and 16 or 4
-			for i=1,imax do
-				gameState.partyCharIndexes[j][i] = o.gameState[1]['partyCharIndexes_'..j..'_'..i]
+		for partyIndex=1,4 do
+			local maxEntIndex = partyIndex == 4 and 16 or 4
+			for entIndex=1,maxEntIndex do
+				gameState.partyCharIndexes[partyIndex][entIndex] = o.gameState[1]['partyCharIndexes_'..partyIndex..'_'..entIndex]
 			end
 		end
 
@@ -952,13 +952,10 @@ trace('writing', addr-persistBlobAddr, name, i, item?.name)
 
 		pushbyte(gameState.currentPartyIndex, 'currentPartyIndex')
 
-		-- no-party characters:
-		for i=1,16 do
-			pushbyte(gameState.partyCharIndexes[0][i], 'partyCharIndexes_0_'..i)
-		end
-		for j=1,3 do
-			for i=1,4 do
-				pushbyte(gameState.partyCharIndexes[j][i], 'partyCharIndexes_'..j..'_'..i)
+		for partyIndex=1,4 do
+			local maxEntIndex = partyIndex == 4 and 16 or 4
+			for entIndex=1,maxEntIndex do
+				pushbyte(gameState.partyCharIndexes[partyIndex][entIndex], 'partyCharIndexes_'..partyIndex..'_'..entIndex)
 			end
 		end
 

@@ -1385,7 +1385,7 @@ map20_touch9=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(416) then
 		objSetVisible(0, false)
-		deleteObject(0)
+		deleteObj(0)
 		sortObjects()
 	end
 
@@ -2418,7 +2418,7 @@ map20_touch14=||do
 		sleep(8/15)
 	end}
 	charSetParty(3, 0)
-	deleteObject(3)
+	deleteObj(3)
 	sortObjects()
 	mapFlagSet(755, false)
 	PartyHideAllExceptLeaderAndGiveUserControl()
@@ -5797,7 +5797,7 @@ FinalBattleEnding=||do
 			changeSpritePalette{func=0, color=3, intensity=3}
 		end
 		objSetVisible(50, true)
-		deleteObject(16)
+		deleteObj(16)
 		objSetSolid(50, false)
 		for i=1,32-1 do
 			changeSpritePalette{func=1, color=3, intensity=3}
@@ -5854,7 +5854,7 @@ FinalBattleEnding=||do
 	disableFixedColorMath()
 	battle{eventBattleOptionsIndex=101, background=51}
 	PostBattle()
-	deleteObject(16)
+	deleteObj(16)
 	playSong(0)
 	changeMapPalette(14, 8)
 	changeMapPalette(15, 26)
@@ -6245,7 +6245,7 @@ FinalBattleEnding=||do
 		objSetVisible(0, false)
 		sleep(2/60)
 	end
-	deleteObject(0)
+	deleteObj(0)
 
 -- end block that is mapFlag295
 ::_0a1230::
@@ -6317,7 +6317,7 @@ FinalBattleEnding=||do
 		objSetPos(objIndex, 15, 1)
 	end}
 	playSound(28)
-	deleteObject(18)
+	deleteObj(18)
 	sortObjects()
 	objScript{objIndex=16+5, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
@@ -6337,7 +6337,7 @@ FinalBattleEnding=||do
 		objSetPos(objIndex, 12, 5)
 	end}
 	playSound(28)
-	deleteObject(19)
+	deleteObj(19)
 	sortObjects()
 	objScript{objIndex=16+5, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
@@ -6357,7 +6357,7 @@ FinalBattleEnding=||do
 		objSetPos(objIndex, 18, 6)
 	end}
 	playSound(28)
-	deleteObject(20)
+	deleteObj(20)
 	sortObjects()
 	objScript{objIndex=16+5, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
@@ -6771,7 +6771,7 @@ GameEnding=||do
 		objAction(objIndex, 24)
 	end}
 	dialog("[SETZER]: Wait! [17][CELES][18]", {hideBG=true,bottomOfScreen=true})
-	deleteObject(16)
+	deleteObj(16)
 	objScript{objIndex=4, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}
@@ -6857,10 +6857,10 @@ GameEnding=||do
 	shakeScreen(247)
 	sleep(8)
 	shakeScreen(248)
-	deleteObject(17)
-	deleteObject(18)
-	deleteObject(19)
-	deleteObject(20)
+	deleteObj(17)
+	deleteObj(18)
+	deleteObj(19)
+	deleteObj(20)
 	objScript{objIndex=9, cb=|objIndex|do
 		objAction(objIndex, 36)
 		sleep(1/4) -- TODO obj div 15, non-obj div 60
@@ -8370,7 +8370,7 @@ _0a1afa=||do
 		objAction(objIndex, 9)
 	end}
 	sleep(1/2)
-	deleteObject(16)
+	deleteObj(16)
 	sleep(3/4) -- TODO obj div 15, non-obj div 60
 	objScript{objIndex=6, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -8752,7 +8752,7 @@ _0a1afa=||do
 		objSetDir(objIndex, 0)
 	end}
 	sleep(1/2)
-	deleteObject(17)
+	deleteObj(17)
 	objScript{objIndex=16+2, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 18, 28)
 		objMove(objIndex, 0, 1)
@@ -9090,7 +9090,7 @@ _0a240e=||do
 	showPortraitForCharacter(8)
 	mapFlagSet(454, true)
 	setMap{mapIndex=182, zLevel=1, dir=0, pos={0x26, 0x1b}, vehicle=0, manualFadeIn=true}
-	deleteObject(21)
+	deleteObj(21)
 	objScript{objIndex=16+0, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		goto PC-1
@@ -9328,7 +9328,7 @@ _0a2446=||do
 	showPortraitForCharacter(3)
 	mapFlagSet(454, true)
 	setMap{mapIndex=182, zLevel=1, dir=0, pos={0x26, 0x1b}, vehicle=0, manualFadeIn=true}
-	deleteObject(21)
+	deleteObj(21)
 	objScript{objIndex=16+0, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		goto PC-1
@@ -9498,7 +9498,7 @@ _0a2446=||do
 	showPortraitForCharacter(7)
 	mapFlagSet(454, true)
 	setMap{mapIndex=182, zLevel=1, dir=0, pos={0x26, 0x1b}, vehicle=0, manualFadeIn=true}
-	deleteObject(21)
+	deleteObj(21)
 	objScript{objIndex=16+0, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		goto PC-1
@@ -10048,7 +10048,7 @@ _0a2446=||do
 	objSetSolid(51, false)
 	objSetSolid(52, false)
 	objSetSolid(50, false)
-	deleteObject(16)
+	deleteObj(16)
 	objScript{objIndex=16+2, cb=|objIndex|do
 		objSetPos(objIndex, 52, 60)
 		objSetSpeed(objIndex, 3)
@@ -10496,7 +10496,7 @@ _0a2446=||do
 	setMap{mapIndex=183, zLevel=1, dir=0, pos={0x34, 0x2d}, vehicle=0, manualFadeIn=true}
 	setMapLayer{layer=1, x=50, y=51, w=1, h=2, data={4, 20}, refresh=true}
 	objSetVisible(0, false)
-	deleteObject(16)
+	deleteObj(16)
 	createObj(25)
 	objSetVisible(49+9, true) -- TODO another correction mistake
 	objScript{objIndex=16+7, cb=|objIndex|do
@@ -11282,7 +11282,7 @@ _0a2446=||do
 	objSetSolid(49+18, false) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetSolid(49+19, false) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetSolid(49+20, false) -- TODO another correction mistake, this might be 16+ instead of 49+
-	deleteObject(19)
+	deleteObj(19)
 	createObj(23)
 	createObj(24)
 	objSetVisible(49+7, true) -- TODO another correction mistake
@@ -11625,11 +11625,11 @@ _0a2446=||do
 	scrollBackgroundLayer{layer=1, 1sCompliment=true, hscroll=0, vscroll=-16}
 	scrollBackgroundLayer{layer=2, 1sCompliment=true, hscroll=0, vscroll=-6}
 	sleep(1/2)
-	deleteObject(16)
-	deleteObject(17)
-	deleteObject(18)
-	deleteObject(19)
-	deleteObject(20)
+	deleteObj(16)
+	deleteObj(17)
+	deleteObj(18)
+	deleteObj(19)
+	deleteObj(20)
 	scrollBackgroundLayer{layer=1, 1sCompliment=true, hscroll=0, vscroll=0}
 	scrollBackgroundLayer{layer=2, 1sCompliment=true, hscroll=1, vscroll=-4}
 	sleep(1/4) -- TODO obj div 15, non-obj div 60
@@ -13138,7 +13138,7 @@ map299_touch2:
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1)
-	deleteObject(16)
+	deleteObj(16)
 	for i=1,2-1 do _0ac7fe() end
 	sleep(1/4) -- TODO obj div 15, non-obj div 60
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -13240,8 +13240,8 @@ map299_touch1=||do
 	sleep(1/4) -- TODO obj div 15, non-obj div 60
 	dialog("[SETZER]: You can't be serious!\nWhat are you trying to prove?!", {hideBG=true,bottomOfScreen=true})
 	for i=1,8-1 do _0a434e() end
-	deleteObject(16)
-	deleteObject(17)
+	deleteObj(16)
+	deleteObj(17)
 	for i=1,24-1 do _0a434e() end
 	mapFlagSet(497, true)
 end
@@ -13310,8 +13310,8 @@ map301_touch0:
 		objSetVisible(objIndex, false)
 	end}
 	for i=1,8-1 do _0a434e() end
-	deleteObject(18)
-	deleteObject(19)
+	deleteObj(18)
+	deleteObj(19)
 	for i=1,24-1 do _0a434e() end
 	mapFlagSet(499, true)
 end
@@ -14495,20 +14495,20 @@ _0a48d6=||do
 	charSetParty(11, 0)
 	charSetParty(12, 0)
 	charSetParty(13, 0)
-	deleteObject(6)
-	deleteObject(1)
-	deleteObject(2)
-	deleteObject(3)
-	deleteObject(4)
-	deleteObject(5)
-	deleteObject(6)
-	deleteObject(7)
-	deleteObject(8)
-	deleteObject(9)
-	deleteObject(10)
-	deleteObject(11)
-	deleteObject(12)
-	deleteObject(13)
+	deleteObj(6)
+	deleteObj(1)
+	deleteObj(2)
+	deleteObj(3)
+	deleteObj(4)
+	deleteObj(5)
+	deleteObj(6)
+	deleteObj(7)
+	deleteObj(8)
+	deleteObj(9)
+	deleteObj(10)
+	deleteObj(11)
+	deleteObj(12)
+	deleteObj(13)
 	fadeIn()
 	screenLocked = false
 	dialog("[SETZER]: Hang on!", {bottomOfScreen=true})
@@ -14519,14 +14519,14 @@ _0a48d6=||do
 	objSetVisible(51, true)
 	objSetVisible(49+10, true) -- TODO another correction mistake
 	objSetVisible(49+6, true) -- TODO another correction mistake
-	deleteObject(17)
-	deleteObject(21)
-	deleteObject(25)
+	deleteObj(17)
+	deleteObj(21)
+	deleteObj(25)
 
 	if mapFlagGet(893) then
 		createObj(20)
 		objSetVisible(49+4, true) -- TODO another correction mistake
-		deleteObject(19)
+		deleteObj(19)
 		objScript{objIndex=16+4, cb=|objIndex|do
 			objAction(objIndex, 9)
 		end}
@@ -14644,7 +14644,7 @@ _0a48d6=||do
 	_0ad033()
 
 	if mapFlagGet(893) then
-		deleteObject(20)
+		deleteObj(20)
 	end
 
 	objScript{objIndex=16+11, block=true, cb=|objIndex|do
@@ -14697,7 +14697,7 @@ _0a48d6=||do
 	createObj(6)
 	charSetParty(6, 1)
 	-- TODO bug in codegen, when char was terra this said 'remove char from party'...
-	deleteObject(0)
+	deleteObj(0)
 	setMap{mapIndex=1, dir=0, pos={0x4a, 0x16}, vehicle=1}
 	objSetVisible(objIndex, false)
 	miniMapVisible = true
@@ -15311,7 +15311,7 @@ map398_npc5=||do
 	end}
 	playSound(141)
 	giveEsper(63)
-	deleteObject(21)
+	deleteObj(21)
 	dialog"\n   Received the Magicite\n            \"Palidor\"!"
 	mapFlagSet(923, false)
 end
@@ -15519,25 +15519,25 @@ _0a5713=||do
 end
 
 map398_npc1=||do
-	deleteObject(17)
+	deleteObj(17)
 	mapFlagSet(873, false)
 	mapFlagSet(466, true)
 end
 
 map398_npc2=||do
-	deleteObject(18)
+	deleteObj(18)
 	mapFlagSet(874, false)
 	mapFlagSet(467, true)
 end
 
 map398_npc3=||do
-	deleteObject(19)
+	deleteObj(19)
 	mapFlagSet(875, false)
 	mapFlagSet(468, true)
 end
 
 map398_npc4=||do
-	deleteObject(20)
+	deleteObj(20)
 	mapFlagSet(876, false)
 	mapFlagSet(469, true)
 end
@@ -16219,10 +16219,10 @@ FloatingIslandCinematic=||do
 	fadeOut()
 	waitForFade()
 	objSetVisible(0, false)
-	deleteObject(6)
-	deleteObject(7)
-	deleteObject(8)
-	deleteObject(9)
+	deleteObj(6)
+	deleteObj(7)
+	deleteObj(8)
+	deleteObj(9)
 	spcInterrupt(10498178)
 	setMap{mapIndex=0, dir=0, pos={0xb4, 0xd8}, vehicle=1}
 	objSetVisible(objIndex, false)
@@ -16457,8 +16457,8 @@ FloatingIslandCinematic=||do
 	for i=1,2-1 do _0ac7fe() end
 	fadeOut(8)
 	waitForFade()
-	deleteObject(6)
-	deleteObject(9)
+	deleteObj(6)
+	deleteObj(9)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	mapFlagSet(582, true)
@@ -17713,7 +17713,7 @@ map58_npc0=||do
 		objAction(objIndex, 35)
 	end}
 	charSetParty(1, 0)
-	deleteObject(1)
+	deleteObj(1)
 	sortObjects()
 	objRemoveStatus(0, 0x4008)
 	objIncHP(0, math.huge)
@@ -18261,16 +18261,16 @@ map64_npc10=||do
 	dialog"[EDGAR]: What're ya waiting for, [CELES]?"
 	dialog"Give me a hand!!"
 	dialog"[CELES]: [EDGAR]!\nIt IS you!"
-	deleteObject(16)
-	deleteObject(17)
-	deleteObject(18)
-	deleteObject(19)
-	deleteObject(20)
-	deleteObject(21)
-	deleteObject(22)
-	deleteObject(23)
-	deleteObject(24)
-	deleteObject(25)
+	deleteObj(16)
+	deleteObj(17)
+	deleteObj(18)
+	deleteObj(19)
+	deleteObj(20)
+	deleteObj(21)
+	deleteObj(22)
+	deleteObj(23)
+	deleteObj(24)
+	deleteObj(25)
 	createObj(4)
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 23, 8)
@@ -18476,7 +18476,7 @@ map64_npc10=||do
 	mapFlagSet(897, true)
 	mapFlagSet(198, true)
 	mapFlagSet(460, true)
-	deleteObject(26)
+	deleteObj(26)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 end
 
@@ -18702,7 +18702,7 @@ end
 	objSetVisible(0, false)
 	partySetChars(4)
 	-- TODO bug in codegen, when char was terra this said 'remove char from party'...
-	deleteObject(0)
+	deleteObj(0)
 	screenLocked = true
 	objSetVisible(4, true)
 	objScript{objIndex=4, block=true, cb=|objIndex|do
@@ -19080,7 +19080,7 @@ map55_npc11=||do
 	end}
 	_0acfbd()
 	charSetParty(4, 0)
-	deleteObject(4)
+	deleteObj(4)
 	sortObjects()
 	sortObjects()
 	screenLocked = false
@@ -19201,7 +19201,7 @@ map59_npc3=||do
 	createObj(4)
 	charSetParty(4, 1)
 	-- TODO bug in codegen, when char was terra this said 'remove char from party'...
-	deleteObject(0)
+	deleteObj(0)
 	mapFlagSet(460, true)
 	partySetChars(4)
 	sleep(10)
@@ -22378,7 +22378,7 @@ map9_npc0=||do
 	charSetParty(1, 1)
 	charSetParty(13, 0)
 	createObj(1)
-	deleteObject(13)
+	deleteObj(13)
 	objRemoveStatus(1, 0x4008)
 	objIncHP(1, math.huge)
 	objIncMP(1, math.huge)
@@ -23197,7 +23197,7 @@ end
 		objMove(objIndex, 0, 3)
 		objSetVisible(objIndex, false)
 	end}
-	deleteObject(5)
+	deleteObj(5)
 	sortObjects()
 	objSetSolid(50, false)
 	objSetSolid(51, false)
@@ -24601,7 +24601,7 @@ map209_npc2=||do
 	setMap{mapIndex=209, zLevel=1, dir=0, pos={0x76, 0x18}, vehicle=0, manualFadeIn=true}
 	mapFlagSet(460, false)
 	screenLocked = false
-	deleteObject(9)
+	deleteObj(9)
 	objSetVisible(49, true)
 	objSetVisible(50, true)
 	objSetVisible(51, true)
@@ -24692,7 +24692,7 @@ map221_npc16=||do
 	objScript{objIndex=16+17, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 59, 44)
 	end}
-	deleteObject(32)
+	deleteObj(32)
 	screenLocked = true
 	objScript{objIndex=16+17, cb=|objIndex|do
 		objMoveDiag(objIndex, 3)
@@ -24799,7 +24799,7 @@ end
 
 ::_0a95be::
 	dialog"Rust dissolved."
-	deleteObject(30)
+	deleteObj(30)
 	mapFlagSet(854, false)
 	return
 
@@ -27328,7 +27328,7 @@ end
 	charSetParty(11, 1)
 
 ::_0aa5fb::
-	deleteObject(14)
+	deleteObj(14)
 	setMap{mapIndex=226, zLevel=1, dir=3, pos={0x52, 0x11}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	sleep(16)
 	playSong(5)
@@ -27554,7 +27554,7 @@ BlackjackBook=||do
 	screenLocked = false
 	mapFlagSet(367, true)
 	mapFlagSet(1116, false)
-	deleteObject(17)
+	deleteObj(17)
 	mapFlagSet(460, false)
 	mapFlagSet(442, false)
 	mapFlagSet(450, false)
@@ -28169,7 +28169,7 @@ map226_npc11=||do
 	end}
 	charSetParty(3, 0)
 	objSetVisible(3, false)
-	deleteObject(3)
+	deleteObj(3)
 	sortObjects()
 	mapFlagSet(755, false)
 	sleep(1)
@@ -28529,14 +28529,14 @@ end
 	charSetParty(5, 0)
 	charSetParty(2, 0)
 	charSetParty(11, 0)
-	deleteObject(0)
-	deleteObject(14)
-	deleteObject(4)
-	deleteObject(1)
-	deleteObject(6)
-	deleteObject(5)
-	deleteObject(2)
-	deleteObject(11)
+	deleteObj(0)
+	deleteObj(14)
+	deleteObj(4)
+	deleteObj(1)
+	deleteObj(6)
+	deleteObj(5)
+	deleteObj(2)
+	deleteObj(11)
 	setMap{mapIndex=9, zLevel=1, dir=2, pos={0x08, 0x06}, vehicle=0, manualFadeIn=true}
 	if mapFlagGet(33) and mapFlagGet(30) and mapFlagGet(68) then goto _0aadb9 end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -29117,7 +29117,7 @@ map237_npc2=||do
 	waitForFade()
 	mapFlagSet(460, true)
 	objUnequipAll(6)
-	deleteObject(6)
+	deleteObj(6)
 	charSetParty(6, 7)
 	setMap{mapIndex=234, zLevel=1, dir=0, pos={0x10, 0x1c}, vehicle=0, manualFadeIn=true}
 	playSong(65)
@@ -29538,7 +29538,7 @@ end
 ::_0ab383::
 	if not mapFlagGet(419) then goto _0ab392 end
 	charSetParty(3, 0)
-	deleteObject(3)
+	deleteObj(3)
 	mapFlagSet(755, false)
 	mapFlagSet(281, true)
 
@@ -29639,7 +29639,7 @@ end
 	objWaitFor(1)
 	sleep(1)
 	objUnequipAll(6)
-	deleteObject(6)
+	deleteObj(6)
 	objSetVisible(6, false)
 	charSetParty(6, 7)
 	_0acfe6()
@@ -32241,13 +32241,13 @@ end
 	charSetParty(5, 0)
 	charSetParty(11, 0)
 	charSetParty(9, 0)
-	deleteObject(1)
+	deleteObj(1)
 	createObj(14)
-	deleteObject(2)
-	deleteObject(4)
-	deleteObject(5)
-	deleteObject(11)
-	deleteObject(9)
+	deleteObj(2)
+	deleteObj(4)
+	deleteObj(5)
+	deleteObj(11)
+	deleteObj(9)
 	setMap{mapIndex=217, zLevel=1, dir=2, pos={0x20, 0x0c}, vehicle=0, enableEapEvent=true}
 	shakeScreen(253)
 	screenLocked = true
@@ -32641,59 +32641,59 @@ end
 
 ::_0ac97c::
 	if not mapFlagGet(752) then goto _0ac984 end
-	deleteObject(0)
+	deleteObj(0)
 
 ::_0ac984::
 	if not mapFlagGet(753) then goto _0ac98c end
-	deleteObject(1)
+	deleteObj(1)
 
 ::_0ac98c::
 	if not mapFlagGet(754) then goto _0ac994 end
-	deleteObject(2)
+	deleteObj(2)
 
 ::_0ac994::
 	if not mapFlagGet(755) then goto _0ac99c end
-	deleteObject(3)
+	deleteObj(3)
 
 ::_0ac99c::
 	if not mapFlagGet(756) then goto _0ac9a4 end
-	deleteObject(4)
+	deleteObj(4)
 
 ::_0ac9a4::
 	if not mapFlagGet(757) then goto _0ac9ac end
-	deleteObject(5)
+	deleteObj(5)
 
 ::_0ac9ac::
 	if not mapFlagGet(758) then goto _0ac9b4 end
-	deleteObject(6)
+	deleteObj(6)
 
 ::_0ac9b4::
 	if not mapFlagGet(759) then goto _0ac9bc end
-	deleteObject(7)
+	deleteObj(7)
 
 ::_0ac9bc::
 	if not mapFlagGet(760) then goto _0ac9c4 end
-	deleteObject(8)
+	deleteObj(8)
 
 ::_0ac9c4::
 	if not mapFlagGet(761) then goto _0ac9cc end
-	deleteObject(9)
+	deleteObj(9)
 
 ::_0ac9cc::
 	if not mapFlagGet(762) then goto _0ac9d4 end
-	deleteObject(10)
+	deleteObj(10)
 
 ::_0ac9d4::
 	if not mapFlagGet(763) then goto _0ac9dc end
-	deleteObject(11)
+	deleteObj(11)
 
 ::_0ac9dc::
 	if not mapFlagGet(764) then goto _0ac9e4 end
-	deleteObject(12)
+	deleteObj(12)
 
 ::_0ac9e4::
 	if not mapFlagGet(765) then goto _0ac9ec end
-	deleteObject(13)
+	deleteObj(13)
 
 ::_0ac9ec::
 	return
@@ -32924,22 +32924,22 @@ _0acb9f=||do
 end
 
 ::_0acbaf::
-	deleteObject(0)
-	deleteObject(1)
-	deleteObject(2)
-	deleteObject(3)
-	deleteObject(4)
-	deleteObject(5)
-	deleteObject(6)
-	deleteObject(7)
-	deleteObject(8)
-	deleteObject(9)
-	deleteObject(10)
-	deleteObject(11)
-	deleteObject(12)
-	deleteObject(13)
-	deleteObject(14)
-	deleteObject(15)
+	deleteObj(0)
+	deleteObj(1)
+	deleteObj(2)
+	deleteObj(3)
+	deleteObj(4)
+	deleteObj(5)
+	deleteObj(6)
+	deleteObj(7)
+	deleteObj(8)
+	deleteObj(9)
+	deleteObj(10)
+	deleteObj(11)
+	deleteObj(12)
+	deleteObj(13)
+	deleteObj(14)
+	deleteObj(15)
 	setCharSwitchFlags(0xe1)
 	if not mapFlagGet(416) then goto _0acbdf end
 	createObj(0)
@@ -33031,59 +33031,59 @@ end
 ::_0acca4::
 	setCharSwitchFlags(0xe3)
 	if mapFlagGet(416) then goto _0accad end
-	deleteObject(0)
+	deleteObj(0)
 
 ::_0accad::
 	if mapFlagGet(417) then goto _0accb5 end
-	deleteObject(1)
+	deleteObj(1)
 
 ::_0accb5::
 	if mapFlagGet(418) then goto _0accbd end
-	deleteObject(2)
+	deleteObj(2)
 
 ::_0accbd::
 	if mapFlagGet(419) then goto _0accc5 end
-	deleteObject(3)
+	deleteObj(3)
 
 ::_0accc5::
 	if mapFlagGet(420) then goto _0acccd end
-	deleteObject(4)
+	deleteObj(4)
 
 ::_0acccd::
 	if mapFlagGet(421) then goto _0accd5 end
-	deleteObject(5)
+	deleteObj(5)
 
 ::_0accd5::
 	if mapFlagGet(422) then goto _0accdd end
-	deleteObject(6)
+	deleteObj(6)
 
 ::_0accdd::
 	if mapFlagGet(423) then goto _0acce5 end
-	deleteObject(7)
+	deleteObj(7)
 
 ::_0acce5::
 	if mapFlagGet(424) then goto _0acced end
-	deleteObject(8)
+	deleteObj(8)
 
 ::_0acced::
 	if mapFlagGet(425) then goto _0accf5 end
-	deleteObject(9)
+	deleteObj(9)
 
 ::_0accf5::
 	if mapFlagGet(427) then goto _0accfd end
-	deleteObject(11)
+	deleteObj(11)
 
 ::_0accfd::
 	if mapFlagGet(428) then goto _0acd05 end
-	deleteObject(12)
+	deleteObj(12)
 
 ::_0acd05::
 	if mapFlagGet(429) then goto _0acd0d end
-	deleteObject(13)
+	deleteObj(13)
 
 ::_0acd0d::
 	if mapFlagGet(426) then goto _0acd15 end
-	deleteObject(10)
+	deleteObj(10)
 
 ::_0acd15::
 	sortObjects()
@@ -33163,7 +33163,7 @@ inn__dream_1=||do
 		objEnableAnimation(objIndex)
 	end}
 	for i=1,3-1 do _0acdd4() end
-	deleteObject(17)
+	deleteObj(17)
 	playSound(174)
 	sleep(15)
 	objScript{objIndex=16+0, cb=|objIndex|do
@@ -33184,7 +33184,7 @@ inn__dream_1=||do
 	end}
 	for i=1,4-1 do _0acdd4() end
 	fadeOut(8)
-	deleteObject(16)
+	deleteObj(16)
 	for i=1,2-1 do _0acdd4() end
 	mapFlagSet(36, true)
 end
@@ -34180,7 +34180,7 @@ map394_npc11=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
 	end}
-	deleteObject(27)
+	deleteObj(27)
 	charSetParty(3, 1)
 	createObj(3)
 	mapFlagSet(755, true)
@@ -34230,7 +34230,7 @@ _0ad9fc=||do
 		objMove(objIndex, 1, 3)
 		objSetVisible(objIndex, false)
 	end}
-	deleteObject(3)
+	deleteObj(3)
 	sortObjects()
 	mapFlagSet(755, false)
 	_0acfe6()
@@ -34240,7 +34240,7 @@ map394_npc0=||do
 	battle{eventBattleOptionsIndex=80, background=63}
 	PostBattle()
 	objSetVisible(49, false)
-	deleteObject(16)
+	deleteObj(16)
 	sortObjects()
 	mapFlagSet(863, false)
 	fadeIn()
@@ -35027,7 +35027,7 @@ map394_touch19=||do
 		objMove(objIndex, 2, 4)
 		objSetVisible(objIndex, false)
 	end}
-	deleteObject(28)
+	deleteObj(28)
 	sortObjects()
 	objScript{objIndex=16+1, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -37547,7 +37547,7 @@ end
 
 _0af493=||do
 	mapFlagSet(1110, false)
-	deleteObject(16)
+	deleteObj(16)
 	sortObjects()
 	objSetVisible(49, false)
 	setCharSwitchFlags(0xde)
@@ -38117,11 +38117,11 @@ end
 	sleep(5)
 	partySetChars(0)
 	charSetParty(4, 0)
-	deleteObject(4)
+	deleteObj(4)
 	charSetParty(5, 0)
-	deleteObject(5)
+	deleteObj(5)
 	charSetParty(1, 0)
-	deleteObject(1)
+	deleteObj(1)
 	objSetVisible(4, false)
 	objSetVisible(5, false)
 	objSetVisible(1, false)
@@ -39244,7 +39244,7 @@ end
 	createObj(5)
 	charSetParty(5, 1)
 	charSetParty(1, 0)
-	deleteObject(1)
+	deleteObj(1)
 	objSetVisible(1, false)
 	sortObjects()
 	fadeOutSong{speed=128}
@@ -40122,7 +40122,7 @@ map114_touch2:
 		objMove(objIndex, 2, 2)
 		changeLayerPriority(0)
 	end}
-	deleteObject(16)
+	deleteObj(16)
 	sortObjects()
 	objSetVisible(49, false)
 	_0b050f()
@@ -40156,7 +40156,7 @@ map114_touch3:
 		objMove(objIndex, 2, 3)
 		changeLayerPriority(0)
 	end}
-	deleteObject(17)
+	deleteObj(17)
 	sortObjects()
 	objSetVisible(50, false)
 	_0b050f()
@@ -40233,7 +40233,7 @@ map113_npc1=||do
 		objEnableAnimation(objIndex)
 	end}
 	_0b050f()
-	deleteObject(17)
+	deleteObj(17)
 	sortObjects()
 	objSetVisible(50, false)
 	objSetVisible(49, true)
@@ -40248,7 +40248,7 @@ map113_npc1=||do
 	dialog"Head toward Narshe, but protect Banon at all costs."
 	dialog"If Banon is put out of commission, your journey's over."
 	setMap{mapIndex=113, dir=1, pos={0x1f, 0x38}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
-	deleteObject(17)
+	deleteObj(17)
 	sortObjects()
 	objSetVisible(50, false)
 	objSetVisible(49, true)
@@ -40732,13 +40732,13 @@ end
 	dialog"What? WHAT IS IT?"
 	battle{eventBattleOptionsIndex=103, background=13}
 	PostBattle()
-	deleteObject(16)
+	deleteObj(16)
 	objSetVisible(49, false)
 	objSetVehicle(5, 0)
 	objSetVisible(5, false)
 	updateParty()
 	charSetParty(5, 0)
-	deleteObject(5)
+	deleteObj(5)
 	sortObjects()
 	objSetVisible(49, true)
 	createObj(5)
@@ -40781,7 +40781,7 @@ end
 	end}
 	fadeOut()
 	waitForFade()
-	deleteObject(5)
+	deleteObj(5)
 	sortObjects()
 	objSetVehicle(0, 0)
 	objSetVehicle(4, 0)
@@ -40816,7 +40816,7 @@ map9_npc4=||do
 	createObj(0)
 	-- TODO bug in codegen, when char was terra this said 'remove char from party'...
 	charSetParty(13, 0)
-	deleteObject(13)
+	deleteObj(13)
 	createObj(14)
 	charSetParty(14, 1)
 	createObj(4)
@@ -40919,7 +40919,7 @@ map9_npc1=||do
 	screenLocked = true
 	objSetVisible(13, false)
 	charSetParty(13, 0)
-	deleteObject(13)
+	deleteObj(13)
 	sortObjects()
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
@@ -41033,7 +41033,7 @@ end
 	return
 
 ::_0b0b07::
-	deleteObject(3)
+	deleteObj(3)
 	sortObjects()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	updateParty()
@@ -41163,7 +41163,7 @@ end
 	createObj(5)
 	charSetParty(5, 1)
 	charSetParty(2, 0)
-	deleteObject(2)
+	deleteObj(2)
 	sortObjects()
 	updateParty()
 	waitForFade()
@@ -41371,7 +41371,7 @@ end
 		objMove(objIndex, 2, 8)
 	end}
 	mapFlagSet(1028, false)
-	deleteObject(20)
+	deleteObj(20)
 	objSetVisible(49+4, false) -- TODO another correction mistake
 	objScript{objIndex=16+1, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 2)
@@ -41419,7 +41419,7 @@ end
 		sleep(9/4) -- TODO obj div 15, non-obj div 60
 	end}
 	mapFlagSet(1036, false)
-	deleteObject(28)
+	deleteObj(28)
 	objSetVisible(49+12, false) -- TODO another correction mistake
 	objScript{objIndex=16+1, cb=|objIndex|do
 		objMove(objIndex, 2, 7)
@@ -41429,9 +41429,9 @@ end
 		objMove(objIndex, 2, 6)
 	end}
 	mapFlagSet(1026, false)
-	deleteObject(18)
+	deleteObj(18)
 	mapFlagSet(1025, false)
-	deleteObject(17)
+	deleteObj(17)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -41525,10 +41525,10 @@ _0b0dcc=||do
 		objSetDir(objIndex, 2)
 	end}
 	mapFlagSet(1034, false)
-	deleteObject(26)
+	deleteObj(26)
 	objSetVisible(49+10, false) -- TODO another correction mistake
 	mapFlagSet(1262, false)
-	deleteObject(29)
+	deleteObj(29)
 	objSetVisible(49+13, false) -- TODO another correction mistake
 end
 
@@ -41637,7 +41637,7 @@ _0b0e2d=||do
 		objMove(objIndex, 1, 5)
 	end}
 	mapFlagSet(1035, false)
-	deleteObject(27)
+	deleteObj(27)
 	sortObjects()
 	objSetVisible(49+11, false) -- TODO another correction mistake
 	objSetVisible(49, true)
@@ -41650,7 +41650,7 @@ _0b0e2d=||do
 	updateParty()
 	PartySetSolid()
 	mapFlagSet(1262, false)
-	deleteObject(29)
+	deleteObj(29)
 	objSetVisible(49+13, false) -- TODO another correction mistake
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -41791,7 +41791,7 @@ map117_npc12=||do
 		objSetDir(objIndex, 2)
 	end}
 	mapFlagSet(1033, false)
-	deleteObject(25)
+	deleteObj(25)
 	objSetVisible(49+9, false) -- TODO another correction mistake
 	mapFlagSet(1032, true)
 	createObj(24)
@@ -41886,8 +41886,8 @@ map117_npc12=||do
 	end}
 	mapFlagSet(1027, false)
 	mapFlagSet(1032, false)
-	deleteObject(19)
-	deleteObject(24)
+	deleteObj(19)
+	deleteObj(24)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 11)
@@ -41971,7 +41971,7 @@ map117_touch4:
 		objSetVisible(objIndex, false)
 	end}
 	mapFlagSet(1027, false)
-	deleteObject(19)
+	deleteObj(19)
 	objScript{objIndex=16+5, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
@@ -42037,7 +42037,7 @@ map117_touch4:
 	screenLocked = false
 	dialog"That's inhuman!"
 	mapFlagSet(1030, false)
-	deleteObject(22)
+	deleteObj(22)
 	objSetVisible(49+6, false) -- TODO another correction mistake
 	mapFlagSet(44, true)
 	map117_npc5()
@@ -42136,7 +42136,7 @@ end
 	objIncMP(15, math.huge)
 	_0b0e1c()
 	battle{eventBattleOptionsIndex=56, background=14}
-	deleteObject(15)
+	deleteObj(15)
 	PostBattle()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
@@ -42393,7 +42393,7 @@ map124_touch0:
 
 ::_0b1337::
 	charSetParty(2, 0)
-	deleteObject(2)
+	deleteObj(2)
 	createObj(5)
 	sortObjects()
 	charSetParty(5, 1)
@@ -42659,11 +42659,11 @@ map119_npc2:
 	PostBattle()
 	updateParty()
 	mapFlagSet(1068, false)
-	deleteObject(19)
+	deleteObj(19)
 	sortObjects()
 	objSetVisible(52, false)
 	mapFlagSet(1069, false)
-	deleteObject(20)
+	deleteObj(20)
 	sortObjects()
 	objSetVisible(49+4, false) -- TODO another correction mistake
 	fadeIn()
@@ -42766,11 +42766,11 @@ end
 	PostBattle()
 	updateParty()
 	mapFlagSet(1070, false)
-	deleteObject(21)
+	deleteObj(21)
 	sortObjects()
 	objSetVisible(49+5, false) -- TODO another correction mistake
 	mapFlagSet(1071, false)
-	deleteObject(22)
+	deleteObj(22)
 	sortObjects()
 	objSetVisible(49+6, false) -- TODO another correction mistake
 	fadeIn()
@@ -42884,15 +42884,15 @@ end
 	updateParty()
 	mapFlagSet(700, false)
 	mapFlagSet(1072, false)
-	deleteObject(23)
+	deleteObj(23)
 	sortObjects()
 	objSetVisible(49+5, false) -- TODO another correction mistake
 	mapFlagSet(1073, false)
-	deleteObject(24)
+	deleteObj(24)
 	sortObjects()
 	objSetVisible(49+8, false) -- TODO another correction mistake
 	mapFlagSet(1067, false)
-	deleteObject(18)
+	deleteObj(18)
 	sortObjects()
 	objSetVisible(51, false)
 	fadeIn()
@@ -43113,7 +43113,7 @@ _0b16f8=||do
 		objMove(objIndex, 1, 2)
 	end}
 	mapFlagSet(1065, false)
-	deleteObject(16)
+	deleteObj(16)
 	objSetVisible(49, false)
 	objSetSolid(2, true)
 	objSetVehicle(2, 2, true)
@@ -43155,7 +43155,7 @@ _0b16f8=||do
 		objMove(objIndex, 1, 2)
 	end}
 	mapFlagSet(1066, false)
-	deleteObject(17)
+	deleteObj(17)
 	objSetVisible(50, false)
 	objSetSolid(5, true)
 	objSetVehicle(5, 2, true)
@@ -43228,7 +43228,7 @@ _0b16f8=||do
 		playSound(120)
 	end
 	mapFlagSet(1077, false)
-	deleteObject(27)
+	deleteObj(27)
 	objSetVisible(49+11, false) -- TODO another correction mistake
 	objScript{objIndex=16+9, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -43307,10 +43307,10 @@ _0b16f8=||do
 
 ::_0b1886::
 	mapFlagSet(1074, false)
-	deleteObject(25)
+	deleteObj(25)
 	objSetVisible(49+9, false) -- TODO another correction mistake
 	mapFlagSet(1075, false)
-	deleteObject(26)
+	deleteObj(26)
 	objSetVisible(49+10, false) -- TODO another correction mistake
 	dialog"[SABIN]: Then let's just bust through!"
 	if not mapFlagGet(419) then goto _0b18a1 end
@@ -43462,7 +43462,7 @@ map119_npc12=||do
 	createObj(31)
 	objSetVisible(49+15, true) -- TODO another correction mistake
 	mapFlagSet(1078, false)
-	deleteObject(28)
+	deleteObj(28)
 	objSetVisible(49+12, false) -- TODO another correction mistake
 end
 
@@ -43508,7 +43508,7 @@ map119_npc13=||do
 	fadeIn()
 	objSetVehicle(29, 2)
 	mapFlagSet(1078, false)
-	deleteObject(28)
+	deleteObj(28)
 	objSetVisible(49+12, false) -- TODO another correction mistake
 	mapFlagSet(1080, true)
 	createObj(30)
@@ -43533,7 +43533,7 @@ map119_npc14=||do
 		changeLayerPriority(3)
 	end}
 	mapFlagSet(1079, false)
-	deleteObject(29)
+	deleteObj(29)
 	objSetVisible(49+13, false) -- TODO another correction mistake
 	mapFlagSet(502, true)
 end
@@ -43561,7 +43561,7 @@ map119_touch56:
 		objMove(objIndex, 0, 1)
 	end}
 	mapFlagSet(1081, false)
-	deleteObject(31)
+	deleteObj(31)
 	objSetVisible(49+15, false) -- TODO another correction mistake
 	SetPartyForCharFlag()
 	objRemoveStatus(5, 0xfff7)
@@ -44168,7 +44168,7 @@ map8_npc0=||do
 	fadeOut(8)
 	waitForFade()
 	mapFlagSet(1112, false)
-	deleteObject(16)
+	deleteObj(16)
 	sleep(1)
 	screenLocked = false
 	setMap{mapIndex=7, dir=0, pos={0x0c, 0x0a}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
@@ -44850,7 +44850,7 @@ map7_npc1:
 	fadeOut(8)
 	waitForFade()
 	mapFlagSet(1111, false)
-	deleteObject(17)
+	deleteObj(17)
 	fadeOutSong{speed=192}
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
@@ -44896,7 +44896,7 @@ map7_npc20=||do
 	objIncMP(50, math.huge)
 	objIncMP(51, math.huge)
 	objIncMP(52, math.huge)
-	deleteObject(36)
+	deleteObj(36)
 	sortObjects()
 	objSetVisible(49+20, false) -- TODO another correction mistake
 end
@@ -45065,8 +45065,8 @@ _0b2379=||do
 		mapFlagSet(1110, false)
 	end
 	if mapFlagGet(157) then
-		deleteObject(16)
-		deleteObject(31)
+		deleteObj(16)
+		deleteObj(31)
 		sortObjects()
 		objSetVisible(49, false)
 		objSetVisible(49+15, false) -- TODO another correction mistake
@@ -45222,7 +45222,7 @@ map7_npc4=||do
 	mapFlagSet(1138, false)
 	dialog("CID: But I could really make this thing hum...!", {bottomOfScreen=true})
 	objWaitFor(49+4)
-	deleteObject(20)
+	deleteObj(20)
 	sortObjects()
 	for i=1,4-1 do
 		objScript{objIndex=16+0, block=true, cb=|objIndex|do
@@ -45633,35 +45633,35 @@ end
 ::_0b27c0::
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(417) then goto _0b27cc end
-	deleteObject(1)
+	deleteObj(1)
 	sortObjects()
 	mapFlagSet(502, true)
 
 ::_0b27cc::
 	if mapFlagGet(502) then return end
 	if mapFlagGet(418) then goto _0b27dd end
-	deleteObject(2)
+	deleteObj(2)
 	sortObjects()
 	mapFlagSet(502, true)
 
 ::_0b27dd::
 	if mapFlagGet(502) then return end
 	if mapFlagGet(420) then goto _0b27ee end
-	deleteObject(4)
+	deleteObj(4)
 	sortObjects()
 	mapFlagSet(502, true)
 
 ::_0b27ee::
 	if mapFlagGet(502) then return end
 	if mapFlagGet(421) then goto _0b27ff end
-	deleteObject(5)
+	deleteObj(5)
 	sortObjects()
 	mapFlagSet(502, true)
 
 ::_0b27ff::
 	if mapFlagGet(502) then return end
 	if mapFlagGet(425) then goto _0b280e end
-	deleteObject(9)
+	deleteObj(9)
 	sortObjects()
 
 ::_0b280e::
@@ -46483,7 +46483,7 @@ map384_npc3=||do
 		objSetPos(objIndex, 65, 4)
 	end}
 	mapFlagSet(1157, false)
-	deleteObject(19)
+	deleteObj(19)
 	sortObjects()
 	objSetVisible(52, false)
 	mapFlagSet(437, true)
@@ -47168,9 +47168,9 @@ map391_npc8=||do
 	battle{eventBattleOptionsIndex=122, background=63, noSound=true, noBlur=true}
 	PostBattle()
 	playSound(199)
-	deleteObject(15)
-	deleteObject(23)
-	deleteObject(24)
+	deleteObj(15)
+	deleteObj(23)
+	deleteObj(24)
 	sortObjects()
 	objSetVisible(49+6, false) -- TODO another correction mistake
 	objSetVisible(49+7, false) -- TODO another correction mistake
@@ -47611,12 +47611,12 @@ end
 	shakeScreen(247)
 	sleep(16)
 	flashScreenColor(224)
-	deleteObject(16)
-	deleteObject(17)
-	deleteObject(18)
-	deleteObject(19)
-	deleteObject(20)
-	deleteObject(21)
+	deleteObj(16)
+	deleteObj(17)
+	deleteObj(18)
+	deleteObj(19)
+	deleteObj(20)
+	deleteObj(21)
 	sortObjects()
 	objSetVisible(49, false)
 	objSetVisible(50, false)
@@ -47767,19 +47767,19 @@ end
 	return
 
 ::_0b3ed2::
-	deleteObject(26)
-	deleteObject(27)
-	deleteObject(28)
-	deleteObject(29)
-	deleteObject(30)
-	deleteObject(31)
-	deleteObject(32)
-	deleteObject(33)
-	deleteObject(34)
-	deleteObject(35)
-	deleteObject(36)
-	deleteObject(37)
-	deleteObject(38)
+	deleteObj(26)
+	deleteObj(27)
+	deleteObj(28)
+	deleteObj(29)
+	deleteObj(30)
+	deleteObj(31)
+	deleteObj(32)
+	deleteObj(33)
+	deleteObj(34)
+	deleteObj(35)
+	deleteObj(36)
+	deleteObj(37)
+	deleteObj(38)
 	sortObjects()
 	objSetVisible(49+10, false) -- TODO another correction mistake
 	objSetVisible(49+11, false) -- TODO another correction mistake
@@ -48915,19 +48915,19 @@ end
 
 ::_0b4761::
 	mapFlagSet(1172, false)
-	deleteObject(18)
+	deleteObj(18)
 	objSetVisible(51, false)
 	return
 
 ::_0b4768::
 	mapFlagSet(1173, false)
-	deleteObject(19)
+	deleteObj(19)
 	objSetVisible(52, false)
 	return
 
 ::_0b476f::
 	mapFlagSet(1174, false)
-	deleteObject(20)
+	deleteObj(20)
 	objSetVisible(49+4, false) -- TODO another correction mistake
 	return
 
@@ -49279,7 +49279,7 @@ map207_npc6=||do
 	battle{eventBattleOptionsIndex=151, background=63}
 	PostBattle()
 	mapFlagSet(1197, false)
-	deleteObject(22)
+	deleteObj(22)
 	sortObjects()
 	objSetVisible(49+6, false) -- TODO another correction mistake
 	setMapLayer{layer=1, x=73, y=54, w=1, h=1, data={19}, refresh=true}
@@ -49313,7 +49313,7 @@ map207_npc7=||do
 	battle{eventBattleOptionsIndex=151, background=63}
 	PostBattle()
 	mapFlagSet(1198, false)
-	deleteObject(23)
+	deleteObj(23)
 	sortObjects()
 	objSetVisible(49+7, false) -- TODO another correction mistake
 	setMapLayer{layer=1, x=75, y=55, w=1, h=1, data={19}, refresh=true}
@@ -49347,7 +49347,7 @@ map207_npc8=||do
 	battle{eventBattleOptionsIndex=151, background=63}
 	PostBattle()
 	mapFlagSet(1199, false)
-	deleteObject(24)
+	deleteObj(24)
 	sortObjects()
 	objSetVisible(49+8, false) -- TODO another correction mistake
 	setMapLayer{layer=1, x=77, y=54, w=1, h=1, data={19}, refresh=true}
@@ -49381,7 +49381,7 @@ map207_npc9=||do
 	battle{eventBattleOptionsIndex=151, background=63}
 	PostBattle()
 	mapFlagSet(1200, false)
-	deleteObject(25)
+	deleteObj(25)
 	sortObjects()
 	objSetVisible(49+9, false) -- TODO another correction mistake
 	setMapLayer{layer=1, x=79, y=55, w=1, h=1, data={19}, refresh=true}
@@ -50488,8 +50488,8 @@ end
 	end}
 	playSound(141)
 	playSound(141)
-	deleteObject(30)
-	deleteObject(30)
+	deleteObj(30)
+	deleteObj(30)
 	sortObjects()
 	sortObjects()
 	objSetVisible(49+14, false) -- TODO another correction mistake
@@ -50642,8 +50642,8 @@ end
 	end}
 	objWaitFor(48)
 	objWaitFor(48)
-	deleteObject(30)
-	deleteObject(30)
+	deleteObj(30)
+	deleteObj(30)
 	sortObjects()
 	sortObjects()
 	objSetVisible(49+14, false) -- TODO another correction mistake
@@ -50823,7 +50823,7 @@ end
 		objMove(objIndex, 1, 3)
 		objSetDir(objIndex, 0)
 	end}
-	deleteObject(30)
+	deleteObj(30)
 	sortObjects()
 	objSetVisible(49+14, false) -- TODO another correction mistake
 	sleep(1/2)
@@ -50894,7 +50894,7 @@ end
 		objMove(objIndex, 1, 2)
 		objSetDir(objIndex, 0)
 	end}
-	deleteObject(30)
+	deleteObj(30)
 	sortObjects()
 	objSetVisible(49+14, false) -- TODO another correction mistake
 	playSound(141)
@@ -51796,7 +51796,7 @@ end
 		objSetDir(objIndex, 0)
 	end}
 	playSound(141)
-	deleteObject(30)
+	deleteObj(30)
 	sortObjects()
 	objSetVisible(49+14, false) -- TODO another correction mistake
 	sleep(1/2)
@@ -51873,7 +51873,7 @@ end
 		objSetDir(objIndex, 0)
 	end}
 	objWaitFor(48)
-	deleteObject(30)
+	deleteObj(30)
 	sortObjects()
 	objSetVisible(49+14, false) -- TODO another correction mistake
 	playSound(141)
@@ -52014,7 +52014,7 @@ end
 		objMove(objIndex, 1, 3)
 		objSetDir(objIndex, 0)
 	end}
-	deleteObject(30)
+	deleteObj(30)
 	sortObjects()
 	objSetVisible(49+14, false) -- TODO another correction mistake
 	sleep(1/2)
@@ -52085,7 +52085,7 @@ end
 		objMove(objIndex, 1, 2)
 		objSetDir(objIndex, 0)
 	end}
-	deleteObject(30)
+	deleteObj(30)
 	sortObjects()
 	objSetVisible(49+14, false) -- TODO another correction mistake
 	playSound(141)
@@ -52696,7 +52696,7 @@ map209_start:
 	if not mapFlagGet(374) then goto _0b5f2e end
 
 ::_0b5f05::
-	deleteObject(17)
+	deleteObj(17)
 	objSetVisible(50, false)
 	sortObjects()
 	if mapFlagGet(607) then goto _0b5f16 end
@@ -53095,7 +53095,7 @@ end
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(417) or not mapFlagGet(420) then goto _0b6275 end
 	objSetVisible(49+10, false) -- TODO another correction mistake
-	deleteObject(26)
+	deleteObj(26)
 	sortObjects()
 	objSetSprite(11, 32)
 	objSetVisible(11, true)
@@ -53195,7 +53195,7 @@ end
 	sleep(1)
 	playSound(199)
 	objSetVisible(49+11, false) -- TODO another correction mistake
-	deleteObject(27)
+	deleteObj(27)
 	sortObjects()
 	if not mapFlagGet(374) then goto _0b6277 end
 
@@ -53215,15 +53215,15 @@ end
 	return
 
 ::_0b6288::
-	deleteObject(17)
-	deleteObject(18)
-	deleteObject(19)
-	deleteObject(20)
-	deleteObject(21)
-	deleteObject(22)
-	deleteObject(23)
-	deleteObject(24)
-	deleteObject(25)
+	deleteObj(17)
+	deleteObj(18)
+	deleteObj(19)
+	deleteObj(20)
+	deleteObj(21)
+	deleteObj(22)
+	deleteObj(23)
+	deleteObj(24)
+	deleteObj(25)
 	sortObjects()
 	objSetVisible(50, false)
 	objSetVisible(51, false)
@@ -53298,55 +53298,55 @@ end
 ::_0b6317::
 	setCharSwitchFlags(0xe1)
 	if mapFlagGet(416) then goto _0b6323 end
-	deleteObject(18)
+	deleteObj(18)
 	sortObjects()
 	objSetVisible(51, false)
 
 ::_0b6323::
 	if mapFlagGet(417) then goto _0b632e end
-	deleteObject(19)
+	deleteObj(19)
 	sortObjects()
 	objSetVisible(52, false)
 
 ::_0b632e::
 	if mapFlagGet(418) then goto _0b6339 end
-	deleteObject(20)
+	deleteObj(20)
 	sortObjects()
 	objSetVisible(49+4, false) -- TODO another correction mistake
 
 ::_0b6339::
 	if mapFlagGet(419) then goto _0b6344 end
-	deleteObject(21)
+	deleteObj(21)
 	sortObjects()
 	objSetVisible(49+5, false) -- TODO another correction mistake
 
 ::_0b6344::
 	if mapFlagGet(420) then goto _0b634f end
-	deleteObject(22)
+	deleteObj(22)
 	sortObjects()
 	objSetVisible(49+6, false) -- TODO another correction mistake
 
 ::_0b634f::
 	if mapFlagGet(422) then goto _0b635a end
-	deleteObject(23)
+	deleteObj(23)
 	sortObjects()
 	objSetVisible(49+7, false) -- TODO another correction mistake
 
 ::_0b635a::
 	if mapFlagGet(423) then goto _0b6365 end
-	deleteObject(24)
+	deleteObj(24)
 	sortObjects()
 	objSetVisible(49+8, false) -- TODO another correction mistake
 
 ::_0b6365::
 	if mapFlagGet(424) then goto _0b6370 end
-	deleteObject(25)
+	deleteObj(25)
 	sortObjects()
 	objSetVisible(49+9, false) -- TODO another correction mistake
 
 ::_0b6370::
 	if mapFlagGet(425) then goto _0b637b end
-	deleteObject(26)
+	deleteObj(26)
 	sortObjects()
 	objSetVisible(49+10, false) -- TODO another correction mistake
 
@@ -53411,55 +53411,55 @@ end
 ::_0b63e0::
 	setCharSwitchFlags(0xe1)
 	if mapFlagGet(416) then goto _0b63ec end
-	deleteObject(17)
+	deleteObj(17)
 	sortObjects()
 	objSetVisible(50, false)
 
 ::_0b63ec::
 	if mapFlagGet(417) then goto _0b63f7 end
-	deleteObject(18)
+	deleteObj(18)
 	sortObjects()
 	objSetVisible(51, false)
 
 ::_0b63f7::
 	if mapFlagGet(418) then goto _0b6402 end
-	deleteObject(19)
+	deleteObj(19)
 	sortObjects()
 	objSetVisible(52, false)
 
 ::_0b6402::
 	if mapFlagGet(419) then goto _0b640d end
-	deleteObject(20)
+	deleteObj(20)
 	sortObjects()
 	objSetVisible(49+4, false) -- TODO another correction mistake
 
 ::_0b640d::
 	if mapFlagGet(420) then goto _0b6418 end
-	deleteObject(21)
+	deleteObj(21)
 	sortObjects()
 	objSetVisible(49+5, false) -- TODO another correction mistake
 
 ::_0b6418::
 	if mapFlagGet(422) then goto _0b6423 end
-	deleteObject(22)
+	deleteObj(22)
 	sortObjects()
 	objSetVisible(49+6, false) -- TODO another correction mistake
 
 ::_0b6423::
 	if mapFlagGet(423) then goto _0b642e end
-	deleteObject(23)
+	deleteObj(23)
 	sortObjects()
 	objSetVisible(49+7, false) -- TODO another correction mistake
 
 ::_0b642e::
 	if mapFlagGet(424) then goto _0b6439 end
-	deleteObject(24)
+	deleteObj(24)
 	sortObjects()
 	objSetVisible(49+8, false) -- TODO another correction mistake
 
 ::_0b6439::
 	if mapFlagGet(425) then goto _0b6444 end
-	deleteObject(25)
+	deleteObj(25)
 	sortObjects()
 	objSetVisible(49+9, false) -- TODO another correction mistake
 
@@ -53955,7 +53955,7 @@ end
 		objMove(objIndex, 1, 1)
 	end}
 	charSetParty(11, 0)
-	deleteObject(11)
+	deleteObj(11)
 	sortObjects()
 	_0b0e1c()
 	PartyHideAllExceptLeaderAndGiveUserControl()
@@ -55010,7 +55010,7 @@ _0b714f=||do
 	sortObjects()
 	objSetVisible(50, true)
 	objSetVisible(49, false)
-	deleteObject(16)
+	deleteObj(16)
 	sortObjects()
 	mapFlagSet(1373, false)
 	setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={13}, refresh=true}
@@ -55032,7 +55032,7 @@ _0b714f=||do
 	end
 	playSound(4)
 	objSetVisible(50, false)
-	deleteObject(17)
+	deleteObj(17)
 	sortObjects()
 	mapFlagSet(1373, true)
 	mapFlagSet(1527, false)
@@ -55057,7 +55057,7 @@ map405_npc3=||do
 	PostBattle()
 	mapFlagSet(1374, false)
 	objSetVisible(52, false)
-	deleteObject(19)
+	deleteObj(19)
 	sortObjects()
 	if mapFlagGet(412) then goto _0b7410 end
 	mapFlagSet(412, true)
@@ -56174,7 +56174,7 @@ end
 	objWaitFor(49+11)
 	waitFor(party[0])
 	objSetVisible(49+11, false) -- TODO another correction mistake
-	deleteObject(27)
+	deleteObj(27)
 	sortObjects()
 	mapFlagSet(495, false)
 	_0ac5c1()
@@ -56365,7 +56365,7 @@ map353_touch3:
 	PostBattle()
 	mapFlagSet(1365, false)
 	objSetVisible(49+4, false) -- TODO another correction mistake
-	deleteObject(20)
+	deleteObj(20)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -57523,7 +57523,7 @@ map278_npc0=||do
 		objMove(objIndex, 2, 1)
 		objSetVisible(objIndex, false)
 	end}
-	deleteObject(16)
+	deleteObj(16)
 	mapFlagSet(1355, false)
 	mapFlagSet(212, true)
 	mapFlagSet(748, true)
@@ -57633,7 +57633,7 @@ end
 	fadeOut()
 	waitForFade()
 	charSetParty(2, 0)
-	deleteObject(2)
+	deleteObj(2)
 	mapFlagSet(1315, true)
 	createObj(19)
 	sortObjects()
@@ -58021,157 +58021,157 @@ end
 
 ::_0b859f::
 	-- TODO bug in codegen, when char was terra this said 'remove char from party'...
-	deleteObject(0)
+	deleteObj(0)
 	mapFlagSet(1316, true)
 	return
 
 ::_0b85a7::
 	charSetParty(1, 0)
-	deleteObject(1)
+	deleteObj(1)
 	mapFlagSet(1317, true)
 	return
 
 ::_0b85af::
 	charSetParty(3, 0)
-	deleteObject(3)
+	deleteObj(3)
 	mapFlagSet(1318, true)
 	return
 
 ::_0b85b7::
 	charSetParty(4, 0)
-	deleteObject(4)
+	deleteObj(4)
 	mapFlagSet(1319, true)
 	return
 
 ::_0b85bf::
 	charSetParty(5, 0)
-	deleteObject(5)
+	deleteObj(5)
 	mapFlagSet(1320, true)
 	return
 
 ::_0b85c7::
 	charSetParty(6, 0)
-	deleteObject(6)
+	deleteObj(6)
 	mapFlagSet(1321, true)
 	return
 
 ::_0b85cf::
 	charSetParty(7, 0)
-	deleteObject(7)
+	deleteObj(7)
 	mapFlagSet(1322, true)
 	return
 
 ::_0b85d7::
 	charSetParty(8, 0)
-	deleteObject(8)
+	deleteObj(8)
 	mapFlagSet(1323, true)
 	return
 
 ::_0b85df::
 	charSetParty(9, 0)
-	deleteObject(9)
+	deleteObj(9)
 	mapFlagSet(1324, true)
 	return
 
 ::_0b85e7::
 	charSetParty(10, 0)
-	deleteObject(10)
+	deleteObj(10)
 	mapFlagSet(1325, true)
 	return
 
 ::_0b85ef::
 	charSetParty(11, 0)
-	deleteObject(11)
+	deleteObj(11)
 	mapFlagSet(1326, true)
 	return
 
 ::_0b85f7::
 	charSetParty(12, 0)
-	deleteObject(12)
+	deleteObj(12)
 	mapFlagSet(1327, true)
 	return
 
 ::_0b85ff::
 	charSetParty(13, 0)
-	deleteObject(13)
+	deleteObj(13)
 	mapFlagSet(1328, true)
 	return
 
 ::_0b8607::
 	-- TODO bug in codegen, when char was terra this said 'remove char from party'...
-	deleteObject(0)
+	deleteObj(0)
 	mapFlagSet(1329, true)
 	return
 
 ::_0b860f::
 	charSetParty(1, 0)
-	deleteObject(1)
+	deleteObj(1)
 	mapFlagSet(1330, true)
 	return
 
 ::_0b8617::
 	charSetParty(3, 0)
-	deleteObject(3)
+	deleteObj(3)
 	mapFlagSet(1331, true)
 	return
 
 ::_0b861f::
 	charSetParty(4, 0)
-	deleteObject(4)
+	deleteObj(4)
 	mapFlagSet(1332, true)
 	return
 
 ::_0b8627::
 	charSetParty(5, 0)
-	deleteObject(5)
+	deleteObj(5)
 	mapFlagSet(1333, true)
 	return
 
 ::_0b862f::
 	charSetParty(6, 0)
-	deleteObject(6)
+	deleteObj(6)
 	mapFlagSet(1334, true)
 	return
 
 ::_0b8637::
 	charSetParty(7, 0)
-	deleteObject(7)
+	deleteObj(7)
 	mapFlagSet(1335, true)
 	return
 
 ::_0b863f::
 	charSetParty(8, 0)
-	deleteObject(8)
+	deleteObj(8)
 	mapFlagSet(1336, true)
 	return
 
 ::_0b8647::
 	charSetParty(9, 0)
-	deleteObject(9)
+	deleteObj(9)
 	mapFlagSet(1337, true)
 	return
 
 ::_0b864f::
 	charSetParty(10, 0)
-	deleteObject(10)
+	deleteObj(10)
 	mapFlagSet(1338, true)
 	return
 
 ::_0b8657::
 	charSetParty(11, 0)
-	deleteObject(11)
+	deleteObj(11)
 	mapFlagSet(1339, true)
 	return
 
 ::_0b865f::
 	charSetParty(12, 0)
-	deleteObject(12)
+	deleteObj(12)
 	mapFlagSet(1340, true)
 	return
 
 ::_0b8667::
 	charSetParty(13, 0)
-	deleteObject(13)
+	deleteObj(13)
 	mapFlagSet(1341, true)
 	return
 
@@ -58202,7 +58202,7 @@ map317_npc0=||do
 	end}
 	objSetSolid(49, true)
 	objSetVisible(49, false)
-	deleteObject(16)
+	deleteObj(16)
 	mapFlagSet(1316, false)
 	createObj(0)
 	-- TODO bug in codegen, when char was terra this said 'remove char from party'...
@@ -58235,7 +58235,7 @@ map317_npc1=||do
 	end}
 	objSetSolid(50, true)
 	objSetVisible(50, false)
-	deleteObject(17)
+	deleteObj(17)
 	mapFlagSet(1317, false)
 	createObj(1)
 	charSetParty(1, 1)
@@ -58268,7 +58268,7 @@ map317_npc2=||do
 	end}
 	objSetSolid(51, true)
 	objSetVisible(51, false)
-	deleteObject(18)
+	deleteObj(18)
 	mapFlagSet(1318, false)
 	createObj(3)
 	charSetParty(3, 1)
@@ -58301,7 +58301,7 @@ map317_npc3=||do
 	end}
 	objSetSolid(52, true)
 	objSetVisible(52, false)
-	deleteObject(19)
+	deleteObj(19)
 	mapFlagSet(1319, false)
 	createObj(4)
 	charSetParty(4, 1)
@@ -58334,7 +58334,7 @@ map317_npc4=||do
 	end}
 	objSetSolid(49+4, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+4, false) -- TODO another correction mistake
-	deleteObject(20)
+	deleteObj(20)
 	mapFlagSet(1320, false)
 	createObj(5)
 	charSetParty(5, 1)
@@ -58367,7 +58367,7 @@ map317_npc5=||do
 	end}
 	objSetSolid(49+5, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+5, false) -- TODO another correction mistake
-	deleteObject(21)
+	deleteObj(21)
 	mapFlagSet(1321, false)
 	createObj(6)
 	charSetParty(6, 1)
@@ -58400,7 +58400,7 @@ map317_npc6=||do
 	end}
 	objSetSolid(49+6, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+6, false) -- TODO another correction mistake
-	deleteObject(22)
+	deleteObj(22)
 	mapFlagSet(1322, false)
 	createObj(7)
 	charSetParty(7, 1)
@@ -58433,7 +58433,7 @@ map317_npc7=||do
 	end}
 	objSetSolid(49+7, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+7, false) -- TODO another correction mistake
-	deleteObject(23)
+	deleteObj(23)
 	mapFlagSet(1323, false)
 	createObj(8)
 	charSetParty(8, 1)
@@ -58466,7 +58466,7 @@ map317_npc8=||do
 	end}
 	objSetSolid(49+8, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+8, false) -- TODO another correction mistake
-	deleteObject(24)
+	deleteObj(24)
 	mapFlagSet(1324, false)
 	createObj(9)
 	charSetParty(9, 1)
@@ -58499,7 +58499,7 @@ map317_npc9=||do
 	end}
 	objSetSolid(49+9, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+9, false) -- TODO another correction mistake
-	deleteObject(25)
+	deleteObj(25)
 	mapFlagSet(1325, false)
 	createObj(10)
 	charSetParty(10, 1)
@@ -58532,7 +58532,7 @@ map317_npc10=||do
 	end}
 	objSetSolid(49+10, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+10, false) -- TODO another correction mistake
-	deleteObject(26)
+	deleteObj(26)
 	mapFlagSet(1326, false)
 	createObj(11)
 	charSetParty(11, 1)
@@ -58565,7 +58565,7 @@ map317_npc11=||do
 	end}
 	objSetSolid(49+11, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+11, false) -- TODO another correction mistake
-	deleteObject(27)
+	deleteObj(27)
 	mapFlagSet(1327, false)
 	createObj(12)
 	charSetParty(12, 1)
@@ -58598,7 +58598,7 @@ map317_npc12=||do
 	end}
 	objSetSolid(49+12, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+12, false) -- TODO another correction mistake
-	deleteObject(28)
+	deleteObj(28)
 	mapFlagSet(1328, false)
 	createObj(13)
 	charSetParty(13, 1)
@@ -58631,7 +58631,7 @@ map317_npc13=||do
 	end}
 	objSetSolid(49+13, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+13, false) -- TODO another correction mistake
-	deleteObject(29)
+	deleteObj(29)
 	mapFlagSet(1329, false)
 	createObj(0)
 	-- TODO bug in codegen, when char was terra this said 'remove char from party'...
@@ -58664,7 +58664,7 @@ map317_npc14=||do
 	end}
 	objSetSolid(49+14, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+14, false) -- TODO another correction mistake
-	deleteObject(30)
+	deleteObj(30)
 	mapFlagSet(1330, false)
 	createObj(1)
 	charSetParty(1, 1)
@@ -58697,7 +58697,7 @@ map317_npc15=||do
 	end}
 	objSetSolid(49+15, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+15, false) -- TODO another correction mistake
-	deleteObject(31)
+	deleteObj(31)
 	mapFlagSet(1331, false)
 	createObj(3)
 	charSetParty(3, 1)
@@ -58730,7 +58730,7 @@ map317_npc16=||do
 	end}
 	objSetSolid(49+16, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+16, false) -- TODO another correction mistake
-	deleteObject(32)
+	deleteObj(32)
 	mapFlagSet(1332, false)
 	createObj(4)
 	charSetParty(4, 1)
@@ -58763,7 +58763,7 @@ map317_npc17=||do
 	end}
 	objSetSolid(49+17, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+17, false) -- TODO another correction mistake
-	deleteObject(33)
+	deleteObj(33)
 	mapFlagSet(1333, false)
 	createObj(5)
 	charSetParty(5, 1)
@@ -58796,7 +58796,7 @@ map317_npc18=||do
 	end}
 	objSetSolid(49+18, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+18, false) -- TODO another correction mistake
-	deleteObject(34)
+	deleteObj(34)
 	mapFlagSet(1334, false)
 	createObj(6)
 	charSetParty(6, 1)
@@ -58829,7 +58829,7 @@ map317_npc19=||do
 	end}
 	objSetSolid(49+19, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+19, false) -- TODO another correction mistake
-	deleteObject(35)
+	deleteObj(35)
 	mapFlagSet(1335, false)
 	createObj(7)
 	charSetParty(7, 1)
@@ -58862,7 +58862,7 @@ map317_npc20=||do
 	end}
 	objSetSolid(49+20, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+20, false) -- TODO another correction mistake
-	deleteObject(36)
+	deleteObj(36)
 	mapFlagSet(1336, false)
 	createObj(8)
 	charSetParty(8, 1)
@@ -58895,7 +58895,7 @@ map317_npc21=||do
 	end}
 	objSetSolid(49+21, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+21, false) -- TODO another correction mistake
-	deleteObject(37)
+	deleteObj(37)
 	mapFlagSet(1337, false)
 	createObj(9)
 	charSetParty(9, 1)
@@ -58928,7 +58928,7 @@ map317_npc22=||do
 	end}
 	objSetSolid(49+22, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+22, false) -- TODO another correction mistake
-	deleteObject(38)
+	deleteObj(38)
 	mapFlagSet(1338, false)
 	createObj(10)
 	charSetParty(10, 1)
@@ -58961,7 +58961,7 @@ map317_npc23=||do
 	end}
 	objSetSolid(49+23, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+23, false) -- TODO another correction mistake
-	deleteObject(39)
+	deleteObj(39)
 	mapFlagSet(1339, false)
 	createObj(11)
 	charSetParty(11, 1)
@@ -58994,7 +58994,7 @@ map317_npc24=||do
 	end}
 	objSetSolid(49+24, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+24, false) -- TODO another correction mistake
-	deleteObject(40)
+	deleteObj(40)
 	mapFlagSet(1340, false)
 	createObj(12)
 	charSetParty(12, 1)
@@ -59027,7 +59027,7 @@ map317_npc25=||do
 	end}
 	objSetSolid(49+25, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+25, false) -- TODO another correction mistake
-	deleteObject(41)
+	deleteObj(41)
 	mapFlagSet(1341, false)
 	createObj(13)
 	charSetParty(13, 1)
@@ -59700,9 +59700,9 @@ map144_touch7=||do
 	objSetVisible(49, false)
 	objSetVisible(50, false)
 	objSetVisible(51, false)
-	deleteObject(16)
-	deleteObject(17)
-	deleteObject(18)
+	deleteObj(16)
+	deleteObj(17)
+	deleteObj(18)
 	sleep(1/2)
 	shakeScreen(248)
 end
@@ -59913,7 +59913,7 @@ end
 	sortObjects()
 	changeMapPalette(14, 6)
 	_0b6a22()
-	deleteObject(16)
+	deleteObj(16)
 	sortObjects()
 	mapFlagSet(1527, false)
 	setUserControl(true)
@@ -60031,7 +60031,7 @@ map319_touch1:
 		objSetVisible(objIndex, false)
 	end}
 	objSetVisible(50, false)
-	deleteObject(17)
+	deleteObj(17)
 	sortObjects()
 	mapFlagSet(1349, false)
 	mapFlagSet(388, true)
@@ -60123,7 +60123,7 @@ map319_touch0=||do
 	createObj(16)
 	sortObjects()
 	_0b6a22()
-	deleteObject(16)
+	deleteObj(16)
 	sortObjects()
 	mapFlagSet(1527, false)
 	sleep(1)
@@ -60953,8 +60953,8 @@ map123_npc8=||do
 	giveEsper(68)
 	objSetVisible(49+7, false) -- TODO another correction mistake
 	objSetVisible(49+8, false) -- TODO another correction mistake
-	deleteObject(23)
-	deleteObject(24)
+	deleteObj(23)
+	deleteObj(24)
 	mapFlagSet(1353, false)
 	sortObjects()
 	dialog("\n   Received the Magicite\n            \"Alexandr.\"", {bottomOfScreen=true})
@@ -61006,7 +61006,7 @@ end
 	charSetParty(2, 1)
 	mapFlagSet(738, true)
 	charSetParty(5, 0)
-	deleteObject(5)
+	deleteObj(5)
 	setMap{mapIndex=120, dir=0, pos={0x21, 0x2a}, vehicle=0, enableEapEvent=true}
 	objSetVisible(49, false)
 	screenLocked = true
@@ -62064,7 +62064,7 @@ end
 	charSetParty(2, 1)
 	updateParty()
 	charSetParty(5, 0)
-	deleteObject(5)
+	deleteObj(5)
 	sortObjects()
 	mapFlagSet(1281, false)
 	mapFlagSet(1291, false)
@@ -62529,7 +62529,7 @@ end
 
 _0ba3b9=||do
 	charSetParty(3, 0)
-	deleteObject(3)
+	deleteObj(3)
 	sortObjects()
 end
 
@@ -63723,8 +63723,8 @@ _0bad70=||do
 	end}
 	objSetVisible(51, false)
 	objSetVisible(52, false)
-	deleteObject(51)
-	deleteObject(52)
+	deleteObj(51)
+	deleteObj(52)
 	charSetParty(7, 0)
 	charSetParty(8, 0)
 	sleep(1/2)
@@ -63775,7 +63775,7 @@ end
 		objMove(objIndex, 1, 4)
 	end}
 	objSetVisible(51, false)
-	deleteObject(51)
+	deleteObj(51)
 	charSetParty(7, 0)
 	sleep(1/2)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -63822,7 +63822,7 @@ _0bae29=||do
 		objMove(objIndex, 1, 4)
 	end}
 	objSetVisible(51, false)
-	deleteObject(51)
+	deleteObj(51)
 	charSetParty(8, 0)
 	sortObjects()
 	sleep(1/2)
@@ -63883,7 +63883,7 @@ _0bae88=||do
 		objMove(objIndex, 1, 4)
 	end}
 	objSetVisible(52, false)
-	deleteObject(52)
+	deleteObj(52)
 	charSetParty(7, 0)
 	sortObjects()
 	sleep(1/2)
@@ -66407,7 +66407,7 @@ end
 	charSetParty(3, 0)
 	mapFlagSet(755, false)
 	objSetVisible(3, false)
-	deleteObject(3)
+	deleteObj(3)
 	sortObjects()
 	sleep(10/60)
 	objScript{objIndex=5, block=true, cb=|objIndex|do
@@ -67529,7 +67529,7 @@ map167_touch4:
 	end}
 	sortObjects()
 	_0b6a22()
-	deleteObject(16)
+	deleteObj(16)
 	sortObjects()
 	dialog"[SABIN]: Will this really let us breathe underwater?"
 	mapFlagSet(443, false)
@@ -68194,7 +68194,7 @@ end
 	screenLocked = false
 	fadeOutSong{speed=21}
 	waitForSPC{port=3}
-	deleteObject(3)
+	deleteObj(3)
 	sortObjects()
 	fadeInPrevSong{speed=32}
 	mapFlagSet(154, false)
@@ -68669,7 +68669,7 @@ end
 	end}
 	objSetSolid(49+17, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetVisible(49+17, false) -- TODO another correction mistake
-	deleteObject(33)
+	deleteObj(33)
 	sortObjects()
 	sleep(3/4) -- TODO obj div 15, non-obj div 60
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -68872,8 +68872,8 @@ end
 	setMap{mapIndex=332, zLevel=1, dir=2, pos={0x0e, 0x10}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	objSetVisible(52, false)
 	objSetVisible(49+17, false) -- TODO another correction mistake
-	deleteObject(33)
-	deleteObject(19)
+	deleteObj(33)
+	deleteObj(19)
 	sortObjects()
 	objScript{objIndex=16+5, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 8, 15)
@@ -69578,7 +69578,7 @@ map343_touch0=||do
 		objMoveDiag(objIndex, 1)
 	end}
 	objSetVisible(49+6, false) -- TODO another correction mistake
-	deleteObject(22)
+	deleteObj(22)
 	mapFlagSet(139, true)
 	mapFlagSet(1286, false)
 end
@@ -69660,9 +69660,9 @@ map343_touch1:
 	end}
 	waitForDialogWindow()
 	mapFlagSet(140, true)
-	deleteObject(23)
+	deleteObj(23)
 	objSetVisible(49+7, false) -- TODO another correction mistake
-	deleteObject(24)
+	deleteObj(24)
 	objSetVisible(49+8, false) -- TODO another correction mistake
 	sortObjects()
 	mapFlagSet(1286, false)
@@ -70452,7 +70452,7 @@ end
 	fadeOut(8)
 	waitForFade()
 	objSetVisible(3, false)
-	deleteObject(3)
+	deleteObj(3)
 	sortObjects()
 	mapFlagSet(755, false)
 	screenLocked = false
@@ -71752,10 +71752,10 @@ map351_touch1=||do
 	objSetVisible(49+4, false) -- TODO another correction mistake
 	objSetVisible(49+5, false) -- TODO another correction mistake
 	objSetVisible(49+6, false) -- TODO another correction mistake
-	deleteObject(19)
-	deleteObject(20)
-	deleteObject(21)
-	deleteObject(22)
+	deleteObj(19)
+	deleteObj(20)
+	deleteObj(21)
+	deleteObj(22)
 	objSetSolid(52, true)
 	objSetSolid(49+4, true) -- TODO another correction mistake, this might be 16+ instead of 49+
 	objSetSolid(49+5, true) -- TODO another correction mistake, this might be 16+ instead of 49+
@@ -71769,7 +71769,7 @@ map351_npc0=||do
 	battle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(49, false)
-	deleteObject(16)
+	deleteObj(16)
 	fadeIn()
 end
 
@@ -71777,7 +71777,7 @@ map351_npc1=||do
 	battle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(50, false)
-	deleteObject(17)
+	deleteObj(17)
 	fadeIn()
 end
 
@@ -71785,7 +71785,7 @@ map351_npc2=||do
 	battle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(51, false)
-	deleteObject(18)
+	deleteObj(18)
 	fadeIn()
 end
 
@@ -71793,7 +71793,7 @@ map351_npc7=||do
 	battle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(49+7, false) -- TODO another correction mistake
-	deleteObject(23)
+	deleteObj(23)
 	fadeIn()
 end
 
@@ -71801,7 +71801,7 @@ map351_npc9=||do
 	battle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(49+9, false) -- TODO another correction mistake
-	deleteObject(25)
+	deleteObj(25)
 	fadeIn()
 end
 
@@ -71809,7 +71809,7 @@ map351_npc10=||do
 	battle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(49+10, false) -- TODO another correction mistake
-	deleteObject(26)
+	deleteObj(26)
 	fadeIn()
 end
 
@@ -71817,7 +71817,7 @@ map351_npc14=||do
 	battle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(49+14, false) -- TODO another correction mistake
-	deleteObject(30)
+	deleteObj(30)
 	fadeIn()
 end
 
@@ -71825,7 +71825,7 @@ map351_npc15=||do
 	battle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(49+15, false) -- TODO another correction mistake
-	deleteObject(31)
+	deleteObj(31)
 	fadeIn()
 end
 
@@ -71833,7 +71833,7 @@ map351_npc16=||do
 	battle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(49+16, false) -- TODO another correction mistake
-	deleteObject(32)
+	deleteObj(32)
 	fadeIn()
 end
 
@@ -71841,7 +71841,7 @@ map351_npc17=||do
 	battle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(49+17, false) -- TODO another correction mistake
-	deleteObject(33)
+	deleteObj(33)
 	fadeIn()
 end
 
@@ -71849,7 +71849,7 @@ map351_npc18=||do
 	battle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(49+18, false) -- TODO another correction mistake
-	deleteObject(34)
+	deleteObj(34)
 	fadeIn()
 end
 
@@ -71857,7 +71857,7 @@ map351_npc19=||do
 	battle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(49+19, false) -- TODO another correction mistake
-	deleteObject(35)
+	deleteObj(35)
 	fadeIn()
 end
 
@@ -71892,7 +71892,7 @@ map351_touch2=||do
 	battle{eventBattleOptionsIndex=79, background=63}
 	PostBattle()
 	objSetVisible(49+8, false) -- TODO another correction mistake
-	deleteObject(24)
+	deleteObj(24)
 	fadeIn()
 	mapFlagSet(144, true)
 	objScript{objIndex=7, block=true, cb=|objIndex|do
@@ -75588,7 +75588,7 @@ map375_touch6=||do
 	sleep(1/4) -- TODO obj div 15, non-obj div 60
 	flashScreenColor(96)
 	objSetVisible(52, false)
-	deleteObject(19)
+	deleteObj(19)
 	sortObjects()
 	playSound(109)
 	flashScreenColor(96)
@@ -75597,7 +75597,7 @@ map375_touch6=||do
 	sortObjects()
 	flashScreenColor(96)
 	objSetVisible(49+11, false) -- TODO another correction mistake
-	deleteObject(27)
+	deleteObj(27)
 	sortObjects()
 	playSound(109)
 	flashScreenColor(96)
@@ -75651,7 +75651,7 @@ map375_touch6=||do
 	end}
 	sleep(1/4) -- TODO obj div 15, non-obj div 60
 	objSetVisible(49+12, false) -- TODO another correction mistake
-	deleteObject(28)
+	deleteObj(28)
 	sleep(1)
 	for i=1,9-1 do
 		objScript{objIndex=16+2, block=true, cb=|objIndex|do
@@ -75688,7 +75688,7 @@ map375_touch6=||do
 	sleep(1/4) -- TODO obj div 15, non-obj div 60
 	flashScreenColor'blue'
 	objSetVisible(49+5, false) -- TODO another correction mistake
-	deleteObject(21)
+	deleteObj(21)
 	sortObjects()
 	playSound(109)
 	flashScreenColor'blue'
@@ -75700,7 +75700,7 @@ map375_touch6=||do
 	sortObjects()
 	flashScreenColor'blue'
 	objSetVisible(49+11, false) -- TODO another correction mistake
-	deleteObject(27)
+	deleteObj(27)
 	sortObjects()
 	playSound(109)
 	flashScreenColor'blue'
@@ -75733,7 +75733,7 @@ map375_touch6=||do
 	end}
 	sleep(1/4) -- TODO obj div 15, non-obj div 60
 	objSetVisible(49+12, false) -- TODO another correction mistake
-	deleteObject(28)
+	deleteObj(28)
 	sleep(1)
 	for i=1,9-1 do
 		objScript{objIndex=16+2, block=true, cb=|objIndex|do
@@ -75774,7 +75774,7 @@ map375_touch6=||do
 	sleep(1/4) -- TODO obj div 15, non-obj div 60
 	flashScreenColor'red'
 	objSetVisible(49+4, false) -- TODO another correction mistake
-	deleteObject(20)
+	deleteObj(20)
 	sortObjects()
 	playSound(109)
 	flashScreenColor'red'
@@ -75786,7 +75786,7 @@ map375_touch6=||do
 	sortObjects()
 	flashScreenColor'red'
 	objSetVisible(49+11, false) -- TODO another correction mistake
-	deleteObject(27)
+	deleteObj(27)
 	sortObjects()
 	playSound(109)
 	flashScreenColor'red'
@@ -75810,7 +75810,7 @@ map375_touch6=||do
 	end}
 	sleep(1/4) -- TODO obj div 15, non-obj div 60
 	objSetVisible(49+12, false) -- TODO another correction mistake
-	deleteObject(28)
+	deleteObj(28)
 	sleep(1)
 	for i=1,9-1 do
 		objScript{objIndex=16+2, block=true, cb=|objIndex|do
@@ -75972,8 +75972,8 @@ map375_touch6=||do
 	charSetParty(1, 0)
 	-- TODO bug in codegen, when char was terra this said 'remove char from party'...
 	sortObjects()
-	deleteObject(1)
-	deleteObject(0)
+	deleteObj(1)
+	deleteObj(0)
 	sortObjects()
 	charResetStats(14, 15)
 	createObj(14)
@@ -75985,8 +75985,8 @@ map375_touch6=||do
 	charSetParty(8, 0)
 	charSetParty(7, 0)
 	sortObjects()
-	deleteObject(8)
-	deleteObject(7)
+	deleteObj(8)
+	deleteObj(7)
 	sortObjects()
 	_0acfbd()
 	updateParty()
@@ -76241,14 +76241,14 @@ map341_npc17=||do
 	objSetVisible(50, false)
 	objSetVisible(49+9, false) -- TODO another correction mistake
 	objSetVisible(49+10, false) -- TODO another correction mistake
-	deleteObject(18)
-	deleteObject(29)
-	deleteObject(30)
-	deleteObject(31)
-	deleteObject(32)
-	deleteObject(17)
-	deleteObject(25)
-	deleteObject(26)
+	deleteObj(18)
+	deleteObj(29)
+	deleteObj(30)
+	deleteObj(31)
+	deleteObj(32)
+	deleteObj(17)
+	deleteObj(25)
+	deleteObj(26)
 	objScript{objIndex=16+6, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 18, 21)
 	end}
@@ -76352,9 +76352,9 @@ map341_npc17=||do
 	objSetVisible(49+6, false) -- TODO another correction mistake
 	objSetVisible(49+7, false) -- TODO another correction mistake
 	objSetVisible(49+8, false) -- TODO another correction mistake
-	deleteObject(22)
-	deleteObject(23)
-	deleteObject(24)
+	deleteObj(22)
+	deleteObj(23)
+	deleteObj(24)
 	sortObjects()
 	sleep(1/2)
 	playSound(11)
@@ -76705,13 +76705,13 @@ map341_npc17=||do
 	objSetVisible(49+21, false) -- TODO another correction mistake
 	objSetVisible(49+26, false) -- TODO another correction mistake
 	objSetVisible(49+28, false) -- TODO another correction mistake
-	deleteObject(27)
-	deleteObject(34)
-	deleteObject(35)
-	deleteObject(36)
-	deleteObject(37)
-	deleteObject(42)
-	deleteObject(44)
+	deleteObj(27)
+	deleteObj(34)
+	deleteObj(35)
+	deleteObj(36)
+	deleteObj(37)
+	deleteObj(42)
+	deleteObj(44)
 	sortObjects()
 	objScript{objIndex=16+12, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 25, 11)
@@ -76870,7 +76870,7 @@ map341_npc17=||do
 	-- TODO bug in codegen, when char was terra this said 'remove char from party'...
 	sortObjects()
 	charSetParty(14, 0)
-	deleteObject(14)
+	deleteObj(14)
 	sortObjects()
 	createObj(8)
 	createObj(7)
@@ -77515,7 +77515,7 @@ map341_npc17=||do
 	fadeOut(4)
 	objWaitFor(49+6)
 	waitForFade()
-	deleteObject(16)
+	deleteObj(16)
 	sortObjects()
 	mapFlagSet(1527, false)
 	mapFlagSet(754, false)
@@ -83320,7 +83320,7 @@ map313_touch20:
 	giveEsper(80)
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(422) then goto _0c3178 end
-	deleteObject(6)
+	deleteObj(6)
 	sortObjects()
 
 _0c3178=||do
@@ -84414,7 +84414,7 @@ end
 	sleep(1/2)
 	dialog"MOG: Say, we could use some sasquatch muscle!!\nBesides, he'd be helpless here without me!"
 	dialog"He's somewhere in the mines. Once we find him, I'll order him to join us!"
-	deleteObject(10)
+	deleteObj(10)
 	sortObjects()
 	_0ac5c1()
 	if mapFlagGet(419) then goto _0c3ade end
@@ -86819,7 +86819,7 @@ map154_touch1=||do
 	mapFlagSet(1649, false)
 	mapFlagSet(1653, false)
 	objSetVisible(0, false)
-	deleteObject(0)
+	deleteObj(0)
 	sortObjects()
 	sleep(1/4) -- TODO obj div 15, non-obj div 60
 	setMap{mapIndex=154, dir=0, pos={0x36, 0x2b}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
@@ -87233,7 +87233,7 @@ map150_touch1:
 	gameState.battleFlag57 = true
 	battle{eventBattleOptionsIndex=131, background=63}
 	PostBattle()
-	deleteObject(0)
+	deleteObj(0)
 	-- TODO bug in codegen, when char was terra this said 'remove char from party'...
 	sortObjects()
 	mapFlagSet(752, false)
@@ -92447,7 +92447,7 @@ map191_npc0=||do
 	sleep(1)
 	dialog"People call me...\n[SHADOW]..."
 	sleep(1/2)
-	deleteObject(3)
+	deleteObj(3)
 	sortObjects()
 	_0c6feb()
 end
@@ -93969,12 +93969,12 @@ map274_touch0:
 	objSetVisible(49+9, true) -- TODO another correction mistake
 	objSetVisible(49+10, true) -- TODO another correction mistake
 	objSetVisible(49+11, true) -- TODO another correction mistake
-	deleteObject(16)
-	deleteObject(17)
-	deleteObject(18)
-	deleteObject(19)
-	deleteObject(20)
-	deleteObject(21)
+	deleteObj(16)
+	deleteObj(17)
+	deleteObj(18)
+	deleteObj(19)
+	deleteObj(20)
+	deleteObj(21)
 	sortObjects()
 	sleep(1)
 	dialog"CID: What are you doing there?"
@@ -94020,7 +94020,7 @@ map274_touch0:
 		objMoveDiag(objIndex, 3)
 	end}
 	objSetVisible(49+18, false) -- TODO another correction mistake
-	deleteObject(34)
+	deleteObj(34)
 	sortObjects()
 	sleep(1/2)
 	for i=1,3-1 do
@@ -94207,12 +94207,12 @@ map274_touch0:
 	objSetVisible(49+9, false) -- TODO another correction mistake
 	objSetVisible(49+10, false) -- TODO another correction mistake
 	objSetVisible(49+11, false) -- TODO another correction mistake
-	deleteObject(22)
-	deleteObject(23)
-	deleteObject(24)
-	deleteObject(25)
-	deleteObject(26)
-	deleteObject(27)
+	deleteObj(22)
+	deleteObj(23)
+	deleteObj(24)
+	deleteObj(25)
+	deleteObj(26)
+	deleteObj(27)
 	sortObjects()
 	sleep(1/2)
 	dialog"\n   Received Magicite!"
@@ -94555,12 +94555,12 @@ map274_touch0:
 	objSetVisible(49+14, false) -- TODO another correction mistake
 	objSetVisible(49+15, false) -- TODO another correction mistake
 	objSetVisible(49+13, false) -- TODO another correction mistake
-	deleteObject(6)
-	deleteObject(30)
-	deleteObject(31)
-	deleteObject(29)
+	deleteObj(6)
+	deleteObj(30)
+	deleteObj(31)
+	deleteObj(29)
 	sortObjects()
-	deleteObject(6)
+	deleteObj(6)
 	charSetParty(6, 0)
 	sortObjects()
 	partySetChars(1)
@@ -97231,7 +97231,7 @@ end
 	if not mapFlagGet(427) then goto _0c9154 end
 	charSetParty(11, 0)
 	objSetVisible(11, false)
-	deleteObject(11)
+	deleteObj(11)
 	sortObjects()
 
 ::_0c9154::
@@ -97239,16 +97239,16 @@ end
 	if not mapFlagGet(426) then goto _0c9163 end
 	charSetParty(10, 0)
 	objSetVisible(10, false)
-	deleteObject(10)
+	deleteObj(10)
 	sortObjects()
 
 ::_0c9163::
 	charSetParty(1, 1)
 	sortObjects()
-	deleteObject(4)
-	deleteObject(5)
-	deleteObject(2)
-	deleteObject(9)
+	deleteObj(4)
+	deleteObj(5)
+	deleteObj(2)
+	deleteObj(9)
 	sortObjects()
 	objSetVisible(0, false)
 	objSetVisible(1, false)
@@ -97268,7 +97268,7 @@ end
 	mapFlagSet(1591, true)
 	charSetParty(11, 0)
 	objSetVisible(11, false)
-	deleteObject(11)
+	deleteObj(11)
 	sortObjects()
 
 ::_0c919c::
@@ -97299,7 +97299,7 @@ map250_touch8:
 	mapFlagSet(1591, true)
 	charSetParty(11, 0)
 	objSetVisible(11, false)
-	deleteObject(11)
+	deleteObj(11)
 	sortObjects()
 
 ::_0c91d9::
@@ -97406,35 +97406,35 @@ end
 map250_npc19=||do
 	dialog"[EDGAR]: Albrook's a port to the south of the Empire.\nA Magitek Armor hauling ship plies the waters between......"
 	dialog"......there and Crescent Island...\nWe'll penetrate the Imperial base. You deal with the Espers!"
-	deleteObject(4)
+	deleteObj(4)
 	sortObjects()
 	objSetVisible(4, false)
 end
 
 map253_npc0=||do
 	dialog"[SABIN]: Can we really trust the Empire?! I have an awful feeling about this..."
-	deleteObject(5)
+	deleteObj(5)
 	sortObjects()
 	objSetVisible(5, false)
 end
 
 map250_npc20=||do
 	dialog"[CYAN]: Never will I be able to forgive Kefka..."
-	deleteObject(2)
+	deleteObj(2)
 	sortObjects()
 	objSetVisible(2, false)
 end
 
 map247_npc4=||do
 	dialog"[GAU]: Smells like parents' house here.why so familiar?"
-	deleteObject(11)
+	deleteObj(11)
 	sortObjects()
 	objSetVisible(11, false)
 end
 
 map247_npc5=||do
 	dialog"[MOG]: Kupo!"
-	deleteObject(10)
+	deleteObj(10)
 	sortObjects()
 	objSetVisible(10, false)
 end
@@ -99069,8 +99069,8 @@ map42_touch0:
 	sortObjects()
 	charSetParty(14, 0)
 	charSetParty(15, 0)
-	deleteObject(14)
-	deleteObject(15)
+	deleteObj(14)
+	deleteObj(15)
 	sortObjects()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
@@ -99775,7 +99775,7 @@ map50_touch0=||do
 	playSong(27)
 	charSetParty(15, 0)
 	sortObjects()
-	deleteObject(15)
+	deleteObj(15)
 	sortObjects()
 	fadeOut()
 	waitForFade()
@@ -99987,7 +99987,7 @@ map50_touch0=||do
 	charSetParty(14, 0)
 	charSetParty(15, 0)
 	sortObjects()
-	deleteObject(0)
+	deleteObj(0)
 	sortObjects()
 	objSetVehicle(1, 0)
 	PartyHideAllExceptLeaderAndGiveUserControl()
@@ -101210,17 +101210,17 @@ _0cadbf=||do
 	charSetParty(11, 0)
 	charSetParty(12, 0)
 	sortObjects()
-	deleteObject(10)
-	deleteObject(2)
-	deleteObject(3)
-	deleteObject(4)
-	deleteObject(5)
-	deleteObject(6)
-	deleteObject(7)
-	deleteObject(8)
-	deleteObject(9)
-	deleteObject(11)
-	deleteObject(12)
+	deleteObj(10)
+	deleteObj(2)
+	deleteObj(3)
+	deleteObj(4)
+	deleteObj(5)
+	deleteObj(6)
+	deleteObj(7)
+	deleteObj(8)
+	deleteObj(9)
+	deleteObj(11)
+	deleteObj(12)
 	sortObjects()
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objScrollTo(objIndex)
@@ -101720,7 +101720,7 @@ end
 	playSong(23)
 	mapFlagSet(460, true)
 	mapFlagSet(700, true)
-	deleteObject(13)
+	deleteObj(13)
 	createObj(0)
 	createObj(4)
 	createObj(14)
@@ -102990,7 +102990,7 @@ end
 	objSetVisible(6, false)
 	objSetVisible(11, false)
 	objSetVisible(14, false)
-	deleteObject(14)
+	deleteObj(14)
 	sortObjects()
 	setMap{mapIndex=22, dir=2, pos={0x14, 0x09}, vehicle=0, manualFadeIn=true}
 	createObj(0)
@@ -103545,7 +103545,7 @@ end
 	charSetParty(2, 0)
 	charSetParty(11, 0)
 	sortObjects()
-	deleteObject(0)
+	deleteObj(0)
 	objSetVisible(0, false)
 	sortObjects()
 	objUnequipAll(0)

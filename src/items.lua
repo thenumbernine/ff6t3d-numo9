@@ -131,8 +131,8 @@ local items = range(0,numItems-1):mapi(|itemIndex| do
 	local itemStatAddr = itemStatBlobAddr + itemIndex * itemStatSize
 	local itemType = itemTypes[1 + (0xF & peek(0 + itemStatAddr))] or 'Unknown'
 
-	local isEquippable = not not equippableTypes:find(itemType)
-	local isDefenseType = defenseTypes:find(itemType)
+	local isEquippable = not not equippableTypes:findi(itemType)
+	local isDefenseType = defenseTypes:findi(itemType)
 
 	local item = {
 		name = itemNames[1 + itemIndex],
@@ -465,7 +465,7 @@ applyNamedFields(items)
 
 -- here define Item.__lt so it can local scope reference items without a require circular dependency...
 Item.__lt=|a,b|do
-	return (items:find(getmetatable(a)) or 0) < (items:find(getmetatable(b)) or 0)
+	return (items:findi(getmetatable(a)) or 0) < (items:findi(getmetatable(b)) or 0)
 end
 
 -- also this for scope's sake ...

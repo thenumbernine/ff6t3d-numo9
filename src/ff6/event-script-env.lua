@@ -282,10 +282,11 @@ end
 -- charIndex, partyIndex, slotIndex all 0-based
 -- if slotIndex is nil then first slot is assigned
 -- errors if the party is full
-party_moveCharTo = |charIndex, partyIndex, slotIndex|do
+local party_moveCharTo = |charIndex, partyIndex, slotIndex|do
+	assert.ge(partyIndex, 1)	-- 1-3 = used parties
+	assert.le(partyIndex, 4)	-- 4 = party of unused characters
 	if charIndex == 255 then return end
 	local char = gameState.characters![1+charIndex]
-	local charArmy = gameState.charArmies![1+charIndex]
 	-- remove from all
 	for i,p in pairs(gameState.partyCharIndexes) do
 		for j=1,#p do
@@ -295,6 +296,7 @@ party_moveCharTo = |charIndex, partyIndex, slotIndex|do
 		end
 	end
 	-- move the char ent to its individual army
+	local charArmy = gameState.client.armies![4]
 	charArmy:addEnt(char)
 	charArmy:moveToStage(gameState.dummyStage, char.standPos)
 	-- add to party
@@ -307,13 +309,14 @@ party_moveCharTo = |charIndex, partyIndex, slotIndex|do
 		if p[j] == 255 then
 			p[j] = charIndex
 			-- set ent to party-army
-			if partyIndex > 0 then
+			if partyIndex < 4 then
 				-- TODO ... what positions?  char prev pos? party leader pos?
 				char:moveToStage(gameState.currentStage, char.standPos)
 				local partyArmy = gameState.client.armies![partyIndex]
 				partyArmy:addEnt(char)
 				partyArmy.leader = partyArmy.ents[1]
 			end
+			-- otherwise for partyIndex==4 it should already be there
 			return
 		end
 	end
@@ -386,12 +389,29 @@ end
 --  or is it separate?
 charSetParty = |charIndex, partyIndex|do
 --print('charSetParty', charIndex, partyIndex)
+	if partyIndex == 0 then partyIndex = 4 end	-- make 1-based index and 1:1 with .armies[]
 	party_moveCharTo(charIndex, partyIndex)
 end
 
 giveGP = |gp|do
 	-- is it "give gp" or is it "set gp" ?
 	gameState.client.player.gold += gp
+end
+
+giveItem = |item|do
+	local Item = require 'item'
+	if Item:isa(item) then
+	elseif type(item) == 'number' then
+		if item == 255 then return end	-- empty
+		item = require 'dbgen'.getItem(item)
+		if not item then return end	-- or warn or error?
+	elseif type(item) == 'string' then
+		item = items![item]	-- or warn?
+	else
+		error("idk how to giveItem "..tostring(item))
+	end
+	-- TODO which army to add items to?
+	gameState.client.army.player:addItem(item)
 end
 
 local userControl
@@ -499,12 +519,12 @@ partySetChars = |...|do
 --print('partySetChars', ...)
 	--[[ first remove all in currentPartyIndex
 	for i=1,4 do
-		party_moveCharTo(gameState.partyCharIndexes[gameState.currentPartyIndex][i], 0)
+		party_moveCharTo(gameState.partyCharIndexes[gameState.currentPartyIndex][i], 4)
 	end
 	-- then add the ones in the args to currentPartyIndex
 	for i=1,4 do
 		local charIndex = select(i, ...) or 255
-		party_moveCharTo(charIndex, gameState.currentPartyIndex, i-1)
+		party_moveCharTo(charIndex, gameState.currentPartyIndex, i==1 and 4 or i-1)
 	end
 	--]]
 end
@@ -517,8 +537,13 @@ partySetActive = |partyIndex|do
 	assert.ge(partyIndex, 1)
 	assert.le(partyIndex, 3)
 	-- what does partySetActive(0) mean?
+	-- can't use ?. and assignment?
+	local army = gameState.client?.army
+	if army then army.hidden = true end	-- do we ever set multiple parties active?
 	gameState.currentPartyIndex = partyIndex
 	gameState.client.army = gameState.client.armies[gameState.currentPartyIndex]
+	local army = gameState.client?.army
+	if army then army.hidden = false end
 end
 
 --[[
@@ -531,8 +556,15 @@ whereas in my game, stages need to be loaded before you put ents in them
 so this function is just gonna flag objs as 'created' or not, idk what to do with that info
 --]]
 createObj = |objIndex|do
-	--local ent = getObj(objIndex)
-	--ent.army:moveToStage(gameState.currentStage)
+	local obj = getObj(objIndex)
+	if not obj then return end
+	--obj.army:moveToStage(gameState.currentStage)
+end
+
+deleteObj = |objIndex|do
+	-- more than just hidden?
+	local obj = getObj(objIndex)
+	if not obj then return end
 end
 
 objSetSprite = |objIndex, spriteIndex| do

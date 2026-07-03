@@ -1332,34 +1332,36 @@ Client.PartyWindow.refresh = |:|do
 	end
 	for armyIndexOffset=0,#client.armies-1 do
 		local army = client.armies![((armyIndexOffset + armyIndex - 1) % #client.armies) + 1]
-		local padding = (' '):rep(9)
-		lines:insert{
-			text = padding..table(army.ents):sub(1,2):mapi(|e| e.name):concat' ',
-			onMove = ||do
-				self.currentArmy = army
-			end,
-			onSelect = ||do
-				Client.ArmyWindow{
-					client = client,
-					army = army,
-					partyWin = self,
-				}
-			end,
-			onDraw = |line, x, y, sel|do
-				for i,ent in ipairs(army.ents) do
-					drawJob(
-						ent.job,
-						((self.border.min.x - 2) << 3) + (i << 4) + ((armyIndexOffset & 1) << 3) + 8,
-						y,
-						sel and 'cheer' or 'stand'
-					)
-				end
-			end,
-		}
-		lines:insert{
-			text = padding..' '..table(army.ents):sub(3):mapi(|e| e.name):concat' ',
-			cantSelect = true,
-		}
+		if not army.hidden then
+			local padding = (' '):rep(9)
+			lines:insert{
+				text = padding..table(army.ents):sub(1,2):mapi(|e| e.name):concat' ',
+				onMove = ||do
+					self.currentArmy = army
+				end,
+				onSelect = ||do
+					Client.ArmyWindow{
+						client = client,
+						army = army,
+						partyWin = self,
+					}
+				end,
+				onDraw = |line, x, y, sel|do
+					for i,ent in ipairs(army.ents) do
+						drawJob(
+							ent.job,
+							((self.border.min.x - 2) << 3) + (i << 4) + ((armyIndexOffset & 1) << 3) + 8,
+							y,
+							sel and 'cheer' or 'stand'
+						)
+					end
+				end,
+			}
+			lines:insert{
+				text = padding..' '..table(army.ents):sub(3):mapi(|e| e.name):concat' ',
+				cantSelect = true,
+			}
+		end
 	end
 	self:setLines(lines)
 end
@@ -1529,12 +1531,20 @@ Client.update = |:|do
 		if self:btnp'up' then
 			local armyIndex = self.armies:find(self.army)
 			if armyIndex then
-				self.army = self.armies[armyIndex % #self.armies + 1]
+				for try=1,#self.armies do
+					self.army = self.armies[armyIndex % #self.armies + 1]
+					-- armies with .hidden will be skipped
+					if not self.army.hidden then break end
+				end
 			end
 		elseif self:btnp'down' then
 			local armyIndex = self.armies:find(self.army)
 			if armyIndex then
-				self.army = self.armies[(armyIndex - 2) % #self.armies + 1]
+				for try=1,#self.armies do
+					self.army = self.armies[(armyIndex - 2) % #self.armies + 1]
+					-- armies with .hidden will be skipped
+					if not self.army.hidden then break end
+				end
 			end
 		end
 	else

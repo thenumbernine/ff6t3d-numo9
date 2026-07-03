@@ -30,10 +30,10 @@ gameState.currentPartyIndex = 1
 -- but ff6 does ...
 -- gotta store that mapping separately as well...
 local partyCharIndexes = gameState.partyCharIndexes := {
-	[0] = range(16):mapi(function() return 0 end),
-	{255, 255, 255, 255},
-	{255, 255, 255, 255},
-	{255, 255, 255, 255},
+	{255, 255, 255, 255},	-- \
+	{255, 255, 255, 255},	--  > paries 1-3
+	{255, 255, 255, 255},	-- /
+	range(0,15),			-- [4] = unassigned
 }
 
 --[[
@@ -88,10 +88,6 @@ local characters = gameState.characters := table()
 -- maybe setMap just resets it?
 local npcState = gameState.npcState := range(32):mapi(|| {})
 
-
--- I think my current system keeps all ents in an army on the same stage so
--- so this is 1:1 with inactive characters while
-local charArmies = gameState.charArmies := table()
 
 -- same with gameState.view? make a temp obj?  cuz i'm lazy? hmm
 -- same with gameState.dummyStage
@@ -184,6 +180,8 @@ print('setMap', args.mapIndex)
 		-- only move client armies to currentStage upon setMap
 		gameState.client.armies[i]:moveToStage(gameState.currentStage, destPos)
 	end
+	-- move view army to stage too?
+	gameState.client.armies[5]:moveToStage(gameState.currentStage, destPos)
 	for i=1,16 do
 		-- preserve characater positions?
 		--characters[i]:setStandPos(charPoss[i]:unpack())

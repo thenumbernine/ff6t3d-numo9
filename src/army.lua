@@ -9,6 +9,10 @@ Army.init = |:,args|do
 
 	self.client = args.client
 
+	-- army.hidden means that cycling parties doesn't stop on it
+	-- (it doesn't hide the ents, you gotta .hidden or move them to a hidden stage yourself)
+	self.hidden = args.hidden
+
 	if self.client then
 		self.client.armies:insert(self)
 		-- client always has a player, so set that here
