@@ -516,10 +516,11 @@ xpcall(||do
     {name="partyCharIndexes_3_2", ofs=351, size=1},
     {name="partyCharIndexes_3_3", ofs=352, size=1},
     {name="partyCharIndexes_3_4", ofs=353, size=1},
+    {name="stage", ofs=354, size=2},
   },
-  size=354,
+  size=356,
 },
-{name="done", ofs=4107, size=0},
+{name="done", ofs=4109, size=0},
 -- END AUTOGEN --
 
 		}
@@ -689,7 +690,7 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 
 		-- TODO array of non-struct support
 		for i=0,battleFlagSize-1 do
-			gameState.battleFlagByte[i] = o.gameState[1]['battleFlagByte'..i]
+			gameState.battleFlagBytes[i] = o.gameState[1]['battleFlagByte'..i]
 		end
 		for i=0,treasureFlagSize-1 do
 			gameState.treasureFlagBytes[i] = o.gameState[1]['treasureFlagByte'..i]
@@ -706,6 +707,8 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 				gameState.partyCharIndexes[j][i] = o.gameState[1]['partyCharIndexes_'..j..'_'..i]
 			end
 		end
+
+		self.stage = loadStage(o.gameState[1].stage, self)
 		--]]
 	end
 
@@ -958,6 +961,9 @@ trace('writing', addr-persistBlobAddr, name, i, item?.name)
 				pushbyte(gameState.partyCharIndexes[j][i], 'partyCharIndexes_'..j..'_'..i)
 			end
 		end
+
+		local stage = self.stage
+		pushword(stage!.index, 'stage')
 
 		-- TODO character and npcState as well? [16+32] .solid and .hidden's <-> 8 bytes
 		-- TODO eventually, parent-map too

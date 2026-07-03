@@ -282,7 +282,7 @@ end
 -- charIndex, partyIndex, slotIndex all 0-based
 -- if slotIndex is nil then first slot is assigned
 -- errors if the party is full
-local party_moveCharTo = |charIndex, partyIndex, slotIndex|do
+party_moveCharTo = |charIndex, partyIndex, slotIndex|do
 	if charIndex == 255 then return end
 	local char = gameState.characters![1+charIndex]
 	local charArmy = gameState.charArmies![1+charIndex]

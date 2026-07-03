@@ -86,17 +86,17 @@ assert.type(anims![1+i].name, 'string')
 	end
 
 	if loaded then
-
 		-- should we run the loaded map thread?
 		-- yes but only if we entered the map using a 'run start script' flag, right?
 
 		local partyCharIndexSrc = table(gameState.partyCharIndexes):map(|t| table(t))
 		for j=0,3 do
 			for i=1,#partyCharIndexSrc[j] do
-				party_moveCharTo(partyCharIndexSrc[j][i], j, i)
+				eventScriptEnv.party_moveCharTo(partyCharIndexSrc[j][i], j, i-1)
 			end
 		end
 
+		gameState.client.view.manual = false
 	else
 		--[[
 		same with NPCs?
