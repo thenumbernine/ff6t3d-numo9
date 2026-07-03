@@ -96,7 +96,7 @@ Army.beginBattle = |:,battle|do
 end
 Army.endBattle = |:|do
 	self.battle = nil
-
+	self.currentEnt = nil
 	local client = self.client
 	if client then
 		self!.battleWin:close()

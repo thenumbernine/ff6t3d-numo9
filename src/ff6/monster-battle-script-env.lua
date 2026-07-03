@@ -34,7 +34,14 @@ characterFormationSlot = range(0,3):mapi(|i| ({}, i)):setmetatable(nil)
 
 
 doBattleEvent=|eventIndex|do
-	-- lemme guess that Whelk's `doBattleEvent(5)` is where the "remember your training!" goes on?
+print('doBattleEvent', eventIndex)
+	-- Whelk's `doBattleEvent(5)` is where the "remember your training!" goes on
+	-- intro cave Tritoch(276) uses `doBattleEvent(4)` is where vicks and wedge die ...
+end
+
+-- this is a hard quit of the battle, do not pass go etc
+endBattle=||do
+	ctx()!.battle!:endBattle()
 end
 
 -- TODO use this for the next doAttack...

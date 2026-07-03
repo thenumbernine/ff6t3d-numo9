@@ -88,21 +88,6 @@ Battle.updateCoroutine = |:|do
 	-- when can we have self.running == false and B.done == nil?
 	until self.done
 
-	-- finish battle
-
-	for _,army in ipairs(self.armies) do
-		-- unlink battle from the ents, armies, and players
-		army.battle = nil
-		army.currentEnt = nil
-		for _,ent in ipairs(army.ents) do
-			ent.battle = nil
-			-- reset attributes
-			ent:removeAttributes(ent.attributes)
-		end
-	end
-
-	-- TODO maybe, remove dead monsters / units?
-
 	for i=1,10 do
 		yield()
 	end
@@ -236,14 +221,6 @@ Battle.runBattleTicks = |:|do
 
 			local affiliationsAlive = armiesAliveForAffiliation:keys()
 			if #affiliationsAlive <= 1 then
-				self.currentEnt = nil
-				self.done = true
-				for _,ent in ipairs(self.ents) do
-					ent:endBattle()
-				end
-				for _,army in ipairs(self.armies) do
-					army:endBattle(self)
-				end
 
 				--[[ TODO
 				cheer animation start
@@ -302,17 +279,6 @@ Battle.runBattleTicks = |:|do
 				end
 				--]]
 
-				-- remove monsters after battle
-				if #winningClients > 0 then
-					for _,army in ipairs(self.armies) do
-						if not army.client then
-							for _,ent in ipairs(army.ents) do
-								ent:delete()
-							end
-						end
-					end
-				end
-
 				--[[ FFT rule: raise everyone from the dead on the winning team
 				for _,affiliation in ipairs(affiliationsAlive) do
 					for _,army in ipairs(armiesAliveForAffiliation[affiliation]) do
@@ -336,7 +302,7 @@ Battle.runBattleTicks = |:|do
 				end
 				--]]
 
-				battles:removeObject(self)
+				self:endBattle()
 				return
 			end
 		end
@@ -399,6 +365,28 @@ Battle.runBattleTicks = |:|do
 			break
 		end
 	end
+end
+
+Battle.endBattle = |:|do
+	self.currentEnt = nil
+	self.done = true
+	for _,ent in ipairs(self.ents) do
+		ent:endBattle()
+	end
+	for _,army in ipairs(self.armies) do
+		army:endBattle(self)
+	end
+
+	-- remove monsters after battle
+	for _,army in ipairs(self.armies) do
+		if not army.client then
+			for _,ent in ipairs(army.ents) do
+				ent:delete()
+			end
+		end
+	end
+
+	battles:removeObject(self)
 end
 
 Battle.removeEnt=|:,ent|do

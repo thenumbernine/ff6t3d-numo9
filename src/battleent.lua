@@ -1275,6 +1275,8 @@ end
 
 BattleEnt.endBattle = |:|do
 	self.battle = nil
+	-- reset attributes?
+	self:removeAttributes(self.attributes)
 end
 
 --[=[ no longer used
