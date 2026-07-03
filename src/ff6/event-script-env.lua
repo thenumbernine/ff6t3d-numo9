@@ -995,5 +995,6 @@ end
 
 disableFixedColorMath=|...|do end
 pixelateScreen=|...|do end
+changeBackgroundPalette=|...|do end
 
 return env
