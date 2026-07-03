@@ -903,6 +903,7 @@ end
 --[[
 similar to stage world map on client step ...
 static and helper
+maybe make it .client since its stage object needs to be derived...
 args:
 	client
 	monsters = table of names of monsters
@@ -912,7 +913,8 @@ args:
 Stage.placeMonstersAndFightClient = |args|do
 	local client = args!.client
 	local leader = client.army.leader
-	local stage = leader.stage
+	-- in ff6 playthrough cutscenes, client.stage has precedence
+	local stage = client.stage or leader.stage
 
 	stage.canStands ??= stage:buildCanStands()
 

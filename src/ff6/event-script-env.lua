@@ -393,6 +393,18 @@ charSetParty = |charIndex, partyIndex|do
 	party_moveCharTo(charIndex, partyIndex)
 end
 
+charSetName=|charIndex, nameIndex|do
+	local obj = getObj(charIndex)
+	if not obj then return end
+	obj.name = require 'charstats'.charNames[1+nameIndex]
+end
+
+charNameChange=|charIndex|do
+	local obj = getObj(charIndex)
+	if not obj then return end
+	-- TODO let the user change names
+end
+
 giveGP = |gp|do
 	-- is it "give gp" or is it "set gp" ?
 	gameState.client.player.gold += gp
@@ -544,6 +556,12 @@ partySetActive = |partyIndex|do
 	gameState.client.army = gameState.client.armies[gameState.currentPartyIndex]
 	local army = gameState.client?.army
 	if army then army.hidden = false end
+end
+
+-- ???
+-- let me guess, this copies from 'partySetChars' sram contents to 'charSetParty' whatever contents
+-- it usually come right after objSetVisible on 49, 50, 51, 52
+updateParty=||do
 end
 
 --[[
@@ -732,7 +750,7 @@ objMoveDiag = |objIndex, moveCmd| do
 	--]]
 end
 
-local objJump = |objIndex|do
+objJump = |objIndex|do
 end
 
 objJumpHigh = |objIndex|do

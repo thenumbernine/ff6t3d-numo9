@@ -2844,7 +2844,7 @@ map23_npc12=||do
 	end}
 	setScreenLocked(false)
 	charSetName(10, 10)
-	characterNameChange(10)
+	charNameChange(10)
 	createObj(16)
 	createObj(27)
 	objSetVisible(49, true)
@@ -2962,6 +2962,13 @@ _0c9ae0=||do
 	end
 	for i=1,20 do
 		changeBackgroundPalette{func=1, color=4, intensity=3}
+	end
+end
+
+-- called by map115_npc0, map278_npc0, _0b9aae, map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=map156_touch17:=map156_touch18, etc...
+_0ad015=||do
+	for i=1,31 do
+		changeBackgroundPalette{func=3, color=7, intensity=3}
 	end
 end
 
@@ -3127,7 +3134,7 @@ map30_npc1=map30_npc5:=map30_npc6:=map30_npc7:=map30_npc8:=map30_npc9:=map30_npc
 	fadeOut()
 	waitForFade()
 	charSetName(0, 0)
-	characterNameChange(0)
+	charNameChange(0)
 	createObj(17)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 66, 29)

@@ -488,34 +488,34 @@ xpcall(||do
     {name="mapFlagByte222", ofs=323, size=1},
     {name="mapFlagByte223", ofs=324, size=1},
     {name="currentPartyIndex", ofs=325, size=1},
-    {name="partyCharIndexes_0_1", ofs=326, size=1},
-    {name="partyCharIndexes_0_2", ofs=327, size=1},
-    {name="partyCharIndexes_0_3", ofs=328, size=1},
-    {name="partyCharIndexes_0_4", ofs=329, size=1},
-    {name="partyCharIndexes_0_5", ofs=330, size=1},
-    {name="partyCharIndexes_0_6", ofs=331, size=1},
-    {name="partyCharIndexes_0_7", ofs=332, size=1},
-    {name="partyCharIndexes_0_8", ofs=333, size=1},
-    {name="partyCharIndexes_0_9", ofs=334, size=1},
-    {name="partyCharIndexes_0_10", ofs=335, size=1},
-    {name="partyCharIndexes_0_11", ofs=336, size=1},
-    {name="partyCharIndexes_0_12", ofs=337, size=1},
-    {name="partyCharIndexes_0_13", ofs=338, size=1},
-    {name="partyCharIndexes_0_14", ofs=339, size=1},
-    {name="partyCharIndexes_0_15", ofs=340, size=1},
-    {name="partyCharIndexes_0_16", ofs=341, size=1},
-    {name="partyCharIndexes_1_1", ofs=342, size=1},
-    {name="partyCharIndexes_1_2", ofs=343, size=1},
-    {name="partyCharIndexes_1_3", ofs=344, size=1},
-    {name="partyCharIndexes_1_4", ofs=345, size=1},
-    {name="partyCharIndexes_2_1", ofs=346, size=1},
-    {name="partyCharIndexes_2_2", ofs=347, size=1},
-    {name="partyCharIndexes_2_3", ofs=348, size=1},
-    {name="partyCharIndexes_2_4", ofs=349, size=1},
-    {name="partyCharIndexes_3_1", ofs=350, size=1},
-    {name="partyCharIndexes_3_2", ofs=351, size=1},
-    {name="partyCharIndexes_3_3", ofs=352, size=1},
-    {name="partyCharIndexes_3_4", ofs=353, size=1},
+    {name="partyCharIndexes_1_1", ofs=326, size=1},
+    {name="partyCharIndexes_1_2", ofs=327, size=1},
+    {name="partyCharIndexes_1_3", ofs=328, size=1},
+    {name="partyCharIndexes_1_4", ofs=329, size=1},
+    {name="partyCharIndexes_2_1", ofs=330, size=1},
+    {name="partyCharIndexes_2_2", ofs=331, size=1},
+    {name="partyCharIndexes_2_3", ofs=332, size=1},
+    {name="partyCharIndexes_2_4", ofs=333, size=1},
+    {name="partyCharIndexes_3_1", ofs=334, size=1},
+    {name="partyCharIndexes_3_2", ofs=335, size=1},
+    {name="partyCharIndexes_3_3", ofs=336, size=1},
+    {name="partyCharIndexes_3_4", ofs=337, size=1},
+    {name="partyCharIndexes_4_1", ofs=338, size=1},
+    {name="partyCharIndexes_4_2", ofs=339, size=1},
+    {name="partyCharIndexes_4_3", ofs=340, size=1},
+    {name="partyCharIndexes_4_4", ofs=341, size=1},
+    {name="partyCharIndexes_4_5", ofs=342, size=1},
+    {name="partyCharIndexes_4_6", ofs=343, size=1},
+    {name="partyCharIndexes_4_7", ofs=344, size=1},
+    {name="partyCharIndexes_4_8", ofs=345, size=1},
+    {name="partyCharIndexes_4_9", ofs=346, size=1},
+    {name="partyCharIndexes_4_10", ofs=347, size=1},
+    {name="partyCharIndexes_4_11", ofs=348, size=1},
+    {name="partyCharIndexes_4_12", ofs=349, size=1},
+    {name="partyCharIndexes_4_13", ofs=350, size=1},
+    {name="partyCharIndexes_4_14", ofs=351, size=1},
+    {name="partyCharIndexes_4_15", ofs=352, size=1},
+    {name="partyCharIndexes_4_16", ofs=353, size=1},
     {name="stage", ofs=354, size=2},
   },
   size=356,
@@ -785,31 +785,31 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 
 		local pushbyte = |x, name| do
 -- extra debugging, to validate what is being written
-trace('writing', addr-persistBlobAddr, name, x)
+--trace('writing', addr-persistBlobAddr, name, x)
 			reportfield(name, 1)
 			poke(addr, tonumber(x) or 0)
-trace('verifying', ('0x%02x'):format(peek(addr)))
+--trace('verifying', ('0x%02x'):format(peek(addr)))
 			addr += 1
 		end
 		local pushword = |x, name| do
 -- extra debugging, to validate what is being written
-trace('writing', addr-persistBlobAddr, name, x)
+--trace('writing', addr-persistBlobAddr, name, x)
 			reportfield(name, 2)
 			pokew(addr, tonumber(x) or 0)
-trace('verifying', ('0x%04x'):format(peekw(addr)))
+--trace('verifying', ('0x%04x'):format(peekw(addr)))
 			addr += 2
 		end
 		local pushlong = |x, name| do
 -- extra debugging, to validate what is being written
-trace('writing', addr-persistBlobAddr, name, x)
+--trace('writing', addr-persistBlobAddr, name, x)
 			reportfield(name, 4)
 			pokel(addr, tonumber(x) or 0)
-trace('verifying', ('0x%08x'):format(peekl(addr)))
+--trace('verifying', ('0x%08x'):format(peekl(addr)))
 			addr += 4
 		end
 		local pushstring = |s, len, name| do
 -- extra debugging, to validate what is being written
-trace('writing', addr-persistBlobAddr, name, s)
+--trace('writing', addr-persistBlobAddr, name, s)
 			reportfield(name, len, true)
 			-- TODO strcpy(addr, str) for copying from string to mem
 			for j=0,len-1 do
@@ -821,7 +821,7 @@ trace('writing', addr-persistBlobAddr, name, s)
 -- extra debugging, to validate what is being written
 			local i = (table.findi(items, item) or 0) - 1
 			-- how many max items? 64k?
-trace('writing', addr-persistBlobAddr, name, i, item?.name)
+--trace('writing', addr-persistBlobAddr, name, i, item?.name)
 			pushword(i, name)
 		end
 

@@ -169,6 +169,7 @@ print('setMap', args.mapIndex)
 		gameState.currentStage.size.y-1-args.pos[2],
 		0)
 	gameState.view.army:moveToStage(gameState.currentStage, destPos)	-- necessary or nah?
+	gameState.view:setStandPos(destPos:unpack())
 
 	gameState.client.stage = gameState.currentStage	-- client always use this stage, regardless of his army/ents
 
