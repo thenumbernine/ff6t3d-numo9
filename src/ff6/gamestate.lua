@@ -11,8 +11,30 @@ local vec3 = require 'vec.vec3'
 -- and gameState.client
 local gameState = {}
 
--- things I will need to save ...
+-- keys 0 thru 36 for battle flags 0 thru 295
+-- ff6.lua's SaveSlot 'battleVars' overlaps this starting at the 4th byte...
+local battleFlagBytes = gameState.battleFlagBytes := {}
+
+-- keys 0 thru 63 <-> flags 0 thru 511
+local treasureFlagBytes = gameState.treasureFlagBytes := {}
+
+-- keys 0 thru 223 <-> flags 0 thru 1791
+-- first 0x60 are map flags, next 0x80 are npc flags
+local mapFlagBytes = gameState.mapFlagBytes := {}
+
+-- which of the parties is currently active
 gameState.currentPartyIndex = 1
+
+-- ... oof ...
+-- my armies dont have empty slots
+-- but ff6 does ...
+-- gotta store that mapping separately as well...
+local partyCharIndexes = gameState.partyCharIndexes := {
+	[0] = range(16):mapi(function() return 0 end),
+	{255, 255, 255, 255},
+	{255, 255, 255, 255},
+	{255, 255, 255, 255},
+}
 
 --[[
 in everything8215's ff6tool, battle-flags are called "local battle switch"
@@ -39,17 +61,17 @@ and they seem to be 0-295 = 36 bytes
 --]]
 local battleFlagGet = gameState.battleFlagGet := |flagIndex|do
 	if flagIndex == 64 then return true end	-- set to 'false' when you lose the battle
-	return 0 ~= 1 & ((gameState['battleFlagBytes'..(flagIndex>>3)] ?? 0) >> (flagIndex&7))
+	return 0 ~= 1 & ((battleFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
 end
 
 local battleFlagSet = gameState.battleFlagSet := |flagIndex,value| do
-	local k = 'battleFlagBytes'..(flagIndex>>3)
+	local k = flagIndex>>3
 	local mask = 1<<(flagIndex&7)
-	gameState[k] ??= 0
+	battleFlagBytes[k] ??= 0
 	if value then
-		gameState[k] |= mask
+		battleFlagBytes[k] |= mask
 	else
-		gameState[k] &= ~mask
+		battleFlagBytes[k] &= ~mask
 	end
 end
 

@@ -152,7 +152,7 @@ xpcall(||do
   size=4,
 },
 {name="stage", ofs=3751, size=1},
-{name="done", ofs=3752, size=0},
+{name="done", ofs=3753, size=0},
 -- END AUTOGEN --
 
 		}
@@ -540,12 +540,46 @@ trace('writing', addr-persistBlobAddr, name, i, item?.name)
 		end
 
 		local stage = self.army.leader.stage
-		pushbyte(stage!.index, 'stage')
+		pushword(stage!.index, 'stage')
+
+		-- [[
+		local gameState = require 'ff6.gamestate'	-- hmm ... this and multiplayer?
+		reportstructbegin('gameState', 1)
+
+		local battleFlagSize = 37
+		for i=0,battleFlagSize-1 do
+			pushbyte(gameState.battleFlagBytes[i] or 0, 'battleFlagByte'..i)
+		end
+
+		local treasureFlagSize = 64
+		for i=0,36 do
+			pushbyte(gameState.treasureFlagBytes[i] or 0, 'treasureFlagByte'..i)
+		end
+
+		local mapFlagSize = 224
+		for i=0,36 do
+			pushbyte(gameState.mapFlagBytes[i] or 0, 'mapFlagByte'..i)
+		end
+
+		pushbyte(gameState.currentPartyIndex, 'currentPartyIndex')
+
+		-- no-party characters:
+		for i=1,16 do
+			pushbyte(gameState.partyCharIndexes[0][i], 'partyCharIndexes_0_'..i)
+		end
+		for j=1,3 do
+			for i=1,4 do
+				pushbyte(gameState.partyCharIndexes[j][i], 'partyCharIndexes_'..j..'_'..i)
+			end
+		end
+
+		-- TODO character and npcState as well? [16+32] .solid and .hidden's <-> 8 bytes
+		-- TODO eventually, parent-map too
+		-- TODO viewPos
+		reportstructend'gameState'
+		--]]
 
 		reportfield('done', 0)
-		-- then save items ...
-		-- TODO move items from army to ... new Player class
-		-- make Player have client or be AI flagged
 	end
 end, |err| do
 	trace(err..'\n'..traceback())

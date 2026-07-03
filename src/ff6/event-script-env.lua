@@ -238,13 +238,13 @@ mapFlagSet = |flagIndex, value|do
 	elseif flagIndex == mapFlagIndex.partyDirLeft then
 		gameState.client.army.leader.dirIndex = 2
 	else
-		local k = 'mapFlagBytes'..(flagIndex>>3)
+		local k = flagIndex>>3
 		local mask = 1<<(flagIndex&7)
-		gameState[k] ??= 0
+		gameState.mapFlagBytes[k] ??= 0
 		if value then
-			gameState[k] |= mask
+			gameState.mapFlagBytes[k] |= mask
 		else
-			gameState[k] &= ~mask
+			gameState.mapFlagBytes[k] &= ~mask
 		end
 	end
 end
@@ -261,7 +261,7 @@ mapFlagGet = |flagIndex|do
 	elseif flagIndex == anyButtonPressed then
 		return btnp'a' or btnp'b' or btnp'x' or btnp'y'
 	else
-		return 0 ~= 1 & ((gameState['mapFlagBytes'..(flagIndex>>3)] ?? 0) >> (flagIndex&7))
+		return 0 ~= 1 & ((gameState.mapFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
 	end
 end
 
@@ -279,17 +279,6 @@ charSwitch = |opts|do
 	end
 end
 
--- ... oof ...
--- my armies dont have empty slots
--- but ff6 does ...
--- gotta store that mapping separately as well...
-local partyCharIndexes = {
-	[0] = range(16):mapi(function() return 0 end),
-	{255, 255, 255, 255},
-	{255, 255, 255, 255},
-	{255, 255, 255, 255},
-}
-
 -- charIndex, partyIndex, slotIndex all 0-based
 -- if slotIndex is nil then first slot is assigned
 -- errors if the party is full
@@ -298,7 +287,7 @@ local party_moveCharTo = |charIndex, partyIndex, slotIndex|do
 	local char = gameState.characters![1+charIndex]
 	local charArmy = gameState.charArmies![1+charIndex]
 	-- remove from all
-	for i,p in pairs(partyCharIndexes) do
+	for i,p in pairs(gameState.partyCharIndexes) do
 		for j=1,#p do
 			if p[j] == charIndex then
 				p[j] = 255
@@ -309,7 +298,7 @@ local party_moveCharTo = |charIndex, partyIndex, slotIndex|do
 	charArmy:addEnt(char)
 	charArmy:moveToStage(gameState.dummyStage, char.standPos)
 	-- add to party
-	local p = partyCharIndexes![partyIndex]
+	local p = gameState.partyCharIndexes![partyIndex]
 	for _,j in ipairs(
 		slotIndex
 		and range(slotIndex+1, slotIndex+1)
@@ -364,9 +353,9 @@ local getObj = |objIndex| do
 --print('getting party')
 --print('currentPartyIndex', gameState.currentPartyIndex)
 --print('parties')
---print(getfenv(0).require'ext.tolua'(partyCharIndexes))
+--print(getfenv(0).require'ext.tolua'(gameState.partyCharIndexes))
 		local partyCharIndex = 1 + objIndex - 49
-		local charIndex = partyCharIndexes[gameState.currentPartyIndex][partyCharIndex]
+		local charIndex = gameState.partyCharIndexes[gameState.currentPartyIndex][partyCharIndex]
 		if charIndex == 255 then
 print("!!! getting empty party slot! obj "..objIndex.." partyCharIndex "..partyCharIndex.." charIndex "..charIndex)
 			return
@@ -440,7 +429,7 @@ setCharSwitchFlags=|cond|do
 	end
 	if cond == 0xde then
 	--0xde = all characters in the current active party.
-		for _,charIndex in ipairs(partyCharIndexes[gameState.currentPartyIndex]) do
+		for _,charIndex in ipairs(gameState.partyCharIndexes[gameState.currentPartyIndex]) do
 			if charIndex ~= 255 then
 				mapFlagSet(charIndex, true)
 			end
@@ -467,7 +456,7 @@ setCharSwitchFlags=|cond|do
 		end
 	elseif cond == 0xe2 then
 	--0xe2 = the topmost character in the party (/ leader)
-		for _,charIndex in ipairs(partyCharIndexes[gameState.currentPartyIndex]) do
+		for _,charIndex in ipairs(gameState.partyCharIndexes[gameState.currentPartyIndex]) do
 			if charIndex ~= 255 then
 				mapFlagSet(charIndex, true)
 				break
@@ -476,7 +465,7 @@ setCharSwitchFlags=|cond|do
 	elseif cond == 0xe3 then
 	--0xe3 = all characters in all parties
 		for i=1,3 do
-			for _,charIndex in ipairs(partyCharIndexes[i]) do
+			for _,charIndex in ipairs(gameState.partyCharIndexes[i]) do
 				if charIndex ~= 255 then
 					mapFlagSet(charIndex, true)
 					break
@@ -510,7 +499,7 @@ partySetChars = |...|do
 --print('partySetChars', ...)
 	--[[ first remove all in currentPartyIndex
 	for i=1,4 do
-		party_moveCharTo(partyCharIndexes[gameState.currentPartyIndex][i], 0)
+		party_moveCharTo(gameState.partyCharIndexes[gameState.currentPartyIndex][i], 0)
 	end
 	-- then add the ones in the args to currentPartyIndex
 	for i=1,4 do
@@ -1003,5 +992,8 @@ eventBattle = |args|do
 
 	scriptStopUserControl()	-- back you go
 end
+
+disableFixedColorMath=|...|do end
+pixelateScreen=|...|do end
 
 return env

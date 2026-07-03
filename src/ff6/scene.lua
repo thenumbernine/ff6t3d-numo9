@@ -85,24 +85,38 @@ assert.type(anims![1+i].name, 'string')
 		gameState.characters[1+i].hidden = true
 	end
 
-	--[[
-	same with NPCs?
-	in fact when we switch maps should we copy across NPC flags?
-	and should I be tracking NPC state for slots beyond the map NPC limit?
-	i.e. there's room for 32 NPCs, but a map has just 8, if the map sets flags on the 9th then I'll need to save them for when the next map starts?
-	--]]
-	for _,ns in ipairs(gameState.npcState) do
-		ns.hidden = true
-		ns.solid = false
-	end
+	if loaded then
 
-	local mainThread = not loaded and fork(||do
-		inScript = true
-		eventScriptEnv.scriptStopUserControl()
-		eventScript.GameStart()
-		eventScriptEnv.scriptStartUserControl()
-		inScript = false
-	end)
+		-- should we run the loaded map thread?
+		-- yes but only if we entered the map using a 'run start script' flag, right?
+
+		local partyCharIndexSrc = table(gameState.partyCharIndexes):map(|t| table(t))
+		for j=0,3 do
+			for i=1,#partyCharIndexSrc[j] do
+				party_moveCharTo(partyCharIndexSrc[j][i], j, i)
+			end
+		end
+
+	else
+		--[[
+		same with NPCs?
+		in fact when we switch maps should we copy across NPC flags?
+		and should I be tracking NPC state for slots beyond the map NPC limit?
+		i.e. there's room for 32 NPCs, but a map has just 8, if the map sets flags on the 9th then I'll need to save them for when the next map starts?
+		--]]
+		for _,ns in ipairs(gameState.npcState) do
+			ns.hidden = true
+			ns.solid = false
+		end
+
+		local mainThread = not loaded and fork(||do
+			inScript = true
+			eventScriptEnv.scriptStopUserControl()
+			eventScript.GameStart()
+			eventScriptEnv.scriptStartUserControl()
+			inScript = false
+		end)
+	end
 end
 
 scene.update = |:|do
