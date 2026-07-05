@@ -102,214 +102,16 @@ Battle.runBattleTicks = |:|do
 	-- if any hit the max then do their turn
 
 	local deltaticksFullPrecision = self.deltaTickCarryFrac + (dt * defs.battleTicksPerSecond)
-	local deltaticks = math.floor(deltaticksFullPrecision)
-	self.deltaTickCarryFrac = deltaticksFullPrecision - deltaticks
+	local deltaTicks = math.floor(deltaticksFullPrecision)
+	self.deltaTickCarryFrac = deltaticksFullPrecision - deltaTicks
 
-	for i=1,deltaticks do
-		for _,army in ipairs(self.armies) do
-			for _,ent in ipairs(army.ents) do
-
-				-- inc speed
-				if not self.turnReadyEnts:findi(ent) then
-
-					if not defs.battleTimedAttributesOnTurnEnd then
-						local speedScale = ent:getAttributeMethodModifier{method='modifySpeedScale', value=96}
-						ent.attributeTicks = ent.attributeTicks + speedScale/24
-						if ent.attributeTicks >= 256 then
-							ent.attributeTicks = ent.attributeTicks - 256
-
-							-- this is where stop, petrify, sleep, etc, all come in and count down til they disappear
-							for _,attribute in ipairs(table(ent.attributes)) do
-								if attribute.battleTick then
-									-- if an attribute battleTick returns true then dont tick for any further
-									-- this lets 'stop' continue to count its own timer while suspending all other (lower priority) attribute tiemrs
-									if attribute:battleTick(ent) == true then break end
-								end
-							end
-						end
-					end
-
-					if not (
-						ent:getAttributeField'stopChargeTimer'
-						or ent:hasAttribute'RemovedFromBattle'
-					) then
-						local deltaCharge = ent:getDeltaCharge()
-
-						-- are we in a charging action?
-						if ent.chargeAction then
-							ent.chargeActionTime = ent.chargeActionTime - deltaCharge
-							if ent.chargeActionTime <= 0 then
-								ent.chargeAction()
-								ent.chargeAction = nil
-								ent.chargeActionTime = nil
-							end
-						end
-
-						ent.chargeTime += deltaCharge
-
-						if ent.chargeTime >= defs.battleChargeTimeMax then
-							--ent.chargeTime = defs.battleChargeTimeMax
-							-- set charge time to 0 before performing skill
-							-- in case .... why?
-							-- do some skills set the charge time?
-							-- do skills use 'chargeTime' to run things delayed?
-							ent.chargeTime = 0
-							self.turnReadyEnts:insert(ent)
-						end
-					end
-				end
-			end
-		end
+	for i=1,deltaTicks do
+		self:incrementTimers()
 
 		-- stop the battle
-
---[=[ old code? only based on armies
-
-		local armiesAlive = table()
-		local armiesDead = table()
-
-		for armyIndex,army in ipairs(self.armies) do
-			if army:hasLost() then
-				armiesDead:insert(army)
-			else
-				armiesAlive:insert(army)
-			end
-		end
-
-		-- TODO - allies and what not
-		if #armiesAlive <= 1 then
-			if #armiesAlive == 1 then
-				print('team won!')
-				local armyAlive = armiesAlive[1]
-				for _,army in ipairs(armiesDead) do
-					if army.player then
-						--[[ take an item?  nahh... that'd be too harsh
-						local item = table.pickRandom(army.player.items).item
-						army.player:removeItem(item)
-						armyAlive.player:addItem(item)
-						--]]
-
-						-- todo - avg level
-						assert.index(armyAlive.ents, 1)
-						local goldtaken = math.random(math.min(army.player.gold, 50 * armyAlive.ents[1].level))
-						army.player.gold -= goldtaken
-						armyAlive.player.gold += goldtaken
-					end
-				end
-			else
-				print('everyone lost!')
-			end
-			self.running = false
-			return
-		end
---]=]
--- [=[ new code? based on affiliations? (from stupidtrpg)
-		do
-			local armiesAliveForAffiliation = table()
-			for _,army in ipairs(self.armies) do
-				local affiliation = army.affiliation or 'nil'
-				-- army:hasLost() checks BattleEnt:countsTowardsLose()
-				if not army:hasLost() then
-					local armies = armiesAliveForAffiliation[affiliation]
-					if not armies then
-						armies = table()
-						armiesAliveForAffiliation[affiliation] = armies
-					end
-					armies:insert(army)
-				end
-			end
-
-			local affiliationsAlive = armiesAliveForAffiliation:keys()
-			if #affiliationsAlive <= 1 then
-
-				--[[ TODO
-				cheer animation start
-
-				-- cycle thru loot messages?
-				-- or I could do this
-
-				cheer animation stop
-				--]]
-
-				local winningClients = table()
-				local winningEnts = table()
-				for _,affiliation in ipairs(affiliationsAlive) do
-					for _,army in ipairs(armiesAliveForAffiliation[affiliation]) do
-						winningClients:insertUnique(army.client)
-						for _,ent in ipairs(army.ents) do
-							-- if it was removed from battle then it doesn't get a share in the exp...
-							if not ent:hasAttribute'RemovedFromBattle' then
-								winningEnts:insertUnique(ent)
-							end
-						end
-					end
-				end
-
-
-				-- TODO collect items and gold
-				--  and exp? or exp per action?  or both at action and at end of battle?
-				-- [[
-				if self.expGiven and self.expGiven > 0 then
-					-- TODO or just tell per winning army's clients?
-					self:tellClients(winningClients, 'Got '..self.expGiven..' Exp!')
-					for _,ent in ipairs(winningEnts) do
-						local oldLevel = ent.level
-						ent:addExp(self.expGiven)
-						local newLevel = ent.level
-						if newLevel > oldLevel then
-							-- it blocks, right?
-							local entClient = ent.army.client
-							if entClient then
-								Window{
-									client = entClient ,
-									lines = {tostring(ent.name)..' is now level '..newLevel..'!'},
-									ok = |win| win:close(),
-								}:doModal()
-							end
-						end
-					end
-				end
-				if self.jpGiven and self.jpGiven > 0 then
-					self:tellClients(winningClients, 'Got '..self.jpGiven..' JP!')
-					for _,ent in ipairs(winningEnts) do
-						if ent.job then
-							ent:addJP(self.jpGiven, ent.job)
-						end
-					end
-				end
-				--]]
-
-				--[[ FFT rule: raise everyone from the dead on the winning team
-				for _,affiliation in ipairs(affiliationsAlive) do
-					for _,army in ipairs(armiesAliveForAffiliation[affiliation]) do
-						for _,ent in ipairs(army.ents) do
-							if ent then
-								ent:setDead(false)
-							end
-						end
-					end
-				end
-				--]]
-				--[[ perm kill all dead ents? or nah?
-				for _,army in ipairs(self.armies) do
-					if army:hasLost() then
-						for _,ent in ipairs(army.ents) do
-							if ent then
-								ent:setDead(true)
-							end
-						end
-					end
-				end
-				--]]
-
-				self:endBattle()
-				return
-			end
-		end
---]=]
+		if self:checkEndBattle() then return end
 
 		-- run next ready ent
-
 		if #self.turnReadyEnts > 0 then
 			local ent = self.turnReadyEnts:remove(1)
 
@@ -317,7 +119,8 @@ Battle.runBattleTicks = |:|do
 			--self.view.targetPos:set(ent.standPos:unpack())
 
 			if ent.hp == 0 then
-				-- TODO - crystalize!
+				-- run on dead entities...
+				-- TODO - remove after 3 turns
 				ent.chargeTime = 0
 			else
 
@@ -367,12 +170,164 @@ Battle.runBattleTicks = |:|do
 	end
 end
 
+-- run every tick to see if we're done
+Battle.checkEndBattle = |:|do
+
+--[=[ old code? only based on armies
+
+	local armiesAlive = table()
+	local armiesDead = table()
+
+	for armyIndex,army in ipairs(self.armies) do
+		if army:hasLost() then
+			armiesDead:insert(army)
+		else
+			armiesAlive:insert(army)
+		end
+	end
+
+	-- TODO - allies and what not
+	if #armiesAlive <= 1 then
+		if #armiesAlive == 1 then
+			print('team won!')
+			local armyAlive = armiesAlive[1]
+			for _,army in ipairs(armiesDead) do
+				if army.player then
+					--[[ take an item?  nahh... that'd be too harsh
+					local item = table.pickRandom(army.player.items).item
+					army.player:removeItem(item)
+					armyAlive.player:addItem(item)
+					--]]
+
+					-- todo - avg level
+					assert.index(armyAlive.ents, 1)
+					local goldtaken = math.random(math.min(army.player.gold, 50 * armyAlive.ents[1].level))
+					army.player.gold -= goldtaken
+					armyAlive.player.gold += goldtaken
+				end
+			end
+		else
+			print('everyone lost!')
+		end
+		self.running = false
+		return
+	end
+--]=]
+
+-- [=[ new code? based on affiliations? (from stupidtrpg)
+	local armiesAliveForAffiliation = table()
+	for _,army in ipairs(self.armies) do
+		local affiliation = army.affiliation or 'nil'
+		-- army:hasLost() checks BattleEnt:countsTowardsLose()
+		if not army:hasLost() then
+			local armies = armiesAliveForAffiliation[affiliation]
+			if not armies then
+				armies = table()
+				armiesAliveForAffiliation[affiliation] = armies
+			end
+			armies:insert(army)
+		end
+	end
+
+	local affiliationsAlive = armiesAliveForAffiliation:keys()
+	if #affiliationsAlive > 1 then return end
+
+	--[[ TODO
+	cheer animation start
+
+	-- cycle thru loot messages?
+	-- or I could do this
+
+	cheer animation stop
+	--]]
+
+	local winningClients = table()
+	local winningEnts = table()
+	for _,affiliation in ipairs(affiliationsAlive) do
+		for _,army in ipairs(armiesAliveForAffiliation[affiliation]) do
+			winningClients:insertUnique(army.client)
+			for _,ent in ipairs(army.ents) do
+				-- if it was removed from battle then it doesn't get a share in the exp...
+				if not ent:hasAttribute'RemovedFromBattle' then
+					winningEnts:insertUnique(ent)
+				end
+			end
+		end
+	end
+
+
+	-- TODO collect items and gold
+	--  and exp? or exp per action?  or both at action and at end of battle?
+	-- [[
+	if self.expGiven and self.expGiven > 0 then
+		-- TODO or just tell per winning army's clients?
+		self:tellClients(winningClients, 'Got '..self.expGiven..' Exp!')
+		for _,ent in ipairs(winningEnts) do
+			local oldLevel = ent.level
+			ent:addExp(self.expGiven)
+			local newLevel = ent.level
+			if newLevel > oldLevel then
+				-- it blocks, right?
+				local entClient = ent.army.client
+				if entClient then
+					Window{
+						client = entClient ,
+						lines = {tostring(ent.name)..' is now level '..newLevel..'!'},
+						ok = |win| win:close(),
+					}:doModal()
+				end
+			end
+		end
+	end
+	if self.jpGiven and self.jpGiven > 0 then
+		self:tellClients(winningClients, 'Got '..self.jpGiven..' JP!')
+		for _,ent in ipairs(winningEnts) do
+			if ent.job then
+				ent:addJP(self.jpGiven, ent.job)
+			end
+		end
+	end
+	--]]
+
+	--[[ FFT rule: raise everyone from the dead on the winning team
+	for _,affiliation in ipairs(affiliationsAlive) do
+		for _,army in ipairs(armiesAliveForAffiliation[affiliation]) do
+			for _,ent in ipairs(army.ents) do
+				if ent then
+					ent:setDead(false)
+				end
+			end
+		end
+	end
+	--]]
+	--[[ perm kill all dead ents? or nah?
+	for _,army in ipairs(self.armies) do
+		if army:hasLost() then
+			for _,ent in ipairs(army.ents) do
+				if ent then
+					ent:setDead(true)
+				end
+			end
+		end
+	end
+	--]]
+
+	self:endBattle()
+	return true	-- don't run the next battle tick
+--]=]
+end
+
+-- call externally to end the battle immediately, no given exp or jp or etc
+-- called by checkEndBattle
 Battle.endBattle = |:|do
 	self.currentEnt = nil
 	self.done = true
+
+	-- removes .battle from ents
 	for _,ent in ipairs(self.ents) do
 		ent:endBattle()
 	end
+	-- removes .battle from armies
 	for _,army in ipairs(self.armies) do
 		army:endBattle(self)
 	end
@@ -380,19 +335,75 @@ Battle.endBattle = |:|do
 	-- remove monsters after battle
 	for _,army in ipairs(self.armies) do
 		if not army.client then
-			for _,ent in ipairs(army.ents) do
-				ent:delete()
-			end
+			army:deleteAll()
 		end
 	end
 
 	battles:removeObject(self)
 end
 
+-- increase timers of all entities in the battle
+--  to find whose turn or what action gets to go next
+Battle.incrementTimers = |:|do
+	for _,army in ipairs(self.armies) do
+		for _,ent in ipairs(army.ents) do
+			if not self.turnReadyEnts:findi(ent) then
+				-- inc speed
+
+				if not defs.battleTimedAttributesOnTurnEnd then
+					local speedScale = ent:getAttributeMethodModifier{method='modifySpeedScale', value=96}
+					ent.attributeTicks += speedScale/24
+					if ent.attributeTicks >= 256 then
+						ent.attributeTicks -= 256
+
+						-- this is where stop, petrify, sleep, etc, all come in and count down til they disappear
+						for _,attribute in ipairs(table(ent.attributes)) do
+							if attribute.battleTick then
+								-- if an attribute battleTick returns true then dont tick for any further
+								-- this lets 'stop' continue to count its own timer while suspending all other (lower priority) attribute tiemrs
+								if attribute:battleTick(ent) == true then break end
+							end
+						end
+					end
+				end
+
+				if not (
+					ent:getAttributeField'stopChargeTimer'
+					or ent:hasAttribute'RemovedFromBattle'
+				) then
+					local deltaCharge = ent:getDeltaCharge()
+
+					-- are we in a charging action?
+					if ent.chargeAction then
+						ent.chargeActionTime = ent.chargeActionTime - deltaCharge
+						if ent.chargeActionTime <= 0 then
+							ent.chargeAction()
+							ent.chargeAction = nil
+							ent.chargeActionTime = nil
+						end
+					end
+
+					ent.chargeTime += deltaCharge
+
+					if ent.chargeTime >= defs.battleChargeTimeMax then
+						--ent.chargeTime = defs.battleChargeTimeMax
+						-- set charge time to 0 before performing skill
+						-- in case .... why?
+						-- do some skills set the charge time?
+						-- do skills use 'chargeTime' to run things delayed?
+						ent.chargeTime = 0
+						self.turnReadyEnts:insert(ent)
+					end
+				end
+			end
+		end
+	end
+end
+
 Battle.removeEnt=|:,ent|do
 	self.ents:removeObject(ent)
 	if self.currentEnt == ent then
-		self.index = self.index - 1
+		self.index -= 1
 		self:endTurn()
 	end
 end

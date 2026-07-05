@@ -316,10 +316,12 @@ end
 end
 
 BattleEnt.delete = |:|do
-	if self.army then self.army:removeEnt(self) end
+	if self.army then
+		self.army:removeEnt(self)
+		self.army = nil
+	end
 
 	local Battle = require 'battle'
-
 	for _,battle in ipairs(Battle.battles) do
 		battle:removeEnt(self)
 	end

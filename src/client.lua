@@ -1380,9 +1380,14 @@ Client.InspectTileWindow.init = |:, args| do
 	client.winstack:insert(#client.winstack, self.statWin)
 
 	Client.InspectTileWindow.super.init(self, args)
+
+	self.pushViewManual = client.view.manual
+	client.view.manual = true
 end
 Client.InspectTileWindow.onMove = |:| do
 	local client = self.client
+
+	client.view.destCenter:set(self.cursorPos:unpack())
 
 	local stage = client:getStage()
 	local ents = stage:entsAtPos(self.cursorPos:unpack())
@@ -1397,7 +1402,8 @@ Client.InspectTileWindow.onMove = |:| do
 		self.statWin:setLines{'>Close'}
 	end
 end
-Client.InspectTileWindow.cancel= |:| do
+Client.InspectTileWindow.cancel = |:| do
+	self.client.view.manual = self.pushViewManual
 	self.statWin:close()
 	self:close()
 end

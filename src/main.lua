@@ -350,7 +350,7 @@ local stages = require 'stages'.stages
 
 -- FC API:
 update=||do
-	game.time = game.time + 1
+	game.time += 1
 	if not game.paused then
 		for _,stage in pairs(stages) do
 			local ents = stage.ents
