@@ -34,7 +34,9 @@ useCullFace = true
 local epsilon = 1e-7
 
 
-local BattleMoveWindow	-- defined later
+-- forward declaration
+local BattleMoveWindow
+local InspectTileWindow
 
 
 -- used a lot by the window system
@@ -174,7 +176,7 @@ Client.StatWindow.refresh = |:, field, equip|do
 		end
 	end
 
-	local gold = self.client.player.gold
+	local gold = ent.player?.client?.gold
 	if gold then
 		lines:insert('gold '..tostring(gold))
 	end
@@ -519,7 +521,7 @@ Client.BattleWindow.refresh = |:|do
 	lines:insert{
 		text = 'Inspect',
 		disabled = || self.runningSkill,
-		onSelect = || Client.InspectTileWindow{
+		onSelect = || InspectTileWindow{
 			client = client,
 			cursorPos = self.army.leader.standPos,
 		},
@@ -586,27 +588,29 @@ end
 Client.hiliteTileSurface = hiliteTileSurface
 
 --[[
-TODO should .ent be required?
-	its only used for .cursorPos ... and it is used in subclasses
+args:
+	Window args and ...
+	cursorPos = where tile selection will start from
+	ent = (optional) to init cursorPos from ent's standPos
 
 window just that captures input, but doesn't draw
 have it calc / display highlight tiles upon ctor
+
+TileWindow subclasses:
+	InspectTileWindow
+	TileWithOptionsWindow
+		BattleMoveWindow
 --]]
 local TileWindow = Window:subclass()
 TileWindow.init = |:,args|do
 	TileWindow.super.init(self, args)
 	self.hidden = true
-
 	self.cursorPos = (args.cursorPos or self!.ent.standPos):clone()
 
-	-- override anything
-	if args then
-		for k,v in pairs(args) do
-			self[k] = v
-		end
-	end
+	self.pushViewManual = self.client.view.manual
+	self.client.view.manual = 'TileWindow'
 
-	self?:onMove()
+	self:onMove()
 end
 TileWindow.update = |:|do
 	local client = self.client
@@ -654,17 +658,23 @@ TileWindow.update = |:|do
 				self.cursorPos.z = 0
 			end
 
-			self?:onMove()
+			self:onMove()
 			return true
 		end
 	end
+end
+TileWindow.onMove = |:|do
+	self.client.view.destCenter:set(self.cursorPos:unpack())
 end
 TileWindow.draw3D = |:|do
 	--if (time() * 10) % 2 >= 1 then return end
 	local x,y,z = self.cursorPos:unpack()
 	hiliteTileSurface(self.client:getStage(), x,y,z, colors.red)
 end
-
+TileWindow.close = |:|do
+	self.client.view.manual = self.pushViewManual
+	TileWindow.super.close(self)
+end
 
 --[[
 open a dialog box
@@ -797,6 +807,12 @@ Client.prompt = |:, options, header, args| do
 end
 
 
+--[[
+args:
+	TileWindow args and ...
+	tiles = tiles to choose from
+	getTiles = getter ... TODO it's no dif from just calling it and assigning to args.tiles ...
+--]]
 local TileWithOptionsWindow = TileWindow:subclass()
 TileWithOptionsWindow.init = |:, args| do
 	TileWithOptionsWindow.super.init(self, args)
@@ -895,6 +911,11 @@ Client.pickTile = |:, args| do
 end
 
 
+--[[
+args:
+	TileWithOptionsWindow's args and ...
+	ent is now required instead of optional
+--]]
 BattleMoveWindow = TileWithOptionsWindow:subclass()
 BattleMoveWindow.getTiles = |:|do
 	local ent = self!.ent
@@ -1367,8 +1388,8 @@ Client.PartyWindow.refresh = |:|do
 end
 
 
-Client.InspectTileWindow = TileWindow:subclass()
-Client.InspectTileWindow.init = |:, args| do
+InspectTileWindow = Client.InspectTileWindow := TileWindow:subclass()
+InspectTileWindow.init = |:, args| do
 	-- init statWin before calling super.init because
 	--  it calls onMove which calls chooseTile which references self.statWin
 	local client = args!.client
@@ -1379,15 +1400,11 @@ Client.InspectTileWindow.init = |:, args| do
 	client.winstack:removeObject(self.statWin)
 	client.winstack:insert(#client.winstack, self.statWin)
 
-	Client.InspectTileWindow.super.init(self, args)
-
-	self.pushViewManual = client.view.manual
-	client.view.manual = true
+	InspectTileWindow.super.init(self, args)
 end
-Client.InspectTileWindow.onMove = |:| do
+InspectTileWindow.onMove = |:| do
+	InspectTileWindow.super.onMove(self)
 	local client = self.client
-
-	client.view.destCenter:set(self.cursorPos:unpack())
 
 	local stage = client:getStage()
 	local ents = stage:entsAtPos(self.cursorPos:unpack())
@@ -1402,13 +1419,12 @@ Client.InspectTileWindow.onMove = |:| do
 		self.statWin:setLines{'>Close'}
 	end
 end
-Client.InspectTileWindow.cancel = |:| do
-	self.client.view.manual = self.pushViewManual
+InspectTileWindow.close = |:| do
 	self.statWin:close()
-	self:close()
+	InspectTileWindow.super.close(self)
 end
-Client.InspectTileWindow.chooseTile = |:| do
-	self:cancel()
+InspectTileWindow.chooseTile = |:| do
+	self:close()
 end
 
 
@@ -1422,7 +1438,7 @@ Client.MapOptionsWindow.init = |:,args|do
 		},
 		{
 			text = 'Inspect',
-			onSelect = || Client.InspectTileWindow{
+			onSelect = || InspectTileWindow{
 				client = client,
 				cursorPos = self.army.leader.standPos,
 			},

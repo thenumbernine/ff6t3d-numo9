@@ -149,8 +149,8 @@ scene.updateClient = |:, client|do
 	if gameState.view
 	and client.view.manual
 	then
-		-- don't constantly overwrite destCenter if we're in-battle
-		if not client.army?.battle then
+		-- don't constantly overwrite destCenter if we're in a TileWindow
+		if client.view.manual ~= 'TileWindow' then
 			-- manual means client tracks view-ent
 			client.view.destCenter:set(gameState.view.pos)
 		end

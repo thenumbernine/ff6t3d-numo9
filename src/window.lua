@@ -42,7 +42,7 @@ Window.init = |:,args|do
 	-- if the caller gave us a client, store the army ...
 	-- TODO ArmyWindow does this for a dif army, so don't do this.
 	self.army = self.client?.army
-	-- if the caller wants us to hold it ...
+	-- if the caller wants us to hold it ... used by BattleMoveWindow
 	self.ent = args.ent
 
 	self.fixed = args.fixed
