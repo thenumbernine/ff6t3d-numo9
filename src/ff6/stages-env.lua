@@ -17,36 +17,16 @@ items = require 'items'
 Treasure = require 'treasure'
 Entity = require 'entity'
 
--- here and in ff6/scene.lua's mainThread ...
-local runScript = |f|
-	fork(||do
-		--[[
-		TODO since I'm allowing the army to lag behind,
-		here force them all to catch up to the leader
-		--]]
-		local eventScriptEnv = require 'ff6.event-script-env'
-		inScript = true
-		eventScriptEnv.scriptStopUserControl()	-- disables client, disables further touches ...
-		f()
-		eventScriptEnv.scriptStartUserControl()
-		inScript = false
-	end)
-
-local runScriptName = |callbackKey|do
-	local eventScript = require 'ff6.event-script'
-	local f = eventScript[callbackKey]
-	if not f then return end
-	runScript(f)
-end
-
 -- binding layer
 mapTouch = |callbackKey, triggerEnt, playerEnt|do
-	if inScript then return end	-- if we're mid-cutscene then return
-	runScriptName(callbackKey)
+	if inScript then return end	-- if we're mid-cutscene then don't do touch-events
+	local eventEnv = require 'ff6.event-env'
+	eventEnv.runEventNamed(callbackKey)
 end
 
 npcAct = |callbackKey, npcEnt, clientEnt, client|do
-	runScriptName(callbackKey)
+	local eventEnv = require 'ff6.event-env'
+	eventEnv.runEventNamed(callbackKey)
 end
 
 -- used in src/ff6/stage/*.lua Entrance->TouchTrigger (so I can fix the client.stage)

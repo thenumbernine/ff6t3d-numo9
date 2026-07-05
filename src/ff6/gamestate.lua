@@ -206,8 +206,8 @@ print('setMap', args.mapIndex)
 			n.hidden = false
 			n.solid = true
 		end
-		local eventScript = require 'ff6.event-script'
-		eventScript['map'..args.mapIndex..'_start']?()
+		local events = require 'ff6.events'
+		events['map'..args.mapIndex..'_start']?()
 	-- if this isn't set then do I clear all entities? maybe?
 	else
 		for i,n in ipairs(gameState.currentStage.npcs) do

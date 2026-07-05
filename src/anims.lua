@@ -1,4 +1,5 @@
 local class = require 'ext.class'
+local range = require 'ext.range'
 local vec2 = require 'vec.vec2'
 local applyNamedFields = require 'util'.applyNamedFields
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
@@ -227,10 +228,21 @@ local buildCharAnim40=|name,sheetFrameIndex|do
 			spriteHeight = 3,
 		}, name
 	end):setmetatable(nil)
+
+	local seqs = table.union({}, charSeqs)
+	-- while I'm here, how about some sequences for single-frames
+	-- how else should I specify to use these?
+	for frameIndexPlus1,frameName in ipairs(charFrameNames) do
+		local frameIndex = frameIndexPlus1 - 1
+		seqs['frame'..frameIndex]  = {
+			range(numAngles):mapi(|| {frame=frameName}):setmetatable(SeqFrame),
+		}
+	end
+
 	local anim = {
 		name = name,
 		frames = frames,
-		seqs = charSeqs,
+		seqs = seqs,
 	}
 	anim.frame0 = anim.frames!.standd
 	anim.seq0 = anim.seqs!.stand

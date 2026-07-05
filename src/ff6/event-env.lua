@@ -37,11 +37,11 @@ setfenv(1, env)
 -- here's where functions that the generated code calls to intermediate with my F.C."ROM"s stuff.
 
 -- TODO move gameState to here?
--- or just put common envs between event-script-env and monster-battle-script-env in gameState?
+-- or just put common envs between event-env and monster-battle-script-env in gameState?
 local gameState = require 'ff6.gamestate'
 local formationBattle = gameState!.formationBattle
 
--- used by event-script env:
+-- used by events env:
 sleep = require 'util'.sleep
 battleFlagSet = gameState!.battleFlagSet
 battleFlagGet = gameState!.battleFlagGet
@@ -612,71 +612,79 @@ objSetSprite = |objIndex, spriteIndex| do
 	obj.anim = anims![1+spriteIndex]
 end
 
---[[ this is for animation sequence playbacks
-from everything8215's mapSpriteActions:
-"0x00": "Walking Down 1",
-"0x01": "Facing Down",
-"0x02": "Walking Down 2",
-"0x03": "Walking Up 1",
-"0x04": "Facing Up",
-"0x05": "Walking Up 2",
-"0x06": "Walking Left 1",
-"0x07": "Facing Left",
-"0x08": "Walking Left 2",
-"0x09": "Kneeling, Facing Left",
-"0x0A": "Ready to Attack, Facing Left",
-"0x0B": "Hit",
-"0x0C": "Facing Left, Battle",
-"0x0D": "Back Arm Raised, Facing Left",
-"0x0E": "Front Arm Raised, Facing Left",
-"0x0F": "Arms Up, Facing Left",
-"0x10": "Casting 1",
-"0x11": "Casting 2",
-"0x12": "Knocked Out",
-"0x13": "Eyes Closed, Facing Down",
-"0x14": "Winking",
-"0x15": "Eyes Closed, Facing Left",
-"0x16": "Arms Up, Facing Down",
-"0x17": "Arms Up, Facing Up",
-"0x18": "Angry",
-"0x19": "Waving 1, Facing Down",
-"0x1A": "Waving 2, Facing Down",
-"0x1B": "Waving 1, Facing Up",
-"0x1C": "Waving 2, Facing Up",
-"0x1D": "Laughing 1",
-"0x1E": "Laughing 2",
-"0x1F": "Surprised",
-"0x20": "Looking Down, Facing Down",
-"0x21": "Looking Down, Facing Up",
-"0x22": "Looking Down, Facing Left",
-"0x23": "Head Turned Left, Facing Down",
-"0x24": "Wagging Finger 1",
-"0x25": "Wagging Finger 2",
-"0x26": "Terra: Crying",
-"0x27": "Tent",
-"0x28": "Knocked Out, Alternate",
-"0x29": "NPC: Special",
-"0x2A": "NPC: Waving 1",
-"0x2B": "NPC: Waving 2",
-"0x2C": "NPC: Looking Down",
-"0x2D": "NPC: Special",
-"0x2E": "Riding 1",
-"0x2F": "Riding 2",
-"0x30": "Ramuh: Raising Staff",
-"0x31": "Ramuh: Eyes Closed",
-"0x32": "Special Animation: Frame 1",
-"0x33": "Special Animation: Frame 2",
-"0x34": "Special Animation: Frame 3",
-"0x35": "Special Animation: Frame 4",
-"0x36": "Opera Singer: Mouth Open",
-"0x37": "Opera Singer: Mouth Closed"
-
---]]
+-- this is for animation sequence playbacks
+-- from everything8215's mapSpriteActions:
+local actionToSeq = {
+	[0x00] = {seq='frame'..0x00},	-- Walking Down 1
+	[0x01] = {seq='frame'..0x01},	-- Facing Down
+	[0x02] = {seq='frame'..0x02},	-- Walking Down 2
+	[0x03] = {seq='frame'..0x03},	-- Walking Up 1
+	[0x04] = {seq='frame'..0x04},	-- Facing Up
+	[0x05] = {seq='frame'..0x05},	-- Walking Up 2
+	[0x06] = {seq='frame'..0x06},	-- Walking Left 1
+	[0x07] = {seq='frame'..0x07},	-- Facing Left
+	[0x08] = {seq='frame'..0x08},	-- Walking Left 2
+	[0x09] = {seq='frame'..0x09},	-- Kneeling, Facing Left
+	[0x0A] = {seq='frame'..0x0A},	-- Ready to Attack, Facing Left
+	[0x0B] = {seq='frame'..0x0B},	-- Hit
+	[0x0C] = {seq='frame'..0x0C},	-- Facing Left, Battle
+	[0x0D] = {seq='frame'..0x0D},	-- Back Arm Raised, Facing Left
+	[0x0E] = {seq='frame'..0x0E},	-- Front Arm Raised, Facing Left
+	[0x0F] = {seq='frame'..0x0F},	-- Arms Up, Facing Left
+	[0x10] = {seq='frame'..0x10},	-- Casting 1
+	[0x11] = {seq='frame'..0x11},	-- Casting 2
+	[0x12] = {seq='frame'..0x12},	-- Knocked Out
+	[0x13] = {seq='frame'..0x13},	-- Eyes Closed, Facing Down
+	[0x14] = {seq='frame'..0x14},	-- Winking
+	[0x15] = {seq='frame'..0x15},	-- Eyes Closed, Facing Left
+	[0x16] = {seq='frame'..0x16},	-- Arms Up, Facing Down
+	[0x17] = {seq='frame'..0x17},	-- Arms Up, Facing Up
+	[0x18] = {seq='frame'..0x18},	-- Angry
+	[0x19] = {seq='frame'..0x19},	-- Waving 1, Facing Down
+	[0x1A] = {seq='frame'..0x1A},	-- Waving 2, Facing Down
+	[0x1B] = {seq='frame'..0x1B},	-- Waving 1, Facing Up
+	[0x1C] = {seq='frame'..0x1C},	-- Waving 2, Facing Up
+	[0x1D] = {seq='frame'..0x1D},	-- Laughing 1
+	[0x1E] = {seq='frame'..0x1E},	-- Laughing 2
+	[0x1F] = {seq='frame'..0x1F},	-- Surprised
+	[0x20] = {seq='frame'..0x20},	-- Looking Down, Facing Down
+	[0x21] = {seq='frame'..0x21},	-- Looking Down, Facing Up
+	[0x22] = {seq='frame'..0x22},	-- Looking Down, Facing Left
+	[0x23] = {seq='frame'..0x23},	-- Head Turned Left, Facing Down
+	[0x24] = {seq='frame'..0x24},	-- Wagging Finger 1
+	[0x25] = {seq='frame'..0x25},	-- Wagging Finger 2
+	[0x26] = {seq='frame'..0x26},	-- Terra: Crying
+	[0x27] = {seq='frame'..0x27},	-- Tent
+	[0x28] = {seq='frame'..0x28},	-- Knocked Out, Alternate
+	-- TODO how about these...
+	-- I don't think I'e extracted them ...
+	[0x29] = {seq='wave'},	-- NPC: Special
+	[0x2A] = {seq='wave'},	-- NPC: Waving 1
+	[0x2B] = {seq='wave'},	-- NPC: Waving 2
+	[0x2C] = {seq='frame32'},	-- NPC: Looking Down
+	[0x2D] = {seq='frame38'},	-- NPC: Special
+	[0x2E] = {seq='frame8'},	-- Riding 1
+	[0x2F] = {seq='frame7'},	-- Riding 2
+	[0x30] = {seq='frame25'},	-- Ramuh: Raising Staff
+	[0x31] = {seq='frame19'},	-- Ramuh: Eyes Closed
+	[0x32] = {seq='frame34'},	-- Special Animation: Frame 1
+	[0x33] = {seq='frame35'},	-- Special Animation: Frame 2
+	[0x34] = {seq='frame36'},	-- Special Animation: Frame 3
+	[0x35] = {seq='frame37'},	-- Special Animation: Frame 4
+	[0x36] = {seq='frame29'},	-- Opera Singer: Mouth Open
+	[0x37] = {seq='frame30'},	-- Opera Singer: Mouth Closed
+}
 objAction = |objIndex, actionIndex, hflip| do
 	local obj = getObj(objIndex)
 	if not obj then return end
+	-- TODO hflip versus dirIndex ... and boolean vs nil ...
 	obj.hflip = hflip
-	--obj:runAction(actionIndex)
+	local info = actionToSeq[actionIndex]
+	if not info then return end
+	if info.dir then obj.dirIndex = info.dir end
+	if info.seq then obj.seq = info.seq end
+	-- TODO block until done?
+	sleep(.25)
 end
 
 objEnableCollisionEvent = |objIndex, enabled|do
@@ -1164,5 +1172,28 @@ args:
 	intensity
 --]]
 changeBackgroundPalette=|...|do end
+
+-- here and in ff6/scene.lua's mainThread ...
+runEvent = |f|
+	fork(||do
+		--[[
+		TODO since I'm allowing the army to lag behind,
+		here force them all to catch up to the leader
+		--]]
+		local eventEnv = require 'ff6.event-env'
+		inScript = true
+		eventEnv.scriptStopUserControl()	-- disables client, disables further touches ...
+		f()
+		eventEnv.scriptStartUserControl()
+		inScript = false
+	end)
+
+runEventNamed = |callbackKey|do
+	-- require loop so it goes in the func...
+	local events = require 'ff6.events'
+	local f = events[callbackKey]
+	if not f then return end
+	runEvent(f)
+end
 
 return env

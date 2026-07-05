@@ -15,8 +15,8 @@ local jobs = require 'jobs'
 ----------------------------------------------------------------
 
 local gameState = require 'ff6.gamestate'
-local eventScriptEnv = require 'ff6.event-script-env'
-local eventScript = require 'ff6.event-script'
+local eventEnv = require 'ff6.event-env'
+local events = require 'ff6.events'
 
 -- TODO get rid of scenes, just use the game script start function
 local scene = {}
@@ -103,13 +103,8 @@ scene.startClient = |:, client, loaded|do
 			ns.solid = false
 		end
 
-		local mainThread = not loaded and fork(||do
-			inScript = true
-			eventScriptEnv.scriptStopUserControl()
-			eventScript.GameStart()
-			eventScriptEnv.scriptStartUserControl()
-			inScript = false
-		end)
+		-- TODO here and src/ff6/stages-env.lua's runScript, same...
+		local mainThread = not loaded and eventEnv.runEventNamed'GameStart'
 	else	-- if loaded
 		-- should we run the loaded map thread?
 		-- yes but only if we entered the map using a 'run start script' flag, right?
@@ -133,12 +128,12 @@ end
 
 scene.update = |:|do
 	local t = time()
-	for i,timer in ipairs(eventScriptEnv.timers) do
+	for i,timer in ipairs(eventEnv.timers) do
 		if timer.cb
 		and timer.endTime <= t then
 			timer.cb()
 			-- clear? or multiple callbacks?
-			eventScriptEnv.timers[i] = {}
+			eventEnv.timers[i] = {}
 		end
 	end
 end
@@ -170,9 +165,9 @@ local UI = require 'ui'
 scene.preDrawUI = |:, client|do
 -- [=[
 -- TODO TODO TODO why is the lightmap being drawn with the solid rect?
-	if eventScriptEnv.fadeAmount > 0 then
+	if eventEnv.fadeAmount > 0 then
 		poke(ramaddr'HD2DFlags', 1) -- this fixes the lightmap bug but kills shadows ...
-		local l = math.floor(31 * math.clamp(eventScriptEnv.fadeAmount, 0, 1))
+		local l = math.floor(31 * math.clamp(eventEnv.fadeAmount, 0, 1))
 		local c = l
 			| (l << 5)
 			| (l << 10)
@@ -189,12 +184,12 @@ scene.preDrawUI = |:, client|do
 		poke(ramaddr'HD2DFlags', 0)
 	end
 	-- flash before fade or after?
-	if eventScriptEnv.flashAmount > 0 then
+	if eventEnv.flashAmount > 0 then
 		poke(ramaddr'HD2DFlags', 1) -- this fixes the lightmap bug but kills shadows ...
-		local c = peekw(blobaddr'palette' + (eventScriptEnv.flashColorIndex << 1))	-- TODO which blob
-		local r = (c & 0x1f) * eventScriptEnv.flashAmount
-		local g = ((c >> 5) & 0x1f) * eventScriptEnv.flashAmount
-		local b = ((c >> 10) & 0x1f) * eventScriptEnv.flashAmount
+		local c = peekw(blobaddr'palette' + (eventEnv.flashColorIndex << 1))	-- TODO which blob
+		local r = (c & 0x1f) * eventEnv.flashAmount
+		local g = ((c >> 5) & 0x1f) * eventEnv.flashAmount
+		local b = ((c >> 10) & 0x1f) * eventEnv.flashAmount
 		pokew(ramaddr'blendColor', r | (g << 5) | (b << 10) | 0x8000)
 		blend(4)	-- add with constant color
 		rect(0, 0, UI.size.x * 8, UI.size.y * 8, colors.black)
@@ -206,8 +201,8 @@ scene.preDrawUI = |:, client|do
 --[=[ does using spr() over rect() fix anything?
 -- this is all probably because i have multiple color attachments and blend with multiple color attachments is undefined
 --  unless you use glEnablei(GL_BLEND, attachment#), but that's not available until GLES 3.2, which means it's not in WebGL 2....
-	--if eventScriptEnv.fadeAmount <= 0 then return end
-	local l = math.floor(31 * eventScriptEnv.fadeAmount)
+	--if eventEnv.fadeAmount <= 0 then return end
+	local l = math.floor(31 * eventEnv.fadeAmount)
 	local c = l
 		| (l << 5)
 		| (l << 10)

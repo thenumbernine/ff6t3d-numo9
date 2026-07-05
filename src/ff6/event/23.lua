@@ -1,0 +1,381 @@
+return |env|do setfenv(1, env)
+---------------- map23_ ----------------
+-- Intro Cutscene Narshe North Cliff
+
+--_0cd4a8:
+map23_touch0=||do
+	if not mapFlagGet(572) or mapFlagGet(573) then return end
+	createObj(26)
+	objSetVisible(26, true)
+	sortObjects()
+	objScript{objIndex=26, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 3)
+	end}
+	objScript{objIndex=26, block=true, cb=|objIndex|do
+		objJump(objIndex)
+		objSetDir(objIndex, 1)
+		sleep(4/15)
+	end}
+	objScript{objIndex=26, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 3)
+	end}
+	objSetVisible(26, false)
+	sortObjects()
+	mapFlagSet(573, true)
+	mapFlagSet(mapFlagIndex.Narshe_Cliffs_LoneWolfMog, true)
+	createObj(28)
+	createObj(27)
+	objSetVisible(28, true)
+	objSetVisible(27, true)
+	sortObjects()
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 9, false)
+	end}
+	mapFlagSet(1603, false)
+	setUserControl(true)
+end
+
+--_0cd4dd:
+map23_touch1=||do
+	if not mapFlagGet(573) or mapFlagGet(575) then return end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 0)
+	end}
+	if not mapFlagGet(559) then map23_touch2() end
+end
+
+--_0cd4f1:
+map23_touch3=||do
+	if not mapFlagGet(573) or mapFlagGet(575) then return end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 0)
+	end}
+	map23_touch2()
+end
+
+--_0cd4fe:
+map23_touch2=||do
+	if not mapFlagGet(573) or mapFlagGet(575) then return end
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objDisableAnimation(objIndex)
+		objMove(objIndex, 2, 1)
+		objEnableAnimation(objIndex)
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1/2)
+	dialog"Halt!\nDon't move or this one's dust…!"
+	sleep(1/2)
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 9, false)
+	end}
+	setUserControl(true)
+	mapFlagSet(574, true)
+	startTimer{duration=240, flags=2, cb=||do
+		if not mapFlagGet(574) or mapFlagGet(575) then return end
+		setUserControl(false)
+		stopTimer(0)
+		objScript{objIndex=28, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		sleep(1/2)
+		for i=1,4 do
+			objScript{objIndex=28, block=true, cb=|objIndex|do
+				objAction(objIndex, 35, false)
+			end}
+			objScript{objIndex=28, block=true, cb=|objIndex|do
+				objAction(objIndex, 35, true)
+			end}
+		end
+		objScript{objIndex=28, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		dialog("Kupo!!", {bottomOfScreen=true})
+		objScript{objIndex=28, cb=|objIndex|do
+			while true do
+				objAction(objIndex, 26, false)
+				sleep(1/15)
+				objAction(objIndex, 13, true)
+				sleep(1/15)
+				objAction(objIndex, 28, false)
+				sleep(1/15)
+				objAction(objIndex, 14, false)
+				sleep(1/15)
+			end
+		end}
+		dialog("G'heh!\nGot a wild one, here…!\nUwaaa!", {bottomOfScreen=true})
+		sleep(6/4)
+		objSetSolid(27, false)
+		objSetSolid(28, false)
+		objScript{objIndex=27, cb=|objIndex|do
+			objDisableAnimation(objIndex)
+			objSetDir(objIndex, 3)
+			objSetSpeed(objIndex, 4)
+			objJump(objIndex)
+			objMove(objIndex, 1, 3)
+			objSetDir(objIndex, 0)
+			objDisableAnimation(objIndex)
+		end}
+		objScript{objIndex=28, block=true, cb=|objIndex|do
+			objDisableAnimation(objIndex)
+			objAction(objIndex, 31, false)
+			objSetSpeed(objIndex, 4)
+			objJump(objIndex)
+			objMove(objIndex, 3, 4)
+			objAction(objIndex, 9, false)
+			objDisableAnimation(objIndex)
+		end}
+		playSound(187)
+		shakeScreen(243)
+		sleep(1)
+		dialog("\n[TAB 5]Grrrr…\n[TAB 5]You'll never get this\n[TAB 5]“Gold Hairpin”![END]Ku", {hideBG=true,bottomOfScreen=true})
+		mapFlagSet(mapFlagIndex.Narshe_Cliffs_BlockedBridge, true)
+		createObj(29)
+		objSetVisible(29, true)
+		sortObjects()
+		mapFlagSet(575, true)
+		objSetSolid(27, true)
+		objSetSolid(28, true)
+		setUserControl(true)
+	end}
+end
+
+--_0cd523:
+map23_touch4=map23_touch5:=map23_touch6:=||do
+	if mapFlagGet(575) then return end
+	stopTimer(0)
+	setUserControl(true)
+end
+
+--_0cd594:
+map23_npc11=||do
+	if not mapFlagGet(575) then return end
+	dialog"Took the treasure from Lone Wolf, the pickpocket!\n[CLEAR]\n\n[TAB 6]Got “Gold Hairpin”![END]"
+	sleep(1/2)
+	giveItem(205)
+	dialog("\n\n\nKupo…", {hideBG=true,bottomOfScreen=true})
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+	end}
+	sleep(1/2)
+	playSound(186)
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		changeLayerPriority(2)
+		objSetSpeed(objIndex, 4)
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 22, false)
+		objMove(objIndex, 2, 8)
+	end}
+	objSetVisible(28, false)
+	sortObjects()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 4)
+		objSetSpeed(objIndex, 2)
+	end}
+	sleep(1)
+	dialog"WOLF: Hmmm…if this is how it's gonna be then…take this!"
+	objSetSolid(27, false)
+	playSound(186)
+	objScript{objIndex=27, block=true, cb=|objIndex|do
+		changeLayerPriority(3)
+		objDisableAnimation(objIndex)
+		objSetSpeed(objIndex, 3)
+		objSetDir(objIndex, 1)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 1, 2)
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 2, 4)
+	end}
+	objSetVisible(27, false)
+	sortObjects()
+	objSetVisible(29, false)
+	sortObjects()
+	mapFlagSet(mapFlagIndex.Narshe_Cliffs_LoneWolfMog, false)
+	mapFlagSet(mapFlagIndex.Narshe_Cliffs_BlockedBridge, false)
+	objSetSolid(27, true)
+	setUserControl(true)
+end
+
+--_0cd5df:
+map23_npc12=||do
+	if not mapFlagGet(575) then return end
+	charResetStats(10, 10)
+	createObj(10)
+	objSetSprite(10, 10)
+	objSetPal(10, 5)
+	mapFlagSet(762, true)
+	mapFlagSet(746, true)
+	sortObjects()
+	objScript{objIndex=49, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 3)
+		objEnableAnimation(objIndex)
+	end}
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+		objJump(objIndex)
+		objMove(objIndex, 1, 1)
+		sleep(6/15)
+	end}
+	mapFlagSet(mapFlagIndex.songOverride, true)
+	playSong(49)
+	dialog"Thankupo!"
+	sleep(1/2)
+	for i=1,6 do
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+	end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	dialog"Can you talk?!"
+	sleep(1/2)
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	for i=1,12 do
+		objScript{objIndex=28, block=true, cb=|objIndex|do
+			objAction(objIndex, 29, false)
+		end}
+		objScript{objIndex=28, block=true, cb=|objIndex|do
+			objAction(objIndex, 30, false)
+		end}
+	end
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objAction(objIndex, 29, false)
+	end}
+	objSetVisible(49, false)
+	objSetVisible(27, false)
+	objSetVisible(16, false)
+	sortObjects()
+	_0ad00f()
+	setScreenLocked(true)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 2)
+	end}
+	dialog("Human-loving, fast-talking,\nstreet-smart, SLAM-dancing…\nMoogle…", {hideBG=true,bottomOfScreen=true})
+	sleep(1/2)
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	fadeOut()
+	waitForFade()
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 1, 2)
+	end}
+	setScreenLocked(false)
+	charSetName(10, 10)
+	charNameChange(10)
+	createObj(16)
+	createObj(27)
+	objSetVisible(49, true)
+	objSetVisible(27, true)
+	objSetVisible(16, true)
+	sortObjects()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=27, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	fadeIn()
+	waitForFade()
+	_0ad015()
+	sleep(1/2)
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	sleep(1/2)
+	dialog"That old psycho, Ramuh, came to me in a dream and told me to be expectin' you!\n[CLEAR]\nAnd now… [PAUSE] I'm… [PAUSE]\ngonna join your party!"
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objJumpHigh(objIndex)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objAction(objIndex, 25, false)
+	end}
+	sleep(6/4)
+	dialog"WOLF: Hmmm…if this is how it's gonna be then…take this!"
+	objSetSolid(27, false)
+	playSound(186)
+	objScript{objIndex=27, block=true, cb=|objIndex|do
+		changeLayerPriority(3)
+		objDisableAnimation(objIndex)
+		objSetSpeed(objIndex, 3)
+		objSetDir(objIndex, 1)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 1, 2)
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 2, 4)
+	end}
+	objSetVisible(27, false)
+	sortObjects()
+	objSetSolid(27, true)
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 2)
+	end}
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 4)
+	end}
+	sleep(2)
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"I'll wait in the airship, kupo!"
+	sleep(1/2)
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objAction(objIndex, 25, false)
+	end}
+	sleep(1)
+	objSetSolid(28, false)
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 2, 4)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 2)
+	end}
+	objSetVisible(28, false)
+	sortObjects()
+	mapFlagSet(mapFlagIndex.songOverride, false)
+	mapFlagSet(671, true)
+	objSetVisible(29, false)
+	sortObjects()
+	mapFlagSet(mapFlagIndex.Narshe_Cliffs_LoneWolfMog, false)
+	mapFlagSet(mapFlagIndex.Narshe_Cliffs_BlockedBridge, false)
+	setUserControl(true)
+end
+
+end	-- setfenv
