@@ -6532,9 +6532,9 @@ _0ca93d=||do
 	mapFlagSet(1552, true)
 	mapFlagSet(303, true)
 	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0d}, noFadeIn=true, useStartEvent=true}
-	party[1]:setMap(51)
-	party[2]:setMap(51)
-	party[3]:setMap(51)
+	partySetMap(1, 51)
+	partySetMap(2, 51)
+	partySetMap(3, 51)
 	sortObjects()
 	partySetActive(1)
 	sortObjects()

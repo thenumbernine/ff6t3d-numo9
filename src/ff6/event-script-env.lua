@@ -558,6 +558,17 @@ partySetActive = |partyIndex|do
 	if army then army.hidden = false end
 end
 
+partySetMap = |partyIndex, mapIndex|do
+	assert.ge(partyIndex, 1)
+	assert.le(partyIndex, 3)
+	local army = gameState.client.armies[partyIndex]
+	-- TODO to what position on the stage?
+	local loadStage = require 'stages'.loadStage
+	local stageIndexForName = require 'stages'.stageIndexForName
+	local destStage = loadStage(stageIndexForName!["generated maps #"..math.floor(mapIndex)])
+	army:moveToStage(destStage)
+end
+
 -- ???
 -- let me guess, this copies from 'partySetChars' sram contents to 'charSetParty' whatever contents
 -- it usually come right after objSetVisible on 49, 50, 51, 52
@@ -601,6 +612,66 @@ objSetSprite = |objIndex, spriteIndex| do
 	obj.anim = anims![1+spriteIndex]
 end
 
+--[[ this is for animation sequence playbacks
+from everything8215's mapSpriteActions:
+"0x00": "Walking Down 1",
+"0x01": "Facing Down",
+"0x02": "Walking Down 2",
+"0x03": "Walking Up 1",
+"0x04": "Facing Up",
+"0x05": "Walking Up 2",
+"0x06": "Walking Left 1",
+"0x07": "Facing Left",
+"0x08": "Walking Left 2",
+"0x09": "Kneeling, Facing Left",
+"0x0A": "Ready to Attack, Facing Left",
+"0x0B": "Hit",
+"0x0C": "Facing Left, Battle",
+"0x0D": "Back Arm Raised, Facing Left",
+"0x0E": "Front Arm Raised, Facing Left",
+"0x0F": "Arms Up, Facing Left",
+"0x10": "Casting 1",
+"0x11": "Casting 2",
+"0x12": "Knocked Out",
+"0x13": "Eyes Closed, Facing Down",
+"0x14": "Winking",
+"0x15": "Eyes Closed, Facing Left",
+"0x16": "Arms Up, Facing Down",
+"0x17": "Arms Up, Facing Up",
+"0x18": "Angry",
+"0x19": "Waving 1, Facing Down",
+"0x1A": "Waving 2, Facing Down",
+"0x1B": "Waving 1, Facing Up",
+"0x1C": "Waving 2, Facing Up",
+"0x1D": "Laughing 1",
+"0x1E": "Laughing 2",
+"0x1F": "Surprised",
+"0x20": "Looking Down, Facing Down",
+"0x21": "Looking Down, Facing Up",
+"0x22": "Looking Down, Facing Left",
+"0x23": "Head Turned Left, Facing Down",
+"0x24": "Wagging Finger 1",
+"0x25": "Wagging Finger 2",
+"0x26": "Terra: Crying",
+"0x27": "Tent",
+"0x28": "Knocked Out, Alternate",
+"0x29": "NPC: Special",
+"0x2A": "NPC: Waving 1",
+"0x2B": "NPC: Waving 2",
+"0x2C": "NPC: Looking Down",
+"0x2D": "NPC: Special",
+"0x2E": "Riding 1",
+"0x2F": "Riding 2",
+"0x30": "Ramuh: Raising Staff",
+"0x31": "Ramuh: Eyes Closed",
+"0x32": "Special Animation: Frame 1",
+"0x33": "Special Animation: Frame 2",
+"0x34": "Special Animation: Frame 3",
+"0x35": "Special Animation: Frame 4",
+"0x36": "Opera Singer: Mouth Open",
+"0x37": "Opera Singer: Mouth Closed"
+
+--]]
 objAction = |objIndex, actionIndex, hflip| do
 	local obj = getObj(objIndex)
 	if not obj then return end
