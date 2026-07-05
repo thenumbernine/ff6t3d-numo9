@@ -1086,6 +1086,10 @@ end
 BattleEnt.update = |:| do
 	BattleEnt.super.update(self)
 
+	-- if it was already removed then don't update it
+	--  esp since its .army is now gone
+	if self.removeMe == true then return end
+
 	-- TODO this vs .dead vs hp==0 ...
 	if self:countsTowardsLose() then return end
 
