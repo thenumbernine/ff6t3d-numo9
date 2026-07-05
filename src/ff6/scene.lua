@@ -149,8 +149,11 @@ scene.updateClient = |:, client|do
 	if gameState.view
 	and client.view.manual
 	then
-		-- manual means client tracks view-ent
-		client.view.destCenter:set(gameState.view.pos)
+		-- don't constantly overwrite destCenter if we're in-battle
+		if not client.army?.battle then
+			-- manual means client tracks view-ent
+			client.view.destCenter:set(gameState.view.pos)
+		end
 	else
 		-- not-manual means view-ent tracks client?
 		local leader = client?.army?.leader

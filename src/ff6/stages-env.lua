@@ -20,6 +20,10 @@ Entity = require 'entity'
 -- here and in ff6/scene.lua's mainThread ...
 local runScript = |f|
 	fork(||do
+		--[[
+		TODO since I'm allowing the army to lag behind,
+		here force them all to catch up to the leader
+		--]]
 		local eventScriptEnv = require 'ff6.event-script-env'
 		inScript = true
 		eventScriptEnv.scriptStopUserControl()	-- disables client, disables further touches ...
