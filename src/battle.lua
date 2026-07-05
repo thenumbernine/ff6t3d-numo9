@@ -335,7 +335,19 @@ Battle.endBattle = |:|do
 	-- remove monsters after battle
 	for _,army in ipairs(self.armies) do
 		if not army.client then
+			--[[ invalidates army.ents iterator
+			for _,ent in ipairs(army.ents) do
+				ent:delete()
+			end
+			--]]
+			--[[ giving me weird BattleEnt.update .army is missing problems
 			army:deleteAll()
+			--]]
+			-- [[
+			for _,ent in ipairs(table(army.ents)) do
+				ent:delete()
+			end
+			--]]
 		end
 	end
 
@@ -375,7 +387,7 @@ Battle.incrementTimers = |:|do
 
 					-- are we in a charging action?
 					if ent.chargeAction then
-						ent.chargeActionTime = ent.chargeActionTime - deltaCharge
+						ent.chargeActionTime -= deltaCharge
 						if ent.chargeActionTime <= 0 then
 							ent.chargeAction()
 							ent.chargeAction = nil

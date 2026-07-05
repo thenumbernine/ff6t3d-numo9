@@ -123,12 +123,13 @@ xpcall(||do
     {name="skillPassive1", ofs=74, size=2},
     {name="skillPassive2", ofs=76, size=2},
     {name="skillPassive3", ofs=78, size=2},
+    {name="stage", ofs=80, size=2},
   },
-  size=80,
+  size=82,
 },
 {
   name="armies",
-  ofs=2562,
+  ofs=2626,
   count=32,
   fields={
     {
@@ -144,11 +145,11 @@ xpcall(||do
   },
   size=5,
 },
-{name="leadArmy", ofs=2722, size=1},
-{name="gold", ofs=2723, size=4},
+{name="leadArmy", ofs=2786, size=1},
+{name="gold", ofs=2787, size=4},
 {
   name="backpack",
-  ofs=2727,
+  ofs=2791,
   count=256,
   fields={
     {name="item", ofs=0, size=2},
@@ -156,10 +157,9 @@ xpcall(||do
   },
   size=4,
 },
-{name="stage", ofs=3751, size=2},
 {
   name="gameState",
-  ofs=3753,
+  ofs=3815,
   count=1,
   fields={
     {name="battleFlagByte0", ofs=0, size=1},
@@ -520,13 +520,15 @@ xpcall(||do
   },
   size=356,
 },
-{name="done", ofs=4109, size=0},
+{name="done", ofs=4171, size=0},
 -- END AUTOGEN --
 
 		}
 	}
 
 	Client.load = |:|do
+		local loadStage = require 'stages'.loadStage
+
 		local readfields
 local fieldstack = table()
 		readfields = |fields, addr| do
@@ -592,14 +594,11 @@ trace(tstamp(), 'readfields() end')
 		}
 		--]]
 
-		local loadStage = require 'stages'.loadStage
-		local stage = loadStage(o.stage, self)
-
 		local entForIndex = {}
 		for i,srcent in ipairs(o.ents) do
+trace('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
 			-- whats an indicator of the ent field existence?
 			if srcent.hpMax and srcent.hpMax > 0 then
-trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 				srcent.gender = BattleEnt.genders[1+srcent.gender]
 				srcent.job = jobs[1+srcent.job]
 				for _,field in ipairs(BattleEnt.equipFields) do
@@ -609,9 +608,10 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 					srcent[field] = skills[1+srcent[field]]
 				end
 
+				srcent.stage = srcent.stage > 0 and loadStage(srcent.stage, self) or nil
+
 				srcent.standPos = vec3(srcent.posx, srcent.posy, srcent.posz)
 				srcent.onAct = BattleEnt.recruitableOnAct
-				srcent.stage = stage
 				entForIndex[i-1] = BattleEnt(srcent)
 			end
 		end
@@ -708,7 +708,7 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 			end
 		end
 
-		self.stage = loadStage(o.gameState[1].stage, self)
+		self.stage = o.gameState[1].stage > 0 and loadStage(o.gameState[1].stage, self) or nil
 		--]]
 	end
 
@@ -879,6 +879,10 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 				-- max skills 64k
 				pushword(j, field)
 			end
+
+			local stage = ent.stage
+			pushword(stage and stage!.index or 0, 'stage')
+
 			-- TODO job skills learn stuff, which ones youve learned so far
 			reportstructend'ents'
 		end
@@ -933,9 +937,6 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 			reportstructend'backpack'
 		end
 
-		local stage = self.army.leader.stage
-		pushword(stage!.index, 'stage')
-
 		-- [[
 		local gameState = require 'ff6.gamestate'	-- hmm ... this and multiplayer?
 		reportstructbegin('gameState', 1)
@@ -960,7 +961,7 @@ trace('building ent'..(i-1)..' with hpMax '..tostring(srcent.hpMax))
 		end
 
 		local stage = self.stage
-		pushword(stage!.index, 'stage')
+		pushword(stage and stage!.index or 0, 'stage')
 
 		-- TODO character and npcState as well? [16+32] .solid and .hidden's <-> 8 bytes
 		-- TODO eventually, parent-map too

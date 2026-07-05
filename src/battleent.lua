@@ -318,7 +318,8 @@ end
 BattleEnt.delete = |:|do
 	if self.army then
 		self.army:removeEnt(self)
-		self.army = nil
+		-- leave .army for debugging in case something goes wrong.
+		--self.army = nil
 	end
 
 	local Battle = require 'battle'
@@ -1281,6 +1282,8 @@ end
 
 BattleEnt.endBattle = |:|do
 	self.battle = nil
+	self.chargeActionTime = nil
+	self.chargeAction = nil
 	-- reset attributes?
 	self:removeAttributes(self.attributes)
 end
