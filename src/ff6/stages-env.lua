@@ -16,11 +16,17 @@ anims = require 'anims'
 items = require 'items'
 Treasure = require 'treasure'
 Entity = require 'entity'
+getWalkSpeedFromFF6 = require 'ff6.gamestate'.getWalkSpeedFromFF6
+getDirFromFF6 = gameState!.getDirFromFF6
 
 -- binding layer
 mapTouch = |func, triggerEnt, playerEnt|do
 	local eventEnv = require 'ff6.event-env'
 	if eventEnv.inScript then return end	-- if we're mid-cutscene then don't do touch-events
+	-- make sure the party is on the touch-trigger...
+	for _,ent in ipairs(playerEnt?.army?.ents or {}) do
+		ent:setStandPos(triggerEnt.standPos:unpack())
+	end
 	eventEnv.runEvent(func)
 end
 
@@ -37,7 +43,7 @@ entranceSetMap = |args| |touchTriggerEnt, who| do
 	local client = army.client
 	if not client then return end
 
-print('entranceSetMap', args.mapIndex)		
+print('entranceSetMap', args.mapIndex)
 	setMap{
 		mapIndex = args!.mapIndex,
 		pos = args!.pos,	-- not flipped so setMap() can flip it

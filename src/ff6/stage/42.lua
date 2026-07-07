@@ -21,8 +21,8 @@ return {
 			anim = anims[1+153],
 			palette = paletteBlobIndexForName!['Characters #1'] + (2 >> 4),
 			paletteOffset = (2 & 0xf) << 4,
-			dirIndex = 3 & (1 - 0),
-			walkSpeed = (1 << 3) * 15 / 16,
+			dirIndex = getDirFromFF6(0),
+			walkSpeed = getWalkSpeedFromFF6(3),
 			onAct = |...| npcAct("map42_npc0", ...)
 		}
 

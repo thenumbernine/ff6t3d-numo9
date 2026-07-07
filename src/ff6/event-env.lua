@@ -47,6 +47,8 @@ battleFlagSet = gameState!.battleFlagSet
 battleFlagGet = gameState!.battleFlagGet
 battleFlagToggle = gameState!.battleFlagToggle
 setMap = gameState!.setMap
+getWalkSpeedFromFF6 = gameState!.getWalkSpeedFromFF6
+getDirFromFF6 = gameState!.getDirFromFF6
 
 scriptStopUserControl = ||do
 	local gameState = require 'ff6.gamestate'
@@ -333,7 +335,7 @@ objects:
 48 = view
 49-52 = current party
 --]]
-local getObj = |objIndex| do
+getObj = |objIndex| do
 	if objIndex < 16 then
 		local ch = gameState.characters[1+objIndex]
 		if not ch then error("failed to find character "..objIndex) end
@@ -579,7 +581,12 @@ end
 updateParty=||do
 end
 
+-- cmd 0x7b
 restorePreviousParty=||do
+end
+
+-- cmd 0x82
+resetPreviousParty=||do
 end
 
 -- this is run from object-script mode I guess?
@@ -687,8 +694,9 @@ objAction = |objIndex, actionIndex, hflip| do
 	if not info then return end
 	if info.dir then obj.dirIndex = info.dir end
 	if info.seq then
-		--obj:runAnim(info.seq)
-		obj.seq = info.seq
+		-- ... for how long?
+		obj:runAnim(info.seq)
+		--obj.seq = info.seq
 	end
 	-- TODO block until done?
 	sleep(.25)
@@ -782,7 +790,7 @@ objSetSpeed = |objIndex, walkSpeed|do
 --print('objIndex', objIndex, 'obj', getObj(objIndex))
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj.walkSpeed = (1 << walkSpeed) * 15 / 16
+	obj.walkSpeed = getWalkSpeedFromFF6(walkSpeed)
 end
 
 objSetPos = |objIndex, x, y|do
@@ -821,7 +829,7 @@ objSetDir = |objIndex, ff6dir|do
 	-- convert from theirs (clock hand) to mine (graph angle)
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj.dirIndex = (1 - ff6dir) & 3
+	obj.dirIndex = getDirFromFF6(ff6dir)
 end
 
 objMove = |objIndex, ff6dir, dist| do
@@ -907,6 +915,8 @@ objSetVehicle = |objIndex, vehicleIndex, showRider| do
 	local obj = getObj(objIndex)
 	if not obj then return end
 	-- should this set magitek or should status flag 8 set magitek?
+	-- between terra flashback and mines, they call 'objSetVehicle(1,0,false)
+	--[[
 	if vehicleIndex == 2 then
 		obj.magitek = true
 	-- TODO other vehicles?
@@ -914,6 +924,7 @@ objSetVehicle = |objIndex, vehicleIndex, showRider| do
 		obj.magitek = nil
 	end
 	-- TODO showRider or not
+	--]]
 end
 
 objIncHP=|objIndex, x|do
@@ -1079,6 +1090,8 @@ stopTimer=|timerIndex|do
 	timers[1+timerIndex] = {}
 end
 
+-- TODO I gotta redo this to parse cmds
+-- recursive calls is messing with async windows and script
 local lastWin
 local promptIndex
 dialog = |text, args| do
@@ -1144,9 +1157,7 @@ print('got promptIndex', promptIndex)
 	if args?.async then
 		local th = fork(||do
 			local win = gameState.client:dialog(text, args)
-			while not win.closed do
-				yield()
-			end
+			win:doModal()
 		end)
 		local _, win = coroutine.resume(th)
 		assert(win, "expected win")	-- it has to run to the first yield, right?
@@ -1200,7 +1211,12 @@ runEvent = |func| do
 	if func == nil then return end
 	if type(func) == 'string' then
 		local events = require 'ff6.events'
-		func = events![func]
+		local x = events[func]
+		if not x then
+--print('runEvent failed to find', func)	-- some aren't there
+			return
+		end
+		func = x
 	end
 	assert.type(func, 'function')
 	return fork(||do

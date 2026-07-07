@@ -265,7 +265,7 @@ these are all outside vs inside flags:
 		f:write("\t\t\tpalette = paletteBlobIndexForName!['Characters #1'] + ("..n.palette.." >> 4),\n")
 		f:write('\t\t\tpaletteOffset = ('..n.palette..' & 0xf) << 4,\n')
 
-		f:write('\t\t\tdirIndex = 3 & (1 - '..n.direction_or_type..'),\n')
+		f:write('\t\t\tdirIndex = getDirFromFF6('..n.direction_or_type..'),\n')
 
 		if n.movement == 0 then	-- none
 		elseif n.movement == 1 then -- user
@@ -277,7 +277,7 @@ these are all outside vs inside flags:
 		else
 			f:write('\t\t\tmovementIsUnknown_TODO = '..n.movement..',\n')
 		end
-		f:write('\t\t\twalkSpeed = (1 << '..n.speed..') * 15 / 16,\n')
+		f:write('\t\t\twalkSpeed = getWalkSpeedFromFF6('..n.speed..'),\n')
 		f:write('\t\t\tonAct = |...| npcAct("map'..mapIndex..'_npc'..npcIndex..'", ...)\n')
 		f:write('\t\t}\n')
 	end

@@ -69,6 +69,7 @@ scene.startClient = |:, client, loaded|do
 			dirIndex = 0,
 			army = client.armies[5],
 			hidden = true,
+			anim = anims.imp,
 		}
 		-- TODO dist and alt, but they are now based on zoomParam...
 		client.view.manual = true

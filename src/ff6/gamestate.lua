@@ -142,6 +142,14 @@ local formationBattle = gameState.formationBattle := |formationIndex|do
 	end
 end
 
+-- where 2 = normal and 3 = sprint shoes and 5 = obj-script-only
+gameState.getWalkSpeedFromFF6 = |walkSpeed| 15 / 16 * (1 << walkSpeed)
+
+-- game dirs: 0=up, 1=right, 2=down, 3=left
+-- my dirs: 0=right, 1=up, 2=left, 3=down
+gameState.getDirFromFF6 = |ff6dir| 3 & (1 - ff6dir)
+
+
 gameState.objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
 
 gameState.setMap = |args|do
@@ -200,23 +208,27 @@ print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(a
 		for i,n in ipairs(gameState.currentStage.npcs) do
 			n.hidden = false
 			n.solid = true
+			n.walkSpeed = getWalkSpeedFromFF6(2)
 		end
 		-- store in npcState as well?
 		for _,n in ipairs(npcState) do
 			n.hidden = false
 			n.solid = true
+			n.walkSpeed = getWalkSpeedFromFF6(2)
 		end
 		local events = require 'ff6.events'
 		events['map'..args.mapIndex..'_start']?()
 	-- if this isn't set then do I clear all entities? maybe?
 	else
 		for i,n in ipairs(gameState.currentStage.npcs) do
-			n.hidden = true
-			n.solid = false
+			n.hidden = false
+			n.solid = true
+			n.walkSpeed = getWalkSpeedFromFF6(2)
 		end
 		for _,n in ipairs(npcState) do
-			n.hidden = true
-			n.solid = false
+			n.hidden = false
+			n.solid = true
+			n.walkSpeed = getWalkSpeedFromFF6(2)
 		end
 	end
 --]]

@@ -21,8 +21,8 @@ return {
 			anim = anims[1+52],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
-			dirIndex = 3 & (1 - 2),
-			walkSpeed = (1 << 2) * 15 / 16,
+			dirIndex = getDirFromFF6(2),
+			walkSpeed = getWalkSpeedFromFF6(2),
 			onAct = |...| npcAct("map50_npc0", ...)
 		}
 		-- maps[50].npcs[1] = {script=0x05eb3, palette=0x1, flag=0x309, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x3a, y=0x12, speed=0x2, graphics=52, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x3, animation=0x0}
@@ -32,8 +32,8 @@ return {
 			anim = anims[1+52],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
-			dirIndex = 3 & (1 - 2),
-			walkSpeed = (1 << 2) * 15 / 16,
+			dirIndex = getDirFromFF6(2),
+			walkSpeed = getWalkSpeedFromFF6(2),
 			onAct = |...| npcAct("map50_npc1", ...)
 		}
 		-- maps[50].npcs[2] = {script=0x05eb3, palette=0x1, flag=0x309, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x31, y=0x0b, speed=0x2, graphics=52, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x3, animation=0x0}
@@ -43,8 +43,8 @@ return {
 			anim = anims[1+52],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
-			dirIndex = 3 & (1 - 2),
-			walkSpeed = (1 << 2) * 15 / 16,
+			dirIndex = getDirFromFF6(2),
+			walkSpeed = getWalkSpeedFromFF6(2),
 			onAct = |...| npcAct("map50_npc2", ...)
 		}
 		-- maps[50].npcs[3] = {script=0x05eb3, palette=0x1, flag=0x309, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x31, y=0x0c, speed=0x2, graphics=52, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x3, animation=0x0}
@@ -54,8 +54,8 @@ return {
 			anim = anims[1+52],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
-			dirIndex = 3 & (1 - 2),
-			walkSpeed = (1 << 2) * 15 / 16,
+			dirIndex = getDirFromFF6(2),
+			walkSpeed = getWalkSpeedFromFF6(2),
 			onAct = |...| npcAct("map50_npc3", ...)
 		}
 		-- maps[50].npcs[4] = {script=0x05eb3, palette=0x6, flag=0x332, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x42, y=0x29, speed=0x2, graphics=111, movement=0x0, spritePriority=0x1, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x2}
@@ -65,8 +65,8 @@ return {
 			anim = anims[1+111],
 			palette = paletteBlobIndexForName!['Characters #1'] + (6 >> 4),
 			paletteOffset = (6 & 0xf) << 4,
-			dirIndex = 3 & (1 - 3),
-			walkSpeed = (1 << 2) * 15 / 16,
+			dirIndex = getDirFromFF6(3),
+			walkSpeed = getWalkSpeedFromFF6(2),
 			onAct = |...| npcAct("map50_npc4", ...)
 		}
 
