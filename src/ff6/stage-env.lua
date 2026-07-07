@@ -16,7 +16,9 @@ anims = require 'anims'
 items = require 'items'
 Treasure = require 'treasure'
 Entity = require 'entity'
-getWalkSpeedFromFF6 = require 'ff6.gamestate'.getWalkSpeedFromFF6
+
+local gameState = require 'ff6.gamestate'
+getWalkSpeedFromFF6 = gameState!.getWalkSpeedFromFF6
 getDirFromFF6 = gameState!.getDirFromFF6
 
 -- binding layer

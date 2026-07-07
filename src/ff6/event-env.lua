@@ -758,7 +758,7 @@ end
 objSetScript = |objIndex, f|do
 	local obj = getObj(objIndex)
 	if not obj then return end
-	local npcAct = require 'ff6.stages-env'.npcAct
+	local npcAct = require 'ff6.stage-env'.npcAct
 	obj.onAct = |...| npcAct(f, ...)
 end
 

@@ -69,7 +69,12 @@ end
 
 
 local Client = class()
-Client.maxArmySize = 4	-- terminology ... this should be 'group' or 'team' or 'party' or idk...
+
+-- terminology ... this should be 'group' or 'team' or 'party' or idk...
+-- this is 4 practically in BattleEnt,
+-- but I set it to 16 to put all the ff6 non-used chars in one army...
+Client.maxArmySize = 16
+
 Client.maxTeamSize = 32
 
 Client.btn = |:, key, ...|

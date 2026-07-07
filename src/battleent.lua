@@ -1351,7 +1351,8 @@ BattleEnt.recruitableOnAct = |ent, otherEnt, client| do
 			)
 			if result == 'Yes' then
 				local Client = require 'client'
-				if #client.army.ents >= Client.maxArmySize then
+				--if #client.army.ents >= Client.maxArmySize then
+				if #client.army.ents >= 4 then
 					client:dialog"Sorry, your party is full."
 				else
 					local totalPlayerEnts = client.armies:mapi(|army| #army.ents):sum()

@@ -171,7 +171,7 @@ for _,mapIndex in ipairs{
 
 	f:write[[
 -- generated with ff6t3d/scripts/build-stages.lua
-setfenv(1, require 'ff6.stages-env')
+setfenv(1, require 'ff6.stage-env')
 ]]
 
 	-- TODO here include the script-gen for this level

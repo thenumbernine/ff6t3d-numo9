@@ -135,21 +135,21 @@ xpcall(||do
     {
       name="ents",
       ofs=0,
-      count=4,
+      count=16,
       fields={
         {name="ent", ofs=0, size=1},
       },
       size=1,
     },
-    {name="leader", ofs=4, size=1},
+    {name="leader", ofs=16, size=1},
   },
-  size=5,
+  size=17,
 },
-{name="leadArmy", ofs=2786, size=1},
-{name="gold", ofs=2787, size=4},
+{name="leadArmy", ofs=3170, size=1},
+{name="gold", ofs=3171, size=4},
 {
   name="backpack",
-  ofs=2791,
+  ofs=3175,
   count=256,
   fields={
     {name="item", ofs=0, size=2},
@@ -159,7 +159,7 @@ xpcall(||do
 },
 {
   name="gameState",
-  ofs=3815,
+  ofs=4199,
   count=1,
   fields={
     {name="battleFlagByte0", ofs=0, size=1},
@@ -520,7 +520,7 @@ xpcall(||do
   },
   size=356,
 },
-{name="done", ofs=4171, size=0},
+{name="done", ofs=4555, size=0},
 -- END AUTOGEN --
 
 		}
@@ -629,7 +629,7 @@ trace('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
 					entsForThisArmy[j-1] = e
 				end
 			end
-			if next(entsForThisArmy) then
+			do--if next(entsForThisArmy) then
 				local leader
 				if not srcarmy.leader then
 					trace("!!! DANGER !!! leader didn't appear in the army")
@@ -709,6 +709,8 @@ trace('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
 		end
 
 		self.stage = o.gameState[1].stage > 0 and loadStage(o.gameState[1].stage, self) or nil
+		gameState.currentStage = self.stage
+		self:refreshStage(self.stage)
 		--]]
 	end
 
@@ -832,7 +834,7 @@ trace('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
 		-- then save units
 		local allEnts = table():append(self.armies:mapi(|army| army.ents):unpack())
 		if #allEnts > Client.maxTeamSize then
-			trace'!!! how did you get so many units in your team? !!!'
+trace'!!! how did you get so many units in your team? !!!'
 			allEnts = allEnts:sub(1, Client.maxTeamSize)
 		end
 		for i=1,Client.maxTeamSize do

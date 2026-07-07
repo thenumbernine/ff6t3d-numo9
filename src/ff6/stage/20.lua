@@ -1,5 +1,5 @@
 -- generated with ff6t3d/scripts/build-stages.lua
-setfenv(1, require 'ff6.stages-env')
+setfenv(1, require 'ff6.stage-env')
 
 -- map 20 - NARSHE
 return {

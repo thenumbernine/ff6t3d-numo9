@@ -40,7 +40,7 @@ scene.startClient = |:, client, loaded|do
 	client.view.altBase = 8
 
 	-- defaults:
-	if not loded then
+	if not loaded then
 
 		gameState.currentStage = gameState!.dummyStage	-- for charSetParty on GameStart before setMap is called
 		client.stage = gameState.currentStage
@@ -84,8 +84,8 @@ scene.startClient = |:, client, loaded|do
 				army = client.armies[4],
 				-- match init jobs by the anim names
 				job = select(2, table.findi(jobs, nil, |j| do
-	assert.type(j.sprite, 'string')
-	assert.type(anims![1+i].name, 'string')
+					assert.type(j.sprite, 'string')
+					assert.type(anims![1+i].name, 'string')
 					return j.sprite == anims![1+i].name
 				end)),
 			}
@@ -104,13 +104,22 @@ scene.startClient = |:, client, loaded|do
 			ns.solid = false
 		end
 
-		-- TODO here and src/ff6/stages-env.lua's runScript, same...
-		local mainThread = not loaded and eventEnv.runEvent'GameStart'
+		eventEnv.runEvent'GameStart'
 	else	-- if loaded
+		for i=#client.armies,6,-1 do
+			assert.len(client.armies[i], 0)
+			client.armies[i] = nil
+		end
+		assert.len(client.armies, 5)
+		for i,army in ipairs(client.armies) do
+			army.hidden = i == gameState.currentPartyIndex
+		end
+
 		-- should we run the loaded map thread?
 		-- yes but only if we entered the map using a 'run start script' flag, right?
 
 		gameState.view = client.armies[5].ents[1]
+		gameState.view.hidden = true
 
 		-- [[ this should already be set up...
 		for partyIndex=1,4 do
@@ -123,6 +132,9 @@ scene.startClient = |:, client, loaded|do
 		end
 		--]]
 
+		eventEnv.fadeAmount = 0
+		client.canTurnCamera = true
+		client.canControlLeader = true
 		client.view.manual = false
 	end
 end
