@@ -1386,4 +1386,34 @@ _0aad4c=||do
 	dialog"\n   Choose a scenario…kupo!"
 end
 
+-- called from monsters of both multi-party battles ...
+-- map51 locke and moogles defending terra -> _0ccb82 -> here
+-- map22 all your party defending banon -> _0ccb82 -> here
+_0ccbd2=||do
+	partySetActive(1)
+	sortObjects()
+	objSetVisible(49, false)
+	objSetVisible(50, false)
+	objSetVisible(51, false)
+	objSetVisible(52, false)
+	sortObjects()
+	partySetActive(2)
+	sortObjects()
+	objSetVisible(49, false)
+	objSetVisible(50, false)
+	objSetVisible(51, false)
+	objSetVisible(52, false)
+	sortObjects()
+	partySetActive(3)
+	sortObjects()
+	objSetVisible(49, false)
+	objSetVisible(50, false)
+	objSetVisible(51, false)
+	objSetVisible(52, false)
+	sortObjects()
+	partySetActive(1)
+	sortObjects()
+	updateParty()
+end
+
 end	-- setfenv
