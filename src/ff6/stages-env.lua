@@ -19,8 +19,8 @@ Entity = require 'entity'
 
 -- binding layer
 mapTouch = |callbackKey, triggerEnt, playerEnt|do
-	if inScript then return end	-- if we're mid-cutscene then don't do touch-events
 	local eventEnv = require 'ff6.event-env'
+	if eventEnv.inScript then return end	-- if we're mid-cutscene then don't do touch-events
 	eventEnv.runEventNamed(callbackKey)
 end
 

@@ -682,7 +682,10 @@ objAction = |objIndex, actionIndex, hflip| do
 	local info = actionToSeq[actionIndex]
 	if not info then return end
 	if info.dir then obj.dirIndex = info.dir end
-	if info.seq then obj.seq = info.seq end
+	if info.seq then
+		--obj:runAnim(info.seq)
+		obj.seq = info.seq
+	end
 	-- TODO block until done?
 	sleep(.25)
 end
@@ -1174,6 +1177,7 @@ args:
 changeBackgroundPalette=|...|do end
 
 -- here and in ff6/scene.lua's mainThread ...
+inScript = false
 runEvent = |f|
 	fork(||do
 		--[[
