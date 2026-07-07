@@ -22,7 +22,7 @@ return {
 			palette = paletteBlobIndexForName!['Characters #1'] + (2 >> 4),
 			paletteOffset = (2 & 0xf) << 4,
 			dirIndex = 3 & (1 - 0),
-			walkSpeed = 6 * 3,
+			walkSpeed = (1 << 3) * 15 / 16,
 			onAct = |...| npcAct("map42_npc0", ...)
 		}
 

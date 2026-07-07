@@ -104,7 +104,7 @@ scene.startClient = |:, client, loaded|do
 		end
 
 		-- TODO here and src/ff6/stages-env.lua's runScript, same...
-		local mainThread = not loaded and eventEnv.runEventNamed'GameStart'
+		local mainThread = not loaded and eventEnv.runEvent'GameStart'
 	else	-- if loaded
 		-- should we run the loaded map thread?
 		-- yes but only if we entered the map using a 'run start script' flag, right?

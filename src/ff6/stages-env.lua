@@ -18,32 +18,31 @@ Treasure = require 'treasure'
 Entity = require 'entity'
 
 -- binding layer
-mapTouch = |callbackKey, triggerEnt, playerEnt|do
+mapTouch = |func, triggerEnt, playerEnt|do
 	local eventEnv = require 'ff6.event-env'
 	if eventEnv.inScript then return end	-- if we're mid-cutscene then don't do touch-events
-	eventEnv.runEventNamed(callbackKey)
+	eventEnv.runEvent(func)
 end
 
-npcAct = |callbackKey, npcEnt, clientEnt, client|do
+npcAct = |func, npcEnt, clientEnt, client|do
 	local eventEnv = require 'ff6.event-env'
-	eventEnv.runEventNamed(callbackKey)
+	eventEnv.runEvent(func)
 end
 
 -- used in src/ff6/stage/*.lua Entrance->TouchTrigger (so I can fix the client.stage)
-entranceSetMap = |args|do
-	return |touchTriggerEnt, who|do
-		-- only operate on human players
-		local army = who.army
-		if not army then return end
-		local client = army.client
-		if not client then return end
+entranceSetMap = |args| |touchTriggerEnt, who| do
+	-- only operate on human players
+	local army = who.army
+	if not army then return end
+	local client = army.client
+	if not client then return end
 
-		setMap{
-			mapIndex = args!.mapIndex,
-			pos = args!.pos,	-- not flipped so setMap() can flip it
-			dir = args!.dir,
-		}
-	end
+print('entranceSetMap', args.mapIndex)		
+	setMap{
+		mapIndex = args!.mapIndex,
+		pos = args!.pos,	-- not flipped so setMap() can flip it
+		dir = args!.dir,
+	}
 end
 
 return env

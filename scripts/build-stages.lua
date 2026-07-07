@@ -277,7 +277,7 @@ these are all outside vs inside flags:
 		else
 			f:write('\t\t\tmovementIsUnknown_TODO = '..n.movement..',\n')
 		end
-		f:write('\t\t\twalkSpeed = 6 * '..n.speed..',\n')
+		f:write('\t\t\twalkSpeed = (1 << '..n.speed..') * 15 / 16,\n')
 		f:write('\t\t\tonAct = |...| npcAct("map'..mapIndex..'_npc'..npcIndex..'", ...)\n')
 		f:write('\t\t}\n')
 	end

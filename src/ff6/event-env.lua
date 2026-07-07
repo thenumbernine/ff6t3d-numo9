@@ -57,7 +57,7 @@ scriptStopUserControl = ||do
 	client.view.manual = true
 	for _,ent in ipairs(gameState.characters) do
 		-- reset walk speed ...
-		ent.walkSpeed = 7
+		ent.walkSpeed = 3.25
 		-- reset all our animations before entering into script
 		ent.seq = nil
 	end
@@ -74,7 +74,7 @@ scriptStartUserControl = ||do
 	client.view.manual = false
 	for _,ent in ipairs(gameState.characters) do
 		-- reset walk speed ...
-		ent.walkSpeed = 7
+		ent.walkSpeed = 3.25
 		-- reset all our animations before entering into script
 		ent.seq = nil
 	end
@@ -426,11 +426,11 @@ giveItem = |item|do
 	gameState.client.army.player:addItem(item)
 end
 
-local userControl
-local screenLocked 	-- ??? on = follow 'view', off = follow party ... ?
+userControl = false
+screenLocked = false	-- ??? on = follow 'view', off = follow party ... ?
 refreshClientControl = ||do
-	local value = not screenLocked
-		--and userControl
+	local value = userControl
+		-- and not screenLocked
 	gameState.client.canTurnCamera = value
 	gameState.client.canControlLeader = value
 	gameState.client.view.manual = not value
@@ -438,14 +438,17 @@ end
 setUserControl = |value|do
 	-- "true" means "can control" right?
 	-- idk that this is what I think it is ...
+	-- this is called before entering the 3-party battle...
 	userControl = value
-	--refreshClientControl()
+	refreshClientControl()
 end
 setScreenLocked = |value|do
 -- "false" means "can control" right? no.
 	-- "false" means "follows party" ... ?
 	screenLocked = value
 	--refreshClientControl()
+
+	-- TODO update properties set in scriptStartUserControl
 end
 
 -- what was I using this for?
@@ -559,6 +562,7 @@ partySetActive = |partyIndex|do
 end
 
 partySetMap = |partyIndex, mapIndex|do
+print('partySetMap', partyIndex, mapIndex)
 	assert.ge(partyIndex, 1)
 	assert.le(partyIndex, 3)
 	local army = gameState.client.armies[partyIndex]
@@ -714,9 +718,8 @@ end
 -- map19_touch4 is a great example that obj setters for empty objects just do nothing
 --  who knows maybe they set the state without the object present, and that means I'll have to start tracking the object state here even if there's no object...
 objSetVisible = |objIndex, visible|do
---print'objSetVisible'
+print('objSetVisible', objIndex, visible)
 --print('currentPartyIndex', gameState.currentPartyIndex)
---print('objIndex', objIndex, 'obj', getObj(objIndex))
 	-- TODO lhs ?. that just skips the statement on fail
 	--getObj(objIndex).hidden = not visible
 	local hidden = not visible
@@ -744,6 +747,13 @@ objSetSolid = |objIndex, solid|do
 	end
 end
 
+objSetScript = |objIndex, f|do
+	local obj = getObj(objIndex)
+	if not obj then return end
+	local npcAct = require 'ff6.stages-env'.npcAct
+	obj.onAct = |...| npcAct(f, ...)
+end
+
 objSetPal = |objIndex, palIndex|do
 --print'objSetPal'
 --print('currentPartyIndex', gameState.currentPartyIndex)
@@ -756,13 +766,23 @@ end
 
 -- TODO convert the object-commands to objIndex for consistency
 
+--[[
+from everything8215's notes:
+... * (60 frames/second) * (1 tile / 16 pixels) = * 60/16
+0 = 1/4 pixels/frame = 0.9375 tiles/second
+1 = 1/2 pixels/frame = 1.875 tiles/second
+2 = 1 pixels/frame = 3.25 tiles/second (normal walking speed)
+3 = 2 pixels/frame = 7.5 tiles/second (sprint shoes)
+4 = 4 pixels/frame = 15 tiles/second
+5 = 8 pixels/frame = 30 tiles/second (object-script only)
+--]]
 objSetSpeed = |objIndex, walkSpeed|do
 --print'objSetSpeed'
 --print('currentPartyIndex', gameState.currentPartyIndex)
 --print('objIndex', objIndex, 'obj', getObj(objIndex))
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj.walkSpeed = walkSpeed
+	obj.walkSpeed = (1 << walkSpeed) * 15 / 16
 end
 
 objSetPos = |objIndex, x, y|do
@@ -928,12 +948,10 @@ objSetStatus = |objIndex, statusFlags|do
 	--getObj(objIndex).statusFlags |= statusFlags
 	local obj = getObj(objIndex)
 	if not obj then return end
-	if 0 ~= statusFlags & 8 then
-		-- wait is magitek status-8 or is it vehicle-2 ?
-		-- or is it both?
-		-- or is one the sprite and the other the battle command?
-		obj.magitek = true
-	end
+	obj.magitek = 0 ~= statusFlags & 8
+	-- wait is magitek status-8 or is it vehicle-2 ?
+	-- or is it both?
+	-- or is one the sprite and the other the battle command?
 end
 
 objRemoveStatus = |objIndex, statusFlags|do
@@ -997,8 +1015,8 @@ fadeTo = |dt, fadeEnd|do
 		end
 	end)
 end
-fadeIn = |dt| fadeTo(dt, 0)
-fadeOut = |dt| fadeTo(dt, 1)
+fadeIn = |dt| fadeTo((dt or 0)/4, 0)
+fadeOut = |dt| fadeTo((dt or 0)/4, 1)
 
 waitForFade = ||do
 	if fadeThread then join(fadeThread) end
@@ -1178,26 +1196,24 @@ changeBackgroundPalette=|...|do end
 
 -- here and in ff6/scene.lua's mainThread ...
 inScript = false
-runEvent = |f|
-	fork(||do
+runEvent = |func| do
+	if func == nil then return end
+	if type(func) == 'string' then
+		local events = require 'ff6.events'
+		func = events![func]
+	end
+	assert.type(func, 'function')
+	return fork(||do
 		--[[
 		TODO since I'm allowing the army to lag behind,
 		here force them all to catch up to the leader
 		--]]
-		local eventEnv = require 'ff6.event-env'
 		inScript = true
-		eventEnv.scriptStopUserControl()	-- disables client, disables further touches ...
-		f()
-		eventEnv.scriptStartUserControl()
+		scriptStopUserControl()	-- disables client, disables further touches ...
+		func()
+		scriptStartUserControl()
 		inScript = false
 	end)
-
-runEventNamed = |callbackKey|do
-	-- require loop so it goes in the func...
-	local events = require 'ff6.events'
-	local f = events[callbackKey]
-	if not f then return end
-	runEvent(f)
 end
 
 return env

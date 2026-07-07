@@ -22,7 +22,7 @@ return {
 			palette = paletteBlobIndexForName!['Characters #1'] + (0 >> 4),
 			paletteOffset = (0 & 0xf) << 4,
 			dirIndex = 3 & (1 - 0),
-			walkSpeed = 6 * 3,
+			walkSpeed = (1 << 3) * 15 / 16,
 			onAct = |...| npcAct("map41_npc0", ...)
 		}
 		-- maps[41].npcs[1] = {script=0x05eb3, palette=0x6, flag=0x332, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x21, y=0x16, speed=0x2, graphics=111, movement=0x0, spritePriority=0x1, vehicle_or_speed=0x0, direction_or_type=0x3, size_or_talkDoesntTurn=true, layerPriority=0x0, animation=0x2}
@@ -33,7 +33,7 @@ return {
 			palette = paletteBlobIndexForName!['Characters #1'] + (6 >> 4),
 			paletteOffset = (6 & 0xf) << 4,
 			dirIndex = 3 & (1 - 3),
-			walkSpeed = 6 * 2,
+			walkSpeed = (1 << 2) * 15 / 16,
 			onAct = |...| npcAct("map41_npc1", ...)
 		}
 

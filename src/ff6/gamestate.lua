@@ -145,6 +145,7 @@ end
 gameState.objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
 
 gameState.setMap = |args|do
+print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(args.useStartEvent))
 -- [[ if we're changing maps then kill all our obj scripts ... ? or not?
 -- hmm but will setMap be called mid-obj-thread?
 	local threads = require 'util'.threads
@@ -159,7 +160,6 @@ gameState.setMap = |args|do
 	local stageIndexForName = require 'stages'.stageIndexForName
 	gameState.currentStage = loadStage(stageIndexForName!["generated maps #"..math.floor(args!.mapIndex)])
 	gameState.currentStage.onClientExitBorder = ||do end -- instead, there should be touch-triggers everywhere ...
-print('setMap', args.mapIndex)
 
 	-- and move all previously createObj'd objs into it ...
 	-- or just move the clients army into it?

@@ -171,7 +171,7 @@ NPC{
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(2),
 	wanderIdle = true,
-	walkSpeed = 6 * 1,	-- 1 == slow
+	walkSpeed = (1 << 1) * 15 / 16	-- 1 == slow
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		--if not gameState[mapFlagIndex_inWoR] then
 		if false then
@@ -193,7 +193,7 @@ NPC{
 	standPos = map104pos(107, 47, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(3),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"This is water from a recovery spring. It'll restore your HP and MP. Such springs are located throughout the world."
 	end),
@@ -224,7 +224,7 @@ NPC{
 	--sprite=101,
 	palette=5,
 	dirIndex = getDirIndexForOrigDir(0),
-	walkSpeed = 6 * 2,
+	walkSpeed = (1 << 2) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		--flash_screen_color(128)
 		--playSound(233)
@@ -239,7 +239,7 @@ NPC{
 	standPos = map104pos(94, 47, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(3),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Might want to go out and get some experience in the world before coming in here!"
 	end),
@@ -254,7 +254,7 @@ BattleEnt{
 	army = npcArmy,
 	dirIndex = getDirIndexForOrigDir(2),
 	wanderIdle = true,
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[Seems you have a piece of Magicite.]]
 		if client:prompt({'Yes', 'No'}, [[Want to learn more about Espers?]]) == 'No' then return end
@@ -275,7 +275,7 @@ NPC{
 	standPos = map104pos(98, 47, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(2),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[If you select the "Wait" Battle Mode from the Config Menu...]]
 		client:dialog[[You can take all the time you need to select spells or items without being attacked.]]
@@ -288,7 +288,7 @@ NPC{
 	standPos = map105pos(56, 33, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(0),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		if client:prompt({'Yes', 'No'}, [[Need status info?]]) == 'No' then return end
 
@@ -312,7 +312,7 @@ NPC{
 	standPos = map105pos(58, 33, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(0),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Use a curative spell or item on an undead creature for maximum damage."
 	end),
@@ -324,7 +324,7 @@ NPC{
 	standPos = map105pos(59, 32, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(3),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[["Life 3"
 Automatically brought back even if status is affected.
@@ -341,7 +341,7 @@ NPC{
 	standPos = map105pos(56, 31, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(2),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"3-way attack indicates a fire, ice and lightning attack."
 	end),
@@ -353,7 +353,7 @@ NPC{
 	standPos = map105pos(57, 31, 0),
 	paletet=1,
 	dirIndex = getDirIndexForOrigDir(2),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[["Rflect" spells will fade over time, and can't block certain magic attacks.]]
 	end),
@@ -365,7 +365,7 @@ NPC{
 	standPos = map105pos(58, 31, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(2),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[["Runic"
 Turns many magic attacks into MP! Can be used repeatedly.
@@ -385,7 +385,7 @@ NPC{
 	standPos = map105pos(55, 32, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(1),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"When multiple images of your characters flash on the screen, weapons won't touch you."
 	end),
@@ -398,7 +398,7 @@ NPC{
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(3),
 	wanderIdle = true,
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[Near-fatal status can result in special hidden skills. See what happens if you select command "Fight"...]]
 	end),
@@ -411,7 +411,7 @@ NPC{
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(2),
 	wanderIdle = true,
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Each SwdTech sword has its own unique name."
 		client:dialog"You'll gain more SwdTech skills over time."
@@ -424,7 +424,7 @@ NPC{
 	standPos = map105pos(59, 29, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(0),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[
 "About Rflect"
@@ -443,7 +443,7 @@ NPC{
 	standPos = map106pos(57, 30, 0),
 	palette = 1, -- 6,
 	dirIndex = getDirIndexForOrigDir(2),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Run from some battles by pressing (and holding) both the L and R Buttons."
 	end),
@@ -455,7 +455,7 @@ NPC{
 	standPos = map106pos(56, 30, 0),
 	palette = 1, -- 6,
 	dirIndex = getDirIndexForOrigDir(2),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"A full meter in the lower right means that character will be next to accept battle commands."
 		client:dialog"Press the X or Y button to pass that character's battle opportunity to the next character."
@@ -468,7 +468,7 @@ NPC{
 	standPos = map106pos(55, 30, 0),
 	palette = 1, -- 6,
 	dirIndex = getDirIndexForOrigDir(2),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"When selecting a spell, press the L or R Button to select multiple targets."
 	end),
@@ -480,7 +480,7 @@ NPC{
 	standPos = map106pos(54, 30, 0),
 	palette = 1, -- 6,
 	dirIndex = getDirIndexForOrigDir(2),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[During a battle, press left or right on the control pad to select "Row" or "Defense."]]
 		client:dialog[["Defense" cuts received damage in half, and works until your next command input.]]
@@ -493,7 +493,7 @@ NPC{
 	standPos = map106pos(60, 28, 0),
 	palette = 1, -- 6,
 	dirIndex = getDirIndexForOrigDir(2),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[
 Damage is more severe when caught in a pincer attack!
@@ -509,7 +509,7 @@ NPC{
 	palette = 1, -- 6,
 	dirIndex = getDirIndexForOrigDir(2),
 	wanderIdle = true,
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[
 White numerals appearing during battle are damage points. Green numerals are recovery points.
@@ -523,7 +523,7 @@ NPC{
 	standPos = map106pos(61, 31, 0),
 	palette = 1, -- 6,
 	dirIndex = getDirIndexForOrigDir(3),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"In the back row, damage and attack power are halved."
 		client:dialog"Change rows using the Main Menu: press left on the Control Pad, then press the A Button."
@@ -536,7 +536,7 @@ NPC{
 	standPos = map106pos(54, 33, 0),
 	palette = 1, -- 6,
 	dirIndex = getDirIndexForOrigDir(1),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 --[[
 		local script_0c34f3 = ||do
@@ -656,7 +656,7 @@ NPC{
 	palette = 1, -- 6,
 	--sprite=111,
 	dirIndex = getDirIndexForOrigDir(3),
-	walkSpeed = 6 * 2,
+	walkSpeed = (1 << 2) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		-- something here?
 	end),
@@ -668,7 +668,7 @@ NPC{
 	standPos = map107pos(59, 32, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(1),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"This is a Save Point."
 	end),
@@ -680,7 +680,7 @@ NPC{
 	standPos = map107pos(60, 29, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(1),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Valuables are often hidden in pots such as this one."
 	end),
@@ -692,7 +692,7 @@ NPC{
 	standPos = map107pos(56, 29, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(0),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Use curative items to restore your HP. Staying at an Inn will revive your party in full."
 	end),
@@ -704,7 +704,7 @@ NPC{
 	standPos = map107pos(53, 28, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(1),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[Ha!
 Sometimes monsters lurk inside of treasure chests!
@@ -718,7 +718,7 @@ NPC{
 	standPos = map107pos(58, 29, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(0),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Heard about Relics?"
 		client:dialog'FIXME'
@@ -732,7 +732,7 @@ NPC{
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(1),
 	wanderIdle = true,
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Choose with the A Button. Cancel a choice with the B Button. View the Main Menu with the X Button."
 	end),
@@ -744,7 +744,7 @@ NPC{
 	standPos = map107pos(55, 32, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(3),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog[[When buying armor and weapons you'll see some symbols next to your characters:]]
 		client:dialog[[Triangles pointing up indicate increasing battle power.]]
@@ -761,7 +761,7 @@ NPC{
 	standPos = map107pos(54, 32, 0),
 	palette=1,
 	dirIndex = getDirIndexForOrigDir(1),
-	walkSpeed = 6 * 1,
+	walkSpeed = (1 << 1) * 15 / 16
 	onAct = stopAndTurn(|ent, clientEnt, client|do
 		client:dialog"Wanna know how to ride a chocobo?"
 		sleep(.5)

@@ -32,6 +32,7 @@ Entity.name = 'Entity'
 Entity.spriteScale = vec2(1,1)
 Entity.size = vec3(1,1,2)	-- integer size for axis-aligned-bounding-box touch
 Entity.animSpeed = 6
+Entity.walkSpeed = 1
 Entity.billboardPitch = true
 Entity.billboardYaw = true
 
@@ -283,12 +284,13 @@ Entity.walkAlongPath = |:, path| do
 	self.seq = 'walk'
 	self.frameIndex = nil
 
+	local lastTime = startTime
+	local elapsed = 0
 	yield()
-
 	while true do
 		local t = time()
-		local elapsed = t - startTime
-		elapsed *= 4	-- 1/4 a second on each tile
+		local dt = t - lastTime
+		elapsed += self.walkSpeed * dt
 -- TODO entity walk speed
 		local index = math.floor(elapsed)
 		local frac = elapsed - index
@@ -302,12 +304,13 @@ Entity.walkAlongPath = |:, path| do
 		self:lookDir(delta)
 		self.standPos:set(dst:unpack())
 --trace('moving from', src, 'to', dst, 'frac', frac, 'delta', delta, 'lookDir', self.dirIndex)
-		self.pos = src + delta * frac
-		self.pos.x += .5
-		self.pos.y += .5
+		self.pos.x = src.x + delta.x * frac + .5
+		self.pos.y = src.y + delta.y * frac + .5
+		self.pos.z = src.z + delta.z * frac
 		self.pos.z = self.stage:getSurfaceZ(self.pos.x, self.pos.y, self.standPos.z)
 			or self.pos.z	-- TODO what if getSurfaceZ fails us?
 		yield()
+		lastTime = t
 	end
 
 	self.seq = lastSeq
