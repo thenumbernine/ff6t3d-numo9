@@ -1212,6 +1212,15 @@ dialog = |text, args| do
 				)
 			elseif match'%[CLEAR%]' then
 				str = ''
+				-- clear all old lines
+				win:setLines''
+				if currentPromptIndex ~= 1 then
+					print('!!! DANGER !!! [CLEAR] AND [PROMPT] both used!!!')
+					-- if this happens then I have to instead go through and only clear all non-prompt lines. ... and preserve the prompts and then add successive lines later ...
+					-- but I it never happens.
+					-- [CLEAR]-then-[PROMPT] does happen.
+					-- but [PROMPT]-then-[CLEAR} does not.
+				end
 			elseif match'%[TAB (%d+)%]' then
 				str ..= (' '):rep(
 					(assert(tonumber(last[3]), "failed to parse number from "..text:sub(last[1], last[2])))
@@ -1223,6 +1232,7 @@ dialog = |text, args| do
 				win.cancel = Window.cancel
 				-- split into a new window line that is a selectable prompt ...
 				currentLine += 1
+				win.hideCursor = false
 				local thisPromptIndex = currentPromptIndex
 				currentPromptIndex += 1
 				win.lines[currentLine] = Window.WindowLine{
@@ -1300,7 +1310,10 @@ callForDialogResult = |...|do
 	choice()
 end
 
-waitForDialogWindow=|| lastWin?:doModal()
+waitForDialogWindow=|| do
+	lastWin?:doModal()
+	lastWin = nil
+end
 
 -- only 'args.eventBattleOptionsIndex' used for eventBattleOptions getting formationIndex
 -- maybe I should call this 'eventBattle' ?

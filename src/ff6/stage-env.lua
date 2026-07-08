@@ -22,13 +22,29 @@ getWalkSpeedFromFF6 = gameState!.getWalkSpeedFromFF6
 getDirFromFF6 = gameState!.getDirFromFF6
 
 -- binding layer
-mapTouch = |func, triggerEnt, playerEnt|do
+mapTouch = |funcName, triggerEnt, playerEnt|do
 	local eventEnv = require 'ff6.event-env'
 	if eventEnv.inScript then return end	-- if we're mid-cutscene then don't do touch-events
 	-- make sure the party is on the touch-trigger...
-	for _,ent in ipairs(playerEnt?.army?.ents or {}) do
-		ent:setStandPos(triggerEnt.standPos:unpack())
+	-- but don't do it every touch or else we'll get stuck in it ...
+	assert.type(funcName, 'string')
+	local events = require 'ff6.events'
+	local func = events[funcName]
+	if not func then return end
+	-- [[ if func exists ...
+	-- TODO we want to pin player at midpoint of tile for a lot of scripted events ...
+	-- but if we contsantly reset it there then, for events whose flags tell them not to run, the player gets stuck ...
+	-- how about we at least affix the non-leader ents ...
+	local army = playerEnt.army
+	if army then
+		for _,ent in ipairs(army.ents or {}) do
+			--if ent ~= army.leader then
+			if ent ~= playerEnt then
+				ent:setStandPos(triggerEnt.standPos:unpack())
+			end
+		end
 	end
+	--]]
 	eventEnv.runEvent(func)
 end
 
