@@ -264,43 +264,36 @@ local buildAttributes = |fieldname, addr, len, flagStart, flagEnd| do
 	return next(s) and s or nil
 end
 
-local buildRangeFromTargeting = |addr| do
+local buildRangeFromTargetingFlags = |targeting|do
 	local range = {5,99}
 	local area = {0,0}
-	local choose = valueForData(addr, 0, 1, 0, 1) ~= 0
-	local cantChangeParty = valueForData(addr, 0, 1, 1, 1) ~= 0
-	local who = valueForData(addr, 0, 1, 2, 2)
-	local multiple = valueForData(addr, 0, 1, 5, 1) ~= 0
-	local enemies = valueForData(addr, 0, 1, 6, 1) ~= 0
-	if not (enemies or choose) then
+	if not (targeting.startOnEnemy or targeting.chooseTarget) then
 		range = {1,99}
 	end
-	if who == 0 then	--unit (just about everything)
-		if not multiple then
+	if targeting.targetUnit then	--unit (just about everything)
+		if not targeting.canToggleMultiple then
 			area = {0,1}
 		else
 			area = {1,1}
 		end
-		if enemies or choose then
+		if targeting.startOnEnemy or targeting.chooseTarget then
 			range = {3,99}
 		end
-	elseif who == 1 then	--all (quake, wwind, merton)
+	elseif targeting.targetAll then	--all (quake, wwind, merton)
 		range = {0,0}
 		area = {10,99}
-	elseif who == 2 then	--group (xzone, vanish, haste2, slow2)
+	elseif targeting.targetGroup then	--group (xzone, vanish, haste2, slow2)
 		area = {2,1}
-		if enemies or choose then
+		if targeting.startOnEnemy or targeting.chooseTarget then
 			range = {4,99}
 		end
-	elseif who == 3 then	--party (espers, quartr, meteor, ultima)
+	elseif targeting.targetParty then	--party (espers, quartr, meteor, ultima)
 		area = {3,1}
-	else
-		error('found an unknown who: '..tostring(who))
 	end
 
 	local s = table{range=range, area=area}
-	if cantChangeParty then
-		if enemies then
+	if targeting.cantChangeParty then
+		if targeting.startOnEnemy then
 			s.enemiesOnly = true
 		else
 			s.alliesOnly = true
@@ -308,6 +301,14 @@ local buildRangeFromTargeting = |addr| do
 	end
 
 	return s
+end
+
+local buildRangeFromTargeting = |addr| do
+	local targeting = {}
+	for _,k in ipairs(targetingSection(peek(addr))) do
+		targeting[k] = true
+	end
+	return buildRangeFromTargetingFlags(targeting)
 end
 
 -- just used with dbgen
@@ -330,5 +331,6 @@ return {
 	buildFlagsFromField = buildFlagsFromField,
 	buildTableFromField = buildTableFromField,
 	buildAttributes = buildAttributes,
+	buildRangeFromTargetingFlags = buildRangeFromTargetingFlags,
 	buildRangeFromTargeting = buildRangeFromTargeting,
 }

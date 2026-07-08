@@ -1090,82 +1090,201 @@ stopTimer=|timerIndex|do
 	timers[1+timerIndex] = {}
 end
 
--- TODO I gotta redo this to parse cmds
--- recursive calls is messing with async windows and script
 local lastWin
 local promptIndex
+--[[
+dialog text includes some special characters encoded as unicode, and includes some control-commands stored in []'s usu uppercase 
+--]]
 dialog = |text, args| do
-	lastWin = nil	-- clear just in case
-
-	--[[
-	TODO probably best to turn this function into a parser...
-	- parse control codes
-	- parse unicode -> convert to whatever font i'm using
-	- properly handle win / threads / async / keypresses
-	--]]
-	-- wait does 'async' mean don't close the window until the [END] command?
-
-	-- replace [TAB]
-	text = text:gsub('%[TAB (%d+)%]', |i| ((' '):rep((tonumber(i)))))
-
-	-- clip to [END]
-	text = text:match'^(.*)%[END%]' or text
-
-	-- handle SLEEP's in client.lua and don't close the window until the sleep is done
-	-- does [SLEEP][KEYPRESS] mean that the user can interrupt the sleep with a keypress?
-	local i,j = text:find'%[SLEEP (%d+)%]'
-	if i then
-		local before = text:sub(1, i-1)
-		local frames = assert(tonumber(assert(text:sub(i,j):match'^%[SLEEP (%d+)%]$')))
-		local after = text:sub(j+1)
-
-		-- assuming it is async ... ? or nah?
-		assert(args?.async, "expected args.async")
-		local win, th = dialog(before, args)
-
-		sleep(frames/60)
-		win:close()
-		join(th)
-
-		args = table.union({}, args, {async=false})
-		dialog(after, args)
-		return
+	-- only one dialog at a time, right?
+	while lastWin do
+		yield()
 	end
 
-	-- handle [CLEAR]
-	if text:find'%[CLEAR%]' then
-		local parts = string.split(text, '%[CLEAR%]')
-		for _,part in ipairs(parts) do
-			part = part:match'^\n*(.-)$'	-- remove \n after [CLEAR].  is one always there?
-			dialog(part, args)
+	-- I think if the prev async dialog is open then we still have to block and wait for it ...
+	local UI = require 'ui'
+	local maxline = UI.size.x-4	-- 2 border on either side
+	local runDialog = ||do
+		local Window = require 'window'
+		local win
+
+		local doneWithText
+		local waitingForPause
+		local buttonPress = ||do
+			if waitingForPause then
+				waitingForPause = nil
+				return
+			end
+			-- if we're done then ...
+			if doneWithText then
+				win:close()
+			end
+			-- if we're not done then ... skip to end of dialog
 		end
-		return
+
+		win = lastWin := Window{
+			client = gameState.client,
+			hideCursor = true,
+			hideBG = args?.hideBG,
+			lines = {''},
+			--canCancel = false,
+			-- by default, press button to close.  override for prompts...
+			ok = buttonPress,
+			cancel = buttonPress,
+		}
+		win.lines[1] = Window.WindowLine{
+			cantSelect = true,
+		}
+		win:setLines(win.lines)	-- refresh border
+		local currentLine = 1
+		local currentPromptIndex = 1
+
+		local str = ''
+		local i = 1
+		while i <= #text do
+			local last
+			local match = |pat|do
+				local results = {text:find('^'..pat, i)}
+				if #results > 0 then
+					if results[1] ~= i then
+						print("got bad results for:")
+						print("\ttext=", text)
+						print('\tpat=', pat)
+						print('results', table.unpack(results))
+						error'here'
+					end
+					i = results[2]+1
+					last = results
+					return results
+				end
+			end
+			-- handle unicodes
+			-- handle commands
+			if match'%[END%]' then
+				win:close()
+				break
+			elseif text:sub(i, i-1+#('”')) == '”' then
+				i += #('”')
+				str ..= '"'
+			elseif text:sub(i, i-1+#('“')) == '“' then
+				i += #('“')
+				str ..= '"'
+			elseif text:sub(i, i-1+#('…')) == '…' then
+				i += #('…')
+				str ..= '...'
+			elseif text:sub(i, i-1+#('♬')) == '♬' then
+				i += #('♬')
+				str ..= '[HUM]'
+			elseif text:sub(i, i-1+#('×')) == '×' then
+				i += #('×')
+				str ..= 'x'
+			elseif match'%[TERRA%]'
+			or match'%[LOCKE%]'
+			or match'%[CYAN%]'
+			or match'%[SHADOW%]'
+			or match'%[EDGAR%]'
+			or match'%[SABIN%]'
+			or match'%[CELES%]'
+			or match'%[STRAGO%]'
+			or match'%[RELM%]'
+			or match'%[SETZER%]'
+			or match'%[MOG%]'
+			or match'%[GAU%]'
+			or match'%[GOGO%]'
+			or match'%[UMARO%]'
+			or match'%[BANON%]'	-- aka #14
+			or match'%[LEO%]'	-- aka #15
+			then
+				str ..= text:sub(last[1]+1, last[2]-1)
+			elseif match'%[PAUSE%]' 	-- is 'PAUSE' sleep or keypress?
+			or match'%[KEYPRESS%]'
+			then
+				waitingForPause = true
+				repeat yield() until not waitingForPause
+			elseif match'%[KEYPRESS (%d+)%]' then
+				-- what is the arg of [KEYPRESS #]?  the key?
+				-- and how come there's always a [KEYPRESS] following?
+			elseif match'%[SLEEP (%d+)%]' then
+				-- TODO sleep-then-keypress means something
+				sleep(
+					(assert(tonumber(last[3]), "failed to parse number from "..text:sub(last[1], last[2])))
+					/ 60
+				)
+			elseif match'%[CLEAR%]' then
+				str = ''
+			elseif match'%[TAB (%d+)%]' then
+				str ..= (' '):rep(
+					(assert(tonumber(last[3]), "failed to parse number from "..text:sub(last[1], last[2])))
+				)
+			elseif match'%[PROMPT%]' then
+				-- restore original ok/cancel for prompt-choosing
+				-- what will this do with pause's ?
+				win.ok = Window.ok
+				win.cancel = Window.cancel
+				-- split into a new window line that is a selectable prompt ...
+				currentLine += 1
+				local thisPromptIndex = currentPromptIndex
+				currentPromptIndex += 1
+				win.lines[currentLine] = Window.WindowLine{
+					text = '',
+					onSelect = |win|do
+						promptIndex = thisPromptIndex
+						win:close()
+					end,
+				}
+				win:setLines(win.lines)	-- refresh border
+			-- TODO [GP]
+			-- TODO [ITEM]
+			-- TODO [SPELL]
+			-- but these are based on treasure chest
+			elseif text:sub(i, i) == '\n' then
+				i += 1
+				str = ''
+				currentLine += 1
+				win.lines[currentLine] = Window.WindowLine{
+					text = '',
+					cantSelect = true,
+				}
+				win:setLines(win.lines)	-- refresh border
+			else
+				str ..= text:sub(i,i)
+				i += 1
+			end
+
+			if #win.lines[currentLine].text >= maxline then
+				-- then TOOD word split
+				str = ''
+				currentLine += 1
+				win.lines[currentLine] = Window.WindowLine{
+					text = '',
+					cantSelect = true,
+				}
+				win:setLines(win.lines)	-- refresh border
+			end
+
+			-- TODO break and wrap etc
+--print('win.lines['..currentLine..'].text = '..str)
+			win.lines[currentLine].text = str
+			win:setLines(win.lines)	-- refresh border
+
+			yield()
+		end
+
+		-- wait for close
+		doneWithText = true
+		win:doModal()
+		if lastWin then
+			assert.eq(lastWin, win)
+		end
+		lastWin = nil
 	end
 
-	-- handle [PROMPT]
-	if text:find'%[PROMPT%]' then
-		local parts = string.split(text, '%[PROMPT%]')
-		args = table.union({}, args, {canCancel=false})
-		local _, k = gameState.client:prompt(parts:sub(2), parts[1], args)
-print('got promptIndex', promptIndex)
-		promptIndex = k
-		return
-	end
-
-	-- regular dialog
-	-- if it's async then we are gonna wanna run it on another thread tho right?
 	if args?.async then
-		local th = fork(||do
-			local win = gameState.client:dialog(text, args)
-			win:doModal()
-		end)
-		local _, win = coroutine.resume(th)
-		assert(win, "expected win")	-- it has to run to the first yield, right?
-		-- save for async
-		lastWin = win
-		return win, th
+		-- fork and block on the other thread
+		return fork(runDialog)
 	else
-		gameState.client:dialog(text, args)
+		-- block and loop until done
+		runDialog()
 	end
 end
 

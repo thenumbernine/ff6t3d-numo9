@@ -20,14 +20,14 @@ local dataBlobNameForIndex = {
 	'items',			-- 8
 	'colosseumInfo',
 	'itemNames',
-	'spellEsperDanceNames',
+	'spellEsperDanceNames',	-- (still used in items.lua ...)
 
-	'spells',			-- 12
+	'spells',			-- 12	-- NO LONGER USED
 
 	'characterNames',	-- 13
 	'characterStats',
 	'skillMenuNames',
-	'swdtechNames',
+	'swdtechNames',			-- NO LONGER USED
 
 	'battleAnimSets',	-- 17
 	'battleAnimEffects',

@@ -23,6 +23,7 @@ WindowLine.init = |:,args|do
 end
 
 local Window = class()
+Window.WindowLine = WindowLine
 
 Window.canCancel = true	-- override with args canCancel=false
 
