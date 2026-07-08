@@ -20,7 +20,7 @@ local createSubSkillForItem = |item| {
 }
 
 local canUseSubSkillItem = |:, subskill, ent|
-	ent.army.player.backpack:find(nil, |entry|
+	ent.army.player.backpack:findi(nil, |entry|
 		entry.item == subskill.item)
 
 -- spell-centric subskills
@@ -40,7 +40,7 @@ local createSpellSkill = |actionName, jobName, spellIndexes| {
 			spells,
 			|spell, spellIndex|
 				not spellIndexes
-				or table.find(spellIndexes, spellIndex)
+				or table.findi(spellIndexes, spellIndex)
 		):mapi(createSubSkillForSpell)
 		:setmetatable(nil),
 	canUseSubSkill = |:, subskill, ent| ent:canUseSpell(subskill.spell),
@@ -165,6 +165,8 @@ local skills = table{
 			args.battle:unitPerformSkill(table(args, {skill='Fight'}))
 		end,
 	},
+
+	-- NOTICE indexes are 1-based
 	createSpellSkill('Black Magic', 'BlackMage', range(1,24)),
 	createSpellSkill('Grey Magic', 'Oracle', {26, 30, 31, 32, 33, 35, 37, 39, 40, 41, 42, 45}),
 	createSpellSkill('Time Magic', 'Time Mage', {27, 28, 34, 36, 43, 44}),
@@ -368,7 +370,7 @@ for _,job in ipairs(jobs) do
 	job.skills = table(job.skills):mapi(|skillName| skills![skillName])
 	if job.primarySkill then
 		job.primarySkill = skills![job.primarySkill]
-		if not job.skills:find(job.primarySkill) then
+		if not job.skills:findi(job.primarySkill) then
 			job.skills:insert(1, job.primarySkill)
 		end
 	end

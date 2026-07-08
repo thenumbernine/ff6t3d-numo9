@@ -606,7 +606,7 @@ calls skill:performSkill
 args:
 	ent = ent,
 	skill = skill
-	tile = target tile (what about ent-targetting?)
+	tile = target tile (what about ent-targeting?)
 	subskill = if there's a subskill
 --]]
 Battle.performSkill = |:, args| do
@@ -739,7 +739,7 @@ Battle.chooseRandomAction = |:|do
 			args.subskill = table.pickRandom(skill.subskills)
 		end
 
-		local rangeTiles, areaGenerator, color = args.skill:getEntTargettingInfo(args)
+		local rangeTiles, areaGenerator, color = args.skill:getEntTargetingInfo(args)
 
 		--[[ TODO
 		for _,serverConn in ipairs(self.serverConns) do
@@ -972,7 +972,7 @@ args:
 	armies
 	entsToIgnore
 --]]
-Battle.calcTargettingTiles = |:, args|do
+Battle.calcTargetingTiles = |:, args|do
 	local stage = self.stage
 	local start = args!.start
 	local horz = args!.horz
@@ -1295,7 +1295,7 @@ Battle.castSpellNow = |:,args|do
 		targetPos = tile
 	end
 
-	local tiles = self:calcTargettingTiles{
+	local tiles = self:calcTargetingTiles{
 		start = targetPos,
 		horz = spell.area[1],
 		vert = spell.area[2],

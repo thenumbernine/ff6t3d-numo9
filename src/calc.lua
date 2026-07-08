@@ -24,7 +24,7 @@ function Calc:runSpellNamed(spellname, defender, attacker)
 	if not spell then
 		print('WARNING: failed to find spell named '..tostring(spellname))
 	else
-		-- TODO - re-run targetting and the works -- full on new spell here
+		-- TODO - re-run targeting and the works -- full on new spell here
 		-- we don't want merton to just hit one guy, do we?
 		-- TODO show the spell animation
 
@@ -37,7 +37,7 @@ function Calc:runSpellNamed(spellname, defender, attacker)
 	end
 end
 
--- TODO targetting - have it run before we get here, and pass us a list of units to operate on
+-- TODO targeting - have it run before we get here, and pass us a list of units to operate on
 -- user may be nil in the case of using an item in the menu
 function Calc:useItemOnUnit(target, item, user)
 	assert(target)
@@ -268,7 +268,7 @@ args:
 	weapon					-- optional
 	spell					-- optional
 							-- if neither weapon nor spell then we're fighting with our hands
-	multiTargetHalfDamage	-- flag for halving damage if we are targetting multiple targets
+	multiTargetHalfDamage	-- flag for halving damage if we are targeting multiple targets
 	weaponField				-- for attacking weapon, where it is equipped.  only used for breaking-on-attack
 
 TODO

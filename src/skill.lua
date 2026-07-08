@@ -43,7 +43,7 @@ skill:
 	canUseSubSkill(self, subskill) returns true|false whether the subskill can be used (optional, dependant on subskills),
 
 	onClick = what to do when the client clicks on this skill.
-		typically calculates targetting info and passes it to the server
+		typically calculates targeting info and passes it to the server
 
 	getAreaGenerator(args) = called externally by client for getting highlightable tiles
 
@@ -63,7 +63,7 @@ Skill.getName = |:, args| self.name
  this in turn calls (client) BattleSkillWindow:doSkill
   which in turn calls (client) BattleClient:clientBattleCurrentUnitCalcSkillRangeTiles
   which in turn calls (server) Battle:currentUnitCalcSkillRangeTiles
-  which in turn calls (server) Skill:getEntTargettingInfo
+  which in turn calls (server) Skill:getEntTargetingInfo
   which in turn calls Skill:getTargetTiles, Skill:getAreaGenerator, Skill:getTargetColor
 
 	which, deferred, calls Skill.performSkill
@@ -132,7 +132,7 @@ args:
 	ent
 	battle
 --]]
-Skill.getEntTargettingInfo = |:, args|do
+Skill.getEntTargetingInfo = |:, args|do
 	local rangeTiles = self:getTargetTiles(args)
 	local areaGenerator = self:getAreaGenerator(args)
 	local color = self:getTargetColor(args)
@@ -170,7 +170,7 @@ print('Skill.getTargetTiles', args.skill?.name, args.subskill?.name)
 	local battle = args!.battle
 
 	local range = self:getTargetRange(args)
-	local tiles = battle:calcTargettingTiles{
+	local tiles = battle:calcTargetingTiles{
 		start = ent.standPos,
 		horz = range[1],
 		vert = range[2],
@@ -199,7 +199,7 @@ returns {horz, vert} - the area of the spell
 Skill.getAreaInfo = |:, args| self.area or {0,0}
 
 --[[
-assumes args.battle is the battleclient or battleserver ... so long as it has :calcTargettingTiles available
+assumes args.battle is the battleclient or battleserver ... so long as it has :calcTargetingTiles available
 
 args:
 	battle = battle client/server
@@ -219,7 +219,7 @@ Skill.getAreaGenerator = |:, args| do
 
 	return |pos| do
 		local areainfo = self:getAreaInfo(args)
-		local tiles = battle:calcTargettingTiles{
+		local tiles = battle:calcTargetingTiles{
 			start = pos,
 			horz = areainfo[1],
 			vert = areainfo[2],
@@ -258,7 +258,7 @@ end
 performSkill(self, args)
 	performs the skill
 	by default this performs the subskill if provided
-	otherwise this calls actOnTile for each of the targetting tiles.
+	otherwise this calls actOnTile for each of the targeting tiles.
 	calls 'prePerformSkill' before running through the tiles.
 
 args:
@@ -327,7 +327,7 @@ end
 --[[
 args matches performSkill except:
 	args.targetTile is the originally targetted tile
-	args.tile is iterated through the Skill.getTargettingArea centered about the performSkill's args.tile
+	args.tile is iterated through the Skill.getTargetingArea centered about the performSkill's args.tile
 called by performSkill / calls actOnTarget
 --]]
 Skill.actOnTile = |:, args| do
@@ -377,7 +377,7 @@ end
 
 --[[
 returns a table of all units on all tiles in the target area centered at the specified tile
-targetting area is calculated from the skill's getAreaGenerator
+targeting area is calculated from the skill's getAreaGenerator
 this is a helper function called by Skill:performSkill
 args:
 	battle = current battle server

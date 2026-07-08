@@ -353,7 +353,7 @@ Client.BattleWindow.refresh = |:|do
 						-- TODO pass it subskill, prompt client to choose that from a list if its availabe.
 						-- on cancel do cancel
 						-- on done do done
-						local rangeTiles, areaGenerator, color = skill:getEntTargettingInfo(args)
+						local rangeTiles, areaGenerator, color = skill:getEntTargetingInfo(args)
 
 						-- done already?
 --print('client:pickTiles...')

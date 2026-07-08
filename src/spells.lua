@@ -4,10 +4,10 @@ local applyNamedFields = require 'util'.applyNamedFields
 local makeUniqueNameList = require 'dbgen'.makeUniqueNameList
 local ifLessThan255 = require 'dbgen'.ifLessThan255
 local elementSection = require 'dbgen'.elementSection
-local targettingSection = require 'dbgen'.targettingSection
+local targetingSection = require 'dbgen'.targetingSection
 local valueForData = require 'dbgen'.valueForData
 local buildAttributes = require 'dbgen'.buildAttributes
-local buildRangeFromTargetting = require 'dbgen'.buildRangeFromTargetting
+local buildRangeFromTargeting = require 'dbgen'.buildRangeFromTargeting
 
 
 local spellStatBlobAddr = blobaddr('data', dataBlobIndexForName.spells)
@@ -39,7 +39,7 @@ local spells = range(0,numSpells-1):mapi(|spellIndex|do
 	local spellStatAddr = spellStatBlobAddr + 0xE * spellIndex
 	local spell = {
 		name = spellNames[1+spellIndex],
-		targetting = targettingSection(peek(0 + spellStatAddr)),
+		targeting = targetingSection(peek(0 + spellStatAddr)),
 		elements = elementSection(peek(1 + spellStatAddr)),
 
 		physical = (peek(2 + spellStatAddr) >> 0) & 1 ~= 0 or nil,
@@ -80,8 +80,8 @@ local spells = range(0,numSpells-1):mapi(|spellIndex|do
 		end
 	end
 
-	-- targetting, baked
-	for k,v in pairs(buildRangeFromTargetting(0 + spellStatAddr)) do
+	-- targeting, baked
+	for k,v in pairs(buildRangeFromTargeting(0 + spellStatAddr)) do
 		spell[k] = v
 	end
 

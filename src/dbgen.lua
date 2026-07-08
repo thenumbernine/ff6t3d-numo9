@@ -144,7 +144,7 @@ local makeUniqueNameList = |num, ranges| do
 	return list
 end
 
-local targettingSection = |x| do
+local targetingSection = |x| do
 	local t = table()
 	if 1 == 1 & x then t:insert'chooseTarget' end
 	if 2 == 2 & x then t:insert'cantChangeParty' end
@@ -264,7 +264,7 @@ local buildAttributes = |fieldname, addr, len, flagStart, flagEnd| do
 	return next(s) and s or nil
 end
 
-local buildRangeFromTargetting = |addr| do
+local buildRangeFromTargeting = |addr| do
 	local range = {5,99}
 	local area = {0,0}
 	local choose = valueForData(addr, 0, 1, 0, 1) ~= 0
@@ -325,10 +325,10 @@ return {
 	makeUniqueName = makeUniqueName,
 	getNameFromRanges = getNameFromRanges,
 	makeUniqueNameList = makeUniqueNameList,
-	targettingSection = targettingSection,
+	targetingSection = targetingSection,
 	valueForData = valueForData,
 	buildFlagsFromField = buildFlagsFromField,
 	buildTableFromField = buildTableFromField,
 	buildAttributes = buildAttributes,
-	buildRangeFromTargetting = buildRangeFromTargetting,
+	buildRangeFromTargeting = buildRangeFromTargeting,
 }

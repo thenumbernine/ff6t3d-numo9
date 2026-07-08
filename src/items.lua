@@ -6,11 +6,11 @@ local makeFlagSection = require 'dbgen'.makeFlagSection
 local elements = require 'dbgen'.elements
 local elementSection = require 'dbgen'.elementSection
 local makeUniqueNameList = require 'dbgen'.makeUniqueNameList
-local targettingSection = require 'dbgen'.targettingSection
+local targetingSection = require 'dbgen'.targetingSection
 local buildFlagsFromField = require 'dbgen'.buildFlagsFromField
 local buildTableFromField = require 'dbgen'.buildTableFromField
 local buildAttributes = require 'dbgen'.buildAttributes
-local buildRangeFromTargetting = require 'dbgen'.buildRangeFromTargetting
+local buildRangeFromTargeting = require 'dbgen'.buildRangeFromTargeting
 local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local Item = require 'item'
 -- items goes after charstats...
@@ -150,7 +150,7 @@ local items = range(0,numItems-1):mapi(|itemIndex| do
 		preventRandomBattles = (1<<1) == (1<<1) & peek(5 + itemStatAddr) or nil,
 		sprintWhileWalking = (1<<5) == (1<<5) & peek(5 + itemStatAddr) or nil,
 
-		targetting = targettingSection(peek(0xE + itemStatAddr)),
+		targeting = targetingSection(peek(0xE + itemStatAddr)),
 	}
 
 	if isEquippable then
@@ -421,7 +421,7 @@ local items = range(0,numItems-1):mapi(|itemIndex| do
 	item.price = peekw(0x1C + itemStatAddr)
 
 	if itemType == 'Tool' then
-		for k,v in pairs(buildRangeFromTargetting(0xE + itemStatAddr)) do
+		for k,v in pairs(buildRangeFromTargeting(0xE + itemStatAddr)) do
 			item[k] = v
 		end
 	end
