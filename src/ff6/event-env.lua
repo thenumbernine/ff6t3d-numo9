@@ -1251,6 +1251,11 @@ dialog = |text, args| do
 				i += 1
 			end
 
+			-- TODO break and wrap etc
+--print('win.lines['..currentLine..'].text = '..str)
+			win.lines[currentLine].text = str
+			win:setLines(win.lines)	-- refresh border
+
 			if #win.lines[currentLine].text >= maxline then
 				-- then TOOD word split
 				str = ''
@@ -1261,11 +1266,6 @@ dialog = |text, args| do
 				}
 				win:setLines(win.lines)	-- refresh border
 			end
-
-			-- TODO break and wrap etc
---print('win.lines['..currentLine..'].text = '..str)
-			win.lines[currentLine].text = str
-			win:setLines(win.lines)	-- refresh border
 
 			yield()
 		end

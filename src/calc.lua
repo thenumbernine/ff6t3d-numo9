@@ -174,17 +174,17 @@ function Calc:attackHits(defender, attacker, weapon, spell)
 
 	local hitChance
 	if attackIsMagic then
-		hitChance = spell.hitChance
+		hitChance = spell.hitChance or 0
 	else
 		hitChance = attacker:stat'hitChance'
 	end
 
 print('testing for dead...')
 	-- can't target dead, unless we say so
-	if defender.hp == 0 and not (spell and spell.targetDead) then return false, 'nomiss' end
+	if defender.hp == 0 and not spell?.targetDead then return false, 'nomiss' end
 
 print('hits if level divides')
-	if spell and spell.hitsIfLevelDivides then
+	if spell?.hitsIfLevelDivides then
 		return defender.level % hitChance == 0
 	end
 
@@ -197,16 +197,16 @@ print('testing attributes')
 	if hitChance == true or hitChance == false then return hitChance end
 
 print('testing mortal protection-from-death')
-	if spell and spell.mortalAttack then
+	if spell?.mortalAttack then
 		if defender:stat'protectionFromDeath' then		-- technically this is immune-to-the-'dead'-attribute, but the game uses it as protection from mortal attacks
 			return false
 		end
 	end
 
 print('testing always hit')
-	if (weapon and weapon.alwaysHit) or (spell and spell.alwaysHit) then return true end
+	if weapon?.alwaysHit or spell?.alwaysHit then return true end
 
-	if not (spell and spell.evadeByStamina) then
+	if not spell?.evadeByStamina then
 
 --[[ TODO backstab means only calc evade (and defense) based on accessories (no others nor base evade)
 	... and sidestab means only equipment (no base evade)
@@ -246,7 +246,7 @@ print('testing always hit')
 print('testing atk hitChance '..hitChance..' * def evade '..evade..' frac '..frac)
 	if hitChance * frac / 255 <= math.random(0,99) then return false end
 
-	if spell and spell.evadeByStamina then
+	if spell?.evadeByStamina then
 		trace('testing evade by stamina')
 		if not self:testStaminaHit(defender) then return false end
 	end
