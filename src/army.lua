@@ -9,6 +9,10 @@ Army.init = |:,args|do
 
 	self.client = args.client
 
+	-- ok winstack is for clients, but I'm going to make it per-client per-army,
+	-- so this will only exist in armies that are used by clients.
+	self.winstack = table()
+
 	-- army.hidden means that cycling parties doesn't stop on it
 	-- (it doesn't hide the ents, you gotta .hidden or move them to a hidden stage yourself)
 	self.hidden = args.hidden
@@ -84,16 +88,20 @@ Army.mergeArmy = |:,army|do
 		end
 	end
 end
+
+Army.closeAllWindows = |:|do
+	-- remove all previous windows
+	for _,k in ipairs(table.keys(self.winstack)) do
+		self.winstack[k] = nil
+	end
+end
+
 Army.beginBattle = |:,battle|do
 	self.battle = battle
+	self:closeAllWindows()
 
 	local client = self.client
 	if client then
-		-- remove all previous windows
-		for _,k in ipairs(table.keys(client.winstack)) do
-			client.winstack[k] = nil
-		end
-
 		local Client = require 'client'
 		self.battleWin = Client.BattleWindow{client = client}
 	end

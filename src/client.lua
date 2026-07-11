@@ -1256,38 +1256,50 @@ Client.UnitWindow.refresh = |:|do
 end
 
 
+--[[
+window.army pertains to the army of the client that opened the window
+(that way I can put all the battle windows per-army)
+I should store a separate variable for whatever army this ArmyWindow pertains to ...
+how about .currentArmy ?
+--]]
 Client.ArmyWindow = Window:subclass()
 Client.ArmyWindow.init = |:, args| do
 	Client.ArmyWindow.super.init(self, args)
 	local client = self.client
 
-	self.army = args!.army
+	-- which army the ArmyWindow is for
+	self.currentArmy = args!.currentArmy
+
 	self.partyWin = args!.partyWin
 
 	self.statWin = Client.StatWindow{
 		client = client,
-		ent = self.army.ents[1],
+		ent = self.currentArmy.ents[1],
 	}
-	client.winstack:removeObject(self.statWin)
-	client.winstack:insert(#client.winstack, self.statWin)
+	self.winstack:removeObject(self.statWin)
+	self.winstack:insert(#self.winstack, self.statWin)
 
 	self:refresh()
 end
 Client.ArmyWindow.refresh = |:|do
 	local client = self.client
-	local army = self.army
+	local army = self.currentArmy
 	-- hmm TODO how to insert a preview sprite next to each character's name ...
 	-- with a few blank unselectable lines?
 	local lines = table()
-	if self.partyWin.currentArmy ~= client.army then
+	-- TODO is partyWin.currentArmy the same as self.currentArmy ?
+	if army ~= client.army then
 		lines:insert{
 			text = 'Switch',
 			onSelect = ||do
 				client.army = army
+				--[[ winstack per client, just refresh the menu
+				-- winstack per army, don't close anything
 				self.partyWin.currentLine = 1
 				self.partyWin:refresh()
 				self.currentLine = 1
 				self:refresh()
+				--]]
 			end,
 		}
 	end
@@ -1368,7 +1380,7 @@ Client.PartyWindow.refresh = |:|do
 				onSelect = ||do
 					Client.ArmyWindow{
 						client = client,
-						army = army,
+						currentArmy = army,
 						partyWin = self,
 					}
 				end,
@@ -1402,8 +1414,9 @@ InspectTileWindow.init = |:, args| do
 		client = client,
 		pos = vec2(1, 10),
 	}
-	client.winstack:removeObject(self.statWin)
-	client.winstack:insert(#client.winstack, self.statWin)
+	local winstack = client!.army!.winstack
+	winstack:removeObject(self.statWin)
+	winstack:insert(#winstack, self.statWin)
 
 	InspectTileWindow.super.init(self, args)
 end
@@ -1485,8 +1498,6 @@ Client.init = |:|do
 		affiliation = 'good',
 	}
 
-	self.winstack = table()
-
 	-- put threads here to have them draw in this client
 	self.drawThreads = Threads()
 
@@ -1515,9 +1526,10 @@ Client.update = |:|do
 		end
 	end
 
+	local winstack = self.army?.winstack
 	-- see if we have a popup window:
-	for i=#self.winstack,1,-1 do
-		local win = self.winstack[i]
+	for i=#winstack,1,-1 do
+		local win = winstack[i]
 		if not win.noInteraction then
 			-- nont sure if I should do all :update or just top without `noInteraction`'s :update
 			local handled = win:update()
@@ -1932,7 +1944,8 @@ Client.render = |:|do
 		end
 	end
 
-	for _,win in ipairs(self.winstack) do
+	local winstack = self.army?.winstack
+	for _,win in ipairs(winstack) do
 		if win.draw3D then
 			win:draw3D(self)
 		end
@@ -1989,7 +2002,7 @@ Client.render = |:|do
 	-- hmm hack for ff6 script fade at the moment...
 	if scene and scene.preDrawUI then scene:preDrawUI(client) end
 
-	for _,win in ipairs(self.winstack) do
+	for _,win in ipairs(winstack) do
 		if win.draw then
 			win:draw()
 		end
@@ -2080,6 +2093,12 @@ local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
 
 	-- end of update, after GUI, turn on DoF and HDR so the post pass will apply it (to everything except the GUI)
 	poke(ramaddr'HD2DFlags', HD2DFlags_useDoF | HD2DFlags_useHDR)
+end
+
+Client.closeAllWindows = |:|do
+	for _,army in ipairs(self.armies) do
+		army:closeAllWindows()
+	end
 end
 
 -- add save/load functions...

@@ -140,7 +140,7 @@ end, finally=||do
 	player:look'W'	-- towards camera
 	client.canTurnCamera = true
 	client.canControlLeader = true
-	for k in pairs(client.winstack) do client.winstack[k] = nil end	-- erase all
+	client:closeAllWindows()
 end}
 
 end

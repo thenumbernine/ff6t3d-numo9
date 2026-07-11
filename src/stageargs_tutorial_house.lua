@@ -156,7 +156,7 @@ stageArgs:insert{
 			end
 		end
 
-		local getDirFromFF6 = require 'ff6.gamestate'.ff6dirToDir
+		local getDirFromFF6 = require 'ff6.gamestate'.getDirFromFF6
 		local getWalkSpeedFromFF6 = require 'ff6.gamestate'.getWalkSpeedFromFF6
 
 		-- BEGIN generated with scripts/build-stage-voxelmap.lua (really it just builds npcs for now...)

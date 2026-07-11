@@ -38,11 +38,13 @@ Window.init = |:,args|do
 	args ??= {}
 
 	self.client = args!.client
-	self.client.winstack:insert(self)
 
-	-- if the caller gave us a client, store the army ...
-	-- TODO ArmyWindow does this for a dif army, so don't do this.
-	self.army = self.client?.army
+	-- ok now that winstack is per-army, now all windows need armies
+	self.army = self.client!.army
+	self.winstack = self.army.winstack
+
+	self.winstack:insert(self)
+
 	-- if the caller wants us to hold it ... used by BattleMoveWindow
 	self.ent = args.ent
 
@@ -51,7 +53,7 @@ Window.init = |:,args|do
 	self.firstLine = 1	-- for scrolling
 	self.pos = args.pos
 		and args.pos:clone()
-		or (vec2() + (1 + #self.client.winstack))
+		or (vec2() + (1 + #self.winstack))
 	self.size = (args.size or vec2(1,1)):clone()
 	self.canCancel = args.canCancel
 	self.update = args.update
@@ -142,7 +144,7 @@ end
 
 Window.close = |:| do
 	self.closed = true
-	self.client.winstack:removeObject(self)
+	self.winstack:removeObject(self)
 end
 
 Window.moveCursor = |:,step|do

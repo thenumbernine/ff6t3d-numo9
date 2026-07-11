@@ -101,8 +101,7 @@ Move out!]]
 		}
 		join(ths:unpack())
 	end, finally=||do
-		-- close all windows
-		for k in pairs(client.winstack) do client.winstack[k] = nil end
+		client:closeAllWindows()
 		-- also stop walkTo threads / any thread created within the skipWithX block ... hmm ... auto tracking or manual?
 		ths?:mapi(|th| threads:remove(th))
 	end}
@@ -138,8 +137,7 @@ Forward!
 		}
 		join(ths:unpack())
 	end, finally=||do
-		-- close all windows
-		for k in pairs(client.winstack) do client.winstack[k] = nil end
+		client:closeAllWindows()
 		-- also stop all walkTo's
 		ths?:mapi(|th| threads:remove(th))
 	end}
