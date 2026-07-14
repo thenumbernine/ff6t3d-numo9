@@ -104,6 +104,8 @@ Window.update = |:|do
 	if self.hidden then return end
 	if self.noInteraction then return end
 
+	-- TODO what should page-up / page-down be?
+	-- note that I've already got l/r for rotate camera and l2/r2 for switch party ...
 	if self.client:btnp'up' then
 		if self.client:btn'y' then
 			self:moveCursor(-ui.size.y)

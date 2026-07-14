@@ -1517,12 +1517,10 @@ Client.update = |:|do
 	-- let the user rotate view at any time:
 	-- TODO only inside the non-intro-menu loop
 	if self.canTurnCamera then
-		if self:btn'y' then
-			if self:btnp'left' then
-				self.view.destAngle += 90
-			elseif self:btnp'right' then
-				self.view.destAngle -= 90
-			end
+		if self:btnp'l' then
+			self.view.destAngle += 90
+		elseif self:btnp'r' then
+			self.view.destAngle -= 90
 		end
 	end
 
@@ -1565,57 +1563,57 @@ Client.update = |:|do
 	local view = self.view
 	local oldX, oldY, oldZ = ent.pos:unpack()
 	local newX, newY, newZ = oldX, oldY, oldZ
-	if self:btn'y' then
-		-- left/right to turn camera handled above
-		if self:btnp'up' then
-			local armyIndex = self.armies:find(self.army)
-			if armyIndex then
-				for try=1,#self.armies do
-					self.army = self.armies[armyIndex % #self.armies + 1]
-					-- armies with .hidden will be skipped
-					if not self.army.hidden then break end
-				end
-			end
-		elseif self:btnp'down' then
-			local armyIndex = self.armies:find(self.army)
-			if armyIndex then
-				for try=1,#self.armies do
-					self.army = self.armies[(armyIndex - 2) % #self.armies + 1]
-					-- armies with .hidden will be skipped
-					if not self.army.hidden then break end
-				end
+
+	-- left/right to turn camera handled above
+	if self:btnp'l2' then
+		local armyIndex = self.armies:find(self.army)
+		if armyIndex then
+			for try=1,#self.armies do
+				self.army = self.armies[armyIndex % #self.armies + 1]
+				-- armies with .hidden will be skipped
+				if not self.army.hidden then break end
 			end
 		end
-	else
-		if self:btn'up' then
-			ent.dirIndex = (dirIndexForName.up + math.round(view.destAngle / 90) - 1) & 3
-			local dir = dirForIndex![ent.dirIndex]
-			newX += walkSpeed * dir.x
-			newY += walkSpeed * dir.y
-			walking = true
-		end
-		if self:btn'down' then
-			ent.dirIndex = (dirIndexForName.down + math.round(view.destAngle / 90) - 1) & 3
-			local dir = dirForIndex![ent.dirIndex]
-			newX += walkSpeed * dir.x
-			newY += walkSpeed * dir.y
-			walking = true
-		end
-		if self:btn'left' then
-			ent.dirIndex = (dirIndexForName.left + math.round(view.destAngle / 90) - 1) & 3
-			local dir = dirForIndex![ent.dirIndex]
-			newX += walkSpeed * dir.x
-			newY += walkSpeed * dir.y
-			walking = true
-		end
-		if self:btn'right' then
-			ent.dirIndex = (dirIndexForName.right + math.round(view.destAngle / 90) - 1) & 3
-			local dir = dirForIndex![ent.dirIndex]
-			newX += walkSpeed * dir.x
-			newY += walkSpeed * dir.y
-			walking = true
+	elseif self:btnp'r2' then
+		local armyIndex = self.armies:find(self.army)
+		if armyIndex then
+			for try=1,#self.armies do
+				self.army = self.armies[(armyIndex - 2) % #self.armies + 1]
+				-- armies with .hidden will be skipped
+				if not self.army.hidden then break end
+			end
 		end
 	end
+
+	if self:btn'up' then
+		ent.dirIndex = (dirIndexForName.up + math.round(view.destAngle / 90) - 1) & 3
+		local dir = dirForIndex![ent.dirIndex]
+		newX += walkSpeed * dir.x
+		newY += walkSpeed * dir.y
+		walking = true
+	end
+	if self:btn'down' then
+		ent.dirIndex = (dirIndexForName.down + math.round(view.destAngle / 90) - 1) & 3
+		local dir = dirForIndex![ent.dirIndex]
+		newX += walkSpeed * dir.x
+		newY += walkSpeed * dir.y
+		walking = true
+	end
+	if self:btn'left' then
+		ent.dirIndex = (dirIndexForName.left + math.round(view.destAngle / 90) - 1) & 3
+		local dir = dirForIndex![ent.dirIndex]
+		newX += walkSpeed * dir.x
+		newY += walkSpeed * dir.y
+		walking = true
+	end
+	if self:btn'right' then
+		ent.dirIndex = (dirIndexForName.right + math.round(view.destAngle / 90) - 1) & 3
+		local dir = dirForIndex![ent.dirIndex]
+		newX += walkSpeed * dir.x
+		newY += walkSpeed * dir.y
+		walking = true
+	end
+
 	if self:btnp'x' then
 		yield()	-- wait one frame for btnp to stop
 		Client.MapOptionsWindow{client = self}
