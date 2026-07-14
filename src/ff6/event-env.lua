@@ -1,6 +1,9 @@
 ----------------------------------------------------------------
 -- THE GENERATED SCRIPT'S BINDING LAYER                       --
 ----------------------------------------------------------------
+--[[
+current bugs ...
+--]]
 local range = require 'ext.range'
 local vec3 = require 'vec.vec3'
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
@@ -1132,11 +1135,12 @@ dialog = |text, args| do
 			ok = buttonPress,
 			cancel = buttonPress,
 		}
-		win.lines[1] = Window.WindowLine{
+		local currentLine = 1
+		win.lines[currentLine] = Window.WindowLine{
 			cantSelect = true,
 		}
 		win:setLines(win.lines)	-- refresh border
-		local currentLine = 1
+assert.index(win.lines, currentLine)
 		local currentPromptIndex = 1
 
 		local str = ''
@@ -1213,7 +1217,9 @@ dialog = |text, args| do
 			elseif match'%[CLEAR%]' then
 				str = ''
 				-- clear all old lines
-				win:setLines''
+				currentLine = 1
+				win:setLines{''}
+assert.index(win.lines, currentLine)
 				if currentPromptIndex ~= 1 then
 					print('!!! DANGER !!! [CLEAR] AND [PROMPT] both used!!!')
 					-- if this happens then I have to instead go through and only clear all non-prompt lines. ... and preserve the prompts and then add successive lines later ...
@@ -1231,10 +1237,10 @@ dialog = |text, args| do
 				win.ok = Window.ok
 				win.cancel = Window.cancel
 				-- split into a new window line that is a selectable prompt ...
-				currentLine += 1
 				win.hideCursor = false
 				local thisPromptIndex = currentPromptIndex
 				currentPromptIndex += 1
+				currentLine += 1
 				win.lines[currentLine] = Window.WindowLine{
 					text = '',
 					onSelect = |win|do
@@ -1243,6 +1249,7 @@ dialog = |text, args| do
 					end,
 				}
 				win:setLines(win.lines)	-- refresh border
+assert.index(win.lines, currentLine)
 			-- TODO [GP]
 			-- TODO [ITEM]
 			-- TODO [SPELL]
@@ -1256,25 +1263,37 @@ dialog = |text, args| do
 					cantSelect = true,
 				}
 				win:setLines(win.lines)	-- refresh border
+assert.index(win.lines, currentLine)
 			else
 				str ..= text:sub(i,i)
 				i += 1
 			end
 
-			-- TODO break and wrap etc
 --print('win.lines['..currentLine..'].text = '..str)
 			win.lines[currentLine].text = str
 			win:setLines(win.lines)	-- refresh border
+assert.index(win.lines, currentLine)
 
+			-- handle wraps
 			if #win.lines[currentLine].text >= maxline then
-				-- then TOOD word split
-				str = ''
+				-- search back to find the word split
+				local partbegin = str:find'%a+$'
+				if partbegin
+				and partbegin > 1	-- if we had to search back to the start of the line then don't split
+				--and partbegin < #str	-- because it's %a+, we're guaranteed to have at least one character before the end of the line
+				then
+					win.lines[currentLine].text = str:sub(1, partbegin-1)
+					str = str:sub(partbegin)
+				else
+					str = ''
+				end
 				currentLine += 1
 				win.lines[currentLine] = Window.WindowLine{
-					text = '',
+					text = str,
 					cantSelect = true,
 				}
 				win:setLines(win.lines)	-- refresh border
+assert.index(win.lines, currentLine)
 			end
 
 			yield()
