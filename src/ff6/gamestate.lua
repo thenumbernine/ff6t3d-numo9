@@ -200,10 +200,12 @@ print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(a
 	-- setup voxel flags, bg, etc
 	gameState.client:refreshStage(gameState.currentStage)
 
--- [[ only here after we have assigned currentStage should we run the start functions...
--- how come this is stalling things?
--- should it get its own thread?
--- I guess it needs to for the narshe npcs to walk around
+-- [=[
+--[[ only here after we have assigned currentStage should we run the start functions...
+how come this is stalling things?
+should it get its own thread?
+I guess it needs to for the narshe npcs to walk around
+--]]
 	if args.useStartEvent then
 		for i,n in ipairs(gameState.currentStage.npcs) do
 			n.hidden = false
@@ -220,14 +222,17 @@ print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(a
 		events['map'..args.mapIndex..'_start']?()
 	-- if this isn't set then do I clear all entities? maybe?
 	else
+		-- I have a funny feeling that async==false coincides with "don't reset object status"
+		-- ... or maybe with "init all objects to visible"
+		local hidden = args?.async
 		for i,n in ipairs(gameState.currentStage.npcs) do
-			n.hidden = true
-			n.solid = false
+			n.hidden = hidden
+			n.solid = not hidden
 			n.walkSpeed = getWalkSpeedFromFF6(2)
 		end
 		for _,n in ipairs(npcState) do
-			n.hidden = true
-			n.solid = false
+			n.hidden = hidden
+			n.solid = not hidden
 			n.walkSpeed = getWalkSpeedFromFF6(2)
 		end
 		-- does party have default visible when start-event isn't used?
@@ -236,7 +241,7 @@ print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(a
 			ent.solid = true
 		end
 	end
---]]
+--]=]
 end
 
 return gameState

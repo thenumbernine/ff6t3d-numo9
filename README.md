@@ -333,6 +333,10 @@ pruning old data:
 - missing whatever code is in the terra flashback kefka magitek with soliders battle that makes him laugh and say "good good, let your hatred flow!"
 - terra flashback, setmap 244 zigguart top, all soldiers should be visible, but they are not... no start-event ... should no-start-event have default all-visible?  should visibility just not be cleared?  is something else i'm missing?
 - same with when locke jumps down to terra and moogles... all should start visible instead of hidden...
+- hold 'y' to run should double your animation
+- item-skill-menu needs to filter out items you don't have
+- sometimes walking will skate
+- soldier waved1 is missing
 
 (fixed?:)
 - dialog [CLEAR] should pause
