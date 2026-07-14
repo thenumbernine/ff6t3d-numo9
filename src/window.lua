@@ -107,18 +107,10 @@ Window.update = |:|do
 	-- TODO what should page-up / page-down be?
 	-- note that I've already got l/r for rotate camera and l2/r2 for switch party ...
 	if self.client:btnp'up' then
-		if self.client:btn'y' then
-			self:moveCursor(-ui.size.y)
-		else
-			self:moveCursor(-1)
-		end
+		self:moveCursor(-1)
 		return true
 	elseif self.client:btnp'down' then
-		if self.client:btn'y' then
-			self:moveCursor(ui.size.y)
-		else
-			self:moveCursor(1)
-		end
+		self:moveCursor(1)
 		return true
 	elseif self.client:btnp'a' then
 		self:ok()
@@ -128,6 +120,12 @@ Window.update = |:|do
 		return true
 	elseif self.client:btnp'x' then
 		self?:onMenu()
+		return true
+	elseif self.client:btnp'l' then
+		self:moveCursor(-ui.size.y)
+		return true
+	elseif self.client:btnp'r' then
+		self:moveCursor(ui.size.y)
 		return true
 	end
 
