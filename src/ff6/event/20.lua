@@ -146,7 +146,7 @@ map20_touch9=||do
 	waitForFade()
 	mapFlagSet(mapFlagIndex.Narshe_EldersHouse_ArvisBanonElder, true)
 	mapFlagSet(mapFlagIndex.Narshe_ArvisHouse_ArvisBanon, false)
-	setMap{mapIndex=30, dir=0, pos={0x6e, 0x1a}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=30, dir=0, pos={0x6e, 0x1a}, noFadeIn=true, useStartEvent=true, async=true}
 	fadeIn()
 	waitForFade()
 	objScript{objIndex=49, block=true, cb=|objIndex|do

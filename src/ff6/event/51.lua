@@ -530,7 +530,7 @@ map51_npc2=||do
 		objMove(objIndex, 0, 6)
 	end}
 	waitForFade()
-	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0b}, noFadeIn=true}
+	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0b}, noFadeIn=true, async=true}
 	partySetActive(2)
 	sortObjects()
 	objSetVisible(49, false)
@@ -636,7 +636,7 @@ map51_npc2=||do
 	mapFlagSet(462, false)
 	mapFlagSet(458, false)
 	mapFlagSet(449, false)
-	setMap{mapIndex=41, dir=3, pos={0x15, 0x09}, noFadeIn=true}
+	setMap{mapIndex=41, dir=3, pos={0x15, 0x09}, noFadeIn=true, async=true}
 	objSetVisible(0, false)
 	sortObjects()
 	createObj(1)
@@ -861,7 +861,7 @@ map51_npc2=||do
 	fadeOut()
 	objSetVisible(1, false)
 	sortObjects()
-	setMap{mapIndex=20, dir=2, pos={0x0f, 0x38}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=20, dir=2, pos={0x0f, 0x38}, noFadeIn=true, useStartEvent=true, async=true}
 	updateParty()
 	objSetVisible(49, false)
 	sortObjects()

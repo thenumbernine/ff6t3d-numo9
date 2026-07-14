@@ -153,7 +153,7 @@ gameState.getDirFromFF6 = |ff6dir| 3 & (1 - ff6dir)
 gameState.objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
 
 gameState.setMap = |args|do
-print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(args.useStartEvent))
+print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(args.useStartEvent)..' async='..tostring(args.async))
 -- [[ if we're changing maps then kill all our obj scripts ... ? or not?
 -- hmm but will setMap be called mid-obj-thread?
 	local threads = require 'util'.threads
@@ -229,6 +229,11 @@ print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(a
 			n.hidden = true
 			n.solid = false
 			n.walkSpeed = getWalkSpeedFromFF6(2)
+		end
+		-- does party have default visible when start-event isn't used?
+		for _,ent in ipairs(client?.army?.ents or {}) do
+			ent.hidden = false
+			ent.solid = true
 		end
 	end
 --]]

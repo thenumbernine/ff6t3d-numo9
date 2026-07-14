@@ -182,7 +182,7 @@ map50_touch0=||do
 	objSetVisible(19, false)
 	sortObjects()
 	sleep(1/2)
-	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0b}, noFadeIn=true}
+	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0b}, noFadeIn=true, async=true}
 	setScreenLocked(true)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -308,7 +308,7 @@ map50_touch0=||do
 	sleep(12/4)
 	fadeOut(4)
 	waitForFade()
-	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true}
+	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true, async=true}
 	objSetVisible(49, false)
 	sortObjects()
 	fadeIn()
@@ -331,7 +331,7 @@ map50_touch0=||do
 	fadeOut()
 	waitForFade()
 	mapFlagSet(1580, true)
-	setMap{mapIndex=244, dir=2, pos={0x12, 0x07}, noFadeIn=true}
+	setMap{mapIndex=244, dir=2, pos={0x12, 0x07}, noFadeIn=true, async=true}
 	objSetVisible(49, false)
 	sortObjects()
 	setScreenLocked(true)
@@ -526,7 +526,7 @@ map50_touch0=||do
 	waitForFade()
 	setScreenLocked(false)
 	mapFlagSet(1580, false)
-	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0c}, noFadeIn=true}
+	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0c}, noFadeIn=true, async=true}
 	objSetVisible(0, true)
 	sortObjects()
 	objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -540,7 +540,7 @@ map50_touch0=||do
 	waitForFade()
 	playSong(0)
 	sleep(2)
-	setMap{mapIndex=30, dir=2, pos={0x40, 0x21}, noFadeIn=true}
+	setMap{mapIndex=30, dir=2, pos={0x40, 0x21}, noFadeIn=true, async=true}
 	charResetStats(1, 1)
 	createObj(1)
 	objSetSprite(1, 1)
@@ -729,7 +729,7 @@ map50_touch0=||do
 	fadeOut(4)
 	waitForFade()
 	sleep(6/4)
-	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0b}, noFadeIn=true}
+	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0b}, noFadeIn=true, async=true}
 	createObj(0)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 14, 12)
@@ -1152,7 +1152,7 @@ _0ca93d=||do
 	mapFlagSet(1551, true)
 	mapFlagSet(1552, true)
 	mapFlagSet(303, true)
-	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0d}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0d}, noFadeIn=true, useStartEvent=true, async=true}
 	partySetMap(1, 51)
 	partySetMap(2, 51)
 	partySetMap(3, 51)

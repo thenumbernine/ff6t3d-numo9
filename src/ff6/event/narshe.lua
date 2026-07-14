@@ -576,7 +576,7 @@ _0cb4da=||do
 	waitForFade()
 	sleep(6/4)
 	mapFlagSet(1553, true)
-	setMap{mapIndex=56, dir=0, pos={0x10, 0x27}, noFadeIn=true}
+	setMap{mapIndex=56, dir=0, pos={0x10, 0x27}, noFadeIn=true, async=true}
 	fadeInSong{song=28, speed=64}
 	sleep(6/4)
 	objSetVisible(49, false)
@@ -744,7 +744,7 @@ _0cb4da=||do
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 	end}
-	setMap{mapIndex=30, dir=2, pos={0x6c, 0x11}, noFadeIn=true}
+	setMap{mapIndex=30, dir=2, pos={0x6c, 0x11}, noFadeIn=true, async=true}
 	mapFlagSet(1553, false)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objScrollTo(objIndex)
@@ -1296,7 +1296,7 @@ _0cb4da=||do
 	objSetVisible(14, false)
 	deleteObj(14)
 	sortObjects()
-	setMap{mapIndex=22, dir=2, pos={0x14, 0x09}, noFadeIn=true}
+	setMap{mapIndex=22, dir=2, pos={0x14, 0x09}, noFadeIn=true, async=true}
 	createObj(0)
 	charSetParty(0, 1)
 	sortObjects()
@@ -1360,7 +1360,7 @@ _0aad4c=||do
 	deleteObj(5)
 	deleteObj(2)
 	deleteObj(11)
-	setMap{mapIndex=9, zUpper=true, dir=2, pos={0x08, 0x06}, noFadeIn=true}
+	setMap{mapIndex=9, zUpper=true, dir=2, pos={0x08, 0x06}, noFadeIn=true, async=true}
 	if mapFlagGet(33) and mapFlagGet(30) and mapFlagGet(68) then
 --_0aadb9:
 		objSetVisible(49, false)

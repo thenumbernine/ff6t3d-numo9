@@ -1559,6 +1559,8 @@ Client.update = |:|do
 		or ent.stage
 
 	local walkSpeed = ent.walkSpeed * dt
+	if self:btn'y' then walkSpeed *= 2 end
+
 	local walking = false
 	local view = self.view
 	local oldX, oldY, oldZ = ent.pos:unpack()

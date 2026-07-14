@@ -328,8 +328,14 @@ pruning old data:
 - sometimes when leaving a battle and hitting a set-map-touch-trigger, the map will change but your position won't.
 - need to make beams have proper spell-effects ... and make them line-of-sight, target any tile 3 range, but fire and trace and hit all enemies in a line (even through enemies)
 - for scripted battles, allow for hints on where to place the monsters.
-- playing `objAction` sequences, timing is off.
+- playing `objAction` sequences, timing is off.  this goes all the way down into anims.lua and Entity:runAnim()
+- I need to restrict autogen-game L2/R2 party switching to only allow during multi-party events.
+- missing whatever code is in the terra flashback kefka magitek with soliders battle that makes him laugh and say "good good, let your hatred flow!"
+- terra flashback, setmap 244 zigguart top, all soldiers should be visible, but they are not... no start-event ... should no-start-event have default all-visible?  should visibility just not be cleared?  is something else i'm missing?
+- same with when locke jumps down to terra and moogles... all should start visible instead of hidden...
 
 (fixed?:)
 - dialog [CLEAR] should pause
 - transition from tritoch to arvis house, magitek flag needs to be cleared.  maybe it happens in the battle event script?
+- visibility flags for no-start-event setMap on the party is on now
+- hold 'y' to run

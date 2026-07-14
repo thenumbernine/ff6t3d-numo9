@@ -35,13 +35,14 @@ characterFormationSlot = range(0,3):mapi(|i| ({}, i)):setmetatable(nil)
 
 doBattleEvent=|eventIndex|do
 print('doBattleEvent', eventIndex)
-	-- Whelk's `doBattleEvent(5)` is where the "remember your training!" goes on
 	if eventIndex == 4 then
 		-- intro cave Tritoch(276) uses `doBattleEvent(4)` is where vicks and wedge die ...
 		-- clear magitek?
 		local gameState = require 'ff6.gamestate'
 		local leader = gameState?.client?.army?.leader
 		if leader then leader.magitek = nil end
+	elseif eventIndex == 5 then
+		-- Whelk's `doBattleEvent(5)` is where the "remember your training!" goes on
 	end
 end
 

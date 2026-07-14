@@ -66,6 +66,7 @@ print('entranceSetMap', args.mapIndex)
 		mapIndex = args!.mapIndex,
 		pos = args!.pos,	-- not flipped so setMap() can flip it
 		dir = args!.dir,
+		-- async?
 	}
 end
 

@@ -85,7 +85,7 @@ end
 Prologue=||do
 	mapFlagSet(mapFlagIndex.songOverride, true)
 	playSong(0)
-	setMap{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
+	setMap{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true, async=true}
 	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)
@@ -112,7 +112,7 @@ Prologue=||do
 	fadeOut(8)
 	objWaitFor(48)
 	mapFlagSet(mapFlagIndex.Narshe_GuardsAtFrontEntrance, true)	-- wait if there's only 768 map flags, and only 1024 npc flags ... is this a npc flag?
-	setMap{mapIndex=20, dir=2, pos={0x26, 0x36}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=20, dir=2, pos={0x26, 0x36}, noFadeIn=true, useStartEvent=true, async=true}
 	objSetVisible(49, false)	-- does setMap auto visible the lead party member?
 	sortObjects()
 	setScreenLocked(true)
@@ -140,7 +140,7 @@ Prologue=||do
 	sleep(49/4)
 	fadeOut(8)
 	objWaitFor(48)
-	setMap{mapIndex=244, dir=2, pos={0x07, 0x1b}, noFadeIn=true}
+	setMap{mapIndex=244, dir=2, pos={0x07, 0x1b}, noFadeIn=true, async=true}
 	objSetVisible(49, false)
 	sortObjects()
 	setScreenLocked(true)
@@ -177,7 +177,7 @@ Prologue=||do
 	mapFlagSet(mapFlagIndex.Narshe_GuardsAtFrontEntrance, false)
 
 	-- Narshe Cliff Intro:
-	setMap{mapIndex=18, dir=0, pos={0x0b, 0x07}, noFadeIn=true}
+	setMap{mapIndex=18, dir=0, pos={0x0b, 0x07}, noFadeIn=true, async=true}
 	objSetVisible(49, false)
 	sortObjects()
 	setScreenLocked(true)
@@ -405,7 +405,7 @@ end
 
 -- _0c9a4f
 StartNarsheIntro=||do
-	setMap{mapIndex=19, dir=0, pos={0x26, 0x3a}, noFadeIn=true}
+	setMap{mapIndex=19, dir=0, pos={0x26, 0x3a}, noFadeIn=true, async=true}
 	sleep(1/2)
 	fadeInSong{song=57, speed=32, altStart=true}
 	mapFlagSet(mapFlagIndex.songOverride, false)

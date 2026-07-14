@@ -123,7 +123,7 @@ end
 
 --_0ce566:
 GameOver=||do
-	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true}
+	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true, async=true}
 	fadeOutSong{speed=160}
 	objSetVehicle(49, 0, false)
 	objSetVehicle(50, 0, false)

@@ -156,7 +156,7 @@ RestoreParty=||do
 	objStatusAnd(52, 0x4000)
 end
 GameOver=||do
-	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true}
+	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true, async=true}
 	fadeOutSong{speed=160}
 	objSetVehicle(49, 0, false)
 	objSetVehicle(50, 0, false)
@@ -322,7 +322,7 @@ end
 Prologue=||do
 	mapFlagSet(460, true)
 	playSong(0)
-	setMap{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
+	setMap{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true, async=true}
 	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)
@@ -349,7 +349,7 @@ Prologue=||do
 	fadeOut(8)
 	objWaitFor(48)
 	mapFlagSet(1578, true)
-	setMap{mapIndex=20, dir=2, pos={0x26, 0x36}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=20, dir=2, pos={0x26, 0x36}, noFadeIn=true, useStartEvent=true, async=true}
 	objSetVisible(49, false)
 	sortObjects()
 	setScreenLocked(true)
@@ -377,7 +377,7 @@ Prologue=||do
 	sleep(49/4)
 	fadeOut(8)
 	objWaitFor(48)
-	setMap{mapIndex=244, dir=2, pos={0x07, 0x1b}, noFadeIn=true}
+	setMap{mapIndex=244, dir=2, pos={0x07, 0x1b}, noFadeIn=true, async=true}
 	objSetVisible(49, false)
 	sortObjects()
 	setScreenLocked(true)
@@ -412,7 +412,7 @@ Prologue=||do
 	fadeOut(8)
 	objWaitFor(48)
 	mapFlagSet(1578, false)
-	setMap{mapIndex=18, dir=0, pos={0x0b, 0x07}, noFadeIn=true}
+	setMap{mapIndex=18, dir=0, pos={0x0b, 0x07}, noFadeIn=true, async=true}
 	objSetVisible(49, false)
 	sortObjects()
 	setScreenLocked(true)
@@ -636,7 +636,7 @@ Prologue=||do
 	spcInterrupt(0xff0082)
 end
 StartNarsheIntro=||do
-	setMap{mapIndex=19, dir=0, pos={0x26, 0x3a}, noFadeIn=true}
+	setMap{mapIndex=19, dir=0, pos={0x26, 0x3a}, noFadeIn=true, async=true}
 	sleep(1/2)
 	fadeInSong{song=57, speed=32, altStart=true}
 	mapFlagSet(460, false)
@@ -1086,7 +1086,7 @@ map20_touch9=||do
 	waitForFade()
 	mapFlagSet(1614, true)
 	mapFlagSet(1538, false)
-	setMap{mapIndex=30, dir=0, pos={0x6e, 0x1a}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=30, dir=0, pos={0x6e, 0x1a}, noFadeIn=true, useStartEvent=true, async=true}
 	fadeIn()
 	waitForFade()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -3449,7 +3449,7 @@ WarpAnimation=||do
 	if mapFlagGet(703) then goto _0a0154 end
 	if mapFlagGet(702) then goto _0a014f end
 	_0a0159()
-	setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}}
+	setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, async=true}
 	endScript()
 end
 ::_0a014f::
@@ -3668,7 +3668,7 @@ KefkasTower=map17_touch0:=||do
 	sleep(2)
 	_0acbaf()
 	openSelectPartyMenu(131, 0, 0)
-	setMap{mapIndex=17, zUpper=true, dir=3, pos={0x0f, 0x08}, noFadeIn=true}
+	setMap{mapIndex=17, zUpper=true, dir=3, pos={0x0f, 0x08}, noFadeIn=true, async=true}
 	partySetMap(3, 17)
 	_0a0429()
 	partySetActive(3)
@@ -3688,7 +3688,7 @@ KefkasTower=map17_touch0:=||do
 	partySetActive(1)
 	sortObjects()
 	mapFlagSet(460, true)
-	setMap{mapIndex=334, zUpper=true, dir=3, pos={0x0b, 0x07}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=334, zUpper=true, dir=3, pos={0x0b, 0x07}, noFadeIn=true, useStartEvent=true, async=true}
 	mapFlagSet(460, false)
 	setScreenLocked(true)
 	objSetVisible(49, false)
@@ -3908,7 +3908,7 @@ end
 _0acb9f()
 setUserControl(false)
 updateParty()
-setMap{mapIndex=11, dir=3, pos={0x10, 0x08}, useStartEvent=true}
+setMap{mapIndex=11, dir=3, pos={0x10, 0x08}, useStartEvent=true, async=true}
 end -- return
 _0a048a=||do
 	setMapLayer{layer=1, x=8, y=19, w=15, h=13, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, refresh=true}
@@ -3946,7 +3946,7 @@ _0a055d=||do
 	sortObjects()
 end
 FinalBattleEnding=||do
-	setMap{mapIndex=336, zUpper=true, dir=2, pos={0x0f, 0x14}, noFadeIn=true}
+	setMap{mapIndex=336, zUpper=true, dir=2, pos={0x0f, 0x14}, noFadeIn=true, async=true}
 	setScreenLocked(true)
 	playSong(0)
 	spcInterrupt(0xa04d11)
@@ -5843,7 +5843,7 @@ FinalBattleEnding=||do
 		waitForFade()
 		hidePyramidObject()
 		disableFixedColorMath()
-		setMap{mapIndex=183, zUpper=true, dir=0, pos={0x32, 0x2e}, noFadeIn=true}
+		setMap{mapIndex=183, zUpper=true, dir=0, pos={0x32, 0x2e}, noFadeIn=true, async=true}
 		setMapLayer{layer=1, x=50, y=51, w=1, h=2, data={4, 20}, refresh=true}
 		objSetSolid(49, false)
 		objSetSolid(16, false)
@@ -6524,14 +6524,14 @@ map356_npc0=map357_npc0:=||do
 	mapFlagSet(739, true)
 	sleep(26/4)
 	cutscene("ending character 45")
-	setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x08}, noFadeIn=true}
+	setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x08}, noFadeIn=true, async=true}
 	mapFlagSet(704, true)
 	mapFlagSet(928, true)
 	syncSPC{pos=1}
 	cutscene("ending character 50")
 	if not mapFlagGet(754) then goto _0a149a end
 	showPortraitForCharacter(2)
-	setMap{mapIndex=254, zUpper=true, dir=0, pos={0x25, 0x06}, noFadeIn=true}
+	setMap{mapIndex=254, zUpper=true, dir=0, pos={0x25, 0x06}, noFadeIn=true, async=true}
 	map355_start()
 	tintColors{fixed=7, first=4, last=255}
 	createObj(2)
@@ -6684,8 +6684,8 @@ map356_npc0=map357_npc0:=||do
 ::_0a149a::
 		showPortraitForCharacter(2)
 		mapFlagSet(454, true)
-		setMap{mapIndex=210, zUpper=true, dir=0, pos={0x12, 0x2b}, noFadeIn=true}
-		table: 0x78e6e16c4188
+		setMap{mapIndex=210, zUpper=true, dir=0, pos={0x12, 0x2b}, noFadeIn=true, async=true}
+		table: 0x7600e33dd7a0
 		tintColors{fixed=7, first=4, last=119}
 		for i=1,6 do
 			changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -6711,7 +6711,7 @@ map356_npc0=map357_npc0:=||do
 	_0ac97c()
 	syncSPC{pos=2}
 	cutscene("ending character 130")
-	setMap{mapIndex=255, zUpper=true, dir=0, pos={0x0c, 0x0f}, noFadeIn=true}
+	setMap{mapIndex=255, zUpper=true, dir=0, pos={0x0c, 0x0f}, noFadeIn=true, async=true}
 	tintColors{fixed=7, first=4, last=255}
 	createObj(9)
 	objSetVisible(9, true)
@@ -6949,7 +6949,7 @@ map356_npc0=map357_npc0:=||do
 	_0ac97c()
 	syncSPC{pos=3}
 	cutscene("ending character 64")
-	setMap{mapIndex=258, zUpper=true, dir=0, pos={0x04, 0x09}, noFadeIn=true}
+	setMap{mapIndex=258, zUpper=true, dir=0, pos={0x04, 0x09}, noFadeIn=true, async=true}
 	tintColors{fixed=7, first=4, last=255}
 	fadeIn()
 	createObj(4)
@@ -7228,7 +7228,7 @@ map356_npc0=map357_npc0:=||do
 	cutscene("ending character 60")
 	if not mapFlagGet(762) then goto _0a193d end
 	showPortraitForCharacter(10)
-	setMap{mapIndex=254, zUpper=true, dir=0, pos={0x40, 0x0b}, noFadeIn=true}
+	setMap{mapIndex=254, zUpper=true, dir=0, pos={0x40, 0x0b}, noFadeIn=true, async=true}
 	changeMapPalette(14, 12)
 	tintColors{fixed=7, first=4, last=255}
 	createObj(10)
@@ -7371,8 +7371,8 @@ map356_npc0=map357_npc0:=||do
 ::_0a193d::
 		showPortraitForCharacter(10)
 		mapFlagSet(454, true)
-		setMap{mapIndex=211, zUpper=true, dir=0, pos={0x0c, 0x07}, noFadeIn=true}
-		table: 0x78e6e16c21d0
+		setMap{mapIndex=211, zUpper=true, dir=0, pos={0x0c, 0x07}, noFadeIn=true, async=true}
+		table: 0x7600e33dda48
 		tintColors{fixed=7, first=4, last=119}
 		for i=1,6 do
 			changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -7400,7 +7400,7 @@ map356_npc0=map357_npc0:=||do
 	cutscene("ending character 135")
 	if not mapFlagGet(765) then goto _0a1abd end
 	showPortraitForCharacter(13)
-	setMap{mapIndex=256, zUpper=true, dir=0, pos={0x24, 0x31}, noFadeIn=true}
+	setMap{mapIndex=256, zUpper=true, dir=0, pos={0x24, 0x31}, noFadeIn=true, async=true}
 	tintColors{fixed=7, first=4, last=255}
 	createObj(13)
 	createObj(6)
@@ -7571,8 +7571,8 @@ end
 ::_0a1abd::
 showPortraitForCharacter(13)
 mapFlagSet(454, true)
-setMap{mapIndex=211, zUpper=true, dir=0, pos={0x0c, 0x07}, noFadeIn=true}
-table: 0x78e6e16c02f0
+setMap{mapIndex=211, zUpper=true, dir=0, pos={0x0c, 0x07}, noFadeIn=true, async=true}
+table: 0x7600e33ddcb8
 tintColors{fixed=7, first=4, last=119}
 for i=1,6 do
 	changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -7600,7 +7600,7 @@ syncSPC{pos=6}
 cutscene("ending character 70")
 if not mapFlagGet(764) then goto _0a1d12 end
 showPortraitForCharacter(12)
-setMap{mapIndex=254, zUpper=true, dir=0, pos={0x55, 0x0e}, noFadeIn=true}
+setMap{mapIndex=254, zUpper=true, dir=0, pos={0x55, 0x0e}, noFadeIn=true, async=true}
 changeMapPalette(14, 13)
 tintColors{fixed=7, first=4, last=255}
 setMapLayer{layer=1, x=82, y=13, w=4, h=3, data={196, 197, 196, 197, 212, 213, 212, 213, 66, 64, 66, 96}, refresh=true}
@@ -7900,8 +7900,8 @@ if not mapFlagGet(295) then goto _0a1d4e end
 ::_0a1d12::
 showPortraitForCharacter(12)
 mapFlagSet(454, true)
-setMap{mapIndex=212, zUpper=true, dir=0, pos={0x59, 0x1e}, noFadeIn=true}
-table: 0x78e6e16bd058
+setMap{mapIndex=212, zUpper=true, dir=0, pos={0x59, 0x1e}, noFadeIn=true, async=true}
+table: 0x7600e33de260
 tintColors{fixed=7, first=4, last=119}
 for i=1,2 do
 	changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -7929,7 +7929,7 @@ syncSPC{pos=7}
 cutscene("ending character 80")
 if not mapFlagGet(763) then goto _0a1ed5 end
 showPortraitForCharacter(11)
-setMap{mapIndex=261, zUpper=true, dir=0, pos={0x0c, 0x1d}, noFadeIn=true}
+setMap{mapIndex=261, zUpper=true, dir=0, pos={0x0c, 0x1d}, noFadeIn=true, async=true}
 changeMapPalette(14, 19)
 tintColors{fixed=7, first=4, last=255}
 createObj(11)
@@ -8220,8 +8220,8 @@ if not mapFlagGet(295) then goto _0a1f0b end
 ::_0a1ed5::
 showPortraitForCharacter(11)
 mapFlagSet(454, true)
-setMap{mapIndex=213, zUpper=true, dir=0, pos={0x1a, 0x14}, noFadeIn=true}
-table: 0x78e6e16bb8d0
+setMap{mapIndex=213, zUpper=true, dir=0, pos={0x1a, 0x14}, noFadeIn=true, async=true}
+table: 0x7600e33de6c0
 tintColors{fixed=7, first=4, last=119}
 for i=1,2 do
 	changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -8243,7 +8243,7 @@ objWaitFor(48)
 _0ac97c()
 syncSPC{pos=8}
 cutscene("ending character 100")
-setMap{mapIndex=260, zUpper=true, dir=0, pos={0x08, 0x0a}, noFadeIn=true}
+setMap{mapIndex=260, zUpper=true, dir=0, pos={0x08, 0x0a}, noFadeIn=true, async=true}
 changeMapPalette(14, 8)
 tintColors{fixed=7, first=4, last=255}
 createObj(6)
@@ -8596,7 +8596,7 @@ _0ac97c()
 syncSPC{pos=9}
 cutscene("ending character 90")
 showPortraitForCharacter(0)
-setMap{mapIndex=268, zUpper=true, dir=0, pos={0x1c, 0x20}, noFadeIn=true}
+setMap{mapIndex=268, zUpper=true, dir=0, pos={0x1c, 0x20}, noFadeIn=true, async=true}
 changeMapPalette(14, 8)
 tintColors{fixed=7, first=4, last=255}
 createObj(6)
@@ -8779,7 +8779,7 @@ syncSPC{pos=10}
 cutscene("ending character 110")
 if not mapFlagGet(760) then goto _0a240e end
 showPortraitForCharacter(8)
-setMap{mapIndex=410, zUpper=true, dir=0, pos={0x24, 0x2b}, noFadeIn=true}
+setMap{mapIndex=410, zUpper=true, dir=0, pos={0x24, 0x2b}, noFadeIn=true, async=true}
 tintColors{fixed=7, first=4, last=255}
 createObj(8)
 objSetVisible(8, true)
@@ -9042,9 +9042,9 @@ end
 ::_0a240e::
 showPortraitForCharacter(8)
 mapFlagSet(454, true)
-setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true}
+setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true, async=true}
 deleteObj(21)
-table: 0x78e6e16b9be0
+table: 0x7600e33dec68
 tintColors{fixed=7, first=4, last=119}
 for i=1,4 do
 	changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -9068,7 +9068,7 @@ syncSPC{pos=11}
 cutscene("ending character 40")
 if not mapFlagGet(755) then goto _0a257a end
 showPortraitForCharacter(3)
-setMap{mapIndex=261, zUpper=true, dir=0, pos={0x35, 0x2a}, noFadeIn=true}
+setMap{mapIndex=261, zUpper=true, dir=0, pos={0x35, 0x2a}, noFadeIn=true, async=true}
 tintColors{fixed=7, first=4, last=255}
 createObj(3)
 objSetVisible(3, true)
@@ -9257,9 +9257,9 @@ if not mapFlagGet(295) then goto _0a25b8 end
 ::_0a257a::
 showPortraitForCharacter(3)
 mapFlagSet(454, true)
-setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true}
+setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true, async=true}
 deleteObj(21)
-table: 0x78e6e16b98d0
+table: 0x7600e4642960
 tintColors{fixed=7, first=4, last=119}
 for i=1,4 do
 	changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -9287,7 +9287,7 @@ syncSPC{pos=12}
 cutscene("ending character 120")
 if not mapFlagGet(759) then goto _0a267f end
 showPortraitForCharacter(7)
-setMap{mapIndex=261, zUpper=true, dir=0, pos={0x0b, 0x13}, noFadeIn=true}
+setMap{mapIndex=261, zUpper=true, dir=0, pos={0x0b, 0x13}, noFadeIn=true, async=true}
 changeMapPalette(14, 12)
 tintColors{fixed=7, first=4, last=255}
 createObj(7)
@@ -9412,9 +9412,9 @@ if not mapFlagGet(295) then goto _0a26b6 end
 ::_0a267f::
 showPortraitForCharacter(7)
 mapFlagSet(454, true)
-setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true}
+setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true, async=true}
 deleteObj(21)
-table: 0x78e6e16b81a8
+table: 0x7600e33e1360
 tintColors{fixed=7, first=4, last=119}
 for i=1,6 do
 	changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -9434,7 +9434,7 @@ waitForFade()
 objWaitFor(48)
 mapFlagSet(928, false)
 cutscene("ending character 74")
-setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x08}, noFadeIn=true}
+setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x08}, noFadeIn=true, async=true}
 mapFlagSet(704, false)
 playSong(84)
 mapFlagSet(460, true)
@@ -9444,7 +9444,7 @@ charSetParty(0, 1)
 partySetActive(1)
 sortObjects()
 mapFlagSet(755, false)
-setMap{mapIndex=17, zUpper=true, dir=0, pos={0x0b, 0x08}, noFadeIn=true}
+setMap{mapIndex=17, zUpper=true, dir=0, pos={0x0b, 0x08}, noFadeIn=true, async=true}
 setScreenLocked(true)
 changeMapPalette(14, 8)
 changeMapPalette(15, 26)
@@ -9609,7 +9609,7 @@ sleep(1)
 fadeOut()
 waitForFade()
 _0ac97c()
-setMap{mapIndex=259, zUpper=true, dir=0, pos={0x07, 0x07}}
+setMap{mapIndex=259, zUpper=true, dir=0, pos={0x07, 0x07}, async=true}
 changeMapPalette(15, 20)
 objSetSolid(16, false)
 objSetSolid(17, false)
@@ -9677,7 +9677,7 @@ sleep(1/2)
 fadeOut()
 waitForFade()
 cutscene("ending character 2")
-setMap{mapIndex=17, zUpper=true, dir=0, pos={0x08, 0x08}, noFadeIn=true}
+setMap{mapIndex=17, zUpper=true, dir=0, pos={0x08, 0x08}, noFadeIn=true, async=true}
 changeMapPalette(6, 29)
 changeMapPalette(14, 8)
 createObj(16)
@@ -9792,12 +9792,12 @@ sleep(1/4)
 fadeOut()
 waitForFade()
 objWaitFor(48)
-setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x08}}
+setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x08}, async=true}
 cutscene("ending character 4")
 _0ac97c()
 createObj(0)
 mapFlagSet(1022, true)
-setMap{mapIndex=156, zUpper=true, dir=0, pos={0x0c, 0x07}, noFadeIn=true}
+setMap{mapIndex=156, zUpper=true, dir=0, pos={0x0c, 0x07}, noFadeIn=true, async=true}
 mapFlagSet(1022, false)
 fadeIn()
 objScript{objIndex=16, cb=|objIndex|do
@@ -9866,7 +9866,7 @@ objWaitFor(17)
 objWaitFor(19)
 waitForFade()
 mapFlagSet(1022, true)
-setMap{mapIndex=184, zUpper=true, dir=0, pos={0x0d, 0x14}, noFadeIn=true}
+setMap{mapIndex=184, zUpper=true, dir=0, pos={0x0d, 0x14}, noFadeIn=true, async=true}
 setMapLayer{layer=1, x=6, y=19, w=1, h=2, data={4, 20}, refresh=true}
 mapFlagSet(1022, false)
 objSetSolid(49, false)
@@ -9942,7 +9942,7 @@ fadeOut(8)
 waitForFade()
 objWaitFor(48)
 mapFlagSet(924, true)
-setMap{mapIndex=183, zUpper=true, dir=0, pos={0x31, 0x36}, noFadeIn=true}
+setMap{mapIndex=183, zUpper=true, dir=0, pos={0x31, 0x36}, noFadeIn=true, async=true}
 objSetSolid(49, false)
 objSetSolid(18, false)
 objSetSolid(19, false)
@@ -10086,7 +10086,7 @@ sleep(12/4)
 fadeOut(8)
 objWaitFor(48)
 waitForFade()
-setMap{mapIndex=17, zUpper=true, dir=0, pos={0x13, 0x08}, noFadeIn=true}
+setMap{mapIndex=17, zUpper=true, dir=0, pos={0x13, 0x08}, noFadeIn=true, async=true}
 changeMapPalette(6, 29)
 mapFlagSet(752, true)
 changeBackgroundPalette{func=1, color=7, intensity=3}
@@ -10350,7 +10350,7 @@ cutscene("ending character 16")
 cutscene("ending character 20")
 cutscene("ending character 24")
 cutscene("ending character 28")
-setMap{mapIndex=17, zUpper=true, dir=0, pos={0x13, 0x08}, noFadeIn=true}
+setMap{mapIndex=17, zUpper=true, dir=0, pos={0x13, 0x08}, noFadeIn=true, async=true}
 changeMapPalette(6, 29)
 _0a36fe()
 fadeIn()
@@ -10377,7 +10377,7 @@ fadeOut(8)
 waitForFade()
 objWaitFor(48)
 _0ac97c()
-setMap{mapIndex=183, zUpper=true, dir=0, pos={0x34, 0x2d}, noFadeIn=true}
+setMap{mapIndex=183, zUpper=true, dir=0, pos={0x34, 0x2d}, noFadeIn=true, async=true}
 setMapLayer{layer=1, x=50, y=51, w=1, h=2, data={4, 20}, refresh=true}
 objSetVisible(0, false)
 deleteObj(16)
@@ -10609,7 +10609,7 @@ fadeOut(8)
 waitForFade()
 objWaitFor(48)
 mapFlagSet(1022, true)
-setMap{mapIndex=184, zUpper=true, dir=0, pos={0x09, 0x12}, noFadeIn=true}
+setMap{mapIndex=184, zUpper=true, dir=0, pos={0x09, 0x12}, noFadeIn=true, async=true}
 setMapLayer{layer=1, x=6, y=19, w=1, h=2, data={4, 20}, refresh=true}
 mapFlagSet(1022, false)
 objScript{objIndex=18, cb=|objIndex|do
@@ -10730,7 +10730,7 @@ sleep(6/4)
 fadeOut(8)
 waitForFade()
 objWaitFor(48)
-setMap{mapIndex=17, zUpper=true, dir=0, pos={0x0f, 0x08}, noFadeIn=true}
+setMap{mapIndex=17, zUpper=true, dir=0, pos={0x0f, 0x08}, noFadeIn=true, async=true}
 changeMapPalette(6, 29)
 _0a36fe()
 objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -10784,7 +10784,7 @@ sleep(2)
 fadeOut()
 waitForFade()
 _0ac97c()
-setMap{mapIndex=302, zUpper=true, dir=0, pos={0x14, 0x1e}}
+setMap{mapIndex=302, zUpper=true, dir=0, pos={0x14, 0x1e}, async=true}
 objScript{objIndex=48, cb=|objIndex|do
 	objSetSpeed(objIndex, 2)
 	objMoveDiag(objIndex, 5)
@@ -10927,7 +10927,7 @@ setMapLayer{layer=1, x=41, y=15, w=2, h=1, data={71, 71}, refresh=true}
 sleep(1)
 fadeOut(8)
 waitForFade()
-setMap{mapIndex=17, zUpper=true, dir=0, pos={0x0f, 0x08}, noFadeIn=true}
+setMap{mapIndex=17, zUpper=true, dir=0, pos={0x0f, 0x08}, noFadeIn=true, async=true}
 changeMapPalette(6, 29)
 _0a36fe()
 objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -11037,7 +11037,7 @@ fadeOut(8)
 waitForFade()
 _0ac97c()
 mapFlagSet(925, true)
-setMap{mapIndex=189, zUpper=true, dir=0, pos={0x04, 0x06}}
+setMap{mapIndex=189, zUpper=true, dir=0, pos={0x04, 0x06}, async=true}
 objScript{objIndex=48, cb=|objIndex|do
 	objSetSpeed(objIndex, 1)
 	objMove(objIndex, 1, 8)
@@ -11074,7 +11074,7 @@ sleep(1)
 fadeOut(8)
 waitForFade()
 objWaitFor(48)
-setMap{mapIndex=17, zUpper=true, dir=0, pos={0x0f, 0x08}, noFadeIn=true}
+setMap{mapIndex=17, zUpper=true, dir=0, pos={0x0f, 0x08}, noFadeIn=true, async=true}
 changeMapPalette(6, 29)
 _0a36fe()
 if not mapFlagGet(753) then goto _0a313b end
@@ -11153,7 +11153,7 @@ sleep(10/4)
 fadeOut()
 waitForFade()
 _0ac97c()
-setMap{mapIndex=55, zUpper=true, dir=0, pos={0x28, 0x2e}, noFadeIn=true}
+setMap{mapIndex=55, zUpper=true, dir=0, pos={0x28, 0x2e}, noFadeIn=true, async=true}
 objSetSolid(49, false)
 objSetSolid(33, false)
 objSetSolid(34, false)
@@ -11297,7 +11297,7 @@ sleep(11/4)
 fadeOut(8)
 waitForFade()
 objWaitFor(48)
-setMap{mapIndex=17, zUpper=true, dir=0, pos={0x0f, 0x08}, noFadeIn=true}
+setMap{mapIndex=17, zUpper=true, dir=0, pos={0x0f, 0x08}, noFadeIn=true, async=true}
 changeMapPalette(6, 29)
 _0a36fe()
 if not mapFlagGet(753) then goto _0a3299 end
@@ -11455,7 +11455,7 @@ end}
 sleep(12/4)
 fadeOut(8)
 waitForFade()
-setMap{mapIndex=129, zUpper=true, dir=0, pos={0x0e, 0x0e}, noFadeIn=true}
+setMap{mapIndex=129, zUpper=true, dir=0, pos={0x0e, 0x0e}, noFadeIn=true, async=true}
 _0ac97c()
 fadeIn()
 setScreenLocked(true)
@@ -11719,7 +11719,7 @@ sleep(20/4)
 fadeOut()
 waitForFade()
 objWaitFor(48)
-setMap{mapIndex=190, zUpper=true, dir=0, pos={0x34, 0x24}}
+setMap{mapIndex=190, zUpper=true, dir=0, pos={0x34, 0x24}, async=true}
 objScript{objIndex=48, cb=|objIndex|do
 	objSetSpeed(objIndex, 3)
 	objMoveDiag(objIndex, 10)
@@ -11768,7 +11768,7 @@ sleep(6/4)
 fadeOut()
 waitForFade()
 objWaitFor(48)
-setMap{mapIndex=130, zUpper=true, dir=0, pos={0x10, 0x07}}
+setMap{mapIndex=130, zUpper=true, dir=0, pos={0x10, 0x07}, async=true}
 objSetSolid(49, false)
 objSetSolid(16, false)
 objSetSolid(17, false)
@@ -11964,7 +11964,7 @@ sleep(22/4)
 fadeOut()
 waitForFade()
 mapFlagSet(927, true)
-setMap{mapIndex=17, zUpper=true, dir=0, pos={0x0c, 0x08}, noFadeIn=true}
+setMap{mapIndex=17, zUpper=true, dir=0, pos={0x0c, 0x08}, noFadeIn=true, async=true}
 changeMapPalette(6, 29)
 _0a36fe()
 createObj(20)
@@ -12866,7 +12866,7 @@ map299_touch1=||do
 	playSong(17)
 	charSetParty(9, 0)
 	updateParty()
-	setMap{mapIndex=301, zUpper=true, dir=0, pos={0x17, 0x03}, noFadeIn=true}
+	setMap{mapIndex=301, zUpper=true, dir=0, pos={0x17, 0x03}, noFadeIn=true, async=true}
 	changeBackgroundPalette{func=2, color=7, intensity=0, 40, 40}
 	mapFlagSet(449, true)
 	mapFlagSet(450, true)
@@ -13012,7 +13012,7 @@ fadeOut(8)
 objWaitFor(49)
 waitForFade()
 charSetParty(9, 1)
-setMap{mapIndex=0, dir=0, pos={0x60, 0x77}, vehicle=1}
+setMap{mapIndex=0, dir=0, pos={0x60, 0x77}, vehicle=1, async=true}
 miniMapVisible = true
 objSetVisible(objIndex, false)
 airship:moveFwd{speed=800}
@@ -13139,7 +13139,7 @@ sleep(1/2)
 fadeOut()
 waitForFade()
 objWaitFor(48)
-setMap{mapIndex=0, dir=0, pos={0x60, 0x77}, vehicle=1}
+setMap{mapIndex=0, dir=0, pos={0x60, 0x77}, vehicle=1, async=true}
 vehicle.graphics = "falcon"
 airship:moveFwd{speed=800}
 moveVehicle{dir=44, dist=24}
@@ -13221,7 +13221,7 @@ sleep(1/2)
 fadeOut(8)
 waitForFade()
 sleep(2)
-setMap{mapIndex=214, zUpper=true, dir=3, pos={0x1d, 0x02}, noFadeIn=true}
+setMap{mapIndex=214, zUpper=true, dir=3, pos={0x1d, 0x02}, noFadeIn=true, async=true}
 objScript{objIndex=9, block=true, cb=|objIndex|do
 	objSetPos(objIndex, 31, 4)
 	objSetDir(objIndex, 0)
@@ -13255,7 +13255,7 @@ fadeOut(8)
 waitForFade()
 sleep(1)
 mapFlagSet(1011, false)
-setMap{mapIndex=11, zUpper=true, dir=3, pos={0x17, 0x08}, noFadeIn=true}
+setMap{mapIndex=11, zUpper=true, dir=3, pos={0x17, 0x08}, noFadeIn=true, async=true}
 changeMapPalette(6, 29)
 scrollBackgroundLayer{layer=2, 1sCompliment=true, hscroll=0, vscroll=0}
 setMapAnimationSpeed{tile=0, speed=0}
@@ -13494,7 +13494,7 @@ mapFlagSet(923, true)
 objSetFullHPMP(11)
 setScreenLocked(false)
 _0a0159()
-setMap{mapIndex=1, dir=0, pos={0x19, 0xa0}, vehicle=1}
+setMap{mapIndex=1, dir=0, pos={0x19, 0xa0}, vehicle=1, async=true}
 airship.alt = 32256
 changeCameraDir(180)
 changeMoveDir(180)
@@ -13550,7 +13550,7 @@ _0a48d6=||do
 	fadeOut(8)
 	waitForFade()
 	objWaitFor(49)
-	setMap{mapIndex=10, zUpper=true, dir=3, pos={0x0e, 0x06}, noFadeIn=true}
+	setMap{mapIndex=10, zUpper=true, dir=3, pos={0x0e, 0x06}, noFadeIn=true, async=true}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 14, 0)
 		objAction(objIndex, 11, false)
@@ -13581,7 +13581,7 @@ _0a48d6=||do
 	fadeOut()
 	waitForFade()
 	objSetVisible(49, false)
-	setMap{mapIndex=376, zUpper=true, dir=3, pos={0x3c, 0x06}}
+	setMap{mapIndex=376, zUpper=true, dir=3, pos={0x3c, 0x06}, async=true}
 	changeMapPalette(15, 16)
 	createObj(25)
 	createObj(26)
@@ -13651,7 +13651,7 @@ _0a48d6=||do
 	fadeOut()
 	waitForFade()
 	objWaitFor(48)
-	setMap{mapIndex=390, zUpper=true, dir=3, pos={0x09, 0x0f}}
+	setMap{mapIndex=390, zUpper=true, dir=3, pos={0x09, 0x0f}, async=true}
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMoveDiag(objIndex, 4)
@@ -13907,7 +13907,7 @@ _0a48d6=||do
 	waitForFade()
 	scrollBackgroundLayer{layer=2, 1sCompliment=true, hscroll=0, vscroll=0}
 	objWaitFor(48)
-	setMap{mapIndex=389, zUpper=true, dir=3, pos={0x08, 0x09}, noFadeIn=true}
+	setMap{mapIndex=389, zUpper=true, dir=3, pos={0x08, 0x09}, noFadeIn=true, async=true}
 	changeBackgroundPalette{func=2, color=7, intensity=0, 5, 7}
 	for i=1,4 do
 		changeBackgroundPalette{func=3, color=7, intensity=0, 5, 7}
@@ -14129,7 +14129,7 @@ _0a48d6=||do
 	sleep(16/4)
 	fadeOut()
 	waitForFade()
-	setMap{mapIndex=13, zUpper=true, dir=3, pos={0x0f, 0x07}, noFadeIn=true}
+	setMap{mapIndex=13, zUpper=true, dir=3, pos={0x0f, 0x07}, noFadeIn=true, async=true}
 	charSetParty(6, 0)
 	createObj(0)
 	objSetVisible(0, true)
@@ -14350,7 +14350,7 @@ _0a48d6=||do
 	shakeScreen(248)
 	fadeOutSong{speed=240}
 	cutscene'world of ruin'
-	setMap{mapIndex=3, zUpper=true, dir=2, pos={0x08, 0x10}, noFadeIn=true}
+	setMap{mapIndex=3, zUpper=true, dir=2, pos={0x08, 0x10}, noFadeIn=true, async=true}
 	dialog("\n[TAB 5]On that day, [PAUSE]the world\n[TAB 5]was changed forever… [SLEEP 32][KEYPRESS][END]CI", {async=true,hideBG=true})
 	sleep(8/4)
 	fadeIn(8)
@@ -14364,7 +14364,7 @@ _0a48d6=||do
 	charSetParty(6, 1)
 	charSetParty(0, 0)
 	deleteObj(0)
-	setMap{mapIndex=1, dir=0, pos={0x4a, 0x16}, vehicle=1}
+	setMap{mapIndex=1, dir=0, pos={0x4a, 0x16}, vehicle=1, async=true}
 	objSetVisible(objIndex, false)
 	miniMapVisible = true
 	airship.alt = 32256
@@ -14824,7 +14824,7 @@ map399_npc0=||do
 	mapFlagSet(875, false)
 	mapFlagSet(876, false)
 	setScreenLocked(false)
-	setMap{mapIndex=400, zUpper=true, dir=0, pos={0x0a, 0x09}, noFadeIn=true}
+	setMap{mapIndex=400, zUpper=true, dir=0, pos={0x0a, 0x09}, noFadeIn=true, async=true}
 	objScript{objIndex=49, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 		objEnableAnimation(objIndex)
@@ -15072,7 +15072,7 @@ map397_npc3=||do
 	mapFlagSet(919, true)
 	mapFlagSet(630, true)
 	mapFlagSet(695, true)
-	setMap{mapIndex=1, dir=0, pos={0x92, 0xd4}}
+	setMap{mapIndex=1, dir=0, pos={0x92, 0xd4}, async=true}
 	objSetVisible(objIndex, true)
 	miniMapVisible = false
 	objAction(objIndex, 40, false)
@@ -15201,7 +15201,7 @@ sleep(1)
 fadeOut()
 waitForFade()
 setScreenLocked(false)
-setMap{mapIndex=0, dir=0, pos={0xb4, 0xd8}, vehicle=1}
+setMap{mapIndex=0, dir=0, pos={0xb4, 0xd8}, vehicle=1, async=true}
 moveVehicle{dir=36, dist=96}
 setMap{mapIndex=10, zUpper=true, dir=3, pos={0x0e, 0x06}}
 objSetSolid(49, false)
@@ -15524,7 +15524,7 @@ map10_touch0=map10_touch1:=map10_touch2:=||do
 	return _0a5a42(objIndex)
 end
 _0a5a42=||do
-	setMap{mapIndex=394, zUpper=true, dir=2, pos={0x04, 0x08}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=394, zUpper=true, dir=2, pos={0x04, 0x08}, noFadeIn=true, useStartEvent=true, async=true}
 	objSetVisible(49, true)
 	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
@@ -15573,7 +15573,7 @@ map394_touch21=||do
 			}
 			_0a5abe()
 			mapFlagSet(582, true)
-			setMap{mapIndex=6, zUpper=true, dir=0, pos={0x10, 0x06}, noFadeIn=true, useStartEvent=true}
+			setMap{mapIndex=6, zUpper=true, dir=0, pos={0x10, 0x06}, noFadeIn=true, useStartEvent=true, async=true}
 			setScreenLocked(true)
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				changeLayerPriority(2)
@@ -15706,7 +15706,7 @@ FloatingIslandCinematic=map3_touch1:=||do
 	fadeOut(8)
 	waitForFade()
 	_0ac8e1()
-	setMap{mapIndex=6, zUpper=true, dir=2, pos={0x10, 0x08}, noFadeIn=true}
+	setMap{mapIndex=6, zUpper=true, dir=2, pos={0x10, 0x08}, noFadeIn=true, async=true}
 	_0a5d94()
 	objScript{objIndex=7, cb=|objIndex|do
 		objSetPos(objIndex, 15, 7)
@@ -15754,7 +15754,7 @@ FloatingIslandCinematic=map3_touch1:=||do
 	deleteObj(8)
 	deleteObj(9)
 	spcInterrupt(0xa03082)
-	setMap{mapIndex=0, dir=0, pos={0xb4, 0xd8}, vehicle=1}
+	setMap{mapIndex=0, dir=0, pos={0xb4, 0xd8}, vehicle=1, async=true}
 	objSetVisible(objIndex, false)
 	miniMapVisible = true
 	airship.alt = 32256
@@ -15918,7 +15918,7 @@ FloatingIslandCinematic=map3_touch1:=||do
 	waitForFade()
 	scrollBackgroundLayer{layer=3, 1sCompliment=true, hscroll=0, vscroll=0}
 	cutscene'floating island'
-	setMap{mapIndex=394, zUpper=true, dir=2, pos={0x34, 0x14}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=394, zUpper=true, dir=2, pos={0x34, 0x14}, noFadeIn=true, useStartEvent=true, async=true}
 	spcInterrupt(0x00f082)
 	shakeScreen(248)
 	objSetVisible(49, false)
@@ -15990,7 +15990,7 @@ FloatingIslandCinematic=map3_touch1:=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	mapFlagSet(582, true)
-	setMap{mapIndex=0, dir=0, pos={0xf9, 0x7e}, vehicle=1}
+	setMap{mapIndex=0, dir=0, pos={0xf9, 0x7e}, vehicle=1, async=true}
 	moveVehicle{dir=48, dist=64}
 	moveVehicle{dir=32, dist=16}
 	sleep(8/60)
@@ -16591,7 +16591,7 @@ fadeOut()
 waitForFade()
 scrollBackgroundLayer{layer=1, 1sCompliment=true, hscroll=0, vscroll=0}
 mapFlagSet(267, false)
-setMap{mapIndex=0, dir=0, pos={0x40, 0x4c}}
+setMap{mapIndex=0, dir=0, pos={0x40, 0x4c}, async=true}
 miniMapVisible = true
 objSetVisible(objIndex, false)
 figaroSubmerge()
@@ -16722,7 +16722,7 @@ objWaitFor(48)
 eventBattle{eventBattleOptionsIndex=65, background=2}
 PostBattle()
 mapFlagSet(1022, false)
-setMap{mapIndex=55, zUpper=true, dir=2, pos={0x23, 0x32}, noFadeIn=true}
+setMap{mapIndex=55, zUpper=true, dir=2, pos={0x23, 0x32}, noFadeIn=true, async=true}
 createObj(20)
 objSetVisible(20, true)
 sortObjects()
@@ -17014,7 +17014,7 @@ mapFlagSet(779, true)
 mapFlagSet(264, true)
 mapFlagSet(222, false)
 PartyHideAllExceptLeaderAndGiveUserControl()
-setMap{mapIndex=0, dir=2, pos={0x41, 0x4d}, vehicle=2}
+setMap{mapIndex=0, dir=2, pos={0x41, 0x4d}, vehicle=2, async=true}
 miniMapVisible = false
 end -- return
 _0a652b=||do
@@ -18612,7 +18612,7 @@ map59_npc3=||do
 	sleep(10/4)
 	playSong(27)
 	sleep(24/4)
-	setMap{mapIndex=57, zUpper=true, dir=2, pos={0x3a, 0x0e}, noFadeIn=true}
+	setMap{mapIndex=57, zUpper=true, dir=2, pos={0x3a, 0x0e}, noFadeIn=true, async=true}
 	objSetVisible(16, false)
 	objSetVisible(17, false)
 	objSetVisible(4, true)
@@ -18807,7 +18807,7 @@ map59_touch0=||do
 			partySetChars(5, 255, 255, 255)
 			setScreenLocked(true)
 			mapFlagSet(460, true)
-			setMap{mapIndex=58, zUpper=true, dir=2, pos={0x66, 0x36}, noFadeIn=true}
+			setMap{mapIndex=58, zUpper=true, dir=2, pos={0x66, 0x36}, noFadeIn=true, async=true}
 			objSetVisible(17, false)
 			objSetVisible(18, false)
 			objSetVisible(5, true)
@@ -18885,7 +18885,7 @@ map59_touch0=||do
 			waitForFade()
 			objWaitFor(48)
 			mapFlagSet(1022, true)
-			setMap{mapIndex=57, zUpper=true, dir=2, pos={0x4a, 0x1b}, noFadeIn=true}
+			setMap{mapIndex=57, zUpper=true, dir=2, pos={0x4a, 0x1b}, noFadeIn=true, async=true}
 			objSetVisible(5, false)
 			objSetVisible(16, false)
 			objScript{objIndex=48, cb=|objIndex|do
@@ -18936,7 +18936,7 @@ map59_touch0=||do
 			waitForFade()
 			objWaitFor(48)
 			mapFlagSet(770, false)
-			setMap{mapIndex=59, zUpper=true, dir=2, pos={0x42, 0x28}, noFadeIn=true}
+			setMap{mapIndex=59, zUpper=true, dir=2, pos={0x42, 0x28}, noFadeIn=true, async=true}
 			objScript{objIndex=48, cb=|objIndex|do
 				objMove(objIndex, 2, 8)
 				objMove(objIndex, 2, 2)
@@ -18984,7 +18984,7 @@ map59_touch0=||do
 			objWaitFor(48)
 			mapFlagSet(782, false)
 			mapFlagSet(789, false)
-			setMap{mapIndex=55, zUpper=true, dir=2, pos={0x1c, 0x20}, noFadeIn=true}
+			setMap{mapIndex=55, zUpper=true, dir=2, pos={0x1c, 0x20}, noFadeIn=true, async=true}
 			for i=1,8 do
 			changeBackgroundPalette{func=2, color=6, intensity=3}
 			changeSpritePalette{func=2, color=6, intensity=3}
@@ -19148,7 +19148,7 @@ map59_touch0=||do
 			fadeOut(8)
 			waitForFade()
 			objWaitFor(48)
-			setMap{mapIndex=67, zUpper=true, dir=2, pos={0x1c, 0x06}, noFadeIn=true}
+			setMap{mapIndex=67, zUpper=true, dir=2, pos={0x1c, 0x06}, noFadeIn=true, async=true}
 			for i=1,8 do
 			changeBackgroundPalette{func=2, color=6, intensity=3}
 			changeSpritePalette{func=2, color=6, intensity=3, 0, 15}
@@ -19247,7 +19247,7 @@ map59_touch0=||do
 				objSetSpeed(objIndex, 2)
 			end}
 			disableFixedColorMath()
-			setMap{mapIndex=58, zUpper=true, dir=2, pos={0x66, 0x2a}, noFadeIn=true}
+			setMap{mapIndex=58, zUpper=true, dir=2, pos={0x66, 0x2a}, noFadeIn=true, async=true}
 			objSetVisible(17, false)
 			objSetVisible(18, false)
 			objScript{objIndex=5, cb=|objIndex|do
@@ -19357,7 +19357,7 @@ map59_touch0=||do
 			mapFlagSet(74, true)
 			mapFlagSet(770, false)
 			mapFlagSet(1022, false)
-			setMap{mapIndex=59, zUpper=true, dir=2, pos={0x2f, 0x31}, noFadeIn=true, useStartEvent=true}
+			setMap{mapIndex=59, zUpper=true, dir=2, pos={0x2f, 0x31}, noFadeIn=true, useStartEvent=true, async=true}
 			SetPartyForCharFlag()
 			objScript{objIndex=50, cb=|objIndex|do
 				objSetPos(objIndex, 45, 47)
@@ -19785,7 +19785,7 @@ map91_touch3=map91_touch4:=||do
 	waitForFade()
 	objSetVisible(49, false)
 	mapFlagSet(460, true)
-	setMap{mapIndex=47, zUpper=true, dir=0, pos={0x32, 0x22}, useStartEvent=true}
+	setMap{mapIndex=47, zUpper=true, dir=0, pos={0x32, 0x22}, useStartEvent=true, async=true}
 	mapFlagSet(460, false)
 	objScript{objIndex=17, cb=|objIndex|do
 		objMove(objIndex, 0, 8)
@@ -19875,7 +19875,7 @@ map76_npc3=||do
 				objMove(objIndex, 1, 4)
 			end}
 			InnNormal()
-			setMap{mapIndex=76, zUpper=true, dir=2, pos={0x51, 0x09}, noFadeIn=true}
+			setMap{mapIndex=76, zUpper=true, dir=2, pos={0x51, 0x09}, noFadeIn=true, async=true}
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 83, 7)
 				objSetDir(objIndex, 2)
@@ -20094,7 +20094,7 @@ map80_npc1=||do
 			waitForFade()
 			objSetVehicle(49, 0, false)
 			setUserControl(true)
-			setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2}
+			setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2, async=true}
 			endScript()
 		end,
 		||do end
@@ -21522,7 +21522,7 @@ map9_npc0=||do
 	partySetChars(1, 255, 255, 255)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
-	setMap{mapIndex=75, zUpper=true, dir=0, pos={0x30, 0x2b}, noFadeIn=true}
+	setMap{mapIndex=75, zUpper=true, dir=0, pos={0x30, 0x2b}, noFadeIn=true, async=true}
 	objSetVisible(1, true)
 	objScript{objIndex=1, cb=|objIndex|do
 		objSetPos(objIndex, 52, 36)
@@ -21625,7 +21625,7 @@ _0a85b3=||do
 end
 _0a85ba=||do
 	clearOverlay()
-	setMap{mapIndex=75, zUpper=true, dir=0, pos={0x2f, 0x2b}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=75, zUpper=true, dir=0, pos={0x2f, 0x2b}, noFadeIn=true, useStartEvent=true, async=true}
 	objSetSprite(1, 1)
 	objSetPal(1, 1)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -21761,7 +21761,7 @@ _0a86a4=||do
 	objSetVisible(1, false)
 	mapFlagSet(1022, true)
 	objWaitFor(48)
-	setMap{mapIndex=83, zUpper=true, dir=2, pos={0x39, 0x0c}, noFadeIn=true}
+	setMap{mapIndex=83, zUpper=true, dir=2, pos={0x39, 0x0c}, noFadeIn=true, async=true}
 	objScript{objIndex=48, cb=|objIndex|do
 		objMove(objIndex, 0, 4)
 	end}
@@ -22791,7 +22791,7 @@ map171_npc0=||do
 				objMove(objIndex, 1, 4)
 			end}
 			InnNormal()
-			setMap{mapIndex=171, zUpper=true, dir=2, pos={0x2d, 0x28}, noFadeIn=true}
+			setMap{mapIndex=171, zUpper=true, dir=2, pos={0x2d, 0x28}, noFadeIn=true, async=true}
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 47, 38)
 				objSetDir(objIndex, 2)
@@ -22904,7 +22904,7 @@ map173_npc0=||do
 			waitForFade()
 			objSetVehicle(49, 0, false)
 			setUserControl(true)
-			setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2}
+			setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2, async=true}
 			endScript()
 		end,
 		||do end
@@ -25199,7 +25199,7 @@ map217_npc1=||do
 			shakeScreen(248)
 			mapFlagSet(825, true)
 			mapFlagSet(826, true)
-			setMap{mapIndex=219, zUpper=true, dir=2, pos={0x2e, 0x2c}, noFadeIn=true}
+			setMap{mapIndex=219, zUpper=true, dir=2, pos={0x2e, 0x2c}, noFadeIn=true, async=true}
 			setScreenLocked(true)
 			objScript{objIndex=19, cb=|objIndex|do
 				objSetPos(objIndex, 41, 51)
@@ -25314,7 +25314,7 @@ map219_npc0=||do
 	mapFlagSet(827, false)
 	mapFlagSet(830, true)
 	waitForFade()
-	setMap{mapIndex=219, zUpper=true, dir=2, pos={0x1f, 0x0a}, noFadeIn=true}
+	setMap{mapIndex=219, zUpper=true, dir=2, pos={0x1f, 0x0a}, noFadeIn=true, async=true}
 	setScreenLocked(false)
 	fadeIn(4)
 	waitForFade()
@@ -26131,7 +26131,7 @@ map218_npc12=||do
 	shakeScreen(248)
 	objSetVisible(49, true)
 	setScreenLocked(false)
-	setMap{mapIndex=219, zUpper=true, dir=0, pos={0x2e, 0x2c}, noFadeIn=true}
+	setMap{mapIndex=219, zUpper=true, dir=0, pos={0x2e, 0x2c}, noFadeIn=true, async=true}
 	objScript{objIndex=18, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 41, 56)
 		objSetDir(objIndex, 0)
@@ -26303,7 +26303,7 @@ createObj(11)
 charSetParty(11, 1)
 ::_0aa5fb::
 deleteObj(14)
-setMap{mapIndex=226, zUpper=true, dir=3, pos={0x52, 0x11}, noFadeIn=true, useStartEvent=true}
+setMap{mapIndex=226, zUpper=true, dir=3, pos={0x52, 0x11}, noFadeIn=true, useStartEvent=true, async=true}
 sleep(16/4)
 playSong(5)
 sleep(12/4)
@@ -26404,7 +26404,7 @@ mapFlagSet(752, true)
 mapFlagSet(112, true)
 battleFlagSet(66, true)
 _0c6928()
-setMap{mapIndex=0, dir=0, pos={0x16, 0x5e}, vehicle=1}
+setMap{mapIndex=0, dir=0, pos={0x16, 0x5e}, vehicle=1, async=true}
 moveVehicle{dir=32, dist=64}
 fadeOut()
 sleep(2/60)
@@ -27231,7 +27231,7 @@ map226_npc6=map226_npc7:=map226_npc8:=map226_npc9:=map226_npc10:=map226_npc11:=|
 	mapFlagSet(84, true)
 	_0acfe6()
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	setMap{mapIndex=221, zUpper=true, dir=1, pos={0x39, 0x2d}, useStartEvent=true}
+	setMap{mapIndex=221, zUpper=true, dir=1, pos={0x39, 0x2d}, useStartEvent=true, async=true}
 end
 map226_npc3=||do
 	playSound(141)
@@ -27335,7 +27335,7 @@ _0aad4c=||do
 	deleteObj(5)
 	deleteObj(2)
 	deleteObj(11)
-	setMap{mapIndex=9, zUpper=true, dir=2, pos={0x08, 0x06}, noFadeIn=true}
+	setMap{mapIndex=9, zUpper=true, dir=2, pos={0x08, 0x06}, noFadeIn=true, async=true}
 	if mapFlagGet(33) and mapFlagGet(30) and mapFlagGet(68) then goto _0aadb9 end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 8, 3)
@@ -27899,7 +27899,7 @@ map237_npc2=||do
 	objUnequipAll(6)
 	deleteObj(6)
 	charSetParty(6, 7)
-	setMap{mapIndex=234, zUpper=true, dir=0, pos={0x10, 0x1c}, noFadeIn=true}
+	setMap{mapIndex=234, zUpper=true, dir=0, pos={0x10, 0x1c}, noFadeIn=true, async=true}
 	playSong(65)
 	setScreenLocked(true)
 	partySetChars(1, 255, 255, 255)
@@ -28415,10 +28415,10 @@ _0ab3bb=||do
 	mapFlagSet(832, false)
 	mapFlagSet(833, true)
 	if mapFlagGet(273) then goto _0ab44c end
-	setMap{mapIndex=234, zUpper=true, dir=0, pos={0x10, 0x2d}, useStartEvent=true}
+	setMap{mapIndex=234, zUpper=true, dir=0, pos={0x10, 0x2d}, useStartEvent=true, async=true}
 end
 ::_0ab44c::
-setMap{mapIndex=233, zUpper=true, dir=0, pos={0x10, 0x2d}, useStartEvent=true}
+setMap{mapIndex=233, zUpper=true, dir=0, pos={0x10, 0x2d}, useStartEvent=true, async=true}
 mapFlagSet(870, true)
 end -- return
 map232_npc1=map237_npc1:=map238_npc2:=||do
@@ -28488,7 +28488,7 @@ map232_touch1=||do
 	objWaitFor(48)
 	objWaitFor(49)
 	waitForFade()
-	setMap{mapIndex=231, zUpper=true, dir=0, pos={0x16, 0x16}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=231, zUpper=true, dir=0, pos={0x16, 0x16}, noFadeIn=true, useStartEvent=true, async=true}
 	setScreenLocked(false)
 	objSetVisible(49, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -28545,7 +28545,7 @@ map232_touch1=||do
 	fadeOut()
 	objWaitFor(49)
 	waitForFade()
-	setMap{mapIndex=237, zUpper=true, dir=0, pos={0x42, 0x27}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=237, zUpper=true, dir=0, pos={0x42, 0x27}, noFadeIn=true, useStartEvent=true, async=true}
 	objSetVisible(49, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
@@ -28805,7 +28805,7 @@ PostBattle()
 mapFlagSet(903, false)
 mapFlagSet(879, false)
 mapFlagSet(818, true)
-setMap{mapIndex=237, zUpper=true, dir=3, pos={0x3c, 0x2c}, useStartEvent=true}
+setMap{mapIndex=237, zUpper=true, dir=3, pos={0x3c, 0x2c}, useStartEvent=true, async=true}
 sleep(1/2)
 _0c1f9f()
 dialog"Looks like we're gonna have to save the day once again!"
@@ -29210,7 +29210,7 @@ sleep(1/2)
 fadeOut()
 waitForFade()
 objWaitFor(48)
-setMap{mapIndex=235, zUpper=true, dir=0, pos={0x10, 0x12}, noFadeIn=true, useStartEvent=true}
+setMap{mapIndex=235, zUpper=true, dir=0, pos={0x10, 0x12}, noFadeIn=true, useStartEvent=true, async=true}
 objSetVisible(49, false)
 objScript{objIndex=48, cb=|objIndex|do
 	objMove(objIndex, 0, 8)
@@ -29243,7 +29243,7 @@ objWaitFor(48)
 mapFlagSet(838, false)
 mapFlagSet(840, false)
 mapFlagSet(839, true)
-setMap{mapIndex=231, zUpper=true, dir=0, pos={0x0f, 0x25}, noFadeIn=true, useStartEvent=true}
+setMap{mapIndex=231, zUpper=true, dir=0, pos={0x0f, 0x25}, noFadeIn=true, useStartEvent=true, async=true}
 _0abe38()
 partySetChars(1, 255, 255, 255)
 objSetVisible(49, true)
@@ -29295,7 +29295,7 @@ end}
 end -- return
 _0aba0b=||do
 	stopTimer(0)
-	setMap{mapIndex=235, zUpper=true, dir=2, pos={0x0f, 0x09}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=235, zUpper=true, dir=2, pos={0x0f, 0x09}, noFadeIn=true, useStartEvent=true, async=true}
 	objSetVisible(49, false)
 	fadeIn()
 	sleep(1/2)
@@ -29440,7 +29440,7 @@ map238_touch1=||do
 	fadeOut()
 	sleep(16/4)
 	playSong(39)
-	setMap{mapIndex=236, zUpper=true, dir=2, pos={0x0d, 0x1a}, noFadeIn=true}
+	setMap{mapIndex=236, zUpper=true, dir=2, pos={0x0d, 0x1a}, noFadeIn=true, async=true}
 	for i=1,10 do
 		changeBackgroundPalette{func=2, color=6, intensity=3}
 	end
@@ -29893,7 +29893,7 @@ _0abdba=||do
 	mapFlagSet(700, false)
 	_0ac8e1()
 	if not mapFlagGet(277) then goto _0abe11 end
-	setMap{mapIndex=3, zUpper=true, dir=2, pos={0x08, 0x10}, noFadeIn=true}
+	setMap{mapIndex=3, zUpper=true, dir=2, pos={0x08, 0x10}, noFadeIn=true, async=true}
 	objSetVisible(49, false)
 	fadeIn()
 	dialog("You don't have enough acting ability to convince your own mama!", {hideBG=true})
@@ -29912,7 +29912,7 @@ objSetPal(6, 0)
 PartyHideAllExceptLeaderAndGiveUserControl()
 setScreenLocked(false)
 mapFlagSet(281, false)
-setMap{mapIndex=0, dir=0, pos={0x2d, 0x9b}}
+setMap{mapIndex=0, dir=0, pos={0x2d, 0x9b}, async=true}
 end -- return
 _0abe38=||do
 	if mapFlagGet(849) then
@@ -30021,7 +30021,7 @@ map236_touch0=||do
 	objSetVisible(6, false)
 	playSong(38)
 	sleep(16/4)
-	setMap{mapIndex=233, zUpper=true, dir=2, pos={0x10, 0x1e}, useStartEvent=true}
+	setMap{mapIndex=233, zUpper=true, dir=2, pos={0x10, 0x1e}, useStartEvent=true, async=true}
 	objSetVisible(49, false)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 8)
@@ -30036,7 +30036,7 @@ map236_touch0=||do
 	waitForFade()
 	objWaitFor(48)
 	mapFlagSet(837, true)
-	setMap{mapIndex=238, zUpper=true, dir=3, pos={0x62, 0x07}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=238, zUpper=true, dir=3, pos={0x62, 0x07}, noFadeIn=true, useStartEvent=true, async=true}
 	objSetVisible(49, true)
 	fadeIn()
 	setScreenLocked(false)
@@ -30147,7 +30147,7 @@ map235_npc7=||do
 	sleep(1/4)
 	fadeOut()
 	waitForFade()
-	setMap{mapIndex=233, zUpper=true, dir=2, pos={0x10, 0x13}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=233, zUpper=true, dir=2, pos={0x10, 0x13}, noFadeIn=true, useStartEvent=true, async=true}
 	createObj(35)
 	objSetVisible(35, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -30681,7 +30681,7 @@ end -- return
 ::_0ac3c7::
 mapFlagSet(460, true)
 playSong(53)
-setMap{mapIndex=0, dir=0, pos={0x79, 0xbc}, vehicle=1}
+setMap{mapIndex=0, dir=0, pos={0x79, 0xbc}, vehicle=1, async=true}
 moveVehicle{dir=41, dist=72}
 moveVehicle{dir=36, dist=32}
 moveVehicle{dir=72, dist=32}
@@ -30732,7 +30732,7 @@ sleep(2)
 fadeOut()
 waitForFade()
 PartyHideAllExceptLeaderAndGiveUserControl()
-setMap{mapIndex=0, dir=0, pos={0x60, 0xa2}, vehicle=1}
+setMap{mapIndex=0, dir=0, pos={0x60, 0xa2}, vehicle=1, async=true}
 moveVehicle{dir=52, dist=24}
 sleep(8/60)
 moveVehicle{dir=8, dist=24}
@@ -30781,7 +30781,7 @@ objIncMP(5, math.huge)
 objStatusAnd(5, 0x0000)
 mapFlagSet(821, true)
 ::_0ac4b0::
-setMap{mapIndex=226, zUpper=true, dir=0, pos={0x52, 0x1a}, useStartEvent=true}
+setMap{mapIndex=226, zUpper=true, dir=0, pos={0x52, 0x1a}, useStartEvent=true, async=true}
 mapFlagSet(107, true)
 mapFlagSet(1557, false)
 mapFlagSet(1558, false)
@@ -30894,7 +30894,7 @@ deleteObj(4)
 deleteObj(5)
 deleteObj(11)
 deleteObj(9)
-setMap{mapIndex=217, zUpper=true, dir=2, pos={0x20, 0x0c}, useStartEvent=true}
+setMap{mapIndex=217, zUpper=true, dir=2, pos={0x20, 0x0c}, useStartEvent=true, async=true}
 shakeScreen(253)
 setScreenLocked(true)
 objScript{objIndex=48, cb=|objIndex|do
@@ -30925,7 +30925,7 @@ fadeOut()
 objWaitFor(48)
 updateParty()
 setScreenLocked(false)
-setMap{mapIndex=219, zUpper=true, dir=2, pos={0x22, 0x0a}}
+setMap{mapIndex=219, zUpper=true, dir=2, pos={0x22, 0x0a}, async=true}
 shakeScreen(248)
 setUserControl(true)
 mapFlagSet(460, false)
@@ -31632,7 +31632,7 @@ InnDream1=||do
 	objSetVisible(51, false)
 	objSetVisible(52, false)
 	if mapFlagGet(36) then goto InnDream2 end
-	setMap{mapIndex=4, dir=0, pos={0x08, 0x07}, noFadeIn=true}
+	setMap{mapIndex=4, dir=0, pos={0x08, 0x07}, noFadeIn=true, async=true}
 	createObj(16)
 	objSetVisible(16, true)
 	fadeIn(8)
@@ -31694,7 +31694,7 @@ _0acdd4=||do
 end
 InnDream2=||do
 	if mapFlagGet(38) then goto InnDream3 end
-	setMap{mapIndex=174, dir=0, pos={0x17, 0x09}, noFadeIn=true}
+	setMap{mapIndex=174, dir=0, pos={0x17, 0x09}, noFadeIn=true, async=true}
 	changeBackgroundPalette{func=2, color=7, intensity=0}
 	for i=1,31 do
 		changeBackgroundPalette{func=3, color=7, intensity=3, 55, 55}
@@ -31765,7 +31765,7 @@ InnDream2=||do
 end
 InnDream3=||do
 	if mapFlagGet(39) then goto InnDream4 end
-	setMap{mapIndex=170, dir=0, pos={0x08, 0x10}, noFadeIn=true}
+	setMap{mapIndex=170, dir=0, pos={0x08, 0x10}, noFadeIn=true, async=true}
 	changeBackgroundPalette{func=2, color=7, intensity=0}
 	changeSpritePalette{func=2, color=7, intensity=0}
 	objScript{objIndex=17, block=true, cb=|objIndex|do
@@ -31858,7 +31858,7 @@ InnDream3=||do
 end
 InnDream4=||do
 	if mapFlagGet(40) then return end
-	setMap{mapIndex=182, dir=0, pos={0x18, 0x1a}, noFadeIn=true}
+	setMap{mapIndex=182, dir=0, pos={0x18, 0x1a}, noFadeIn=true, async=true}
 	tintColors{fixed=7, first=4, last=255}
 	pixelateScreen(1)
 	fadeIn()
@@ -33637,7 +33637,7 @@ map394_touch19=||do
 	objScript{objIndex=30, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)
 	end}
-	table: 0x78e6e172c7f0
+	table: 0x7600e33e3040
 	_0af419()
 	for i=1,3 do _0ad033() end
 	createObj(27)
@@ -33987,7 +33987,7 @@ map394_touch19=||do
 	objWaitFor(48)
 	fadeOut()
 	waitForFade()
-	setMap{mapIndex=393, zUpper=true, dir=2, pos={0x43, 0x10}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=393, zUpper=true, dir=2, pos={0x43, 0x10}, noFadeIn=true, useStartEvent=true, async=true}
 	setScreenLocked(false)
 	objScript{objIndex=49, cb=|objIndex|do
 		objAction(objIndex, 40, false)
@@ -35221,7 +35221,7 @@ map225_start=||do
 		_0ad09d()
 	end
 	if mapFlagGet(438) then return end
-	table: 0x78e6e16ca938
+	table: 0x7600e44b5ee0
 end
 map226_start=||do
 	changeMapPalette(14, 8)
@@ -35809,7 +35809,7 @@ _0af579=||do
 			_0acb9f()
 			setUserControl(false)
 			_0b41a5()
-			setMap{mapIndex=6, zUpper=true, dir=3, pos={0x0f, 0x06}, noFadeIn=true}
+			setMap{mapIndex=6, zUpper=true, dir=3, pos={0x0f, 0x06}, noFadeIn=true, async=true}
 			updateParty()
 			_0ac5c1()
 			if mapFlagGet(418) then goto _0a583a end
@@ -35860,10 +35860,10 @@ _0af59d=||do
 			mapFlagSet(1155, false)
 			mapFlagSet(1156, false)
 			if mapFlagGet(582) then goto _0af5ef end
-			setMap{mapIndex=7, dir=2, pos={0x0a, 0x1e}, noFadeIn=true, useStartEvent=true}
+			setMap{mapIndex=7, dir=2, pos={0x0a, 0x1e}, noFadeIn=true, useStartEvent=true, async=true}
 ::_0af5ef::
 			if not mapFlagGet(582) then goto _0af5fb end
-			setMap{mapIndex=7, dir=0, pos={0x28, 0x10}, noFadeIn=true, useStartEvent=true}
+			setMap{mapIndex=7, dir=0, pos={0x28, 0x10}, noFadeIn=true, useStartEvent=true, async=true}
 ::_0af5fb::
 			playSound(44)
 			fadeIn(4)
@@ -35923,7 +35923,7 @@ map111_npc0=||do
 			end}
 ::_0af674::
 			InnNormal()
-			setMap{mapIndex=111, zUpper=true, dir=2, pos={0x26, 0x36}, noFadeIn=true}
+			setMap{mapIndex=111, zUpper=true, dir=2, pos={0x26, 0x36}, noFadeIn=true, async=true}
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 40, 52)
 				objSetDir(objIndex, 2)
@@ -36312,7 +36312,7 @@ _0af7dc=||do
 	objSetVisible(5, false)
 	objSetVisible(1, false)
 	sortObjects()
-	setMap{mapIndex=110, zUpper=true, dir=3, pos={0x15, 0x30}}
+	setMap{mapIndex=110, zUpper=true, dir=3, pos={0x15, 0x30}, async=true}
 	playSong(5)
 	objSetVisible(16, false)
 	mapFlagSet(1056, true)
@@ -37361,7 +37361,7 @@ _0afff0=||do
 	fadeOutSong{speed=128}
 	waitForSPC{port=3}
 	sleep(1)
-	setMap{mapIndex=112, dir=2, pos={0x07, 0x2a}, noFadeIn=true}
+	setMap{mapIndex=112, dir=2, pos={0x07, 0x2a}, noFadeIn=true, async=true}
 	fadeOutSong{speed=255}
 	spcInterrupt(0x801e10)
 	mapFlagSet(460, false)
@@ -37422,7 +37422,7 @@ _0b0072=||do
 end
 map109_npc4=map109_npc5:=map109_npc6:=map109_npc7:=map109_npc8:=map109_npc9:=||do
 	mapFlagSet(1175, false)
-	setMap{mapIndex=109, dir=0, pos={0x18, 0x1c}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=109, dir=0, pos={0x18, 0x1c}, noFadeIn=true, useStartEvent=true, async=true}
 	playSong(46)
 	_0b0072()
 	objScript{objIndex=5, cb=|objIndex|do
@@ -38288,7 +38288,7 @@ map113_touch0=map113_npc0:=map113_npc1:=||do
 			objSetVisible(17, false)
 			objSetVisible(49, true)
 			if mapFlagGet(25) then goto _0b063d end
-			setMap{mapIndex=5, dir=2, pos={0x14, 0x15}, noFadeIn=true}
+			setMap{mapIndex=5, dir=2, pos={0x14, 0x15}, noFadeIn=true, async=true}
 			objSetVisible(49, false)
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 32, 32)
@@ -38863,7 +38863,7 @@ map9_npc2=map9_npc3:=map9_npc4:=||do
 	fadeOut()
 	waitForFade()
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	setMap{mapIndex=113, dir=0, pos={0x68, 0x3d}, useStartEvent=true}
+	setMap{mapIndex=113, dir=0, pos={0x68, 0x3d}, useStartEvent=true, async=true}
 	objSetVehicle(0, 3, true)
 	objSetVehicle(4, 3, true)
 	objSetVehicle(14, 3, true)
@@ -38977,7 +38977,7 @@ map9_npc1=||do
 	partySetChars(5, 255, 255, 255)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	mapFlagSet(460, false)
-	setMap{mapIndex=0, dir=2, pos={0xa1, 0x24}}
+	setMap{mapIndex=0, dir=2, pos={0xa1, 0x24}, async=true}
 	endScript()
 end
 map115_npc0=||do
@@ -39175,7 +39175,7 @@ _0b0bc4=||do
 	updateParty()
 	waitForFade()
 	sleep(1/4)
-	setMap{mapIndex=117, dir=2, pos={0x24, 0x02}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=117, dir=2, pos={0x24, 0x02}, noFadeIn=true, useStartEvent=true, async=true}
 	fadeIn(8)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
@@ -40316,7 +40316,7 @@ map124_touch0=||do
 	sortObjects()
 	mapFlagSet(1068, true)
 	mapFlagSet(1069, true)
-	setMap{mapIndex=119, dir=1, pos={0x08, 0x19}, noFadeIn=true}
+	setMap{mapIndex=119, dir=1, pos={0x08, 0x19}, noFadeIn=true, async=true}
 	fadeIn(8)
 	setScreenLocked(true)
 	objScript{objIndex=5, block=true, cb=|objIndex|do
@@ -41506,7 +41506,7 @@ map119_touch56=||do
 	endScript()
 end
 map8_npc0=||do
-	setMap{mapIndex=8, dir=2, pos={0x6d, 0x2c}, noFadeIn=true}
+	setMap{mapIndex=8, dir=2, pos={0x6d, 0x2c}, noFadeIn=true, async=true}
 	spcInterrupt(0x820a81)
 	setScreenLocked(true)
 	_0b39ac()
@@ -41991,7 +41991,7 @@ map8_npc0=||do
 	deleteObj(16)
 	sleep(1)
 	setScreenLocked(false)
-	setMap{mapIndex=7, dir=0, pos={0x0c, 0x0a}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=7, dir=0, pos={0x0c, 0x0a}, noFadeIn=true, useStartEvent=true, async=true}
 	mapFlagSet(582, true)
 	playSong(16)
 	sleep(6/4)
@@ -42626,7 +42626,7 @@ map7_npc1=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	mapFlagSet(1113, true)
-	setMap{mapIndex=6, dir=3, pos={0x17, 0x06}, noFadeIn=true}
+	setMap{mapIndex=6, dir=3, pos={0x17, 0x06}, noFadeIn=true, async=true}
 	_0b22bb()
 end
 map7_npc3=||do
@@ -42784,11 +42784,11 @@ _0b22bb=||do
 	mapFlagSet(582, false)
 	mapFlagSet(460, true)
 	setParentMap{mapIndex=0, dir=137, pos={203, 2}}
-	setMap{mapIndex=0, dir=2, pos={0x8c, 0xcb}, vehicle=1}
+	setMap{mapIndex=0, dir=2, pos={0x8c, 0xcb}, vehicle=1, async=true}
 	airship:setPos(137, 202)
 	showVectorApproach()
 	mapFlagSet(460, false)
-	setMap{mapIndex=0, dir=2, pos={0x89, 0xcb}}
+	setMap{mapIndex=0, dir=2, pos={0x89, 0xcb}, async=true}
 	endScript()
 end
 _0b2379=||do
@@ -43066,7 +43066,7 @@ map7_touch0=map7_npc4:=||do
 	mapFlagSet(130, true)
 	mapFlagSet(129, true)
 	mapFlagSet(582, false)
-	setMap{mapIndex=7, dir=1, pos={0x2b, 0x39}}
+	setMap{mapIndex=7, dir=1, pos={0x2b, 0x39}, async=true}
 end
 map378_npc0=||do
 	dialog"\n    Locked…"
@@ -43079,7 +43079,7 @@ _0b2569=||do
 	eventBattle{eventBattleOptionsIndex=39, background=63}
 	PostBattle()
 	updateParty()
-	setMap{mapIndex=377, dir=3, pos={0x06, 0x11}}
+	setMap{mapIndex=377, dir=3, pos={0x06, 0x11}, async=true}
 	objScript{objIndex=49, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 	end}
@@ -43100,7 +43100,7 @@ map377_npc0=||do
 	eventBattle{eventBattleOptionsIndex=40, background=63}
 	PostBattle()
 	updateParty()
-	setMap{mapIndex=377, dir=3, pos={0x06, 0x11}}
+	setMap{mapIndex=377, dir=3, pos={0x06, 0x11}, async=true}
 	objScript{objIndex=49, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 	end}
@@ -43134,7 +43134,7 @@ map377_touch0=map377_touch1:=map377_touch2:=||do
 	sleep(1/2)
 	fadeOut()
 	waitForFade()
-	setMap{mapIndex=0, dir=3, pos={0xa4, 0xc2}}
+	setMap{mapIndex=0, dir=3, pos={0xa4, 0xc2}, async=true}
 	endScript()
 end
 ::_0b2606::
@@ -43144,14 +43144,14 @@ dialog"[TERRA]: I can do it…\nBut why do I feel so wretched?"
 sleep(1/2)
 fadeOut()
 waitForFade()
-setMap{mapIndex=0, dir=3, pos={0xa4, 0xc2}}
+setMap{mapIndex=0, dir=3, pos={0xa4, 0xc2}, async=true}
 end -- return
 ::_0b261a::
 dialog"The Espers wouldn't give us the time of day without…\n[TERRA]…"
 sleep(1/2)
 fadeOut()
 waitForFade()
-setMap{mapIndex=0, dir=3, pos={0xa4, 0xc2}}
+setMap{mapIndex=0, dir=3, pos={0xa4, 0xc2}, async=true}
 endScript()
 _0b2627=||do
 	setCharSwitchFlags(0xde)
@@ -43443,7 +43443,7 @@ setUserControl(false)
 PartySetSolid()
 sleep(1/2)
 mapFlagSet(578, true)
-setMap{mapIndex=6, dir=3, pos={0x0f, 0x06}, noFadeIn=true}
+setMap{mapIndex=6, dir=3, pos={0x0f, 0x06}, noFadeIn=true, async=true}
 playSong(0)
 mapFlagSet(460, true)
 setCharSwitchFlags(0xde)
@@ -43542,7 +43542,7 @@ mapFlagSet(122, true)
 mapFlagSet(442, true)
 mapFlagSet(123, true)
 mapFlagSet(582, false)
-setMap{mapIndex=0, dir=3, pos={0xa0, 0xbc}, vehicle=1}
+setMap{mapIndex=0, dir=3, pos={0xa0, 0xbc}, vehicle=1, async=true}
 miniMapVisible = true
 showAirshipSmoking()
 changeCameraDir(270)
@@ -43577,10 +43577,10 @@ fadeOut()
 objSetVisible(objIndex, false)
 sleep(8/60)
 showAirshipCrashing()
-setMap{mapIndex=0, dir=2, pos={0x53, 0xef}}
+setMap{mapIndex=0, dir=2, pos={0x53, 0xef}, async=true}
 airship:setPos(83, 238)
 miniMapVisible = false
-setMap{mapIndex=6, dir=2, pos={0x10, 0x06}, noFadeIn=true}
+setMap{mapIndex=6, dir=2, pos={0x10, 0x06}, noFadeIn=true, async=true}
 playSong(72)
 spcInterrupt(0xff0082)
 playSound(165)
@@ -43603,7 +43603,7 @@ mapFlagSet(460, false)
 fadeOutSong{speed=96}
 waitForSPC{port=3}
 setParentMap{mapIndex=0, dir=83, pos={239, 2}}
-setMap{mapIndex=6, dir=2, pos={0x10, 0x06}, noFadeIn=true, useStartEvent=true}
+setMap{mapIndex=6, dir=2, pos={0x10, 0x06}, noFadeIn=true, useStartEvent=true, async=true}
 playSong(0)
 sleep(24/4)
 updateParty()
@@ -44843,7 +44843,7 @@ map391_touch0=map391_npc6:=map391_npc7:=map391_npc8:=||do
 	mapFlagSet(1613, true)
 	mapFlagSet(1612, false)
 	mapFlagSet(121, true)
-	setMap{mapIndex=384, dir=2, pos={0x0a, 0x1c}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=384, dir=2, pos={0x0a, 0x1c}, noFadeIn=true, useStartEvent=true, async=true}
 	_0b3995()
 	fadeIn()
 	setUserControl(true)
@@ -45348,7 +45348,7 @@ _0b3f08=||do
 	fadeOutSong{speed=64}
 	mapFlagSet(1278, true)
 	mapFlagSet(1275, true)
-	setMap{mapIndex=391, dir=0, pos={0x08, 0x0e}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=391, dir=0, pos={0x08, 0x0e}, noFadeIn=true, useStartEvent=true, async=true}
 	spcInterrupt(0x003910)
 	spcInterrupt(0x782881)
 	_0b3dcf()
@@ -45461,7 +45461,7 @@ _0b3f9a=||do
 	return
 end
 _0b3ff1=||do
-	setMap{mapIndex=6, dir=3, pos={0x14, 0x06}, noFadeIn=true}
+	setMap{mapIndex=6, dir=3, pos={0x14, 0x06}, noFadeIn=true, async=true}
 	mapFlagSet(582, true)
 	setScreenLocked(false)
 	objScript{objIndex=49, cb=|objIndex|do
@@ -45997,7 +45997,7 @@ map206_npc0=||do
 				objMove(objIndex, 0, 4)
 			end}
 			InnNormal()
-			setMap{mapIndex=206, zUpper=true, dir=2, pos={0x0d, 0x2b}, noFadeIn=true}
+			setMap{mapIndex=206, zUpper=true, dir=2, pos={0x0d, 0x2b}, noFadeIn=true, async=true}
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 15, 41)
 				objSetDir(objIndex, 2)
@@ -46031,7 +46031,7 @@ map205_npc1=||do
 			waitForFade()
 			objSetVehicle(49, 0, false)
 			setUserControl(true)
-			setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2}
+			setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2, async=true}
 			endScript()
 		end,
 		||do end
@@ -47048,7 +47048,7 @@ map208_touch0=||do
 	mapFlagSet(760, true)
 	updateParty()
 	mapFlagSet(217, true)
-	setMap{mapIndex=198, dir=2, pos={0x10, 0x0e}, useStartEvent=true}
+	setMap{mapIndex=198, dir=2, pos={0x10, 0x0e}, useStartEvent=true, async=true}
 	PartyHideAllExceptLeaderAndGiveUserControl()
 end
 map200_start=||do
@@ -49876,7 +49876,7 @@ _0b5f92=||do
 	end
 end
 _0b5faf=||do
-	setMap{mapIndex=206, dir=2, pos={0x13, 0x28}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=206, dir=2, pos={0x13, 0x28}, noFadeIn=true, useStartEvent=true, async=true}
 	playSong(21)
 	SetPartyForCharFlag()
 	partySetChars(11, 5, 255, 255)
@@ -49986,7 +49986,7 @@ _0b5faf=||do
 	_0b6288()
 end
 _0b606b=||do
-	setMap{mapIndex=201, dir=2, pos={0x22, 0x10}, noFadeIn=true}
+	setMap{mapIndex=201, dir=2, pos={0x22, 0x10}, noFadeIn=true, async=true}
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 36, 17)
 		objSetDir(objIndex, 0)
@@ -50756,7 +50756,7 @@ _0b65a8=||do
 	_0b5faf()
 	_0b606b()
 	mapFlagSet(460, false)
-	setMap{mapIndex=131, dir=0, pos={0x07, 0x0c}, noFadeIn=true}
+	setMap{mapIndex=131, dir=0, pos={0x07, 0x0c}, noFadeIn=true, async=true}
 	objSetSprite(11, 32)
 	SetPartyForCharFlag()
 	partySetChars(11, 5, 255, 255)
@@ -51061,7 +51061,7 @@ _0b65a8=||do
 	mapFlagSet(460, false)
 	fadeOutSong{speed=160}
 	waitForSPC{port=3}
-	setMap{mapIndex=511, dir=2, pos={0x00, 0x00}}
+	setMap{mapIndex=511, dir=2, pos={0x00, 0x00}, async=true}
 	endScript()
 end
 ::_0b67fe::
@@ -51543,7 +51543,7 @@ map405_touch6=||do
 	fadeOut()
 	sleep(24/60)
 	waitForFade()
-	setMap{mapIndex=1, dir=2, pos={0xf9, 0xe0}}
+	setMap{mapIndex=1, dir=2, pos={0xf9, 0xe0}, async=true}
 	endScript()
 end
 map404_touch0=||do
@@ -51603,7 +51603,7 @@ fadeOut()
 sleep(24/60)
 waitForFade()
 mapFlagSet(385, true)
-setMap{mapIndex=405, dir=2, pos={0x17, 0x14}, noFadeIn=true}
+setMap{mapIndex=405, dir=2, pos={0x17, 0x14}, noFadeIn=true, async=true}
 showLamp(20)
 fadeIn()
 waitForFade()
@@ -51650,42 +51650,42 @@ if math.random() < .5 then goto _0b6fb5 end
 if not mapFlagGet(295) then goto _0b6f80 end
 return
 ::_0b6f64::
-setMap{mapIndex=404, dir=2, pos={0x07, 0x07}, noFadeIn=true}
+setMap{mapIndex=404, dir=2, pos={0x07, 0x07}, noFadeIn=true, async=true}
 return
 ::_0b6f6b::
-setMap{mapIndex=404, dir=2, pos={0x0f, 0x06}, noFadeIn=true}
+setMap{mapIndex=404, dir=2, pos={0x0f, 0x06}, noFadeIn=true, async=true}
 return
 ::_0b6f72::
-setMap{mapIndex=404, dir=2, pos={0x18, 0x07}, noFadeIn=true}
+setMap{mapIndex=404, dir=2, pos={0x18, 0x07}, noFadeIn=true, async=true}
 return
 ::_0b6f79::
-setMap{mapIndex=404, dir=2, pos={0x05, 0x12}, noFadeIn=true}
+setMap{mapIndex=404, dir=2, pos={0x05, 0x12}, noFadeIn=true, async=true}
 return
 ::_0b6f80::
-setMap{mapIndex=404, dir=2, pos={0x11, 0x10}, noFadeIn=true}
+setMap{mapIndex=404, dir=2, pos={0x11, 0x10}, noFadeIn=true, async=true}
 return
 ::_0b6f87::
-setMap{mapIndex=404, dir=2, pos={0x19, 0x12}, noFadeIn=true}
+setMap{mapIndex=404, dir=2, pos={0x19, 0x12}, noFadeIn=true, async=true}
 return
 ::_0b6f8e::
-setMap{mapIndex=404, dir=2, pos={0x06, 0x1c}, noFadeIn=true}
+setMap{mapIndex=404, dir=2, pos={0x06, 0x1c}, noFadeIn=true, async=true}
 return
 ::_0b6f95::
-setMap{mapIndex=404, dir=2, pos={0x0e, 0x1a}, noFadeIn=true}
+setMap{mapIndex=404, dir=2, pos={0x0e, 0x1a}, noFadeIn=true, async=true}
 return
 ::_0b6f9c::
-setMap{mapIndex=404, dir=2, pos={0x19, 0x1b}, noFadeIn=true}
+setMap{mapIndex=404, dir=2, pos={0x19, 0x1b}, noFadeIn=true, async=true}
 return
 ::_0b6fa3::
-setMap{mapIndex=405, dir=2, pos={0x07, 0x08}, noFadeIn=true}
+setMap{mapIndex=405, dir=2, pos={0x07, 0x08}, noFadeIn=true, async=true}
 mapFlagSet(511, true)
 return
 ::_0b6fac::
-setMap{mapIndex=405, dir=2, pos={0x07, 0x15}, noFadeIn=true}
+setMap{mapIndex=405, dir=2, pos={0x07, 0x15}, noFadeIn=true, async=true}
 mapFlagSet(511, true)
 return
 ::_0b6fb5::
-setMap{mapIndex=405, dir=2, pos={0x17, 0x15}, noFadeIn=true}
+setMap{mapIndex=405, dir=2, pos={0x17, 0x15}, noFadeIn=true, async=true}
 mapFlagSet(511, true)
 return
 _0b6fbe=||do
@@ -51973,7 +51973,7 @@ map405_npc3=||do
 	objSetSolid(49, true)
 	objSetSolid(20, true)
 	setScreenLocked(false)
-	setMap{mapIndex=1, dir=0, pos={0xfb, 0xe7}, vehicle=1}
+	setMap{mapIndex=1, dir=0, pos={0xfb, 0xe7}, vehicle=1, async=true}
 	airship:setPos(250, 231)
 	setMap{mapIndex=349, setParentMap=true, zUpper=true, dir=0, pos={0x3f, 0x0c}, noFadeIn=true}
 	mapFlagSet(460, false)
@@ -52100,7 +52100,7 @@ map405_npc3=||do
 	sleep(3/4)
 	fadeOut(4)
 	waitForFade()
-	setMap{mapIndex=343, dir=0, pos={0x1e, 0x0d}, noFadeIn=true}
+	setMap{mapIndex=343, dir=0, pos={0x1e, 0x0d}, noFadeIn=true, async=true}
 	_0b6a03()
 	fadeIn(4)
 	waitForFade()
@@ -52109,7 +52109,7 @@ map405_npc3=||do
 	sleep(3/4)
 	fadeOut(4)
 	waitForFade()
-	setMap{mapIndex=349, dir=0, pos={0x2c, 0x16}, noFadeIn=true}
+	setMap{mapIndex=349, dir=0, pos={0x2c, 0x16}, noFadeIn=true, async=true}
 	objScript{objIndex=35, cb=|objIndex|do
 		repeat
 			objAction(objIndex, 15, false)
@@ -52158,7 +52158,7 @@ map405_npc3=||do
 	mapFlagSet(1376, true)
 	mapFlagSet(1369, false)
 	sleep(5/4)
-	setMap{mapIndex=340, dir=0, pos={0x1a, 0x11}, noFadeIn=true}
+	setMap{mapIndex=340, dir=0, pos={0x1a, 0x11}, noFadeIn=true, async=true}
 	_0b6a03()
 	setMapLayer{layer=1, x=29, y=12, w=1, h=2, data={4, 20}, refresh=true}
 	playSound(44)
@@ -52252,7 +52252,7 @@ map405_npc3=||do
 	objSetVisible(49, true)
 	mapFlagSet(460, false)
 	sleep(1)
-	setMap{mapIndex=349, dir=2, pos={0x25, 0x14}, useStartEvent=true}
+	setMap{mapIndex=349, dir=2, pos={0x25, 0x14}, useStartEvent=true, async=true}
 	setUserControl(true)
 end
 ::_0b73fa::
@@ -52420,7 +52420,7 @@ map340_npc18=map344_npc6:=||do
 			mapFlagSet(460, true)
 			fadeOut(4)
 			waitForFade()
-			setMap{mapIndex=1, dir=2, pos={0xcb, 0x60}, vehicle=1}
+			setMap{mapIndex=1, dir=2, pos={0xcb, 0x60}, vehicle=1, async=true}
 			objSetVisible(objIndex, false)
 			miniMapVisible = false
 			changeCameraDir(330)
@@ -52533,7 +52533,7 @@ map344_touch2=||do
 	objWaitFor(23)
 	mapFlagSet(1372, true)
 	sleep(1)
-	setMap{mapIndex=349, dir=0, pos={0x3f, 0x0c}}
+	setMap{mapIndex=349, dir=0, pos={0x3f, 0x0c}, async=true}
 	sleep(6/4)
 	dialog"[STRAGO]: Gungho, wake up!"
 	objScript{objIndex=27, block=true, cb=|objIndex|do
@@ -52634,7 +52634,7 @@ map344_touch2=||do
 	end}
 	fadeOut(4)
 	objWaitFor(28)
-	setMap{mapIndex=349, dir=0, pos={0x27, 0x0a}}
+	setMap{mapIndex=349, dir=0, pos={0x27, 0x0a}, async=true}
 	mapFlagSet(1526, true)
 	createObj(31)
 	setScreenLocked(true)
@@ -52760,7 +52760,7 @@ map344_touch2=||do
 	setScreenLocked(false)
 	vars[7] = 0
 	mapFlagSet(1374, true)
-	setMap{mapIndex=344, dir=2, pos={0x1d, 0x0f}}
+	setMap{mapIndex=344, dir=2, pos={0x1d, 0x0f}, async=true}
 end
 map340_npc12=||do
 	if mapFlagGet(376) then goto _0b7850 end
@@ -52868,7 +52868,7 @@ map413_npc2=||do
 				objSetDir(objIndex, 2)
 			end}
 			InnNormal()
-			setMap{mapIndex=413, zUpper=true, dir=2, pos={0x34, 0x07}, noFadeIn=true}
+			setMap{mapIndex=413, zUpper=true, dir=2, pos={0x34, 0x07}, noFadeIn=true, async=true}
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 54, 5)
 				objSetDir(objIndex, 2)
@@ -53158,7 +53158,7 @@ map353_touch3=||do
 	mapFlagSet(1364, false)
 	mapFlagSet(460, true)
 	_0b7a0c()
-	setMap{mapIndex=1, dir=1, pos={0xcf, 0x5c}, vehicle=1}
+	setMap{mapIndex=1, dir=1, pos={0xcf, 0x5c}, vehicle=1, async=true}
 	miniMapVisible = true
 	changeCameraDir(40)
 	changeMoveDir(40)
@@ -53180,7 +53180,7 @@ map353_touch3=||do
 	sleep(11/60)
 	fadeOut()
 	sleep(4/60)
-	setMap{mapIndex=1, dir=0, pos={0xfb, 0xe7}, vehicle=1}
+	setMap{mapIndex=1, dir=0, pos={0xfb, 0xe7}, vehicle=1, async=true}
 	airship:setPos(250, 231)
 	miniMapVisible = false
 	setMap{mapIndex=349, setParentMap=true, zUpper=true, dir=2, pos={0x3f, 0x0d}, noFadeIn=true}
@@ -53226,7 +53226,7 @@ map353_touch3=||do
 	if mapFlagGet(163) then goto _0b7be3 end
 	mapFlagSet(1366, true)
 	mapFlagSet(1385, true)
-	setMap{mapIndex=343, dir=2, pos={0x1c, 0x12}, noFadeIn=true}
+	setMap{mapIndex=343, dir=2, pos={0x1c, 0x12}, noFadeIn=true, async=true}
 	playSong(0)
 	_0b6a6e()
 	objSetVisible(49, false)
@@ -53337,7 +53337,7 @@ map353_touch3=||do
 end
 ::_0b7be3::
 mapFlagSet(1367, true)
-setMap{mapIndex=349, dir=2, pos={0x29, 0x15}, noFadeIn=true}
+setMap{mapIndex=349, dir=2, pos={0x29, 0x15}, noFadeIn=true, async=true}
 playSong(0)
 _0b6a6e()
 objSetVisible(49, false)
@@ -53491,7 +53491,7 @@ end -- return
 ::_0b7ccf::
 sleep(2)
 mapFlagSet(460, false)
-setMap{mapIndex=349, dir=2, pos={0x3f, 0x0d}, noFadeIn=true}
+setMap{mapIndex=349, dir=2, pos={0x3f, 0x0d}, noFadeIn=true, async=true}
 objSetVisible(49, true)
 objScript{objIndex=49, block=true, cb=|objIndex|do
 	objSetDir(objIndex, 3)
@@ -53616,7 +53616,7 @@ map276_touch43=||do
 	waitForFade()
 	sleep(3/4)
 	shakeScreen(252)
-	setMap{mapIndex=1, dir=2, pos={0xed, 0x32}}
+	setMap{mapIndex=1, dir=2, pos={0xed, 0x32}, async=true}
 	endScript()
 end
 map276_start=||do
@@ -54176,7 +54176,7 @@ map276_npc0=map276_npc1:=map276_npc2:=||do
 	fadeOut(8)
 	waitForDialogWindow()
 	waitForFade()
-	setMap{mapIndex=276, dir=0, pos={0x25, 0x11}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=276, dir=0, pos={0x25, 0x11}, noFadeIn=true, useStartEvent=true, async=true}
 	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 37, 9)
@@ -54498,7 +54498,7 @@ map123_touch2=||do
 			_0b84ff()
 			_0b854f()
 			updateParty()
-			setMap{mapIndex=317, dir=2, pos={0x14, 0x36}, noFadeIn=true, useStartEvent=true}
+			setMap{mapIndex=317, dir=2, pos={0x14, 0x36}, noFadeIn=true, useStartEvent=true, async=true}
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objAction(objIndex, 40, false)
 			end}
@@ -54517,7 +54517,7 @@ objScript{objIndex=49, block=true, cb=|objIndex|do
 	objSetDir(objIndex, 2)
 end}
 InnNormal()
-setMap{mapIndex=123, zUpper=true, dir=2, pos={0x08, 0x08}, noFadeIn=true}
+setMap{mapIndex=123, zUpper=true, dir=2, pos={0x08, 0x08}, noFadeIn=true, async=true}
 objScript{objIndex=49, block=true, cb=|objIndex|do
 	objSetPos(objIndex, 10, 6)
 	objSetDir(objIndex, 2)
@@ -55733,7 +55733,7 @@ fadeOut(5)
 waitForFade()
 mapFlagSet(1303, true)
 mapFlagSet(401, true)
-setMap{mapIndex=143, dir=2, pos={0x6b, 0x08}, noFadeIn=true, useStartEvent=true}
+setMap{mapIndex=143, dir=2, pos={0x6b, 0x08}, noFadeIn=true, useStartEvent=true, async=true}
 objScript{objIndex=49, block=true, cb=|objIndex|do
 	objAction(objIndex, 40, false)
 end}
@@ -56533,7 +56533,7 @@ map319_touch0=||do
 	sleep(2)
 	objSetVehicle(49, 0, false)
 	setScreenLocked(false)
-	setMap{mapIndex=126, dir=2, pos={0x08, 0x08}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=126, dir=2, pos={0x08, 0x08}, noFadeIn=true, useStartEvent=true, async=true}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 	end}
@@ -56996,7 +56996,7 @@ map126_touch2=||do
 	PostBattle()
 	mapFlagSet(460, true)
 	mapFlagSet(1352, false)
-	setMap{mapIndex=126, dir=2, pos={0x19, 0x0d}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=126, dir=2, pos={0x19, 0x0d}, noFadeIn=true, useStartEvent=true, async=true}
 	createObj(2)
 	charSetParty(2, 1)
 	_0acfbd()
@@ -57318,7 +57318,7 @@ map126_touch2=||do
 	mapFlagSet(1350, false)
 	mapFlagSet(1315, false)
 	sleep(5/4)
-	setMap{mapIndex=123, dir=2, pos={0x08, 0x08}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=123, dir=2, pos={0x08, 0x08}, noFadeIn=true, useStartEvent=true, async=true}
 	mapFlagSet(218, true)
 	mapFlagSet(401, false)
 	PartySetSolid()
@@ -57468,7 +57468,7 @@ _0b9aae=||do
 	mapFlagSet(738, true)
 	charSetParty(5, 0)
 	deleteObj(5)
-	setMap{mapIndex=120, dir=0, pos={0x21, 0x2a}, useStartEvent=true}
+	setMap{mapIndex=120, dir=0, pos={0x21, 0x2a}, useStartEvent=true, async=true}
 	objSetVisible(49, false)
 	setScreenLocked(true)
 	sleep(2)
@@ -57784,7 +57784,7 @@ _0b9aae=||do
 	mapFlagSet(1386, true)
 	fadeOut(6)
 	waitForFade()
-	setMap{mapIndex=123, dir=0, pos={0x0a, 0x2c}, noFadeIn=true}
+	setMap{mapIndex=123, dir=0, pos={0x0a, 0x2c}, noFadeIn=true, async=true}
 	fadeIn(6)
 	waitForFade()
 	sleep(3/4)
@@ -57903,7 +57903,7 @@ _0b9aae=||do
 	objWaitFor(26)
 	objWaitFor(25)
 	mapFlagSet(1386, false)
-	setMap{mapIndex=120, dir=2, pos={0x21, 0x31}, noFadeIn=true}
+	setMap{mapIndex=120, dir=2, pos={0x21, 0x31}, noFadeIn=true, async=true}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 33, 44)
 	end}
@@ -58521,7 +58521,7 @@ _0ba0ec=||do
 	mapFlagSet(1281, false)
 	mapFlagSet(1291, false)
 	mapFlagSet(1292, true)
-	setMap{mapIndex=121, dir=3, pos={0x17, 0x0c}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=121, dir=3, pos={0x17, 0x0c}, noFadeIn=true, useStartEvent=true, async=true}
 	objScript{objIndex=2, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 23, 13)
 		objSetDir(objIndex, 3)
@@ -59209,7 +59209,7 @@ map142_touch8=||do
 	mapFlagSet(1288, false)
 	mapFlagSet(1289, false)
 	waitForFade()
-	setMap{mapIndex=145, dir=2, pos={0x11, 0x00}, noFadeIn=true}
+	setMap{mapIndex=145, dir=2, pos={0x11, 0x00}, noFadeIn=true, async=true}
 	setMapLayer{layer=1, x=25, y=9, w=3, h=2, data={133, 139, 132, 1, 1, 1}}
 	setMapLayer{layer=2, x=25, y=7, w=3, h=4, data={101, 144, 100, 117, 144, 116, 93, 92, 93, 43, 43, 44}}
 	refreshMapLayerChanges()
@@ -59505,7 +59505,7 @@ map140_touch2=||do
 	mapFlagSet(1062, false)
 	mapFlagSet(1063, false)
 	waitForFade()
-	setMap{mapIndex=145, dir=0, pos={0x1a, 0x0b}}
+	setMap{mapIndex=145, dir=0, pos={0x1a, 0x0b}, async=true}
 	setScreenLocked(false)
 	objScript{objIndex=5, cb=|objIndex|do
 		objScrollTo(objIndex)
@@ -60759,7 +60759,7 @@ map145_npc0=||do
 	eventBattle{eventBattleOptionsIndex=47, background=63}
 	PostBattle()
 	updateParty()
-	setMap{mapIndex=142, dir=2, pos={0x29, 0x09}}
+	setMap{mapIndex=142, dir=2, pos={0x29, 0x09}, async=true}
 	dialog"Ha, ha ha…\nWhat ever did you think you were doing?"
 	mapFlagSet(61, false)
 	mapFlagSet(379, false)
@@ -61727,7 +61727,7 @@ map141_touch7=map141_touch8:=||do
 	playSong(0)
 	objSetVisible(49, false)
 	sortObjects()
-	setMap{mapIndex=138, dir=0, pos={0x13, 0x09}, noFadeIn=true}
+	setMap{mapIndex=138, dir=0, pos={0x13, 0x09}, noFadeIn=true, async=true}
 	setMapAnimationSpeed{tile=0, speed=8}
 	setMapAnimationSpeed{tile=1, speed=8}
 	setMapAnimationSpeed{tile=2, speed=8}
@@ -61835,7 +61835,7 @@ map141_touch7=map141_touch8:=||do
 	PartySetSolid()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
-	setMap{mapIndex=139, dir=0, pos={0x31, 0x08}, noFadeIn=true}
+	setMap{mapIndex=139, dir=0, pos={0x31, 0x08}, noFadeIn=true, async=true}
 	setMapLayer{layer=1, x=46, y=7, w=1, h=2, data={184, 200}}
 	setMapLayer{layer=1, x=50, y=7, w=1, h=2, data={184, 201}}
 	setMapLayer{layer=1, x=59, y=7, w=1, h=2, data={184, 200}}
@@ -62420,7 +62420,7 @@ map141_touch7=map141_touch8:=||do
 		end},
 	}
 	updateParty()
-	setMap{mapIndex=137, dir=2, pos={0x0c, 0x0a}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=137, dir=2, pos={0x0c, 0x0a}, noFadeIn=true, useStartEvent=true, async=true}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
@@ -62453,7 +62453,7 @@ _0bbeb0=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
-	setMap{mapIndex=0, dir=2, pos={0xb2, 0x5d}}
+	setMap{mapIndex=0, dir=2, pos={0xb2, 0x5d}, async=true}
 	endScript()
 end
 ::_0bbee5::
@@ -62698,7 +62698,7 @@ map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=m
 			eventBattle{eventBattleOptionsIndex=18, background=63}
 			PostBattle()
 			mapFlagSet(1292, true)
-			setMap{mapIndex=159, dir=2, pos={0x0f, 0x00}, noFadeIn=true}
+			setMap{mapIndex=159, dir=2, pos={0x0f, 0x00}, noFadeIn=true, async=true}
 			mapFlagSet(460, false)
 			_0b6a37()
 			sleep(10/4)
@@ -62914,7 +62914,7 @@ objScript{objIndex=49, block=true, cb=|objIndex|do
 	objEnableAnimation(objIndex)
 end}
 _0b6a37()
-setMap{mapIndex=0, dir=2, pos={0xc0, 0x6a}}
+setMap{mapIndex=0, dir=2, pos={0xc0, 0x6a}, async=true}
 end -- return
 map155_start=||do
 	spcInterrupt(0x801e10)
@@ -63748,7 +63748,7 @@ map167_touch4=||do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 8)
 	end}
-	setMap{mapIndex=168, dir=2, pos={0x09, 0x0a}}
+	setMap{mapIndex=168, dir=2, pos={0x09, 0x0a}, async=true}
 	map167_touch5()
 	sleep(1/2)
 	SetPartyForCharFlag()
@@ -64478,7 +64478,7 @@ sleep(3/4)
 playSong(58)
 mapFlagSet(460, true)
 sleep(1/2)
-setMap{mapIndex=0, dir=2, pos={0x8a, 0xce}}
+setMap{mapIndex=0, dir=2, pos={0x8a, 0xce}, async=true}
 objSetSpeed(objIndex, 2)
 changeToShip()
 objMove(objIndex, 2, 7)
@@ -64575,7 +64575,7 @@ objSetVisible(49, true)
 partySetChars(0, 255, 255, 255)
 sortObjects()
 updateParty()
-setMap{mapIndex=332, dir=2, pos={0x0c, 0x10}, noFadeIn=true, useStartEvent=true}
+setMap{mapIndex=332, dir=2, pos={0x0c, 0x10}, noFadeIn=true, useStartEvent=true, async=true}
 sleep(2)
 fadeIn(8)
 waitForFade()
@@ -65007,7 +65007,7 @@ setScreenLocked(false)
 sleep(1)
 playSong(58)
 sleep(1/2)
-setMap{mapIndex=0, dir=2, pos={0xc1, 0x9d}}
+setMap{mapIndex=0, dir=2, pos={0xc1, 0x9d}, async=true}
 objSetSpeed(objIndex, 2)
 changeToShip()
 objMove(objIndex, 1, 7)
@@ -65213,14 +65213,14 @@ map332_npc13=||do
 	battleFlagSet(75, true)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
-	setMap{mapIndex=0, dir=2, pos={0xe1, 0xa1}}
+	setMap{mapIndex=0, dir=2, pos={0xe1, 0xa1}, async=true}
 	objSetSpeed(objIndex, 2)
 	changeToShip()
 	objMove(objIndex, 1, 6)
 	objMove(objIndex, 0, 7)
 	objMove(objIndex, 0, 1)
 	mapFlagSet(460, false)
-	setMap{mapIndex=0, dir=0, pos={0xe8, 0x96}}
+	setMap{mapIndex=0, dir=0, pos={0xe8, 0x96}, async=true}
 	endScript()
 end
 map0_touch5=||do
@@ -65482,7 +65482,7 @@ callForDialogResult(
 			objSetDir(objIndex, 2)
 		end}
 		InnNormal()
-		setMap{mapIndex=346, zUpper=true, dir=2, pos={0x0d, 0x10}, noFadeIn=true}
+		setMap{mapIndex=346, zUpper=true, dir=2, pos={0x0d, 0x10}, noFadeIn=true, async=true}
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 15, 14)
 			objSetDir(objIndex, 2)
@@ -65512,7 +65512,7 @@ _0bd7ac=||do
 	if mapFlagGet(144) then goto InnNoCream end
 	if mapFlagGet(141) then goto _0bdcc7 end
 	InnNormal()
-	setMap{mapIndex=346, zUpper=true, dir=2, pos={0x0d, 0x10}, noFadeIn=true}
+	setMap{mapIndex=346, zUpper=true, dir=2, pos={0x0d, 0x10}, noFadeIn=true, async=true}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 15, 14)
 		objSetDir(objIndex, 2)
@@ -66517,7 +66517,7 @@ mapFlagSet(1287, false)
 mapFlagSet(1288, true)
 mapFlagSet(1379, false)
 mapFlagSet(1289, true)
-setMap{mapIndex=343, dir=2, pos={0x0c, 0x15}, noFadeIn=true, useStartEvent=true}
+setMap{mapIndex=343, dir=2, pos={0x0c, 0x15}, noFadeIn=true, useStartEvent=true, async=true}
 objSetVisible(17, false)
 sortObjects()
 fadeIn(8)
@@ -67663,7 +67663,7 @@ map343_npc4=||do
 	mapFlagSet(1289, false)
 	mapFlagSet(1286, false)
 	mapFlagSet(1304, true)
-	setMap{mapIndex=351, dir=0, pos={0x04, 0x0b}}
+	setMap{mapIndex=351, dir=0, pos={0x04, 0x0b}, async=true}
 	playSong(74)
 	setUserControl(true)
 end
@@ -68412,7 +68412,7 @@ map351_touch2=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	sleep(1/2)
-	setMap{mapIndex=349, dir=0, pos={0x40, 0x10}, noFadeIn=true}
+	setMap{mapIndex=349, dir=0, pos={0x40, 0x10}, noFadeIn=true, async=true}
 	playSong(0)
 	SetPartyForCharFlag()
 	partySetChars(0, 1, 7, 255)
@@ -68786,7 +68786,7 @@ map349_touch0=||do
 	if not mapFlagGet(145) then return end
 	fadeOut()
 	waitForFade()
-	setMap{mapIndex=343, dir=2, pos={0x1d, 0x0f}, noFadeIn=true}
+	setMap{mapIndex=343, dir=2, pos={0x1d, 0x0f}, noFadeIn=true, async=true}
 	playSong(7)
 	objUnequipAll(3)
 	objScript{objIndex=40, block=true, cb=|objIndex|do
@@ -69127,7 +69127,7 @@ map375_touch3=||do
 	setMapLayer{layer=2, x=11, y=51, w=1, h=3, data={162, 222, 50}}
 	refreshMapLayerChanges()
 	_0b6a83()
-	setMap{mapIndex=375, dir=2, pos={0x27, 0x33}, noFadeIn=true}
+	setMap{mapIndex=375, dir=2, pos={0x27, 0x33}, noFadeIn=true, async=true}
 	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 39, 43)
@@ -69141,7 +69141,7 @@ map375_touch4=||do
 	setMapLayer{layer=2, x=12, y=46, w=1, h=3, data={162, 222, 50}}
 	refreshMapLayerChanges()
 	_0b6a83()
-	setMap{mapIndex=375, dir=2, pos={0x27, 0x2e}, noFadeIn=true}
+	setMap{mapIndex=375, dir=2, pos={0x27, 0x2e}, noFadeIn=true, async=true}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 39, 38)
 	end}
@@ -69154,7 +69154,7 @@ map375_touch5=||do
 	setMapLayer{layer=2, x=17, y=49, w=1, h=3, data={162, 222, 50}}
 	refreshMapLayerChanges()
 	_0b6a83()
-	setMap{mapIndex=375, dir=2, pos={0x2c, 0x31}, noFadeIn=true}
+	setMap{mapIndex=375, dir=2, pos={0x2c, 0x31}, noFadeIn=true, async=true}
 	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 44, 41)
@@ -69440,7 +69440,7 @@ map371_touch0=||do
 	eventBattle{eventBattleOptionsIndex=125, background=63}
 	PostBattle()
 	mapFlagSet(1313, false)
-	setMap{mapIndex=371, dir=2, pos={0x10, 0x16}, noFadeIn=true}
+	setMap{mapIndex=371, dir=2, pos={0x10, 0x16}, noFadeIn=true, async=true}
 	setScreenLocked(false)
 	mapFlagSet(460, false)
 	SetPartyForCharFlag()
@@ -70860,7 +70860,7 @@ map375_touch6=||do
 	mapFlagSet(1307, false)
 	mapFlagSet(1527, false)
 	setScreenLocked(false)
-	setMap{mapIndex=341, dir=0, pos={0x18, 0x1b}, noFadeIn=true}
+	setMap{mapIndex=341, dir=0, pos={0x18, 0x1b}, noFadeIn=true, async=true}
 	playSong(42)
 	SetPartyForCharFlag()
 	partySetChars(0, 1, 7, 8)
@@ -72015,7 +72015,7 @@ map375_touch6=||do
 	sortObjects()
 	_0acfbd()
 	updateParty()
-	setMap{mapIndex=341, dir=2, pos={0x16, 0x16}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=341, dir=2, pos={0x16, 0x16}, noFadeIn=true, useStartEvent=true, async=true}
 	setScreenLocked(false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 22, 22)
@@ -72231,7 +72231,7 @@ map341_npc17=||do
 	sleep(6/4)
 	_0b3f08()
 	eventBattle{eventBattleOptionsIndex=105, background=63, noSound=true, noBlur=true}
-	setMap{mapIndex=0, dir=2, pos={0xb5, 0xc5}, vehicle=1}
+	setMap{mapIndex=0, dir=2, pos={0xb5, 0xc5}, vehicle=1, async=true}
 	objSetVisible(objIndex, false)
 	miniMapVisible = true
 	changeCameraDir(180)
@@ -72907,7 +72907,7 @@ map341_npc17=||do
 	fadeOutSong{speed=24}
 	waitForSPC{port=3}
 	sleep(2)
-	setMap{mapIndex=340, dir=2, pos={0x36, 0x13}, noFadeIn=true}
+	setMap{mapIndex=340, dir=2, pos={0x36, 0x13}, noFadeIn=true, async=true}
 	setMapLayer{layer=1, x=50, y=18, w=2, h=7, data={2, 2, 2, 2, 2, 2, 61, 61, 240, 240, 240, 59, 240, 240}}
 	setMapLayer{layer=2, x=50, y=18, w=2, h=7, data={207, 174, 159, 190, 201, 205, 153, 157, 169, 173, 185, 189, 201, 201}}
 	refreshMapLayerChanges()
@@ -73121,7 +73121,7 @@ map341_npc17=||do
 	sleep(1)
 	playSong(29)
 	mapFlagSet(460, true)
-	setMap{mapIndex=0, dir=1, pos={0xd3, 0xaa}, vehicle=1}
+	setMap{mapIndex=0, dir=1, pos={0xd3, 0xaa}, vehicle=1, async=true}
 	moveVehicle{dir=4, dist=15}
 	sleep(5/60)
 	moveVehicle{dir=8, dist=18}
@@ -73585,7 +73585,7 @@ map341_npc17=||do
 	objSetSolid(20, true)
 	objSetSolid(21, true)
 	objSetSolid(17, true)
-	setMap{mapIndex=0, dir=0, pos={0xf9, 0x80}}
+	setMap{mapIndex=0, dir=0, pos={0xf9, 0x80}, async=true}
 	airship:setPos(249, 127)
 	endScript()
 end
@@ -76135,7 +76135,7 @@ map407_touch1=||do
 	fadeOut(8)
 	waitForFade()
 	mapFlagSet(1691, true)
-	setMap{mapIndex=406, dir=0, pos={0x34, 0x2b}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=406, dir=0, pos={0x34, 0x2b}, noFadeIn=true, useStartEvent=true, async=true}
 	fadeInSong{song=72, speed=0, altStart=true}
 	objSetVisible(49, false)
 	for i=1,6 do
@@ -76182,7 +76182,7 @@ map407_touch1=||do
 	for i=1,6 do
 		changeBackgroundPalette{func=2, color=7, intensity=3}
 	end
-	setMap{mapIndex=407, dir=0, pos={0x10, 0x20}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=407, dir=0, pos={0x10, 0x20}, noFadeIn=true, useStartEvent=true, async=true}
 	playSong(0)
 	objSetVisible(49, true)
 	objScript{objIndex=50, cb=|objIndex|do
@@ -76217,7 +76217,7 @@ map407_touch1=||do
 	fadeOut(4)
 	waitForFade()
 	mapFlagSet(1691, true)
-	setMap{mapIndex=406, dir=0, pos={0x22, 0x0e}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=406, dir=0, pos={0x22, 0x0e}, noFadeIn=true, useStartEvent=true, async=true}
 	fadeInSong{song=72, speed=0, altStart=true}
 	objSetVisible(49, false)
 	for i=1,6 do
@@ -76494,7 +76494,7 @@ map407_touch1=||do
 	fadeOut(4)
 	waitForFade()
 	mapFlagSet(1691, false)
-	setMap{mapIndex=407, dir=0, pos={0x10, 0x1e}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=407, dir=0, pos={0x10, 0x1e}, noFadeIn=true, useStartEvent=true, async=true}
 	shakeScreen(244)
 	objSetVisible(49, true)
 	setScreenLocked(false)
@@ -76892,7 +76892,7 @@ _0c2109=||do
 	sortObjects()
 	updateParty()
 	_0acca4()
-	setMap{mapIndex=11, dir=2, pos={0x10, 0x08}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=11, dir=2, pos={0x10, 0x08}, noFadeIn=true, useStartEvent=true, async=true}
 	updateParty()
 	RestoreParty()
 	mapFlagSet(462, false)
@@ -78062,7 +78062,7 @@ map313_touch20=||do
 	mapFlagSet(460, true)
 	sleep(2)
 	playSong(0)
-	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true}
+	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true, async=true}
 	objSetVisible(16, false)
 	sortObjects()
 	partySetActive(2)
@@ -78109,7 +78109,7 @@ map313_touch20=||do
 	mapFlagSet(460, true)
 	playSong(0)
 	mapFlagSet(1671, true)
-	setMap{mapIndex=195, dir=3, pos={0x0a, 0x39}, noFadeIn=true}
+	setMap{mapIndex=195, dir=3, pos={0x0a, 0x39}, noFadeIn=true, async=true}
 	objSetVisible(49, false)
 	createObj(1)
 	sortObjects()
@@ -78842,7 +78842,7 @@ map313_touch20=||do
 	sleep(16/4)
 	mapFlagSet(1671, false)
 	setScreenLocked(false)
-	setMap{mapIndex=195, dir=3, pos={0x25, 0x39}, noFadeIn=true}
+	setMap{mapIndex=195, dir=3, pos={0x25, 0x39}, noFadeIn=true, async=true}
 	playSong(0)
 	objSetVisible(49, false)
 	createObj(1)
@@ -78933,7 +78933,7 @@ map313_touch20=||do
 	objSetVisible(1, false)
 	objSetVisible(6, false)
 	sortObjects()
-	setMap{mapIndex=1, dir=0, pos={0x26, 0x2e}, vehicle=1}
+	setMap{mapIndex=1, dir=0, pos={0x26, 0x2e}, vehicle=1, async=true}
 	airship:setPos(38, 48)
 	setMap{mapIndex=189, setParentMap=true, zUpper=true, dir=2, pos={0x1a, 0x06}, noFadeIn=true}
 	setMapLayer{layer=1, x=26, y=6, w=1, h=2, data={4, 20}, refresh=true}
@@ -79186,7 +79186,7 @@ map15_npc1=||do
 	)
 end
 ::_0c335f::
-setMap{mapIndex=14, dir=2, pos={0x08, 0x08}}
+setMap{mapIndex=14, dir=2, pos={0x08, 0x08}, async=true}
 ::_0c3365::
 objSetVehicle(49, 1, true)
 fadeIn()
@@ -79212,7 +79212,7 @@ fadeOut()
 waitForFade()
 objSetVehicle(49, 0, false)
 setUserControl(true)
-setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2}
+setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2, async=true}
 end -- return
 map15_npc2=||do
 	playSound(217)
@@ -79715,7 +79715,7 @@ map35_touch1=||do
 			fadeOut(8)
 			waitForFade()
 			sleep(16/4)
-			setMap{mapIndex=281, dir=2, pos={0x0e, 0x37}, noFadeIn=true}
+			setMap{mapIndex=281, dir=2, pos={0x0e, 0x37}, noFadeIn=true, async=true}
 			playSound(186)
 			_0cd9a6()
 			sleep(1/2)
@@ -80130,7 +80130,7 @@ map180_npc8=map181_npc2:=map189_npc0:=||do
 	fadeOut(4)
 	waitForFade()
 	mapFlagSet(1664, true)
-	setMap{mapIndex=188, dir=0, pos={0x16, 0x16}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=188, dir=0, pos={0x16, 0x16}, noFadeIn=true, useStartEvent=true, async=true}
 	playSong(0)
 	objSetVisible(49, false)
 	objSetSolid(30, false)
@@ -80216,7 +80216,7 @@ map180_npc8=map181_npc2:=map189_npc0:=||do
 	waitForFade()
 	mapFlagSet(1664, false)
 	sleep(2)
-	setMap{mapIndex=189, dir=0, pos={0x16, 0x16}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=189, dir=0, pos={0x16, 0x16}, noFadeIn=true, useStartEvent=true, async=true}
 	objSetVisible(49, true)
 	pixelateScreen(8)
 	fadeIn(4)
@@ -80455,7 +80455,7 @@ map191_npc5=||do
 		objSetDir(objIndex, 2)
 	end}
 	mapFlagSet(460, true)
-	setMap{mapIndex=1, dir=0, pos={0x26, 0x30}, vehicle=1}
+	setMap{mapIndex=1, dir=0, pos={0x26, 0x30}, vehicle=1, async=true}
 	objSetVisible(objIndex, false)
 	airship.alt = 32256
 	unknown_c0(32)
@@ -80795,7 +80795,7 @@ map284_npc17=||do
 	waitForFade()
 	mapFlagSet(460, true)
 	playSong(57)
-	setMap{mapIndex=1, dir=0, pos={0x45, 0xb8}, vehicle=1}
+	setMap{mapIndex=1, dir=0, pos={0x45, 0xb8}, vehicle=1, async=true}
 	vehicle.graphics = "bird"
 	moveVehicle{dir=48, dist=238}
 	sleep(16/60)
@@ -81367,7 +81367,7 @@ map180_touch0=||do
 	objIncMP(2, math.huge)
 	objStatusAnd(2, 0x0000)
 	mapFlagSet(754, true)
-	setMap{mapIndex=180, dir=2, pos={0x2a, 0x38}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=180, dir=2, pos={0x2a, 0x38}, noFadeIn=true, useStartEvent=true, async=true}
 	updateParty()
 	fadeIn(8)
 	waitForFade()
@@ -81794,7 +81794,7 @@ map154_npc1=||do
 	fadeOut(4)
 	waitForFade()
 	sleep(2)
-	setMap{mapIndex=148, dir=0, pos={0x16, 0x28}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=148, dir=0, pos={0x16, 0x28}, noFadeIn=true, useStartEvent=true, async=true}
 	tintColors{fixed=3, first=4, last=119}
 	tintColors{fixed=3, first=120, last=127}
 	tintColors{fixed=3, first=128, last=255}
@@ -82111,7 +82111,7 @@ map154_npc1=||do
 	scrollBackgroundLayer{layer=2, 1sCompliment=true, hscroll=0, vscroll=0}
 	shakeScreen(240)
 	setScreenLocked(false)
-	setMap{mapIndex=154, dir=0, pos={0x32, 0x2d}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=154, dir=0, pos={0x32, 0x2d}, noFadeIn=true, useStartEvent=true, async=true}
 	objSetVisible(49, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
@@ -82289,7 +82289,7 @@ map154_touch1=||do
 		objIncHP(0, 1)
 	end
 	objStatusAnd(0, 0x0000)
-	setMap{mapIndex=158, dir=0, pos={0x10, 0x14}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=158, dir=0, pos={0x10, 0x14}, noFadeIn=true, useStartEvent=true, async=true}
 	updateParty()
 	setScreenLocked(true)
 	objSetVisible(49, false)
@@ -82331,7 +82331,7 @@ map154_touch1=||do
 	charSetParty(0, 0)
 	sortObjects()
 	partySetActive(1)
-	setMap{mapIndex=158, dir=0, pos={0x10, 0x14}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=158, dir=0, pos={0x10, 0x14}, noFadeIn=true, useStartEvent=true, async=true}
 	updateParty()
 	createObj(0)
 	sortObjects()
@@ -82380,7 +82380,7 @@ map154_touch1=||do
 	deleteObj(0)
 	sortObjects()
 	sleep(1/4)
-	setMap{mapIndex=154, dir=0, pos={0x36, 0x2b}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=154, dir=0, pos={0x36, 0x2b}, noFadeIn=true, useStartEvent=true, async=true}
 	updateParty()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
@@ -82772,7 +82772,7 @@ map150_touch1=||do
 	mapFlagSet(752, false)
 	updateParty()
 	battleFlagSet(58, false)
-	setMap{mapIndex=158, dir=2, pos={0x0b, 0x15}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=158, dir=2, pos={0x0b, 0x15}, noFadeIn=true, useStartEvent=true, async=true}
 	updateParty()
 	playSong(57)
 	setScreenLocked(true)
@@ -83360,7 +83360,7 @@ map150_touch1=||do
 	mapFlagSet(1652, false)
 	mapFlagSet(191, true)
 	mapFlagSet(460, false)
-	setMap{mapIndex=158, dir=2, pos={0x0b, 0x15}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=158, dir=2, pos={0x0b, 0x15}, noFadeIn=true, useStartEvent=true, async=true}
 	createObj(0)
 	charSetParty(0, 1)
 	sortObjects()
@@ -83928,7 +83928,7 @@ map362_touch0=||do
 	PartySetSolid()
 	mapFlagSet(186, true)
 	mapFlagSet(1657, false)
-	setMap{mapIndex=362, dir=0, pos={0x08, 0x0d}, useStartEvent=true}
+	setMap{mapIndex=362, dir=0, pos={0x08, 0x0d}, useStartEvent=true, async=true}
 	setUserControl(true)
 end
 map366_touch0=||do
@@ -84184,7 +84184,7 @@ map364_touch0=||do
 	PostBattle()
 	mapFlagSet(731, true)
 	mapFlagSet(1689, false)
-	setMap{mapIndex=364, dir=2, pos={0x08, 0x08}, useStartEvent=true}
+	setMap{mapIndex=364, dir=2, pos={0x08, 0x08}, useStartEvent=true, async=true}
 	setUserControl(true)
 end
 map368_npc0=||do
@@ -84672,7 +84672,7 @@ objIncHP(5, math.huge)
 objIncMP(5, math.huge)
 objStatusAnd(5, 0x0000)
 mapFlagSet(757, true)
-setMap{mapIndex=305, dir=2, pos={0x0f, 0x0e}, noFadeIn=true, useStartEvent=true}
+setMap{mapIndex=305, dir=2, pos={0x0f, 0x0e}, noFadeIn=true, useStartEvent=true, async=true}
 updateParty()
 fadeIn(4)
 waitForFade()
@@ -84754,7 +84754,7 @@ fadeOutSong{speed=160}
 fadeOut(4)
 waitForFade()
 mapFlagSet(1633, true)
-setMap{mapIndex=330, dir=0, pos={0x0c, 0x14}, noFadeIn=true}
+setMap{mapIndex=330, dir=0, pos={0x0c, 0x14}, noFadeIn=true, async=true}
 fadeInSong{song=21, speed=32, altStart=true}
 _0c5e72()
 objSetVisible(49, false)
@@ -84775,7 +84775,7 @@ fadeOut(2)
 waitForFade()
 sleep(1)
 mapFlagSet(1633, false)
-setMap{mapIndex=330, dir=0, pos={0x0c, 0x14}, noFadeIn=true, useStartEvent=true}
+setMap{mapIndex=330, dir=0, pos={0x0c, 0x14}, noFadeIn=true, useStartEvent=true, async=true}
 objSetVisible(49, true)
 sortObjects()
 objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -84914,7 +84914,7 @@ callForDialogResult(
 		end}
 		sleep(1/2)
 		InnNormal()
-		setMap{mapIndex=308, zUpper=true, dir=2, pos={0x0d, 0x2b}, noFadeIn=true}
+		setMap{mapIndex=308, zUpper=true, dir=2, pos={0x0d, 0x2b}, noFadeIn=true, async=true}
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 15, 41)
 			objSetDir(objIndex, 2)
@@ -85582,7 +85582,7 @@ map325_npc0=||do
 	end}
 	fadeOut()
 	waitForFade()
-	setMap{mapIndex=323, dir=2, pos={0x36, 0x0e}, noFadeIn=true}
+	setMap{mapIndex=323, dir=2, pos={0x36, 0x0e}, noFadeIn=true, async=true}
 	objSetVisible(0, false)
 	objSetVisible(1, true)
 	sortObjects()
@@ -85674,7 +85674,7 @@ map325_npc0=||do
 	mapFlagSet(1630, true)
 	mapFlagSet(1631, true)
 	mapFlagSet(1632, false)
-	setMap{mapIndex=325, dir=2, pos={0x37, 0x27}, noFadeIn=true}
+	setMap{mapIndex=325, dir=2, pos={0x37, 0x27}, noFadeIn=true, async=true}
 	updateParty()
 	setScreenLocked(true)
 	objSetVisible(0, true)
@@ -85743,7 +85743,7 @@ callForDialogResult(
 		end}
 		sleep(1/2)
 		InnNormal()
-		setMap{mapIndex=325, zUpper=true, dir=2, pos={0x37, 0x27}, noFadeIn=true}
+		setMap{mapIndex=325, zUpper=true, dir=2, pos={0x37, 0x27}, noFadeIn=true, async=true}
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 57, 37)
 			objSetDir(objIndex, 2)
@@ -86193,7 +86193,7 @@ map288_npc0=||do
 			end}
 			sleep(1/2)
 			InnNormal()
-			setMap{mapIndex=288, zUpper=true, dir=2, pos={0x2d, 0x28}, noFadeIn=true}
+			setMap{mapIndex=288, zUpper=true, dir=2, pos={0x2d, 0x28}, noFadeIn=true, async=true}
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 47, 38)
 				objSetDir(objIndex, 2)
@@ -86328,7 +86328,7 @@ map160_npc0=||do
 			end}
 			sleep(1/2)
 			InnNormal()
-			setMap{mapIndex=160, zUpper=true, dir=2, pos={0x0d, 0x10}, noFadeIn=true}
+			setMap{mapIndex=160, zUpper=true, dir=2, pos={0x0d, 0x10}, noFadeIn=true, async=true}
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 15, 14)
 				objSetDir(objIndex, 2)
@@ -86727,7 +86727,7 @@ map191_npc3=||do
 				objSetDir(objIndex, 2)
 			end}
 			InnNormal()
-			setMap{mapIndex=191, zUpper=true, dir=2, pos={0x0b, 0x0d}, noFadeIn=true}
+			setMap{mapIndex=191, zUpper=true, dir=2, pos={0x0b, 0x0d}, noFadeIn=true, async=true}
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 13, 11)
 				objSetDir(objIndex, 2)
@@ -86814,7 +86814,7 @@ map197_touch0=||do
 	sleep(2)
 	fadeOut()
 	waitForFade()
-	setMap{mapIndex=100, dir=2, pos={0x1e, 0x36}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=100, dir=2, pos={0x1e, 0x36}, noFadeIn=true, useStartEvent=true, async=true}
 	objSetVisible(50, false)
 	objSetVisible(51, false)
 	objSetVisible(52, false)
@@ -86941,7 +86941,7 @@ map197_touch0=||do
 	sleep(1)
 	fadeOut(8)
 	waitForFade()
-	setMap{mapIndex=197, dir=2, pos={0x26, 0x0b}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=197, dir=2, pos={0x26, 0x0b}, noFadeIn=true, useStartEvent=true, async=true}
 	objSetVisible(50, false)
 	objSetVisible(51, false)
 	objSetVisible(52, false)
@@ -87005,7 +87005,7 @@ map197_touch0=||do
 	fadeOut(4)
 	waitForFade()
 	mapFlagSet(1615, false)
-	setMap{mapIndex=188, dir=0, pos={0x04, 0x07}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=188, dir=0, pos={0x04, 0x07}, noFadeIn=true, useStartEvent=true, async=true}
 	_0c6ce4()
 	setScreenLocked(true)
 	objSetVisible(50, false)
@@ -87063,7 +87063,7 @@ map197_touch0=||do
 	sleep(6/4)
 	fadeOut(8)
 	waitForFade()
-	setMap{mapIndex=188, dir=0, pos={0x04, 0x0b}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=188, dir=0, pos={0x04, 0x0b}, noFadeIn=true, useStartEvent=true, async=true}
 	_0c6ce4()
 	objSetVisible(50, false)
 	objSetVisible(51, false)
@@ -87117,7 +87117,7 @@ map197_touch0=||do
 	objSetVisible(1, false)
 	updateParty()
 	mapFlagSet(1615, true)
-	setMap{mapIndex=197, dir=0, pos={0x27, 0x11}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=197, dir=0, pos={0x27, 0x11}, noFadeIn=true, useStartEvent=true, async=true}
 	setScreenLocked(false)
 	SetPartyForCharFlag()
 	PartySetNotSolid()
@@ -87284,7 +87284,7 @@ map195_npc3=map197_npc3:=||do
 	waitForFade()
 	playSong(0)
 	mapFlagSet(460, true)
-	setMap{mapIndex=195, dir=2, pos={0x09, 0x39}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=195, dir=2, pos={0x09, 0x39}, noFadeIn=true, useStartEvent=true, async=true}
 	updateParty()
 	objSetVisible(49, false)
 	partySetChars(1, 255, 255, 255)
@@ -87367,7 +87367,7 @@ map195_npc3=map197_npc3:=||do
 	mapFlagSet(79, true)
 	fadeOut(8)
 	waitForFade()
-	setMap{mapIndex=195, dir=2, pos={0x09, 0x39}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=195, dir=2, pos={0x09, 0x39}, noFadeIn=true, useStartEvent=true, async=true}
 	updateParty()
 	SetPartyForCharFlag()
 	setCharSwitchFlags(0xde)
@@ -87486,7 +87486,7 @@ sleep(1)
 ::_0c6eee::
 fadeOut(4)
 waitForFade()
-setMap{mapIndex=195, dir=1, pos={0x22, 0x39}, noFadeIn=true, useStartEvent=true}
+setMap{mapIndex=195, dir=1, pos={0x22, 0x39}, noFadeIn=true, useStartEvent=true, async=true}
 PartyHideAllExceptLeaderAndGiveUserControl()
 setScreenLocked(false)
 fadeIn()
@@ -89936,7 +89936,7 @@ map272_npc0=||do
 	mapFlagSet(700, false)
 	mapFlagSet(1699, true)
 	mapFlagSet(1710, false)
-	setMap{mapIndex=240, zUpper=true, dir=3, pos={0x40, 0x0d}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=240, zUpper=true, dir=3, pos={0x40, 0x0d}, noFadeIn=true, useStartEvent=true, async=true}
 	changeMapPalette(14, 12)
 	objSetSolid(49, false)
 	objSetSolid(17, false)
@@ -90189,7 +90189,7 @@ map240_touch1=||do
 	sortObjects()
 	mapFlagSet(106, true)
 	setScreenLocked(false)
-	setMap{mapIndex=244, dir=0, pos={0x12, 0x10}, noFadeIn=true}
+	setMap{mapIndex=244, dir=0, pos={0x12, 0x10}, noFadeIn=true, async=true}
 	updateParty()
 	objSetVisible(49, false)
 	sortObjects()
@@ -92018,7 +92018,7 @@ _0c8f53=||do
 			mapFlagSet(1629, true)
 			mapFlagSet(1633, false)
 			mapFlagSet(1635, false)
-			setMap{mapIndex=251, dir=2, pos={0x50, 0x19}, useStartEvent=true}
+			setMap{mapIndex=251, dir=2, pos={0x50, 0x19}, useStartEvent=true, async=true}
 			setScreenLocked(false)
 			setUserControl(true)
 		end,
@@ -92319,7 +92319,7 @@ _0c93f1=||do
 end
 _0c93f4=||do
 	PostBattle()
-	setMap{mapIndex=242, dir=0, pos={0x22, 0x3a}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=242, dir=0, pos={0x22, 0x3a}, noFadeIn=true, useStartEvent=true, async=true}
 	updateParty()
 	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -93073,7 +93073,7 @@ _0c9798=||do
 	end}
 	eventBattle{eventBattleOptionsIndex=75, background=63}
 	PostBattle()
-	setMap{mapIndex=242, dir=0, pos={0x1d, 0x00}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=242, dir=0, pos={0x1d, 0x00}, noFadeIn=true, useStartEvent=true, async=true}
 	setScreenLocked(false)
 	fadeIn(8)
 	waitForFade()
@@ -93217,7 +93217,7 @@ map42_touch0=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	setScreenLocked(false)
-	setMap{mapIndex=30, zUpper=true, dir=3, pos={0x3d, 0x1d}, noFadeIn=true}
+	setMap{mapIndex=30, zUpper=true, dir=3, pos={0x3d, 0x1d}, noFadeIn=true, async=true}
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 		objSetSpeed(objIndex, 2)
@@ -93374,7 +93374,7 @@ map30_npc1=map30_npc5:=map30_npc6:=map30_npc7:=map30_npc8:=map30_npc9:=map30_npc
 	sleep(1)
 	fadeOut(8)
 	waitForFade()
-	setMap{mapIndex=19, zUpper=true, dir=3, pos={0x32, 0x0f}, noFadeIn=true}
+	setMap{mapIndex=19, zUpper=true, dir=3, pos={0x32, 0x0f}, noFadeIn=true, async=true}
 	objSetVisible(0, false)
 	fadeIn(8)
 	waitForFade()
@@ -93759,7 +93759,7 @@ map50_touch0=||do
 	objSetVisible(19, false)
 	sortObjects()
 	sleep(1/2)
-	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0b}, noFadeIn=true}
+	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0b}, noFadeIn=true, async=true}
 	setScreenLocked(true)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -93806,7 +93806,7 @@ map50_touch0=||do
 	waitForFade()
 	mapFlagSet(460, true)
 	playSong(0)
-	setMap{mapIndex=250, dir=2, pos={0x70, 0x31}, noFadeIn=true}
+	setMap{mapIndex=250, dir=2, pos={0x70, 0x31}, noFadeIn=true, async=true}
 	objSetVisible(49, false)
 	sortObjects()
 	setScreenLocked(true)
@@ -93885,7 +93885,7 @@ map50_touch0=||do
 	sleep(12/4)
 	fadeOut(4)
 	waitForFade()
-	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true}
+	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true, async=true}
 	objSetVisible(49, false)
 	sortObjects()
 	fadeIn()
@@ -93908,7 +93908,7 @@ map50_touch0=||do
 	fadeOut()
 	waitForFade()
 	mapFlagSet(1580, true)
-	setMap{mapIndex=244, dir=2, pos={0x12, 0x07}, noFadeIn=true}
+	setMap{mapIndex=244, dir=2, pos={0x12, 0x07}, noFadeIn=true, async=true}
 	objSetVisible(49, false)
 	sortObjects()
 	setScreenLocked(true)
@@ -94103,7 +94103,7 @@ map50_touch0=||do
 	waitForFade()
 	setScreenLocked(false)
 	mapFlagSet(1580, false)
-	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0c}, noFadeIn=true}
+	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0c}, noFadeIn=true, async=true}
 	objSetVisible(0, true)
 	sortObjects()
 	objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -94117,7 +94117,7 @@ map50_touch0=||do
 	waitForFade()
 	playSong(0)
 	sleep(2)
-	setMap{mapIndex=30, dir=2, pos={0x40, 0x21}, noFadeIn=true}
+	setMap{mapIndex=30, dir=2, pos={0x40, 0x21}, noFadeIn=true, async=true}
 	charResetStats(1, 1)
 	createObj(1)
 	objSetSprite(1, 1)
@@ -94306,7 +94306,7 @@ map50_touch0=||do
 	fadeOut(4)
 	waitForFade()
 	sleep(6/4)
-	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0b}, noFadeIn=true}
+	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0b}, noFadeIn=true, async=true}
 	createObj(0)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 14, 12)
@@ -94725,7 +94725,7 @@ map50_touch0=||do
 			mapFlagSet(1551, true)
 			mapFlagSet(1552, true)
 			mapFlagSet(303, true)
-			setMap{mapIndex=51, dir=2, pos={0x0e, 0x0d}, noFadeIn=true, useStartEvent=true}
+			setMap{mapIndex=51, dir=2, pos={0x0e, 0x0d}, noFadeIn=true, useStartEvent=true, async=true}
 			partySetMap(1, 51)
 			partySetMap(2, 51)
 			partySetMap(3, 51)
@@ -95301,7 +95301,7 @@ objScript{objIndex=48, block=true, cb=|objIndex|do
 	objMove(objIndex, 0, 6)
 end}
 waitForFade()
-setMap{mapIndex=51, dir=2, pos={0x0e, 0x0b}, noFadeIn=true}
+setMap{mapIndex=51, dir=2, pos={0x0e, 0x0b}, noFadeIn=true, async=true}
 partySetActive(2)
 sortObjects()
 objSetVisible(49, false)
@@ -95407,7 +95407,7 @@ waitForFade()
 mapFlagSet(462, false)
 mapFlagSet(458, false)
 mapFlagSet(449, false)
-setMap{mapIndex=41, dir=3, pos={0x15, 0x09}, noFadeIn=true}
+setMap{mapIndex=41, dir=3, pos={0x15, 0x09}, noFadeIn=true, async=true}
 objSetVisible(0, false)
 sortObjects()
 createObj(1)
@@ -95632,7 +95632,7 @@ end}
 fadeOut()
 objSetVisible(1, false)
 sortObjects()
-setMap{mapIndex=20, dir=2, pos={0x0f, 0x38}, noFadeIn=true, useStartEvent=true}
+setMap{mapIndex=20, dir=2, pos={0x0f, 0x38}, noFadeIn=true, useStartEvent=true, async=true}
 updateParty()
 objSetVisible(49, false)
 sortObjects()
@@ -96384,7 +96384,7 @@ _0cb4da=||do
 	waitForFade()
 	sleep(6/4)
 	mapFlagSet(1553, true)
-	setMap{mapIndex=56, dir=0, pos={0x10, 0x27}, noFadeIn=true}
+	setMap{mapIndex=56, dir=0, pos={0x10, 0x27}, noFadeIn=true, async=true}
 	fadeInSong{song=28, speed=64}
 	sleep(6/4)
 	objSetVisible(49, false)
@@ -96552,7 +96552,7 @@ _0cb4da=||do
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 	end}
-	setMap{mapIndex=30, dir=2, pos={0x6c, 0x11}, noFadeIn=true}
+	setMap{mapIndex=30, dir=2, pos={0x6c, 0x11}, noFadeIn=true, async=true}
 	mapFlagSet(1553, false)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objScrollTo(objIndex)
@@ -97104,7 +97104,7 @@ _0cb4da=||do
 	objSetVisible(14, false)
 	deleteObj(14)
 	sortObjects()
-	setMap{mapIndex=22, dir=2, pos={0x14, 0x09}, noFadeIn=true}
+	setMap{mapIndex=22, dir=2, pos={0x14, 0x09}, noFadeIn=true, async=true}
 	createObj(0)
 	charSetParty(0, 1)
 	sortObjects()
@@ -97215,7 +97215,7 @@ RestoreParty()
 mapFlagSet(462, false)
 mapFlagSet(458, false)
 mapFlagSet(449, false)
-setMap{mapIndex=23, dir=0, pos={0x19, 0x19}, noFadeIn=true}
+setMap{mapIndex=23, dir=0, pos={0x19, 0x19}, noFadeIn=true, async=true}
 objSetVisible(49, true)
 setScreenLocked(true)
 objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -97609,7 +97609,7 @@ mapFlagSet(1542, false)
 mapFlagSet(1672, false)
 mapFlagSet(460, true)
 playSong(57)
-setMap{mapIndex=0, dir=0, pos={0x54, 0x22}, vehicle=1}
+setMap{mapIndex=0, dir=0, pos={0x54, 0x22}, vehicle=1, async=true}
 vehicle.graphics = "morphed_terra"
 moveVehicle{dir=41, dist=88}
 moveVehicle{dir=12, dist=48}
@@ -98026,7 +98026,7 @@ _0cc1b5=||do
 			mapFlagSet(1561, true)
 		end
 	end
-	setMap{mapIndex=30, dir=2, pos={0x3c, 0x25}, noFadeIn=true}
+	setMap{mapIndex=30, dir=2, pos={0x3c, 0x25}, noFadeIn=true, async=true}
 	updateParty()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -98158,7 +98158,7 @@ _0cc2cd=||do
 			mapFlagSet(1561, true)
 		end
 	end
-	setMap{mapIndex=30, dir=2, pos={0x3c, 0x25}, noFadeIn=true}
+	setMap{mapIndex=30, dir=2, pos={0x3c, 0x25}, noFadeIn=true, async=true}
 	updateParty()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -98562,7 +98562,7 @@ map22_npc8=||do
 					_0acca4()
 					mapFlagSet(1563, false)
 					mapFlagSet(1576, true)
-					setMap{mapIndex=22, dir=3, pos={0x14, 0x0a}, noFadeIn=true}
+					setMap{mapIndex=22, dir=3, pos={0x14, 0x0a}, noFadeIn=true, async=true}
 					createObj(0)
 					createObj(1)
 					createObj(6)
@@ -100316,7 +100316,7 @@ map28_npc0=||do
 			end}
 			sleep(1/2)
 			InnNormal()
-			setMap{mapIndex=28, zUpper=true, dir=2, pos={0x08, 0x1e}, noFadeIn=true}
+			setMap{mapIndex=28, zUpper=true, dir=2, pos={0x08, 0x1e}, noFadeIn=true, async=true}
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 10, 28)
 				objSetDir(objIndex, 2)
@@ -102747,7 +102747,7 @@ map49_npc0=map49_npc1:=map49_npc2:=map49_npc3:=map49_npc4:=map49_npc5:=map49_npc
 	eventBattle{eventBattleOptionsIndex=38, background=63}
 	PostBattle()
 	mapFlagSet(437, false)
-	setMap{mapIndex=49, dir=0, pos={0x6f, 0x1b}, noFadeIn=true, useStartEvent=true}
+	setMap{mapIndex=49, dir=0, pos={0x6f, 0x1b}, noFadeIn=true, useStartEvent=true, async=true}
 	fadeIn()
 	waitForFade()
 	setUserControl(false)

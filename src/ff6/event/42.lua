@@ -120,7 +120,7 @@ map42_touch0=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	setScreenLocked(false)
-	setMap{mapIndex=30, zUpper=true, dir=3, pos={0x3d, 0x1d}, noFadeIn=true}
+	setMap{mapIndex=30, zUpper=true, dir=3, pos={0x3d, 0x1d}, noFadeIn=true, async=true}
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 		objSetSpeed(objIndex, 2)

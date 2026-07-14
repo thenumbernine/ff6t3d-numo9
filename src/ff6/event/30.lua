@@ -214,7 +214,7 @@ map30_npc1=map30_npc5:=map30_npc6:=map30_npc7:=map30_npc8:=map30_npc9:=map30_npc
 	sleep(1)
 	fadeOut(8)
 	waitForFade()
-	setMap{mapIndex=19, zUpper=true, dir=3, pos={0x32, 0x0f}, noFadeIn=true}
+	setMap{mapIndex=19, zUpper=true, dir=3, pos={0x32, 0x0f}, noFadeIn=true, async=true}
 	objSetVisible(0, false)
 	fadeIn(8)
 	waitForFade()

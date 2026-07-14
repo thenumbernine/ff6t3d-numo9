@@ -1310,7 +1310,7 @@ _0c8f62=||do
 	mapFlagSet(1629, true)
 	mapFlagSet(1633, false)
 	mapFlagSet(1635, false)
-	setMap{mapIndex=251, dir=2, pos={0x50, 0x19}, useStartEvent=true}
+	setMap{mapIndex=251, dir=2, pos={0x50, 0x19}, useStartEvent=true, async=true}
 	setScreenLocked(false)
 	setUserControl(true)
 end
