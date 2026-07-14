@@ -272,14 +272,10 @@ cave indoors:
 
 # todo/bugs
 
-- langfix takes 10 seconds to parse and regen code ... plz make it faster.
+- langfix is fixed with transpile-caching, but it would be nice to make it faster to parse eventually.
+	- along with this, a binary-cache would be nice, but then I'd have to change the filename save mechanism.
 
-TODO:
 - finish attack and spells/skills targetting
-- use original monster palettes.
-	maybe group monsters by their palettes used.
-- use original palettes.  FF6 did it with 256 colors, why can't I?
-- cards?
 
 - subskills and Item has messed up windows
 - a few actions still need to be coded:
@@ -326,3 +322,14 @@ pruning old data:
 - npcs with no sprite should be .hidden, instead of showing "?"
 - integrate with Save so I don't have to watch the intro over and over...
 - sometimes script shoudl be tracking player but isn't ?  is that right?  like intro to 19?
+
+--------------------------------------------------------------------- TODO LIST RESET AGAIN ---------------------------------------------------------------------
+
+- sometimes when leaving a battle and hitting a set-map-touch-trigger, the map will change but your position won't.
+- need to make beams have proper spell-effects ... and make them line-of-sight, target any tile 3 range, but fire and trace and hit all enemies in a line (even through enemies)
+- for scripted battles, allow for hints on where to place the monsters.
+- playing `objAction` sequences, timing is off.
+
+(fixed?:)
+- dialog [CLEAR] should pause
+- transition from tritoch to arvis house, magitek flag needs to be cleared.  maybe it happens in the battle event script?

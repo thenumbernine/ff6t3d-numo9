@@ -124,10 +124,10 @@ RestoreParty=||do
 	objIncMP(50, math.huge)
 	objIncMP(51, math.huge)
 	objIncMP(52, math.huge)
-	objRemoveStatus(49, 0x4000)	-- "interceptor" flag
-	objRemoveStatus(50, 0x4000)
-	objRemoveStatus(51, 0x4000)
-	objRemoveStatus(52, 0x4000)
+	objStatusAnd(49, 0x4000)	-- "interceptor" flag
+	objStatusAnd(50, 0x4000)
+	objStatusAnd(51, 0x4000)
+	objStatusAnd(52, 0x4000)
 end
 
 --_0ce566:
@@ -266,9 +266,9 @@ GameStart=||do
 		partySetActive(1)
 
 		-- status 0x0008 <-> magitech so ...
-		objSetStatus(0, 0x0008)
-		objSetStatus(14, 0x0008)
-		objSetStatus(15, 0x0008)
+		objStatusOr(0, 0x0008)
+		objStatusOr(14, 0x0008)
+		objStatusOr(15, 0x0008)
 
 		mapFlagSet(267, true)
 		mapFlagSet(483, true)
@@ -14873,7 +14873,7 @@ _0a48d6=||do
 	objSetFullHPMP(6)
 	objIncHP(6, math.huge)
 	objIncMP(6, math.huge)
-	objRemoveStatus(6, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(6, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	mapFlagSet(752, false)
 	mapFlagSet(753, false)
 	mapFlagSet(754, false)
@@ -17715,7 +17715,7 @@ map58_npc0=||do
 	charSetParty(1, 0)
 	deleteObj(1)
 	sortObjects()
-	objRemoveStatus(0, 0x4008)
+	objStatusAnd(0, 0x4008)
 	objIncHP(0, math.huge)
 	dialog"[EDGAR]: So...you're an Imperial soldier! No problem. Figaro and the Empire are allies!"
 	dialog"Please, relax while you're here.\nIt's not in my blood to harm a lady."
@@ -18278,7 +18278,7 @@ map64_npc10=||do
 	objSetFullHPMP(4)
 	objIncHP(4, math.huge)
 	objIncMP(4, math.huge)
-	objRemoveStatus(4, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(4, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	mapFlagSet(756, true)
 	charSetParty(4, 1)
 	objOptEquip(4)
@@ -18693,7 +18693,7 @@ end
 	mapFlagSet(460, true)
 	setMap{mapIndex=55, zLevel=1, dir=2, pos={0x1c, 0x33}, vehicle=0, manualFadeIn=true}
 	charResetStats(4, 4)
-	objRemoveStatus(4, 0x4008)
+	objStatusAnd(4, 0x4008)
 	objIncHP(4, math.huge)
 	createObj(4)
 	charSetParty(4, 1)
@@ -19372,7 +19372,7 @@ map55_touch4:
 	objSetSolid(5, true)
 	mapFlagSet(73, false)
 	mapFlagSet(770, false)
-	objRemoveStatus(5, 0x4008)
+	objStatusAnd(5, 0x4008)
 	objIncHP(5, math.huge)
 	objIncMP(5, math.huge)
 end
@@ -22067,7 +22067,7 @@ map98_npc0=||do
 	end}
 	dialog"VARGAS: And how unlucky it is that you have run into me.!"
 	charResetStats(5, 5)
-	objRemoveStatus(5, 0x4008)
+	objStatusAnd(5, 0x4008)
 	objIncHP(5, math.huge)
 	createObj(5)
 	charSetParty(5, 0)
@@ -22379,7 +22379,7 @@ map9_npc0=||do
 	charSetParty(13, 0)
 	createObj(1)
 	deleteObj(13)
-	objRemoveStatus(1, 0x4008)
+	objStatusAnd(1, 0x4008)
 	objIncHP(1, math.huge)
 	objIncMP(1, math.huge)
 	partySetChars(1)
@@ -22515,7 +22515,7 @@ end
 	mapFlagSet(259, false)
 	mapFlagSet(792, true)
 	mapFlagSet(793, true)
-	objRemoveStatus(1, 0x4008)
+	objStatusAnd(1, 0x4008)
 	objIncHP(1, math.huge)
 	return
 
@@ -22681,7 +22681,7 @@ map83_touch0:
 	sleep(1/2)
 	charSetName(6, 6)
 	charResetStats(6, 6)
-	objRemoveStatus(6, 0x4008)
+	objStatusAnd(6, 0x4008)
 	objIncHP(6, math.huge)
 	objSetSprite(6, 6)
 	objSetPal(6, 0)
@@ -24567,7 +24567,7 @@ map209_npc2=||do
 	charSetName(9, 9)
 	objSetSprite(9, 9)
 	objSetPal(9, 4)
-	objRemoveStatus(9, 0x4008)
+	objStatusAnd(9, 0x4008)
 	objIncHP(9, math.huge)
 	setMap{mapIndex=10, zLevel=1, dir=2, pos={0x12, 0x06}, vehicle=0, manualFadeIn=true}
 	screenLocked = true
@@ -32107,7 +32107,7 @@ end
 	objSetFullHPMP(11)
 	objIncHP(11, math.huge)
 	objIncMP(11, math.huge)
-	objRemoveStatus(11, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(11, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	mapFlagSet(822, true)
 
 ::_0ac474::
@@ -32115,7 +32115,7 @@ end
 	objSetFullHPMP(2)
 	objIncHP(2, math.huge)
 	objIncMP(2, math.huge)
-	objRemoveStatus(2, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(2, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	mapFlagSet(819, true)
 
 ::_0ac488::
@@ -32123,7 +32123,7 @@ end
 	objSetFullHPMP(4)
 	objIncHP(4, math.huge)
 	objIncMP(4, math.huge)
-	objRemoveStatus(4, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(4, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	mapFlagSet(820, true)
 
 ::_0ac49c::
@@ -32131,7 +32131,7 @@ end
 	objSetFullHPMP(5)
 	objIncHP(5, math.huge)
 	objIncMP(5, math.huge)
-	objRemoveStatus(5, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(5, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	mapFlagSet(821, true)
 
 ::_0ac4b0::
@@ -32943,85 +32943,85 @@ end
 	setCharSwitchFlags(0xe1)
 	if not mapFlagGet(416) then goto _0acbdf end
 	createObj(0)
-	objRemoveStatus(0, 0x4008)
+	objStatusAnd(0, 0x4008)
 	objIncHP(0, math.huge)
 
 ::_0acbdf::
 	if not mapFlagGet(417) then goto _0acbee end
 	createObj(1)
-	objRemoveStatus(1, 0x4008)
+	objStatusAnd(1, 0x4008)
 	objIncHP(1, math.huge)
 
 ::_0acbee::
 	if not mapFlagGet(418) then goto _0acbfd end
 	createObj(2)
-	objRemoveStatus(2, 0x4008)
+	objStatusAnd(2, 0x4008)
 	objIncHP(2, math.huge)
 
 ::_0acbfd::
 	if not mapFlagGet(419) then goto _0acc0c end
 	createObj(3)
-	objRemoveStatus(3, 0x4008)
+	objStatusAnd(3, 0x4008)
 	objIncHP(3, math.huge)
 
 ::_0acc0c::
 	if not mapFlagGet(420) then goto _0acc1b end
 	createObj(4)
-	objRemoveStatus(4, 0x4008)
+	objStatusAnd(4, 0x4008)
 	objIncHP(4, math.huge)
 
 ::_0acc1b::
 	if not mapFlagGet(421) then goto _0acc2a end
 	createObj(5)
-	objRemoveStatus(5, 0x4008)
+	objStatusAnd(5, 0x4008)
 	objIncHP(5, math.huge)
 
 ::_0acc2a::
 	if not mapFlagGet(422) then goto _0acc39 end
 	createObj(6)
-	objRemoveStatus(6, 0x4008)
+	objStatusAnd(6, 0x4008)
 	objIncHP(6, math.huge)
 
 ::_0acc39::
 	if not mapFlagGet(423) then goto _0acc48 end
 	createObj(7)
-	objRemoveStatus(7, 0x4008)
+	objStatusAnd(7, 0x4008)
 	objIncHP(7, math.huge)
 
 ::_0acc48::
 	if not mapFlagGet(424) then goto _0acc57 end
 	createObj(8)
-	objRemoveStatus(8, 0x4008)
+	objStatusAnd(8, 0x4008)
 	objIncHP(8, math.huge)
 
 ::_0acc57::
 	if not mapFlagGet(425) then goto _0acc66 end
 	createObj(9)
-	objRemoveStatus(9, 0x4008)
+	objStatusAnd(9, 0x4008)
 	objIncHP(9, math.huge)
 
 ::_0acc66::
 	if not mapFlagGet(427) then goto _0acc75 end
 	createObj(11)
-	objRemoveStatus(11, 0x4008)
+	objStatusAnd(11, 0x4008)
 	objIncHP(11, math.huge)
 
 ::_0acc75::
 	if not mapFlagGet(428) then goto _0acc84 end
 	createObj(12)
-	objRemoveStatus(12, 0x4008)
+	objStatusAnd(12, 0x4008)
 	objIncHP(12, math.huge)
 
 ::_0acc84::
 	if not mapFlagGet(429) then goto _0acc93 end
 	createObj(13)
-	objRemoveStatus(13, 0x4008)
+	objStatusAnd(13, 0x4008)
 	objIncHP(13, math.huge)
 
 ::_0acc93::
 	if not mapFlagGet(426) then goto _0acca2 end
 	createObj(10)
-	objRemoveStatus(10, 0x4008)
+	objStatusAnd(10, 0x4008)
 	objIncHP(10, math.huge)
 
 ::_0acca2::
@@ -33499,10 +33499,10 @@ InnFadeIn=||do
 end
 
 ::_0acfbd::
-	objRemoveStatus(49, 0x4008)
-	objRemoveStatus(50, 0x4008)
-	objRemoveStatus(51, 0x4008)
-	objRemoveStatus(52, 0x4008)
+	objStatusAnd(49, 0x4008)
+	objStatusAnd(50, 0x4008)
+	objStatusAnd(51, 0x4008)
+	objStatusAnd(52, 0x4008)
 	objIncHP(49, math.huge)
 	objIncHP(50, math.huge)
 	objIncHP(51, math.huge)
@@ -33514,10 +33514,10 @@ end
 	return
 
 ::_0acfe6::
-	objRemoveStatus(49, 0x4008)
-	objRemoveStatus(50, 0x4008)
-	objRemoveStatus(51, 0x4008)
-	objRemoveStatus(52, 0x4008)
+	objStatusAnd(49, 0x4008)
+	objStatusAnd(50, 0x4008)
+	objStatusAnd(51, 0x4008)
+	objStatusAnd(52, 0x4008)
 	objIncHP(49, 1)
 	objIncHP(50, 1)
 	objIncHP(51, 1)
@@ -40189,10 +40189,10 @@ map113_npc1=||do
 	if mapFlagGet(437) then return end
 	if not mapFlagGet(24) then return end
 	if mapFlagGet(26) then goto _0b05dc end
-	objRemoveStatus(4, 0xfff7)
-	objRemoveStatus(0, 0xfff7)
-	objRemoveStatus(5, 0xfff7)
-	objRemoveStatus(14, 0xfff7)
+	objStatusAnd(4, 0xfff7)
+	objStatusAnd(0, 0xfff7)
+	objStatusAnd(5, 0xfff7)
+	objStatusAnd(14, 0xfff7)
 	objIncHP(4, math.huge)
 	objIncMP(4, math.huge)
 	objIncHP(0, math.huge)
@@ -40795,13 +40795,13 @@ map9_npc4=||do
 	objSetVisible(49+5, false) -- TODO another correction mistake
 	_0aadc9()
 	_0aade5()
-	objRemoveStatus(0, 0x4004)
+	objStatusAnd(0, 0x4004)
 	objIncHP(0, math.huge)
 	objIncMP(0, math.huge)
-	objRemoveStatus(4, 0x4004)
+	objStatusAnd(4, 0x4004)
 	objIncHP(4, math.huge)
 	objIncMP(4, math.huge)
-	objRemoveStatus(14, 0x4004)
+	objStatusAnd(14, 0x4004)
 	objIncHP(14, math.huge)
 	objIncMP(14, math.huge)
 	screenLocked = true
@@ -40933,7 +40933,7 @@ map9_npc1=||do
 	waitForFade()
 	createObj(5)
 	charSetParty(5, 1)
-	objRemoveStatus(5, 0x4004)
+	objStatusAnd(5, 0x4004)
 	objIncHP(5, math.huge)
 	objIncMP(5, math.huge)
 	partySetChars(5)
@@ -41011,7 +41011,7 @@ end
 	sortObjects()
 	objSetFullHPMP(3)
 	mapFlagSet(755, true)
-	objRemoveStatus(3, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(3, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	characters[3].hasInterceptor = true -- status flag 0x4000
 	objIncHP(3, math.huge)
 	objIncMP(3, math.huge)
@@ -42075,7 +42075,7 @@ map117_npc5:
 	charSetName(15, 41)
 	objSetSprite(15, 21)
 	objSetPal(15, 3)
-	objRemoveStatus(15, 0xfff7)
+	objStatusAnd(15, 0xfff7)
 	_0b0e1c()
 	battle{eventBattleOptionsIndex=56, background=14}
 	PartyHideAllExceptLeaderAndGiveUserControl()
@@ -42131,7 +42131,7 @@ end
 ::_0b1193::
 	if mapFlagGet(47) then goto map117_npc7 end
 	dialog"KEFKA: Ha, ha, ha!\n...What a toad!"
-	objRemoveStatus(15, 0xff7f)
+	objStatusAnd(15, 0xff7f)
 	objIncHP(15, math.huge)
 	objIncMP(15, math.huge)
 	_0b0e1c()
@@ -43299,11 +43299,11 @@ _0b16f8=||do
 		objMove(objIndex, 2, 1)
 	end}
 	playSound(120)
-	objSetStatus(5, 0x0008)
-	objSetStatus(2, 0x0008)
+	objStatusOr(5, 0x0008)
+	objStatusOr(2, 0x0008)
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(419) then goto _0b1886 end
-	objSetStatus(3, 0x0008)
+	objStatusOr(3, 0x0008)
 
 ::_0b1886::
 	mapFlagSet(1074, false)
@@ -43564,11 +43564,11 @@ map119_touch56:
 	deleteObj(31)
 	objSetVisible(49+15, false) -- TODO another correction mistake
 	SetPartyForCharFlag()
-	objRemoveStatus(5, 0xfff7)
-	objRemoveStatus(2, 0xfff7)
+	objStatusAnd(5, 0xfff7)
+	objStatusAnd(2, 0xfff7)
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(419) then goto _0b1a4c end
-	objRemoveStatus(3, 0xfff7)
+	objStatusAnd(3, 0xfff7)
 
 ::_0b1a4c::
 	if not mapFlagGet(419) then goto _0b1a5b end
@@ -44884,10 +44884,10 @@ map7_npc20=||do
 	playSound(30)
 	flashScreenColor'blue'
 	sleep(6)
-	objRemoveStatus(49, 0x4008)
-	objRemoveStatus(50, 0x4008)
-	objRemoveStatus(51, 0x4008)
-	objRemoveStatus(52, 0x4008)
+	objStatusAnd(49, 0x4008)
+	objStatusAnd(50, 0x4008)
+	objStatusAnd(51, 0x4008)
+	objStatusAnd(52, 0x4008)
 	objIncHP(49, math.huge)
 	objIncHP(50, math.huge)
 	objIncHP(51, math.huge)
@@ -47077,7 +47077,7 @@ map391_npc8=||do
 	charSetName(15, 42)
 	objSetSprite(15, 21)
 	objSetPal(15, 3)
-	objRemoveStatus(15, 0xfff7)
+	objStatusAnd(15, 0xfff7)
 	objIncHP(15, math.huge)
 	objIncMP(15, math.huge)
 	_0acfbd()
@@ -47162,7 +47162,7 @@ map391_npc8=||do
 	playSound(165)
 	sleep(1)
 	sleep(6)
-	objRemoveStatus(15, 0xfff7)
+	objStatusAnd(15, 0xfff7)
 	objIncHP(15, math.huge)
 	objIncMP(15, math.huge)
 	battle{eventBattleOptionsIndex=122, background=63, noSound=true, noBlur=true}
@@ -49768,7 +49768,7 @@ map208_touch0:
 	objSetFullHPMP(8)
 	objIncHP(8, math.huge)
 	objIncMP(8, math.huge)
-	objRemoveStatus(8, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(8, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	mapFlagSet(760, true)
 	updateParty()
 	mapFlagSet(217, true)
@@ -54257,10 +54257,10 @@ end
 	fadeOut(8)
 	waitForFade()
 	sleep(4)
-	objRemoveStatus(49, 0x4008)
-	objRemoveStatus(50, 0x4008)
-	objRemoveStatus(51, 0x4008)
-	objRemoveStatus(52, 0x4008)
+	objStatusAnd(49, 0x4008)
+	objStatusAnd(50, 0x4008)
+	objStatusAnd(51, 0x4008)
+	objStatusAnd(52, 0x4008)
 	objIncHP(49, math.huge)
 	objIncHP(50, math.huge)
 	objIncHP(51, math.huge)
@@ -57476,7 +57476,7 @@ map278_npc0=||do
 	objSetPal(12, 3)
 	charSetName(12, 12)
 	characterNameChange(12)
-	objRemoveStatus(12, 0x4008)
+	objStatusAnd(12, 0x4008)
 	objIncHP(12, math.huge)
 	objIncMP(12, math.huge)
 	changeBackgroundPalette{func=2, color=7, intensity=0}
@@ -59872,9 +59872,9 @@ end
 		objSetPos(objIndex, 6, 4)
 	end}
 	objSetVehicle(49, 2, true)
-	objToggleStatus(49, 0x0008)
-	objToggleStatus(50, 0x0008)
-	objToggleStatus(51, 0x0008)
+	objStatusXor(49, 0x0008)
+	objStatusXor(50, 0x0008)
+	objStatusXor(51, 0x0008)
 	sleep(2)
 	pixelateScreen(8)
 	fadeIn(4)
@@ -60053,9 +60053,9 @@ map319_touch0=||do
 	pixelateScreen(5)
 	fadeOut(5)
 	waitForFade()
-	objRemoveStatus(49, 0xfff7)
-	objRemoveStatus(50, 0xfff7)
-	objRemoveStatus(51, 0xfff7)
+	objStatusAnd(49, 0xfff7)
+	objStatusAnd(50, 0xfff7)
+	objStatusAnd(51, 0xfff7)
 	sleep(2)
 	objSetVehicle(49, 0)
 	screenLocked = false
@@ -63429,7 +63429,7 @@ _0bab1f=||do
 	objSetSprite(7, 20)
 	objSetPal(7, 0)
 	charSetName(7, 16)
-	objRemoveStatus(7, 0x4008)
+	objStatusAnd(7, 0x4008)
 	objIncHP(7, math.huge)
 	objIncMP(7, math.huge)
 	objSetVisible(49, false)
@@ -63442,7 +63442,7 @@ end
 	objSetSprite(8, 20)
 	objSetPal(8, 0)
 	charSetName(8, 17)
-	objRemoveStatus(8, 0x4008)
+	objStatusAnd(8, 0x4008)
 	objIncHP(8, math.huge)
 	objIncMP(8, math.huge)
 	objSetVisible(49, false)
@@ -63459,7 +63459,7 @@ _0bab6c=||do
 	objSetSprite(7, 20)
 	objSetPal(7, 0)
 	charSetName(7, 16)
-	objRemoveStatus(7, 0x4008)
+	objStatusAnd(7, 0x4008)
 	objIncHP(7, math.huge)
 	objIncMP(7, math.huge)
 	objSetVisible(49+8, false) -- TODO another correction mistake
@@ -63472,7 +63472,7 @@ end
 	objSetSprite(8, 20)
 	objSetPal(8, 0)
 	charSetName(8, 17)
-	objRemoveStatus(8, 0x4008)
+	objStatusAnd(8, 0x4008)
 	objIncHP(8, math.huge)
 	objIncMP(8, math.huge)
 	objSetVisible(49+8, false) -- TODO another correction mistake
@@ -63489,7 +63489,7 @@ _0babb9=||do
 	objSetSprite(7, 20)
 	objSetPal(7, 0)
 	charSetName(7, 16)
-	objRemoveStatus(7, 0x4008)
+	objStatusAnd(7, 0x4008)
 	objIncHP(7, math.huge)
 	objIncMP(7, math.huge)
 	objSetVisible(49+7, false) -- TODO another correction mistake
@@ -63502,7 +63502,7 @@ end
 	objSetSprite(8, 20)
 	objSetPal(8, 0)
 	charSetName(8, 17)
-	objRemoveStatus(8, 0x4008)
+	objStatusAnd(8, 0x4008)
 	objIncHP(8, math.huge)
 	objIncMP(8, math.huge)
 	objSetVisible(49+7, false) -- TODO another correction mistake
@@ -63519,7 +63519,7 @@ _0bac06=||do
 	objSetSprite(7, 20)
 	objSetPal(7, 0)
 	charSetName(7, 16)
-	objRemoveStatus(7, 0x4008)
+	objStatusAnd(7, 0x4008)
 	objIncHP(7, math.huge)
 	objIncMP(7, math.huge)
 	objSetVisible(49+6, false) -- TODO another correction mistake
@@ -63532,7 +63532,7 @@ end
 	objSetSprite(8, 20)
 	objSetPal(8, 0)
 	charSetName(8, 17)
-	objRemoveStatus(8, 0x4008)
+	objStatusAnd(8, 0x4008)
 	objIncHP(8, math.huge)
 	objIncMP(8, math.huge)
 	objSetVisible(49+6, false) -- TODO another correction mistake
@@ -63549,7 +63549,7 @@ _0bac53=||do
 	objSetSprite(7, 20)
 	objSetPal(7, 0)
 	charSetName(7, 16)
-	objRemoveStatus(7, 0x4008)
+	objStatusAnd(7, 0x4008)
 	objIncHP(7, math.huge)
 	objIncMP(7, math.huge)
 	objSetVisible(50, false)
@@ -63562,7 +63562,7 @@ end
 	objSetSprite(8, 20)
 	objSetPal(8, 0)
 	charSetName(8, 17)
-	objRemoveStatus(8, 0x4008)
+	objStatusAnd(8, 0x4008)
 	objIncHP(8, math.huge)
 	objIncMP(8, math.huge)
 	objSetVisible(50, false)
@@ -63579,7 +63579,7 @@ _0baca0=||do
 	objSetSprite(7, 20)
 	objSetPal(7, 0)
 	charSetName(7, 16)
-	objRemoveStatus(7, 0x4008)
+	objStatusAnd(7, 0x4008)
 	objIncHP(7, math.huge)
 	objIncMP(7, math.huge)
 	objSetVisible(49, false)
@@ -63592,7 +63592,7 @@ end
 	objSetSprite(8, 20)
 	objSetPal(8, 0)
 	charSetName(8, 17)
-	objRemoveStatus(8, 0x4008)
+	objStatusAnd(8, 0x4008)
 	objIncHP(8, math.huge)
 	objIncMP(8, math.huge)
 	objSetVisible(49, false)
@@ -66632,7 +66632,7 @@ map156_touch18=||do
 		mapFlagSet(747, true)
 		charSetName(11, 11)
 		characterNameChange(11)
-		objRemoveStatus(11, 0x4008)
+		objStatusAnd(11, 0x4008)
 		objIncHP(11, math.huge)
 		objIncMP(11, math.huge)
 		changeBackgroundPalette{func=2, color=7, intensity=0}
@@ -69053,7 +69053,7 @@ map332_npc13=||do
 	mapFlagSet(739, true)
 	objSetFullHPMP(3)
 	mapFlagSet(755, true)
-	objRemoveStatus(3, 0x4000)
+	objStatusAnd(3, 0x4000)
 	objIncHP(3, math.huge)
 	objIncMP(3, math.huge)
 	_0acfbd()
@@ -71555,7 +71555,7 @@ map343_npc4=||do
 	sortObjects()
 	mapFlagSet(743, true)
 	mapFlagSet(759, true)
-	objRemoveStatus(7, 0x4008)
+	objStatusAnd(7, 0x4008)
 	objIncHP(7, math.huge)
 	objIncMP(7, math.huge)
 	sortObjects()
@@ -73409,7 +73409,7 @@ map371_touch0:
 		objMove(objIndex, 2, 1)
 	end}
 	charResetStats(8, 8)
-	objRemoveStatus(8, 0x4008)
+	objStatusAnd(8, 0x4008)
 	objIncHP(8, math.huge)
 	objIncMP(8, math.huge)
 	createObj(8)
@@ -76075,7 +76075,7 @@ map341_npc17=||do
 	charSetName(15, 44)
 	objSetSprite(15, 21)
 	objSetPal(15, 3)
-	objRemoveStatus(15, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(15, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	objIncHP(15, math.huge)
 	objIncMP(15, math.huge)
 	battle{eventBattleOptionsIndex=124, background=63}
@@ -76552,7 +76552,7 @@ map341_npc17=||do
 	charSetName(15, 43)
 	objSetSprite(15, 21)
 	objSetPal(15, 3)
-	objRemoveStatus(15, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(15, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	objIncHP(15, math.huge)
 	objIncMP(15, math.huge)
 	battle{eventBattleOptionsIndex=97, background=63}
@@ -77539,7 +77539,7 @@ map341_npc17=||do
 	mapFlagSet(763, true)
 	mapFlagSet(758, true)
 	_0c0935()
-	objRemoveStatus(3, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(3, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	mapFlagSet(460, false)
 	mapFlagSet(157, true)
 	mapFlagSet(442, true)
@@ -83334,7 +83334,7 @@ _0c3178=||do
 	objSetFullHPMP(1)
 	objIncHP(1, math.huge)
 	objIncMP(1, math.huge)
-	objRemoveStatus(1, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(1, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	mapFlagSet(753, true)
 	objSetVisible(1, false)
 	objSetVisible(6, false)
@@ -84317,7 +84317,7 @@ map44_npc0=||do
 	objSetFullHPMP(10)
 	objIncHP(10, math.huge)
 	objIncMP(10, math.huge)
-	objRemoveStatus(10, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(10, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	mapFlagSet(762, true)
 	objSetVisible(49, false)
 	sortObjects()
@@ -84425,7 +84425,7 @@ end
 ::_0c3ade::
 	objIncHP(10, math.huge)
 	objIncMP(10, math.huge)
-	objRemoveStatus(10, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(10, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	fadeOut()
 	waitForFade()
 	objSetVisible(49, false)
@@ -84832,7 +84832,7 @@ map191_npc5=||do
 	objSetFullHPMP(9)
 	objIncHP(9, math.huge)
 	objIncMP(9, math.huge)
-	objRemoveStatus(9, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(9, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	mapFlagSet(761, true)
 	sleep(12)
 	updateParty()
@@ -85761,7 +85761,7 @@ map180_touch0:
 	objSetFullHPMP(2)
 	objIncHP(2, math.huge)
 	objIncMP(2, math.huge)
-	objRemoveStatus(2, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(2, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	mapFlagSet(754, true)
 	setMap{mapIndex=180, dir=2, pos={0x2a, 0x38}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	updateParty()
@@ -86730,7 +86730,7 @@ map154_touch1=||do
 	for i=1,11-1 do
 		objIncHP(0, 1)
 	end
-	objRemoveStatus(0, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(0, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	setMap{mapIndex=158, dir=0, pos={0x10, 0x14}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	updateParty()
 	screenLocked = true
@@ -87227,8 +87227,8 @@ map150_touch1:
 	mapFlagSet(752, true)
 	objIncHP(0, math.huge)
 	objIncMP(0, math.huge)
-	objRemoveStatus(0, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
-	objSetStatus(0, 0x0800)
+	objStatusAnd(0, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusOr(0, 0x0800)
 	gameState.battleFlag58 = true
 	gameState.battleFlag57 = true
 	battle{eventBattleOptionsIndex=131, background=63}
@@ -87837,7 +87837,7 @@ map150_touch1:
 	objSetFullHPMP(0)
 	objIncHP(0, math.huge)
 	objIncMP(0, math.huge)
-	objRemoveStatus(0, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(0, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	updateParty()
 	fadeIn(4)
 	waitForFade()
@@ -88420,7 +88420,7 @@ map362_touch0:
 	objSetFullHPMP(7)
 	objIncHP(7, math.huge)
 	objIncMP(7, math.huge)
-	objRemoveStatus(7, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(7, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	mapFlagSet(759, true)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
@@ -89204,7 +89204,7 @@ end
 	objSetFullHPMP(5)
 	objIncHP(5, math.huge)
 	objIncMP(5, math.huge)
-	objRemoveStatus(5, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(5, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	mapFlagSet(757, true)
 	setMap{mapIndex=305, dir=2, pos={0x0f, 0x0e}, vehicle=0, manualFadeIn=true, enableEapEvent=true}
 	updateParty()
@@ -92530,7 +92530,7 @@ end
 	objSetFullHPMP(3)
 	mapFlagSet(739, true)
 	mapFlagSet(755, true)
-	objRemoveStatus(3, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(3, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	characters[3].hasInterceptor = true -- status flag 0x4000
 	objIncHP(3, math.huge)
 	objIncMP(3, math.huge)
@@ -99053,9 +99053,9 @@ map42_touch0:
 	battle{eventBattleOptionsIndex=77, background=63, noSound=true, noBlur=true}
 	objSetSolid(14, true)
 	objSetSolid(15, true)
-	objRemoveStatus(14, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
-	objRemoveStatus(15, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
-	objRemoveStatus(0, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(14, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(15, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(0, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	objIncHP(0, math.huge)
 	objIncMP(0, math.huge)
 	giveItem("Sleeping Bag")
@@ -99769,9 +99769,9 @@ map50_touch0=||do
 	objSetPal(15, 3)
 	charSetParty(15, 1)
 	sortObjects()
-	objSetStatus(0, 0x0008)
+	objStatusOr(0, 0x0008)
 	battle{eventBattleOptionsIndex=115, background=63, noSound=true, noBlur=true}
-	objRemoveStatus(0, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(0, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	playSong(27)
 	charSetParty(15, 0)
 	sortObjects()
@@ -100667,10 +100667,10 @@ end
 	objIncHP(50, 1)
 	objIncHP(51, 1)
 	objIncHP(52, 1)
-	objRemoveStatus(49, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
-	objRemoveStatus(50, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
-	objRemoveStatus(51, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
-	objRemoveStatus(52, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(49, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(50, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(51, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(52, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	currentParty.pos = {14, 11}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 40)
@@ -101542,9 +101542,9 @@ _0cadbf=||do
 	objIncHP(0, math.huge)
 	objIncHP(1, math.huge)
 	objIncHP(10, math.huge)
-	objRemoveStatus(0, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
-	objRemoveStatus(1, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
-	objRemoveStatus(10, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(0, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(1, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(10, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	objSetSolid(1, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -104993,10 +104993,10 @@ end
 	objIncHP(50, 1)
 	objIncHP(51, 1)
 	objIncHP(52, 1)
-	objRemoveStatus(49, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
-	objRemoveStatus(50, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
-	objRemoveStatus(51, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
-	objRemoveStatus(52, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(49, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(50, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(51, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
+	objStatusAnd(52, 0x0000)	-- why do I think this is exceptionally clear-all and not clear-none ...
 	currentParty.pos = {25, 5}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 40)

@@ -958,26 +958,32 @@ end
 
 -- character commands ... but are all character commands really object commands, that htey can be chars 0-15 and also objs 49-52 ?
 -- TODO map flags to attributes and add/remove those.
-objSetStatus = |objIndex, statusFlags|do
+objStatusOr = |objIndex, statusFlags|do
 	--getObj(objIndex).statusFlags |= statusFlags
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj.magitek = 0 ~= statusFlags & 8
+	if 0 ~= statusFlags & 8 then
+		obj.magitek = true
+	end
 	-- wait is magitek status-8 or is it vehicle-2 ?
 	-- or is it both?
 	-- or is one the sprite and the other the battle command?
 end
 
-objRemoveStatus = |objIndex, statusFlags|do
-	--getObj(objIndex).statusFlags &= ~statusFlags
+objStatusAnd = |objIndex, statusFlags|do
+	--getObj(objIndex).statusFlags &= statusFlags
 	local obj = getObj(objIndex)
 	if not obj then return end
-	if 0 ~= statusFlags & 8 then
-		obj.magitek = false
+	if statusFlags == 0 then
+		-- remove 0 means something special, probably remove-all?
+	else
+		if 0 == statusFlags & 8 then
+			obj.magitek = false
+		end
 	end
 end
 
-objToggleStatus = |objIndex, statusFlags|do
+objStatusXor = |objIndex, statusFlags|do
 	--getObj(objIndex).statusFlags ~~= statusFlags
 	local obj = getObj(objIndex)
 	if 0 ~= statusFlags & 8 then
@@ -1113,6 +1119,10 @@ dialog = |text, args| do
 
 		local doneWithText
 		local waitingForPause
+		local waitForPause = ||do
+			waitingForPause = true
+			repeat yield() until not waitingForPause
+		end
 		local buttonPress = ||do
 			if waitingForPause then
 				waitingForPause = nil
@@ -1203,8 +1213,7 @@ assert.index(win.lines, currentLine)
 			elseif match'%[PAUSE%]' 	-- is 'PAUSE' sleep or keypress?
 			or match'%[KEYPRESS%]'
 			then
-				waitingForPause = true
-				repeat yield() until not waitingForPause
+				waitForPause()
 			elseif match'%[KEYPRESS (%d+)%]' then
 				-- what is the arg of [KEYPRESS #]?  the key?
 				-- and how come there's always a [KEYPRESS] following?
@@ -1215,10 +1224,18 @@ assert.index(win.lines, currentLine)
 					/ 60
 				)
 			elseif match'%[CLEAR%]' then
-				str = ''
+				waitForPause()
+
 				-- clear all old lines
+				str = ''
 				currentLine = 1
-				win:setLines{''}
+				win.lines = table{
+					Window.WindowLine{
+						text = '',
+						cantSelect = true,
+					}
+				}
+				win:setLines(win.lines)
 assert.index(win.lines, currentLine)
 				if currentPromptIndex ~= 1 then
 					print('!!! DANGER !!! [CLEAR] AND [PROMPT] both used!!!')

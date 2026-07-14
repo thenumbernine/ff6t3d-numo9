@@ -1,0 +1,7 @@
+#!/usr/bin/env rua
+-- this is just running the ff6 run-* script and piping into the right file
+
+-- chdir to the script's location
+path(arg[0]):getdir():cd()
+
+print(os.exec('../../../ff6/run-event-script.lua ../../../ff6/ff3usa.sfc hideAddrs > generated-game-event-script.rua'))

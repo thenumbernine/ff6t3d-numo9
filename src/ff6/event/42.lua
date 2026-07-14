@@ -98,9 +98,9 @@ map42_touch0=||do
 	eventBattle{eventBattleOptionsIndex=77, background=63, noSound=true, noBlur=true}
 	objSetSolid(14, true)
 	objSetSolid(15, true)
-	objRemoveStatus(14, 0x0000)
-	objRemoveStatus(15, 0x0000)
-	objRemoveStatus(0, 0x0000)
+	objStatusAnd(14, 0x0000)
+	objStatusAnd(15, 0x0000)
+	objStatusAnd(0, 0x0000)
 	objIncHP(0, math.huge)
 	objIncMP(0, math.huge)
 	giveItem(246)

@@ -115,10 +115,10 @@ RestoreParty=||do
 	objIncMP(50, math.huge)
 	objIncMP(51, math.huge)
 	objIncMP(52, math.huge)
-	objRemoveStatus(49, 0x4000)	-- "interceptor" flag
-	objRemoveStatus(50, 0x4000)
-	objRemoveStatus(51, 0x4000)
-	objRemoveStatus(52, 0x4000)
+	objStatusAnd(49, 0x4000)	-- save only the "interceptor" flag
+	objStatusAnd(50, 0x4000)
+	objStatusAnd(51, 0x4000)
+	objStatusAnd(52, 0x4000)
 end
 
 --_0ce566:

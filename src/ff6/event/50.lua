@@ -320,9 +320,9 @@ map50_touch0=||do
 	objSetPal(15, 3)
 	charSetParty(15, 1)
 	sortObjects()
-	objSetStatus(0, 0x0008)
+	objStatusOr(0, 0x0008)
 	eventBattle{eventBattleOptionsIndex=115, background=63, noSound=true, noBlur=true}
-	objRemoveStatus(0, 0x0000)
+	objStatusAnd(0, 0x0000)
 	playSong(27)
 	charSetParty(15, 0)
 	sortObjects()

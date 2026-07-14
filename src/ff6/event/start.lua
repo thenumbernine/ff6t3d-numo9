@@ -42,9 +42,9 @@ GameStart=||do
 		partySetActive(1)
 
 		-- status 0x0008 <-> magitek so ...
-		objSetStatus(0, 0x0008)
-		objSetStatus(14, 0x0008)
-		objSetStatus(15, 0x0008)
+		objStatusOr(0, 0x0008)
+		objStatusOr(14, 0x0008)
+		objStatusOr(15, 0x0008)
 
 		mapFlagSet(mapFlagIndex.WoBFigaroCastleIsEast, true)
 		mapFlagSet(mapFlagIndex.rareItem_pendant, true)
