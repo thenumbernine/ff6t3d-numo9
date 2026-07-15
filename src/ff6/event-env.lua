@@ -1210,20 +1210,13 @@ assert.index(win.lines, currentLine)
 			or match'%[LEO%]'	-- aka #15
 			then
 				str ..= text:sub(last[1]+1, last[2]-1)
-			elseif match'%[PAUSE%]' 	-- is 'PAUSE' sleep or keypress?
-			or match'%[KEYPRESS%]'
+
+			-- [CLEAR] mid-dialog waits for a pause
+			-- sometimes there will be a [KEYPRESS] before, sometimes not
+			-- so capture both [KEYPRESS][CLEAR] and [CLEAR] here
+			elseif match'%[CLEAR%]'
+			or match'%[KEYPRESS%]%[CLEAR%]'
 			then
-				waitForPause()
-			elseif match'%[KEYPRESS (%d+)%]' then
-				-- what is the arg of [KEYPRESS #]?  the key?
-				-- and how come there's always a [KEYPRESS] following?
-			elseif match'%[SLEEP (%d+)%]' then
-				-- TODO sleep-then-keypress means something
-				sleep(
-					(assert(tonumber(last[3]), "failed to parse number from "..text:sub(last[1], last[2])))
-					/ 60
-				)
-			elseif match'%[CLEAR%]' then
 				waitForPause()
 
 				-- clear all old lines
@@ -1244,6 +1237,19 @@ assert.index(win.lines, currentLine)
 					-- [CLEAR]-then-[PROMPT] does happen.
 					-- but [PROMPT]-then-[CLEAR} does not.
 				end
+			elseif match'%[PAUSE%]' 	-- is 'PAUSE' sleep or keypress?
+			or match'%[KEYPRESS%]'
+			then
+				waitForPause()
+			elseif match'%[KEYPRESS (%d+)%]' then
+				-- what is the arg of [KEYPRESS #]?  the key?
+				-- and how come there's always a [KEYPRESS] following?
+			elseif match'%[SLEEP (%d+)%]' then
+				-- TODO sleep-then-keypress means something
+				sleep(
+					(assert(tonumber(last[3]), "failed to parse number from "..text:sub(last[1], last[2])))
+					/ 60
+				)
 			elseif match'%[TAB (%d+)%]' then
 				str ..= (' '):rep(
 					(assert(tonumber(last[3]), "failed to parse number from "..text:sub(last[1], last[2])))

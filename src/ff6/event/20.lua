@@ -208,7 +208,7 @@ map20_touch9=||do
 		objMove(objIndex, 2, 1)
 	end}
 	sleep(1/2)
-	dialog("BANON: Oh, you're here!\nThe people of Narshe have finally decided to battle the Empire.\n[CLEAR]\nHow did it go at Vector…?", {bottomOfScreen=true})
+	dialog("BANON: Oh, you're here!\nThe people of Narshe have finally decided to battle the Empire.[CLEAR]How did it go at Vector…?", {bottomOfScreen=true})
 	sleep(1/2)
 	for i=1,2 do
 		objScript{objIndex=39, block=true, cb=|objIndex|do
@@ -231,7 +231,7 @@ map20_touch9=||do
 		sleep(1)
 	end
 	sleep(1/2)
-	dialog("ARVIS: I see… Your plan would combine Narshe's money with Figaro's machinery to storm the Empire…\n[CLEAR]\nnot enough manpower, though…", {bottomOfScreen=true})
+	dialog("ARVIS: I see… Your plan would combine Narshe's money with Figaro's machinery to storm the Empire…[CLEAR]not enough manpower, though…", {bottomOfScreen=true})
 	sleep(1)
 	objScript{objIndex=39, block=true, cb=|objIndex|do
 		objAction(objIndex, 32, false)
@@ -317,7 +317,7 @@ map20_touch9=||do
 		objSetDir(objIndex, 0)
 	end}
 	sleep(1)
-	dialog("BANON: When the gate has been opened, the Espers can attack from the east.\n[CLEAR]\nWe'll storm in at the same time, from the north.", {bottomOfScreen=true})
+	dialog("BANON: When the gate has been opened, the Espers can attack from the east.[CLEAR]We'll storm in at the same time, from the north.", {bottomOfScreen=true})
 	sleep(1/2)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
@@ -352,7 +352,7 @@ map20_touch9=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1)
-	dialog("BANON: We MUST get the Espers to understand.\n[CLEAR]\nWe have to establish a bond of trust between humans and Espers. Only one person can do this…", {bottomOfScreen=true})
+	dialog("BANON: We MUST get the Espers to understand.[CLEAR]We have to establish a bond of trust between humans and Espers. Only one person can do this…", {bottomOfScreen=true})
 	fadeOutSong{speed=128}
 	sleep(1/2)
 	objScript{objIndex=39, block=true, cb=|objIndex|do
@@ -995,7 +995,7 @@ map20_touch6=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1/2)
-	dialog"BANON: Aye yai yai…\n[EDGAR]: That kind of attitude is deadly!\nHe won't even listen!\n[CLEAR]\n[TERRA]: It's all my fault…"
+	dialog"BANON: Aye yai yai…\n[EDGAR]: That kind of attitude is deadly!\nHe won't even listen![CLEAR][TERRA]: It's all my fault…"
 	sleep(1/2)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objAction(objIndex, 34, false)

@@ -155,7 +155,7 @@ end
 --_0cd594:
 map23_npc11=||do
 	if not mapFlagGet(575) then return end
-	dialog"Took the treasure from Lone Wolf, the pickpocket!\n[CLEAR]\n\n[TAB 6]Got “Gold Hairpin”![END]"
+	dialog"Took the treasure from Lone Wolf, the pickpocket![CLEAR]\n[TAB 6]Got “Gold Hairpin”![END]"
 	sleep(1/2)
 	giveItem(205)
 	dialog("\n\n\nKupo…", {hideBG=true,bottomOfScreen=true})
@@ -302,7 +302,7 @@ map23_npc12=||do
 		objSetDir(objIndex, 1)
 	end}
 	sleep(1/2)
-	dialog"That old psycho, Ramuh, came to me in a dream and told me to be expectin' you!\n[CLEAR]\nAnd now… [PAUSE] I'm… [PAUSE]\ngonna join your party!"
+	dialog"That old psycho, Ramuh, came to me in a dream and told me to be expectin' you![CLEAR]And now… [PAUSE] I'm… [PAUSE]\ngonna join your party!"
 	objScript{objIndex=28, block=true, cb=|objIndex|do
 		objJumpHigh(objIndex)
 		objSetDir(objIndex, 1)

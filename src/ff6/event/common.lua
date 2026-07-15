@@ -223,10 +223,10 @@ SavePoint=map9_touch0:=map34_touch0:=map84_touch2:=map88_touch0:=map103_touch0:=
 	mapFlagSet(mapFlagIndex.somethingAboutSavePoints_437, true)
 	mapFlagSet(mapFlagIndex.somethingAboutSavePoints_307, true)
 	mapFlagSet(mapFlagIndex.partyIsOnASavePoint, true)
-	dialog"An eerie glow surrounds you.\n[CLEAR]\nWant info about Save Points?\n [PROMPT] Yes\n [PROMPT] No"
+	dialog"An eerie glow surrounds you.[CLEAR]Want info about Save Points?\n [PROMPT] Yes\n [PROMPT] No"
 	callForDialogResult(
 		||do
-			dialog"At Save Points you can use a “Sleeping Bag” or “Tent”, and also save a game.\n[CLEAR]\nIf you should perish, you'll automatically be able to play from your last save.\n[CLEAR]\nThough any GP, treasures, etc. you found will have to be found again, your Level and Exp. data will be retained.\n[CLEAR]\nYou can save a game anywhere on the world map."
+			dialog"At Save Points you can use a “Sleeping Bag” or “Tent”, and also save a game.[CLEAR]If you should perish, you'll automatically be able to play from your last save.[CLEAR]Though any GP, treasures, etc. you found will have to be found again, your Level and Exp. data will be retained.[CLEAR]You can save a game anywhere on the world map."
 			setUserControl(true)
 			-- wait does this's "return" return from this lambda or return to SavePoint()
 			-- i.e. is this call-for-dialog-result
@@ -239,10 +239,10 @@ end
 
 --_0c36a6:
 MagiciteGhost=map104_npc4:=map221_npc18:=||do
-	dialog"Seems you have a piece of Magicite.\n[CLEAR]\nWant to learn more about Espers?\n[PROMPT] Yes\n[PROMPT] No"
+	dialog"Seems you have a piece of Magicite.[CLEAR]Want to learn more about Espers?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(
 		||do
-			dialog"To use an Esper it must be equipped. Choose “Skills” from the menu, then select “Espers.”\n[CLEAR]\nDuring battle, select Magic, and press up on the Control Pad. Press the A Button to use the Esper.\n[CLEAR]\nRemember, an Esper can only be used once per battle.\n[CLEAR]\n\n[TAB 9]Learning Magic\n[CLEAR]\nLearn new spells by equipping Espers. Switch Espers to learn different sets of spells.\n[CLEAR]\nThe higher the “Learning Speed” the faster a spell is learned.\n[CLEAR]\nWhen equipped, some Espers will raise qualities (Strength, HP, MP etc.) to their maximum limits at the next “level up.”[END]"
+			dialog"To use an Esper it must be equipped. Choose “Skills” from the menu, then select “Espers.”[CLEAR]During battle, select Magic, and press up on the Control Pad. Press the A Button to use the Esper.[CLEAR]Remember, an Esper can only be used once per battle.[CLEAR]\n[TAB 9]Learning Magic[CLEAR]Learn new spells by equipping Espers. Switch Espers to learn different sets of spells.[CLEAR]The higher the “Learning Speed” the faster a spell is learned.[CLEAR]When equipped, some Espers will raise qualities (Strength, HP, MP etc.) to their maximum limits at the next “level up.”[END]"
 		end,
 		||do end
 	)

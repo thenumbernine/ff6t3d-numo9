@@ -223,7 +223,7 @@ map250_touch0=||do
 		objMove(objIndex, 2, 1)
 	end}
 	sleep(1/2)
-	dialog("CID: The Espers came to save their friends. When they learned the others had perished, they went berserk,\n[CLEAR]\nand trashed the town…\nNever will I forget their shrieks of rage.", {bottomOfScreen=true})
+	dialog("CID: The Espers came to save their friends. When they learned the others had perished, they went berserk,[CLEAR]and trashed the town…\nNever will I forget their shrieks of rage.", {bottomOfScreen=true})
 	sleep(6/4)
 	objScript{objIndex=23, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
@@ -237,7 +237,7 @@ map250_touch0=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1)
-	dialog("GESTAHL: The power of those Espers…\nI had no idea…\n[CLEAR]\nThey'll shred the world…!\nWe must get them to understand that we are no longer at war.", {bottomOfScreen=true})
+	dialog("GESTAHL: The power of those Espers…\nI had no idea…[CLEAR]They'll shred the world…!\nWe must get them to understand that we are no longer at war.", {bottomOfScreen=true})
 	sleep(1/2)
 	objScript{objIndex=22, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
@@ -278,7 +278,7 @@ map250_touch0=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1/2)
-	dialog("CID: There're some people here who'd prefer to keep fighting.\n[CLEAR]\nPlease, before we dine, talk to as many soldiers as you can! Make them understand!", {bottomOfScreen=true})
+	dialog("CID: There're some people here who'd prefer to keep fighting.[CLEAR]Please, before we dine, talk to as many soldiers as you can! Make them understand!", {bottomOfScreen=true})
 	sleep(1/2)
 	objScript{objIndex=22, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 4)
@@ -628,7 +628,7 @@ _0c8c58=||do
 	)
 end
 _0c8c99=||do
-	dialog"GESTAHL: Kefka was lying.\nGeneral [CELES] realized the war was stupid before anyone else.\n[CLEAR]\nThat's why she joined the returners. Any other questions for me?"
+	dialog"GESTAHL: Kefka was lying.\nGeneral [CELES] realized the war was stupid before anyone else.[CLEAR]That's why she joined the returners. Any other questions for me?"
 	sleep(3/4)
 	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
 	callForDialogResult(
@@ -717,7 +717,7 @@ _0c8d71=||do
 end
 _0c8d7d=||do
 	sleep(1/2)
-	dialog"GESTAHL: My Empire's been decimated by the Espers that emerged from the sealed gate.\n[CLEAR]\nThey're acting spiteful. Unless they're stopped, they'll rip the world asunder!"
+	dialog"GESTAHL: My Empire's been decimated by the Espers that emerged from the sealed gate.[CLEAR]They're acting spiteful. Unless they're stopped, they'll rip the world asunder!"
 	sleep(1/2)
 	dialog"[PROMPT] Yes, the Espers have gone\n[TAB 5]too far.\n[PROMPT] But you unleashed their\n[TAB 5]power!![END]G"
 	callForDialogResult(
@@ -738,7 +738,7 @@ _0c8da3=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1/2)
-	dialog"GESTAHL: After the Espers went on their rampage, I knew I couldn't go on with my war.\n[CLEAR]\nI asked myself why I had started it in the first place.\nBy the way…\n[CLEAR]\nAbout those questions you asked me…\nwhich did you ask first?"
+	dialog"GESTAHL: After the Espers went on their rampage, I knew I couldn't go on with my war.[CLEAR]I asked myself why I had started it in the first place.\nBy the way…[CLEAR]About those questions you asked me…\nwhich did you ask first?"
 	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
 	callForDialogResult(
 		||do
@@ -912,7 +912,7 @@ _0c8f0b=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1)
-	dialog"GESTAHL: After they devastated my Empire, the Espers headed northward, toward Crescent Island.\n[CLEAR]\nThey must be found…!\nWe must tell them we're no longer their enemy.\n[CLEAR]\nAfter all that I have put them through, it is up to me to set things right.\n[CLEAR]\nThat is why… [PAUSE]\nI need to borrow [TERRA]'s power."
+	dialog"GESTAHL: After they devastated my Empire, the Espers headed northward, toward Crescent Island.[CLEAR]They must be found…!\nWe must tell them we're no longer their enemy.[CLEAR]After all that I have put them through, it is up to me to set things right.[CLEAR]That is why… [PAUSE]\nI need to borrow [TERRA]'s power."
 	sleep(1/2)
 	objScript{objIndex=18, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -933,7 +933,7 @@ _0c8f0b=||do
 		objMove(objIndex, 2, 1)
 	end}
 	sleep(1/2)
-	dialog"GESTAHL: We must make for Crescent Island aboard the freighter from Albrook.\n[CLEAR]\nWill you accompany me?\n[PROMPT] Yes\n[PROMPT] No"
+	dialog"GESTAHL: We must make for Crescent Island aboard the freighter from Albrook.[CLEAR]Will you accompany me?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(
 		||do
 			vars[0] += 3
@@ -943,7 +943,7 @@ _0c8f0b=||do
 	)
 end -- return
 _0c8f53=||do
-	dialog"GESTAHL: We cannot simply ignore the Espers!!\n[CLEAR]\nPlease…come with me!\n[PROMPT] Yes\n[PROMPT] No"
+	dialog"GESTAHL: We cannot simply ignore the Espers!![CLEAR]Please…come with me!\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(
 		_0c8f62,
 		_0c8f53
@@ -1010,7 +1010,7 @@ _0c8f62=||do
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(418) then
 		sleep(6/4)
-		dialog"LEO: You! You're [CYAN], liege to the king of Doma!\nPlease forgive me for not being there to stop Kefka…\n[CLEAR]\n[CYAN]: ……\nThat wasn't your fault."
+		dialog"LEO: You! You're [CYAN], liege to the king of Doma!\nPlease forgive me for not being there to stop Kefka…[CLEAR][CYAN]: ……\nThat wasn't your fault."
 	end
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 5)
@@ -1694,7 +1694,7 @@ _0c923b=||do
 	}
 end
 _0c9254=||do
-	dialog"And this is from the Emperor himself…\n[CLEAR]\n\n[TAB 5]Received “Tintinabar.”[END]"
+	dialog"And this is from the Emperor himself…[CLEAR]\n[TAB 5]Received “Tintinabar.”[END]"
 	giveItem(229)
 	vars[0] = vars[0] < 90 and 1 or 0
 	charSwitch{
@@ -1704,7 +1704,7 @@ _0c9254=||do
 	}
 end
 _0c9269=||do
-	dialog"Your behavior at the banquet was impeccable. Please take this as well!\n[CLEAR]\n\n[TAB 5]Received “Charm Bangle.”[END]"
+	dialog"Your behavior at the banquet was impeccable. Please take this as well![CLEAR]\n[TAB 5]Received “Charm Bangle.”[END]"
 	giveItem(223)
 	_0c926e()
 end
@@ -1723,7 +1723,7 @@ _0c926e=||do
 	setUserControl(true)
 end
 map250_npc19=||do
-	dialog"[EDGAR]: Albrook's a port to the south of the Empire.\nA Magitek Armor hauling ship plies the waters between……\n[CLEAR]\n……there and Crescent Island…\nWe'll penetrate the Imperial base. You deal with the Espers!"
+	dialog"[EDGAR]: Albrook's a port to the south of the Empire.\nA Magitek Armor hauling ship plies the waters between……[CLEAR]……there and Crescent Island…\nWe'll penetrate the Imperial base. You deal with the Espers!"
 	deleteObj(4)
 	sortObjects()
 	objSetVisible(4, false)

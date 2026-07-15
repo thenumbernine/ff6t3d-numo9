@@ -69,10 +69,10 @@ map30_npc22=||do
 	dialog"NARSHE'S ELDER: Our battle lies before us. We must make ourselves ready."
 end
 map30_npc23=||do
-	dialog"BANON: Get the Espers to understand, and we can bring this war to a screeching halt.\n[CLEAR]\n[TERRA]…\nI know you can do this…"
+	dialog"BANON: Get the Espers to understand, and we can bring this war to a screeching halt.[CLEAR][TERRA]…\nI know you can do this…"
 end
 map30_npc24=||do
-	dialog"ARVIS: The sealed gate stands at the eastern edge of the Empire.\n[CLEAR]\nThere's a base there, but somehow we'll have to slip through…"
+	dialog"ARVIS: The sealed gate stands at the eastern edge of the Empire.[CLEAR]There's a base there, but somehow we'll have to slip through…"
 end
 
 map30_npc1=map30_npc5:=map30_npc6:=map30_npc7:=map30_npc8:=map30_npc9:=map30_npc10:=||do
@@ -118,7 +118,7 @@ map30_npc1=map30_npc5:=map30_npc6:=map30_npc7:=map30_npc8:=map30_npc9:=map30_npc
 	sleep(1/2)
 	pixelateScreen(15)
 	sleep(1/2)
-	dialog"OLD MAN: Whoa!\nAnd I only just removed the crown!\n\n[CLEAR]\nGIRL: …head…hurts…"
+	dialog"OLD MAN: Whoa!\nAnd I only just removed the crown!\n[CLEAR]GIRL: …head…hurts…"
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
 	end}
@@ -157,7 +157,7 @@ map30_npc1=map30_npc5:=map30_npc6:=map30_npc7:=map30_npc8:=map30_npc9:=map30_npc
 		objAction(objIndex, 32, false)
 		sleep(8/15)
 	end}
-	dialog"GIRL: I can't remember a thing…\nOLD MAN: Don't worry.\nIt'll all come back to you…in time, that is.\n[CLEAR]\n………"
+	dialog"GIRL: I can't remember a thing…\nOLD MAN: Don't worry.\nIt'll all come back to you…in time, that is.[CLEAR]………"
 	sleep(2)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objAction(objIndex, 1, false)
@@ -210,7 +210,7 @@ map30_npc1=map30_npc5:=map30_npc6:=map30_npc7:=map30_npc8:=map30_npc9:=map30_npc
 		objSetSpeed(objIndex, 2)
 	end}
 	sleep(1/2)
-	dialog"My name.\n…is…[TERRA]…\n[CLEAR]\nOLD MAN: Impressive!\nI've never heard of anyone recovering this fast…!"
+	dialog"My name.\n…is…[TERRA]…[CLEAR]OLD MAN: Impressive!\nI've never heard of anyone recovering this fast…!"
 	sleep(1)
 	fadeOut(8)
 	waitForFade()
@@ -479,7 +479,7 @@ map30_touch0=||do
 		objMove(objIndex, 3, 1)
 	end}
 	sleep(1/2)
-	dialog"BANON: Arvis!\nWhat's happening here in Narshe?\n[CLEAR]\nARVIS: The town's neutral.\nI've tried to get the people to side with the Returners, but…\n[CLEAR]\nAnyway, why on earth have you come here?"
+	dialog"BANON: Arvis!\nWhat's happening here in Narshe?[CLEAR]ARVIS: The town's neutral.\nI've tried to get the people to side with the Returners, but…[CLEAR]Anyway, why on earth have you come here?"
 	sleep(1)
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 2)
@@ -490,7 +490,7 @@ map30_touch0=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1/2)
-	dialog"[EDGAR]: First, how are your people doing?\n[CLEAR]\nARVIS: They all went…slightly berserk when the Esper was discovered."
+	dialog"[EDGAR]: First, how are your people doing?[CLEAR]ARVIS: They all went…slightly berserk when the Esper was discovered."
 	sleep(1/2)
 	objScript{objIndex=14, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 2)
@@ -531,7 +531,7 @@ map30_touch0=||do
 		objSetDir(objIndex, 1)
 	end}
 	sleep(1/2)
-	dialog"BANON: We believe this young woman is our only hope of reaching out to that Esper.\n[CLEAR]\nARVIS: My people are dying to know what the Esper looks like.\n[CLEAR]\nMaybe [TERRA] can help restore some order to our town…?"
+	dialog"BANON: We believe this young woman is our only hope of reaching out to that Esper.[CLEAR]ARVIS: My people are dying to know what the Esper looks like.[CLEAR]Maybe [TERRA] can help restore some order to our town…?"
 	sleep(1/2)
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)

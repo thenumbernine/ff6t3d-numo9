@@ -815,7 +815,7 @@ map51_npc2=||do
 		objSetDir(objIndex, 3)
 	end}
 	sleep(1/4)
-	dialog"[TERRA]: A man said my memory would come back…\n[CLEAR]\n[LOCKE]: Give it time. You're safe with me! I give you my word!\n[TERRA]: ???\n[CLEAR]\n[LOCKE]: I won't leave you until your memory returns!!\n[CLEAR]\nBy the way, this secret entrance might be useful some day.\nDon't forget about it!"
+	dialog"[TERRA]: A man said my memory would come back…[CLEAR][LOCKE]: Give it time. You're safe with me! I give you my word!\n[TERRA]: ???[CLEAR][LOCKE]: I won't leave you until your memory returns!![CLEAR]By the way, this secret entrance might be useful some day.\nDon't forget about it!"
 	sleep(1)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objAction(objIndex, 21, false)

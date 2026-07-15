@@ -281,7 +281,7 @@ Prologue=||do
 	objWaitFor(14)
 	sleep(6/4)
 	setScreenLocked(true)
-	dialog"VICKS: There's the town…[KEYPRESS 24][KEYPRESS]\n[CLEAR]\nWEDGE: Hard to believe an Esper's been found intact there, 1000 years after the War of the Magi…[KEYPRESS 24][KEYPRESS][END]V"
+	dialog"VICKS: There's the town…[KEYPRESS 24][KEYPRESS][CLEAR]WEDGE: Hard to believe an Esper's been found intact there, 1000 years after the War of the Magi…[KEYPRESS 24][KEYPRESS][END]V"
 	sleep(1)
 	objScript{objIndex=15, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
@@ -315,7 +315,7 @@ Prologue=||do
 	playSound(153)
 	objWaitFor(15)
 	sleep(1/2)
-	dialog"VICKS: And this woman, this…sorcerer. Why's she here?[KEYPRESS 24][KEYPRESS]\n[CLEAR]\nI heard she fried 50 of our Magitek Armored soldiers in under 3 minutes.[KEYPRESS 24][KEYPRESS][END]W"
+	dialog"VICKS: And this woman, this…sorcerer. Why's she here?[KEYPRESS 24][KEYPRESS][CLEAR]I heard she fried 50 of our Magitek Armored soldiers in under 3 minutes.[KEYPRESS 24][KEYPRESS][END]W"
 	sleep(1)
 	objScript{objIndex=14, cb=|objIndex|do
 		objMove(objIndex, 1, 1)

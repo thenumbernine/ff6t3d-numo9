@@ -11,7 +11,7 @@ end
 -- narshe elder talks
 -- called from _0aad4c, which is "choose a scenerio kupo!",
 --  which is called from map30_touch0
--- "ELDER: I understand all of it… Except…\nHow can WE be encouraging bloodshed?\n[CLEAR]\nARVIS: I never said…that!\nELDER: Something like it."
+-- "ELDER: I understand all of it… Except…\nHow can WE be encouraging bloodshed?[CLEAR]ARVIS: I never said…that!\nELDER: Something like it."
 _0cb4da=||do
 	setMap{mapIndex=30, dir=2, pos={0x6c, 0x11}, noFadeIn=true}
 	spcInterrupt(0xff0180)
@@ -81,7 +81,7 @@ _0cb4da=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1/2)
-	dialog"ELDER: I understand all of it… Except…\nHow can WE be encouraging bloodshed?\n[CLEAR]\nARVIS: I never said…that!\nELDER: Something like it."
+	dialog"ELDER: I understand all of it… Except…\nHow can WE be encouraging bloodshed?[CLEAR]ARVIS: I never said…that!\nELDER: Something like it."
 	objScript{objIndex=14, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 2)
 	end}
@@ -118,7 +118,7 @@ _0cb4da=||do
 		objSetDir(objIndex, 1)
 	end}
 	sleep(1/2)
-	dialog"BANON: Emperor Gestahl's racing to acquire Magitek power. He's set his sights on the Esper that was found here!\n[CLEAR]\nThe increased use of magitek power'll surely lead to global destruction…"
+	dialog"BANON: Emperor Gestahl's racing to acquire Magitek power. He's set his sights on the Esper that was found here![CLEAR]The increased use of magitek power'll surely lead to global destruction…"
 	sleep(1/2)
 	objScript{objIndex=21, block=true, cb=|objIndex|do
 		objAction(objIndex, 44, false)
@@ -132,7 +132,7 @@ _0cb4da=||do
 		objSetDir(objIndex, 3)
 	end}
 	sleep(1/2)
-	dialog"The mythical battle that set mankind back a thousand years…\nCan this really be happening?\n[CLEAR]\nELDER: People will never learn…"
+	dialog"The mythical battle that set mankind back a thousand years…\nCan this really be happening?[CLEAR]ELDER: People will never learn…"
 	sleep(2)
 	playSound(44)
 	sleep(1/2)
@@ -258,7 +258,7 @@ _0cb4da=||do
 		objMove(objIndex, 0, 1)
 	end}
 	sleep(1/2)
-	dialog"BANON: Elder!\n[CLEAR]\nELDER: But…that was only because Doma was collaborating with the Returners!\nIf we make that mistake."
+	dialog"BANON: Elder![CLEAR]ELDER: But…that was only because Doma was collaborating with the Returners!\nIf we make that mistake."
 	sleep(1/2)
 	objScript{objIndex=21, block=true, cb=|objIndex|do
 		objAction(objIndex, 44, false)
@@ -355,7 +355,7 @@ _0cb4da=||do
 		objMove(objIndex, 2, 1)
 	end}
 	sleep(1/2)
-	dialog"BANON: [LOCKE].\nWhere'd you hear that?\n[CLEAR]\n[LOCKE]: [CELES], here, was one of the Empire's generals…"
+	dialog"BANON: [LOCKE].\nWhere'd you hear that?[CLEAR][LOCKE]: [CELES], here, was one of the Empire's generals…"
 	sleep(1/2)
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
@@ -435,7 +435,7 @@ _0cb4da=||do
 		objSetSpeed(objIndex, 2)
 	end}
 	sleep(1/2)
-	dialog"[LOCKE]: WAIT!\n[CELES] has joined the Returners! She's fighting with us, now!\n[CLEAR]\n[CYAN]: But…!\n[LOCKE]: I promised I'd protect her. I WILL NOT back out on my word."
+	dialog"[LOCKE]: WAIT!\n[CELES] has joined the Returners! She's fighting with us, now![CLEAR][CYAN]: But…!\n[LOCKE]: I promised I'd protect her. I WILL NOT back out on my word."
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
 		objMoveDiag(objIndex, 1)
@@ -679,7 +679,7 @@ _0cb4da=||do
 	end}
 	dialog"KEFKA: I don't care what you do here, JUST GET ME THAT ESPER!!"
 	sleep(6/4)
-	dialog"SOLDIER: Lord Kefka!\nThere're civilians here.!\nKEFKA: Exterminate everyone!\n[CLEAR]\nSOLDIER: But Narshe is neutral…\nKEFKA: Idiot!!"
+	dialog"SOLDIER: Lord Kefka!\nThere're civilians here.!\nKEFKA: Exterminate everyone![CLEAR]SOLDIER: But Narshe is neutral…\nKEFKA: Idiot!!"
 	objScript{objIndex=16, cb=|objIndex|do
 		objDisableAnimation(objIndex)
 		repeat
@@ -1178,7 +1178,7 @@ _0cb4da=||do
 		sleep(6/15)
 		objSetDir(objIndex, 2)
 	end}
-	dialog"[CELES]: So, you were born with the power of magic!?\nIsn't it a lovely gift…\n[CLEAR]\n[TERRA]: You…can use magic, too?\n\n[CLEAR]\n[CELES]: When I was a baby I was artificially infused with magic, and raised as a Magitek Knight.\n[CLEAR]\n[TERRA]: Have you…loved anyone?\n[CELES]: ???\nWhat's that supposed to mean?!"
+	dialog"[CELES]: So, you were born with the power of magic!?\nIsn't it a lovely gift…[CLEAR][TERRA]: You…can use magic, too?\n[CLEAR][CELES]: When I was a baby I was artificially infused with magic, and raised as a Magitek Knight.[CLEAR][TERRA]: Have you…loved anyone?\n[CELES]: ???\nWhat's that supposed to mean?!"
 	objScript{objIndex=6, cb=|objIndex|do
 		objMove(objIndex, 0, 4)
 	end}
@@ -1380,7 +1380,7 @@ _0aad4c=||do
 	fadeIn()
 	waitForFade()
 	if not mapFlagGet(33) or mapFlagGet(30) or mapFlagGet(68) then
-		dialog"[EDGAR] and [TERRA] race toward Narshe while protecting Banon…\n[CLEAR]\n…but what about [SABIN], who was swallowed by the raging waters…?\nAnd…\n[CLEAR]\n…how is [LOCKE] faring, after having penetrated the Empire's defenses in South Figaro…\n[CLEAR]\nIs all going according to plan…?"
+		dialog"[EDGAR] and [TERRA] race toward Narshe while protecting Banon…[CLEAR]…but what about [SABIN], who was swallowed by the raging waters…?\nAnd…[CLEAR]…how is [LOCKE] faring, after having penetrated the Empire's defenses in South Figaro…[CLEAR]Is all going according to plan…?"
 	end
 	sleep(1/2)
 	dialog"\n   Choose a scenario…kupo!"

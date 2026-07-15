@@ -361,7 +361,7 @@ map50_touch0=||do
 		objAction(objIndex, 42, false)
 	end}
 	sleep(1/2)
-	dialog("GESTAHL: We stand on the brink of a major breakthrough! In the days to come, we'll witness a total revival of magic!\n[CLEAR]\nGESTAHL: It is our destiny, and ours alone, to take this mystic force and claim what is rightfully ours!", {hideBG=true})
+	dialog("GESTAHL: We stand on the brink of a major breakthrough! In the days to come, we'll witness a total revival of magic![CLEAR]GESTAHL: It is our destiny, and ours alone, to take this mystic force and claim what is rightfully ours!", {hideBG=true})
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -382,7 +382,7 @@ map50_touch0=||do
 		objAction(objIndex, 42, false)
 	end}
 	sleep(1/2)
-	dialog("GESTAHL: With our new-found power, nothing can stand in our way!\n[CLEAR]\nHurrah!!!\nLong live Emperor Gestahl!!!", {async=true,hideBG=true})
+	dialog("GESTAHL: With our new-found power, nothing can stand in our way![CLEAR]Hurrah!!!\nLong live Emperor Gestahl!!!", {async=true,hideBG=true})
 	objScript{objIndex=18, cb=|objIndex|do
 		repeat
 			objAction(objIndex, 25, false)
@@ -655,7 +655,7 @@ map50_touch0=||do
 	end}
 	sortObjects()
 	sleep(1/2)
-	dialog"[LOCKE]: I PREFER the term treasure hunting!\n[CLEAR]\nOLD MAN: Ha!\nSemantic nonsense!\n[LOCKE]: There's a HUGE difference!"
+	dialog"[LOCKE]: I PREFER the term treasure hunting![CLEAR]OLD MAN: Ha!\nSemantic nonsense!\n[LOCKE]: There's a HUGE difference!"
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 		sleep(2/15)
@@ -678,7 +678,7 @@ map50_touch0=||do
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 	end}
-	dialog"[LOCKE]: Anyway, were you the one who sent for me?\n[CLEAR]\nOLD MAN: Yeah.\nThere's a girl I'd like you to meet."
+	dialog"[LOCKE]: Anyway, were you the one who sent for me?[CLEAR]OLD MAN: Yeah.\nThere's a girl I'd like you to meet."
 	sleep(1/2)
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -697,7 +697,7 @@ map50_touch0=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1/2)
-	dialog"OLD MAN: Imperial troops are pursuing her even as we speak.\n[CLEAR]\nThis town is no match for the Empire.\n[CLEAR]\nOur independence can only be assured if we join forces with the Returners, an underground resistance movement.\n[CLEAR]\nThat girl wasn't responsible for her actions. We must get her to understand our dilemma!"
+	dialog"OLD MAN: Imperial troops are pursuing her even as we speak.[CLEAR]This town is no match for the Empire.[CLEAR]Our independence can only be assured if we join forces with the Returners, an underground resistance movement.[CLEAR]That girl wasn't responsible for her actions. We must get her to understand our dilemma!"
 	sleep(1/2)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objAction(objIndex, 45, false)
@@ -1058,10 +1058,10 @@ map50_touch0=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1/2)
-	dialog"MOOGLE: Use us to save [TERRA] from the guards!\n[CLEAR]\nNeed more information?\n[PROMPT] Yes\n[PROMPT] No"
+	dialog"MOOGLE: Use us to save [TERRA] from the guards![CLEAR]Need more information?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(
 		||do
-			dialog"You'll fight using 3 different groups. Press the Y Button to switch between them.\n[CLEAR]\nYour job is to defeat the commander of the guards before his men reach [TERRA]. Save her, or else."
+			dialog"You'll fight using 3 different groups. Press the Y Button to switch between them.[CLEAR]Your job is to defeat the commander of the guards before his men reach [TERRA]. Save her, or else."
 			fadeOut()
 			waitForFade()
 			_0ca93d()
