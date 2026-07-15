@@ -327,8 +327,11 @@ gameState.getDirFromFF6 = |ff6dir| 3 & (1 - ff6dir)
 local sortObjects = gameState.sortObjects := ||do
 print('sortObjects')
 	for _,n in ipairs(gameState.client.stage.npcs) do
-		if n.npcFlag then
-			n.hidden = mapFlagGet(768 + n.npcFlag)
+		-- is it 0-based or 1-based?
+		-- is 0 a special value for 'always visible'?
+		if n.npcFlag
+		and n.npcFlag > 0 then
+			n.hidden = mapFlagGet(768 + n.npcFlag-1)
 		end
 	end
 end
@@ -384,27 +387,6 @@ print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(a
 	-- setup voxel flags, bg, etc
 	client:refreshStage(gameState.currentStage)
 
--- [=[
---[[ only here after we have assigned currentStage should we run the start functions...
-how come this is stalling things?
-should it get its own thread?
-I guess it needs to for the narshe npcs to walk around
---]]
-
---[=[
-	local npcsHidden
-	-- seems 'useStartEvent' needs all objs initialized as visible?
-	-- does 'async' influence this?  start-events always initializes with objects visible?
-	-- how come I think 'async' and 'useStartEvent' are two bits to a 4-state variable?
-	if args.useStartEvent
-	or args.entrance
-	then
-		npcsHidden = false
---	elseif args.async then
---		npcsHidden = true
-	end
---]=]
-
 	-- reset visibility based on npc flag
 	sortObjects()
 	-- reset walkspeed
@@ -418,7 +400,7 @@ I guess it needs to for the narshe npcs to walk around
 			e.hidden = true
 			e.solid = false
 		end
-	elseif args.entrance then	-- always show party when walking through doors
+	else --elseif args.entrance then	-- always show party when walking through doors
 		for _,e in ipairs(client.army.ents) do
 			e.hidden = false
 			e.solid = true
@@ -428,24 +410,6 @@ I guess it needs to for the narshe npcs to walk around
 	if args.useStartEvent then
 		local events = require 'ff6.events'
 		events['map'..args.mapIndex..'_start']?()
-	--[=[ if this isn't set then do I clear all entities? maybe?
-	else
-		-- I have a funny feeling that async==false coincides with "don't reset object status"
-		-- ... or maybe with "init all objects to visible"
-		-- but then stage 50, "got her", transition to map 250, no-async, no-event, still needs all npcs to start hidden...
-		-- (there's always a chance that the "fade-in" flag is really a npc hidden flag...)
-		if args.async then
-			--[[ does party have default visible when start-event isn't used?
-			-- event=false async=true from tritoch to arvis, hiding team will hide terra, but she needs to be visible
-			-- is party always set to visible? on map change?
-			-- or just unchanged?
-			for _,ent in ipairs(client.army.ents) do
-				ent.hidden = hidden
-				ent.solid = not hidden
-			end
-			--]]
-		end
-	--]=]
 	end
 end
 

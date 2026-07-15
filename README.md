@@ -360,3 +360,7 @@ map 51  event=FALSE async=TRUE,  moogle battle.                          m
 map 250 event=FALSE async=FALSE. vector top room.                        m
 map 5   event=FALSE async=TRUE.  empty map.                              m
 map 244 event=FALSE async=TRUE.  vector top.                             m
+map 51	event=FALSE	async=TRUE.  back to moogle cave.
+map 30	event=FALSE async=TRUE.  arvis.
+map 51	event=FALSE async=TRUE.	locke with moogle with terra.
+map 5	event=FALSE async=FALSE.
