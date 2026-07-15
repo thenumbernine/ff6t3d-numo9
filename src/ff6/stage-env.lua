@@ -20,6 +20,7 @@ Entity = require 'entity'
 local gameState = require 'ff6.gamestate'
 getWalkSpeedFromFF6 = gameState!.getWalkSpeedFromFF6
 getDirFromFF6 = gameState!.getDirFromFF6
+mapFlagGet = gameState!.mapFlagGet
 
 -- binding layer
 mapTouch = |funcName, triggerEnt, playerEnt|do
@@ -66,7 +67,7 @@ print('entranceSetMap', args.mapIndex)
 		mapIndex = args!.mapIndex,
 		pos = args!.pos,	-- not flipped so setMap() can flip it
 		dir = args!.dir,
-		-- async?
+		entrance = true,
 	}
 end
 

@@ -10,8 +10,7 @@ local animGetFrame = |anim, seqName, frameIndex, angle, animSpeed| do
 	local frameForAngle = seqFrame:forAngle(angle)
 	local frameName = assert.index(frameForAngle, 'frame', "frameForAngle.frame")
 	local hflip = frameForAngle.hflip
-	local frame = anim.frames[frameName]
-		--or error("missing anim.frames["..frameName"]")
+	local frame = anim.frames[frameName] or anim.frame0
 	return frame, hflip
 end
 

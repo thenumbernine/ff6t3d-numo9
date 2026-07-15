@@ -22,19 +22,188 @@ local treasureFlagBytes = gameState.treasureFlagBytes := {}
 -- first 0x60 are map flags, next 0x80 are npc flags
 local mapFlagBytes = gameState.mapFlagBytes := {}
 
--- which of the parties is currently active
-gameState.currentPartyIndex = 1
+-- there's 768 map flags, 1024 npc flags, total 1792 bits = 224 bytes
+local mapFlagIndex = gameState.mapFlagIndex := {
+	-- 1 is used for intro tritoch
+	intro_locke = 3,
+	intro_edgar = 4,
 
--- ... oof ...
--- my armies dont have empty slots
--- but ff6 does ...
--- gotta store that mapping separately as well...
-local partyCharIndexes = gameState.partyCharIndexes := {
-	{255, 255, 255, 255},	-- \
-	{255, 255, 255, 255},	--  > paries 1-3
-	{255, 255, 255, 255},	-- /
-	range(0,15),			-- [4] = unassigned
+	LeteRiver_FirstBattle = 25,
+
+	Narshe_BanonGuard = 31,
+	Narshe_SecretEntrance = 32,
+	Narshe_BanonElder = 33,
+
+	FigaroCastle_SabinWandering = 72,
+	-- 93 affects Narshe
+	MagitekResearchLab_CraneBattle = 107,
+	-- 118 affects Narshe, affects dialog incl Lone Wolf
+	inWoR = 164,
+	WoBFigaroCastleIsEast = 267,
+	NarsheGuards1 = 296,
+	NarsheGuards2 = 297,
+	NarsheGuards3 = 298,
+	-- 301 affects Narshe
+	NarsheGuards4 = 304,
+	somethingAboutSavePoints_307 = 307,
+
+	charSwitchFlags = 416,		-- 16 flags, 416-431 - used in charSwitch() based on which characters are present
+	charSwitch_terra = 416,
+	charSwitch_locke = 417,
+	charSwitch_cyan = 418,
+	charSwitch_shadow = 419,
+	charSwitch_edgar = 420,
+	charSwitch_sabin = 421,
+	charSwitch_celes = 422,
+	charSwitch_strago = 423,
+	charSwitch_relm = 424,
+	charSwitch_setzer = 425,
+	charSwitch_mog = 426,
+	charSwitch_gau = 427,
+	charSwitch_gogo = 428,
+	charSwitch_umaro = 429,
+	charSwitch_char15 = 430,
+	charSwitch_char16 = 431,
+
+	partyDir = 432,				-- 4 flags, 432-435
+	partyDirUp = 432,
+	partyDirRight = 433,
+	partyDirDown = 434,
+	partyDirLeft = 435,
+
+	anyButtonPressed = 436,
+	somethingAboutSavePoints_437 = 437,
+	-- 438 = affects Narshe
+	partyIsOnASavePoint = 447,
+	disableSprintShoes = 449,
+	songOverride = 460,
+
+	rareItem = 464,				-- 28 flags, 464-491
+	rareItem_pendant = 483,
+
+	localControl = 496,			-- 16 flags, 496-511 = local control flags
+
+	-- 559 affects Narshe
+	-- 569 affects Narshe
+	-- 570 affects Narshe
+	-- 571 affects Narshe
+	-- 572 affects Narshe
+	-- 573 affects Narshe
+
+	timer = 683,				-- 4 flags, 683-686
+	timer1 = 683,
+	timer2 = 684,
+	timer3 = 685,
+	timer4 = 686,
+
+	charInitFlags = 736,		-- 16 flags, 736-751
+	charInit_terra = 736,
+	charInit_locke = 737,
+	charInit_cyan = 738,
+	charInit_shadow = 739,
+	charInit_edgar = 740,
+	charInit_sabin = 741,
+	charInit_celes = 742,
+	charInit_strago = 743,
+	charInit_relm = 744,
+	charInit_setzer = 745,
+	charInit_mog = 746,
+	charInit_gau = 747,
+	charInit_gogo = 748,
+	charInit_umaro = 749,
+	charInit_char15 = 750,
+	charInit_char16 = 751,
+
+	charAvailFlags = 752,		-- 14 flags, 752-765
+	charAvail_terra = 752,
+	charAvail_locke = 753,
+	charAvail_cyan = 754,
+	charAvail_shadow = 755,
+	charAvail_edgar = 756,
+	charAvail_sabin = 757,
+	charAvail_celes = 758,
+	charAvail_strago = 759,
+	charAvail_relm = 760,
+	charAvail_setzer = 761,
+	charAvail_mog = 762,
+	charAvail_gau = 763,
+	charAvail_gogo = 764,
+	charAvail_umaro = 765,
+
+	gotoNarsheAfterMagitekMarch = 766,
+	atLeastOneSaveGame = 767,
+
+	-- npc flags 0-1023 are map flags 768-1791
+	-- in the NPC structure they are indexed 0-1023
+	-- while in event script the "npc flags" are still offset by +768
+
+	-- offset 0x90e <-> npc flags byte ofs 0x2e <-> npc flag #368-376 <-> map flags #1136 looks like it is the previous world map used
+
+	-- everything8215 doesn't have 1127 assigned to a 10th soldier,
+	-- but map20_touch9 does clear flags 1118 thru 1127
+	-- hmm
+	ImperialBase_Soldier1 = 1118,
+	ImperialBase_Soldier2 = 1119,
+	ImperialBase_Soldier3 = 1120,
+	ImperialBase_Soldier4 = 1121,
+	ImperialBase_Soldier5 = 1122,
+	ImperialBase_Soldier6 = 1123,
+	ImperialBase_Soldier7 = 1124,
+	ImperialBase_Soldier8 = 1125,
+	ImperialBase_Soldier9 = 1126,
+
+	Narshe_ArvisHouse_ArvisBanon = 1538,
+	Narshe_ArvisHouseInside_LockedBackDoor = 1542,
+	Narshe_ArvisHouseOutside_LockedBackDoor = 1544,
+	Narshe_GuardsAtFrontEntrance = 1578,
+	WoB_Narshe_LoneWolf = 1599,
+	Narshe_Cliffs_LoneWolfMog = 1600,
+	Narshe_Cliffs_BlockedBridge = 1601,
+	Narshe_GuyOutsideTutorialHouse = 1698,
+	Narshe_EldersHouse_ArvisBanonElder = 1614,
+	Narshe_ArvisHouse_LockedFrontDoor = 1672,
 }
+
+-- map flag getter
+-- this is its own function because some flags double as vars, so I'll need to conditionally read/write their values
+local mapFlagSet = gameState.mapFlagSet := |flagIndex, value|do
+	-- 164 is 'inWoR'
+	-- 416-431 are the 'charSwitch' options
+	if flagIndex == mapFlagIndex.partyDirUp then
+		gameState.client.army.leader.dirIndex = 1
+	elseif flagIndex == mapFlagIndex.partyDirRight then
+		gameState.client.army.leader.dirIndex = 0
+	elseif flagIndex == mapFlagIndex.partyDirDown then
+		gameState.client.army.leader.dirIndex = 3
+	elseif flagIndex == mapFlagIndex.partyDirLeft then
+		gameState.client.army.leader.dirIndex = 2
+	else
+		local k = flagIndex>>3
+		local mask = 1<<(flagIndex&7)
+		gameState.mapFlagBytes[k] ??= 0
+		if value then
+			gameState.mapFlagBytes[k] |= mask
+		else
+			gameState.mapFlagBytes[k] &= ~mask
+		end
+	end
+end
+
+local mapFlagGet = gameState.mapFlagGet := |flagIndex|do
+	if flagIndex == mapFlagIndex.partyDirUp then
+		return gameState.client.army.leader.dirIndex == 1
+	elseif flagIndex == mapFlagIndex.partyDirRight then
+		return gameState.client.army.leader.dirIndex == 0
+	elseif flagIndex == mapFlagIndex.partyDirDown then
+		return gameState.client.army.leader.dirIndex == 3
+	elseif flagIndex == mapFlagIndex.partyDirLeft then
+		return gameState.client.army.leader.dirIndex == 2
+	elseif flagIndex == anyButtonPressed then
+		return btnp'a' or btnp'b' or btnp'x' or btnp'y'
+	else
+		return 0 ~= 1 & ((gameState.mapFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
+	end
+end
 
 --[[
 in everything8215's ff6tool, battle-flags are called "local battle switch"
@@ -77,6 +246,21 @@ end
 
 local battleFlagToggle = gameState.battleFlagToggle := |flagIndex|
 	battleFlagSet(flagIndex, not battleFlagGet(flagIndex))
+
+
+-- which of the parties is currently active
+gameState.currentPartyIndex = 1
+
+-- ... oof ...
+-- my armies dont have empty slots
+-- but ff6 does ...
+-- gotta store that mapping separately as well...
+local partyCharIndexes = gameState.partyCharIndexes := {
+	{255, 255, 255, 255},	-- \
+	{255, 255, 255, 255},	--  > paries 1-3
+	{255, 255, 255, 255},	-- /
+	range(0,15),			-- [4] = unassigned
+}
 
 -- in the game i wrote, there was no master ent list per client, just clients -> armies -> ents
 -- so I'll store the master list here separately
@@ -154,6 +338,7 @@ gameState.objScriptThreads = table()	-- keys = 0-63 to correspond with object in
 
 gameState.setMap = |args|do
 print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(args.useStartEvent)..' async='..tostring(args.async))
+	local client = gameState.client
 -- [[ if we're changing maps then kill all our obj scripts ... ? or not?
 -- hmm but will setMap be called mid-obj-thread?
 	local threads = require 'util'.threads
@@ -179,18 +364,18 @@ print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(a
 	gameState.view.army:moveToStage(gameState.currentStage, destPos)	-- necessary or nah?
 	gameState.view:setStandPos(destPos:unpack())
 
-	gameState.client.stage = gameState.currentStage	-- client always use this stage, regardless of his army/ents
+	client.stage = gameState.currentStage	-- client always use this stage, regardless of his army/ents
 
-	gameState.client.view.destCenter:set(destPos)
+	client.view.destCenter:set(destPos)
 	-- move all? current? any?
 	-- hmm but don't set the entities positions? I guess? or do?
 	local charPoss = characters:mapi(|ch| ch.standPos:clone())
 	for i=1,3 do
 		-- only move client armies to currentStage upon setMap
-		gameState.client.armies[i]:moveToStage(gameState.currentStage, destPos)
+		client.armies[i]:moveToStage(gameState.currentStage, destPos)
 	end
 	-- move view army to stage too?
-	gameState.client.armies[5]:moveToStage(gameState.currentStage, destPos)
+	client.armies[5]:moveToStage(gameState.currentStage, destPos)
 	for i=1,16 do
 		-- preserve characater positions?
 		--characters[i]:setStandPos(charPoss[i]:unpack())
@@ -198,7 +383,7 @@ print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(a
 		characters[i]:setStandPos(destPos:unpack())
 	end
 	-- setup voxel flags, bg, etc
-	gameState.client:refreshStage(gameState.currentStage)
+	client:refreshStage(gameState.currentStage)
 
 -- [=[
 --[[ only here after we have assigned currentStage should we run the start functions...
@@ -206,42 +391,69 @@ how come this is stalling things?
 should it get its own thread?
 I guess it needs to for the narshe npcs to walk around
 --]]
-	if args.useStartEvent then
+
+--[=[
+	local npcsHidden
+	-- seems 'useStartEvent' needs all objs initialized as visible?
+	-- does 'async' influence this?  start-events always initializes with objects visible?
+	-- how come I think 'async' and 'useStartEvent' are two bits to a 4-state variable?
+	if args.useStartEvent
+	or args.entrance
+	then
+		npcsHidden = false
+--	elseif args.async then
+--		npcsHidden = true
+	end
+
+	if npcsHidden ~= nil then
 		for i,n in ipairs(gameState.currentStage.npcs) do
-			n.hidden = false
+			n.hidden = npcsHidden
 			n.solid = true
 			n.walkSpeed = getWalkSpeedFromFF6(2)
 		end
 		-- store in npcState as well?
 		for _,n in ipairs(npcState) do
-			n.hidden = false
+			n.hidden = npcsHidden
 			n.solid = true
 			n.walkSpeed = getWalkSpeedFromFF6(2)
 		end
+	end
+--]=]
+
+	if args.async then	-- always hide party for 'async' 6B
+		for _,e in ipairs(client.army.ents) do
+			e.hidden = true
+			e.solid = false
+		end
+	elseif args.entrance then	-- always show party when walking through doors
+		for _,e in ipairs(client.army.ents) do
+			e.hidden = false
+			e.solid = true
+		end
+	end
+
+	if args.useStartEvent then
 		local events = require 'ff6.events'
 		events['map'..args.mapIndex..'_start']?()
-	-- if this isn't set then do I clear all entities? maybe?
+	--[=[ if this isn't set then do I clear all entities? maybe?
 	else
 		-- I have a funny feeling that async==false coincides with "don't reset object status"
 		-- ... or maybe with "init all objects to visible"
-		local hidden = args?.async
-		for i,n in ipairs(gameState.currentStage.npcs) do
-			n.hidden = hidden
-			n.solid = not hidden
-			n.walkSpeed = getWalkSpeedFromFF6(2)
+		-- but then stage 50, "got her", transition to map 250, no-async, no-event, still needs all npcs to start hidden...
+		-- (there's always a chance that the "fade-in" flag is really a npc hidden flag...)
+		if args.async then
+			--[[ does party have default visible when start-event isn't used?
+			-- event=false async=true from tritoch to arvis, hiding team will hide terra, but she needs to be visible
+			-- is party always set to visible? on map change?
+			-- or just unchanged?
+			for _,ent in ipairs(client.army.ents) do
+				ent.hidden = hidden
+				ent.solid = not hidden
+			end
+			--]]
 		end
-		for _,n in ipairs(npcState) do
-			n.hidden = hidden
-			n.solid = not hidden
-			n.walkSpeed = getWalkSpeedFromFF6(2)
-		end
-		-- does party have default visible when start-event isn't used?
-		for _,ent in ipairs(client?.army?.ents or {}) do
-			ent.hidden = false
-			ent.solid = true
-		end
+	--]=]
 	end
---]=]
 end
 
 return gameState

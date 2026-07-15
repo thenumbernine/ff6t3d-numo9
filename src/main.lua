@@ -58,13 +58,6 @@ math.randomseed(tstamp())
 mode(255)	-- native-resolution mode
 --local screenSize = vec2(480, 270)
 
--- only used in main
-local game = {
-	time = 0,
-	done = false,
-	paused = false,
-}
-
 -- global for console's sake.  only used in main.
 clients = {}	-- key = connID
 
@@ -350,23 +343,20 @@ local stages = require 'stages'.stages
 
 -- FC API:
 update=||do
-	game.time += 1
-	if not game.paused then
-		for _,stage in pairs(stages) do
-			local ents = stage.ents
-			for _,ent in ipairs(ents) do
-				ent:update()
+	for _,stage in pairs(stages) do
+		local ents = stage.ents
+		for _,ent in ipairs(ents) do
+			ent:update()
+		end
+		for i=#ents,1,-1 do
+			if ents[i].removeMe then
+				ents:remove(i)
 			end
-			for i=#ents,1,-1 do
-				if ents[i].removeMe then
-					ents:remove(i)
-				end
-			end
-
-			stage.particles:update()
 		end
 
-		if scene and scene.update then scene:update() end
-		threads:update()
+		stage.particles:update()
 	end
+
+	if scene and scene.update then scene:update() end
+	threads:update()
 end

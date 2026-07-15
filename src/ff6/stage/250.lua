@@ -21,6 +21,7 @@ return {
 			anim = anims[1+14],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 815),
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(2),
 			onAct = |...| npcAct("map250_npc0", ...)
@@ -32,6 +33,7 @@ return {
 			anim = anims[1+14],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 815),
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(2),
 			onAct = |...| npcAct("map250_npc1", ...)
@@ -43,6 +45,7 @@ return {
 			anim = anims[1+14],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 815),
 			dirIndex = getDirFromFF6(1),
 			walkSpeed = getWalkSpeedFromFF6(2),
 			onAct = |...| npcAct("map250_npc2", ...)
@@ -54,6 +57,7 @@ return {
 			anim = anims[1+14],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 815),
 			dirIndex = getDirFromFF6(3),
 			walkSpeed = getWalkSpeedFromFF6(2),
 			onAct = |...| npcAct("map250_npc3", ...)
@@ -65,6 +69,7 @@ return {
 			anim = anims[1+62],
 			palette = paletteBlobIndexForName!['Characters #1'] + (2 >> 4),
 			paletteOffset = (2 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 813),
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(2),
 			onAct = |...| npcAct("map250_npc4", ...)
@@ -76,6 +81,7 @@ return {
 			anim = anims[1+22],
 			palette = paletteBlobIndexForName!['Characters #1'] + (3 >> 4),
 			paletteOffset = (3 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 814),
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(2),
 			onAct = |...| npcAct("map250_npc5", ...)
@@ -87,6 +93,7 @@ return {
 			anim = anims[1+47],
 			palette = paletteBlobIndexForName!['Characters #1'] + (3 >> 4),
 			paletteOffset = (3 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 812),
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(2),
 			onAct = |...| npcAct("map250_npc6", ...)
@@ -98,6 +105,7 @@ return {
 			anim = anims[1+62],
 			palette = paletteBlobIndexForName!['Characters #1'] + (2 >> 4),
 			paletteOffset = (2 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 815),
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(2),
 			onAct = |...| npcAct("map250_npc7", ...)
@@ -109,6 +117,7 @@ return {
 			anim = anims[1+62],
 			palette = paletteBlobIndexForName!['Characters #1'] + (2 >> 4),
 			paletteOffset = (2 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 815),
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(2),
 			onAct = |...| npcAct("map250_npc8", ...)
@@ -120,6 +129,7 @@ return {
 			anim = anims[1+14],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 815),
 			dirIndex = getDirFromFF6(3),
 			wanderIdle = true,
 			walkSpeed = getWalkSpeedFromFF6(1),
@@ -132,6 +142,7 @@ return {
 			anim = anims[1+21],
 			palette = paletteBlobIndexForName!['Characters #1'] + (3 >> 4),
 			paletteOffset = (3 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 815),
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(2),
 			onAct = |...| npcAct("map250_npc10", ...)
@@ -143,6 +154,7 @@ return {
 			anim = anims[1+14],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 816),
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(1),
 			onAct = |...| npcAct("map250_npc11", ...)
@@ -154,6 +166,7 @@ return {
 			anim = anims[1+14],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 816),
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(1),
 			onAct = |...| npcAct("map250_npc12", ...)
@@ -165,6 +178,7 @@ return {
 			anim = anims[1+0],
 			palette = paletteBlobIndexForName!['Characters #1'] + (2 >> 4),
 			paletteOffset = (2 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 812),
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(1),
 			onAct = |...| npcAct("map250_npc13", ...)
@@ -176,6 +190,7 @@ return {
 			anim = anims[1+14],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 820),
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(2),
 			onAct = |...| npcAct("map250_npc14", ...)
@@ -187,6 +202,7 @@ return {
 			anim = anims[1+14],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 820),
 			dirIndex = getDirFromFF6(2),
 			wanderIdle = true,
 			walkSpeed = getWalkSpeedFromFF6(1),
@@ -199,6 +215,7 @@ return {
 			anim = anims[1+14],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 820),
 			dirIndex = getDirFromFF6(2),
 			wanderIdle = true,
 			walkSpeed = getWalkSpeedFromFF6(1),
@@ -211,6 +228,7 @@ return {
 			anim = anims[1+62],
 			palette = paletteBlobIndexForName!['Characters #1'] + (2 >> 4),
 			paletteOffset = (2 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 820),
 			dirIndex = getDirFromFF6(2),
 			wanderIdle = true,
 			walkSpeed = getWalkSpeedFromFF6(1),
@@ -223,6 +241,7 @@ return {
 			anim = anims[1+14],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 820),
 			dirIndex = getDirFromFF6(2),
 			wanderIdle = true,
 			walkSpeed = getWalkSpeedFromFF6(1),
@@ -235,6 +254,7 @@ return {
 			anim = anims[1+4],
 			palette = paletteBlobIndexForName!['Characters #1'] + (0 >> 4),
 			paletteOffset = (0 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 822),
 			dirIndex = getDirFromFF6(1),
 			wanderIdle = true,
 			walkSpeed = getWalkSpeedFromFF6(1),
@@ -247,6 +267,7 @@ return {
 			anim = anims[1+2],
 			palette = paletteBlobIndexForName!['Characters #1'] + (4 >> 4),
 			paletteOffset = (4 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 822),
 			dirIndex = getDirFromFF6(3),
 			wanderIdle = true,
 			walkSpeed = getWalkSpeedFromFF6(1),

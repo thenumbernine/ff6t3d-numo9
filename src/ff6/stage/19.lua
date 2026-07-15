@@ -20,6 +20,7 @@ return {
 			anim = anims[1+52],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 772),
 			dirIndex = getDirFromFF6(0),
 			walkSpeed = getWalkSpeedFromFF6(3),
 			onAct = |...| npcAct("map19_npc0", ...)
@@ -31,6 +32,7 @@ return {
 			anim = anims[1+52],
 			palette = paletteBlobIndexForName!['Characters #1'] + (1 >> 4),
 			paletteOffset = (1 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 772),
 			dirIndex = getDirFromFF6(0),
 			walkSpeed = getWalkSpeedFromFF6(3),
 			onAct = |...| npcAct("map19_npc1", ...)
@@ -42,6 +44,7 @@ return {
 			anim = anims[1+25],
 			palette = paletteBlobIndexForName!['Characters #1'] + (4 >> 4),
 			paletteOffset = (4 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 772),
 			dirIndex = getDirFromFF6(0),
 			walkSpeed = getWalkSpeedFromFF6(3),
 			onAct = |...| npcAct("map19_npc2", ...)
@@ -53,6 +56,7 @@ return {
 			anim = anims[1+25],
 			palette = paletteBlobIndexForName!['Characters #1'] + (4 >> 4),
 			paletteOffset = (4 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 772),
 			dirIndex = getDirFromFF6(0),
 			walkSpeed = getWalkSpeedFromFF6(3),
 			onAct = |...| npcAct("map19_npc3", ...)
@@ -64,6 +68,7 @@ return {
 			anim = anims[1+23],
 			palette = paletteBlobIndexForName!['Characters #1'] + (0 >> 4),
 			paletteOffset = (0 & 0xf) << 4,
+			hidden = not mapFlagGet(768 + 772),
 			dirIndex = getDirFromFF6(0),
 			walkSpeed = getWalkSpeedFromFF6(3),
 			onAct = |...| npcAct("map19_npc4", ...)

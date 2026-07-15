@@ -265,6 +265,9 @@ these are all outside vs inside flags:
 		f:write("\t\t\tpalette = paletteBlobIndexForName!['Characters #1'] + ("..n.palette.." >> 4),\n")
 		f:write('\t\t\tpaletteOffset = ('..n.palette..' & 0xf) << 4,\n')
 
+		-- NPC visibility flag index:
+		f:write('\t\t\thidden = not mapFlagGet(768 + '..n.flag..'),\n')
+
 		f:write('\t\t\tdirIndex = getDirFromFF6('..n.direction_or_type..'),\n')
 
 		if n.movement == 0 then	-- none

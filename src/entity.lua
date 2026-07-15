@@ -136,7 +136,7 @@ Entity.setStandPos = |:,ix,iy,iz|do
 	local y = iy + .5
 	local z = self.stage:getSurfaceZ(x,y,iz)
 	if not z then
-		trace("*** "..tostring(self.name).." tile has no z even though it is canStand ***", x,y,z)
+--print("*** "..tostring(self.name).." tile has no z even though it is canStand ***", x,y,z)
 		return
 	end
 

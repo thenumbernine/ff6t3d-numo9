@@ -52,6 +52,10 @@ battleFlagToggle = gameState!.battleFlagToggle
 setMap = gameState!.setMap
 getWalkSpeedFromFF6 = gameState!.getWalkSpeedFromFF6
 getDirFromFF6 = gameState!.getDirFromFF6
+mapFlagIndex = gameState!.mapFlagIndex
+mapFlagGet = gameState!.mapFlagGet
+mapFlagSet = gameState!.mapFlagSet
+
 
 scriptStopUserControl = ||do
 	local gameState = require 'ff6.gamestate'
@@ -85,189 +89,6 @@ scriptStartUserControl = ||do
 	end
 	-- set the current army to the client's armies so that the touch-triggers register (TODO such a mess...)
 	client!.armies[gameState.currentPartyIndex].client = client
-end
-
--- there's 768 map flags, 1024 npc flags, total 1792 bits = 224 bytes
-mapFlagIndex = {
-	-- 1 is used for intro tritoch
-	intro_locke = 3,
-	intro_edgar = 4,
-
-	LeteRiver_FirstBattle = 25,
-
-	Narshe_BanonGuard = 31,
-	Narshe_SecretEntrance = 32,
-	Narshe_BanonElder = 33,
-
-	FigaroCastle_SabinWandering = 72,
-	-- 93 affects Narshe
-	MagitekResearchLab_CraneBattle = 107,
-	-- 118 affects Narshe, affects dialog incl Lone Wolf
-	inWoR = 164,
-	WoBFigaroCastleIsEast = 267,
-	NarsheGuards1 = 296,
-	NarsheGuards2 = 297,
-	NarsheGuards3 = 298,
-	-- 301 affects Narshe
-	NarsheGuards4 = 304,
-	somethingAboutSavePoints_307 = 307,
-
-	charSwitchFlags = 416,		-- 16 flags, 416-431 - used in charSwitch() based on which characters are present
-	charSwitch_terra = 416,
-	charSwitch_locke = 417,
-	charSwitch_cyan = 418,
-	charSwitch_shadow = 419,
-	charSwitch_edgar = 420,
-	charSwitch_sabin = 421,
-	charSwitch_celes = 422,
-	charSwitch_strago = 423,
-	charSwitch_relm = 424,
-	charSwitch_setzer = 425,
-	charSwitch_mog = 426,
-	charSwitch_gau = 427,
-	charSwitch_gogo = 428,
-	charSwitch_umaro = 429,
-	charSwitch_char15 = 430,
-	charSwitch_char16 = 431,
-
-	partyDir = 432,				-- 4 flags, 432-435
-	partyDirUp = 432,
-	partyDirRight = 433,
-	partyDirDown = 434,
-	partyDirLeft = 435,
-
-	anyButtonPressed = 436,
-	somethingAboutSavePoints_437 = 437,
-	-- 438 = affects Narshe
-	partyIsOnASavePoint = 447,
-	disableSprintShoes = 449,
-	songOverride = 460,
-
-	rareItem = 464,				-- 28 flags, 464-491
-	rareItem_pendant = 483,
-
-	localControl = 496,			-- 16 flags, 496-511 = local control flags
-
-	-- 559 affects Narshe
-	-- 569 affects Narshe
-	-- 570 affects Narshe
-	-- 571 affects Narshe
-	-- 572 affects Narshe
-	-- 573 affects Narshe
-
-	timer = 683,				-- 4 flags, 683-686
-	timer1 = 683,
-	timer2 = 684,
-	timer3 = 685,
-	timer4 = 686,
-
-	charInitFlags = 736,		-- 16 flags, 736-751
-	charInit_terra = 736,
-	charInit_locke = 737,
-	charInit_cyan = 738,
-	charInit_shadow = 739,
-	charInit_edgar = 740,
-	charInit_sabin = 741,
-	charInit_celes = 742,
-	charInit_strago = 743,
-	charInit_relm = 744,
-	charInit_setzer = 745,
-	charInit_mog = 746,
-	charInit_gau = 747,
-	charInit_gogo = 748,
-	charInit_umaro = 749,
-	charInit_char15 = 750,
-	charInit_char16 = 751,
-
-	charAvailFlags = 752,		-- 14 flags, 752-765
-	charAvail_terra = 752,
-	charAvail_locke = 753,
-	charAvail_cyan = 754,
-	charAvail_shadow = 755,
-	charAvail_edgar = 756,
-	charAvail_sabin = 757,
-	charAvail_celes = 758,
-	charAvail_strago = 759,
-	charAvail_relm = 760,
-	charAvail_setzer = 761,
-	charAvail_mog = 762,
-	charAvail_gau = 763,
-	charAvail_gogo = 764,
-	charAvail_umaro = 765,
-
-	gotoNarsheAfterMagitekMarch = 766,
-	atLeastOneSaveGame = 767,
-
-	-- npc flags 0-1023 are map flags 768-1791
-	-- I wonder if there's a need to label them separately.
-	-- in event script the "npc flags" are still offset by 768, so why not just call them all "flags" ?
-
-	-- offset 0x90e <-> npc flags byte ofs 0x2e <-> npc flag #368-376 <-> map flags #1136 looks like it is the previous world map used
-
-	-- everything8215 doesn't have 1127 assigned to a 10th soldier,
-	-- but map20_touch9 does clear flags 1118 thru 1127
-	-- hmm
-	ImperialBase_Soldier1 = 1118,
-	ImperialBase_Soldier2 = 1119,
-	ImperialBase_Soldier3 = 1120,
-	ImperialBase_Soldier4 = 1121,
-	ImperialBase_Soldier5 = 1122,
-	ImperialBase_Soldier6 = 1123,
-	ImperialBase_Soldier7 = 1124,
-	ImperialBase_Soldier8 = 1125,
-	ImperialBase_Soldier9 = 1126,
-
-	Narshe_ArvisHouse_ArvisBanon = 1538,
-	Narshe_ArvisHouseInside_LockedBackDoor = 1542,
-	Narshe_ArvisHouseOutside_LockedBackDoor = 1544,
-	Narshe_GuardsAtFrontEntrance = 1578,
-	WoB_Narshe_LoneWolf = 1599,
-	Narshe_Cliffs_LoneWolfMog = 1600,
-	Narshe_Cliffs_BlockedBridge = 1601,
-	Narshe_GuyOutsideTutorialHouse = 1698,
-	Narshe_EldersHouse_ArvisBanonElder = 1614,
-	Narshe_ArvisHouse_LockedFrontDoor = 1672,
-}
-
--- map flag getter
--- this is its own function because some flags double as vars, so I'll need to conditionally read/write their values
-mapFlagSet = |flagIndex, value|do
-	-- 164 is 'inWoR'
-	-- 416-431 are the 'charSwitch' options
-	if flagIndex == mapFlagIndex.partyDirUp then
-		gameState.client.army.leader.dirIndex = 1
-	elseif flagIndex == mapFlagIndex.partyDirRight then
-		gameState.client.army.leader.dirIndex = 0
-	elseif flagIndex == mapFlagIndex.partyDirDown then
-		gameState.client.army.leader.dirIndex = 3
-	elseif flagIndex == mapFlagIndex.partyDirLeft then
-		gameState.client.army.leader.dirIndex = 2
-	else
-		local k = flagIndex>>3
-		local mask = 1<<(flagIndex&7)
-		gameState.mapFlagBytes[k] ??= 0
-		if value then
-			gameState.mapFlagBytes[k] |= mask
-		else
-			gameState.mapFlagBytes[k] &= ~mask
-		end
-	end
-end
-
-mapFlagGet = |flagIndex|do
-	if flagIndex == mapFlagIndex.partyDirUp then
-		return gameState.client.army.leader.dirIndex == 1
-	elseif flagIndex == mapFlagIndex.partyDirRight then
-		return gameState.client.army.leader.dirIndex == 0
-	elseif flagIndex == mapFlagIndex.partyDirDown then
-		return gameState.client.army.leader.dirIndex == 3
-	elseif flagIndex == mapFlagIndex.partyDirLeft then
-		return gameState.client.army.leader.dirIndex == 2
-	elseif flagIndex == anyButtonPressed then
-		return btnp'a' or btnp'b' or btnp'x' or btnp'y'
-	else
-		return 0 ~= 1 & ((gameState.mapFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
-	end
 end
 
 -- call a callback associated with a character-index
@@ -911,10 +732,13 @@ objWaitFor = |objIndex| do
 	gameState.objScriptThreads[objIndex] = nil
 end
 
-sortObjects = ||do end
+sortObjects = ||do
+	print('sortObjects')
+end
 
 -- in fact this function can be called from event-cmds and object-cmds, so TODO obj->objIndex
 objSetVehicle = |objIndex, vehicleIndex, showRider| do
+print('objSetVehicle', objIndex, vehicleIndex, showRider)
 	local obj = getObj(objIndex)
 	if not obj then return end
 	-- should this set magitek or should status flag 8 set magitek?
@@ -1105,6 +929,7 @@ local promptIndex
 dialog text includes some special characters encoded as unicode, and includes some control-commands stored in []'s usu uppercase 
 --]]
 dialog = |text, args| do
+print('dialog', text)
 	-- only one dialog at a time, right?
 	while lastWin do
 		yield()
@@ -1255,6 +1080,9 @@ assert.index(win.lines, currentLine)
 					(assert(tonumber(last[3]), "failed to parse number from "..text:sub(last[1], last[2])))
 				)
 			elseif match'%[PROMPT%]' then
+				-- hmm, often it is \n[PROMPT], otherwise the original game will have multiple prompts on the same line ...
+				-- but since I've got this fixed prompt-per-line system ... hmm maybe I should just trim off the final \n...
+
 				-- restore original ok/cancel for prompt-choosing
 				-- what will this do with pause's ?
 				win.ok = Window.ok
