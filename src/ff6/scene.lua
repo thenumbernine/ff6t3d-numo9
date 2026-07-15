@@ -93,17 +93,6 @@ scene.startClient = |:, client, loaded|do
 			gameState.characters[1+i].hidden = true
 		end
 
-		--[[
-		same with NPCs?
-		in fact when we switch maps should we copy across NPC flags?
-		and should I be tracking NPC state for slots beyond the map NPC limit?
-		i.e. there's room for 32 NPCs, but a map has just 8, if the map sets flags on the 9th then I'll need to save them for when the next map starts?
-		--]]
-		for _,ns in ipairs(gameState.npcState) do
-			ns.hidden = true
-			ns.solid = false
-		end
-
 		eventEnv.runEvent'GameStart'
 	else	-- if loaded
 		for i=#client.armies,6,-1 do

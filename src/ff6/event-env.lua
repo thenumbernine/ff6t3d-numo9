@@ -50,6 +50,7 @@ battleFlagSet = gameState!.battleFlagSet
 battleFlagGet = gameState!.battleFlagGet
 battleFlagToggle = gameState!.battleFlagToggle
 setMap = gameState!.setMap
+sortObjects = gameState!.sortObjects
 getWalkSpeedFromFF6 = gameState!.getWalkSpeedFromFF6
 getDirFromFF6 = gameState!.getDirFromFF6
 mapFlagIndex = gameState!.mapFlagIndex
@@ -559,10 +560,6 @@ print('objSetVisible', objIndex, visible)
 	if obj then
 		obj.hidden = hidden
 	end
-	-- save npc state inter-maps as well
-	if objIndex >= 16 and objIndex < 48 then
-		gameState.npcState[objIndex-16+1].hidden = hidden
-	end
 end
 
 objSetSolid = |objIndex, solid|do
@@ -572,10 +569,6 @@ objSetSolid = |objIndex, solid|do
 	local obj = getObj(objIndex)
 	if obj then
 		obj.solid = solid
-	end
-	-- save npc state inter-maps as well
-	if objIndex >= 16 and objIndex < 48 then
-		gameState.npcState[objIndex-16+1].solid = solid
 	end
 end
 
@@ -730,10 +723,6 @@ end
 objWaitFor = |objIndex| do
 	join(gameState.objScriptThreads[objIndex])
 	gameState.objScriptThreads[objIndex] = nil
-end
-
-sortObjects = ||do
-	print('sortObjects')
 end
 
 -- in fact this function can be called from event-cmds and object-cmds, so TODO obj->objIndex

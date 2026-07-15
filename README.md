@@ -339,27 +339,24 @@ pruning old data:
 - soldier waved1 is missing
 
 
-- changing stages:
+- changing stages.
 - input: event? async? entrance?
 - output: hide/show/no-change to npcs, to party
 - desired:
-map 23  event=FALSE async=TRUE. narshe tritoch hilltop.  npcs hidden (otherwise there'd be a lot of soldiers), ✅  works.
-map 20  event=TRUE  async=TRUE. narshe. npcs visible, ✅  works
-map 244 event=FALSE async=TRUE. zigguart top. npcs hidden, ✅  works
-map 18  event=FALSE async=FALSE. narshe distant hill. but there's no npcs to hide/show anyways so ✅  works
-map 19  event=FALSE async=TRUE. narshe intro. i think all the npcs start off-screen anyways so works
-map 39  entrance=TRUE, north narshe intro, same, works
-map 41  entrance=TRUE. whelk cave intro. needs no npcs visible.
-map 42  entrance=TRUE. tritoch cave intro. tritoch npc needs to be visible!
-map 30  event=FALSE async=TRUE. arvis' house. npcs hidden == good and works
-map 19  event=FALSE async=TRUE. narshe outside. npcs start hidden and then manually show ... works
-- it even starts with an terra.hidden=true ...
-map 30, event=FALSE async=FALSE.
-	BAD
-	terra is hidden! but needs to be visible!
-map 20  entrance=TRUE. out the back door to narshe outdoors.  objs are manually made visible anyways. works.
-map 50  entrance=TRUE, npcs need to start *HIDDEN* here......... then they are manually revealed...
-map 51  event=FALSE async=TRUE,  moogle battle, terra falls, works
-map 250 event=FALSE async=FALSE. vector top room.  npcs need to start *HIDDEN* here.
-map 5   event=FALSE async=TRUE.  empty map, i think there's mog npc but it needs to be hidden.
-map 244 event=FALSE async=TRUE.  vector top.  npcs need to start visible.
+map 23  event=FALSE async=TRUE. narshe tritoch hilltop.					 m
+map 20  event=TRUE  async=TRUE. narshe.                                  m
+map 244 event=FALSE async=TRUE. zigguart top.                            m
+map 18  event=FALSE async=FALSE. narshe distant hill.                    m
+map 19  event=FALSE async=TRUE. narshe intro.                            m
+map 39  entrance=TRUE, north narshe intro.                               m
+map 41  entrance=TRUE. whelk cave intro.                                 m
+map 42  entrance=TRUE. tritoch cave intro.                               m
+map 30  event=FALSE async=TRUE. arvis' house.                            m
+map 19  event=FALSE async=TRUE. narshe outside.                          m
+map 30, event=FALSE async=FALSE. arvis' house again                      m
+map 20  entrance=TRUE. out the back door to narshe outdoors.             m
+map 50  entrance=TRUE, narshe west caves.                                m
+map 51  event=FALSE async=TRUE,  moogle battle.                          m
+map 250 event=FALSE async=FALSE. vector top room.                        m
+map 5   event=FALSE async=TRUE.  empty map.                              m
+map 244 event=FALSE async=TRUE.  vector top.                             m

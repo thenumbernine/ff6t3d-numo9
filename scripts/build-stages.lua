@@ -266,7 +266,12 @@ these are all outside vs inside flags:
 		f:write('\t\t\tpaletteOffset = ('..n.palette..' & 0xf) << 4,\n')
 
 		-- NPC visibility flag index:
-		f:write('\t\t\thidden = not mapFlagGet(768 + '..n.flag..'),\n')
+		--f:write('\t\t\thidden = not mapFlagGet(768 + '..n.flag..'),\n')
+		--f:write('\t\t\tnpcFlag = '..n.flag..',\n')
+		-- wait 0 is invalid and 1 is the first?
+		if n.flag ~= 0 then
+			f:write('\t\t\tnpcFlag = '..(n.flag-1)..',\n')
+		end
 
 		f:write('\t\t\tdirIndex = getDirFromFF6('..n.direction_or_type..'),\n')
 

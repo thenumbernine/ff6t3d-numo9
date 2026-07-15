@@ -268,10 +268,6 @@ local partyCharIndexes = gameState.partyCharIndexes := {
 -- holds 1-16 BattleEnt objects for your team characters
 local characters = gameState.characters := table()
 
--- tracking NPC state separate of NPCs between-maps, because I'm betting FF6 doesn't clear NPC state on map change...
--- maybe setMap just resets it?
-local npcState = gameState.npcState := range(32):mapi(|| {})
-
 
 -- same with gameState.view? make a temp obj?  cuz i'm lazy? hmm
 -- same with gameState.dummyStage
@@ -319,11 +315,6 @@ local formationBattle = gameState.formationBattle := |formationIndex|do
 		ch.solid = pop.solid
 		ch:setStandPos(pop.standPos:unpack())
 	end
-	-- restore
-	for i,n in ipairs(gameState.currentStage.npcs) do
-		n.hidden = npcState[i].hidden
-		n.solid = npcState[i].solid
-	end
 end
 
 -- where 2 = normal and 3 = sprint shoes and 5 = obj-script-only
@@ -333,6 +324,14 @@ local getWalkSpeedFromFF6 = gameState.getWalkSpeedFromFF6 := |walkSpeed| 15 / 16
 -- my dirs: 0=right, 1=up, 2=left, 3=down
 gameState.getDirFromFF6 = |ff6dir| 3 & (1 - ff6dir)
 
+local sortObjects = gameState.sortObjects := ||do
+print('sortObjects')
+	for _,n in ipairs(gameState.client.stage.npcs) do
+		if n.npcFlag then
+			n.hidden = mapFlagGet(768 + n.npcFlag)
+		end
+	end
+end
 
 gameState.objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
 
@@ -404,21 +403,15 @@ I guess it needs to for the narshe npcs to walk around
 --	elseif args.async then
 --		npcsHidden = true
 	end
-
-	if npcsHidden ~= nil then
-		for i,n in ipairs(gameState.currentStage.npcs) do
-			n.hidden = npcsHidden
-			n.solid = true
-			n.walkSpeed = getWalkSpeedFromFF6(2)
-		end
-		-- store in npcState as well?
-		for _,n in ipairs(npcState) do
-			n.hidden = npcsHidden
-			n.solid = true
-			n.walkSpeed = getWalkSpeedFromFF6(2)
-		end
-	end
 --]=]
+
+	-- reset visibility based on npc flag
+	sortObjects()
+	-- reset walkspeed
+	for i,n in ipairs(gameState.currentStage.npcs) do
+		-- TODO this should reset to the npc's walk speed ... I guess that'll be done on load / npc entity creation...
+		n.walkSpeed = getWalkSpeedFromFF6(2)
+	end
 
 	if args.async then	-- always hide party for 'async' 6B
 		for _,e in ipairs(client.army.ents) do

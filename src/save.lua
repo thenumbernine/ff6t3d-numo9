@@ -965,7 +965,7 @@ trace'!!! how did you get so many units in your team? !!!'
 		local stage = self.stage
 		pushword(stage and stage!.index or 0, 'stage')
 
-		-- TODO character and npcState as well? [16+32] .solid and .hidden's <-> 8 bytes
+		-- TODO character as well? [16+32] .solid and .hidden's <-> 8 bytes
 		-- TODO eventually, parent-map too
 		-- TODO viewPos
 		reportstructend'gameState'
