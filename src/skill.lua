@@ -201,6 +201,9 @@ returns {horz, vert} - the area of the spell
 Skill.getAreaInfo = |:, args| self.area or {0,0}
 
 --[[
+who uses this?
+I think this overlaps with Battle:calcTargetingTiles....
+
 args:
 	battle = battle
 	ent = ent

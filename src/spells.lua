@@ -18,6 +18,55 @@ local battleAnimSets = require 'battleanimsets'
 
 local Spell = class()
 
+-- returns {horz, vert} the range of the spell
+Spell.getTargetRange = |:, args|
+	table.union({}, self.range or {0,0})
+
+Spell.getTargetTiles = |:,args|do
+print('Spell.getTargetTiles', self.name)
+	local ent = args!.ent
+	local battle = args!.battle
+
+	local range = self:getTargetRange(args)
+	local tiles = battle:calcTargetingTiles{
+		start = ent.standPos,
+		horz = range[1],
+		vert = range[2],
+	}
+
+	return tiles
+end
+
+--[[
+args:
+	battle
+	ent
+
+same as spell right now
+--]]
+Spell.getEntTargetingInfo = |:,args|do
+	local rangeTiles = self:getTargetTiles(args)
+	local areaGenerator = self:getAreaGenerator(args)
+	return rangeTiles, areaGenerator, vec3(1,0,0)
+end
+
+--[[
+args:
+	battle
+	ent
+--]]
+Spell.getAreaGenerator = |:,args|do
+	local ent = args!.ent
+	local battle = args!.battle
+	return |targetPos|do
+		return battle:calcTargetingTiles{
+			start = targetPos,
+			horz = self.area[1],
+			vert = self.area[2],
+		}
+	end
+end
+
 --[[
 This is for when the spell casts.
 This will do playback, sequentually, on each entity on each tile in its area.

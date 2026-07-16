@@ -44,24 +44,10 @@ local createSpellSkill = |actionName, jobName, spellIndexes| {
 		):mapi(createSubSkillForSpell)
 		:setmetatable(nil),
 	canUseSubSkill = |:, subskill, ent| ent:canUseSpell(subskill.spell),
-	getEntTargetingInfo = |:, args| do
-		local spell = args.subskill.spell
-		-- check for spell override
-		if spell.getEntTargetingInfo then
-			return spell:getEntTargetingInfo(args)
-		end
-		-- super
-		return Skill.getEntTargetingInfo(self, args)
-	end,
-	getAreaGenerator = |:, args| do
-		local spell = args.subskill.spell
-		-- check for spell override
-		if spell.getAreaGenerator then
-			return spell:getAreaGenerator(args)
-		end
-		-- super
-		return Skill.getAreaGenerator(self, args)
-	end,
+	getEntTargetingInfo = |:, args|
+		args.subskill.spell:getEntTargetingInfo(args),
+	getAreaGenerator = |:, args|
+		args.subskill.spell:getAreaGenerator(args),
 	getTargetRange = |:, args| args.subskill.spell.range,
 	getTargetArea = |:, args| args.subskill.spell.area,
 	performSkill = |:, args| args.battle:castSpell(args.ent, args.tile, args.subskill.spell),
