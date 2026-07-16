@@ -56,9 +56,9 @@ Skill.__concat = string.concat
 Skill.getName = |:, args| self.name
 
 --[[
- clientside callback from battleactionwindow's BattleSkillWindow:handleClick (clicking on the skill)
- default tells the battle to perform the skill with matching name,
- or for subskills to popup a list of learned subskills for the user to choose.
+clientside callback from battleactionwindow's BattleSkillWindow:handleClick (clicking on the skill)
+default tells the battle to perform the skill with matching name,
+or for subskills to popup a list of learned subskills for the user to choose.
 
  this in turn calls (client) BattleSkillWindow:doSkill
   which in turn calls (client) BattleClient:clientBattleCurrentUnitCalcSkillRangeTiles

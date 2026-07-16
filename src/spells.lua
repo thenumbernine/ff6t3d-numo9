@@ -38,6 +38,9 @@ print('Spell.getTargetTiles', self.name)
 end
 
 --[[
+This is the main entry point for getting the range tiles, and the area tiles...and the tile color.
+honestly I should do some kind of battle-script for all the getters ... so the AI can override custom stuff easier...
+
 args:
 	battle
 	ent

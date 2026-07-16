@@ -1257,6 +1257,7 @@ Battle.clientiter = |:| do
 end
 
 -- no charge-timer, but still costs mp to use spell
+-- (called by players and monster-battle-script)
 Battle.castSpellNow = |:,args|do
 	local caster = args!.caster
 	local spell = args!.spell
@@ -1286,23 +1287,11 @@ Battle.castSpellNow = |:,args|do
 		targetPos = tile
 	end
 
--- TODO why one and not the other?
-	-- TODO spell-skill
-	local tiles
-	local getAreaGenerator = spell.getAreaGenerator
-	if getAreaGenerator then
-		local areaGenerator = spell:getAreaGenerator{
-			battle = self,
-			ent = args.caster,
-		}
-		tiles = areaGenerator(tile)
-	else
-		tiles = self:calcTargetingTiles{
-			start = targetPos,
-			horz = spell.area[1],
-			vert = spell.area[2],
-		}
-	end
+	local areaGenerator = spell:getAreaGenerator{
+		battle = self,
+		ent = args.caster,
+	}
+	local tiles = areaGenerator(tile)
 
 	local targetedEnts = self:entsOnTiles(tiles)
 	local hitEnts = table(targetedEnts)

@@ -20,6 +20,7 @@ local treasureFlagBytes = gameState.treasureFlagBytes := {}
 
 -- keys 0 thru 223 <-> flags 0 thru 1791
 -- first 0x60 are map flags, next 0x80 are npc flags
+-- this table is 0-based
 local mapFlagBytes = gameState.mapFlagBytes := {}
 
 -- there's 768 map flags, 1024 npc flags, total 1792 bits = 224 bytes
@@ -142,6 +143,8 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	-- everything8215 doesn't have 1127 assigned to a 10th soldier,
 	-- but map20_touch9 does clear flags 1118 thru 1127
 	-- hmm
+	npcAlwaysOn = 768,
+
 	ImperialBase_Soldier1 = 1118,
 	ImperialBase_Soldier2 = 1119,
 	ImperialBase_Soldier3 = 1120,
@@ -167,6 +170,7 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 -- map flag getter
 -- this is its own function because some flags double as vars, so I'll need to conditionally read/write their values
 local mapFlagSet = gameState.mapFlagSet := |flagIndex, value|do
+print('mapFlagSet', flagIndex, value)
 	-- 164 is 'inWoR'
 	-- 416-431 are the 'charSwitch' options
 	if flagIndex == mapFlagIndex.partyDirUp then
@@ -198,7 +202,7 @@ local mapFlagGet = gameState.mapFlagGet := |flagIndex|do
 		return gameState.client.army.leader.dirIndex == 3
 	elseif flagIndex == mapFlagIndex.partyDirLeft then
 		return gameState.client.army.leader.dirIndex == 2
-	elseif flagIndex == anyButtonPressed then
+	elseif flagIndex == mapFlagIndex.anyButtonPressed then
 		return btnp'a' or btnp'b' or btnp'x' or btnp'y'
 	else
 		return 0 ~= 1 & ((gameState.mapFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
@@ -324,17 +328,22 @@ local getWalkSpeedFromFF6 = gameState.getWalkSpeedFromFF6 := |walkSpeed| 15 / 16
 -- my dirs: 0=right, 1=up, 2=left, 3=down
 gameState.getDirFromFF6 = |ff6dir| 3 & (1 - ff6dir)
 
-local sortObjects = gameState.sortObjects := ||do
-print('sortObjects')
+local npcFlagsSetHidden = ||do
 	for _,n in ipairs(gameState.client.stage.npcs) do
 		-- is it 0-based or 1-based?
 		-- is 0 a special value for 'always visible'?
-		if n.npcFlag
-		and n.npcFlag > 0 then
-			n.hidden = mapFlagGet(768 + n.npcFlag-1)
+		if n.npcFlag then
+			-- 768 is the map flag size / offset to first npc flag
+			n.hidden = not mapFlagGet(768 + n.npcFlag)
 		end
 	end
 end
+
+local sortObjects = gameState.sortObjects := ||do
+print('sortObjects')
+	-- does sortObjects also npcFlagsSetHidden()?
+end
+
 
 gameState.objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
 
@@ -388,7 +397,7 @@ print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(a
 	client:refreshStage(gameState.currentStage)
 
 	-- reset visibility based on npc flag
-	sortObjects()
+	npcFlagsSetHidden()
 	-- reset walkspeed
 	for i,n in ipairs(gameState.currentStage.npcs) do
 		-- TODO this should reset to the npc's walk speed ... I guess that'll be done on load / npc entity creation...
