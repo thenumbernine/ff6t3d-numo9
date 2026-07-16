@@ -1291,7 +1291,7 @@ Battle.castSpellNow = |:,args|do
 		battle = self,
 		ent = args.caster,
 	}
-	local tiles = areaGenerator(tile)
+	local tiles = areaGenerator(targetPos)
 
 	local targetedEnts = self:entsOnTiles(tiles)
 	local hitEnts = table(targetedEnts)
