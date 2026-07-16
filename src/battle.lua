@@ -2,23 +2,14 @@ local class = require 'ext.class'
 local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
 local box3 = require 'vec.box3'
-local matpush = require 'numo9.matstack'.push
-local matpop = require 'numo9.matstack'.pop
-local Lights = require 'numo9.lights'
 local defs = require 'defs'
 local dt = require 'util'.dt
 local fork = require 'util'.fork
-local sleep = require 'util'.sleep
 local join = require 'util'.join
 local BattleEnt = require 'battleent'	-- only for statFields, skillFields, equipFields ... maybe move to util or dbgen?
 local Window = require 'window'
 local calc = require 'calc'
 local skills = require 'skills'
-
--- hmm spells[] is only for finding the index of a spell and then finding the equivalent battleAnimSets ...
--- ... so ... just do the mapping beforehand, and make it a spells[] memeber?
-local battleAnimSets = require 'battleanimsets'
-local spells = require 'spells'
 
 
 -- singleton
@@ -1314,65 +1305,19 @@ Battle.castSpellNow = |:,args|do
 	-- TODO specify per-ent animations vs per-spell animations, or both
 	local clientDrawThreads = table()
 	for client in self:clientiter() do
-		clientDrawThreads:insert(client:fork(||do
-			local view = client.view
-			if not view then return end
-
-		-- fork and block per client
-			local animIndex = table.findi(spells, spell)
-			if not animIndex then return end
-			animIndex -= 1
-			local animset = battleAnimSets[animIndex]
-			if not animset then return end
---trace('casting spell', spell, 'has index', animIndex)
-			for _,hitEnt in ipairs(hitEnts) do
-				-- do spell animation
-				-- TODO how to get spell battle animation
-				-- TODO link spells to their anim data beforehand?
-				-- TODO extract anim data to tables beforehand?
-				local x,y,z = hitEnt.pos:unpack()
---trace('client fork spell anim begin')
-				for effectNo=0,2 do
-					local animeffect = animset.effects[effectNo]
-					if animeffect then
-						local effect = animeffect.effect
---trace('getBattleAnimSize', effect.width, effect.height, effect.numFrames, animset.wait)
-						for frameIndex=0,effect.numFrames-1 do
---trace('...drawing frame', frameIndex, 'at time', time())
-							for wait=1,effect.animSpeed do
-								local pushHD2DFlags = peek(ramaddr'HD2DFlags')
-								poke(ramaddr'HD2DFlags', 0)
-								matpush()
-								mattrans(x,y,z)
-								matscale(view.spriteZoomScale, view.spriteZoomScale, view.spriteZoomScale)
-								matrot(math.rad(view.angle + 90), 0, 0, 1)
-								matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
-								-- right-align with sprite
-								-- TODO what about sprite flip?
-								-- TODO figure out alignment with flip and with our weird billboard coordinate system
-								mattrans(-2, -effect.height, .1)
-								matscale(1/16, 1/16, 1/16)
-								local result = animeffect:draw(frameIndex)
---trace('drawBattleAnim', animIndex, effectNo, frameIndex, 'result', result)
-								matpop()
-								poke(ramaddr'HD2DFlags', pushHD2DFlags)
-
-								-- also add a light or something?
-								-- but only if it's not daytime?
-								if not client.useSunlight then
-									Lights.makePointLight(x, y, z - 3)
-								end
-
-								yield()
-							end
-						end
-					end
-				end
---trace('client fork spell anim end')
-				-- wait half a second or so between animations per ent
-				sleep(.5)
-			end
-		end))
+		if client.view then
+			clientDrawThreads:insert(client:fork(||do
+				spell:runAnim{
+					client = client,
+					caster = caster,		-- who cast it
+					--tile = tile,			-- tile that is targeted ... same as targetPos?  even when targetEnt is standing off the tile?
+					targetPos = targetPos,	-- position that is targeted
+					targetEnt = targetEnt,	-- optional, for when we track ents
+					tiles = tiles,			-- action area tiles
+					hitEnts = hitEnts,		-- hit ents in the area tiles
+				}
+			end))
+		end
 	end
 
 	-- wait for all clientDrawThreads to finish
@@ -1423,7 +1368,7 @@ Battle.castSpell = |:, caster, tile, spell|do
 				-- TODO cancel = go back to tileOrUnit window
 				if not entIndex then return 'cancel' end
 
-				targetEnt =  entsOnTile[entIndex]
+				targetEnt = entsOnTile[entIndex]
 			else
 				targetEnt = entsOnTile[1]
 			end

@@ -1,14 +1,145 @@
 --[[
-this was before trasnspile-caching to save on load time 
+this was before trasnspile-caching to save on load time
 now I can use lua generated tables
 --]]
+local class = require 'ext.class'
 local spells = require 'ff6.spells'
--- and idk why but I made it 1-based here so ...
+local matpush = require 'numo9.matstack'.push
+local matpop = require 'numo9.matstack'.pop
+local Lights = require 'numo9.lights'
+local sleep = require 'util'.sleep
+
+-- hmm spells[] is only for finding the index of a spell and then finding the equivalent battleAnimSets ...
+-- ... so ... just do the mapping beforehand, and make it a spells[] memeber?
+local battleAnimSets = require 'battleanimsets'
+
+
+local Spell = class()
+
+--[[
+This is for when the spell casts.
+This will do playback, sequentually, on each entity on each tile in its area.
+
+put the animation playback function here.
+TODO put it in skill also
+but for now it's only hooked up to the spells.
+this is called from Battle
+it blocks, so put it in a fork if you want
+
+args:
+	client
+	view
+	caster = entity that cast the spell
+	targetPos = standPos of tile it was cast on
+	targetEnt = if it was entity tracking
+	tiles = positions (or tile objects?) of all tiles in the area of where it was cast on
+	hitEnts = list of entities hit on those tiles
+--]]
+Spell.runAnim=|:, args|do
+	if not self.battleAnimSet then return end
+
+	-- we can assert client and view exists
+	local client = args.client
+	local hitEnts = args.hitEnts
+
+-- fork and block per client
+	for _,hitEnt in ipairs(hitEnts) do
+		-- do spell animation
+		-- TODO how to get spell battle animation
+		-- TODO link spells to their anim data beforehand?
+		-- TODO extract anim data to tables beforehand?
+		local x,y,z = hitEnt.pos:unpack()
+		self:runAnimAtPos(x, y, z, client)
+
+--trace('client fork spell anim end')
+		-- wait half a second or so between animations per ent
+		sleep(.5)
+	end
+
+end
+
+--[[
+This is for running the animation effect one time per target-tile
+--]]
+Spell.runAnimAtPos = |:, x, y, z, client|do
+--trace('client fork spell anim begin')
+	for effectNo=0,2 do
+		self:runAnimEffectAtPos(effectNo, x, y, z, client)
+	end
+end
+
+Spell.runAnimEffectAtPos = |:, effectNo, x, y, z, client|do
+	local view = client.view	-- asserted to exist
+
+	local animeffect = self.battleAnimSet.effects[effectNo]
+	if not animeffect then return end
+	local effect = animeffect.effect
+
+--trace('getBattleAnimSize', effect.width, effect.height, effect.numFrames, self.battleAnimSet.wait)
+	for frameIndex=0,effect.numFrames-1 do
+--trace('...drawing frame', frameIndex, 'at time', time())
+		for wait=1,effect.animSpeed do
+			local pushHD2DFlags = peek(ramaddr'HD2DFlags')
+			poke(ramaddr'HD2DFlags', 0)
+			matpush()
+			mattrans(x,y,z)
+			matscale(view.spriteZoomScale, view.spriteZoomScale, view.spriteZoomScale)
+			matrot(math.rad(view.angle + 90), 0, 0, 1)
+			matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
+			-- right-align with sprite
+			-- TODO what about sprite flip?
+			-- TODO figure out alignment with flip and with our weird billboard coordinate system
+			mattrans(-2, -effect.height, .1)
+			matscale(1/16, 1/16, 1/16)
+			local result = animeffect:draw(frameIndex)
+--trace('drawBattleAnim', effectNo, frameIndex, 'result', result)
+			matpop()
+			poke(ramaddr'HD2DFlags', pushHD2DFlags)
+
+			-- also add a light or something?
+			-- but only if it's not daytime?
+			if not client.useSunlight then
+				Lights.makePointLight(x, y, z - 3)
+			end
+
+			yield()
+		end
+	end
+end
+
+
+--[[
+TODO
+draw a beam line from the caster's position to the target position
+fire:
+	effect #0 is red spheres, idk play those on the caster or hitEnts?
+	effect #1 is beam of red noise
+	effect #2 is a mask for the noise, or subtraction against background before adding red noise
+bolt: effects #1 and #2 are switched
+ice: same as fire
+--]]
+local BeamSpell = Spell:subclass()
+
+
+-- and idk why but I made spells[] usage 1-based so ...
 spells = table.map(spells, |spell,i| do
 	-- insert default range based on targeting while we're here
 	for k,v in pairs(require 'dbgen'.buildRangeFromTargetingFlags(spell.targeting)) do
 		spell[k] = v
 	end
+
+	-- battleAnimSets is 0-based...
+	spell.battleAnimSet = battleAnimSets[i]
+
+	if spell.name == 'Fire Beam'
+	or spell.name == 'Bolt Beam'
+	or spell.name == 'Ice Beam'
+	then
+		setmetatable(spell, BeamSpell)
+	else
+		setmetatable(spell, Spell)
+	end
+
 	return spell,i+1
 end):setmetatable(nil)
 
