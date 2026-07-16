@@ -64,11 +64,12 @@ Spell.runAnimAtPos = |:, x, y, z, client|do
 end
 
 Spell.runAnimEffectAtPos = |:, effectNo, x, y, z, client|do
-	local view = client.view	-- asserted to exist
-
+	if not self.battleAnimSet then return end
 	local animeffect = self.battleAnimSet.effects[effectNo]
 	if not animeffect then return end
 	local effect = animeffect.effect
+
+	local view = client.view
 
 --trace('getBattleAnimSize', effect.width, effect.height, effect.numFrames, self.battleAnimSet.wait)
 	for frameIndex=0,effect.numFrames-1 do
@@ -150,6 +151,7 @@ fire:
 bolt: effects #1 and #2 are switched
 ice: same as fire
 --]]
+--[[
 BeamSpell.runAnim=|:,args|do
 	if not self.battleAnimSet then return end
 	-- beams are gonna hit in a straight line so ...
@@ -158,6 +160,7 @@ BeamSpell.runAnim=|:,args|do
 		self:runAnimEffectAtPos(0, x,y,z,args.client)
 	end
 end
+--]]
 
 -- and idk why but I made spells[] usage 1-based so ...
 spells = table.map(spells, |spell,i| do
