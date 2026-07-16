@@ -1286,11 +1286,23 @@ Battle.castSpellNow = |:,args|do
 		targetPos = tile
 	end
 
-	local tiles = self:calcTargetingTiles{
-		start = targetPos,
-		horz = spell.area[1],
-		vert = spell.area[2],
-	}
+-- TODO why one and not the other?
+	-- TODO spell-skill
+	local tiles
+	local getAreaGenerator = spell.getAreaGenerator
+	if getAreaGenerator then
+		local areaGenerator = spell:getAreaGenerator{
+			battle = self,
+			ent = args.caster,
+		}
+		tiles = areaGenerator(tile)
+	else
+		tiles = self:calcTargetingTiles{
+			start = targetPos,
+			horz = spell.area[1],
+			vert = spell.area[2],
+		}
+	end
 
 	local targetedEnts = self:entsOnTiles(tiles)
 	local hitEnts = table(targetedEnts)
@@ -1306,6 +1318,7 @@ Battle.castSpellNow = |:,args|do
 	local clientDrawThreads = table()
 	for client in self:clientiter() do
 		if client.view then
+-- fork and block per client
 			clientDrawThreads:insert(client:fork(||do
 				spell:runAnim{
 					client = client,
@@ -1316,6 +1329,7 @@ Battle.castSpellNow = |:,args|do
 					tiles = tiles,			-- action area tiles
 					hitEnts = hitEnts,		-- hit ents in the area tiles
 				}
+--trace('client fork spell anim end')
 			end))
 		end
 	end

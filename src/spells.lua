@@ -8,6 +8,8 @@ local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
 local Lights = require 'numo9.lights'
 local sleep = require 'util'.sleep
+local vec2 = require 'vec.vec2'
+local vec3 = require 'vec.vec3'
 
 -- hmm spells[] is only for finding the index of a spell and then finding the equivalent battleAnimSets ...
 -- ... so ... just do the mapping beforehand, and make it a spells[] memeber?
@@ -32,30 +34,23 @@ args:
 	caster = entity that cast the spell
 	targetPos = standPos of tile it was cast on
 	targetEnt = if it was entity tracking
-	tiles = positions (or tile objects?) of all tiles in the area of where it was cast on
+	tiles = positions of all tiles in the area of where it was cast on
 	hitEnts = list of entities hit on those tiles
 --]]
 Spell.runAnim=|:, args|do
 	if not self.battleAnimSet then return end
 
-	-- we can assert client and view exists
-	local client = args.client
-	local hitEnts = args.hitEnts
-
--- fork and block per client
-	for _,hitEnt in ipairs(hitEnts) do
+	for _,hitEnt in ipairs(args.hitEnts) do
 		-- do spell animation
 		-- TODO how to get spell battle animation
 		-- TODO link spells to their anim data beforehand?
 		-- TODO extract anim data to tables beforehand?
 		local x,y,z = hitEnt.pos:unpack()
-		self:runAnimAtPos(x, y, z, client)
+		self:runAnimAtPos(x, y, z, args.client)
 
---trace('client fork spell anim end')
 		-- wait half a second or so between animations per ent
 		sleep(.5)
 	end
-
 end
 
 --[[
@@ -108,6 +103,43 @@ Spell.runAnimEffectAtPos = |:, effectNo, x, y, z, client|do
 end
 
 
+local BeamSpell = Spell:subclass()
+
+BeamSpell.getEntTargetingInfo = |:,args|do
+	local ent = args!.ent
+	local startPos = ent.standPos:clone()
+
+	local rangeTiles = args!.battle:calcTargetingTiles{
+		start = startPos,
+		horz = 3,
+		vert = 3,
+	}
+	rangeTiles:removeObject(startPos)
+
+	-- traceline along some fixed distance
+	local areaGen = self:getAreaGenerator(args)
+
+	return rangeTiles, areaGen, vec3(0,1,0)
+end
+
+BeamSpell.getAreaGenerator = |:,args|do
+	local ent = args!.ent
+	local startPos = ent.standPos:clone()
+	return |targetPos|do
+		local delta = targetPos - startPos
+		delta /= delta:lInfLength()	-- max arg is +-1
+		local tiles = table()
+		local l = 10
+		for i=1,l do
+			local pos = (delta * i + startPos):floor()
+			if pos ~= startPos then
+				tiles:insert(pos)
+			end
+		end
+		return tiles
+	end
+end
+
 --[[
 TODO
 draw a beam line from the caster's position to the target position
@@ -118,8 +150,14 @@ fire:
 bolt: effects #1 and #2 are switched
 ice: same as fire
 --]]
-local BeamSpell = Spell:subclass()
-
+BeamSpell.runAnim=|:,args|do
+	if not self.battleAnimSet then return end
+	-- beams are gonna hit in a straight line so ...
+	for _,tile in ipairs(args.tiles) do
+		local x,y,z = tile:unpack()
+		self:runAnimEffectAtPos(0, x,y,z,args.client)
+	end
+end
 
 -- and idk why but I made spells[] usage 1-based so ...
 spells = table.map(spells, |spell,i| do

@@ -128,6 +128,8 @@ Skill.onClick = |:, args| do
 end
 
 --[[
+called by battle
+
 args:
 	ent
 	battle
@@ -199,10 +201,8 @@ returns {horz, vert} - the area of the spell
 Skill.getAreaInfo = |:, args| self.area or {0,0}
 
 --[[
-assumes args.battle is the battleclient or battleserver ... so long as it has :calcTargetingTiles available
-
 args:
-	battle = battle client/server
+	battle = battle
 	ent = ent
 
 self:

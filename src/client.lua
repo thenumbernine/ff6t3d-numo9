@@ -359,14 +359,7 @@ Client.BattleWindow.refresh = |:|do
 --print('client:pickTiles...')
 						client:pickTile{
 							tiles = rangeTiles,
-							--[==[
-							tile = currentEnt.standPos,
-							-- wait is this just the highlight around the targetted tile to show its effect before the 'ok/cancel' ?
-							areaGenerator = skill:getAreaGenerator{
-								battle = battle,
-								ent = currentEnt,
-							},
-							--]==]
+							areaGenerator = areaGenerator,
 							ok = |win, tile|do
 --trace('pickTile result', tile)
 
@@ -817,15 +810,33 @@ args:
 	TileWindow args and ...
 	tiles = tiles to choose from
 	getTiles = getter ... TODO it's no dif from just calling it and assigning to args.tiles ...
+	areaGenerator = (optional) extra tiles around the selected tile to show
 --]]
 local TileWithOptionsWindow = TileWindow:subclass()
 TileWithOptionsWindow.init = |:, args| do
 	TileWithOptionsWindow.super.init(self, args)
 	self.getTiles = args.getTiles
 	self.tiles = args.tiles or (self.getTiles and self:getTiles())
+	self.areaGenerator = args.areaGenerator
+	self:refreshAreaTiles()
+end
+TileWithOptionsWindow.onMove = |:|do
+	TileWithOptionsWindow.super.onMove(self)
+	self:refreshAreaTiles()
+end
+TileWithOptionsWindow.refreshAreaTiles = |:|do
+	if not self.areaGenerator then return end
+	self.areaTiles = self.areaGenerator(self.cursorPos)
 end
 TileWithOptionsWindow.draw3D = |:|do
 	TileWithOptionsWindow.super.draw3D(self)
+
+	-- show area tiles
+	if self.areaTiles then
+		for _,tile in ipairs(self.areaTiles) do
+			hiliteTileSurface(self.client:getStage(), tile.x, tile.y, tile.z, colors.green)
+		end
+	end
 
 	-- show selected tiles
 	blend(1)	-- average
@@ -845,6 +856,7 @@ end
 --[[
 args:
 	tiles = table of tile positions,
+	areaGenerator = function of chosen tile -> action area
 	ok = what to call upon choose
 	TODO 'onSelect' to just 'ok'
 		'cancel' to 'cancel' ?
@@ -897,8 +909,13 @@ Client.pickTile = |:, args| do
 		local win = TileWithOptionsWindow{
 			client = self,
 			tiles = table.mapi(tilePoss, |tilePos| {pos=tilePos}),
+			areaGenerator = args.areaGenerator,
 			cursorPos = cursorPos,
 		}
+		win.onMove = |win|do
+			-- also track area generated tiles and show those
+			TileWithOptionsWindow.onMove(win)
+		end
 		win.onPickTile = |win, tile| do
 			-- save for our next pickTile
 --trace('saving last pickTile', tile.pos)

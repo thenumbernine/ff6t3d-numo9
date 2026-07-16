@@ -1,3 +1,6 @@
+--[[
+TODO rename 'scene' to 'gamemode' or something
+--]]
 local range = require 'ext.range'
 local vec3 = require 'vec.vec3'
 local Player = require 'player'
@@ -115,6 +118,22 @@ scene.start = |:| do
 	end
 
 	local Entity = require 'entity'
+
+	Entity{
+		stage = self.stage,
+		standPos = vec3(33, 11, 2),
+		anim = require 'anims'.merchant,
+		onAct = |ent, otherEnt, client|do
+			if not client then return end
+			if 'Yes' == client:prompt({'Yes', 'No'}, 'Change magitech status?') then
+				local srcMagitek = client.army.leader.magitek
+				for _,e in ipairs(client.army.ents) do
+					e.magitek = not srcMagitek
+				end
+			end
+		end,
+	}
+
 	Entity{
 		stage = self.stage,
 		standPos = vec3(32, 11, 2),
