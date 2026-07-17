@@ -265,10 +265,10 @@ local buildAttributes = |fieldname, addr, len, flagStart, flagEnd| do
 end
 
 local buildRangeFromTargetingFlags = |targeting|do
-	local range = {5,99}
+	local rangeinfo = {5,99}
 	local area = {0,0}
 	if not (targeting.startOnEnemy or targeting.chooseTarget) then
-		range = {1,99}
+		rangeinfo = {1,99}
 	end
 	if targeting.targetUnit then	--unit (just about everything)
 		if not targeting.canToggleMultiple then
@@ -277,21 +277,21 @@ local buildRangeFromTargetingFlags = |targeting|do
 			area = {1,1}
 		end
 		if targeting.startOnEnemy or targeting.chooseTarget then
-			range = {3,99}
+			rangeinfo = {3,99}
 		end
 	elseif targeting.targetAll then	--all (quake, wwind, merton)
-		range = {0,0}
+		rangeinfo = {0,0}
 		area = {10,99}
 	elseif targeting.targetGroup then	--group (xzone, vanish, haste2, slow2)
 		area = {2,1}
 		if targeting.startOnEnemy or targeting.chooseTarget then
-			range = {4,99}
+			rangeinfo = {4,99}
 		end
 	elseif targeting.targetParty then	--party (espers, quartr, meteor, ultima)
 		area = {3,1}
 	end
 
-	local s = table{range=range, area=area}
+	local s = table{range=rangeinfo, area=area}
 	if targeting.cantChangeParty then
 		if targeting.startOnEnemy then
 			s.enemiesOnly = true

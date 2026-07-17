@@ -144,24 +144,6 @@ scene_1.start = |:| do
 	for i=1,self.npcCount do
 		makeGoodNPC(self.stage, self.stage.canStands)
 	end
-
-	if self.formationIndex then
-		local formationPos = self.stage.canStands:pickRandom()
-print('making formation npc at', formationPos)
-		local Entity = require 'entity'
-		Entity{
-			stage = self.stage,
-			standPos = formationPos,
-			anim = require 'anims'.merchant,
-			palette = 0,
-			paletteOffset = 0,--256 - 16,
-			onAct = |ent, otherEnt, client|do
-				if not client then return end
-				-- formation battle with our formation index...
-				Stage.battleAgainstFormation(client, self.formationIndex)
-			end,
-		}
-	end
 end
 
 scene_1.startClient = |:, client, loaded| do

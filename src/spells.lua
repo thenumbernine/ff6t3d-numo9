@@ -18,23 +18,55 @@ local battleAnimSets = require 'battleanimsets'
 
 local Spell = class()
 
--- returns {horz, vert} the range of the spell
-Spell.getTargetRange = |:, args|
-	table.union({}, self.range or {0,0})
+-- ok now Spell looks like Skill
+-- at least all the targeting mechanics
+-- so superclass it with Skill?
 
+-- returns {horz, vert} the range of the spell
+Spell.getTargetRange = |:, args| table.union({}, self.range or {0,0})
+
+-- returns {horz, vert} - the area of the spell
+Spell.getTargetArea = |:, args| table.union({}, self.area or {0,0})
+
+--[[
+args:
+	battle
+	ent
+--]]
 Spell.getTargetTiles = |:,args|do
 print('Spell.getTargetTiles', self.name)
 	local ent = args!.ent
 	local battle = args!.battle
 
-	local range = self:getTargetRange(args)
+	local rangeinfo = self:getTargetRange(args)
 	local tiles = battle:calcTargetingTiles{
 		start = ent.standPos,
-		horz = range[1],
-		vert = range[2],
+		horz = rangeinfo[1],
+		vert = rangeinfo[2],
 	}
+	if self.rangeExcludesCaster then
+		tiles = tiles:filteri(|tile| tile ~= ent.standPos)
+	end
 
 	return tiles
+end
+
+--[[
+args:
+	battle
+	ent
+--]]
+Spell.getAreaGenerator = |:,args|do
+	local ent = args!.ent
+	local battle = args!.battle
+	return |targetPos|do
+		local areainfo = self:getTargetArea(args)
+		return battle:calcTargetingTiles{
+			start = targetPos,
+			horz = areainfo[1],
+			vert = areainfo[2],
+		}
+	end
 end
 
 --[[
@@ -51,23 +83,6 @@ Spell.getEntTargetingInfo = |:,args|do
 	local rangeTiles = self:getTargetTiles(args)
 	local areaGenerator = self:getAreaGenerator(args)
 	return rangeTiles, areaGenerator, vec3(1,0,0)
-end
-
---[[
-args:
-	battle
-	ent
---]]
-Spell.getAreaGenerator = |:,args|do
-	local ent = args!.ent
-	local battle = args!.battle
-	return |targetPos|do
-		return battle:calcTargetingTiles{
-			start = targetPos,
-			horz = self.area[1],
-			vert = self.area[2],
-		}
-	end
 end
 
 --[[
@@ -158,23 +173,13 @@ end
 
 local BeamSpell = Spell:subclass()
 
-BeamSpell.getEntTargetingInfo = |:,args|do
-	local ent = args!.ent
-	local startPos = ent.standPos:clone()
+-- can I just override BeamSpell.range?
+-- maybe in the src/ff6/spells.lua table, which is autogen right now ...
+-- maybe later I'll change it in the autogen script...
+BeamSpell.getTargetRange = |:,args| {3,3}
+BeamSpell.rangeExcludesCaster = true
 
-	local rangeTiles = args!.battle:calcTargetingTiles{
-		start = startPos,
-		horz = 3,
-		vert = 3,
-	}
-	rangeTiles:removeObject(startPos)
-
-	-- traceline along some fixed distance
-	local areaGen = self:getAreaGenerator(args)
-
-	return rangeTiles, areaGen, vec3(0,1,0)
-end
-
+-- traceline along some fixed distance
 BeamSpell.getAreaGenerator = |:,args|do
 	local ent = args!.ent
 	local startPos = ent.standPos:clone()
@@ -231,6 +236,13 @@ spells = table.map(spells, |spell,i| do
 		setmetatable(spell, BeamSpell)
 	else
 		setmetatable(spell, Spell)
+	end
+
+	if spell.name == 'Heal Force' then
+		spell.range = {1, 3}
+		spell.area = {0, 0}
+	elseif spell.name == 'TekMissile' then
+		spell.area = {1, 1}
 	end
 
 	return spell,i+1

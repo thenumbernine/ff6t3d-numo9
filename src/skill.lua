@@ -127,33 +127,11 @@ Skill.onClick = |:, args| do
 	end
 end
 
---[[
-called by battle
+-- returns {horz, vert} the range of the spell
+Skill.getTargetRange = |:, args| table.union({}, self.range or {0,0})
 
-args:
-	ent
-	battle
---]]
-Skill.getEntTargetingInfo = |:, args|do
-	local rangeTiles = self:getTargetTiles(args)
-	local areaGenerator = self:getAreaGenerator(args)
-	local color = self:getTargetColor(args)
-
--- [[ debug validate
-assert.type(rangeTiles, 'table')
-local numTiles = #rangeTiles
-for k,v in pairs(rangeTiles) do
-	assert.type(k, 'number')
-	assert.le(k, numTiles)
-	assert.is(v, vec3, "tile entry is not vec3!")
-end
-if color ~= nil then
-	assert.is(color, vec3)
-end
---]]
-
-	return rangeTiles, areaGenerator, color
-end
+-- returns {horz, vert} - the area of the spell
+Skill.getTargetArea = |:, args| table.union({}, self.area or {0,0})
 
 --[[
 calculated tiles that the user can select / a function that returns the range of the spell
@@ -161,7 +139,7 @@ returns the tiles that the user can target. refers to getTargetRange
 returns a table of vec3 {x,y,z}'s
 
 args:
-	battle = battle client/server
+	battle = battle
 	ent = ent
 	skill = self
 	subskill = (optional) subskill
@@ -171,34 +149,18 @@ print('Skill.getTargetTiles', args.skill?.name, args.subskill?.name)
 	local ent = args!.ent
 	local battle = args!.battle
 
-	local range = self:getTargetRange(args)
+	local rangeinfo = self:getTargetRange(args)
 	local tiles = battle:calcTargetingTiles{
 		start = ent.standPos,
-		horz = range[1],
-		vert = range[2],
+		horz = rangeinfo[1],
+		vert = rangeinfo[2],
 	}
-	if self.rangeCasterImmune then
+	if self.rangeExcludesCaster then
 		tiles = tiles:filteri(|tile| tile ~= ent.standPos)
 	end
 
-assert.type(tiles, 'table')
-local numTiles = #tiles
-for k,v in pairs(tiles) do
-	assert.type(k, 'number')
-	assert.le(k, numTiles)
-	assert.is(v, vec3, "tile entry is not vec3")
-end
-
 	return tiles
 end
-
--- returns {horz, vert} the range of the spell
-Skill.getTargetRange = |:, args| table(self.range or {0,0})
-
---[[
-returns {horz, vert} - the area of the spell
---]]
-Skill.getAreaInfo = |:, args| self.area or {0,0}
 
 --[[
 who uses this?
@@ -214,14 +176,14 @@ self:
 	areaAlliesOnly (optional) = only target tiles that have allies on them
 
 returns a function that accepts a center {x,y,z} and returns a table of {x,y,z}'s
-calls Skill:getAreaInfo
+calls Skill:getTargetArea
 --]]
 Skill.getAreaGenerator = |:, args| do
 	local battle = args!.battle
 	local ent = args!.ent
 
 	return |pos| do
-		local areainfo = self:getAreaInfo(args)
+		local areainfo = self:getTargetArea(args)
 		local tiles = battle:calcTargetingTiles{
 			start = pos,
 			horz = areainfo[1],
@@ -233,13 +195,13 @@ Skill.getAreaGenerator = |:, args| do
 		if self.areaEnemiesOnly then
 			tiles = tiles:filteri(|tile|
 				battle:entsAtStandPos(tile)
-				:find(nil, |ent2| ent2.army ~= ent.army)
+				:findi(nil, |ent2| ent2.army ~= ent.army)
 			)
 		end
 		if self.areaAlliesOnly then
 			tiles = tiles:filteri(|tile|
 				battle:entsAtStandPos(tile)
-				:find(nil, |ent2| ent2.army == ent.army)
+				:findi(nil, |ent2| ent2.army == ent.army)
 			)
 		end
 		return tiles
@@ -255,6 +217,21 @@ returns {r,g,b} the color of the highlight tiles
 --]]
 Skill.getTargetColor = |:, args| do
 	return vec3(1,0,0)
+end
+
+--[[
+called by battle
+
+args:
+	ent
+	battle
+--]]
+Skill.getEntTargetingInfo = |:, args|do
+	local rangeTiles = self:getTargetTiles(args)
+	local areaGenerator = self:getAreaGenerator(args)
+	local color = self:getTargetColor(args)
+
+	return rangeTiles, areaGenerator, color
 end
 
 --[[

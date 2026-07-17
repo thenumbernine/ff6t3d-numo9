@@ -189,9 +189,9 @@ end
 
 local setFieldsByRange=|obj,fields|do
 	for _,field in ipairs(fields) do
-		local range = obj[field..'Range']
-		if range then
-			local lo, hi = range:unpack()
+		local rangeinfo = obj[field..'Range']
+		if rangeinfo then
+			local lo, hi = rangeinfo:unpack()
 			assert(hi >= lo, "item "..obj.name.." field "..field.." has interval "..tostring(hi)..","..tostring(lo))
 			obj[field] = math.random() * (hi - lo) + lo
 		end
@@ -528,9 +528,9 @@ BattleEnt.addExp = |:,exp|do
 	if math.floor(self.level) > math.floor(oldLevel) then
 		for level = math.floor(oldLevel) + 1, math.floor(self.level) do
 			for _,field in ipairs(self.equipFields) do
-				local range = self[field..'LevelUpRange']
-				if range then
-					local lo, hi = range:unpack()
+				local rangeinfo = self[field..'LevelUpRange']
+				if rangeinfo then
+					local lo, hi = rangeinfo:unpack()
 					assert.ge(hi, lo, "item "..obj.name.." field "..field.." has bad interval")
 					self[field] = math.random() * (hi - lo) + lo
 				end

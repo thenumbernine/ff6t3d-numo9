@@ -667,7 +667,7 @@ end
 TileWindow.draw3D = |:|do
 	--if (time() * 10) % 2 >= 1 then return end
 	local x,y,z = self.cursorPos:unpack()
-	hiliteTileSurface(self.client:getStage(), x,y,z, colors.red)
+	hiliteTileSurface(self.client:getStage(), x,y,z + 3*epsilon, colors.red)
 end
 TileWindow.close = |:|do
 	self.client.view.manual = self.pushViewManual
@@ -831,17 +831,17 @@ end
 TileWithOptionsWindow.draw3D = |:|do
 	TileWithOptionsWindow.super.draw3D(self)
 
+	blend(1)	-- average
 	-- show area tiles
 	if self.areaTiles then
 		for _,tile in ipairs(self.areaTiles) do
-			hiliteTileSurface(self.client:getStage(), tile.x, tile.y, tile.z, colors.green)
+			hiliteTileSurface(self.client:getStage(), tile.x, tile.y, tile.z + 2 * epsilon, colors.green)
 		end
 	end
 
 	-- show selected tiles
-	blend(1)	-- average
 	for _,tile in ipairs(self.tiles) do
-		hiliteTileSurface(self.client:getStage(), tile.pos:unpack())
+		hiliteTileSurface(self.client:getStage(), tile.pos.x, tile.pos.y, tile.pos.z + epsilon)
 	end
 	blend(-1)
 end
