@@ -25,15 +25,6 @@ scene.startClient = |:, client, loaded|do
 	assert(client)
 	gameState.client = client
 
-	-- and here's where we hide characters while they are not being used
-	-- do things through the generated game script
-	-- to do this, make sure the 0-15 characters are first generated
-	-- even if they aren't put in any stage
-	-- but they need a stage
-	-- time to put them in a dummy loaded stage
-	gameState.dummyStage = loadStage(stageIndexForName!["generated dummy"])
-	gameState.dummyStage.onClientExitBorder = nil -- instead, there should be touch-triggers everywhere ...
-
 	-- even when the party is nonzero the view will move, so ...
 	client.view.tiltUpAngle = 10
 	client.view.distBase = 1
@@ -42,7 +33,7 @@ scene.startClient = |:, client, loaded|do
 	-- defaults:
 	if not loaded then
 
-		gameState.currentStage = gameState!.dummyStage	-- for charSetParty on GameStart before setMap is called
+		gameState.currentStage = loadStage(stageIndexForName!["generated maps #5"])
 		client.stage = gameState.currentStage
 
 		-- also make dummy armies.
@@ -63,7 +54,7 @@ scene.startClient = |:, client, loaded|do
 		client.army.hidden = false
 
 		gameState.view = BattleEnt{	-- BattleEnt just so it can go in an army, just so it can have a stage, just so client can have a stage ...
-			stage = gameState.dummyStage,
+			stage = client.stage,
 			name = 'view',
 			standPos = vec3(0, 0, 0),
 			dirIndex = 0,
@@ -77,7 +68,7 @@ scene.startClient = |:, client, loaded|do
 		-- how to even handle view-as-ent ...
 		for i=0,15 do
 			gameState.characters[1+i] = BattleEnt{
-				stage = gameState.dummyStage,
+				stage = client.stage,
 				name = '??????',
 				standPos = vec3(0, 0, 0),
 				dirIndex = 0,

@@ -491,6 +491,8 @@ map51_start=||do
 	end}
 end
 
+-- must be the last boss,
+-- when you defeat him your single-party configuration is restored
 map51_npc2=||do
 	mapFlagSet(460, false)
 	mapFlagSet(700, false)

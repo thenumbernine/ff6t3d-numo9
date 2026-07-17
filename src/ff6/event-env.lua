@@ -125,7 +125,7 @@ local party_moveCharTo = |charIndex, partyIndex, slotIndex|do
 	-- move the char ent to its individual army
 	local charArmy = gameState.client.armies![4]
 	charArmy:addEnt(char)
-	charArmy:moveToStage(gameState.dummyStage, char.standPos)
+	--charArmy:moveToStage(gameState.currentStage, char.standPos)
 	-- add to party
 	local p = gameState.partyCharIndexes![partyIndex]
 	for _,j in ipairs(
@@ -380,12 +380,12 @@ print('partySetActive', partyIndex)
 	assert.le(partyIndex, 3)
 	-- what does partySetActive(0) mean?
 	-- can't use ?. and assignment?
-	local army = gameState.client?.army
-	if army then army.hidden = true end	-- do we ever set multiple parties active?
+	--local army = gameState.client?.army
+	--if army then army.hidden = true end	-- do we ever set multiple parties active?
 	gameState.currentPartyIndex = partyIndex
 	gameState.client.army = gameState.client.armies[gameState.currentPartyIndex]
-	local army = gameState.client?.army
-	if army then army.hidden = false end
+	--local army = gameState.client?.army
+	--if army then army.hidden = false end
 end
 
 partySetMap = |partyIndex, mapIndex|do
@@ -398,6 +398,20 @@ print('partySetMap', partyIndex, mapIndex)
 	local stageIndexForName = require 'stages'.stageIndexForName
 	local destStage = loadStage(stageIndexForName!["generated maps #"..math.floor(mapIndex)])
 	army:moveToStage(destStage)
+
+	--[[
+	maybe this is reveal-all?
+	but what hides parties?
+	it looks like, in map51_npc2() after you defeat the boss,
+	it hides the party leaders of the other two groups
+	also charSetParty(0..15, 0) and/or deleteObj(0..15) to make the party empty also might hide the party ...
+	aha it is map flag 462 - enablePartySwitching
+	--]]
+	--army.hidden = false
+	for _,e in ipairs(army.ents) do
+		e.hidden = false
+		e.solid = true
+	end
 end
 
 -- ???
@@ -405,6 +419,13 @@ end
 -- it usually come right after objSetVisible on 49, 50, 51, 52
 updateParty=||do
 print('updateParty')
+	-- maybe this reveal-all's?
+	-- it's called in tritoch cave right before changing to arvis' house
+	-- it's claled in arvis' house after showing the dogs outside
+	for _,e in ipairs(gameState.client.army.ents) do
+		e.hidden = false
+		e.solid = true
+	end
 end
 
 -- cmd 0x7b
@@ -527,15 +548,28 @@ objAction = |objIndex, actionIndex, hflip| do
 		--obj.seq = info.seq
 	end
 	-- TODO block until done?
-	sleep(.25)
+	sleep(.125)
+end
+
+collisionEntTouch = |:,other|do
+	local army = other.army
+	if not army then return end
+	local client = army.client
+	if not client then return end
+
+	-- run the object interaaction script on-touch
+	self?:onAct(other, client)
 end
 
 objEnableCollisionEvent = |objIndex, enabled|do
 	local obj = getObj(objIndex)
 	if not obj then return end
 	obj.hflip = hflip
-	-- true means if we're next to this object then we trigger their event
-	obj.enableCollisionEvent = enabled
+	if not enabled then
+		obj.touch = nil
+	else
+		obj.touch = collisionEntTouch
+	end
 end
 
 objDisableAnimation = |objIndex|do
@@ -562,6 +596,13 @@ print('objSetVisible', objIndex, visible)
 	local obj = getObj(objIndex)
 	if obj then
 		obj.hidden = hidden
+		if not obj.hidden then
+			-- if we're showing an object then bring it to the current stage as well
+			-- esp if it isn't in the current party ...
+			-- hmmmmmmmmmmmmmm
+			-- maybe i should just always keep them in current-stage
+			obj:moveToStage(gameState.client.stage)
+		end
 	end
 end
 
@@ -1029,11 +1070,7 @@ assert.index(win.lines, currentLine)
 				str ..= text:sub(last[1]+1, last[2]-1)
 
 			-- [CLEAR] mid-dialog waits for a pause
-			-- sometimes there will be a [KEYPRESS] before, sometimes not
-			-- so capture both [KEYPRESS][CLEAR] and [CLEAR] here
-			elseif match'%[CLEAR%]'
-			or match'%[KEYPRESS%]%[CLEAR%]'
-			then
+			elseif match'%[CLEAR%]' then
 				waitForPause()
 
 				-- clear all old lines
@@ -1054,15 +1091,15 @@ assert.index(win.lines, currentLine)
 					-- [CLEAR]-then-[PROMPT] does happen.
 					-- but [PROMPT]-then-[CLEAR} does not.
 				end
-			elseif match'%[PAUSE%]' 	-- is 'PAUSE' sleep or keypress?
-			or match'%[KEYPRESS%]'
-			then
+			elseif match'%[PAUSE%]' then 	-- is 'PAUSE' sleep or keypress?
 				waitForPause()
+			elseif match'%[KEYPRESS%]' then	-- this is issue-keypress?
+				waitingForPause = false
 			elseif match'%[KEYPRESS (%d+)%]' then
 				-- what is the arg of [KEYPRESS #]?  the key?
 				-- and how come there's always a [KEYPRESS] following?
 			elseif match'%[SLEEP (%d+)%]' then
-				-- TODO sleep-then-keypress means something
+				-- sleep in frames or 2x or 4x frames?
 				sleep(
 					(assert(tonumber(last[3]), "failed to parse number from "..text:sub(last[1], last[2])))
 					/ 60
@@ -1219,9 +1256,13 @@ runEvent = |func| do
 		here force them all to catch up to the leader
 		--]]
 		inScript = true
+		-- technicality, idk that it is ever read in script...
+		-- but I don't want the mapFlagSet debug spam so I'll keep it disabled.
+		--mapFlagSet(mapFlagIndex.mapEventRunning, true)
 		scriptStopUserControl()	-- disables client, disables further touches ...
 		func()
 		scriptStartUserControl()
+		--mapFlagSet(mapFlagIndex.mapEventRunning, false)
 		inScript = false
 	end)
 end

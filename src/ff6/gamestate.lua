@@ -78,7 +78,9 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	partyIsOnASavePoint = 447,
 	disableSprintShoes = 449,
 	songOverride = 460,
-
+	disableRandomBattles = 461,	-- set by 'WarpAnimation' to false, never reset ever
+	enablePartySwitching = 462,
+	mapEventRunning = 463,
 	rareItem = 464,				-- 28 flags, 464-491
 	rareItem_pendant = 483,
 
@@ -191,6 +193,19 @@ print('mapFlagSet', flagIndex, value)
 			gameState.mapFlagBytes[k] &= ~mask
 		end
 	end
+
+	-- after setting check
+	if flagIndex == mapFlagIndex.enablePartySwitching then
+		for i=1,3 do
+			local hidden
+			if value then	-- enable switching <=> show all parties
+				hidden = false
+			else			-- disable switching <=> show only active party ...?
+				hidden = i ~= gameState.currentPartyIndex
+			end
+			gameState.client.armies[i].hidden = hidden
+		end
+	end
 end
 
 local mapFlagGet = gameState.mapFlagGet := |flagIndex|do
@@ -274,7 +289,7 @@ local characters = gameState.characters := table()
 
 
 -- same with gameState.view? make a temp obj?  cuz i'm lazy? hmm
--- same with gameState.dummyStage
+-- same with gameState.currentStage
 -- defined in src/ff6/scene.lua's init
 
 -- used in src/stages.lua's loadStage args.randomBattleIndex (which is generated-stage-specific)
@@ -404,11 +419,14 @@ print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(a
 		n.walkSpeed = getWalkSpeedFromFF6(2)
 	end
 
-	-- always show party on setMap?
+	-- always show party on setMap? nah, intro cutscene change to narshe shows your party there
+	-- only on entrance?  leave alone otherwise?
 	-- or only on entrance, and don't touch otherwise?
-	for _,e in ipairs(client.army.ents) do
-		e.hidden = false
-		e.solid = true
+	if args.entrance then
+		for _,e in ipairs(client.army.ents) do
+			e.hidden = false
+			e.solid = true
+		end
 	end
 
 	if args.useStartEvent then

@@ -3,16 +3,6 @@ return |stageArgs|do
 	local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 	local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 	local Stage = require 'stage'
-	stageArgs:insert{
-		name = "generated dummy",
-		voxelmap = "generated maps #3",	-- is this a good empty map?
-		sheet = sheetBlobIndexForName!["generated maps #3"],
-		palette = paletteBlobIndexForName!["generated maps #3"],
-		voxelmapCullSideFlags = 0,
-		useSunlight = false,
-		drawBackground = Stage.drawBackground_black,
-		onload = ||do end,
-	}
 
 	-- used in intro scene:
 
