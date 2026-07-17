@@ -264,6 +264,7 @@ spells = table.map(spells, |spell,i| do
 		spell.area = {0, 0}
 	elseif spell.name == 'TekMissile' then
 		spell.area = {1, 1}
+		spell.enemiesOnly = false	-- this was 'true' from its targeting set in dbgen, disable so you can do splash damage to yourself.
 	end
 
 	return spell,i+1

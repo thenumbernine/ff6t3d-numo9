@@ -404,16 +404,11 @@ print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(a
 		n.walkSpeed = getWalkSpeedFromFF6(2)
 	end
 
-	if args.async then	-- always hide party for 'async' 6B
-		for _,e in ipairs(client.army.ents) do
-			e.hidden = true
-			e.solid = false
-		end
-	else --elseif args.entrance then	-- always show party when walking through doors
-		for _,e in ipairs(client.army.ents) do
-			e.hidden = false
-			e.solid = true
-		end
+	-- always show party on setMap?
+	-- or only on entrance, and don't touch otherwise?
+	for _,e in ipairs(client.army.ents) do
+		e.hidden = false
+		e.solid = true
 	end
 
 	if args.useStartEvent then
