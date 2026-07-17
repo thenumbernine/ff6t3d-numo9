@@ -173,7 +173,7 @@ local skills = table{
 	createSpellSkill('Grey Magic', 'Oracle', {26, 30, 31, 32, 33, 35, 37, 39, 40, 41, 42, 45}),
 	createSpellSkill('Time Magic', 'Time Mage', {27, 28, 34, 36, 43, 44}),
 	createSpellSkill('White Magic', 'WhiteMage', {25, 29, 38, 46, 47, 48, 49, 50, 51, 52, 53, 54}),
-	createSpellSkill('SwdTech', 'Samurai', range(87, 93)),-- TODO - missing the last swdtech, "Cleave"
+	createSpellSkill('SwdTech', 'Samurai', range(86, 93)),
 	createSpellSkill('Blitz', 'Monk', range(94, 101)),
 	createSpellSkill('Blue Magic', 'BlueMage', range(140, 165)),
 	createSpellSkill('Luck', 'Gambler', {126, 127, 128, 129, 130, 131, 255}),

@@ -7613,7 +7613,7 @@ return {
 	},
 	[368] = {	--  0x0fbe85-0x0fbe93
 		act=|:|do
-			pickAttack(85, 238, 238)	-- options: Joker Doom, Battle, Battle
+			pickAttack(85, 238, 238)	-- options: Dispatch, Battle, Battle
 		end,
 		react=|:|do
 			if wasTargeted()

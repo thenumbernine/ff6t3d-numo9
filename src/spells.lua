@@ -171,16 +171,9 @@ Spell.runAnimEffectAtPos = |:, effectNo, x, y, z, client|do
 end
 
 
-local BeamSpell = Spell:subclass()
-
--- can I just override BeamSpell.range?
--- maybe in the src/ff6/spells.lua table, which is autogen right now ...
--- maybe later I'll change it in the autogen script...
-BeamSpell.getTargetRange = |:,args| {3,3}
-BeamSpell.rangeExcludesCaster = true
 
 -- traceline along some fixed distance
-BeamSpell.getAreaGenerator = |:,args|do
+local beamAreaGenerator = |:,args|do
 	local ent = args!.ent
 	local startPos = ent.standPos:clone()
 	return |targetPos|do
@@ -195,6 +188,26 @@ BeamSpell.getAreaGenerator = |:,args|do
 			end
 		end
 		return tiles
+	end
+end
+
+local sprayAreaGenerator = |:,args|do
+	local ent = args!.ent
+	local battle = args!.battle
+	local startPos = ent.standPos:clone()
+	return |targetPos|do
+		local delta = (targetPos - startPos):unit()
+		-- range cuz it's an angle spray from the caster
+		-- or do area and give its area the same range, idk, either way.
+		local rangeinfo = self:getTargetRange()
+		-- tempted ot make this a skill arg, 'areaAngleRange', set to filter tiles...
+		return battle:calcTargetingTiles{
+			start = startPos,
+			horz = rangeinfo[1],
+			vert = rangeinfo[2],
+		}:filteri(|tile|(
+			(tile - startPos):unit():dot(delta) > math.cos(math.rad(60))
+		))
 	end
 end
 
@@ -220,7 +233,10 @@ end
 --]]
 
 -- and idk why but I made spells[] usage 1-based so ...
+-- (the source table src/ff6/spells is 0-based, hence table.map)
 spells = table.map(spells, |spell,i| do
+	setmetatable(spell, Spell)
+
 	-- insert default range based on targeting while we're here
 	for k,v in pairs(require 'dbgen'.buildRangeFromTargetingFlags(spell.targeting)) do
 		spell[k] = v
@@ -229,16 +245,21 @@ spells = table.map(spells, |spell,i| do
 	-- battleAnimSets is 0-based...
 	spell.battleAnimSet = battleAnimSets[i]
 
-	if spell.name == 'Fire Beam'
-	or spell.name == 'Bolt Beam'
-	or spell.name == 'Ice Beam'
+	-- magitek actions:
+	-- (tempting to just port all spells to actions by hand....)
+	if spell.name == 'Fire Beam'	-- 131
+	or spell.name == 'Bolt Beam'	-- 132
+	or spell.name == 'Ice Beam'		-- 133
 	then
-		setmetatable(spell, BeamSpell)
-	else
-		setmetatable(spell, Spell)
-	end
-
-	if spell.name == 'Heal Force' then
+		spell.range = {3,3}
+		spell.rangeExcludesCaster = true
+		spell.getAreaGenerator = beamAreaGenerator
+	elseif i == 134					-- Bio Blast for Magitek (not Bio Blast for Tools)
+	or i == 136						-- Confuser
+	then
+		spell.rangeExcludesCaster = true
+		spell.getAreaGenerator = sprayAreaGenerator
+	elseif spell.name == 'Heal Force' then
 		spell.range = {1, 3}
 		spell.area = {0, 0}
 	elseif spell.name == 'TekMissile' then

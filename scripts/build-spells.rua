@@ -1,0 +1,12 @@
+#!/usr/bin/env rua
+-- this is just running the ff6 run-* script and piping into the right file
+
+-- chdir to the script's location
+path(arg[0]):getdir():cd()
+
+local spellfn = path'../src/ff6/spells.lua'
+print(os.exec('../../../ff6/run-spells.lua ../../../ff6/ff3usa.sfc hideAddrs > '..spellfn))
+
+assert(spellfn:write((
+	assert(spellfn:read()):gsub('^.-spells =', 'return')
+)))

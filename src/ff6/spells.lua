@@ -43,7 +43,7 @@ return {
 		cost = 3,
 		power = 25,
 		hitChance = 100,
-		attributes = {Poison},
+		attributes = {"Poison"},
 	},
 	[4] = {
 		name="🔴Drain",
@@ -102,7 +102,7 @@ return {
 		cost = 26,
 		power = 53,
 		hitChance = 120,
-		attributes = {Poison},
+		attributes = {"Poison"},
 	},
 	[9] = {
 		name="🔴Fire 3",
@@ -148,7 +148,7 @@ return {
 		cost = 25,
 		missIfImmuneToStatus = true,
 		hitChance = 120,
-		attributes = {Petrify},
+		attributes = {"Petrify"},
 	},
 	[13] = {
 		name="🔴Doom",
@@ -312,7 +312,7 @@ return {
 		cost = 5,
 		missIfImmuneToStatus = true,
 		hitChance = 120,
-		attributes = {Slow},
+		attributes = {"Slow"},
 	},
 	[26] = {
 		name="🔵Rasp",
@@ -334,7 +334,7 @@ return {
 		cost = 8,
 		missIfImmuneToStatus = true,
 		hitChance = 100,
-		attributes = {Mute},
+		attributes = {"Mute"},
 	},
 	[28] = {
 		name="🔵Safe",
@@ -343,7 +343,7 @@ return {
 		runic = true,
 		alwaysHit = true,
 		cost = 12,
-		attributes = {Safe},
+		attributes = {"Safe"},
 	},
 	[29] = {
 		name="🔵Sleep",
@@ -353,7 +353,7 @@ return {
 		cost = 5,
 		missIfImmuneToStatus = true,
 		hitChance = 111,
-		attributes = {Sleep},
+		attributes = {"Sleep"},
 	},
 	[30] = {
 		name="🔵Muddle",
@@ -363,7 +363,7 @@ return {
 		cost = 8,
 		missIfImmuneToStatus = true,
 		hitChance = 94,
-		attributes = {Confuse},
+		attributes = {"Confuse"},
 	},
 	[31] = {
 		name="🔵Haste",
@@ -372,7 +372,7 @@ return {
 		runic = true,
 		alwaysHit = true,
 		cost = 10,
-		attributes = {Haste},
+		attributes = {"Haste"},
 	},
 	[32] = {
 		name="🔵Stop",
@@ -382,7 +382,7 @@ return {
 		cost = 10,
 		missIfImmuneToStatus = true,
 		hitChance = 100,
-		attributes = {Stop},
+		attributes = {"Stop"},
 	},
 	[33] = {
 		name="🔵Bserk",
@@ -392,7 +392,7 @@ return {
 		cost = 16,
 		missIfImmuneToStatus = true,
 		hitChance = 150,
-		attributes = {Berzerk},
+		attributes = {"Berzerk"},
 	},
 	[34] = {
 		name="🔵Float",
@@ -403,7 +403,7 @@ return {
 		runic = true,
 		alwaysHit = true,
 		cost = 17,
-		attributes = {Float},
+		attributes = {"Float"},
 	},
 	[35] = {
 		name="🔵Imp",
@@ -414,7 +414,7 @@ return {
 		cost = 10,
 		missIfImmuneToStatus = true,
 		hitChance = 100,
-		attributesToggled = {Imp},
+		attributesToggled = {"Imp"},
 	},
 	[36] = {
 		name="🔵Rflect",
@@ -423,7 +423,7 @@ return {
 		runic = true,
 		alwaysHit = true,
 		cost = 22,
-		attributes = {Reflect},
+		attributes = {"Reflect"},
 	},
 	[37] = {
 		name="🔵Shell",
@@ -432,7 +432,7 @@ return {
 		runic = true,
 		alwaysHit = true,
 		cost = 15,
-		attributes = {Shell},
+		attributes = {"Shell"},
 	},
 	[38] = {
 		name="🔵Vanish",
@@ -442,7 +442,7 @@ return {
 		runic = true,
 		alwaysHit = true,
 		cost = 18,
-		attributesToggled = {Clear},
+		attributesToggled = {"Clear"},
 	},
 	[39] = {
 		name="🔵Haste2",
@@ -451,7 +451,7 @@ return {
 		runic = true,
 		alwaysHit = true,
 		cost = 38,
-		attributes = {Haste},
+		attributes = {"Haste"},
 	},
 	[40] = {
 		name="🔵Slow 2",
@@ -461,7 +461,7 @@ return {
 		cost = 26,
 		missIfImmuneToStatus = true,
 		hitChance = 150,
-		attributes = {Slow},
+		attributes = {"Slow"},
 	},
 	[41] = {
 		name="🔵Osmose",
@@ -508,7 +508,7 @@ return {
 		runic = true,
 		alwaysHit = true,
 		cost = 25,
-		attributesRemoved = {Clear, Image, Berzerk, Regen, Slow, Haste, Stop, Shell, Safe, Reflect, Reraise, Float},
+		attributesRemoved = {"Clear", "Image", "Berzerk", "Regen", "Slow", "Haste", "Stop", "Shell", "Safe", "Reflect", "Reraise", "Float"},
 	},
 	[45] = {
 		name="⚪Cure",
@@ -594,7 +594,7 @@ return {
 		runic = true,
 		alwaysHit = true,
 		cost = 3,
-		attributesRemoved = {Poison, Seizure},
+		attributesRemoved = {"Poison", "Seizure"},
 	},
 	[51] = {
 		name="⚪Remedy",
@@ -605,7 +605,7 @@ return {
 		runic = true,
 		alwaysHit = true,
 		cost = 15,
-		attributesRemoved = {Dark, Poison, Petrify, Mute, Confuse, Seizure, Sleep, Slow, Stop},
+		attributesRemoved = {"Dark", "Poison", "Petrify", "Mute", "Confuse", "Seizure", "Sleep", "Slow", "Stop"},
 	},
 	[52] = {
 		name="⚪Regen",
@@ -615,7 +615,7 @@ return {
 		runic = true,
 		alwaysHit = true,
 		cost = 10,
-		attributes = {Regen},
+		attributes = {"Regen"},
 	},
 	[53] = {
 		name="⚪Life 3",
@@ -625,7 +625,7 @@ return {
 		runic = true,
 		alwaysHit = true,
 		cost = 50,
-		attributes = {Reraise},
+		attributes = {"Reraise"},
 	},
 	[54] = {
 		name="Bolt Fist",
@@ -668,7 +668,7 @@ return {
 		cannotReflect = true,
 		cost = 16,
 		hitChance = 136,
-		attributes = {Mute},
+		attributes = {"Mute"},
 	},
 	[58] = {
 		name="Earth Aura",
@@ -694,7 +694,7 @@ return {
 		cost = 45,
 		missIfImmuneToStatus = true,
 		hitChance = 96,
-		attributes = {Petrify},
+		attributes = {"Petrify"},
 	},
 	[60] = {
 		name="Chaos Wing",
@@ -726,7 +726,7 @@ return {
 		cost = 28,
 		missIfImmuneToStatus = true,
 		hitChance = 128,
-		attributes = {Confuse},
+		attributes = {"Confuse"},
 	},
 	[63] = {
 		name="Sonic Dive",
@@ -832,7 +832,7 @@ return {
 		cannotReflect = true,
 		alwaysHit = true,
 		cost = 18,
-		attributes = {Regen},
+		attributes = {"Regen"},
 	},
 	[72] = {
 		name="Wall",
@@ -841,7 +841,7 @@ return {
 		cannotReflect = true,
 		alwaysHit = true,
 		cost = 30,
-		attributes = {Shell},
+		attributes = {"Shell"},
 	},
 	[73] = {
 		name="Ruby Power",
@@ -850,7 +850,7 @@ return {
 		cannotReflect = true,
 		alwaysHit = true,
 		cost = 36,
-		attributes = {Reflect},
+		attributes = {"Reflect"},
 	},
 	[74] = {
 		name="Fader",
@@ -859,7 +859,7 @@ return {
 		cannotReflect = true,
 		alwaysHit = true,
 		cost = 38,
-		attributes = {Clear},
+		attributes = {"Clear"},
 	},
 	[75] = {
 		name="Reviver",
@@ -889,7 +889,7 @@ return {
 		cannotReflect = true,
 		alwaysHit = true,
 		cost = 30,
-		attributesRemoved = {Dark, Poison, Petrify, Mute, Confuse, Seizure, Sleep, Slow, Stop},
+		attributesRemoved = {"Dark", "Poison", "Petrify", "Mute", "Confuse", "Seizure", "Sleep", "Slow", "Stop"},
 	},
 	[78] = {
 		name="Moon Song",
@@ -898,7 +898,7 @@ return {
 		cannotReflect = true,
 		alwaysHit = true,
 		cost = 70,
-		attributes = {Image},
+		attributes = {"Image"},
 	},
 	[79] = {
 		name="Group Hug",
@@ -994,7 +994,7 @@ return {
 		alwaysHit = true,
 		oneSixteenthOfMax = true,
 		power = 8,
-		attributes = {Seizure},
+		attributes = {"Seizure"},
 	},
 	[88] = {
 		name="Quadra Slam",
@@ -1033,7 +1033,7 @@ return {
 		power = 97,
 		hitChance = 140,
 		specialAbility = 63,
-		attributes = {Stop},
+		attributes = {"Stop"},
 	},
 	[91] = {
 		name="Quadra Slice",
@@ -1119,7 +1119,7 @@ return {
 		alwaysHit = true,
 		power = 1,
 		specialAbility = 21,
-		attributesRemoved = {Dark, Poison, Mute, Seizure},
+		attributesRemoved = {"Dark", "Poison", "Mute", "Seizure"},
 	},
 	[98] = {
 		name="Air Blade",
@@ -1145,7 +1145,7 @@ return {
 		alwaysHit = true,
 		power = 200,
 		specialAbility = 22,
-		attributesRemoved = {Dark, Zombie, Poison, Imp, Petrify, Countdown, Mute, Berzerk, Confuse, Seizure, Sleep, Slow, Stop, Frozen},
+		attributesRemoved = {"Dark", "Zombie", "Poison", "Imp", "Petrify", "Countdown", "Mute", "Berzerk", "Confuse", "Seizure", "Sleep", "Slow", "Stop", "Frozen"},
 	},
 	[100] = {
 		name="Bum Rush",
@@ -1193,7 +1193,7 @@ return {
 		randomizeTarget = true,
 		cannotReflect = true,
 		alwaysHit = true,
-		attributesRemoved = {Dark, Poison, Petrify, Mute, Confuse, Seizure, Sleep, Slow, Stop},
+		attributesRemoved = {"Dark", "Poison", "Petrify", "Mute", "Confuse", "Seizure", "Sleep", "Slow", "Stop"},
 	},
 	[105] = {
 		name="Sand Storm",
@@ -1232,7 +1232,7 @@ return {
 		retargetDead = true,
 		missIfImmuneToStatus = true,
 		hitChance = 120,
-		attributes = {Confuse},
+		attributes = {"Confuse"},
 	},
 	[109] = {
 		name="Land Slide",
@@ -1252,7 +1252,7 @@ return {
 		alwaysHit = true,
 		oneSixteenthOfMax = true,
 		power = 10,
-		attributes = {Seizure},
+		attributes = {"Seizure"},
 	},
 	[111] = {
 		name="El Nino",
@@ -1294,7 +1294,7 @@ return {
 		alwaysHit = true,
 		oneSixteenthOfMax = true,
 		power = 12,
-		attributes = {Seizure},
+		attributes = {"Seizure"},
 	},
 	[115] = {
 		name="Snowball",
@@ -1305,7 +1305,7 @@ return {
 		alwaysHit = true,
 		oneSixteenthOfMax = true,
 		power = 8,
-		attributes = {Seizure},
+		attributes = {"Seizure"},
 	},
 	[116] = {
 		name="Surge",
@@ -1326,7 +1326,7 @@ return {
 		retargetDead = true,
 		power = 50,
 		hitChance = 96,
-		attributes = {Petrify},
+		attributes = {"Petrify"},
 	},
 	[118] = {
 		name="Wombat",
@@ -1344,7 +1344,7 @@ return {
 		randomizeTarget = true,
 		cannotReflect = true,
 		alwaysHit = true,
-		attributes = {Haste},
+		attributes = {"Haste"},
 	},
 	[120] = {
 		name="Tapir",
@@ -1354,7 +1354,7 @@ return {
 		cures = true,
 		alwaysHit = true,
 		specialAbility = 23,
-		attributesRemoved = {Dark, Zombie, Poison, Imp, Petrify, Countdown, Mute, Berzerk, Confuse, Seizure, Sleep, Slow, Stop},
+		attributesRemoved = {"Dark", "Zombie", "Poison", "Imp", "Petrify", "Countdown", "Mute", "Berzerk", "Confuse", "Seizure", "Sleep", "Slow", "Stop"},
 	},
 	[121] = {
 		name="Whump",
@@ -1376,7 +1376,7 @@ return {
 		cures = true,
 		alwaysHit = true,
 		power = 100,
-		attributesRemoved = {Dark, Zombie, Poison, Petrify, Countdown, Mute, Berzerk, Confuse, Seizure, Sleep, Slow, Stop, Frozen},
+		attributesRemoved = {"Dark", "Zombie", "Poison", "Petrify", "Countdown", "Mute", "Berzerk", "Confuse", "Seizure", "Sleep", "Slow", "Stop", "Frozen"},
 	},
 	[123] = {
 		name="Pois. Frog",
@@ -1386,7 +1386,7 @@ return {
 		retargetDead = true,
 		alwaysHit = true,
 		power = 56,
-		attributes = {Poison},
+		attributes = {"Poison"},
 	},
 	[124] = {
 		name="Ice Rabbit",
@@ -1409,7 +1409,7 @@ return {
 		retargetDead = true,
 		alwaysHit = true,
 		power = 20,
-		attributes = {Poison},
+		attributes = {"Poison"},
 	},
 	[126] = {
 		name="Flash",
@@ -1420,7 +1420,7 @@ return {
 		retargetDead = true,
 		power = 42,
 		hitChance = 128,
-		attributes = {Dark},
+		attributes = {"Dark"},
 	},
 	[127] = {
 		name="Chocobop",
@@ -1489,7 +1489,7 @@ return {
 		retargetDead = true,
 		alwaysHit = true,
 		power = 60,
-		attributes = {Poison, Seizure},
+		attributes = {"Poison", "Seizure"},
 	},
 	[135] = {
 		name="Heal Force",
@@ -1508,7 +1508,7 @@ return {
 		retargetDead = true,
 		missIfImmuneToStatus = true,
 		hitChance = 128,
-		attributes = {Confuse},
+		attributes = {"Confuse"},
 	},
 	[137] = {
 		name="X-fer",
@@ -1529,7 +1529,7 @@ return {
 		retargetDead = true,
 		alwaysHit = true,
 		power = 58,
-		attributes = {Seizure},
+		attributes = {"Seizure"},
 	},
 	[139] = {
 		name="Condemned",
@@ -1541,7 +1541,7 @@ return {
 		alwaysHit = true,
 		cost = 20,
 		missIfImmuneToStatus = true,
-		attributes = {Countdown},
+		attributes = {"Countdown"},
 	},
 	[140] = {
 		name="Roulette",
@@ -1615,7 +1615,7 @@ return {
 		lore = true,
 		alwaysHit = true,
 		cost = 80,
-		attributes = {Shell, Safe},
+		attributes = {"Shell", "Safe"},
 	},
 	[146] = {
 		name="Revenge",
@@ -1685,7 +1685,7 @@ return {
 		missIfImmuneToStatus = true,
 		showMessage = true,
 		hitChance = 3,
-		attributes = {Confuse},
+		attributes = {"Confuse"},
 	},
 	[151] = {
 		name="Reflect???",
@@ -1697,7 +1697,7 @@ return {
 		missIfImmuneToStatus = true,
 		showMessage = true,
 		specialAbility = 28,
-		attributes = {Dark, Mute, Slow},
+		attributes = {"Dark", "Mute", "Slow"},
 	},
 	[152] = {
 		name="L? Pearl",
@@ -1757,7 +1757,7 @@ return {
 		cost = 32,
 		missIfImmuneToStatus = true,
 		hitChance = 100,
-		attributes = {Dark, Poison, Imp, Mute, Confuse, Sleep},
+		attributes = {"Dark", "Poison", "Imp", "Mute", "Confuse", "Sleep"},
 	},
 	[157] = {
 		name="Pep Up",
@@ -1773,7 +1773,7 @@ return {
 		cost = 1,
 		power = 16,
 		specialAbility = 32,
-		attributesRemoved = {Dark, Zombie, Poison, Petrify, Countdown, NearFatal, Mute, Berzerk, Confuse, Seizure, Sleep, Slow, Stop},
+		attributesRemoved = {"Dark", "Zombie", "Poison", "Petrify", "Countdown", "NearFatal", "Mute", "Berzerk", "Confuse", "Seizure", "Sleep", "Slow", "Stop"},
 	},
 	[158] = {
 		name="Rippler",
@@ -1787,7 +1787,7 @@ return {
 		showMessage = true,
 		hitChance = 111,
 		specialAbility = 33,
-		attributes = {Dark, Zombie, Poison, Clear, Imp, Countdown, Image, Mute, Berzerk, Confuse, Seizure, Sleep, Regen, Slow, Haste, Stop, Shell, Safe, Reflect, Reraise, Float},
+		attributes = {"Dark", "Zombie", "Poison", "Clear", "Imp", "Countdown", "Image", "Mute", "Berzerk", "Confuse", "Seizure", "Sleep", "Regen", "Slow", "Haste", "Stop", "Shell", "Safe", "Reflect", "Reraise", "Float"},
 	},
 	[159] = {
 		name="Stone",
@@ -1801,7 +1801,7 @@ return {
 		showMessage = true,
 		hitChance = 75,
 		specialAbility = 34,
-		attributes = {Confuse},
+		attributes = {"Confuse"},
 	},
 	[160] = {
 		name="Quasar",
@@ -1848,7 +1848,7 @@ return {
 		missIfImmuneToStatus = true,
 		showMessage = true,
 		hitChance = 100,
-		attributesToggled = {Imp},
+		attributesToggled = {"Imp"},
 	},
 	[164] = {
 		name="Clear",
@@ -1857,7 +1857,7 @@ return {
 		alwaysHit = true,
 		cost = 20,
 		specialAbility = 69,
-		attributes = {Dark, Poison, Imp, Countdown, Mute, Confuse, Seizure, Sleep, Stop},
+		attributes = {"Dark", "Poison", "Imp", "Countdown", "Mute", "Confuse", "Seizure", "Sleep", "Stop"},
 	},
 	[165] = {
 		name="Virite",
@@ -1869,7 +1869,7 @@ return {
 		cost = 20,
 		power = 20,
 		hitChance = 80,
-		attributes = {Poison},
+		attributes = {"Poison"},
 	},
 	[166] = {
 		name="ChokeSmoke",
@@ -1881,7 +1881,7 @@ return {
 		cost = 20,
 		missIfImmuneToStatus = true,
 		showMessage = true,
-		attributes = {Zombie},
+		attributes = {"Zombie"},
 	},
 	[167] = {
 		name="Schiller",
@@ -1891,7 +1891,7 @@ return {
 		cost = 20,
 		missIfImmuneToStatus = true,
 		hitChance = 80,
-		attributes = {Dark},
+		attributes = {"Dark"},
 	},
 	[168] = {
 		name="Lullaby",
@@ -1901,7 +1901,7 @@ return {
 		cost = 20,
 		missIfImmuneToStatus = true,
 		hitChance = 90,
-		attributes = {Sleep},
+		attributes = {"Sleep"},
 	},
 	[169] = {
 		name="Acid Rain",
@@ -1914,7 +1914,7 @@ return {
 		cost = 20,
 		power = 25,
 		hitChance = 100,
-		attributes = {Seizure},
+		attributes = {"Seizure"},
 	},
 	[170] = {
 		name="Confusion",
@@ -1924,7 +1924,7 @@ return {
 		cost = 20,
 		missIfImmuneToStatus = true,
 		hitChance = 68,
-		attributes = {Confuse},
+		attributes = {"Confuse"},
 	},
 	[171] = {
 		name="Megazerk",
@@ -1933,7 +1933,7 @@ return {
 		runic = true,
 		alwaysHit = true,
 		cost = 20,
-		attributes = {Berzerk},
+		attributes = {"Berzerk"},
 	},
 	[172] = {
 		name="Mute",
@@ -1943,7 +1943,7 @@ return {
 		cost = 20,
 		missIfImmuneToStatus = true,
 		hitChance = 90,
-		attributes = {Mute},
+		attributes = {"Mute"},
 	},
 	[173] = {
 		name="Net",
@@ -1953,7 +1953,7 @@ return {
 		cost = 20,
 		missIfImmuneToStatus = true,
 		hitChance = 100,
-		attributes = {Stop},
+		attributes = {"Stop"},
 	},
 	[174] = {
 		name="Slimer",
@@ -1963,7 +1963,7 @@ return {
 		cost = 20,
 		missIfImmuneToStatus = true,
 		hitChance = 100,
-		attributes = {Slow},
+		attributes = {"Slow"},
 	},
 	[175] = {
 		name="Delta Hit",
@@ -1973,7 +1973,7 @@ return {
 		alwaysHit = true,
 		cost = 20,
 		missIfImmuneToStatus = true,
-		attributes = {Petrify},
+		attributes = {"Petrify"},
 	},
 	[176] = {
 		name="Entwine",
@@ -1983,7 +1983,7 @@ return {
 		alwaysHit = true,
 		cost = 20,
 		missIfImmuneToStatus = true,
-		attributes = {Slow},
+		attributes = {"Slow"},
 	},
 	[177] = {
 		name="Blaster",
@@ -2008,7 +2008,7 @@ return {
 		cost = 20,
 		power = 15,
 		hitChance = 75,
-		attributes = {NearFatal},
+		attributes = {"NearFatal"},
 	},
 	[179] = {
 		name="Fire Ball",
@@ -2143,7 +2143,7 @@ return {
 		retargetDead = true,
 		alwaysHit = true,
 		cost = 20,
-		attributes = {Safe, Reflect},
+		attributes = {"Safe", "Reflect"},
 	},
 	[192] = {
 		name="Fallen One",
@@ -2176,7 +2176,7 @@ return {
 		runic = true,
 		alwaysHit = true,
 		cost = 20,
-		attributesRemoved = {Float},
+		attributesRemoved = {"Float"},
 	},
 	[196] = {
 		name="Mind Blast",
@@ -2186,7 +2186,7 @@ return {
 		missIfImmuneToStatus = true,
 		hitChance = 110,
 		specialAbility = 40,
-		attributes = {Dark, Zombie, Poison, Imp, Petrify, Countdown, Mute, Berzerk, Confuse, Seizure, Sleep, Slow, Stop},
+		attributes = {"Dark", "Zombie", "Poison", "Imp", "Petrify", "Countdown", "Mute", "Berzerk", "Confuse", "Seizure", "Sleep", "Slow", "Stop"},
 	},
 	[197] = {
 		name="N. Cross",
@@ -2199,7 +2199,7 @@ return {
 		showMessage = true,
 		hitChance = 90,
 		specialAbility = 41,
-		attributes = {Frozen},
+		attributes = {"Frozen"},
 	},
 	[198] = {
 		name="Flare Star",
@@ -2230,7 +2230,7 @@ return {
 		cannotReflect = true,
 		alwaysHit = true,
 		specialAbility = 46,
-		attributesRemoved = {Slow},
+		attributesRemoved = {"Slow"},
 	},
 	[201] = {
 		name="R.Polarity",
@@ -2305,7 +2305,7 @@ return {
 		cost = 20,
 		missIfImmuneToStatus = true,
 		showMessage = true,
-		attributes = {Frozen},
+		attributes = {"Frozen"},
 	},
 	[208] = {
 		name="Tentacle",
@@ -2325,7 +2325,7 @@ return {
 		retargetDead = true,
 		alwaysHit = true,
 		power = 118,
-		attributes = {Seizure},
+		attributes = {"Seizure"},
 	},
 	[210] = {
 		name="Train",
@@ -2333,7 +2333,7 @@ return {
 		cannotReflect = true,
 		retargetDead = true,
 		alwaysHit = true,
-		attributes = {Dark, Mute},
+		attributes = {"Dark", "Mute"},
 	},
 	[211] = {
 		name="Evil Toot",
@@ -2343,7 +2343,7 @@ return {
 		missIfImmuneToStatus = true,
 		hitChance = 120,
 		specialAbility = 59,
-		attributes = {Dark, Poison, Imp, Countdown, Berzerk, Confuse, Seizure, Slow},
+		attributes = {"Dark", "Poison", "Imp", "Countdown", "Berzerk", "Confuse", "Seizure", "Slow"},
 	},
 	[212] = {
 		name="Grav Bomb",
@@ -2376,7 +2376,7 @@ return {
 		cost = 20,
 		missIfImmuneToStatus = true,
 		hitChance = 62,
-		attributes = {Dark, Imp, Countdown, Mute, Confuse, Float},
+		attributes = {"Dark", "Imp", "Countdown", "Mute", "Confuse", "Float"},
 	},
 	[215] = {
 		name="Shrapnel",
@@ -2428,7 +2428,7 @@ return {
 		cost = 20,
 		showMessage = true,
 		specialAbility = 55,
-		attributes = {Countdown},
+		attributes = {"Countdown"},
 	},
 	[221] = {
 		name="Missile",
@@ -2440,7 +2440,7 @@ return {
 		cost = 20,
 		power = 4,
 		hitChance = 126,
-		attributes = {Seizure},
+		attributes = {"Seizure"},
 	},
 	[222] = {
 		name="Goner",
@@ -2469,7 +2469,7 @@ return {
 		retargetDead = true,
 		alwaysHit = true,
 		missIfImmuneToStatus = true,
-		attributesRemoved = {Clear, Image, Regen, Haste, Shell, Safe, Reflect, Reraise, Float},
+		attributesRemoved = {"Clear", "Image", "Regen", "Haste", "Shell", "Safe", "Reflect", "Reraise", "Float"},
 	},
 	[225] = {
 		name="Phantasm",
@@ -2489,7 +2489,7 @@ return {
 		cost = 20,
 		missIfImmuneToStatus = true,
 		hitChance = 75,
-		attributes = {Petrify},
+		attributes = {"Petrify"},
 	},
 	[227] = {
 		name="Shock Wave",
@@ -2519,7 +2519,7 @@ return {
 		cost = 20,
 		missIfImmuneToStatus = true,
 		showMessage = true,
-		attributes = {Zombie},
+		attributes = {"Zombie"},
 	},
 	[230] = {
 		name="Gale Cut",
@@ -2662,7 +2662,7 @@ return {
 		retargetDead = true,
 		alwaysHit = true,
 		power = 140,
-		attributes = {Seizure},
+		attributes = {"Seizure"},
 	},
 	[244] = {
 		name="RoyalShock",
@@ -2775,7 +2775,7 @@ return {
 		cures = true,
 		alwaysHit = true,
 		power = 10,
-		attributesRemoved = {Dark, Poison, Sleep},
+		attributesRemoved = {"Dark", "Poison", "Sleep"},
 	},
 	[255] = {
 		name="??????????",

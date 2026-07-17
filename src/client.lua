@@ -122,16 +122,16 @@ local shorthandStat = {
 	hitChance = 'Hit%',
 	physEvade = 'Ev.%',
 }
-Client.StatWindow = Window:subclass()
-Client.StatWindow.init = |:, args| do
-	Client.StatWindow.super.init(self, args)
+local StatWindow = Window:subclass()
+StatWindow.init = |:, args| do
+	StatWindow.super.init(self, args)
 	self.pos.x = UI.size.x / 2
 	self.size.x = UI.size.x / 2
 	self:refreshBorder()
 	self:refresh()
 end
-Client.StatWindow.noInteraction = true
-Client.StatWindow.refresh = |:, field, equip|do
+StatWindow.noInteraction = true
+StatWindow.refresh = |:, field, equip|do
 	local ent = self.ent
 	if not ent then return end
 	local recordStats = |dest|do
@@ -184,6 +184,10 @@ Client.StatWindow.refresh = |:, field, equip|do
 	local gold = ent.player?.client?.gold
 	if gold then
 		lines:insert('gold '..tostring(gold))
+	end
+
+	if ent.attributes and #ent.attributes > 0 then
+		lines:insert('attributes: '..ent.attributes:mapi(|v| v.name):concat', ')
 	end
 
 	self:setLines(lines)
@@ -1289,7 +1293,7 @@ Client.ArmyWindow.init = |:, args| do
 
 	self.partyWin = args!.partyWin
 
-	self.statWin = Client.StatWindow{
+	self.statWin = StatWindow{
 		client = client,
 		ent = self.currentArmy.ents[1],
 	}
@@ -1427,7 +1431,7 @@ InspectTileWindow.init = |:, args| do
 	-- init statWin before calling super.init because
 	--  it calls onMove which calls chooseTile which references self.statWin
 	local client = args!.client
-	self.statWin = Client.StatWindow{
+	self.statWin = StatWindow{
 		client = client,
 		pos = vec2(1, 10),
 	}
@@ -1584,23 +1588,26 @@ Client.update = |:|do
 	local newX, newY, newZ = oldX, oldY, oldZ
 
 	-- left/right to turn camera handled above
-	if self:btnp'l2' then
-		local armyIndex = self.armies:find(self.army)
-		if armyIndex then
-			for try=1,#self.armies do
-				self.army = self.armies[armyIndex % #self.armies + 1]
-				-- armies with .hidden will be skipped
-				if not self.army.hidden then break end
+	if self:btnp'l2'
+	or self:btnp'r2'
+	then
+		local cycleArmy = |pm|do
+			local armyIndex = self.armies:findi(self.army)
+			if armyIndex then
+				for try=1,#self.armies do
+					local army = self.armies[armyIndex % #self.armies + 1]
+					-- armies with .hidden will be skipped
+					if not army.hidden then
+						self.army = army
+						return true
+					end
+				end
 			end
 		end
-	elseif self:btnp'r2' then
-		local armyIndex = self.armies:find(self.army)
-		if armyIndex then
-			for try=1,#self.armies do
-				self.army = self.armies[(armyIndex - 2) % #self.armies + 1]
-				-- armies with .hidden will be skipped
-				if not self.army.hidden then break end
-			end
+		if self:btnp'l2' then
+			cycleArmy(-1)
+		elseif self:btnp'r2' then
+			cycleArmy(1)
 		end
 	end
 

@@ -11,7 +11,7 @@ local attackDeadSoundBuffer = AudioBuffer('sound/wilhelm-scream.wav')
 local attackSound = AudioSource()
 --]]
 local class = require 'ext.class'
-local threads = require 'util'.threads
+local fork = require 'util'.fork
 local colors = require 'util'.colors
 local spells = require 'spells'
 
@@ -19,7 +19,7 @@ local spells = require 'spells'
 --singleton of damage calculations
 local Calc = class()
 
-function Calc:runSpellNamed(spellname, defender, attacker)
+Calc.runSpellNamed = |:,spellname, defender, attacker|do
 	local spell = spells[spellname]
 	if not spell then
 		print('WARNING: failed to find spell named '..tostring(spellname))
@@ -39,7 +39,7 @@ end
 
 -- TODO targeting - have it run before we get here, and pass us a list of units to operate on
 -- user may be nil in the case of using an item in the menu
-function Calc:useItemOnUnit(target, item, user)
+Calc.useItemOnUnit = |:,target, item, user|do
 	assert(target)
 	assert(item)
 
@@ -97,7 +97,7 @@ end
 
 
 -- TODO move multiple item targets inside, as it is outside atm?
-function Calc:castSpell(target, caster, spell, inmenu, multiTargetHalfDamgae)
+Calc.castSpell = |:,target, caster, spell, inmenu, multiTargetHalfDamgae|do
 	assert(target, 'castSpell missing target')
 	assert(spell, 'castSpell missing spell')
 	assert(caster, 'castSpell missing caster')
@@ -122,7 +122,7 @@ function Calc:castSpell(target, caster, spell, inmenu, multiTargetHalfDamgae)
 end
 
 -- weapon == nil means bare hands
-function Calc:physAttackWithWeapon(defender, attacker, weapon, weaponField)
+Calc.physAttackWithWeapon = |:,defender, attacker, weapon, weaponField|do
 	if not self:attackHits(defender, attacker, weapon) then
 		self:miss(defender)
 
@@ -158,7 +158,7 @@ function Calc:physAttackWithWeapon(defender, attacker, weapon, weaponField)
 	return hit
 end
 
-local function anyInCommon(a,b)
+local anyInCommon = |a,b|do
 	if not a then return false end
 	if not b then return false end
 	local c = {}
@@ -169,7 +169,7 @@ local function anyInCommon(a,b)
 	return false
 end
 
-function Calc:attackHits(defender, attacker, weapon, spell)
+Calc.attackHits = |:,defender, attacker, weapon, spell|do
 	local attackIsMagic = spell and not spell.physical
 
 	local hitChance
@@ -256,7 +256,7 @@ function Calc:attackHits(defender, attacker, weapon, spell)
 end
 
 
-function Calc:testStaminaHit(defender)
+Calc.testStaminaHit = |:,defender|do
 	return defender:stat'stamina' < math.random(0,127)
 end
 
@@ -280,7 +280,7 @@ otherwise just +1
 weapon.name == 'Sniper' ??? flags?
 ... works like 'Hawk Eye' bonus above
 --]]
-function Calc:dealDamage(defender, attacker, weapon, spell, multiTargetHalfDamage, weaponField)
+Calc.dealDamage = |:,defender, attacker, weapon, spell, multiTargetHalfDamage, weaponField|do
 --print('dealDamage weapon=',weapon and weapon.name,' spell=',spell and spell.name)
 
 	local attackIsMagic = spell and not spell.physical
@@ -327,7 +327,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multiTargetHalfDamag
 
 	local dmg = 0
 	if weapon and weapon.specialAction == 'dice' then
-		local function roll() return (math.random(0,15) % 6) + 1 end
+		local roll = || 1 + (math.random(0,15) % 6)
 		local rolls = {roll(), roll(), roll()}
 		dmg = rolls[1] * rolls[2] * rolls[3]
 		if weapon.hitChance == 3 then	-- fixed dice.  TODO - bake this into the db, rather than interpret it here
@@ -343,7 +343,7 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multiTargetHalfDamag
 --print('start',dmg)
 		if (weapon and weapon.oneSixteenthOfMax) or (spell and spell.oneSixteenthOfMax) then
 			local power
-			if spell then power = spell.power end
+			if spell then power = spell?.power ?? 0 end
 			if weapon and not power then power = weapon.physPower or weapon.pointsGiven end
 			if not power then power = 0 end
 
@@ -369,8 +369,9 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multiTargetHalfDamag
 					dmg = math.floor(dmg * 3 / 2)
 --print('monster bonus',dmg)
 				end
-				dmg = spell.power * 4 + math.floor(attacker.level * dmg * spell.power / 32)
---print('spell power',spell.power)
+				local spellPower = spell?.power ?? 0
+				dmg = spellPower * 4 + math.floor(attacker.level * dmg * spellPower / 32)
+--print('spell power',spellPower)
 --print('attacker level',attacker.level)
 --print('dmg',dmg)
 			else	-- physical
@@ -512,24 +513,24 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multiTargetHalfDamag
 	dmg = defender:getAttributeMethodModifier{method='modifyDamageReceived', value=dmg, attacker=attacker, weapon=weapon, spell=spell, attackElements=attackElements}
 	if not dmg then return end	-- if modifyDamageReceived explicitly returned 'false' then no more damage
 
---print('defender attributes:', table.unpack(table.mapi(defender.attributes, function(v) return v.name end)))
---print('after defender attributes: ',dmg)
+print('defender attributes:', table.unpack(table.mapi(defender.attributes, |v| v.name)))
+print('after defender attributes: ',dmg)
 
 	-- setting and removing attributes
 
 	local damageAttributes = (spell and spell.attributes) or (weapon and weapon.attributes)
---print('setting attributes ', table.unpack(damageAttributes or {}))
+print('setting attributes ', table.unpack(damageAttributes or {}))
 	if damageAttributes then
 		defender:setAttributes(damageAttributes)
 	end
 
 	local attributesRemoved = (spell and spell.attributesRemoved) or (weapon and weapon.attributesRemoved)
---print('removing attributes ', table.unpack(attributesRemoved or {}))
+print('removing attributes ', table.unpack(attributesRemoved or {}))
 	if attributesRemoved then
 		defender:removeAttributes(attributesRemoved)
 	end
 
---print('defender attributes:', table.unpack(table.mapi(defender.attributes, function(v) return v.name end)))
+print('defender attributes:', table.unpack(table.mapi(defender.attributes, |v| v.name)))
 
 	-- taking life and killing things
 
@@ -618,12 +619,12 @@ function Calc:dealDamage(defender, attacker, weapon, spell, multiTargetHalfDamag
 end
 
 -- kill + reaper
-function Calc:doomUnit(ent)
+Calc.doomUnit = |:,ent|do
 	-- TODO show the reaper ...
 	self:killUnit(ent)
 end
 
-function Calc:killUnit(ent)
+Calc.killUnit = |:,ent|do
 	ent.hp = 0
 	self:entDied(ent)
 end
@@ -631,7 +632,7 @@ end
 
 -- TODO - skip dead here?  and require all who use this to raise/kill who they are first?
 -- that way poisons and regens who call this (or whoever else) wont have to explicitly test for dead
-function Calc:adjustPoints(defender, dmg, affectsMP, givesLife)
+Calc.adjustPoints = |:,defender, dmg, affectsMP, givesLife|do
 	-- used for counter - flag for whether we took damage this turn
 	-- note that, rather than flag attacks 'non-counter-able', i'm flagging all heals as non-counter-able
 	-- this means absorbing elements prevents counter
@@ -708,7 +709,7 @@ function Calc:adjustPoints(defender, dmg, affectsMP, givesLife)
 			local lastFrame = defender.frameIndex
 			defender.seq = 'pain'
 			defender.frameIndex = nil
-			threads:add(function()
+			fork(||do
 				-- or shake while you do that too or something?
 				if defender.battle then	-- TODO - battle is going away by this point...
 					defender:runAnim'pain'
@@ -726,7 +727,7 @@ function Calc:adjustPoints(defender, dmg, affectsMP, givesLife)
 	end
 end
 
-function Calc:entDied(ent)
+Calc.entDied = |:,ent|do
 	ent:setDead(true)
 
 	--attackSound:setBuffer(attackDeadSoundBuffer)
@@ -738,7 +739,7 @@ function Calc:entDied(ent)
 	end
 end
 
-function Calc:miss(who)
+Calc.miss = |:,who|do
 	if who.battle then
 		TextObj{
 			stage = who.battle.stage,

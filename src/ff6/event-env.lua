@@ -357,8 +357,8 @@ but sometimes this is called with preceding/interspersed 255's,
 meaning it looks like it is used for rearranging the party?
 --]]
 partySetChars = |...|do
+print('partySetChars', ...)
 	partyCharacterIndexes = {...}
---print('partySetChars', ...)
 	--[[ first remove all in currentPartyIndex
 	for i=1,4 do
 		party_moveCharTo(gameState.partyCharIndexes[gameState.currentPartyIndex][i], 4)
@@ -375,7 +375,7 @@ end
 -- but this is called lots in the intro script while there isnt yet given control...
 -- maybe it means "set the user-controlled party" ?
 partySetActive = |partyIndex|do
---print('partySetActive('..partyIndex..')')
+print('partySetActive', partyIndex)
 	assert.ge(partyIndex, 1)
 	assert.le(partyIndex, 3)
 	-- what does partySetActive(0) mean?
@@ -404,14 +404,17 @@ end
 -- let me guess, this copies from 'partySetChars' sram contents to 'charSetParty' whatever contents
 -- it usually come right after objSetVisible on 49, 50, 51, 52
 updateParty=||do
+print('updateParty')
 end
 
 -- cmd 0x7b
 restorePreviousParty=||do
+print('restorePreviousParty')
 end
 
 -- cmd 0x82
 resetPreviousParty=||do
+print('resetPreviousParty')
 end
 
 -- this is run from object-script mode I guess?
