@@ -40,7 +40,7 @@ local InspectTileWindow
 
 
 -- used a lot by the window system
-local drawJob = |job, x,y, seq|do
+local drawJob = |job, x,y, seq, palBlob, palOfs|do
 	if not job then return end
 	local frame = animGetFrame(
 		anims[job.sprite],
@@ -50,8 +50,8 @@ local drawJob = |job, x,y, seq|do
 	)
 	if not frame then return end
 
-	local palette = job.palette or 0
-	local paletteOffset = job.paletteOffset or 0
+	local palette = job.palette or palBlob or 0
+	local paletteOffset = job.paletteOffset or palOfs or 0
 	poke(ramaddr'paletteBlobIndex', palette)
 
 	spr(
@@ -298,10 +298,14 @@ Client.BattleWindow.refresh = |:|do
 		draw = |:| do
 			Window.draw(self)
 			-- add on our char here
+			local job = currentEnt.job
 			drawJob(
-				currentEnt.job,
+				job,
 				8 * (self.pos.x),
-				8 * (self.pos.y)
+				8 * (self.pos.y),
+				nil,	-- seq
+				currentEnt.palette,
+				currentEnt.paletteOffset
 			)
 		end,
 	}
@@ -1347,7 +1351,9 @@ Client.ArmyWindow.refresh = |:|do
 					ent.job,
 					self.border.min.x << 3,
 					y + 8,
-					sel and 'cheer' or 'stand'
+					sel and 'cheer' or 'stand',
+					ent.palette,
+					ent.paletteOffset
 				)
 			end,
 		}
@@ -1411,7 +1417,9 @@ Client.PartyWindow.refresh = |:|do
 							ent.job,
 							((self.border.min.x - 2) << 3) + (i << 4) + ((armyIndexOffset & 1) << 3) + 8,
 							y,
-							sel and 'cheer' or 'stand'
+							sel and 'cheer' or 'stand',
+							ent.palette,
+							ent.paletteOffset
 						)
 					end
 				end,

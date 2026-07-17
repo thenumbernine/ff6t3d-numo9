@@ -513,24 +513,24 @@ Calc.dealDamage = |:,defender, attacker, weapon, spell, multiTargetHalfDamage, w
 	dmg = defender:getAttributeMethodModifier{method='modifyDamageReceived', value=dmg, attacker=attacker, weapon=weapon, spell=spell, attackElements=attackElements}
 	if not dmg then return end	-- if modifyDamageReceived explicitly returned 'false' then no more damage
 
-print('defender attributes:', table.unpack(table.mapi(defender.attributes, |v| v.name)))
-print('after defender attributes: ',dmg)
+--print('defender attributes:', table.unpack(table.mapi(defender.attributes, |v| v.name)))
+--print('after defender attributes: ',dmg)
 
 	-- setting and removing attributes
 
 	local damageAttributes = (spell and spell.attributes) or (weapon and weapon.attributes)
-print('setting attributes ', table.unpack(damageAttributes or {}))
+--print('setting attributes ', table.unpack(damageAttributes or {}))
 	if damageAttributes then
 		defender:setAttributes(damageAttributes)
 	end
 
 	local attributesRemoved = (spell and spell.attributesRemoved) or (weapon and weapon.attributesRemoved)
-print('removing attributes ', table.unpack(attributesRemoved or {}))
+--print('removing attributes ', table.unpack(attributesRemoved or {}))
 	if attributesRemoved then
 		defender:removeAttributes(attributesRemoved)
 	end
 
-print('defender attributes:', table.unpack(table.mapi(defender.attributes, |v| v.name)))
+--print('defender attributes:', table.unpack(table.mapi(defender.attributes, |v| v.name)))
 
 	-- taking life and killing things
 
