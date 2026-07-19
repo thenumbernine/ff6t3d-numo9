@@ -1,0 +1,12 @@
+#!/usr/bin/env rua
+-- this is just running the ff6 run-* script and piping into the right file
+
+-- chdir to the script's location
+path(arg[0]):getdir():cd()
+
+local itemfn = path'../src/ff6/items.lua'
+print(os.exec('../../../ff6/run-items.lua ../../../ff6/ff3usa.sfc hideAddrs > '..itemfn))
+
+assert(itemfn:write((
+	assert(itemfn:read()):gsub('^.-items =', 'return')
+)))

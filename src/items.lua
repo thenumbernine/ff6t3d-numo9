@@ -10,7 +10,7 @@ local targetingSection = require 'dbgen'.targetingSection
 local buildFlagsFromField = require 'dbgen'.buildFlagsFromField
 local buildTableFromField = require 'dbgen'.buildTableFromField
 local buildAttributes = require 'dbgen'.buildAttributes
-local buildRangeFromTargeting = require 'dbgen'.buildRangeFromTargeting
+local buildRangeFromTargetingFlags = require 'dbgen'.buildRangeFromTargetingFlags
 local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local Item = require 'item'
 -- items goes after charstats...
@@ -127,7 +127,9 @@ local esperCharModifier = {
 	{onLevelUp=|char| do char.magicPower += 2 end},
 }
 
-local items = range(0,numItems-1):mapi(|itemIndex| do
+local items = require 'ff6.items'
+items = table.map(items, |item,itemIndex| do
+	--[=[
 	local itemStatAddr = itemStatBlobAddr + itemIndex * itemStatSize
 	local itemType = itemTypes[1 + (0xF & peek(0 + itemStatAddr))] or 'Unknown'
 
@@ -141,7 +143,9 @@ local items = range(0,numItems-1):mapi(|itemIndex| do
 		useInBattle = 0x20 == 0x20 & peek(0 + itemStatAddr) or nil,
 		useInMenu = 0x40 == 0x40 & peek(0 + itemStatAddr) or nil,
 
+		-- will have to convert 'equipFlags' to this ...
 		jobsCanUse = equipSection(peekw(1 + itemStatAddr)),
+
 		impItem = 0x40 == 0x40 & peek(2 + itemStatAddr) or nil,
 		meritAward = 0x80 == 0x80 & peek(2 + itemStatAddr) or nil,
 		spellLearnRate = ifNot0(peek(3 + itemStatAddr)),
@@ -291,8 +295,8 @@ local items = range(0,numItems-1):mapi(|itemIndex| do
 				'protectFromMagic',
 				'runic',
 				nil,
-				nil,
-				nil,
+				'healsHP',
+				'healsMP',
 				'sameDamageFromBackRow',
 				'twoHands',
 				'swordTech',
@@ -420,20 +424,27 @@ local items = range(0,numItems-1):mapi(|itemIndex| do
 	item.evadeExtraFlag = 4 == 4 & peek(0x1B + itemStatAddr)
 	item.price = peekw(0x1C + itemStatAddr)
 
-	if itemType == 'Tool' then
-		for k,v in pairs(buildRangeFromTargeting(0xE + itemStatAddr)) do
-			item[k] = v
-		end
-	end
-
 	local colosseumAddr = colosseumBlobAddr + 4 * itemIndex
 	-- monster index
 	item.colosseumMonster = peek(0 + colosseumAddr)
 	-- item index
 	item.colosseumWinItem = peek(2 + colosseumAddr)
 	item.colosseumHideName = peek(3 + colosseumAddr) ~= 0
+	--]=]
 
-	return item
+	item.jobsCanUse = equipSection(item.equipFlags or 0)
+	item.equipFlags = nil
+
+	-- only Tool? what about throwable items?
+	if item.type == 'Tool'
+	or item.throwable
+	then
+		for k,v in pairs(buildRangeFromTargetingFlags(item.targeting)) do
+			item[k] = v
+		end
+	end
+
+	return item, itemIndex+1
 end):append(range(0,numEspers-1):mapi(|esperIndex|do
 	local esperStatAddr = esperStatBlobAddr + esperIndex * 11
 	local esper = {

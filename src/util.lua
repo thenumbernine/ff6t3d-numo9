@@ -79,8 +79,8 @@ local colors = {
 	lightBlue = 0xd5,
 	lightPurple = 0xb2,
 }
-colors.healsHP = colors.lightGreen
-colors.healsMP = colors.lightBlue
+colors.restoresHP = colors.lightGreen
+colors.restoresMP = colors.lightBlue
 colors.damageHP = colors.white
 colors.damageMP = colors.lightPurple
 

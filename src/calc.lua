@@ -680,14 +680,14 @@ Calc.adjustPoints = |:,defender, dmg, affectsMP, givesLife|do
 	if not affectsMP then
 		field = 'hp'
 		if heal then
-			color = colors.healsHP
+			color = colors.restoresHP
 		else
 			color = colors.damageHP
 		end
 	else
 		field = 'mp'
 		if heal then
-			color = colors.healsMP
+			color = colors.restoresMP
 		else
 			color = colors.damageMP
 		end

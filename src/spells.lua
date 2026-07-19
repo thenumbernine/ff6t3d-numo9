@@ -3,7 +3,6 @@ this was before trasnspile-caching to save on load time
 now I can use lua generated tables
 --]]
 local class = require 'ext.class'
-local spells = require 'ff6.spells'
 local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
 local Lights = require 'numo9.lights'
@@ -234,7 +233,8 @@ end
 
 -- and idk why but I made spells[] usage 1-based so ...
 -- (the source table src/ff6/spells is 0-based, hence table.map)
-spells = table.map(spells, |spell,i| do
+local spells = require 'ff6.spells'
+spells = table.map(spells, |spell,spellIndex| do
 	setmetatable(spell, Spell)
 
 	-- insert default range based on targeting while we're here
@@ -243,7 +243,7 @@ spells = table.map(spells, |spell,i| do
 	end
 
 	-- battleAnimSets is 0-based...
-	spell.battleAnimSet = battleAnimSets[i]
+	spell.battleAnimSet = battleAnimSets[spellIndex]
 
 	-- magitek actions:
 	-- (tempting to just port all spells to actions by hand....)
@@ -254,8 +254,8 @@ spells = table.map(spells, |spell,i| do
 		spell.range = {3,3}
 		spell.rangeExcludesCaster = true
 		spell.getAreaGenerator = beamAreaGenerator
-	elseif i == 134					-- Bio Blast for Magitek (not Bio Blast for Tools)
-	or i == 136						-- Confuser
+	elseif spellIndex == 134					-- Bio Blast for Magitek (not Bio Blast for Tools)
+	or spellIndex == 136						-- Confuser
 	then
 		spell.rangeExcludesCaster = true
 		spell.getAreaGenerator = sprayAreaGenerator
@@ -267,7 +267,7 @@ spells = table.map(spells, |spell,i| do
 		spell.enemiesOnly = false	-- this was 'true' from its targeting set in dbgen, disable so you can do splash damage to yourself.
 	end
 
-	return spell,i+1
+	return spell,spellIndex+1
 end):setmetatable(nil)
 
 local applyNamedFields = require 'util'.applyNamedFields
