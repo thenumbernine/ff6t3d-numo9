@@ -4,6 +4,9 @@ local dt = 1/60
 
 local applyNamedFields = |t| do
 	for _,x in ipairs(t) do
+		if not x.name then
+			error("no name for key", _)
+		end
 		t[x!.name] = x
 	end
 end

@@ -17,9 +17,9 @@ local dataBlobNameForIndex = {
 	'monsterAttackNames',
 	'monsterMetamorphSets',
 
-	'items',			-- 8
-	'colosseumInfo',
-	'itemNames',
+	'items',					-- 8 (also has espers at the end, so generate espers too...)
+	'colosseumInfo',			-- NO LONGER USED
+	'itemNames',				-- NO LONGER USED
 	'spellEsperDanceNames',	-- (still used in items.lua ...)
 
 	'spells',			-- 12	-- NO LONGER USED

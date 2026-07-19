@@ -1,46 +1,33 @@
 local range = require 'ext.range'
 local applyNamedFields = require 'util'.applyNamedFields
 local equipFields = require 'util'.equipFields
-local ifNot0 = require 'dbgen'.ifNot0
 local makeFlagSection = require 'dbgen'.makeFlagSection
-local elements = require 'dbgen'.elements
-local elementSection = require 'dbgen'.elementSection
 local makeUniqueNameList = require 'dbgen'.makeUniqueNameList
-local targetingSection = require 'dbgen'.targetingSection
-local buildFlagsFromField = require 'dbgen'.buildFlagsFromField
-local buildTableFromField = require 'dbgen'.buildTableFromField
-local buildAttributes = require 'dbgen'.buildAttributes
 local buildRangeFromTargetingFlags = require 'dbgen'.buildRangeFromTargetingFlags
 local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local Item = require 'item'
 -- items goes after charstats...
 local charBaselineStats = require 'charstats'.charBaselineStats
 
-
-local itemStatBlobAddr = blobaddr('data', dataBlobIndexForName.items)
-local colosseumBlobAddr = blobaddr('data', dataBlobIndexForName.colosseumInfo)
-local itemNameBlobAddr = blobaddr('data', dataBlobIndexForName.itemNames)
-local spellEsperDanceNameBlobAddr = blobaddr('data', dataBlobIndexForName.spellEsperDanceNames)
-local esperNameBlobAddr = spellEsperDanceNameBlobAddr + 7 * 54
-
 -- mod/ff6/dbgen/genitemdb.lua:
 
+-- only needed to seek to end for espers...
 local numItems = 0xFF
 local itemStatSize = 0x1E
 
 local numEspers = 0x1B
 
-local numTotalItems = numItems + numEspers
-
+local itemStatBlobAddr = blobaddr('data', dataBlobIndexForName.items)
 local esperStatBlobAddr = itemStatBlobAddr + numItems * itemStatSize
 
-local itemNames = makeUniqueNameList(numTotalItems, {
-	{offset=itemNameBlobAddr, size=0xD, count=numItems},					-- items
-	{offset=esperNameBlobAddr, size=8, count=numEspers, indexOffset=numItems},	-- espers
+local spellEsperDanceNameBlobAddr = blobaddr('data', dataBlobIndexForName.spellEsperDanceNames)
+local esperNameBlobAddr = spellEsperDanceNameBlobAddr + 7 * 54
+
+local esperNames = makeUniqueNameList(numEspers, {
+	{offset=esperNameBlobAddr, size=8, count=numEspers},	-- espers
 })
 
-local signed8bitFunc = |x| x & 8 ~= 0 and -(x & 7) or x
-
+--[[
 local itemTypes = table{	-- zero-based
 	'Tool',
 	'Weapon',
@@ -55,6 +42,7 @@ local defenseTypes = table{'Body', 'Shield', 'Headgear', 'Accessory'}
 
 -- the place that the item is equipped...
 local equippableTypes = table{'Weapon', 'Body', 'Shield', 'Headgear', 'Accessory'}
+--]]
 
 -- what kind of equipment it is (lookup to the equipmentClass table for who can use it / modifiers)
 local equipmentClassName = table{
@@ -98,14 +86,6 @@ local equipSection = makeFlagSection(
 	:mapi(|char| char!.job!.name)
 )
 
-local evadeFunc = |x| do
-	if x > 10 then x = -99
-	elseif x > 5 then x = 5 - x
-	end
-	x = x * 10
-	return x
-end
-
 
 local esperCharModifier = {
 	{onLevelUp=|char| do char.hpMax *= 1.1 end},
@@ -129,6 +109,85 @@ local esperCharModifier = {
 
 local items = require 'ff6.items'
 items = table.map(items, |item,itemIndex| do
+	-- [=[
+	item.jobsCanUse = equipSection(item.equipFlags or 0)
+	item.equipFlags = nil
+
+	do
+		local flags = {
+			{'raiseHPByQuarter', field='hpMax',
+				op=|:, field, value, baseValue, ent|
+					value + math.floor(baseValue/4)
+			},
+			{'raiseHPByHalf', field='hpMax',
+				op=|:, field, value, baseValue, ent|
+					value + math.floor(baseValue/2)
+			},
+			{'raiseHPByEighth', field='hpMax',
+				op=|:, field, value, baseValue, ent|
+					value + math.floor(baseValue/8)
+			},
+			{'raiseMPByHalf', field='mpMax',
+				op=|:, field, value, baseValue, ent|
+					value + math.floor(baseValue/2)
+			},
+			{'raiseMPByEighth', field='mpMax',
+				op=|:, field, value, baseValue, ent|
+					value + math.floor(baseValue/8)
+			},
+			{'raiseVigorByHalf', field='vigor',
+				op=|:, field, value, baseValue, ent|
+					value + math.floor(baseValue/2)
+			},
+			{'impItem', field='physPower',
+				op=|:, field, value, baseValue, ent| do
+					if not ent:hasAttribute'Imp' then
+						-- imp item? weapon physPower is 1
+						local fieldvalue = self[field]
+						if fieldvalue and fieldvalue > 0 then
+							return value - fieldvalue + 1		-- subtract out old and replace with '1'
+						end
+					end
+				end
+			},
+		}
+		local found = false
+		for _,flag in ipairs(flags) do
+			flag.value = item[flag[1]]
+			if flag.value ~= 0 then
+				found = true
+			end
+		end
+		if found then
+			item.calcUnitStat = |...| do
+				local self, field, value, baseValue, ent = ...
+				for _,flag in ipairs(flags) do
+					if flag.value ~= 0 then
+						if field == flag.field then
+							value = flag.op(...) or value
+						end
+					end
+				end
+				return value
+			end
+		end
+	end
+
+	if item.doubleExpGained then
+		item.doubleExpGained = nil
+		item.onExpGain = |exp| 2*exp
+	end
+
+	-- only Tool? what about throwable items?
+	if item.type == 'Tool'
+	or item.throwable
+	then
+		for k,v in pairs(buildRangeFromTargetingFlags(item.targeting)) do
+			item[k] = v
+		end
+	end
+	--]=]
+
 	--[=[
 	local itemStatAddr = itemStatBlobAddr + itemIndex * itemStatSize
 	local itemType = itemTypes[1 + (0xF & peek(0 + itemStatAddr))] or 'Unknown'
@@ -432,23 +491,11 @@ items = table.map(items, |item,itemIndex| do
 	item.colosseumHideName = peek(3 + colosseumAddr) ~= 0
 	--]=]
 
-	item.jobsCanUse = equipSection(item.equipFlags or 0)
-	item.equipFlags = nil
-
-	-- only Tool? what about throwable items?
-	if item.type == 'Tool'
-	or item.throwable
-	then
-		for k,v in pairs(buildRangeFromTargetingFlags(item.targeting)) do
-			item[k] = v
-		end
-	end
-
 	return item, itemIndex+1
 end):append(range(0,numEspers-1):mapi(|esperIndex|do
 	local esperStatAddr = esperStatBlobAddr + esperIndex * 11
 	local esper = {
-		name = itemNames[1 + numItems + esperIndex],
+		name = esperNames![1 + esperIndex],
 		type = 'Accessory',
 		jobsCanUse = 'any',
 		spells = range(0,4):mapi(|i,_,t|do
