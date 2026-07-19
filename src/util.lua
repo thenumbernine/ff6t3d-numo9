@@ -42,7 +42,6 @@ local equipFields = table{
 	'equipEsper',
 }
 
-
 local Threads = require 'ext.threads'
 local threads = Threads()
 local fork = |...| threads:add(...)

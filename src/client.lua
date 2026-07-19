@@ -175,7 +175,7 @@ StatWindow.refresh = |:, field, equip|do
 						value = ent.mp..'/'..value
 					end
 				--end
-				local s = fieldName..' '..value
+				local s = value..' - '..fieldName
 				lines:insert(s)
 			end
 		end
@@ -183,7 +183,7 @@ StatWindow.refresh = |:, field, equip|do
 
 	local gold = ent.player?.client?.gold
 	if gold then
-		lines:insert('gold '..tostring(gold))
+		lines:insert(tostring(gold)..' - gold')
 	end
 
 	if ent.attributes and #ent.attributes > 0 then
