@@ -1,31 +1,10 @@
-local range = require 'ext.range'
 local applyNamedFields = require 'util'.applyNamedFields
 local equipFields = require 'util'.equipFields
 local makeFlagSection = require 'dbgen'.makeFlagSection
-local makeUniqueNameList = require 'dbgen'.makeUniqueNameList
 local buildRangeFromTargetingFlags = require 'dbgen'.buildRangeFromTargetingFlags
-local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local Item = require 'item'
 -- items goes after charstats...
 local charBaselineStats = require 'charstats'.charBaselineStats
-
--- mod/ff6/dbgen/genitemdb.lua:
-
--- only needed to seek to end for espers...
-local numItems = 0xFF
-local itemStatSize = 0x1E
-
-local numEspers = 0x1B
-
-local itemStatBlobAddr = blobaddr('data', dataBlobIndexForName.items)
-local esperStatBlobAddr = itemStatBlobAddr + numItems * itemStatSize
-
-local spellEsperDanceNameBlobAddr = blobaddr('data', dataBlobIndexForName.spellEsperDanceNames)
-local esperNameBlobAddr = spellEsperDanceNameBlobAddr + 7 * 54
-
-local esperNames = makeUniqueNameList(numEspers, {
-	{offset=esperNameBlobAddr, size=8, count=numEspers},	-- espers
-})
 
 --[[
 local itemTypes = table{	-- zero-based
@@ -87,28 +66,7 @@ local equipSection = makeFlagSection(
 )
 
 
-local esperCharModifier = {
-	{onLevelUp=|char| do char.hpMax *= 1.1 end},
-	{onLevelUp=|char| do char.hpMax *= 1.3 end},
-	{onLevelUp=|char| do char.hpMax *= 1.5 end},
-	{onLevelUp=|char| do char.mpMax *= 1.1 end},
-	{onLevelUp=|char| do char.mpMax *= 1.3 end},
-	{onLevelUp=|char| do char.mpMax *= 1.5 end},
-	{onLevelUp=|char| do char.hpMax *= 2 end},
-	{onExpGain=|exp| math.floor(exp * 1.3)},			-- TODO - onLevelUp = function(exp) return math.floor(exp * 1.3) end
-	{onExpGain=|exp| math.floor(exp * 1.5)},			-- TODO - onLevelUp = function(exp) return math.floor(exp * 1.5) end
-	{onLevelUp=|char| do char.physPower += 1 end},
-	{onLevelUp=|char| do char.physPower += 2 end},
-	{onLevelUp=|char| do char.speed += 1 end},
-	{onLevelUp=|char| do char.speed += 2 end},
-	{onLevelUp=|char| do char.stamina += 1 end},
-	{onLevelUp=|char| do char.stamina += 2 end},
-	{onLevelUp=|char| do char.magicPower += 1 end},
-	{onLevelUp=|char| do char.magicPower += 2 end},
-}
-
-local items = require 'ff6.items'
-items = table.map(items, |item,itemIndex| do
+local items = table.mapi(require 'ff6.items', |item| do
 	item.jobsCanUse = equipSection(item.equipFlags or 0)
 	item.equipFlags = nil
 
@@ -186,31 +144,9 @@ items = table.map(items, |item,itemIndex| do
 		end
 	end
 
-	return item, itemIndex+1
-end):append(range(0,numEspers-1):mapi(|esperIndex|do
-	local esperStatAddr = esperStatBlobAddr + esperIndex * 11
-	local esper = {
-		name = esperNames![1 + esperIndex],
-		type = 'Accessory',
-		jobsCanUse = 'any',
-		spells = range(0,4):mapi(|i,_,t|do
-			local rate = peek(0 + 5 * i + esperStatAddr)
-			local spell = peek(1 + 5 * i + esperStatAddr)
-			if spell < 0xFF then
-				return {
-					rate = rate+1,
-					spell = spell,	-- TODO map to spells[]
-				}, #t+1
-			end
-		end),
-	}
-	local ec = esperCharModifier[1+peek(0xA + esperStatAddr)]
-	if ec then
-		esper.onLevelUp = ec.onLevelUp
-		esper.onExpGain = ec.onExpGain
-	end
-	return esper
-end))
+	return item
+end)
+:append((require 'ff6.espers'))
 :mapi(|itemDesc| Item:subclass(itemDesc))
 	:setmetatable(nil)
 

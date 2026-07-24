@@ -1,5 +1,5 @@
 return {
-	[0] = {
+	{
 		name="🔪Dirk",
 		type = "Weapon",
 		throwable = true,
@@ -14,7 +14,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[1] = {
+	{
 		name="🔪MithrilKnife",
 		type = "Weapon",
 		throwable = true,
@@ -29,7 +29,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[2] = {
+	{
 		name="🔪Guardian",
 		desc="Randomly evades an enemy'sBattack",
 		type = "Weapon",
@@ -48,7 +48,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[3] = {
+	{
 		name="🔪Air Lancet",
 		desc="Wind-elemental",
 		type = "Weapon",
@@ -65,7 +65,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[4] = {
+	{
 		name="🔪ThiefKnife",
 		desc="Randomly steals an enemy'sBitem",
 		type = "Weapon",
@@ -86,7 +86,7 @@ return {
 		colosseumMonster = "Wart Puck",
 		colosseumWinItem = "💍Thief Glove",
 	},
-	[5] = {
+	{
 		name="🔪Assassin",
 		desc="Randomly dispatches an enemy",
 		type = "Weapon",
@@ -107,7 +107,7 @@ return {
 		colosseumMonster = "Test Rider",
 		colosseumWinItem = "🔪SwordBreaker",
 	},
-	[6] = {
+	{
 		name="🔪Man Eater",
 		desc="Doubles damage to a humanBtarget",
 		type = "Weapon",
@@ -126,7 +126,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[7] = {
+	{
 		name="🔪SwordBreaker",
 		desc="Randomly evades an enemy'sBattack",
 		type = "Weapon",
@@ -145,7 +145,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[8] = {
+	{
 		name="🔪Graedus",
 		desc="Pearl-elemental",
 		type = "Weapon",
@@ -165,7 +165,7 @@ return {
 		colosseumMonster = "Karkass",
 		colosseumWinItem = "🔪Dirk",
 	},
-	[9] = {
+	{
 		name="🔪ValiantKnife",
 		desc="Gains power as HP decreases",
 		type = "Weapon",
@@ -183,7 +183,7 @@ return {
 		colosseumMonster = "Woolly",
 		colosseumWinItem = "🔪Assassin",
 	},
-	[10] = {
+	{
 		name="🗡️MithrilBlade",
 		type = "Weapon",
 		throwable = true,
@@ -199,7 +199,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[11] = {
+	{
 		name="🗡️RegalCutlass",
 		type = "Weapon",
 		throwable = true,
@@ -215,7 +215,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[12] = {
+	{
 		name="🗡️Rune Edge",
 		desc="Consumes MP to inflict mortalBblow",
 		type = "Weapon",
@@ -235,7 +235,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[13] = {
+	{
 		name="🗡️Flame Sabre",
 		desc="Randomly casts “Fire”",
 		type = "Weapon",
@@ -256,7 +256,7 @@ return {
 		colosseumMonster = "Evil Oscar",
 		colosseumWinItem = "🗡️Ogre Nix",
 	},
-	[14] = {
+	{
 		name="🗡️Blizzard",
 		desc="Randomly casts “Ice”",
 		type = "Weapon",
@@ -277,7 +277,7 @@ return {
 		colosseumMonster = "Scullion",
 		colosseumWinItem = "🗡️Ogre Nix",
 	},
-	[15] = {
+	{
 		name="🗡️ThunderBlade",
 		desc="Randomly casts “Bolt”",
 		type = "Weapon",
@@ -298,7 +298,7 @@ return {
 		colosseumMonster = "Steroidite",
 		colosseumWinItem = "🗡️Ogre Nix",
 	},
-	[16] = {
+	{
 		name="🗡️Epee",
 		type = "Weapon",
 		throwable = true,
@@ -314,7 +314,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[17] = {
+	{
 		name="🗡️Break Blade",
 		desc="Randomly casts “Break”",
 		type = "Weapon",
@@ -333,7 +333,7 @@ return {
 		colosseumMonster = "Lethal Wpn",
 		colosseumWinItem = "🗡️Break Blade",
 	},
-	[18] = {
+	{
 		name="🗡️Drainer",
 		desc="Absorbs damage as HP",
 		type = "Weapon",
@@ -353,7 +353,7 @@ return {
 		colosseumMonster = "Enuo",
 		colosseumWinItem = "🗡️Drainer",
 	},
-	[19] = {
+	{
 		name="🗡️Enhancer",
 		desc="Mag pwr up",
 		type = "Weapon",
@@ -373,7 +373,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[20] = {
+	{
 		name="🗡️Crystal",
 		type = "Weapon",
 		throwable = true,
@@ -389,7 +389,7 @@ return {
 		colosseumMonster = "Borras",
 		colosseumWinItem = "🗡️Enhancer",
 	},
-	[21] = {
+	{
 		name="🗡️Falchion",
 		type = "Weapon",
 		throwable = true,
@@ -407,7 +407,7 @@ return {
 		colosseumMonster = "Outsider",
 		colosseumWinItem = "🛡️Flame Shld",
 	},
-	[22] = {
+	{
 		name="🗡️Soul Sabre",
 		desc="Absorbs damage as MPBRandomly casts “Doom”",
 		type = "Weapon",
@@ -429,7 +429,7 @@ return {
 		colosseumMonster = "Opinicus",
 		colosseumWinItem = "🗡️Falchion",
 	},
-	[23] = {
+	{
 		name="🗡️Ogre Nix",
 		desc="Uses MP to inflict mortal blowBMay break if luck is bad",
 		type = "Weapon",
@@ -447,7 +447,7 @@ return {
 		colosseumMonster = "SrBehemoth",
 		colosseumWinItem = "🗡️Soul Sabre",
 	},
-	[24] = {
+	{
 		name="🗡️Excalibur",
 		desc="Pearl-elemental sword",
 		type = "Weapon",
@@ -471,7 +471,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[25] = {
+	{
 		name="🗡️Scimitar",
 		desc="Randomly dices up an enemy",
 		type = "Weapon",
@@ -489,7 +489,7 @@ return {
 		colosseumMonster = "Covert",
 		colosseumWinItem = "🗡️Ogre Nix",
 	},
-	[26] = {
+	{
 		name="🗡️Illumina",
 		desc="A legendary sword",
 		type = "Weapon",
@@ -517,7 +517,7 @@ return {
 		colosseumMonster = "Scullion",
 		colosseumWinItem = "🗡️Scimitar",
 	},
-	[27] = {
+	{
 		name="🗡️Ragnarok",
 		desc="Randomly casts “Flare”",
 		type = "Weapon",
@@ -545,7 +545,7 @@ return {
 		colosseumWinItem = "🗡️Illumina",
 		colosseumHideName = true,
 	},
-	[28] = {
+	{
 		name="🗡️Atma Weapon",
 		desc="Transforms at Level Up, GrowsBstronger as HP increases",
 		type = "Weapon",
@@ -558,7 +558,7 @@ return {
 		colosseumMonster = "GtBehemoth",
 		colosseumWinItem = "🔪Graedus",
 	},
-	[29] = {
+	{
 		name="⚔️Mithril Pike",
 		type = "Weapon",
 		throwable = true,
@@ -573,7 +573,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[30] = {
+	{
 		name="⚔️Trident",
 		type = "Weapon",
 		throwable = true,
@@ -589,7 +589,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[31] = {
+	{
 		name="⚔️Stout Spear",
 		type = "Weapon",
 		throwable = true,
@@ -604,7 +604,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[32] = {
+	{
 		name="⚔️Partisan",
 		type = "Weapon",
 		throwable = true,
@@ -619,7 +619,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[33] = {
+	{
 		name="⚔️Pearl Lance",
 		desc="Randomly casts “Pearl”",
 		type = "Weapon",
@@ -639,7 +639,7 @@ return {
 		colosseumMonster = "Sky Base",
 		colosseumWinItem = "🔱Strato",
 	},
-	[34] = {
+	{
 		name="⚔️Gold Lance",
 		type = "Weapon",
 		throwable = true,
@@ -654,7 +654,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[35] = {
+	{
 		name="⚔️Aura Lance",
 		type = "Weapon",
 		throwable = true,
@@ -673,7 +673,7 @@ return {
 		colosseumMonster = "Land Worm",
 		colosseumWinItem = "🔱Sky Render",
 	},
-	[36] = {
+	{
 		name="⚔️Imp Halberd",
 		desc="??? if equipped while an Imp",
 		type = "Weapon",
@@ -690,7 +690,7 @@ return {
 		colosseumMonster = "Allosaurus",
 		colosseumWinItem = "🪖Cat Hood",
 	},
-	[37] = {
+	{
 		name="🔪Imperial",
 		type = "Weapon",
 		throwable = true,
@@ -705,7 +705,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[38] = {
+	{
 		name="🔪Kodachi",
 		type = "Weapon",
 		throwable = true,
@@ -720,7 +720,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[39] = {
+	{
 		name="🔪Blossom",
 		type = "Weapon",
 		throwable = true,
@@ -736,7 +736,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[40] = {
+	{
 		name="🔪Hardened",
 		type = "Weapon",
 		throwable = true,
@@ -751,7 +751,7 @@ return {
 		colosseumMonster = "Phase",
 		colosseumWinItem = "🔱Murasame",
 	},
-	[41] = {
+	{
 		name="🔪Striker",
 		desc="Randomly dispatches an enemy",
 		type = "Weapon",
@@ -769,7 +769,7 @@ return {
 		colosseumWinItem = "🔪Striker",
 		colosseumHideName = true,
 	},
-	[42] = {
+	{
 		name="🔪Stunner",
 		desc="Randomly casts “Stop”",
 		type = "Weapon",
@@ -787,7 +787,7 @@ return {
 		colosseumMonster = "Test Rider",
 		colosseumWinItem = "🔱Strato",
 	},
-	[43] = {
+	{
 		name="🔱Ashura",
 		type = "Weapon",
 		throwable = true,
@@ -803,7 +803,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[44] = {
+	{
 		name="🔱Kotetsu",
 		type = "Weapon",
 		throwable = true,
@@ -819,7 +819,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[45] = {
+	{
 		name="🔱Forged",
 		type = "Weapon",
 		throwable = true,
@@ -835,7 +835,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[46] = {
+	{
 		name="🔱Tempest",
 		desc="Randomly casts “Wind Slash”",
 		type = "Weapon",
@@ -854,7 +854,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[47] = {
+	{
 		name="🔱Murasame",
 		type = "Weapon",
 		throwable = true,
@@ -872,7 +872,7 @@ return {
 		colosseumMonster = "Borras",
 		colosseumWinItem = "🔱Aura",
 	},
-	[48] = {
+	{
 		name="🔱Aura",
 		type = "Weapon",
 		throwable = true,
@@ -888,7 +888,7 @@ return {
 		colosseumMonster = "Rhyos",
 		colosseumWinItem = "🔱Strato",
 	},
-	[49] = {
+	{
 		name="🔱Strato",
 		type = "Weapon",
 		throwable = true,
@@ -904,7 +904,7 @@ return {
 		colosseumMonster = "Aquila",
 		colosseumWinItem = "⚔️Pearl Lance",
 	},
-	[50] = {
+	{
 		name="🔱Sky Render",
 		type = "Weapon",
 		throwable = true,
@@ -922,7 +922,7 @@ return {
 		colosseumMonster = "Scullion",
 		colosseumWinItem = "⚔️Aura Lance",
 	},
-	[51] = {
+	{
 		name="🪄Heal Rod",
 		desc="Recovers target's HP",
 		type = "Weapon",
@@ -938,7 +938,7 @@ return {
 		colosseumMonster = "Pug",
 		colosseumWinItem = "🪄Magus Rod",
 	},
-	[52] = {
+	{
 		name="🪄Mithril Rod",
 		type = "Weapon",
 		throwable = true,
@@ -953,7 +953,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[53] = {
+	{
 		name="🪄Fire Rod",
 		desc="Casts “Fire 2” when used asBan item, and breaks",
 		type = "Weapon",
@@ -972,7 +972,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[54] = {
+	{
 		name="🪄Ice Rod",
 		desc="Casts “Ice 2” when used asBan item, and breaks",
 		type = "Weapon",
@@ -991,7 +991,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[55] = {
+	{
 		name="🪄Thunder Rod",
 		desc="Casts “Bolt 2” when used asBan item, and breaks",
 		type = "Weapon",
@@ -1010,7 +1010,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[56] = {
+	{
 		name="🪄Poison Rod",
 		desc="Casts “Poison” when used asBan item, and breaks",
 		type = "Weapon",
@@ -1030,7 +1030,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[57] = {
+	{
 		name="🪄Pearl Rod",
 		desc="Casts “Pearl” when used asBan item, and breaks",
 		type = "Weapon",
@@ -1050,7 +1050,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[58] = {
+	{
 		name="🪄Gravity Rod",
 		desc="Casts “Quartr” when used asBan item, and breaks",
 		type = "Weapon",
@@ -1070,7 +1070,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[59] = {
+	{
 		name="🪄Punisher",
 		desc="Uses MP to inflict mortal blow",
 		type = "Weapon",
@@ -1086,7 +1086,7 @@ return {
 		colosseumMonster = "Opinicus",
 		colosseumWinItem = "🪄Gravity Rod",
 	},
-	[60] = {
+	{
 		name="🪄Magus Rod",
 		desc="Mag Pwr up",
 		type = "Weapon",
@@ -1104,7 +1104,7 @@ return {
 		colosseumMonster = "Allosaurus",
 		colosseumWinItem = "🔱Strato",
 	},
-	[61] = {
+	{
 		name="🖌️Chocobo Brsh",
 		type = "Weapon",
 		equipFlags = 0x0100,
@@ -1118,7 +1118,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[62] = {
+	{
 		name="🖌️DaVinci Brsh",
 		type = "Weapon",
 		equipFlags = 0x0100,
@@ -1133,7 +1133,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[63] = {
+	{
 		name="🖌️Magical Brsh",
 		type = "Weapon",
 		equipFlags = 0x0100,
@@ -1149,7 +1149,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[64] = {
+	{
 		name="🖌️Rainbow Brsh",
 		type = "Weapon",
 		equipFlags = 0x0100,
@@ -1166,7 +1166,7 @@ return {
 		colosseumMonster = "Test Rider",
 		colosseumWinItem = "🪄Gravity Rod",
 	},
-	[65] = {
+	{
 		name="𖣘Shuriken",
 		desc="Use with “Throw” command",
 		type = "Weapon",
@@ -1179,7 +1179,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[66] = {
+	{
 		name="𖣘Ninja Star",
 		desc="Use with “Throw” command",
 		type = "Weapon",
@@ -1192,7 +1192,7 @@ return {
 		colosseumMonster = "Chaos Drgn",
 		colosseumWinItem = "𖣘Tack Star",
 	},
-	[67] = {
+	{
 		name="𖣘Tack Star",
 		desc="Use with “Throw” command",
 		type = "Weapon",
@@ -1205,7 +1205,7 @@ return {
 		colosseumMonster = "Opinicus",
 		colosseumWinItem = "♦Rising Sun",
 	},
-	[68] = {
+	{
 		name="♦Flail",
 		desc="Same damage from back row",
 		type = "Weapon",
@@ -1220,7 +1220,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[69] = {
+	{
 		name="♦Full Moon",
 		desc="Same damage from back row",
 		type = "Weapon",
@@ -1235,7 +1235,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[70] = {
+	{
 		name="♦Morning Star",
 		desc="Same damage from back row",
 		type = "Weapon",
@@ -1250,7 +1250,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[71] = {
+	{
 		name="♦Boomerang",
 		desc="Same damage from back row",
 		type = "Weapon",
@@ -1265,7 +1265,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[72] = {
+	{
 		name="♦Rising Sun",
 		desc="Same damage from back row",
 		type = "Weapon",
@@ -1280,7 +1280,7 @@ return {
 		colosseumMonster = "Allosaurus",
 		colosseumWinItem = "♦Bone Club",
 	},
-	[73] = {
+	{
 		name="♦Hawk Eye",
 		desc="Same damage from back row",
 		type = "Weapon",
@@ -1296,7 +1296,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[74] = {
+	{
 		name="♦Bone Club",
 		desc="Intricately carved",
 		type = "Weapon",
@@ -1309,7 +1309,7 @@ return {
 		colosseumMonster = "Test Rider",
 		colosseumWinItem = "🧥Red Jacket",
 	},
-	[75] = {
+	{
 		name="♦Sniper",
 		desc="Same damage from back row",
 		type = "Weapon",
@@ -1325,7 +1325,7 @@ return {
 		colosseumMonster = "Borras",
 		colosseumWinItem = "♦Bone Club",
 	},
-	[76] = {
+	{
 		name="♦Wing Edge",
 		desc="Same damage from back rowBRandomly strikes mortal blow",
 		type = "Weapon",
@@ -1345,7 +1345,7 @@ return {
 		colosseumMonster = "Rhyos",
 		colosseumWinItem = "♦Sniper",
 	},
-	[77] = {
+	{
 		name="🃏Cards",
 		type = "Weapon",
 		throwable = true,
@@ -1359,7 +1359,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[78] = {
+	{
 		name="🃏Darts",
 		type = "Weapon",
 		throwable = true,
@@ -1373,7 +1373,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[79] = {
+	{
 		name="🃏Doom Darts",
 		desc="Randomly casts “Doom”",
 		type = "Weapon",
@@ -1390,7 +1390,7 @@ return {
 		colosseumMonster = "Opinicus",
 		colosseumWinItem = "♦Bone Club",
 	},
-	[80] = {
+	{
 		name="🃏Trump",
 		desc="Randomly dispatches an enemy",
 		type = "Weapon",
@@ -1406,7 +1406,7 @@ return {
 		colosseumMonster = "Allosaurus",
 		colosseumWinItem = "🃏Trump",
 	},
-	[81] = {
+	{
 		name="🃏Dice",
 		type = "Weapon",
 		equipFlags = 0x0200,
@@ -1420,7 +1420,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[82] = {
+	{
 		name="🃏Fixed Dice",
 		type = "Weapon",
 		equipFlags = 0x0200,
@@ -1434,7 +1434,7 @@ return {
 		colosseumMonster = "Trixter",
 		colosseumWinItem = "🐾Fire Knuckle",
 	},
-	[83] = {
+	{
 		name="🐾MetalKnuckle",
 		type = "Weapon",
 		equipFlags = 0x0020,
@@ -1446,7 +1446,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[84] = {
+	{
 		name="🐾Mithril Claw",
 		type = "Weapon",
 		equipFlags = 0x0020,
@@ -1458,7 +1458,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[85] = {
+	{
 		name="🐾Kaiser",
 		type = "Weapon",
 		equipFlags = 0x0020,
@@ -1471,7 +1471,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[86] = {
+	{
 		name="🐾Poison Claw",
 		desc="Randomly poisons an enemy",
 		type = "Weapon",
@@ -1487,7 +1487,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[87] = {
+	{
 		name="🐾Fire Knuckle",
 		desc="Randomly casts “Fire”",
 		type = "Weapon",
@@ -1503,7 +1503,7 @@ return {
 		colosseumMonster = "TumbleWeed",
 		colosseumWinItem = "🐾Fire Knuckle",
 	},
-	[88] = {
+	{
 		name="🐾Dragon Claw",
 		desc="Pearl-elemental",
 		type = "Weapon",
@@ -1519,7 +1519,7 @@ return {
 		colosseumMonster = "Test Rider",
 		colosseumWinItem = "♦Sniper",
 	},
-	[89] = {
+	{
 		name="🐾Tiger Fangs",
 		type = "Weapon",
 		equipFlags = 0x0020,
@@ -1535,7 +1535,7 @@ return {
 		colosseumMonster = "Mantodea",
 		colosseumWinItem = "🐾Fire Knuckle",
 	},
-	[90] = {
+	{
 		name="🛡️Buckler",
 		type = "Shield",
 		equipFlags = 0x1fff,
@@ -1549,7 +1549,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[91] = {
+	{
 		name="🛡️Heavy Shld",
 		type = "Shield",
 		equipFlags = 0x0257,
@@ -1563,7 +1563,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[92] = {
+	{
 		name="🛡️Mithril Shld",
 		type = "Shield",
 		equipFlags = 0x1fff,
@@ -1577,7 +1577,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[93] = {
+	{
 		name="🛡️Gold Shld",
 		type = "Shield",
 		equipFlags = 0x0655,
@@ -1591,7 +1591,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[94] = {
+	{
 		name="🛡️Aegis Shld",
 		desc="Randomly evades magic attack",
 		type = "Shield",
@@ -1607,7 +1607,7 @@ return {
 		colosseumMonster = "Borras",
 		colosseumWinItem = "🛡️TortoiseShld",
 	},
-	[95] = {
+	{
 		name="🛡️Diamond Shld",
 		type = "Shield",
 		equipFlags = 0x0255,
@@ -1621,7 +1621,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[96] = {
+	{
 		name="🛡️Flame Shld",
 		desc="Absorbs Fire-elemental attack",
 		type = "Shield",
@@ -1645,7 +1645,7 @@ return {
 		colosseumMonster = "IronHitman",
 		colosseumWinItem = "🛡️Ice Shld",
 	},
-	[97] = {
+	{
 		name="🛡️Ice Shld",
 		desc="Absorbs Ice-elemental attack",
 		type = "Shield",
@@ -1669,7 +1669,7 @@ return {
 		colosseumMonster = "Innoc",
 		colosseumWinItem = "🛡️Flame Shld",
 	},
-	[98] = {
+	{
 		name="🛡️Thunder Shld",
 		desc="Absorbs Thunder-elementalBattack",
 		type = "Shield",
@@ -1693,7 +1693,7 @@ return {
 		colosseumMonster = "Outsider",
 		colosseumWinItem = "🛡️Genji Shld",
 	},
-	[99] = {
+	{
 		name="🛡️Crystal Shld",
 		type = "Shield",
 		equipFlags = 0x0255,
@@ -1707,7 +1707,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[100] = {
+	{
 		name="🛡️Genji Shld",
 		type = "Shield",
 		equipFlags = 0x1fff,
@@ -1722,7 +1722,7 @@ return {
 		colosseumMonster = "Retainer",
 		colosseumWinItem = "🛡️Thunder Shld",
 	},
-	[101] = {
+	{
 		name="🛡️TortoiseShld",
 		desc="??? if equipped while an Imp",
 		type = "Shield",
@@ -1742,7 +1742,7 @@ return {
 		colosseumMonster = "Steroidite",
 		colosseumWinItem = "🪖Titanium",
 	},
-	[102] = {
+	{
 		name="🛡️Cursed Shld",
 		desc="Is cursed",
 		type = "Shield",
@@ -1759,7 +1759,7 @@ return {
 		colosseumMonster = "Didalos",
 		colosseumWinItem = "💍Cursed Ring",
 	},
-	[103] = {
+	{
 		name="🛡️Paladin Shld",
 		desc="Houses a hero's soul",
 		type = "Shield",
@@ -1780,7 +1780,7 @@ return {
 		colosseumMonster = "Hemophyte",
 		colosseumWinItem = "🛡️Force Shld",
 	},
-	[104] = {
+	{
 		name="🛡️Force Shld",
 		desc="Protects against magic attacks",
 		type = "Shield",
@@ -1798,7 +1798,7 @@ return {
 		colosseumMonster = "Dark Force",
 		colosseumWinItem = "🪖Thornlet",
 	},
-	[105] = {
+	{
 		name="🪖Leather Hat",
 		type = "Headgear",
 		equipFlags = 0x1fff,
@@ -1810,7 +1810,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[106] = {
+	{
 		name="🪖Hair Band",
 		type = "Headgear",
 		equipFlags = 0x0141,
@@ -1821,7 +1821,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[107] = {
+	{
 		name="🪖Plumed Hat",
 		type = "Headgear",
 		equipFlags = 0x1fff,
@@ -1833,7 +1833,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[108] = {
+	{
 		name="🪖Beret",
 		desc="Raises success rate of “Sketch”",
 		type = "Headgear",
@@ -1848,7 +1848,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[109] = {
+	{
 		name="🪖Magus Hat",
 		type = "Headgear",
 		equipFlags = 0x15c1,
@@ -1861,7 +1861,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[110] = {
+	{
 		name="🪖Bandana",
 		type = "Headgear",
 		equipFlags = 0x0963,
@@ -1873,7 +1873,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[111] = {
+	{
 		name="🪖Iron Helmet",
 		type = "Headgear",
 		equipFlags = 0x0a57,
@@ -1885,7 +1885,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[112] = {
+	{
 		name="🪖Coronet",
 		desc="Raises success rate of “Control”",
 		type = "Headgear",
@@ -1901,7 +1901,7 @@ return {
 		colosseumMonster = "Evil Oscar",
 		colosseumWinItem = "🪖Regal Crown",
 	},
-	[113] = {
+	{
 		name="🪖Bard's Hat",
 		desc="Raises MP a little",
 		type = "Headgear",
@@ -1916,7 +1916,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[114] = {
+	{
 		name="🪖Green Beret",
 		desc="Raises HP a little",
 		type = "Headgear",
@@ -1931,7 +1931,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[115] = {
+	{
 		name="🪖Head Band",
 		type = "Headgear",
 		equipFlags = 0x0c2e,
@@ -1946,7 +1946,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[116] = {
+	{
 		name="🪖Mithril Helm",
 		type = "Headgear",
 		equipFlags = 0x1a5f,
@@ -1958,7 +1958,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[117] = {
+	{
 		name="🪖Tiara",
 		type = "Headgear",
 		equipFlags = 0x0141,
@@ -1970,7 +1970,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[118] = {
+	{
 		name="🪖Gold Helmet",
 		type = "Headgear",
 		equipFlags = 0x0455,
@@ -1982,7 +1982,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[119] = {
+	{
 		name="🪖Tiger Mask",
 		type = "Headgear",
 		equipFlags = 0x0820,
@@ -1997,7 +1997,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[120] = {
+	{
 		name="🪖Red Cap",
 		desc="Raises HP by 1/4",
 		type = "Headgear",
@@ -2014,7 +2014,7 @@ return {
 		colosseumMonster = "Rhyos",
 		colosseumWinItem = "🪖Coronet",
 	},
-	[121] = {
+	{
 		name="🪖Mystery Veil",
 		type = "Headgear",
 		equipFlags = 0x0141,
@@ -2028,7 +2028,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[122] = {
+	{
 		name="🪖Circlet",
 		type = "Headgear",
 		equipFlags = 0x1fff,
@@ -2044,7 +2044,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[123] = {
+	{
 		name="🪖Regal Crown",
 		type = "Headgear",
 		equipFlags = 0x0030,
@@ -2059,7 +2059,7 @@ return {
 		colosseumMonster = "Opinicus",
 		colosseumWinItem = "🪖Genji Helmet",
 	},
-	[124] = {
+	{
 		name="🪖Diamond Helm",
 		type = "Headgear",
 		equipFlags = 0x0255,
@@ -2071,7 +2071,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[125] = {
+	{
 		name="🪖Dark Hood",
 		type = "Headgear",
 		equipFlags = 0x1c2a,
@@ -2083,7 +2083,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[126] = {
+	{
 		name="🪖Crystal Helm",
 		type = "Headgear",
 		equipFlags = 0x0251,
@@ -2095,7 +2095,7 @@ return {
 		colosseumMonster = "Dueller",
 		colosseumWinItem = "🪖Diamond Helm",
 	},
-	[127] = {
+	{
 		name="🪖Oath Veil",
 		type = "Headgear",
 		equipFlags = 0x0141,
@@ -2106,7 +2106,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[128] = {
+	{
 		name="🪖Cat Hood",
 		desc="Picks up all possible GP",
 		type = "Headgear",
@@ -2125,7 +2125,7 @@ return {
 		colosseumWinItem = "💍Merit Award",
 		colosseumHideName = true,
 	},
-	[129] = {
+	{
 		name="🪖Genji Helmet",
 		type = "Headgear",
 		equipFlags = 0x1fff,
@@ -2137,7 +2137,7 @@ return {
 		colosseumMonster = "Fortis",
 		colosseumWinItem = "🪖Crystal Helm",
 	},
-	[130] = {
+	{
 		name="🪖Thornlet",
 		desc="Thorns inflict pain",
 		type = "Headgear",
@@ -2150,7 +2150,7 @@ return {
 		colosseumMonster = "Opinicus",
 		colosseumWinItem = "🧥Mirage Vest",
 	},
-	[131] = {
+	{
 		name="🪖Titanium",
 		desc="??? if equipped while an Imp",
 		type = "Headgear",
@@ -2167,7 +2167,7 @@ return {
 		colosseumMonster = "Brachosaur",
 		colosseumWinItem = "🪖Cat Hood",
 	},
-	[132] = {
+	{
 		name="🧥LeatherArmor",
 		type = "Body",
 		equipFlags = 0x1fdf,
@@ -2179,7 +2179,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[133] = {
+	{
 		name="🧥Cotton Robe",
 		type = "Body",
 		equipFlags = 0x1181,
@@ -2191,7 +2191,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[134] = {
+	{
 		name="🧥Kung Fu Suit",
 		type = "Body",
 		equipFlags = 0x082a,
@@ -2203,7 +2203,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[135] = {
+	{
 		name="🧥Iron Armor",
 		type = "Body",
 		equipFlags = 0x0257,
@@ -2216,7 +2216,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[136] = {
+	{
 		name="🧥Silk Robe",
 		type = "Body",
 		equipFlags = 0x15c1,
@@ -2229,7 +2229,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[137] = {
+	{
 		name="🧥Mithril Vest",
 		type = "Body",
 		equipFlags = 0x1fff,
@@ -2241,7 +2241,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[138] = {
+	{
 		name="🧥Ninja Gear",
 		type = "Body",
 		equipFlags = 0x1a2a,
@@ -2254,7 +2254,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[139] = {
+	{
 		name="🧥White Dress",
 		type = "Body",
 		equipFlags = 0x0141,
@@ -2266,7 +2266,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[140] = {
+	{
 		name="🧥Mithril Mail",
 		type = "Body",
 		equipFlags = 0x0257,
@@ -2278,7 +2278,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[141] = {
+	{
 		name="🧥Gaia Gear",
 		desc="Absorbs Earth-elemental attack",
 		type = "Body",
@@ -2292,7 +2292,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[142] = {
+	{
 		name="🧥Mirage Vest",
 		desc="Creates illusion of wearer",
 		type = "Body",
@@ -2308,7 +2308,7 @@ return {
 		colosseumMonster = "Vectagoyle",
 		colosseumWinItem = "🧥Red Jacket",
 	},
-	[143] = {
+	{
 		name="🧥Gold Armor",
 		type = "Body",
 		equipFlags = 0x0655,
@@ -2320,7 +2320,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[144] = {
+	{
 		name="🧥Power Sash",
 		type = "Body",
 		equipFlags = 0x082e,
@@ -2335,7 +2335,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[145] = {
+	{
 		name="🧥Light Robe",
 		type = "Body",
 		equipFlags = 0x1180,
@@ -2348,7 +2348,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[146] = {
+	{
 		name="🧥Diamond Vest",
 		type = "Body",
 		equipFlags = 0x1e7f,
@@ -2360,7 +2360,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[147] = {
+	{
 		name="🧥Red Jacket",
 		desc="Houses legendary grappler'sBspirit",
 		type = "Body",
@@ -2378,7 +2378,7 @@ return {
 		colosseumMonster = "Vectagoyle",
 		colosseumWinItem = "🧥Red Jacket",
 	},
-	[148] = {
+	{
 		name="🧥Force Armor",
 		desc="Mag Def up",
 		type = "Body",
@@ -2393,7 +2393,7 @@ return {
 		colosseumMonster = "SrBehemoth",
 		colosseumWinItem = "🧥Force Armor",
 	},
-	[149] = {
+	{
 		name="🧥DiamondArmor",
 		type = "Body",
 		equipFlags = 0x0255,
@@ -2405,7 +2405,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[150] = {
+	{
 		name="🧥Dark Gear",
 		type = "Body",
 		equipFlags = 0x1a2a,
@@ -2418,7 +2418,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[151] = {
+	{
 		name="🧥Tao Robe",
 		type = "Body",
 		equipFlags = 0x1180,
@@ -2432,7 +2432,7 @@ return {
 		colosseumMonster = "Test Rider",
 		colosseumWinItem = "🧥Tao Robe",
 	},
-	[152] = {
+	{
 		name="🧥Crystal Mail",
 		type = "Body",
 		equipFlags = 0x0257,
@@ -2444,7 +2444,7 @@ return {
 		colosseumMonster = "Covert",
 		colosseumWinItem = "🛡️Ice Shld",
 	},
-	[153] = {
+	{
 		name="🧥Czarina Gown",
 		type = "Body",
 		equipFlags = 0x0100,
@@ -2459,7 +2459,7 @@ return {
 		colosseumMonster = "Sky Base",
 		colosseumWinItem = "🧥Minerva",
 	},
-	[154] = {
+	{
 		name="🧥Genji Armor",
 		type = "Body",
 		equipFlags = 0x025f,
@@ -2475,7 +2475,7 @@ return {
 		colosseumMonster = "Borras",
 		colosseumWinItem = "🏹Air Anchor",
 	},
-	[155] = {
+	{
 		name="🧥Imp's Armor",
 		desc="??? if equipped while an Imp",
 		type = "Body",
@@ -2492,7 +2492,7 @@ return {
 		colosseumMonster = "Rhyos",
 		colosseumWinItem = "🛡️TortoiseShld",
 	},
-	[156] = {
+	{
 		name="🧥Minerva",
 		desc="Raises MP by 1/4",
 		type = "Body",
@@ -2512,7 +2512,7 @@ return {
 		colosseumMonster = "Pug",
 		colosseumWinItem = "🧥Czarina Gown",
 	},
-	[157] = {
+	{
 		name="🧥Tabby Suit",
 		desc="Resembles a tabby cat",
 		type = "Body",
@@ -2529,7 +2529,7 @@ return {
 		colosseumMonster = "Vectaur",
 		colosseumWinItem = "🧥Chocobo Suit",
 	},
-	[158] = {
+	{
 		name="🧥Chocobo Suit",
 		desc="Feel like a chocobo!",
 		type = "Body",
@@ -2545,7 +2545,7 @@ return {
 		colosseumMonster = "Veteran",
 		colosseumWinItem = "🧥Moogle Suit",
 	},
-	[159] = {
+	{
 		name="🧥Moogle Suit",
 		desc="Be a moogle! Kupo!!",
 		type = "Body",
@@ -2559,7 +2559,7 @@ return {
 		colosseumMonster = "Madam",
 		colosseumWinItem = "🧥Nutkin Suit",
 	},
-	[160] = {
+	{
 		name="🧥Nutkin Suit",
 		desc="A squirrel costume",
 		type = "Body",
@@ -2573,7 +2573,7 @@ return {
 		colosseumMonster = "Opinicus",
 		colosseumWinItem = "🧥Genji Armor",
 	},
-	[161] = {
+	{
 		name="🧥BehemothSuit",
 		desc="Made of Behemoth hide",
 		type = "Body",
@@ -2589,7 +2589,7 @@ return {
 		colosseumMonster = "Outsider",
 		colosseumWinItem = "🧥Snow Muffler",
 	},
-	[162] = {
+	{
 		name="🧥Snow Muffler",
 		desc="How cozy!",
 		type = "Body",
@@ -2605,7 +2605,7 @@ return {
 		colosseumMonster = "Retainer",
 		colosseumWinItem = "💍Charm Bangle",
 	},
-	[163] = {
+	{
 		name="🏹NoiseBlaster",
 		desc="Confuses multiple enemiesBUse with “Tools” command",
 		type = "Tool",
@@ -2616,7 +2616,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[164] = {
+	{
 		name="🏹Bio Blaster",
 		desc="Gasses multiple enemiesBUse with “Tools” command",
 		type = "Tool",
@@ -2627,7 +2627,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[165] = {
+	{
 		name="🏹Flash",
 		desc="Blinds multiple enemiesBUse with “Tools” command",
 		type = "Tool",
@@ -2638,7 +2638,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[166] = {
+	{
 		name="🏹Chain Saw",
 		desc="Randomly dispatches an enemyBUse with “Tools” command",
 		type = "Tool",
@@ -2650,7 +2650,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[167] = {
+	{
 		name="🏹Debilitator",
 		desc="Casts weak point randomlyBUse with “Tools” command",
 		type = "Tool",
@@ -2660,7 +2660,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[168] = {
+	{
 		name="🏹Drill",
 		desc="Penetrates an enemy's defenseBUse with “Tools” command",
 		type = "Tool",
@@ -2672,7 +2672,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[169] = {
+	{
 		name="🏹Air Anchor",
 		desc="Enemy becomes self-destructiveBUse with “Tools” command",
 		type = "Tool",
@@ -2683,7 +2683,7 @@ return {
 		colosseumMonster = "Brontaur",
 		colosseumWinItem = "💍Zephyr Cape",
 	},
-	[170] = {
+	{
 		name="🏹AutoCrossbow",
 		desc="Strikes multiple enemiesBUse with “Tools” command",
 		type = "Tool",
@@ -2695,7 +2695,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[171] = {
+	{
 		name="📏Fire Skean",
 		desc="Multiple Fire-elemental attackBUse with “Throw” command",
 		type = "Item",
@@ -2705,7 +2705,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[172] = {
+	{
 		name="📏Water Edge",
 		desc="Multi Water-elemental attackBUse with “Throw” command",
 		type = "Item",
@@ -2715,7 +2715,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[173] = {
+	{
 		name="📏Bolt Edge",
 		desc="Multi Thunder-elemental attackBUse with “Throw” command",
 		type = "Item",
@@ -2725,7 +2725,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[174] = {
+	{
 		name="📏Inviz Edge",
 		desc="Makes thrower transparentBUse with “Throw” command",
 		type = "Item",
@@ -2738,7 +2738,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[175] = {
+	{
 		name="📏Shadow Edge",
 		desc="Creates thrower's illusionBUse with “Throw” command",
 		type = "Item",
@@ -2751,7 +2751,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[176] = {
+	{
 		name="💍Goggles",
 		desc="Protects against “Dark”",
 		type = "Accessory",
@@ -2762,7 +2762,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[177] = {
+	{
 		name="💍Star Pendant",
 		desc="Protects against “Poison”",
 		type = "Accessory",
@@ -2773,7 +2773,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[178] = {
+	{
 		name="💍Peace Ring",
 		desc="Protects against “Berserk”,B“Muddle”",
 		type = "Accessory",
@@ -2784,7 +2784,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[179] = {
+	{
 		name="💍Amulet",
 		desc="Protects against “Poison”, B“Dark”,  “Zombie”",
 		type = "Accessory",
@@ -2795,7 +2795,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[180] = {
+	{
 		name="💍White Cape",
 		desc="Protects against “Imp”, “Mute”",
 		type = "Accessory",
@@ -2809,7 +2809,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[181] = {
+	{
 		name="💍Jewel Ring",
 		desc="Protects against “Dark”,B“Petrify”",
 		type = "Accessory",
@@ -2820,7 +2820,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[182] = {
+	{
 		name="💍Fairy Ring",
 		desc="Protects against “Poison”,B“Dark”",
 		type = "Accessory",
@@ -2831,7 +2831,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[183] = {
+	{
 		name="💍Barrier Ring",
 		desc="Casts “Shell” when HP is low",
 		type = "Accessory",
@@ -2843,7 +2843,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[184] = {
+	{
 		name="💍MithrilGlove",
 		desc="Casts “Safe” when HP is low",
 		type = "Accessory",
@@ -2855,7 +2855,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[185] = {
+	{
 		name="💍Guard Ring",
 		desc="Casts “Safe”",
 		type = "Accessory",
@@ -2866,7 +2866,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[186] = {
+	{
 		name="💍RunningShoes",
 		desc="Casts “Haste”",
 		type = "Accessory",
@@ -2877,7 +2877,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[187] = {
+	{
 		name="💍Wall Ring",
 		desc="Casts “Rflect”",
 		type = "Accessory",
@@ -2888,7 +2888,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[188] = {
+	{
 		name="💍Cherub Down",
 		desc="Casts “Float”",
 		type = "Accessory",
@@ -2899,7 +2899,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[189] = {
+	{
 		name="💍Cure Ring",
 		desc="Casts “Regen”",
 		type = "Accessory",
@@ -2910,7 +2910,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[190] = {
+	{
 		name="💍True Knight",
 		desc="Protects party memebers whoBare low on HP",
 		type = "Accessory",
@@ -2921,7 +2921,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[191] = {
+	{
 		name="💍DragoonBoots",
 		desc="Changes “Fight” into “Jump”",
 		type = "Accessory",
@@ -2932,7 +2932,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[192] = {
+	{
 		name="💍Zephyr Cape",
 		desc="Dodges attacks more easily",
 		type = "Accessory",
@@ -2945,7 +2945,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[193] = {
+	{
 		name="💍Czarina Ring",
 		desc="Casts “Safe”, “Shell” when HPBis low",
 		type = "Accessory",
@@ -2957,7 +2957,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[194] = {
+	{
 		name="💍Cursed Ring",
 		desc="Is cursed",
 		type = "Accessory",
@@ -2970,7 +2970,7 @@ return {
 		colosseumMonster = "Steroidite",
 		colosseumWinItem = "🏹Air Anchor",
 	},
-	[195] = {
+	{
 		name="💍Earrings",
 		desc="Raises magic damageBMore powerful if paired",
 		type = "Accessory",
@@ -2981,7 +2981,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[196] = {
+	{
 		name="💍Atlas Armlet",
 		desc="Raises fight damage",
 		type = "Accessory",
@@ -2992,7 +2992,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[197] = {
+	{
 		name="💍Blizzard Orb",
 		desc="Equip on sasquatch, and…",
 		type = "Accessory",
@@ -3005,7 +3005,7 @@ return {
 		colosseumMonster = "Allosaurus",
 		colosseumWinItem = "💍Rage Ring",
 	},
-	[198] = {
+	{
 		name="💍Rage Ring",
 		desc="Equip on sasquatch, and…",
 		type = "Accessory",
@@ -3018,7 +3018,7 @@ return {
 		colosseumMonster = "Allosaurus",
 		colosseumWinItem = "💍Blizzard Orb",
 	},
-	[199] = {
+	{
 		name="💍Sneak Ring",
 		desc="Raises success rate of “Steal”",
 		type = "Accessory",
@@ -3030,7 +3030,7 @@ return {
 		colosseumMonster = "Tap Dancer",
 		colosseumWinItem = "💍Thief Glove",
 	},
-	[200] = {
+	{
 		name="💍Pod Bracelet",
 		desc="Casts “Safe”, “Shell”",
 		type = "Accessory",
@@ -3041,7 +3041,7 @@ return {
 		colosseumMonster = "Hemophyte",
 		colosseumWinItem = "💍Hero Ring",
 	},
-	[201] = {
+	{
 		name="💍Hero Ring",
 		desc="Raises fight and magic damage",
 		type = "Accessory",
@@ -3053,7 +3053,7 @@ return {
 		colosseumMonster = "Rhyos",
 		colosseumWinItem = "💍Pod Bracelet",
 	},
-	[202] = {
+	{
 		name="💍Ribbon",
 		desc="Protects from all statusBailments",
 		type = "Accessory",
@@ -3064,7 +3064,7 @@ return {
 		colosseumMonster = "Dark Force",
 		colosseumWinItem = "💍Gold Hairpin",
 	},
-	[203] = {
+	{
 		name="💍Muscle Belt",
 		desc="Raises HP by 1/2",
 		type = "Accessory",
@@ -3075,7 +3075,7 @@ return {
 		colosseumMonster = "Allosaurus",
 		colosseumWinItem = "💍Crystal Orb",
 	},
-	[204] = {
+	{
 		name="💍Crystal Orb",
 		desc="Raises MP by 1/2",
 		type = "Accessory",
@@ -3086,7 +3086,7 @@ return {
 		colosseumMonster = "Borras",
 		colosseumWinItem = "💍Gold Hairpin",
 	},
-	[205] = {
+	{
 		name="💍Gold Hairpin",
 		desc="Halves MP consumed",
 		type = "Accessory",
@@ -3097,7 +3097,7 @@ return {
 		colosseumMonster = "Evil Oscar",
 		colosseumWinItem = "💍Dragon Horn",
 	},
-	[206] = {
+	{
 		name="💍Economizer",
 		desc="Cuts MP consumed to 1",
 		type = "Accessory",
@@ -3108,7 +3108,7 @@ return {
 		colosseumMonster = "Vectagoyle",
 		colosseumWinItem = "💍Dragon Horn",
 	},
-	[207] = {
+	{
 		name="💍Thief Glove",
 		desc="Changes “Steal” into “Capture”",
 		type = "Accessory",
@@ -3119,7 +3119,7 @@ return {
 		colosseumMonster = "Harpy",
 		colosseumWinItem = "🔪Dirk",
 	},
-	[208] = {
+	{
 		name="💍Gauntlet",
 		desc="One weapon can be held with 2Bhands to increase damage",
 		type = "Accessory",
@@ -3131,7 +3131,7 @@ return {
 		colosseumMonster = "Vectagoyle",
 		colosseumWinItem = "🛡️Thunder Shld",
 	},
-	[209] = {
+	{
 		name="💍Genji Glove",
 		desc="Possible to equip each handBwith a weapon",
 		type = "Accessory",
@@ -3143,7 +3143,7 @@ return {
 		colosseumMonster = "Hemophyte",
 		colosseumWinItem = "🛡️Thunder Shld",
 	},
-	[210] = {
+	{
 		name="💍Hyper Wrist",
 		desc="Raises vigor",
 		type = "Accessory",
@@ -3154,7 +3154,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[211] = {
+	{
 		name="💍Offering",
 		desc="Changes “Fight” into “X Fight”",
 		type = "Accessory",
@@ -3165,7 +3165,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[212] = {
+	{
 		name="💍Beads",
 		desc="Randomly evades enemies'Battack",
 		type = "Accessory",
@@ -3177,7 +3177,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[213] = {
+	{
 		name="💍Black Belt",
 		desc="Randomly counterattacks whenBattacked",
 		type = "Accessory",
@@ -3188,7 +3188,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[214] = {
+	{
 		name="💍Coin Toss",
 		desc="Changes “Slot” into “GP Rain”",
 		type = "Accessory",
@@ -3199,7 +3199,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[215] = {
+	{
 		name="💍FakeMustache",
 		desc="Changes “Sketch” into “Control”",
 		type = "Accessory",
@@ -3210,7 +3210,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[216] = {
+	{
 		name="💍Gem Box",
 		desc="Changes “Magic” into “X Magic”",
 		type = "Accessory",
@@ -3221,7 +3221,7 @@ return {
 		colosseumMonster = "SrBehemoth",
 		colosseumWinItem = "💍Economizer",
 	},
-	[217] = {
+	{
 		name="💍Dragon Horn",
 		desc="Makes “Jump” continuous",
 		type = "Accessory",
@@ -3232,7 +3232,7 @@ return {
 		colosseumMonster = "Rhyos",
 		colosseumWinItem = "💍Gold Hairpin",
 	},
-	[218] = {
+	{
 		name="💍Merit Award",
 		desc="Allows heavy armor, etc.Bto be equipped",
 		type = "Accessory",
@@ -3244,7 +3244,7 @@ return {
 		colosseumWinItem = "Rename Card",
 		colosseumHideName = true,
 	},
-	[219] = {
+	{
 		name="💍Memento Ring",
 		desc="Departed mom's love protectsBagainst fatal magic attacks",
 		type = "Accessory",
@@ -3256,7 +3256,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "💍Memento Ring",
 	},
-	[220] = {
+	{
 		name="💍Safety Bit",
 		desc="Protects from mortal magicBattacks",
 		type = "Accessory",
@@ -3268,7 +3268,7 @@ return {
 		colosseumMonster = "Pug",
 		colosseumWinItem = "💍Dragon Horn",
 	},
-	[221] = {
+	{
 		name="💍Relic Ring",
 		desc="Makes body cold",
 		type = "Accessory",
@@ -3279,7 +3279,7 @@ return {
 		colosseumMonster = "Sky Base",
 		colosseumWinItem = "💍Charm Bangle",
 	},
-	[222] = {
+	{
 		name="💍Moogle Charm",
 		desc="No random enemy encounters",
 		type = "Accessory",
@@ -3290,7 +3290,7 @@ return {
 		colosseumMonster = "Outsider",
 		colosseumWinItem = "💍Charm Bangle",
 	},
-	[223] = {
+	{
 		name="💍Charm Bangle",
 		desc="Encounters fewer randomBenemies",
 		type = "Accessory",
@@ -3301,7 +3301,7 @@ return {
 		colosseumMonster = "Retainer",
 		colosseumWinItem = "💍Dragon Horn",
 	},
-	[224] = {
+	{
 		name="💍Marvel Shoes",
 		desc="Creates various effects",
 		type = "Accessory",
@@ -3312,7 +3312,7 @@ return {
 		colosseumMonster = "Tyranosaur",
 		colosseumWinItem = "💍Tintinabar",
 	},
-	[225] = {
+	{
 		name="💍Back Guard",
 		desc="Evades “Back attack” andB“Pincer attack”",
 		type = "Accessory",
@@ -3323,7 +3323,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[226] = {
+	{
 		name="💍Gale Hairpin",
 		desc="Raises “Preemptive attack” rate",
 		type = "Accessory",
@@ -3334,7 +3334,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[227] = {
+	{
 		name="💍Sniper Sight",
 		desc="Ensures 100% “Fight” hit rate",
 		type = "Accessory",
@@ -3345,7 +3345,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[228] = {
+	{
 		name="💍Exp. Egg",
 		desc="Doubles obtained Exp.",
 		type = "Accessory",
@@ -3356,7 +3356,7 @@ return {
 		colosseumMonster = "Steroidite",
 		colosseumWinItem = "💍Tintinabar",
 	},
-	[229] = {
+	{
 		name="💍Tintinabar",
 		desc="Recovers HP with each step",
 		type = "Accessory",
@@ -3367,7 +3367,7 @@ return {
 		colosseumMonster = "Dark Force",
 		colosseumWinItem = "💍Exp. Egg",
 	},
-	[230] = {
+	{
 		name="💍Sprint Shoes",
 		desc="Allows person to sprint",
 		type = "Accessory",
@@ -3378,7 +3378,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[231] = {
+	{
 		name="Rename Card",
 		desc="Secret item",
 		type = "Item",
@@ -3390,7 +3390,7 @@ return {
 		colosseumMonster = "Doom Drgn",
 		colosseumWinItem = "💍Marvel Shoes",
 	},
-	[232] = {
+	{
 		name="Tonic",
 		desc="Recovers 50 HP",
 		type = "Item",
@@ -3406,7 +3406,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[233] = {
+	{
 		name="Potion",
 		desc="Recovers 250 HP",
 		type = "Item",
@@ -3422,7 +3422,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[234] = {
+	{
 		name="X-Potion",
 		desc="Recovers HP to 100%",
 		type = "Item",
@@ -3439,7 +3439,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[235] = {
+	{
 		name="Tincture",
 		desc="Recovers 50 MP",
 		type = "Item",
@@ -3454,7 +3454,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[236] = {
+	{
 		name="Ether",
 		desc="Recovers 150 MP",
 		type = "Item",
@@ -3469,7 +3469,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[237] = {
+	{
 		name="X-Ether",
 		desc="Recovers MP to 100%",
 		type = "Item",
@@ -3485,7 +3485,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[238] = {
+	{
 		name="Elixir",
 		desc="Recovers HP/MP to 100%",
 		type = "Item",
@@ -3502,7 +3502,7 @@ return {
 		colosseumMonster = "Cactrot",
 		colosseumWinItem = "Rename Card",
 	},
-	[239] = {
+	{
 		name="Megalixir",
 		desc="Recovers party's HP/MP to 100%",
 		type = "Item",
@@ -3518,7 +3518,7 @@ return {
 		colosseumMonster = "Siegfried",
 		colosseumWinItem = "💍Tintinabar",
 	},
-	[240] = {
+	{
 		name="Fenix Down",
 		desc="Recovers the wounded",
 		type = "Item",
@@ -3536,7 +3536,7 @@ return {
 		colosseumMonster = "Cactrot",
 		colosseumWinItem = "Magicite",
 	},
-	[241] = {
+	{
 		name="Revivify",
 		desc="Cures “Zombie” status",
 		type = "Item",
@@ -3554,7 +3554,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[242] = {
+	{
 		name="Antidote",
 		desc="Cures “Poison” status",
 		type = "Item",
@@ -3568,7 +3568,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[243] = {
+	{
 		name="Eyedrop",
 		desc="Cures “Dark” status",
 		type = "Item",
@@ -3582,7 +3582,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[244] = {
+	{
 		name="Soft",
 		desc="Cures “Petrify” status",
 		type = "Item",
@@ -3596,7 +3596,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[245] = {
+	{
 		name="Remedy",
 		desc="Cures status ailments exceptB“Zombie”",
 		type = "Item",
@@ -3610,7 +3610,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[246] = {
+	{
 		name="Sleeping Bag",
 		desc="Recovers HP/MP to 100%",
 		type = "Item",
@@ -3627,7 +3627,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[247] = {
+	{
 		name="Tent",
 		desc="Recovers party's HP/MP to 100%",
 		type = "Item",
@@ -3644,7 +3644,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[248] = {
+	{
 		name="Green Cherry",
 		desc="Cures “Imp” status",
 		type = "Item",
@@ -3658,7 +3658,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[249] = {
+	{
 		name="Magicite",
 		desc="Summons random Espers",
 		type = "Item",
@@ -3670,7 +3670,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[250] = {
+	{
 		name="Super Ball",
 		desc="Bounding damage",
 		type = "Item",
@@ -3683,7 +3683,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[251] = {
+	{
 		name="Echo Screen",
 		desc="Cure “Mute” status",
 		type = "Item",
@@ -3697,7 +3697,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[252] = {
+	{
 		name="Smoke Bomb",
 		desc="Lets party escape from battle",
 		type = "Item",
@@ -3708,7 +3708,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[253] = {
+	{
 		name="Warp Stone",
 		desc="Same effect as “Warp”",
 		type = "Item",
@@ -3720,7 +3720,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[254] = {
+	{
 		name="Dried Meat",
 		desc="Eat when hungry",
 		type = "Item",
@@ -3734,7 +3734,7 @@ return {
 		colosseumMonster = "Chupon",
 		colosseumWinItem = "Elixir",
 	},
-	[255] = {
+	{
 		name="Empty",
 		type = "Weapon",
 		equipFlags = 0x00ff,
