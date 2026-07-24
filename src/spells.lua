@@ -231,10 +231,8 @@ BeamSpell.runAnim=|:,args|do
 end
 --]]
 
--- and idk why but I made spells[] usage 1-based so ...
--- (the source table src/ff6/spells is 0-based, hence table.map)
-local spells = require 'ff6.spells'
-spells = table.map(spells, |spell,spellIndex| do
+local spells = table.mapi(require 'ff6.spells', |spell,spellIndexPlus1| do
+	local spellIndex = spellIndexPlus1-1	-- the ff6 game spell #
 	setmetatable(spell, Spell)
 
 	-- insert default range based on targeting while we're here
@@ -254,7 +252,7 @@ spells = table.map(spells, |spell,spellIndex| do
 		spell.range = {3,3}
 		spell.rangeExcludesCaster = true
 		spell.getAreaGenerator = beamAreaGenerator
-	elseif spellIndex == 134					-- Bio Blast for Magitek (not Bio Blast for Tools)
+	elseif spellIndex == 134					-- 'Bio Blast' for Magitek (not 'Bio Blast' for Tools)
 	or spellIndex == 136						-- Confuser
 	then
 		spell.rangeExcludesCaster = true
@@ -267,7 +265,7 @@ spells = table.map(spells, |spell,spellIndex| do
 		spell.enemiesOnly = false	-- this was 'true' from its targeting set in dbgen, disable so you can do splash damage to yourself.
 	end
 
-	return spell,spellIndex+1
+	return spell
 end):setmetatable(nil)
 
 local applyNamedFields = require 'util'.applyNamedFields

@@ -384,7 +384,9 @@ for _,item in ipairs(items) do
 	end
 	if item.spells then
 		for _,spell in ipairs(item.spells) do
-			spell.spell = getSpell(spell.spell)
+			-- replace name ref with spell obj
+			assert.type(spell.spell, 'string')
+			spell.spell = spells![spell.spell]
 		end
 	end
 end

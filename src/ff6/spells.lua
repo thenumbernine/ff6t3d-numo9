@@ -1,5 +1,5 @@
 return {
-	[0] = {
+	{
 		name="🔴Fire",
 		desc="Fire-elemental attack",
 		targeting = {chooseTarget=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
@@ -10,7 +10,7 @@ return {
 		power = 21,
 		hitChance = 150,
 	},
-	[1] = {
+	{
 		name="🔴Ice",
 		desc="Ice-elemental attack",
 		targeting = {chooseTarget=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
@@ -21,7 +21,7 @@ return {
 		power = 22,
 		hitChance = 150,
 	},
-	[2] = {
+	{
 		name="🔴Bolt",
 		desc="Lightning-elemental attack",
 		targeting = {chooseTarget=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
@@ -32,7 +32,7 @@ return {
 		power = 20,
 		hitChance = 150,
 	},
-	[3] = {
+	{
 		name="🔴Poison",
 		desc="Poisons an enemy",
 		targeting = {chooseTarget=true, targetUnit=true, startOnEnemy=true},
@@ -45,7 +45,7 @@ return {
 		hitChance = 100,
 		attributes = {"Poison"},
 	},
-	[4] = {
+	{
 		name="🔴Drain",
 		desc="Drains HP from an enemy",
 		targeting = {chooseTarget=true, targetUnit=true, startOnEnemy=true},
@@ -58,7 +58,7 @@ return {
 		power = 38,
 		hitChance = 120,
 	},
-	[5] = {
+	{
 		name="🔴Fire 2",
 		desc="Fire-elemental attack",
 		targeting = {chooseTarget=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
@@ -69,7 +69,7 @@ return {
 		power = 60,
 		hitChance = 150,
 	},
-	[6] = {
+	{
 		name="🔴Ice 2",
 		desc="Ice-elemental attack",
 		targeting = {chooseTarget=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
@@ -80,7 +80,7 @@ return {
 		power = 62,
 		hitChance = 150,
 	},
-	[7] = {
+	{
 		name="🔴Bolt 2",
 		desc="Lightning-elemental attack",
 		targeting = {chooseTarget=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
@@ -91,7 +91,7 @@ return {
 		power = 61,
 		hitChance = 150,
 	},
-	[8] = {
+	{
 		name="🔴Bio",
 		desc="Poison-elemental attack",
 		targeting = {chooseTarget=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
@@ -104,7 +104,7 @@ return {
 		hitChance = 120,
 		attributes = {"Poison"},
 	},
-	[9] = {
+	{
 		name="🔴Fire 3",
 		desc="Fire-elemental attack",
 		targeting = {chooseTarget=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
@@ -115,7 +115,7 @@ return {
 		power = 121,
 		hitChance = 150,
 	},
-	[10] = {
+	{
 		name="🔴Ice 3",
 		desc="Ice-elemental attack",
 		targeting = {chooseTarget=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
@@ -126,7 +126,7 @@ return {
 		power = 122,
 		hitChance = 150,
 	},
-	[11] = {
+	{
 		name="🔴Bolt 3",
 		desc="Lightning-elemental attack",
 		targeting = {chooseTarget=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
@@ -137,7 +137,7 @@ return {
 		power = 120,
 		hitChance = 150,
 	},
-	[12] = {
+	{
 		name="🔴Break",
 		desc="Turns an enemy to stone",
 		targeting = {chooseTarget=true, targetUnit=true, startOnEnemy=true},
@@ -150,7 +150,7 @@ return {
 		hitChance = 120,
 		attributes = {"Petrify"},
 	},
-	[13] = {
+	{
 		name="🔴Doom",
 		desc="Dispatches an enemy",
 		targeting = {chooseTarget=true, targetUnit=true, startOnEnemy=true},
@@ -164,7 +164,7 @@ return {
 		specialAbility = 53,
 		takesLife = true,
 	},
-	[14] = {
+	{
 		name="🔴Pearl",
 		desc="Pearl-elemental attack",
 		targeting = {chooseTarget=true, targetUnit=true, startOnEnemy=true},
@@ -175,7 +175,7 @@ return {
 		power = 108,
 		hitChance = 150,
 	},
-	[15] = {
+	{
 		name="🔴Flare",
 		desc="Barrier-piercing attack",
 		targeting = {chooseTarget=true, targetUnit=true, startOnEnemy=true},
@@ -186,7 +186,7 @@ return {
 		power = 60,
 		hitChance = 150,
 	},
-	[16] = {
+	{
 		name="🔴Demi",
 		desc="Cuts an enemy's HP in half",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
@@ -201,7 +201,7 @@ return {
 		power = 8,
 		hitChance = 120,
 	},
-	[17] = {
+	{
 		name="🔴Quartr",
 		desc="Cuts an enemy's HP by 3/4",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -216,7 +216,7 @@ return {
 		power = 12,
 		hitChance = 100,
 	},
-	[18] = {
+	{
 		name="🔴X-Zone",
 		desc="Sends an enemy into the X-Zone",
 		targeting = {cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
@@ -231,7 +231,7 @@ return {
 		specialAbility = 35,
 		takesLife = true,
 	},
-	[19] = {
+	{
 		name="🔴Meteor",
 		desc="Damages multiple enemies",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -243,7 +243,7 @@ return {
 		cost = 62,
 		power = 36,
 	},
-	[20] = {
+	{
 		name="🔴Ultima",
 		desc="Damages multiple enemies",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -255,7 +255,7 @@ return {
 		cost = 80,
 		power = 150,
 	},
-	[21] = {
+	{
 		name="🔴Quake",
 		desc="Unfocused Earth-elementalBattack",
 		targeting = {targetAll=true},
@@ -269,7 +269,7 @@ return {
 		hitChance = 150,
 		specialAbility = 37,
 	},
-	[22] = {
+	{
 		name="🔴W Wind",
 		desc="Unfocused near-fatal attack",
 		targeting = {targetAll=true},
@@ -283,7 +283,7 @@ return {
 		power = 15,
 		hitChance = 100,
 	},
-	[23] = {
+	{
 		name="🔴Merton",
 		desc="Unfocused piercing fire attack",
 		targeting = {targetAll=true},
@@ -295,7 +295,7 @@ return {
 		cost = 85,
 		power = 138,
 	},
-	[24] = {
+	{
 		name="🔵Scan",
 		desc="Displays an enemy's HP/weakBpoint",
 		targeting = {chooseTarget=true, targetUnit=true, startOnEnemy=true},
@@ -304,7 +304,7 @@ return {
 		hitChance = 222,
 		specialAbility = 16,
 	},
-	[25] = {
+	{
 		name="🔵Slow",
 		desc="Slows battle speed",
 		targeting = {chooseTarget=true, targetUnit=true, startOnEnemy=true},
@@ -314,7 +314,7 @@ return {
 		hitChance = 120,
 		attributes = {"Slow"},
 	},
-	[26] = {
+	{
 		name="🔵Rasp",
 		desc="Damages MP",
 		targeting = {chooseTarget=true, targetUnit=true, startOnEnemy=true},
@@ -326,7 +326,7 @@ return {
 		power = 10,
 		hitChance = 150,
 	},
-	[27] = {
+	{
 		name="🔵Mute",
 		desc="Silences target",
 		targeting = {chooseTarget=true, targetUnit=true, startOnEnemy=true},
@@ -336,7 +336,7 @@ return {
 		hitChance = 100,
 		attributes = {"Mute"},
 	},
-	[28] = {
+	{
 		name="🔵Safe",
 		desc="Raises defense",
 		targeting = {chooseTarget=true, targetUnit=true},
@@ -345,7 +345,7 @@ return {
 		cost = 12,
 		attributes = {"Safe"},
 	},
-	[29] = {
+	{
 		name="🔵Sleep",
 		desc="Puts target to sleep",
 		targeting = {chooseTarget=true, targetUnit=true, startOnEnemy=true},
@@ -355,7 +355,7 @@ return {
 		hitChance = 111,
 		attributes = {"Sleep"},
 	},
-	[30] = {
+	{
 		name="🔵Muddle",
 		desc="Confuses target",
 		targeting = {chooseTarget=true, targetUnit=true, startOnEnemy=true},
@@ -365,7 +365,7 @@ return {
 		hitChance = 94,
 		attributes = {"Confuse"},
 	},
-	[31] = {
+	{
 		name="🔵Haste",
 		desc="Raises battle speed",
 		targeting = {chooseTarget=true, targetUnit=true},
@@ -374,7 +374,7 @@ return {
 		cost = 10,
 		attributes = {"Haste"},
 	},
-	[32] = {
+	{
 		name="🔵Stop",
 		desc="Stops an enemy",
 		targeting = {chooseTarget=true, targetUnit=true, startOnEnemy=true},
@@ -384,7 +384,7 @@ return {
 		hitChance = 100,
 		attributes = {"Stop"},
 	},
-	[33] = {
+	{
 		name="🔵Bserk",
 		desc="Casts Berserk on target",
 		targeting = {chooseTarget=true, targetUnit=true},
@@ -394,7 +394,7 @@ return {
 		hitChance = 150,
 		attributes = {"Berzerk"},
 	},
-	[34] = {
+	{
 		name="🔵Float",
 		desc="Makes target float",
 		targeting = {chooseTarget=true, targetUnit=true, canToggleMultiple=true},
@@ -405,7 +405,7 @@ return {
 		cost = 17,
 		attributes = {"Float"},
 	},
-	[35] = {
+	{
 		name="🔵Imp",
 		desc="Changes to/from “Imp”",
 		targeting = {chooseTarget=true, targetUnit=true, startOnEnemy=true},
@@ -416,7 +416,7 @@ return {
 		hitChance = 100,
 		attributesToggled = {"Imp"},
 	},
-	[36] = {
+	{
 		name="🔵Rflect",
 		desc="Casts a magic barrier on target",
 		targeting = {chooseTarget=true, targetUnit=true},
@@ -425,7 +425,7 @@ return {
 		cost = 22,
 		attributes = {"Reflect"},
 	},
-	[37] = {
+	{
 		name="🔵Shell",
 		desc="Raises magic defense",
 		targeting = {chooseTarget=true, targetUnit=true},
@@ -434,7 +434,7 @@ return {
 		cost = 15,
 		attributes = {"Shell"},
 	},
-	[38] = {
+	{
 		name="🔵Vanish",
 		desc="Renders target invisible",
 		targeting = {chooseTarget=true, targetUnit=true},
@@ -444,7 +444,7 @@ return {
 		cost = 18,
 		attributesToggled = {"Clear"},
 	},
-	[39] = {
+	{
 		name="🔵Haste2",
 		desc="Speeds up entire party",
 		targeting = {chooseTarget=true, targetGroup=true, canToggleMultiple=true},
@@ -453,7 +453,7 @@ return {
 		cost = 38,
 		attributes = {"Haste"},
 	},
-	[40] = {
+	{
 		name="🔵Slow 2",
 		desc="Slows multiple enemies",
 		targeting = {chooseTarget=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
@@ -463,7 +463,7 @@ return {
 		hitChance = 150,
 		attributes = {"Slow"},
 	},
-	[41] = {
+	{
 		name="🔵Osmose",
 		desc="Absorbs MP from an enemy",
 		targeting = {chooseTarget=true, targetUnit=true, startOnEnemy=true},
@@ -477,7 +477,7 @@ return {
 		power = 26,
 		hitChance = 150,
 	},
-	[42] = {
+	{
 		name="🔵Warp",
 		desc="Escape from dungeons/battles",
 		targeting = {targetUnit=true},
@@ -489,7 +489,7 @@ return {
 		cost = 20,
 		specialAbility = 24,
 	},
-	[43] = {
+	{
 		name="🔵Quick",
 		desc="Allows double commands",
 		targeting = {cantChangeParty=true, targetUnit=true},
@@ -499,7 +499,7 @@ return {
 		cost = 99,
 		specialAbility = 67,
 	},
-	[44] = {
+	{
 		name="🔵Dispel",
 		desc="Maintains poor status",
 		targeting = {chooseTarget=true, targetUnit=true, startOnEnemy=true},
@@ -510,7 +510,7 @@ return {
 		cost = 25,
 		attributesRemoved = {"Clear", "Image", "Berzerk", "Regen", "Slow", "Haste", "Stop", "Shell", "Safe", "Reflect", "Reraise", "Float"},
 	},
-	[45] = {
+	{
 		name="⚪Cure",
 		desc="Recovers HP",
 		targeting = {chooseTarget=true, targetUnit=true, canToggleMultiple=true},
@@ -523,7 +523,7 @@ return {
 		cost = 5,
 		power = 10,
 	},
-	[46] = {
+	{
 		name="⚪Cure 2",
 		desc="Recovers HP",
 		targeting = {chooseTarget=true, targetUnit=true, canToggleMultiple=true},
@@ -536,7 +536,7 @@ return {
 		cost = 25,
 		power = 28,
 	},
-	[47] = {
+	{
 		name="⚪Cure 3",
 		desc="Recovers HP",
 		targeting = {chooseTarget=true, targetUnit=true, canToggleMultiple=true},
@@ -549,7 +549,7 @@ return {
 		cost = 40,
 		power = 66,
 	},
-	[48] = {
+	{
 		name="⚪Life",
 		desc="Recovers life",
 		targeting = {chooseTarget=true, targetUnit=true},
@@ -567,7 +567,7 @@ return {
 		givesLife = true,
 		returnsToBattle = true,
 	},
-	[49] = {
+	{
 		name="⚪Life 2",
 		desc="Restores life and HP/MP",
 		targeting = {chooseTarget=true, targetUnit=true},
@@ -585,7 +585,7 @@ return {
 		givesLife = true,
 		returnsToBattle = true,
 	},
-	[50] = {
+	{
 		name="⚪Antdot",
 		desc="Cures poisoning",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true},
@@ -596,7 +596,7 @@ return {
 		cost = 3,
 		attributesRemoved = {"Poison", "Seizure"},
 	},
-	[51] = {
+	{
 		name="⚪Remedy",
 		desc="Cures status ailments",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true},
@@ -607,7 +607,7 @@ return {
 		cost = 15,
 		attributesRemoved = {"Dark", "Poison", "Petrify", "Mute", "Confuse", "Seizure", "Sleep", "Slow", "Stop"},
 	},
-	[52] = {
+	{
 		name="⚪Regen",
 		desc="Gradually recovers HP",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true},
@@ -617,7 +617,7 @@ return {
 		cost = 10,
 		attributes = {"Regen"},
 	},
-	[53] = {
+	{
 		name="⚪Life 3",
 		desc="Protects from wound",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true},
@@ -627,7 +627,7 @@ return {
 		cost = 50,
 		attributes = {"Reraise"},
 	},
-	[54] = {
+	{
 		name="Bolt Fist",
 		desc="Lightning-elemental attack",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -638,7 +638,7 @@ return {
 		cost = 25,
 		power = 50,
 	},
-	[55] = {
+	{
 		name="Inferno",
 		desc="Fire-elemental attack",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -649,7 +649,7 @@ return {
 		cost = 26,
 		power = 51,
 	},
-	[56] = {
+	{
 		name="Gem Dust",
 		desc="Ice-elemental attack",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -660,7 +660,7 @@ return {
 		cost = 27,
 		power = 52,
 	},
-	[57] = {
+	{
 		name="Hope Song",
 		desc="Silences enemies",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -670,7 +670,7 @@ return {
 		hitChance = 136,
 		attributes = {"Mute"},
 	},
-	[58] = {
+	{
 		name="Earth Aura",
 		desc="Earth-elemental attack",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -683,7 +683,7 @@ return {
 		hitChance = 150,
 		specialAbility = 37,
 	},
-	[59] = {
+	{
 		name="Demon Eye",
 		desc="Petrifies enemies",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -696,7 +696,7 @@ return {
 		hitChance = 96,
 		attributes = {"Petrify"},
 	},
-	[60] = {
+	{
 		name="Chaos Wing",
 		desc="Non-elemental attack",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -706,7 +706,7 @@ return {
 		cost = 44,
 		power = 55,
 	},
-	[61] = {
+	{
 		name="Sea Song",
 		desc="Water-elemental attack",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -717,7 +717,7 @@ return {
 		cost = 50,
 		power = 58,
 	},
-	[62] = {
+	{
 		name="Cat Rain",
 		desc="Confuses enemies",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -728,7 +728,7 @@ return {
 		hitChance = 128,
 		attributes = {"Confuse"},
 	},
-	[63] = {
+	{
 		name="Sonic Dive",
 		desc="Party members use a JumpBattack",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true},
@@ -742,7 +742,7 @@ return {
 		specialAbility = 19,
 		removesFromBattle = true,
 	},
-	[64] = {
+	{
 		name="Tri-Dazer",
 		desc="Ice/Fire/Lightning 3-way attack",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -753,7 +753,7 @@ return {
 		cost = 68,
 		power = 110,
 	},
-	[65] = {
+	{
 		name="Atom Edge",
 		desc="Slices through enemies",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -767,7 +767,7 @@ return {
 		specialAbility = 35,
 		takesLife = true,
 	},
-	[66] = {
+	{
 		name="True Edge",
 		desc="Slices through enemies",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -781,7 +781,7 @@ return {
 		specialAbility = 35,
 		takesLife = true,
 	},
-	[67] = {
+	{
 		name="Sun Flare",
 		desc="Cuts through magic defenses",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -792,7 +792,7 @@ return {
 		cost = 86,
 		power = 92,
 	},
-	[68] = {
+	{
 		name="Justice",
 		desc="Mystic purity attack",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -803,7 +803,7 @@ return {
 		cost = 90,
 		power = 114,
 	},
-	[69] = {
+	{
 		name="Purifier",
 		desc="Attack harms you and theBenemy",
 		targeting = {targetAll=true},
@@ -814,7 +814,7 @@ return {
 		power = 190,
 		specialAbility = 36,
 	},
-	[70] = {
+	{
 		name="Metamorph",
 		desc="Turns enemy into an Item",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
@@ -824,7 +824,7 @@ return {
 		cost = 6,
 		specialAbility = 18,
 	},
-	[71] = {
+	{
 		name="Life Guard",
 		desc="Gradually recovers HP",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true},
@@ -834,7 +834,7 @@ return {
 		cost = 18,
 		attributes = {"Regen"},
 	},
-	[72] = {
+	{
 		name="Wall",
 		desc="Casts Shell on party",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true},
@@ -843,7 +843,7 @@ return {
 		cost = 30,
 		attributes = {"Shell"},
 	},
-	[73] = {
+	{
 		name="Ruby Power",
 		desc="Casts Reflect on party",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true},
@@ -852,7 +852,7 @@ return {
 		cost = 36,
 		attributes = {"Reflect"},
 	},
-	[74] = {
+	{
 		name="Fader",
 		desc="Makes the party invisible",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true},
@@ -861,7 +861,7 @@ return {
 		cost = 38,
 		attributes = {"Clear"},
 	},
-	[75] = {
+	{
 		name="Reviver",
 		desc="Recovers HP",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true},
@@ -873,7 +873,7 @@ return {
 		cost = 40,
 		power = 18,
 	},
-	[76] = {
+	{
 		name="Earth Wall",
 		desc="Protects the party",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true},
@@ -882,7 +882,7 @@ return {
 		cost = 33,
 		specialAbility = 17,
 	},
-	[77] = {
+	{
 		name="Heal Horn",
 		desc="Casts Remedy on the party",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true},
@@ -891,7 +891,7 @@ return {
 		cost = 30,
 		attributesRemoved = {"Dark", "Poison", "Petrify", "Mute", "Confuse", "Seizure", "Sleep", "Slow", "Stop"},
 	},
-	[78] = {
+	{
 		name="Moon Song",
 		desc="Makes multi. images of theBparty",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true},
@@ -900,7 +900,7 @@ return {
 		cost = 70,
 		attributes = {"Image"},
 	},
-	[79] = {
+	{
 		name="Group Hug",
 		desc="Recovers HP",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true},
@@ -912,7 +912,7 @@ return {
 		cost = 74,
 		power = 34,
 	},
-	[80] = {
+	{
 		name="Rebirth",
 		desc="Recovers battle status",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true},
@@ -926,7 +926,7 @@ return {
 		power = 4,
 		givesLife = true,
 	},
-	[81] = {
+	{
 		name="Fire Skean",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {fire=true},
@@ -934,7 +934,7 @@ return {
 		alwaysHit = true,
 		power = 100,
 	},
-	[82] = {
+	{
 		name="Water Edge",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {water=true},
@@ -942,7 +942,7 @@ return {
 		alwaysHit = true,
 		power = 100,
 	},
-	[83] = {
+	{
 		name="Bolt Edge",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {thunder=true},
@@ -950,7 +950,7 @@ return {
 		alwaysHit = true,
 		power = 100,
 	},
-	[84] = {
+	{
 		name="Storm",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {ice=true},
@@ -960,7 +960,7 @@ return {
 		alwaysHit = true,
 		power = 100,
 	},
-	[85] = {
+	{
 		name="Dispatch",
 		desc="Single attack",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
@@ -971,7 +971,7 @@ return {
 		alwaysHit = true,
 		power = 120,
 	},
-	[86] = {
+	{
 		name="Retort",
 		desc="Single counter attack",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
@@ -982,7 +982,7 @@ return {
 		power = 56,
 		specialAbility = 60,
 	},
-	[87] = {
+	{
 		name="Slash",
 		desc="Halves an enemy's HP",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
@@ -996,7 +996,7 @@ return {
 		power = 8,
 		attributes = {"Seizure"},
 	},
-	[88] = {
+	{
 		name="Quadra Slam",
 		desc="4-stroke attack",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
@@ -1007,7 +1007,7 @@ return {
 		power = 72,
 		specialAbility = 50,
 	},
-	[89] = {
+	{
 		name="Empowerer",
 		desc="Absorbs an enemy's HP/MP",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
@@ -1021,7 +1021,7 @@ return {
 		power = 49,
 		specialAbility = 54,
 	},
-	[90] = {
+	{
 		name="Stunner",
 		desc="Multiple attack/casts “Stop”",
 		targeting = {cantChangeParty=true, targetGroup=true, autoConfirm=true, canToggleMultiple=true, startOnEnemy=true},
@@ -1035,7 +1035,7 @@ return {
 		specialAbility = 63,
 		attributes = {"Stop"},
 	},
-	[91] = {
+	{
 		name="Quadra Slice",
 		desc="4-stroke attack",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
@@ -1047,7 +1047,7 @@ return {
 		power = 70,
 		specialAbility = 50,
 	},
-	[92] = {
+	{
 		name="Cleave",
 		desc="Dices up enemies",
 		targeting = {cantChangeParty=true, targetGroup=true, autoConfirm=true, canToggleMultiple=true, startOnEnemy=true},
@@ -1061,7 +1061,7 @@ return {
 		specialAbility = 35,
 		takesLife = true,
 	},
-	[93] = {
+	{
 		name="Pummel",
 		desc="Cuts through an enemy'sBdefenses",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
@@ -1072,7 +1072,7 @@ return {
 		alwaysHit = true,
 		power = 110,
 	},
-	[94] = {
+	{
 		name="AuraBolt",
 		desc="Mystical purity slams an enemy",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
@@ -1082,7 +1082,7 @@ return {
 		alwaysHit = true,
 		power = 68,
 	},
-	[95] = {
+	{
 		name="Suplex",
 		desc="Puts the drop on an enemy",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true, startOnEnemy=true},
@@ -1094,7 +1094,7 @@ return {
 		power = 180,
 		specialAbility = 48,
 	},
-	[96] = {
+	{
 		name="Fire Dance",
 		desc="Fire-attack slams enemies",
 		targeting = {cantChangeParty=true, targetGroup=true, autoConfirm=true, canToggleMultiple=true, startOnEnemy=true},
@@ -1106,7 +1106,7 @@ return {
 		alwaysHit = true,
 		power = 42,
 	},
-	[97] = {
+	{
 		name="Mantra",
 		desc="Refreshes other party members",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true},
@@ -1121,7 +1121,7 @@ return {
 		specialAbility = 21,
 		attributesRemoved = {"Dark", "Poison", "Mute", "Seizure"},
 	},
-	[98] = {
+	{
 		name="Air Blade",
 		desc="Wind-attack slams enemies",
 		targeting = {cantChangeParty=true, targetGroup=true, autoConfirm=true, canToggleMultiple=true, startOnEnemy=true},
@@ -1133,7 +1133,7 @@ return {
 		alwaysHit = true,
 		power = 78,
 	},
-	[99] = {
+	{
 		name="Spiraler",
 		desc="Recovers party at own expense",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true},
@@ -1147,7 +1147,7 @@ return {
 		specialAbility = 22,
 		attributesRemoved = {"Dark", "Zombie", "Poison", "Imp", "Petrify", "Countdown", "Mute", "Berzerk", "Confuse", "Seizure", "Sleep", "Slow", "Stop", "Frozen"},
 	},
-	[100] = {
+	{
 		name="Bum Rush",
 		desc="Strikes a mortal blow",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
@@ -1157,7 +1157,7 @@ return {
 		alwaysHit = true,
 		power = 128,
 	},
-	[101] = {
+	{
 		name="Wind Slash",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {wind=true},
@@ -1167,7 +1167,7 @@ return {
 		alwaysHit = true,
 		power = 48,
 	},
-	[102] = {
+	{
 		name="Sun Bath",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true},
 		oppositeToUndead = true,
@@ -1178,7 +1178,7 @@ return {
 		alwaysHit = true,
 		power = 50,
 	},
-	[103] = {
+	{
 		name="Rage",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true, startOnEnemy=true},
 		randomizeTarget = true,
@@ -1187,7 +1187,7 @@ return {
 		alwaysHit = true,
 		power = 50,
 	},
-	[104] = {
+	{
 		name="Harvester",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true},
 		randomizeTarget = true,
@@ -1195,7 +1195,7 @@ return {
 		alwaysHit = true,
 		attributesRemoved = {"Dark", "Poison", "Petrify", "Mute", "Confuse", "Seizure", "Sleep", "Slow", "Stop"},
 	},
-	[105] = {
+	{
 		name="Sand Storm",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {wind=true},
@@ -1205,7 +1205,7 @@ return {
 		power = 45,
 		hitChance = 100,
 	},
-	[106] = {
+	{
 		name="Antlion",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -1216,7 +1216,7 @@ return {
 		hitChance = 100,
 		takesLife = true,
 	},
-	[107] = {
+	{
 		name="Elf Fire",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
 		elements = {fire=true},
@@ -1225,7 +1225,7 @@ return {
 		alwaysHit = true,
 		power = 72,
 	},
-	[108] = {
+	{
 		name="Specter",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -1234,7 +1234,7 @@ return {
 		hitChance = 120,
 		attributes = {"Confuse"},
 	},
-	[109] = {
+	{
 		name="Land Slide",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
 		undefendable = true,
@@ -1243,7 +1243,7 @@ return {
 		alwaysHit = true,
 		power = 65,
 	},
-	[110] = {
+	{
 		name="Sonic Boom",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -1254,7 +1254,7 @@ return {
 		power = 10,
 		attributes = {"Seizure"},
 	},
-	[111] = {
+	{
 		name="El Nino",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {water=true},
@@ -1264,7 +1264,7 @@ return {
 		alwaysHit = true,
 		power = 61,
 	},
-	[112] = {
+	{
 		name="Plasma",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
 		elements = {thunder=true},
@@ -1273,7 +1273,7 @@ return {
 		alwaysHit = true,
 		power = 70,
 	},
-	[113] = {
+	{
 		name="Snare",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -1285,7 +1285,7 @@ return {
 		specialAbility = 35,
 		takesLife = true,
 	},
-	[114] = {
+	{
 		name="Cave In",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -1296,7 +1296,7 @@ return {
 		power = 12,
 		attributes = {"Seizure"},
 	},
-	[115] = {
+	{
 		name="Snowball",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -1307,7 +1307,7 @@ return {
 		power = 8,
 		attributes = {"Seizure"},
 	},
-	[116] = {
+	{
 		name="Surge",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {ice=true},
@@ -1317,7 +1317,7 @@ return {
 		alwaysHit = true,
 		power = 55,
 	},
-	[117] = {
+	{
 		name="Cokatrice",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -1328,7 +1328,7 @@ return {
 		hitChance = 96,
 		attributes = {"Petrify"},
 	},
-	[118] = {
+	{
 		name="Wombat",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
 		undefendable = true,
@@ -1338,7 +1338,7 @@ return {
 		power = 88,
 		specialAbility = 37,
 	},
-	[119] = {
+	{
 		name="Kitty",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true},
 		randomizeTarget = true,
@@ -1346,7 +1346,7 @@ return {
 		alwaysHit = true,
 		attributes = {"Haste"},
 	},
-	[120] = {
+	{
 		name="Tapir",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true},
 		randomizeTarget = true,
@@ -1356,7 +1356,7 @@ return {
 		specialAbility = 23,
 		attributesRemoved = {"Dark", "Zombie", "Poison", "Imp", "Petrify", "Countdown", "Mute", "Berzerk", "Confuse", "Seizure", "Sleep", "Slow", "Stop"},
 	},
-	[121] = {
+	{
 		name="Whump",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
 		undefendable = true,
@@ -1366,7 +1366,7 @@ return {
 		power = 53,
 		specialAbility = 37,
 	},
-	[122] = {
+	{
 		name="Wild Bear",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true},
 		oppositeToUndead = true,
@@ -1378,7 +1378,7 @@ return {
 		power = 100,
 		attributesRemoved = {"Dark", "Zombie", "Poison", "Petrify", "Countdown", "Mute", "Berzerk", "Confuse", "Seizure", "Sleep", "Slow", "Stop", "Frozen"},
 	},
-	[123] = {
+	{
 		name="Pois. Frog",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
 		elements = {poison=true},
@@ -1388,7 +1388,7 @@ return {
 		power = 56,
 		attributes = {"Poison"},
 	},
-	[124] = {
+	{
 		name="Ice Rabbit",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true},
 		oppositeToUndead = true,
@@ -1399,7 +1399,7 @@ return {
 		alwaysHit = true,
 		power = 60,
 	},
-	[125] = {
+	{
 		name="Bio Blast",
 		targeting = {cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {poison=true},
@@ -1411,7 +1411,7 @@ return {
 		power = 20,
 		attributes = {"Poison"},
 	},
-	[126] = {
+	{
 		name="Flash",
 		targeting = {cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		noPenaltyForMultiple = true,
@@ -1422,7 +1422,7 @@ return {
 		hitChance = 128,
 		attributes = {"Dark"},
 	},
-	[127] = {
+	{
 		name="Chocobop",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true, startOnEnemy=true},
 		randomizeTarget = true,
@@ -1433,7 +1433,7 @@ return {
 		power = 36,
 		specialAbility = 37,
 	},
-	[128] = {
+	{
 		name="H-Bomb",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true, startOnEnemy=true},
 		randomizeTarget = true,
@@ -1441,7 +1441,7 @@ return {
 		alwaysHit = true,
 		power = 130,
 	},
-	[129] = {
+	{
 		name="7-Flush",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true, startOnEnemy=true},
 		randomizeTarget = true,
@@ -1449,14 +1449,14 @@ return {
 		alwaysHit = true,
 		power = 84,
 	},
-	[130] = {
+	{
 		name="Megahit",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
 		alwaysHit = true,
 		power = 128,
 	},
-	[131] = {
+	{
 		name="Fire Beam",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		elements = {fire=true},
@@ -1464,7 +1464,7 @@ return {
 		alwaysHit = true,
 		power = 60,
 	},
-	[132] = {
+	{
 		name="Bolt Beam",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		elements = {thunder=true},
@@ -1472,7 +1472,7 @@ return {
 		alwaysHit = true,
 		power = 62,
 	},
-	[133] = {
+	{
 		name="Ice Beam",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		elements = {ice=true},
@@ -1480,7 +1480,7 @@ return {
 		alwaysHit = true,
 		power = 61,
 	},
-	[134] = {
+	{
 		name="Bio Blast",
 		targeting = {cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {poison=true},
@@ -1491,7 +1491,7 @@ return {
 		power = 60,
 		attributes = {"Poison", "Seizure"},
 	},
-	[135] = {
+	{
 		name="Heal Force",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true},
 		oppositeToUndead = true,
@@ -1501,7 +1501,7 @@ return {
 		alwaysHit = true,
 		power = 50,
 	},
-	[136] = {
+	{
 		name="Confuser",
 		targeting = {cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -1510,7 +1510,7 @@ return {
 		hitChance = 128,
 		attributes = {"Confuse"},
 	},
-	[137] = {
+	{
 		name="X-fer",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -1521,7 +1521,7 @@ return {
 		specialAbility = 35,
 		takesLife = true,
 	},
-	[138] = {
+	{
 		name="TekMissile",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		undefendable = true,
@@ -1531,7 +1531,7 @@ return {
 		power = 58,
 		attributes = {"Seizure"},
 	},
-	[139] = {
+	{
 		name="Condemned",
 		desc="Begins doom countdown",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
@@ -1543,7 +1543,7 @@ return {
 		missIfImmuneToStatus = true,
 		attributes = {"Countdown"},
 	},
-	[140] = {
+	{
 		name="Roulette",
 		desc="Begins doom roulette",
 		targeting = {targetUnit=true, startOnEnemy=true, roulette=true},
@@ -1556,7 +1556,7 @@ return {
 		missIfImmuneToStatus = true,
 		takesLife = true,
 	},
-	[141] = {
+	{
 		name="CleanSweep",
 		desc="Water-elemental damage",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -1569,7 +1569,7 @@ return {
 		power = 50,
 		hitChance = 150,
 	},
-	[142] = {
+	{
 		name="Aqua Rake",
 		desc="Wind/Water elemental damage",
 		targeting = {cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
@@ -1581,7 +1581,7 @@ return {
 		power = 71,
 		hitChance = 150,
 	},
-	[143] = {
+	{
 		name="Aero",
 		desc="Wind-elemental damage",
 		targeting = {cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
@@ -1593,7 +1593,7 @@ return {
 		power = 125,
 		hitChance = 150,
 	},
-	[144] = {
+	{
 		name="Blow Fish",
 		desc="1000 damage",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
@@ -1607,7 +1607,7 @@ return {
 		power = 1,
 		specialAbility = 26,
 	},
-	[145] = {
+	{
 		name="Big Guard",
 		desc="Casts Shell/Safe on party",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true},
@@ -1617,7 +1617,7 @@ return {
 		cost = 80,
 		attributes = {"Shell", "Safe"},
 	},
-	[146] = {
+	{
 		name="Revenge",
 		desc="HP lowering attack",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
@@ -1631,7 +1631,7 @@ return {
 		power = 1,
 		specialAbility = 61,
 	},
-	[147] = {
+	{
 		name="Pearl Wind",
 		desc="Use own HP to help party",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true},
@@ -1646,7 +1646,7 @@ return {
 		power = 1,
 		specialAbility = 27,
 	},
-	[148] = {
+	{
 		name="L.5 Doom",
 		desc="Casts “Doom” on LV5, 10, 15, …Benemy",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -1660,7 +1660,7 @@ return {
 		hitChance = 5,
 		takesLife = true,
 	},
-	[149] = {
+	{
 		name="L.4 Flare",
 		desc="Casts “Flare” on LV2, 4, 6, …Benemy",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -1674,7 +1674,7 @@ return {
 		showMessage = true,
 		hitChance = 4,
 	},
-	[150] = {
+	{
 		name="L.3 Muddle",
 		desc="Casts “Muddle” on LV3, 6, 9, …Benemy",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -1687,7 +1687,7 @@ return {
 		hitChance = 3,
 		attributes = {"Confuse"},
 	},
-	[151] = {
+	{
 		name="Reflect???",
 		desc="Status attack on wall-protectedBenemy",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -1699,7 +1699,7 @@ return {
 		specialAbility = 28,
 		attributes = {"Dark", "Mute", "Slow"},
 	},
-	[152] = {
+	{
 		name="L? Pearl",
 		desc="Pearl attack on LV ? enemy",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -1712,7 +1712,7 @@ return {
 		showMessage = true,
 		specialAbility = 29,
 	},
-	[153] = {
+	{
 		name="Step Mine",
 		desc="Damage in proportion to # ofBsteps",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
@@ -1724,7 +1724,7 @@ return {
 		power = 32,
 		specialAbility = 30,
 	},
-	[154] = {
+	{
 		name="ForceField",
 		desc="Throws up anti-elementalBbarrier",
 		targeting = {targetAll=true},
@@ -1734,7 +1734,7 @@ return {
 		cost = 24,
 		specialAbility = 49,
 	},
-	[155] = {
+	{
 		name="Dischord",
 		desc="Cuts enemy's level by 1/2",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
@@ -1747,7 +1747,7 @@ return {
 		hitChance = 100,
 		specialAbility = 31,
 	},
-	[156] = {
+	{
 		name="Sour Mouth",
 		desc="Inflicts status ailment on anBenemy",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
@@ -1759,7 +1759,7 @@ return {
 		hitChance = 100,
 		attributes = {"Dark", "Poison", "Imp", "Mute", "Confuse", "Sleep"},
 	},
-	[157] = {
+	{
 		name="Pep Up",
 		desc="Uses own HP to save the party",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true},
@@ -1775,7 +1775,7 @@ return {
 		specialAbility = 32,
 		attributesRemoved = {"Dark", "Zombie", "Poison", "Petrify", "Countdown", "NearFatal", "Mute", "Berzerk", "Confuse", "Seizure", "Sleep", "Slow", "Stop"},
 	},
-	[158] = {
+	{
 		name="Rippler",
 		desc="Switches status with an enemy's",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
@@ -1789,7 +1789,7 @@ return {
 		specialAbility = 33,
 		attributes = {"Dark", "Zombie", "Poison", "Clear", "Imp", "Countdown", "Image", "Mute", "Berzerk", "Confuse", "Seizure", "Sleep", "Regen", "Slow", "Haste", "Stop", "Shell", "Safe", "Reflect", "Reraise", "Float"},
 	},
-	[159] = {
+	{
 		name="Stone",
 		desc="Damages and Muddles an enemy",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
@@ -1803,7 +1803,7 @@ return {
 		specialAbility = 34,
 		attributes = {"Confuse"},
 	},
-	[160] = {
+	{
 		name="Quasar",
 		desc="Damage pierces enemies'Bdefenses",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -1814,7 +1814,7 @@ return {
 		cost = 50,
 		power = 57,
 	},
-	[161] = {
+	{
 		name="GrandTrain",
 		desc="Mortal damage pierces enemies'Bdefenses",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
@@ -1825,7 +1825,7 @@ return {
 		cost = 64,
 		power = 84,
 	},
-	[162] = {
+	{
 		name="Exploder",
 		desc="Forfeit life to inflict mortalBdamage",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
@@ -1839,7 +1839,7 @@ return {
 		power = 1,
 		specialAbility = 25,
 	},
-	[163] = {
+	{
 		name="Imp Song",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -1850,7 +1850,7 @@ return {
 		hitChance = 100,
 		attributesToggled = {"Imp"},
 	},
-	[164] = {
+	{
 		name="Clear",
 		targeting = {cantChangeParty=true, targetUnit=true},
 		cannotReflect = true,
@@ -1859,7 +1859,7 @@ return {
 		specialAbility = 69,
 		attributes = {"Dark", "Poison", "Imp", "Countdown", "Mute", "Confuse", "Seizure", "Sleep", "Stop"},
 	},
-	[165] = {
+	{
 		name="Virite",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {poison=true},
@@ -1871,7 +1871,7 @@ return {
 		hitChance = 80,
 		attributes = {"Poison"},
 	},
-	[166] = {
+	{
 		name="ChokeSmoke",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		targetDead = true,
@@ -1883,7 +1883,7 @@ return {
 		showMessage = true,
 		attributes = {"Zombie"},
 	},
-	[167] = {
+	{
 		name="Schiller",
 		targeting = {cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -1893,7 +1893,7 @@ return {
 		hitChance = 80,
 		attributes = {"Dark"},
 	},
-	[168] = {
+	{
 		name="Lullaby",
 		targeting = {cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -1903,7 +1903,7 @@ return {
 		hitChance = 90,
 		attributes = {"Sleep"},
 	},
-	[169] = {
+	{
 		name="Acid Rain",
 		targeting = {cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {poison=true, water=true},
@@ -1916,7 +1916,7 @@ return {
 		hitChance = 100,
 		attributes = {"Seizure"},
 	},
-	[170] = {
+	{
 		name="Confusion",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -1926,7 +1926,7 @@ return {
 		hitChance = 68,
 		attributes = {"Confuse"},
 	},
-	[171] = {
+	{
 		name="Megazerk",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -1935,7 +1935,7 @@ return {
 		cost = 20,
 		attributes = {"Berzerk"},
 	},
-	[172] = {
+	{
 		name="Mute",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -1945,7 +1945,7 @@ return {
 		hitChance = 90,
 		attributes = {"Mute"},
 	},
-	[173] = {
+	{
 		name="Net",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -1955,7 +1955,7 @@ return {
 		hitChance = 100,
 		attributes = {"Stop"},
 	},
-	[174] = {
+	{
 		name="Slimer",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -1965,7 +1965,7 @@ return {
 		hitChance = 100,
 		attributes = {"Slow"},
 	},
-	[175] = {
+	{
 		name="Delta Hit",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -1975,7 +1975,7 @@ return {
 		missIfImmuneToStatus = true,
 		attributes = {"Petrify"},
 	},
-	[176] = {
+	{
 		name="Entwine",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -1985,7 +1985,7 @@ return {
 		missIfImmuneToStatus = true,
 		attributes = {"Slow"},
 	},
-	[177] = {
+	{
 		name="Blaster",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -1997,7 +1997,7 @@ return {
 		hitChance = 70,
 		takesLife = true,
 	},
-	[178] = {
+	{
 		name="Cyclonic",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -2010,7 +2010,7 @@ return {
 		hitChance = 75,
 		attributes = {"NearFatal"},
 	},
-	[179] = {
+	{
 		name="Fire Ball",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {fire=true},
@@ -2020,7 +2020,7 @@ return {
 		power = 50,
 		hitChance = 150,
 	},
-	[180] = {
+	{
 		name="Atomic Ray",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {fire=true},
@@ -2031,7 +2031,7 @@ return {
 		power = 80,
 		hitChance = 150,
 	},
-	[181] = {
+	{
 		name="Tek Laser",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		elements = {thunder=true},
@@ -2042,7 +2042,7 @@ return {
 		power = 20,
 		hitChance = 150,
 	},
-	[182] = {
+	{
 		name="Diffuser",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {thunder=true},
@@ -2053,7 +2053,7 @@ return {
 		power = 62,
 		hitChance = 150,
 	},
-	[183] = {
+	{
 		name="WaveCannon",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {thunder=true},
@@ -2063,7 +2063,7 @@ return {
 		power = 110,
 		hitChance = 150,
 	},
-	[184] = {
+	{
 		name="Mega Volt",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {thunder=true},
@@ -2074,7 +2074,7 @@ return {
 		power = 20,
 		hitChance = 150,
 	},
-	[185] = {
+	{
 		name="Giga Volt",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {thunder=true},
@@ -2085,7 +2085,7 @@ return {
 		power = 110,
 		hitChance = 130,
 	},
-	[186] = {
+	{
 		name="Blizzard",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {ice=true},
@@ -2095,7 +2095,7 @@ return {
 		power = 25,
 		hitChance = 140,
 	},
-	[187] = {
+	{
 		name="Absolute 0",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {ice=true},
@@ -2105,7 +2105,7 @@ return {
 		power = 110,
 		hitChance = 140,
 	},
-	[188] = {
+	{
 		name="Magnitude8",
 		targeting = {cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {earth=true},
@@ -2116,7 +2116,7 @@ return {
 		hitChance = 130,
 		specialAbility = 37,
 	},
-	[189] = {
+	{
 		name="Raid",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		oppositeToUndead = true,
@@ -2127,7 +2127,7 @@ return {
 		power = 40,
 		hitChance = 100,
 	},
-	[190] = {
+	{
 		name="Flash Rain",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {ice=true, water=true},
@@ -2137,7 +2137,7 @@ return {
 		power = 60,
 		hitChance = 140,
 	},
-	[191] = {
+	{
 		name="TekBarrier",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true},
 		retargetDead = true,
@@ -2145,7 +2145,7 @@ return {
 		cost = 20,
 		attributes = {"Safe", "Reflect"},
 	},
-	[192] = {
+	{
 		name="Fallen One",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2154,14 +2154,14 @@ return {
 		cost = 20,
 		specialAbility = 64,
 	},
-	[193] = {
+	{
 		name="WallChange",
 		targeting = {cantChangeParty=true, targetUnit=true, autoConfirm=true},
 		cannotReflect = true,
 		alwaysHit = true,
 		specialAbility = 38,
 	},
-	[194] = {
+	{
 		name="Escape",
 		targeting = {cantChangeParty=true, targetUnit=true},
 		cannotReflect = true,
@@ -2169,7 +2169,7 @@ return {
 		specialAbility = 39,
 		removesFromBattle = true,
 	},
-	[195] = {
+	{
 		name="50 Gs",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2178,7 +2178,7 @@ return {
 		cost = 20,
 		attributesRemoved = {"Float"},
 	},
-	[196] = {
+	{
 		name="Mind Blast",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2188,7 +2188,7 @@ return {
 		specialAbility = 40,
 		attributes = {"Dark", "Zombie", "Poison", "Imp", "Petrify", "Countdown", "Mute", "Berzerk", "Confuse", "Seizure", "Sleep", "Slow", "Stop"},
 	},
-	[197] = {
+	{
 		name="N. Cross",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {ice=true},
@@ -2201,7 +2201,7 @@ return {
 		specialAbility = 41,
 		attributes = {"Frozen"},
 	},
-	[198] = {
+	{
 		name="Flare Star",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {fire=true},
@@ -2214,7 +2214,7 @@ return {
 		power = 80,
 		specialAbility = 42,
 	},
-	[199] = {
+	{
 		name="Love Token",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2224,7 +2224,7 @@ return {
 		showMessage = true,
 		specialAbility = 45,
 	},
-	[200] = {
+	{
 		name="Seize",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2232,7 +2232,7 @@ return {
 		specialAbility = 46,
 		attributesRemoved = {"Slow"},
 	},
-	[201] = {
+	{
 		name="R.Polarity",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2241,7 +2241,7 @@ return {
 		cost = 20,
 		specialAbility = 43,
 	},
-	[202] = {
+	{
 		name="Targetting",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2249,7 +2249,7 @@ return {
 		alwaysHit = true,
 		specialAbility = 47,
 	},
-	[203] = {
+	{
 		name="Sneeze",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2259,7 +2259,7 @@ return {
 		specialAbility = 56,
 		removesFromBattle = true,
 	},
-	[204] = {
+	{
 		name="S. Cross",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {fire=true},
@@ -2270,7 +2270,7 @@ return {
 		power = 120,
 		hitChance = 120,
 	},
-	[205] = {
+	{
 		name="Launcher",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -2285,7 +2285,7 @@ return {
 		hitChance = 100,
 		specialAbility = 44,
 	},
-	[206] = {
+	{
 		name="Charm",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2295,7 +2295,7 @@ return {
 		hitChance = 80,
 		specialAbility = 52,
 	},
-	[207] = {
+	{
 		name="Cold Dust",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		elements = {ice=true},
@@ -2307,7 +2307,7 @@ return {
 		showMessage = true,
 		attributes = {"Frozen"},
 	},
-	[208] = {
+	{
 		name="Tentacle",
 		targeting = {cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		physical = true,
@@ -2316,7 +2316,7 @@ return {
 		alwaysHit = true,
 		power = 146,
 	},
-	[209] = {
+	{
 		name="HyperDrive",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		undefendable = true,
@@ -2327,7 +2327,7 @@ return {
 		power = 118,
 		attributes = {"Seizure"},
 	},
-	[210] = {
+	{
 		name="Train",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2335,7 +2335,7 @@ return {
 		alwaysHit = true,
 		attributes = {"Dark", "Mute"},
 	},
-	[211] = {
+	{
 		name="Evil Toot",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2345,7 +2345,7 @@ return {
 		specialAbility = 59,
 		attributes = {"Dark", "Poison", "Imp", "Countdown", "Berzerk", "Confuse", "Seizure", "Slow"},
 	},
-	[212] = {
+	{
 		name="Grav Bomb",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -2358,7 +2358,7 @@ return {
 		power = 8,
 		hitChance = 100,
 	},
-	[213] = {
+	{
 		name="Engulf",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		randomizeTarget = true,
@@ -2367,7 +2367,7 @@ return {
 		showMessage = true,
 		specialAbility = 57,
 	},
-	[214] = {
+	{
 		name="Disaster",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2378,7 +2378,7 @@ return {
 		hitChance = 62,
 		attributes = {"Dark", "Imp", "Countdown", "Mute", "Confuse", "Float"},
 	},
-	[215] = {
+	{
 		name="Shrapnel",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2387,14 +2387,14 @@ return {
 		power = 120,
 		hitChance = 120,
 	},
-	[216] = {
+	{
 		name="Bomblet",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
 		retargetDead = true,
 		alwaysHit = true,
 	},
-	[217] = {
+	{
 		name="Heart Burn",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2403,7 +2403,7 @@ return {
 		power = 30,
 		hitChance = 120,
 	},
-	[218] = {
+	{
 		name="Zinger",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2411,14 +2411,14 @@ return {
 		alwaysHit = true,
 		specialAbility = 58,
 	},
-	[219] = {
+	{
 		name="Discard",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		cannotReflect = true,
 		alwaysHit = true,
 		specialAbility = 68,
 	},
-	[220] = {
+	{
 		name="Overcast",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -2430,7 +2430,7 @@ return {
 		specialAbility = 55,
 		attributes = {"Countdown"},
 	},
-	[221] = {
+	{
 		name="Missile",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -2442,7 +2442,7 @@ return {
 		hitChance = 126,
 		attributes = {"Seizure"},
 	},
-	[222] = {
+	{
 		name="Goner",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2451,7 +2451,7 @@ return {
 		cost = 20,
 		power = 220,
 	},
-	[223] = {
+	{
 		name="Meteo",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		undefendable = true,
@@ -2462,7 +2462,7 @@ return {
 		power = 60,
 		hitChance = 80,
 	},
-	[224] = {
+	{
 		name="Revenger",
 		targeting = {cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2471,7 +2471,7 @@ return {
 		missIfImmuneToStatus = true,
 		attributesRemoved = {"Clear", "Image", "Regen", "Haste", "Shell", "Safe", "Reflect", "Reraise", "Float"},
 	},
-	[225] = {
+	{
 		name="Phantasm",
 		targeting = {cantChangeParty=true, targetGroup=true, canToggleMultiple=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2481,7 +2481,7 @@ return {
 		showMessage = true,
 		specialAbility = 62,
 	},
-	[226] = {
+	{
 		name="Dread",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2491,7 +2491,7 @@ return {
 		hitChance = 75,
 		attributes = {"Petrify"},
 	},
-	[227] = {
+	{
 		name="Shock Wave",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2500,7 +2500,7 @@ return {
 		power = 25,
 		hitChance = 120,
 	},
-	[228] = {
+	{
 		name="Blaze",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {fire=true},
@@ -2510,7 +2510,7 @@ return {
 		power = 68,
 		hitChance = 120,
 	},
-	[229] = {
+	{
 		name="Soul Out",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2521,7 +2521,7 @@ return {
 		showMessage = true,
 		attributes = {"Zombie"},
 	},
-	[230] = {
+	{
 		name="Gale Cut",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {wind=true},
@@ -2530,7 +2530,7 @@ return {
 		alwaysHit = true,
 		power = 15,
 	},
-	[231] = {
+	{
 		name="Shimsham",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -2542,7 +2542,7 @@ return {
 		cost = 20,
 		power = 8,
 	},
-	[232] = {
+	{
 		name="Lode Stone",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -2553,7 +2553,7 @@ return {
 		cost = 20,
 		power = 12,
 	},
-	[233] = {
+	{
 		name="Scar Beam",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {pearl=true},
@@ -2565,7 +2565,7 @@ return {
 		cost = 20,
 		power = 28,
 	},
-	[234] = {
+	{
 		name="BabaBreath",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		cannotReflect = true,
@@ -2575,7 +2575,7 @@ return {
 		specialAbility = 51,
 		removesFromBattle = true,
 	},
-	[235] = {
+	{
 		name="Lifeshaver",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		elements = {earth=true},
@@ -2587,7 +2587,7 @@ return {
 		cost = 20,
 		power = 84,
 	},
-	[236] = {
+	{
 		name="Fire Wall",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		elements = {fire=true},
@@ -2598,7 +2598,7 @@ return {
 		cost = 20,
 		power = 50,
 	},
-	[237] = {
+	{
 		name="Slide",
 		targeting = {cantChangeParty=true, targetParty=true, canToggleMultiple=true, startOnEnemy=true},
 		elements = {earth=true},
@@ -2609,21 +2609,21 @@ return {
 		power = 75,
 		specialAbility = 37,
 	},
-	[238] = {
+	{
 		name="Battle",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		physical = true,
 		cannotReflect = true,
 		retargetDead = true,
 	},
-	[239] = {
+	{
 		name="Special",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		physical = true,
 		cannotReflect = true,
 		retargetDead = true,
 	},
-	[240] = {
+	{
 		name="Riot Blade",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		undefendable = true,
@@ -2633,7 +2633,7 @@ return {
 		alwaysHit = true,
 		power = 142,
 	},
-	[241] = {
+	{
 		name="Mirager",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		undefendable = true,
@@ -2643,7 +2643,7 @@ return {
 		alwaysHit = true,
 		power = 139,
 	},
-	[242] = {
+	{
 		name="Back Blade",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		undefendable = true,
@@ -2653,7 +2653,7 @@ return {
 		alwaysHit = true,
 		power = 140,
 	},
-	[243] = {
+	{
 		name="ShadowFang",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		undefendable = true,
@@ -2664,7 +2664,7 @@ return {
 		power = 140,
 		attributes = {"Seizure"},
 	},
-	[244] = {
+	{
 		name="RoyalShock",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		undefendable = true,
@@ -2674,7 +2674,7 @@ return {
 		alwaysHit = true,
 		power = 143,
 	},
-	[245] = {
+	{
 		name="TigerBreak",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		undefendable = true,
@@ -2684,7 +2684,7 @@ return {
 		alwaysHit = true,
 		power = 140,
 	},
-	[246] = {
+	{
 		name="Spin Edge",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		undefendable = true,
@@ -2694,7 +2694,7 @@ return {
 		alwaysHit = true,
 		power = 143,
 	},
-	[247] = {
+	{
 		name="SabreSoul",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -2705,7 +2705,7 @@ return {
 		missIfImmuneToStatus = true,
 		takesLife = true,
 	},
-	[248] = {
+	{
 		name="Star Prism",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		mortalAttack = true,
@@ -2716,7 +2716,7 @@ return {
 		missIfImmuneToStatus = true,
 		takesLife = true,
 	},
-	[249] = {
+	{
 		name="Red Card",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		undefendable = true,
@@ -2726,7 +2726,7 @@ return {
 		alwaysHit = true,
 		power = 147,
 	},
-	[250] = {
+	{
 		name="MoogleRush",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		undefendable = true,
@@ -2736,7 +2736,7 @@ return {
 		alwaysHit = true,
 		power = 150,
 	},
-	[251] = {
+	{
 		name="X-Meteo",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, startOnEnemy=true},
 		undefendable = true,
@@ -2746,7 +2746,7 @@ return {
 		alwaysHit = true,
 		power = 146,
 	},
-	[252] = {
+	{
 		name="Takedown",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
 		undefendable = true,
@@ -2757,7 +2757,7 @@ return {
 		power = 55,
 		specialAbility = 37,
 	},
-	[253] = {
+	{
 		name="Wild Fang",
 		targeting = {chooseTarget=true, cantChangeParty=true, targetUnit=true, autoConfirm=true, startOnEnemy=true},
 		undefendable = true,
@@ -2768,7 +2768,7 @@ return {
 		power = 66,
 		specialAbility = 37,
 	},
-	[254] = {
+	{
 		name="Lagomorph",
 		targeting = {cantChangeParty=true, targetParty=true, autoConfirm=true, canToggleMultiple=true},
 		cannotReflect = true,
@@ -2777,7 +2777,7 @@ return {
 		power = 10,
 		attributesRemoved = {"Dark", "Poison", "Sleep"},
 	},
-	[255] = {
+	{
 		name="??????????",
 		targeting = {targetUnit=true},
 	},
