@@ -1,0 +1,133 @@
+#!/usr/bin/env rua
+
+local gamepath = arg[1]
+local game = gamepath and require 'ff6'((assert(path(gamepath):read())))
+
+-- chdir to the script's location
+path(arg[0]):getdir():cd()
+
+game ??= require 'ff6'((assert(path'../../../ff6/ff3usa.sfc':read())))
+	or error("couldn't load game")
+
+local monsterfn = path'../src/ff6/monsters.lua'
+local f = assert(monsterfn:open'w')
+local fprint = |...|do
+	for i=1,select('#', ...) do
+		if i > 1 then f:write'\t' end
+		f:write(tostring((select(i, ...))))
+	end
+	f:write'\n'
+	f:flush()
+end
+
+local renameField = {
+	battlePower = 'physPower',
+	evade = 'physEvade',
+	magicBlock = 'magicEvade',
+	defense = 'physDefense',
+	hp = 'hpMax',
+	mp = 'mpMax',
+	exp = 'expGiven',
+}
+
+fprint'return {'
+for i=0,game.numMonsters-1 do
+	local monster = game.monsters + i
+	fprint('\t{')
+	fprint('\t\tname = '..('%q'):format(game.monsterNames[i])..',')
+	fprint('\t\tspecialAttackName = '..('%q'):format(game.monsterAttackNames[i])..',')
+	for fieldname,ctype in monster:fielditer() do
+		local value = monster[fieldname]
+		if fieldname == 'unused_12_1'
+		or fieldname == 'unused_12_3'
+		or fieldname == 'unused_12_5'
+		or fieldname == 'unused_1e_0'
+		or fieldname == 'unused_1e_2'
+		then
+			assert.eq(value, 0)
+		elseif op.safeindex(ctype, 'isBitflags')
+		and ffi.cast(ctype.baseType..'*', value.s)[0] == 0
+		then
+			-- skip empty bitflags
+		elseif fieldname == 'immuneToEffect1'
+		or fieldname == 'immuneToEffect2'
+		or fieldname == 'hasEffect1'
+		or fieldname == 'hasEffect2'
+		or fieldname == 'metamorphSet'
+		or fieldname == 'metamorphResist'
+		then
+			-- put these last
+		else
+			if type(ctype) == 'string' and ctype:match':1$' then
+				value = value ~= 0
+			end
+
+			if value ~= false and value ~= 0 then
+				local key = renameField[fieldname] or fieldname
+				fprint('\t\t'..key..' = '..monster[fieldname]..',')
+			end
+		end
+	end
+
+	local getEffectNames = |value|do
+		local effectNames = table()
+		for flagname, flagType in value:fielditer() do
+			if value[flagname] ~= 0 then
+				effectNames:insert(flagname)
+			end
+		end
+		return effectNames
+	end
+	local attributes = table():append(
+		getEffectNames(monster.hasEffect1),
+		getEffectNames(monster.hasEffect2)
+	)
+	if #attributes > 0 then
+		fprint('\t\tattributes = {'..attributes:mapi(|e| (('%q'):format(e)) ):concat', '..'},')
+	end
+	local attributesImmune = table():append(
+		getEffectNames(monster.immuneToEffect1),
+		getEffectNames(monster.immuneToEffect2)
+	)
+	if #attributes > 0 then
+		fprint('\t\tattributesImmune = {'..attributesImmune:mapi(|e| (('%q'):format(e)) ):concat', '..'},')
+	end
+
+	local morphResist = ({255, 192, 128, 64, 32, 16, 8, 0})![1+monster.metamorphResist]
+	if morphResist > 0 then
+		fprint('\t\tmorphResist = '..morphResist..' / 255,')
+		fprint('\t\tmorphSet = {'..range(0,3):mapi(|j|
+				tostring(game.metamorphSets[monster.metamorphSet].s[j])
+			):concat', '..'},')
+	end
+
+	local monsterItems = game.monsterItems + i
+	for fieldname in monsterItems:fielditer() do
+		local value = monsterItems[fieldname].i
+		if value < 0xff then
+			fprint('\t\t'..fieldname..' = '..('%q'):format(game.itemNames[value])..',')
+		end
+	end
+
+	local printSpellsField = |field, array|do
+		local spellNames = table()
+		for j=0,array.dim-1 do
+			local value = array.s[j].i
+			if value < 0xff then
+				spellNames:insert(tostring(game.getSpellName(value)))
+			end
+		end
+		if #spellNames == 0 then return end
+		fprint('\t\t'..field..' = '..tolua(spellNames)..',')
+	end
+	printSpellsField('attacks', game.monsterSpells[i])
+	printSpellsField('sketches', game.monsterSketches[i])
+	if i < game.countof(game.monsterRages) then
+		printSpellsField('rages', game.monsterRages[i])
+	end
+
+	fprint('\t},')
+end
+fprint'}'
+
+f:close()

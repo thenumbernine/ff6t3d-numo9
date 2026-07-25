@@ -65,3 +65,5 @@ for i=0,game.numEspers-1 do
 	fprint'\t},'
 end
 fprint'}'
+
+f:close()

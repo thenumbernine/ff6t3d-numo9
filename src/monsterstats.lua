@@ -14,14 +14,14 @@ local getItem = require 'dbgen'.getItem
 local getSpell = require 'dbgen'.getSpell
 local monsterBattleScripts = require 'ff6.monster-battle-script'
 
-local monsterStatBlobAddr = blobaddr('data', dataBlobIndexForName.monsters)
-local monsterItemBlobAddr = blobaddr('data', dataBlobIndexForName.monsterItems)
-local monsterAttackBlobAddr = blobaddr('data', dataBlobIndexForName.monsterSpells)
-local monsterSketchBlobAddr = blobaddr('data', dataBlobIndexForName.monsterSketches)
-local monsterRageBlobAddr = blobaddr('data', dataBlobIndexForName.monsterRages)
-local monsterNameBlobAddr = blobaddr('data', dataBlobIndexForName.monsterNames)
-local monsterAttackNameBlobAddr = blobaddr('data', dataBlobIndexForName.monsterAttackNames)
-local morphSetBlobAddr = blobaddr('data', dataBlobIndexForName.monsterMetamorphSets)
+--local monsterStatBlobAddr = blobaddr('data', dataBlobIndexForName.monsters)
+--local monsterItemBlobAddr = blobaddr('data', dataBlobIndexForName.monsterItems)
+--local monsterAttackBlobAddr = blobaddr('data', dataBlobIndexForName.monsterSpells)
+--local monsterSketchBlobAddr = blobaddr('data', dataBlobIndexForName.monsterSketches)
+--local monsterRageBlobAddr = blobaddr('data', dataBlobIndexForName.monsterRages)
+--local monsterNameBlobAddr = blobaddr('data', dataBlobIndexForName.monsterNames)
+--local monsterAttackNameBlobAddr = blobaddr('data', dataBlobIndexForName.monsterAttackNames)
+--local morphSetBlobAddr = blobaddr('data', dataBlobIndexForName.monsterMetamorphSets)
 local monsterSpritesAddr = blobaddr('data', dataBlobIndexForName.monsterSprites)
 
 local numMonsterBattleFormations = 0x240
@@ -240,32 +240,36 @@ local monsterSheetInfo = {
 -- mod/ff6/dbgen/genenemydb.lua:
 
 local numMonsters = 0x180
-local monsterNames = makeUniqueNameList(numMonsters, {
-	{offset=monsterNameBlobAddr, size=0xA, count=numMonsters},
-})
-
-local monsterAttackNames = makeUniqueNameList(
-	numMonsters,
-	{
-		{
-			offset = monsterAttackNameBlobAddr,
-			size = 0xA,
-			count = numMonsters,
-		},
-	}
-)
 
 local morphSetSize = 4
 local morphSetCount = 0x1A
 
 local mapMorphResist = table{255, 192, 128, 64, 32, 16, 8}:mapi(|x| x/255)
 
-local monsterStats = range(0,numMonsters-1):mapi(|monsterIndex| do
+--local monsterStats = range(0,numMonsters-1):mapi(|monsterIndex| do
+local monsterStats = table.mapi(require 'ff6.monsters', |monsterIndexPlus1| do
+	local monsterIndex = monsterIndexPlus1 - 1
+
+--[=[
 	local monsterStatAddr = monsterStatBlobAddr + monsterIndex * 0x20
 	local monsterItemAddr = monsterItemBlobAddr + monsterIndex * 4
 	local monsterAttackAddr = monsterAttackBlobAddr + monsterIndex * 4
 	local monsterSketchAddr = monsterSketchBlobAddr + monsterIndex * 2
 	local monsterRageAddr = monsterRageBlobAddr + monsterIndex * 2
+	local monsterNames = makeUniqueNameList(numMonsters, {
+		{offset=monsterNameBlobAddr, size=0xA, count=numMonsters},
+	})
+	local monsterAttackNames = makeUniqueNameList(
+		numMonsters,
+		{
+			{
+				offset = monsterAttackNameBlobAddr,
+				size = 0xA,
+				count = numMonsters,
+			},
+		}
+	)
+
 	local e = {
 		name = monsterNames[1+monsterIndex],
 		speed = peek(0 + monsterStatAddr),
@@ -339,6 +343,22 @@ local monsterStats = range(0,numMonsters-1):mapi(|monsterIndex| do
 			)
 		end
 	end
+	-- TODO convert attributes/attributesImmune to any extra fields?
+--]=]
+-- [=[
+	for _,k in ipairs{'rareSteal', 'commonSteal', 'rareReceive', 'commonReceive'} do
+		e[k] ??= items![e[k]]
+	end
+	for _,k in ipairs{'attacks', 'sketches', 'rages'} do
+		if e[k] then
+			for i=1,#e[k] do
+				e[k][i] = spells![e[k][i]
+			end
+		end
+	end
+--]=]
+
+
 
 	-- merge contents of monster-sheet-info.lua:
 	--local monsterSprite = monsterSprites[1+monsterIndex]

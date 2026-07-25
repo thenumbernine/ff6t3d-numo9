@@ -8,14 +8,14 @@ local tilemapBlobIndexForName = table.map(tilemapBlobNameForIndex, |name,i| (i,n
 
 -- used by the game and by scripts/getblobs.rua
 local dataBlobNameForIndex = {
-	[0] = 'monsters',
-	'monsterItems',
-	'monsterSpells',
-	'monsterSketches',
-	'monsterRages',
-	'monsterNames',
-	'monsterAttackNames',
-	'monsterMetamorphSets',		-- 7
+	[0] = 'monsters',			-- NO LONGER USED
+	'monsterItems',				-- NO LONGER USED
+	'monsterSpells',			-- NO LONGER USED
+	'monsterSketches',			-- NO LONGER USED
+	'monsterRages',				-- NO LONGER USED
+	'monsterNames',				-- NO LONGER USED
+	'monsterAttackNames',		-- NO LONGER USED
+	'monsterMetamorphSets',		-- NO LONGER USED
 
 	'items',					-- NO LONGER USED
 	'colosseumInfo',			-- NO LONGER USED
