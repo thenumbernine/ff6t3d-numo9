@@ -557,7 +557,21 @@ collisionEntTouch = |:,other|do
 	local client = army.client
 	if not client then return end
 
-	-- run the object interaaction script on-touch
+	--[[
+	TODO ... pause all other running scripts
+	in fact, should that TODO be applied to all mapTouch's, or all runEvent's?
+
+	narshe locke/mog protect terra battle...
+	event script is running / thread is in eventThreads ...
+	last command is setMap 51, which calls map51_start ...
+	... that will create the walk threads,
+	... then it will end.
+		no more eventThreads while the monsters walk.
+		only objScriptThreads , which are separate ...
+	--]]
+	if eventEnv.eventIsRunning() then return end
+
+	-- run the object interaction script on-touch
 	self?:onAct(other, client)
 end
 
@@ -1236,8 +1250,22 @@ args:
 --]]
 changeBackgroundPalette=|...|do end
 
+eventThreads = table()
+
+-- returns true/false if any eventThreads are running
+eventIsRunning = ||do
+	-- remove all dead threads
+	for i=#eventThreads,1,-1 do
+		local th = eventThreads[i]
+		if coroutine.status(th) == 'dead' then
+			eventThreads:remove(i)
+		end
+	end
+	-- see if there's any left
+	return #eventThreads > 0
+end
+
 -- here and in ff6/scene.lua's mainThread ...
-inScript = false
 runEvent = |func| do
 	if func == nil then return end
 	if type(func) == 'string' then
@@ -1250,12 +1278,11 @@ runEvent = |func| do
 		func = x
 	end
 	assert.type(func, 'function')
-	return fork(||do
+	local th = fork(||do
 		--[[
 		TODO since I'm allowing the army to lag behind,
 		here force them all to catch up to the leader
 		--]]
-		inScript = true
 		-- technicality, idk that it is ever read in script...
 		-- but I don't want the mapFlagSet debug spam so I'll keep it disabled.
 		--mapFlagSet(mapFlagIndex.mapEventRunning, true)
@@ -1263,8 +1290,9 @@ runEvent = |func| do
 		func()
 		scriptStartUserControl()
 		--mapFlagSet(mapFlagIndex.mapEventRunning, false)
-		inScript = false
 	end)
+	eventThreads:insert(th)
+	return th
 end
 
 return env

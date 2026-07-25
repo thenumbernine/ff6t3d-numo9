@@ -25,7 +25,10 @@ mapFlagGet = gameState!.mapFlagGet
 -- binding layer
 mapTouch = |funcName, triggerEnt, playerEnt|do
 	local eventEnv = require 'ff6.event-env'
-	if eventEnv.inScript then return end	-- if we're mid-cutscene then don't do touch-events
+
+	-- if we're mid-cutscene then don't do touch-events
+	if eventEnv.eventIsRunning() then return end
+
 	-- make sure the party is on the touch-trigger...
 	-- but don't do it every touch or else we'll get stuck in it ...
 	assert.type(funcName, 'string')
@@ -51,6 +54,11 @@ end
 
 npcAct = |func, npcEnt, clientEnt, client|do
 	local eventEnv = require 'ff6.event-env'
+
+	-- if we're already in an event then should we be doing npcAct?
+	-- especially the locke/mog battle to save terra ...
+	if eventEnv.eventIsRunning() then return end
+
 	eventEnv.runEvent(func)
 end
 

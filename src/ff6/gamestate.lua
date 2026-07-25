@@ -429,6 +429,15 @@ print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(a
 		end
 	end
 
+	--[[
+	ok so intro west narshe caves in map 50 ...
+	event script is running / thread is in eventThreads ...
+	last command is setMap 51, which calls map51_start ...
+	... that will create the walk threads,
+	... then it will end.
+		no more eventThreads while the monsters walk.
+		only objScriptThreads , which are separate ...
+	--]]
 	if args.useStartEvent then
 		local events = require 'ff6.events'
 		events['map'..args.mapIndex..'_start']?()
