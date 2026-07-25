@@ -4,55 +4,32 @@
 
 local infn = assert(..., "expected ROM filename")
 local ff6 = require 'ff6'((assert(path(infn):read())))
-local rom = ff6.romstr
+local rom = ff6.rom
 
 -- chdir to the script's dir
 path(arg[0]):getdir():cd()
 
--- monsters
-path'../data.bin'  :write(rom:csub(0x0f0000, 0x3000))		-- monsters: 0x20[0x180]
-path'../data1.bin' :write(rom:csub(0x0f3000, 0x600))		-- monster items: 4[0x180]
-path'../data2.bin' :write(rom:csub(0x0f3d00, 0x600))		-- monster spells: 4[0x180]
-path'../data3.bin' :write(rom:csub(0x0f4300, 0x300))		-- monster sketches: 2[0x180]
-path'../data4.bin' :write(rom:csub(0x0f4600, 0x200))		-- monster rages: 2[0x100]
-path'../data5.bin' :write(rom:csub(0x0fc050, 0xf00))		-- monster names 0xA[0x180]
-path'../data6.bin' :write(rom:csub(0x0fd0d0, 0xf00))		-- monster attack names 0xA[0x180]
-path'../data7.bin' :write(rom:csub(0x047f40, 4*0x1a))		-- monster metamorph sets 4[0x1A]
-
--- items + espers
-path'../data8.bin' :write(rom:csub(0x185000, 0x1f29))		-- items: 0x1E[0x100] + espers 11[27]
-
--- items
-path'../data9.bin' :write(rom:csub(0x1fb600, 0x400))		-- colosseum info 4[0x100]
-path'../data10.bin':write(rom:csub(0x12b300, 0xd00))		-- item names: 0xD[0x100]
-
--- spell names, esper attack names, mog dance names ...
-path'../data11.bin':write(rom:csub(0x26f567, 0xa96))		-- 7[54], 8[27], 10[175], 10[27], 12[8]
--- TODO item descriptions or nah?
-
--- spells
-path'../data12.bin':write(rom:csub(0x046ac0, 0xe00))		-- spell stats: 0xE[0x100]
+local i=-1
+local nextdatapath=|| path('../data'..((i+:=1) == 0 and '' or i)..'.bin')
 
 -- character baseline stats
-path'../data13.bin':write(rom:csub(0x0478c0, 0x180))		-- char names: 6[0x40]
-path'../data14.bin':write(rom:csub(0x2d7ca0, 0x580))		-- char stats: 0x16[0x40]
-path'../data15.bin':write(rom:csub(0x18cea0, 0xe0))			-- skill menu names: 7[0x20]
-
-path'../data16.bin':write(rom:csub(0x0f3c40, 0x60))			-- swdtech names: 12[8]
+nextdatapath():write(ffi.string(rom+0x0478c0, 0x180))		-- char names: 6[0x40]
+nextdatapath():write(ffi.string(rom+0x2d7ca0, 0x580))		-- char stats: 0x16[0x40]
+nextdatapath():write(ffi.string(rom+0x18cea0, 0xe0))		-- skill menu names: 7[0x20]
 
 -- battle animation blobs...
-path'../data17.bin':write(rom:csub(0x107fb2, 0x1848))		-- battleAnimSets 0x1e[0x1bc]
-path'../data18.bin':write(rom:csub(0x14d000, 0xf3c))		-- battleAnimEffects 6[0x28a]
-path'../data19.bin':write(rom:csub(0x14df3c, 0x20c4))		-- battleAnimFrame16x16TileOffsets 2[0x1062]
-path'../data20.bin':write(rom:csub(0x12c000, 0x2c00))		-- battleAnimGraphicsSets2bpp 2[0x20][0xb0]
-path'../data21.bin':write(rom:csub(0x120000, 0x6000))		-- battleAnimGraphicsSets3bpp 2[0x20][0x180]
-path'../data22.bin':write(rom:csub(0x110141, 0xe996))		-- battleAnimFrame16x16Tiles 2[0x74cb]
-path'../data23.bin':write(rom:csub(0x11ead8, 2*0x294))		-- battleAnimScriptOffsets 2[0x294] same index as battleAnimEffects, offsets into...
-path'../data24.bin':write(rom:csub(0x100000, 0x7fb2))		-- battleAnimScripts
+nextdatapath():write(ffi.string(rom+0x107fb2, 0x1848))		-- battleAnimSets 0x1e[0x1bc]
+nextdatapath():write(ffi.string(rom+0x14d000, 0xf3c))		-- battleAnimEffects 6[0x28a]
+nextdatapath():write(ffi.string(rom+0x14df3c, 0x20c4))		-- battleAnimFrame16x16TileOffsets 2[0x1062]
+nextdatapath():write(ffi.string(rom+0x12c000, 0x2c00))		-- battleAnimGraphicsSets2bpp 2[0x20][0xb0]
+nextdatapath():write(ffi.string(rom+0x120000, 0x6000))		-- battleAnimGraphicsSets3bpp 2[0x20][0x180]
+nextdatapath():write(ffi.string(rom+0x110141, 0xe996))		-- battleAnimFrame16x16Tiles 2[0x74cb]
+nextdatapath():write(ffi.string(rom+0x11ead8, 2*0x294))		-- battleAnimScriptOffsets 2[0x294] same index as battleAnimEffects, offsets into...
+nextdatapath():write(ffi.string(rom+0x100000, 0x7fb2))		-- battleAnimScripts
 
 -- these are from `the-world-is-cube` script folder ... because atm I am taking the original map, wrapping it on a cube, then unwrapping each side into smaller blobs, and then putting the result in that folder.
 if path'../the-world-is-cube':exists() then
-	path'../data25.bin':write(
+	nextdatapath():write(
 		range(0,5):mapi(|i|
 			((assert(path('../the-world-is-cube/layout'..i..'.u32'):read())))
 		):concat()
@@ -61,15 +38,15 @@ else
 	print("can't find the-world-is-cube dir -- can't write data25.bin")
 end
 
-path'../data26.bin':write(rom:csub(0x0f6200, 0x21c0))		-- battle formations 0xf[0x240]
-path'../data27.bin':write(rom:csub(0x0f5900, 0x900))		-- battle formation2s 4[0x240]
-path'../data28.bin':write(rom:csub(0x1fb400, 0x200))		-- battle formation MP-given [0x200]
--- do I need formation sizes?  I think not ... 
-path'../data29.bin':write(rom:csub(0x0f4800, 0x800))		-- monster random battle groups [0x100 dif groups][4 dif formation #s ... what for?  is one picked at random?][2 bytes, holds index to formation & bitflags]
+nextdatapath():write(ffi.string(rom+0x0f6200, 0x21c0))		-- battle formations 0xf[0x240]
+nextdatapath():write(ffi.string(rom+0x0f5900, 0x900))		-- battle formation2s 4[0x240]
+nextdatapath():write(ffi.string(rom+0x1fb400, 0x200))		-- battle formation MP-given [0x200]
+-- do I need formation sizes?  I think not ...
+nextdatapath():write(ffi.string(rom+0x0f4800, 0x800))		-- monster random battle groups [0x100 dif groups][4 dif formation #s ... what for?  is one picked at random?][2 bytes, holds index to formation & bitflags]
 --[[ these are now baked into the the-world-is-cube/layoutX.u32 data.  first 2 bytes are the WorldMapTile_t, byte 3 is the battleGroup index, byte 4 is the probability of the groups
-path'../data30.bin':write(rom:csub(0x0f5400, 0x200))		-- world map battle groups [8 = x of 32x32 section][8 = y of 32x32 section][4 = grass/forest/desert/dirt] index into "monster random battle groups"
-path'../data31.bin':write(rom:csub(0x0f5800, 0x80))			-- probs that goes with "world map battle groups"
+nextdatapath():write(ffi.string(rom+0x0f5400, 0x200))		-- world map battle groups [8 = x of 32x32 section][8 = y of 32x32 section][4 = grass/forest/desert/dirt] index into "monster random battle groups"
+nextdatapath():write(ffi.string(rom+0x0f5800, 0x80))			-- probs that goes with "world map battle groups"
 --]]
 
 -- I should move this up next to data7 ...
-path'../data30.bin':write(rom:csub(0x127000, 0x820))		-- monsterSprites 5[0x1a0]
+nextdatapath():write(ffi.string(rom+0x127000, 0x820))		-- monsterSprites 5[0x1a0]

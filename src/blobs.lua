@@ -8,43 +8,26 @@ local tilemapBlobIndexForName = table.map(tilemapBlobNameForIndex, |name,i| (i,n
 
 -- used by the game and by scripts/getblobs.rua
 local dataBlobNameForIndex = {
-	[0] = 'monsters',			-- NO LONGER USED
-	'monsterItems',				-- NO LONGER USED
-	'monsterSpells',			-- NO LONGER USED
-	'monsterSketches',			-- NO LONGER USED
-	'monsterRages',				-- NO LONGER USED
-	'monsterNames',				-- NO LONGER USED
-	'monsterAttackNames',		-- NO LONGER USED
-	'monsterMetamorphSets',		-- NO LONGER USED
+	[0]='characterNames',				-- 0
+	'characterStats',					-- 1
+	'skillMenuNames',					-- 2
+	'battleAnimSets',					-- 3
+	'battleAnimEffects',				-- 4
+	'battleAnimFrame16x16TileOffsets',	-- 5
+	'battleAnimGraphicsSets2bpp',		-- 6
+	'battleAnimGraphicsSets3bpp',		-- 7
+	'battleAnimFrame16x16Tiles',		-- 8
+	'battleAnimScriptOffsets',			-- 9
+	'battleAnimScripts',				-- 10
 
-	'items',					-- NO LONGER USED
-	'colosseumInfo',			-- NO LONGER USED
-	'itemNames',				-- NO LONGER USED
-	'spellEsperDanceNames',		-- NO LONGER USED
-	'spells',					-- NO LONGER USED
+	'worldTilePropLayout',				-- 11
 
-	'characterNames',	-- 13
-	'characterStats',
-	'skillMenuNames',
-	'swdtechNames',			-- NO LONGER USED
+	'monsterBattleFormations',			-- 12 ... this is world-specific and map tile specific stuff, so meh it goes here?
+	'monsterBattleFormation2s',			-- 13
+	'monsterBattleFormationMPGiven',	-- 14
+	'monsterRandomBattles',				-- 15
 
-	'battleAnimSets',	-- 17
-	'battleAnimEffects',
-	'battleAnimFrame16x16TileOffsets',
-	'battleAnimGraphicsSets2bpp',
-	'battleAnimGraphicsSets3bpp',
-	'battleAnimFrame16x16Tiles',
-	'battleAnimScriptOffsets',
-	'battleAnimScripts',	-- 24
-
-	'worldTilePropLayout',	-- 25
-
-	'monsterBattleFormations',		-- 26 ... this is world-specific and map tile specific stuff, so meh it goes here?
-	'monsterBattleFormation2s',
-	'monsterBattleFormationMPGiven',
-	'monsterRandomBattles',			-- 29
-
-	'monsterSprites',				-- 30 (belongs up with monsterStats)
+	'monsterSprites',					-- 16
 }
 local dataBlobIndexForName = table.map(dataBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 
