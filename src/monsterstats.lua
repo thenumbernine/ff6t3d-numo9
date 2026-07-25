@@ -247,7 +247,7 @@ local morphSetCount = 0x1A
 local mapMorphResist = table{255, 192, 128, 64, 32, 16, 8}:mapi(|x| x/255)
 
 --local monsterStats = range(0,numMonsters-1):mapi(|monsterIndex| do
-local monsterStats = table.mapi(require 'ff6.monsters', |monsterIndexPlus1| do
+local monsterStats = table.mapi(require 'ff6.monsters', |e, monsterIndexPlus1| do
 	local monsterIndex = monsterIndexPlus1 - 1
 
 --[=[
@@ -347,12 +347,12 @@ local monsterStats = table.mapi(require 'ff6.monsters', |monsterIndexPlus1| do
 --]=]
 -- [=[
 	for _,k in ipairs{'rareSteal', 'commonSteal', 'rareReceive', 'commonReceive'} do
-		e[k] ??= items![e[k]]
+		e[k] = e[k] and items![e[k]]
 	end
 	for _,k in ipairs{'attacks', 'sketches', 'rages'} do
 		if e[k] then
 			for i=1,#e[k] do
-				e[k][i] = spells![e[k][i]
+				e[k][i] = spells![e[k][i]]
 			end
 		end
 	end
@@ -418,7 +418,7 @@ local getFormationMonsters=|formationIndex|do
 				local s = table.union({}, monsterStats[1+monsterIndex])
 				s.formationPlace = k
 				makeBattleArgs.monsters:insert(s)
-				makeBattleArgs.expGiven += s.expGiven
+				makeBattleArgs.expGiven += s.expGiven or 0
 			end
 		end
 		if formationIndex < 0x200 then
