@@ -22,10 +22,10 @@ local dataBlobNameForIndex = {
 
 	'worldTilePropLayout',				-- 11
 
-	'monsterBattleFormations',			-- 12 ... this is world-specific and map tile specific stuff, so meh it goes here?
-	'monsterBattleFormation2s',			-- 13
-	'monsterBattleFormationMPGiven',	-- 14
-	'monsterRandomBattles',				-- 15
+	'monsterBattleFormations',			-- 12 ... NO LONGER USED
+	'monsterBattleFormation2s',			-- 13 ... NO LONGER USED
+	'monsterBattleFormationMPGiven',	-- 14 ... NO LONGER USED
+	'monsterRandomBattles',				-- 15 ... NO LONGER USED
 
 	'monsterSprites',					-- 16
 }

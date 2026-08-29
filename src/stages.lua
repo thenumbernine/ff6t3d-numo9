@@ -1084,7 +1084,7 @@ require 'stageargs_tutorial_house'(stageArgs)
 			if r >= (client.worldEncounterStepCounter >> 8) then return end
 			client.worldEncounterStepCounter = 0
 
-			-- pick from monsterRandomBattles[0x39]
+			-- pick from require 'monster-formations'.randomBattleOptions[1+0x39]
 			Stage.battleAgainstFormation(client, 0x39)
 		end,
 

@@ -1228,13 +1228,15 @@ waitForDialogWindow=|| do
 	lastWin = nil
 end
 
+-- args.eventBattleOptionsIndex is 0-based
 -- only 'args.eventBattleOptionsIndex' used for eventBattleOptions getting formationIndex
 -- maybe I should call this 'eventBattle' ?
 eventBattle = |args|do
 	scriptStartUserControl()	-- regain control for battle
 
+	-- eventBattleOptions is 1-based
 	local eventBattleOptions = require 'ff6.monster-formations'.eventBattleOptions,
-	formationBattle(table.pickRandom(eventBattleOptions![args!.eventBattleOptionsIndex]))
+	formationBattle(table.pickRandom(eventBattleOptions![1+args!.eventBattleOptionsIndex]))
 
 	scriptStopUserControl()	-- back you go
 end

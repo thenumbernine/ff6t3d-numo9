@@ -16,16 +16,6 @@ local monsterBattleScripts = require 'ff6.monster-battle-script'
 
 local monsterSpritesAddr = blobaddr('data', dataBlobIndexForName.monsterSprites)
 
-local numMonsterBattleFormations = 0x240
-local monsterBattleFormationAddr = blobaddr('data', dataBlobIndexForName.monsterBattleFormations)
-assert.eq(blobsize('data', dataBlobIndexForName.monsterBattleFormations), numMonsterBattleFormations * 0xf)
-
-local monsterBattleFormation2Addr = blobaddr('data', dataBlobIndexForName.monsterBattleFormation2s)
-local monsterBattleFormationMPGivenAddr = blobaddr('data', dataBlobIndexForName.monsterBattleFormationMPGiven)
-
-local monsterRandomBattleAddr = blobaddr('data', dataBlobIndexForName.monsterRandomBattles)
-assert.eq(blobsize('data', dataBlobIndexForName.monsterRandomBattles), 0x100 * 4 * 2)	-- uint16_t[4]
-
 
 -- monster-sheet-info.lua:
 
@@ -290,34 +280,35 @@ end):setmetatable(nil)
 
 applyNamedFields(monsterStats)
 
-
+-- this creates and returns the args that get passed to Stage.placeMonstersAndFightClient
+-- formationIndex is 0-based
 local getFormationMonsters=|formationIndex|do
-	-- args passed to Stage.placeMonstersAndFightClient
+	-- formations is 1-based
+	local formations = require 'ff6.monster-formations'.formations
+
 	local makeBattleArgs = {}
-	if formationIndex >= numMonsterBattleFormations then
+	if formationIndex >= #formations then
 		print'formationIndex is OOB'
 	else
-		-- TODO what if OOB?
-		local addr = monsterBattleFormationAddr + 0xf * formationIndex
+		local formation = formations![1+formationIndex]
+
 		-- now pick monster info out of the formation_t ...
 		makeBattleArgs.monsters = table()
+
 		-- should I give exp upon monster death or all at once at the end?
 		makeBattleArgs.expGiven = 0
-		for k=0,5 do
-			local active = 0 ~= peek(addr + 1) & (1 << k)
-			if active then
-				local monsterIndex = peek(addr + 2 + k)
-					| (((peek(addr + 0xe) >> k) & 1) << 8)
+		for formationPlace=0,5 do
+			local monsterIndex = formation.monsters[formationPlace]
+			if monsterIndex then
 				local s = table.union({}, monsterStats[1+monsterIndex])
-				s.formationPlace = k
+				s.formationPlace = formationPlace
 				makeBattleArgs.monsters:insert(s)
 				makeBattleArgs.expGiven += s.expGiven or 0
 			end
 		end
-		if formationIndex < 0x200 then
-			-- "MP"? "JP"?
-			makeBattleArgs.jpGiven = peek(monsterBattleFormationMPGivenAddr + formationIndex)
-		end
+		-- "MP"? "JP"?
+		makeBattleArgs.jpGiven = formation.jpGiven
+
 		-- TODO Formation2 .normal .back .pincer .side battle type ...
 		-- TODO Formation2.event ?
 	end
@@ -325,14 +316,17 @@ local getFormationMonsters=|formationIndex|do
 end
 
 -- TODO where to put this ...
+-- randomBattleIndex is 0-based
 local getMonsterRandomBattleArgs = |randomBattleIndex|do
+	-- randomBattleOptions is 1-based
+	local randomBattleOptions = require 'ff6.monster-formations'.randomBattleOptions
+	local formationEntry = randomBattleOptions![1+randomBattleIndex]
+
 	-- odds of each are 5:5:5:1
 	local groupIndex = math.floor(math.random(0,15) / 5)
-	local formationEntry = peekw(monsterRandomBattleAddr + (randomBattleIndex << 3) + (groupIndex << 1))
-	local formationIndex = 0x7fff & formationEntry
-	local chooseFromNextFour = 0 ~= 0x8000 & formationEntry
-	-- TODO don't use names, use indexes
-	return formationIndex,  chooseFromNextFour
+	local formationIndex = formationEntry![1+groupIndex]
+
+	return formationIndex,  formationEntry.chooseFromNextFour
 end
 
 return {

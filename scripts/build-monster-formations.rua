@@ -2,11 +2,6 @@
 --[[
 This is a few structures together:
 
-struct MonsterRandomBattleEntry {
-	uint16_t formation : 15;
-	uint16_t chooseFromNextFour : 1;
-};
-
 //0x0f4800 - 0x0f5000
 MonsterRandomBattleEntry monsterRandomBattles[0x100][4]
 
@@ -42,36 +37,61 @@ for _,info in ipairs{
 	{src='monsterEventBattles', dst='eventBattleOptions'},
 	{src='monsterRandomBattles', dst='randomBattleOptions'},
 } do
-	-- notice that eventBattleOptions never uses 'chooseNextFour'
+	-- notice that eventBattleOptions never uses 'chooseFromNextFour'
 	fprint('M.'..info.dst..' = {')
 	local srcarray = game[info.src]
 	for i=0,game.countof(srcarray)-1 do
 		local srci = srcarray + i
-		f:write'\t'
-		if i==0 then f:write'[0] = ' end
-		f:write'{'
-		local chooseNextFour
+		f:write'\t{'
+		local chooseFromNextFour
 		for j=0,srci.dim-1 do
 			if j > 0 then
 				f:write', '
 			end
-			-- asserts that 2==sizeof(MonsterRandomBattleEntry)
-			local p = ffi.cast('uint16_t*', srci.s + j)[0]
-			if 0 ~= p & 0x8000 then
-				p = p & 0x7fff
-				-- this only exists in entry 112, and is set for all 4 entries, so just save it once...
-				chooseNextFour = true
+			local entry = srci.s + j
+			-- this only exists in entry 112, and is set for all 4 entries, so just save it once...
+			if entry.chooseFromNextFour ~= 0 then
+				chooseFromNextFour = true
 			end
-			f:write(tostring(p))
+			f:write(tostring(entry.formation))
 		end
-		if chooseNextFour then
-			f:write', chooseNextFour=true'
+		if chooseFromNextFour then
+			f:write', chooseFromNextFour=true'
 		end
 		fprint'},'
 	end
 	fprint'}'
 	fprint()
 end
+
+fprint'M.formations = {'
+for i=0,game.numFormations-1 do
+	local formation = game.formations+i
+	f:write'\t{'
+
+	-- keys are 0-5 index of monster location
+	-- values are monster index
+	-- this is because preserving the formationPlace 0-5 is necessary for the monster battle script
+	f:write'monsters='
+	f:write(tolua(
+		range(6)
+		-- TODO this would be more concise if table.filter didn't try to detect and perform table.filteri ...
+		:mapi(|i| do
+			local info = formation:getMonsterInfo(i)
+			if not info.active then return end
+			return info.monster, i-1
+		end)
+	))
+	if i < 0x200 then
+		local mp = game.formationMPs[i]
+		if mp > 0 then
+			f:write(', jpGiven='..mp)
+		end
+	end
+	fprint'},'
+end
+fprint'}'
+fprint()
 
 fprint'return M'
 
