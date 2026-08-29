@@ -38,11 +38,6 @@ else
 	print("can't find the-world-is-cube dir -- can't write data25.bin")
 end
 
-nextdatapath():write(ffi.string(rom+0x0f6200, 0x21c0))		-- battle formations 0xf[0x240]
-nextdatapath():write(ffi.string(rom+0x0f5900, 0x900))		-- battle formation2s 4[0x240]
-nextdatapath():write(ffi.string(rom+0x1fb400, 0x200))		-- battle formation MP-given [0x200]
--- do I need formation sizes?  I think not ...
-nextdatapath():write(ffi.string(rom+0x0f4800, 0x800))		-- monster random battle groups [0x100 dif groups][4 dif formation #s ... what for?  is one picked at random?][2 bytes, holds index to formation & bitflags]
 --[[ these are now baked into the the-world-is-cube/layoutX.u32 data.  first 2 bytes are the WorldMapTile_t, byte 3 is the battleGroup index, byte 4 is the probability of the groups
 nextdatapath():write(ffi.string(rom+0x0f5400, 0x200))		-- world map battle groups [8 = x of 32x32 section][8 = y of 32x32 section][4 = grass/forest/desert/dirt] index into "monster random battle groups"
 nextdatapath():write(ffi.string(rom+0x0f5800, 0x80))			-- probs that goes with "world map battle groups"

@@ -19,15 +19,8 @@ local dataBlobNameForIndex = {
 	'battleAnimFrame16x16Tiles',		-- 8
 	'battleAnimScriptOffsets',			-- 9
 	'battleAnimScripts',				-- 10
-
 	'worldTilePropLayout',				-- 11
-
-	'monsterBattleFormations',			-- 12 ... NO LONGER USED
-	'monsterBattleFormation2s',			-- 13 ... NO LONGER USED
-	'monsterBattleFormationMPGiven',	-- 14 ... NO LONGER USED
-	'monsterRandomBattles',				-- 15 ... NO LONGER USED
-
-	'monsterSprites',					-- 16
+	'monsterSprites',					-- 12
 }
 local dataBlobIndexForName = table.map(dataBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 
