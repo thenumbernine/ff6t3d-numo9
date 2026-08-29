@@ -9,8 +9,7 @@ path(arg[0]):getdir():cd()
 game ??= require 'ff6'((assert(path'../../../ff6/ff3usa.sfc':read())))
 	or error("couldn't load game")
 
-local monsterfn = path'../src/ff6/monsters.lua'
-local f = assert(monsterfn:open'w')
+local f = assert(path'../src/ff6/monsters.lua':open'w')
 local fprint = |...|do
 	for i=1,select('#', ...) do
 		if i > 1 then f:write'\t' end

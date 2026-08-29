@@ -1,0 +1,78 @@
+#!/usr/bin/env rua
+--[[
+This is a few structures together:
+
+struct MonsterRandomBattleEntry {
+	uint16_t formation : 15;
+	uint16_t chooseFromNextFour : 1;
+};
+
+//0x0f4800 - 0x0f5000
+MonsterRandomBattleEntry monsterRandomBattles[0x100][4]
+
+//0x0f5000 - 0x0f5400
+MonsterRandomBattleEntry monsterEventBattles[0x100][2]
+--]]
+
+local gamepath = arg[1]
+local game = gamepath and require 'ff6'((assert(path(gamepath):read())))
+
+-- chdir to the script's location
+path(arg[0]):getdir():cd()
+
+game ??= require 'ff6'((assert(path'../../../ff6/ff3usa.sfc':read())))
+	or error("couldn't load game")
+
+local f = assert(path'../src/ff6/monster-formations.lua':open'w')
+local fprint = |...|do
+	for i=1,select('#', ...) do
+		if i > 1 then f:write'\t' end
+		f:write(tostring((select(i, ...))))
+	end
+	f:write'\n'
+	f:flush()
+end
+
+fprint'-- generated from scripts/monster-formations.rua'
+fprint()
+fprint'local M = {}'
+fprint()
+
+for _,info in ipairs{
+	{src='monsterEventBattles', dst='eventBattleOptions'},
+	{src='monsterRandomBattles', dst='randomBattleOptions'},
+} do
+	-- notice that eventBattleOptions never uses 'chooseNextFour'
+	fprint('M.'..info.dst..' = {')
+	local srcarray = game[info.src]
+	for i=0,game.countof(srcarray)-1 do
+		local srci = srcarray + i
+		f:write'\t'
+		if i==0 then f:write'[0] = ' end
+		f:write'{'
+		local chooseNextFour
+		for j=0,srci.dim-1 do
+			if j > 0 then
+				f:write', '
+			end
+			-- asserts that 2==sizeof(MonsterRandomBattleEntry)
+			local p = ffi.cast('uint16_t*', srci.s + j)[0]
+			if 0 ~= p & 0x8000 then
+				p = p & 0x7fff
+				-- this only exists in entry 112, and is set for all 4 entries, so just save it once...
+				chooseNextFour = true
+			end
+			f:write(tostring(p))
+		end
+		if chooseNextFour then
+			f:write', chooseNextFour=true'
+		end
+		fprint'},'
+	end
+	fprint'}'
+	fprint()
+end
+
+fprint'return M'
+
+f:close()
