@@ -1,11 +1,7 @@
-local range = require 'ext.range'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local applyNamedFields = require 'util'.applyNamedFields
-local elementSection = require 'dbgen'.elementSection
-local makeUniqueNameList = require 'dbgen'.makeUniqueNameList
-local buildAttributes = require 'dbgen'.buildAttributes
 -- make sure getItem and getSpell are defined
 local items = require 'items'
 local spells = require 'spells'
@@ -221,14 +217,6 @@ local monsterSheetInfo = {
 
 -- mod/ff6/dbgen/genenemydb.lua:
 
-local numMonsters = 0x180
-
-local morphSetSize = 4
-local morphSetCount = 0x1A
-
-local mapMorphResist = table{255, 192, 128, 64, 32, 16, 8}:mapi(|x| x/255)
-
---local monsterStats = range(0,numMonsters-1):mapi(|monsterIndex| do
 local monsterStats = table.mapi(require 'ff6.monsters', |e, monsterIndexPlus1| do
 	local monsterIndex = monsterIndexPlus1 - 1
 

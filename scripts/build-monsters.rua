@@ -29,6 +29,7 @@ local renameField = {
 	exp = 'expGiven',
 }
 
+local morphChances = {255, 192, 128, 64, 32, 16, 8, 0}
 fprint'return {'
 for i=0,game.numMonsters-1 do
 	local monster = game.monsters + i
@@ -92,9 +93,9 @@ for i=0,game.numMonsters-1 do
 		fprint('\t\tattributesImmune = {'..attributesImmune:mapi(|e| (('%q'):format(e)) ):concat', '..'},')
 	end
 
-	local morphResist = ({255, 192, 128, 64, 32, 16, 8, 0})![1+monster.metamorphResist]
-	if morphResist > 0 then
-		fprint('\t\tmorphResist = '..morphResist..' / 255,')
+	local morphChance = morphChances![1+monster.metamorphResist]
+	if morphChance > 0 then
+		fprint('\t\tmorphChance = '..morphChance..' / 255,')
 		fprint('\t\tmorphSet = {'..range(0,3):mapi(|j|
 				tostring(game.metamorphSets[monster.metamorphSet].s[j])
 			):concat', '..'},')
