@@ -1,3 +1,4 @@
+-- generated from scripts/build-spells.rua
 return {
 	{
 		name="🔴Fire",

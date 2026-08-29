@@ -1,11 +1,6 @@
---[[
-md5	544311e104805e926083acf29ec664da
-sha1	057ada1c641e3e0b3ca34e6e4f4eb1b05a87143a
-sha256	10eccc5d2fab81346dd759f6be478dcb682eef981e8d3d662da176e1f9a996bc
-
---]]
 ----------------------------------------------------------------
 -- THE GENERATED GAME SCRIPT                                  --
+-- generated from scripts/build-monster-battle-script.lua               --
 ----------------------------------------------------------------
 setfenv(1, require 'ff6.monster-battle-script-env')
 return {

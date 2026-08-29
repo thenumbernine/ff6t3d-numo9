@@ -3,6 +3,8 @@ master file for returning entire game-script
 I'll generate it per-map / region and then tidy things up per file
 I'll also only use one env file for lookup's sake
 
+individual ff6/event/*.lua are built with scripts/build-event-scripts.rua
+
 I would like to give each file its own unique env.
 and this works smoothly for generated levels loading into generated event/touch code...
 but it gets messy when remapping all internal calls to common functions.

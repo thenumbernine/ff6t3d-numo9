@@ -1,3 +1,4 @@
+-- generated from scripts/build-espers.rua
 return {
 	{
 		name = "Ramuh",

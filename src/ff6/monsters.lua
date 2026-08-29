@@ -1,3 +1,4 @@
+-- generated from scripts/build-monsters.rua
 return {
 	{
 		name = "Guard",

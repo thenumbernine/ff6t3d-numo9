@@ -1,3 +1,4 @@
+-- generated from scripts/build-items.rua
 return {
 	{
 		name="🔪Dirk",
