@@ -2051,7 +2051,7 @@ local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
 		x = math.clamp(x, 0, 143)
 		y = math.clamp(y, 0, 143)
 		local worldSide = stage.voxelmapIndex - voxelmapIndexForName['World of Balance Cube Side 1']
-		local addr = blobaddr('data', 25) + ((x + 144 * (y + 144 * worldSide)) << 2)
+		local addr = blobaddr('data', dataBlobIndexForName.worldTilePropLayout) + ((x + 144 * (y + 144 * worldSide)) << 2)
 		local v = peekl(addr)
 		-- WorldMapTileProps_t:
 		local blocksChocobo = 0 ~= (v & 1)
@@ -2089,23 +2089,20 @@ local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
 		txt('kefkasTower '..tostring(kefkasTower))
 		txt('encounterOptionsIndex '..tostring(encounterOptionsIndex))	-- 0-255
 
-		local formationOptsAddr = blobaddr('data', 29) + (encounterOptionsIndex << 3)
+		local randomBattleOption = require 'ff6.monster-formations'.randomBattleOptions![1+encounterOptionsIndex]
 		for i=0,3 do
-			local formationData = peekw(formationOptsAddr + (i << 1))
-			local formationIndex = 0x3ff & formationData
-			local chooseFromNextFour = (formationData & 0x800) ~= 0
-			if formationIndex == 0x3ff then
+			local formationIndex = randomBattleOption![1+i]
+			local chooseFromNextFour = randomBattleOption.chooseFromNextFour
+			if not formationIndex then
 				txt('formation '..i..': -')
 			else
 				txt('formationIndex '..tostring(formationIndex))
-				local formAddr = blobaddr('data', 26) + 0xf * formationIndex
+				local formation = require 'ff6.monster-formations'.formations[1+formationIndex]
 				local s = ''
 				local sep = ''
-				for j=0,5 do
-					local monsterIndex = peek(formAddr + 2 + j)
-						| (((peek(formAddr + 0xe) >> j) & 1) << 8)
-					if monsterIndex == 0x1ff then
-					else
+				for j=1,6 do
+					local monsterIndex = formation.monsters[j]
+					if monsterIndex then
 						local monsterStats = require 'monsterstats'.monsterStats
 						local name = monsterStats[monsterIndex+1]?.name
 						if name then

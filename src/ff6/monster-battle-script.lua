@@ -1,8 +1,15 @@
 ----------------------------------------------------------------
 -- THE GENERATED GAME SCRIPT                                  --
--- generated from scripts/build-monster-battle-script.lua               --
+-- generated from scripts/build-monster-battle-script.lua     --
 ----------------------------------------------------------------
+
+-- hmm, setfenv only works for whats run immediately until the eof return
+-- after that, each function will need setfenv as well...
 setfenv(1, require 'ff6.monster-battle-script-env')
+-- ... unless I just copy the scope to local scope here ...
+-- TODO this isnt a fix.
+local getObj = getObj
+
 return {
 
 	[0] = {	--  0x0f8700-0x0f8706 Guard

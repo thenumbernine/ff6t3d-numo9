@@ -4,6 +4,7 @@ local vec3 = require 'vec.vec3'
 local box3 = require 'vec.box3'
 local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
+local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
@@ -798,7 +799,7 @@ Stage.onClientStepWorld = |:,leader| do
 	x = math.clamp(x, 0, cubeSideSize-1)
 	y = math.clamp(y, 0, cubeSideSize-1)
 	local worldSide = self.voxelmapIndex - voxelmapIndexForName['World of Balance Cube Side 1']
-	local addr = blobaddr('data', 25) + ((x + cubeSideSize * (y + cubeSideSize * worldSide)) << 2)
+	local addr = blobaddr('data', dataBlobIndexForName.worldTilePropLayout) + ((x + cubeSideSize * (y + cubeSideSize * worldSide)) << 2)
 	local v = peekl(addr)
 
 	-- WorldMapTileProps_t:
@@ -817,30 +818,12 @@ Stage.onClientStepWorld = |:,leader| do
 	-- battle group ... points into data 29 ... which then points into data in 26, 27, 28
 	local encounterOptionsIndex = (v >> 16) & 0xFF
 
-	local formationOptsAddr = blobaddr('data', 29) + (encounterOptionsIndex << 3)
+	local randomBattleOption = require 'ff6.monster-formations'.randomBattleOptions![1+encounterOptionsIndex]
 
-	--[[
-	pick a random formation ...
-	how do odds work?
-	do they even work?
-	what map sectors have non-zero probs?
-	world=0 x=2 y=1 has probs 01 00 01 01 - where Narshe is
-	world=0 x=1 y=2 has probs 01 01 01 01 - where Figaro Castle first is
-	world=0 x=5 y=0 has probs 01 01 01 01 - very north tip of Gau's dad's house ... has form opts: 6,7,1,6 just like its neighbors
-	world=0 x=4 y=1 has probs 01 01 01 01 - betwee Nikeah and Gau's dad's house ... has form opts: 5,5,0,5 just like its neighbors
-	world=0 x=4 y=2 has probs 01 01 01 01 - Doma and very west edge of land ... has form opts: 8,7,1,8 just like its neighbors
-	world=0 x=6 y=2 has probs 10 10 10 10 - mountains east opposite Doma, unwalkable ... has form opts: 8,7,1,8 just like its neighbors
-	world=0 x=5 y=3 has probs 10 10 10 10 - final walk from Phantom Forest to Baren Falls, and bomb forest south ... has form opts: 8,27,26,8 (26 is bombs, 27 is unusable cuz there's no desert here)
-	--]]
-	local formationIndex = range(0,3):mapi(|i,_,t|do
-		local formationData = peekw(formationOptsAddr + (i << 1))
-		local formationIndex = 0x3ff & formationData
-		-- TODO how to use chooseFromNextFour?
-		local chooseFromNextFour = (formationData & 0x800) ~= 0
-		if formationIndex == 0x3ff then return end
-		return formationIndex, #t+1
-	end):pickRandom()
-	if not formationIndex then return end
+	--pick a random formation ... (is it 5:5:5:1? I have this in a function somewhere else...)
+	local formationIndex = table.pickRandom(randomBattleOption)
+	if not formationIndex then return end	-- I think it's always there...
+	local chooseFromNextFour = randomBattleOption.chooseFromNextFour
 
 	local monsterArmy = Army{
 		affiliation = 'evil',
@@ -851,14 +834,12 @@ Stage.onClientStepWorld = |:,leader| do
 		(leader.standPos + Battle.radius):floor()
 	)
 
-	local formAddr = blobaddr('data', 26) + 0xf * formationIndex
+	local formation = require 'ff6.monster-formations'.formations[1+formationIndex]
 	local s = ''
 	local sep = ''
-	for j=0,5 do
-		local monsterIndex = peek(formAddr + 2 + j)		-- low byte
-			| (((peek(formAddr + 0xe) >> j) & 1) << 8)	-- high bit
-		if monsterIndex < 0x180 then
-
+	for j=1,6 do
+		local monsterIndex = formation.monsters[j]
+		if monsterIndex then
 			-- add this monster
 			local e = Monster(
 				table(
