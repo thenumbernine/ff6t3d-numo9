@@ -54,12 +54,32 @@ local menuNames = uniqueNameList'menuNames'
 
 for _,info in ipairs{
 	{src=characterNames, dst='charNames'},
-	-- just bake this
-	--{src=menuNames, dst='menuNames'},
 } do
 	fprint('M.'..info.dst..' = {')
 	for _,s in ipairs(info.src) do
 		fprint('\t'..tolua(s)..',')
+	end
+	fprint'}'
+	fprint()
+end
+
+do
+	fprint'M.characterPaletteIndexes = {'
+	local cols = 16
+	local count = game.countof(game.characterPaletteIndexes)
+	for i=0,count-1 do
+		if i % cols == 0 then
+			f:write'\t'
+		else
+			f:write' '
+		end
+		f:write(('0x%02x,'):format(tonumber(game.characterPaletteIndexes[i])))
+		if i % cols == cols-1 then
+			fprint()
+		end
+	end
+	if count % cols ~= 0 then
+		fprint()
 	end
 	fprint'}'
 	fprint()
