@@ -1,0 +1,138 @@
+#!/usr/bin/env rua
+--[[
+generates src/charstats.lua
+--]]
+
+local gamepath = arg[1]
+local game = gamepath and require 'ff6'((assert(path(gamepath):read())))
+
+-- chdir to the script's location
+path(arg[0]):getdir():cd()
+-- I'll use some of dbgen still,
+--  so chdir to the src/ location...
+--path'../src':cd()
+
+game ??= require 'ff6'((assert(path'../../../ff6/ff3usa.sfc':read())))
+	or error("couldn't load game")
+
+local f = assert(path'../src/ff6/charstats.lua':open'w')
+local fprint = |...|do
+	for i=1,select('#', ...) do
+		if i > 1 then f:write'\t' end
+		f:write(tostring((select(i, ...))))
+	end
+	f:write'\n'
+	f:flush()
+end
+
+fprint'-- generated from scripts/build-charstats.rua'
+fprint()
+
+fprint'local M = {}'
+fprint()
+
+local uniqueNameList = |field|do
+	local dst = table()
+	local unique = {}
+	local ar = game[field]
+	for i=0,game.countof(ar)-1 do
+		local name = tostring(ar[i])
+		-- ensure unique?
+		local basename = name
+		for j=1,math.huge do
+			name = j==1 and name or basename..' #'..j
+			if not unique[name] then break end
+		end
+		dst:insert(name)
+		unique[name] = true
+	end
+	return dst
+end
+
+local characterNames = uniqueNameList'characterNames'
+local menuNames = uniqueNameList'menuNames'
+
+for _,info in ipairs{
+	{src=characterNames, dst='charNames'},
+	-- just bake this
+	--{src=menuNames, dst='menuNames'},
+} do
+	fprint('M.'..info.dst..' = {')
+	for _,s in ipairs(info.src) do
+		fprint('\t'..tolua(s)..',')
+	end
+	fprint'}'
+	fprint()
+end
+
+local renameField = {
+	hp = 'hpMax',
+	mp = 'mpMax',
+	battlePower = 'physPower',
+	defense = 'physDefense',
+	evade = 'physEvade',
+	magicBlock = 'magicEvade',
+}
+-- this won't include extra structs, for those, piece them together in src/charstats.lua
+-- M.characterStats comes from 0x2d7ca0
+-- ROM has 64, I only included first 31...
+fprint'M.characterStats = {'
+for i=0,game.countof(game.characters)-1 do
+	local ch = game.characters + i
+	fprint'\t{'
+
+	-- char baseline stats are pulled from script commands, so they can mix and match table entries with characters.
+	fprint('\t\tname = '..tolua(characterNames[1+i])..',')
+
+	for fieldname,ctype in ch:fielditer() do
+		local value = ch[fieldname]
+		if fieldname == 'menu'
+		or fieldname == 'lhand'
+		or fieldname == 'rhand'
+		or fieldname == 'head'
+		or fieldname == 'body'
+		or fieldname == 'relic'
+		then
+			-- handle later
+
+		else
+			-- default
+			local key = renameField[fieldname] or fieldname
+			fprint('\t\t'..key..' = '..value..',')
+		end
+	end
+
+	f:write('\t\tskills = {')
+	local skills = ch.menu
+	local sep = ''
+	for j=0,skills.dim-1 do
+		local skill = skills.s[j].i
+		if skill >= 0 and skill < #menuNames then
+			f:write(sep..tolua(menuNames[1+skill]))
+			sep = ', '
+		end
+	end
+	fprint'},'
+
+	for _,field in ipairs{
+		{from=ch.lhand, to='equipLHand'},
+		{from=ch.rhand, to='equipLHand'},
+		{from=ch.head, to='equipHead'},
+		{from=ch.body, to='equipBody'},
+		{from=ch.relic.s[0], to='equipRelic1'},
+		{from=ch.relic.s[1], to='equipRelic2'},
+	} do
+		local value = field.from.i
+		if value < 0xff then
+			fprint('\t\t'..field.to..' = '..tolua(tostring(game.itemNames[value]))..',')
+		end
+	end
+
+	fprint'\t},'
+end
+fprint'}'
+fprint()
+
+fprint'return M'
+
+f:close()

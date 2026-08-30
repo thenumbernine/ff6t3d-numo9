@@ -8,9 +8,10 @@ local tilemapBlobIndexForName = table.map(tilemapBlobNameForIndex, |name,i| (i,n
 
 -- used by the game and by scripts/getblobs.rua
 local dataBlobNameForIndex = {
-	[0]='characterNames',				-- 0
-	'characterStats',					-- 1
-	'skillMenuNames',					-- 2
+	[0]='characterNames',				-- 0 ... NO LONGER USED
+	'characterStats',					-- 1 ... NO LONGER USED
+	'skillMenuNames',					-- 2 ... NO LONGER USED
+
 	'battleAnimSets',					-- 3
 	'battleAnimEffects',				-- 4
 	'battleAnimFrame16x16TileOffsets',	-- 5

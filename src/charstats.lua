@@ -6,77 +6,12 @@ Or should I just dice roll all stats?
 local range = require 'ext.range'
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
-local gameToAsciiStr = require 'dbgen'.gameToAsciiStr
-local makeUniqueNameList = require 'dbgen'.makeUniqueNameList
 local applyNamedFields = require 'util'.applyNamedFields
 local equipFields = require 'util'.equipFields
 local jobs = require 'jobs'
 
 
-local charNameBlobAddr = blobaddr('data', dataBlobIndexForName.characterNames)
-local charStatBlobAddr = blobaddr('data', dataBlobIndexForName.characterStats)
-local skillNameBlobAddr = blobaddr('data', dataBlobIndexForName.skillMenuNames)
-
-local numSkillNames = 0x1E
-local skillNameLen = 7
-
-local numChars = 0x2F
-local charNames = makeUniqueNameList(numChars, {
-	{offset=charNameBlobAddr, size=6, count=numChars},
-})
-
-
--- have to line this up with the chars
--- this has gotta be in there somewhere...
-local charsForBaselines = {
-	'terra',
-	'locke',
-	'cyan',
-	'shadow',
-	'edgar',
-	'sabin',
-	'celes',
-	'strago',
-	'relm',
-	'setzer',
-	'mog',
-	'gau',
-	'gogo',
-	'umaro',
-	'banon',
-	'leo',
-	'ghost',
-	'ghost',
-	'mog',
-	'mog',
-	'mog',
-	'mog',
-	'mog',
-	'mog',
-	'mog',
-	'mog',
-	'mog',
-	'mog',
-	'mog',
-	'',			-- ??????
-	'maduin',
-	'',			-- ??????
-	'soldier',	-- wedge
-	'soldier',	-- vicks
-	'',
-	'',
-	'',
-	'',
-	'',
-	'',
-	'',
-	'kefka',
-	'kefka',
-	'kefka',
-	'kefka',
-	'kefka',
-	'kefka',
-}
+local charNames = require 'ff6.charstats'.charNames
 
 -- order of animation characters
 local spritesForChars = {
@@ -146,8 +81,10 @@ local characterPaletteIndexes = {
 --0xfc, 0x08, 0x00, 0x80, 0x0c,
 }
 
+local charStatsSrc = require 'ff6.charstats'.characterStats
+
+local numChars = 0x2F
 local charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
-	local charStatAddr = charStatBlobAddr + charIndex * 0x16
 	local sprite = spritesForChars[1+charIndex]
 
 	local job
@@ -159,49 +96,21 @@ local charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
 	end
 --else trace('failed to find job for charBaselineStats #'..charIndex)
 
-	local ch = {
-		name = charNames[1+charIndex],
-		sprite = sprite,
-		move = 4,
-		jump = 3,
-		job = job,
-		hpMax = peek(0 + charStatAddr),
-		mpMax = peek(1 + charStatAddr),
+	local ch = table.union(
+		{},
+		charStatsSrc![1+charIndex],
+		{
+			-- name is already gen'd in this table, but it isn't necessarily the matching name.
+			-- char baseline stats are pulled from script commands, so they can mix and match table entries with characters.
+			name = charNames[1+charIndex],
+			sprite = sprite,
+			move = 4,
+			jump = 3,
+			job = job,
 
-		-- TODO this at all? use skills? what
-		skills = range(0,3):mapi(|i,_,t| do
-			local x = peek(2 + i + charStatAddr)
-			if x >= 0 and x < numSkillNames then
-				return gameToAsciiStr(
-					strcpy(
-						skillNameBlobAddr + skillNameLen * x,
-						skillNameLen
-					)
-				), #t+1
-			end
-		end),
-		vigor = peek(6 + charStatAddr),
-
-		speed = peek(7 + charStatAddr),
-		stamina = peek(8 + charStatAddr),
-		magicPower = peek(9 + charStatAddr),
-		physPower = peek(0xa + charStatAddr),
-		physDefense = peek(0xb + charStatAddr),
-		magicDefense = peek(0xc + charStatAddr),
-		physEvade = peek(0xd + charStatAddr),
-		magicEvade = peek(0xe + charStatAddr),
-
-		-- items:
-		-- converted to items[] at bottom of items.lua
-		equipLHand = peek(0xf + charStatAddr),
-		equipRHand = peek(0x10 + charStatAddr),
-		equipHead = peek(0x11 + charStatAddr),
-		equipBody = peek(0x12 + charStatAddr),
-		equipRelic1 = peek(0x13 + charStatAddr),
-		equipRelic2 = peek(0x14 + charStatAddr),
-
-		level = peek(0x15 + charStatAddr),
-	}
+			-- equip fields are converted to items[] at bottom of items.lua
+		}
+	)
 
 	-- I could combine them, let paletteOffset be the low byte ...
 	local palIndex = 7 & characterPaletteIndexes![1+charIndex]

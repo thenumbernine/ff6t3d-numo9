@@ -168,7 +168,7 @@ require 'dbgen'.getItem = getItem
 for _,char in ipairs(charBaselineStats) do
 	for _,field in ipairs(equipFields) do
 		if char[field] then	-- equipEsper is missing
-			char[field] = getItem(char[field])
+			char[field] = items![char[field]]
 		end
 	end
 end
