@@ -8,20 +8,16 @@ local tilemapBlobIndexForName = table.map(tilemapBlobNameForIndex, |name,i| (i,n
 
 -- used by the game and by scripts/getblobs.rua
 local dataBlobNameForIndex = {
-	[0]='characterNames',				-- 0 ... NO LONGER USED
-	'characterStats',					-- 1 ... NO LONGER USED
-	'skillMenuNames',					-- 2 ... NO LONGER USED
-
-	'battleAnimSets',					-- 3
-	'battleAnimEffects',				-- 4
-	'battleAnimFrame16x16TileOffsets',	-- 5
-	'battleAnimGraphicsSets2bpp',		-- 6
-	'battleAnimGraphicsSets3bpp',		-- 7
-	'battleAnimFrame16x16Tiles',		-- 8
-	'battleAnimScriptOffsets',			-- 9
-	'battleAnimScripts',				-- 10
-	'worldTilePropLayout',				-- 11
-	'monsterSprites',					-- 12
+	[0] = 'battleAnimSets',				-- 0
+	'battleAnimEffects',				-- 1
+	'battleAnimFrame16x16TileOffsets',	-- 2
+	'battleAnimGraphicsSets2bpp',		-- 3
+	'battleAnimGraphicsSets3bpp',		-- 4
+	'battleAnimFrame16x16Tiles',		-- 5
+	'battleAnimScriptOffsets',			-- 6
+	'battleAnimScripts',				-- 7
+	'worldTilePropLayout',				-- 8
+	'monsterSprites',					-- 9
 }
 local dataBlobIndexForName = table.map(dataBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 
