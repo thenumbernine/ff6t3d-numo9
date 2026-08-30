@@ -1235,7 +1235,7 @@ eventBattle = |args|do
 	scriptStartUserControl()	-- regain control for battle
 
 	-- eventBattleOptions is 1-based
-	local eventBattleOptions = require 'ff6.monster-formations'.eventBattleOptions,
+	local eventBattleOptions = require 'ff6.monster-formations'.eventBattleOptions
 	formationBattle(table.pickRandom(eventBattleOptions![1+args!.eventBattleOptionsIndex]))
 
 	scriptStopUserControl()	-- back you go
