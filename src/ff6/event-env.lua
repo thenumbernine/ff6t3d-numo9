@@ -891,6 +891,7 @@ end
 -- character commands ... but are all character commands really object commands, that htey can be chars 0-15 and also objs 49-52 ?
 -- TODO map flags to attributes and add/remove those.
 objStatusOr = |objIndex, statusFlags|do
+print('objStatusOr', objIndex, statusFlags)
 	--getObj(objIndex).statusFlags |= statusFlags
 	local obj = getObj(objIndex)
 	if not obj then return end
@@ -912,27 +913,25 @@ objStatusOr = |objIndex, statusFlags|do
 end
 
 objStatusAnd = |objIndex, statusFlags|do
+print('objStatusAnd', objIndex, statusFlags)
 	--getObj(objIndex).statusFlags &= statusFlags
 	local obj = getObj(objIndex)
 	if not obj then return end
-	if statusFlags == 0 then
-		-- remove 0 means something special, probably remove-all?
-	else
-		for _,name in ipairs(effectFlagNames) do
-			if name == 'Magitek' then
-				if 0 == statusFlags & effectFlagForName.Magitek then
-					obj.magitek = false
-				end
-			else
-				if 0 == statusFlags & effectFlagForName[name] then
-					obj:removeAttribute(name)
-				end
+	for _,name in ipairs(effectFlagNames) do
+		if name == 'Magitek' then
+			if 0 == statusFlags & effectFlagForName.Magitek then
+				obj.magitek = false
+			end
+		else
+			if 0 == statusFlags & effectFlagForName[name] then
+				obj:removeAttribute(name)
 			end
 		end
 	end
 end
 
 objStatusXor = |objIndex, statusFlags|do
+print('objStatusXor', objIndex, statusFlags)
 	--getObj(objIndex).statusFlags ~~= statusFlags
 	local obj = getObj(objIndex)
 	if not obj then return end
