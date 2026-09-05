@@ -83,6 +83,7 @@ scene.startClient = |:, client, loaded|do
 			-- should we start all characters invisible, or just the party characters?
 			gameState.characters[1+i].hidden = true
 		end
+		gameState.client.armies[4].leader = gameState.client.armies[4].ents[1]
 
 -- [=[ initialize gameState...
 		gameState.mapFlagBytes = {
@@ -137,13 +138,19 @@ scene.startClient = |:, client, loaded|do
 
 		eventEnv.runEvent'GameStart'
 	else	-- if loaded
+print('loaded, gameState.currentPartyIndex', gameState.currentPartyIndex)
 		for i=#client.armies,6,-1 do
 			assert.len(client.armies[i], 0)
 			client.armies[i] = nil
 		end
 		assert.len(client.armies, 5)
 		for i,army in ipairs(client.armies) do
-			army.hidden = i == gameState.currentPartyIndex
+			army.hidden = i ~= gameState.currentPartyIndex
+			if army.hidden then
+				for _,ent in ipairs(army.ents) do
+					ent.hidden = true
+				end
+			end
 		end
 
 		-- should we run the loaded map thread?

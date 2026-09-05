@@ -125,6 +125,10 @@ local party_moveCharTo = |charIndex, partyIndex, slotIndex|do
 	-- move the char ent to its individual army
 	local charArmy = gameState.client.armies![4]
 	charArmy:addEnt(char)
+
+	-- TODO, if we put all our party ents in other groups then this will be a group without a leader......
+	charArmy.leader = charArmy.ents[1]
+
 	--charArmy:moveToStage(gameState.currentStage, char.standPos)
 	-- add to party
 	local p = gameState.partyCharIndexes![partyIndex]
