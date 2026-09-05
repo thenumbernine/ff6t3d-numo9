@@ -118,18 +118,19 @@ xpcall(||do
     {name="equipRelic1", ofs=64, size=2},
     {name="equipRelic2", ofs=66, size=2},
     {name="equipEsper", ofs=68, size=2},
-    {name="job", ofs=70, size=2},
-    {name="skillCommand", ofs=72, size=2},
-    {name="skillPassive1", ofs=74, size=2},
-    {name="skillPassive2", ofs=76, size=2},
-    {name="skillPassive3", ofs=78, size=2},
-    {name="stage", ofs=80, size=2},
+    {name="effects", ofs=70, size=2},
+    {name="job", ofs=72, size=2},
+    {name="skillCommand", ofs=74, size=2},
+    {name="skillPassive1", ofs=76, size=2},
+    {name="skillPassive2", ofs=78, size=2},
+    {name="skillPassive3", ofs=80, size=2},
+    {name="stage", ofs=82, size=2},
   },
-  size=82,
+  size=84,
 },
 {
   name="armies",
-  ofs=2626,
+  ofs=2690,
   count=32,
   fields={
     {
@@ -145,11 +146,11 @@ xpcall(||do
   },
   size=17,
 },
-{name="leadArmy", ofs=3170, size=1},
-{name="gold", ofs=3171, size=4},
+{name="leadArmy", ofs=3234, size=1},
+{name="gold", ofs=3235, size=4},
 {
   name="backpack",
-  ofs=3175,
+  ofs=3239,
   count=256,
   fields={
     {name="item", ofs=0, size=2},
@@ -159,7 +160,7 @@ xpcall(||do
 },
 {
   name="gameState",
-  ofs=4199,
+  ofs=4263,
   count=1,
   fields={
     {name="battleFlagByte0", ofs=0, size=1},
@@ -520,7 +521,7 @@ xpcall(||do
   },
   size=356,
 },
-{name="done", ofs=4555, size=0},
+{name="done", ofs=4619, size=0},
 -- END AUTOGEN --
 
 		}
@@ -594,6 +595,7 @@ trace(tstamp(), 'readfields() end')
 		}
 		--]]
 
+		local eventEnv = require 'ff6.event-env'
 		local entForIndex = {}
 		for i,srcent in ipairs(o.ents) do
 trace('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
@@ -613,6 +615,8 @@ trace('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
 				srcent.standPos = vec3(srcent.posx, srcent.posy, srcent.posz)
 				srcent.onAct = BattleEnt.recruitableOnAct
 				entForIndex[i-1] = BattleEnt(srcent)
+
+				eventEnv.setEntEffectFlagsInt(entForIndex[i-1], srcent.effects)
 			end
 		end
 
@@ -720,6 +724,14 @@ trace('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
 			trace("you can't save mid-battle")
 			return
 		end
+		-- make sure there's no threads, as we aren't going to bother saving them
+		if #require'util'.threads.threads > 0 then
+			print("!!! WARNING !!! saving with #util.threads == "..#require'util'.threads.threads)
+		end
+		if #self.drawThreads.threads > 0 then
+			print("!!! WARNING !!! saving with #client.drawThreads == "..#client.drawThreads.threads)
+		end
+
 
 		-- TODO offset for save file #
 		local addr = persistBlobAddr
@@ -871,6 +883,11 @@ trace'!!! how did you get so many units in your team? !!!'
 			for j,field in ipairs(BattleEnt.equipFields) do
 				pushitem(ent[field], field)
 			end
+			-- status-effects
+			-- bit of a hack to be like the OG, but doesn't scale to my current system just yet ...
+			-- honestly my system is variable with attributes, but the save file is currently all fixed arrays... might have to change that...
+			local eventEnv = require 'ff6.event-env'
+			pushword(eventEnv.getEntEffectFlagsInt(ent), 'effects')
 			-- job
 			-- max jobs? 64k?
 			local jobIndex = (table.findi(jobs, ent.job) or 0) - 1

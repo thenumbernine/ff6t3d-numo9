@@ -54,7 +54,7 @@ local attributes = {
 	'Reflect',
 
 	nil,			-- whether gau is raging
-	'Freeze',
+	'Frozen',
 	'Reraise',		-- life3
 	nil,			-- weird morphed terra state
 	nil,			-- weird casting state

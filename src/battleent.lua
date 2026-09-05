@@ -700,10 +700,25 @@ BattleEnt.setAttribute = |:, attributeClass, ...| do
 	return false, "failed to find attribute "..attributeClass.name
 end
 
+BattleEnt.toggleAttribute = |:, attributeClass, ...|do
+	if self:hasAttribute(attributeClass) then
+		self:removeAttribute(attributeClass)
+	else
+		self:setAttribute(attributeClass, ...)
+	end
+end
+
 BattleEnt.setAttributes = |:, attributes| do
 	if not attributes then return end
 	for _,attribute in ipairs(attributes) do
 		self:setAttribute(attribute)
+	end
+end
+
+BattleEnt.toggleAttributes = |:, attributes| do
+	if not attributes then return end
+	for _,attribute in ipairs(attributes) do
+		self:toggleAttribute(attribute)
 	end
 end
 

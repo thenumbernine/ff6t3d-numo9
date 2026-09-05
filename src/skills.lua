@@ -186,16 +186,12 @@ local skills = table{
 		name='Morph',
 		type='active',
 		getName = |:, args|
-			args.ent:hasAttribute'Morph'
+			args.ent:hasAttribute'Morphed'
 			and 'Revert'
 			or self.name
 		,
 		performSkill = |:, args| do
-			if args.ent:hasAttribute'Morph' then
-				args.ent:removeAttribute'Morph'
-			else
-				args.ent:setAttribute'Morph'
-			end
+			args.ent:toggleAttribute'Morphed'
 		end,
 	},
 	{

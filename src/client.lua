@@ -424,6 +424,9 @@ Client.BattleWindow.refresh = |:|do
 		}
 	end
 
+	--if currentEnt:hasAttribute'Magitek' then
+	-- turns out hasAttribute goes really slow...
+	-- TODO just key for name?  but then can't stack attributes...
 	if currentEnt.magitek then
 		addSkill(skills.Magitek)
 		addSkill(skills.Item)

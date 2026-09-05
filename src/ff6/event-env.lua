@@ -826,6 +826,63 @@ objSetFullHPMP=|objIndex|do
 	objIncMP(objIndex, math.huge)
 end
 
+-- vanilla game effect flags
+local effectFlagNames = table{
+	-- ff6.util.Effect1
+	'Dark',
+	'Zombie',
+	'Poison',
+	'Magitek',	-- there's no Magitek attribute, instead I hardcode it to the ent.magitek flag (used by both entity and battleent)
+	'Clear',
+	'Imp',
+	'Petrify',
+	'Mortal',
+	-- ff6.util.Effect4
+	'Rage',
+	'Frozen',
+	'Reraise',
+	'Morphed',
+	'Casting',
+	'RemovedFromBattle',
+	'Interceptor',
+	'Float',
+}
+local effectFlagForName = effectFlagNames
+	:mapi(|name,i| ((1<<(i-1)), name))
+	:setmetatable(nil)
+
+-- get the uint16 of the status based on the attributes[] of the entity
+-- used by save.lua
+getEntEffectFlagsInt = |ent|do
+	local statusFlags = 0
+	for _,name in ipairs(effectFlagNames) do
+		if name == 'Magitek' then
+			if ent.magitek then
+				statusFlags |= effectFlagForName.Magitek
+			end
+		else
+			-- ?: because ent could be Entity which doesn't have Attribute system at the moment...
+			if ent?:hasAttribute(name) then
+				statusFlags |= effectFlagForName[name]
+			end
+		end
+	end
+	return statusFlags
+end
+setEntEffectFlagsInt = |ent,statusFlags|do
+	for _,name in ipairs(effectFlagNames) do
+		if name == 'Magitek' then
+			if 0 ~= statusFlags & effectFlagForName.Magitek then
+				ent.magitek = true
+			end
+		else
+			if 0 ~= statusFlags & effectFlagForName[name] then
+				-- TODO just attributes?
+				ent:setAttribute(name)
+			end
+		end
+	end
+end
 
 -- character commands ... but are all character commands really object commands, that htey can be chars 0-15 and also objs 49-52 ?
 -- TODO map flags to attributes and add/remove those.
@@ -833,8 +890,17 @@ objStatusOr = |objIndex, statusFlags|do
 	--getObj(objIndex).statusFlags |= statusFlags
 	local obj = getObj(objIndex)
 	if not obj then return end
-	if 0 ~= statusFlags & 8 then
-		obj.magitek = true
+	for _,name in ipairs(effectFlagNames) do
+		if name == 'Magitek' then
+			if 0 ~= statusFlags & effectFlagForName.Magitek then
+				obj.magitek = true
+			end
+		else
+			if 0 ~= statusFlags & effectFlagForName[name] then
+				-- TODO just attributes?
+				obj:setAttribute(name)
+			end
+		end
 	end
 	-- wait is magitek status-8 or is it vehicle-2 ?
 	-- or is it both?
@@ -848,8 +914,16 @@ objStatusAnd = |objIndex, statusFlags|do
 	if statusFlags == 0 then
 		-- remove 0 means something special, probably remove-all?
 	else
-		if 0 == statusFlags & 8 then
-			obj.magitek = false
+		for _,name in ipairs(effectFlagNames) do
+			if name == 'Magitek' then
+				if 0 == statusFlags & effectFlagForName.Magitek then
+					obj.magitek = false
+				end
+			else
+				if 0 == statusFlags & effectFlagForName[name] then
+					obj:removeAttribute(name)
+				end
+			end
 		end
 	end
 end
@@ -857,8 +931,17 @@ end
 objStatusXor = |objIndex, statusFlags|do
 	--getObj(objIndex).statusFlags ~~= statusFlags
 	local obj = getObj(objIndex)
-	if 0 ~= statusFlags & 8 then
-		obj.magitek = not obj.magitek
+	if not obj then return end
+	for _,name in ipairs(effectFlagNames) do
+		if name == 'Magitek' then
+			if 0 ~= statusFlags & effectFlagForName.Magitek then
+				obj.magitek = not obj.magitek
+			end
+		else
+			if 0 ~= statusFlags & effectFlagForName[name] then
+				obj:toggleAttribute(name)
+			end
+		end
 	end
 end
 

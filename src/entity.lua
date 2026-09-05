@@ -73,6 +73,12 @@ Entity.init = |:,args| do
 	self.angleYaw = args.angleYaw
 	self.anglePitch = args.anglePitch
 
+	-- hmm
+	-- some "status" needs to be implemented as flags at Entity level
+	-- the rest can be the 'attributes' system for in-battle
+	-- ... or I can just move 'attributes' to Entity ...
+	-- note that in SNES, there's the 'magitek' status-flag (like my attribute system)
+	-- and there's the 'magitek' vehicle flag ... (like this flag here?)
 	self.magitek = args.magitek
 
 	self.name = args.name ?? self.name

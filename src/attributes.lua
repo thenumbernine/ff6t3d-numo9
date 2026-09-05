@@ -491,7 +491,7 @@ local attributeClasses = table{
 		end,
 	},
 	{
-		name='Freeze',
+		name='Frozen',
 		-- TODO shift palette
 		init = |:, ent| do
 			self.counter = 34
@@ -544,13 +544,16 @@ local attributeClasses = table{
 	{
 		name='RemovedFromBattle',
 	},
+	{
+		name='Interceptor',
+	},
 
 	-- skill-specific attributes:
 
 		-- active
 
 	{
-		name = 'Morph',
+		name = 'Morphed',
 		drawSprite = |:, fv| do
 			fv.animName = 'morphedTerra'	-- TODO use a shader instead
 		end,
