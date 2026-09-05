@@ -56,6 +56,7 @@ Entity.init = |:,args| do
 
 	-- allow args to override self, which could have been set from job
 	self.anim = args.anim ?? self.anim
+	self.solid = args.solid
 	self.hidden = args.hidden
 	self.npcFlag = args.npcFlag	-- used by autogen game
 	self.animSpeed = args.animSpeed ?? self.animSpeed

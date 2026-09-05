@@ -573,7 +573,7 @@ collisionEntTouch = |:,other|do
 		no more eventThreads while the monsters walk.
 		only objScriptThreads , which are separate ...
 	--]]
-	if eventEnv.eventIsRunning() then return end
+	if eventIsRunning() then return end
 
 	-- run the object interaction script on-touch
 	self?:onAct(other, client)

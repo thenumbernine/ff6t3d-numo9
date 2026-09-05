@@ -138,37 +138,18 @@ scene.startClient = |:, client, loaded|do
 
 		eventEnv.runEvent'GameStart'
 	else	-- if loaded
-print('loaded, gameState.currentPartyIndex', gameState.currentPartyIndex)
+--print('loaded, gameState.currentPartyIndex', gameState.currentPartyIndex)
 		for i=#client.armies,6,-1 do
 			assert.len(client.armies[i], 0)
 			client.armies[i] = nil
 		end
 		assert.len(client.armies, 5)
-		for i,army in ipairs(client.armies) do
-			army.hidden = i ~= gameState.currentPartyIndex
-			if army.hidden then
-				for _,ent in ipairs(army.ents) do
-					ent.hidden = true
-				end
-			end
-		end
 
 		-- should we run the loaded map thread?
 		-- yes but only if we entered the map using a 'run start script' flag, right?
 
 		gameState.view = client.armies[5].ents[1]
 		gameState.view.hidden = true
-
-		-- [[ this should already be set up...
-		for partyIndex=1,4 do
-			for entIndex=1,#gameState.partyCharIndexes[partyIndex] do
-				local charIndex = gameState.partyCharIndexes[partyIndex][entIndex]
-				if charIndex < 16 then
-					gameState.characters[1+charIndex] = client.armies[partyIndex].ents[entIndex]
-				end
-			end
-		end
-		--]]
 
 		eventEnv.fadeAmount = 0
 		client.canTurnCamera = true

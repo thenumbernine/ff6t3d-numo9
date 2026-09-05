@@ -8,6 +8,7 @@ local BattleEnt = require 'battleent'
 local items = require 'items'
 local jobs = require 'jobs'
 local skills = require 'skills'
+local anims = require 'anims'
 
 -- gameState variables, maybe put them in gameState?
 local battleFlagSize = 37
@@ -119,18 +120,23 @@ xpcall(||do
     {name="equipRelic2", ofs=66, size=2},
     {name="equipEsper", ofs=68, size=2},
     {name="effects", ofs=70, size=2},
-    {name="job", ofs=72, size=2},
-    {name="skillCommand", ofs=74, size=2},
-    {name="skillPassive1", ofs=76, size=2},
-    {name="skillPassive2", ofs=78, size=2},
-    {name="skillPassive3", ofs=80, size=2},
-    {name="stage", ofs=82, size=2},
+    {name="solidHiddenFlags", ofs=72, size=1},
+    {name="spriteIndex", ofs=73, size=1},
+    {name="palette", ofs=74, size=1},
+    {name="paletteOffset", ofs=75, size=1},
+    {name="walkSpeed", ofs=76, size=1},
+    {name="job", ofs=77, size=2},
+    {name="skillCommand", ofs=79, size=2},
+    {name="skillPassive1", ofs=81, size=2},
+    {name="skillPassive2", ofs=83, size=2},
+    {name="skillPassive3", ofs=85, size=2},
+    {name="stage", ofs=87, size=2},
   },
-  size=84,
+  size=89,
 },
 {
   name="armies",
-  ofs=2690,
+  ofs=2850,
   count=32,
   fields={
     {
@@ -146,11 +152,11 @@ xpcall(||do
   },
   size=17,
 },
-{name="leadArmy", ofs=3234, size=1},
-{name="gold", ofs=3235, size=4},
+{name="leadArmy", ofs=3394, size=1},
+{name="gold", ofs=3395, size=4},
 {
   name="backpack",
-  ofs=3239,
+  ofs=3399,
   count=256,
   fields={
     {name="item", ofs=0, size=2},
@@ -160,7 +166,7 @@ xpcall(||do
 },
 {
   name="gameState",
-  ofs=4263,
+  ofs=4423,
   count=1,
   fields={
     {name="battleFlagByte0", ofs=0, size=1},
@@ -521,7 +527,7 @@ xpcall(||do
   },
   size=356,
 },
-{name="done", ofs=4619, size=0},
+{name="done", ofs=4779, size=0},
 -- END AUTOGEN --
 
 		}
@@ -598,10 +604,15 @@ trace(tstamp(), 'readfields() end')
 		local eventEnv = require 'ff6.event-env'
 		local entForIndex = {}
 		for i,srcent in ipairs(o.ents) do
-trace('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
+--trace('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
 			-- whats an indicator of the ent field existence?
 			if srcent.hpMax and srcent.hpMax > 0 then
 				srcent.gender = BattleEnt.genders[1+srcent.gender]
+
+				srcent.solid = 0 ~= 1 & srcent.solidHiddenFlags
+				srcent.hidden = 0 ~= 2 & srcent.solidHiddenFlags
+				srcent.solidHiddenFlags = nil
+
 				srcent.job = jobs[1+srcent.job]
 				for _,field in ipairs(BattleEnt.equipFields) do
 					srcent[field] = items[1+srcent[field]]
@@ -610,13 +621,24 @@ trace('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
 					srcent[field] = skills[1+srcent[field]]
 				end
 
+				local spriteIndex = srcent.spriteIndex
+				srcent.spriteIndex = nil
+
 				srcent.stage = srcent.stage > 0 and loadStage(srcent.stage, self) or nil
 
 				srcent.standPos = vec3(srcent.posx, srcent.posy, srcent.posz)
 				srcent.onAct = BattleEnt.recruitableOnAct
-				entForIndex[i-1] = BattleEnt(srcent)
 
-				eventEnv.setEntEffectFlagsInt(entForIndex[i-1], srcent.effects)
+				local dstent = BattleEnt(srcent)
+				entForIndex[i-1] = dstent
+
+				-- set after BattleEnt is constructed:
+				eventEnv.setEntEffectFlagsInt(dstent, srcent.effects)
+				dstent.anim = anims[1+spriteIndex] or dstent.anim
+
+				dstent.palette = srcent.palette
+				dstent.paletteOffset = srcent.paletteOffset
+				dstent.walkSpeed = srcent.walkSpeed
 			end
 		end
 
@@ -630,17 +652,20 @@ trace('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
 			for j,srcent in ipairs(srcarmy.ents) do
 				if srcent.ent then
 					local e = entForIndex[srcent.ent]
+--print('setting army '..i..' ent '..j..' to entForIndex '..srcent.ent, e)
 					entsForThisArmy[j-1] = e
 				end
 			end
 			do--if next(entsForThisArmy) then
 				local leader
 				if not srcarmy.leader then
-					trace("!!! DANGER !!! leader didn't appear in the army")
+					if next(entsForThisArmy) then
+						trace("!!! DANGER !!! team "..i.." leader didn't appear in the army")
+					end
 				else
 					leader = entsForThisArmy[srcarmy.leader]
 					if not leader then
-						trace("!!! DANGER !!! invalid leader")
+						trace("!!! DANGER !!! team "..i.." invalid leader")
 					end
 				end
 				if not leader then
@@ -705,10 +730,21 @@ trace('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
 
 		gameState.currentPartyIndex = o.gameState[1].currentPartyIndex
 
-		for partyIndex=1,4 do
-			local maxEntIndex = partyIndex == 4 and 16 or 4
-			for entIndex=1,maxEntIndex do
-				gameState.partyCharIndexes[partyIndex][entIndex] = o.gameState[1]['partyCharIndexes_'..partyIndex..'_'..entIndex]
+		for partyIndex=1,#self.armies do
+			local army = self.armies[partyIndex]
+			army.hidden = partyIndex ~= gameState.currentPartyIndex
+			if partyIndex <= 4 then
+				local maxEntIndex = partyIndex == 4 and 16 or 4
+				-- enumerate all valid partyCharIndexes <-> those should map to armies[].ents[]
+				local armyEntIndex = 0
+				for entIndex=1,maxEntIndex do
+					local charIndex = o.gameState[1]['partyCharIndexes_'..partyIndex..'_'..entIndex]
+					gameState.partyCharIndexes[partyIndex][entIndex] = charIndex
+					if charIndex < 16 then
+						gameState.characters[1+charIndex] = army.ents[armyEntIndex +:= 1]
+					end
+--print('loading partyChartIndexes['..partyIndex..']['..entIndex..'] = '..charIndex, gameState.characters[1+charIndex])
+				end
 			end
 		end
 
@@ -888,6 +924,20 @@ trace'!!! how did you get so many units in your team? !!!'
 			-- honestly my system is variable with attributes, but the save file is currently all fixed arrays... might have to change that...
 			local eventEnv = require 'ff6.event-env'
 			pushword(eventEnv.getEntEffectFlagsInt(ent), 'effects')
+			-- solid + hidden flags
+			pushbyte(
+				(ent.solid and 1 or 0)
+				| (ent.hidden and 2 or 0),
+				'solidHiddenFlags'
+			)
+			-- spriteIndex <-> anims[] (if applicable)
+			pushbyte(
+				(table.findi(anims, ent.anim) or 0) - 1,
+				'spriteIndex'
+			)
+			pushbyte(ent.palette, 'palette')
+			pushbyte(ent.paletteOffset, 'paletteOffset')
+			pushbyte(ent.walkSpeed, 'walkSpeed')
 			-- job
 			-- max jobs? 64k?
 			local jobIndex = (table.findi(jobs, ent.job) or 0) - 1
@@ -975,6 +1025,7 @@ trace'!!! how did you get so many units in your team? !!!'
 		for partyIndex=1,4 do
 			local maxEntIndex = partyIndex == 4 and 16 or 4
 			for entIndex=1,maxEntIndex do
+--print('saving partyChartIndexes['..partyIndex..']['..entIndex..'] = '..gameState.partyCharIndexes[partyIndex][entIndex])
 				pushbyte(gameState.partyCharIndexes[partyIndex][entIndex], 'partyCharIndexes_'..partyIndex..'_'..entIndex)
 			end
 		end
@@ -982,7 +1033,6 @@ trace'!!! how did you get so many units in your team? !!!'
 		local stage = self.stage
 		pushword(stage and stage!.index or 0, 'stage')
 
-		-- TODO character as well? [16+32] .solid and .hidden's <-> 8 bytes
 		-- TODO eventually, parent-map too
 		-- TODO viewPos
 		reportstructend'gameState'
