@@ -1604,16 +1604,20 @@ Client.update = |:|do
 	then
 		local cycleArmy = |pm|do
 			local armyIndex = self.armies:findi(self.army)
-			if armyIndex then
-				for try=1,#self.armies do
-					local army = self.armies[armyIndex % #self.armies + 1]
-					-- armies with .hidden will be skipped
-					if not army.hidden then
-						self.army = army
-						return true
-					end
+			if not armyIndex then
+				trace('!!! WARNING !!! cycleArmy('..pm..') failed -- current army not found in army list')
+				return
+			end
+			for try=1,#self.armies do
+				armyIndex = (armyIndex-1 + pm) % #self.armies + 1
+				local army = self.armies[armyIndex]
+				-- armies with .hidden will be skipped
+				if not army.hidden then
+					self.army = army
+					return true
 				end
 			end
+			trace('!!! WARNING !!! cycleArmy('..pm..') exhausted all options')
 		end
 		if self:btnp'l2' then
 			cycleArmy(-1)

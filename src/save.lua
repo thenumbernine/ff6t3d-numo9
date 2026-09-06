@@ -716,6 +716,8 @@ trace(tstamp(), 'readfields() end')
 
 		-- [[ now for gameState...
 		local gameState = require 'ff6.gamestate'	-- hmm ... this and multiplayer?
+		-- also set later, immediately in scene.startClient, but I'm getting a runEvent() error that it's not set ... hmm ...
+		gameState.client = self
 
 		-- TODO array of non-struct support
 		for i=0,battleFlagSize-1 do
