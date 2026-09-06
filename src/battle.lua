@@ -1376,7 +1376,7 @@ Battle.castSpell = |:, caster, tile, spell|do
 					if not entIndex then return 'cancel' end
 
 					targetEnt = entsOnTile[entIndex]
-				else
+				end
 			else
 				targetEnt = entsOnTile[1]
 			end
