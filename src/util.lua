@@ -52,6 +52,9 @@ local sleep = |dt| do
 end
 
 local join = |...| do
+	-- hmm, busy wait isn't the best...
+	-- if you can control all resume operations then we could store this in a table associated with the thread
+	-- and, upon a resume that finishes, we can lookup who is supposed to join that thread and run them...
 	local threads = setmetatable({...}, table)
 	while #threads > 0 do
 		for i=#threads,1,-1 do

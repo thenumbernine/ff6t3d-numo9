@@ -757,15 +757,17 @@ trace(tstamp(), 'readfields() end')
 	Client.save = |:|do
 		if self.battle then
 			-- or how about dialog popup? or assertion, this shouldnt happen
-			trace("you can't save mid-battle")
+			trace("!!! tried to save mid-battle -- bailing out")
 			return
 		end
 		-- make sure there's no threads, as we aren't going to bother saving them
 		if #require'util'.threads.threads > 0 then
-			print("!!! WARNING !!! saving with #util.threads == "..#require'util'.threads.threads)
+			trace("!!! tried to save with #util.threads == "..#require'util'.threads.threads..' -- bailing out')
+			return
 		end
 		if #self.drawThreads.threads > 0 then
-			print("!!! WARNING !!! saving with #client.drawThreads == "..#client.drawThreads.threads)
+			trace("!!! tried to save with #client.drawThreads == "..#client.drawThreads.threads..' -- bailing out')
+			return
 		end
 
 

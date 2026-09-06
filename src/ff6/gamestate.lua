@@ -313,12 +313,36 @@ local formationBattle = gameState.formationBattle := |formationIndex|do
 		n.solid = false
 	end
 
+	local pushThreads = table()
+	local threads = require 'util'.threads
+	for i=#threads.threads,1,-1 do
+		local th = threads.threads[i]
+		if th ~= coroutine.running() then
+			pushThreads:insert(1, threads.threads:remove(i))
+		end
+	end
+print('new script battle -- pushing '..#pushThreads..' threads, leaving '..#threads.threads)
+	-- we should have 1 thread left (or 0 if the main thread is calling this...)
+
+	-- start a new battle
 	local Stage = require 'stage'
 	local battle, monsterArmy = Stage.battleAgainstFormation(gameState.client, formationIndex)
 
 	-- wait for battle to finish
 	local join = require 'util'.join
 	join(battle.updateThread)
+
+	-- for this 'join' to finish, the current-running thread will need to be resume'd on repeat while it checks for the battle.updateThread's status.
+	-- that means if we push/pop all threads then we still need to leave the runnnig thread in the thread pool
+	-- but what if it doesn't join?  then it'll finish ... then fine?
+	-- and if it does join, what if someone is blocking on it?  still should be fine as long as upon its resume all threads get restored?
+	-- and hopefully a client.drawThread doesn't start a battle...
+print('END script battle, restoring '..#pushThreads..' threads')
+	-- notice this will at least rearrange the running thread by moving it to the front, if that matters.
+	for _,th in ipairs(pushThreads) do
+		threads.threads:insert(th)
+	end
+
 
 	--[[ here or in battle.lua?
 	if we lost then
