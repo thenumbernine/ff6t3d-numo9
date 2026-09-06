@@ -1363,7 +1363,11 @@ Battle.castSpell = |:, caster, tile, spell|do
 		local targetEnt
 		if tileOrUnit == 'unit' then
 			if #entsOnTile > 1 then
-				local _, entIndex = caster.army.client:prompt(
+				local casterClient = caster.army.client
+				if not casterClient then
+					return entsOnTile:pickRandom()
+				end
+				local _, entIndex = casterClient:prompt(
 					-- TODO serialize choice better
 					entsOnTile:mapi(|ent| ent.name or tostring(ent)),
 					'Which Unit?')
