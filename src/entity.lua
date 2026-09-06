@@ -280,6 +280,9 @@ end
 walk the entity along the path.
 blocks.
 path = table of vec3 for the tiles to walk along
+
+TODO this is called by objMove, and objMove needs collision objects to call their own :touch when they run into client-ents / characters
+	but this is also used by battle for pathfinding I think.
 --]]
 Entity.walkAlongPath = |:, path| do
 

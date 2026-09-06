@@ -76,11 +76,11 @@ Calc.useItemOnUnit = |:,target, item, user|do
 		end
 
 		if item.attributes then
-print('item setting attrs ', table.unpack(item.attributes))
+print('Calc: item setting attrs ', table.unpack(item.attributes))
 			target:setAttributes(item.attributes)
 		end
 		if item.attributesRemoved then
-print('item removing attrs ', table.unpack(item.attributesRemoved))
+print('Calc: item removing attrs ', table.unpack(item.attributesRemoved))
 			target:removeAttributes(item.attributesRemoved)
 		end
 	end
@@ -152,7 +152,7 @@ Calc.physAttackWithWeapon = |:,defender, attacker, weapon, weaponField|do
 
 	-- i think capture cuts out on magic? maybe? but either way
 	if (weapon and weapon.specialAction == 'steal item') then
-print('todo - steal item')
+print('Calc: todo - steal item')
 	end
 
 	return hit
@@ -179,16 +179,16 @@ Calc.attackHits = |:,defender, attacker, weapon, spell|do
 		hitChance = attacker:stat'hitChance'
 	end
 
-print('testing for dead...')
+print('Calc: testing for dead...')
 	-- can't target dead, unless we say so
 	if defender.hp == 0 and not spell?.targetDead then return false, 'nomiss' end
 
-print('hits if level divides')
+print('Calc: hits if level divides')
 	if spell?.hitsIfLevelDivides then
 		return defender.level % hitChance == 0
 	end
 
-print('testing attributes')
+print('Calc: testing attributes')
 
 	hitChance = defender:getAttributeMethodModifier{method='modifyHitChanceReceived', value=hitChance, attacker=attacker, weapon=weapon, spell=spell}
 	if hitChance == true or hitChance == false then return hitChance end
@@ -196,14 +196,14 @@ print('testing attributes')
 	hitChance = attacker:getAttributeMethodModifier{method='modifyHitChanceDealt', value=hitChance, defender=defender, weapon=weapon, spell=spell}
 	if hitChance == true or hitChance == false then return hitChance end
 
-print('testing mortal protection-from-death')
+print('Calc: testing mortal protection-from-death')
 	if spell?.mortalAttack then
 		if defender:stat'protectionFromDeath' then		-- technically this is immune-to-the-'dead'-attribute, but the game uses it as protection from mortal attacks
 			return false
 		end
 	end
 
-print('testing always hit')
+print('Calc: testing always hit')
 	if weapon?.alwaysHit or spell?.alwaysHit then return true end
 
 	if not spell?.evadeByStamina then
@@ -211,7 +211,7 @@ print('testing always hit')
 --[[ TODO backstab means only calc evade (and defense) based on accessories (no others nor base evade)
 	... and sidestab means only equipment (no base evade)
 		if not attackIsMagic then
-print('testing backstab')
+print('Calc: testing backstab')
 			-- backstab
 			local smallestAngleDiff = (attacker.angle - defender.angle) % (math.pi * 2)
 			if smallestAngleDiff > math.pi then smallestAngleDiff = math.pi * 2 - smallestAngleDiff end
@@ -231,7 +231,7 @@ print('testing backstab')
 		hitChance = attacker:getAttributeMethodModifier{method='modifyNonStaminaHitChanceDealt', value=hitChance, defender=defender, weapon=weapon, spell=spell}
 		if hitChance == true or hitChance == false then return hitChance end
 
-print('testing atk max hitchance')
+print('Calc: testing atk max hitchance')
 		if hitChance >= 255 then return true end
 	end
 
@@ -243,15 +243,15 @@ print('testing atk max hitchance')
 	end
 
 	local frac = math.clamp((255 - evade * 2) + 1, 1, 255)
-print('testing atk hitChance '..hitChance..' * def evade '..evade..' frac '..frac)
+print('Calc: testing atk hitChance '..hitChance..' * def evade '..evade..' frac '..frac)
 	if hitChance * frac / 255 <= math.random(0,99) then return false end
 
 	if spell?.evadeByStamina then
-print('testing evade by stamina')
+print('Calc: testing evade by stamina')
 		if not self:testStaminaHit(defender) then return false end
 	end
 
-print('passed')
+print('Calc: passed')
 	return true
 end
 
@@ -281,7 +281,7 @@ weapon.name == 'Sniper' ??? flags?
 ... works like 'Hawk Eye' bonus above
 --]]
 Calc.dealDamage = |:,defender, attacker, weapon, spell, multiTargetHalfDamage, weaponField|do
-print('dealDamage weapon=',weapon and weapon.name,' spell=',spell and spell.name)
+print('Calc: dealDamage weapon=',weapon and weapon.name,' spell=',spell and spell.name)
 
 	local attackIsMagic = spell and not spell.physical
 
@@ -307,7 +307,7 @@ print('dealDamage weapon=',weapon and weapon.name,' spell=',spell and spell.name
 	end
 
 	local attackElements = (weapon and weapon.elementsDamage) or (spell and spell.elements)
-print('attack elements', table.unpack(attackElements or {}))
+print('Calc: attack elements', table.unpack(attackElements or {}))
 
 	local critical = false
 	if not spell then
@@ -340,7 +340,7 @@ print('attack elements', table.unpack(attackElements or {}))
 
 		-- percentage-of-max damage override
 
-print('start',dmg)
+print('Calc: start',dmg)
 		if (weapon and weapon.oneSixteenthOfMax) or (spell and spell.oneSixteenthOfMax) then
 			local power
 			if spell then power = spell?.power ?? 0 end
@@ -354,26 +354,26 @@ print('start',dmg)
 				affectsField = 'mp'
 			end
 
-print('fraction',power/16)
-print('maximum',defender:stat(affectsField..'Max'))
+print('Calc: fraction',power/16)
+print('Calc: maximum',defender:stat(affectsField..'Max'))
 			dmg = math.floor(defender:stat(affectsField..'Max') * power / 16)
-print('dmg',dmg)
+print('Calc: dmg',dmg)
 		else
 
 			-- magic power vs phys power
 
 			if attackIsMagic then
 				dmg = attacker:stat'magicPower'
-print('magic power',dmg)
+print('Calc: magic power',dmg)
 				if attackerIsMonster then
 					dmg = math.floor(dmg * 3 / 2)
-print('monster bonus',dmg)
+print('Calc: monster bonus',dmg)
 				end
 				local spellPower = spell?.power ?? 0
 				dmg = spellPower * 4 + math.floor(attacker.level * dmg * spellPower / 32)
-print('spell power',spellPower)
-print('attacker level',attacker.level)
-print('dmg',dmg)
+print('Calc: spell power',spellPower)
+print('Calc: attacker level',attacker.level)
+print('Calc: dmg',dmg)
 			else	-- physical
 				local physPower = attacker:stat'physPower'
 
@@ -411,7 +411,7 @@ print('dmg',dmg)
 				and not (spell and spell.noPenaltyForMultiple)
 				then
 					dmg = math.floor(dmg / 2)
-print('multiple targets',dmg)
+print('Calc: multiple targets',dmg)
 				end
 
 				--[[
@@ -420,7 +420,7 @@ print('multiple targets',dmg)
 				and not attacker:stat'sameDamageFromBackRow'
 				then
 					dmg = math.floor(dmg / 2)
-print('back row',dmg)
+print('Calc: back row',dmg)
 				end
 				--]]
 
@@ -428,11 +428,11 @@ print('back row',dmg)
 					local baseDamage = dmg
 					dmg = attacker:getAttributeMethodModifier{method='modifyDamageDealt', value=dmg, defender=defender, weapon=weapon, spell=spell, attackElements=attackElements}
 					if critical then dmg = dmg + baseDamage end
-print('morphed / critical hit / berzerk',dmg)
+print('Calc: morphed / critical hit / berzerk',dmg)
 				end
 
 				dmg = math.floor(dmg * math.random(224, 255) / 256) + 1
-print('randomize',dmg)
+print('Calc: randomize',dmg)
 
 				-- now for the defender ...
 
@@ -445,7 +445,7 @@ print('randomize',dmg)
 					end
 
 					dmg = math.floor(dmg * (255 - defense) / 256) + 1
-print('defense',dmg)
+print('Calc: defense',dmg)
 				end
 			end
 		end	-- where should percentage attacks cut out?
@@ -458,15 +458,15 @@ print('defense',dmg)
 			if not undefendable and not spellFromUseAsItem then
 
 				if not attackIsMagic and defenderIsDefending then dmg = math.floor(dmg / 2) end
-print('defending phys',dmg)
+print('Calc: defending phys',dmg)
 				if not attackIsMagic and defenderIsInBackRow then dmg = math.floor(dmg / 2) end
-print('back row',dmg)
+print('Calc: back row',dmg)
 				if defenderIsMorphed then dmg = math.floor(dmg / 2) end
-print('defender morphed',dmg)
+print('Calc: defender morphed',dmg)
 			end
 
 			if not healing and not (attackerIsMonster or defenderIsMonster) then dmg = math.floor(dmg / 2) end
-print('character hits character',dmg)
+print('Calc: character hits character',dmg)
 
 			if not attackIsMagic
 			and not undefendable
@@ -483,7 +483,7 @@ print('character hits character',dmg)
 				if smallestDirIndexDiff == 0 then mult = 1 end
 
 				dmg = dmg + math.floor(dmg / 2) * mult
-print('backstab',dmg)
+print('Calc: backstab',dmg)
 			end
 
 			-- petrify went here
@@ -495,7 +495,7 @@ print('backstab',dmg)
 				if anyInCommon(attackElements, defender:stat'elementsImmune') then dmg = 0 end
 				if anyInCommon(attackElements, defender:stat'elementsHalf') then dmg = math.floor(dmg / 2) end
 				if anyInCommon(attackElements, defender:stat'elementsWeak') then dmg = dmg * 2 end
-print('elemental',dmg)
+print('Calc: elemental',dmg)
 			end
 		end
 
@@ -513,24 +513,24 @@ print('elemental',dmg)
 	dmg = defender:getAttributeMethodModifier{method='modifyDamageReceived', value=dmg, attacker=attacker, weapon=weapon, spell=spell, attackElements=attackElements}
 	if not dmg then return end	-- if modifyDamageReceived explicitly returned 'false' then no more damage
 
-print('defender attributes:', table.unpack(table.mapi(defender.attributes, |v| v.name)))
-print('after defender attributes: ',dmg)
+print('Calc: defender attributes:', table.unpack(table.mapi(defender.attributes, |v| v.name)))
+print('Calc: after defender attributes: ',dmg)
 
 	-- setting and removing attributes
 
 	local damageAttributes = (spell and spell.attributes) or (weapon and weapon.attributes)
-print('setting attributes ', table.unpack(damageAttributes or {}))
+print('Calc: setting attributes ', table.unpack(damageAttributes or {}))
 	if damageAttributes then
 		defender:setAttributes(damageAttributes)
 	end
 
 	local attributesRemoved = (spell and spell.attributesRemoved) or (weapon and weapon.attributesRemoved)
-print('removing attributes ', table.unpack(attributesRemoved or {}))
+print('Calc: removing attributes ', table.unpack(attributesRemoved or {}))
 	if attributesRemoved then
 		defender:removeAttributes(attributesRemoved)
 	end
 
-print('defender attributes:', table.unpack(table.mapi(defender.attributes, |v| v.name)))
+print('Calc: defender attributes:', table.unpack(table.mapi(defender.attributes, |v| v.name)))
 
 	-- taking life and killing things
 
@@ -562,7 +562,7 @@ print('defender attributes:', table.unpack(table.mapi(defender.attributes, |v| v
 	-- and undead merely reverses ... damage... overall ... no.
 	-- we'd also need a special flag for life-based damages, like potions, regen, doom, (poison?)
 	if givesLife and defenderUndead then
-print('undead being healed')
+print('Calc: undead being healed')
 		dmg = defender:stat'hpMax'
 	end
 
@@ -580,7 +580,7 @@ print('undead being healed')
 
 	local didHit
 	if dmg > 0 then
-print('final:',dmg)
+print('Calc: final:',dmg)
 
 		-- upper bound by max hp/mp
 		if drains then
@@ -610,7 +610,7 @@ print('final:',dmg)
 	-- no breaking if it doesn't have an associated equip field (like for Throw)
 	if weapon and weapon.chanceToBreak and weaponField then
 		if math.random(0, attacker.hp % 10) == 0 then
-print('breaking attack weapon')
+print('Calc: breaking attack weapon')
 			attacker:setEquip(weaponField, nil)
 		end
 	end

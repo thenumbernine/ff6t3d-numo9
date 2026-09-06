@@ -45,6 +45,8 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	NarsheGuards2 = 297,
 	NarsheGuards3 = 298,
 	-- 301 affects Narshe
+
+	NarsheCaves_3Way_DoBattle = 303,
 	NarsheGuards4 = 304,
 	somethingAboutSavePoints_307 = 307,
 
@@ -160,7 +162,20 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	Narshe_ArvisHouse_ArvisBanon = 1538,
 	Narshe_ArvisHouseInside_LockedBackDoor = 1542,
 	Narshe_ArvisHouseOutside_LockedBackDoor = 1544,
+
+	--NarsheCaves_3Way_something = 1545, -- == false upon segment start
+	NarsheCaves_3Way_EvilNPCDead1 = 1546,
+	NarsheCaves_3Way_EvilNPCDead2 = 1547,
+	NarsheCaves_3Way_EvilNPCDead3 = 1548,
+	NarsheCaves_3Way_EvilNPCDead4 = 1549,
+	NarsheCaves_3Way_EvilNPCDead5 = 1550,
+	NarsheCaves_3Way_EvilNPCDead6 = 1551,
+	--NarsheCaves_3Way_something = 1552, -- = true upon segment start
+
 	Narshe_GuardsAtFrontEntrance = 1578,
+
+	NarsheCaves_3Way_FinalBossDead = 1585,
+
 	WoB_Narshe_LoneWolf = 1599,
 	Narshe_Cliffs_LoneWolfMog = 1600,
 	Narshe_Cliffs_BlockedBridge = 1601,
@@ -228,8 +243,11 @@ end
 in everything8215's ff6tool, battle-flags are called "local battle switch"
 and they seem to be 0-295 = 36 bytes
 0-31 are 'local' (reset each battle?)
+32-191 = 'global' 0-159
 32-71 are 'global' 0-39
+	64 == false <=> lost last battle ?
 72-87 are 'conditional' 40-55
+	(are also 'global' 40-55?)
 88 = 'magic only' (fanatics tower)
 89 = double morph duration
 90 = permanent morph (phunbaba)

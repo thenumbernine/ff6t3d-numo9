@@ -1175,7 +1175,9 @@ BattleEnt.update = |:| do
 			local getEnts = self.stage:entsAtPos(self.standPos:unpack())
 			if getEnts then
 				for _,ent in ipairs(getEnts) do
-					ent?:touch(self)
+					if not ent.hidden then
+						ent?:touch(self)
+					end
 				end
 			end
 		end

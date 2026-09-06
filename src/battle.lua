@@ -1365,17 +1365,18 @@ Battle.castSpell = |:, caster, tile, spell|do
 			if #entsOnTile > 1 then
 				local casterClient = caster.army.client
 				if not casterClient then
-					return entsOnTile:pickRandom()
-				end
-				local _, entIndex = casterClient:prompt(
-					-- TODO serialize choice better
-					entsOnTile:mapi(|ent| ent.name or tostring(ent)),
-					'Which Unit?')
+					targetEnt = entsOnTile:pickRandom()
+				else
+					local _, entIndex = casterClient:prompt(
+						-- TODO serialize choice better
+						entsOnTile:mapi(|ent| ent.name or tostring(ent)),
+						'Which Unit?')
 
-				-- TODO cancel = go back to tileOrUnit window
-				if not entIndex then return 'cancel' end
+					-- TODO cancel = go back to tileOrUnit window
+					if not entIndex then return 'cancel' end
 
-				targetEnt = entsOnTile[entIndex]
+					targetEnt = entsOnTile[entIndex]
+				else
 			else
 				targetEnt = entsOnTile[1]
 			end
