@@ -1217,7 +1217,7 @@ self.showTiles = tiles
 --]]
 
 	local closeEnts = self.stage:entsAtPositions(tiles)
-	closeEnts = closeEnts:filter(|ent|
+	closeEnts = closeEnts:filteri(|ent|
 		ent.canBattle
 			and not ent.dead
 			and ent.army.affiliation ~= self.army.affiliation
@@ -1231,7 +1231,8 @@ self.showTiles = tiles
 		local battlePositions
 		while true do
 			battlePositions = self.stage:floodFillTiles(ipos, battleBox)
-			local battleEnts = self.stage:entsAtPositions(battlePositions):filter(|ent|ent.canBattle and not ent.dead)
+			local battleEnts = self.stage:entsAtPositions(battlePositions)
+				:filteri(|ent|ent.canBattle and not ent.dead)
 			local stretchedBBox
 			armies = table()
 			for _,ent in ipairs(battleEnts) do

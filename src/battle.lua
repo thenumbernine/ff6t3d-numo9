@@ -704,7 +704,7 @@ Battle.chooseRandomAction = |:|do
 
 	-- start with all actions, limit by attributes blocking any
 
-	local availableSkills = table.filter(
+	local availableSkills = table.filteri(
 		self:entGetPotentialActions(ent),
 		|actionName| self:entCanUseSkill(ent, actionName)
 	)

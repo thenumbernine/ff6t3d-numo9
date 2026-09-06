@@ -75,12 +75,9 @@ for i=0,game.numFormations-1 do
 	f:write'monsters='
 	f:write(tolua(
 		range(6)
-		-- TODO this would be more concise if table.filter didn't try to detect and perform table.filteri ...
-		:mapi(|i| do
-			local info = formation:getMonsterInfo(i)
-			if not info.active then return end
-			return info.monster, i-1
-		end)
+		:mapi(|i| formation:getMonsterInfo(i))
+		:filter(|info| info.active)	-- filter so keys aren't changed
+		:map(|info,i| (info.monster, i-1))	-- dec key from 1-6 to 0-5
 	))
 	if i < 0x200 then
 		local mp = game.formationMPs[i]

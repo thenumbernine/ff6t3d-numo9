@@ -12,7 +12,7 @@ out:write"local vec3 = require 'vec.vec3'\n"
 out:write'local voxelPlanes = {\n'
 local planesForBlocks = table.wrapfor(path:dir())
 	:mapi(|p| p[1])
-	:filter(|f| f.path:match'^mesh3d%d*%.obj$')
+	:filteri(|f| f.path:match'^mesh3d%d*%.obj$')
 	:mapi(|f| {f=f, meshIndex = tonumber((f.path:match'^mesh3d(%d*)%.obj$')) or 0})
 	:sort(|a,b| a.meshIndex < b.meshIndex)
 	:mapi(|p| do
