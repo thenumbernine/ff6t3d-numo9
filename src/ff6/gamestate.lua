@@ -304,11 +304,17 @@ local formationBattle = gameState.formationBattle := |formationIndex|do
 			solid = ch.solid,
 			standPos = ch.standPos:clone(),
 		}
-		ch.hidden = false
+		ch.hidden = not gameState.client.army.ents:find(ch)
 		ch.solid = true
 	end
-	-- just clear it from npc since we're already saving state outside the entites
+	-- just clear it from npc since we're already saving state outside the entities
+	-- or don't?
+	local npcPush = {}
 	for i,n in ipairs(gameState.currentStage.npcs) do
+		npcPush[i] = {
+			hidden = n.hidden,
+			solid = n.solid,
+		}
 		n.hidden = true
 		n.solid = false
 	end
@@ -357,6 +363,11 @@ print('END script battle, restoring '..#pushThreads..' threads')
 		ch.hidden = pop.hidden
 		ch.solid = pop.solid
 		ch:setStandPos(pop.standPos:unpack())
+	end
+	for i,n in ipairs(gameState.currentStage.npcs) do
+		local pop = npcPush[i]
+		n.hidden = pop.hidden
+		n.solid = pop.solid
 	end
 end
 
