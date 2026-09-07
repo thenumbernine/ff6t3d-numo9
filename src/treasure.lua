@@ -61,9 +61,12 @@ Treasure.onAct=|:,who|do
 	end
 	who.army.player.gold += self.gold
 	if self.eventBattleOptionsIndex then
-		require 'ff6.event-env'.eventBattle{
-			eventBattleOptionsIndex = self.eventBattleOptionsIndex,
-		}
+		-- this needs to be called from another thread, in order to work with the battle push/pop thread stuff ... or else at end-of-battle the script freezes.
+		require 'ff6.stage-env'.npcAct(||do
+			require 'ff6.event-env'.eventBattle{
+				eventBattleOptionsIndex = self.eventBattleOptionsIndex,
+			}
+		end)
 	end
 	self:delete()
 end
