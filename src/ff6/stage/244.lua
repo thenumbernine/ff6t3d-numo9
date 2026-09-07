@@ -337,7 +337,6 @@ return {
 				mapIndex = 250,
 				pos = {9, 51},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 
@@ -350,7 +349,6 @@ return {
 				mapIndex = 250,
 				pos = {65, 52},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 
@@ -363,7 +361,6 @@ return {
 				mapIndex = 250,
 				pos = {112, 61},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 	end,

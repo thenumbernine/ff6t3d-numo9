@@ -387,7 +387,6 @@ return {
 				mapIndex = 250,
 				pos = {24, 52},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 
@@ -400,7 +399,6 @@ return {
 				mapIndex = 250,
 				pos = {15, 23},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -413,7 +411,6 @@ return {
 				mapIndex = 250,
 				pos = {81, 59},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 
@@ -426,7 +423,6 @@ return {
 				mapIndex = 250,
 				pos = {31, 23},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -439,7 +435,6 @@ return {
 				mapIndex = 250,
 				pos = {54, 34},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 
@@ -452,7 +447,6 @@ return {
 				mapIndex = 252,
 				pos = {35, 59},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 
@@ -465,7 +459,6 @@ return {
 				mapIndex = 250,
 				pos = {101, 16},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 
@@ -478,7 +471,6 @@ return {
 				mapIndex = 250,
 				pos = {37, 16},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -491,7 +483,6 @@ return {
 				mapIndex = 250,
 				pos = {14, 60},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 
@@ -504,7 +495,6 @@ return {
 				mapIndex = 250,
 				pos = {9, 11},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -517,7 +507,6 @@ return {
 				mapIndex = 250,
 				pos = {60, 61},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 
@@ -530,7 +519,6 @@ return {
 				mapIndex = 250,
 				pos = {37, 11},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -543,7 +531,6 @@ return {
 				mapIndex = 251,
 				pos = {79, 26},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 
@@ -556,7 +543,6 @@ return {
 				mapIndex = 251,
 				pos = {81, 26},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 
@@ -569,7 +555,6 @@ return {
 				mapIndex = 250,
 				pos = {120, 23},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 
@@ -582,7 +567,6 @@ return {
 				mapIndex = 250,
 				pos = {101, 12},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -595,7 +579,6 @@ return {
 				mapIndex = 250,
 				pos = {97, 49},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -608,7 +591,6 @@ return {
 				mapIndex = 250,
 				pos = {115, 21},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 
@@ -621,7 +603,6 @@ return {
 				mapIndex = 252,
 				pos = {35, 50},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -634,7 +615,6 @@ return {
 				mapIndex = 244,
 				pos = {13, 21},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -647,7 +627,6 @@ return {
 				mapIndex = 244,
 				pos = {23, 21},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -660,7 +639,6 @@ return {
 				mapIndex = 243,
 				pos = {15, 10},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -673,7 +651,6 @@ return {
 				mapIndex = 244,
 				pos = {18, 13},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -686,7 +663,6 @@ return {
 				mapIndex = 250,
 				pos = {23, 11},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 	end,

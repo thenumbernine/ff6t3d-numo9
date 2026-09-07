@@ -44,7 +44,6 @@ return {
 				mapIndex = 41,
 				pos = {42, 6},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 	end,

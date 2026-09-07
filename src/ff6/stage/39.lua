@@ -103,7 +103,6 @@ return {
 				mapIndex = 41,
 				pos = {38, 33},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 
@@ -116,7 +115,6 @@ return {
 				mapIndex = 19,
 				pos = {38, 2},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 	end,

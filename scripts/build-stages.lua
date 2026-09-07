@@ -350,7 +350,9 @@ these are all outside vs inside flags:
 		f:write('\t\t\t\tpos = {'..d.dest.x..', '..d.dest.y..'},\n')
 		f:write('\t\t\t\tdir = '..d.destFacingDir..',\n')
 		-- TODO implement these
-		f:write('\t\t\t\tzLevel = '..d.zLevel..',\n')
+		if d.zLevel ~= 0 then
+			f:write('\t\t\t\tzUpper = true,\n')
+		end
 		if d.setParentMap ~= 0 then
 			f:write('\t\t\t\tsetParentMap = true,\n')
 		end
@@ -384,7 +386,9 @@ these are all outside vs inside flags:
 		f:write('\t\t\t\tpos = {'..d.dest.x..', '..d.dest.y..'},\n')
 		f:write('\t\t\t\tdir = '..d.destFacingDir..',\n')
 		-- TODO implement these
-		f:write('\t\t\t\tzLevel = '..d.zLevel..',\n')
+		if d.zLevel ~= 0 then
+			f:write('\t\t\t\tzUpper = true,\n')
+		end
 		if d.setParentMap ~= 0 then
 			f:write('\t\t\t\tsetParentMap = true,\n')
 		end

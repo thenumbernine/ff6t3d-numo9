@@ -247,7 +247,6 @@ return {
 				mapIndex = 22,
 				pos = {20, 2},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 	end,

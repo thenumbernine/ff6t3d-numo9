@@ -131,7 +131,6 @@ return {
 				mapIndex = 39,
 				pos = {26, 52},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 	end,

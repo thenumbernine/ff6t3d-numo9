@@ -80,7 +80,6 @@ return {
 				mapIndex = 43,
 				pos = {112, 45},
 				dir = 3,
-				zLevel = 0,
 			},
 		}
 
@@ -93,7 +92,6 @@ return {
 				mapIndex = 41,
 				pos = {25, 58},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 
@@ -106,7 +104,6 @@ return {
 				mapIndex = 41,
 				pos = {57, 23},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -119,7 +116,6 @@ return {
 				mapIndex = 21,
 				pos = {36, 25},
 				dir = 3,
-				zLevel = 0,
 			},
 		}
 
@@ -132,7 +128,6 @@ return {
 				mapIndex = 21,
 				pos = {23, 10},
 				dir = 3,
-				zLevel = 0,
 			},
 		}
 
@@ -145,7 +140,6 @@ return {
 				mapIndex = 21,
 				pos = {32, 10},
 				dir = 1,
-				zLevel = 0,
 			},
 		}
 
@@ -158,7 +152,6 @@ return {
 				mapIndex = 20,
 				pos = {15, 57},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -171,7 +164,6 @@ return {
 				mapIndex = 20,
 				pos = {23, 44},
 				dir = 1,
-				zLevel = 0,
 			},
 		}
 
@@ -184,7 +176,6 @@ return {
 				mapIndex = 42,
 				pos = {86, 28},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 	end,

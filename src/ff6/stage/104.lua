@@ -105,7 +105,6 @@ return {
 				mapIndex = 20,
 				pos = {33, 56},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -118,7 +117,6 @@ return {
 				mapIndex = 105,
 				pos = {57, 35},
 				dir = 0,
-				zLevel = 0,
 				showDestName = true,
 			},
 		}
@@ -132,7 +130,6 @@ return {
 				mapIndex = 106,
 				pos = {57, 35},
 				dir = 0,
-				zLevel = 0,
 				showDestName = true,
 			},
 		}
@@ -146,7 +143,6 @@ return {
 				mapIndex = 107,
 				pos = {57, 35},
 				dir = 0,
-				zLevel = 0,
 				showDestName = true,
 			},
 		}

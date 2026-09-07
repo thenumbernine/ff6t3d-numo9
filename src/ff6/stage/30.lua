@@ -472,7 +472,6 @@ return {
 				mapIndex = 20,
 				pos = {49, 14},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -485,7 +484,6 @@ return {
 				mapIndex = 20,
 				pos = {53, 8},
 				dir = 0,
-				zLevel = 0,
 			},
 		}
 
@@ -498,7 +496,6 @@ return {
 				mapIndex = 20,
 				pos = {18, 24},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -511,7 +508,6 @@ return {
 				mapIndex = 20,
 				pos = {32, 18},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 
@@ -524,7 +520,6 @@ return {
 				mapIndex = 20,
 				pos = {52, 39},
 				dir = 2,
-				zLevel = 0,
 			},
 		}
 	end,
