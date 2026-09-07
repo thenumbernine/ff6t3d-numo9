@@ -1406,7 +1406,7 @@ map20_touch12=map20_touch14:=||do
 	charSetParty(3, 0)
 	deleteObj(3)
 	sortObjects()
-	mapFlagSet(mapFlagIndex.charAvailFlag_shadow, false)
+	mapFlagSet(mapFlagIndex.charAvail_shadow, false)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	RestoreParty()
 	setScreenLocked(false)

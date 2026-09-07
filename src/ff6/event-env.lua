@@ -293,7 +293,7 @@ local charEntGetIndex=|e|(
 
 setCharSwitchFlags=|cond|do
 	for i=0,15 do
-		mapFlagSet(mapFlagIndex.charSwitchFlags+i, 0)
+		mapFlagSet(mapFlagIndex.charSwitchFlags+i, false)
 	end
 	if cond == 0xde then
 	--0xde = all characters in the current active party.
