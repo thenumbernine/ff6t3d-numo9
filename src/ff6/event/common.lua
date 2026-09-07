@@ -379,6 +379,11 @@ PostBattle=||do
 	end
 end
 
+--_0b69ff
+NotEnoughGP=||do
+	dialog("……Not enough money.", {bottomOfScreen=true})
+end
+
 --_0c9aeb:
 SavePoint=||do
 	if mapFlagGet(mapFlagIndex.somethingAboutSavePoints_437) then return end
