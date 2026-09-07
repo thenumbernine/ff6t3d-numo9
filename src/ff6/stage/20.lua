@@ -508,8 +508,7 @@ return {
 				pos = {8, 45},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 1,
+				showDestName = true,
 			},
 		}
 
@@ -523,8 +522,6 @@ return {
 				pos = {79, 17},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 0,
 			},
 		}
 
@@ -538,8 +535,7 @@ return {
 				pos = {25, 13},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 1,
+				showDestName = true,
 			},
 		}
 
@@ -553,8 +549,7 @@ return {
 				pos = {64, 13},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 1,
+				showDestName = true,
 			},
 		}
 
@@ -568,8 +563,7 @@ return {
 				pos = {110, 25},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 1,
+				showDestName = true,
 			},
 		}
 
@@ -583,8 +577,6 @@ return {
 				pos = {80, 35},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 0,
 			},
 		}
 
@@ -598,8 +590,7 @@ return {
 				pos = {44, 13},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 1,
+				showDestName = true,
 			},
 		}
 
@@ -613,8 +604,7 @@ return {
 				pos = {6, 14},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 1,
+				showDestName = true,
 			},
 		}
 
@@ -628,8 +618,7 @@ return {
 				pos = {11, 11},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 1,
+				showDestName = true,
 			},
 		}
 
@@ -643,8 +632,6 @@ return {
 				pos = {55, 34},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 0,
 			},
 		}
 
@@ -658,8 +645,6 @@ return {
 				pos = {67, 28},
 				dir = 2,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 0,
 			},
 		}
 
@@ -673,8 +658,6 @@ return {
 				pos = {7, 33},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 0,
 			},
 		}
 
@@ -688,8 +671,6 @@ return {
 				pos = {20, 9},
 				dir = 3,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 0,
 			},
 		}
 
@@ -703,8 +684,6 @@ return {
 				pos = {87, 31},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 0,
 			},
 		}
 
@@ -718,8 +697,6 @@ return {
 				pos = {78, 58},
 				dir = 3,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 0,
 			},
 		}
 
@@ -733,8 +710,7 @@ return {
 				pos = {108, 52},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 1,
+				showDestName = true,
 			},
 		}
 

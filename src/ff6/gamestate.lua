@@ -431,8 +431,10 @@ end
 gameState.objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
 
 gameState.setMap = |args|do
-print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(args.useStartEvent)..' async='..tostring(args.async))
+	local mapIndex = math.floor(args!.mapIndex)
+print('setMap mapIndex='..tostring(mapIndex)..' useStartEvent='..tostring(args.useStartEvent)..' async='..tostring(args.async))
 	local client = gameState.client
+
 -- [[ if we're changing maps then kill all our obj scripts ... ? or not?
 -- hmm but will setMap be called mid-obj-thread?
 	local threads = require 'util'.threads
@@ -442,10 +444,32 @@ print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(a
 	gameState.objScriptThreads = table()
 --]]
 
+	local Stages = require 'stages'
+
+	if mapIndex == 511 then
+		if not gameState.parentStage then
+			print("!!! WARNING !!! got a request to set stage to parent, but there was no parent...")
+			return
+		end
+		-- this is the index in the master-list, not the ff6 list...
+		local mapIndex = tonumber(assert(gameState.parentStage.name:match'^generated maps #(%d+)$'))
+		if not mapIndex then
+			print("!!! WARNING !!! setting parent map, couldn't deduce ff6 name from stage.name", stage.name)
+			return
+		end
+		print('setMap to parent map', mapIndex)
+	end
+	if args.setParentMap then
+		-- maybe we don't want to hold onto the stage here?
+		-- maybe we just want the index
+		-- maybe we want the stage to unload... (and don't want to hold onto duplicate copies in memory...)
+		gameState.parentStage = gameState.currentStage
+	end
+
 	--{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
-	local loadStage = require 'stages'.loadStage
-	local stageIndexForName = require 'stages'.stageIndexForName
-	gameState.currentStage = loadStage(stageIndexForName!["generated maps #"..math.floor(args!.mapIndex)])
+	local loadStage = Stages.loadStage
+	local stageIndexForName = Stages.stageIndexForName
+	gameState.currentStage = loadStage(stageIndexForName!["generated maps #"..mapIndex])
 	gameState.currentStage.onClientExitBorder = ||do end -- instead, there should be touch-triggers everywhere ...
 
 	-- and move all previously createObj'd objs into it ...
@@ -497,6 +521,10 @@ print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(a
 		end
 	end
 
+	if args.showDestName then
+		-- TODO popup window, show the name, close it after a while, don't interfere with input...
+	end
+
 	--[[
 	ok so intro west narshe caves in map 50 ...
 	event script is running / thread is in eventThreads ...
@@ -508,7 +536,7 @@ print('setMap mapIndex='..tostring(args.mapIndex)..' useStartEvent='..tostring(a
 	--]]
 	if args.useStartEvent then
 		local events = require 'ff6.events'
-		events['map'..args.mapIndex..'_start']?()
+		events['map'..mapIndex..'_start']?()
 	end
 end
 

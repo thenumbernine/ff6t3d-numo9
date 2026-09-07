@@ -45,8 +45,6 @@ return {
 				pos = {42, 6},
 				dir = 2,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 0,
 			},
 		}
 	end,

@@ -96,8 +96,8 @@ return {
 				pos = {8, 12},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -111,8 +111,8 @@ return {
 				pos = {8, 12},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -126,8 +126,8 @@ return {
 				pos = {8, 12},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -141,8 +141,8 @@ return {
 				pos = {8, 12},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -156,8 +156,8 @@ return {
 				pos = {38, 61},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -171,8 +171,7 @@ return {
 				pos = {10, 54},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 0,
+				setParentMap = true,
 			},
 		}
 
@@ -186,8 +185,8 @@ return {
 				pos = {1, 28},
 				dir = 1,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -201,8 +200,8 @@ return {
 				pos = {1, 28},
 				dir = 1,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -216,8 +215,8 @@ return {
 				pos = {1, 28},
 				dir = 1,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -231,8 +230,8 @@ return {
 				pos = {1, 28},
 				dir = 1,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -246,8 +245,7 @@ return {
 				pos = {7, 14},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 0,
+				setParentMap = true,
 			},
 		}
 
@@ -261,8 +259,8 @@ return {
 				pos = {14, 35},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -276,8 +274,8 @@ return {
 				pos = {10, 55},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -291,8 +289,7 @@ return {
 				pos = {11, 55},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 0,
+				setParentMap = true,
 			},
 		}
 
@@ -306,8 +303,7 @@ return {
 				pos = {7, 13},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 0,
+				setParentMap = true,
 			},
 		}
 
@@ -321,8 +317,6 @@ return {
 				pos = {9, 13},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 0,
 			},
 		}
 
@@ -336,8 +330,8 @@ return {
 				pos = {1, 35},
 				dir = 1,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -351,8 +345,8 @@ return {
 				pos = {1, 35},
 				dir = 1,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -366,8 +360,8 @@ return {
 				pos = {33, 61},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -381,8 +375,8 @@ return {
 				pos = {33, 61},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -396,8 +390,8 @@ return {
 				pos = {1, 9},
 				dir = 1,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -411,8 +405,8 @@ return {
 				pos = {11, 8},
 				dir = 2,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -426,8 +420,8 @@ return {
 				pos = {11, 8},
 				dir = 2,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -441,8 +435,7 @@ return {
 				pos = {12, 25},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 0,
+				setParentMap = true,
 			},
 		}
 
@@ -456,8 +449,8 @@ return {
 				pos = {23, 29},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -471,8 +464,8 @@ return {
 				pos = {23, 29},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -486,8 +479,8 @@ return {
 				pos = {18, 40},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -501,8 +494,7 @@ return {
 				pos = {7, 13},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 0,
+				setParentMap = true,
 			},
 		}
 
@@ -516,8 +508,8 @@ return {
 				pos = {15, 61},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -531,8 +523,8 @@ return {
 				pos = {15, 61},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -546,8 +538,8 @@ return {
 				pos = {15, 61},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -561,8 +553,8 @@ return {
 				pos = {11, 29},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -576,8 +568,8 @@ return {
 				pos = {11, 29},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -591,8 +583,8 @@ return {
 				pos = {23, 29},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -606,8 +598,8 @@ return {
 				pos = {23, 29},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -621,8 +613,8 @@ return {
 				pos = {2, 17},
 				dir = 1,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -636,8 +628,8 @@ return {
 				pos = {2, 17},
 				dir = 1,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -651,8 +643,8 @@ return {
 				pos = {61, 44},
 				dir = 3,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -666,8 +658,8 @@ return {
 				pos = {61, 44},
 				dir = 3,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -681,8 +673,8 @@ return {
 				pos = {61, 44},
 				dir = 3,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -696,8 +688,8 @@ return {
 				pos = {60, 51},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -711,8 +703,8 @@ return {
 				pos = {30, 13},
 				dir = 3,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -726,8 +718,8 @@ return {
 				pos = {6, 17},
 				dir = 1,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -741,8 +733,8 @@ return {
 				pos = {25, 37},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 1,
+				setParentMap = true,
+				showDestName = true,
 			},
 		}
 
@@ -756,8 +748,7 @@ return {
 				pos = {55, 31},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 1,
-				showDestName = 0,
+				setParentMap = true,
 			},
 		}
 	end,

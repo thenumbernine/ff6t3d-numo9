@@ -117,8 +117,6 @@ return {
 				pos = {111, 12},
 				dir = 2,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 0,
 			},
 		}
 
@@ -132,8 +130,6 @@ return {
 				pos = {20, 37},
 				dir = 2,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 0,
 			},
 		}
 
@@ -147,8 +143,6 @@ return {
 				pos = {105, 55},
 				dir = 2,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 0,
 			},
 		}
 
@@ -162,8 +156,6 @@ return {
 				pos = {27, 8},
 				dir = 1,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 0,
 			},
 		}
 	end,
