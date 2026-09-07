@@ -18,7 +18,7 @@ local battleFlagBytes = gameState.battleFlagBytes := {}
 -- keys 0 thru 63 <-> flags 0 thru 511
 local treasureFlagBytes = gameState.treasureFlagBytes := {}
 
-local treasureFlagSet = gameState.treasureFlagGet := |flagIndex, value|do
+local treasureFlagSet = gameState.treasureFlagSet := |flagIndex, value|do
 	local k = flagIndex>>3
 	local mask = 1<<(flagIndex&7)
 	gameState.treasureFlagBytes[k] ??= 0
