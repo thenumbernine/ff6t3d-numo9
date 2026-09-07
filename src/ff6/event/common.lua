@@ -7,6 +7,120 @@ ReturnWorld=||do
 	endScript()
 end
 
+-- called by map71_npc1 & map101_npc1
+_0a8482=||do
+	dialog"Scum!\nYou're Returners!"
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=16, cb=|objIndex|do
+		sleep(6/15)
+		objSetVehicle(objIndex, 64, true)
+	end}
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objJump(objIndex)
+		objMoveDiag(objIndex, 3)
+		objSetVisible(objIndex, false)
+	end}
+	sortObjects()
+	objScript{objIndex=16, cb=|objIndex|do
+		sleep(6/15)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 6)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		sleep(1/15)
+		objSetDir(objIndex, 2)
+		sleep(2/15)
+		objMove(objIndex, 2, 7)
+	end}
+	setUserControl(true)
+end
+
+-- called by blackjack, map6, map55, etc...
+_0ac5c1=||do
+	mapFlagSet(292, false)
+	mapFlagSet(293, false)
+	mapFlagSet(294, false)
+	setCharSwitchFlags(0xde)
+
+	local _0ac680=||do
+		if not mapFlagGet(292) then
+			--_0ac6a9
+			mapFlagSet(292, true)
+		elseif not mapFlagGet(293) or mapFlagGet(294) then
+			--_0ac691
+			if mapFlagGet(293) or not mapFlagGet(294) then
+				--_0ac69e
+				if not mapFlagGet(293) and not mapFlagGet(294) then
+					mapFlagSet(294, true)
+				end
+			else
+				mapFlagSet(293, true)
+				mapFlagSet(294, false)
+			end
+		else
+			mapFlagSet(294, true)
+		end
+	end
+	if mapFlagGet(416) then _0ac680() end
+	if mapFlagGet(417) then _0ac680() end
+	if mapFlagGet(418) then _0ac680() end
+	if mapFlagGet(419) then _0ac680() end
+	if mapFlagGet(420) then _0ac680() end
+	if mapFlagGet(421) then _0ac680() end
+	if mapFlagGet(422) then _0ac680() end
+	if mapFlagGet(423) then _0ac680() end
+	if mapFlagGet(424) then _0ac680() end
+	if mapFlagGet(425) then _0ac680() end
+	if mapFlagGet(426) then _0ac680() end
+	if mapFlagGet(427) then _0ac680() end
+	if mapFlagGet(428) then _0ac680() end
+	if mapFlagGet(429) then _0ac680() end
+	mapFlagSet(419, false)
+	mapFlagSet(418, false)
+	mapFlagSet(417, false)
+	mapFlagSet(416, false)
+	if not mapFlagGet(293) or not mapFlagGet(294) then
+		--_0ac667
+		if not mapFlagGet(293) or mapFlagGet(294) then
+			--_0ac672
+			if mapFlagGet(293) or not mapFlagGet(294) then
+				--_0ac67d
+				mapFlagSet(416, true)
+			else
+				mapFlagSet(417, true)
+			end
+		else
+			mapFlagSet(418, true)
+		end
+	else
+		mapFlagSet(419, true)
+	end
+end
+
+-- also called by lots
+_0ac770=||do
+	charSwitch{
+		{0, ||do partySetChars(0, 255, 255, 255) end},
+		{1, ||do partySetChars(1, 255, 255, 255) end},
+		{4, ||do partySetChars(4, 255, 255, 255) end},
+		{6, ||do partySetChars(6, 255, 255, 255) end},
+		{5, ||do partySetChars(5, 255, 255, 255) end},
+		{2, ||do partySetChars(2, 255, 255, 255) end},
+		{3, ||do partySetChars(3, 255, 255, 255) end},
+		{7, ||do partySetChars(7, 255, 255, 255) end},
+		{8, ||do partySetChars(8, 255, 255, 255) end},
+		{9, ||do partySetChars(9, 255, 255, 255) end},
+		{10, ||do partySetChars(10, 255, 255, 255) end},
+		{11, ||do partySetChars(11, 255, 255, 255) end},
+		{12, ||do partySetChars(12, 255, 255, 255) end},
+		{13, ||do partySetChars(13, 255, 255, 255) end},
+	}
+end
+
 --[[
 sets the for-chracacter-flags 416-419
 based on the party-direction flags 432-435
@@ -84,6 +198,16 @@ SetPartyForCharFlag=||do
 	end
 end
 
+-- called by map58, map209, etc...
+_0ac7fe=||do
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 19, false)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+end
+
 --_0acb95:
 PartyHideAllExceptLeaderAndGiveUserControl=||do
 	objSetVisible(50, false)
@@ -94,6 +218,50 @@ PartyHideAllExceptLeaderAndGiveUserControl=||do
 	setUserControl(true)
 end
 
+-- "RestorePartyAndClearMagitek" ?
+_0acfbd=||do
+	objStatusAnd(49, 0x4008)
+	objStatusAnd(50, 0x4008)
+	objStatusAnd(51, 0x4008)
+	objStatusAnd(52, 0x4008)
+	objIncHP(49, math.huge)
+	objIncHP(50, math.huge)
+	objIncHP(51, math.huge)
+	objIncHP(52, math.huge)
+	objIncMP(49, math.huge)
+	objIncMP(50, math.huge)
+	objIncMP(51, math.huge)
+	objIncMP(52, math.huge)
+end
+
+-- "RevivePartyWith1HPAndClearMagitek" ?
+_0acfe6=||do
+	objStatusAnd(49, 0x4008)
+	objStatusAnd(50, 0x4008)
+	objStatusAnd(51, 0x4008)
+	objStatusAnd(52, 0x4008)
+	objIncHP(49, 1)
+	objIncHP(50, 1)
+	objIncHP(51, 1)
+	objIncHP(52, 1)
+	objIncMP(49, 1)
+	objIncMP(50, 1)
+	objIncMP(51, 1)
+	objIncMP(52, 1)
+end
+
+-- called by map23, map57, map115, map209, etc
+_0ad00f=||do
+	for i=1,31 do
+		changeBackgroundPalette{func=2, color=7, intensity=3}
+	end
+end
+-- called by map23, map57
+_0ad015=||do
+	for i=1,31 do
+		changeBackgroundPalette{func=3, color=7, intensity=3}
+	end
+end
 --_0b2e2b:
 PartySetSolid=||do
 	objSetSolid(49, true)

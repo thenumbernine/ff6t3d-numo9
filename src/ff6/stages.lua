@@ -1,11 +1,4 @@
 return |stageArgs|do
-	-- dummy stage for hiding objects
-	local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
-	local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
-	local Stage = require 'stage'
-
-	-- used in intro scene:
-
 	stageArgs:insert(require 'ff6.stage.0')		-- WoB map
 	stageArgs:insert(require 'ff6.stage.5')		-- game over / black generic stage
 	stageArgs:insert(require 'ff6.stage.14')	-- chocobo stable WoB outside
@@ -20,6 +13,14 @@ return |stageArgs|do
 	stageArgs:insert(require 'ff6.stage.42')	-- intro narshe tritoch mines
 	stageArgs:insert(require 'ff6.stage.50')	-- narshe west caves
 	stageArgs:insert(require 'ff6.stage.51')	-- narshe west caves - locke+moogle battle
+	stageArgs:insert(require 'ff6.stage.55')	-- figaro castle outside
+	stageArgs:insert(require 'ff6.stage.56')	-- figaro castle sand
+	stageArgs:insert(require 'ff6.stage.57')	-- figaro castle left tower
+	stageArgs:insert(require 'ff6.stage.58')	-- figaro castle throneroom
+	stageArgs:insert(require 'ff6.stage.59')	-- figaro castle interior
+	stageArgs:insert(require 'ff6.stage.60')	-- figaro castle library
+	stageArgs:insert(require 'ff6.stage.61')	-- figaro castle engine room
+	stageArgs:insert(require 'ff6.stage.71')	-- cave to south figaro
 	stageArgs:insert(require 'ff6.stage.104')	-- tutorial house entrance hall
 	stageArgs:insert(require 'ff6.stage.105')	-- tutorial house left room
 	stageArgs:insert(require 'ff6.stage.106')	-- tutorial house middle room
