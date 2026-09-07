@@ -314,14 +314,10 @@ pruning old data:
 
 --------------------------------------------------------------------- TODO LIST RESET ---------------------------------------------------------------------
 
-- NPCs should be hidden but aren't
-- tombstones for dead entities
-- "got exp" announcements at the end of battle
 - after-battle, party should be visible but it isn't ... until it hits another touch-trigger
 - regen the dialog text with proper escape codes in place
-- npcs with no sprite should be .hidden, instead of showing "?"
-- integrate with Save so I don't have to watch the intro over and over...
-- sometimes script shoudl be tracking player but isn't ?  is that right?  like intro to 19?
+- npcs with no sprite should be .hidden, instead of showing "?", but watch out for how touch now avoids .hidden monsters (because objSetVisible(false) in script means no more touch triggers...)
+- sometimes script should be tracking player but isn't ?  is that right?  like intro to 19 & 41?
 
 --------------------------------------------------------------------- TODO LIST RESET AGAIN ---------------------------------------------------------------------
 

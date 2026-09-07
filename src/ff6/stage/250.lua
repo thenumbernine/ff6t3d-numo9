@@ -8,7 +8,7 @@ return {
 	sheet = sheetBlobIndexForName!["generated maps #250"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0xf80 >> 8),
 	paletteOffset = 0xf80 & 0xff,
-	showTimer=true,
+	showTimer = true,
 	voxelmapCullSideFlags = 0,
 	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do

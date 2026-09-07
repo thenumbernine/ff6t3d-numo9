@@ -524,10 +524,13 @@ xpcall(||do
     {name="partyCharIndexes_4_15", ofs=352, size=1},
     {name="partyCharIndexes_4_16", ofs=353, size=1},
     {name="stage", ofs=354, size=2},
+    {name="parentMapIndex", ofs=356, size=2},
+    {name="parentMapPosX", ofs=358, size=1},
+    {name="parentMapPosY", ofs=359, size=1},
   },
-  size=356,
+  size=360,
 },
-{name="done", ofs=4779, size=0},
+{name="done", ofs=4783, size=0},
 -- END AUTOGEN --
 
 		}

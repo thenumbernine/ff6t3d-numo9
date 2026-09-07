@@ -204,9 +204,20 @@ setfenv(1, require 'ff6.stage-env')
 	-- TODO based on tiles
 	f:write('\tsheet = sheetBlobIndexForName!["generated maps #'..mapIndex..'"],\n')
 	-- TODO based on palette
-	local paletteIndex = bit.lshift(mapInfo.map.palette, 7)	-- map palettes are 16 x 8 x 48 ... each map palette index is 16x8=128 rgba entries
-	f:write('\tpalette = paletteBlobIndexForName!["generated maps #0"] + ('..('0x%x'):format(paletteIndex)..' >> 8),\n')
-	f:write('\tpaletteOffset = '..('0x%x'):format(paletteIndex)..' & 0xff,\n')
+	if mapIndex == 0 then
+		f:write('\tpalette = paletteBlobIndexForName!["generated world"],\n')
+		f:write('\tpaletteOffset = 0,\n')
+	elseif mapIndex == 1 then
+		f:write('\tpalette = paletteBlobIndexForName!["generated world"],\n')
+		f:write('\tpaletteOffset = 0x80,\n')
+	elseif mapIndex == 2 then
+		f:write('\tpalette = paletteBlobIndexForName!["generated serpent trench"],\n')
+		f:write('\tpaletteOffset = 0,\n')
+	else
+		local paletteIndex = bit.lshift(mapInfo.map.palette, 7)	-- map palettes are 16 x 8 x 48 ... each map palette index is 16x8=128 rgba entries
+		f:write('\tpalette = paletteBlobIndexForName!["generated maps #0"] + ('..('0x%x'):format(paletteIndex)..' >> 8),\n')
+		f:write('\tpaletteOffset = '..('0x%x'):format(paletteIndex)..' & 0xff,\n')
+	end
 	--[[
 exit border will turn into parent map
 	exitBorderDestStageIndex = "Narshe",
@@ -244,18 +255,20 @@ these are all outside vs inside flags:
 		'unknown_1_6',
 		'showTimer',
 	} do
-		if mapInfo.map[field] ~= 0 then
-			f:write('\t', field..'=true,\n')
+		if 0 ~= mapInfo.map[field] then
+			f:write('\t', field..' = true,\n')
 		end
 	end
 	if mapInfo.map.enableBattles ~= 0 then
 		-- lookup into map's 4 formation options
-		f:write('\t', 'randomBattleIndex='..game.mapRandomBattleOptions[mapIndex]..',\n')
+		f:write('\t', 'randomBattleIndex = '..game.mapRandomBattleOptions[mapIndex]..',\n')
+	elseif mapIndex == 0 or mapIndex == 1 then
+		f:write('\t', 'worldRandomBattles = true,\n')
 	end
 	-- game args:
-	f:write('\tvoxelmapCullSideFlags = 0,\n')
-	f:write('\tdrawBackground = Stage.drawBackground_black,\n')
-	f:write('\tonload = |stage|do\n')
+	f:write('\t', 'voxelmapCullSideFlags = 0,\n')
+	f:write('\t', 'drawBackground = Stage.drawBackground_black,\n')
+	f:write('\t', 'onload = |stage|do\n')
 	f:write('\t\tlocal npcs = {}\n')	-- keep track of npcs for the generated script's object commands
 	f:write('\t\tstage.npcs = npcs\n')
 
