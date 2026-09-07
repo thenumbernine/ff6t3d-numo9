@@ -633,9 +633,10 @@ end
 -- only removes it from the unit itself, so if the item give it (perpetually) then it wont go away
 BattleEnt.removeAttribute = |:, attributeClass| do
 	if type(attributeClass) == 'string' then
-		attributeClass = attributeClasses[attributeClass]
+		local attributeClassName = attributeClass
+		attributeClass = attributeClasses[attributeClassName]
 		if not attributeClass then
-			print("failed to find attribute class "..tostring(attributeClass))
+			print("failed to find attribute class "..attributeClassName)
 		end
 	end
 	if type(attributeClass) == 'table' and attributeClass.class then
