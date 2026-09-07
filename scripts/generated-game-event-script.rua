@@ -297,7 +297,7 @@ NewGame=||do
 	objStatusOr(15, 0x0008)
 	mapFlagSet(267, true)
 	mapFlagSet(483, true)
-	setParentMap{mapIndex=0, dir=84, pos={33, 0}}
+	setParentMap{mapIndex=0, dir=0, pos={84, 33}}
 	if mapFlagGet(767) then goto _0a5e23 end
 	return _0a5e8e(objIndex)
 end
@@ -6685,7 +6685,7 @@ map356_npc0=map357_npc0:=||do
 		showPortraitForCharacter(2)
 		mapFlagSet(454, true)
 		setMap{mapIndex=210, zUpper=true, dir=0, pos={0x12, 0x2b}, noFadeIn=true, async=true}
-		table: 0x7600e33dd7a0
+		table: 0x7624c8ecf200
 		tintColors{fixed=7, first=4, last=119}
 		for i=1,6 do
 			changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -7372,7 +7372,7 @@ map356_npc0=map357_npc0:=||do
 		showPortraitForCharacter(10)
 		mapFlagSet(454, true)
 		setMap{mapIndex=211, zUpper=true, dir=0, pos={0x0c, 0x07}, noFadeIn=true, async=true}
-		table: 0x7600e33dda48
+		table: 0x7624c8ed8af8
 		tintColors{fixed=7, first=4, last=119}
 		for i=1,6 do
 			changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -7572,7 +7572,7 @@ end
 showPortraitForCharacter(13)
 mapFlagSet(454, true)
 setMap{mapIndex=211, zUpper=true, dir=0, pos={0x0c, 0x07}, noFadeIn=true, async=true}
-table: 0x7600e33ddcb8
+table: 0x7624ceb19118
 tintColors{fixed=7, first=4, last=119}
 for i=1,6 do
 	changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -7901,7 +7901,7 @@ if not mapFlagGet(295) then goto _0a1d4e end
 showPortraitForCharacter(12)
 mapFlagSet(454, true)
 setMap{mapIndex=212, zUpper=true, dir=0, pos={0x59, 0x1e}, noFadeIn=true, async=true}
-table: 0x7600e33de260
+table: 0x7624ceb213e8
 tintColors{fixed=7, first=4, last=119}
 for i=1,2 do
 	changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -8221,7 +8221,7 @@ if not mapFlagGet(295) then goto _0a1f0b end
 showPortraitForCharacter(11)
 mapFlagSet(454, true)
 setMap{mapIndex=213, zUpper=true, dir=0, pos={0x1a, 0x14}, noFadeIn=true, async=true}
-table: 0x7600e33de6c0
+table: 0x7624ceb296b8
 tintColors{fixed=7, first=4, last=119}
 for i=1,2 do
 	changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -9044,7 +9044,7 @@ showPortraitForCharacter(8)
 mapFlagSet(454, true)
 setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true, async=true}
 deleteObj(21)
-table: 0x7600e33dec68
+table: 0x7624ceb31a88
 tintColors{fixed=7, first=4, last=119}
 for i=1,4 do
 	changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -9259,7 +9259,7 @@ showPortraitForCharacter(3)
 mapFlagSet(454, true)
 setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true, async=true}
 deleteObj(21)
-table: 0x7600e4642960
+table: 0x7624ceb32118
 tintColors{fixed=7, first=4, last=119}
 for i=1,4 do
 	changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -9414,7 +9414,7 @@ showPortraitForCharacter(7)
 mapFlagSet(454, true)
 setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true, async=true}
 deleteObj(21)
-table: 0x7600e33e1360
+table: 0x7624ceb326f0
 tintColors{fixed=7, first=4, last=119}
 for i=1,6 do
 	changeBackgroundPalette{func=2, color=7, intensity=3}
@@ -14521,7 +14521,7 @@ _0a48d6=||do
 		objSetDir(objIndex, 2)
 	end}
 	mapFlagSet(164, true)
-	setParentMap{mapIndex=1, dir=76, pos={240, 2}}
+	setParentMap{mapIndex=1, dir=2, pos={76, 240}}
 	vars[7] = 120
 	_0a534a()
 	objSetFullHPMP(6)
@@ -14706,7 +14706,7 @@ setScreenLocked(false)
 mapFlagSet(880, true)
 mapFlagSet(881, false)
 mapFlagSet(460, true)
-setParentMap{mapIndex=1, dir=73, pos={231, 3}}
+setParentMap{mapIndex=1, dir=3, pos={73, 231}}
 setMap{mapIndex=1, dir=0, pos={0x4b, 0xf0}}
 objSetSpeed(objIndex, 1)
 objMove(objIndex, 3, 0)
@@ -14902,7 +14902,7 @@ map399_npc0=||do
 	mapFlagSet(872, false)
 	mapFlagSet(880, false)
 	_0ac8e1()
-	setParentMap{mapIndex=1, dir=76, pos={240, 2}}
+	setParentMap{mapIndex=1, dir=2, pos={76, 240}}
 end
 map397_npc6=||do
 	dialog("You need to leave! The others are surely waiting for you![CLEAR]Find the stairs next to the stove. Down them lies your road to freedom.\n[TAB 11]Love, Granddad[END]", {hideBG=true})
@@ -16059,37 +16059,34 @@ ReturnWorld=||do
 	endScript()
 end
 map0_touch1=map0_touch2:=||do
-	if not mapFlagGet(267) then return ReturnWorld() end
+	if not mapFlagGet(267) then goto ReturnWorld end
 	setMap{mapIndex=55, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x1c, 0x2a}, useStartEvent=true}
 end
 map0_touch3=map0_touch4:=||do
-	if not mapFlagGet(268) then return ReturnWorld() end
+	if not mapFlagGet(268) then goto ReturnWorld end
 	setMap{mapIndex=55, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x1c, 0x2a}, useStartEvent=true}
 end
 map0_touch6=map0_touch7:=||do
-	if mapFlagGet(121) then
-		--_0a5edc
-		setMap{mapIndex=253, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x20, 0x3d}, useStartEvent=true}
-	else
-		setMap{mapIndex=242, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x20, 0x3d}, useStartEvent=true}
-	end
+	if mapFlagGet(121) then goto _0a5edc end
+	setMap{mapIndex=242, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x20, 0x3d}, useStartEvent=true}
 end
+::_0a5edc::
+setMap{mapIndex=253, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x20, 0x3d}, useStartEvent=true}
+end -- return
 map0_touch8=||do
-	if mapFlagGet(26) then
-		--_0a5ef0
-		setMap{mapIndex=69, setParentMap=true, zUpper=true, dir=0, pos={0x10, 0x2a}, useStartEvent=true}
-	else
-		setMap{mapIndex=72, setParentMap=true, zUpper=true, dir=0, pos={0x10, 0x2a}, useStartEvent=true}
-	end
+	if mapFlagGet(26) then goto _0a5ef0 end
+	setMap{mapIndex=72, setParentMap=true, zUpper=true, dir=0, pos={0x10, 0x2a}, useStartEvent=true}
 end
+::_0a5ef0::
+setMap{mapIndex=69, setParentMap=true, zUpper=true, dir=0, pos={0x10, 0x2a}, useStartEvent=true}
+end -- return
 map71_touch0=map71_touch1:=||do
-	if mapFlagGet(26) then
-		--_0a5f04
-		setMap{mapIndex=70, zUpper=true, dir=0, pos={0x2f, 0x27}, useStartEvent=true}
-	else
-		setMap{mapIndex=73, zUpper=true, dir=0, pos={0x2f, 0x27}, useStartEvent=true}
-	end
+	if mapFlagGet(26) then goto _0a5f04 end
+	setMap{mapIndex=73, zUpper=true, dir=0, pos={0x2f, 0x27}, useStartEvent=true}
 end
+::_0a5f04::
+setMap{mapIndex=70, zUpper=true, dir=0, pos={0x2f, 0x27}, useStartEvent=true}
+end -- return
 map1_touch0=map1_touch1:=||do
 	if not mapFlagGet(262) then goto ReturnWorld end
 	setMap{mapIndex=55, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x1c, 0x2a}, useStartEvent=true}
@@ -19750,7 +19747,7 @@ callForDialogResult(
 		objMove(objIndex, 1, 7)
 		objMove(objIndex, 1, 4)
 		setMap{mapIndex=187, zUpper=true, dir=3, pos={0x10, 0x10}}
-		setParentMap{mapIndex=1, dir=147, pos={76, 0}}
+		setParentMap{mapIndex=1, dir=0, pos={147, 76}}
 	end
 )
 end -- return
@@ -21488,7 +21485,7 @@ _0a8482=||do
 	setUserControl(true)
 end
 map9_npc0=||do
-	setParentMap{mapIndex=0, dir=85, pos={112, 1}}
+	setParentMap{mapIndex=0, dir=1, pos={85, 112}}
 	mapFlagSet(771, false)
 	mapFlagSet(889, false)
 	mapFlagSet(780, true)
@@ -22509,7 +22506,7 @@ objMoveDiag(objIndex, 3)
 mapFlagSet(460, false)
 setMap{mapIndex=187, zUpper=true, dir=2, pos={0x18, 0x0b}, noFadeIn=true, useStartEvent=true}
 sleep(10/4)
-setParentMap{mapIndex=0, dir=117, pos={61, 1}}
+setParentMap{mapIndex=0, dir=1, pos={117, 61}}
 objScript{objIndex=49, block=true, cb=|objIndex|do
 	objAction(objIndex, 40, false)
 	changeLayerPriority(0)
@@ -22622,7 +22619,7 @@ map187_npc0=||do
 			objMove(objIndex, 0, 3)
 			setMap{mapIndex=91, zUpper=true, dir=3, pos={0x0c, 0x0b}, useStartEvent=true}
 			mapFlagSet(460, false)
-			setParentMap{mapIndex=0, dir=84, pos={112, 0}}
+			setParentMap{mapIndex=0, dir=0, pos={84, 112}}
 		end
 	)
 end
@@ -22726,7 +22723,7 @@ callForDialogResult(
 		objMove(objIndex, 2, 7)
 		objMove(objIndex, 2, 7)
 		setMap{mapIndex=91, zUpper=true, dir=3, pos={0x0e, 0x0c}}
-		setParentMap{mapIndex=1, dir=113, pos={95, 0}}
+		setParentMap{mapIndex=1, dir=0, pos={113, 95}}
 		if mapFlagGet(172) then return end
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objAction(objIndex, 9, false)
@@ -33640,7 +33637,7 @@ map394_touch19=||do
 	objScript{objIndex=30, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)
 	end}
-	table: 0x7600e33e3040
+	table: 0x7624ceb32988
 	_0af419()
 	for i=1,3 do _0ad033() end
 	createObj(27)
@@ -35224,7 +35221,7 @@ map225_start=||do
 		_0ad09d()
 	end
 	if mapFlagGet(438) then return end
-	table: 0x7600e44b5ee0
+	table: 0x7624c8eccee0
 end
 map226_start=||do
 	changeMapPalette(14, 8)
@@ -39129,22 +39126,15 @@ map115_start=||do
 		end}
 	end
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(419)
-	or mapFlagGet(57)
-	then
-		--_0b0b7b
-		playSong(43)
-	else
-		playSong(7)
-	end
+	if mapFlagGet(419) then goto _0b0b7b end
+	if mapFlagGet(57) then goto _0b0b7b end
+	playSong(7)
 end
+::_0b0b7b::
+playSong(43)
+end -- return
 map115_npc2=||do
-	if mapFlagGet(361) then
-		--_0b0ba1
-		dialog"MERCHANT: Welcome!\nNeed anything?\n[PROMPT] What have you?\n[PROMPT] No thanks."
-		callForDialogResult(_0b0bac, _0b0bb4)
-		return
-	end
+	if mapFlagGet(361) then goto _0b0ba1 end
 	mapFlagSet(361, true)
 	setCharSwitchFlags(0xe2)
 	if not mapFlagGet(419) then
@@ -39155,6 +39145,10 @@ map115_npc2=||do
 	dialog"MERCHANT: We'll, no matter!\n[PROMPT] See the goods\n[PROMPT] Not interested"
 	callForDialogResult(_0b0bac, _0b0bb4)
 end
+::_0b0ba1::
+dialog"MERCHANT: Welcome!\nNeed anything?\n[PROMPT] What have you?\n[PROMPT] No thanks."
+callForDialogResult(_0b0bac, _0b0bb4)
+end -- return
 _0b0bac=||do
 	openShopMenu(39)
 	objSetSolid(18, false)
@@ -42789,7 +42783,7 @@ _0b22bb=||do
 	mapFlagSet(442, true)
 	mapFlagSet(582, false)
 	mapFlagSet(460, true)
-	setParentMap{mapIndex=0, dir=137, pos={203, 2}}
+	setParentMap{mapIndex=0, dir=2, pos={137, 203}}
 	setMap{mapIndex=0, dir=2, pos={0x8c, 0xcb}, vehicle=1, async=true}
 	airship:setPos(137, 202)
 	showVectorApproach()
@@ -43608,7 +43602,7 @@ sleep(2)
 mapFlagSet(460, false)
 fadeOutSong{speed=96}
 waitForSPC{port=3}
-setParentMap{mapIndex=0, dir=83, pos={239, 2}}
+setParentMap{mapIndex=0, dir=2, pos={83, 239}}
 setMap{mapIndex=6, dir=2, pos={0x10, 0x06}, noFadeIn=true, useStartEvent=true, async=true}
 playSong(0)
 sleep(24/4)
@@ -65230,27 +65224,28 @@ map332_npc13=||do
 	endScript()
 end
 map0_touch5=||do
-	if mapFlagGet(156) then
-		--_0bd308
-		setMap{mapIndex=340, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x17, 0x2e}, useStartEvent=true}
-	elseif mapFlagGet(153) then
-		--_0bd301
-		setMap{mapIndex=341, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x17, 0x2e}, useStartEvent=true}
-	else
-		setMap{mapIndex=343, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x17, 0x2e}, useStartEvent=true}
-	end
+	if mapFlagGet(156) then goto _0bd308 end
+	if mapFlagGet(153) then goto _0bd301 end
+	setMap{mapIndex=343, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x17, 0x2e}, useStartEvent=true}
 end
+::_0bd301::
+setMap{mapIndex=341, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x17, 0x2e}, useStartEvent=true}
+end -- return
+::_0bd308::
+setMap{mapIndex=340, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x17, 0x2e}, useStartEvent=true}
+return
 map345_touch0=||do
-	if mapFlagGet(164) then
-		--_0bd328
-		setMap{mapIndex=344, dir=2, pos={0x0e, 0x27}, useStartEvent=true}
-	elseif mapFlagGet(156) then
-		--_0bd32f
-		setMap{mapIndex=340, dir=2, pos={0x0e, 0x27}, useStartEvent=true}
-	elseif mapFlagGet(153) then
-		setMap{mapIndex=341, dir=2, pos={0x0e, 0x27}, useStartEvent=true}
-	end
+	if mapFlagGet(164) then goto _0bd328 end
+	if mapFlagGet(156) then goto _0bd32f end
+	if not mapFlagGet(153) then return end
+	setMap{mapIndex=341, dir=2, pos={0x0e, 0x27}, useStartEvent=true}
 end
+::_0bd328::
+setMap{mapIndex=344, dir=2, pos={0x0e, 0x27}, useStartEvent=true}
+end -- return
+::_0bd32f::
+setMap{mapIndex=340, dir=2, pos={0x0e, 0x27}, useStartEvent=true}
+return
 map345_touch1=||do
 	if mapFlagGet(164) then goto _0bd34f end
 	if mapFlagGet(156) then goto _0bd356 end
@@ -79183,48 +79178,42 @@ map15_npc1=||do
 				objMove(objIndex, 1, 1)
 				objMove(objIndex, 2, 3)
 			end}
-			if not mapFlagGet(164) then
-				goto _0c335f
-			end
+			if not mapFlagGet(164) then goto _0c335f end
 			setMap{mapIndex=16, dir=2, pos={0x08, 0x08}}
-			if not mapFlagGet(559) then
-				goto _0c3365
-			end
-			do return end
-
-			::_0c335f::
-			setMap{mapIndex=14, dir=2, pos={0x08, 0x08}, async=true}
-			::_0c3365::
-			objSetVehicle(49, 1, true)
-			fadeIn()
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objSetSpeed(objIndex, 1)
-				objMove(objIndex, 2, 3)
-				objMove(objIndex, 1, 1)
-				objSetSpeed(objIndex, 2)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 2)
-				objMove(objIndex, 3, 2)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 0)
-				objMove(objIndex, 1, 1)
-				objSetDir(objIndex, 2)
-			end}
-			sleep(1/2)
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objSetSpeed(objIndex, 3)
-				objMove(objIndex, 2, 6)
-			end}
-			fadeOut()
-			waitForFade()
-			objSetVehicle(49, 0, false)
-			setUserControl(true)
-			setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2, async=true}
-			--end -- return
+			if not mapFlagGet(559) then goto _0c3365 end
 		end,
 		||do end
 	)
 end
+::_0c335f::
+setMap{mapIndex=14, dir=2, pos={0x08, 0x08}, async=true}
+::_0c3365::
+objSetVehicle(49, 1, true)
+fadeIn()
+objScript{objIndex=49, block=true, cb=|objIndex|do
+	objSetSpeed(objIndex, 1)
+	objMove(objIndex, 2, 3)
+	objMove(objIndex, 1, 1)
+	objSetSpeed(objIndex, 2)
+	objMoveDiag(objIndex, 1)
+	objMoveDiag(objIndex, 2)
+	objMove(objIndex, 3, 2)
+	objMoveDiag(objIndex, 3)
+	objMoveDiag(objIndex, 0)
+	objMove(objIndex, 1, 1)
+	objSetDir(objIndex, 2)
+end}
+sleep(1/2)
+objScript{objIndex=49, block=true, cb=|objIndex|do
+	objSetSpeed(objIndex, 3)
+	objMove(objIndex, 2, 6)
+end}
+fadeOut()
+waitForFade()
+objSetVehicle(49, 0, false)
+setUserControl(true)
+setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2, async=true}
+end -- return
 map15_npc2=||do
 	playSound(217)
 	sleep(1/2)
@@ -79234,11 +79223,11 @@ map15_touch0=map15_touch1:=map15_touch2:=||do
 	setMap{mapIndex=16, dir=2, pos={0x08, 0x09}}
 end
 map104_npc0=||do
-	if not mapFlagGet(164) then
-		dialog"This is a classroom for the beginner. Here we answer your questions about the world.\nThink of us as your advisors…"
-	else
-		dialog"Welcome to this classroom.\nWe'll be here for you even if the world should crumble."
-	end
+	if mapFlagGet(164) then goto _0c33a6 end
+	dialog"This is a classroom for the beginner. Here we answer your questions about the world.\nThink of us as your advisors…"
+end
+::_0c33a6::
+dialog"Welcome to this classroom.\nWe'll be here for you even if the world should crumble."
 end -- return
 map104_npc1=||do
 	dialog"This is water from a recovery spring. It'll restore your HP and MP. Such springs are located throughout the world."
@@ -79858,13 +79847,12 @@ map30_touch6=||do
 end
 map24_start=map25_start:=map26_start:=map27_start:=map28_start:=map29_start:=map30_start:=||do
 	if mapFlagGet(460) then return end
-	if mapFlagGet(164) then
-		--::_0c3969::
-		playSong(79)
-		return
-	end
+	if mapFlagGet(164) then goto _0c3969 end
 	playSong(23)
 end
+::_0c3969::
+playSong(79)
+end -- return
 map44_npc0=||do
 	MoveToFaceUpAtNPC()
 	mapFlagSet(460, true)
@@ -97969,7 +97957,7 @@ mapFlagSet(267, true)
 mapFlagSet(797, false)
 mapFlagSet(72, true)
 mapFlagSet(460, false)
-setParentMap{mapIndex=0, dir=84, pos={33, 0}}
+setParentMap{mapIndex=0, dir=0, pos={84, 33}}
 setUserControl(true)
 end -- return
 _0cc1b3=||do

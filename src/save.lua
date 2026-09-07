@@ -769,10 +769,10 @@ end
 			o.gameState[1].parentMapIndex
 			and o.gameState[1].parentMapIndex > 0
 			and o.gameState[1].parentMapIndex
-			or nil
+			or 0	-- default from ff6/event/start.lua's setParentMap
 		gameState.parentMapPos:set(
-			o.gameState[1].parentStagePosX or 0,
-			o.gameState[1].parentStagePosY or 0
+			o.gameState[1].parentStagePosX or 84,
+			o.gameState[1].parentStagePosY or 33
 		)
 
 		self:refreshStage(self.stage)

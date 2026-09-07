@@ -49,7 +49,7 @@ GameStart=||do
 		mapFlagSet(mapFlagIndex.WoBFigaroCastleIsEast, true)
 		mapFlagSet(mapFlagIndex.rareItem_pendant, true)
 
-		setParentMap{mapIndex=0, dir=84, pos={33, 0}}
+		setParentMap{mapIndex=0, dir=0, pos={84, 33}}
 
 		if mapFlagGet(mapFlagIndex.atLeastOneSaveGame) then
 			loadGame()
