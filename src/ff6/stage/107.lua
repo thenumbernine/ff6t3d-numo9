@@ -127,7 +127,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(54, 35, 0),
-			gameStateKey = 'treasureFlag138',
+			treasureFlagIndex = 138,
 			eventBattleOptionsIndex = 0,
 		}
 
@@ -135,7 +135,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(61, 35, 0),
-			gameStateKey = 'treasureFlag141',
+			treasureFlagIndex = 141,
 			items = {items['Tincture']},
 		}
 

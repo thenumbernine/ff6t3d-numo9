@@ -300,14 +300,15 @@ these are all outside vs inside flags:
 		f:write('\t\tTreasure{\n')
 		f:write('\t\t\tstage = stage,\n')
 		f:write('\t\t\tstandPos = vec3('..x..', '..y..', 0),\n')
-		f:write("\t\t\tgameStateKey = 'treasureFlag"..t.flag.."',\n")
+		f:write("\t\t\ttreasureFlagIndex = "..t.flag..",\n")
 		if t.type == 0 then
 			f:write('\t\t\tonAct = |ent, clientEnt, client| client:dialog"Empty!",\n')
 		elseif t.type == 1 then
 			-- TODO onAct, 'runScript(|| battle{eventBattleOptionsIndex='..t.battleOrItemOrGP..'}'	-- and background too?
 			-- points to game.monsterEventBattles[t.battleOrItemOrGP]
 			-- or just hardcode it for now:
-			f:write("\t\t\teventBattleOptionsIndex='"..t.battleOrItemOrGP.."',\n")
+			f:write("\t\t\teventBattleOptionsIndex = "..t.battleOrItemOrGP..",\n")
+			-- then if you want, ff6.formation2s[i] holds all the extra info, like music, back, pincer, etc
 		elseif t.type == 2 then
 			--f:write("\t\t\titemIndex="..t.battleOrItemOrGP..',\n')
 			f:write("\t\t\titems = {items['"..game.itemNames[t.battleOrItemOrGP].."']},\n")

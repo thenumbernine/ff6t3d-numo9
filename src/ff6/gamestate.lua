@@ -18,6 +18,21 @@ local battleFlagBytes = gameState.battleFlagBytes := {}
 -- keys 0 thru 63 <-> flags 0 thru 511
 local treasureFlagBytes = gameState.treasureFlagBytes := {}
 
+local treasureFlagSet = gameState.treasureFlagGet := |flagIndex, value|do
+	local k = flagIndex>>3
+	local mask = 1<<(flagIndex&7)
+	gameState.treasureFlagBytes[k] ??= 0
+	if value then
+		gameState.treasureFlagBytes[k] |= mask
+	else
+		gameState.treasureFlagBytes[k] &= ~mask
+	end
+end
+
+local treasureFlagGet = gameState.treasureFlagGet := |flagIndex|do
+	return 0 ~= 1 & ((gameState.treasureFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
+end
+
 -- keys 0 thru 223 <-> flags 0 thru 1791
 -- first 0x60 are map flags, next 0x80 are npc flags
 -- this table is 0-based

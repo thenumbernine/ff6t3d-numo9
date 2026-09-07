@@ -79,7 +79,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(65, 35, 0),
-			gameStateKey = 'treasureFlag11',
+			treasureFlagIndex = 11,
 			items = {items['Fenix Down']},
 		}
 
@@ -87,7 +87,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(52, 30, 0),
-			gameStateKey = 'treasureFlag12',
+			treasureFlagIndex = 12,
 			items = {items['Sleeping Bag']},
 		}
 

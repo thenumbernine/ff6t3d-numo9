@@ -339,7 +339,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(55, 33, 0),
-			gameStateKey = 'treasureFlag2',
+			treasureFlagIndex = 2,
 			items = {items['Elixir']},
 		}
 
@@ -347,7 +347,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(77, 54, 0),
-			gameStateKey = 'treasureFlag3',
+			treasureFlagIndex = 3,
 			onAct = |ent, clientEnt, client| client:dialog"Empty!",
 		}
 
@@ -355,7 +355,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(78, 55, 0),
-			gameStateKey = 'treasureFlag4',
+			treasureFlagIndex = 4,
 			items = {items['💍Hyper Wrist']},
 		}
 
@@ -363,7 +363,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(79, 55, 0),
-			gameStateKey = 'treasureFlag5',
+			treasureFlagIndex = 5,
 			items = {items['💍Sneak Ring']},
 		}
 
@@ -371,7 +371,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(80, 55, 0),
-			gameStateKey = 'treasureFlag6',
+			treasureFlagIndex = 6,
 			items = {items['💍Wall Ring']},
 		}
 
@@ -379,7 +379,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(78, 53, 0),
-			gameStateKey = 'treasureFlag7',
+			treasureFlagIndex = 7,
 			items = {items['🔪ThiefKnife']},
 		}
 
@@ -387,7 +387,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(79, 53, 0),
-			gameStateKey = 'treasureFlag8',
+			treasureFlagIndex = 8,
 			items = {items['💍Earrings']},
 		}
 
@@ -395,7 +395,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(80, 51, 0),
-			gameStateKey = 'treasureFlag9',
+			treasureFlagIndex = 9,
 			onAct = |ent, clientEnt, client| client:dialog"Empty!",
 		}
 
@@ -403,7 +403,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(105, 49, 0),
-			gameStateKey = 'treasureFlag10',
+			treasureFlagIndex = 10,
 			items = {items['Elixir']},
 		}
 

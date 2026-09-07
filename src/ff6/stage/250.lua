@@ -278,7 +278,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(24, 15, 0),
-			gameStateKey = 'treasureFlag77',
+			treasureFlagIndex = 77,
 			items = {items['💍Back Guard']},
 		}
 
@@ -286,7 +286,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(25, 15, 0),
-			gameStateKey = 'treasureFlag78',
+			treasureFlagIndex = 78,
 			items = {items['X-Potion']},
 		}
 
@@ -294,7 +294,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(117, 51, 0),
-			gameStateKey = 'treasureFlag79',
+			treasureFlagIndex = 79,
 			items = {items['💍Gale Hairpin']},
 		}
 
@@ -302,7 +302,7 @@ return {
 		Treasure{
 			stage = stage,
 			standPos = vec3(100, 14, 0),
-			gameStateKey = 'treasureFlag80',
+			treasureFlagIndex = 80,
 			items = {items['Revivify']},
 		}
 

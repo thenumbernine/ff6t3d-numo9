@@ -21,8 +21,20 @@ Treasure.init=|:,args|do
 		self.gold += tonumber(args.gold)
 	end
 	self.items = table(args.items)
+
 	-- in ff6 script, determines the monsterEventBattles[] entry for choosing 50/50 possible battle-formations
 	self.eventBattleOptionsIndex = args.eventBattleOptionsIndex
+
+	-- ff6-script-specific
+	self.treasureFlagIndex = args.treasureFlagIndex
+
+	-- if we already got the treasure chest then delete it
+	if self.treasureFlagIndex then
+		local gameState = require 'ff6.gamestate'
+		if gameState.treasureFlagGet(self.treasureFlagIndex) then
+			self:delete()
+		end
+	end
 end
 
 
@@ -60,14 +72,25 @@ Treasure.onAct=|:,who|do
 		who.army.player:addItem(item)
 	end
 	who.army.player.gold += self.gold
+
+	-- does the treasure have a monster?
 	if self.eventBattleOptionsIndex then
 		-- this needs to be called from another thread, in order to work with the battle push/pop thread stuff ... or else at end-of-battle the script freezes.
-		require 'ff6.stage-env'.npcAct(||do
-			require 'ff6.event-env'.eventBattle{
+		local stageEnv = require 'ff6.stage-env'
+		stageEnv.npcAct(||do
+			local eventEnv = require 'ff6.event-env'
+			eventEnv.eventBattle{
 				eventBattleOptionsIndex = self.eventBattleOptionsIndex,
 			}
 		end)
 	end
+
+	-- record the treasure's flag ...
+	if self.treasureFlagIndex then
+		local gameState = require 'ff6.gamestate'
+		gameState.treasureFlagSet(self.treasureFlagIndex, true)
+	end
+
 	self:delete()
 end
 

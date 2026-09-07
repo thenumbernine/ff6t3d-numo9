@@ -524,18 +524,9 @@ for _,mapIndex in ipairs(mapIndexes) do
 		print('', 'stage = stage,')
 		print('', 'standPos = {'..t.pos.x..', '..t.pos.y..', 0},')	-- TODO offset based on map
 
--- wait are script 'switches' and treasure 'switches' the same?
-		print('', "gameStateKey = 'flag"..t.switch.."',")
+		print('', "treasureFlagIndex = "..t.flag..",")
 		if t.type == 1 then
-			-- points to ff6.formations[0]
-			--print("\tmonsterFormationIndex="..t.battleOrItemOrGP..",")
-			print('', 'battle = {')
-			local formation = ff6.formations + t.battleOrItemOrGP
-			for j=1,6 do
-				if formation:getMonsterActive(j) then
-					print('', '', "{monster = monsters['"..ff6.monsterNames[formation:getMonsterIndex(j)].."'},")
-				end
-			end
+			print('', "eventBattleOptionsIndex="..t.battleOrItemOrGP..",")
 			-- then if you want, ff6.formation2s[i] holds all the extra info, like music, back, pincer, etc
 			print('', '},')
 		elseif t.type == 2 then
