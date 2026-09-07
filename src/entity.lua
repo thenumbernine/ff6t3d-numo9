@@ -329,23 +329,35 @@ Entity.walkAlongPath = |:, path| do
 	self:setStandPos(table.last(path):unpack())
 end
 
-Entity.runAnim = |:, seq| do
+-- 'durationInFrames' is in animation-frames, measured at 6fps
+Entity.runAnim = |:, seq, durationInFrames| do
 	if not self.anim then return end 	-- sleep at least?
+	local anim = self.anim
 	local startTime = time()
 	local lastSeq = self.seq
 	local lastFrame = self.frameIndex
 	self.seq = seq
+	if not durationInFrames then
+		durationInFrames = #(anim.seqs[seq] or anim.seq0)
+	end
+	--[[ hmm will this run in realtime i.e. 60fps?
+	for frameIndex_x10=0,durationInFrames*10-1 do
+		local frameIndex = math.floor(frameIndex_x10 / 10)
+		self.frameIndex = frameIndex
+		coroutine.yield()
+	end
+	--]]
+	-- [[ otherwise...
 	while true do
 		local t = time()
 		local elapsed = t - startTime
-		local index = math.floor(elapsed * 6)
+		local frameIndex = math.floor(elapsed * 6)
 
-		local anim = self.anim
-		if index > #(anim.seqs[seq] or anim.seq0) then break end
-		self.frameIndex = index
+		if frameIndex > #(anim.seqs[seq] or anim.seq0) then break end
+		self.frameIndex = frameIndex
 		coroutine.yield()
 	end
-
+	--]]
 	self.seq = lastSeq
 	self.frameIndex = lastFrame
 end

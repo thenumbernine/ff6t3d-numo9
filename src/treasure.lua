@@ -21,6 +21,8 @@ Treasure.init=|:,args|do
 		self.gold += tonumber(args.gold)
 	end
 	self.items = table(args.items)
+	-- in ff6 script, determines the monsterEventBattles[] entry for choosing 50/50 possible battle-formations
+	self.eventBattleOptionsIndex = args.eventBattleOptionsIndex
 end
 
 
@@ -58,6 +60,11 @@ Treasure.onAct=|:,who|do
 		who.army.player:addItem(item)
 	end
 	who.army.player.gold += self.gold
+	if self.eventBattleOptionsIndex then
+		require 'ff6.event-env'.eventBattle{
+			eventBattleOptionsIndex = self.eventBattleOptionsIndex,
+		}
+	end
 	self:delete()
 end
 

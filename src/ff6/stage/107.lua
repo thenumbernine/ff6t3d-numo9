@@ -128,9 +128,7 @@ return {
 			stage = stage,
 			standPos = vec3(54, 35, 0),
 			gameStateKey = 'treasureFlag138',
-			battle = {
-				monsters['Lobo'],
-			},
+			eventBattleOptionsIndex = 0,
 		}
 
 		-- maps[107].treasures[1] = {pos={x=61, y=28}, flag=141, item="Tincture"}

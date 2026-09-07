@@ -862,23 +862,23 @@ end
 -- vanilla game effect flags
 local effectFlagNames = table{
 	-- ff6.util.Effect1
-	'Dark',
-	'Zombie',
-	'Poison',
-	'Magitek',	-- there's no Magitek attribute, instead I hardcode it to the ent.magitek flag (used by both entity and battleent)
-	'Clear',
-	'Imp',
-	'Petrify',
-	'Mortal',
+	'Dark',					-- 0x0001
+	'Zombie',				-- 0x0002
+	'Poison',				-- 0x0004
+	'Magitek',				-- 0x0008 ... there's no Magitek attribute, instead I hardcode it to the ent.magitek flag (used by both entity and battleent)
+	'Clear',				-- 0x0010
+	'Imp',					-- 0x0020
+	'Petrify',				-- 0x0040
+	'Mortal',				-- 0x0080 ... there's no Mortal attribute yet
 	-- ff6.util.Effect4
-	'Rage',
-	'Frozen',
-	'Reraise',
-	'Morphed',
-	'Casting',
-	'RemovedFromBattle',
-	'Interceptor',
-	'Float',
+	'Rage',					-- 0x0100 ... there's no Rage attribute yet
+	'Frozen',				-- 0x0200
+	'Reraise',				-- 0x0400
+	'Morphed',				-- 0x0800
+	'Casting',				-- 0x1000 ... there's no Casting attribute yet
+	'RemovedFromBattle',	-- 0x2000
+	'Interceptor',			-- 0x4000
+	'Float',				-- 0x8000
 }
 local effectFlagForName = effectFlagNames
 	:mapi(|name,i| ((1<<(i-1)), name))
@@ -891,7 +891,7 @@ getEntEffectFlagsInt = |ent|do
 	for _,name in ipairs(effectFlagNames) do
 		if name == 'Magitek' then
 			if ent.magitek then
-				statusFlags |= effectFlagForName.Magitek
+				statusFlags |= effectFlagForName[name]
 			end
 		else
 			-- ?: because ent could be Entity which doesn't have Attribute system at the moment...
@@ -904,12 +904,10 @@ getEntEffectFlagsInt = |ent|do
 end
 setEntEffectFlagsInt = |ent,statusFlags|do
 	for _,name in ipairs(effectFlagNames) do
-		if name == 'Magitek' then
-			if 0 ~= statusFlags & effectFlagForName.Magitek then
+		if 0 ~= statusFlags & effectFlagForName[name] then
+			if name == 'Magitek' then
 				ent.magitek = true
-			end
-		else
-			if 0 ~= statusFlags & effectFlagForName[name] then
+			else
 				-- TODO just attributes?
 				ent:setAttribute(name)
 			end
@@ -920,17 +918,15 @@ end
 -- character commands ... but are all character commands really object commands, that htey can be chars 0-15 and also objs 49-52 ?
 -- TODO map flags to attributes and add/remove those.
 objStatusOr = |objIndex, statusFlags|do
-print('objStatusOr', objIndex, statusFlags)
+print(('objStatusOr(%d, 0x%04x)'):format(objIndex, statusFlags))
 	--getObj(objIndex).statusFlags |= statusFlags
 	local obj = getObj(objIndex)
 	if not obj then return end
 	for _,name in ipairs(effectFlagNames) do
-		if name == 'Magitek' then
-			if 0 ~= statusFlags & effectFlagForName.Magitek then
+		if 0 ~= statusFlags & effectFlagForName[name] then
+			if name == 'Magitek' then
 				obj.magitek = true
-			end
-		else
-			if 0 ~= statusFlags & effectFlagForName[name] then
+			else
 				-- TODO just attributes?
 				obj:setAttribute(name)
 			end
@@ -942,17 +938,15 @@ print('objStatusOr', objIndex, statusFlags)
 end
 
 objStatusAnd = |objIndex, statusFlags|do
-print('objStatusAnd', objIndex, statusFlags)
+print(('objStatusAnd(%d, 0x%04x)'):format(objIndex, statusFlags))
 	--getObj(objIndex).statusFlags &= statusFlags
 	local obj = getObj(objIndex)
 	if not obj then return end
 	for _,name in ipairs(effectFlagNames) do
-		if name == 'Magitek' then
-			if 0 == statusFlags & effectFlagForName.Magitek then
+		if 0 == statusFlags & effectFlagForName[name] then
+			if name == 'Magitek' then
 				obj.magitek = false
-			end
-		else
-			if 0 == statusFlags & effectFlagForName[name] then
+			else
 				obj:removeAttribute(name)
 			end
 		end
@@ -960,17 +954,15 @@ print('objStatusAnd', objIndex, statusFlags)
 end
 
 objStatusXor = |objIndex, statusFlags|do
-print('objStatusXor', objIndex, statusFlags)
+print(('objStatusXor(%d, 0x%04x)'):format(objIndex, statusFlags))
 	--getObj(objIndex).statusFlags ~~= statusFlags
 	local obj = getObj(objIndex)
 	if not obj then return end
 	for _,name in ipairs(effectFlagNames) do
-		if name == 'Magitek' then
-			if 0 ~= statusFlags & effectFlagForName.Magitek then
+		if 0 ~= statusFlags & effectFlagForName[name] then
+			if name == 'Magitek' then
 				obj.magitek = not obj.magitek
-			end
-		else
-			if 0 ~= statusFlags & effectFlagForName[name] then
+			else
 				obj:toggleAttribute(name)
 			end
 		end

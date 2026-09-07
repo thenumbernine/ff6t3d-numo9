@@ -339,28 +339,5 @@ pruning old data:
 - soldier waved1 is missing
 
 
-- changing stages.
-- input: event? async? entrance?
-- output: hide/show/no-change to npcs, to party
-- desired:
-map 23  event=FALSE async=TRUE. narshe tritoch hilltop.					 m
-map 20  event=TRUE  async=TRUE. narshe.                                  m
-map 244 event=FALSE async=TRUE. zigguart top.                            m
-map 18  event=FALSE async=FALSE. narshe distant hill.                    m
-map 19  event=FALSE async=TRUE. narshe intro.                            m
-map 39  entrance=TRUE, north narshe intro.                               m
-map 41  entrance=TRUE. whelk cave intro.                                 m
-map 42  entrance=TRUE. tritoch cave intro.                               m
-map 30  event=FALSE async=TRUE. arvis' house.                            m
-map 19  event=FALSE async=TRUE. narshe outside.                          m
-map 30, event=FALSE async=FALSE. arvis' house again                      m
-map 20  entrance=TRUE. out the back door to narshe outdoors.             m
-map 50  entrance=TRUE, narshe west caves.                                m
-map 51  event=FALSE async=TRUE,  moogle battle.                          m
-map 250 event=FALSE async=FALSE. vector top room.                        m
-map 5   event=FALSE async=TRUE.  empty map.                              m
-map 244 event=FALSE async=TRUE.  vector top.                             m
-map 51	event=FALSE	async=TRUE.  back to moogle cave.
-map 30	event=FALSE async=TRUE.  arvis.
-map 51	event=FALSE async=TRUE.	locke with moogle with terra.
-map 5	event=FALSE async=FALSE.
+- one time, when loading in map #50 right before flashback, view was missing.  idk why., couldn't reproduce since.
+- some times in map #51 during 3-party moogle fight, sometimes monsters will start or walk way off course...

@@ -148,7 +148,14 @@ scene.startClient = |:, client, loaded|do
 		-- should we run the loaded map thread?
 		-- yes but only if we entered the map using a 'run start script' flag, right?
 
+print('#client.armies', #client.armies)
+for i,army in ipairs(client.armies) do
+	print('#client.armies['..i..'].ents', #client.armies[i].ents)
+end
+
+print('gameState', gameState)
 		gameState.view = client.armies[5].ents[1]
+print('gameState.view', gameState.view)
 		gameState.view.hidden = true
 
 		eventEnv.fadeAmount = 0
@@ -173,19 +180,21 @@ end
 -- TODO just do a drawThread?
 scene.updateClient = |:, client|do
 	-- manual update view until I do this in client.lua ...
-	if gameState.view
-	and client.view.manual
-	then
-		-- don't constantly overwrite destCenter if we're in a TileWindow
-		if client.view.manual ~= 'TileWindow' then
-			-- manual means client tracks view-ent
-			client.view.destCenter:set(gameState.view.pos)
-		end
-	else
-		-- not-manual means view-ent tracks client?
-		local leader = client?.army?.leader
-		if leader then
-			gameState.view:setStandPos(leader.standPos:unpack())
+	-- wait when will the gameState.view not exist?
+	--  only if we are after Client:load() and before scene:startClient() ....
+	if gameState.view then
+		if client.view.manual then
+			-- don't constantly overwrite destCenter if we're in a TileWindow
+			if client.view.manual ~= 'TileWindow' then
+				-- manual means client tracks view-ent
+				client.view.destCenter:set(gameState.view.pos)
+			end
+		else
+			-- not-manual means view-ent tracks client?
+			local leader = client?.army?.leader
+			if leader then
+				gameState.view:setStandPos(leader.standPos:unpack())
+			end
 		end
 	end
 end

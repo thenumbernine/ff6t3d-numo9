@@ -750,6 +750,7 @@ trace(tstamp(), 'readfields() end')
 			end
 		end
 
+		-- this is saved from client.stage ... can we assert client.stage == gameState.currentStage ?
 		self.stage = o.gameState[1].stage > 0 and loadStage(o.gameState[1].stage, self) or nil
 		gameState.currentStage = self.stage
 		self:refreshStage(self.stage)
@@ -772,6 +773,17 @@ trace(tstamp(), 'readfields() end')
 			return
 		end
 
+		-- if the map had a start script then we also probably don't want to save it ...
+		local clientStageIndex = self.stage.index
+		local clientStageArgs = require 'stages'.stageArgs[clientStageIndex]
+		if clientStageArgs.useStartEvent then
+			trace('!!! WARNING !!! map had a start-script.  Saving then reloading will skip its contents.  This might be a bad idea...')
+		end
+
+print('#client.armies', #self.armies)
+for i,army in ipairs(self.armies) do
+	print('#client.armies['..i..'].ents', #self.armies[i].ents)
+end
 
 		-- TODO offset for save file #
 		local addr = persistBlobAddr
@@ -1034,6 +1046,7 @@ trace'!!! how did you get so many units in your team? !!!'
 			end
 		end
 
+		-- this is saved from client.stage, but loaded into both client.stage and gameState.currentStage
 		local stage = self.stage
 		pushword(stage and stage!.index or 0, 'stage')
 

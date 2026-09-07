@@ -305,18 +305,9 @@ these are all outside vs inside flags:
 			f:write('\t\t\tonAct = |ent, clientEnt, client| client:dialog"Empty!",\n')
 		elseif t.type == 1 then
 			-- TODO onAct, 'runScript(|| battle{eventBattleOptionsIndex='..t.battleOrItemOrGP..'}'	-- and background too?
-
-			-- points to game.formations[0]
-			--f:write('\t', "\tmonsterFormationIndex="..t.battleOrItemOrGP..",\n")
-			f:write('\t\t\tbattle = {\n')
-			local formation = game.formations + t.battleOrItemOrGP
-			for k=1,6 do
-				if formation:getMonsterActive(k) then
-					f:write("\t\t\t\tmonsters['"..game.monsterNames[formation:getMonsterIndex(k)].."'],\n")
-				end
-			end
-			-- then if you want, game.formation2s[i] holds all the extra info, like music, back, pincer, etc
-			f:write('\t\t\t},\n')
+			-- points to game.monsterEventBattles[t.battleOrItemOrGP]
+			-- or just hardcode it for now:
+			f:write("\t\t\teventBattleOptionsIndex='"..t.battleOrItemOrGP.."',\n")
 		elseif t.type == 2 then
 			--f:write("\t\t\titemIndex="..t.battleOrItemOrGP..',\n')
 			f:write("\t\t\titems = {items['"..game.itemNames[t.battleOrItemOrGP].."']},\n")
