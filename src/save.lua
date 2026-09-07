@@ -601,6 +601,33 @@ trace(tstamp(), 'readfields() end')
 		}
 		--]]
 
+
+		-- now for gameState...
+		-- make sure to load the gameState flags *before* loading the stage
+		-- so that the stage ctor will know what things like treasures to make and what not to
+		local gameState = require 'ff6.gamestate'	-- hmm ... this and multiplayer?
+		-- also set later, immediately in scene.startClient, but I'm getting a runEvent() error that it's not set ... hmm ...
+		gameState.client = self
+
+		-- TODO array of non-struct support
+		for i=0,battleFlagSize-1 do
+			gameState.battleFlagBytes[i] = o.gameState[1]['battleFlagByte'..i]
+		end
+		for i=0,treasureFlagSize-1 do
+			gameState.treasureFlagBytes[i] = o.gameState[1]['treasureFlagByte'..i]
+		end
+		for i=0,mapFlagSize-1 do
+			gameState.mapFlagBytes[i] = o.gameState[1]['mapFlagByte'..i]
+		end
+
+for i=0,(treasureFlagSize<<3)-1 do
+	if gameState.treasureFlagGet(i) then
+		print('...treasureFlag '..i..' set')
+	end
+end
+
+
+
 		local eventEnv = require 'ff6.event-env'
 		local entForIndex = {}
 		for i,srcent in ipairs(o.ents) do
@@ -714,24 +741,8 @@ trace(tstamp(), 'readfields() end')
 			end
 		end
 
-		-- [[ now for gameState...
-		local gameState = require 'ff6.gamestate'	-- hmm ... this and multiplayer?
-		-- also set later, immediately in scene.startClient, but I'm getting a runEvent() error that it's not set ... hmm ...
-		gameState.client = self
-
-		-- TODO array of non-struct support
-		for i=0,battleFlagSize-1 do
-			gameState.battleFlagBytes[i] = o.gameState[1]['battleFlagByte'..i]
-		end
-		for i=0,treasureFlagSize-1 do
-			gameState.treasureFlagBytes[i] = o.gameState[1]['treasureFlagByte'..i]
-		end
-		for i=0,mapFlagSize-1 do
-			gameState.mapFlagBytes[i] = o.gameState[1]['mapFlagByte'..i]
-		end
-
+		-- [[ setup party stuff now that ents are loaded
 		gameState.currentPartyIndex = o.gameState[1].currentPartyIndex
-
 		for partyIndex=1,#self.armies do
 			local army = self.armies[partyIndex]
 			army.hidden = partyIndex ~= gameState.currentPartyIndex
