@@ -765,8 +765,15 @@ end
 		self.stage = o.gameState[1].stage > 0 and loadStage(o.gameState[1].stage, self) or nil
 		gameState.currentStage = self.stage
 
-		gameState.parentStageIndex = o.gameState[1].parentStageIndex > 0 and o.gameState[1].parentStageIndex or nil
-		gameState.parentStagePos = vec2(o.gameState[1].parentStagePosX, o.gameState[1].parentStagePosY)
+		gameState.parentMapIndex =
+			o.gameState[1].parentMapIndex
+			and o.gameState[1].parentMapIndex > 0
+			and o.gameState[1].parentMapIndex
+			or nil
+		gameState.parentMapPos:set(
+			o.gameState[1].parentStagePosX or 0,
+			o.gameState[1].parentStagePosY or 0
+		)
 
 		self:refreshStage(self.stage)
 		--]]
@@ -1065,9 +1072,9 @@ trace'!!! how did you get so many units in your team? !!!'
 		local stage = self.stage
 		pushword(stage and stage!.index or 0, 'stage')
 
-		pushword(gameState.parentStageIndex and gameState.parentStageIndex or -1, 'parentStageIndex')
-		pushbyte(gameState.parentStagePos.x, 'parentStagePosX')
-		pushbyte(gameState.parentStagePos.y, 'parentStagePosY')
+		pushword(gameState.parentMapIndex and gameState.parentMapIndex or -1, 'parentMapIndex')
+		pushbyte(gameState.parentMapPos.x, 'parentStagePosX')
+		pushbyte(gameState.parentMapPos.y, 'parentStagePosY')
 
 		-- TODO eventually, parent-map too
 		-- TODO viewPos

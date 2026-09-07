@@ -431,7 +431,7 @@ end
 gameState.objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
 
 local vec2 = require 'vec.vec2'
-gameState.parentStagePos = vec2()
+gameState.parentMapPos = vec2()
 
 --[[
 args:
@@ -440,6 +440,8 @@ args:
 	pos = {x, y}
 --]]
 gameState.setParentMap = |args|do
+	gameState.parentMapIndex = args!.mapIndex
+	gameState.parentMapPos:set(args!.pos)
 end
 
 --[[
@@ -459,6 +461,7 @@ args:
 	async = true/false
 --]]
 gameState.setMap = |args|do
+	-- floor() so tostring() doesn't append .0
 	local mapIndex = math.floor(args!.mapIndex)
 print('setMap mapIndex='..tostring(mapIndex)..' useStartEvent='..tostring(args.useStartEvent)..' async='..tostring(args.async))
 	local client = gameState.client
@@ -475,19 +478,34 @@ print('setMap mapIndex='..tostring(mapIndex)..' useStartEvent='..tostring(args.u
 	local Stages = require 'stages'
 
 	if mapIndex == 511 then
-		if not gameState.parentStageIndex then
+		if not gameState.parentMapIndex then
 			print("!!! WARNING !!! got a request to set stage to parent, but there was no parent...")
 			return
 		end
-		local mapIndex = gameState.parentStageIndex
+		local mapIndex = gameState.parentMapIndex
 		print('setMap to parent map', mapIndex)
 	end
 	if args.setParentMap then
 		-- maybe we don't want to hold onto the stage here?
 		-- maybe we just want the index
 		-- maybe we want the stage to unload... (and don't want to hold onto duplicate copies in memory...)
-		gameState.parentStageIndex = tonumber(assert(gameState.currentStage.name:match'^generated maps #(%d+)'))
-			or print("!!! WARNING !!! couldn't determine ff6-map-index from currentStage with name", gameState.currentStage.name)
+		gameState.parentMapIndex = tonumber(assert(gameState.currentStage.name:match'^generated maps #(%d+)'))
+		if not gameState.parentMapIndex then
+			print("!!! WARNING !!! couldn't determine ff6-map-index from currentStage with name", gameState.currentStage.name)
+		else
+			-- floor() so tostring() doesn't append .0
+			gameState.parentMapIndex = math.floor(gameState.parentMapIndex)
+			-- y-flip this, but that means loading the stage...
+			-- or at least looking at its voxelmap ...
+			local stageArgs = Stages.stageArgs![Stages.stageIndexForName!['generated maps #'..gameState.parentMapIndex]]
+			local voxelmapIndex = stageArgs!.voxelmapIndex
+			local voxelmapAddr = blobaddr('voxelmap', voxelmapIndex)
+			local sx, sy = peekl(voxelmapAddr), voxelmapAddr(voxelmapAddr+4)
+			gameState.parentMapPos:set(
+				gameState.view.standPos.x,
+				sy-1-gameState.view.standPos.y
+			)
+		end
 	end
 
 	--{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
