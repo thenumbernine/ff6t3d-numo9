@@ -142,6 +142,8 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 --]]
 -- [[ needed so far
 for _,mapIndex in ipairs{
+	-- This list is in-order as stages appear.
+	-- If you add to this then you will also have to add to src/ff6/stages.lua and src/ff6/events.lua, and then copy over any specific events into src/ff6/event/###.lua
 	23,		-- narshe north cliff, "Long Ago"
 	20,		-- narshe, "1000 years"
 	244,	-- vector, "but there are some who..."
@@ -155,8 +157,12 @@ for _,mapIndex in ipairs{
 	50,		-- narshe west caves from arvis house
 	51,		-- narshe caves defend-terra battle
 	250,	-- top of vector / terra's memory
-	--[[
+	104,	-- tutorial house entrance hall
+	105,	-- tutorial house left room
+	106,	-- tutorial house middle room
+	107,	-- tutorial house right room
 	0,		-- world map
+	--[[
 	-- figaro castle etc
 	-- mt whatever
 	-- south figaro

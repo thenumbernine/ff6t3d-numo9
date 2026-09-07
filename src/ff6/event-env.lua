@@ -58,6 +58,8 @@ mapFlagGet = gameState!.mapFlagGet
 mapFlagSet = gameState!.mapFlagSet
 
 
+endScript=||do end
+
 scriptStopUserControl = ||do
 	local gameState = require 'ff6.gamestate'
 	local client = gameState!.client
@@ -976,7 +978,9 @@ print('objStatusXor', objIndex, statusFlags)
 end
 
 
-cutscene = ||do end
+cutscene = |...|do
+	print('TODO cutscene', ...)
+end
 loadGame = ||do end
 restoreGame = ||do end
 
@@ -1027,8 +1031,9 @@ waitForFade = ||do
 	fadeThread = nil
 end
 
-shakeScreen = |arg|do
-	-- is arg the duration?
+-- is arg the duration?
+shakeScreen = |...|do
+	print('TODO shakeScreen', ...)
 end
 
 flashAmount = 0		-- 0 to 1
@@ -1354,8 +1359,12 @@ eventBattle = |args|do
 	scriptStopUserControl()	-- back you go
 end
 
-disableFixedColorMath=|...|do end
-pixelateScreen=|...|do end
+disableFixedColorMath=|...|do
+	print('TODO disableFixedColorMath', ...)
+end
+pixelateScreen=|...|do
+	print('TODO pixelateScreen', ...)
+end
 
 --[[
 args:
@@ -1363,7 +1372,25 @@ args:
 	color
 	intensity
 --]]
-changeBackgroundPalette=|...|do end
+changeBackgroundPalette=|...|do
+	print('TODO changeBackgroundPalette', ...)
+end
+changeMapPalette=|...|do
+	print('TODO changeMapPalette', ...)
+end
+
+--[[
+args:
+	func
+	color
+	intensity
+	[1]
+	[2]
+--]]
+changeSpritePalette=|...|do
+	print('TODO changeSpritePalette', ...)
+end
+
 
 eventThreads = table()
 

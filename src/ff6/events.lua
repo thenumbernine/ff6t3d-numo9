@@ -30,6 +30,10 @@ require 'ff6.event.41'(env)		-- narshe caves: intro north mines & west cave to s
 require 'ff6.event.42'(env)		-- intro narshe tritoch mines
 require 'ff6.event.50'(env)		-- narshe west caves
 require 'ff6.event.51'(env)		-- narshe west caves defend-terra locke+moogles battle
+require 'ff6.event.104'(env)	-- tutorial house entrance hallway
+require 'ff6.event.105'(env)	-- tutorial house left room
+require 'ff6.event.106'(env)	-- tutorial house middle room
+require 'ff6.event.107'(env)	-- tutorial house right room
 
 -- Vector:
 require 'ff6.event.244'(env)	-- vector ziggurat roof
