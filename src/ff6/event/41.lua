@@ -2,7 +2,7 @@ return |env|do setfenv(1, env)
 ---------------- map41_ ----------------
 -- Narshe Caves: Intro North Mines & West Cave to south exit
 
-map41_touch3=SavePoint
+map41_touch3=assert(SavePoint)
 
 --_0c9e23:
 map41_touch0=||do

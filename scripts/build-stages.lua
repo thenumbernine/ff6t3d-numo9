@@ -162,9 +162,22 @@ for _,mapIndex in ipairs{
 	106,	-- tutorial house middle room
 	107,	-- tutorial house right room
 	0,		-- world map
+	-- above this line is so far --
+	14,		-- chocobo stable outside
+	15,		-- chocobo stable inside
 	--[[
+
 	-- figaro castle etc
+	55,		-- figaro castle outside
+	57,		-- figaro castle left tower king's bed
+	58,		-- figaro castle throneroom
+	59,		-- figaro castle interior: entrance hall; left room with beds; left downstairs; right downstairs; right tower with bed; entrance to throneroom; left shop; right shop; stairs to throneroom roof
+	60,		-- figaro castle library
+	61,		-- figaro castle: entrance to engine room; prison
+
 	-- mt whatever
+	71,		-- cave to south figaro
+
 	-- south figaro
 	(you can't access these until you return with banon...)
 	48,		-- narshe west caves from south

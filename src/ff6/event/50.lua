@@ -2,7 +2,7 @@ return |env|do setfenv(1, env)
 ---------------- map50_ ----------------
 -- Narshe West Caves
 
-map50_touch1=SavePoint
+map50_touch1=assert(SavePoint)
 
 map50_touch0=||do
 	if mapFlagGet(302) then return end

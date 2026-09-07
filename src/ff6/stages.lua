@@ -8,6 +8,8 @@ return |stageArgs|do
 
 	stageArgs:insert(require 'ff6.stage.0')		-- WoB map
 	stageArgs:insert(require 'ff6.stage.5')		-- game over / black generic stage
+	stageArgs:insert(require 'ff6.stage.14')	-- chocobo stable WoB outside
+	stageArgs:insert(require 'ff6.stage.15')	-- chocobo stable inside
 	stageArgs:insert(require 'ff6.stage.18')	-- intro cliff
 	stageArgs:insert(require 'ff6.stage.19')	-- intro narshe
 	stageArgs:insert(require 'ff6.stage.20')	-- narshe cliff?
@@ -24,5 +26,4 @@ return |stageArgs|do
 	stageArgs:insert(require 'ff6.stage.107')	-- tutorial house right room
 	stageArgs:insert(require 'ff6.stage.244')	-- vector top of ziggurat
 	stageArgs:insert(require 'ff6.stage.250')	-- vector indoor of top of ziggurat
-	-- (next will be stage.0)
 end

@@ -212,7 +212,7 @@ PostBattle=||do
 end
 
 --_0c9aeb:
-SavePoint=map9_touch0:=map34_touch0:=map84_touch2:=map88_touch0:=map103_touch0:=map110_touch1:=map114_touch0:=map114_touch1:=map126_touch0:=map146_touch10:=map149_touch6:=map153_touch4:=map179_touch1:=map207_touch5:=map240_touch3:=map270_touch0:=map272_touch0:=map279_touch0:=map291_touch1:=map300_touch6:=map315_touch63:=map317_touch8:=map322_touch0:=map331_touch1:=map353_touch0:=map354_touch3:=map355_touch7:=map358_touch0:=map375_touch2:=map386_touch0:=map394_touch20:=map402_touch0:=map405_touch4:=map410_touch3:=map412_touch1:=||do
+SavePoint=||do
 	if mapFlagGet(mapFlagIndex.somethingAboutSavePoints_437) then return end
 	if mapFlagGet(mapFlagIndex.somethingAboutSavePoints_307) then
 		playSound(209)
@@ -244,7 +244,7 @@ SavePoint=map9_touch0:=map34_touch0:=map84_touch2:=map88_touch0:=map103_touch0:=
 end
 
 --_0c36a6:
-MagiciteGhost=map221_npc18:=||do
+MagiciteGhost=||do
 	dialog"Seems you have a piece of Magicite.[CLEAR]Want to learn more about Espers?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(
 		||do

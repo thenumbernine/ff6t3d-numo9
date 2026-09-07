@@ -21,6 +21,11 @@ require 'ff6.event.start'(env)
 -- Narshe:
 require 'ff6.event.narshe'(env)
 -- map18_ Narshe Mountaintop ... is empty
+require 'ff6.event.0'(env)		-- WoB map
+--require 'ff6.event.5'(env)	-- game over / black generic stage
+--require 'ff6.event.14'(env)	-- chocobo stable WoB outside
+require 'ff6.event.15'(env)		-- chocobo stable inside
+--require 'ff6.event.18'(env)	-- intro cliff
 require 'ff6.event.19'(env)		-- intro narshe
 require 'ff6.event.20'(env)		-- wob narshe south exterior
 require 'ff6.event.23'(env)		-- intro cutscene narshe north cliff
@@ -34,6 +39,8 @@ require 'ff6.event.104'(env)	-- tutorial house entrance hallway
 require 'ff6.event.105'(env)	-- tutorial house left room
 require 'ff6.event.106'(env)	-- tutorial house middle room
 require 'ff6.event.107'(env)	-- tutorial house right room
+require 'ff6.event.244'(env)	-- vector top of ziggurat
+require 'ff6.event.250'(env)	-- vector indoor of top of ziggurat
 
 -- Vector:
 require 'ff6.event.244'(env)	-- vector ziggurat roof
