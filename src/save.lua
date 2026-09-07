@@ -771,8 +771,8 @@ end
 			and o.gameState[1].parentMapIndex
 			or 0	-- default from ff6/event/start.lua's setParentMap
 		gameState.parentMapPos:set(
-			o.gameState[1].parentStagePosX or 84,
-			o.gameState[1].parentStagePosY or 33
+			o.gameState[1].parentMapPosX or 84,	-- default from ff6/event/start.lua's setParentMap
+			o.gameState[1].parentMapPosY or 33	-- default from ff6/event/start.lua's setParentMap
 		)
 
 		self:refreshStage(self.stage)
@@ -1073,8 +1073,8 @@ trace'!!! how did you get so many units in your team? !!!'
 		pushword(stage and stage!.index or 0, 'stage')
 
 		pushword(gameState.parentMapIndex and gameState.parentMapIndex or -1, 'parentMapIndex')
-		pushbyte(gameState.parentMapPos.x, 'parentStagePosX')
-		pushbyte(gameState.parentMapPos.y, 'parentStagePosY')
+		pushbyte(gameState.parentMapPos.x, 'parentMapPosX')
+		pushbyte(gameState.parentMapPos.y, 'parentMapPosY')
 
 		-- TODO eventually, parent-map too
 		-- TODO viewPos

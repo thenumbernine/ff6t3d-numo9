@@ -430,8 +430,10 @@ end
 
 gameState.objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
 
+-- defaults:
 local vec2 = require 'vec.vec2'
-gameState.parentMapPos = vec2()
+gameState.parentMapIndex = 0
+gameState.parentMapPos = vec2(84, 33)
 
 --[[
 args:
@@ -482,7 +484,7 @@ print('setMap mapIndex='..tostring(mapIndex)..' useStartEvent='..tostring(args.u
 			print("!!! WARNING !!! got a request to set stage to parent, but there was no parent...")
 			return
 		end
-		local mapIndex = gameState.parentMapIndex
+		mapIndex = gameState.parentMapIndex
 		print('setMap to parent map', mapIndex)
 	end
 	if args.setParentMap then
