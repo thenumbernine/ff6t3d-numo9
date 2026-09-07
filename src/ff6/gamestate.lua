@@ -430,6 +430,34 @@ end
 
 gameState.objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
 
+local vec2 = require 'vec.vec2'
+gameState.parentStagePos = vec2()
+
+--[[
+args:
+	mapIndex = #
+	dir = #
+	pos = {x, y}
+--]]
+gameState.setParentMap = |args|do
+end
+
+--[[
+args:
+	mapIndex = #
+	zUpper = true/false
+	showTitle = true/false
+	dir = #
+	pos = {x, y}
+	vehicle = #
+	flag2 = true/false
+	flag3 = true/false
+	flag4 = true/false
+	noSizeUpdate = true/false
+	noFadeIn = true/false
+	useStartEvent = true/false
+	async = true/false
+--]]
 gameState.setMap = |args|do
 	local mapIndex = math.floor(args!.mapIndex)
 print('setMap mapIndex='..tostring(mapIndex)..' useStartEvent='..tostring(args.useStartEvent)..' async='..tostring(args.async))
@@ -447,23 +475,19 @@ print('setMap mapIndex='..tostring(mapIndex)..' useStartEvent='..tostring(args.u
 	local Stages = require 'stages'
 
 	if mapIndex == 511 then
-		if not gameState.parentStage then
+		if not gameState.parentStageIndex then
 			print("!!! WARNING !!! got a request to set stage to parent, but there was no parent...")
 			return
 		end
-		-- this is the index in the master-list, not the ff6 list...
-		local mapIndex = tonumber(assert(gameState.parentStage.name:match'^generated maps #(%d+)$'))
-		if not mapIndex then
-			print("!!! WARNING !!! setting parent map, couldn't deduce ff6 name from stage.name", stage.name)
-			return
-		end
+		local mapIndex = gameState.parentStageIndex
 		print('setMap to parent map', mapIndex)
 	end
 	if args.setParentMap then
 		-- maybe we don't want to hold onto the stage here?
 		-- maybe we just want the index
 		-- maybe we want the stage to unload... (and don't want to hold onto duplicate copies in memory...)
-		gameState.parentStage = gameState.currentStage
+		gameState.parentStageIndex = tonumber(assert(gameState.currentStage.name:match'^generated maps #(%d+)'))
+			or print("!!! WARNING !!! couldn't determine ff6-map-index from currentStage with name", gameState.currentStage.name)
 	end
 
 	--{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}

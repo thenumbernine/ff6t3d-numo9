@@ -764,6 +764,10 @@ end
 		-- this is saved from client.stage ... can we assert client.stage == gameState.currentStage ?
 		self.stage = o.gameState[1].stage > 0 and loadStage(o.gameState[1].stage, self) or nil
 		gameState.currentStage = self.stage
+
+		gameState.parentStageIndex = o.gameState[1].parentStageIndex > 0 and o.gameState[1].parentStageIndex or nil
+		gameState.parentStagePos = vec2(o.gameState[1].parentStagePosX, o.gameState[1].parentStagePosY)
+
 		self:refreshStage(self.stage)
 		--]]
 	end
@@ -1060,6 +1064,10 @@ trace'!!! how did you get so many units in your team? !!!'
 		-- this is saved from client.stage, but loaded into both client.stage and gameState.currentStage
 		local stage = self.stage
 		pushword(stage and stage!.index or 0, 'stage')
+
+		pushword(gameState.parentStageIndex and gameState.parentStageIndex or -1, 'parentStageIndex')
+		pushbyte(gameState.parentStagePos.x, 'parentStagePosX')
+		pushbyte(gameState.parentStagePos.y, 'parentStagePosY')
 
 		-- TODO eventually, parent-map too
 		-- TODO viewPos

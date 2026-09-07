@@ -104,8 +104,6 @@ return {
 				pos = {38, 33},
 				dir = 0,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 0,
 			},
 		}
 
@@ -119,8 +117,6 @@ return {
 				pos = {38, 2},
 				dir = 2,
 				zLevel = 0,
-				setParentMap = 0,
-				showDestName = 0,
 			},
 		}
 	end,

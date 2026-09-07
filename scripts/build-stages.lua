@@ -385,8 +385,12 @@ these are all outside vs inside flags:
 		f:write('\t\t\t\tdir = '..d.destFacingDir..',\n')
 		-- TODO implement these
 		f:write('\t\t\t\tzLevel = '..d.zLevel..',\n')
-		f:write('\t\t\t\tsetParentMap = '..d.setParentMap..',\n')
-		f:write('\t\t\t\tshowDestName = '..d.showDestName..',\n')
+		if d.setParentMap ~= 0 then
+			f:write('\t\t\t\tsetParentMap = true,\n')
+		end
+		if d.showDestName ~= 0 then
+			f:write('\t\t\t\tshowDestName = true,\n')
+		end
 		f:write('\t\t\t},\n')
 		f:write('\t\t}\n')
 	end
@@ -397,3 +401,5 @@ these are all outside vs inside flags:
 
 	f:close()
 end
+
+print'done'
