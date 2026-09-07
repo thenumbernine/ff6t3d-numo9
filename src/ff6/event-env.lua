@@ -555,38 +555,65 @@ objAction = |objIndex, actionIndex, hflip| do
 	sleep(.125)
 end
 
-collisionEntTouch = |:,other|do
-	local army = other.army
-	if not army then return end
-	local client = army.client
-	if not client then return end
-
-	--[[
-	TODO ... pause all other running scripts
-	in fact, should that TODO be applied to all mapTouch's, or all runEvent's?
-
-	narshe locke/mog protect terra battle...
-	event script is running / thread is in eventThreads ...
-	last command is setMap 51, which calls map51_start ...
-	... that will create the walk threads,
-	... then it will end.
-		no more eventThreads while the monsters walk.
-		only objScriptThreads , which are separate ...
-	--]]
-	if eventIsRunning() then return end
-
-	-- run the object interaction script on-touch
-	self?:onAct(other, client)
-end
-
 objEnableCollisionEvent = |objIndex, enabled|do
 	local obj = getObj(objIndex)
 	if not obj then return end
 	obj.hflip = hflip
 	if not enabled then
 		obj.touch = nil
+		-- will this also clear the current object-script thread as well?
+		-- (can't tell yet, so far the only time this function gets called is with 'true' by map 50's script for doing the moogle 3-party battle...)
 	else
-		obj.touch = collisionEntTouch
+		obj.touch = |:,other|do
+			local army = other.army
+			if not army then return end
+			local client = army.client
+			if not client then return end
+
+			--[[
+			TODO ... pause all other running scripts
+			in fact, should that TODO be applied to all mapTouch's, or all runEvent's?
+
+			narshe locke/mog protect terra battle...
+			event script is running / thread is in eventThreads ...
+			last command is setMap 51, which calls map51_start ...
+			... that will create the walk threads,
+			... then it will end.
+				no more eventThreads while the monsters walk.
+				only objScriptThreads , which are separate ...
+			--]]
+			if eventIsRunning() then return end
+
+			--[[ run the object interaction script on-touch
+			self?:onAct(other, client)
+			--]]
+			-- [[ ... or, do this on the objScript
+			-- (that's why the approaching NPCs in the 3-party battle of the Narshe Mines don't keep walking after they touch you, right?)
+
+			-- will block be problematic if the callback removes the thread from the pool....
+			local block = true
+
+			-- what if two are issued for the same object?
+			-- do we block until the first is finished?
+			local oldth = gameState.objScriptThreads[objIndex]
+			if oldth and coroutine.status(oldth) == 'suspended' then
+				threads:remove(oldth)
+				-- TODO if the old objScript was setup with block=true then it will be stuck forever ...
+				-- ... at least until that blocking thread also gets overwritten...
+				-- ... maybe there's nothing wrong with that?
+				-- this is going to happen, esp with the 3 way battle
+				--print('!!! WARNING !!! objScript called when the object already had a script')
+				--print(traceback())
+			end
+
+			local th = fork(self.onAct, self, other, client)
+			gameState.objScriptThreads[objIndex] = th
+			if block then
+				join(th)
+				gameState.objScriptThreads[objIndex] = nil
+			end
+			--]]
+		end
 	end
 end
 
