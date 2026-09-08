@@ -119,12 +119,13 @@ for _,stats in ipairs(charBaselineStats) do
 	-- clear skills too.
 	-- that gets passed through ctor now via args.skillsUnlocked[] or args.jobInfo[]
 	stats.skills = nil
-	-- also idk about initial equipment so much
+	--[[ also idk about initial equipment so much
 	for _,field in ipairs(equipFields) do
 		stats[field] = nil
 	end
+	--]]
 	-- also start everyone at level ... 1?
-	stats.level = 1
+	--stats.level = 1
 end
 
 -- TODO maybe blob these out

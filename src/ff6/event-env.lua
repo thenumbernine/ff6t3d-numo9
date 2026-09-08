@@ -193,7 +193,8 @@ getObj = |objIndex| do
 		local partyCharIndex = 1 + objIndex - 49
 		local charIndex = gameState.partyCharIndexes[gameState.currentPartyIndex][partyCharIndex]
 		if charIndex == 255 then
-print("!!! getting empty party slot! obj "..objIndex.." partyCharIndex "..partyCharIndex.." charIndex "..charIndex)
+-- happens often:
+--print("!!! getting empty party slot! obj "..objIndex.." partyCharIndex "..partyCharIndex.." charIndex "..charIndex)
 			return
 		end
 		local ch = gameState.characters[1+charIndex]
@@ -1373,7 +1374,7 @@ args:
 	[2] (optional) = last color
 --]]
 changeBackgroundPalette=|args|do
-	--print('TODO changeBackgroundPalette', ...)	-- prints often
+	--print('changeBackgroundPalette', ...)	-- prints often
 	local red = 4 & args.color
 	local green = 2 & args.color
 	local blue = 1 & args.color
@@ -1388,9 +1389,6 @@ changeBackgroundPalette=|args|do
 	elseif args.func == 6 then	-- 'un-dec'
 	elseif args.func == 7 then	-- restore
 	end
-end
-changeMapPalette=|...|do
-	print('TODO changeMapPalette', ...)
 end
 
 --[[
@@ -1402,7 +1400,7 @@ args: (same as changeBackgroundPalette)
 	[2]
 --]]
 changeSpritePalette=|...|do
-	--print('TODO changeSpritePalette', ...)	-- prints often
+	--print('changeSpritePalette', ...)	-- prints often
 	local red = 4 & args.color
 	local green = 2 & args.color
 	local blue = 1 & args.color
@@ -1417,6 +1415,10 @@ changeSpritePalette=|...|do
 	elseif args.func == 6 then	-- 'un-dec'
 	elseif args.func == 7 then	-- restore
 	end
+end
+
+changeMapPalette=|...|do
+--	print('changeMapPalette', ...)
 end
 
 

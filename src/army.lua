@@ -39,11 +39,14 @@ Army.addEnt = |:,ent|do
 	if ent.army then
 		ent.army:removeEnt(ent)
 	end
+	--[[ wait, not needed, right? this doubles up items...
 	for _,field in ipairs(ent.equipFields) do
 		if ent[field] then
-			self:addItem(ent[field])
+			self.player:addItem(ent[field])
 		end
 	end
+	--]]
+
 	ent.army = self
 	self.ents:insert(ent)
 	if not self.leader then
