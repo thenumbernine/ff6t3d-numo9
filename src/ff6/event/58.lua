@@ -360,7 +360,7 @@ map58_npc0=||do
 	objSetSprite(4, 4)
 	objSetPal(4, 0)
 	charNameChange(4)
-	changeBackgroundPalette{func=2, color=7, intensity=0}
+	changeBackgroundPalette{func=5, color=7, intensity=0}
 	fadeIn()
 	sleep(1)
 	_0ad015()

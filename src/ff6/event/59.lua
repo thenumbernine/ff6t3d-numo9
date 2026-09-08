@@ -506,8 +506,8 @@ map59_touch0=||do
 			mapFlagSet(789, false)
 			setMap{mapIndex=55, zUpper=true, dir=2, pos={0x1c, 0x20}, noFadeIn=true, async=true}
 			for i=1,8 do
-				changeBackgroundPalette{func=2, color=6, intensity=3}
-				changeSpritePalette{func=2, color=6, intensity=3}
+				changeBackgroundPalette{func=4, color=6, intensity=3}
+				changeSpritePalette{func=4, color=6, intensity=3}
 			end--for
 			objScript{objIndex=5, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 28, 20)
@@ -670,8 +670,8 @@ map59_touch0=||do
 			objWaitFor(48)
 			setMap{mapIndex=67, zUpper=true, dir=2, pos={0x1c, 0x06}, noFadeIn=true, async=true}
 			for i=1,8 do
-				changeBackgroundPalette{func=2, color=6, intensity=3}
-				changeSpritePalette{func=2, color=6, intensity=3, 0, 15}
+				changeBackgroundPalette{func=4, color=6, intensity=3}
+				changeSpritePalette{func=4, color=6, intensity=3, 0, 15}
 			end--for
 			_0a652b()
 			objSetVisible(5, true)

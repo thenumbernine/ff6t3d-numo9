@@ -1359,20 +1359,42 @@ pixelateScreen=|...|do
 end
 
 --[[
-args:
-	func
-	color
-	intensity
+oops, changePalette functions were off one bit ... here's the ones I have to update:
+- changeBackgroundPalette
+- changeSpritePalette
 --]]
-changeBackgroundPalette=|...|do
-	print('TODO changeBackgroundPalette', ...)
+
+--[[
+args:
+	func = 0-7
+	color = 0-7, bits: r:g:b
+	intensity = 0-3
+	[1] (optional) = first color
+	[2] (optional) = last color
+--]]
+changeBackgroundPalette=|args|do
+	--print('TODO changeBackgroundPalette', ...)	-- prints often
+	local red = 4 & args.color
+	local green = 2 & args.color
+	local blue = 1 & args.color
+	-- funcs from everything8215/ff6:
+	-- what are the lower 5 bits of 'func' for?
+	if args.func == 0 then		-- restore
+	elseif args.func == 1 then	-- inc
+	elseif args.func == 2 then	-- add
+	elseif args.func == 3 then	-- 'un-increment'
+	elseif args.func == 4 then	-- dec
+	elseif args.func == 5 then	-- sub
+	elseif args.func == 6 then	-- 'un-dec'
+	elseif args.func == 7 then	-- restore
+	end
 end
 changeMapPalette=|...|do
 	print('TODO changeMapPalette', ...)
 end
 
 --[[
-args:
+args: (same as changeBackgroundPalette)
 	func
 	color
 	intensity
@@ -1380,7 +1402,21 @@ args:
 	[2]
 --]]
 changeSpritePalette=|...|do
-	print('TODO changeSpritePalette', ...)
+	--print('TODO changeSpritePalette', ...)	-- prints often
+	local red = 4 & args.color
+	local green = 2 & args.color
+	local blue = 1 & args.color
+	-- funcs from everything8215/ff6:
+	-- what are the lower 5 bits of 'func' for?
+	if args.func == 0 then		-- restore
+	elseif args.func == 1 then	-- inc
+	elseif args.func == 2 then	-- add
+	elseif args.func == 3 then	-- 'un-increment'
+	elseif args.func == 4 then	-- dec
+	elseif args.func == 5 then	-- sub
+	elseif args.func == 6 then	-- 'un-dec'
+	elseif args.func == 7 then	-- restore
+	end
 end
 
 

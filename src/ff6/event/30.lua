@@ -5,17 +5,17 @@ return |env|do setfenv(1, env)
 -- called from map30_npc25, map291_touch0, etc etc
 _0c9ae0=||do
 	for i=1,20 do
-		changeBackgroundPalette{func=0, color=4, intensity=3}
+		changeBackgroundPalette{func=1, color=4, intensity=3}
 	end
 	for i=1,20 do
-		changeBackgroundPalette{func=1, color=4, intensity=3}
+		changeBackgroundPalette{func=3, color=4, intensity=3}
 	end
 end
 
 -- called by map30_npc1, map115_npc0, map278_npc0, _0b9aae, map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=map156_touch17:=map156_touch18, etc...
 _0ad015=||do
 	for i=1,31 do
-		changeBackgroundPalette{func=3, color=7, intensity=3}
+		changeBackgroundPalette{func=6, color=7, intensity=3}
 	end
 end
 

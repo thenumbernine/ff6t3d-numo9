@@ -473,11 +473,13 @@ map250_touch0=||do
 			end
 		)
 	end}
+
 	if mapFlagGet(496) then goto _0c85bc end
 	objScript{objIndex=23, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
 		objSetDir(objIndex, 2)
 	end}
+
 	if mapFlagGet(497) then goto _0c85d5 end
 	objScript{objIndex=24, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
@@ -494,17 +496,20 @@ map250_touch0=||do
 		objMove(objIndex, 2, 1)
 	end}
 	mapFlagSet(496, false)
-	if mapFlagGet(497) then goto _0c85d5 end
-	objScript{objIndex=24, block=true, cb=|objIndex|do
-		objMove(objIndex, 0, 1)
-		objSetDir(objIndex, 2)
-	end}
-	setUserControl(true)
-	objSetSolid(22, true)
-	objSetSolid(21, true)
-	setUserControl(true)
-	do return end
+
+	if not mapFlagGet(497) then
+		objScript{objIndex=24, block=true, cb=|objIndex|do
+			objMove(objIndex, 0, 1)
+			objSetDir(objIndex, 2)
+		end}
+		setUserControl(true)
+		objSetSolid(22, true)
+		objSetSolid(21, true)
+		setUserControl(true)
+		return
+	end
 ::_0c85d5::
+
 	objScript{objIndex=24, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 		objMove(objIndex, 2, 1)
@@ -1571,6 +1576,7 @@ map250_npc14=||do
 	_0c88bf()
 	mapFlagSet(550, true)
 end
+
 map250_npc15=||do
 	dialog"The Empire'll never die!"
 	if mapFlagGet(551) then return end

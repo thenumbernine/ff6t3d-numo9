@@ -137,10 +137,10 @@ end
 
 --------------------------  stage args --------------------------
 
---[[ all
+-- [[ all
 for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 --]]
--- [[ needed so far
+--[[ needed so far
 for _,mapIndex in ipairs{
 	-- This list is in-order as stages appear.
 	-- If you add to this then you will also have to add to src/ff6/stages.lua and src/ff6/events.lua, and then copy over any specific events into src/ff6/event/###.lua
@@ -176,14 +176,14 @@ for _,mapIndex in ipairs{
 
 	-- mt whatever
 	71,		-- cave to south figaro
-	--[[
+	--[=[
 
 	-- south figaro
 	(you can't access these until you return with banon...)
 	48,		-- narshe west caves from south
 	49,		-- narshe west caves moogle defense
 	52,		-- narshe west caves moogles
-	--]]
+	--]=]
 } do
 --]]
 	local f = assert((outSrcDir/(mapIndex..'.lua')):open'w')

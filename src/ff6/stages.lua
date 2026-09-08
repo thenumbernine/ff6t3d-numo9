@@ -1,4 +1,5 @@
 return |stageArgs|do
+	--[[ me trying to add them one at a time ...
 	stageArgs:insert(require 'ff6.stage.0')		-- WoB map
 	stageArgs:insert(require 'ff6.stage.5')		-- game over / black generic stage
 	stageArgs:insert(require 'ff6.stage.14')	-- chocobo stable WoB outside
@@ -27,4 +28,10 @@ return |stageArgs|do
 	stageArgs:insert(require 'ff6.stage.107')	-- tutorial house right room
 	stageArgs:insert(require 'ff6.stage.244')	-- vector top of ziggurat
 	stageArgs:insert(require 'ff6.stage.250')	-- vector indoor of top of ziggurat
+	--]]
+	-- [[ me just adding them all ...
+	for i=0,414 do
+		stageArgs:insert(require('ff6.stage.'..i))
+	end
+	--]]
 end

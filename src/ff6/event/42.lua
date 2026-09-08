@@ -6,10 +6,10 @@ return |env|do setfenv(1, env)
 -- and by map22_npc0, map24_npc2, map331_npc0 etc
 _0c9ad5=||do
 	for i=1,20 do
-		changeBackgroundPalette{func=0, color=1, intensity=3}
+		changeBackgroundPalette{func=1, color=1, intensity=3}
 	end
 	for i=1,20 do
-		changeBackgroundPalette{func=1, color=1, intensity=3}
+		changeBackgroundPalette{func=3, color=1, intensity=3}
 	end
 end
 
@@ -89,7 +89,7 @@ map42_touch0=||do
 	disableFixedColorMath()
 	playSound(103)
 	for i=1,28 do
-		changeBackgroundPalette{func=0, color=1, intensity=3}
+		changeBackgroundPalette{func=1, color=1, intensity=3}
 	end
 	sleep(2)
 	playSong(0)

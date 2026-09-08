@@ -119,7 +119,7 @@ map57_npc1=||do
 	objSetSprite(5, 5)
 	objSetPal(5, 0)
 	charNameChange(5)
-	changeBackgroundPalette{func=2, color=7, intensity=0}
+	changeBackgroundPalette{func=5, color=7, intensity=0}
 	fadeIn()
 	sleep(1)
 	fadeOutSong{speed=128}

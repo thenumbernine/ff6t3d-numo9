@@ -253,13 +253,13 @@ end
 -- called by map23, map57, map115, map209, etc
 _0ad00f=||do
 	for i=1,31 do
-		changeBackgroundPalette{func=2, color=7, intensity=3}
+		changeBackgroundPalette{func=4, color=7, intensity=3}
 	end
 end
 -- called by map23, map57
 _0ad015=||do
 	for i=1,31 do
-		changeBackgroundPalette{func=3, color=7, intensity=3}
+		changeBackgroundPalette{func=6, color=7, intensity=3}
 	end
 end
 --_0b2e2b:
@@ -430,7 +430,7 @@ end
 -- fade background before introducing character and adding them to the party
 _0ad00f=||do
 	for i=1,31 do
-		changeBackgroundPalette{func=2, color=7, intensity=3}
+		changeBackgroundPalette{func=4, color=7, intensity=3}
 	end
 end
 
