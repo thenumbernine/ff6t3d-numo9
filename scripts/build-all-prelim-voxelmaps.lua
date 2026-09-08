@@ -9,6 +9,7 @@ TODO merge this with build-all-stageargs to make one single scripts/build-prelim
 local ffi = require 'ffi'
 local path = require 'ext.path'
 local table = require 'ext.table'
+local assert = require 'ext.assert'
 local range = require 'ext.range'
 local vec2d = require 'vec-ffi.vec2d'
 local vec3i = require 'vec-ffi.vec3i'
@@ -67,6 +68,22 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	--:reverse()
 
 	local size = vec3i(mapWidth, mapHeight, 1)
+
+
+	-- [[ output tilemap stuff
+	if mapIndex < 2 then
+		-- sized 256 x 256 x u8, points into the tileProps array
+		local layoutptr = ffi.cast('uint8_t*', (assert.index(assert.index(layouts, 1), 'data')))
+		-- sized 256 x u16, game.WorldTileProps, namely battleBG
+		local tilePropsPtr = ffi.cast('uint16_t*', (assert.index(mapInfo, 'tilePropsData')))
+		-- then tilePropsPtr[tileIndex].battleBg is 3 bits and is mapped to the 2-bits of terrain type as:
+		--terrainForBg[bg] = {0, 1, 2, 1, 0, 3, veldt, WoR ocean}
+		path('map'..mapIndex..'_layout.u8'):write(ffi.string(layoutptr, 256*256))
+		path('map'..mapIndex..'_tileprops.u16'):write(ffi.string(tilePropsPtr, 256*2))
+	end
+	--]]
+
+
 	local voxelmap
 	local v = vector(Voxel, 3 + size:volume())
 	ffi.cast('vec3i*', v.v)[0] = size
