@@ -40,3 +40,6 @@ nextdatapath():write(ffi.string(rom+0x0f5800, 0x80))			-- probs that goes with "
 
 -- I should move this up next to data7 ...
 nextdatapath():write(ffi.string(rom+0x127000, 0x820))		-- monsterSprites 5[0x1a0]
+
+-- TODO world tile props...
+error('TODO the-world-is-cube stuff to make sure I can gen the rest in-order... this is becoming a mess...')

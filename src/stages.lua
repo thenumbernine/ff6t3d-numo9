@@ -35,6 +35,114 @@ stageArgs:insert{
 
 -------------------------------- WOB WORLD MAP --------------------------------
 
+-- not called unless you assign onClientStep to this:
+local onClientStepWorld = |:,leader| do
+	local army = leader!.army
+	local client = army!.client
+	-- encounter rate is based on tile properties (rarely ... but it is at least in the first Narshe & Figaro zones ...)
+	-- and on whether you have charm bangle equipped.
+	client.worldEncounterStepCounter += 192 * army:getEncounterRate()
+	local r = math.random(0,255)
+	if r >= (client.worldEncounterStepCounter >> 8) then return end
+	client.worldEncounterStepCounter = 0
+
+	-- insert some random monsters
+	-- start up a random battle
+
+	local x,y,z = leader.standPos:unpack()
+	local cubeSideSize = 144
+	x = math.clamp(x, 0, cubeSideSize-1)
+	y = math.clamp(y, 0, cubeSideSize-1)
+	local worldSide = self.voxelmapIndex - voxelmapIndexForName['World of Balance Cube Side 1']
+local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
+	local addr = blobaddr('data', dataBlobIndexForName.worldTilePropLayout) + ((x + cubeSideSize * (y + cubeSideSize * worldSide)) << 2)
+	local v = peekl(addr)
+
+	-- WorldMapTileProps_t:
+	local blocksChocobo = 0 ~= (v & 1)
+	local airshipCantLand = 0 ~= (v & 2)
+	local airshipShadow = (v >> 2) & 3
+	local blocksWalking = 0 ~= (v & 0x10)
+	local forest = 0 ~= (v & 0x20)
+	local monsters = 0 ~= (v & 0x40)
+	local unknown07 = 0 ~= (v & 0x80)
+	local battleBG = (v >> 8) & 0xF
+	local unknown = 0 ~= (v & 0x1000)
+	local veldt = 0 ~= (v & 0x2000)
+	local phoenixCave = 0 ~= (v & 0x4000)
+	local kefkasTower = 0 ~= (v & 0x8000)
+	-- battle group ... points into data 29 ... which then points into data in 26, 27, 28
+	local encounterOptionsIndex = (v >> 16) & 0xFF
+
+	local randomBattleOption = require 'ff6.monster-formations'.randomBattleOptions![1+encounterOptionsIndex]
+
+	--pick a random formation ... (is it 5:5:5:1? I have this in a function somewhere else...)
+	local formationIndex = table.pickRandom(randomBattleOption)
+	if not formationIndex then return end	-- I think it's always there...
+	local chooseFromNextFour = randomBattleOption.chooseFromNextFour
+
+local Army = require 'army'
+local Player = require 'player'
+	local monsterArmy = Army{
+		affiliation = 'evil',
+		player = Player(),	-- dummy player for enemies
+	}
+local box3 = require 'vec.box3'
+local Battle = require 'battle'
+	local battleBox = box3(
+		(leader.standPos - Battle.radius):floor(),
+		(leader.standPos + Battle.radius):floor()
+	)
+
+	local formation = require 'ff6.monster-formations'.formations[1+formationIndex]
+local Monster = require 'monster'
+local monsterStats = require 'monsterstats'.monsterStats
+	local s = ''
+	local sep = ''
+	for j=1,6 do
+		local monsterIndex = formation.monsters[j]
+		if monsterIndex then
+			-- add this monster
+			local e = Monster(
+				table(
+					monsterStats[monsterIndex+1],
+					{
+						stage = self,
+						standPos = leader.standPos + vec3(math.random(-5,5), math.random(-5, 5), 0),
+						dirIndex = math.random(0, 3),
+						army = monsterArmy,
+					}
+				):setmetatable(nil)
+			)
+			-- TODO monster jobs
+			-- until then, just clear the anim to use the spriteIndex
+			e.anim = nil
+			if not battleBox:contains(e.standPos) then
+				battleBox:stretch(e.standPos)
+			end
+		end
+	end
+
+	if #monsterArmy.ents == 0 then return end
+
+	--[[ force only our new monters into our battle
+	Battle{
+		stage = self,
+		bbox = battleBBox,
+		armies = {
+			army,
+			monsterArmy,
+			-- TODO include neighboring players ...
+			-- TODO use
+		},
+	}
+	--]]
+	-- [[ rope in other players nearby
+	-- (notice this might not create the battle if the monsters were placed too far away or something)
+	leader:checkForBattleByProximity(5)
+	--]]
+end
+
 stageArgs:insert{
 	name = "World of Balance Cube",
 	voxelmap = "World of Balance Cube",
@@ -69,7 +177,7 @@ stageArgs:insert{
 	voxelmap = "World of Balance Cube Side 1",
 	sheet = sheetBlobIndexForName!['World of Balance'],
 	palette = paletteBlobIndexForName!['World of Balance'],
-	onClientStep = Stage.onClientStepWorld,
+	onClientStep = onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	drawBackground = Stage.drawBackground_sky,
 	-- TODO all sides onClientExitBorder would be more concise if you had 2D<->3D mapping per-side somewhere ...
@@ -135,7 +243,7 @@ stageArgs:insert{
 	voxelmap = "World of Balance Cube Side 2",
 	sheet = sheetBlobIndexForName!['World of Balance'],
 	palette = paletteBlobIndexForName!['World of Balance'],
-	onClientStep = Stage.onClientStepWorld,
+	onClientStep = onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	drawBackground = Stage.drawBackground_sky,
 	onClientExitBorder = |stage, ent|do	-- remap edges
@@ -179,7 +287,7 @@ stageArgs:insert{
 	voxelmap = "World of Balance Cube Side 3",
 	sheet = sheetBlobIndexForName!['World of Balance'],
 	palette = paletteBlobIndexForName!['World of Balance'],
-	onClientStep = Stage.onClientStepWorld,
+	onClientStep = onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	drawBackground = Stage.drawBackground_sky,
 	onClientExitBorder = |stage, ent|do	-- remap edges
@@ -214,7 +322,7 @@ stageArgs:insert{
 	voxelmap = "World of Balance Cube Side 4",
 	sheet = sheetBlobIndexForName!['World of Balance'],
 	palette = paletteBlobIndexForName!['World of Balance'],
-	onClientStep = Stage.onClientStepWorld,
+	onClientStep = onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	drawBackground = Stage.drawBackground_sky,
 	onClientExitBorder = |stage, ent|do	-- remap edges
@@ -248,7 +356,7 @@ stageArgs:insert{
 	voxelmap = "World of Balance Cube North Pole",
 	sheet = sheetBlobIndexForName!['World of Balance'],
 	palette = paletteBlobIndexForName!['World of Balance'],
-	onClientStep = Stage.onClientStepWorld,
+	onClientStep = onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	drawBackground = Stage.drawBackground_sky,
 	onClientExitBorder = |stage, ent|do	-- remap edges
@@ -284,7 +392,7 @@ stageArgs:insert{
 	voxelmap = "World of Balance Cube South Pole",
 	sheet = sheetBlobIndexForName!['World of Balance'],
 	palette = paletteBlobIndexForName!['World of Balance'],
-	onClientStep = Stage.onClientStepWorld,
+	onClientStep = onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	drawBackground = Stage.drawBackground_sky,
 	onClientExitBorder = |stage, ent|do	-- remap edges
@@ -1263,6 +1371,32 @@ loadStage = |index|do
 				gameState.formationBattle(formationIndex)
 			end)
 		end
+	elseif args.worldRandomBattles then
+		-- mapIndex = 0 or 1
+		local mapIndex = assert(tonumber((args.name:match"^generated maps #(%d+)$")))
+		local x = math.clamp(playerEnt.pos.x, 0, 255) >> 5
+		local y = math.clamp(255 - playerEnt.pos.y, 0, 255) >> 5
+		local sectorIndex = x | (y << 3) | (mapIndex << 6)
+
+		-- TODO this is {grass, forest, desert, dirt}
+		-- and now I have to export the terrain/tile data of the original world maps ...
+		local terrainIndex = 0
+-- ... hmm so much more tempting to just reuse the 6 sides of the cube world map
+-- ... but there's no WoR in it yet ...
+
+		local worldSectorRandomBattlesPerTerrain = require 'ff6.monster-formations'.worldSectorRandomBattlesPerTerrain
+		local worldSectorRandomBattleInfo = worldSectorRandomBattlesPerTerrain![1+sectorIndex]
+		-- 0-255: lookup into randomBattleOptions / game.monsterRandomBattles
+		local battleIndex = worldSectorRandomBattleInfo![1+terrainIndex]
+		-- 0-3: <-> {normal, low, high, none}
+		local encounterRate = 3 & (worldSectorRandomBattleInfo![5] >> (terrainIndex << 1))
+
+		-- pick one from require 'ff6.monster-formations'.randomBattleOptions![1+battleIndex]
+		fork(||do
+			local formationIndex, chooseNextFour = require 'monsterstats'.getMonsterRandomBattleArgs(battleIndex)
+			local gameState = require 'ff6.gamestate'
+			gameState.formationBattle(formationIndex)
+		end)
 	end
 
 	return stage

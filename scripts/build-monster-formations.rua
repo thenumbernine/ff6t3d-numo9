@@ -64,6 +64,25 @@ for _,info in ipairs{
 	fprint()
 end
 
+-- terrain types are, in order, 0-based: {grass, forest, desert, dirt}
+-- 5th is the encoutner-rate (hi-to-lo) dirt:desert:forest:grass 2 bits per type
+fprint'M.worldSectorRandomBattlesPerTerrain = {'
+assert.eq(
+	game.countof(game.worldSectorRandomBattlesPerTerrain),
+	game.countof(game.worldSectorRandomBattleEncounterRatesPerTerrain)
+)
+for i=0,game.countof(game.worldSectorRandomBattlesPerTerrain)-1 do
+	f:write'\t{'
+	for j,terrain in ipairs(game.terrainTypes) do
+		if j > 1 then f:write', ' end
+		f:write(tostring(game.worldSectorRandomBattlesPerTerrain[i][terrain]))
+	end
+	f:write(', ', tostring(game.worldSectorRandomBattleEncounterRatesPerTerrain[i].s[0]))
+	fprint'},'
+end
+fprint'}'
+fprint()
+
 fprint'M.formations = {'
 for i=0,game.numFormations-1 do
 	local formation = game.formations+i
