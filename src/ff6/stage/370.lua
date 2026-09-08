@@ -1,0 +1,38 @@
+-- generated with ff6t3d/scripts/build-stages.lua
+setfenv(1, require 'ff6.stage-env')
+
+-- map 370
+return {
+	name = "generated maps #370",
+	voxelmap = "generated maps #370",
+	sheet = sheetBlobIndexForName!["generated maps #370"],
+	palette = paletteBlobIndexForName!["generated maps #0"] + (0xa00 >> 8),
+	paletteOffset = 0xa00 & 0xff,
+	randomBattleIndex = 159,
+	voxelmapCullSideFlags = 0,
+	drawBackground = Stage.drawBackground_black,
+	onload = |stage|do
+		local npcs = {}
+		stage.npcs = npcs
+
+		-- maps[370].treasures[0] = {pos={x=7, y=6}, flag=185, item="🏹Air Anchor"}
+		Treasure{
+			stage = stage,
+			standPos = vec3(7, 9, 0),
+			treasureFlagIndex = 185,
+			items = {items['🏹Air Anchor']},
+		}
+
+		-- maps[370].doors[0] = {pos={x=7, y=13}, mapIndex=363, destFacingDir=2, unknown_3_6=0, dest={x=10, y=14}}
+		TouchTrigger{
+			stage = stage,
+			pos = vec3(7, 2, 1),
+			size = vec3(1, 1, 1),
+			onPlayerTouch = entranceSetMap{
+				mapIndex = 363,
+				pos = {10, 14},
+				dir = 2,
+			},
+		}
+	end,
+}

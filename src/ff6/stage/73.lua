@@ -1,0 +1,91 @@
+-- generated with ff6t3d/scripts/build-stages.lua
+setfenv(1, require 'ff6.stage-env')
+
+-- map 73
+return {
+	name = "generated maps #73",
+	voxelmap = "generated maps #73",
+	sheet = sheetBlobIndexForName!["generated maps #73"],
+	palette = paletteBlobIndexForName!["generated maps #0"] + (0x280 >> 8),
+	paletteOffset = 0x280 & 0xff,
+	wavyLayer3 = true,
+	randomBattleIndex = 60,
+	voxelmapCullSideFlags = 0,
+	drawBackground = Stage.drawBackground_black,
+	onload = |stage|do
+		local npcs = {}
+		stage.npcs = npcs
+		-- maps[73].npcs[0] = {script=0x05eb3, palette=0x7, flag=0x000, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x2d, y=0x1b, speed=0x0, graphics=109, movement=0x0, spritePriority=0x2, vehicle_or_speed=0x1, direction_or_type=0x2, size_or_talkDoesntTurn=true, layerPriority=0x2, animation=0x2}
+		npcs[1] = Entity{
+			stage = stage,
+			standPos = vec3(45, 36, 0),
+			anim = anims[1+109],
+			palette = paletteBlobIndexForName!['Characters #1'] + (7 >> 4),
+			paletteOffset = (7 & 0xf) << 4,
+			npcFlag = 0,
+			dirIndex = getDirFromFF6(2),
+			walkSpeed = getWalkSpeedFromFF6(0),
+			onAct = |...| npcAct("map73_npc0", ...)
+		}
+
+		-- maps[73].treasures[0] = {pos={x=52, y=14}, flag=19, item="Tincture"}
+		Treasure{
+			stage = stage,
+			standPos = vec3(52, 49, 0),
+			treasureFlagIndex = 19,
+			items = {items['Tincture']},
+		}
+
+		-- maps[73].touchTriggers[0] = {pos={x=47, y=33}, script={lo=24458, hi=0}}
+		TouchTrigger{
+			stage = stage,
+			pos = vec3(47, 30, 1),
+			size = vec3(1, 1, 1),
+			onPlayerTouch = |...| mapTouch("map73_touch0", ...),
+		}
+
+		-- maps[73].touchTriggers[1] = {pos={x=47, y=29}, script={lo=41956, hi=1}}
+		TouchTrigger{
+			stage = stage,
+			pos = vec3(47, 34, 1),
+			size = vec3(1, 1, 1),
+			onPlayerTouch = |...| mapTouch("map73_touch1", ...),
+		}
+
+		-- maps[73].doors[0] = {pos={x=41, y=14}, mapIndex=72, destFacingDir=2, unknown_3_6=0, dest={x=4, y=5}}
+		TouchTrigger{
+			stage = stage,
+			pos = vec3(41, 49, 1),
+			size = vec3(1, 1, 1),
+			onPlayerTouch = entranceSetMap{
+				mapIndex = 72,
+				pos = {4, 5},
+				dir = 2,
+			},
+		}
+
+		-- maps[73].doors[1] = {pos={x=55, y=32}, mapIndex=72, destFacingDir=2, unknown_3_6=0, dest={x=10, y=3}}
+		TouchTrigger{
+			stage = stage,
+			pos = vec3(55, 31, 1),
+			size = vec3(1, 1, 1),
+			onPlayerTouch = entranceSetMap{
+				mapIndex = 72,
+				pos = {10, 3},
+				dir = 2,
+			},
+		}
+
+		-- maps[73].doors[2] = {pos={x=47, y=40}, mapIndex=71, destFacingDir=2, unknown_3_6=0, dest={x=11, y=49}}
+		TouchTrigger{
+			stage = stage,
+			pos = vec3(47, 23, 1),
+			size = vec3(1, 1, 1),
+			onPlayerTouch = entranceSetMap{
+				mapIndex = 71,
+				pos = {11, 49},
+				dir = 2,
+			},
+		}
+	end,
+}

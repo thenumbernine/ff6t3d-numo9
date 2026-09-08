@@ -363,6 +363,8 @@ while partySetChars is temporary for cutscenes
 
 but sometimes this is called with preceding/interspersed 255's,
 meaning it looks like it is used for rearranging the party?
+
+TODO does this set view.manual = false?
 --]]
 partySetChars = |...|do
 print('partySetChars', ...)
@@ -984,19 +986,31 @@ loadGame = ||do print'loadGame' end
 restoreGame = ||do print'restoreGame' end
 
 
-local parentMapInfo
-setParentMap = |args|do parentMapInfo = args end
+--[[
+args:
+	mapIndex
+	dir
+	pos = {x,y}
+--]]
+setParentMap = |args|do
+print('setParentMap', args!.mapIndex, args!.pos[1], args!.pos[2])
+	gameState.parentMapIndex = args!.mapIndex
+	gameState.parentMapPos:set(args!.pos)
+	-- dir? or meh?
+end
 
 -- this is supposed to modify tiles, but meh
 setMapLayer = ||do end
 refreshMapLayerChanges = ||do end
 changeLayerPriority = |layerIndex|do end
+scrollBackgroundLayer = |args|do end
 
 playSong = |songIndex| do end
 playSound = |sfxIndex| do end
 spcInterrupt = ||do end
 fadeInSong = |args|do end	-- TODO
 fadeOutSong = |args|do end
+fadeInPrevSong = |args|do end
 
 local fadeThread	-- drawThreads
 fadeAmount = 1	--- start fully black
@@ -1347,33 +1361,29 @@ waitForDialogWindow=|| do
 end
 
 
-openSelectPartyMenu = |...|do
-	print('openSelectPartyMenu', ...)
+openSelectPartyMenu = |...|print('openSelectPartyMenu', ...)
+openShopMenu = |shopIndex|print('openShopMenu', shopIndex)
+openColosseumMenu = ||print('openColosseumMenu')
+colosseumBattle = ||print'colosseumBattle'
+openFinalBattleMenu = ||print('openFinalBattleMenu')
+showPyramidObject = |arg|print('showPyramidObject', arg)
+hidePyramidObject = ||print'hidePyramidObject'
+changeToChip = ||print'changeToShip'
+figaroSubmerge = ||print'figaroSubmerge'
+figaroEmerge = ||print'figaroEmerge'
+
+
+-- put world scripts in blocks
+worldScript=|args|do
+	local objIndex = gameState.partyCharIndexes[gameState.currentPartyIndex][1]
+	-- can I guarantee first partyCharIndexes[currentPartyIndex] will exist?
+	-- or should I search for the first non-255 value?
+	if objIndex == 255 then
+		print'!!!!!!!!!! FIXME worldScript has bad objIndex !!!!!!!!!!'
+	end
+	args!.cb(objIndex)
 end
 
-openShopMenu = |shopIndex|do
-	print('openShopMenu', shopIndex)
-end
-
-openColosseumMenu = ||do
-	print('openColosseumMenu')
-end
-
-colosseumBattle = ||do
-	print'colosseumBattle'
-end
-
-openFinalBattleMenu = ||do
-	print('openFinalBattleMenu')
-end
-
-showPyramidObject = |arg|do
-	print('showPyramidObject', arg)
-end
-
-hidePyramidObject = ||do
-	print'hidePyramidObject'
-end
 
 
 -- args.eventBattleOptionsIndex is 0-based

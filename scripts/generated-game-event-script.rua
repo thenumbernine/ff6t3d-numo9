@@ -16118,16 +16118,18 @@ end -- return
 setMap{mapIndex=231, zUpper=true, dir=0, pos={0x19, 0x30}, useStartEvent=true}
 return
 map237_touch1=||do
-	if mapFlagGet(272) then goto _0a5f83 end
-	if mapFlagGet(87) then goto _0a5f7c end
+	if mapFlagGet(272) then
+		--_0a5f83
+		setMap{mapIndex=231, zUpper=true, dir=0, pos={0x07, 0x30}, useStartEvent=true}
+		return
+	end
+	if mapFlagGet(87) then
+		--_0a5f7c
+		setMap{mapIndex=233, zUpper=true, dir=0, pos={0x07, 0x30}, useStartEvent=true}
+		return
+	end
 	setMap{mapIndex=234, zUpper=true, dir=0, pos={0x07, 0x30}, useStartEvent=true}
 end
-::_0a5f7c::
-setMap{mapIndex=233, zUpper=true, dir=0, pos={0x07, 0x30}, useStartEvent=true}
-end -- return
-::_0a5f83::
-setMap{mapIndex=231, zUpper=true, dir=0, pos={0x07, 0x30}, useStartEvent=true}
-return
 map73_touch0=||do
 	if mapFlagGet(177) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -20893,7 +20895,44 @@ map94_touch2=map94_touch3:=||do
 end
 map94_touch4=||do
 	if mapFlagGet(256) or mapFlagGet(16) then return end
-	if not mapFlagGet(432) then goto _0a814e end
+	if not mapFlagGet(432) then
+		--_0a814e
+		if not mapFlagGet(496) then return end
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objMove(objIndex, 2, 1)
+		end}
+		sleep(8/4)
+		SetPartyForCharFlag()
+		partySetChars(4, 255, 255, 255)
+		objSetSolid(49, false)
+		objSetSolid(50, false)
+		objSetSolid(51, false)
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objMove(objIndex, 0, 3)
+			sleep(8/15)
+			objSetDir(objIndex, 3)
+			sleep(1/15)
+			objSetDir(objIndex, 2)
+			sleep(16/15)
+			objAction(objIndex, 35, false)
+		end}
+		dialog("[EDGAR]: [SABIN]…he was…here?!", {bottomOfScreen=true})
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objMove(objIndex, 2, 3)
+			objSetVisible(objIndex, false)
+		end}
+		sortObjects()
+		mapFlagSet(774, true)
+		PartyHideAllExceptLeaderAndGiveUserControl()
+		objSetSolid(49, true)
+		objSetSolid(50, true)
+		objSetSolid(51, true)
+		setMap{mapIndex=93, zUpper=true, dir=2, pos={0x07, 0x0b}}
+		mapFlagSet(496, true)
+		mapFlagSet(256, true)
+		mapFlagSet(496, false)
+		return
+	end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 2)
 	end}
@@ -20945,42 +20984,6 @@ map94_touch4=||do
 		objSetDir(objIndex, 0)
 	end}
 end
-::_0a814e::
-if not mapFlagGet(496) then return end
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objMove(objIndex, 2, 1)
-end}
-sleep(8/4)
-SetPartyForCharFlag()
-partySetChars(4, 255, 255, 255)
-objSetSolid(49, false)
-objSetSolid(50, false)
-objSetSolid(51, false)
-objScript{objIndex=4, block=true, cb=|objIndex|do
-	objMove(objIndex, 0, 3)
-	sleep(8/15)
-	objSetDir(objIndex, 3)
-	sleep(1/15)
-	objSetDir(objIndex, 2)
-	sleep(16/15)
-	objAction(objIndex, 35, false)
-end}
-dialog("[EDGAR]: [SABIN]…he was…here?!", {bottomOfScreen=true})
-objScript{objIndex=4, block=true, cb=|objIndex|do
-	objMove(objIndex, 2, 3)
-	objSetVisible(objIndex, false)
-end}
-sortObjects()
-mapFlagSet(774, true)
-PartyHideAllExceptLeaderAndGiveUserControl()
-objSetSolid(49, true)
-objSetSolid(50, true)
-objSetSolid(51, true)
-setMap{mapIndex=93, zUpper=true, dir=2, pos={0x07, 0x0b}}
-mapFlagSet(496, true)
-mapFlagSet(256, true)
-mapFlagSet(496, false)
-end -- return
 map93_npc0=||do
 	if mapFlagGet(496) then return end
 	MoveToFaceUpAtNPC()

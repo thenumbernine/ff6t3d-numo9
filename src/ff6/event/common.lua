@@ -387,6 +387,16 @@ NotEnoughGP=||do
 	dialog("……Not enough money.", {bottomOfScreen=true})
 end
 
+-- recovery spring...
+-- used by map70_touch2, map73_touch0, map133_touch0, map133_touch5
+_0ba3ec=||do
+	playSound(233)
+	flashScreenColor(224)
+	sleep(1/2)
+	_0acfbd()
+	dialog"Recovery spring"
+end
+
 --_0c9aeb:
 SavePoint=||do
 	if mapFlagGet(mapFlagIndex.somethingAboutSavePoints_437) then return end

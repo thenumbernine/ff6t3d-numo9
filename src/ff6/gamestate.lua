@@ -64,6 +64,7 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	NarsheCaves_3Way_DoBattle = 303,
 	NarsheGuards4 = 304,
 	somethingAboutSavePoints_307 = 307,
+	howToRideChocobo = 308,
 
 	charSwitchFlags = 416,		-- 16 flags, 416-431 - used in charSwitch() based on which characters are present
 	charSwitch_terra = 416,
@@ -465,7 +466,18 @@ args:
 gameState.setMap = |args|do
 	-- floor() so tostring() doesn't append .0
 	local mapIndex = math.floor(args!.mapIndex)
-print('setMap mapIndex='..tostring(mapIndex)..' useStartEvent='..tostring(args.useStartEvent)..' async='..tostring(args.async))
+	-- pos in original coords (y-flipped from numo9 voxelmap coords)
+	local destPos = vec2(args!.pos)
+
+print('setMap mapIndex='..tostring(mapIndex)
+	..' pos='..destPos
+	..' dir='..tostring(args.dir)
+	..(args.useStartEvent and ' useStartEvent' or '')
+	..(args.async and ' async' or '')
+	..(args.setParentMap and ' setParentMap' or '')
+	..(args.showDestName and ' showDestName' or '')
+	..(args.entrance and ' entrance' or '')
+)
 	local client = gameState.client
 
 -- [[ if we're changing maps then kill all our obj scripts ... ? or not?
@@ -485,7 +497,8 @@ print('setMap mapIndex='..tostring(mapIndex)..' useStartEvent='..tostring(args.u
 			return
 		end
 		mapIndex = gameState.parentMapIndex
-		print('setMap to parent map', mapIndex)
+		destPos:set(gameState.parentMapPos)
+		print('setMap to parent mapIndex', mapIndex, 'pos', destPos)
 	end
 	if args.setParentMap then
 		-- maybe we don't want to hold onto the stage here?
@@ -507,6 +520,7 @@ print('setMap mapIndex='..tostring(mapIndex)..' useStartEvent='..tostring(args.u
 				gameState.view.standPos.x,
 				sy-1-gameState.view.standPos.y
 			)
+			print('setMap setting parent mapIndex', gameState.parentMapIndex, gameState.parentMapPos)
 		end
 	end
 
@@ -519,30 +533,30 @@ print('setMap mapIndex='..tostring(mapIndex)..' useStartEvent='..tostring(args.u
 	-- and move all previously createObj'd objs into it ...
 	-- or just move the clients army into it?
 	-- note there is a separate move-party-to-map command...
-	local destPos = vec3(
-		args.pos[1],
-		gameState.currentStage.size.y-1-args.pos[2],
+	local yFlippedDestPos = vec3(
+		destPos.x,
+		gameState.currentStage.size.y-1-destPos.y,
 		0)
-	gameState.view.army:moveToStage(gameState.currentStage, destPos)	-- necessary or nah?
-	gameState.view:setStandPos(destPos:unpack())
+	gameState.view.army:moveToStage(gameState.currentStage, yFlippedDestPos)	-- necessary or nah?
+	gameState.view:setStandPos(yFlippedDestPos:unpack())
 
 	client.stage = gameState.currentStage	-- client always use this stage, regardless of his army/ents
 
-	client.view.destCenter:set(destPos)
+	client.view.destCenter:set(yFlippedDestPos)
 	-- move all? current? any?
 	-- hmm but don't set the entities positions? I guess? or do?
 	local charPoss = characters:mapi(|ch| ch.standPos:clone())
 	for i=1,3 do
 		-- only move client armies to currentStage upon setMap
-		client.armies[i]:moveToStage(gameState.currentStage, destPos)
+		client.armies[i]:moveToStage(gameState.currentStage, yFlippedDestPos)
 	end
 	-- move view army to stage too?
-	client.armies[5]:moveToStage(gameState.currentStage, destPos)
+	client.armies[5]:moveToStage(gameState.currentStage, yFlippedDestPos)
 	for i=1,16 do
 		-- preserve characater positions?
 		--characters[i]:setStandPos(charPoss[i]:unpack())
 		-- or reset all to map start pos?
-		characters[i]:setStandPos(destPos:unpack())
+		characters[i]:setStandPos(yFlippedDestPos:unpack())
 	end
 	-- setup voxel flags, bg, etc
 	client:refreshStage(gameState.currentStage)

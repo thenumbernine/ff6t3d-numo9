@@ -24,6 +24,11 @@ local _0ad4be=||do
 	setMapLayer{layer=3, x=27, y=38, w=2, h=2, data={66, 0, 69, 67}, refresh=true}
 end
 
+-- map55 only:
+local _0ad04f=||do
+	setMapLayer{layer=1, x=32, y=24, w=3, h=2, data={8, 9, 10, 24, 25, 26}, refresh=true}
+end
+
 map55_npc3=||do
 	if not mapFlagGet(504) then
 		setCharSwitchFlags(0xde)
@@ -481,10 +486,12 @@ map55_npc3=||do
 		scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=0}
 		mapFlagSet(267, false)
 		setMap{mapIndex=0, dir=0, pos={0x40, 0x4c}, async=true}
-		miniMapVisible = true
-		objSetVisible(objIndex, false)
-		figaroSubmerge()
-		sleep(16/60)
+		worldScript{cb=|objIndex|do
+			miniMapVisible = true
+			objSetVisible(objIndex, false)
+			figaroSubmerge()
+			sleep(16/60)
+		end}
 		setMap{mapIndex=55, zUpper=true, dir=2, pos={0x20, 0x33}, noFadeIn=true}
 		objSetVisible(49, true)
 		objSetVisible(21, false)
@@ -1333,11 +1340,6 @@ map55_touch3=||do
 			PartyHideAllExceptLeaderAndGiveUserControl()
 		end},
 	}
-end
-
--- map55 only:
-local _0ad04f=||do
-	setMapLayer{layer=1, x=32, y=24, w=3, h=2, data={8, 9, 10, 24, 25, 26}, refresh=true}
 end
 
 -- also called by map59_npc3 ... should I put it in figaro castle common?

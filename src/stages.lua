@@ -1339,8 +1339,10 @@ require 'stageargs_tutorial_house'(stageArgs)
 		end,
 	}
 
-require 'ff6.stages'(stageArgs)
-
+	-- add autogen 2D game levels:
+	for i=0,414 do
+		stageArgs:insert(require('ff6.stage.'..i))
+	end
 end
 
 for index,args in ipairs(stageArgs) do

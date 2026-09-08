@@ -70,13 +70,11 @@ entranceSetMap = |args| |touchTriggerEnt, who| do
 	local client = army.client
 	if not client then return end
 
-print('entranceSetMap', args.mapIndex)
-	setMap{
-		mapIndex = args!.mapIndex,
-		pos = args!.pos,	-- not flipped so setMap() can flip it
-		dir = args!.dir,
-		entrance = true,
-	}
+	assert(not getmetatable(args), "something is going to go wrong")
+	local args = table(args):setmetatable(nil)
+	args.entrance = true
+	-- notice args.pos is not flipped (i.e. in original game coords) so setMap() can flip it
+	setMap(args)
 end
 
 return env

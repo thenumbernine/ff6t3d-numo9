@@ -1,6 +1,6 @@
 return |env|do setfenv(1, env)
 ---------------- map71_ ----------------
--- Cave to South Figaro
+-- Cave to South Figaro: Outside
 
 map71_npc1=||do
 	_0a8482()
