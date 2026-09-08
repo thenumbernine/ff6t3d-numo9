@@ -502,7 +502,7 @@ print('setMap mapIndex='..tostring(mapIndex)..' useStartEvent='..tostring(args.u
 			local stageArgs = Stages.stageArgs![Stages.stageIndexForName!['generated maps #'..gameState.parentMapIndex]]
 			local voxelmapIndex = stageArgs!.voxelmapIndex
 			local voxelmapAddr = blobaddr('voxelmap', voxelmapIndex)
-			local sx, sy = peekl(voxelmapAddr), voxelmapAddr(voxelmapAddr+4)
+			local sx, sy = peekl(voxelmapAddr), peekl(voxelmapAddr+4)
 			gameState.parentMapPos:set(
 				gameState.view.standPos.x,
 				sy-1-gameState.view.standPos.y

@@ -42,4 +42,9 @@ nextdatapath():write(ffi.string(rom+0x0f5800, 0x80))			-- probs that goes with "
 nextdatapath():write(ffi.string(rom+0x127000, 0x820))		-- monsterSprites 5[0x1a0]
 
 -- TODO world tile props...
+-- next blobs:
+-- - map0_tileprops
+-- - map1_tileprops
+-- - map0_layout
+-- - map1_layout
 error('TODO the-world-is-cube stuff to make sure I can gen the rest in-order... this is becoming a mess...')

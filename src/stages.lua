@@ -3,7 +3,38 @@ local vec3 = require 'vec.vec3'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
+local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local Stage = require 'stage'
+-- all for random monster battles in vanilla game...
+local fork = require 'util'.fork
+local Army = require 'army'
+local Player = require 'player'
+local box3 = require 'vec.box3'
+local Battle = require 'battle'
+local Monster = require 'monster'
+local monsterStats = require 'monsterstats'.monsterStats
+local getMonsterRandomBattleArgs = require 'monsterstats'.getMonsterRandomBattleArgs
+local randomBattleOptions = require 'ff6.monster-formations'.randomBattleOptions
+local formations = require 'ff6.monster-formations'.formations
+local worldSectorRandomBattlesPerTerrain = require 'ff6.monster-formations'.worldSectorRandomBattlesPerTerrain
+
+
+-- used for the autogen 2D WoB WoR monsters
+local map0LayoutDataBlobIndex = dataBlobIndexForName!.map0_layout
+assert.eq(blobsize('data', map0LayoutDataBlobIndex+0), 256*256)
+assert.eq(blobsize('data', map0LayoutDataBlobIndex+1), 256*256)
+local mapLayoutDataBlobAddrs = {
+	[0] = blobaddr('data', map0LayoutDataBlobIndex+0),
+	[1] = blobaddr('data', map0LayoutDataBlobIndex+1),
+}
+
+local map0TilePropsDataBlobIndex = dataBlobIndexForName!.map0_tileprops
+assert.eq(blobsize('data', map0TilePropsDataBlobIndex+0), 256*2)
+assert.eq(blobsize('data', map0TilePropsDataBlobIndex+1), 256*2)
+local mapTilePropsDataBlobAddrs = {
+	[0] = blobaddr('data', map0TilePropsDataBlobIndex+0),
+	[1] = blobaddr('data', map0TilePropsDataBlobIndex+1),
+}
 
 -- defined later
 local loadStage, unloadStage
@@ -35,16 +66,22 @@ stageArgs:insert{
 
 -------------------------------- WOB WORLD MAP --------------------------------
 
--- not called unless you assign onClientStep to this:
-local onClientStepWorld = |:,leader| do
+-- used here and in the autogen levels onClientStep
+local entStepShouldBattle = |leader|do
 	local army = leader!.army
 	local client = army!.client
 	-- encounter rate is based on tile properties (rarely ... but it is at least in the first Narshe & Figaro zones ...)
 	-- and on whether you have charm bangle equipped.
 	client.worldEncounterStepCounter += 192 * army:getEncounterRate()
 	local r = math.random(0,255)
-	if r >= (client.worldEncounterStepCounter >> 8) then return end
+	if r >= (client.worldEncounterStepCounter >> 8) then return false end
 	client.worldEncounterStepCounter = 0
+	return true
+end
+
+-- not called unless you assign onClientStep to this:
+local onClientStepWorld = |:,leader| do
+	if not entStepShouldBattle(leader) then return end
 
 	-- insert some random monsters
 	-- start up a random battle
@@ -54,7 +91,6 @@ local onClientStepWorld = |:,leader| do
 	x = math.clamp(x, 0, cubeSideSize-1)
 	y = math.clamp(y, 0, cubeSideSize-1)
 	local worldSide = self.voxelmapIndex - voxelmapIndexForName['World of Balance Cube Side 1']
-local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 	local addr = blobaddr('data', dataBlobIndexForName.worldTilePropLayout) + ((x + cubeSideSize * (y + cubeSideSize * worldSide)) << 2)
 	local v = peekl(addr)
 
@@ -74,29 +110,23 @@ local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 	-- battle group ... points into data 29 ... which then points into data in 26, 27, 28
 	local encounterOptionsIndex = (v >> 16) & 0xFF
 
-	local randomBattleOption = require 'ff6.monster-formations'.randomBattleOptions![1+encounterOptionsIndex]
 
 	--pick a random formation ... (is it 5:5:5:1? I have this in a function somewhere else...)
+	local randomBattleOption = randomBattleOptions![1+encounterOptionsIndex]
 	local formationIndex = table.pickRandom(randomBattleOption)
 	if not formationIndex then return end	-- I think it's always there...
+	local formation = formations![1+formationIndex]
 	local chooseFromNextFour = randomBattleOption.chooseFromNextFour
 
-local Army = require 'army'
-local Player = require 'player'
 	local monsterArmy = Army{
 		affiliation = 'evil',
 		player = Player(),	-- dummy player for enemies
 	}
-local box3 = require 'vec.box3'
-local Battle = require 'battle'
 	local battleBox = box3(
 		(leader.standPos - Battle.radius):floor(),
 		(leader.standPos + Battle.radius):floor()
 	)
 
-	local formation = require 'ff6.monster-formations'.formations[1+formationIndex]
-local Monster = require 'monster'
-local monsterStats = require 'monsterstats'.monsterStats
 	local s = ''
 	local sep = ''
 	for j=1,6 do
@@ -130,7 +160,7 @@ local monsterStats = require 'monsterstats'.monsterStats
 		stage = self,
 		bbox = battleBBox,
 		armies = {
-			army,
+			leader!.army,
 			monsterArmy,
 			-- TODO include neighboring players ...
 			-- TODO use
@@ -1192,7 +1222,7 @@ require 'stageargs_tutorial_house'(stageArgs)
 			if r >= (client.worldEncounterStepCounter >> 8) then return end
 			client.worldEncounterStepCounter = 0
 
-			-- pick from require 'monster-formations'.randomBattleOptions[1+0x39]
+			-- pick from randomBattleOptions[1+0x39]
 			Stage.battleAgainstFormation(client, 0x39)
 		end,
 
@@ -1353,50 +1383,53 @@ loadStage = |index|do
 	local randomBattleIndex = args.randomBattleIndex
 	if randomBattleIndex then
 		assert.eq(stage.onClientStep, nil, "can't randomBattleIndex and onClientStep, TODO just fwd one to the other")
-		-- hmm why is this not getting called...
 		stage.onClientStep = |:, playerEnt|do
-			local army = playerEnt!.army
-			local client = army!.client
-			-- encounter rate is based on tile properties (rarely ... but it is at least in the first Narshe & Figaro zones ...)
-			-- and on whether you have charm bangle equipped.
-			client.worldEncounterStepCounter += 192 * army:getEncounterRate()
-			local r = math.random(0,255)
-			if r >= (client.worldEncounterStepCounter >> 8) then return end
-			client.worldEncounterStepCounter = 0
+			if not entStepShouldBattle(playerEnt) then return end
 
-			local fork = require 'util'.fork
 			fork(||do
-				local formationIndex, chooseNextFour = require 'monsterstats'.getMonsterRandomBattleArgs(randomBattleIndex)
+				local formationIndex, chooseNextFour = getMonsterRandomBattleArgs(randomBattleIndex)
 				local gameState = require 'ff6.gamestate'
 				gameState.formationBattle(formationIndex)
 			end)
 		end
 	elseif args.worldRandomBattles then
+		assert.eq(stage.onClientStep, nil, "can't randomBattleIndex and onClientStep, TODO just fwd one to the other")
 		-- mapIndex = 0 or 1
 		local mapIndex = assert(tonumber((args.name:match"^generated maps #(%d+)$")))
-		local x = math.clamp(playerEnt.pos.x, 0, 255) >> 5
-		local y = math.clamp(255 - playerEnt.pos.y, 0, 255) >> 5
-		local sectorIndex = x | (y << 3) | (mapIndex << 6)
+		assert(mapIndex == 0 or mapIndex == 1, "worldRandomBattles only works for mapIndex 0 or 1, got "..tostring(mapIndex))
+		local terrainForBattleBG = {[0]=0, 1, 2, 1, 0, 3, 0, 0}
+		stage.onClientStep = |:, playerEnt|do
+			if not entStepShouldBattle(playerEnt) then return end
 
-		-- TODO this is {grass, forest, desert, dirt}
-		-- and now I have to export the terrain/tile data of the original world maps ...
-		local terrainIndex = 0
--- ... hmm so much more tempting to just reuse the 6 sides of the cube world map
--- ... but there's no WoR in it yet ...
+			local x = math.floor(math.clamp(playerEnt.pos.x, 0, 255))
+			local y = math.floor(math.clamp(255 - playerEnt.pos.y, 0, 255))
 
-		local worldSectorRandomBattlesPerTerrain = require 'ff6.monster-formations'.worldSectorRandomBattlesPerTerrain
-		local worldSectorRandomBattleInfo = worldSectorRandomBattlesPerTerrain![1+sectorIndex]
-		-- 0-255: lookup into randomBattleOptions / game.monsterRandomBattles
-		local battleIndex = worldSectorRandomBattleInfo![1+terrainIndex]
-		-- 0-3: <-> {normal, low, high, none}
-		local encounterRate = 3 & (worldSectorRandomBattleInfo![5] >> (terrainIndex << 1))
+			local tileIndex = peek(mapLayoutDataBlobAddrs![mapIndex] + (x | (y << 8)))
+			local tileProps = peekw(mapTilePropsDataBlobAddrs![mapIndex] + (tileIndex << 1))
+			local battleBG = 0xf & (tileProps >> 8)
 
-		-- pick one from require 'ff6.monster-formations'.randomBattleOptions![1+battleIndex]
-		fork(||do
-			local formationIndex, chooseNextFour = require 'monsterstats'.getMonsterRandomBattleArgs(battleIndex)
-			local gameState = require 'ff6.gamestate'
-			gameState.formationBattle(formationIndex)
-		end)
+			-- this is {grass, forest, desert, dirt}
+			-- and now I have to export the terrain/tile data of the original world maps ...
+			local terrainIndex = terrainForBattleBG![battleBG]
+
+			local sx = x >> 5
+			local sy = y >> 5
+			local sectorIndex = sx | (sy << 3) | (mapIndex << 6)
+
+			local worldSectorRandomBattleInfo = worldSectorRandomBattlesPerTerrain![1+sectorIndex]
+			-- 0-255: lookup into randomBattleOptions / game.monsterRandomBattles
+			local battleIndex = worldSectorRandomBattleInfo![1+terrainIndex]
+
+			-- 0-3: <-> {normal, low, high, none}
+			local encounterRate = 3 & (worldSectorRandomBattleInfo![5] >> (terrainIndex << 1))
+
+			-- pick one from randomBattleOptions![1+battleIndex]
+			fork(||do
+				local formationIndex, chooseNextFour = getMonsterRandomBattleArgs(battleIndex)
+				local gameState = require 'ff6.gamestate'
+				gameState.formationBattle(formationIndex)
+			end)
+		end
 	end
 
 	return stage

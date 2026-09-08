@@ -26,6 +26,9 @@ battleFlagSet = require 'ff6.gamestate'.battleFlagSet
 battleFlagToggle = require 'ff6.gamestate'.battleFlagToggle
 characters = require 'ff6.gamestate'.characters
 
+getObj = require 'ff6.event-env'.getObj
+
+
 -- 0-5 placeholder for targeting to do a lookup in the battle's monster's .formationPlace
 enemyFormationSlot = range(0,5):mapi(|i| ({}, i)):setmetatable(nil)
 

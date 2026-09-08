@@ -18,8 +18,10 @@ local dataBlobNameForIndex = {
 	'battleAnimScripts',				-- 7
 	'worldTilePropLayout',				-- 8	-- this is for cube-world's 6 sides 6x144x144xU32
 	'monsterSprites',					-- 9
-
-	'origWorldTilePropsLayout',			-- 10	-- this is for vanilla's WoB/WoR 2x256x256 tile data ...
+	'map0_tileprops',					-- 10 - map0_tileprops uint16_t[256] - WoB's tile props table
+	'map1_tileprops',					-- 11 - map1_tileprops uint16_t[256] - WoR's " " " "
+	'map0_layout',						-- 12 - map0_layout uint8_t[256][256] - WoB's 256x256 tile data
+	'map1_layout',						-- 13 - map1_layout uint8_t[256][256] - WoR's " " " "
 }
 local dataBlobIndexForName = table.map(dataBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 

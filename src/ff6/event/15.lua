@@ -79,6 +79,7 @@ map15_npc2=||do
 	playSound(217)
 	sleep(1/2)
 end
+
 map15_touch0=map15_touch1:=map15_touch2:=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=16, dir=2, pos={0x08, 0x09}}

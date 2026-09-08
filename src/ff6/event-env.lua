@@ -234,6 +234,7 @@ charSetName=|charIndex, nameIndex|do
 end
 
 charNameChange=|charIndex|do
+	print('charNameChange', charIndex)
 	local obj = getObj(charIndex)
 	if not obj then return end
 	-- TODO let the user change names
@@ -860,6 +861,10 @@ objSetFullHPMP=|objIndex|do
 	objIncMP(objIndex, math.huge)
 end
 
+objOptEquip = |objIndex|do
+	print('objOptEquip', objIndex)
+end
+
 -- vanilla game effect flags
 local effectFlagNames = table{
 	-- ff6.util.Effect1
@@ -972,10 +977,12 @@ end
 
 
 cutscene = |...|do
-	print('TODO cutscene', ...)
+	print('cutscene', ...)
 end
-loadGame = ||do end
-restoreGame = ||do end
+
+loadGame = ||do print'loadGame' end
+restoreGame = ||do print'restoreGame' end
+
 
 local parentMapInfo
 setParentMap = |args|do parentMapInfo = args end
@@ -1338,6 +1345,36 @@ waitForDialogWindow=|| do
 	lastWin?:doModal()
 	lastWin = nil
 end
+
+
+openSelectPartyMenu = |...|do
+	print('openSelectPartyMenu', ...)
+end
+
+openShopMenu = |shopIndex|do
+	print('openShopMenu', shopIndex)
+end
+
+openColosseumMenu = ||do
+	print('openColosseumMenu')
+end
+
+colosseumBattle = ||do
+	print'colosseumBattle'
+end
+
+openFinalBattleMenu = ||do
+	print('openFinalBattleMenu')
+end
+
+showPyramidObject = |arg|do
+	print('showPyramidObject', arg)
+end
+
+hidePyramidObject = ||do
+	print'hidePyramidObject'
+end
+
 
 -- args.eventBattleOptionsIndex is 0-based
 -- only 'args.eventBattleOptionsIndex' used for eventBattleOptions getting formationIndex

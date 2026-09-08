@@ -250,18 +250,21 @@ _0acfe6=||do
 	objIncMP(52, 1)
 end
 
+-- fade background before introducing character and adding them to the party
 -- called by map23, map57, map115, map209, etc
 _0ad00f=||do
 	for i=1,31 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
 	end
 end
+
 -- called by map23, map57
 _0ad015=||do
 	for i=1,31 do
 		changeBackgroundPalette{func=6, color=7, intensity=3}
 	end
 end
+
 --_0b2e2b:
 PartySetSolid=||do
 	objSetSolid(49, true)
@@ -427,11 +430,11 @@ MagiciteGhost=||do
 	)
 end
 
--- fade background before introducing character and adding them to the party
-_0ad00f=||do
-	for i=1,31 do
-		changeBackgroundPalette{func=4, color=7, intensity=3}
-	end
+_0cd2e4=||do
+	dialog"Wanna know how to ride a chocobo?"
+	sleep(1/2)
+	dialog"Press the A Button, or up on the Control Pad, to go forward.\nSteer with the Control Pad.[CLEAR]Press the B Button to dismount. Careful! Once you get off, the bird'll return to its pen!"
+	mapFlagSet(308, true)
 end
 
 end	-- setfenv
