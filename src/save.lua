@@ -805,11 +805,6 @@ end
 			trace('!!! WARNING !!! map had a start-script.  Saving then reloading will skip its contents.  This might be a bad idea...')
 		end
 
-print('#client.armies', #self.armies)
-for i,army in ipairs(self.armies) do
-	print('#client.armies['..i..'].ents', #self.armies[i].ents)
-end
-
 		-- TODO offset for save file #
 		local addr = persistBlobAddr
 
@@ -1085,6 +1080,19 @@ trace'!!! how did you get so many units in your team? !!!'
 		--]]
 
 		reportfield('done', 0)
+
+
+-- sometimes view gets lost, and if it saves view lost then the save file won't load ...
+print('#client.armies', #self.armies)
+for i,army in ipairs(self.armies) do
+	print('#client.armies['..i..'].ents', #self.armies[i].ents)
+end
+if not self.armies[5] then
+	print('!!! DANGER !!! lost armies[5], the view-army')
+elseif #self.armies[5].ents == 0 then
+	print('!!! DANGER !!! lost armies[5].ents[1], the view-entity')
+end
+
 	end
 end, |err| do
 	trace(err..'\n'..traceback())
