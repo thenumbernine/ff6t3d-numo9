@@ -554,11 +554,12 @@ objAction = |objIndex, actionIndex, hflip| do
 	if info.dir then obj.dirIndex = info.dir end
 	if info.seq then
 		-- ... for how long?
-		obj:runAnim(info.seq)
+		obj:runAnim(
+			info.seq,
+			10	-- how many frames?
+		)
 		--obj.seq = info.seq
 	end
-	-- TODO block until done?
-	sleep(.125)
 end
 
 objEnableCollisionEvent = |objIndex, enabled|do

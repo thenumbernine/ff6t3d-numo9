@@ -1294,13 +1294,12 @@ Battle.castSpellNow = |:,args|do
 	local tiles = areaGenerator(targetPos)
 
 	local targetedEnts = self:entsOnTiles(tiles)
-	local hitEnts = table(targetedEnts)
-	for i=#hitEnts,1,-1 do
-		local hitEnt = hitEnts[i]
-		-- HERE filter out live/dead units too
-		if spell.alliesOnly and hitEnt.army ~= caster.army then hitEnts:remove(i) end
-		if spell.enemiesOnly and hitEnt.army == caster.army then hitEnts:remove(i) end
-	end
+	local hitEnts = table(targetedEnts):filteri(|hitEnt|do
+		-- FIXME HERE filter out live/dead units too
+		if spell.alliesOnly and hitEnt.army ~= caster.army then return false end
+		if spell.enemiesOnly and hitEnt.army == caster.army then return false end
+		return true
+	end)
 
 	-- if theres an animation for the spell to play ...
 	-- TODO specify per-ent animations vs per-spell animations, or both
@@ -1330,18 +1329,15 @@ Battle.castSpellNow = |:,args|do
 	-- after all clients are done showing effects...
 	-- if castSpell says it missed then remove from hitEnts
 	-- (any harm in processing them in reverse-order?)
-	for i=#hitEnts,1,-1 do
-		local hitEnt = hitEnts[i]
-		if not calc:castSpell(
+	hitEnts = hitEnts:filteri(|hitEnt|
+		calc:castSpell(
 			hitEnt,		-- target
 			caster,		-- caster
 			spell,		-- spell
 			false,		-- inmenu
 			false		-- multiple targets <-> half damage ... should I even do this ever?
-		) then
-			hitEnts:remove(i)
-		end
-	end
+		)
+	)
 
 	-- run any AI counters
 	-- same as attackTile for physical attacks...
@@ -1350,7 +1346,6 @@ Battle.castSpellNow = |:,args|do
 		hitEnts = hitEnts,
 		targetedEnts = targetedEnts,
 	}
-
 end
 
 -- cast spell, including charge-action delay (so it overwrites any previous charge-action)

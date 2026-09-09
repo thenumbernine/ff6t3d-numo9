@@ -219,15 +219,57 @@ local skills = table{
 		type = 'active',
 		subskills =
 			table.filteri(items, |item| item.type == 'Tool')
-			:mapi(createSubSkillForItem),
+			:mapi(createSubSkillForItem)
+			:setmetatable(nil),
 		canUseSubSkill = canUseSubSkillItem,
+		-- necessary? don't exist?
+		--getEntTargetingInfo = |:, args| args.subskill.item:getEntTargetingInfo(args),
+		--getAreaGenerator = |:, args| args.subskill.item:getAreaGenerator(args),
 		getTargetRange = |:, args| args.subskill.item.range,
 		getTargetArea = |:, args| args.subskill.item.area or {3,2},
 		performSkill = |:, args| do
-			args.ent:runAnim'attack'
-			for _,defender in ipairs(args.battle:entsAtStandPos(args.tile)) do
-				calc:physAttackWithWeapon(defender, args.ent, args.subskill.item)
+			local battle = args!.battle
+			local attacker = args!.ent
+			local item = args!.subskill!.item
+			local targeting = item!.targeting
+			attacker:runAnim'attack'
+
+			local targetPos = args!.tile
+			local areaGenerator = self:getAreaGenerator{
+				battle = battle,
+				ent = attacker,
+				subskill = args.subskill,	-- forwarded to our getTargetRange & getTargetArea
+			}
+			local tiles = areaGenerator(targetPos)
+
+			local targetedEnts = battle:entsOnTiles(tiles)
+
+			local hitEnts = table(targetedEnts):filteri(|hitEnt|do
+				-- FIXME
+				local alliesOnly = false
+				local enemiesOnly = true
+				if alliesOnly and hitEnt.army ~= attacker.army then return false end
+				if enemiesOnly and hitEnt.army == attacker.army then return false end
+				return true
+			end)
+
+			-- TODO here, run the tool animation
+			-- but it's not in the spell list? hmm, where to find it ...
+
+			for _,defender in ipairs(hitEnts) do
+				calc:physAttackWithWeapon(defender, attacker, item)
 			end
+
+			-- TODO HERE filter out calc's missed from hitEnts
+
+			-- run any AI counters
+			-- same as attackTile for physical attacks...
+			-- and Battle:castSpellNow
+			battle:handleAIReact{
+				attacker = attacker,
+				hitEnts = hitEnts,
+				targetedEnts = targetedEnts,
+			}
 		end
 	},
 	{

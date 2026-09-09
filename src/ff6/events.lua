@@ -76,18 +76,16 @@ require 'ff6.event.80'(env)		-- south figaro: chocobo stable
 require 'ff6.event.81'(env)		-- south figaro: rich man's house
 --(82 unused)
 require 'ff6.event.83'(env)		-- South Figaro: Basement
+require 'ff6.event.84'(env)		-- South Figaro: Clock Room
+require 'ff6.event.85'(env)		-- South Figaro: Item Shop
+require 'ff6.event.86'(env)		-- South Figaro: Other Rooms
+--require 'ff6.event.87'(env)	-- South Figaro: Escape Tunnel
+require 'ff6.event.88'(env)		-- South Figaro: Basement Save Point
+--require 'ff6.event.89'(env)		-- South Figaro: Basement Treasure Rooms
+-- TODO error require 'ff6.event.91'(env)		-- South Figaro: Docks
+
 
 -- TODO everythign beneath this line...
-
-require 'ff6.event.84'(env)	-- rich mans house basement clock room
-require 'ff6.event.85'(env)
-require 'ff6.event.86'(env)
-require 'ff6.event.87'(env)	-- maze under town
-require 'ff6.event.88'(env)	-- rich mans house basement save room
-require 'ff6.event.89'(env)	-- lower basement
-require 'ff6.event.91'(env)	-- docks
-
-
 -- 3-split choose-your-adventure...
 --require 'ff6.event.70'(env)		-- cave to south figaro (locke/celes)
 

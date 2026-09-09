@@ -19992,18 +19992,19 @@ map84_touch1=||do
 	dialog"An old clock…\nIt's ticking…"
 end
 map86_touch1=||do
-	if mapFlagGet(164) then goto _0a7965 end
+	if mapFlagGet(164) then
+		--_0a7965
+		setMap{mapIndex=74, zUpper=true, dir=2, pos={0x21, 0x25}, noFadeIn=true}
+		_0a797a()
+		setMap{mapIndex=86, zUpper=true, dir=0, pos={0x06, 0x24}, noFadeIn=true}
+		_0a79d2()
+		return
+	end
 	setMap{mapIndex=75, zUpper=true, dir=2, pos={0x21, 0x25}, noFadeIn=true}
 	_0a797a()
 	setMap{mapIndex=86, zUpper=true, dir=0, pos={0x06, 0x24}, noFadeIn=true}
 	_0a79d2()
 end
-::_0a7965::
-setMap{mapIndex=74, zUpper=true, dir=2, pos={0x21, 0x25}, noFadeIn=true}
-_0a797a()
-setMap{mapIndex=86, zUpper=true, dir=0, pos={0x06, 0x24}, noFadeIn=true}
-_0a79d2()
-end -- return
 _0a797a=||do
 	objSetVisible(49, false)
 	fadeIn()
@@ -20024,18 +20025,19 @@ _0a797a=||do
 	end}
 end
 map86_touch2=||do
-	if mapFlagGet(164) then goto _0a79a9 end
+	if mapFlagGet(164) then
+		--_0a79a9
+		setMap{mapIndex=74, zUpper=true, dir=2, pos={0x16, 0x0d}, noFadeIn=true}
+		_0a79be()
+		setMap{mapIndex=86, zUpper=true, dir=1, pos={0x04, 0x34}, noFadeIn=true}
+		_0a79d2()
+		return
+	end
 	setMap{mapIndex=75, zUpper=true, dir=2, pos={0x16, 0x0d}, noFadeIn=true}
 	_0a79be()
 	setMap{mapIndex=86, zUpper=true, dir=1, pos={0x04, 0x34}, noFadeIn=true}
 	_0a79d2()
 end
-::_0a79a9::
-setMap{mapIndex=74, zUpper=true, dir=2, pos={0x16, 0x0d}, noFadeIn=true}
-_0a79be()
-setMap{mapIndex=86, zUpper=true, dir=1, pos={0x04, 0x34}, noFadeIn=true}
-_0a79d2()
-end -- return
 _0a79be=||do
 	objSetVisible(49, false)
 	fadeIn()
@@ -20276,32 +20278,30 @@ map81_touch8=map81_touch9:=||do
 	spcInterrupt(0x604081)
 end
 map86_npc1=||do
-	if mapFlagGet(164) then goto _0a7bc1 end
-	if mapFlagGet(630) then goto _0a7bc5 end
-	if mapFlagGet(464) then goto _0a7bae end
-	if mapFlagGet(260) then goto _0a7baa end
-	if mapFlagGet(259) then goto _0a7bbd end
-	dialog"I don't like strangers.\nBring me some cider, and maybe I'll talk to you."
+	if mapFlagGet(164) then
+		--_0a7bc1
+		dialog"I'm so relieved to know my grandchild's alive!"
+	elseif mapFlagGet(630) then
+		--_0a7bc5
+		dialog"Now I can relax and drink my cider."
+	elseif mapFlagGet(464) then
+		--_0a7bae
+		if not mapFlagGet(263) then
+			dialog"Ah! Cider!\nGlug, glug, …[CLEAR]Huh? Secret passage?\nWell, there is one that leads to the rich man's house."
+		end
+		--_0a7bb7
+		dialog"Go downstairs and give my grandson the password. It's…uh, umm…\nI forget!"
+		mapFlagSet(263, true)
+	elseif mapFlagGet(260) then
+		--_0a7baa
+		dialog"What?!\nNo cider?!"
+	elseif mapFlagGet(259) then
+		--_0a7bbd
+		dialog"Hurumph…DOG!"
+	else
+		dialog"I don't like strangers.\nBring me some cider, and maybe I'll talk to you."
+	end
 end
-::_0a7baa::
-dialog"What?!\nNo cider?!"
-end -- return
-::_0a7bae::
-if mapFlagGet(263) then goto _0a7bb7 end
-dialog"Ah! Cider!\nGlug, glug, …[CLEAR]Huh? Secret passage?\nWell, there is one that leads to the rich man's house."
-::_0a7bb7::
-dialog"Go downstairs and give my grandson the password. It's…uh, umm…\nI forget!"
-mapFlagSet(263, true)
-return
-::_0a7bbd::
-dialog"Hurumph…DOG!"
-return
-::_0a7bc1::
-dialog"I'm so relieved to know my grandchild's alive!"
-return
-::_0a7bc5::
-dialog"Now I can relax and drink my cider."
-return
 map86_npc2=||do
 	dialog"My grandfather was a servant for the richest man in town."
 end
@@ -34996,7 +34996,6 @@ _0aecf8=||do
 end
 map86_start=||do
 	if not mapFlagGet(497) then return end
-::map86_start::
 	return _0aed21(objIndex)
 end
 _0aed21=||do
