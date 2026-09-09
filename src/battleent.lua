@@ -1173,12 +1173,23 @@ BattleEnt.update = |:| do
 				self.followBuffer[i] = nil
 			end
 			-- TODO bbox + touch
-			local getEnts = self.stage:entsAtPos(self.standPos:unpack())
-			if getEnts then
-				for _,ent in ipairs(getEnts) do
-					if not ent.hidden then
-						ent?:touch(self)
-					end
+			local sx, sy, sz = self.standPos.x, self.standPos.y, self.standPos.z
+			for _,e in ipairs(self.stage.ents) do
+				-- TODO .pos or .standPos ?
+				local exmin = math.floor(e.pos.x)
+				local eymin = math.floor(e.pos.y)
+				local ezmin = math.floor(e.pos.z) - 1	-- minus one because that's where standPos is I guess? idk
+				local exmax = exmin + e.size.x - 1
+				local eymax = eymin + e.size.y - 1
+				local ezmax = ezmin + e.size.z - 1
+				if exmin <= sx and sx <= exmax
+				and eymin <= sy and sy <= eymax
+				and ezmin <= sz and sz <= ezmax
+				-- ff6 event-script sets .hidden in objSetVisible()
+				-- and objSetVisible(true) implies no-interaction.
+				and not e.hidden
+				then
+					e?:touch(self)
 				end
 			end
 		end

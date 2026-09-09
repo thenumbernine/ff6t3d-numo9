@@ -93,6 +93,7 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	anyButtonPressed = 436,
 	somethingAboutSavePoints_437 = 437,
 	-- 438 = affects Narshe
+	notEnoughGP = 446,
 	partyIsOnASavePoint = 447,
 	disableSprintShoes = 449,
 	songOverride = 460,

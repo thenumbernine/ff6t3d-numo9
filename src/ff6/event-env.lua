@@ -244,6 +244,14 @@ giveGP = |gp|do
 	-- is it "give gp" or is it "set gp" ?
 	gameState.client.player.gold += gp
 end
+takeGP = |gp|do
+	local player = gameState.client.player
+	if player.gold < gp then
+		mapFlagSet(mapFlagIndex.notEnoughGP, true)
+	else
+		player.gold -= gp
+	end
+end
 
 giveItem = |item|do
 	local Item = require 'item'

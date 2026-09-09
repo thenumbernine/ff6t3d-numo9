@@ -609,6 +609,7 @@ end
 
 
 
+-- returns all ents whose .pos is (x,y,z)
 -- TODO might have to switch this to a bbox touching routine
 -- TODO cache ents per tile? cache only tiles used?
 -- TODO include tile+- 1 for non-cube voxels?
@@ -634,6 +635,7 @@ Stage.entsAtPos=|:,x,y,z|do
 	return t
 end
 
+-- returns all ents whose .standPos is (x,y,z)
 -- expects ints
 Stage.entsAtStandPos=|:,x,y,z|do
 	local t = table()
