@@ -81,8 +81,8 @@ require 'ff6.event.85'(env)		-- South Figaro: Item Shop
 require 'ff6.event.86'(env)		-- South Figaro: Other Rooms
 --require 'ff6.event.87'(env)	-- South Figaro: Escape Tunnel
 require 'ff6.event.88'(env)		-- South Figaro: Basement Save Point
---require 'ff6.event.89'(env)		-- South Figaro: Basement Treasure Rooms
--- TODO error require 'ff6.event.91'(env)		-- South Figaro: Docks
+--require 'ff6.event.89'(env)	-- South Figaro: Basement Treasure Rooms
+require 'ff6.event.91'(env)		-- South Figaro: Docks
 
 
 -- TODO everythign beneath this line...

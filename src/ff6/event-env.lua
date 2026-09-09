@@ -1455,7 +1455,7 @@ args: (same as changeBackgroundPalette)
 	[1]
 	[2]
 --]]
-changeSpritePalette=|...|do
+changeSpritePalette=|args|do
 	--print('changeSpritePalette', ...)	-- prints often
 	local red = 4 & args.color
 	local green = 2 & args.color
