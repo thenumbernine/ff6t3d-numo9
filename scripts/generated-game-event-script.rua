@@ -19385,7 +19385,7 @@ map59_touch0=||do
 	)
 end
 ::_0a71d4::
-InnNoCream()
+InnNoDream()
 end -- return
 map55_npc1=||do
 	if mapFlagGet(72) then goto _0a75a0 end
@@ -31696,7 +31696,7 @@ map24_touch1=map94_touch5:=map94_touch6:=map94_touch7:=map162_touch1:=||do
 	fadeInPrevSong{speed=32}
 	fadeIn(8)
 end
-InnNoCream=||do
+InnNoDream=||do
 	InnFadeOut()
 	playSong(184)
 	InnFadeIn()
@@ -31704,15 +31704,14 @@ end
 InnNormal=||do
 	InnFadeOut()
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(419) then
-		if math.random() < .5 then goto _0acd57 end
+	if mapFlagGet(419) and math.random() < .5 then
 		InnDream1()
 		objSetVisible(49, true)
 		objSetVisible(50, true)
 		objSetVisible(51, true)
 		objSetVisible(52, true)
 	end
-::_0acd57::
+	--_0acd57
 	playSong(184)
 	waitForSPC{port=3}
 end
@@ -65597,7 +65596,7 @@ _0bd7ac=||do
 		objMove(objIndex, 3, 3)
 		objSetDir(objIndex, 2)
 	end}
-	if mapFlagGet(144) then goto InnNoCream end
+	if mapFlagGet(144) then goto InnNoDream end
 	if mapFlagGet(141) then goto _0bdcc7 end
 	InnNormal()
 	setMap{mapIndex=346, zUpper=true, dir=2, pos={0x0d, 0x10}, noFadeIn=true, async=true}

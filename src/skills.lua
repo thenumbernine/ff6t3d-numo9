@@ -266,6 +266,7 @@ local skills = table{
 			-- same as attackTile for physical attacks...
 			-- and Battle:castSpellNow
 			battle:handleAIReact{
+				-- TODO some tools have spells? maybe?  Bio Blaster and Flash? idk
 				attacker = attacker,
 				hitEnts = hitEnts,
 				targetedEnts = targetedEnts,

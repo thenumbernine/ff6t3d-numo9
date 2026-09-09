@@ -44,7 +44,7 @@ map76_npc3=||do
 			--_0a78d7
 			_0acf98()
 		end,
-		||do end
+		assert(Return)
 	)
 end
 
@@ -194,7 +194,7 @@ map76_npc0=||do
 		dialog"MERCHANT: Look!\nAs luck would have it, I'm fresh out of merchandise![CLEAR][PROMPT](I'm gonna pound your face!)\n[PROMPT](Guess I'm out of luck!)"
 		callForDialogResult(
 			_0a85fb,
-			||do end
+			assert(Return)
 		)
 	elseif mapFlagGet(260) then
 		--_0a862e

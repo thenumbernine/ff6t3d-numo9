@@ -433,11 +433,15 @@ Client.BattleWindow.refresh = |:|do
 	else
 		addSkill(skills.Fight)
 
-		-- should everyone get Item?
-		addSkill(skills.Item)
-
+		local foundItem
 		for _,skill in ipairs(battle:entGetPotentialActions(currentEnt)) do
+			foundItem = foundItem or skill == skills.Item
 			addSkill(skill)
+		end
+
+		-- should everyone get Item?
+		if not foundItem then
+			addSkill(skills.Item)
 		end
 	end
 

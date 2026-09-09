@@ -314,8 +314,7 @@ map59_touch0=||do
 			setCharSwitchFlags(0xde)
 			if mapFlagGet(74) or not mapFlagGet(420) or not mapFlagGet(73) then
 				--_0a71d4
-				InnNoCream()
-				return
+				return InnNoDream()
 			end
 			InnFadeOut()
 			objSetVisible(49, false)

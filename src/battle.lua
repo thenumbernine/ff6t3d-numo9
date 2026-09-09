@@ -1196,6 +1196,7 @@ Battle.attackTile = |:,attacker, tile|do
 	end
 
 	self:handleAIReact{
+		--spell = spells.Battle, -- maybe? not needed by script tho.
 		attacker = attacker,
 		hitEnts = hitEnts,
 		targetedEnts = targetedEnts,
@@ -1342,6 +1343,7 @@ Battle.castSpellNow = |:,args|do
 	-- run any AI counters
 	-- same as attackTile for physical attacks...
 	self:handleAIReact{
+		spell = spell,
 		attacker = caster,
 		hitEnts = hitEnts,
 		targetedEnts = targetedEnts,

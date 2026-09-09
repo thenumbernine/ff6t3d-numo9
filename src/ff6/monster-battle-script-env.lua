@@ -171,13 +171,29 @@ passTurn=|...|do
 	ent.acted = true
 end
 
-wasTargeted=|...|
-	not not ctx()!.targetedEnts:findi(ctx()!.currentEnt)
+wasTargeted=|| not not ctx()!.targetedEnts:findi(ctx()!.currentEnt)
 
 wasTargetedWithAction=|skillName|do
 	return wasTargeted()
 	-- and attacking-skill's name matches ...
 	-- notice "action" is ff6 menu name...
+end
+
+--[[
+... are 0-based spell-indexes
+only used in ff6 script with:
+	- 93 == Pummel
+	- 16, 17 == Demi, Quartr
+	- 14, 15 == Pearl, Flare
+	- 208 = Tentacle
+--]]
+wasTargetedWithSpell=|...|do
+	local spell = ctx().spell
+	if not spell then return end
+	local spells = require 'spells'
+	return table{...}
+		:mapi(|i| spells![1+i])
+		:findi(spell)
 end
 
 -- dead? or counts-towards-loss?

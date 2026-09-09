@@ -3929,7 +3929,7 @@ return {
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
-			if wasTargetedWithFight(93, 93)
+			if wasTargetedWithSpell(93)
 			then
 				doBattleEvent(9)
 				setVis{visible=false, allowTargeting=false, anim=11, targets={"all enemies"}}
@@ -4742,7 +4742,7 @@ return {
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
-			if wasTargetedWithFight(16, 17)
+			if wasTargetedWithSpell(16, 17)
 			then
 				setTargets("all characters")
 				pickAttack(17, 15, 17)	-- options: 🔴Quartr, 🔴Flare, 🔴Quartr
@@ -4937,7 +4937,7 @@ return {
 				changeBattle{exitEffect=0, scrollBG=false, battleIndex=424, restoreMonsters=true}
 				battleFlagSet(0)
 			end--if
-			if wasTargetedWithFight(14, 15)
+			if wasTargetedWithSpell(14, 15)
 			then
 				setTargets("nothing")
 				doAttack(223)	-- Meteo
@@ -5970,7 +5970,7 @@ return {
 			then
 				setVis{visible=false, allowTargeting=false, anim=6, targets={"all enemies"}}
 			end--if
-			if wasTargetedWithFight(208, 208)
+			if wasTargetedWithSpell(208)
 			then
 				dialog("How can this be?FBI…I'm nothing more than aFBstupid octopus!F")	-- 80
 				setVis{visible=false, allowTargeting=false, anim=6, targets={"all enemies"}}

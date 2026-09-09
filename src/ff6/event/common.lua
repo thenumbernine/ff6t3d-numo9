@@ -250,6 +250,69 @@ PartyHideAllExceptLeaderAndGiveUserControl=||do
 	setUserControl(true)
 end
 
+--_0acd31
+InnNoDream=||do
+	InnFadeOut()
+	playSong(184)
+	InnFadeIn()
+end
+
+--_0acd3c
+InnNormal=||do
+	InnFadeOut()
+	setCharSwitchFlags(0xde)
+	if mapFlagGet(419) and math.random() < .5 then
+		InnDream1()
+		objSetVisible(49, true)
+		objSetVisible(50, true)
+		objSetVisible(51, true)
+		objSetVisible(52, true)
+	end
+	--_0acd57
+	playSong(184)
+	waitForSPC{port=3}
+end
+
+--_0acf67
+InnFadeOut=||do
+	fadeOutSong{speed=96}
+	SetPartyForCharFlag()
+	PartySetNotSolid()
+	setScreenLocked(true)
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 4)
+		objMove(objIndex, 1, 1)
+	end}
+	objScript{objIndex=50, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 11)
+		objMove(objIndex, 3, 1)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 7)
+		objMove(objIndex, 1, 1)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 8)
+		objMove(objIndex, 3, 1)
+	end}
+	sleep(1)
+	fadeOut(8)
+	waitForFade()
+	sleep(1)
+	_0acfbd()
+	mapFlagSet(460, true)
+end
+
+--_0acf96
+InnFadeIn=||do
+	mapFlagSet(460, false)
+	_0acf98()
+end
+
 -- called from map76_npc3 & InnFadeIn
 _0acf98=||do
 	waitForSPC{port=3}
