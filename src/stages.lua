@@ -67,12 +67,12 @@ stageArgs:insert{
 -------------------------------- WOB WORLD MAP --------------------------------
 
 -- used here and in the autogen levels onClientStep
-local entStepShouldBattle = |leader|do
+local entStepShouldBattle = |leader, rateModifier|do
 	local army = leader!.army
 	local client = army!.client
 	-- encounter rate is based on tile properties (rarely ... but it is at least in the first Narshe & Figaro zones ...)
 	-- and on whether you have charm bangle equipped.
-	client.worldEncounterStepCounter += 192 * army:getEncounterRate()
+	client.worldEncounterStepCounter += 192 * (rateModifier or 1) * army:getEncounterRate()
 	local r = math.random(0,255)
 	if r >= (client.worldEncounterStepCounter >> 8) then return false end
 	client.worldEncounterStepCounter = 0
@@ -1417,13 +1417,13 @@ loadStage = |index|do
 			local sx = x >> 5
 			local sy = y >> 5
 			local sectorIndex = sx | (sy << 3) | (mapIndex << 6)
-
 			local worldSectorRandomBattleInfo = worldSectorRandomBattlesPerTerrain![1+sectorIndex]
-			-- 0-255: lookup into randomBattleOptions / game.monsterRandomBattles
-			local battleIndex = worldSectorRandomBattleInfo![1+terrainIndex]
 
 			-- 0-3: <-> {normal, low, high, none}
 			local encounterRate = 3 & (worldSectorRandomBattleInfo![5] >> (terrainIndex << 1))
+
+			-- 0-255: lookup into randomBattleOptions / game.monsterRandomBattles
+			local battleIndex = worldSectorRandomBattleInfo![1+terrainIndex]
 
 			-- pick one from randomBattleOptions![1+battleIndex]
 			fork(||do

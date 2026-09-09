@@ -58,10 +58,14 @@ end
 
 Treasure.onAct=|:,who|do
 	who:resetSeq()
-	local gottext = table()
+
 	if self.treasureEmpty then
-		gottext:insert'Empty!'
+		if who.army.client then
+			fork(|| who.army.client:dialog'Empty!')
+		end
 	end
+
+	local gottext = table()
 	if #self.items > 0 then
 		gottext:insert(self.items:map(|item|item.name):concat', ')
 	end
