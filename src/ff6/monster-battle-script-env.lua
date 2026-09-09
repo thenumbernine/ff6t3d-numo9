@@ -46,6 +46,14 @@ print('doBattleEvent', eventIndex)
 		if leader then leader.magitek = nil end
 	elseif eventIndex == 5 then
 		-- Whelk's `doBattleEvent(5)` is where the "remember your training!" goes on
+	elseif eventIndex == 6 then
+		-- M-TekArmor react to wasTargetedWithAction("Magic")
+	elseif eventIndex == 7 then
+		-- Vargas: Enough!! Off with ya now!"
+	elseif eventIndex == 8 then
+		-- Vargas react
+	elseif eventIndex == 9 then
+		-- Vargas react, targeted with Pummel
 	end
 end
 
@@ -195,6 +203,10 @@ wasTargetedWithSpell=|...|do
 		:mapi(|i| spells![1+i])
 		:findi(spell)
 end
+
+-- Ipooh only, which is Vargas' bear, as makeTargetable(48)
+-- does this bring them back into the battle?
+makeTargetable=|...|do end
 
 -- dead? or counts-towards-loss?
 -- cuz if it's a zombie it's not inactive but counts towards loss?

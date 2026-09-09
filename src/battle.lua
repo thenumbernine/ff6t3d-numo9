@@ -1415,28 +1415,43 @@ end
 
 Battle.stealFrom = |:,target, thief|do
 	local otherPlayer = target?.army?.player
-	if not otherPlayer then return end
+	if not otherPlayer then
+print('Battle.stealFrom - otherPlayer missing')
+		return
+	end
 
 	-- if the monster doesn't have any items then bail ...
 	local otherItems = table()
 	for _,entry in ipairs(otherPlayer.backpack or {}) do
 		otherItems:append(table{entry.item}:rep(entry.count))	-- lazy
 	end
-	if #otherItems <= 0 then return end
+	if #otherItems <= 0 then
+print('Battle.stealFrom - otherPlayer has no items')
+		return
+	end
 
 	local chance = thief:stat'level' - target:stat'level' + 50
-	if chance < 0 then return end
+print('Battle.stealFrom chance', chance)
+	if chance < 0 then
+print('Battle.stealFrom chance is negative')
+		return
+	end
 
 	if chance < 128 then
 		chance = thief:getAttributeMethodModifier{method='modifyStealRate', value=chance}
+print('Battle.stealFrom modified chance', chance)
 		if chance == false then return end
 		if chance ~= true then
-			if chance <= math.random(0,99) then return end
+			local rng = math.random(0,99)
+			if chance <= rng then
+print('Battle.stealFrom chance vs rng', rng, 'failed')
+				return
+			end
 		end
 	end
 
 	local rare = math.random(8) == 8
-
+print('Battle.stealFrom rare', rare)
 
 	-- now steal ...
 	--	if it's a monster then steal from its backpack
@@ -1444,11 +1459,13 @@ Battle.stealFrom = |:,target, thief|do
 	local item
 	if not target.army.client then
 		item = table.pickRandom(otherItems)
+print('Battle.stealFrom non-client item', item?.name)
 		otherPlayer:removeItem(item)
 		thief.army.player:addItem(item)
 	else
 		local equipField = table.pickRandom(BattleEnt.equipFields)
 		local item = target[equipField]
+print('Battle.stealFrom client equipField', equipField, 'item', item?.name)
 		target:setEquip(equipField, nil)
 		thief.army.player:addItem(item)
 	end

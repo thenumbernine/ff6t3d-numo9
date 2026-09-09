@@ -564,7 +564,8 @@ objAction = |objIndex, actionIndex, hflip| do
 		-- ... for how long?
 		obj:runAnim(
 			info.seq,
-			10	-- how many frames?
+			6,	-- how many anim frames?
+			6	-- anim fps?
 		)
 		--obj.seq = info.seq
 	end
