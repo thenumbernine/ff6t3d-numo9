@@ -138,7 +138,9 @@ scene.startClient = |:, client, loaded|do
 
 		eventEnv.runEvent'GameStart'
 	else	-- if loaded
---print('loaded, gameState.currentPartyIndex', gameState.currentPartyIndex)
+print('loaded...')
+--print('gameState.currentPartyIndex', gameState.currentPartyIndex)
+print('stage', client.stage.name)
 		for i=#client.armies,6,-1 do
 			assert.len(client.armies[i], 0)
 			client.armies[i] = nil
@@ -162,6 +164,27 @@ print('gameState.view', gameState.view)
 		client.canTurnCamera = true
 		client.canControlLeader = true
 		client.view.manual = false
+
+--[[ run the map's start script if it's there
+-- TODO
+-- map 76, inn in south figaro
+-- the WoR NPCs are visible upon load
+-- i thought running map76_start would hide them
+-- but nope, there is no map76_start
+-- the WoR NPCs get hidden from the door transitions
+-- so if you save in the south figaro inn,
+--  and load, what is hiding the WoR NPC?
+		local mapIndex = client.stage.name:match'^generated maps #(%d+)$'
+		if mapIndex then mapIndex = tonumber(mapIndex) end
+		if mapIndex then
+			local startFuncName = 'map'..mapIndex..'_start'
+			local startFunc = events[startFuncName]
+			if startFunc then
+print('load found & running '..startFuncName)
+				eventEnv.runEvent(startFunc)
+			end
+		end
+--]]
 	end
 end
 

@@ -17,6 +17,10 @@ Treasure.gold = 0
 
 Treasure.init=|:,args|do
 	Treasure.super.init(self, args)
+
+	-- show the 'empty' message
+	self.treasureEmpty = args.treasureEmpty
+
 	if args.gold then
 		self.gold += tonumber(args.gold)
 	end
@@ -55,6 +59,9 @@ end
 Treasure.onAct=|:,who|do
 	who:resetSeq()
 	local gottext = table()
+	if self.treasureEmpty then
+		gottext:insert'Empty!'
+	end
 	if #self.items > 0 then
 		gottext:insert(self.items:map(|item|item.name):concat', ')
 	end

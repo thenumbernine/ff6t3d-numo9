@@ -212,24 +212,24 @@ setfenv(1, require 'ff6.stage-env')
 	f:write('-- map ', ident, '\n')
 	f:write('return {\n')
 	-- game args:
-	f:write('\tname = "generated maps #'..mapIndex..'",\n')
-	f:write('\tvoxelmap = "generated maps #'..mapIndex..'",\n')
+	f:write('\t', 'name = "generated maps #'..mapIndex..'",\n')
+	f:write('\t', 'voxelmap = "generated maps #'..mapIndex..'",\n')
 	-- TODO based on tiles
-	f:write('\tsheet = sheetBlobIndexForName!["generated maps #'..mapIndex..'"],\n')
+	f:write('\t', 'sheet = sheetBlobIndexForName!["generated maps #'..mapIndex..'"],\n')
 	-- TODO based on palette
 	if mapIndex == 0 then
-		f:write('\tpalette = paletteBlobIndexForName!["generated world"],\n')
-		f:write('\tpaletteOffset = 0,\n')
+		f:write('\t', 'palette = paletteBlobIndexForName!["generated world"],\n')
+		f:write('\t', 'paletteOffset = 0,\n')
 	elseif mapIndex == 1 then
-		f:write('\tpalette = paletteBlobIndexForName!["generated world"],\n')
-		f:write('\tpaletteOffset = 0x80,\n')
+		f:write('\t', 'palette = paletteBlobIndexForName!["generated world"],\n')
+		f:write('\t', 'paletteOffset = 0x80,\n')
 	elseif mapIndex == 2 then
-		f:write('\tpalette = paletteBlobIndexForName!["generated serpent trench"],\n')
-		f:write('\tpaletteOffset = 0,\n')
+		f:write('\t', 'palette = paletteBlobIndexForName!["generated serpent trench"],\n')
+		f:write('\t', 'paletteOffset = 0,\n')
 	else
 		local paletteIndex = bit.lshift(mapInfo.map.palette, 7)	-- map palettes are 16 x 8 x 48 ... each map palette index is 16x8=128 rgba entries
-		f:write('\tpalette = paletteBlobIndexForName!["generated maps #0"] + ('..('0x%x'):format(paletteIndex)..' >> 8),\n')
-		f:write('\tpaletteOffset = '..('0x%x'):format(paletteIndex)..' & 0xff,\n')
+		f:write('\t', 'palette = paletteBlobIndexForName!["generated maps #0"] + ('..('0x%x'):format(paletteIndex)..' >> 8),\n')
+		f:write('\t', 'paletteOffset = '..('0x%x'):format(paletteIndex)..' & 0xff,\n')
 	end
 	--[[
 exit border will turn into parent map
@@ -282,38 +282,38 @@ these are all outside vs inside flags:
 	f:write('\t', 'voxelmapCullSideFlags = 0,\n')
 	f:write('\t', 'drawBackground = Stage.drawBackground_black,\n')
 	f:write('\t', 'onload = |stage|do\n')
-	f:write('\t\tlocal npcs = {}\n')	-- keep track of npcs for the generated script's object commands
-	f:write('\t\tstage.npcs = npcs\n')
+	f:write('\t\t', 'local npcs = {}\n')	-- keep track of npcs for the generated script's object commands
+	f:write('\t\t', 'stage.npcs = npcs\n')
 
 	for npcIndexPlus1,n in ipairs(mapInfo.npcs) do
 		local npcIndex = npcIndexPlus1 - 1
 		local x, y = n.x, mapHeight-1 - n.y
 		f:write('\t\t-- maps['..mapIndex..'].npcs['..npcIndex..'] = '..n, '\n')
-		f:write('\t\tnpcs['..npcIndexPlus1..'] = Entity{\n')
-		f:write('\t\t\tstage = stage,\n')
-		f:write('\t\t\tstandPos = vec3('..x..', '..y..', 0),\n')
+		f:write('\t\t', 'npcs['..npcIndexPlus1..'] = Entity{\n')
+		f:write('\t\t\t', 'stage = stage,\n')
+		f:write('\t\t\t', 'standPos = vec3('..x..', '..y..', 0),\n')
 
-		f:write('\t\t\tanim = anims[1+'..n.graphics..'],\n')
-		f:write("\t\t\tpalette = paletteBlobIndexForName!['Characters #1'] + ("..n.palette.." >> 4),\n")
-		f:write('\t\t\tpaletteOffset = ('..n.palette..' & 0xf) << 4,\n')
+		f:write('\t\t\t', 'anim = anims[1+'..n.graphics..'],\n')
+		f:write("\t\t\t', 'palette = paletteBlobIndexForName!['Characters #1'] + ("..n.palette.." >> 4),\n")
+		f:write('\t\t\t', 'paletteOffset = ('..n.palette..' & 0xf) << 4,\n')
 
 		-- NPC visibility flag index:
-		f:write('\t\t\tnpcFlag = '..n.flag..',\n')
+		f:write('\t\t\t', 'npcFlag = '..n.flag..',\n')
 
-		f:write('\t\t\tdirIndex = getDirFromFF6('..n.direction_or_type..'),\n')
+		f:write('\t\t\t', 'dirIndex = getDirFromFF6('..n.direction_or_type..'),\n')
 
 		if n.movement == 0 then	-- none
 		elseif n.movement == 1 then -- user
-			f:write('\t\t\tmovementIsUserControlled_TODO = true,\n')
+			f:write('\t\t\t', 'movementIsUserControlled_TODO = true,\n')
 		elseif n.movement == 2 then	-- script (address?)
-			f:write('\t\t\tmovementIsScriptControlled_TODO = true,\n')
+			f:write('\t\t\t', 'movementIsScriptControlled_TODO = true,\n')
 		elseif n.movement == 3 then	-- random
-			f:write('\t\t\twanderIdle = true,\n')
+			f:write('\t\t\t', 'wanderIdle = true,\n')
 		else
-			f:write('\t\t\tmovementIsUnknown_TODO = '..n.movement..',\n')
+			f:write('\t\t\t', 'movementIsUnknown_TODO = '..n.movement..',\n')
 		end
-		f:write('\t\t\twalkSpeed = getWalkSpeedFromFF6('..n.speed..'),\n')
-		f:write('\t\t\tonAct = |...| npcAct("map'..mapIndex..'_npc'..npcIndex..'", ...)\n')
+		f:write('\t\t\t', 'walkSpeed = getWalkSpeedFromFF6('..n.speed..'),\n')
+		f:write('\t\t\t', 'onAct = |...| npcAct("map'..mapIndex..'_npc'..npcIndex..'", ...)\n')
 		f:write('\t\t}\n')
 	end
 
@@ -322,24 +322,24 @@ these are all outside vs inside flags:
 		local x = t.pos.x
 		local y = mapHeight-1 - t.pos.y
 		f:write('\n')
-		f:write('\t\t-- maps['..mapIndex..'].treasures['..treasureIndex..'] = '..t, '\n')
-		f:write('\t\tTreasure{\n')
-		f:write('\t\t\tstage = stage,\n')
-		f:write('\t\t\tstandPos = vec3('..x..', '..y..', 0),\n')
-		f:write("\t\t\ttreasureFlagIndex = "..t.flag..",\n")
+		f:write('\t\t', '-- maps['..mapIndex..'].treasures['..treasureIndex..'] = '..t, '\n')
+		f:write('\t\t', 'Treasure{\n')
+		f:write('\t\t\t', 'stage = stage,\n')
+		f:write('\t\t\t', 'standPos = vec3('..x..', '..y..', 0),\n')
+		f:write("\t\t\t', 'treasureFlagIndex = "..t.flag..",\n")
 		if t.type == 0 then
-			f:write('\t\t\tonAct = |ent, clientEnt, client| client:dialog"Empty!",\n')
+			f:write('\t\t\t', 'treasureEmpty = true,\n')
 		elseif t.type == 1 then
 			-- TODO onAct, 'runScript(|| battle{eventBattleOptionsIndex='..t.battleOrItemOrGP..'}'	-- and background too?
 			-- points to game.monsterEventBattles[t.battleOrItemOrGP]
 			-- or just hardcode it for now:
-			f:write("\t\t\teventBattleOptionsIndex = "..t.battleOrItemOrGP..",\n")
+			f:write("\t\t\t', 'eventBattleOptionsIndex = "..t.battleOrItemOrGP..",\n")
 			-- then if you want, ff6.formation2s[i] holds all the extra info, like music, back, pincer, etc
 		elseif t.type == 2 then
-			--f:write("\t\t\titemIndex="..t.battleOrItemOrGP..',\n')
-			f:write("\t\t\titems = {items['"..game.itemNames[t.battleOrItemOrGP].."']},\n")
+			--f:write("\t\t\t', 'itemIndex="..t.battleOrItemOrGP..',\n')
+			f:write("\t\t\t', 'items = {items['"..game.itemNames[t.battleOrItemOrGP].."']},\n")
 		elseif t.type == 3 then
-			f:write("\t\t\tgold = "..(t.battleOrItemOrGP * 100)..",\n")
+			f:write("\t\t\t', 'gold = "..(t.battleOrItemOrGP * 100)..",\n")
 		else
 			error("error('TODO t.type=="..tostring(t.type).."',")
 		end
@@ -351,12 +351,12 @@ these are all outside vs inside flags:
 		local x = t.pos.x
 		local y = mapHeight-1 - t.pos.y
 		f:write('\n')
-		f:write('\t\t-- maps['..mapIndex..'].touchTriggers['..touchTriggerIndex..'] = '..t, '\n')
-		f:write('\t\tTouchTrigger{\n')
-		f:write('\t\t\tstage = stage,\n')
-		f:write('\t\t\tpos = vec3('..x..', '..y..', 1),\n')
-		f:write('\t\t\tsize = vec3(1, 1, 1),\n')
-		f:write('\t\t\tonPlayerTouch = |...| mapTouch("map'..mapIndex..'_touch'..touchTriggerIndex..'", ...),\n')
+		f:write('\t\t', '-- maps['..mapIndex..'].touchTriggers['..touchTriggerIndex..'] = '..t, '\n')
+		f:write('\t\t', 'TouchTrigger{\n')
+		f:write('\t\t\t', 'stage = stage,\n')
+		f:write('\t\t\t', 'pos = vec3('..x..', '..y..', 1),\n')
+		f:write('\t\t\t', 'size = vec3(1, 1, 1),\n')
+		f:write('\t\t\t', 'onPlayerTouch = |...| mapTouch("map'..mapIndex..'_touch'..touchTriggerIndex..'", ...),\n')
 		f:write('\t\t}\n')
 	end
 
@@ -367,23 +367,23 @@ these are all outside vs inside flags:
 
 		f:write('\n')
 		f:write('\t\t-- maps['..mapIndex..'].doors['..doorIndex..'] = '..d, '\n')
-		f:write('\t\tTouchTrigger{\n')
-		f:write('\t\t\tstage = stage,\n')
-		f:write('\t\t\tpos = vec3('..x..', '..y..', 1),\n')
-		f:write('\t\t\tsize = vec3(1, 1, 1),\n')
-		f:write('\t\t\tonPlayerTouch = entranceSetMap{\n')
-		f:write('\t\t\t\tmapIndex = '..d.mapIndex..',\n')
-		f:write('\t\t\t\tpos = {'..d.dest.x..', '..d.dest.y..'},\n')
-		f:write('\t\t\t\tdir = '..d.destFacingDir..',\n')
+		f:write('\t\t', 'TouchTrigger{\n')
+		f:write('\t\t\t', 'stage = stage,\n')
+		f:write('\t\t\t', 'pos = vec3('..x..', '..y..', 1),\n')
+		f:write('\t\t\t', 'size = vec3(1, 1, 1),\n')
+		f:write('\t\t\t', 'onPlayerTouch = entranceSetMap{\n')
+		f:write('\t\t\t\t', 'mapIndex = '..d.mapIndex..',\n')
+		f:write('\t\t\t\t', 'pos = {'..d.dest.x..', '..d.dest.y..'},\n')
+		f:write('\t\t\t\t', 'dir = '..d.destFacingDir..',\n')
 		-- TODO implement these
 		if d.zLevel ~= 0 then
-			f:write('\t\t\t\tzUpper = true,\n')
+			f:write('\t\t\t\t', 'zUpper = true,\n')
 		end
 		if d.setParentMap ~= 0 then
-			f:write('\t\t\t\tsetParentMap = true,\n')
+			f:write('\t\t\t\t', 'setParentMap = true,\n')
 		end
 		if d.showDestName ~= 0 then
-			f:write('\t\t\t\tshowDestName = true,\n')
+			f:write('\t\t\t\t', 'showDestName = true,\n')
 		end
 		f:write('\t\t\t},\n')
 		f:write('\t\t}\n')
@@ -403,23 +403,23 @@ these are all outside vs inside flags:
 		end
 		f:write('\n')
 		f:write('\t\t-- maps['..mapIndex..'].bigdoors['..doorIndex..'] = '..d, '\n')
-		f:write('\t\tTouchTrigger{\n')
-		f:write('\t\t\tstage = stage,\n')
-		f:write('\t\t\tpos = vec3('..x..', '..y..', 1),\n')
-		f:write('\t\t\tsize = vec3('..sizeX..', '..sizeY..', 1),\n')
-		f:write('\t\t\tonPlayerTouch = entranceSetMap{\n')
-		f:write('\t\t\t\tmapIndex = '..d.mapIndex..',\n')
-		f:write('\t\t\t\tpos = {'..d.dest.x..', '..d.dest.y..'},\n')
-		f:write('\t\t\t\tdir = '..d.destFacingDir..',\n')
+		f:write('\t\t', 'TouchTrigger{\n')
+		f:write('\t\t\t', 'stage = stage,\n')
+		f:write('\t\t\t', 'pos = vec3('..x..', '..y..', 1),\n')
+		f:write('\t\t\t', 'size = vec3('..sizeX..', '..sizeY..', 1),\n')
+		f:write('\t\t\t', 'onPlayerTouch = entranceSetMap{\n')
+		f:write('\t\t\t\t', 'mapIndex = '..d.mapIndex..',\n')
+		f:write('\t\t\t\t', 'pos = {'..d.dest.x..', '..d.dest.y..'},\n')
+		f:write('\t\t\t\t', 'dir = '..d.destFacingDir..',\n')
 		-- TODO implement these
 		if d.zLevel ~= 0 then
-			f:write('\t\t\t\tzUpper = true,\n')
+			f:write('\t\t\t\t', 'zUpper = true,\n')
 		end
 		if d.setParentMap ~= 0 then
-			f:write('\t\t\t\tsetParentMap = true,\n')
+			f:write('\t\t\t\t', 'setParentMap = true,\n')
 		end
 		if d.showDestName ~= 0 then
-			f:write('\t\t\t\tshowDestName = true,\n')
+			f:write('\t\t\t\t', 'showDestName = true,\n')
 		end
 		f:write('\t\t\t},\n')
 		f:write('\t\t}\n')
