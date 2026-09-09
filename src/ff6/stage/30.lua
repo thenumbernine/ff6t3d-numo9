@@ -348,7 +348,7 @@ return {
 			stage = stage,
 			standPos = vec3(77, 54, 0),
 			treasureFlagIndex = 3,
-			onAct = |ent, clientEnt, client| client:dialog"Empty!",
+			treasureEmpty = true,
 		}
 
 		-- maps[30].treasures[2] = {pos={x=78, y=8}, flag=4, item="💍Hyper Wrist"}
@@ -396,7 +396,7 @@ return {
 			stage = stage,
 			standPos = vec3(80, 51, 0),
 			treasureFlagIndex = 9,
-			onAct = |ent, clientEnt, client| client:dialog"Empty!",
+			treasureEmpty = true,
 		}
 
 		-- maps[30].treasures[8] = {pos={x=105, y=14}, flag=10, item="Elixir"}

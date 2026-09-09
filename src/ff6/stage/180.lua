@@ -140,7 +140,7 @@ return {
 			stage = stage,
 			standPos = vec3(42, 9, 0),
 			treasureFlagIndex = 238,
-			onAct = |ent, clientEnt, client| client:dialog"Empty!",
+			treasureEmpty = true,
 		}
 
 		-- maps[180].touchTriggers[0] = {pos={x=44, y=55}, script={lo=16295, hi=2}}

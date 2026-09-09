@@ -65,7 +65,7 @@ return {
 			stage = stage,
 			standPos = vec3(18, 50, 0),
 			treasureFlagIndex = 176,
-			onAct = |ent, clientEnt, client| client:dialog"Empty!",
+			treasureEmpty = true,
 		}
 
 		-- maps[313].treasures[2] = {pos={x=51, y=37}, flag=174, empty=true}
@@ -73,7 +73,7 @@ return {
 			stage = stage,
 			standPos = vec3(51, 26, 0),
 			treasureFlagIndex = 174,
-			onAct = |ent, clientEnt, client| client:dialog"Empty!",
+			treasureEmpty = true,
 		}
 
 		-- maps[313].treasures[3] = {pos={x=32, y=42}, flag=175, empty=true}
@@ -81,7 +81,7 @@ return {
 			stage = stage,
 			standPos = vec3(32, 21, 0),
 			treasureFlagIndex = 175,
-			onAct = |ent, clientEnt, client| client:dialog"Empty!",
+			treasureEmpty = true,
 		}
 
 		-- maps[313].treasures[4] = {pos={x=34, y=20}, flag=190, empty=true}
@@ -89,7 +89,7 @@ return {
 			stage = stage,
 			standPos = vec3(34, 43, 0),
 			treasureFlagIndex = 190,
-			onAct = |ent, clientEnt, client| client:dialog"Empty!",
+			treasureEmpty = true,
 		}
 
 		-- maps[313].touchTriggers[0] = {pos={x=25, y=44}, script={lo=10346, hi=2}}

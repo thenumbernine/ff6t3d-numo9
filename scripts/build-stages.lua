@@ -294,7 +294,7 @@ these are all outside vs inside flags:
 		f:write('\t\t\t', 'standPos = vec3('..x..', '..y..', 0),\n')
 
 		f:write('\t\t\t', 'anim = anims[1+'..n.graphics..'],\n')
-		f:write("\t\t\t', 'palette = paletteBlobIndexForName!['Characters #1'] + ("..n.palette.." >> 4),\n")
+		f:write('\t\t\t', "palette = paletteBlobIndexForName!['Characters #1'] + ("..n.palette.." >> 4),\n")
 		f:write('\t\t\t', 'paletteOffset = ('..n.palette..' & 0xf) << 4,\n')
 
 		-- NPC visibility flag index:
@@ -326,20 +326,20 @@ these are all outside vs inside flags:
 		f:write('\t\t', 'Treasure{\n')
 		f:write('\t\t\t', 'stage = stage,\n')
 		f:write('\t\t\t', 'standPos = vec3('..x..', '..y..', 0),\n')
-		f:write("\t\t\t', 'treasureFlagIndex = "..t.flag..",\n")
+		f:write('\t\t\t', "treasureFlagIndex = "..t.flag..",\n")
 		if t.type == 0 then
 			f:write('\t\t\t', 'treasureEmpty = true,\n')
 		elseif t.type == 1 then
 			-- TODO onAct, 'runScript(|| battle{eventBattleOptionsIndex='..t.battleOrItemOrGP..'}'	-- and background too?
 			-- points to game.monsterEventBattles[t.battleOrItemOrGP]
 			-- or just hardcode it for now:
-			f:write("\t\t\t', 'eventBattleOptionsIndex = "..t.battleOrItemOrGP..",\n")
+			f:write('\t\t\t', "eventBattleOptionsIndex = "..t.battleOrItemOrGP..",\n")
 			-- then if you want, ff6.formation2s[i] holds all the extra info, like music, back, pincer, etc
 		elseif t.type == 2 then
-			--f:write("\t\t\t', 'itemIndex="..t.battleOrItemOrGP..',\n')
-			f:write("\t\t\t', 'items = {items['"..game.itemNames[t.battleOrItemOrGP].."']},\n")
+			--f:write('\t\t\t', "itemIndex="..t.battleOrItemOrGP..',\n')
+			f:write('\t\t\t', "items = {items['"..game.itemNames[t.battleOrItemOrGP].."']},\n")
 		elseif t.type == 3 then
-			f:write("\t\t\t', 'gold = "..(t.battleOrItemOrGP * 100)..",\n")
+			f:write('\t\t\t', "gold = "..(t.battleOrItemOrGP * 100)..",\n")
 		else
 			error("error('TODO t.type=="..tostring(t.type).."',")
 		end

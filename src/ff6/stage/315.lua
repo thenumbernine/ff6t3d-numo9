@@ -54,7 +54,7 @@ return {
 			stage = stage,
 			standPos = vec3(50, 27, 0),
 			treasureFlagIndex = 173,
-			onAct = |ent, clientEnt, client| client:dialog"Empty!",
+			treasureEmpty = true,
 		}
 
 		-- maps[315].treasures[2] = {pos={x=20, y=40}, flag=177, item="💍Dragon Horn"}
