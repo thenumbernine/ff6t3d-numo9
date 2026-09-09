@@ -16052,9 +16052,7 @@ end
 _0a5e01=||do
 	setMapLayer{layer=1, x=9, y=10, w=7, h=4, data={78, 0, 0, 0, 0, 0, 0, 93, 172, 0, 0, 0, 0, 0, 240, 93, 171, 171, 171, 79, 0, 240, 240, 240, 240, 240, 62, 171}, refresh=true}
 end
-Return=map0_start:=map1_start:=map2_start:=map4_start:=map4_npc0:=map4_npc1:=map4_npc2:=map5_start:=map5_npc0:=map7_npc5:=map8_start:=map9_npc5:=map10_npc7:=map10_npc8:=map10_npc9:=map10_npc10:=map10_npc11:=map10_npc12:=map11_npc0:=map12_start:=map13_start:=map13_npc0:=map13_npc1:=map13_npc2:=map13_npc3:=map13_npc4:=map13_npc5:=map13_npc6:=map13_npc7:=map13_npc8:=map13_npc9:=map13_npc10:=map13_npc11:=map13_npc12:=map14_start:=map15_start:=map15_npc0:=map16_start:=map17_start:=map17_npc2:=map17_npc3:=map17_npc7:=map17_npc8:=map17_npc9:=map17_npc10:=map17_npc11:=map17_npc12:=map18_start:=map19_start:=map19_npc0:=map19_npc1:=map19_npc2:=map19_npc3:=map19_npc4:=map20_npc7:=map20_npc8:=map20_npc9:=map20_npc10:=map20_npc11:=map20_npc12:=map20_npc13:=map20_npc14:=map20_npc15:=map20_npc16:=map20_npc17:=map20_npc23:=map20_npc24:=map20_npc25:=map21_npc0:=map21_npc1:=map22_npc22:=map23_start:=map23_npc1:=map23_npc2:=map23_npc3:=map23_npc4:=map23_npc5:=map23_npc6:=map23_npc7:=map23_npc8:=map23_npc9:=map23_npc10:=map23_npc13:=map24_npc1:=map30_npc21:=map31_start:=map32_npc0:=map34_npc0:=map35_npc1:=map36_start:=map37_start:=map38_start:=map39_start:=map39_npc0:=map39_npc1:=map39_npc2:=map39_npc3:=map40_start:=map41_npc0:=map41_npc1:=map42_start:=map43_start:=map44_start:=map45_start:=map46_start:=map47_npc1:=map48_start:=map49_start:=map50_start:=map50_npc0:=map50_npc1:=map50_npc2:=map50_npc3:=map50_npc4:=map51_npc0:=map51_npc1:=map51_npc10:=map51_npc11:=map52_start:=map53_npc0:=map54_start:=map54_npc0:=map54_npc1:=map54_npc2:=map55_npc12:=map55_npc13:=map55_npc14:=map55_npc15:=map55_npc16:=map55_npc21:=map56_start:=map56_npc0:=map56_npc1:=map56_npc2:=map56_npc3:=map56_npc4:=map56_npc5:=map56_npc6:=map56_npc7:=map56_npc8:=map56_npc9:=map56_npc10:=map56_npc11:=map56_npc12:=map57_start:=map57_npc2:=map57_npc3:=map58_start:=map58_npc3:=map59_npc11:=map59_npc12:=map60_npc2:=map60_npc3:=map61_npc7:=map62_start:=map63_start:=map64_npc0:=map64_npc1:=map64_npc2:=map64_npc3:=map64_npc4:=map64_npc5:=map64_npc6:=map64_npc7:=map64_npc8:=map64_npc9:=map64_npc11:=map64_npc12:=map64_npc13:=map64_npc14:=map65_start:=map66_start:=map67_start:=map67_npc0:=map68_start:=map70_start:=map70_npc0:=map71_start:=map71_npc0:=map71_npc3:=map72_start:=map73_start:=map73_npc0:=map74_npc0:=map75_npc5:=map75_npc9:=map75_npc15:=map76_start:=map76_npc6:=map77_start:=map79_start:=map82_start:=map83_npc0:=map83_npc2:=map84_npc0:=map85_start:=map87_start:=map88_start:=map88_npc0:=map89_start:=map90_npc0:=map90_npc5:=map90_npc6:=map91_npc6:=map91_npc7:=map92_start:=map93_start:=map94_start:=map95_start:=map96_npc0:=map97_npc0:=map98_start:=map99_start:=map100_start:=map100_npc0:=map101_start:=map101_npc0:=map102_start:=map103_start:=map103_npc0:=map104_start:=map105_start:=map107_start:=map107_npc0:=map110_npc6:=map110_npc7:=map114_npc0:=map114_npc1:=map114_npc2:=map114_npc3:=map117_npc4:=map117_npc8:=map117_npc9:=map117_npc11:=map118_start:=map119_start:=map119_npc0:=map119_npc1:=map119_npc3:=map119_npc4:=map119_npc5:=map119_npc6:=map119_npc7:=map119_npc8:=map119_npc9:=map119_npc10:=map119_npc11:=map120_npc14:=map120_npc15:=map120_npc16:=map120_npc17:=map121_npc1:=map121_npc2:=map121_npc3:=map121_npc4:=map121_npc5:=map121_npc6:=map121_npc7:=map121_npc8:=map121_npc9:=map122_start:=map123_npc2:=map123_npc3:=map123_npc4:=map123_npc5:=map123_npc6:=map123_npc7:=map124_npc0:=map124_npc1:=map125_npc0:=map125_npc1:=map125_npc2:=map125_npc3:=map125_npc4:=map125_npc5:=map126_npc0:=map126_npc1:=map126_npc2:=map126_npc3:=map126_npc4:=map126_npc5:=map126_npc6:=map126_npc7:=map126_npc8:=map126_npc9:=map126_npc10:=map126_npc12:=map126_npc13:=map126_npc14:=map126_npc15:=map127_start:=map127_npc0:=map129_start:=map129_npc0:=map129_npc1:=map129_npc2:=map129_npc3:=map129_npc4:=map129_npc5:=map129_npc6:=map129_npc7:=map129_npc8:=map129_npc9:=map130_start:=map130_npc0:=map130_npc1:=map130_npc2:=map130_npc3:=map130_npc4:=map130_npc5:=map130_npc6:=map130_npc7:=map130_npc8:=map131_npc0:=map132_start:=map133_start:=map134_start:=map135_start:=map136_start:=map136_npc0:=map136_npc1:=map136_npc2:=map136_npc3:=map138_start:=map139_start:=map139_npc0:=map139_npc1:=map139_npc2:=map139_npc3:=map139_npc4:=map139_npc5:=map139_npc6:=map139_npc7:=map139_npc8:=map139_npc9:=map139_npc10:=map139_npc11:=map139_npc12:=map139_npc13:=map139_npc14:=map139_npc15:=map139_npc16:=map139_npc17:=map139_npc18:=map141_start:=map143_npc0:=map143_npc1:=map143_npc2:=map143_npc3:=map143_npc4:=map143_npc5:=map144_npc0:=map144_npc1:=map144_npc2:=map146_npc1:=map147_start:=map148_start:=map148_npc0:=map148_npc1:=map148_npc2:=map148_npc3:=map148_npc4:=map148_npc5:=map149_npc3:=map151_start:=map152_start:=map153_npc0:=map153_npc1:=map156_npc0:=map156_npc1:=map156_npc2:=map156_npc3:=map157_npc12:=map158_npc2:=map158_npc3:=map158_npc4:=map158_npc5:=map158_npc6:=map158_npc7:=map158_npc8:=map158_npc9:=map158_npc10:=map158_npc11:=map158_npc12:=map158_npc13:=map159_start:=map159_npc0:=map160_start:=map161_start:=map164_start:=map166_start:=map167_npc0:=map167_npc1:=map167_npc2:=map168_start:=map169_npc11:=map169_npc12:=map169_npc13:=map169_npc14:=map170_start:=map170_npc0:=map170_npc1:=map174_start:=map174_npc0:=map174_npc1:=map176_start:=map177_start:=map178_start:=map179_npc1:=map180_start:=map181_start:=map181_npc0:=map181_npc1:=map182_start:=map182_npc4:=map182_npc5:=map182_npc6:=map183_start:=map183_npc0:=map183_npc1:=map183_npc2:=map183_npc3:=map183_npc4:=map183_npc5:=map183_npc6:=map183_npc7:=map183_npc8:=map183_npc9:=map183_npc10:=map184_start:=map184_npc0:=map184_npc1:=map184_npc2:=map184_npc3:=map184_npc4:=map184_npc5:=map185_start:=map186_start:=map187_npc5:=map188_npc7:=map188_npc8:=map188_npc9:=map188_npc10:=map188_npc11:=map188_npc14:=map188_npc15:=map188_npc16:=map188_npc17:=map188_npc18:=map188_npc19:=map188_npc20:=map190_start:=map190_npc0:=map195_npc0:=map195_npc1:=map195_npc4:=map195_npc5:=map195_npc6:=map195_npc7:=map195_npc8:=map195_npc9:=map195_npc10:=map195_npc11:=map195_npc12:=map195_npc13:=map197_npc0:=map197_npc1:=map199_start:=map200_npc4:=map200_npc7:=map200_npc8:=map200_npc12:=map200_npc13:=map200_npc14:=map200_npc15:=map200_npc16:=map200_npc17:=map201_npc1:=map201_npc2:=map201_npc3:=map201_npc4:=map201_npc5:=map201_npc6:=map201_npc7:=map201_npc8:=map201_npc9:=map201_npc10:=map201_npc11:=map206_npc2:=map206_npc3:=map206_npc4:=map206_npc5:=map206_npc6:=map206_npc7:=map206_npc8:=map206_npc9:=map206_npc10:=map207_npc0:=map207_npc1:=map207_npc2:=map207_npc3:=map207_npc4:=map207_npc5:=map208_npc3:=map208_npc5:=map209_npc3:=map209_npc4:=map210_start:=map211_start:=map212_start:=map213_start:=map214_start:=map215_start:=map216_start:=map216_npc0:=map216_npc1:=map216_npc2:=map216_npc3:=map217_npc6:=map217_npc7:=map217_npc8:=map218_npc0:=map218_npc1:=map218_npc2:=map218_npc3:=map218_npc4:=map218_npc5:=map218_npc6:=map218_npc7:=map218_npc8:=map218_npc9:=map218_npc10:=map218_npc11:=map218_npc13:=map218_npc14:=map218_npc15:=map218_npc16:=map219_npc5:=map220_start:=map221_npc11:=map221_npc12:=map221_npc17:=map222_start:=map223_start:=map224_start:=map226_npc1:=map226_npc12:=map226_npc13:=map226_npc14:=map226_npc15:=map227_start:=map228_start:=map229_start:=map230_start:=map231_npc0:=map231_npc1:=map231_npc2:=map231_npc3:=map231_npc4:=map231_npc5:=map231_npc6:=map231_npc11:=map231_npc12:=map231_npc13:=map231_npc14:=map231_npc15:=map231_npc16:=map231_npc18:=map231_npc19:=map231_npc20:=map231_npc21:=map231_npc22:=map232_npc0:=map233_npc0:=map233_npc1:=map233_npc2:=map233_npc3:=map233_npc4:=map233_npc5:=map233_npc6:=map233_npc11:=map233_npc12:=map233_npc13:=map233_npc14:=map233_npc15:=map233_npc16:=map233_npc18:=map233_npc19:=map233_npc20:=map233_npc21:=map233_npc22:=map234_npc1:=map234_npc2:=map234_npc3:=map234_npc4:=map234_npc5:=map234_npc6:=map235_npc0:=map235_npc1:=map235_npc2:=map235_npc3:=map235_npc4:=map235_npc5:=map235_npc6:=map235_npc13:=map236_start:=map236_npc1:=map236_npc2:=map237_npc0:=map237_npc5:=map237_npc6:=map237_npc8:=map237_npc9:=map238_npc1:=map239_start:=map239_npc0:=map239_npc1:=map239_npc2:=map239_npc3:=map239_npc4:=map239_npc5:=map239_npc6:=map239_npc7:=map239_npc8:=map239_npc9:=map239_npc10:=map239_npc11:=map239_npc12:=map239_npc13:=map240_npc0:=map240_npc5:=map240_npc6:=map240_npc7:=map240_npc8:=map240_npc9:=map241_start:=map242_npc25:=map242_npc26:=map242_npc27:=map243_start:=map243_npc0:=map243_npc1:=map243_npc2:=map243_npc5:=map244_start:=map244_npc0:=map244_npc1:=map244_npc2:=map244_npc3:=map244_npc4:=map244_npc5:=map244_npc6:=map244_npc7:=map244_npc8:=map244_npc9:=map244_npc10:=map244_npc11:=map244_npc12:=map244_npc13:=map244_npc14:=map244_npc15:=map244_npc16:=map244_npc17:=map244_npc18:=map244_npc19:=map245_start:=map246_start:=map247_start:=map248_start:=map249_start:=map249_npc1:=map249_npc2:=map250_npc5:=map250_npc6:=map250_npc10:=map250_npc13:=map251_start:=map251_npc1:=map251_npc7:=map251_npc8:=map251_npc9:=map251_npc10:=map252_start:=map254_start:=map254_npc14:=map255_start:=map255_npc0:=map255_npc1:=map255_npc2:=map255_npc3:=map255_npc4:=map256_start:=map257_start:=map258_start:=map259_start:=map260_start:=map260_npc0:=map260_npc1:=map261_start:=map261_npc4:=map263_npc7:=map265_start:=map266_start:=map266_npc0:=map267_start:=map268_start:=map268_npc0:=map268_npc1:=map268_npc2:=map268_npc3:=map268_npc4:=map269_start:=map270_start:=map270_npc0:=map271_start:=map272_npc2:=map273_start:=map274_npc0:=map274_npc1:=map274_npc2:=map274_npc3:=map274_npc4:=map274_npc5:=map274_npc12:=map274_npc13:=map274_npc14:=map274_npc15:=map274_npc16:=map275_start:=map277_start:=map278_start:=map279_start:=map279_npc0:=map281_start:=map282_start:=map283_npc2:=map284_npc13:=map284_npc18:=map286_start:=map287_start:=map291_npc9:=map293_start:=map294_start:=map295_start:=map296_start:=map298_start:=map299_npc0:=map299_npc1:=map300_npc0:=map300_npc1:=map300_npc2:=map301_start:=map301_npc0:=map301_npc1:=map301_npc2:=map301_npc3:=map302_start:=map302_npc0:=map302_npc1:=map302_npc2:=map302_npc3:=map302_npc4:=map302_npc5:=map302_npc6:=map302_npc7:=map302_npc8:=map302_npc9:=map302_npc10:=map302_npc11:=map302_npc12:=map303_start:=map304_start:=map305_npc16:=map311_npc1:=map313_npc0:=map313_npc1:=map313_npc2:=map314_start:=map315_npc1:=map316_start:=map317_npc26:=map317_npc27:=map317_npc28:=map317_npc29:=map319_npc0:=map319_npc1:=map320_npc0:=map320_npc1:=map320_npc2:=map320_npc3:=map320_npc4:=map322_npc0:=map323_npc12:=map330_npc12:=map330_npc13:=map331_npc1:=map332_npc4:=map332_npc11:=map332_npc12:=map333_start:=map334_npc11:=map336_npc0:=map336_npc1:=map336_npc2:=map336_npc3:=map336_npc4:=map337_npc4:=map337_npc5:=map338_start:=map339_start:=map340_npc0:=map340_npc1:=map340_npc3:=map340_npc4:=map340_npc5:=map340_npc6:=map340_npc13:=map340_npc14:=map340_npc15:=map340_npc16:=map341_npc0:=map341_npc1:=map341_npc2:=map341_npc3:=map341_npc4:=map341_npc5:=map341_npc9:=map341_npc10:=map341_npc11:=map341_npc12:=map341_npc13:=map341_npc14:=map341_npc15:=map341_npc16:=map341_npc18:=map341_npc19:=map341_npc20:=map341_npc21:=map341_npc22:=map341_npc23:=map341_npc24:=map341_npc25:=map341_npc26:=map341_npc27:=map341_npc28:=map341_npc29:=map342_start:=map342_npc0:=map342_npc1:=map343_npc5:=map343_npc6:=map343_npc7:=map343_npc8:=map343_npc9:=map343_npc11:=map343_npc12:=map343_npc13:=map343_npc14:=map343_npc15:=map343_npc16:=map343_npc17:=map343_npc18:=map343_npc19:=map343_npc20:=map343_npc23:=map343_npc25:=map343_npc26:=map344_npc7:=map344_npc8:=map349_npc6:=map349_npc8:=map349_npc9:=map349_npc10:=map349_npc12:=map349_npc13:=map349_npc14:=map349_npc15:=map349_npc16:=map349_npc17:=map349_npc18:=map349_npc19:=map351_npc3:=map351_npc4:=map351_npc5:=map351_npc6:=map351_npc8:=map351_npc11:=map351_npc13:=map352_start:=map353_npc0:=map353_npc1:=map353_npc2:=map353_npc3:=map353_npc4:=map354_npc3:=map355_npc6:=map356_npc1:=map356_npc2:=map356_npc3:=map356_npc4:=map356_npc5:=map356_npc6:=map356_npc7:=map357_start:=map357_npc1:=map357_npc2:=map357_npc3:=map357_npc4:=map358_start:=map358_npc0:=map359_start:=map360_start:=map361_start:=map362_npc0:=map362_npc1:=map362_npc2:=map362_npc3:=map362_npc4:=map362_npc5:=map364_start:=map364_npc0:=map364_npc1:=map364_npc2:=map364_npc3:=map364_npc4:=map364_npc5:=map364_npc6:=map364_npc7:=map364_npc8:=map364_npc9:=map364_npc10:=map364_npc11:=map364_npc12:=map364_npc13:=map364_npc14:=map364_npc15:=map364_npc16:=map364_npc17:=map364_npc18:=map365_start:=map366_start:=map367_start:=map369_start:=map370_start:=map371_start:=map371_npc0:=map371_npc1:=map371_npc2:=map372_start:=map372_npc0:=map372_npc1:=map373_start:=map373_npc0:=map374_start:=map375_npc0:=map375_npc1:=map375_npc2:=map375_npc3:=map375_npc4:=map375_npc5:=map375_npc6:=map375_npc7:=map375_npc8:=map375_npc9:=map375_npc10:=map375_npc11:=map375_npc12:=map376_npc9:=map376_npc10:=map376_npc11:=map376_npc12:=map377_start:=map378_start:=map379_start:=map380_start:=map381_start:=map381_npc0:=map381_npc1:=map381_npc2:=map381_npc3:=map381_npc4:=map381_npc5:=map382_start:=map383_start:=map386_start:=map386_npc0:=map387_start:=map388_start:=map389_start:=map389_npc0:=map389_npc1:=map389_npc2:=map389_npc3:=map389_npc4:=map389_npc5:=map389_npc6:=map389_npc7:=map390_start:=map390_npc0:=map390_npc1:=map390_npc2:=map390_npc3:=map390_npc4:=map391_npc9:=map391_npc23:=map392_start:=map392_npc0:=map392_npc1:=map392_npc2:=map393_npc1:=map394_npc1:=map394_npc12:=map394_npc13:=map394_npc14:=map394_npc15:=map394_npc16:=map394_npc17:=map394_npc18:=map394_npc19:=map395_start:=map395_npc0:=map395_npc1:=map395_npc2:=map395_npc3:=map395_npc4:=map396_start:=map397_npc2:=map397_npc4:=map397_npc5:=map399_npc1:=map399_npc2:=map399_npc3:=map399_npc4:=map400_npc0:=map400_npc1:=map400_npc2:=map400_npc3:=map400_npc4:=map400_npc5:=map401_start:=map402_start:=map402_npc0:=map403_start:=map405_npc1:=map405_npc2:=map405_npc4:=map406_npc0:=map406_npc1:=map406_npc2:=map406_npc4:=map406_npc5:=map406_npc6:=map406_npc7:=map406_npc8:=map406_npc9:=map406_npc10:=map406_npc11:=map406_npc12:=map406_npc13:=map406_npc14:=map406_npc15:=map406_npc16:=map407_npc0:=map407_npc1:=map407_npc2:=map407_npc3:=map407_npc4:=map407_npc5:=map407_npc6:=map407_npc7:=map407_npc8:=map409_start:=map410_start:=map410_npc0:=map410_npc1:=map412_start:=map412_npc0:=map413_start:=map413_npc11:=map414_start:=||do
-	return
-end
+Return=||do end
 ReturnWorld=||do
 	endScript()
 end
@@ -17970,7 +17968,11 @@ dialog"I wanna marry the king!"
 end -- return
 map57_npc1=||do
 	if mapFlagGet(73) then goto _0a6d5f end
-	if mapFlagGet(5) then goto _0a6d5b end
+	if mapFlagGet(5) then
+		--_0a6d5b
+		dialog"MATRON: [EDGAR]'s at it again!? He hits on anything that moves!"
+		return
+	end
 	mapFlagSet(776, true)
 	mapFlagSet(790, true)
 	mapFlagSet(460, true)
@@ -18088,9 +18090,6 @@ map57_npc1=||do
 	fadeInPrevSong{speed=128}
 	mapFlagSet(460, false)
 end
-::_0a6d5b::
-dialog"MATRON: [EDGAR]'s at it again!? He hits on anything that moves!"
-end -- return
 ::_0a6d5f::
 dialog"MATRON: [SABIN]…\nEvery bit an adult, now…[CLEAR]I remember that time so vividly. I was so angry…[CLEAR]I learned something important on that day…"
 return
@@ -19721,38 +19720,41 @@ map75_npc6=||do
 	dialog"This town'll go down fighting! Even with their Magitek Armor, we'll make it tough on 'em!"
 end
 map75_npc7=||do
-	if mapFlagGet(630) then goto _0a77cf end
-	dialog"I can't believe it!\nThe Empire'll smash us!"
+	if mapFlagGet(630) then
+		--_0a77cf
+		dialog"There's nothing like being free!"
+	else
+		dialog"I can't believe it!\nThe Empire'll smash us!"
+	end
 end
-::_0a77cf::
-dialog"There's nothing like being free!"
-end -- return
 map75_npc8=||do
 	dialog"The house in the northern part of town belongs to our wealthiest citizen."
 end
 map47_npc0=map91_npc0:=map91_npc1:=||do
-	if mapFlagGet(164) then goto _0a77e1 end
-	dialog"The ship isn't going anywhere."
-end
-::_0a77e1::
-dialog"Nikeah-bound ferry.\n[PROMPT] (Still need to shop.)\n[PROMPT] (Hop aboard?)"
-callForDialogResult(
-	||do end,
-	||do
-		setMap{mapIndex=1, dir=0, pos={0x71, 0x5b}}
-		objSetSpeed(objIndex, 1)
-		changeToShip()
-		objMove(objIndex, 0, 7)
-		objMove(objIndex, 0, 6)
-		objMove(objIndex, 1, 7)
-		objMove(objIndex, 1, 7)
-		objMove(objIndex, 1, 7)
-		objMove(objIndex, 1, 4)
-		setMap{mapIndex=187, zUpper=true, dir=3, pos={0x10, 0x10}}
-		setParentMap{mapIndex=1, dir=0, pos={147, 76}}
+	if mapFlagGet(164) then
+		--_0a77e1
+		dialog"Nikeah-bound ferry.\n[PROMPT] (Still need to shop.)\n[PROMPT] (Hop aboard?)"
+		callForDialogResult(
+			||do end,
+			||do
+				setMap{mapIndex=1, dir=0, pos={0x71, 0x5b}}
+				objSetSpeed(objIndex, 1)
+				changeToShip()
+				objMove(objIndex, 0, 7)
+				objMove(objIndex, 0, 6)
+				objMove(objIndex, 1, 7)
+				objMove(objIndex, 1, 7)
+				objMove(objIndex, 1, 7)
+				objMove(objIndex, 1, 4)
+				setMap{mapIndex=187, zUpper=true, dir=3, pos={0x10, 0x10}}
+				setParentMap{mapIndex=1, dir=0, pos={147, 76}}
+			end
+		)
+	else
+		dialog"The ship isn't going anywhere."
 	end
-)
-end -- return
+end
+
 map91_touch3=map91_touch4:=||do
 	if not mapFlagGet(72) or mapFlagGet(630) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -19829,33 +19831,37 @@ map91_touch3=map91_touch4:=||do
 	endScript()
 end
 map77_npc2=||do
-	if mapFlagGet(164) then goto _0a7869 end
-	openShopMenu(5)
+	if mapFlagGet(164) then
+		--_0a7869
+		openShopMenu(60)
+	else
+		openShopMenu(5)
+	end
 end
-::_0a7869::
-openShopMenu(60)
-end -- return
 map77_npc3=||do
-	if mapFlagGet(164) then goto _0a7875 end
-	openShopMenu(6)
+	if mapFlagGet(164) then
+		--_0a7875
+		openShopMenu(61)
+	else
+		openShopMenu(6)
+	end
 end
-::_0a7875::
-openShopMenu(61)
-end -- return
 map76_npc2=||do
-	if mapFlagGet(164) then goto _0a7881 end
-	openShopMenu(7)
+	if mapFlagGet(164) then
+		--_0a7881
+		openShopMenu(62)
+	else
+		openShopMenu(7)
+	end
 end
-::_0a7881::
-openShopMenu(62)
-end -- return
 map85_npc2=||do
-	if mapFlagGet(164) then goto _0a788d end
-	openShopMenu(8)
+	if mapFlagGet(164) then
+		--_0a788d
+		openShopMenu(63)
+	else
+		openShopMenu(8)
+	end
 end
-::_0a788d::
-openShopMenu(63)
-end -- return
 map76_npc1=||do
 	dialog"The Empire attacked Figaro Castle?![CLEAR]Now we'll all be drawn into the battle!"
 end
@@ -19882,9 +19888,10 @@ map76_npc3=||do
 				objSetPos(objIndex, 83, 7)
 				objSetDir(objIndex, 2)
 			end}
-			if mapFlagGet(261) and not mapFlagGet(30) then goto _0a78d7 end
-			mapFlagSet(460, false)
-::_0a78d7::
+			if not mapFlagGet(261) and not mapFlagGet(30) then
+				mapFlagSet(460, false)
+			end
+			--_0a78d7
 			_0acf98()
 		end,
 		||do end
@@ -19929,7 +19936,41 @@ map76_npc4=||do
 	end}
 	sleep(1)
 	mapFlagSet(856, false)
-	_0cd2f6()
+	--_0cd2f6
+	mapFlagSet(460, true)
+	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true}
+	objSetVisible(49, false)
+	sortObjects()
+	createObj(16)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 16, 7)
+	end}
+	objSetVisible(16, true)
+	sortObjects()
+	fadeIn()
+	waitForFade()
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 8)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objAction(objIndex, 32, false)
+		sleep(3/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"Relics give your party members a variety of abilities.\nFor example.[CLEAR]“Sprint Shoes” double your speed.\n“True Knight” lets you shield others during battle.[CLEAR]“Dragoon Boots” add the “Jump” command to your battle list.[CLEAR]“Gauntlet” allows you to hold a sword with both hands.\nUse the Main Menu to equip up to 2 relics per person."
+	sleep(1/2)
+	setMap{mapIndex=76, dir=2, pos={0x33, 0x0c}, noFadeIn=true}
+	updateParty()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	fadeIn()
+	waitForFade()
+	mapFlagSet(460, false)
 end
 map84_touch0=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
@@ -20019,64 +20060,73 @@ _0a79d2=||do
 	fadeIn()
 	setUserControl(true)
 end
-map81_npc0=||do
-	if mapFlagGet(164) then goto _0a79f4 end
-	if mapFlagGet(630) then goto _0a7d75 end
-	if mapFlagGet(261) then goto _0a79f0 end
-	dialog"Attack from the east.\nThat way, [PAUSE]……?![CLEAR]Hey! Whaddaya think you're doin'? Barging in here while I'm trying to write a letter! Harumph!"
-	dialog"Oh, uh, sorry…\nEven a millionaire can be.\nstartled."
+_0a7d75=||do
+	dialog"I'm so relieved the Empire's finally outta here!"
 end
-::_0a79f0::
-dialog"Oh, what have I done?!\nI betrayed the town, and I didn't even need the money!"
-end -- return
-::_0a79f4::
-dialog"Just when we thought the Empire was gone…heeeeeres Kefka!"
-return
+map81_npc0=||do
+	if mapFlagGet(164) then
+		_0a79f4()
+	elseif mapFlagGet(630) then
+		_0a7d75()
+	elseif mapFlagGet(261) then
+		--_0a79f0
+		dialog"Oh, what have I done?!\nI betrayed the town, and I didn't even need the money!"
+	else
+		dialog"Attack from the east.\nThat way, [PAUSE]……?![CLEAR]Hey! Whaddaya think you're doin'? Barging in here while I'm trying to write a letter! Harumph!"
+		dialog"Oh, uh, sorry…\nEven a millionaire can be.\nstartled."
+	end
+end
 map81_npc1=||do
 	dialog"Chung chung…\nChung chung…\nMagitek Armor!!!!"
 end
 map81_npc2=||do
-	if mapFlagGet(164) then goto _0a7a10 end
-	if mapFlagGet(261) then goto _0a7a0c end
-	dialog"My Dad's VERY important! Why, not so long ago he even dined with General Leo… [PAUSE]…[CLEAR]Uh, I, uh, just made that up!"
+	if mapFlagGet(164) then
+		--_0a7a10
+		dialog"Jump on the turtle.\nOh, jump on the turtle…[CLEAR]Oops…never mind."
+	elseif mapFlagGet(261) then
+		--_0a7a0c
+		dialog"Wind the clock!\nWind the clock![CLEAR]Uh, that was just a jump-rope rhyme!"
+	else
+		dialog"My Dad's VERY important! Why, not so long ago he even dined with General Leo… [PAUSE]…[CLEAR]Uh, I, uh, just made that up!"
+	end
 end
-::_0a7a0c::
-dialog"Wind the clock!\nWind the clock![CLEAR]Uh, that was just a jump-rope rhyme!"
-end -- return
-::_0a7a10::
-dialog"Jump on the turtle.\nOh, jump on the turtle…[CLEAR]Oops…never mind."
-return
 map81_npc3=||do
 	dialog"There's always a nasty draft in this room. Where's it coming from?"
 end
 map81_npc4=||do
-	if mapFlagGet(164) then goto _0a7a32 end
-	if mapFlagGet(630) then goto _0a7d75 end
-	if mapFlagGet(261) then goto _0a7a2e end
-	dialog"Has war really begun?\nI'd better return home…"
+	if mapFlagGet(164) then
+		--_0a7a32
+		dialog"There's nothing left of my home town."
+	elseif mapFlagGet(630) then
+		_0a7d75()
+	elseif mapFlagGet(261) then
+		--_0a7a2e
+		dialog"The Imperial Troops have turned this house into their headquarters."
+	else
+		dialog"Has war really begun?\nI'd better return home…"
+	end
 end
-::_0a7a2e::
-dialog"The Imperial Troops have turned this house into their headquarters."
-end -- return
-::_0a7a32::
-dialog"There's nothing left of my home town."
-return
 map80_npc1=||do
 	dialog"Chocobo ride for 80 GP.\nHop aboard?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(
 		||do
-			if mapFlagGet(308) then goto _0a7a4b end
-			_0cd2e4()
-::_0a7a4b::
+			if not mapFlagGet(308) then
+				_0cd2e4()
+			end
+			--_0a7a4b
 			takeGP(80)
-			if mapFlagGet(446) then goto NotEnoughGP end
+			if mapFlagGet(446) then return NotEnoughGP() end
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMoveDiag(objIndex, 1)
 				objMove(objIndex, 2, 1)
 			end}
-			if mapFlagGet(164) then goto _0a7a6b end
+			if mapFlagGet(164) then
+				goto _0a7a6b
+			end
 			setMap{mapIndex=75, zUpper=true, dir=2, pos={0x09, 0x20}, noFadeIn=true}
-			if not mapFlagGet(295) then goto _0a7a71 end
+			if not mapFlagGet(295) then
+				goto _0a7a71
+			end
 ::_0a7a6b::
 			setMap{mapIndex=74, zUpper=true, dir=2, pos={0x09, 0x20}, noFadeIn=true}
 ::_0a7a71::
@@ -20106,12 +20156,32 @@ map80_npc0=map173_npc1:=map205_npc0:=||do
 	playSound(217)
 end
 map86_npc0=||do
-	if mapFlagGet(164) then goto _0a7b2c end
-	if mapFlagGet(630) then goto _0a7b30 end
-	if mapFlagGet(261) then goto _0a7b28 end
-	if mapFlagGet(76) then goto _0a7b24 end
+	if mapFlagGet(164) then
+		--_0a7b2c
+		dialog"DUNCAN'S WIFE: No, dear! Duncan's still alive and well! He's meditating just north of Narshe."
+		return
+	end
+	if mapFlagGet(630) then
+		--_0a7b30
+		dialog"Peace has been restored, but my husband never returned."
+		return
+	end
+	if mapFlagGet(261) then
+		--_0a7b28
+		dialog"DUNCAN'S WIFE: I'm sure there's a hidden passage under the rich man's house. Find the room that's drafty."
+		return
+	end
+	if mapFlagGet(76) then
+		--_0a7b24
+		dialog"[SABIN]: For 10 years you've treated me like a son. I am eternally grateful!"
+		return
+	end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(16) or not mapFlagGet(421) then goto _0a7b20 end
+	if not mapFlagGet(16) or not mapFlagGet(421) then
+		--_0a7b20
+		dialog"My husband, Duncan, is a\nworld-famous martial artist![CLEAR]He's taking his disciples to\nMt. Kolts for meditation and training."
+		return
+	end
 	_0acad9()
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetDir(objIndex, 3)
@@ -20179,21 +20249,6 @@ map86_npc0=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	mapFlagSet(76, true)
 end
-::_0a7b20::
-dialog"My husband, Duncan, is a\nworld-famous martial artist![CLEAR]He's taking his disciples to\nMt. Kolts for meditation and training."
-end -- return
-::_0a7b24::
-dialog"[SABIN]: For 10 years you've treated me like a son. I am eternally grateful!"
-return
-::_0a7b28::
-dialog"DUNCAN'S WIFE: I'm sure there's a hidden passage under the rich man's house. Find the room that's drafty."
-return
-::_0a7b2c::
-dialog"DUNCAN'S WIFE: No, dear! Duncan's still alive and well! He's meditating just north of Narshe."
-return
-::_0a7b30::
-dialog"Peace has been restored, but my husband never returned."
-return
 map81_touch0=map81_touch1:=map81_touch2:=map83_touch3:=||do
 	if not mapFlagGet(26) or mapFlagGet(30) or mapFlagGet(496) then return end
 	mapFlagSet(496, true)
@@ -20250,46 +20305,73 @@ return
 map86_npc2=||do
 	dialog"My grandfather was a servant for the richest man in town."
 end
+_0a79f4=||do
+	dialog"Just when we thought the Empire was gone…heeeeeres Kefka!"
+end
 map86_npc4=||do
-	if mapFlagGet(164) then goto _0a79f4 end
-	if mapFlagGet(497) then goto _0a7c36 end
-	if mapFlagGet(263) then goto _0a7c03 end
+	if mapFlagGet(164) then return _0a79f4() end
+	if mapFlagGet(497) then
+		--_0a7c36
+		dialog"Good luck!"
+		return
+	end
+	if mapFlagGet(263) then
+		--_0a7c03
+		dialog"The password is…\n[PROMPT]“Rose bud”\n[PROMPT]“Courage”\n[PROMPT]“Failure”"
+		callForDialogResult(
+			_0a7c28,
+			||do
+				dialog"Secret entrance."
+				objScript{objIndex=20, block=true, cb=|objIndex|do
+					objMoveDiag(objIndex, 8)
+					objMoveDiag(objIndex, 2)
+					objSetDir(objIndex, 2)
+				end}
+				sleep(1/2)
+				playSound(187)
+				_0aed21()
+				objScript{objIndex=20, block=true, cb=|objIndex|do
+					objMoveDiag(objIndex, 0)
+				end}
+				mapFlagSet(497, true)
+			end,
+			_0a7c28
+		)
+		return
+	end
 	dialog"My grandfather was a servant for the richest man in town."
 	if mapFlagGet(496) then return end
 	if not mapFlagGet(261) then return end
-	if mapFlagGet(260) then goto _0a7bf8 end
+	if mapFlagGet(260) then
+		--_0a7bf8
+		dialog"Merchant, right?\nYou may proceed."
+		mapFlagSet(496, true)
+		objScript{objIndex=20, cb=|objIndex|do
+			objMove(objIndex, 2, 1)
+			objSetDir(objIndex, 0)
+		end}
+		return
+	end
 	dialog"Only people dressed as merchants may pass through."
 end
-::_0a7bf8::
-dialog"Merchant, right?\nYou may proceed."
-mapFlagSet(496, true)
-objScript{objIndex=20, cb=|objIndex|do
-	objMove(objIndex, 2, 1)
-	objSetDir(objIndex, 0)
-end}
-end -- return
-::_0a7c03::
-dialog"The password is…\n[PROMPT]“Rose bud”\n[PROMPT]“Courage”\n[PROMPT]“Failure”"
-callForDialogResult(
-	_0a7c28,
-	||do
-		dialog"Secret entrance."
-		objScript{objIndex=20, block=true, cb=|objIndex|do
-			objMoveDiag(objIndex, 8)
-			objMoveDiag(objIndex, 2)
-			objSetDir(objIndex, 2)
-		end}
-		sleep(1/2)
-		playSound(187)
-		_0aed21()
-		objScript{objIndex=20, block=true, cb=|objIndex|do
-			objMoveDiag(objIndex, 0)
-		end}
-		mapFlagSet(497, true)
-	end,
-	_0a7c28
-)
-return
+_0a85ba=||do
+	clearOverlay()
+	setMap{mapIndex=75, zUpper=true, dir=0, pos={0x2f, 0x2b}, noFadeIn=true, useStartEvent=true, async=true}
+	objSetSprite(1, 1)
+	objSetPal(1, 1)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 40, false)
+	end}
+	fadeIn(2)
+	sleep(16/4)
+	dialog"[LOCKE]: Ouch!!\nI gotta steal me some new clothes, fast!!"
+	mapFlagSet(260, false)
+	mapFlagSet(259, false)
+	mapFlagSet(792, true)
+	mapFlagSet(793, true)
+	objStatusAnd(1, 0x4008)
+	objIncHP(1, math.huge)
+end
 _0a7c28=||do
 	dialog"You're an Imperial spy!\nCan't fool me!"
 	fadeOut()
@@ -20298,9 +20380,6 @@ _0a7c28=||do
 	sleep(16/4)
 	_0a85ba()
 end
-::_0a7c36::
-dialog"Good luck!"
-end -- return
 map78_npc0=||do
 	dialog"…."
 	if mapFlagGet(11) then return end
@@ -20433,51 +20512,90 @@ map78_npc7=||do
 	dialog"That sweet little girl stopped coming around right after the world ended…"
 end
 map78_npc2=||do
-	if not mapFlagGet(773) then goto _0a7d27 end
-	dialog"The guy at the counter…\nHe's kinda creepy…"
+	if not mapFlagGet(773) then
+		--_0a7d27
+		dialog"That guy at the counter…HEY! Where'd he go?"
+	else
+		dialog"The guy at the counter…\nHe's kinda creepy…"
+	end
 end
-::_0a7d27::
-dialog"That guy at the counter…HEY! Where'd he go?"
-end -- return
 map78_npc3=||do
-	if mapFlagGet(164) then goto _0a7d45 end
-	if mapFlagGet(630) then goto _0a7d49 end
-	if mapFlagGet(16) then goto _0a7d41 end
-	dialog"Duncan's students have no peers!"
+	if mapFlagGet(164) then
+		--_0a7d45
+		dialog"Figaro Castle disappeared the day the world became…\nunzipped…"
+	elseif mapFlagGet(630) then
+		--_0a7d49
+		dialog"There's nothing like being free!"
+	elseif mapFlagGet(16) then
+		--_0a7d41
+		dialog"I'm so sorry to hear about Duncan."
+	else
+		dialog"Duncan's students have no peers!"
+	end
 end
-::_0a7d41::
-dialog"I'm so sorry to hear about Duncan."
-end -- return
-::_0a7d45::
-dialog"Figaro Castle disappeared the day the world became…\nunzipped…"
-return
-::_0a7d49::
-dialog"There's nothing like being free!"
-return
 map78_npc4=||do
-	if mapFlagGet(164) then goto _0a7d5d end
-	if mapFlagGet(630) then goto _0a7d61 end
-	dialog"Duncan made his son, Vargas, practice a strict martial arts lifestyle. Vargas resented it."
+	if mapFlagGet(164) then
+		--_0a7d5d
+		dialog"Figaro Castle had an accident under the desert.\nDon't know what happened to its people…"
+	elseif mapFlagGet(630) then
+		--_0a7d61
+		dialog"You say peace is really here to stay?"
+	else
+		dialog"Duncan made his son, Vargas, practice a strict martial arts lifestyle. Vargas resented it."
+	end
 end
-::_0a7d5d::
-dialog"Figaro Castle had an accident under the desert.\nDon't know what happened to its people…"
-end -- return
-::_0a7d61::
-dialog"You say peace is really here to stay?"
-return
 map78_npc5=||do
-	if mapFlagGet(164) then goto _0a7d79 end
-	if mapFlagGet(630) then goto _0a7d75 end
-	dialog"The Empire's been invading one town after the next.\nWe're not safe here!"
+	if mapFlagGet(164) then
+		--_0a7d79
+		dialog"Now all these thieves are demanding all our time.\nPhew…I'm exhausted."
+	elseif mapFlagGet(630) then
+		_0a7d75()
+	else
+		dialog"The Empire's been invading one town after the next.\nWe're not safe here!"
+	end
 end
-::_0a7d75::
-dialog"I'm so relieved the Empire's finally outta here!"
-end -- return
-::_0a7d79::
-dialog"Now all these thieves are demanding all our time.\nPhew…I'm exhausted."
-return
 map78_npc6=||do
-	if mapFlagGet(261) then goto _0a7db8 end
+	if mapFlagGet(261) then
+		--_0a7db8
+		_0acad9()
+		dialog"Hey you!\nCome to steal my cider?"
+		dialog"You thief!"
+		eventBattle{eventBattleOptionsIndex=10, background=43}
+		if battleFlagGet(64) then
+			--_0a7dcf
+			if not battleFlagGet(76) then
+				objSetSprite(1, 19)
+				objSetPal(1, 1)
+				mapFlagSet(259, false)
+				mapFlagSet(260, true)
+			end
+			--_0a7dde
+			objSetVisible(22, false)
+			fadeIn()
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 3, 3)
+				objSetDir(objIndex, 0)
+				sleep(2/15)
+				objAction(objIndex, 27, false)
+				sleep(2/15)
+				objAction(objIndex, 28, false)
+				sleep(2/15)
+				objAction(objIndex, 27, false)
+				sleep(2/15)
+				objAction(objIndex, 28, false)
+			end}
+			setMapLayer{layer=2, x=71, y=36, w=1, h=2, data={186, 247}, refresh=true}
+			sleep(3/4)
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 2)
+			end}
+			dialog"Took the old man's cider!"
+			mapFlagSet(775, false)
+			mapFlagSet(464, true)
+			return
+		end
+		return _0a85ba()
+	end
 	if mapFlagGet(496) then return end
 	dialog"Outta the way!\nI gotta get this cider over to the old man!\nThat's my job![CLEAR]Now scram!"
 	if mapFlagGet(433) then
@@ -20507,44 +20625,6 @@ map78_npc6=||do
 	mapFlagSet(775, false)
 	mapFlagSet(778, true)
 end
-::_0a7db8::
-_0acad9()
-dialog"Hey you!\nCome to steal my cider?"
-dialog"You thief!"
-eventBattle{eventBattleOptionsIndex=10, background=43}
-if battleFlagGet(64) then goto _0a7dcf end
-_0a85ba()
-end -- return
-::_0a7dcf::
-if battleFlagGet(76) then goto _0a7dde end
-objSetSprite(1, 19)
-objSetPal(1, 1)
-mapFlagSet(259, false)
-mapFlagSet(260, true)
-::_0a7dde::
-objSetVisible(22, false)
-fadeIn()
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objMove(objIndex, 3, 3)
-	objSetDir(objIndex, 0)
-	sleep(2/15)
-	objAction(objIndex, 27, false)
-	sleep(2/15)
-	objAction(objIndex, 28, false)
-	sleep(2/15)
-	objAction(objIndex, 27, false)
-	sleep(2/15)
-	objAction(objIndex, 28, false)
-end}
-setMapLayer{layer=2, x=71, y=36, w=1, h=2, data={186, 247}, refresh=true}
-sleep(3/4)
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-end}
-dialog"Took the old man's cider!"
-mapFlagSet(775, false)
-mapFlagSet(464, true)
-return
 map86_npc3=||do
 	if mapFlagGet(496) then return end
 	dialog"I'm off work.\nGet lost!"
@@ -20570,29 +20650,30 @@ end
 map78_npc8=||do
 	dialog"Are kids allowed in here?\n[PAUSE]……What do you think?[CLEAR]Oh, all right…"
 end
+_0a7e50=||do
+	if not mapFlagGet(260) then
+		--_0a7e5a
+		dialog"Scram, you blockhead."
+	else
+		dialog"I'm not buying anything!"
+	end
+end
 map75_npc17=map75_npc18:=||do
-	if mapFlagGet(72) then goto map75_npc12 end
-	if not mapFlagGet(259) then goto _0a7e50 end
+	if mapFlagGet(72) then return map75_npc12() end
+	if not mapFlagGet(259) then return _0a7e50() end
 	dialog"Back to your post."
 end
 map75_npc16=||do
-	if not mapFlagGet(259) then goto _0a7e50 end
+	if not mapFlagGet(259) then return _0a7e50() end
 	dialog"A detached force is making its way toward Narshe.\nWe'll link up with them soon."
 end
 map75_npc20=||do
-	if not mapFlagGet(259) then goto _0a7e50 end
+	if not mapFlagGet(259) then return _0a7e50() end
 	dialog"That clown, Kefka, is on the verge of invading Narshe."
 end
-::_0a7e50::
-if not mapFlagGet(260) then goto _0a7e5a end
-dialog"I'm not buying anything!"
-end -- return
-::_0a7e5a::
-dialog"Scram, you blockhead."
-return
 map75_npc19=||do
 	if mapFlagGet(497) then return end
-	if not mapFlagGet(259) then goto _0a7e50 end
+	if not mapFlagGet(259) then return _0a7e50() end
 	dialog"Time's up?\nGood! I'll take a break!"
 	mapFlagSet(497, true)
 	objScript{objIndex=35, cb=|objIndex|do
@@ -20605,32 +20686,6 @@ map75_npc19=||do
 	end}
 	mapFlagSet(795, false)
 end
-map75_npc21=||do
-	if not mapFlagGet(259) then goto _0a7e85 end
-	dialog"Back to your post."
-end
-::_0a7e85::
-_0a7eb9()
-if battleFlagGet(64) then goto _0a7e93 end
-_0a85ba()
-end -- return
-::_0a7e93::
-objSetVisible(37, false)
-_0a7ec0()
-return
-map75_npc22=||do
-	if not mapFlagGet(259) then goto _0a7ea4 end
-	dialog"Back to your post."
-end
-::_0a7ea4::
-_0a7eb9()
-if battleFlagGet(64) then goto _0a7eb2 end
-_0a85ba()
-end -- return
-::_0a7eb2::
-objSetVisible(38, false)
-_0a7ec0()
-return
 _0a7eb9=||do
 	dialog"Scram, you blockhead."
 	eventBattle{eventBattleOptionsIndex=9, background=19}
@@ -20644,33 +20699,63 @@ _0a7ec0=||do
 	end
 	fadeIn()
 end
+map75_npc21=||do
+	if not mapFlagGet(259) then
+		--_0a7e85
+		_0a7eb9()
+		if battleFlagGet(64) then
+			--_0a7e93
+			objSetVisible(37, false)
+			_0a7ec0()
+		else
+			_0a85ba()
+		end
+	else
+		dialog"Back to your post."
+	end
+end
+map75_npc22=||do
+	if not mapFlagGet(259) then
+		--_0a7ea4
+		_0a7eb9()
+		if battleFlagGet(64) then
+			--_0a7eb2
+			objSetVisible(38, false)
+			_0a7ec0()
+		else
+			_0a85ba()
+		end
+	else
+		dialog"Back to your post."
+	end
+end
 map78_npc9=||do
-	if not mapFlagGet(259) then goto _0a7e50 end
+	if not mapFlagGet(259) then return _0a7e50() end
 	dialog"I heard they grabbed a famous general who turned traitor![CLEAR]She's locked up somewhere in this town."
 end
 map78_npc10=||do
-	if not mapFlagGet(259) then goto _0a7e50 end
+	if not mapFlagGet(259) then return _0a7e50() end
 	dialog"Never a dull moment…\nTime to guard the passage under the big mansion…[CLEAR]Oh, well.\nLife is tough…"
 end
 map78_npc11=||do
-	if not mapFlagGet(259) then goto _0a7e50 end
+	if not mapFlagGet(259) then return _0a7e50() end
 	dialog"I heard there are 2 secret tunnels under the rich man's house.[CLEAR]One leads out of town, the other to one of these houses…"
 end
+_0a7f0d=||do
+	dialog"Uh huh!"
+end
 map77_npc0=||do
-	if mapFlagGet(259) then goto _0a7f0d end
+	if mapFlagGet(259) then return _0a7f0d() end
 	dialog"Imperial soldiers are pigs!\nGreen Suits live to brawl…"
 end
 map77_npc1=||do
-	if mapFlagGet(259) then goto _0a7f0d end
+	if mapFlagGet(259) then return _0a7f0d() end
 	dialog"Lower ranking soldiers like to brawl. Try humiliating them by stealing their clothes!"
 end
 map85_npc1=||do
-	if mapFlagGet(259) then goto _0a7f0d end
+	if mapFlagGet(259) then return _0a7f0d() end
 	dialog"Avoid the armored soldiers! They have no sense of humor!"
 end
-::_0a7f0d::
-dialog"Uh huh!"
-end -- return
 map81_npc5=map81_npc6:=||do
 	dialog"Thanks to our informer, this town fell instantly!"
 end
@@ -20678,7 +20763,11 @@ map81_npc7=||do
 	dialog"Rascals!\nKnock it off!"
 end
 map83_npc1=||do
-	if mapFlagGet(496) then goto _0a7f74 end
+	if mapFlagGet(496) then
+		--_0a7f74
+		dialog"SOLDIER: …more soup…'n…"
+		return
+	end
 	dialog"Zzz…zzz…"
 	if not mapFlagGet(29) or mapFlagGet(465) then return end
 	_0acad9()
@@ -20727,9 +20816,6 @@ map83_npc1=||do
 		||do end
 	)
 end
-::_0a7f74::
-dialog"SOLDIER: …more soup…'n…"
-end -- return
 map78_touch0=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x16, 0x2c}, useStartEvent=true}
@@ -20836,12 +20922,13 @@ map74_npc10=||do
 	dialog"Did you hear that Duncan's alive? His wife said so!"
 end
 map74_npc11=||do
-	if not mapFlagGet(894) then goto _0a8081 end
-	dialog"The boss of these thieves is on the second floor."
+	if not mapFlagGet(894) then
+		--_0a8081
+		dialog"The thieves have all left town!"
+	else
+		dialog"The boss of these thieves is on the second floor."
+	end
 end
-::_0a8081::
-dialog"The thieves have all left town!"
-end -- return
 map78_npc12=||do
 	dialog"Some guy came through here a little while ago looking for some secret treasure."
 end
@@ -21574,118 +21661,116 @@ map9_npc0=||do
 	dialog("[LOCKE]: Nuts!\nGotta get to Narshe on the fly…", {bottomOfScreen=true})
 	setUserControl(true)
 end
-map75_npc10=||do
-	if mapFlagGet(259) then goto _0a85af end
-	_0a85b3()
-	if battleFlagGet(64) then goto _0a8563 end
-	_0a85ba()
+_0a85af=||do
+	dialog"Halt!"
 end
-::_0a8563::
-if battleFlagGet(68) then goto _0a856a end
-fadeIn()
-end -- return
-::_0a856a::
-objSetVisible(26, false)
-sortObjects()
-fadeIn()
-return
-map75_npc11=||do
-	if mapFlagGet(259) then goto _0a85af end
-	_0a85b3()
-	if battleFlagGet(64) then goto _0a8583 end
-	_0a85ba()
-end
-::_0a8583::
-if battleFlagGet(68) then goto _0a858a end
-fadeIn()
-end -- return
-::_0a858a::
-objSetVisible(27, false)
-sortObjects()
-fadeIn()
-return
-map75_npc13=||do
-	if mapFlagGet(259) then goto _0a85af end
-	_0a85b3()
-	if battleFlagGet(64) then goto _0a85a3 end
-	_0a85ba()
-end
-::_0a85a3::
-if battleFlagGet(68) then goto _0a85aa end
-fadeIn()
-end -- return
-::_0a85aa::
-objSetVisible(29, false)
-sortObjects()
-fadeIn()
-return
-::_0a85af::
-dialog"Halt!"
-return
 _0a85b3=||do
 	dialog"Halt!"
 	eventBattle{eventBattleOptionsIndex=11, background=19}
 end
-_0a85ba=||do
-	clearOverlay()
-	setMap{mapIndex=75, zUpper=true, dir=0, pos={0x2f, 0x2b}, noFadeIn=true, useStartEvent=true, async=true}
-	objSetSprite(1, 1)
-	objSetPal(1, 1)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 40, false)
-	end}
-	fadeIn(2)
-	sleep(16/4)
-	dialog"[LOCKE]: Ouch!!\nI gotta steal me some new clothes, fast!!"
-	mapFlagSet(260, false)
-	mapFlagSet(259, false)
-	mapFlagSet(792, true)
-	mapFlagSet(793, true)
-	objStatusAnd(1, 0x4008)
-	objIncHP(1, math.huge)
+map75_npc10=||do
+	if mapFlagGet(259) then return _0a85af() end
+	_0a85b3()
+	if battleFlagGet(64) then
+		--_0a8563
+		if battleFlagGet(68) then
+			--_0a856a
+			objSetVisible(26, false)
+			sortObjects()
+			fadeIn()
+		else
+			fadeIn()
+		end
+	else
+		_0a85ba()
+	end
+end
+map75_npc11=||do
+	if mapFlagGet(259) then return _0a85af() end
+	_0a85b3()
+	if battleFlagGet(64) then
+		--_0a8583
+		if battleFlagGet(68) then
+			--_0a858a
+			objSetVisible(27, false)
+			sortObjects()
+			fadeIn()
+		else
+			fadeIn()
+		end
+	else
+		_0a85ba()
+	end
+end
+map75_npc13=||do
+	if mapFlagGet(259) then return _0a85af() end
+	_0a85b3()
+	if battleFlagGet(64) then
+		--_0a85a3
+		if battleFlagGet(68) then
+			--_0a85aa
+			objSetVisible(29, false)
+			sortObjects()
+			fadeIn()
+		else
+			fadeIn()
+		end
+	else
+		_0a85ba()
+	end
 end
 map75_npc12=map75_npc14:=map75_npc23:=||do
 	dialog"The Empire has taken possession here."
 end
-map76_npc0=map85_npc0:=||do
-	if mapFlagGet(504) then goto _0a861d end
-	if mapFlagGet(259) then goto _0a8623 end
-	if mapFlagGet(260) then goto _0a862e end
-	dialog"MERCHANT: You're that thief,\n[LOCKE], aren't you?[CLEAR][LOCKE]: Hey!\nCall me a treasure hunter,\nor I'll rip your lungs out!"
-	return _0a85fb(objIndex)
-end
-::_0a8608::
-if battleFlagGet(76) then goto _0a8617 end
-objSetSprite(1, 19)
-objSetPal(1, 1)
-mapFlagSet(260, true)
-mapFlagSet(259, false)
-::_0a8617::
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objAction(objIndex, 40, false)
-end}
-fadeIn()
-waitForFade()
-::_0a861d::
-dialog"MERCHANT: Sorry!"
-mapFlagSet(504, true)
+_0a861d=||do
+	dialog"MERCHANT: Sorry!"
+	mapFlagSet(504, true)
 end -- return
-::_0a8623::
-dialog"MERCHANT: Look!\nAs luck would have it, I'm fresh out of merchandise![CLEAR][PROMPT](I'm gonna pound your face!)\n[PROMPT](Guess I'm out of luck!)"
-callForDialogResult(
-	||do
-		eventBattle{eventBattleOptionsIndex=10, background=43}
-		if battleFlagGet(64) then goto _0a8608 end
-		_0a85ba()
-	end,
-	||do end
-)
-return
-::_0a862e::
-dialog"MERCHANT: Thanks to the Empire, my business is up!"
-return
+local _0a85fb = ||do
+	eventBattle{eventBattleOptionsIndex=10, background=43}
+	if not battleFlagGet(64) then return _0a85ba() end
+	--_0a8608
+	if not battleFlagGet(76) then
+		objSetSprite(1, 19)
+		objSetPal(1, 1)
+		mapFlagSet(260, true)
+		mapFlagSet(259, false)
+	end
+	--_0a8617
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objAction(objIndex, 40, false)
+	end}
+	fadeIn()
+	waitForFade()
+	_0a861d()
+end
+map76_npc0=map85_npc0:=||do
+	if mapFlagGet(504) then return _0a861d() end
+	if mapFlagGet(259) then
+		--_0a8623
+		dialog"MERCHANT: Look!\nAs luck would have it, I'm fresh out of merchandise![CLEAR][PROMPT](I'm gonna pound your face!)\n[PROMPT](Guess I'm out of luck!)"
+		callForDialogResult(
+			_0a85fb,
+			||do end
+		)
+	elseif mapFlagGet(260) then
+		--_0a862e
+		dialog"MERCHANT: Thanks to the Empire, my business is up!"
+	else
+		dialog"MERCHANT: You're that thief,\n[LOCKE], aren't you?[CLEAR][LOCKE]: Hey!\nCall me a treasure hunter,\nor I'll rip your lungs out!"
+		_0a85fb()
+	end
+end
 map83_touch2=||do
-	if not mapFlagGet(29) or mapFlagGet(30) then goto _0a8661 end
+	if not mapFlagGet(29) or mapFlagGet(30) then
+		--_0a8661
+		if mapFlagGet(437) then return end
+		if not mapFlagGet(260) and not mapFlagGet(259) then return end
+		dialog"[PROMPT](Change clothes?)\n[PROMPT](These are fine.)"
+		mapFlagSet(437, true)
+		callForDialogResult(_0a867c, Return)
+		return
+	end
 	SetPartyForCharFlag()
 	objScript{objIndex=1, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -21709,13 +21794,6 @@ map83_touch2=||do
 	objSetSolid(1, true)
 	objSetSolid(6, true)
 end
-::_0a8661::
-if mapFlagGet(437) then return end
-if not mapFlagGet(260) and not mapFlagGet(259) then return end
-dialog"[PROMPT](Change clothes?)\n[PROMPT](These are fine.)"
-mapFlagSet(437, true)
-callForDialogResult(_0a867c, Return)
-end -- return
 _0a867c=||do
 	objSetSprite(1, 1)
 	objSetPal(1, 1)
@@ -21733,8 +21811,7 @@ map83_touch1=||do
 end
 map83_touch0=||do
 	if not mapFlagGet(261) or mapFlagGet(28) then return end
-::map83_touch0::
-	return _0a86a4(objIndex)
+	_0a86a4()
 end
 _0a86a4=||do
 	sleep(1/2)
@@ -21877,82 +21954,88 @@ _0a86a4=||do
 	setMap{mapIndex=83, zUpper=true, dir=2, pos={0x23, 0x0e}, noFadeIn=true}
 	mapFlagSet(1022, false)
 	objSetVisible(1, true)
-	if not mapFlagGet(259) then goto _0a87a7 end
+	if not mapFlagGet(259) then
+		--_0a87a7
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 38, 11)
+			changeLayerPriority(2)
+			objAction(objIndex, 40, false)
+		end}
+		return _0a87b0()
+	end
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 34, 14)
 		objSetDir(objIndex, 2)
 	end}
-	if mapFlagGet(259) then goto _0a87b0 end
+	if mapFlagGet(259) then
+		return _0a87b0()
+	end
 end
-::_0a87a7::
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 38, 11)
-	changeLayerPriority(2)
-	objAction(objIndex, 40, false)
-end}
-::_0a87b0::
-fadeIn()
-waitForFade()
-setMapLayer{layer=1, x=35, y=12, w=1, h=2, data={6, 22}, refresh=true}
-sleep(3/4)
-objScript{objIndex=18, cb=|objIndex|do
-	objSetPos(objIndex, 35, 12)
-	objMove(objIndex, 2, 3)
-	objMove(objIndex, 3, 8)
-	objMove(objIndex, 3, 4)
-	objSetVisible(objIndex, false)
-end}
-sortObjects()
-if not mapFlagGet(259) then goto _0a87e7 end
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	sleep(2/15)
-	objSetDir(objIndex, 1)
-	sleep(2/15)
-	objSetDir(objIndex, 2)
-	sleep(4/15)
-	objAction(objIndex, 25, false)
-	sleep(1/15)
-	objAction(objIndex, 26, false)
-end}
-objScript{objIndex=48, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 3, 1)
-end}
-sleep(2)
-if mapFlagGet(259) then goto _0a880a end
+_0a87b0=||do
+	fadeIn()
+	waitForFade()
+	setMapLayer{layer=1, x=35, y=12, w=1, h=2, data={6, 22}, refresh=true}
+	sleep(3/4)
+	objScript{objIndex=18, cb=|objIndex|do
+		objSetPos(objIndex, 35, 12)
+		objMove(objIndex, 2, 3)
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 4)
+		objSetVisible(objIndex, false)
+	end}
+	sortObjects()
+	if not mapFlagGet(259) then
+		--_0a87e7
+		objScript{objIndex=48, cb=|objIndex|do
+			sleep(8/15)
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 1, 2)
+		end}
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			sleep(24/15)
+			objSetSpeed(objIndex, 0)
+			objDisableAnimation(objIndex)
+			objMove(objIndex, 2, 1)
+			sleep(6/15)
+			objAction(objIndex, 9, false)
+		end}
+		sleep(1)
+		objWaitFor(48)
+		playSound(40)
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objAction(objIndex, 22, false)
+			objJump(objIndex)
+			objMove(objIndex, 3, 1)
+			objMove(objIndex, 2, 2)
+			objAction(objIndex, 9, false)
+			objEnableAnimation(objIndex)
+			changeLayerPriority(0)
+		end}
+		return _0a880a()
+	end
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		sleep(2/15)
+		objSetDir(objIndex, 1)
+		sleep(2/15)
+		objSetDir(objIndex, 2)
+		sleep(4/15)
+		objAction(objIndex, 25, false)
+		sleep(1/15)
+		objAction(objIndex, 26, false)
+	end}
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 1)
+	end}
+	sleep(2)
+	if mapFlagGet(259) then return _0a880a() end
 end -- return
-::_0a87e7::
-objScript{objIndex=48, cb=|objIndex|do
-	sleep(8/15)
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 1, 2)
-end}
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	sleep(24/15)
-	objSetSpeed(objIndex, 0)
-	objDisableAnimation(objIndex)
-	objMove(objIndex, 2, 1)
-	sleep(6/15)
-	objAction(objIndex, 9, false)
-end}
-sleep(1)
-objWaitFor(48)
-playSound(40)
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objAction(objIndex, 22, false)
-	objJump(objIndex)
-	objMove(objIndex, 3, 1)
-	objMove(objIndex, 2, 2)
-	objAction(objIndex, 9, false)
-	objEnableAnimation(objIndex)
-	changeLayerPriority(0)
-end}
-::_0a880a::
-setScreenLocked(false)
-mapFlagSet(28, true)
-setUserControl(true)
-return
+_0a880a=||do
+	setScreenLocked(false)
+	mapFlagSet(28, true)
+	setUserControl(true)
+end
 _0a880f=||do
 	objScript{objIndex=18, block=true, cb=|objIndex|do
 		objAction(objIndex, 10, true)
@@ -22022,155 +22105,159 @@ map83_npc3=||do
 				objAction(objIndex, 9, true)
 			end}
 			sleep(6/4)
-			if not mapFlagGet(259) then goto _0a888a end
+			if not mapFlagGet(259) then
+				--_0a888a
+				if not mapFlagGet(260) then
+					--_0a889a
+					dialog"[CELES]: And you are."
+					return _0a889d()
+				end
+				dialog"[CELES]: What do you hope to peddle down here?\n[LOCKE]: Oops! Forgot I was wearing these clothes."
+				if not mapFlagGet(295) then return _0a889d() end
+				return
+			end
 			dialog"[CELES]: You're awfully short for a soldier.\n[LOCKE]: Oh, I forgot I was wearing a uniform!"
-			if not mapFlagGet(295) then goto _0a889d end
+			if not mapFlagGet(295) then return _0a889d() end
 		end,
 		||do end
 	)
 end
-::_0a888a::
-if not mapFlagGet(260) then goto _0a889a end
-dialog"[CELES]: What do you hope to peddle down here?\n[LOCKE]: Oops! Forgot I was wearing these clothes."
-if not mapFlagGet(295) then goto _0a889d end
-end -- return
-::_0a889a::
-dialog"[CELES]: And you are."
-::_0a889d::
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objMove(objIndex, 2, 1)
-end}
-if not mapFlagGet(260) and not mapFlagGet(259) then goto _0a88b6 end
-sleep(1/2)
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objAction(objIndex, 9, false)
-	sleep(2/15)
-	objAction(objIndex, 22, false)
-end}
-_0a867c()
-sleep(1/2)
-::_0a88b6::
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-	sleep(2/15)
-	objAction(objIndex, 35, false)
-end}
-dialog("[LOCKE]: I'm with the Returners. Name's [LOCKE].[CLEAR][CELES]: Returners!!! I used to be General [CELES]…\nNow I'm just a common traitor…", {bottomOfScreen=true})
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objMove(objIndex, 1, 1)
-	objMove(objIndex, 0, 2)
-	objSetDir(objIndex, 3)
-end}
-sleep(1)
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objAction(objIndex, 34, true)
-	sleep(8/15)
-	objSetDir(objIndex, 1)
-end}
-dialog"[LOCKE]: Let's go!\n[CELES]: !? You'd take me along?"
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-	sleep(2/15)
-	objAction(objIndex, 35, false)
-	sleep(1/15)
-	objAction(objIndex, 35, true)
-	sleep(1/15)
-	objAction(objIndex, 35, false)
-	sleep(1/15)
-	objAction(objIndex, 35, true)
-	sleep(1/15)
-end}
-dialog"[CELES]: Thanks, but no thanks. I can barely walk…"
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-end}
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objMove(objIndex, 2, 1)
-	sleep(2/15)
-	objMove(objIndex, 2, 1)
-	sleep(2/15)
-	objMove(objIndex, 2, 1)
-	sleep(12/15)
-	objAction(objIndex, 32, false)
-end}
-dialog"[CELES]: I'm grateful, but…\nEven if you got me out, you'd never be able to protect me. No, I think I'm better off here."
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objMove(objIndex, 2, 1)
-end}
-sleep(3/4)
-dialog"[LOCKE]: I'll protect you!"
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-end}
-sleep(3/4)
-for i=1,2 do
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objAction(objIndex, 19, false)
+_0a889d=||do
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
 	end}
+	if mapFlagGet(260) or mapFlagGet(259) then
+		sleep(1/2)
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objAction(objIndex, 9, false)
+			sleep(2/15)
+			objAction(objIndex, 22, false)
+		end}
+		_0a867c()
+		sleep(1/2)
+	end
+	--_0a88b6
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+		sleep(2/15)
+		objAction(objIndex, 35, false)
+	end}
+	dialog("[LOCKE]: I'm with the Returners. Name's [LOCKE].[CLEAR][CELES]: Returners!!! I used to be General [CELES]…\nNow I'm just a common traitor…", {bottomOfScreen=true})
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 0, 2)
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objAction(objIndex, 34, true)
+		sleep(8/15)
+		objSetDir(objIndex, 1)
+	end}
+	dialog"[LOCKE]: Let's go!\n[CELES]: !? You'd take me along?"
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+		sleep(2/15)
+		objAction(objIndex, 35, false)
+		sleep(1/15)
+		objAction(objIndex, 35, true)
+		sleep(1/15)
+		objAction(objIndex, 35, false)
+		sleep(1/15)
+		objAction(objIndex, 35, true)
+		sleep(1/15)
+	end}
+	dialog"[CELES]: Thanks, but no thanks. I can barely walk…"
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+		sleep(2/15)
+		objMove(objIndex, 2, 1)
+		sleep(2/15)
+		objMove(objIndex, 2, 1)
+		sleep(12/15)
+		objAction(objIndex, 32, false)
+	end}
+	dialog"[CELES]: I'm grateful, but…\nEven if you got me out, you'd never be able to protect me. No, I think I'm better off here."
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+	end}
+	sleep(3/4)
+	dialog"[LOCKE]: I'll protect you!"
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
+	sleep(3/4)
+	for i=1,2 do
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objAction(objIndex, 19, false)
+		end}
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+	end
+	sleep(1/2)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	sleep(3/4)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 32, false)
+		sleep(2/15)
+		objSetDir(objIndex, 2)
+	end}
+	dialog"[LOCKE]: Trust me! You'll be fine!"
+	sleep(1/2)
+	objScript{objIndex=16, cb=|objIndex|do
+		sleep(12/15)
+		objSetDir(objIndex, 1)
+		sleep(1/15)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 20, false)
+		sleep(1/15)
+		objSetDir(objIndex, 2)
+		sleep(8/15)
+		objMove(objIndex, 2, 3)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 0)
+		sleep(4/15)
+		objAction(objIndex, 28, false)
+		sleep(1/15)
+		objAction(objIndex, 27, false)
+	end}
+	dialog"[LOCKE]: Let's go!"
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+	end}
+	dialog("[CELES]: Wait.", {bottomOfScreen=true})
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 35, true)
+	end}
+	sleep(3/4)
+	dialog("[CELES]: This soldier has something important on him…", {bottomOfScreen=true})
+	createObj(6)
+	charSetParty(6, 1)
+	mapFlagSet(742, true)
+	mapFlagSet(758, true)
+	objSetSolid(16, false)
+	objSetSolid(1, false)
+	mapFlagSet(791, false)
+	mapFlagSet(29, true)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+		sleep(2/15)
+		objMove(objIndex, 0, 2)
+	end}
+	objSetVisible(16, false)
+	sortObjects()
+	objSetSolid(1, true)
+	PartyHideAllExceptLeaderAndGiveUserControl()
 end
-sleep(1/2)
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 0)
-end}
-sleep(3/4)
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objAction(objIndex, 32, false)
-	sleep(2/15)
-	objSetDir(objIndex, 2)
-end}
-dialog"[LOCKE]: Trust me! You'll be fine!"
-sleep(1/2)
-objScript{objIndex=16, cb=|objIndex|do
-	sleep(12/15)
-	objSetDir(objIndex, 1)
-	sleep(1/15)
-	objSetDir(objIndex, 2)
-end}
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objAction(objIndex, 20, false)
-	sleep(1/15)
-	objSetDir(objIndex, 2)
-	sleep(8/15)
-	objMove(objIndex, 2, 3)
-	objMove(objIndex, 3, 1)
-	objSetDir(objIndex, 0)
-	sleep(4/15)
-	objAction(objIndex, 28, false)
-	sleep(1/15)
-	objAction(objIndex, 27, false)
-end}
-dialog"[LOCKE]: Let's go!"
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objMove(objIndex, 2, 1)
-end}
-dialog("[CELES]: Wait.", {bottomOfScreen=true})
-sleep(1/2)
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objAction(objIndex, 35, true)
-end}
-sleep(3/4)
-dialog("[CELES]: This soldier has something important on him…", {bottomOfScreen=true})
-createObj(6)
-charSetParty(6, 1)
-mapFlagSet(742, true)
-mapFlagSet(758, true)
-objSetSolid(16, false)
-objSetSolid(1, false)
-mapFlagSet(791, false)
-mapFlagSet(29, true)
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 0)
-	sleep(2/15)
-	objMove(objIndex, 0, 2)
-end}
-objSetVisible(16, false)
-sortObjects()
-objSetSolid(1, true)
-PartyHideAllExceptLeaderAndGiveUserControl()
-return
 map86_touch0=||do
 	if not mapFlagGet(29) or mapFlagGet(27) then return end
 	SetPartyForCharFlag()
@@ -31957,9 +32044,9 @@ InnFadeOut=||do
 end
 InnFadeIn=||do
 	mapFlagSet(460, false)
-::InnFadeIn::
-	return _0acf98(objIndex)
+	return _0acf98()
 end
+-- called from map76_npc3 & InnFadeIn
 _0acf98=||do
 	waitForSPC{port=3}
 	fadeInPrevSong{speed=32}
@@ -34657,7 +34744,7 @@ map74_start=||do
 end
 map75_start=||do
 	if mapFlagGet(438) then return end
-	if mapFlagGet(10) then goto _0aebc1 end
+	if mapFlagGet(10) then return _0aebc1() end
 	createObj(21)
 	objSetVisible(21, true)
 	sortObjects()
@@ -34674,8 +34761,10 @@ map75_start=||do
 		objSetVisible(objIndex, false)
 	end}
 	mapFlagSet(10, true)
-	return _0aebc1(objIndex)
+	return _0aebc1()
 end
+
+-- map75, map9
 _0aebc1=||do
 	if mapFlagGet(780) then
 		objScript{objIndex=33, cb=|objIndex|do
@@ -34828,7 +34917,27 @@ map78_start=||do
 end
 map80_start=map205_start:=||do
 	if mapFlagGet(438) then return end
-	_0b69e9()
+	--_0b69e9
+	objScript{objIndex=16, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		repeat
+			objMove(objIndex, 1, 1)
+			objSetDir(objIndex, 2)
+			objMove(objIndex, 2, 2)
+			objSetDir(objIndex, 1)
+			objMove(objIndex, 1, 2)
+			objSetDir(objIndex, 2)
+			objMove(objIndex, 2, 1)
+			objSetDir(objIndex, 3)
+			objMove(objIndex, 3, 4)
+			objSetDir(objIndex, 0)
+			objMove(objIndex, 0, 1)
+			objSetDir(objIndex, 1)
+			objMove(objIndex, 1, 1)
+			objSetDir(objIndex, 0)
+			objMove(objIndex, 0, 2)
+		until false
+	end}
 end
 map81_start=||do
 	if mapFlagGet(438) then return end
@@ -34879,7 +34988,6 @@ map83_start=||do
 end
 map84_start=||do
 	if not mapFlagGet(269) then return end
-::map84_start::
 	return _0aecf8(objIndex)
 end
 _0aecf8=||do
@@ -51300,28 +51408,6 @@ _0b69d8=||do
 		objScrollTo(objIndex)
 	end}
 end
-_0b69e9=||do
-	objScript{objIndex=16, cb=|objIndex|do
-		objSetSpeed(objIndex, 0)
-		repeat
-			objMove(objIndex, 1, 1)
-			objSetDir(objIndex, 2)
-			objMove(objIndex, 2, 2)
-			objSetDir(objIndex, 1)
-			objMove(objIndex, 1, 2)
-			objSetDir(objIndex, 2)
-			objMove(objIndex, 2, 1)
-			objSetDir(objIndex, 3)
-			objMove(objIndex, 3, 4)
-			objSetDir(objIndex, 0)
-			objMove(objIndex, 0, 1)
-			objSetDir(objIndex, 1)
-			objMove(objIndex, 1, 1)
-			objSetDir(objIndex, 0)
-			objMove(objIndex, 0, 2)
-		until false
-	end}
-end
 NotEnoughGP=||do
 	dialog("……Not enough money.", {bottomOfScreen=true})
 end
@@ -54198,9 +54284,9 @@ map123_touch2=||do
 		||do
 			setCharSwitchFlags(0xde)
 			sortObjects()
-			if mapFlagGet(218) or not mapFlagGet(164) or not mapFlagGet(418) then goto _0b8294 end
+			if mapFlagGet(218) or not mapFlagGet(164) or not mapFlagGet(418) then return _0b8294() end
 			_0ac5c1()
-			if not mapFlagGet(419) then goto _0b8294 end
+			if not mapFlagGet(419) then return _0b8294() end
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 3)
 				objMove(objIndex, 1, 4)
@@ -54512,20 +54598,20 @@ map123_touch2=||do
 		||do end
 	)
 end
-::_0b8294::
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 1, 4)
-	objMove(objIndex, 0, 4)
-	objSetDir(objIndex, 2)
-end}
-InnNormal()
-setMap{mapIndex=123, zUpper=true, dir=2, pos={0x08, 0x08}, noFadeIn=true, async=true}
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 10, 6)
-	objSetDir(objIndex, 2)
-end}
-InnFadeIn()
+_0b8294=||do
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 1, 4)
+		objMove(objIndex, 0, 4)
+		objSetDir(objIndex, 2)
+	end}
+	InnNormal()
+	setMap{mapIndex=123, zUpper=true, dir=2, pos={0x08, 0x08}, noFadeIn=true, async=true}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 10, 6)
+		objSetDir(objIndex, 2)
+	end}
+	InnFadeIn()
 end -- return
 map317_start=||do
 	objScript{objIndex=16, cb=|objIndex|do
@@ -100340,42 +100426,6 @@ map107_npc8=||do
 	dialog"Wanna know how to ride a chocobo?"
 	sleep(1/2)
 	dialog"Press the A Button, or up on the Control Pad, to go forward.\nSteer with the Control Pad.[CLEAR]Press the B Button to dismount. Careful! Once you get off, the bird'll return to its pen!"
-end
-_0cd2f6=||do
-	mapFlagSet(460, true)
-	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true}
-	objSetVisible(49, false)
-	sortObjects()
-	createObj(16)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 16, 7)
-	end}
-	objSetVisible(16, true)
-	sortObjects()
-	fadeIn()
-	waitForFade()
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 3, 8)
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objAction(objIndex, 32, false)
-		sleep(3/15)
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	dialog"Relics give your party members a variety of abilities.\nFor example.[CLEAR]“Sprint Shoes” double your speed.\n“True Knight” lets you shield others during battle.[CLEAR]“Dragoon Boots” add the “Jump” command to your battle list.[CLEAR]“Gauntlet” allows you to hold a sword with both hands.\nUse the Main Menu to equip up to 2 relics per person."
-	sleep(1/2)
-	setMap{mapIndex=76, dir=2, pos={0x33, 0x0c}, noFadeIn=true}
-	updateParty()
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	fadeIn()
-	waitForFade()
-	mapFlagSet(460, false)
 end
 map30_npc20=||do
 	dialog"Only the chest in the back is locked. Can it be opened…?"

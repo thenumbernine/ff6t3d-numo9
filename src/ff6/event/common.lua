@@ -1,6 +1,9 @@
 return |env|do setfenv(1, env)
 ---------------- Generic ----------------
 
+--_0a5eb3
+Return=||do end
+
 --_a5eb4
 -- not sure how this differs from a typical 'return'...
 ReturnWorld=||do
@@ -208,6 +211,35 @@ _0ac7fe=||do
 	end}
 end
 
+-- used by lots
+_0acad9=||do
+	SetCharFlagForDir()
+	charSwitch{
+		{2, ||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 3, 1)
+				objMove(objIndex, 2, 1)
+				objSetDir(objIndex, 1)
+			end}
+		end},
+		{0, ||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 3, 1)
+				objMove(objIndex, 0, 1)
+				objSetDir(objIndex, 1)
+			end}
+		end},
+		{3, ||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 0, 1)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 2, 1)
+				objSetDir(objIndex, 1)
+			end}
+		end},
+	}
+end
+
 --_0acb95:
 PartyHideAllExceptLeaderAndGiveUserControl=||do
 	objSetVisible(50, false)
@@ -216,6 +248,34 @@ PartyHideAllExceptLeaderAndGiveUserControl=||do
 	sortObjects()
 	updateParty()
 	setUserControl(true)
+end
+
+-- called from map76_npc3 & InnFadeIn
+_0acf98=||do
+	waitForSPC{port=3}
+	fadeInPrevSong{speed=32}
+	fadeIn(8)
+	sleep(2)
+	objScript{objIndex=49, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+		objMoveDiag(objIndex, 8)
+	end}
+	objScript{objIndex=50, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 7)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+		objMoveDiag(objIndex, 11)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 4)
+	end}
+	sleep(1)
+	PartySetSolid()
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setScreenLocked(false)
 end
 
 -- "RestorePartyAndClearMagitek" ?

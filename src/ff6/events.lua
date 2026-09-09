@@ -65,18 +65,20 @@ require 'ff6.event.72'(env)		-- cave to south figaro (terra/locke/edgar)
 require 'ff6.event.93'(env)		-- sabin's house: exterior
 require 'ff6.event.94'(env)		-- sabin's house: interior
 
---[[ TODO everythign beneath this line...
-
 -- South Figaro
+require 'ff6.event.southfigaro'(env)
 require 'ff6.event.75'(env)		-- south figaro: exterior (wob)
-require 'ff6.event.76'(env)
-require 'ff6.event.77'(env)
-require 'ff6.event.78'(env)
+require 'ff6.event.76'(env)		-- south figaro: inn/relic shop
+require 'ff6.event.77'(env)		-- south figaro: arsenal
+require 'ff6.event.78'(env)		-- south figaro: cafe
 --(79 unused)
-require 'ff6.event.80'(env)	-- chocobo stable
-require 'ff6.event.81'(env)	-- rich mans house
+require 'ff6.event.80'(env)		-- south figaro: chocobo stable
+require 'ff6.event.81'(env)		-- south figaro: rich man's house
 --(82 unused)
-require 'ff6.event.83'(env)	-- rich mans house stairway
+require 'ff6.event.83'(env)		-- South Figaro: Basement
+
+-- TODO everythign beneath this line...
+
 require 'ff6.event.84'(env)	-- rich mans house basement clock room
 require 'ff6.event.85'(env)
 require 'ff6.event.86'(env)
@@ -84,7 +86,7 @@ require 'ff6.event.87'(env)	-- maze under town
 require 'ff6.event.88'(env)	-- rich mans house basement save room
 require 'ff6.event.89'(env)	-- lower basement
 require 'ff6.event.91'(env)	-- docks
---]]
+
 
 -- 3-split choose-your-adventure...
 --require 'ff6.event.70'(env)		-- cave to south figaro (locke/celes)
