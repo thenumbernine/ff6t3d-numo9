@@ -165,15 +165,10 @@ print('gameState.view', gameState.view)
 		client.canControlLeader = true
 		client.view.manual = false
 
---[[ run the map's start script if it's there
--- TODO
--- map 76, inn in south figaro
--- the WoR NPCs are visible upon load
--- i thought running map76_start would hide them
--- but nope, there is no map76_start
--- the WoR NPCs get hidden from the door transitions
--- so if you save in the south figaro inn,
---  and load, what is hiding the WoR NPC?
+		-- needs gameState.client.stage defined
+		gameState.npcFlagsSetHidden()
+
+--[[ should we run the map's start script if it's there?
 		local mapIndex = client.stage.name:match'^generated maps #(%d+)$'
 		if mapIndex then mapIndex = tonumber(mapIndex) end
 		if mapIndex then

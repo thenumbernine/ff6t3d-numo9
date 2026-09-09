@@ -1,0 +1,34 @@
+return |env|do setfenv(1, env)
+---------------- map97_ ----------------
+--- Mt. Kolts: Upper Exterior
+
+map97_touch0=||do
+	if mapFlagGet(14) then return end
+	mapFlagSet(14, true)
+	mapFlagSet(814, false)
+	objScript{objIndex=16, cb=|objIndex|do
+		objJumpHigh(objIndex)
+		objMove(objIndex, 2, 2)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 7)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 6)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 1)
+		objSetSpeed(objIndex, 2)
+		objAction(objIndex, 9, false)
+		sleep(4/15)
+		objMove(objIndex, 1, 1)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 7)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 7)
+		objSetPos(objIndex, 0, 0)
+	end}
+end
+
+map97_start=||do
+	changeSpritePalette{func=5, color=7, intensity=0, 96, 111}
+end
+
+end	-- setfenv

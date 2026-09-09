@@ -413,7 +413,7 @@ local getWalkSpeedFromFF6 = gameState.getWalkSpeedFromFF6 := |walkSpeed| 15 / 16
 -- my dirs: 0=right, 1=up, 2=left, 3=down
 gameState.getDirFromFF6 = |ff6dir| 3 & (1 - ff6dir)
 
-local npcFlagsSetHidden = ||do
+local npcFlagsSetHidden = gameState.npcFlagsSetHidden := ||do
 	for _,n in ipairs(gameState.client.stage.npcs) do
 		-- is it 0-based or 1-based?
 		-- is 0 a special value for 'always visible'?
