@@ -1400,9 +1400,9 @@ loadStage = |index|do
 		local mapIndex = assert(tonumber((args.name:match"^generated maps #(%d+)$")))
 		assert(mapIndex == 0 or mapIndex == 1, "worldRandomBattles only works for mapIndex 0 or 1, got "..tostring(mapIndex))
 		local terrainForBattleBG = {[0]=0, 1, 2, 1, 0, 3, 0, 0}
+		-- 0-3: <-> {normal, low, high, none}
+		local rateModifierForEncounterRate = {[0]=1, .5, 2, 0}
 		stage.onClientStep = |:, playerEnt|do
-			if not entStepShouldBattle(playerEnt) then return end
-
 			local x = math.floor(math.clamp(playerEnt.pos.x, 0, 255))
 			local y = math.floor(math.clamp(255 - playerEnt.pos.y, 0, 255))
 
@@ -1419,8 +1419,8 @@ loadStage = |index|do
 			local sectorIndex = sx | (sy << 3) | (mapIndex << 6)
 			local worldSectorRandomBattleInfo = worldSectorRandomBattlesPerTerrain![1+sectorIndex]
 
-			-- 0-3: <-> {normal, low, high, none}
 			local encounterRate = 3 & (worldSectorRandomBattleInfo![5] >> (terrainIndex << 1))
+			if not entStepShouldBattle(playerEnt, rateModifierForEncounterRate![encounterRate]) then return end
 
 			-- 0-255: lookup into randomBattleOptions / game.monsterRandomBattles
 			local battleIndex = worldSectorRandomBattleInfo![1+terrainIndex]
