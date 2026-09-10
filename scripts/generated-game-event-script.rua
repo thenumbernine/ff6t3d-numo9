@@ -232,30 +232,32 @@ PostBattle=||do
 end
 SavePoint=map9_touch0:=map34_touch0:=map41_touch3:=map50_touch1:=map84_touch2:=map88_touch0:=map103_touch0:=map107_touch0:=map110_touch1:=map114_touch0:=map114_touch1:=map126_touch0:=map146_touch10:=map149_touch6:=map153_touch4:=map179_touch1:=map207_touch5:=map240_touch3:=map270_touch0:=map272_touch0:=map279_touch0:=map291_touch1:=map300_touch6:=map315_touch63:=map317_touch8:=map322_touch0:=map331_touch1:=map353_touch0:=map354_touch3:=map355_touch7:=map358_touch0:=map375_touch2:=map386_touch0:=map394_touch20:=map402_touch0:=map405_touch4:=map410_touch3:=map412_touch1:=||do
 	if mapFlagGet(437) then return end
-	if not mapFlagGet(307) then goto _0c9b01 end
+	if not mapFlagGet(307) then
+		--_0c9b01
+		playSound(209)
+		flashScreenColor(128)
+		sleep(1)
+		mapFlagSet(437, true)
+		mapFlagSet(307, true)
+		mapFlagSet(447, true)
+		dialog"An eerie glow surrounds you.[CLEAR]Want info about Save Points?\n [PROMPT] Yes\n [PROMPT] No"
+		callForDialogResult(
+			||do
+				dialog"At Save Points you can use a “Sleeping Bag” or “Tent”, and also save a game.[CLEAR]If you should perish, you'll automatically be able to play from your last save.[CLEAR]Though any GP, treasures, etc. you found will have to be found again, your Level and Exp. data will be retained.[CLEAR]You can save a game anywhere on the world map."
+				setUserControl(true)
+			end,
+			assert(Return)
+		)
+		-- unreachable if 'callForDialogResult' branches instead of calls...
+		--setUserControl(true)
+		return
+	end
 	playSound(209)
 	flashScreenColor(128)
 	mapFlagSet(437, true)
 	mapFlagSet(447, true)
 	setUserControl(true)
 end
-::_0c9b01::
-playSound(209)
-flashScreenColor(128)
-sleep(1)
-mapFlagSet(437, true)
-mapFlagSet(307, true)
-mapFlagSet(447, true)
-dialog"An eerie glow surrounds you.[CLEAR]Want info about Save Points?\n [PROMPT] Yes\n [PROMPT] No"
-callForDialogResult(
-	||do
-		dialog"At Save Points you can use a “Sleeping Bag” or “Tent”, and also save a game.[CLEAR]If you should perish, you'll automatically be able to play from your last save.[CLEAR]Though any GP, treasures, etc. you found will have to be found again, your Level and Exp. data will be retained.[CLEAR]You can save a game anywhere on the world map."
-		setUserControl(true)
-	end,
-	||do end
-)
-setUserControl(true)
-end -- return
 MagiciteGhost=map104_npc4:=map221_npc18:=||do
 	dialog"Seems you have a piece of Magicite.[CLEAR]Want to learn more about Espers?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(

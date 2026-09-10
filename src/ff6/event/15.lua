@@ -71,7 +71,7 @@ map15_npc1=||do
 			setUserControl(true)
 			setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2, async=true}
 		end,
-		||do end
+		assert(Return)
 	)
 end
 

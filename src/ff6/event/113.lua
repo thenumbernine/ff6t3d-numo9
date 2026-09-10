@@ -366,7 +366,10 @@ map113_start=||do
 end
 
 map113_touch0=map113_npc0:=map113_npc1:=||do
-	if mapFlagGet(437) then return end
+	-- why would this condition be here?
+	-- map flag 437 is set from saving at a save point
+	-- and cleared from opening the save-menu on the world map...
+	--if mapFlagGet(437) then return end
 	if not mapFlagGet(24) then return end
 	if not mapFlagGet(26) then
 		objStatusAnd(4, 0xfff7)
@@ -392,10 +395,6 @@ map113_touch0=map113_npc0:=map113_npc1:=||do
 		_0b05f0,
 		assert(Return)
 	)
-	-- weird to have this right after the callForDialogResult() ...
-	-- did they forget a return?
-	-- or does callForDialogResult really goto?  I think not ....
-	return _0b05f0()
 end
 
 end	-- setfenv
