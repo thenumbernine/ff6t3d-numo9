@@ -91,8 +91,12 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	partyDirLeft = 435,
 
 	anyButtonPressed = 436,
-	somethingAboutSavePoints_437 = 437,	-- set many times, tested many times, only cleared by map 49 (narshe security checkpoint) npcs 0,1,2,3,4,5,7
-	-- 438 = affects Narshe
+
+	-- set many times, tested many times, only cleared by map 49 (narshe security checkpoint) npcs 0,1,2,3,4,5,7
+	-- gets cleared when you open "save" menu in the world map.
+	somethingAboutSavePoints_437 = 437,
+	-- 438 = affects Narshe ... seems to get set when I save on the world map?
+
 	notEnoughGP = 446,
 	partyIsOnASavePoint = 447,
 	disableSprintShoes = 449,
