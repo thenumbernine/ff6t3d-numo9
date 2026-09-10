@@ -205,6 +205,7 @@ getObj = |objIndex| do
 end
 
 charResetStats = |charIndex, statsIndex|do
+print('charResetStats', charIndex, statsIndex)
 	local char = gameState.characters![1+charIndex]
 	local stats = charBaselineStats![1+statsIndex]
 	for k,v in pairs(stats) do
@@ -227,14 +228,17 @@ charSetParty = |charIndex, partyIndex|do
 	party_moveCharTo(charIndex, partyIndex)
 end
 
+-- TODO how is this different from objSetName?
 charSetName=|charIndex, nameIndex|do
+	local newname = charNames[1+nameIndex]
+print('charSetName', charIndex, nameIndex, newname)
 	local obj = getObj(charIndex)
 	if not obj then return end
-	obj.name = require 'charstats'.charNames[1+nameIndex]
+	obj.name = newname
 end
 
 charNameChange=|charIndex|do
-	print('charNameChange', charIndex)
+print('charNameChange', charIndex)
 	local obj = getObj(charIndex)
 	if not obj then return end
 	-- TODO let the user change names
@@ -639,12 +643,14 @@ end
 objEnableAnimation = |objIndex|do
 end
 
+-- TODO how is this different from charSetName?
 objSetName = |objIndex, nameIndex|do
+	local newname = charNames[1+nameIndex]
+print('objSetName', objIndex, nameIndex, newname)
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj.name = charNames![1+nameIndex]
+	obj.name = newname
 end
-
 
 -- map19_touch4 is a great example that obj setters for empty objects just do nothing
 --  who knows maybe they set the state without the object present, and that means I'll have to start tracking the object state here even if there's no object...

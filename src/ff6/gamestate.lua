@@ -91,7 +91,7 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	partyDirLeft = 435,
 
 	anyButtonPressed = 436,
-	somethingAboutSavePoints_437 = 437,
+	somethingAboutSavePoints_437 = 437,	-- set many times, tested many times, only cleared by map 49 (narshe security checkpoint) npcs 0,1,2,3,4,5,7
 	-- 438 = affects Narshe
 	notEnoughGP = 446,
 	partyIsOnASavePoint = 447,

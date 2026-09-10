@@ -1204,14 +1204,12 @@ BattleEnt.update = |:| do
 end
 
 BattleEnt.checkForBattleByProximity=|:, searchRadius|do
-	local Battle = require 'battle'
-
 	assert(not self.battle)
-	searchRadius ??= 3
-	local ipos = self.standPos:clone()
+	searchRadius = searchRadius or 3
 
 	-- only check every time we step on a new tile
-	if ipos == self.lastCheckBattlePos then return end
+	if self.standPos == self.lastCheckBattlePos then return end
+	local ipos = self.standPos:clone()
 	self.lastCheckBattlePos = ipos
 
 
@@ -1230,6 +1228,7 @@ BattleEnt.checkForBattleByProximity=|:, searchRadius|do
 self.showTiles = tiles
 --]]
 
+	local Battle = require 'battle'
 	local closeEnts = self.stage:entsAtPositions(tiles)
 	closeEnts = closeEnts:filteri(|ent|
 		ent.canBattle
