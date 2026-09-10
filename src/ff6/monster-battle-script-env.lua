@@ -36,8 +36,51 @@ enemyFormationSlot = range(0,5):mapi(|i| ({}, i)):setmetatable(nil)
 characterFormationSlot = range(0,3):mapi(|i| ({}, i)):setmetatable(nil)
 
 
+-- [[ battle-env stuff, runs on a separate script cmdset
+local battleEventEnv = {}
+do
+	battleEventEnv.dialogTop = |str|do
+	end
+	battleEventEnv.dialogBottom = |str|do
+	end
+	battleEventEnv.openDialog = ||do
+	end
+	battleEventEnv.closeDialog = ||do
+	end
+
+	battleEventEnv.allCharsAnim = |...|do end
+
+	-- slot = 0-3
+	-- character = charStats entry
+	-- addr = TODO
+	battleEventEnv.charAnim = |slot, character, addr|do end
+	battleEventEnv.monsterAnim = |slot, monster, addr|do end
+
+	battleEventEnv.attackAnim = |anim, attaacker, targets|do end
+
+	battleEventEnv.resetAnim = ||do end
+	battleEventEnv.execAnim = ||do end
+
+	battleEventEnv.addCharTarget = |target|do end
+	battleEventEnv.showCharMenu = |target|do end
+
+	battleEventEnv.endScript = ||do
+		-- its always at the end, so either gsub it to 'return' or just emit nothing
+	end
+
+	require 'ff6.battle-events'(battleEventEnv)
+end
+--]]
+
 doBattleEvent=|eventIndex|do
 print('doBattleEvent', eventIndex)
+	local f = battleEventEnv['battleEvent'..eventIndex]
+	if not f then
+		print('!!! WARNING !!! doBattleEvent failed to find event '..tostring(eventIndex))
+		return
+	end
+	f()
+	--[=[
 	if eventIndex == 4 then
 		-- intro cave Tritoch(276) uses `doBattleEvent(4)` is where vicks and wedge die ...
 		-- clear magitek?
@@ -55,6 +98,7 @@ print('doBattleEvent', eventIndex)
 	elseif eventIndex == 9 then
 		-- Vargas react, targeted with Pummel
 	end
+	--]=]
 end
 
 -- this is a hard quit of the battle, do not pass go etc
