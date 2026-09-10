@@ -567,7 +567,7 @@ map30_touch0=||do
 	mapFlagSet(811, false)
 	mapFlagSet(812, false)
 	mapFlagSet(813, false)
-	_0aad4c()
+	return _0aad4c()
 end
 
 end	-- setfenv

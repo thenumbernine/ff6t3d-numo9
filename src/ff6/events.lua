@@ -46,7 +46,7 @@ require 'ff6.event.0'(env)		-- World of Balance
 require 'ff6.event.15'(env)		-- Chocobo Stable: Interior
 
 -- Figaro Castle
-require 'ff6.event.figarocastle'(env)
+require 'ff6.event.figaro-castle'(env)
 require 'ff6.event.55'(env)		-- Figaro Castle: Exterior
 require 'ff6.event.57'(env)		-- Figaro Castle: West Tower
 require 'ff6.event.58'(env)		-- Figaro Castle: Throne Room
@@ -66,7 +66,7 @@ require 'ff6.event.93'(env)		-- Sabin's House: Exterior
 require 'ff6.event.94'(env)		-- Sabin's House: Interior
 
 -- South Figaro
-require 'ff6.event.southfigaro'(env)
+require 'ff6.event.south-figaro'(env)
 require 'ff6.event.75'(env)		-- South Figaro: Exterior (WoB)
 require 'ff6.event.76'(env)		-- South Figaro: Inn/Relic Shop
 require 'ff6.event.77'(env)		-- South Figaro: Arsenal
@@ -94,6 +94,24 @@ require 'ff6.event.103'(env)	-- Mt. Kolts: Save Point
 require 'ff6.event.98'(env)		-- Mt. Kolts: Vargas' Area
 require 'ff6.event.101'(env)	-- Mt. Kolts: Exit
 --99	Mt. Kolts: Unused
+
+-- Returner's Hideout:
+require 'ff6.event.returners-hideout'(env)
+require 'ff6.event.108'(env)	-- Returner's Hideout: Entrance
+require 'ff6.event.109'(env)	-- Returner's Hideout: Main Room
+require 'ff6.event.110'(env)	-- Returner's Hideout: Other Rooms
+require 'ff6.event.111'(env)	-- Returner's Hideout: Inn
+require 'ff6.event.112'(env)	-- Returner's Hideout: Tunnel to Lete River
+
+-- Lete River:
+require 'ff6.event.lete-river'(env)
+require 'ff6.event.113'(env)	-- Lete River: Exterior
+require 'ff6.event.114'(env)	-- Lete River: Caves
+
+-- next ... three way fork in story
+require 'ff6.event.story-3-fork'(env)
+
+
 
 -- TODO everything beneath this line...
 -- 3-split choose-your-adventure...
@@ -155,13 +173,6 @@ require 'ff6.event.101'(env)	-- Mt. Kolts: Exit
 74	South Figaro: Exterior (WoR)
 90	Cave to South Figaro: Turtle Room (WoR)
 92	South Figaro: Cave Behind Turtle
-108	Returner's Hideout: Entrance
-109	Returner's Hideout: Main Room
-110	Returner's Hideout: Other Rooms
-111	Returner's Hideout: Inn
-112	Returner's Hideout: Tunnel to Lete River
-113	Lete River: Exterior
-114	Lete River: Caves
 115	Crazy Old Man's House: Exterior (WoB)
 116	Crazy Old Man's House: Interior
 117	Imperial Camp: On Foot

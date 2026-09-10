@@ -1,0 +1,45 @@
+return |env|do setfenv(1, env)
+-- returners hideout common scripts
+
+-- called by map108_npc0, map109_npc4, map109_npc5, map109_npc6, map109_npc7, map109_npc8, map109_npc9
+_0b0072=||do
+	createObj(4)
+	createObj(5)
+	createObj(1)
+	sortObjects()
+	objSetVisible(4, true)
+	objSetVisible(5, true)
+	objSetVisible(1, true)
+end
+
+-- called by map108_npc0, map109_npc4, map109_npc5, map109_npc6, map109_npc7, map109_npc8, map109_npc9
+_0afff0=||do
+	setScreenLocked(false)
+	fadeOut()
+	_0afd9e()
+	createObj(4)
+	charSetParty(4, 1)
+	createObj(5)
+	charSetParty(5, 1)
+	charSetParty(1, 0)
+	deleteObj(1)
+	objSetVisible(1, false)
+	sortObjects()
+	fadeOutSong{speed=128}
+	waitForSPC{port=3}
+	sleep(1)
+	setMap{mapIndex=112, dir=2, pos={0x07, 0x2a}, noFadeIn=true, async=true}
+	fadeOutSong{speed=255}
+	spcInterrupt(0x801e10)
+	mapFlagSet(460, false)
+	_0afdb9()
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setUserControl(false)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 1)
+	end}
+	fadeIn(8)
+end
+
+end	-- setfenv

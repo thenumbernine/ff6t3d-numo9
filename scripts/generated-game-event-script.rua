@@ -36014,23 +36014,25 @@ map111_npc0=||do
 	dialog"Take a nap?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(
 		||do
-			if mapFlagGet(433) then goto _0af667 end
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objSetSpeed(objIndex, 2)
-				objMove(objIndex, 3, 2)
-				objMove(objIndex, 2, 1)
-				objMove(objIndex, 3, 3)
-				objSetDir(objIndex, 2)
-			end}
-::_0af667::
-			if not mapFlagGet(433) then goto _0af674 end
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objSetSpeed(objIndex, 2)
-				objMove(objIndex, 0, 1)
-				objMove(objIndex, 3, 3)
-				objSetDir(objIndex, 2)
-			end}
-::_0af674::
+			if not mapFlagGet(433) then
+				objScript{objIndex=49, block=true, cb=|objIndex|do
+					objSetSpeed(objIndex, 2)
+					objMove(objIndex, 3, 2)
+					objMove(objIndex, 2, 1)
+					objMove(objIndex, 3, 3)
+					objSetDir(objIndex, 2)
+				end}
+			end
+			--_0af667
+			if mapFlagGet(433) then
+				objScript{objIndex=49, block=true, cb=|objIndex|do
+					objSetSpeed(objIndex, 2)
+					objMove(objIndex, 0, 1)
+					objMove(objIndex, 3, 3)
+					objSetDir(objIndex, 2)
+				end}
+			end
+			--_0af674
 			InnNormal()
 			setMap{mapIndex=111, zUpper=true, dir=2, pos={0x26, 0x36}, noFadeIn=true, async=true}
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -36043,9 +36045,100 @@ map111_npc0=||do
 	)
 end
 map109_npc0=||do
-	if mapFlagGet(17) then goto _0afa67 end
-	if mapFlagGet(496) then goto _0af764 end
-	if not mapFlagGet(432) then goto _0af6bc end
+	if mapFlagGet(17) then
+		--_0afa67
+		if mapFlagGet(499) then
+			--_0afab4
+			dialog"Banon?\nHe went outside a moment ago."
+			return
+		end
+		if not mapFlagGet(346) or not mapFlagGet(347) or not mapFlagGet(348) then
+			--_0af962
+			dialog"We're a small organization now, but our membership is starting to soar."
+			return
+		end
+		if mapFlagGet(432) then
+			--_0afaa9
+			objScript{objIndex=16, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 3)
+			end}
+			mapFlagSet(349, true)
+			mapFlagSet(499, true)
+			return
+		end
+		if mapFlagGet(435) then
+			--_0afa93
+			dialog"Banon?\nHe went outside a moment ago."
+			objScript{objIndex=0, block=true, cb=|objIndex|do
+				objMove(objIndex, 0, 1)
+				objMove(objIndex, 3, 1)
+				objSetDir(objIndex, 2)
+			end}
+			objScript{objIndex=16, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 3)
+			end}
+			mapFlagSet(349, true)
+			mapFlagSet(499, true)
+			mapFlagSet(1057, true)
+			return
+		end
+		dialog"Banon?\nHe went outside a moment ago."
+		objScript{objIndex=16, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 1, 1)
+			objSetDir(objIndex, 3)
+		end}
+		mapFlagSet(349, true)
+		mapFlagSet(499, true)
+		mapFlagSet(1057, true)
+		return
+	end
+	if mapFlagGet(496) then
+		--_0af764
+		dialog"King [EDGAR]!\nThis way, please!"
+		mapFlagSet(496, true)
+		return
+	end
+	if not mapFlagGet(432) then
+		--_0af6bc
+		mapFlagSet(496, true)
+		dialog"King [EDGAR]!\nThis way, please!"
+		if mapFlagGet(435) then
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 0, 1)
+			end}
+		--_0af6cc
+		if mapFlagGet(434) then
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 0)
+			end}
+		--_0af6d8
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 0, 3)
+		end}
+		objScript{objIndex=16, cb=|objIndex|do
+			objMove(objIndex, 1, 6)
+			sleep(2/15)
+			objMove(objIndex, 2, 1)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			sleep(8/15)
+			objMove(objIndex, 0, 2)
+			sleep(4/15)
+			objMove(objIndex, 1, 5)
+			objSetDir(objIndex, 2)
+		end}
+		return
+	end
 	mapFlagSet(496, true)
 	dialog"King [EDGAR]!\nThis way, please!"
 	objScript{objIndex=16, cb=|objIndex|do
@@ -36067,40 +36160,6 @@ map109_npc0=||do
 	end}
 	mapFlagSet(797, true)
 end
-::_0af6bc::
-mapFlagSet(496, true)
-dialog"King [EDGAR]!\nThis way, please!"
-if not mapFlagGet(435) then goto _0af6cc end
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 0, 1)
-end}
-::_0af6cc::
-if not mapFlagGet(434) then goto _0af6d8 end
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 1, 1)
-	objSetDir(objIndex, 0)
-end}
-::_0af6d8::
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 0, 3)
-end}
-objScript{objIndex=16, cb=|objIndex|do
-	objMove(objIndex, 1, 6)
-	sleep(2/15)
-	objMove(objIndex, 2, 1)
-end}
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	sleep(8/15)
-	objMove(objIndex, 0, 2)
-	sleep(4/15)
-	objMove(objIndex, 1, 5)
-	objSetDir(objIndex, 2)
-end}
-end -- return
 map109_touch0=||do
 	if not mapFlagGet(496) then return end
 	if not mapFlagGet(434) then return end
@@ -36162,10 +36221,6 @@ map109_touch1=||do
 		objSetDir(objIndex, 3)
 	end}
 end
-::_0af764::
-dialog"King [EDGAR]!\nThis way, please!"
-mapFlagSet(496, true)
-end -- return
 map109_npc1=||do
 	dialog"Did you speak with Banon?"
 	objScript{objIndex=49, cb=|objIndex|do
@@ -36182,53 +36237,50 @@ map109_npc1=||do
 	end}
 end
 map109_npc2=||do
-	if mapFlagGet(17) then goto _0af98f end
-	dialog"Not even the Empire'd think of looking here for us!"
+	if not mapFlagGet(17) then
+		dialog"Not even the Empire'd think of looking here for us!"
+	--_0af98f
+	elseif not mapFlagGet(24) then
+		dialog"The Empire is arresting Returners everywhere.\nWe have to discover some means of fighting back, or…"
+	--_0af78e
+	elseif not mapFlagGet(26) then
+		dialog"We'll handle things here…\nPlease leave for Narshe!"
+	else
+		--_0af798
+		dialog"Welcome back!\nGlad you're okay."
+	end
 end
-::_0af78e::
-if mapFlagGet(26) then goto _0af798 end
-dialog"We'll handle things here…\nPlease leave for Narshe!"
-end -- return
-::_0af798::
-dialog"Welcome back!\nGlad you're okay."
-return
 map110_npc0=||do
 	fadeOutSong{speed=32}
-	if not mapFlagGet(434) then goto _0af7ae end
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 0, 2)
-	end}
-	_0af7dc()
-end
-::_0af7ae::
-if not mapFlagGet(433) then goto _0af7bf end
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 0, 3)
-	objMove(objIndex, 1, 1)
-end}
-_0af7dc()
-end -- return
-::_0af7bf::
-if not mapFlagGet(432) then goto _0af7d1 end
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 3, 1)
-	objMove(objIndex, 0, 4)
-	objMove(objIndex, 1, 1)
-end}
-_0af7dc()
-return
-::_0af7d1::
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 0, 3)
-	objMove(objIndex, 3, 1)
-end}
-_0af7dc()
-return
-_0af7dc=||do
+	if mapFlagGet(434) then
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 0, 2)
+		end}
+	--_0af7ae
+	elseif mapFlagGet(433) then
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 0, 3)
+			objMove(objIndex, 1, 1)
+		end}
+	--_0af7bf
+	elseif mapFlagGet(432) then
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 3, 1)
+			objMove(objIndex, 0, 4)
+			objMove(objIndex, 1, 1)
+		end}
+	else
+		--_0af7d1
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 0, 3)
+			objMove(objIndex, 3, 1)
+		end}
+	end
+	--_0af7dc
 	playSong(23)
 	setScreenLocked(true)
 	SetPartyForCharFlag()
@@ -36450,49 +36502,45 @@ _0af7dc=||do
 end
 map108_start=||do
 	if mapFlagGet(438) then return end
-	if not mapFlagGet(18) or mapFlagGet(606) then goto _0af94b end
-	playSong(5)
+	if not mapFlagGet(18) or mapFlagGet(606) then
+		--_0af94b
+		playSong(6)
+	else
+		playSong(5)
+	end
 end
-::_0af94b::
-playSong(6)
-end -- return
 map109_start=map110_start:=map111_start:=||do
 	if mapFlagGet(438) then return end
-	if not mapFlagGet(18) or mapFlagGet(606) then goto _0af95f end
-	playSong(5)
+	if not mapFlagGet(18) or mapFlagGet(606) then
+		--_0af95f
+		playSong(46)
+	else
+		playSong(5)
+	end
 end
-::_0af95f::
-playSong(46)
-end -- return
-::_0af962::
-dialog"We're a small organization now, but our membership is starting to soar."
-return
-::_0af966::
-if mapFlagGet(19) then goto _0af97d end
-if mapFlagGet(23) then goto _0af97d end
-dialog"I understand your unease.\nBut even as we speak, innocent lives are being lost…[CLEAR]Please. We need your abilities.\nThis relic will keep you safe.[CLEAR]\n[TAB 5]Received “Genji Glove”![END]"
-giveItem(209)
-dialog"We truly need your help!"
-mapFlagSet(23, true)
-return
-::_0af97d::
-dialog"Please join us in our battle!"
-return
-::_0af981::
-if mapFlagGet(26) then goto _0af98b end
-dialog"The Lete River runs through some underground caverns."
-return
-::_0af98b::
-dialog"Welcome back!"
-return
-::_0af98f::
-if mapFlagGet(24) then goto _0af78e end
-dialog"The Empire is arresting Returners everywhere.\nWe have to discover some means of fighting back, or…"
-return
 map110_npc1=||do
-	if mapFlagGet(24) then goto _0af981 end
-	if mapFlagGet(20) then goto _0af966 end
-	dialog"Please join us in our battle!"
+	if mapFlagGet(24) then
+		--_0af981
+		if mapFlagGet(26) then
+			--_0af98b
+			dialog"Welcome back!"
+		else
+			dialog"The Lete River runs through some underground caverns."
+		end
+	elseif mapFlagGet(20) then
+		--_0af966
+		if mapFlagGet(19) or mapFlagGet(23) then
+			--_0af97d
+			dialog"Please join us in our battle!"
+		else
+			dialog"I understand your unease.\nBut even as we speak, innocent lives are being lost…[CLEAR]Please. We need your abilities.\nThis relic will keep you safe.[CLEAR]\n[TAB 5]Received “Genji Glove”![END]"
+			giveItem(209)
+			dialog"We truly need your help!"
+			mapFlagSet(23, true)
+		end
+	else
+		dialog"Please join us in our battle!"
+	end
 end
 map110_npc2=||do
 	dialog"[EDGAR]: It's gonna be tough to talk you into helping us…[CLEAR]If we push you too hard, we're no different than the Empire.[CLEAR]So we want you to make up your own mind."
@@ -36519,9 +36567,68 @@ map109_npc3=||do
 		objSetDir(objIndex, 2)
 	end}
 end
+_0afa5f=||do
+	dialog"[LOCKE]: Someone important to me was jailed by the Empire. I've hated the Empire ever since…[CLEAR]I joined the Returners when I realized the Empire was rotten to the core. I wanted to make a difference."
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+end
 map110_npc3=||do
-	if not mapFlagGet(433) then goto _0afa01 end
-	if mapFlagGet(350) then goto _0afa5f end
+	if not mapFlagGet(433) then
+		--_0afa01
+		if not mapFlagGet(434) then
+			--_0afa33
+			if mapFlagGet(350) then return _0afa5f() end
+			dialog"[LOCKE]: Someone important to me was jailed by the Empire. I've hated the Empire ever since…[CLEAR]I joined the Returners when I realized the Empire was rotten to the core. I wanted to make a difference."
+			mapFlagSet(346, true)
+			objScript{objIndex=0, block=true, cb=|objIndex|do
+				sleep(3/15)
+				objSetDir(objIndex, 0)
+				sleep(15/15)
+				objAction(objIndex, 33, false)
+			end}
+			dialog"[TERRA]: But…I have no significant “other” in my life…[CLEAR][LOCKE]: That's not entirely true.[CLEAR]Besides, I'm sure there are people who feel YOU'RE important to them! They are counting on you…"
+			sleep(16/60)
+			objScript{objIndex=19, block=true, cb=|objIndex|do
+				objAction(objIndex, 22, false)
+				sleep(1/15)
+				objAction(objIndex, 32, false)
+				sleep(1/15)
+				objSetDir(objIndex, 2)
+			end}
+			objScript{objIndex=0, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 0)
+			end}
+			objSetVisible(16, false)
+			mapFlagSet(350, true)
+			return
+		end
+		if mapFlagGet(350) then return _0afa5f() end
+		dialog"[LOCKE]: Someone important to me was jailed by the Empire. I've hated the Empire ever since…[CLEAR]I joined the Returners when I realized the Empire was rotten to the core. I wanted to make a difference."
+		mapFlagSet(346, true)
+		objScript{objIndex=0, block=true, cb=|objIndex|do
+			sleep(3/15)
+			objSetDir(objIndex, 2)
+			sleep(15/15)
+			objAction(objIndex, 32, false)
+		end}
+		dialog"[TERRA]: But…I have no significant “other” in my life…[CLEAR][LOCKE]: That's not entirely true.[CLEAR]Besides, I'm sure there are people who feel YOU'RE important to them! They are counting on you…"
+		sleep(16/60)
+		objScript{objIndex=19, block=true, cb=|objIndex|do
+			objAction(objIndex, 23, false)
+			sleep(1/15)
+			objAction(objIndex, 33, false)
+			sleep(1/15)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=0, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		objSetVisible(16, false)
+		mapFlagSet(350, true)
+		return
+	end
+	if mapFlagGet(350) then return _0afa5f() end
 	dialog"[LOCKE]: Someone important to me was jailed by the Empire. I've hated the Empire ever since…[CLEAR]I joined the Returners when I realized the Empire was rotten to the core. I wanted to make a difference."
 	mapFlagSet(346, true)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -36545,276 +36652,775 @@ map110_npc3=||do
 	objSetVisible(16, false)
 	mapFlagSet(350, true)
 end
-::_0afa01::
-if not mapFlagGet(434) then goto _0afa33 end
-if mapFlagGet(350) then goto _0afa5f end
-dialog"[LOCKE]: Someone important to me was jailed by the Empire. I've hated the Empire ever since…[CLEAR]I joined the Returners when I realized the Empire was rotten to the core. I wanted to make a difference."
-mapFlagSet(346, true)
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	sleep(3/15)
-	objSetDir(objIndex, 2)
-	sleep(15/15)
-	objAction(objIndex, 32, false)
-end}
-dialog"[TERRA]: But…I have no significant “other” in my life…[CLEAR][LOCKE]: That's not entirely true.[CLEAR]Besides, I'm sure there are people who feel YOU'RE important to them! They are counting on you…"
-sleep(16/60)
-objScript{objIndex=19, block=true, cb=|objIndex|do
-	objAction(objIndex, 23, false)
-	sleep(1/15)
-	objAction(objIndex, 33, false)
-	sleep(1/15)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-end}
-objSetVisible(16, false)
-mapFlagSet(350, true)
-end -- return
-::_0afa33::
-if mapFlagGet(350) then goto _0afa5f end
-dialog"[LOCKE]: Someone important to me was jailed by the Empire. I've hated the Empire ever since…[CLEAR]I joined the Returners when I realized the Empire was rotten to the core. I wanted to make a difference."
-mapFlagSet(346, true)
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	sleep(3/15)
-	objSetDir(objIndex, 0)
-	sleep(15/15)
-	objAction(objIndex, 33, false)
-end}
-dialog"[TERRA]: But…I have no significant “other” in my life…[CLEAR][LOCKE]: That's not entirely true.[CLEAR]Besides, I'm sure there are people who feel YOU'RE important to them! They are counting on you…"
-sleep(16/60)
-objScript{objIndex=19, block=true, cb=|objIndex|do
-	objAction(objIndex, 22, false)
-	sleep(1/15)
-	objAction(objIndex, 32, false)
-	sleep(1/15)
-	objSetDir(objIndex, 2)
-end}
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 0)
-end}
-objSetVisible(16, false)
-mapFlagSet(350, true)
-return
-::_0afa5f::
-dialog"[LOCKE]: Someone important to me was jailed by the Empire. I've hated the Empire ever since…[CLEAR]I joined the Returners when I realized the Empire was rotten to the core. I wanted to make a difference."
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-end}
-return
-::_0afa67::
-if mapFlagGet(499) then goto _0afab4 end
-if not mapFlagGet(346) or not mapFlagGet(347) or not mapFlagGet(348) then goto _0af962 end
-if mapFlagGet(432) then goto _0afaa9 end
-if mapFlagGet(435) then goto _0afa93 end
-dialog"Banon?\nHe went outside a moment ago."
-objScript{objIndex=16, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 1, 1)
-	objSetDir(objIndex, 3)
-end}
-mapFlagSet(349, true)
-mapFlagSet(499, true)
-mapFlagSet(1057, true)
-return
-::_0afa93::
-dialog"Banon?\nHe went outside a moment ago."
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	objMove(objIndex, 0, 1)
-	objMove(objIndex, 3, 1)
-	objSetDir(objIndex, 2)
-end}
-objScript{objIndex=16, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 1, 1)
-	objSetDir(objIndex, 3)
-end}
-mapFlagSet(349, true)
-mapFlagSet(499, true)
-mapFlagSet(1057, true)
-return
-::_0afaa9::
-objScript{objIndex=16, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 1, 1)
-	objSetDir(objIndex, 3)
-end}
-mapFlagSet(349, true)
-mapFlagSet(499, true)
-return
-::_0afab4::
-dialog"Banon?\nHe went outside a moment ago."
-return
 map108_npc0=||do
 	dialog"BANON: Have you made a decision?[CLEAR]Will you become our last ray of hope?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(
 		||do
-			if mapFlagGet(23) then goto _0afbc9 end
-			if not mapFlagGet(432) then goto _0afb31 end
-			objScript{objIndex=16, cb=|objIndex|do
-				objAction(objIndex, 32, false)
-				sleep(2/15)
-				objSetDir(objIndex, 2)
-				sleep(1/15)
-				objAction(objIndex, 32, false)
-				sleep(2/15)
-				objSetDir(objIndex, 2)
-			end}
-			dialog"BANON: You will? Really!!"
-			objScript{objIndex=0, block=true, cb=|objIndex|do
-				sleep(8/15)
-				objSetDir(objIndex, 3)
-				sleep(5/15)
-				objAction(objIndex, 34, false)
-			end}
-			dialog"[TERRA]: But… [PAUSE]\nI'm scared…"
-			objScript{objIndex=16, cb=|objIndex|do
-				objSetDir(objIndex, 2)
-			end}
-			dialog"BANON: The person who possesses this relic need not fear harm."
-			objScript{objIndex=16, block=true, cb=|objIndex|do
-				objSetDir(objIndex, 0)
-				sleep(4/15)
-				objAction(objIndex, 33, false)
-				sleep(8/15)
-				objSetDir(objIndex, 0)
-				sleep(4/15)
-				objSetDir(objIndex, 2)
-			end}
-			dialog"BANON: Please, [TERRA]…\nI'd like you to take it with you."
-			objScript{objIndex=0, block=true, cb=|objIndex|do
-				objSetDir(objIndex, 0)
-				sleep(2/15)
-			end}
-			dialog"[TERRA]: What is this??? [PAUSE]"
-			giveItem(208)
-			dialog"BANON: A lucky charm. Take it![CLEAR]\n[TAB 5]Received “Gauntlet”![END]"
-			objScript{objIndex=0, block=true, cb=|objIndex|do
-				sleep(8/15)
-				objAction(objIndex, 33, false)
-				sleep(2/15)
-				objSetDir(objIndex, 0)
-				sleep(6/15)
-			end}
-			objScript{objIndex=16, cb=|objIndex|do
-				objSetDir(objIndex, 2)
-				sleep(2/15)
-				objAction(objIndex, 32, false)
-				sleep(1/15)
-				objSetDir(objIndex, 2)
-			end}
-			dialog"BANON: I have a plan!\nPlease get everyone together!"
-			objScript{objIndex=0, block=true, cb=|objIndex|do
-				objAction(objIndex, 33, false)
-				sleep(2/15)
-				objSetDir(objIndex, 0)
-				sleep(10/15)
-			end}
-::_0afb31::
-			if not mapFlagGet(433) then goto _0afb99 end
-			objScript{objIndex=16, cb=|objIndex|do
-				objAction(objIndex, 34, false)
-				sleep(2/15)
-				objSetDir(objIndex, 3)
-				sleep(1/15)
-				objAction(objIndex, 34, false)
-				sleep(2/15)
-				objSetDir(objIndex, 3)
-			end}
-			dialog"BANON: You will? Really!!"
-			objScript{objIndex=0, block=true, cb=|objIndex|do
-				sleep(8/15)
-				objSetDir(objIndex, 2)
-				sleep(5/15)
-				objAction(objIndex, 32, false)
-			end}
-			dialog"[TERRA]: But… [PAUSE]\nI'm scared…"
-			objScript{objIndex=16, cb=|objIndex|do
-				objSetDir(objIndex, 2)
-			end}
-			dialog"BANON: The person who possesses this relic need not fear harm."
-			objScript{objIndex=16, block=true, cb=|objIndex|do
-				objSetDir(objIndex, 0)
-				sleep(4/15)
-				objAction(objIndex, 33, false)
-				sleep(8/15)
-				objSetDir(objIndex, 0)
-				sleep(4/15)
-				objSetDir(objIndex, 3)
-			end}
-			dialog"BANON: Please, [TERRA]…\nI'd like you to take it with you."
-			objScript{objIndex=0, block=true, cb=|objIndex|do
-				objSetDir(objIndex, 1)
-				sleep(2/15)
-			end}
-			dialog"[TERRA]: What is this??? [PAUSE]"
-			giveItem(208)
-			dialog"BANON: A lucky charm. Take it![CLEAR]\n[TAB 5]Received “Gauntlet”![END]"
-			objScript{objIndex=0, block=true, cb=|objIndex|do
-				sleep(8/15)
-				objAction(objIndex, 34, true)
-				sleep(2/15)
-				objSetDir(objIndex, 1)
-				sleep(6/15)
-			end}
-			objScript{objIndex=16, cb=|objIndex|do
-				objSetDir(objIndex, 2)
-				sleep(2/15)
-				objAction(objIndex, 32, false)
-				sleep(1/15)
-				objSetDir(objIndex, 2)
-			end}
-			dialog"BANON: I have a plan!\nPlease get everyone together!"
-			objScript{objIndex=0, block=true, cb=|objIndex|do
-				objAction(objIndex, 34, true)
-				sleep(2/15)
-				objSetDir(objIndex, 1)
-				sleep(10/15)
-			end}
-::_0afb99::
+			if mapFlagGet(23) then
+				--_0afbc9
+				if mapFlagGet(433) then
+					objScript{objIndex=16, cb=|objIndex|do
+						objAction(objIndex, 34, false)
+						sleep(3/15)
+						objSetDir(objIndex, 3)
+						sleep(2/15)
+						objAction(objIndex, 34, false)
+						sleep(1/15)
+						objSetDir(objIndex, 3)
+					end}
+					dialog"BANON: You will? Really!!"
+					objScript{objIndex=0, block=true, cb=|objIndex|do
+						sleep(6/15)
+						objAction(objIndex, 34, true)
+						sleep(2/15)
+						objAction(objIndex, 32, false)
+						sleep(4/15)
+						objAction(objIndex, 34, false)
+					end}
+					dialog"[TERRA]: But… [PAUSE]\nI'm scared…"
+					objScript{objIndex=16, cb=|objIndex|do
+						objAction(objIndex, 15, false)
+						sleep(1/15)
+						objSetDir(objIndex, 3)
+						sleep(1/15)
+						objAction(objIndex, 34, false)
+						sleep(1/15)
+						objSetDir(objIndex, 3)
+						sleep(1/15)
+						objAction(objIndex, 34, false)
+						sleep(1/15)
+						objSetDir(objIndex, 3)
+					end}
+					dialog"BANON: If everyone works together we'll be successful.\nNever give up hope!"
+					objScript{objIndex=0, block=true, cb=|objIndex|do
+						sleep(16/15)
+						objSetDir(objIndex, 2)
+						sleep(2/15)
+						objSetDir(objIndex, 1)
+						sleep(4/15)
+						objAction(objIndex, 34, true)
+						sleep(3/15)
+						objSetDir(objIndex, 1)
+						sleep(8/15)
+					end}
+					objScript{objIndex=16, cb=|objIndex|do
+						objSetDir(objIndex, 2)
+						sleep(2/15)
+						objAction(objIndex, 32, false)
+						sleep(1/15)
+						objSetDir(objIndex, 2)
+					end}
+					dialog"BANON: I have a plan!\nPlease get everyone together!"
+					objScript{objIndex=0, block=true, cb=|objIndex|do
+						objAction(objIndex, 34, true)
+						sleep(2/15)
+						objSetDir(objIndex, 1)
+						sleep(10/15)
+					end}
+				end
+				--_0afc2b
+				if mapFlagGet(432) then
+					objScript{objIndex=16, cb=|objIndex|do
+						objAction(objIndex, 32, false)
+						sleep(3/15)
+						objSetDir(objIndex, 2)
+						sleep(2/15)
+						objAction(objIndex, 32, false)
+						sleep(1/15)
+						objSetDir(objIndex, 2)
+					end}
+					dialog"BANON: You will? Really!!"
+					objScript{objIndex=0, block=true, cb=|objIndex|do
+						sleep(6/15)
+						objAction(objIndex, 33, false)
+						sleep(2/15)
+						objAction(objIndex, 34, false)
+						sleep(4/15)
+						objAction(objIndex, 32, false)
+					end}
+					dialog"[TERRA]: But… [PAUSE]\nI'm scared…"
+					objScript{objIndex=16, cb=|objIndex|do
+						objAction(objIndex, 22, false)
+						sleep(1/15)
+						objSetDir(objIndex, 2)
+						sleep(1/15)
+						objAction(objIndex, 32, false)
+						sleep(1/15)
+						objSetDir(objIndex, 2)
+						sleep(1/15)
+						objAction(objIndex, 32, false)
+						sleep(1/15)
+						objSetDir(objIndex, 2)
+					end}
+					dialog"BANON: If everyone works together we'll be successful.\nNever give up hope!"
+					objScript{objIndex=0, block=true, cb=|objIndex|do
+						sleep(16/15)
+						objSetDir(objIndex, 3)
+						sleep(2/15)
+						objSetDir(objIndex, 0)
+						sleep(4/15)
+						objAction(objIndex, 33, false)
+						sleep(3/15)
+						objSetDir(objIndex, 0)
+						sleep(8/15)
+					end}
+					objScript{objIndex=16, cb=|objIndex|do
+						objSetDir(objIndex, 2)
+						sleep(2/15)
+						objAction(objIndex, 32, false)
+						sleep(1/15)
+						objSetDir(objIndex, 2)
+					end}
+					dialog"BANON: I have a plan!\nPlease get everyone together!"
+					objScript{objIndex=0, block=true, cb=|objIndex|do
+						objAction(objIndex, 33, false)
+						sleep(2/15)
+						objSetDir(objIndex, 0)
+						sleep(10/15)
+					end}
+				end
+				--_0afc8d
+				_0afba6()
+				mapFlagSet(606, true)
+				map109_npc4()
+				return
+			end
+			if mapFlagGet(432) then
+				objScript{objIndex=16, cb=|objIndex|do
+					objAction(objIndex, 32, false)
+					sleep(2/15)
+					objSetDir(objIndex, 2)
+					sleep(1/15)
+					objAction(objIndex, 32, false)
+					sleep(2/15)
+					objSetDir(objIndex, 2)
+				end}
+				dialog"BANON: You will? Really!!"
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					sleep(8/15)
+					objSetDir(objIndex, 3)
+					sleep(5/15)
+					objAction(objIndex, 34, false)
+				end}
+				dialog"[TERRA]: But… [PAUSE]\nI'm scared…"
+				objScript{objIndex=16, cb=|objIndex|do
+					objSetDir(objIndex, 2)
+				end}
+				dialog"BANON: The person who possesses this relic need not fear harm."
+				objScript{objIndex=16, block=true, cb=|objIndex|do
+					objSetDir(objIndex, 0)
+					sleep(4/15)
+					objAction(objIndex, 33, false)
+					sleep(8/15)
+					objSetDir(objIndex, 0)
+					sleep(4/15)
+					objSetDir(objIndex, 2)
+				end}
+				dialog"BANON: Please, [TERRA]…\nI'd like you to take it with you."
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					objSetDir(objIndex, 0)
+					sleep(2/15)
+				end}
+				dialog"[TERRA]: What is this??? [PAUSE]"
+				giveItem(208)
+				dialog"BANON: A lucky charm. Take it![CLEAR]\n[TAB 5]Received “Gauntlet”![END]"
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					sleep(8/15)
+					objAction(objIndex, 33, false)
+					sleep(2/15)
+					objSetDir(objIndex, 0)
+					sleep(6/15)
+				end}
+				objScript{objIndex=16, cb=|objIndex|do
+					objSetDir(objIndex, 2)
+					sleep(2/15)
+					objAction(objIndex, 32, false)
+					sleep(1/15)
+					objSetDir(objIndex, 2)
+				end}
+				dialog"BANON: I have a plan!\nPlease get everyone together!"
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					objAction(objIndex, 33, false)
+					sleep(2/15)
+					objSetDir(objIndex, 0)
+					sleep(10/15)
+				end}
+			end
+			--_0afb31
+			if mapFlagGet(433) then
+				objScript{objIndex=16, cb=|objIndex|do
+					objAction(objIndex, 34, false)
+					sleep(2/15)
+					objSetDir(objIndex, 3)
+					sleep(1/15)
+					objAction(objIndex, 34, false)
+					sleep(2/15)
+					objSetDir(objIndex, 3)
+				end}
+				dialog"BANON: You will? Really!!"
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					sleep(8/15)
+					objSetDir(objIndex, 2)
+					sleep(5/15)
+					objAction(objIndex, 32, false)
+				end}
+				dialog"[TERRA]: But… [PAUSE]\nI'm scared…"
+				objScript{objIndex=16, cb=|objIndex|do
+					objSetDir(objIndex, 2)
+				end}
+				dialog"BANON: The person who possesses this relic need not fear harm."
+				objScript{objIndex=16, block=true, cb=|objIndex|do
+					objSetDir(objIndex, 0)
+					sleep(4/15)
+					objAction(objIndex, 33, false)
+					sleep(8/15)
+					objSetDir(objIndex, 0)
+					sleep(4/15)
+					objSetDir(objIndex, 3)
+				end}
+				dialog"BANON: Please, [TERRA]…\nI'd like you to take it with you."
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					objSetDir(objIndex, 1)
+					sleep(2/15)
+				end}
+				dialog"[TERRA]: What is this??? [PAUSE]"
+				giveItem(208)
+				dialog"BANON: A lucky charm. Take it![CLEAR]\n[TAB 5]Received “Gauntlet”![END]"
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					sleep(8/15)
+					objAction(objIndex, 34, true)
+					sleep(2/15)
+					objSetDir(objIndex, 1)
+					sleep(6/15)
+				end}
+				objScript{objIndex=16, cb=|objIndex|do
+					objSetDir(objIndex, 2)
+					sleep(2/15)
+					objAction(objIndex, 32, false)
+					sleep(1/15)
+					objSetDir(objIndex, 2)
+				end}
+				dialog"BANON: I have a plan!\nPlease get everyone together!"
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					objAction(objIndex, 34, true)
+					sleep(2/15)
+					objSetDir(objIndex, 1)
+					sleep(10/15)
+				end}
+			end
+			--_0afb99
 			_0afba6()
 			map109_npc4()
 			mapFlagSet(23, true)
 			mapFlagSet(606, true)
 		end,
 		||do
-			if mapFlagGet(20) then goto _0afcea end
-			if not mapFlagGet(433) then goto _0afcbb end
-			objScript{objIndex=0, block=true, cb=|objIndex|do
-				objSetDir(objIndex, 2)
-				sleep(4/15)
-				objAction(objIndex, 35, false)
-				sleep(2/15)
-				objAction(objIndex, 35, true)
-				sleep(2/15)
-				objAction(objIndex, 35, false)
-				sleep(2/15)
-				objAction(objIndex, 35, true)
-				sleep(2/15)
-				objAction(objIndex, 32, false)
-			end}
-			objScript{objIndex=16, cb=|objIndex|do
-				objAction(objIndex, 34, false)
-			end}
-::_0afcbb::
-			if not mapFlagGet(432) then goto _0afcd8 end
-			objScript{objIndex=0, block=true, cb=|objIndex|do
-				objSetDir(objIndex, 2)
-				sleep(4/15)
-				objAction(objIndex, 35, false)
-				sleep(2/15)
-				objAction(objIndex, 35, true)
-				sleep(2/15)
-				objAction(objIndex, 35, false)
-				sleep(2/15)
-				objAction(objIndex, 35, true)
-				sleep(2/15)
-				objAction(objIndex, 32, false)
-			end}
-			objScript{objIndex=16, cb=|objIndex|do
-				objAction(objIndex, 32, false)
-			end}
-::_0afcd8::
+			if mapFlagGet(20) then
+				--_0afcea
+				if not mapFlagGet(21) then
+					if mapFlagGet(433) then
+						objScript{objIndex=0, block=true, cb=|objIndex|do
+							objSetDir(objIndex, 2)
+							sleep(4/15)
+							objAction(objIndex, 35, false)
+							sleep(2/15)
+							objAction(objIndex, 35, true)
+							sleep(2/15)
+							objAction(objIndex, 35, false)
+							sleep(2/15)
+							objAction(objIndex, 35, true)
+							sleep(2/15)
+							objAction(objIndex, 32, false)
+						end}
+						objScript{objIndex=16, cb=|objIndex|do
+							objSetDir(objIndex, 2)
+							sleep(2/15)
+							objAction(objIndex, 32, false)
+						end}
+					end
+					--_0afd10
+					if mapFlagGet(432) then
+						objScript{objIndex=0, block=true, cb=|objIndex|do
+							objSetDir(objIndex, 2)
+							sleep(4/15)
+							objAction(objIndex, 35, false)
+							sleep(2/15)
+							objAction(objIndex, 35, true)
+							sleep(2/15)
+							objAction(objIndex, 35, false)
+							sleep(2/15)
+							objAction(objIndex, 35, true)
+							sleep(2/15)
+							objAction(objIndex, 32, false)
+						end}
+						objScript{objIndex=16, cb=|objIndex|do
+							objSetDir(objIndex, 1)
+							sleep(2/15)
+							objAction(objIndex, 34, true)
+						end}
+					end
+					--_0afd30
+					dialog"BANON: I thought as much…"
+					mapFlagSet(21, true)
+					setMap{mapIndex=109, zUpper=true, dir=0, pos={0x09, 0x1d}}
+					objScript{objIndex=0, block=true, cb=|objIndex|do
+						objMove(objIndex, 0, 1)
+					end}
+					return
+				end
+				--_0afd40
+				if mapFlagGet(433) then
+					objScript{objIndex=0, block=true, cb=|objIndex|do
+						objSetDir(objIndex, 2)
+						sleep(4/15)
+						objAction(objIndex, 35, false)
+						sleep(2/15)
+						objAction(objIndex, 35, true)
+						sleep(2/15)
+						objAction(objIndex, 35, false)
+						sleep(2/15)
+						objAction(objIndex, 35, true)
+						sleep(2/15)
+						objAction(objIndex, 32, false)
+					end}
+					objScript{objIndex=16, cb=|objIndex|do
+						objSetDir(objIndex, 2)
+						sleep(3/15)
+						objSetDir(objIndex, 1)
+						sleep(6/15)
+						objAction(objIndex, 34, true)
+					end}
+				end
+				--_0afd63
+				if mapFlagGet(432) then
+					objScript{objIndex=0, block=true, cb=|objIndex|do
+						objSetDir(objIndex, 2)
+						sleep(4/15)
+						objAction(objIndex, 35, false)
+						sleep(2/15)
+						objAction(objIndex, 35, true)
+						sleep(2/15)
+						objAction(objIndex, 35, false)
+						sleep(2/15)
+						objAction(objIndex, 35, true)
+						sleep(2/15)
+						objAction(objIndex, 32, false)
+					end}
+					objScript{objIndex=16, cb=|objIndex|do
+						objSetDir(objIndex, 1)
+						sleep(3/15)
+						objSetDir(objIndex, 0)
+						sleep(6/15)
+						objAction(objIndex, 33, false)
+					end}
+				end
+				--_0afd86
+				dialog"BANON: You're sure about this?"
+				mapFlagSet(22, true)
+				setMap{mapIndex=109, zUpper=true, dir=0, pos={0x09, 0x1d}}
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					objMove(objIndex, 0, 1)
+				end}
+				mapFlagSet(1057, false)
+				mapFlagSet(606, true)
+				--_0afdcb
+				playSong(5)
+				mapFlagSet(1175, false)
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					objSetSpeed(objIndex, 1)
+					objMove(objIndex, 0, 3)
+					sleep(16/15)
+					objAction(objIndex, 33, false)
+				end}
+				dialog"[TERRA]: Hope…\nHow can anyone put their hope in me?"
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					objMove(objIndex, 0, 1)
+					sleep(4/15)
+					objMoveDiag(objIndex, 0)
+					sleep(6/15)
+					objMoveDiag(objIndex, 0)
+				end}
+				_0b0072()
+				mapFlagSet(1048, true)
+				mapFlagSet(1049, true)
+				mapFlagSet(1050, true)
+				createObj(21)
+				createObj(22)
+				createObj(23)
+				sortObjects()
+				objSetVisible(21, true)
+				objSetVisible(22, true)
+				objSetVisible(23, true)
+				mapFlagSet(1046, false)
+				objSetVisible(19, false)
+				mapFlagSet(1045, false)
+				objSetVisible(18, false)
+				mapFlagSet(1047, true)
+				createObj(20)
+				setScreenLocked(true)
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					objMove(objIndex, 1, 1)
+					sleep(8/15)
+					objMove(objIndex, 1, 1)
+					sleep(10/15)
+					objMove(objIndex, 1, 1)
+					sleep(12/15)
+					objAction(objIndex, 34, true)
+					sleep(12/15)
+				end}
+				fadeOutSong{speed=255}
+				mapFlagSet(460, false)
+				setScreenLocked(true)
+				mapFlagSet(1052, true)
+				createObj(25)
+				objSetVisible(20, true)
+				sortObjects()
+				playSound(44)
+				objScript{objIndex=20, block=true, cb=|objIndex|do
+					objSetPos(objIndex, 9, 29)
+					objSetDir(objIndex, 2)
+					objSetSpeed(objIndex, 3)
+					objDisableAnimation(objIndex)
+					objMove(objIndex, 0, 4)
+					objSetDir(objIndex, 3)
+					objMove(objIndex, 1, 1)
+				end}
+				dialog"BANON: What's going on?\nWhat happened?"
+				playSong(27)
+				objScript{objIndex=25, block=true, cb=|objIndex|do
+					objSetPos(objIndex, 9, 29)
+				end}
+				objSetVisible(25, true)
+				objScript{objIndex=21, cb=|objIndex|do
+					objSetPos(objIndex, 19, 27)
+				end}
+				objScript{objIndex=22, cb=|objIndex|do
+					objSetPos(objIndex, 20, 27)
+				end}
+				objScript{objIndex=1, cb=|objIndex|do
+					objSetPos(objIndex, 21, 27)
+				end}
+				objScript{objIndex=23, cb=|objIndex|do
+					objSetPos(objIndex, 22, 27)
+				end}
+				objScript{objIndex=5, cb=|objIndex|do
+					objSetPos(objIndex, 23, 27)
+				end}
+				objScript{objIndex=24, cb=|objIndex|do
+					objSetPos(objIndex, 19, 28)
+				end}
+				objScript{objIndex=4, block=true, cb=|objIndex|do
+					objSetPos(objIndex, 20, 28)
+					sleep(1/15)
+				end}
+				objScript{objIndex=48, cb=|objIndex|do
+					objSetSpeed(objIndex, 3)
+					objMove(objIndex, 0, 3)
+				end}
+				objScript{objIndex=25, cb=|objIndex|do
+					objMove(objIndex, 0, 1)
+					sleep(3/15)
+					objMove(objIndex, 0, 3)
+				end}
+				objScript{objIndex=20, block=true, cb=|objIndex|do
+					sleep(24/15)
+					objSetDir(objIndex, 3)
+					sleep(6/15)
+					objSetDir(objIndex, 0)
+					objEnableAnimation(objIndex)
+					sleep(4/15)
+				end}
+				objScript{objIndex=0, cb=|objIndex|do
+					sleep(7/15)
+					objSetDir(objIndex, 3)
+					sleep(2/15)
+					objSetDir(objIndex, 0)
+				end}
+				objScript{objIndex=25, block=true, cb=|objIndex|do
+					sleep(2/15)
+					objMove(objIndex, 0, 1)
+					sleep(1/15)
+					objMoveDiag(objIndex, 0)
+					sleep(3/15)
+					objMove(objIndex, 0, 1)
+					sleep(1/15)
+					objMoveDiag(objIndex, 0)
+				end}
+				objScript{objIndex=25, block=true, cb=|objIndex|do
+					sleep(2/15)
+					objMove(objIndex, 0, 1)
+				end}
+				objScript{objIndex=0, cb=|objIndex|do
+					objDisableAnimation(objIndex)
+					objMove(objIndex, 2, 1)
+					objEnableAnimation(objIndex)
+				end}
+				objScript{objIndex=25, cb=|objIndex|do
+					objSetDir(objIndex, 1)
+					objAction(objIndex, 45, false)
+				end}
+				objScript{objIndex=20, cb=|objIndex|do
+					objMove(objIndex, 0, 5)
+					objSetDir(objIndex, 1)
+					objAction(objIndex, 34, true)
+				end}
+				objScript{objIndex=21, cb=|objIndex|do
+					objSetSpeed(objIndex, 3)
+					objMove(objIndex, 3, 4)
+					objMove(objIndex, 0, 5)
+					objMoveDiag(objIndex, 3)
+					objMoveDiag(objIndex, 3)
+					objMove(objIndex, 3, 1)
+				end}
+				objScript{objIndex=22, cb=|objIndex|do
+					objSetSpeed(objIndex, 3)
+					objMove(objIndex, 3, 5)
+					objMove(objIndex, 0, 5)
+					objMove(objIndex, 3, 4)
+					objMoveDiag(objIndex, 3)
+					objSetDir(objIndex, 0)
+				end}
+				objScript{objIndex=1, cb=|objIndex|do
+					objSetSpeed(objIndex, 3)
+					objMove(objIndex, 3, 6)
+					objMove(objIndex, 0, 5)
+					objMove(objIndex, 3, 4)
+					objSetDir(objIndex, 0)
+				end}
+				objScript{objIndex=23, cb=|objIndex|do
+					objSetSpeed(objIndex, 3)
+					objMove(objIndex, 3, 7)
+					objMove(objIndex, 0, 6)
+					objMoveDiag(objIndex, 3)
+					objMoveDiag(objIndex, 3)
+					objMove(objIndex, 3, 2)
+					objSetDir(objIndex, 2)
+				end}
+				objScript{objIndex=5, cb=|objIndex|do
+					objSetSpeed(objIndex, 3)
+					objMove(objIndex, 3, 8)
+					objMove(objIndex, 0, 5)
+					objMove(objIndex, 3, 3)
+					objSetDir(objIndex, 0)
+				end}
+				objScript{objIndex=24, cb=|objIndex|do
+					objSetSpeed(objIndex, 3)
+					sleep(4/15)
+					objMove(objIndex, 3, 3)
+					objMoveDiag(objIndex, 3)
+					objMove(objIndex, 0, 5)
+					objMoveDiag(objIndex, 3)
+					objMove(objIndex, 0, 1)
+					objSetDir(objIndex, 3)
+				end}
+				objScript{objIndex=24, cb=|objIndex|do
+					objSetSpeed(objIndex, 3)
+					sleep(4/15)
+					objMove(objIndex, 3, 3)
+					objMoveDiag(objIndex, 3)
+					objMove(objIndex, 0, 5)
+					objMoveDiag(objIndex, 3)
+					objSetDir(objIndex, 3)
+				end}
+				objScript{objIndex=4, block=true, cb=|objIndex|do
+					objSetSpeed(objIndex, 3)
+					sleep(32/15)
+					objMove(objIndex, 3, 4)
+					objMoveDiag(objIndex, 3)
+					objMove(objIndex, 0, 5)
+					objMove(objIndex, 3, 2)
+					objSetDir(objIndex, 0)
+				end}
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					objMove(objIndex, 0, 1)
+				end}
+				dialog"BANON: Someone did a number on him…"
+				dialog"S…South Figaro…"
+				dialog("What? WHAT IS IT?", {async=true})
+				dialog"E…Empire…took Figaro…\nComing…this way…unnnh…"
+				objScript{objIndex=20, cb=|objIndex|do
+					objSetDir(objIndex, 2)
+					sleep(2/15)
+					objAction(objIndex, 35, true)
+				end}
+				dialog"BANON: They've found us…\nWe haven't a moment to lose!"
+				objScript{objIndex=4, cb=|objIndex|do
+					objSetDir(objIndex, 3)
+					sleep(1/15)
+					objAction(objIndex, 34, false)
+					sleep(1/15)
+					objSetDir(objIndex, 3)
+				end}
+				objScript{objIndex=1, cb=|objIndex|do
+					sleep(10/15)
+					objAction(objIndex, 34, true)
+					sleep(1/15)
+					objSetDir(objIndex, 1)
+				end}
+				dialog"[EDGAR]: [LOCKE]![CLEAR][LOCKE]: I know…\n“Someone” has to sneak into South Figaro and slow the Empire down, right?[CLEAR][EDGAR]: This's right up your alley! Good luck!"
+				objScript{objIndex=1, cb=|objIndex|do
+					objMoveDiag(objIndex, 0)
+					objMove(objIndex, 1, 2)
+					objSetDir(objIndex, 2)
+				end}
+				objScript{objIndex=0, cb=|objIndex|do
+					sleep(8/15)
+					objSetDir(objIndex, 0)
+				end}
+				dialog"[LOCKE]: [TERRA]…\nPlease wait for me…\nAnd…please…[CLEAR]…don't let a lecherous young king, who shall remain nameless, near you!\n[EDGAR]: [LOCKE]!!!"
+				objScript{objIndex=4, cb=|objIndex|do
+					objSetSpeed(objIndex, 3)
+					objMove(objIndex, 0, 1)
+					objSetDir(objIndex, 1)
+				end}
+				objScript{objIndex=1, block=true, cb=|objIndex|do
+					objSetSpeed(objIndex, 3)
+					objSetDir(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMove(objIndex, 2, 4)
+				end}
+				objSetVisible(1, false)
+				for i=1,3 do
+					objScript{objIndex=4, block=true, cb=|objIndex|do
+						objAction(objIndex, 31, false)
+						sleep(1/15)
+						objSetDir(objIndex, 2)
+						sleep(1/15)
+						objAction(objIndex, 31, false)
+						sleep(1/15)
+						objSetDir(objIndex, 2)
+						sleep(1/15)
+					end}
+				end
+				sleep(32/60)
+				objScript{objIndex=5, cb=|objIndex|do
+					objAction(objIndex, 33, false)
+					sleep(1/15)
+					objSetDir(objIndex, 0)
+					sleep(1/15)
+					objAction(objIndex, 33, false)
+					sleep(1/15)
+					objSetDir(objIndex, 0)
+					sleep(1/15)
+					objAction(objIndex, 33, false)
+					sleep(1/15)
+					objSetDir(objIndex, 0)
+				end}
+				dialog"[SABIN]: Big brother…\nAren't you EVER going to grow up?"
+				sleep(16/60)
+				objScript{objIndex=20, cb=|objIndex|do
+					objSetDir(objIndex, 2)
+					sleep(1/15)
+					objAction(objIndex, 35, true)
+					sleep(1/15)
+					objSetDir(objIndex, 1)
+				end}
+				objScript{objIndex=4, cb=|objIndex|do
+					sleep(8/15)
+					objSetDir(objIndex, 3)
+				end}
+				dialog"BANON: What're we going to do?[CLEAR][EDGAR]: We'll escape down the Lete River, and make our way to Narshe. I want to see that Esper for myself…[CLEAR]BANON: Right. There's a raft by the back entrance.\nIt's a gamble, but we're fresh out of options…"
+				objScript{objIndex=0, cb=|objIndex|do
+					sleep(2/15)
+					objSetDir(objIndex, 3)
+				end}
+				objScript{objIndex=4, block=true, cb=|objIndex|do
+					objMove(objIndex, 2, 1)
+					objSetDir(objIndex, 1)
+					sleep(1/15)
+					objAction(objIndex, 34, true)
+					sleep(1/15)
+					objSetDir(objIndex, 1)
+				end}
+				dialog"[EDGAR]: You're in danger here. Come with us to Narshe.[CLEAR]You'll probably even gain some understanding of your own abilities…"
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					sleep(2/15)
+					objAction(objIndex, 34, false)
+					sleep(16/15)
+					objSetDir(objIndex, 3)
+					sleep(6/15)
+					objAction(objIndex, 34, false)
+					sleep(2/15)
+					objSetDir(objIndex, 3)
+				end}
+				sleep(24/60)
+				objScript{objIndex=20, block=true, cb=|objIndex|do
+					objAction(objIndex, 34, true)
+					objSetDir(objIndex, 1)
+					objAction(objIndex, 34, true)
+					objSetDir(objIndex, 1)
+				end}
+				dialog"BANON: We've no time to dilly-dally. Let's make for Narshe!"
+				objUnequipAll(1)
+				if mapFlagGet(23) then
+					--_0affe8
+					_0afff0()
+					mapFlagSet(24, true)
+					setUserControl(true)
+					return
+				end
+				objScript{objIndex=22, block=true, cb=|objIndex|do
+					sleep(8/15)
+					objSetSpeed(objIndex, 2)
+					objMove(objIndex, 1, 4)
+					objSetDir(objIndex, 2)
+				end}
+				objScript{objIndex=0, cb=|objIndex|do
+					objSetDir(objIndex, 0)
+				end}
+				dialog"I understand your unease.\nBut even as we speak, innocent lives are being lost…[CLEAR]Please. We need your abilities.\nThis relic will keep you safe.[CLEAR]\n[TAB 5]Received “Genji Glove”![END]"
+				giveItem(209)
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					sleep(2/15)
+					objAction(objIndex, 33, false)
+					sleep(2/15)
+					objSetDir(objIndex, 0)
+				end}
+				sleep(1)
+				_0afff0()
+				mapFlagSet(23, true)
+				mapFlagSet(24, true)
+				setUserControl(true)
+				return
+			end
+			if mapFlagGet(433) then
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					objSetDir(objIndex, 2)
+					sleep(4/15)
+					objAction(objIndex, 35, false)
+					sleep(2/15)
+					objAction(objIndex, 35, true)
+					sleep(2/15)
+					objAction(objIndex, 35, false)
+					sleep(2/15)
+					objAction(objIndex, 35, true)
+					sleep(2/15)
+					objAction(objIndex, 32, false)
+				end}
+				objScript{objIndex=16, cb=|objIndex|do
+					objAction(objIndex, 34, false)
+				end}
+			end
+			--_0afcbb
+			if mapFlagGet(432) then
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					objSetDir(objIndex, 2)
+					sleep(4/15)
+					objAction(objIndex, 35, false)
+					sleep(2/15)
+					objAction(objIndex, 35, true)
+					sleep(2/15)
+					objAction(objIndex, 35, false)
+					sleep(2/15)
+					objAction(objIndex, 35, true)
+					sleep(2/15)
+					objAction(objIndex, 32, false)
+				end}
+				objScript{objIndex=16, cb=|objIndex|do
+					objAction(objIndex, 32, false)
+				end}
+			end
+			--_0afcd8
 			dialog"BANON: I see…"
 			mapFlagSet(20, true)
 			mapFlagSet(1043, false)
@@ -36825,255 +37431,8 @@ map108_npc0=||do
 		end
 	)
 end
-_0afba6=||do
-	mapFlagSet(1043, false)
-	mapFlagSet(1045, false)
-	mapFlagSet(1046, false)
-	mapFlagSet(1054, false)
-	mapFlagSet(1055, false)
-	mapFlagSet(1056, false)
-	mapFlagSet(1057, false)
-	mapFlagSet(1047, true)
-	mapFlagSet(1048, true)
-	mapFlagSet(1049, true)
-	mapFlagSet(1050, true)
-	mapFlagSet(1051, true)
-	mapFlagSet(460, false)
-	mapFlagSet(19, true)
-	fadeOutSong{speed=32}
-	fadeOut(8)
-	waitForFade()
-	sleep(1)
-end
-::_0afbc9::
-if not mapFlagGet(433) then goto _0afc2b end
-objScript{objIndex=16, cb=|objIndex|do
-	objAction(objIndex, 34, false)
-	sleep(3/15)
-	objSetDir(objIndex, 3)
-	sleep(2/15)
-	objAction(objIndex, 34, false)
-	sleep(1/15)
-	objSetDir(objIndex, 3)
-end}
-dialog"BANON: You will? Really!!"
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	sleep(6/15)
-	objAction(objIndex, 34, true)
-	sleep(2/15)
-	objAction(objIndex, 32, false)
-	sleep(4/15)
-	objAction(objIndex, 34, false)
-end}
-dialog"[TERRA]: But… [PAUSE]\nI'm scared…"
-objScript{objIndex=16, cb=|objIndex|do
-	objAction(objIndex, 15, false)
-	sleep(1/15)
-	objSetDir(objIndex, 3)
-	sleep(1/15)
-	objAction(objIndex, 34, false)
-	sleep(1/15)
-	objSetDir(objIndex, 3)
-	sleep(1/15)
-	objAction(objIndex, 34, false)
-	sleep(1/15)
-	objSetDir(objIndex, 3)
-end}
-dialog"BANON: If everyone works together we'll be successful.\nNever give up hope!"
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	sleep(16/15)
-	objSetDir(objIndex, 2)
-	sleep(2/15)
-	objSetDir(objIndex, 1)
-	sleep(4/15)
-	objAction(objIndex, 34, true)
-	sleep(3/15)
-	objSetDir(objIndex, 1)
-	sleep(8/15)
-end}
-objScript{objIndex=16, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-	sleep(2/15)
-	objAction(objIndex, 32, false)
-	sleep(1/15)
-	objSetDir(objIndex, 2)
-end}
-dialog"BANON: I have a plan!\nPlease get everyone together!"
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	objAction(objIndex, 34, true)
-	sleep(2/15)
-	objSetDir(objIndex, 1)
-	sleep(10/15)
-end}
-::_0afc2b::
-if not mapFlagGet(432) then goto _0afc8d end
-objScript{objIndex=16, cb=|objIndex|do
-	objAction(objIndex, 32, false)
-	sleep(3/15)
-	objSetDir(objIndex, 2)
-	sleep(2/15)
-	objAction(objIndex, 32, false)
-	sleep(1/15)
-	objSetDir(objIndex, 2)
-end}
-dialog"BANON: You will? Really!!"
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	sleep(6/15)
-	objAction(objIndex, 33, false)
-	sleep(2/15)
-	objAction(objIndex, 34, false)
-	sleep(4/15)
-	objAction(objIndex, 32, false)
-end}
-dialog"[TERRA]: But… [PAUSE]\nI'm scared…"
-objScript{objIndex=16, cb=|objIndex|do
-	objAction(objIndex, 22, false)
-	sleep(1/15)
-	objSetDir(objIndex, 2)
-	sleep(1/15)
-	objAction(objIndex, 32, false)
-	sleep(1/15)
-	objSetDir(objIndex, 2)
-	sleep(1/15)
-	objAction(objIndex, 32, false)
-	sleep(1/15)
-	objSetDir(objIndex, 2)
-end}
-dialog"BANON: If everyone works together we'll be successful.\nNever give up hope!"
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	sleep(16/15)
-	objSetDir(objIndex, 3)
-	sleep(2/15)
-	objSetDir(objIndex, 0)
-	sleep(4/15)
-	objAction(objIndex, 33, false)
-	sleep(3/15)
-	objSetDir(objIndex, 0)
-	sleep(8/15)
-end}
-objScript{objIndex=16, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-	sleep(2/15)
-	objAction(objIndex, 32, false)
-	sleep(1/15)
-	objSetDir(objIndex, 2)
-end}
-dialog"BANON: I have a plan!\nPlease get everyone together!"
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	objAction(objIndex, 33, false)
-	sleep(2/15)
-	objSetDir(objIndex, 0)
-	sleep(10/15)
-end}
-::_0afc8d::
-_0afba6()
-mapFlagSet(606, true)
-map109_npc4()
-end -- return
-::_0afcea::
-if mapFlagGet(21) then goto _0afd40 end
-if not mapFlagGet(433) then goto _0afd10 end
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-	sleep(4/15)
-	objAction(objIndex, 35, false)
-	sleep(2/15)
-	objAction(objIndex, 35, true)
-	sleep(2/15)
-	objAction(objIndex, 35, false)
-	sleep(2/15)
-	objAction(objIndex, 35, true)
-	sleep(2/15)
-	objAction(objIndex, 32, false)
-end}
-objScript{objIndex=16, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-	sleep(2/15)
-	objAction(objIndex, 32, false)
-end}
-::_0afd10::
-if not mapFlagGet(432) then goto _0afd30 end
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-	sleep(4/15)
-	objAction(objIndex, 35, false)
-	sleep(2/15)
-	objAction(objIndex, 35, true)
-	sleep(2/15)
-	objAction(objIndex, 35, false)
-	sleep(2/15)
-	objAction(objIndex, 35, true)
-	sleep(2/15)
-	objAction(objIndex, 32, false)
-end}
-objScript{objIndex=16, cb=|objIndex|do
-	objSetDir(objIndex, 1)
-	sleep(2/15)
-	objAction(objIndex, 34, true)
-end}
-::_0afd30::
-dialog"BANON: I thought as much…"
-mapFlagSet(21, true)
-setMap{mapIndex=109, zUpper=true, dir=0, pos={0x09, 0x1d}}
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	objMove(objIndex, 0, 1)
-end}
-return
-::_0afd40::
-if not mapFlagGet(433) then goto _0afd63 end
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-	sleep(4/15)
-	objAction(objIndex, 35, false)
-	sleep(2/15)
-	objAction(objIndex, 35, true)
-	sleep(2/15)
-	objAction(objIndex, 35, false)
-	sleep(2/15)
-	objAction(objIndex, 35, true)
-	sleep(2/15)
-	objAction(objIndex, 32, false)
-end}
-objScript{objIndex=16, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-	sleep(3/15)
-	objSetDir(objIndex, 1)
-	sleep(6/15)
-	objAction(objIndex, 34, true)
-end}
-::_0afd63::
-if not mapFlagGet(432) then goto _0afd86 end
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-	sleep(4/15)
-	objAction(objIndex, 35, false)
-	sleep(2/15)
-	objAction(objIndex, 35, true)
-	sleep(2/15)
-	objAction(objIndex, 35, false)
-	sleep(2/15)
-	objAction(objIndex, 35, true)
-	sleep(2/15)
-	objAction(objIndex, 32, false)
-end}
-objScript{objIndex=16, cb=|objIndex|do
-	objSetDir(objIndex, 1)
-	sleep(3/15)
-	objSetDir(objIndex, 0)
-	sleep(6/15)
-	objAction(objIndex, 33, false)
-end}
-::_0afd86::
-dialog"BANON: You're sure about this?"
-mapFlagSet(22, true)
-setMap{mapIndex=109, zUpper=true, dir=0, pos={0x09, 0x1d}}
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	objMove(objIndex, 0, 1)
-end}
-mapFlagSet(1057, false)
-mapFlagSet(606, true)
-_0afdcb()
-return
+
+
 _0afd9e=||do
 	mapFlagSet(1047, false)
 	mapFlagSet(1048, false)
@@ -37097,364 +37456,8 @@ _0afdb9=||do
 	objSetSprite(14, 17)
 	objSetPal(14, 3)
 end
-_0afdcb=||do
-	playSong(5)
-	mapFlagSet(1175, false)
-	objScript{objIndex=0, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 0, 3)
-		sleep(16/15)
-		objAction(objIndex, 33, false)
-	end}
-	dialog"[TERRA]: Hope…\nHow can anyone put their hope in me?"
-	objScript{objIndex=0, block=true, cb=|objIndex|do
-		objMove(objIndex, 0, 1)
-		sleep(4/15)
-		objMoveDiag(objIndex, 0)
-		sleep(6/15)
-		objMoveDiag(objIndex, 0)
-	end}
-	_0b0072()
-	mapFlagSet(1048, true)
-	mapFlagSet(1049, true)
-	mapFlagSet(1050, true)
-	createObj(21)
-	createObj(22)
-	createObj(23)
-	sortObjects()
-	objSetVisible(21, true)
-	objSetVisible(22, true)
-	objSetVisible(23, true)
-	mapFlagSet(1046, false)
-	objSetVisible(19, false)
-	mapFlagSet(1045, false)
-	objSetVisible(18, false)
-	mapFlagSet(1047, true)
-	createObj(20)
-	setScreenLocked(true)
-	objScript{objIndex=0, block=true, cb=|objIndex|do
-		objMove(objIndex, 1, 1)
-		sleep(8/15)
-		objMove(objIndex, 1, 1)
-		sleep(10/15)
-		objMove(objIndex, 1, 1)
-		sleep(12/15)
-		objAction(objIndex, 34, true)
-		sleep(12/15)
-	end}
-	fadeOutSong{speed=255}
-	mapFlagSet(460, false)
-	setScreenLocked(true)
-	mapFlagSet(1052, true)
-	createObj(25)
-	objSetVisible(20, true)
-	sortObjects()
-	playSound(44)
-	objScript{objIndex=20, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 9, 29)
-		objSetDir(objIndex, 2)
-		objSetSpeed(objIndex, 3)
-		objDisableAnimation(objIndex)
-		objMove(objIndex, 0, 4)
-		objSetDir(objIndex, 3)
-		objMove(objIndex, 1, 1)
-	end}
-	dialog"BANON: What's going on?\nWhat happened?"
-	playSong(27)
-	objScript{objIndex=25, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 9, 29)
-	end}
-	objSetVisible(25, true)
-	objScript{objIndex=21, cb=|objIndex|do
-		objSetPos(objIndex, 19, 27)
-	end}
-	objScript{objIndex=22, cb=|objIndex|do
-		objSetPos(objIndex, 20, 27)
-	end}
-	objScript{objIndex=1, cb=|objIndex|do
-		objSetPos(objIndex, 21, 27)
-	end}
-	objScript{objIndex=23, cb=|objIndex|do
-		objSetPos(objIndex, 22, 27)
-	end}
-	objScript{objIndex=5, cb=|objIndex|do
-		objSetPos(objIndex, 23, 27)
-	end}
-	objScript{objIndex=24, cb=|objIndex|do
-		objSetPos(objIndex, 19, 28)
-	end}
-	objScript{objIndex=4, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 20, 28)
-		sleep(1/15)
-	end}
-	objScript{objIndex=48, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 0, 3)
-	end}
-	objScript{objIndex=25, cb=|objIndex|do
-		objMove(objIndex, 0, 1)
-		sleep(3/15)
-		objMove(objIndex, 0, 3)
-	end}
-	objScript{objIndex=20, block=true, cb=|objIndex|do
-		sleep(24/15)
-		objSetDir(objIndex, 3)
-		sleep(6/15)
-		objSetDir(objIndex, 0)
-		objEnableAnimation(objIndex)
-		sleep(4/15)
-	end}
-	objScript{objIndex=0, cb=|objIndex|do
-		sleep(7/15)
-		objSetDir(objIndex, 3)
-		sleep(2/15)
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=25, block=true, cb=|objIndex|do
-		sleep(2/15)
-		objMove(objIndex, 0, 1)
-		sleep(1/15)
-		objMoveDiag(objIndex, 0)
-		sleep(3/15)
-		objMove(objIndex, 0, 1)
-		sleep(1/15)
-		objMoveDiag(objIndex, 0)
-	end}
-	objScript{objIndex=25, block=true, cb=|objIndex|do
-		sleep(2/15)
-		objMove(objIndex, 0, 1)
-	end}
-	objScript{objIndex=0, cb=|objIndex|do
-		objDisableAnimation(objIndex)
-		objMove(objIndex, 2, 1)
-		objEnableAnimation(objIndex)
-	end}
-	objScript{objIndex=25, cb=|objIndex|do
-		objSetDir(objIndex, 1)
-		objAction(objIndex, 45, false)
-	end}
-	objScript{objIndex=20, cb=|objIndex|do
-		objMove(objIndex, 0, 5)
-		objSetDir(objIndex, 1)
-		objAction(objIndex, 34, true)
-	end}
-	objScript{objIndex=21, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 3, 4)
-		objMove(objIndex, 0, 5)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMove(objIndex, 3, 1)
-	end}
-	objScript{objIndex=22, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 3, 5)
-		objMove(objIndex, 0, 5)
-		objMove(objIndex, 3, 4)
-		objMoveDiag(objIndex, 3)
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=1, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 3, 6)
-		objMove(objIndex, 0, 5)
-		objMove(objIndex, 3, 4)
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=23, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 3, 7)
-		objMove(objIndex, 0, 6)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMove(objIndex, 3, 2)
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=5, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 3, 8)
-		objMove(objIndex, 0, 5)
-		objMove(objIndex, 3, 3)
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=24, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		sleep(4/15)
-		objMove(objIndex, 3, 3)
-		objMoveDiag(objIndex, 3)
-		objMove(objIndex, 0, 5)
-		objMoveDiag(objIndex, 3)
-		objMove(objIndex, 0, 1)
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=24, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		sleep(4/15)
-		objMove(objIndex, 3, 3)
-		objMoveDiag(objIndex, 3)
-		objMove(objIndex, 0, 5)
-		objMoveDiag(objIndex, 3)
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=4, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		sleep(32/15)
-		objMove(objIndex, 3, 4)
-		objMoveDiag(objIndex, 3)
-		objMove(objIndex, 0, 5)
-		objMove(objIndex, 3, 2)
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=0, block=true, cb=|objIndex|do
-		objMove(objIndex, 0, 1)
-	end}
-	dialog"BANON: Someone did a number on him…"
-	dialog"S…South Figaro…"
-	dialog("What? WHAT IS IT?", {async=true})
-	dialog"E…Empire…took Figaro…\nComing…this way…unnnh…"
-	objScript{objIndex=20, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-		sleep(2/15)
-		objAction(objIndex, 35, true)
-	end}
-	dialog"BANON: They've found us…\nWe haven't a moment to lose!"
-	objScript{objIndex=4, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-		sleep(1/15)
-		objAction(objIndex, 34, false)
-		sleep(1/15)
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=1, cb=|objIndex|do
-		sleep(10/15)
-		objAction(objIndex, 34, true)
-		sleep(1/15)
-		objSetDir(objIndex, 1)
-	end}
-	dialog"[EDGAR]: [LOCKE]![CLEAR][LOCKE]: I know…\n“Someone” has to sneak into South Figaro and slow the Empire down, right?[CLEAR][EDGAR]: This's right up your alley! Good luck!"
-	objScript{objIndex=1, cb=|objIndex|do
-		objMoveDiag(objIndex, 0)
-		objMove(objIndex, 1, 2)
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=0, cb=|objIndex|do
-		sleep(8/15)
-		objSetDir(objIndex, 0)
-	end}
-	dialog"[LOCKE]: [TERRA]…\nPlease wait for me…\nAnd…please…[CLEAR]…don't let a lecherous young king, who shall remain nameless, near you!\n[EDGAR]: [LOCKE]!!!"
-	objScript{objIndex=4, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 0, 1)
-		objSetDir(objIndex, 1)
-	end}
-	objScript{objIndex=1, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objSetDir(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMove(objIndex, 2, 4)
-	end}
-	objSetVisible(1, false)
-	for i=1,3 do
-		objScript{objIndex=4, block=true, cb=|objIndex|do
-			objAction(objIndex, 31, false)
-			sleep(1/15)
-			objSetDir(objIndex, 2)
-			sleep(1/15)
-			objAction(objIndex, 31, false)
-			sleep(1/15)
-			objSetDir(objIndex, 2)
-			sleep(1/15)
-		end}
-	end
-	sleep(32/60)
-	objScript{objIndex=5, cb=|objIndex|do
-		objAction(objIndex, 33, false)
-		sleep(1/15)
-		objSetDir(objIndex, 0)
-		sleep(1/15)
-		objAction(objIndex, 33, false)
-		sleep(1/15)
-		objSetDir(objIndex, 0)
-		sleep(1/15)
-		objAction(objIndex, 33, false)
-		sleep(1/15)
-		objSetDir(objIndex, 0)
-	end}
-	dialog"[SABIN]: Big brother…\nAren't you EVER going to grow up?"
-	sleep(16/60)
-	objScript{objIndex=20, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-		sleep(1/15)
-		objAction(objIndex, 35, true)
-		sleep(1/15)
-		objSetDir(objIndex, 1)
-	end}
-	objScript{objIndex=4, cb=|objIndex|do
-		sleep(8/15)
-		objSetDir(objIndex, 3)
-	end}
-	dialog"BANON: What're we going to do?[CLEAR][EDGAR]: We'll escape down the Lete River, and make our way to Narshe. I want to see that Esper for myself…[CLEAR]BANON: Right. There's a raft by the back entrance.\nIt's a gamble, but we're fresh out of options…"
-	objScript{objIndex=0, cb=|objIndex|do
-		sleep(2/15)
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=4, block=true, cb=|objIndex|do
-		objMove(objIndex, 2, 1)
-		objSetDir(objIndex, 1)
-		sleep(1/15)
-		objAction(objIndex, 34, true)
-		sleep(1/15)
-		objSetDir(objIndex, 1)
-	end}
-	dialog"[EDGAR]: You're in danger here. Come with us to Narshe.[CLEAR]You'll probably even gain some understanding of your own abilities…"
-	objScript{objIndex=0, block=true, cb=|objIndex|do
-		sleep(2/15)
-		objAction(objIndex, 34, false)
-		sleep(16/15)
-		objSetDir(objIndex, 3)
-		sleep(6/15)
-		objAction(objIndex, 34, false)
-		sleep(2/15)
-		objSetDir(objIndex, 3)
-	end}
-	sleep(24/60)
-	objScript{objIndex=20, block=true, cb=|objIndex|do
-		objAction(objIndex, 34, true)
-		objSetDir(objIndex, 1)
-		objAction(objIndex, 34, true)
-		objSetDir(objIndex, 1)
-	end}
-	dialog"BANON: We've no time to dilly-dally. Let's make for Narshe!"
-	objUnequipAll(1)
-	if mapFlagGet(23) then goto _0affe8 end
-	objScript{objIndex=22, block=true, cb=|objIndex|do
-		sleep(8/15)
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 1, 4)
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=0, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-	end}
-	dialog"I understand your unease.\nBut even as we speak, innocent lives are being lost…[CLEAR]Please. We need your abilities.\nThis relic will keep you safe.[CLEAR]\n[TAB 5]Received “Genji Glove”![END]"
-	giveItem(209)
-	objScript{objIndex=0, block=true, cb=|objIndex|do
-		sleep(2/15)
-		objAction(objIndex, 33, false)
-		sleep(2/15)
-		objSetDir(objIndex, 0)
-	end}
-	sleep(1)
-	_0afff0()
-	mapFlagSet(23, true)
-	mapFlagSet(24, true)
-	setUserControl(true)
-end
-::_0affe8::
-_0afff0()
-mapFlagSet(24, true)
-setUserControl(true)
-end -- return
+
+-- called by map108_npc0, map109_npc4, map109_npc5, map109_npc6, map109_npc7, map109_npc8, map109_npc9
 _0afff0=||do
 	setScreenLocked(false)
 	fadeOut()
@@ -37520,6 +37523,7 @@ map109_touch3=||do
 		end
 	)
 end
+-- called by map108_npc0, map109_npc4, map109_npc5, map109_npc6, map109_npc7, map109_npc8, map109_npc9
 _0b0072=||do
 	createObj(4)
 	createObj(5)
@@ -38113,20 +38117,22 @@ map109_npc4=map109_npc5:=map109_npc6:=map109_npc7:=map109_npc8:=map109_npc9:=||d
 	mapFlagSet(24, true)
 	setUserControl(true)
 end
-::_0b03f6::
-dialog"Is Banon well?"
-end -- return
 map110_npc5=||do
-	if mapFlagGet(26) then goto _0b03f6 end
-	dialog"Give our regards to Banon."
+	if mapFlagGet(26) then
+		--_0b03f6
+		dialog"Is Banon well?"
+	else
+		dialog"Give our regards to Banon."
+	end
 end
 map110_npc4=||do
-	if mapFlagGet(26) then goto _0b040e end
-	dialog"Urgh…uhnn…"
+	if mapFlagGet(26) then
+		--_0b040e
+		dialog"My wounds are healing."
+	else
+		dialog"Urgh…uhnn…"
+	end
 end
-::_0b040e::
-dialog"My wounds are healing."
-end -- return
 map110_touch0=||do
 	if mapFlagGet(26) then return end
 	if not mapFlagGet(24) then return end
@@ -38173,6 +38179,7 @@ map112_start=||do
 	playSong(0)
 	spcInterrupt(0x641e10)
 end
+
 map113_start=||do
 	if mapFlagGet(25) then
 		createObj(17)
@@ -38182,107 +38189,82 @@ map113_start=||do
 	spcInterrupt(0xff0081)
 	changeMapPalette(15, 11)
 end
+
 map114_start=||do
 	playSong(0)
 	spcInterrupt(0x961e10)
 	changeMapPalette(15, 11)
 end
-_0b0486=||do
-	if math.random() < .5 then goto _0b048e end
-	_0b0498()
-::_0b048e::
-	return
-end
-_0b048f=||do
-	if math.random() < .5 then goto _0b0497 end
-	_0b04a1()
-::_0b0497::
-	return
-end
+
 _0b0498=||do
 	eventBattle{eventBattleOptionsIndex=7, background=13}
 	PostBattle()
 	fadeIn()
 end
+_0b0486=||do
+	if math.random() < .5 then return _0b0498() end
+end
+
 _0b04a1=||do
 	eventBattle{eventBattleOptionsIndex=8, background=13}
 	PostBattle()
 	fadeIn()
 end
+_0b048f=||do
+	if math.random() < .5 then return _0b04a1() end
+end
+
 _0b04aa=||do
 	objSetVehicle(49, 0, false)
 	objSetVehicle(50, 0, false)
 	objSetVehicle(51, 0, false)
 	objSetVehicle(52, 0, false)
 end
-::_0b04b7::
-objScript{objIndex=49, cb=|objIndex|do
-	objAction(objIndex, 49, false)
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 0, 1)
-	objMoveDiag(objIndex, 4)
-	objMoveDiag(objIndex, 0)
-	objMoveDiag(objIndex, 0)
-	objMoveDiag(objIndex, 4)
-	objMoveDiag(objIndex, 4)
-	objSetSpeed(objIndex, 1)
-	objMoveDiag(objIndex, 0)
-	objMove(objIndex, 1, 1)
-end}
-objWaitFor(49)
-_0b04aa()
-createObj(16)
-sortObjects()
-objSetVisible(16, true)
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	changeLayerPriority(2)
-end}
-shakeScreen(129)
-playSound(206)
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objJumpHigh(objIndex)
-	objMove(objIndex, 0, 2)
-	objMove(objIndex, 0, 2)
-	objSetDir(objIndex, 2)
-	changeLayerPriority(0)
-end}
-mapFlagSet(1276, true)
-end -- return
-::_0b04e6::
-objScript{objIndex=49, cb=|objIndex|do
-	objAction(objIndex, 49, false)
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 0, 3)
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 0, 2)
-end}
-objWaitFor(49)
-_0b04aa()
-createObj(17)
-sortObjects()
-objSetVisible(17, true)
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	changeLayerPriority(2)
-end}
-shakeScreen(129)
-playSound(206)
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objJumpHigh(objIndex)
-	objMove(objIndex, 0, 2)
-	objMove(objIndex, 0, 3)
-	objSetDir(objIndex, 2)
-	changeLayerPriority(0)
-end}
-mapFlagSet(1277, true)
-return
+
+-- called by _0b05f0 (called by map113_touch0, map113_npc0, map113_npc1)
+_0b04b7=||do
+	objScript{objIndex=49, cb=|objIndex|do
+		objAction(objIndex, 49, false)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 1)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+		objSetSpeed(objIndex, 1)
+		objMoveDiag(objIndex, 0)
+		objMove(objIndex, 1, 1)
+	end}
+	objWaitFor(49)
+	_0b04aa()
+	createObj(16)
+	sortObjects()
+	objSetVisible(16, true)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		changeLayerPriority(2)
+	end}
+	shakeScreen(129)
+	playSound(206)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objJumpHigh(objIndex)
+		objMove(objIndex, 0, 2)
+		objMove(objIndex, 0, 2)
+		objSetDir(objIndex, 2)
+		changeLayerPriority(0)
+	end}
+	mapFlagSet(1276, true)
+end
+
+-- called from map113 & map114
 _0b050f=||do
 	objSetVehicle(49, 3, true)
 	objSetVehicle(50, 3, true)
 	objSetVehicle(51, 3, true)
 	objSetVehicle(52, 3, true)
 end
+
 map114_touch2=||do
 	if not mapFlagGet(434) then return end
 	PartySetNotSolid()
@@ -38313,8 +38295,10 @@ map114_touch2=||do
 	end}
 	objWaitFor(49)
 	setMap{mapIndex=113, dir=1, pos={0x44, 0x38}, useStartEvent=true}
-	if not mapFlagGet(374) then goto _0b07cc end
+	if mapFlagGet(374) then return end
+	return _0b07cc()
 end
+
 map114_touch3=||do
 	if not mapFlagGet(434) then return end
 	PartySetNotSolid()
@@ -38348,8 +38332,326 @@ map114_touch3=||do
 	end}
 	objWaitFor(49)
 	setMap{mapIndex=113, dir=0, pos={0x49, 0x18}, useStartEvent=true}
-	if not mapFlagGet(374) then goto _0b0869 end
+	if not mapFlagGet(374) then return _0b0869() end
 end
+
+-- called by map113 only: map113_touch0, map113_npc0, map113_npc1
+local _0b05f0=||do
+	mapFlagSet(1276, false)
+	mapFlagSet(1277, false)
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setUserControl(false)
+	objSetSolid(49, false)
+	if not mapFlagGet(599) then
+		fadeOut(8)
+	end
+	--_0b0603
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objJump(objIndex)
+		objMove(objIndex, 2, 1)
+		objDisableAnimation(objIndex)
+		objMove(objIndex, 2, 3)
+		objEnableAnimation(objIndex)
+	end}
+	_0b050f()
+	deleteObj(17)
+	sortObjects()
+	objSetVisible(17, false)
+	objSetVisible(49, true)
+	if not mapFlagGet(25) then
+		setMap{mapIndex=5, dir=2, pos={0x14, 0x15}, noFadeIn=true, async=true}
+		objSetVisible(49, false)
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 32, 32)
+		end}
+		fadeIn()
+		waitForFade()
+		dialog"Head toward Narshe, but protect Banon at all costs.[CLEAR]If Banon is put out of commission, your journey's over."
+		setMap{mapIndex=113, dir=1, pos={0x1f, 0x38}, noFadeIn=true, useStartEvent=true}
+		deleteObj(17)
+		sortObjects()
+		objSetVisible(17, false)
+		objSetVisible(49, true)
+	end
+	--_0b063d
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setUserControl(false)
+	objSetSolid(49, true)
+	if not mapFlagGet(599) then
+		fadeIn()
+		waitForFade()
+	end
+	--_0b064c
+	if mapFlagGet(599) then
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 2, 1)
+		end}
+	end
+	--_0b0657
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 0)
+		objMove(objIndex, 1, 2)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 3)
+		objMoveDiag(objIndex, 6)
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 2)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 4)
+		objMove(objIndex, 0, 1)
+	end}
+	objWaitFor(49)
+	_0b0498()
+	mapFlagSet(25, true)
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 7)
+	end}
+	objWaitFor(49)
+	dialog"Which way?\n    [PROMPT] (Straight)\n\n [PROMPT] (Left)[TAB 6][PROMPT] (Right)[END]"
+	callForDialogResult(
+		||do
+			objScript{objIndex=49, cb=|objIndex|do
+				objSetSpeed(objIndex, 3)
+				objMove(objIndex, 0, 6)
+				objMoveDiag(objIndex, 11)
+				objMove(objIndex, 0, 1)
+				objMoveDiag(objIndex, 11)
+			end}
+			objWaitFor(49)
+			_0b0486()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMove(objIndex, 0, 8)
+				objMoveDiag(objIndex, 11)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 2)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMove(objIndex, 3, 1)
+				objMoveDiag(objIndex, 2)
+				objMove(objIndex, 3, 1)
+			end}
+			objWaitFor(49)
+			_0b04a1()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMove(objIndex, 3, 1)
+				objMoveDiag(objIndex, 2)
+				objMoveDiag(objIndex, 9)
+				objMoveDiag(objIndex, 9)
+				objMove(objIndex, 3, 3)
+				objMoveDiag(objIndex, 10)
+				objMove(objIndex, 0, 6)
+			end}
+			objWaitFor(49)
+			_0b0486()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMove(objIndex, 0, 4)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 4)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 5)
+				objMove(objIndex, 1, 2)
+				objMoveDiag(objIndex, 1)
+				objMove(objIndex, 1, 1)
+				objMoveDiag(objIndex, 5)
+				objMoveDiag(objIndex, 5)
+				objMove(objIndex, 1, 3)
+				objMoveDiag(objIndex, 1)
+				objMoveDiag(objIndex, 1)
+				objMove(objIndex, 1, 1)
+				objMoveDiag(objIndex, 1)
+				objMove(objIndex, 1, 3)
+				objMoveDiag(objIndex, 5)
+			end}
+			objWaitFor(49)
+			_0b0486()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMove(objIndex, 1, 7)
+				objMoveDiag(objIndex, 1)
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 1, 1)
+				objMoveDiag(objIndex, 0)
+				objMove(objIndex, 0, 1)
+				objSetSpeed(objIndex, 3)
+				objMove(objIndex, 0, 5)
+			end}
+			objWaitFor(49)
+			_0b0498()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMove(objIndex, 0, 8)
+			end}
+			objWaitFor(49)
+			setMap{mapIndex=114, dir=0, pos={0x0d, 0x24}, useStartEvent=true}
+			if not mapFlagGet(374) then return _0b04b7() end
+			return _0b06f7(objIndex)
+		end,
+		||do
+			objScript{objIndex=49, cb=|objIndex|do
+				objSetSpeed(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 10)
+				objMove(objIndex, 3, 1)
+				objMoveDiag(objIndex, 2)
+			end}
+			objWaitFor(49)
+			_0b04a1()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMove(objIndex, 3, 1)
+				objMoveDiag(objIndex, 10)
+				objMove(objIndex, 3, 1)
+				objMoveDiag(objIndex, 2)
+				objMove(objIndex, 3, 1)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 11)
+				objMove(objIndex, 0, 4)
+				objMove(objIndex, 0, 8)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 10)
+				objMove(objIndex, 3, 2)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 11)
+			end}
+			objWaitFor(49)
+			_0b0486()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMove(objIndex, 0, 8)
+				objMoveDiag(objIndex, 4)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 5)
+				objMoveDiag(objIndex, 5)
+				objMoveDiag(objIndex, 1)
+				objMove(objIndex, 1, 3)
+				objMoveDiag(objIndex, 5)
+				objMove(objIndex, 1, 3)
+				objMoveDiag(objIndex, 1)
+				objMoveDiag(objIndex, 1)
+				objMove(objIndex, 1, 1)
+				objMoveDiag(objIndex, 1)
+			end}
+			objWaitFor(49)
+			_0b0486()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMove(objIndex, 1, 3)
+				objMoveDiag(objIndex, 5)
+				objMove(objIndex, 1, 7)
+				objMoveDiag(objIndex, 1)
+				objMove(objIndex, 1, 1)
+				objMoveDiag(objIndex, 0)
+				objMove(objIndex, 0, 2)
+			end}
+			objWaitFor(49)
+			_0b048f()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMove(objIndex, 0, 8)
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 0, 4)
+			end}
+			objWaitFor(49)
+			setMap{mapIndex=114, dir=0, pos={0x0d, 0x24}, useStartEvent=true}
+			if not mapFlagGet(374) then return _0b04b7() end
+			return _0b075c(objIndex)
+		end,
+		||do
+			objScript{objIndex=49, cb=|objIndex|do
+				objSetSpeed(objIndex, 3)
+				objMove(objIndex, 0, 4)
+				objMoveDiag(objIndex, 4)
+				objMove(objIndex, 1, 2)
+				objMoveDiag(objIndex, 1)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 4)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 4)
+			end}
+			objWaitFor(49)
+			_0b048f()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMoveDiag(objIndex, 4)
+				objMove(objIndex, 0, 3)
+				objMoveDiag(objIndex, 11)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMove(objIndex, 3, 7)
+				objMoveDiag(objIndex, 10)
+				objMove(objIndex, 3, 2)
+				objMoveDiag(objIndex, 2)
+			end}
+			objWaitFor(49)
+			_0b0498()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMove(objIndex, 3, 1)
+				objMoveDiag(objIndex, 2)
+				objMove(objIndex, 3, 2)
+				objMoveDiag(objIndex, 2)
+				objMoveDiag(objIndex, 9)
+				objMove(objIndex, 3, 4)
+				objMoveDiag(objIndex, 10)
+			end}
+			objWaitFor(49)
+			objScript{objIndex=49, cb=|objIndex|do
+				objMoveDiag(objIndex, 11)
+				objMove(objIndex, 0, 8)
+				objMoveDiag(objIndex, 4)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 5)
+				objMove(objIndex, 1, 2)
+				objMoveDiag(objIndex, 1)
+				objMove(objIndex, 1, 2)
+			end}
+			objWaitFor(49)
+			_0b0486()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMoveDiag(objIndex, 5)
+				objMoveDiag(objIndex, 0)
+				objMove(objIndex, 1, 2)
+				objMoveDiag(objIndex, 1)
+				objMoveDiag(objIndex, 1)
+				objMove(objIndex, 1, 2)
+				objMoveDiag(objIndex, 1)
+				objMove(objIndex, 1, 8)
+				objMove(objIndex, 1, 4)
+				objMoveDiag(objIndex, 1)
+				objMove(objIndex, 1, 1)
+				objMoveDiag(objIndex, 0)
+				objMove(objIndex, 0, 8)
+			end}
+			objWaitFor(49)
+			_0b0486()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMove(objIndex, 0, 7)
+			end}
+			objWaitFor(49)
+			setMap{mapIndex=114, dir=0, pos={0x0d, 0x24}, useStartEvent=true}
+			if not mapFlagGet(374) then return _0b04b7() end
+			return _0b07cc()
+		end
+	)
+end
+
 map113_touch0=map113_npc0:=map113_npc1:=||do
 	if mapFlagGet(437) then return end
 	if not mapFlagGet(24) then return end
@@ -38374,571 +38676,302 @@ map113_touch0=map113_npc0:=map113_npc1:=||do
 	mapFlagSet(437, true)
 	dialog"Hop aboard the raft?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(
-		||do
-			mapFlagSet(1276, false)
-			mapFlagSet(1277, false)
-			PartyHideAllExceptLeaderAndGiveUserControl()
-			setUserControl(false)
-			objSetSolid(49, false)
-			if mapFlagGet(599) then goto _0b0603 end
-			fadeOut(8)
-::_0b0603::
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objSetSpeed(objIndex, 3)
-				objJump(objIndex)
-				objMove(objIndex, 2, 1)
-				objDisableAnimation(objIndex)
-				objMove(objIndex, 2, 3)
-				objEnableAnimation(objIndex)
-			end}
-			_0b050f()
-			deleteObj(17)
-			sortObjects()
-			objSetVisible(17, false)
-			objSetVisible(49, true)
-			if mapFlagGet(25) then goto _0b063d end
-			setMap{mapIndex=5, dir=2, pos={0x14, 0x15}, noFadeIn=true, async=true}
-			objSetVisible(49, false)
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objSetPos(objIndex, 32, 32)
-			end}
-			fadeIn()
-			waitForFade()
-			dialog"Head toward Narshe, but protect Banon at all costs.[CLEAR]If Banon is put out of commission, your journey's over."
-			setMap{mapIndex=113, dir=1, pos={0x1f, 0x38}, noFadeIn=true, useStartEvent=true}
-			deleteObj(17)
-			sortObjects()
-			objSetVisible(17, false)
-			objSetVisible(49, true)
-::_0b063d::
-			PartyHideAllExceptLeaderAndGiveUserControl()
-			setUserControl(false)
-			objSetSolid(49, true)
-			if mapFlagGet(599) then goto _0b064c end
-			fadeIn()
-			waitForFade()
-::_0b064c::
-			if not mapFlagGet(599) then goto _0b0657 end
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objSetSpeed(objIndex, 3)
-				objMove(objIndex, 2, 1)
-			end}
-::_0b0657::
-			objScript{objIndex=49, cb=|objIndex|do
-				objSetSpeed(objIndex, 3)
-				objMoveDiag(objIndex, 0)
-				objMove(objIndex, 1, 2)
-				objMoveDiag(objIndex, 1)
-				objMove(objIndex, 1, 3)
-				objMoveDiag(objIndex, 6)
-				objMove(objIndex, 1, 1)
-				objMoveDiag(objIndex, 1)
-				objMove(objIndex, 1, 2)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMove(objIndex, 1, 1)
-				objMove(objIndex, 1, 1)
-				objMoveDiag(objIndex, 4)
-				objMove(objIndex, 0, 1)
-			end}
-			objWaitFor(49)
-			_0b0498()
-			mapFlagSet(25, true)
-			objScript{objIndex=49, cb=|objIndex|do
-				objSetSpeed(objIndex, 3)
-				objMove(objIndex, 0, 7)
-			end}
-			objWaitFor(49)
-			dialog"Which way?\n    [PROMPT] (Straight)\n\n [PROMPT] (Left)[TAB 6][PROMPT] (Right)[END]"
-			callForDialogResult(
-				||do
-					objScript{objIndex=49, cb=|objIndex|do
-						objSetSpeed(objIndex, 3)
-						objMove(objIndex, 0, 6)
-						objMoveDiag(objIndex, 11)
-						objMove(objIndex, 0, 1)
-						objMoveDiag(objIndex, 11)
-					end}
-					objWaitFor(49)
-					_0b0486()
-					objScript{objIndex=49, cb=|objIndex|do
-						objMove(objIndex, 0, 8)
-						objMoveDiag(objIndex, 11)
-						objMoveDiag(objIndex, 10)
-						objMoveDiag(objIndex, 2)
-						objMoveDiag(objIndex, 10)
-						objMoveDiag(objIndex, 10)
-						objMoveDiag(objIndex, 3)
-						objMoveDiag(objIndex, 3)
-						objMove(objIndex, 3, 1)
-						objMoveDiag(objIndex, 2)
-						objMove(objIndex, 3, 1)
-					end}
-					objWaitFor(49)
-					_0b04a1()
-					objScript{objIndex=49, cb=|objIndex|do
-						objMove(objIndex, 3, 1)
-						objMoveDiag(objIndex, 2)
-						objMoveDiag(objIndex, 9)
-						objMoveDiag(objIndex, 9)
-						objMove(objIndex, 3, 3)
-						objMoveDiag(objIndex, 10)
-						objMove(objIndex, 0, 6)
-					end}
-					objWaitFor(49)
-					_0b0486()
-					objScript{objIndex=49, cb=|objIndex|do
-						objMove(objIndex, 0, 4)
-						objMoveDiag(objIndex, 0)
-						objMoveDiag(objIndex, 4)
-						objMoveDiag(objIndex, 0)
-						objMoveDiag(objIndex, 0)
-						objMoveDiag(objIndex, 0)
-						objMoveDiag(objIndex, 5)
-						objMove(objIndex, 1, 2)
-						objMoveDiag(objIndex, 1)
-						objMove(objIndex, 1, 1)
-						objMoveDiag(objIndex, 5)
-						objMoveDiag(objIndex, 5)
-						objMove(objIndex, 1, 3)
-						objMoveDiag(objIndex, 1)
-						objMoveDiag(objIndex, 1)
-						objMove(objIndex, 1, 1)
-						objMoveDiag(objIndex, 1)
-						objMove(objIndex, 1, 3)
-						objMoveDiag(objIndex, 5)
-					end}
-					objWaitFor(49)
-					_0b0486()
-					objScript{objIndex=49, cb=|objIndex|do
-						objMove(objIndex, 1, 7)
-						objMoveDiag(objIndex, 1)
-						objSetSpeed(objIndex, 2)
-						objMove(objIndex, 1, 1)
-						objMoveDiag(objIndex, 0)
-						objMove(objIndex, 0, 1)
-						objSetSpeed(objIndex, 3)
-						objMove(objIndex, 0, 5)
-					end}
-					objWaitFor(49)
-					_0b0498()
-					objScript{objIndex=49, cb=|objIndex|do
-						objMove(objIndex, 0, 8)
-					end}
-					objWaitFor(49)
-					setMap{mapIndex=114, dir=0, pos={0x0d, 0x24}, useStartEvent=true}
-					if not mapFlagGet(374) then goto _0b04b7 end
-					return _0b06f7(objIndex)
-				end,
-				||do
-					objScript{objIndex=49, cb=|objIndex|do
-						objSetSpeed(objIndex, 3)
-						objMoveDiag(objIndex, 3)
-						objMoveDiag(objIndex, 10)
-						objMoveDiag(objIndex, 10)
-						objMoveDiag(objIndex, 10)
-						objMoveDiag(objIndex, 10)
-						objMove(objIndex, 3, 1)
-						objMoveDiag(objIndex, 2)
-					end}
-					objWaitFor(49)
-					_0b04a1()
-					objScript{objIndex=49, cb=|objIndex|do
-						objMove(objIndex, 3, 1)
-						objMoveDiag(objIndex, 10)
-						objMove(objIndex, 3, 1)
-						objMoveDiag(objIndex, 2)
-						objMove(objIndex, 3, 1)
-						objMoveDiag(objIndex, 3)
-						objMoveDiag(objIndex, 11)
-						objMove(objIndex, 0, 4)
-						objMove(objIndex, 0, 8)
-						objMoveDiag(objIndex, 3)
-						objMoveDiag(objIndex, 10)
-						objMove(objIndex, 3, 2)
-						objMoveDiag(objIndex, 3)
-						objMoveDiag(objIndex, 11)
-					end}
-					objWaitFor(49)
-					_0b0486()
-					objScript{objIndex=49, cb=|objIndex|do
-						objMove(objIndex, 0, 8)
-						objMoveDiag(objIndex, 4)
-						objMoveDiag(objIndex, 0)
-						objMoveDiag(objIndex, 0)
-						objMoveDiag(objIndex, 0)
-						objMoveDiag(objIndex, 0)
-						objMoveDiag(objIndex, 5)
-						objMoveDiag(objIndex, 5)
-						objMoveDiag(objIndex, 1)
-						objMove(objIndex, 1, 3)
-						objMoveDiag(objIndex, 5)
-						objMove(objIndex, 1, 3)
-						objMoveDiag(objIndex, 1)
-						objMoveDiag(objIndex, 1)
-						objMove(objIndex, 1, 1)
-						objMoveDiag(objIndex, 1)
-					end}
-					objWaitFor(49)
-					_0b0486()
-					objScript{objIndex=49, cb=|objIndex|do
-						objMove(objIndex, 1, 3)
-						objMoveDiag(objIndex, 5)
-						objMove(objIndex, 1, 7)
-						objMoveDiag(objIndex, 1)
-						objMove(objIndex, 1, 1)
-						objMoveDiag(objIndex, 0)
-						objMove(objIndex, 0, 2)
-					end}
-					objWaitFor(49)
-					_0b048f()
-					objScript{objIndex=49, cb=|objIndex|do
-						objMove(objIndex, 0, 8)
-						objSetSpeed(objIndex, 2)
-						objMove(objIndex, 0, 4)
-					end}
-					objWaitFor(49)
-					setMap{mapIndex=114, dir=0, pos={0x0d, 0x24}, useStartEvent=true}
-					if not mapFlagGet(374) then goto _0b04b7 end
-					return _0b075c(objIndex)
-				end,
-				||do
-					objScript{objIndex=49, cb=|objIndex|do
-						objSetSpeed(objIndex, 3)
-						objMove(objIndex, 0, 4)
-						objMoveDiag(objIndex, 4)
-						objMove(objIndex, 1, 2)
-						objMoveDiag(objIndex, 1)
-						objMoveDiag(objIndex, 0)
-						objMoveDiag(objIndex, 4)
-						objMoveDiag(objIndex, 0)
-						objMoveDiag(objIndex, 4)
-					end}
-					objWaitFor(49)
-					_0b048f()
-					objScript{objIndex=49, cb=|objIndex|do
-						objMoveDiag(objIndex, 4)
-						objMove(objIndex, 0, 3)
-						objMoveDiag(objIndex, 11)
-						objMoveDiag(objIndex, 3)
-						objMoveDiag(objIndex, 3)
-						objMove(objIndex, 3, 7)
-						objMoveDiag(objIndex, 10)
-						objMove(objIndex, 3, 2)
-						objMoveDiag(objIndex, 2)
-					end}
-					objWaitFor(49)
-					_0b0498()
-					objScript{objIndex=49, cb=|objIndex|do
-						objMoveDiag(objIndex, 10)
-						objMoveDiag(objIndex, 10)
-						objMoveDiag(objIndex, 3)
-						objMoveDiag(objIndex, 3)
-						objMove(objIndex, 3, 1)
-						objMoveDiag(objIndex, 2)
-						objMove(objIndex, 3, 2)
-						objMoveDiag(objIndex, 2)
-						objMoveDiag(objIndex, 9)
-						objMove(objIndex, 3, 4)
-						objMoveDiag(objIndex, 10)
-					end}
-					objWaitFor(49)
-					objScript{objIndex=49, cb=|objIndex|do
-						objMoveDiag(objIndex, 11)
-						objMove(objIndex, 0, 8)
-						objMoveDiag(objIndex, 4)
-						objMoveDiag(objIndex, 0)
-						objMoveDiag(objIndex, 0)
-						objMoveDiag(objIndex, 0)
-						objMoveDiag(objIndex, 0)
-						objMoveDiag(objIndex, 5)
-						objMove(objIndex, 1, 2)
-						objMoveDiag(objIndex, 1)
-						objMove(objIndex, 1, 2)
-					end}
-					objWaitFor(49)
-					_0b0486()
-					objScript{objIndex=49, cb=|objIndex|do
-						objMoveDiag(objIndex, 5)
-						objMoveDiag(objIndex, 0)
-						objMove(objIndex, 1, 2)
-						objMoveDiag(objIndex, 1)
-						objMoveDiag(objIndex, 1)
-						objMove(objIndex, 1, 2)
-						objMoveDiag(objIndex, 1)
-						objMove(objIndex, 1, 8)
-						objMove(objIndex, 1, 4)
-						objMoveDiag(objIndex, 1)
-						objMove(objIndex, 1, 1)
-						objMoveDiag(objIndex, 0)
-						objMove(objIndex, 0, 8)
-					end}
-					objWaitFor(49)
-					_0b0486()
-					objScript{objIndex=49, cb=|objIndex|do
-						objMove(objIndex, 0, 7)
-					end}
-					objWaitFor(49)
-					setMap{mapIndex=114, dir=0, pos={0x0d, 0x24}, useStartEvent=true}
-					if not mapFlagGet(374) then goto _0b04b7 end
-::_0b07cc::
-					objScript{objIndex=49, cb=|objIndex|do
-						objSetSpeed(objIndex, 3)
-						objMoveDiag(objIndex, 1)
-						objMoveDiag(objIndex, 6)
-						objMove(objIndex, 1, 4)
-						objMoveDiag(objIndex, 7)
-						objMove(objIndex, 1, 1)
-						objMoveDiag(objIndex, 1)
-						objMove(objIndex, 1, 1)
-						objMoveDiag(objIndex, 0)
-						objMoveDiag(objIndex, 0)
-						objMoveDiag(objIndex, 4)
-						objMove(objIndex, 0, 8)
-					end}
-					objWaitFor(49)
-					_0b0486()
-					objScript{objIndex=49, cb=|objIndex|do
-						objMove(objIndex, 0, 3)
-						objMoveDiag(objIndex, 11)
-						objMoveDiag(objIndex, 3)
-						objMoveDiag(objIndex, 10)
-						objMove(objIndex, 3, 1)
-					end}
-					objWaitFor(49)
-					if not mapFlagGet(374) then goto _0b07f2 end
-				end
-			)
-		end,
-		||do end
+		_0b05f0,
+		assert(Return)
 	)
-	return _0b05f0(objIndex)
+	-- weird to have this right after the callForDialogResult() ...
+	return _0b05f0()
 end
-::_0b07f2::
-dialog"Hey, which way?\n[TAB 9][PROMPT]  (Up)\n\n [PROMPT] (Left)[END]"
-callForDialogResult(
-	||do
-		objScript{objIndex=49, cb=|objIndex|do
+
+-- called by map114_touch2, _0b05f0 (called by map113_touch0, map113_npc0, map113_npc1)
+_0b07cc=||do
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 6)
+		objMove(objIndex, 1, 4)
+		objMoveDiag(objIndex, 7)
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 4)
+		objMove(objIndex, 0, 8)
+	end}
+	objWaitFor(49)
+	_0b0486()
+	objScript{objIndex=49, cb=|objIndex|do
+		objMove(objIndex, 0, 3)
+		objMoveDiag(objIndex, 11)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 10)
+		objMove(objIndex, 3, 1)
+	end}
+	objWaitFor(49)
+	if not mapFlagGet(374) then return _0b07f2() end
+end
+
+-- called by itself, _0b07cc (map114_touch2, _0b05f0 (called by map113_touch0, map113_npc0, map113_npc1))
+_0b07f2=||do
+	dialog"Hey, which way?\n[TAB 9][PROMPT]  (Up)\n\n [PROMPT] (Left)[END]"
+	callForDialogResult(
+		||do
+			objScript{objIndex=49, cb=|objIndex|do
+				objSetSpeed(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMove(objIndex, 0, 4)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 0)
+				objMove(objIndex, 1, 8)
+				objMove(objIndex, 1, 2)
+			end}
+			objWaitFor(49)
+			_0b048f()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMoveDiag(objIndex, 1)
+				objMoveDiag(objIndex, 7)
+				objMoveDiag(objIndex, 7)
+				objMoveDiag(objIndex, 1)
+				objMoveDiag(objIndex, 1)
+				objMoveDiag(objIndex, 1)
+				objMove(objIndex, 2, 8)
+				objMove(objIndex, 2, 3)
+				objMoveDiag(objIndex, 2)
+				objMoveDiag(objIndex, 2)
+				objMoveDiag(objIndex, 2)
+				objMove(objIndex, 3, 2)
+			end}
+			objWaitFor(49)
+			_0b0486()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMove(objIndex, 3, 2)
+				objMoveDiag(objIndex, 2)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 3)
+				objMove(objIndex, 0, 8)
+				objMoveDiag(objIndex, 11)
+			end}
+			objWaitFor(49)
+			_0b0486()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMoveDiag(objIndex, 11)
+				objMoveDiag(objIndex, 10)
+				objMove(objIndex, 3, 1)
+			end}
+			objWaitFor(49)
+			if not mapFlagGet(374) then return _0b07f2() end
+		end,
+		||do
+			objScript{objIndex=49, cb=|objIndex|do
+				objMoveDiag(objIndex, 9)
+				objMoveDiag(objIndex, 9)
+				objMove(objIndex, 3, 2)
+				objMoveDiag(objIndex, 2)
+				objMove(objIndex, 3, 4)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMove(objIndex, 0, 3)
+				objMoveDiag(objIndex, 4)
+			end}
+			objWaitFor(49)
+			_0b048f()
+			objScript{objIndex=49, cb=|objIndex|do
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 0)
+				objMoveDiag(objIndex, 0)
+			end}
+			objWaitFor(49)
+			setMap{mapIndex=114, dir=0, pos={0x06, 0x17}, useStartEvent=true}
+			if mapFlagGet(374) then return end
+			--b04e6
+			objScript{objIndex=49, cb=|objIndex|do
+				objAction(objIndex, 49, false)
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 0, 3)
+				objSetSpeed(objIndex, 1)
+				objMove(objIndex, 0, 2)
+			end}
+			objWaitFor(49)
+			_0b04aa()
+			createObj(17)
+			sortObjects()
+			objSetVisible(17, true)
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				changeLayerPriority(2)
+			end}
+			shakeScreen(129)
+			playSound(206)
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objJumpHigh(objIndex)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 0, 3)
+				objSetDir(objIndex, 2)
+				changeLayerPriority(0)
+			end}
+			mapFlagSet(1277, true)
+		end
+	)
+	return _0b0869()
+end
+
+-- called by map114_touch3, _0b07f2 (called _0b07cc (map114_touch2, _0b05f0 (called by map113_touch0, map113_npc0, map113_npc1)))
+_0b0869=||do
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 8)
+		objMove(objIndex, 0, 5)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+	end}
+	objWaitFor(49)
+	_0b048f()
+	objScript{objIndex=49, cb=|objIndex|do
+		objMoveDiag(objIndex, 5)
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 5)
+		objMoveDiag(objIndex, 5)
+		objMove(objIndex, 1, 8)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+	end}
+	objWaitFor(49)
+	setScreenLocked(true)
+	objScript{objIndex=48, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 3)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 7)
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 2)
+	end}
+	playSound(206)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 6)
+	end}
+	setScreenLocked(false)
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 1)
+		objMoveDiag(objIndex, 7)
+		objMove(objIndex, 1, 2)
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 5)
+	end}
+	objWaitFor(49)
+	_0b0486()
+	objScript{objIndex=49, cb=|objIndex|do
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 6)
+		objMove(objIndex, 1, 2)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 2)
+		objMoveDiag(objIndex, 5)
+		objMoveDiag(objIndex, 4)
+		objMove(objIndex, 0, 1)
+	end}
+	objWaitFor(49)
+	if mapFlagGet(374) then return end
+
+	--_0b08db
+	while mapFlagGet(599) do
+		--_0b08c2
+		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMove(objIndex, 0, 4)
-			objMoveDiag(objIndex, 0)
-			objMoveDiag(objIndex, 0)
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 2)
-		end}
-		objWaitFor(49)
-		_0b048f()
-		objScript{objIndex=49, cb=|objIndex|do
-			objMoveDiag(objIndex, 1)
-			objMoveDiag(objIndex, 7)
-			objMoveDiag(objIndex, 7)
-			objMoveDiag(objIndex, 1)
-			objMoveDiag(objIndex, 1)
-			objMoveDiag(objIndex, 1)
-			objMove(objIndex, 2, 8)
-			objMove(objIndex, 2, 3)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMove(objIndex, 3, 2)
-		end}
-		objWaitFor(49)
-		_0b0486()
-		objScript{objIndex=49, cb=|objIndex|do
-			objMove(objIndex, 3, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 10)
-			objMoveDiag(objIndex, 3)
-			objMove(objIndex, 0, 8)
-			objMoveDiag(objIndex, 11)
-		end}
-		objWaitFor(49)
-		_0b0486()
-		objScript{objIndex=49, cb=|objIndex|do
-			objMoveDiag(objIndex, 11)
-			objMoveDiag(objIndex, 10)
-			objMove(objIndex, 3, 1)
-		end}
-		objWaitFor(49)
-		if not mapFlagGet(374) then goto _0b07f2 end
-	end,
-	||do
-		objScript{objIndex=49, cb=|objIndex|do
-			objMoveDiag(objIndex, 9)
-			objMoveDiag(objIndex, 9)
-			objMove(objIndex, 3, 2)
-			objMoveDiag(objIndex, 2)
-			objMove(objIndex, 3, 4)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMove(objIndex, 0, 3)
+			objMove(objIndex, 0, 6)
+			objMoveDiag(objIndex, 4)
+			objMoveDiag(objIndex, 4)
+			objMoveDiag(objIndex, 4)
 			objMoveDiag(objIndex, 4)
 		end}
-		objWaitFor(49)
-		_0b048f()
-		objScript{objIndex=49, cb=|objIndex|do
-			objMoveDiag(objIndex, 0)
-			objMoveDiag(objIndex, 0)
-			objMoveDiag(objIndex, 0)
-			objMoveDiag(objIndex, 0)
-			objMoveDiag(objIndex, 0)
-		end}
-		objWaitFor(49)
-		setMap{mapIndex=114, dir=0, pos={0x06, 0x17}, useStartEvent=true}
-		if not mapFlagGet(374) then goto _0b04e6 end
+		_0b04aa()
+		PartyHideAllExceptLeaderAndGiveUserControl()
+		setUserControl(false)
+		setMap{mapIndex=0, dir=1, pos={0xa1, 0x24}}
+		endScript()
 	end
-)
-::_0b0869::
-objScript{objIndex=49, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 0, 8)
-	objMove(objIndex, 0, 5)
-	objMoveDiag(objIndex, 4)
-	objMoveDiag(objIndex, 4)
-end}
-objWaitFor(49)
-_0b048f()
-objScript{objIndex=49, cb=|objIndex|do
-	objMoveDiag(objIndex, 5)
-	objMove(objIndex, 1, 1)
-	objMoveDiag(objIndex, 1)
-	objMoveDiag(objIndex, 1)
-	objMove(objIndex, 1, 5)
-	objMoveDiag(objIndex, 5)
-	objMove(objIndex, 1, 8)
-	objMoveDiag(objIndex, 1)
-	objMoveDiag(objIndex, 1)
-end}
-objWaitFor(49)
-setScreenLocked(true)
-objScript{objIndex=48, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 2, 8)
-	objMove(objIndex, 2, 3)
-end}
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 2, 7)
-	objSetSpeed(objIndex, 4)
-	objMove(objIndex, 2, 8)
-	objMove(objIndex, 2, 2)
-end}
-playSound(206)
-objScript{objIndex=48, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 2, 6)
-end}
-setScreenLocked(false)
-objScript{objIndex=49, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 2, 1)
-	objMoveDiag(objIndex, 7)
-	objMove(objIndex, 1, 2)
-	objSetSpeed(objIndex, 3)
-	objMoveDiag(objIndex, 1)
-	objMove(objIndex, 1, 5)
-end}
-objWaitFor(49)
-_0b0486()
-objScript{objIndex=49, cb=|objIndex|do
-	objMoveDiag(objIndex, 1)
-	objMoveDiag(objIndex, 1)
-	objMoveDiag(objIndex, 1)
-	objMoveDiag(objIndex, 6)
-	objMove(objIndex, 1, 2)
-	objMoveDiag(objIndex, 1)
-	objMove(objIndex, 1, 2)
-	objMoveDiag(objIndex, 5)
-	objMoveDiag(objIndex, 4)
-	objMove(objIndex, 0, 1)
-end}
-objWaitFor(49)
-if not mapFlagGet(374) then goto _0b08db end
-end -- return
-::_0b08c2::
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 0, 6)
-	objMoveDiag(objIndex, 4)
-	objMoveDiag(objIndex, 4)
-	objMoveDiag(objIndex, 4)
-	objMoveDiag(objIndex, 4)
-end}
-_0b04aa()
-PartyHideAllExceptLeaderAndGiveUserControl()
-setUserControl(false)
-setMap{mapIndex=0, dir=1, pos={0xa1, 0x24}}
-endScript()
-::_0b08db::
-if mapFlagGet(599) then goto _0b08c2 end
-mapFlagSet(1577, true)
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMove(objIndex, 2, 4)
-end}
-dialog"What? WHAT IS IT?"
-eventBattle{eventBattleOptionsIndex=103, background=13}
-PostBattle()
-deleteObj(16)
-objSetVisible(16, false)
-objSetVehicle(5, 0, false)
-objSetVisible(5, false)
-updateParty()
-charSetParty(5, 0)
-deleteObj(5)
-sortObjects()
-objSetVisible(49, true)
-createObj(5)
-objSetVisible(5, true)
-sortObjects()
-objScript{objIndex=5, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objSetPos(objIndex, 119, 28)
-	objAction(objIndex, 40, false)
-	objDisableAnimation(objIndex)
-end}
-fadeIn(8)
-mapFlagSet(26, true)
-dialog"[SABIN]!!!"
-PartyHideAllExceptLeaderAndGiveUserControl()
-setUserControl(false)
-objScript{objIndex=5, cb=|objIndex|do
-	objMove(objIndex, 0, 1)
-	objMoveDiag(objIndex, 4)
-	objMoveDiag(objIndex, 4)
-	objMoveDiag(objIndex, 4)
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 0, 5)
-	objEnableAnimation(objIndex)
-	objSetVisible(objIndex, false)
-end}
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	sleep(2/15)
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 0, 3)
-	objMoveDiag(objIndex, 11)
-	objMoveDiag(objIndex, 3)
-	objMoveDiag(objIndex, 3)
-	objMoveDiag(objIndex, 3)
-	objMoveDiag(objIndex, 3)
-	objMoveDiag(objIndex, 3)
-	objMoveDiag(objIndex, 11)
-	objMoveDiag(objIndex, 11)
-	objMoveDiag(objIndex, 11)
-end}
-fadeOut()
-waitForFade()
-deleteObj(5)
-sortObjects()
-objSetVehicle(0, 0, false)
-objSetVehicle(4, 0, false)
-objSetVehicle(14, 0, false)
-_0aad4c()
-return
+
+	mapFlagSet(1577, true)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 2, 4)
+	end}
+	dialog"What? WHAT IS IT?"
+	eventBattle{eventBattleOptionsIndex=103, background=13}
+	PostBattle()
+	deleteObj(16)
+	objSetVisible(16, false)
+	objSetVehicle(5, 0, false)
+	objSetVisible(5, false)
+	updateParty()
+	charSetParty(5, 0)
+	deleteObj(5)
+	sortObjects()
+	objSetVisible(49, true)
+	createObj(5)
+	objSetVisible(5, true)
+	sortObjects()
+	objScript{objIndex=5, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 119, 28)
+		objAction(objIndex, 40, false)
+		objDisableAnimation(objIndex)
+	end}
+	fadeIn(8)
+	mapFlagSet(26, true)
+	dialog"[SABIN]!!!"
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setUserControl(false)
+	objScript{objIndex=5, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 5)
+		objEnableAnimation(objIndex)
+		objSetVisible(objIndex, false)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		sleep(2/15)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 3)
+		objMoveDiag(objIndex, 11)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 11)
+		objMoveDiag(objIndex, 11)
+		objMoveDiag(objIndex, 11)
+	end}
+	fadeOut()
+	waitForFade()
+	deleteObj(5)
+	sortObjects()
+	objSetVehicle(0, 0, false)
+	objSetVehicle(4, 0, false)
+	objSetVehicle(14, 0, false)
+	_0aad4c()
+end
+
 map9_npc2=map9_npc3:=map9_npc4:=||do
 	objSetVisible(21, false)
 	_0aadc9()
