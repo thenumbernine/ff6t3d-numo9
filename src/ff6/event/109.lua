@@ -12,14 +12,10 @@ map109_npc0=||do
 		if mapFlagGet(499) then
 			--_0afab4
 			dialog"Banon?\nHe went outside a moment ago."
-			return
-		end
-		if not mapFlagGet(346) or not mapFlagGet(347) or not mapFlagGet(348) then
+		elseif not mapFlagGet(346) or not mapFlagGet(347) or not mapFlagGet(348) then
 			--_0af962
 			dialog"We're a small organization now, but our membership is starting to soar."
-			return
-		end
-		if mapFlagGet(432) then
+		elseif mapFlagGet(432) then
 			--_0afaa9
 			objScript{objIndex=16, cb=|objIndex|do
 				objSetSpeed(objIndex, 2)
@@ -28,9 +24,7 @@ map109_npc0=||do
 			end}
 			mapFlagSet(349, true)
 			mapFlagSet(499, true)
-			return
-		end
-		if mapFlagGet(435) then
+		elseif mapFlagGet(435) then
 			--_0afa93
 			dialog"Banon?\nHe went outside a moment ago."
 			objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -46,26 +40,22 @@ map109_npc0=||do
 			mapFlagSet(349, true)
 			mapFlagSet(499, true)
 			mapFlagSet(1057, true)
-			return
+		else
+			dialog"Banon?\nHe went outside a moment ago."
+			objScript{objIndex=16, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 3)
+			end}
+			mapFlagSet(349, true)
+			mapFlagSet(499, true)
+			mapFlagSet(1057, true)
 		end
-		dialog"Banon?\nHe went outside a moment ago."
-		objScript{objIndex=16, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 1, 1)
-			objSetDir(objIndex, 3)
-		end}
-		mapFlagSet(349, true)
-		mapFlagSet(499, true)
-		mapFlagSet(1057, true)
-		return
-	end
-	if mapFlagGet(496) then
+	elseif mapFlagGet(496) then
 		--_0af764
 		dialog"King [EDGAR]!\nThis way, please!"
 		mapFlagSet(496, true)
-		return
-	end
-	if not mapFlagGet(432) then
+	elseif not mapFlagGet(432) then
 		--_0af6bc
 		mapFlagSet(496, true)
 		dialog"King [EDGAR]!\nThis way, please!"
@@ -74,6 +64,7 @@ map109_npc0=||do
 				objSetSpeed(objIndex, 2)
 				objMove(objIndex, 0, 1)
 			end}
+		end
 		--_0af6cc
 		if mapFlagGet(434) then
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -81,6 +72,7 @@ map109_npc0=||do
 				objMove(objIndex, 1, 1)
 				objSetDir(objIndex, 0)
 			end}
+		end
 		--_0af6d8
 		objScript{objIndex=16, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -99,29 +91,30 @@ map109_npc0=||do
 			objMove(objIndex, 1, 5)
 			objSetDir(objIndex, 2)
 		end}
-		return
+	else
+		mapFlagSet(496, true)
+		dialog"King [EDGAR]!\nThis way, please!"
+		objScript{objIndex=16, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 0, 3)
+			sleep(2/15)
+			objMove(objIndex, 1, 6)
+			sleep(2/15)
+			objMove(objIndex, 2, 1)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			sleep(2/15)
+			objMove(objIndex, 0, 4)
+			sleep(2/15)
+			objMove(objIndex, 1, 6)
+			sleep(2/15)
+			objSetDir(objIndex, 2)
+		end}
+		mapFlagSet(797, true)
 	end
-	mapFlagSet(496, true)
-	dialog"King [EDGAR]!\nThis way, please!"
-	objScript{objIndex=16, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 0, 3)
-		sleep(2/15)
-		objMove(objIndex, 1, 6)
-		sleep(2/15)
-		objMove(objIndex, 2, 1)
-	end}
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		sleep(2/15)
-		objMove(objIndex, 0, 4)
-		sleep(2/15)
-		objMove(objIndex, 1, 6)
-		sleep(2/15)
-		objSetDir(objIndex, 2)
-	end}
-	mapFlagSet(797, true)
 end
+
 map109_touch0=||do
 	if not mapFlagGet(496) then return end
 	if not mapFlagGet(434) then return end
@@ -142,6 +135,7 @@ map109_touch0=||do
 		objMove(objIndex, 0, 6)
 	end}
 end
+
 map109_touch2=||do
 	if not mapFlagGet(496) then return end
 	if not mapFlagGet(432) then return end
@@ -168,6 +162,7 @@ map109_touch2=||do
 		objMove(objIndex, 0, 6)
 	end}
 end
+
 map109_touch1=||do
 	if not mapFlagGet(496) then return end
 	if not mapFlagGet(497) then return end
@@ -183,6 +178,7 @@ map109_touch1=||do
 		objSetDir(objIndex, 3)
 	end}
 end
+
 map109_npc1=||do
 	dialog"Did you speak with Banon?"
 	objScript{objIndex=49, cb=|objIndex|do
@@ -198,6 +194,7 @@ map109_npc1=||do
 		objSetDir(objIndex, 2)
 	end}
 end
+
 map109_npc2=||do
 	if not mapFlagGet(17) then
 		dialog"Not even the Empire'd think of looking here for us!"

@@ -876,6 +876,9 @@ end
 objOptEquip = |objIndex|do
 	print('objOptEquip', objIndex)
 end
+objUnequipAll = |objIndex|do
+	print('objUnequipAll', objIndex)
+end
 
 -- vanilla game effect flags
 local effectFlagNames = table{
@@ -1343,6 +1346,7 @@ assert.index(win.lines, currentLine)
 		doneWithText = true
 		win:doModal()
 		if lastWin then
+			-- TODO this failed ... namely, when first speaking to Banon ...
 			assert.eq(lastWin, win)
 		end
 		lastWin = nil

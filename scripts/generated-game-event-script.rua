@@ -36112,6 +36112,7 @@ map109_npc0=||do
 				objSetSpeed(objIndex, 2)
 				objMove(objIndex, 0, 1)
 			end}
+		end
 		--_0af6cc
 		if mapFlagGet(434) then
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -36119,6 +36120,7 @@ map109_npc0=||do
 				objMove(objIndex, 1, 1)
 				objSetDir(objIndex, 0)
 			end}
+		end
 		--_0af6d8
 		objScript{objIndex=16, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
