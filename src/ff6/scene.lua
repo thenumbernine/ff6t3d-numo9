@@ -219,8 +219,8 @@ scene.updateClient = |:, client|do
 		if gameState.shakeEndTime < time() then
 			gameState.shakeEndTime = nil
 		else
-			client.view.pos.x += .1 * (math.random() - .5)
-			client.view.pos.y += .1 * (math.random() - .5)
+			client.view.center.x += .1 * (math.random() - .5)
+			client.view.center.y += .1 * (math.random() - .5)
 		end
 	end
 end
