@@ -215,6 +215,14 @@ scene.updateClient = |:, client|do
 			end
 		end
 	end
+	if gameState.shakeEndTime then
+		if gameState.shakeEndTime < time() then
+			gameState.shakeEndTime = nil
+		else
+			client.view.pos.x += .1 * (math.random() - .5)
+			client.view.pos.y += .1 * (math.random() - .5)
+		end
+	end
 end
 
 local matpush = require 'numo9.matstack'.push

@@ -1056,9 +1056,9 @@ waitForFade = ||do
 	fadeThread = nil
 end
 
--- is arg the duration?
-shakeScreen = |...|do
-	print('TODO shakeScreen', ...)
+-- arg is 242-248 ... aka 0xf2-0xf8 ... hmm
+shakeScreen = |arg|do
+	gameState.shakeEndTime = time() + .5
 end
 
 flashAmount = 0		-- 0 to 1
@@ -1117,6 +1117,9 @@ local lastWin
 local promptIndex
 --[[
 dialog text includes some special characters encoded as unicode, and includes some control-commands stored in []'s usu uppercase 
+args:
+	hideBG
+	bottomOfScreen = TODO
 --]]
 dialog = |text, args| do
 print('dialog', text)

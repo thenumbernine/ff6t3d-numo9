@@ -21,12 +21,14 @@ ctx=||contextPerThread![coroutine.running()]
 
 local range = require 'ext.range'
 
-battleFlagGet = require 'ff6.gamestate'.battleFlagGet
-battleFlagSet = require 'ff6.gamestate'.battleFlagSet
-battleFlagToggle = require 'ff6.gamestate'.battleFlagToggle
-characters = require 'ff6.gamestate'.characters
+local gameState = require 'ff6.gamestate'
+battleFlagGet = gameState.battleFlagGet
+battleFlagSet = gameState.battleFlagSet
+battleFlagToggle = gameState.battleFlagToggle
+characters = gameState.characters
 
-getObj = require 'ff6.event-env'.getObj
+local eventEnv = require 'ff6.event-env'
+getObj = eventEnv.getObj
 
 
 -- 0-5 placeholder for targeting to do a lookup in the battle's monster's .formationPlace
@@ -39,13 +41,13 @@ characterFormationSlot = range(0,3):mapi(|i| ({}, i)):setmetatable(nil)
 -- [[ battle-env stuff, runs on a separate script cmdset
 local battleEventEnv = {}
 do
+	battleEventEnv.openDialog = ||do end
+	battleEventEnv.closeDialog = ||do end
 	battleEventEnv.dialogTop = |str|do
+		eventEnv.dialog(str)
 	end
 	battleEventEnv.dialogBottom = |str|do
-	end
-	battleEventEnv.openDialog = ||do
-	end
-	battleEventEnv.closeDialog = ||do
+		eventEnv.dialog(str, {bottomOfScreen=true})
 	end
 
 	battleEventEnv.allCharsAnim = |...|do end
@@ -79,12 +81,11 @@ print('doBattleEvent', eventIndex)
 		print('!!! WARNING !!! doBattleEvent failed to find event '..tostring(eventIndex))
 		return
 	end
-	f()
+	return f()
 	--[=[
 	if eventIndex == 4 then
 		-- intro cave Tritoch(276) uses `doBattleEvent(4)` is where vicks and wedge die ...
 		-- clear magitek?
-		local gameState = require 'ff6.gamestate'
 		local leader = gameState?.client?.army?.leader
 		if leader then leader.magitek = nil end
 	elseif eventIndex == 5 then
