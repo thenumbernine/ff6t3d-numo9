@@ -37434,7 +37434,6 @@ map108_npc0=||do
 	)
 end
 
-
 _0afd9e=||do
 	mapFlagSet(1047, false)
 	mapFlagSet(1048, false)

@@ -16,7 +16,24 @@ end
 _0afff0=||do
 	setScreenLocked(false)
 	fadeOut()
-	_0afd9e()
+
+	--_0afd9e()
+	--_0afd9e=||do
+	mapFlagSet(1047, false)
+	mapFlagSet(1048, false)
+	mapFlagSet(1049, false)
+	mapFlagSet(1050, false)
+	mapFlagSet(1051, false)
+	mapFlagSet(1052, false)
+	mapFlagSet(1055, false)
+	mapFlagSet(1056, false)
+	mapFlagSet(1045, true)
+	mapFlagSet(1054, true)
+	mapFlagSet(1059, true)
+	mapFlagSet(1060, true)
+	mapFlagSet(1064, true)
+	--end
+
 	createObj(4)
 	charSetParty(4, 1)
 	createObj(5)
@@ -32,7 +49,17 @@ _0afff0=||do
 	fadeOutSong{speed=255}
 	spcInterrupt(0x801e10)
 	mapFlagSet(460, false)
-	_0afdb9()
+
+	--_0afdb9()
+	--_0afdb9=||do
+	charResetStats(14, 14)
+	charSetName(14, 14)
+	createObj(14)
+	charSetParty(14, 1)
+	objSetSprite(14, 17)
+	objSetPal(14, 3)
+	--end
+
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
