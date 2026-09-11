@@ -250,7 +250,7 @@ return {
 			if not battleFlagGet(0)
 			and targetIsValid(6)
 			then
-				battleFlagSet(0)
+				battleFlagSet(0, true)
 				setTargets(self)
 				doAttack(191)	-- TekBarrier
 			end--if
@@ -451,7 +451,7 @@ return {
 			and wasTargetedWithAction("Magic")
 			and not battleFlagGet(73)
 			then
-				battleFlagToggle(73)
+				battleFlagSet(73, not battleFlagGet(73))
 				doBattleEvent(6)
 			end--if
 		end,
@@ -461,7 +461,7 @@ return {
 			if monsterTimer(self) > 400
 			and not battleFlagGet(0)
 			then
-				battleFlagSet(0)
+				battleFlagSet(0, true)
 				playSound(241, 48)
 				dialog("Alarm's ringing!F")	-- 68
 				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[2], enemyFormationSlot[3], enemyFormationSlot[4], enemyFormationSlot[5]}}
@@ -470,7 +470,7 @@ return {
 			if monsterTimer(self) > 160
 			and not battleFlagGet(1)
 			then
-				battleFlagSet(1)
+				battleFlagSet(1, true)
 				playSound(241, 48)
 				dialog("Alarm's ringing!F")	-- 68
 				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[2], enemyFormationSlot[3], enemyFormationSlot[4]}}
@@ -478,7 +478,7 @@ return {
 			if monsterTimer(self) > 50
 			and not battleFlagGet(2)
 			then
-				battleFlagSet(2)
+				battleFlagSet(2, true)
 				playSound(241, 48)
 				dialog("Alarm's ringing!F")	-- 68
 				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[2], enemyFormationSlot[3]}}
@@ -1041,7 +1041,7 @@ return {
 			end--if
 			if wasTargetedWithAction("SwdTech", "Blitz")
 			then
-				battleFlagSet(0)
+				battleFlagSet(0, true)
 			end--if
 		end,
 	},
@@ -1555,7 +1555,7 @@ return {
 				doAttack(223)	-- Meteo
 				setTargets(self)
 				doAttack(239)	-- Special
-				battleFlagClear(288)
+				battleFlagSet(288, false)
 			end--if
 		end,
 		react=|:|do
@@ -1565,7 +1565,7 @@ return {
 			end--if
 			if wasTargeted()
 			then
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 		end,
 	},
@@ -3224,8 +3224,8 @@ return {
 				pickAttack(238, 159, 239)	-- options: Battle, Stone, Special
 				passTurn()
 				doAttack(176)	-- Entwine
-				battleFlagClear(289)
-				battleFlagClear(0)
+				battleFlagSet(289, false)
+				battleFlagSet(0, false)
 			end--if
 			if battleFlagGet(290)
 			then
@@ -3241,8 +3241,8 @@ return {
 				useItem("Tonic", "Potion")
 				setTargets(self)
 				doAttack(191)	-- TekBarrier
-				battleFlagClear(290)
-				battleFlagClear(0)
+				battleFlagSet(290, false)
+				battleFlagSet(0, false)
 			end--if
 			if battleFlagGet(291)
 			then
@@ -3258,8 +3258,8 @@ return {
 				dialog("Count 2!F")	-- 60
 				dialog("Count 1!F")	-- 69
 				doAttack(183)	-- WaveCannon
-				battleFlagClear(291)
-				battleFlagClear(0)
+				battleFlagSet(291, false)
+				battleFlagSet(0, false)
 			end--if
 			if battleFlagGet(292)
 			then
@@ -3277,42 +3277,42 @@ return {
 				anim(12, 1, 0)
 				setTargets("nothing")
 				doAttack(198)	-- Flare Star
-				battleFlagClear(292)
-				battleFlagClear(0)
+				battleFlagSet(292, false)
+				battleFlagSet(0, false)
 			end--if
 			if battleFlagGet(0)
 			and battleVarGet(3) >= 3
 			then
 				battleVarSet(3, 0)
 				battleVarSet(36, 0)
-				battleFlagSet(292)
+				battleFlagSet(292, true)
 			end--if
 			if battleFlagGet(0)
 			and battleVarGet(3) >= 2
 			then
 				battleVarInc(3, 1)
 				battleVarSet(36, 0)
-				battleFlagSet(291)
+				battleFlagSet(291, true)
 			end--if
 			if battleFlagGet(0)
 			and battleVarGet(3) >= 1
 			then
 				battleVarInc(3, 1)
 				battleVarSet(36, 0)
-				battleFlagSet(290)
+				battleFlagSet(290, true)
 			end--if
 			if battleFlagGet(0)
 			and battleVarGet(3) >= 0
 			then
 				battleVarInc(3, 1)
 				battleVarSet(36, 0)
-				battleFlagSet(289)
+				battleFlagSet(289, true)
 			end--if
 			dialog("Ran basic program!F")	-- 104
 			pickAttack(238, 181, 221)	-- options: Battle, Tek Laser, Missile
 			passTurn()
 			pickAttack(180, 221, 181)	-- options: Atomic Ray, Missile, Tek Laser
-			battleFlagSet(0)
+			battleFlagSet(0, true)
 		end,
 		react=|:|do
 			if isDead(self)
@@ -3386,14 +3386,14 @@ return {
 			and 0 ~= targetStatus("all characters") & (1 << 0x0217)
 			then
 				doAttack(151)	-- Reflect???
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			pickAttack(238, 148, 8)	-- options: Battle, L.5 Doom, 🔴Bio
 			passTurn()
 			pickAttack(16, 16, 165)	-- options: 🔴Demi, 🔴Demi, Virite
 			passTurn()
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
-			battleFlagClear(288)
+			battleFlagSet(288, false)
 		end,
 		react=|:|do
 			if isDead(self)
@@ -3841,7 +3841,7 @@ return {
 		act=|:|do
 			if not battleFlagGet(24)
 			then
-				battleFlagToggle(24)
+				battleFlagSet(24, not battleFlagGet(24))
 				doBattleEvent(5)
 			end--if
 			if monsterTimer(self) > 20
@@ -3885,7 +3885,7 @@ return {
 			if not battleFlagGet(24)
 			and isDead(self)
 			then
-				battleFlagSet(24)
+				battleFlagSet(24, true)
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
@@ -3902,13 +3902,13 @@ return {
 			then
 				doAttack(239)	-- Special
 				dialog("Phew…FBI tire of this!F")	-- 18
-				battleFlagSet(4)
+				battleFlagSet(4, true)
 			end--if
 			if battleFlagGet(4)
 			and not battleFlagGet(2)
 			and 0 ~= targetStatus(characters[1+5]) & (1 << 0x028)
 			then
-				battleFlagSet(2)
+				battleFlagSet(2, true)
 				dialog("Come on, CF!FBThere's no going back!F")	-- 67
 			end--if
 			if monsterTimer(self) > 100
@@ -3938,7 +3938,7 @@ return {
 			and self.hp < 10880
 			and not battleFlagGet(0)
 			then
-				battleFlagSet(0)
+				battleFlagSet(0, true)
 				dialog("Enough!!FBOff with ya now!F")	-- 66
 				doBattleEvent(7)
 			end--if
@@ -3948,7 +3948,7 @@ return {
 			and self.hp < 10368
 			then
 				doBattleEvent(8)
-				battleFlagSet(1)
+				battleFlagSet(1, true)
 			end--if
 		end,
 	},
@@ -3957,7 +3957,7 @@ return {
 			if not battleFlagGet(0)
 			then
 				doBattleEvent(16)
-				battleFlagToggle(0)
+				battleFlagSet(0, not battleFlagGet(0))
 			end--if
 			if self.hp < 384
 			then
@@ -3986,7 +3986,7 @@ return {
 		act=|:|do
 			if not battleFlagGet(0)
 			then
-				battleFlagToggle(0)
+				battleFlagSet(0, not battleFlagGet(0))
 				pickAttack(238, 239, 211)	-- options: Battle, Special, Evil Toot
 			end--if
 			if battleVarGet(3) >= 2
@@ -4035,7 +4035,7 @@ return {
 				useItem("Potion", "Tonic")
 				useItem("Potion", "Tonic")
 				doAttack(28)	-- 🔵Safe
-				battleFlagSet(0)
+				battleFlagSet(0, true)
 			end--if
 			if battleVarGet(3) >= 4
 			then
@@ -4305,7 +4305,7 @@ return {
 			then
 				setTargets(self)
 				doAttack(31)	-- 🔵Haste
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if numEnemiesAlive() <= 1
 			then
@@ -4342,7 +4342,7 @@ return {
 			then
 				setTargets(self)
 				doAttack(191)	-- TekBarrier
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if numEnemiesAlive() <= 2
 			then
@@ -4380,7 +4380,7 @@ return {
 			then
 				setTargets(self)
 				doAttack(191)	-- TekBarrier
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if battleTimer() < 60
 			then
@@ -4434,7 +4434,7 @@ return {
 			then
 				setTargets(self)
 				doAttack(191)	-- TekBarrier
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if battleTimer() < 60
 			then
@@ -4511,7 +4511,7 @@ return {
 				setStatus(self, 21)
 				setStatus(self, 19)
 				setStatus(self, 17)
-				battleFlagSet(0)
+				battleFlagSet(0, true)
 			end--if
 			if battleVarGet(36) >= 3
 			then
@@ -4546,7 +4546,7 @@ return {
 				setStatus(self, 21)
 				setStatus(self, 19)
 				setStatus(self, 17)
-				battleFlagSet(1)
+				battleFlagSet(1, true)
 			end--if
 			if wasTargetedWithAction("Magic")
 			then
@@ -4568,7 +4568,7 @@ return {
 			then
 				makeInvisible(54)
 				dialog("Won't let you pass!!F")	-- 48
-				battleFlagSet(0)
+				battleFlagSet(0, true)
 			end--if
 		end,
 		react=|:|do
@@ -4663,7 +4663,7 @@ return {
 		act=|:|do
 			if not battleFlagGet(288)
 			then
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 				doAttack(216)	-- Bomblet
 				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[2], enemyFormationSlot[3], enemyFormationSlot[4], enemyFormationSlot[5]}}
 			end--if
@@ -4690,7 +4690,7 @@ return {
 			then
 				doAttack(216)	-- Bomblet
 				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[1]}}
-				battleFlagSet(289)
+				battleFlagSet(289, true)
 			end--if
 			if not battleFlagGet(289)
 			and numEnemiesAlive() <= 1
@@ -4698,7 +4698,7 @@ return {
 			then
 				doAttack(216)	-- Bomblet
 				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[2], enemyFormationSlot[5]}}
-				battleFlagSet(289)
+				battleFlagSet(289, true)
 			end--if
 			if not battleFlagGet(289)
 			and numEnemiesAlive() <= 1
@@ -4706,7 +4706,7 @@ return {
 			then
 				doAttack(216)	-- Bomblet
 				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[2], enemyFormationSlot[3], enemyFormationSlot[4], enemyFormationSlot[5]}}
-				battleFlagSet(289)
+				battleFlagSet(289, true)
 			end--if
 			if not battleFlagGet(289)
 			and numEnemiesAlive() <= 1
@@ -4714,7 +4714,7 @@ return {
 			then
 				doAttack(216)	-- Bomblet
 				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[2], enemyFormationSlot[4], enemyFormationSlot[5]}}
-				battleFlagSet(289)
+				battleFlagSet(289, true)
 			end--if
 			if not battleFlagGet(289)
 			and numEnemiesAlive() <= 1
@@ -4722,20 +4722,20 @@ return {
 			then
 				doAttack(216)	-- Bomblet
 				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[3], enemyFormationSlot[5]}}
-				battleFlagSet(289)
+				battleFlagSet(289, true)
 			end--if
 			if 0 ~= targetStatus(self) & (1 << 0x0217)
 			then
 				pickAttack(5, 9, 5)	-- options: 🔴Fire 2, 🔴Fire 3, 🔴Fire 2
 				battleVarInc(3, 1)
-				battleFlagClear(289)
+				battleFlagSet(289, false)
 			end--if
 			pickAttack(0, 254, 0)	-- options: 🔴Fire, nothing, 🔴Fire
 			passTurn()
 			pickAttack(0, 179, 179)	-- options: 🔴Fire, Fire Ball, Fire Ball
 			passTurn()
 			pickAttack(0, 179, 254)	-- options: 🔴Fire, Fire Ball, nothing
-			battleFlagClear(289)
+			battleFlagSet(289, false)
 		end,
 		react=|:|do
 			if isDead(self)
@@ -4759,7 +4759,7 @@ return {
 			if not battleFlagGet(295)
 			then
 				dialog("My name is Atma……FBI am pure energy…FBand as ancient as the cosmos.FBFeeble creatures,F GO!F")	-- 133
-				battleFlagSet(295)
+				battleFlagSet(295, true)
 			end--if
 			if battleFlagGet(288)
 			then
@@ -4776,8 +4776,8 @@ return {
 				anim(11, 1, 0)
 				setTargets("nothing")
 				doAttack(198)	-- Flare Star
-				battleFlagClear(288)
-				battleFlagClear(289)
+				battleFlagSet(288, false)
+				battleFlagSet(289, false)
 			end--if
 			if self.hp < 6144
 			then
@@ -4800,8 +4800,8 @@ return {
 				passTurn()
 				setTargets("nothing")
 				doAttack(196)	-- Mind Blast
-				battleFlagSet(288)
-				battleFlagSet(289)
+				battleFlagSet(288, true)
+				battleFlagSet(289, true)
 			end--if
 			pickAttack(238, 15, 238)	-- options: Battle, 🔴Flare, Battle
 			passTurn()
@@ -4834,7 +4834,7 @@ return {
 				doAttack(139)	-- Condemned
 				setTargets(characterFormationSlot[3])
 				doAttack(139)	-- Condemned
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if battleVarGet(0) >= 6
 			then
@@ -4883,7 +4883,7 @@ return {
 				setTargets(characterFormationSlot[0])
 				doAttack(239)	-- Special
 				dialog("Effect of “Rflect” vanished")	-- 90
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if not battleFlagGet(288)
 			and 0 ~= targetStatus(characterFormationSlot[1]) & (1 << 0x0217)
@@ -4891,7 +4891,7 @@ return {
 				setTargets(characterFormationSlot[1])
 				doAttack(239)	-- Special
 				dialog("Effect of “Rflect” vanished")	-- 90
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if not battleFlagGet(288)
 			and 0 ~= targetStatus(characterFormationSlot[2]) & (1 << 0x0217)
@@ -4899,7 +4899,7 @@ return {
 				setTargets(characterFormationSlot[2])
 				doAttack(239)	-- Special
 				dialog("Effect of “Rflect” vanished")	-- 90
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if not battleFlagGet(288)
 			and 0 ~= targetStatus(characterFormationSlot[3]) & (1 << 0x0217)
@@ -4907,7 +4907,7 @@ return {
 				setTargets(characterFormationSlot[3])
 				doAttack(239)	-- Special
 				dialog("Effect of “Rflect” vanished")	-- 90
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if self.hp < 10240
 			then
@@ -4919,23 +4919,23 @@ return {
 				passTurn()
 				setTargets("nothing")
 				pickAttack(238, 6, 223)	-- options: Battle, 🔴Ice 2, Meteo
-				battleFlagClear(288)
+				battleFlagSet(288, false)
 			end--if
 			pickAttack(14, 6, 254)	-- options: 🔴Pearl, 🔴Ice 2, nothing
 			passTurn()
 			pickAttack(238, 10, 254)	-- options: Battle, 🔴Ice 3, nothing
-			battleFlagClear(288)
+			battleFlagSet(288, false)
 		end,
 		react=|:|do
 			if isDead(enemyFormationSlot[0])
 			then
-				battleFlagSet(80)
+				battleFlagSet(80, true)
 				setVis{visible=false, allowTargeting=true, anim=11, targets={self}}
 				dialog("Enemy's coming from behind!F")	-- 124
 				anim(6, 0, 0)
 				dialog("Another monster appeared!F")	-- 125
 				changeBattle{exitEffect=0, scrollBG=false, battleIndex=424, restoreMonsters=true}
-				battleFlagSet(0)
+				battleFlagSet(0, true)
 			end--if
 			if wasTargetedWithSpell(14, 15)
 			then
@@ -4953,7 +4953,7 @@ return {
 			if not battleFlagGet(288)
 			then
 				makeUntargetable(54)
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if battleIndex[55067]
 			and numEnemiesAlive() <= 1
@@ -5032,14 +5032,14 @@ return {
 			if not battleFlagGet(288)
 			then
 				doAttack(152)	-- L? Pearl
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if not battleFlagGet(290)
 			and self.hp < 10240
 			then
 				setTargets(self)
 				doAttack(46)	-- ⚪Cure 2
-				battleFlagSet(290)
+				battleFlagSet(290, true)
 			end--if
 			if battleVarGet(1) >= 8
 			then
@@ -5056,7 +5056,7 @@ return {
 			and 0 ~= targetStatus("all characters") & (1 << 0x0217)
 			then
 				doAttack(151)	-- Reflect???
-				battleFlagSet(289)
+				battleFlagSet(289, true)
 			end--if
 			pickAttack(10, 6, 254)	-- options: 🔴Ice 3, 🔴Ice 2, nothing
 			passTurn()
@@ -5065,8 +5065,8 @@ return {
 			pickAttack(14, 6, 254)	-- options: 🔴Pearl, 🔴Ice 2, nothing
 			passTurn()
 			pickAttack(254, 6, 14)	-- options: nothing, 🔴Ice 2, 🔴Pearl
-			battleFlagClear(289)
-			battleFlagClear(290)
+			battleFlagSet(289, false)
+			battleFlagSet(290, false)
 			--end--if
 		end,
 		react=|:|do
@@ -5086,7 +5086,7 @@ return {
 			if not battleFlagGet(288)
 			then
 				doAttack(148)	-- L.5 Doom
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			setTargets("nothing")
 			pickAttack(238, 13, 10)	-- options: Battle, 🔴Doom, 🔴Ice 3
@@ -5099,7 +5099,7 @@ return {
 		react=|:|do
 			if isDead(self)
 			then
-				battleFlagSet(104)
+				battleFlagSet(104, true)
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
@@ -5113,7 +5113,7 @@ return {
 			if not battleFlagGet(288)
 			then
 				dialog("DEMON:FBThe girl in the picture is mine!FBYou can't have her!F")	-- 95
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if battleVarGet(3) >= 1
 			then
@@ -5227,9 +5227,9 @@ return {
 			and not battleFlagGet(289)
 			and monsterTimer(self) > 60
 			then
-				battleFlagSet(289)
-				battleFlagSet(290)
-				battleFlagClear(288)
+				battleFlagSet(289, true)
+				battleFlagSet(290, true)
+				battleFlagSet(288, false)
 				dialog("Larry came backF")	-- 100
 				setVis{visible=true, restoreHP=true, anim=2, targets={enemyFormationSlot[1]}}
 			end--if
@@ -5240,7 +5240,7 @@ return {
 			then
 				battleVarSet(2, 0)
 				dialog("Larry ran awayF")	-- 91
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 				resetMonsterTimer(self)
 				setVis{visible=false, allowTargeting=true, anim=2, targets={enemyFormationSlot[1]}}
 			end--if
@@ -5324,7 +5324,7 @@ return {
 		act=|:|do
 			if not battleFlagGet(1)
 			then
-				battleFlagSet(1)
+				battleFlagSet(1, true)
 				doBattleEvent(31)
 				doAttack(218)	-- Zinger
 			end--if
@@ -5342,7 +5342,7 @@ return {
 			doAttack(238)	-- Battle
 			passTurn()
 			doAttack(238)	-- Battle
-			battleFlagSet(0)
+			battleFlagSet(0, true)
 		end,
 		react=|:|do
 			if isDead(self)
@@ -5365,11 +5365,11 @@ return {
 				setVis{visible=true, restoreHP=true, anim=9, targets={enemyFormationSlot[3]}}
 				setVis{visible=true, restoreHP=true, anim=9, targets={enemyFormationSlot[4]}}
 				setVis{visible=true, restoreHP=true, anim=9, targets={enemyFormationSlot[5]}}
-				battleFlagClear(288)
+				battleFlagSet(288, false)
 			end--if
 			if battleVarGet(3) >= 10
 			then
-				battleFlagSet(0)
+				battleFlagSet(0, true)
 				battleVarSet(3, 0)
 			end--if
 			if not battleFlagGet(288)
@@ -5378,8 +5378,8 @@ return {
 				anim(12, 1, 0)
 				setTargets("nothing")
 				doAttack(161)	-- GrandTrain
-				battleFlagClear(0)
-				battleFlagSet(288)
+				battleFlagSet(0, false)
+				battleFlagSet(288, true)
 			end--if
 			if numEnemiesAlive() <= 1
 			then
@@ -5439,7 +5439,7 @@ return {
 				setStatus(self, 10)
 				setStatus(self, 23)
 				setStatus(self, 19)
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if battleVarGet(3) >= 3
 			then
@@ -5557,8 +5557,8 @@ return {
 				setStatus(self, 10)
 				setStatus(self, 23)
 				setStatus(self, 19)
-				battleFlagSet(288)
-				battleFlagSet(289)
+				battleFlagSet(288, true)
+				battleFlagSet(289, true)
 			end--if
 		end,
 	},
@@ -5570,7 +5570,7 @@ return {
 				battleVarSet(3, 0)
 				setTargets("nothing")
 				doAttack(220)	-- Overcast
-				battleFlagSet(0)
+				battleFlagSet(0, true)
 			end--if
 			if self.hp < 32640
 			then
@@ -5664,13 +5664,13 @@ return {
 			if not battleFlagGet(288)
 			then
 				doBattleEvent(32)
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if self.hp < 7680
 			and not battleFlagGet(1)
 			then
 				dialog("The end comes…beyond chaos.F")	-- 140
-				battleFlagSet(0)
+				battleFlagSet(0, true)
 				anim(10, 1, 0)
 				passTurn()
 				setTargets("nothing")
@@ -5678,20 +5678,20 @@ return {
 				passTurn()
 				setTargets("nothing")
 				doAttack(19)	-- 🔴Meteor
-				battleFlagClear(0)
+				battleFlagSet(0, false)
 			end--if
 			if self.hp < 32640
 			then
 				dialog("The end comes…beyond chaos.F")	-- 140
-				battleFlagSet(0)
-				battleFlagSet(1)
+				battleFlagSet(0, true)
+				battleFlagSet(1, true)
 				anim(10, 1, 0)
 				passTurn()
 				setTargets("nothing")
 				doAttack(222)	-- Goner
 				passTurn()
-				battleFlagClear(0)
-				battleFlagClear(1)
+				battleFlagSet(0, false)
+				battleFlagSet(1, false)
 				setTargets("nothing")
 				pickAttack(239, 210, 224)	-- options: Special, Train, Revenger
 				pickAttack(239, 254, 254)	-- options: Special, nothing, nothing
@@ -5743,7 +5743,7 @@ return {
 			if not battleFlagGet(0)
 			then
 				dialog("Uwee hee hee…FBGame over!FBDon't tease the octopus, kids!F")	-- 12
-				battleFlagToggle(0)
+				battleFlagSet(0, not battleFlagGet(0))
 				doAttack(238)	-- Battle
 			end--if
 			if not battleFlagGet(1)
@@ -5752,7 +5752,7 @@ return {
 			then
 				dialog("Delicious morsel!FBLet me get my bib…!F")	-- 13
 				doAttack(208)	-- Tentacle
-				battleFlagToggle(1)
+				battleFlagSet(1, not battleFlagGet(1))
 				resetMonsterTimer(self)
 			end--if
 			if not battleFlagGet(2)
@@ -5761,7 +5761,7 @@ return {
 			then
 				dialog("Muscle-heads? Hate 'em!F")	-- 14
 				doAttack(208)	-- Tentacle
-				battleFlagToggle(2)
+				battleFlagSet(2, not battleFlagGet(2))
 				resetMonsterTimer(self)
 			end--if
 			setTargets("all characters")
@@ -5795,7 +5795,7 @@ return {
 			if not battleFlagGet(0)
 			then
 				dialog("Long time no see!FBYou've changed!FBDid ya miss me?F")	-- 19
-				battleFlagSet(0)
+				battleFlagSet(0, true)
 			end--if
 			if battleTimer() < 60
 			then
@@ -5838,7 +5838,7 @@ return {
 			and battleVarGet(3) >= 16
 			and not battleFlagGet(23)
 			then
-				battleFlagSet(23)
+				battleFlagSet(23, true)
 				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[1]}}
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[2]}}
 				dialog("I ain't ready ta go yet.F")	-- 30
@@ -5849,7 +5849,7 @@ return {
 			and battleVarGet(3) >= 14
 			and not battleFlagGet(22)
 			then
-				battleFlagSet(22)
+				battleFlagSet(22, true)
 				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[3]}}
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[1]}}
 				dialog("I ain't no…FBgarden-variety octopus!F")	-- 25
@@ -5859,7 +5859,7 @@ return {
 			and battleVarGet(3) >= 12
 			and not battleFlagGet(21)
 			then
-				battleFlagSet(21)
+				battleFlagSet(21, true)
 				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[0]}}
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[3]}}
 				dialog("Here! Over here!F")	-- 22
@@ -5869,7 +5869,7 @@ return {
 			and battleVarGet(3) >= 10
 			and not battleFlagGet(20)
 			then
-				battleFlagSet(20)
+				battleFlagSet(20, true)
 				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[1]}}
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[0]}}
 				dialog("How sweet it is!F")	-- 26
@@ -5879,7 +5879,7 @@ return {
 			and battleVarGet(3) >= 8
 			and not battleFlagGet(19)
 			then
-				battleFlagSet(19)
+				battleFlagSet(19, true)
 				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[3]}}
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[1]}}
 				dialog("Have ya read it?F")	-- 24
@@ -5889,7 +5889,7 @@ return {
 			and battleVarGet(3) >= 6
 			and not battleFlagGet(18)
 			then
-				battleFlagSet(18)
+				battleFlagSet(18, true)
 				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[1]}}
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[3]}}
 				dialog("Havin' fun?F")	-- 23
@@ -5899,7 +5899,7 @@ return {
 			and battleVarGet(3) >= 4
 			and not battleFlagGet(17)
 			then
-				battleFlagSet(17)
+				battleFlagSet(17, true)
 				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[2]}}
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[1]}}
 				dialog("I ain't no…FBgarden-variety octopus!F")	-- 25
@@ -5909,7 +5909,7 @@ return {
 			and battleVarGet(3) >= 2
 			and not battleFlagGet(16)
 			then
-				battleFlagSet(16)
+				battleFlagSet(16, true)
 				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[0]}}
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[2]}}
 				dialog("Here! Over here!F")	-- 22
@@ -5922,7 +5922,7 @@ return {
 			if not battleFlagGet(6)
 			then
 				dialog("I was just thinking about you!FBI've more lives than I do arms!F")	-- 79
-				battleFlagSet(6)
+				battleFlagSet(6, true)
 			end--if
 			if not battleFlagGet(5)
 			and self.hp < 15360
@@ -5930,7 +5930,7 @@ return {
 				setTargets(self)
 				doAttack(31)	-- 🔵Haste
 				doAttack(28)	-- 🔵Safe
-				battleFlagSet(5)
+				battleFlagSet(5, true)
 				dialog("Hope I'm not making a nuisanceFBof myself!F So sorry!F")	-- 78
 			end--if
 			if monsterTimer(self) > 120
@@ -5955,7 +5955,7 @@ return {
 				anim(7, 1, 0)
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[0]}}
 				battleVarSet(1, 0)
-				battleFlagClear(1)
+				battleFlagSet(1, false)
 			end--if
 		end,
 		react=|:|do
@@ -5964,7 +5964,7 @@ return {
 			and self.hp < 10240
 			then
 				doBattleEvent(22)
-				battleFlagSet(4)
+				battleFlagSet(4, true)
 			end--if
 			if isDead(self)
 			then
@@ -6014,8 +6014,8 @@ return {
 			if not battleFlagGet(2)
 			and battleVarGet(2) >= 4
 			then
-				battleFlagSet(2)
-				battleFlagSet(3)
+				battleFlagSet(2, true)
+				battleFlagSet(3, true)
 				anim(0, 1, 0)
 				dialog("Ultros's form has changed!FBBeware his tri-elemental attack!F")	-- 1
 			end--if
@@ -6050,7 +6050,7 @@ return {
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				dialog("Ha,F ha,F ha!FBGive up?F")	-- 94
-				battleFlagToggle(0)
+				battleFlagSet(0, not battleFlagGet(0))
 			end--if
 			doAttack(238)	-- Battle
 		end,
@@ -6078,14 +6078,14 @@ return {
 			and monsterTimer(self) > 40
 			then
 				setVis{visible=true, anim=9, targets={enemyFormationSlot[1]}}
-				battleFlagClear(0)
+				battleFlagSet(0, false)
 			end--if
 			if battleVarGet(36) >= 2
 			then
 				battleVarSet(36, 0)
 				setVis{visible=false, allowTargeting=true, anim=8, targets={enemyFormationSlot[1]}}
 				resetMonsterTimer(self)
-				battleFlagSet(0)
+				battleFlagSet(0, true)
 			end--if
 			if not battleFlagGet(0)
 			then
@@ -6098,7 +6098,7 @@ return {
 			if not battleFlagGet(24)
 			and isDead(self)
 			then
-				battleFlagSet(24)
+				battleFlagSet(24, true)
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
@@ -6221,8 +6221,8 @@ return {
 		react=|:|do
 			if wasTargetedWithAction("Steal")
 			then
-				battleFlagSet(108)
-				battleFlagClear(109)
+				battleFlagSet(108, true)
+				battleFlagSet(109, false)
 				setVis{visible=false, allowTargeting=true, anim=0, targets={enemyFormationSlot[0]}}
 				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[1]}}
 				doBattleEvent(15)
@@ -6538,7 +6538,7 @@ return {
 			if isDead(self)
 			and numEnemiesAlive() <= 2
 			then
-				battleFlagSet(0)
+				battleFlagSet(0, true)
 				setVis{visible=false, allowTargeting=false, anim=1, targets={enemyFormationSlot[2]}}
 			end--if
 		end,
@@ -6751,7 +6751,7 @@ return {
 			if battleFlagGet(0)
 			and battleVarGet(3) >= 2
 			then
-				battleFlagClear(0)
+				battleFlagSet(0, false)
 				battleVarSet(36, 0)
 				battleVarSet(3, 0)
 				setTargets("all characters")
@@ -6793,19 +6793,19 @@ return {
 				setTargets(self)
 				pickAttack(7, 7, 2)	-- options: 🔴Bolt 2, 🔴Bolt 2, 🔴Bolt
 				passTurn()
-				battleFlagClear(1)
+				battleFlagSet(1, false)
 				setTargets("nothing")
 				doAttack(238)	-- Battle
 				passTurn()
 				setTargets(self)
 				pickAttack(254, 7, 2)	-- options: nothing, 🔴Bolt 2, 🔴Bolt
-				battleFlagClear(1)
+				battleFlagSet(1, false)
 			end--if
 			pickAttack(185, 2, 7)	-- options: Giga Volt, 🔴Bolt, 🔴Bolt 2
 			passTurn()
 			pickAttack(185, 2, 2)	-- options: Giga Volt, 🔴Bolt, 🔴Bolt
 			passTurn()
-			battleFlagClear(1)
+			battleFlagSet(1, false)
 			pickAttack(7, 2, 2)	-- options: 🔴Bolt 2, 🔴Bolt, 🔴Bolt
 		end,
 		react=|:|do
@@ -6821,7 +6821,7 @@ return {
 			if battleVarGet(36) >= 4
 			and not battleFlagGet(0)
 			then
-				battleFlagSet(0)
+				battleFlagSet(0, true)
 				dialog("Gold Dragon begins toFBstore energy!F")	-- 115
 			end--if
 			if wasTargetedWithAction("Magic")
@@ -6861,7 +6861,7 @@ return {
 			if not battleFlagGet(288)
 			then
 				doAttack(141)	-- CleanSweep
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if battleTimer() < 40
 			then
@@ -6877,7 +6877,7 @@ return {
 				doAttack(25)	-- 🔵Slow
 				setTargets(characterFormationSlot[0])
 				doAttack(158)	-- Rippler
-				battleFlagSet(289)
+				battleFlagSet(289, true)
 			end--if
 			if not battleFlagGet(289)
 			and 0 ~= targetStatus(characterFormationSlot[1]) & (1 << 0x0213)
@@ -6888,7 +6888,7 @@ return {
 				doAttack(25)	-- 🔵Slow
 				setTargets(characterFormationSlot[1])
 				doAttack(158)	-- Rippler
-				battleFlagSet(289)
+				battleFlagSet(289, true)
 			end--if
 			if not battleFlagGet(289)
 			and 0 ~= targetStatus(characterFormationSlot[2]) & (1 << 0x0213)
@@ -6899,7 +6899,7 @@ return {
 				doAttack(25)	-- 🔵Slow
 				setTargets(characterFormationSlot[2])
 				doAttack(158)	-- Rippler
-				battleFlagSet(289)
+				battleFlagSet(289, true)
 			end--if
 			if not battleFlagGet(289)
 			and 0 ~= targetStatus(characterFormationSlot[3]) & (1 << 0x0213)
@@ -6910,7 +6910,7 @@ return {
 				doAttack(25)	-- 🔵Slow
 				setTargets(characterFormationSlot[3])
 				doAttack(158)	-- Rippler
-				battleFlagSet(289)
+				battleFlagSet(289, true)
 			end--if
 			if self.hp < 16384
 			then
@@ -6919,12 +6919,12 @@ return {
 				passTurn()
 				setTargets("nothing")
 				pickAttack(238, 190, 190)	-- options: Battle, Flash Rain, Flash Rain
-				battleFlagClear(289)
+				battleFlagSet(289, false)
 			end--if
 			pickAttack(238, 169, 169)	-- options: Battle, Acid Rain, Acid Rain
 			passTurn()
 			pickAttack(238, 238, 169)	-- options: Battle, Battle, Acid Rain
-			battleFlagClear(289)
+			battleFlagSet(289, false)
 		end,
 		react=|:|do
 			if isDead(self)
@@ -6954,7 +6954,7 @@ return {
 				setTargets(characterFormationSlot[0])
 				doAttack(239)	-- Special
 				dialog("Remove “Rflect”")	-- 118
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if not battleFlagGet(288)
 			and 0 ~= targetStatus(characterFormationSlot[1]) & (1 << 0x0217)
@@ -6962,7 +6962,7 @@ return {
 				setTargets(characterFormationSlot[1])
 				doAttack(239)	-- Special
 				dialog("Remove “Rflect”")	-- 118
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if not battleFlagGet(288)
 			and 0 ~= targetStatus(characterFormationSlot[2]) & (1 << 0x0217)
@@ -6970,7 +6970,7 @@ return {
 				setTargets(characterFormationSlot[2])
 				doAttack(239)	-- Special
 				dialog("Remove “Rflect”")	-- 118
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if not battleFlagGet(288)
 			and 0 ~= targetStatus(characterFormationSlot[3]) & (1 << 0x0217)
@@ -6978,7 +6978,7 @@ return {
 				setTargets(characterFormationSlot[3])
 				doAttack(239)	-- Special
 				dialog("Remove “Rflect”")	-- 118
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if self.hp < 10240
 			then
@@ -6987,18 +6987,18 @@ return {
 				passTurn()
 				setTargets("nothing")
 				pickAttack(15, 9, 15)	-- options: 🔴Flare, 🔴Fire 3, 🔴Flare
-				battleFlagClear(288)
+				battleFlagSet(288, false)
 			end--if
 			pickAttack(5, 179, 5)	-- options: 🔴Fire 2, Fire Ball, 🔴Fire 2
 			passTurn()
 			pickAttack(5, 5, 179)	-- options: 🔴Fire 2, 🔴Fire 2, Fire Ball
-			battleFlagClear(288)
+			battleFlagSet(288, false)
 		end,
 		react=|:|do
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=12, targets={self}}
-				battleFlagClear(288)
+				battleFlagSet(288, false)
 			end--if
 			if wasTargeted()
 			then
@@ -7397,7 +7397,7 @@ return {
 			then
 				setTargets("nothing")
 				doAttack(239)	-- Special
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if onlyOneTypeOfEnemyAlive()
 			then
@@ -7406,7 +7406,7 @@ return {
 				pickAttack(9, 254, 11)	-- options: 🔴Fire 3, nothing, 🔴Bolt 3
 				passTurn()
 				pickAttack(9, 10, 254)	-- options: 🔴Fire 3, 🔴Ice 3, nothing
-				battleFlagClear(288)
+				battleFlagSet(288, false)
 			end--if
 			setTargets(enemyFormationSlot[0])
 			pickAttack(45, 254, 254)	-- options: ⚪Cure, nothing, nothing
@@ -7435,28 +7435,28 @@ return {
 			if not battleFlagGet(288)
 			then
 				dialog("No, really,FBthis is our LAST battle!FBTrust me!F")	-- 81
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 			end--if
 			if battleFlagGet(289)
 			and not battleFlagGet(292)
 			and battleVarGet(0) >= 2
 			then
 				dialog("Ultros:FBI was drowsing the other dayFBwhen Mr. Chupon gnawed onFBmy head!FBHe needed something toFBpolish his teeth on!F")	-- 86
-				battleFlagSet(292)
+				battleFlagSet(292, true)
 			end--if
 			if battleFlagGet(289)
 			and not battleFlagGet(291)
 			and battleVarGet(0) >= 1
 			then
 				dialog("Ultros:FBBetter not irritate him!FBHe gets hungry when he'sFBirritated…F")	-- 82
-				battleFlagSet(291)
+				battleFlagSet(291, true)
 			end--if
 			if battleFlagGet(289)
 			and not battleFlagGet(290)
 			and battleVarGet(0) >= 0
 			then
 				dialog("Ultros:FBMr. Chupon's taciturn,FBbut terribly powerful!F")	-- 84
-				battleFlagSet(290)
+				battleFlagSet(290, true)
 			end--if
 			if battleFlagGet(289)
 			then
@@ -7477,7 +7477,7 @@ return {
 				dialog("Ultros:FBI lose AGAIN!FBWell, today I've brought a pal!FBMr. Chupon! Come on down!F")	-- 83
 				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[0]}}
 				dialog("Chupon:FBFungahhh!F")	-- 87
-				battleFlagSet(289)
+				battleFlagSet(289, true)
 			end--if
 		end,
 	},
@@ -7508,7 +7508,7 @@ return {
 			if not battleFlagGet(0)
 			then
 				makeInvisible(54)
-				battleFlagSet(0)
+				battleFlagSet(0, true)
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
 			passTurn()
@@ -7651,7 +7651,7 @@ return {
 			and not battleFlagGet(105)
 			then
 				addGauToParty()
-				battleFlagSet(105)
+				battleFlagSet(105, true)
 				doBattleEvent(13)
 				endBattle()
 			end--if
@@ -7713,8 +7713,8 @@ return {
 		react=|:|do
 			if wasTargetedWithAction("Steal")
 			then
-				battleFlagSet(109)
-				battleFlagClear(108)
+				battleFlagSet(109, true)
+				battleFlagSet(108, false)
 				setVis{visible=false, allowTargeting=true, anim=0, targets={enemyFormationSlot[2]}}
 				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[3]}}
 				doBattleEvent(14)
@@ -7806,7 +7806,7 @@ return {
 				anim(11, 1, 0)
 				setTargets("nothing")
 				doAttack(20)	-- 🔴Ultima
-				battleFlagClear(288)
+				battleFlagSet(288, false)
 			end--if
 			if self.hp < 32640
 			then
@@ -7826,7 +7826,7 @@ return {
 			then
 				dialog("I'm Atma……FBLeft here since birth…FBForgotten in the river of time…FBI've had an eternity to…FBponder the meaning of things…FBAnd now I have an answer…F")	-- 139
 				anim(11, 1, 0)
-				battleFlagSet(291)
+				battleFlagSet(291, true)
 			end--if
 			pickAttack(9, 10, 204)	-- options: 🔴Fire 3, 🔴Ice 3, S. Cross
 			passTurn()
@@ -7849,7 +7849,7 @@ return {
 			end--if
 			if battleVarGet(3) >= 12
 			then
-				battleFlagSet(288)
+				battleFlagSet(288, true)
 				battleVarSet(3, 0)
 			end--if
 		end,

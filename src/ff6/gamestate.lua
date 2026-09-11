@@ -11,10 +11,6 @@ local vec3 = require 'vec.vec3'
 -- and gameState.client
 local gameState = {}
 
--- keys 0 thru 36 for battle flags 0 thru 295
--- ff6.lua's SaveSlot 'battleVars' overlaps this starting at the 4th byte...
-local battleFlagBytes = gameState.battleFlagBytes := {}
-
 -- keys 0 thru 63 <-> flags 0 thru 511
 local treasureFlagBytes = gameState.treasureFlagBytes := {}
 
@@ -260,31 +256,43 @@ local mapFlagGet = gameState.mapFlagGet := |flagIndex|do
 	end
 end
 
+-- keys 0 thru 36 for battle flags 0 thru 295
+-- ff6.lua's SaveSlot 'battleVars' overlaps this starting at the 4th byte...
+local battleFlagBytes = gameState.battleFlagBytes := {}
+
 --[[
 in everything8215's ff6tool, battle-flags are called "local battle switch"
 and they seem to be 0-295 = 36 bytes
-0-31 are 'local' (reset each battle?)
-32-191 = 'global' 0-159
-32-71 are 'global' 0-39
-	64 == false <=> lost last battle ?
-72-87 are 'conditional' 40-55
-	(are also 'global' 40-55?)
-88 = 'magic only' (fanatics tower)
-89 = double morph duration
-90 = permanent morph (phunbaba)
-91-95 = more 'global' 59-63
-96 = defeated in battle ('global' 64 ... so local, global, and conditionl have different base alignment...)
-97 = "mmmagic?" scene
-...
-111 = global 79
-112-127 = doom gaze HP
-128-135 = cursed shield battle counter
-136-191 = 'global' 104-159
-192-199 = forcefield per element
-200-207 = number of targets
-208-215 = number of types of monsters
-216-278 = 'local'
-288-295 = 'monster flags' (like which of the 6 formation slots are used??)
+In the save file only 20 bytes are saved, so 16 get lost.
+
+BYTE		BIT		DESC
+-- TEMP PER BATTLE: --
+0-3			0-31		'local' (reset each battle?)
+-- GLOBALLY SAVED: --
+4-23		32-191		'global' 0-159
+4-8			32-71		'global' 0-39
+							64 == false <=> lost last battle ?
+9-10		72-87		'conditional' 40-55
+							(are also 'global' 40-55?)
+							(but 'global' just means it gets saved, no script indexes by global right?)
+	... wait, maybe battleFlagGet/Set is by global, i.e. offset by 32?
+11			88			'magic only' (fanatics tower)
+11			89			double morph duration
+11			90			permanent morph (phunbaba)
+11			91-95		more 'global' 59-63
+12			96			defeated in battle ('global' 64 ... so local, global, and conditionl have different base alignment...)
+12			97			"mmmagic?" scene
+			...
+13			111			global 79
+14-15		112-127		doom gaze HP
+16			128-135		cursed shield battle counter
+17-23		136-191		'global' 104-159
+-- TEMP PER BATTLE: --
+24			192-199		forcefield per element
+25			200-207		number of targets
+26			208-215		number of types of monsters
+27-34:6		216-278		'local'
+36			288-295		'monster flags' (like which of the 6 formation slots are used??)
 --]]
 local battleFlagGet = gameState.battleFlagGet := |flagIndex|do
 	if flagIndex == 64 then return true end	-- set to 'false' when you lose the battle
@@ -302,9 +310,22 @@ local battleFlagSet = gameState.battleFlagSet := |flagIndex,value| do
 	end
 end
 
-local battleFlagToggle = gameState.battleFlagToggle := |flagIndex|
-	battleFlagSet(flagIndex, not battleFlagGet(flagIndex))
+-- battle vars overlap battle flags, right?
+-- and battle flags start at byte 0, because the highest i see referenced is 295...
+local battleVarGet = gameState.battleVarGet := |flagIndex|
+	battleFlagBytes[flagIndex]
 
+local battleVarSet = gameState.battleVarSet := |flagIndex, value| do
+	battleFlagBytes[flagIndex] = 0xff & assert.type('number', value)
+end
+local battleVarInc = gameState.battleVarInc := |flagIndex, value| do
+	battleFlagBytes[flagIndex] += value
+	battleFlagBytes[flagIndex] &= 0xff
+end
+local battleVarInc = gameState.battleVarInc := |flagIndex, value| do
+	battleFlagBytes[flagIndex] -= value
+	battleFlagBytes[flagIndex] &= 0xff
+end
 
 -- which of the parties is currently active
 gameState.currentPartyIndex = 1

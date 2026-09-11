@@ -12,6 +12,8 @@ local env = setmetatable({}, {__index=_G})
 setfenv(1, env)
 -- now non-locals will be written to 'env'
 
+local range = require 'ext.range'
+
 -- extra trick to this, with 'act' and 'react' needing lots of state vars, and me not wanting to pass all them as a var each time ...
 -- i'll do a per-thread lookup for context-objects here as well
 -- and then run each act() and react() on a new thread, and prep it in advance
@@ -19,12 +21,13 @@ setfenv(1, env)
 contextPerThread = {}
 ctx=||contextPerThread![coroutine.running()]
 
-local range = require 'ext.range'
-
 local gameState = require 'ff6.gamestate'
 battleFlagGet = gameState.battleFlagGet
 battleFlagSet = gameState.battleFlagSet
-battleFlagToggle = gameState.battleFlagToggle
+battleVarGet = gameState.battleVarGet
+battleVarSet = gameState.battleVarSet
+battleVarInc = gameState.battleVarInc
+battleVarDec = gameState.battleVarDec
 characters = gameState.characters
 
 local eventEnv = require 'ff6.event-env'
@@ -308,6 +311,15 @@ numEnemiesAlive=|...| do
 	end
 	return numAlive
 end
+
+battlePlaceAvailable = |i|do
+end
+
+onlyOneTypeOfEnemyAlive = ||do
+end
+
+-- ???
+battleIndex = {}
 
 -- do they all use the same number codes?
 local getTargetIter=|...|do

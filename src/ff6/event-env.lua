@@ -48,7 +48,6 @@ local formationBattle = gameState!.formationBattle
 sleep = require 'util'.sleep
 battleFlagSet = gameState!.battleFlagSet
 battleFlagGet = gameState!.battleFlagGet
-battleFlagToggle = gameState!.battleFlagToggle
 setMap = gameState!.setMap
 sortObjects = gameState!.sortObjects
 getWalkSpeedFromFF6 = gameState!.getWalkSpeedFromFF6
