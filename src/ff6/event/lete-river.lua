@@ -6,6 +6,8 @@ _0b0498=||do
 	PostBattle()
 	fadeIn()
 end
+
+-- called by map9 & map113
 _0b0486=||do
 	if math.random() < .5 then return _0b0498() end
 end
@@ -15,6 +17,14 @@ _0b04a1=||do
 	PostBattle()
 	fadeIn()
 end
+
+-- called by:
+--	_0b07f2
+-- 		(called _0b07cc
+--			(map114_touch2, _0b05f0
+--				(called by map113_touch0, map113_npc0, map113_npc1))
+--	map9_npc2, map9_npc3, map9_npc4
+--	map113_touch0, map113_npc0, map113_npc1
 _0b048f=||do
 	if math.random() < .5 then return _0b04a1() end
 end

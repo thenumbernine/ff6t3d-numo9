@@ -63,9 +63,9 @@ scriptStopUserControl = ||do
 	local gameState = require 'ff6.gamestate'
 	local client = gameState!.client
 	-- on start thread
-	client.canTurnCamera = userControl
-	client.canControlLeader = userControl
-	client.view.manual = not userControl
+	client.canTurnCamera = false
+	client.canControlLeader = false
+	client.view.manual = true
 	for _,ent in ipairs(gameState.characters) do
 		-- reset walk speed ...
 		ent.walkSpeed = 3.25
@@ -292,7 +292,7 @@ print('setUserControl', value)
 	-- and lete river
 	maybe only refresh controls when setting control to true?
 	--]]
-	--refreshClientControl()
+	refreshClientControl()
 end
 setScreenLocked = |value|do
 -- "false" means "can control" right? no.
@@ -457,19 +457,19 @@ end
 
 -- cmd 0x7b
 restorePreviousParty=||do
-print('restorePreviousParty')
+print('TODO restorePreviousParty')
 end
 
 -- cmd 0x82
 resetPreviousParty=||do
-print('resetPreviousParty')
+print('TODO resetPreviousParty')
 end
 
 -- this is run from object-script mode I guess?
 -- or it can be (for the baddies walking to terra)
 -- but also can be in map npc events like map51_npc3
 curPartySetPos=|x,y|do
-	print('curPartySetPos', x, y)
+print('TODO curPartySetPos', x, y)
 end
 
 --[[
@@ -642,11 +642,11 @@ objEnableCollisionEvent = |objIndex, enabled|do
 	end
 end
 
-objDisableAnimation = |objIndex|do
-end
-
-objEnableAnimation = |objIndex|do
-end
+-- probably turns off/on walking animation for objMove
+-- since objMove controls lete river boat
+-- and otherwise you'd see your party walking through the river
+objDisableAnimation = |objIndex|do end
+objEnableAnimation = |objIndex|do end
 
 -- TODO how is this different from charSetName?
 objSetName = |objIndex, nameIndex|do
@@ -1072,6 +1072,7 @@ end
 
 -- arg is 242-248 ... aka 0xf2-0xf8 ... hmm
 shakeScreen = |arg|do
+print('shakeScreen', arg)
 	gameState.shakeEndTime = time() + .5
 end
 
@@ -1271,10 +1272,15 @@ assert.index(win.lines, currentLine)
 			elseif match'%[PAUSE%]' then 	-- is 'PAUSE' sleep or keypress?
 				waitForPause()
 			elseif match'%[KEYPRESS%]' then	-- this is issue-keypress?
-				waitingForPause = false
+				waitForPause()
+				--waitingForPause = false
 			elseif match'%[KEYPRESS (%d+)%]' then
 				-- what is the arg of [KEYPRESS #]?  the key?
 				-- and how come there's always a [KEYPRESS] following?
+				sleep(
+					(assert(tonumber(last[3]), "failed to parse number from "..text:sub(last[1], last[2])))
+					/ 60
+				)
 			elseif match'%[SLEEP (%d+)%]' then
 				-- sleep in frames or 2x or 4x frames?
 				sleep(

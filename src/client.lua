@@ -559,6 +559,7 @@ end
 
 
 -- expects input to be integer'd
+local hiliteZEps = 1e-2
 local hiliteTileSurface = |stage, x,y,z, color| do
 	color = color or colors.white
 	local a,b,c,d = stage:getBlockSurfacePlane(x,y,z)
@@ -575,26 +576,26 @@ local hiliteTileSurface = |stage, x,y,z, color| do
 	local zRR = -(a *  .5 + b *  .5 + d) / c
 
 	tri3d(
-		x + 0, y + 0, z + .5 + zLL + 1e-2,
-		x + 1, y + 0, z + .5 + zRL + 1e-2,
-		x + 1, y + 1, z + .5 + zRR + 1e-2, color)
+		x + 0, y + 0, z + .5 + zLL + hiliteZEps,
+		x + 1, y + 0, z + .5 + zRL + hiliteZEps,
+		x + 1, y + 1, z + .5 + zRR + hiliteZEps, color)
 	tri3d(
-		x + 1, y + 1, z + .5 + zRR + 1e-2,
-		x + 0, y + 1, z + .5 + zLR + 1e-2,
-		x + 0, y + 0, z + .5 + zLL + 1e-2, color)
+		x + 1, y + 1, z + .5 + zRR + hiliteZEps,
+		x + 0, y + 1, z + .5 + zLR + hiliteZEps,
+		x + 0, y + 0, z + .5 + zLL + hiliteZEps, color)
 
 	line3d(
-		x    , y    , z + .5 + zLL + 1e-2,
-		x + 1, y    , z + .5 + zRL + 1e-2, color, 2)
+		x    , y    , z + .5 + zLL + hiliteZEps,
+		x + 1, y    , z + .5 + zRL + hiliteZEps, color, 2)
 	line3d(
-		x + 1, y    , z + .5 + zRL + 1e-2,
-		x + 1, y + 1, z + .5 + zRR + 1e-2, color, 2)
+		x + 1, y    , z + .5 + zRL + hiliteZEps,
+		x + 1, y + 1, z + .5 + zRR + hiliteZEps, color, 2)
 	line3d(
-		x + 1, y + 1, z + .5 + zRR + 1e-2,
-		x    , y + 1, z + .5 + zLR + 1e-2, color, 2)
+		x + 1, y + 1, z + .5 + zRR + hiliteZEps,
+		x    , y + 1, z + .5 + zLR + hiliteZEps, color, 2)
 	line3d(
-		x    , y + 1, z + .5 + zLR + 1e-2,
-		x    , y    , z + .5 + zLL + 1e-2, color, 2)
+		x    , y + 1, z + .5 + zLR + hiliteZEps,
+		x    , y    , z + .5 + zLL + hiliteZEps, color, 2)
 end
 
 -- static method (so Entity can use it)
@@ -682,7 +683,7 @@ end
 TileWindow.draw3D = |:|do
 	--if (time() * 10) % 2 >= 1 then return end
 	local x,y,z = self.cursorPos:unpack()
-	hiliteTileSurface(self.client:getStage(), x,y,z + 3*epsilon, colors.red)
+	hiliteTileSurface(self.client:getStage(), x,y,z + 3*hiliteZEps, colors.red)
 end
 TileWindow.close = |:|do
 	self.client.view.manual = self.pushViewManual
@@ -850,13 +851,13 @@ TileWithOptionsWindow.draw3D = |:|do
 	-- show area tiles
 	if self.areaTiles then
 		for _,tile in ipairs(self.areaTiles) do
-			hiliteTileSurface(self.client:getStage(), tile.x, tile.y, tile.z + 2 * epsilon, colors.green)
+			hiliteTileSurface(self.client:getStage(), tile.x, tile.y, tile.z + 2 * hiliteZEps, colors.green)
 		end
 	end
 
 	-- show selected tiles
 	for _,tile in ipairs(self.tiles) do
-		hiliteTileSurface(self.client:getStage(), tile.pos.x, tile.pos.y, tile.pos.z + epsilon)
+		hiliteTileSurface(self.client:getStage(), tile.pos.x, tile.pos.y, tile.pos.z + hiliteZEps)
 	end
 	blend(-1)
 end
@@ -2064,6 +2065,71 @@ Client.render = |:|do
 	for _,win in ipairs(winstack) do
 		if win.draw then
 			win:draw()
+		end
+	end
+--]]
+
+--[[ hack for showing party / script state
+	do
+		poke(ramaddr'HD2DFlags', 0)
+		local x, y = 0, 0
+		local newline = ||do
+			x = 0
+			y += 8
+		end
+		local txt = |s|do
+			text(s, x, y, colors.white, colors.clear, 1, 1)
+			x += 8 * #s
+			if x > 8*50 then
+				newline()
+				x = 8
+			end
+		end
+		txt'canTurnCamera=' txt(tostring(self.canTurnCamera)) newline()
+		txt'canControlLeader=' txt(tostring(self.canControlLeader)) newline()
+		txt'view.manual=' txt(tostring(self.view and self.view.manual)) newline()
+		local eventEnv = require 'ff6.event-env'
+		txt'userControl=' txt(tostring(eventEnv.userControl)) newline()
+		txt'screenLocked=' txt(tostring(eventEnv.screenLocked)) newline()
+		local gameState = require 'ff6.gamestate'
+		txt'curParty=' txt(tostring(gameState.currentPartyIndex)) newline()
+		for i,charIndexes in ipairs(gameState.partyCharIndexes) do
+			txt('party['..i..'] = {')
+			local sep = ''
+			for j,charIndex in ipairs(charIndexes) do
+				txt(sep)
+				txt(tostring(charIndex))
+				sep = ', '
+			end
+			txt'}'
+			newline()
+		end
+		for i,army in ipairs(self.armies) do
+			txt('army['..i..'] = {')
+			local sep = ''
+			for j,ent in ipairs(army.ents) do
+				txt(sep)
+				sep = ', '
+				if gameState.view == ent then
+					txt'view'
+				else
+					local charIndex = gameState.characters:findi(ent)
+					if charIndex then
+						txt'#'
+						txt(tostring(charIndex-1))
+					else
+						txt'???'
+					end
+				end
+				if ent.solid then
+					txt' so'
+				end
+				if ent.hidden then
+					txt' hi'
+				end
+			end
+			txt'}'
+			newline()
 		end
 	end
 --]]

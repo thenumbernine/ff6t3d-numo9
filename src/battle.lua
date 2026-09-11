@@ -41,6 +41,11 @@ Battle.init = |:,args|do
 	self.ents = table()
 	for _,army in ipairs(self.armies) do
 		for _,ent in ipairs(army.ents) do
+
+if require 'ff6.gamestate'.view == ent then
+	print('!!! DANGER !!! adding the view to the battle ?!?!?!')
+end
+
 			self.ents:insert(ent)
 			-- remove attributes like death, RemovedFromBattle, etc here?
 		end

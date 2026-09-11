@@ -1092,6 +1092,10 @@ if not self.armies[5] then
 elseif #self.armies[5].ents == 0 then
 	print('!!! DANGER !!! lost armies[5].ents[1], the view-entity')
 end
+-- TODO TODO
+-- when view is lost. view.army still points to armies[5]
+-- but armies[5].ents is empty, and its leader is nil
+
 -- TODO also warn if any characters sprites don't match their jobs (I think something in save() or load() is mixing these up...)
 
 	end

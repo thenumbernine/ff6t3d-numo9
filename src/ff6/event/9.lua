@@ -1,0 +1,276 @@
+return |env|do setfenv(1, env)
+---------------- map9_ ----------------
+-- Blank Map (3 Scenarios)
+
+map9_touch0 = assert(SavePoint)
+
+-- map9 only
+local _0aadd5=||do
+	if not mapFlagGet(811) then return end
+	objSetVisible(18, false)
+	objSetVisible(19, false)
+	objSetVisible(20, false)
+	objSetVisible(49, false)
+	sortObjects()
+end
+
+-- map9 only
+local _0aade5=||do
+	if not mapFlagGet(810) then return end
+	objSetVisible(17, false)
+	objSetVisible(49, false)
+	sortObjects()
+end
+
+-- map9 only
+_0aadc9=||do
+	if not mapFlagGet(809) then return end
+	objSetVisible(16, false)
+	objSetVisible(49, false)
+	sortObjects()
+end
+
+map9_npc0=||do
+	setParentMap{mapIndex=0, dir=1, pos={85, 112}}
+	mapFlagSet(771, false)
+	mapFlagSet(889, false)
+	mapFlagSet(780, true)
+	mapFlagSet(792, true)
+	mapFlagSet(793, true)
+	mapFlagSet(864, true)
+	mapFlagSet(795, true)
+	mapFlagSet(775, true)
+	mapFlagSet(778, false)
+	mapFlagSet(856, false)
+	mapFlagSet(261, true)
+	playSong(29)
+	mapFlagSet(460, true)
+	objSetVisible(13, false)
+	objSetVisible(21, false)
+	_0aadd5()
+	_0aade5()
+	setScreenLocked(true)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 3)
+	end}
+	dialog("[LOCKE] has worked hard to stymie the efforts of the Imperial troops. But now he desperately needs to escape.", {hideBG=true})
+	sleep(2)
+	fadeOut()
+	waitForFade()
+	charSetParty(1, 1)
+	charSetParty(13, 0)
+	createObj(1)
+	deleteObj(13)
+	objStatusAnd(1, 0x4008)
+	objIncHP(1, math.huge)
+	objIncMP(1, math.huge)
+	partySetChars(1, 255, 255, 255)
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setUserControl(false)
+	setMap{mapIndex=75, zUpper=true, dir=0, pos={0x30, 0x2b}, noFadeIn=true, async=true}
+	objSetVisible(1, true)
+	objScript{objIndex=1, cb=|objIndex|do
+		objSetPos(objIndex, 52, 36)
+	end}
+	objScript{objIndex=33, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 52, 36)
+	end}
+	fadeIn()
+	waitForFade()
+	objScript{objIndex=1, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 8)
+		changeLayerPriority(2)
+		objMove(objIndex, 3, 4)
+		objMove(objIndex, 0, 1)
+		objAction(objIndex, 10, false)
+		objSetSpeed(objIndex, 2)
+		sleep(40/15)
+		objSetDir(objIndex, 2)
+		sleep(16/15)
+		objAction(objIndex, 35, true)
+	end}
+	objScript{objIndex=33, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		sleep(16/15)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 3, 1)
+		sleep(24/15)
+		objSetDir(objIndex, 2)
+		sleep(6/15)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=33, block=true, cb=|objIndex|do
+		sleep(2/15)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 0, 6)
+	end}
+	setScreenLocked(false)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 2)
+		changeLayerPriority(0)
+	end}
+	_0aebc1()
+	dialog("[LOCKE]: Nuts!\nGotta get to Narshe on the fly…", {bottomOfScreen=true})
+	setUserControl(true)
+end
+
+map9_start=||do
+	playSong(0)
+end
+
+map9_npc2=map9_npc3:=map9_npc4:=||do
+	objSetVisible(21, false)
+	_0aadc9()
+	_0aade5()
+	objStatusAnd(0, 0x4004)
+	objIncHP(0, math.huge)
+	objIncMP(0, math.huge)
+	objStatusAnd(4, 0x4004)
+	objIncHP(4, math.huge)
+	objIncMP(4, math.huge)
+	objStatusAnd(14, 0x4004)
+	objIncHP(14, math.huge)
+	objIncMP(14, math.huge)
+	setScreenLocked(true)
+	objSetVisible(13, false)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 2, 2)
+	end}
+	setScreenLocked(false)
+	dialog("Fleeing the Empire's troops,\nBanon, [EDGAR] and [TERRA] ride the rapids toward Narshe.\nBut the going won't be easy…", {hideBG=true})
+	sleep(1/2)
+	createObj(0)
+	charSetParty(0, 1)
+	charSetParty(13, 0)
+	deleteObj(13)
+	createObj(14)
+	charSetParty(14, 1)
+	createObj(4)
+	charSetParty(4, 1)
+	fadeOut()
+	waitForFade()
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setMap{mapIndex=113, dir=0, pos={0x68, 0x3d}, useStartEvent=true, async=true}
+	objSetVehicle(0, 3, true)
+	objSetVehicle(4, 3, true)
+	objSetVehicle(14, 3, true)
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 5)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 0)
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 7)
+		objMoveDiag(objIndex, 6)
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 2)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+	end}
+	objWaitFor(49)
+	eventBattle{eventBattleOptionsIndex=8, background=13}
+	PostBattle()
+	fadeIn()
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 1, 3)
+		objMoveDiag(objIndex, 5)
+		objMove(objIndex, 0, 2)
+		objMoveDiag(objIndex, 4)
+		objMove(objIndex, 1, 2)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 4)
+		objMove(objIndex, 0, 6)
+	end}
+	objWaitFor(49)
+	_0b048f()
+	objScript{objIndex=49, cb=|objIndex|do
+		objMoveDiag(objIndex, 11)
+		objMoveDiag(objIndex, 11)
+		objMove(objIndex, 0, 7)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 4)
+		objMove(objIndex, 0, 8)
+		objMove(objIndex, 0, 1)
+		objMoveDiag(objIndex, 11)
+		objMove(objIndex, 0, 2)
+		objMoveDiag(objIndex, 3)
+		objMove(objIndex, 0, 6)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+	end}
+	objWaitFor(49)
+	_0b0486()
+	objScript{objIndex=49, cb=|objIndex|do
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMove(objIndex, 0, 3)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 3)
+	end}
+	objWaitFor(49)
+	objSetVehicle(0, 0, false)
+	objSetVehicle(4, 0, false)
+	objSetVehicle(14, 0, false)
+	setUserControl(true)
+	setMap{mapIndex=0, dir=3, pos={0x5d, 0x29}}
+	endScript()
+end
+map9_npc1=||do
+	objSetVisible(21, false)
+	_0aadc9()
+	_0aadd5()
+	setScreenLocked(true)
+	objSetVisible(13, false)
+	charSetParty(13, 0)
+	deleteObj(13)
+	sortObjects()
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 1, 3)
+	end}
+	setScreenLocked(false)
+	dialog("What dire fate has befallen [SABIN], who fell from the raft after the fight with Ultros?…", {hideBG=true})
+	fadeOutSong{speed=128}
+	sleep(2)
+	fadeOut(8)
+	waitForFade()
+	createObj(5)
+	charSetParty(5, 1)
+	objStatusAnd(5, 0x4004)
+	objIncHP(5, math.huge)
+	objIncMP(5, math.huge)
+	partySetChars(5, 255, 255, 255)
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	mapFlagSet(460, false)
+	setMap{mapIndex=0, dir=2, pos={0xa1, 0x24}, async=true}
+	endScript()
+end
+
+end	-- setfenv

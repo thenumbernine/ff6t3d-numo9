@@ -17,7 +17,13 @@ require 'ff6.event.common'(env)
 
 -- this has the playback of maps 23, 20, 244, 18, 19
 require 'ff6.event.start'(env)
---require 'ff6.event.5'(env)	-- game over / black generic stage
+--require 'ff6.event.5'(env)	-- Empty (Mog Narration)
+
+-- here instead of further below because it is used by:
+-- 	9: 3-way split stage
+-- 	30: narshe
+-- 	75: south figaro
+require 'ff6.event.story-3-fork'(env)
 
 -- Narshe, intro:
 require 'ff6.event.narshe'(env)
@@ -40,7 +46,7 @@ require 'ff6.event.107'(env)	-- Narshe: Beginner's House (right room)
 require 'ff6.event.244'(env)	-- Vector: Upper Castle Exterior
 require 'ff6.event.250'(env)	-- Vector: Castle Interior
 
--- World Map:
+-- World Map, Narshe to Figaro Castle:
 require 'ff6.event.0'(env)		-- World of Balance
 --require 'ff6.event.14'(env)	-- Chocobo Stable: Exterior (WoB)
 require 'ff6.event.15'(env)		-- Chocobo Stable: Interior
@@ -55,6 +61,7 @@ require 'ff6.event.60'(env)		-- Figaro Castle: Library
 require 'ff6.event.61'(env)		-- Figaro Castle: Switch Room and Prison
 --require 'ff6.event.54'(env)	-- Figaro Castle: Submerging
 --require 'ff6.event.56'(env)	-- Figaro Castle: Empty Desert
+--requrie 'ff6.event.67'(env)	-- Figaro Castle: Night Time
 
 -- Cave To South Figaro
 require 'ff6.event.71'(env)		-- Cave to South Figaro: Outside
@@ -71,7 +78,7 @@ require 'ff6.event.75'(env)		-- South Figaro: Exterior (WoB)
 require 'ff6.event.76'(env)		-- South Figaro: Inn/Relic Shop
 require 'ff6.event.77'(env)		-- South Figaro: Arsenal
 require 'ff6.event.78'(env)		-- South Figaro: Cafe
---79	South Figaro: Unused
+--79	South Figaro (Unused)
 require 'ff6.event.80'(env)		-- South Figaro: Chocobo Stable
 require 'ff6.event.81'(env)		-- South Figaro: Rich Man's House
 --82	South Figaro: Interior (Unused)
@@ -83,6 +90,7 @@ require 'ff6.event.86'(env)		-- South Figaro: Other Rooms
 require 'ff6.event.88'(env)		-- South Figaro: Basement Save Point
 --require 'ff6.event.89'(env)	-- South Figaro: Basement Treasure Rooms
 require 'ff6.event.91'(env)		-- South Figaro: Docks
+--220	South Figaro: Docks (Unused)
 
 -- Mt Kolts:
 require 'ff6.event.95'(env)		-- Mt. Kolts: Entrance
@@ -93,7 +101,7 @@ require 'ff6.event.97'(env)		-- Mt. Kolts: Upper Exterior
 require 'ff6.event.103'(env)	-- Mt. Kolts: Save Point
 require 'ff6.event.98'(env)		-- Mt. Kolts: Vargas' Area
 require 'ff6.event.101'(env)	-- Mt. Kolts: Exit
---99	Mt. Kolts: Unused
+--99	Mt. Kolts (Unused)
 
 -- Returner's Hideout:
 require 'ff6.event.returners-hideout'(env)
@@ -108,93 +116,31 @@ require 'ff6.event.lete-river'(env)
 require 'ff6.event.113'(env)	-- Lete River: Exterior
 require 'ff6.event.114'(env)	-- Lete River: Caves
 
--- next ... three way fork in story
-require 'ff6.event.story-3-fork'(env)
-
-
-
--- TODO everything beneath this line...
 -- 3-split choose-your-adventure...
---require 'ff6.event.70'(env)		-- cave to south figaro (locke/celes)
+require 'ff6.event.9'(env)		-- Blank Map (3 Scenarios)
+--[[ TODO everything beneath this line...
 
+-- locke's scenerio:
+69	Cave to South Figaro (Locke/Celes)
+70	Cave to South Figaro: Turtle Room (Locke/Celes)
 
---[[ from everything8215's ff6tools:
-(what's left)
-1	World of Ruin
-2	Serpent Trench
-3	Empty
-4	Empty (Shadow's Dream)
-5	Empty (Mog Narration)
-6	Blackjack: Exterior
-7	Blackjack: Interior
-8	Blackjack: Parlor
-9	Blank Map (3 Scenarios)
-10	Blackjack: Exterior (Cutscenes)
-11	Falcon: Exterior
-12	Falcon: Interior
-13	Blackjack: Exterior (Breaking Apart)
-16	Chocobo Stable: Exterior (WoR)
-17	Falcon: Exterior (Cutscenes)
-21	Narshe: North Exterior (WoB)
-22	Narshe: Hills Maze (WoB)
-24	Narshe: Weapon Shop
-25	Narshe: Armor Shop
-26	Narshe: Item Shop
-27	Narshe: Relic Shop
-28	Narshe: Inn
-29	Narshe: Cafe
-31	Narshe: Chocobo Stable
-32	Narshe: South Exterior (WoR)
-33	Narshe: North Exterior (WoR)
-34	Narshe: Hills Maze (WoR)
-35	Narshe: Cliffs (WoR)
-36	Narshe: North Caves (WoR)
-37	Narshe: 3-Party Cave (WoR)
-38	Narshe: South Caves (WoR)
-40	Narshe: Caves (Unused)
-43	Narshe: Tritoch's Cave (WoB)
-44	Narshe: Moogle Cave (WoR)
-45 	ing
-46 	ing
-47	South Figaro: Exterior (Sneaking Out)
+-- banon's scenerio
 48	Narshe: Cave to Checkpoint (WoB)
 49	Narshe: Checkpoint Cave (WoB)
 52	Narshe: Moogle Cave (WoB)
-53	Cave to South Figaro: Siegfried's Tunnel
-62	Figaro Castle: Upper Basement
-63	Figaro Castle: Lower Basement
-64	Figaro Castle: Engine Room
-65	Figaro Castle: Treasury
-66	Figaro Castle: Basement Treasure Room
-67	Figaro Castle: Night Time
-68	Cave to South Figaro (WoR)
-69	Cave to South Figaro (Locke/Celes)
-70	Cave to South Figaro: Turtle Room (Locke/Celes)
-74	South Figaro: Exterior (WoR)
-90	Cave to South Figaro: Turtle Room (WoR)
-92	South Figaro: Cave Behind Turtle
+--40	Narshe: Caves (Unused)
+
+-- sabin's scenerio
 115	Crazy Old Man's House: Exterior (WoB)
 116	Crazy Old Man's House: Interior
+
 117	Imperial Camp: On Foot
-118	missing
 119	Imperial Camp: Magitek Armor
 120	Doma Castle: Exterior (Imperial Siege)
 121	Doma Castle: Exterior (Poisoning)
-122	missing
 123	Doma Castle: Interior
 124	Doma Castle: Cyan's Room
-125	Doma Castle: Exterior (Cyan's Dream)
-126	Doma Castle: Interior (Cyan's Dream)
-127	Duncan's House: Exterior
-128	Duncan's House: Interior
-129	Mountaintop (Ending)
-130	Phantom Forest (Ending)
-131	Crazy Old Man's House: Exterior (WoR)
-132	Phantom Forest: Main Area
-133	Phantom Forest: Recovery Spring
-134	Phantom Forest: Fork
-135	Phantom Forest: Path to Phantom Train
-136	Mountain Waterfall (Ending)
+
 137	Phantom Train: Platform (After Train Leaves)
 138	Phantom Train: Platform (Party Gets Off)
 139	Phantom Train: Platform (Dead People Get On)
@@ -206,18 +152,88 @@ require 'ff6.event.story-3-fork'(env)
 145	Phantom Train: Seating Cars
 146	Phantom Train: Caboose Room and Engine Room
 147	Phantom Train: Dining Car
-148	Mobliz: Exterior (Light of Judgement)
 149	Phantom Train: Seating Car with Switch
-150	Mobliz: Cave 2
 151	Phantom Train: Hallway
 152	Phantom Train: Caboose
 153	Phantom Train: Small Rooms
-154	Mobliz: Cave 1
+
+130	Phantom Forest (Ending)
+132	Phantom Forest: Main Area
+133	Phantom Forest: Recovery Spring
+134	Phantom Forest: Fork
+135	Phantom Forest: Path to Phantom Train
+
 155	Baren Falls: Interior
 156	Baren Falls: Exterior
+159	Baren Falls: Riverbank
+
+2	Serpent Trench
+175	Serpent Trench: Caves
+
+47	South Figaro: Exterior (Sneaking Out)
+
+-- after the 3-way-split joins
+21	Narshe: North Exterior (WoB)
+22	Narshe: Hills Maze (WoB)
+24	Narshe: Weapon Shop
+25	Narshe: Armor Shop
+26	Narshe: Item Shop
+27	Narshe: Relic Shop
+28	Narshe: Inn
+29	Narshe: Cafe
+31	Narshe: Chocobo Stable
+43	Narshe: Tritoch's Cave (WoB)
+--]]
+
+--[[ from everything8215's ff6tools:
+(what's left)
+1	World of Ruin
+3	Empty
+4	Empty (Shadow's Dream)
+6	Blackjack: Exterior
+7	Blackjack: Interior
+8	Blackjack: Parlor
+10	Blackjack: Exterior (Cutscenes)
+11	Falcon: Exterior
+12	Falcon: Interior
+13	Blackjack: Exterior (Breaking Apart)
+16	Chocobo Stable: Exterior (WoR)
+17	Falcon: Exterior (Cutscenes)
+32	Narshe: South Exterior (WoR)
+33	Narshe: North Exterior (WoR)
+34	Narshe: Hills Maze (WoR)
+35	Narshe: Cliffs (WoR)
+36	Narshe: North Caves (WoR)
+37	Narshe: 3-Party Cave (WoR)
+38	Narshe: South Caves (WoR)
+44	Narshe: Moogle Cave (WoR)
+45 	missing
+46 	missing
+118	missing
+122	missing
+53	Cave to South Figaro: Siegfried's Tunnel
+62	Figaro Castle: Upper Basement
+63	Figaro Castle: Lower Basement
+64	Figaro Castle: Engine Room
+65	Figaro Castle: Treasury
+66	Figaro Castle: Basement Treasure Room
+68	Cave to South Figaro (WoR)
+74	South Figaro: Exterior (WoR)
+90	Cave to South Figaro: Turtle Room (WoR)
+92	South Figaro: Cave Behind Turtle
+125	Doma Castle: Exterior (Cyan's Dream)
+126	Doma Castle: Interior (Cyan's Dream)
+127	Duncan's House: Exterior
+128	Duncan's House: Interior
+129	Mountaintop (Ending)
+131	Crazy Old Man's House: Exterior (WoR)
+136	Mountain Waterfall (Ending)
+
+148	Mobliz: Exterior (Light of Judgement)
+150	Mobliz: Cave 2
+154	Mobliz: Cave 1
 157	Mobliz: Exterior (WoB)
 158	Mobliz: Exterior (WoR)
-159	Baren Falls: Riverbank
 160	Mobliz: Inn
 161	Mobliz: Arsenal
 162	Mobliz: Relic Shop
@@ -233,7 +249,6 @@ require 'ff6.event.story-3-fork'(env)
 172	Nikeah: Cafe
 173	Nikeah: Chocobo Stable
 174	Phantom Forest (Shadow's Dream)
-175	Serpent Trench: Caves
 176	Mt. Zozo: Bridge
 177	Mt. Zozo: Treasure Cliff
 178	Mt. Zozo: Cliff to Cyan's Cave
@@ -250,8 +265,8 @@ require 'ff6.event.story-3-fork'(env)
 189	Kohlingen: Exterior (WoR)
 190	Lete River: Exterior (Ending)
 191	Kohlingen: Inn
-192	Kohlingen: Unused
-193	Kohlingen: Unused
+192	Kohlingen (Unused)
+193	Kohlingen (Unused)
 194	Kohlingen: General Store
 195	Kohlingen: Crazy Man's House
 196	Maranda: Lola's House
@@ -278,7 +293,6 @@ require 'ff6.event.story-3-fork'(env)
 217	Esper World: Exterior
 218	Esper World: Cave to Exit
 219	Esper World: Interior
-220	South Figaro: Docks (Unused)
 221	Zozo: Exterior
 222	missing
 223	missing
@@ -321,7 +335,7 @@ require 'ff6.event.story-3-fork'(env)
 262	Magitek Factory: Upper Room
 263	Magitek Factory: Lower Room
 264	Magitek Factory: Garbage Room
-265	Magitek Factory: Unused
+265	Magitek Factory (Unused)
 266	Magitek Research Facility: Elevator
 267	Kefka's Tower: Stairway (Unused)
 268	Magitek Research Facility: Tube Room (Ending)
@@ -435,7 +449,7 @@ require 'ff6.event.story-3-fork'(env)
 376	Floating Island: Exterior (Start of Collapse)
 377	Imperial Base: Exterior
 378	Imperial Base: Interior
-379	Imperial Base: Unused
+379	Imperial Base (Unused)
 380	Floating Island: Parallax Only
 381	missing
 382	Cave to the Sealed Gate: 1st Cave
