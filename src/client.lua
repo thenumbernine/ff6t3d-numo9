@@ -1793,13 +1793,18 @@ Client.update = |:|do
 	-- handle map transitions here
 	-- see if we walked outside the stage
 	if not ent.battle
-	and stage.onClientStep
 	and (
 		math.floor(ent.lastpos.x) ~= math.floor(ent.pos.x)
 		or math.floor(ent.lastpos.y) ~= math.floor(ent.pos.y)
 		or math.floor(ent.lastpos.z) ~= math.floor(ent.pos.z)
 	) then
-		stage:onClientStep(ent)
+		-- clear this flag every step
+		local gameState = require 'ff6.gamestate'
+		gameState.mapFlagSet(gameState.mapFlagIndex.clearWhenPartySteps, false)
+
+		if stage.onClientStep then
+			stage:onClientStep(ent)
+		end
 	end
 
 	if not ent.battle

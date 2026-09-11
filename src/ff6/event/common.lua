@@ -522,12 +522,12 @@ end
 
 --_0c9aeb:
 SavePoint=||do
-	if mapFlagGet(mapFlagIndex.somethingAboutSavePoints_437) then
+	if mapFlagGet(mapFlagIndex.clearWhenPartySteps) then
 		return
 	elseif mapFlagGet(mapFlagIndex.somethingAboutSavePoints_307) then
 		playSound(209)
 		flashScreenColor(128)
-		mapFlagSet(mapFlagIndex.somethingAboutSavePoints_437, true)
+		mapFlagSet(mapFlagIndex.clearWhenPartySteps, true)
 		mapFlagSet(mapFlagIndex.partyIsOnASavePoint, true)
 		setUserControl(true)
 	else
@@ -535,7 +535,7 @@ SavePoint=||do
 		playSound(209)
 		flashScreenColor(128)
 		sleep(1)
-		mapFlagSet(mapFlagIndex.somethingAboutSavePoints_437, true)
+		mapFlagSet(mapFlagIndex.clearWhenPartySteps, true)
 		mapFlagSet(mapFlagIndex.somethingAboutSavePoints_307, true)
 		mapFlagSet(mapFlagIndex.partyIsOnASavePoint, true)
 		dialog"An eerie glow surrounds you.[CLEAR]Want info about Save Points?\n [PROMPT] Yes\n [PROMPT] No"
