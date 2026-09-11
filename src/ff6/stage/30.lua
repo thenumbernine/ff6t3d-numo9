@@ -391,12 +391,12 @@ return {
 			items = {items['💍Earrings']},
 		}
 
-		-- maps[30].treasures[7] = {pos={x=80, y=12}, flag=9, empty=true, unknown_2_7=1}
+		-- maps[30].treasures[7] = {pos={x=80, y=12}, flag=9, GP=5000}
 		Treasure{
 			stage = stage,
 			standPos = vec3(80, 51, 0),
 			treasureFlagIndex = 9,
-			treasureEmpty = true,
+			gold = 5000,
 		}
 
 		-- maps[30].treasures[8] = {pos={x=105, y=14}, flag=10, item="Elixir"}

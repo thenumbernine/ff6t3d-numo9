@@ -42,12 +42,12 @@ return {
 			items = {items['💍Cherub Down']},
 		}
 
-		-- maps[378].treasures[2] = {pos={x=49, y=44}, flag=112, empty=true, unknown_2_7=1}
+		-- maps[378].treasures[2] = {pos={x=49, y=44}, flag=112, GP=8000}
 		Treasure{
 			stage = stage,
 			standPos = vec3(49, 19, 0),
 			treasureFlagIndex = 112,
-			treasureEmpty = true,
+			gold = 8000,
 		}
 
 		-- maps[378].treasures[3] = {pos={x=51, y=44}, flag=113, item="Ether"}
@@ -66,12 +66,12 @@ return {
 			items = {items['💍Wall Ring']},
 		}
 
-		-- maps[378].treasures[5] = {pos={x=56, y=44}, flag=115, empty=true, unknown_2_7=1}
+		-- maps[378].treasures[5] = {pos={x=56, y=44}, flag=115, GP=13000}
 		Treasure{
 			stage = stage,
 			standPos = vec3(56, 19, 0),
 			treasureFlagIndex = 115,
-			treasureEmpty = true,
+			gold = 13000,
 		}
 
 		-- maps[378].treasures[6] = {pos={x=52, y=45}, flag=116, item="💍RunningShoes"}
@@ -90,12 +90,12 @@ return {
 			items = {items['Elixir']},
 		}
 
-		-- maps[378].treasures[8] = {pos={x=53, y=46}, flag=118, empty=true, unknown_2_7=1}
+		-- maps[378].treasures[8] = {pos={x=53, y=46}, flag=118, GP=20000}
 		Treasure{
 			stage = stage,
 			standPos = vec3(53, 17, 0),
 			treasureFlagIndex = 118,
-			treasureEmpty = true,
+			gold = 20000,
 		}
 
 		-- maps[378].treasures[9] = {pos={x=49, y=47}, flag=119, item="💍Cure Ring"}

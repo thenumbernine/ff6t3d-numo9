@@ -338,7 +338,7 @@ these are all outside vs inside flags:
 		elseif t.type == 2 then
 			--f:write('\t\t\t', "itemIndex="..t.battleOrItemOrGP..',\n')
 			f:write('\t\t\t', "items = {items['"..game.itemNames[t.battleOrItemOrGP].."']},\n")
-		elseif t.type == 3 then
+		elseif t.type == 4 then
 			f:write('\t\t\t', "gold = "..(t.battleOrItemOrGP * 100)..",\n")
 		else
 			error("error('TODO t.type=="..tostring(t.type).."',")

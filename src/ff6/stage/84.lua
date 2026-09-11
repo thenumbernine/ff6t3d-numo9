@@ -26,28 +26,28 @@ return {
 			onAct = |...| npcAct("map84_npc0", ...)
 		}
 
-		-- maps[84].treasures[0] = {pos={x=7, y=52}, flag=26, empty=true, unknown_2_7=1}
+		-- maps[84].treasures[0] = {pos={x=7, y=52}, flag=26, GP=500}
 		Treasure{
 			stage = stage,
 			standPos = vec3(7, 11, 0),
 			treasureFlagIndex = 26,
-			treasureEmpty = true,
+			gold = 500,
 		}
 
-		-- maps[84].treasures[1] = {pos={x=21, y=56}, flag=27, empty=true, unknown_2_7=1}
+		-- maps[84].treasures[1] = {pos={x=21, y=56}, flag=27, GP=1500}
 		Treasure{
 			stage = stage,
 			standPos = vec3(21, 7, 0),
 			treasureFlagIndex = 27,
-			treasureEmpty = true,
+			gold = 1500,
 		}
 
-		-- maps[84].treasures[2] = {pos={x=12, y=55}, flag=28, empty=true, unknown_2_7=1}
+		-- maps[84].treasures[2] = {pos={x=12, y=55}, flag=28, GP=1000}
 		Treasure{
 			stage = stage,
 			standPos = vec3(12, 8, 0),
 			treasureFlagIndex = 28,
-			treasureEmpty = true,
+			gold = 1000,
 		}
 
 		-- maps[84].treasures[3] = {pos={x=22, y=55}, flag=29, empty=true}
