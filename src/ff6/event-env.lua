@@ -282,6 +282,7 @@ refreshClientControl = ||do
 	gameState.client.view.manual = not value
 end
 setUserControl = |value|do
+print('setUserControl', value)
 	-- "true" means "can control" right?
 	-- idk that this is what I think it is ...
 	-- this is called before entering the 3-party battle...
@@ -1201,7 +1202,10 @@ assert.index(win.lines, currentLine)
 			-- handle unicodes
 			-- handle commands
 			if match'%[END%]' then
-				win:close()
+				-- only close if there were no prompts
+				if currentPromptIndex == 1 then
+					win:close()
+				end
 				break
 			elseif text:sub(i, i-1+#('”')) == '”' then
 				i += #('”')
