@@ -264,6 +264,7 @@ giveItem = |item|do
 		item = require 'dbgen'.getItem(item)
 		if not item then return end	-- or warn or error?
 	elseif type(item) == 'string' then
+		local items = require 'items'
 		item = items![item]	-- or warn?
 	else
 		error("idk how to giveItem "..tostring(item))
@@ -1014,8 +1015,8 @@ restoreGame = ||do print'restoreGame' end
 
 --[[
 args:
-	mapIndex
-	dir
+	mapIndex = #
+	dir = #
 	pos = {x,y}
 --]]
 setParentMap = |args|do
@@ -1402,8 +1403,67 @@ waitForDialogWindow=|| do
 end
 
 
+openShopMenu = |shopIndex|do
+	-- TODO this better
+	local shop = require 'ff6.shops'[1+shopIndex]
+	if not shop then
+		return print("!!! WARNING !!! couldn't find shop "..tostring(shopIndex))
+	end
+
+	local client = gameState.client
+	local player = client.player
+
+	local modifier = 1
+	if shop.modifier then
+		-- either not a royal shop
+		if not shop.modRoyalsOnly
+		-- or if we have sabin or edgar
+		or client.army.ents:findi(gameState.characters[5])
+		or client.army.ents:findi(gameState.characters[6])
+		then
+			modifier = shop.modifier
+		end
+	end
+
+	local items = require 'items'
+	local Window = require 'window'
+	local win, refreshWin
+	win = Window{
+		client = client,
+	}
+	refreshWin = ||
+		win:setLines(
+			table{
+				{
+					text = shop.shopType..' shop',
+					cantSelect = true,
+				},
+				{
+					text = '',
+					cantSelect = true,
+				},
+			}:append(table.mapi(shop, |itemName| items![itemName])
+			:mapi(|item| do
+				local count = select(2, player.backpack:findi(nil, |entry| entry.item == item))?.count ?? 0
+				local itemPrice = math.ceil(item.price * modifier)
+				return {
+					text = 'x'..count..' $'..itemPrice..' '..item.name,
+					onSelect = |win|do
+						if player.gold < itemPrice then
+							client:dialog'Not enough GP!'
+						else
+							player:addItem(item)
+						end
+						refreshWin()
+					end,
+				}
+			end))
+		)
+	refreshWin()
+	win:doModal()
+end
+
 openSelectPartyMenu = |...|print('openSelectPartyMenu', ...)
-openShopMenu = |shopIndex|print('openShopMenu', shopIndex)
 openColosseumMenu = ||print('openColosseumMenu')
 colosseumBattle = ||print'colosseumBattle'
 openFinalBattleMenu = ||print('openFinalBattleMenu')

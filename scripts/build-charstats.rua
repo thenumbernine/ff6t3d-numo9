@@ -1,7 +1,5 @@
 #!/usr/bin/env rua
---[[
-generates src/charstats.lua
---]]
+-- generates src/charstats.lua
 
 local gamepath = arg[1]
 local game = gamepath and require 'ff6'((assert(path(gamepath):read())))

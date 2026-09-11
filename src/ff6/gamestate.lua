@@ -466,17 +466,6 @@ gameState.parentMapPos = vec2(84, 33)
 --[[
 args:
 	mapIndex = #
-	dir = #
-	pos = {x, y}
---]]
-gameState.setParentMap = |args|do
-	gameState.parentMapIndex = args!.mapIndex
-	gameState.parentMapPos:set(args!.pos)
-end
-
---[[
-args:
-	mapIndex = #
 	zUpper = true/false
 	showTitle = true/false
 	dir = #
@@ -545,9 +534,7 @@ print('setMap mapIndex='..tostring(mapIndex)
 			local sx, sy = peekl(voxelmapAddr), peekl(voxelmapAddr+4)
 			gameState.parentMapPos:set(
 				gameState.view.standPos.x,
-				--sy-1-gameState.view.standPos.y
-				--...getting trouble walking out of narshe at first...
-				sy-gameState.view.standPos.y
+				sy-1-gameState.view.standPos.y
 			)
 			print('setMap setting parent mapIndex', gameState.parentMapIndex, gameState.parentMapPos)
 		end
