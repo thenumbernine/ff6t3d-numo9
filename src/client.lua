@@ -2069,8 +2069,8 @@ Client.render = |:|do
 	end
 --]]
 
---[[ hack for showing party / script state
-	do
+-- [[ hack for showing party / script state
+	if key'p' then
 		poke(ramaddr'HD2DFlags', 0)
 		local x, y = 0, 0
 		local newline = ||do

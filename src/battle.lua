@@ -1418,7 +1418,7 @@ Battle.castSpell = |:, caster, tile, spell|do
 	end
 end
 
-Battle.stealFrom = |:,target, thief|do
+Battle.stealFrom = |:, target, thief|do
 	local otherPlayer = target?.army?.player
 	if not otherPlayer then
 print('Battle.stealFrom - otherPlayer missing')
@@ -1434,6 +1434,8 @@ print('Battle.stealFrom - otherPlayer missing')
 print('Battle.stealFrom - otherPlayer has no items')
 		return
 	end
+
+	-- TODO check target.rareSteal, target.commonSteal
 
 	local chance = thief:stat'level' - target:stat'level' + 50
 print('Battle.stealFrom chance', chance)

@@ -281,6 +281,8 @@ refreshClientControl = ||do
 	gameState.client.canControlLeader = value
 	gameState.client.view.manual = not value
 end
+
+-- maybe this is the variable that really determines whether the view tracks the party or not?
 setUserControl = |value|do
 print('setUserControl', value)
 	-- "true" means "can control" right?
@@ -573,7 +575,7 @@ objAction = |objIndex, actionIndex, hflip| do
 		-- ... for how long?
 		obj:runAnim(
 			info.seq,
-			6,	-- how many anim frames?
+			1,	-- how many anim frames?
 			6	-- anim fps?
 		)
 		--obj.seq = info.seq

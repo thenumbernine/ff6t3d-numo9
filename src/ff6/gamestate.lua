@@ -92,6 +92,7 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	-- gets cleared when you open "save" menu in the world map.
 	clearWhenPartySteps = 437,
 	-- 438 = affects Narshe ... seems to get set when I save on the world map?
+	-- also this not being set prevents locke from walking in Figaro Castle kefka scene
 
 	notEnoughGP = 446,
 	partyIsOnASavePoint = 447,
@@ -544,7 +545,9 @@ print('setMap mapIndex='..tostring(mapIndex)
 			local sx, sy = peekl(voxelmapAddr), peekl(voxelmapAddr+4)
 			gameState.parentMapPos:set(
 				gameState.view.standPos.x,
-				sy-1-gameState.view.standPos.y
+				--sy-1-gameState.view.standPos.y
+				--...getting trouble walking out of narshe at first...
+				sy-gameState.view.standPos.y
 			)
 			print('setMap setting parent mapIndex', gameState.parentMapIndex, gameState.parentMapPos)
 		end
