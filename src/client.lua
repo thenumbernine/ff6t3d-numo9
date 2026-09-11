@@ -1800,7 +1800,18 @@ Client.update = |:|do
 	) then
 		-- clear this flag every step
 		local gameState = require 'ff6.gamestate'
+		--[[ my stupid debug print prints every frame ...
 		gameState.mapFlagSet(gameState.mapFlagIndex.clearWhenPartySteps, false)
+		-]]
+		-- [[ so this instead for now ...
+		do
+			local flagIndex = gameState.mapFlagIndex.clearWhenPartySteps
+			local k = flagIndex>>3
+			local mask = 1<<(flagIndex&7)
+			gameState.mapFlagBytes[k] ??= 0
+			gameState.mapFlagBytes[k] &= ~mask
+		end
+		--]]
 
 		if stage.onClientStep then
 			stage:onClientStep(ent)

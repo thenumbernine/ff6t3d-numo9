@@ -78,7 +78,158 @@ map114_touch3=||do
 	end}
 	objWaitFor(49)
 	setMap{mapIndex=113, dir=0, pos={0x49, 0x18}, useStartEvent=true}
-	if not mapFlagGet(374) then return _0b0869() end
+	if mapFlagGet(374) then return end
+
+	--_0b0869
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 8)
+		objMove(objIndex, 0, 5)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+	end}
+	objWaitFor(49)
+	_0b048f()
+	objScript{objIndex=49, cb=|objIndex|do
+		objMoveDiag(objIndex, 5)
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 5)
+		objMoveDiag(objIndex, 5)
+		objMove(objIndex, 1, 8)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+	end}
+	objWaitFor(49)
+	setScreenLocked(true)
+	objScript{objIndex=48, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 3)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 7)
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 2)
+	end}
+	playSound(206)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 6)
+	end}
+	setScreenLocked(false)
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 1)
+		objMoveDiag(objIndex, 7)
+		objMove(objIndex, 1, 2)
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 5)
+	end}
+	objWaitFor(49)
+	_0b0486()
+	objScript{objIndex=49, cb=|objIndex|do
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 6)
+		objMove(objIndex, 1, 2)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 2)
+		objMoveDiag(objIndex, 5)
+		objMoveDiag(objIndex, 4)
+		objMove(objIndex, 0, 1)
+	end}
+	objWaitFor(49)
+	if mapFlagGet(374) then return end
+
+	--_0b08db
+	while mapFlagGet(599) do
+		--_0b08c2
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 0, 6)
+			objMoveDiag(objIndex, 4)
+			objMoveDiag(objIndex, 4)
+			objMoveDiag(objIndex, 4)
+			objMoveDiag(objIndex, 4)
+		end}
+		_0b04aa()
+		PartyHideAllExceptLeaderAndGiveUserControl()
+		setUserControl(false)
+		setMap{mapIndex=0, dir=1, pos={0xa1, 0x24}}
+		endScript()
+	end
+
+	mapFlagSet(1577, true)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 2, 4)
+	end}
+	dialog"What? WHAT IS IT?"
+	eventBattle{eventBattleOptionsIndex=103, background=13}
+	PostBattle()
+	deleteObj(16)
+	objSetVisible(16, false)
+	objSetVehicle(5, 0, false)
+	objSetVisible(5, false)
+	updateParty()
+	charSetParty(5, 0)
+	deleteObj(5)
+	sortObjects()
+	objSetVisible(49, true)
+	createObj(5)
+	objSetVisible(5, true)
+	sortObjects()
+	objScript{objIndex=5, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 119, 28)
+		objAction(objIndex, 40, false)
+		objDisableAnimation(objIndex)
+	end}
+	fadeIn(8)
+	mapFlagSet(26, true)
+	dialog"[SABIN]!!!"
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setUserControl(false)
+	objScript{objIndex=5, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 5)
+		objEnableAnimation(objIndex)
+		objSetVisible(objIndex, false)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		sleep(2/15)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 3)
+		objMoveDiag(objIndex, 11)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 11)
+		objMoveDiag(objIndex, 11)
+		objMoveDiag(objIndex, 11)
+	end}
+	fadeOut()
+	waitForFade()
+	deleteObj(5)
+	sortObjects()
+	objSetVehicle(0, 0, false)
+	objSetVehicle(4, 0, false)
+	objSetVehicle(14, 0, false)
+	return _0aad4c()
 end
 
 end	-- setfenv

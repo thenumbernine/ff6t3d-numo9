@@ -63,9 +63,9 @@ scriptStopUserControl = ||do
 	local gameState = require 'ff6.gamestate'
 	local client = gameState!.client
 	-- on start thread
-	client.canTurnCamera = false
-	client.canControlLeader = false
-	client.view.manual = true
+	client.canTurnCamera = userControl
+	client.canControlLeader = userControl
+	client.view.manual = not userControl
 	for _,ent in ipairs(gameState.characters) do
 		-- reset walk speed ...
 		ent.walkSpeed = 3.25
@@ -287,7 +287,12 @@ print('setUserControl', value)
 	-- idk that this is what I think it is ...
 	-- this is called before entering the 3-party battle...
 	userControl = value
-	refreshClientControl()
+	--[[ NOTICE userControl == false doesn't always mean manual-view == true
+	-- namely: stage after 3-way-moogle battle
+	-- and lete river
+	maybe only refresh controls when setting control to true?
+	--]]
+	--refreshClientControl()
 end
 setScreenLocked = |value|do
 -- "false" means "can control" right? no.
@@ -1291,8 +1296,9 @@ assert.index(win.lines, currentLine)
 				-- split into a new window line that is a selectable prompt ...
 				win.hideCursor = false
 				local thisPromptIndex = currentPromptIndex
-				currentPromptIndex += 1
+				str = ''
 				currentLine += 1
+				currentPromptIndex += 1
 				win.lines[currentLine] = Window.WindowLine{
 					text = '',
 					onSelect = |win|do
@@ -1418,6 +1424,31 @@ end
 -- maybe I should call this 'eventBattle' ?
 eventBattle = |args|do
 	scriptStartUserControl()	-- regain control for battle
+
+	--[[
+	position all units around the leader ... somewhere ...
+	I have in BattleEnt:update for party non-leaders to track leader via followBuffer
+	but if the game script makes them hidden then my code is moving them out of the party ... so they wont follow ...
+	so just in case, reposition them here.
+	do it even if they are following since follow position is arbitrary at time of battle.
+	--]]
+	local client = gameState.client
+	local army = client?.army
+	local leader = army?.leader
+	if leader then
+		for _,e in ipairs(army.ents) do
+			if e ~= leader then
+				e:setPos(
+					leader.pos
+					+ vec3(
+						math.random(0,2)-1,
+						math.random(0,2)-1,
+						0
+					)
+				)
+			end
+		end
+	end
 
 	-- eventBattleOptions is 1-based
 	local eventBattleOptions = require 'ff6.monster-formations'.eventBattleOptions
