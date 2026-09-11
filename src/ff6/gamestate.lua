@@ -316,7 +316,7 @@ local battleVarGet = gameState.battleVarGet := |flagIndex|
 	battleFlagBytes[flagIndex]
 
 local battleVarSet = gameState.battleVarSet := |flagIndex, value| do
-	battleFlagBytes[flagIndex] = 0xff & assert.type('number', value)
+	battleFlagBytes[flagIndex] = 0xff & value
 end
 local battleVarInc = gameState.battleVarInc := |flagIndex, value| do
 	battleFlagBytes[flagIndex] += value
