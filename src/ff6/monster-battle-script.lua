@@ -203,7 +203,7 @@ return {
 	},
 	[34] = {	--  0x0f8824-0x0f8848 Pterodon
 		act=|:|do
-			if battleVarGet(0) >= 3
+			if battleVarGet(0) > 3
 			then
 				battleVarSet(0, 0)
 				setTargets(characters[1+14])
@@ -221,7 +221,7 @@ return {
 	},
 	[56] = {	--  0x0f8848-0x0f885c Nautiloid
 		act=|:|do
-			if battleVarGet(0) >= 3
+			if battleVarGet(0) > 3
 			then
 				battleVarSet(0, 0)
 				setTargets(characters[1+14])
@@ -233,7 +233,7 @@ return {
 	},
 	[57] = {	--  0x0f885c-0x0f8875 Exocite
 		act=|:|do
-			if battleVarGet(0) >= 3
+			if battleVarGet(0) > 3
 			then
 				battleVarSet(0, 0)
 				setTargets(characters[1+14])
@@ -483,7 +483,7 @@ return {
 				dialog("Alarm's ringing!F")	-- 68
 				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[2], enemyFormationSlot[3]}}
 			end--if
-			if battleVarGet(3) >= 3
+			if battleVarGet(3) > 3
 			then
 				doAttack(155)	-- Dischord
 				battleVarSet(3, 0)
@@ -3281,28 +3281,28 @@ return {
 				battleFlagSet(0, false)
 			end--if
 			if battleFlagGet(0)
-			and battleVarGet(3) >= 3
+			and battleVarGet(3) > 3
 			then
 				battleVarSet(3, 0)
 				battleVarSet(36, 0)
 				battleFlagSet(292, true)
 			end--if
 			if battleFlagGet(0)
-			and battleVarGet(3) >= 2
+			and battleVarGet(3) > 2
 			then
 				battleVarInc(3, 1)
 				battleVarSet(36, 0)
 				battleFlagSet(291, true)
 			end--if
 			if battleFlagGet(0)
-			and battleVarGet(3) >= 1
+			and battleVarGet(3) > 1
 			then
 				battleVarInc(3, 1)
 				battleVarSet(36, 0)
 				battleFlagSet(290, true)
 			end--if
 			if battleFlagGet(0)
-			and battleVarGet(3) >= 0
+			and battleVarGet(3) > 0
 			then
 				battleVarInc(3, 1)
 				battleVarSet(36, 0)
@@ -3744,7 +3744,7 @@ return {
 	[255] = {	--  0x0f9f11-0x0f9fef Pugs
 		act=|:|do
 			if battlePlaceAvailable(3)
-			and battleVarGet(36) >= 8
+			and battleVarGet(36) > 8
 			then
 				doAttack(239)	-- Special
 				battleVarSet(36, 0)
@@ -3759,7 +3759,7 @@ return {
 				battleVarInc(36, 1)
 			end--if
 			if battlePlaceAvailable(7)
-			and battleVarGet(36) >= 8
+			and battleVarGet(36) > 8
 			then
 				doAttack(239)	-- Special
 				battleVarSet(36, 0)
@@ -3774,7 +3774,7 @@ return {
 				battleVarInc(36, 1)
 			end--if
 			if battlePlaceAvailable(15)
-			and battleVarGet(36) >= 8
+			and battleVarGet(36) > 8
 			then
 				doAttack(239)	-- Special
 				battleVarSet(36, 0)
@@ -3799,8 +3799,8 @@ return {
 			then
 				battleVarInc(0, 1)
 			end--if
-			if battleVarGet(36) >= 2
-			and battleVarGet(0) >= 3
+			if battleVarGet(36) > 2
+			and battleVarGet(0) > 3
 			then
 				battleVarSet(0, 0)
 				anim(3, 4, 0)
@@ -3811,8 +3811,8 @@ return {
 			then
 				battleVarInc(1, 1)
 			end--if
-			if battleVarGet(36) >= 2
-			and battleVarGet(1) >= 3
+			if battleVarGet(36) > 2
+			and battleVarGet(1) > 3
 			then
 				battleVarSet(1, 0)
 				anim(3, 8, 0)
@@ -3823,8 +3823,8 @@ return {
 			then
 				battleVarInc(2, 1)
 			end--if
-			if battleVarGet(36) >= 2
-			and battleVarGet(2) >= 3
+			if battleVarGet(36) > 2
+			and battleVarGet(2) > 3
 			then
 				battleVarSet(2, 0)
 				anim(3, 16, 0)
@@ -3989,7 +3989,7 @@ return {
 				battleFlagSet(0, not battleFlagGet(0))
 				pickAttack(238, 239, 211)	-- options: Battle, Special, Evil Toot
 			end--if
-			if battleVarGet(3) >= 2
+			if battleVarGet(3) > 2
 			and numPartyAlive() >= 2
 			then
 				battleVarSet(3, 0)
@@ -4037,7 +4037,7 @@ return {
 				doAttack(28)	-- 🔵Safe
 				battleFlagSet(0, true)
 			end--if
-			if battleVarGet(3) >= 4
+			if battleVarGet(3) > 4
 			then
 				setTargets("random character")
 				throwItem("🔪Dirk", "🔪MithrilKnife")
@@ -4045,7 +4045,7 @@ return {
 				throwItem("🔪Dirk", "🔪MithrilKnife")
 				battleVarSet(3, 0)
 			end--if
-			if battleVarGet(2) >= 2
+			if battleVarGet(2) > 2
 			and 0 == targetStatus(self) & (1 << 0x12)
 			then
 				setTargets("all characters")
@@ -4083,14 +4083,14 @@ return {
 	},
 	[264] = {	--  0x0fa1f2-0x0fa261 Shiva
 		act=|:|do
-			if battleVarGet(3) >= 5
+			if battleVarGet(3) > 5
 			then
 				battleVarSet(3, 0)
 				setVis{visible=false, dontEndBattle=true, anim=10, targets={enemyFormationSlot[1]}}
 				setVis{visible=true, anim=10, targets={enemyFormationSlot[0]}}
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[1]}}
 			end--if
-			if battleVarGet(36) >= 3
+			if battleVarGet(36) > 3
 			then
 				battleVarSet(36, 0)
 				setVis{visible=false, dontEndBattle=true, anim=10, targets={enemyFormationSlot[1]}}
@@ -4130,14 +4130,14 @@ return {
 	},
 	[265] = {	--  0x0fa261-0x0fa2d1 Ifrit
 		act=|:|do
-			if battleVarGet(3) >= 5
+			if battleVarGet(3) > 5
 			then
 				battleVarSet(3, 0)
 				setVis{visible=false, dontEndBattle=true, anim=10, targets={enemyFormationSlot[0]}}
 				setVis{visible=true, anim=10, targets={enemyFormationSlot[1]}}
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[0]}}
 			end--if
-			if battleVarGet(36) >= 3
+			if battleVarGet(36) > 3
 			then
 				battleVarSet(36, 0)
 				setVis{visible=false, dontEndBattle=true, anim=10, targets={enemyFormationSlot[0]}}
@@ -4183,7 +4183,7 @@ return {
 				doAttack(193)	-- WallChange
 				battleVarInc(3, 1)
 			end--if
-			if battleVarGet(3) >= 3
+			if battleVarGet(3) > 3
 			then
 				dialog("System error!F")	-- 0
 				setTargets(self)
@@ -4369,7 +4369,7 @@ return {
 	},
 	[269] = {	--  0x0fa461-0x0fa4d1 Crane
 		act=|:|do
-			if battleVarGet(1) >= 3
+			if battleVarGet(1) > 3
 			then
 				battleVarSet(1, 0)
 				setTargets(enemyFormationSlot[1])
@@ -4394,7 +4394,7 @@ return {
 		end,
 		react=|:|do
 			if wasHitByElement(4)
-			and battleVarGet(3) >= 2
+			and battleVarGet(3) > 2
 			then
 				dialog("Electrified LV 3")	-- 49
 				dialog("Unleashed electric energy!F")	-- 38
@@ -4403,13 +4403,13 @@ return {
 				doAttack(185)	-- Giga Volt
 			end--if
 			if wasHitByElement(4)
-			and battleVarGet(3) >= 1
+			and battleVarGet(3) > 1
 			then
 				battleVarInc(3, 1)
 				dialog("Electrified LV 2")	-- 45
 			end--if
 			if wasHitByElement(4)
-			and battleVarGet(3) >= 0
+			and battleVarGet(3) > 0
 			then
 				battleVarInc(3, 1)
 				dialog("Electrified LV 1")	-- 44
@@ -4423,7 +4423,7 @@ return {
 	},
 	[270] = {	--  0x0fa4d1-0x0fa541 Crane
 		act=|:|do
-			if battleVarGet(0) >= 3
+			if battleVarGet(0) > 3
 			then
 				battleVarSet(0, 0)
 				setTargets(enemyFormationSlot[0])
@@ -4448,7 +4448,7 @@ return {
 		end,
 		react=|:|do
 			if wasHitByElement(1)
-			and battleVarGet(2) >= 2
+			and battleVarGet(2) > 2
 			then
 				dialog("Heat source LV 3")	-- 71
 				dialog("Unleashed thermal energy!F")	-- 50
@@ -4457,13 +4457,13 @@ return {
 				doAttack(9)	-- 🔴Fire 3
 			end--if
 			if wasHitByElement(1)
-			and battleVarGet(2) >= 1
+			and battleVarGet(2) > 1
 			then
 				battleVarInc(2, 1)
 				dialog("Heat source LV 2")	-- 70
 			end--if
 			if wasHitByElement(1)
-			and battleVarGet(2) >= 0
+			and battleVarGet(2) > 0
 			then
 				battleVarInc(2, 1)
 				dialog("Heat source LV 1")	-- 51
@@ -4513,7 +4513,7 @@ return {
 				setStatus(self, 17)
 				battleFlagSet(0, true)
 			end--if
-			if battleVarGet(36) >= 3
+			if battleVarGet(36) > 3
 			then
 				cmd(22, 22, 22)
 				battleVarSet(36, 0)
@@ -4573,7 +4573,7 @@ return {
 		end,
 		react=|:|do
 			if wasTargetedWithAction("Fight")
-			and battleVarGet(1) >= 2
+			and battleVarGet(1) > 2
 			then
 				battleVarSet(1, 0)
 				dialog("No use!F")	-- 47
@@ -4589,44 +4589,44 @@ return {
 	[275] = {	--  0x0fa632-0x0fa6bf Air Force
 		act=|:|do
 			if battleFlagGet(0)
-			and battleVarGet(1) >= 6
+			and battleVarGet(1) > 6
 			then
 				setVis{visible=false, allowTargeting=false, anim=2, targets={enemyFormationSlot[3]}}
 				doAttack(183)	-- WaveCannon
 				battleVarSet(1, 0)
 			end--if
 			if battleFlagGet(0)
-			and battleVarGet(1) >= 5
+			and battleVarGet(1) > 5
 			then
 				dialog("Count 1!F")	-- 69
 				battleVarInc(1, 1)
 			end--if
 			if battleFlagGet(0)
-			and battleVarGet(1) >= 4
+			and battleVarGet(1) > 4
 			then
 				dialog("Count 2!F")	-- 60
 				battleVarInc(1, 1)
 			end--if
 			if battleFlagGet(0)
-			and battleVarGet(1) >= 3
+			and battleVarGet(1) > 3
 			then
 				dialog("Count 3!F")	-- 59
 				battleVarInc(1, 1)
 			end--if
 			if battleFlagGet(0)
-			and battleVarGet(1) >= 2
+			and battleVarGet(1) > 2
 			then
 				dialog("Count 4!F")	-- 58
 				battleVarInc(1, 1)
 			end--if
 			if battleFlagGet(0)
-			and battleVarGet(1) >= 1
+			and battleVarGet(1) > 1
 			then
 				dialog("Count 5!F")	-- 57
 				battleVarInc(1, 1)
 			end--if
 			if battleFlagGet(0)
-			and battleVarGet(1) >= 0
+			and battleVarGet(1) > 0
 			then
 				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[3]}}
 				setStatus(self, 19)
@@ -4672,11 +4672,11 @@ return {
 				resetMonsterTimer(self)
 				battleVarInc(3, 1)
 			end--if
-			if battleVarGet(3) >= 6
+			if battleVarGet(3) > 6
 			then
 				battleVarSet(3, 0)
 			end--if
-			if battleVarGet(2) >= 6
+			if battleVarGet(2) > 6
 			and 0 == targetStatus(self) & (1 << 0x17)
 			then
 				setTargets(self)
@@ -4686,7 +4686,7 @@ return {
 			end--if
 			if not battleFlagGet(289)
 			and numEnemiesAlive() <= 1
-			and battleVarGet(3) >= 5
+			and battleVarGet(3) > 5
 			then
 				doAttack(216)	-- Bomblet
 				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[1]}}
@@ -4694,7 +4694,7 @@ return {
 			end--if
 			if not battleFlagGet(289)
 			and numEnemiesAlive() <= 1
-			and battleVarGet(3) >= 4
+			and battleVarGet(3) > 4
 			then
 				doAttack(216)	-- Bomblet
 				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[2], enemyFormationSlot[5]}}
@@ -4702,7 +4702,7 @@ return {
 			end--if
 			if not battleFlagGet(289)
 			and numEnemiesAlive() <= 1
-			and battleVarGet(3) >= 3
+			and battleVarGet(3) > 3
 			then
 				doAttack(216)	-- Bomblet
 				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[2], enemyFormationSlot[3], enemyFormationSlot[4], enemyFormationSlot[5]}}
@@ -4710,7 +4710,7 @@ return {
 			end--if
 			if not battleFlagGet(289)
 			and numEnemiesAlive() <= 1
-			and battleVarGet(3) >= 2
+			and battleVarGet(3) > 2
 			then
 				doAttack(216)	-- Bomblet
 				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[2], enemyFormationSlot[4], enemyFormationSlot[5]}}
@@ -4718,7 +4718,7 @@ return {
 			end--if
 			if not battleFlagGet(289)
 			and numEnemiesAlive() <= 1
-			and battleVarGet(3) >= 1
+			and battleVarGet(3) > 1
 			then
 				doAttack(216)	-- Bomblet
 				setVis{visible=true, restoreHP=true, anim=1, targets={enemyFormationSlot[3], enemyFormationSlot[5]}}
@@ -4836,7 +4836,7 @@ return {
 				doAttack(139)	-- Condemned
 				battleFlagSet(288, true)
 			end--if
-			if battleVarGet(0) >= 6
+			if battleVarGet(0) > 6
 			then
 				battleVarSet(0, 0)
 				doAttack(140)	-- Roulette
@@ -5041,7 +5041,7 @@ return {
 				doAttack(46)	-- ⚪Cure 2
 				battleFlagSet(290, true)
 			end--if
-			if battleVarGet(1) >= 8
+			if battleVarGet(1) > 8
 			then
 				pickAttack(197, 239, 254)	-- options: N. Cross, Special, nothing
 				passTurn()
@@ -5115,7 +5115,7 @@ return {
 				dialog("DEMON:FBThe girl in the picture is mine!FBYou can't have her!F")	-- 95
 				battleFlagSet(288, true)
 			end--if
-			if battleVarGet(3) >= 1
+			if battleVarGet(3) > 1
 			then
 				pickAttack(238, 238, 206)	-- options: Battle, Battle, Charm
 				passTurn()
@@ -5126,7 +5126,7 @@ return {
 				setVis{visible=true, anim=14, targets={enemyFormationSlot[1]}}
 				setVis{visible=false, allowTargeting=false, anim=14, targets={enemyFormationSlot[0]}}
 			end--if
-			if battleVarGet(3) >= 0
+			if battleVarGet(3) > 0
 			then
 				pickAttack(238, 206, 238)	-- options: Battle, Charm, Battle
 				battleVarSet(3, 0)
@@ -5156,7 +5156,7 @@ return {
 				setTargets("random character")
 				doAttack(175)	-- Delta Hit
 			end--if
-			if battleVarGet(3) >= 4
+			if battleVarGet(3) > 4
 			and 0 == targetStatus(self) & (1 << 0x17)
 			then
 				battleVarSet(3, 0)
@@ -5211,7 +5211,7 @@ return {
 				setTargets("random character")
 				doAttack(175)	-- Delta Hit
 			end--if
-			if battleVarGet(3) >= 4
+			if battleVarGet(3) > 4
 			and 0 == targetStatus(self) & (1 << 0x17)
 			then
 				battleVarSet(3, 0)
@@ -5236,7 +5236,7 @@ return {
 			if not battleFlagGet(288)
 			and not battleFlagGet(290)
 			and numEnemiesAlive() <= 2
-			and battleVarGet(2) >= 4
+			and battleVarGet(2) > 4
 			then
 				battleVarSet(2, 0)
 				dialog("Larry ran awayF")	-- 91
@@ -5282,7 +5282,7 @@ return {
 				setTargets("random character")
 				doAttack(175)	-- Delta Hit
 			end--if
-			if battleVarGet(3) >= 4
+			if battleVarGet(3) > 4
 			and 0 == targetStatus(self) & (1 << 0x17)
 			then
 				battleVarSet(3, 0)
@@ -5367,7 +5367,7 @@ return {
 				setVis{visible=true, restoreHP=true, anim=9, targets={enemyFormationSlot[5]}}
 				battleFlagSet(288, false)
 			end--if
-			if battleVarGet(3) >= 10
+			if battleVarGet(3) > 10
 			then
 				battleFlagSet(0, true)
 				battleVarSet(3, 0)
@@ -5441,7 +5441,7 @@ return {
 				setStatus(self, 19)
 				battleFlagSet(288, true)
 			end--if
-			if battleVarGet(3) >= 3
+			if battleVarGet(3) > 3
 			then
 				throwItem("🔱Ashura", "🔪Imperial")
 				passTurn()
@@ -5449,7 +5449,7 @@ return {
 				cmd(24, 24, 24)
 				battleVarSet(3, 0)
 			end--if
-			if battleVarGet(1) >= 6
+			if battleVarGet(1) > 6
 			then
 				battleVarSet(1, 0)
 				setTargets("random character")
@@ -5513,7 +5513,7 @@ return {
 				battleVarInc(2, 1)
 				resetMonsterTimer(self)
 			end--if
-			if battleVarGet(3) >= 8
+			if battleVarGet(3) > 8
 			then
 				battleVarSet(3, 0)
 				setTargets("all characters")
@@ -5565,7 +5565,7 @@ return {
 	[296] = {	--  0x0fae57-0x0faeba Goddess
 		act=|:|do
 			if not battleFlagGet(0)
-			and battleVarGet(3) >= 8
+			and battleVarGet(3) > 8
 			then
 				battleVarSet(3, 0)
 				setTargets("nothing")
@@ -5611,7 +5611,7 @@ return {
 	},
 	[297] = {	--  0x0faeba-0x0faf14 Poltrgeist
 		act=|:|do
-			if battleVarGet(3) >= 8
+			if battleVarGet(3) > 8
 			then
 				battleVarSet(3, 0)
 				doAttack(183)	-- WaveCannon
@@ -5835,7 +5835,7 @@ return {
 				doAttack(169)	-- Acid Rain
 			end--if
 			if battlePlaceAvailable(1)
-			and battleVarGet(3) >= 16
+			and battleVarGet(3) > 16
 			and not battleFlagGet(23)
 			then
 				battleFlagSet(23, true)
@@ -5846,7 +5846,7 @@ return {
 				battleVarSet(3, 0)
 			end--if
 			if battlePlaceAvailable(7)
-			and battleVarGet(3) >= 14
+			and battleVarGet(3) > 14
 			and not battleFlagGet(22)
 			then
 				battleFlagSet(22, true)
@@ -5856,7 +5856,7 @@ return {
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[3]}}
 			end--if
 			if battlePlaceAvailable(0)
-			and battleVarGet(3) >= 12
+			and battleVarGet(3) > 12
 			and not battleFlagGet(21)
 			then
 				battleFlagSet(21, true)
@@ -5866,7 +5866,7 @@ return {
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[0]}}
 			end--if
 			if battlePlaceAvailable(1)
-			and battleVarGet(3) >= 10
+			and battleVarGet(3) > 10
 			and not battleFlagGet(20)
 			then
 				battleFlagSet(20, true)
@@ -5876,7 +5876,7 @@ return {
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[1]}}
 			end--if
 			if battlePlaceAvailable(7)
-			and battleVarGet(3) >= 8
+			and battleVarGet(3) > 8
 			and not battleFlagGet(19)
 			then
 				battleFlagSet(19, true)
@@ -5886,7 +5886,7 @@ return {
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[3]}}
 			end--if
 			if battlePlaceAvailable(1)
-			and battleVarGet(3) >= 6
+			and battleVarGet(3) > 6
 			and not battleFlagGet(18)
 			then
 				battleFlagSet(18, true)
@@ -5896,7 +5896,7 @@ return {
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[1]}}
 			end--if
 			if battlePlaceAvailable(3)
-			and battleVarGet(3) >= 4
+			and battleVarGet(3) > 4
 			and not battleFlagGet(17)
 			then
 				battleFlagSet(17, true)
@@ -5906,7 +5906,7 @@ return {
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[2]}}
 			end--if
 			if battlePlaceAvailable(0)
-			and battleVarGet(3) >= 2
+			and battleVarGet(3) > 2
 			and not battleFlagGet(16)
 			then
 				battleFlagSet(16, true)
@@ -5948,7 +5948,7 @@ return {
 				setTargets("random character")
 				pickAttack(238, 238, 159)	-- options: Battle, Battle, Stone
 			end--if
-			if battleVarGet(1) >= 8
+			if battleVarGet(1) > 8
 			then
 				pickAttack(188, 142, 188)	-- options: Magnitude8, Aqua Rake, Magnitude8
 				setVis{visible=false, dontEndBattle=true, anim=6, targets={enemyFormationSlot[0]}}
@@ -5975,8 +5975,8 @@ return {
 				dialog("How can this be?FBI…I'm nothing more than aFBstupid octopus!F")	-- 80
 				setVis{visible=false, allowTargeting=false, anim=6, targets={"all enemies"}}
 			end--if
-			if battleVarGet(3) >= 8
-			and battleVarGet(1) >= 2
+			if battleVarGet(3) > 8
+			and battleVarGet(1) > 2
 			then
 				battleVarSet(3, 0)
 				anim(1, 1, 0)
@@ -6012,7 +6012,7 @@ return {
 				battleVarInc(3, 4)
 			end--if
 			if not battleFlagGet(2)
-			and battleVarGet(2) >= 4
+			and battleVarGet(2) > 4
 			then
 				battleFlagSet(2, true)
 				battleFlagSet(3, true)
@@ -6080,7 +6080,7 @@ return {
 				setVis{visible=true, anim=9, targets={enemyFormationSlot[1]}}
 				battleFlagSet(0, false)
 			end--if
-			if battleVarGet(36) >= 2
+			if battleVarGet(36) > 2
 			then
 				battleVarSet(36, 0)
 				setVis{visible=false, allowTargeting=true, anim=8, targets={enemyFormationSlot[1]}}
@@ -6152,7 +6152,7 @@ return {
 				anim(4, 4, 0)
 				battleVarInc(3, 1)
 			end--if
-			if battleVarGet(3) >= 7
+			if battleVarGet(3) > 7
 			then
 				battleVarSet(3, 0)
 				setTargets("random character")
@@ -6610,7 +6610,7 @@ return {
 				pickAttack(254, 254, 7)	-- options: nothing, nothing, 🔴Bolt 2
 				battleVarInc(0, 1)
 			end--if
-			if battleVarGet(0) >= 4
+			if battleVarGet(0) > 4
 			then
 				battleVarSet(0, 0)
 				battleVarSet(3, 0)
@@ -6749,7 +6749,7 @@ return {
 	[336] = {	--  0x0fb7be-0x0fb87a Gold Drgn
 		act=|:|do
 			if battleFlagGet(0)
-			and battleVarGet(3) >= 2
+			and battleVarGet(3) > 2
 			then
 				battleFlagSet(0, false)
 				battleVarSet(36, 0)
@@ -6818,7 +6818,7 @@ return {
 			then
 				battleVarInc(36, 1)
 			end--if
-			if battleVarGet(36) >= 4
+			if battleVarGet(36) > 4
 			and not battleFlagGet(0)
 			then
 				battleFlagSet(0, true)
@@ -7439,21 +7439,21 @@ return {
 			end--if
 			if battleFlagGet(289)
 			and not battleFlagGet(292)
-			and battleVarGet(0) >= 2
+			and battleVarGet(0) > 2
 			then
 				dialog("Ultros:FBI was drowsing the other dayFBwhen Mr. Chupon gnawed onFBmy head!FBHe needed something toFBpolish his teeth on!F")	-- 86
 				battleFlagSet(292, true)
 			end--if
 			if battleFlagGet(289)
 			and not battleFlagGet(291)
-			and battleVarGet(0) >= 1
+			and battleVarGet(0) > 1
 			then
 				dialog("Ultros:FBBetter not irritate him!FBHe gets hungry when he'sFBirritated…F")	-- 82
 				battleFlagSet(291, true)
 			end--if
 			if battleFlagGet(289)
 			and not battleFlagGet(290)
-			and battleVarGet(0) >= 0
+			and battleVarGet(0) > 0
 			then
 				dialog("Ultros:FBMr. Chupon's taciturn,FBbut terribly powerful!F")	-- 84
 				battleFlagSet(290, true)
@@ -7681,7 +7681,7 @@ return {
 	},
 	[372] = {	--  0x0fbefe-0x0fbf32
 		act=|:|do
-			if battleVarGet(0) >= 3
+			if battleVarGet(0) > 3
 			then
 				battleVarSet(0, 0)
 				setTargets(self)
@@ -7847,7 +7847,7 @@ return {
 				pickAttack(238, 254, 254)	-- options: Battle, nothing, nothing
 				battleVarInc(3, 1)
 			end--if
-			if battleVarGet(3) >= 12
+			if battleVarGet(3) > 12
 			then
 				battleFlagSet(288, true)
 				battleVarSet(3, 0)
