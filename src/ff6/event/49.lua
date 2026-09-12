@@ -1,0 +1,1931 @@
+return |env|do setfenv(1, env)
+---------------- map49_ ----------------
+-- Narshe: Checkpoint Cave (WoB)
+
+-- only map49
+local _0ce405=||do
+	objSetSolid(16, false)
+	objSetSolid(17, false)
+	objSetSolid(18, false)
+	objSetSolid(19, false)
+	objSetSolid(20, false)
+	objSetSolid(21, false)
+	objSetSolid(22, false)
+	objSetSolid(23, false)
+end
+
+map49_touch18=||do
+	if mapFlagGet(496) then return end
+	setScreenLocked(true)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 7)
+	end}
+	sleep(1/2)
+	playSound(141)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 111, 24)
+		objSetSpeed(objIndex, 3)
+	end}
+	sleep(6/4)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 3, 4)
+		objMove(objIndex, 0, 3)
+		objMove(objIndex, 1, 3)
+		objMove(objIndex, 0, 3)
+		objMove(objIndex, 1, 3)
+		objMove(objIndex, 2, 3)
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 2, 3)
+		objMove(objIndex, 1, 3)
+		objMove(objIndex, 0, 7)
+		objMove(objIndex, 3, 4)
+		objMove(objIndex, 0, 3)
+		objMove(objIndex, 3, 1)
+	end}
+	sleep(6/4)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 0, 0)
+	end}
+	playSound(141)
+	sleep(1/2)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 7)
+	end}
+	setScreenLocked(false)
+	mapFlagSet(496, true)
+	vars[0] = 0
+	vars[1] = 0
+	if mapFlagGet(728) then return end
+	SetPartyForCharFlag()
+	PartySetNotSolid()
+	objScript{objIndex=50, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 3)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 2)
+		sleep(4/15)
+	end}
+	sleep(1/2)
+	dialog"[EDGAR]: Goodness…\n[TERRA]: What's that…?[CLEAR][EDGAR]: I think this's a security check point. If we follow the light exactly, we'll probably be okay.[CLEAR]If we make a mistake, the light'll surround us.\nTo proceed safely we must “tag” the glimmering light."
+	sleep(1/2)
+	objScript{objIndex=50, cb=|objIndex|do
+		objMoveDiag(objIndex, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+		objSetDir(objIndex, 0)
+		sleep(4/15)
+	end}
+	PartySetSolid()
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	mapFlagSet(728, true)
+end
+map49_touch0=||do
+	vars[0] = vars[0] < 0 and 1 or 0
+	if not mapFlagGet(416) then
+		if mapFlagGet(437) then return end
+		_0ce405()
+		playSound(223)
+		objScript{objIndex=16, cb=|objIndex|do
+			objSetPos(objIndex, 109, 22)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+			until false
+		end}
+		objScript{objIndex=17, cb=|objIndex|do
+			objSetPos(objIndex, 110, 22)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 1)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 1)
+			until false
+		end}
+		objScript{objIndex=18, cb=|objIndex|do
+			objSetPos(objIndex, 111, 22)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+			until false
+		end}
+		objScript{objIndex=19, cb=|objIndex|do
+			objSetPos(objIndex, 111, 23)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 1)
+			until false
+		end}
+		objScript{objIndex=20, cb=|objIndex|do
+			objSetPos(objIndex, 111, 24)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+			until false
+		end}
+		objScript{objIndex=21, cb=|objIndex|do
+			objSetPos(objIndex, 110, 24)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 1)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 1)
+			until false
+		end}
+		objScript{objIndex=22, cb=|objIndex|do
+			objSetPos(objIndex, 109, 24)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+			until false
+		end}
+		objScript{objIndex=23, cb=|objIndex|do
+			objSetPos(objIndex, 109, 23)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 1)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 1)
+			until false
+		end}
+		sleep(1/2)
+	end
+	mapFlagSet(437, true)
+	vars[0] = 1
+	setUserControl(true)
+end
+map49_touch1=||do
+	vars[0] = vars[0] < 7 and 1 or 0
+	if not mapFlagGet(416) then
+		if mapFlagGet(437) then return end
+		_0ce405()
+		playSound(223)
+		objScript{objIndex=16, cb=|objIndex|do
+			objSetPos(objIndex, 112, 22)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+			until false
+		end}
+		objScript{objIndex=17, cb=|objIndex|do
+			objSetPos(objIndex, 113, 22)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 1)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 1)
+			until false
+		end}
+		objScript{objIndex=18, cb=|objIndex|do
+			objSetPos(objIndex, 114, 22)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+			until false
+		end}
+		objScript{objIndex=19, cb=|objIndex|do
+			objSetPos(objIndex, 114, 23)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 1)
+			until false
+		end}
+		objScript{objIndex=20, cb=|objIndex|do
+			objSetPos(objIndex, 114, 24)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+			until false
+		end}
+		objScript{objIndex=21, cb=|objIndex|do
+			objSetPos(objIndex, 113, 24)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 1)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 1)
+			until false
+		end}
+		objScript{objIndex=22, cb=|objIndex|do
+			objSetPos(objIndex, 112, 24)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+			until false
+		end}
+		objScript{objIndex=23, cb=|objIndex|do
+			objSetPos(objIndex, 112, 23)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 1)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 1)
+			until false
+		end}
+		sleep(1/2)
+	end
+	mapFlagSet(437, true)
+	vars[0] = 2
+	setUserControl(true)
+end
+map49_touch2=||do
+	vars[0] = vars[0] < 1 and 1 or 0
+	if not mapFlagGet(416) then
+		if mapFlagGet(437) then return end
+		_0ce405()
+		playSound(223)
+		objScript{objIndex=16, cb=|objIndex|do
+			objSetPos(objIndex, 105, 19)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+			until false
+		end}
+		objScript{objIndex=17, cb=|objIndex|do
+			objSetPos(objIndex, 106, 19)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 1)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 1)
+			until false
+		end}
+		objScript{objIndex=18, cb=|objIndex|do
+			objSetPos(objIndex, 107, 19)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+			until false
+		end}
+		objScript{objIndex=19, cb=|objIndex|do
+			objSetPos(objIndex, 107, 20)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 1)
+			until false
+		end}
+		objScript{objIndex=20, cb=|objIndex|do
+			objSetPos(objIndex, 107, 21)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+			until false
+		end}
+		objScript{objIndex=21, cb=|objIndex|do
+			objSetPos(objIndex, 106, 21)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 1)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 1)
+			until false
+		end}
+		objScript{objIndex=22, cb=|objIndex|do
+			objSetPos(objIndex, 105, 21)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+			until false
+		end}
+		objScript{objIndex=23, cb=|objIndex|do
+			objSetPos(objIndex, 105, 20)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 1)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 1)
+			until false
+		end}
+		sleep(1/2)
+	end
+	mapFlagSet(437, true)
+	vars[0] = 3
+	setUserControl(true)
+end
+map49_touch3=||do
+	vars[0] = vars[0] < 3 and 1 or 0
+	if not mapFlagGet(416) then
+		if mapFlagGet(437) then return end
+		_0ce405()
+		playSound(223)
+		objScript{objIndex=16, cb=|objIndex|do
+			objSetPos(objIndex, 108, 19)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+			until false
+		end}
+		objScript{objIndex=17, cb=|objIndex|do
+			objSetPos(objIndex, 109, 19)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 1)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 1)
+			until false
+		end}
+		objScript{objIndex=18, cb=|objIndex|do
+			objSetPos(objIndex, 110, 19)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+			until false
+		end}
+		objScript{objIndex=19, cb=|objIndex|do
+			objSetPos(objIndex, 110, 20)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 1)
+			until false
+		end}
+		objScript{objIndex=20, cb=|objIndex|do
+			objSetPos(objIndex, 110, 21)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+			until false
+		end}
+		objScript{objIndex=21, cb=|objIndex|do
+			objSetPos(objIndex, 109, 21)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 1)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 1)
+			until false
+		end}
+		objScript{objIndex=22, cb=|objIndex|do
+			objSetPos(objIndex, 108, 21)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+			until false
+		end}
+		objScript{objIndex=23, cb=|objIndex|do
+			objSetPos(objIndex, 108, 20)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 1)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 1)
+			until false
+		end}
+		sleep(1/2)
+	end
+	mapFlagSet(437, true)
+	vars[0] = 4
+	setUserControl(true)
+end
+map49_touch4=||do
+	if mapFlagGet(437) then return end
+	_0ce405()
+	playSound(223)
+	objScript{objIndex=16, cb=|objIndex|do
+		objSetPos(objIndex, 109, 19)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+		until false
+	end}
+	objScript{objIndex=17, cb=|objIndex|do
+		objSetPos(objIndex, 110, 19)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 1)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 1)
+		until false
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objSetPos(objIndex, 111, 19)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+		until false
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objSetPos(objIndex, 111, 20)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 1)
+		until false
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		objSetPos(objIndex, 111, 21)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+		until false
+	end}
+	objScript{objIndex=21, cb=|objIndex|do
+		objSetPos(objIndex, 110, 21)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 3, 1)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 1)
+		until false
+	end}
+	objScript{objIndex=22, cb=|objIndex|do
+		objSetPos(objIndex, 109, 21)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+		until false
+	end}
+	objScript{objIndex=23, cb=|objIndex|do
+		objSetPos(objIndex, 109, 20)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 1)
+		until false
+	end}
+	sleep(1/2)
+	mapFlagSet(437, true)
+	vars[0] = 5
+	setUserControl(true)
+end
+map49_touch5=||do
+	vars[0] = vars[0] < 16 and 1 or 0
+	if not mapFlagGet(416) then
+		if mapFlagGet(437) then return end
+		_0ce405()
+		playSound(223)
+		objScript{objIndex=16, cb=|objIndex|do
+			objSetPos(objIndex, 111, 19)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+			until false
+		end}
+		objScript{objIndex=17, cb=|objIndex|do
+			objSetPos(objIndex, 112, 19)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 1)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 1)
+			until false
+		end}
+		objScript{objIndex=18, cb=|objIndex|do
+			objSetPos(objIndex, 113, 19)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+			until false
+		end}
+		objScript{objIndex=19, cb=|objIndex|do
+			objSetPos(objIndex, 113, 20)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 1)
+			until false
+		end}
+		objScript{objIndex=20, cb=|objIndex|do
+			objSetPos(objIndex, 113, 21)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+			until false
+		end}
+		objScript{objIndex=21, cb=|objIndex|do
+			objSetPos(objIndex, 112, 21)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 1)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 1)
+			until false
+		end}
+		objScript{objIndex=22, cb=|objIndex|do
+			objSetPos(objIndex, 111, 21)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+			until false
+		end}
+		objScript{objIndex=23, cb=|objIndex|do
+			objSetPos(objIndex, 111, 20)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 1)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 1)
+			until false
+		end}
+		sleep(1/2)
+	end
+	mapFlagSet(437, true)
+	vars[0] = 6
+	setUserControl(true)
+end
+map49_touch6=||do
+	vars[0] = vars[0] < 6 and 1 or 0
+	if not mapFlagGet(416) then
+		if mapFlagGet(437) then return end
+		_0ce405()
+		playSound(223)
+		objScript{objIndex=16, cb=|objIndex|do
+			objSetPos(objIndex, 112, 19)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+			until false
+		end}
+		objScript{objIndex=17, cb=|objIndex|do
+			objSetPos(objIndex, 113, 19)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 1)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 1)
+			until false
+		end}
+		objScript{objIndex=18, cb=|objIndex|do
+			objSetPos(objIndex, 114, 19)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+			until false
+		end}
+		objScript{objIndex=19, cb=|objIndex|do
+			objSetPos(objIndex, 114, 20)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 1)
+			until false
+		end}
+		objScript{objIndex=20, cb=|objIndex|do
+			objSetPos(objIndex, 114, 21)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+			until false
+		end}
+		objScript{objIndex=21, cb=|objIndex|do
+			objSetPos(objIndex, 113, 21)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 1)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 1)
+			until false
+		end}
+		objScript{objIndex=22, cb=|objIndex|do
+			objSetPos(objIndex, 112, 21)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+			until false
+		end}
+		objScript{objIndex=23, cb=|objIndex|do
+			objSetPos(objIndex, 112, 20)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 1)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 1)
+			until false
+		end}
+		sleep(1/2)
+	end
+	mapFlagSet(437, true)
+	vars[0] = 7
+	vars[1] = 7
+	setUserControl(true)
+end
+
+local _0cde9e=||do
+	mapFlagSet(437, true)
+	vars[0] = 8
+	setUserControl(true)
+end
+map49_touch7=||do
+	vars[1] = vars[1] < 7 and 1 or 0
+	if mapFlagGet(416) then
+		vars[0] = vars[0] < 21 and 1 or 0
+		if mapFlagGet(416) then
+			return _0cde9e()
+		-- else run through _0cde25 and then call _0cde9e
+		end
+	end
+	--_0cde25
+	if mapFlagGet(437) then return end
+	_0ce405()
+	playSound(223)
+	objScript{objIndex=16, cb=|objIndex|do
+		objSetPos(objIndex, 115, 19)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+		until false
+	end}
+	objScript{objIndex=17, cb=|objIndex|do
+		objSetPos(objIndex, 116, 19)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 1)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 1)
+		until false
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objSetPos(objIndex, 117, 19)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+		until false
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objSetPos(objIndex, 117, 20)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 1)
+		until false
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		objSetPos(objIndex, 117, 21)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+		until false
+	end}
+	objScript{objIndex=21, cb=|objIndex|do
+		objSetPos(objIndex, 116, 21)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 3, 1)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 1)
+		until false
+	end}
+	objScript{objIndex=22, cb=|objIndex|do
+		objSetPos(objIndex, 115, 21)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+		until false
+	end}
+	objScript{objIndex=23, cb=|objIndex|do
+		objSetPos(objIndex, 115, 20)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 1)
+		until false
+	end}
+	sleep(1/2)
+	return _0cde9e()
+end
+
+map49_touch8=||do
+	vars[0] = vars[0] < 4 and 1 or 0
+	if not mapFlagGet(416) then
+		if mapFlagGet(437) then return end
+		_0ce405()
+		playSound(223)
+		objScript{objIndex=16, cb=|objIndex|do
+			objSetPos(objIndex, 108, 16)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+			until false
+		end}
+		objScript{objIndex=17, cb=|objIndex|do
+			objSetPos(objIndex, 109, 16)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 1)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 1)
+			until false
+		end}
+		objScript{objIndex=18, cb=|objIndex|do
+			objSetPos(objIndex, 110, 16)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+			until false
+		end}
+		objScript{objIndex=19, cb=|objIndex|do
+			objSetPos(objIndex, 110, 17)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 1)
+			until false
+		end}
+		objScript{objIndex=20, cb=|objIndex|do
+			objSetPos(objIndex, 110, 18)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+			until false
+		end}
+		objScript{objIndex=21, cb=|objIndex|do
+			objSetPos(objIndex, 109, 18)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 1)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 1)
+			until false
+		end}
+		objScript{objIndex=22, cb=|objIndex|do
+			objSetPos(objIndex, 108, 18)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+			until false
+		end}
+		objScript{objIndex=23, cb=|objIndex|do
+			objSetPos(objIndex, 108, 17)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 1)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 1)
+			until false
+		end}
+		sleep(1/2)
+	end
+	mapFlagSet(437, true)
+	vars[0] = 9
+	setUserControl(true)
+end
+map49_touch9=||do
+	vars[0] = vars[0] < 9 and 1 or 0
+	if not mapFlagGet(416) then
+		if mapFlagGet(437) then return end
+		_0ce405()
+		playSound(223)
+		objScript{objIndex=16, cb=|objIndex|do
+			objSetPos(objIndex, 111, 16)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+			until false
+		end}
+		objScript{objIndex=17, cb=|objIndex|do
+			objSetPos(objIndex, 112, 16)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 1)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 1)
+			until false
+		end}
+		objScript{objIndex=18, cb=|objIndex|do
+			objSetPos(objIndex, 113, 16)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+			until false
+		end}
+		objScript{objIndex=19, cb=|objIndex|do
+			objSetPos(objIndex, 113, 17)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 1)
+			until false
+		end}
+		objScript{objIndex=20, cb=|objIndex|do
+			objSetPos(objIndex, 113, 18)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+			until false
+		end}
+		objScript{objIndex=21, cb=|objIndex|do
+			objSetPos(objIndex, 112, 18)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 1)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 1)
+			until false
+		end}
+		objScript{objIndex=22, cb=|objIndex|do
+			objSetPos(objIndex, 111, 18)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+			until false
+		end}
+		objScript{objIndex=23, cb=|objIndex|do
+			objSetPos(objIndex, 111, 17)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 1)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 1)
+			until false
+		end}
+		sleep(1/2)
+	end
+	mapFlagSet(437, true)
+	vars[0] = 16
+	setUserControl(true)
+end
+map49_touch10=||do
+	vars[0] = vars[0] < 18 and 1 or 0
+	if not mapFlagGet(416) then
+		if mapFlagGet(437) then return end
+		_0ce405()
+		playSound(223)
+		objScript{objIndex=16, cb=|objIndex|do
+			objSetPos(objIndex, 111, 15)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+			until false
+		end}
+		objScript{objIndex=17, cb=|objIndex|do
+			objSetPos(objIndex, 112, 15)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 1)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 1)
+			until false
+		end}
+		objScript{objIndex=18, cb=|objIndex|do
+			objSetPos(objIndex, 113, 15)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+			until false
+		end}
+		objScript{objIndex=19, cb=|objIndex|do
+			objSetPos(objIndex, 113, 16)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 1)
+			until false
+		end}
+		objScript{objIndex=20, cb=|objIndex|do
+			objSetPos(objIndex, 113, 17)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+			until false
+		end}
+		objScript{objIndex=21, cb=|objIndex|do
+			objSetPos(objIndex, 112, 17)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 1)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 1)
+			until false
+		end}
+		objScript{objIndex=22, cb=|objIndex|do
+			objSetPos(objIndex, 111, 17)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+			until false
+		end}
+		objScript{objIndex=23, cb=|objIndex|do
+			objSetPos(objIndex, 111, 16)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 1)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 1)
+			until false
+		end}
+		sleep(1/2)
+	end
+	mapFlagSet(437, true)
+	vars[0] = 17
+	setUserControl(true)
+end
+map49_touch11=||do
+	vars[1] = vars[1] < 7 and 1 or 0
+	if mapFlagGet(416) then
+		vars[0] = vars[0] < 8 and 1 or 0
+		if mapFlagGet(416) then goto _0ce0d4 end
+	end
+	--_0ce05b
+	if mapFlagGet(437) then return end
+	_0ce405()
+	playSound(223)
+	objScript{objIndex=16, cb=|objIndex|do
+		objSetPos(objIndex, 115, 15)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+		until false
+	end}
+	objScript{objIndex=17, cb=|objIndex|do
+		objSetPos(objIndex, 116, 15)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 1)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 1)
+		until false
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objSetPos(objIndex, 117, 15)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+		until false
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objSetPos(objIndex, 117, 16)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 1)
+		until false
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		objSetPos(objIndex, 117, 17)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+		until false
+	end}
+	objScript{objIndex=21, cb=|objIndex|do
+		objSetPos(objIndex, 116, 17)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 3, 1)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 1)
+		until false
+	end}
+	objScript{objIndex=22, cb=|objIndex|do
+		objSetPos(objIndex, 115, 17)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+		until false
+	end}
+	objScript{objIndex=23, cb=|objIndex|do
+		objSetPos(objIndex, 115, 16)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 1)
+		until false
+	end}
+	sleep(1/2)
+::_0ce0d4::
+	mapFlagSet(437, true)
+	vars[0] = 18
+	setUserControl(true)
+end
+map49_touch12=||do
+	if mapFlagGet(437) then return end
+	_0ce405()
+	playSound(223)
+	objScript{objIndex=16, cb=|objIndex|do
+		objSetPos(objIndex, 108, 14)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+		until false
+	end}
+	objScript{objIndex=17, cb=|objIndex|do
+		objSetPos(objIndex, 109, 14)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 1)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 1)
+		until false
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objSetPos(objIndex, 110, 14)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+		until false
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objSetPos(objIndex, 110, 15)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 1)
+		until false
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		objSetPos(objIndex, 110, 16)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+		until false
+	end}
+	objScript{objIndex=21, cb=|objIndex|do
+		objSetPos(objIndex, 109, 16)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 3, 1)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 1)
+		until false
+	end}
+	objScript{objIndex=22, cb=|objIndex|do
+		objSetPos(objIndex, 108, 16)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+		until false
+	end}
+	objScript{objIndex=23, cb=|objIndex|do
+		objSetPos(objIndex, 108, 15)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 1)
+		until false
+	end}
+	sleep(1/2)
+	mapFlagSet(437, true)
+	vars[0] = 19
+	setUserControl(true)
+end
+map49_touch13=||do
+	vars[0] = vars[0] < 17 and 1 or 0
+	if not mapFlagGet(416) then
+		if mapFlagGet(437) then return end
+		_0ce405()
+		playSound(223)
+		objScript{objIndex=16, cb=|objIndex|do
+			objSetPos(objIndex, 111, 12)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+			until false
+		end}
+		objScript{objIndex=17, cb=|objIndex|do
+			objSetPos(objIndex, 112, 12)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 1, 1)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 1)
+			until false
+		end}
+		objScript{objIndex=18, cb=|objIndex|do
+			objSetPos(objIndex, 113, 12)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+			until false
+		end}
+		objScript{objIndex=19, cb=|objIndex|do
+			objSetPos(objIndex, 113, 13)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 1)
+			until false
+		end}
+		objScript{objIndex=20, cb=|objIndex|do
+			objSetPos(objIndex, 113, 14)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+			until false
+		end}
+		objScript{objIndex=21, cb=|objIndex|do
+			objSetPos(objIndex, 112, 14)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 3, 1)
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 1)
+			until false
+		end}
+		objScript{objIndex=22, cb=|objIndex|do
+			objSetPos(objIndex, 111, 14)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 2)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+			until false
+		end}
+		objScript{objIndex=23, cb=|objIndex|do
+			objSetPos(objIndex, 111, 13)
+			objSetSpeed(objIndex, 3)
+			repeat
+				objMove(objIndex, 0, 1)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 0, 1)
+			until false
+		end}
+		sleep(1/2)
+	end
+	mapFlagSet(437, true)
+	vars[0] = 20
+	setUserControl(true)
+end
+map49_touch14=||do
+	if mapFlagGet(437) then return end
+	_0ce405()
+	playSound(223)
+	objScript{objIndex=16, cb=|objIndex|do
+		objSetPos(objIndex, 108, 12)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+		until false
+	end}
+	objScript{objIndex=17, cb=|objIndex|do
+		objSetPos(objIndex, 109, 12)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 1)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 1)
+		until false
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objSetPos(objIndex, 110, 12)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+		until false
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objSetPos(objIndex, 110, 13)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 1)
+		until false
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		objSetPos(objIndex, 110, 14)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+		until false
+	end}
+	objScript{objIndex=21, cb=|objIndex|do
+		objSetPos(objIndex, 109, 14)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 3, 1)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 1)
+		until false
+	end}
+	objScript{objIndex=22, cb=|objIndex|do
+		objSetPos(objIndex, 108, 14)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+		until false
+	end}
+	objScript{objIndex=23, cb=|objIndex|do
+		objSetPos(objIndex, 108, 13)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 1)
+		until false
+	end}
+	sleep(1/2)
+	mapFlagSet(437, true)
+	setUserControl(true)
+end
+map49_touch15=||do
+	if mapFlagGet(437) then return end
+	_0ce405()
+	playSound(223)
+	objScript{objIndex=16, cb=|objIndex|do
+		objSetPos(objIndex, 115, 12)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+		until false
+	end}
+	objScript{objIndex=17, cb=|objIndex|do
+		objSetPos(objIndex, 116, 12)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 1)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 1)
+		until false
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objSetPos(objIndex, 117, 12)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+		until false
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objSetPos(objIndex, 117, 13)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 1)
+		until false
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		objSetPos(objIndex, 117, 14)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+		until false
+	end}
+	objScript{objIndex=21, cb=|objIndex|do
+		objSetPos(objIndex, 116, 14)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 3, 1)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 1)
+		until false
+	end}
+	objScript{objIndex=22, cb=|objIndex|do
+		objSetPos(objIndex, 115, 14)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+		until false
+	end}
+	objScript{objIndex=23, cb=|objIndex|do
+		objSetPos(objIndex, 115, 13)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 1)
+		until false
+	end}
+	sleep(1/2)
+	mapFlagSet(437, true)
+	setUserControl(true)
+end
+map49_touch16=||do
+	if mapFlagGet(437) then return end
+	_0ce405()
+	playSound(223)
+	objScript{objIndex=16, cb=|objIndex|do
+		objSetPos(objIndex, 105, 14)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+		until false
+	end}
+	objScript{objIndex=17, cb=|objIndex|do
+		objSetPos(objIndex, 106, 14)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 1)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 1)
+		until false
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objSetPos(objIndex, 107, 14)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+		until false
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objSetPos(objIndex, 107, 15)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 1)
+		until false
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		objSetPos(objIndex, 107, 16)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+		until false
+	end}
+	objScript{objIndex=21, cb=|objIndex|do
+		objSetPos(objIndex, 106, 16)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 3, 1)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 1)
+		until false
+	end}
+	objScript{objIndex=22, cb=|objIndex|do
+		objSetPos(objIndex, 105, 16)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+		until false
+	end}
+	objScript{objIndex=23, cb=|objIndex|do
+		objSetPos(objIndex, 105, 15)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 1)
+		until false
+	end}
+	sleep(1/2)
+	mapFlagSet(437, true)
+	setUserControl(true)
+end
+map49_touch17=||do
+	vars[1] = vars[1] < 7 and 1 or 0
+	if mapFlagGet(416) then
+		vars[0] = vars[0] < 2 and 1 or 0
+		if mapFlagGet(416) then goto _0ce3ec end
+	end
+	--_0ce373
+	if mapFlagGet(437) then return end
+	_0ce405()
+	playSound(223)
+	objScript{objIndex=16, cb=|objIndex|do
+		objSetPos(objIndex, 115, 22)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+		until false
+	end}
+	objScript{objIndex=17, cb=|objIndex|do
+		objSetPos(objIndex, 116, 22)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 1)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 1)
+		until false
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objSetPos(objIndex, 117, 22)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+		until false
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objSetPos(objIndex, 117, 23)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 1)
+		until false
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		objSetPos(objIndex, 117, 24)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+		until false
+	end}
+	objScript{objIndex=21, cb=|objIndex|do
+		objSetPos(objIndex, 116, 24)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 3, 1)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 1)
+		until false
+	end}
+	objScript{objIndex=22, cb=|objIndex|do
+		objSetPos(objIndex, 115, 24)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+		until false
+	end}
+	objScript{objIndex=23, cb=|objIndex|do
+		objSetPos(objIndex, 115, 23)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 1)
+		until false
+	end}
+	sleep(1/2)
+::_0ce3ec::
+	mapFlagSet(437, true)
+	vars[0] = 21
+	setUserControl(true)
+end
+map49_touch19=||do
+	if mapFlagGet(437) then return end
+	vars[0] = 0
+	vars[1] = 0
+	mapFlagSet(437, true)
+end
+map49_npc6=||do
+	playSound(204)
+	objScript{objIndex=16, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objSetPos(objIndex, 0, 0)
+	end}
+	objScript{objIndex=17, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 1)
+		objMove(objIndex, 2, 1)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 1)
+		objMove(objIndex, 2, 1)
+		objSetPos(objIndex, 0, 0)
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objSetPos(objIndex, 0, 0)
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 3, 1)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 3, 1)
+		objSetPos(objIndex, 0, 0)
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objSetPos(objIndex, 0, 0)
+	end}
+	objScript{objIndex=21, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 0, 1)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 0, 1)
+		objSetPos(objIndex, 0, 0)
+	end}
+	objScript{objIndex=22, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objSetPos(objIndex, 0, 0)
+	end}
+	objScript{objIndex=23, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 1, 1)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 1, 1)
+		objSetPos(objIndex, 0, 0)
+		sleep(1/15)
+	end}
+	playSound(141)
+	setUserControl(true)
+end
+map49_npc0=map49_npc1:=map49_npc2:=map49_npc3:=map49_npc4:=map49_npc5:=map49_npc7:=||do
+	eventBattle{eventBattleOptionsIndex=38, background=63}
+	PostBattle()
+	mapFlagSet(437, false)
+	setMap{mapIndex=49, dir=0, pos={0x6f, 0x1b}, noFadeIn=true, useStartEvent=true, async=true}
+	fadeIn()
+	waitForFade()
+	setUserControl(false)
+end
+
+end	-- setfenv

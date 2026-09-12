@@ -17,7 +17,7 @@ require 'ff6.event.common'(env)
 
 -- this has the playback of maps 23, 20, 244, 18, 19
 require 'ff6.event.start'(env)
---require 'ff6.event.5'(env)	-- Empty (Mog Narration)
+-- (no scripts) require 'ff6.event.5'(env)	-- Empty (Mog Narration)
 
 -- here instead of further below because it is used by:
 -- 	9: 3-way split stage
@@ -27,7 +27,7 @@ require 'ff6.event.story-3-fork'(env)
 
 -- Narshe, intro:
 require 'ff6.event.narshe'(env)
---require 'ff6.event.18'(env)	-- Narshe: Mountaintop (Intro)
+-- (no scripts) require 'ff6.event.18'(env)	-- Narshe: Mountaintop (Intro)
 require 'ff6.event.19'(env)		-- Narshe: South Exterior (Intro)
 require 'ff6.event.20'(env)		-- Narshe: South Exterior (WoB)
 require 'ff6.event.23'(env)		-- Narshe: Cliffs (WoB)
@@ -48,7 +48,7 @@ require 'ff6.event.250'(env)	-- Vector: Castle Interior
 
 -- World Map, Narshe to Figaro Castle:
 require 'ff6.event.0'(env)		-- World of Balance
---require 'ff6.event.14'(env)	-- Chocobo Stable: Exterior (WoB)
+-- (no scripts) require 'ff6.event.14'(env)	-- Chocobo Stable: Exterior (WoB)
 require 'ff6.event.15'(env)		-- Chocobo Stable: Interior
 
 -- Figaro Castle
@@ -59,9 +59,9 @@ require 'ff6.event.58'(env)		-- Figaro Castle: Throne Room
 require 'ff6.event.59'(env)		-- Figaro Castle: Other Rooms
 require 'ff6.event.60'(env)		-- Figaro Castle: Library
 require 'ff6.event.61'(env)		-- Figaro Castle: Switch Room and Prison
---require 'ff6.event.54'(env)	-- Figaro Castle: Submerging
---require 'ff6.event.56'(env)	-- Figaro Castle: Empty Desert
---requrie 'ff6.event.67'(env)	-- Figaro Castle: Night Time
+-- (no scripts) require 'ff6.event.54'(env)	-- Figaro Castle: Submerging
+-- (no scripts) require 'ff6.event.56'(env)	-- Figaro Castle: Empty Desert
+-- (no scripts) requrie 'ff6.event.67'(env)	-- Figaro Castle: Night Time
 
 -- Cave To South Figaro
 require 'ff6.event.71'(env)		-- Cave to South Figaro: Outside
@@ -86,17 +86,17 @@ require 'ff6.event.83'(env)		-- South Figaro: Basement
 require 'ff6.event.84'(env)		-- South Figaro: Clock Room
 require 'ff6.event.85'(env)		-- South Figaro: Item Shop
 require 'ff6.event.86'(env)		-- South Figaro: Other Rooms
---require 'ff6.event.87'(env)	-- South Figaro: Escape Tunnel
+-- (no scripts) require 'ff6.event.87'(env)	-- South Figaro: Escape Tunnel
 require 'ff6.event.88'(env)		-- South Figaro: Basement Save Point
---require 'ff6.event.89'(env)	-- South Figaro: Basement Treasure Rooms
+-- (no scripts) require 'ff6.event.89'(env)	-- South Figaro: Basement Treasure Rooms
 require 'ff6.event.91'(env)		-- South Figaro: Docks
 --220	South Figaro: Docks (Unused)
 
 -- Mt Kolts:
 require 'ff6.event.95'(env)		-- Mt. Kolts: Entrance
---require 'ff6.event.100'(env)	-- Mt. Kolts: Interior
+-- (no scripts) require 'ff6.event.100'(env)	-- Mt. Kolts: Interior
 require 'ff6.event.96'(env)		-- Mt. Kolts: Lower Exterior
---require 'ff6.event.102'(env)	-- Mt. Kolts: Back Side Exterior
+-- (no scripts) require 'ff6.event.102'(env)	-- Mt. Kolts: Back Side Exterior
 require 'ff6.event.97'(env)		-- Mt. Kolts: Upper Exterior
 require 'ff6.event.103'(env)	-- Mt. Kolts: Save Point
 require 'ff6.event.98'(env)		-- Mt. Kolts: Vargas' Area
@@ -118,22 +118,23 @@ require 'ff6.event.114'(env)	-- Lete River: Caves
 
 -- 3-split choose-your-adventure...
 require 'ff6.event.9'(env)		-- Blank Map (3 Scenarios)
---[[ TODO everything beneath this line...
 
 -- locke's scenerio:
-69	Cave to South Figaro (Locke/Celes)
-70	Cave to South Figaro: Turtle Room (Locke/Celes)
+require 'ff6.event.69'(env)		-- Cave to South Figaro (Locke/Celes)
+require 'ff6.event.70'(env)		-- Cave to South Figaro: Turtle Room (Locke/Celes)
 
 -- banon's scenerio
-48	Narshe: Cave to Checkpoint (WoB)
-49	Narshe: Checkpoint Cave (WoB)
-52	Narshe: Moogle Cave (WoB)
+-- (no scripts) require 'ff6.event.48'(env)		-- Narshe: Cave to Checkpoint (WoB)
+require 'ff6.event.49'(env)		-- Narshe: Checkpoint Cave (WoB)
+require 'ff6.event.52'(env)		-- Narshe: Moogle Cave (WoB)
 --40	Narshe: Caves (Unused)
 
 -- sabin's scenerio
-115	Crazy Old Man's House: Exterior (WoB)
-116	Crazy Old Man's House: Interior
+require 'ff6.event.gau-dad'(env)
+require 'ff6.event.115'(env)	-- Crazy Old Man's House: Exterior (WoB)
+require 'ff6.event.116'(env)	-- Crazy Old Man's House: Interior
 
+--[[ TODO everything beneath this line...
 117	Imperial Camp: On Foot
 119	Imperial Camp: Magitek Armor
 120	Doma Castle: Exterior (Imperial Siege)

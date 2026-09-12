@@ -18799,7 +18799,11 @@ map59_touch0=||do
 				objMove(objIndex, 0, 3)
 			end}
 			setCharSwitchFlags(0xde)
-			if mapFlagGet(74) or not mapFlagGet(420) or not mapFlagGet(73) then goto _0a71d4 end
+			if mapFlagGet(74) or not mapFlagGet(420) or not mapFlagGet(73) then
+				--_0a71d4
+				InnNoDream()
+				return
+			end
 			InnFadeOut()
 			objSetVisible(49, false)
 			objSetVisible(50, false)
@@ -19386,53 +19390,57 @@ map59_touch0=||do
 		||do end
 	)
 end
-::_0a71d4::
-InnNoDream()
+_0a75c4=||do
+	dialog"FIRE!!!"
 end -- return
+_0a75b0=||do
+	dialog"Who'd have thought air could be so precious!"
+end
 map55_npc1=||do
-	if mapFlagGet(72) then goto _0a75a0 end
-	if mapFlagGet(504) then goto _0a75c4 end
+	if mapFlagGet(72) then
+		--_0a75a0
+		setCharSwitchFlags(0xde)
+		charSwitch{
+			{4, _0a71ba},
+		}
+		if mapFlagGet(164) then return _0a75b0() end
+		dialog"We sighted Kefka in the area."
+		return
+	end
+	if mapFlagGet(504) then return _0a75c4() end
 	dialog"Figaro and the Empire are allies!"
 end
-::_0a75a0::
-setCharSwitchFlags(0xde)
-charSwitch{
-	{4, _0a71ba},
-}
-if mapFlagGet(164) then goto _0a75b0 end
-dialog"We sighted Kefka in the area."
-end -- return
-::_0a75b0::
-dialog"Who'd have thought air could be so precious!"
-return
 map55_npc2=||do
-	if mapFlagGet(72) then goto _0a75c8 end
-	if mapFlagGet(504) then goto _0a75c4 end
+	if mapFlagGet(72) then
+		--_0a75c8
+		setCharSwitchFlags(0xde)
+		charSwitch{
+			{4, _0a71ba},
+		}
+		if mapFlagGet(164) then return _0a75b0() end
+		dialog"That girl…\nwrapped in a fireball…\nHeaded off to the west…"
+		return
+	end
+	if mapFlagGet(504) then return _0a75c4() end
 	dialog"Figaro Castle is the most modern structure in the world!"
 end
-::_0a75c4::
-dialog"FIRE!!!"
-end -- return
-::_0a75c8::
-setCharSwitchFlags(0xde)
-charSwitch{
-	{4, _0a71ba},
-}
-if mapFlagGet(164) then goto _0a75b0 end
-dialog"That girl…\nwrapped in a fireball…\nHeaded off to the west…"
-return
 map55_npc9=||do
 	dialog"Weapons and items manufactured here are sent to South Figaro."
 end
 map55_npc10=||do
-	if mapFlagGet(164) then goto _0a75e6 end
+	if mapFlagGet(164) then
+		--_0a75e6
+		dialog"Kefka's “one shy of a six pack!”"
+		return
+	end
 	dialog"The Empire has smashed the 3 cities on the southern continent. Just a matter of time 'til they come up here."
 end
-::_0a75e6::
-dialog"Kefka's “one shy of a six pack!”"
-end -- return
 map71_npc2=||do
-	if not mapFlagGet(264) then goto _0a7668 end
+	if not mapFlagGet(264) then
+		--_0a7668
+		dialog"This cave leads to South Figaro. It's closed now due to construction."
+		return
+	end
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=18, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -19509,9 +19517,6 @@ map71_npc2=||do
 	mapFlagSet(786, false)
 	mapFlagSet(460, false)
 end
-::_0a7668::
-dialog"This cave leads to South Figaro. It's closed now due to construction."
-end -- return
 map72_touch0=||do
 	if battleFlagGet(65) then return end
 	battleFlagSet(65, false)
@@ -32340,88 +32345,52 @@ mapFlagSet(824, true)
 mapFlagSet(823, true)
 mapFlagSet(450, true)
 return
+
 _0ac5c1=||do
 	mapFlagSet(292, false)
 	mapFlagSet(293, false)
 	mapFlagSet(294, false)
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(416) then
-		_0ac680()
+
+	for flag=416,429 do
+		if mapFlagGet(flag) then
+			--_0ac680
+			if not mapFlagGet(292) then
+				--_0ac6a9
+				mapFlagSet(292, true)
+			elseif mapFlagGet(293) and not mapFlagGet(294) then
+				mapFlagSet(294, true)
+				--_0ac691
+			elseif not mapFlagGet(293) and mapFlagGet(294) then
+				mapFlagSet(293, true)
+				mapFlagSet(294, false)
+			else
+				--_0ac69e
+				if mapFlagGet(293) or mapFlagGet(294) then return end
+				mapFlagSet(294, true)
+			end
+		end
 	end
-	if mapFlagGet(417) then
-		_0ac680()
-	end
-	if mapFlagGet(418) then
-		_0ac680()
-	end
-	if mapFlagGet(419) then
-		_0ac680()
-	end
-	if mapFlagGet(420) then
-		_0ac680()
-	end
-	if mapFlagGet(421) then
-		_0ac680()
-	end
-	if mapFlagGet(422) then
-		_0ac680()
-	end
-	if mapFlagGet(423) then
-		_0ac680()
-	end
-	if mapFlagGet(424) then
-		_0ac680()
-	end
-	if mapFlagGet(425) then
-		_0ac680()
-	end
-	if mapFlagGet(426) then
-		_0ac680()
-	end
-	if mapFlagGet(427) then
-		_0ac680()
-	end
-	if mapFlagGet(428) then
-		_0ac680()
-	end
-	if mapFlagGet(429) then
-		_0ac680()
-	end
+
 	mapFlagSet(419, false)
 	mapFlagSet(418, false)
 	mapFlagSet(417, false)
 	mapFlagSet(416, false)
-	if not mapFlagGet(293) or not mapFlagGet(294) then goto _0ac667 end
-	mapFlagSet(419, true)
+
+	if mapFlagGet(293) and mapFlagGet(294) then
+		mapFlagSet(419, true)
+		--_0ac667
+	elseif mapFlagGet(293) and not mapFlagGet(294) then
+		mapFlagSet(418, true)
+		--_0ac672
+	elseif mapFlagGet(293) or not mapFlagGet(294) then
+		--_0ac67d
+		mapFlagSet(416, true)
+	else
+		mapFlagSet(417, true)
+	end
 end
-::_0ac667::
-if not mapFlagGet(293) or mapFlagGet(294) then goto _0ac672 end
-mapFlagSet(418, true)
-end -- return
-::_0ac672::
-if mapFlagGet(293) or not mapFlagGet(294) then goto _0ac67d end
-mapFlagSet(417, true)
-return
-::_0ac67d::
-mapFlagSet(416, true)
-return
-_0ac680=||do
-	if not mapFlagGet(292) then goto _0ac6a9 end
-	if not mapFlagGet(293) or mapFlagGet(294) then goto _0ac691 end
-	mapFlagSet(294, true)
-end
-::_0ac691::
-if mapFlagGet(293) or not mapFlagGet(294) then goto _0ac69e end
-mapFlagSet(293, true)
-mapFlagSet(294, false)
-end -- return
-::_0ac69e::
-if mapFlagGet(293) or mapFlagGet(294) then return end
-mapFlagSet(294, true)
-return
-::_0ac6a9::
-mapFlagSet(292, true)
-return
+
 _0ac770=||do
 	charSwitch{
 		{0, ||do
@@ -33970,7 +33939,12 @@ _0ad995=||do
 end
 map394_npc11=||do
 	_0acab3()
-	if mapFlagGet(42) then goto _0ad9f4 end
+	if mapFlagGet(42) then
+		--_0ad9f4
+		dialog"[SHADOW]: We meet again."
+		_0ad9d3()
+		return
+	end
 	objScript{objIndex=27, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
 	end}
@@ -34014,10 +33988,6 @@ _0ad9d3=||do
 	mapFlagSet(42, true)
 	updateParty()
 end
-::_0ad9f4::
-dialog"[SHADOW]: We meet again."
-_0ad9d3()
-end -- return
 _0ad9fc=||do
 	_0b0e1c()
 	objScript{objIndex=3, block=true, cb=|objIndex|do
@@ -37210,8 +37180,8 @@ map6_touch0=map11_touch0:=||do
 		if not mapFlagGet(374) then return end
 	end
 	if not mapFlagGet(367) then return end
-	if mapFlagGet(158) then goto _0af579 end
-	if mapFlagGet(368) then goto _0af56e end
+	if mapFlagGet(158) then return _0af579() end
+	if mapFlagGet(368) then return _0af56e() end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 15, false)
 		sleep(6/15)
@@ -37223,12 +37193,12 @@ map6_touch0=map11_touch0:=||do
 	setMap{mapIndex=511, dir=2, pos={0x00, 0x00}, vehicle=1}
 	endScript()
 end
-::_0af56e::
-dialog("[PROMPT](Lift-off)\n[PROMPT](Not just yet)", {bottomOfScreen=true})
-callForDialogResult(_0af58d, Return)
+_0af56e=||do
+	dialog("[PROMPT](Lift-off)\n[PROMPT](Not just yet)", {bottomOfScreen=true})
+	callForDialogResult(_0af58d, Return)
 end -- return
 _0af579=||do
-	if mapFlagGet(159) then goto _0af56e end
+	if mapFlagGet(159) then return _0af56e() end
 	dialog("[PROMPT] (Find the Floating Continent)\n[PROMPT] (Lift-off)\n[PROMPT] (Not just yet)", {bottomOfScreen=true})
 	callForDialogResult(
 		||do
@@ -40448,9 +40418,57 @@ map9_npc1=||do
 	setMap{mapIndex=0, dir=2, pos={0xa1, 0x24}, async=true}
 	endScript()
 end
+
+-- map115 only
+local _0b0aca=||do
+	dialog"[SHADOW]: The Reaper is always just a step behind me…"
+	battleFlagSet(75, true)
+	mapFlagSet(739, true)
+	charResetStats(3, 3)
+	createObj(3)
+	charSetParty(3, 1)
+	sortObjects()
+	objSetFullHPMP(3)
+	mapFlagSet(755, true)
+	objStatusAnd(3, 0x0000)
+	objStatusOr(3, 0x4000)
+	objIncHP(3, math.huge)
+	objIncMP(3, math.huge)
+	fadeOut()
+	waitForFade()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 4, 12)
+		objSetDir(objIndex, 2)
+	end}
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setUserControl(false)
+	mapFlagSet(1062, false)
+	mapFlagSet(1063, false)
+	objSetVisible(16, false)
+	objSetVisible(17, false)
+	updateParty()
+	mapFlagSet(354, true)
+	fadeIn()
+end
+
+-- map115 only
+local _0b0b07=||do
+	deleteObj(3)
+	sortObjects()
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	updateParty()
+end
+
 map115_npc0=||do
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(11) then goto _0b0ab9 end
+	if mapFlagGet(11) then
+		--_0b0ab9
+		dialog"[SABIN]: You…on a journey?\nI got separated from my friends. Say, can you tell me how to get to Narshe?"
+		dialog"[SHADOW]: Imperial soldiers have built a base somewhere beyond the forest.[CLEAR][SABIN]: …Already!?\n[SHADOW]: They seem to have their sights set on Doma Castle.[CLEAR][SABIN]: So Doma's next, huh?\nI have to reach Narshe immediately![CLEAR][SHADOW]: Your only hope is through Doma.\nI'll show you the way.[CLEAR]Just know that I may take off at any time, if I feel like it."
+		dialog"Welcome a partner?\n[PROMPT] Yes\n[PROMPT] No"
+		callForDialogResult(_0b0aca, _0b0b07)
+		return
+	end
 	dialog"[SABIN]: You…on a journey?\nI got separated from my friends. Say, can you tell me how to get to Narshe?"
 	dialog"MAN: The Empire has set up a base somewhere beyond the forest, and to the east.\n[SABIN]: …Empire!?[CLEAR]MAN: They seem to have their sights set on Doma Castle.[CLEAR][SABIN]: Doma, huh?\nI have to reach Narshe immediately![CLEAR]MAN: Your only chance is through Doma.\nI'll show you the way.[CLEAR]Just know that I may take off at any time, if I feel like it."
 	_0ad00f()
@@ -40490,50 +40508,26 @@ map115_npc0=||do
 	dialog"Welcome a partner?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(_0b0aca, _0b0b07)
 end
-::_0b0ab9::
-dialog"[SABIN]: You…on a journey?\nI got separated from my friends. Say, can you tell me how to get to Narshe?"
-dialog"[SHADOW]: Imperial soldiers have built a base somewhere beyond the forest.[CLEAR][SABIN]: …Already!?\n[SHADOW]: They seem to have their sights set on Doma Castle.[CLEAR][SABIN]: So Doma's next, huh?\nI have to reach Narshe immediately![CLEAR][SHADOW]: Your only hope is through Doma.\nI'll show you the way.[CLEAR]Just know that I may take off at any time, if I feel like it."
-dialog"Welcome a partner?\n[PROMPT] Yes\n[PROMPT] No"
-callForDialogResult(_0b0aca, _0b0b07)
-end -- return
-_0b0aca=||do
-	dialog"[SHADOW]: The Reaper is always just a step behind me…"
-	battleFlagSet(75, true)
-	mapFlagSet(739, true)
-	charResetStats(3, 3)
-	createObj(3)
-	charSetParty(3, 1)
-	sortObjects()
-	objSetFullHPMP(3)
-	mapFlagSet(755, true)
-	objStatusAnd(3, 0x0000)
-	objStatusOr(3, 0x4000)
-	objIncHP(3, math.huge)
-	objIncMP(3, math.huge)
-	fadeOut()
-	waitForFade()
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 4, 12)
-		objSetDir(objIndex, 2)
-	end}
-	PartyHideAllExceptLeaderAndGiveUserControl()
-	setUserControl(false)
-	mapFlagSet(1062, false)
-	mapFlagSet(1063, false)
-	objSetVisible(16, false)
-	objSetVisible(17, false)
-	updateParty()
-	mapFlagSet(354, true)
-	fadeIn()
-end
-_0b0b07=||do
-	deleteObj(3)
-	sortObjects()
-	PartyHideAllExceptLeaderAndGiveUserControl()
-	updateParty()
-end
+
 map115_npc1=||do
-	if mapFlagGet(433) then goto _0b0b2a end
+	if mapFlagGet(433) then
+		--_0b0b2a
+		playSound(151)
+		objScript{objIndex=49, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objAction(objIndex, 31, false)
+			sleep(1/15)
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 1, 3)
+			objMove(objIndex, 0, 1)
+			objAction(objIndex, 9, false)
+		end}
+		dialog"Whoa…\nThe dog just can't stand strangers."
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+		end}
+		return
+	end
 	playSound(151)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -40548,27 +40542,11 @@ map115_npc1=||do
 		objSetDir(objIndex, 3)
 	end}
 end
-::_0b0b2a::
-playSound(151)
-objScript{objIndex=49, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objAction(objIndex, 31, false)
-	sleep(1/15)
-	objMove(objIndex, 2, 1)
-	objMove(objIndex, 1, 3)
-	objMove(objIndex, 0, 1)
-	objAction(objIndex, 9, false)
-end}
-dialog"Whoa…\nThe dog just can't stand strangers."
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 3)
-end}
-end -- return
+
 map115_start=||do
 	if mapFlagGet(438) then return end
-	if not mapFlagGet(164) then goto _0b0b51 end
-	if mapFlagGet(374) then
-::_0b0b51::
+	if not mapFlagGet(164) or mapFlagGet(374) then
+		--_0b0b51
 		objSetSolid(18, true)
 		objScript{objIndex=18, cb=|objIndex|do
 			objSetSpeed(objIndex, 3)
@@ -40593,16 +40571,33 @@ map115_start=||do
 			objSetVisible(objIndex, false)
 		end}
 	end
+	--_0b0b6b
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(419) then goto _0b0b7b end
-	if mapFlagGet(57) then goto _0b0b7b end
-	playSong(7)
+	if mapFlagGet(419) or mapFlagGet(57) then
+		--_0b0b7b
+		playSong(43)
+	else
+		playSong(7)
+	end
 end
-::_0b0b7b::
-playSong(43)
-end -- return
+
+-- map115_npc2 only:
+local _0b0bac=||do
+	openShopMenu(39)
+	objSetSolid(18, false)
+	dialog"MERCHANT: See you around."
+end
+-- map115_npc2 only:
+local _0b0bb4=||do
+	objSetSolid(18, false)
+end
 map115_npc2=||do
-	if mapFlagGet(361) then goto _0b0ba1 end
+	if mapFlagGet(361) then
+		--_0b0ba1
+		dialog"MERCHANT: Welcome!\nNeed anything?\n[PROMPT] What have you?\n[PROMPT] No thanks."
+		callForDialogResult(_0b0bac, _0b0bb4)
+		return
+	end
 	mapFlagSet(361, true)
 	setCharSwitchFlags(0xe2)
 	if not mapFlagGet(419) then
@@ -40613,18 +40608,7 @@ map115_npc2=||do
 	dialog"MERCHANT: We'll, no matter!\n[PROMPT] See the goods\n[PROMPT] Not interested"
 	callForDialogResult(_0b0bac, _0b0bb4)
 end
-::_0b0ba1::
-dialog"MERCHANT: Welcome!\nNeed anything?\n[PROMPT] What have you?\n[PROMPT] No thanks."
-callForDialogResult(_0b0bac, _0b0bb4)
-end -- return
-_0b0bac=||do
-	openShopMenu(39)
-	objSetSolid(18, false)
-	dialog"MERCHANT: See you around."
-end
-_0b0bb4=||do
-	objSetSolid(18, false)
-end
+
 map0_touch0=||do
 	if mapFlagGet(55) then goto ReturnWorld end
 	setMap{mapIndex=117, zUpper=true, showTitle=true, dir=2, pos={0x24, 0x02}, useStartEvent=true}
@@ -41096,6 +41080,8 @@ map117_npc13=||do
 		end
 	)
 end
+
+-- called by Chest_Monster, etc
 _0b0e1c=||do
 	objScript{objIndex=50, cb=|objIndex|do
 		objScrollTo(objIndex)
@@ -45943,12 +45929,7 @@ _0b39ac=||do
 	objSetVisible(51, false)
 	objSetVisible(52, false)
 end
-_0b39b5=||do
-	objSetVisible(49, true)
-	objSetVisible(50, true)
-	objSetVisible(51, true)
-	objSetVisible(52, true)
-end
+
 map391_start=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -51323,12 +51304,14 @@ end
 map131_start=||do
 	playSong(43)
 end
+
 map116_start=||do
 	if mapFlagGet(438) then return end
 	playSong(43)
 	if not mapFlagGet(581) or mapFlagGet(583) then return end
 	playSong(9)
 end
+
 map116_touch2=||do
 	if mapFlagGet(432) then return end
 	if not mapFlagGet(164) then return end
@@ -51337,13 +51320,91 @@ map116_touch2=||do
 	end}
 	setMap{mapIndex=131, dir=2, pos={0x07, 0x07}, useStartEvent=true}
 end
-_0b5f92=||do
-	for i=1,5 do
-		changeBackgroundPalette{func=4, color=7, intensity=3}
-		sleep(8/60)
-	end
+
+-- called by _0b65cc (called by map116_npc0 and map131_touch0)
+local _0b6288=||do
+	deleteObj(17)
+	deleteObj(18)
+	deleteObj(19)
+	deleteObj(20)
+	deleteObj(21)
+	deleteObj(22)
+	deleteObj(23)
+	deleteObj(24)
+	deleteObj(25)
+	sortObjects()
+	objSetVisible(17, false)
+	objSetVisible(18, false)
+	objSetVisible(19, false)
+	objSetVisible(20, false)
+	objSetVisible(21, false)
+	objSetVisible(22, false)
+	objSetVisible(23, false)
+	objSetVisible(24, false)
+	objSetVisible(25, false)
 end
-_0b5faf=||do
+
+map201_start=||do
+	_0b441d()
+end
+
+map131_touch0=||do
+	if not mapFlagGet(581) or mapFlagGet(583) then return end
+	setCharSwitchFlags(0xde)
+	if not mapFlagGet(421) or not mapFlagGet(427) then return end
+
+	--_0b65a8
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 2, 2)
+	end}
+	SetPartyForCharFlag()
+	partySetChars(11, 5, 255, 255)
+	objScript{objIndex=50, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=11, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 2, 2)
+	end}
+	sleep(1)
+	return _0b65cc()
+end
+
+-- _0b65cc only:
+local _0b39b5=||do
+	objSetVisible(49, true)
+	objSetVisible(50, true)
+	objSetVisible(51, true)
+	objSetVisible(52, true)
+end
+
+-- gau makeover scene
+-- called by map116_npc0 and map131_touch0
+_0b65cc=||do
+	objScript{objIndex=5, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+		sleep(3/15)
+		objSetDir(objIndex, 0)
+	end}
+	dialog"[SABIN]: Just a minute.\nWe can't just go there with you looking like this.[CLEAR][SABIN]: I know!\nLet's go to Jidoor and give you a make-over!"
+	fadeOut()
+	waitForFade()
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setUserControl(false)
+	PartySetSolid()
+
+	--_0b5faf
 	setMap{mapIndex=206, dir=2, pos={0x13, 0x28}, noFadeIn=true, useStartEvent=true, async=true}
 	playSong(21)
 	SetPartyForCharFlag()
@@ -51365,7 +51426,101 @@ _0b5faf=||do
 		objAction(objIndex, 32, false)
 		sleep(8/15)
 	end}
-	_0b62b3()
+
+	--_0b62b3
+	setCharSwitchFlags(0xde)
+	if not mapFlagGet(416) then
+		createObj(18)
+		sortObjects()
+		objSetVisible(18, true)
+	end
+	if not mapFlagGet(417) then
+		createObj(19)
+		sortObjects()
+		objSetVisible(19, true)
+	end
+	if not mapFlagGet(418) then
+		createObj(20)
+		sortObjects()
+		objSetVisible(20, true)
+	end
+	if not mapFlagGet(419) then
+		createObj(21)
+		sortObjects()
+		objSetVisible(21, true)
+	end
+	if not mapFlagGet(420) then
+		createObj(22)
+		sortObjects()
+		objSetVisible(22, true)
+	end
+	if not mapFlagGet(422) then
+		createObj(23)
+		sortObjects()
+		objSetVisible(23, true)
+	end
+	if not mapFlagGet(423) then
+		createObj(24)
+		sortObjects()
+		objSetVisible(24, true)
+	end
+	if not mapFlagGet(424) then
+		createObj(25)
+		sortObjects()
+		objSetVisible(25, true)
+	end
+	if not mapFlagGet(425) then
+		createObj(26)
+		sortObjects()
+		objSetVisible(26, true)
+	end
+	setCharSwitchFlags(0xe1)
+	if not mapFlagGet(416) then
+		deleteObj(18)
+		sortObjects()
+		objSetVisible(18, false)
+	end
+	if not mapFlagGet(417) then
+		deleteObj(19)
+		sortObjects()
+		objSetVisible(19, false)
+	end
+	if not mapFlagGet(418) then
+		deleteObj(20)
+		sortObjects()
+		objSetVisible(20, false)
+	end
+	if not mapFlagGet(419) then
+		deleteObj(21)
+		sortObjects()
+		objSetVisible(21, false)
+	end
+	if not mapFlagGet(420) then
+		deleteObj(22)
+		sortObjects()
+		objSetVisible(22, false)
+	end
+	if not mapFlagGet(422) then
+		deleteObj(23)
+		sortObjects()
+		objSetVisible(23, false)
+	end
+	if not mapFlagGet(423) then
+		deleteObj(24)
+		sortObjects()
+		objSetVisible(24, false)
+	end
+	if not mapFlagGet(424) then
+		deleteObj(25)
+		sortObjects()
+		objSetVisible(25, false)
+	end
+	if not mapFlagGet(425) then
+		deleteObj(26)
+		sortObjects()
+		objSetVisible(26, false)
+	end
+
 	fadeIn()
 	waitForFade()
 	for i=1,3 do
@@ -51452,8 +51607,8 @@ _0b5faf=||do
 	mapFlagSet(460, true)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	_0b6288()
-end
-_0b606b=||do
+
+	--_0b606b
 	setMap{mapIndex=201, dir=2, pos={0x22, 0x10}, noFadeIn=true, async=true}
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 36, 17)
@@ -51506,7 +51661,101 @@ _0b606b=||do
 		objAction(objIndex, 32, false)
 		sleep(8/15)
 	end}
-	_0b637c()
+
+	--_0b637c
+	setCharSwitchFlags(0xde)
+	if not mapFlagGet(416) then
+		createObj(17)
+		sortObjects()
+		objSetVisible(17, true)
+	end
+	if not mapFlagGet(417) then
+		createObj(18)
+		sortObjects()
+		objSetVisible(18, true)
+	end
+	if not mapFlagGet(418) then
+		createObj(19)
+		sortObjects()
+		objSetVisible(19, true)
+	end
+	if not mapFlagGet(419) then
+		createObj(20)
+		sortObjects()
+		objSetVisible(20, true)
+	end
+	if not mapFlagGet(420) then
+		createObj(21)
+		sortObjects()
+		objSetVisible(21, true)
+	end
+	if not mapFlagGet(422) then
+		createObj(22)
+		sortObjects()
+		objSetVisible(22, true)
+	end
+	if not mapFlagGet(423) then
+		createObj(23)
+		sortObjects()
+		objSetVisible(23, true)
+	end
+	if not mapFlagGet(424) then
+		createObj(24)
+		sortObjects()
+		objSetVisible(24, true)
+	end
+	if not mapFlagGet(425) then
+		createObj(25)
+		sortObjects()
+		objSetVisible(25, true)
+	end
+	setCharSwitchFlags(0xe1)
+	if not mapFlagGet(416) then
+		deleteObj(17)
+		sortObjects()
+		objSetVisible(17, false)
+	end
+	if not mapFlagGet(417) then
+		deleteObj(18)
+		sortObjects()
+		objSetVisible(18, false)
+	end
+	if not mapFlagGet(418) then
+		deleteObj(19)
+		sortObjects()
+		objSetVisible(19, false)
+	end
+	if not mapFlagGet(419) then
+		deleteObj(20)
+		sortObjects()
+		objSetVisible(20, false)
+	end
+	if not mapFlagGet(420) then
+		deleteObj(21)
+		sortObjects()
+		objSetVisible(21, false)
+	end
+	if not mapFlagGet(422) then
+		deleteObj(22)
+		sortObjects()
+		objSetVisible(22, false)
+	end
+	if not mapFlagGet(423) then
+		deleteObj(23)
+		sortObjects()
+		objSetVisible(23, false)
+	end
+	if not mapFlagGet(424) then
+		deleteObj(24)
+		sortObjects()
+		objSetVisible(24, false)
+	end
+	if not mapFlagGet(425) then
+		deleteObj(25)
+		sortObjects()
+		objSetVisible(25, false)
+	end
+
 	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -51663,115 +51912,122 @@ _0b606b=||do
 		end
 	end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) or not mapFlagGet(420) then goto _0b6275 end
-	objSetVisible(26, false)
-	deleteObj(26)
-	sortObjects()
-	objSetSprite(11, 32)
-	objSetVisible(11, true)
-	objScript{objIndex=5, block=true, cb=|objIndex|do
-		objAction(objIndex, 31, false)
-		sleep(4/15)
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	playSound(220)
-	objScript{objIndex=11, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-		sleep(4/15)
-		objSetDir(objIndex, 1)
-		sleep(4/15)
-		objSetDir(objIndex, 2)
-	end}
-	playSound(220)
-	objScript{objIndex=5, cb=|objIndex|do
-		objAction(objIndex, 35, true)
-	end}
-	objScript{objIndex=4, block=true, cb=|objIndex|do
-		objAction(objIndex, 34, false)
-		sleep(3/15)
-		objSetDir(objIndex, 3)
-	end}
-	dialog"[EDGAR]: I got it!\nA tuxedo, silk hat…and…\n…a rose in his teeth!"
-	objScript{objIndex=5, cb=|objIndex|do
-		objAction(objIndex, 35, false)
-	end}
-	objScript{objIndex=1, cb=|objIndex|do
-		objAction(objIndex, 36, false)
-		sleep(2/15)
-		objAction(objIndex, 37, false)
-		sleep(2/15)
-		objAction(objIndex, 36, false)
-		sleep(2/15)
-		objAction(objIndex, 37, false)
-	end}
-	dialog"[LOCKE]: I think that's overdoing it just a bit…\nHe should have a bandana on his head!"
-	objWaitFor(1)
-	objSetVisible(11, false)
-	createObj(27)
-	sortObjects()
-	objSetVisible(27, true)
-	sleep(1)
-	objScript{objIndex=4, block=true, cb=|objIndex|do
-		objAction(objIndex, 29, false)
-		sleep(2/15)
-		objAction(objIndex, 30, false)
-		sleep(4/15)
-		objSetDir(objIndex, 3)
-	end}
-	dialog"[EDGAR]: What's so great about a bandana? Most of the time I see 'em tied around dogs at the beach!"
-	objScript{objIndex=1, block=true, cb=|objIndex|do
-		objAction(objIndex, 31, false)
-		sleep(1/15)
-		objSetDir(objIndex, 2)
-		sleep(2/15)
-		objAction(objIndex, 31, false)
-		sleep(1/15)
-		objAction(objIndex, 24, false)
-	end}
-	playSound(195)
-	dialog"[LOCKE]: HEY!\nWhat do you mean by that?"
-	sleep(1/2)
-	objScript{objIndex=1, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 2, 1)
-	end}
-	objScript{objIndex=4, cb=|objIndex|do
-		objAction(objIndex, 31, false)
-	end}
-	objScript{objIndex=1, block=true, cb=|objIndex|do
-		objMove(objIndex, 1, 2)
-		sleep(2/15)
-		objAction(objIndex, 27, false)
-		objDisableAnimation(objIndex)
-		objJump(objIndex)
-		objEnableAnimation(objIndex)
-	end}
-	fadeOut()
-	playSound(51)
-	sleep(1/4)
-	for i=1,2 do
-		playSound(120)
-		sleep(1/4)
-		playSound(148)
+	if mapFlagGet(417) and mapFlagGet(420) then
+		objSetVisible(26, false)
+		deleteObj(26)
+		sortObjects()
+		objSetSprite(11, 32)
+		objSetVisible(11, true)
+		objScript{objIndex=5, block=true, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+			sleep(4/15)
+			objSetDir(objIndex, 2)
+		end}
 		sleep(1/2)
-	end
-	for i=1,3 do
+		playSound(220)
+		objScript{objIndex=11, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+			sleep(4/15)
+			objSetDir(objIndex, 1)
+			sleep(4/15)
+			objSetDir(objIndex, 2)
+		end}
+		playSound(220)
+		objScript{objIndex=5, cb=|objIndex|do
+			objAction(objIndex, 35, true)
+		end}
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objAction(objIndex, 34, false)
+			sleep(3/15)
+			objSetDir(objIndex, 3)
+		end}
+		dialog"[EDGAR]: I got it!\nA tuxedo, silk hat…and…\n…a rose in his teeth!"
+		objScript{objIndex=5, cb=|objIndex|do
+			objAction(objIndex, 35, false)
+		end}
+		objScript{objIndex=1, cb=|objIndex|do
+			objAction(objIndex, 36, false)
+			sleep(2/15)
+			objAction(objIndex, 37, false)
+			sleep(2/15)
+			objAction(objIndex, 36, false)
+			sleep(2/15)
+			objAction(objIndex, 37, false)
+		end}
+		dialog"[LOCKE]: I think that's overdoing it just a bit…\nHe should have a bandana on his head!"
+		objWaitFor(1)
+		objSetVisible(11, false)
+		createObj(27)
+		sortObjects()
+		objSetVisible(27, true)
+		sleep(1)
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objAction(objIndex, 29, false)
+			sleep(2/15)
+			objAction(objIndex, 30, false)
+			sleep(4/15)
+			objSetDir(objIndex, 3)
+		end}
+		dialog"[EDGAR]: What's so great about a bandana? Most of the time I see 'em tied around dogs at the beach!"
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+			sleep(1/15)
+			objSetDir(objIndex, 2)
+			sleep(2/15)
+			objAction(objIndex, 31, false)
+			sleep(1/15)
+			objAction(objIndex, 24, false)
+		end}
+		playSound(195)
+		dialog"[LOCKE]: HEY!\nWhat do you mean by that?"
+		sleep(1/2)
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 2, 1)
+		end}
+		objScript{objIndex=4, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+		end}
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objMove(objIndex, 1, 2)
+			sleep(2/15)
+			objAction(objIndex, 27, false)
+			objDisableAnimation(objIndex)
+			objJump(objIndex)
+			objEnableAnimation(objIndex)
+		end}
+		fadeOut()
 		playSound(51)
-		sleep(8/60)
-	end
-	sleep(1/2)
-	playSound(57)
-	sleep(1)
-	playSound(199)
-	objSetVisible(27, false)
-	deleteObj(27)
-	sortObjects()
-	if mapFlagGet(374) then
-::_0b6275::
+		sleep(1/4)
+		for i=1,2 do
+			playSound(120)
+			sleep(1/4)
+			playSound(148)
+			sleep(1/2)
+		end
+		for i=1,3 do
+			playSound(51)
+			sleep(8/60)
+		end
+		sleep(1/2)
+		playSound(57)
+		sleep(1)
+		playSound(199)
+		objSetVisible(27, false)
+		deleteObj(27)
+		sortObjects()
+		if mapFlagGet(374) then
+			--_0b6275
+			fadeOut()
+			waitForFade()
+		end
+	else
+		--_0b6275
 		fadeOut()
 		waitForFade()
 	end
+	--_0b6277
+
 	fadeOutSong{speed=64}
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -51780,449 +52036,7 @@ _0b606b=||do
 	setScreenLocked(false)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	_0b6288()
-end
-_0b6288=||do
-	deleteObj(17)
-	deleteObj(18)
-	deleteObj(19)
-	deleteObj(20)
-	deleteObj(21)
-	deleteObj(22)
-	deleteObj(23)
-	deleteObj(24)
-	deleteObj(25)
-	sortObjects()
-	objSetVisible(17, false)
-	objSetVisible(18, false)
-	objSetVisible(19, false)
-	objSetVisible(20, false)
-	objSetVisible(21, false)
-	objSetVisible(22, false)
-	objSetVisible(23, false)
-	objSetVisible(24, false)
-	objSetVisible(25, false)
-end
-map201_start=||do
-	_0b441d()
-end
-_0b62b3=||do
-	setCharSwitchFlags(0xde)
-	if not mapFlagGet(416) then
-		createObj(18)
-		sortObjects()
-		objSetVisible(18, true)
-	end
-	if not mapFlagGet(417) then
-		createObj(19)
-		sortObjects()
-		objSetVisible(19, true)
-	end
-	if not mapFlagGet(418) then
-		createObj(20)
-		sortObjects()
-		objSetVisible(20, true)
-	end
-	if not mapFlagGet(419) then
-		createObj(21)
-		sortObjects()
-		objSetVisible(21, true)
-	end
-	if not mapFlagGet(420) then
-		createObj(22)
-		sortObjects()
-		objSetVisible(22, true)
-	end
-	if not mapFlagGet(422) then
-		createObj(23)
-		sortObjects()
-		objSetVisible(23, true)
-	end
-	if not mapFlagGet(423) then
-		createObj(24)
-		sortObjects()
-		objSetVisible(24, true)
-	end
-	if not mapFlagGet(424) then
-		createObj(25)
-		sortObjects()
-		objSetVisible(25, true)
-	end
-	if not mapFlagGet(425) then
-		createObj(26)
-		sortObjects()
-		objSetVisible(26, true)
-	end
-	setCharSwitchFlags(0xe1)
-	if not mapFlagGet(416) then
-		deleteObj(18)
-		sortObjects()
-		objSetVisible(18, false)
-	end
-	if not mapFlagGet(417) then
-		deleteObj(19)
-		sortObjects()
-		objSetVisible(19, false)
-	end
-	if not mapFlagGet(418) then
-		deleteObj(20)
-		sortObjects()
-		objSetVisible(20, false)
-	end
-	if not mapFlagGet(419) then
-		deleteObj(21)
-		sortObjects()
-		objSetVisible(21, false)
-	end
-	if not mapFlagGet(420) then
-		deleteObj(22)
-		sortObjects()
-		objSetVisible(22, false)
-	end
-	if not mapFlagGet(422) then
-		deleteObj(23)
-		sortObjects()
-		objSetVisible(23, false)
-	end
-	if not mapFlagGet(423) then
-		deleteObj(24)
-		sortObjects()
-		objSetVisible(24, false)
-	end
-	if not mapFlagGet(424) then
-		deleteObj(25)
-		sortObjects()
-		objSetVisible(25, false)
-	end
-	if not mapFlagGet(425) then
-		deleteObj(26)
-		sortObjects()
-		objSetVisible(26, false)
-	end
-	return
-end
-_0b637c=||do
-	setCharSwitchFlags(0xde)
-	if not mapFlagGet(416) then
-		createObj(17)
-		sortObjects()
-		objSetVisible(17, true)
-	end
-	if not mapFlagGet(417) then
-		createObj(18)
-		sortObjects()
-		objSetVisible(18, true)
-	end
-	if not mapFlagGet(418) then
-		createObj(19)
-		sortObjects()
-		objSetVisible(19, true)
-	end
-	if not mapFlagGet(419) then
-		createObj(20)
-		sortObjects()
-		objSetVisible(20, true)
-	end
-	if not mapFlagGet(420) then
-		createObj(21)
-		sortObjects()
-		objSetVisible(21, true)
-	end
-	if not mapFlagGet(422) then
-		createObj(22)
-		sortObjects()
-		objSetVisible(22, true)
-	end
-	if not mapFlagGet(423) then
-		createObj(23)
-		sortObjects()
-		objSetVisible(23, true)
-	end
-	if not mapFlagGet(424) then
-		createObj(24)
-		sortObjects()
-		objSetVisible(24, true)
-	end
-	if not mapFlagGet(425) then
-		createObj(25)
-		sortObjects()
-		objSetVisible(25, true)
-	end
-	setCharSwitchFlags(0xe1)
-	if not mapFlagGet(416) then
-		deleteObj(17)
-		sortObjects()
-		objSetVisible(17, false)
-	end
-	if not mapFlagGet(417) then
-		deleteObj(18)
-		sortObjects()
-		objSetVisible(18, false)
-	end
-	if not mapFlagGet(418) then
-		deleteObj(19)
-		sortObjects()
-		objSetVisible(19, false)
-	end
-	if not mapFlagGet(419) then
-		deleteObj(20)
-		sortObjects()
-		objSetVisible(20, false)
-	end
-	if not mapFlagGet(420) then
-		deleteObj(21)
-		sortObjects()
-		objSetVisible(21, false)
-	end
-	if not mapFlagGet(422) then
-		deleteObj(22)
-		sortObjects()
-		objSetVisible(22, false)
-	end
-	if not mapFlagGet(423) then
-		deleteObj(23)
-		sortObjects()
-		objSetVisible(23, false)
-	end
-	if not mapFlagGet(424) then
-		deleteObj(24)
-		sortObjects()
-		objSetVisible(24, false)
-	end
-	if not mapFlagGet(425) then
-		deleteObj(25)
-		sortObjects()
-		objSetVisible(25, false)
-	end
-	return
-end
-map131_touch0=||do
-	if not mapFlagGet(581) or mapFlagGet(583) then return end
-	setCharSwitchFlags(0xde)
-	if not mapFlagGet(421) or not mapFlagGet(427) then return end
-	_0b65a8()
-end
-::_0b645b::
-if not mapFlagGet(432) then return end
-if mapFlagGet(583) then goto _0b67fe end
-setCharSwitchFlags(0xde)
-if mapFlagGet(421) or mapFlagGet(427) then goto _0b6478 end
-dialog"AGED MAN: Go, unless you're a repair person!"
-sleep(1)
-dialog"AGED MAN: Haven't seen any skilled repair people in ages…"
-end -- return
-::_0b6478::
-if not mapFlagGet(427) or mapFlagGet(421) then goto _0b648a end
-dialog"AGED MAN: Go, unless you're a repair person!"
-dialog"[GAU]: W…what…?"
-dialog"AGED MAN: Haven't seen any skilled repair people in ages…"
-return
-::_0b648a::
-if not mapFlagGet(421) or mapFlagGet(427) then goto _0b6527 end
-if mapFlagGet(587) then goto _0b67fe end
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 2, 1)
-end}
-PartySetNotSolid()
-SetPartyForCharFlag()
-partySetChars(5, 255, 255, 255)
-objScript{objIndex=50, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 3, 1)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=51, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 1, 1)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=52, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 1, 2)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=5, block=true, cb=|objIndex|do
-	sleep(6/15)
-	objSetDir(objIndex, 0)
-end}
-dialog"AGED MAN: Oh, hello again!\nYep, you were tops!\n[SABIN]: That's why we.[CLEAR]AGED MAN: Quick!\nFix that chair!\nThen you can use it to reach the roof."
-objScript{objIndex=52, cb=|objIndex|do
-	objMove(objIndex, 3, 2)
-end}
-objScript{objIndex=51, cb=|objIndex|do
-	objMove(objIndex, 3, 1)
-end}
-objScript{objIndex=50, cb=|objIndex|do
-	objMove(objIndex, 1, 1)
-end}
-objScript{objIndex=5, block=true, cb=|objIndex|do
-	sleep(6/15)
-end}
-PartyHideAllExceptLeaderAndGiveUserControl()
-updateParty()
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objMove(objIndex, 1, 1)
-	objMove(objIndex, 2, 3)
-end}
-setMap{mapIndex=131, dir=2, pos={0x07, 0x07}}
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objMove(objIndex, 2, 3)
-end}
-SetPartyForCharFlag()
-objScript{objIndex=50, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objSetDir(objIndex, 1)
-end}
-objScript{objIndex=51, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMoveDiag(objIndex, 1)
-	objSetDir(objIndex, 3)
-end}
-objScript{objIndex=52, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 2, 2)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objSetDir(objIndex, 2)
-	sleep(6/15)
-end}
-dialog"[SABIN]: You don't suppose.\nCan this be [GAU]'s father?"
-sleep(1)
-objScript{objIndex=50, cb=|objIndex|do
-	objMoveDiag(objIndex, 0)
-end}
-objScript{objIndex=51, cb=|objIndex|do
-	objMoveDiag(objIndex, 3)
-end}
-objScript{objIndex=52, cb=|objIndex|do
-	objMove(objIndex, 0, 2)
-end}
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	sleep(6/15)
-end}
-mapFlagSet(587, true)
-PartySetSolid()
-PartyHideAllExceptLeaderAndGiveUserControl()
-return
-::_0b6527::
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 2, 1)
-end}
-PartySetNotSolid()
-SetPartyForCharFlag()
-partySetChars(5, 11, 255, 255)
-objScript{objIndex=50, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 3, 1)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=51, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 1, 1)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=52, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 1, 2)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=5, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	sleep(6/15)
-	objSetDir(objIndex, 0)
-end}
-dialog"AGED MAN: Oh, hello again!\nYep, you were tops!\n[SABIN]: That's why we.[CLEAR]AGED MAN: Quick!\nFix that chair!\nThen you can use it to reach the roof."
-objScript{objIndex=52, cb=|objIndex|do
-	objMove(objIndex, 3, 2)
-end}
-objScript{objIndex=51, cb=|objIndex|do
-	objMove(objIndex, 3, 1)
-end}
-objScript{objIndex=50, cb=|objIndex|do
-	objMove(objIndex, 1, 1)
-end}
-objScript{objIndex=5, block=true, cb=|objIndex|do
-	sleep(6/15)
-end}
-PartyHideAllExceptLeaderAndGiveUserControl()
-updateParty()
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objMove(objIndex, 1, 1)
-	objMove(objIndex, 2, 3)
-end}
-setMap{mapIndex=131, dir=2, pos={0x07, 0x07}}
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objMove(objIndex, 2, 3)
-end}
-SetPartyForCharFlag()
-objScript{objIndex=50, cb=|objIndex|do
-	objMoveDiag(objIndex, 2)
-	objSetDir(objIndex, 1)
-end}
-objScript{objIndex=51, cb=|objIndex|do
-	objMoveDiag(objIndex, 1)
-	objSetDir(objIndex, 3)
-end}
-objScript{objIndex=52, cb=|objIndex|do
-	objMove(objIndex, 2, 2)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-	sleep(6/15)
-end}
-dialog"[SABIN]: You don't suppose.\n[GAU], could this be your father?[CLEAR][GAU]: Uooo…"
-sleep(3/4)
-dialog"[SABIN]: Come on,\n[GAU].\nIt's true, right?\n[GAU]: …fffatherrr…?[CLEAR][SABIN]: Yes.\nThis is definitely your father.[CLEAR][GAU]: ……???\n…[GAU]'s…father?!\nOooogauooooo!"
-sleep(1/2)
-dialog"[SABIN]: Right!!\nLet's go tell your father the news![CLEAR]He needs to know you're his son!"
-sleep(1)
-mapFlagSet(581, true)
-if not mapFlagGet(374) then goto _0b65cc end
-return
-_0b65a8=||do
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 2, 2)
-	end}
-	SetPartyForCharFlag()
-	partySetChars(11, 5, 255, 255)
-	objScript{objIndex=50, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=51, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 3, 1)
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=52, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 1, 1)
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=11, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 2, 2)
-	end}
-	sleep(1)
-::_0b65cc::
-	objScript{objIndex=5, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-		sleep(3/15)
-		objSetDir(objIndex, 0)
-	end}
-	dialog"[SABIN]: Just a minute.\nWe can't just go there with you looking like this.[CLEAR][SABIN]: I know!\nLet's go to Jidoor and give you a make-over!"
-	fadeOut()
-	waitForFade()
-	PartyHideAllExceptLeaderAndGiveUserControl()
-	setUserControl(false)
-	PartySetSolid()
-	_0b5faf()
-	_0b606b()
+
 	mapFlagSet(460, false)
 	setMap{mapIndex=131, dir=0, pos={0x07, 0x0c}, noFadeIn=true, async=true}
 	objSetSprite(11, 32)
@@ -52307,18 +52121,18 @@ _0b65a8=||do
 		objSetDir(objIndex, 2)
 	end}
 	setCharSwitchFlags(0xe1)
-	if mapFlagGet(417) then goto _0b66a1 end
-	if mapFlagGet(598) then goto _0b66a1 end
-	if mapFlagGet(474) then
-		mapFlagSet(598, true)
-		dialog("AGED MAN: The repairman,\nat last![CLEAR]“Uh, no.\nI was wondering if you knew anything about Emperor Gestahl's map…”[CLEAR]AGED MAN: Map…?! [PAUSE]\nEveryone's askin' 'bout that map![CLEAR]Pardon?![CLEAR]AGED MAN: Little while ago, some guy wearin' a bandana asked for the map.\nSo I told him![CLEAR]W…where is it?", {bottomOfScreen=true})
-		dialog("AGED MAN: It's where the mountains form a star-shape![CLEAR]You should have just come out and asked me.\nNo need to be shy!", {bottomOfScreen=true})
-		dialog("[SABIN]: Now, Sir… [PAUSE]\nAGED MAN: Oh! Yes!\nI'd like you to make those repairs on the double![CLEAR][SABIN]: Sir…\nYou…had a son, right?\nYou with me!?", {bottomOfScreen=true})
+	if not mapFlagGet(417) and not mapFlagGet(598) then
+		if mapFlagGet(474) then
+			mapFlagSet(598, true)
+			dialog("AGED MAN: The repairman,\nat last![CLEAR]“Uh, no.\nI was wondering if you knew anything about Emperor Gestahl's map…”[CLEAR]AGED MAN: Map…?! [PAUSE]\nEveryone's askin' 'bout that map![CLEAR]Pardon?![CLEAR]AGED MAN: Little while ago, some guy wearin' a bandana asked for the map.\nSo I told him![CLEAR]W…where is it?", {bottomOfScreen=true})
+			dialog("AGED MAN: It's where the mountains form a star-shape![CLEAR]You should have just come out and asked me.\nNo need to be shy!", {bottomOfScreen=true})
+			dialog("[SABIN]: Now, Sir… [PAUSE]\nAGED MAN: Oh! Yes!\nI'd like you to make those repairs on the double![CLEAR][SABIN]: Sir…\nYou…had a son, right?\nYou with me!?", {bottomOfScreen=true})
+		end
+		if mapFlagGet(474) then goto _0b66a4 end
 	end
-	if not mapFlagGet(474) then
-::_0b66a1::
-		dialog("[SABIN]: Excuse me, Sir.\nAGED MAN: Who'n blazes 'r you? [PAUSE]\nOh! The repairman![CLEAR][SABIN]: Sir…\nYou…had a son, right?\nYou with me!?", {bottomOfScreen=true})
-	end
+--_0b66a1
+	dialog("[SABIN]: Excuse me, Sir.\nAGED MAN: Who'n blazes 'r you? [PAUSE]\nOh! The repairman![CLEAR][SABIN]: Sir…\nYou…had a son, right?\nYou with me!?", {bottomOfScreen=true})
+::_0b66a4::
 	dialog("AGED MAN: …son?\n[SABIN]: Right.\nThe truth is, he's alive!\nCome here, [GAU]!", {bottomOfScreen=true})
 	objScript{objIndex=5, cb=|objIndex|do
 		objAction(objIndex, 34, false)
@@ -52348,7 +52162,13 @@ _0b65a8=||do
 		objSetDir(objIndex, 0)
 	end}
 	sleep(6/4)
-	_0b5f92()
+
+	--_0b5f92
+	for i=1,5 do
+		changeBackgroundPalette{func=4, color=7, intensity=3}
+		sleep(8/60)
+	end
+
 	dialog("AGED MAN: But now that you mention it, I once had a terrible dream. [PAUSE] In it, a demon-child was born![CLEAR]I grabbed the creature, and rushed off to the Veldt with it…\n[PAUSE]It was crying like crazy when I arrived on the Veldt.[CLEAR][SABIN]: But, Sir…!", {bottomOfScreen=true})
 	objScript{objIndex=5, block=true, cb=|objIndex|do
 		objAction(objIndex, 33, false)
@@ -52532,126 +52352,336 @@ _0b65a8=||do
 	setMap{mapIndex=511, dir=2, pos={0x00, 0x00}, async=true}
 	endScript()
 end
-::_0b67fe::
-setCharSwitchFlags(0xe1)
-if mapFlagGet(417) then goto _0b6824 end
-if mapFlagGet(598) then goto _0b681d end
-if not mapFlagGet(474) then goto _0b6819 end
-dialog("AGED MAN: The repairman,\nat last![CLEAR]“Uh, no.\nI was wondering if you knew anything about Emperor Gestahl's map…”[CLEAR]AGED MAN: Map…?! [PAUSE]\nEveryone's askin' 'bout that map![CLEAR]Pardon?![CLEAR]AGED MAN: Little while ago, some guy wearin' a bandana asked for the map.\nSo I told him![CLEAR]W…where is it?", {bottomOfScreen=true})
-dialog("AGED MAN: It's where the mountains form a star-shape![CLEAR]You should have just come out and asked me.\nNo need to be shy!", {bottomOfScreen=true})
-mapFlagSet(598, true)
-::_0b6819::
-dialog("AGED MAN: Eh?\nSay, is everything fixed yet?", {bottomOfScreen=true})
+
+-- only used by map116_npc0
+_0b689c=||do
+	dialog("AGED MAN: You've come to fix the door!?", {bottomOfScreen=true})
 end -- return
-::_0b681d::
-dialog("AGED MAN: Got it?!\nWhere the mountains form the shape of a star!", {bottomOfScreen=true})
-dialog("AGED MAN: Eh?\nSay, is everything fixed yet?", {bottomOfScreen=true})
-return
-::_0b6824::
-dialog("AGED MAN: Eh?\nSay, is everything fixed yet?", {bottomOfScreen=true})
-return
-map116_npc0=||do
-	if mapFlagGet(164) then goto _0b645b end
-	setCharSwitchFlags(0xe2)
-	if mapFlagGet(416) then goto _0b689c end
-	setCharSwitchFlags(0xe2)
-	if mapFlagGet(422) then goto _0b689c end
-	setCharSwitchFlags(0xe2)
-	if mapFlagGet(424) then goto _0b689c end
-	setCharSwitchFlags(0xe2)
-	if mapFlagGet(427) then goto _0b689c end
-	setCharSwitchFlags(0xe2)
-	if mapFlagGet(418) then goto _0b689c end
-	setCharSwitchFlags(0xe2)
-	if mapFlagGet(426) then goto _0b689c end
-	setCharSwitchFlags(0xe2)
-	if mapFlagGet(427) then goto _0b689c end
-	setCharSwitchFlags(0xe2)
-	if mapFlagGet(423) then goto _0b689c end
-	if mapFlagGet(496) then goto _0b68d2 end
-	if mapFlagGet(432) then goto _0b68a0 end
-	dialog"AGED MAN: Hey!!?"
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 2, 5)
-		sleep(2/15)
-		objSetDir(objIndex, 3)
-		sleep(1/15)
-		objSetDir(objIndex, 0)
-	end}
-	dialog"AGED MAN: You the clock maker? I been waitin' for ages!"
-	objScript{objIndex=49, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	dialog"Uh…no.\nI'm not the clock maker."
-	objScript{objIndex=16, cb=|objIndex|do
-		objMove(objIndex, 0, 5)
-		sleep(1/15)
-		objSetDir(objIndex, 3)
-		sleep(1/15)
-		objSetDir(objIndex, 2)
-	end}
-	dialog"AGED MAN: There it is, on the wall. Ain't been tickin' for 1, 5, shucks, maybe even 10 years!"
-	mapFlagSet(496, true)
-	mapFlagSet(497, false)
+
+-- only used by map116_npc0
+_0b67fe=||do
+	setCharSwitchFlags(0xe1)
+	if not mapFlagGet(417) then
+		if not mapFlagGet(598) then
+			if mapFlagGet(474) then
+				dialog("AGED MAN: The repairman,\nat last![CLEAR]“Uh, no.\nI was wondering if you knew anything about Emperor Gestahl's map…”[CLEAR]AGED MAN: Map…?! [PAUSE]\nEveryone's askin' 'bout that map![CLEAR]Pardon?![CLEAR]AGED MAN: Little while ago, some guy wearin' a bandana asked for the map.\nSo I told him![CLEAR]W…where is it?", {bottomOfScreen=true})
+				dialog("AGED MAN: It's where the mountains form a star-shape![CLEAR]You should have just come out and asked me.\nNo need to be shy!", {bottomOfScreen=true})
+				mapFlagSet(598, true)
+			end
+			--_0b6819
+			dialog("AGED MAN: Eh?\nSay, is everything fixed yet?", {bottomOfScreen=true})
+		else
+			--_0b681d
+			dialog("AGED MAN: Got it?!\nWhere the mountains form the shape of a star!", {bottomOfScreen=true})
+			dialog("AGED MAN: Eh?\nSay, is everything fixed yet?", {bottomOfScreen=true})
+		end
+	else
+		--_0b6824
+		dialog("AGED MAN: Eh?\nSay, is everything fixed yet?", {bottomOfScreen=true})
+	end
 end
-::_0b689c::
-dialog("AGED MAN: You've come to fix the door!?", {bottomOfScreen=true})
-end -- return
-::_0b68a0::
-dialog"AGED MAN: Hey!!?"
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objDisableAnimation(objIndex)
-	objMove(objIndex, 3, 1)
-	objEnableAnimation(objIndex)
-	objSetDir(objIndex, 1)
-end}
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 2, 4)
-	sleep(2/15)
-	objSetDir(objIndex, 3)
-	sleep(1/15)
-	objSetDir(objIndex, 0)
-end}
-dialog"AGED MAN: You the clock maker? I been waitin' for ages!"
-objScript{objIndex=49, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-end}
-dialog"Uh…no.\nI'm not the clock maker."
-objScript{objIndex=16, cb=|objIndex|do
-	objMove(objIndex, 0, 4)
-	sleep(1/15)
-	objSetDir(objIndex, 3)
-	sleep(1/15)
-	objSetDir(objIndex, 2)
-end}
-dialog"AGED MAN: There it is, on the wall. Ain't been tickin' for 1, 5, shucks, maybe even 10 years!"
-mapFlagSet(496, true)
-mapFlagSet(497, false)
-return
-::_0b68d2::
-if mapFlagGet(497) then goto _0b68e3 end
-dialog"AGED MAN: Got it!"
-dialog"AGED MAN: Lawnmower repairman, eh? Couldn't provide worse service! Grass's 25 feet high out back!"
-mapFlagSet(497, true)
-mapFlagSet(498, false)
-return
-::_0b68e3::
-if mapFlagGet(498) then goto _0b68f1 end
-dialog"AGED MAN: No more lip, repairman! Fix that stove, on the double!!!"
-mapFlagSet(498, true)
-mapFlagSet(499, false)
-return
-::_0b68f1::
-if mapFlagGet(499) then goto map116_npc0 end
-dialog"AGED MAN: Goodness! [PAUSE]\nThen you must be…"
-dialog"AGED MAN: You're here to fix my bed! It's squeakin' like all git-out!"
-mapFlagSet(499, true)
-mapFlagSet(496, false)
-return
-_0b6902=||do
+
+map116_npc0=||do
+	if mapFlagGet(164) then
+		--_0b645b
+		if not mapFlagGet(432) then return end
+		if mapFlagGet(583) then
+			return _0b67fe()
+		end
+		setCharSwitchFlags(0xde)
+		if not mapFlagGet(421) and not mapFlagGet(427) then
+			dialog"AGED MAN: Go, unless you're a repair person!"
+			sleep(1)
+			dialog"AGED MAN: Haven't seen any skilled repair people in ages…"
+		--_0b6478
+		elseif mapFlagGet(427) and not mapFlagGet(421) then
+			dialog"AGED MAN: Go, unless you're a repair person!"
+			dialog"[GAU]: W…what…?"
+			dialog"AGED MAN: Haven't seen any skilled repair people in ages…"
+		--_0b648a
+		elseif mapFlagGet(421) and not mapFlagGet(427) then
+			if mapFlagGet(587) then
+				return _0b67fe()
+			end
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 2, 1)
+			end}
+			PartySetNotSolid()
+			SetPartyForCharFlag()
+			partySetChars(5, 255, 255, 255)
+			objScript{objIndex=50, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 3, 1)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=51, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=52, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 1, 2)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=5, block=true, cb=|objIndex|do
+				sleep(6/15)
+				objSetDir(objIndex, 0)
+			end}
+			dialog"AGED MAN: Oh, hello again!\nYep, you were tops!\n[SABIN]: That's why we.[CLEAR]AGED MAN: Quick!\nFix that chair!\nThen you can use it to reach the roof."
+			objScript{objIndex=52, cb=|objIndex|do
+				objMove(objIndex, 3, 2)
+			end}
+			objScript{objIndex=51, cb=|objIndex|do
+				objMove(objIndex, 3, 1)
+			end}
+			objScript{objIndex=50, cb=|objIndex|do
+				objMove(objIndex, 1, 1)
+			end}
+			objScript{objIndex=5, block=true, cb=|objIndex|do
+				sleep(6/15)
+			end}
+			PartyHideAllExceptLeaderAndGiveUserControl()
+			updateParty()
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 1, 1)
+				objMove(objIndex, 2, 3)
+			end}
+			setMap{mapIndex=131, dir=2, pos={0x07, 0x07}}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 2, 3)
+			end}
+			SetPartyForCharFlag()
+			objScript{objIndex=50, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMoveDiag(objIndex, 2)
+				objSetDir(objIndex, 1)
+			end}
+			objScript{objIndex=51, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMoveDiag(objIndex, 1)
+				objSetDir(objIndex, 3)
+			end}
+			objScript{objIndex=52, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 2, 2)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objSetDir(objIndex, 2)
+				sleep(6/15)
+			end}
+			dialog"[SABIN]: You don't suppose.\nCan this be [GAU]'s father?"
+			sleep(1)
+			objScript{objIndex=50, cb=|objIndex|do
+				objMoveDiag(objIndex, 0)
+			end}
+			objScript{objIndex=51, cb=|objIndex|do
+				objMoveDiag(objIndex, 3)
+			end}
+			objScript{objIndex=52, cb=|objIndex|do
+				objMove(objIndex, 0, 2)
+			end}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				sleep(6/15)
+			end}
+			mapFlagSet(587, true)
+			PartySetSolid()
+			PartyHideAllExceptLeaderAndGiveUserControl()
+		else
+			--_0b6527
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 2, 1)
+			end}
+			PartySetNotSolid()
+			SetPartyForCharFlag()
+			partySetChars(5, 11, 255, 255)
+			objScript{objIndex=50, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 3, 1)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=51, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=52, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 1, 2)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=5, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				sleep(6/15)
+				objSetDir(objIndex, 0)
+			end}
+			dialog"AGED MAN: Oh, hello again!\nYep, you were tops!\n[SABIN]: That's why we.[CLEAR]AGED MAN: Quick!\nFix that chair!\nThen you can use it to reach the roof."
+			objScript{objIndex=52, cb=|objIndex|do
+				objMove(objIndex, 3, 2)
+			end}
+			objScript{objIndex=51, cb=|objIndex|do
+				objMove(objIndex, 3, 1)
+			end}
+			objScript{objIndex=50, cb=|objIndex|do
+				objMove(objIndex, 1, 1)
+			end}
+			objScript{objIndex=5, block=true, cb=|objIndex|do
+				sleep(6/15)
+			end}
+			PartyHideAllExceptLeaderAndGiveUserControl()
+			updateParty()
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 1, 1)
+				objMove(objIndex, 2, 3)
+			end}
+			setMap{mapIndex=131, dir=2, pos={0x07, 0x07}}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 2, 3)
+			end}
+			SetPartyForCharFlag()
+			objScript{objIndex=50, cb=|objIndex|do
+				objMoveDiag(objIndex, 2)
+				objSetDir(objIndex, 1)
+			end}
+			objScript{objIndex=51, cb=|objIndex|do
+				objMoveDiag(objIndex, 1)
+				objSetDir(objIndex, 3)
+			end}
+			objScript{objIndex=52, cb=|objIndex|do
+				objMove(objIndex, 2, 2)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 2)
+				sleep(6/15)
+			end}
+			dialog"[SABIN]: You don't suppose.\n[GAU], could this be your father?[CLEAR][GAU]: Uooo…"
+			sleep(3/4)
+			dialog"[SABIN]: Come on,\n[GAU].\nIt's true, right?\n[GAU]: …fffatherrr…?[CLEAR][SABIN]: Yes.\nThis is definitely your father.[CLEAR][GAU]: ……???\n…[GAU]'s…father?!\nOooogauooooo!"
+			sleep(1/2)
+			dialog"[SABIN]: Right!!\nLet's go tell your father the news![CLEAR]He needs to know you're his son!"
+			sleep(1)
+			mapFlagSet(581, true)
+			if not mapFlagGet(374) then
+				return _0b65cc()
+			end
+		end
+	else
+		setCharSwitchFlags(0xe2)
+		if mapFlagGet(416) then return _0b689c() end
+		setCharSwitchFlags(0xe2)
+		if mapFlagGet(422) then return _0b689c() end
+		setCharSwitchFlags(0xe2)
+		if mapFlagGet(424) then return _0b689c() end
+		setCharSwitchFlags(0xe2)
+		if mapFlagGet(427) then return _0b689c() end
+		setCharSwitchFlags(0xe2)
+		if mapFlagGet(418) then return _0b689c() end
+		setCharSwitchFlags(0xe2)
+		if mapFlagGet(426) then return _0b689c() end
+		setCharSwitchFlags(0xe2)
+		if mapFlagGet(427) then return _0b689c() end
+		setCharSwitchFlags(0xe2)
+		if mapFlagGet(423) then return _0b689c() end
+
+		if mapFlagGet(496) then
+			--_0b68d2
+			if not mapFlagGet(497) then
+				dialog"AGED MAN: Got it!"
+				dialog"AGED MAN: Lawnmower repairman, eh? Couldn't provide worse service! Grass's 25 feet high out back!"
+				mapFlagSet(497, true)
+				mapFlagSet(498, false)
+			--_0b68e3
+			elseif not mapFlagGet(498) then
+				dialog"AGED MAN: No more lip, repairman! Fix that stove, on the double!!!"
+				mapFlagSet(498, true)
+				mapFlagSet(499, false)
+			else
+				--_0b68f1
+				if mapFlagGet(499) then
+					return map116_npc0()
+				else
+					dialog"AGED MAN: Goodness! [PAUSE]\nThen you must be…"
+					dialog"AGED MAN: You're here to fix my bed! It's squeakin' like all git-out!"
+					mapFlagSet(499, true)
+					mapFlagSet(496, false)
+				end
+			end
+		elseif mapFlagGet(432) then
+			--_0b68a0
+			dialog"AGED MAN: Hey!!?"
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objDisableAnimation(objIndex)
+				objMove(objIndex, 3, 1)
+				objEnableAnimation(objIndex)
+				objSetDir(objIndex, 1)
+			end}
+			objScript{objIndex=16, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 3)
+				objMove(objIndex, 2, 4)
+				sleep(2/15)
+				objSetDir(objIndex, 3)
+				sleep(1/15)
+				objSetDir(objIndex, 0)
+			end}
+			dialog"AGED MAN: You the clock maker? I been waitin' for ages!"
+			objScript{objIndex=49, cb=|objIndex|do
+				objSetDir(objIndex, 2)
+			end}
+			dialog"Uh…no.\nI'm not the clock maker."
+			objScript{objIndex=16, cb=|objIndex|do
+				objMove(objIndex, 0, 4)
+				sleep(1/15)
+				objSetDir(objIndex, 3)
+				sleep(1/15)
+				objSetDir(objIndex, 2)
+			end}
+			dialog"AGED MAN: There it is, on the wall. Ain't been tickin' for 1, 5, shucks, maybe even 10 years!"
+			mapFlagSet(496, true)
+			mapFlagSet(497, false)
+		else
+			dialog"AGED MAN: Hey!!?"
+			objScript{objIndex=16, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 3)
+				objMove(objIndex, 2, 5)
+				sleep(2/15)
+				objSetDir(objIndex, 3)
+				sleep(1/15)
+				objSetDir(objIndex, 0)
+			end}
+			dialog"AGED MAN: You the clock maker? I been waitin' for ages!"
+			objScript{objIndex=49, cb=|objIndex|do
+				objSetDir(objIndex, 2)
+			end}
+			dialog"Uh…no.\nI'm not the clock maker."
+			objScript{objIndex=16, cb=|objIndex|do
+				objMove(objIndex, 0, 5)
+				sleep(1/15)
+				objSetDir(objIndex, 3)
+				sleep(1/15)
+				objSetDir(objIndex, 2)
+			end}
+			dialog"AGED MAN: There it is, on the wall. Ain't been tickin' for 1, 5, shucks, maybe even 10 years!"
+			mapFlagSet(496, true)
+			mapFlagSet(497, false)
+		end
+	end
+end
+
+map116_touch0=||do
+	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	setCharSwitchFlags(0xe2)
+
+	local ret = (not mapFlagGet(421) and not mapFlagGet(419))
+	or mapFlagGet(164)
+	or mapFlagGet(34)
+
+	--_0b6902
 	playSound(247)
 	flashScreenColor(32)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -52662,14 +52692,9 @@ _0b6902=||do
 		objEnableAnimation(objIndex)
 	end}
 	dialog"Yaaaouch!!!!"
-end
-map116_touch0=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
-	setCharSwitchFlags(0xe2)
-	if not mapFlagGet(421) and not mapFlagGet(419) then goto _0b6902 end
-	if mapFlagGet(164) then goto _0b6902 end
-	if mapFlagGet(34) then goto _0b6902 end
-	_0b6902()
+
+	if ret then return end
+
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}
@@ -52688,6 +52713,7 @@ map116_touch0=||do
 	mapFlagSet(34, true)
 	setMap{mapIndex=115, dir=2, pos={0x07, 0x07}, useStartEvent=true}
 end
+
 map116_touch1=||do
 	if mapFlagGet(437) then return end
 	dialog"Take a nap?\n[PROMPT] (Snooze)\n[PROMPT] (No thanks)"
@@ -52732,6 +52758,7 @@ map116_touch1=||do
 		end
 	)
 end
+
 _0b69b5=||do
 	mapFlagSet(1281, false)
 	mapFlagSet(1282, false)
@@ -55602,12 +55629,13 @@ map278_npc0=||do
 	mapFlagSet(748, true)
 	mapFlagSet(764, true)
 	_0ac5c1()
-	if mapFlagGet(419) then goto _0b824d end
-	charSetParty(12, 1)
+	if not mapFlagGet(419) then
+		charSetParty(12, 1)
+	else
+		--_0b824d
+		charSetParty(12, 0)
+	end
 end
-::_0b824d::
-charSetParty(12, 0)
-end -- return
 map276_npc0=map276_npc1:=map276_npc2:=||do
 	playSound(45)
 	objScript{objIndex=49, cb=|objIndex|do
@@ -60434,12 +60462,6 @@ map133_touch0=||do
 end
 map70_touch2=map73_touch1:=map133_touch1:=map133_touch2:=map133_touch3:=map133_touch4:=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
-::map70_touch2::
-::map73_touch1::
-::map133_touch1::
-::map133_touch2::
-::map133_touch3::
-::map133_touch4::
 	return _0ba3ec(objIndex)
 end
 _0ba3ec=||do

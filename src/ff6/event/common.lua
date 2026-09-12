@@ -49,58 +49,42 @@ _0ac5c1=||do
 	mapFlagSet(294, false)
 	setCharSwitchFlags(0xde)
 
-	local _0ac680=||do
-		if not mapFlagGet(292) then
-			--_0ac6a9
-			mapFlagSet(292, true)
-		elseif not mapFlagGet(293) or mapFlagGet(294) then
-			--_0ac691
-			if mapFlagGet(293) or not mapFlagGet(294) then
-				--_0ac69e
-				if not mapFlagGet(293) and not mapFlagGet(294) then
-					mapFlagSet(294, true)
-				end
-			else
+	for flag=416,429 do
+		if mapFlagGet(flag) then
+			--_0ac680
+			if not mapFlagGet(292) then
+				--_0ac6a9
+				mapFlagSet(292, true)
+			elseif mapFlagGet(293) and not mapFlagGet(294) then
+				mapFlagSet(294, true)
+				--_0ac691
+			elseif not mapFlagGet(293) and mapFlagGet(294) then
 				mapFlagSet(293, true)
 				mapFlagSet(294, false)
+			else
+				--_0ac69e
+				if mapFlagGet(293) or mapFlagGet(294) then return end
+				mapFlagSet(294, true)
 			end
-		else
-			mapFlagSet(294, true)
 		end
 	end
-	if mapFlagGet(416) then _0ac680() end
-	if mapFlagGet(417) then _0ac680() end
-	if mapFlagGet(418) then _0ac680() end
-	if mapFlagGet(419) then _0ac680() end
-	if mapFlagGet(420) then _0ac680() end
-	if mapFlagGet(421) then _0ac680() end
-	if mapFlagGet(422) then _0ac680() end
-	if mapFlagGet(423) then _0ac680() end
-	if mapFlagGet(424) then _0ac680() end
-	if mapFlagGet(425) then _0ac680() end
-	if mapFlagGet(426) then _0ac680() end
-	if mapFlagGet(427) then _0ac680() end
-	if mapFlagGet(428) then _0ac680() end
-	if mapFlagGet(429) then _0ac680() end
+
 	mapFlagSet(419, false)
 	mapFlagSet(418, false)
 	mapFlagSet(417, false)
 	mapFlagSet(416, false)
-	if not mapFlagGet(293) or not mapFlagGet(294) then
-		--_0ac667
-		if not mapFlagGet(293) or mapFlagGet(294) then
-			--_0ac672
-			if mapFlagGet(293) or not mapFlagGet(294) then
-				--_0ac67d
-				mapFlagSet(416, true)
-			else
-				mapFlagSet(417, true)
-			end
-		else
-			mapFlagSet(418, true)
-		end
-	else
+
+	if mapFlagGet(293) and mapFlagGet(294) then
 		mapFlagSet(419, true)
+		--_0ac667
+	elseif mapFlagGet(293) and not mapFlagGet(294) then
+		mapFlagSet(418, true)
+		--_0ac672
+	elseif mapFlagGet(293) or not mapFlagGet(294) then
+		--_0ac67d
+		mapFlagSet(416, true)
+	else
+		mapFlagSet(417, true)
 	end
 end
 
@@ -503,6 +487,22 @@ PostBattle=||do
 	if not battleFlagGet(64) then
 		GameOver()
 	end
+end
+
+-- called by Chest_Monster, etc
+_0b0e1c=||do
+	objScript{objIndex=50, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
 end
 
 --_0b69ff

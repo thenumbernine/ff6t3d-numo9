@@ -39,6 +39,7 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	-- 1 is used for intro tritoch
 	intro_locke = 3,
 	intro_edgar = 4,
+	intro_shadow = 11,
 
 	LeteRiver_FirstBattle = 25,
 
