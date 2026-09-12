@@ -1435,7 +1435,7 @@ openShopMenu = |shopIndex|do
 		win:setLines(
 			table{
 				{
-					text = shop.shopType..' shop',
+					text = shop.shopType..' shop     you: $'..tostring(client?.player?.gold),
 					cantSelect = true,
 				},
 				{

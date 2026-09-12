@@ -34,6 +34,11 @@ local eventEnv = require 'ff6.event-env'
 getObj = eventEnv.getObj
 
 
+-- TODO
+targetStatus = |desc|do
+	return 0
+end
+
 -- 0-5 placeholder for targeting to do a lookup in the battle's monster's .formationPlace
 enemyFormationSlot = range(0,5):mapi(|i| ({}, i)):setmetatable(nil)
 

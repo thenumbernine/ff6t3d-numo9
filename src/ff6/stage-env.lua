@@ -24,6 +24,11 @@ mapFlagGet = gameState!.mapFlagGet
 
 -- binding layer
 mapTouch = |funcName, triggerEnt, playerEnt|do
+	local army = playerEnt.army
+
+	-- only let the leader touch?
+	if playerEnt ~= army.leader then return
+
 	local eventEnv = require 'ff6.event-env'
 
 	-- if we're mid-cutscene then don't do touch-events
@@ -39,9 +44,8 @@ mapTouch = |funcName, triggerEnt, playerEnt|do
 	-- TODO we want to pin player at midpoint of tile for a lot of scripted events ...
 	-- but if we contsantly reset it there then, for events whose flags tell them not to run, the player gets stuck ...
 	-- how about we at least affix the non-leader ents ...
-	local army = playerEnt.army
-	if army then
-		for _,ent in ipairs(army.ents or {}) do
+	if army and army.ents then
+		for _,ent in ipairs(army.ents) do
 			--if ent ~= army.leader then
 			if ent ~= playerEnt then
 				ent:setStandPos(triggerEnt.standPos:unpack())
