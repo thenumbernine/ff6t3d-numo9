@@ -1,0 +1,52 @@
+return |env|do setfenv(1, env)
+---------------- map173_ ----------------
+-- Nikeah: Chocobo Stable
+
+map173_npc1 = assert(map80_npc0)
+
+map173_npc0=||do
+	dialog"Chocobo ride for 80 GP.\nHop aboard?\n[PROMPT] Yes\n[PROMPT] No"
+	callForDialogResult(
+		||do
+			if not mapFlagGet(308) then
+				_0cd2e4()
+			end
+			--_0a8fc9
+			takeGP(150)
+			if mapFlagGet(446) then return NotEnoughGP()
+			end
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMoveDiag(objIndex, 1)
+				objMove(objIndex, 2, 1)
+			end}
+			setMap{mapIndex=169, zUpper=true, dir=2, pos={0x18, 0x15}, noFadeIn=true}
+			objSetVehicle(49, 1, true)
+			fadeIn()
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 3)
+				objMove(objIndex, 2, 3)
+				objMove(objIndex, 1, 3)
+				objMoveDiag(objIndex, 1)
+				objMoveDiag(objIndex, 1)
+				objMove(objIndex, 1, 2)
+			end}
+			fadeOut()
+			waitForFade()
+			objSetVehicle(49, 0, false)
+			setUserControl(true)
+			setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2, async=true}
+			endScript()
+		end,
+		||do end
+	)
+end
+
+map173_start=||do
+	if mapFlagGet(164) then
+		playSong(29)
+	else
+		playSong(42)
+	end
+end
+
+end	-- setfenv
