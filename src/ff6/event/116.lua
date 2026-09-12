@@ -414,6 +414,4 @@ map116_touch1=||do
 	)
 end
 
-
-
 end	-- setfenv

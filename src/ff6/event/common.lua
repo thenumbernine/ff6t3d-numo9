@@ -126,6 +126,40 @@ SetCharFlagForDir=||do
 	end
 end
 
+-- set party to the character whose flag is set
+-- I guess this is proof charSwitch is just one and not all
+-- now is it sync or async?
+--_0ac6ac:
+SetPartyForCharFlag=||do
+	setCharSwitchFlags(0xde)
+	for i=0,13 do
+		if mapFlagGet(mapFlagIndex.charSwitchFlags + i) then
+			UpdateAndShowParty()
+			partySetChars(i)
+			return
+		end
+	end
+end
+
+--_0ac766:
+UpdateAndShowParty=||do
+	updateParty()
+	objSetVisible(49, true)
+	objSetVisible(50, true)
+	objSetVisible(51, true)
+	objSetVisible(52, true)
+end
+
+-- called by map58, map209, etc...
+_0ac7fe=||do
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 19, false)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+end
+
 -- "this is a classroom for beginners" calls this ...
 -- and celes "grandad you have to eat"
 -- and edgar "get ready" "yes sir"
@@ -161,38 +195,32 @@ MoveToFaceUpAtNPC=||do
 	}
 end
 
---_0ac766:
-UpdateAndShowParty=||do
-	updateParty()
-	objSetVisible(49, true)
-	objSetVisible(50, true)
-	objSetVisible(51, true)
-	objSetVisible(52, true)
-end
-
--- set party to the character whose flag is set
--- I guess this is proof charSwitch is just one and not all
--- now is it sync or async?
---_0ac6ac:
-SetPartyForCharFlag=||do
-	setCharSwitchFlags(0xde)
-	for i=0,13 do
-		if mapFlagGet(mapFlagIndex.charSwitchFlags + i) then
-			UpdateAndShowParty()
-			partySetChars(i)
-			return
-		end
-	end
-end
-
--- called by map58, map209, etc...
-_0ac7fe=||do
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 19, false)
-	end}
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
+_0acab3=||do
+	SetCharFlagForDir()
+	charSwitch{
+		{0, ||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMoveDiag(objIndex, 3)
+				objMove(objIndex, 0, 1)
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 2)
+			end}
+		end},
+		{1, ||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 0, 1)
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 2)
+			end}
+		end},
+		{3, ||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 0, 1)
+				objMove(objIndex, 3, 1)
+				objSetDir(objIndex, 2)
+			end}
+		end},
+	}
 end
 
 -- used by lots
@@ -365,7 +393,7 @@ _0ad00f=||do
 	end
 end
 
--- called by map23, map57
+-- called by map23, map30, map57, map30_npc1, map115_npc0, map278_npc0, _0b9aae, map156_touch12:=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=map156_touch17:=map156_touch18, etc...
 _0ad015=||do
 	for i=1,31 do
 		changeBackgroundPalette{func=6, color=7, intensity=3}
@@ -510,6 +538,103 @@ NotEnoughGP=||do
 	dialog("……Not enough money.", {bottomOfScreen=true})
 end
 
+-- called by map117, map140, map141, map142, map155, map156, map167, map280, map351, etc...
+_0b6a37=||do
+	objScript{objIndex=50, cb=|objIndex|do
+		changeLayerPriority(0)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		changeLayerPriority(0)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		changeLayerPriority(0)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		changeLayerPriority(0)
+	end}
+end
+
+-- used by map123 and a few others, might belong in imperial-camp / doma
+_0b6a09=||do
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+		sleep(3/15)
+		objSetDir(objIndex, 2)
+	end}
+	for i=1,3 do
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objAction(objIndex, 35, false)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objAction(objIndex, 35, true)
+		end}
+	end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	setUserControl(true)
+end
+
+_0b6a22=||do
+	objSetVisible(16, true)
+	sleep(1/4)
+	objSetVisible(16, false)
+	sleep(1/4)
+	objSetVisible(16, true)
+	sleep(1/4)
+	objSetVisible(16, false)
+	sleep(1/4)
+end
+
+-- called by map126, map149, map153, map322, map319
+_0b6a55=||do
+	tintColors{fixed=3, first=4, last=119}
+	tintColors{fixed=3, first=240, last=255}
+end
+
+-- called by map142, map276, map375
+_0b6a9f=||do
+	fadeIn(4)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objAction(objIndex, 31, false)
+		objMove(objIndex, 2, 8)
+	end}
+	shakeScreen(251)
+	playSound(199)
+	objScript{objIndex=49, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+		objJump(objIndex)
+		objAction(objIndex, 40, false)
+		objEnableAnimation(objIndex)
+	end}
+	sleep(1)
+	shakeScreen(56)
+	waitForFade()
+	objWaitFor(49)
+	sleep(3/4)
+	setScreenLocked(false)
+	_0b6a09()
+end
+
+-- called by lots
+_0b6ac3=||do
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 27, false)
+		sleep(6/15)
+		objSetDir(objIndex, 0)
+	end}
+	playSound(150)
+end
+
+-- called by lots
+_0b6acd=||do
+	shakeScreen(251)
+	sleep(1/4)
+	playSound(187)
+end
+
 -- recovery spring...
 -- used by map70_touch2, map73_touch0, map133_touch0, map133_touch5
 _0ba3ec=||do
@@ -543,14 +668,9 @@ SavePoint=||do
 			||do
 				dialog"At Save Points you can use a “Sleeping Bag” or “Tent”, and also save a game.[CLEAR]If you should perish, you'll automatically be able to play from your last save.[CLEAR]Though any GP, treasures, etc. you found will have to be found again, your Level and Exp. data will be retained.[CLEAR]You can save a game anywhere on the world map."
 				setUserControl(true)
-				-- wait does this's "return" return from this lambda or return to SavePoint()
-				-- i.e. is this call-for-dialog-result
-				-- or is it goto-for-dialog-result?
 			end,
 			assert(Return)
 		)
-		-- unreachable if 'callForDialogResult' branches instead of calls...
-		--setUserControl(true)
 	end
 end
 
@@ -563,6 +683,12 @@ MagiciteGhost=||do
 		end,
 		assert(Return)
 	)
+end
+
+_0c6928=||do
+	if mapFlagGet(638) or mapFlagGet(648) then return end
+	mapFlagSet(638, true)
+	mapFlagSet(1620, true)
 end
 
 _0cd2e4=||do

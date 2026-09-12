@@ -12,13 +12,6 @@ _0c9ae0=||do
 	end
 end
 
--- called by map30_npc1, map115_npc0, map278_npc0, _0b9aae, map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=map156_touch17:=map156_touch18, etc...
-_0ad015=||do
-	for i=1,31 do
-		changeBackgroundPalette{func=6, color=7, intensity=3}
-	end
-end
-
 -- narshe maps start...
 map30_start=map24_start:=map25_start:=map26_start:=map27_start:=map28_start:=map29_start:=||do
 	if mapFlagGet(460) then return end

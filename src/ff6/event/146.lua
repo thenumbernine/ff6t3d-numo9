@@ -1,0 +1,417 @@
+return |env|do setfenv(1, env)
+---------------- map146_ ----------------
+-- Phantom Train: Caboose Room and Engine Room
+
+map146_npc0=||do
+	dialog"IMPRESARIO: I manage this train! What business have you here?[CLEAR]Hmmm…\n[PROMPT](Tell us about the train.)\n[PROMPT](How do we stop it?)\n[PROMPT](Leave us in peace.)"
+	callForDialogResult(
+		||do
+			dialog"IMPRESARIO: This train ferries\nthe dear departed to the\n“other side.” There they can take their eternal rest."
+		end,
+		map151_npc0,
+		||do end
+	)
+end
+map146_touch0=||do
+	if not mapFlagGet(432) then return end
+	if mapFlagGet(437) then return end
+	mapFlagSet(437, true)
+	dialog"[CYAN]: Be these time schedules?\n[SABIN]: Hmmm…\nThey're all blank!"
+	objScript{objIndex=16, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	dialog"IMPRESARIO: The Phantom Train\nguides “the departed ones” to\nthe spirit world. They have no need of schedules!"
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+end
+map146_touch1=||do
+	if not mapFlagGet(432) or mapFlagGet(496) then return end
+	mapFlagSet(496, true)
+	SetPartyForCharFlag()
+	PartySetNotSolid()
+	partySetChars(5, 2, 255, 255)
+	sortObjects()
+	objScript{objIndex=5, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 3)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 3)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=2, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 0)
+		objDisableAnimation(objIndex)
+		objMoveDiag(objIndex, 2)
+		objEnableAnimation(objIndex)
+	end}
+	dialog"[SABIN]: What's this?\nLet me just give it a…"
+	objScript{objIndex=2, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+		sleep(4/15)
+		objSetDir(objIndex, 0)
+		sleep(2/15)
+		objAction(objIndex, 27, false)
+	end}
+	dialog"[CYAN]: Sir [SABIN]!\nMaybe we shouldn't fumble with that!"
+	objScript{objIndex=5, cb=|objIndex|do
+		objAction(objIndex, 29, false)
+		sleep(1/15)
+		objAction(objIndex, 30, false)
+		sleep(1/15)
+		objAction(objIndex, 29, false)
+		sleep(1/15)
+		objAction(objIndex, 30, false)
+		sleep(1/15)
+		objAction(objIndex, 29, false)
+		sleep(1/15)
+		objAction(objIndex, 30, false)
+	end}
+	objWaitFor(5)
+	playSound(150)
+	setMapLayer{layer=1, x=25, y=5, w=1, h=1, data={46}, refresh=true}
+	objScript{objIndex=5, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 2, 2)
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1/2)
+	dialog"[SABIN]: Gave it my best shot."
+	objScript{objIndex=2, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+		objAction(objIndex, 31, false)
+		objDisableAnimation(objIndex)
+		objJump(objIndex)
+		objEnableAnimation(objIndex)
+	end}
+	dialog"[CYAN]: How can you…!?"
+	dialog("[CYAN]: How could you…", {async=true})
+	objScript{objIndex=5, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=2, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 0)
+		sleep(3/15)
+		objAction(objIndex, 27, false)
+		sleep(2/15)
+		objSetDir(objIndex, 0)
+	end}
+	playSound(150)
+	setMapLayer{layer=1, x=25, y=5, w=1, h=1, data={61}, refresh=true}
+	waitForDialogWindow()
+	sleep(1/2)
+	objScript{objIndex=2, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=5, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 27, false)
+			sleep(3/15)
+			objAction(objIndex, 28, false)
+			sleep(3/15)
+		until false
+	end}
+	dialog"[SABIN]: [CYAN]…\nYou're not…scared, are you!?"
+	objScript{objIndex=5, cb=|objIndex|do
+		sleep(8/15)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=2, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+		sleep(4/15)
+		objAction(objIndex, 35, false)
+		sleep(1/15)
+		objAction(objIndex, 35, true)
+		sleep(1/15)
+		objAction(objIndex, 35, false)
+		sleep(1/15)
+		objAction(objIndex, 35, true)
+		sleep(1/15)
+		objAction(objIndex, 35, false)
+		sleep(1/15)
+		objAction(objIndex, 35, true)
+		sleep(1/15)
+		objSetDir(objIndex, 2)
+	end}
+	dialog"[CYAN]: How dare you?![CLEAR]Just because I respect other beings' property doesn't mean I'm not mechanically minded!"
+	objWaitFor(2)
+	sleep(3/4)
+	dialog"[SABIN]: [CYAN]…\nYou're a total klutz when it comes to machines."
+	objScript{objIndex=2, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+	end}
+	dialog"[CYAN]: SILENCE…!\nH…how could you tell?"
+	objScript{objIndex=5, block=true, cb=|objIndex|do
+		sleep(5/15)
+		objAction(objIndex, 33, false)
+		sleep(8/15)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 0, 2)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 2)
+	end}
+	objScript{objIndex=5, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		sleep(4/15)
+		objMove(objIndex, 0, 1)
+	end}
+	objScript{objIndex=2, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		sleep(4/15)
+		objMove(objIndex, 2, 1)
+	end}
+	sleep(1/2)
+	PartySetSolid()
+	PartyHideAllExceptLeaderAndGiveUserControl()
+end
+
+map146_touch3=||do
+	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	_0b6ac3()
+	if mapFlagGet(388) then
+		--_0bb967
+		setMapLayer{layer=1, x=7, y=5, w=1, h=1, data={61}, refresh=true}
+		mapFlagSet(388, false)
+		setUserControl(true)
+		sleep(1/2)
+		return
+	end
+	setMapLayer{layer=1, x=7, y=5, w=1, h=1, data={46}, refresh=true}
+	mapFlagSet(388, true)
+	setUserControl(true)
+	sleep(1/2)
+end
+
+map146_touch4=||do
+	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	_0b6ac3()
+	if mapFlagGet(389) then
+		--_0bb98f
+		setMapLayer{layer=1, x=8, y=5, w=1, h=1, data={61}, refresh=true}
+		mapFlagSet(389, false)
+		setUserControl(true)
+		sleep(1/2)
+		return
+	end
+	setMapLayer{layer=1, x=8, y=5, w=1, h=1, data={46}, refresh=true}
+	mapFlagSet(389, true)
+	setUserControl(true)
+	sleep(1/2)
+end
+
+map146_touch5=||do
+	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	_0b6ac3()
+	if mapFlagGet(390) then
+		--_0bb9b7
+		setMapLayer{layer=1, x=9, y=5, w=1, h=1, data={61}, refresh=true}
+		mapFlagSet(390, false)
+		setUserControl(true)
+		sleep(1/2)
+	else
+		setMapLayer{layer=1, x=9, y=5, w=1, h=1, data={46}, refresh=true}
+		mapFlagSet(390, true)
+		setUserControl(true)
+		sleep(1/2)
+	end
+end
+
+map146_touch6=map146_touch7:=map146_touch8:=||do
+	if mapFlagGet(164) or not mapFlagGet(436) or not mapFlagGet(435) then return end
+	dialog"Something's written here![CLEAR]What? What? [PAUSE][CLEAR]To stop the train, shut the first and third pressure valves, and operate the switch outside, near the smoke stack."
+end
+
+map146_touch10 = assert(SavePoint)
+map146_touch9 = assert(map141_touch0)
+
+map146_start=||do
+	--_0bb90e
+	if not mapFlagGet(388) then
+		--_0bb91b
+		setMapLayer{layer=1, x=7, y=5, w=1, h=1, data={61}, refresh=true}
+	else
+		setMapLayer{layer=1, x=7, y=5, w=1, h=1, data={46}, refresh=true}
+	end
+
+	--_0bb922
+	if not mapFlagGet(389) then
+		--_0bb92f
+		setMapLayer{layer=1, x=8, y=5, w=1, h=1, data={61}, refresh=true}
+	else
+		setMapLayer{layer=1, x=8, y=5, w=1, h=1, data={46}, refresh=true}
+	end
+
+	--_0bb936
+	if not mapFlagGet(390) then
+		--_0bb943
+		setMapLayer{layer=1, x=9, y=5, w=1, h=1, data={61}, refresh=true}
+	else
+		setMapLayer{layer=1, x=9, y=5, w=1, h=1, data={46}, refresh=true}
+	end
+
+	if mapFlagGet(164) then
+		return _0b6a55()
+	end
+end
+
+map146_touch2=||do
+	if not mapFlagGet(164) then
+		setMap{mapIndex=141, dir=2, pos={0x26, 0x09}}
+		return
+	end
+	--_0b93bf
+	mapFlagSet(388, false)
+	mapFlagSet(389, false)
+	mapFlagSet(390, false)
+	pixelateScreen(5)
+	fadeOut(5)
+	waitForFade()
+	setMap{mapIndex=320, dir=2, pos={0x06, 0x0a}, noFadeIn=true, useStartEvent=true}
+	setScreenLocked(true)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 6, 4)
+	end}
+	objSetVehicle(49, 2, true)
+	objStatusXor(49, 0x0008)
+	objStatusXor(50, 0x0008)
+	objStatusXor(51, 0x0008)
+	sleep(2)
+	pixelateScreen(8)
+	fadeIn(4)
+	waitForFade()
+	sleep(2)
+	for i=1,6 do
+		playSound(152)
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 2, 1)
+		end}
+	end
+	sleep(1)
+	playSound(152)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+		sleep(6/15)
+	end}
+	playSound(152)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+		sleep(6/15)
+	end}
+	playSound(152)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+		sleep(6/15)
+	end}
+	playSound(152)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+		sleep(8/15)
+	end}
+	mapFlagSet(1527, true)
+	createObj(16)
+	sortObjects()
+	changeMapPalette(14, 6)
+	_0b6a22()
+	deleteObj(16)
+	sortObjects()
+	mapFlagSet(1527, false)
+	setUserControl(true)
+	setScreenLocked(false)
+	sleep(3/4)
+	mapFlagSet(1348, true)
+	changeMapPalette(14, 4)
+	createObj(17)
+	map319_start()
+	sortObjects()
+	objSetVisible(17, true)
+	objSetSolid(17, false)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 5)
+		sleep(4/15)
+		objSetDir(objIndex, 1)
+		sleep(2/15)
+		objSetDir(objIndex, 3)
+		sleep(2/15)
+		objSetDir(objIndex, 2)
+		sleep(2/15)
+		objSetDir(objIndex, 0)
+		sleep(3/15)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 1, 3)
+		objSetDir(objIndex, 0)
+		sleep(5/15)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 0, 1)
+		objAction(objIndex, 9, true)
+		sleep(7/15)
+		objMove(objIndex, 3, 2)
+		objAction(objIndex, 34, false)
+		sleep(8/15)
+		objSetDir(objIndex, 0)
+		sleep(5/15)
+		objAction(objIndex, 31, false)
+		sleep(7/15)
+	end}
+	createObj(18)
+	createObj(19)
+	createObj(20)
+	sortObjects()
+	objSetVisible(18, true)
+	objSetVisible(19, true)
+	objSetVisible(20, true)
+	objSetSolid(18, false)
+	objSetSolid(19, false)
+	objSetSolid(20, false)
+	objScript{objIndex=17, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 8)
+	end}
+	objScript{objIndex=18, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 2, 7)
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 7)
+	end}
+	objScript{objIndex=20, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 8)
+		sleep(1/15)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 2, 7)
+	end}
+	mapFlagSet(1348, false)
+	objSetSolid(17, true)
+	objSetSolid(18, true)
+	objSetSolid(19, true)
+	objSetSolid(20, true)
+end
+
+end	-- setfenv

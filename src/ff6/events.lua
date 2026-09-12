@@ -134,56 +134,77 @@ require 'ff6.event.gau-dad'(env)
 require 'ff6.event.115'(env)	-- Crazy Old Man's House: Exterior (WoB)
 require 'ff6.event.116'(env)	-- Crazy Old Man's House: Interior
 
+require 'ff6.event.imperial-camp'
+require 'ff6.event.117'(env)	-- Imperial Camp: On Foot
+require 'ff6.event.119'(env)	-- Imperial Camp: Magitek Armor
+require 'ff6.event.120'(env)	-- Doma Castle: Exterior (Imperial Siege)
+require 'ff6.event.121'(env)	-- Doma Castle: Exterior (Poisoning)
+require 'ff6.event.123'(env)	-- Doma Castle: Interior
+require 'ff6.event.124'(env)	-- Doma Castle: Cyan's Room
+require 'ff6.event.285'(env)	-- Doma Castle: Exterior (WoB)
+
+-- (no scripts) require 'ff6.event.132'(env)	-- Phantom Forest: Main Area
+require 'ff6.event.133'(env)	-- Phantom Forest: Recovery Spring
+require 'ff6.event.134'(env)	-- Phantom Forest: Fork
+-- (no scripts) require 'ff6.event.135'(env)	-- Phantom Forest: Path to Phantom Train
+-- (no scripts) require 'ff6.event.130'(env)	-- Phantom Forest (Ending)
+
+-- (no scripts) require 'ff6.event.139'(env)	-- Phantom Train: Platform (Dead People Get On)
+require 'ff6.event.phantom-train'(env)
+require 'ff6.event.140'(env)	-- Phantom Train: Platform (Party Gets On)
+require 'ff6.event.141'(env)	-- Phantom Train: Exterior (Front Cars)
+require 'ff6.event.142'(env)	-- Phantom Train: Exterior (Rear Cars)
+require 'ff6.event.145'(env)	-- Phantom Train: Seating Cars
+require 'ff6.event.146'(env)	-- Phantom Train: Caboose Room and Engine Room
+require 'ff6.event.147'(env)	-- Phantom Train: Dining Car
+require 'ff6.event.149'(env)	-- Phantom Train: Seating Car with Switch
+require 'ff6.event.151'(env)	-- Phantom Train: Hallway
+require 'ff6.event.152'(env)	-- Phantom Train: Caboose
+require 'ff6.event.153'(env)	-- Phantom Train: Small Rooms
+-- (no scripts) require 'ff6.event.138'(env)	-- Phantom Train: Platform (Party Gets Off)
+require 'ff6.event.137'(env)	-- Phantom Train: Platform (After Train Leaves)
+
+-- (no scripts) require 'ff6.event.166'(env)	-- Baren Falls: Entrance
+require 'ff6.event.155'(env)	-- Baren Falls: Interior
+require 'ff6.event.156'(env)	-- Baren Falls: Exterior
+-- (no scripts) require 'ff6.event.159'(env)	-- Baren Falls: Riverbank
+
+-- Mobliz
+require 'ff6.event.157'(env)	-- Mobliz: Exterior (WoB)
+require 'ff6.event.160'(env)	-- Mobliz: Inn
+require 'ff6.event.161'(env)	-- Mobliz: Arsenal
+require 'ff6.event.162'(env)	-- Mobliz: Relic Shop
+require 'ff6.event.163'(env)	-- Mobliz: Mail House
+require 'ff6.event.164'(env)	-- Mobliz: Item Shop
+require 'ff6.event.165'(env)	-- Mobliz: Other Rooms
+
+-- TODO Crescent Mountain
+require 'ff6.event.crescent-mountain'(env)
+require 'ff6.event.167'(env)	-- Crescent Mountain: Interior
+require 'ff6.event.168'(env)	-- Crescent Mountain: Exterior
+
+require 'ff6.event.169'(env)	-- Nikeah: Exterior
+require 'ff6.event.171'(env)	-- Nikeah: Inn
+require 'ff6.event.172'(env)	-- Nikeah: Cafe
+require 'ff6.event.173'(env)	-- Nikeah: Chocobo Stable
+require 'ff6.event.187'(env)	-- Nikeah: Docks
+
 --[[ TODO everything beneath this line...
-117	Imperial Camp: On Foot
-119	Imperial Camp: Magitek Armor
-120	Doma Castle: Exterior (Imperial Siege)
-121	Doma Castle: Exterior (Poisoning)
-123	Doma Castle: Interior
-124	Doma Castle: Cyan's Room
-
-137	Phantom Train: Platform (After Train Leaves)
-138	Phantom Train: Platform (Party Gets Off)
-139	Phantom Train: Platform (Dead People Get On)
-140	Phantom Train: Platform (Party Gets On)
-141	Phantom Train: Exterior (Front Cars)
-142	Phantom Train: Exterior (Rear Cars)
-143	Phantom Train: Exterior (Cyan's Dream)
-144	Phantom Train: 2nd Train Car (Cyan's Dream)
-145	Phantom Train: Seating Cars
-146	Phantom Train: Caboose Room and Engine Room
-147	Phantom Train: Dining Car
-149	Phantom Train: Seating Car with Switch
-151	Phantom Train: Hallway
-152	Phantom Train: Caboose
-153	Phantom Train: Small Rooms
-
-130	Phantom Forest (Ending)
-132	Phantom Forest: Main Area
-133	Phantom Forest: Recovery Spring
-134	Phantom Forest: Fork
-135	Phantom Forest: Path to Phantom Train
-
-155	Baren Falls: Interior
-156	Baren Falls: Exterior
-159	Baren Falls: Riverbank
-
-2	Serpent Trench
-175	Serpent Trench: Caves
-
-47	South Figaro: Exterior (Sneaking Out)
+require 'ff6.event.2'(env)	-- Serpent Trench
+require 'ff6.event.175'(env)	-- Serpent Trench: Caves
+require 'ff6.event.47'(env)	-- South Figaro: Exterior (Sneaking Out)
 
 -- after the 3-way-split joins
-21	Narshe: North Exterior (WoB)
-22	Narshe: Hills Maze (WoB)
-24	Narshe: Weapon Shop
-25	Narshe: Armor Shop
-26	Narshe: Item Shop
-27	Narshe: Relic Shop
-28	Narshe: Inn
-29	Narshe: Cafe
-31	Narshe: Chocobo Stable
-43	Narshe: Tritoch's Cave (WoB)
+require 'ff6.event.21'(env)	-- Narshe: North Exterior (WoB)
+require 'ff6.event.22'(env)	-- Narshe: Hills Maze (WoB)
+require 'ff6.event.24'(env)	-- Narshe: Weapon Shop
+require 'ff6.event.25'(env)	-- Narshe: Armor Shop
+require 'ff6.event.26'(env)	-- Narshe: Item Shop
+require 'ff6.event.27'(env)	-- Narshe: Relic Shop
+require 'ff6.event.28'(env)	-- Narshe: Inn
+require 'ff6.event.29'(env)	-- Narshe: Cafe
+require 'ff6.event.31'(env)	-- Narshe: Chocobo Stable
+require 'ff6.event.43'(env)	-- Narshe: Tritoch's Cave (WoB)
 --]]
 
 --[[ from everything8215's ff6tools:
@@ -222,6 +243,8 @@ require 'ff6.event.116'(env)	-- Crazy Old Man's House: Interior
 74	South Figaro: Exterior (WoR)
 90	Cave to South Figaro: Turtle Room (WoR)
 92	South Figaro: Cave Behind Turtle
+143	Phantom Train: Exterior (Cyan's Dream)
+144	Phantom Train: 2nd Train Car (Cyan's Dream)
 125	Doma Castle: Exterior (Cyan's Dream)
 126	Doma Castle: Interior (Cyan's Dream)
 127	Duncan's House: Exterior
@@ -229,26 +252,11 @@ require 'ff6.event.116'(env)	-- Crazy Old Man's House: Interior
 129	Mountaintop (Ending)
 131	Crazy Old Man's House: Exterior (WoR)
 136	Mountain Waterfall (Ending)
-
 148	Mobliz: Exterior (Light of Judgement)
 150	Mobliz: Cave 2
 154	Mobliz: Cave 1
-157	Mobliz: Exterior (WoB)
 158	Mobliz: Exterior (WoR)
-160	Mobliz: Inn
-161	Mobliz: Arsenal
-162	Mobliz: Relic Shop
-163	Mobliz: Mail House
-164	Mobliz: Item Shop
-165	Mobliz: Other Rooms
-166	Baren Falls: Entrance
-167	Crescent Mountain: Interior
-168	Crescent Mountain: Exterior
-169	Nikeah: Exterior
 170	Baren Falls: Riverbank (Shadow's Dream)
-171	Nikeah: Inn
-172	Nikeah: Cafe
-173	Nikeah: Chocobo Stable
 174	Phantom Forest (Shadow's Dream)
 176	Mt. Zozo: Bridge
 177	Mt. Zozo: Treasure Cliff
@@ -261,7 +269,6 @@ require 'ff6.event.116'(env)	-- Crazy Old Man's House: Interior
 184	Mobliz: Exterior (Ending)
 185	Colosseum Guy's House: Exterior
 186	Colosseum Guy's House: Interior
-187	Nikeah: Docks
 188	Kohlingen: Exterior (WoB)
 189	Kohlingen: Exterior (WoR)
 190	Lete River: Exterior (Ending)
@@ -356,7 +363,6 @@ require 'ff6.event.116'(env)	-- Crazy Old Man's House: Interior
 282	Umaro's Cave: Second Cave
 283	Umaro's Cave: Umaro's Room
 284	Maranda: Exterior
-285	Doma Castle: Exterior (WoB)
 286	missing
 287	Kefka's Tower: After Guardian
 288	Maranda: Inn

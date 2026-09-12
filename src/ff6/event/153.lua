@@ -1,0 +1,218 @@
+return |env|do setfenv(1, env)
+---------------- map153_ ----------------
+-- Phantom Train: Small Rooms
+
+map153_touch4 = assert(SavePoint)
+
+map153_touch6=||do
+	if not mapFlagGet(164) then return end
+	setMap{mapIndex=143, dir=2, pos={0x30, 0x09}, useStartEvent=true}
+end
+
+map153_touch5 = assert(map141_touch0)
+
+-- where to put this ...
+map319_start=map320_start:=||do
+	tintColors{fixed=3, first=4, last=119}
+	tintColors{fixed=3, first=224, last=255}
+end
+
+map153_start=||do
+	if mapFlagGet(164) then
+		return _0b6a55()
+	end
+	setMapLayer{layer=1, x=20, y=6, w=2, h=2, data={113, 114, 24, 25}, refresh=true}
+
+	--_0ba5d6
+	if mapFlagGet(392) or mapFlagGet(391) then
+		setMapLayer{layer=1, x=5, y=24, w=1, h=1, data={18}, refresh=true}
+	end
+
+	if mapFlagGet(164) then return map319_start() end
+end
+
+map153_touch2=||do
+	setMap{mapIndex=151, dir=2, pos={0x13, 0x09}}
+end
+map153_touch1=||do
+	if mapFlagGet(382) then
+		--_0ba832
+		setMap{mapIndex=151, dir=2, pos={0x13, 0x09}}
+	else
+		setMap{mapIndex=151, dir=2, pos={0x09, 0x09}}
+	end
+end
+map153_touch0=||do
+	setMap{mapIndex=151, dir=2, pos={0x09, 0x09}}
+end
+
+map153_touch3=||do
+	if not mapFlagGet(432) or mapFlagGet(391) or mapFlagGet(392) then return end
+	mapFlagSet(1282, true)
+	createObj(16)
+	sortObjects()
+	objSetVisible(16, true)
+	dialog("VOICE: Stop where you are!", {async=true})
+	SetPartyForCharFlag()
+	partySetChars(5, 2, 255, 255)
+	sortObjects()
+	objScript{objIndex=2, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=5, block=true, cb=|objIndex|do
+		sleep(3/15)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 0)
+	end}
+	waitForDialogWindow()
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+		sleep(4/15)
+		objSetDir(objIndex, 1)
+		sleep(4/15)
+		objSetDir(objIndex, 0)
+		sleep(4/15)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+		sleep(4/15)
+		objSetDir(objIndex, 3)
+		sleep(4/15)
+		objSetDir(objIndex, 2)
+		sleep(4/15)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=2, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+		sleep(4/15)
+		objSetDir(objIndex, 2)
+		sleep(4/15)
+		objSetDir(objIndex, 1)
+		sleep(4/15)
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=5, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+		sleep(4/15)
+		objSetDir(objIndex, 0)
+		sleep(4/15)
+		objSetDir(objIndex, 3)
+		sleep(4/15)
+		objSetDir(objIndex, 1)
+	end}
+	playSound(186)
+	sleep(1/2)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 8)
+		objEnableAnimation(objIndex)
+	end}
+	playSound(181)
+	sleep(10/60)
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=2, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=5, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	sleep(18/60)
+	dialog"MAN: I am Ziegfried, the world's greatest swordsman! That treasure chest is mine.[CLEAR]If I were you, Ox, I'd grab grandpa, here, and run!"
+	sleep(10/60)
+	objScript{objIndex=5, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+		objAction(objIndex, 29, false)
+		sleep(1/15)
+		objAction(objIndex, 30, false)
+		sleep(1/15)
+		objAction(objIndex, 29, false)
+		sleep(1/15)
+		objAction(objIndex, 30, false)
+		sleep(1/15)
+		objAction(objIndex, 29, false)
+		sleep(1/15)
+		objAction(objIndex, 30, false)
+		sleep(1/15)
+	end}
+	objWaitFor(5)
+	objScript{objIndex=5, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	dialog"[SABIN]: You look more like a manicurist. Now SCRAM!!![CLEAR]ZIEGFRIED: Aha!\nThe ox bellows!\nAllow me to introduce my blade!"
+	objSetSolid(16, false)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 1)
+	end}
+	eventBattle{eventBattleOptionsIndex=109, background=63}
+	PostBattle()
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setUserControl(false)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 6, 25)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 8, 25)
+		objSetDir(objIndex, 3)
+	end}
+	objSetSolid(16, true)
+	fadeIn(4)
+	sleep(1)
+	dialog"“What a bag of wind…”"
+	objScript{objIndex=16, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	dialog"SIGFRIED: Impossible!\n[PAUSE]I…I'm the greatest…\nBut I'll still laugh last!"
+	objScript{objIndex=49, cb=|objIndex|do
+		sleep(1/15)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 3)
+		objSetDir(objIndex, 0)
+	end}
+	sleep(3/60)
+	playSound(166)
+	setMapLayer{layer=1, x=5, y=24, w=1, h=1, data={18}, refresh=true}
+	sleep(8/60)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 1, 3)
+		sleep(1/15)
+		objMove(objIndex, 2, 2)
+		sleep(3/15)
+		objSetDir(objIndex, 3)
+	end}
+	mapFlagSet(391, true)
+	mapFlagSet(1282, false)
+	dialog"SIGFRIED: Uwa, ha, ha!\nThis treasure is mine!\n[PAUSE]Ta ta, cretins!"
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 2)
+		objSetVisible(objIndex, false)
+	end}
+end
+
+end	-- setfenv
