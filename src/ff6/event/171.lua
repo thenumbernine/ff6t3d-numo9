@@ -35,7 +35,7 @@ map171_npc0=||do
 			end}
 			InnFadeIn()
 		end,
-		||do end
+		assert(Return)
 	)
 end
 

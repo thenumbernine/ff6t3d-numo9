@@ -16,18 +16,18 @@ end
 
 -- also map163_start
 map162_start=||do
-	if mapFlagGet(460) then
-		return
-	elseif not mapFlagGet(164) then
-		playSong(42)
-	--_0c5145
-	elseif mapFlagGet(191) then
-		--_0c5152
-		spcInterrupt(0xff8081)
-		playSong(5)
-	else
-		playSong(57)
-		spcInterrupt(0x800181)
+	if not mapFlagGet(460) then
+		if not mapFlagGet(164) then
+			playSong(42)
+		--_0c5145
+		elseif mapFlagGet(191) then
+			--_0c5152
+			spcInterrupt(0xff8081)
+			playSong(5)
+		else
+			playSong(57)
+			spcInterrupt(0x800181)
+		end
 	end
 end
 

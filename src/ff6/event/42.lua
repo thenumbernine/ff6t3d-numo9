@@ -2,17 +2,6 @@ return |env|do setfenv(1, env)
 ---------------- map42_ ----------------
 -- Narshe Tritoch Mines Intro
 
--- used by map42_touch0 when you find Tritoch
--- and by map22_npc0, map24_npc2, map331_npc0 etc
-_0c9ad5=||do
-	for i=1,20 do
-		changeBackgroundPalette{func=1, color=1, intensity=3}
-	end
-	for i=1,20 do
-		changeBackgroundPalette{func=3, color=1, intensity=3}
-	end
-end
-
 map42_touch0=||do
 	if mapFlagGet(1) then return end
 	objScript{objIndex=0, block=true, cb=|objIndex|do

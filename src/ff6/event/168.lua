@@ -25,7 +25,7 @@ map168_touch0=map168_touch1:=||do
 			mapFlagSet(443, false)
 			if not mapFlagGet(295) then return _0a8ae3() end
 		end,
-		||do end
+		assert(Return)
 	)
 end
 

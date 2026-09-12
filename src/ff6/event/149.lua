@@ -58,7 +58,7 @@ map149_npc0=||do
 				objSetVisible(16, false)
 			end
 		end,
-		||do end
+		assert(Return)
 	)
 end
 

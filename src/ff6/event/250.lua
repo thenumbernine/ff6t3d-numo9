@@ -1320,57 +1320,6 @@ _0c8f62=||do
 	setUserControl(true)
 end
 
--- common function? called from banquet and others
-_0acb25=||do
-	_0ac5c1()
-	if not mapFlagGet(419) then return end
-	setCharSwitchFlags(0xde)
-	charSwitch{
-		{0, ||do
-			charSetParty(0, 0)
-		end},
-		{1, ||do
-			charSetParty(1, 0)
-		end},
-		{4, ||do
-			charSetParty(4, 0)
-		end},
-		{6, ||do
-			charSetParty(6, 0)
-		end},
-		{5, ||do
-			charSetParty(5, 0)
-		end},
-		{2, ||do
-			charSetParty(2, 0)
-		end},
-		{3, ||do
-			charSetParty(3, 0)
-		end},
-		{7, ||do
-			charSetParty(7, 0)
-		end},
-		{8, ||do
-			charSetParty(8, 0)
-		end},
-		{9, ||do
-			charSetParty(9, 0)
-		end},
-		{10, ||do
-			charSetParty(10, 0)
-		end},
-		{11, ||do
-			charSetParty(11, 0)
-		end},
-		{12, ||do
-			charSetParty(12, 0)
-		end},
-		{13, ||do
-			charSetParty(13, 0)
-		end},
-	}
-end
-
 map250_touch1=||do
 	if mapFlagGet(316) or mapFlagGet(496) then return end
 	objSetSolid(23, false)

@@ -72,7 +72,7 @@ map169_npc9=||do
 		--_0a8fb0
 		dialog"I'm hiding away from Kefka."
 	elseif mapFlagGet(68) then
-		--_0a8fac::
+		--_0a8fac
 		dialog"The path leading north is now clear."
 	else
 		dialog"A rock slide has blocked the path leading north."
@@ -138,51 +138,55 @@ map169_npc10=||do
 		PartySetSolid()
 		mapFlagSet(886, false)
 		mapFlagSet(888, true)
-		return
-	end
-	if mapFlagGet(497) then
+	elseif mapFlagGet(497) then
 		--_0a9204
-		if mapFlagGet(498) then return end
-		dialog"[CELES]: [EDGAR]?[CLEAR]GERAD: Enough of this nonsense! I have things to do."
-		mapFlagSet(498, true)
-		objScript{objIndex=26, cb=|objIndex|do
-			objMoveDiag(objIndex, 8)
-			objMove(objIndex, 3, 4)
-			objMove(objIndex, 2, 2)
-			objMove(objIndex, 3, 2)
-			objMove(objIndex, 2, 1)
-			eventFlagToggle(243)
-		end}
-		return
+		if not mapFlagGet(498) then
+			dialog"[CELES]: [EDGAR]?[CLEAR]GERAD: Enough of this nonsense! I have things to do."
+			mapFlagSet(498, true)
+			objScript{objIndex=26, cb=|objIndex|do
+				objMoveDiag(objIndex, 8)
+				objMove(objIndex, 3, 4)
+				objMove(objIndex, 2, 2)
+				objMove(objIndex, 3, 2)
+				objMove(objIndex, 2, 1)
+				eventFlagToggle(243)
+			end}
+		end
+	else
+		dialog"GERAD: What's your problem?[CLEAR][CELES]: Y…\nyou're [EDGAR], aren't you?!"
+		if not mapFlagGet(496) then
+			mapFlagSet(496, true)
+			objScript{objIndex=26, cb=|objIndex|do
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 2, 4)
+				objMove(objIndex, 3, 1)
+				objMove(objIndex, 2, 4)
+				objSetDir(objIndex, 1)
+				eventFlagToggle(241)
+				repeat
+					objAction(objIndex, 34, true)
+					sleep(1/15)
+					objSetDir(objIndex, 1)
+					sleep(1/15)
+				until false
+			end}
+		end
 	end
-	dialog"GERAD: What's your problem?[CLEAR][CELES]: Y…\nyou're [EDGAR], aren't you?!"
-	if mapFlagGet(496) then return end
-	mapFlagSet(496, true)
-	objScript{objIndex=26, cb=|objIndex|do
-		objMove(objIndex, 1, 2)
-		objMove(objIndex, 2, 4)
-		objMove(objIndex, 3, 1)
-		objMove(objIndex, 2, 4)
-		objSetDir(objIndex, 1)
-		eventFlagToggle(241)
-		repeat
-			objAction(objIndex, 34, true)
-			sleep(1/15)
-			objSetDir(objIndex, 1)
-			sleep(1/15)
-		until false
-	end}
 end
 
 map169_start=||do
 	if mapFlagGet(164) then
 		mapFlagSet(688, true)
 		playSong(29)
-		if not mapFlagGet(295) then goto _0aed9d end
+		if mapFlagGet(295) then
+			--_0aed9b
+			playSong(42)
+		end
+		--_0aed9d
+	else
+		--_0aed9b
+		playSong(42)
 	end
-	--_0aed9b
-	playSong(42)
-::_0aed9d::
 	if mapFlagGet(438) then return end
 	objScript{objIndex=17, cb=|objIndex|do
 		repeat

@@ -8,8 +8,8 @@ map146_npc0=||do
 		||do
 			dialog"IMPRESARIO: This train ferries\nthe dear departed to the\n“other side.” There they can take their eternal rest."
 		end,
-		map151_npc0,
-		||do end
+		assert(map151_npc0),
+		assert(Return)
 	)
 end
 map146_touch0=||do

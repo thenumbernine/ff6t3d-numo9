@@ -19,8 +19,9 @@ map133_touch3 = assert(map70_touch2)
 map133_touch4 = assert(map70_touch2)
 
 map133_touch5=||do
-	if not mapFlagGet(433) or not mapFlagGet(436) then return end
-	_0ba3ec()
+	if mapFlagGet(433) and mapFlagGet(436) then
+		return _0ba3ec()
+	end
 end
 
 end	-- setfenv

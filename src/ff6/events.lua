@@ -189,23 +189,23 @@ require 'ff6.event.172'(env)	-- Nikeah: Cafe
 require 'ff6.event.173'(env)	-- Nikeah: Chocobo Stable
 require 'ff6.event.187'(env)	-- Nikeah: Docks
 
---[[ TODO everything beneath this line...
-require 'ff6.event.2'(env)	-- Serpent Trench
+-- (no scripts) require 'ff6.event.2'(env)	-- Serpent Trench
 require 'ff6.event.175'(env)	-- Serpent Trench: Caves
-require 'ff6.event.47'(env)	-- South Figaro: Exterior (Sneaking Out)
+require 'ff6.event.47'(env)		-- South Figaro: Exterior (Sneaking Out)
 
 -- after the 3-way-split joins
-require 'ff6.event.21'(env)	-- Narshe: North Exterior (WoB)
-require 'ff6.event.22'(env)	-- Narshe: Hills Maze (WoB)
-require 'ff6.event.24'(env)	-- Narshe: Weapon Shop
-require 'ff6.event.25'(env)	-- Narshe: Armor Shop
-require 'ff6.event.26'(env)	-- Narshe: Item Shop
-require 'ff6.event.27'(env)	-- Narshe: Relic Shop
-require 'ff6.event.28'(env)	-- Narshe: Inn
-require 'ff6.event.29'(env)	-- Narshe: Cafe
-require 'ff6.event.31'(env)	-- Narshe: Chocobo Stable
-require 'ff6.event.43'(env)	-- Narshe: Tritoch's Cave (WoB)
---]]
+require 'ff6.event.21'(env)		-- Narshe: North Exterior (WoB)
+require 'ff6.event.22'(env)		-- Narshe: Hills Maze (WoB)
+require 'ff6.event.24'(env)		-- Narshe: Weapon Shop
+require 'ff6.event.25'(env)		-- Narshe: Armor Shop
+require 'ff6.event.26'(env)		-- Narshe: Item Shop
+require 'ff6.event.27'(env)		-- Narshe: Relic Shop
+require 'ff6.event.28'(env)		-- Narshe: Inn
+require 'ff6.event.29'(env)		-- Narshe: Cafe
+-- (no scripts) require 'ff6.event.31'(env)		-- Narshe: Chocobo Stable
+-- (no scripts) require 'ff6.event.43'(env)		-- Narshe: Tritoch's Cave (WoB)
+
+-- TODO everything beneath this line...
 
 --[[ from everything8215's ff6tools:
 (what's left)

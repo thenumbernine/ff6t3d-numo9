@@ -28,7 +28,7 @@ map160_npc0=||do
 			_0c6928()
 			setUserControl(true)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 

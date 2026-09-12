@@ -458,7 +458,7 @@ map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=m
 			setUserControl(true)
 			mapFlagSet(1292, false)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 

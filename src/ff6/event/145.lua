@@ -188,7 +188,7 @@ map145_npc6=||do
 				objSetVisible(22, false)
 			end
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map145_npc7=||do
@@ -223,7 +223,7 @@ map145_npc7=||do
 				objSetVisible(23, false)
 			end
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map145_npc8=||do
@@ -258,7 +258,7 @@ map145_npc8=||do
 				objSetVisible(24, false)
 			end
 		end,
-		||do end
+		assert(Return)
 	)
 end
 
@@ -285,7 +285,7 @@ map145_npc13=||do
 		||do
 			openShopMenu(85)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 

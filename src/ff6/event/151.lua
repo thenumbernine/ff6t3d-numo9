@@ -80,7 +80,7 @@ map151_npc1=||do
 				objSetVisible(17, false)
 			end
 		end,
-		||do end
+		assert(Return)
 	)
 end
 

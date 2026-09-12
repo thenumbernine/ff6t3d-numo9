@@ -37,7 +37,7 @@ map173_npc0=||do
 			setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2, async=true}
 			endScript()
 		end,
-		||do end
+		assert(Return)
 	)
 end
 

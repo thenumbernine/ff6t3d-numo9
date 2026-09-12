@@ -24,7 +24,7 @@ map163_npc0=||do
 				mapFlagSet(644, true)
 				mapFlagSet(638, false)
 			end,
-			||do end
+			assert(Return)
 		)
 	--_0c67f0
 	elseif mapFlagGet(640) and not mapFlagGet(645) then
@@ -36,7 +36,7 @@ map163_npc0=||do
 				mapFlagSet(645, true)
 				mapFlagSet(638, false)
 			end,
-			||do end
+			assert(Return)
 		)
 	--_0c6811
 	elseif mapFlagGet(641) and not mapFlagGet(646) then
@@ -48,7 +48,7 @@ map163_npc0=||do
 				mapFlagSet(646, true)
 				mapFlagSet(638, false)
 			end,
-			||do end
+			assert(Return)
 		)
 	--_0c6832
 	elseif mapFlagGet(642) and not mapFlagGet(647) then
@@ -60,7 +60,7 @@ map163_npc0=||do
 				mapFlagSet(647, true)
 				mapFlagSet(638, false)
 			end,
-			||do end
+			assert(Return)
 		)
 	--_0c6853
 	elseif mapFlagGet(643) and not mapFlagGet(648) then
@@ -72,9 +72,8 @@ map163_npc0=||do
 				mapFlagSet(648, true)
 				mapFlagSet(638, false)
 			end,
-			||do end
+			assert(Return)
 		)
-		return
 	--_0c6874
 	else
 		dialog"I am at your service.\nI send things all over the world."

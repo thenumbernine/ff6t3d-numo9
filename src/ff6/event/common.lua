@@ -252,6 +252,29 @@ _0acad9=||do
 	}
 end
 
+-- common function? called from banquet and others
+_0acb25=||do
+	_0ac5c1()
+	if not mapFlagGet(419) then return end
+	setCharSwitchFlags(0xde)
+	charSwitch{
+		{0, ||do charSetParty(0, 0) end},
+		{1, ||do charSetParty(1, 0) end},
+		{4, ||do charSetParty(4, 0) end},
+		{6, ||do charSetParty(6, 0) end},
+		{5, ||do charSetParty(5, 0) end},
+		{2, ||do charSetParty(2, 0) end},
+		{3, ||do charSetParty(3, 0) end},
+		{7, ||do charSetParty(7, 0) end},
+		{8, ||do charSetParty(8, 0) end},
+		{9, ||do charSetParty(9, 0) end},
+		{10, ||do charSetParty(10, 0) end},
+		{11, ||do charSetParty(11, 0) end},
+		{12, ||do charSetParty(12, 0) end},
+		{13, ||do charSetParty(13, 0) end},
+	}
+end
+
 --_0acb95:
 PartyHideAllExceptLeaderAndGiveUserControl=||do
 	objSetVisible(50, false)
@@ -260,6 +283,50 @@ PartyHideAllExceptLeaderAndGiveUserControl=||do
 	sortObjects()
 	updateParty()
 	setUserControl(true)
+end
+
+-- called from:
+--	_0cc1b5 (map22, map30)
+--  _0af579 (map6, map11, FloatingIslandCinematic=map3_touch1 ...)
+--	_0af59d
+_0acb9f=||do
+	_0acbaf()
+	openSelectPartyMenu(129, 0, 0)
+	partySetActive(1)
+	_0acca4()
+	setUserControl(true)
+end
+
+_0acbaf=||do
+	for i=0,15 do
+		deleteObj(i)
+	end
+
+	setCharSwitchFlags(0xe1)
+
+	-- 0-13 with 10 moved to last
+	for _,i in ipairs{0,1,2,3,4,5,6,7,8,9,11,12,13,10} do
+		if mapFlagGet(416+i) then
+			createObj(i)
+			objStatusAnd(i, 0x4008)
+			objIncHP(i, math.huge)
+		end
+	end
+
+	sortObjects()
+end
+
+_0acca4=||do
+	setCharSwitchFlags(0xe3)
+
+	-- 0-13 with 10 moved to last
+	for _,i in ipairs{0,1,2,3,4,5,6,7,8,9,11,12,13,10} do
+		if not mapFlagGet(416+i) then
+			deleteObj(i)
+		end
+	end
+
+	sortObjects()
 end
 
 --_0acd31
