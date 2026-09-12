@@ -132,6 +132,6 @@ map165_npc1=||do
 	end
 end
 
-map165_npc3 = assert(map150_npc4)
+map165_npc3 = assert(map157_npc16)
 
 end	-- setfenv

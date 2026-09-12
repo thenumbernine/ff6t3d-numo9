@@ -182,8 +182,11 @@ map187_npc0=||do
 		end
 	end
 end
-map187_npc1=map187_npc2:=map187_npc3:=map187_npc4:= assert(map90_npc1)
 
+map187_npc1 = assert(map91_npc2)
+map187_npc2 = assert(map91_npc2)
+map187_npc3 = assert(map91_npc2)
+map187_npc4 = assert(map91_npc2)
 
 map187_touch0=||do
 	if mapFlagGet(172) or not mapFlagGet(888) then return end

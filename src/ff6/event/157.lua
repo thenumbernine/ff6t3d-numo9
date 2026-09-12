@@ -215,6 +215,10 @@ map157_npc14=||do
 	sleep(1/4)
 end
 
-map157_npc16 = assert(map150_npc4)
+-- also map150_npc4, map158_npc0, map158_npc1, map165_npc3, map191_npc1, map284_npc3, map284_npc4:
+map157_npc16=||do
+	playSound(151)
+	sleep(1/4)
+end
 
 end	-- setfenv

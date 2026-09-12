@@ -110,6 +110,10 @@ map91_touch0=map91_touch1:=map91_touch2:=||do
 end
 
 -- also map90_npc1=map90_npc2, map90_npc3, map90_npc4, map187_npc1, map187_npc2, map187_npc3, map187_npc4
+-- used by:
+-- 90 (WoR cave to south figaro turtle room)
+-- 91 (south figaro docks)
+-- 187 (nikeah docks)
 map91_npc2=map91_npc3:=map91_npc4:=map91_npc5:=||do
 	dialog"What're ya doin'?\nGet away!"
 end
