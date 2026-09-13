@@ -826,6 +826,23 @@ Stage.placeMonstersAndFightClient = |args|do
 
 	print('starting battle with: '..args.monsters:mapi(|m| m.name or '(no name)'):concat', ')
 
+	local canStands = stage.canStands
+	:filteri(|canStand|
+		((canStand - leader.standPos):lInfLength() <= 5)
+	)
+
+	-- [[ range oob? add floor
+	for y=battleBox.min.y,battleBox.max.y do
+		for x=battleBox.min.x,battleBox.max.x do
+			if x < 0 or x >= stage.size.x
+			or y < 0 or y >= stage.size.y
+			then
+				canStands:insert(vec3(x,y,-1))
+			end
+		end
+	end
+	--]]
+
 	local s = ''
 	local sep = ''
 	for j,stat in ipairs(args!.monsters) do
@@ -839,9 +856,7 @@ Stage.placeMonstersAndFightClient = |args|do
 				stat,
 				{
 					stage = stage,
-					standPos = stage.canStands:filteri(|canStand|
-						((canStand - leader.standPos):lInfLength() <= 5)
-					):pickRandom(),
+					standPos = canStands:pickRandom(),
 					dirIndex = math.random(0, 3),
 					army = monsterArmy,
 				}

@@ -27,7 +27,7 @@ mapTouch = |funcName, triggerEnt, playerEnt|do
 	local army = playerEnt.army
 
 	-- only let the leader touch?
-	if playerEnt ~= army.leader then return
+	if playerEnt ~= army.leader then return end
 
 	local eventEnv = require 'ff6.event-env'
 

@@ -849,11 +849,6 @@ Battle.calcMovementTiles = |:, args| do
 
 	-- now ... how to determine movement ...
 
-	-- if we can't even stand at the start then what can we do.
-	if not stage:canStand(start:unpack()) then
-		return table()
-	end
-
 	local firstTile = {
 		pos = start:clone(),
 		path = table(),
@@ -882,18 +877,25 @@ Battle.calcMovementTiles = |:, args| do
 			makes it tempting to do two passes on movement: one for walking, one for jumping
 			but what about jumping through water?
 			--]]
-			for x = math.max(math.ceil(tile.pos.x - thisHorzMovement), 0),
-				math.min(math.floor(tile.pos.x + thisHorzMovement), stage.size.x-1)
+			for x = math.ceil(tile.pos.x - thisHorzMovement),
+				math.floor(tile.pos.x + thisHorzMovement)
 			do
-				for y = math.max(math.ceil(tile.pos.y - thisHorzMovement), 0),
-					math.min(math.floor(tile.pos.y + thisHorzMovement), stage.size.y-1)
+				for y = math.ceil(tile.pos.y - thisHorzMovement),
+					math.floor(tile.pos.y + thisHorzMovement)
 				do
 					local horzDist = vec2(x,y):distL1(tile.pos)
 					if horzDist <= horzJump
 					and tile.movesLeft >= horzDist
 					then
-						for z=0,stage.size.z-1 do
-							if stage:canStand(x,y,z) then
+						for z=-1,stage.size.z-1 do
+							if (
+								z == -1
+								and (x < 0 or x >= stage.size.x or y < 0 or y >= stage.size.y)
+							) or (
+								z >= 0
+								and stage:canStand(x,y,z)
+							)
+							then
 								local vertDist = math.abs(z - tile.pos.z)
 								if vertDist <= vert then
 									local nexttile = {
@@ -981,17 +983,19 @@ Battle.calcTargetingTiles = |:, args|do
 	local startY = math.floor(start.y)
 	local startZ = math.floor(start.z)
 
-	local minX = math.max(startX - horz, 0)
-	local minY = math.max(startY - horz, 0)
-	local maxX = math.min(startX + horz, stage.size.x-1)
-	local maxY = math.min(startY + horz, stage.size.y-1)
+	local minX = startX - horz
+	local minY = startY - horz
+	local maxX = startX + horz
+	local maxY = startY + horz
 
 	local tiles = table()
 	for x = minX, maxX do
 		for y = minY, maxY do
 			if vec2(x,y):distL1(start) <= horz then
-				for z=0,stage.size.z-1 do
-					if stage:canStand(x,y,z) then
+				if x < 0 or x >= stage.size.x or y < 0 or y >= stage.size.y then
+					tiles:insert(vec3(x,y,-1))
+				else
+					for z=0,stage.size.z-1 do
 						local tileHeight = stage:getSurfaceZ(x,y,z)
 						if math.abs(tileHeight - startZ) <= vert then
 							tiles:insert(vec3(x,y,z))
