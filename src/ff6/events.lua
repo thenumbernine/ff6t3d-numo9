@@ -204,6 +204,15 @@ require 'ff6.event.187'(env)	-- Nikeah: Docks
 require 'ff6.event.175'(env)	-- Serpent Trench: Caves
 require 'ff6.event.47'(env)		-- South Figaro: Exterior (Sneaking Out)
 
+require 'ff6.event.kohlingen'(env)
+require 'ff6.event.188'(env)	-- Kohlingen: Exterior (WoB)
+require 'ff6.event.191'(env)	-- Kohlingen: Inn
+--require 'ff6.event.192'(env)	-- Kohlingen (Unused)
+--require 'ff6.event.193'(env)	-- Kohlingen (Unused)
+require 'ff6.event.194'(env)	-- Kohlingen: General Store
+require 'ff6.event.195'(env)	-- Kohlingen: Crazy Man's House
+require 'ff6.event.197'(env)	-- Kohlingen: Rachel's House
+
 -- TODO everything beneath this line...
 
 --[[ from everything8215's ff6tools:
@@ -268,16 +277,9 @@ require 'ff6.event.47'(env)		-- South Figaro: Exterior (Sneaking Out)
 184	Mobliz: Exterior (Ending)
 185	Colosseum Guy's House: Exterior
 186	Colosseum Guy's House: Interior
-188	Kohlingen: Exterior (WoB)
 189	Kohlingen: Exterior (WoR)
 190	Lete River: Exterior (Ending)
-191	Kohlingen: Inn
-192	Kohlingen (Unused)
-193	Kohlingen (Unused)
-194	Kohlingen: General Store
-195	Kohlingen: Crazy Man's House
 196	Maranda: Lola's House
-197	Kohlingen: Rachel's House
 198	Jidoor: Exterior
 199	missing
 200	Jidoor: Auction House

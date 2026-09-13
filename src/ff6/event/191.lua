@@ -1,0 +1,450 @@
+return |env|do setfenv(1, env)
+---------------- map191_ ----------------
+-- Kohlingen: Inn
+
+map191_npc5=||do
+	MoveToFaceUpAtNPC()
+	sleep(1/2)
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objAction(objIndex, 19, false)
+	end}
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objAction(objIndex, 19, false)
+	end}
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objAction(objIndex, 19, false)
+	end}
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"[CELES]: [SETZER]!\n[SETZER]: You're alive!?"
+	sleep(1/2)
+	SetPartyForCharFlag()
+	PartySetNotSolid()
+	partySetChars(6, 255, 255, 255)
+	objScript{objIndex=50, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=6, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 0)
+		sleep(8/15)
+	end}
+	dialog"[CELES]: Come along with us!\nWe're after Kefka![CLEAR][SETZER]: Phew…\nI don't know if I have it in me anymore.[CLEAR][CELES]: What are you saying?!\n[SETZER]: I'm just a gambler…[CLEAR]I just want to be left alone…\nThis world is too chaotic for me. What's worse, I've lost my wings…"
+	sleep(1/2)
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objAction(objIndex, 32, false)
+	end}
+	sleep(1)
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		objSetDir(objIndex, 1)
+		sleep(1/15)
+		objMove(objIndex, 0, 2)
+	end}
+	sleep(6/4)
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objAction(objIndex, 33, false)
+	end}
+	sleep(6/4)
+	objScript{objIndex=6, block=true, cb=|objIndex|do
+		objMoveDiag(objIndex, 3)
+		objMove(objIndex, 0, 2)
+		objSetDir(objIndex, 1)
+	end}
+	sleep(1/2)
+	dialog"[CELES]: But before the world collapsed, you fought with all your heart! You were absolutely fearless…[CLEAR][SETZER]: That was then…\nWe can never have that world back![CLEAR][CELES]: You want to live in this world as it is?\nNo?\nThen do something about it!"
+	fadeOutSong{speed=160}
+	sleep(2)
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	sleep(6/4)
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1)
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(2)
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objAction(objIndex, 35, false)
+	end}
+	sleep(1/2)
+	dialog"[SETZER]: Mwa ha!\nAll right…you win!\nI'm starting to feel lucky!!"
+	playSong(16)
+	sleep(1/2)
+	objScript{objIndex=6, block=true, cb=|objIndex|do
+		objAction(objIndex, 34, true)
+		sleep(4/15)
+		objSetDir(objIndex, 1)
+	end}
+	sleep(1)
+	dialog"[SETZER]: Thanks…\nI needed that.\nNow, let's go visit Daryl's Tomb."
+	sleep(1/2)
+	objScript{objIndex=6, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+	end}
+	objScript{objIndex=6, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=50, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 5)
+		objMove(objIndex, 2, 1)
+	end}
+	sleep(1/4)
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objAction(objIndex, 35, true)
+	end}
+	sleep(3/4)
+	setScreenLocked(true)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 5)
+	end}
+	sleep(1/2)
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objAction(objIndex, 36, false)
+	end}
+	sleep(1/2)
+	dialog"[SETZER]: ……\nWe're gonna get us another one… [PAUSE]\nAirship, that is…!"
+	sleep(1)
+	objScript{objIndex=50, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objMoveDiag(objIndex, 3)
+		objMove(objIndex, 3, 3)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objMoveDiag(objIndex, 3)
+		objMove(objIndex, 3, 3)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 3, 1)
+		objMoveDiag(objIndex, 3)
+		objMove(objIndex, 3, 2)
+	end}
+	objScript{objIndex=6, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 3, 4)
+		objSetDir(objIndex, 2)
+		sleep(8/15)
+	end}
+	sleep(1)
+	objScript{objIndex=48, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 0, 1)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 4)
+	end}
+	sleep(1/2)
+	fadeOut(4)
+	waitForFade()
+	sleep(1/2)
+	objWaitFor(48)
+	setScreenLocked(false)
+	PartySetSolid()
+	objSetVisible(49, false)
+	objSetVisible(50, false)
+	objSetVisible(51, false)
+	objSetVisible(52, false)
+	objSetVisible(21, false)
+	updateParty()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	mapFlagSet(460, true)
+	setMap{mapIndex=1, dir=0, pos={0x26, 0x30}, vehicle=1, async=true}
+	objSetVisible(objIndex, false)
+	airship.alt = 32256
+	unknown_c0(32)
+	changeCameraDir(0)
+	changeMoveDir(90)
+	sleep(16/60)
+	airship:moveFwd{speed=256}
+	sleep(8/60)
+	changeMoveDir(130)
+	sleep(48/60)
+	airship:moveFwd{speed=0}
+	sleep(4/60)
+	changeMoveDir(0)
+	airship:moveFwd{speed=96}
+	moveVehicle{dir=64, dist=32}
+	sleep(8/60)
+	airship:moveFwd{speed=0}
+	sleep(20/60)
+	fadeOut()
+	sleep(6/60)
+	setMap{mapIndex=189, zUpper=true, dir=2, pos={0x10, 0x19}, noFadeIn=true, useStartEvent=true}
+	playSong(52)
+	mapFlagSet(460, false)
+	_0ac5c1()
+	if not mapFlagGet(419) then
+		createObj(9)
+		charSetParty(9, 1)
+		sortObjects()
+	end
+	objSetFullHPMP(9)
+	objIncHP(9, math.huge)
+	objIncMP(9, math.huge)
+	objStatusAnd(9, 0x0000)
+	mapFlagSet(761, true)
+	sleep(12/4)
+	updateParty()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	fadeIn(8)
+	waitForFade()
+	sleep(1/2)
+	mapFlagSet(1663, false)
+	mapFlagSet(1718, false)
+	mapFlagSet(202, true)
+	setUserControl(true)
+end
+
+map191_touch0=||do
+	if not mapFlagGet(164) then return end
+	setMap{mapIndex=189, dir=2, pos={0x10, 0x18}, useStartEvent=true}
+end
+
+map191_npc3=||do
+	dialog"200 GP per night!\nNeed a rest?\n[PROMPT] Sure\n[PROMPT] Nope"
+	callForDialogResult(
+		||do
+			takeGP(200)
+			if mapFlagGet(446) then return NotEnoughGP() end
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 3)
+				objMove(objIndex, 3, 6)
+				objSetDir(objIndex, 2)
+			end}
+			InnNormal()
+			setMap{mapIndex=191, zUpper=true, dir=2, pos={0x0b, 0x0d}, noFadeIn=true, async=true}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetPos(objIndex, 13, 11)
+				objSetDir(objIndex, 2)
+			end}
+			InnFadeIn()
+		end,
+		assert(Return)
+	)
+end
+
+map191_npc2=||do
+	if mapFlagGet(202) then
+		dialog"I overheard your conversation…\nI, too, still have faith in this world!"
+	elseif mapFlagGet(164) then
+		dialog"Cough…\nThis world's already on the heap!"
+	elseif mapFlagGet(398) then
+		dialog"I never want to return to Zozo! Phew!"
+	else
+		dialog"Stay away from that guy.\nHe's an assasin!"
+	end
+end
+
+map191_npc4=||do
+	if mapFlagGet(202) then
+		dialog"Hope…\nWe must never give up hope!"
+	elseif mapFlagGet(164) then
+		dialog"Hope…"
+	elseif mapFlagGet(398) then
+		dialog"'Till a moment ago, an assasin sat over there!"
+	else
+		dialog"Some pretty bad sorts come in here. That guy's an assasin!"
+	end
+end
+
+map191_start=||do
+	if mapFlagGet(215) then
+		_0c3b0e()
+	elseif mapFlagGet(164) then
+		_0c6f7b()
+	elseif mapFlagGet(398) then
+		map194_start()
+	elseif mapFlagGet(93) then
+		map194_start()
+	else
+		playSong(7)
+	end
+end
+
+-- called by _0c6feb (by map191_npc0)
+local _0c704f=||do
+	objSetVisible(16, false)
+	objSetVisible(17, false)
+	sortObjects()
+	objSetSolid(16, true)
+	objSetSolid(17, true)
+	createObj(3)
+	charSetParty(3, 1)
+	sortObjects()
+	objSetFullHPMP(3)
+	mapFlagSet(739, true)
+	mapFlagSet(755, true)
+	objStatusAnd(3, 0x0000)
+	objStatusOr(3, 0x4000)
+	objIncHP(3, math.huge)
+	objIncMP(3, math.huge)
+	updateParty()
+	mapFlagSet(1617, false)
+	mapFlagSet(398, true)
+	mapFlagSet(460, false)
+	setUserControl(true)
+end
+
+-- called by map191_npc0 only
+local _0c6feb=||do
+	_0ac5c1()
+	if mapFlagGet(419) then
+		--_0c707b
+		dialog"[SHADOW]: Leave me alone…"
+	else
+		sleep(1)
+		dialog"[SHADOW]: Just need 'nough to feed my dog.\nSay, oh…3000 GP.[CLEAR]Buy [SHADOW]'s help?\n [PROMPT] Yes\n [PROMPT] No"
+		callForDialogResult(
+			||do
+				takeGP(3000)
+				if mapFlagGet(446) then return NotEnoughGP() end
+				objSetSolid(16, false)
+				objSetSolid(17, false)
+				if mapFlagGet(434) then
+					--_0c7021
+					objScript{objIndex=16, block=true, cb=|objIndex|do
+						objSetSpeed(objIndex, 2)
+						objMove(objIndex, 0, 1)
+					end}
+					objScript{objIndex=17, block=true, cb=|objIndex|do
+						objSetSpeed(objIndex, 2)
+						objMove(objIndex, 0, 2)
+						objMove(objIndex, 3, 1)
+					end}
+					_0c704f()
+				elseif mapFlagGet(432) then
+					--_0c7031
+					objScript{objIndex=16, block=true, cb=|objIndex|do
+						objSetSpeed(objIndex, 2)
+						objMove(objIndex, 2, 1)
+					end}
+					objScript{objIndex=17, block=true, cb=|objIndex|do
+						objSetSpeed(objIndex, 2)
+						objMove(objIndex, 3, 1)
+					end}
+					_0c704f()
+				elseif mapFlagGet(435) then
+					--_0c7040
+					objScript{objIndex=16, block=true, cb=|objIndex|do
+						objSetSpeed(objIndex, 2)
+						objMove(objIndex, 1, 1)
+					end}
+					objScript{objIndex=17, block=true, cb=|objIndex|do
+						objSetSpeed(objIndex, 2)
+						objMove(objIndex, 0, 1)
+					end}
+					_0c704f()
+				end
+			end,
+			assert(Return)
+		)
+	end
+end
+
+map191_npc0=||do
+	if mapFlagGet(11) then
+		--_0c6fe2
+		dialog"[SHADOW]: We meet again…"
+		sleep(1)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+		end}
+		sleep(1/2)
+		return _0c6feb()
+	end
+	mapFlagSet(11, true)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	dialog"I've forsaken the world.\nSome people call me."
+	sleep(1/2)
+	objSetVisible(17, false)
+	objSetVisible(19, false)
+	objSetVisible(20, false)
+	objSetVisible(18, false)
+	objSetVisible(49, false)
+	sortObjects()
+	_0ad00f()
+	sleep(3/4)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objAction(objIndex, 35, true)
+	end}
+	dialog("He owes allegiance to no one, \nand will do anything for money.\nHe comes and goes like the wind…", {hideBG=true,bottomOfScreen=true})
+	sleep(1/2)
+	fadeOut()
+	waitForFade()
+	charResetStats(3, 3)
+	createObj(3)
+	objSetSprite(3, 3)
+	objSetPal(3, 4)
+	sortObjects()
+	charSetName(3, 3)
+	charNameChange(3)
+	objSetVisible(18, true)
+	objSetVisible(20, true)
+	objSetVisible(19, true)
+	objSetVisible(17, true)
+	objSetVisible(49, true)
+	sortObjects()
+	fadeIn()
+	waitForFade()
+	_0ad015()
+	sleep(1/2)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1)
+	dialog"People call me…\n[SHADOW]…"
+	sleep(1/2)
+	deleteObj(3)
+	sortObjects()
+	_0c6feb()
+end
+
+map191_npc1 = assert(map157_npc16)
+
+end	-- setfenv
