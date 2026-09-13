@@ -3088,145 +3088,145 @@ end
 _0c88bf=||do
 	if mapFlagGet(335) then goto _0c88cf end
 	mapFlagSet(335, true)
-	vars[0] = vars[0] + 1
+	eventVars[0] += 1
 	dialog("[TAB 9]1 person[END]", {hideBG=true})
 end
 ::_0c88cf::
 if mapFlagGet(512) then goto _0c88df end
 mapFlagSet(512, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]2 people[END]", {hideBG=true})
 end -- return
 ::_0c88df::
 if mapFlagGet(513) then goto _0c88ef end
 mapFlagSet(513, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]3 people[END]", {hideBG=true})
 return
 ::_0c88ef::
 if mapFlagGet(514) then goto _0c88ff end
 mapFlagSet(514, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]4 people[END]", {hideBG=true})
 return
 ::_0c88ff::
 if mapFlagGet(515) then goto _0c890f end
 mapFlagSet(515, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]5 people[END]", {hideBG=true})
 return
 ::_0c890f::
 if mapFlagGet(516) then goto _0c891f end
 mapFlagSet(516, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]6 people[END]", {hideBG=true})
 return
 ::_0c891f::
 if mapFlagGet(517) then goto _0c892f end
 mapFlagSet(517, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]7 people[END]", {hideBG=true})
 return
 ::_0c892f::
 if mapFlagGet(518) then goto _0c893f end
 mapFlagSet(518, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]8 people[END]", {hideBG=true})
 return
 ::_0c893f::
 if mapFlagGet(519) then goto _0c894f end
 mapFlagSet(519, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]9 people[END]", {hideBG=true})
 return
 ::_0c894f::
 if mapFlagGet(520) then goto _0c895f end
 mapFlagSet(520, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]10 people[END]", {hideBG=true})
 return
 ::_0c895f::
 if mapFlagGet(521) then goto _0c896f end
 mapFlagSet(521, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]11 people[END]", {hideBG=true})
 return
 ::_0c896f::
 if mapFlagGet(522) then goto _0c897f end
 mapFlagSet(522, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]12 people[END]", {hideBG=true})
 return
 ::_0c897f::
 if mapFlagGet(523) then goto _0c898f end
 mapFlagSet(523, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]13 people[END]", {hideBG=true})
 return
 ::_0c898f::
 if mapFlagGet(524) then goto _0c899f end
 mapFlagSet(524, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]14 people[END]", {hideBG=true})
 return
 ::_0c899f::
 if mapFlagGet(525) then goto _0c89af end
 mapFlagSet(525, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]15 people[END]", {hideBG=true})
 return
 ::_0c89af::
 if mapFlagGet(526) then goto _0c89bf end
 mapFlagSet(526, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]16 people[END]", {hideBG=true})
 return
 ::_0c89bf::
 if mapFlagGet(527) then goto _0c89cf end
 mapFlagSet(527, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]17 people[END]", {hideBG=true})
 return
 ::_0c89cf::
 if mapFlagGet(528) then goto _0c89df end
 mapFlagSet(528, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]18 people[END]", {hideBG=true})
 return
 ::_0c89df::
 if mapFlagGet(529) then goto _0c89ef end
 mapFlagSet(529, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]19 people[END]", {hideBG=true})
 return
 ::_0c89ef::
 if mapFlagGet(530) then goto _0c89ff end
 mapFlagSet(530, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]20 people[END]", {hideBG=true})
 return
 ::_0c89ff::
 if mapFlagGet(531) then goto _0c8a0f end
 mapFlagSet(531, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]21 people[END]", {hideBG=true})
 return
 ::_0c8a0f::
 if mapFlagGet(532) then goto _0c8a1f end
 mapFlagSet(532, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]22 people[END]", {hideBG=true})
 return
 ::_0c8a1f::
 if mapFlagGet(533) then goto _0c8a2f end
 mapFlagSet(533, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]23 people[END]", {hideBG=true})
 return
 ::_0c8a2f::
 if mapFlagGet(534) then return end
 mapFlagSet(534, true)
-vars[0] = vars[0] + 1
+eventVars[0] += 1
 dialog("[TAB 9]24 people[END]", {hideBG=true})
 return
 map244_npc20=||do
@@ -14518,7 +14518,7 @@ _0a48d6=||do
 	end}
 	mapFlagSet(164, true)
 	setParentMap{mapIndex=1, dir=2, pos={76, 240}}
-	vars[7] = 120
+	eventVars[7] = 120
 	_0a534a()
 	objSetFullHPMP(6)
 	objIncHP(6, math.huge)
@@ -14544,7 +14544,7 @@ _0a48d6=||do
 	startTimer{duration=64, flags=8, cb=_0a533f}
 end
 _0a533f=||do
-	vars[7] = vars[7] - 1
+	eventVars[7] -= 1
 	startTimer{duration=64, flags=8, cb=_0a533f}
 end
 _0a534a=||do
@@ -14568,7 +14568,7 @@ _0a534a=||do
 end
 map398_npc0=||do
 	playSound(192)
-	waitforSound()
+	waitForSound()
 	sleep(1)
 end
 map397_npc0=map397_npc1:=||do
@@ -14579,37 +14579,37 @@ map397_npc0=map397_npc1:=||do
 	if mapFlagGet(466) and not mapFlagGet(467) and not mapFlagGet(468) and not mapFlagGet(469) then
 		if mapFlagGet(466) then
 			mapFlagSet(466, false)
-			vars[7] = vars[7] + 32
+			eventVars[7] += 32
 		end
 		if mapFlagGet(467) then
 			mapFlagSet(467, false)
-			vars[7] = vars[7] + 16
+			eventVars[7] += 16
 		end
 		if mapFlagGet(468) then
 			mapFlagSet(468, false)
-			vars[7] = vars[7] - 4
+			eventVars[7] -= 4
 		end
 		if mapFlagGet(469) then
 			mapFlagSet(469, false)
-			vars[7] = vars[7] - 16
+			eventVars[7] -= 16
 		end
 		dialog"[CELES]: Granddad, here's a fish! Eat up!\nCID: Oh! Yum…\nChomp, munch, chew…"
 	end
-	vars[7] = vars[7] < 256 and 1 or 0
+	eventVars[7] = eventVarCmp(eventVars[7], 256)
 	if mapFlagGet(417) then goto _0a5713 end
-	vars[7] = vars[7] < 230 and 1 or 0
+	eventVars[7] = eventVarCmp(eventVars[7], 230)
 	if mapFlagGet(417) then goto _0a5746 end
-	vars[7] = vars[7] < 200 and 1 or 0
+	eventVars[7] = eventVarCmp(eventVars[7], 200)
 	if mapFlagGet(417) then goto _0a574a end
-	vars[7] = vars[7] < 160 and 1 or 0
+	eventVars[7] = eventVarCmp(eventVars[7], 160)
 	if mapFlagGet(417) then goto _0a574e end
-	vars[7] = vars[7] < 120 and 1 or 0
+	eventVars[7] = eventVarCmp(eventVars[7], 120)
 	if mapFlagGet(417) then goto _0a5752 end
-	vars[7] = vars[7] < 90 and 1 or 0
+	eventVars[7] = eventVarCmp(eventVars[7], 90)
 	if mapFlagGet(417) then goto _0a5756 end
-	vars[7] = vars[7] < 60 and 1 or 0
+	eventVars[7] = eventVarCmp(eventVars[7], 60)
 	if mapFlagGet(417) then goto _0a575a end
-	vars[7] = vars[7] < 30 and 1 or 0
+	eventVars[7] = eventVarCmp(eventVars[7], 30)
 	if mapFlagGet(417) then goto _0a575e end
 	dialog"CID: Good-bye."
 end
@@ -19520,7 +19520,7 @@ map69_touch0=||do
 	mapFlagSet(174, true)
 	spcInterrupt(0x400082)
 	playSound(6)
-	waitforSound()
+	waitForSound()
 	spcInterrupt(0xff0082)
 end
 map69_touch1=||do
@@ -19528,7 +19528,7 @@ map69_touch1=||do
 	mapFlagSet(175, true)
 	spcInterrupt(0x800082)
 	playSound(6)
-	waitforSound()
+	waitForSound()
 	spcInterrupt(0xff0082)
 end
 map70_touch1=||do
@@ -19537,7 +19537,7 @@ map70_touch1=||do
 	spcInterrupt(0xc00082)
 	playSound(6)
 	dialog"[LOCKE]: What IS that noise?"
-	waitforSound()
+	waitForSound()
 	spcInterrupt(0xff0082)
 end
 map90_touch0=||do
@@ -37100,7 +37100,7 @@ map397_start=||do
 	if mapFlagGet(438) then return end
 	if mapFlagGet(179) then return end
 	if mapFlagGet(180) then return end
-	vars[7] = vars[7] < 30 and 1 or 0
+	eventVars[7] = eventVarCmp(eventVars[7], 30)
 	if not mapFlagGet(417) then goto _0af461 end
 	objScript{objIndex=16, cb=|objIndex|do
 		changeLayerPriority(0)
@@ -46028,11 +46028,11 @@ sleep(6/4)
 for i=1,2 do
 	spcInterrupt(0x1e0083)
 	playSound(137)
-	waitforSound()
+	waitForSound()
 	sleep(1/2)
 	spcInterrupt(0xdc0083)
 	playSound(137)
-	waitforSound()
+	waitForSound()
 end
 spcInterrupt(0x800083)
 spcInterrupt(0xff0081)
@@ -46808,7 +46808,7 @@ _0b3890=||do
 	spcInterrupt(0x640082)
 	playSound(227)
 	changeBackgroundPalette{func=7, color=6, intensity=3, 99, 99}
-	waitforSound()
+	waitForSound()
 	spcInterrupt(0xff0082)
 	spcInterrupt(0x800083)
 end
@@ -46818,7 +46818,7 @@ _0b38ac=||do
 	spcInterrupt(0x500082)
 	playSound(227)
 	changeBackgroundPalette{func=7, color=6, intensity=3, 99, 99}
-	waitforSound()
+	waitForSound()
 	spcInterrupt(0xff0082)
 	spcInterrupt(0x800083)
 end
@@ -47025,7 +47025,7 @@ map391_touch0=map391_npc6:=map391_npc7:=map391_npc8:=||do
 	spcInterrupt(0x000081)
 	playSound(205)
 	sleep(2)
-	waitforSound()
+	waitForSound()
 	sleep(1/4)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -47583,7 +47583,7 @@ _0b3dea=||do
 		objMoveDiag(objIndex, 1)
 	end}
 	playSound(243)
-	waitforSound()
+	waitForSound()
 	sleep(10/4)
 	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -49719,7 +49719,7 @@ _0b4f73=||do
 	end}
 	dialog"Sold, to this lucky person.\nTake it away, please!"
 	playSound(184)
-	waitforSound()
+	waitForSound()
 	playSound(225)
 	objScript{objIndex=22, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -49977,7 +49977,7 @@ callForDialogResult(
 		end}
 		sleep(1/2)
 		playSound(217)
-		waitforSound()
+		waitForSound()
 		objScript{objIndex=23, block=true, cb=|objIndex|do
 			objJumpHigh(objIndex)
 			objMove(objIndex, 2, 2)
@@ -52155,7 +52155,7 @@ callForDialogResult(
 				end}
 				sleep(1/2)
 				playSound(57)
-				waitforSound()
+				waitForSound()
 				sleep(1/2)
 				objScript{objIndex=31, block=true, cb=|objIndex|do
 					objSetDir(objIndex, 2)
@@ -54254,12 +54254,12 @@ map405_touch0=map405_npc0:=||do
 	dialog("I like to eat “Coral”!\nHave any?[CLEAR]Hand over some “Coral”?\n[PROMPT](Sure.)\n[PROMPT](I don't think so.)", {bottomOfScreen=true})
 	callForDialogResult(
 		||do
-			vars[7] = vars[7] < 0 and 1 or 0
+			eventVars[7] = eventVarCmp(eventVars[7], 0)
 			charSwitch{
 				{2, _0b711b},
 				{0, _0b711b},
 				{1, ||do
-					vars[7] = vars[7] < 21 and 1 or 0
+					eventVars[7] = eventVarCmp(eventVars[7], 21)
 					charSwitch{
 						{2, _0b7127},
 						{0, _0b7127},
@@ -54269,7 +54269,7 @@ map405_touch0=map405_npc0:=||do
 							_0b7127()
 						end},
 					}
-					vars[7] = 0
+					eventVars[7] = 0
 				end},
 			}
 		end,
@@ -54739,20 +54739,20 @@ _0b7418=||do
 	if math.random() < .5 then goto _0b742a end
 	if math.random() < .5 then goto _0b743e end
 	dialog"\n  Received 5 pieces of “Coral.”"
-	vars[7] = vars[7] + 5
+	eventVars[7] += 5
 end
 ::_0b742a::
 if math.random() < .5 then goto _0b7436 end
 dialog"\n  Received a piece of “Coral.”"
-vars[7] = vars[7] + 1
+eventVars[7] += 1
 end -- return
 ::_0b7436::
 dialog"\n  Received 2 pieces of “Coral.”"
-vars[7] = vars[7] + 2
+eventVars[7] += 2
 return
 ::_0b743e::
 dialog"\n  Received 3 pieces of “Coral.”"
-vars[7] = vars[7] + 3
+eventVars[7] += 3
 return
 map404_npc0=||do
 	if mapFlagGet(506) then return end
@@ -55220,7 +55220,7 @@ map344_touch2=||do
 	objSetSolid(23, true)
 	objSetSolid(24, true)
 	setScreenLocked(false)
-	vars[7] = 0
+	eventVars[7] = 0
 	mapFlagSet(1374, true)
 	setMap{mapIndex=344, dir=2, pos={0x1d, 0x0f}, async=true}
 end
@@ -78260,52 +78260,52 @@ map406_touch0=||do
 	setUserControl(true)
 end
 _0c1f9f=||do
-	vars[6] = vars[6] < 8 and 1 or 0
+	eventVars[6] = eventVarCmp(eventVars[6], 8)
 	if not mapFlagGet(416) then goto _0c1fb1 end
 	dialog("[TAB 7]7 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
-	vars[6] = vars[6] - 1
+	eventVars[6] -= 1
 end
 ::_0c1fb1::
-vars[6] = vars[6] < 7 and 1 or 0
+eventVars[6] = eventVarCmp(eventVars[6], 7)
 if not mapFlagGet(416) then goto _0c1fc3 end
 dialog("[TAB 7]6 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
-vars[6] = vars[6] - 1
+eventVars[6] -= 1
 end -- return
 ::_0c1fc3::
-vars[6] = vars[6] < 6 and 1 or 0
+eventVars[6] = eventVarCmp(eventVars[6], 6)
 if not mapFlagGet(416) then goto _0c1fd5 end
 dialog("[TAB 7]5 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
-vars[6] = vars[6] - 1
+eventVars[6] -= 1
 return
 ::_0c1fd5::
-vars[6] = vars[6] < 5 and 1 or 0
+eventVars[6] = eventVarCmp(eventVars[6], 5)
 if not mapFlagGet(416) then goto _0c1fe7 end
 dialog("[TAB 7]4 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
-vars[6] = vars[6] - 1
+eventVars[6] -= 1
 return
 ::_0c1fe7::
-vars[6] = vars[6] < 4 and 1 or 0
+eventVars[6] = eventVarCmp(eventVars[6], 4)
 if not mapFlagGet(416) then goto _0c1ff9 end
 dialog("[TAB 7]3 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
-vars[6] = vars[6] - 1
+eventVars[6] -= 1
 return
 ::_0c1ff9::
-vars[6] = vars[6] < 3 and 1 or 0
+eventVars[6] = eventVarCmp(eventVars[6], 3)
 if not mapFlagGet(416) then goto _0c200b end
 dialog("[TAB 7]2 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
-vars[6] = vars[6] - 1
+eventVars[6] -= 1
 return
 ::_0c200b::
-vars[6] = vars[6] < 2 and 1 or 0
+eventVars[6] = eventVarCmp(eventVars[6], 2)
 if not mapFlagGet(416) then goto _0c201d end
 dialog("[TAB 7]1 dragon left.[END]", {hideBG=true,bottomOfScreen=true})
-vars[6] = vars[6] - 1
+eventVars[6] -= 1
 return
 ::_0c201d::
-vars[6] = vars[6] < 1 and 1 or 0
+eventVars[6] = eventVarCmp(eventVars[6], 1)
 if not mapFlagGet(416) then return end
 dialog("  Defeated all 8 dragons…[CLEAR]    Dragon Seal broken!!", {hideBG=true,bottomOfScreen=true})
-vars[6] = vars[6] - 1
+eventVars[6] -= 1
 sleep(1)
 playSound(134)
 shakeScreen(246)
@@ -92294,7 +92294,7 @@ map250_touch0=||do
 	mapFlagSet(1588, true)
 	PartySetSolid()
 	mapFlagSet(124, true)
-	vars[0] = 0
+	eventVars[0] = 0
 	startTimer{duration=14400, flags=7, cb=||do
 		stopTimer(0)
 		mapFlagSet(316, true)
@@ -92433,19 +92433,19 @@ map250_touch0=||do
 		callForDialogResult(
 			||do
 				dialog"GESTAHL: Well then…\nTo the Empire!"
-				vars[0] = vars[0] + 2
+				eventVars[0] += 2
 				_0c8bb7()
 				if not mapFlagGet(559) then goto _0c8be3 end
 			end,
 			||do
 				dialog"GESTAHL: Well then…\nTo the Returners!"
-				vars[0] = vars[0] + 1
+				eventVars[0] += 1
 				_0c8bb7()
 				if not mapFlagGet(559) then goto _0c8be3 end
 			end,
 			||do
 				dialog"GESTAHL: Well then…\nTo our hometowns!"
-				vars[0] = vars[0] + 5
+				eventVars[0] += 5
 				_0c8bb7()
 				if not mapFlagGet(559) then goto _0c8be3 end
 			end
@@ -92617,7 +92617,7 @@ map243_npc3=map243_npc7:=||do
 			flashScreenColor(64)
 			if mapFlagGet(559) then
 ::_0c8772::
-				vars[0] = vars[0] + 5
+				eventVars[0] += 5
 			end
 		end
 	end
@@ -92655,7 +92655,7 @@ map250_npc14=||do
 			flashScreenColor(64)
 			if mapFlagGet(559) then
 ::_0c87e9::
-				vars[0] = vars[0] + 5
+				eventVars[0] += 5
 			end
 		end
 	end
@@ -92687,7 +92687,7 @@ map250_npc16=||do
 			flashScreenColor(64)
 			if mapFlagGet(559) then
 ::_0c883c::
-				vars[0] = vars[0] + 5
+				eventVars[0] += 5
 			end
 		end
 	end
@@ -92725,7 +92725,7 @@ map252_npc4=||do
 			flashScreenColor(64)
 			if mapFlagGet(559) then
 ::_0c889f::
-				vars[0] = vars[0] + 5
+				eventVars[0] += 5
 			end
 		end
 	end
@@ -92766,7 +92766,7 @@ map251_npc2=map251_npc3:=map251_npc4:=map251_npc5:=||do
 			flashScreenColor(64)
 			if not mapFlagGet(559) then goto _0c8a8c end
 ::_0c8a88::
-			vars[0] = vars[0] + 5
+			eventVars[0] += 5
 ::_0c8a8c::
 			stopTimer(0)
 			fadeIn()
@@ -92819,15 +92819,15 @@ sleep(1/2)
 dialog"[PROMPT] Leave him in jail…\n[PROMPT] Pardon him…\n[PROMPT] Execute him…"
 callForDialogResult(
 	||do
-		vars[0] = vars[0] + 5
+		eventVars[0] += 5
 		if not mapFlagGet(559) then goto _0c8c16 end
 	end,
 	||do
-		vars[0] = vars[0] + 1
+		eventVars[0] += 1
 		if not mapFlagGet(559) then goto _0c8c16 end
 	end,
 	||do
-		vars[0] = vars[0] + 3
+		eventVars[0] += 3
 		if not mapFlagGet(559) then goto _0c8c16 end
 	end
 )
@@ -92848,15 +92848,15 @@ sleep(1/2)
 dialog"[PROMPT] What's done is done…\n[PROMPT] That was inexcusable.\n[PROMPT] Apologize again!!"
 callForDialogResult(
 	||do
-		vars[0] = vars[0] + 1
+		eventVars[0] += 1
 		if not mapFlagGet(559) then goto _0c8c58 end
 	end,
 	||do
-		vars[0] = vars[0] + 5
+		eventVars[0] += 5
 		if not mapFlagGet(559) then goto _0c8c58 end
 	end,
 	||do
-		vars[0] = vars[0] + 3
+		eventVars[0] += 3
 		if not mapFlagGet(559) then goto _0c8c58 end
 	end
 )
@@ -92877,15 +92877,15 @@ sleep(3/4)
 dialog"[PROMPT] Was she an Imperial spy?\n[PROMPT] [CELES] is one of us!\n[PROMPT] We trust [CELES]!"
 callForDialogResult(
 	||do
-		vars[0] = vars[0] + 1
+		eventVars[0] += 1
 		if not mapFlagGet(559) then goto _0c8c99 end
 	end,
 	||do
-		vars[0] = vars[0] + 5
+		eventVars[0] += 5
 		if not mapFlagGet(559) then goto _0c8c99 end
 	end,
 	||do
-		vars[0] = vars[0] + 3
+		eventVars[0] += 3
 		if not mapFlagGet(559) then goto _0c8c99 end
 	end
 )
@@ -92898,7 +92898,7 @@ callForDialogResult(
 	||do
 		dialog"GESTAHL: My desire for power got the best of me.\nNow I've come to my senses."
 		mapFlagSet(564, true)
-		vars[0] = vars[0] + 2
+		eventVars[0] += 2
 		if mapFlagGet(560) then goto _0c8cbe end
 		mapFlagSet(560, true)
 		mapFlagSet(561, true)
@@ -92908,7 +92908,7 @@ callForDialogResult(
 	||do
 		dialog"GESTAHL: I feel we need each other's help at this time…"
 		mapFlagSet(565, true)
-		vars[0] = vars[0] + 2
+		eventVars[0] += 2
 		if mapFlagGet(560) then goto _0c8cd8 end
 		mapFlagSet(560, true)
 		mapFlagSet(562, true)
@@ -92918,7 +92918,7 @@ callForDialogResult(
 	||do
 		dialog"GESTAHL: Some of my men refuse to embrace peace. I felt they'd understand if they actually met you face to face."
 		mapFlagSet(566, true)
-		vars[0] = vars[0] + 2
+		eventVars[0] += 2
 		if mapFlagGet(560) then goto _0c8cf2 end
 		mapFlagSet(560, true)
 		mapFlagSet(563, true)
@@ -92946,21 +92946,21 @@ _0c8d09=||do
 		||do
 			if mapFlagGet(564) then goto _0c8d61 end
 			dialog"GESTAHL: My desire for power got the best of me.\nNow I've come to my senses."
-			vars[0] = vars[0] + 2
+			eventVars[0] += 2
 			mapFlagSet(564, true)
 			if not mapFlagGet(559) then goto _0c8d71 end
 		end,
 		||do
 			if mapFlagGet(565) then goto _0c8d61 end
 			dialog"GESTAHL: I feel we need each other's help at this time…"
-			vars[0] = vars[0] + 2
+			eventVars[0] += 2
 			mapFlagSet(565, true)
 			if not mapFlagGet(559) then goto _0c8d71 end
 		end,
 		||do
 			if mapFlagGet(566) then goto _0c8d61 end
 			dialog"GESTAHL: Some of my men refuse to embrace peace. I felt they'd understand if they actually met you face to face."
-			vars[0] = vars[0] + 2
+			eventVars[0] += 2
 			mapFlagSet(566, true)
 			if not mapFlagGet(559) then goto _0c8d71 end
 		end
@@ -92970,7 +92970,7 @@ end
 sleep(1/2)
 dialog"GESTAHL: I assure you, I have answered your questions truthfully."
 sleep(1/2)
-vars[0] = vars[0] - 10
+eventVars[0] -= 10
 if not mapFlagGet(559) then goto _0c8d71 end
 end -- return
 ::_0c8d71::
@@ -92985,11 +92985,11 @@ _0c8d7d=||do
 	dialog"[PROMPT] Yes, the Espers have gone\n[TAB 5]too far.\n[PROMPT] But you unleashed their\n[TAB 5]power!![END]G"
 	callForDialogResult(
 		||do
-			vars[0] = vars[0] + 5
+			eventVars[0] += 5
 			if not mapFlagGet(559) then goto _0c8da3 end
 		end,
 		||do
-			vars[0] = vars[0] + 2
+			eventVars[0] += 2
 			if not mapFlagGet(559) then goto _0c8da3 end
 		end
 	)
@@ -93006,17 +93006,17 @@ dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[
 callForDialogResult(
 	||do
 		if not mapFlagGet(561) then goto _0c8def end
-		vars[0] = vars[0] + 5
+		eventVars[0] += 5
 		if not mapFlagGet(559) then goto _0c8def end
 	end,
 	||do
 		if not mapFlagGet(562) then goto _0c8def end
-		vars[0] = vars[0] + 5
+		eventVars[0] += 5
 		if not mapFlagGet(559) then goto _0c8def end
 	end,
 	||do
 		if not mapFlagGet(563) then goto _0c8def end
-		vars[0] = vars[0] + 5
+		eventVars[0] += 5
 		if not mapFlagGet(559) then goto _0c8def end
 	end
 )
@@ -93128,17 +93128,17 @@ callForDialogResult(
 		callForDialogResult(
 			||do
 				dialog"GESTAHL: I understand.\nMy only dream in life is…peace! Now I must ask for a favor…"
-				vars[0] = vars[0] + 3
+				eventVars[0] += 3
 				if not mapFlagGet(559) then goto _0c8f0b end
 			end,
 			||do
 				dialog"GESTAHL: I understand.\nI've ordered this war to be over! Now I must ask for a favor…"
-				vars[0] = vars[0] + 5
+				eventVars[0] += 5
 				if not mapFlagGet(559) then goto _0c8f0b end
 			end,
 			||do
 				dialog"GESTAHL: I understand.\nI'm truly sorry for what I've done! Now I must ask for a favor…"
-				vars[0] = vars[0] + 1
+				eventVars[0] += 1
 				if not mapFlagGet(559) then goto _0c8f0b end
 			end
 		)
@@ -93239,7 +93239,7 @@ sleep(1/2)
 dialog"GESTAHL: We must make for Crescent Island aboard the freighter from Albrook.[CLEAR]Will you accompany me?\n[PROMPT] Yes\n[PROMPT] No"
 callForDialogResult(
 	||do
-		vars[0] = vars[0] + 3
+		eventVars[0] += 3
 		return _0c8f62(objIndex)
 	end,
 	_0c8f53
@@ -93663,7 +93663,7 @@ map250_touch8=||do
 	dialog"Imperial troops have withdrawn from South Figaro."
 	_0ac7f1()
 	mapFlagSet(630, true)
-	vars[0] = vars[0] < 50 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 50)
 	charSwitch{
 		{2, _0c926e},
 		{0, _0c9223},
@@ -93674,7 +93674,7 @@ _0c9223=||do
 	dialog"In addition, our troops have also pulled out of Doma."
 	mapFlagSet(1298, false)
 	mapFlagSet(631, true)
-	vars[0] = vars[0] < 67 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 67)
 	charSwitch{
 		{2, _0c926e},
 		{0, _0c923b},
@@ -93685,7 +93685,7 @@ _0c923b=||do
 	dialog"We hereby give you the right to take any weapons you desire from the Imperial base to the east, near the sealed gate."
 	_0b2566()
 	mapFlagSet(632, true)
-	vars[0] = vars[0] < 77 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 77)
 	charSwitch{
 		{2, _0c926e},
 		{0, _0c9254},
@@ -93695,7 +93695,7 @@ end
 _0c9254=||do
 	dialog"And this is from the Emperor himself…[CLEAR]\n[TAB 5]Received “Tintinabar.”[END]"
 	giveItem(229)
-	vars[0] = vars[0] < 90 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 90)
 	charSwitch{
 		{2, _0c926e},
 		{0, _0c9269},
@@ -93717,7 +93717,7 @@ _0c926e=||do
 	objSetVisible(20, false)
 	sortObjects()
 	objSetSolid(20, true)
-	vars[0] = 0
+	eventVars[0] = 0
 	mapFlagSet(568, true)
 	setUserControl(true)
 end
@@ -100690,8 +100690,8 @@ map49_touch18=||do
 	end}
 	setScreenLocked(false)
 	mapFlagSet(496, true)
-	vars[0] = 0
-	vars[1] = 0
+	eventVars[0] = 0
+	eventVars[1] = 0
 	if mapFlagGet(728) then return end
 	SetPartyForCharFlag()
 	PartySetNotSolid()
@@ -100730,7 +100730,7 @@ map49_touch18=||do
 	mapFlagSet(728, true)
 end
 map49_touch0=||do
-	vars[0] = vars[0] < 0 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 0)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -100822,11 +100822,11 @@ map49_touch0=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 1
+	eventVars[0] = 1
 	setUserControl(true)
 end
 map49_touch1=||do
-	vars[0] = vars[0] < 7 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 7)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -100918,11 +100918,11 @@ map49_touch1=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 2
+	eventVars[0] = 2
 	setUserControl(true)
 end
 map49_touch2=||do
-	vars[0] = vars[0] < 1 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 1)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -101014,11 +101014,11 @@ map49_touch2=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 3
+	eventVars[0] = 3
 	setUserControl(true)
 end
 map49_touch3=||do
-	vars[0] = vars[0] < 3 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 3)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -101110,7 +101110,7 @@ map49_touch3=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 4
+	eventVars[0] = 4
 	setUserControl(true)
 end
 map49_touch4=||do
@@ -101203,11 +101203,11 @@ map49_touch4=||do
 	end}
 	sleep(1/2)
 	mapFlagSet(437, true)
-	vars[0] = 5
+	eventVars[0] = 5
 	setUserControl(true)
 end
 map49_touch5=||do
-	vars[0] = vars[0] < 16 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 16)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -101299,11 +101299,11 @@ map49_touch5=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 6
+	eventVars[0] = 6
 	setUserControl(true)
 end
 map49_touch6=||do
-	vars[0] = vars[0] < 6 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 6)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -101395,14 +101395,14 @@ map49_touch6=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 7
-	vars[1] = 7
+	eventVars[0] = 7
+	eventVars[1] = 7
 	setUserControl(true)
 end
 map49_touch7=||do
-	vars[1] = vars[1] < 7 and 1 or 0
+	eventVars[1] = eventVarCmp(eventVars[1], 7)
 	if not mapFlagGet(416) then goto _0cde25 end
-	vars[0] = vars[0] < 21 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 21)
 	if not mapFlagGet(416) then
 ::_0cde25::
 		if mapFlagGet(437) then return end
@@ -101495,11 +101495,11 @@ map49_touch7=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 8
+	eventVars[0] = 8
 	setUserControl(true)
 end
 map49_touch8=||do
-	vars[0] = vars[0] < 4 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 4)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -101591,11 +101591,11 @@ map49_touch8=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 9
+	eventVars[0] = 9
 	setUserControl(true)
 end
 map49_touch9=||do
-	vars[0] = vars[0] < 9 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 9)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -101687,11 +101687,11 @@ map49_touch9=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 16
+	eventVars[0] = 16
 	setUserControl(true)
 end
 map49_touch10=||do
-	vars[0] = vars[0] < 18 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 18)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -101783,13 +101783,13 @@ map49_touch10=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 17
+	eventVars[0] = 17
 	setUserControl(true)
 end
 map49_touch11=||do
-	vars[1] = vars[1] < 7 and 1 or 0
+	eventVars[1] = eventVarCmp(eventVars[1], 7)
 	if not mapFlagGet(416) then goto _0ce05b end
-	vars[0] = vars[0] < 8 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 8)
 	if not mapFlagGet(416) then
 ::_0ce05b::
 		if mapFlagGet(437) then return end
@@ -101882,7 +101882,7 @@ map49_touch11=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 18
+	eventVars[0] = 18
 	setUserControl(true)
 end
 map49_touch12=||do
@@ -101975,11 +101975,11 @@ map49_touch12=||do
 	end}
 	sleep(1/2)
 	mapFlagSet(437, true)
-	vars[0] = 19
+	eventVars[0] = 19
 	setUserControl(true)
 end
 map49_touch13=||do
-	vars[0] = vars[0] < 17 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 17)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -102071,7 +102071,7 @@ map49_touch13=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 20
+	eventVars[0] = 20
 	setUserControl(true)
 end
 map49_touch14=||do
@@ -102351,9 +102351,9 @@ map49_touch16=||do
 	setUserControl(true)
 end
 map49_touch17=||do
-	vars[1] = vars[1] < 7 and 1 or 0
+	eventVars[1] = eventVarCmp(eventVars[1], 7)
 	if not mapFlagGet(416) then goto _0ce373 end
-	vars[0] = vars[0] < 2 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 2)
 	if not mapFlagGet(416) then
 ::_0ce373::
 		if mapFlagGet(437) then return end
@@ -102446,13 +102446,13 @@ map49_touch17=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 21
+	eventVars[0] = 21
 	setUserControl(true)
 end
 map49_touch19=||do
 	if mapFlagGet(437) then return end
-	vars[0] = 0
-	vars[1] = 0
+	eventVars[0] = 0
+	eventVars[1] = 0
 	mapFlagSet(437, true)
 end
 _0ce405=||do
@@ -102574,7 +102574,7 @@ _0ce4c2=||do
 	mapFlagSet(1592, false)
 end
 _0ce4d9=||do
-	vars[6] = 8
+	eventVars[6] = 8
 	objSetScript(0, return)
 	objSetScript(1, return)
 	objSetScript(6, return)

@@ -10,9 +10,9 @@ _0c88bf=||do
 		local flag = i == 0 and 335 or 511 + i
 		if not mapFlagGet(flag) then
 			mapFlagSet(flag, true)
-			vars[0] += 1
-			-- TODO I don't really know if vars[0] holds the # of people talked to...
-			dialog("         "..vars[0].." person[END]", {hideBG=true})
+			eventVars[0] += 1
+			-- TODO I don't really know if eventVars[0] holds the # of people talked to...
+			dialog("         "..eventVars[0].." person[END]", {hideBG=true})
 			return
 		end
 	end

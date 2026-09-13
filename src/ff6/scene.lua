@@ -85,6 +85,9 @@ scene.startClient = |:, client, loaded|do
 		end
 		gameState.client.armies[4].leader = gameState.client.armies[4].ents[1]
 
+		-- reset these here
+		eventEnv.eventVars = range(0,7):mapi(|i| (0, i)):setmetatable(nil)
+
 -- [=[ initialize gameState...
 		gameState.mapFlagBytes = {
 	-- map flags ... I think init to 0 except for GameStart script

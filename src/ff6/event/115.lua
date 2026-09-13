@@ -9,7 +9,6 @@ map115_npc0=||do
 		--_0b0ab9
 		-- if you have already met shadow:
 		dialog"[SHADOW]: Imperial soldiers have built a base somewhere beyond the forest.[CLEAR][SABIN]: …Already!?\n[SHADOW]: They seem to have their sights set on Doma Castle.[CLEAR][SABIN]: So Doma's next, huh?\nI have to reach Narshe immediately![CLEAR][SHADOW]: Your only hope is through Doma.\nI'll show you the way.[CLEAR]Just know that I may take off at any time, if I feel like it."
-		dialog"Welcome a partner?\n[PROMPT] Yes\n[PROMPT] No"
 	else
 		-- if you hvaen't met shadow yet:
 		dialog"MAN: The Empire has set up a base somewhere beyond the forest, and to the east.\n[SABIN]: …Empire!?[CLEAR]MAN: They seem to have their sights set on Doma Castle.[CLEAR][SABIN]: Doma, huh?\nI have to reach Narshe immediately![CLEAR]MAN: Your only chance is through Doma.\nI'll show you the way.[CLEAR]Just know that I may take off at any time, if I feel like it."
@@ -108,21 +107,21 @@ map115_npc1=||do
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 3)
 		end}
-		return
+	else
+		playSound(151)
+		objScript{objIndex=49, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objAction(objIndex, 31, false)
+			sleep(1/15)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 0, 1)
+			objAction(objIndex, 9, false)
+		end}
+		dialog"Whoa…\nThe dog just can't stand strangers."
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+		end}
 	end
-	playSound(151)
-	objScript{objIndex=49, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objAction(objIndex, 31, false)
-		sleep(1/15)
-		objMove(objIndex, 1, 2)
-		objMove(objIndex, 0, 1)
-		objAction(objIndex, 9, false)
-	end}
-	dialog"Whoa…\nThe dog just can't stand strangers."
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
 end
 
 map115_start=||do

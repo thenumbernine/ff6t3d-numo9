@@ -57,6 +57,18 @@ mapFlagGet = gameState!.mapFlagGet
 mapFlagSet = gameState!.mapFlagSet
 
 
+-- gameState?
+-- or is this saved ever?
+-- var #6 is # dragons left ... thats saved? i think?
+eventVars = range(0,7):mapi(|i| (0, i)):setmetatable(nil)
+eventVarCmp = |value, cmp|do
+	-- wait is it returned to the var, or stored somewhere else?
+	if value < cmp then return 1 end
+	if value > cmp then return 2 end
+	return 0
+end
+
+
 endScript=||do end
 
 scriptStopUserControl = ||do
@@ -1032,8 +1044,11 @@ refreshMapLayerChanges = ||do end
 changeLayerPriority = |layerIndex|do end
 scrollBackgroundLayer = |args|do end
 
+showLamp = |arg|do end
+
 playSong = |songIndex| do end
 playSound = |sfxIndex| do end
+waitForSound = ||do end
 spcInterrupt = ||do end
 fadeInSong = |args|do end	-- TODO
 fadeOutSong = |args|do end
@@ -1632,7 +1647,7 @@ runEvent = |func| do
 		-- but I don't want the mapFlagSet debug spam so I'll keep it disabled.
 		--mapFlagSet(mapFlagIndex.mapEventRunning, true)
 		scriptStopUserControl()	-- disables client, disables further touches ...
-		func()
+		xpcall(func, |err| print(err..'\n'..traceback()))
 		scriptStartUserControl()
 		--mapFlagSet(mapFlagIndex.mapEventRunning, false)
 	end)

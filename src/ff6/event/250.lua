@@ -316,7 +316,7 @@ map250_touch0=||do
 	mapFlagSet(1588, true)
 	PartySetSolid()
 	mapFlagSet(124, true)
-	vars[0] = 0
+	eventVars[0] = 0
 	startTimer{duration=14400, flags=7, cb=||do
 		stopTimer(0)
 		mapFlagSet(316, true)
@@ -455,19 +455,19 @@ map250_touch0=||do
 		callForDialogResult(
 			||do
 				dialog"GESTAHL: Well then…\nTo the Empire!"
-				vars[0] += 2
+				eventVars[0] += 2
 				_0c8bb7()
 				if not mapFlagGet(559) then _0c8be3() end
 			end,
 			||do
 				dialog"GESTAHL: Well then…\nTo the Returners!"
-				vars[0] += 1
+				eventVars[0] += 1
 				_0c8bb7()
 				if not mapFlagGet(559) then _0c8be3() end
 			end,
 			||do
 				dialog"GESTAHL: Well then…\nTo our hometowns!"
-				vars[0] += 5
+				eventVars[0] += 5
 				_0c8bb7()
 				if not mapFlagGet(559) then _0c8be3() end
 			end
@@ -561,15 +561,15 @@ _0c8be3=||do
 	dialog"[PROMPT] Leave him in jail…\n[PROMPT] Pardon him…\n[PROMPT] Execute him…"
 	callForDialogResult(
 		||do
-			vars[0] += 5
+			eventVars[0] += 5
 			if not mapFlagGet(559) then _0c8c16() end
 		end,
 		||do
-			vars[0] += 1
+			eventVars[0] += 1
 			if not mapFlagGet(559) then _0c8c16() end
 		end,
 		||do
-			vars[0] += 3
+			eventVars[0] += 3
 			if not mapFlagGet(559) then _0c8c16() end
 		end
 	)
@@ -590,15 +590,15 @@ _0c8c16=||do
 	dialog"[PROMPT] What's done is done…\n[PROMPT] That was inexcusable.\n[PROMPT] Apologize again!!"
 	callForDialogResult(
 		||do
-			vars[0] += 1
+			eventVars[0] += 1
 			if not mapFlagGet(559) then _0c8c58() end
 		end,
 		||do
-			vars[0] += 5
+			eventVars[0] += 5
 			if not mapFlagGet(559) then _0c8c58() end
 		end,
 		||do
-			vars[0] += 3
+			eventVars[0] += 3
 			if not mapFlagGet(559) then _0c8c58() end
 		end
 	)
@@ -619,15 +619,15 @@ _0c8c58=||do
 	dialog"[PROMPT] Was she an Imperial spy?\n[PROMPT] [CELES] is one of us!\n[PROMPT] We trust [CELES]!"
 	callForDialogResult(
 		||do
-			vars[0] += 1
+			eventVars[0] += 1
 			if not mapFlagGet(559) then _0c8c99() end
 		end,
 		||do
-			vars[0] += 5
+			eventVars[0] += 5
 			if not mapFlagGet(559) then _0c8c99() end
 		end,
 		||do
-			vars[0] += 3
+			eventVars[0] += 3
 			if not mapFlagGet(559) then _0c8c99() end
 		end
 	)
@@ -640,7 +640,7 @@ _0c8c99=||do
 		||do
 			dialog"GESTAHL: My desire for power got the best of me.\nNow I've come to my senses."
 			mapFlagSet(564, true)
-			vars[0] += 2
+			eventVars[0] += 2
 			if not mapFlagGet(560) then
 				mapFlagSet(560, true)
 				mapFlagSet(561, true)
@@ -650,7 +650,7 @@ _0c8c99=||do
 		||do
 			dialog"GESTAHL: I feel we need each other's help at this time…"
 			mapFlagSet(565, true)
-			vars[0] += 2
+			eventVars[0] += 2
 			if not mapFlagGet(560) then
 				mapFlagSet(560, true)
 				mapFlagSet(562, true)
@@ -660,7 +660,7 @@ _0c8c99=||do
 		||do
 			dialog"GESTAHL: Some of my men refuse to embrace peace. I felt they'd understand if they actually met you face to face."
 			mapFlagSet(566, true)
-			vars[0] += 2
+			eventVars[0] += 2
 			if not mapFlagGet(560) then
 				mapFlagSet(560, true)
 				mapFlagSet(563, true)
@@ -688,21 +688,21 @@ _0c8d09=||do
 		||do
 			if mapFlagGet(564) then return _0c8d61() end
 			dialog"GESTAHL: My desire for power got the best of me.\nNow I've come to my senses."
-			vars[0] += 2
+			eventVars[0] += 2
 			mapFlagSet(564, true)
 			if not mapFlagGet(559) then _0c8d71() end
 		end,
 		||do
 			if mapFlagGet(565) then return _0c8d61() end
 			dialog"GESTAHL: I feel we need each other's help at this time…"
-			vars[0] += 2
+			eventVars[0] += 2
 			mapFlagSet(565, true)
 			if not mapFlagGet(559) then _0c8d71() end
 		end,
 		||do
 			if mapFlagGet(566) then return _0c8d61() end
 			dialog"GESTAHL: Some of my men refuse to embrace peace. I felt they'd understand if they actually met you face to face."
-			vars[0] += 2
+			eventVars[0] += 2
 			mapFlagSet(566, true)
 			if not mapFlagGet(559) then _0c8d71() end
 		end
@@ -712,7 +712,7 @@ _0c8d61=||do
 	sleep(1/2)
 	dialog"GESTAHL: I assure you, I have answered your questions truthfully."
 	sleep(1/2)
-	vars[0] -= 10
+	eventVars[0] -= 10
 	if not mapFlagGet(559) then _0c8d71() end
 end -- return
 _0c8d71=||do
@@ -727,11 +727,11 @@ _0c8d7d=||do
 	dialog"[PROMPT] Yes, the Espers have gone\n[TAB 5]too far.\n[PROMPT] But you unleashed their\n[TAB 5]power!![END]G"
 	callForDialogResult(
 		||do
-			vars[0] += 5
+			eventVars[0] += 5
 			if not mapFlagGet(559) then _0c8da3() end
 		end,
 		||do
-			vars[0] += 2
+			eventVars[0] += 2
 			if not mapFlagGet(559) then _0c8da3() end
 		end
 	)
@@ -748,17 +748,17 @@ _0c8da3=||do
 	callForDialogResult(
 		||do
 			if not mapFlagGet(561) then return _0c8def() end
-			vars[0] = vars[0] + 5
+			eventVars[0] += 5
 			if not mapFlagGet(559) then return _0c8def() end
 		end,
 		||do
 			if not mapFlagGet(562) then return _0c8def() end
-			vars[0] = vars[0] + 5
+			eventVars[0] += 5
 			if not mapFlagGet(559) then return _0c8def() end
 		end,
 		||do
 			if not mapFlagGet(563) then return _0c8def() end
-			vars[0] = vars[0] + 5
+			eventVars[0] += 5
 			if not mapFlagGet(559) then return _0c8def() end
 		end
 	)
@@ -877,17 +877,17 @@ _0c8ece=||do
 	callForDialogResult(
 		||do
 			dialog"GESTAHL: I understand.\nMy only dream in life is…peace! Now I must ask for a favor…"
-			vars[0] += 3
+			eventVars[0] += 3
 			if not mapFlagGet(559) then _0c8f0b() end
 		end,
 		||do
 			dialog"GESTAHL: I understand.\nI've ordered this war to be over! Now I must ask for a favor…"
-			vars[0] += 5
+			eventVars[0] += 5
 			if not mapFlagGet(559) then _0c8f0b() end
 		end,
 		||do
 			dialog"GESTAHL: I understand.\nI'm truly sorry for what I've done! Now I must ask for a favor…"
-			vars[0] += 1
+			eventVars[0] += 1
 			if not mapFlagGet(559) then _0c8f0b() end
 		end
 	)
@@ -941,7 +941,7 @@ _0c8f0b=||do
 	dialog"GESTAHL: We must make for Crescent Island aboard the freighter from Albrook.[CLEAR]Will you accompany me?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(
 		||do
-			vars[0] += 3
+			eventVars[0] += 3
 			_0c8f62()
 		end,
 		_0c8f53
@@ -1425,7 +1425,7 @@ map250_npc14=||do
 		if not mapFlagGet(559) then goto _0c87ed end
 	end
 --_0c87e9:
-	vars[0] += 5
+	eventVars[0] += 5
 ::_0c87ed::
 	fadeIn()
 	waitForFade()
@@ -1459,7 +1459,7 @@ map250_npc16=||do
 		if not mapFlagGet(559) then goto _0c8840 end
 	end
 --_0c883c:
-	vars[0] += 5
+	eventVars[0] += 5
 ::_0c8840::
 	fadeIn()
 	waitForFade()
@@ -1527,7 +1527,7 @@ map250_touch8=||do
 	dialog"Imperial troops have withdrawn from South Figaro."
 	_0ac7f1()
 	mapFlagSet(630, true)
-	vars[0] = vars[0] < 50 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 50)
 	charSwitch{
 		{2, _0c926e},
 		{0, _0c9223},
@@ -1538,7 +1538,7 @@ _0c9223=||do
 	dialog"In addition, our troops have also pulled out of Doma."
 	mapFlagSet(1298, false)
 	mapFlagSet(631, true)
-	vars[0] = vars[0] < 67 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 67)
 	charSwitch{
 		{2, _0c926e},
 		{0, _0c923b},
@@ -1549,7 +1549,7 @@ _0c923b=||do
 	dialog"We hereby give you the right to take any weapons you desire from the Imperial base to the east, near the sealed gate."
 	_0b2566()
 	mapFlagSet(632, true)
-	vars[0] = vars[0] < 77 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 77)
 	charSwitch{
 		{2, _0c926e},
 		{0, _0c9254},
@@ -1559,7 +1559,7 @@ end
 _0c9254=||do
 	dialog"And this is from the Emperor himself…[CLEAR]\n[TAB 5]Received “Tintinabar.”[END]"
 	giveItem(229)
-	vars[0] = vars[0] < 90 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 90)
 	charSwitch{
 		{2, _0c926e},
 		{0, _0c9269},
@@ -1581,7 +1581,7 @@ _0c926e=||do
 	objSetVisible(20, false)
 	sortObjects()
 	objSetSolid(20, true)
-	vars[0] = 0
+	eventVars[0] = 0
 	mapFlagSet(568, true)
 	setUserControl(true)
 end

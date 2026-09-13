@@ -8,7 +8,7 @@ map70_touch1=||do
 	spcInterrupt(0xc00082)
 	playSound(6)
 	dialog"[LOCKE]: What IS that noise?"
-	waitforSound()
+	waitForSound()
 	spcInterrupt(0xff0082)
 end
 

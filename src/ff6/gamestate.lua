@@ -400,6 +400,9 @@ print('new script battle -- pushing '..#pushThreads..' threads, leaving '..#thre
 	local join = require 'util'.join
 	join(battle.updateThread)
 
+	-- TODO this glitches if you start a battle on a touch tile ...
+	-- ... so ... just don't do that ...
+
 	-- for this 'join' to finish, the current-running thread will need to be resume'd on repeat while it checks for the battle.updateThread's status.
 	-- that means if we push/pop all threads then we still need to leave the runnnig thread in the thread pool
 	-- but what if it doesn't join?  then it'll finish ... then fine?

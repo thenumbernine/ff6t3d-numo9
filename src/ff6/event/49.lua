@@ -57,8 +57,8 @@ map49_touch18=||do
 	end}
 	setScreenLocked(false)
 	mapFlagSet(496, true)
-	vars[0] = 0
-	vars[1] = 0
+	eventVars[0] = 0
+	eventVars[1] = 0
 	if mapFlagGet(728) then return end
 	SetPartyForCharFlag()
 	PartySetNotSolid()
@@ -97,7 +97,7 @@ map49_touch18=||do
 	mapFlagSet(728, true)
 end
 map49_touch0=||do
-	vars[0] = vars[0] < 0 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 0)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -189,11 +189,11 @@ map49_touch0=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 1
+	eventVars[0] = 1
 	setUserControl(true)
 end
 map49_touch1=||do
-	vars[0] = vars[0] < 7 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 7)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -285,11 +285,11 @@ map49_touch1=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 2
+	eventVars[0] = 2
 	setUserControl(true)
 end
 map49_touch2=||do
-	vars[0] = vars[0] < 1 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 1)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -381,11 +381,11 @@ map49_touch2=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 3
+	eventVars[0] = 3
 	setUserControl(true)
 end
 map49_touch3=||do
-	vars[0] = vars[0] < 3 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 3)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -477,7 +477,7 @@ map49_touch3=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 4
+	eventVars[0] = 4
 	setUserControl(true)
 end
 map49_touch4=||do
@@ -570,11 +570,11 @@ map49_touch4=||do
 	end}
 	sleep(1/2)
 	mapFlagSet(437, true)
-	vars[0] = 5
+	eventVars[0] = 5
 	setUserControl(true)
 end
 map49_touch5=||do
-	vars[0] = vars[0] < 16 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 16)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -666,11 +666,11 @@ map49_touch5=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 6
+	eventVars[0] = 6
 	setUserControl(true)
 end
 map49_touch6=||do
-	vars[0] = vars[0] < 6 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 6)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -762,20 +762,20 @@ map49_touch6=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 7
-	vars[1] = 7
+	eventVars[0] = 7
+	eventVars[1] = 7
 	setUserControl(true)
 end
 
 local _0cde9e=||do
 	mapFlagSet(437, true)
-	vars[0] = 8
+	eventVars[0] = 8
 	setUserControl(true)
 end
 map49_touch7=||do
-	vars[1] = vars[1] < 7 and 1 or 0
+	eventVars[1] = eventVarCmp(eventVars[1], 7)
 	if mapFlagGet(416) then
-		vars[0] = vars[0] < 21 and 1 or 0
+		eventVars[0] = eventVarCmp(eventVars[0], 21)
 		if mapFlagGet(416) then
 			return _0cde9e()
 		-- else run through _0cde25 and then call _0cde9e
@@ -874,7 +874,7 @@ map49_touch7=||do
 end
 
 map49_touch8=||do
-	vars[0] = vars[0] < 4 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 4)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -966,11 +966,11 @@ map49_touch8=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 9
+	eventVars[0] = 9
 	setUserControl(true)
 end
 map49_touch9=||do
-	vars[0] = vars[0] < 9 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 9)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -1062,11 +1062,11 @@ map49_touch9=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 16
+	eventVars[0] = 16
 	setUserControl(true)
 end
 map49_touch10=||do
-	vars[0] = vars[0] < 18 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 18)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -1158,13 +1158,13 @@ map49_touch10=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 17
+	eventVars[0] = 17
 	setUserControl(true)
 end
 map49_touch11=||do
-	vars[1] = vars[1] < 7 and 1 or 0
+	eventVars[1] = eventVarCmp(eventVars[1], 7)
 	if mapFlagGet(416) then
-		vars[0] = vars[0] < 8 and 1 or 0
+		eventVars[0] = eventVarCmp(eventVars[0], 8)
 		if mapFlagGet(416) then goto _0ce0d4 end
 	end
 	--_0ce05b
@@ -1258,7 +1258,7 @@ map49_touch11=||do
 	sleep(1/2)
 ::_0ce0d4::
 	mapFlagSet(437, true)
-	vars[0] = 18
+	eventVars[0] = 18
 	setUserControl(true)
 end
 map49_touch12=||do
@@ -1351,11 +1351,11 @@ map49_touch12=||do
 	end}
 	sleep(1/2)
 	mapFlagSet(437, true)
-	vars[0] = 19
+	eventVars[0] = 19
 	setUserControl(true)
 end
 map49_touch13=||do
-	vars[0] = vars[0] < 17 and 1 or 0
+	eventVars[0] = eventVarCmp(eventVars[0], 17)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -1447,7 +1447,7 @@ map49_touch13=||do
 		sleep(1/2)
 	end
 	mapFlagSet(437, true)
-	vars[0] = 20
+	eventVars[0] = 20
 	setUserControl(true)
 end
 map49_touch14=||do
@@ -1727,9 +1727,9 @@ map49_touch16=||do
 	setUserControl(true)
 end
 map49_touch17=||do
-	vars[1] = vars[1] < 7 and 1 or 0
+	eventVars[1] = eventVarCmp(eventVars[1], 7)
 	if mapFlagGet(416) then
-		vars[0] = vars[0] < 2 and 1 or 0
+		eventVars[0] = eventVarCmp(eventVars[0], 2)
 		if mapFlagGet(416) then goto _0ce3ec end
 	end
 	--_0ce373
@@ -1823,13 +1823,13 @@ map49_touch17=||do
 	sleep(1/2)
 ::_0ce3ec::
 	mapFlagSet(437, true)
-	vars[0] = 21
+	eventVars[0] = 21
 	setUserControl(true)
 end
 map49_touch19=||do
 	if mapFlagGet(437) then return end
-	vars[0] = 0
-	vars[1] = 0
+	eventVars[0] = 0
+	eventVars[1] = 0
 	mapFlagSet(437, true)
 end
 map49_npc6=||do
