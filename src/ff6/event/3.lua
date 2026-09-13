@@ -58,7 +58,7 @@ TentAnimationWorld=map3_touch0:=||do
 	endScript()
 end
 
-FloatingIslandCinematic=map3_touch1:=||do
+map3_touch1=||do
 	setMap{mapIndex=10, zUpper=true, dir=3, pos={0x10, 0x06}, noFadeIn=true}
 	playSong(6)
 	mapFlagSet(460, true)
@@ -446,7 +446,20 @@ FloatingIslandCinematic=map3_touch1:=||do
 	mapFlagSet(158, true)
 	mapFlagSet(460, false)
 	mapFlagSet(442, false)
-	_0ce4c2()
+
+	--_0ce4c2
+	mapFlagSet(1590, false)
+	mapFlagSet(1579, false)
+	mapFlagSet(1583, false)
+	mapFlagSet(1584, false)
+	mapFlagSet(1588, false)
+	mapFlagSet(1618, false)
+	mapFlagSet(1631, false)
+	mapFlagSet(1633, false)
+	mapFlagSet(1596, false)
+	mapFlagSet(1591, false)
+	mapFlagSet(1592, false)
+
 	_0af579()
 end
 
@@ -455,5 +468,8 @@ map3_start=||do
 	objSetVisible(49, false)
 	mapFlagSet(701, false)
 end
+
+-- does anything outside the event-script call this?
+--FloatingIslandCinematic = assert(map3_touch1)
 
 end	-- setfenv

@@ -213,7 +213,9 @@ require 'ff6.event.194'(env)	-- Kohlingen: General Store
 require 'ff6.event.195'(env)	-- Kohlingen: Crazy Man's House
 require 'ff6.event.197'(env)	-- Kohlingen: Rachel's House
 
--- ???
+-- maybe this goes further down ...
+require 'ff6.event.floating-continent'(env)
+require 'ff6.event.blackjack-falcon'(env)
 require 'ff6.event.3'(env)	-- Empty
 
 --[[ TODO everything beneath this line...
@@ -398,9 +400,9 @@ require 'ff6.event.299'(env)	-- Darill's Tomb: Upstairs
 require 'ff6.event.300'(env)	-- Darill's Tomb: Downstairs
 require 'ff6.event.301'(env)	-- Darill's Tomb: Stairway
 require 'ff6.event.214'(env)	-- Mt. Zozo: Bridge (Setzer/Darill Flashback)
-require 'ff6.event.11'(env)	-- Falcon: Exterior
-require 'ff6.event.12'(env)	-- Falcon: Interior
-require 'ff6.event.17'(env)	-- Falcon: Exterior (Cutscenes)
+require 'ff6.event.11'(env)		-- Falcon: Exterior
+require 'ff6.event.12'(env)		-- Falcon: Interior
+require 'ff6.event.17'(env)		-- Falcon: Exterior (Cutscenes)
 require 'ff6.event.215'(env)	-- Blank (Falcon Flying Off)
 
 require 'ff6.event.413'(env)	-- Colosseum
