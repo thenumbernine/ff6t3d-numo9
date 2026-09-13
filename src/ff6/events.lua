@@ -213,286 +213,359 @@ require 'ff6.event.194'(env)	-- Kohlingen: General Store
 require 'ff6.event.195'(env)	-- Kohlingen: Crazy Man's House
 require 'ff6.event.197'(env)	-- Kohlingen: Rachel's House
 
--- TODO everything beneath this line...
+-- ???
+require 'ff6.event.3'(env)	-- Empty
 
---[[ from everything8215's ff6tools:
-(what's left)
-1	World of Ruin
-3	Empty
-4	Empty (Shadow's Dream)
-6	Blackjack: Exterior
-7	Blackjack: Interior
-8	Blackjack: Parlor
-10	Blackjack: Exterior (Cutscenes)
-11	Falcon: Exterior
-12	Falcon: Interior
-13	Blackjack: Exterior (Breaking Apart)
-16	Chocobo Stable: Exterior (WoR)
-17	Falcon: Exterior (Cutscenes)
-32	Narshe: South Exterior (WoR)
-33	Narshe: North Exterior (WoR)
-34	Narshe: Hills Maze (WoR)
-35	Narshe: Cliffs (WoR)
-36	Narshe: North Caves (WoR)
-37	Narshe: 3-Party Cave (WoR)
-38	Narshe: South Caves (WoR)
-44	Narshe: Moogle Cave (WoR)
-45 	missing
-46 	missing
-118	missing
-122	missing
-53	Cave to South Figaro: Siegfried's Tunnel
-62	Figaro Castle: Upper Basement
-63	Figaro Castle: Lower Basement
-64	Figaro Castle: Engine Room
-65	Figaro Castle: Treasury
-66	Figaro Castle: Basement Treasure Room
-68	Cave to South Figaro (WoR)
-74	South Figaro: Exterior (WoR)
-90	Cave to South Figaro: Turtle Room (WoR)
-92	South Figaro: Cave Behind Turtle
-143	Phantom Train: Exterior (Cyan's Dream)
-144	Phantom Train: 2nd Train Car (Cyan's Dream)
-125	Doma Castle: Exterior (Cyan's Dream)
-126	Doma Castle: Interior (Cyan's Dream)
-127	Duncan's House: Exterior
-128	Duncan's House: Interior
-129	Mountaintop (Ending)
-131	Crazy Old Man's House: Exterior (WoR)
-136	Mountain Waterfall (Ending)
-148	Mobliz: Exterior (Light of Judgement)
-150	Mobliz: Cave 2
-154	Mobliz: Cave 1
-158	Mobliz: Exterior (WoR)
-170	Baren Falls: Riverbank (Shadow's Dream)
-174	Phantom Forest (Shadow's Dream)
-176	Mt. Zozo: Bridge
-177	Mt. Zozo: Treasure Cliff
-178	Mt. Zozo: Cliff to Cyan's Cave
-179	Mt. Zozo: Interior
-180	Mt. Zozo: Cyan's Cave
-181	Mt. Zozo: Cyan's Cliff
-182	Thamasa: Exterior (Shadow's Dream)
-183	Mobliz: Cave 1 (Ending)
-184	Mobliz: Exterior (Ending)
-185	Colosseum Guy's House: Exterior
-186	Colosseum Guy's House: Interior
-189	Kohlingen: Exterior (WoR)
-190	Lete River: Exterior (Ending)
-196	Maranda: Lola's House
-198	Jidoor: Exterior
-199	missing
-200	Jidoor: Auction House
-201	Jidoor: Item Shop
-202	Jidoor: Relic Shop
-203	Jidoor: Armor Shop
-204	Jidoor: Weapon Shop
-205	Jidoor: Chocobo Stable
-206	Jidoor: Inn
-207	Jidoor: Owzer's Basement
-208	Jidoor: Chadarnook's Room
-209	Jidoor: Owzer's House
-210	Doma Castle: Exterior (Ending)
-211	Narshe: Cliffs (Ending)
-212	Gogo's Cave: Bridges (Ending)
-213	Crescent Mountain: Interior (Ending)
-214	Mt. Zozo: Bridge (Setzer/Darill Flashback)
-215	Blank (Falcon Flying Off)
-216	Esper World: Doors Closing
-217	Esper World: Exterior
-218	Esper World: Cave to Exit
-219	Esper World: Interior
-221	Zozo: Exterior
-222	missing
-223	missing
-224	missing
-225	Zozo: Interior
-226	Zozo: Ramuh's Room
-227	missing
-228	missing
-229	missing
-230	missing
-231	Opera House: Theater (WoR)
-232	Opera House: Backstage (Before Opera)
-233	Opera House: Stage (Fight Scene)
-234	Opera House: Stage (Intro)
-235	Opera House: Stage (Catwalk)
-236	Opera House: Castle
-237	Opera House: Lobby
-238	Opera House: Backstage (During Opera)
-239	Opera House: Stage (Lights Out)
-240	Vector: Town Exterior (After Train Ride)
-241	Vector: Upper Castle Exterior (Cranes)
-242	Vector: Town Exterior
-243	Vector: Lower Castle Exterior
-245	Vector: Inn
-246	Vector: Weapon Shop
-247	Vector: Cafe
-248	Vector: Armor Shop
-249	Vector: Tiny House
-251	Vector: Castle Dining Room
-252	Vector: Castle Barracks
-253	Vector: Town Exterior (On Fire)
-254	missing
-255	missing
-256	missing
-257	missing
-258	missing
-259	missing
-260	missing
-261	missing
-262	Magitek Factory: Upper Room
-263	Magitek Factory: Lower Room
-264	Magitek Factory: Garbage Room
-265	Magitek Factory (Unused)
-266	Magitek Research Facility: Elevator
-267	Kefka's Tower: Stairway (Unused)
-268	Magitek Research Facility: Tube Room (Ending)
-269	Magitek Research Facility: Stairway
-270	Magitek Factory: Save Point
-271	Magitek Research Facility: Tube Room
-272	Magitek Research Facility: Train Room
-273	Magitek Research Facility: Number 024's Room
-274	Magitek Research Facility: Esper Room
-275	Unused
-276	Gogo's Cave: First 3 Rooms
-277	Gogo's Cave: Short Tunnel
-278	Gogo's Cave: Gogo's Room
-279	Gogo's Cave: Save Point
-280	Gogo's Cave: Last 2 Rooms
-281	Umaro's Cave: Other Caves
-282	Umaro's Cave: Second Cave
-283	Umaro's Cave: Umaro's Room
-284	Maranda: Exterior
-286	missing
-287	Kefka's Tower: After Guardian
-288	Maranda: Inn
-289	Maranda: Weapon Shop
-290	Maranda: Armor Shop
-291	Kefka's Tower: Guardian's Room
-292	Kefka's Tower: Small Switch Room
-293	Kefka's Tower
-294	Kefka's Tower: Before Gold Dragon
-295	Kefka's Tower: Before Tube Room
-296	Kefka's Tower: Inferno's Room (Upstairs)
-297	Darill's Tomb: Entrance
-298	Darill's Tomb: First Room
-299	Darill's Tomb: Upstairs
-300	Darill's Tomb: Downstairs
-301	Darill's Tomb: Stairway
-302	Thamasa: Exterior (Ending)
-303	Kefka's Tower
-304	Kefka's Tower: Fixed Dice Room
-305	Tzen: Exterior (WoR)
-306	Tzen: Exterior (WoB)
-307	Tzen: Item Shop
-308	Tzen: Inn
-309	Tzen: Weapon Shop
-310	Tzen: Armor Shop
-311	Tzen: Collapsing House
-312	Tzen: Relic Shop
-313	Phoenix Cave: Downstairs
-314	Phoenix Cave: Downstairs (?)
-315	Phoenix Cave: Upstairs
-316	Phoenix Cave: Upstairs (?)
-317	Cyan's Dream: 3 Stooges
-318	Phoenix Cave: Entrance
-319	Cyan's Dream: Cliffs
-320	Cyan's Dream: Caves
-321	Phantom Train: Third Train Car (Cyan's Dream)
-322	Phantom Train: First Train Car (Cyan's Dream)
-323	Albrook: Exterior (WoB)
-324	Albrook: Exterior (WoR)
-325	Albrook: Inn
-326	Albrook: Weapon Shop
-327	Albrook: Armor Shop
-328	Albrook: Item Shop
-329	Kefka's Tower
-330	Albrook: Cafe/Relic Shop
-331	Kefka's Tower: Atma's Room
-332	Albrook: Docks
-333	missing
-334	Kefka's Tower: Exterior
-335	Kefka's Tower: Gold Dragon's Room
-336	Kefka's Tower
-337	Kefka's Tower: Lower Switch Room
-338	Kefka's Tower: Minerva Room and Tack Star Room
-339	Kefka's Tower
-340	Thamasa: Exterior (WoB)
-341	Thamasa: Exterior (Kefka Attack)
-342	Thamasa: Exterior (Baram & Clyde)
-343	Thamasa: Exterior (WoB, First Time)
-344	Thamasa: Exterior (WoR)
-345	Thamasa: Armory
-346	Thamasa: Inn
-347	Thamasa: Item Shop
-348	Thamasa: Elder's House
-349	Thamasa: Strago & Relm's House
-350	Thamasa: Relic Shop
-351	Thamasa: Burning Building
-352	Kefka's Tower: Tube Room
-353	Cave in the Veldt
-354	Kefka's Tower: Goddess/Skull Dragon Rooms
-355	Kefka's Tower: Doom/Upper Switch Rooms
-356	Kefka's Tower: Top
-357	Kefka's Tower: Top
-358	Floating Island: Save Point
-359	Fanatics' Tower: 2nd Level
-360	Fanatics' Tower: 3rd Level
-361	Fanatics' Tower: 4th Level
-362	Fanatics' Tower: Bottom
-363	Fanatics' Tower: 1st Level
-364	Fanatics' Tower: Top
-365	Fanatics' Tower: 1st Treasure Room
-366	Fanatics' Tower: Top Treasure Room
-367	Fanatics' Tower: 2nd Treasure Room
-368	Fanatics' Tower: 3rd Treasure Room
-369	Fanatics' Tower: 4th Treasure Room
-370	Fanatics' Tower: Secret Treasure Room
-371	Esper Mountain: Statue Cave
-372	Esper Mountain: Exterior A
-373	Esper Mountain: Exterior B
-374	Esper Mountain: Exterior C
-375	Esper Mountain: Caves
-376	Floating Island: Exterior (Start of Collapse)
-377	Imperial Base: Exterior
-378	Imperial Base: Interior
-379	Imperial Base (Unused)
-380	Floating Island: Parallax Only
-381	missing
-382	Cave to the Sealed Gate: 1st Cave
-383	Cave to the Sealed Gate: 2nd Cave
-384	Cave to the Sealed Gate: Other Caves
-385	Cave to the Sealed Gate: Lava Puzzle
-386	Cave to the Sealed Gate: Save Point
-387	Cave to the Sealed Gate (Unused)
-388	Cave to the Sealed Gate (Unused)
-389	missing
-390	missing
-391	Cave to the Sealed Gate: Gate
-392	Jidoor: Exterior (Floating Island Shadow)
-393	Floating Island: Exterior (Collapsing)
-394	Floating Island: Exterior
-395	missing
-396	Solitary Island: House Exterior
-397	Solitary Island: House Interior
-398	Solitary Island: Beach (Fish)
-399	Solitary Island: Cliff
-400	Solitary Island: Beach (Raft)
-401	Ancient Castle: Cave
-402	Ancient Castle: Save Point Cave
-403	Solitary Island: Beach
-404	Ebot's Rock: Teleport Caves
-405	Ebot's Rock: Other Caves
-406	Ancient Castle: Interior
-407	Ancient Castle: Exterior
-408	Ancient Castle: Library/Basement
-409	Kefka's Tower: Tube Room
-410	Kefka's Tower: Inferno's Room
-411	Kefka's Tower: Final Switch Room
-412	Kefka's Tower: Behind Poltergeist
-413	Colosseum
-414	missing
+--[[ TODO everything beneath this line...
+
+-- dragon's neck
+require 'ff6.event.185'(env)	-- Colosseum Guy's House: Exterior
+require 'ff6.event.186'(env)	-- Colosseum Guy's House: Interior
+
+-- jidoor
+require 'ff6.event.198'(env)	-- Jidoor: Exterior
+require 'ff6.event.200'(env)	-- Jidoor: Auction House
+require 'ff6.event.201'(env)	-- Jidoor: Item Shop
+require 'ff6.event.202'(env)	-- Jidoor: Relic Shop
+require 'ff6.event.203'(env)	-- Jidoor: Armor Shop
+require 'ff6.event.204'(env)	-- Jidoor: Weapon Shop
+require 'ff6.event.205'(env)	-- Jidoor: Chocobo Stable
+require 'ff6.event.206'(env)	-- Jidoor: Inn
+require 'ff6.event.209'(env)	-- Jidoor: Owzer's House
+
+-- zozo
+require 'ff6.event.221'(env)	-- Zozo: Exterior
+require 'ff6.event.225'(env)	-- Zozo: Interior
+require 'ff6.event.226'(env)	-- Zozo: Ramuh's Room
+
+-- esper world
+require 'ff6.event.216'(env)	-- Esper World: Doors Closing
+require 'ff6.event.217'(env)	-- Esper World: Exterior
+require 'ff6.event.218'(env)	-- Esper World: Cave to Exit
+require 'ff6.event.219'(env)	-- Esper World: Interior
+
+-- opera house
+require 'ff6.event.231'(env)	-- Opera House: Theater (WoR)
+require 'ff6.event.232'(env)	-- Opera House: Backstage (Before Opera)
+require 'ff6.event.233'(env)	-- Opera House: Stage (Fight Scene)
+require 'ff6.event.234'(env)	-- Opera House: Stage (Intro)
+require 'ff6.event.235'(env)	-- Opera House: Stage (Catwalk)
+require 'ff6.event.236'(env)	-- Opera House: Castle
+require 'ff6.event.237'(env)	-- Opera House: Lobby
+require 'ff6.event.238'(env)	-- Opera House: Backstage (During Opera)
+require 'ff6.event.239'(env)	-- Opera House: Stage (Lights Out)
+
+-- blackjack
+require 'ff6.event.6'(env)	-- Blackjack: Exterior
+require 'ff6.event.7'(env)	-- Blackjack: Interior
+require 'ff6.event.8'(env)	-- Blackjack: Parlor
+require 'ff6.event.10'(env)	-- Blackjack: Exterior (Cutscenes)
+require 'ff6.event.13'(env)	-- Blackjack: Exterior (Breaking Apart)
+
+-- vector
+require 'ff6.event.240'(env)	-- Vector: Town Exterior (After Train Ride)
+require 'ff6.event.241'(env)	-- Vector: Upper Castle Exterior (Cranes)
+require 'ff6.event.242'(env)	-- Vector: Town Exterior
+require 'ff6.event.243'(env)	-- Vector: Lower Castle Exterior
+require 'ff6.event.245'(env)	-- Vector: Inn
+require 'ff6.event.246'(env)	-- Vector: Weapon Shop
+require 'ff6.event.247'(env)	-- Vector: Cafe
+require 'ff6.event.248'(env)	-- Vector: Armor Shop
+require 'ff6.event.249'(env)	-- Vector: Tiny House
+require 'ff6.event.253'(env)	-- Vector: Town Exterior (On Fire)
+require 'ff6.event.251'(env)	-- Vector: Castle Dining Room
+require 'ff6.event.252'(env)	-- Vector: Castle Barracks
+
+-- imperial base
+require 'ff6.event.377'(env)	-- Imperial Base: Exterior
+require 'ff6.event.378'(env)	-- Imperial Base: Interior
+require 'ff6.event.379'(env)	-- Imperial Base (Unused)
+
+-- albrook
+require 'ff6.event.323'(env)	-- Albrook: Exterior (WoB)
+require 'ff6.event.325'(env)	-- Albrook: Inn
+require 'ff6.event.326'(env)	-- Albrook: Weapon Shop
+require 'ff6.event.327'(env)	-- Albrook: Armor Shop
+require 'ff6.event.328'(env)	-- Albrook: Item Shop
+require 'ff6.event.330'(env)	-- Albrook: Cafe/Relic Shop
+require 'ff6.event.332'(env)	-- Albrook: Docks
+
+-- maranda
+require 'ff6.event.196'(env)	-- Maranda: Lola's House
+require 'ff6.event.284'(env)	-- Maranda: Exterior
+require 'ff6.event.288'(env)	-- Maranda: Inn
+require 'ff6.event.289'(env)	-- Maranda: Weapon Shop
+require 'ff6.event.290'(env)	-- Maranda: Armor Shop
+
+-- tzen
+require 'ff6.event.306'(env)	-- Tzen: Exterior (WoB)
+require 'ff6.event.307'(env)	-- Tzen: Item Shop
+require 'ff6.event.308'(env)	-- Tzen: Inn
+require 'ff6.event.309'(env)	-- Tzen: Weapon Shop
+require 'ff6.event.310'(env)	-- Tzen: Armor Shop
+require 'ff6.event.311'(env)	-- Tzen: Collapsing House
+require 'ff6.event.312'(env)	-- Tzen: Relic Shop
+
+-- magitek factory
+require 'ff6.event.262'(env)	-- Magitek Factory: Upper Room
+require 'ff6.event.263'(env)	-- Magitek Factory: Lower Room
+require 'ff6.event.264'(env)	-- Magitek Factory: Garbage Room
+require 'ff6.event.265'(env)	-- Magitek Factory (Unused)
+require 'ff6.event.266'(env)	-- Magitek Research Facility: Elevator
+require 'ff6.event.269'(env)	-- Magitek Research Facility: Stairway
+require 'ff6.event.270'(env)	-- Magitek Factory: Save Point
+require 'ff6.event.271'(env)	-- Magitek Research Facility: Tube Room
+require 'ff6.event.272'(env)	-- Magitek Research Facility: Train Room
+require 'ff6.event.273'(env)	-- Magitek Research Facility: Number 024's Room
+require 'ff6.event.274'(env)	-- Magitek Research Facility: Esper Room
+
+-- cave of the sealed gate
+require 'ff6.event.382'(env)	-- Cave to the Sealed Gate: 1st Cave
+require 'ff6.event.383'(env)	-- Cave to the Sealed Gate: 2nd Cave
+require 'ff6.event.384'(env)	-- Cave to the Sealed Gate: Other Caves
+require 'ff6.event.385'(env)	-- Cave to the Sealed Gate: Lava Puzzle
+require 'ff6.event.386'(env)	-- Cave to the Sealed Gate: Save Point
+require 'ff6.event.387'(env)	-- Cave to the Sealed Gate (Unused)
+require 'ff6.event.388'(env)	-- Cave to the Sealed Gate (Unused)
+require 'ff6.event.391'(env)	-- Cave to the Sealed Gate: Gate
+
+-- thamasa
+require 'ff6.event.343'(env)	-- Thamasa: Exterior (WoB, First Time)
+require 'ff6.event.340'(env)	-- Thamasa: Exterior (WoB)
+require 'ff6.event.345'(env)	-- Thamasa: Armory
+require 'ff6.event.346'(env)	-- Thamasa: Inn
+require 'ff6.event.347'(env)	-- Thamasa: Item Shop
+require 'ff6.event.348'(env)	-- Thamasa: Elder's House
+require 'ff6.event.349'(env)	-- Thamasa: Strago & Relm's House
+require 'ff6.event.350'(env)	-- Thamasa: Relic Shop
+require 'ff6.event.351'(env)	-- Thamasa: Burning Building
+require 'ff6.event.341'(env)	-- Thamasa: Exterior (Kefka Attack)
+
+-- esper mountain cave
+require 'ff6.event.371'(env)	-- Esper Mountain: Statue Cave
+require 'ff6.event.372'(env)	-- Esper Mountain: Exterior A
+require 'ff6.event.373'(env)	-- Esper Mountain: Exterior B
+require 'ff6.event.374'(env)	-- Esper Mountain: Exterior C
+require 'ff6.event.375'(env)	-- Esper Mountain: Caves
+
+-- floating island
+require 'ff6.event.376'(env)	-- Floating Island: Exterior (Start of Collapse)
+require 'ff6.event.148'(env)	-- Mobliz: Exterior (Light of Judgement)
+require 'ff6.event.392'(env)	-- Jidoor: Exterior (Floating Island Shadow)
+require 'ff6.event.393'(env)	-- Floating Island: Exterior (Collapsing)
+require 'ff6.event.358'(env)	-- Floating Island: Save Point
+require 'ff6.event.380'(env)	-- Floating Island: Parallax Only
+require 'ff6.event.394'(env)	-- Floating Island: Exterior
+
+-- celes on solitary island
+require 'ff6.event.396'(env)	-- Solitary Island: House Exterior
+require 'ff6.event.397'(env)	-- Solitary Island: House Interior
+require 'ff6.event.398'(env)	-- Solitary Island: Beach (Fish)
+require 'ff6.event.399'(env)	-- Solitary Island: Cliff
+require 'ff6.event.400'(env)	-- Solitary Island: Beach (Raft)
+require 'ff6.event.403'(env)	-- Solitary Island: Beach
+
+-- world of ruin
+require 'ff6.event.1'(env)	-- World of Ruin
+require 'ff6.event.16'(env)	-- Chocobo Stable: Exterior (WoR)
+require 'ff6.event.324'(env)	-- Albrook: Exterior (WoR)
+
+-- get sabin
+require 'ff6.event.305'(env)	-- Tzen: Exterior (WoR)
+
+-- get terra
+require 'ff6.event.158'(env)	-- Mobliz: Exterior (WoR)
+require 'ff6.event.150'(env)	-- Mobliz: Cave 2
+require 'ff6.event.154'(env)	-- Mobliz: Cave 1
+
+-- gerad
+require 'ff6.event.74'(env)	-- South Figaro: Exterior (WoR)
+require 'ff6.event.68'(env)	-- Cave to South Figaro (WoR)
+require 'ff6.event.90'(env)	-- Cave to South Figaro: Turtle Room (WoR)
+require 'ff6.event.92'(env)	-- South Figaro: Cave Behind Turtle
+require 'ff6.event.53'(env)	-- Cave to South Figaro: Siegfried's Tunnel
+require 'ff6.event.62'(env)	-- Figaro Castle: Upper Basement
+require 'ff6.event.63'(env)	-- Figaro Castle: Lower Basement
+require 'ff6.event.64'(env)	-- Figaro Castle: Engine Room
+require 'ff6.event.65'(env)	-- Figaro Castle: Treasury
+require 'ff6.event.66'(env)	-- Figaro Castle: Basement Treasure Room
+
+-- daryl
+require 'ff6.event.189'(env)	-- Kohlingen: Exterior (WoR)
+require 'ff6.event.297'(env)	-- Darill's Tomb: Entrance
+require 'ff6.event.298'(env)	-- Darill's Tomb: First Room
+require 'ff6.event.299'(env)	-- Darill's Tomb: Upstairs
+require 'ff6.event.300'(env)	-- Darill's Tomb: Downstairs
+require 'ff6.event.301'(env)	-- Darill's Tomb: Stairway
+require 'ff6.event.214'(env)	-- Mt. Zozo: Bridge (Setzer/Darill Flashback)
+require 'ff6.event.11'(env)	-- Falcon: Exterior
+require 'ff6.event.12'(env)	-- Falcon: Interior
+require 'ff6.event.17'(env)	-- Falcon: Exterior (Cutscenes)
+require 'ff6.event.215'(env)	-- Blank (Falcon Flying Off)
+
+require 'ff6.event.413'(env)	-- Colosseum
+
+-- cyan in mt zozo
+require 'ff6.event.176'(env)	-- Mt. Zozo: Bridge
+require 'ff6.event.177'(env)	-- Mt. Zozo: Treasure Cliff
+require 'ff6.event.178'(env)	-- Mt. Zozo: Cliff to Cyan's Cave
+require 'ff6.event.179'(env)	-- Mt. Zozo: Interior
+require 'ff6.event.180'(env)	-- Mt. Zozo: Cyan's Cave
+require 'ff6.event.181'(env)	-- Mt. Zozo: Cyan's Cliff
+
+-- relm in jidoor
+require 'ff6.event.207'(env)	-- Jidoor: Owzer's Basement
+require 'ff6.event.208'(env)	-- Jidoor: Chadarnook's Room
+
+-- sabin's quest
+require 'ff6.event.127'(env)	-- Duncan's House: Exterior
+require 'ff6.event.128'(env)	-- Duncan's House: Interior
+
+-- ancient castle
+require 'ff6.event.401'(env)	-- Ancient Castle: Cave
+require 'ff6.event.402'(env)	-- Ancient Castle: Save Point Cave
+require 'ff6.event.406'(env)	-- Ancient Castle: Interior
+require 'ff6.event.407'(env)	-- Ancient Castle: Exterior
+require 'ff6.event.408'(env)	-- Ancient Castle: Library/Basement
+
+-- narshe / mog / umaro
+require 'ff6.event.32'(env)	-- Narshe: South Exterior (WoR)
+require 'ff6.event.33'(env)	-- Narshe: North Exterior (WoR)
+require 'ff6.event.34'(env)	-- Narshe: Hills Maze (WoR)
+require 'ff6.event.35'(env)	-- Narshe: Cliffs (WoR)
+require 'ff6.event.36'(env)	-- Narshe: North Caves (WoR)
+require 'ff6.event.37'(env)	-- Narshe: 3-Party Cave (WoR)
+require 'ff6.event.38'(env)	-- Narshe: South Caves (WoR)
+require 'ff6.event.44'(env)	-- Narshe: Moogle Cave (WoR)
+require 'ff6.event.281'(env)	-- Umaro's Cave: Other Caves
+require 'ff6.event.282'(env)	-- Umaro's Cave: Second Cave
+require 'ff6.event.283'(env)	-- Umaro's Cave: Umaro's Room
+
+-- gau's
+require 'ff6.event.353'(env)	-- Cave in the Veldt
+require 'ff6.event.131'(env)	-- Crazy Old Man's House: Exterior (WoR)
+
+-- strago at fanatic's tower
+require 'ff6.event.359'(env)	-- Fanatics' Tower: 2nd Level
+require 'ff6.event.360'(env)	-- Fanatics' Tower: 3rd Level
+require 'ff6.event.361'(env)	-- Fanatics' Tower: 4th Level
+require 'ff6.event.362'(env)	-- Fanatics' Tower: Bottom
+require 'ff6.event.363'(env)	-- Fanatics' Tower: 1st Level
+require 'ff6.event.364'(env)	-- Fanatics' Tower: Top
+require 'ff6.event.365'(env)	-- Fanatics' Tower: 1st Treasure Room
+require 'ff6.event.366'(env)	-- Fanatics' Tower: Top Treasure Room
+require 'ff6.event.367'(env)	-- Fanatics' Tower: 2nd Treasure Room
+require 'ff6.event.368'(env)	-- Fanatics' Tower: 3rd Treasure Room
+require 'ff6.event.369'(env)	-- Fanatics' Tower: 4th Treasure Room
+require 'ff6.event.370'(env)	-- Fanatics' Tower: Secret Treasure Room
+
+-- thamasa wor / ebot's rock
+require 'ff6.event.344'(env)	-- Thamasa: Exterior (WoR)
+require 'ff6.event.404'(env)	-- Ebot's Rock: Teleport Caves
+require 'ff6.event.405'(env)	-- Ebot's Rock: Other Caves
+
+-- locke at phoenix cave
+require 'ff6.event.313'(env)	-- Phoenix Cave: Downstairs
+require 'ff6.event.314'(env)	-- Phoenix Cave: Downstairs (?)
+require 'ff6.event.315'(env)	-- Phoenix Cave: Upstairs
+require 'ff6.event.316'(env)	-- Phoenix Cave: Upstairs (?)
+require 'ff6.event.318'(env)	-- Phoenix Cave: Entrance
+
+-- gogo
+require 'ff6.event.276'(env)	-- Gogo's Cave: First 3 Rooms
+require 'ff6.event.277'(env)	-- Gogo's Cave: Short Tunnel
+require 'ff6.event.278'(env)	-- Gogo's Cave: Gogo's Room
+require 'ff6.event.279'(env)	-- Gogo's Cave: Save Point
+require 'ff6.event.280'(env)	-- Gogo's Cave: Last 2 Rooms
+
+-- cyan's dreams / doma castle wor
+require 'ff6.event.143'(env)	-- Phantom Train: Exterior (Cyan's Dream)
+require 'ff6.event.144'(env)	-- Phantom Train: 2nd Train Car (Cyan's Dream)
+require 'ff6.event.125'(env)	-- Doma Castle: Exterior (Cyan's Dream)
+require 'ff6.event.126'(env)	-- Doma Castle: Interior (Cyan's Dream)
+require 'ff6.event.317'(env)	-- Cyan's Dream: 3 Stooges
+require 'ff6.event.319'(env)	-- Cyan's Dream: Cliffs
+require 'ff6.event.320'(env)	-- Cyan's Dream: Caves
+require 'ff6.event.321'(env)	-- Phantom Train: Third Train Car (Cyan's Dream)
+require 'ff6.event.322'(env)	-- Phantom Train: First Train Car (Cyan's Dream)
+
+-- shadow's dreams
+require 'ff6.event.4'(env)	-- Empty (Shadow's Dream)
+require 'ff6.event.170'(env)	-- Baren Falls: Riverbank (Shadow's Dream)
+require 'ff6.event.174'(env)	-- Phantom Forest (Shadow's Dream)
+require 'ff6.event.182'(env)	-- Thamasa: Exterior (Shadow's Dream)
+require 'ff6.event.342'(env)	-- Thamasa: Exterior (Baram & Clyde)
+
+-- kefka's tower
+require 'ff6.event.267'(env)	-- Kefka's Tower: Stairway (Unused)
+require 'ff6.event.287'(env)	-- Kefka's Tower: After Guardian
+require 'ff6.event.291'(env)	-- Kefka's Tower: Guardian's Room
+require 'ff6.event.292'(env)	-- Kefka's Tower: Small Switch Room
+require 'ff6.event.293'(env)	-- Kefka's Tower
+require 'ff6.event.294'(env)	-- Kefka's Tower: Before Gold Dragon
+require 'ff6.event.295'(env)	-- Kefka's Tower: Before Tube Room
+require 'ff6.event.296'(env)	-- Kefka's Tower: Inferno's Room (Upstairs)
+require 'ff6.event.303'(env)	-- Kefka's Tower
+require 'ff6.event.304'(env)	-- Kefka's Tower: Fixed Dice Room
+require 'ff6.event.329'(env)	-- Kefka's Tower
+require 'ff6.event.331'(env)	-- Kefka's Tower: Atma's Room
+require 'ff6.event.334'(env)	-- Kefka's Tower: Exterior
+require 'ff6.event.335'(env)	-- Kefka's Tower: Gold Dragon's Room
+require 'ff6.event.336'(env)	-- Kefka's Tower
+require 'ff6.event.337'(env)	-- Kefka's Tower: Lower Switch Room
+require 'ff6.event.338'(env)	-- Kefka's Tower: Minerva Room and Tack Star Room
+require 'ff6.event.339'(env)	-- Kefka's Tower
+require 'ff6.event.352'(env)	-- Kefka's Tower: Tube Room
+require 'ff6.event.354'(env)	-- Kefka's Tower: Goddess/Skull Dragon Rooms
+require 'ff6.event.355'(env)	-- Kefka's Tower: Doom/Upper Switch Rooms
+require 'ff6.event.356'(env)	-- Kefka's Tower: Top
+require 'ff6.event.357'(env)	-- Kefka's Tower: Top
+require 'ff6.event.409'(env)	-- Kefka's Tower: Tube Room
+require 'ff6.event.410'(env)	-- Kefka's Tower: Inferno's Room
+require 'ff6.event.411'(env)	-- Kefka's Tower: Final Switch Room
+require 'ff6.event.412'(env)	-- Kefka's Tower: Behind Poltergeist
+
+-- ending
+require 'ff6.event.129'(env)	-- Mountaintop (Ending)
+require 'ff6.event.136'(env)	-- Mountain Waterfall (Ending)
+require 'ff6.event.183'(env)	-- Mobliz: Cave 1 (Ending)
+require 'ff6.event.184'(env)	-- Mobliz: Exterior (Ending)
+require 'ff6.event.190'(env)	-- Lete River: Exterior (Ending)
+require 'ff6.event.210'(env)	-- Doma Castle: Exterior (Ending)
+require 'ff6.event.211'(env)	-- Narshe: Cliffs (Ending)
+require 'ff6.event.212'(env)	-- Gogo's Cave: Bridges (Ending)
+require 'ff6.event.213'(env)	-- Crescent Mountain: Interior (Ending)
+require 'ff6.event.268'(env)	-- Magitek Research Facility: Tube Room (Ending)
+require 'ff6.event.302'(env)	-- Thamasa: Exterior (Ending)
+
+--require 'ff6.event.275'(env)	-- Unused
+--require 'ff6.event.45'(env)		-- missing
+--require 'ff6.event.46'(env)		-- missing
+--require 'ff6.event.118'(env)	-- missing
+--require 'ff6.event.122'(env)	-- missing
+--require 'ff6.event.199'(env)	-- missing
+--require 'ff6.event.222'(env)	-- missing
+--require 'ff6.event.223'(env)	-- missing
+--require 'ff6.event.224'(env)	-- missing
+--require 'ff6.event.227'(env)	-- missing
+--require 'ff6.event.228'(env)	-- missing
+--require 'ff6.event.229'(env)	-- missing
+--require 'ff6.event.230'(env)	-- missing
+--require 'ff6.event.254'(env)	-- missing
+--require 'ff6.event.255'(env)	-- missing
+--require 'ff6.event.256'(env)	-- missing
+--require 'ff6.event.257'(env)	-- missing
+--require 'ff6.event.258'(env)	-- missing
+--require 'ff6.event.259'(env)	-- missing
+--require 'ff6.event.260'(env)	-- missing
+--require 'ff6.event.261'(env)	-- missing
+--require 'ff6.event.286'(env)	-- missing
+--require 'ff6.event.333'(env)	-- missing
+--require 'ff6.event.381'(env)	-- missing
+--require 'ff6.event.389'(env)	-- missing
+--require 'ff6.event.390'(env)	-- missing
+--require 'ff6.event.395'(env)	-- missing
+--require 'ff6.event.414'(env)	-- missing
 --]]
 
 return env

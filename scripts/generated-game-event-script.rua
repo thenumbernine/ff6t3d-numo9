@@ -3319,7 +3319,12 @@ WorldTent=||do
 	setMap{mapIndex=3, setParentMap=true, zUpper=true, dir=0, pos={0x08, 0x08}}
 end
 AirshipGround=||do
-	if mapFlagGet(157) and not mapFlagGet(158) then goto _0a5ad4 end
+	if mapFlagGet(157) and not mapFlagGet(158) then
+		--_0a5ad4
+		mapFlagSet(701, true)
+		setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x09}, noFadeIn=true, useStartEvent=true}
+		return
+	end
 	setMap{mapIndex=7, setParentMap=true, dir=0, pos={0x08, 0x23}}
 end
 AirshipDeck=||do
@@ -3448,18 +3453,20 @@ WarpAnimation=||do
 	mapFlagSet(460, false)
 	mapFlagSet(461, false)
 	mapFlagSet(700, false)
-	if mapFlagGet(703) then goto _0a0154 end
-	if mapFlagGet(702) then goto _0a014f end
+	if mapFlagGet(703) then
+		--_0a0154
+		_0c1001()
+		return
+	end
+	if mapFlagGet(702) then
+		--_0a014f
+		_0c0ff6()
+		return
+	end
 	_0a0159()
 	setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, async=true}
 	endScript()
 end
-::_0a014f::
-_0c0ff6()
-end -- return
-::_0a0154::
-_0c1001()
-return
 _0a0159=||do
 	mapFlagSet(692, false)
 	mapFlagSet(694, false)
@@ -3484,12 +3491,13 @@ TentAnimationWorld=map3_touch0:=||do
 	setMap{mapIndex=510, zUpper=true, dir=2, pos={0x00, 0x00}}
 	endScript()
 end
-::_0a0198::
-dialog"Right.\nWe're going in!"
-if not mapFlagGet(295) then goto _0a02d5 end
-end -- return
 KefkasTower=map17_touch0:=||do
-	if mapFlagGet(41) then goto _0a0198 end
+	if mapFlagGet(41) then
+		--_0a0198
+		dialog"Right.\nWe're going in!"
+		if not mapFlagGet(295) then goto _0a02d5 end
+		return
+	end
 	dialog"Right.\nWe're going in!"
 	setMap{mapIndex=1, dir=2, pos={0x89, 0xc6}, vehicle=1}
 	airship.alt = 32256
@@ -15612,10 +15620,6 @@ _0a5abe=||do
 	objWaitFor(49)
 	waitForFade()
 end
-::_0a5ad4::
-mapFlagSet(701, true)
-setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x09}, noFadeIn=true, useStartEvent=true}
-end -- return
 FloatingIslandCinematic=map3_touch1:=||do
 	setMap{mapIndex=10, zUpper=true, dir=3, pos={0x10, 0x06}, noFadeIn=true}
 	playSong(6)
@@ -16007,6 +16011,8 @@ FloatingIslandCinematic=map3_touch1:=||do
 	_0ce4c2()
 	_0af579()
 end
+
+-- only used by map3_touch1 / FloatingIslandCinematic
 _0a5d94=||do
 	createObj(6)
 	createObj(9)

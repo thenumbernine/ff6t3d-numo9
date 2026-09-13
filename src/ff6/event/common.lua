@@ -765,4 +765,29 @@ _0cd2e4=||do
 	mapFlagSet(308, true)
 end
 
+-- final battle only? or common?
+_0ac8e1=||do
+	objScript{objIndex=50, cb=|objIndex|do
+		changeLayerPriority(0)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		changeLayerPriority(0)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		changeLayerPriority(0)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		changeLayerPriority(0)
+	end}
+end
+_0a5dcc=||do
+	setMapLayer{layer=1, x=6, y=0, w=3, h=7, data={188, 0, 0, 188, 0, 0, 188, 0, 0, 188, 0, 0, 188, 0, 0, 93, 172, 0, 240, 7, 171}, refresh=true}
+end
+_0a5de7=||do
+	setMapLayer{layer=1, x=7, y=6, w=4, h=5, data={188, 0, 0, 0, 188, 0, 0, 0, 93, 172, 0, 0, 240, 93, 79, 0, 240, 240, 93, 0}, refresh=true}
+end
+_0a5e01=||do
+	setMapLayer{layer=1, x=9, y=10, w=7, h=4, data={78, 0, 0, 0, 0, 0, 0, 93, 172, 0, 0, 0, 0, 0, 240, 93, 171, 171, 171, 79, 0, 240, 240, 240, 240, 240, 62, 171}, refresh=true}
+end
+
 end	-- setfenv
