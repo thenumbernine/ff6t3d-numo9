@@ -213,18 +213,14 @@ require 'ff6.event.194'(env)	-- Kohlingen: General Store
 require 'ff6.event.195'(env)	-- Kohlingen: Crazy Man's House
 require 'ff6.event.197'(env)	-- Kohlingen: Rachel's House
 
--- maybe this goes further down ...
-require 'ff6.event.floating-continent'(env)
-require 'ff6.event.blackjack-falcon'(env)
-require 'ff6.event.3'(env)	-- Empty
-
---[[ TODO everything beneath this line...
-
 -- dragon's neck
-require 'ff6.event.185'(env)	-- Colosseum Guy's House: Exterior
+-- (no scripts) require 'ff6.event.185'(env)	-- Colosseum Guy's House: Exterior
 require 'ff6.event.186'(env)	-- Colosseum Guy's House: Interior
 
+-- TODO:
+
 -- jidoor
+require 'ff6.event.jidoor'(env)
 require 'ff6.event.198'(env)	-- Jidoor: Exterior
 require 'ff6.event.200'(env)	-- Jidoor: Auction House
 require 'ff6.event.201'(env)	-- Jidoor: Item Shop
@@ -234,6 +230,15 @@ require 'ff6.event.204'(env)	-- Jidoor: Weapon Shop
 require 'ff6.event.205'(env)	-- Jidoor: Chocobo Stable
 require 'ff6.event.206'(env)	-- Jidoor: Inn
 require 'ff6.event.209'(env)	-- Jidoor: Owzer's House
+
+
+
+-- maybe this goes further down ...
+require 'ff6.event.floating-continent'(env)
+require 'ff6.event.blackjack-falcon'(env)
+require 'ff6.event.3'(env)		-- Empty
+
+--[[ TODO everything beneath this line...
 
 -- zozo
 require 'ff6.event.221'(env)	-- Zozo: Exterior
@@ -258,11 +263,11 @@ require 'ff6.event.238'(env)	-- Opera House: Backstage (During Opera)
 require 'ff6.event.239'(env)	-- Opera House: Stage (Lights Out)
 
 -- blackjack
-require 'ff6.event.6'(env)	-- Blackjack: Exterior
-require 'ff6.event.7'(env)	-- Blackjack: Interior
-require 'ff6.event.8'(env)	-- Blackjack: Parlor
-require 'ff6.event.10'(env)	-- Blackjack: Exterior (Cutscenes)
-require 'ff6.event.13'(env)	-- Blackjack: Exterior (Breaking Apart)
+require 'ff6.event.6'(env)		-- Blackjack: Exterior
+require 'ff6.event.7'(env)		-- Blackjack: Interior
+require 'ff6.event.8'(env)		-- Blackjack: Parlor
+require 'ff6.event.10'(env)		-- Blackjack: Exterior (Cutscenes)
+require 'ff6.event.13'(env)		-- Blackjack: Exterior (Breaking Apart)
 
 -- vector
 require 'ff6.event.240'(env)	-- Vector: Town Exterior (After Train Ride)
@@ -368,8 +373,8 @@ require 'ff6.event.400'(env)	-- Solitary Island: Beach (Raft)
 require 'ff6.event.403'(env)	-- Solitary Island: Beach
 
 -- world of ruin
-require 'ff6.event.1'(env)	-- World of Ruin
-require 'ff6.event.16'(env)	-- Chocobo Stable: Exterior (WoR)
+require 'ff6.event.1'(env)		-- World of Ruin
+require 'ff6.event.16'(env)		-- Chocobo Stable: Exterior (WoR)
 require 'ff6.event.324'(env)	-- Albrook: Exterior (WoR)
 
 -- get sabin
@@ -381,16 +386,16 @@ require 'ff6.event.150'(env)	-- Mobliz: Cave 2
 require 'ff6.event.154'(env)	-- Mobliz: Cave 1
 
 -- gerad
-require 'ff6.event.74'(env)	-- South Figaro: Exterior (WoR)
-require 'ff6.event.68'(env)	-- Cave to South Figaro (WoR)
-require 'ff6.event.90'(env)	-- Cave to South Figaro: Turtle Room (WoR)
-require 'ff6.event.92'(env)	-- South Figaro: Cave Behind Turtle
-require 'ff6.event.53'(env)	-- Cave to South Figaro: Siegfried's Tunnel
-require 'ff6.event.62'(env)	-- Figaro Castle: Upper Basement
-require 'ff6.event.63'(env)	-- Figaro Castle: Lower Basement
-require 'ff6.event.64'(env)	-- Figaro Castle: Engine Room
-require 'ff6.event.65'(env)	-- Figaro Castle: Treasury
-require 'ff6.event.66'(env)	-- Figaro Castle: Basement Treasure Room
+require 'ff6.event.74'(env)		-- South Figaro: Exterior (WoR)
+require 'ff6.event.68'(env)		-- Cave to South Figaro (WoR)
+require 'ff6.event.90'(env)		-- Cave to South Figaro: Turtle Room (WoR)
+require 'ff6.event.92'(env)		-- South Figaro: Cave Behind Turtle
+require 'ff6.event.53'(env)		-- Cave to South Figaro: Siegfried's Tunnel
+require 'ff6.event.62'(env)		-- Figaro Castle: Upper Basement
+require 'ff6.event.63'(env)		-- Figaro Castle: Lower Basement
+require 'ff6.event.64'(env)		-- Figaro Castle: Engine Room
+require 'ff6.event.65'(env)		-- Figaro Castle: Treasury
+require 'ff6.event.66'(env)		-- Figaro Castle: Basement Treasure Room
 
 -- daryl
 require 'ff6.event.189'(env)	-- Kohlingen: Exterior (WoR)
@@ -431,14 +436,14 @@ require 'ff6.event.407'(env)	-- Ancient Castle: Exterior
 require 'ff6.event.408'(env)	-- Ancient Castle: Library/Basement
 
 -- narshe / mog / umaro
-require 'ff6.event.32'(env)	-- Narshe: South Exterior (WoR)
-require 'ff6.event.33'(env)	-- Narshe: North Exterior (WoR)
-require 'ff6.event.34'(env)	-- Narshe: Hills Maze (WoR)
-require 'ff6.event.35'(env)	-- Narshe: Cliffs (WoR)
-require 'ff6.event.36'(env)	-- Narshe: North Caves (WoR)
-require 'ff6.event.37'(env)	-- Narshe: 3-Party Cave (WoR)
-require 'ff6.event.38'(env)	-- Narshe: South Caves (WoR)
-require 'ff6.event.44'(env)	-- Narshe: Moogle Cave (WoR)
+require 'ff6.event.32'(env)		-- Narshe: South Exterior (WoR)
+require 'ff6.event.33'(env)		-- Narshe: North Exterior (WoR)
+require 'ff6.event.34'(env)		-- Narshe: Hills Maze (WoR)
+require 'ff6.event.35'(env)		-- Narshe: Cliffs (WoR)
+require 'ff6.event.36'(env)		-- Narshe: North Caves (WoR)
+require 'ff6.event.37'(env)		-- Narshe: 3-Party Cave (WoR)
+require 'ff6.event.38'(env)		-- Narshe: South Caves (WoR)
+require 'ff6.event.44'(env)		-- Narshe: Moogle Cave (WoR)
 require 'ff6.event.281'(env)	-- Umaro's Cave: Other Caves
 require 'ff6.event.282'(env)	-- Umaro's Cave: Second Cave
 require 'ff6.event.283'(env)	-- Umaro's Cave: Umaro's Room
@@ -520,14 +525,15 @@ require 'ff6.event.339'(env)	-- Kefka's Tower
 require 'ff6.event.352'(env)	-- Kefka's Tower: Tube Room
 require 'ff6.event.354'(env)	-- Kefka's Tower: Goddess/Skull Dragon Rooms
 require 'ff6.event.355'(env)	-- Kefka's Tower: Doom/Upper Switch Rooms
-require 'ff6.event.356'(env)	-- Kefka's Tower: Top
-require 'ff6.event.357'(env)	-- Kefka's Tower: Top
 require 'ff6.event.409'(env)	-- Kefka's Tower: Tube Room
 require 'ff6.event.410'(env)	-- Kefka's Tower: Inferno's Room
 require 'ff6.event.411'(env)	-- Kefka's Tower: Final Switch Room
 require 'ff6.event.412'(env)	-- Kefka's Tower: Behind Poltergeist
+require 'ff6.event.356'(env)	-- Kefka's Tower: Top
+require 'ff6.event.357'(env)	-- Kefka's Tower: Top
 
 -- ending
+require 'ff6.event.ending'(env)
 require 'ff6.event.129'(env)	-- Mountaintop (Ending)
 require 'ff6.event.136'(env)	-- Mountain Waterfall (Ending)
 require 'ff6.event.183'(env)	-- Mobliz: Cave 1 (Ending)

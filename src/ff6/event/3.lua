@@ -1,7 +1,10 @@
 return |env|do setfenv(1, env)
 ---------------- map3_ ----------------
 -- Empty
--- (this has stuff in it ... what maps/scripts go to this map?)
+-- setMap from:
+-- WorldTent()
+-- AirshipGround()
+-- used by top of kefka's tower (356, 357)
 
 -- only used by map3_touch1 / FloatingIslandCinematic
 _0a5d94=||do
