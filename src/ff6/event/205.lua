@@ -1,0 +1,39 @@
+return |env|do setfenv(1, env)
+---------------- map205_ ----------------
+-- Jidoor: Chocobo Stable
+
+map205_npc1=||do
+	dialog"250 GP for a Chocobo ride!\nWell?\n[PROMPT] Yes\n[PROMPT] No"
+	callForDialogResult(
+		||do
+			if not mapFlagGet(308) then
+				_0cd2e4()
+			end
+			takeGP(250)
+			if mapFlagGet(446) then return NotEnoughGP() end
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMoveDiag(objIndex, 1)
+				objMove(objIndex, 2, 1)
+			end}
+			setMap{mapIndex=198, zUpper=true, dir=2, pos={0x18, 0x38}, noFadeIn=true}
+			objSetVehicle(49, 1, true)
+			fadeIn()
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 3)
+				objMove(objIndex, 2, 7)
+			end}
+			fadeOut()
+			waitForFade()
+			objSetVehicle(49, 0, false)
+			setUserControl(true)
+			setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2, async=true}
+			endScript()
+		end,
+		assert(Return)
+	)
+end
+
+map205_npc0 = assert(map80_npc0)
+map205_start = assert(map80_start)
+
+end	-- setfenv

@@ -46345,12 +46345,8 @@ map385_touch3=||do
 	sleep(144/60)
 	mapFlagSet(501, true)
 end
-_0b2caa=||do
-	stopTimer(0)
-	stopTimer(1)
-	stopTimer(2)
-	stopTimer(3)
-end
+
+
 _0b2cb3=||do
 	_0b2caa()
 	_0b2dfa()
@@ -48483,39 +48479,39 @@ map206_start=||do
 end
 
 map201_npc0=||do
-	if mapFlagGet(164) then goto _0b4469 end
-	openShopMenu(22)
+	if mapFlagGet(164) then
+		openShopMenu(78)
+	else
+		openShopMenu(22)
+	end
 end
-::_0b4469::
-openShopMenu(78)
-end -- return
 map204_npc0=||do
-	if mapFlagGet(164) then goto _0b4475 end
-	openShopMenu(20)
+	if mapFlagGet(164) then
+		openShopMenu(76)
+	else
+		openShopMenu(20)
+	end
 end
-::_0b4475::
-openShopMenu(76)
-end -- return
 map203_npc0=||do
-	if mapFlagGet(164) then goto _0b4481 end
-	openShopMenu(21)
+	if mapFlagGet(164) then
+		openShopMenu(77)
+	else
+		openShopMenu(21)
+	end
 end
-::_0b4481::
-openShopMenu(77)
-end -- return
 map202_npc0=||do
-	if mapFlagGet(164) then goto _0b448d end
-	openShopMenu(23)
+	if mapFlagGet(164) then
+		openShopMenu(79)
+	else
+		openShopMenu(23)
+	end
 end
-::_0b448d::
-openShopMenu(79)
-end -- return
 map206_npc0=||do
 	dialog"250 GP per night.\nLights out?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(
 		||do
 			takeGP(250)
-			if mapFlagGet(446) then goto NotEnoughGP end
+			if mapFlagGet(446) then return NotEnoughGP() end
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 3)
 				objMove(objIndex, 1, 4)
@@ -48535,18 +48531,19 @@ map206_npc0=||do
 			end}
 			InnFadeIn()
 		end,
-		||do end
+		assert(Return)
 	)
 end
+
 map205_npc1=||do
 	dialog"250 GP for a Chocobo ride!\nWell?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(
 		||do
-			if mapFlagGet(308) then goto _0b44e2 end
-			_0cd2e4()
-::_0b44e2::
+			if not mapFlagGet(308) then
+				_0cd2e4()
+			end
 			takeGP(250)
-			if mapFlagGet(446) then goto NotEnoughGP end
+			if mapFlagGet(446) then return NotEnoughGP() end
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMoveDiag(objIndex, 1)
 				objMove(objIndex, 2, 1)
@@ -48565,9 +48562,10 @@ map205_npc1=||do
 			setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2, async=true}
 			endScript()
 		end,
-		||do end
+		assert(Return)
 	)
 end
+
 map198_npc0=||do
 	dialog"This is Jidoor, the western most town on the world map!"
 	if mapFlagGet(164) then
@@ -48758,6 +48756,8 @@ map207_start=||do
 	changeMapPalette(15, 17)
 	_0b441d()
 end
+
+-- called from map207, map209
 _0b46d7=||do
 	if not mapFlagGet(601) then goto _0b46e9 end
 	setMapLayer{layer=1, x=73, y=54, w=1, h=1, data={18}, refresh=true}
@@ -48785,6 +48785,7 @@ _0b46d7=||do
 	end
 	return
 end
+-- only called by map209
 _0b4728=||do
 	setMapLayer{layer=1, x=98, y=26, w=3, h=4, data={223, 52, 220, 239, 242, 236, 239, 5, 236, 108, 21, 104}}
 	setMapLayer{layer=2, x=98, y=26, w=3, h=4, data={0, 0, 0, 0, 249, 0, 0, 188, 0, 138, 218, 138}}
@@ -48821,13 +48822,14 @@ _0b476f=||do
 	objSetVisible(20, false)
 end
 map209_touch8=||do
-	if mapFlagGet(595) then return end
-	if not mapFlagGet(435) then return end
-	if not mapFlagGet(164) then return end
-	if mapFlagGet(579) then return end
-	if not mapFlagGet(607) then
-		if not mapFlagGet(374) then return end
+	if mapFlagGet(595)
+	or not mapFlagGet(435)
+	or not mapFlagGet(164)
+	or mapFlagGet(579)
+	or (not mapFlagGet(607) and not mapFlagGet(374)) then
+		return
 	end
+
 	dialog("\n\n[TAB 7]Stay…away…\n[KEYPRESS 6][KEYPRESS][END]\n", {async=true,hideBG=true})
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
@@ -48842,11 +48844,20 @@ map209_touch8=||do
 	mapFlagSet(586, true)
 end
 map209_touch0=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
-	if mapFlagGet(594) then return end
-	if not mapFlagGet(164) then goto _0b482c end
-	if not mapFlagGet(607) then
-		if not mapFlagGet(374) then goto _0b482c end
+	if not mapFlagGet(432)
+	or not mapFlagGet(436)
+	or mapFlagGet(594)
+	then
+		return
+	end
+	if not mapFlagGet(164)
+	or (not mapFlagGet(607) and not mapFlagGet(374))
+	then
+		--_0b482c
+		if mapFlagGet(432) and mapFlagGet(436) then
+			dialog("\n   Picture of a lovely lady.", {bottomOfScreen=true})
+		end
+		return
 	end
 	dialog("\n   Picture of a lovely lady.", {bottomOfScreen=true})
 	playSound(61)
@@ -48867,13 +48878,23 @@ map209_touch0=||do
 	mapFlagSet(1199, true)
 	mapFlagSet(1200, true)
 end
+
 map209_touch1=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
-	if mapFlagGet(595) then goto _0b4838 end
-	if mapFlagGet(342) then goto _0b4838 end
-	if not mapFlagGet(164) then goto _0b4838 end
-	if not mapFlagGet(607) then
-		if not mapFlagGet(374) then goto _0b4838 end
+	if not mapFlagGet(432)
+	or not mapFlagGet(436)
+	then
+		return
+	end
+	if mapFlagGet(595)
+	or mapFlagGet(342)
+	or not mapFlagGet(164)
+	or (not mapFlagGet(607) and not mapFlagGet(374))
+	then
+		--_0b4838
+		if mapFlagGet(432) and mapFlagGet(436) then
+			dialog("\n    A still-life of flowers.[CLEAR]\n    They almost look alive…", {bottomOfScreen=true})
+		end
+		return
 	end
 	dialog("\n    A still-life of flowers.[CLEAR]\n    They almost look alive…", {bottomOfScreen=true})
 	playSound(61)
@@ -48883,14 +48904,7 @@ map209_touch1=||do
 	mapFlagSet(342, true)
 	fadeIn()
 end
-::_0b482c::
-if not mapFlagGet(432) or not mapFlagGet(436) then return end
-dialog("\n   Picture of a lovely lady.", {bottomOfScreen=true})
-end -- return
-::_0b4838::
-if not mapFlagGet(432) or not mapFlagGet(436) then return end
-dialog("\n    A still-life of flowers.[CLEAR]\n    They almost look alive…", {bottomOfScreen=true})
-return
+
 map209_touch2=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog("\n[TAB 5]This looks ancient…[END]", {bottomOfScreen=true})
@@ -48911,52 +48925,60 @@ map209_touch5=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog("\n    Picture of an old urn.", {bottomOfScreen=true})
 end
-_0b488c=||do
+-- only called by map209
+local _0b488c=||do
 	setMapLayer{layer=1, x=116, y=16, w=1, h=1, data={33}, refresh=true}
 end
+
+
 map209_touch10=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
-	if not mapFlagGet(586) then return end
-	if mapFlagGet(501) then goto _0b48b3 end
+	if not mapFlagGet(432)
+	or not mapFlagGet(436)
+	or not mapFlagGet(586)
+	then
+		return
+	end
+
+	if mapFlagGet(501) then return _0b48b3() end
 	stopTimer(0)
 	dialog"It's Owzer's diary…[CLEAR]Read it?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(_0b48b3, Return)
-	return _0b48b3(objIndex)
 end
-_0b48b3=||do
-	if mapFlagGet(501) then goto _0b48c8 end
+
+local _0b48b3=||do
+	if mapFlagGet(501) then return _0b48c8() end
 	dialog"Just spent an absolute fortune. It's my largest painting yet,\nso I won't be able to put it with the others.[CLEAR]I'll decide later where to display it."
 	mapFlagSet(501, true)
 	dialog"[PROMPT] (Read the next page.)\n[PROMPT] (Read it later.)"
 	callForDialogResult(_0b48c8, Return)
-	return _0b48c8(objIndex)
+	return _0b48c8()
 end
 _0b48c8=||do
-	if mapFlagGet(502) then goto _0b48dd end
+	if mapFlagGet(502) then return _0b48dd() end
 	dialog"An artist came from Zozo today. He wanted me to see his work. What a waste of time."
 	mapFlagSet(502, true)
 	dialog"[PROMPT] (Read the next page.)\n[PROMPT] (Read it later.)"
 	callForDialogResult(_0b48dd, Return)
-	return _0b48dd(objIndex)
+	return _0b48dd()
 end
 _0b48dd=||do
-	if mapFlagGet(503) then goto _0b48f2 end
+	if mapFlagGet(503) then return _0b48f2() end
 	dialog"Bought a new stairway lamp at the Item Shop. Expensive, but one flip of the switch and everything's bright and cheery."
 	mapFlagSet(503, true)
 	dialog"[PROMPT] (Read the next page.)\n[PROMPT] (Read it later.)"
 	callForDialogResult(_0b48f2, Return)
-	return _0b48f2(objIndex)
+	return _0b48f2()
 end
 _0b48f2=||do
-	if mapFlagGet(504) then goto _0b4907 end
+	if mapFlagGet(504) then return _0b4907() end
 	dialog"I invited over an artist from Kohlingen. About as talented as a bucket…"
 	mapFlagSet(504, true)
 	dialog"[PROMPT] (Read the next page.)\n[PROMPT] (Read it later.)"
 	callForDialogResult(_0b4907, Return)
-	return _0b4907(objIndex)
+	return _0b4907()
 end
 _0b4907=||do
-	if mapFlagGet(505) then goto _0b48b3 end
+	if mapFlagGet(505) then return _0b48b3() end
 	dialog"Something's happening to me.\nIt started when I had that picture painted…[CLEAR]And I've started hearing odd noises coming from downstairs."
 	mapFlagSet(505, true)
 	dialog"\n    The diary ends here."
@@ -48966,6 +48988,7 @@ _0b4907=||do
 	mapFlagSet(504, false)
 	mapFlagSet(505, false)
 end
+
 _0b4920=||do
 	changeBackgroundPalette{func=7, color=7, intensity=3}
 	for i=1,5 do
@@ -48979,10 +49002,22 @@ _0b4928=||do
 	end
 end
 map209_touch9=||do
-	if not mapFlagGet(164) then return end
-	if mapFlagGet(595) then return end
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
-	if mapFlagGet(593) then goto _0b4956 end
+	if not mapFlagGet(164)
+	or mapFlagGet(595)
+	or not mapFlagGet(432)
+	or not mapFlagGet(436)
+	then
+		return
+	end
+	if mapFlagGet(593) then
+		--_0b4956
+		playSound(150)
+		mapFlagSet(579, false)
+		sleep(1/4)
+		_0b4928()
+		mapFlagSet(593, false)
+		return
+	end
 	playSound(150)
 	mapFlagSet(579, true)
 	sleep(1/4)
@@ -48990,13 +49025,6 @@ map209_touch9=||do
 	stopTimer(0)
 	mapFlagSet(593, true)
 end
-::_0b4956::
-playSound(150)
-mapFlagSet(579, false)
-sleep(1/4)
-_0b4928()
-mapFlagSet(593, false)
-end -- return
 map207_touch0=||do
 	if mapFlagGet(595) then return end
 	if mapFlagGet(437) then return end
@@ -49235,24 +49263,27 @@ _0b4b4b=||do
 end
 map209_touch7=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
-	if mapFlagGet(164) then goto _0b4b62 end
-	dialog("\n   Looks awfully familiar…", {bottomOfScreen=true})
+	if not mapFlagGet(164) then
+		dialog("\n   Looks awfully familiar…", {bottomOfScreen=true})
+		return
+	end
+	--_0b4b62
+	if not mapFlagGet(474) then
+		if not mapFlagGet(506) then
+			dialog("\n  Emperor Gestahl's portrait.", {bottomOfScreen=true})
+			mapFlagSet(506, true)
+			return
+		--_0b4b74
+		elseif mapFlagGet(164) then
+			playSound(27)
+			dialog("\n[TAB 10]Received the\n[TAB 6]“Emperor's Letter.”[CLEAR]\nThe letter reads as follows:[CLEAR]\nThe treasure is hidden where the mountains form a star…[END][RELM]", {bottomOfScreen=true})
+			mapFlagSet(474, true)
+			return
+		end
+	end
+	--_0b4b82
+	dialog("\n  Emperor Gestahl's portrait.", {bottomOfScreen=true})
 end
-::_0b4b62::
-if mapFlagGet(474) then goto _0b4b82 end
-if mapFlagGet(506) then goto _0b4b74 end
-dialog("\n  Emperor Gestahl's portrait.", {bottomOfScreen=true})
-mapFlagSet(506, true)
-end -- return
-::_0b4b74::
-if not mapFlagGet(164) then goto _0b4b82 end
-playSound(27)
-dialog("\n[TAB 10]Received the\n[TAB 6]“Emperor's Letter.”[CLEAR]\nThe letter reads as follows:[CLEAR]\nThe treasure is hidden where the mountains form a star…[END][RELM]", {bottomOfScreen=true})
-mapFlagSet(474, true)
-return
-::_0b4b82::
-dialog("\n  Emperor Gestahl's portrait.", {bottomOfScreen=true})
-return
 map207_touch1=map207_touch2:=||do
 	setMap{mapIndex=207, dir=2, pos={0x71, 0x36}, noFadeIn=true, useStartEvent=true}
 	objSetVisible(49, false)

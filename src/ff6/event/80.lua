@@ -49,6 +49,7 @@ map80_npc1=||do
 	)
 end
 
+-- chocobo stable common:
 -- also used map173_npc1, map205_npc0
 map80_npc0=||do
 	playSound(217)
@@ -59,6 +60,7 @@ map80_touch0=map80_touch1:=map80_touch2:=||do
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x09, 0x21}, useStartEvent=true}
 end
 
+-- chocobo stable common:
 -- also map205_start
 map80_start=||do
 	if mapFlagGet(438) then return end

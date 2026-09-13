@@ -790,4 +790,16 @@ _0a5e01=||do
 	setMapLayer{layer=1, x=9, y=10, w=7, h=4, data={78, 0, 0, 0, 0, 0, 0, 93, 172, 0, 0, 0, 0, 0, 240, 93, 171, 171, 171, 79, 0, 240, 240, 240, 240, 240, 62, 171}, refresh=true}
 end
 
+-- called from
+-- map207_start, map208_start, map209_start
+-- _0b2b06
+-- _0b2cb3
+-- I think lots?
+_0b2caa=||do
+	stopTimer(0)
+	stopTimer(1)
+	stopTimer(2)
+	stopTimer(3)
+end
+
 end	-- setfenv

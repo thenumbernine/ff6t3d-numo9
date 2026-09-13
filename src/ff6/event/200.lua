@@ -2,7 +2,6 @@ return |env|do setfenv(1, env)
 ---------------- map200_ ----------------
 -- Jidoor: Auction House
 
-
 -- only called by map200_npc11
 local _0b4eb1=||do
 	playSound(29)

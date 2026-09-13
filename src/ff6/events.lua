@@ -217,8 +217,6 @@ require 'ff6.event.197'(env)	-- Kohlingen: Rachel's House
 -- (no scripts) require 'ff6.event.185'(env)	-- Colosseum Guy's House: Exterior
 require 'ff6.event.186'(env)	-- Colosseum Guy's House: Interior
 
--- TODO:
-
 -- jidoor
 require 'ff6.event.jidoor'(env)
 require 'ff6.event.198'(env)	-- Jidoor: Exterior
@@ -230,7 +228,6 @@ require 'ff6.event.204'(env)	-- Jidoor: Weapon Shop
 require 'ff6.event.205'(env)	-- Jidoor: Chocobo Stable
 require 'ff6.event.206'(env)	-- Jidoor: Inn
 require 'ff6.event.209'(env)	-- Jidoor: Owzer's House
-
 
 
 -- maybe this goes further down ...
