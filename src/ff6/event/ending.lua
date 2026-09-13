@@ -312,7 +312,7 @@ _0a1afa=||do
 	showPortraitForCharacter(12)
 	mapFlagSet(454, true)
 	setMap{mapIndex=212, zUpper=true, dir=0, pos={0x59, 0x1e}, noFadeIn=true, async=true}
-	table: 0x7c0044a3dff0
+	error'table: 0x7c0044a3dff0'
 	tintColors{fixed=7, first=4, last=119}
 	for i=1,2 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
@@ -633,7 +633,7 @@ _0a1afa=||do
 	showPortraitForCharacter(11)
 	mapFlagSet(454, true)
 	setMap{mapIndex=213, zUpper=true, dir=0, pos={0x1a, 0x14}, noFadeIn=true, async=true}
-	table: 0x7c0044ab8bf8
+	error'table: 0x7c0044ab8bf8'
 	tintColors{fixed=7, first=4, last=119}
 	for i=1,2 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
@@ -1200,7 +1200,7 @@ _0a1afa=||do
 		mapFlagSet(454, true)
 		setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true, async=true}
 		deleteObj(21)
-		table: 0x7c0044b58520
+		error'table: 0x7c0044b58520'
 		tintColors{fixed=7, first=4, last=119}
 		for i=1,4 do
 			changeBackgroundPalette{func=4, color=7, intensity=3}
@@ -1689,7 +1689,7 @@ _0a2446=||do
 	mapFlagSet(454, true)
 	setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true, async=true}
 	deleteObj(21)
-	table: 0x7c0044baa0c8
+	error'table: 0x7c0044baa0c8'
 	tintColors{fixed=7, first=4, last=119}
 	for i=1,4 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
@@ -1845,7 +1845,7 @@ _0a2446=||do
 	mapFlagSet(454, true)
 	setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true, async=true}
 	deleteObj(21)
-	table: 0x7c0044b9e318
+	error'table: 0x7c0044b9e318'
 	tintColors{fixed=7, first=4, last=119}
 	for i=1,6 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
