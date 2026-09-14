@@ -190,7 +190,8 @@ scene.update = |:|do
 	local t = time()
 	for i,timer in ipairs(eventEnv.timers) do
 		if timer.cb
-		and timer.endTime <= t then
+		and timer.endTime <= t
+		then
 			timer.cb()
 			-- clear? or multiple callbacks?
 			eventEnv.timers[i] = {}

@@ -1015,38 +1015,64 @@ map141_touch7=map141_touch8:=||do
 		end},
 	}
 	updateParty()
+
 	setMap{mapIndex=137, dir=2, pos={0x0c, 0x0a}, noFadeIn=true, useStartEvent=true, async=true}
+print('HERE\n'..traceback())
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
+print('HERE\n'..traceback())
 	fadeIn(4)
+print('HERE\n'..traceback())
 	waitForFade()
+print('HERE\n'..traceback())
 	startTimer{duration=1200, timerIndex=0, cb=||do
+print('HERE\n'..traceback())
 		fadeOut(4)
+print('HERE\n'..traceback())
+		-- TODO this is blocking forever
+		--  until you manually set fadeThread to nil..
 		waitForFade()
+print('HERE\n'..traceback())
 		setUserControl(false)
+print('HERE\n'..traceback())
 		charSetParty(2, 1)
+print('HERE\n'..traceback())
 		if mapFlagGet(397) then
 			--_0bbee5
+print('HERE\n'..traceback())
 			mapFlagSet(1527, false)
+print('HERE\n'..traceback())
 			charSetParty(3, 1)
+print('HERE\n'..traceback())
 			mapFlagSet(397, false)
+print('HERE\n'..traceback())
 		end
 
 		--_0bbeb0
+print('HERE\n'..traceback())
 		_0b6a37()
+print('HERE\n'..traceback())
 		PartyHideAllExceptLeaderAndGiveUserControl()
+print('HERE\n'..traceback())
 		setUserControl(false)
+print('HERE\n'..traceback())
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 2)
 		end}
+print('HERE\n'..traceback())
 		setMap{mapIndex=0, dir=2, pos={0xb2, 0x5d}, async=true}
+print('HERE\n'..traceback())
 		endScript()
+print('HERE\n'..traceback())
 	end}
+print('HERE\n'..traceback())
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objAction(objIndex, 34, false)
 	end}
+print('HERE\n'..traceback())
 	setUserControl(true)
+print('HERE\n'..traceback())
 end
 
 end	-- setfenv

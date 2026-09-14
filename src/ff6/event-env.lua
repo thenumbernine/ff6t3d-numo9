@@ -68,8 +68,7 @@ eventVarCmp = |value, cmp|do
 	return 0
 end
 
-
-endScript=||do end
+endScript=|| print'endScript'
 
 scriptStopUserControl = ||do
 	local gameState = require 'ff6.gamestate'
@@ -1046,7 +1045,6 @@ end
 setMapLayer = ||do end
 refreshMapLayerChanges = ||do end
 changeLayerPriority = |layerIndex|do end
-
 scrollBackgroundLayer = |args|do end
 
 changeMapPalette=|...|do
@@ -1083,7 +1081,7 @@ fadeOutSong = |args|do end
 continueSong = ||do end
 fadeInPrevSong = |args|do end
 
-local fadeThread	-- drawThreads
+fadeThread = nil	-- drawThreads
 fadeAmount = 1	--- start fully black
 fadeTo = |dt, fadeEnd|do
 	if fadeThread then
@@ -1091,7 +1089,7 @@ fadeTo = |dt, fadeEnd|do
 		fadeThread = nil
 	end
 	-- what's the default fade time?
-	if not dt then
+	if not dt or dt == 0 then
 		fadeAmount = fadeEnd
 		return
 	end
@@ -1113,7 +1111,16 @@ fadeOut = |dt| fadeTo((dt or 0)/4, 1)
 
 waitForSPC=|args| print'waitForSPC'
 waitForFade = ||do
+	--[[
 	if fadeThread then join(fadeThread) end
+	--]]
+	-- [[ but what if here we are blocking on fadeThread, but then fadeTo clears it?
+	while fadeThread
+	and coroutine.status(fadeThread) ~= 'dead'
+	do
+		yield()
+	end
+	--]]
 	fadeThread = nil
 end
 
@@ -1163,11 +1170,13 @@ startTimer=|args|do
 	t.endsBattle = args.endsBattle
 	t.showInMap = args.showInMap
 	t.pauseInMenu = args.pauseInMenu
-	t.cb = cb
+	t.cb = args!.cb
+--print('startTimer', require'ext.tolua'(t))
 end
 
 -- 0-3
 stopTimer=|timerIndex|do
+--print('stopTimer', timerIndex)
 	timers[1+timerIndex] = {}
 end
 
@@ -1494,12 +1503,14 @@ openShopMenu = |shopIndex|do
 					text = 'x'..count..' $'..itemPrice..' '..item.name,
 					onSelect = |win|do
 						if player.gold < itemPrice then
-							client:dialog'Not enough GP!'
+							fork(||do
+								client:dialog'Not enough GP!'
+							end)
 						else
 							player.gold -= itemPrice
 							player:addItem(item)
+							refreshWin()
 						end
-						refreshWin()
 					end,
 				}
 			end))

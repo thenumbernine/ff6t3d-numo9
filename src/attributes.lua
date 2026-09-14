@@ -294,7 +294,7 @@ local attributeClasses = table{
 		modifyDamageReceived = |:, args| args.value > 0 and 1 or nil,
 	},
 	{
-		name = 'Condemned',
+		name = 'Countdown',
 		init = |:, ent| do
 			self.counter = 15
 			-- math.max(79 - math.random(inflicter.level, 2 * inflicter.level - 1), 20)
