@@ -1491,6 +1491,7 @@ openShopMenu = |shopIndex|do
 						if player.gold < itemPrice then
 							client:dialog'Not enough GP!'
 						else
+							player.gold -= itemPrice
 							player:addItem(item)
 						end
 						refreshWin()
