@@ -333,7 +333,7 @@ setCharSwitchFlags=|cond|do
 	--0xde = all characters in the current active party.
 		for _,charIndex in ipairs(gameState.partyCharIndexes[gameState.currentPartyIndex]) do
 			if charIndex ~= 255 then
-				mapFlagSet(charIndex, true)
+				mapFlagSet(mapFlagIndex.charInitFlags+charIndex, true)
 			end
 		end
 	elseif cond == 0xdf then
@@ -360,7 +360,7 @@ setCharSwitchFlags=|cond|do
 	--0xe2 = the topmost character in the party (/ leader)
 		for _,charIndex in ipairs(gameState.partyCharIndexes[gameState.currentPartyIndex]) do
 			if charIndex ~= 255 then
-				mapFlagSet(charIndex, true)
+				mapFlagSet(mapFlagIndex.charInitFlags+charIndex, true)
 				break
 			end
 		end
@@ -369,7 +369,7 @@ setCharSwitchFlags=|cond|do
 		for i=1,3 do
 			for _,charIndex in ipairs(gameState.partyCharIndexes[i]) do
 				if charIndex ~= 255 then
-					mapFlagSet(charIndex, true)
+					mapFlagSet(mapFlagIndex.charInitFlags+charIndex, true)
 					break
 				end
 			end
