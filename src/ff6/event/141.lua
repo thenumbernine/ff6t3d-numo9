@@ -1021,7 +1021,7 @@ map141_touch7=map141_touch8:=||do
 	end}
 	fadeIn(4)
 	waitForFade()
-	startTimer{duration=1200, flags=0, cb=||do
+	startTimer{duration=1200, timerIndex=0, cb=||do
 		fadeOut(4)
 		waitForFade()
 		setUserControl(false)

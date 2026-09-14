@@ -464,7 +464,7 @@ map238_touch1=||do
 							end--for
 							objSetSolid(6, false)
 							objSetSolid(19, false)
-							startTimer{duration=2336, flags=2, cb=||do
+							startTimer{duration=2336, timerIndex=0, endsBattle=true, cb=||do
 								stopTimer(0)
 								objScript{objIndex=49, block=true, cb=|objIndex|do
 									objSetDir(objIndex, 2)

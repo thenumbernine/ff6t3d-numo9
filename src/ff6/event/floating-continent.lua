@@ -286,17 +286,17 @@ local _0a583a=||do
 		until false
 	end}
 	mapFlagSet(160, true)
-	startTimer{duration=256, flags=8, cb=||do
+	startTimer{duration=256, timerIndex=0, pauseInMenu=true, cb=||do
 		stopTimer(0)
 		eventBattle{eventBattleOptionsIndex=126, background=37}
 		PostBattle()
 		fadeIn()
-		startTimer{duration=384, flags=8, cb=||do
+		startTimer{duration=384, timerIndex=0, pauseInMenu=true, cb=||do
 			stopTimer(0)
 			eventBattle{eventBattleOptionsIndex=126, background=37}
 			PostBattle()
 			fadeIn()
-			startTimer{duration=320, flags=8, cb=||do
+			startTimer{duration=320, timerIndex=0, pauseInMenu=true, cb=||do
 				stopTimer(0)
 				eventBattle{eventBattleOptionsIndex=126, background=37}
 				PostBattle()
@@ -345,12 +345,12 @@ local _0a583a=||do
 					objSetDir(objIndex, 3)
 					eventFlagToggle(240)
 				end}
-				startTimer{duration=416, flags=8, cb=||do
+				startTimer{duration=416, timerIndex=0, pauseInMenu=true, cb=||do
 					stopTimer(0)
 					eventBattle{eventBattleOptionsIndex=126, background=37}
 					PostBattle()
 					fadeIn()
-					startTimer{duration=512, flags=8, cb=||do
+					startTimer{duration=512, timerIndex=0, pauseInMenu=true, cb=||do
 						stopTimer(0)
 						eventBattle{eventBattleOptionsIndex=126, background=37}
 						PostBattle()

@@ -2461,7 +2461,7 @@ map23_touch2=||do
 	end}
 	setUserControl(true)
 	mapFlagSet(574, true)
-	startTimer{duration=240, flags=2, cb=||do
+	startTimer{duration=240, timerIndex=0, endsBattle=true, cb=||do
 		if not mapFlagGet(574) or mapFlagGet(575) then return end
 		setUserControl(false)
 		stopTimer(0)
@@ -14620,11 +14620,11 @@ _0a48d6=||do
 	_0ce4d9()
 	_0b69b5()
 	_0b4b4b()
-	startTimer{duration=64, flags=8, cb=_0a533f}
+	startTimer{duration=64, timerIndex=0, pauseInMenu=true, cb=_0a533f}
 end
 _0a533f=||do
 	eventVars[7] -= 1
-	startTimer{duration=64, flags=8, cb=_0a533f}
+	startTimer{duration=64, timerIndex=0, pauseInMenu=true, cb=_0a533f}
 end
 _0a534a=||do
 	mapFlagSet(873, false)
@@ -15503,17 +15503,17 @@ local _0a583a=||do
 		until false
 	end}
 	mapFlagSet(160, true)
-	startTimer{duration=256, flags=8, cb=||do
+	startTimer{duration=256, timerIndex=0, pauseInMenu=true, cb=||do
 		stopTimer(0)
 		eventBattle{eventBattleOptionsIndex=126, background=37}
 		PostBattle()
 		fadeIn()
-		startTimer{duration=384, flags=8, cb=||do
+		startTimer{duration=384, timerIndex=0, pauseInMenu=true, cb=||do
 			stopTimer(0)
 			eventBattle{eventBattleOptionsIndex=126, background=37}
 			PostBattle()
 			fadeIn()
-			startTimer{duration=320, flags=8, cb=||do
+			startTimer{duration=320, timerIndex=0, pauseInMenu=true, cb=||do
 				stopTimer(0)
 				eventBattle{eventBattleOptionsIndex=126, background=37}
 				PostBattle()
@@ -15562,12 +15562,12 @@ local _0a583a=||do
 					objSetDir(objIndex, 3)
 					eventFlagToggle(240)
 				end}
-				startTimer{duration=416, flags=8, cb=||do
+				startTimer{duration=416, timerIndex=0, pauseInMenu=true, cb=||do
 					stopTimer(0)
 					eventBattle{eventBattleOptionsIndex=126, background=37}
 					PostBattle()
 					fadeIn()
-					startTimer{duration=512, flags=8, cb=||do
+					startTimer{duration=512, timerIndex=0, pauseInMenu=true, cb=||do
 						stopTimer(0)
 						eventBattle{eventBattleOptionsIndex=126, background=37}
 						PostBattle()
@@ -30924,7 +30924,7 @@ map231_npc17=map233_npc17:=map234_npc0:=||do
 	mapFlagSet(272, true)
 	mapFlagSet(698, true)
 	mapFlagSet(700, true)
-	startTimer{duration=18000, flags=7, cb=||do
+	startTimer{duration=18000, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=||do
 		fadeOut()
 		waitForFade()
 		return _0aba0b()
@@ -31406,7 +31406,7 @@ map238_touch1=||do
 							end--for
 							objSetSolid(6, false)
 							objSetSolid(19, false)
-							startTimer{duration=2336, flags=2, cb=||do
+							startTimer{duration=2336, timerIndex=0, endsBattle=true, cb=||do
 								stopTimer(0)
 								objScript{objIndex=49, block=true, cb=|objIndex|do
 									objSetDir(objIndex, 2)
@@ -35374,7 +35374,7 @@ map394_touch19=||do
 	objUnequipAll(3)
 	playSong(31)
 	mapFlagSet(700, true)
-	startTimer{duration=21600, flags=7, cb=||do
+	startTimer{duration=21600, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=||do
 		stopTimer(0)
 		stopTimer(2)
 		setScreenLocked(true)
@@ -35395,7 +35395,7 @@ map394_touch19=||do
 		objWaitFor(48)
 		GameOver()
 	end}
-	startTimer{duration=21300, flags=7, cb=||do
+	startTimer{duration=21300, timerIndex=2, showInMenu=true, endsBattle=true, showInMap=true, cb=||do
 		if not mapFlagGet(510) or not mapFlagGet(509) then return end
 		stopTimer(0)
 		stopTimer(2)
@@ -35509,7 +35509,7 @@ map393_touch5=||do
 	end}
 	setScreenLocked(false)
 	mapFlagSet(497, true)
-	startTimer{duration=180, flags=8, cb=_0ae4d4}
+	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=_0ae4d4}
 end
 _0ae4d4=||do
 	stopTimer(1)
@@ -35537,7 +35537,7 @@ map393_touch8=map393_touch9:=||do
 	sleep(1/2)
 	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=4, vscroll=-36}
 	_0ad033()
-	startTimer{duration=180, flags=8, cb=_0ae4d4}
+	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=_0ae4d4}
 	mapFlagSet(499, true)
 end
 map393_touch10=||do
@@ -35555,7 +35555,7 @@ map393_touch11=||do
 	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=3}
 	sleep(3/4)
 	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-1, vscroll=-32}
-	startTimer{duration=180, flags=8, cb=_0ae4d4}
+	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=_0ae4d4}
 	mapFlagSet(501, true)
 end
 map393_touch12=||do
@@ -35574,7 +35574,7 @@ map393_touch13=map393_touch14:=||do
 	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-1}
 	sleep(3/4)
 	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-8}
-	startTimer{duration=480, flags=8, cb=_0ae4d4}
+	startTimer{duration=480, timerIndex=1, pauseInMenu=true, cb=_0ae4d4}
 	mapFlagSet(503, true)
 end
 _0ae580=||do
@@ -46041,7 +46041,7 @@ map385_touch0=||do
 	if mapFlagGet(496) then return end
 	_0b2cb3()
 	setUserControl(true)
-	startTimer{duration=1, flags=0, cb=_0b2bb2}
+	startTimer{duration=1, timerIndex=0, cb=_0b2bb2}
 	mapFlagSet(496, true)
 	mapFlagSet(498, true)
 	mapFlagSet(499, false)
@@ -46053,7 +46053,7 @@ map385_touch1=||do
 	if mapFlagGet(496) then return end
 	_0b2cb3()
 	setUserControl(true)
-	startTimer{duration=1, flags=0, cb=_0b2bb2}
+	startTimer{duration=1, timerIndex=0, cb=_0b2bb2}
 	mapFlagSet(496, true)
 	mapFlagSet(499, true)
 	mapFlagSet(498, false)
@@ -46088,13 +46088,13 @@ _0b2bb2=||do
 	mapFlagSet(501, false)
 	mapFlagSet(502, true)
 	playSound(152)
-	startTimer{duration=144, flags=0, cb=||do
+	startTimer{duration=144, timerIndex=1, cb=||do
 		if not mapFlagGet(496) then goto _0b2b06 end
 		_0b2bc9()
 		mapFlagSet(502, false)
 		mapFlagSet(501, true)
 		playSound(152)
-		startTimer{duration=144, flags=0, cb=_0b2bb2}
+		startTimer{duration=144, timerIndex=2, cb=_0b2bb2}
 	end}
 end
 _0b2bc9=||do
@@ -46112,7 +46112,7 @@ map385_touch2=||do
 	if mapFlagGet(497) then return end
 	_0b2b06()
 	setUserControl(true)
-	startTimer{duration=1, flags=0, cb=_0b2d1e}
+	startTimer{duration=1, timerIndex=0, cb=_0b2d1e}
 	mapFlagSet(497, true)
 	mapFlagSet(499, true)
 	mapFlagSet(498, false)
@@ -46124,7 +46124,7 @@ map385_touch3=||do
 	if mapFlagGet(497) then return end
 	_0b2b06()
 	setUserControl(true)
-	startTimer{duration=1, flags=0, cb=_0b2d1e}
+	startTimer{duration=1, timerIndex=0, cb=_0b2d1e}
 	mapFlagSet(497, true)
 	mapFlagSet(500, true)
 	mapFlagSet(498, false)
@@ -46153,13 +46153,13 @@ _0b2d1e=||do
 	mapFlagSet(501, false)
 	mapFlagSet(502, true)
 	playSound(152)
-	startTimer{duration=144, flags=0, cb=||do
+	startTimer{duration=144, timerIndex=1, cb=||do
 		if not mapFlagGet(497) then goto _0b2cb3 end
 		_0b2d35()
 		mapFlagSet(502, false)
 		mapFlagSet(501, true)
 		playSound(152)
-		startTimer{duration=144, flags=0, cb=_0b2d1e}
+		startTimer{duration=144, timerIndex=2, cb=_0b2d1e}
 	end}
 end
 _0b2d35=||do
@@ -48758,7 +48758,7 @@ map207_touch0=||do
 	if not mapFlagGet(508) and not mapFlagGet(509) and not mapFlagGet(510) then goto _0b497e end
 	if mapFlagGet(374) then
 ::_0b497e::
-		startTimer{duration=1, flags=0, cb=_0b49ab}
+		startTimer{duration=1, timerIndex=0, cb=_0b49ab}
 	end
 	mapFlagSet(437, true)
 end
@@ -48771,7 +48771,7 @@ _0b4987=||do
 	playSound(152)
 	mapFlagSet(508, true)
 	mapFlagSet(510, false)
-	startTimer{duration=160, flags=0, cb=_0b49ab}
+	startTimer{duration=160, timerIndex=1, cb=_0b49ab}
 end
 _0b49ab=||do
 	setMapLayer{layer=1, x=88, y=49, w=1, h=2, data={5, 21}}
@@ -48782,7 +48782,7 @@ _0b49ab=||do
 	playSound(152)
 	mapFlagSet(509, true)
 	mapFlagSet(508, false)
-	startTimer{duration=160, flags=0, cb=_0b49cf}
+	startTimer{duration=160, timerIndex=2, cb=_0b49cf}
 end
 _0b49cf=||do
 	setMapLayer{layer=1, x=90, y=49, w=1, h=2, data={5, 21}}
@@ -48793,7 +48793,7 @@ _0b49cf=||do
 	playSound(152)
 	mapFlagSet(510, true)
 	mapFlagSet(509, false)
-	startTimer{duration=160, flags=0, cb=_0b4987}
+	startTimer{duration=160, timerIndex=3, cb=_0b4987}
 end
 map207_touch8=map207_npc10:=||do
 	if mapFlagGet(600) then return end
@@ -56473,7 +56473,7 @@ _0b812c=||do
 	playSound(187)
 	shakeScreen(248)
 	_0b6a37()
-	startTimer{duration=256, flags=8, cb=||do
+	startTimer{duration=256, timerIndex=0, pauseInMenu=true, cb=||do
 		setUserControl(false)
 		shakeScreen(251)
 		scrollBackgroundLayer{layer=2, hscroll=0, vscroll=-128}
@@ -58666,7 +58666,7 @@ map144_touch0=||do
 	shakeScreen(248)
 	mapFlagSet(505, true)
 	mapFlagSet(506, true)
-	startTimer{duration=240, flags=8, cb=_0b92db}
+	startTimer{duration=240, timerIndex=0, pauseInMenu=true, cb=_0b92db}
 end
 _0b92db=||do
 	setUserControl(false)
@@ -63971,7 +63971,7 @@ map141_touch7=map141_touch8:=||do
 	end}
 	fadeIn(4)
 	waitForFade()
-	startTimer{duration=1200, flags=0, cb=||do
+	startTimer{duration=1200, timerIndex=0, cb=||do
 		fadeOut(4)
 		waitForFade()
 		setUserControl(false)
@@ -85982,7 +85982,7 @@ dialog"“[SABIN]!!”[CLEAR][SABIN]: Hey! You're alive!!!\nGet in there, quick!
 sleep(1/2)
 dialog"[SABIN]: If I move.\nThe whole house'll collapse. First… [PAUSE]save the child that's in there…[CLEAR]I can't hold this up forever, so…\nGet out on the hum…urgh…"
 sleep(1/2)
-startTimer{duration=21600, flags=7, cb=||do
+startTimer{duration=21600, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=||do
 	mapFlagSet(1642, false)
 	setMap{mapIndex=305, dir=0, pos={0x0f, 0x09}, noFadeIn=true, useStartEvent=true}
 	objSetVisible(49, false)
@@ -92548,16 +92548,16 @@ map250_touch0=||do
 	PartySetSolid()
 	mapFlagSet(124, true)
 	eventVars[0] = 0
-	startTimer{duration=14400, flags=7, cb=||do
+	startTimer{duration=14400, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=||do
 		stopTimer(0)
 		mapFlagSet(316, true)
-		objSetScript(0, return)
-		objSetScript(1, return)
-		objSetScript(4, return)
-		objSetScript(5, return)
-		objSetScript(2, return)
-		objSetScript(11, return)
-		objSetScript(9, return)
+		objSetScript(0, assert(Return))
+		objSetScript(1, assert(Return))
+		objSetScript(4, assert(Return))
+		objSetScript(5, assert(Return))
+		objSetScript(2, assert(Return))
+		objSetScript(11, assert(Return))
+		objSetScript(9, assert(Return))
 		setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true}
 		objSetVisible(49, false)
 		sortObjects()
@@ -93005,7 +93005,7 @@ map251_npc2=map251_npc3:=map251_npc4:=map251_npc5:=||do
 	dialog"TROOPERS: We want to test your strength![CLEAR]Won't you fight with us for a couple of minutes?\n[PROMPT] Sure\n[PROMPT] Sorry"
 	callForDialogResult(
 		||do
-			startTimer{duration=7200, flags=7, cb=Return}
+			startTimer{duration=7200, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=Return}
 			eventBattle{eventBattleOptionsIndex=30, background=63}
 			if battleFlagGet(64) then goto _0c8a6e end
 			flashScreenColor(32)

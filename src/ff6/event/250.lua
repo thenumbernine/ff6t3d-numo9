@@ -317,7 +317,7 @@ map250_touch0=||do
 	PartySetSolid()
 	mapFlagSet(124, true)
 	eventVars[0] = 0
-	startTimer{duration=14400, flags=7, cb=||do
+	startTimer{duration=14400, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=||do
 		stopTimer(0)
 		mapFlagSet(316, true)
 		objSetScript(0, Return)

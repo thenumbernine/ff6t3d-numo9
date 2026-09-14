@@ -76,7 +76,7 @@ map23_touch2=||do
 	end}
 	setUserControl(true)
 	mapFlagSet(574, true)
-	startTimer{duration=240, flags=2, cb=||do
+	startTimer{duration=240, timerIndex=0, endsBattle=true, cb=||do
 		if not mapFlagGet(574) or mapFlagGet(575) then return end
 		setUserControl(false)
 		stopTimer(0)

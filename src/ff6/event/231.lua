@@ -487,7 +487,7 @@ map231_npc17=||do
 	mapFlagSet(272, true)
 	mapFlagSet(698, true)
 	mapFlagSet(700, true)
-	startTimer{duration=18000, flags=7, cb=||do
+	startTimer{duration=18000, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=||do
 		fadeOut()
 		waitForFade()
 		return _0aba0b()

@@ -1146,21 +1146,24 @@ timers = range(4):mapi(|| {})
 --[[
 args:
 	cb = callback
-	flags = is 4 bits, so each flag for each timer?
-	duration = in frames? 1/60'th of a second?
+	duration = in frames, aka 1/60'th of a second
+	timerIndex = 0-3
+	showInMenu = optional bool
+	endsBattle = optional bool
+	showInMap = optional bool
+	pauseInMenu = optional bool
 --]]
 startTimer=|args|do
-	local flags = args!.flags	-- always has flags, right?
+	local t = timers[1+args!.timerIndex]
 	local duration = args!.duration
-	for i=0,3 do
-		if 0 ~= bit.band(1, bit.rshift(flags, i)) then
-			local t = timers[1+i]
-			t.duration = duration
-			t.startTime = time()
-			t.endTime = t.startTime + duration / 60
-			t.cb = cb
-		end
-	end
+	t.duration = duration
+	t.startTime = time()
+	t.endTime = t.startTime + duration / 60
+	t.showInMenu = args.showInMenu
+	t.endsBattle = args.endsBattle
+	t.showInMap = args.showInMap
+	t.pauseInMenu = args.pauseInMenu
+	t.cb = cb
 end
 
 -- 0-3
