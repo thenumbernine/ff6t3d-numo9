@@ -14,6 +14,7 @@ local anims = require 'anims'
 local battleFlagSize = 37
 local treasureFlagSize = 64
 local mapFlagSize = 224
+-- TODO battleFormationFlagSize = 64
 
 --[[
 what to save?

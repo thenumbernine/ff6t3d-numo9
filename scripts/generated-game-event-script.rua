@@ -53724,6 +53724,8 @@ _0b69b5=||do
 	mapFlagSet(382, false)
 	mapFlagSet(384, false)
 end
+
+-- called by phantom train "look out" & by map145_npc0 "e.s.c.a.p.e..."
 _0b69d8=||do
 	objScript{objIndex=52, cb=|objIndex|do
 		objScrollTo(objIndex)
@@ -53738,6 +53740,7 @@ _0b69d8=||do
 		objScrollTo(objIndex)
 	end}
 end
+
 NotEnoughGP=||do
 	dialog("……Not enough money.", {bottomOfScreen=true})
 end
@@ -61453,7 +61456,6 @@ map151_npc1=||do
 		||do end
 	)
 end
-
 
 _0baced=||do
 	dialog"Look out!"

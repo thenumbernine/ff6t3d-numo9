@@ -68,8 +68,14 @@ stageArgs:insert{
 
 -- used here and in the autogen levels onClientStep
 local entStepShouldBattle = |leader, rateModifier|do
-	local army = leader!.army
-	local client = army!.client
+	local army = leader.army
+	if not army then
+		return print('!!! DANGER !!! Stages.entStepShouldBattle leader lost army !!!\n'..traceback())
+	end
+	local client = army.client
+	if not client then
+		return print('!!! DANGER !!! Stages.entStepShouldBattle leader.army lost client !!!\n'..traceback())
+	end
 	-- encounter rate is based on tile properties (rarely ... but it is at least in the first Narshe & Figaro zones ...)
 	-- and on whether you have charm bangle equipped.
 	client.worldEncounterStepCounter += 192 * (rateModifier or 1) * army:getEncounterRate()

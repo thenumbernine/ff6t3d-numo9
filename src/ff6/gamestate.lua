@@ -339,6 +339,24 @@ local battleVarInc = gameState.battleVarInc := |flagIndex, value| do
 	battleFlagBytes[flagIndex] &= 0xff
 end
 
+
+-- which of the 512 formations you've encountered
+-- for Gau's Rage
+local formationFlagBytes = gameState.formationFlagBytes := {}
+local formationFlagGet = gameState.formationFlagGet := |flagIndex|do
+	return 0 ~= 1 & ((formationFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
+end
+local formationFlagSet = gameState.formationFlagSet := |flagIndex,value| do
+	local k = flagIndex>>3
+	local mask = 1<<(flagIndex&7)
+	formationFlagBytes[k] ??= 0
+	if value then
+		formationFlagBytes[k] |= mask
+	else
+		formationFlagBytes[k] &= ~mask
+	end
+end
+
 -- which of the parties is currently active
 gameState.currentPartyIndex = 1
 
@@ -367,6 +385,9 @@ local characters = gameState.characters := table()
 -- used in src/stages.lua's loadStage args.randomBattleIndex (which is generated-stage-specific)
 -- still autogen-centric
 local formationBattle = gameState.formationBattle := |formationIndex|do
+
+	-- save what battle we've encountered
+	formationFlagSet(formationIndex, true)
 
 	-- push hidden and solid
 	local charPush = {}

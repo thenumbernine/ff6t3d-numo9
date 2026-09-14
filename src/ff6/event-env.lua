@@ -1247,10 +1247,11 @@ assert.index(win.lines, currentLine)
 			-- handle unicodes
 			-- handle commands
 			if match'%[END%]' then
-				-- only close if there were no prompts
+				--[[ only close if there were no prompts
 				if currentPromptIndex == 1 then
 					win:close()
 				end
+				--]]
 				break
 			elseif text:sub(i, i-1+#('”')) == '”' then
 				i += #('”')
