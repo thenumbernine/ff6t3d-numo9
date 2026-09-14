@@ -17,6 +17,22 @@ _0baad9=||do
 	dialog"[SABIN]: But…\nThe greater our number,\nthe slower we can move.\n[PAUSE]Forget it!"
 end
 
+-- called by phantom train "look out" & by map145_npc0 "e.s.c.a.p.e..."
+_0b69d8=||do
+	objScript{objIndex=52, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+	objScript{objIndex=50, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+end
+
 -- map145, map149, map151
 _0baced=||do
 	dialog"Look out!"
