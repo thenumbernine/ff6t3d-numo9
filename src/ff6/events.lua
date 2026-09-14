@@ -145,7 +145,7 @@ require 'ff6.event.gau-dad'(env)
 require 'ff6.event.115'(env)	-- Crazy Old Man's House: Exterior (WoB)
 require 'ff6.event.116'(env)	-- Crazy Old Man's House: Interior
 
-require 'ff6.event.imperial-camp'
+require 'ff6.event.imperial-camp'(env)	-- needs to be before 117, 121, 285
 require 'ff6.event.117'(env)	-- Imperial Camp: On Foot
 require 'ff6.event.119'(env)	-- Imperial Camp: Magitek Armor
 require 'ff6.event.120'(env)	-- Doma Castle: Exterior (Imperial Siege)

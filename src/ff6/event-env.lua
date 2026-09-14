@@ -397,6 +397,10 @@ but sometimes this is called with preceding/interspersed 255's,
 meaning it looks like it is used for rearranging the party?
 
 TODO does this set view.manual = false?
+
+TODO in cyan's intro cutscene it only uses partySetChars(255, 2, 255, 255)
+... no charSetParty's involved
+... which means I gotta make do with it here ...
 --]]
 partySetChars = |...|do
 print('partySetChars', ...)
@@ -1042,9 +1046,33 @@ end
 setMapLayer = ||do end
 refreshMapLayerChanges = ||do end
 changeLayerPriority = |layerIndex|do end
+
 scrollBackgroundLayer = |args|do end
 
-showLamp = |arg|do end
+changeMapPalette=|...|do
+--	print('changeMapPalette', ...)
+end
+
+--[[
+args:
+	fixed
+	first
+	last
+--]]
+tintColors=|args|do end
+
+pixelateScreen=|...|do
+	print('TODO pixelateScreen', ...)
+end
+
+showLamp = |radius|do end
+
+-- args: tile, frame
+setMapAnimationCounter = |args|do end
+
+-- args: tile, speed
+setMapAnimationSpeed = |args|do end
+
 
 playSong = |songIndex| do end
 playSound = |sfxIndex| do end
@@ -1111,14 +1139,6 @@ flashScreenColor = |colorIndex|do
 		flashAmount = 0
 	end)
 end
-
---[[
-args:
-	fixed
-	first
-	last
---]]
-tintColors=|args|do end
 
 timers = range(4):mapi(|| {})
 
@@ -1543,9 +1563,6 @@ end
 disableFixedColorMath=|...|do
 	print('TODO disableFixedColorMath', ...)
 end
-pixelateScreen=|...|do
-	print('TODO pixelateScreen', ...)
-end
 
 --[[
 oops, changePalette functions were off one bit ... here's the ones I have to update:
@@ -1603,10 +1620,6 @@ changeSpritePalette=|args|do
 	elseif args.func == 6 then	-- 'un-dec'
 	elseif args.func == 7 then	-- restore
 	end
-end
-
-changeMapPalette=|...|do
---	print('changeMapPalette', ...)
 end
 
 

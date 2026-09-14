@@ -63,6 +63,8 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	somethingAboutSavePoints_307 = 307,
 	howToRideChocobo = 308,
 
+	ImperialCamp_Scene1 = 337,
+
 	charSwitchFlags = 416,		-- 16 flags, 416-431 - used in charSwitch() based on which characters are present
 	charSwitch_terra = 416,
 	charSwitch_locke = 417,
@@ -392,13 +394,15 @@ local formationBattle = gameState.formationBattle := |formationIndex|do
 print('new script battle -- pushing '..#pushThreads..' threads, leaving '..#threads.threads)
 	-- we should have 1 thread left (or 0 if the main thread is calling this...)
 
-	-- start a new battle
-	local Stage = require 'stage'
-	local battle, monsterArmy = Stage.battleAgainstFormation(gameState.client, formationIndex)
+	xpcall(||do
+		-- start a new battle
+		local Stage = require 'stage'
+		local battle, monsterArmy = Stage.battleAgainstFormation(gameState.client, formationIndex)
 
-	-- wait for battle to finish
-	local join = require 'util'.join
-	join(battle.updateThread)
+		-- wait for battle to finish
+		local join = require 'util'.join
+		join(battle.updateThread)
+	end, |err| print(err..'\n'..traceback()))
 
 	-- TODO this glitches if you start a battle on a touch tile ...
 	-- ... so ... just don't do that ...

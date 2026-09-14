@@ -824,7 +824,7 @@ Stage.placeMonstersAndFightClient = |args|do
 		(leader.standPos + Battle.radius):floor()
 	)
 
-	print('starting battle with: '..args.monsters:mapi(|m| m.name or '(no name)'):concat', ')
+	print('starting battle with: {'..args.monsters:mapi(|m| m.name or '(no name)'):concat', '..'}')
 
 	local canStands = stage.canStands
 	:filteri(|canStand|
@@ -870,7 +870,10 @@ Stage.placeMonstersAndFightClient = |args|do
 		end
 	end
 
-	if #monsterArmy.ents == 0 then return false end
+	if #monsterArmy.ents == 0 then
+print('!!! WARNING !!! Stage.placeMonstersAndFightClient, monsterArmy got 0 ents!')
+		return false
+	end
 
 	-- [[ force only our new monters into our battle
 	local battle = Battle{
@@ -898,6 +901,9 @@ Stage.battleAgainstFormation = |client, formationIndex|do
 	-- .monsters, .exp, .jp ...
 	local getFormationMonsters = require 'monsterstats'.getFormationMonsters
 	local battleArgs = getFormationMonsters(formationIndex)
+	if not battleArgs.monsters or #battleArgs.monsters == 0 then
+		print('!!! WARNING !!! Stage.battleAgainstFormation '..formationIndex..': got no monsters!')
+	end
 	battleArgs.client = client
 	return Stage.placeMonstersAndFightClient(battleArgs)
 end

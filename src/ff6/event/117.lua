@@ -183,7 +183,7 @@ local _0b0c75=||do
 		objSetDir(objIndex, 3)
 	end}
 	dialog"SOLDIER A: Shhhh!\nDo I always have to tell you to keep it down?!\nYou're hopeless…![CLEAR]SOLDIER A: I hate that weirdo, Kefka. I don't even think he's human, not like General Leo…[CLEAR]SOLDIER B: Agreed."
-	mapFlagSet(337, true)
+	mapFlagSet(mapFlagIndex.ImperialCamp_Scene1, true)
 	objScript{objIndex=28, block=true, cb=|objIndex|do
 		sleep(24/15)
 		objMove(objIndex, 1, 1)
@@ -240,7 +240,7 @@ local _0b0c75=||do
 	objSetPal(2, 4)
 	createObj(2)
 	charSetParty(2, 1)
-	mapFlagSet(738, true)
+	mapFlagSet(mapFlagIndex.charInit_cyan, true)
 	charSetParty(5, 0)
 	deleteObj(5)
 	setMap{mapIndex=120, dir=0, pos={0x21, 0x2a}, useStartEvent=true, async=true}
@@ -916,8 +916,7 @@ local _0b0c75=||do
 end
 
 map117_touch0=||do
-	if mapFlagGet(738) then return end
-	if mapFlagGet(337) then return end
+	if mapFlagGet(mapFlagIndex.charInit_cyan) or mapFlagGet(mapFlagIndex.ImperialCamp_Scene1) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 0, 1)
@@ -927,8 +926,7 @@ map117_touch0=||do
 	return _0b0c75()
 end
 map117_touch1=||do
-	if mapFlagGet(738) then return end
-	if mapFlagGet(337) then return end
+	if mapFlagGet(mapFlagIndex.charInit_cyan) or mapFlagGet(mapFlagIndex.ImperialCamp_Scene1) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 1, 1)
@@ -937,8 +935,7 @@ map117_touch1=||do
 	return _0b0c75()
 end
 map117_touch2=||do
-	if mapFlagGet(738) then return end
-	if mapFlagGet(337) then return end
+	if mapFlagGet(mapFlagIndex.charInit_cyan) or mapFlagGet(mapFlagIndex.ImperialCamp_Scene1) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 1, 4)

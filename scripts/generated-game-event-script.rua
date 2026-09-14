@@ -41633,8 +41633,7 @@ local _0b0c75=||do
 end
 
 map117_touch0=||do
-	if mapFlagGet(738) then return end
-	if mapFlagGet(337) then return end
+	if mapFlagGet(738) or mapFlagGet(337) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 0, 1)
@@ -41644,8 +41643,7 @@ map117_touch0=||do
 	_0b0c75()
 end
 map117_touch1=||do
-	if mapFlagGet(738) then return end
-	if mapFlagGet(337) then return end
+	if mapFlagGet(738) or mapFlagGet(337) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 1, 1)
@@ -41654,8 +41652,7 @@ map117_touch1=||do
 	_0b0c75()
 end
 map117_touch2=||do
-	if mapFlagGet(738) then return end
-	if mapFlagGet(337) then return end
+	if mapFlagGet(738) or mapFlagGet(337) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 1, 4)
