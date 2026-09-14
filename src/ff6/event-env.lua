@@ -1145,8 +1145,9 @@ timers = range(4):mapi(|| {})
 
 --[[
 args:
-.cb .flags .duration
-flags is 4 bits, so each flag for each timer?
+	cb = callback
+	flags = is 4 bits, so each flag for each timer?
+	duration = in frames? 1/60'th of a second?
 --]]
 startTimer=|args|do
 	local flags = args!.flags	-- always has flags, right?
@@ -1156,7 +1157,7 @@ startTimer=|args|do
 			local t = timers[1+i]
 			t.duration = duration
 			t.startTime = time()
-			t.endTime = t.startTime + duration
+			t.endTime = t.startTime + duration / 60
 			t.cb = cb
 		end
 	end

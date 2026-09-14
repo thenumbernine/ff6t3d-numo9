@@ -160,7 +160,6 @@ require 'ff6.event.134'(env)	-- Phantom Forest: Fork
 -- (no scripts) require 'ff6.event.135'(env)	-- Phantom Forest: Path to Phantom Train
 -- (no scripts) require 'ff6.event.130'(env)	-- Phantom Forest (Ending)
 
--- (no scripts) require 'ff6.event.139'(env)	-- Phantom Train: Platform (Dead People Get On)
 require 'ff6.event.phantom-train'(env)
 require 'ff6.event.140'(env)	-- Phantom Train: Platform (Party Gets On)
 require 'ff6.event.141'(env)	-- Phantom Train: Exterior (Front Cars)
@@ -173,6 +172,7 @@ require 'ff6.event.151'(env)	-- Phantom Train: Hallway
 require 'ff6.event.152'(env)	-- Phantom Train: Caboose
 require 'ff6.event.153'(env)	-- Phantom Train: Small Rooms
 -- (no scripts) require 'ff6.event.138'(env)	-- Phantom Train: Platform (Party Gets Off)
+-- (no scripts) require 'ff6.event.139'(env)	-- Phantom Train: Platform (Dead People Get On)
 require 'ff6.event.137'(env)	-- Phantom Train: Platform (After Train Leaves)
 
 -- (no scripts) require 'ff6.event.166'(env)	-- Baren Falls: Entrance

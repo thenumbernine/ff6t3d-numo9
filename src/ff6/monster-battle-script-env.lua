@@ -307,7 +307,22 @@ end
 -- TODO what about edge states like zombie, petrify, etc?
 isAlive=|...| not isDead(...)
 
-numEnemiesAlive=|...| do
+numPartyAlive=||do
+	local numAlive = 0
+	local battle = ctx()!.battle
+	for _,army in ipairs(battle.armies) do
+		if army.affiliation == 'good' then
+			for _,ent in ipairs(army.ents) do
+				if not ent:countsTowardsLose() then
+					numAlive += 1
+				end
+			end
+		end
+	end
+	return numAlive
+end
+
+numEnemiesAlive=|| do
 	local numAlive = 0
 	local battle = ctx()!.battle
 	for _,army in ipairs(battle.armies) do
