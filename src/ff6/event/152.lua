@@ -6,8 +6,10 @@ map152_npc0=||do
 	dialog"[SABIN]: What is it?\n[CYAN]: Seems to want to come with us.[CLEAR]Bring it along?\n[PROMPT](Sure)\n[PROMPT](No way)"
 	callForDialogResult(
 		||do
+			-- count party, if count == 4 then complain
 			_0ac5c1()
 			if mapFlagGet(419) then return _0baad9() end
+
 			setCharSwitchFlags(0xde)
 			if mapFlagGet(423) then
 				--_0baccf

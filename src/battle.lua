@@ -1123,10 +1123,8 @@ each has to be called by entCanUseSkill for whether or not it's usable
 --]]
 Battle.entGetPotentialActions = |:,ent|do
 	-- populate with the primary and secondary actions that the player is set to
-	local usableSkills = table{
-		skills.Fight,
-		skills.Item,
-	}
+	local usableSkills = table()
+	usableSkills:insertUnique(skills.Fight)
 
 	-- add the job's primary
 	if ent.job then
@@ -1142,6 +1140,9 @@ Battle.entGetPotentialActions = |:,ent|do
 			end
 		end
 	end
+
+	-- everyone gets item
+	usableSkills:insertUnique(skills.Item)
 
 	return usableSkills
 end

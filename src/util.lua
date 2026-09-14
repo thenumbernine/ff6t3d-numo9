@@ -12,6 +12,13 @@ local applyNamedFields = |t| do
 end
 
 
+--[[
+this is y-flipped from vec2.dirForName
+0 = right
+1 = up
+2 = left
+3 = down
+--]]
 local dirNameForIndex = table{
 	[0] = 'right',
 	'up',

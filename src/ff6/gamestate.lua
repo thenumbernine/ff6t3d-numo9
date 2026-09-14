@@ -36,9 +36,10 @@ local mapFlagBytes = gameState.mapFlagBytes := {}
 
 -- there's 768 map flags, 1024 npc flags, total 1792 bits = 224 bytes
 local mapFlagIndex = gameState.mapFlagIndex := {
-	-- 1 is used for intro tritoch
+	intro_terra = 1,	-- 1 is used for intro tritoch
 	intro_locke = 3,
 	intro_edgar = 4,
+	intro_sabin = 5,
 	intro_shadow = 11,
 
 	LeteRiver_FirstBattle = 25,
@@ -53,6 +54,12 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	-- 118 affects Narshe, affects dialog incl Lone Wolf
 	inWoR = 164,
 	WoBFigaroCastleIsEast = 267,
+
+	partyCount = 292,
+	partyCount_notEmpty = 292,
+	partyCount_bit1 = 293,
+	partyCount_bit0 = 294,
+
 	NarsheGuards1 = 296,
 	NarsheGuards2 = 297,
 	NarsheGuards3 = 298,
@@ -108,6 +115,7 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	rareItem_pendant = 483,
 
 	localControl = 496,			-- 16 flags, 496-511 = local control flags
+	-- (localControl needs to be 'false' for the phantom train caboose scene to play out...)
 
 	-- 559 affects Narshe
 	-- 569 affects Narshe
@@ -362,7 +370,7 @@ local formationBattle = gameState.formationBattle := |formationIndex|do
 
 	-- push hidden and solid
 	local charPush = {}
-	for i,ch in ipairs(characters) do
+	local pushChar = |i, ch|do
 		charPush[i] = {
 			hidden = ch.hidden,
 			solid = ch.solid,
@@ -371,6 +379,11 @@ local formationBattle = gameState.formationBattle := |formationIndex|do
 		ch.hidden = not gameState.client.army.ents:find(ch)
 		ch.solid = true
 	end
+	for i,ch in ipairs(characters) do
+		pushChar(i, ch)
+	end
+	pushChar(#characters+1, gameState.view)
+
 	-- just clear it from npc since we're already saving state outside the entities
 	-- or don't?
 	local npcPush = {}
@@ -427,12 +440,17 @@ print('END script battle, restoring '..#pushThreads..' threads')
 	--]]
 
 	-- pop hidden and solid
-	for i,ch in ipairs(characters) do
+	local popChar = |i, ch|do
 		local pop = charPush[i]
 		ch.hidden = pop.hidden
 		ch.solid = pop.solid
 		ch:setStandPos(pop.standPos:unpack())
 	end
+	for i,ch in ipairs(characters) do
+		popChar(i, ch)
+	end
+	popChar(#characters+1, gameState.view)
+
 	for i,n in ipairs(gameState.currentStage.npcs) do
 		local pop = npcPush[i]
 		n.hidden = pop.hidden

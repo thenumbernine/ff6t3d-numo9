@@ -1078,8 +1078,9 @@ playSong = |songIndex| do end
 playSound = |sfxIndex| do end
 waitForSound = ||do end
 spcInterrupt = ||do end
-fadeInSong = |args|do end	-- TODO
+fadeInSong = |args|do end
 fadeOutSong = |args|do end
+continueSong = ||do end
 fadeInPrevSong = |args|do end
 
 local fadeThread	-- drawThreads
@@ -1406,9 +1407,12 @@ assert.index(win.lines, currentLine)
 		win:doModal()
 		if lastWin then
 			-- TODO this failed ... namely, when first speaking to Banon ...
-			assert.eq(lastWin, win)
+			if lastWin ~= win then
+				print'!!! WARNING !!! win:doModal lastWin ~= win !!! somehow it got replaced...'
+			else
+				lastWin = nil
+			end
 		end
-		lastWin = nil
 	end
 
 	if args?.async then

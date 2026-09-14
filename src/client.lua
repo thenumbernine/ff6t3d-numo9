@@ -433,16 +433,12 @@ Client.BattleWindow.refresh = |:|do
 	else
 		addSkill(skills.Fight)
 
-		local foundItem
 		for _,skill in ipairs(battle:entGetPotentialActions(currentEnt)) do
-			foundItem = foundItem or skill == skills.Item
 			addSkill(skill)
 		end
 
-		-- should everyone get Item?
-		if not foundItem then
-			addSkill(skills.Item)
-		end
+		-- it's already added in Battle:entGetPotentialActions but meh
+		addSkill(skills.Item)
 	end
 
 --[[ TODO pick up ... move-find ... always enabled?
@@ -626,6 +622,9 @@ TileWindow.init = |:,args|do
 
 	self:onMove()
 end
+
+-- did I pick this order for a reason, or should I do 0-3?
+local dirs = {'up', 'down', 'left', 'right'}
 TileWindow.update = |:|do
 	local client = self.client
 	if client:btnp'a' then
@@ -637,7 +636,7 @@ TileWindow.update = |:|do
 		return true
 	end
 	local stage = client:getStage()
-	for _,dirname in ipairs{'up', 'down', 'left', 'right'} do
+	for _,dirname in ipairs(dirs) do
 		if client:btnp(dirname) then
 
 			local view = client.view

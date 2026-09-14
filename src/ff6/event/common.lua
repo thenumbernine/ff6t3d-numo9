@@ -42,30 +42,43 @@ _0a8482=||do
 	setUserControl(true)
 end
 
--- called by blackjack, map6, map55, etc...
+--[[
+(I think...)
+count the # of members in your party
+sets 419 if you have 4
+sets 418 if you have 3
+sets 417 if you have 2
+sets 416 if you have 1
+
+called by blackjack, map6, map55, etc...
+--]]
 _0ac5c1=||do
 	mapFlagSet(292, false)
 	mapFlagSet(293, false)
 	mapFlagSet(294, false)
-	setCharSwitchFlags(0xde)
 
+	setCharSwitchFlags(0xde)
 	for flag=416,429 do
 		if mapFlagGet(flag) then
 			--_0ac680
 			if not mapFlagGet(292) then
-				--_0ac6a9
+				-- bit0 0 -> 1
 				mapFlagSet(292, true)
-			elseif mapFlagGet(293) and not mapFlagGet(294) then
-				mapFlagSet(294, true)
-				--_0ac691
-			elseif not mapFlagGet(293) and mapFlagGet(294) then
-				mapFlagSet(293, true)
-				mapFlagSet(294, false)
 			else
-				--_0ac69e
-				if mapFlagGet(293) or mapFlagGet(294) then return end
-				mapFlagSet(294, true)
+				-- wait if 292 is set then shouldn't we clear it here?
+				if not mapFlagGet(293) and not mapFlagGet(294) then
+					mapFlagSet(294, true)
+				elseif not mapFlagGet(293) and mapFlagGet(294) then
+					mapFlagSet(293, true)
+					mapFlagSet(294, false)
+				elseif mapFlagGet(293) and not mapFlagGet(294) then
+					mapFlagSet(294, true)
+				end
 			end
+			-- it seems like the progression of 294:293:292 in binary is ...
+			-- 000 -> 001 -> 101 -> 011 -> 111 -> ... done?
+			-- maybe 292 is the non-empty flag
+			-- and 293 is msb, 294 is lsb to one minus the count?
 		end
 	end
 
@@ -75,16 +88,17 @@ _0ac5c1=||do
 	mapFlagSet(416, false)
 
 	if mapFlagGet(293) and mapFlagGet(294) then
+		-- party count == 4
 		mapFlagSet(419, true)
-		--_0ac667
 	elseif mapFlagGet(293) and not mapFlagGet(294) then
+		-- party count == 3
 		mapFlagSet(418, true)
-		--_0ac672
-	elseif mapFlagGet(293) or not mapFlagGet(294) then
-		--_0ac67d
-		mapFlagSet(416, true)
-	else
+	elseif not mapFlagGet(293) and mapFlagGet(294) then
+		-- party count == 2
 		mapFlagSet(417, true)
+	else
+		-- party count == 1
+		mapFlagSet(416, true)
 	end
 end
 
