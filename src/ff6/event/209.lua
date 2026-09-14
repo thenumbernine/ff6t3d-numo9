@@ -244,27 +244,24 @@ map209_start=||do
 	deleteObj(17)
 	objSetVisible(17, false)
 	sortObjects()
-	if mapFlagGet(607) then goto _0b5f16 end
-	if mapFlagGet(374) then
-::_0b5f16::
-		mapFlagSet(1160, true)
-		if not mapFlagGet(595) then
-			changeBackgroundPalette{func=7, color=7, intensity=3}
-			changeSpritePalette{func=7, color=7, intensity=3}
-			_0b4928()
-			mapFlagSet(1159, true)
-			mapFlagSet(1167, true)
-			mapFlagSet(1168, true)
-			mapFlagSet(1169, true)
+	if not mapFlagGet(607) and not mapFlagGet(374) then goto _0b5f40 end
+	mapFlagSet(1160, true)
+	if mapFlagGet(595) then goto _0b5f40 end
+	changeBackgroundPalette{func=7, color=7, intensity=3}
+	changeSpritePalette{func=7, color=7, intensity=3}
+	_0b4928()
+	mapFlagSet(1159, true)
+	mapFlagSet(1167, true)
+	mapFlagSet(1168, true)
+	mapFlagSet(1169, true)
 ::_0b5f2e::
-			if mapFlagGet(586) then
-				_0b488c()
-			end
-			if mapFlagGet(593) then
-				changeBackgroundPalette{func=7, color=7, intensity=3}
-			end
-		end
+	if mapFlagGet(586) then
+		_0b488c()
 	end
+	if mapFlagGet(593) then
+		changeBackgroundPalette{func=7, color=7, intensity=3}
+	end
+::_0b5f40::
 	if mapFlagGet(594) then
 		_0b4728()
 	end

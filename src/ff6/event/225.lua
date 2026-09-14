@@ -153,35 +153,35 @@ map225_start=||do
 		if entry == '_0aefd2' then goto _0aefd2 end
 		if entry == '_0aefd7' then goto _0aefd7 end
 		if entry == '_0aefdb' then goto _0aefdb end
-		while true do
-			objMove(objIndex, 0, 1)
-			objMove(objIndex, 3, 5)
+::_0aefca::
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 3, 5)
 ::_0aefcc::
-			objMove(objIndex, 3, 1)
-			objMove(objIndex, 0, 5)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 0, 5)
 ::_0aefce::
-			objMove(objIndex, 0, 3)
-			objMove(objIndex, 0, 3)
+		objMove(objIndex, 0, 3)
+		objMove(objIndex, 0, 3)
 ::_0aefd0::
-			objMove(objIndex, 0, 5)
-			objMove(objIndex, 3, 1)
+		objMove(objIndex, 0, 5)
+		objMove(objIndex, 3, 1)
 ::_0aefd2::
-			objMove(objIndex, 3, 2)
-			sleep(10/15)
-			objMoveDiag(objIndex, 0)
-			objMove(objIndex, 1, 3)
+		objMove(objIndex, 3, 2)
+		sleep(10/15)
+		objMoveDiag(objIndex, 0)
+		objMove(objIndex, 1, 3)
 ::_0aefd7::
-			objMove(objIndex, 0, 2)
-			objMove(objIndex, 3, 1)
-			objMoveDiag(objIndex, 3)
-			objMove(objIndex, 3, 2)
+		objMove(objIndex, 0, 2)
+		objMove(objIndex, 3, 1)
+		objMoveDiag(objIndex, 3)
+		objMove(objIndex, 3, 2)
 ::_0aefdb::
-			objMoveDiag(objIndex, 3)
-			objMove(objIndex, 3, 2)
-			objMoveDiag(objIndex, 3)
-			objSetPos(objIndex, 59, 34)
-			objMove(objIndex, 0, 2)
-		end
+		objMoveDiag(objIndex, 3)
+		objMove(objIndex, 3, 2)
+		objMoveDiag(objIndex, 3)
+		objSetPos(objIndex, 59, 34)
+		objMove(objIndex, 0, 2)
+		goto _0aefca
 	end
 
 	objScript{objIndex=17, cb=|...|_0aefca('_0aefca', ...)}
