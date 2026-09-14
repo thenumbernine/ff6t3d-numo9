@@ -171,4 +171,62 @@ _0b41a5=||do
 	return
 end
 
+-- called from map7, map12
+_0af59d=||do
+	dialog"Change party members?\n[PROMPT] No\n[PROMPT] Yes"
+	callForDialogResult(
+		assert(Return),
+		||do
+			if mapFlagGet(164) then
+				--_0a047d
+				_0acb9f()
+				setUserControl(false)
+				updateParty()
+				setMap{mapIndex=11, dir=3, pos={0x10, 0x08}, useStartEvent=true, async=true}
+				return
+			end
+			_0b0e1c()
+			if mapFlagGet(106) then
+				_0acb9f()
+			end
+			--_0af5bc
+			if not mapFlagGet(106) then
+				--_0af601
+				_0acbaf()
+				_0af61a()
+				charSetParty(1, 1)
+				charSetParty(6, 1)
+				openSelectPartyMenu(1, 66, 0)
+				partySetActive(1)
+				_0acca4()
+			end
+			--_0af5c6
+			updateParty()
+			mapFlagSet(1143, false)
+			mapFlagSet(1144, false)
+			mapFlagSet(1145, false)
+			mapFlagSet(1146, false)
+			mapFlagSet(1147, false)
+			mapFlagSet(1148, false)
+			mapFlagSet(1149, false)
+			mapFlagSet(1150, false)
+			mapFlagSet(1151, false)
+			mapFlagSet(1152, false)
+			mapFlagSet(1153, false)
+			mapFlagSet(1154, false)
+			mapFlagSet(1155, false)
+			mapFlagSet(1156, false)
+			if not mapFlagGet(582) then
+				setMap{mapIndex=7, dir=2, pos={0x0a, 0x1e}, noFadeIn=true, useStartEvent=true, async=true}
+			end
+			if mapFlagGet(582) then
+				setMap{mapIndex=7, dir=0, pos={0x28, 0x10}, noFadeIn=true, useStartEvent=true, async=true}
+			end
+			playSound(44)
+			fadeIn(4)
+			setUserControl(true)
+		end
+	)
+end
+
 end	-- setfenv

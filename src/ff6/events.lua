@@ -189,7 +189,7 @@ require 'ff6.event.163'(env)	-- Mobliz: Mail House
 require 'ff6.event.164'(env)	-- Mobliz: Item Shop
 require 'ff6.event.165'(env)	-- Mobliz: Other Rooms
 
--- TODO Crescent Mountain
+-- Crescent Mountain
 require 'ff6.event.crescent-mountain'(env)
 require 'ff6.event.167'(env)	-- Crescent Mountain: Interior
 require 'ff6.event.168'(env)	-- Crescent Mountain: Exterior
@@ -231,24 +231,30 @@ require 'ff6.event.209'(env)	-- Jidoor: Owzer's House
 
 
 -- maybe this goes further down ...
-require 'ff6.event.floating-continent'(env)
-require 'ff6.event.blackjack-falcon'(env)
+require 'ff6.event.floating-continent'(env)	-- place before map 10
+require 'ff6.event.blackjack-falcon'(env)	-- place before map 3, 6
 require 'ff6.event.3'(env)		-- Empty
-
---[[ TODO everything beneath this line...
 
 -- zozo
 require 'ff6.event.221'(env)	-- Zozo: Exterior
 require 'ff6.event.225'(env)	-- Zozo: Interior
 require 'ff6.event.226'(env)	-- Zozo: Ramuh's Room
 
+-- zozo ramuh 226, cave of sealed gate 391, esper cave, some from thamasa 341
+-- maybe i'll put "Esper World" scripts here too?
+require 'ff6.event.esper-wob'(env)
+
+-- sealed gate cave (called by map226 ramuh's room)
+require 'ff6.event.391'(env)	-- Cave to the Sealed Gate: Gate
+
 -- esper world
-require 'ff6.event.216'(env)	-- Esper World: Doors Closing
 require 'ff6.event.217'(env)	-- Esper World: Exterior
-require 'ff6.event.218'(env)	-- Esper World: Cave to Exit
 require 'ff6.event.219'(env)	-- Esper World: Interior
+require 'ff6.event.218'(env)	-- Esper World: Cave to Exit
+-- (no scripts) require 'ff6.event.216'(env)	-- Esper World: Doors Closing
 
 -- opera house
+require 'ff6.event.opera-house'(env)
 require 'ff6.event.231'(env)	-- Opera House: Theater (WoR)
 require 'ff6.event.232'(env)	-- Opera House: Backstage (Before Opera)
 require 'ff6.event.233'(env)	-- Opera House: Stage (Fight Scene)
@@ -257,14 +263,16 @@ require 'ff6.event.235'(env)	-- Opera House: Stage (Catwalk)
 require 'ff6.event.236'(env)	-- Opera House: Castle
 require 'ff6.event.237'(env)	-- Opera House: Lobby
 require 'ff6.event.238'(env)	-- Opera House: Backstage (During Opera)
-require 'ff6.event.239'(env)	-- Opera House: Stage (Lights Out)
+-- (no scripts) require 'ff6.event.239'(env)	-- Opera House: Stage (Lights Out)
 
 -- blackjack
 require 'ff6.event.6'(env)		-- Blackjack: Exterior
 require 'ff6.event.7'(env)		-- Blackjack: Interior
 require 'ff6.event.8'(env)		-- Blackjack: Parlor
 require 'ff6.event.10'(env)		-- Blackjack: Exterior (Cutscenes)
-require 'ff6.event.13'(env)		-- Blackjack: Exterior (Breaking Apart)
+-- (no scripts) require 'ff6.event.13'(env)		-- Blackjack: Exterior (Breaking Apart)
+
+--[[ TODO everything beneath this line...
 
 -- vector
 require 'ff6.event.240'(env)	-- Vector: Town Exterior (After Train Ride)
@@ -331,7 +339,6 @@ require 'ff6.event.385'(env)	-- Cave to the Sealed Gate: Lava Puzzle
 require 'ff6.event.386'(env)	-- Cave to the Sealed Gate: Save Point
 require 'ff6.event.387'(env)	-- Cave to the Sealed Gate (Unused)
 require 'ff6.event.388'(env)	-- Cave to the Sealed Gate (Unused)
-require 'ff6.event.391'(env)	-- Cave to the Sealed Gate: Gate
 
 -- thamasa
 require 'ff6.event.343'(env)	-- Thamasa: Exterior (WoB, First Time)

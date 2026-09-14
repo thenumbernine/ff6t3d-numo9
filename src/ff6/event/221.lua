@@ -1,0 +1,291 @@
+return |env|do setfenv(1, env)
+---------------- map221_ ----------------
+-- Zozo: Exterior
+
+-- only map221
+local _0a961c=||do
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+		sleep(1/15)
+		objAction(objIndex, 22, false)
+		sleep(1/15)
+		objAction(objIndex, 9, false)
+		sleep(4/15)
+		objDisableAnimation(objIndex)
+		objSetSpeed(objIndex, 3)
+		changeLayerPriority(2)
+	end}
+end
+
+-- only map221
+local _0a962d=||do
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 23, false)
+		objSetSpeed(objIndex, 2)
+		sleep(4/15)
+		objAction(objIndex, 10, false)
+		objJump(objIndex)
+		objMove(objIndex, 0, 1)
+		changeLayerPriority(0)
+		objAction(objIndex, 9, false)
+		objEnableAnimation(objIndex)
+	end}
+	setUserControl(true)
+end
+
+map221_npc18 = assert(MagiciteGhost)
+
+map221_npc7=||do
+	dialog"Zozo!?\nNever heard of it."
+end
+map221_npc8=||do
+	dialog"Great people, here!"
+end
+
+map221_npc9=||do
+	if not mapFlagGet(664) then
+		dialog"This place is dangerous!\nAnd don't you dare think about jumping between buildings!"
+		return
+	end
+	--_0a951d
+	dialog"Climb the stairs of the building with the CAFE sign on it, and you can find a path leading to Mt. Zozo."
+	if mapFlagGet(475) then return end
+	dialog"With this Rust-Rid you can open that door.[CLEAR]Yours for 1000 GP!\n[PROMPT] Yes\n[PROMPT] No"
+	callForDialogResult(
+		||do
+			takeGP(1000)
+			if mapFlagGet(446) then return NotEnoughGP() end
+			playSound(141)
+			dialog"Purchased Rust-Rid!"
+			mapFlagSet(475, true)
+		end,
+		assert(Return)
+	)
+end
+
+map221_npc16=||do
+	objScript{objIndex=33, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 59, 44)
+	end}
+	deleteObj(32)
+	setScreenLocked(true)
+	objScript{objIndex=33, cb=|objIndex|do
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 11)
+		objMoveDiag(objIndex, 11)
+		objMove(objIndex, 0, 8)
+		objSetVisible(objIndex, false)
+	end}
+	sleep(1/2)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		sleep(4/15)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+	end}
+	setScreenLocked(false)
+	mapFlagSet(900, false)
+end
+
+map221_npc10=map221_npc15:=||do
+	dialog"The seconds? They're divisible by 20!"
+end
+
+map221_npc14=||do
+	if not mapFlagGet(475) then
+		dialog"Rusted shut."
+		return
+	end
+	--_0a95be
+	dialog"Rust dissolved."
+	deleteObj(30)
+	mapFlagSet(854, false)
+end
+
+map221_touch0=map221_touch4:=||do
+	if not mapFlagGet(435) then return end
+	_0a961c()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 15, false)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 3, 1)
+		objMoveDiag(objIndex, 9)
+	end}
+	_0a962d()
+end
+map221_touch1=map221_touch5:=||do
+	if not mapFlagGet(433) then return end
+	_0a961c()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 15, true)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 6)
+	end}
+	_0a962d()
+end
+map221_touch2=map221_touch6:=||do
+	if not mapFlagGet(435) then return end
+	_0a961c()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 15, false)
+		objJump(objIndex)
+		objMoveDiag(objIndex, 9)
+	end}
+	_0a962d()
+end
+map221_touch3=map221_touch7:=||do
+	if not mapFlagGet(433) then return end
+	_0a961c()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 15, true)
+		objJump(objIndex)
+		objMoveDiag(objIndex, 6)
+	end}
+	_0a962d()
+end
+
+map221_touch8=||do
+	if mapFlagGet(437) or not mapFlagGet(434) then return end
+	mapFlagSet(437, true)
+	clearOverlay()
+	dialog"Use the crane to go down?\n[PROMPT] Yes\n[PROMPT] No"
+	callForDialogResult(
+		||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				changeLayerPriority(2)
+				objSetSpeed(objIndex, 2)
+				objAction(objIndex, 9, false)
+				sleep(2/15)
+				objDisableAnimation(objIndex)
+				objAction(objIndex, 22, false)
+				objJumpHigh(objIndex)
+				objMove(objIndex, 2, 3)
+				objAction(objIndex, 23, false)
+				objSetSpeed(objIndex, 1)
+			end}
+			objScript{objIndex=16, cb=|objIndex|do
+				objMove(objIndex, 2, 8)
+			end}
+			objScript{objIndex=49, cb=|objIndex|do
+				objMove(objIndex, 2, 8)
+			end}
+			sleep(1/2)
+			objScript{objIndex=18, cb=|objIndex|do
+				objMove(objIndex, 2, 7)
+			end}
+			sleep(1/2)
+			objScript{objIndex=19, cb=|objIndex|do
+				objMove(objIndex, 2, 6)
+			end}
+			sleep(1/2)
+			objScript{objIndex=20, cb=|objIndex|do
+				objMove(objIndex, 2, 5)
+			end}
+			sleep(1/2)
+			objScript{objIndex=21, cb=|objIndex|do
+				objMove(objIndex, 2, 4)
+			end}
+			sleep(1/2)
+			objScript{objIndex=22, cb=|objIndex|do
+				objMove(objIndex, 2, 3)
+			end}
+			sleep(3/4)
+			objWaitFor(49)
+			objScript{objIndex=16, cb=|objIndex|do
+				objMove(objIndex, 0, 8)
+			end}
+			objScript{objIndex=18, cb=|objIndex|do
+				objMove(objIndex, 0, 8)
+			end}
+			objScript{objIndex=19, cb=|objIndex|do
+				objMove(objIndex, 0, 8)
+			end}
+			objScript{objIndex=20, cb=|objIndex|do
+				objMove(objIndex, 0, 8)
+			end}
+			objScript{objIndex=21, cb=|objIndex|do
+				objMove(objIndex, 0, 8)
+			end}
+			objScript{objIndex=22, cb=|objIndex|do
+				objMove(objIndex, 0, 8)
+			end}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 4)
+				objMove(objIndex, 2, 3)
+				objAction(objIndex, 9, false)
+				objEnableAnimation(objIndex)
+				changeLayerPriority(0)
+				objSetSpeed(objIndex, 2)
+			end}
+		end,
+		assert(Return)
+	)
+end
+map221_npc13=||do
+	dialog"Good day, gentle folks.\nCan I be of service?\nI hate fighting, so I'd better let you pass!"
+	battleFlagSet(75, true)
+	eventBattle{eventBattleOptionsIndex=69, background=63}
+	PostBattle()
+	objSetVisible(29, false)
+	battleFlagSet(75, false)
+	mapFlagSet(842, false)
+	fadeIn()
+end
+
+map221_start=||do
+	changeMapPalette(14, 12)
+	changeMapPalette(15, 25)
+	if mapFlagGet(438) then return end
+	objScript{objIndex=26, cb=|objIndex|do
+		repeat
+			sleep(64/15)
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 2)
+			sleep(32/15)
+			objSetSpeed(objIndex, 3)
+			changeLayerPriority(2)
+			objJumpHigh(objIndex)
+			objMove(objIndex, 1, 3)
+			changeLayerPriority(3)
+			sleep(10/15)
+			objSetDir(objIndex, 3)
+			sleep(16/15)
+			changeLayerPriority(2)
+			objJumpHigh(objIndex)
+			objMove(objIndex, 3, 3)
+			changeLayerPriority(3)
+			sleep(8/15)
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 2, 1)
+		until false
+	end}
+	objScript{objIndex=27, cb=|objIndex|do
+		objAction(objIndex, 45, false)
+	end}
+end
+
+end	-- setfenv

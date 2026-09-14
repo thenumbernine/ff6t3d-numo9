@@ -500,6 +500,15 @@ RestoreParty=||do
 	objStatusAnd(52, 0x4000)
 end
 
+-- set party invisible
+-- map8, map341
+_0b39ac=||do
+	objSetVisible(49, false)
+	objSetVisible(50, false)
+	objSetVisible(51, false)
+	objSetVisible(52, false)
+end
+
 --_0ce566:
 GameOver=||do
 	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true, async=true}
@@ -800,6 +809,198 @@ _0b2caa=||do
 	stopTimer(1)
 	stopTimer(2)
 	stopTimer(3)
+end
+
+-- called from map226 (Zozo Ramuh's Room), map219 (Esper World), map317 (Cyan's Dream: 3 Stooges)
+_0acaff=||do
+	SetCharFlagForDir()
+	charSwitch{
+		{2, ||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 1, 1)
+				objMove(objIndex, 2, 1)
+				objSetDir(objIndex, 3)
+			end}
+		end},
+		{0, ||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 1, 1)
+				objMove(objIndex, 0, 1)
+				objSetDir(objIndex, 3)
+			end}
+		end},
+		{1, ||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 0, 1)
+				objSetDir(objIndex, 3)
+			end}
+		end},
+	}
+end
+
+-- called from map238 etc etc
+_0ac807=||do
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 21, false)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+end
+_0ac810=||do
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 21, true)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+end
+_0ad033=||do
+	flashScreenColor(224)
+	sleep(1/4)
+end
+
+-- 218, opera, etc
+_0a9d14=||do
+	createObj(19)
+	objScript{objIndex=19, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 82, 17)
+		objAction(objIndex, 50, false)
+	end}
+	objSetVisible(19, true)
+	sortObjects()
+	sleep(3/4)
+	for i=1,4 do
+		playSound(0)
+		for i=1,18 do
+			changeSpritePalette{func=1, color=7, intensity=3, 32, 47}
+		end
+		for i=1,18 do
+			changeSpritePalette{func=3, color=7, intensity=3, 32, 47}
+		end
+	end
+	sleep(1)
+end
+
+-- called by 8 dragons, map30, _0c17b2, map291
+_0c9ae0=||do
+	for i=1,20 do
+		changeBackgroundPalette{func=1, color=4, intensity=3}
+	end
+	for i=1,20 do
+		changeBackgroundPalette{func=3, color=4, intensity=3}
+	end
+end
+
+-- 8 dragons
+-- 34, 170, 232, 335, 354, 315, 408, 368
+_0c1f9f=||do
+	eventVars[6] = eventVarCmp(eventVars[6], 8)
+	if mapFlagGet(416) then
+		dialog("[TAB 7]7 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
+		eventVars[6] -= 1
+		return
+	end
+	--_0c1fb1
+	eventVars[6] = eventVarCmp(eventVars[6], 7)
+	if mapFlagGet(416) then
+		dialog("[TAB 7]6 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
+		eventVars[6] -= 1
+		return
+	end
+	--_0c1fc3
+	eventVars[6] = eventVarCmp(eventVars[6], 6)
+	if mapFlagGet(416) then
+		dialog("[TAB 7]5 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
+		eventVars[6] -= 1
+		return
+	end
+	--_0c1fd5
+	eventVars[6] = eventVarCmp(eventVars[6], 5)
+	if mapFlagGet(416) then
+		dialog("[TAB 7]4 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
+		eventVars[6] -= 1
+		return
+	end
+	--_0c1fe7
+	eventVars[6] = eventVarCmp(eventVars[6], 4)
+	if mapFlagGet(416) then
+		dialog("[TAB 7]3 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
+		eventVars[6] -= 1
+		return
+	end
+	--_0c1ff9
+	eventVars[6] = eventVarCmp(eventVars[6], 3)
+	if mapFlagGet(416) then
+		dialog("[TAB 7]2 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
+		eventVars[6] -= 1
+		return
+	end
+	--_0c200b
+	eventVars[6] = eventVarCmp(eventVars[6], 2)
+	if mapFlagGet(416) then
+		dialog("[TAB 7]1 dragon left.[END]", {hideBG=true,bottomOfScreen=true})
+		eventVars[6] -= 1
+		return
+	end
+	--_0c201d
+	eventVars[6] = eventVarCmp(eventVars[6], 1)
+	if mapFlagGet(416) then
+		dialog("  Defeated all 8 dragons…[CLEAR]    Dragon Seal broken!!", {hideBG=true,bottomOfScreen=true})
+		eventVars[6] -= 1
+		sleep(1)
+		playSound(134)
+		shakeScreen(246)
+		for i=1,3 do
+			_0c9ae0()
+			sleep(1/2)
+		end
+		sleep(1/2)
+		shakeScreen(244)
+		sleep(1/2)
+		dialog("\n[TAB 5]Received the Magicite\n[TAB 14]“Crusader”!![END]D", {hideBG=true,bottomOfScreen=true})
+		playSound(141)
+		giveEsper(69)
+		setUserControl(true)
+	end
+end
+
+-- 235 (opera house), 399 (solitary island cliff)
+_0ac8f6=||do
+	objScript{objIndex=50, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+end
+
+-- lots, change party member
+_0af61a=||do
+	charSetParty(0, 0)
+	charSetParty(1, 0)
+	charSetParty(2, 0)
+	charSetParty(3, 0)
+	charSetParty(4, 0)
+	charSetParty(5, 0)
+	charSetParty(6, 0)
+	charSetParty(7, 0)
+	charSetParty(8, 0)
+	charSetParty(9, 0)
+	charSetParty(10, 0)
+	charSetParty(11, 0)
+	charSetParty(12, 0)
+	charSetParty(13, 0)
+	charSetParty(14, 0)
+	charSetParty(15, 0)
 end
 
 end	-- setfenv
