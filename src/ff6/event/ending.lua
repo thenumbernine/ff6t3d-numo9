@@ -312,7 +312,21 @@ _0a1afa=||do
 	showPortraitForCharacter(12)
 	mapFlagSet(454, true)
 	setMap{mapIndex=212, zUpper=true, dir=0, pos={0x59, 0x1e}, noFadeIn=true, async=true}
-	error'table: 0x7c0044a3dff0'
+
+	-- error in generation:
+	--error'table: 0x7c0044a3dff0'
+	-- manually inserted:
+	-- technically they are each delayed by one more `goto` than the last, but all run the same loop
+	local _0a1d1e = |objIndex|do
+		while true do
+			objMove(objIndex, 1, 1)
+		end
+	end
+	objScript{objIndex=16, cb=_0a1d1e}
+	objScript{objIndex=17, cb=_0a1d1e}
+	objScript{objIndex=18, cb=_0a1d1e}
+	objScript{objIndex=19, cb=_0a1d1e}
+
 	tintColors{fixed=7, first=4, last=119}
 	for i=1,2 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
@@ -633,7 +647,18 @@ _0a1afa=||do
 	showPortraitForCharacter(11)
 	mapFlagSet(454, true)
 	setMap{mapIndex=213, zUpper=true, dir=0, pos={0x1a, 0x14}, noFadeIn=true, async=true}
-	error'table: 0x7c0044ab8bf8'
+
+	--error'table: 0x7c0044ab8bf8'
+	local _0a1ee1 = |objIndex|do
+		while true do
+			objMove(objIndex, 3, 1)
+		end
+	end
+	objScript{objIndex=16, cb=_0a1ee1}
+	objScript{objIndex=17, cb=_0a1ee1}
+	objScript{objIndex=18, cb=_0a1ee1}
+	objScript{objIndex=19, cb=_0a1ee1}
+
 	tintColors{fixed=7, first=4, last=119}
 	for i=1,2 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
@@ -1200,7 +1225,18 @@ _0a1afa=||do
 		mapFlagSet(454, true)
 		setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true, async=true}
 		deleteObj(21)
-		error'table: 0x7c0044b58520'
+
+		--error'table: 0x7c0044b58520'
+		local _0a241c = |objIndex|do
+			while true do
+				objMove(objIndex, 3, 1)
+			end
+		end
+		objScript{objIndex=16, cb=_0a241c}
+		objScript{objIndex=17, cb=_0a241c}
+		objScript{objIndex=18, cb=_0a241c}
+		objScript{objIndex=19, cb=_0a241c}
+
 		tintColors{fixed=7, first=4, last=119}
 		for i=1,4 do
 			changeBackgroundPalette{func=4, color=7, intensity=3}
@@ -1689,7 +1725,18 @@ _0a2446=||do
 	mapFlagSet(454, true)
 	setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true, async=true}
 	deleteObj(21)
-	error'table: 0x7c0044baa0c8'
+
+	--error'table: 0x7c0044baa0c8'
+	local _0a2588 = |objIndex|do
+		while true do
+			objMove(objIndex, 3, 1)
+		end
+	end
+	objScript{objIndex=16, cb=_0a2588}
+	objScript{objIndex=17, cb=_0a2588}
+	objScript{objIndex=18, cb=_0a2588}
+	objScript{objIndex=19, cb=_0a2588}
+
 	tintColors{fixed=7, first=4, last=119}
 	for i=1,4 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
@@ -1845,7 +1892,18 @@ _0a2446=||do
 	mapFlagSet(454, true)
 	setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true, async=true}
 	deleteObj(21)
-	error'table: 0x7c0044b9e318'
+
+	--error'table: 0x7c0044b9e318'
+	local _0a268d = |objIndex|do
+		while true do
+			objMove(objIndex, 3, 1)
+		end
+	end
+	objScript{objIndex=16, cb=_0a268d}
+	objScript{objIndex=17, cb=_0a268d}
+	objScript{objIndex=18, cb=_0a268d}
+	objScript{objIndex=19, cb=_0a268d}
+
 	tintColors{fixed=7, first=4, last=119}
 	for i=1,6 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
