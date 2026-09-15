@@ -73,6 +73,7 @@ npcAct = |func, npcEnt, playerEnt, client|do
 	end
 
 	-- same as with touch-triggers
+	local army = playerEnt.army
 	if army and army.ents then
 		for _,ent in ipairs(army.ents) do
 			--if ent ~= army.leader then
