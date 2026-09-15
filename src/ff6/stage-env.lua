@@ -78,7 +78,7 @@ npcAct = |func, npcEnt, playerEnt, client|do
 		for _,ent in ipairs(army.ents) do
 			--if ent ~= army.leader then
 			if ent ~= playerEnt then
-				ent:setStandPos(npcEnt.standPos:unpack())
+				ent:setStandPos(playerEnt.standPos:unpack())
 			end
 		end
 	end
