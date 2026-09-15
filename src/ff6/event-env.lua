@@ -1059,10 +1059,6 @@ args:
 --]]
 tintColors=|args|do end
 
-pixelateScreen=|...|do
-	print('TODO pixelateScreen', ...)
-end
-
 showLamp = |radius|do end
 
 -- args: tile, frame
@@ -1128,6 +1124,13 @@ end
 shakeScreen = |arg|do
 print('shakeScreen', arg)
 	gameState.shakeEndTime = time() + .5
+end
+
+-- arg is only ever 1-15
+pixelateScreen=|arg|do
+	-- TODO
+	print('pixelateScreen', arg)
+	shakeScreen(0xf0 | arg)
 end
 
 flashAmount = 0		-- 0 to 1

@@ -134,7 +134,7 @@ for i=0,game.countof(game.characters)-1 do
 
 	for _,field in ipairs{
 		{from=ch.lhand, to='equipLHand'},
-		{from=ch.rhand, to='equipLHand'},
+		{from=ch.rhand, to='equipRHand'},
 		{from=ch.head, to='equipHead'},
 		{from=ch.body, to='equipBody'},
 		{from=ch.relic.s[0], to='equipRelic1'},

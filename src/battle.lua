@@ -1269,12 +1269,9 @@ end
 
 -- TODO this is iterate all non-AI clients now
 Battle.clientiter = |:| do
-	local Client = require 'client'
 	return coroutine.wrap(||do
 		for _,client in ipairs(self:getAllClients()) do
-			if Client:isa(client) then
-				coroutine.yield(client)
-			end
+			coroutine.yield(client)
 		end
 	end)
 end
