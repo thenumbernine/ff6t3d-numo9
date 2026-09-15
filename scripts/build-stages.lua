@@ -402,7 +402,7 @@ these are all outside vs inside flags:
 			sizeX = sizeX + d.length
 		else
 			sizeY = sizeY + d.length
-			y = y + d.length
+			y -= d.length
 		end
 		f:write('\n')
 		f:write('\t\t-- maps['..mapIndex..'].bigdoors['..doorIndex..'] = '..d, '\n')

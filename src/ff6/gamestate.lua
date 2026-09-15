@@ -687,7 +687,15 @@ end
 	end
 
 	if not args.noFadeIn then
+		--[[ hmm, should I be fading out also? and blocking?
+		require 'ff6.event-env'.fadeAmount = 1
 		require 'ff6.event-env'.fadeIn(1)
+		-- hmm this is bailing out too quickly and leaving with epsilon fade
+		-- and that kills lighting
+		--]]
+		-- [[ for now
+		require 'ff6.event-env'.fadeAmount = 0
+		--]]
 	end
 
 	--[[

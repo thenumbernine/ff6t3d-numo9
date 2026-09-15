@@ -44,7 +44,7 @@ return {
 		-- maps[185].bigdoors[1] = {pos={x=15, y=8}, length=0x07, vertical=true, mapIndex=0x1ff, destFacingDir=0x1, unknown_3_6=0x0, dest={x=34, y=9}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(15, 14, 1),
+			pos = vec3(15, 0, 1),
 			size = vec3(1, 8, 1),
 			onPlayerTouch = entranceSetMap{
 				mapIndex = 511,
@@ -56,7 +56,7 @@ return {
 		-- maps[185].bigdoors[2] = {pos={x=0, y=8}, length=0x07, vertical=true, mapIndex=0x1ff, destFacingDir=0x3, unknown_3_6=0x0, dest={x=33, y=9}}
 		TouchTrigger{
 			stage = stage,
-			pos = vec3(0, 14, 1),
+			pos = vec3(0, 0, 1),
 			size = vec3(1, 8, 1),
 			onPlayerTouch = entranceSetMap{
 				mapIndex = 511,
