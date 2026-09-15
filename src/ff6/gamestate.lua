@@ -680,8 +680,10 @@ end
 	if args.showDestName
 	and gameState.currentStage.originalName
 	then
-		-- TODO popup window, show the name, close it after a while, don't interfere with input...
-		require 'ff6.event-env'.dialog(gameState.currentStage.originalName)
+		-- popup window, show the name, close it after a while, don't interfere with input...
+		require 'util'.fork(||do
+			require 'ff6.event-env'.dialog(gameState.currentStage.originalName)
+		end)
 	end
 
 	if not args.noFadeIn then
