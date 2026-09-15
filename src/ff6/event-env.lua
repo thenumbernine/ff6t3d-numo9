@@ -138,7 +138,12 @@ local party_moveCharTo = |charIndex, partyIndex, slotIndex|do
 	for i,p in pairs(gameState.partyCharIndexes) do
 		for j=1,#p do
 			if p[j] == charIndex then
-				p[j] = 255
+				if i == 4 then
+					table.remove(p, j)
+					table.insert(p, 255)
+				else
+					p[j] = 255
+				end
 			end
 		end
 	end
@@ -168,11 +173,12 @@ local party_moveCharTo = |charIndex, partyIndex, slotIndex|do
 				partyArmy.leader = partyArmy.ents[1]
 			end
 			-- otherwise for partyIndex==4 it should already be there
-			return
+			goto done
 		end
 	end
 	error("failed to move char "..charIndex.." to party "..partyIndex)
 
+::done::
 	-- somewhere in here things are going out of sync ...
 	-- so I'll refresh the partyCharIndexes[4] here ...
 	do
