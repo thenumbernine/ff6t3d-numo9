@@ -1120,14 +1120,14 @@ Client.UnitWindow.refresh = |:|do
 					end
 					-- warn if we have more than 4 chars in our party?
 					assert.le(#entArmy.ents, 4, "!!! changing leader of party too big for gamestate...")
-					for j=1,4 do
-						local oent = entArmy.ents[j]
+					for entArmyIndex=1,4 do
+						local oent = entArmy.ents[entArmyIndex]
 						if not oent then
-							gameState.partyCharIndexes![partyIndex][j] = 255
+							gameState.partyCharIndexes![partyIndex][entArmyIndex] = 255
 						else
 							local charIndex = gameState.characters:findi(oent)	-- 1-based
 							assert(charIndex, "found a ent in army that wasn't a character...")
-							gameState.partyCharIndexes![partyIndex][j] = charIndex-1
+							gameState.partyCharIndexes![partyIndex][entArmyIndex] = charIndex-1
 						end
 					end
 				end, |err|print(err..'\n'..traceback()))

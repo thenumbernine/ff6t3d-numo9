@@ -74,9 +74,9 @@ scriptStopUserControl = ||do
 	local gameState = require 'ff6.gamestate'
 	local client = gameState!.client
 	-- on start thread
-	client.canTurnCamera = false
-	client.canControlLeader = false
+	gameState.userControl = false
 	client.view.manual = true
+	gameState.refreshClientControl()
 	for _,ent in ipairs(gameState.characters) do
 		-- reset walk speed ...
 		ent.walkSpeed = 3.25
@@ -172,6 +172,23 @@ local party_moveCharTo = |charIndex, partyIndex, slotIndex|do
 		end
 	end
 	error("failed to move char "..charIndex.." to party "..partyIndex)
+
+	-- somewhere in here things are going out of sync ...
+	-- so I'll refresh the partyCharIndexes[4] here ...
+	do
+		local partyIndex = 4
+		local entArmy = gameState.client.armies[partyIndex]
+		for entArmyIndex=1,16 do
+			local oent = entArmy.ents[entArmyIndex]
+			if not oent then
+				gameState.partyCharIndexes![partyIndex][entArmyIndex] = 255
+			else
+				local charIndex = gameState.characters:findi(oent)	-- 1-based
+				assert(charIndex, "found a ent in army that wasn't a character...")
+				gameState.partyCharIndexes![partyIndex][entArmyIndex] = charIndex-1
+			end
+		end
+	end
 end
 
 --[[
