@@ -1309,6 +1309,7 @@ assert.index(win.lines, currentLine)
 					win:close()
 				end
 				--]]
+				if currentPromptIndex > 1 then break end	-- need this condition or Lete River locks up
 				waitForPause()
 				break
 			elseif text:sub(i, i-1+#('”')) == '”' then
