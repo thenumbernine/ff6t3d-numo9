@@ -5,7 +5,6 @@ local anims = require 'anims'
 local loadStage = require 'stages'.loadStage
 local stageIndexForName = require 'stages'.stageIndexForName
 local BattleEnt = require 'battleent'
-local Army = require 'army'
 local jobs = require 'jobs'
 
 ----------------------------------------------------------------
@@ -36,17 +35,27 @@ scene.startClient = |:, client, loaded|do
 		gameState.currentStage = loadStage(stageIndexForName!["generated maps #5"])
 		client.stage = gameState.currentStage
 
+		-- TODO
+		-- *) no more default army in client
+		-- *) ents don't need to be in an army
+		-- *) client has its own master ent list
+		-- *) ents don't need to be in a stage
+		-- *) ents get alignment, and armies, and clients, and that's hierarchy of determining alignment
+		client.armies = table()
+
 		-- also make dummy armies.
 		-- 1-3 is typical 1-3
 		-- 4 is for characters (on dummy-stage only)
 		-- 5 is for the view entity (same stage as the lead stage)
 		for i=1,5 do
-			client.armies[i] = Army{
+			local Army = require 'army'
+			local army = Army{
 				affiliation = 'good',
 				client = client,
 				-- don't set client tho, cuz that is atm tied to party-follow stuff, and don't do that? idk, it's a mess wip
 				hidden = true,
 			}
+assert.eq(army, client.armies[i])
 		end
 
 		gameState.currentPartyIndex = 1
@@ -148,6 +157,9 @@ print('stage', client.stage.name)
 			assert.len(client.armies[i], 0)
 			client.armies[i] = nil
 		end
+for i,army in ipairs(client.armies) do
+	print('scene.load, #armies['..i..'].ents', #army.ents)
+end
 		assert.len(client.armies, 5)
 
 		-- should we run the loaded map thread?

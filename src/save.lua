@@ -170,331 +170,33 @@ xpcall(||do
   ofs=4423,
   count=1,
   fields={
-    {name="battleFlagByte0", ofs=0, size=1},
-    {name="battleFlagByte1", ofs=1, size=1},
-    {name="battleFlagByte2", ofs=2, size=1},
-    {name="battleFlagByte3", ofs=3, size=1},
-    {name="battleFlagByte4", ofs=4, size=1},
-    {name="battleFlagByte5", ofs=5, size=1},
-    {name="battleFlagByte6", ofs=6, size=1},
-    {name="battleFlagByte7", ofs=7, size=1},
-    {name="battleFlagByte8", ofs=8, size=1},
-    {name="battleFlagByte9", ofs=9, size=1},
-    {name="battleFlagByte10", ofs=10, size=1},
-    {name="battleFlagByte11", ofs=11, size=1},
-    {name="battleFlagByte12", ofs=12, size=1},
-    {name="battleFlagByte13", ofs=13, size=1},
-    {name="battleFlagByte14", ofs=14, size=1},
-    {name="battleFlagByte15", ofs=15, size=1},
-    {name="battleFlagByte16", ofs=16, size=1},
-    {name="battleFlagByte17", ofs=17, size=1},
-    {name="battleFlagByte18", ofs=18, size=1},
-    {name="battleFlagByte19", ofs=19, size=1},
-    {name="battleFlagByte20", ofs=20, size=1},
-    {name="battleFlagByte21", ofs=21, size=1},
-    {name="battleFlagByte22", ofs=22, size=1},
-    {name="battleFlagByte23", ofs=23, size=1},
-    {name="battleFlagByte24", ofs=24, size=1},
-    {name="battleFlagByte25", ofs=25, size=1},
-    {name="battleFlagByte26", ofs=26, size=1},
-    {name="battleFlagByte27", ofs=27, size=1},
-    {name="battleFlagByte28", ofs=28, size=1},
-    {name="battleFlagByte29", ofs=29, size=1},
-    {name="battleFlagByte30", ofs=30, size=1},
-    {name="battleFlagByte31", ofs=31, size=1},
-    {name="battleFlagByte32", ofs=32, size=1},
-    {name="battleFlagByte33", ofs=33, size=1},
-    {name="battleFlagByte34", ofs=34, size=1},
-    {name="battleFlagByte35", ofs=35, size=1},
-    {name="battleFlagByte36", ofs=36, size=1},
-    {name="treasureFlagByte0", ofs=37, size=1},
-    {name="treasureFlagByte1", ofs=38, size=1},
-    {name="treasureFlagByte2", ofs=39, size=1},
-    {name="treasureFlagByte3", ofs=40, size=1},
-    {name="treasureFlagByte4", ofs=41, size=1},
-    {name="treasureFlagByte5", ofs=42, size=1},
-    {name="treasureFlagByte6", ofs=43, size=1},
-    {name="treasureFlagByte7", ofs=44, size=1},
-    {name="treasureFlagByte8", ofs=45, size=1},
-    {name="treasureFlagByte9", ofs=46, size=1},
-    {name="treasureFlagByte10", ofs=47, size=1},
-    {name="treasureFlagByte11", ofs=48, size=1},
-    {name="treasureFlagByte12", ofs=49, size=1},
-    {name="treasureFlagByte13", ofs=50, size=1},
-    {name="treasureFlagByte14", ofs=51, size=1},
-    {name="treasureFlagByte15", ofs=52, size=1},
-    {name="treasureFlagByte16", ofs=53, size=1},
-    {name="treasureFlagByte17", ofs=54, size=1},
-    {name="treasureFlagByte18", ofs=55, size=1},
-    {name="treasureFlagByte19", ofs=56, size=1},
-    {name="treasureFlagByte20", ofs=57, size=1},
-    {name="treasureFlagByte21", ofs=58, size=1},
-    {name="treasureFlagByte22", ofs=59, size=1},
-    {name="treasureFlagByte23", ofs=60, size=1},
-    {name="treasureFlagByte24", ofs=61, size=1},
-    {name="treasureFlagByte25", ofs=62, size=1},
-    {name="treasureFlagByte26", ofs=63, size=1},
-    {name="treasureFlagByte27", ofs=64, size=1},
-    {name="treasureFlagByte28", ofs=65, size=1},
-    {name="treasureFlagByte29", ofs=66, size=1},
-    {name="treasureFlagByte30", ofs=67, size=1},
-    {name="treasureFlagByte31", ofs=68, size=1},
-    {name="treasureFlagByte32", ofs=69, size=1},
-    {name="treasureFlagByte33", ofs=70, size=1},
-    {name="treasureFlagByte34", ofs=71, size=1},
-    {name="treasureFlagByte35", ofs=72, size=1},
-    {name="treasureFlagByte36", ofs=73, size=1},
-    {name="treasureFlagByte37", ofs=74, size=1},
-    {name="treasureFlagByte38", ofs=75, size=1},
-    {name="treasureFlagByte39", ofs=76, size=1},
-    {name="treasureFlagByte40", ofs=77, size=1},
-    {name="treasureFlagByte41", ofs=78, size=1},
-    {name="treasureFlagByte42", ofs=79, size=1},
-    {name="treasureFlagByte43", ofs=80, size=1},
-    {name="treasureFlagByte44", ofs=81, size=1},
-    {name="treasureFlagByte45", ofs=82, size=1},
-    {name="treasureFlagByte46", ofs=83, size=1},
-    {name="treasureFlagByte47", ofs=84, size=1},
-    {name="treasureFlagByte48", ofs=85, size=1},
-    {name="treasureFlagByte49", ofs=86, size=1},
-    {name="treasureFlagByte50", ofs=87, size=1},
-    {name="treasureFlagByte51", ofs=88, size=1},
-    {name="treasureFlagByte52", ofs=89, size=1},
-    {name="treasureFlagByte53", ofs=90, size=1},
-    {name="treasureFlagByte54", ofs=91, size=1},
-    {name="treasureFlagByte55", ofs=92, size=1},
-    {name="treasureFlagByte56", ofs=93, size=1},
-    {name="treasureFlagByte57", ofs=94, size=1},
-    {name="treasureFlagByte58", ofs=95, size=1},
-    {name="treasureFlagByte59", ofs=96, size=1},
-    {name="treasureFlagByte60", ofs=97, size=1},
-    {name="treasureFlagByte61", ofs=98, size=1},
-    {name="treasureFlagByte62", ofs=99, size=1},
-    {name="treasureFlagByte63", ofs=100, size=1},
-    {name="mapFlagByte0", ofs=101, size=1},
-    {name="mapFlagByte1", ofs=102, size=1},
-    {name="mapFlagByte2", ofs=103, size=1},
-    {name="mapFlagByte3", ofs=104, size=1},
-    {name="mapFlagByte4", ofs=105, size=1},
-    {name="mapFlagByte5", ofs=106, size=1},
-    {name="mapFlagByte6", ofs=107, size=1},
-    {name="mapFlagByte7", ofs=108, size=1},
-    {name="mapFlagByte8", ofs=109, size=1},
-    {name="mapFlagByte9", ofs=110, size=1},
-    {name="mapFlagByte10", ofs=111, size=1},
-    {name="mapFlagByte11", ofs=112, size=1},
-    {name="mapFlagByte12", ofs=113, size=1},
-    {name="mapFlagByte13", ofs=114, size=1},
-    {name="mapFlagByte14", ofs=115, size=1},
-    {name="mapFlagByte15", ofs=116, size=1},
-    {name="mapFlagByte16", ofs=117, size=1},
-    {name="mapFlagByte17", ofs=118, size=1},
-    {name="mapFlagByte18", ofs=119, size=1},
-    {name="mapFlagByte19", ofs=120, size=1},
-    {name="mapFlagByte20", ofs=121, size=1},
-    {name="mapFlagByte21", ofs=122, size=1},
-    {name="mapFlagByte22", ofs=123, size=1},
-    {name="mapFlagByte23", ofs=124, size=1},
-    {name="mapFlagByte24", ofs=125, size=1},
-    {name="mapFlagByte25", ofs=126, size=1},
-    {name="mapFlagByte26", ofs=127, size=1},
-    {name="mapFlagByte27", ofs=128, size=1},
-    {name="mapFlagByte28", ofs=129, size=1},
-    {name="mapFlagByte29", ofs=130, size=1},
-    {name="mapFlagByte30", ofs=131, size=1},
-    {name="mapFlagByte31", ofs=132, size=1},
-    {name="mapFlagByte32", ofs=133, size=1},
-    {name="mapFlagByte33", ofs=134, size=1},
-    {name="mapFlagByte34", ofs=135, size=1},
-    {name="mapFlagByte35", ofs=136, size=1},
-    {name="mapFlagByte36", ofs=137, size=1},
-    {name="mapFlagByte37", ofs=138, size=1},
-    {name="mapFlagByte38", ofs=139, size=1},
-    {name="mapFlagByte39", ofs=140, size=1},
-    {name="mapFlagByte40", ofs=141, size=1},
-    {name="mapFlagByte41", ofs=142, size=1},
-    {name="mapFlagByte42", ofs=143, size=1},
-    {name="mapFlagByte43", ofs=144, size=1},
-    {name="mapFlagByte44", ofs=145, size=1},
-    {name="mapFlagByte45", ofs=146, size=1},
-    {name="mapFlagByte46", ofs=147, size=1},
-    {name="mapFlagByte47", ofs=148, size=1},
-    {name="mapFlagByte48", ofs=149, size=1},
-    {name="mapFlagByte49", ofs=150, size=1},
-    {name="mapFlagByte50", ofs=151, size=1},
-    {name="mapFlagByte51", ofs=152, size=1},
-    {name="mapFlagByte52", ofs=153, size=1},
-    {name="mapFlagByte53", ofs=154, size=1},
-    {name="mapFlagByte54", ofs=155, size=1},
-    {name="mapFlagByte55", ofs=156, size=1},
-    {name="mapFlagByte56", ofs=157, size=1},
-    {name="mapFlagByte57", ofs=158, size=1},
-    {name="mapFlagByte58", ofs=159, size=1},
-    {name="mapFlagByte59", ofs=160, size=1},
-    {name="mapFlagByte60", ofs=161, size=1},
-    {name="mapFlagByte61", ofs=162, size=1},
-    {name="mapFlagByte62", ofs=163, size=1},
-    {name="mapFlagByte63", ofs=164, size=1},
-    {name="mapFlagByte64", ofs=165, size=1},
-    {name="mapFlagByte65", ofs=166, size=1},
-    {name="mapFlagByte66", ofs=167, size=1},
-    {name="mapFlagByte67", ofs=168, size=1},
-    {name="mapFlagByte68", ofs=169, size=1},
-    {name="mapFlagByte69", ofs=170, size=1},
-    {name="mapFlagByte70", ofs=171, size=1},
-    {name="mapFlagByte71", ofs=172, size=1},
-    {name="mapFlagByte72", ofs=173, size=1},
-    {name="mapFlagByte73", ofs=174, size=1},
-    {name="mapFlagByte74", ofs=175, size=1},
-    {name="mapFlagByte75", ofs=176, size=1},
-    {name="mapFlagByte76", ofs=177, size=1},
-    {name="mapFlagByte77", ofs=178, size=1},
-    {name="mapFlagByte78", ofs=179, size=1},
-    {name="mapFlagByte79", ofs=180, size=1},
-    {name="mapFlagByte80", ofs=181, size=1},
-    {name="mapFlagByte81", ofs=182, size=1},
-    {name="mapFlagByte82", ofs=183, size=1},
-    {name="mapFlagByte83", ofs=184, size=1},
-    {name="mapFlagByte84", ofs=185, size=1},
-    {name="mapFlagByte85", ofs=186, size=1},
-    {name="mapFlagByte86", ofs=187, size=1},
-    {name="mapFlagByte87", ofs=188, size=1},
-    {name="mapFlagByte88", ofs=189, size=1},
-    {name="mapFlagByte89", ofs=190, size=1},
-    {name="mapFlagByte90", ofs=191, size=1},
-    {name="mapFlagByte91", ofs=192, size=1},
-    {name="mapFlagByte92", ofs=193, size=1},
-    {name="mapFlagByte93", ofs=194, size=1},
-    {name="mapFlagByte94", ofs=195, size=1},
-    {name="mapFlagByte95", ofs=196, size=1},
-    {name="mapFlagByte96", ofs=197, size=1},
-    {name="mapFlagByte97", ofs=198, size=1},
-    {name="mapFlagByte98", ofs=199, size=1},
-    {name="mapFlagByte99", ofs=200, size=1},
-    {name="mapFlagByte100", ofs=201, size=1},
-    {name="mapFlagByte101", ofs=202, size=1},
-    {name="mapFlagByte102", ofs=203, size=1},
-    {name="mapFlagByte103", ofs=204, size=1},
-    {name="mapFlagByte104", ofs=205, size=1},
-    {name="mapFlagByte105", ofs=206, size=1},
-    {name="mapFlagByte106", ofs=207, size=1},
-    {name="mapFlagByte107", ofs=208, size=1},
-    {name="mapFlagByte108", ofs=209, size=1},
-    {name="mapFlagByte109", ofs=210, size=1},
-    {name="mapFlagByte110", ofs=211, size=1},
-    {name="mapFlagByte111", ofs=212, size=1},
-    {name="mapFlagByte112", ofs=213, size=1},
-    {name="mapFlagByte113", ofs=214, size=1},
-    {name="mapFlagByte114", ofs=215, size=1},
-    {name="mapFlagByte115", ofs=216, size=1},
-    {name="mapFlagByte116", ofs=217, size=1},
-    {name="mapFlagByte117", ofs=218, size=1},
-    {name="mapFlagByte118", ofs=219, size=1},
-    {name="mapFlagByte119", ofs=220, size=1},
-    {name="mapFlagByte120", ofs=221, size=1},
-    {name="mapFlagByte121", ofs=222, size=1},
-    {name="mapFlagByte122", ofs=223, size=1},
-    {name="mapFlagByte123", ofs=224, size=1},
-    {name="mapFlagByte124", ofs=225, size=1},
-    {name="mapFlagByte125", ofs=226, size=1},
-    {name="mapFlagByte126", ofs=227, size=1},
-    {name="mapFlagByte127", ofs=228, size=1},
-    {name="mapFlagByte128", ofs=229, size=1},
-    {name="mapFlagByte129", ofs=230, size=1},
-    {name="mapFlagByte130", ofs=231, size=1},
-    {name="mapFlagByte131", ofs=232, size=1},
-    {name="mapFlagByte132", ofs=233, size=1},
-    {name="mapFlagByte133", ofs=234, size=1},
-    {name="mapFlagByte134", ofs=235, size=1},
-    {name="mapFlagByte135", ofs=236, size=1},
-    {name="mapFlagByte136", ofs=237, size=1},
-    {name="mapFlagByte137", ofs=238, size=1},
-    {name="mapFlagByte138", ofs=239, size=1},
-    {name="mapFlagByte139", ofs=240, size=1},
-    {name="mapFlagByte140", ofs=241, size=1},
-    {name="mapFlagByte141", ofs=242, size=1},
-    {name="mapFlagByte142", ofs=243, size=1},
-    {name="mapFlagByte143", ofs=244, size=1},
-    {name="mapFlagByte144", ofs=245, size=1},
-    {name="mapFlagByte145", ofs=246, size=1},
-    {name="mapFlagByte146", ofs=247, size=1},
-    {name="mapFlagByte147", ofs=248, size=1},
-    {name="mapFlagByte148", ofs=249, size=1},
-    {name="mapFlagByte149", ofs=250, size=1},
-    {name="mapFlagByte150", ofs=251, size=1},
-    {name="mapFlagByte151", ofs=252, size=1},
-    {name="mapFlagByte152", ofs=253, size=1},
-    {name="mapFlagByte153", ofs=254, size=1},
-    {name="mapFlagByte154", ofs=255, size=1},
-    {name="mapFlagByte155", ofs=256, size=1},
-    {name="mapFlagByte156", ofs=257, size=1},
-    {name="mapFlagByte157", ofs=258, size=1},
-    {name="mapFlagByte158", ofs=259, size=1},
-    {name="mapFlagByte159", ofs=260, size=1},
-    {name="mapFlagByte160", ofs=261, size=1},
-    {name="mapFlagByte161", ofs=262, size=1},
-    {name="mapFlagByte162", ofs=263, size=1},
-    {name="mapFlagByte163", ofs=264, size=1},
-    {name="mapFlagByte164", ofs=265, size=1},
-    {name="mapFlagByte165", ofs=266, size=1},
-    {name="mapFlagByte166", ofs=267, size=1},
-    {name="mapFlagByte167", ofs=268, size=1},
-    {name="mapFlagByte168", ofs=269, size=1},
-    {name="mapFlagByte169", ofs=270, size=1},
-    {name="mapFlagByte170", ofs=271, size=1},
-    {name="mapFlagByte171", ofs=272, size=1},
-    {name="mapFlagByte172", ofs=273, size=1},
-    {name="mapFlagByte173", ofs=274, size=1},
-    {name="mapFlagByte174", ofs=275, size=1},
-    {name="mapFlagByte175", ofs=276, size=1},
-    {name="mapFlagByte176", ofs=277, size=1},
-    {name="mapFlagByte177", ofs=278, size=1},
-    {name="mapFlagByte178", ofs=279, size=1},
-    {name="mapFlagByte179", ofs=280, size=1},
-    {name="mapFlagByte180", ofs=281, size=1},
-    {name="mapFlagByte181", ofs=282, size=1},
-    {name="mapFlagByte182", ofs=283, size=1},
-    {name="mapFlagByte183", ofs=284, size=1},
-    {name="mapFlagByte184", ofs=285, size=1},
-    {name="mapFlagByte185", ofs=286, size=1},
-    {name="mapFlagByte186", ofs=287, size=1},
-    {name="mapFlagByte187", ofs=288, size=1},
-    {name="mapFlagByte188", ofs=289, size=1},
-    {name="mapFlagByte189", ofs=290, size=1},
-    {name="mapFlagByte190", ofs=291, size=1},
-    {name="mapFlagByte191", ofs=292, size=1},
-    {name="mapFlagByte192", ofs=293, size=1},
-    {name="mapFlagByte193", ofs=294, size=1},
-    {name="mapFlagByte194", ofs=295, size=1},
-    {name="mapFlagByte195", ofs=296, size=1},
-    {name="mapFlagByte196", ofs=297, size=1},
-    {name="mapFlagByte197", ofs=298, size=1},
-    {name="mapFlagByte198", ofs=299, size=1},
-    {name="mapFlagByte199", ofs=300, size=1},
-    {name="mapFlagByte200", ofs=301, size=1},
-    {name="mapFlagByte201", ofs=302, size=1},
-    {name="mapFlagByte202", ofs=303, size=1},
-    {name="mapFlagByte203", ofs=304, size=1},
-    {name="mapFlagByte204", ofs=305, size=1},
-    {name="mapFlagByte205", ofs=306, size=1},
-    {name="mapFlagByte206", ofs=307, size=1},
-    {name="mapFlagByte207", ofs=308, size=1},
-    {name="mapFlagByte208", ofs=309, size=1},
-    {name="mapFlagByte209", ofs=310, size=1},
-    {name="mapFlagByte210", ofs=311, size=1},
-    {name="mapFlagByte211", ofs=312, size=1},
-    {name="mapFlagByte212", ofs=313, size=1},
-    {name="mapFlagByte213", ofs=314, size=1},
-    {name="mapFlagByte214", ofs=315, size=1},
-    {name="mapFlagByte215", ofs=316, size=1},
-    {name="mapFlagByte216", ofs=317, size=1},
-    {name="mapFlagByte217", ofs=318, size=1},
-    {name="mapFlagByte218", ofs=319, size=1},
-    {name="mapFlagByte219", ofs=320, size=1},
-    {name="mapFlagByte220", ofs=321, size=1},
-    {name="mapFlagByte221", ofs=322, size=1},
-    {name="mapFlagByte222", ofs=323, size=1},
-    {name="mapFlagByte223", ofs=324, size=1},
+    {
+      name="battleFlagBytes",
+      ofs=0,
+      count=37,
+      fields={
+        {name="i", ofs=0, size=1},
+      },
+      size=1,
+    },
+    {
+      name="treasureFlagBytes",
+      ofs=37,
+      count=64,
+      fields={
+        {name="i", ofs=0, size=1},
+      },
+      size=1,
+    },
+    {
+      name="mapFlagBytes",
+      ofs=101,
+      count=224,
+      fields={
+        {name="i", ofs=0, size=1},
+      },
+      size=1,
+    },
     {name="currentPartyIndex", ofs=325, size=1},
     {name="partyCharIndexes_1_1", ofs=326, size=1},
     {name="partyCharIndexes_1_2", ofs=327, size=1},
@@ -596,6 +298,7 @@ trace(tstamp(), 'readfields() end')
 --trace(getfenv(0).require'ext.tolua'(o))
 		self.gold = o.gold
 
+		-- reset client.armies before adding them
 		self.armies = table()
 		self.army = nil
 		--[[
@@ -615,22 +318,14 @@ trace(tstamp(), 'readfields() end')
 
 		-- TODO array of non-struct support
 		for i=0,battleFlagSize-1 do
-			gameState.battleFlagBytes[i] = o.gameState[1]['battleFlagByte'..i]
+			gameState.battleFlagBytes[i] = o.gameState[1].battleFlagBytes[i].i
 		end
 		for i=0,treasureFlagSize-1 do
-			gameState.treasureFlagBytes[i] = o.gameState[1]['treasureFlagByte'..i]
+			gameState.treasureFlagBytes[i] = o.gameState[1].treasureFlagBytes[i].i
 		end
 		for i=0,mapFlagSize-1 do
-			gameState.mapFlagBytes[i] = o.gameState[1]['mapFlagByte'..i]
+			gameState.mapFlagBytes[i] = o.gameState[1].mapFlagBytes[i].i
 		end
-
-for i=0,(treasureFlagSize<<3)-1 do
-	if gameState.treasureFlagGet(i) then
-		print('...treasureFlag '..i..' set')
-	end
-end
-
-
 
 		local eventEnv = require 'ff6.event-env'
 		local entForIndex = {}
@@ -710,6 +405,7 @@ end
 					ents = table.values(entsForThisArmy),
 					leader = leader,
 				}
+assert.eq(self.armies[i], army)
 				armiesForIndex[i-1] = army
 			end
 		end
@@ -783,6 +479,17 @@ print('assigning characters['..(1+charIndex)..'] =', army.ents[armyEntIndex].nam
 
 		self:refreshStage(self.stage)
 		--]]
+
+print('Client.load: #client.armies', #self.armies)
+for i,army in ipairs(self.armies) do
+	print('Client.load: #client.armies['..i..'].ents', #self.armies[i].ents)
+end
+if not self.armies[5] then
+	print('Client.load: !!! DANGER !!! lost armies[5], the view-army')
+elseif #self.armies[5].ents == 0 then
+	print('Client.load: !!! DANGER !!! lost armies[5].ents[1], the view-entity')
+end
+
 	end
 
 	Client.save = |:|do
@@ -1049,13 +756,19 @@ trace'!!! how did you get so many units in your team? !!!'
 		reportstructbegin('gameState', 1)
 
 		for i=0,battleFlagSize-1 do
-			pushbyte(gameState.battleFlagBytes[i] or 0, 'battleFlagByte'..i)
+			reportstructbegin('battleFlagBytes', battleFlagSize)
+			pushbyte(gameState.battleFlagBytes[i] or 0, 'i')
+			reportstructend'battleFlagBytes'
 		end
 		for i=0,treasureFlagSize-1 do
-			pushbyte(gameState.treasureFlagBytes[i] or 0, 'treasureFlagByte'..i)
+			reportstructbegin('treasureFlagBytes', treasureFlagSize)
+			pushbyte(gameState.treasureFlagBytes[i] or 0, 'i')
+			reportstructend'treasureFlagBytes'
 		end
 		for i=0,mapFlagSize-1 do
-			pushbyte(gameState.mapFlagBytes[i] or 0, 'mapFlagByte'..i)
+			reportstructbegin('mapFlagBytes', mapFlagSize)
+			pushbyte(gameState.mapFlagBytes[i] or 0, 'i')
+			reportstructend'mapFlagBytes'
 		end
 
 		pushbyte(gameState.currentPartyIndex, 'currentPartyIndex')
@@ -1085,14 +798,14 @@ trace'!!! how did you get so many units in your team? !!!'
 
 
 -- sometimes view gets lost, and if it saves view lost then the save file won't load ...
-print('#client.armies', #self.armies)
+print('Client.save: #client.armies', #self.armies)
 for i,army in ipairs(self.armies) do
-	print('#client.armies['..i..'].ents', #self.armies[i].ents)
+	print('Client.save: #client.armies['..i..'].ents', #self.armies[i].ents)
 end
 if not self.armies[5] then
-	print('!!! DANGER !!! lost armies[5], the view-army')
+	print('Client.save: !!! DANGER !!! lost armies[5], the view-army')
 elseif #self.armies[5].ents == 0 then
-	print('!!! DANGER !!! lost armies[5].ents[1], the view-entity')
+	print('Client.save: !!! DANGER !!! lost armies[5].ents[1], the view-entity')
 end
 -- TODO TODO
 -- when view is lost. view.army still points to armies[5]
