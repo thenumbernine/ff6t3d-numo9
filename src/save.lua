@@ -316,15 +316,18 @@ trace(tstamp(), 'readfields() end')
 		-- also set later, immediately in scene.startClient, but I'm getting a runEvent() error that it's not set ... hmm ...
 		gameState.client = self
 
-		-- TODO array of non-struct support
+		-- these are zero-based. in fact, they are empty by default.
 		for i=0,battleFlagSize-1 do
-			gameState.battleFlagBytes[i] = o.gameState[1].battleFlagBytes[i].i
+			local x = o.gameState[1].battleFlagBytes[i+1].i
+			if x ~= 0 then gameState.battleFlagBytes[i] = x end
 		end
 		for i=0,treasureFlagSize-1 do
-			gameState.treasureFlagBytes[i] = o.gameState[1].treasureFlagBytes[i].i
+			local x = o.gameState[1].treasureFlagBytes[i+1].i
+			if x ~= 0 then gameState.treasureFlagBytes[i] = x end
 		end
 		for i=0,mapFlagSize-1 do
-			gameState.mapFlagBytes[i] = o.gameState[1].mapFlagBytes[i].i
+			local x = o.gameState[1].mapFlagBytes[i+1].i
+			if x ~= 0 then gameState.mapFlagBytes[i] = x end
 		end
 
 		local eventEnv = require 'ff6.event-env'
@@ -455,7 +458,7 @@ assert.eq(self.armies[i], army)
 					gameState.partyCharIndexes[partyIndex][entIndex] = charIndex
 					if charIndex < 16 then
 						gameState.characters[1+charIndex] = army.ents[armyEntIndex]
-print('assigning characters['..(1+charIndex)..'] =', army.ents[armyEntIndex].name, '(vs charstats', require'ff6.charstats'.charNames[1+charIndex], ')')
+print('assigning characters['..charIndex..'] =', army.ents[armyEntIndex].name, '(vs charstats', require'ff6.charstats'.charNames[1+charIndex], ')')
 						armyEntIndex += 1
 					end
 --print('loading partyChartIndexes['..partyIndex..']['..entIndex..'] = '..charIndex, gameState.characters[1+charIndex])

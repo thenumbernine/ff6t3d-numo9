@@ -731,6 +731,8 @@ NarsheDoor.touch = |:,who|do
 	if not army then return end
 	local client = army.client
 	if not client then return end
+	local Client = require 'client'
+	if not Client:isa(client) then return end
 
 	self:delete()
 end
@@ -855,6 +857,8 @@ TouchTrigger.touch = |:,who|do
 	if not army then return end
 	local client = army.client
 	if not client then return end
+	local Client = require 'client'
+	if not Client:isa(client) then return end
 
 --	if who.standPos == who.lastStandPos then return end
 
@@ -916,6 +920,8 @@ Entrance.touch = |:,who|do
 	if not army then return end
 	local client = army.client
 	if not client then return end
+	local Client = require 'client'
+	if not Client:isa(client) then return end
 
 --	if who.standPos == who.lastStandPos then return end
 

@@ -17,6 +17,10 @@ ClientAbs.gold = 0
 ClientAbs.init = |:, args|do
 	args ??= {}
 
+	-- .army is your current army
+	-- .armies[] is all your armies
+	self.armies = table()
+
 	-- client backpack for all controlled armies
 	self.backpack = table()	-- .item and .count
 

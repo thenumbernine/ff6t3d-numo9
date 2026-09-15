@@ -1523,10 +1523,6 @@ Client.init = |:, ...|do
 
 	self.view = View()
 
-	-- .army is your current army
-	-- .armies[] is all your armies
-	self.armies = table()
-
 	-- always make a unique one?
 	self.army = Army{
 		client = self,

@@ -135,9 +135,10 @@ Battle.runBattleTicks = |:|do
 				-- or else another turn will go
 				self.running = false		-- TODO - keep runnig if we're not wait-based
 
+				local Client = require 'client'
 				if ent:getAttributeField'chooseRandomAction' then
 					fork(|| self:chooseRandomAction())
-				elseif not ent.army.client then
+				elseif not Client:isa(ent.army.client) then
 					fork(|| self:runAITurn())
 				else -- client:
 					--[=[ tell the client to start
@@ -188,7 +189,8 @@ Battle.checkEndBattle = |:|do
 			print('team won!')
 			local armyAlive = armiesAlive[1]
 			for _,army in ipairs(armiesDead) do
-				if army.client then
+				local Client = require 'client'
+				if Client:isa(army.client) then
 					--[[ take an item?  nahh... that'd be too harsh
 					local item = table.pickRandom(army.client.items).item
 					army.client:removeItem(item)
@@ -329,8 +331,9 @@ Battle.endBattle = |:|do
 	end
 
 	-- remove monsters after battle
+	local Client = require 'client'
 	for _,army in ipairs(self.armies) do
-		if not army.client then
+		if not Client:isa(army.client) then
 			--[[ invalidates army.ents iterator
 			for _,ent in ipairs(army.ents) do
 				ent:delete()
@@ -454,7 +457,8 @@ Battle.endTurn=|:|do
 		-- clear
 		self.currentEnt = nil
 		-- clear the battle win
-		if currentEnt.army.client then
+		local Client = require 'client'
+		if Client:isa(currentEnt.army.client) then
 			local _ = currentEnt.army.battleWin:refresh()
 		end
 	end
@@ -1402,9 +1406,10 @@ Battle.castSpell = |:, caster, tile, spell|do
 		end
 	end
 
+	local Client = require 'client'
 	if #entsOnTile == 0 then
 		return chooseTileOrUnit'tile'
-	elseif not caster.army.client then
+	elseif not Client:isa(caster.army.client) then
 		return chooseTileOrUnit'unit'
 	else
 --print('calling caster.army.client:prompt...')
@@ -1469,7 +1474,8 @@ print('Battle.stealFrom rare', rare)
 	--	if it's a monster then steal from its backpack
 	--  if it's another client then only steal from equipment
 	local item
-	if not target.army.client then
+	local Client = require 'client'
+	if not Client:isa(target.army.client) then
 		item = table.pickRandom(otherItems)
 print('Battle.stealFrom non-client item', item?.name)
 		otherClient:removeItem(item)

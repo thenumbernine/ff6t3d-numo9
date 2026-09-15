@@ -100,8 +100,8 @@ Army.beginBattle = |:,battle|do
 	self:closeAllWindows()
 
 	local client = self.client
-	if client then
-		local Client = require 'client'
+	local Client = require 'client'
+	if Client:isa(client) then
 		self.battleWin = Client.BattleWindow{client = client}
 	end
 end
@@ -109,7 +109,8 @@ Army.endBattle = |:|do
 	self.battle = nil
 	self.currentEnt = nil
 	local client = self.client
-	if client then
+	local Client = require 'client'
+	if Client:isa(client) then
 		self!.battleWin:close()
 		self.battleWin = nil
 	end
@@ -144,7 +145,8 @@ Army.moveToStage = |:, destStage, destStandPos| do
 		view.center:set(view.destCenter)
 	end
 
-	if client
+	local Client = require 'client'
+	if Client:isa(client)
 	and client.army == self
 	then
 		client:refreshStage(destStage)
