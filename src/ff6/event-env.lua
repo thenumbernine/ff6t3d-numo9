@@ -1307,6 +1307,7 @@ assert.index(win.lines, currentLine)
 					win:close()
 				end
 				--]]
+				waitForPause()
 				break
 			elseif text:sub(i, i-1+#('”')) == '”' then
 				i += #('”')
@@ -1369,8 +1370,8 @@ assert.index(win.lines, currentLine)
 			elseif match'%[KEYPRESS%]' then
 				-- this isn't wait-for-keypress ... ?
 				-- this is is issue-keypress so that the next [END] won't wait?
-				waitForPause()
-				--waitingForPause = false
+				--waitForPause()
+				waitingForPause = false
 			elseif match'%[KEYPRESS (%d+)%]' then
 				-- what is the arg of [KEYPRESS #]?  the key?
 				-- and how come there's always a [KEYPRESS] following?

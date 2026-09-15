@@ -689,8 +689,9 @@ end
 			local Window = require 'window'
 			local win = Window{
 				client = gameState.client,
-				hideCursor = true,
 				noInteraction = true,
+				hideCursor = true,
+				hideBG = true,
 				lines = {
 					gameState.currentStage.originalName,
 				},
