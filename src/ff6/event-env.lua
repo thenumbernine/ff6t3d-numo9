@@ -714,7 +714,17 @@ print('objSetVisible', objIndex, visible)
 			-- esp if it isn't in the current party ...
 			-- hmmmmmmmmmmmmmm
 			-- maybe i should just always keep them in current-stage
-			obj:moveToStage(gameState.client.stage)
+			if obj.stage ~= gameState.client.stage then
+				obj:moveToStage(gameState.client.stage)
+			end
+
+			-- if we're revealing a party member then set position to leader ... ?
+			if obj.army
+			and obj.army.client == gameState.client
+			and obj ~= obj.army.leader
+			then
+				obj:setStandPos(obj.army.leader.standPos:unpack())
+			end
 		end
 	end
 end
