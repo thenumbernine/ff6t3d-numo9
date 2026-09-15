@@ -23,9 +23,10 @@ Battle.radius = 4
 Battle.battles = battles
 
 Battle.init = |:,args|do
-	-- optional
+	-- vanilla ff6 args, optional
 	self.expGiven = args.expGiven
 	self.jpGiven = args.jpGiven
+	self.goldGiven = args.goldGiven
 
 	self.stage = args!.stage
 	if args.bbox then
@@ -254,7 +255,7 @@ Battle.checkEndBattle = |:|do
 	end
 
 
-	-- TODO collect items and gold
+	-- vanilla ff6: collect items and gold
 	--  and exp? or exp per action?  or both at action and at end of battle?
 	-- [[
 	if self.expGiven and self.expGiven > 0 then
@@ -283,6 +284,14 @@ Battle.checkEndBattle = |:|do
 			if ent.job then
 				ent:addJP(self.jpGiven, ent.job)
 			end
+		end
+	end
+	-- vanilla ff6:
+	if self.goldGiven and self.goldGiven > 0 then
+		self:tellClients(winningClients, 'Got '..self.goldGiven..' gold!')
+		-- TODO divide into shares?
+		for _,client in ipairs(winningClients) do
+			client.gold += self.goldGiven
 		end
 	end
 	--]]

@@ -430,7 +430,7 @@ TODO in cyan's intro cutscene it only uses partySetChars(255, 2, 255, 255)
 --]]
 partySetChars = |...|do
 print('partySetChars', ...)
-	partyCharacterIndexes = {...}
+	--partyCharacterIndexes = {...}
 	--[[ first remove all in currentPartyIndex
 	for i=1,4 do
 		party_moveCharTo(gameState.partyCharIndexes[gameState.currentPartyIndex][i], 4)
@@ -441,6 +441,8 @@ print('partySetChars', ...)
 		party_moveCharTo(charIndex, gameState.currentPartyIndex, i==1 and 4 or i-1)
 	end
 	--]]
+	-- I think this method at least sets who is the leader...
+	--  or maybe it rearranges current party members?
 end
 
 -- everything8215's docs say this should "give user control"
