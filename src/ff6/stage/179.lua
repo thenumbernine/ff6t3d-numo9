@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 179 - MT. ZOZO
 return {
 	name = "generated maps #179",
+	originalName = "MT. ZOZO",
+	originalIndex = 179,
 	voxelmap = "generated maps #179",
 	sheet = sheetBlobIndexForName!["generated maps #179"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x480 >> 8),

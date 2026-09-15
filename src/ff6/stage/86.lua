@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 86 - DUNCAN'S HOUSE
 return {
 	name = "generated maps #86",
+	originalName = "DUNCAN'S HOUSE",
+	originalIndex = 86,
 	voxelmap = "generated maps #86",
 	sheet = sheetBlobIndexForName!["generated maps #86"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x500 >> 8),

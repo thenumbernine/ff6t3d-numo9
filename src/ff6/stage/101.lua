@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 101 - MT. KOLTS
 return {
 	name = "generated maps #101",
+	originalName = "MT. KOLTS",
+	originalIndex = 101,
 	voxelmap = "generated maps #101",
 	sheet = sheetBlobIndexForName!["generated maps #101"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0xb80 >> 8),

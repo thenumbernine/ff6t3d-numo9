@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 182 - THAMASA
 return {
 	name = "generated maps #182",
+	originalName = "THAMASA",
+	originalIndex = 182,
 	voxelmap = "generated maps #182",
 	sheet = sheetBlobIndexForName!["generated maps #182"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x80 >> 8),

@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 298 - DARILL'S TOMB/B1
 return {
 	name = "generated maps #298",
+	originalName = "DARILL'S TOMB/B1",
+	originalIndex = 298,
 	voxelmap = "generated maps #298",
 	sheet = sheetBlobIndexForName!["generated maps #298"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x1400 >> 8),

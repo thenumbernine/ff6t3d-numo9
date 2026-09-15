@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 113 - LETE RIVER
 return {
 	name = "generated maps #113",
+	originalName = "LETE RIVER",
+	originalIndex = 113,
 	voxelmap = "generated maps #113",
 	sheet = sheetBlobIndexForName!["generated maps #113"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x380 >> 8),

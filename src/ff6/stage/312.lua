@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 312 - RELICS
 return {
 	name = "generated maps #312",
+	originalName = "RELICS",
+	originalIndex = 312,
 	voxelmap = "generated maps #312",
 	sheet = sheetBlobIndexForName!["generated maps #312"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x500 >> 8),

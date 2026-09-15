@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 414 - SERPENT TRENCH
 return {
 	name = "generated maps #414",
+	originalName = "SERPENT TRENCH",
+	originalIndex = 414,
 	voxelmap = "generated maps #414",
 	sheet = sheetBlobIndexForName!["generated maps #414"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0xb00 >> 8),

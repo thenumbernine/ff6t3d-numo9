@@ -184,7 +184,7 @@ print('gameState.view', gameState.view)
 		gameState.npcFlagsSetHidden()
 
 --[[ should we run the map's start script if it's there?
-		local mapIndex = client.stage.name:match'^generated maps #(%d+)$'
+		local mapIndex = client.stage.originalIndex
 		if mapIndex then mapIndex = tonumber(mapIndex) end
 		if mapIndex then
 			local startFuncName = 'map'..mapIndex..'_start'

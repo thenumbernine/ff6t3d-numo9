@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 173 - CHOCOBO STABLE
 return {
 	name = "generated maps #173",
+	originalName = "CHOCOBO STABLE",
+	originalIndex = 173,
 	voxelmap = "generated maps #173",
 	sheet = sheetBlobIndexForName!["generated maps #173"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x500 >> 8),

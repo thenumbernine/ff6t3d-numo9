@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 5
 return {
 	name = "generated maps #5",
+	originalName = nil,
+	originalIndex = 5,
 	voxelmap = "generated maps #5",
 	sheet = sheetBlobIndexForName!["generated maps #5"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x780 >> 8),

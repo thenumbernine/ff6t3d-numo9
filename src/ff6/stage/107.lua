@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 107 - ENVIRONMENTAL SCIENCE
 return {
 	name = "generated maps #107",
+	originalName = "ENVIRONMENTAL SCIENCE",
+	originalIndex = 107,
 	voxelmap = "generated maps #107",
 	sheet = sheetBlobIndexForName!["generated maps #107"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x1280 >> 8),

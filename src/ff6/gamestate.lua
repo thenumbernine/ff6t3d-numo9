@@ -548,6 +548,7 @@ print('setMap mapIndex='..tostring(mapIndex)
 	..(args.async and ' async' or '')
 	..(args.setParentMap and ' setParentMap' or '')
 	..(args.showDestName and ' showDestName' or '')
+	..(args.noFadeIn and ' noFadeIn' or '')
 	..(args.entrance and ' entrance' or '')
 )
 	local client = gameState.client
@@ -594,7 +595,7 @@ end
 		-- maybe we don't want to hold onto the stage here?
 		-- maybe we just want the index
 		-- maybe we want the stage to unload... (and don't want to hold onto duplicate copies in memory...)
-		gameState.parentMapIndex = tonumber(assert(gameState.currentStage.name:match'^generated maps #(%d+)'))
+		gameState.parentMapIndex = gameState.currentStage.originalIndex
 		if not gameState.parentMapIndex then
 			print("!!! WARNING !!! couldn't determine ff6-map-index from currentStage with name", gameState.currentStage.name)
 		else
@@ -676,8 +677,15 @@ end
 		end
 	end
 
-	if args.showDestName then
+	if args.showDestName
+	and gameState.currentStage.originalName
+	then
 		-- TODO popup window, show the name, close it after a while, don't interfere with input...
+		require 'ff6.event-env'.dialog(gameState.currentStage.originalName)
+	end
+
+	if not args.noFadeIn then
+		require 'ff6.event-env'.fadeIn(1)
 	end
 
 	--[[

@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 246 - WEAPON SHOP
 return {
 	name = "generated maps #246",
+	originalName = "WEAPON SHOP",
+	originalIndex = 246,
 	voxelmap = "generated maps #246",
 	sheet = sheetBlobIndexForName!["generated maps #246"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x500 >> 8),

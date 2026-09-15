@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 64 - ENGINE ROOM
 return {
 	name = "generated maps #64",
+	originalName = "ENGINE ROOM",
+	originalIndex = 64,
 	voxelmap = "generated maps #64",
 	sheet = sheetBlobIndexForName!["generated maps #64"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x300 >> 8),

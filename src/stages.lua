@@ -1403,7 +1403,7 @@ loadStage = |index|do
 	elseif args.worldRandomBattles then
 		assert.eq(stage.onClientStep, nil, "can't randomBattleIndex and onClientStep, TODO just fwd one to the other")
 		-- mapIndex = 0 or 1
-		local mapIndex = assert(tonumber((args.name:match"^generated maps #(%d+)$")))
+		local mapIndex = args.originalIndex
 		assert(mapIndex == 0 or mapIndex == 1, "worldRandomBattles only works for mapIndex 0 or 1, got "..tostring(mapIndex))
 		local terrainForBattleBG = {[0]=0, 1, 2, 1, 0, 3, 0, 0}
 		-- 0-3: <-> {normal, low, high, none}

@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 167 - MT. CRESCENT
 return {
 	name = "generated maps #167",
+	originalName = "MT. CRESCENT",
+	originalIndex = 167,
 	voxelmap = "generated maps #167",
 	sheet = sheetBlobIndexForName!["generated maps #167"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x480 >> 8),

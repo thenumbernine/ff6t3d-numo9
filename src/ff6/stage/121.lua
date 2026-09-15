@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 121 - DOMA CASTLE
 return {
 	name = "generated maps #121",
+	originalName = "DOMA CASTLE",
+	originalIndex = 121,
 	voxelmap = "generated maps #121",
 	sheet = sheetBlobIndexForName!["generated maps #121"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x100 >> 8),

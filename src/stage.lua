@@ -123,6 +123,10 @@ Stage.init = |:, args| do
 	self.useSunlight = args.useSunlight
 	self.drawBackground = args.drawBackground
 	self.voxelmapCullSideFlags = args.voxelmapCullSideFlags
+
+	-- vanilla ff6, won't be there in hand-made voxelmaps
+	self.originalName = args.originalName
+	self.originalIndex = args.originalIndex
 end
 
 -- TODO defaults for oob blocks?

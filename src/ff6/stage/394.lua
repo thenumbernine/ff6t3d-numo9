@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 394 - THE FLOATING LAND
 return {
 	name = "generated maps #394",
+	originalName = "THE FLOATING LAND",
+	originalIndex = 394,
 	voxelmap = "generated maps #394",
 	sheet = sheetBlobIndexForName!["generated maps #394"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x980 >> 8),

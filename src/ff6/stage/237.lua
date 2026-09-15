@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 237 - OPERA HOUSE
 return {
 	name = "generated maps #237",
+	originalName = "OPERA HOUSE",
+	originalIndex = 237,
 	voxelmap = "generated maps #237",
 	sheet = sheetBlobIndexForName!["generated maps #237"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x300 >> 8),

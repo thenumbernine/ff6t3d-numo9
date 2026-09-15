@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 109 - RETURNERS' HIDEOUT
 return {
 	name = "generated maps #109",
+	originalName = "RETURNERS' HIDEOUT",
+	originalIndex = 109,
 	voxelmap = "generated maps #109",
 	sheet = sheetBlobIndexForName!["generated maps #109"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x900 >> 8),

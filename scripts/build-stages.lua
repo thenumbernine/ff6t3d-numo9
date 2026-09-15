@@ -13,6 +13,7 @@ this script is gonna ...
 --]]
 local ffi = require 'ffi'
 local assert = require 'ext.assert'
+local tolua = require 'ext.tolua'
 local path = require 'ext.path'
 local table = require 'ext.table'
 local range = require 'ext.range'
@@ -213,6 +214,8 @@ setfenv(1, require 'ff6.stage-env')
 	f:write('return {\n')
 	-- game args:
 	f:write('\t', 'name = "generated maps #'..mapIndex..'",\n')
+	f:write('\t', 'originalName = '..tolua(name)..',\n')
+	f:write('\t', 'originalIndex = '..mapIndex..',\n')
 	f:write('\t', 'voxelmap = "generated maps #'..mapIndex..'",\n')
 	-- TODO based on tiles
 	f:write('\t', 'sheet = sheetBlobIndexForName!["generated maps #'..mapIndex..'"],\n')

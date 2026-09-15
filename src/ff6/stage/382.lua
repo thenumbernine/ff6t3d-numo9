@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 382 - CAVE TO THE SEALED GATE
 return {
 	name = "generated maps #382",
+	originalName = "CAVE TO THE SEALED GATE",
+	originalIndex = 382,
 	voxelmap = "generated maps #382",
 	sheet = sheetBlobIndexForName!["generated maps #382"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x280 >> 8),

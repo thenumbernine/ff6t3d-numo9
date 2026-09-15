@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 262 - MAGITEK FACTORY
 return {
 	name = "generated maps #262",
+	originalName = "MAGITEK FACTORY",
+	originalIndex = 262,
 	voxelmap = "generated maps #262",
 	sheet = sheetBlobIndexForName!["generated maps #262"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0xc00 >> 8),

@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 20 - NARSHE
 return {
 	name = "generated maps #20",
+	originalName = "NARSHE",
+	originalIndex = 20,
 	voxelmap = "generated maps #20",
 	sheet = sheetBlobIndexForName!["generated maps #20"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x600 >> 8),

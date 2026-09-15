@@ -4,6 +4,8 @@ setfenv(1, require 'ff6.stage-env')
 -- map 106 - BATTLE TACTICS
 return {
 	name = "generated maps #106",
+	originalName = "BATTLE TACTICS",
+	originalIndex = 106,
 	voxelmap = "generated maps #106",
 	sheet = sheetBlobIndexForName!["generated maps #106"],
 	palette = paletteBlobIndexForName!["generated maps #0"] + (0x1280 >> 8),
