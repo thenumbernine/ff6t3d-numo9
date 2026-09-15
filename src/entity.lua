@@ -200,20 +200,20 @@ Entity.setDead = |:,dead|do
 			standPos = self.standPos,
 		}
 		if lastToDie then
-			t.gold = self.army.player.gold
-			self.army.player.gold = 0
+			t.gold = self.army.client.gold
+			self.army.client.gold = 0
 		end
 		for _,equip in ipairs(self.equipFields) do
 			local item = self[equip]
 			if item then
-				self.army.player:removeItem(item)
+				self.army.client:removeItem(item)
 				t:addItem(item)
 			end
 		end
 		if lastToDie then
-			for i=#self.army.player.items,1,-1 do
-				local item = self.army.player.items[i]
-				self.army.player:removeItem(item)
+			for i=#self.army.client.items,1,-1 do
+				local item = self.army.client.items[i]
+				self.army.client:removeItem(item)
 				t:addItem(item)
 			end
 		end
@@ -644,7 +644,7 @@ Light.draw=|:|do
 	local znear, zfar, tanHalfFOV = self.zrange[1], self.zrange[2], self.tanHalfFOV
 	matpush(projMatrixIndex)	-- push proj mat
 	matpush(viewMatrixIndex)	-- push view mat
-	-- set up a torch point light at the player
+	-- set up a torch point light at the client
 	-- TODO lightmap block allocation system ...
 	for lightIndex=0,self.numSides-1 do
 		local lightAddr, lx, ly, lw, lh = Lights:new()

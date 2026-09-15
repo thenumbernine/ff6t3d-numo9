@@ -270,13 +270,13 @@ BattleEnt.init = |:,args|do
 			self[field] = nil
 			if not self:canEquip(field, item) then
 				print("failed to re-equip item "..item.name.." to "..field.." on init")
-				if self.army and self.army.player then
-					self.army.player:addItem(item)
+				if self.army and self.army.client then
+					self.army.client:addItem(item)
 				else
-					print('...no .army.player, tossing item')
+					print('...no .army.client, tossing item')
 				end
 			else
-				-- hmm ... if this successively disequips something else ... then the player will get money back
+				-- hmm ... if this successively disequips something else ... then the client will get money back
 				self:setEquip(field, item)
 			end
 		end
@@ -434,8 +434,8 @@ end
 
 
 --[[
-returns a player's current stat
-it accumulates it with the player's field and all their equipment's fields
+returns a client's current stat
+it accumulates it with the client's field and all their equipment's fields
 	if it's a number then it gets added
 	if it's a table then its integer indexes get set-union'd
 	if it's a boolean then it gets OR'd
@@ -923,7 +923,7 @@ BattleEnt.checkEquip = |:| do
 		local curEquip = self[equipField]
 		if curEquip and not self:canEquip(equipField, curEquip) then
 			self:setEquip(equipField, nil)
-			self.army.player:addItem(curEquip)
+			self.army.client:addItem(curEquip)
 		end
 	end
 end

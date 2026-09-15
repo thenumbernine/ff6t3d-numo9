@@ -4,7 +4,7 @@ local box2 = require 'vec.box2'
 local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
 local Lights = require 'numo9.lights'
-local Player = require 'player'
+local ClientAbs = require 'clientabs'
 local jobs = require 'jobs'
 local View = require 'view'
 local Threads = require 'ext.threads'
@@ -68,7 +68,7 @@ local drawJob = |job, x,y, seq, palBlob, palOfs|do
 end
 
 
-local Client = class()
+local Client = ClientAbs:subclass()
 
 -- terminology ... this should be 'group' or 'team' or 'party' or idk...
 -- this is 4 practically in BattleEnt,
@@ -181,7 +181,7 @@ StatWindow.refresh = |:, field, equip|do
 		end
 	end
 
-	local gold = ent.player?.client?.gold
+	local gold = ent.client?.gold
 	if gold then
 		lines:insert(tostring(gold)..' - gold')
 	end
@@ -1003,7 +1003,7 @@ Client.ChooseEquipItemWindow.init = |:, args| do
 	local nullItem = {name='-None-'}
 	self:setLines(
 		table{{item=nullItem, count=1}}
-		:append(self.army.player.backpack)
+		:append(self.army.client.backpack)
 		:mapi(|entry,i,t| do
 			local item = entry.item
 			local text = item.name..(entry.count == 1 and '' or ' x'..entry.count)
@@ -1016,10 +1016,10 @@ Client.ChooseEquipItemWindow.init = |:, args| do
 				-- grey out unequippable?
 				--disabled = || item and not ent:canEquip(equipField, item),
 				onSelect = ||do
-					self.army.player:addItem(ent[equipField])
+					self.army.client:addItem(ent[equipField])
 					ent:setEquip(equipField, nil)
 
-					self.army.player:removeItem(item)
+					self.army.client:removeItem(item)
 					ent:setEquip(equipField, item)
 
 					equipFieldWindow:refresh()
@@ -1044,8 +1044,8 @@ Client.UseItemWindow.init = |:, args|do
 end
 Client.UseItemWindow.refresh = |:|do
 	local ent = self!.ent
-	local player = self.army.player
-	local backpack = player.backpack
+	local client = self.army.client
+	local backpack = client.backpack
 	self:setLines(backpack:mapi(|entry,i,t| do
 		local item = entry.item
 		if not item.useInMenu then return end
@@ -1056,7 +1056,7 @@ Client.UseItemWindow.refresh = |:|do
 				-- TODO action or something
 				if item?:use(ent) then
 					-- TODO backpack:removeItem
-					player:removeItem(item)
+					client:removeItem(item)
 					self:refresh()
 					self?.onUse()
 				end
@@ -1073,10 +1073,10 @@ Client.DropItemWindow.init = |:, args|do
 end
 Client.DropItemWindow.refresh = |:|do
 	local ent = self!.ent
-	self:setLines(self.army.player.backpack:mapi(|entry,i,t| {
+	self:setLines(self.army.client.backpack:mapi(|entry,i,t| {
 			text = entry.item.name..' x'..entry.count,
 			onSelect = || do
-				ent.army.player:removeItem(item)
+				ent.army.client:removeItem(item)
 				self:refresh()
 			end,
 		}
@@ -1244,8 +1244,8 @@ Client.UnitWindow.refresh = |:|do
 			},
 	}
 	lines:insert{
-		-- TODO instead of use -> player -> item
-		-- how about the old fashioned item -> player (to use on)
+		-- TODO instead of use -> client -> item
+		-- how about the old fashioned item -> client (to use on)
 		text = 'Use Item',
 		onSelect = ||
 			Client.UseItemWindow{
@@ -1270,9 +1270,9 @@ Client.UnitWindow.refresh = |:|do
 			onSelect = || do
 				local newArmy = Army{
 					client = client,
-					-- don't need affiliations if you use player/client objects ...
+					-- don't need affiliations if you use client objects ...
 					affiliation = client.army.affiliation,
-					player = Player(),	-- temp
+					client = ClientAbs(),	-- temp
 				}
 
 				newArmy:addEnt(ent)
@@ -1518,11 +1518,10 @@ Client.MapOptionsWindow.init = |:,args|do
 end
 
 
-Client.init = |:|do
-	self.view = View()
+Client.init = |:, ...|do
+	Client.super.init(self, ...)
 
-	-- holds items and gold, one per client
-	self.player = Player()
+	self.view = View()
 
 	-- .army is your current army
 	-- .armies[] is all your armies
@@ -1545,7 +1544,7 @@ end
 Client.fork = |:, ...| self.drawThreads:add(...)
 
 -- start these as false
--- scenes turn them to 'true' (after cut scene / giving player control)
+-- scenes turn them to 'true' (after cut scene / giving client control)
 Client.canTurnCamera = false
 Client.canControlLeader = false
 
@@ -1859,7 +1858,7 @@ Client.render = |:|do
 	matortho(0, screenWidth, screenHeight, 0)
 
 	-- TODO scene ... scene will be for scripted sequences?  for act-scene play format?
-	-- what about when the player is in control and they are moving between stages?
+	-- what about when the client is in control and they are moving between stages?
 	-- should the scene's .stage be updated?
 	if self.drawBackground then
 		self:drawBackground(screenWidth, screenHeight)
@@ -1888,7 +1887,7 @@ Client.render = |:|do
 	if stage and self.useSunlight then
 		Lights:makeSunLight(stage.size)
 	else
---[[ light on main player only
+--[[ light on main client only
 	if self.useTorch == 2 then
 		Lights.makeSpotLight(
 			-- pos

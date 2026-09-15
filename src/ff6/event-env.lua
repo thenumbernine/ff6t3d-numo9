@@ -29,7 +29,7 @@ when integrating with save(), what to save ...
 - view position? or nah?
 - currentPartyIndex
 - partyCharIndexes ... and maybe a mapping between them and the underlying entity system? or to the client.armies[i].ents[j] ?
-- and then the underlying save-player-armies system
+- and then the underlying save-client-armies system
 --]]
 
 -- ok I'll stuff the generated functions here I guess
@@ -256,14 +256,14 @@ end
 
 giveGP = |gp|do
 	-- is it "give gp" or is it "set gp" ?
-	gameState.client.player.gold += gp
+	gameState.client.gold += gp
 end
 takeGP = |gp|do
-	local player = gameState.client.player
-	if player.gold < gp then
+	local client = gameState.client
+	if client.gold < gp then
 		mapFlagSet(mapFlagIndex.notEnoughGP, true)
 	else
-		player.gold -= gp
+		client.gold -= gp
 	end
 end
 
@@ -281,7 +281,7 @@ giveItem = |item|do
 		error("idk how to giveItem "..tostring(item))
 	end
 	-- TODO which army to add items to?
-	gameState.client.army.player:addItem(item)
+	gameState.client:addItem(item)
 end
 
 userControl = false
@@ -1464,7 +1464,6 @@ openShopMenu = |shopIndex|do
 	end
 
 	local client = gameState.client
-	local player = client.player
 
 	local modifier = 1
 	if shop.modifier then
@@ -1488,7 +1487,7 @@ openShopMenu = |shopIndex|do
 		win:setLines(
 			table{
 				{
-					text = shop.shopType..' shop     you: $'..tostring(client?.player?.gold),
+					text = shop.shopType..' shop     you: $'..tostring(client?.gold),
 					cantSelect = true,
 				},
 				{
@@ -1497,18 +1496,18 @@ openShopMenu = |shopIndex|do
 				},
 			}:append(table.mapi(shop, |itemName| items![itemName])
 			:mapi(|item| do
-				local count = select(2, player.backpack:findi(nil, |entry| entry.item == item))?.count ?? 0
+				local count = select(2, client.backpack:findi(nil, |entry| entry.item == item))?.count ?? 0
 				local itemPrice = math.ceil(item.price * modifier)
 				return {
 					text = 'x'..count..' $'..itemPrice..' '..item.name,
 					onSelect = |win|do
-						if player.gold < itemPrice then
+						if client.gold < itemPrice then
 							fork(||do
 								client:dialog'Not enough GP!'
 							end)
 						else
-							player.gold -= itemPrice
-							player:addItem(item)
+							client.gold -= itemPrice
+							client:addItem(item)
 							refreshWin()
 						end
 					end,

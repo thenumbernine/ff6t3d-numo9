@@ -56,7 +56,7 @@ what to save?
 - armies:
 	- which chars in each army
 
-- player:
+- client:
 	- gold
 	- items	- 256 bytes total
 		- id # (0-255)
@@ -594,7 +594,7 @@ trace(tstamp(), 'readfields() end')
 		end
 
 --trace(getfenv(0).require'ext.tolua'(o))
-		self.player.gold = o.gold
+		self.gold = o.gold
 
 		self.armies = table()
 		self.army = nil
@@ -706,7 +706,7 @@ end
 				-- make army
 				local army = Army{
 					client = self,
-					affiliation = 'good',	-- TODO move affiliation to player
+					affiliation = 'good',	-- TODO move affiliation to client
 					ents = table.values(entsForThisArmy),
 					leader = leader,
 				}
@@ -728,7 +728,7 @@ end
 			end
 		end
 
-		self.player.backpack = table()
+		self.backpack = table()
 		for _,entry in ipairs(o.backpack) do
 			if entry.item ~= 0xffff
 			and entry.count > 0
@@ -737,7 +737,7 @@ end
 				local item = getItem(entry.item)
 				if item then
 					-- TODO if not item then complain?
-					self.player.backpack:insert{
+					self.backpack:insert{
 						item = item,
 						count = entry.count,
 					}
@@ -753,12 +753,14 @@ end
 			if partyIndex <= 4 then
 				local maxEntIndex = partyIndex == 4 and 16 or 4
 				-- enumerate all valid partyCharIndexes <-> those should map to armies[].ents[]
-				local armyEntIndex = 0
+				local armyEntIndex = 1
 				for entIndex=1,maxEntIndex do
 					local charIndex = o.gameState[1]['partyCharIndexes_'..partyIndex..'_'..entIndex]
 					gameState.partyCharIndexes[partyIndex][entIndex] = charIndex
 					if charIndex < 16 then
-						gameState.characters[1+charIndex] = army.ents[armyEntIndex +:= 1]
+						gameState.characters[1+charIndex] = army.ents[armyEntIndex]
+print('assigning characters['..(1+charIndex)..'] =', army.ents[armyEntIndex].name, '(vs charstats', require'ff6.charstats'.charNames[1+charIndex], ')')
+						armyEntIndex += 1
 					end
 --print('loading partyChartIndexes['..partyIndex..']['..entIndex..'] = '..charIndex, gameState.characters[1+charIndex])
 				end
@@ -1005,7 +1007,7 @@ trace'!!! how did you get so many units in your team? !!!'
 				end
 				pushbyte(-1, 'leader')
 			else
-				-- army unit indexes in player ent list
+				-- army unit indexes in client ent list
 				for j=1,Client.maxArmySize do
 					reportstructbegin('ents', Client.maxArmySize)
 					local ent = army.ents[j]
@@ -1025,14 +1027,13 @@ trace'!!! how did you get so many units in your team? !!!'
 		local leadArmyIndex = (self.armies:findi(self.army) or 0) - 1
 		pushbyte(leadArmyIndex, 'leadArmy')
 
-		local player = self.player
-		pushlong(player.gold, 'gold')
+		pushlong(self.gold, 'gold')
 
 		-- ok no hate but ... max # unique items ....
 		local maxBackpack = 256
 		for i=1,maxBackpack do
 			reportstructbegin('backpack', maxBackpack)
-			local entry = player.backpack[i]
+			local entry = self.backpack[i]
 			if entry then
 				pushitem(entry.item, 'item')
 				pushword(entry.count, 'count')

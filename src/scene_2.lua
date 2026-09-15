@@ -63,7 +63,7 @@ client:skipWithX{||do
 	-- but you can subtract-blend across greyscale solid sheets
 -- TODO
 --	fadein(3)
--- TODO prevent camera rotations by player
+-- TODO prevent camera rotations by client
 
 	client:dialog"Wow!!"
 

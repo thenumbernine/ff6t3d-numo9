@@ -3,7 +3,7 @@ TODO rename 'scene' to 'gamemode' or something
 --]]
 local range = require 'ext.range'
 local vec3 = require 'vec.vec3'
-local Player = require 'player'
+local ClientAbs = require 'clientabs'
 local Treasure = require 'treasure'
 local Monster = require 'monster'
 local monsterStats = require 'monsterstats'.monsterStats
@@ -56,7 +56,7 @@ local makeGoodNPC = |stage, canStands|do
 				onAct = BattleEnt.recruitableOnAct,
 				army = Army{
 					affiliation = 'good',	-- TODO more affiliations than this, like teams
-					player = Player(),		-- dummy player for battle-able NPCs
+					client = ClientAbs(),		-- dummy client for battle-able NPCs
 				},
 			}
 		)
@@ -155,7 +155,7 @@ scene.start = |:| do
 				if not formationIndexPlus1 then return end
 				local formationIndex = formationIndexPlus1-1
 
-				-- warp player team to colosseum
+				-- warp client team to colosseum
 				for i,ent in ipairs(client.army.ents) do
 					local dest = vec3(30+i, 47, 0)
 					ent.standPos:set(dest:unpack())
@@ -183,14 +183,14 @@ scene.startClient = |:, client, loaded| do
 	client.useSunlight = self.isDay
 	--client.useSunlight = stageArgs[stageIndexForName!["Narshe"]].useSunlight
 	if not self.isDay then
-		--client.useTorch = 1	-- point light around player
-		client.useTorch = 2	-- spot light on player
+		--client.useTorch = 1	-- point light around client
+		client.useTorch = 2	-- spot light on client
 	end
 
 	-- new game?
 	if not loaded then
-		--client.player:addItems(range(20):mapi(|| table.pickRandom(items)))
-		client.player:addItems(items)
+		--client:addItems(range(20):mapi(|| table.pickRandom(items)))
+		client:addItems(items)
 
 		local npc = makeGoodNPC(self.stage, table{vec3(32,0,0)})
 		client.army:mergeArmy(npc.army)

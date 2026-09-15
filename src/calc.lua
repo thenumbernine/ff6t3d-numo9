@@ -285,7 +285,7 @@ print('Calc: dealDamage weapon=',weapon and weapon.name,' spell=',spell and spel
 
 	local attackIsMagic = spell and not spell.physical
 
-	-- TODO set this to 'true' when a player uses a weapon in battle as an item, thus casting its spell
+	-- TODO set this to 'true' when a client uses a weapon in battle as an item, thus casting its spell
 	local spellFromUseAsItem = false
 
 	local undefendable = (weapon and weapon.undefendable) or (spell and spell.undefendable)

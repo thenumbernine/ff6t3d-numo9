@@ -5,7 +5,7 @@ local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local jobs = require 'jobs'
 local anims = require 'anims'
-local Player = require 'player'
+local ClientAbs = require 'clientabs'
 local Treasure = require 'treasure'
 local View = require 'view'
 local Stage = require 'stage'
@@ -94,7 +94,7 @@ stageArgs:insert{
 		-- TODO make a proper NPC
 		local npcArmy =  Army{
 			affiliation = 'good',
-			player = Player(),
+			client = ClientAbs(),
 		}
 		local NPC = |args|do
 			--args.job ??= jobs.Dancer -- mog for now

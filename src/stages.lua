@@ -8,7 +8,7 @@ local Stage = require 'stage'
 -- all for random monster battles in vanilla game...
 local fork = require 'util'.fork
 local Army = require 'army'
-local Player = require 'player'
+local ClientAbs = require 'clientabs'
 local box3 = require 'vec.box3'
 local Battle = require 'battle'
 local Monster = require 'monster'
@@ -126,7 +126,7 @@ local onClientStepWorld = |:,leader| do
 
 	local monsterArmy = Army{
 		affiliation = 'evil',
-		player = Player(),	-- dummy player for enemies
+		client = ClientAbs(),	-- dummy client for enemies
 	}
 	local battleBox = box3(
 		(leader.standPos - Battle.radius):floor(),

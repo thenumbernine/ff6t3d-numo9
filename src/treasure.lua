@@ -80,9 +80,9 @@ Treasure.onAct=|:,who|do
 		end
 	end
 	for _,item in ipairs(self.items) do
-		who.army.player:addItem(item)
+		who.army.client:addItem(item)
 	end
-	who.army.player.gold += self.gold
+	who.army.client.gold += self.gold
 
 	-- does the treasure have a monster?
 	if self.eventBattleOptionsIndex then

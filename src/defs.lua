@@ -6,7 +6,7 @@ local defs = {}
 -- true means only handle them on turn end
 defs.battleTimedAttributesOnTurnEnd = false
 
--- tick max is 65536.  30 ticks/second is standard, scaled by the player's speed
+-- tick max is 65536.  30 ticks/second is standard, scaled by the client's speed
 defs.battleTicksPerSecond = 250		-- 30
 
 -- max ticks before a turn ends

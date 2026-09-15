@@ -1,7 +1,9 @@
 --[[
-Player will be either ClientPlayer for humans or AIPlayer for enemies
+ClientAbs = abstract-client
 
-Player holds items?
+ClientAbs will be either ClientPlayer for humans or AIPlayer for enemies
+
+ClientAbs holds items?
 
 should Army holds items too?
 should Units hold items too?
@@ -9,27 +11,26 @@ should everyone just have a 'holdsItems' behavior?
 --]]
 local class = require 'ext.class'
 
-local Player = class()
-Player.gold = 0
+local ClientAbs = class()
+ClientAbs.gold = 0
 
-Player.init = |:, args|do
+ClientAbs.init = |:, args|do
 	args ??= {}
 
-	-- player backpack for all controlled armies
+	-- client backpack for all controlled armies
 	self.backpack = table()	-- .item and .count
-	self.client = args.client	-- player vs client ...
 
 	if args.items then self:addItems(args.items) end
 	self.gold = args.gold
 end
 
-Player.addItems = |:, items|do
+ClientAbs.addItems = |:, items|do
 	for _,item in ipairs(items) do
 		self:addItem(item)
 	end
 end
 
-Player.addItem = |:,item, count|do
+ClientAbs.addItem = |:,item, count|do
 	if not item then return end
 	count ??= 1
 	if count <= 0 then return end
@@ -44,7 +45,7 @@ end
 -- removes only one from .backpack
 -- returns:
 --	whether there was something to be removed
-Player.removeItem = |:,item|do
+ClientAbs.removeItem = |:,item|do
 	if not item then return end
 	local index, entry = self.backpack:findi(nil, |entry| entry.item == item)
 	if not entry then return false end
@@ -54,4 +55,4 @@ Player.removeItem = |:,item|do
 	return true
 end
 
-return Player
+return ClientAbs

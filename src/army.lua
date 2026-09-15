@@ -7,8 +7,6 @@ Army.init = |:,args|do
 	args ??= {}
 	self.ents = table()
 
-	self.client = args.client
-
 	-- ok winstack is for clients, but I'm going to make it per-client per-army,
 	-- so this will only exist in armies that are used by clients.
 	self.winstack = table()
@@ -17,15 +15,13 @@ Army.init = |:,args|do
 	-- (it doesn't hide the ents, you gotta .hidden or move them to a hidden stage yourself)
 	self.hidden = args.hidden
 
+	self.client = args.client or self.client
 	if self.client then
 		self.client.armies:insert(self)
-		-- client always has a player, so set that here
-		self.player = self.client.player
 	end
-	self.player = args.player or self.player
-	assert.index(self, 'player', "armies need players for items and gold")
+	assert.index(self, 'client', "armies need .client for items and gold")
 
-	-- TODO move this to player too
+	-- TODO move this to client too
 	self.affiliation = args.affiliation
 
 	if args.ents then
@@ -42,7 +38,7 @@ Army.addEnt = |:,ent|do
 	--[[ wait, not needed, right? this doubles up items...
 	for _,field in ipairs(ent.equipFields) do
 		if ent[field] then
-			self.player:addItem(ent[field])
+			self.client:addItem(ent[field])
 		end
 	end
 	--]]
@@ -65,7 +61,7 @@ Army.removeEnt = |:,ent|do
 			-- TODO should I delete here?
 			-- nah cuz army might have items that the client wants
 
-			-- should all armies have player? human conn vs ai conn?
+			-- should all armies have client? human conn vs ai conn?
 		end
 	end
 end

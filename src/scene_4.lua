@@ -3,7 +3,7 @@ local threads = require 'util'.threads
 local fork = require 'util'.fork
 local sleep = require 'util'.sleep
 local join = require 'util'.join
-local Player = require 'player'
+local ClientAbs = require 'clientabs'
 local loadStage = require 'stages'.loadStage
 local stageIndexForName = require 'stages'.stageIndexForName
 local Army = require 'army'
@@ -29,7 +29,7 @@ scene_4.startClient = |:, client|do
 		job = jobs.BlackMage,
 	}
 
-	local vicksArmy = Army{affiliation='good', player=Player()}
+	local vicksArmy = Army{affiliation='good', client=ClientAbs()}
 	local vicks = BattleEnt(table.union({},
 		charBaselineStats[33],
 		{
@@ -44,7 +44,7 @@ scene_4.startClient = |:, client|do
 		}
 	))
 
-	local wedgeArmy = Army{affiliation='good', player=Player()}
+	local wedgeArmy = Army{affiliation='good', client=ClientAbs()}
 	local wedge = BattleEnt(table.union({},
 		charBaselineStats[34],
 		{
