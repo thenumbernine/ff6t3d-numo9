@@ -1,10 +1,8 @@
 local range = require 'ext.range'
 local vec3 = require 'vec.vec3'
-local Player = require 'player'
 local Treasure = require 'treasure'
 local Monster = require 'monster'
 local monsterStats = require 'monsterstats'.monsterStats
-local Army = require 'army'
 local BattleEnt = require 'battleent'
 local charBaselineStats = require 'charstats'.charBaselineStats
 local expForLevelUp = require 'charstats'.expForLevelUp
@@ -48,10 +46,7 @@ local makeGoodNPC = |stage, canStands|do
 				dirIndex = math.random(0, 3),
 				job = table.pickRandom(jobs),
 				onAct = BattleEnt.recruitableOnAct,
-				army = Army{
-					affiliation = 'good',	-- TODO more affiliations than this, like teams
-					player = Player(),		-- dummy player for battle-able NPCs
-				},
+				affiliation = 'good',
 			}
 		)
 	)
@@ -119,10 +114,7 @@ scene_1.start = |:| do
 					stage = self.stage,
 					standPos = findPos(self.stage.canStands),
 					dirIndex = math.random(0, 3),
-					army = Army{
-						affiliation = 'evil'..math.random(4),
-						player = Player(),	-- dummy player for enemies
-					},
+					affiliation = 'evil'..math.random(4),
 				}
 			)
 		)
@@ -164,8 +156,8 @@ scene_1.startClient = |:, client, loaded| do
 
 	-- new game?
 	if not loaded then
-		--client.player:addItems(range(20):mapi(|| table.pickRandom(items)))
-		client.player:addItems(items)
+		--client:addItems(range(20):mapi(|| table.pickRandom(items)))
+		client:addItems(items)
 
 		local npc = makeGoodNPC(self.stage, self.stage.canStands)
 		client.army:mergeArmy(npc.army)

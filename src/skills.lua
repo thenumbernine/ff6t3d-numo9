@@ -20,7 +20,7 @@ local createSubSkillForItem = |item| {
 }
 
 local canUseSubSkillItem = |:, subskill, ent|
-	ent.army.player.backpack:findi(nil, |entry|
+	ent.army.client.backpack:findi(nil, |entry|
 		entry.item == subskill.item)
 
 -- spell-centric subskills
@@ -126,7 +126,7 @@ local skills = table{
 			-- assert the item is there?
 			local item = args.subskill.item
 
-			if args.ent.army.player:removeItem(item) then
+			if args.ent.army.client:removeItem(item) then
 				args.battle:useItemOnTile(args.ent, item, args.tile)
 			else
 				print("in battle tried to remove an item we didn't have: "..tostring(args.subskill?.name))
@@ -286,10 +286,10 @@ local skills = table{
 			for _,targetEnt in ipairs(targetEnts) do
 				-- TODO prompt user to choose
 				local gp = 0
-				if args.ent.army.player.gold > 0 then
-					gp = math.random(math.floor(args.ent.army.player.gold * .1))
+				if args.ent.army.client.gold > 0 then
+					gp = math.random(math.floor(args.ent.army.client.gold * .1))
 				end
-				args.ent.army.player.gold -= gp
+				args.ent.army.client.gold -= gp
 				calc:adjustPoints(targetEnt, gp)
 			end
 		end,

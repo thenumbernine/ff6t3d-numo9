@@ -126,7 +126,7 @@ local onClientStepWorld = |:,leader| do
 
 	local monsterArmy = Army{
 		affiliation = 'evil',
-		player = Player(),	-- dummy player for enemies
+		client = Player(),	-- dummy player for enemies
 	}
 	local battleBox = box3(
 		(leader.standPos - Battle.radius):floor(),

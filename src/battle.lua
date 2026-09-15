@@ -147,9 +147,9 @@ Battle.runBattleTicks = |:|do
 					local usableFlags = table.mapi(actionNames, |actionName| ((self:entCanUseSkill(ent, actionName))))
 					-- TODO - ensure absolutely that the current ent has already been set
 					-- sure, it's called ten lines up, but what with threads and what not...
-					self.currentEnt.player.serverConn:netcall{
+					self.currentEnt.client.serverConn:netcall{
 						'battleStartTurn',
-						self.currentEnt.player.serverConn:validateBattleIndex(self),
+						self.currentEnt.client.serverConn:validateBattleIndex(self),
 						actionNames,
 						usableFlags,
 					}
@@ -188,18 +188,18 @@ Battle.checkEndBattle = |:|do
 			print('team won!')
 			local armyAlive = armiesAlive[1]
 			for _,army in ipairs(armiesDead) do
-				if army.player then
+				if army.client then
 					--[[ take an item?  nahh... that'd be too harsh
-					local item = table.pickRandom(army.player.items).item
-					army.player:removeItem(item)
-					armyAlive.player:addItem(item)
+					local item = table.pickRandom(army.client.items).item
+					army.client:removeItem(item)
+					armyAlive.client:addItem(item)
 					--]]
 
 					-- todo - avg level
 					assert.index(armyAlive.ents, 1)
-					local goldtaken = math.random(math.min(army.player.gold, 50 * armyAlive.ents[1].level))
-					army.player.gold -= goldtaken
-					armyAlive.player.gold += goldtaken
+					local goldtaken = math.random(math.min(army.client.gold, 50 * armyAlive.ents[1].level))
+					army.client.gold -= goldtaken
+					armyAlive.client.gold += goldtaken
 				end
 			end
 		else
@@ -1424,19 +1424,19 @@ Battle.castSpell = |:, caster, tile, spell|do
 end
 
 Battle.stealFrom = |:, target, thief|do
-	local otherPlayer = target?.army?.player
-	if not otherPlayer then
-print('Battle.stealFrom - otherPlayer missing')
+	local otherClient = target?.army?.client
+	if not otherClient then
+print('Battle.stealFrom - otherClient missing')
 		return
 	end
 
 	-- if the monster doesn't have any items then bail ...
 	local otherItems = table()
-	for _,entry in ipairs(otherPlayer.backpack or {}) do
+	for _,entry in ipairs(otherClient.backpack or {}) do
 		otherItems:append(table{entry.item}:rep(entry.count))	-- lazy
 	end
 	if #otherItems <= 0 then
-print('Battle.stealFrom - otherPlayer has no items')
+print('Battle.stealFrom - otherClient has no items')
 		return
 	end
 
@@ -1472,14 +1472,14 @@ print('Battle.stealFrom rare', rare)
 	if not target.army.client then
 		item = table.pickRandom(otherItems)
 print('Battle.stealFrom non-client item', item?.name)
-		otherPlayer:removeItem(item)
-		thief.army.player:addItem(item)
+		otherClient:removeItem(item)
+		thief.army.client:addItem(item)
 	else
 		local equipField = table.pickRandom(BattleEnt.equipFields)
 		local item = target[equipField]
 print('Battle.stealFrom client equipField', equipField, 'item', item?.name)
 		target:setEquip(equipField, nil)
-		thief.army.player:addItem(item)
+		thief.army.client:addItem(item)
 	end
 
 	-- hmm popups ... should be used for stealing, for casting spells, ...

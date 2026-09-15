@@ -5,11 +5,9 @@ local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local jobs = require 'jobs'
 local anims = require 'anims'
-local Player = require 'player'
 local Treasure = require 'treasure'
 local View = require 'view'
 local Stage = require 'stage'
-local Army = require 'army'
 local BattleEnt = require 'battleent'
 local items = require 'items'
 
@@ -91,11 +89,6 @@ stageArgs:insert{
 		local gameState = {}
 
 
-		-- TODO make a proper NPC
-		local npcArmy =  Army{
-			affiliation = 'good',
-			player = Player(),
-		}
 		local NPC = |args|do
 			--args.job ??= jobs.Dancer -- mog for now
 			args.anim ??= anims.scholar
@@ -105,7 +98,7 @@ stageArgs:insert{
 			args.palette = paletteBlobIndexForName!['Characters #1'] + (paletteIndex >> 4)
 			args.paletteOffset = (paletteIndex & 0xf) << 4
 
-			args.army = npcArmy
+			args.affiliation = 'good',
 			-- TODO make a proper NPC non-battle-entity class that can walk and talk
 			-- or make battle a behavior/component
 			return BattleEnt(args)
@@ -248,7 +241,7 @@ BattleEnt{
 	standPos = map104pos(109, 49, 0),
 	--palette=0,
 	job = jobs.Ghost,
-	army = npcArmy,
+	affiliation = 'good',
 	dirIndex = getDirFromFF6(2),
 	wanderIdle = true,
 	walkSpeed = getWalkSpeedFromFF6(1),

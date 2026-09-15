@@ -63,8 +63,8 @@ clients = {}	-- key = connID
 
 -- FC API:
 onconnect=|connID|do
-	local Client = require 'client'
-	local client = Client()
+	local ConnClient = require 'connclient'
+	local client = ConnClient()
 	clients[connID] = client
 
 	-- TODO test persist file for contents to see if theres a file to load

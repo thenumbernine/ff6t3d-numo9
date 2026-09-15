@@ -56,7 +56,7 @@ what to save?
 - armies:
 	- which chars in each army
 
-- player:
+- client:
 	- gold
 	- items	- 256 bytes total
 		- id # (0-255)
@@ -594,7 +594,7 @@ trace(tstamp(), 'readfields() end')
 		end
 
 --trace(getfenv(0).require'ext.tolua'(o))
-		self.player.gold = o.gold
+		self.gold = o.gold
 
 		self.armies = table()
 		self.army = nil
@@ -728,7 +728,7 @@ end
 			end
 		end
 
-		self.player.backpack = table()
+		self.backpack = table()
 		for _,entry in ipairs(o.backpack) do
 			if entry.item ~= 0xffff
 			and entry.count > 0
@@ -737,7 +737,7 @@ end
 				local item = getItem(entry.item)
 				if item then
 					-- TODO if not item then complain?
-					self.player.backpack:insert{
+					self.backpack:insert{
 						item = item,
 						count = entry.count,
 					}
@@ -1025,14 +1025,13 @@ trace'!!! how did you get so many units in your team? !!!'
 		local leadArmyIndex = (self.armies:findi(self.army) or 0) - 1
 		pushbyte(leadArmyIndex, 'leadArmy')
 
-		local player = self.player
-		pushlong(player.gold, 'gold')
+		pushlong(self.gold, 'gold')
 
 		-- ok no hate but ... max # unique items ....
 		local maxBackpack = 256
 		for i=1,maxBackpack do
 			reportstructbegin('backpack', maxBackpack)
-			local entry = player.backpack[i]
+			local entry = self.backpack[i]
 			if entry then
 				pushitem(entry.item, 'item')
 				pushword(entry.count, 'count')
@@ -1068,6 +1067,7 @@ trace'!!! how did you get so many units in your team? !!!'
 		end
 
 		-- this is saved from client.stage, but loaded into both client.stage and gameState.currentStage
+		-- .index is 1-based, so 0 means none
 		local stage = self.stage
 		pushword(stage and stage!.index or 0, 'stage')
 

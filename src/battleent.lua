@@ -221,6 +221,7 @@ BattleEnt.init = |:,args|do
 	if args.army then
 		args.army:addEnt(self)
 	end
+	self.affiliation = args.affiliation
 
 	self.chargeActions = table()
 	self.attributes = table()
@@ -270,13 +271,13 @@ BattleEnt.init = |:,args|do
 			self[field] = nil
 			if not self:canEquip(field, item) then
 				print("failed to re-equip item "..item.name.." to "..field.." on init")
-				if self.army and self.army.player then
-					self.army.player:addItem(item)
+				if self.army and self.army.client then
+					self.army.client:addItem(item)
 				else
-					print('...no .army.player, tossing item')
+					print('...no .army.client, tossing item')
 				end
 			else
-				-- hmm ... if this successively disequips something else ... then the player will get money back
+				-- hmm ... if this successively disequips something else ... then the client will get money back
 				self:setEquip(field, item)
 			end
 		end
@@ -434,8 +435,8 @@ end
 
 
 --[[
-returns a player's current stat
-it accumulates it with the player's field and all their equipment's fields
+returns a client's current stat
+it accumulates it with the client's field and all their equipment's fields
 	if it's a number then it gets added
 	if it's a table then its integer indexes get set-union'd
 	if it's a boolean then it gets OR'd
@@ -923,7 +924,7 @@ BattleEnt.checkEquip = |:| do
 		local curEquip = self[equipField]
 		if curEquip and not self:canEquip(equipField, curEquip) then
 			self:setEquip(equipField, nil)
-			self.army.player:addItem(curEquip)
+			self.army.client:addItem(curEquip)
 		end
 	end
 end
@@ -1117,6 +1118,7 @@ BattleEnt.update = |:| do
 
 	if self.battle then return end -- then let the battle thread handle us
 
+	if not self.stage then return end
 	if not (
 		-- if we're not the selected army ...
 		self.army.client
@@ -1212,6 +1214,7 @@ BattleEnt.update = |:| do
 end
 
 BattleEnt.checkForBattleByProximity=|:, searchRadius|do
+	if not self.stage then return end
 	assert(not self.battle)
 	searchRadius = searchRadius or 3
 
@@ -1241,7 +1244,7 @@ self.showTiles = tiles
 	closeEnts = closeEnts:filteri(|ent|
 		ent.canBattle
 			and not ent.dead
-			and ent.army.affiliation ~= self.army.affiliation
+			and ent:getAffiliation() ~= self:getAffiliation()
 	)
 	if #closeEnts > 0 then
 		local battleBox = box3(
@@ -1376,7 +1379,7 @@ BattleEnt.recruitableOnAct = |ent, otherEnt, client| do
 		local pushWanderIdle = ent.wanderIdle
 		ent.wanderIdle = false
 
-		if ent.army.affiliation ~= client.army.affiliation then
+		if ent:getAffiliation() ~= client.army:getAffiliation() then
 			client:dialog("TODO start a battle")
 		else
 			-- TODO how about progressively adding lines?
@@ -1387,13 +1390,13 @@ BattleEnt.recruitableOnAct = |ent, otherEnt, client| do
 				"Can I join your party?"
 			)
 			if result == 'Yes' then
-				local Client = require 'client'
-				--if #client.army.ents >= Client.maxArmySize then
+				local ConnClient = require 'connclient'
+				--if #client.army.ents >= ConnClient.maxArmySize then
 				if #client.army.ents >= 4 then
 					client:dialog"Sorry, your party is full."
 				else
 					local totalPlayerEnts = client.armies:mapi(|army| #army.ents):sum()
-					if totalPlayerEnts >= Client.maxTeamSize then
+					if totalPlayerEnts >= ConnClient.maxTeamSize then
 						client:dialog("Sorry, "..totalPlayerEnts.." is too many mouths to feed.")
 					else
 						-- TODO don't just add the whole army
@@ -1424,6 +1427,13 @@ end
 BattleEnt.moveToStage = |:,...|do
 	BattleEnt.super.moveToStage(self, ...)
 	self.followBuffer = table()
+end
+
+-- hierarchy of affiliation: ent -> army -> client
+BattleEnt.getAffiliation = |:|do
+	return self.affiliation
+		or (self.army and self.army.affiliation)
+		or (self.client and self.client.affiliation)
 end
 
 return BattleEnt

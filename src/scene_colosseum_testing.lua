@@ -3,7 +3,7 @@ TODO rename 'scene' to 'gamemode' or something
 --]]
 local range = require 'ext.range'
 local vec3 = require 'vec.vec3'
-local Player = require 'player'
+local Client = require 'client'
 local Treasure = require 'treasure'
 local Monster = require 'monster'
 local monsterStats = require 'monsterstats'.monsterStats
@@ -56,7 +56,7 @@ local makeGoodNPC = |stage, canStands|do
 				onAct = BattleEnt.recruitableOnAct,
 				army = Army{
 					affiliation = 'good',	-- TODO more affiliations than this, like teams
-					player = Player(),		-- dummy player for battle-able NPCs
+					client = Client(),		-- dummy player for battle-able NPCs
 				},
 			}
 		)
@@ -190,7 +190,7 @@ scene.startClient = |:, client, loaded| do
 	-- new game?
 	if not loaded then
 		--client.player:addItems(range(20):mapi(|| table.pickRandom(items)))
-		client.player:addItems(items)
+		client:addItems(items)
 
 		local npc = makeGoodNPC(self.stage, table{vec3(32,0,0)})
 		client.army:mergeArmy(npc.army)

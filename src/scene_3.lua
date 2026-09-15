@@ -1,5 +1,5 @@
 local vec3 = require 'vec.vec3'
-local Player = require 'player'
+local Client = require 'client'
 local stageIndexForName = require 'stages'.stageIndexForName
 local Army = require 'army'
 local BattleEnt = require 'battleent'
@@ -28,7 +28,7 @@ local makeGoodNPC = |stage, standPos|do
 				onAct = BattleEnt.recruitableOnAct,
 				army = Army{
 					affiliation = 'good',	-- TODO more affiliations than this, like teams
-					player = Player(),		-- dummy player for battle-able NPCs
+					client = Client(),		-- dummy player for battle-able NPCs
 				},
 			}
 		)
@@ -58,7 +58,7 @@ scene_3.startClient = |:, client, loaded|do
 
 	-- new game?
 	if not loaded then
-		client.player:addItems(items)
+		client:addItems(items)
 		-- 60, 34, 0 = standPos just south side of Narshe
 		local npc = makeGoodNPC(self.stage, vec3(60, 34, 0))
 		client.army:mergeArmy(npc.army)

@@ -37,8 +37,8 @@ Entity.billboardPitch = true
 Entity.billboardYaw = true
 
 Entity.init = |:,args| do
-	self.stage = args!.stage
-	self.stage.ents:insert(self)
+	self.stage = args.stage
+	if self.stage then self.stage.ents:insert(self) end
 	self.dirIndex = args.dirIndex or dirIndexForName.down
 	self.pos = vec3()
 	self.vel = vec3()	-- so far only used for jumping/falling
@@ -55,22 +55,22 @@ Entity.init = |:,args| do
 	end
 
 	-- allow args to override self, which could have been set from job
-	self.anim = args.anim ?? self.anim
+	self.anim = args.anim or self.anim
 	self.solid = args.solid
 	self.hidden = args.hidden
 	self.npcFlag = args.npcFlag	-- used by autogen game
-	self.animSpeed = args.animSpeed ?? self.animSpeed
-	self.spriteIndex = args.spriteIndex ?? self.spriteIndex
-	self.spriteWidth = args.spriteWidth ?? self.spriteWidth
-	self.spriteHeight = args.spriteHeight ?? self.spriteHeight
-	self.palette = args.palette ?? self.palette
-	self.paletteOffset = args.paletteOffset ?? self.paletteOffset
+	self.animSpeed = args.animSpeed or self.animSpeed
+	self.spriteIndex = args.spriteIndex or self.spriteIndex
+	self.spriteWidth = args.spriteWidth or self.spriteWidth
+	self.spriteHeight = args.spriteHeight or self.spriteHeight
+	self.palette = args.palette or self.palette
+	self.paletteOffset = args.paletteOffset or self.paletteOffset
 	if args.spriteScale then
 		self.spriteScale = vec2(args.spriteScale)
 	end
 
-	self.billboardYaw = args.billboardYaw ?? self.billboardYaw
-	self.billboardPitch = args.billboardPitch ?? self.billboardPitch
+	self.billboardYaw = args.billboardYaw or self.billboardYaw
+	self.billboardPitch = args.billboardPitch or self.billboardPitch
 	self.angleYaw = args.angleYaw
 	self.anglePitch = args.anglePitch
 
@@ -82,7 +82,7 @@ Entity.init = |:,args| do
 	-- and there's the 'magitek' vehicle flag ... (like this flag here?)
 	self.magitek = args.magitek
 
-	self.name = args.name ?? self.name
+	self.name = args.name or self.name
 
 	self.seq = args.seq
 	self.frameIndex = args.frameIndex
@@ -98,6 +98,7 @@ Entity.delete = |:|do
 end
 
 Entity.setPos = |:,pos|do
+	if not self.stage then return end
 	assert(pos)
 	self.lastpos:set(self.pos)
 	self.pos:set(pos)
@@ -135,6 +136,7 @@ end
 -- assumes canStand(ix,iy,iz) is true (otherwise it could get an error from no surface plane...)
 -- TODO rename ent.standPos to ent.tilePos and setStandPos to setTilePos
 Entity.setStandPos = |:,ix,iy,iz|do
+	if not self.stage then return end
 	if not self.stage:canStand(ix,iy,iz) then
 		trace("*** "..tostring(self.name).." tried to setStandPos on a tile that you can't stand *** ... reverting to previous standPos", ix, iy, iz)
 		return
@@ -200,20 +202,20 @@ Entity.setDead = |:,dead|do
 			standPos = self.standPos,
 		}
 		if lastToDie then
-			t.gold = self.army.player.gold
-			self.army.player.gold = 0
+			t.gold = self.army.client.gold
+			self.army.client.gold = 0
 		end
 		for _,equip in ipairs(self.equipFields) do
 			local item = self[equip]
 			if item then
-				self.army.player:removeItem(item)
+				self.army.client:removeItem(item)
 				t:addItem(item)
 			end
 		end
 		if lastToDie then
-			for i=#self.army.player.items,1,-1 do
-				local item = self.army.player.items[i]
-				self.army.player:removeItem(item)
+			for i=#self.army.client.items,1,-1 do
+				local item = self.army.client.items[i]
+				self.army.client:removeItem(item)
 				t:addItem(item)
 			end
 		end
@@ -230,6 +232,7 @@ end
 -- TODO this is only used with idle-wandering of AI monsters
 -- maybe get rid of it?
 Entity.walk = |:,dirIndex|do
+	if not self.stage then return end
 	if self.dead then return end
 
 	local Battle = require 'battle'	-- only for Battle.battles
@@ -256,6 +259,7 @@ end
 
 -- blocks, walks the entity to x,y,z, optionally setting final dirIndex
 Entity.walkTo = |:, x,y,z,finalDir| do
+	if not self.stage then return end
 	local dst = vec3(x,y,z)
 	-- flood fill until we get from standPos to dest
 	local path = self.stage:calcPath{
@@ -537,8 +541,8 @@ end
 end
 
 Entity.moveToStage = |:, destStage, destStandPos|do
-	self.stage.ents:removeObject(self)
-	destStage.ents:insertUnique(self)
+	if self.stage then self.stage.ents:removeObject(self) end
+	if destStage then destStage.ents:insertUnique(self) end
 	self.stage = destStage
 	-- might complain if it's a bad tile so...
 	if destStandPos then
@@ -554,8 +558,8 @@ end
 -- will permute the matrix, better push/pop in the caller
 local borderOffsets = {{-1, -1}, {-1, 1}, {1, -1}, {1, 1}}
 drawTextWithBorder = |str, color, borderColor, scaleX, scaleY| do
-	color ??= colors.white
-	borderColor ??= colors.black
+	color = color or colors.white
+	borderColor = borderColor or colors.black
 
 	local pushHD2DFlags = peek(ramaddr'HD2DFlags')
 	poke(ramaddr'HD2DFlags', 0)
@@ -575,12 +579,14 @@ end
 
 TextObj = Entity:subclass()
 -- TODO font border ... >1bpp then ...
+-- TODO don't do this, or somehow skip the touch() testing
 TextObj.canBattle = false
 TextObj.width = 0
 TextObj.init = |:, args| do
 	-- call super or nah, too bloated?
-	self.stage = args!.stage
-	self.stage.ents:insert(self)
+	self.stage = args.stage
+	if self.stage then self.stage.ents:insert(self) end
+
 	self.text = tostring(args.text)
 	self.pos = args.pos + vec3(0, 0, 1)
 	self.color = args.color
@@ -644,7 +650,7 @@ Light.draw=|:|do
 	local znear, zfar, tanHalfFOV = self.zrange[1], self.zrange[2], self.tanHalfFOV
 	matpush(projMatrixIndex)	-- push proj mat
 	matpush(viewMatrixIndex)	-- push view mat
-	-- set up a torch point light at the player
+	-- set up a torch point light at the client
 	-- TODO lightmap block allocation system ...
 	for lightIndex=0,self.numSides-1 do
 		local lightAddr, lx, ly, lw, lh = Lights:new()

@@ -11,7 +11,7 @@ local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
 local voxelPlanes = require 'voxelplanes'
 local Army = require 'army'
 local Battle = require 'battle'
-local Player = require 'player'
+local Client = require 'client'
 local Monster = require 'monster'
 local dt = require 'util'.dt
 local dirForIndex = require 'util'.dirForIndex
@@ -817,7 +817,7 @@ Stage.placeMonstersAndFightClient = |args|do
 
 	local monsterArmy = Army{
 		affiliation = 'evil',
-		player = Player(),	-- dummy player for enemies
+		client = Client(),	-- dummy client for enemies
 	}
 	local battleBox = box3(
 		(leader.standPos - Battle.radius):floor(),

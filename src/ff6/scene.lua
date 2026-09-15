@@ -1,6 +1,6 @@
 local vec3 = require 'vec.vec3'
 local fork = require 'util'.fork
-local Player = require 'player'
+local Client = require 'client'
 local anims = require 'anims'
 local loadStage = require 'stages'.loadStage
 local stageIndexForName = require 'stages'.stageIndexForName
@@ -33,6 +33,7 @@ scene.startClient = |:, client, loaded|do
 	-- defaults:
 	if not loaded then
 
+		-- temp dummy stage
 		gameState.currentStage = loadStage(stageIndexForName!["generated maps #5"])
 		client.stage = gameState.currentStage
 
@@ -43,7 +44,7 @@ scene.startClient = |:, client, loaded|do
 		for i=1,5 do
 			client.armies[i] = Army{
 				affiliation = 'good',
-				player = client.player,
+				client = client,
 				-- don't set client tho, cuz that is atm tied to party-follow stuff, and don't do that? idk, it's a mess wip
 				hidden = true,
 			}
