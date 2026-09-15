@@ -651,7 +651,9 @@ end
 	client:refreshStage(gameState.currentStage)
 
 	-- it can't always be 'true' ... because mid-script scenes don't want it 'true' ...
-	--gameState.userControl = true
+	if args.entrance then
+		gameState.userControl = true
+	end
 	gameState.screenLocked = false
 	refreshClientControl()
 
