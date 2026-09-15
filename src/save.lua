@@ -505,9 +505,11 @@ end
 			trace("!!! tried to save with #util.threads == "..#require'util'.threads.threads..' -- bailing out')
 			return
 		end
+
+		-- don't hard limit drawThreads, cuz they shouldnt modify game state
+		-- and the save flash is a drawThread
 		if #self.drawThreads.threads > 0 then
-			trace("!!! tried to save with #client.drawThreads == "..#self.drawThreads.threads..' -- bailing out')
-			return
+			trace("!!! warning !!! #client.drawThreads == "..#self.drawThreads.threads)
 		end
 
 		-- if the map had a start script then we also probably don't want to save it ...

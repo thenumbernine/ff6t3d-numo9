@@ -40,6 +40,7 @@ mapTouch = |funcName, triggerEnt, playerEnt|do
 	local events = require 'ff6.events'
 	local func = events[funcName]
 	if not func then return end
+
 	-- [[ if func exists ...
 	-- TODO we want to pin client at midpoint of tile for a lot of scripted events ...
 	-- but if we contsantly reset it there then, for events whose flags tell them not to run, the client gets stuck ...
@@ -56,12 +57,30 @@ mapTouch = |funcName, triggerEnt, playerEnt|do
 	eventEnv.runEvent(func)
 end
 
-npcAct = |func, npcEnt, clientEnt, client|do
+npcAct = |func, npcEnt, playerEnt, client|do
 	local eventEnv = require 'ff6.event-env'
 
 	-- if we're already in an event then should we be doing npcAct?
 	-- especially the locke/mog battle to save terra ...
 	if eventEnv.eventIsRunning() then return end
+
+	-- see if the callback exists first
+	-- before fixing the party at our leader's location
+	if type(func) == 'string' then
+		local events = require 'ff6.events'
+		func = events[func]
+		if not func then return end
+	end
+
+	-- same as with touch-triggers
+	if army and army.ents then
+		for _,ent in ipairs(army.ents) do
+			--if ent ~= army.leader then
+			if ent ~= playerEnt then
+				ent:setStandPos(npcEnt.standPos:unpack())
+			end
+		end
+	end
 
 	eventEnv.runEvent(func)
 end
