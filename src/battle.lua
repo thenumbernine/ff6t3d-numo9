@@ -1497,6 +1497,10 @@ print('Battle.stealFrom rare', rare)
 		if not rare and target.commonSteal then
 			item = target.commonSteal
 			thiefClient:addItem(item)
+
+-- TODO TODO TODO flags for whether common/rare has been stolen
+-- maybe it's best to have a backpack-per-entity?
+
 print('Battle.stealFrom commonSteal', item?.name)
 		elseif rare and target.rareSteal then
 			item = target.rareSteal
