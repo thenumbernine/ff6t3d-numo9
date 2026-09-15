@@ -650,7 +650,8 @@ end
 	-- setup voxel flags, bg, etc
 	client:refreshStage(gameState.currentStage)
 
-	gameState.userControl = true
+	-- it can't always be 'true' ... because mid-script scenes don't want it 'true' ...
+	--gameState.userControl = true
 	gameState.screenLocked = false
 	refreshClientControl()
 

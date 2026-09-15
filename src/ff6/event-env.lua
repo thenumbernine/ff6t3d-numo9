@@ -96,6 +96,10 @@ scriptStartUserControl = ||do
 	client.view.manual = false
 	--]]
 	-- [[
+	-- should ending script always restore control?
+	gameState.userControl = true
+	-- should it always restore view to follow player?
+	--gameState.screenLocked = false
 	gameState.refreshClientControl()
 	--]]
 	for _,ent in ipairs(gameState.characters) do
