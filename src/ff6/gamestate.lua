@@ -694,6 +694,7 @@ end
 		-- and that kills lighting
 		--]]
 		-- [[ for now
+		require 'ff6.event-env'.fadeThread = nil
 		require 'ff6.event-env'.fadeAmount = 0
 		--]]
 	end

@@ -72,6 +72,11 @@ npcAct = |func, npcEnt, playerEnt, client|do
 		if not func then return end
 	end
 
+	--[[
+	TODO also to note ...
+	the game expects the non-leader chars to follow the leader while hidden
+	so objSetVisible(char, false->true) for the first time since script start should be doing this:
+	--]]
 	-- same as with touch-triggers
 	local army = playerEnt.army
 	if army and army.ents then

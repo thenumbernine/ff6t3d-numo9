@@ -874,7 +874,7 @@ end
 -- TODO this is debugging...
 TouchTrigger.draw=|:,client|do
 	matpush()
-	mattrans(self.pos.x, self.pos.y, self.pos.z + .2)
+	mattrans(self.pos.x, self.pos.y, self.pos.z - .45)	-- cuz its at .5 already?
 	matscale(self.size:unpack())
 	drawvoxel(
 		(2 << 10)	-- mesh #2 = quad
