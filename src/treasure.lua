@@ -89,7 +89,7 @@ Treasure.onAct=|:,who, client|do
 			eventEnv.eventBattle{
 				eventBattleOptionsIndex = self.eventBattleOptionsIndex,
 			}
-		end)
+		end, self, who, client)
 	end
 
 	-- record the treasure's flag ...
