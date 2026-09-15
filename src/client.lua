@@ -1096,18 +1096,42 @@ end
 Client.UnitWindow.refresh = |:|do
 	local client = self.client
 	local ent = self!.ent
+	local entArmy = ent!.army
 	local lines = table()
-	if #ent.army.ents > 1 then
+	if #entArmy.ents > 1 then
 		lines:insert{
 			text = 'Lead',
 			onSelect = ||do
-				ent.army.ents:removeObject(ent)
-				ent.army.ents:insert(1, ent)
-				ent.army.leader = ent.army.ents[1]
+				entArmy.ents:removeObject(ent)
+				entArmy.ents:insert(1, ent)
+				entArmy.leader = entArmy.ents[1]
 				self.armyWin.currentLine = 1
 				self.armyWin:refresh()
 				self.partyWin:refresh()
 				self:refresh()
+
+				-- [[ now change gamestate
+				xpcall(||do
+					local gameState = require 'ff6.gamestate'
+					local partyIndex = client.armies:find(entArmy)
+					if partyIndex < 1 or partyIndex > 3 then
+						-- this will still work fine as long as you're not playing an autogen ff6 map...
+						error('!!! changing leader of a party outside the gamestate...')
+					end
+					-- warn if we have more than 4 chars in our party?
+					assert.le(#entArmy.ents, 4, "!!! changing leader of party too big for gamestate...")
+					for j=1,4 do
+						local oent = entArmy.ents[j]
+						if not oent then
+							gameState.partyCharIndexes![partyIndex][j] = 255
+						else
+							local charIndex = gameState.characters:findi(oent)	-- 1-based
+							assert(charIndex, "found a ent in army that wasn't a character...")
+							gameState.partyCharIndexes![partyIndex][j] = charIndex-1
+						end
+					end
+				end, |err|print(err..'\n'..traceback()))
+				--]]
 			end,
 		}
 	end

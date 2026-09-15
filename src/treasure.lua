@@ -56,13 +56,11 @@ Treasure.removeItem = |:,item|do
 end
 --]]
 
-Treasure.onAct=|:,who|do
+Treasure.onAct=|:,who, client|do
 	who:resetSeq()
 
 	if self.treasureEmpty then
-		if who.army.client then
-			fork(|| who.army.client:dialog'Empty!')
-		end
+		fork(|| client:dialog'Empty!')
 	end
 
 	local gottext = table()
@@ -73,16 +71,14 @@ Treasure.onAct=|:,who|do
 		gottext:insert(self.gold..' gold')
 	end
 	if #gottext > 0 then
-		if who.army.client then
-			fork(||
-				who.army.client:dialog(who.name..' got '..gottext:concat', ')
-			)
-		end
+		fork(||
+			client:dialog(who.name..' got '..gottext:concat', ')
+		)
 	end
 	for _,item in ipairs(self.items) do
-		who.army.client:addItem(item)
+		client:addItem(item)
 	end
-	who.army.client.gold += self.gold
+	client.gold += self.gold
 
 	-- does the treasure have a monster?
 	if self.eventBattleOptionsIndex then

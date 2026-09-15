@@ -517,7 +517,7 @@ gameState.objScriptThreads = table()	-- keys = 0-63 to correspond with object in
 -- defaults:
 local vec2 = require 'vec.vec2'
 gameState.parentMapIndex = 0
-gameState.parentMapPos = vec2(84, 33)
+gameState.parentMapPos = vec2(84, 33)	-- coords in vanilla, i.e. not yet y-flipped
 
 --[[
 args:
@@ -570,6 +570,23 @@ print('setMap mapIndex='..tostring(mapIndex)
 		end
 		mapIndex = gameState.parentMapIndex
 		destPos:set(gameState.parentMapPos)
+--[[
+TODO when do we use parentMapPos vs when do we use the door destPos?
+- almost all doors to 511==parent have correct parentMapPos ..
+... except places like chocobo stables, whose dest is {0,0}
+... and if we used 511's destPos then what would be the purpose of setParentMap's destPos anyways?
+- meanwhile the start script parentMapPos is set to narshe exactly,
+... then the bigdoor to leave narshe would take you right to land directly on narshe
+... but for some reason the game bumps it to one beneath narshe
+	(on setmap does it cycle all objs and bump you y+ past any?)
+--]]
+-- with all that said ...
+if mapIndex == 511
+and destPos == vec2(84, 33)
+then
+	destPos.y += 1
+end
+
 		print('setMap to parent mapIndex', mapIndex, 'pos', destPos)
 	end
 	if args.setParentMap then

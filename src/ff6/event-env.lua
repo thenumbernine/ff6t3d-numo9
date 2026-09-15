@@ -96,7 +96,7 @@ scriptStartUserControl = ||do
 	client.view.manual = false
 	--]]
 	-- [[
-	gameState.refershClientControl()
+	gameState.refreshClientControl()
 	--]]
 	for _,ent in ipairs(gameState.characters) do
 		-- reset walk speed ...
@@ -1329,7 +1329,9 @@ assert.index(win.lines, currentLine)
 				end
 			elseif match'%[PAUSE%]' then 	-- is 'PAUSE' sleep or keypress?
 				waitForPause()
-			elseif match'%[KEYPRESS%]' then	-- this is issue-keypress?
+			elseif match'%[KEYPRESS%]' then
+				-- this isn't wait-for-keypress ... ?
+				-- this is is issue-keypress so that the next [END] won't wait?
 				waitForPause()
 				--waitingForPause = false
 			elseif match'%[KEYPRESS (%d+)%]' then
