@@ -2082,10 +2082,10 @@ Client.render = |:|do
 		txt'canTurnCamera=' txt(tostring(self.canTurnCamera)) newline()
 		txt'canControlLeader=' txt(tostring(self.canControlLeader)) newline()
 		txt'view.manual=' txt(tostring(self.view and self.view.manual)) newline()
-		local eventEnv = require 'ff6.event-env'
-		txt'userControl=' txt(tostring(eventEnv.userControl)) newline()
-		txt'screenLocked=' txt(tostring(eventEnv.screenLocked)) newline()
 		local gameState = require 'ff6.gamestate'
+		local eventEnv = require 'ff6.event-env'
+		txt'userControl=' txt(tostring(gameState.userControl)) newline()
+		txt'screenLocked=' txt(tostring(gameState.screenLocked)) newline()
 		txt'curParty=' txt(tostring(gameState.currentPartyIndex)) newline()
 		for i,charIndexes in ipairs(gameState.partyCharIndexes) do
 			txt('party['..i..'] = {')

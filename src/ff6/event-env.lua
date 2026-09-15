@@ -89,11 +89,15 @@ end
 scriptStartUserControl = ||do
 	local gameState = require 'ff6.gamestate'
 	local client = gameState!.client
-	-- do we always regain party control after the event script ends?
+	--[[ do we always regain party control after the event script ends?
 	client.canTurnCamera = true
 	client.canControlLeader = true
 	--- have view follow party
 	client.view.manual = false
+	--]]
+	-- [[
+	gameState.refershClientControl()
+	--]]
 	for _,ent in ipairs(gameState.characters) do
 		-- reset walk speed ...
 		ent.walkSpeed = 3.25
@@ -233,7 +237,7 @@ end
 -- ... wait does this do the same as partySetChars,
 --  or is it separate?
 charSetParty = |charIndex, partyIndex|do
---print('charSetParty', charIndex, partyIndex)
+print('charSetParty', charIndex, partyIndex)
 	if partyIndex == 0 then partyIndex = 4 end	-- make 1-based index and 1:1 with .armies[]
 	party_moveCharTo(charIndex, partyIndex)
 end
@@ -284,35 +288,33 @@ giveItem = |item|do
 	gameState.client:addItem(item)
 end
 
-userControl = false
-screenLocked = false	-- ??? on = follow 'view', off = follow party ... ?
-refreshClientControl = ||do
-	local value = userControl
-		-- and not screenLocked
-	gameState.client.canTurnCamera = value
-	gameState.client.canControlLeader = value
-	gameState.client.view.manual = not value
-end
-
 -- maybe this is the variable that really determines whether the view tracks the party or not?
 setUserControl = |value|do
 print('setUserControl', value)
 	-- "true" means "can control" right?
 	-- idk that this is what I think it is ...
 	-- this is called before entering the 3-party battle...
-	userControl = value
-	--[[ NOTICE userControl == false doesn't always mean manual-view == true
+	gameState.userControl = value
+	--[[ NOTICE gameState.userControl == false doesn't always mean manual-view == true
 	-- namely: stage after 3-way-moogle battle
 	-- and lete river
 	maybe only refresh controls when setting control to true?
 	--]]
-	refreshClientControl()
+	gameState.refreshClientControl()
 end
+
+--[[
+intro has a bunch of setMap() then setScreenLocked(true)
+maybe setScreenLocked(true) means "follow the view"
+and setScreenLocked(false) means "follow the party" ?
+and setting map always calls setScreenLocked(false) ?
+--]]
 setScreenLocked = |value|do
+print('setScreenLocked', value)
 -- "false" means "can control" right? no.
 	-- "false" means "follows party" ... ?
-	screenLocked = value
-	--refreshClientControl()
+	gameState.screenLocked = value
+	gameState.refreshClientControl()
 
 	-- TODO update properties set in scriptStartUserControl
 end
@@ -394,8 +396,6 @@ while partySetChars is temporary for cutscenes
 
 but sometimes this is called with preceding/interspersed 255's,
 meaning it looks like it is used for rearranging the party?
-
-TODO does this set view.manual = false?
 
 TODO in cyan's intro cutscene it only uses partySetChars(255, 2, 255, 255)
 ... no charSetParty's involved
@@ -500,12 +500,14 @@ whereas in my game, stages need to be loaded before you put ents in them
 so this function is just gonna flag objs as 'created' or not, idk what to do with that info
 --]]
 createObj = |objIndex|do
+print('createObj', objIndex)
 	local obj = getObj(objIndex)
 	if not obj then return end
 	--obj.army:moveToStage(gameState.currentStage)
 end
 
 deleteObj = |objIndex|do
+print('deleteObj', objIndex)
 	-- more than just hidden?
 	local obj = getObj(objIndex)
 	if not obj then return end
@@ -697,7 +699,7 @@ print('objSetVisible', objIndex, visible)
 end
 
 objSetSolid = |objIndex, solid|do
---print'objSetSolid'
+print('objSetSolid', solid)
 --print('currentPartyIndex', gameState.currentPartyIndex)
 --print('objIndex', objIndex, 'obj', getObj(objIndex))
 	local obj = getObj(objIndex)
@@ -745,7 +747,7 @@ objSetSpeed = |objIndex, walkSpeed|do
 end
 
 objSetPos = |objIndex, x, y|do
---print'objSetPos'
+--print('objSetPos', x, y)
 --print('currentPartyIndex', gameState.currentPartyIndex)
 --print('objIndex', objIndex, 'obj', getObj(objIndex))
 	if not gameState.currentStage then

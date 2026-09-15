@@ -377,6 +377,15 @@ local partyCharIndexes = gameState.partyCharIndexes := {
 -- holds 1-16 BattleEnt objects for your team characters
 local characters = gameState.characters := table()
 
+gameState.userControl = false
+gameState.screenLocked = false	-- ??? on = follow 'view', off = follow party ... ?
+local refreshClientControl = gameState.refreshClientControl := ||do
+	-- and not screenLocked
+	gameState.client.canTurnCamera = gameState.userControl
+	gameState.client.canControlLeader = gameState.userControl
+	gameState.client.view.manual = gameState.screenLocked
+end
+
 
 -- same with gameState.view? make a temp obj?  cuz i'm lazy? hmm
 -- same with gameState.currentStage
@@ -623,6 +632,9 @@ print('setMap mapIndex='..tostring(mapIndex)
 	end
 	-- setup voxel flags, bg, etc
 	client:refreshStage(gameState.currentStage)
+
+	gameState.screenLocked = false
+	refreshClientControl()
 
 	-- reset visibility based on npc flag
 	npcFlagsSetHidden()
