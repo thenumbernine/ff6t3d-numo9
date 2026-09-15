@@ -1254,19 +1254,27 @@ Battle.handleAIReact=|:,ctx|do
 	end
 end
 
+-- TODO this is get all non-AI clients now
 Battle.getAllClients = |:|do
 	-- maybe I should store this upon battle init?
+	local Client = require 'client'
 	local clients = table()
 	for _,army in ipairs(self.armies) do
-		clients:insertUnique(army.client)
+		if Client:isa(army.client) then
+			clients:insertUnique(army.client)
+		end
 	end
 	return clients
 end
 
+-- TODO this is iterate all non-AI clients now
 Battle.clientiter = |:| do
+	local Client = require 'client'
 	return coroutine.wrap(||do
 		for _,client in ipairs(self:getAllClients()) do
-			coroutine.yield(client)
+			if Client:isa(client) then
+				coroutine.yield(client)
+			end
 		end
 	end)
 end
