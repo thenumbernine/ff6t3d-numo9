@@ -695,20 +695,20 @@ end
 					gameState.currentStage.originalName,
 				},
 			}
-			require 'util'.sleep(5)
+			require 'util'.sleep(3)
 			win:close()
 			--]]
 		end)
 	end
 
 	if not args.noFadeIn then
-		--[[ hmm, should I be fading out also? and blocking?
+		-- [[ hmm, should I be fading out also? and blocking?
 		require 'ff6.event-env'.fadeAmount = 1
-		require 'ff6.event-env'.fadeIn(1)
+		require 'ff6.event-env'.fadeIn(1)	-- fade in (to 0) over 1 second
 		-- hmm this is bailing out too quickly and leaving with epsilon fade
 		-- and that kills lighting
 		--]]
-		-- [[ for now
+		--[[ for now
 		require 'ff6.event-env'.fadeThread = nil
 		require 'ff6.event-env'.fadeAmount = 0
 		--]]
