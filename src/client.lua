@@ -1288,7 +1288,9 @@ Client.UnitWindow.refresh = |:|do
 				pos = vec2(math.floor(UI.size.x / 2), 1),
 			},
 	}
-	if #client.army.ents > 1 then
+	if not client.army.noSplitting
+	and #client.army.ents > 1
+	then
 		lines:insert{
 			text = 'New Party',
 			onSelect = || do

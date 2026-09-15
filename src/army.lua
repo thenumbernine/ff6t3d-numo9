@@ -15,6 +15,9 @@ Army.init = |:,args|do
 	-- (it doesn't hide the ents, you gotta .hidden or move them to a hidden stage yourself)
 	self.hidden = args.hidden
 
+	-- if we don't allow splitting parties
+	self.noSplitting = args.noSplitting
+
 	self.client = args.client or self.client
 	if self.client then
 		self.client.armies:insert(self)

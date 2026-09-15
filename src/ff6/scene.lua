@@ -54,6 +54,7 @@ scene.startClient = |:, client, loaded|do
 				client = client,
 				-- don't set client tho, cuz that is atm tied to party-follow stuff, and don't do that? idk, it's a mess wip
 				hidden = true,
+				noSplitting = true,
 			}
 assert.eq(army, client.armies[i])
 		end
@@ -161,6 +162,11 @@ for i,army in ipairs(client.armies) do
 	print('scene.load, #armies['..i..'].ents', #army.ents)
 end
 		assert.len(client.armies, 5)
+
+		for partyIndex,army in ipairs(client.armies) do
+			army.hidden = partyIndex ~= gameState.currentPartyIndex
+			army.noSplitting = true
+		end
 
 		-- should we run the loaded map thread?
 		-- yes but only if we entered the map using a 'run start script' flag, right?

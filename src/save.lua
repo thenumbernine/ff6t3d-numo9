@@ -448,7 +448,6 @@ assert.eq(self.armies[i], army)
 		gameState.currentPartyIndex = o.gameState[1].currentPartyIndex
 		for partyIndex=1,#self.armies do
 			local army = self.armies[partyIndex]
-			army.hidden = partyIndex ~= gameState.currentPartyIndex
 			if partyIndex <= 4 then
 				local maxEntIndex = partyIndex == 4 and 16 or 4
 				-- enumerate all valid partyCharIndexes <-> those should map to armies[].ents[]
