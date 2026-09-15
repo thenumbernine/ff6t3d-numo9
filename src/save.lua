@@ -506,7 +506,7 @@ end
 			return
 		end
 		if #self.drawThreads.threads > 0 then
-			trace("!!! tried to save with #client.drawThreads == "..#client.drawThreads.threads..' -- bailing out')
+			trace("!!! tried to save with #client.drawThreads == "..#self.drawThreads.threads..' -- bailing out')
 			return
 		end
 

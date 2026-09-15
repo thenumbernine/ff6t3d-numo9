@@ -70,8 +70,12 @@ do
 	battleEventEnv.resetAnim = ||do end
 	battleEventEnv.execAnim = ||do end
 
+	-- one of these adds the character to the party mid-battle ...
+	-- flag 0x80 means remove from battle
 	battleEventEnv.addCharTarget = |target|do end
+	-- flag 0x80 means hide from battle menu
 	battleEventEnv.showCharMenu = |target|do end
+	-- BUT NOTICE TODO - this adds to battle-party, not necessarily map-party (right?)
 
 	battleEventEnv.endScript = ||do
 		-- its always at the end, so either gsub it to 'return' or just emit nothing
