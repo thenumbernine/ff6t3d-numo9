@@ -682,7 +682,22 @@ end
 	then
 		-- popup window, show the name, close it after a while, don't interfere with input...
 		require 'util'.fork(||do
-			require 'ff6.event-env'.dialog(gameState.currentStage.originalName)
+			--[[ blocks
+			gameState.client:dialog(gameState.currentStage.originalName)
+			--]]
+			-- [[ blocks forever
+			local Window = require 'window'
+			local win = Window{
+				client = gameState.client,
+				hideCursor = true,
+				noInteraction = true,
+				lines = {
+					gameState.currentStage.originalName,
+				},
+			}
+			require 'util'.sleep(5)
+			win:close()
+			--]]
 		end)
 	end
 

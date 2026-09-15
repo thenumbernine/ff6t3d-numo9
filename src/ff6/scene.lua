@@ -182,6 +182,7 @@ print('gameState.view', gameState.view)
 		gameState.view.hidden = true
 
 		eventEnv.fadeAmount = 0
+		eventEnv.fadeThread = nil
 		client.canTurnCamera = true
 		client.canControlLeader = true
 		client.view.manual = false

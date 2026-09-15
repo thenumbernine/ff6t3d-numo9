@@ -1,4 +1,5 @@
 -- BattleEnt = Entity that has battles, stats, etc
+local range = require 'ext.range'
 local vec3 = require 'vec.vec3'
 local box3 = require 'vec.box3'
 local jobs = require 'jobs'
@@ -317,7 +318,12 @@ end
 --]]
 
 	-- stupid follow hack
-	self.followBuffer = table()
+	self.followMax = 50
+	-- 0-based
+	self.followFirst = 0
+	self.followLast = 0
+	-- 1-based
+	self.followBuffer = range(self.followMax):mapi(|i| vec3())
 end
 
 BattleEnt.delete = |:|do
@@ -1148,35 +1154,46 @@ BattleEnt.update = |:| do
 			assert.gt(i, 1)
 			local followme = assert(self.army.ents[i-1])
 
-			if #self.followBuffer == 0 then
+			if self.followFirst == self.followLast then
 				-- just started following?
 				-- init path leading up to the guy
-				for i=1,10 do
-					local f = i / 10
-					self.followBuffer:insert(
-						self.pos + f * (followme.pos - self.pos)
+				self.followFirst = 0
+				self.followLast = 0
+				local n = 10
+				for i=0,n-1 do
+					self.followLast += 1
+					self.followLast %= self.followMax
+					local f = i / n
+					local g = 1 - f
+					self.followBuffer[1+self.followLast]:set(
+						g * self.pos.x + f * followme.pos.x,
+						g * self.pos.y + f * followme.pos.y,
+						g * self.pos.z + f * followme.pos.z
 					)
 				end
 			else
-				if self.followBuffer:last():distL1(followme.pos) > .0625 then
-					self.followBuffer:insert(followme.pos:clone())
+				if self.followBuffer[1+self.followLast]:distL1(followme.pos) > .0625 then
+					self.followBuffer[1+self.followLast]:set(followme.pos:unpack())
+					self.followLast += 1
+					self.followLast %= self.followMax
 				end
 			end
 
-			if #self.followBuffer > 0
+			if (self.followLast - self.followFirst) % self.followMax > 0
 			and followme.pos:distL1(self.pos) > 1
 			then
 				self.seq = 'walk'
-				local nextStep = self.followBuffer:remove(1)
+				local nextStep = self.followBuffer[1+self.followFirst]
+				self.followFirst += 1
+				self.followFirst %= self.followMax
 				self:lookAt(nextStep)
 				self:setPos(nextStep)
 			else
 				self:resetSeq()
 			end
 		else	-- leader of our party
-			for i=1,#self.followBuffer do
-				self.followBuffer[i] = nil
-			end
+			self.followFirst = 0
+			self.followLast = 0
 			-- TODO bbox + touch
 			local sx, sy, sz = self.standPos.x, self.standPos.y, self.standPos.z
 			for _,e in ipairs(self.stage.ents) do
@@ -1423,7 +1440,8 @@ end
 
 BattleEnt.moveToStage = |:,...|do
 	BattleEnt.super.moveToStage(self, ...)
-	self.followBuffer = table()
+	self.followFirst = 0
+	self.followLast = 0
 end
 
 return BattleEnt
