@@ -40,13 +40,13 @@ print('!!! creating monster', self.name, 'formationPlace', self.formationPlace)
 
 	self.defaultSpriteIndex = self.spriteIndex	-- save from MonsterStats for toggle upon dead...
 	self.defaultPaletteOffset = self.paletteOffset
-	self.army.client.gold += (math.random(11) - 1) * 10
 
 	-- hmm how to do this ...
 	self.commonSteal = args.commonSteal
 	self.rareSteal = args.rareSteal
 	self.commonReceive = args.commonReceive
 	self.rareReceive = args.rareReceive
+	self.gold = args.gold
 end
 
 Monster.setDead = |:,dead, ...|do

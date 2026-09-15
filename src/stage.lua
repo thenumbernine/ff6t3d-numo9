@@ -810,7 +810,6 @@ args:
 	monsters = table of names of monsters
 	expGiven = fwded to battle
 	jpGiven = fwded to battle
-	goldGiven = fwded to battle
 --]]
 Stage.placeMonstersAndFightClient = |args|do
 	local client = args!.client
@@ -892,7 +891,6 @@ print('!!! WARNING !!! Stage.placeMonstersAndFightClient, monsterArmy got 0 ents
 		-- TODO determine this in Battle based on winners and loser?
 		expGiven = args.expGiven,
 		jpGiven = args.jpGiven,
-		goldGiven = args.goldGiven,
 	}
 	return battle, monsterArmy
 	--]]

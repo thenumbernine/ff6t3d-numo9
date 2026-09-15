@@ -285,7 +285,6 @@ local getFormationMonsters=|formationIndex|do
 
 		-- should I give exp upon monster death or all at once at the end?
 		makeBattleArgs.expGiven = 0
-		makeBattleArgs.goldGiven = 0
 		for formationPlace=0,5 do
 			local monsterIndex = formation.monsters[formationPlace]
 			if monsterIndex then
@@ -293,7 +292,6 @@ local getFormationMonsters=|formationIndex|do
 				s.formationPlace = formationPlace
 				makeBattleArgs.monsters:insert(s)
 				makeBattleArgs.expGiven += s.expGiven or 0
-				makeBattleArgs.goldGiven += s.gold or 0
 			end
 		end
 		-- "MP"? "JP"?

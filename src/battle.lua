@@ -26,7 +26,6 @@ Battle.init = |:,args|do
 	-- vanilla ff6 args, optional
 	self.expGiven = args.expGiven
 	self.jpGiven = args.jpGiven
-	self.goldGiven = args.goldGiven
 
 	self.stage = args!.stage
 	if args.bbox then
@@ -230,6 +229,7 @@ Battle.checkEndBattle = |:|do
 
 	local affiliationsAlive = armiesAliveForAffiliation:keys()
 	if #affiliationsAlive > 1 then return end
+	-- just one affiliation left...
 
 	--[[ TODO
 	cheer animation start
@@ -254,9 +254,33 @@ Battle.checkEndBattle = |:|do
 		end
 	end
 
+	-- TODO only do this if you win...
+	local deadEnemies = table()
+	local goldWon = 0
+	local itemsWon = table()
+	for _,army in ipairs(self.armies) do
+		-- TODO test by affiliation with winner
+		--if not Client:isa(army.client) then
+		if army.affiliation ~= affiliationsAlive[1] then
+			for _,ent in ipairs(army.ents or {}) do
+				deadEnemies:insert(ent)
+				goldWon += ent.gold or 0
+print('Battle.endBattle '..tostring(ent.name)..' gave gold '..tostring(ent.gold))
+				if math.random(8) == 8 then
+					itemsWon:insert(ent.rareReceive)
+print('Battle.endBattle '..tostring(ent.name)..' gave rare drop '..tostring(ent?.rareReceive?.name))
+				else
+					itemsWon:insert(ent.commonReceive)
+print('Battle.endBattle '..tostring(ent.name)..' gave common drop '..tostring(ent?.commonReceive?.name))
+				end
+			end
+		end
+	end
 
 	-- vanilla ff6: collect items and gold
 	--  and exp? or exp per action?  or both at action and at end of battle?
+	-- TODO instead of this, put the gold and rare/common receives in the grave entities
+	-- 		... and collect them at the end of battle.
 	-- [[
 	if self.expGiven and self.expGiven > 0 then
 		-- TODO or just tell per winning army's clients?
@@ -286,12 +310,18 @@ Battle.checkEndBattle = |:|do
 			end
 		end
 	end
-	-- vanilla ff6:
-	if self.goldGiven and self.goldGiven > 0 then
-		self:tellClients(winningClients, 'Got '..self.goldGiven..' gold!')
+	-- collect gold from dead monsters
+	if goldWon > 0 then
+		self:tellClients(winningClients, 'Got '..goldWon..' gold!')
 		-- TODO divide into shares?
 		for _,client in ipairs(winningClients) do
-			client.gold += self.goldGiven
+			client.gold += goldWon
+		end
+	end
+	for _,item in ipairs(itemsWon) do
+		self:tellClients(winningClients, 'Got '..tostring(item.name))
+		for _,client in ipairs(winningClients) do
+			client:addItem(item)
 		end
 	end
 	--]]
@@ -1506,14 +1536,12 @@ print('Battle.stealFrom rare', rare)
 		if not rare and target.commonSteal then
 			item = target.commonSteal
 			thiefClient:addItem(item)
-
--- TODO TODO TODO flags for whether common/rare has been stolen
--- maybe it's best to have a backpack-per-entity?
-
+			target.commonSteal = nil
 print('Battle.stealFrom commonSteal', item?.name)
 		elseif rare and target.rareSteal then
 			item = target.rareSteal
 			thiefClient:addItem(item)
+			target.rareSteal = nil
 print('Battle.stealFrom rareSteal', item?.name)
 		elseif #targetItems > 0 then
 			item = table.pickRandom(targetItems)
