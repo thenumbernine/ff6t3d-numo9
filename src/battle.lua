@@ -1434,19 +1434,27 @@ Battle.castSpell = |:, caster, tile, spell|do
 end
 
 Battle.stealFrom = |:, target, thief|do
-	local otherClient = target?.army?.client
-	if not otherClient then
-print('Battle.stealFrom - otherClient missing')
+	local targetClient = target?.army?.client
+	local thiefClient = thief?.army?.client
+	if not thiefClient then
+print('thief had no client - returning')
 		return
 	end
 
 	-- if the monster doesn't have any items then bail ...
-	local otherItems = table()
-	for _,entry in ipairs(otherClient.backpack or {}) do
-		otherItems:append(table{entry.item}:rep(entry.count))	-- lazy
+	local targetItems = table()
+	if targetClient then
+		for _,entry in ipairs(targetClient.backpack or {}) do
+			targetItems:append(table{entry.item}:rep(entry.count))	-- lazy
+		end
 	end
-	if #otherItems <= 0 then
-print('Battle.stealFrom - otherClient has no items')
+	if #targetItems
+	+ (target.commonSteal and 1 or 0)
+	+ (target.rareSteal and 1 or 0)
+	<= 0
+	then
+print('Battle.stealFrom - target has no items')
+		self:tellAllClients"enemy has no items!"
 		return
 	end
 
@@ -1456,17 +1464,22 @@ print('Battle.stealFrom - otherClient has no items')
 print('Battle.stealFrom chance', chance)
 	if chance < 0 then
 print('Battle.stealFrom chance is negative')
+		self:tellAllClients("couldn't steal!")
 		return
 	end
 
 	if chance < 128 then
 		chance = thief:getAttributeMethodModifier{method='modifyStealRate', value=chance}
 print('Battle.stealFrom modified chance', chance)
-		if chance == false then return end
+		if chance == false then
+			self:tellAllClients("couldn't steal!")
+			return
+		end
 		if chance ~= true then
 			local rng = math.random(0,99)
 			if chance <= rng then
-print('Battle.stealFrom chance vs rng', rng, 'failed')
+print('Battle.stealFrom rng', rng, ' < chance', chance, '? ... failed')
+				self:tellAllClients("couldn't steal!")
 				return
 			end
 		end
@@ -1478,19 +1491,29 @@ print('Battle.stealFrom rare', rare)
 	-- now steal ...
 	--	if it's a monster then steal from its backpack
 	--  if it's another client then only steal from equipment
-	local item
 	local Client = require 'client'
-	if not Client:isa(target.army.client) then
-		item = table.pickRandom(otherItems)
+	local item
+	if not Client:isa(targetClient) then
+		if not rare and target.commonSteal then
+			item = target.commonSteal
+			thiefClient:addItem(item)
+print('Battle.stealFrom commonSteal', item?.name)
+		elseif rare and target.rareSteal then
+			item = target.rareSteal
+			thiefClient:addItem(item)
+print('Battle.stealFrom rareSteal', item?.name)
+		elseif #targetItems > 0 then
+			item = table.pickRandom(targetItems)
 print('Battle.stealFrom non-client item', item?.name)
-		otherClient:removeItem(item)
-		thief.army.client:addItem(item)
+			targetClient:removeItem(item)
+			thiefClient:addItem(item)
+		end
 	else
 		local equipField = table.pickRandom(BattleEnt.equipFields)
-		local item = target[equipField]
+		item = target[equipField]
 print('Battle.stealFrom client equipField', equipField, 'item', item?.name)
 		target:setEquip(equipField, nil)
-		thief.army.client:addItem(item)
+		thiefClient:addItem(item)
 	end
 
 	-- hmm popups ... should be used for stealing, for casting spells, ...
@@ -1499,7 +1522,8 @@ print('Battle.stealFrom client equipField', equipField, 'item', item?.name)
 		-- also TODO that popup shouldnt block the battle
 		self:tellAllClients('stole '..item.name..'!')
 	else
-		self:tellAllClients("couldn't steal!")
+print('Battle.stealFrom target had no items!')
+		self:tellAllClients("enemy had no items!")
 	end
 
 	-- and say something too
