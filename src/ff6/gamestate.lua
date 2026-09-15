@@ -581,7 +581,8 @@ TODO when do we use parentMapPos vs when do we use the door destPos?
 	(on setmap does it cycle all objs and bump you y+ past any?)
 --]]
 -- with all that said ...
-if mapIndex == 511
+if gameState.currentStage.name == 'generated maps #0'
+and mapIndex == 0
 and destPos == vec2(84, 33)
 then
 	destPos.y += 1
