@@ -699,14 +699,14 @@ end
 --_0cb133:
 map20_touch4=||do
 	if mapFlagGet(mapFlagIndex.localControl)
-	or not mapFlagGet(mapFlagIndex.anyButtonPressed)
+	or not mapFlagGet(mapFlagIndex.pressedA)
 	or not mapFlagGet(mapFlagIndex.partyDirUp)
 	or not mapFlagGet(mapFlagIndex.Narshe_SecretEntrance)
 	then
 --_0cb154:
 		if not mapFlagGet(mapFlagIndex.LeteRiver_FirstBattle)
 		or mapFlagGet(mapFlagIndex.localControl)
-		or not mapFlagGet(mapFlagIndex.anyButtonPressed)
+		or not mapFlagGet(mapFlagIndex.pressedA)
 		or not mapFlagGet(mapFlagIndex.partyDirUp)
 		then return end
 

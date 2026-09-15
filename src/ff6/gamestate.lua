@@ -96,7 +96,7 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	partyDirDown = 434,
 	partyDirLeft = 435,
 
-	anyButtonPressed = 436,
+	pressedA = 436,
 
 	-- set many times, tested many times, only cleared by map 49 (narshe security checkpoint) npcs 0,1,2,3,4,5,7
 	-- gets cleared when you open "save" menu in the world map.
@@ -261,8 +261,8 @@ local mapFlagGet = gameState.mapFlagGet := |flagIndex|do
 		return gameState.client.army.leader.dirIndex == 3
 	elseif flagIndex == mapFlagIndex.partyDirLeft then
 		return gameState.client.army.leader.dirIndex == 2
-	elseif flagIndex == mapFlagIndex.anyButtonPressed then
-		return btnp'a' or btnp'b' or btnp'x' or btnp'y'
+	elseif flagIndex == mapFlagIndex.pressedA then
+		return btnp'a'
 	else
 		return 0 ~= 1 & ((gameState.mapFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
 	end
