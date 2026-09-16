@@ -1410,6 +1410,7 @@ end
 
 -- cast spell, including charge-action delay (so it overwrites any previous charge-action)
 Battle.castSpell = |:, caster, tile, spell|do
+	local Client = require 'client'
 --print('Battle.castSpell')
 	local entsOnTile = self:entsOnTiles{tile}
 
@@ -1419,7 +1420,7 @@ Battle.castSpell = |:, caster, tile, spell|do
 		if tileOrUnit == 'unit' then
 			if #entsOnTile > 1 then
 				local casterClient = caster.army.client
-				if not casterClient then
+				if not Client:isa(casterClient) then
 					targetEnt = entsOnTile:pickRandom()
 				else
 					local _, entIndex = casterClient:prompt(
@@ -1450,7 +1451,6 @@ Battle.castSpell = |:, caster, tile, spell|do
 		end
 	end
 
-	local Client = require 'client'
 	if #entsOnTile == 0 then
 		return chooseTileOrUnit'tile'
 	elseif not Client:isa(caster.army.client) then
