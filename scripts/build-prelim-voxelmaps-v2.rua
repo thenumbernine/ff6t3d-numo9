@@ -1,0 +1,234 @@
+#!/usr/bin/env rua
+--[[
+v1 did a unique tile reduction from 512 to 256 and outputted a 1-voxel-high voxelmap 1:1 with the vanilla ff6 tilemaps.
+v2 here will output two sheets per map, (as the vanilla game uses), and all 5(?) multiple layers, so that voxels <-> tiles are 1:1, and none are removed/replaced.
+... but it'll take double the required sheets... but maybe that will be less than the 1-unique-per-415-maps?
+--]]
+local vec2i = require 'vec-ffi.vec2i'
+local vec3i = require 'vec-ffi.vec3i'
+local vector = require 'stl.vector-lua'
+local Image = require 'image'
+
+-- load ROM relative to exec path
+local infn = assert(..., "expected ROM filename")
+local game = require 'ff6'((assert(path(infn):read())))
+
+-- then chdir to the script's location
+path(arg[0]):getdir():cd()
+
+-- then add numo9s location to the requires...
+package.path ..= ';../../?.lua'
+local BlobVoxelMap = require 'numo9.blob.voxelmap'
+local Voxel = ffi.typeof'Voxel'
+
+-- convert from 4-bit xy ff6 16x16 tilemap index to numo9 5-bit xy 8x8 tilemap index
+local tile44to55 = |index| (
+	((0x0f & index) << 1)
+	| ((0xf0 & index) << 2)
+)
+
+local prelimDir = path'prelim-voxelmaps'
+prelimDir:mkdir(true)
+
+local voxelmapIndex = 28
+local nextSheetIndex = 35	-- 35 = start of autogen voxelmap sheets
+local tileSheetCache = {}
+local sheetsPerMap = {}	-- key = mapIndex+1 = 1-415, value = {sheetIndex, sheetIndex} per layer
+
+-- lines to output to a file, for pasting into src/blobs.lua
+-- just says "	'generated tileset # gfxs # # # #',	-- sheet#"
+local sheetDescs = table()
+
+for mapIndex=0,game.countof(game.maps)-1 do
+	-- now 1) we need to reduce from 512 to 256 tiles, so count them up
+	-- and 2) output a voxelmap per FF6 map, and maybe trim them down to traversable region
+	local mapInfo = game.getMap(mapIndex)
+	local worldInfo = mapIndex < 3 and game!.worldInfos![mapIndex+1] or nil	-- worldInfos is 1-based
+	local map = mapInfo!.map
+
+	-- used for building tilesheet
+	local gfxDatas = range(4):mapi(|i| mapInfo.gfxs[i]?.data)
+	local paletteIndex = tonumber(map.palette)
+
+	-- key 1-2 for each map.tileset# ... # is per layer?
+	local tileSheetCachePerLayer = {}
+
+	-- unique identifier for the tilesheet
+	local maxTileSet = 2
+	if mapIndex < 3 then maxTileSet = 1 end
+	for layerIndex=1,maxTileSet do
+		-- unique tilesheet: {map.tileset#, map.gfx1, map.gfx2, map.gfx3, map.gfx4}
+		local tilesetIndex = tonumber(map['tileset'..layerIndex])
+		local tileSheetKey = tilesetIndex..'_'..mapInfo!.gfxIndexes:mapi(tostring):concat'_'
+		local tileSheetCacheEntry = tileSheetCache[tileSheetKey]
+		if not tileSheetCacheEntry then
+			-- save with the first palette
+			-- (TODO count palette usage and save with most prevalent palette?)
+			--local palette = require 'ff6.graphics'.makePalette(game, game.mapPalettes + paletteIndex, 4, 16*8)
+			-- but this fails on world maps so...
+			local palette = mapInfo!.palette
+
+			-- size-in-tiles
+			local size = vec2i(16, 16)
+			local sheetImg = Image(16 * size.x, 16 * size.y, 1, 'uint8_t'):clear()
+			local isTileTransparentTable = {} -- key 0-255
+			local tile16x16Index = 0
+			for j=0,size.y-1 do
+				local y0 = j << 4
+				for i=0,size.x-1 do
+					local x0 = i << 4
+					if mapIndex < 3 then
+						-- world maps
+						game.layer1worlddrawtile16x16(
+							sheetImg,
+							x0, y0,
+							tile16x16Index,
+							worldInfo.tilesetdata,
+							worldInfo.gfxdata
+						)
+					else
+						game.layer1and2drawtile16x16(
+							sheetImg,
+							x0, y0,
+							tile16x16Index,
+							game.mapTilesetCache![tilesetIndex]!.data,
+							nil,
+							gfxDatas,
+							nil -- mapInfo.gfxLayer3 and mapInfo.gfxLayer3.data
+						)
+					end
+					local isTileTransparent = true
+					for y=0,15 do
+						for x=0,15 do
+							local color = palette[1+sheetImg.buffer[
+								x | x0 | ((y | y0) << 8)
+							]]
+							if (color[4] == nil or color[4] >= 128)
+							-- [[ exclude black as well?
+							and not (color[1] < 10 and color[2] < 10 and color[3] < 10)
+							--]]
+							then
+								isTileTransparent = false
+								goto gotTransparent
+							end
+						end
+					end
+::gotTransparent::
+					isTileTransparentTable[tile16x16Index] = isTileTransparent
+					tile16x16Index += 1
+				end
+			end
+			sheetImg.palette = palette
+			sheetImg:save(prelimDir('sheet'..nextSheetIndex..'.png'))
+			tileSheetCacheEntry = {
+				img = sheetImg,
+				sheetIndex = nextSheetIndex,
+				isTileTransparent = isTileTransparentTable,
+			}
+			tileSheetCache[tileSheetKey] = tileSheetCacheEntry
+			sheetDescs:insert(
+				"\t'generated tileset "..tilesetIndex
+				.." gfxs "..mapInfo!.gfxIndexes:mapi(tostring):concat' '
+				.."',	-- "..nextSheetIndex
+			)
+
+			nextSheetIndex += 1
+		end
+		tileSheetCachePerLayer[layerIndex] = tileSheetCacheEntry
+--print('...layer '..layerIndex..' uses tileSheet '..tileSheetCacheEntry!.sheetIndex)
+		sheetsPerMap[1+mapIndex] ??= {}
+		sheetsPerMap[1+mapIndex][layerIndex] = tileSheetCacheEntry!.sheetIndex
+	end
+
+	local zAndLayers =
+		mapIndex < 3
+		-- world maps: remove all but layer 1's
+		and table.filteri(mapInfo!.zAndLayers, |v| v[2] == 1)
+		-- remove layer-3's
+		or table.filteri(mapInfo!.zAndLayers, |v| v[2] ~= 3)
+
+	local layer1size = mapInfo!.layerSizes![1]
+	local size = vec3i(layer1size.x, layer1size.y, #zAndLayers)
+
+
+	-- [[ output tilemap stuff
+	if mapIndex < 2 then
+		-- sized 256 x 256 x u8, points into the tileProps array
+		local layoutptr = ffi.cast('uint8_t*', mapInfo!.layouts![1]!.data)
+		-- sized 256 x u16, game.WorldTileProps, namely battleBG
+		local tilePropsPtr = ffi.cast('uint16_t*', mapInfo!.tilePropsData)
+		-- then tilePropsPtr[tileIndex].battleBg is 3 bits and is mapped to the 2-bits of terrain type as:
+		--terrainForBg[bg] = {0, 1, 2, 1, 0, 3, veldt, WoR ocean}
+		prelimDir('map'..mapIndex..'_layout.u8'):write(ffi.string(layoutptr, 256*256))
+		prelimDir('map'..mapIndex..'_tileprops.u16'):write(ffi.string(tilePropsPtr, 256*2))
+	end
+	--]]
+
+
+	local voxelmap
+	do
+		local v = vector(Voxel, 3 + size:volume())
+		ffi.cast('vec3i*', v.v)[0] = size
+		for i=3,3+size:volume()-1 do
+			v.v[i].intval = 0	-- init to zero blank solid tile, not to -1 clear tile.
+		end
+		voxelmap = BlobVoxelMap(v:dataToStr())
+	end
+
+	-- use 'zAndLayerIndex' for voxelmap z index
+	for zAndLayerIndex,zAndLayer in ipairs(zAndLayers) do
+		local zIndex, layerIndex = table.unpack(zAndLayer)
+		assert.le(1, layerIndex)
+		assert.le(layerIndex, 2)
+
+		local tileSheetCacheEntry = tileSheetCachePerLayer[layerIndex]
+
+		local layout = mapInfo.layouts[layerIndex]
+		local layoutData = layout and layout.data
+		if not layoutData then
+			print('!!! WARNING !!! missing layoutData for map '..mapIndex)
+		else
+			local posx, posy = 0, 0
+			if mapInfo!.layerPos[layerIndex]
+			-- if we have a position for the layer, but we're using parallax, then the position is going to be relative to the view
+			--and map.parallax == 0
+			then
+				posx, posy = mapInfo.layerPos[layerIndex]:unpack()
+			end
+
+			local layoutptr = ffi.cast('uint8_t*', layoutData)
+			local layerSize = mapInfo.layerSizes[layerIndex]
+
+			for y=0,tonumber(size.y)-1 do	-- from bottom to top of 2D map, per-row (important for north-facing-stairs sake)
+				for x=0,tonumber(size.x)-1 do
+					local mapX = x
+					local mapY = size.y-1 - y
+					local srcX = (mapX - posx) % layerSize.x
+					local srcY = (mapY - posy) % layerSize.y
+					local tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
+
+					-- now if the tile16x16Index is transparent then don't write it
+					local vox = voxelmap:getVoxelBlobPtr(x, y, zAndLayerIndex-1)
+					local isTransaprent = tileSheetCacheEntry.isTileTransparent[tile16x16Index]
+					if isTransaprent then
+						vox.intval = 0xffffffff
+					else
+						vox.intval = 0	-- clear voxel properties
+						vox.spriteIndex = tile44to55(tile16x16Index)
+						vox.mesh3DIndex = 0		-- cube
+						vox.orientation = 34	-- flip y
+					end
+				end
+			end
+		end
+		prelimDir('voxelmap'..voxelmapIndex..'.vox'):write(voxelmap:toBinStr())
+	end
+
+	voxelmapIndex += 1
+--]===]
+end
+
+prelimDir'mapsheets.lua':write(tolua(sheetsPerMap))
+prelimDir'sheetdescs.txt':write(sheetDescs:concat'\n'..'\n')
+
+print'done!'
