@@ -97,15 +97,21 @@ local blockTypes = {
 
 local Stage = class()
 
-Stage.init = |:, args| do
+Stage.init = |:, args|do
 	args ??= {}
 	self.index = args!.index 	-- stage index, used for saving
 	self.name = args.name	-- debugging?
-	self.voxelmapIndex = args.voxelmapIndex 	-- voxelmap index
-	local addr = blobaddr('voxelmap', self.voxelmapIndex)
-	self.size = vec3(peekl(addr),peekl(addr+4),peekl(addr+8)):map(|x| tonumber(x))
+
+
+	-- vanilla ff6, won't be there in hand-made voxelmaps
+	-- save before initData()
+	self.originalName = args.originalName
+	self.originalIndex = args.originalIndex
+
+	-- load voxel vs tilemap data
+	self:initData(args)
+
 	self.bbox = box3(vec3(0,0,0), self.size-1)	-- TODO this is only for floor()'d coordinates, not float ones
-	self.sheet = args.sheet or sheetBlobIndexForName!['generic']
 	self.palette = args.palette or paletteBlobIndexForName!['generic']
 	self.paletteOffset = args.paletteOffset
 
@@ -123,11 +129,16 @@ Stage.init = |:, args| do
 	self.useSunlight = args.useSunlight
 	self.drawBackground = args.drawBackground
 	self.voxelmapCullSideFlags = args.voxelmapCullSideFlags
-
-	-- vanilla ff6, won't be there in hand-made voxelmaps
-	self.originalName = args.originalName
-	self.originalIndex = args.originalIndex
 end
+-- put here so subclass can ignore it
+Stage.initData = |:, args|do
+	self.voxelmapIndex = args.voxelmapIndex 	-- voxelmap index
+	local addr = blobaddr('voxelmap', self.voxelmapIndex)
+	self.size = vec3(peekl(addr),peekl(addr+4),peekl(addr+8)):map(|x| tonumber(x))
+
+	self.sheet = args.sheet or sheetBlobIndexForName!['generic']
+end
+
 
 -- TODO defaults for oob blocks?
 Stage.getBlock = |:, x, y, z| do
@@ -342,7 +353,7 @@ end
 -- expects integers
 -- TODO should I allow tiles above the top to be walkable?
 Stage.canStand=|:, x,y,z| do
-	if not self.bbox:contains(x,y,z) then return z == 0 end
+	if not self.bbox:contains(x,y,z) then return z == -1 end
 
 	local blockType = self:getBlockType(x,y,z)
 
@@ -989,6 +1000,12 @@ Stage.drawBackground_sky = |client, screenWidth, screenHeight| do
 		screenWidth / 160,
 		screenHeight / 80
 	)
+end
+
+Stage.draw = |:|do
+	poke(ramaddr'paletteBlobIndex', self.palette)
+	voxelmap(self.voxelmapIndex, self.sheet, self.paletteOffset)
+	poke(ramaddr'paletteBlobIndex', 0)
 end
 
 return Stage

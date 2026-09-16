@@ -21,23 +21,48 @@ package.path ..= ';../../?.lua'
 local BlobVoxelMap = require 'numo9.blob.voxelmap'
 local Voxel = ffi.typeof'Voxel'
 
+local prelimDir = path'prelim-voxelmaps'
+prelimDir:mkdir(true)
+
 -- convert from 4-bit xy ff6 16x16 tilemap index to numo9 5-bit xy 8x8 tilemap index
 local tile44to55 = |index| (
 	((0x0f & index) << 1)
 	| ((0xf0 & index) << 2)
 )
 
-local prelimDir = path'prelim-voxelmaps'
-prelimDir:mkdir(true)
+local numsuffix = |i| i==0 and '' or i
 
-local voxelmapIndex = 28
-local nextSheetIndex = 35	-- 35 = start of autogen voxelmap sheets
+-- set this to output voxelmaps ... but you need 2 per map to support the 2 tilesheets per map (1 per layer) ...
+--local outputMethod = 'voxelmap'
+-- set this to output tilemaps
+local outputMethod = 'tilemap'
+
+
+local voxelmapIndex = 28	-- start of autogen voxelmaps
+local sheetIndex = 35	-- 35 = start of autogen voxelmap sheets
+local tilemapIndex = 0	-- start of autogen tilemaps
+
 local tileSheetCache = {}
-local sheetsPerMap = {}	-- key = mapIndex+1 = 1-415, value = {sheetIndex, sheetIndex} per layer
+--[[
+key = mapIndex+1 = 1-415
+value =
+	sheets = {sheetIndex, sheetIndex}, 1 per layer
+	tillemaps = {...} list of tilemap indexes
+--]]
+local mapAuxInfo = {}
 
 -- lines to output to a file, for pasting into src/blobs.lua
 -- just says "	'generated tileset # gfxs # # # #',	-- sheet#"
 local sheetDescs = table()
+sheetDescs:insert[[
+paste into src/blobs.lua, within sheetBlobNameForIndex[], at generated with scripts/build-prelim-voxelmap-v2.rua area
+
+]]
+local tilemapDescs = table()
+tilemapDescs:insert[[
+paste into src/blobs.lua, within tilemapBlobNameForIndex[], at generated with scripts/build-prelim-voxelmap-v2.rua area
+
+]]
 
 for mapIndex=0,game.countof(game.maps)-1 do
 	-- now 1) we need to reduce from 512 to 256 tiles, so count them up
@@ -52,6 +77,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 
 	-- key 1-2 for each map.tileset# ... # is per layer?
 	local tileSheetCachePerLayer = {}
+	mapAuxInfo[1+mapIndex] = {}
 
 	-- unique identifier for the tilesheet
 	local maxTileSet = 2
@@ -119,31 +145,31 @@ for mapIndex=0,game.countof(game.maps)-1 do
 				end
 			end
 			sheetImg.palette = palette
-			sheetImg:save(prelimDir('sheet'..nextSheetIndex..'.png'))
+			sheetImg:save(prelimDir('sheet'..numsuffix(sheetIndex)..'.png'))
 			tileSheetCacheEntry = {
 				img = sheetImg,
-				sheetIndex = nextSheetIndex,
+				sheetIndex = sheetIndex,
 				isTileTransparent = isTileTransparentTable,
 			}
 			tileSheetCache[tileSheetKey] = tileSheetCacheEntry
 			sheetDescs:insert(
 				"\t'generated tileset "..tilesetIndex
 				.." gfxs "..mapInfo!.gfxIndexes:mapi(tostring):concat' '
-				.."',	-- "..nextSheetIndex
+				.."',	-- "..sheetIndex
 			)
 
-			nextSheetIndex += 1
+			sheetIndex += 1
 		end
 		tileSheetCachePerLayer[layerIndex] = tileSheetCacheEntry
 --print('...layer '..layerIndex..' uses tileSheet '..tileSheetCacheEntry!.sheetIndex)
-		sheetsPerMap[1+mapIndex] ??= {}
-		sheetsPerMap[1+mapIndex][layerIndex] = tileSheetCacheEntry!.sheetIndex
+		mapAuxInfo[1+mapIndex].sheets ??= {}
+		mapAuxInfo[1+mapIndex].sheets[layerIndex] = tileSheetCacheEntry!.sheetIndex
 	end
 
 	local zAndLayers =
 		mapIndex < 3
 		-- world maps: remove all but layer 1's
-		and table.filteri(mapInfo!.zAndLayers, |v| v[2] == 1)
+		and table.filteri(mapInfo!.zAndLayers, |v| v[1] == 0 and v[2] == 1)
 		-- remove layer-3's
 		or table.filteri(mapInfo!.zAndLayers, |v| v[2] ~= 3)
 
@@ -166,7 +192,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 
 
 	local voxelmap
-	do
+	if outputMethod == 'voxelmap' then
 		local v = vector(Voxel, 3 + size:volume())
 		ffi.cast('vec3i*', v.v)[0] = size
 		for i=3,3+size:volume()-1 do
@@ -181,13 +207,20 @@ for mapIndex=0,game.countof(game.maps)-1 do
 		assert.le(1, layerIndex)
 		assert.le(layerIndex, 2)
 
-		local tileSheetCacheEntry = tileSheetCachePerLayer[layerIndex]
-
 		local layout = mapInfo.layouts[layerIndex]
 		local layoutData = layout and layout.data
 		if not layoutData then
-			print('!!! WARNING !!! missing layoutData for map '..mapIndex)
+			print('!!! WARNING !!! missing layoutData for map '..mapIndex..' layer '..layerIndex)
 		else
+			local tileSheetCacheEntry = tileSheetCachePerLayer[layerIndex]
+
+			-- TODO instead of using a whole tilemap per map, use a few maps per tilemap and save in a file somewhere
+			local tilemapImg
+			if outputMethod == 'tilemap' then
+				tilemapImg = Image(256, 256, 3, 'uint8_t'):clear()
+			end
+
+
 			local posx, posy = 0, 0
 			if mapInfo!.layerPos[layerIndex]
 			-- if we have a position for the layer, but we're using parallax, then the position is going to be relative to the view
@@ -199,36 +232,74 @@ for mapIndex=0,game.countof(game.maps)-1 do
 			local layoutptr = ffi.cast('uint8_t*', layoutData)
 			local layerSize = mapInfo.layerSizes[layerIndex]
 
+			local tilemapLayerIsTransparent = true
 			for y=0,tonumber(size.y)-1 do	-- from bottom to top of 2D map, per-row (important for north-facing-stairs sake)
 				for x=0,tonumber(size.x)-1 do
-					local mapX = x
-					local mapY = size.y-1 - y
-					local srcX = (mapX - posx) % layerSize.x
-					local srcY = (mapY - posy) % layerSize.y
+					local srcX = (x - posx) % layerSize.x
+					local srcY = (y - posy) % layerSize.y
 					local tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
 
-					-- now if the tile16x16Index is transparent then don't write it
-					local vox = voxelmap:getVoxelBlobPtr(x, y, zAndLayerIndex-1)
 					local isTransaprent = tileSheetCacheEntry.isTileTransparent[tile16x16Index]
-					if isTransaprent then
-						vox.intval = 0xffffffff
+					if outputMethod == 'voxelmap' then
+						-- now if the tile16x16Index is transparent then don't write it
+						local voxY = size.y-1 - y
+						local vox = voxelmap:getVoxelBlobPtr(x, voxY, zAndLayerIndex-1)
+						if isTransaprent then
+							vox.intval = 0xffffffff
+						else
+							vox.intval = 0	-- clear voxel properties
+							vox.spriteIndex = tile44to55(tile16x16Index)
+							vox.mesh3DIndex = 0		-- cube
+							vox.orientation = 34	-- flip y
+						end
+					elseif outputMethod == 'tilemap' then
+						if not isTransaprent then
+							tilemapLayerIsTransparent = false
+						end
+						local ptr = ffi.cast('uint16_t*', tilemapImg.buffer + tilemapImg.channels * (x + y * tilemapImg.width))
+						ptr[0] = tile44to55(tile16x16Index)
 					else
-						vox.intval = 0	-- clear voxel properties
-						vox.spriteIndex = tile44to55(tile16x16Index)
-						vox.mesh3DIndex = 0		-- cube
-						vox.orientation = 34	-- flip y
+						error('unknown outputMethod '..tolua(outputMethod))
 					end
 				end
 			end
+
+			-- save per z and per layer
+			if outputMethod == 'tilemap' then
+				if tilemapLayerIsTransparent then
+					print('!!! map '..mapIndex..' z='..zIndex..' layer='..layerIndex..' is fully transparent!')
+				else
+					tilemapImg:save(prelimDir('tilemap'..numsuffix(tilemapIndex)..'.png'))
+					tilemapDescs:insert("\t'generated tilemap map="..mapIndex.." z="..zIndex.." layer="..layerIndex.."',\t-- "..tilemapIndex)
+
+					mapAuxInfo[1+mapIndex].layers ??= table()
+					mapAuxInfo[1+mapIndex].layers:insert{z=zIndex, layer=layerIndex, tilemap=tilemapIndex}
+
+					tilemapIndex += 1
+				end
+			end
 		end
-		prelimDir('voxelmap'..voxelmapIndex..'.vox'):write(voxelmap:toBinStr())
 	end
 
-	voxelmapIndex += 1
+	if outputMethod == 'voxelmap' then
+		-- TODO you'd really have to save per layer (but not per z)
+		prelimDir('voxelmap'..numsuffix(voxelmapIndex)..'.vox'):write(voxelmap:toBinStr())
+		voxelmapIndex += 1
+	elseif outputMethod == 'tilemap' then
+		-- handled above
+	else
+		error('unknown outputMethod '..tolua(outputMethod))
+	end
 --]===]
 end
 
-prelimDir'mapsheets.lua':write(tolua(sheetsPerMap))
+-- from vanilla map index+1 to sheet indexes
+prelimDir'mapinfo.lua':write(tolua(mapAuxInfo))
+-- from sheet index to vanilla desc: tileset, gfx1-4
 prelimDir'sheetdescs.txt':write(sheetDescs:concat'\n'..'\n')
+if outputMethod == 'tilemap' then
+	-- from tilemap index to z, layer, and sheet
+	prelimDir'tilemapdescs.txt':write(tilemapDescs:concat'\n'..'\n')
+end
 
 print'done!'

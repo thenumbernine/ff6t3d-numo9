@@ -1,8 +1,1587 @@
 -- TODO this is data-blobs, maybe I should put all the other blobs in here as well?
 
 local tilemapBlobNameForIndex = {
-	[0] = 'World of Balance',
-	'World of Ruin',		-- 1
+--	[0] = 'World of Balance',
+--	'World of Ruin',		-- 1
+
+	-- generated with scripts/build-prelim-voxelmaps-v2.rua
+
+	'generated tilemap map=0 z=0 layer=1',	-- 0
+	'generated tilemap map=1 z=0 layer=1',	-- 1
+	'generated tilemap map=2 z=0 layer=1',	-- 2
+	'generated tilemap map=6 z=0 layer=2',	-- 3
+	'generated tilemap map=6 z=0 layer=1',	-- 4
+	'generated tilemap map=6 z=1 layer=2',	-- 5
+	'generated tilemap map=6 z=1 layer=1',	-- 6
+	'generated tilemap map=7 z=0 layer=2',	-- 7
+	'generated tilemap map=7 z=0 layer=1',	-- 8
+	'generated tilemap map=7 z=1 layer=2',	-- 9
+	'generated tilemap map=7 z=1 layer=1',	-- 10
+	'generated tilemap map=8 z=0 layer=2',	-- 11
+	'generated tilemap map=8 z=0 layer=1',	-- 12
+	'generated tilemap map=8 z=1 layer=2',	-- 13
+	'generated tilemap map=8 z=1 layer=1',	-- 14
+	'generated tilemap map=10 z=0 layer=2',	-- 15
+	'generated tilemap map=10 z=0 layer=1',	-- 16
+	'generated tilemap map=10 z=1 layer=2',	-- 17
+	'generated tilemap map=10 z=1 layer=1',	-- 18
+	'generated tilemap map=11 z=0 layer=2',	-- 19
+	'generated tilemap map=11 z=0 layer=1',	-- 20
+	'generated tilemap map=11 z=1 layer=2',	-- 21
+	'generated tilemap map=11 z=1 layer=1',	-- 22
+	'generated tilemap map=12 z=0 layer=2',	-- 23
+	'generated tilemap map=12 z=0 layer=1',	-- 24
+	'generated tilemap map=12 z=1 layer=2',	-- 25
+	'generated tilemap map=12 z=1 layer=1',	-- 26
+	'generated tilemap map=13 z=0 layer=1',	-- 27
+	'generated tilemap map=13 z=1 layer=1',	-- 28
+	'generated tilemap map=14 z=0 layer=2',	-- 29
+	'generated tilemap map=14 z=0 layer=1',	-- 30
+	'generated tilemap map=14 z=1 layer=2',	-- 31
+	'generated tilemap map=14 z=1 layer=1',	-- 32
+	'generated tilemap map=15 z=0 layer=2',	-- 33
+	'generated tilemap map=15 z=0 layer=1',	-- 34
+	'generated tilemap map=15 z=1 layer=2',	-- 35
+	'generated tilemap map=15 z=1 layer=1',	-- 36
+	'generated tilemap map=16 z=0 layer=2',	-- 37
+	'generated tilemap map=16 z=0 layer=1',	-- 38
+	'generated tilemap map=16 z=1 layer=2',	-- 39
+	'generated tilemap map=16 z=1 layer=1',	-- 40
+	'generated tilemap map=17 z=0 layer=2',	-- 41
+	'generated tilemap map=17 z=0 layer=1',	-- 42
+	'generated tilemap map=17 z=1 layer=2',	-- 43
+	'generated tilemap map=17 z=1 layer=1',	-- 44
+	'generated tilemap map=18 z=0 layer=2',	-- 45
+	'generated tilemap map=18 z=0 layer=1',	-- 46
+	'generated tilemap map=18 z=1 layer=2',	-- 47
+	'generated tilemap map=18 z=1 layer=1',	-- 48
+	'generated tilemap map=19 z=0 layer=2',	-- 49
+	'generated tilemap map=19 z=0 layer=1',	-- 50
+	'generated tilemap map=19 z=1 layer=2',	-- 51
+	'generated tilemap map=19 z=1 layer=1',	-- 52
+	'generated tilemap map=20 z=0 layer=2',	-- 53
+	'generated tilemap map=20 z=0 layer=1',	-- 54
+	'generated tilemap map=20 z=1 layer=2',	-- 55
+	'generated tilemap map=20 z=1 layer=1',	-- 56
+	'generated tilemap map=21 z=0 layer=2',	-- 57
+	'generated tilemap map=21 z=0 layer=1',	-- 58
+	'generated tilemap map=21 z=1 layer=2',	-- 59
+	'generated tilemap map=21 z=1 layer=1',	-- 60
+	'generated tilemap map=22 z=0 layer=2',	-- 61
+	'generated tilemap map=22 z=0 layer=1',	-- 62
+	'generated tilemap map=22 z=1 layer=2',	-- 63
+	'generated tilemap map=22 z=1 layer=1',	-- 64
+	'generated tilemap map=23 z=0 layer=2',	-- 65
+	'generated tilemap map=23 z=0 layer=1',	-- 66
+	'generated tilemap map=23 z=1 layer=2',	-- 67
+	'generated tilemap map=23 z=1 layer=1',	-- 68
+	'generated tilemap map=24 z=0 layer=2',	-- 69
+	'generated tilemap map=24 z=0 layer=1',	-- 70
+	'generated tilemap map=24 z=1 layer=2',	-- 71
+	'generated tilemap map=24 z=1 layer=1',	-- 72
+	'generated tilemap map=25 z=0 layer=2',	-- 73
+	'generated tilemap map=25 z=0 layer=1',	-- 74
+	'generated tilemap map=25 z=1 layer=2',	-- 75
+	'generated tilemap map=25 z=1 layer=1',	-- 76
+	'generated tilemap map=26 z=0 layer=2',	-- 77
+	'generated tilemap map=26 z=0 layer=1',	-- 78
+	'generated tilemap map=26 z=1 layer=2',	-- 79
+	'generated tilemap map=26 z=1 layer=1',	-- 80
+	'generated tilemap map=27 z=0 layer=2',	-- 81
+	'generated tilemap map=27 z=0 layer=1',	-- 82
+	'generated tilemap map=27 z=1 layer=2',	-- 83
+	'generated tilemap map=27 z=1 layer=1',	-- 84
+	'generated tilemap map=28 z=0 layer=2',	-- 85
+	'generated tilemap map=28 z=0 layer=1',	-- 86
+	'generated tilemap map=28 z=1 layer=2',	-- 87
+	'generated tilemap map=28 z=1 layer=1',	-- 88
+	'generated tilemap map=29 z=0 layer=2',	-- 89
+	'generated tilemap map=29 z=0 layer=1',	-- 90
+	'generated tilemap map=29 z=1 layer=2',	-- 91
+	'generated tilemap map=29 z=1 layer=1',	-- 92
+	'generated tilemap map=30 z=0 layer=2',	-- 93
+	'generated tilemap map=30 z=0 layer=1',	-- 94
+	'generated tilemap map=30 z=1 layer=2',	-- 95
+	'generated tilemap map=30 z=1 layer=1',	-- 96
+	'generated tilemap map=31 z=0 layer=2',	-- 97
+	'generated tilemap map=31 z=0 layer=1',	-- 98
+	'generated tilemap map=31 z=1 layer=2',	-- 99
+	'generated tilemap map=31 z=1 layer=1',	-- 100
+	'generated tilemap map=32 z=0 layer=2',	-- 101
+	'generated tilemap map=32 z=0 layer=1',	-- 102
+	'generated tilemap map=32 z=1 layer=2',	-- 103
+	'generated tilemap map=32 z=1 layer=1',	-- 104
+	'generated tilemap map=33 z=0 layer=2',	-- 105
+	'generated tilemap map=33 z=0 layer=1',	-- 106
+	'generated tilemap map=33 z=1 layer=2',	-- 107
+	'generated tilemap map=33 z=1 layer=1',	-- 108
+	'generated tilemap map=34 z=0 layer=2',	-- 109
+	'generated tilemap map=34 z=0 layer=1',	-- 110
+	'generated tilemap map=34 z=1 layer=2',	-- 111
+	'generated tilemap map=34 z=1 layer=1',	-- 112
+	'generated tilemap map=35 z=0 layer=2',	-- 113
+	'generated tilemap map=35 z=0 layer=1',	-- 114
+	'generated tilemap map=35 z=1 layer=2',	-- 115
+	'generated tilemap map=35 z=1 layer=1',	-- 116
+	'generated tilemap map=36 z=0 layer=2',	-- 117
+	'generated tilemap map=36 z=0 layer=1',	-- 118
+	'generated tilemap map=36 z=1 layer=2',	-- 119
+	'generated tilemap map=36 z=1 layer=1',	-- 120
+	'generated tilemap map=37 z=0 layer=2',	-- 121
+	'generated tilemap map=37 z=0 layer=1',	-- 122
+	'generated tilemap map=37 z=1 layer=2',	-- 123
+	'generated tilemap map=37 z=1 layer=1',	-- 124
+	'generated tilemap map=38 z=0 layer=2',	-- 125
+	'generated tilemap map=38 z=0 layer=1',	-- 126
+	'generated tilemap map=38 z=1 layer=2',	-- 127
+	'generated tilemap map=38 z=1 layer=1',	-- 128
+	'generated tilemap map=39 z=0 layer=2',	-- 129
+	'generated tilemap map=39 z=0 layer=1',	-- 130
+	'generated tilemap map=39 z=1 layer=2',	-- 131
+	'generated tilemap map=39 z=1 layer=1',	-- 132
+	'generated tilemap map=40 z=0 layer=2',	-- 133
+	'generated tilemap map=40 z=0 layer=1',	-- 134
+	'generated tilemap map=40 z=1 layer=2',	-- 135
+	'generated tilemap map=40 z=1 layer=1',	-- 136
+	'generated tilemap map=41 z=0 layer=2',	-- 137
+	'generated tilemap map=41 z=0 layer=1',	-- 138
+	'generated tilemap map=41 z=1 layer=2',	-- 139
+	'generated tilemap map=41 z=1 layer=1',	-- 140
+	'generated tilemap map=42 z=0 layer=2',	-- 141
+	'generated tilemap map=42 z=0 layer=1',	-- 142
+	'generated tilemap map=42 z=1 layer=2',	-- 143
+	'generated tilemap map=42 z=1 layer=1',	-- 144
+	'generated tilemap map=43 z=0 layer=2',	-- 145
+	'generated tilemap map=43 z=0 layer=1',	-- 146
+	'generated tilemap map=43 z=1 layer=2',	-- 147
+	'generated tilemap map=43 z=1 layer=1',	-- 148
+	'generated tilemap map=44 z=0 layer=2',	-- 149
+	'generated tilemap map=44 z=0 layer=1',	-- 150
+	'generated tilemap map=44 z=1 layer=2',	-- 151
+	'generated tilemap map=44 z=1 layer=1',	-- 152
+	'generated tilemap map=47 z=0 layer=2',	-- 153
+	'generated tilemap map=47 z=0 layer=1',	-- 154
+	'generated tilemap map=47 z=1 layer=2',	-- 155
+	'generated tilemap map=47 z=1 layer=1',	-- 156
+	'generated tilemap map=48 z=0 layer=2',	-- 157
+	'generated tilemap map=48 z=0 layer=1',	-- 158
+	'generated tilemap map=48 z=1 layer=2',	-- 159
+	'generated tilemap map=48 z=1 layer=1',	-- 160
+	'generated tilemap map=49 z=0 layer=2',	-- 161
+	'generated tilemap map=49 z=0 layer=1',	-- 162
+	'generated tilemap map=49 z=1 layer=2',	-- 163
+	'generated tilemap map=49 z=1 layer=1',	-- 164
+	'generated tilemap map=50 z=0 layer=2',	-- 165
+	'generated tilemap map=50 z=0 layer=1',	-- 166
+	'generated tilemap map=50 z=1 layer=2',	-- 167
+	'generated tilemap map=50 z=1 layer=1',	-- 168
+	'generated tilemap map=51 z=0 layer=2',	-- 169
+	'generated tilemap map=51 z=0 layer=1',	-- 170
+	'generated tilemap map=51 z=1 layer=2',	-- 171
+	'generated tilemap map=51 z=1 layer=1',	-- 172
+	'generated tilemap map=52 z=0 layer=2',	-- 173
+	'generated tilemap map=52 z=0 layer=1',	-- 174
+	'generated tilemap map=52 z=1 layer=2',	-- 175
+	'generated tilemap map=52 z=1 layer=1',	-- 176
+	'generated tilemap map=53 z=0 layer=2',	-- 177
+	'generated tilemap map=53 z=0 layer=1',	-- 178
+	'generated tilemap map=53 z=1 layer=2',	-- 179
+	'generated tilemap map=53 z=1 layer=1',	-- 180
+	'generated tilemap map=54 z=0 layer=2',	-- 181
+	'generated tilemap map=54 z=0 layer=1',	-- 182
+	'generated tilemap map=54 z=1 layer=2',	-- 183
+	'generated tilemap map=54 z=1 layer=1',	-- 184
+	'generated tilemap map=55 z=0 layer=2',	-- 185
+	'generated tilemap map=55 z=0 layer=1',	-- 186
+	'generated tilemap map=55 z=1 layer=2',	-- 187
+	'generated tilemap map=55 z=1 layer=1',	-- 188
+	'generated tilemap map=56 z=0 layer=1',	-- 189
+	'generated tilemap map=56 z=1 layer=1',	-- 190
+	'generated tilemap map=57 z=0 layer=2',	-- 191
+	'generated tilemap map=57 z=0 layer=1',	-- 192
+	'generated tilemap map=57 z=1 layer=2',	-- 193
+	'generated tilemap map=57 z=1 layer=1',	-- 194
+	'generated tilemap map=58 z=0 layer=2',	-- 195
+	'generated tilemap map=58 z=0 layer=1',	-- 196
+	'generated tilemap map=58 z=1 layer=2',	-- 197
+	'generated tilemap map=58 z=1 layer=1',	-- 198
+	'generated tilemap map=59 z=0 layer=2',	-- 199
+	'generated tilemap map=59 z=0 layer=1',	-- 200
+	'generated tilemap map=59 z=1 layer=2',	-- 201
+	'generated tilemap map=59 z=1 layer=1',	-- 202
+	'generated tilemap map=60 z=0 layer=2',	-- 203
+	'generated tilemap map=60 z=0 layer=1',	-- 204
+	'generated tilemap map=60 z=1 layer=2',	-- 205
+	'generated tilemap map=60 z=1 layer=1',	-- 206
+	'generated tilemap map=61 z=0 layer=2',	-- 207
+	'generated tilemap map=61 z=0 layer=1',	-- 208
+	'generated tilemap map=61 z=1 layer=2',	-- 209
+	'generated tilemap map=61 z=1 layer=1',	-- 210
+	'generated tilemap map=62 z=0 layer=2',	-- 211
+	'generated tilemap map=62 z=0 layer=1',	-- 212
+	'generated tilemap map=62 z=1 layer=2',	-- 213
+	'generated tilemap map=62 z=1 layer=1',	-- 214
+	'generated tilemap map=63 z=0 layer=2',	-- 215
+	'generated tilemap map=63 z=0 layer=1',	-- 216
+	'generated tilemap map=63 z=1 layer=2',	-- 217
+	'generated tilemap map=63 z=1 layer=1',	-- 218
+	'generated tilemap map=64 z=0 layer=2',	-- 219
+	'generated tilemap map=64 z=0 layer=1',	-- 220
+	'generated tilemap map=64 z=1 layer=2',	-- 221
+	'generated tilemap map=64 z=1 layer=1',	-- 222
+	'generated tilemap map=65 z=0 layer=2',	-- 223
+	'generated tilemap map=65 z=0 layer=1',	-- 224
+	'generated tilemap map=65 z=1 layer=2',	-- 225
+	'generated tilemap map=65 z=1 layer=1',	-- 226
+	'generated tilemap map=66 z=0 layer=2',	-- 227
+	'generated tilemap map=66 z=0 layer=1',	-- 228
+	'generated tilemap map=66 z=1 layer=2',	-- 229
+	'generated tilemap map=66 z=1 layer=1',	-- 230
+	'generated tilemap map=67 z=0 layer=2',	-- 231
+	'generated tilemap map=67 z=0 layer=1',	-- 232
+	'generated tilemap map=67 z=1 layer=2',	-- 233
+	'generated tilemap map=67 z=1 layer=1',	-- 234
+	'generated tilemap map=68 z=0 layer=2',	-- 235
+	'generated tilemap map=68 z=0 layer=1',	-- 236
+	'generated tilemap map=68 z=1 layer=2',	-- 237
+	'generated tilemap map=68 z=1 layer=1',	-- 238
+	'generated tilemap map=69 z=0 layer=2',	-- 239
+	'generated tilemap map=69 z=0 layer=1',	-- 240
+	'generated tilemap map=69 z=1 layer=2',	-- 241
+	'generated tilemap map=69 z=1 layer=1',	-- 242
+	'generated tilemap map=70 z=0 layer=2',	-- 243
+	'generated tilemap map=70 z=0 layer=1',	-- 244
+	'generated tilemap map=70 z=1 layer=2',	-- 245
+	'generated tilemap map=70 z=1 layer=1',	-- 246
+	'generated tilemap map=71 z=0 layer=2',	-- 247
+	'generated tilemap map=71 z=0 layer=1',	-- 248
+	'generated tilemap map=71 z=1 layer=2',	-- 249
+	'generated tilemap map=71 z=1 layer=1',	-- 250
+	'generated tilemap map=72 z=0 layer=2',	-- 251
+	'generated tilemap map=72 z=0 layer=1',	-- 252
+	'generated tilemap map=72 z=1 layer=2',	-- 253
+	'generated tilemap map=72 z=1 layer=1',	-- 254
+	'generated tilemap map=73 z=0 layer=2',	-- 255
+	'generated tilemap map=73 z=0 layer=1',	-- 256
+	'generated tilemap map=73 z=1 layer=2',	-- 257
+	'generated tilemap map=73 z=1 layer=1',	-- 258
+	'generated tilemap map=74 z=0 layer=2',	-- 259
+	'generated tilemap map=74 z=0 layer=1',	-- 260
+	'generated tilemap map=74 z=1 layer=2',	-- 261
+	'generated tilemap map=74 z=1 layer=1',	-- 262
+	'generated tilemap map=75 z=0 layer=2',	-- 263
+	'generated tilemap map=75 z=0 layer=1',	-- 264
+	'generated tilemap map=75 z=1 layer=2',	-- 265
+	'generated tilemap map=75 z=1 layer=1',	-- 266
+	'generated tilemap map=76 z=0 layer=2',	-- 267
+	'generated tilemap map=76 z=0 layer=1',	-- 268
+	'generated tilemap map=76 z=1 layer=2',	-- 269
+	'generated tilemap map=76 z=1 layer=1',	-- 270
+	'generated tilemap map=77 z=0 layer=2',	-- 271
+	'generated tilemap map=77 z=0 layer=1',	-- 272
+	'generated tilemap map=77 z=1 layer=2',	-- 273
+	'generated tilemap map=77 z=1 layer=1',	-- 274
+	'generated tilemap map=78 z=0 layer=2',	-- 275
+	'generated tilemap map=78 z=0 layer=1',	-- 276
+	'generated tilemap map=78 z=1 layer=2',	-- 277
+	'generated tilemap map=78 z=1 layer=1',	-- 278
+	'generated tilemap map=79 z=0 layer=2',	-- 279
+	'generated tilemap map=79 z=0 layer=1',	-- 280
+	'generated tilemap map=79 z=1 layer=2',	-- 281
+	'generated tilemap map=79 z=1 layer=1',	-- 282
+	'generated tilemap map=80 z=0 layer=2',	-- 283
+	'generated tilemap map=80 z=0 layer=1',	-- 284
+	'generated tilemap map=80 z=1 layer=2',	-- 285
+	'generated tilemap map=80 z=1 layer=1',	-- 286
+	'generated tilemap map=81 z=0 layer=2',	-- 287
+	'generated tilemap map=81 z=0 layer=1',	-- 288
+	'generated tilemap map=81 z=1 layer=2',	-- 289
+	'generated tilemap map=81 z=1 layer=1',	-- 290
+	'generated tilemap map=82 z=0 layer=2',	-- 291
+	'generated tilemap map=82 z=0 layer=1',	-- 292
+	'generated tilemap map=82 z=1 layer=2',	-- 293
+	'generated tilemap map=82 z=1 layer=1',	-- 294
+	'generated tilemap map=83 z=0 layer=2',	-- 295
+	'generated tilemap map=83 z=0 layer=1',	-- 296
+	'generated tilemap map=83 z=1 layer=2',	-- 297
+	'generated tilemap map=83 z=1 layer=1',	-- 298
+	'generated tilemap map=84 z=0 layer=2',	-- 299
+	'generated tilemap map=84 z=0 layer=1',	-- 300
+	'generated tilemap map=84 z=1 layer=2',	-- 301
+	'generated tilemap map=84 z=1 layer=1',	-- 302
+	'generated tilemap map=85 z=0 layer=2',	-- 303
+	'generated tilemap map=85 z=0 layer=1',	-- 304
+	'generated tilemap map=85 z=1 layer=2',	-- 305
+	'generated tilemap map=85 z=1 layer=1',	-- 306
+	'generated tilemap map=86 z=0 layer=2',	-- 307
+	'generated tilemap map=86 z=0 layer=1',	-- 308
+	'generated tilemap map=86 z=1 layer=2',	-- 309
+	'generated tilemap map=86 z=1 layer=1',	-- 310
+	'generated tilemap map=87 z=0 layer=2',	-- 311
+	'generated tilemap map=87 z=0 layer=1',	-- 312
+	'generated tilemap map=87 z=1 layer=2',	-- 313
+	'generated tilemap map=87 z=1 layer=1',	-- 314
+	'generated tilemap map=88 z=0 layer=2',	-- 315
+	'generated tilemap map=88 z=0 layer=1',	-- 316
+	'generated tilemap map=88 z=1 layer=2',	-- 317
+	'generated tilemap map=88 z=1 layer=1',	-- 318
+	'generated tilemap map=89 z=0 layer=2',	-- 319
+	'generated tilemap map=89 z=0 layer=1',	-- 320
+	'generated tilemap map=89 z=1 layer=2',	-- 321
+	'generated tilemap map=89 z=1 layer=1',	-- 322
+	'generated tilemap map=90 z=0 layer=2',	-- 323
+	'generated tilemap map=90 z=0 layer=1',	-- 324
+	'generated tilemap map=90 z=1 layer=2',	-- 325
+	'generated tilemap map=90 z=1 layer=1',	-- 326
+	'generated tilemap map=91 z=0 layer=2',	-- 327
+	'generated tilemap map=91 z=0 layer=1',	-- 328
+	'generated tilemap map=91 z=1 layer=2',	-- 329
+	'generated tilemap map=91 z=1 layer=1',	-- 330
+	'generated tilemap map=92 z=0 layer=2',	-- 331
+	'generated tilemap map=92 z=0 layer=1',	-- 332
+	'generated tilemap map=92 z=1 layer=2',	-- 333
+	'generated tilemap map=92 z=1 layer=1',	-- 334
+	'generated tilemap map=93 z=0 layer=2',	-- 335
+	'generated tilemap map=93 z=0 layer=1',	-- 336
+	'generated tilemap map=93 z=1 layer=2',	-- 337
+	'generated tilemap map=93 z=1 layer=1',	-- 338
+	'generated tilemap map=94 z=0 layer=2',	-- 339
+	'generated tilemap map=94 z=0 layer=1',	-- 340
+	'generated tilemap map=94 z=1 layer=2',	-- 341
+	'generated tilemap map=94 z=1 layer=1',	-- 342
+	'generated tilemap map=95 z=0 layer=2',	-- 343
+	'generated tilemap map=95 z=0 layer=1',	-- 344
+	'generated tilemap map=95 z=1 layer=2',	-- 345
+	'generated tilemap map=95 z=1 layer=1',	-- 346
+	'generated tilemap map=96 z=0 layer=2',	-- 347
+	'generated tilemap map=96 z=0 layer=1',	-- 348
+	'generated tilemap map=96 z=1 layer=2',	-- 349
+	'generated tilemap map=96 z=1 layer=1',	-- 350
+	'generated tilemap map=97 z=0 layer=2',	-- 351
+	'generated tilemap map=97 z=0 layer=1',	-- 352
+	'generated tilemap map=97 z=1 layer=2',	-- 353
+	'generated tilemap map=97 z=1 layer=1',	-- 354
+	'generated tilemap map=98 z=0 layer=2',	-- 355
+	'generated tilemap map=98 z=0 layer=1',	-- 356
+	'generated tilemap map=98 z=1 layer=2',	-- 357
+	'generated tilemap map=98 z=1 layer=1',	-- 358
+	'generated tilemap map=99 z=0 layer=2',	-- 359
+	'generated tilemap map=99 z=0 layer=1',	-- 360
+	'generated tilemap map=99 z=1 layer=2',	-- 361
+	'generated tilemap map=99 z=1 layer=1',	-- 362
+	'generated tilemap map=100 z=0 layer=2',	-- 363
+	'generated tilemap map=100 z=0 layer=1',	-- 364
+	'generated tilemap map=100 z=1 layer=2',	-- 365
+	'generated tilemap map=100 z=1 layer=1',	-- 366
+	'generated tilemap map=101 z=0 layer=2',	-- 367
+	'generated tilemap map=101 z=0 layer=1',	-- 368
+	'generated tilemap map=101 z=1 layer=2',	-- 369
+	'generated tilemap map=101 z=1 layer=1',	-- 370
+	'generated tilemap map=102 z=0 layer=2',	-- 371
+	'generated tilemap map=102 z=0 layer=1',	-- 372
+	'generated tilemap map=102 z=1 layer=2',	-- 373
+	'generated tilemap map=102 z=1 layer=1',	-- 374
+	'generated tilemap map=103 z=0 layer=2',	-- 375
+	'generated tilemap map=103 z=0 layer=1',	-- 376
+	'generated tilemap map=103 z=1 layer=2',	-- 377
+	'generated tilemap map=103 z=1 layer=1',	-- 378
+	'generated tilemap map=104 z=0 layer=2',	-- 379
+	'generated tilemap map=104 z=0 layer=1',	-- 380
+	'generated tilemap map=104 z=1 layer=2',	-- 381
+	'generated tilemap map=104 z=1 layer=1',	-- 382
+	'generated tilemap map=105 z=0 layer=2',	-- 383
+	'generated tilemap map=105 z=0 layer=1',	-- 384
+	'generated tilemap map=105 z=1 layer=2',	-- 385
+	'generated tilemap map=105 z=1 layer=1',	-- 386
+	'generated tilemap map=106 z=0 layer=2',	-- 387
+	'generated tilemap map=106 z=0 layer=1',	-- 388
+	'generated tilemap map=106 z=1 layer=2',	-- 389
+	'generated tilemap map=106 z=1 layer=1',	-- 390
+	'generated tilemap map=107 z=0 layer=2',	-- 391
+	'generated tilemap map=107 z=0 layer=1',	-- 392
+	'generated tilemap map=107 z=1 layer=2',	-- 393
+	'generated tilemap map=107 z=1 layer=1',	-- 394
+	'generated tilemap map=108 z=0 layer=2',	-- 395
+	'generated tilemap map=108 z=0 layer=1',	-- 396
+	'generated tilemap map=108 z=1 layer=2',	-- 397
+	'generated tilemap map=108 z=1 layer=1',	-- 398
+	'generated tilemap map=109 z=0 layer=2',	-- 399
+	'generated tilemap map=109 z=0 layer=1',	-- 400
+	'generated tilemap map=109 z=1 layer=2',	-- 401
+	'generated tilemap map=109 z=1 layer=1',	-- 402
+	'generated tilemap map=110 z=0 layer=2',	-- 403
+	'generated tilemap map=110 z=0 layer=1',	-- 404
+	'generated tilemap map=110 z=1 layer=2',	-- 405
+	'generated tilemap map=110 z=1 layer=1',	-- 406
+	'generated tilemap map=111 z=0 layer=2',	-- 407
+	'generated tilemap map=111 z=0 layer=1',	-- 408
+	'generated tilemap map=111 z=1 layer=2',	-- 409
+	'generated tilemap map=111 z=1 layer=1',	-- 410
+	'generated tilemap map=112 z=0 layer=2',	-- 411
+	'generated tilemap map=112 z=0 layer=1',	-- 412
+	'generated tilemap map=112 z=1 layer=2',	-- 413
+	'generated tilemap map=112 z=1 layer=1',	-- 414
+	'generated tilemap map=113 z=0 layer=2',	-- 415
+	'generated tilemap map=113 z=0 layer=1',	-- 416
+	'generated tilemap map=113 z=1 layer=2',	-- 417
+	'generated tilemap map=113 z=1 layer=1',	-- 418
+	'generated tilemap map=114 z=0 layer=2',	-- 419
+	'generated tilemap map=114 z=0 layer=1',	-- 420
+	'generated tilemap map=114 z=1 layer=2',	-- 421
+	'generated tilemap map=114 z=1 layer=1',	-- 422
+	'generated tilemap map=115 z=0 layer=2',	-- 423
+	'generated tilemap map=115 z=0 layer=1',	-- 424
+	'generated tilemap map=115 z=1 layer=2',	-- 425
+	'generated tilemap map=115 z=1 layer=1',	-- 426
+	'generated tilemap map=116 z=0 layer=2',	-- 427
+	'generated tilemap map=116 z=0 layer=1',	-- 428
+	'generated tilemap map=116 z=1 layer=2',	-- 429
+	'generated tilemap map=116 z=1 layer=1',	-- 430
+	'generated tilemap map=117 z=0 layer=2',	-- 431
+	'generated tilemap map=117 z=0 layer=1',	-- 432
+	'generated tilemap map=117 z=1 layer=2',	-- 433
+	'generated tilemap map=117 z=1 layer=1',	-- 434
+	'generated tilemap map=118 z=0 layer=2',	-- 435
+	'generated tilemap map=118 z=0 layer=1',	-- 436
+	'generated tilemap map=118 z=1 layer=2',	-- 437
+	'generated tilemap map=118 z=1 layer=1',	-- 438
+	'generated tilemap map=119 z=0 layer=2',	-- 439
+	'generated tilemap map=119 z=0 layer=1',	-- 440
+	'generated tilemap map=119 z=1 layer=2',	-- 441
+	'generated tilemap map=119 z=1 layer=1',	-- 442
+	'generated tilemap map=120 z=0 layer=2',	-- 443
+	'generated tilemap map=120 z=0 layer=1',	-- 444
+	'generated tilemap map=120 z=1 layer=2',	-- 445
+	'generated tilemap map=120 z=1 layer=1',	-- 446
+	'generated tilemap map=121 z=0 layer=2',	-- 447
+	'generated tilemap map=121 z=0 layer=1',	-- 448
+	'generated tilemap map=121 z=1 layer=2',	-- 449
+	'generated tilemap map=121 z=1 layer=1',	-- 450
+	'generated tilemap map=122 z=0 layer=2',	-- 451
+	'generated tilemap map=122 z=0 layer=1',	-- 452
+	'generated tilemap map=122 z=1 layer=2',	-- 453
+	'generated tilemap map=122 z=1 layer=1',	-- 454
+	'generated tilemap map=123 z=0 layer=2',	-- 455
+	'generated tilemap map=123 z=0 layer=1',	-- 456
+	'generated tilemap map=123 z=1 layer=2',	-- 457
+	'generated tilemap map=123 z=1 layer=1',	-- 458
+	'generated tilemap map=124 z=0 layer=2',	-- 459
+	'generated tilemap map=124 z=0 layer=1',	-- 460
+	'generated tilemap map=124 z=1 layer=2',	-- 461
+	'generated tilemap map=124 z=1 layer=1',	-- 462
+	'generated tilemap map=125 z=0 layer=2',	-- 463
+	'generated tilemap map=125 z=0 layer=1',	-- 464
+	'generated tilemap map=125 z=1 layer=2',	-- 465
+	'generated tilemap map=125 z=1 layer=1',	-- 466
+	'generated tilemap map=126 z=0 layer=2',	-- 467
+	'generated tilemap map=126 z=0 layer=1',	-- 468
+	'generated tilemap map=126 z=1 layer=2',	-- 469
+	'generated tilemap map=126 z=1 layer=1',	-- 470
+	'generated tilemap map=127 z=0 layer=2',	-- 471
+	'generated tilemap map=127 z=0 layer=1',	-- 472
+	'generated tilemap map=127 z=1 layer=2',	-- 473
+	'generated tilemap map=127 z=1 layer=1',	-- 474
+	'generated tilemap map=128 z=0 layer=2',	-- 475
+	'generated tilemap map=128 z=0 layer=1',	-- 476
+	'generated tilemap map=128 z=1 layer=2',	-- 477
+	'generated tilemap map=128 z=1 layer=1',	-- 478
+	'generated tilemap map=129 z=0 layer=2',	-- 479
+	'generated tilemap map=129 z=0 layer=1',	-- 480
+	'generated tilemap map=129 z=1 layer=2',	-- 481
+	'generated tilemap map=129 z=1 layer=1',	-- 482
+	'generated tilemap map=130 z=0 layer=2',	-- 483
+	'generated tilemap map=130 z=0 layer=1',	-- 484
+	'generated tilemap map=130 z=1 layer=2',	-- 485
+	'generated tilemap map=130 z=1 layer=1',	-- 486
+	'generated tilemap map=131 z=0 layer=2',	-- 487
+	'generated tilemap map=131 z=0 layer=1',	-- 488
+	'generated tilemap map=131 z=1 layer=2',	-- 489
+	'generated tilemap map=131 z=1 layer=1',	-- 490
+	'generated tilemap map=132 z=0 layer=2',	-- 491
+	'generated tilemap map=132 z=0 layer=1',	-- 492
+	'generated tilemap map=132 z=1 layer=2',	-- 493
+	'generated tilemap map=132 z=1 layer=1',	-- 494
+	'generated tilemap map=133 z=0 layer=2',	-- 495
+	'generated tilemap map=133 z=0 layer=1',	-- 496
+	'generated tilemap map=133 z=1 layer=2',	-- 497
+	'generated tilemap map=133 z=1 layer=1',	-- 498
+	'generated tilemap map=134 z=0 layer=2',	-- 499
+	'generated tilemap map=134 z=0 layer=1',	-- 500
+	'generated tilemap map=134 z=1 layer=2',	-- 501
+	'generated tilemap map=134 z=1 layer=1',	-- 502
+	'generated tilemap map=135 z=0 layer=2',	-- 503
+	'generated tilemap map=135 z=0 layer=1',	-- 504
+	'generated tilemap map=135 z=1 layer=2',	-- 505
+	'generated tilemap map=135 z=1 layer=1',	-- 506
+	'generated tilemap map=136 z=0 layer=2',	-- 507
+	'generated tilemap map=136 z=0 layer=1',	-- 508
+	'generated tilemap map=136 z=1 layer=2',	-- 509
+	'generated tilemap map=136 z=1 layer=1',	-- 510
+	'generated tilemap map=137 z=0 layer=2',	-- 511
+	'generated tilemap map=137 z=1 layer=2',	-- 512
+	'generated tilemap map=138 z=0 layer=2',	-- 513
+	'generated tilemap map=138 z=0 layer=1',	-- 514
+	'generated tilemap map=138 z=1 layer=2',	-- 515
+	'generated tilemap map=138 z=1 layer=1',	-- 516
+	'generated tilemap map=139 z=0 layer=2',	-- 517
+	'generated tilemap map=139 z=0 layer=1',	-- 518
+	'generated tilemap map=139 z=1 layer=2',	-- 519
+	'generated tilemap map=139 z=1 layer=1',	-- 520
+	'generated tilemap map=140 z=0 layer=2',	-- 521
+	'generated tilemap map=140 z=0 layer=1',	-- 522
+	'generated tilemap map=140 z=1 layer=2',	-- 523
+	'generated tilemap map=140 z=1 layer=1',	-- 524
+	'generated tilemap map=141 z=0 layer=2',	-- 525
+	'generated tilemap map=141 z=0 layer=1',	-- 526
+	'generated tilemap map=141 z=1 layer=2',	-- 527
+	'generated tilemap map=141 z=1 layer=1',	-- 528
+	'generated tilemap map=142 z=0 layer=2',	-- 529
+	'generated tilemap map=142 z=0 layer=1',	-- 530
+	'generated tilemap map=142 z=1 layer=2',	-- 531
+	'generated tilemap map=142 z=1 layer=1',	-- 532
+	'generated tilemap map=143 z=0 layer=2',	-- 533
+	'generated tilemap map=143 z=0 layer=1',	-- 534
+	'generated tilemap map=143 z=1 layer=2',	-- 535
+	'generated tilemap map=143 z=1 layer=1',	-- 536
+	'generated tilemap map=144 z=0 layer=2',	-- 537
+	'generated tilemap map=144 z=0 layer=1',	-- 538
+	'generated tilemap map=144 z=1 layer=2',	-- 539
+	'generated tilemap map=144 z=1 layer=1',	-- 540
+	'generated tilemap map=145 z=0 layer=2',	-- 541
+	'generated tilemap map=145 z=0 layer=1',	-- 542
+	'generated tilemap map=145 z=1 layer=2',	-- 543
+	'generated tilemap map=145 z=1 layer=1',	-- 544
+	'generated tilemap map=146 z=0 layer=2',	-- 545
+	'generated tilemap map=146 z=0 layer=1',	-- 546
+	'generated tilemap map=146 z=1 layer=2',	-- 547
+	'generated tilemap map=146 z=1 layer=1',	-- 548
+	'generated tilemap map=147 z=0 layer=2',	-- 549
+	'generated tilemap map=147 z=0 layer=1',	-- 550
+	'generated tilemap map=147 z=1 layer=2',	-- 551
+	'generated tilemap map=147 z=1 layer=1',	-- 552
+	'generated tilemap map=148 z=0 layer=2',	-- 553
+	'generated tilemap map=148 z=0 layer=1',	-- 554
+	'generated tilemap map=148 z=1 layer=2',	-- 555
+	'generated tilemap map=148 z=1 layer=1',	-- 556
+	'generated tilemap map=149 z=0 layer=2',	-- 557
+	'generated tilemap map=149 z=0 layer=1',	-- 558
+	'generated tilemap map=149 z=1 layer=2',	-- 559
+	'generated tilemap map=149 z=1 layer=1',	-- 560
+	'generated tilemap map=150 z=0 layer=2',	-- 561
+	'generated tilemap map=150 z=0 layer=1',	-- 562
+	'generated tilemap map=150 z=1 layer=2',	-- 563
+	'generated tilemap map=150 z=1 layer=1',	-- 564
+	'generated tilemap map=151 z=0 layer=2',	-- 565
+	'generated tilemap map=151 z=0 layer=1',	-- 566
+	'generated tilemap map=151 z=1 layer=2',	-- 567
+	'generated tilemap map=151 z=1 layer=1',	-- 568
+	'generated tilemap map=152 z=0 layer=2',	-- 569
+	'generated tilemap map=152 z=0 layer=1',	-- 570
+	'generated tilemap map=152 z=1 layer=2',	-- 571
+	'generated tilemap map=152 z=1 layer=1',	-- 572
+	'generated tilemap map=153 z=0 layer=2',	-- 573
+	'generated tilemap map=153 z=0 layer=1',	-- 574
+	'generated tilemap map=153 z=1 layer=2',	-- 575
+	'generated tilemap map=153 z=1 layer=1',	-- 576
+	'generated tilemap map=154 z=0 layer=2',	-- 577
+	'generated tilemap map=154 z=0 layer=1',	-- 578
+	'generated tilemap map=154 z=1 layer=2',	-- 579
+	'generated tilemap map=154 z=1 layer=1',	-- 580
+	'generated tilemap map=155 z=0 layer=2',	-- 581
+	'generated tilemap map=155 z=0 layer=1',	-- 582
+	'generated tilemap map=155 z=1 layer=2',	-- 583
+	'generated tilemap map=155 z=1 layer=1',	-- 584
+	'generated tilemap map=156 z=0 layer=2',	-- 585
+	'generated tilemap map=156 z=0 layer=1',	-- 586
+	'generated tilemap map=156 z=1 layer=2',	-- 587
+	'generated tilemap map=156 z=1 layer=1',	-- 588
+	'generated tilemap map=157 z=0 layer=2',	-- 589
+	'generated tilemap map=157 z=0 layer=1',	-- 590
+	'generated tilemap map=157 z=1 layer=2',	-- 591
+	'generated tilemap map=157 z=1 layer=1',	-- 592
+	'generated tilemap map=158 z=0 layer=2',	-- 593
+	'generated tilemap map=158 z=0 layer=1',	-- 594
+	'generated tilemap map=158 z=1 layer=2',	-- 595
+	'generated tilemap map=158 z=1 layer=1',	-- 596
+	'generated tilemap map=159 z=0 layer=2',	-- 597
+	'generated tilemap map=159 z=0 layer=1',	-- 598
+	'generated tilemap map=159 z=1 layer=2',	-- 599
+	'generated tilemap map=159 z=1 layer=1',	-- 600
+	'generated tilemap map=160 z=0 layer=2',	-- 601
+	'generated tilemap map=160 z=0 layer=1',	-- 602
+	'generated tilemap map=160 z=1 layer=2',	-- 603
+	'generated tilemap map=160 z=1 layer=1',	-- 604
+	'generated tilemap map=161 z=0 layer=2',	-- 605
+	'generated tilemap map=161 z=0 layer=1',	-- 606
+	'generated tilemap map=161 z=1 layer=2',	-- 607
+	'generated tilemap map=161 z=1 layer=1',	-- 608
+	'generated tilemap map=162 z=0 layer=2',	-- 609
+	'generated tilemap map=162 z=0 layer=1',	-- 610
+	'generated tilemap map=162 z=1 layer=2',	-- 611
+	'generated tilemap map=162 z=1 layer=1',	-- 612
+	'generated tilemap map=163 z=0 layer=2',	-- 613
+	'generated tilemap map=163 z=0 layer=1',	-- 614
+	'generated tilemap map=163 z=1 layer=2',	-- 615
+	'generated tilemap map=163 z=1 layer=1',	-- 616
+	'generated tilemap map=164 z=0 layer=2',	-- 617
+	'generated tilemap map=164 z=0 layer=1',	-- 618
+	'generated tilemap map=164 z=1 layer=2',	-- 619
+	'generated tilemap map=164 z=1 layer=1',	-- 620
+	'generated tilemap map=165 z=0 layer=2',	-- 621
+	'generated tilemap map=165 z=0 layer=1',	-- 622
+	'generated tilemap map=165 z=1 layer=2',	-- 623
+	'generated tilemap map=165 z=1 layer=1',	-- 624
+	'generated tilemap map=166 z=0 layer=2',	-- 625
+	'generated tilemap map=166 z=0 layer=1',	-- 626
+	'generated tilemap map=166 z=1 layer=2',	-- 627
+	'generated tilemap map=166 z=1 layer=1',	-- 628
+	'generated tilemap map=167 z=0 layer=2',	-- 629
+	'generated tilemap map=167 z=0 layer=1',	-- 630
+	'generated tilemap map=167 z=1 layer=2',	-- 631
+	'generated tilemap map=167 z=1 layer=1',	-- 632
+	'generated tilemap map=168 z=0 layer=2',	-- 633
+	'generated tilemap map=168 z=0 layer=1',	-- 634
+	'generated tilemap map=168 z=1 layer=2',	-- 635
+	'generated tilemap map=168 z=1 layer=1',	-- 636
+	'generated tilemap map=169 z=0 layer=2',	-- 637
+	'generated tilemap map=169 z=0 layer=1',	-- 638
+	'generated tilemap map=169 z=1 layer=2',	-- 639
+	'generated tilemap map=169 z=1 layer=1',	-- 640
+	'generated tilemap map=170 z=0 layer=2',	-- 641
+	'generated tilemap map=170 z=0 layer=1',	-- 642
+	'generated tilemap map=170 z=1 layer=2',	-- 643
+	'generated tilemap map=170 z=1 layer=1',	-- 644
+	'generated tilemap map=171 z=0 layer=2',	-- 645
+	'generated tilemap map=171 z=0 layer=1',	-- 646
+	'generated tilemap map=171 z=1 layer=2',	-- 647
+	'generated tilemap map=171 z=1 layer=1',	-- 648
+	'generated tilemap map=172 z=0 layer=2',	-- 649
+	'generated tilemap map=172 z=0 layer=1',	-- 650
+	'generated tilemap map=172 z=1 layer=2',	-- 651
+	'generated tilemap map=172 z=1 layer=1',	-- 652
+	'generated tilemap map=173 z=0 layer=2',	-- 653
+	'generated tilemap map=173 z=0 layer=1',	-- 654
+	'generated tilemap map=173 z=1 layer=2',	-- 655
+	'generated tilemap map=173 z=1 layer=1',	-- 656
+	'generated tilemap map=174 z=0 layer=2',	-- 657
+	'generated tilemap map=174 z=0 layer=1',	-- 658
+	'generated tilemap map=174 z=1 layer=2',	-- 659
+	'generated tilemap map=174 z=1 layer=1',	-- 660
+	'generated tilemap map=175 z=0 layer=2',	-- 661
+	'generated tilemap map=175 z=0 layer=1',	-- 662
+	'generated tilemap map=175 z=1 layer=2',	-- 663
+	'generated tilemap map=175 z=1 layer=1',	-- 664
+	'generated tilemap map=176 z=0 layer=2',	-- 665
+	'generated tilemap map=176 z=0 layer=1',	-- 666
+	'generated tilemap map=176 z=1 layer=2',	-- 667
+	'generated tilemap map=176 z=1 layer=1',	-- 668
+	'generated tilemap map=177 z=0 layer=2',	-- 669
+	'generated tilemap map=177 z=0 layer=1',	-- 670
+	'generated tilemap map=177 z=1 layer=2',	-- 671
+	'generated tilemap map=177 z=1 layer=1',	-- 672
+	'generated tilemap map=178 z=0 layer=2',	-- 673
+	'generated tilemap map=178 z=0 layer=1',	-- 674
+	'generated tilemap map=178 z=1 layer=2',	-- 675
+	'generated tilemap map=178 z=1 layer=1',	-- 676
+	'generated tilemap map=179 z=0 layer=2',	-- 677
+	'generated tilemap map=179 z=0 layer=1',	-- 678
+	'generated tilemap map=179 z=1 layer=2',	-- 679
+	'generated tilemap map=179 z=1 layer=1',	-- 680
+	'generated tilemap map=180 z=0 layer=2',	-- 681
+	'generated tilemap map=180 z=0 layer=1',	-- 682
+	'generated tilemap map=180 z=1 layer=2',	-- 683
+	'generated tilemap map=180 z=1 layer=1',	-- 684
+	'generated tilemap map=181 z=0 layer=2',	-- 685
+	'generated tilemap map=181 z=0 layer=1',	-- 686
+	'generated tilemap map=181 z=1 layer=2',	-- 687
+	'generated tilemap map=181 z=1 layer=1',	-- 688
+	'generated tilemap map=182 z=0 layer=2',	-- 689
+	'generated tilemap map=182 z=0 layer=1',	-- 690
+	'generated tilemap map=182 z=1 layer=2',	-- 691
+	'generated tilemap map=182 z=1 layer=1',	-- 692
+	'generated tilemap map=183 z=0 layer=2',	-- 693
+	'generated tilemap map=183 z=0 layer=1',	-- 694
+	'generated tilemap map=183 z=1 layer=2',	-- 695
+	'generated tilemap map=183 z=1 layer=1',	-- 696
+	'generated tilemap map=184 z=0 layer=2',	-- 697
+	'generated tilemap map=184 z=0 layer=1',	-- 698
+	'generated tilemap map=184 z=1 layer=2',	-- 699
+	'generated tilemap map=184 z=1 layer=1',	-- 700
+	'generated tilemap map=185 z=0 layer=2',	-- 701
+	'generated tilemap map=185 z=0 layer=1',	-- 702
+	'generated tilemap map=185 z=1 layer=2',	-- 703
+	'generated tilemap map=185 z=1 layer=1',	-- 704
+	'generated tilemap map=186 z=0 layer=2',	-- 705
+	'generated tilemap map=186 z=0 layer=1',	-- 706
+	'generated tilemap map=186 z=1 layer=2',	-- 707
+	'generated tilemap map=186 z=1 layer=1',	-- 708
+	'generated tilemap map=187 z=0 layer=2',	-- 709
+	'generated tilemap map=187 z=0 layer=1',	-- 710
+	'generated tilemap map=187 z=1 layer=2',	-- 711
+	'generated tilemap map=187 z=1 layer=1',	-- 712
+	'generated tilemap map=188 z=0 layer=2',	-- 713
+	'generated tilemap map=188 z=0 layer=1',	-- 714
+	'generated tilemap map=188 z=1 layer=2',	-- 715
+	'generated tilemap map=188 z=1 layer=1',	-- 716
+	'generated tilemap map=189 z=0 layer=2',	-- 717
+	'generated tilemap map=189 z=0 layer=1',	-- 718
+	'generated tilemap map=189 z=1 layer=2',	-- 719
+	'generated tilemap map=189 z=1 layer=1',	-- 720
+	'generated tilemap map=190 z=0 layer=2',	-- 721
+	'generated tilemap map=190 z=0 layer=1',	-- 722
+	'generated tilemap map=190 z=1 layer=2',	-- 723
+	'generated tilemap map=190 z=1 layer=1',	-- 724
+	'generated tilemap map=191 z=0 layer=2',	-- 725
+	'generated tilemap map=191 z=0 layer=1',	-- 726
+	'generated tilemap map=191 z=1 layer=2',	-- 727
+	'generated tilemap map=191 z=1 layer=1',	-- 728
+	'generated tilemap map=192 z=0 layer=2',	-- 729
+	'generated tilemap map=192 z=0 layer=1',	-- 730
+	'generated tilemap map=192 z=1 layer=2',	-- 731
+	'generated tilemap map=192 z=1 layer=1',	-- 732
+	'generated tilemap map=193 z=0 layer=2',	-- 733
+	'generated tilemap map=193 z=0 layer=1',	-- 734
+	'generated tilemap map=193 z=1 layer=2',	-- 735
+	'generated tilemap map=193 z=1 layer=1',	-- 736
+	'generated tilemap map=194 z=0 layer=2',	-- 737
+	'generated tilemap map=194 z=0 layer=1',	-- 738
+	'generated tilemap map=194 z=1 layer=2',	-- 739
+	'generated tilemap map=194 z=1 layer=1',	-- 740
+	'generated tilemap map=195 z=0 layer=2',	-- 741
+	'generated tilemap map=195 z=0 layer=1',	-- 742
+	'generated tilemap map=195 z=1 layer=2',	-- 743
+	'generated tilemap map=195 z=1 layer=1',	-- 744
+	'generated tilemap map=196 z=0 layer=2',	-- 745
+	'generated tilemap map=196 z=0 layer=1',	-- 746
+	'generated tilemap map=196 z=1 layer=2',	-- 747
+	'generated tilemap map=196 z=1 layer=1',	-- 748
+	'generated tilemap map=197 z=0 layer=2',	-- 749
+	'generated tilemap map=197 z=0 layer=1',	-- 750
+	'generated tilemap map=197 z=1 layer=2',	-- 751
+	'generated tilemap map=197 z=1 layer=1',	-- 752
+	'generated tilemap map=198 z=0 layer=2',	-- 753
+	'generated tilemap map=198 z=0 layer=1',	-- 754
+	'generated tilemap map=198 z=1 layer=2',	-- 755
+	'generated tilemap map=198 z=1 layer=1',	-- 756
+	'generated tilemap map=200 z=0 layer=2',	-- 757
+	'generated tilemap map=200 z=0 layer=1',	-- 758
+	'generated tilemap map=200 z=1 layer=2',	-- 759
+	'generated tilemap map=200 z=1 layer=1',	-- 760
+	'generated tilemap map=201 z=0 layer=2',	-- 761
+	'generated tilemap map=201 z=0 layer=1',	-- 762
+	'generated tilemap map=201 z=1 layer=2',	-- 763
+	'generated tilemap map=201 z=1 layer=1',	-- 764
+	'generated tilemap map=202 z=0 layer=2',	-- 765
+	'generated tilemap map=202 z=0 layer=1',	-- 766
+	'generated tilemap map=202 z=1 layer=2',	-- 767
+	'generated tilemap map=202 z=1 layer=1',	-- 768
+	'generated tilemap map=203 z=0 layer=2',	-- 769
+	'generated tilemap map=203 z=0 layer=1',	-- 770
+	'generated tilemap map=203 z=1 layer=2',	-- 771
+	'generated tilemap map=203 z=1 layer=1',	-- 772
+	'generated tilemap map=204 z=0 layer=2',	-- 773
+	'generated tilemap map=204 z=0 layer=1',	-- 774
+	'generated tilemap map=204 z=1 layer=2',	-- 775
+	'generated tilemap map=204 z=1 layer=1',	-- 776
+	'generated tilemap map=205 z=0 layer=2',	-- 777
+	'generated tilemap map=205 z=0 layer=1',	-- 778
+	'generated tilemap map=205 z=1 layer=2',	-- 779
+	'generated tilemap map=205 z=1 layer=1',	-- 780
+	'generated tilemap map=206 z=0 layer=2',	-- 781
+	'generated tilemap map=206 z=0 layer=1',	-- 782
+	'generated tilemap map=206 z=1 layer=2',	-- 783
+	'generated tilemap map=206 z=1 layer=1',	-- 784
+	'generated tilemap map=207 z=0 layer=2',	-- 785
+	'generated tilemap map=207 z=0 layer=1',	-- 786
+	'generated tilemap map=207 z=1 layer=2',	-- 787
+	'generated tilemap map=207 z=1 layer=1',	-- 788
+	'generated tilemap map=208 z=0 layer=2',	-- 789
+	'generated tilemap map=208 z=0 layer=1',	-- 790
+	'generated tilemap map=208 z=1 layer=2',	-- 791
+	'generated tilemap map=208 z=1 layer=1',	-- 792
+	'generated tilemap map=209 z=0 layer=2',	-- 793
+	'generated tilemap map=209 z=0 layer=1',	-- 794
+	'generated tilemap map=209 z=1 layer=2',	-- 795
+	'generated tilemap map=209 z=1 layer=1',	-- 796
+	'generated tilemap map=210 z=0 layer=2',	-- 797
+	'generated tilemap map=210 z=0 layer=1',	-- 798
+	'generated tilemap map=210 z=1 layer=2',	-- 799
+	'generated tilemap map=210 z=1 layer=1',	-- 800
+	'generated tilemap map=211 z=0 layer=2',	-- 801
+	'generated tilemap map=211 z=0 layer=1',	-- 802
+	'generated tilemap map=211 z=1 layer=2',	-- 803
+	'generated tilemap map=211 z=1 layer=1',	-- 804
+	'generated tilemap map=212 z=0 layer=2',	-- 805
+	'generated tilemap map=212 z=0 layer=1',	-- 806
+	'generated tilemap map=212 z=1 layer=2',	-- 807
+	'generated tilemap map=212 z=1 layer=1',	-- 808
+	'generated tilemap map=213 z=0 layer=2',	-- 809
+	'generated tilemap map=213 z=0 layer=1',	-- 810
+	'generated tilemap map=213 z=1 layer=2',	-- 811
+	'generated tilemap map=213 z=1 layer=1',	-- 812
+	'generated tilemap map=214 z=0 layer=2',	-- 813
+	'generated tilemap map=214 z=0 layer=1',	-- 814
+	'generated tilemap map=214 z=1 layer=2',	-- 815
+	'generated tilemap map=214 z=1 layer=1',	-- 816
+	'generated tilemap map=215 z=0 layer=2',	-- 817
+	'generated tilemap map=215 z=1 layer=2',	-- 818
+	'generated tilemap map=216 z=0 layer=2',	-- 819
+	'generated tilemap map=216 z=0 layer=1',	-- 820
+	'generated tilemap map=216 z=1 layer=2',	-- 821
+	'generated tilemap map=216 z=1 layer=1',	-- 822
+	'generated tilemap map=217 z=0 layer=2',	-- 823
+	'generated tilemap map=217 z=0 layer=1',	-- 824
+	'generated tilemap map=217 z=1 layer=2',	-- 825
+	'generated tilemap map=217 z=1 layer=1',	-- 826
+	'generated tilemap map=218 z=0 layer=2',	-- 827
+	'generated tilemap map=218 z=0 layer=1',	-- 828
+	'generated tilemap map=218 z=1 layer=2',	-- 829
+	'generated tilemap map=218 z=1 layer=1',	-- 830
+	'generated tilemap map=219 z=0 layer=2',	-- 831
+	'generated tilemap map=219 z=0 layer=1',	-- 832
+	'generated tilemap map=219 z=1 layer=2',	-- 833
+	'generated tilemap map=219 z=1 layer=1',	-- 834
+	'generated tilemap map=220 z=0 layer=2',	-- 835
+	'generated tilemap map=220 z=0 layer=1',	-- 836
+	'generated tilemap map=220 z=1 layer=2',	-- 837
+	'generated tilemap map=220 z=1 layer=1',	-- 838
+	'generated tilemap map=221 z=0 layer=2',	-- 839
+	'generated tilemap map=221 z=0 layer=1',	-- 840
+	'generated tilemap map=221 z=1 layer=2',	-- 841
+	'generated tilemap map=221 z=1 layer=1',	-- 842
+	'generated tilemap map=225 z=0 layer=2',	-- 843
+	'generated tilemap map=225 z=0 layer=1',	-- 844
+	'generated tilemap map=225 z=1 layer=2',	-- 845
+	'generated tilemap map=225 z=1 layer=1',	-- 846
+	'generated tilemap map=226 z=0 layer=2',	-- 847
+	'generated tilemap map=226 z=0 layer=1',	-- 848
+	'generated tilemap map=226 z=1 layer=2',	-- 849
+	'generated tilemap map=226 z=1 layer=1',	-- 850
+	'generated tilemap map=231 z=0 layer=2',	-- 851
+	'generated tilemap map=231 z=0 layer=1',	-- 852
+	'generated tilemap map=231 z=1 layer=2',	-- 853
+	'generated tilemap map=231 z=1 layer=1',	-- 854
+	'generated tilemap map=232 z=0 layer=2',	-- 855
+	'generated tilemap map=232 z=0 layer=1',	-- 856
+	'generated tilemap map=232 z=1 layer=2',	-- 857
+	'generated tilemap map=232 z=1 layer=1',	-- 858
+	'generated tilemap map=233 z=0 layer=2',	-- 859
+	'generated tilemap map=233 z=0 layer=1',	-- 860
+	'generated tilemap map=233 z=1 layer=2',	-- 861
+	'generated tilemap map=233 z=1 layer=1',	-- 862
+	'generated tilemap map=234 z=0 layer=2',	-- 863
+	'generated tilemap map=234 z=0 layer=1',	-- 864
+	'generated tilemap map=234 z=1 layer=2',	-- 865
+	'generated tilemap map=234 z=1 layer=1',	-- 866
+	'generated tilemap map=235 z=0 layer=2',	-- 867
+	'generated tilemap map=235 z=0 layer=1',	-- 868
+	'generated tilemap map=235 z=1 layer=2',	-- 869
+	'generated tilemap map=235 z=1 layer=1',	-- 870
+	'generated tilemap map=236 z=0 layer=2',	-- 871
+	'generated tilemap map=236 z=0 layer=1',	-- 872
+	'generated tilemap map=236 z=1 layer=2',	-- 873
+	'generated tilemap map=236 z=1 layer=1',	-- 874
+	'generated tilemap map=237 z=0 layer=2',	-- 875
+	'generated tilemap map=237 z=0 layer=1',	-- 876
+	'generated tilemap map=237 z=1 layer=2',	-- 877
+	'generated tilemap map=237 z=1 layer=1',	-- 878
+	'generated tilemap map=238 z=0 layer=2',	-- 879
+	'generated tilemap map=238 z=0 layer=1',	-- 880
+	'generated tilemap map=238 z=1 layer=2',	-- 881
+	'generated tilemap map=238 z=1 layer=1',	-- 882
+	'generated tilemap map=239 z=0 layer=2',	-- 883
+	'generated tilemap map=239 z=0 layer=1',	-- 884
+	'generated tilemap map=239 z=1 layer=2',	-- 885
+	'generated tilemap map=239 z=1 layer=1',	-- 886
+	'generated tilemap map=240 z=0 layer=2',	-- 887
+	'generated tilemap map=240 z=0 layer=1',	-- 888
+	'generated tilemap map=240 z=1 layer=2',	-- 889
+	'generated tilemap map=240 z=1 layer=1',	-- 890
+	'generated tilemap map=241 z=0 layer=2',	-- 891
+	'generated tilemap map=241 z=0 layer=1',	-- 892
+	'generated tilemap map=241 z=1 layer=2',	-- 893
+	'generated tilemap map=241 z=1 layer=1',	-- 894
+	'generated tilemap map=242 z=0 layer=2',	-- 895
+	'generated tilemap map=242 z=0 layer=1',	-- 896
+	'generated tilemap map=242 z=1 layer=2',	-- 897
+	'generated tilemap map=242 z=1 layer=1',	-- 898
+	'generated tilemap map=243 z=0 layer=2',	-- 899
+	'generated tilemap map=243 z=0 layer=1',	-- 900
+	'generated tilemap map=243 z=1 layer=2',	-- 901
+	'generated tilemap map=243 z=1 layer=1',	-- 902
+	'generated tilemap map=244 z=0 layer=2',	-- 903
+	'generated tilemap map=244 z=0 layer=1',	-- 904
+	'generated tilemap map=244 z=1 layer=2',	-- 905
+	'generated tilemap map=244 z=1 layer=1',	-- 906
+	'generated tilemap map=245 z=0 layer=2',	-- 907
+	'generated tilemap map=245 z=0 layer=1',	-- 908
+	'generated tilemap map=245 z=1 layer=2',	-- 909
+	'generated tilemap map=245 z=1 layer=1',	-- 910
+	'generated tilemap map=246 z=0 layer=2',	-- 911
+	'generated tilemap map=246 z=0 layer=1',	-- 912
+	'generated tilemap map=246 z=1 layer=2',	-- 913
+	'generated tilemap map=246 z=1 layer=1',	-- 914
+	'generated tilemap map=247 z=0 layer=2',	-- 915
+	'generated tilemap map=247 z=0 layer=1',	-- 916
+	'generated tilemap map=247 z=1 layer=2',	-- 917
+	'generated tilemap map=247 z=1 layer=1',	-- 918
+	'generated tilemap map=248 z=0 layer=2',	-- 919
+	'generated tilemap map=248 z=0 layer=1',	-- 920
+	'generated tilemap map=248 z=1 layer=2',	-- 921
+	'generated tilemap map=248 z=1 layer=1',	-- 922
+	'generated tilemap map=249 z=0 layer=2',	-- 923
+	'generated tilemap map=249 z=0 layer=1',	-- 924
+	'generated tilemap map=249 z=1 layer=2',	-- 925
+	'generated tilemap map=249 z=1 layer=1',	-- 926
+	'generated tilemap map=250 z=0 layer=2',	-- 927
+	'generated tilemap map=250 z=0 layer=1',	-- 928
+	'generated tilemap map=250 z=1 layer=2',	-- 929
+	'generated tilemap map=250 z=1 layer=1',	-- 930
+	'generated tilemap map=251 z=0 layer=2',	-- 931
+	'generated tilemap map=251 z=0 layer=1',	-- 932
+	'generated tilemap map=251 z=1 layer=2',	-- 933
+	'generated tilemap map=251 z=1 layer=1',	-- 934
+	'generated tilemap map=252 z=0 layer=2',	-- 935
+	'generated tilemap map=252 z=0 layer=1',	-- 936
+	'generated tilemap map=252 z=1 layer=2',	-- 937
+	'generated tilemap map=252 z=1 layer=1',	-- 938
+	'generated tilemap map=253 z=0 layer=2',	-- 939
+	'generated tilemap map=253 z=0 layer=1',	-- 940
+	'generated tilemap map=253 z=1 layer=2',	-- 941
+	'generated tilemap map=253 z=1 layer=1',	-- 942
+	'generated tilemap map=254 z=0 layer=2',	-- 943
+	'generated tilemap map=254 z=0 layer=1',	-- 944
+	'generated tilemap map=254 z=1 layer=2',	-- 945
+	'generated tilemap map=254 z=1 layer=1',	-- 946
+	'generated tilemap map=255 z=0 layer=2',	-- 947
+	'generated tilemap map=255 z=0 layer=1',	-- 948
+	'generated tilemap map=255 z=1 layer=2',	-- 949
+	'generated tilemap map=255 z=1 layer=1',	-- 950
+	'generated tilemap map=256 z=0 layer=2',	-- 951
+	'generated tilemap map=256 z=0 layer=1',	-- 952
+	'generated tilemap map=256 z=1 layer=2',	-- 953
+	'generated tilemap map=256 z=1 layer=1',	-- 954
+	'generated tilemap map=257 z=0 layer=2',	-- 955
+	'generated tilemap map=257 z=0 layer=1',	-- 956
+	'generated tilemap map=257 z=1 layer=2',	-- 957
+	'generated tilemap map=257 z=1 layer=1',	-- 958
+	'generated tilemap map=258 z=0 layer=2',	-- 959
+	'generated tilemap map=258 z=0 layer=1',	-- 960
+	'generated tilemap map=258 z=1 layer=2',	-- 961
+	'generated tilemap map=258 z=1 layer=1',	-- 962
+	'generated tilemap map=259 z=0 layer=2',	-- 963
+	'generated tilemap map=259 z=0 layer=1',	-- 964
+	'generated tilemap map=259 z=1 layer=2',	-- 965
+	'generated tilemap map=259 z=1 layer=1',	-- 966
+	'generated tilemap map=260 z=0 layer=1',	-- 967
+	'generated tilemap map=260 z=1 layer=1',	-- 968
+	'generated tilemap map=261 z=0 layer=2',	-- 969
+	'generated tilemap map=261 z=0 layer=1',	-- 970
+	'generated tilemap map=261 z=1 layer=2',	-- 971
+	'generated tilemap map=261 z=1 layer=1',	-- 972
+	'generated tilemap map=262 z=0 layer=2',	-- 973
+	'generated tilemap map=262 z=0 layer=1',	-- 974
+	'generated tilemap map=262 z=1 layer=2',	-- 975
+	'generated tilemap map=262 z=1 layer=1',	-- 976
+	'generated tilemap map=263 z=0 layer=2',	-- 977
+	'generated tilemap map=263 z=0 layer=1',	-- 978
+	'generated tilemap map=263 z=1 layer=2',	-- 979
+	'generated tilemap map=263 z=1 layer=1',	-- 980
+	'generated tilemap map=264 z=0 layer=2',	-- 981
+	'generated tilemap map=264 z=0 layer=1',	-- 982
+	'generated tilemap map=264 z=1 layer=2',	-- 983
+	'generated tilemap map=264 z=1 layer=1',	-- 984
+	'generated tilemap map=265 z=0 layer=2',	-- 985
+	'generated tilemap map=265 z=0 layer=1',	-- 986
+	'generated tilemap map=265 z=1 layer=2',	-- 987
+	'generated tilemap map=265 z=1 layer=1',	-- 988
+	'generated tilemap map=266 z=0 layer=2',	-- 989
+	'generated tilemap map=266 z=0 layer=1',	-- 990
+	'generated tilemap map=266 z=1 layer=2',	-- 991
+	'generated tilemap map=266 z=1 layer=1',	-- 992
+	'generated tilemap map=267 z=0 layer=2',	-- 993
+	'generated tilemap map=267 z=0 layer=1',	-- 994
+	'generated tilemap map=267 z=1 layer=2',	-- 995
+	'generated tilemap map=267 z=1 layer=1',	-- 996
+	'generated tilemap map=268 z=0 layer=2',	-- 997
+	'generated tilemap map=268 z=0 layer=1',	-- 998
+	'generated tilemap map=268 z=1 layer=2',	-- 999
+	'generated tilemap map=268 z=1 layer=1',	-- 1000
+	'generated tilemap map=269 z=0 layer=2',	-- 1001
+	'generated tilemap map=269 z=0 layer=1',	-- 1002
+	'generated tilemap map=269 z=1 layer=2',	-- 1003
+	'generated tilemap map=269 z=1 layer=1',	-- 1004
+	'generated tilemap map=270 z=0 layer=2',	-- 1005
+	'generated tilemap map=270 z=0 layer=1',	-- 1006
+	'generated tilemap map=270 z=1 layer=2',	-- 1007
+	'generated tilemap map=270 z=1 layer=1',	-- 1008
+	'generated tilemap map=271 z=0 layer=2',	-- 1009
+	'generated tilemap map=271 z=0 layer=1',	-- 1010
+	'generated tilemap map=271 z=1 layer=2',	-- 1011
+	'generated tilemap map=271 z=1 layer=1',	-- 1012
+	'generated tilemap map=272 z=0 layer=2',	-- 1013
+	'generated tilemap map=272 z=0 layer=1',	-- 1014
+	'generated tilemap map=272 z=1 layer=2',	-- 1015
+	'generated tilemap map=272 z=1 layer=1',	-- 1016
+	'generated tilemap map=273 z=0 layer=2',	-- 1017
+	'generated tilemap map=273 z=0 layer=1',	-- 1018
+	'generated tilemap map=273 z=1 layer=2',	-- 1019
+	'generated tilemap map=273 z=1 layer=1',	-- 1020
+	'generated tilemap map=274 z=0 layer=2',	-- 1021
+	'generated tilemap map=274 z=0 layer=1',	-- 1022
+	'generated tilemap map=274 z=1 layer=2',	-- 1023
+	'generated tilemap map=274 z=1 layer=1',	-- 1024
+	'generated tilemap map=275 z=0 layer=2',	-- 1025
+	'generated tilemap map=275 z=0 layer=1',	-- 1026
+	'generated tilemap map=275 z=1 layer=2',	-- 1027
+	'generated tilemap map=275 z=1 layer=1',	-- 1028
+	'generated tilemap map=276 z=0 layer=2',	-- 1029
+	'generated tilemap map=276 z=0 layer=1',	-- 1030
+	'generated tilemap map=276 z=1 layer=2',	-- 1031
+	'generated tilemap map=276 z=1 layer=1',	-- 1032
+	'generated tilemap map=277 z=0 layer=2',	-- 1033
+	'generated tilemap map=277 z=0 layer=1',	-- 1034
+	'generated tilemap map=277 z=1 layer=2',	-- 1035
+	'generated tilemap map=277 z=1 layer=1',	-- 1036
+	'generated tilemap map=278 z=0 layer=2',	-- 1037
+	'generated tilemap map=278 z=0 layer=1',	-- 1038
+	'generated tilemap map=278 z=1 layer=2',	-- 1039
+	'generated tilemap map=278 z=1 layer=1',	-- 1040
+	'generated tilemap map=279 z=0 layer=2',	-- 1041
+	'generated tilemap map=279 z=0 layer=1',	-- 1042
+	'generated tilemap map=279 z=1 layer=2',	-- 1043
+	'generated tilemap map=279 z=1 layer=1',	-- 1044
+	'generated tilemap map=280 z=0 layer=2',	-- 1045
+	'generated tilemap map=280 z=0 layer=1',	-- 1046
+	'generated tilemap map=280 z=1 layer=2',	-- 1047
+	'generated tilemap map=280 z=1 layer=1',	-- 1048
+	'generated tilemap map=281 z=0 layer=2',	-- 1049
+	'generated tilemap map=281 z=0 layer=1',	-- 1050
+	'generated tilemap map=281 z=1 layer=2',	-- 1051
+	'generated tilemap map=281 z=1 layer=1',	-- 1052
+	'generated tilemap map=282 z=0 layer=2',	-- 1053
+	'generated tilemap map=282 z=0 layer=1',	-- 1054
+	'generated tilemap map=282 z=1 layer=2',	-- 1055
+	'generated tilemap map=282 z=1 layer=1',	-- 1056
+	'generated tilemap map=283 z=0 layer=2',	-- 1057
+	'generated tilemap map=283 z=0 layer=1',	-- 1058
+	'generated tilemap map=283 z=1 layer=2',	-- 1059
+	'generated tilemap map=283 z=1 layer=1',	-- 1060
+	'generated tilemap map=284 z=0 layer=2',	-- 1061
+	'generated tilemap map=284 z=0 layer=1',	-- 1062
+	'generated tilemap map=284 z=1 layer=2',	-- 1063
+	'generated tilemap map=284 z=1 layer=1',	-- 1064
+	'generated tilemap map=285 z=0 layer=2',	-- 1065
+	'generated tilemap map=285 z=0 layer=1',	-- 1066
+	'generated tilemap map=285 z=1 layer=2',	-- 1067
+	'generated tilemap map=285 z=1 layer=1',	-- 1068
+	'generated tilemap map=287 z=0 layer=2',	-- 1069
+	'generated tilemap map=287 z=0 layer=1',	-- 1070
+	'generated tilemap map=287 z=1 layer=2',	-- 1071
+	'generated tilemap map=287 z=1 layer=1',	-- 1072
+	'generated tilemap map=288 z=0 layer=2',	-- 1073
+	'generated tilemap map=288 z=0 layer=1',	-- 1074
+	'generated tilemap map=288 z=1 layer=2',	-- 1075
+	'generated tilemap map=288 z=1 layer=1',	-- 1076
+	'generated tilemap map=289 z=0 layer=2',	-- 1077
+	'generated tilemap map=289 z=0 layer=1',	-- 1078
+	'generated tilemap map=289 z=1 layer=2',	-- 1079
+	'generated tilemap map=289 z=1 layer=1',	-- 1080
+	'generated tilemap map=290 z=0 layer=2',	-- 1081
+	'generated tilemap map=290 z=0 layer=1',	-- 1082
+	'generated tilemap map=290 z=1 layer=2',	-- 1083
+	'generated tilemap map=290 z=1 layer=1',	-- 1084
+	'generated tilemap map=291 z=0 layer=2',	-- 1085
+	'generated tilemap map=291 z=0 layer=1',	-- 1086
+	'generated tilemap map=291 z=1 layer=2',	-- 1087
+	'generated tilemap map=291 z=1 layer=1',	-- 1088
+	'generated tilemap map=292 z=0 layer=2',	-- 1089
+	'generated tilemap map=292 z=0 layer=1',	-- 1090
+	'generated tilemap map=292 z=1 layer=2',	-- 1091
+	'generated tilemap map=292 z=1 layer=1',	-- 1092
+	'generated tilemap map=293 z=0 layer=2',	-- 1093
+	'generated tilemap map=293 z=0 layer=1',	-- 1094
+	'generated tilemap map=293 z=1 layer=2',	-- 1095
+	'generated tilemap map=293 z=1 layer=1',	-- 1096
+	'generated tilemap map=294 z=0 layer=2',	-- 1097
+	'generated tilemap map=294 z=0 layer=1',	-- 1098
+	'generated tilemap map=294 z=1 layer=2',	-- 1099
+	'generated tilemap map=294 z=1 layer=1',	-- 1100
+	'generated tilemap map=295 z=0 layer=2',	-- 1101
+	'generated tilemap map=295 z=0 layer=1',	-- 1102
+	'generated tilemap map=295 z=1 layer=2',	-- 1103
+	'generated tilemap map=295 z=1 layer=1',	-- 1104
+	'generated tilemap map=296 z=0 layer=2',	-- 1105
+	'generated tilemap map=296 z=0 layer=1',	-- 1106
+	'generated tilemap map=296 z=1 layer=2',	-- 1107
+	'generated tilemap map=296 z=1 layer=1',	-- 1108
+	'generated tilemap map=297 z=0 layer=2',	-- 1109
+	'generated tilemap map=297 z=0 layer=1',	-- 1110
+	'generated tilemap map=297 z=1 layer=2',	-- 1111
+	'generated tilemap map=297 z=1 layer=1',	-- 1112
+	'generated tilemap map=298 z=0 layer=2',	-- 1113
+	'generated tilemap map=298 z=0 layer=1',	-- 1114
+	'generated tilemap map=298 z=1 layer=2',	-- 1115
+	'generated tilemap map=298 z=1 layer=1',	-- 1116
+	'generated tilemap map=299 z=0 layer=2',	-- 1117
+	'generated tilemap map=299 z=0 layer=1',	-- 1118
+	'generated tilemap map=299 z=1 layer=2',	-- 1119
+	'generated tilemap map=299 z=1 layer=1',	-- 1120
+	'generated tilemap map=300 z=0 layer=2',	-- 1121
+	'generated tilemap map=300 z=0 layer=1',	-- 1122
+	'generated tilemap map=300 z=1 layer=2',	-- 1123
+	'generated tilemap map=300 z=1 layer=1',	-- 1124
+	'generated tilemap map=301 z=0 layer=2',	-- 1125
+	'generated tilemap map=301 z=0 layer=1',	-- 1126
+	'generated tilemap map=301 z=1 layer=2',	-- 1127
+	'generated tilemap map=301 z=1 layer=1',	-- 1128
+	'generated tilemap map=302 z=0 layer=2',	-- 1129
+	'generated tilemap map=302 z=0 layer=1',	-- 1130
+	'generated tilemap map=302 z=1 layer=2',	-- 1131
+	'generated tilemap map=302 z=1 layer=1',	-- 1132
+	'generated tilemap map=303 z=0 layer=2',	-- 1133
+	'generated tilemap map=303 z=0 layer=1',	-- 1134
+	'generated tilemap map=303 z=1 layer=2',	-- 1135
+	'generated tilemap map=303 z=1 layer=1',	-- 1136
+	'generated tilemap map=304 z=0 layer=2',	-- 1137
+	'generated tilemap map=304 z=0 layer=1',	-- 1138
+	'generated tilemap map=304 z=1 layer=2',	-- 1139
+	'generated tilemap map=304 z=1 layer=1',	-- 1140
+	'generated tilemap map=305 z=0 layer=2',	-- 1141
+	'generated tilemap map=305 z=0 layer=1',	-- 1142
+	'generated tilemap map=305 z=1 layer=2',	-- 1143
+	'generated tilemap map=305 z=1 layer=1',	-- 1144
+	'generated tilemap map=306 z=0 layer=2',	-- 1145
+	'generated tilemap map=306 z=0 layer=1',	-- 1146
+	'generated tilemap map=306 z=1 layer=2',	-- 1147
+	'generated tilemap map=306 z=1 layer=1',	-- 1148
+	'generated tilemap map=307 z=0 layer=2',	-- 1149
+	'generated tilemap map=307 z=0 layer=1',	-- 1150
+	'generated tilemap map=307 z=1 layer=2',	-- 1151
+	'generated tilemap map=307 z=1 layer=1',	-- 1152
+	'generated tilemap map=308 z=0 layer=2',	-- 1153
+	'generated tilemap map=308 z=0 layer=1',	-- 1154
+	'generated tilemap map=308 z=1 layer=2',	-- 1155
+	'generated tilemap map=308 z=1 layer=1',	-- 1156
+	'generated tilemap map=309 z=0 layer=2',	-- 1157
+	'generated tilemap map=309 z=0 layer=1',	-- 1158
+	'generated tilemap map=309 z=1 layer=2',	-- 1159
+	'generated tilemap map=309 z=1 layer=1',	-- 1160
+	'generated tilemap map=310 z=0 layer=2',	-- 1161
+	'generated tilemap map=310 z=0 layer=1',	-- 1162
+	'generated tilemap map=310 z=1 layer=2',	-- 1163
+	'generated tilemap map=310 z=1 layer=1',	-- 1164
+	'generated tilemap map=311 z=0 layer=2',	-- 1165
+	'generated tilemap map=311 z=0 layer=1',	-- 1166
+	'generated tilemap map=311 z=1 layer=2',	-- 1167
+	'generated tilemap map=311 z=1 layer=1',	-- 1168
+	'generated tilemap map=312 z=0 layer=2',	-- 1169
+	'generated tilemap map=312 z=0 layer=1',	-- 1170
+	'generated tilemap map=312 z=1 layer=2',	-- 1171
+	'generated tilemap map=312 z=1 layer=1',	-- 1172
+	'generated tilemap map=313 z=0 layer=2',	-- 1173
+	'generated tilemap map=313 z=0 layer=1',	-- 1174
+	'generated tilemap map=313 z=1 layer=2',	-- 1175
+	'generated tilemap map=313 z=1 layer=1',	-- 1176
+	'generated tilemap map=314 z=0 layer=2',	-- 1177
+	'generated tilemap map=314 z=0 layer=1',	-- 1178
+	'generated tilemap map=314 z=1 layer=2',	-- 1179
+	'generated tilemap map=314 z=1 layer=1',	-- 1180
+	'generated tilemap map=315 z=0 layer=2',	-- 1181
+	'generated tilemap map=315 z=0 layer=1',	-- 1182
+	'generated tilemap map=315 z=1 layer=2',	-- 1183
+	'generated tilemap map=315 z=1 layer=1',	-- 1184
+	'generated tilemap map=316 z=0 layer=2',	-- 1185
+	'generated tilemap map=316 z=0 layer=1',	-- 1186
+	'generated tilemap map=316 z=1 layer=2',	-- 1187
+	'generated tilemap map=316 z=1 layer=1',	-- 1188
+	'generated tilemap map=317 z=0 layer=2',	-- 1189
+	'generated tilemap map=317 z=0 layer=1',	-- 1190
+	'generated tilemap map=317 z=1 layer=2',	-- 1191
+	'generated tilemap map=317 z=1 layer=1',	-- 1192
+	'generated tilemap map=318 z=0 layer=2',	-- 1193
+	'generated tilemap map=318 z=0 layer=1',	-- 1194
+	'generated tilemap map=318 z=1 layer=2',	-- 1195
+	'generated tilemap map=318 z=1 layer=1',	-- 1196
+	'generated tilemap map=319 z=0 layer=2',	-- 1197
+	'generated tilemap map=319 z=0 layer=1',	-- 1198
+	'generated tilemap map=319 z=1 layer=2',	-- 1199
+	'generated tilemap map=319 z=1 layer=1',	-- 1200
+	'generated tilemap map=320 z=0 layer=2',	-- 1201
+	'generated tilemap map=320 z=0 layer=1',	-- 1202
+	'generated tilemap map=320 z=1 layer=2',	-- 1203
+	'generated tilemap map=320 z=1 layer=1',	-- 1204
+	'generated tilemap map=321 z=0 layer=2',	-- 1205
+	'generated tilemap map=321 z=0 layer=1',	-- 1206
+	'generated tilemap map=321 z=1 layer=2',	-- 1207
+	'generated tilemap map=321 z=1 layer=1',	-- 1208
+	'generated tilemap map=322 z=0 layer=2',	-- 1209
+	'generated tilemap map=322 z=0 layer=1',	-- 1210
+	'generated tilemap map=322 z=1 layer=2',	-- 1211
+	'generated tilemap map=322 z=1 layer=1',	-- 1212
+	'generated tilemap map=323 z=0 layer=2',	-- 1213
+	'generated tilemap map=323 z=0 layer=1',	-- 1214
+	'generated tilemap map=323 z=1 layer=2',	-- 1215
+	'generated tilemap map=323 z=1 layer=1',	-- 1216
+	'generated tilemap map=324 z=0 layer=2',	-- 1217
+	'generated tilemap map=324 z=0 layer=1',	-- 1218
+	'generated tilemap map=324 z=1 layer=2',	-- 1219
+	'generated tilemap map=324 z=1 layer=1',	-- 1220
+	'generated tilemap map=325 z=0 layer=2',	-- 1221
+	'generated tilemap map=325 z=0 layer=1',	-- 1222
+	'generated tilemap map=325 z=1 layer=2',	-- 1223
+	'generated tilemap map=325 z=1 layer=1',	-- 1224
+	'generated tilemap map=326 z=0 layer=2',	-- 1225
+	'generated tilemap map=326 z=0 layer=1',	-- 1226
+	'generated tilemap map=326 z=1 layer=2',	-- 1227
+	'generated tilemap map=326 z=1 layer=1',	-- 1228
+	'generated tilemap map=327 z=0 layer=2',	-- 1229
+	'generated tilemap map=327 z=0 layer=1',	-- 1230
+	'generated tilemap map=327 z=1 layer=2',	-- 1231
+	'generated tilemap map=327 z=1 layer=1',	-- 1232
+	'generated tilemap map=328 z=0 layer=2',	-- 1233
+	'generated tilemap map=328 z=0 layer=1',	-- 1234
+	'generated tilemap map=328 z=1 layer=2',	-- 1235
+	'generated tilemap map=328 z=1 layer=1',	-- 1236
+	'generated tilemap map=329 z=0 layer=2',	-- 1237
+	'generated tilemap map=329 z=0 layer=1',	-- 1238
+	'generated tilemap map=329 z=1 layer=2',	-- 1239
+	'generated tilemap map=329 z=1 layer=1',	-- 1240
+	'generated tilemap map=330 z=0 layer=2',	-- 1241
+	'generated tilemap map=330 z=0 layer=1',	-- 1242
+	'generated tilemap map=330 z=1 layer=2',	-- 1243
+	'generated tilemap map=330 z=1 layer=1',	-- 1244
+	'generated tilemap map=331 z=0 layer=2',	-- 1245
+	'generated tilemap map=331 z=0 layer=1',	-- 1246
+	'generated tilemap map=331 z=1 layer=2',	-- 1247
+	'generated tilemap map=331 z=1 layer=1',	-- 1248
+	'generated tilemap map=332 z=0 layer=2',	-- 1249
+	'generated tilemap map=332 z=0 layer=1',	-- 1250
+	'generated tilemap map=332 z=1 layer=2',	-- 1251
+	'generated tilemap map=332 z=1 layer=1',	-- 1252
+	'generated tilemap map=333 z=0 layer=2',	-- 1253
+	'generated tilemap map=333 z=0 layer=1',	-- 1254
+	'generated tilemap map=333 z=1 layer=2',	-- 1255
+	'generated tilemap map=333 z=1 layer=1',	-- 1256
+	'generated tilemap map=334 z=0 layer=2',	-- 1257
+	'generated tilemap map=334 z=0 layer=1',	-- 1258
+	'generated tilemap map=334 z=1 layer=2',	-- 1259
+	'generated tilemap map=334 z=1 layer=1',	-- 1260
+	'generated tilemap map=335 z=0 layer=2',	-- 1261
+	'generated tilemap map=335 z=0 layer=1',	-- 1262
+	'generated tilemap map=335 z=1 layer=2',	-- 1263
+	'generated tilemap map=335 z=1 layer=1',	-- 1264
+	'generated tilemap map=336 z=0 layer=2',	-- 1265
+	'generated tilemap map=336 z=0 layer=1',	-- 1266
+	'generated tilemap map=336 z=1 layer=2',	-- 1267
+	'generated tilemap map=336 z=1 layer=1',	-- 1268
+	'generated tilemap map=337 z=0 layer=2',	-- 1269
+	'generated tilemap map=337 z=0 layer=1',	-- 1270
+	'generated tilemap map=337 z=1 layer=2',	-- 1271
+	'generated tilemap map=337 z=1 layer=1',	-- 1272
+	'generated tilemap map=338 z=0 layer=2',	-- 1273
+	'generated tilemap map=338 z=0 layer=1',	-- 1274
+	'generated tilemap map=338 z=1 layer=2',	-- 1275
+	'generated tilemap map=338 z=1 layer=1',	-- 1276
+	'generated tilemap map=339 z=0 layer=2',	-- 1277
+	'generated tilemap map=339 z=0 layer=1',	-- 1278
+	'generated tilemap map=339 z=1 layer=2',	-- 1279
+	'generated tilemap map=339 z=1 layer=1',	-- 1280
+	'generated tilemap map=340 z=0 layer=2',	-- 1281
+	'generated tilemap map=340 z=0 layer=1',	-- 1282
+	'generated tilemap map=340 z=1 layer=2',	-- 1283
+	'generated tilemap map=340 z=1 layer=1',	-- 1284
+	'generated tilemap map=341 z=0 layer=2',	-- 1285
+	'generated tilemap map=341 z=0 layer=1',	-- 1286
+	'generated tilemap map=341 z=1 layer=2',	-- 1287
+	'generated tilemap map=341 z=1 layer=1',	-- 1288
+	'generated tilemap map=342 z=0 layer=2',	-- 1289
+	'generated tilemap map=342 z=0 layer=1',	-- 1290
+	'generated tilemap map=342 z=1 layer=2',	-- 1291
+	'generated tilemap map=342 z=1 layer=1',	-- 1292
+	'generated tilemap map=343 z=0 layer=2',	-- 1293
+	'generated tilemap map=343 z=0 layer=1',	-- 1294
+	'generated tilemap map=343 z=1 layer=2',	-- 1295
+	'generated tilemap map=343 z=1 layer=1',	-- 1296
+	'generated tilemap map=344 z=0 layer=2',	-- 1297
+	'generated tilemap map=344 z=0 layer=1',	-- 1298
+	'generated tilemap map=344 z=1 layer=2',	-- 1299
+	'generated tilemap map=344 z=1 layer=1',	-- 1300
+	'generated tilemap map=345 z=0 layer=2',	-- 1301
+	'generated tilemap map=345 z=0 layer=1',	-- 1302
+	'generated tilemap map=345 z=1 layer=2',	-- 1303
+	'generated tilemap map=345 z=1 layer=1',	-- 1304
+	'generated tilemap map=346 z=0 layer=2',	-- 1305
+	'generated tilemap map=346 z=0 layer=1',	-- 1306
+	'generated tilemap map=346 z=1 layer=2',	-- 1307
+	'generated tilemap map=346 z=1 layer=1',	-- 1308
+	'generated tilemap map=347 z=0 layer=2',	-- 1309
+	'generated tilemap map=347 z=0 layer=1',	-- 1310
+	'generated tilemap map=347 z=1 layer=2',	-- 1311
+	'generated tilemap map=347 z=1 layer=1',	-- 1312
+	'generated tilemap map=348 z=0 layer=2',	-- 1313
+	'generated tilemap map=348 z=0 layer=1',	-- 1314
+	'generated tilemap map=348 z=1 layer=2',	-- 1315
+	'generated tilemap map=348 z=1 layer=1',	-- 1316
+	'generated tilemap map=349 z=0 layer=2',	-- 1317
+	'generated tilemap map=349 z=0 layer=1',	-- 1318
+	'generated tilemap map=349 z=1 layer=2',	-- 1319
+	'generated tilemap map=349 z=1 layer=1',	-- 1320
+	'generated tilemap map=350 z=0 layer=2',	-- 1321
+	'generated tilemap map=350 z=0 layer=1',	-- 1322
+	'generated tilemap map=350 z=1 layer=2',	-- 1323
+	'generated tilemap map=350 z=1 layer=1',	-- 1324
+	'generated tilemap map=351 z=0 layer=2',	-- 1325
+	'generated tilemap map=351 z=0 layer=1',	-- 1326
+	'generated tilemap map=351 z=1 layer=2',	-- 1327
+	'generated tilemap map=351 z=1 layer=1',	-- 1328
+	'generated tilemap map=352 z=0 layer=2',	-- 1329
+	'generated tilemap map=352 z=0 layer=1',	-- 1330
+	'generated tilemap map=352 z=1 layer=2',	-- 1331
+	'generated tilemap map=352 z=1 layer=1',	-- 1332
+	'generated tilemap map=353 z=0 layer=2',	-- 1333
+	'generated tilemap map=353 z=0 layer=1',	-- 1334
+	'generated tilemap map=353 z=1 layer=2',	-- 1335
+	'generated tilemap map=353 z=1 layer=1',	-- 1336
+	'generated tilemap map=354 z=0 layer=2',	-- 1337
+	'generated tilemap map=354 z=0 layer=1',	-- 1338
+	'generated tilemap map=354 z=1 layer=2',	-- 1339
+	'generated tilemap map=354 z=1 layer=1',	-- 1340
+	'generated tilemap map=355 z=0 layer=2',	-- 1341
+	'generated tilemap map=355 z=0 layer=1',	-- 1342
+	'generated tilemap map=355 z=1 layer=2',	-- 1343
+	'generated tilemap map=355 z=1 layer=1',	-- 1344
+	'generated tilemap map=356 z=0 layer=2',	-- 1345
+	'generated tilemap map=356 z=0 layer=1',	-- 1346
+	'generated tilemap map=356 z=1 layer=2',	-- 1347
+	'generated tilemap map=356 z=1 layer=1',	-- 1348
+	'generated tilemap map=357 z=0 layer=1',	-- 1349
+	'generated tilemap map=357 z=1 layer=1',	-- 1350
+	'generated tilemap map=358 z=0 layer=2',	-- 1351
+	'generated tilemap map=358 z=0 layer=1',	-- 1352
+	'generated tilemap map=358 z=1 layer=2',	-- 1353
+	'generated tilemap map=358 z=1 layer=1',	-- 1354
+	'generated tilemap map=359 z=0 layer=2',	-- 1355
+	'generated tilemap map=359 z=0 layer=1',	-- 1356
+	'generated tilemap map=359 z=1 layer=2',	-- 1357
+	'generated tilemap map=359 z=1 layer=1',	-- 1358
+	'generated tilemap map=360 z=0 layer=2',	-- 1359
+	'generated tilemap map=360 z=0 layer=1',	-- 1360
+	'generated tilemap map=360 z=1 layer=2',	-- 1361
+	'generated tilemap map=360 z=1 layer=1',	-- 1362
+	'generated tilemap map=361 z=0 layer=2',	-- 1363
+	'generated tilemap map=361 z=0 layer=1',	-- 1364
+	'generated tilemap map=361 z=1 layer=2',	-- 1365
+	'generated tilemap map=361 z=1 layer=1',	-- 1366
+	'generated tilemap map=362 z=0 layer=2',	-- 1367
+	'generated tilemap map=362 z=0 layer=1',	-- 1368
+	'generated tilemap map=362 z=1 layer=2',	-- 1369
+	'generated tilemap map=362 z=1 layer=1',	-- 1370
+	'generated tilemap map=363 z=0 layer=2',	-- 1371
+	'generated tilemap map=363 z=0 layer=1',	-- 1372
+	'generated tilemap map=363 z=1 layer=2',	-- 1373
+	'generated tilemap map=363 z=1 layer=1',	-- 1374
+	'generated tilemap map=364 z=0 layer=2',	-- 1375
+	'generated tilemap map=364 z=0 layer=1',	-- 1376
+	'generated tilemap map=364 z=1 layer=2',	-- 1377
+	'generated tilemap map=364 z=1 layer=1',	-- 1378
+	'generated tilemap map=365 z=0 layer=2',	-- 1379
+	'generated tilemap map=365 z=0 layer=1',	-- 1380
+	'generated tilemap map=365 z=1 layer=2',	-- 1381
+	'generated tilemap map=365 z=1 layer=1',	-- 1382
+	'generated tilemap map=366 z=0 layer=2',	-- 1383
+	'generated tilemap map=366 z=0 layer=1',	-- 1384
+	'generated tilemap map=366 z=1 layer=2',	-- 1385
+	'generated tilemap map=366 z=1 layer=1',	-- 1386
+	'generated tilemap map=367 z=0 layer=2',	-- 1387
+	'generated tilemap map=367 z=0 layer=1',	-- 1388
+	'generated tilemap map=367 z=1 layer=2',	-- 1389
+	'generated tilemap map=367 z=1 layer=1',	-- 1390
+	'generated tilemap map=368 z=0 layer=2',	-- 1391
+	'generated tilemap map=368 z=0 layer=1',	-- 1392
+	'generated tilemap map=368 z=1 layer=2',	-- 1393
+	'generated tilemap map=368 z=1 layer=1',	-- 1394
+	'generated tilemap map=369 z=0 layer=2',	-- 1395
+	'generated tilemap map=369 z=0 layer=1',	-- 1396
+	'generated tilemap map=369 z=1 layer=2',	-- 1397
+	'generated tilemap map=369 z=1 layer=1',	-- 1398
+	'generated tilemap map=370 z=0 layer=2',	-- 1399
+	'generated tilemap map=370 z=0 layer=1',	-- 1400
+	'generated tilemap map=370 z=1 layer=2',	-- 1401
+	'generated tilemap map=370 z=1 layer=1',	-- 1402
+	'generated tilemap map=371 z=0 layer=2',	-- 1403
+	'generated tilemap map=371 z=0 layer=1',	-- 1404
+	'generated tilemap map=371 z=1 layer=2',	-- 1405
+	'generated tilemap map=371 z=1 layer=1',	-- 1406
+	'generated tilemap map=372 z=0 layer=2',	-- 1407
+	'generated tilemap map=372 z=0 layer=1',	-- 1408
+	'generated tilemap map=372 z=1 layer=2',	-- 1409
+	'generated tilemap map=372 z=1 layer=1',	-- 1410
+	'generated tilemap map=373 z=0 layer=2',	-- 1411
+	'generated tilemap map=373 z=0 layer=1',	-- 1412
+	'generated tilemap map=373 z=1 layer=2',	-- 1413
+	'generated tilemap map=373 z=1 layer=1',	-- 1414
+	'generated tilemap map=374 z=0 layer=2',	-- 1415
+	'generated tilemap map=374 z=0 layer=1',	-- 1416
+	'generated tilemap map=374 z=1 layer=2',	-- 1417
+	'generated tilemap map=374 z=1 layer=1',	-- 1418
+	'generated tilemap map=375 z=0 layer=2',	-- 1419
+	'generated tilemap map=375 z=0 layer=1',	-- 1420
+	'generated tilemap map=375 z=1 layer=2',	-- 1421
+	'generated tilemap map=375 z=1 layer=1',	-- 1422
+	'generated tilemap map=376 z=0 layer=2',	-- 1423
+	'generated tilemap map=376 z=0 layer=1',	-- 1424
+	'generated tilemap map=376 z=1 layer=2',	-- 1425
+	'generated tilemap map=376 z=1 layer=1',	-- 1426
+	'generated tilemap map=377 z=0 layer=2',	-- 1427
+	'generated tilemap map=377 z=0 layer=1',	-- 1428
+	'generated tilemap map=377 z=1 layer=2',	-- 1429
+	'generated tilemap map=377 z=1 layer=1',	-- 1430
+	'generated tilemap map=378 z=0 layer=2',	-- 1431
+	'generated tilemap map=378 z=0 layer=1',	-- 1432
+	'generated tilemap map=378 z=1 layer=2',	-- 1433
+	'generated tilemap map=378 z=1 layer=1',	-- 1434
+	'generated tilemap map=379 z=0 layer=2',	-- 1435
+	'generated tilemap map=379 z=0 layer=1',	-- 1436
+	'generated tilemap map=379 z=1 layer=2',	-- 1437
+	'generated tilemap map=379 z=1 layer=1',	-- 1438
+	'generated tilemap map=380 z=0 layer=2',	-- 1439
+	'generated tilemap map=380 z=1 layer=2',	-- 1440
+	'generated tilemap map=381 z=0 layer=2',	-- 1441
+	'generated tilemap map=381 z=0 layer=1',	-- 1442
+	'generated tilemap map=381 z=1 layer=2',	-- 1443
+	'generated tilemap map=381 z=1 layer=1',	-- 1444
+	'generated tilemap map=382 z=0 layer=2',	-- 1445
+	'generated tilemap map=382 z=0 layer=1',	-- 1446
+	'generated tilemap map=382 z=1 layer=2',	-- 1447
+	'generated tilemap map=382 z=1 layer=1',	-- 1448
+	'generated tilemap map=383 z=0 layer=2',	-- 1449
+	'generated tilemap map=383 z=0 layer=1',	-- 1450
+	'generated tilemap map=383 z=1 layer=2',	-- 1451
+	'generated tilemap map=383 z=1 layer=1',	-- 1452
+	'generated tilemap map=384 z=0 layer=2',	-- 1453
+	'generated tilemap map=384 z=0 layer=1',	-- 1454
+	'generated tilemap map=384 z=1 layer=2',	-- 1455
+	'generated tilemap map=384 z=1 layer=1',	-- 1456
+	'generated tilemap map=385 z=0 layer=2',	-- 1457
+	'generated tilemap map=385 z=0 layer=1',	-- 1458
+	'generated tilemap map=385 z=1 layer=2',	-- 1459
+	'generated tilemap map=385 z=1 layer=1',	-- 1460
+	'generated tilemap map=386 z=0 layer=2',	-- 1461
+	'generated tilemap map=386 z=0 layer=1',	-- 1462
+	'generated tilemap map=386 z=1 layer=2',	-- 1463
+	'generated tilemap map=386 z=1 layer=1',	-- 1464
+	'generated tilemap map=387 z=0 layer=2',	-- 1465
+	'generated tilemap map=387 z=0 layer=1',	-- 1466
+	'generated tilemap map=387 z=1 layer=2',	-- 1467
+	'generated tilemap map=387 z=1 layer=1',	-- 1468
+	'generated tilemap map=388 z=0 layer=2',	-- 1469
+	'generated tilemap map=388 z=0 layer=1',	-- 1470
+	'generated tilemap map=388 z=1 layer=2',	-- 1471
+	'generated tilemap map=388 z=1 layer=1',	-- 1472
+	'generated tilemap map=389 z=0 layer=2',	-- 1473
+	'generated tilemap map=389 z=0 layer=1',	-- 1474
+	'generated tilemap map=389 z=1 layer=2',	-- 1475
+	'generated tilemap map=389 z=1 layer=1',	-- 1476
+	'generated tilemap map=390 z=0 layer=2',	-- 1477
+	'generated tilemap map=390 z=0 layer=1',	-- 1478
+	'generated tilemap map=390 z=1 layer=2',	-- 1479
+	'generated tilemap map=390 z=1 layer=1',	-- 1480
+	'generated tilemap map=391 z=0 layer=2',	-- 1481
+	'generated tilemap map=391 z=0 layer=1',	-- 1482
+	'generated tilemap map=391 z=1 layer=2',	-- 1483
+	'generated tilemap map=391 z=1 layer=1',	-- 1484
+	'generated tilemap map=392 z=0 layer=2',	-- 1485
+	'generated tilemap map=392 z=0 layer=1',	-- 1486
+	'generated tilemap map=392 z=1 layer=2',	-- 1487
+	'generated tilemap map=392 z=1 layer=1',	-- 1488
+	'generated tilemap map=393 z=0 layer=1',	-- 1489
+	'generated tilemap map=393 z=1 layer=1',	-- 1490
+	'generated tilemap map=394 z=0 layer=2',	-- 1491
+	'generated tilemap map=394 z=0 layer=1',	-- 1492
+	'generated tilemap map=394 z=1 layer=2',	-- 1493
+	'generated tilemap map=394 z=1 layer=1',	-- 1494
+	'generated tilemap map=395 z=0 layer=2',	-- 1495
+	'generated tilemap map=395 z=0 layer=1',	-- 1496
+	'generated tilemap map=395 z=1 layer=2',	-- 1497
+	'generated tilemap map=395 z=1 layer=1',	-- 1498
+	'generated tilemap map=396 z=0 layer=2',	-- 1499
+	'generated tilemap map=396 z=0 layer=1',	-- 1500
+	'generated tilemap map=396 z=1 layer=2',	-- 1501
+	'generated tilemap map=396 z=1 layer=1',	-- 1502
+	'generated tilemap map=397 z=0 layer=2',	-- 1503
+	'generated tilemap map=397 z=0 layer=1',	-- 1504
+	'generated tilemap map=397 z=1 layer=2',	-- 1505
+	'generated tilemap map=397 z=1 layer=1',	-- 1506
+	'generated tilemap map=398 z=0 layer=2',	-- 1507
+	'generated tilemap map=398 z=0 layer=1',	-- 1508
+	'generated tilemap map=398 z=1 layer=2',	-- 1509
+	'generated tilemap map=398 z=1 layer=1',	-- 1510
+	'generated tilemap map=399 z=0 layer=2',	-- 1511
+	'generated tilemap map=399 z=0 layer=1',	-- 1512
+	'generated tilemap map=399 z=1 layer=2',	-- 1513
+	'generated tilemap map=399 z=1 layer=1',	-- 1514
+	'generated tilemap map=400 z=0 layer=2',	-- 1515
+	'generated tilemap map=400 z=0 layer=1',	-- 1516
+	'generated tilemap map=400 z=1 layer=2',	-- 1517
+	'generated tilemap map=400 z=1 layer=1',	-- 1518
+	'generated tilemap map=401 z=0 layer=2',	-- 1519
+	'generated tilemap map=401 z=0 layer=1',	-- 1520
+	'generated tilemap map=401 z=1 layer=2',	-- 1521
+	'generated tilemap map=401 z=1 layer=1',	-- 1522
+	'generated tilemap map=402 z=0 layer=2',	-- 1523
+	'generated tilemap map=402 z=0 layer=1',	-- 1524
+	'generated tilemap map=402 z=1 layer=2',	-- 1525
+	'generated tilemap map=402 z=1 layer=1',	-- 1526
+	'generated tilemap map=403 z=0 layer=2',	-- 1527
+	'generated tilemap map=403 z=0 layer=1',	-- 1528
+	'generated tilemap map=403 z=1 layer=2',	-- 1529
+	'generated tilemap map=403 z=1 layer=1',	-- 1530
+	'generated tilemap map=404 z=0 layer=2',	-- 1531
+	'generated tilemap map=404 z=0 layer=1',	-- 1532
+	'generated tilemap map=404 z=1 layer=2',	-- 1533
+	'generated tilemap map=404 z=1 layer=1',	-- 1534
+	'generated tilemap map=405 z=0 layer=2',	-- 1535
+	'generated tilemap map=405 z=0 layer=1',	-- 1536
+	'generated tilemap map=405 z=1 layer=2',	-- 1537
+	'generated tilemap map=405 z=1 layer=1',	-- 1538
+	'generated tilemap map=406 z=0 layer=2',	-- 1539
+	'generated tilemap map=406 z=0 layer=1',	-- 1540
+	'generated tilemap map=406 z=1 layer=2',	-- 1541
+	'generated tilemap map=406 z=1 layer=1',	-- 1542
+	'generated tilemap map=407 z=0 layer=2',	-- 1543
+	'generated tilemap map=407 z=0 layer=1',	-- 1544
+	'generated tilemap map=407 z=1 layer=2',	-- 1545
+	'generated tilemap map=407 z=1 layer=1',	-- 1546
+	'generated tilemap map=408 z=0 layer=2',	-- 1547
+	'generated tilemap map=408 z=0 layer=1',	-- 1548
+	'generated tilemap map=408 z=1 layer=2',	-- 1549
+	'generated tilemap map=408 z=1 layer=1',	-- 1550
+	'generated tilemap map=409 z=0 layer=2',	-- 1551
+	'generated tilemap map=409 z=0 layer=1',	-- 1552
+	'generated tilemap map=409 z=1 layer=2',	-- 1553
+	'generated tilemap map=409 z=1 layer=1',	-- 1554
+	'generated tilemap map=410 z=0 layer=2',	-- 1555
+	'generated tilemap map=410 z=0 layer=1',	-- 1556
+	'generated tilemap map=410 z=1 layer=2',	-- 1557
+	'generated tilemap map=410 z=1 layer=1',	-- 1558
+	'generated tilemap map=411 z=0 layer=2',	-- 1559
+	'generated tilemap map=411 z=0 layer=1',	-- 1560
+	'generated tilemap map=411 z=1 layer=2',	-- 1561
+	'generated tilemap map=411 z=1 layer=1',	-- 1562
+	'generated tilemap map=412 z=0 layer=2',	-- 1563
+	'generated tilemap map=412 z=0 layer=1',	-- 1564
+	'generated tilemap map=412 z=1 layer=2',	-- 1565
+	'generated tilemap map=412 z=1 layer=1',	-- 1566
+	'generated tilemap map=413 z=0 layer=2',	-- 1567
+	'generated tilemap map=413 z=0 layer=1',	-- 1568
+	'generated tilemap map=413 z=1 layer=2',	-- 1569
+	'generated tilemap map=413 z=1 layer=1',	-- 1570
+	'generated tilemap map=414 z=0 layer=2',	-- 1571
+	'generated tilemap map=414 z=0 layer=1',	-- 1572
+	'generated tilemap map=414 z=1 layer=2',	-- 1573
+	'generated tilemap map=414 z=1 layer=1',	-- 1574
+
 }
 local tilemapBlobIndexForName = table.map(tilemapBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 
@@ -101,423 +1680,107 @@ local sheetBlobNameForIndex = {
 	'Narshe Mines',			-- 33
 	'Narshe Animations',	-- 34	steam, smoke, gears
 
-	-- generated from scripts/build-all-prelim-voxelmaps.lua ...
+	-- generated from scripts/build-prelim-voxelmaps-v2.rua ...
 
-	'generated maps #0',	-- 35
-	'generated maps #1',	-- 36
-	'generated maps #2',	-- 37
-	'generated maps #3',	-- 38
-	'generated maps #4',	-- 39
-	'generated maps #5',	-- 40
-	'generated maps #6',	-- 41
-	'generated maps #7',	-- 42
-	'generated maps #8',	-- 43
-	'generated maps #9',	-- 44
-	'generated maps #10',	-- 45
-	'generated maps #11',	-- 46
-	'generated maps #12',	-- 47
-	'generated maps #13',	-- 48
-	'generated maps #14',	-- 49
-	'generated maps #15',	-- 50
-	'generated maps #16',	-- 51
-	'generated maps #17',	-- 52
-	'generated maps #18',	-- 53
-	'generated maps #19',	-- 54
-	'generated maps #20',	-- 55
-	'generated maps #21',	-- 56
-	'generated maps #22',	-- 57
-	'generated maps #23',	-- 58
-	'generated maps #24',	-- 59
-	'generated maps #25',	-- 60
-	'generated maps #26',	-- 61
-	'generated maps #27',	-- 62
-	'generated maps #28',	-- 63
-	'generated maps #29',	-- 64
-	'generated maps #30',	-- 65
-	'generated maps #31',	-- 66
-	'generated maps #32',	-- 67
-	'generated maps #33',	-- 68
-	'generated maps #34',	-- 69
-	'generated maps #35',	-- 70
-	'generated maps #36',	-- 71
-	'generated maps #37',	-- 72
-	'generated maps #38',	-- 73
-	'generated maps #39',	-- 74
-	'generated maps #40',	-- 75
-	'generated maps #41',	-- 76
-	'generated maps #42',	-- 77
-	'generated maps #43',	-- 78
-	'generated maps #44',	-- 79
-	'generated maps #45',	-- 80
-	'generated maps #46',	-- 81
-	'generated maps #47',	-- 82
-	'generated maps #48',	-- 83
-	'generated maps #49',	-- 84
-	'generated maps #50',	-- 85
-	'generated maps #51',	-- 86
-	'generated maps #52',	-- 87
-	'generated maps #53',	-- 88
-	'generated maps #54',	-- 89
-	'generated maps #55',	-- 90
-	'generated maps #56',	-- 91
-	'generated maps #57',	-- 92
-	'generated maps #58',	-- 93
-	'generated maps #59',	-- 94
-	'generated maps #60',	-- 95
-	'generated maps #61',	-- 96
-	'generated maps #62',	-- 97
-	'generated maps #63',	-- 98
-	'generated maps #64',	-- 99
-	'generated maps #65',	-- 100
-	'generated maps #66',	-- 101
-	'generated maps #67',	-- 102
-	'generated maps #68',	-- 103
-	'generated maps #69',	-- 104
-	'generated maps #70',	-- 105
-	'generated maps #71',	-- 106
-	'generated maps #72',	-- 107
-	'generated maps #73',	-- 108
-	'generated maps #74',	-- 109
-	'generated maps #75',	-- 110
-	'generated maps #76',	-- 111
-	'generated maps #77',	-- 112
-	'generated maps #78',	-- 113
-	'generated maps #79',	-- 114
-	'generated maps #80',	-- 115
-	'generated maps #81',	-- 116
-	'generated maps #82',	-- 117
-	'generated maps #83',	-- 118
-	'generated maps #84',	-- 119
-	'generated maps #85',	-- 120
-	'generated maps #86',	-- 121
-	'generated maps #87',	-- 122
-	'generated maps #88',	-- 123
-	'generated maps #89',	-- 124
-	'generated maps #90',	-- 125
-	'generated maps #91',	-- 126
-	'generated maps #92',	-- 127
-	'generated maps #93',	-- 128
-	'generated maps #94',	-- 129
-	'generated maps #95',	-- 130
-	'generated maps #96',	-- 131
-	'generated maps #97',	-- 132
-	'generated maps #98',	-- 133
-	'generated maps #99',	-- 134
-	'generated maps #100',	-- 135
-	'generated maps #101',	-- 136
-	'generated maps #102',	-- 137
-	'generated maps #103',	-- 138
-	'generated maps #104',	-- 139
-	'generated maps #105',	-- 140
-	'generated maps #106',	-- 141
-	'generated maps #107',	-- 142
-	'generated maps #108',	-- 143
-	'generated maps #109',	-- 144
-	'generated maps #110',	-- 145
-	'generated maps #111',	-- 146
-	'generated maps #112',	-- 147
-	'generated maps #113',	-- 148
-	'generated maps #114',	-- 149
-	'generated maps #115',	-- 150
-	'generated maps #116',	-- 151
-	'generated maps #117',	-- 152
-	'generated maps #118',	-- 153
-	'generated maps #119',	-- 154
-	'generated maps #120',	-- 155
-	'generated maps #121',	-- 156
-	'generated maps #122',	-- 157
-	'generated maps #123',	-- 158
-	'generated maps #124',	-- 159
-	'generated maps #125',	-- 160
-	'generated maps #126',	-- 161
-	'generated maps #127',	-- 162
-	'generated maps #128',	-- 163
-	'generated maps #129',	-- 164
-	'generated maps #130',	-- 165
-	'generated maps #131',	-- 166
-	'generated maps #132',	-- 167
-	'generated maps #133',	-- 168
-	'generated maps #134',	-- 169
-	'generated maps #135',	-- 170
-	'generated maps #136',	-- 171
-	'generated maps #137',	-- 172
-	'generated maps #138',	-- 173
-	'generated maps #139',	-- 174
-	'generated maps #140',	-- 175
-	'generated maps #141',	-- 176
-	'generated maps #142',	-- 177
-	'generated maps #143',	-- 178
-	'generated maps #144',	-- 179
-	'generated maps #145',	-- 180
-	'generated maps #146',	-- 181
-	'generated maps #147',	-- 182
-	'generated maps #148',	-- 183
-	'generated maps #149',	-- 184
-	'generated maps #150',	-- 185
-	'generated maps #151',	-- 186
-	'generated maps #152',	-- 187
-	'generated maps #153',	-- 188
-	'generated maps #154',	-- 189
-	'generated maps #155',	-- 190
-	'generated maps #156',	-- 191
-	'generated maps #157',	-- 192
-	'generated maps #158',	-- 193
-	'generated maps #159',	-- 194
-	'generated maps #160',	-- 195
-	'generated maps #161',	-- 196
-	'generated maps #162',	-- 197
-	'generated maps #163',	-- 198
-	'generated maps #164',	-- 199
-	'generated maps #165',	-- 200
-	'generated maps #166',	-- 201
-	'generated maps #167',	-- 202
-	'generated maps #168',	-- 203
-	'generated maps #169',	-- 204
-	'generated maps #170',	-- 205
-	'generated maps #171',	-- 206
-	'generated maps #172',	-- 207
-	'generated maps #173',	-- 208
-	'generated maps #174',	-- 209
-	'generated maps #175',	-- 210
-	'generated maps #176',	-- 211
-	'generated maps #177',	-- 212
-	'generated maps #178',	-- 213
-	'generated maps #179',	-- 214
-	'generated maps #180',	-- 215
-	'generated maps #181',	-- 216
-	'generated maps #182',	-- 217
-	'generated maps #183',	-- 218
-	'generated maps #184',	-- 219
-	'generated maps #185',	-- 220
-	'generated maps #186',	-- 221
-	'generated maps #187',	-- 222
-	'generated maps #188',	-- 223
-	'generated maps #189',	-- 224
-	'generated maps #190',	-- 225
-	'generated maps #191',	-- 226
-	'generated maps #192',	-- 227
-	'generated maps #193',	-- 228
-	'generated maps #194',	-- 229
-	'generated maps #195',	-- 230
-	'generated maps #196',	-- 231
-	'generated maps #197',	-- 232
-	'generated maps #198',	-- 233
-	'generated maps #199',	-- 234
-	'generated maps #200',	-- 235
-	'generated maps #201',	-- 236
-	'generated maps #202',	-- 237
-	'generated maps #203',	-- 238
-	'generated maps #204',	-- 239
-	'generated maps #205',	-- 240
-	'generated maps #206',	-- 241
-	'generated maps #207',	-- 242
-	'generated maps #208',	-- 243
-	'generated maps #209',	-- 244
-	'generated maps #210',	-- 245
-	'generated maps #211',	-- 246
-	'generated maps #212',	-- 247
-	'generated maps #213',	-- 248
-	'generated maps #214',	-- 249
-	'generated maps #215',	-- 250
-	'generated maps #216',	-- 251
-	'generated maps #217',	-- 252
-	'generated maps #218',	-- 253
-	'generated maps #219',	-- 254
-	'generated maps #220',	-- 255
-	'generated maps #221',	-- 256
-	'generated maps #222',	-- 257
-	'generated maps #223',	-- 258
-	'generated maps #224',	-- 259
-	'generated maps #225',	-- 260
-	'generated maps #226',	-- 261
-	'generated maps #227',	-- 262
-	'generated maps #228',	-- 263
-	'generated maps #229',	-- 264
-	'generated maps #230',	-- 265
-	'generated maps #231',	-- 266
-	'generated maps #232',	-- 267
-	'generated maps #233',	-- 268
-	'generated maps #234',	-- 269
-	'generated maps #235',	-- 270
-	'generated maps #236',	-- 271
-	'generated maps #237',	-- 272
-	'generated maps #238',	-- 273
-	'generated maps #239',	-- 274
-	'generated maps #240',	-- 275
-	'generated maps #241',	-- 276
-	'generated maps #242',	-- 277
-	'generated maps #243',	-- 278
-	'generated maps #244',	-- 279
-	'generated maps #245',	-- 280
-	'generated maps #246',	-- 281
-	'generated maps #247',	-- 282
-	'generated maps #248',	-- 283
-	'generated maps #249',	-- 284
-	'generated maps #250',	-- 285
-	'generated maps #251',	-- 286
-	'generated maps #252',	-- 287
-	'generated maps #253',	-- 288
-	'generated maps #254',	-- 289
-	'generated maps #255',	-- 290
-	'generated maps #256',	-- 291
-	'generated maps #257',	-- 292
-	'generated maps #258',	-- 293
-	'generated maps #259',	-- 294
-	'generated maps #260',	-- 295
-	'generated maps #261',	-- 296
-	'generated maps #262',	-- 297
-	'generated maps #263',	-- 298
-	'generated maps #264',	-- 299
-	'generated maps #265',	-- 300
-	'generated maps #266',	-- 301
-	'generated maps #267',	-- 302
-	'generated maps #268',	-- 303
-	'generated maps #269',	-- 304
-	'generated maps #270',	-- 305
-	'generated maps #271',	-- 306
-	'generated maps #272',	-- 307
-	'generated maps #273',	-- 308
-	'generated maps #274',	-- 309
-	'generated maps #275',	-- 310
-	'generated maps #276',	-- 311
-	'generated maps #277',	-- 312
-	'generated maps #278',	-- 313
-	'generated maps #279',	-- 314
-	'generated maps #280',	-- 315
-	'generated maps #281',	-- 316
-	'generated maps #282',	-- 317
-	'generated maps #283',	-- 318
-	'generated maps #284',	-- 319
-	'generated maps #285',	-- 320
-	'generated maps #286',	-- 321
-	'generated maps #287',	-- 322
-	'generated maps #288',	-- 323
-	'generated maps #289',	-- 324
-	'generated maps #290',	-- 325
-	'generated maps #291',	-- 326
-	'generated maps #292',	-- 327
-	'generated maps #293',	-- 328
-	'generated maps #294',	-- 329
-	'generated maps #295',	-- 330
-	'generated maps #296',	-- 331
-	'generated maps #297',	-- 332
-	'generated maps #298',	-- 333
-	'generated maps #299',	-- 334
-	'generated maps #300',	-- 335
-	'generated maps #301',	-- 336
-	'generated maps #302',	-- 337
-	'generated maps #303',	-- 338
-	'generated maps #304',	-- 339
-	'generated maps #305',	-- 340
-	'generated maps #306',	-- 341
-	'generated maps #307',	-- 342
-	'generated maps #308',	-- 343
-	'generated maps #309',	-- 344
-	'generated maps #310',	-- 345
-	'generated maps #311',	-- 346
-	'generated maps #312',	-- 347
-	'generated maps #313',	-- 348
-	'generated maps #314',	-- 349
-	'generated maps #315',	-- 350
-	'generated maps #316',	-- 351
-	'generated maps #317',	-- 352
-	'generated maps #318',	-- 353
-	'generated maps #319',	-- 354
-	'generated maps #320',	-- 355
-	'generated maps #321',	-- 356
-	'generated maps #322',	-- 357
-	'generated maps #323',	-- 358
-	'generated maps #324',	-- 359
-	'generated maps #325',	-- 360
-	'generated maps #326',	-- 361
-	'generated maps #327',	-- 362
-	'generated maps #328',	-- 363
-	'generated maps #329',	-- 364
-	'generated maps #330',	-- 365
-	'generated maps #331',	-- 366
-	'generated maps #332',	-- 367
-	'generated maps #333',	-- 368
-	'generated maps #334',	-- 369
-	'generated maps #335',	-- 370
-	'generated maps #336',	-- 371
-	'generated maps #337',	-- 372
-	'generated maps #338',	-- 373
-	'generated maps #339',	-- 374
-	'generated maps #340',	-- 375
-	'generated maps #341',	-- 376
-	'generated maps #342',	-- 377
-	'generated maps #343',	-- 378
-	'generated maps #344',	-- 379
-	'generated maps #345',	-- 380
-	'generated maps #346',	-- 381
-	'generated maps #347',	-- 382
-	'generated maps #348',	-- 383
-	'generated maps #349',	-- 384
-	'generated maps #350',	-- 385
-	'generated maps #351',	-- 386
-	'generated maps #352',	-- 387
-	'generated maps #353',	-- 388
-	'generated maps #354',	-- 389
-	'generated maps #355',	-- 390
-	'generated maps #356',	-- 391
-	'generated maps #357',	-- 392
-	'generated maps #358',	-- 393
-	'generated maps #359',	-- 394
-	'generated maps #360',	-- 395
-	'generated maps #361',	-- 396
-	'generated maps #362',	-- 397
-	'generated maps #363',	-- 398
-	'generated maps #364',	-- 399
-	'generated maps #365',	-- 400
-	'generated maps #366',	-- 401
-	'generated maps #367',	-- 402
-	'generated maps #368',	-- 403
-	'generated maps #369',	-- 404
-	'generated maps #370',	-- 405
-	'generated maps #371',	-- 406
-	'generated maps #372',	-- 407
-	'generated maps #373',	-- 408
-	'generated maps #374',	-- 409
-	'generated maps #375',	-- 410
-	'generated maps #376',	-- 411
-	'generated maps #377',	-- 412
-	'generated maps #378',	-- 413
-	'generated maps #379',	-- 414
-	'generated maps #380',	-- 415
-	'generated maps #381',	-- 416
-	'generated maps #382',	-- 417
-	'generated maps #383',	-- 418
-	'generated maps #384',	-- 419
-	'generated maps #385',	-- 420
-	'generated maps #386',	-- 421
-	'generated maps #387',	-- 422
-	'generated maps #388',	-- 423
-	'generated maps #389',	-- 424
-	'generated maps #390',	-- 425
-	'generated maps #391',	-- 426
-	'generated maps #392',	-- 427
-	'generated maps #393',	-- 428
-	'generated maps #394',	-- 429
-	'generated maps #395',	-- 430
-	'generated maps #396',	-- 431
-	'generated maps #397',	-- 432
-	'generated maps #398',	-- 433
-	'generated maps #399',	-- 434
-	'generated maps #400',	-- 435
-	'generated maps #401',	-- 436
-	'generated maps #402',	-- 437
-	'generated maps #403',	-- 438
-	'generated maps #404',	-- 439
-	'generated maps #405',	-- 440
-	'generated maps #406',	-- 441
-	'generated maps #407',	-- 442
-	'generated maps #408',	-- 443
-	'generated maps #409',	-- 444
-	'generated maps #410',	-- 445
-	'generated maps #411',	-- 446
-	'generated maps #412',	-- 447
-	'generated maps #413',	-- 448
-	'generated maps #414',	-- 449
+	'generated tileset 0 gfxs 0 0 0 0',	-- 35
+	'generated tileset 25 gfxs 42 17 27 0',	-- 36
+	'generated tileset 26 gfxs 42 17 27 0',	-- 37
+	'generated tileset 50 gfxs 61 62 79 62',	-- 38
+	'generated tileset 51 gfxs 61 62 79 62',	-- 39
+	'generated tileset 52 gfxs 61 59 60 60',	-- 40
+	'generated tileset 52 gfxs 61 59 60 62',	-- 41
+	'generated tileset 39 gfxs 4 5 52 7',	-- 42
+	'generated tileset 40 gfxs 4 5 52 7',	-- 43
+	'generated tileset 16 gfxs 25 17 27 26',	-- 44
+	'generated tileset 17 gfxs 25 17 27 26',	-- 45
+	'generated tileset 23 gfxs 34 0 31 32',	-- 46
+	'generated tileset 49 gfxs 34 0 31 32',	-- 47
+	'generated tileset 53 gfxs 10 30 31 32',	-- 48
+	'generated tileset 20 gfxs 10 30 31 32',	-- 49
+	'generated tileset 19 gfxs 10 30 31 32',	-- 50
+	'generated tileset 9 gfxs 14 49 14 14',	-- 51
+	'generated tileset 38 gfxs 14 49 14 14',	-- 52
+	'generated tileset 5 gfxs 10 11 7 8',	-- 53
+	'generated tileset 6 gfxs 10 11 7 8',	-- 54
+	'generated tileset 0 gfxs 0 1 2 3',	-- 55
+	'generated tileset 10 gfxs 15 16 17 18',	-- 56
+	'generated tileset 11 gfxs 15 16 17 18',	-- 57
+	'generated tileset 31 gfxs 15 16 17 18',	-- 58
+	'generated tileset 32 gfxs 15 16 17 18',	-- 59
+	'generated tileset 0 gfxs 0 1 53 64',	-- 60
+	'generated tileset 42 gfxs 0 1 53 64',	-- 61
+	'generated tileset 46 gfxs 14 49 14 14',	-- 62
+	'generated tileset 18 gfxs 28 29 47 50',	-- 63
+	'generated tileset 37 gfxs 28 29 47 50',	-- 64
+	'generated tileset 7 gfxs 12 13 8 19',	-- 65
+	'generated tileset 8 gfxs 12 13 8 19',	-- 66
+	'generated tileset 1 gfxs 4 5 52 7',	-- 67
+	'generated tileset 2 gfxs 4 5 52 7',	-- 68
+	'generated tileset 18 gfxs 28 29 53 50',	-- 69
+	'generated tileset 44 gfxs 28 29 53 50',	-- 70
+	'generated tileset 15 gfxs 23 24 0 17',	-- 71
+	'generated tileset 33 gfxs 14 17 18 5',	-- 72
+	'generated tileset 12 gfxs 20 5 5 5',	-- 73
+	'generated tileset 13 gfxs 21 22 17 0',	-- 74
+	'generated tileset 14 gfxs 21 22 17 0',	-- 75
+	'generated tileset 3 gfxs 0 51 9 1',	-- 76
+	'generated tileset 4 gfxs 0 51 9 1',	-- 77
+	'generated tileset 55 gfxs 65 41 66 18',	-- 78
+	'generated tileset 56 gfxs 65 41 66 18',	-- 79
+	'generated tileset 18 gfxs 28 29 53 64',	-- 80
+	'generated tileset 42 gfxs 28 29 53 64',	-- 81
+	'generated tileset 24 gfxs 38 39 40 74',	-- 82
+	'generated tileset 45 gfxs 38 39 40 74',	-- 83
+	'generated tileset 15 gfxs 23 24 0 0',	-- 84
+	'generated tileset 1 gfxs 4 5 6 7',	-- 85
+	'generated tileset 2 gfxs 4 5 6 7',	-- 86
+	'generated tileset 33 gfxs 14 17 18 4',	-- 87
+	'generated tileset 27 gfxs 43 44 6 7',	-- 88
+	'generated tileset 28 gfxs 43 44 6 7',	-- 89
+	'generated tileset 71 gfxs 73 3 15 15',	-- 90
+	'generated tileset 72 gfxs 73 3 15 15',	-- 91
+	'generated tileset 71 gfxs 73 3 75 75',	-- 92
+	'generated tileset 72 gfxs 73 3 75 75',	-- 93
+	'generated tileset 29 gfxs 45 11 57 8',	-- 94
+	'generated tileset 30 gfxs 45 11 57 8',	-- 95
+	'generated tileset 57 gfxs 67 55 69 70',	-- 96
+	'generated tileset 59 gfxs 67 55 69 70',	-- 97
+	'generated tileset 57 gfxs 67 55 68 57',	-- 98
+	'generated tileset 58 gfxs 67 55 68 57',	-- 99
+	'generated tileset 61 gfxs 72 17 27 18',	-- 100
+	'generated tileset 62 gfxs 72 17 27 18',	-- 101
+	'generated tileset 34 gfxs 54 55 56 58',	-- 102
+	'generated tileset 67 gfxs 54 55 56 58',	-- 103
+	'generated tileset 43 gfxs 35 36 66 79',	-- 104
+	'generated tileset 41 gfxs 35 36 66 79',	-- 105
+	'generated tileset 41 gfxs 35 36 66 0',	-- 106
+	'generated tileset 43 gfxs 35 36 66 0',	-- 107
+	'generated tileset 43 gfxs 35 36 66 62',	-- 108
+	'generated tileset 41 gfxs 35 36 66 62',	-- 109
+	'generated tileset 47 gfxs 54 55 56 57',	-- 110
+	'generated tileset 48 gfxs 54 55 56 57',	-- 111
+	'generated tileset 63 gfxs 54 55 56 78',	-- 112
+	'generated tileset 67 gfxs 54 55 56 78',	-- 113
+	'generated tileset 47 gfxs 54 55 56 58',	-- 114
+	'generated tileset 48 gfxs 54 55 56 58',	-- 115
+	'generated tileset 64 gfxs 14 49 14 14',	-- 116
+	'generated tileset 21 gfxs 10 11 33 8',	-- 117
+	'generated tileset 22 gfxs 10 11 33 8',	-- 118
+	'generated tileset 73 gfxs 25 46 81 17',	-- 119
+	'generated tileset 74 gfxs 25 46 81 17',	-- 120
+	'generated tileset 54 gfxs 63 49 0 0',	-- 121
+	'generated tileset 41 gfxs 35 36 66 53',	-- 122
+	'generated tileset 68 gfxs 35 36 66 53',	-- 123
+	'generated tileset 70 gfxs 37 5 6 7',	-- 124
+	'generated tileset 41 gfxs 35 36 66 64',	-- 125
+	'generated tileset 68 gfxs 35 36 66 64',	-- 126
+	'generated tileset 35 gfxs 48 49 0 0',	-- 127
+	'generated tileset 36 gfxs 48 49 0 0',	-- 128
+	'generated tileset 65 gfxs 75 76 14 77',	-- 129
+	'generated tileset 66 gfxs 75 76 14 77',	-- 130
+	'generated tileset 60 gfxs 28 71 0 0',	-- 131
+	'generated tileset 44 gfxs 28 29 80 0',	-- 132
+
 }
 local sheetBlobIndexForName = table.map(sheetBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 
@@ -569,7 +1832,7 @@ local paletteBlobNameForIndex = {
 	'Monsters #20',				-- 39
 	'Monsters #21',				-- 40
 
-	-- generated from scripts/build-all-stageargs.lua
+	-- generated from scripts/build-stages.lua
 	'generated maps #0',		-- 41
 	'generated maps #1',		-- 42
 	'generated maps #2',		-- 43
@@ -630,424 +1893,6 @@ local voxelmapNameForIndex = {
 	"Narshe North Caves",			-- 25
 	"Narshe West Caves",			-- 26
 	"Colosseum",					-- 27
-
-	-- generated with scripts/build-all-prelim-voxelmaps.lua
-
-	'generated maps #0',	-- 28
-	'generated maps #1',	-- 29
-	'generated maps #2',	-- 30
-	'generated maps #3',	-- 31
-	'generated maps #4',	-- 32
-	'generated maps #5',	-- 33
-	'generated maps #6',	-- 34
-	'generated maps #7',	-- 35
-	'generated maps #8',	-- 36
-	'generated maps #9',	-- 37
-	'generated maps #10',	-- 38
-	'generated maps #11',	-- 39
-	'generated maps #12',	-- 40
-	'generated maps #13',	-- 41
-	'generated maps #14',	-- 42
-	'generated maps #15',	-- 43
-	'generated maps #16',	-- 44
-	'generated maps #17',	-- 45
-	'generated maps #18',	-- 46
-	'generated maps #19',	-- 47
-	'generated maps #20',	-- 48
-	'generated maps #21',	-- 49
-	'generated maps #22',	-- 50
-	'generated maps #23',	-- 51
-	'generated maps #24',	-- 52
-	'generated maps #25',	-- 53
-	'generated maps #26',	-- 54
-	'generated maps #27',	-- 55
-	'generated maps #28',	-- 56
-	'generated maps #29',	-- 57
-	'generated maps #30',	-- 58
-	'generated maps #31',	-- 59
-	'generated maps #32',	-- 60
-	'generated maps #33',	-- 61
-	'generated maps #34',	-- 62
-	'generated maps #35',	-- 63
-	'generated maps #36',	-- 64
-	'generated maps #37',	-- 65
-	'generated maps #38',	-- 66
-	'generated maps #39',	-- 67
-	'generated maps #40',	-- 68
-	'generated maps #41',	-- 69
-	'generated maps #42',	-- 70
-	'generated maps #43',	-- 71
-	'generated maps #44',	-- 72
-	'generated maps #45',	-- 73
-	'generated maps #46',	-- 74
-	'generated maps #47',	-- 75
-	'generated maps #48',	-- 76
-	'generated maps #49',	-- 77
-	'generated maps #50',	-- 78
-	'generated maps #51',	-- 79
-	'generated maps #52',	-- 80
-	'generated maps #53',	-- 81
-	'generated maps #54',	-- 82
-	'generated maps #55',	-- 83
-	'generated maps #56',	-- 84
-	'generated maps #57',	-- 85
-	'generated maps #58',	-- 86
-	'generated maps #59',	-- 87
-	'generated maps #60',	-- 88
-	'generated maps #61',	-- 89
-	'generated maps #62',	-- 90
-	'generated maps #63',	-- 91
-	'generated maps #64',	-- 92
-	'generated maps #65',	-- 93
-	'generated maps #66',	-- 94
-	'generated maps #67',	-- 95
-	'generated maps #68',	-- 96
-	'generated maps #69',	-- 97
-	'generated maps #70',	-- 98
-	'generated maps #71',	-- 99
-	'generated maps #72',	-- 100
-	'generated maps #73',	-- 101
-	'generated maps #74',	-- 102
-	'generated maps #75',	-- 103
-	'generated maps #76',	-- 104
-	'generated maps #77',	-- 105
-	'generated maps #78',	-- 106
-	'generated maps #79',	-- 107
-	'generated maps #80',	-- 108
-	'generated maps #81',	-- 109
-	'generated maps #82',	-- 110
-	'generated maps #83',	-- 111
-	'generated maps #84',	-- 112
-	'generated maps #85',	-- 113
-	'generated maps #86',	-- 114
-	'generated maps #87',	-- 115
-	'generated maps #88',	-- 116
-	'generated maps #89',	-- 117
-	'generated maps #90',	-- 118
-	'generated maps #91',	-- 119
-	'generated maps #92',	-- 120
-	'generated maps #93',	-- 121
-	'generated maps #94',	-- 122
-	'generated maps #95',	-- 123
-	'generated maps #96',	-- 124
-	'generated maps #97',	-- 125
-	'generated maps #98',	-- 126
-	'generated maps #99',	-- 127
-	'generated maps #100',	-- 128
-	'generated maps #101',	-- 129
-	'generated maps #102',	-- 130
-	'generated maps #103',	-- 131
-	'generated maps #104',	-- 132
-	'generated maps #105',	-- 133
-	'generated maps #106',	-- 134
-	'generated maps #107',	-- 135
-	'generated maps #108',	-- 136
-	'generated maps #109',	-- 137
-	'generated maps #110',	-- 138
-	'generated maps #111',	-- 139
-	'generated maps #112',	-- 140
-	'generated maps #113',	-- 141
-	'generated maps #114',	-- 142
-	'generated maps #115',	-- 143
-	'generated maps #116',	-- 144
-	'generated maps #117',	-- 145
-	'generated maps #118',	-- 146
-	'generated maps #119',	-- 147
-	'generated maps #120',	-- 148
-	'generated maps #121',	-- 149
-	'generated maps #122',	-- 150
-	'generated maps #123',	-- 151
-	'generated maps #124',	-- 152
-	'generated maps #125',	-- 153
-	'generated maps #126',	-- 154
-	'generated maps #127',	-- 155
-	'generated maps #128',	-- 156
-	'generated maps #129',	-- 157
-	'generated maps #130',	-- 158
-	'generated maps #131',	-- 159
-	'generated maps #132',	-- 160
-	'generated maps #133',	-- 161
-	'generated maps #134',	-- 162
-	'generated maps #135',	-- 163
-	'generated maps #136',	-- 164
-	'generated maps #137',	-- 165
-	'generated maps #138',	-- 166
-	'generated maps #139',	-- 167
-	'generated maps #140',	-- 168
-	'generated maps #141',	-- 169
-	'generated maps #142',	-- 170
-	'generated maps #143',	-- 171
-	'generated maps #144',	-- 172
-	'generated maps #145',	-- 173
-	'generated maps #146',	-- 174
-	'generated maps #147',	-- 175
-	'generated maps #148',	-- 176
-	'generated maps #149',	-- 177
-	'generated maps #150',	-- 178
-	'generated maps #151',	-- 179
-	'generated maps #152',	-- 180
-	'generated maps #153',	-- 181
-	'generated maps #154',	-- 182
-	'generated maps #155',	-- 183
-	'generated maps #156',	-- 184
-	'generated maps #157',	-- 185
-	'generated maps #158',	-- 186
-	'generated maps #159',	-- 187
-	'generated maps #160',	-- 188
-	'generated maps #161',	-- 189
-	'generated maps #162',	-- 190
-	'generated maps #163',	-- 191
-	'generated maps #164',	-- 192
-	'generated maps #165',	-- 193
-	'generated maps #166',	-- 194
-	'generated maps #167',	-- 195
-	'generated maps #168',	-- 196
-	'generated maps #169',	-- 197
-	'generated maps #170',	-- 198
-	'generated maps #171',	-- 199
-	'generated maps #172',	-- 200
-	'generated maps #173',	-- 201
-	'generated maps #174',	-- 202
-	'generated maps #175',	-- 203
-	'generated maps #176',	-- 204
-	'generated maps #177',	-- 205
-	'generated maps #178',	-- 206
-	'generated maps #179',	-- 207
-	'generated maps #180',	-- 208
-	'generated maps #181',	-- 209
-	'generated maps #182',	-- 210
-	'generated maps #183',	-- 211
-	'generated maps #184',	-- 212
-	'generated maps #185',	-- 213
-	'generated maps #186',	-- 214
-	'generated maps #187',	-- 215
-	'generated maps #188',	-- 216
-	'generated maps #189',	-- 217
-	'generated maps #190',	-- 218
-	'generated maps #191',	-- 219
-	'generated maps #192',	-- 220
-	'generated maps #193',	-- 221
-	'generated maps #194',	-- 222
-	'generated maps #195',	-- 223
-	'generated maps #196',	-- 224
-	'generated maps #197',	-- 225
-	'generated maps #198',	-- 226
-	'generated maps #199',	-- 227
-	'generated maps #200',	-- 228
-	'generated maps #201',	-- 229
-	'generated maps #202',	-- 230
-	'generated maps #203',	-- 231
-	'generated maps #204',	-- 232
-	'generated maps #205',	-- 233
-	'generated maps #206',	-- 234
-	'generated maps #207',	-- 235
-	'generated maps #208',	-- 236
-	'generated maps #209',	-- 237
-	'generated maps #210',	-- 238
-	'generated maps #211',	-- 239
-	'generated maps #212',	-- 240
-	'generated maps #213',	-- 241
-	'generated maps #214',	-- 242
-	'generated maps #215',	-- 243
-	'generated maps #216',	-- 244
-	'generated maps #217',	-- 245
-	'generated maps #218',	-- 246
-	'generated maps #219',	-- 247
-	'generated maps #220',	-- 248
-	'generated maps #221',	-- 249
-	'generated maps #222',	-- 250
-	'generated maps #223',	-- 251
-	'generated maps #224',	-- 252
-	'generated maps #225',	-- 253
-	'generated maps #226',	-- 254
-	'generated maps #227',	-- 255
-	'generated maps #228',	-- 256
-	'generated maps #229',	-- 257
-	'generated maps #230',	-- 258
-	'generated maps #231',	-- 259
-	'generated maps #232',	-- 260
-	'generated maps #233',	-- 261
-	'generated maps #234',	-- 262
-	'generated maps #235',	-- 263
-	'generated maps #236',	-- 264
-	'generated maps #237',	-- 265
-	'generated maps #238',	-- 266
-	'generated maps #239',	-- 267
-	'generated maps #240',	-- 268
-	'generated maps #241',	-- 269
-	'generated maps #242',	-- 270
-	'generated maps #243',	-- 271
-	'generated maps #244',	-- 272
-	'generated maps #245',	-- 273
-	'generated maps #246',	-- 274
-	'generated maps #247',	-- 275
-	'generated maps #248',	-- 276
-	'generated maps #249',	-- 277
-	'generated maps #250',	-- 278
-	'generated maps #251',	-- 279
-	'generated maps #252',	-- 280
-	'generated maps #253',	-- 281
-	'generated maps #254',	-- 282
-	'generated maps #255',	-- 283
-	'generated maps #256',	-- 284
-	'generated maps #257',	-- 285
-	'generated maps #258',	-- 286
-	'generated maps #259',	-- 287
-	'generated maps #260',	-- 288
-	'generated maps #261',	-- 289
-	'generated maps #262',	-- 290
-	'generated maps #263',	-- 291
-	'generated maps #264',	-- 292
-	'generated maps #265',	-- 293
-	'generated maps #266',	-- 294
-	'generated maps #267',	-- 295
-	'generated maps #268',	-- 296
-	'generated maps #269',	-- 297
-	'generated maps #270',	-- 298
-	'generated maps #271',	-- 299
-	'generated maps #272',	-- 300
-	'generated maps #273',	-- 301
-	'generated maps #274',	-- 302
-	'generated maps #275',	-- 303
-	'generated maps #276',	-- 304
-	'generated maps #277',	-- 305
-	'generated maps #278',	-- 306
-	'generated maps #279',	-- 307
-	'generated maps #280',	-- 308
-	'generated maps #281',	-- 309
-	'generated maps #282',	-- 310
-	'generated maps #283',	-- 311
-	'generated maps #284',	-- 312
-	'generated maps #285',	-- 313
-	'generated maps #286',	-- 314
-	'generated maps #287',	-- 315
-	'generated maps #288',	-- 316
-	'generated maps #289',	-- 317
-	'generated maps #290',	-- 318
-	'generated maps #291',	-- 319
-	'generated maps #292',	-- 320
-	'generated maps #293',	-- 321
-	'generated maps #294',	-- 322
-	'generated maps #295',	-- 323
-	'generated maps #296',	-- 324
-	'generated maps #297',	-- 325
-	'generated maps #298',	-- 326
-	'generated maps #299',	-- 327
-	'generated maps #300',	-- 328
-	'generated maps #301',	-- 329
-	'generated maps #302',	-- 330
-	'generated maps #303',	-- 331
-	'generated maps #304',	-- 332
-	'generated maps #305',	-- 333
-	'generated maps #306',	-- 334
-	'generated maps #307',	-- 335
-	'generated maps #308',	-- 336
-	'generated maps #309',	-- 337
-	'generated maps #310',	-- 338
-	'generated maps #311',	-- 339
-	'generated maps #312',	-- 340
-	'generated maps #313',	-- 341
-	'generated maps #314',	-- 342
-	'generated maps #315',	-- 343
-	'generated maps #316',	-- 344
-	'generated maps #317',	-- 345
-	'generated maps #318',	-- 346
-	'generated maps #319',	-- 347
-	'generated maps #320',	-- 348
-	'generated maps #321',	-- 349
-	'generated maps #322',	-- 350
-	'generated maps #323',	-- 351
-	'generated maps #324',	-- 352
-	'generated maps #325',	-- 353
-	'generated maps #326',	-- 354
-	'generated maps #327',	-- 355
-	'generated maps #328',	-- 356
-	'generated maps #329',	-- 357
-	'generated maps #330',	-- 358
-	'generated maps #331',	-- 359
-	'generated maps #332',	-- 360
-	'generated maps #333',	-- 361
-	'generated maps #334',	-- 362
-	'generated maps #335',	-- 363
-	'generated maps #336',	-- 364
-	'generated maps #337',	-- 365
-	'generated maps #338',	-- 366
-	'generated maps #339',	-- 367
-	'generated maps #340',	-- 368
-	'generated maps #341',	-- 369
-	'generated maps #342',	-- 370
-	'generated maps #343',	-- 371
-	'generated maps #344',	-- 372
-	'generated maps #345',	-- 373
-	'generated maps #346',	-- 374
-	'generated maps #347',	-- 375
-	'generated maps #348',	-- 376
-	'generated maps #349',	-- 377
-	'generated maps #350',	-- 378
-	'generated maps #351',	-- 379
-	'generated maps #352',	-- 380
-	'generated maps #353',	-- 381
-	'generated maps #354',	-- 382
-	'generated maps #355',	-- 383
-	'generated maps #356',	-- 384
-	'generated maps #357',	-- 385
-	'generated maps #358',	-- 386
-	'generated maps #359',	-- 387
-	'generated maps #360',	-- 388
-	'generated maps #361',	-- 389
-	'generated maps #362',	-- 390
-	'generated maps #363',	-- 391
-	'generated maps #364',	-- 392
-	'generated maps #365',	-- 393
-	'generated maps #366',	-- 394
-	'generated maps #367',	-- 395
-	'generated maps #368',	-- 396
-	'generated maps #369',	-- 397
-	'generated maps #370',	-- 398
-	'generated maps #371',	-- 399
-	'generated maps #372',	-- 400
-	'generated maps #373',	-- 401
-	'generated maps #374',	-- 402
-	'generated maps #375',	-- 403
-	'generated maps #376',	-- 404
-	'generated maps #377',	-- 405
-	'generated maps #378',	-- 406
-	'generated maps #379',	-- 407
-	'generated maps #380',	-- 408
-	'generated maps #381',	-- 409
-	'generated maps #382',	-- 410
-	'generated maps #383',	-- 411
-	'generated maps #384',	-- 412
-	'generated maps #385',	-- 413
-	'generated maps #386',	-- 414
-	'generated maps #387',	-- 415
-	'generated maps #388',	-- 416
-	'generated maps #389',	-- 417
-	'generated maps #390',	-- 418
-	'generated maps #391',	-- 419
-	'generated maps #392',	-- 420
-	'generated maps #393',	-- 421
-	'generated maps #394',	-- 422
-	'generated maps #395',	-- 423
-	'generated maps #396',	-- 424
-	'generated maps #397',	-- 425
-	'generated maps #398',	-- 426
-	'generated maps #399',	-- 427
-	'generated maps #400',	-- 428
-	'generated maps #401',	-- 429
-	'generated maps #402',	-- 430
-	'generated maps #403',	-- 431
-	'generated maps #404',	-- 432
-	'generated maps #405',	-- 433
-	'generated maps #406',	-- 434
-	'generated maps #407',	-- 435
-	'generated maps #408',	-- 436
-	'generated maps #409',	-- 437
-	'generated maps #410',	-- 438
-	'generated maps #411',	-- 439
-	'generated maps #412',	-- 440
-	'generated maps #413',	-- 441
-	'generated maps #414',	-- 442
 }
 local voxelmapIndexForName = table.map(voxelmapNameForIndex, |name, i| (i, name)):setmetatable(nil)
 
@@ -1058,7 +1903,6 @@ return {
 	dataBlobIndexForName = dataBlobIndexForName,
 	mesh3DNameForIndex = mesh3DNameForIndex,
 	mesh3DIndexForName = mesh3DIndexForName,
-	sheetBlobNameForIndex = sheetBlobNameForIndex,
 	sheetBlobIndexForName = sheetBlobIndexForName,
 	paletteBlobIndexForName = paletteBlobIndexForName,
 	voxelmapNameForIndex = voxelmapNameForIndex,

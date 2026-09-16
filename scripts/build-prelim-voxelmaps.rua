@@ -1,16 +1,9 @@
-#!/usr/bin/env luajit
+#!/usr/bin/env rua
 --[[
 this is gonna spit out ...
 - prelim voxelmaps of every single stage in ff6
 - tile sheets to go with them.
-
-TODO merge this with build-all-stageargs to make one single scripts/build-prelim that generates voxelmaps, sheets, palettes, and stageargs with objs
 --]]
-local ffi = require 'ffi'
-local path = require 'ext.path'
-local table = require 'ext.table'
-local assert = require 'ext.assert'
-local range = require 'ext.range'
 local vec2d = require 'vec-ffi.vec2d'
 local vec3i = require 'vec-ffi.vec3i'
 local vector = require 'stl.vector-lua'
@@ -24,17 +17,15 @@ local game = require 'ff6'((assert(path(infn):read())))
 path(arg[0]):getdir():cd()
 
 -- then add numo9s location to the requires...
-package.path = package.path..';../../?.lua'
+package.path ..= ';../../?.lua'
 local BlobVoxelMap = require 'numo9.blob.voxelmap'
 local Voxel = ffi.typeof'Voxel'
 
 -- convert from 4-bit xy ff6 16x16 tilemap index to numo9 5-bit xy 8x8 tilemap index
-local function tile44to55(index)
-	return bit.bor(
-		bit.lshift(bit.band(0x0f, index), 1),
-		bit.lshift(bit.band(0xf0, index), 2)
-	)
-end
+local tile44to55 = |index| (
+	((0x0f & index) << 1)
+	| ((0xf0 & index) << 2)
+)
 
 local prelimDir = path'prelim-voxelmaps'
 prelimDir:mkdir(true)
@@ -52,19 +43,14 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	local layerPos = mapInfo.layerPos
 	local layouts = mapInfo.layouts
 
-	local gfxDatas = range(4):mapi(function(i)
-		local gfx = mapInfo.gfxs[i]
-		return gfx and gfx.data
-	end)
+	local gfxDatas = range(4):mapi(|i| mapInfo.gfxs[i]?.data)
 
 	local mapWidth, mapHeight = layerSizes[1].x, layerSizes[1].y
 
 	print('map', mapIndex)
 
 	-- remove layer-3's
-	local zAndLayers = table.mapi(mapInfo.zAndLayers, function(v,k,t)
-		if v[2] ~= 3 then return v, #t+1 end
-	end)
+	local zAndLayers = table.filteri(mapInfo.zAndLayers, |v| v[2] ~= 3)
 	--:reverse()
 
 	local size = vec3i(mapWidth, mapHeight, 1)
@@ -73,13 +59,13 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	-- [[ output tilemap stuff
 	if mapIndex < 2 then
 		-- sized 256 x 256 x u8, points into the tileProps array
-		local layoutptr = ffi.cast('uint8_t*', (assert.index(assert.index(layouts, 1), 'data')))
+		local layoutptr = ffi.cast('uint8_t*', layouts![1]!.data)
 		-- sized 256 x u16, game.WorldTileProps, namely battleBG
-		local tilePropsPtr = ffi.cast('uint16_t*', (assert.index(mapInfo, 'tilePropsData')))
+		local tilePropsPtr = ffi.cast('uint16_t*', mapInfo!.tilePropsData)
 		-- then tilePropsPtr[tileIndex].battleBg is 3 bits and is mapped to the 2-bits of terrain type as:
 		--terrainForBg[bg] = {0, 1, 2, 1, 0, 3, veldt, WoR ocean}
-		path('map'..mapIndex..'_layout.u8'):write(ffi.string(layoutptr, 256*256))
-		path('map'..mapIndex..'_tileprops.u16'):write(ffi.string(tilePropsPtr, 256*2))
+		prelimDir('map'..mapIndex..'_layout.u8'):write(ffi.string(layoutptr, 256*256))
+		prelimDir('map'..mapIndex..'_tileprops.u16'):write(ffi.string(tilePropsPtr, 256*2))
 	end
 	--]]
 
@@ -103,8 +89,8 @@ for mapIndex=0,game.countof(game.maps)-1 do
 
 		-- map from layer & tilesheet (9 bits) to index in the new tile sheet (8 bits)
 		-- 	... or maps to false if it's an empty/black/transparent tile
-		local function getVoxelmapSheetTileIndex(tile16x16Index)
-			local srcIndex = bit.bor(tile16x16Index, bit.lshift(layerIndex-1, 8))
+		local getVoxelmapSheetTileIndex = |tile16x16Index|do
+			local srcIndex = tile16x16Index | ((layerIndex-1) << 8)
 			local result = tileSheetIndexForSrcIndex[srcIndex]
 			if result ~= nil then
 				return result
@@ -134,7 +120,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 					0, 0,
 					tile16x16Index,
 					mapInfo.tilesetDatas[layerIndex],
-					nil,--bit.lshift(1, zIndex),
+					nil,--(1 << zIndex),
 					gfxDatas,
 					nil,--gfxLayer3Data, 	-- should this be the default gfx-layer3-data, or should it be the layer3-animated data?
 					nil--gfxLayer3Ofs
@@ -173,11 +159,11 @@ for mapIndex=0,game.countof(game.maps)-1 do
 			-- unless its the world map in which case just use the original coordinates
 			sheetImg:pasteInto{
 				image = tileImg,
-				x = 16 * bit.band(uniqueTileCount, 0xf),
-				y = 16 * bit.rshift(uniqueTileCount, 4),
+				x = 16 * (uniqueTileCount & 0xf),
+				y = 16 * (uniqueTileCount >> 4),
 			}
 			local result = uniqueTileCount
-			uniqueTileCount = uniqueTileCount + 1
+			uniqueTileCount += 1
 			tileSheetIndexForSrcIndex[srcIndex] = result
 			tileSheetIndexForTileStr[tileStr] = result
 			return result
@@ -205,7 +191,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 					local mapY = mapHeight-1 - y
 					local srcX = (mapX - posx) % layerSize.x
 					local srcY = (mapY - posy) % layerSize.y
-					tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
+					local tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
 
 					-- now if the tile16x16 is transparent then don't write it
 					local tileIndex = getVoxelmapSheetTileIndex(tile16x16Index)
@@ -219,7 +205,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 				end
 			end
 		end
-		path(prelimDir/('voxelmap'..voxelmapIndex..'.vox')):write(voxelmap:toBinStr())
+		prelimDir('voxelmap'..voxelmapIndex..'.vox'):write(voxelmap:toBinStr())
 	end
 
 	if uniqueTileCount > 16*16 then
@@ -230,12 +216,12 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	sheetImg.palette = mapInfo.palette
 	local sheetPath = prelimDir/('sheet'..nextSheetIndex..'.png')
 	sheetImg:save(sheetPath)
-	nextSheetIndex = nextSheetIndex + 1
+	nextSheetIndex += 1
 	--[==[ don't run this again, its way too slow, instead just code the routein in here, or whtever the ff6.graphics has.
 	-- now that it's saved, make a palette out of it
 	local palettePath = prelimDir/('palette'..paletteFileIndex..'.png')
 	assert(os.execute('../../extra-scripts/savepal.rua '..sheetPath:escape()..' '..palettePath:escape()))
-	paletteFileIndex = paletteFileIndex + 1
+	paletteFileIndex += 1
 	--]==]
 	--]=]
 	--[=[
@@ -247,11 +233,11 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	if not sheetIndex then
 		sheetIndex = nextSheetIndex
 		sheetIndexes[tilesheetIdent] = sheetIndex
-		nextSheetIndex = nextSheetIndex + 1
+		nextSheetIndex += 1
 
 		sheetImg.palette = mapInfo.palette
 		sheetImg:save(prelimDir/('sheet'..sheetIndex..'.png'))
-		nextSheetIndex = nextSheetIndex + 1
+		nextSheetIndex += 1
 	end
 	print('map '..mapIndex..' uses sheet '..sheetIndex)
 	--]=]
@@ -275,9 +261,9 @@ for mapIndex=0,game.countof(game.maps)-1 do
 		local tile16x16 = 0
 		local worldInfo = game.worldInfos[mapIndex+1]	-- worldInfos is 1-based
 		for j=0,size.y-1 do
-			local y = bit.lshift(j, 4)
+			local y = j << 4
 			for i=0,size.x-1 do
-				local x = bit.lshift(i, 4)
+				local x = i << 4
 
 				if worldInfo then
 					game.layer1worlddrawtile16x16(
@@ -299,7 +285,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 					)
 				end
 
-				tile16x16 = tile16x16 + 1
+				tile16x16 += 1
 			end
 		end
 		img.palette = mapInfo.palette
@@ -308,6 +294,6 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	print('map '..mapIndex..' uses sheet '..sheetIndex)
 	--]=]
 
-	voxelmapIndex = voxelmapIndex + 1
+	voxelmapIndex += 1
 --	break
 end

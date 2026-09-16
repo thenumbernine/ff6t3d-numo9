@@ -5,6 +5,7 @@ local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
 local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local Stage = require 'stage'
+local AutogenStage = require 'ff6.autogen-stage'
 -- all for random monster battles in vanilla game...
 local fork = require 'util'.fork
 local Army = require 'army'
@@ -1345,15 +1346,24 @@ require 'stageargs_tutorial_house'(stageArgs)
 		end,
 	}
 
+	-- store the voxelmapIndex for these
+	-- TODO does stage-args ever need voxelmapIndex?
+	--  or can I just save it in Stage in ctor only?
+	for index,args in ipairs(stageArgs) do
+		args.voxelmapIndex = voxelmapIndexForName![args.voxelmap]
+	end
+
 	-- add autogen 2D game levels:
 	for i=0,414 do
-		stageArgs:insert(require('ff6.stage.'..i))
+		local autogenStageArgs = require('ff6.stage.'..i)
+		autogenStageArgs.makeAutogenTilemaps = true
+		stageArgs:insert(autogenStageArgs)
 	end
 end
 
+-- save all indexes
 for index,args in ipairs(stageArgs) do
 	args.index = index
-	args.voxelmapIndex = voxelmapIndexForName![args.voxelmap]
 end
 for index,args in ipairs(stageArgs) do
 	assert(not stageIndexForName[args.name], "got two "..tostring(args.name))
@@ -1382,7 +1392,13 @@ loadStage = |index|do
 	-- take out 'onload' before passing to stage
 	local onload = args.onload
 	args.onload = nil
-	local stage = Stage(args)
+
+	local stage
+	if args.makeAutogenTilemaps then
+		stage = AutogenStage(args)
+	else
+		stage = Stage(args)
+	end
 
 	onload?(stage)
 	stages[index] = stage
