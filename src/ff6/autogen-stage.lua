@@ -1,5 +1,7 @@
 local vec3 = require 'vec.vec3'
 local Stage = require 'stage'
+local matpush = require 'numo9.matstack'.push
+local matpop = require 'numo9.matstack'.pop
 
 local mapAuxInfo = require 'ff6.autogen-stage-auxinfo'
 
@@ -9,10 +11,16 @@ AutogenStage.initData = |:, args|do
 	-- vec3 to be voxelmap-stage-compat
 	self.size = args!.size -> (|size| vec3(size![1], size![2], 1))
 	self.aux = mapAuxInfo![1+self!.originalIndex]
+	if not self.aux.layers then
+		print('!!! WARNING !!! AutogenStage mapIndex='..tostring(self.originalIndex)..' has no layers, nothing will be drawn')
+	end
 end
 
 -- all empty for now
-AutogenStage.getBlock = |:| 0xffffffff
+AutogenStage.getBlock = |:,x,y,z| do
+	if self.bbox:contains(x,y,z) then return 0 end
+	return 0xffffffff
+end
 
 AutogenStage.rotateVoxelsZ = || error'TODO AutogenStage.rotateVoxelsZ'
 AutogenStage.rotateVoxelsX = || error'TODO AutogenStage.rotateVoxelsX'
@@ -21,28 +29,69 @@ AutogenStage.rotateVoxelsZ = || error'TODO AutogenStage.rotateVoxelsZ'
 AutogenStage.voxeliter = || error'TODO AutogenStage.voxeliter'
 AutogenStage.addLightsFor = ||do end
 
-local matpush = require 'numo9.matstack'.push
-local matpop = require 'numo9.matstack'.pop
+--[[ hmmmmmmmm
+AutogenStage.canStand=|:, x,y,z| do
+	if x >= 0 and x < self.size.x
+	and y >= 0 and y < self.size.y
+	then
+		return z == 0
+	else
+--		return z == -1
+	end
+end
+--]]
+-- [[
+Stage.canStand=|:, x,y,z| do
+	if not self.bbox:contains(x,y,z) then return z == 0 end
+	-- TODO this instead?
+	--if not self.bbox:contains(x,y,z) then return z == -1 end
+
+	local blockType = self:getBlockType(x,y,z)
+
+	-- out of bounds?
+	if not blockType then return end
+
+	if not blockType.solid then return end
+	if blockType.cantStand then return end
+
+	local a,b,c,d = self:getBlockSurfacePlane(x,y,z)
+	-- if pos's voxel has a plane ...
+	if not a then return end
+
+	-- then if the block above us is solid then this is no good
+	local blockAbove = self:getBlockType(x, y, z+1)
+	if blockAbove and blockAbove.solid then return false end
+
+	return true
+end
+--]]
+
+AutogenStage.zOffset = .5
+AutogenStage.zScale = 1/16
 AutogenStage.draw = |:|do
+	local aux = self.aux
+	if #aux == 0 then return end
+
 	-- TODO wait do I need a unique palette per layer???
 	poke(ramaddr'paletteBlobIndex', self.palette)
 	poke(ramaddr'cullFace', 0)
 
-	local aux = self.aux
-	local sheets = aux.sheets
-	for i,layer in ipairs(aux.layers) do
+-- bits 10-12 of tilemapIndexOffset
+-- will map to bits 5-7 of paletteOffset
+	local tilemapIndexOffset = self.paletteOffset << 5
+
+	for i,layer in ipairs(aux) do
 		matpush()
-		mattrans(0, self.size.y, (i-1)/16)
+		mattrans(0, self.size.y, self.zOffset + (i-1) * self.zScale)
 		matscale(1/16, -1/16, 1/16)
 
-		local sheetIndex = sheets[layer.layer]
 		tilemap(
 			0, 0,						-- tileX, tileY
 			self.size.x, self.size.y,	-- tilesWide, tilesHigh
 			0, 0,						-- screenX, screenY
-			0,							-- tilemapIndexOffset
+			tilemapIndexOffset,			-- tilemapIndexOffset
 			true,						-- draw16x16Sprites
-			sheetIndex,					-- sheetIndex
+			layer.sheet,				-- sheetIndex
 			layer.tilemap				-- tilemapIndex
 		)
 
@@ -53,13 +102,5 @@ AutogenStage.draw = |:|do
 	poke(ramaddr'paletteBlobIndex', 0)
 end
 
--- hmmmmmmmm
-AutogenStage.canStand=|:, x,y,z| do
-	if z == -1 then return true end
-
-	if x >= 0 and x < self.size.x
-	and y >= 0 and y < self.size.y
-	and z == 0 then return true end
-end
 
 return AutogenStage

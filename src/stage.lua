@@ -353,7 +353,9 @@ end
 -- expects integers
 -- TODO should I allow tiles above the top to be walkable?
 Stage.canStand=|:, x,y,z| do
-	if not self.bbox:contains(x,y,z) then return z == -1 end
+	if not self.bbox:contains(x,y,z) then return z == 0 end
+	-- TODO this instead?
+	--if not self.bbox:contains(x,y,z) then return z == -1 end
 
 	local blockType = self:getBlockType(x,y,z)
 

@@ -604,9 +604,14 @@ end
 			-- y-flip this, but that means loading the stage...
 			-- or at least looking at its voxelmap ...
 			local stageArgs = Stages.stageArgs![Stages.stageIndexForName!['generated maps #'..gameState.parentMapIndex]]
+			--[[ as voxelmaps
 			local voxelmapIndex = stageArgs!.voxelmapIndex
 			local voxelmapAddr = blobaddr('voxelmap', voxelmapIndex)
 			local sx, sy = peekl(voxelmapAddr), peekl(voxelmapAddr+4)
+			--]]
+			-- [[ as tilemaps
+			local sx, sy = table.unpack(stageargs.size)
+			--]]
 			gameState.parentMapPos:set(
 				gameState.view.standPos.x,
 				sy-1-gameState.view.standPos.y

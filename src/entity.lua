@@ -136,7 +136,7 @@ end
 -- TODO rename ent.standPos to ent.tilePos and setStandPos to setTilePos
 Entity.setStandPos = |:,ix,iy,iz|do
 	if not self.stage:canStand(ix,iy,iz) then
-		trace("*** "..tostring(self.name).." tried to setStandPos on a tile that you can't stand *** ... reverting to previous standPos", ix, iy, iz)
+		trace("*** "..tostring(self.name).." tried to setStandPos on a tile that you can't stand", ix, iy, iz, "*** ... reverting to previous standPos", self.standPos)
 		return
 	end
 
