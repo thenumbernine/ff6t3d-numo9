@@ -427,9 +427,14 @@ meaning it looks like it is used for rearranging the party?
 TODO in cyan's intro cutscene it only uses partySetChars(255, 2, 255, 255)
 ... no charSetParty's involved
 ... which means I gotta make do with it here ...
+
+
+TODO ... is it true that this will always be a permutation of the current party?
 --]]
 partySetChars = |...|do
-print('partySetChars', ...)
+print('partySetChars{'..table.concat{..., ','}..'} when party #'..gameState.currentPartyIndex..' was {'
+	..table.concat(gameState.partyCharIndexes[gameState.currentPartyIndex], ',')..'}'
+)
 	--partyCharacterIndexes = {...}
 	--[[ first remove all in currentPartyIndex
 	for i=1,4 do
@@ -726,13 +731,14 @@ print('objSetVisible', objIndex, visible)
 				obj:moveToStage(gameState.client.stage)
 			end
 
-			-- if we're revealing a party member then set position to leader ... ?
+			--[[[ if we're revealing a party member then set position to leader ... ?
 			if obj.army
 			and obj.army.client == gameState.client
 			and obj ~= obj.army.leader
 			then
 				obj:setStandPos(obj.army.leader.standPos:unpack())
 			end
+			--]]
 		end
 	end
 end

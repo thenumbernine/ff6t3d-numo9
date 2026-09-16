@@ -1537,10 +1537,12 @@ print('Battle.stealFrom rare', rare)
 			item = target.commonSteal
 			thiefClient:addItem(item)
 			target.commonSteal = nil
+			target.rareSteal = nil
 print('Battle.stealFrom commonSteal', item?.name)
 		elseif rare and target.rareSteal then
 			item = target.rareSteal
 			thiefClient:addItem(item)
+			target.commonSteal = nil
 			target.rareSteal = nil
 print('Battle.stealFrom rareSteal', item?.name)
 		elseif #targetItems > 0 then

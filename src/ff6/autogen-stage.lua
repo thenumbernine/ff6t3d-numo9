@@ -66,8 +66,14 @@ Stage.canStand=|:, x,y,z| do
 end
 --]]
 
-AutogenStage.zOffset = .5
+-- [[ relatively flat
+AutogenStage.zOffset = .8	-- any higher and it hides the debug tiles
 AutogenStage.zScale = 1/16
+--]]
+--[[ some depth effect
+AutogenStage.zOffset = 0
+AutogenStage.zScale = 1
+--]]
 AutogenStage.draw = |:|do
 	local aux = self.aux
 	if #aux == 0 then return end
