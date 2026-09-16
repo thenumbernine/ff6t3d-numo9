@@ -1,4 +1,4 @@
-#!/usr/bin/env luajit
+#!/usr/bin/env rua
 --[[
 ok so
 - build-world-voxelmap.rua was just the world map ... but no entities
@@ -11,12 +11,6 @@ this script is gonna ...
 ( to do with the hand tuned script of everything)
 ... but not doing anything for voxelmaps just yet.
 --]]
-local ffi = require 'ffi'
-local assert = require 'ext.assert'
-local tolua = require 'ext.tolua'
-local path = require 'ext.path'
-local table = require 'ext.table'
-local range = require 'ext.range'
 
 -- load ROM relative to exec path
 local game
@@ -72,7 +66,7 @@ do
 	--]]
 	local paletteFileIndex = 41
 	local tmpDir = path'tmp'	-- because makePaletteSets uses fixed filenames and i'm too lazy to rework it right now
-	local function copyPals(title)
+	local copyPals = |title|do
 		for i=1,math.huge do
 			local src = tmpDir/('palette'..i..'.png')
 			if not src:exists() then break end
@@ -89,7 +83,7 @@ do
 		tmpDir,
 		game.mapPalettes,
 		ffi.sizeof(game.mapPalettes) / ffi.sizeof(game.RGBA5551),
-		function(index) return bit.band(0xf, index) == 0 end
+		|index| 0xf & index == 0
 	)
 	copyPals'generated maps'
 
@@ -101,7 +95,7 @@ do
 			ffi.sizeof(game.WoBPalettes)
 			+ ffi.sizeof(game.WoRPalettes)
 		) / ffi.sizeof(game.RGBA5551),
-		function(index) return bit.band(0xf, index) == 0 end
+		|index| 0xf & index == 0
 	)
 	copyPals'world'
 
@@ -113,7 +107,7 @@ do
 			ffi.sizeof(game.setzerAirshipPalette)
 			+ ffi.sizeof(game.darylAirshipPalette)
 		) / ffi.sizeof(game.RGBA5551),
-		function(index) return bit.band(0xf, index) == 0 end
+		|index| 0xf & index == 0
 	)
 	copyPals'airship'
 
@@ -127,7 +121,7 @@ do
 			tmpDir,
 			serpentTrenchPalette,
 			#serpentTrenchPalette / ffi.sizeof(game.RGBA5551),
-			function(index) return bit.band(0xf, index) == 0 end
+			|index| 0xf & index == 0
 		)
 		copyPals'serpent trench'
 	end
@@ -230,7 +224,7 @@ setfenv(1, require 'ff6.stage-env')
 		f:write('\t', 'palette = paletteBlobIndexForName!["generated serpent trench"],\n')
 		f:write('\t', 'paletteOffset = 0,\n')
 	else
-		local paletteIndex = bit.lshift(mapInfo.map.palette, 7)	-- map palettes are 16 x 8 x 48 ... each map palette index is 16x8=128 rgba entries
+		local paletteIndex = mapInfo.map.palette << 7	-- map palettes are 16 x 8 x 48 ... each map palette index is 16x8=128 rgba entries
 		f:write('\t', 'palette = paletteBlobIndexForName!["generated maps #0"] + ('..('0x%x'):format(paletteIndex)..' >> 8),\n')
 		f:write('\t', 'paletteOffset = '..('0x%x'):format(paletteIndex)..' & 0xff,\n')
 	end
