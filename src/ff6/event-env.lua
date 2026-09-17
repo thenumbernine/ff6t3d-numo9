@@ -429,7 +429,9 @@ TODO in cyan's intro cutscene it only uses partySetChars(255, 2, 255, 255)
 ... which means I gotta make do with it here ...
 
 
-TODO ... is it true that this will always be a permutation of the current party?
+TODO ... is it true that this will always be a permutation of the current party?  no.
+This sets what chars are in the party ... on map.
+charSetParty sets what chars are in the party ... in-menu / battle.
 --]]
 partySetChars = |...|do
 print('partySetChars{'..table.concat{..., ','}..'} when party #'..gameState.currentPartyIndex..' was {'

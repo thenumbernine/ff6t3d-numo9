@@ -87,7 +87,9 @@ for mapIndex=0,game.countof(game.maps)-1 do
 		for zIndex=0,maxZ do
 			-- unique tilesheet: {map.tileset#, map.gfx1, map.gfx2, map.gfx3, map.gfx4}
 			local tilesetIndex = tonumber(map['tileset'..layerIndex])
-			local tileSheetKey = tilesetIndex..'_'..zIndex..'_'..mapInfo!.gfxIndexes:mapi(tostring):concat'_'
+			local tileSheetKey = mapIndex < 3
+				and 'worldmap_'..mapIndex
+				or tilesetIndex..'_'..zIndex..'_'..mapInfo!.gfxIndexes:mapi(tostring):concat'_'
 			local tileSheetCacheEntry = tileSheetCache[tileSheetKey]
 			if not tileSheetCacheEntry then
 				-- save with the first palette
@@ -166,10 +168,14 @@ for mapIndex=0,game.countof(game.maps)-1 do
 					}
 					tileSheetCache[tileSheetKey] = tileSheetCacheEntry
 					sheetDescs:insert(
-						"\t'generated tileset "..tilesetIndex
-						..' z '..zIndex
-						.." gfxs "..mapInfo!.gfxIndexes:mapi(tostring):concat' '
-						.."',	-- "..sheetIndex
+						"\t'generated tileset "
+						..(mapIndex < 3
+							and 'world '..mapIndex.."'"
+							or tilesetIndex
+								..' z '..zIndex
+								.." gfxs "..mapInfo!.gfxIndexes:mapi(tostring):concat' '
+								.."'"
+						)..",	-- "..sheetIndex
 					)
 
 					sheetIndex += 1
