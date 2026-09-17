@@ -37,6 +37,8 @@ return {
 			dirIndex = getDirFromFF6(1),
 			wanderIdle = true,
 			walkSpeed = getWalkSpeedFromFF6(0),
+			eventVehicle = vehicleNameForIndex[1],
+			vehicleHideRider = true,
 			onAct = |...| npcAct("map173_npc1", ...)
 		}
 

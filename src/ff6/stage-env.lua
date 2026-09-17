@@ -21,6 +21,7 @@ local gameState = require 'ff6.gamestate'
 getWalkSpeedFromFF6 = gameState!.getWalkSpeedFromFF6
 getDirFromFF6 = gameState!.getDirFromFF6
 mapFlagGet = gameState!.mapFlagGet
+vehicleNameForIndex = gameState!.vehicleNameForIndex
 
 -- binding layer
 mapTouch = |funcName, triggerEnt, playerEnt|do

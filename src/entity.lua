@@ -74,13 +74,12 @@ Entity.init = |:,args| do
 	self.angleYaw = args.angleYaw
 	self.anglePitch = args.anglePitch
 
-	-- hmm
-	-- some "status" needs to be implemented as flags at Entity level
-	-- the rest can be the 'attributes' system for in-battle
-	-- ... or I can just move 'attributes' to Entity ...
-	-- note that in SNES, there's the 'magitek' status-flag (like my attribute system)
-	-- and there's the 'magitek' vehicle flag ... (like this flag here?)
+	-- this is the status vehicle, i.e. 'magitek' for the vanilla-ff6's 'magitek'-flag
+	-- but since this is a variable, meh, why not allow chocobos in battle, like in FFT?
 	self.vehicle = args.vehicle
+
+	-- this is the npc / event-script vehicle, which can be chocobo/magitek/raft
+	self.eventVehicle = args.eventVehicle
 
 	self.name = args.name ?? self.name
 

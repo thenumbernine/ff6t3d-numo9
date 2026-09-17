@@ -264,6 +264,20 @@ these are all outside vs inside flags:
 			f:write('\t\t\t', 'movementIsUnknown_TODO = '..n.movement..',\n')
 		end
 		f:write('\t\t\t', 'walkSpeed = getWalkSpeedFromFF6('..n.speed..'),\n')
+		if n.animation ~= 0 then
+			--[[ wait what?
+			if n.vehicle_or_speed ~= 0 then
+				f:write('\t\t\t', 'speed = '..n.vehicle_or_speed..',\n')
+			end
+			--]]
+		else
+			if n.vehicle_or_speed ~= 0 then
+				f:write('\t\t\t', 'eventVehicle = vehicleNameForIndex['..n.vehicle_or_speed..'],\n')
+				if n.showRider_or_specialGraphics == 0 then
+					f:write('\t\t\t', 'vehicleHideRider = true,\n')
+				end
+			end
+		end
 		f:write('\t\t\t', 'onAct = |...| npcAct("map'..mapIndex..'_npc'..npcIndex..'", ...)\n')
 		f:write('\t\t}\n')
 	end

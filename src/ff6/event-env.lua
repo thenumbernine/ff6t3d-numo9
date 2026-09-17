@@ -919,8 +919,6 @@ objWaitFor = |objIndex| do
 	gameState.objScriptThreads[objIndex] = nil
 end
 
-vehicleNameForIndex = {'chocobo', 'magitek', 'raft'}
-
 -- in fact this function can be called from event-cmds and object-cmds, so TODO obj->objIndex
 objSetVehicle = |objIndex, vehicleIndex, showRider| do
 print('objSetVehicle', objIndex, vehicleIndex, showRider)
@@ -931,11 +929,11 @@ print('objSetVehicle', objIndex, vehicleIndex, showRider)
 	-- this is separate, for event-scripts, not for battle.
 	-- npcs will use this for vehicles
 	-- chars will use this for vehicles mid-event-script, and status for vehicles out-of-event-script
-	obj.eventVehicle = vehicleNameForIndex[vehicleIndex]
+	obj.eventVehicle = gameState.vehicleNameForIndex[vehicleIndex]
 
 	-- is this "show rider" flag, or is this really "objSetVisible" flag?
-	--obj.eventVehicleShowRider = showRider
-	obj.hidden = not showRider
+	-- is this always 'false' for vehicle==0?
+	obj.vehicleHideRider = not showRider
 end
 
 objIncHP=|objIndex, x|do

@@ -737,6 +737,11 @@ end
 	end
 end
 
+-- put this somehwere else maybe? idk?
+-- used in eventEnv's objSetVehicle
+-- and in stageEnv's NPC init
+gameState.vehicleNameForIndex = {'chocobo', 'magitek', 'raft'}
+
 _G.GS = gameState	-- debugging
 
 return gameState

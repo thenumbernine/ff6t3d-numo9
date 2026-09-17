@@ -24,6 +24,7 @@ return {
 			npcFlag = 350,
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(1),
+			eventVehicle = vehicleNameForIndex[2],
 			onAct = |...| npcAct("map377_npc0", ...)
 		}
 		-- maps[377].npcs[1] = {script=0x12583, palette=0x1, flag=0x15f, vramAddr=0x03, hflip=true, masterNPC=0x05, masterOffset=0x1, masterOffsetAxis=true, x=0x08, y=0x0d, speed=0x2, graphics=14, movement=0x3, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
