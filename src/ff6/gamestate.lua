@@ -610,7 +610,7 @@ end
 			local sx, sy = peekl(voxelmapAddr), peekl(voxelmapAddr+4)
 			--]]
 			-- [[ as tilemaps
-			local sx, sy = table.unpack(stageargs.size)
+			local sx, sy = table.unpack(stageArgs.size)
 			--]]
 			gameState.parentMapPos:set(
 				gameState.view.standPos.x,
