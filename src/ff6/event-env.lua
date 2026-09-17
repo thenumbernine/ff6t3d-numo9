@@ -1161,7 +1161,7 @@ fadeTo = |dt, fadeEnd|do
 		while true do
 			local f = math.clamp((time() - startTime) / dt, 0, 1)
 			fadeAmount = math.mix(fadeStart, fadeEnd, f)
-			if f => 1 then return end
+			if f >= 1 then return end
 			yield()
 		end
 	end)
