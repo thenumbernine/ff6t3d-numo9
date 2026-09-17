@@ -41,878 +41,879 @@ map55_npc3=||do
 		else
 			dialog"Oops…they're all top-secret!"
 		end
-	else
-		--_0a5fba
-		MoveToFaceUpAtNPC()
-		objScript{objIndex=19, cb=|objIndex|do
-			objSetDir(objIndex, 2)
-		end}
-		dialog"[EDGAR]: Get ready…![CLEAR]SOLDIER: Yes, Sir!"
-		objScript{objIndex=19, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 0)
-		end}
-		sleep(1/4)
-		_0ad037()
-		sleep(1/4)
-		objScript{objIndex=19, block=true, cb=|objIndex|do
-			objSetSpeed(objIndex, 3)
-			objMove(objIndex, 0, 2)
-			objSetVisible(objIndex, false)
-		end}
-		sortObjects()
+		return
+	end
+
+	--_0a5fba
+	MoveToFaceUpAtNPC()
+	objScript{objIndex=19, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	dialog"[EDGAR]: Get ready…![CLEAR]SOLDIER: Yes, Sir!"
+	objScript{objIndex=19, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1/4)
+	_0ad037()
+	sleep(1/4)
+	objScript{objIndex=19, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 2)
+		objSetVisible(objIndex, false)
+	end}
+	sortObjects()
+	objScript{objIndex=20, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 8)
+	end}
+	dialog"KEFKA: Changed your mind…?"
+	objScript{objIndex=4, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+		sleep(16/15)
+		objAction(objIndex, 35, false)
+	end}
+	dialog"[EDGAR]: I guess I have no choice…"
+	createObj(27)
+	createObj(29)
+	createObj(30)
+	createObj(0)
+	createObj(1)
+	charSetParty(1, 1)
+	charSetParty(0, 1)
+	sortObjects()
+	objScript{objIndex=27, cb=|objIndex|do
+		changeLayerPriority(2)
+		objSetPos(objIndex, 39, 22)
+	end}
+	objScript{objIndex=0, cb=|objIndex|do
+		objSetPos(objIndex, 17, 24)
+		objSetSpeed(objIndex, 3)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 19, 24)
+		objSetSpeed(objIndex, 3)
+	end}
+	objSetVisible(1, true)
+	objSetVisible(0, true)
+	objSetVisible(30, true)
+	sortObjects()
+	objSetVehicle(30, 1, false)
+	objSetVehicle(1, 1, false)
+	objSetVehicle(0, 1, false)
+	objScript{objIndex=20, cb=|objIndex|do
+		sleep(8/15)
+		objMove(objIndex, 0, 4)
+		objMove(objIndex, 3, 4)
+	end}
+	objScript{objIndex=4, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		changeLayerPriority(2)
+		objMove(objIndex, 3, 7)
+		sleep(6/15)
+		objSetSpeed(objIndex, 2)
+		objJump(objIndex)
+		objMove(objIndex, 3, 1)
+		objAction(objIndex, 9, false)
+	end}
+	sleep(1/4)
+	playSound(184)
+	sleep(2/60)
+	playSound(184)
+	sleep(1/4)
+	objSetVisible(27, true)
+	objSetVisible(29, true)
+	sortObjects()
+	playSong(13)
+	objScript{objIndex=0, cb=|objIndex|do
+		objMove(objIndex, 0, 5)
+	end}
+	objScript{objIndex=1, cb=|objIndex|do
+		objMove(objIndex, 0, 5)
+	end}
+	objScript{objIndex=30, cb=|objIndex|do
+		objMove(objIndex, 0, 5)
+	end}
+	objScript{objIndex=4, cb=|objIndex|do
+		sleep(2/15)
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 23, false)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 3, 2)
+		objEnableAnimation(objIndex)
+		objSetDir(objIndex, 0)
+		objSetSpeed(objIndex, 3)
+	end}
+	sleep(1/4)
+	playSound(40)
+	objWaitFor(4)
+	objSetVisible(30, false)
+	sortObjects()
+	objSetVehicle(4, 1, true)
+	objScript{objIndex=4, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+	end}
+	objScript{objIndex=1, cb=|objIndex|do
+		objMove(objIndex, 0, 3)
+	end}
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 3)
+	end}
+	dialog"[EDGAR]: Or maybe I do!"
+	setScreenLocked(true)
+	objScript{objIndex=48, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 4)
+	end}
+	objScript{objIndex=4, cb=|objIndex|do
+		changeLayerPriority(0)
+		objMove(objIndex, 0, 3)
+		objMove(objIndex, 1, 2)
+	end}
+	objScript{objIndex=0, cb=|objIndex|do
+		objMove(objIndex, 0, 3)
+		objMoveDiag(objIndex, 4)
+		objMove(objIndex, 1, 1)
+		changeLayerPriority(0)
+	end}
+	objScript{objIndex=1, cb=|objIndex|do
+		objMove(objIndex, 0, 3)
+		objSetDir(objIndex, 1)
+		changeLayerPriority(0)
+	end}
+	objScript{objIndex=20, block=true, cb=|objIndex|do
+		sleep(8/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/4)
+	for i=1,4 do
 		objScript{objIndex=20, block=true, cb=|objIndex|do
-			objMove(objIndex, 0, 8)
+			objAction(objIndex, 29, false)
 		end}
-		dialog"KEFKA: Changed your mind…?"
-		objScript{objIndex=4, block=true, cb=|objIndex|do
+		objScript{objIndex=20, block=true, cb=|objIndex|do
+			objAction(objIndex, 30, false)
+		end}
+	end
+	sleep(1/2)
+	objScript{objIndex=20, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+		sleep(1/15)
+		objSetDir(objIndex, 0)
+	end}
+	objWaitFor(48)
+	dialog("KEFKA: Ackk!\nShameful that a king should flee, leaving his people behind![CLEAR]How utterly delightful!", {bottomOfScreen=true})
+	objSetVisible(16, false)
+	sortObjects()
+	_0ad05b()
+	objSetSolid(27, false)
+	objSetSolid(29, false)
+	objSetSolid(1, false)
+	objSetSolid(0, false)
+	objScript{objIndex=20, cb=|objIndex|do
+		changeLayerPriority(3)
+		sleep(8/15)
+		objMove(objIndex, 1, 4)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 5)
+		objMove(objIndex, 2, 4)
+	end}
+	objScript{objIndex=4, cb=|objIndex|do
+		sleep(8/15)
+		objMove(objIndex, 1, 5)
+		objSetPos(objIndex, 0, 0)
+		sleep(5/15)
+		objSetPos(objIndex, 30, 11)
+		objMove(objIndex, 1, 6)
+		objMove(objIndex, 1, 2)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 2, 4)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 3, 6)
+	end}
+	objScript{objIndex=1, cb=|objIndex|do
+		sleep(12/15)
+		objMove(objIndex, 1, 6)
+		objSetPos(objIndex, 0, 0)
+		sleep(5/15)
+		objSetPos(objIndex, 30, 12)
+		objMove(objIndex, 1, 5)
+		objMove(objIndex, 1, 2)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 7)
+		objSetVehicle(objIndex, 1, true)
+		objMove(objIndex, 2, 7)
+		objMove(objIndex, 2, 1)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 2, 4)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 3, 3)
+	end}
+	objScript{objIndex=0, cb=|objIndex|do
+		sleep(10/15)
+		objMove(objIndex, 1, 6)
+		objSetPos(objIndex, 0, 0)
+		sleep(7/15)
+		objSetPos(objIndex, 31, 10)
+		objMove(objIndex, 1, 4)
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 6)
+		objSetVehicle(objIndex, 1, true)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 3)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 2, 4)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 3, 5)
+	end}
+	objScript{objIndex=48, cb=|objIndex|do
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 2, 2)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 8)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 3, 1)
+	end}
+	objScript{objIndex=27, cb=|objIndex|do
+		changeLayerPriority(2)
+		sleep(52/15)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 2)
+		objSetDir(objIndex, 0)
+		sleep(4/15)
+		objMove(objIndex, 2, 1)
+		sleep(2/15)
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 22, false)
+		objSetSpeed(objIndex, 2)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 2, 2)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 2)
+		objSetPos(objIndex, 0, 0)
+		objEnableAnimation(objIndex)
+	end}
+	objScript{objIndex=29, cb=|objIndex|do
+		changeLayerPriority(2)
+		sleep(52/15)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 0)
+		sleep(4/15)
+		objMove(objIndex, 2, 1)
+		sleep(3/15)
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 22, false)
+		objSetSpeed(objIndex, 2)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 2, 2)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 2)
+		objSetPos(objIndex, 0, 0)
+		objEnableAnimation(objIndex)
+	end}
+	sleep(1)
+	dialog("[EDGAR]: Jump! [SLEEP 4][KEYPRESS][END]", {bottomOfScreen=true})
+	objWaitFor(0)
+	objScript{objIndex=1, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=4, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objWaitFor(48)
+	dialog"[EDGAR]: OK! Dive now!!!"
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 4)
+		objSetDir(objIndex, 2)
+	end}
+	dialog"[LOCKE]: Yahoooo!"
+	objScript{objIndex=4, cb=|objIndex|do
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+	end}
+	objScript{objIndex=1, cb=|objIndex|do
+		sleep(1/15)
+		objMoveDiag(objIndex, 8)
+		objMoveDiag(objIndex, 8)
+		objMoveDiag(objIndex, 8)
+		objMoveDiag(objIndex, 8)
+	end}
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		sleep(2/15)
+		objMoveDiag(objIndex, 9)
+		objMoveDiag(objIndex, 9)
+		objMoveDiag(objIndex, 9)
+		objMoveDiag(objIndex, 9)
+	end}
+	for i=1,2 do
+		objScript{objIndex=20, block=true, cb=|objIndex|do
+			objAction(objIndex, 19, false)
+		end}
+		objScript{objIndex=20, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 2)
-			sleep(16/15)
+		end}
+	end
+	objSetSolid(1, true)
+	objSetSolid(0, true)
+	playSound(165)
+	spcInterrupt(0xc00082)
+	objScript{objIndex=20, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objJump(objIndex)
+		objSetDir(objIndex, 2)
+		objAction(objIndex, 31, false)
+	end}
+	shakeScreen(247)
+	sleep(6/4)
+	spcInterrupt(0x704082)
+	setMap{mapIndex=54, zUpper=true, dir=0, pos={0x0d, 0x18}, noFadeIn=true}
+	_0ad4be()
+	objSetVisible(49, false)
+	fadeIn()
+	shakeScreen(245)
+	waitForFade()
+	sleep(1/4)
+	objScript{objIndex=17, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+		sleep(2/15)
+		objJump(objIndex)
+		objMove(objIndex, 0, 1)
+		objSetVisible(objIndex, false)
+	end}
+	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=-10, vscroll=0}
+	sleep(7/4)
+	sleep(7/60)
+	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=0}
+	setMapLayer{layer=1, x=16, y=19, w=5, h=12, data={217, 217, 245, 217, 245, 0, 0, 0, 0, 217, 0, 69, 54, 81, 81, 0, 241, 67, 96, 96, 0, 249, 58, 59, 60, 0, 85, 11, 12, 13, 0, 85, 27, 28, 29, 0, 120, 210, 194, 194, 0, 194, 194, 194, 194, 0, 87, 88, 81, 40, 217, 103, 104, 96, 56, 217, 116, 117, 231, 56}, refresh=true}
+	objScript{objIndex=18, cb=|objIndex|do
+		sleep(20/15)
+		objMove(objIndex, 0, 2)
+		objSetDir(objIndex, 1)
+		sleep(6/15)
+		objMove(objIndex, 0, 7)
+		objSetPos(objIndex, 28, 8)
+		objSetDir(objIndex, 2)
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=48, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 1, 6)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 8)
+	end}
+	sleep(3/4)
+	dialog("SOLDIER: Figaro Submerge Mode engaged! [SLEEP 4][KEYPRESS][END]", {async=true})
+	objWaitFor(48)
+	objScript{objIndex=16, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+		sleep(2/15)
+		objJump(objIndex)
+		objMove(objIndex, 0, 1)
+		objSetVisible(objIndex, false)
+	end}
+	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=10, vscroll=0}
+	sleep(7/4)
+	sleep(1/60)
+	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=0}
+	setMapLayer{layer=1, x=32, y=16, w=4, h=1, data={195, 195, 195, 195}, refresh=true}
+	setMapLayer{layer=1, x=32, y=21, w=5, h=7, data={54, 81, 81, 68, 0, 67, 96, 96, 240, 0, 58, 59, 60, 248, 0, 11, 12, 13, 84, 0, 27, 28, 29, 84, 0, 210, 194, 194, 119, 0, 0, 244, 194, 194, 0}, refresh=true}
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 4)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 10)
+		objMoveDiag(objIndex, 10)
+		objMoveDiag(objIndex, 10)
+	end}
+	_0a652b()
+	dialog("CHANCELLOR: No one can touch the people of Figaro!", {bottomOfScreen=true})
+	spcInterrupt(0xff2082)
+	shakeScreen(247)
+	objScript{objIndex=18, cb=|objIndex|do
+		sleep(8/15)
+		objSetDir(objIndex, 0)
+		sleep(6/15)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 1)
+		objSetVisible(objIndex, false)
+	end}
+	shakeScreen(245)
+	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=-10}
+	sleep(11/4)
+	fadeOut()
+	waitForFade()
+	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=0}
+	mapFlagSet(267, false)
+	setMap{mapIndex=0, dir=0, pos={0x40, 0x4c}, async=true}
+	worldScript{cb=|objIndex|do
+		miniMapVisible = true
+		objSetVisible(objIndex, false)
+		figaroSubmerge()
+		sleep(16/60)
+	end}
+	setMap{mapIndex=55, zUpper=true, dir=2, pos={0x20, 0x33}, noFadeIn=true}
+	objSetVisible(49, true)
+	objSetVisible(21, false)
+	objSetVisible(22, false)
+	objScript{objIndex=31, cb=|objIndex|do
+		objSetPos(objIndex, 37, 44)
+	end}
+	objScript{objIndex=32, cb=|objIndex|do
+		objSetPos(objIndex, 43, 44)
+	end}
+	objScript{objIndex=0, cb=|objIndex|do
+		objSetPos(objIndex, 22, 51)
+	end}
+	objScript{objIndex=4, cb=|objIndex|do
+		objSetPos(objIndex, 21, 52)
+	end}
+	objScript{objIndex=1, cb=|objIndex|do
+		objSetPos(objIndex, 22, 53)
+	end}
+	objScript{objIndex=20, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 31, 49)
+		objAction(objIndex, 40, false)
+	end}
+	fadeIn()
+	sleep(2)
+	spcInterrupt(0x008082)
+	shakeScreen(246)
+	sleep(6/4)
+	shakeScreen(248)
+	sleep(1)
+	objScript{objIndex=20, block=true, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+		sleep(4/15)
+		objAction(objIndex, 32, false)
+	end}
+	sleep(1/2)
+	for i=1,4 do
+		objScript{objIndex=20, block=true, cb=|objIndex|do
 			objAction(objIndex, 35, false)
 		end}
-		dialog"[EDGAR]: I guess I have no choice…"
-		createObj(27)
-		createObj(29)
-		createObj(30)
-		createObj(0)
-		createObj(1)
-		charSetParty(1, 1)
-		charSetParty(0, 1)
-		sortObjects()
-		objScript{objIndex=27, cb=|objIndex|do
-			changeLayerPriority(2)
-			objSetPos(objIndex, 39, 22)
-		end}
-		objScript{objIndex=0, cb=|objIndex|do
-			objSetPos(objIndex, 17, 24)
-			objSetSpeed(objIndex, 3)
-		end}
-		objScript{objIndex=1, block=true, cb=|objIndex|do
-			objSetPos(objIndex, 19, 24)
-			objSetSpeed(objIndex, 3)
-		end}
-		objSetVisible(1, true)
-		objSetVisible(0, true)
-		objSetVisible(30, true)
-		sortObjects()
-		objSetVehicle(30, 1, false)
-		objSetVehicle(1, 1, false)
-		objSetVehicle(0, 1, false)
-		objScript{objIndex=20, cb=|objIndex|do
-			sleep(8/15)
-			objMove(objIndex, 0, 4)
-			objMove(objIndex, 3, 4)
-		end}
-		objScript{objIndex=4, block=true, cb=|objIndex|do
-			objSetSpeed(objIndex, 3)
-			changeLayerPriority(2)
-			objMove(objIndex, 3, 7)
-			sleep(6/15)
-			objSetSpeed(objIndex, 2)
-			objJump(objIndex)
-			objMove(objIndex, 3, 1)
-			objAction(objIndex, 9, false)
-		end}
-		sleep(1/4)
-		playSound(184)
-		sleep(2/60)
-		playSound(184)
-		sleep(1/4)
-		objSetVisible(27, true)
-		objSetVisible(29, true)
-		sortObjects()
-		playSong(13)
-		objScript{objIndex=0, cb=|objIndex|do
-			objMove(objIndex, 0, 5)
-		end}
-		objScript{objIndex=1, cb=|objIndex|do
-			objMove(objIndex, 0, 5)
-		end}
-		objScript{objIndex=30, cb=|objIndex|do
-			objMove(objIndex, 0, 5)
-		end}
-		objScript{objIndex=4, cb=|objIndex|do
-			sleep(2/15)
-			objDisableAnimation(objIndex)
-			objAction(objIndex, 23, false)
-			objJumpHigh(objIndex)
-			objMove(objIndex, 3, 2)
-			objEnableAnimation(objIndex)
-			objSetDir(objIndex, 0)
-			objSetSpeed(objIndex, 3)
-		end}
-		sleep(1/4)
-		playSound(40)
-		objWaitFor(4)
-		objSetVisible(30, false)
-		sortObjects()
-		objSetVehicle(4, 1, true)
-		objScript{objIndex=4, cb=|objIndex|do
-			objMove(objIndex, 0, 1)
-		end}
-		objScript{objIndex=1, cb=|objIndex|do
-			objMove(objIndex, 0, 3)
-		end}
-		objScript{objIndex=0, block=true, cb=|objIndex|do
-			objMove(objIndex, 0, 3)
-		end}
-		dialog"[EDGAR]: Or maybe I do!"
-		setScreenLocked(true)
-		objScript{objIndex=48, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 1, 4)
-		end}
-		objScript{objIndex=4, cb=|objIndex|do
-			changeLayerPriority(0)
-			objMove(objIndex, 0, 3)
-			objMove(objIndex, 1, 2)
-		end}
-		objScript{objIndex=0, cb=|objIndex|do
-			objMove(objIndex, 0, 3)
-			objMoveDiag(objIndex, 4)
-			objMove(objIndex, 1, 1)
-			changeLayerPriority(0)
-		end}
-		objScript{objIndex=1, cb=|objIndex|do
-			objMove(objIndex, 0, 3)
-			objSetDir(objIndex, 1)
-			changeLayerPriority(0)
-		end}
 		objScript{objIndex=20, block=true, cb=|objIndex|do
-			sleep(8/15)
-			objSetDir(objIndex, 2)
+			objAction(objIndex, 35, true)
 		end}
-		sleep(1/4)
-		for i=1,4 do
-			objScript{objIndex=20, block=true, cb=|objIndex|do
-				objAction(objIndex, 29, false)
-			end}
-			objScript{objIndex=20, block=true, cb=|objIndex|do
-				objAction(objIndex, 30, false)
-			end}
-		end
-		sleep(1/2)
-		objScript{objIndex=20, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 3)
+	end
+	objScript{objIndex=20, block=true, cb=|objIndex|do
+		objAction(objIndex, 24, false)
+	end}
+	sleep(1/2)
+	dialog("KEFKA: Go!! GET THEM!", {bottomOfScreen=true})
+	objScript{objIndex=20, cb=|objIndex|do
+		sleep(3/15)
+		objSetDir(objIndex, 2)
+		sleep(2/15)
+		repeat
+			objAction(objIndex, 25, true)
 			sleep(1/15)
-			objSetDir(objIndex, 0)
-		end}
-		objWaitFor(48)
-		dialog("KEFKA: Ackk!\nShameful that a king should flee, leaving his people behind![CLEAR]How utterly delightful!", {bottomOfScreen=true})
-		objSetVisible(16, false)
-		sortObjects()
-		_0ad05b()
-		objSetSolid(27, false)
-		objSetSolid(29, false)
-		objSetSolid(1, false)
-		objSetSolid(0, false)
-		objScript{objIndex=20, cb=|objIndex|do
-			changeLayerPriority(3)
-			sleep(8/15)
-			objMove(objIndex, 1, 4)
-			objMove(objIndex, 2, 8)
-			objMove(objIndex, 2, 8)
-			objMove(objIndex, 2, 5)
-			objMove(objIndex, 2, 4)
-		end}
-		objScript{objIndex=4, cb=|objIndex|do
-			sleep(8/15)
-			objMove(objIndex, 1, 5)
-			objSetPos(objIndex, 0, 0)
-			sleep(5/15)
-			objSetPos(objIndex, 30, 11)
-			objMove(objIndex, 1, 6)
-			objMove(objIndex, 1, 2)
-			objMove(objIndex, 2, 8)
-			objMove(objIndex, 2, 8)
-			objMove(objIndex, 2, 8)
-			objMove(objIndex, 2, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMove(objIndex, 2, 4)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMove(objIndex, 3, 6)
-		end}
-		objScript{objIndex=1, cb=|objIndex|do
-			sleep(12/15)
-			objMove(objIndex, 1, 6)
-			objSetPos(objIndex, 0, 0)
-			sleep(5/15)
-			objSetPos(objIndex, 30, 12)
-			objMove(objIndex, 1, 5)
-			objMove(objIndex, 1, 2)
-			objMove(objIndex, 2, 8)
-			objMove(objIndex, 2, 7)
-			objSetVehicle(objIndex, 1, true)
-			objMove(objIndex, 2, 7)
-			objMove(objIndex, 2, 1)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMove(objIndex, 2, 4)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMove(objIndex, 3, 3)
-		end}
-		objScript{objIndex=0, cb=|objIndex|do
-			sleep(10/15)
-			objMove(objIndex, 1, 6)
-			objSetPos(objIndex, 0, 0)
-			sleep(7/15)
-			objSetPos(objIndex, 31, 10)
-			objMove(objIndex, 1, 4)
-			objMove(objIndex, 1, 1)
-			objMoveDiag(objIndex, 1)
-			objMoveDiag(objIndex, 1)
-			objMoveDiag(objIndex, 1)
-			objMove(objIndex, 2, 8)
-			objMove(objIndex, 2, 6)
-			objSetVehicle(objIndex, 1, true)
-			objMove(objIndex, 2, 8)
-			objMove(objIndex, 2, 3)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMove(objIndex, 2, 4)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMove(objIndex, 3, 5)
-		end}
-		objScript{objIndex=48, cb=|objIndex|do
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 1)
-			objMoveDiag(objIndex, 1)
-			objMoveDiag(objIndex, 1)
-			objMoveDiag(objIndex, 1)
-			objMoveDiag(objIndex, 1)
-			objMoveDiag(objIndex, 1)
-			objMoveDiag(objIndex, 1)
-			objMoveDiag(objIndex, 1)
-			objMove(objIndex, 2, 2)
-			objSetSpeed(objIndex, 3)
-			objMove(objIndex, 2, 8)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objSetSpeed(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMove(objIndex, 3, 1)
-		end}
-		objScript{objIndex=27, cb=|objIndex|do
-			changeLayerPriority(2)
-			sleep(52/15)
-			objSetSpeed(objIndex, 3)
-			objMove(objIndex, 3, 2)
-			objSetDir(objIndex, 0)
-			sleep(4/15)
-			objMove(objIndex, 2, 1)
-			sleep(2/15)
-			objDisableAnimation(objIndex)
-			objAction(objIndex, 22, false)
-			objSetSpeed(objIndex, 2)
-			objJumpHigh(objIndex)
-			objMove(objIndex, 2, 2)
-			objSetSpeed(objIndex, 3)
-			objMove(objIndex, 2, 2)
-			objSetPos(objIndex, 0, 0)
-			objEnableAnimation(objIndex)
-		end}
-		objScript{objIndex=29, cb=|objIndex|do
-			changeLayerPriority(2)
-			sleep(52/15)
-			objSetSpeed(objIndex, 3)
-			objMove(objIndex, 3, 1)
-			objSetDir(objIndex, 0)
-			sleep(4/15)
-			objMove(objIndex, 2, 1)
+			objAction(objIndex, 26, true)
+			sleep(1/15)
+		until false
+	end}
+	objScript{objIndex=32, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 8)
+		objMoveDiag(objIndex, 9)
+		objMoveDiag(objIndex, 9)
+		objMoveDiag(objIndex, 9)
+		objMoveDiag(objIndex, 9)
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 7)
+	end}
+	objScript{objIndex=31, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 8)
+		objMoveDiag(objIndex, 8)
+		objMoveDiag(objIndex, 8)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 9)
+		objMoveDiag(objIndex, 9)
+		objMove(objIndex, 3, 1)
+		objMoveDiag(objIndex, 10)
+		objMoveDiag(objIndex, 10)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 5)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 1)
+	end}
+	objScript{objIndex=48, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		objMove(objIndex, 3, 1)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 1)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 2)
+	end}
+	objScript{objIndex=4, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		sleep(12/15)
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 7)
+	end}
+	objScript{objIndex=1, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		sleep(12/15)
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 7)
+	end}
+	objScript{objIndex=0, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		sleep(12/15)
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 7)
+	end}
+	objWaitFor(32)
+	battleFlagSet(65, true)
+	objWaitFor(48)
+	eventBattle{eventBattleOptionsIndex=65, background=2}
+	PostBattle()
+	mapFlagSet(1022, false)
+	setMap{mapIndex=55, zUpper=true, dir=2, pos={0x23, 0x32}, noFadeIn=true, async=true}
+	createObj(20)
+	objSetVisible(20, true)
+	sortObjects()
+	objScript{objIndex=20, cb=|objIndex|do
+		objSetPos(objIndex, 44, 49)
+	end}
+	objScript{objIndex=4, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objSetPos(objIndex, 34, 47)
+	end}
+	objScript{objIndex=1, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objSetPos(objIndex, 35, 46)
+	end}
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objSetPos(objIndex, 36, 48)
+	end}
+	fadeIn()
+	objScript{objIndex=20, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+		sleep(120/15)
+		objSetDir(objIndex, 2)
+		sleep(12/15)
+		objSetDir(objIndex, 1)
+		sleep(6/15)
+		objDisableAnimation(objIndex)
+		repeat
+			objJump(objIndex)
+			objSetDir(objIndex, 1)
+			objAction(objIndex, 15, true)
 			sleep(3/15)
-			objDisableAnimation(objIndex)
-			objAction(objIndex, 22, false)
-			objSetSpeed(objIndex, 2)
-			objJumpHigh(objIndex)
-			objMove(objIndex, 2, 2)
-			objSetSpeed(objIndex, 3)
-			objMove(objIndex, 2, 2)
-			objSetPos(objIndex, 0, 0)
-			objEnableAnimation(objIndex)
-		end}
-		sleep(1)
-		dialog("[EDGAR]: Jump! [SLEEP 4][KEYPRESS][END]", {bottomOfScreen=true})
-		objWaitFor(0)
-		objScript{objIndex=1, cb=|objIndex|do
-			objSetDir(objIndex, 0)
-		end}
-		objScript{objIndex=4, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 0)
-		end}
-		objWaitFor(48)
-		dialog"[EDGAR]: OK! Dive now!!!"
-		objScript{objIndex=1, block=true, cb=|objIndex|do
-			objMove(objIndex, 3, 4)
-			objSetDir(objIndex, 2)
-		end}
-		dialog"[LOCKE]: Yahoooo!"
-		objScript{objIndex=4, cb=|objIndex|do
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-		end}
-		objScript{objIndex=1, cb=|objIndex|do
-			sleep(1/15)
-			objMoveDiag(objIndex, 8)
-			objMoveDiag(objIndex, 8)
-			objMoveDiag(objIndex, 8)
-			objMoveDiag(objIndex, 8)
-		end}
-		objScript{objIndex=0, block=true, cb=|objIndex|do
-			sleep(2/15)
-			objMoveDiag(objIndex, 9)
-			objMoveDiag(objIndex, 9)
-			objMoveDiag(objIndex, 9)
-			objMoveDiag(objIndex, 9)
-		end}
-		for i=1,2 do
-			objScript{objIndex=20, block=true, cb=|objIndex|do
-				objAction(objIndex, 19, false)
-			end}
-			objScript{objIndex=20, block=true, cb=|objIndex|do
-				objSetDir(objIndex, 2)
-			end}
-		end
-		objSetSolid(1, true)
-		objSetSolid(0, true)
-		playSound(165)
-		spcInterrupt(0xc00082)
-		objScript{objIndex=20, cb=|objIndex|do
-			objDisableAnimation(objIndex)
-			objJump(objIndex)
-			objSetDir(objIndex, 2)
-			objAction(objIndex, 31, false)
-		end}
-		shakeScreen(247)
-		sleep(6/4)
-		spcInterrupt(0x704082)
-		setMap{mapIndex=54, zUpper=true, dir=0, pos={0x0d, 0x18}, noFadeIn=true}
-		_0ad4be()
-		objSetVisible(49, false)
-		fadeIn()
-		shakeScreen(245)
-		waitForFade()
-		sleep(1/4)
-		objScript{objIndex=17, cb=|objIndex|do
-			objSetDir(objIndex, 0)
-			sleep(2/15)
-			objJump(objIndex)
-			objMove(objIndex, 0, 1)
-			objSetVisible(objIndex, false)
-		end}
-		scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=-10, vscroll=0}
-		sleep(7/4)
-		sleep(7/60)
-		scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=0}
-		setMapLayer{layer=1, x=16, y=19, w=5, h=12, data={217, 217, 245, 217, 245, 0, 0, 0, 0, 217, 0, 69, 54, 81, 81, 0, 241, 67, 96, 96, 0, 249, 58, 59, 60, 0, 85, 11, 12, 13, 0, 85, 27, 28, 29, 0, 120, 210, 194, 194, 0, 194, 194, 194, 194, 0, 87, 88, 81, 40, 217, 103, 104, 96, 56, 217, 116, 117, 231, 56}, refresh=true}
-		objScript{objIndex=18, cb=|objIndex|do
-			sleep(20/15)
-			objMove(objIndex, 0, 2)
-			objSetDir(objIndex, 1)
-			sleep(6/15)
-			objMove(objIndex, 0, 7)
-			objSetPos(objIndex, 28, 8)
-			objSetDir(objIndex, 2)
-			changeLayerPriority(2)
-		end}
-		objScript{objIndex=48, cb=|objIndex|do
-			objSetSpeed(objIndex, 3)
-			objMove(objIndex, 1, 6)
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 8)
-		end}
-		sleep(3/4)
-		dialog("SOLDIER: Figaro Submerge Mode engaged! [SLEEP 4][KEYPRESS][END]", {async=true})
-		objWaitFor(48)
-		objScript{objIndex=16, cb=|objIndex|do
-			objSetDir(objIndex, 0)
-			sleep(2/15)
-			objJump(objIndex)
-			objMove(objIndex, 0, 1)
-			objSetVisible(objIndex, false)
-		end}
-		scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=10, vscroll=0}
-		sleep(7/4)
+		until false
+	end}
+	objScript{objIndex=48, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 8)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 3)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 1)
+		objMove(objIndex, 1, 1)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 1)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 3)
+	end}
+	objScript{objIndex=4, cb=|objIndex|do
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 4)
+		objMoveDiag(objIndex, 9)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 2, 1)
+		objMoveDiag(objIndex, 6)
+		objMoveDiag(objIndex, 6)
+		objMove(objIndex, 1, 8)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 4)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 1, 4)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 8)
+	end}
+	objScript{objIndex=1, cb=|objIndex|do
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 6)
+		objMoveDiag(objIndex, 8)
+		objMove(objIndex, 2, 2)
+		objMoveDiag(objIndex, 7)
+		objMoveDiag(objIndex, 6)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 8)
+	end}
+	objScript{objIndex=0, cb=|objIndex|do
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 8)
+		objMove(objIndex, 3, 6)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 8)
+		objMoveDiag(objIndex, 7)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 6)
+		objMove(objIndex, 1, 1)
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 5)
+		objMove(objIndex, 1, 2)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 6)
+	end}
+	sleep(3/4)
+	dialog("[EDGAR]: Bravo, Figaro!!! [SLEEP 3][KEYPRESS][END]", {bottomOfScreen=true})
+	objWaitFor(0)
+	fadeOutSong{speed=64}
+	dialog("KEFKA: Son of a submariner!\nThey'll pay for this…", {bottomOfScreen=true})
+	sleep(1)
+	objWaitFor(48)
+	setMap{mapIndex=56, zUpper=true, dir=2, pos={0x11, 0x07}, noFadeIn=true}
+	spcInterrupt(0x383f10)
+	objScript{objIndex=4, cb=|objIndex|do
+		objSetPos(objIndex, 9, 8)
+		objSetSpeed(objIndex, 3)
+	end}
+	objScript{objIndex=1, cb=|objIndex|do
+		objSetPos(objIndex, 11, 9)
+		objSetSpeed(objIndex, 3)
+	end}
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 8, 10)
+		objSetSpeed(objIndex, 3)
+	end}
+	fadeIn()
+	objScript{objIndex=4, cb=|objIndex|do
+		objMove(objIndex, 1, 8)
+		repeat
+			objMove(objIndex, 1, 1)
+		until false
+	end}
+	objScript{objIndex=1, cb=|objIndex|do
+		objMove(objIndex, 1, 8)
+		repeat
+			objMove(objIndex, 1, 1)
+		until false
+	end}
+	objScript{objIndex=0, cb=|objIndex|do
+		objMove(objIndex, 1, 8)
+		repeat
+			objMove(objIndex, 1, 1)
+		until false
+	end}
+	objScript{objIndex=48, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 8)
+		objSetSpeed(objIndex, 3)
+		repeat
+			objMove(objIndex, 1, 1)
+		until false
+	end}
+	sleep(3/4)
+	dialog"[LOCKE]: This is great! [SLEEP 6][KEYPRESS][END]"
+	sleep(2)
+	dialog("[TERRA]: Was that a bad person? [SLEEP 4][KEYPRESS]\nI… [PAUSE]I'm scared…[END]", {async=true})
+	for i=1,255 do
 		sleep(1/60)
-		scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=0}
-		setMapLayer{layer=1, x=32, y=16, w=4, h=1, data={195, 195, 195, 195}, refresh=true}
-		setMapLayer{layer=1, x=32, y=21, w=5, h=7, data={54, 81, 81, 68, 0, 67, 96, 96, 240, 0, 58, 59, 60, 248, 0, 11, 12, 13, 84, 0, 27, 28, 29, 84, 0, 210, 194, 194, 119, 0, 0, 244, 194, 194, 0}, refresh=true}
-		objScript{objIndex=48, block=true, cb=|objIndex|do
-			objMove(objIndex, 0, 4)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 10)
-			objMoveDiag(objIndex, 10)
-			objMoveDiag(objIndex, 10)
-		end}
-		_0a652b()
-		dialog("CHANCELLOR: No one can touch the people of Figaro!", {bottomOfScreen=true})
-		spcInterrupt(0xff2082)
-		shakeScreen(247)
-		objScript{objIndex=18, cb=|objIndex|do
-			sleep(8/15)
-			objSetDir(objIndex, 0)
-			sleep(6/15)
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 0, 1)
-			objSetVisible(objIndex, false)
-		end}
-		shakeScreen(245)
-		scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=-10}
-		sleep(11/4)
-		fadeOut()
-		waitForFade()
-		scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=0}
-		mapFlagSet(267, false)
-		setMap{mapIndex=0, dir=0, pos={0x40, 0x4c}, async=true}
-		worldScript{cb=|objIndex|do
-			miniMapVisible = true
-			objSetVisible(objIndex, false)
-			figaroSubmerge()
-			sleep(16/60)
-		end}
-		setMap{mapIndex=55, zUpper=true, dir=2, pos={0x20, 0x33}, noFadeIn=true}
-		objSetVisible(49, true)
-		objSetVisible(21, false)
-		objSetVisible(22, false)
-		objScript{objIndex=31, cb=|objIndex|do
-			objSetPos(objIndex, 37, 44)
-		end}
-		objScript{objIndex=32, cb=|objIndex|do
-			objSetPos(objIndex, 43, 44)
-		end}
-		objScript{objIndex=0, cb=|objIndex|do
-			objSetPos(objIndex, 22, 51)
-		end}
-		objScript{objIndex=4, cb=|objIndex|do
-			objSetPos(objIndex, 21, 52)
-		end}
-		objScript{objIndex=1, cb=|objIndex|do
-			objSetPos(objIndex, 22, 53)
-		end}
-		objScript{objIndex=20, block=true, cb=|objIndex|do
-			objSetPos(objIndex, 31, 49)
-			objAction(objIndex, 40, false)
-		end}
-		fadeIn()
-		sleep(2)
-		spcInterrupt(0x008082)
-		shakeScreen(246)
-		sleep(6/4)
-		shakeScreen(248)
-		sleep(1)
-		objScript{objIndex=20, block=true, cb=|objIndex|do
-			objAction(objIndex, 9, false)
-			sleep(4/15)
-			objAction(objIndex, 32, false)
-		end}
-		sleep(1/2)
-		for i=1,4 do
-			objScript{objIndex=20, block=true, cb=|objIndex|do
-				objAction(objIndex, 35, false)
-			end}
-			objScript{objIndex=20, block=true, cb=|objIndex|do
-				objAction(objIndex, 35, true)
-			end}
-		end
-		objScript{objIndex=20, block=true, cb=|objIndex|do
-			objAction(objIndex, 24, false)
-		end}
-		sleep(1/2)
-		dialog("KEFKA: Go!! GET THEM!", {bottomOfScreen=true})
-		objScript{objIndex=20, cb=|objIndex|do
-			sleep(3/15)
-			objSetDir(objIndex, 2)
-			sleep(2/15)
-			repeat
-				objAction(objIndex, 25, true)
-				sleep(1/15)
-				objAction(objIndex, 26, true)
-				sleep(1/15)
-			until false
-		end}
-		objScript{objIndex=32, cb=|objIndex|do
-			objSetSpeed(objIndex, 3)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 8)
-			objMoveDiag(objIndex, 9)
-			objMoveDiag(objIndex, 9)
-			objMoveDiag(objIndex, 9)
-			objMoveDiag(objIndex, 9)
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 7)
-		end}
-		objScript{objIndex=31, cb=|objIndex|do
-			objSetSpeed(objIndex, 3)
-			objMoveDiag(objIndex, 8)
-			objMoveDiag(objIndex, 8)
-			objMoveDiag(objIndex, 8)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 9)
-			objMoveDiag(objIndex, 9)
-			objMove(objIndex, 3, 1)
-			objMoveDiag(objIndex, 10)
-			objMoveDiag(objIndex, 10)
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 3, 5)
-			objSetSpeed(objIndex, 3)
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 1)
-		end}
-		objScript{objIndex=48, cb=|objIndex|do
-			objSetSpeed(objIndex, 0)
-			objMove(objIndex, 3, 1)
-			objSetSpeed(objIndex, 1)
-			objMove(objIndex, 3, 1)
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 3, 1)
-			objSetSpeed(objIndex, 3)
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 2)
-		end}
-		objScript{objIndex=4, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			sleep(12/15)
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 7)
-		end}
-		objScript{objIndex=1, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			sleep(12/15)
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 7)
-		end}
-		objScript{objIndex=0, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			sleep(12/15)
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 7)
-		end}
-		objWaitFor(32)
-		battleFlagSet(65, true)
-		objWaitFor(48)
-		eventBattle{eventBattleOptionsIndex=65, background=2}
-		PostBattle()
-		mapFlagSet(1022, false)
-		setMap{mapIndex=55, zUpper=true, dir=2, pos={0x23, 0x32}, noFadeIn=true, async=true}
-		createObj(20)
-		objSetVisible(20, true)
-		sortObjects()
-		objScript{objIndex=20, cb=|objIndex|do
-			objSetPos(objIndex, 44, 49)
-		end}
-		objScript{objIndex=4, cb=|objIndex|do
-			objSetSpeed(objIndex, 3)
-			objSetPos(objIndex, 34, 47)
-		end}
-		objScript{objIndex=1, cb=|objIndex|do
-			objSetSpeed(objIndex, 3)
-			objSetPos(objIndex, 35, 46)
-		end}
-		objScript{objIndex=0, block=true, cb=|objIndex|do
-			objSetSpeed(objIndex, 3)
-			objSetPos(objIndex, 36, 48)
-		end}
-		fadeIn()
-		objScript{objIndex=20, cb=|objIndex|do
-			objSetDir(objIndex, 3)
-			sleep(120/15)
-			objSetDir(objIndex, 2)
-			sleep(12/15)
-			objSetDir(objIndex, 1)
-			sleep(6/15)
-			objDisableAnimation(objIndex)
-			repeat
-				objJump(objIndex)
-				objSetDir(objIndex, 1)
-				objAction(objIndex, 15, true)
-				sleep(3/15)
-			until false
-		end}
-		objScript{objIndex=48, cb=|objIndex|do
-			objSetSpeed(objIndex, 3)
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 8)
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 3, 3)
-			objSetSpeed(objIndex, 1)
-			objMove(objIndex, 3, 1)
+		if mapFlagGet(436) then break end
+	end
+	waitForDialogWindow()
+	sleep(1/2)
+	objScript{objIndex=4, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 6)
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 6)
+		objMoveDiag(objIndex, 6)
+		repeat
 			objMove(objIndex, 1, 1)
-			objSetSpeed(objIndex, 2)
+		until false
+	end}
+	sleep(6/4)
+	dialog("[EDGAR]: [TERRA],\nthere's someone I'd like you to meet…!", {async=true})
+	for i=1,255 do
+		sleep(1/60)
+		if mapFlagGet(436) then break end
+	end
+	waitForDialogWindow()
+	sleep(1/4)
+	objScript{objIndex=1, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 2)
+		objSetSpeed(objIndex, 3)
+		repeat
 			objMove(objIndex, 1, 1)
-			objSetSpeed(objIndex, 3)
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 3)
-		end}
-		objScript{objIndex=4, cb=|objIndex|do
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 4)
-			objMoveDiag(objIndex, 9)
-			objMoveDiag(objIndex, 2)
-			objMove(objIndex, 2, 1)
-			objMoveDiag(objIndex, 6)
-			objMoveDiag(objIndex, 6)
-			objMove(objIndex, 1, 8)
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 1, 4)
-			objSetSpeed(objIndex, 3)
-			objMove(objIndex, 1, 4)
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 8)
-		end}
-		objScript{objIndex=1, cb=|objIndex|do
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 6)
-			objMoveDiag(objIndex, 8)
-			objMove(objIndex, 2, 2)
-			objMoveDiag(objIndex, 7)
-			objMoveDiag(objIndex, 6)
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 8)
-		end}
-		objScript{objIndex=0, cb=|objIndex|do
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 6)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 8)
-			objMoveDiag(objIndex, 7)
-			objMoveDiag(objIndex, 1)
-			objMoveDiag(objIndex, 6)
-			objMove(objIndex, 1, 1)
-			objSetSpeed(objIndex, 2)
-			objMoveDiag(objIndex, 5)
-			objMove(objIndex, 1, 2)
-			objSetSpeed(objIndex, 3)
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 8)
-			objMove(objIndex, 1, 6)
-		end}
-		sleep(3/4)
-		dialog("[EDGAR]: Bravo, Figaro!!! [SLEEP 3][KEYPRESS][END]", {bottomOfScreen=true})
-		objWaitFor(0)
-		fadeOutSong{speed=64}
-		dialog("KEFKA: Son of a submariner!\nThey'll pay for this…", {bottomOfScreen=true})
-		sleep(1)
-		objWaitFor(48)
-		setMap{mapIndex=56, zUpper=true, dir=2, pos={0x11, 0x07}, noFadeIn=true}
-		spcInterrupt(0x383f10)
-		objScript{objIndex=4, cb=|objIndex|do
-			objSetPos(objIndex, 9, 8)
-			objSetSpeed(objIndex, 3)
-		end}
-		objScript{objIndex=1, cb=|objIndex|do
-			objSetPos(objIndex, 11, 9)
-			objSetSpeed(objIndex, 3)
-		end}
-		objScript{objIndex=0, block=true, cb=|objIndex|do
-			objSetPos(objIndex, 8, 10)
-			objSetSpeed(objIndex, 3)
-		end}
-		fadeIn()
-		objScript{objIndex=4, cb=|objIndex|do
-			objMove(objIndex, 1, 8)
-			repeat
-				objMove(objIndex, 1, 1)
-			until false
-		end}
-		objScript{objIndex=1, cb=|objIndex|do
-			objMove(objIndex, 1, 8)
-			repeat
-				objMove(objIndex, 1, 1)
-			until false
-		end}
-		objScript{objIndex=0, cb=|objIndex|do
-			objMove(objIndex, 1, 8)
-			repeat
-				objMove(objIndex, 1, 1)
-			until false
-		end}
-		objScript{objIndex=48, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 1, 8)
-			objSetSpeed(objIndex, 3)
-			repeat
-				objMove(objIndex, 1, 1)
-			until false
-		end}
-		sleep(3/4)
-		dialog"[LOCKE]: This is great! [SLEEP 6][KEYPRESS][END]"
-		sleep(2)
-		dialog("[TERRA]: Was that a bad person? [SLEEP 4][KEYPRESS]\nI… [PAUSE]I'm scared…[END]", {async=true})
-		for i=1,255 do
-			sleep(1/60)
-			if mapFlagGet(436) then break end
-		end
-		waitForDialogWindow()
-		sleep(1/2)
-		objScript{objIndex=4, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			objMoveDiag(objIndex, 6)
-			objSetSpeed(objIndex, 3)
-			objMoveDiag(objIndex, 6)
-			objMoveDiag(objIndex, 6)
-			repeat
-				objMove(objIndex, 1, 1)
-			until false
-		end}
-		sleep(6/4)
-		dialog("[EDGAR]: [TERRA],\nthere's someone I'd like you to meet…!", {async=true})
-		for i=1,255 do
-			sleep(1/60)
-			if mapFlagGet(436) then break end
-		end
-		waitForDialogWindow()
-		sleep(1/4)
-		objScript{objIndex=1, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 1, 2)
-			objSetSpeed(objIndex, 3)
-			repeat
-				objMove(objIndex, 1, 1)
-			until false
-		end}
-		sleep(1/2)
-		dialog"[LOCKE]: We're members of the Returners.[CLEAR][EDGAR]: Our mentor, Banon, would certainly like to meet you.[CLEAR]“Magic” is going to be the key to winning this war."
-		sleep(1/2)
-		dialog"[TERRA]: “Magic”…"
-		sleep(1/2)
-		dialog"[EDGAR]: [TERRA] has magical powers. That Esper seemed to…react to her. Can there be some connection?[CLEAR][TERRA]: I haven't the foggiest! It just seems natural to me that I have the use of this power…"
-		sleep(1/4)
-		dialog("[EDGAR]: But no HUMAN is born with the powers you seem to have, and…", {async=true})
-		for i=1,255 do
-			sleep(1/60)
-			if mapFlagGet(436) then break end
-		end
-		waitForDialogWindow()
-		fadeOutSong{speed=128}
-		objScript{objIndex=48, cb=|objIndex|do
-			objMove(objIndex, 1, 4)
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 1, 2)
-			objSetSpeed(objIndex, 1)
-			objMove(objIndex, 1, 1)
-			sleep(3/15)
-			objSetSpeed(objIndex, 0)
-			objMove(objIndex, 3, 1)
-			objSetSpeed(objIndex, 1)
-			objMove(objIndex, 3, 3)
-			objSetSpeed(objIndex, 0)
-			objMove(objIndex, 3, 2)
-		end}
-		objScript{objIndex=1, cb=|objIndex|do
-			objMove(objIndex, 1, 8)
-			objSetSpeed(objIndex, 2)
-			objMoveDiag(objIndex, 6)
-			objSetSpeed(objIndex, 1)
-			objMoveDiag(objIndex, 1)
-			objSetSpeed(objIndex, 0)
-			objMove(objIndex, 2, 1)
-			objMoveDiag(objIndex, 2)
-			objSetSpeed(objIndex, 1)
-			objMove(objIndex, 3, 8)
-			objMoveDiag(objIndex, 9)
-			objMoveDiag(objIndex, 9)
-			objMoveDiag(objIndex, 10)
-			objMoveDiag(objIndex, 11)
-			objMove(objIndex, 0, 1)
-			objMoveDiag(objIndex, 4)
-			objMove(objIndex, 1, 1)
-			objMoveDiag(objIndex, 6)
-		end}
-		objScript{objIndex=0, cb=|objIndex|do
-			objSetSpeed(objIndex, 1)
-			objMove(objIndex, 1, 1)
-			objSetSpeed(objIndex, 0)
-			objMove(objIndex, 1, 1)
-		end}
-		objScript{objIndex=4, block=true, cb=|objIndex|do
-			objMove(objIndex, 1, 8)
-			objSetSpeed(objIndex, 2)
-			objMoveDiag(objIndex, 5)
-			objSetSpeed(objIndex, 1)
-			objMoveDiag(objIndex, 0)
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 0, 1)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 10)
-			objSetSpeed(objIndex, 1)
-			objMove(objIndex, 3, 2)
-			objMoveDiag(objIndex, 9)
-			objSetSpeed(objIndex, 0)
-			objMoveDiag(objIndex, 2)
-			objSetDir(objIndex, 2)
-		end}
-		playSong(5)
-		sleep(6/4)
-		dialog"[EDGAR]: I apologize.\n[TERRA]: What should I do…?[CLEAR][EDGAR]: I'm sure the Empire is going to come after you…[CLEAR]If they get their hands on you again, the world's finished…[CLEAR][TERRA], you want to understand your own powers, right?"
-		objScript{objIndex=4, block=true, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 1, 2)
-			objMove(objIndex, 2, 2)
-			objSetDir(objIndex, 3)
-		end}
-		dialog"[EDGAR]: Then I think we need to consult with Banon.[CLEAR][TERRA]: ……"
-		objWaitFor(1)
-		objWaitFor(48)
-		dialog"[LOCKE]: Please…"
-		objScript{objIndex=0, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 2)
-		end}
-		objScript{objIndex=4, block=true, cb=|objIndex|do
-			objMoveDiag(objIndex, 1)
-			objMove(objIndex, 2, 1)
-			objSetDir(objIndex, 3)
-		end}
-		dialog"[EDGAR]: OK!\nTo the south there's a cave that leads to South Figaro."
-		sleep(1/2)
-		fadeOut()
-		waitForFade()
-		setScreenLocked(false)
-		objSetVehicle(4, 0, false)
-		objSetVehicle(1, 0, false)
-		objSetVehicle(0, 0, false)
-		mapFlagSet(779, true)
-		mapFlagSet(264, true)
-		mapFlagSet(222, false)
-		PartyHideAllExceptLeaderAndGiveUserControl()
-		setMap{mapIndex=0, dir=2, pos={0x41, 0x4d}, vehicle=2, async=true}
-		miniMapVisible = false
-	end -- return
+		until false
+	end}
+	sleep(1/2)
+	dialog"[LOCKE]: We're members of the Returners.[CLEAR][EDGAR]: Our mentor, Banon, would certainly like to meet you.[CLEAR]“Magic” is going to be the key to winning this war."
+	sleep(1/2)
+	dialog"[TERRA]: “Magic”…"
+	sleep(1/2)
+	dialog"[EDGAR]: [TERRA] has magical powers. That Esper seemed to…react to her. Can there be some connection?[CLEAR][TERRA]: I haven't the foggiest! It just seems natural to me that I have the use of this power…"
+	sleep(1/4)
+	dialog("[EDGAR]: But no HUMAN is born with the powers you seem to have, and…", {async=true})
+	for i=1,255 do
+		sleep(1/60)
+		if mapFlagGet(436) then break end
+	end
+	waitForDialogWindow()
+	fadeOutSong{speed=128}
+	objScript{objIndex=48, cb=|objIndex|do
+		objMove(objIndex, 1, 4)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 2)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 1, 1)
+		sleep(3/15)
+		objSetSpeed(objIndex, 0)
+		objMove(objIndex, 3, 1)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 3)
+		objSetSpeed(objIndex, 0)
+		objMove(objIndex, 3, 2)
+	end}
+	objScript{objIndex=1, cb=|objIndex|do
+		objMove(objIndex, 1, 8)
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 6)
+		objSetSpeed(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objSetSpeed(objIndex, 0)
+		objMove(objIndex, 2, 1)
+		objMoveDiag(objIndex, 2)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 8)
+		objMoveDiag(objIndex, 9)
+		objMoveDiag(objIndex, 9)
+		objMoveDiag(objIndex, 10)
+		objMoveDiag(objIndex, 11)
+		objMove(objIndex, 0, 1)
+		objMoveDiag(objIndex, 4)
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 6)
+	end}
+	objScript{objIndex=0, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 1, 1)
+		objSetSpeed(objIndex, 0)
+		objMove(objIndex, 1, 1)
+	end}
+	objScript{objIndex=4, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 8)
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 5)
+		objSetSpeed(objIndex, 1)
+		objMoveDiag(objIndex, 0)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 1)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 10)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 2)
+		objMoveDiag(objIndex, 9)
+		objSetSpeed(objIndex, 0)
+		objMoveDiag(objIndex, 2)
+		objSetDir(objIndex, 2)
+	end}
+	playSong(5)
+	sleep(6/4)
+	dialog"[EDGAR]: I apologize.\n[TERRA]: What should I do…?[CLEAR][EDGAR]: I'm sure the Empire is going to come after you…[CLEAR]If they get their hands on you again, the world's finished…[CLEAR][TERRA], you want to understand your own powers, right?"
+	objScript{objIndex=4, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 2)
+		objMove(objIndex, 2, 2)
+		objSetDir(objIndex, 3)
+	end}
+	dialog"[EDGAR]: Then I think we need to consult with Banon.[CLEAR][TERRA]: ……"
+	objWaitFor(1)
+	objWaitFor(48)
+	dialog"[LOCKE]: Please…"
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=4, block=true, cb=|objIndex|do
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 2, 1)
+		objSetDir(objIndex, 3)
+	end}
+	dialog"[EDGAR]: OK!\nTo the south there's a cave that leads to South Figaro."
+	sleep(1/2)
+	fadeOut()
+	waitForFade()
+	setScreenLocked(false)
+	objSetVehicle(4, 0, false)
+	objSetVehicle(1, 0, false)
+	objSetVehicle(0, 0, false)
+	mapFlagSet(779, true)
+	mapFlagSet(264, true)
+	mapFlagSet(222, false)
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setMap{mapIndex=0, dir=2, pos={0x41, 0x4d}, vehicle=2, async=true}
+	miniMapVisible = false
 end
 
 -- also called by map58_npc1 & map58_npc2 ... figaro castle common?

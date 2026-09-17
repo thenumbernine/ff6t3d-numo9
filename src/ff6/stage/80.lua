@@ -24,7 +24,7 @@ return {
 			npcFlag = 0,
 			dirIndex = getDirFromFF6(1),
 			walkSpeed = getWalkSpeedFromFF6(0),
-			eventVehicle = vehicleNameForIndex[1],
+			eventVehicle = vehicleNames[1],
 			vehicleHideRider = true,
 			onAct = |...| npcAct("map80_npc0", ...)
 		}

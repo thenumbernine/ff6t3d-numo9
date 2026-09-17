@@ -516,6 +516,15 @@ end
 
 gameState.objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
 
+
+-- put this somehwere else maybe? idk?
+-- used in eventEnv's objSetVehicle
+-- and in stageEnv's NPC init
+local vehicleNames = gameState.vehicleNames := {'chocobo', 'magitek', 'raft'}
+
+-- separate table for setMap w/ args.vehicle
+local setMapVehicleNames = {'airship', 'chocobo'}
+
 -- defaults:
 local vec2 = require 'vec.vec2'
 gameState.parentMapIndex = 0
@@ -684,6 +693,16 @@ end
 		end
 	end
 
+	if args.vehicle then
+		-- set on the leader?
+		-- set on the whole party?
+		for _,e in ipairs(client.army.ents) do
+			--e.vehicle?
+			e.eventVehicle = setMapVehicleNames[args.vehicle]
+			e.vehicleHideRider = false	-- right?
+		end
+	end
+
 	if args.showDestName
 	and gameState.currentStage.originalName
 	then
@@ -736,11 +755,6 @@ end
 		events['map'..mapIndex..'_start']?()
 	end
 end
-
--- put this somehwere else maybe? idk?
--- used in eventEnv's objSetVehicle
--- and in stageEnv's NPC init
-gameState.vehicleNameForIndex = {'chocobo', 'magitek', 'raft'}
 
 _G.GS = gameState	-- debugging
 

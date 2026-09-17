@@ -61,7 +61,7 @@ return {
 			npcFlag = 811,
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(3),
-			eventVehicle = vehicleNameForIndex[2],
+			eventVehicle = vehicleNames[2],
 			onAct = |...| npcAct("map243_npc3", ...)
 		}
 		-- maps[243].npcs[4] = {script=0x28782, palette=0x1, flag=0x32b, vramAddr=0x02, hflip=true, masterNPC=0x07, masterOffset=0x4, isSlave=true, x=0x12, showRider_or_specialGraphics=true, y=0x0e, speed=0x3, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x2, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -74,7 +74,7 @@ return {
 			npcFlag = 811,
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(3),
-			eventVehicle = vehicleNameForIndex[2],
+			eventVehicle = vehicleNames[2],
 			onAct = |...| npcAct("map243_npc4", ...)
 		}
 		-- maps[243].npcs[5] = {script=0x05eb3, palette=0x1, flag=0x32c, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x0c, y=0x0d, speed=0x3, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -111,7 +111,7 @@ return {
 			npcFlag = 820,
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(3),
-			eventVehicle = vehicleNameForIndex[2],
+			eventVehicle = vehicleNames[2],
 			onAct = |...| npcAct("map243_npc7", ...)
 		}
 		-- maps[243].npcs[8] = {script=0x28782, palette=0x1, flag=0x334, vramAddr=0x02, hflip=true, masterNPC=0x07, masterOffset=0x4, isSlave=true, x=0x12, showRider_or_specialGraphics=true, y=0x0e, speed=0x3, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x2, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -124,7 +124,7 @@ return {
 			npcFlag = 820,
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(3),
-			eventVehicle = vehicleNameForIndex[2],
+			eventVehicle = vehicleNames[2],
 			onAct = |...| npcAct("map243_npc8", ...)
 		}
 

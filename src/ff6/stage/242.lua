@@ -146,7 +146,7 @@ return {
 			npcFlag = 811,
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(1),
-			eventVehicle = vehicleNameForIndex[2],
+			eventVehicle = vehicleNames[2],
 			onAct = |...| npcAct("map242_npc10", ...)
 		}
 		-- maps[242].npcs[11] = {script=0x2941e, palette=0x1, flag=0x32b, vramAddr=0x1e, masterNPC=0x14, masterOffset=0x4, isSlave=true, x=0x22, showRider_or_specialGraphics=true, y=0x06, speed=0x1, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x2, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
@@ -159,7 +159,7 @@ return {
 			npcFlag = 811,
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(1),
-			eventVehicle = vehicleNameForIndex[2],
+			eventVehicle = vehicleNames[2],
 			onAct = |...| npcAct("map242_npc11", ...)
 		}
 		-- maps[242].npcs[12] = {script=0x2941e, palette=0x1, flag=0x32b, vramAddr=0x1e, masterNPC=0x14, masterOffset=0x4, isSlave=true, x=0x18, showRider_or_specialGraphics=true, y=0x0e, speed=0x1, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x2, direction_or_type=0x2, layerPriority=0x2, animation=0x0}
@@ -172,7 +172,7 @@ return {
 			npcFlag = 811,
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(1),
-			eventVehicle = vehicleNameForIndex[2],
+			eventVehicle = vehicleNames[2],
 			onAct = |...| npcAct("map242_npc12", ...)
 		}
 		-- maps[242].npcs[13] = {script=0x2941e, palette=0x1, flag=0x32b, vramAddr=0x1e, masterNPC=0x14, masterOffset=0x4, isSlave=true, x=0x22, showRider_or_specialGraphics=true, y=0x0e, speed=0x1, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x2, direction_or_type=0x2, layerPriority=0x2, animation=0x0}
@@ -185,7 +185,7 @@ return {
 			npcFlag = 811,
 			dirIndex = getDirFromFF6(2),
 			walkSpeed = getWalkSpeedFromFF6(1),
-			eventVehicle = vehicleNameForIndex[2],
+			eventVehicle = vehicleNames[2],
 			onAct = |...| npcAct("map242_npc13", ...)
 		}
 		-- maps[242].npcs[14] = {script=0x293e8, palette=0x1, flag=0x32b, vramAddr=0x68, hflip=true, masterNPC=0x13, masterOffset=0x4, isSlave=true, x=0x16, y=0x15, speed=0x2, graphics=14, movement=0x3, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}

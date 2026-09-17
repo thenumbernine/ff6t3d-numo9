@@ -251,6 +251,8 @@ scene.updateClient = |:, client|do
 				end
 			else
 				-- not-manual means view-ent tracks client?
+-- (maybe not?)
+-- (maybe disabling this fixes camera problems in figaro?)
 				local army = client and client.army
 				local leader = army and army.leader
 				if leader then
@@ -261,6 +263,9 @@ scene.updateClient = |:, client|do
 		end
 	else
 		-- not in script? copy the leader's pos to the view pos?
+		-- without this, narshe first time you try to walk thru gate
+		-- and the guard say "who might you be?"
+		-- the cam is messed up without this
 		local army = client and client.army
 		local leader = army and army.leader
 		if leader then

@@ -272,7 +272,7 @@ these are all outside vs inside flags:
 			--]]
 		else
 			if n.vehicle_or_speed ~= 0 then
-				f:write('\t\t\t', 'eventVehicle = vehicleNameForIndex['..n.vehicle_or_speed..'],\n')
+				f:write('\t\t\t', 'eventVehicle = vehicleNames['..n.vehicle_or_speed..'],\n')
 				if n.showRider_or_specialGraphics == 0 then
 					f:write('\t\t\t', 'vehicleHideRider = true,\n')
 				end

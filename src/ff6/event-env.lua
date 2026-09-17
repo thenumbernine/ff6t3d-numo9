@@ -929,7 +929,7 @@ print('objSetVehicle', objIndex, vehicleIndex, showRider)
 	-- this is separate, for event-scripts, not for battle.
 	-- npcs will use this for vehicles
 	-- chars will use this for vehicles mid-event-script, and status for vehicles out-of-event-script
-	obj.eventVehicle = gameState.vehicleNameForIndex[vehicleIndex]
+	obj.eventVehicle = gameState.vehicleNames[vehicleIndex]
 
 	-- is this "show rider" flag, or is this really "objSetVisible" flag?
 	-- is this always 'false' for vehicle==0?
