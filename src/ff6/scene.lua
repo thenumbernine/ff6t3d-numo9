@@ -251,14 +251,23 @@ scene.updateClient = |:, client|do
 				end
 			else
 				-- not-manual means view-ent tracks client?
-				local leader = client?.army?.leader
+				local army = client and client.army
+				local leader = army and army.leader
 				if leader then
 					gameState.view:setStandPos(leader.standPos:unpack())
 				end
 				--]]
 			end
 		end
+	else
+		-- not in script? copy the leader's pos to the view pos?
+		local army = client and client.army
+		local leader = army and army.leader
+		if leader then
+			gameState.view:setStandPos(leader.standPos:unpack())
+		end
 	end
+
 	if gameState.shakeEndTime then
 		if gameState.shakeEndTime < time() then
 			gameState.shakeEndTime = nil
