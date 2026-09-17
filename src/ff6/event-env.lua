@@ -1159,9 +1159,9 @@ fadeTo = |dt, fadeEnd|do
 	-- so go ahead and do that anyways?
 	fadeThread = gameState.client:fork(|| do
 		while true do
-			local f = (time() - startTime) / dt
+			local f = math.clamp((time() - startTime) / dt, 0, 1)
 			fadeAmount = math.mix(fadeStart, fadeEnd, f)
-			if f > 1 then return end
+			if f => 1 then return end
 			yield()
 		end
 	end)

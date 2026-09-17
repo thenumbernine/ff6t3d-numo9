@@ -81,6 +81,8 @@ Entity.init = |:,args| do
 	-- this is the npc / event-script vehicle, which can be chocobo/magitek/raft
 	self.eventVehicle = args.eventVehicle
 
+	self.vehicleHideRider = args.vehicleHideRider
+
 	self.name = args.name ?? self.name
 
 	self.seq = args.seq
@@ -476,6 +478,7 @@ end
 		spriteHeight = frame.spriteHeight
 	end
 
+	local hide
 	local vehicle = self.vehicle or self.eventVehicle
 	if vehicle then
 		local frame, hflip = animGetFrame(anims[vehicle], self.seq, self.frameIndex, viewRelAngle)
@@ -499,23 +502,26 @@ end
 			poke(ramaddr'paletteBlobIndex', 0)
 		end
 		mattrans(0, -1.5, 1e-3)
+		hide = self.vehicleHideRider
 	end
 
 	if spriteIndex then
-		poke(ramaddr'paletteBlobIndex', self.palette or 0)
-		-- left should be left
-		-- but because i flipped the coordinate system from left-hand to right-hand
-		-- now everything is mirrored
-		-- so to get left, we have to apply mirror to what is normal left
-		spr(spriteIndex,
-			self.spriteScale.x * 4 * spriteWidth / 16,
-			-self.spriteScale.y * 8 * spriteHeight / 16,
-			spriteWidth, spriteHeight,
-			hflip and 1 or 0,
-			-self.spriteScale.x / 16, self.spriteScale.y / 16,
-			self.paletteOffset
-		)
-		poke(ramaddr'paletteBlobIndex', 0)
+		if not hide then
+			poke(ramaddr'paletteBlobIndex', self.palette or 0)
+			-- left should be left
+			-- but because i flipped the coordinate system from left-hand to right-hand
+			-- now everything is mirrored
+			-- so to get left, we have to apply mirror to what is normal left
+			spr(spriteIndex,
+				self.spriteScale.x * 4 * spriteWidth / 16,
+				-self.spriteScale.y * 8 * spriteHeight / 16,
+				spriteWidth, spriteHeight,
+				hflip and 1 or 0,
+				-self.spriteScale.x / 16, self.spriteScale.y / 16,
+				self.paletteOffset
+			)
+			poke(ramaddr'paletteBlobIndex', 0)
+		end
 	elseif self.voxelIndex then
 		matpush()
 		mattrans(-.5, -.5, 0)
