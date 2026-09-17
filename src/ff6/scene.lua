@@ -220,21 +220,42 @@ end
 
 -- TODO just do a drawThread?
 scene.updateClient = |:, client|do
-	-- manual update view until I do this in client.lua ...
-	-- wait when will the gameState.view not exist?
-	--  only if we are after Client:load() and before scene:startClient() ....
-	if gameState.view then
-		if client.view.manual then
-			-- don't constantly overwrite destCenter if we're in a TileWindow
-			if client.view.manual ~= 'TileWindow' then
-				-- manual means client tracks view-ent
-				client.view.destCenter:set(gameState.view.pos)
-			end
-		else
-			-- not-manual means view-ent tracks client?
-			local leader = client?.army?.leader
-			if leader then
-				gameState.view:setStandPos(leader.standPos:unpack())
+	if eventEnv.eventIsRunning() then
+		-- manual update view until I do this in client.lua ...
+		-- wait when will the gameState.view not exist?
+		--  only if we are after Client:load() and before scene:startClient() ....
+		if gameState.view then
+			if client.view.manual then
+				-- don't constantly overwrite destCenter if we're in a TileWindow
+				if client.view.manual ~= 'TileWindow' then
+					-- manual means client tracks view-ent
+					client.view.destCenter:set(gameState.view.pos)
+				end
+			elseif eventEnv.mapPartyChars
+			and #eventEnv.mapPartyChars > 0
+			then
+				-- are we supposed to be tracking someone mid-event?
+				-- btw how often does this reset?
+				-- does it clear after every event or something?
+				local leader = gameState.characters[1+eventEnv.mapPartyChars[1]]
+				if leader then
+					client.view.destCenter:set(leader.pos)
+					gameState.view:setStandPos(leader.standPos:unpack())
+				end
+				-- the non-leaders should copy position over as well?
+				for j=2,#eventEnv.mapPartyChars do
+					local ch = gameState.characters[1+eventEnv.mapPartyChars[j]]
+					if ch and ch.hidden then
+						ch:setPos(leader.pos)
+					end
+				end
+			else
+				-- not-manual means view-ent tracks client?
+				local leader = client?.army?.leader
+				if leader then
+					gameState.view:setStandPos(leader.standPos:unpack())
+				end
+				--]]
 			end
 		end
 	end

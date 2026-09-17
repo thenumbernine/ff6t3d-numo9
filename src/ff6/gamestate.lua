@@ -215,8 +215,10 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 
 -- map flag getter
 -- this is its own function because some flags double as vars, so I'll need to conditionally read/write their values
-local mapFlagSet = gameState.mapFlagSet := |flagIndex, value|do
-print('mapFlagSet', flagIndex, value)
+local mapFlagSet = gameState.mapFlagSet := |flagIndex, value, silent|do
+if not silent then	-- hide any out-of-script calls
+	print('mapFlagSet', flagIndex, value)
+end
 	-- 164 is 'inWoR'
 	-- 416-431 are the 'charSwitch' options
 	if flagIndex == mapFlagIndex.partyDirUp then
@@ -734,5 +736,7 @@ end
 		events['map'..mapIndex..'_start']?()
 	end
 end
+
+_G.GS = gameState	-- debugging
 
 return gameState

@@ -1821,18 +1821,7 @@ Client.update = |:|do
 	) then
 		-- clear this flag every step
 		local gameState = require 'ff6.gamestate'
-		--[[ my stupid debug print prints every frame ...
-		gameState.mapFlagSet(gameState.mapFlagIndex.clearWhenPartySteps, false)
-		-]]
-		-- [[ so this instead for now ...
-		do
-			local flagIndex = gameState.mapFlagIndex.clearWhenPartySteps
-			local k = flagIndex>>3
-			local mask = 1<<(flagIndex&7)
-			gameState.mapFlagBytes[k] ??= 0
-			gameState.mapFlagBytes[k] &= ~mask
-		end
-		--]]
+		gameState.mapFlagSet(gameState.mapFlagIndex.clearWhenPartySteps, false, true)
 
 		if stage.onClientStep then
 			stage:onClientStep(ent)
@@ -1896,7 +1885,20 @@ Client.render = |:|do
 	local clientEnt = self.army.currentEnt or self.army.leader
 	local stage = clientEnt and clientEnt.stage or (scene and scene.stage)	-- TODO make this :getStage()
 	if not view.manual and clientEnt then
-		view.destCenter:set(clientEnt.pos)
+		-- if we're running an event
+		-- and it requested partySetChars() as to who (mid-event) the view should track
+		-- then don't track the clientEnt aka battle-party leader
+		local eventEnv = require 'ff6.event-env'
+		if eventEnv.eventIsRunning()
+		and eventEnv.mapPartyChars
+		and #eventEnv.mapPartyChars > 0
+		then
+			-- then track the mapPartyChars leader
+			-- this is done in ff6.scene.updateClient
+		else
+			-- do track the leader
+			view.destCenter:set(clientEnt.pos)
+		end
 	end
 	view:setup()
 

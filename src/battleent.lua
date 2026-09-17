@@ -824,7 +824,7 @@ end
 
 BattleEnt.canEquip = |:, field, item| do
 --trace('trying to equip', item and item.name, 'type', item and item.type, 'on', field)
-	if not self.equipFields:find(field) then
+	if not self.equipFields:findi(field) then
 		error("tried to set equip on bad field"..tostring(field))
 	end
 
@@ -943,7 +943,7 @@ this does not move the previous item from the equip field to the inventory
 BattleEnt.setEquip = |:, field, item| do
 	if item then assert.is(item, Item) end
 
-	if not self.equipFields:find(field) then
+	if not self.equipFields:findi(field) then
 		error("tried to set equip on bad field"..tostring(field))
 	end
 
@@ -1150,7 +1150,7 @@ BattleEnt.update = |:| do
 	else
 		local leader = self.army.leader
 		if leader ~= self then
-			local i = self.army.ents:find(self)
+			local i = self.army.ents:findi(self)
 			assert.gt(i, 1)
 			local followme = assert(self.army.ents[i-1])
 
@@ -1387,7 +1387,7 @@ BattleEnt.recruitableOnAct = |ent, otherEnt, client| do
 
 	-- if we're in our client's current-army's ents then do nothing, cuz we're following
 	-- otherwise, if we're a client, but in a dif army, then let him choose to steal us to the clients current army
-	if client.army.ents:find(ent) then return end
+	if client.army.ents:findi(ent) then return end
 
 	fork(||do
 		local pushWanderIdle = ent.wanderIdle

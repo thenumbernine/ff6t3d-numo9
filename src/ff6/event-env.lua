@@ -413,6 +413,10 @@ setCharSwitchFlags=|cond|do
 	end
 end
 
+-- tracks which characters the script cutscenes want to track the view
+-- (separate of the battle, which is handled by charSetParty.  not confusing at all.)
+--mapPartyChars = {}
+
 --[[
 this is different from charSetParty ...
 what does it even do?
@@ -432,12 +436,19 @@ TODO in cyan's intro cutscene it only uses partySetChars(255, 2, 255, 255)
 TODO ... is it true that this will always be a permutation of the current party?  no.
 This sets what chars are in the party ... on map.
 charSetParty sets what chars are in the party ... in-menu / battle.
+
+I think this is just a list of who should be actively tracking the leader during script
 --]]
 partySetChars = |...|do
-print('partySetChars{'..table.concat{..., ','}..'} when party #'..gameState.currentPartyIndex..' was {'
+print('partySetChars{'..table{...}:concat','..'} when party #'..gameState.currentPartyIndex..' was {'
 	..table.concat(gameState.partyCharIndexes[gameState.currentPartyIndex], ',')..'}'
 )
-	--partyCharacterIndexes = {...}
+	mapPartyChars = {...}
+	for i=#mapPartyChars,1,-1 do
+		if mapPartyChars[i] == 255 then
+			table.remove(mapPartyChars, i)
+		end
+	end
 	--[[ first remove all in currentPartyIndex
 	for i=1,4 do
 		party_moveCharTo(gameState.partyCharIndexes[gameState.currentPartyIndex][i], 4)
@@ -1254,11 +1265,20 @@ print('dialog', text)
 		local Window = require 'window'
 		local win
 
+		-- meant to fix the intro [KEYPRESS][END] that should auto close, but it's not working
+		local keypressCmd = 0
+
 		local doneWithText
 		local waitingForPause
 		local waitForPause = ||do
 			waitingForPause = true
-			repeat yield() until not waitingForPause
+			repeat
+				yield()
+				if keypressCmd > 0 then
+					keypressCmd -= 1
+					waitingForPause = nil
+				end
+			until not waitingForPause
 		end
 		local buttonPress = ||do
 			if waitingForPause then
@@ -1381,15 +1401,16 @@ assert.index(win.lines, currentLine)
 			elseif match'%[KEYPRESS%]' then
 				-- this isn't wait-for-keypress ... ?
 				-- this is is issue-keypress so that the next [END] won't wait?
-				--waitForPause()
-				waitingForPause = false
+				keypressCmd += 1
 			elseif match'%[KEYPRESS (%d+)%]' then
 				-- what is the arg of [KEYPRESS #]?  the key?
 				-- and how come there's always a [KEYPRESS] following?
+				-- how come intro script has [KEYPRESS 24][KEYPRESS] ?
 				sleep(
 					(assert(tonumber(last[3]), "failed to parse number from "..text:sub(last[1], last[2])))
 					/ 60
 				)
+				keypressCmd += 1
 			elseif match'%[SLEEP (%d+)%]' then
 				-- sleep in frames or 2x or 4x frames?
 				sleep(
@@ -1702,16 +1723,18 @@ end
 eventThreads = table()
 
 -- returns true/false if any eventThreads are running
+-- TODO can I now use mapFlagGet(mapFlagIndex.mapEventRunning)
 eventIsRunning = ||do
-	-- remove all dead threads
+	-- remove dead threads as we go...
 	for i=#eventThreads,1,-1 do
 		local th = eventThreads[i]
 		if coroutine.status(th) == 'dead' then
 			eventThreads:remove(i)
+		else
+			-- found a not-dead eventThread ...
+			return true
 		end
 	end
-	-- see if there's any left
-	return #eventThreads > 0
 end
 
 -- here and in ff6/scene.lua's mainThread ...
@@ -1734,14 +1757,26 @@ runEvent = |func| do
 		--]]
 		-- technicality, idk that it is ever read in script...
 		-- but I don't want the mapFlagSet debug spam so I'll keep it disabled.
-		--mapFlagSet(mapFlagIndex.mapEventRunning, true)
+		mapFlagSet(mapFlagIndex.mapEventRunning, true, true)
 		scriptStopUserControl()	-- disables client, disables further touches ...
 		xpcall(func, |err| print(err..'\n'..traceback()))
 		scriptStartUserControl()
-		--mapFlagSet(mapFlagIndex.mapEventRunning, false)
+
+		-- only if it's the last event ...
+		if #eventThreads == 1 then
+			mapFlagSet(mapFlagIndex.mapEventRunning, false, true)
+
+			-- clear script-map-party-tracking and reset it back to party-leader default?
+			-- TODO should this be here?
+			-- if Lete river uses this and lete river has battles, and after-battle calls this ...
+			---   then this shouldn't be here, have it at end of script or maybe nowhere?
+			mapPartyChars = nil
+		end
 	end)
 	eventThreads:insert(th)
 	return th
 end
+
+_G.EV = env	-- debugging
 
 return env
