@@ -115,7 +115,11 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	rareItem_pendant = 483,
 
 	localControl = 496,			-- 16 flags, 496-511 = local control flags
+	-- (localControl needs to be 'false' for sabin's house npc to talk to you)
 	-- (localControl needs to be 'false' for the phantom train caboose scene to play out...)
+	-- local to what?
+	-- should I clear on map change? clear on battle?
+	-- clear on event stop (no, because then all the events that test for its existence would be moot)
 
 	-- 559 affects Narshe
 	-- 569 affects Narshe
@@ -739,6 +743,11 @@ end
 		require 'ff6.event-env'.fadeThread = nil
 		require 'ff6.event-env'.fadeAmount = 0
 		--]]
+	end
+
+	-- when are local control flags cleared?
+	for i=0,15 do
+		mapFlagSet(mapFlagIndex.localControl+i, false)
 	end
 
 	--[[

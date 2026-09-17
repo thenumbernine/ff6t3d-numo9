@@ -251,8 +251,8 @@ scene.updateClient = |:, client|do
 				end
 			else
 				-- not-manual means view-ent tracks client?
--- (maybe not?)
--- (maybe disabling this fixes camera problems in figaro?)
+				-- (maybe not?)
+				-- (maybe disabling this fixes camera problems in figaro?)
 				local army = client and client.army
 				local leader = army and army.leader
 				if leader then
