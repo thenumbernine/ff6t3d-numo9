@@ -3,7 +3,7 @@ local Stage = require 'stage'
 local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
 
-local mapAuxInfo = require 'ff6.autogen-stage-auxinfo'
+local mapAuxInfo = require 'ff6.autogen-stage-aux'
 
 local AutogenStage = Stage:subclass()
 

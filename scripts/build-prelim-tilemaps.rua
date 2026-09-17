@@ -32,11 +32,6 @@ local tile44to55 = |index| (
 
 local numsuffix = |i| i==0 and '' or i
 
--- set this to output voxelmaps ... but you need 2 per map to support the 2 tilesheets per map (1 per layer) ...
---local outputMethod = 'voxelmap'
--- set this to output tilemaps
-local outputMethod = 'tilemap'
-
 
 local voxelmapIndex = 28	-- start of autogen voxelmaps
 local sheetIndex = 35	-- 35 = start of autogen voxelmap sheets
@@ -108,8 +103,6 @@ for mapIndex=0,game.countof(game.maps)-1 do
 				-- size-in-tiles
 				local size = vec2i(16, 16)
 				local sheetImg = Image(16 * size.x, 16 * size.y, 1, 'uint8_t'):clear()
-				local isTileTransparentTable = {} -- key 0-255
-				local tileSheetIsTransparent = true
 				local tile16x16Index = 0
 				for j=0,size.y-1 do
 					local y0 = j << 4
@@ -135,62 +128,34 @@ for mapIndex=0,game.countof(game.maps)-1 do
 								nil -- mapInfo.gfxLayer3 and mapInfo.gfxLayer3.data
 							)
 						end
-						local isTileTransparent = true
-						for y=0,15 do
-							for x=0,15 do
-								local color = palette[1+sheetImg.buffer[
-									x | x0 | ((y | y0) << 8)
-								]]
-								if (color[4] == nil or color[4] >= 128)
-								-- [[ exclude black as well?
-								and not (color[1] < 10 and color[2] < 10 and color[3] < 10)
-								--]]
-								then
-									isTileTransparent = false
-									goto gotOpaque
-								end
-							end
-						end
-::gotOpaque::
-						isTileTransparentTable[tile16x16Index] = isTileTransparent
-						if not isTileTransparent then
-							tileSheetIsTransparent = false
-						end
 						tile16x16Index += 1
 					end
 				end
-				if tileSheetIsTransparent then
-					tileSheetCacheEntry = {
-						isTransparent = true,
-					}
-					tileSheetCache[tileSheetKey] = tileSheetCacheEntry
-				else
-					sheetImg.palette = palette
-					sheetImg:save(prelimDir('sheet'..numsuffix(sheetIndex)..'.png'))
-					tileSheetCacheEntry = {
-						img = sheetImg,
-						sheetIndex = sheetIndex,
-						isTileTransparent = isTileTransparentTable,
-					}
-					tileSheetCache[tileSheetKey] = tileSheetCacheEntry
-					sheetDescFile:write(
-						"\t'generated tileset "
-						..(mapIndex < 3
-							and 'world '..mapIndex.."'"
-							or tilesetIndex
-								..' z '..zIndex
-								.." gfxs "..mapInfo!.gfxIndexes:mapi(tostring):concat' '
-								.."'"
-						)..",	-- "..sheetIndex
-						..'\n'
-					)
 
-					-- histogram of what tiles are being used by all tilemaps
-					histPerSheet[sheetIndex] ??= table()
-					tileSheetCacheEntry.hist = histPerSheet[sheetIndex]
+				sheetImg.palette = palette
+				sheetImg:save(prelimDir('sheet'..numsuffix(sheetIndex)..'.png'))
+				tileSheetCacheEntry = {
+					img = sheetImg,
+					sheetIndex = sheetIndex,
+				}
+				tileSheetCache[tileSheetKey] = tileSheetCacheEntry
+				sheetDescFile:write(
+					"\t'generated tileset "
+					..(mapIndex < 3
+						and 'world '..mapIndex.."'"
+						or tilesetIndex
+							..' z '..zIndex
+							.." gfxs "..mapInfo!.gfxIndexes:mapi(tostring):concat' '
+							.."'"
+					)..",	-- "..sheetIndex
+					..'\n'
+				)
 
-					sheetIndex += 1
-				end
+				-- histogram of what tiles are being used by all tilemaps
+				histPerSheet[sheetIndex] ??= table()
+				tileSheetCacheEntry.hist = histPerSheet[sheetIndex]
+
+				sheetIndex += 1
 			end
 			tileSheetCachePerLayer[layerIndex] ??= {}
 			tileSheetCachePerLayer[layerIndex][zIndex] = tileSheetCacheEntry
@@ -223,16 +188,6 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	--]]
 
 
-	local voxelmap
-	if outputMethod == 'voxelmap' then
-		local v = vector(Voxel, 3 + size:volume())
-		ffi.cast('vec3i*', v.v)[0] = size
-		for i=3,3+size:volume()-1 do
-			v.v[i].intval = 0	-- init to zero blank solid tile, not to -1 clear tile.
-		end
-		voxelmap = BlobVoxelMap(v:dataToStr())
-	end
-
 	-- use 'zAndLayerIndex' for voxelmap z index
 	for zAndLayerIndex,zAndLayer in ipairs(zAndLayers) do
 		local zIndex, layerIndex = table.unpack(zAndLayer)
@@ -245,15 +200,9 @@ for mapIndex=0,game.countof(game.maps)-1 do
 			print('!!! WARNING !!! missing layoutData for map '..mapIndex..' layer '..layerIndex)
 		else
 			local tileSheetCacheEntry = tileSheetCachePerLayer[layerIndex][zIndex]
-			if tileSheetCacheEntry.isTransparent then
-				print('!!! map '..mapIndex..' z='..zIndex..' layer='..layerIndex..' uses a fully transparent tile sheet!')
-			else
+			do
 				-- TODO instead of using a whole tilemap per map, use a few maps per tilemap and save in a file somewhere
-				local tilemapImg
-				if outputMethod == 'tilemap' then
-					tilemapImg = Image(256, 256, 3, 'uint8_t'):clear()
-				end
-
+				local tilemapImg = Image(256, 256, 3, 'uint8_t'):clear()
 
 				local posx, posy = 0, 0
 				if mapInfo!.layerPos[layerIndex]
@@ -266,19 +215,14 @@ for mapIndex=0,game.countof(game.maps)-1 do
 				local layoutptr = ffi.cast('uint8_t*', layoutData)
 				local layerSize = mapInfo.layerSizes[layerIndex]
 
-				local tilemapLayerIsTransparent = true
 				for y=0,tonumber(size.y)-1 do	-- from bottom to top of 2D map, per-row (important for north-facing-stairs sake)
 					for x=0,tonumber(size.x)-1 do
 						local srcX = (x - posx) % layerSize.x
 						local srcY = (y - posy) % layerSize.y
 						local tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
 
-						local isTransaprent = tileSheetCacheEntry.isTileTransparent[tile16x16Index]
-
 						local tileKey
-						if isTransaprent then
-							tileKey = 'transparent'	-- can't use a 16x16 tilemap string because no promises which palette color is the transparent one
-						else
+						do
 							-- [[ key by the tile data itself?
 							local xhi = (tile16x16Index & 0x0f) << 4
 							local yhi = tile16x16Index & 0xf0
@@ -296,62 +240,26 @@ for mapIndex=0,game.countof(game.maps)-1 do
 						tileSheetCacheEntry.hist[tileKey] = tileSheetCacheEntry.hist[tileKey] or 0
 						tileSheetCacheEntry.hist[tileKey] += 1
 
-						if outputMethod == 'voxelmap' then
-							-- now if the tile16x16Index is transparent then don't write it
-							local voxY = size.y-1 - y
-							local vox = voxelmap:getVoxelBlobPtr(x, voxY, zAndLayerIndex-1)
-							if isTransaprent then
-								vox.intval = 0xffffffff
-							else
-								vox.intval = 0	-- clear voxel properties
-								vox.spriteIndex = tile44to55(tile16x16Index)
-								vox.mesh3DIndex = 0		-- cube
-								vox.orientation = 34	-- flip y
-							end
-						elseif outputMethod == 'tilemap' then
-							if not isTransaprent then
-								tilemapLayerIsTransparent = false
-							end
-							local ptr = ffi.cast('uint16_t*', tilemapImg.buffer + tilemapImg.channels * (x + y * tilemapImg.width))
-							ptr[0] = tile44to55(tile16x16Index)
-						else
-							error('unknown outputMethod '..tolua(outputMethod))
-						end
+						local ptr = ffi.cast('uint16_t*', tilemapImg.buffer + tilemapImg.channels * (x + y * tilemapImg.width))
+						ptr[0] = tile44to55(tile16x16Index)
 					end
 				end
 
 				-- save per z and per layer
-				if outputMethod == 'tilemap' then
-					if tilemapLayerIsTransparent then
-						print('!!! map '..mapIndex..' z='..zIndex..' layer='..layerIndex..' is fully transparent!')
-					else
-						tilemapImg:save(prelimDir('tilemap'..numsuffix(tilemapIndex)..'.png'))
-						tilemapDescFile:write("\t'generated tilemap map="..mapIndex.." z="..zIndex.." layer="..layerIndex.."',\t-- "..tilemapIndex..'\n')
+				tilemapImg:save(prelimDir('tilemap'..numsuffix(tilemapIndex)..'.png'))
+				tilemapDescFile:write("\t'generated tilemap map="..mapIndex.." z="..zIndex.." layer="..layerIndex.."',\t-- "..tilemapIndex..'\n')
 
-						mapAuxInfo[1+mapIndex]:insert{
-							z=zIndex,
-							layer=layerIndex,
-							tilemap=tilemapIndex,
-							sheet=tileSheetCacheEntry.sheetIndex,
-						}
+				mapAuxInfo[1+mapIndex]:insert{
+					z=zIndex,
+					layer=layerIndex,
+					tilemap=tilemapIndex,
+					sheet=tileSheetCacheEntry.sheetIndex,
+				}
 
-						tilemapIndex += 1
-					end
-				end
+				tilemapIndex += 1
 			end
 		end
 	end
-
-	if outputMethod == 'voxelmap' then
-		-- TODO you'd really have to save per layer (but not per z)
-		prelimDir('voxelmap'..numsuffix(voxelmapIndex)..'.vox'):write(voxelmap:toBinStr())
-		voxelmapIndex += 1
-	elseif outputMethod == 'tilemap' then
-		-- handled above
-	else
-		error('unknown outputMethod '..tolua(outputMethod))
-	end
---]===]
 end
 
 -- output master cache list
@@ -362,7 +270,19 @@ for _,sheetIndex in ipairs(histPerSheet:keys():sort()) do
 end
 
 -- from vanilla map index+1 to sheet indexes
-prelimDir'mapinfo.lua':write(tolua(mapAuxInfo))
+path'../src/ff6/autogen-stage-aux.lua':write([=[
+--[[
+index is 1+ vanilla map index
+keys: sheets = per-ff6-layer which tile sheet to use
+	value = table of tables, should be in render order
+		each with...
+		layer = vanilla layer (1-2)
+		z = vanilla z (0-1)
+		sheet = sheet blob #
+		tilemap = tilemap blob #
+--]]
+return ]=]..tolua(mapAuxInfo))
+
 -- from sheet index to vanilla desc: tileset, gfx1-4
 sheetDescFile:close()
 tilemapDescFile:close()
