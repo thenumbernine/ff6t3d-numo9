@@ -18,7 +18,7 @@ _0a8482=||do
 	end}
 	objScript{objIndex=16, cb=|objIndex|do
 		sleep(6/15)
-		objSetVehicle(objIndex, 64, true)
+		objSetVehicle(objIndex, 2, true)
 	end}
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 1)

@@ -93,24 +93,6 @@ print('doBattleEvent', eventIndex)
 		return
 	end
 	return f()
-	--[=[
-	if eventIndex == 4 then
-		-- intro cave Tritoch(276) uses `doBattleEvent(4)` is where vicks and wedge die ...
-		-- clear magitek?
-		local leader = gameState?.client?.army?.leader
-		if leader then leader.magitek = nil end
-	elseif eventIndex == 5 then
-		-- Whelk's `doBattleEvent(5)` is where the "remember your training!" goes on
-	elseif eventIndex == 6 then
-		-- M-TekArmor react to wasTargetedWithAction("Magic")
-	elseif eventIndex == 7 then
-		-- Vargas: Enough!! Off with ya now!"
-	elseif eventIndex == 8 then
-		-- Vargas react
-	elseif eventIndex == 9 then
-		-- Vargas react, targeted with Pummel
-	end
-	--]=]
 end
 
 -- this is a hard quit of the battle, do not pass go etc

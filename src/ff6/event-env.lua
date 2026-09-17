@@ -1,9 +1,7 @@
 ----------------------------------------------------------------
 -- THE GENERATED SCRIPT'S BINDING LAYER                       --
 ----------------------------------------------------------------
---[[
-current bugs ...
---]]
+
 local range = require 'ext.range'
 local vec3 = require 'vec.vec3'
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
@@ -70,6 +68,7 @@ end
 
 endScript=|| print'endScript'
 
+-- called when an event-script ends or when a mid-event battle begins
 scriptStopUserControl = ||do
 	local gameState = require 'ff6.gamestate'
 	local client = gameState!.client
@@ -86,6 +85,7 @@ scriptStopUserControl = ||do
 	client.armies[gameState.currentPartyIndex].client = nil	-- don't do auto-follow or touch-triggers
 end
 
+-- called when an event-script begins or when a mid-event battle ends
 scriptStartUserControl = ||do
 	local gameState = require 'ff6.gamestate'
 	local client = gameState!.client
@@ -919,22 +919,23 @@ objWaitFor = |objIndex| do
 	gameState.objScriptThreads[objIndex] = nil
 end
 
+vehicleNameForIndex = {'chocobo', 'magitek', 'raft'}
+
 -- in fact this function can be called from event-cmds and object-cmds, so TODO obj->objIndex
 objSetVehicle = |objIndex, vehicleIndex, showRider| do
 print('objSetVehicle', objIndex, vehicleIndex, showRider)
 	local obj = getObj(objIndex)
 	if not obj then return end
-	-- should this set magitek or should status flag 8 set magitek?
-	-- between terra flashback and mines, they call 'objSetVehicle(1,0,false)
-	--[[
-	if vehicleIndex == 2 then
-		obj.magitek = true
-	-- TODO other vehicles?
-	else
-		obj.magitek = nil
-	end
-	-- TODO showRider or not
-	--]]
+
+	-- .vehicle == 'magitek' is driven by the ff6-status-flags
+	-- this is separate, for event-scripts, not for battle.
+	-- npcs will use this for vehicles
+	-- chars will use this for vehicles mid-event-script, and status for vehicles out-of-event-script
+	obj.eventVehicle = vehicleNameForIndex[vehicleIndex]
+
+	-- is this "show rider" flag, or is this really "objSetVisible" flag?
+	--obj.eventVehicleShowRider = showRider
+	obj.hidden = not showRider
 end
 
 objIncHP=|objIndex, x|do
@@ -975,7 +976,7 @@ local effectFlagNames = table{
 	'Dark',					-- 0x0001
 	'Zombie',				-- 0x0002
 	'Poison',				-- 0x0004
-	'Magitek',				-- 0x0008 ... there's no Magitek attribute, instead I hardcode it to the ent.magitek flag (used by both entity and battleent)
+	'Magitek',				-- 0x0008 ... there's no Magitek attribute, instead I hardcode it to the ent.vehicle == 'magitek' flag (used by both entity and battleent)
 	'Clear',				-- 0x0010
 	'Imp',					-- 0x0020
 	'Petrify',				-- 0x0040
@@ -1000,7 +1001,7 @@ getEntEffectFlagsInt = |ent|do
 	local statusFlags = 0
 	for _,name in ipairs(effectFlagNames) do
 		if name == 'Magitek' then
-			if ent.magitek then
+			if ent.vehicle == 'magitek' then
 				statusFlags |= effectFlagForName[name]
 			end
 		else
@@ -1012,11 +1013,12 @@ getEntEffectFlagsInt = |ent|do
 	end
 	return statusFlags
 end
+-- used by save.lua ... so not called in-event or in-battle, so we can set vehicle here
 setEntEffectFlagsInt = |ent,statusFlags|do
 	for _,name in ipairs(effectFlagNames) do
 		if 0 ~= statusFlags & effectFlagForName[name] then
 			if name == 'Magitek' then
-				ent.magitek = true
+				ent.vehicle = 'magitek'
 			else
 				-- TODO just attributes?
 				ent:setAttribute(name)
@@ -1035,7 +1037,7 @@ print(('objStatusOr(%d, 0x%04x)'):format(objIndex, statusFlags))
 	for _,name in ipairs(effectFlagNames) do
 		if 0 ~= statusFlags & effectFlagForName[name] then
 			if name == 'Magitek' then
-				obj.magitek = true
+				obj.vehicle = 'magitek'
 			else
 				-- TODO just attributes?
 				obj:setAttribute(name)
@@ -1055,7 +1057,7 @@ print(('objStatusAnd(%d, 0x%04x)'):format(objIndex, statusFlags))
 	for _,name in ipairs(effectFlagNames) do
 		if 0 == statusFlags & effectFlagForName[name] then
 			if name == 'Magitek' then
-				obj.magitek = false
+				obj.vehicle = nil
 			else
 				obj:removeAttribute(name)
 			end
@@ -1071,7 +1073,11 @@ print(('objStatusXor(%d, 0x%04x)'):format(objIndex, statusFlags))
 	for _,name in ipairs(effectFlagNames) do
 		if 0 ~= statusFlags & effectFlagForName[name] then
 			if name == 'Magitek' then
-				obj.magitek = not obj.magitek
+				if obj.vehicle == 'magitek' then
+					obj.vehicle = nil
+				else
+					obj.vehicle = 'magitek'
+				end
 			else
 				obj:toggleAttribute(name)
 			end

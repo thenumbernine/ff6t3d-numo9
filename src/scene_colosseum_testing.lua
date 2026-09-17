@@ -126,9 +126,13 @@ scene.start = |:| do
 		onAct = |ent, otherEnt, client|do
 			if not client then return end
 			if 'Yes' == client:prompt({'Yes', 'No'}, 'Change magitech status?') then
-				local srcMagitek = client.army.leader.magitek
+				local srcMagitek = client.army.leader.vehicle == 'magitek'
 				for _,e in ipairs(client.army.ents) do
-					e.magitek = not srcMagitek
+					if srcMagitek then
+						e.vehicle = nil
+					else
+						e.vehicle = 'magitek'
+					end
 				end
 			end
 		end,

@@ -451,6 +451,117 @@ do
 	table.insert(anims, anim)
 end
 
+do
+	local anim = {
+		name = 'chocobo',
+		frames = {
+			stand_d = {
+				spriteIndex = 0 | (12 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteWidth = 2,
+				spriteHeight = 4,
+			},
+			walk_d = {
+				spriteIndex = 2 | (12 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteWidth = 2,
+				spriteHeight = 4,
+			},
+
+			stand_u = {
+				spriteIndex = 4 | (12 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteWidth = 2,
+				spriteHeight = 4,
+			},
+			walk_u = {
+				spriteIndex = 6 | (12 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteWidth = 2,
+				spriteHeight = 4,
+			},
+
+			stand_l = {
+				spriteIndex = 0 | (16 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteWidth = 4,
+				spriteHeight = 4,
+			},
+			walk_l_1 = {
+				spriteIndex = 4 | (16 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteWidth = 4,
+				spriteHeight = 4,
+			},
+			walk_l_2 = {
+				spriteIndex = 8 | (16 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteWidth = 4,
+				spriteHeight = 4,
+			},
+
+			-- TODO put in another anim or nah?
+			head_d = {
+				spriteIndex = 10 | (12 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			head_wark_d = {
+				spriteIndex = 8 | (12 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			head_eyes_closed_d = {
+				spriteIndex = 8 | (14 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+			tail_u = {
+				spriteIndex = 10 | (14 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteWidth = 2,
+				spriteHeight = 2,
+			},
+		},
+		seqs = {
+			stand = {
+				SeqFrame{n='stand_u', s='stand_d', w='stand_l'},
+			},
+			walk = {
+				SeqFrame{n='walk_u', s='walk_d', w='walk_l_1'},
+				SeqFrame{n='stand_u', s='stand_d', w='stand_l'},
+
+				-- TODO on this frame hflip walk_u and walk_d only
+				SeqFrame{n='walk_u', s='walk_d', w='walk_l_2'},
+
+				SeqFrame{n='stand_u', s='stand_d', w='stand_l'},
+			},
+		},
+	}
+	anim.frame0 = anim.frames!.stand_d
+	anim.seq0 = anim.seqs!.stand
+	table.insert(anims, anim)
+end
+
+do
+	local anim = {
+		name = 'raft',
+		frames = {
+			stand_d = {
+				spriteIndex = 12 | (0 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteWidth = 4,
+				spriteHeight = 4,
+			},
+
+			stand_l = {
+				spriteIndex = 12 | (4 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteWidth = 4,
+				spriteHeight = 4,
+			},
+		},
+		seqs = {
+			stand = {
+				SeqFrame{n='stand_d', s='stand_d', w='stand_l'},
+			},
+		},
+	}
+	anim.frame0 = anim.frames!.stand_d
+	anim.seq0 = anim.seqs!.stand
+	table.insert(anims, anim)
+end
+
 do	-- narshe chimney smoke, palette "Narshe Animations"
 	local anim = {
 		name = 'ChimneySmoke',

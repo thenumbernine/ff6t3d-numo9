@@ -497,12 +497,16 @@ end
 	Client.save = |:|do
 		if self.battle then
 			-- or how about dialog popup? or assertion, this shouldnt happen
-			trace("!!! tried to save mid-battle -- bailing out")
+			local msg = "!!! tried to save mid-battle -- bailing out"
+			print(msg)
+			fork(|| self:dialog(msg))
 			return
 		end
 		-- make sure there's no threads, as we aren't going to bother saving them
 		if #require'util'.threads.threads > 0 then
-			trace("!!! tried to save with #util.threads == "..#require'util'.threads.threads..' -- bailing out')
+			local msg = "!!! tried to save with #util.threads == "..#require'util'.threads.threads..' -- bailing out'
+			print(msg)
+			fork(|| self:dialog(msg))
 			return
 		end
 

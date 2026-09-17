@@ -42,7 +42,7 @@ map71_npc2=||do
 	objScript{objIndex=19, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 		sleep(3/15)
-		objSetVehicle(objIndex, 32, true)
+		objSetVehicle(objIndex, 1, true)
 	end}
 	objScript{objIndex=18, block=true, cb=|objIndex|do
 		objJump(objIndex)

@@ -80,7 +80,7 @@ Entity.init = |:,args| do
 	-- ... or I can just move 'attributes' to Entity ...
 	-- note that in SNES, there's the 'magitek' status-flag (like my attribute system)
 	-- and there's the 'magitek' vehicle flag ... (like this flag here?)
-	self.magitek = args.magitek
+	self.vehicle = args.vehicle
 
 	self.name = args.name ?? self.name
 
@@ -477,8 +477,9 @@ end
 		spriteHeight = frame.spriteHeight
 	end
 
-	if self.magitek then
-		local frame, hflip = animGetFrame(anims.magitek, self.seq, self.frameIndex, viewRelAngle)
+	local vehicle = self.vehicle or self.eventVehicle
+	if vehicle then
+		local frame, hflip = animGetFrame(anims[vehicle], self.seq, self.frameIndex, viewRelAngle)
 		if frame then
 			-- TODO maybe
 			-- override char's seq to be riding the magitek ... but only to override stand or walk?
@@ -487,8 +488,8 @@ end
 			spriteWidth = math.min(spriteWidth, 2)
 			spriteHeight = math.min(spriteHeight, 2)
 
-			local magitekPalette = paletteBlobIndexForName!['Vehicles']
-			poke(ramaddr'paletteBlobIndex', magitekPalette)
+			local vehiclePalette = paletteBlobIndexForName!['Vehicles']
+			poke(ramaddr'paletteBlobIndex', vehiclePalette)
 			spr(frame.spriteIndex,
 				self.spriteScale.x * 4 * frame.spriteWidth / 16,
 				-self.spriteScale.y * 8 * frame.spriteHeight / 16,
