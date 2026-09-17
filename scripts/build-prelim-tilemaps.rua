@@ -79,6 +79,9 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	local tileSheetCachePerLayer = {} -- [layerIndex][zIndex]
 	mapAuxInfo[1+mapIndex] = table()
 
+	-- for non-animation for now
+	local gfxLayer3BaseData = mapInfo.gfxLayer3 and mapInfo.gfxLayer3.data
+
 	-- unique identifier for the tilesheet
 	local maxTileSet = 2
 	if mapIndex < 3 then maxTileSet = 1 end
@@ -118,6 +121,8 @@ for mapIndex=0,game.countof(game.maps)-1 do
 								worldInfo.gfxdata
 							)
 						else
+							-- TODO ... need gfx layer3 index for truly unique sheets
+							-- otherwise mt kolts bridge wont show
 							game.layer1and2drawtile16x16(
 								sheetImg,
 								x0, y0,
@@ -125,7 +130,8 @@ for mapIndex=0,game.countof(game.maps)-1 do
 								game.mapTilesetCache![tilesetIndex]!.data,
 								1 << zIndex,
 								gfxDatas,
-								nil -- mapInfo.gfxLayer3 and mapInfo.gfxLayer3.data
+								gfxLayer3BaseData,
+								0x40
 							)
 						end
 						tile16x16Index += 1
