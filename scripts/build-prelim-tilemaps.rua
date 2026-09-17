@@ -53,16 +53,22 @@ local mapAuxInfo = {}
 
 -- lines to output to a file, for pasting into src/blobs.lua
 -- just says "	'generated tileset # gfxs # # # #',	-- sheet#"
-local sheetDescs = table()
-sheetDescs:insert[[
-paste into src/blobs.lua, within sheetBlobNameForIndex[], at generated with scripts/build-prelim-voxelmap-v2.rua area
+local sheetDescFile = assert(prelimDir'sheetdescs.txt':open'w')
+sheetDescFile:write[[
+paste into src/blobs.lua, within sheetBlobNameForIndex[], at generated with scripts/build-prelim-tilemap.rua area
 
 ]]
-local tilemapDescs = table()
-tilemapDescs:insert[[
-paste into src/blobs.lua, within tilemapBlobNameForIndex[], at generated with scripts/build-prelim-voxelmap-v2.rua area
+
+local tilemapDescFile = assert(prelimDir'tilemapdescs.txt':open'w')
+tilemapDescFile:write[[
+paste into src/blobs.lua, within tilemapBlobNameForIndex[], at generated with scripts/build-prelim-tilemap.rua area
 
 ]]
+
+-- temp buffer for histogram keys
+local tileBytes = ffi.new('uint8_t[?]', 16*16)
+
+local histPerSheet = table()	-- key = sheetIndex, value = hist of 16x6 tile indxes
 
 for mapIndex=0,game.countof(game.maps)-1 do
 	-- now 1) we need to reduce from 512 to 256 tiles, so count them up
@@ -167,7 +173,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 						isTileTransparent = isTileTransparentTable,
 					}
 					tileSheetCache[tileSheetKey] = tileSheetCacheEntry
-					sheetDescs:insert(
+					sheetDescFile:write(
 						"\t'generated tileset "
 						..(mapIndex < 3
 							and 'world '..mapIndex.."'"
@@ -176,7 +182,12 @@ for mapIndex=0,game.countof(game.maps)-1 do
 								.." gfxs "..mapInfo!.gfxIndexes:mapi(tostring):concat' '
 								.."'"
 						)..",	-- "..sheetIndex
+						..'\n'
 					)
+
+					-- histogram of what tiles are being used by all tilemaps
+					histPerSheet[sheetIndex] ??= table()
+					tileSheetCacheEntry.hist = histPerSheet[sheetIndex]
 
 					sheetIndex += 1
 				end
@@ -263,6 +274,28 @@ for mapIndex=0,game.countof(game.maps)-1 do
 						local tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
 
 						local isTransaprent = tileSheetCacheEntry.isTileTransparent[tile16x16Index]
+
+						local tileKey
+						if isTransaprent then
+							tileKey = 'transparent'	-- can't use a 16x16 tilemap string because no promises which palette color is the transparent one
+						else
+							-- [[ key by the tile data itself?
+							local xhi = (tile16x16Index & 0x0f) << 4
+							local yhi = tile16x16Index & 0xf0
+							for y=0,15 do
+								for x=0,15 do
+									tileBytes[x|(y<<4)] = tileSheetCacheEntry.img.buffer[x | xhi | ((y | yhi) << 8)]
+								end
+							end
+							tileKey = ffi.string(tileBytes, 16*16)
+							--]]
+							--[[ just key by index in the sheet ... grows # by 10 or so
+							tileKey = tile16x16Index
+							--]]
+						end
+						tileSheetCacheEntry.hist[tileKey] = tileSheetCacheEntry.hist[tileKey] or 0
+						tileSheetCacheEntry.hist[tileKey] += 1
+
 						if outputMethod == 'voxelmap' then
 							-- now if the tile16x16Index is transparent then don't write it
 							local voxY = size.y-1 - y
@@ -293,7 +326,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 						print('!!! map '..mapIndex..' z='..zIndex..' layer='..layerIndex..' is fully transparent!')
 					else
 						tilemapImg:save(prelimDir('tilemap'..numsuffix(tilemapIndex)..'.png'))
-						tilemapDescs:insert("\t'generated tilemap map="..mapIndex.." z="..zIndex.." layer="..layerIndex.."',\t-- "..tilemapIndex)
+						tilemapDescFile:write("\t'generated tilemap map="..mapIndex.." z="..zIndex.." layer="..layerIndex.."',\t-- "..tilemapIndex..'\n')
 
 						mapAuxInfo[1+mapIndex]:insert{
 							z=zIndex,
@@ -321,13 +354,17 @@ for mapIndex=0,game.countof(game.maps)-1 do
 --]===]
 end
 
+-- output master cache list
+sheetDescFile:write'\n\n\n'
+for _,sheetIndex in ipairs(histPerSheet:keys():sort()) do
+	local hist = histPerSheet[sheetIndex]
+	sheetDescFile:write('\t\t-- sheet='..sheetIndex..' uniqueTiles='..#hist:keys()..'\n')
+end
+
 -- from vanilla map index+1 to sheet indexes
 prelimDir'mapinfo.lua':write(tolua(mapAuxInfo))
 -- from sheet index to vanilla desc: tileset, gfx1-4
-prelimDir'sheetdescs.txt':write(sheetDescs:concat'\n'..'\n')
-if outputMethod == 'tilemap' then
-	-- from tilemap index to z, layer, and sheet
-	prelimDir'tilemapdescs.txt':write(tilemapDescs:concat'\n'..'\n')
-end
+sheetDescFile:close()
+tilemapDescFile:close()
 
 print'done!'
