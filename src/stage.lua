@@ -841,7 +841,7 @@ Stage.placeMonstersAndFightClient = |args|do
 		(leader.standPos + Battle.radius):floor()
 	)
 
-	print('starting battle with: {'..args.monsters:mapi(|m| m.name or '(no name)'):concat', '..'}')
+	print('starting battle with: {'..table(args.monsters):mapi(|m| m.name or '(no name)'):concat', '..'}')
 
 	local canStands = stage.canStands
 	:filteri(|canStand|
