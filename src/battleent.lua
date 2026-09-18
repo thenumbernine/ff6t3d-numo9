@@ -1203,7 +1203,7 @@ BattleEnt.update = |:| do
 				if e.touch
 				-- ff6 event-script sets .hidden in objSetVisible()
 				-- and objSetVisible(true) implies no-interaction.
-				and not e.hidden
+				and not (e.hidden or (e.army and e.army.hidden))
 				then
 					-- TODO .pos or .standPos ?
 					local exmin = math.floor(e.pos.x)

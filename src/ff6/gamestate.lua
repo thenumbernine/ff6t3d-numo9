@@ -402,7 +402,7 @@ end
 local formationBattle = gameState.formationBattle := |formationIndex|do
 
 	-- save what battle we've encountered
-	formationFlagSet(formationIndex, true)
+	formationFlagSet(formationIndex, true, true)
 
 	-- push hidden and solid
 	local charPush = {}
@@ -472,6 +472,8 @@ print('END script battle, restoring '..#pushThreads..' threads')
 	if we lost then
 		death animation
 		reload / new game
+		- and set flag 64, which is the "lost battle" flag
+			so sometimes the script keeps running
 	end
 	--]]
 

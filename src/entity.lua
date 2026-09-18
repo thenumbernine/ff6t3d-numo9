@@ -371,6 +371,7 @@ Entity.runAnim = |:, seq, durationInFrames, animFPS| do
 end
 
 
+local vehiclePalette = paletteBlobIndexForName!['Characters #1']
 Entity.draw = |:,client|do
 	if self.hidden then return end
 	if self.army and self.army.hidden then return end
@@ -481,7 +482,8 @@ end
 		spriteHeight = frame.spriteHeight
 	end
 
-	local hide
+	local vehicleHideRider
+	local vehiclePaletteOffset
 	local vehicle = self.vehicle or self.eventVehicle
 	if vehicle then
 		local frame, hflip = animGetFrame(anims[vehicle], self.seq, self.frameIndex, viewRelAngle)
@@ -493,8 +495,7 @@ end
 			spriteWidth = math.min(spriteWidth, 2)
 			spriteHeight = math.min(spriteHeight, 2)
 
-			local vehiclePalette = paletteBlobIndexForName!['Characters #1']
-			local paletteOffset = vehicle == 'raft'
+			vehiclePaletteOffset = vehicle == 'raft'
 				and 11 << 4	-- TODO raft looks off
 				or 7 << 4
 			poke(ramaddr'paletteBlobIndex', vehiclePalette)
@@ -505,16 +506,16 @@ end
 				frame.spriteWidth, frame.spriteHeight,				-- tilesWide, tilesHigh
 				hflip and 1 or 0,									-- orientation2D
 				-self.spriteScale.x / 16, self.spriteScale.y / 16,	-- scaleX, scaleY
-				paletteOffset
+				vehiclePaletteOffset
 			)
 			poke(ramaddr'paletteBlobIndex', 0)
 		end
 		mattrans(0, -1.5, 1e-3)
-		hide = self.vehicleHideRider
+		vehicleHideRider = self.vehicleHideRider
 	end
 
 	if spriteIndex then
-		if not hide then
+		if not vehicleHideRider then
 			poke(ramaddr'paletteBlobIndex', self.palette or 0)
 			-- left should be left
 			-- but because i flipped the coordinate system from left-hand to right-hand
@@ -545,6 +546,29 @@ end
 		mattrans(-4, -12)
 		drawTextWithBorder'?'
 		matpop()
+	end
+
+	if vehicle == 'chocobo'
+	and viewRelAngle >= 180-45
+	and viewRelAngle <= 180+45
+	then
+		-- TODO head vs tail?
+		local frame, hflip = animGetFrame(anims.chocobo, 'head_d', 0, 0)
+		if frame then
+			-- TODO bob head or something?
+			mattrans(0, .5, 1e-3)
+			poke(ramaddr'paletteBlobIndex', vehiclePalette)
+			spr(
+				frame.spriteIndex,	-- spriteIndex
+				self.spriteScale.x * 4 * frame.spriteWidth / 16,	-- screenX, screenY
+				-self.spriteScale.y * 8 * frame.spriteHeight / 16,
+				frame.spriteWidth, frame.spriteHeight,				-- tilesWide, tilesHigh
+				hflip and 1 or 0,									-- orientation2D
+				-self.spriteScale.x / 16, self.spriteScale.y / 16,	-- scaleX, scaleY
+				vehiclePaletteOffset
+			)
+			poke(ramaddr'paletteBlobIndex', 0)
+		end
 	end
 
 	matpop()

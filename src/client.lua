@@ -999,8 +999,8 @@ Client.ChooseEquipItemWindow.init = |:, args| do
 	local client = self.client
 	local ent = self.ent
 	local equipField = args!.equipField
-	local equipFieldWindow = args.equipFieldWindow
-	local statWin = args.statWin
+	self.equipFieldWindow = args.equipFieldWindow
+	self.statWin = args.statWin
 	local nullItem = {name='-None-'}
 	self:setLines(
 		table{{item=nullItem, count=1}}
@@ -1013,7 +1013,7 @@ Client.ChooseEquipItemWindow.init = |:, args| do
 			if item and not ent:canEquip(equipField, item) then return end
 			return {
 				text = text,
-				onMove = || statWin:refresh(equipField, item),
+				onMove = || self.statWin:refresh(equipField, item),
 				-- grey out unequippable?
 				--disabled = || item and not ent:canEquip(equipField, item),
 				onSelect = ||do
@@ -1023,15 +1023,17 @@ Client.ChooseEquipItemWindow.init = |:, args| do
 					self.army.client:removeItem(item)
 					ent:setEquip(equipField, item)
 
-					equipFieldWindow:refresh()
-
-					statWin:refresh()
 					self:close()
 				end,
 			}, #t+1
 		end)
 	)
-	statWin:refresh(equipField, nil)
+	self.statWin:refresh(equipField, nil)
+end
+Client.ChooseEquipItemWindow.close = |:, ...|do
+	self.statWin:refresh()
+	self.equipFieldWindow:refresh()
+	Client.ChooseEquipItemWindow.super.close(self, ...)
 end
 
 
