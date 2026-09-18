@@ -80,8 +80,10 @@ Entity.init = |:,args| do
 
 	-- this is the npc / event-script vehicle, which can be chocobo/magitek/raft
 	self.eventVehicle = args.eventVehicle
-
 	self.vehicleHideRider = args.vehicleHideRider
+
+	self.walkSpeed = args.walkSpeed
+	self.wanderIdle = args.wanderIdle
 
 	self.name = args.name ?? self.name
 

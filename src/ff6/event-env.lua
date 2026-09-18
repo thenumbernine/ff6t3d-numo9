@@ -809,9 +809,7 @@ objSetSpeed = |objIndex, walkSpeed|do
 end
 
 objSetPos = |objIndex, x, y|do
---print('objSetPos', x, y)
---print('currentPartyIndex', gameState.currentPartyIndex)
---print('objIndex', objIndex, 'obj', getObj(objIndex))
+print('objSetPos', objIndex, x, y)
 	if not gameState.currentStage then
 		print('need to y-flip this...')
 	else

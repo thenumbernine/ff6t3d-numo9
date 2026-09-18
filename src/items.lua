@@ -65,68 +65,54 @@ local equipSection = makeFlagSection(
 	:mapi(|char| char!.job!.name)
 )
 
+local itemFlagModifiers = {
+	{'raiseHPByQuarter', field='hpMax',
+		op=|:, field, value, baseValue, ent|
+			value + math.floor(baseValue/4)
+	},
+	{'raiseHPByHalf', field='hpMax',
+		op=|:, field, value, baseValue, ent|
+			value + math.floor(baseValue/2)
+	},
+	{'raiseHPByEighth', field='hpMax',
+		op=|:, field, value, baseValue, ent|
+			value + math.floor(baseValue/8)
+	},
+	{'raiseMPByHalf', field='mpMax',
+		op=|:, field, value, baseValue, ent|
+			value + math.floor(baseValue/2)
+	},
+	{'raiseMPByEighth', field='mpMax',
+		op=|:, field, value, baseValue, ent|
+			value + math.floor(baseValue/8)
+	},
+	{'raiseVigorByHalf', field='vigor',
+		op=|:, field, value, baseValue, ent|
+			value + math.floor(baseValue/2)
+	},
+	{'impItem', field='physPower',
+		op=|:, field, value, baseValue, ent| do
+			if not ent:hasAttribute'Imp' then
+				-- imp item? weapon physPower is 1
+				local fieldvalue = self[field]
+				if fieldvalue and fieldvalue > 0 then
+					return value - fieldvalue + 1		-- subtract out old and replace with '1'
+				end
+			end
+		end
+	},
+}
 
 local items = table.mapi(require 'ff6.items', |item| do
 	item.jobsCanUse = equipSection(item.equipFlags or 0)
 	item.equipFlags = nil
 
-	do
-		local flags = {
-			{'raiseHPByQuarter', field='hpMax',
-				op=|:, field, value, baseValue, ent|
-					value + math.floor(baseValue/4)
-			},
-			{'raiseHPByHalf', field='hpMax',
-				op=|:, field, value, baseValue, ent|
-					value + math.floor(baseValue/2)
-			},
-			{'raiseHPByEighth', field='hpMax',
-				op=|:, field, value, baseValue, ent|
-					value + math.floor(baseValue/8)
-			},
-			{'raiseMPByHalf', field='mpMax',
-				op=|:, field, value, baseValue, ent|
-					value + math.floor(baseValue/2)
-			},
-			{'raiseMPByEighth', field='mpMax',
-				op=|:, field, value, baseValue, ent|
-					value + math.floor(baseValue/8)
-			},
-			{'raiseVigorByHalf', field='vigor',
-				op=|:, field, value, baseValue, ent|
-					value + math.floor(baseValue/2)
-			},
-			{'impItem', field='physPower',
-				op=|:, field, value, baseValue, ent| do
-					if not ent:hasAttribute'Imp' then
-						-- imp item? weapon physPower is 1
-						local fieldvalue = self[field]
-						if fieldvalue and fieldvalue > 0 then
-							return value - fieldvalue + 1		-- subtract out old and replace with '1'
-						end
-					end
-				end
-			},
-		}
-		local found = false
-		for _,flag in ipairs(flags) do
-			flag.value = item[flag[1]]
-			if flag.value ~= 0 then
-				found = true
-			end
-		end
-		if found then
-			item.calcUnitStat = |...| do
-				local self, field, value, baseValue, ent = ...
-				for _,flag in ipairs(flags) do
-					if flag.value ~= 0 then
-						if field == flag.field then
-							value = flag.op(...) or value
-						end
-					end
-				end
-				return value
-			end
+	for _,flag in ipairs(itemFlagModifiers) do
+		local flagValue = item[flag[1]]
+		if flagValue then
+			item.calcUnitStat ??= {}
+			item.calcUnitStat[flag.field] ??= table()
+			item.calcUnitStat[flag.field]:insert(flag.op)
 		end
 	end
 

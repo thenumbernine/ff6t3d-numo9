@@ -485,9 +485,12 @@ BattleEnt.stat = |:, statField| do
 	local baseValue = fv.value
 	for _,equipField in ipairs(self.equipFields) do
 		local equip = self[equipField]
-		if equip and equip.calcUnitStat then
-			-- option to return 'nil' and opt out of modification
-			fv.value = equip:calcUnitStat(fv.statField, fv.value, baseValue, self) or fv.value
+		local modifiers = equip?.calcUnitStat?[fv.statField]
+		if modifiers then
+			for _,modifier in ipairs(modifiers) do
+				-- option for modifier to return nil and opt out of modification
+				fv.value = modifier(equip, fv.statField, fv.value, baseValue, self) or fv.value
+			end
 		end
 	end
 

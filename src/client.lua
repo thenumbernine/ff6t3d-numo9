@@ -159,13 +159,13 @@ StatWindow.refresh = |:, field, equip|do
 			if field ~= 'hp'
 			and field ~= 'mp'
 			then
-				local fieldName = shorthandStat[field]or field
+				local fieldName = shorthandStat[field] or field
 				local value = currentStats[field]
 				if equipStats and equipStats[field] then
 					local dif = equipStats[field] - currentStats[field]
 					if dif ~= 0 then
 						local sign = dif>0 and'+'or''
-						value = '('..sign..dif..')'
+						value = '('..sign..dif..') '..value
 					end
 				end
 				--if self.client.army.battle then
@@ -181,14 +181,15 @@ StatWindow.refresh = |:, field, equip|do
 		end
 	end
 
+	if ent.attributes and #ent.attributes > 0 then
+		lines:insert('attributes: '..ent.attributes:mapi(|v| v.name):concat', ')
+	end
+
 	local gold = ent.client?.gold
 	if gold then
 		lines:insert(tostring(gold)..' - gold')
 	end
 
-	if ent.attributes and #ent.attributes > 0 then
-		lines:insert('attributes: '..ent.attributes:mapi(|v| v.name):concat', ')
-	end
 
 	self:setLines(lines)
 
