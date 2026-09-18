@@ -528,6 +528,10 @@ do
 
 				SeqFrame{n='stand_u', s='stand_d', w='stand_l'},
 			},
+			head_d = {SeqFrame'head_d'},
+			head_wark_d = {SeqFrame'head_wark_d'},
+			head_eyes_closed_d = {SeqFrame'head_eyes_closed_d'},
+			tail_u = {SeqFrame'tail_u'},
 		},
 	}
 	anim.frame0 = anim.frames!.stand_d

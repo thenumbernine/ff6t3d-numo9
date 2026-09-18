@@ -549,11 +549,16 @@ end
 	end
 
 	if vehicle == 'chocobo'
-	and viewRelAngle >= 180-45
-	and viewRelAngle <= 180+45
+	and (
+		-- TODO which will it be ...
+		(viewRelAngle >= -45 and viewRelAngle <= 45)
+		or (viewRelAngle >= 180-45 and viewRelAngle <= 180+45)
+		or (viewRelAngle >= 360-45 and viewRelAngle <= 360+45)
+	)
 	then
-		-- TODO head vs tail?
-		local frame, hflip = animGetFrame(anims.chocobo, 'head_d', 0, 0)
+		-- head vs tail?
+		local tail = viewRelAngle >= 180-45 and viewRelAngle <= 180+45
+		local frame, hflip = animGetFrame(anims.chocobo, tail and 'tail_u' or 'head_d', 0, 0)
 		if frame then
 			-- TODO bob head or something?
 			mattrans(0, .5, 1e-3)
