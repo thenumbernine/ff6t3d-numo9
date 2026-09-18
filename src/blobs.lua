@@ -1,9 +1,6 @@
 -- TODO this is data-blobs, maybe I should put all the other blobs in here as well?
 
 local tilemapBlobNameForIndex = {
---	[0] = 'World of Balance',
---	'World of Ruin',		-- 1
-
 	-- generated with scripts/build-prelim-tilemaps.rua
 
 	'generated tilemap map=0 z=0 layer=1',	-- 0
@@ -1682,11 +1679,11 @@ local sheetBlobNameForIndex = {
 	'Battle Animations #6',	-- 26
 	'Battle Animations #7',	-- 27
 
-	'World of Balance',		-- 28
-	'World of Ruin',		-- 29
+	'World of Balance',		-- 28 ... very similar to genearted tileset 0, but with extra billboards for 3D voxel popups
+	'World of Ruin',		-- 29 ... identical to generated tileset 1 but I reserve the right to add things to it
 
 	'Narshe Indoors',		-- 30
-	'Vehicles',				-- 31 .. chocobo, magitek, raft
+	'Vehicles',				-- 31 .. chocobo, magitek, raft ... copied from ff6lib's run-vehicle-gfx.lua / vehicle-sheet.png
 	'Narshe Cliff Background',	-- 32
 	'Narshe Mines',			-- 33
 	'Narshe Animations',	-- 34	steam, smoke, gears
@@ -1909,10 +1906,11 @@ local paletteBlobNameForIndex = {
 	'Battle Animations #7',		-- 9
 	'Battle Animations #8',		-- 10
 
-	'World of Balance',			-- 11
-	'World of Ruin',			-- 12
+	'World of Balance',			-- 11 - NO LONGER NEEDED.  this is same as 'generated world'
+	'World of Ruin',			-- 12 - NO LONGER NEEDED.  this is same as 'generated world' with offset==0x80)
 
-	'Vehicles',					-- 13 .. chocobo, magitek, raft
+	'Narshe Cliff Background',	-- 13 - the old Vehicle palette ... still used by Narshe Cliff Background, I switched because vehicle palette is really just 16-color character palette 7 and 11 (0-based)
+
 	'Narshe Indoors',			-- 14 .. goes with sheet "Narshe Indoors" used in voxelmaps 13-23
 	'Narshe Cliff Background',	-- 15
 	'Narshe Mines',				-- 16 .. sheet "Narshe Mines"

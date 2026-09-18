@@ -490,14 +490,19 @@ end
 			spriteWidth = math.min(spriteWidth, 2)
 			spriteHeight = math.min(spriteHeight, 2)
 
-			local vehiclePalette = paletteBlobIndexForName!['Vehicles']
+			local vehiclePalette = paletteBlobIndexForName!['Characters #1']
+			local paletteOffset = vehicle == 'raft'
+				and 11 << 4
+				or 7 << 4
 			poke(ramaddr'paletteBlobIndex', vehiclePalette)
-			spr(frame.spriteIndex,
-				self.spriteScale.x * 4 * frame.spriteWidth / 16,
+			spr(
+				frame.spriteIndex,	-- spriteIndex
+				self.spriteScale.x * 4 * frame.spriteWidth / 16,	-- screenX, screenY
 				-self.spriteScale.y * 8 * frame.spriteHeight / 16,
-				frame.spriteWidth, frame.spriteHeight,
-				hflip and 1 or 0,
-				-self.spriteScale.x / 16, self.spriteScale.y / 16
+				frame.spriteWidth, frame.spriteHeight,				-- tilesWide, tilesHigh
+				hflip and 1 or 0,									-- orientation2D
+				-self.spriteScale.x / 16, self.spriteScale.y / 16,	-- scaleX, scaleY
+				paletteOffset
 			)
 			poke(ramaddr'paletteBlobIndex', 0)
 		end

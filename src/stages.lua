@@ -213,7 +213,7 @@ stageArgs:insert{
 	name = "World of Balance Cube Side 1",
 	voxelmap = "World of Balance Cube Side 1",
 	sheet = sheetBlobIndexForName!['World of Balance'],
-	palette = paletteBlobIndexForName!['World of Balance'],
+	palette = paletteBlobIndexForName!['generated world'],
 	onClientStep = onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	drawBackground = Stage.drawBackground_sky,
@@ -279,7 +279,7 @@ stageArgs:insert{
 	name = "World of Balance Cube Side 2",
 	voxelmap = "World of Balance Cube Side 2",
 	sheet = sheetBlobIndexForName!['World of Balance'],
-	palette = paletteBlobIndexForName!['World of Balance'],
+	palette = paletteBlobIndexForName!['generated world'],
 	onClientStep = onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	drawBackground = Stage.drawBackground_sky,
@@ -323,7 +323,7 @@ stageArgs:insert{
 	name = "World of Balance Cube Side 3",
 	voxelmap = "World of Balance Cube Side 3",
 	sheet = sheetBlobIndexForName!['World of Balance'],
-	palette = paletteBlobIndexForName!['World of Balance'],
+	palette = paletteBlobIndexForName!['generated world'],
 	onClientStep = onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	drawBackground = Stage.drawBackground_sky,
@@ -358,7 +358,7 @@ stageArgs:insert{
 	name = "World of Balance Cube Side 4",
 	voxelmap = "World of Balance Cube Side 4",
 	sheet = sheetBlobIndexForName!['World of Balance'],
-	palette = paletteBlobIndexForName!['World of Balance'],
+	palette = paletteBlobIndexForName!['generated world'],
 	onClientStep = onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	drawBackground = Stage.drawBackground_sky,
@@ -392,7 +392,7 @@ stageArgs:insert{
 	name = "World of Balance Cube North Pole",
 	voxelmap = "World of Balance Cube North Pole",
 	sheet = sheetBlobIndexForName!['World of Balance'],
-	palette = paletteBlobIndexForName!['World of Balance'],
+	palette = paletteBlobIndexForName!['generated world'],
 	onClientStep = onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	drawBackground = Stage.drawBackground_sky,
@@ -428,7 +428,7 @@ stageArgs:insert{
 	name = "World of Balance Cube South Pole",
 	voxelmap = "World of Balance Cube South Pole",
 	sheet = sheetBlobIndexForName!['World of Balance'],
-	palette = paletteBlobIndexForName!['World of Balance'],
+	palette = paletteBlobIndexForName!['generated world'],
 	onClientStep = onClientStepWorld,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	drawBackground = Stage.drawBackground_sky,
