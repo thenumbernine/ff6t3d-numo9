@@ -685,7 +685,7 @@ BattleEnt.setAttribute = |:, attributeClass, ...| do
 		local attributeClassName = attributeClass
 		attributeClass = attributeClasses[attributeClassName]
 		if not attributeClass then
-			error('failed to find attribute class named '..attributeClassName)
+			return false, '!!! failed to find attribute class named '..attributeClassName
 		end
 	end
 
