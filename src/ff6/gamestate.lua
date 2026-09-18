@@ -635,11 +635,21 @@ end
 		end
 	end
 
+	local prevStage = gameState.currentStage
+
 	--{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
-	local loadStage = Stages.loadStage
-	local stageIndexForName = Stages.stageIndexForName
-	gameState.currentStage = loadStage(stageIndexForName!["generated maps #"..mapIndex])
+	gameState.currentStage = Stages.loadStage(Stages.stageIndexForName!["generated maps #"..mapIndex])
 	gameState.currentStage.onClientExitBorder = ||do end -- instead, there should be touch-triggers everywhere ...
+
+	--[[
+	alright ...
+	vanilla game, reset all ents every load
+	but in my engine you can have concurrent stages (for anticipation of multiplayer)
+	that means for the vanilla game playthrough,
+	... i need to explicitly reinit all ents/npcs/doors here
+	so how about we just constantly move everyone into the current stage,
+	... and constantly unload the old stage?
+	--]]
 
 	-- and move all previously createObj'd objs into it ...
 	-- or just move the clients army into it?
@@ -648,6 +658,7 @@ end
 		destPos.x,
 		gameState.currentStage.size.y-1-destPos.y,
 		0)
+
 	gameState.view.army:moveToStage(gameState.currentStage, yFlippedDestPos)	-- necessary or nah?
 	gameState.view:setStandPos(yFlippedDestPos:unpack())
 
@@ -657,12 +668,9 @@ end
 	-- move all? current? any?
 	-- hmm but don't set the entities positions? I guess? or do?
 	local charPoss = characters:mapi(|ch| ch.standPos:clone())
-	for i=1,3 do
-		-- only move client armies to currentStage upon setMap
-		client.armies[i]:moveToStage(gameState.currentStage, yFlippedDestPos)
+	for _,army in ipairs(client.armies) do
+		army:moveToStage(gameState.currentStage, yFlippedDestPos)
 	end
-	-- move view army to stage too?
-	client.armies[5]:moveToStage(gameState.currentStage, yFlippedDestPos)
 	for i=1,16 do
 		-- preserve characater positions?
 		--characters[i]:setStandPos(charPoss[i]:unpack())
@@ -671,6 +679,11 @@ end
 	end
 	-- setup voxel flags, bg, etc
 	client:refreshStage(gameState.currentStage)
+
+	-- ok now we can get rid of the old stage
+	if prevStage ~= gameState.currentStage then
+		Stages.unloadStage(prevStage!.index)
+	end
 
 	-- it can't always be 'true' ... because mid-script scenes don't want it 'true' ...
 	if args.entrance then

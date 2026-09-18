@@ -1468,6 +1468,7 @@ end
 return {
 	stages = stages,	-- only used by main's update loop:
 	loadStage = loadStage,
+	unloadStage = unloadStage,
 	stageArgs = stageArgs,
 	stageIndexForName = stageIndexForName,
 	replaceNarsheDoors = replaceNarsheDoors,
