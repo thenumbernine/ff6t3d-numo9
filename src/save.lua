@@ -14,6 +14,7 @@ local anims = require 'anims'
 local battleFlagSize = 37
 local treasureFlagSize = 64
 local mapFlagSize = 224
+local formationFlagSize = 512>>3	-- gau only saves 256 but meh let's save them all
 -- TODO battleFormationFlagSize = 64
 
 --[[
@@ -121,7 +122,7 @@ xpcall(||do
     {name="equipRelic2", ofs=66, size=2},
     {name="equipEsper", ofs=68, size=2},
     {name="effects", ofs=70, size=2},
-    {name="solidHiddenFlags", ofs=72, size=1},
+    {name="solidHiddenVehicleFlags", ofs=72, size=1},
     {name="spriteIndex", ofs=73, size=1},
     {name="palette", ofs=74, size=1},
     {name="paletteOffset", ofs=75, size=1},
@@ -329,6 +330,10 @@ trace(tstamp(), 'readfields() end')
 			local x = o.gameState[1].mapFlagBytes[i+1].i
 			if x ~= 0 then gameState.mapFlagBytes[i] = x end
 		end
+		for i=0,formationFlagSize-1 do
+			local x = o.gameState[1].formationFlagBytes[i+1].i
+			if x ~= 0 then gameState.formationFlagBytes[i] = x end
+		end
 
 		local eventEnv = require 'ff6.event-env'
 		local entForIndex = {}
@@ -338,9 +343,10 @@ trace(tstamp(), 'readfields() end')
 			if srcent.hpMax and srcent.hpMax > 0 then
 				srcent.gender = BattleEnt.genders[1+srcent.gender]
 
-				srcent.solid = 0 ~= 1 & srcent.solidHiddenFlags
-				srcent.hidden = 0 ~= 2 & srcent.solidHiddenFlags
-				srcent.solidHiddenFlags = nil
+				srcent.solid = 0 ~= 1 & srcent.solidHiddenVehicleFlags
+				srcent.hidden = 0 ~= 2 & srcent.solidHiddenVehicleFlags
+				srcent.eventVehicle = gameState.allVehicleNames[srcent.solidHiddenVehicleFlags >> 2]
+				srcent.solidHiddenVehicleFlags = nil
 
 				srcent.job = jobs[1+srcent.job]
 				for _,field in ipairs(BattleEnt.equipFields) do
@@ -632,6 +638,7 @@ end
 		end
 
 
+		local gameState = require 'ff6.gamestate'	-- hmm ... this and multiplayer?
 
 		pushword(currentSaveVer, 'version')
 
@@ -683,9 +690,13 @@ trace'!!! how did you get so many units in your team? !!!'
 			-- solid + hidden flags
 			pushbyte(
 				(ent.solid and 1 or 0)
-				| (ent.hidden and 2 or 0),
-				'solidHiddenFlags'
+				| (ent.hidden and 2 or 0)
+				| ((gameState.allVehicleNames:findi(ent.eventVehicle) or 0) << 2),
+				'solidHiddenVehicleFlags'
 			)
+
+			-- TODO save .eventVehicle index in gameState.allVehicleNames
+
 			-- spriteIndex <-> anims[] (if applicable)
 			pushbyte(
 				(table.findi(anims, ent.anim) or 0) - 1,
@@ -762,7 +773,6 @@ trace'!!! how did you get so many units in your team? !!!'
 		end
 
 		-- [[
-		local gameState = require 'ff6.gamestate'	-- hmm ... this and multiplayer?
 		reportstructbegin('gameState', 1)
 
 		for i=0,battleFlagSize-1 do
@@ -798,6 +808,13 @@ trace'!!! how did you get so many units in your team? !!!'
 		pushword(gameState.parentMapIndex and gameState.parentMapIndex or -1, 'parentMapIndex')
 		pushbyte(gameState.parentMapPos.x, 'parentMapPosX')
 		pushbyte(gameState.parentMapPos.y, 'parentMapPosY')
+
+		-- here cuz i don't want to lose my old save file ...
+		for i=0,formationFlagSize-1 do
+			reportstructbegin('formationFlagBytes', formationFlagSize)
+			pushbyte(gameState.formationFlagBytes[i] or 0, 'i')
+			reportstructend'formationFlagBytes'
+		end
 
 		-- TODO eventually, parent-map too
 		-- TODO viewPos

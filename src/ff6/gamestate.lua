@@ -521,6 +521,9 @@ end
 gameState.objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
 
 
+-- master-list of vehicle names, used for save/load
+gameState.allVehicleNames = table{'chocobo', 'magitek', 'raft', 'airship'}
+
 -- put this somehwere else maybe? idk?
 -- used in eventEnv's objSetVehicle
 -- and in stageEnv's NPC init
