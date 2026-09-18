@@ -747,7 +747,7 @@ end
 
 	-- when are local control flags cleared?
 	for i=0,15 do
-		mapFlagSet(mapFlagIndex.localControl+i, false)
+		mapFlagSet(mapFlagIndex.localControl+i, false, true)
 	end
 
 	--[[

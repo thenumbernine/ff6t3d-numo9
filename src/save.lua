@@ -499,6 +499,7 @@ end
 			-- or how about dialog popup? or assertion, this shouldnt happen
 			local msg = "!!! tried to save mid-battle -- bailing out"
 			print(msg)
+			local fork = require 'util'.fork
 			fork(|| self:dialog(msg))
 			return
 		end
@@ -506,6 +507,7 @@ end
 		if #require'util'.threads.threads > 0 then
 			local msg = "!!! tried to save with #util.threads == "..#require'util'.threads.threads..' -- bailing out'
 			print(msg)
+			local fork = require 'util'.fork
 			fork(|| self:dialog(msg))
 			return
 		end

@@ -1311,6 +1311,18 @@ Client.UnitWindow.refresh = |:|do
 		}
 		-- TODO drop unit option?
 	end
+	-- TODO keep the vehicle as an entity at this tile?
+	-- in fact, store the vehicle as its own Entity ...
+	if ent.vehicle or ent.eventVehicle then
+		lines:insert{
+			text = 'Dismount',
+			onSelect = ||do
+				ent.vehicle = nil
+				ent.eventVehicle = nil
+				self:refresh()
+			end,
+		}
+	end
 	self:setLines(lines)
 end
 
@@ -1512,34 +1524,33 @@ end
 Client.MapOptionsWindow = Window:subclass()
 Client.MapOptionsWindow.init = |:,args|do
 	local client = args!.client
-	args.lines = {
-		{
-			text = 'Party',
-			onSelect = || Client.PartyWindow{client = client},
+	args.lines = table()
+	args.lines:insert{
+		text = 'Party',
+		onSelect = || Client.PartyWindow{client = client},
+	}
+	args.lines:insert{
+		text = 'Inspect',
+		onSelect = || InspectTileWindow{
+			client = client,
+			cursorPos = self.army.leader.standPos,
 		},
-		{
-			text = 'Inspect',
-			onSelect = || InspectTileWindow{
-				client = client,
-				cursorPos = self.army.leader.standPos,
-			},
-		},
-		{
-			text = 'Save',
-			onSelect = || do
-				client:save()
-			end,
-		},
-		{
-			text = 'Zoom',
-			onSelect = || do
-				client.view.zoomed = not client.view.zoomed
-			end,
-		},
-		{
-			text = 'Done',
-			onSelect = || self:close(),
-		},
+	}
+	args.lines:insert{
+		text = 'Save',
+		onSelect = || do
+			client:save()
+		end,
+	}
+	args.lines:insert{
+		text = 'Zoom',
+		onSelect = || do
+			client.view.zoomed = not client.view.zoomed
+		end,
+	}
+	args.lines:insert{
+		text = 'Done',
+		onSelect = || self:close(),
 	}
 	Client.MapOptionsWindow.super.init(self, args)
 end

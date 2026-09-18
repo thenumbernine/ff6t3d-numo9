@@ -494,7 +494,7 @@ end
 
 			local vehiclePalette = paletteBlobIndexForName!['Characters #1']
 			local paletteOffset = vehicle == 'raft'
-				and 11 << 4
+				and 11 << 4	-- TODO raft looks off
 				or 7 << 4
 			poke(ramaddr'paletteBlobIndex', vehiclePalette)
 			spr(
