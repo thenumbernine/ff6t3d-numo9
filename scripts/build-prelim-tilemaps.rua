@@ -74,13 +74,15 @@ for mapIndex=0,game.countof(game.maps)-1 do
 
 	-- used for building tilesheet
 	local gfxDatas = range(4):mapi(|i| mapInfo.gfxs[i]?.data)
+	-- using non-animation gfx layer 3 for now
+	local gfxLayer3Data = mapInfo.gfxLayer3?.data
+	local gfxLayer3Ofs = 0x40
+	-- identifier for sheet cache
+	local gfxLayer3Index = map.gfxLayer3
 
 	-- key 1-2 for each map.tileset# ... # is per layer?
 	local tileSheetCachePerLayer = {} -- [layerIndex][zIndex]
 	mapAuxInfo[1+mapIndex] = table()
-
-	-- for non-animation for now
-	local gfxLayer3BaseData = mapInfo.gfxLayer3 and mapInfo.gfxLayer3.data
 
 	-- unique identifier for the tilesheet
 	local maxTileSet = 2
@@ -89,11 +91,14 @@ for mapIndex=0,game.countof(game.maps)-1 do
 		local maxZ = 1
 		if mapIndex < 3 then maxZ = 0 end
 		for zIndex=0,maxZ do
+			local animIndex = map.animatedLayers1And2
 			-- unique tilesheet: {map.tileset#, map.gfx1, map.gfx2, map.gfx3, map.gfx4}
 			local tilesetIndex = tonumber(map['tileset'..layerIndex])
 			local tileSheetKey = mapIndex < 3
 				and 'worldmap_'..mapIndex
 				or tilesetIndex..'_'..zIndex..'_'..mapInfo!.gfxIndexes:mapi(tostring):concat'_'
+					..'_'..gfxLayer3Index
+					..'_'..animIndex
 			local tileSheetCacheEntry = tileSheetCache[tileSheetKey]
 			if not tileSheetCacheEntry then
 				-- save with the first palette
@@ -102,6 +107,19 @@ for mapIndex=0,game.countof(game.maps)-1 do
 				--local palette = require 'ff6.graphics'.makePalette(game, game.mapPalettes + paletteIndex, 4, 16*8)
 				-- but this fails on world maps so...
 				local palette = mapInfo!.palette
+
+				-- use animations
+-- unique: map.animatedLayers1And2
+				local frameIndex = 0
+				local startOffset = game.mapAnimPropOfs[animIndex]
+				assert.eq(startOffset % ffi.sizeof(game.MapAnimProps), 0)
+				local startIndex = startOffset / ffi.sizeof(game.MapAnimProps)
+				local count = 32
+
+				gfxDatas[5] = range(0,count-1):mapi(function(i)
+					local p = game.mapAnimProps[startIndex + i]
+					return ffi.string(game.mapAnimGraphics + p.frames.s[frameIndex], 0x80)
+				end):concat()
 
 				-- size-in-tiles
 				local size = vec2i(16, 16)
@@ -127,11 +145,11 @@ for mapIndex=0,game.countof(game.maps)-1 do
 								sheetImg,
 								x0, y0,
 								tile16x16Index,
-								game.mapTilesetCache![tilesetIndex]!.data,
+								game.mapTilesetCache![tilesetIndex]!.data,--mapInfo.tilesetDatas[layer]
 								1 << zIndex,
 								gfxDatas,
-								gfxLayer3BaseData,
-								0x40
+								gfxLayer3Data,
+								gfxLayer3Ofs
 							)
 						end
 						tile16x16Index += 1
@@ -152,6 +170,8 @@ for mapIndex=0,game.countof(game.maps)-1 do
 						or tilesetIndex
 							..' z '..zIndex
 							.." gfxs "..mapInfo!.gfxIndexes:mapi(tostring):concat' '
+								..' gfx3 '..gfxLayer3Index
+								..' anim12 '..animIndex
 							.."'"
 					)..",	-- "..sheetIndex
 					..'\n'
@@ -165,8 +185,13 @@ for mapIndex=0,game.countof(game.maps)-1 do
 			end
 			tileSheetCachePerLayer[layerIndex] ??= {}
 			tileSheetCachePerLayer[layerIndex][zIndex] = tileSheetCacheEntry
+print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
+	..' ... has tileset '..tilesetIndex
+	..' gfxs '..mapInfo!.gfxIndexes:mapi(tostring):concat' '
+	..' gfx3 '..gfxLayer3Index
+	..' anim12'..animIndex
+	..' ... got sheet '..tileSheetCacheEntry!.sheetIndex)
 		end
---print('...layer '..layerIndex..' uses tileSheet '..tileSheetCacheEntry!.sheetIndex)
 	end
 
 	local zAndLayers =
