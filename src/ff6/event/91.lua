@@ -2,6 +2,7 @@ return |env|do setfenv(1, env)
 ---------------- map91_ ----------------
 --- South Figaro: Docks
 
+-- TODO docks.lua?
 -- also map47_npc0
 map91_npc0=map91_npc1:=||do
 	if mapFlagGet(164) then
@@ -11,15 +12,17 @@ map91_npc0=map91_npc1:=||do
 			assert(Return),
 			||do
 				setMap{mapIndex=1, dir=0, pos={0x71, 0x5b}}
-				objSetSpeed(objIndex, 1)
-				changeToShip()
-				objMove(objIndex, 0, 7)
-				objMove(objIndex, 0, 6)
-				objMove(objIndex, 1, 7)
-				objMove(objIndex, 1, 7)
-				objMove(objIndex, 1, 7)
-				objMove(objIndex, 1, 4)
-				setMap{mapIndex=187, zUpper=true, dir=3, pos={0x10, 0x10}}
+				worldScript{cb=|objIndex|do
+					objSetSpeed(objIndex, 1)
+					changeToShip()
+					objMove(objIndex, 0, 7)
+					objMove(objIndex, 0, 6)
+					objMove(objIndex, 1, 7)
+					objMove(objIndex, 1, 7)
+					objMove(objIndex, 1, 7)
+					objMove(objIndex, 1, 4)
+					setMap{mapIndex=187, zUpper=true, dir=3, pos={0x10, 0x10}}
+				end}
 				setParentMap{mapIndex=1, dir=0, pos={147, 76}}
 			end
 		)

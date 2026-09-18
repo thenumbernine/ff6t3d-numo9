@@ -28,7 +28,7 @@ map61_npc4=||do
 end
 
 -- called by map61_npc5 & _0a695e (called by map61_npc5 & _0a694f (called by map61_npc5)))
-local _0a69ad=|objIndex|do
+local _0a69ad=|objIndex|do	-- worldScript
 	objMoveDiag(objIndex, 1)
 	objMoveDiag(objIndex, 1)
 	objMoveDiag(objIndex, 1)
@@ -47,7 +47,7 @@ local _0a69ad=|objIndex|do
 end
 
 -- called by map61_npc5
-local _0a6931=|objIndex|do
+local _0a6931=|objIndex|do	-- worldScript
 	objMoveDiag(objIndex, 3)
 	objMoveDiag(objIndex, 3)
 	objMoveDiag(objIndex, 3)
@@ -73,22 +73,28 @@ local _0a695e=||do
 			mapFlagSet(919, false)
 			mapFlagSet(460, true)
 			setMap{mapIndex=1, dir=0, pos={0x43, 0x47}}
-			objSetSpeed(objIndex, 1)
-			objSetVisible(objIndex, false)
-			if not mapFlagGet(697) then
-				return _0a69ad(objIndex)
-			end
-			if not mapFlagGet(295) then
-				return _0a6931(objIndex)
-			end
-			endScript()
+			worldScript{cb=|objIndex|do
+				objSetSpeed(objIndex, 1)
+				objSetVisible(objIndex, false)
+				if not mapFlagGet(697) then
+					return _0a69ad(objIndex)
+				end
+				if not mapFlagGet(295) then
+					return _0a6931(objIndex)
+				end
+				endScript()
+			end}
 		end,
-		||do end
+		assert(Return)
 	)
 end
 
-local _0a694f=||do
+local _0a694f=|objIndex|do
+	-- starts as worldScript ...
 	setMap{mapIndex=61, zUpper=true, dir=0, pos={0x06, 0x22}}
+	-- ... but this setMap changes us back to eventScript...
+	-- ... but mind you, this call is in a worldScript() block and therefore worldScript env...
+	-- so TODO do I make an eventScript(...) block that reverts the env back to eventScript here?
 	mapFlagSet(460, false)
 	mapFlagSet(695, true)
 	mapFlagSet(623, true)
@@ -117,27 +123,28 @@ map61_npc5=||do
 						mapFlagSet(220, false)
 						mapFlagSet(460, true)
 						setMap{mapIndex=1, dir=0, pos={0x35, 0x3a}}
-						objSetSpeed(objIndex, 1)
-						objSetVisible(objIndex, false)
-						figaroSubmerge()
-						objMoveDiag(objIndex, 1)
-						objMoveDiag(objIndex, 1)
-						objMoveDiag(objIndex, 1)
-						objMoveDiag(objIndex, 1)
-						objMoveDiag(objIndex, 1)
-						if mapFlagGet(205) then
-							-- event-script, doesn't use objIndex...
-							return _0a694f()
-						end
-						objMoveDiag(objIndex, 1)
-						objMoveDiag(objIndex, 1)
-						objMoveDiag(objIndex, 1)
-						objMoveDiag(objIndex, 1)
-						objMoveDiag(objIndex, 1)
-						objMoveDiag(objIndex, 1)
-						objMoveDiag(objIndex, 1)
-						objMoveDiag(objIndex, 1)
-						return _0a69ad(objIndex)
+						worldScript{cb=|objIndex|do
+							objSetSpeed(objIndex, 1)
+							objSetVisible(objIndex, false)
+							figaroSubmerge()
+							objMoveDiag(objIndex, 1)
+							objMoveDiag(objIndex, 1)
+							objMoveDiag(objIndex, 1)
+							objMoveDiag(objIndex, 1)
+							objMoveDiag(objIndex, 1)
+							if mapFlagGet(205) then
+								return _0a694f(objIndex)
+							end
+							objMoveDiag(objIndex, 1)
+							objMoveDiag(objIndex, 1)
+							objMoveDiag(objIndex, 1)
+							objMoveDiag(objIndex, 1)
+							objMoveDiag(objIndex, 1)
+							objMoveDiag(objIndex, 1)
+							objMoveDiag(objIndex, 1)
+							objMoveDiag(objIndex, 1)
+							return _0a69ad(objIndex)
+						end}
 					end,
 					||do end
 				)
@@ -153,29 +160,30 @@ map61_npc5=||do
 					mapFlagSet(262, false)
 					mapFlagSet(460, true)
 					setMap{mapIndex=1, dir=0, pos={0x51, 0x55}}
-					objSetSpeed(objIndex, 1)
-					objSetVisible(objIndex, false)
-					figaroSubmerge()
-					objMoveDiag(objIndex, 3)
-					objMoveDiag(objIndex, 3)
-					objMoveDiag(objIndex, 3)
-					objMoveDiag(objIndex, 3)
-					objMoveDiag(objIndex, 3)
-					if mapFlagGet(205) then
-						-- event-script, doesn't use objIndex...
-						return _0a694f()
-					end
-					objMoveDiag(objIndex, 3)
-					objMoveDiag(objIndex, 3)
-					objMoveDiag(objIndex, 3)
-					objMoveDiag(objIndex, 3)
-					objMoveDiag(objIndex, 3)
-					objMoveDiag(objIndex, 3)
-					objMoveDiag(objIndex, 3)
-					objMoveDiag(objIndex, 3)
-					objMoveDiag(objIndex, 3)
-					objMoveDiag(objIndex, 3)
-					return _0a6931(objIndex)
+					worldScript{cb=|objIndex|do
+						objSetSpeed(objIndex, 1)
+						objSetVisible(objIndex, false)
+						figaroSubmerge()
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						if mapFlagGet(205) then
+							return _0a694f(objIndex)
+						end
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						return _0a6931(objIndex)
+					end}
 				end,
 				||do end
 			)
@@ -203,37 +211,39 @@ map61_npc5=||do
 				mapFlagSet(268, false)
 				mapFlagSet(460, true)
 				setMap{mapIndex=0, dir=0, pos={0x1f, 0x30}}
-				objSetSpeed(objIndex, 1)
-				objSetVisible(objIndex, false)
-				figaroSubmerge()
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 1)
-				objMoveDiag(objIndex, 6)
-				objMoveDiag(objIndex, 6)
-				objMoveDiag(objIndex, 6)
-				objMoveDiag(objIndex, 6)
-				objMoveDiag(objIndex, 6)
-				objMoveDiag(objIndex, 6)
+				worldScript{cb=|objIndex|do
+					objSetSpeed(objIndex, 1)
+					objSetVisible(objIndex, false)
+					figaroSubmerge()
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 1)
+					objMoveDiag(objIndex, 6)
+					objMoveDiag(objIndex, 6)
+					objMoveDiag(objIndex, 6)
+					objMoveDiag(objIndex, 6)
+					objMoveDiag(objIndex, 6)
+					objMoveDiag(objIndex, 6)
+				end}
 			end,
 			||do end
 		)
@@ -249,37 +259,39 @@ map61_npc5=||do
 			mapFlagSet(267, false)
 			mapFlagSet(460, true)
 			setMap{mapIndex=0, dir=0, pos={0x40, 0x4c}}
-			objSetSpeed(objIndex, 1)
-			objSetVisible(objIndex, false)
-			figaroSubmerge()
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 10)
-			objMoveDiag(objIndex, 10)
-			objMoveDiag(objIndex, 10)
-			objMoveDiag(objIndex, 10)
-			objMoveDiag(objIndex, 10)
-			objMoveDiag(objIndex, 10)
+			worldScript{cb=|objIndex|do
+				objSetSpeed(objIndex, 1)
+				objSetVisible(objIndex, false)
+				figaroSubmerge()
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 10)
+			end}
 		end,
 		||do end
 	)
@@ -300,8 +312,10 @@ map61_touch0=||do
 			objMove(objIndex, 0, 5)
 		end}
 		setMap{mapIndex=1, dir=0, pos={0x51, 0x54}}
-		objSetSpeed(objIndex, 1)
-		objSetVisible(objIndex, false)
+		worldScript{cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objSetVisible(objIndex, false)
+		end}
 		return
 	end
 	if mapFlagGet(164) then return end

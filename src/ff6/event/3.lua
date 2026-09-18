@@ -196,13 +196,15 @@ map3_touch1=||do
 	deleteObj(9)
 	spcInterrupt(0xa03082)
 	setMap{mapIndex=0, dir=0, pos={0xb4, 0xd8}, vehicle=1, async=true}
-	objSetVisible(objIndex, false)
-	miniMapVisible = true
-	airship.alt = 32256
-	unknown_c0(32)
-	changeCameraDir(20)
-	airship:moveFwd{speed=120}
-	sleep(112/60)
+	vehicleScript{cb=|objIndex|do
+		objSetVisible(objIndex, false)
+		miniMapVisible = true
+		airship.alt = 32256
+		unknown_c0(32)
+		changeCameraDir(20)
+		airship:moveFwd{speed=120}
+		sleep(112/60)
+	end}
 	setMap{mapIndex=395, zUpper=true, dir=2, pos={0x08, 0x07}, noFadeIn=true}
 	spcInterrupt(0x003082)
 	fadeIn()

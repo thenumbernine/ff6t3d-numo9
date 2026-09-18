@@ -3311,34 +3311,42 @@ Chest_Monster=||do
 	updateParty()
 	fadeIn()
 end
-WorldTent=||do
+WorldTent=||do	-- worldScript
 	fadeOut()
 	sleep(2/60)
 	setMap{mapIndex=3, setParentMap=true, zUpper=true, dir=0, pos={0x08, 0x08}}
 end
-AirshipGround=||do
-	if mapFlagGet(157) and not mapFlagGet(158) then goto _0a5ad4 end
-	setMap{mapIndex=7, setParentMap=true, dir=0, pos={0x08, 0x23}}
+AirshipGround=||do	-- worldScript
+	if mapFlagGet(157) and not mapFlagGet(158) then
+		--_0a5ad4
+		mapFlagSet(701, true)
+		setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x09}, noFadeIn=true, useStartEvent=true}
+	else
+		setMap{mapIndex=7, setParentMap=true, dir=0, pos={0x08, 0x23}}
+	end
 end
-AirshipDeck=||do
+AirshipDeck=||do	-- worldScript
 	mapFlagSet(582, true)
-	if mapFlagGet(164) then goto FalconDeck end
-	setMap{mapIndex=6, setParentMap=true, dir=2, pos={0x10, 0x06}, useStartEvent=true}
+	if mapFlagGet(164) then
+		FalconDeck()
+	else
+		setMap{mapIndex=6, setParentMap=true, dir=2, pos={0x10, 0x06}, useStartEvent=true}
+	end
 end
-FalconDeck=||do
+FalconDeck=|objIndex|do	-- worldScript
 	setMap{mapIndex=11, setParentMap=true, dir=3, pos={0x10, 0x08}, useStartEvent=true}
 end
-enter_kefka_s_tower=||do
+enter_kefka_s_tower=||do	-- vehicle-script
 	moveVehicle{dir=32, dist=64}
 	setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x0f, 0x08}}
 end
-EnterPhoenixCave=||do
+EnterPhoenixCave=||do	-- worldScript
 	setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x10, 0x08}}
 end
-EnterGogosLair=||do
+EnterGogosLair=||do	-- worldScript
 	setMap{mapIndex=276, setParentMap=true, zUpper=true, dir=0, pos={0x0a, 0x0c}, useStartEvent=true}
 end
-DoomGazeDefeated=||do
+DoomGazeDefeated=||do	-- worldScript
 	setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x11, 0x08}, vehicle=1}
 end
 DoomGaze=map17_touch2:=||do
@@ -13530,21 +13538,27 @@ _0a48a4=||do
 		objScript{objIndex=30, cb=_0a48b0}
 		objScript{objIndex=31, cb=_0a48b0}
 end
-_0a48c1=||do
-	stopTimer(0)
-	stopTimer(2)
-	objScript{objIndex=17, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMoveDiag(objIndex, 8)
-		objMoveDiag(objIndex, 8)
-		objSetVisible(objIndex, false)
-	end}
-	mapFlagSet(755, false)
-	mapFlagSet(739, false)
-	mapFlagSet(163, true)
-	_0a5806()
-	return _0a48d6(objIndex)
+
+-- called by 393, 394, 397
+local _0a534a=||do
+	mapFlagSet(873, false)
+	mapFlagSet(874, false)
+	mapFlagSet(875, false)
+	mapFlagSet(876, false)
+	if math.random() < .5 then
+		mapFlagSet(873, true)
+	end
+	if math.random() < .5 then
+		mapFlagSet(874, true)
+	end
+	if math.random() < .5 then
+		mapFlagSet(875, true)
+	end
+	if math.random() < .5 then
+		mapFlagSet(876, true)
+	end
 end
+-- only called by map394_touch19 & _0a48c1 (called by map393)
 _0a48d6=||do
 	mapFlagSet(700, false)
 	fadeOut(8)
@@ -14551,25 +14565,6 @@ _0a533f=||do
 	eventVars[7] -= 1
 	startTimer{duration=64, timerIndex=0, pauseInMenu=true, cb=_0a533f}
 end
-_0a534a=||do
-	mapFlagSet(873, false)
-	mapFlagSet(874, false)
-	mapFlagSet(875, false)
-	mapFlagSet(876, false)
-	if math.random() < .5 then goto _0a5358 end
-	mapFlagSet(873, true)
-::_0a5358::
-	if math.random() < .5 then goto _0a535e end
-	mapFlagSet(874, true)
-::_0a535e::
-	if math.random() < .5 then goto _0a5364 end
-	mapFlagSet(875, true)
-::_0a5364::
-	if math.random() < .5 then goto _0a536a end
-	mapFlagSet(876, true)
-::_0a536a::
-	return
-end
 map398_npc0=||do
 	playSound(192)
 	waitForSound()
@@ -14577,8 +14572,108 @@ map398_npc0=||do
 end
 map397_npc0=map397_npc1:=||do
 	_0a534a()
-	if mapFlagGet(179) then goto _0a5713 end
-	if mapFlagGet(180) then goto _0a5419 end
+	if mapFlagGet(179) then return _0a5713() end
+	if mapFlagGet(180) then
+		--_0a5419
+		dialog"……"
+		if mapFlagGet(178) then return end
+		mapFlagSet(178, true)
+		stopTimer(0)
+		MoveToFaceUpAtNPC()
+		dialog"[CELES]: Granddad.\nYou have to eat, or else…[CLEAR]W…what's the matter?"
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 3, 1)
+			objMove(objIndex, 0, 1)
+			objSetDir(objIndex, 1)
+		end}
+		sleep(2)
+		for i=1,2 do _0ac810() end
+		sleep(1/2)
+		dialog"[CELES]: Cid…"
+		playSong(18)
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objDisableAnimation(objIndex)
+			objSetSpeed(objIndex, 0)
+			objMove(objIndex, 3, 1)
+			objAction(objIndex, 34, true)
+			sleep(24/15)
+			objAction(objIndex, 9, true)
+		end}
+		sleep(10/4)
+		dialog"[CELES]: No…NO!!\nYou promised you'd stay here with me!!"
+		sleep(6/4)
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objAction(objIndex, 34, true)
+			sleep(1/15)
+			objSetDir(objIndex, 1)
+			sleep(2/15)
+			objEnableAnimation(objIndex)
+			objSetSpeed(objIndex, 2)
+			objMoveDiag(objIndex, 1)
+			objMove(objIndex, 1, 1)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=49, cb=|objIndex|do
+			repeat
+				objAction(objIndex, 27, false)
+				sleep(1/15)
+				objAction(objIndex, 28, false)
+				sleep(1/15)
+			until false
+		end}
+		dialog"[CELES]: Granddad, ANSWER ME!\nTell me you're just joking!"
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objAction(objIndex, 33, false)
+		end}
+		sleep(2)
+		setScreenLocked(true)
+		objScript{objIndex=49, cb=|objIndex|do
+			objAction(objIndex, 11, true)
+			objDisableAnimation(objIndex)
+			objSetSpeed(objIndex, 0)
+			objMoveDiag(objIndex, 2)
+		end}
+		createObj(20)
+		objSetVisible(20, true)
+		sortObjects()
+		objScript{objIndex=20, cb=|objIndex|do
+			objMoveDiag(objIndex, 0)
+			objSetVisible(objIndex, false)
+		end}
+		sleep(26/60)
+		createObj(21)
+		objSetVisible(21, true)
+		sortObjects()
+		objScript{objIndex=21, cb=|objIndex|do
+			objMoveDiag(objIndex, 0)
+			objSetVisible(objIndex, false)
+		end}
+		objWaitFor(49)
+		sleep(1/4)
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objEnableAnimation(objIndex)
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 2, 2)
+			objMoveDiag(objIndex, 7)
+			objMove(objIndex, 2, 2)
+		end}
+		sleep(1)
+		setScreenLocked(false)
+		mapFlagSet(880, true)
+		mapFlagSet(881, false)
+		mapFlagSet(460, true)
+		setParentMap{mapIndex=1, dir=3, pos={73, 231}}
+		setMap{mapIndex=1, dir=0, pos={0x4b, 0xf0}}
+		worldScript{cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 3, 0)
+			objMove(objIndex, 0, 7)
+			objMove(objIndex, 0, 0)
+			setMap{mapIndex=399, zUpper=true, dir=0, pos={0x0c, 0x19}, useStartEvent=true}
+		end}
+		return
+	end
 	if not mapFlagGet(496) then return end
 	if mapFlagGet(466) and not mapFlagGet(467) and not mapFlagGet(468) and not mapFlagGet(469) then
 		if mapFlagGet(466) then
@@ -14600,120 +14695,51 @@ map397_npc0=map397_npc1:=||do
 		dialog"[CELES]: Granddad, here's a fish! Eat up!\nCID: Oh! Yum…\nChomp, munch, chew…"
 	end
 	eventVars[7] = eventVarCmp(eventVars[7], 256)
-	if mapFlagGet(417) then goto _0a5713 end
+	if mapFlagGet(417) then return _0a5713() end
 	eventVars[7] = eventVarCmp(eventVars[7], 230)
-	if mapFlagGet(417) then goto _0a5746 end
+	if mapFlagGet(417) then
+		--_0a5746
+		dialog"CID: My dear,\nI…feel I'm not going to be around much longer…"
+		return
+	end
 	eventVars[7] = eventVarCmp(eventVars[7], 200)
-	if mapFlagGet(417) then goto _0a574a end
+	if mapFlagGet(417) then
+		--_0a574a
+		dialog"CID: [CELES], thanks for all you've done for me!"
+		return
+	end
 	eventVars[7] = eventVarCmp(eventVars[7], 160)
-	if mapFlagGet(417) then goto _0a574e end
+	if mapFlagGet(417) then
+		--_0a574e
+		dialog"CID: Hackack!!\nI feel a little better!"
+		return
+	end
 	eventVars[7] = eventVarCmp(eventVars[7], 120)
-	if mapFlagGet(417) then goto _0a5752 end
+	if mapFlagGet(417) then
+		--_0a5752
+		dialog"CID: Cough…wheeze.\nI can't bear this any longer…"
+		return
+	end
 	eventVars[7] = eventVarCmp(eventVars[7], 90)
-	if mapFlagGet(417) then goto _0a5756 end
+	if mapFlagGet(417) then
+		--_0a5756
+		dialog"CID: I…I'm not long for this cruel new world…"
+		return
+	end
 	eventVars[7] = eventVarCmp(eventVars[7], 60)
-	if mapFlagGet(417) then goto _0a575a end
+	if mapFlagGet(417) then
+		--_0a575a
+		dialog"CID: My worst nightmare is to think of you alone here on this wretched island…hack…wheeze!!"
+		return
+	end
 	eventVars[7] = eventVarCmp(eventVars[7], 30)
-	if mapFlagGet(417) then goto _0a575e end
+	if mapFlagGet(417) then
+		--_0a575e
+		dialog"CID: Cough…hack…ACK!!\nWhile I can still talk, I…wheeze…pant…want to thank you…cough!"
+		return
+	end
 	dialog"CID: Good-bye."
 end
-::_0a5419::
-dialog"……"
-if mapFlagGet(178) then return end
-mapFlagSet(178, true)
-stopTimer(0)
-MoveToFaceUpAtNPC()
-dialog"[CELES]: Granddad.\nYou have to eat, or else…[CLEAR]W…what's the matter?"
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 3, 1)
-	objMove(objIndex, 0, 1)
-	objSetDir(objIndex, 1)
-end}
-sleep(2)
-for i=1,2 do _0ac810() end
-sleep(1/2)
-dialog"[CELES]: Cid…"
-playSong(18)
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objDisableAnimation(objIndex)
-	objSetSpeed(objIndex, 0)
-	objMove(objIndex, 3, 1)
-	objAction(objIndex, 34, true)
-	sleep(24/15)
-	objAction(objIndex, 9, true)
-end}
-sleep(10/4)
-dialog"[CELES]: No…NO!!\nYou promised you'd stay here with me!!"
-sleep(6/4)
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objAction(objIndex, 34, true)
-	sleep(1/15)
-	objSetDir(objIndex, 1)
-	sleep(2/15)
-	objEnableAnimation(objIndex)
-	objSetSpeed(objIndex, 2)
-	objMoveDiag(objIndex, 1)
-	objMove(objIndex, 1, 1)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=49, cb=|objIndex|do
-	repeat
-		objAction(objIndex, 27, false)
-		sleep(1/15)
-		objAction(objIndex, 28, false)
-		sleep(1/15)
-	until false
-end}
-dialog"[CELES]: Granddad, ANSWER ME!\nTell me you're just joking!"
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objAction(objIndex, 33, false)
-end}
-sleep(2)
-setScreenLocked(true)
-objScript{objIndex=49, cb=|objIndex|do
-	objAction(objIndex, 11, true)
-	objDisableAnimation(objIndex)
-	objSetSpeed(objIndex, 0)
-	objMoveDiag(objIndex, 2)
-end}
-createObj(20)
-objSetVisible(20, true)
-sortObjects()
-objScript{objIndex=20, cb=|objIndex|do
-	objMoveDiag(objIndex, 0)
-	objSetVisible(objIndex, false)
-end}
-sleep(26/60)
-createObj(21)
-objSetVisible(21, true)
-sortObjects()
-objScript{objIndex=21, cb=|objIndex|do
-	objMoveDiag(objIndex, 0)
-	objSetVisible(objIndex, false)
-end}
-objWaitFor(49)
-sleep(1/4)
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objEnableAnimation(objIndex)
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 2, 2)
-	objMoveDiag(objIndex, 7)
-	objMove(objIndex, 2, 2)
-end}
-sleep(1)
-setScreenLocked(false)
-mapFlagSet(880, true)
-mapFlagSet(881, false)
-mapFlagSet(460, true)
-setParentMap{mapIndex=1, dir=3, pos={73, 231}}
-setMap{mapIndex=1, dir=0, pos={0x4b, 0xf0}}
-objSetSpeed(objIndex, 1)
-objMove(objIndex, 3, 0)
-objMove(objIndex, 0, 7)
-objMove(objIndex, 0, 0)
-setMap{mapIndex=399, zUpper=true, dir=0, pos={0x0c, 0x19}, useStartEvent=true}
-end -- return
 map399_npc0=||do
 	dialog("CID: Those others who were here.[CLEAR]when they were feeling down they'd take a leap of faith from the cliffs up north…perked 'em right up!", {hideBG=true,bottomOfScreen=true})
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -15073,62 +15099,43 @@ map397_npc3=||do
 	mapFlagSet(630, true)
 	mapFlagSet(695, true)
 	setMap{mapIndex=1, dir=0, pos={0x92, 0xd4}, async=true}
-	objSetVisible(objIndex, true)
-	miniMapVisible = false
-	objAction(objIndex, 40, false)
-	endScript()
+	worldScript{cb=|objIndex|do
+		objSetVisible(objIndex, true)
+		miniMapVisible = false
+		objAction(objIndex, 40, false)
+		endScript()
+	end}
 end
-::_0a5713::
-stopTimer(0)
-dialog"CID: I feel much better!\nThanks, [CELES]!"
-if mapFlagGet(179) then return end
-mapFlagSet(179, true)
-sleep(3/4)
-objScript{objIndex=49, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 2, 1)
-	objSetDir(objIndex, 0)
-	sleep(8/15)
-	objSetDir(objIndex, 3)
-end}
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	changeLayerPriority(0)
-	objMove(objIndex, 3, 5)
-	objSetDir(objIndex, 2)
-	sleep(6/15)
-end}
-dialog"[CELES]: What's up?[CLEAR]CID: [CELES]…the project that kept me going over the past year is down below. Go have a look at it!"
-playSound(44)
-objSetVisible(18, false)
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objMove(objIndex, 1, 4)
-	objSetDir(objIndex, 2)
-end}
-mapFlagSet(872, false)
-mapFlagSet(871, false)
-mapFlagSet(878, true)
+_0a5713=||do
+	stopTimer(0)
+	dialog"CID: I feel much better!\nThanks, [CELES]!"
+	if mapFlagGet(179) then return end
+	mapFlagSet(179, true)
+	sleep(3/4)
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 1)
+		objSetDir(objIndex, 0)
+		sleep(8/15)
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		changeLayerPriority(0)
+		objMove(objIndex, 3, 5)
+		objSetDir(objIndex, 2)
+		sleep(6/15)
+	end}
+	dialog"[CELES]: What's up?[CLEAR]CID: [CELES]…the project that kept me going over the past year is down below. Go have a look at it!"
+	playSound(44)
+	objSetVisible(18, false)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 4)
+		objSetDir(objIndex, 2)
+	end}
+	mapFlagSet(872, false)
+	mapFlagSet(871, false)
+	mapFlagSet(878, true)
 end -- return
-::_0a5746::
-dialog"CID: My dear,\nI…feel I'm not going to be around much longer…"
-return
-::_0a574a::
-dialog"CID: [CELES], thanks for all you've done for me!"
-return
-::_0a574e::
-dialog"CID: Hackack!!\nI feel a little better!"
-return
-::_0a5752::
-dialog"CID: Cough…wheeze.\nI can't bear this any longer…"
-return
-::_0a5756::
-dialog"CID: I…I'm not long for this cruel new world…"
-return
-::_0a575a::
-dialog"CID: My worst nightmare is to think of you alone here on this wretched island…hack…wheeze!!"
-return
-::_0a575e::
-dialog"CID: Cough…hack…ACK!!\nWhile I can still talk, I…wheeze…pant…want to thank you…cough!"
-return
 map398_npc1=||do
 	deleteObj(17)
 	mapFlagSet(873, false)
@@ -15149,10 +15156,32 @@ map398_npc4=||do
 	mapFlagSet(876, false)
 	mapFlagSet(469, true)
 end
+
+-- only called by map393_touch15
+local _0a48c1=||do
+	stopTimer(0)
+	stopTimer(2)
+	objScript{objIndex=17, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 8)
+		objMoveDiag(objIndex, 8)
+		objSetVisible(objIndex, false)
+	end}
+	mapFlagSet(755, false)
+	mapFlagSet(739, false)
+	mapFlagSet(163, true)
+	_0a5806()
+	_0a48d6()
+end
 map393_touch15=||do
 	if mapFlagGet(437) then return end
 	mapFlagSet(437, true)
-	if mapFlagGet(509) then goto _0a57a8 end
+	if mapFlagGet(509) then
+		--_0a57a8
+		dialog"[PROMPT] (Jump!!)\n[PROMPT] (Gotta wait for [SHADOW]…)"
+		callForDialogResult(_0a48c1, Return)
+		return
+	end
 	mapFlagSet(509, true)
 	objScript{objIndex=17, cb=|objIndex|do
 		objMoveDiag(objIndex, 2)
@@ -15171,10 +15200,6 @@ map393_touch15=||do
 	dialog"The airship's below.\n[PROMPT] (Jump!!)\n[PROMPT] (Wait!!)"
 	callForDialogResult(_0a48c1, Return)
 end
-::_0a57a8::
-dialog"[PROMPT] (Jump!!)\n[PROMPT] (Gotta wait for [SHADOW]…)"
-callForDialogResult(_0a48c1, Return)
-end -- return
 _0a5806=||do
 	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
@@ -15616,10 +15641,7 @@ _0a5abe=||do
 	objWaitFor(49)
 	waitForFade()
 end
-::_0a5ad4::
-mapFlagSet(701, true)
-setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x09}, noFadeIn=true, useStartEvent=true}
-end -- return
+
 FloatingIslandCinematic=map3_touch1:=||do
 	setMap{mapIndex=10, zUpper=true, dir=3, pos={0x10, 0x06}, noFadeIn=true}
 	playSong(6)
@@ -16058,52 +16080,52 @@ end
 ReturnWorld=||do
 	endScript()
 end
-map0_touch1=map0_touch2:=||do
-	if not mapFlagGet(267) then goto ReturnWorld end
+map0_touch1=map0_touch2:=||do	-- worldScript
+	if not mapFlagGet(267) then return ReturnWorld() end
 	setMap{mapIndex=55, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x1c, 0x2a}, useStartEvent=true}
 end
-map0_touch3=map0_touch4:=||do
-	if not mapFlagGet(268) then goto ReturnWorld end
+map0_touch3=map0_touch4:=||do	-- worldScript
+	if not mapFlagGet(268) then return ReturnWorld() end
 	setMap{mapIndex=55, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x1c, 0x2a}, useStartEvent=true}
 end
-map0_touch6=map0_touch7:=||do
-	if mapFlagGet(121) then goto _0a5edc end
-	setMap{mapIndex=242, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x20, 0x3d}, useStartEvent=true}
+map0_touch6=map0_touch7:=||do	-- worldScript
+	if mapFlagGet(121) then
+		setMap{mapIndex=253, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x20, 0x3d}, useStartEvent=true}
+	else
+		setMap{mapIndex=242, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x20, 0x3d}, useStartEvent=true}
+	end
 end
-::_0a5edc::
-setMap{mapIndex=253, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x20, 0x3d}, useStartEvent=true}
-end -- return
-map0_touch8=||do
-	if mapFlagGet(26) then goto _0a5ef0 end
-	setMap{mapIndex=72, setParentMap=true, zUpper=true, dir=0, pos={0x10, 0x2a}, useStartEvent=true}
+map0_touch8=||do	-- worldScript
+	if mapFlagGet(26) then
+		setMap{mapIndex=69, setParentMap=true, zUpper=true, dir=0, pos={0x10, 0x2a}, useStartEvent=true}
+	else
+		setMap{mapIndex=72, setParentMap=true, zUpper=true, dir=0, pos={0x10, 0x2a}, useStartEvent=true}
+	end
 end
-::_0a5ef0::
-setMap{mapIndex=69, setParentMap=true, zUpper=true, dir=0, pos={0x10, 0x2a}, useStartEvent=true}
-end -- return
 map71_touch0=map71_touch1:=||do
-	if mapFlagGet(26) then goto _0a5f04 end
-	setMap{mapIndex=73, zUpper=true, dir=0, pos={0x2f, 0x27}, useStartEvent=true}
+	if mapFlagGet(26) then
+		setMap{mapIndex=70, zUpper=true, dir=0, pos={0x2f, 0x27}, useStartEvent=true}
+	else
+		setMap{mapIndex=73, zUpper=true, dir=0, pos={0x2f, 0x27}, useStartEvent=true}
+	end
 end
-::_0a5f04::
-setMap{mapIndex=70, zUpper=true, dir=0, pos={0x2f, 0x27}, useStartEvent=true}
-end -- return
-map1_touch0=map1_touch1:=||do
-	if not mapFlagGet(262) then goto ReturnWorld end
+map1_touch0=map1_touch1:=||do	-- worldScript
+	if not mapFlagGet(262) then return ReturnWorld() end
 	setMap{mapIndex=55, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x1c, 0x2a}, useStartEvent=true}
 end
-map1_touch2=map1_touch3:=||do
-	if not mapFlagGet(220) then goto ReturnWorld end
+map1_touch2=map1_touch3:=||do	-- worldScript
+	if not mapFlagGet(220) then return ReturnWorld() end
 	setMap{mapIndex=55, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x1c, 0x2a}, useStartEvent=true}
 end
 map61_touch2=||do
-	if mapFlagGet(205) then goto _0a5f32 end
-	setMap{mapIndex=53, zUpper=true, dir=0, pos={0x15, 0x37}, useStartEvent=true}
+	if mapFlagGet(205) then
+		setMap{mapIndex=401, zUpper=true, dir=2, pos={0x2a, 0x05}, useStartEvent=true}
+	else
+		setMap{mapIndex=53, zUpper=true, dir=0, pos={0x15, 0x37}, useStartEvent=true}
+	end
 end
-::_0a5f32::
-setMap{mapIndex=401, zUpper=true, dir=2, pos={0x2a, 0x05}, useStartEvent=true}
-end -- return
-map1_touch4=||do
-	if not mapFlagGet(180) and not mapFlagGet(179) then goto ReturnWorld end
+map1_touch4=||do	-- worldScript
+	if not mapFlagGet(180) and not mapFlagGet(179) then return ReturnWorld() end
 	setMap{mapIndex=399, setParentMap=true, zUpper=true, dir=0, pos={0x08, 0x1d}, useStartEvent=true}
 end
 map237_touch0=||do
@@ -16592,11 +16614,13 @@ waitForFade()
 scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=0}
 mapFlagSet(267, false)
 setMap{mapIndex=0, dir=0, pos={0x40, 0x4c}, async=true}
-miniMapVisible = true
-objSetVisible(objIndex, false)
-figaroSubmerge()
-sleep(16/60)
-setMap{mapIndex=55, zUpper=true, dir=2, pos={0x20, 0x33}, noFadeIn=true}
+worldScript{cb=|objIndex|do
+	miniMapVisible = true
+	objSetVisible(objIndex, false)
+	figaroSubmerge()
+	sleep(16/60)
+	setMap{mapIndex=55, zUpper=true, dir=2, pos={0x20, 0x33}, noFadeIn=true}
+end}
 objSetVisible(49, true)
 objSetVisible(21, false)
 objSetVisible(22, false)
@@ -17363,38 +17387,40 @@ map61_npc5=||do
 			dialog("Urgggh!", {bottomOfScreen=true})
 			mapFlagSet(267, false)
 			mapFlagSet(460, true)
-			setMap{mapIndex=0, dir=0, pos={0x40, 0x4c}}
-			objSetSpeed(objIndex, 1)
-			objSetVisible(objIndex, false)
-			figaroSubmerge()
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 10)
-			objMoveDiag(objIndex, 10)
-			objMoveDiag(objIndex, 10)
-			objMoveDiag(objIndex, 10)
-			objMoveDiag(objIndex, 10)
-			objMoveDiag(objIndex, 10)
+			worldScript{cb=|objIndex|do
+				setMap{mapIndex=0, dir=0, pos={0x40, 0x4c}}
+				objSetSpeed(objIndex, 1)
+				objSetVisible(objIndex, false)
+				figaroSubmerge()
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 10)
+				objMoveDiag(objIndex, 10)
+			end}
 		end,
 		||do end
 	)
@@ -17410,37 +17436,39 @@ callForDialogResult(
 		mapFlagSet(268, false)
 		mapFlagSet(460, true)
 		setMap{mapIndex=0, dir=0, pos={0x1f, 0x30}}
-		objSetSpeed(objIndex, 1)
-		objSetVisible(objIndex, false)
-		figaroSubmerge()
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 6)
-		objMoveDiag(objIndex, 6)
-		objMoveDiag(objIndex, 6)
-		objMoveDiag(objIndex, 6)
-		objMoveDiag(objIndex, 6)
-		objMoveDiag(objIndex, 6)
+		worldScript{cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objSetVisible(objIndex, false)
+			figaroSubmerge()
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 6)
+			objMoveDiag(objIndex, 6)
+			objMoveDiag(objIndex, 6)
+			objMoveDiag(objIndex, 6)
+			objMoveDiag(objIndex, 6)
+			objMoveDiag(objIndex, 6)
+		end}
 	end,
 	||do end
 )
@@ -17465,39 +17493,41 @@ callForDialogResult(
 		mapFlagSet(262, false)
 		mapFlagSet(460, true)
 		setMap{mapIndex=1, dir=0, pos={0x51, 0x55}}
-		objSetSpeed(objIndex, 1)
-		objSetVisible(objIndex, false)
-		figaroSubmerge()
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		if mapFlagGet(205) then goto _0a694f end
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-::_0a6931::
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
-		objMoveDiag(objIndex, 3)
+		worldScript{cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objSetVisible(objIndex, false)
+			figaroSubmerge()
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			if mapFlagGet(205) then goto _0a694f end
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+	::_0a6931::
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+		end}
 	end,
 	||do end
 )
@@ -22362,217 +22392,219 @@ map175_touch3=||do
 	end
 	scrollBackgroundLayer{layer=3, _1scomp=true, hscroll=0, vscroll=0}
 end
-::_0a8ae3::
-setMap{mapIndex=2, dir=2, pos={0x75, 0x78}, vehicle=1}
-miniMapVisible = true
-changeCameraDir(180)
-changeMoveDir(180)
-moveVehicle{dir=32, dist=10}
-moveVehicle{dir=4, dist=2}
-sleep(2/60)
-moveVehicle{dir=16, dist=34}
-sleep(5/60)
-moveVehicle{dir=16, dist=4}
-sleep(8/60)
-moveVehicle{dir=16, dist=40}
-moveVehicle{dir=4, dist=2}
-sleep(8/60)
-moveVehicle{dir=16, dist=9}
-sleep(2/60)
-moveVehicle{dir=8, dist=20}
-sleep(8/60)
-moveVehicle{dir=17, dist=16}
-sleep(10/60)
-moveVehicle{dir=8, dist=8}
-moveVehicle{dir=16, dist=8}
-sleep(8/60)
-moveVehicle{dir=16, dist=16}
-sleep(12/60)
-moveVehicle{dir=32, dist=10}
-moveVehicle{dir=8, dist=32}
-moveVehicle{dir=4, dist=1}
-sleep(9/60)
-eventBattle{eventBattleOptionsIndex=19, background=35}
-moveVehicle{dir=17, dist=2}
-sleep(4/60)
-moveVehicle{dir=9, dist=14}
-sleep(8/60)
-moveVehicle{dir=32, dist=14}
-sleep(4/60)
-moveVehicle{dir=8, dist=12}
-sleep(8/60)
-moveVehicle{dir=17, dist=18}
-sleep(12/60)
-moveVehicle{dir=8, dist=10}
-moveVehicle{dir=68, dist=6}
-moveVehicle{dir=64, dist=10}
-sleep(4/60)
-moveVehicle{dir=17, dist=12}
-sleep(12/60)
-moveVehicle{dir=8, dist=12}
-vehicleDirArrows = "show"
-sleep(26/60)
-vehicleDirArrows = "lock"
-vehicleDirArrows = "hide"
-if not mapFlagGet(439) then goto _0a8c15 end
-moveVehicle{dir=17, dist=9}
-sleep(3/60)
-moveVehicle{dir=9, dist=18}
-sleep(1/60)
-moveVehicle{dir=17, dist=25}
-sleep(4/60)
-moveVehicle{dir=16, dist=4}
-sleep(1/60)
-eventBattle{eventBattleOptionsIndex=20, background=35}
-moveVehicle{dir=9, dist=6}
-sleep(1/60)
-moveVehicle{dir=9, dist=8}
-sleep(1/60)
-moveVehicle{dir=17, dist=8}
-sleep(8/60)
-moveVehicle{dir=8, dist=14}
-moveVehicle{dir=32, dist=28}
-sleep(12/60)
-eventBattle{eventBattleOptionsIndex=21, background=35}
-moveVehicle{dir=16, dist=14}
-sleep(4/60)
-moveVehicle{dir=8, dist=17}
-sleep(11/60)
-moveVehicle{dir=9, dist=13}
-sleep(2/60)
-moveVehicle{dir=9, dist=11}
-sleep(14/60)
-moveVehicle{dir=17, dist=36}
-sleep(10/60)
-::_0a8b8e::
-moveVehicle{dir=64, dist=32}
-sleep(4/60)
-moveVehicle{dir=9, dist=104}
-moveVehicle{dir=4, dist=4}
-sleep(3/60)
-moveVehicle{dir=17, dist=22}
-vehicleDirArrows = "show"
-sleep(6/60)
-moveVehicle{dir=8, dist=10}
-sleep(12/60)
-vehicleDirArrows = "lock"
-vehicleDirArrows = "hide"
-if not mapFlagGet(439) then goto _0a8c58 end
-moveVehicle{dir=17, dist=15}
-sleep(2/60)
-moveVehicle{dir=9, dist=20}
-moveVehicle{dir=17, dist=28}
-moveVehicle{dir=19, dist=2}
-moveVehicle{dir=9, dist=26}
-moveVehicle{dir=32, dist=48}
-eventBattle{eventBattleOptionsIndex=20, background=35}
-moveVehicle{dir=9, dist=13}
-moveVehicle{dir=4, dist=2}
-sleep(8/60)
-moveVehicle{dir=16, dist=14}
-sleep(2/60)
-moveVehicle{dir=8, dist=34}
-sleep(3/60)
-moveVehicle{dir=17, dist=21}
-moveVehicle{dir=9, dist=21}
-moveVehicle{dir=4, dist=8}
-sleep(5/60)
-eventBattle{eventBattleOptionsIndex=21, background=35}
-moveVehicle{dir=11, dist=4}
-moveVehicle{dir=9, dist=8}
-moveVehicle{dir=17, dist=22}
-sleep(2/60)
-moveVehicle{dir=8, dist=10}
-sleep(4/60)
-moveVehicle{dir=68, dist=28}
-sleep(2/60)
-::_0a8be3::
-mapFlagSet(460, true)
-setMap{mapIndex=0, dir=2, pos={0x80, 0x49}}
-objSetVisible(objIndex, false)
-miniMapVisible = false
-objSetSpeed(objIndex, 1)
-objMoveDiag(objIndex, 3)
-objMoveDiag(objIndex, 3)
-objMoveDiag(objIndex, 3)
-objMoveDiag(objIndex, 3)
-objMoveDiag(objIndex, 3)
-objMoveDiag(objIndex, 3)
-objMoveDiag(objIndex, 3)
-objMoveDiag(objIndex, 3)
-objMoveDiag(objIndex, 3)
-objMoveDiag(objIndex, 3)
-objMoveDiag(objIndex, 3)
-mapFlagSet(460, false)
-setMap{mapIndex=187, zUpper=true, dir=2, pos={0x18, 0x0b}, noFadeIn=true, useStartEvent=true}
-sleep(10/4)
-setParentMap{mapIndex=0, dir=1, pos={117, 61}}
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objAction(objIndex, 40, false)
-	changeLayerPriority(0)
-end}
-fadeIn(2)
-waitForFade()
-end -- return
-::_0a8c15::
-moveVehicle{dir=11, dist=3}
-moveVehicle{dir=9, dist=18}
-sleep(4/60)
-moveVehicle{dir=4, dist=3}
-sleep(2/60)
-moveVehicle{dir=17, dist=27}
-moveVehicle{dir=4, dist=6}
-sleep(8/60)
-eventBattle{eventBattleOptionsIndex=20, background=35}
-sleep(11/60)
-moveVehicle{dir=11, dist=6}
-moveVehicle{dir=9, dist=16}
-sleep(2/60)
-moveVehicle{dir=17, dist=27}
-moveVehicle{dir=36, dist=8}
-moveVehicle{dir=32, dist=22}
-moveVehicle{dir=68, dist=26}
-sleep(6/60)
-setMap{mapIndex=175, zUpper=true, dir=0, pos={0x2c, 0x10}}
-return
-map175_touch0=||do
-	setMap{mapIndex=2, dir=2, pos={0x53, 0x43}, vehicle=1}
-	moveVehicle{dir=36, dist=14}
+-- called by 167, 168
+_0a8ae3=||do
+	setMap{mapIndex=2, dir=2, pos={0x75, 0x78}, vehicle=1}
+	-- TODO from here on down is vehicle-script...
+	miniMapVisible = true
+	changeCameraDir(180)
+	changeMoveDir(180)
+	moveVehicle{dir=32, dist=10}
+	moveVehicle{dir=4, dist=2}
+	sleep(2/60)
+	moveVehicle{dir=16, dist=34}
+	sleep(5/60)
+	moveVehicle{dir=16, dist=4}
+	sleep(8/60)
+	moveVehicle{dir=16, dist=40}
+	moveVehicle{dir=4, dist=2}
+	sleep(8/60)
+	moveVehicle{dir=16, dist=9}
+	sleep(2/60)
+	moveVehicle{dir=8, dist=20}
+	sleep(8/60)
+	moveVehicle{dir=17, dist=16}
+	sleep(10/60)
+	moveVehicle{dir=8, dist=8}
+	moveVehicle{dir=16, dist=8}
+	sleep(8/60)
+	moveVehicle{dir=16, dist=16}
+	sleep(12/60)
+	moveVehicle{dir=32, dist=10}
+	moveVehicle{dir=8, dist=32}
+	moveVehicle{dir=4, dist=1}
+	sleep(9/60)
+	eventBattle{eventBattleOptionsIndex=19, background=35}
+	moveVehicle{dir=17, dist=2}
+	sleep(4/60)
+	moveVehicle{dir=9, dist=14}
+	sleep(8/60)
+	moveVehicle{dir=32, dist=14}
+	sleep(4/60)
+	moveVehicle{dir=8, dist=12}
+	sleep(8/60)
+	moveVehicle{dir=17, dist=18}
+	sleep(12/60)
+	moveVehicle{dir=8, dist=10}
+	moveVehicle{dir=68, dist=6}
+	moveVehicle{dir=64, dist=10}
+	sleep(4/60)
+	moveVehicle{dir=17, dist=12}
+	sleep(12/60)
+	moveVehicle{dir=8, dist=12}
+	vehicleDirArrows = "show"
+	sleep(26/60)
+	vehicleDirArrows = "lock"
+	vehicleDirArrows = "hide"
+	if not mapFlagGet(439) then goto _0a8c15 end
+	moveVehicle{dir=17, dist=9}
 	sleep(3/60)
-	moveVehicle{dir=17, dist=7}
-	moveVehicle{dir=32, dist=16}
+	moveVehicle{dir=9, dist=18}
 	sleep(1/60)
-	if not mapFlagGet(295) then goto _0a8b8e end
-	endScript()
-end
-::_0a8c58::
-sleep(6/60)
-moveVehicle{dir=9, dist=16}
-sleep(1/60)
-moveVehicle{dir=17, dist=32}
-moveVehicle{dir=2, dist=3}
-sleep(2/60)
-moveVehicle{dir=17, dist=24}
-sleep(1/60)
-moveVehicle{dir=9, dist=49}
-sleep(16/60)
-eventBattle{eventBattleOptionsIndex=21, background=35}
-moveVehicle{dir=16, dist=6}
-sleep(4/60)
-moveVehicle{dir=32, dist=96}
-sleep(10/60)
-moveVehicle{dir=8, dist=32}
-sleep(10/60)
-moveVehicle{dir=16, dist=8}
-sleep(10/60)
-moveVehicle{dir=17, dist=15}
-sleep(10/60)
-moveVehicle{dir=72, dist=8}
-moveVehicle{dir=68, dist=28}
-moveVehicle{dir=66, dist=13}
-sleep(1/60)
-moveVehicle{dir=4, dist=30}
-setMap{mapIndex=175, zUpper=true, dir=0, pos={0x19, 0x10}}
+	moveVehicle{dir=17, dist=25}
+	sleep(4/60)
+	moveVehicle{dir=16, dist=4}
+	sleep(1/60)
+	eventBattle{eventBattleOptionsIndex=20, background=35}
+	moveVehicle{dir=9, dist=6}
+	sleep(1/60)
+	moveVehicle{dir=9, dist=8}
+	sleep(1/60)
+	moveVehicle{dir=17, dist=8}
+	sleep(8/60)
+	moveVehicle{dir=8, dist=14}
+	moveVehicle{dir=32, dist=28}
+	sleep(12/60)
+	eventBattle{eventBattleOptionsIndex=21, background=35}
+	moveVehicle{dir=16, dist=14}
+	sleep(4/60)
+	moveVehicle{dir=8, dist=17}
+	sleep(11/60)
+	moveVehicle{dir=9, dist=13}
+	sleep(2/60)
+	moveVehicle{dir=9, dist=11}
+	sleep(14/60)
+	moveVehicle{dir=17, dist=36}
+	sleep(10/60)
+	::_0a8b8e::
+	moveVehicle{dir=64, dist=32}
+	sleep(4/60)
+	moveVehicle{dir=9, dist=104}
+	moveVehicle{dir=4, dist=4}
+	sleep(3/60)
+	moveVehicle{dir=17, dist=22}
+	vehicleDirArrows = "show"
+	sleep(6/60)
+	moveVehicle{dir=8, dist=10}
+	sleep(12/60)
+	vehicleDirArrows = "lock"
+	vehicleDirArrows = "hide"
+	if not mapFlagGet(439) then goto _0a8c58 end
+	moveVehicle{dir=17, dist=15}
+	sleep(2/60)
+	moveVehicle{dir=9, dist=20}
+	moveVehicle{dir=17, dist=28}
+	moveVehicle{dir=19, dist=2}
+	moveVehicle{dir=9, dist=26}
+	moveVehicle{dir=32, dist=48}
+	eventBattle{eventBattleOptionsIndex=20, background=35}
+	moveVehicle{dir=9, dist=13}
+	moveVehicle{dir=4, dist=2}
+	sleep(8/60)
+	moveVehicle{dir=16, dist=14}
+	sleep(2/60)
+	moveVehicle{dir=8, dist=34}
+	sleep(3/60)
+	moveVehicle{dir=17, dist=21}
+	moveVehicle{dir=9, dist=21}
+	moveVehicle{dir=4, dist=8}
+	sleep(5/60)
+	eventBattle{eventBattleOptionsIndex=21, background=35}
+	moveVehicle{dir=11, dist=4}
+	moveVehicle{dir=9, dist=8}
+	moveVehicle{dir=17, dist=22}
+	sleep(2/60)
+	moveVehicle{dir=8, dist=10}
+	sleep(4/60)
+	moveVehicle{dir=68, dist=28}
+	sleep(2/60)
+	::_0a8be3::
+	mapFlagSet(460, true)
+	setMap{mapIndex=0, dir=2, pos={0x80, 0x49}}
+	objSetVisible(objIndex, false)
+	miniMapVisible = false
+	objSetSpeed(objIndex, 1)
+	objMoveDiag(objIndex, 3)
+	objMoveDiag(objIndex, 3)
+	objMoveDiag(objIndex, 3)
+	objMoveDiag(objIndex, 3)
+	objMoveDiag(objIndex, 3)
+	objMoveDiag(objIndex, 3)
+	objMoveDiag(objIndex, 3)
+	objMoveDiag(objIndex, 3)
+	objMoveDiag(objIndex, 3)
+	objMoveDiag(objIndex, 3)
+	objMoveDiag(objIndex, 3)
+	mapFlagSet(460, false)
+	setMap{mapIndex=187, zUpper=true, dir=2, pos={0x18, 0x0b}, noFadeIn=true, useStartEvent=true}
+	sleep(10/4)
+	setParentMap{mapIndex=0, dir=1, pos={117, 61}}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 40, false)
+		changeLayerPriority(0)
+	end}
+	fadeIn(2)
+	waitForFade()
+	end -- return
+	::_0a8c15::
+	moveVehicle{dir=11, dist=3}
+	moveVehicle{dir=9, dist=18}
+	sleep(4/60)
+	moveVehicle{dir=4, dist=3}
+	sleep(2/60)
+	moveVehicle{dir=17, dist=27}
+	moveVehicle{dir=4, dist=6}
+	sleep(8/60)
+	eventBattle{eventBattleOptionsIndex=20, background=35}
+	sleep(11/60)
+	moveVehicle{dir=11, dist=6}
+	moveVehicle{dir=9, dist=16}
+	sleep(2/60)
+	moveVehicle{dir=17, dist=27}
+	moveVehicle{dir=36, dist=8}
+	moveVehicle{dir=32, dist=22}
+	moveVehicle{dir=68, dist=26}
+	sleep(6/60)
+	setMap{mapIndex=175, zUpper=true, dir=0, pos={0x2c, 0x10}}
+	return
+	map175_touch0=||do
+		setMap{mapIndex=2, dir=2, pos={0x53, 0x43}, vehicle=1}
+		moveVehicle{dir=36, dist=14}
+		sleep(3/60)
+		moveVehicle{dir=17, dist=7}
+		moveVehicle{dir=32, dist=16}
+		sleep(1/60)
+		if not mapFlagGet(295) then goto _0a8b8e end
+		endScript()
+	end
+	::_0a8c58::
+	sleep(6/60)
+	moveVehicle{dir=9, dist=16}
+	sleep(1/60)
+	moveVehicle{dir=17, dist=32}
+	moveVehicle{dir=2, dist=3}
+	sleep(2/60)
+	moveVehicle{dir=17, dist=24}
+	sleep(1/60)
+	moveVehicle{dir=9, dist=49}
+	sleep(16/60)
+	eventBattle{eventBattleOptionsIndex=21, background=35}
+	moveVehicle{dir=16, dist=6}
+	sleep(4/60)
+	moveVehicle{dir=32, dist=96}
+	sleep(10/60)
+	moveVehicle{dir=8, dist=32}
+	sleep(10/60)
+	moveVehicle{dir=16, dist=8}
+	sleep(10/60)
+	moveVehicle{dir=17, dist=15}
+	sleep(10/60)
+	moveVehicle{dir=72, dist=8}
+	moveVehicle{dir=68, dist=28}
+	moveVehicle{dir=66, dist=13}
+	sleep(1/60)
+	moveVehicle{dir=4, dist=30}
+	setMap{mapIndex=175, zUpper=true, dir=0, pos={0x19, 0x10}}
 end -- return
 map175_touch1=||do
 	setMap{mapIndex=2, dir=2, pos={0x1f, 0x21}, vehicle=1}
@@ -32799,14 +32831,14 @@ map394_touch19=||do
 	mapFlagSet(460, true)
 	playSong(54)
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(422) then goto _0add31 end
-	mapFlagSet(614, true)
-	if mapFlagGet(295) then
-::_0add31::
-		createObj(6)
-		charSetParty(6, 1)
-		sortObjects()
+	if mapFlagGet(422) then
+		mapFlagSet(614, true)
+		if not mapFlagGet(295) then goto _0add31_2 end
 	end
+	createObj(6)
+	charSetParty(6, 1)
+	sortObjects()
+::_0add31_2::
 	setScreenLocked(true)
 	updateParty()
 	partySetChars(6, 255, 255, 255)
@@ -39157,8 +39189,8 @@ end
 _0b0bb4=||do
 	objSetSolid(18, false)
 end
-map0_touch0=||do
-	if mapFlagGet(55) then goto ReturnWorld end
+map0_touch0=||do	-- worldScript
+	if mapFlagGet(55) then return ReturnWorld() end
 	setMap{mapIndex=117, zUpper=true, showTitle=true, dir=2, pos={0x24, 0x02}, useStartEvent=true}
 	endScript()
 end
@@ -43543,44 +43575,48 @@ mapFlagSet(442, true)
 mapFlagSet(123, true)
 mapFlagSet(582, false)
 setMap{mapIndex=0, dir=3, pos={0xa0, 0xbc}, vehicle=1, async=true}
-miniMapVisible = true
-showAirshipSmoking()
-changeCameraDir(270)
-unknown_c0(16)
-changeDirC4(175)
-airship.alt = 32256
-airship:moveFwd{speed=208}
-moveVehicle{dir=8, dist=16}
-moveVehicle{dir=80, dist=64}
-moveVehicle{dir=80, dist=64}
-moveVehicle{dir=48, dist=64}
-moveVehicle{dir=80, dist=64}
-moveVehicle{dir=80, dist=64}
-moveVehicle{dir=73, dist=24}
-moveVehicle{dir=48, dist=16}
-moveVehicle{dir=72, dist=32}
-moveVehicle{dir=81, dist=8}
-moveVehicle{dir=72, dist=16}
-moveVehicle{dir=12, dist=4}
-moveVehicle{dir=80, dist=16}
-moveVehicle{dir=40, dist=2}
-moveVehicle{dir=16, dist=12}
-sleep(16/60)
-moveVehicle{dir=80, dist=2}
-moveVehicle{dir=40, dist=16}
-sleep(16/60)
-moveVehicle{dir=41, dist=16}
-moveVehicle{dir=8, dist=24}
-moveVehicle{dir=12, dist=96}
-moveVehicle{dir=16, dist=12}
-fadeOut()
-objSetVisible(objIndex, false)
-sleep(8/60)
-showAirshipCrashing()
-setMap{mapIndex=0, dir=2, pos={0x53, 0xef}, async=true}
-airship:setPos(83, 238)
-miniMapVisible = false
-setMap{mapIndex=6, dir=2, pos={0x10, 0x06}, noFadeIn=true, async=true}
+vehicleScript{cb=||do
+	miniMapVisible = true
+	showAirshipSmoking()
+	changeCameraDir(270)
+	unknown_c0(16)
+	changeDirC4(175)
+	airship.alt = 32256
+	airship:moveFwd{speed=208}
+	moveVehicle{dir=8, dist=16}
+	moveVehicle{dir=80, dist=64}
+	moveVehicle{dir=80, dist=64}
+	moveVehicle{dir=48, dist=64}
+	moveVehicle{dir=80, dist=64}
+	moveVehicle{dir=80, dist=64}
+	moveVehicle{dir=73, dist=24}
+	moveVehicle{dir=48, dist=16}
+	moveVehicle{dir=72, dist=32}
+	moveVehicle{dir=81, dist=8}
+	moveVehicle{dir=72, dist=16}
+	moveVehicle{dir=12, dist=4}
+	moveVehicle{dir=80, dist=16}
+	moveVehicle{dir=40, dist=2}
+	moveVehicle{dir=16, dist=12}
+	sleep(16/60)
+	moveVehicle{dir=80, dist=2}
+	moveVehicle{dir=40, dist=16}
+	sleep(16/60)
+	moveVehicle{dir=41, dist=16}
+	moveVehicle{dir=8, dist=24}
+	moveVehicle{dir=12, dist=96}
+	moveVehicle{dir=16, dist=12}
+	fadeOut()
+	objSetVisible(objIndex, false)
+	sleep(8/60)
+	showAirshipCrashing()
+	setMap{mapIndex=0, dir=2, pos={0x53, 0xef}, async=true}
+end}
+worldScript{cb=|objIndex|do
+	airship:setPos(83, 238)
+	miniMapVisible = false
+	setMap{mapIndex=6, dir=2, pos={0x10, 0x06}, noFadeIn=true, async=true}
+end}
 playSong(72)
 spcInterrupt(0xff0082)
 playSound(165)
@@ -63936,7 +63972,7 @@ map167_touch4=||do
 	PartySetSolid()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	sleep(1)
-	if not mapFlagGet(295) then goto _0a8ae3 end
+	if not mapFlagGet(295) then return _0a8ae3() end
 end
 map168_touch0=map168_touch1:=||do
 	if not mapFlagGet(65) then return end
@@ -63956,9 +63992,9 @@ map168_touch0=map168_touch1:=||do
 			end}
 			setScreenLocked(false)
 			mapFlagSet(443, false)
-			if not mapFlagGet(295) then goto _0a8ae3 end
+			if not mapFlagGet(295) then return _0a8ae3() end
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map332_touch0=map332_touch1:=||do
@@ -64479,17 +64515,19 @@ playSong(58)
 mapFlagSet(460, true)
 sleep(1/2)
 setMap{mapIndex=0, dir=2, pos={0x8a, 0xce}, async=true}
-objSetSpeed(objIndex, 2)
-changeToShip()
-objMove(objIndex, 2, 7)
-objMove(objIndex, 1, 6)
-objMove(objIndex, 2, 7)
-objMove(objIndex, 1, 7)
-objMove(objIndex, 1, 1)
-objMove(objIndex, 2, 7)
-objMove(objIndex, 2, 1)
-objMove(objIndex, 1, 7)
-objMove(objIndex, 1, 6)
+worldScript{cb=|objIndex|do
+	objSetSpeed(objIndex, 2)
+	changeToShip()
+	objMove(objIndex, 2, 7)
+	objMove(objIndex, 1, 6)
+	objMove(objIndex, 2, 7)
+	objMove(objIndex, 1, 7)
+	objMove(objIndex, 1, 1)
+	objMove(objIndex, 2, 7)
+	objMove(objIndex, 2, 1)
+	objMove(objIndex, 1, 7)
+	objMove(objIndex, 1, 6)
+end}
 setMap{mapIndex=332, zUpper=true, dir=0, pos={0x0a, 0x0e}, noFadeIn=true, useStartEvent=true}
 objSetVisible(49, false)
 sortObjects()
@@ -65008,13 +65046,15 @@ sleep(1)
 playSong(58)
 sleep(1/2)
 setMap{mapIndex=0, dir=2, pos={0xc1, 0x9d}, async=true}
-objSetSpeed(objIndex, 2)
-changeToShip()
-objMove(objIndex, 1, 7)
-objMove(objIndex, 1, 7)
-objMove(objIndex, 2, 3)
-objMove(objIndex, 1, 7)
-objMove(objIndex, 1, 7)
+worldScript{cb=|objIndex|do
+	objSetSpeed(objIndex, 2)
+	changeToShip()
+	objMove(objIndex, 1, 7)
+	objMove(objIndex, 1, 7)
+	objMove(objIndex, 2, 3)
+	objMove(objIndex, 1, 7)
+	objMove(objIndex, 1, 7)
+end}
 setMap{mapIndex=332, zUpper=true, dir=2, pos={0x0e, 0x10}, noFadeIn=true, useStartEvent=true}
 objSetVisible(19, false)
 objSetVisible(33, false)
@@ -65214,26 +65254,26 @@ map332_npc13=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	setMap{mapIndex=0, dir=2, pos={0xe1, 0xa1}, async=true}
-	objSetSpeed(objIndex, 2)
-	changeToShip()
-	objMove(objIndex, 1, 6)
-	objMove(objIndex, 0, 7)
-	objMove(objIndex, 0, 1)
-	mapFlagSet(460, false)
-	setMap{mapIndex=0, dir=0, pos={0xe8, 0x96}, async=true}
-	endScript()
+	worldScript{cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		changeToShip()
+		objMove(objIndex, 1, 6)
+		objMove(objIndex, 0, 7)
+		objMove(objIndex, 0, 1)
+		mapFlagSet(460, false)
+		setMap{mapIndex=0, dir=0, pos={0xe8, 0x96}, async=true}
+		endScript()
+	end}
 end
-map0_touch5=||do
-	if mapFlagGet(156) then goto _0bd308 end
-	if mapFlagGet(153) then goto _0bd301 end
-	setMap{mapIndex=343, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x17, 0x2e}, useStartEvent=true}
+map0_touch5=||do	-- worldScript
+	if mapFlagGet(156) then
+		setMap{mapIndex=340, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x17, 0x2e}, useStartEvent=true}
+	elseif mapFlagGet(153) then
+		setMap{mapIndex=341, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x17, 0x2e}, useStartEvent=true}
+	else
+		setMap{mapIndex=343, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x17, 0x2e}, useStartEvent=true}
+	end
 end
-::_0bd301::
-setMap{mapIndex=341, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x17, 0x2e}, useStartEvent=true}
-end -- return
-::_0bd308::
-setMap{mapIndex=340, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x17, 0x2e}, useStartEvent=true}
-return
 map345_touch0=||do
 	if mapFlagGet(164) then goto _0bd328 end
 	if mapFlagGet(156) then goto _0bd32f end
@@ -73586,7 +73626,9 @@ map341_npc17=||do
 	objSetSolid(21, true)
 	objSetSolid(17, true)
 	setMap{mapIndex=0, dir=0, pos={0xf9, 0x80}, async=true}
-	airship:setPos(249, 127)
+	worldScript{cb=|objIndex|do
+		airship:setPos(249, 127)
+	end}
 	endScript()
 end
 _0c0935=||do

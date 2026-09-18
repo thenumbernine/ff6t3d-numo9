@@ -191,29 +191,31 @@ map191_npc5=||do
 	end}
 	mapFlagSet(460, true)
 	setMap{mapIndex=1, dir=0, pos={0x26, 0x30}, vehicle=1, async=true}
-	objSetVisible(objIndex, false)
-	airship.alt = 32256
-	unknown_c0(32)
-	changeCameraDir(0)
-	changeMoveDir(90)
-	sleep(16/60)
-	airship:moveFwd{speed=256}
-	sleep(8/60)
-	changeMoveDir(130)
-	sleep(48/60)
-	airship:moveFwd{speed=0}
-	sleep(4/60)
-	changeMoveDir(0)
-	airship:moveFwd{speed=96}
-	moveVehicle{dir=64, dist=32}
-	sleep(8/60)
-	airship:moveFwd{speed=0}
-	sleep(20/60)
-	fadeOut()
-	sleep(6/60)
-	setMap{mapIndex=189, zUpper=true, dir=2, pos={0x10, 0x19}, noFadeIn=true, useStartEvent=true}
-	playSong(52)
-	mapFlagSet(460, false)
+	vehicleScript{cb=|objIndex|do
+		objSetVisible(objIndex, false)
+		airship.alt = 32256
+		unknown_c0(32)
+		changeCameraDir(0)
+		changeMoveDir(90)
+		sleep(16/60)
+		airship:moveFwd{speed=256}
+		sleep(8/60)
+		changeMoveDir(130)
+		sleep(48/60)
+		airship:moveFwd{speed=0}
+		sleep(4/60)
+		changeMoveDir(0)
+		airship:moveFwd{speed=96}
+		moveVehicle{dir=64, dist=32}
+		sleep(8/60)
+		airship:moveFwd{speed=0}
+		sleep(20/60)
+		fadeOut()
+		sleep(6/60)
+		setMap{mapIndex=189, zUpper=true, dir=2, pos={0x10, 0x19}, noFadeIn=true, useStartEvent=true}
+		playSong(52)
+		mapFlagSet(460, false)
+	end}
 	_0ac5c1()
 	if not mapFlagGet(419) then
 		createObj(9)

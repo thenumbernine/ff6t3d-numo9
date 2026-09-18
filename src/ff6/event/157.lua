@@ -149,40 +149,42 @@ map157_npc7=||do
 
 			--_0c66f5
 			setMap{mapIndex=0, dir=0, pos={0xd5, 0x95}, vehicle=1}
-			objSetVisible(objIndex, false)
-			airship.alt = 32256
-			unknown_c0(32)
-			changeCameraDir(0)
-			changeMoveDir(180)
-			sleep(16/60)
-			airship:moveFwd{speed=256}
-			sleep(32/60)
-			airship:moveFwd{speed=1024}
-			changeMoveDir(80)
-			sleep(28/60)
-			changeMoveDir(60)
-			sleep(16/60)
-			changeMoveDir(30)
-			sleep(16/60)
-			changeMoveDir(5)
-			sleep(52/60)
-			changeMoveDir(80)
-			sleep(8/60)
-			changeMoveDir(70)
-			sleep(8/60)
-			airship:moveFwd{speed=768}
-			changeMoveDir(80)
-			sleep(16/60)
-			airship:moveFwd{speed=0}
-			sleep(4/60)
-			changeMoveDir(0)
-			airship:moveFwd{speed=96}
-			moveVehicle{dir=64, dist=32}
-			sleep(8/60)
-			airship:moveFwd{speed=0}
-			sleep(20/60)
-			fadeOut()
-			sleep(6/60)
+			vehicleScript{cb=|objIndex|do
+				objSetVisible(objIndex, false)
+				airship.alt = 32256
+				unknown_c0(32)
+				changeCameraDir(0)
+				changeMoveDir(180)
+				sleep(16/60)
+				airship:moveFwd{speed=256}
+				sleep(32/60)
+				airship:moveFwd{speed=1024}
+				changeMoveDir(80)
+				sleep(28/60)
+				changeMoveDir(60)
+				sleep(16/60)
+				changeMoveDir(30)
+				sleep(16/60)
+				changeMoveDir(5)
+				sleep(52/60)
+				changeMoveDir(80)
+				sleep(8/60)
+				changeMoveDir(70)
+				sleep(8/60)
+				airship:moveFwd{speed=768}
+				changeMoveDir(80)
+				sleep(16/60)
+				airship:moveFwd{speed=0}
+				sleep(4/60)
+				changeMoveDir(0)
+				airship:moveFwd{speed=96}
+				moveVehicle{dir=64, dist=32}
+				sleep(8/60)
+				airship:moveFwd{speed=0}
+				sleep(20/60)
+				fadeOut()
+				sleep(6/60)
+			end}
 			setMap{mapIndex=157, zUpper=true, dir=0, pos={0x16, 0x12}, useStartEvent=true}
 
 			playSong(42)

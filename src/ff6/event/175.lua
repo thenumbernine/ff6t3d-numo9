@@ -24,26 +24,30 @@ end
 
 map175_touch0=||do
 	setMap{mapIndex=2, dir=2, pos={0x53, 0x43}, vehicle=1}
-	moveVehicle{dir=36, dist=14}
-	sleep(3/60)
-	moveVehicle{dir=17, dist=7}
-	moveVehicle{dir=32, dist=16}
-	sleep(1/60)
-	if not mapFlagGet(295) then return _0a8b8e() end
-	endScript()
+	vehicleScript{cb=||do
+		moveVehicle{dir=36, dist=14}
+		sleep(3/60)
+		moveVehicle{dir=17, dist=7}
+		moveVehicle{dir=32, dist=16}
+		sleep(1/60)
+		if not mapFlagGet(295) then return _0a8b8e() end
+		endScript()
+	end}
 end
 
 map175_touch1=||do
 	setMap{mapIndex=2, dir=2, pos={0x1f, 0x21}, vehicle=1}
-	moveVehicle{dir=4, dist=4}
-	sleep(2/60)
-	moveVehicle{dir=48, dist=16}
-	sleep(32/60)
-	moveVehicle{dir=8, dist=22}
-	sleep(4/60)
-	moveVehicle{dir=68, dist=16}
-	if not mapFlagGet(295) then return _0a8be3() end
-	return map175_touch2(objIndex)
+	vehicleScript{cb=||do
+		moveVehicle{dir=4, dist=4}
+		sleep(2/60)
+		moveVehicle{dir=48, dist=16}
+		sleep(32/60)
+		moveVehicle{dir=8, dist=22}
+		sleep(4/60)
+		moveVehicle{dir=68, dist=16}
+		if not mapFlagGet(295) then return _0a8be3() end
+		return map175_touch2()
+	end}
 end
 
 map175_touch2=||do

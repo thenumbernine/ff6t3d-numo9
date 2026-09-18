@@ -1,6 +1,10 @@
 ----------------------------------------------------------------
 -- THE GENERATED SCRIPT'S BINDING LAYER                       --
 ----------------------------------------------------------------
+-- this isn't just event-script env, but rather for event/world/vehicle/object
+-- object and event use the same API
+-- world needs an extra wrapper "worldScript"
+-- vehicle ... ???
 
 local range = require 'ext.range'
 local vec3 = require 'vec.vec3'
@@ -1605,12 +1609,16 @@ colosseumBattle = ||print'colosseumBattle'
 openFinalBattleMenu = ||print('openFinalBattleMenu')
 showPyramidObject = |arg|print('showPyramidObject', arg)
 hidePyramidObject = ||print'hidePyramidObject'
-changeToChip = ||print'changeToShip'
+
+-- TODO these are worldScript, put them in their own env
+changeToShip = ||print'changeToShip'
 figaroSubmerge = ||print'figaroSubmerge'
 figaroEmerge = ||print'figaroEmerge'
 
 
+-- TODO new env
 -- put world scripts in blocks
+-- I could just clal setfenv() but it'd get a mess mixing with the function-calls of the script..
 worldScript=|args|do
 	local objIndex = gameState.partyCharIndexes[gameState.currentPartyIndex][1]
 	-- can I guarantee first partyCharIndexes[currentPartyIndex] will exist?
@@ -1621,6 +1629,22 @@ worldScript=|args|do
 	args!.cb(objIndex)
 end
 
+-- TODO new env
+-- does vehicleScript have objIndex arg like worldScript?
+vehicleScript=|args|do
+	local objIndex = gameState.partyCharIndexes[gameState.currentPartyIndex][1]
+	-- can I guarantee first partyCharIndexes[currentPartyIndex] will exist?
+	-- or should I search for the first non-255 value?
+	if objIndex == 255 then
+		print'!!!!!!!!!! FIXME worldScript has bad objIndex !!!!!!!!!!'
+	end
+	args!.cb(objIndex)
+end
+
+-- this should be for setting event-env back when in worldScript or vehicleScript
+eventScript=|args|do
+	args!.cb()
+end
 
 
 -- args.eventBattleOptionsIndex is 0-based

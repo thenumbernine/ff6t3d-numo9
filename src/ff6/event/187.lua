@@ -2,6 +2,7 @@ return |env|do setfenv(1, env)
 ---------------- map187_ ----------------
 -- Nikeah: Docks
 
+-- TODO docks.lua?
 map187_npc0=||do
 	if mapFlagGet(164) then
 		--_0a8cda
@@ -14,14 +15,16 @@ map187_npc0=||do
 				assert(Return),
 				||do
 					setMap{mapIndex=1, dir=0, pos={0x8e, 0x4c}}
-					objSetSpeed(objIndex, 1)
-					changeToShip()
-					objMove(objIndex, 3, 7)
-					objMove(objIndex, 3, 7)
-					objMove(objIndex, 3, 7)
-					objMove(objIndex, 3, 5)
-					objMove(objIndex, 2, 7)
-					objMove(objIndex, 2, 7)
+					worldScript{cb=|objIndex|do
+						objSetSpeed(objIndex, 1)
+						changeToShip()
+						objMove(objIndex, 3, 7)
+						objMove(objIndex, 3, 7)
+						objMove(objIndex, 3, 7)
+						objMove(objIndex, 3, 5)
+						objMove(objIndex, 2, 7)
+						objMove(objIndex, 2, 7)
+					end}
 					setMap{mapIndex=91, zUpper=true, dir=3, pos={0x0e, 0x0c}}
 					setParentMap{mapIndex=1, dir=0, pos={113, 95}}
 					if mapFlagGet(172) then return end
@@ -76,9 +79,11 @@ map187_npc0=||do
 				||do
 					_0a8cef()
 					setMap{mapIndex=0, dir=0, pos={0x79, 0x3d}}
-					objSetSpeed(objIndex, 1)
-					changeToShip()
-					objMove(objIndex, 1, 7)
+					worldScript{cb=|objIndex|do
+						objSetSpeed(objIndex, 1)
+						changeToShip()
+						objMove(objIndex, 1, 7)
+					end}
 					setMap{mapIndex=187, zUpper=true, dir=3, pos={0x0e, 0x10}, noFadeIn=true}
 					SetPartyForCharFlag()
 					partySetChars(2, 5, 255, 255)
@@ -156,24 +161,26 @@ map187_npc0=||do
 				||do
 					_0a8cef()
 					setMap{mapIndex=0, dir=0, pos={0x79, 0x3d}}
-					objSetSpeed(objIndex, 2)
-					changeToShip()
-					objMove(objIndex, 2, 7)
-					objMove(objIndex, 2, 7)
-					objMove(objIndex, 2, 7)
-					objMove(objIndex, 2, 7)
-					objMove(objIndex, 2, 7)
-					objMove(objIndex, 2, 7)
-					objMove(objIndex, 2, 7)
-					objMove(objIndex, 2, 7)
-					objMove(objIndex, 2, 1)
-					objMove(objIndex, 3, 7)
-					objMove(objIndex, 3, 7)
-					objMove(objIndex, 3, 7)
-					objMove(objIndex, 3, 7)
-					objMove(objIndex, 3, 2)
-					objMove(objIndex, 0, 7)
-					objMove(objIndex, 0, 3)
+					worldScript{cb=|objIndex|do
+						objSetSpeed(objIndex, 2)
+						changeToShip()
+						objMove(objIndex, 2, 7)
+						objMove(objIndex, 2, 7)
+						objMove(objIndex, 2, 7)
+						objMove(objIndex, 2, 7)
+						objMove(objIndex, 2, 7)
+						objMove(objIndex, 2, 7)
+						objMove(objIndex, 2, 7)
+						objMove(objIndex, 2, 7)
+						objMove(objIndex, 2, 1)
+						objMove(objIndex, 3, 7)
+						objMove(objIndex, 3, 7)
+						objMove(objIndex, 3, 7)
+						objMove(objIndex, 3, 7)
+						objMove(objIndex, 3, 2)
+						objMove(objIndex, 0, 7)
+						objMove(objIndex, 0, 3)
+					end}
 					setMap{mapIndex=91, zUpper=true, dir=3, pos={0x0c, 0x0b}, useStartEvent=true}
 					mapFlagSet(460, false)
 					setParentMap{mapIndex=0, dir=0, pos={84, 112}}
