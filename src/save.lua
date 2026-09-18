@@ -171,9 +171,42 @@ xpcall(||do
   ofs=4423,
   count=1,
   fields={
+    {name="stage", ofs=0, size=2},
+    {name="parentMapIndex", ofs=2, size=2},
+    {name="parentMapPosX", ofs=4, size=1},
+    {name="parentMapPosY", ofs=5, size=1},
+    {name="currentPartyIndex", ofs=6, size=1},
+    {name="partyCharIndexes_1_1", ofs=7, size=1},
+    {name="partyCharIndexes_1_2", ofs=8, size=1},
+    {name="partyCharIndexes_1_3", ofs=9, size=1},
+    {name="partyCharIndexes_1_4", ofs=10, size=1},
+    {name="partyCharIndexes_2_1", ofs=11, size=1},
+    {name="partyCharIndexes_2_2", ofs=12, size=1},
+    {name="partyCharIndexes_2_3", ofs=13, size=1},
+    {name="partyCharIndexes_2_4", ofs=14, size=1},
+    {name="partyCharIndexes_3_1", ofs=15, size=1},
+    {name="partyCharIndexes_3_2", ofs=16, size=1},
+    {name="partyCharIndexes_3_3", ofs=17, size=1},
+    {name="partyCharIndexes_3_4", ofs=18, size=1},
+    {name="partyCharIndexes_4_1", ofs=19, size=1},
+    {name="partyCharIndexes_4_2", ofs=20, size=1},
+    {name="partyCharIndexes_4_3", ofs=21, size=1},
+    {name="partyCharIndexes_4_4", ofs=22, size=1},
+    {name="partyCharIndexes_4_5", ofs=23, size=1},
+    {name="partyCharIndexes_4_6", ofs=24, size=1},
+    {name="partyCharIndexes_4_7", ofs=25, size=1},
+    {name="partyCharIndexes_4_8", ofs=26, size=1},
+    {name="partyCharIndexes_4_9", ofs=27, size=1},
+    {name="partyCharIndexes_4_10", ofs=28, size=1},
+    {name="partyCharIndexes_4_11", ofs=29, size=1},
+    {name="partyCharIndexes_4_12", ofs=30, size=1},
+    {name="partyCharIndexes_4_13", ofs=31, size=1},
+    {name="partyCharIndexes_4_14", ofs=32, size=1},
+    {name="partyCharIndexes_4_15", ofs=33, size=1},
+    {name="partyCharIndexes_4_16", ofs=34, size=1},
     {
       name="battleFlagBytes",
-      ofs=0,
+      ofs=35,
       count=37,
       fields={
         {name="i", ofs=0, size=1},
@@ -182,7 +215,7 @@ xpcall(||do
     },
     {
       name="treasureFlagBytes",
-      ofs=37,
+      ofs=72,
       count=64,
       fields={
         {name="i", ofs=0, size=1},
@@ -191,50 +224,26 @@ xpcall(||do
     },
     {
       name="mapFlagBytes",
-      ofs=101,
+      ofs=136,
       count=224,
       fields={
         {name="i", ofs=0, size=1},
       },
       size=1,
     },
-    {name="currentPartyIndex", ofs=325, size=1},
-    {name="partyCharIndexes_1_1", ofs=326, size=1},
-    {name="partyCharIndexes_1_2", ofs=327, size=1},
-    {name="partyCharIndexes_1_3", ofs=328, size=1},
-    {name="partyCharIndexes_1_4", ofs=329, size=1},
-    {name="partyCharIndexes_2_1", ofs=330, size=1},
-    {name="partyCharIndexes_2_2", ofs=331, size=1},
-    {name="partyCharIndexes_2_3", ofs=332, size=1},
-    {name="partyCharIndexes_2_4", ofs=333, size=1},
-    {name="partyCharIndexes_3_1", ofs=334, size=1},
-    {name="partyCharIndexes_3_2", ofs=335, size=1},
-    {name="partyCharIndexes_3_3", ofs=336, size=1},
-    {name="partyCharIndexes_3_4", ofs=337, size=1},
-    {name="partyCharIndexes_4_1", ofs=338, size=1},
-    {name="partyCharIndexes_4_2", ofs=339, size=1},
-    {name="partyCharIndexes_4_3", ofs=340, size=1},
-    {name="partyCharIndexes_4_4", ofs=341, size=1},
-    {name="partyCharIndexes_4_5", ofs=342, size=1},
-    {name="partyCharIndexes_4_6", ofs=343, size=1},
-    {name="partyCharIndexes_4_7", ofs=344, size=1},
-    {name="partyCharIndexes_4_8", ofs=345, size=1},
-    {name="partyCharIndexes_4_9", ofs=346, size=1},
-    {name="partyCharIndexes_4_10", ofs=347, size=1},
-    {name="partyCharIndexes_4_11", ofs=348, size=1},
-    {name="partyCharIndexes_4_12", ofs=349, size=1},
-    {name="partyCharIndexes_4_13", ofs=350, size=1},
-    {name="partyCharIndexes_4_14", ofs=351, size=1},
-    {name="partyCharIndexes_4_15", ofs=352, size=1},
-    {name="partyCharIndexes_4_16", ofs=353, size=1},
-    {name="stage", ofs=354, size=2},
-    {name="parentMapIndex", ofs=356, size=2},
-    {name="parentMapPosX", ofs=358, size=1},
-    {name="parentMapPosY", ofs=359, size=1},
+    {
+      name="formationFlagBytes",
+      ofs=360,
+      count=64,
+      fields={
+        {name="i", ofs=0, size=1},
+      },
+      size=1,
+    },
   },
-  size=360,
+  size=424,
 },
-{name="done", ofs=4783, size=0},
+{name="done", ofs=4847, size=0},
 -- END AUTOGEN --
 
 		}
@@ -775,6 +784,24 @@ trace'!!! how did you get so many units in your team? !!!'
 		-- [[
 		reportstructbegin('gameState', 1)
 
+		-- this is saved from client.stage, but loaded into both client.stage and gameState.currentStage
+		local stage = self.stage
+		pushword(stage and stage!.index or 0, 'stage')
+
+		pushword(gameState.parentMapIndex and gameState.parentMapIndex or -1, 'parentMapIndex')
+		pushbyte(gameState.parentMapPos.x, 'parentMapPosX')
+		pushbyte(gameState.parentMapPos.y, 'parentMapPosY')
+
+		pushbyte(gameState.currentPartyIndex, 'currentPartyIndex')
+
+		for partyIndex=1,4 do
+			local maxEntIndex = partyIndex == 4 and 16 or 4
+			for entIndex=1,maxEntIndex do
+--print('saving partyChartIndexes['..partyIndex..']['..entIndex..'] = '..gameState.partyCharIndexes[partyIndex][entIndex])
+				pushbyte(gameState.partyCharIndexes[partyIndex][entIndex], 'partyCharIndexes_'..partyIndex..'_'..entIndex)
+			end
+		end
+
 		for i=0,battleFlagSize-1 do
 			reportstructbegin('battleFlagBytes', battleFlagSize)
 			pushbyte(gameState.battleFlagBytes[i] or 0, 'i')
@@ -790,26 +817,6 @@ trace'!!! how did you get so many units in your team? !!!'
 			pushbyte(gameState.mapFlagBytes[i] or 0, 'i')
 			reportstructend'mapFlagBytes'
 		end
-
-		pushbyte(gameState.currentPartyIndex, 'currentPartyIndex')
-
-		for partyIndex=1,4 do
-			local maxEntIndex = partyIndex == 4 and 16 or 4
-			for entIndex=1,maxEntIndex do
---print('saving partyChartIndexes['..partyIndex..']['..entIndex..'] = '..gameState.partyCharIndexes[partyIndex][entIndex])
-				pushbyte(gameState.partyCharIndexes[partyIndex][entIndex], 'partyCharIndexes_'..partyIndex..'_'..entIndex)
-			end
-		end
-
-		-- this is saved from client.stage, but loaded into both client.stage and gameState.currentStage
-		local stage = self.stage
-		pushword(stage and stage!.index or 0, 'stage')
-
-		pushword(gameState.parentMapIndex and gameState.parentMapIndex or -1, 'parentMapIndex')
-		pushbyte(gameState.parentMapPos.x, 'parentMapPosX')
-		pushbyte(gameState.parentMapPos.y, 'parentMapPosY')
-
-		-- here cuz i don't want to lose my old save file ...
 		for i=0,formationFlagSize-1 do
 			reportstructbegin('formationFlagBytes', formationFlagSize)
 			pushbyte(gameState.formationFlagBytes[i] or 0, 'i')
