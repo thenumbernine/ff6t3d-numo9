@@ -676,6 +676,11 @@ end
 		--characters[i]:setStandPos(charPoss[i]:unpack())
 		-- or reset all to map start pos?
 		characters[i]:setStandPos(yFlippedDestPos:unpack())
+		-- but then they're in the middle of the screen ...
+		-- can we hide them while they are out of party?
+		-- or do we need a new stat for out-of-party-hidden-but-not-hide-hidden?
+		--characters[i].hidden = true
+		-- i'll just use army.hidden for hiding ents as well
 	end
 	-- setup voxel flags, bg, etc
 	client:refreshStage(gameState.currentStage)
