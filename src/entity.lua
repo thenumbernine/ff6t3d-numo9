@@ -374,7 +374,10 @@ end
 local vehiclePalette = paletteBlobIndexForName!['Characters #1']
 Entity.draw = |:,client|do
 	if self.hidden then return end
-	if self.army and self.army.hidden then return end
+	-- hmmmmm there are script sequences when characters not in the party (i.e. in hidden-army) are in script play
+	-- and likewise there are times when characters not-in-the-party , if they were following you , they'd be dragged around with you on-screen
+	-- should not-in-party characters be .hidden?  cuz using army.hidden doesn't seem to work ...
+	--if self.army and self.army.hidden then return end
 
 	-- this attr is used with monster-script's setVis for when an entity is part of a battle but removed from it by some means (sneeze, scripted event, etc)
 	if self.battle and self:hasAttribute'RemovedFromBattle' then return end

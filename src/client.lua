@@ -1704,7 +1704,15 @@ Client.update = |:|do
 		local standPos = ent.standPos + dirForIndex![ent.dirIndex]
 		local entsAtPos = stage:entsAtStandPos(standPos:unpack())
 		for _,o in ipairs(entsAtPos) do
-			if not (o.hidden or (o.army and o.army.hidden)) then
+			if not (
+				o.hidden
+				-- army-hidden means 'hide army from menu'
+				-- but its characters right now are the unused ones, who should still be visible on world map
+				-- does that mean you can still talk to them?
+				-- when can't you?
+				-- will the airship help me determine that?
+				or (o.army and o.army.hidden)
+			) then
 				if o.say then
 					walking = false
 					fork(|| do

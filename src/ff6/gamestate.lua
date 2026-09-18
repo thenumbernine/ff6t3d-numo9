@@ -692,6 +692,7 @@ end
 
 	-- ok now we can get rid of the old stage
 	if prevStage ~= gameState.currentStage then
+		-- TODO TODO TODO this is gonna change once I get to phoenix cave where each party can be in a separate map ...
 		Stages.unloadStage(prevStage!.index)
 	end
 

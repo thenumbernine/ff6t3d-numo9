@@ -67,6 +67,7 @@ Army.removeEnt = |:,ent|do
 			-- should all armies have client? human conn vs ai conn?
 		end
 	end
+	ent.army = nil
 end
 
 Army.deleteAll = |:|do

@@ -130,77 +130,6 @@ charSwitch = |opts|do
 	end
 end
 
--- charIndex, partyIndex, slotIndex all 0-based
--- if slotIndex is nil then first slot is assigned
--- errors if the party is full
-local party_moveCharTo = |charIndex, partyIndex, slotIndex|do
-	assert.ge(partyIndex, 1)	-- 1-3 = used parties
-	assert.le(partyIndex, 4)	-- 4 = party of unused characters
-	if charIndex == 255 then return end
-	local char = gameState.characters![1+charIndex]
-	-- remove from all
-	for i,p in pairs(gameState.partyCharIndexes) do
-		for j=1,#p do
-			if p[j] == charIndex then
-				if i == 4 then
-					table.remove(p, j)
-					table.insert(p, 255)
-				else
-					p[j] = 255
-				end
-			end
-		end
-	end
-	-- move the char ent to its individual army
-	local charArmy = gameState.client.armies![4]
-	charArmy:addEnt(char)
-
-	-- TODO, if we put all our party ents in other groups then this will be a group without a leader......
-	charArmy.leader = charArmy.ents[1]
-
-	--charArmy:moveToStage(gameState.currentStage, char.standPos)
-	-- add to party
-	local p = gameState.partyCharIndexes![partyIndex]
-	for _,j in ipairs(
-		slotIndex
-		and range(slotIndex+1, slotIndex+1)
-		or range(1, #p)
-	) do
-		if p[j] == 255 then
-			p[j] = charIndex
-			-- set ent to party-army
-			if partyIndex < 4 then
-				-- TODO ... what positions?  char prev pos? party leader pos?
-				char:moveToStage(gameState.currentStage, char.standPos)
-				local partyArmy = gameState.client.armies![partyIndex]
-				partyArmy:addEnt(char)
-				partyArmy.leader = partyArmy.ents[1]
-			end
-			-- otherwise for partyIndex==4 it should already be there
-			goto done
-		end
-	end
-	error("failed to move char "..charIndex.." to party "..partyIndex)
-
-::done::
-	-- somewhere in here things are going out of sync ...
-	-- so I'll refresh the partyCharIndexes[4] here ...
-	do
-		local partyIndex = 4
-		local unusedPartyIndexes = gameState.partyCharIndexes[partyIndex]
-		for i=1,#unusedPartyIndexes do unusedPartyIndexes[i] = nil end
-		local entArmy = gameState.client.armies[partyIndex]
-		for entArmyIndex,oent in ipairs(entArmy.ents) do
-			local charIndex = gameState.characters:findi(oent)	-- 1-based
-			assert(charIndex, "found a ent in army that wasn't a character...")
-			unusedPartyIndexes[entArmyIndex] = charIndex-1
-		end
-		for i=#unusedPartyIndexes+1,16 do
-			unusedPartyIndexes[i] = 255
-		end
-	end
-end
-
 --[[
 objects:
 0-15 = characters
@@ -263,14 +192,101 @@ print('charResetStats', charIndex, statsIndex)
 	mapFlagSet(mapFlagIndex.charInitFlags+charIndex, true)
 end
 
--- 1,2,3 = controllable parties
--- 0 = not in a party
--- ... wait does this do the same as partySetChars,
---  or is it separate?
+--[[
+1,2,3 = controllable parties
+0 = not in a party
+... wait does this do the same as partySetChars,
+ or is it separate?
+
+errors if the party is full
+--]]
 charSetParty = |charIndex, partyIndex|do
 print('charSetParty', charIndex, partyIndex)
 	if partyIndex == 0 then partyIndex = 4 end	-- make 1-based index and 1:1 with .armies[]
-	party_moveCharTo(charIndex, partyIndex)
+
+	assert.ge(partyIndex, 1)	-- 1-3 = used parties
+	assert.le(partyIndex, 4)	-- 4 = party of unused characters
+	if charIndex == 255 then return end
+	local char = gameState.characters![1+charIndex]
+	-- remove from all
+	for i,p in pairs(gameState.partyCharIndexes) do
+		for j=1,#p do
+			if p[j] == charIndex then
+				if i == 4 then
+					table.remove(p, j)
+					table.insert(p, 255)
+				else
+					p[j] = 255
+				end
+			end
+		end
+	end
+	-- move the char ent to its individual army
+	local charArmy = gameState.client.armies![4]
+	charArmy:addEnt(char)
+
+	-- TODO, if we put all our party ents in other groups then this will be a group without a leader......
+	charArmy.leader = charArmy.ents[1]
+
+	--charArmy:moveToStage(gameState.currentStage, char.standPos)
+	-- add to party
+	local p = gameState.partyCharIndexes![partyIndex]
+
+	for _,j in ipairs(range(1, #p)) do
+		if p[j] == 255 then
+			p[j] = charIndex
+			-- set ent to party-army
+			if partyIndex < 4 then
+				-- TODO ... what positions?  char prev pos? party leader pos?
+				char:moveToStage(gameState.currentStage, char.standPos)
+			end
+			-- otherwise for partyIndex==4 it should already be there
+			goto done
+		end
+	end
+	error("failed to move char "..charIndex.." to party "..partyIndex)
+
+::done::
+
+	--  don't trust army to line up,
+	-- instead rebuild army.ents to match partyCharIndexes[partyIndex]
+	local partyArmy = gameState.client.armies![partyIndex]
+	-- assume the ents in partyArmy are all in characters[]
+	-- remove all this party's characters
+	for _,i in ipairs(p) do
+		if i ~= 255 then
+			local ch = gameState.characters[1+i]
+			ch.army?:removeEnt(ch)
+			assert.eq(ch.army, nil)
+		end
+	end
+	assert.eq(#partyArmy.ents, 0)
+	partyArmy.leader = nil
+	-- add them to the party army
+	for _,i in ipairs(p) do
+		if i ~= 255 then
+			local ch = gameState.characters[1+i]
+			partyArmy:addEnt(ch)
+		end
+	end
+	if #partyArmy.ents > 0 then assert.eq(partyArmy.leader, partyArmy.ents[1]) end
+
+	-- somewhere in here things are going out of sync ...
+	-- so I'll refresh the partyCharIndexes[4] here ...
+	do
+		local partyIndex = 4
+		local unusedPartyIndexes = gameState.partyCharIndexes[partyIndex]
+		for i=1,#unusedPartyIndexes do unusedPartyIndexes[i] = nil end
+		local entArmy = gameState.client.armies[partyIndex]
+		for entArmyIndex,oent in ipairs(entArmy.ents) do
+			local charIndex = gameState.characters:findi(oent)	-- 1-based
+			assert(charIndex, "found a ent in army that wasn't a character...")
+			unusedPartyIndexes[entArmyIndex] = charIndex-1
+		end
+		for i=#unusedPartyIndexes+1,16 do
+			unusedPartyIndexes[i] = 255
+		end
+	end
 end
 
 -- TODO how is this different from objSetName?
@@ -420,51 +436,14 @@ end
 -- tracks which characters the script cutscenes want to track the view
 -- (separate of the battle, which is handled by charSetParty.  not confusing at all.)
 --mapPartyChars = {}
-
---[[
-this is different from charSetParty ...
-what does it even do?
-
-looks like charSetParty is called once and is permanent SRAM modification
-while partySetChars is temporary for cutscenes
-(and then after the script is done, restore the party)
-
-but sometimes this is called with preceding/interspersed 255's,
-meaning it looks like it is used for rearranging the party?
-
-TODO in cyan's intro cutscene it only uses partySetChars(255, 2, 255, 255)
-... no charSetParty's involved
-... which means I gotta make do with it here ...
-
-
-TODO ... is it true that this will always be a permutation of the current party?  no.
-This sets what chars are in the party ... on map.
-charSetParty sets what chars are in the party ... in-menu / battle.
-
-I think this is just a list of who should be actively tracking the leader during script
---]]
 partySetChars = |...|do
-print('partySetChars{'..table{...}:concat','..'} when party #'..gameState.currentPartyIndex..' was {'
-	..table.concat(gameState.partyCharIndexes[gameState.currentPartyIndex], ',')..'}'
-)
+print('partySetChars{'..table{...}:concat','..'} when party #'..gameState.currentPartyIndex..' was {'..table.concat(gameState.partyCharIndexes[gameState.currentPartyIndex], ',')..'}')
 	mapPartyChars = {...}
 	for i=#mapPartyChars,1,-1 do
 		if mapPartyChars[i] == 255 then
 			table.remove(mapPartyChars, i)
 		end
 	end
-	--[[ first remove all in currentPartyIndex
-	for i=1,4 do
-		party_moveCharTo(gameState.partyCharIndexes[gameState.currentPartyIndex][i], 4)
-	end
-	-- then add the ones in the args to currentPartyIndex
-	for i=1,4 do
-		local charIndex = select(i, ...) or 255
-		party_moveCharTo(charIndex, gameState.currentPartyIndex, i==1 and 4 or i-1)
-	end
-	--]]
-	-- I think this method at least sets who is the leader...
-	--  or maybe it rearranges current party members?
 end
 
 -- everything8215's docs say this should "give user control"
