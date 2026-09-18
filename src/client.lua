@@ -1031,6 +1031,7 @@ Client.ChooseEquipItemWindow.init = |:, args| do
 			}, #t+1
 		end)
 	)
+	statWin:refresh(equipField, nil)
 end
 
 
@@ -1701,16 +1702,18 @@ Client.update = |:|do
 		local standPos = ent.standPos + dirForIndex![ent.dirIndex]
 		local entsAtPos = stage:entsAtStandPos(standPos:unpack())
 		for _,o in ipairs(entsAtPos) do
-			if o.say then
-				walking = false
-				fork(|| do
-					coroutine.yield()
-					self:dialog(o.say)
-				end)
-			elseif o.onAct then
-				fork(|| do
-					o:onAct(ent, self)
-				end)
+			if not (o.hidden or (o.army and o.army.hidden)) then
+				if o.say then
+					walking = false
+					fork(|| do
+						coroutine.yield()
+						self:dialog(o.say)
+					end)
+				elseif o.onAct then
+					fork(|| do
+						o:onAct(ent, self)
+					end)
+				end
 			end
 		end
 	end

@@ -1387,7 +1387,6 @@ end
 -- helper function for onAct of a character in your party
 -- static method
 BattleEnt.recruitableOnAct = |ent, otherEnt, client| do
-
 	-- if we're in our client's current-army's ents then do nothing, cuz we're following
 	-- otherwise, if we're a client, but in a dif army, then let him choose to steal us to the clients current army
 	if client.army.ents:findi(ent) then return end
