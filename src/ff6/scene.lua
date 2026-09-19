@@ -32,7 +32,10 @@ scene.startClient = |:, client, loaded|do
 	-- defaults:
 	if not loaded then
 
-		gameState.currentStage = loadStage(stageIndexForName!["generated maps #5"])
+		-- where to keep out-of-party characters
+		gameState.dummyStage = loadStage(stageIndexForName!["generated maps #5"])
+		-- init stage
+		gameState.currentStage = gameState.dummyStage
 		client.stage = gameState.currentStage
 
 		-- TODO

@@ -1708,7 +1708,8 @@ Client.update = |:|do
 		local standPos = ent.standPos + dirForIndex![ent.dirIndex]
 		local entsAtPos = stage:entsAtStandPos(standPos:unpack())
 		for _,o in ipairs(entsAtPos) do
-			if not (
+			if not o.removeMe
+			and not (
 				o.hidden
 				-- army-hidden means 'hide army from menu'
 				-- but its characters right now are the unused ones, who should still be visible on world map

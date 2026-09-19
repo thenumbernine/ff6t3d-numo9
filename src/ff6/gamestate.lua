@@ -101,6 +101,7 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	-- set many times, tested many times, only cleared by map 49 (narshe security checkpoint) npcs 0,1,2,3,4,5,7
 	-- gets cleared when you open "save" menu in the world map.
 	clearWhenPartySteps = 437,
+
 	-- 438 = affects Narshe ... seems to get set when I save on the world map?
 	-- also this not being set prevents locke from walking in Figaro Castle kefka scene
 
@@ -223,6 +224,7 @@ local mapFlagSet = gameState.mapFlagSet := |flagIndex, value, silent|do
 if not silent then	-- hide any out-of-script calls
 	print('mapFlagSet', flagIndex, value)
 end
+	if type(flagIndex) == 'string' then flagIndex = mapFlagIndex![flagIndex] end
 	-- 164 is 'inWoR'
 	-- 416-431 are the 'charSwitch' options
 	if flagIndex == mapFlagIndex.partyDirUp then
@@ -259,6 +261,7 @@ end
 end
 
 local mapFlagGet = gameState.mapFlagGet := |flagIndex|do
+	if type(flagIndex) == 'string' then flagIndex = mapFlagIndex![flagIndex] end
 	if flagIndex == mapFlagIndex.partyDirUp then
 		return gameState.client.army.leader.dirIndex == 1
 	elseif flagIndex == mapFlagIndex.partyDirRight then
@@ -669,7 +672,7 @@ end
 		(and you can go back to storing unused characters in map #5)
 		--]]
 		-- out with the old...
-		for _,t in ipairs{newStage.npcs, newStage.doors, newStage.treasure} do
+		for _,t in ipairs{newStage.npcs, newStage.doors, newStage.treasures} do
 			for _,e in ipairs(t) do
 				e:delete()
 			end
@@ -696,6 +699,12 @@ end
 	for armyIndex,army in ipairs(client.armies) do
 		if armyIndex ~= 4 then	-- don't move the unused-character group
 			army:moveToStage(newStage, yFlippedDestPos)
+		else
+			-- ... but only if invisible?
+			-- ... because it is objSetVisible that moves them back to this stage?
+			-- ... but then shouldn't I just rely on visibility?
+			-- but the whole problem is objs out-of-party who are visible shouldn't show up sometimes? (where should they be?)
+			army:moveToStage(gameState.dummyStage)
 		end
 	end
 
