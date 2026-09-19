@@ -969,7 +969,7 @@ end
 map117_npc13=||do
 	dialog"Urrgh! The top won't open.[CLEAR]Right…\n[PROMPT] (Kick it)\n[PROMPT] (Hit it)\n[PROMPT] (Leave it)"
 	callForDialogResult(
-		||do
+		||do	-- kick it
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objDisableAnimation(objIndex)
 				objSetSpeed(objIndex, 1)
@@ -1019,7 +1019,7 @@ map117_npc13=||do
 			deleteObj(29)
 			objSetVisible(29, false)
 		end,
-		||do
+		||do	-- hit it
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objAction(objIndex, 27, false)
 				sleep(6/15)
@@ -1128,7 +1128,7 @@ map117_npc13=||do
 				objMove(objIndex, 2, 2)
 			end}
 		end,
-		||do
+		||do	-- leave it
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetDir(objIndex, 3)
 				sleep(1/15)

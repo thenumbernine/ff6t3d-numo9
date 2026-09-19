@@ -1726,6 +1726,14 @@ Client.update = |:|do
 						self:dialog(o.say)
 					end)
 				elseif o.onAct then
+					--[[ TODO
+					fork seems nice at first but
+					imperial base, map 117, treasure you kick, hit , or leave
+					that is a NPC on top of the treasure
+					and the NPC has to run first
+					- and "leave it" runs an object-script that stalls and turns your party to the side, so that upon next interaction-resolution you are no longer facing to the treasure chest.
+					so to reproduce this we would have to fork *around* the loop-over-all-objects...
+					--]]
 					fork(|| do
 						o:onAct(ent, self)
 					end)
