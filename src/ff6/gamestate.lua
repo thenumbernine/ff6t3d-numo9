@@ -709,7 +709,6 @@ end
 		newStage?:onload()
 	end
 
-
 	-- and move all previously createObj'd objs into it ...
 	-- or just move the clients army into it?
 	-- note there is a separate move-party-to-map command...
@@ -724,15 +723,7 @@ end
 	-- hmm but don't set the entities positions? I guess? or do?
 	local charPoss = characters:mapi(|ch| ch.standPos:clone())
 	for armyIndex,army in ipairs(client.armies) do
-		if armyIndex ~= 4 then	-- don't move the unused-character group
-			army:moveToStage(newStage, yFlippedDestPos)
-		else
-			-- ... but only if invisible?
-			-- ... because it is objSetVisible that moves them back to this stage?
-			-- ... but then shouldn't I just rely on visibility?
-			-- but the whole problem is objs out-of-party who are visible shouldn't show up sometimes? (where should they be?)
-			army:moveToStage(gameState.dummyStage)
-		end
+		army:moveToStage(newStage, yFlippedDestPos)
 	end
 
 	gameState.view:setStandPos(yFlippedDestPos:unpack())

@@ -1710,7 +1710,8 @@ Client.update = |:|do
 		for _,o in ipairs(entsAtPos) do
 			if not o.removeMe
 			and not (
-				o.hidden
+				o.scriptDeleted
+				or o.hidden
 				-- army-hidden means 'hide army from menu'
 				-- but its characters right now are the unused ones, who should still be visible on world map
 				-- does that mean you can still talk to them?
@@ -2176,6 +2177,9 @@ Client.render = |:|do
 				end
 				if ent.hidden then
 					txt' hi'
+				end
+				if ent.scriptDeleted then
+					txt' de'
 				end
 			end
 			txt'}'

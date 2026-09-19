@@ -28,14 +28,11 @@ scene.startClient = |:, client, loaded|do
 	client.view.distBase = 1
 	client.view.altBase = 8
 
-	-- where to keep out-of-party characters
-	gameState.dummyStage = Stages.loadStage(Stages.stageIndexForName!["generated maps #5"])
-
 	-- defaults:
 	if not loaded then
 
 		-- init stage
-		gameState.currentStage = gameState.dummyStage
+		gameState.currentStage = Stages.loadStage(Stages.stageIndexForName!["generated maps #5"])
 		client.stage = gameState.currentStage
 
 		-- TODO
@@ -94,6 +91,9 @@ assert.eq(army, client.armies[i])
 				end)),
 			}
 			-- should we start all characters invisible, or just the party characters?
+			gameState.characters[1+i].scriptDeleted = true
+			-- intro script, vicks and wedge are created before the intro even starts
+			-- so if they're not also invisible then they'll be in the intro script
 			gameState.characters[1+i].hidden = true
 		end
 		gameState.client.armies[4].leader = gameState.client.armies[4].ents[1]

@@ -1211,7 +1211,11 @@ BattleEnt.update = |:| do
 				and e.touch
 				-- ff6 event-script sets .hidden in objSetVisible()
 				-- and objSetVisible(true) implies no-interaction.
-				and not (e.hidden or (e.army and e.army.hidden))
+				and not (
+					e.scriptDeleted
+					or e.hidden
+					or (e.army and e.army.hidden)
+				)
 				then
 					-- what if one touch  moves us?  then we need to keep rechecking...
 					-- (needed or a touch-trigger to change-level will soft-lock)

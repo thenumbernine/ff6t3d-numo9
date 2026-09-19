@@ -354,7 +354,8 @@ trace(tstamp(), 'readfields() end')
 
 				srcent.solid = 0 ~= 1 & srcent.solidHiddenVehicleFlags
 				srcent.hidden = 0 ~= 2 & srcent.solidHiddenVehicleFlags
-				srcent.eventVehicle = gameState.allVehicleNames[srcent.solidHiddenVehicleFlags >> 2]
+				srcent.scriptDeleted = 0 ~= 4 & srcent.solidHiddenVehicleFlags
+				srcent.eventVehicle = gameState.allVehicleNames[srcent.solidHiddenVehicleFlags >> 3]
 				srcent.solidHiddenVehicleFlags = nil
 
 				srcent.job = jobs[1+srcent.job]
@@ -700,7 +701,8 @@ trace'!!! how did you get so many units in your team? !!!'
 			pushbyte(
 				(ent.solid and 1 or 0)
 				| (ent.hidden and 2 or 0)
-				| ((gameState.allVehicleNames:findi(ent.eventVehicle) or 0) << 2),
+				| (ent.scriptDeleted and 4 or 0)
+				| ((gameState.allVehicleNames:findi(ent.eventVehicle) or 0) << 3),
 				'solidHiddenVehicleFlags'
 			)
 

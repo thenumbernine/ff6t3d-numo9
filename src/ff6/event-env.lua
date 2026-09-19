@@ -224,7 +224,6 @@ print('charSetParty', charIndex, partyIndex)
 	-- TODO, if we put all our party ents in other groups then this will be a group without a leader......
 	charArmy.leader = charArmy.ents[1]
 
-	--charArmy:moveToStage(gameState.currentStage, char.standPos)
 	-- add to party
 	local p = gameState.partyCharIndexes![partyIndex]
 
@@ -232,10 +231,8 @@ print('charSetParty', charIndex, partyIndex)
 		if p[j] == 255 then
 			p[j] = charIndex
 			-- set ent to party-army
-			if partyIndex < 4 then
-				-- TODO ... what positions?  char prev pos? party leader pos?
-				char:moveToStage(gameState.currentStage, char.standPos)
-			end
+			-- TODO ... what positions?  char prev pos? party leader pos?
+			char:moveToStage(gameState.currentStage, char.standPos)
 			-- otherwise for partyIndex==4 it should already be there
 			goto done
 		end
@@ -452,12 +449,8 @@ print('partySetActive', partyIndex)
 	assert.le(partyIndex, 3)
 	-- what does partySetActive(0) mean?
 	-- can't use ?. and assignment?
-	--local army = gameState.client?.army
-	--if army then army.hidden = true end	-- do we ever set multiple parties active?
 	gameState.currentPartyIndex = partyIndex
 	gameState.client.army = gameState.client.armies[gameState.currentPartyIndex]
-	--local army = gameState.client?.army
-	--if army then army.hidden = false end
 end
 
 partySetMap = |partyIndex, mapIndex|do
@@ -466,9 +459,8 @@ print('partySetMap', partyIndex, mapIndex)
 	assert.le(partyIndex, 3)
 	local army = gameState.client.armies[partyIndex]
 	-- TODO to what position on the stage?
-	local loadStage = require 'stages'.loadStage
-	local stageIndexForName = require 'stages'.stageIndexForName
-	local destStage = loadStage(stageIndexForName!["generated maps #"..math.floor(mapIndex)])
+	local Stages = require 'stages'
+	local destStage = Stages.loadStage(Stages.stageIndexForName!["generated maps #"..math.floor(mapIndex)])
 	army:moveToStage(destStage)
 
 	--[[
@@ -478,6 +470,7 @@ print('partySetMap', partyIndex, mapIndex)
 	it hides the party leaders of the other two groups
 	also charSetParty(0..15, 0) and/or deleteObj(0..15) to make the party empty also might hide the party ...
 	aha it is map flag 462 - enablePartySwitching
+	(TODO does it hide or delete them?)
 	--]]
 	--army.hidden = false
 	for _,e in ipairs(army.ents) do
@@ -530,7 +523,7 @@ createObj = |objIndex|do
 print('createObj', objIndex)
 	local obj = getObj(objIndex)
 	if not obj then return end
-	--obj.army:moveToStage(gameState.currentStage)
+	obj.scriptDeleted = false
 end
 
 deleteObj = |objIndex|do
@@ -538,6 +531,7 @@ print('deleteObj', objIndex)
 	-- more than just hidden?
 	local obj = getObj(objIndex)
 	if not obj then return end
+	obj.scriptDeleted = true
 end
 
 objSetSprite = |objIndex, spriteIndex| do
@@ -713,27 +707,8 @@ print('objSetVisible', objIndex, visible)
 	--getObj(objIndex).hidden = not visible
 	local hidden = not visible
 	local obj = getObj(objIndex)
-	if obj then
-		obj.hidden = hidden
-		if not obj.hidden then
-			-- if we're showing an object then bring it to the current stage as well
-			-- esp if it isn't in the current party ...
-			-- hmmmmmmmmmmmmmm
-			-- maybe i should just always keep them in current-stage
-			if obj.stage ~= gameState.client.stage then
-				obj:moveToStage(gameState.client.stage)
-			end
-
-			--[[[ if we're revealing a party member then set position to leader ... ?
-			if obj.army
-			and obj.army.client == gameState.client
-			and obj ~= obj.army.leader
-			then
-				obj:setStandPos(obj.army.leader.standPos:unpack())
-			end
-			--]]
-		end
-	end
+	if not obj then return end
+	obj.hidden = hidden
 end
 
 objSetSolid = |objIndex, solid|do
@@ -741,9 +716,8 @@ print('objSetSolid', solid)
 --print('currentPartyIndex', gameState.currentPartyIndex)
 --print('objIndex', objIndex, 'obj', getObj(objIndex))
 	local obj = getObj(objIndex)
-	if obj then
-		obj.solid = solid
-	end
+	if not obj then return end
+	obj.solid = solid
 end
 
 objSetScript = |objIndex, f|do
@@ -787,7 +761,7 @@ end
 objSetPos = |objIndex, x, y|do
 print('objSetPos', objIndex, x, y)
 	if not gameState.currentStage then
-		print('need to y-flip this...')
+		print("!!! WARNING !!! objSetPos can't y-flip without a stage")
 	else
 		y = gameState.currentStage.size.y - 1 - y
 	end

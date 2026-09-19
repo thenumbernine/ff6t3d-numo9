@@ -58,6 +58,7 @@ Entity.init = |:,args| do
 	self.anim = args.anim ?? self.anim
 	self.solid = args.solid
 	self.hidden = args.hidden
+	self.scriptDeleted = args.scriptDeleted
 	self.npcFlag = args.npcFlag	-- used by autogen game
 	self.animSpeed = args.animSpeed ?? self.animSpeed
 	self.spriteIndex = args.spriteIndex ?? self.spriteIndex
@@ -374,6 +375,7 @@ end
 local vehiclePalette = paletteBlobIndexForName!['Characters #1']
 Entity.draw = |:,client|do
 	if self.hidden then return end
+	if self.scriptDeleted then return end
 	-- hmmmmm there are script sequences when characters not in the party (i.e. in hidden-army) are in script play
 	-- and likewise there are times when characters not-in-the-party , if they were following you , they'd be dragged around with you on-screen
 	-- should not-in-party characters be .hidden?  cuz using army.hidden doesn't seem to work ...
@@ -517,7 +519,13 @@ end
 			poke(ramaddr'paletteBlobIndex', 0)
 		end
 		mattrans(0, -1.5, 1e-3)
-		vehicleHideRider = self.vehicleHideRider
+		-- hide rider of it's a NPC with objSetVehicle to also hide rider
+		-- but remember, vehicle is from set-status, and doesn't care about eventVehicle (which is the one that hides the rider)
+		-- in terra's flashback, she has hide-rider set (to draw as the magitek-without-rider next to the fake-npc terra) before entering the terra-and-kefka battle,
+		-- so if you don't do this then she will be hidden inside her magitek if you don't do this condition:
+		if not self.battle then
+			vehicleHideRider = self.vehicleHideRider
+		end
 	end
 
 	if spriteIndex then
