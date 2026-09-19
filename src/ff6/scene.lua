@@ -240,16 +240,17 @@ scene.updateClient = |:, client|do
 				-- are we supposed to be tracking someone mid-event?
 				-- btw how often does this reset?
 				-- does it clear after every event or something?
+				-- NOTICE this is here and in BattleEnt for non-controlled parties
 				local leader = gameState.characters[1+eventEnv.mapPartyChars[1]]
 				if leader then
 					client.view.destCenter:set(leader.pos)
 					gameState.view:setStandPos(leader.standPos:unpack())
-				end
-				-- the non-leaders should copy position over as well?
-				for j=2,#eventEnv.mapPartyChars do
-					local ch = gameState.characters[1+eventEnv.mapPartyChars[j]]
-					if ch and ch.hidden then
-						ch:setPos(leader.pos)
+					-- the non-leaders should copy position over as well?
+					for j=2,#eventEnv.mapPartyChars do
+						local ch = gameState.characters[1+eventEnv.mapPartyChars[j]]
+						if ch and ch.hidden then
+							ch:setPos(leader.pos)
+						end
 					end
 				end
 			else

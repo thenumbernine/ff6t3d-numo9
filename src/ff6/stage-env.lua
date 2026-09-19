@@ -47,7 +47,7 @@ mapTouch = |func, triggerEnt, playerEnt|do
 	-- TODO we want to pin client at midpoint of tile for a lot of scripted events ...
 	-- but if we contsantly reset it there then, for events whose flags tell them not to run, the client gets stuck ...
 	-- how about we at least affix the non-leader ents ...
-	if army and army.ents then
+	if army then
 		for _,ent in ipairs(army.ents) do
 			--if ent ~= army.leader then
 			if ent ~= playerEnt then
@@ -55,17 +55,13 @@ mapTouch = |func, triggerEnt, playerEnt|do
 				-- always hide? so that hidden-ents will follow the player?
 				-- (I added this, delete it if it messes things up)
 				ent.hidden = true
+				-- ... they get cleared when all event threads are done, in addEventThread()
 			end
 		end
 	end
 	--]]
 
 	eventEnv.runEvent(func)
-
-	-- after-script reveal-all so we can watch follow-ents
-	for _,e in ipairs(army.ents) do
-		e.hidden = false
-	end
 end
 
 npcAct = |func, npcEnt, playerEnt, client|do
@@ -91,7 +87,7 @@ npcAct = |func, npcEnt, playerEnt, client|do
 	so objSetVisible(char, false->true) for the first time since script start should be doing this:
 	--]]
 	-- same as with touch-triggers
-	if army and army.ents then
+	if army then
 		for _,ent in ipairs(army.ents) do
 			--if ent ~= army.leader then
 			if ent ~= playerEnt then
@@ -99,20 +95,13 @@ npcAct = |func, npcEnt, playerEnt, client|do
 				-- always hide? so that hidden-ents will follow the player?
 				-- (I added this, delete it if it messes things up)
 				ent.hidden = true
+				-- ... they get cleared when all event threads are done, in addEventThread()
 			end
 		end
 	end
 
+	-- runs func on a new thread
 	eventEnv.runEvent(func)
-
-	-- after-script reveal-all so we can watch follow-ents
-	-- TODO if you start running all acts/touches sequentially on the same coroutine
-	--   and blocking until all threads finish before continuing to the next...
-	--   ...which is needed for the imperial camp kick/hit/leave chest ...
-	--   then you will want to wrap that block with the party hide/show, rather than per-reaction
-	for _,e in ipairs(army.ents) do
-		e.hidden = false
-	end
 end
 
 -- used in src/ff6/stage/*.lua Entrance->TouchTrigger (so I can fix the client.stage)

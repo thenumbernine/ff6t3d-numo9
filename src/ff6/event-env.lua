@@ -1704,20 +1704,20 @@ eventIsRunning = ||do
 	end
 end
 
--- here and in ff6/scene.lua's mainThread ...
-runEvent = |func| do
-	if func == nil then return end
-	if type(func) == 'string' then
-		local events = require 'ff6.events'
-		local x = events[func]
-		if not x then
---print('runEvent failed to find', func)	-- some aren't there
-			return
-		end
-		func = x
-	end
+--[[
+add function to event threads
+set the in-event flag accordingly
+--]]
+addEventThread=|func|do
 	assert.type(func, 'function')
 	local th = fork(||do
+		if not mapFlagGet(mapFlagIndex.mapEventRunning) then
+			-- if we're the first to enter event-script then set our mapPartyChars to our current party ... right?
+			mapPartyChars = table(gameState.partyCharIndexes[gameState.currentPartyIndex])
+				:filteri(|i| i ~= 255)
+				:setmetatable(nil)
+		end
+
 		--[[
 		TODO since I'm allowing the army to lag behind,
 		here force them all to catch up to the leader
@@ -1726,12 +1726,19 @@ runEvent = |func| do
 		-- but I don't want the mapFlagSet debug spam so I'll keep it disabled.
 		mapFlagSet(mapFlagIndex.mapEventRunning, true, true)
 		scriptStopUserControl()	-- disables client, disables further touches ...
+
 		xpcall(func, |err| print(err..'\n'..traceback()))
+
 		scriptStartUserControl()
 
 		-- only if it's the last event ...
 		if #eventThreads == 1 then
 			mapFlagSet(mapFlagIndex.mapEventRunning, false, true)
+
+			-- after-script reveal-all so we can watch follow-ents
+			for _,e in ipairs(client.army.ents) do
+				e.hidden = false
+			end
 
 			-- clear script-map-party-tracking and reset it back to party-leader default?
 			-- TODO should this be here?
@@ -1742,6 +1749,18 @@ runEvent = |func| do
 	end)
 	eventThreads:insert(th)
 	return th
+end
+
+-- here and in ff6/scene.lua's mainThread ...
+runEvent = |func| do
+	if func == nil then return end
+	if type(func) == 'string' then
+		local events = require 'ff6.events'
+		func = events[func]
+		if not func then return end
+	end
+
+	return addEventThread(func)
 end
 
 _G.EV = env	-- debugging
