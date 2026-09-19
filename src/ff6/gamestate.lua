@@ -40,6 +40,7 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	intro_locke = 3,
 	intro_edgar = 4,
 	intro_sabin = 5,
+	FigaroCastle_followLocke = 8,
 	intro_shadow = 11,
 
 	LeteRiver_FirstBattle = 25,
@@ -103,7 +104,6 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	clearWhenPartySteps = 437,
 
 	-- 438 = affects Narshe ... seems to get set when I save on the world map?
-	-- also this not being set prevents locke from walking in Figaro Castle kefka scene
 
 	notEnoughGP = 446,
 	partyIsOnASavePoint = 447,
@@ -819,7 +819,13 @@ end
 		no more eventThreads while the monsters walk.
 		only objScriptThreads , which are separate ...
 	--]]
-	if args.useStartEvent then
+	if args.useStartEvent
+	-- in figaro castle, map 55 sets 'locke leads you' (flag 8)
+	-- and map 60 start needs it to run
+	-- so a door transition needs a start script
+	-- so do all doors trigger start scripts?
+	or args.entrance
+	then
 		local events = require 'ff6.events'
 		events['map'..mapIndex..'_start']?()
 	end

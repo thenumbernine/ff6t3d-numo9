@@ -354,6 +354,9 @@ these are all outside vs inside flags:
 		if d.showDestName ~= 0 then
 			f:write('\t\t\t\t', 'showDestName = true,\n')
 		end
+		if d.unknown_3_6 ~= 0 then
+			f:write('\t\t\t\t', 'unknown_3_6 = '..d.unknown_3_6..',\n')
+		end
 		f:write('\t\t\t', '},\n')
 		f:write('\t\t', '})\n')
 	end
@@ -389,6 +392,9 @@ these are all outside vs inside flags:
 		end
 		if d.showDestName ~= 0 then
 			f:write('\t\t\t\t', 'showDestName = true,\n')
+		end
+		if d.unknown_3_6 ~= 0 then
+			f:write('\t\t\t\t', 'unknown_3_6 = '..d.unknown_3_6..',\n')
 		end
 		f:write('\t\t\t', '},\n')
 		f:write('\t\t', '})\n')
