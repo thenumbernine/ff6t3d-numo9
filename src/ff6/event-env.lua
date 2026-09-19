@@ -186,10 +186,6 @@ print('charResetStats', charIndex, statsIndex)
 		-- TODO setters? for jobs?
 		char[k] = v
 	end
-
-	-- is this the same as "initializing" the character?
-	-- should I set mapFlagIndex.charInitFlags ?
-	mapFlagSet(mapFlagIndex.charInitFlags+charIndex, true)
 end
 
 --[[
