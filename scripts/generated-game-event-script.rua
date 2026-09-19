@@ -3498,9 +3498,9 @@ KefkasTower=map17_touch0:=||do
 	if mapFlagGet(41) then goto _0a0198 end
 	dialog"Right.\nWe're going in!"
 	setMap{mapIndex=1, dir=2, pos={0x89, 0xc6}, vehicle=1}
-	airship.alt = 32256
+	airshipSetAlt(32256)
 	moveVehicle{dir=64, dist=56}
-	airship:setPos(137, 199)
+	airshipSetPos(137, 199)
 	setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x0f, 0x08}, noFadeIn=true}
 	setScreenLocked(true)
 	_0ac90b()
@@ -13023,7 +13023,7 @@ charSetParty(9, 1)
 setMap{mapIndex=0, dir=0, pos={0x60, 0x77}, vehicle=1, async=true}
 miniMapVisible = true
 objSetVisible(objIndex, false)
-airship:moveFwd{speed=800}
+airshipMoveFwd(800)
 moveVehicle{dir=44, dist=24}
 moveVehicle{dir=36, dist=24}
 moveVehicle{dir=52, dist=24}
@@ -13149,7 +13149,7 @@ waitForFade()
 objWaitFor(48)
 setMap{mapIndex=0, dir=0, pos={0x60, 0x77}, vehicle=1, async=true}
 vehicle.graphics = "falcon"
-airship:moveFwd{speed=800}
+airshipMoveFwd(800)
 moveVehicle{dir=44, dist=24}
 moveVehicle{dir=36, dist=24}
 moveVehicle{dir=52, dist=24}
@@ -13424,10 +13424,10 @@ sleep(1/2)
 dialog"[CELES]: Hey!\nA bird!"
 setMap{mapIndex=1, dir=0, pos={0x19, 0xa0}, vehicle=1}
 vehicle.graphics = "bird"
-airship.alt = 32256
+airshipSetAlt(32256)
 changeCameraDir(180)
 changeMoveDir(180)
-airship:moveFwd{speed=800}
+airshipMoveFwd(800)
 moveVehicle{dir=16, dist=16}
 sleep(24/60)
 moveVehicle{dir=64, dist=26}
@@ -13503,10 +13503,10 @@ objSetFullHPMP(11)
 setScreenLocked(false)
 _0a0159()
 setMap{mapIndex=1, dir=0, pos={0x19, 0xa0}, vehicle=1, async=true}
-airship.alt = 32256
+airshipSetAlt(32256)
 changeCameraDir(180)
 changeMoveDir(180)
-airship:moveFwd{speed=800}
+airshipMoveFwd(800)
 miniMapVisible = false
 moveVehicle{dir=16, dist=16}
 sleep(24/60)
@@ -14381,9 +14381,9 @@ _0a48d6=||do
 	setMap{mapIndex=1, dir=0, pos={0x4a, 0x16}, vehicle=1, async=true}
 	objSetVisible(objIndex, false)
 	miniMapVisible = true
-	airship.alt = 32256
+	airshipSetAlt(32256)
 	changeMoveDir(30)
-	airship:moveFwd{speed=150}
+	airshipMoveFwd(150)
 	sleep(255/60)
 	sleep(48/60)
 	setMap{mapIndex=398, zUpper=true, dir=2, pos={0x07, 0x07}, noFadeIn=true}
@@ -15076,7 +15076,7 @@ map397_npc3=||do
 	unknown_c0(32)
 	changeCameraDir(0)
 	changeMoveDir(290)
-	airship:moveFwd{speed=180}
+	airshipMoveFwd(180)
 	sleep(240/60)
 	changeMoveDir(300)
 	sleep(192/60)
@@ -15779,10 +15779,10 @@ FloatingIslandCinematic=map3_touch1:=||do
 	setMap{mapIndex=0, dir=0, pos={0xb4, 0xd8}, vehicle=1, async=true}
 	objSetVisible(objIndex, false)
 	miniMapVisible = true
-	airship.alt = 32256
+	airshipSetAlt(32256)
 	unknown_c0(32)
 	changeCameraDir(20)
-	airship:moveFwd{speed=120}
+	airshipMoveFwd(120)
 	sleep(112/60)
 	setMap{mapIndex=395, zUpper=true, dir=2, pos={0x08, 0x07}, noFadeIn=true}
 	spcInterrupt(0x003082)
@@ -30780,7 +30780,7 @@ sleep(16/60)
 moveVehicle{dir=80, dist=48}
 moveVehicle{dir=83, dist=32}
 sleep(8/60)
-airship:setPos(22, 90)
+airshipSetPos(22, 90)
 setMap{mapIndex=226, setParentMap=true, zUpper=true, dir=0, pos={0x52, 0x25}, noFadeIn=true}
 setCharSwitchFlags(0xe1)
 if not mapFlagGet(427) then goto _0ac474 end
@@ -42817,7 +42817,7 @@ _0b22bb=||do
 	mapFlagSet(460, true)
 	setParentMap{mapIndex=0, dir=2, pos={137, 203}}
 	setMap{mapIndex=0, dir=2, pos={0x8c, 0xcb}, vehicle=1, async=true}
-	airship:setPos(137, 202)
+	airshipSetPos(137, 202)
 	showVectorApproach()
 	mapFlagSet(460, false)
 	setMap{mapIndex=0, dir=2, pos={0x89, 0xcb}, async=true}
@@ -43581,8 +43581,8 @@ vehicleScript{cb=||do
 	changeCameraDir(270)
 	unknown_c0(16)
 	changeDirC4(175)
-	airship.alt = 32256
-	airship:moveFwd{speed=208}
+	airshipSetAlt(32256)
+	airshipMoveFwd(208)
 	moveVehicle{dir=8, dist=16}
 	moveVehicle{dir=80, dist=64}
 	moveVehicle{dir=80, dist=64}
@@ -43613,7 +43613,7 @@ vehicleScript{cb=||do
 	setMap{mapIndex=0, dir=2, pos={0x53, 0xef}, async=true}
 end}
 worldScript{cb=|objIndex|do
-	airship:setPos(83, 238)
+	airshipSetPos(83, 238)
 	miniMapVisible = false
 	setMap{mapIndex=6, dir=2, pos={0x10, 0x06}, noFadeIn=true, async=true}
 end}
@@ -52010,7 +52010,7 @@ map405_npc3=||do
 	objSetSolid(20, true)
 	setScreenLocked(false)
 	setMap{mapIndex=1, dir=0, pos={0xfb, 0xe7}, vehicle=1, async=true}
-	airship:setPos(250, 231)
+	airshipSetPos(250, 231)
 	setMap{mapIndex=349, setParentMap=true, zUpper=true, dir=0, pos={0x3f, 0x0c}, noFadeIn=true}
 	mapFlagSet(460, false)
 	playSong(42)
@@ -53217,7 +53217,7 @@ map353_touch3=||do
 	fadeOut()
 	sleep(4/60)
 	setMap{mapIndex=1, dir=0, pos={0xfb, 0xe7}, vehicle=1, async=true}
-	airship:setPos(250, 231)
+	airshipSetPos(250, 231)
 	miniMapVisible = false
 	setMap{mapIndex=349, setParentMap=true, zUpper=true, dir=2, pos={0x3f, 0x0d}, noFadeIn=true}
 	fadeOutSong{speed=64}
@@ -73627,7 +73627,7 @@ map341_npc17=||do
 	objSetSolid(17, true)
 	setMap{mapIndex=0, dir=0, pos={0xf9, 0x80}, async=true}
 	worldScript{cb=|objIndex|do
-		airship:setPos(249, 127)
+		airshipSetPos(249, 127)
 	end}
 	endScript()
 end
@@ -78976,7 +78976,7 @@ map313_touch20=||do
 	objSetVisible(6, false)
 	sortObjects()
 	setMap{mapIndex=1, dir=0, pos={0x26, 0x2e}, vehicle=1, async=true}
-	airship:setPos(38, 48)
+	airshipSetPos(38, 48)
 	setMap{mapIndex=189, setParentMap=true, zUpper=true, dir=2, pos={0x1a, 0x06}, noFadeIn=true}
 	setMapLayer{layer=1, x=26, y=6, w=1, h=2, data={4, 20}, refresh=true}
 	updateParty()
@@ -80499,22 +80499,22 @@ map191_npc5=||do
 	mapFlagSet(460, true)
 	setMap{mapIndex=1, dir=0, pos={0x26, 0x30}, vehicle=1, async=true}
 	objSetVisible(objIndex, false)
-	airship.alt = 32256
+	airshipSetAlt(32256)
 	unknown_c0(32)
 	changeCameraDir(0)
 	changeMoveDir(90)
 	sleep(16/60)
-	airship:moveFwd{speed=256}
+	airshipMoveFwd(256)
 	sleep(8/60)
 	changeMoveDir(130)
 	sleep(48/60)
-	airship:moveFwd{speed=0}
+	airshipMoveFwd(0)
 	sleep(4/60)
 	changeMoveDir(0)
-	airship:moveFwd{speed=96}
+	airshipMoveFwd(96)
 	moveVehicle{dir=64, dist=32}
 	sleep(8/60)
-	airship:moveFwd{speed=0}
+	airshipMoveFwd(0)
 	sleep(20/60)
 	fadeOut()
 	sleep(6/60)
@@ -80841,7 +80841,7 @@ map284_npc17=||do
 	vehicle.graphics = "bird"
 	moveVehicle{dir=48, dist=238}
 	sleep(16/60)
-	airship:moveFwd{speed=640}
+	airshipMoveFwd(640)
 	moveVehicle{dir=32, dist=96}
 	moveVehicle{dir=8, dist=16}
 	moveVehicle{dir=32, dist=16}
@@ -80850,9 +80850,9 @@ map284_npc17=||do
 	moveVehicle{dir=32, dist=144}
 	moveVehicle{dir=8, dist=34}
 	moveVehicle{dir=32, dist=180}
-	airship:moveFwd{speed=768}
+	airshipMoveFwd(768)
 	moveVehicle{dir=16, dist=128}
-	airship:moveFwd{speed=0}
+	airshipMoveFwd(0)
 	moveVehicle{dir=80, dist=112}
 	sleep(8/60)
 	fadeOut()
@@ -86451,14 +86451,14 @@ end
 _0c66f5=||do
 	setMap{mapIndex=0, dir=0, pos={0xd5, 0x95}, vehicle=1}
 	objSetVisible(objIndex, false)
-	airship.alt = 32256
+	airshipSetAlt(32256)
 	unknown_c0(32)
 	changeCameraDir(0)
 	changeMoveDir(180)
 	sleep(16/60)
-	airship:moveFwd{speed=256}
+	airshipMoveFwd(256)
 	sleep(32/60)
-	airship:moveFwd{speed=1024}
+	airshipMoveFwd(1024)
 	changeMoveDir(80)
 	sleep(28/60)
 	changeMoveDir(60)
@@ -86471,16 +86471,16 @@ _0c66f5=||do
 	sleep(8/60)
 	changeMoveDir(70)
 	sleep(8/60)
-	airship:moveFwd{speed=768}
+	airshipMoveFwd(768)
 	changeMoveDir(80)
 	sleep(16/60)
-	airship:moveFwd{speed=0}
+	airshipMoveFwd(0)
 	sleep(4/60)
 	changeMoveDir(0)
-	airship:moveFwd{speed=96}
+	airshipMoveFwd(96)
 	moveVehicle{dir=64, dist=32}
 	sleep(8/60)
-	airship:moveFwd{speed=0}
+	airshipMoveFwd(0)
 	sleep(20/60)
 	fadeOut()
 	sleep(6/60)

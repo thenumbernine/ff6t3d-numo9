@@ -24,10 +24,10 @@ mapFlagGet = gameState!.mapFlagGet
 vehicleNames = gameState!.vehicleNames
 
 -- binding layer
-mapTouch = |funcName, triggerEnt, playerEnt|do
+mapTouch = |func, triggerEnt, playerEnt|do
 	local army = playerEnt.army
 
-	-- only let the leader touch?
+	-- (touch-only) only let the leader touch?
 	if playerEnt ~= army.leader then return end
 
 	local eventEnv = require 'ff6.event-env'
@@ -37,10 +37,11 @@ mapTouch = |funcName, triggerEnt, playerEnt|do
 
 	-- make sure the party is on the touch-trigger...
 	-- but don't do it every touch or else we'll get stuck in it ...
-	assert.type(funcName, 'string')
-	local events = require 'ff6.events'
-	local func = events[funcName]
-	if not func then return end
+	if type(func) == 'string' then
+		local events = require 'ff6.events'
+		func = events[func]
+		if not func then return end
+	end
 
 	-- [[ if func exists ...
 	-- TODO we want to pin client at midpoint of tile for a lot of scripted events ...
@@ -58,10 +59,18 @@ mapTouch = |funcName, triggerEnt, playerEnt|do
 		end
 	end
 	--]]
+
 	eventEnv.runEvent(func)
+
+	-- after-script reveal-all so we can watch follow-ents
+	for _,e in ipairs(army.ents) do
+		e.hidden = false
+	end
 end
 
 npcAct = |func, npcEnt, playerEnt, client|do
+	local army = playerEnt.army
+
 	local eventEnv = require 'ff6.event-env'
 
 	-- if we're already in an event then should we be doing npcAct?
@@ -82,7 +91,6 @@ npcAct = |func, npcEnt, playerEnt, client|do
 	so objSetVisible(char, false->true) for the first time since script start should be doing this:
 	--]]
 	-- same as with touch-triggers
-	local army = playerEnt.army
 	if army and army.ents then
 		for _,ent in ipairs(army.ents) do
 			--if ent ~= army.leader then
@@ -96,6 +104,15 @@ npcAct = |func, npcEnt, playerEnt, client|do
 	end
 
 	eventEnv.runEvent(func)
+
+	-- after-script reveal-all so we can watch follow-ents
+	-- TODO if you start running all acts/touches sequentially on the same coroutine
+	--   and blocking until all threads finish before continuing to the next...
+	--   ...which is needed for the imperial camp kick/hit/leave chest ...
+	--   then you will want to wrap that block with the party hide/show, rather than per-reaction
+	for _,e in ipairs(army.ents) do
+		e.hidden = false
+	end
 end
 
 -- used in src/ff6/stage/*.lua Entrance->TouchTrigger (so I can fix the client.stage)
@@ -112,5 +129,7 @@ entranceSetMap = |args| |touchTriggerEnt, who| do
 	-- notice args.pos is not flipped (i.e. in original game coords) so setMap() can flip it
 	setMap(args)
 end
+
+_G.SE = env
 
 return env

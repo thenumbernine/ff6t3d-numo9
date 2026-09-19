@@ -1572,6 +1572,13 @@ changeToShip = ||print'changeToShip'
 figaroSubmerge = ||print'figaroSubmerge'
 figaroEmerge = ||print'figaroEmerge'
 
+-- these are vehicleScript
+airshipSetAlt = |alt|print('airshipSetAlt', alt)
+airshipMoveFwd = |speed|print('airshipMoveFwd', speed)
+
+-- these are both worldScript and vehicleScript
+airshipSetPos = |x, y|print('airshipSetPos', x, y)
+
 
 -- TODO new env
 -- put world scripts in blocks

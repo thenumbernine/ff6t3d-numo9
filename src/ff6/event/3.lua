@@ -199,10 +199,10 @@ map3_touch1=||do
 	vehicleScript{cb=|objIndex|do
 		objSetVisible(objIndex, false)
 		miniMapVisible = true
-		airship.alt = 32256
+		airshipSetAlt(32256)
 		unknown_c0(32)
 		changeCameraDir(20)
-		airship:moveFwd{speed=120}
+		airshipMoveFwd(120)
 		sleep(112/60)
 	end}
 	setMap{mapIndex=395, zUpper=true, dir=2, pos={0x08, 0x07}, noFadeIn=true}
