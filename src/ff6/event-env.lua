@@ -1632,31 +1632,6 @@ end
 eventBattle = |args|do
 	scriptStartUserControl()	-- regain control for battle
 
-	--[[
-	position all units around the leader ... somewhere ...
-	I have in BattleEnt:update for party non-leaders to track leader via followBuffer
-	but if the game script makes them hidden then my code is moving them out of the party ... so they wont follow ...
-	so just in case, reposition them here.
-	do it even if they are following since follow position is arbitrary at time of battle.
-	--]]
-	local client = gameState.client
-	local army = client?.army
-	local leader = army?.leader
-	if leader then
-		for _,e in ipairs(army.ents) do
-			if e ~= leader then
-				e:setPos(
-					leader.pos
-					+ vec3(
-						math.random(0,2)-1,
-						math.random(0,2)-1,
-						0
-					)
-				)
-			end
-		end
-	end
-
 	-- eventBattleOptions is 1-based
 	local eventBattleOptions = require 'ff6.monster-formations'.eventBattleOptions
 	formationBattle(table.pickRandom(eventBattleOptions![1+args!.eventBattleOptionsIndex]))
