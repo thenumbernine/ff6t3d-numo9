@@ -228,7 +228,7 @@ print('charSetParty', charIndex, partyIndex)
 	-- TODO, if we put all our party ents in other groups then this will be a group without a leader......
 	charArmy.leader = charArmy.ents[1]
 
-	--charArmy:moveToStage(gameState.currentStage, char.standPos)
+	charArmy:moveToStage(gameState.currentStage, char.standPos)
 	-- add to party
 	local p = gameState.partyCharIndexes![partyIndex]
 

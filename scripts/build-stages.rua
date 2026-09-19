@@ -233,8 +233,12 @@ these are all outside vs inside flags:
 	f:write('\t', 'voxelmapCullSideFlags = 0,\n')
 	f:write('\t', 'drawBackground = Stage.drawBackground_black,\n')
 	f:write('\t', 'onload = |stage|do\n')
-	f:write('\t\t', 'local npcs = {}\n')	-- keep track of npcs for the generated script's object commands
+	f:write('\t\t', 'local npcs = table()\n')	-- keep track of npcs for the generated script's object commands
 	f:write('\t\t', 'stage.npcs = npcs\n')
+	f:write('\t\t', 'local doors = table()\n')	-- keep track of doors
+	f:write('\t\t', 'stage.doors = doors\n')
+	f:write('\t\t', 'local treasures = table()\n')	-- keep track of treasures
+	f:write('\t\t', 'stage.treasures = treasures\n')
 
 	for npcIndexPlus1,n in ipairs(mapInfo.npcs) do
 		local npcIndex = npcIndexPlus1 - 1
@@ -279,7 +283,7 @@ these are all outside vs inside flags:
 			end
 		end
 		f:write('\t\t\t', 'onAct = |...| npcAct("map'..mapIndex..'_npc'..npcIndex..'", ...)\n')
-		f:write('\t\t}\n')
+		f:write('\t\t', '}\n')
 	end
 
 	for treasureIndexPlus1,t in ipairs(mapInfo.treasures) do
@@ -288,7 +292,7 @@ these are all outside vs inside flags:
 		local y = mapHeight-1 - t.pos.y
 		f:write('\n')
 		f:write('\t\t', '-- maps['..mapIndex..'].treasures['..treasureIndex..'] = '..t, '\n')
-		f:write('\t\t', 'Treasure{\n')
+		f:write('\t\t', 'treasures:insert(Treasure{\n')
 		f:write('\t\t\t', 'stage = stage,\n')
 		f:write('\t\t\t', 'standPos = vec3('..x..', '..y..', 0),\n')
 		f:write('\t\t\t', "treasureFlagIndex = "..t.flag..",\n")
@@ -308,7 +312,7 @@ these are all outside vs inside flags:
 		else
 			error("error('TODO t.type=="..tostring(t.type).."',")
 		end
-		f:write('\t\t}\n')
+		f:write('\t\t', '})\n')
 	end
 
 	for touchTriggerIndexPlus1,t in ipairs(mapInfo.touchTriggers) do
@@ -317,12 +321,12 @@ these are all outside vs inside flags:
 		local y = mapHeight-1 - t.pos.y
 		f:write('\n')
 		f:write('\t\t', '-- maps['..mapIndex..'].touchTriggers['..touchTriggerIndex..'] = '..t, '\n')
-		f:write('\t\t', 'TouchTrigger{\n')
+		f:write('\t\t', 'doors:insert(TouchTrigger{\n')
 		f:write('\t\t\t', 'stage = stage,\n')
 		f:write('\t\t\t', 'pos = vec3('..x..', '..y..', 1),\n')
 		f:write('\t\t\t', 'size = vec3(1, 1, 1),\n')
 		f:write('\t\t\t', 'onPlayerTouch = |...| mapTouch("map'..mapIndex..'_touch'..touchTriggerIndex..'", ...),\n')
-		f:write('\t\t}\n')
+		f:write('\t\t', '})\n')
 	end
 
 	for doorIndexPlus1,d in ipairs(mapInfo.doors) do
@@ -331,8 +335,8 @@ these are all outside vs inside flags:
 		local y = mapHeight-1 - d.pos.y
 
 		f:write('\n')
-		f:write('\t\t-- maps['..mapIndex..'].doors['..doorIndex..'] = '..d, '\n')
-		f:write('\t\t', 'TouchTrigger{\n')
+		f:write('\t\t', '-- maps['..mapIndex..'].doors['..doorIndex..'] = '..d, '\n')
+		f:write('\t\t', 'doors:insert(TouchTrigger{\n')
 		f:write('\t\t\t', 'stage = stage,\n')
 		f:write('\t\t\t', 'pos = vec3('..x..', '..y..', 1),\n')
 		f:write('\t\t\t', 'size = vec3(1, 1, 1),\n')
@@ -350,8 +354,8 @@ these are all outside vs inside flags:
 		if d.showDestName ~= 0 then
 			f:write('\t\t\t\t', 'showDestName = true,\n')
 		end
-		f:write('\t\t\t},\n')
-		f:write('\t\t}\n')
+		f:write('\t\t\t', '},\n')
+		f:write('\t\t', '})\n')
 	end
 
 	for doorIndexPlus1,d in ipairs(mapInfo.bigDoors) do
@@ -367,8 +371,8 @@ these are all outside vs inside flags:
 			y -= d.length
 		end
 		f:write('\n')
-		f:write('\t\t-- maps['..mapIndex..'].bigdoors['..doorIndex..'] = '..d, '\n')
-		f:write('\t\t', 'TouchTrigger{\n')
+		f:write('\t\t', '-- maps['..mapIndex..'].bigdoors['..doorIndex..'] = '..d, '\n')
+		f:write('\t\t', 'doors:insert(TouchTrigger{\n')
 		f:write('\t\t\t', 'stage = stage,\n')
 		f:write('\t\t\t', 'pos = vec3('..x..', '..y..', 1),\n')
 		f:write('\t\t\t', 'size = vec3('..sizeX..', '..sizeY..', 1),\n')
@@ -386,8 +390,8 @@ these are all outside vs inside flags:
 		if d.showDestName ~= 0 then
 			f:write('\t\t\t\t', 'showDestName = true,\n')
 		end
-		f:write('\t\t\t},\n')
-		f:write('\t\t}\n')
+		f:write('\t\t\t', '},\n')
+		f:write('\t\t', '})\n')
 	end
 	f:write[[
 	end,

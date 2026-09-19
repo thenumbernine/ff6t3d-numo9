@@ -14,19 +14,23 @@ return {
 	voxelmapCullSideFlags = 0,
 	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do
-		local npcs = {}
+		local npcs = table()
 		stage.npcs = npcs
+		local doors = table()
+		stage.doors = doors
+		local treasures = table()
+		stage.treasures = treasures
 
 		-- maps[382].treasures[0] = {pos={x=36, y=39}, flag=122, item="🔪Assassin"}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(36, 24, 0),
 			treasureFlagIndex = 122,
 			items = {items['🔪Assassin']},
-		}
+		})
 
 		-- maps[382].doors[0] = {pos={x=25, y=38}, mapIndex=511, destFacingDir=3, unknown_3_6=0, dest={x=169, y=194}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(25, 25, 1),
 			size = vec3(1, 1, 1),
@@ -35,10 +39,10 @@ return {
 				pos = {169, 194},
 				dir = 3,
 			},
-		}
+		})
 
 		-- maps[382].doors[1] = {pos={x=31, y=43}, mapIndex=383, showDestName=true, destFacingDir=2, unknown_3_6=0, dest={x=50, y=43}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(31, 20, 1),
 			size = vec3(1, 1, 1),
@@ -48,6 +52,6 @@ return {
 				dir = 2,
 				showDestName = true,
 			},
-		}
+		})
 	end,
 }

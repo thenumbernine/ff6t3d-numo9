@@ -14,8 +14,12 @@ return {
 	voxelmapCullSideFlags = 0,
 	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do
-		local npcs = {}
+		local npcs = table()
 		stage.npcs = npcs
+		local doors = table()
+		stage.doors = doors
+		local treasures = table()
+		stage.treasures = treasures
 		-- maps[354].npcs[0] = {script=0x08000, palette=0x7, flag=0x3b1, vramAddr=0x00, masterNPC=0x00, masterOffset=0x4, x=0x0b, showRider_or_specialGraphics=true, y=0x1d, speed=0x0, graphics=155, movement=0x0, spritePriority=0x2, vehicle_or_speed=0x0, direction_or_type=0x0, size_or_talkDoesntTurn=true, layerPriority=0x2, animation=0x0}
 		npcs[1] = Entity{
 			stage = stage,
@@ -78,39 +82,39 @@ return {
 		}
 
 		-- maps[354].touchTriggers[0] = {pos={x=11, y=32}, script={lo=5910, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(11, 31, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map354_touch0", ...),
-		}
+		})
 
 		-- maps[354].touchTriggers[1] = {pos={x=12, y=32}, script={lo=5910, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(12, 31, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map354_touch1", ...),
-		}
+		})
 
 		-- maps[354].touchTriggers[2] = {pos={x=13, y=32}, script={lo=5910, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(13, 31, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map354_touch2", ...),
-		}
+		})
 
 		-- maps[354].touchTriggers[3] = {pos={x=12, y=31}, script={lo=39659, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(12, 32, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map354_touch3", ...),
-		}
+		})
 
 		-- maps[354].doors[0] = {pos={x=55, y=41}, mapIndex=337, destFacingDir=2, unknown_3_6=0, dest={x=5, y=27}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(55, 22, 1),
 			size = vec3(1, 1, 1),
@@ -119,10 +123,10 @@ return {
 				pos = {5, 27},
 				dir = 2,
 			},
-		}
+		})
 
 		-- maps[354].doors[1] = {pos={x=51, y=45}, mapIndex=335, destFacingDir=2, unknown_3_6=0, dest={x=77, y=32}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(51, 18, 1),
 			size = vec3(1, 1, 1),
@@ -131,10 +135,10 @@ return {
 				pos = {77, 32},
 				dir = 2,
 			},
-		}
+		})
 
 		-- maps[354].doors[2] = {pos={x=63, y=41}, mapIndex=337, destFacingDir=2, unknown_3_6=0, dest={x=11, y=27}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(63, 22, 1),
 			size = vec3(1, 1, 1),
@@ -143,10 +147,10 @@ return {
 				pos = {11, 27},
 				dir = 2,
 			},
-		}
+		})
 
 		-- maps[354].doors[3] = {pos={x=67, y=45}, mapIndex=354, destFacingDir=2, unknown_3_6=0, dest={x=87, y=32}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(67, 18, 1),
 			size = vec3(1, 1, 1),
@@ -155,10 +159,10 @@ return {
 				pos = {87, 32},
 				dir = 2,
 			},
-		}
+		})
 
 		-- maps[354].doors[4] = {pos={x=12, y=45}, mapIndex=291, destFacingDir=2, unknown_3_6=0, dest={x=18, y=11}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(12, 18, 1),
 			size = vec3(1, 1, 1),
@@ -167,10 +171,10 @@ return {
 				pos = {18, 11},
 				dir = 2,
 			},
-		}
+		})
 
 		-- maps[354].doors[5] = {pos={x=82, y=43}, mapIndex=293, destFacingDir=2, unknown_3_6=0, dest={x=52, y=4}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(82, 20, 1),
 			size = vec3(1, 1, 1),
@@ -179,10 +183,10 @@ return {
 				pos = {52, 4},
 				dir = 2,
 			},
-		}
+		})
 
 		-- maps[354].doors[6] = {pos={x=87, y=31}, mapIndex=354, destFacingDir=0, unknown_3_6=0, dest={x=67, y=44}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(87, 32, 1),
 			size = vec3(1, 1, 1),
@@ -191,10 +195,10 @@ return {
 				pos = {67, 44},
 				dir = 0,
 			},
-		}
+		})
 
 		-- maps[354].doors[7] = {pos={x=12, y=29}, mapIndex=411, destFacingDir=0, unknown_3_6=0, dest={x=115, y=47}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(12, 34, 1),
 			size = vec3(1, 1, 1),
@@ -203,6 +207,6 @@ return {
 				pos = {115, 47},
 				dir = 0,
 			},
-		}
+		})
 	end,
 }

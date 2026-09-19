@@ -12,8 +12,12 @@ return {
 	voxelmapCullSideFlags = 0,
 	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do
-		local npcs = {}
+		local npcs = table()
 		stage.npcs = npcs
+		local doors = table()
+		stage.doors = doors
+		local treasures = table()
+		stage.treasures = treasures
 		-- maps[349].npcs[0] = {script=0x1d982, palette=0x3, flag=0x216, vramAddr=0x02, hflip=true, masterNPC=0x19, masterOffset=0x6, masterOffsetAxis=true, x=0x25, y=0x12, speed=0x1, graphics=7, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
 		npcs[1] = Entity{
 			stage = stage,
@@ -295,23 +299,23 @@ return {
 		}
 
 		-- maps[349].treasures[0] = {pos={x=56, y=16}, flag=227, item="💍Memento Ring"}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(56, 47, 0),
 			treasureFlagIndex = 227,
 			items = {items['💍Memento Ring']},
-		}
+		})
 
 		-- maps[349].touchTriggers[0] = {pos={x=37, y=25}, script={lo=60562, hi=1}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(37, 38, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map349_touch0", ...),
-		}
+		})
 
 		-- maps[349].doors[0] = {pos={x=37, y=25}, mapIndex=343, destFacingDir=2, unknown_3_6=0, dest={x=29, y=15}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(37, 38, 1),
 			size = vec3(1, 1, 1),
@@ -320,10 +324,10 @@ return {
 				pos = {29, 15},
 				dir = 2,
 			},
-		}
+		})
 
 		-- maps[349].doors[1] = {pos={x=39, y=10}, mapIndex=349, destFacingDir=1, unknown_3_6=0, dest={x=61, y=20}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(39, 53, 1),
 			size = vec3(1, 1, 1),
@@ -332,10 +336,10 @@ return {
 				pos = {61, 20},
 				dir = 1,
 			},
-		}
+		})
 
 		-- maps[349].doors[2] = {pos={x=60, y=21}, mapIndex=349, destFacingDir=3, unknown_3_6=0, dest={x=38, y=11}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(60, 42, 1),
 			size = vec3(1, 1, 1),
@@ -344,6 +348,6 @@ return {
 				pos = {38, 11},
 				dir = 3,
 			},
-		}
+		})
 	end,
 }

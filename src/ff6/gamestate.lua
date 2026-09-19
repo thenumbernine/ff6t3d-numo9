@@ -645,38 +645,60 @@ end
 	local prevStage = gameState.currentStage
 
 	--{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
-	gameState.currentStage = Stages.loadStage(Stages.stageIndexForName!["generated maps #"..mapIndex])
-	gameState.currentStage.onClientExitBorder = ||do end -- instead, there should be touch-triggers everywhere ...
+	local newStage, freshlyLoaded = Stages.loadStage(Stages.stageIndexForName!["generated maps #"..mapIndex])
+	newStage.onClientExitBorder = ||do end -- instead, there should be touch-triggers everywhere ...
+	gameState.currentStage = newStage
 
-	--[[
-	alright ...
-	vanilla game, reset all ents every load
-	but in my engine you can have concurrent stages (for anticipation of multiplayer)
-	that means for the vanilla game playthrough,
-	... i need to explicitly reinit all ents/npcs/doors here
-	so how about we just constantly move everyone into the current stage,
-	... and constantly unload the old stage?
-	--]]
+	if not freshlyLoaded then
+		--[[
+		alright ...
+		vanilla game, reset all ents every load
+		but in my engine you can have concurrent stages (for anticipation of multiplayer)
+		that means for the vanilla game playthrough,
+		... i need to explicitly reinit all ents/npcs/doors here
+		so how about we just constantly move everyone into the current stage,
+		... and constantly unload the old stage?
+		--]]
+		-- ok now we need to reload our stage
+		--[[
+		sometimes you go thru a door change (south figaro basement to celes prison)
+		 and it's the same stage
+		 but NPCs need to reset!
+		so don't unload stage at all
+		and instead, on door change, reset all NPCs
+		(and you can go back to storing unused characters in map #5)
+		--]]
+		-- out with the old...
+		for _,t in ipairs{newStage.npcs, newStage.doors, newStage.treasure} do
+			for _,e in ipairs(t) do
+				e:delete()
+			end
+		end
+		-- in with the new...
+		-- (this trusts heavily that Stage.onload only builds these entities...)
+		newStage:onload()
+	end
+
 
 	-- and move all previously createObj'd objs into it ...
 	-- or just move the clients army into it?
 	-- note there is a separate move-party-to-map command...
 	local yFlippedDestPos = vec3(
 		destPos.x,
-		gameState.currentStage.size.y-1-destPos.y,
+		newStage.size.y-1-destPos.y,
 		0)
 
-	gameState.view.army:moveToStage(gameState.currentStage, yFlippedDestPos)	-- necessary or nah?
+	gameState.view.army:moveToStage(newStage, yFlippedDestPos)	-- necessary or nah?
 	gameState.view:setStandPos(yFlippedDestPos:unpack())
 
-	client.stage = gameState.currentStage	-- client always use this stage, regardless of his army/ents
+	client.stage = newStage	-- client always use this stage, regardless of his army/ents
 
 	client.view.destCenter:set(yFlippedDestPos)
 	-- move all? current? any?
 	-- hmm but don't set the entities positions? I guess? or do?
 	local charPoss = characters:mapi(|ch| ch.standPos:clone())
 	for _,army in ipairs(client.armies) do
-		army:moveToStage(gameState.currentStage, yFlippedDestPos)
+		army:moveToStage(newStage, yFlippedDestPos)
 	end
 	for i=1,16 do
 		-- preserve characater positions?
@@ -690,22 +712,8 @@ end
 		-- i'll just use army.hidden for hiding ents as well
 	end
 	-- setup voxel flags, bg, etc
-	client:refreshStage(gameState.currentStage)
+	client:refreshStage(newStage)
 
---[[
-TODO TODO TODO this is gonna change once I get to phoenix cave where each party can be in a separate map ...
-FIX FOR ALL THIS
-sometimes you go thru a door change (south figaro basement to celes prison)
- and it's the same stage
- but NPCs need to reset!
-so don't unload stage at all
-and instead, on door change, reset all NPCs
-(and you can go back to storing unused characters in map #5)
---]]
-	-- ok now we can get rid of the old stage
-	if prevStage ~= gameState.currentStage then
-		Stages.unloadStage(prevStage!.index)
-	end
 
 	-- it can't always be 'true' ... because mid-script scenes don't want it 'true' ...
 	if args.entrance then
@@ -716,11 +724,6 @@ and instead, on door change, reset all NPCs
 
 	-- reset visibility based on npc flag
 	npcFlagsSetHidden()
-	-- reset walkspeed
-	for i,n in ipairs(gameState.currentStage.npcs) do
-		-- TODO this should reset to the npc's walk speed ... I guess that'll be done on load / npc entity creation...
-		n.walkSpeed = getWalkSpeedFromFF6(2)
-	end
 
 	-- always show party on setMap? nah, intro cutscene change to narshe shows your party there
 	-- only on entrance?  leave alone otherwise?
@@ -743,27 +746,20 @@ and instead, on door change, reset all NPCs
 	end
 
 	if args.showDestName
-	and gameState.currentStage.originalName
+	and newStage.originalName
 	then
 		-- popup window, show the name, close it after a while, don't interfere with input...
 		require 'util'.fork(||do
-			--[[ blocks
-			gameState.client:dialog(gameState.currentStage.originalName)
-			--]]
-			-- [[ blocks forever
 			local Window = require 'window'
 			local win = Window{
 				client = gameState.client,
 				noInteraction = true,
 				hideCursor = true,
 				hideBG = true,
-				lines = {
-					gameState.currentStage.originalName,
-				},
+				lines = {newStage.originalName},
 			}
 			require 'util'.sleep(3)
 			win:close()
-			--]]
 		end)
 	end
 

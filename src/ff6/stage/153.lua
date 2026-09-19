@@ -12,8 +12,12 @@ return {
 	voxelmapCullSideFlags = 0,
 	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do
-		local npcs = {}
+		local npcs = table()
 		stage.npcs = npcs
+		local doors = table()
+		stage.doors = doors
+		local treasures = table()
+		stage.treasures = treasures
 		-- maps[153].npcs[0] = {script=0x05eb3, palette=0x4, flag=0x202, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x08, y=0x11, speed=0x0, graphics=46, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
 		npcs[1] = Entity{
 			stage = stage,
@@ -40,111 +44,111 @@ return {
 		}
 
 		-- maps[153].treasures[0] = {pos={x=20, y=7}, flag=56, item="Tent"}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(20, 24, 0),
 			treasureFlagIndex = 56,
 			items = {items['Tent']},
-		}
+		})
 
 		-- maps[153].treasures[1] = {pos={x=21, y=7}, flag=57, item="💍Fairy Ring"}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(21, 24, 0),
 			treasureFlagIndex = 57,
 			items = {items['💍Fairy Ring']},
-		}
+		})
 
 		-- maps[153].treasures[2] = {pos={x=25, y=24}, flag=58, item="Fenix Down"}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(25, 7, 0),
 			treasureFlagIndex = 58,
 			items = {items['Fenix Down']},
-		}
+		})
 
 		-- maps[153].treasures[3] = {pos={x=24, y=24}, flag=59, item="💍Sniper Sight"}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(24, 7, 0),
 			treasureFlagIndex = 59,
 			items = {items['💍Sniper Sight']},
-		}
+		})
 
 		-- maps[153].treasures[4] = {pos={x=23, y=24}, flag=60, item="Fenix Down"}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(23, 7, 0),
 			treasureFlagIndex = 60,
 			items = {items['Fenix Down']},
-		}
+		})
 
 		-- maps[153].treasures[5] = {pos={x=22, y=24}, flag=243, monsterBattle="#342:Specter"}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(22, 7, 0),
 			treasureFlagIndex = 243,
 			eventBattleOptionsIndex = 34,
-		}
+		})
 
 		-- maps[153].touchTriggers[0] = {pos={x=23, y=29}, script={lo=43065, hi=1}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(23, 2, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map153_touch0", ...),
-		}
+		})
 
 		-- maps[153].touchTriggers[1] = {pos={x=23, y=12}, script={lo=43045, hi=1}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(23, 19, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map153_touch1", ...),
-		}
+		})
 
 		-- maps[153].touchTriggers[2] = {pos={x=8, y=29}, script={lo=43038, hi=1}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(8, 2, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map153_touch2", ...),
-		}
+		})
 
 		-- maps[153].touchTriggers[3] = {pos={x=5, y=25}, script={lo=47096, hi=1}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(5, 6, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map153_touch3", ...),
-		}
+		})
 
 		-- maps[153].touchTriggers[4] = {pos={x=8, y=9}, script={lo=39659, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(8, 22, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map153_touch4", ...),
-		}
+		})
 
 		-- maps[153].touchTriggers[5] = {pos={x=8, y=11}, script={lo=41990, hi=1}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(8, 20, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map153_touch5", ...),
-		}
+		})
 
 		-- maps[153].touchTriggers[6] = {pos={x=8, y=12}, script={lo=37803, hi=1}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(8, 19, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map153_touch6", ...),
-		}
+		})
 
 		-- maps[153].doors[0] = {pos={x=8, y=12}, mapIndex=141, destFacingDir=2, unknown_3_6=0, dest={x=48, y=9}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(8, 19, 1),
 			size = vec3(1, 1, 1),
@@ -153,6 +157,6 @@ return {
 				pos = {48, 9},
 				dir = 2,
 			},
-		}
+		})
 	end,
 }

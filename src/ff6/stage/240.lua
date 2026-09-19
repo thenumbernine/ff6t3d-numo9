@@ -13,8 +13,12 @@ return {
 	voxelmapCullSideFlags = 0,
 	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do
-		local npcs = {}
+		local npcs = table()
 		stage.npcs = npcs
+		local doors = table()
+		stage.doors = doors
+		local treasures = table()
+		stage.treasures = treasures
 		-- maps[240].npcs[0] = {script=0x05eb3, palette=0x1, flag=0x3a3, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x35, showRider_or_specialGraphics=true, y=0x0d, speed=0x2, graphics=14, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x2, direction_or_type=0x1, layerPriority=0x2, animation=0x0}
 		npcs[1] = Entity{
 			stage = stage,
@@ -138,39 +142,39 @@ return {
 		}
 
 		-- maps[240].touchTriggers[0] = {pos={x=52, y=39}, script={lo=33111, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(52, 24, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map240_touch0", ...),
-		}
+		})
 
 		-- maps[240].touchTriggers[1] = {pos={x=52, y=40}, script={lo=33151, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(52, 23, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map240_touch1", ...),
-		}
+		})
 
 		-- maps[240].touchTriggers[2] = {pos={x=52, y=41}, script={lo=33131, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(52, 22, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map240_touch2", ...),
-		}
+		})
 
 		-- maps[240].touchTriggers[3] = {pos={x=58, y=7}, script={lo=39659, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(58, 56, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map240_touch3", ...),
-		}
+		})
 
 		-- maps[240].bigdoors[0] = {pos={x=57, y=2}, length=0x02, mapIndex=0x106, showDestName=true, destFacingDir=0x0, unknown_3_6=0x0, dest={x=28, y=8}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(57, 61, 1),
 			size = vec3(3, 1, 1),
@@ -180,6 +184,6 @@ return {
 				dir = 0,
 				showDestName = true,
 			},
-		}
+		})
 	end,
 }

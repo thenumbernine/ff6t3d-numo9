@@ -12,8 +12,12 @@ return {
 	voxelmapCullSideFlags = 0,
 	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do
-		local npcs = {}
+		local npcs = table()
 		stage.npcs = npcs
+		local doors = table()
+		stage.doors = doors
+		local treasures = table()
+		stage.treasures = treasures
 		-- maps[408].npcs[0] = {script=0x21ede, palette=0x6, flag=0x39b, vramAddr=0x5e, hflip=true, masterNPC=0x1e, masterOffset=0x0, isSlave=true, x=0x34, y=0x29, speed=0x1, graphics=106, movement=0x0, spritePriority=0x1, vehicle_or_speed=0x0, direction_or_type=0x2, size_or_talkDoesntTurn=true, layerPriority=0x2, animation=0x2}
 		npcs[1] = Entity{
 			stage = stage,
@@ -65,15 +69,15 @@ return {
 		}
 
 		-- maps[408].treasures[0] = {pos={x=34, y=43}, flag=204, item="X-Ether"}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(34, 20, 0),
 			treasureFlagIndex = 204,
 			items = {items['X-Ether']},
-		}
+		})
 
 		-- maps[408].doors[0] = {pos={x=25, y=41}, mapIndex=406, destFacingDir=0, unknown_3_6=0, dest={x=42, y=19}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(25, 22, 1),
 			size = vec3(1, 1, 1),
@@ -82,10 +86,10 @@ return {
 				pos = {42, 19},
 				dir = 0,
 			},
-		}
+		})
 
 		-- maps[408].doors[1] = {pos={x=36, y=52}, mapIndex=408, destFacingDir=1, unknown_3_6=0, dest={x=46, y=57}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(36, 11, 1),
 			size = vec3(1, 1, 1),
@@ -94,10 +98,10 @@ return {
 				pos = {46, 57},
 				dir = 1,
 			},
-		}
+		})
 
 		-- maps[408].doors[2] = {pos={x=45, y=56}, mapIndex=408, destFacingDir=3, unknown_3_6=0, dest={x=35, y=51}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(45, 7, 1),
 			size = vec3(1, 1, 1),
@@ -106,6 +110,6 @@ return {
 				pos = {35, 51},
 				dir = 3,
 			},
-		}
+		})
 	end,
 }

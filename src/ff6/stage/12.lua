@@ -12,8 +12,12 @@ return {
 	voxelmapCullSideFlags = 0,
 	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do
-		local npcs = {}
+		local npcs = table()
 		stage.npcs = npcs
+		local doors = table()
+		stage.doors = doors
+		local treasures = table()
+		stage.treasures = treasures
 		-- maps[12].npcs[0] = {script=0x03f13, palette=0x2, flag=0x088, vramAddr=0x13, masterNPC=0x1f, masterOffset=0x1, x=0x15, y=0x31, speed=0x1, graphics=0, movement=0x3, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x0, animation=0x0}
 		npcs[1] = Entity{
 			stage = stage,
@@ -204,7 +208,7 @@ return {
 		}
 
 		-- maps[12].doors[0] = {pos={x=17, y=43}, mapIndex=11, destFacingDir=3, unknown_3_6=0, dest={x=23, y=8}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(17, 20, 1),
 			size = vec3(1, 1, 1),
@@ -213,10 +217,10 @@ return {
 				pos = {23, 8},
 				dir = 3,
 			},
-		}
+		})
 
 		-- maps[12].doors[1] = {pos={x=23, y=44}, mapIndex=12, destFacingDir=0, unknown_3_6=0, dest={x=36, y=37}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(23, 19, 1),
 			size = vec3(1, 1, 1),
@@ -225,10 +229,10 @@ return {
 				pos = {36, 37},
 				dir = 0,
 			},
-		}
+		})
 
 		-- maps[12].doors[2] = {pos={x=36, y=38}, mapIndex=12, destFacingDir=2, unknown_3_6=0, dest={x=23, y=45}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(36, 25, 1),
 			size = vec3(1, 1, 1),
@@ -237,10 +241,10 @@ return {
 				pos = {23, 45},
 				dir = 2,
 			},
-		}
+		})
 
 		-- maps[12].doors[3] = {pos={x=8, y=53}, mapIndex=12, destFacingDir=0, unknown_3_6=0, dest={x=50, y=27}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(8, 10, 1),
 			size = vec3(1, 1, 1),
@@ -249,10 +253,10 @@ return {
 				pos = {50, 27},
 				dir = 0,
 			},
-		}
+		})
 
 		-- maps[12].doors[4] = {pos={x=50, y=26}, mapIndex=12, destFacingDir=0, unknown_3_6=0, dest={x=8, y=52}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(50, 37, 1),
 			size = vec3(1, 1, 1),
@@ -261,6 +265,6 @@ return {
 				pos = {8, 52},
 				dir = 0,
 			},
-		}
+		})
 	end,
 }

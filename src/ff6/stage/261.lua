@@ -12,8 +12,12 @@ return {
 	voxelmapCullSideFlags = 0,
 	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do
-		local npcs = {}
+		local npcs = table()
 		stage.npcs = npcs
+		local doors = table()
+		stage.doors = doors
+		local treasures = table()
+		stage.treasures = treasures
 		-- maps[261].npcs[0] = {script=0x18a20, palette=0x6, flag=0x000, vramAddr=0x20, masterNPC=0x0a, masterOffset=0x4, masterOffsetAxis=true, x=0x10, showRider_or_specialGraphics=true, y=0x1b, speed=0x3, graphics=118, movement=0x0, spritePriority=0x2, vehicle_or_speed=0x0, direction_or_type=0x0, layerPriority=0x2, animation=0x0}
 		npcs[1] = Entity{
 			stage = stage,

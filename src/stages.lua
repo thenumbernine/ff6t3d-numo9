@@ -1456,7 +1456,7 @@ loadStage = |index|do
 		end
 	end
 
-	return stage
+	return stage, true
 end
 unloadStage = |index|do
 	-- TODO don't do this if there are players active?

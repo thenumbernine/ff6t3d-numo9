@@ -12,8 +12,12 @@ return {
 	voxelmapCullSideFlags = 0,
 	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do
-		local npcs = {}
+		local npcs = table()
 		stage.npcs = npcs
+		local doors = table()
+		stage.doors = doors
+		local treasures = table()
+		stage.treasures = treasures
 		-- maps[165].npcs[0] = {script=0x2675d, palette=0x1, flag=0x353, vramAddr=0x5d, masterNPC=0x07, masterOffset=0x3, isSlave=true, x=0x0f, y=0x2f, speed=0x1, graphics=27, movement=0x3, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
 		npcs[1] = Entity{
 			stage = stage,
@@ -77,31 +81,31 @@ return {
 		}
 
 		-- maps[165].touchTriggers[0] = {pos={x=11, y=26}, script={lo=20658, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(11, 37, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map165_touch0", ...),
-		}
+		})
 
 		-- maps[165].touchTriggers[1] = {pos={x=11, y=24}, script={lo=19212, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(11, 39, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map165_touch1", ...),
-		}
+		})
 
 		-- maps[165].touchTriggers[2] = {pos={x=7, y=17}, script={lo=19241, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(7, 46, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map165_touch2", ...),
-		}
+		})
 
 		-- maps[165].doors[0] = {pos={x=18, y=39}, mapIndex=163, destFacingDir=1, unknown_3_6=0, dest={x=44, y=21}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(18, 24, 1),
 			size = vec3(1, 1, 1),
@@ -110,10 +114,10 @@ return {
 				pos = {44, 21},
 				dir = 1,
 			},
-		}
+		})
 
 		-- maps[165].doors[1] = {pos={x=10, y=43}, mapIndex=154, destFacingDir=0, unknown_3_6=0, dest={x=52, y=58}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(10, 20, 1),
 			size = vec3(1, 1, 1),
@@ -122,6 +126,6 @@ return {
 				pos = {52, 58},
 				dir = 0,
 			},
-		}
+		})
 	end,
 }

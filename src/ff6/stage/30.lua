@@ -12,8 +12,12 @@ return {
 	voxelmapCullSideFlags = 0,
 	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do
-		local npcs = {}
+		local npcs = table()
 		stage.npcs = npcs
+		local doors = table()
+		stage.doors = doors
+		local treasures = table()
+		stage.treasures = treasures
 		-- maps[30].npcs[0] = {script=0x2d1e7, palette=0x4, flag=0x302, vramAddr=0x67, hflip=true, masterNPC=0x11, masterOffset=0x6, isSlave=true, x=0x40, y=0x1d, speed=0x1, graphics=29, movement=0x3, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, layerPriority=0x0, animation=0x0}
 		npcs[1] = Entity{
 			stage = stage,
@@ -337,135 +341,135 @@ return {
 		}
 
 		-- maps[30].treasures[0] = {pos={x=55, y=30}, flag=2, item="Elixir"}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(55, 33, 0),
 			treasureFlagIndex = 2,
 			items = {items['Elixir']},
-		}
+		})
 
 		-- maps[30].treasures[1] = {pos={x=77, y=9}, flag=3, empty=true}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(77, 54, 0),
 			treasureFlagIndex = 3,
 			treasureEmpty = true,
-		}
+		})
 
 		-- maps[30].treasures[2] = {pos={x=78, y=8}, flag=4, item="💍Hyper Wrist"}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(78, 55, 0),
 			treasureFlagIndex = 4,
 			items = {items['💍Hyper Wrist']},
-		}
+		})
 
 		-- maps[30].treasures[3] = {pos={x=79, y=8}, flag=5, item="💍Sneak Ring"}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(79, 55, 0),
 			treasureFlagIndex = 5,
 			items = {items['💍Sneak Ring']},
-		}
+		})
 
 		-- maps[30].treasures[4] = {pos={x=80, y=8}, flag=6, item="💍Wall Ring"}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(80, 55, 0),
 			treasureFlagIndex = 6,
 			items = {items['💍Wall Ring']},
-		}
+		})
 
 		-- maps[30].treasures[5] = {pos={x=78, y=10}, flag=7, item="🔪ThiefKnife"}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(78, 53, 0),
 			treasureFlagIndex = 7,
 			items = {items['🔪ThiefKnife']},
-		}
+		})
 
 		-- maps[30].treasures[6] = {pos={x=79, y=10}, flag=8, item="💍Earrings"}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(79, 53, 0),
 			treasureFlagIndex = 8,
 			items = {items['💍Earrings']},
-		}
+		})
 
 		-- maps[30].treasures[7] = {pos={x=80, y=12}, flag=9, GP=5000}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(80, 51, 0),
 			treasureFlagIndex = 9,
 			gold = 5000,
-		}
+		})
 
 		-- maps[30].treasures[8] = {pos={x=105, y=14}, flag=10, item="Elixir"}
-		Treasure{
+		treasures:insert(Treasure{
 			stage = stage,
 			standPos = vec3(105, 49, 0),
 			treasureFlagIndex = 10,
 			items = {items['Elixir']},
-		}
+		})
 
 		-- maps[30].touchTriggers[0] = {pos={x=66, y=35}, script={lo=46074, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(66, 28, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map30_touch0", ...),
-		}
+		})
 
 		-- maps[30].touchTriggers[1] = {pos={x=79, y=17}, script={lo=54222, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(79, 46, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map30_touch1", ...),
-		}
+		})
 
 		-- maps[30].touchTriggers[2] = {pos={x=110, y=26}, script={lo=14604, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(110, 37, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map30_touch2", ...),
-		}
+		})
 
 		-- maps[30].touchTriggers[3] = {pos={x=55, y=35}, script={lo=14617, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(55, 28, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map30_touch3", ...),
-		}
+		})
 
 		-- maps[30].touchTriggers[4] = {pos={x=67, y=26}, script={lo=14630, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(67, 37, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map30_touch4", ...),
-		}
+		})
 
 		-- maps[30].touchTriggers[5] = {pos={x=79, y=18}, script={lo=14643, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(79, 45, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map30_touch5", ...),
-		}
+		})
 
 		-- maps[30].touchTriggers[6] = {pos={x=80, y=36}, script={lo=14669, hi=2}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(80, 27, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map30_touch6", ...),
-		}
+		})
 
 		-- maps[30].doors[0] = {pos={x=55, y=35}, mapIndex=20, destFacingDir=2, unknown_3_6=0, dest={x=49, y=14}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(55, 28, 1),
 			size = vec3(1, 1, 1),
@@ -474,10 +478,10 @@ return {
 				pos = {49, 14},
 				dir = 2,
 			},
-		}
+		})
 
 		-- maps[30].doors[1] = {pos={x=67, y=26}, mapIndex=20, destFacingDir=0, unknown_3_6=0, dest={x=53, y=8}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(67, 37, 1),
 			size = vec3(1, 1, 1),
@@ -486,10 +490,10 @@ return {
 				pos = {53, 8},
 				dir = 0,
 			},
-		}
+		})
 
 		-- maps[30].doors[2] = {pos={x=110, y=26}, mapIndex=20, destFacingDir=2, unknown_3_6=0, dest={x=18, y=24}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(110, 37, 1),
 			size = vec3(1, 1, 1),
@@ -498,10 +502,10 @@ return {
 				pos = {18, 24},
 				dir = 2,
 			},
-		}
+		})
 
 		-- maps[30].doors[3] = {pos={x=80, y=36}, mapIndex=20, destFacingDir=2, unknown_3_6=0, dest={x=32, y=18}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(80, 27, 1),
 			size = vec3(1, 1, 1),
@@ -510,10 +514,10 @@ return {
 				pos = {32, 18},
 				dir = 2,
 			},
-		}
+		})
 
 		-- maps[30].doors[4] = {pos={x=79, y=18}, mapIndex=20, destFacingDir=2, unknown_3_6=0, dest={x=52, y=39}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(79, 45, 1),
 			size = vec3(1, 1, 1),
@@ -522,6 +526,6 @@ return {
 				pos = {52, 39},
 				dir = 2,
 			},
-		}
+		})
 	end,
 }

@@ -12,8 +12,12 @@ return {
 	voxelmapCullSideFlags = 0,
 	drawBackground = Stage.drawBackground_black,
 	onload = |stage|do
-		local npcs = {}
+		local npcs = table()
 		stage.npcs = npcs
+		local doors = table()
+		stage.doors = doors
+		local treasures = table()
+		stage.treasures = treasures
 		-- maps[78].npcs[0] = {script=0x07c3a, palette=0x4, flag=0x005, vramAddr=0x3a, masterNPC=0x1c, masterOffset=0x3, x=0x24, y=0x28, speed=0x2, graphics=3, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x1, size_or_talkDoesntTurn=true, layerPriority=0x0, animation=0x0}
 		npcs[1] = Entity{
 			stage = stage,
@@ -189,15 +193,15 @@ return {
 		}
 
 		-- maps[78].touchTriggers[0] = {pos={x=26, y=53}, script={lo=32632, hi=0}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(26, 10, 1),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map78_touch0", ...),
-		}
+		})
 
 		-- maps[78].doors[0] = {pos={x=28, y=36}, mapIndex=76, showDestName=true, destFacingDir=0, unknown_3_6=0, dest={x=87, y=20}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(28, 27, 1),
 			size = vec3(1, 1, 1),
@@ -207,10 +211,10 @@ return {
 				dir = 0,
 				showDestName = true,
 			},
-		}
+		})
 
 		-- maps[78].doors[1] = {pos={x=33, y=46}, mapIndex=78, destFacingDir=3, unknown_3_6=0, dest={x=74, y=43}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(33, 17, 1),
 			size = vec3(1, 1, 1),
@@ -219,10 +223,10 @@ return {
 				pos = {74, 43},
 				dir = 3,
 			},
-		}
+		})
 
 		-- maps[78].doors[2] = {pos={x=75, y=42}, mapIndex=78, destFacingDir=1, unknown_3_6=0, dest={x=34, y=45}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(75, 21, 1),
 			size = vec3(1, 1, 1),
@@ -231,10 +235,10 @@ return {
 				pos = {34, 45},
 				dir = 1,
 			},
-		}
+		})
 
 		-- maps[78].doors[3] = {pos={x=26, y=53}, mapIndex=75, destFacingDir=2, unknown_3_6=0, dest={x=22, y=44}}
-		TouchTrigger{
+		doors:insert(TouchTrigger{
 			stage = stage,
 			pos = vec3(26, 10, 1),
 			size = vec3(1, 1, 1),
@@ -243,6 +247,6 @@ return {
 				pos = {22, 44},
 				dir = 2,
 			},
-		}
+		})
 	end,
 }
