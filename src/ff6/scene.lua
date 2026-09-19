@@ -223,6 +223,7 @@ end
 
 -- TODO just do a drawThread?
 scene.updateClient = |:, client|do
+	-- [==[ current working
 	if eventEnv.eventIsRunning() then
 		-- manual update view until I do this in client.lua ...
 		-- wait when will the gameState.view not exist?
@@ -276,6 +277,62 @@ scene.updateClient = |:, client|do
 			gameState.view:setStandPos(leader.standPos:unpack())
 		end
 	end
+	--]==]
+	--[==[ I thought it'd be cleaner but it fails after the 3- party moogle battle
+	if gameState.view then
+		if eventEnv.eventIsRunning() then
+
+			-- if there's hidden ents in the party then they should follow the leader
+			local leader = eventEnv.mapPartyChars
+			and #eventEnv.mapPartyChars > 0
+			and gameState.characters[1+eventEnv.mapPartyChars[1]]
+
+			-- manual update view until I do this in client.lua ...
+			-- wait when will the gameState.view not exist?
+			--  only if we are after Client:load() and before scene:startClient() ....
+			if not client.view.manual then
+				-- not-manual means view-ent tracks client?
+				-- (maybe not?)
+				-- (maybe disabling this fixes camera problems in figaro?)
+
+				if leader then
+					gameState.view:setPos(leader.pos)
+				end
+				--]]
+			end
+
+			-- don't constantly overwrite destCenter if we're in a TileWindow
+			if client.view.manual ~= 'TileWindow' then
+				-- manual means client tracks view-ent
+				client.view.destCenter:set(gameState.view.pos)
+			end
+
+			-- are we supposed to be tracking someone mid-event?
+			-- btw how often does this reset?
+			-- does it clear after every event or something?
+			if leader then
+				-- the non-leaders should copy position over as well?
+				for j=2,#eventEnv.mapPartyChars do
+					local ch = gameState.characters[1+eventEnv.mapPartyChars[j]]
+					if ch and ch.hidden then
+						ch:setPos(leader.pos)
+					end
+				end
+			end
+
+		else
+			-- not in script? copy the leader's pos to the view pos?
+			-- without this, narshe first time you try to walk thru gate
+			-- and the guard say "who might you be?"
+			-- the cam is messed up without this
+			local army = client and client.army
+			local leader = army and army.leader
+			if leader then
+				gameState.view:setPos(leader.pos)
+			end
+		end
+	end
+	--]==]
 
 	if gameState.shakeEndTime then
 		if gameState.shakeEndTime < time() then

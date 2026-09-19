@@ -1121,7 +1121,6 @@ BattleEnt.canUseSpell = |:, spell| do
 	return true
 end
 
-
 BattleEnt.update = |:| do
 	BattleEnt.super.update(self)
 
@@ -1133,6 +1132,20 @@ BattleEnt.update = |:| do
 	if self:countsTowardsLose() then return end
 
 	if self.battle then return end -- then let the battle thread handle us
+
+--[[
+without this, during cutscenes, visible non-leader party members will 'follow' and move across the map...
+especially sleeping in the inn in mobliz
+wait nope, still does it even with this line...
+
+in fact this is a very weird one, mobliz inn...
+the two chars walk to their beds...
+then it does a set-map, with map position in the middle of 4 beds
+... so I guess that is setting the view position?
+... and no characters positions?
+because if you set the characters there then they move out of place...
+--]]
+	if require 'ff6.event-env'.eventIsRunning() then return end
 
 	if not (
 		-- if we're not the selected army ...
@@ -1162,52 +1175,46 @@ BattleEnt.update = |:| do
 	else
 		local leader = self.army.leader
 		if leader ~= self then
-			if self.hidden then
-				-- NOTICE this is here and in ff6.scene's updateClient when not in manual view ...
-				self.dirIndex = leader.dirIndex
-				self:setPos(leader.pos)
+			local i = self.army.ents:findi(self)
+			assert.gt(i, 1)
+			local followme = assert(self.army.ents[i-1])
+
+			if self.followFirst == self.followLast then
+				-- just started following?
+				-- init path leading up to the guy
+				self.followFirst = 0
+				self.followLast = 0
+				local n = 10
+				for i=0,n-1 do
+					self.followLast += 1
+					self.followLast %= self.followMax
+					local f = i / n
+					local g = 1 - f
+					self.followBuffer[1+self.followLast]:set(
+						g * self.pos.x + f * followme.pos.x,
+						g * self.pos.y + f * followme.pos.y,
+						g * self.pos.z + f * followme.pos.z
+					)
+				end
 			else
-				local i = self.army.ents:findi(self)
-				assert.gt(i, 1)
-				local followme = assert(self.army.ents[i-1])
-
-				if self.followFirst == self.followLast then
-					-- just started following?
-					-- init path leading up to the guy
-					self.followFirst = 0
-					self.followLast = 0
-					local n = 10
-					for i=0,n-1 do
-						self.followLast += 1
-						self.followLast %= self.followMax
-						local f = i / n
-						local g = 1 - f
-						self.followBuffer[1+self.followLast]:set(
-							g * self.pos.x + f * followme.pos.x,
-							g * self.pos.y + f * followme.pos.y,
-							g * self.pos.z + f * followme.pos.z
-						)
-					end
-				else
-					if self.followBuffer[1+self.followLast]:distL1(followme.pos) > .0625 then
-						self.followBuffer[1+self.followLast]:set(followme.pos:unpack())
-						self.followLast += 1
-						self.followLast %= self.followMax
-					end
+				if self.followBuffer[1+self.followLast]:distL1(followme.pos) > .0625 then
+					self.followBuffer[1+self.followLast]:set(followme.pos:unpack())
+					self.followLast += 1
+					self.followLast %= self.followMax
 				end
+			end
 
-				if (self.followLast - self.followFirst) % self.followMax > 0
-				and followme.pos:distL1(self.pos) > 1
-				then
-					self.seq = 'walk'
-					local nextStep = self.followBuffer[1+self.followFirst]
-					self.followFirst += 1
-					self.followFirst %= self.followMax
-					self:lookAt(nextStep)
-					self:setPos(nextStep)
-				else
-					self:resetSeq()
-				end
+			if (self.followLast - self.followFirst) % self.followMax > 0
+			and followme.pos:distL1(self.pos) > 1
+			then
+				self.seq = 'walk'
+				local nextStep = self.followBuffer[1+self.followFirst]
+				self.followFirst += 1
+				self.followFirst %= self.followMax
+				self:lookAt(nextStep)
+				self:setPos(nextStep)
+			else
+				self:resetSeq()
 			end
 		else	-- leader of our party
 			self.followFirst = 0

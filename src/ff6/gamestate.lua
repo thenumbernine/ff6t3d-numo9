@@ -720,27 +720,31 @@ end
 
 	client.stage = newStage	-- client always use this stage, regardless of his army/ents
 
-	-- move all? current? any?
-	-- hmm but don't set the entities positions? I guess? or do?
-	local charPoss = characters:mapi(|ch| ch.standPos:clone())
-	for armyIndex,army in ipairs(client.armies) do
-		army:moveToStage(newStage, yFlippedDestPos)
-	end
-
 	gameState.view:setStandPos(yFlippedDestPos:unpack())
 	client.view.destCenter:set(yFlippedDestPos)
 
-	for i=1,16 do
-		-- preserve characater positions?
-		--characters[i]:setStandPos(charPoss[i]:unpack())
-		-- or reset all to map start pos?
-		characters[i]:setStandPos(yFlippedDestPos:unpack())
-		-- but then they're in the middle of the screen ...
-		-- can we hide them while they are out of party?
-		-- or do we need a new stat for out-of-party-hidden-but-not-hide-hidden?
-		--characters[i].hidden = true
-		-- i'll just use army.hidden for hiding ents as well
+	-- only move characters if we are changing stages?
+	-- this is to fix mobliz inn, or maybe any inn
+	if newStage ~= prevStage then
+		-- move all? current? any?
+		-- hmm but don't set the entities positions? I guess? or do?
+		local charPoss = characters:mapi(|ch| ch.standPos:clone())
+		for armyIndex,army in ipairs(client.armies) do
+			army:moveToStage(newStage, yFlippedDestPos)
+		end
+		for i=1,16 do
+			-- preserve characater positions?
+			--characters[i]:setStandPos(charPoss[i]:unpack())
+			-- or reset all to map start pos?
+			characters[i]:setStandPos(yFlippedDestPos:unpack())
+			-- but then they're in the middle of the screen ...
+			-- can we hide them while they are out of party?
+			-- or do we need a new stat for out-of-party-hidden-but-not-hide-hidden?
+			--characters[i].hidden = true
+			-- i'll just use army.hidden for hiding ents as well
+		end
 	end
+
 	-- setup voxel flags, bg, etc
 	client:refreshStage(newStage)
 
