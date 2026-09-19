@@ -1736,7 +1736,7 @@ addEventThread=|func|do
 			mapFlagSet(mapFlagIndex.mapEventRunning, false, true)
 
 			-- after-script reveal-all so we can watch follow-ents
-			for _,e in ipairs(client.army.ents) do
+			for _,e in ipairs(gameState.client.army.ents) do
 				e.hidden = false
 			end
 
