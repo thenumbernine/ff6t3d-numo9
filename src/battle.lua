@@ -23,6 +23,9 @@ Battle.radius = 4
 Battle.battles = battles
 
 Battle.init = |:,args|do
+	-- debugging, save the last battle
+	_G.battle = battle
+
 	-- vanilla ff6 args, optional
 	self.expGiven = args.expGiven
 	self.jpGiven = args.jpGiven
@@ -950,25 +953,29 @@ Battle.calcMovementTiles = |:, args| do
 
 									local occluded = false
 									if occludeEnemies then
+print('testing occluded at', nexttile.pos)
 										-- if there is an enemy on this tile then don't add it.
 										for _,army in ipairs(armies) do
-											if not currentArmy?:isFriends(army) then
+											if army ~= currentArmy
+											and not currentArmy?:isFriends(army)
+											then
 												for _,ent in ipairs(army.ents) do
 													-- should RemovedFromBattle ents block other ents?
 													-- - yes cuz they will reappear?
 													-- - no cuz they are removed from the battle?
-													if not ent:hasAttribute'RemovedFromBattle' then
-														if ent.hp ~= 0
-														and ent.standPos == nexttile.pos
-														then
-															occluded = true
-															break
-														end
+													if not ent.removeMe
+													and not ent:hasAttribute'RemovedFromBattle'
+													and ent.hp ~= 0
+													and ent.standPos == nexttile.pos
+													then
+														occluded = true
+														break
 													end
 												end
 												if occluded then break end
 											end
 										end
+print('...got', occluded)
 									end
 
 									local compareTiles = |a,b| a.pos == b.pos

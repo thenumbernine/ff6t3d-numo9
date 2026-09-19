@@ -1267,6 +1267,9 @@ print('dialog', text)
 assert.index(win.lines, currentLine)
 		local currentPromptIndex = 1
 
+		local yieldCounter = 0
+		local yeildEvery = 3	-- how many chars per frame to advance.  1 is normal.  >1 for fast-fwd.  MUST BE >0
+
 		local str = ''
 		local i = 1
 		while i <= #text do
@@ -1447,7 +1450,12 @@ assert.index(win.lines, currentLine)
 assert.index(win.lines, currentLine)
 			end
 
-			yield()
+			-- TODO yield-every n-frames for fast-fwd...
+			yieldCounter += 1
+			yieldCounter %= yeildEvery
+			if yieldCounter == 0 then
+				yield()
+			end
 		end
 
 		-- wait for close
