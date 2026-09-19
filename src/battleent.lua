@@ -1247,6 +1247,7 @@ BattleEnt.update = |:| do
 end
 
 BattleEnt.checkForBattleByProximity=|:, searchRadius|do
+	if not self.stage then return end
 	if not self.army then return end	-- ok who doesn't have an .army?
 	assert(not self.battle)
 	searchRadius = searchRadius or 3
@@ -1256,31 +1257,24 @@ BattleEnt.checkForBattleByProximity=|:, searchRadius|do
 	local ipos = self.standPos:clone()
 	self.lastCheckBattlePos = ipos
 
-
-	-- TODO don't use floodFillTiles to determine movement
-	--  use the entity's movement-tiles
-	-- but I don't cache those ... hmm ...
-	local tiles = self.stage:floodFillTiles(
-		ipos,
-		box3(
-			ipos - searchRadius,
-			ipos + searchRadius
-		)
-	)
-
---[[ debug show tiles ...
-self.showTiles = tiles
---]]
-
-	local Battle = require 'battle'
-	local closeEnts = self.stage:entsAtPositions(tiles)
-	closeEnts = closeEnts:filteri(|ent|
-		ent.canBattle
-		and not ent.dead
-		and ent.army
-		and ent.army.affiliation ~= self.army.affiliation
-	)
-	if #closeEnts > 0 then
+	local closeEnts
+	for _,e in ipairs(self.stage.ents) do
+		if not e.removeMe
+		-- test canBattle first because non-canBattle ents like Text won't have standPos
+		and e.canBattle
+		and not e.dead
+		and e.army
+		and e.army.affiliation ~= self.army.affiliation
+		then
+			local dist = ipos:distL1(e.standPos)
+			if dist <= searchRadius then
+				closeEnts ??= table()
+				closeEnts:insert(e)
+			end
+		end
+	end
+	if closeEnts and #closeEnts > 0 then
+		local Battle = require 'battle'
 		local battleBox = box3(
 			(ipos - Battle.radius):floor(),
 			(ipos + Battle.radius):floor()

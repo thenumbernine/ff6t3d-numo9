@@ -217,12 +217,13 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	Narshe_EldersHouse_ArvisBanonElder = 1614,
 	Narshe_ArvisHouse_LockedFrontDoor = 1672,
 }
+mapFlagNameForIndex = table.map(mapFlagIndex, |i,name| (name,i)):setmetatable(nil)
 
 -- map flag getter
 -- this is its own function because some flags double as vars, so I'll need to conditionally read/write their values
 local mapFlagSet = gameState.mapFlagSet := |flagIndex, value, silent|do
 if not silent then	-- hide any out-of-script calls
-	print('mapFlagSet', flagIndex, value)
+	print('mapFlagSet', flagIndex, value, mapFlagNameForIndex[flagIndex] or '')
 end
 	if type(flagIndex) == 'string' then flagIndex = mapFlagIndex![flagIndex] end
 	-- 164 is 'inWoR'
@@ -417,7 +418,7 @@ local formationBattle = gameState.formationBattle := |formationIndex|do
 			solid = ch.solid,
 			standPos = ch.standPos:clone(),
 		}
-		ch.hidden = not gameState.client.army.ents:find(ch)
+		ch.hidden = not gameState.client.army.ents:findi(ch)
 		ch.solid = true
 	end
 	for i,ch in ipairs(characters) do

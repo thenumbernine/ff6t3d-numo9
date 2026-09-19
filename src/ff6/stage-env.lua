@@ -85,6 +85,8 @@ npcAct = |func, npcEnt, playerEnt, client|do
 			--if ent ~= army.leader then
 			if ent ~= playerEnt then
 				ent:setStandPos(playerEnt.standPos:unpack())
+				-- always hide? so that hidden-ents will follow the player?
+				ent.hidden = true
 			end
 		end
 	end

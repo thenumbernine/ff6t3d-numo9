@@ -24,7 +24,7 @@ Battle.battles = battles
 
 Battle.init = |:,args|do
 	-- debugging, save the last battle
-	_G.battle = battle
+	_G.battle = self
 
 	-- vanilla ff6 args, optional
 	self.expGiven = args.expGiven
@@ -953,7 +953,7 @@ Battle.calcMovementTiles = |:, args| do
 
 									local occluded = false
 									if occludeEnemies then
-print('testing occluded at', nexttile.pos)
+print('len', #nexttile.path, 'testing occluded at', nexttile.pos)
 										-- if there is an enemy on this tile then don't add it.
 										for _,army in ipairs(armies) do
 											if army ~= currentArmy
