@@ -886,8 +886,7 @@ objScript = |args|do
 	local oldth = gameState.objScriptThreads[objIndex]
 	if oldth and coroutine.status(oldth) == 'suspended' then
 		threads:remove(oldth)
-		print('!!! WARNING !!! objScript called when the object already had a script')
-		print(traceback())
+		print('!!! WARNING !!! objScript', objIndex, 'called when the object already had a script')
 	end
 
 	gameState.objScriptThreads[objIndex] = th

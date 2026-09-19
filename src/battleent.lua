@@ -433,6 +433,13 @@ BattleEnt.getStatPostAccum = |:, fv| do
 			fv.value = (fv.value or 0) + 200
 		end
 	end
+
+	if fv.statField == 'move'
+	and (self.vehicle or self.eventVehicle) == 'chocobo'
+	then
+		-- what modifier for chocobo movement?
+		fv.value = (fv.value or 0) + 5
+	end
 end
 
 
@@ -1203,6 +1210,7 @@ BattleEnt.update = |:| do
 				and not (e.hidden or (e.army and e.army.hidden))
 				then
 					-- what if one touch  moves us?  then we need to keep rechecking...
+					-- (needed or a touch-trigger to change-level will soft-lock)
 					local sx, sy, sz = self.standPos.x, self.standPos.y, self.standPos.z
 					-- TODO .pos or .standPos ?
 					local exmin = math.floor(e.pos.x)
