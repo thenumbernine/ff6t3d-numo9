@@ -201,10 +201,6 @@ end
 --]=]
 
 BattleEnt.init = |:,args|do
-
-	-- here or in Entity?  Enitty has walkTo funtionality so. .. maybe Entity eventually
-	self.wanderIdle = args.wanderIdle
-
 	self.gender = args.gender or BattleEnt.genders:pickRandom()
 
 --[=[
@@ -327,16 +323,17 @@ end
 end
 
 BattleEnt.delete = |:|do
+	local Battle = require 'battle'
+	for _,battle in ipairs(Battle.battles) do
+		battle:removeEnt(self)
+	end
+
 	if self.army then
 		self.army:removeEnt(self)
 		-- leave .army for debugging in case something goes wrong.
 		--self.army = nil
 	end
 
-	local Battle = require 'battle'
-	for _,battle in ipairs(Battle.battles) do
-		battle:removeEnt(self)
-	end
 	BattleEnt.super.delete(self)
 end
 
@@ -1131,6 +1128,7 @@ BattleEnt.update = |:| do
 		self.army.client
 		and self.army.client.army == self.army
 	) then
+		-- TODO move to Entity so NPCs can use this
 		if self.wanderIdle
 		and time() > (self.nextMoveTime or 0)
 		then
@@ -1200,7 +1198,8 @@ BattleEnt.update = |:| do
 			-- TODO bbox + touch
 			local sx, sy, sz = self.standPos.x, self.standPos.y, self.standPos.z
 			for _,e in ipairs(self.stage.ents) do
-				if e.touch
+				if not e.removeMe
+				and e.touch
 				-- ff6 event-script sets .hidden in objSetVisible()
 				-- and objSetVisible(true) implies no-interaction.
 				and not (e.hidden or (e.army and e.army.hidden))
@@ -1232,6 +1231,7 @@ BattleEnt.update = |:| do
 end
 
 BattleEnt.checkForBattleByProximity=|:, searchRadius|do
+	if not self.army then return end	-- ok who doesn't have an .army?
 	assert(not self.battle)
 	searchRadius = searchRadius or 3
 
@@ -1260,8 +1260,9 @@ self.showTiles = tiles
 	local closeEnts = self.stage:entsAtPositions(tiles)
 	closeEnts = closeEnts:filteri(|ent|
 		ent.canBattle
-			and not ent.dead
-			and ent.army.affiliation ~= self.army.affiliation
+		and not ent.dead
+		and ent.army
+		and ent.army.affiliation ~= self.army.affiliation
 	)
 	if #closeEnts > 0 then
 		local battleBox = box3(

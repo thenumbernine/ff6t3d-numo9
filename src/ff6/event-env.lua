@@ -1165,6 +1165,8 @@ waitForFade = ||do
 	fadeThread = nil
 end
 
+clearOverlay = ||do print'clearOverlay' end
+
 -- arg is 242-248 ... aka 0xf2-0xf8 ... hmm
 shakeScreen = |arg|do
 print('shakeScreen', arg)

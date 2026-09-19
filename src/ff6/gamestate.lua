@@ -331,16 +331,18 @@ end
 -- battle vars overlap battle flags, right?
 -- and battle flags start at byte 0, because the highest i see referenced is 295...
 local battleVarGet = gameState.battleVarGet := |flagIndex|
-	battleFlagBytes[flagIndex]
+	battleFlagBytes[flagIndex] or 0
 
 local battleVarSet = gameState.battleVarSet := |flagIndex, value| do
 	battleFlagBytes[flagIndex] = 0xff & value
 end
 local battleVarInc = gameState.battleVarInc := |flagIndex, value| do
+	battleFlagBytes[flagIndex] ??= 0
 	battleFlagBytes[flagIndex] += value
 	battleFlagBytes[flagIndex] &= 0xff
 end
 local battleVarInc = gameState.battleVarInc := |flagIndex, value| do
+	battleFlagBytes[flagIndex] ??= 0
 	battleFlagBytes[flagIndex] -= value
 	battleFlagBytes[flagIndex] &= 0xff
 end
@@ -690,9 +692,18 @@ end
 	-- setup voxel flags, bg, etc
 	client:refreshStage(gameState.currentStage)
 
+--[[
+TODO TODO TODO this is gonna change once I get to phoenix cave where each party can be in a separate map ...
+FIX FOR ALL THIS
+sometimes you go thru a door change (south figaro basement to celes prison)
+ and it's the same stage
+ but NPCs need to reset!
+so don't unload stage at all
+and instead, on door change, reset all NPCs
+(and you can go back to storing unused characters in map #5)
+--]]
 	-- ok now we can get rid of the old stage
 	if prevStage ~= gameState.currentStage then
-		-- TODO TODO TODO this is gonna change once I get to phoenix cave where each party can be in a separate map ...
 		Stages.unloadStage(prevStage!.index)
 	end
 

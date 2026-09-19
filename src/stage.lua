@@ -650,17 +650,19 @@ Stage.entsAtPos=|:,x,y,z|do
 	local z = math.floor(z)
 	local t = table()
 	for _,e in ipairs(self.ents) do
-		local exmin = math.floor(e.pos.x)
-		local eymin = math.floor(e.pos.y)
-		local ezmin = math.floor(e.pos.z) - 1	-- minus one because that's where standPos is I guess? idk
-		local exmax = exmin + e.size.x - 1
-		local eymax = eymin + e.size.y - 1
-		local ezmax = ezmin + e.size.z - 1
-		if exmin <= x and x <= exmax
-		and eymin <= y and y <= eymax
-		and ezmin <= z and z <= ezmax
-		then
-			t:insert(e)
+		if not e.removeMe then
+			local exmin = math.floor(e.pos.x)
+			local eymin = math.floor(e.pos.y)
+			local ezmin = math.floor(e.pos.z) - 1	-- minus one because that's where standPos is I guess? idk
+			local exmax = exmin + e.size.x - 1
+			local eymax = eymin + e.size.y - 1
+			local ezmax = ezmin + e.size.z - 1
+			if exmin <= x and x <= exmax
+			and eymin <= y and y <= eymax
+			and ezmin <= z and z <= ezmax
+			then
+				t:insert(e)
+			end
 		end
 	end
 	return t

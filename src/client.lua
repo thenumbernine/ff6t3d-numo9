@@ -446,7 +446,9 @@ Client.BattleWindow.refresh = |:|do
 -- (note to self, this is done in battleent.lua)
 	local getEnt
 	for _,ent in ipairs(stage:entsAtPos(currentEnt.standPos:unpack())) do
-		if ent.touch then
+		if not e.removeMe
+		and ent.touch
+		then
 			getEnt = true
 			break
 		end
@@ -456,7 +458,9 @@ Client.BattleWindow.refresh = |:|do
 			text = 'Pick Up',
 			onSelect = ||do
 				for _,ent in ipairs(stage:entsAtPos(currentEnt.standPos:unpack())) do
-					if ent.touch then
+					if not ent.removeMe
+					and ent.touch
+					then
 						currentEnt.movesLeft = 0
 						ent:touch(currentEnt)
 					end
