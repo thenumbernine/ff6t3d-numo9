@@ -2,8 +2,7 @@ local vec3 = require 'vec.vec3'
 local fork = require 'util'.fork
 local range = require 'ext.range'
 local anims = require 'anims'
-local loadStage = require 'stages'.loadStage
-local stageIndexForName = require 'stages'.stageIndexForName
+local Stages = require 'stages'
 local BattleEnt = require 'battleent'
 local jobs = require 'jobs'
 
@@ -29,11 +28,12 @@ scene.startClient = |:, client, loaded|do
 	client.view.distBase = 1
 	client.view.altBase = 8
 
+	-- where to keep out-of-party characters
+	gameState.dummyStage = Stages.loadStage(Stages.stageIndexForName!["generated maps #5"])
+
 	-- defaults:
 	if not loaded then
 
-		-- where to keep out-of-party characters
-		gameState.dummyStage = loadStage(stageIndexForName!["generated maps #5"])
 		-- init stage
 		gameState.currentStage = gameState.dummyStage
 		client.stage = gameState.currentStage

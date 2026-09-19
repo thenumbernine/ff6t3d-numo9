@@ -1195,8 +1195,6 @@ BattleEnt.update = |:| do
 		else	-- leader of our party
 			self.followFirst = 0
 			self.followLast = 0
-			-- TODO bbox + touch
-			local sx, sy, sz = self.standPos.x, self.standPos.y, self.standPos.z
 			for _,e in ipairs(self.stage.ents) do
 				if not e.removeMe
 				and e.touch
@@ -1204,6 +1202,8 @@ BattleEnt.update = |:| do
 				-- and objSetVisible(true) implies no-interaction.
 				and not (e.hidden or (e.army and e.army.hidden))
 				then
+					-- what if one touch  moves us?  then we need to keep rechecking...
+					local sx, sy, sz = self.standPos.x, self.standPos.y, self.standPos.z
 					-- TODO .pos or .standPos ?
 					local exmin = math.floor(e.pos.x)
 					local eymin = math.floor(e.pos.y)

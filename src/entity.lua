@@ -459,6 +459,8 @@ end
 		radAnglePitch = math.rad(anglePitch)
 		matrot(radAnglePitch, 1, 0, 0)
 	end
+	--[[ nah this makes top-down vanilla mode look ugly
+	-- and it makes rotating camera look like the billboard is always off-center
 	if self.billboardPitch then
 		-- will this help with heads in walls due to camera tilt?
 		-- TODO base this on the view.tiltUpAngle
@@ -470,6 +472,7 @@ end
 		--local sinpitch = math.sin(radAnglePitch)
 		--mattrans(0, -.5 * sinpitch, .5 * cospitch)
 	end
+	--]]
 
 	local viewRelAngle = 90 * (self.dirIndex + 2) - view.angle
 
