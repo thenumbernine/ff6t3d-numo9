@@ -102,6 +102,7 @@ Stage.init = |:, args|do
 	self.index = args!.index 	-- stage index, used for saving
 	self.name = args.name	-- debugging?
 
+	self.onload = args.onload
 
 	-- vanilla ff6, won't be there in hand-made voxelmaps
 	-- save before initData()

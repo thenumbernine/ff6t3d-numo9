@@ -1389,9 +1389,6 @@ loadStage = |index|do
 	end
 
 	args = table.union({}, args)
-	-- take out 'onload' before passing to stage
-	local onload = args.onload
-	args.onload = nil
 
 	local stage
 	if args.makeAutogenTilemaps then
@@ -1400,8 +1397,9 @@ loadStage = |index|do
 		stage = Stage(args)
 	end
 
-	onload?(stage)
 	stages[index] = stage
+
+	stage?:onload()
 
 	-- currently only for generated stages, so I'll use some generated-stage-specific stuff here ...
 	local randomBattleIndex = args.randomBattleIndex

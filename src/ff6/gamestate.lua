@@ -676,7 +676,7 @@ end
 		end
 		-- in with the new...
 		-- (this trusts heavily that Stage.onload only builds these entities...)
-		newStage:onload()
+		newStage?:onload()
 	end
 
 
@@ -688,18 +688,20 @@ end
 		newStage.size.y-1-destPos.y,
 		0)
 
-	gameState.view.army:moveToStage(newStage, yFlippedDestPos)	-- necessary or nah?
-	gameState.view:setStandPos(yFlippedDestPos:unpack())
-
 	client.stage = newStage	-- client always use this stage, regardless of his army/ents
 
-	client.view.destCenter:set(yFlippedDestPos)
 	-- move all? current? any?
 	-- hmm but don't set the entities positions? I guess? or do?
 	local charPoss = characters:mapi(|ch| ch.standPos:clone())
-	for _,army in ipairs(client.armies) do
-		army:moveToStage(newStage, yFlippedDestPos)
+	for armyIndex,army in ipairs(client.armies) do
+		if armyIndex ~= 4 then	-- don't move the unused-character group
+			army:moveToStage(newStage, yFlippedDestPos)
+		end
 	end
+
+	gameState.view:setStandPos(yFlippedDestPos:unpack())
+	client.view.destCenter:set(yFlippedDestPos)
+
 	for i=1,16 do
 		-- preserve characater positions?
 		--characters[i]:setStandPos(charPoss[i]:unpack())

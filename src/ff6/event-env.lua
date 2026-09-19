@@ -228,7 +228,7 @@ print('charSetParty', charIndex, partyIndex)
 	-- TODO, if we put all our party ents in other groups then this will be a group without a leader......
 	charArmy.leader = charArmy.ents[1]
 
-	charArmy:moveToStage(gameState.currentStage, char.standPos)
+	--charArmy:moveToStage(gameState.currentStage, char.standPos)
 	-- add to party
 	local p = gameState.partyCharIndexes![partyIndex]
 
@@ -310,9 +310,10 @@ giveGP = |gp|do
 	gameState.client.gold += gp
 end
 takeGP = |gp|do
+	mapFlagSet(mapFlagIndex.notEnoughGP, false, true)
 	local client = gameState.client
 	if client.gold < gp then
-		mapFlagSet(mapFlagIndex.notEnoughGP, true)
+		mapFlagSet(mapFlagIndex.notEnoughGP, true, true)
 	else
 		client.gold -= gp
 	end
