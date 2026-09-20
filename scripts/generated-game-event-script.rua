@@ -43493,16 +43493,29 @@ end
 map384_touch0=||do
 	setMap{mapIndex=382, dir=0, pos={0x1f, 0x29}}
 end
-_0b2aa6=||do
-	setMapLayer{layer=1, x=4, y=41, w=3, h=4, data={146, 146, 1, 146, 62, 146, 17, 146, 17, 1, 17, 1}}
-	setMapLayer{layer=2, x=4, y=41, w=3, h=4, data={180, 1, 51, 233, 91, 232, 1, 2, 1, 1, 1, 1}}
-	refreshMapLayerChanges()
+
+
+local _0b2bb2
+_0b2bb2=||do
+	if not mapFlagGet(496) then return _0b2b06() end
+	_0b2b24()
+	mapFlagSet(501, false)
+	mapFlagSet(502, true)
+	playSound(152)
+	startTimer{duration=144, timerIndex=1, cb=||do
+		if not mapFlagGet(496) then return _0b2b06() end
+		_0b2bc9()
+		mapFlagSet(502, false)
+		mapFlagSet(501, true)
+		playSound(152)
+		startTimer{duration=144, timerIndex=2, cb=assert(_0b2bb2)}
+	end}
 end
 map385_touch0=||do
 	if mapFlagGet(496) then return end
 	_0b2cb3()
 	setUserControl(true)
-	startTimer{duration=1, timerIndex=0, cb=_0b2bb2}
+	startTimer{duration=1, timerIndex=0, cb=assert(_0b2bb2)}
 	mapFlagSet(496, true)
 	mapFlagSet(498, true)
 	mapFlagSet(499, false)
@@ -43514,7 +43527,7 @@ map385_touch1=||do
 	if mapFlagGet(496) then return end
 	_0b2cb3()
 	setUserControl(true)
-	startTimer{duration=1, timerIndex=0, cb=_0b2bb2}
+	startTimer{duration=1, timerIndex=0, cb=assert(_0b2bb2)}
 	mapFlagSet(496, true)
 	mapFlagSet(499, true)
 	mapFlagSet(498, false)
@@ -43522,16 +43535,19 @@ map385_touch1=||do
 	sleep(144/60)
 	mapFlagSet(501, true)
 end
+
 _0b2b06=||do
 	_0b2caa()
 	_0b2dfa()
 end
 map385_start=||do
-	if not mapFlagGet(496) then goto _0b2bc9 end
+	if not mapFlagGet(496) then return _0b2bc9() end
 	_0b2b24()
-	if not mapFlagGet(497) then goto _0b2d35 end
+	if not mapFlagGet(497) then return _0b2d35() end
 	_0b2cbc()
 end
+
+-- only called by map385
 _0b2b24=||do
 	setMapLayer{layer=1, x=4, y=2, w=6, h=4, data={17, 17, 17, 174, 174, 174, 17, 17, 17, 17, 17, 17, 85, 126, 17, 28, 164, 126, 102, 172, 171, 28, 28, 174}}
 	setMapLayer{layer=2, x=4, y=2, w=6, h=4, data={208, 143, 208, 192, 208, 1, 192, 127, 192, 127, 192, 127, 214, 143, 208, 6, 143, 143, 183, 127, 192, 20, 203, 174}}
@@ -43543,21 +43559,8 @@ _0b2b24=||do
 	setMapLayer{layer=2, x=7, y=11, w=4, h=1, data={127, 192, 127, 192}}
 	refreshMapLayerChanges()
 end
-_0b2bb2=||do
-	if not mapFlagGet(496) then goto _0b2b06 end
-	_0b2b24()
-	mapFlagSet(501, false)
-	mapFlagSet(502, true)
-	playSound(152)
-	startTimer{duration=144, timerIndex=1, cb=||do
-		if not mapFlagGet(496) then goto _0b2b06 end
-		_0b2bc9()
-		mapFlagSet(502, false)
-		mapFlagSet(501, true)
-		playSound(152)
-		startTimer{duration=144, timerIndex=2, cb=_0b2bb2}
-	end}
-end
+
+-- only called by map385_start
 _0b2bc9=||do
 	setMapLayer{layer=1, x=4, y=2, w=6, h=4, data={28, 28, 28, 115, 28, 132, 17, 28, 17, 28, 28, 28, 85, 28, 17, 28, 164, 98, 102, 17, 17, 28, 28, 98}}
 	setMapLayer{layer=2, x=4, y=2, w=6, h=4, data={171, 172, 173, 242, 110, 243, 192, 110, 192, 171, 172, 173, 214, 126, 208, 6, 143, 241, 183, 127, 192, 20, 21, 209}}
@@ -43636,6 +43639,7 @@ _0b2d35=||do
 	setMapLayer{layer=2, x=6, y=11, w=5, h=1, data={208, 178, 180, 127, 192}}
 	refreshMapLayerChanges()
 end
+-- only called by map385
 _0b2dae=||do
 	objIncHP(49, -8)
 	objIncHP(50, -8)
@@ -43689,6 +43693,7 @@ _0b2dfa=||do
 	mapFlagSet(510, false)
 	mapFlagSet(511, false)
 end
+-- only called by map385
 _0b2e1b=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 2, 6)
@@ -43697,12 +43702,42 @@ _0b2e1b=||do
 	_0b0e1c()
 	_0b2dfa()
 end
+
+-- called by map384_start, map384_touch3
+local _0b2fd1=||do
+	setMapLayer{layer=1, x=56, y=18, w=5, h=1, data={109, 249, 100, 250, 251}}
+	setMapLayer{layer=2, x=56, y=18, w=5, h=1, data={248, 99, 143, 101, 143}}
+	refreshMapLayerChanges()
+end
+-- called by map384_start, map384_touch4
+local _0b303e=||do
+	setMapLayer{layer=1, x=62, y=10, w=1, h=1, data={138}}
+	setMapLayer{layer=1, x=63, y=9, w=3, h=3, data={69, 1, 67, 85, 1, 83, 168, 123, 170}}
+	setMapLayer{layer=2, x=63, y=9, w=3, h=3, data={127, 198, 127, 143, 208, 143, 99, 116, 117}}
+	refreshMapLayerChanges()
+end
+-- called by map384_start, map384_touch11
+local _0b362b=||do
+	setMapLayer{layer=1, x=112, y=15, w=1, h=1, data={138}}
+end
+-- called by map384_start, map384_touch11
+local _0b3632=||do
+	setMapLayer{layer=1, x=102, y=12, w=7, h=9, data={17, 162, 163, 164, 17, 17, 17, 171, 28, 146, 28, 172, 172, 171, 17, 106, 107, 108, 17, 17, 17, 17, 131, 138, 134, 164, 17, 17, 98, 106, 148, 146, 28, 28, 28, 114, 99, 106, 110, 84, 102, 17, 115, 131, 116, 126, 117, 118, 17, 17, 131, 116, 116, 117, 17, 17, 17, 17, 131, 110, 17, 17, 17}}
+	setMapLayer{layer=2, x=102, y=12, w=7, h=8, data={143, 208, 143, 208, 143, 208, 143, 143, 206, 143, 203, 143, 208, 143, 127, 192, 127, 192, 127, 192, 127, 143, 208, 116, 208, 143, 208, 143, 193, 106, 143, 1, 203, 172, 174, 209, 0, 0, 1, 192, 214, 143, 209, 192, 0, 0, 192, 230, 127, 242, 241, 0, 0, 230, 127, 127}}
+	refreshMapLayerChanges()
+end
 map384_start=||do
 	if mapFlagGet(507) then
-		_0b2eea()
+		--_0b2eea
+		setMapLayer{layer=1, x=41, y=11, w=5, h=1, data={171, 171, 171, 171, 171}}
+		setMapLayer{layer=2, x=41, y=11, w=5, h=1, data={143, 143, 143, 143, 143}}
+		refreshMapLayerChanges()
 	end
 	if mapFlagGet(505) or not mapFlagGet(506) then
-		_0b2ebc()
+		--_0b2ebc
+		setMapLayer{layer=1, x=48, y=12, w=3, h=1, data={28, 171, 28}}
+		setMapLayer{layer=2, x=48, y=12, w=3, h=1, data={203, 143, 206}}
+		refreshMapLayerChanges()
 	end
 	if mapFlagGet(506) then
 		_0b2fd1()
@@ -43711,42 +43746,63 @@ map384_start=||do
 		_0b303e()
 	end
 	if mapFlagGet(372) then
-		_0b3148()
+		--_0b3148
+		setMapLayer{layer=1, x=71, y=14, w=1, h=1, data={138}}
+		setMapLayer{layer=1, x=76, y=16, w=1, h=3, data={151, 176, 176}}
+		setMapLayer{layer=1, x=76, y=19, w=1, h=3, data={176, 176, 176}}
+		setMapLayer{layer=1, x=76, y=22, w=1, h=3, data={160, 160, 177}}
+		setMapLayer{layer=2, x=76, y=22, w=1, h=1, data={1}}
+		setMapLayer{layer=1, x=76, y=25, w=1, h=3, data={161, 161, 161}}
+		refreshMapLayerChanges()
 	end
 	if mapFlagGet(373) then
-		_0b31ca()
+		--_0b31ca
+		setMapLayer{layer=2, x=89, y=29, w=1, h=1, data={122}}
+		setMapLayer{layer=1, x=94, y=25, w=1, h=2, data={1, 1}}
+		setMapLayer{layer=2, x=94, y=25, w=1, h=2, data={198, 208}}
+		setMapLayer{layer=1, x=94, y=24, w=1, h=3, data={1, 1, 123}}
+		setMapLayer{layer=2, x=94, y=24, w=1, h=3, data={198, 1, 208}}
+		refreshMapLayerChanges()
 	end
 	if mapFlagGet(499) then
-		_0b3233()
+		--_0b3233
+		setMapLayer{layer=1, x=96, y=18, w=1, h=1, data={122}}
+		setMapLayer{layer=1, x=94, y=16, w=1, h=3, data={160, 177, 177}}
+		setMapLayer{layer=1, x=94, y=13, w=1, h=3, data={151, 176, 160}}
+		setMapLayer{layer=1, x=97, y=12, w=1, h=1, data={115}}
+		refreshMapLayerChanges()
 	end
 	if mapFlagGet(500) then
-		_0b3281()
+		--_0b3281
+		setMapLayer{layer=1, x=99, y=18, w=1, h=1, data={122}}
+		setMapLayer{layer=1, x=99, y=16, w=1, h=1, data={100}}
+		refreshMapLayerChanges()
 	end
 	if mapFlagGet(501) then
-		_0b32a9()
+		--_0b32a9
+		setMapLayer{layer=1, x=104, y=16, w=1, h=1, data={9}}
+		setMapLayer{layer=1, x=109, y=10, w=5, h=13, data={17, 17, 17, 17, 174, 17, 17, 17, 110, 17, 17, 17, 17, 126, 17, 17, 162, 163, 142, 164, 173, 28, 146, 150, 92, 17, 106, 151, 107, 108, 17, 83, 160, 9, 101, 98, 48, 176, 148, 50, 28, 28, 146, 146, 108, 98, 106, 107, 108, 84, 114, 114, 116, 85, 83, 114, 114, 116, 85, 83, 17, 114, 131, 99, 133}}
+		setMapLayer{layer=2, x=109, y=10, w=5, h=13, data={192, 127, 192, 127, 192, 208, 143, 208, 208, 208, 192, 127, 192, 127, 192, 208, 208, 208, 208, 208, 192, 206, 1, 1, 1, 208, 1, 1, 1, 1, 192, 1, 1, 85, 85, 193, 1, 1, 1, 1, 172, 206, 1, 1, 192, 193, 143, 1, 1, 208, 209, 173, 192, 127, 192, 209, 173, 192, 127, 230, 208, 243, 245, 245, 246}}
+		setMapLayer{layer=1, x=109, y=10, w=5, h=13, data={17, 17, 17, 110, 174, 17, 17, 17, 126, 17, 17, 162, 163, 142, 164, 173, 28, 146, 150, 92, 17, 106, 151, 107, 108, 17, 83, 160, 9, 101, 98, 48, 176, 148, 50, 28, 28, 146, 146, 108, 17, 106, 107, 108, 84, 98, 114, 116, 85, 83, 98, 114, 116, 85, 117, 114, 98, 115, 85, 83, 17, 114, 131, 99, 133}}
+		setMapLayer{layer=2, x=109, y=10, w=5, h=13, data={208, 143, 208, 208, 208, 192, 127, 192, 127, 192, 208, 208, 208, 208, 208, 192, 206, 1, 1, 1, 208, 1, 1, 1, 1, 192, 1, 1, 85, 85, 193, 1, 1, 1, 1, 172, 206, 1, 1, 192, 192, 143, 1, 1, 208, 193, 173, 192, 127, 192, 209, 173, 192, 127, 192, 241, 173, 192, 127, 230, 208, 243, 245, 245, 246}}
+		refreshMapLayerChanges()
 	end
 	if mapFlagGet(502) then
 		_0b362b()
 		_0b3632()
 	end
 	if mapFlagGet(503) then
-		_0b3867()
+		--_0b3867
+		setMapLayer{layer=1, x=113, y=10, w=1, h=1, data={171}, refresh=true}
 	end
 	if mapFlagGet(121) then
-		_0b2aa6()
+		--_0b2aa6
+		setMapLayer{layer=1, x=4, y=41, w=3, h=4, data={146, 146, 1, 146, 62, 146, 17, 146, 17, 1, 17, 1}}
+		setMapLayer{layer=2, x=4, y=41, w=3, h=4, data={180, 1, 51, 233, 91, 232, 1, 2, 1, 1, 1, 1}}
+		refreshMapLayerChanges()
 	end
-	return
 end
-_0b2ebc=||do
-	setMapLayer{layer=1, x=48, y=12, w=3, h=1, data={28, 171, 28}}
-	setMapLayer{layer=2, x=48, y=12, w=3, h=1, data={203, 143, 206}}
-	refreshMapLayerChanges()
-end
-_0b2eea=||do
-	setMapLayer{layer=1, x=41, y=11, w=5, h=1, data={171, 171, 171, 171, 171}}
-	setMapLayer{layer=2, x=41, y=11, w=5, h=1, data={143, 143, 143, 143, 143}}
-	refreshMapLayerChanges()
-end
+
 map384_touch2=||do
 	if mapFlagGet(505) then return end
 	setUserControl(true)
@@ -43791,11 +43847,7 @@ map384_touch1=||do
 	playSound(152)
 	mapFlagSet(505, false)
 end
-_0b2fd1=||do
-	setMapLayer{layer=1, x=56, y=18, w=5, h=1, data={109, 249, 100, 250, 251}}
-	setMapLayer{layer=2, x=56, y=18, w=5, h=1, data={248, 99, 143, 101, 143}}
-	refreshMapLayerChanges()
-end
+
 map384_touch3=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	setMapLayer{layer=1, x=58, y=17, w=1, h=1, data={138}, refresh=true}
@@ -43837,12 +43889,6 @@ map384_touch3=||do
 	dialog"\n    Heard a distant sound…"
 	mapFlagSet(505, true)
 	mapFlagSet(506, true)
-end
-_0b303e=||do
-	setMapLayer{layer=1, x=62, y=10, w=1, h=1, data={138}}
-	setMapLayer{layer=1, x=63, y=9, w=3, h=3, data={69, 1, 67, 85, 1, 83, 168, 123, 170}}
-	setMapLayer{layer=2, x=63, y=9, w=3, h=3, data={127, 198, 127, 143, 208, 143, 99, 116, 117}}
-	refreshMapLayerChanges()
 end
 map384_touch4=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
@@ -43938,15 +43984,7 @@ map384_touch18=||do
 	giveGP(293)
 	mapFlagSet(592, true)
 end
-_0b3148=||do
-	setMapLayer{layer=1, x=71, y=14, w=1, h=1, data={138}}
-	setMapLayer{layer=1, x=76, y=16, w=1, h=3, data={151, 176, 176}}
-	setMapLayer{layer=1, x=76, y=19, w=1, h=3, data={176, 176, 176}}
-	setMapLayer{layer=1, x=76, y=22, w=1, h=3, data={160, 160, 177}}
-	setMapLayer{layer=2, x=76, y=22, w=1, h=1, data={1}}
-	setMapLayer{layer=1, x=76, y=25, w=1, h=3, data={161, 161, 161}}
-	refreshMapLayerChanges()
-end
+
 map384_touch6=||do
 	if mapFlagGet(372) then return end
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
@@ -43972,14 +44010,7 @@ map384_touch6=||do
 	playSound(187)
 	mapFlagSet(372, true)
 end
-_0b31ca=||do
-	setMapLayer{layer=2, x=89, y=29, w=1, h=1, data={122}}
-	setMapLayer{layer=1, x=94, y=25, w=1, h=2, data={1, 1}}
-	setMapLayer{layer=2, x=94, y=25, w=1, h=2, data={198, 208}}
-	setMapLayer{layer=1, x=94, y=24, w=1, h=3, data={1, 1, 123}}
-	setMapLayer{layer=2, x=94, y=24, w=1, h=3, data={198, 1, 208}}
-	refreshMapLayerChanges()
-end
+
 map384_touch7=||do
 	if mapFlagGet(437) then return end
 	if mapFlagGet(373) then return end
@@ -44000,13 +44031,6 @@ map384_touch7=||do
 	mapFlagSet(437, true)
 	mapFlagSet(373, true)
 end
-_0b3233=||do
-	setMapLayer{layer=1, x=96, y=18, w=1, h=1, data={122}}
-	setMapLayer{layer=1, x=94, y=16, w=1, h=3, data={160, 177, 177}}
-	setMapLayer{layer=1, x=94, y=13, w=1, h=3, data={151, 176, 160}}
-	setMapLayer{layer=1, x=97, y=12, w=1, h=1, data={115}}
-	refreshMapLayerChanges()
-end
 map384_touch8=||do
 	if mapFlagGet(499) then return end
 	setMapLayer{layer=1, x=96, y=18, w=1, h=1, data={122}, refresh=true}
@@ -44022,11 +44046,6 @@ map384_touch8=||do
 	playSound(187)
 	mapFlagSet(499, true)
 end
-_0b3281=||do
-	setMapLayer{layer=1, x=99, y=18, w=1, h=1, data={122}}
-	setMapLayer{layer=1, x=99, y=16, w=1, h=1, data={100}}
-	refreshMapLayerChanges()
-end
 map384_touch9=||do
 	if mapFlagGet(500) then return end
 	setMapLayer{layer=1, x=99, y=18, w=1, h=1, data={122}, refresh=true}
@@ -44036,17 +44055,28 @@ map384_touch9=||do
 	playSound(187)
 	mapFlagSet(500, true)
 end
-_0b32a9=||do
-	setMapLayer{layer=1, x=104, y=16, w=1, h=1, data={9}}
-	setMapLayer{layer=1, x=109, y=10, w=5, h=13, data={17, 17, 17, 17, 174, 17, 17, 17, 110, 17, 17, 17, 17, 126, 17, 17, 162, 163, 142, 164, 173, 28, 146, 150, 92, 17, 106, 151, 107, 108, 17, 83, 160, 9, 101, 98, 48, 176, 148, 50, 28, 28, 146, 146, 108, 98, 106, 107, 108, 84, 114, 114, 116, 85, 83, 114, 114, 116, 85, 83, 17, 114, 131, 99, 133}}
-	setMapLayer{layer=2, x=109, y=10, w=5, h=13, data={192, 127, 192, 127, 192, 208, 143, 208, 208, 208, 192, 127, 192, 127, 192, 208, 208, 208, 208, 208, 192, 206, 1, 1, 1, 208, 1, 1, 1, 1, 192, 1, 1, 85, 85, 193, 1, 1, 1, 1, 172, 206, 1, 1, 192, 193, 143, 1, 1, 208, 209, 173, 192, 127, 192, 209, 173, 192, 127, 230, 208, 243, 245, 245, 246}}
-	setMapLayer{layer=1, x=109, y=10, w=5, h=13, data={17, 17, 17, 110, 174, 17, 17, 17, 126, 17, 17, 162, 163, 142, 164, 173, 28, 146, 150, 92, 17, 106, 151, 107, 108, 17, 83, 160, 9, 101, 98, 48, 176, 148, 50, 28, 28, 146, 146, 108, 17, 106, 107, 108, 84, 98, 114, 116, 85, 83, 98, 114, 116, 85, 117, 114, 98, 115, 85, 83, 17, 114, 131, 99, 133}}
-	setMapLayer{layer=2, x=109, y=10, w=5, h=13, data={208, 143, 208, 208, 208, 192, 127, 192, 127, 192, 208, 208, 208, 208, 208, 192, 206, 1, 1, 1, 208, 1, 1, 1, 1, 192, 1, 1, 85, 85, 193, 1, 1, 1, 1, 172, 206, 1, 1, 192, 192, 143, 1, 1, 208, 193, 173, 192, 127, 192, 209, 173, 192, 127, 192, 241, 173, 192, 127, 230, 208, 243, 245, 245, 246}}
-	refreshMapLayerChanges()
-end
+
 map384_touch10=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
-	if mapFlagGet(501) then goto _0b3506 end
+	if not mapFlagGet(501) then
+		setMapLayer{layer=1, x=104, y=16, w=1, h=1, data={9}, refresh=true}
+		playSound(150)
+		sleep(1/2)
+		setMapLayer{layer=1, x=109, y=10, w=5, h=13, data={17, 17, 17, 17, 174, 17, 17, 17, 110, 17, 17, 17, 17, 126, 17, 17, 162, 163, 142, 164, 173, 28, 146, 150, 92, 17, 106, 151, 107, 108, 17, 83, 160, 9, 101, 98, 48, 176, 148, 50, 28, 28, 146, 146, 108, 98, 106, 107, 108, 84, 114, 114, 116, 85, 83, 114, 114, 116, 85, 83, 17, 114, 131, 99, 133}}
+		setMapLayer{layer=2, x=109, y=10, w=5, h=13, data={192, 127, 192, 127, 192, 208, 143, 208, 208, 208, 192, 127, 192, 127, 192, 208, 208, 208, 208, 208, 192, 206, 1, 1, 1, 208, 1, 1, 1, 1, 192, 1, 1, 85, 85, 193, 1, 1, 1, 1, 172, 206, 1, 1, 192, 193, 143, 1, 1, 208, 209, 173, 192, 127, 192, 209, 173, 192, 127, 230, 208, 243, 245, 245, 246}}
+		refreshMapLayerChanges()
+		shakeScreen(241)
+		playSound(187)
+		sleep(1/2)
+		setMapLayer{layer=1, x=109, y=10, w=5, h=13, data={17, 17, 17, 110, 174, 17, 17, 17, 126, 17, 17, 162, 163, 142, 164, 173, 28, 146, 150, 92, 17, 106, 151, 107, 108, 17, 83, 160, 9, 101, 98, 48, 176, 148, 50, 28, 28, 146, 146, 108, 17, 106, 107, 108, 84, 98, 114, 116, 85, 83, 98, 114, 116, 85, 117, 114, 98, 115, 85, 83, 17, 114, 131, 99, 133}}
+		setMapLayer{layer=2, x=109, y=10, w=5, h=13, data={208, 143, 208, 208, 208, 192, 127, 192, 127, 192, 208, 208, 208, 208, 208, 192, 206, 1, 1, 1, 208, 1, 1, 1, 1, 192, 1, 1, 85, 85, 193, 1, 1, 1, 1, 172, 206, 1, 1, 192, 192, 143, 1, 1, 208, 193, 173, 192, 127, 192, 209, 173, 192, 127, 192, 241, 173, 192, 127, 230, 208, 243, 245, 245, 246}}
+		refreshMapLayerChanges()
+		shakeScreen(241)
+		playSound(187)
+		mapFlagSet(501, true)
+		return
+	end
+	--_0b3506
 	setMapLayer{layer=1, x=104, y=16, w=1, h=1, data={9}, refresh=true}
 	playSound(150)
 	sleep(1/2)
@@ -44056,60 +44086,54 @@ map384_touch10=||do
 	shakeScreen(241)
 	playSound(187)
 	sleep(1/2)
-	setMapLayer{layer=1, x=109, y=10, w=5, h=13, data={17, 17, 17, 110, 174, 17, 17, 17, 126, 17, 17, 162, 163, 142, 164, 173, 28, 146, 150, 92, 17, 106, 151, 107, 108, 17, 83, 160, 9, 101, 98, 48, 176, 148, 50, 28, 28, 146, 146, 108, 17, 106, 107, 108, 84, 98, 114, 116, 85, 83, 98, 114, 116, 85, 117, 114, 98, 115, 85, 83, 17, 114, 131, 99, 133}}
-	setMapLayer{layer=2, x=109, y=10, w=5, h=13, data={208, 143, 208, 208, 208, 192, 127, 192, 127, 192, 208, 208, 208, 208, 208, 192, 206, 1, 1, 1, 208, 1, 1, 1, 1, 192, 1, 1, 85, 85, 193, 1, 1, 1, 1, 172, 206, 1, 1, 192, 192, 143, 1, 1, 208, 193, 173, 192, 127, 192, 209, 173, 192, 127, 192, 241, 173, 192, 127, 230, 208, 243, 245, 245, 246}}
+	setMapLayer{layer=1, x=109, y=11, w=5, h=12, data={17, 17, 17, 17, 17, 17, 17, 17, 110, 17, 17, 17, 17, 126, 17, 17, 162, 163, 142, 164, 173, 28, 146, 150, 92, 17, 106, 151, 107, 108, 17, 83, 160, 9, 101, 98, 48, 176, 148, 50, 28, 28, 146, 146, 108, 98, 106, 107, 108, 84, 114, 114, 116, 85, 83, 17, 114, 131, 99, 133}}
+	setMapLayer{layer=2, x=109, y=11, w=5, h=12, data={192, 127, 192, 127, 192, 208, 143, 208, 208, 208, 192, 127, 192, 127, 192, 208, 208, 208, 208, 208, 192, 206, 1, 1, 1, 208, 1, 1, 1, 1, 192, 1, 1, 85, 85, 193, 1, 1, 1, 1, 172, 206, 1, 1, 192, 193, 143, 1, 1, 208, 209, 173, 192, 127, 230, 208, 243, 245, 245, 246}}
 	refreshMapLayerChanges()
 	shakeScreen(241)
 	playSound(187)
-	mapFlagSet(501, true)
+	mapFlagSet(501, false)
 end
-::_0b3506::
-setMapLayer{layer=1, x=104, y=16, w=1, h=1, data={9}, refresh=true}
-playSound(150)
-sleep(1/2)
-setMapLayer{layer=1, x=109, y=10, w=5, h=13, data={17, 17, 17, 17, 174, 17, 17, 17, 110, 17, 17, 17, 17, 126, 17, 17, 162, 163, 142, 164, 173, 28, 146, 150, 92, 17, 106, 151, 107, 108, 17, 83, 160, 9, 101, 98, 48, 176, 148, 50, 28, 28, 146, 146, 108, 98, 106, 107, 108, 84, 114, 114, 116, 85, 83, 114, 114, 116, 85, 83, 17, 114, 131, 99, 133}}
-setMapLayer{layer=2, x=109, y=10, w=5, h=13, data={192, 127, 192, 127, 192, 208, 143, 208, 208, 208, 192, 127, 192, 127, 192, 208, 208, 208, 208, 208, 192, 206, 1, 1, 1, 208, 1, 1, 1, 1, 192, 1, 1, 85, 85, 193, 1, 1, 1, 1, 172, 206, 1, 1, 192, 193, 143, 1, 1, 208, 209, 173, 192, 127, 192, 209, 173, 192, 127, 230, 208, 243, 245, 245, 246}}
-refreshMapLayerChanges()
-shakeScreen(241)
-playSound(187)
-sleep(1/2)
-setMapLayer{layer=1, x=109, y=11, w=5, h=12, data={17, 17, 17, 17, 17, 17, 17, 17, 110, 17, 17, 17, 17, 126, 17, 17, 162, 163, 142, 164, 173, 28, 146, 150, 92, 17, 106, 151, 107, 108, 17, 83, 160, 9, 101, 98, 48, 176, 148, 50, 28, 28, 146, 146, 108, 98, 106, 107, 108, 84, 114, 114, 116, 85, 83, 17, 114, 131, 99, 133}}
-setMapLayer{layer=2, x=109, y=11, w=5, h=12, data={192, 127, 192, 127, 192, 208, 143, 208, 208, 208, 192, 127, 192, 127, 192, 208, 208, 208, 208, 208, 192, 206, 1, 1, 1, 208, 1, 1, 1, 1, 192, 1, 1, 85, 85, 193, 1, 1, 1, 1, 172, 206, 1, 1, 192, 193, 143, 1, 1, 208, 209, 173, 192, 127, 230, 208, 243, 245, 245, 246}}
-refreshMapLayerChanges()
-shakeScreen(241)
-playSound(187)
-mapFlagSet(501, false)
-end -- return
-_0b362b=||do
-	setMapLayer{layer=1, x=112, y=15, w=1, h=1, data={138}}
-end
-_0b3632=||do
-	setMapLayer{layer=1, x=102, y=12, w=7, h=9, data={17, 162, 163, 164, 17, 17, 17, 171, 28, 146, 28, 172, 172, 171, 17, 106, 107, 108, 17, 17, 17, 17, 131, 138, 134, 164, 17, 17, 98, 106, 148, 146, 28, 28, 28, 114, 99, 106, 110, 84, 102, 17, 115, 131, 116, 126, 117, 118, 17, 17, 131, 116, 116, 117, 17, 17, 17, 17, 131, 110, 17, 17, 17}}
-	setMapLayer{layer=2, x=102, y=12, w=7, h=8, data={143, 208, 143, 208, 143, 208, 143, 143, 206, 143, 203, 143, 208, 143, 127, 192, 127, 192, 127, 192, 127, 143, 208, 116, 208, 143, 208, 143, 193, 106, 143, 1, 203, 172, 174, 209, 0, 0, 1, 192, 214, 143, 209, 192, 0, 0, 192, 230, 127, 242, 241, 0, 0, 230, 127, 127}}
-	refreshMapLayerChanges()
-end
+
 map384_touch11=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
-	if mapFlagGet(502) then goto _0b376b end
-	_0b362b()
+	if not mapFlagGet(502) then
+		_0b362b()
+		playSound(150)
+		sleep(1/2)
+		_0b3632()
+		shakeScreen(241)
+		playSound(187)
+		mapFlagSet(502, true)
+		return
+	end
+	--_0b376b
+	setMapLayer{layer=1, x=112, y=15, w=1, h=1, data={9}, refresh=true}
 	playSound(150)
 	sleep(1/2)
-	_0b3632()
+	setMapLayer{layer=1, x=102, y=12, w=7, h=9, data={17, 17, 17, 17, 17, 17, 17, 17, 162, 163, 164, 17, 17, 17, 171, 28, 146, 28, 172, 172, 171, 17, 106, 107, 108, 17, 17, 17, 17, 131, 138, 134, 164, 17, 17, 98, 106, 148, 146, 28, 28, 28, 114, 99, 106, 110, 84, 118, 17, 17, 131, 116, 126, 117, 17, 17, 17, 17, 131, 110, 17, 17, 17}}
+	setMapLayer{layer=2, x=102, y=12, w=7, h=9, data={143, 208, 143, 208, 143, 208, 143, 127, 192, 127, 192, 127, 192, 127, 143, 206, 143, 203, 143, 208, 143, 127, 192, 127, 192, 127, 127, 127, 143, 208, 116, 208, 143, 208, 143, 209, 106, 143, 1, 203, 172, 171, 241, 0, 0, 1, 24, 230, 143, 127, 241, 0, 0, 230, 127, 127, 143, 192, 243, 0, 143, 208, 143}}
+	refreshMapLayerChanges()
 	shakeScreen(241)
 	playSound(187)
-	mapFlagSet(502, true)
+	mapFlagSet(502, false)
 end
-::_0b376b::
-setMapLayer{layer=1, x=112, y=15, w=1, h=1, data={9}, refresh=true}
-playSound(150)
-sleep(1/2)
-setMapLayer{layer=1, x=102, y=12, w=7, h=9, data={17, 17, 17, 17, 17, 17, 17, 17, 162, 163, 164, 17, 17, 17, 171, 28, 146, 28, 172, 172, 171, 17, 106, 107, 108, 17, 17, 17, 17, 131, 138, 134, 164, 17, 17, 98, 106, 148, 146, 28, 28, 28, 114, 99, 106, 110, 84, 118, 17, 17, 131, 116, 126, 117, 17, 17, 17, 17, 131, 110, 17, 17, 17}}
-setMapLayer{layer=2, x=102, y=12, w=7, h=9, data={143, 208, 143, 208, 143, 208, 143, 127, 192, 127, 192, 127, 192, 127, 143, 206, 143, 203, 143, 208, 143, 127, 192, 127, 192, 127, 127, 127, 143, 208, 116, 208, 143, 208, 143, 209, 106, 143, 1, 203, 172, 171, 241, 0, 0, 1, 24, 230, 143, 127, 241, 0, 0, 230, 127, 127, 143, 192, 243, 0, 143, 208, 143}}
-refreshMapLayerChanges()
-shakeScreen(241)
-playSound(187)
-mapFlagSet(502, false)
-end -- return
+
+local _0b386e=||do
+	if not mapFlagGet(503) then
+		playSound(150)
+		sleep(1/2)
+		setMapLayer{layer=1, x=113, y=10, w=1, h=1, data={17}, refresh=true}
+		playSound(169)
+		mapFlagSet(503, true)
+	else
+		--_0b3882
+		playSound(150)
+		sleep(1/2)
+		setMapLayer{layer=1, x=113, y=10, w=1, h=1, data={171}, refresh=true}
+		playSound(169)
+		mapFlagSet(503, false)
+	end
+end
 map384_touch12=||do
 	if not mapFlagGet(433) or not mapFlagGet(436) then return end
 	if not mapFlagGet(504) then
@@ -44117,7 +44141,7 @@ map384_touch12=||do
 		mapFlagSet(504, true)
 	end
 	dialog"There's a switch inside.\nWhat will you do?\n[PROMPT] (Flick the switch.)\n[PROMPT] (Leave it alone.)"
-	callForDialogResult(_0b386e, Return)
+	callForDialogResult(assert(_0b386e), assert(Return))
 end
 map384_touch13=||do
 	if not mapFlagGet(434) or not mapFlagGet(436) then return end
@@ -44126,7 +44150,7 @@ map384_touch13=||do
 		mapFlagSet(504, true)
 	end
 	dialog"There's a switch inside.\nWhat will you do?\n[PROMPT] (Flick the switch.)\n[PROMPT] (Leave it alone.)"
-	callForDialogResult(_0b386e, Return)
+	callForDialogResult(assert(_0b386e), assert(Return))
 end
 map384_touch14=||do
 	if not mapFlagGet(435) or not mapFlagGet(436) then return end
@@ -44135,26 +44159,9 @@ map384_touch14=||do
 		mapFlagSet(504, true)
 	end
 	dialog"There's a switch inside.\nWhat will you do?\n[PROMPT] (Flick the switch.)\n[PROMPT] (Leave it alone.)"
-	callForDialogResult(_0b386e, Return)
+	callForDialogResult(assert(_0b386e), assert(Return))
 end
-_0b3867=||do
-	setMapLayer{layer=1, x=113, y=10, w=1, h=1, data={171}, refresh=true}
-end
-_0b386e=||do
-	if mapFlagGet(503) then goto _0b3882 end
-	playSound(150)
-	sleep(1/2)
-	setMapLayer{layer=1, x=113, y=10, w=1, h=1, data={17}, refresh=true}
-	playSound(169)
-	mapFlagSet(503, true)
-end
-::_0b3882::
-playSound(150)
-sleep(1/2)
-setMapLayer{layer=1, x=113, y=10, w=1, h=1, data={171}, refresh=true}
-playSound(169)
-mapFlagSet(503, false)
-end -- return
+
 _0b3890=||do
 	spcInterrupt(0x1e0083)
 	changeBackgroundPalette{func=2, color=6, intensity=0, 99, 99}
@@ -50908,11 +50915,7 @@ end
 NotEnoughGP=||do
 	dialog("……Not enough money.", {bottomOfScreen=true})
 end
-_0b6a03=||do
-	for i=1,8 do
-		changeBackgroundPalette{func=4, color=6, intensity=3}
-	end
-end
+
 _0b6a09=||do
 	sleep(1/2)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -51843,16 +51846,16 @@ map405_npc3=||do
 	setMap{mapIndex=349, dir=2, pos={0x25, 0x14}, useStartEvent=true, async=true}
 	setUserControl(true)
 end
-::_0b73fa::
-dialog"GUNGHO: Everything okay?"
-end -- return
+
 map340_npc17=map344_npc5:=||do
-	if math.random() < .5 then goto _0b73fa end
-	if math.random() < .5 then goto _0b73fa end
-	if math.random() < .5 then goto _0b73fa end
-	dialog"GUNGHO: Hidon's appeared at Ebot's Rock again!"
-	mapFlagSet(1374, true)
+	if math.random() < 7/8 then
+		dialog"GUNGHO: Everything okay?"
+	else
+		dialog"GUNGHO: Hidon's appeared at Ebot's Rock again!"
+		mapFlagSet(1374, true)
+	end
 end
+
 _0b7410=||do
 	fadeIn(4)
 	waitForFade()
@@ -51971,36 +51974,19 @@ end
 _0b754b=||do
 	setMapLayer{layer=1, x=5, y=7, w=1, h=1, data={18}, refresh=true}
 end
-::_0b7552::
-openShopMenu(72)
-end -- return
-::_0b7555::
-openShopMenu(73)
-return
-::_0b7558::
-openShopMenu(74)
-return
-::_0b755b::
-openShopMenu(75)
-return
 map340_npc8=map344_npc1:=||do
 	dialog"\n    Locked…"
 end
-::_0b7562::
-dialog"All the fun places are gone now."
-end -- return
-::_0b7566::
-dialog"For the first time in 50 years, Ebot's Rock is above water!\nHead north of town if you want to see it."
-return
-::_0b756a::
-dialog"MAYOR: It's only been a year\nsince the world changed…\nBut it feels like forever."
-return
+
 map340_npc18=map344_npc6:=||do
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=22, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
-	if not mapFlagGet(218) then goto _0b75bb end
+	if mapFlagGet(218) then
+		dialog("After the end of the world,\nI awoke all alone in Doma Castle.[CLEAR]When I would try to sleep there, demons would come for me. Oh! I don't want to remember that!", {bottomOfScreen=true})
+		return
+	end
 	dialog("During the past year I've traveled the world over.[CLEAR]Wanna hear some of my stories?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
 	callForDialogResult(
 		||do
@@ -52030,9 +52016,6 @@ map340_npc18=map344_npc6:=||do
 		||do end
 	)
 end
-::_0b75bb::
-dialog("After the end of the world,\nI awoke all alone in Doma Castle.[CLEAR]When I would try to sleep there, demons would come for me. Oh! I don't want to remember that!", {bottomOfScreen=true})
-end -- return
 map344_touch1=||do
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(410) or not mapFlagGet(423) or not mapFlagGet(424) then return end
@@ -52351,80 +52334,82 @@ map344_touch2=||do
 	setMap{mapIndex=344, dir=2, pos={0x1d, 0x0f}, async=true}
 end
 map340_npc12=||do
-	if mapFlagGet(376) then goto _0b7850 end
+	if mapFlagGet(376) then
+		dialog("GUNGHO: What a buffoon!!", {bottomOfScreen=true})
+		return
+	end
 	dialog("I am Gungho.\nWarrior extraordinaire from the town of Thamasa.", {bottomOfScreen=true})
 	if not mapFlagGet(164) then
 		dialog("First time I've been back in a while, and the village looks trashed.\nWhat on earth happened?", {bottomOfScreen=true})
 	end
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(423) then goto _0b77e8 end
-	dialog("I've got [STRAGO] on my side now, but what a monumental bag of hot air!", {bottomOfScreen=true})
+	if not mapFlagGet(423) then
+		dialog("I've got [STRAGO] on my side now, but what a monumental bag of hot air!", {bottomOfScreen=true})
+		dialog("When you were younger you hunted Hidon, the legendary monster. But you quit before you found it…", {bottomOfScreen=true})
+		return
+	end
+	--_0b77e8
+	MoveToFaceUpAtNPC()
+	objScript{objIndex=7, block=true, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+	objSetVisible(7, true)
+	PartySetNotSolid()
+	objScript{objIndex=7, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 2)
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 1)
+	end}
+	dialog("[STRAGO]: G…Gungho?!", {bottomOfScreen=true})
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	dialog("GUNGHO: Is that you,\n[STRAGO]?\nHave you come back to hunt Hidon?", {bottomOfScreen=true})
+	objScript{objIndex=7, block=true, cb=|objIndex|do
+		sleep(8/15)
+		objSetDir(objIndex, 2)
+		sleep(7/15)
+		objAction(objIndex, 32, false)
+		sleep(16/15)
+	end}
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 1)
+		sleep(8/15)
+	end}
+	dialog("GUNGHO: He'll never change.\nThat's who he is!", {bottomOfScreen=true})
 	dialog("When you were younger you hunted Hidon, the legendary monster. But you quit before you found it…", {bottomOfScreen=true})
+	objScript{objIndex=7, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+		sleep(8/15)
+		objAction(objIndex, 34, true)
+	end}
+	dialog("[STRAGO]: I didn't really quit![CLEAR]It's just that, well, the monster lives only on Ebot's Rock, which has been submerged for some time.[CLEAR]GUNGHO: You never could give me an honest answer.", {bottomOfScreen=true})
+	objScript{objIndex=7, block=true, cb=|objIndex|do
+		sleep(8/15)
+		objSetDir(objIndex, 2)
+		sleep(16/15)
+		objAction(objIndex, 32, false)
+		sleep(16/15)
+	end}
+	dialog("GUNGHO: What a buffoon!!", {bottomOfScreen=true})
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(6/4)
+	objScript{objIndex=7, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 1)
+		objMove(objIndex, 1, 2)
+	end}
+	mapFlagSet(376, true)
+	PartySetSolid()
+	PartyHideAllExceptLeaderAndGiveUserControl()
 end
-::_0b77e8::
-MoveToFaceUpAtNPC()
-objScript{objIndex=7, block=true, cb=|objIndex|do
-	objScrollTo(objIndex)
-end}
-objSetVisible(7, true)
-PartySetNotSolid()
-objScript{objIndex=7, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 3, 2)
-	objMove(objIndex, 0, 1)
-	objSetDir(objIndex, 1)
-end}
-dialog("[STRAGO]: G…Gungho?!", {bottomOfScreen=true})
-objScript{objIndex=28, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 3)
-end}
-dialog("GUNGHO: Is that you,\n[STRAGO]?\nHave you come back to hunt Hidon?", {bottomOfScreen=true})
-objScript{objIndex=7, block=true, cb=|objIndex|do
-	sleep(8/15)
-	objSetDir(objIndex, 2)
-	sleep(7/15)
-	objAction(objIndex, 32, false)
-	sleep(16/15)
-end}
-objScript{objIndex=28, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 3, 1)
-	sleep(8/15)
-end}
-dialog("GUNGHO: He'll never change.\nThat's who he is!", {bottomOfScreen=true})
-dialog("When you were younger you hunted Hidon, the legendary monster. But you quit before you found it…", {bottomOfScreen=true})
-objScript{objIndex=7, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 1)
-	sleep(8/15)
-	objAction(objIndex, 34, true)
-end}
-dialog("[STRAGO]: I didn't really quit![CLEAR]It's just that, well, the monster lives only on Ebot's Rock, which has been submerged for some time.[CLEAR]GUNGHO: You never could give me an honest answer.", {bottomOfScreen=true})
-objScript{objIndex=7, block=true, cb=|objIndex|do
-	sleep(8/15)
-	objSetDir(objIndex, 2)
-	sleep(16/15)
-	objAction(objIndex, 32, false)
-	sleep(16/15)
-end}
-dialog("GUNGHO: What a buffoon!!", {bottomOfScreen=true})
-objScript{objIndex=28, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 1, 1)
-	objSetDir(objIndex, 2)
-end}
-sleep(6/4)
-objScript{objIndex=7, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 2, 1)
-	objMove(objIndex, 1, 2)
-end}
-mapFlagSet(376, true)
-PartySetSolid()
-PartyHideAllExceptLeaderAndGiveUserControl()
-end -- return
-::_0b7850::
-dialog("GUNGHO: What a buffoon!!", {bottomOfScreen=true})
-return
+
 map186_npc0=||do
 	dialog"We can't let the world become too peaceful!\nPeople are at their best when they're at war…[CLEAR]My colosseum will be a monument to war!\nIf I can ever get the help I need to finish it, that is!"
 end
@@ -53123,7 +53108,10 @@ map349_npc20=||do
 	_0b7d34()
 end
 map349_npc21=||do
-	if mapFlagGet(496) or not mapFlagGet(409) then goto _0b7d58 end
+	if mapFlagGet(496) or not mapFlagGet(409) then
+		dialog"……"
+		return
+	end
 	dialog"Are you okay?"
 	sleep(1)
 	dialog"[RELM]: I'm still a bit groggy…\n[PAUSE]But I'm okay. Interceptor always makes me happy!"
@@ -53157,9 +53145,6 @@ _0b7d34=||do
 		objSetDir(objIndex, 0)
 	end}
 end
-::_0b7d58::
-dialog"……"
-end -- return
 map344_touch13=map344_touch14:=map344_touch15:=||do
 	if not mapFlagGet(409) or mapFlagGet(503) then return end
 	mapFlagSet(503, true)
@@ -53177,18 +53162,7 @@ mapFlagSet(1382, false)
 mapFlagSet(1371, false)
 mapFlagSet(415, true)
 end -- return
-::_0b7d83::
-if mapFlagGet(415) then goto _0b7d8d end
-dialog"I saw a monster floating in the sky! It looked just like a fish."
-return
-::_0b7d8d::
-if mapFlagGet(163) then goto _0b7d97 end
-dialog"If you're looking for the man dressed all in black, he left for the colosseum."
-return
-::_0b7d97::
-dialog"One day, a man working for an aristocrat in Jidoor came and took that young woman back with him!"
-mapFlagSet(1392, true)
-return
+
 map276_touch43=||do
 	fadeOutSong{speed=32}
 	playSound(209)
@@ -64834,92 +64808,74 @@ map0_touch5=||do	-- worldScript
 	end
 end
 map345_touch0=||do
-	if mapFlagGet(164) then goto _0bd328 end
-	if mapFlagGet(156) then goto _0bd32f end
-	if not mapFlagGet(153) then return end
-	setMap{mapIndex=341, dir=2, pos={0x0e, 0x27}, useStartEvent=true}
+	if mapFlagGet(164) then
+		setMap{mapIndex=344, dir=2, pos={0x0e, 0x27}, useStartEvent=true}
+	elseif mapFlagGet(156) then
+		setMap{mapIndex=340, dir=2, pos={0x0e, 0x27}, useStartEvent=true}
+	elseif mapFlagGet(153) then
+		setMap{mapIndex=341, dir=2, pos={0x0e, 0x27}, useStartEvent=true}
+	end
 end
-::_0bd328::
-setMap{mapIndex=344, dir=2, pos={0x0e, 0x27}, useStartEvent=true}
-end -- return
-::_0bd32f::
-setMap{mapIndex=340, dir=2, pos={0x0e, 0x27}, useStartEvent=true}
-return
 map345_touch1=||do
-	if mapFlagGet(164) then goto _0bd34f end
-	if mapFlagGet(156) then goto _0bd356 end
-	if not mapFlagGet(153) then return end
-	setMap{mapIndex=341, dir=2, pos={0x14, 0x27}, useStartEvent=true}
+	if mapFlagGet(164) then
+		setMap{mapIndex=344, dir=2, pos={0x14, 0x27}, useStartEvent=true}
+	elseif mapFlagGet(156) then
+		setMap{mapIndex=340, dir=2, pos={0x14, 0x27}, useStartEvent=true}
+	elseif mapFlagGet(153) then
+		setMap{mapIndex=341, dir=2, pos={0x14, 0x27}, useStartEvent=true}
+	end
 end
-::_0bd34f::
-setMap{mapIndex=344, dir=2, pos={0x14, 0x27}, useStartEvent=true}
-end -- return
-::_0bd356::
-setMap{mapIndex=340, dir=2, pos={0x14, 0x27}, useStartEvent=true}
-return
 map346_touch0=||do
-	if mapFlagGet(164) then goto _0bd376 end
-	if mapFlagGet(156) then goto _0bd37d end
-	if not mapFlagGet(153) then return end
-	setMap{mapIndex=341, dir=2, pos={0x0c, 0x15}, useStartEvent=true}
+	if mapFlagGet(164) then
+		setMap{mapIndex=344, dir=2, pos={0x0c, 0x15}, useStartEvent=true}
+	elseif mapFlagGet(156) then
+		setMap{mapIndex=340, dir=2, pos={0x0c, 0x15}, useStartEvent=true}
+	elseif mapFlagGet(153) then
+		setMap{mapIndex=341, dir=2, pos={0x0c, 0x15}, useStartEvent=true}
+	end
 end
-::_0bd376::
-setMap{mapIndex=344, dir=2, pos={0x0c, 0x15}, useStartEvent=true}
-end -- return
-::_0bd37d::
-setMap{mapIndex=340, dir=2, pos={0x0c, 0x15}, useStartEvent=true}
-return
 map347_touch0=||do
-	if mapFlagGet(164) then goto _0bd39d end
-	if mapFlagGet(156) then goto _0bd3a4 end
-	if not mapFlagGet(153) then return end
-	setMap{mapIndex=341, dir=2, pos={0x1a, 0x27}, useStartEvent=true}
+	if mapFlagGet(164) then
+		setMap{mapIndex=344, dir=2, pos={0x1a, 0x27}, useStartEvent=true}
+	elseif mapFlagGet(156) then
+		setMap{mapIndex=340, dir=2, pos={0x1a, 0x27}, useStartEvent=true}
+	elseif mapFlagGet(153) then
+		setMap{mapIndex=341, dir=2, pos={0x1a, 0x27}, useStartEvent=true}
+	end
 end
-::_0bd39d::
-setMap{mapIndex=344, dir=2, pos={0x1a, 0x27}, useStartEvent=true}
-end -- return
-::_0bd3a4::
-setMap{mapIndex=340, dir=2, pos={0x1a, 0x27}, useStartEvent=true}
-return
+
 map348_touch0=||do
-	if mapFlagGet(164) then goto _0bd3c4 end
-	if mapFlagGet(156) then goto _0bd3cb end
-	if not mapFlagGet(153) then return end
-	setMap{mapIndex=341, dir=2, pos={0x10, 0x09}, useStartEvent=true}
+	if mapFlagGet(164) then
+		setMap{mapIndex=344, dir=2, pos={0x10, 0x09}, useStartEvent=true}
+	elseif mapFlagGet(156) then
+		setMap{mapIndex=340, dir=2, pos={0x10, 0x09}, useStartEvent=true}
+	elseif mapFlagGet(153) then
+		setMap{mapIndex=341, dir=2, pos={0x10, 0x09}, useStartEvent=true}
+	end
 end
-::_0bd3c4::
-setMap{mapIndex=344, dir=2, pos={0x10, 0x09}, useStartEvent=true}
-end -- return
-::_0bd3cb::
-setMap{mapIndex=340, dir=2, pos={0x10, 0x09}, useStartEvent=true}
-return
-::_0bd3d2::
-if mapFlagGet(164) then goto _0bd3e5 end
-if mapFlagGet(156) then goto _0bd3ec end
-setMap{mapIndex=341, dir=2, pos={0x1d, 0x0f}, useStartEvent=true}
-return
-::_0bd3e5::
-setMap{mapIndex=344, dir=2, pos={0x1d, 0x0f}, useStartEvent=true}
-return
-::_0bd3ec::
-setMap{mapIndex=340, dir=2, pos={0x1d, 0x0f}, useStartEvent=true}
-return
+
 map350_touch0=||do
-	if mapFlagGet(164) then goto _0bd40c end
-	if mapFlagGet(156) then goto _0bd413 end
-	if not mapFlagGet(153) then return end
-	setMap{mapIndex=341, dir=2, pos={0x28, 0x20}, useStartEvent=true}
+	if mapFlagGet(164) then
+		setMap{mapIndex=344, dir=2, pos={0x28, 0x20}, useStartEvent=true}
+	elseif mapFlagGet(156) then
+		setMap{mapIndex=340, dir=2, pos={0x28, 0x20}, useStartEvent=true}
+	elseif mapFlagGet(153) then
+		setMap{mapIndex=341, dir=2, pos={0x28, 0x20}, useStartEvent=true}
+	end
 end
-::_0bd40c::
-setMap{mapIndex=344, dir=2, pos={0x28, 0x20}, useStartEvent=true}
-end -- return
-::_0bd413::
-setMap{mapIndex=340, dir=2, pos={0x28, 0x20}, useStartEvent=true}
-return
+
 map343_start=||do
 	_0bd65f()
 	if mapFlagGet(144) then return end
-	if not mapFlagGet(142) then goto _0bd51e end
+	if not mapFlagGet(142) then
+		--_0bd51e
+		setMapLayer{layer=1, x=35, y=21, w=1, h=1, data={240}}
+		setMapLayer{layer=1, x=34, y=12, w=14, h=13, data={240, 147, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 72, 194, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 88, 187, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 187, 69, 49, 49, 49, 192, 193, 71, 71, 71, 49, 49, 49, 70, 240, 85, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 86, 240, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 102, 240, 69, 66, 67, 68, 72, 71, 5, 71, 71, 66, 67, 68, 70, 240, 85, 71, 71, 71, 56, 55, 21, 55, 55, 71, 71, 71, 86, 240, 101, 162, 37, 38, 88, 34, 35, 36, 87, 37, 38, 121, 102, 240, 240, 178, 53, 54, 226, 50, 51, 52, 226, 53, 54, 137, 187, 240, 240, 240, 240, 241, 242, 226, 226, 226, 242, 243, 197, 197, 240, 240, 240, 240, 240, 240, 240, 241, 226, 243, 240, 6, 64, 64, 6, 240, 240, 240, 240, 240, 240, 240, 224, 240, 240, 240, 6, 6, 240}}
+		setMapLayer{layer=1, x=48, y=15, w=1, h=6, data={240, 240, 240, 240, 240, 240}}
+		setMapLayer{layer=2, x=36, y=12, w=11, h=10, data={38, 8, 38, 27, 38, 38, 38, 38, 38, 8, 38, 23, 24, 20, 43, 20, 20, 20, 20, 20, 24, 25, 5, 24, 9, 12, 12, 12, 12, 12, 7, 24, 6, 39, 24, 41, 38, 38, 38, 38, 38, 39, 24, 41, 28, 24, 20, 20, 26, 20, 26, 20, 20, 24, 6, 44, 40, 9, 11, 42, 11, 42, 12, 7, 40, 41, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 70, 70, 70, 38, 38, 38, 38}}
+		refreshMapLayerChanges()
+		return
+	end
 	objSetVisible(17, false)
 	setMapLayer{layer=1, x=38, y=23, w=6, h=2, data={240, 240, 241, 226, 243, 240, 240, 240, 240, 224, 240, 240}}
 	setMapLayer{layer=1, x=36, y=18, w=2, h=3, data={192, 67, 162, 71, 18, 136}}
@@ -64975,39 +64931,14 @@ map343_start=||do
 		until false
 	end}
 end
-::_0bd51e::
-setMapLayer{layer=1, x=35, y=21, w=1, h=1, data={240}}
-setMapLayer{layer=1, x=34, y=12, w=14, h=13, data={240, 147, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 72, 194, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 88, 187, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 187, 69, 49, 49, 49, 192, 193, 71, 71, 71, 49, 49, 49, 70, 240, 85, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 86, 240, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 102, 240, 69, 66, 67, 68, 72, 71, 5, 71, 71, 66, 67, 68, 70, 240, 85, 71, 71, 71, 56, 55, 21, 55, 55, 71, 71, 71, 86, 240, 101, 162, 37, 38, 88, 34, 35, 36, 87, 37, 38, 121, 102, 240, 240, 178, 53, 54, 226, 50, 51, 52, 226, 53, 54, 137, 187, 240, 240, 240, 240, 241, 242, 226, 226, 226, 242, 243, 197, 197, 240, 240, 240, 240, 240, 240, 240, 241, 226, 243, 240, 6, 64, 64, 6, 240, 240, 240, 240, 240, 240, 240, 224, 240, 240, 240, 6, 6, 240}}
-setMapLayer{layer=1, x=48, y=15, w=1, h=6, data={240, 240, 240, 240, 240, 240}}
-setMapLayer{layer=2, x=36, y=12, w=11, h=10, data={38, 8, 38, 27, 38, 38, 38, 38, 38, 8, 38, 23, 24, 20, 43, 20, 20, 20, 20, 20, 24, 25, 5, 24, 9, 12, 12, 12, 12, 12, 7, 24, 6, 39, 24, 41, 38, 38, 38, 38, 38, 39, 24, 41, 28, 24, 20, 20, 26, 20, 26, 20, 20, 24, 6, 44, 40, 9, 11, 42, 11, 42, 12, 7, 40, 41, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 70, 70, 70, 38, 38, 38, 38}}
-refreshMapLayerChanges()
-end -- return
-_0bd65f=||do
-	if mapFlagGet(164) then goto _0bd68b end
-	if mapFlagGet(156) then goto _0bd688 end
-	if mapFlagGet(394) then goto _0bd685 end
-	if mapFlagGet(459) then goto _0bd682 end
-	if mapFlagGet(144) or not mapFlagGet(142) then goto _0bd68b end
-	playSong(74)
-end
-::_0bd682::
-playSong(15)
-end -- return
-::_0bd685::
-playSong(22)
-return
-::_0bd688::
-playSong(29)
-return
-::_0bd68b::
-playSong(8)
-return
+
 map345_start=||do
 	_0bd65f()
 	if mapFlagGet(144) then return end
 	if not mapFlagGet(142) then return end
 	_0b6a03()
 end
+
 map346_start=||do
 	_0bd65f()
 	if mapFlagGet(144) then return end
@@ -65040,61 +64971,78 @@ map350_start=||do
 	_0b6a03()
 end
 map345_npc0=||do
-	if mapFlagGet(164) then goto _0b7552 end
-	if not mapFlagGet(125) then goto _0bd801 end
-	openShopMenu(33)
+	if mapFlagGet(164) then
+		openShopMenu(72)
+	elseif not mapFlagGet(125) then
+		return _0bd801()
+	else
+		openShopMenu(33)
+	end
 end
 map345_npc1=||do
-	if mapFlagGet(164) then goto _0b7555 end
-	if not mapFlagGet(125) then goto _0bd801 end
-	openShopMenu(34)
+	if mapFlagGet(164) then
+		openShopMenu(73)
+	elseif not mapFlagGet(125) then
+		return _0bd801()
+	else
+		openShopMenu(34)
+	end
 end
 map347_npc0=||do
-	if mapFlagGet(164) then goto _0b7558 end
-	if not mapFlagGet(125) then goto _0bd801 end
-	openShopMenu(35)
+	if mapFlagGet(164) then
+		openShopMenu(74)
+	elseif not mapFlagGet(125) then
+		return _0bd801()
+	else
+		openShopMenu(35)
+	end
 end
+
 map346_npc0=||do
-	if not mapFlagGet(141) or not mapFlagGet(125) then goto _0bd769 end
-	if mapFlagGet(144) then goto _0bd75e end
-	if mapFlagGet(142) then goto _0bd7e1 end
-	dialog("1 GP per night.\nWhy not relax for a spell?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-	callForDialogResult(_0bd7ac, Return)
+	if not mapFlagGet(141) or not mapFlagGet(125) then
+		dialog("You're strangers…[CLEAR]1500 GP if you wanna stay.\n[PROMPT] (Well, okay.)\n[PROMPT] (No way!)", {bottomOfScreen=true})
+		callForDialogResult(
+			||do
+				takeGP(1500)
+				if mapFlagGet(446) then goto NotEnoughGP end
+				objScript{objIndex=49, block=true, cb=|objIndex|do
+					objSetSpeed(objIndex, 3)
+					objMove(objIndex, 3, 3)
+					objMove(objIndex, 0, 2)
+					objMove(objIndex, 3, 5)
+					objMove(objIndex, 2, 1)
+					objMove(objIndex, 3, 3)
+					objSetDir(objIndex, 2)
+				end}
+				InnNormal()
+				setMap{mapIndex=346, zUpper=true, dir=2, pos={0x0d, 0x10}, noFadeIn=true, async=true}
+				objScript{objIndex=49, block=true, cb=|objIndex|do
+					objSetPos(objIndex, 15, 14)
+					objSetDir(objIndex, 2)
+				end}
+				InnFadeIn()
+			end,
+			||do end
+		)
+	elseif mapFlagGet(144) then
+		dialog("1 GP per night.\nWhy not relax for a spell?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
+		callForDialogResult(assert(_0bd7ac), Return)
+	elseif mapFlagGet(142) then
+		dialog("FIRE!!", {bottomOfScreen=true})
+	else
+		dialog("1 GP per night.\nWhy not relax for a spell?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
+		callForDialogResult(assert(assert(_0bd7ac)), assert(Return))
+	end
 end
-::_0bd75e::
-dialog("1 GP per night.\nWhy not relax for a spell?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-callForDialogResult(_0bd7ac, Return)
-end -- return
-::_0bd769::
-dialog("You're strangers…[CLEAR]1500 GP if you wanna stay.\n[PROMPT] (Well, okay.)\n[PROMPT] (No way!)", {bottomOfScreen=true})
-callForDialogResult(
-	||do
-		takeGP(1500)
-		if mapFlagGet(446) then goto NotEnoughGP end
-		objScript{objIndex=49, block=true, cb=|objIndex|do
-			objSetSpeed(objIndex, 3)
-			objMove(objIndex, 3, 3)
-			objMove(objIndex, 0, 2)
-			objMove(objIndex, 3, 5)
-			objMove(objIndex, 2, 1)
-			objMove(objIndex, 3, 3)
-			objSetDir(objIndex, 2)
-		end}
-		InnNormal()
-		setMap{mapIndex=346, zUpper=true, dir=2, pos={0x0d, 0x10}, noFadeIn=true, async=true}
-		objScript{objIndex=49, block=true, cb=|objIndex|do
-			objSetPos(objIndex, 15, 14)
-			objSetDir(objIndex, 2)
-		end}
-		InnFadeIn()
-	end,
-	||do end
-)
-return
+
 map350_npc0=||do
-	if mapFlagGet(164) then goto _0b755b end
-	if not mapFlagGet(125) then goto _0bd801 end
-	openShopMenu(45)
+	if mapFlagGet(164) then
+		openShopMenu(75)
+	elseif not mapFlagGet(125) then
+		return _0bd801()
+	else
+		openShopMenu(45)
+	end
 end
 _0bd7ac=||do
 	takeGP(1)
@@ -65108,8 +65056,254 @@ _0bd7ac=||do
 		objMove(objIndex, 3, 3)
 		objSetDir(objIndex, 2)
 	end}
-	if mapFlagGet(144) then goto InnNoDream end
-	if mapFlagGet(141) then goto _0bdcc7 end
+	if mapFlagGet(144) then return InnNoDream() end
+	if mapFlagGet(141) then
+		--_0bdcc7
+		mapFlagSet(1287, true)
+		SetPartyForCharFlag()
+		partySetChars(1, 3, 0, 255)
+		sortObjects()
+		createObj(18)
+		objSetVisible(18, true)
+		PartySetNotSolid()
+		objSetSolid(18, false)
+		setScreenLocked(true)
+		objScript{objIndex=1, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMoveDiag(objIndex, 4)
+			objMove(objIndex, 1, 1)
+		end}
+		objScript{objIndex=3, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMoveDiag(objIndex, 11)
+			objMove(objIndex, 3, 1)
+		end}
+		objScript{objIndex=0, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMoveDiag(objIndex, 7)
+			objMove(objIndex, 1, 1)
+		end}
+		objScript{objIndex=18, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 3, 3)
+			objMove(objIndex, 0, 2)
+		end}
+		fadeOut()
+		waitForFade()
+		sleep(4/4)
+		_0acfbd()
+		playSong(184)
+		waitForSPC{port=3}
+		playSong(0)
+		charSetParty(3, 0)
+		sortObjects()
+		createObj(17)
+		objSetVisible(17, true)
+		_0b6a03()
+		fadeIn()
+		sleep(5/4)
+		playSound(44)
+		sleep(5/4)
+		objScript{objIndex=17, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objMove(objIndex, 3, 2)
+		end}
+		objScript{objIndex=17, block=true, cb=|objIndex|do
+			objAction(objIndex, 13, false)
+		end}
+		objScript{objIndex=17, block=true, cb=|objIndex|do
+			objAction(objIndex, 12, false)
+		end}
+		objScript{objIndex=17, block=true, cb=|objIndex|do
+			objAction(objIndex, 13, false)
+		end}
+		objScript{objIndex=17, block=true, cb=|objIndex|do
+			objAction(objIndex, 12, false)
+		end}
+		objScript{objIndex=17, block=true, cb=|objIndex|do
+			objAction(objIndex, 13, false)
+		end}
+		objScript{objIndex=17, block=true, cb=|objIndex|do
+			objAction(objIndex, 12, false)
+		end}
+		objScript{objIndex=1, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			changeLayerPriority(2)
+			objDisableAnimation(objIndex)
+			objAction(objIndex, 31, false)
+			sleep(1/15)
+			objJumpHigh(objIndex)
+			objMove(objIndex, 3, 1)
+			objAction(objIndex, 40, false)
+			objJump(objIndex)
+			objMove(objIndex, 3, 1)
+			objEnableAnimation(objIndex)
+		end}
+		sleep(3/4)
+		playSound(199)
+		sleep(1/2)
+		objWaitFor(1)
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			changeLayerPriority(0)
+			objAction(objIndex, 35, false)
+			sleep(1/15)
+			objAction(objIndex, 35, true)
+			sleep(1/15)
+			objAction(objIndex, 35, false)
+			sleep(1/15)
+			objAction(objIndex, 35, true)
+			sleep(1/15)
+			objAction(objIndex, 35, false)
+			sleep(1/15)
+			objAction(objIndex, 35, true)
+			sleep(1/15)
+			objSetDir(objIndex, 2)
+		end}
+		sleep(1/2)
+		objScript{objIndex=17, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 3)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=17, cb=|objIndex|do
+			repeat
+				objAction(objIndex, 23, false)
+				sleep(1/15)
+				objSetDir(objIndex, 0)
+				sleep(1/15)
+			until false
+		end}
+		dialog"[STRAGO]: This is awful!\n[RELM]…she's…"
+		objScript{objIndex=0, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 3, 1)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=18, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objMoveDiag(objIndex, 2)
+			objSetDir(objIndex, 1)
+		end}
+		sleep(3/4)
+		objScript{objIndex=17, cb=|objIndex|do
+			repeat
+				objAction(objIndex, 22, false)
+				sleep(1/15)
+				objSetDir(objIndex, 2)
+				sleep(1/15)
+			until false
+		end}
+		dialog"[TERRA]: [RELM]'s in danger?\n[STRAGO]: Yes![CLEAR]She was at a neighbor's house when a fire broke out. I won't be able to stand it if something happens to her!"
+		sleep(1/4)
+		objScript{objIndex=17, cb=|objIndex|do
+			repeat
+				objAction(objIndex, 23, false)
+				sleep(1/15)
+				objSetDir(objIndex, 0)
+				sleep(1/15)
+			until false
+		end}
+		dialog"[STRAGO]: Please!\nWon't you help?!"
+		sleep(1/2)
+		objScript{objIndex=17, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 1, 3)
+			objMoveDiag(objIndex, 0)
+			objMove(objIndex, 1, 3)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMove(objIndex, 2, 5)
+		end}
+		objScript{objIndex=0, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			sleep(3/15)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMoveDiag(objIndex, 0)
+			objMove(objIndex, 1, 3)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMove(objIndex, 2, 5)
+		end}
+		objScript{objIndex=18, cb=|objIndex|do
+			sleep(4/15)
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 2, 7)
+		end}
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			sleep(6/15)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 1, 3)
+			sleep(2/15)
+			objSetDir(objIndex, 3)
+			objMove(objIndex, 3, 3)
+			objMove(objIndex, 0, 2)
+			objSetDir(objIndex, 3)
+		end}
+		dialog("[LOCKE]: [SHADOW]!", {bottomOfScreen=true})
+		sleep(1/2)
+		objScript{objIndex=3, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 1)
+		end}
+		sleep(1)
+		objScript{objIndex=3, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+		end}
+		sleep(10/4)
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 1, 3)
+			objMoveDiag(objIndex, 0)
+			objMove(objIndex, 1, 4)
+			objMove(objIndex, 2, 2)
+			objMoveDiag(objIndex, 1)
+			objMove(objIndex, 2, 4)
+		end}
+		PartyHideAllExceptLeaderAndGiveUserControl()
+		setUserControl(false)
+		playSound(44)
+		sleep(2)
+		mapFlagSet(400, true)
+		mapFlagSet(142, true)
+		objScript{objIndex=3, block=true, cb=|objIndex|do
+			objMove(objIndex, 1, 1)
+			objSetDir(objIndex, 2)
+			sleep(6/15)
+			objAction(objIndex, 32, false)
+			sleep(4/15)
+			objSetDir(objIndex, 2)
+		end}
+		dialog("[SHADOW]: Interceptor…\n[PAUSE]Where are you?!", {bottomOfScreen=true})
+		sleep(1)
+		fadeOut(8)
+		waitForFade()
+		objSetVisible(3, false)
+		deleteObj(3)
+		sortObjects()
+		mapFlagSet(755, false)
+		setScreenLocked(false)
+		PartySetSolid()
+		objSetSolid(18, true)
+		mapFlagSet(1304, false)
+		mapFlagSet(1287, false)
+		mapFlagSet(1288, true)
+		mapFlagSet(1379, false)
+		mapFlagSet(1289, true)
+		setMap{mapIndex=343, dir=2, pos={0x0c, 0x15}, noFadeIn=true, useStartEvent=true, async=true}
+		objSetVisible(17, false)
+		sortObjects()
+		fadeIn(8)
+		setUserControl(true)
+		return
+	end
 	InnNormal()
 	setMap{mapIndex=346, zUpper=true, dir=2, pos={0x0d, 0x10}, noFadeIn=true, async=true}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -65118,88 +65312,91 @@ _0bd7ac=||do
 	end}
 	InnFadeIn()
 end
-::_0bd7e1::
-dialog("FIRE!!", {bottomOfScreen=true})
-end -- return
+
+-- 343, 348
+_0bd87b=||do
+	dialog"FIRE!!"
+end
+
 map343_npc0=map343_npc21:=map343_npc22:=||do
-	if mapFlagGet(144) then goto _0bd883 end
-	if not mapFlagGet(125) then goto _0bd801 end
-	if mapFlagGet(400) then goto _0bd87b end
-	if mapFlagGet(141) then goto _0bd87f end
-	dialog"Espers? What in blazes are they? If they're animals, talk to the old guy that lives on the edge of town."
+	if mapFlagGet(144) then
+		dialog"[STRAGO] is a Blue Mage by training. He can memorize the attacks of monsters he has fought…"
+	elseif not mapFlagGet(125) then
+		return _0bd801()
+	elseif mapFlagGet(400) then
+		return _0bd87b()
+	elseif mapFlagGet(141) then
+		dialog"Old man [STRAGO] looks like he's on his last legs, but he used to be a powerful warrior."
+	else
+		dialog"Espers? What in blazes are they? If they're animals, talk to the old guy that lives on the edge of town."
+	end
 end
-::_0bd801::
-dialog("I've never seen you before.", {bottomOfScreen=true})
-end -- return
+
 map343_npc10=map348_npc0:=||do
-	if not mapFlagGet(125) then goto _0bd801 end
-	if mapFlagGet(144) then goto _0bd81b end
-	if mapFlagGet(400) then goto _0bd87b end
-	dialog"MAYOR: Welcome, welcome!\n[PAUSE]Magic…? What is this “magic”?"
+	if not mapFlagGet(125) then
+		return _0bd801()
+	elseif mapFlagGet(144) then
+		dialog"MAYOR: No one is to divulge that we are able to use magic!"
+	elseif mapFlagGet(400) then
+		return _0bd87b()
+	else
+		dialog"MAYOR: Welcome, welcome!\n[PAUSE]Magic…? What is this “magic”?"
+	end
 end
-::_0bd81b::
-dialog"MAYOR: No one is to divulge that we are able to use magic!"
-end -- return
+
+-- called by 343, 347
+_0bd82f=||do
+	dialog"…… [PAUSE]Right!"
+end
+
 map343_npc1=||do
-	if not mapFlagGet(125) then goto _0bd82f end
-	if mapFlagGet(400) then goto _0bd87b end
-	dialog"Oh, wow!!!\nStrangers!!"
+	if not mapFlagGet(125) then
+		return _0bd82f()
+	elseif mapFlagGet(400) then
+		return _0bd87b()
+	else
+		dialog"Oh, wow!!!\nStrangers!!"
+	end
 end
-::_0bd82f::
-dialog"…… [PAUSE]Right!"
-end -- return
+
 map343_npc2=||do
-	if mapFlagGet(145) then goto _0bd84b end
-	if not mapFlagGet(141) or not mapFlagGet(125) then goto _0bd84f end
-	if mapFlagGet(400) then goto _0bd87b end
-	dialog"Have you talked to old man [STRAGO]? Do so, and the inn keeper may be more reasonable."
+	if mapFlagGet(145) then
+		dialog"Use rods as items during battle for some amazing results![CLEAR]Only problem is they break after being used once!"
+	elseif not mapFlagGet(141) or not mapFlagGet(125) then
+		dialog"For some reason the inn keeper doesn't like strangers!"
+	elseif mapFlagGet(400) then
+		return _0bd87b()
+	else
+		dialog"Have you talked to old man [STRAGO]? Do so, and the inn keeper may be more reasonable."
+	end
 end
-::_0bd84b::
-dialog"Use rods as items during battle for some amazing results![CLEAR]Only problem is they break after being used once!"
-end -- return
-::_0bd84f::
-dialog"For some reason the inn keeper doesn't like strangers!"
-return
+
 map343_npc3=||do
-	if not mapFlagGet(125) then goto _0bd86f end
-	if mapFlagGet(144) then goto _0bd873 end
-	if mapFlagGet(400) then goto _0bd877 end
-	if mapFlagGet(141) then goto _0bd887 end
-	dialog"Ha!\nNo admittance!"
+	if not mapFlagGet(125) then
+		dialog"Get outta the way!"
+	elseif mapFlagGet(144) then
+		dialog"My house burned down!"
+	elseif mapFlagGet(400) then
+		dialog"Waaah…my beautiful house…!"
+	elseif mapFlagGet(141) then
+		dialog"Have you met little [RELM]? She loves to paint pictures! Wonder if she'd do my portrait?"
+	else
+		dialog"Ha!\nNo admittance!"
+	end
 end
-::_0bd86f::
-dialog"Get outta the way!"
-end -- return
-::_0bd873::
-dialog"My house burned down!"
-return
-::_0bd877::
-dialog"Waaah…my beautiful house…!"
-return
-::_0bd87b::
-dialog"FIRE!!"
-return
-::_0bd87f::
-dialog"Old man [STRAGO] looks like he's on his last legs, but he used to be a powerful warrior."
-return
-::_0bd883::
-dialog"[STRAGO] is a Blue Mage by training. He can memorize the attacks of monsters he has fought…"
-return
-::_0bd887::
-dialog"Have you met little [RELM]? She loves to paint pictures! Wonder if she'd do my portrait?"
-return
+
 map347_npc1=||do
-	if not mapFlagGet(125) then goto _0bd82f end
-	if mapFlagGet(141) then goto _0bd89b end
-	dialog"Listen, I have to tell you… [PAUSE]\nNaaah…never mind."
+	if not mapFlagGet(125) then
+		return _0bd82f()
+	elseif mapFlagGet(141) then
+		dialog"Actually, [RELM] isn't [STRAGO]'s real grandchild.[CLEAR]I heard she's his friend's daughter."
+	else
+		dialog"Listen, I have to tell you… [PAUSE]\nNaaah…never mind."
+	end
 end
-::_0bd89b::
-dialog"Actually, [RELM] isn't [STRAGO]'s real grandchild.[CLEAR]I heard she's his friend's daughter."
-end -- return
+
 map343_touch0=||do
-	if not mapFlagGet(125) then return end
-	if mapFlagGet(139) then return end
-	if mapFlagGet(142) then return end
+	if not mapFlagGet(125) or mapFlagGet(139) or mapFlagGet(142) then return end
 	mapFlagSet(1286, true)
 	sortObjects()
 	createObj(22)
@@ -65245,10 +65442,9 @@ map343_touch0=||do
 	mapFlagSet(139, true)
 	mapFlagSet(1286, false)
 end
+
 map343_touch1=||do
-	if not mapFlagGet(125) then return end
-	if mapFlagGet(140) then return end
-	if mapFlagGet(142) then return end
+	if not mapFlagGet(125) or mapFlagGet(140) or mapFlagGet(142) then return end
 	mapFlagSet(1286, true)
 	sortObjects()
 	createObj(23)
@@ -65328,11 +65524,12 @@ map343_touch1=||do
 	sortObjects()
 	mapFlagSet(1286, false)
 end
-::_0bd97e::
-dialog("And who might YOU be?", {bottomOfScreen=true})
-end -- return
+
 map349_npc0=||do
-	if not mapFlagGet(125) then goto _0bd97e end
+	if not mapFlagGet(125) then
+		dialog("And who might YOU be?", {bottomOfScreen=true})
+		return
+	end
 	mapFlagSet(1283, true)
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -65877,251 +66074,7 @@ end
 map349_npc5=||do
 	dialog"[RELM]: What a fuddy duddy…"
 end
-::_0bdcc7::
-mapFlagSet(1287, true)
-SetPartyForCharFlag()
-partySetChars(1, 3, 0, 255)
-sortObjects()
-createObj(18)
-objSetVisible(18, true)
-PartySetNotSolid()
-objSetSolid(18, false)
-setScreenLocked(true)
-objScript{objIndex=1, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMoveDiag(objIndex, 4)
-	objMove(objIndex, 1, 1)
-end}
-objScript{objIndex=3, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMoveDiag(objIndex, 11)
-	objMove(objIndex, 3, 1)
-end}
-objScript{objIndex=0, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMoveDiag(objIndex, 7)
-	objMove(objIndex, 1, 1)
-end}
-objScript{objIndex=18, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 3, 3)
-	objMove(objIndex, 0, 2)
-end}
-fadeOut()
-waitForFade()
-sleep(4/4)
-_0acfbd()
-playSong(184)
-waitForSPC{port=3}
-playSong(0)
-charSetParty(3, 0)
-sortObjects()
-createObj(17)
-objSetVisible(17, true)
-_0b6a03()
-fadeIn()
-sleep(5/4)
-playSound(44)
-sleep(5/4)
-objScript{objIndex=17, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMoveDiag(objIndex, 3)
-	objMoveDiag(objIndex, 3)
-	objMoveDiag(objIndex, 3)
-	objMoveDiag(objIndex, 3)
-	objMoveDiag(objIndex, 3)
-	objMove(objIndex, 3, 2)
-end}
-objScript{objIndex=17, block=true, cb=|objIndex|do
-	objAction(objIndex, 13, false)
-end}
-objScript{objIndex=17, block=true, cb=|objIndex|do
-	objAction(objIndex, 12, false)
-end}
-objScript{objIndex=17, block=true, cb=|objIndex|do
-	objAction(objIndex, 13, false)
-end}
-objScript{objIndex=17, block=true, cb=|objIndex|do
-	objAction(objIndex, 12, false)
-end}
-objScript{objIndex=17, block=true, cb=|objIndex|do
-	objAction(objIndex, 13, false)
-end}
-objScript{objIndex=17, block=true, cb=|objIndex|do
-	objAction(objIndex, 12, false)
-end}
-objScript{objIndex=1, cb=|objIndex|do
-	objSetSpeed(objIndex, 1)
-	changeLayerPriority(2)
-	objDisableAnimation(objIndex)
-	objAction(objIndex, 31, false)
-	sleep(1/15)
-	objJumpHigh(objIndex)
-	objMove(objIndex, 3, 1)
-	objAction(objIndex, 40, false)
-	objJump(objIndex)
-	objMove(objIndex, 3, 1)
-	objEnableAnimation(objIndex)
-end}
-sleep(3/4)
-playSound(199)
-sleep(1/2)
-objWaitFor(1)
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	changeLayerPriority(0)
-	objAction(objIndex, 35, false)
-	sleep(1/15)
-	objAction(objIndex, 35, true)
-	sleep(1/15)
-	objAction(objIndex, 35, false)
-	sleep(1/15)
-	objAction(objIndex, 35, true)
-	sleep(1/15)
-	objAction(objIndex, 35, false)
-	sleep(1/15)
-	objAction(objIndex, 35, true)
-	sleep(1/15)
-	objSetDir(objIndex, 2)
-end}
-sleep(1/2)
-objScript{objIndex=17, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 2, 2)
-	objMove(objIndex, 3, 3)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=17, cb=|objIndex|do
-	repeat
-		objAction(objIndex, 23, false)
-		sleep(1/15)
-		objSetDir(objIndex, 0)
-		sleep(1/15)
-	until false
-end}
-dialog"[STRAGO]: This is awful!\n[RELM]…she's…"
-objScript{objIndex=0, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 3, 1)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=18, cb=|objIndex|do
-	objSetSpeed(objIndex, 1)
-	objMoveDiag(objIndex, 2)
-	objSetDir(objIndex, 1)
-end}
-sleep(3/4)
-objScript{objIndex=17, cb=|objIndex|do
-	repeat
-		objAction(objIndex, 22, false)
-		sleep(1/15)
-		objSetDir(objIndex, 2)
-		sleep(1/15)
-	until false
-end}
-dialog"[TERRA]: [RELM]'s in danger?\n[STRAGO]: Yes![CLEAR]She was at a neighbor's house when a fire broke out. I won't be able to stand it if something happens to her!"
-sleep(1/4)
-objScript{objIndex=17, cb=|objIndex|do
-	repeat
-		objAction(objIndex, 23, false)
-		sleep(1/15)
-		objSetDir(objIndex, 0)
-		sleep(1/15)
-	until false
-end}
-dialog"[STRAGO]: Please!\nWon't you help?!"
-sleep(1/2)
-objScript{objIndex=17, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 1, 3)
-	objMoveDiag(objIndex, 0)
-	objMove(objIndex, 1, 3)
-	objMoveDiag(objIndex, 1)
-	objMoveDiag(objIndex, 1)
-	objMove(objIndex, 2, 5)
-end}
-objScript{objIndex=0, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	sleep(3/15)
-	objMove(objIndex, 0, 2)
-	objMove(objIndex, 1, 2)
-	objMoveDiag(objIndex, 0)
-	objMove(objIndex, 1, 3)
-	objMoveDiag(objIndex, 1)
-	objMoveDiag(objIndex, 1)
-	objMove(objIndex, 2, 5)
-end}
-objScript{objIndex=18, cb=|objIndex|do
-	sleep(4/15)
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 2, 7)
-end}
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	sleep(6/15)
-	objMove(objIndex, 2, 2)
-	objMove(objIndex, 1, 3)
-	sleep(2/15)
-	objSetDir(objIndex, 3)
-	objMove(objIndex, 3, 3)
-	objMove(objIndex, 0, 2)
-	objSetDir(objIndex, 3)
-end}
-dialog("[LOCKE]: [SHADOW]!", {bottomOfScreen=true})
-sleep(1/2)
-objScript{objIndex=3, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 1)
-end}
-sleep(1)
-objScript{objIndex=3, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 3)
-end}
-sleep(10/4)
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 2, 2)
-	objMove(objIndex, 1, 3)
-	objMoveDiag(objIndex, 0)
-	objMove(objIndex, 1, 4)
-	objMove(objIndex, 2, 2)
-	objMoveDiag(objIndex, 1)
-	objMove(objIndex, 2, 4)
-end}
-PartyHideAllExceptLeaderAndGiveUserControl()
-setUserControl(false)
-playSound(44)
-sleep(2)
-mapFlagSet(400, true)
-mapFlagSet(142, true)
-objScript{objIndex=3, block=true, cb=|objIndex|do
-	objMove(objIndex, 1, 1)
-	objSetDir(objIndex, 2)
-	sleep(6/15)
-	objAction(objIndex, 32, false)
-	sleep(4/15)
-	objSetDir(objIndex, 2)
-end}
-dialog("[SHADOW]: Interceptor…\n[PAUSE]Where are you?!", {bottomOfScreen=true})
-sleep(1)
-fadeOut(8)
-waitForFade()
-objSetVisible(3, false)
-deleteObj(3)
-sortObjects()
-mapFlagSet(755, false)
-setScreenLocked(false)
-PartySetSolid()
-objSetSolid(18, true)
-mapFlagSet(1304, false)
-mapFlagSet(1287, false)
-mapFlagSet(1288, true)
-mapFlagSet(1379, false)
-mapFlagSet(1289, true)
-setMap{mapIndex=343, dir=2, pos={0x0c, 0x15}, noFadeIn=true, useStartEvent=true, async=true}
-objSetVisible(17, false)
-sortObjects()
-fadeIn(8)
-setUserControl(true)
-end -- return
+
 map343_npc4=||do
 	_0acab3()
 	SetPartyForCharFlag()
@@ -68380,7 +68333,20 @@ map351_touch2=||do
 	objWaitFor(23)
 end
 map349_touch0=||do
-	if mapFlagGet(153) then goto _0bd3d2 end
+	if mapFlagGet(153) then
+		--_0bd3d2
+		if not mapFlagGet(164) then
+			if mapFlagGet(156) then goto _0bd3ec end
+			setMap{mapIndex=341, dir=2, pos={0x1d, 0x0f}, useStartEvent=true}
+			return
+		end
+		--_0bd3e5
+		setMap{mapIndex=344, dir=2, pos={0x1d, 0x0f}, useStartEvent=true}
+		return
+::_0bd3ec::
+		setMap{mapIndex=340, dir=2, pos={0x1d, 0x0f}, useStartEvent=true}
+		return
+	end
 	if mapFlagGet(146) then return end
 	if not mapFlagGet(145) then return end
 	fadeOut()
@@ -73166,7 +73132,14 @@ map341_npc17=||do
 	mapFlagSet(761, true)
 	mapFlagSet(763, true)
 	mapFlagSet(758, true)
-	_0c0935()
+
+	--_0c0935
+	if mapFlagGet(762) then
+		mapFlagSet(762, false)
+		objSetFullHPMP(10)
+		mapFlagSet(762, true)
+	end
+
 	objStatusAnd(3, 0x0000)
 	mapFlagSet(460, false)
 	mapFlagSet(157, true)
@@ -73190,11 +73163,15 @@ map341_npc17=||do
 	end}
 	endScript()
 end
-_0c0935=||do
-	if not mapFlagGet(762) then return end
-	mapFlagSet(762, false)
-	objSetFullHPMP(10)
-	mapFlagSet(762, true)
+
+-- only called by map341
+local _0c0960=||do
+	if mapFlagGet(155) or not mapFlagGet(394) then return end
+	dialog"M.TEK TROOPER: General Leo, prepare yourself!"
+	eventBattle{eventBattleOptionsIndex=75, background=63}
+	PostBattle()
+	fadeIn()
+	dialog"LEO: No.\nI won't let this happen!"
 end
 map341_touch0=map341_touch1:=map341_touch2:=map341_touch3:=map341_touch4:=map341_touch5:=map341_npc6:=||do
 	_0c0960()
@@ -73217,33 +73194,43 @@ map341_touch12=map341_touch13:=map341_touch14:=map341_touch15:=map341_npc8:=||do
 		objMove(objIndex, 2, 1)
 	end}
 end
-_0c0960=||do
-	if mapFlagGet(155) or not mapFlagGet(394) then return end
-	dialog"M.TEK TROOPER: General Leo, prepare yourself!"
-	eventBattle{eventBattleOptionsIndex=75, background=63}
-	PostBattle()
-	fadeIn()
-	dialog"LEO: No.\nI won't let this happen!"
-end
+
 map340_touch0=map344_touch0:=||do
 	if not mapFlagGet(436) or not mapFlagGet(432) then return end
 	dialog("General Leo…", {bottomOfScreen=true})
 end
 map340_npc9=map344_npc2:=||do
-	if mapFlagGet(164) then goto _0b7d83 end
-	dialog"Curse the Empire…Curse Kefka!"
+	if not mapFlagGet(164) then
+		dialog"Curse the Empire…Curse Kefka!"
+	elseif not mapFlagGet(415) then
+		dialog"I saw a monster floating in the sky! It looked just like a fish."
+	elseif not mapFlagGet(163) then
+		dialog"If you're looking for the man dressed all in black, he left for the colosseum."
+	else
+		dialog"One day, a man working for an aristocrat in Jidoor came and took that young woman back with him!"
+		mapFlagSet(1392, true)
+	end
 end
 map340_npc10=map344_npc3:=||do
-	if mapFlagGet(164) then goto _0b7562 end
-	dialog"It hurts…"
+	if mapFlagGet(164) then
+		dialog"All the fun places are gone now."
+	else
+		dialog"It hurts…"
+	end
 end
 map340_npc11=map344_npc4:=||do
-	if mapFlagGet(164) then goto _0b7566 end
-	dialog"The Espers…are they all…?"
+	if mapFlagGet(164) then
+		dialog"For the first time in 50 years, Ebot's Rock is above water!\nHead north of town if you want to see it."
+	else
+		dialog"The Espers…are they all…?"
+	end
 end
 map348_npc1=||do
-	if mapFlagGet(164) then goto _0b756a end
-	dialog"MAYOR: I can only take some comfort in the fact that there were so few casualties."
+	if mapFlagGet(164) then
+		dialog"MAYOR: It's only been a year\nsince the world changed…\nBut it feels like forever."
+	else
+		dialog"MAYOR: I can only take some comfort in the fact that there were so few casualties."
+	end
 end
 
 _0c0a22=||do
@@ -87907,7 +87894,7 @@ map262_touch0=||do
 		objDisableAnimation(objIndex)
 		objMoveDiag(objIndex, 2)
 	end}
-	if not mapFlagGet(559) then goto _0c7666 end
+	if not mapFlagGet(559) then return _0c7666() end
 end
 map262_touch1=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -87916,7 +87903,9 @@ map262_touch1=||do
 		objDisableAnimation(objIndex)
 		objMove(objIndex, 3, 1)
 	end}
-::_0c7666::
+	return _0c7666()
+end
+_0c7666=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMoveDiag(objIndex, 2)
 		objMoveDiag(objIndex, 2)
@@ -88318,7 +88307,13 @@ map263_touch9=||do
 	setUserControl(true)
 end
 map263_npc8=map264_npc4:=||do
-	if mapFlagGet(96) then goto _0c7986 end
+	if mapFlagGet(96) then
+		--_0c7986
+		dialog"IFRIT: Gestahl has grabbed our friends and is trying to drain them of their power.[CLEAR]I, too, suffered my turn in one of the glass tubes…"
+		mapFlagSet(626, true)
+		if mapFlagGet(628) then return _0c79a4() end
+		return
+	end
 	playSound(245)
 	flashScreenColor(32)
 	objSetSolid(49, false)
@@ -88371,41 +88366,37 @@ map263_npc8=map264_npc4:=||do
 	mapFlagSet(627, true)
 	setUserControl(true)
 end
-::_0c7986::
-dialog"IFRIT: Gestahl has grabbed our friends and is trying to drain them of their power.[CLEAR]I, too, suffered my turn in one of the glass tubes…"
-mapFlagSet(626, true)
-if mapFlagGet(628) then goto _0c79a4 end
-end -- return
+
 map263_npc9=map264_npc5:=||do
 	if not mapFlagGet(96) then return end
 	dialog"SHIVA: They drained our powers, then threw us away to…\nWe haven't long to live."
 	mapFlagSet(628, true)
-	if mapFlagGet(626) then goto _0c79a4 end
+	if mapFlagGet(626) then return _0c79a4() end
 end
-::_0c79a4::
-sleep(1/2)
-dialog"We will follow Ramuh's lead, and give to you our power…"
-flashScreenColor(224)
-playSound(80)
-createObj(22)
-objSetVisible(20, false)
-objSetVisible(22, true)
-sortObjects()
-sleep(1)
-flashScreenColor(224)
-playSound(80)
-createObj(23)
-objSetVisible(23, true)
-objSetVisible(21, false)
-sortObjects()
-sleep(1)
-dialog("Our friends are all gone…\nWe haven't much time left…\nNo choice but to entrust you with our essences…", {hideBG=true})
-mapFlagSet(1606, false)
-mapFlagSet(1607, true)
-mapFlagSet(1608, true)
-mapFlagSet(627, false)
-setUserControl(true)
-end -- return
+local _0c79a4=||do
+	sleep(1/2)
+	dialog"We will follow Ramuh's lead, and give to you our power…"
+	flashScreenColor(224)
+	playSound(80)
+	createObj(22)
+	objSetVisible(20, false)
+	objSetVisible(22, true)
+	sortObjects()
+	sleep(1)
+	flashScreenColor(224)
+	playSound(80)
+	createObj(23)
+	objSetVisible(23, true)
+	objSetVisible(21, false)
+	sortObjects()
+	sleep(1)
+	dialog("Our friends are all gone…\nWe haven't much time left…\nNo choice but to entrust you with our essences…", {hideBG=true})
+	mapFlagSet(1606, false)
+	mapFlagSet(1607, true)
+	mapFlagSet(1608, true)
+	mapFlagSet(627, false)
+	setUserControl(true)
+end
 map264_npc6=map274_npc6:=map274_npc7:=map274_npc8:=map274_npc9:=map274_npc10:=map274_npc11:=||do
 	dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Ifrit.”[END]\n"
 	playSound(141)

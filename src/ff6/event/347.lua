@@ -1,0 +1,43 @@
+return |env|do setfenv(1, env)
+---------------- map347_ ----------------
+-- Thamasa: Item Shop
+
+map347_touch0=||do
+	if mapFlagGet(164) then
+		setMap{mapIndex=344, dir=2, pos={0x1a, 0x27}, useStartEvent=true}
+	elseif mapFlagGet(156) then
+		setMap{mapIndex=340, dir=2, pos={0x1a, 0x27}, useStartEvent=true}
+	elseif mapFlagGet(153) then
+		setMap{mapIndex=341, dir=2, pos={0x1a, 0x27}, useStartEvent=true}
+	end
+end
+
+-- I think map start 345-350 are all the same...
+map347_start=||do
+	_0bd65f()
+	if mapFlagGet(144) then return end
+	if not mapFlagGet(142) then return end
+	_0b6a03()
+end
+
+map347_npc0=||do
+	if mapFlagGet(164) then
+		openShopMenu(74)
+	elseif not mapFlagGet(125) then
+		return _0bd801()
+	else
+		openShopMenu(35)
+	end
+end
+
+map347_npc1=||do
+	if not mapFlagGet(125) then
+		return _0bd82f()
+	elseif mapFlagGet(141) then
+		dialog"Actually, [RELM] isn't [STRAGO]'s real grandchild.[CLEAR]I heard she's his friend's daughter."
+	else
+		dialog"Listen, I have to tell you… [PAUSE]\nNaaah…never mind."
+	end
+end
+
+end	-- setfenv

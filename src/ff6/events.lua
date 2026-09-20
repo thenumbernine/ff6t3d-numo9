@@ -317,31 +317,30 @@ require 'ff6.event.310'(env)	-- Tzen: Armor Shop
 require 'ff6.event.311'(env)	-- Tzen: Collapsing House
 require 'ff6.event.312'(env)	-- Tzen: Relic Shop
 
---[[ TODO everything beneath this line...
-
 -- magitek factory
 require 'ff6.event.262'(env)	-- Magitek Factory: Upper Room
 require 'ff6.event.263'(env)	-- Magitek Factory: Lower Room
 require 'ff6.event.264'(env)	-- Magitek Factory: Garbage Room
-require 'ff6.event.265'(env)	-- Magitek Factory (Unused)
-require 'ff6.event.266'(env)	-- Magitek Research Facility: Elevator
-require 'ff6.event.269'(env)	-- Magitek Research Facility: Stairway
+--require 'ff6.event.265'(env)	-- Magitek Factory (Unused)
+-- (no scripts) require 'ff6.event.266'(env)	-- Magitek Research Facility: Elevator
+-- (no scripts) require 'ff6.event.269'(env)	-- Magitek Research Facility: Stairway
 require 'ff6.event.270'(env)	-- Magitek Factory: Save Point
-require 'ff6.event.271'(env)	-- Magitek Research Facility: Tube Room
+-- (no scripts) require 'ff6.event.271'(env)	-- Magitek Research Facility: Tube Room
 require 'ff6.event.272'(env)	-- Magitek Research Facility: Train Room
 require 'ff6.event.273'(env)	-- Magitek Research Facility: Number 024's Room
 require 'ff6.event.274'(env)	-- Magitek Research Facility: Esper Room
 
 -- cave of the sealed gate
-require 'ff6.event.382'(env)	-- Cave to the Sealed Gate: 1st Cave
-require 'ff6.event.383'(env)	-- Cave to the Sealed Gate: 2nd Cave
+-- (no scripts) require 'ff6.event.382'(env)	-- Cave to the Sealed Gate: 1st Cave
+-- (no scripts) require 'ff6.event.383'(env)	-- Cave to the Sealed Gate: 2nd Cave
 require 'ff6.event.384'(env)	-- Cave to the Sealed Gate: Other Caves
 require 'ff6.event.385'(env)	-- Cave to the Sealed Gate: Lava Puzzle
 require 'ff6.event.386'(env)	-- Cave to the Sealed Gate: Save Point
-require 'ff6.event.387'(env)	-- Cave to the Sealed Gate (Unused)
-require 'ff6.event.388'(env)	-- Cave to the Sealed Gate (Unused)
+--require 'ff6.event.387'(env)	-- Cave to the Sealed Gate (Unused)
+--require 'ff6.event.388'(env)	-- Cave to the Sealed Gate (Unused)
 
 -- thamasa
+require 'ff6.event.thamasa'(env)
 require 'ff6.event.343'(env)	-- Thamasa: Exterior (WoB, First Time)
 require 'ff6.event.340'(env)	-- Thamasa: Exterior (WoB)
 require 'ff6.event.345'(env)	-- Thamasa: Armory
@@ -352,6 +351,8 @@ require 'ff6.event.349'(env)	-- Thamasa: Strago & Relm's House
 require 'ff6.event.350'(env)	-- Thamasa: Relic Shop
 require 'ff6.event.351'(env)	-- Thamasa: Burning Building
 require 'ff6.event.341'(env)	-- Thamasa: Exterior (Kefka Attack)
+
+--[[ TODO everything beneath this line...
 
 -- esper mountain cave
 require 'ff6.event.371'(env)	-- Esper Mountain: Statue Cave

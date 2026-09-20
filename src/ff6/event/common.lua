@@ -815,14 +815,33 @@ end
 
 -- called from
 -- map207_start, map208_start, map209_start
--- _0b2b06
--- _0b2cb3
+-- _0b2b06, _0b2cb3
 -- I think lots?
 _0b2caa=||do
 	stopTimer(0)
 	stopTimer(1)
 	stopTimer(2)
 	stopTimer(3)
+end
+
+-- called by ...
+_0b2dfa=||do
+	mapFlagSet(496, false)
+	mapFlagSet(497, false)
+	mapFlagSet(498, false)
+	mapFlagSet(499, false)
+	mapFlagSet(500, false)
+	mapFlagSet(501, false)
+	mapFlagSet(502, false)
+	mapFlagSet(503, false)
+	mapFlagSet(504, false)
+	mapFlagSet(505, false)
+	mapFlagSet(506, false)
+	mapFlagSet(507, false)
+	mapFlagSet(508, false)
+	mapFlagSet(509, false)
+	mapFlagSet(510, false)
+	mapFlagSet(511, false)
 end
 
 -- called from map226 (Zozo Ramuh's Room), map219 (Esper World), map317 (Cyan's Dream: 3 Stooges)
