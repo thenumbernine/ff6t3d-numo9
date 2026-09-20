@@ -1576,7 +1576,7 @@ figaroSubmerge = ||print'figaroSubmerge'
 figaroEmerge = ||print'figaroEmerge'
 
 -- these are vehicleScript
-moveVehicle = |args|print('moveVehicle', args.dir, args.dist)	-- TODO just use two args instead of a table
+moveVehicle = |args|print('moveVehicle', args.dir, args.dist)	-- TODO rename 'vehicleMove' and just use two args instead of a table
 unknown_c0 = |arg|print('unknown_c0', arg)
 changeCameraDir = |arg|print('unknown_c0', arg)
 changeMoveDir = |arg|print('changeMoveDir', arg)
@@ -1584,18 +1584,18 @@ changeDirC3 = |arg|print('changeDirC3', arg)
 changeDirC4 = |arg|print('changeDirC4', arg)
 airshipSetAlt = |alt|print('airshipSetAlt', alt)
 airshipMoveFwd = |speed|print('airshipMoveFwd', speed)
---vehicleDirArrows  = 'show', 'lock', 'hide'
+--vehicleDirArrows  = 'show', 'lock', 'hide'					-- TODO rename vehicleSetDirArrows
 unknown_de = |x,y|print('unknown_de', x,y)
-showEndingAirship = ||print'showEndingAirship'
+showEndingAirship = ||print'showEndingAirship'					-- TODO airshipShowEnding()
 showLightOfJudgment1 = ||print'showLightOfJudgment1'	-- these can all be one
 showLightOfJudgment2 = ||print'showLightOfJudgment2'
 showLightOfJudgment3 = ||print'showLightOfJudgment3'
 showLightOfJudgment4 = ||print'showLightOfJudgment4'
 showFalconRiseFromWater = ||print'showFalconRiseFromWater'
-showAirshipCrashing = ||print'showAirshipCrashing'
-showAirshipSmoking = ||print'showAirshipSmoking'
+showAirshipCrashing = ||print'showAirshipCrashing'				-- TODO airshipShowCrashing()
+showAirshipSmoking = ||print'showAirshipSmoking'				-- TODO airshipShowSmoking()
 showVectorApproach = ||print'showVectorApproach'
-vehicle = {}	-- vehicle.graphics = 'falcon', 'bird', 'morphed_terra' -- change to a function?
+vehicle = {}	-- vehicle.graphics = 'falcon', 'bird', 'morphed_terra' -- change to a function 'vehicleSetGfx'
 showCinematicF6 = ||print'showCinematicF6'
 
 -- these are both worldScript and vehicleScript
