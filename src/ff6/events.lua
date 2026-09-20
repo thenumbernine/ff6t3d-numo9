@@ -308,8 +308,6 @@ require 'ff6.event.288'(env)	-- Maranda: Inn
 require 'ff6.event.289'(env)	-- Maranda: Weapon Shop
 require 'ff6.event.290'(env)	-- Maranda: Armor Shop
 
---[[ TODO everything beneath this line...
-
 -- tzen
 require 'ff6.event.306'(env)	-- Tzen: Exterior (WoB)
 require 'ff6.event.307'(env)	-- Tzen: Item Shop
@@ -318,6 +316,8 @@ require 'ff6.event.309'(env)	-- Tzen: Weapon Shop
 require 'ff6.event.310'(env)	-- Tzen: Armor Shop
 require 'ff6.event.311'(env)	-- Tzen: Collapsing House
 require 'ff6.event.312'(env)	-- Tzen: Relic Shop
+
+--[[ TODO everything beneath this line...
 
 -- magitek factory
 require 'ff6.event.262'(env)	-- Magitek Factory: Upper Room

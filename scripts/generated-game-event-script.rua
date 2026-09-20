@@ -84348,114 +84348,115 @@ map326_npc1=||do
 	dialog"I'm a scholar of weapons. 1000 years ago, during the War of the Magi, 2 so-called Atma Weapons existed.[CLEAR]One changed a person's power into a sword, the other was an monster, bred for mass destruction."
 end
 map307_touch0=||do
-	if mapFlagGet(164) then goto _0c5c16 end
-	setMap{mapIndex=306, dir=2, pos={0x15, 0x17}, useStartEvent=true}
+	if mapFlagGet(164) then
+		setMap{mapIndex=305, dir=2, pos={0x15, 0x17}, useStartEvent=true}
+	else
+		setMap{mapIndex=306, dir=2, pos={0x15, 0x17}, useStartEvent=true}
+	end
 end
-::_0c5c16::
-setMap{mapIndex=305, dir=2, pos={0x15, 0x17}, useStartEvent=true}
-end -- return
 map308_touch0=||do
-	if mapFlagGet(164) then goto _0c5c2a end
-	setMap{mapIndex=306, dir=2, pos={0x1c, 0x14}, useStartEvent=true}
+	if mapFlagGet(164) then
+		setMap{mapIndex=305, dir=2, pos={0x1c, 0x14}, useStartEvent=true}
+	else
+		setMap{mapIndex=306, dir=2, pos={0x1c, 0x14}, useStartEvent=true}
+	end
 end
-::_0c5c2a::
-setMap{mapIndex=305, dir=2, pos={0x1c, 0x14}, useStartEvent=true}
-end -- return
 map309_touch0=||do
-	if mapFlagGet(164) then goto _0c5c3e end
-	setMap{mapIndex=306, dir=2, pos={0x06, 0x18}, useStartEvent=true}
+	if mapFlagGet(164) then
+		setMap{mapIndex=305, dir=2, pos={0x06, 0x18}, useStartEvent=true}
+	else
+		setMap{mapIndex=306, dir=2, pos={0x06, 0x18}, useStartEvent=true}
+	end
 end
-::_0c5c3e::
-setMap{mapIndex=305, dir=2, pos={0x06, 0x18}, useStartEvent=true}
-end -- return
 map310_touch0=||do
-	if mapFlagGet(164) then goto _0c5c52 end
-	setMap{mapIndex=306, dir=2, pos={0x08, 0x13}, useStartEvent=true}
+	if mapFlagGet(164) then
+		setMap{mapIndex=305, dir=2, pos={0x08, 0x13}, useStartEvent=true}
+	else
+		setMap{mapIndex=306, dir=2, pos={0x08, 0x13}, useStartEvent=true}
+	end
 end
-::_0c5c52::
-setMap{mapIndex=305, dir=2, pos={0x08, 0x13}, useStartEvent=true}
-end -- return
 map311_touch0=||do
-	if mapFlagGet(164) then goto _0c5c66 end
-	setMap{mapIndex=306, dir=2, pos={0x10, 0x09}, useStartEvent=true}
+	if mapFlagGet(164) then
+		setMap{mapIndex=305, dir=2, pos={0x10, 0x09}, useStartEvent=true}
+	else
+		setMap{mapIndex=306, dir=2, pos={0x10, 0x09}, useStartEvent=true}
+	end
 end
-::_0c5c66::
-setMap{mapIndex=305, dir=2, pos={0x10, 0x09}, useStartEvent=true}
-end -- return
 map312_touch0=||do
-	if mapFlagGet(164) then goto _0c5c7a end
-	setMap{mapIndex=306, dir=2, pos={0x19, 0x09}, useStartEvent=true}
+	if mapFlagGet(164) then
+		setMap{mapIndex=305, dir=2, pos={0x19, 0x09}, useStartEvent=true}
+	else
+		setMap{mapIndex=306, dir=2, pos={0x19, 0x09}, useStartEvent=true}
+	end
 end
-::_0c5c7a::
-setMap{mapIndex=305, dir=2, pos={0x19, 0x09}, useStartEvent=true}
-end -- return
 map307_npc0=||do
-	if mapFlagGet(164) then goto _0c5c8a end
-	openShopMenu(31)
+	if mapFlagGet(164) then
+		openShopMenu(54)
+	else
+		openShopMenu(31)
+	end
 end
-::_0c5c8a::
-openShopMenu(54)
-end -- return
 map308_npc0=||do
-	if not mapFlagGet(637) or mapFlagGet(650) then goto _0c5ca3 end
-	flashScreenColor(128)
-	playSound(233)
-	sleep(1/2)
-	dialog"All I can do now is restore your health.\nPlease…go back inside and save that child!!"
-	RestoreParty()
-	setUserControl(true)
-end
-::_0c5ca3::
-dialog("350 GP per night!\nRest a while?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-callForDialogResult(
-	||do
-		takeGP(350)
-		if mapFlagGet(446) then goto NotEnoughGP end
-		objScript{objIndex=49, block=true, cb=|objIndex|do
-			objMove(objIndex, 1, 4)
-			objMove(objIndex, 0, 2)
-		end}
-		setMapLayer{layer=1, x=18, y=51, w=1, h=2, data={4, 20}, refresh=true}
-		objScript{objIndex=49, block=true, cb=|objIndex|do
-			objMove(objIndex, 0, 6)
-			objMove(objIndex, 3, 5)
-			objMove(objIndex, 0, 4)
-			objSetDir(objIndex, 2)
-		end}
+	if mapFlagGet(637) and not mapFlagGet(650) then
+		flashScreenColor(128)
+		playSound(233)
 		sleep(1/2)
-		InnNormal()
-		setMap{mapIndex=308, zUpper=true, dir=2, pos={0x0d, 0x2b}, noFadeIn=true, async=true}
-		objScript{objIndex=49, block=true, cb=|objIndex|do
-			objSetPos(objIndex, 15, 41)
-			objSetDir(objIndex, 2)
-		end}
-		InnFadeIn()
+		dialog"All I can do now is restore your health.\nPlease…go back inside and save that child!!"
+		RestoreParty()
 		setUserControl(true)
-	end,
-	||do end
-)
-end -- return
+		return
+	end
+	--_0c5ca3
+	dialog("350 GP per night!\nRest a while?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
+	callForDialogResult(
+		||do
+			takeGP(350)
+			if mapFlagGet(446) then return NotEnoughGP() end
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 1, 4)
+				objMove(objIndex, 0, 2)
+			end}
+			setMapLayer{layer=1, x=18, y=51, w=1, h=2, data={4, 20}, refresh=true}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 0, 6)
+				objMove(objIndex, 3, 5)
+				objMove(objIndex, 0, 4)
+				objSetDir(objIndex, 2)
+			end}
+			sleep(1/2)
+			InnNormal()
+			setMap{mapIndex=308, zUpper=true, dir=2, pos={0x0d, 0x2b}, noFadeIn=true, async=true}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetPos(objIndex, 15, 41)
+				objSetDir(objIndex, 2)
+			end}
+			InnFadeIn()
+			setUserControl(true)
+		end,
+		assert(Return)
+	)
+end
 map309_npc0=||do
-	if mapFlagGet(164) then goto _0c5ceb end
-	openShopMenu(29)
+	if mapFlagGet(164) then
+		openShopMenu(52)
+	else
+		openShopMenu(29)
+	end
 end
-::_0c5ceb::
-openShopMenu(52)
-end -- return
 map310_npc0=||do
-	if mapFlagGet(164) then goto _0c5cf7 end
-	openShopMenu(30)
+	if mapFlagGet(164) then
+		openShopMenu(53)
+	else
+		openShopMenu(30)
+	end
 end
-::_0c5cf7::
-openShopMenu(53)
-end -- return
 map312_npc0=||do
-	if mapFlagGet(164) then goto _0c5d03 end
-	openShopMenu(32)
+	if mapFlagGet(164) then
+		openShopMenu(55)
+	else
+		openShopMenu(32)
+	end
 end
-::_0c5d03::
-openShopMenu(55)
-end -- return
 map306_start=||do
 	map307_start()
 	if mapFlagGet(438) then return end
@@ -84527,95 +84528,94 @@ map306_start=||do
 	end}
 end
 map307_start=map308_start:=map309_start:=map310_start:=map311_start:=map312_start:=||do
-	if mapFlagGet(460) then return end
-	if mapFlagGet(164) then goto _0c5d86 end
-	if mapFlagGet(155) then goto _0c5d83 end
-	if not mapFlagGet(125) then goto _0c5d83 end
-	playSong(42)
+	if mapFlagGet(460) then
+		return
+	elseif mapFlagGet(164) then
+		playSong(52)
+	elseif mapFlagGet(155) or not mapFlagGet(125) then
+		playSong(29)
+	else
+		playSong(42)
+	end
 end
-::_0c5d83::
-playSong(29)
-end -- return
-::_0c5d86::
-playSong(52)
-return
 map306_npc0=||do
-	if mapFlagGet(125) then goto _0c5dc5 end
-	dialog"Most of the town's youths were led off to serve as Imperial troopers."
+	if mapFlagGet(125) then
+		dialog"Our poor kids'll be back soon, won't they?"
+	else
+		dialog"Most of the town's youths were led off to serve as Imperial troopers."
+	end
 end
 map306_npc1=||do
-	if mapFlagGet(125) then goto _0c5dc9 end
-	dialog"I heard there's a huge gate deep inside a cave to the east."
+	if mapFlagGet(125) then
+		dialog"Time to put Tzen back together!"
+	else
+		dialog"I heard there's a huge gate deep inside a cave to the east."
+	end
 end
 map306_npc2=||do
-	if mapFlagGet(125) then goto _0c5dcd end
-	dialog"Our royal family was slaughtered by the Empire."
+	if mapFlagGet(125) then
+		dialog"Thanks to you people peace has been achieved!"
+	else
+		dialog"Our royal family was slaughtered by the Empire."
+	end
 end
 map306_npc3=||do
-	if mapFlagGet(125) then goto _0c5dd1 end
-	dialog"Some friendly advice! There's a weapon called the Guardian.\nIt can't move, but it's very powerful. Run, if you meet it!"
+	if mapFlagGet(125) then
+		dialog"The world seems to be getting back to normal…"
+	else
+		dialog"Some friendly advice! There's a weapon called the Guardian.\nIt can't move, but it's very powerful. Run, if you meet it!"
+	end
 end
 map306_npc5=||do
-	if mapFlagGet(125) then goto _0c5dd5 end
-	dialog"I said it's dangerous outside,\nso you can't go out!"
+	if mapFlagGet(125) then
+		dialog"Waaah! I wanna play outside!"
+	else
+		dialog"I said it's dangerous outside,\nso you can't go out!"
+	end
 end
 map306_npc4=||do
-	if mapFlagGet(125) then goto _0c5dd9 end
-	dialog"Our kid's still not home.\nEven though we said it was dangerous outside!"
+	if mapFlagGet(125) then
+		dialog"The Imperial troopers are gone. Now we can live in peace."
+	else
+		dialog"Our kid's still not home.\nEven though we said it was dangerous outside!"
+	end
 end
-::_0c5dc5::
-dialog"Our poor kids'll be back soon, won't they?"
-end -- return
-::_0c5dc9::
-dialog"Time to put Tzen back together!"
-return
-::_0c5dcd::
-dialog"Thanks to you people peace has been achieved!"
-return
-::_0c5dd1::
-dialog"The world seems to be getting back to normal…"
-return
-::_0c5dd5::
-dialog"Waaah! I wanna play outside!"
-return
-::_0c5dd9::
-dialog"The Imperial troopers are gone. Now we can live in peace."
-return
 map305_npc0=map306_npc6:=||do
-	if mapFlagGet(636) then goto _0c5e27 end
-	if mapFlagGet(164) then goto _0c5df4 end
-	dialog"Oh, NO! [PAUSE]\nWhew…don't SCARE people like that! I thought you were a trooper![CLEAR]A while ago someone broke into the Magitek Research Facility, and raised a ruckus! I took the opportunity to grab this.[CLEAR]For 3000 GP this glowing stone's yours.\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
-		||do
-			takeGP(3000)
-			if mapFlagGet(446) then goto NotEnoughGP end
-			giveEsper(75)
-			mapFlagSet(636, true)
-			playSound(141)
-			dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Sraphim.”[END]Th"
-			setUserControl(true)
-		end,
-		||do end
-	)
+	if mapFlagGet(636) then
+		--_0c5e27
+		dialog"Got any juicy gossip?!"
+	elseif mapFlagGet(164) then
+		--_0c5df4
+		dialog"The world's going to heck in a hand basket…just look at this weird stone![CLEAR]If you want it, just give me 10 GP.\n[PROMPT] Yes\n[PROMPT] No"
+		callForDialogResult(
+			||do
+				takeGP(10)
+				if mapFlagGet(446) then return NotEnoughGP() end
+				giveEsper(75)
+				mapFlagSet(636, true)
+				playSound(141)
+				dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Sraphim.”[END]Th"
+				setUserControl(true)
+			end,
+			assert(Return)
+		)
+	else
+		dialog"Oh, NO! [PAUSE]\nWhew…don't SCARE people like that! I thought you were a trooper![CLEAR]A while ago someone broke into the Magitek Research Facility, and raised a ruckus! I took the opportunity to grab this.[CLEAR]For 3000 GP this glowing stone's yours.\n[PROMPT] Yes\n[PROMPT] No"
+		callForDialogResult(
+			||do
+				takeGP(3000)
+				if mapFlagGet(446) then return NotEnoughGP() end
+				giveEsper(75)
+				mapFlagSet(636, true)
+				playSound(141)
+				dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Sraphim.”[END]Th"
+				setUserControl(true)
+			end,
+			assert(Return)
+		)
+	end
 end
-::_0c5df4::
-dialog"The world's going to heck in a hand basket…just look at this weird stone![CLEAR]If you want it, just give me 10 GP.\n[PROMPT] Yes\n[PROMPT] No"
-callForDialogResult(
-	||do
-		takeGP(10)
-		if mapFlagGet(446) then goto NotEnoughGP end
-		giveEsper(75)
-		mapFlagSet(636, true)
-		playSound(141)
-		dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Sraphim.”[END]Th"
-		setUserControl(true)
-	end,
-	||do end
-)
-end -- return
-::_0c5e27::
-dialog"Got any juicy gossip?!"
-return
+
 map306_npc7=||do
 	dialog"The Empire strings up anyone who opposes it."
 end

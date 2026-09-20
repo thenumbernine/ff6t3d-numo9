@@ -1,0 +1,56 @@
+return |env|do setfenv(1, env)
+---------------- map308_ ----------------
+-- Tzen: Inn
+
+map308_touch0=||do
+	if mapFlagGet(164) then
+		setMap{mapIndex=305, dir=2, pos={0x1c, 0x14}, useStartEvent=true}
+	else
+		setMap{mapIndex=306, dir=2, pos={0x1c, 0x14}, useStartEvent=true}
+	end
+end
+
+map308_npc0=||do
+	if mapFlagGet(637) and not mapFlagGet(650) then
+		flashScreenColor(128)
+		playSound(233)
+		sleep(1/2)
+		dialog"All I can do now is restore your health.\nPlease…go back inside and save that child!!"
+		RestoreParty()
+		setUserControl(true)
+		return
+	end
+	--_0c5ca3
+	dialog("350 GP per night!\nRest a while?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
+	callForDialogResult(
+		||do
+			takeGP(350)
+			if mapFlagGet(446) then return NotEnoughGP() end
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 1, 4)
+				objMove(objIndex, 0, 2)
+			end}
+			setMapLayer{layer=1, x=18, y=51, w=1, h=2, data={4, 20}, refresh=true}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 0, 6)
+				objMove(objIndex, 3, 5)
+				objMove(objIndex, 0, 4)
+				objSetDir(objIndex, 2)
+			end}
+			sleep(1/2)
+			InnNormal()
+			setMap{mapIndex=308, zUpper=true, dir=2, pos={0x0d, 0x2b}, noFadeIn=true, async=true}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetPos(objIndex, 15, 41)
+				objSetDir(objIndex, 2)
+			end}
+			InnFadeIn()
+			setUserControl(true)
+		end,
+		assert(Return)
+	)
+end
+
+map308_start = assert(map307_start)
+
+end	-- setfenv

@@ -1,0 +1,177 @@
+return |env|do setfenv(1, env)
+---------------- map306_ ----------------
+-- Tzen: Exterior (WoB)
+
+map306_start=||do
+	map307_start()
+	if mapFlagGet(438) then return end
+	objScript{objIndex=21, cb=|objIndex|do
+		repeat
+			objSetSpeed(objIndex, 2)
+			sleep(6/15)
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 3, 1)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objSetDir(objIndex, 2)
+			sleep(2/15)
+			changeLayerPriority(2)
+			objJump(objIndex)
+			objMove(objIndex, 2, 1)
+			objSetDir(objIndex, 0)
+			objDisableAnimation(objIndex)
+			sleep(1/15)
+			objSetSpeed(objIndex, 3)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objJump(objIndex)
+			objSetDir(objIndex, 2)
+			objMove(objIndex, 1, 1)
+			objEnableAnimation(objIndex)
+			changeLayerPriority(0)
+		until false
+	end}
+	objScript{objIndex=22, cb=|objIndex|do
+		repeat
+			objMove(objIndex, 3, 1)
+			sleep(2/15)
+			objMove(objIndex, 1, 1)
+			sleep(2/15)
+			objMove(objIndex, 3, 1)
+			sleep(2/15)
+			objMove(objIndex, 1, 1)
+			sleep(2/15)
+			objMove(objIndex, 3, 2)
+			sleep(2/15)
+			objMove(objIndex, 1, 2)
+			sleep(2/15)
+		until false
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		repeat
+			objSetDir(objIndex, 1)
+			sleep(2/15)
+			objSetDir(objIndex, 2)
+			sleep(1/15)
+			objSetDir(objIndex, 3)
+			sleep(2/15)
+			objSetDir(objIndex, 3)
+			sleep(2/15)
+			objSetDir(objIndex, 2)
+			sleep(1/15)
+			objSetDir(objIndex, 1)
+			sleep(2/15)
+		until false
+	end}
+	objScript{objIndex=25, cb=|objIndex|do
+		repeat
+			objMove(objIndex, 2, 3)
+			objMove(objIndex, 1, 4)
+			objMove(objIndex, 0, 3)
+			objMove(objIndex, 3, 4)
+		until false
+	end}
+end
+
+map306_npc0=||do
+	if mapFlagGet(125) then
+		dialog"Our poor kids'll be back soon, won't they?"
+	else
+		dialog"Most of the town's youths were led off to serve as Imperial troopers."
+	end
+end
+
+map306_npc1=||do
+	if mapFlagGet(125) then
+		dialog"Time to put Tzen back together!"
+	else
+		dialog"I heard there's a huge gate deep inside a cave to the east."
+	end
+end
+
+map306_npc2=||do
+	if mapFlagGet(125) then
+		dialog"Thanks to you people peace has been achieved!"
+	else
+		dialog"Our royal family was slaughtered by the Empire."
+	end
+end
+
+map306_npc3=||do
+	if mapFlagGet(125) then
+		dialog"The world seems to be getting back to normal…"
+	else
+		dialog"Some friendly advice! There's a weapon called the Guardian.\nIt can't move, but it's very powerful. Run, if you meet it!"
+	end
+end
+
+map306_npc5=||do
+	if mapFlagGet(125) then
+		dialog"Waaah! I wanna play outside!"
+	else
+		dialog"I said it's dangerous outside,\nso you can't go out!"
+	end
+end
+
+map306_npc4=||do
+	if mapFlagGet(125) then
+		dialog"The Imperial troopers are gone. Now we can live in peace."
+	else
+		dialog"Our kid's still not home.\nEven though we said it was dangerous outside!"
+	end
+end
+
+-- also map305_npc0
+map306_npc6=||do
+	if mapFlagGet(636) then
+		--_0c5e27
+		dialog"Got any juicy gossip?!"
+	elseif mapFlagGet(164) then
+		--_0c5df4
+		dialog"The world's going to heck in a hand basket…just look at this weird stone![CLEAR]If you want it, just give me 10 GP.\n[PROMPT] Yes\n[PROMPT] No"
+		callForDialogResult(
+			||do
+				takeGP(10)
+				if mapFlagGet(446) then return NotEnoughGP() end
+				giveEsper(75)
+				mapFlagSet(636, true)
+				playSound(141)
+				dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Sraphim.”[END]Th"
+				setUserControl(true)
+			end,
+			assert(Return)
+		)
+	else
+		dialog"Oh, NO! [PAUSE]\nWhew…don't SCARE people like that! I thought you were a trooper![CLEAR]A while ago someone broke into the Magitek Research Facility, and raised a ruckus! I took the opportunity to grab this.[CLEAR]For 3000 GP this glowing stone's yours.\n[PROMPT] Yes\n[PROMPT] No"
+		callForDialogResult(
+			||do
+				takeGP(3000)
+				if mapFlagGet(446) then return NotEnoughGP() end
+				giveEsper(75)
+				mapFlagSet(636, true)
+				playSound(141)
+				dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Sraphim.”[END]Th"
+				setUserControl(true)
+			end,
+			assert(Return)
+		)
+	end
+end
+
+map306_npc7=||do
+	dialog"The Empire strings up anyone who opposes it."
+end
+map306_npc8=||do
+	dialog"3 cheers for the Empire!"
+end
+map306_npc9=||do
+	dialog"You're in the way! Git!"
+end
+map306_npc10=||do
+	dialog"Everything belongs to the Empire!"
+end
+map306_npc11=||do
+	dialog"Mess with the Empire and…!"
+end
+
+end	-- setfenv
