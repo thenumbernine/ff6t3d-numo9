@@ -22442,10 +22442,10 @@ _0a8ae3=||do
 	vehicleMove(17, 12)
 	sleep(12/60)
 	vehicleMove(8, 12)
-	vehicleDirArrows = "show"
+	vehicleSetDirArrows(true)
 	sleep(26/60)
-	vehicleDirArrows = "lock"
-	vehicleDirArrows = "hide"
+	vehicleSetDirArrows"lock"
+	vehicleSetDirArrows(false)
 	if not mapFlagGet(439) then goto _0a8c15 end
 	vehicleMove(17, 9)
 	sleep(3/60)
@@ -22483,12 +22483,12 @@ _0a8ae3=||do
 	vehicleMove(4, 4)
 	sleep(3/60)
 	vehicleMove(17, 22)
-	vehicleDirArrows = "show"
+	vehicleSetDirArrows(true)
 	sleep(6/60)
 	vehicleMove(8, 10)
 	sleep(12/60)
-	vehicleDirArrows = "lock"
-	vehicleDirArrows = "hide"
+	vehicleSetDirArrows"lock"
+	vehicleSetDirArrows(false)
 	if not mapFlagGet(439) then goto _0a8c58 end
 	vehicleMove(17, 15)
 	sleep(2/60)

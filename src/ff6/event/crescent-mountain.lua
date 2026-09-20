@@ -51,10 +51,10 @@ _0a8ae3=||do	-- eventScript
 		vehicleMove(17, 12)
 		sleep(12/60)
 		vehicleMove(8, 12)
-		vehicleDirArrows = "show"
+		vehicleSetDirArrows(true)
 		sleep(26/60)
-		vehicleDirArrows = "lock"
-		vehicleDirArrows = "hide"
+		vehicleSetDirArrows"lock"
+		vehicleSetDirArrows(false)
 		if not mapFlagGet(439) then
 			--_0a8c15
 			vehicleMove(11, 3)
@@ -119,12 +119,12 @@ _0a8b8e=||do	-- vehicleScript
 	vehicleMove(4, 4)
 	sleep(3/60)
 	vehicleMove(17, 22)
-	vehicleDirArrows = "show"
+	vehicleSetDirArrows(true)
 	sleep(6/60)
 	vehicleMove(8, 10)
 	sleep(12/60)
-	vehicleDirArrows = "lock"
-	vehicleDirArrows = "hide"
+	vehicleSetDirArrows"lock"
+	vehicleSetDirArrows(false)
 	if not mapFlagGet(439) then
 		--_0a8c58
 		sleep(6/60)
