@@ -50992,7 +50992,8 @@ local _0b6a77=||do
 		changeBackgroundPalette{func=1, color=1, intensity=3, 1, 15}
 	end
 end
-_0b6a83=||do
+-- only called by map375
+local _0b6a83=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
 		objDisableAnimation(objIndex)

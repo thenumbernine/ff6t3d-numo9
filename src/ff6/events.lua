@@ -352,14 +352,14 @@ require 'ff6.event.350'(env)	-- Thamasa: Relic Shop
 require 'ff6.event.351'(env)	-- Thamasa: Burning Building
 require 'ff6.event.341'(env)	-- Thamasa: Exterior (Kefka Attack)
 
---[[ TODO everything beneath this line...
-
 -- esper mountain cave
 require 'ff6.event.371'(env)	-- Esper Mountain: Statue Cave
-require 'ff6.event.372'(env)	-- Esper Mountain: Exterior A
+-- (no scripts) require 'ff6.event.372'(env)	-- Esper Mountain: Exterior A
 require 'ff6.event.373'(env)	-- Esper Mountain: Exterior B
-require 'ff6.event.374'(env)	-- Esper Mountain: Exterior C
+-- (no scripts) require 'ff6.event.374'(env)	-- Esper Mountain: Exterior C
 require 'ff6.event.375'(env)	-- Esper Mountain: Caves
+
+--[[ TODO everything beneath this line...
 
 -- floating island
 require 'ff6.event.376'(env)	-- Floating Island: Exterior (Start of Collapse)
