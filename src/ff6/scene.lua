@@ -223,7 +223,8 @@ end
 
 -- TODO just do a drawThread?
 scene.updateClient = |:, client|do
-	--[==[ current working
+	-- [==[ current working
+	-- works for intro terra ledge script, versus the block below puts terra and vicks one tile off
 	if eventEnv.eventIsRunning() then
 		-- manual update view until I do this in client.lua ...
 		-- wait when will the gameState.view not exist?
@@ -277,7 +278,8 @@ scene.updateClient = |:, client|do
 		end
 	end
 	--]==]
-	-- [==[ cleaner?
+	--[==[ cleaner?
+	-- but in its current form, intro script puts terra one tile off the ledge of the intro peak
 	if gameState.view then
 		if eventEnv.eventIsRunning() then
 
