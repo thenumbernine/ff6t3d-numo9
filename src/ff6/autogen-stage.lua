@@ -16,8 +16,15 @@ AutogenStage.initData = |:, args|do
 	end
 end
 
--- all empty for now
+--[[
+all empty for now
+accepts floats (vget casts to int)
+bbox is int based tho so ...
+--]]
 AutogenStage.getBlock = |:,x,y,z| do
+	x = math.floor(x)
+	y = math.floor(y)
+	z = math.floor(z)
 	if self.bbox:contains(x,y,z) then return 0 end
 	return 0xffffffff
 end
@@ -30,6 +37,7 @@ AutogenStage.voxeliter = || error'TODO AutogenStage.voxeliter'
 AutogenStage.addLightsFor = ||do end
 
 --[[ hmmmmmmmm
+-- expects integers
 AutogenStage.canStand=|:, x,y,z| do
 	if x >= 0 and x < self.size.x
 	and y >= 0 and y < self.size.y
@@ -41,6 +49,7 @@ AutogenStage.canStand=|:, x,y,z| do
 end
 --]]
 -- [[
+-- expects integers
 Stage.canStand=|:, x,y,z| do
 	if not self.bbox:contains(x,y,z) then return z == 0 end
 	-- TODO this instead?

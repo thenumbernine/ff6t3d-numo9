@@ -142,6 +142,7 @@ end
 
 
 -- TODO defaults for oob blocks?
+-- accepts floats (vget casts to int)
 Stage.getBlock = |:, x, y, z| do
 	local block = vget(self.voxelmapIndex, x, y, z)
 
