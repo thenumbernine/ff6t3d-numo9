@@ -223,7 +223,7 @@ end
 
 -- TODO just do a drawThread?
 scene.updateClient = |:, client|do
-	-- [==[ current working
+	--[==[ current working
 	if eventEnv.eventIsRunning() then
 		-- manual update view until I do this in client.lua ...
 		-- wait when will the gameState.view not exist?
@@ -241,7 +241,6 @@ scene.updateClient = |:, client|do
 				-- are we supposed to be tracking someone mid-event?
 				-- btw how often does this reset?
 				-- does it clear after every event or something?
-				-- NOTICE this is here and in BattleEnt for non-controlled parties
 				local leader = gameState.characters[1+eventEnv.mapPartyChars[1]]
 				if leader then
 					client.view.destCenter:set(leader.pos)
@@ -278,7 +277,7 @@ scene.updateClient = |:, client|do
 		end
 	end
 	--]==]
-	--[==[ I thought it'd be cleaner but it fails after the 3- party moogle battle
+	-- [==[ cleaner?
 	if gameState.view then
 		if eventEnv.eventIsRunning() then
 
@@ -310,7 +309,7 @@ scene.updateClient = |:, client|do
 			-- are we supposed to be tracking someone mid-event?
 			-- btw how often does this reset?
 			-- does it clear after every event or something?
-			if leader then
+			if leader and eventEnv.mapPartyChars then
 				-- the non-leaders should copy position over as well?
 				for j=2,#eventEnv.mapPartyChars do
 					local ch = gameState.characters[1+eventEnv.mapPartyChars[j]]

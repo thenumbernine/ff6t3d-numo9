@@ -43,7 +43,9 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	FigaroCastle_followLocke = 8,
 	intro_shadow = 11,
 
+	ReturnersHideout_BanonJoined = 24,
 	LeteRiver_FirstBattle = 25,
+	ReturnersHideout_UltrosBattle = 26,
 
 	Narshe_BanonGuard = 31,
 	Narshe_SecretEntrance = 32,

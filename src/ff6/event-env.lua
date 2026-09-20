@@ -484,13 +484,16 @@ end
 -- it usually come right after objSetVisible on 49, 50, 51, 52
 updateParty=||do
 print('updateParty')
-	-- maybe this reveal-all's?
+	--[[ maybe this reveal-all's?
 	-- it's called in tritoch cave right before changing to arvis' house
 	-- it's claled in arvis' house after showing the dogs outside
+	-- but it's called in lete river after calling objSetVisible 49/50/51/52 to true/false/false/false
+	--  so in that case it is bad to reset visibility of the team
 	for _,e in ipairs(gameState.client.army.ents) do
 		e.hidden = false
 		e.solid = true
 	end
+	--]]
 end
 
 -- cmd 0x7b
