@@ -1,0 +1,60 @@
+return |env|do setfenv(1, env)
+---------------- map247_ ----------------
+-- Vector: Cafe
+
+map247_npc4=||do
+	dialog"[GAU]: Smells like parents' house here.why so familiar?"
+	deleteObj(11)
+	sortObjects()
+	objSetVisible(11, false)
+end
+
+map247_npc5=||do
+	dialog"[MOG]: Kupo!"
+	deleteObj(10)
+	sortObjects()
+	objSetVisible(10, false)
+end
+
+map247_touch0=||do
+	if mapFlagGet(123) then
+		setMap{mapIndex=253, dir=2, pos={0x0a, 0x1a}, useStartEvent=true}
+	else
+		setMap{mapIndex=242, dir=2, pos={0x0a, 0x1a}, useStartEvent=true}
+	end
+end
+
+map247_npc0=||do
+	dialog"Is it true they extract magic from monsters inside the facility?"
+end
+map247_npc2=||do
+	dialog"General Leo's a good man.\nCompared to him, Kefka's a… [PAUSE]\nOh! What am I saying?!"
+end
+map247_npc3=||do
+	dialog"Tzen…Maranda…Albrook…\nThey're all controlled by the Empire. It's all because of the Returners…"
+end
+
+map247_npc1=||do
+	dialog"You're Returners?"
+	sleep(1/4)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+	end}
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	dialog"Not a problem by me. Shall I tell you something neat?\n[PROMPT] Yes\n[PROMPT] No"
+	callForDialogResult(
+		||do
+			dialog"All the soldiers in the Magitek Research Facility can use magic! That Prof. Cid is truly a genius!"
+			sleep(3/4)
+			dialog"Here's one for you… [PAUSE]\nThat guy Kefka? He was Cid's first experimental Magitek Knight.[CLEAR]But the process wasn't perfected yet. Something in Kefka's mind snapped that day…!"
+		end,
+		||do
+			dialog"Phew!"
+		end
+	)
+end
+
+end	-- setfenv

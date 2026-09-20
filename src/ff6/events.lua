@@ -54,6 +54,7 @@ require 'ff6.event.29'(env)		-- Narshe: Cafe
 -- (no scripts) require 'ff6.event.43'(env)		-- Narshe: Tritoch's Cave (WoB)
 
 -- Vector (intro cutscene & flashback):
+require 'ff6.event.vector'(env)
 require 'ff6.event.244'(env)	-- Vector: Upper Castle Exterior
 require 'ff6.event.250'(env)	-- Vector: Castle Interior
 
@@ -272,11 +273,9 @@ require 'ff6.event.8'(env)		-- Blackjack: Parlor
 require 'ff6.event.10'(env)		-- Blackjack: Exterior (Cutscenes)
 -- (no scripts) require 'ff6.event.13'(env)		-- Blackjack: Exterior (Breaking Apart)
 
---[[ TODO everything beneath this line...
-
 -- vector
 require 'ff6.event.240'(env)	-- Vector: Town Exterior (After Train Ride)
-require 'ff6.event.241'(env)	-- Vector: Upper Castle Exterior (Cranes)
+-- (no scripts) require 'ff6.event.241'(env)	-- Vector: Upper Castle Exterior (Cranes)
 require 'ff6.event.242'(env)	-- Vector: Town Exterior
 require 'ff6.event.243'(env)	-- Vector: Lower Castle Exterior
 require 'ff6.event.245'(env)	-- Vector: Inn
@@ -287,6 +286,8 @@ require 'ff6.event.249'(env)	-- Vector: Tiny House
 require 'ff6.event.253'(env)	-- Vector: Town Exterior (On Fire)
 require 'ff6.event.251'(env)	-- Vector: Castle Dining Room
 require 'ff6.event.252'(env)	-- Vector: Castle Barracks
+
+--[[ TODO everything beneath this line...
 
 -- imperial base
 require 'ff6.event.377'(env)	-- Imperial Base: Exterior

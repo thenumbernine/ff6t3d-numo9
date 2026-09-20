@@ -2,22 +2,6 @@ return |env|do setfenv(1, env)
 ---------------- map244_ ----------------
 -- Vector Ziggurat Roof
 
--- used in a few vector maps for talking to soldiers
--- in map244, map250, etc
---_0c88bf:
-_0c88bf=||do
-	for i=0,23 do
-		local flag = i == 0 and 335 or 511 + i
-		if not mapFlagGet(flag) then
-			mapFlagSet(flag, true)
-			eventVars[0] += 1
-			-- TODO I don't really know if eventVars[0] holds the # of people talked to...
-			dialog("         "..eventVars[0].." person[END]", {hideBG=true})
-			return
-		end
-	end
-end
-
 --_0c86eb:
 map244_npc20=||do
 	dialog"Kefka's scum…\nIt serves him right!"

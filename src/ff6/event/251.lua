@@ -1,0 +1,95 @@
+return |env|do setfenv(1, env)
+---------------- map251_ ----------------
+-- Vector: Castle Dining Room
+
+map251_npc0=||do
+	dialog"GESTAHL: ……"
+end
+map251_npc6=||do
+	dialog"CID: All will be put right if we can achieve peace…!"
+end
+
+map251_npc2=map251_npc3:=map251_npc4:=map251_npc5:=||do
+	local _0c8a92=||do
+		dialog"TROOPER: Just as we thought…"
+	end
+	if mapFlagGet(567) then return _0c8a92() end
+	dialog"TROOPERS: We want to test your strength![CLEAR]Won't you fight with us for a couple of minutes?\n[PROMPT] Sure\n[PROMPT] Sorry"
+	callForDialogResult(
+		||do
+			startTimer{duration=7200, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=Return}
+			eventBattle{eventBattleOptionsIndex=30, background=63}
+			if not battleFlagGet(64) then
+				flashScreenColor(32)
+				if not mapFlagGet(559) then goto _0c8a8c end
+			end
+			--_0c8a6e
+			if not battleFlagGet(69) then
+				flashScreenColor(128)
+				if not mapFlagGet(559) then goto _0c8a8c end
+			end
+			--_0c8a7b
+			if not battleFlagGet(68) then
+				flashScreenColor(64)
+				if not mapFlagGet(559) then goto _0c8a8c end
+			end
+			--_0c8a88
+			eventVars[0] += 5
+::_0c8a8c::
+			stopTimer(0)
+			fadeIn()
+			waitForFade()
+			mapFlagSet(567, true)
+			return _0c8a92()
+		end,
+		assert(Return)
+	)
+end
+
+map251_touch0=||do
+	if mapFlagGet(125) then return end
+	if mapFlagGet(437) then return end
+	mapFlagSet(437, true)
+	dialog"Shall we begin again?\n[PROMPT] Yes\n[PROMPT] No"
+	callForDialogResult(
+		||do
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 0)
+			end}
+			PartySetNotSolid()
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 0)
+			end}
+			SetPartyForCharFlag()
+			objScript{objIndex=50, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 3, 2)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=51, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 1, 2)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=52, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 1, 4)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 0)
+				sleep(16/15)
+			end}
+			setScreenLocked(true)
+			objScript{objIndex=48, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 0, 5)
+			end}
+			PartySetSolid()
+			if not mapFlagGet(559) then return _0c8ece() end
+		end,
+		assert(Return)
+	)
+end
+
+end	-- setfenv

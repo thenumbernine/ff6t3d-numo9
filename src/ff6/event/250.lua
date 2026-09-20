@@ -2,6 +2,446 @@ return |env|do setfenv(1, env)
 ---------------- map250_ ----------------
 -- Vector Indoors & Banquet
 
+-- only called by map250_npc7, map250_npc8
+local _0c83de=||do
+	if mapFlagGet(316) then return map250_npc3() end
+	dialog"Dinner preparations underway.\nOne moment, please."
+end -- return
+
+local _0c926e=||do
+	sleep(1/2)
+	dialog"Well…"
+	sleep(1/2)
+	objScript{objIndex=20, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 7)
+	end}
+	objSetVisible(20, false)
+	sortObjects()
+	objSetSolid(20, true)
+	eventVars[0] = 0
+	mapFlagSet(568, true)
+	setUserControl(true)
+end
+
+local _0c9269=||do
+	dialog"Your behavior at the banquet was impeccable. Please take this as well![CLEAR]\n[TAB 5]Received “Charm Bangle.”[END]"
+	giveItem(223)
+	_0c926e()
+end
+
+local _0c9254=||do
+	dialog"And this is from the Emperor himself…[CLEAR]\n[TAB 5]Received “Tintinabar.”[END]"
+	giveItem(229)
+	eventVars[0] = eventVarCmp(eventVars[0], 90)
+	charSwitch{
+		{2, _0c926e},
+		{0, _0c9269},
+		{1, _0c9269},
+	}
+end
+
+local _0c923b=||do
+	dialog"We hereby give you the right to take any weapons you desire from the Imperial base to the east, near the sealed gate."
+
+	--_0b2566
+	mapFlagSet(1117, false)
+
+	mapFlagSet(632, true)
+	eventVars[0] = eventVarCmp(eventVars[0], 77)
+	charSwitch{
+		{2, _0c926e},
+		{0, _0c9254},
+		{1, _0c9254},
+	}
+end
+
+local _0c9223=||do
+	dialog"In addition, our troops have also pulled out of Doma."
+	mapFlagSet(1298, false)
+	mapFlagSet(631, true)
+	eventVars[0] = eventVarCmp(eventVars[0], 67)
+	charSwitch{
+		{2, _0c926e},
+		{0, _0c923b},
+		{1, _0c923b},
+	}
+end
+
+local _0c8bb7=||do
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objAction(objIndex, 42, false)
+	end}
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 27, false)
+	end}
+	objScript{objIndex=50, block=true, cb=|objIndex|do
+		objAction(objIndex, 27, false)
+	end}
+	objScript{objIndex=51, block=true, cb=|objIndex|do
+		objAction(objIndex, 27, false)
+	end}
+	objScript{objIndex=52, block=true, cb=|objIndex|do
+		objAction(objIndex, 27, false)
+	end}
+	sleep(2)
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=50, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+end
+
+-- declared below
+local _0c8d09, _0c8d7d
+
+-- called by _0c8c99
+local _0c8cf9=||do
+	sleep(1)
+	dialog"GESTAHL: With your permission, I'd like to talk about the Espers…"
+	sleep(1/2)
+	dialog"[PROMPT] One more question please!\n[PROMPT] Okay."
+	callForDialogResult(
+		assert(_0c8d09),
+		assert(_0c8d7d)
+	)
+end
+
+local _0c8c99=||do
+	dialog"GESTAHL: Kefka was lying.\nGeneral [CELES] realized the war was stupid before anyone else.[CLEAR]That's why she joined the returners. Any other questions for me?"
+	sleep(3/4)
+	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
+	callForDialogResult(
+		||do
+			dialog"GESTAHL: My desire for power got the best of me.\nNow I've come to my senses."
+			mapFlagSet(564, true)
+			eventVars[0] += 2
+			if not mapFlagGet(560) then
+				mapFlagSet(560, true)
+				mapFlagSet(561, true)
+			end
+			if not mapFlagGet(559) then return _0c8cf9() end
+		end,
+		||do
+			dialog"GESTAHL: I feel we need each other's help at this time…"
+			mapFlagSet(565, true)
+			eventVars[0] += 2
+			if not mapFlagGet(560) then
+				mapFlagSet(560, true)
+				mapFlagSet(562, true)
+			end
+			if not mapFlagGet(559) then return _0c8cf9() end
+		end,
+		||do
+			dialog"GESTAHL: Some of my men refuse to embrace peace. I felt they'd understand if they actually met you face to face."
+			mapFlagSet(566, true)
+			eventVars[0] += 2
+			if not mapFlagGet(560) then
+				mapFlagSet(560, true)
+				mapFlagSet(563, true)
+			end
+			if not mapFlagGet(559) then return _0c8cf9() end
+		end
+	)
+end
+
+local _0c8c58=||do
+	sleep(1/2)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objAction(objIndex, 44, false)
+	end}
+	sleep(1)
+	dialog"GESTAHL: I'm so terribly sorry! Kefka's being severely punished, and we're cleaning up the poison."
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"GESTAHL: By the way…\nWith regard to General [CELES]…"
+	sleep(3/4)
+	dialog"[PROMPT] Was she an Imperial spy?\n[PROMPT] [CELES] is one of us!\n[PROMPT] We trust [CELES]!"
+	callForDialogResult(
+		||do
+			eventVars[0] += 1
+			if not mapFlagGet(559) then return _0c8c99() end
+		end,
+		||do
+			eventVars[0] += 5
+			if not mapFlagGet(559) then return _0c8c99() end
+		end,
+		||do
+			eventVars[0] += 3
+			if not mapFlagGet(559) then return _0c8c99() end
+		end
+	)
+end
+
+local _0c8c16=||do
+	sleep(1/2)
+	dialog"GESTAHL: Hmm…\nWell, let's let him stew in his cell for a while. Then we'll decide what to do."
+	sleep(1)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objAction(objIndex, 44, false)
+	end}
+	sleep(6/4)
+	dialog"GESTAHL: I truly apologize about the poisoning of Doma.\nNo one dreamed Kefka would use poison."
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"[PROMPT] What's done is done…\n[PROMPT] That was inexcusable.\n[PROMPT] Apologize again!!"
+	callForDialogResult(
+		||do
+			eventVars[0] += 1
+			if not mapFlagGet(559) then return _0c8c58() end
+		end,
+		||do
+			eventVars[0] += 5
+			if not mapFlagGet(559) then return _0c8c58() end
+		end,
+		||do
+			eventVars[0] += 3
+			if not mapFlagGet(559) then return _0c8c58() end
+		end
+	)
+end
+
+local _0c8be3=||do
+	dialog"GESTAHL: As you know, Kefka's in jail for war crimes.\nWhat shall we do with him?"
+	sleep(1/2)
+	dialog"[PROMPT] Leave him in jail…\n[PROMPT] Pardon him…\n[PROMPT] Execute him…"
+	callForDialogResult(
+		||do
+			eventVars[0] += 5
+			if not mapFlagGet(559) then return _0c8c16() end
+		end,
+		||do
+			eventVars[0] += 1
+			if not mapFlagGet(559) then return _0c8c16() end
+		end,
+		||do
+			eventVars[0] += 3
+			if not mapFlagGet(559) then return _0c8c16() end
+		end
+	)
+end
+
+local _0c8def=||do
+	sleep(1/2)
+	dialog"GESTAHL: Right. Anyway, more than anything I want peace. That's my true dream. I want you to understand that!"
+	sleep(1/2)
+	objScript{objIndex=22, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 1)
+	end}
+	sleep(1/2)
+	dialog"CID: You seem a bit tired.\nCare for a rest break?"
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=50, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1)
+	dialog"[PROMPT] Yes, let's take a break.\n[PROMPT] Let's keep talking."
+	callForDialogResult(
+		||do
+			objScript{objIndex=22, block=true, cb=|objIndex|do
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=16, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 2)
+			end}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 0)
+			end}
+			PartySetNotSolid()
+			objScript{objIndex=51, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 3, 2)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=50, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 1, 2)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=52, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 3, 4)
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 0)
+				sleep(16/15)
+			end}
+			objSetVisible(50, false)
+			objSetVisible(51, false)
+			objSetVisible(52, false)
+			sortObjects()
+			updateParty()
+			objScript{objIndex=48, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 2, 5)
+			end}
+			sleep(1/2)
+			setScreenLocked(false)
+			setUserControl(true)
+			PartySetSolid()
+			mapFlagSet(437, true)
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 2)
+			end}
+			setUserControl(true)
+		end,
+		||do
+			objScript{objIndex=16, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 2)
+			end}
+			objScript{objIndex=50, cb=|objIndex|do
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=51, cb=|objIndex|do
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=52, cb=|objIndex|do
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 0)
+			end}
+			objScript{objIndex=22, block=true, cb=|objIndex|do
+				objMove(objIndex, 1, 1)
+				objSetDir(objIndex, 0)
+			end}
+			return _0c8ece()
+		end
+	)
+end
+
+-- called by _0c8d7d
+local _0c8da3=||do
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objAction(objIndex, 44, false)
+		sleep(12/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"GESTAHL: After the Espers went on their rampage, I knew I couldn't go on with my war.[CLEAR]I asked myself why I had started it in the first place.\nBy the way…[CLEAR]About those questions you asked me…\nwhich did you ask first?"
+	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
+	callForDialogResult(
+		||do
+			if not mapFlagGet(561) then return _0c8def() end
+			eventVars[0] += 5
+			if not mapFlagGet(559) then return _0c8def() end
+		end,
+		||do
+			if not mapFlagGet(562) then return _0c8def() end
+			eventVars[0] += 5
+			if not mapFlagGet(559) then return _0c8def() end
+		end,
+		||do
+			if not mapFlagGet(563) then return _0c8def() end
+			eventVars[0] += 5
+			if not mapFlagGet(559) then return _0c8def() end
+		end
+	)
+end
+
+-- declared above
+-- called by _0c8cf9, _0c8d71
+_0c8d7d=||do
+	sleep(1/2)
+	dialog"GESTAHL: My Empire's been decimated by the Espers that emerged from the sealed gate.[CLEAR]They're acting spiteful. Unless they're stopped, they'll rip the world asunder!"
+	sleep(1/2)
+	dialog"[PROMPT] Yes, the Espers have gone\n[TAB 5]too far.\n[PROMPT] But you unleashed their\n[TAB 5]power!![END]G"
+	callForDialogResult(
+		||do
+			eventVars[0] += 5
+			if not mapFlagGet(559) then return _0c8da3() end
+		end,
+		||do
+			eventVars[0] += 2
+			if not mapFlagGet(559) then return _0c8da3() end
+		end
+	)
+end
+
+-- called by _0c8d09, _0c8d61
+local _0c8d71=||do
+	sleep(1/2)
+	dialog"[PROMPT] One more question please!\n[PROMPT] Let's talk about Espers…"
+	callForDialogResult(
+		assert(_0c8d09),
+		assert(_0c8d7d)
+	)
+end
+
+local _0c8d61=||do
+	sleep(1/2)
+	dialog"GESTAHL: I assure you, I have answered your questions truthfully."
+	sleep(1/2)
+	eventVars[0] -= 10
+	if not mapFlagGet(559) then return _0c8d71() end
+end
+
+
+-- declared above
+-- called by _0c8cf9, _0c8d71
+_0c8d09=||do
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objAction(objIndex, 42, false)
+		sleep(3/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1)
+	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
+	callForDialogResult(
+		||do
+			if mapFlagGet(564) then return _0c8d61() end
+			dialog"GESTAHL: My desire for power got the best of me.\nNow I've come to my senses."
+			eventVars[0] += 2
+			mapFlagSet(564, true)
+			if not mapFlagGet(559) then return _0c8d71() end
+		end,
+		||do
+			if mapFlagGet(565) then return _0c8d61() end
+			dialog"GESTAHL: I feel we need each other's help at this time…"
+			eventVars[0] += 2
+			mapFlagSet(565, true)
+			if not mapFlagGet(559) then return _0c8d71() end
+		end,
+		||do
+			if mapFlagGet(566) then return _0c8d61() end
+			dialog"GESTAHL: Some of my men refuse to embrace peace. I felt they'd understand if they actually met you face to face."
+			eventVars[0] += 2
+			mapFlagSet(566, true)
+			if not mapFlagGet(559) then return _0c8d71() end
+		end
+	)
+end
+
 map250_touch4=map250_touch5:=map250_touch6:=map250_touch7:=||do
 	if not mapFlagGet(436) or mapFlagGet(437) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -37,6 +477,7 @@ end
 map250_npc4=map250_npc11:=map250_npc12:=||do
 	dialog"Emperor Gestahl waits inside."
 end
+
 map250_npc7=||do
 	if mapFlagGet(124) then return _0c83de() end
 	dialog"The power of the Espers…\nPhenomenal…"
@@ -45,10 +486,7 @@ map250_npc8=||do
 	if mapFlagGet(124) then return _0c83de() end
 	dialog"Peace at last…"
 end
-_0c83de=||do
-	if mapFlagGet(316) then return map250_npc3() end
-	dialog"Dinner preparations underway.\nOne moment, please."
-end -- return
+
 map250_touch3=||do
 	if mapFlagGet(156) then return end
 	if mapFlagGet(157) then return end
@@ -457,40 +895,41 @@ map250_touch0=||do
 				dialog"GESTAHL: Well then…\nTo the Empire!"
 				eventVars[0] += 2
 				_0c8bb7()
-				if not mapFlagGet(559) then _0c8be3() end
+				if not mapFlagGet(559) then return _0c8be3() end
 			end,
 			||do
 				dialog"GESTAHL: Well then…\nTo the Returners!"
 				eventVars[0] += 1
 				_0c8bb7()
-				if not mapFlagGet(559) then _0c8be3() end
+				if not mapFlagGet(559) then return _0c8be3() end
 			end,
 			||do
 				dialog"GESTAHL: Well then…\nTo our hometowns!"
 				eventVars[0] += 5
 				_0c8bb7()
-				if not mapFlagGet(559) then _0c8be3() end
+				if not mapFlagGet(559) then return _0c8be3() end
 			end
 		)
 	end}
 
-	if mapFlagGet(496) then goto _0c85bc end
-	objScript{objIndex=23, block=true, cb=|objIndex|do
-		objMove(objIndex, 0, 1)
-		objSetDir(objIndex, 2)
-	end}
+	if not mapFlagGet(496) then
+		objScript{objIndex=23, block=true, cb=|objIndex|do
+			objMove(objIndex, 0, 1)
+			objSetDir(objIndex, 2)
+		end}
 
-	if mapFlagGet(497) then goto _0c85d5 end
-	objScript{objIndex=24, block=true, cb=|objIndex|do
-		objMove(objIndex, 0, 1)
-		objSetDir(objIndex, 2)
-	end}
-	setUserControl(true)
-	objSetSolid(22, true)
-	objSetSolid(21, true)
-	setUserControl(true)
-	do return end
-::_0c85bc::
+		if mapFlagGet(497) then goto _0c85d5 end
+		objScript{objIndex=24, block=true, cb=|objIndex|do
+			objMove(objIndex, 0, 1)
+			objSetDir(objIndex, 2)
+		end}
+		setUserControl(true)
+		objSetSolid(22, true)
+		objSetSolid(21, true)
+		setUserControl(true)
+		return
+	end
+	--_0c85bc
 	objScript{objIndex=23, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		objMove(objIndex, 2, 1)
@@ -518,805 +957,6 @@ map250_touch0=||do
 	setUserControl(true)
 	objSetSolid(22, true)
 	objSetSolid(21, true)
-	setUserControl(true)
-end
-_0c8bb7=||do
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objAction(objIndex, 42, false)
-	end}
-	sleep(1/2)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 27, false)
-	end}
-	objScript{objIndex=50, block=true, cb=|objIndex|do
-		objAction(objIndex, 27, false)
-	end}
-	objScript{objIndex=51, block=true, cb=|objIndex|do
-		objAction(objIndex, 27, false)
-	end}
-	objScript{objIndex=52, block=true, cb=|objIndex|do
-		objAction(objIndex, 27, false)
-	end}
-	sleep(2)
-	objScript{objIndex=49, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=50, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=51, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=52, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-end
-_0c8be3=||do
-	dialog"GESTAHL: As you know, Kefka's in jail for war crimes.\nWhat shall we do with him?"
-	sleep(1/2)
-	dialog"[PROMPT] Leave him in jail…\n[PROMPT] Pardon him…\n[PROMPT] Execute him…"
-	callForDialogResult(
-		||do
-			eventVars[0] += 5
-			if not mapFlagGet(559) then _0c8c16() end
-		end,
-		||do
-			eventVars[0] += 1
-			if not mapFlagGet(559) then _0c8c16() end
-		end,
-		||do
-			eventVars[0] += 3
-			if not mapFlagGet(559) then _0c8c16() end
-		end
-	)
-end -- return
-_0c8c16=||do
-	sleep(1/2)
-	dialog"GESTAHL: Hmm…\nWell, let's let him stew in his cell for a while. Then we'll decide what to do."
-	sleep(1)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objAction(objIndex, 44, false)
-	end}
-	sleep(6/4)
-	dialog"GESTAHL: I truly apologize about the poisoning of Doma.\nNo one dreamed Kefka would use poison."
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	dialog"[PROMPT] What's done is done…\n[PROMPT] That was inexcusable.\n[PROMPT] Apologize again!!"
-	callForDialogResult(
-		||do
-			eventVars[0] += 1
-			if not mapFlagGet(559) then _0c8c58() end
-		end,
-		||do
-			eventVars[0] += 5
-			if not mapFlagGet(559) then _0c8c58() end
-		end,
-		||do
-			eventVars[0] += 3
-			if not mapFlagGet(559) then _0c8c58() end
-		end
-	)
-end
-_0c8c58=||do
-	sleep(1/2)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objAction(objIndex, 44, false)
-	end}
-	sleep(1)
-	dialog"GESTAHL: I'm so terribly sorry! Kefka's being severely punished, and we're cleaning up the poison."
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	dialog"GESTAHL: By the way…\nWith regard to General [CELES]…"
-	sleep(3/4)
-	dialog"[PROMPT] Was she an Imperial spy?\n[PROMPT] [CELES] is one of us!\n[PROMPT] We trust [CELES]!"
-	callForDialogResult(
-		||do
-			eventVars[0] += 1
-			if not mapFlagGet(559) then _0c8c99() end
-		end,
-		||do
-			eventVars[0] += 5
-			if not mapFlagGet(559) then _0c8c99() end
-		end,
-		||do
-			eventVars[0] += 3
-			if not mapFlagGet(559) then _0c8c99() end
-		end
-	)
-end
-_0c8c99=||do
-	dialog"GESTAHL: Kefka was lying.\nGeneral [CELES] realized the war was stupid before anyone else.[CLEAR]That's why she joined the returners. Any other questions for me?"
-	sleep(3/4)
-	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
-	callForDialogResult(
-		||do
-			dialog"GESTAHL: My desire for power got the best of me.\nNow I've come to my senses."
-			mapFlagSet(564, true)
-			eventVars[0] += 2
-			if not mapFlagGet(560) then
-				mapFlagSet(560, true)
-				mapFlagSet(561, true)
-			end
-			if not mapFlagGet(559) then _0c8cf9() end
-		end,
-		||do
-			dialog"GESTAHL: I feel we need each other's help at this time…"
-			mapFlagSet(565, true)
-			eventVars[0] += 2
-			if not mapFlagGet(560) then
-				mapFlagSet(560, true)
-				mapFlagSet(562, true)
-			end
-			if not mapFlagGet(559) then _0c8cf9() end
-		end,
-		||do
-			dialog"GESTAHL: Some of my men refuse to embrace peace. I felt they'd understand if they actually met you face to face."
-			mapFlagSet(566, true)
-			eventVars[0] += 2
-			if not mapFlagGet(560) then
-				mapFlagSet(560, true)
-				mapFlagSet(563, true)
-			end
-			if not mapFlagGet(559) then _0c8cf9() end
-		end
-	)
-end
-_0c8cf9=||do
-	sleep(1)
-	dialog"GESTAHL: With your permission, I'd like to talk about the Espers…"
-	sleep(1/2)
-	dialog"[PROMPT] One more question please!\n[PROMPT] Okay."
-	callForDialogResult(_0c8d09, _0c8d7d)
-end
-_0c8d09=||do
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objAction(objIndex, 42, false)
-		sleep(3/15)
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1)
-	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
-	callForDialogResult(
-		||do
-			if mapFlagGet(564) then return _0c8d61() end
-			dialog"GESTAHL: My desire for power got the best of me.\nNow I've come to my senses."
-			eventVars[0] += 2
-			mapFlagSet(564, true)
-			if not mapFlagGet(559) then _0c8d71() end
-		end,
-		||do
-			if mapFlagGet(565) then return _0c8d61() end
-			dialog"GESTAHL: I feel we need each other's help at this time…"
-			eventVars[0] += 2
-			mapFlagSet(565, true)
-			if not mapFlagGet(559) then _0c8d71() end
-		end,
-		||do
-			if mapFlagGet(566) then return _0c8d61() end
-			dialog"GESTAHL: Some of my men refuse to embrace peace. I felt they'd understand if they actually met you face to face."
-			eventVars[0] += 2
-			mapFlagSet(566, true)
-			if not mapFlagGet(559) then _0c8d71() end
-		end
-	)
-end
-_0c8d61=||do
-	sleep(1/2)
-	dialog"GESTAHL: I assure you, I have answered your questions truthfully."
-	sleep(1/2)
-	eventVars[0] -= 10
-	if not mapFlagGet(559) then _0c8d71() end
-end -- return
-_0c8d71=||do
-	sleep(1/2)
-	dialog"[PROMPT] One more question please!\n[PROMPT] Let's talk about Espers…"
-	callForDialogResult(_0c8d09, _0c8d7d)
-end
-_0c8d7d=||do
-	sleep(1/2)
-	dialog"GESTAHL: My Empire's been decimated by the Espers that emerged from the sealed gate.[CLEAR]They're acting spiteful. Unless they're stopped, they'll rip the world asunder!"
-	sleep(1/2)
-	dialog"[PROMPT] Yes, the Espers have gone\n[TAB 5]too far.\n[PROMPT] But you unleashed their\n[TAB 5]power!![END]G"
-	callForDialogResult(
-		||do
-			eventVars[0] += 5
-			if not mapFlagGet(559) then _0c8da3() end
-		end,
-		||do
-			eventVars[0] += 2
-			if not mapFlagGet(559) then _0c8da3() end
-		end
-	)
-end
-_0c8da3=||do
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objAction(objIndex, 44, false)
-		sleep(12/15)
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	dialog"GESTAHL: After the Espers went on their rampage, I knew I couldn't go on with my war.[CLEAR]I asked myself why I had started it in the first place.\nBy the way…[CLEAR]About those questions you asked me…\nwhich did you ask first?"
-	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
-	callForDialogResult(
-		||do
-			if not mapFlagGet(561) then return _0c8def() end
-			eventVars[0] += 5
-			if not mapFlagGet(559) then return _0c8def() end
-		end,
-		||do
-			if not mapFlagGet(562) then return _0c8def() end
-			eventVars[0] += 5
-			if not mapFlagGet(559) then return _0c8def() end
-		end,
-		||do
-			if not mapFlagGet(563) then return _0c8def() end
-			eventVars[0] += 5
-			if not mapFlagGet(559) then return _0c8def() end
-		end
-	)
-end -- return
-_0c8def=||do
-	sleep(1/2)
-	dialog"GESTAHL: Right. Anyway, more than anything I want peace. That's my true dream. I want you to understand that!"
-	sleep(1/2)
-	objScript{objIndex=22, block=true, cb=|objIndex|do
-		objMove(objIndex, 3, 1)
-		objSetDir(objIndex, 1)
-	end}
-	sleep(1/2)
-	dialog"CID: You seem a bit tired.\nCare for a rest break?"
-	objScript{objIndex=49, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=50, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=51, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=52, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	sleep(1)
-	dialog"[PROMPT] Yes, let's take a break.\n[PROMPT] Let's keep talking."
-	callForDialogResult(
-		||do
-			objScript{objIndex=22, block=true, cb=|objIndex|do
-				objMove(objIndex, 1, 1)
-				objSetDir(objIndex, 0)
-			end}
-			objScript{objIndex=16, block=true, cb=|objIndex|do
-				objSetDir(objIndex, 2)
-			end}
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objSetDir(objIndex, 0)
-			end}
-			PartySetNotSolid()
-			objScript{objIndex=51, cb=|objIndex|do
-				objSetSpeed(objIndex, 2)
-				objMove(objIndex, 3, 2)
-				objSetDir(objIndex, 0)
-			end}
-			objScript{objIndex=50, cb=|objIndex|do
-				objSetSpeed(objIndex, 2)
-				objMove(objIndex, 1, 2)
-				objSetDir(objIndex, 0)
-			end}
-			objScript{objIndex=52, cb=|objIndex|do
-				objSetSpeed(objIndex, 2)
-				objMove(objIndex, 3, 4)
-				objSetDir(objIndex, 0)
-			end}
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objSetDir(objIndex, 0)
-				sleep(16/15)
-			end}
-			objSetVisible(50, false)
-			objSetVisible(51, false)
-			objSetVisible(52, false)
-			sortObjects()
-			updateParty()
-			objScript{objIndex=48, block=true, cb=|objIndex|do
-				objSetSpeed(objIndex, 2)
-				objMove(objIndex, 2, 5)
-			end}
-			sleep(1/2)
-			setScreenLocked(false)
-			setUserControl(true)
-			PartySetSolid()
-			mapFlagSet(437, true)
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objMove(objIndex, 1, 1)
-				objSetDir(objIndex, 2)
-			end}
-			setUserControl(true)
-		end,
-		||do
-			objScript{objIndex=16, block=true, cb=|objIndex|do
-				objSetDir(objIndex, 2)
-			end}
-			objScript{objIndex=50, cb=|objIndex|do
-				objSetDir(objIndex, 0)
-			end}
-			objScript{objIndex=51, cb=|objIndex|do
-				objSetDir(objIndex, 0)
-			end}
-			objScript{objIndex=52, cb=|objIndex|do
-				objSetDir(objIndex, 0)
-			end}
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objSetDir(objIndex, 0)
-			end}
-			objScript{objIndex=22, block=true, cb=|objIndex|do
-				objMove(objIndex, 1, 1)
-				objSetDir(objIndex, 0)
-			end}
-			_0c8ece()
-		end
-	)
-end
-
--- called by banquet's "yes take a break"
---  and map251_touch0
-_0c8ece=||do
-	sleep(1/2)
-	dialog"GESTAHL: Is there anything you wish to hear me say?"
-	sleep(1/2)
-	dialog"[PROMPT] That all you really want\n[TAB 5]is peace.\n[PROMPT] That your war's truly over.\n[PROMPT] That you're sorry…[END]"
-	callForDialogResult(
-		||do
-			dialog"GESTAHL: I understand.\nMy only dream in life is…peace! Now I must ask for a favor…"
-			eventVars[0] += 3
-			if not mapFlagGet(559) then _0c8f0b() end
-		end,
-		||do
-			dialog"GESTAHL: I understand.\nI've ordered this war to be over! Now I must ask for a favor…"
-			eventVars[0] += 5
-			if not mapFlagGet(559) then _0c8f0b() end
-		end,
-		||do
-			dialog"GESTAHL: I understand.\nI'm truly sorry for what I've done! Now I must ask for a favor…"
-			eventVars[0] += 1
-			if not mapFlagGet(559) then _0c8f0b() end
-		end
-	)
-end
-_0c8f0b=||do
-	sleep(1)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objMove(objIndex, 1, 1)
-		objMove(objIndex, 0, 1)
-	end}
-	objScript{objIndex=18, cb=|objIndex|do
-		objSetDir(objIndex, 1)
-	end}
-	objScript{objIndex=19, cb=|objIndex|do
-		objSetDir(objIndex, 1)
-	end}
-	objScript{objIndex=20, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=21, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	sleep(1)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 1)
-		sleep(1/15)
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1)
-	dialog"GESTAHL: After they devastated my Empire, the Espers headed northward, toward Crescent Island.[CLEAR]They must be found…!\nWe must tell them we're no longer their enemy.[CLEAR]After all that I have put them through, it is up to me to set things right.[CLEAR]That is why… [PAUSE]\nI need to borrow [TERRA]'s power."
-	sleep(1/2)
-	objScript{objIndex=18, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=19, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=20, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=21, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	dialog"Only [TERRA] can bridge the gap between Esper and human."
-	sleep(1/2)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objMove(objIndex, 2, 1)
-	end}
-	sleep(1/2)
-	dialog"GESTAHL: We must make for Crescent Island aboard the freighter from Albrook.[CLEAR]Will you accompany me?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
-		||do
-			eventVars[0] += 3
-			_0c8f62()
-		end,
-		_0c8f53
-	)
-end -- return
-_0c8f53=||do
-	dialog"GESTAHL: We cannot simply ignore the Espers!![CLEAR]Please…come with me!\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
-		_0c8f62,
-		_0c8f53
-	)
-end
-_0c8f62=||do
-	dialog"GESTAHL: I'll have my finest warrior accompany us!\nGeneral Leo!"
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objMove(objIndex, 0, 1)
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=18, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=19, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=20, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=21, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	createObj(17)
-	objSetVisible(17, true)
-	sortObjects()
-	objScript{objIndex=17, block=true, cb=|objIndex|do
-		objMove(objIndex, 1, 3)
-		objMoveDiag(objIndex, 0)
-		objMove(objIndex, 1, 4)
-	end}
-	sleep(1/2)
-	objScript{objIndex=16, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=17, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=18, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=19, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=20, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=21, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	objScript{objIndex=17, block=true, cb=|objIndex|do
-		objAction(objIndex, 32, false)
-		sleep(7/15)
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	dialog"LEO: I'm General Leo\nNice to meet you."
-	setCharSwitchFlags(0xde)
-	if mapFlagGet(421) then
-		sleep(1)
-		dialog("[SABIN]: Didn't I see you at Doma?\n…I'm SURE I did…\nSo that was General Leo…", {bottomOfScreen=true})
-	end
-	setCharSwitchFlags(0xde)
-	if mapFlagGet(418) then
-		sleep(6/4)
-		dialog"LEO: You! You're [CYAN], liege to the king of Doma!\nPlease forgive me for not being there to stop Kefka…[CLEAR][CYAN]: ……\nThat wasn't your fault."
-	end
-	objScript{objIndex=17, block=true, cb=|objIndex|do
-		objMove(objIndex, 3, 5)
-		objMove(objIndex, 2, 5)
-		objSetDir(objIndex, 1)
-	end}
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=50, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=51, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=52, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	sleep(1/2)
-	objScript{objIndex=17, block=true, cb=|objIndex|do
-		objAction(objIndex, 34, true)
-	end}
-	dialog"LEO: I'll be waiting for you in Albrook."
-	sleep(1/2)
-	objScript{objIndex=17, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 1)
-	end}
-	sleep(1/2)
-	objScript{objIndex=17, block=true, cb=|objIndex|do
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-	end}
-	objSetVisible(17, false)
-	sortObjects()
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=50, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=51, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=52, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-	end}
-	sleep(1/2)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objMove(objIndex, 2, 1)
-		objMove(objIndex, 3, 1)
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	dialog"GESTAHL: We must find the Espers and come to terms with them! You are our last hope!"
-	sleep(1)
-	fadeOut(4)
-	waitForFade()
-	objScript{objIndex=48, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 2, 5)
-	end}
-	objSetVisible(49, false)
-	objSetVisible(50, false)
-	objSetVisible(51, false)
-	objSetVisible(52, false)
-	sortObjects()
-	objSetVisible(16, false)
-	objSetVisible(18, false)
-	objSetVisible(19, false)
-	objSetVisible(20, false)
-	objSetVisible(21, false)
-	objSetVisible(22, false)
-	sortObjects()
-	setCharSwitchFlags(0xe1)
-	if mapFlagGet(427) then
-		createObj(11)
-		sortObjects()
-		objScript{objIndex=11, block=true, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			objSetPos(objIndex, 77, 23)
-			objSetDir(objIndex, 1)
-		end}
-		objSetVisible(11, true)
-		objUnequipAll(11)
-	end
-	setCharSwitchFlags(0xe1)
-	if mapFlagGet(426) then
-		createObj(10)
-		sortObjects()
-		objScript{objIndex=10, block=true, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			objSetPos(objIndex, 77, 21)
-			objSetDir(objIndex, 1)
-		end}
-		objSetVisible(10, true)
-		objUnequipAll(10)
-	end
-	mapFlagSet(752, true)
-	mapFlagSet(753, true)
-	mapFlagSet(754, true)
-	mapFlagSet(756, true)
-	mapFlagSet(757, true)
-	mapFlagSet(761, true)
-	mapFlagSet(758, false)
-	mapFlagSet(755, false)
-	mapFlagSet(759, false)
-	mapFlagSet(760, false)
-	objSetFullHPMP(1)
-	objSetFullHPMP(0)
-	createObj(0)
-	createObj(1)
-	createObj(4)
-	createObj(5)
-	createObj(2)
-	createObj(9)
-	sortObjects()
-	objUnequipAll(2)
-	objUnequipAll(4)
-	objUnequipAll(5)
-	objUnequipAll(9)
-	objScript{objIndex=0, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objSetPos(objIndex, 81, 23)
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=1, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objSetPos(objIndex, 79, 22)
-		objSetDir(objIndex, 1)
-	end}
-	objScript{objIndex=4, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objSetPos(objIndex, 79, 23)
-		objSetDir(objIndex, 1)
-	end}
-	objScript{objIndex=5, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objSetPos(objIndex, 80, 25)
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=9, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objSetPos(objIndex, 80, 21)
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=2, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objSetPos(objIndex, 78, 24)
-		objSetDir(objIndex, 1)
-	end}
-	objSetVisible(0, true)
-	objSetVisible(1, true)
-	objSetVisible(4, true)
-	objSetVisible(5, true)
-	objSetVisible(2, true)
-	objSetVisible(9, true)
-	fadeIn(8)
-	waitForFade()
-	objScript{objIndex=1, block=true, cb=|objIndex|do
-		objMove(objIndex, 1, 1)
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	dialog"[LOCKE]: If [TERRA] goes, I'll go."
-	sleep(1/2)
-	objScript{objIndex=0, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-	end}
-	sleep(1/2)
-	dialog"[TERRA]: [LOCKE]…\nThank you…"
-	sleep(1/2)
-	objScript{objIndex=1, block=true, cb=|objIndex|do
-		objMove(objIndex, 2, 1)
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=0, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	sleep(1/2)
-	dialog"[LOCKE]: The rest of you wait here. I smell a rat…"
-	sleep(1/2)
-	objScript{objIndex=4, block=true, cb=|objIndex|do
-		objAction(objIndex, 34, true)
-		sleep(4/15)
-		objSetDir(objIndex, 1)
-	end}
-	sleep(1/2)
-	dialog"[EDGAR]: Agreed…\nIt's hard to trust the Emperor just like that…"
-	sleep(1/2)
-	objScript{objIndex=2, block=true, cb=|objIndex|do
-		objMove(objIndex, 1, 1)
-	end}
-	sleep(1/2)
-	dialog"[CYAN]: We'll stay here and investigate."
-	sleep(1/2)
-	objScript{objIndex=1, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	objScript{objIndex=1, block=true, cb=|objIndex|do
-		objAction(objIndex, 32, false)
-		sleep(4/15)
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	dialog"[LOCKE]: Please do.\nLeave no stone unturned!"
-	objScript{objIndex=9, cb=|objIndex|do
-		objMove(objIndex, 2, 1)
-	end}
-	objScript{objIndex=5, block=true, cb=|objIndex|do
-		objMove(objIndex, 0, 1)
-	end}
-	objScript{objIndex=1, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	sleep(1/2)
-	dialog"[EDGAR]: Right.\nAnd you be careful!"
-	sleep(1/2)
-	objScript{objIndex=1, block=true, cb=|objIndex|do
-		objAction(objIndex, 34, false)
-		sleep(4/15)
-		objSetDir(objIndex, 3)
-	end}
-	sleep(1/2)
-	objScript{objIndex=1, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 1)
-	end}
-	sleep(1)
-	fadeOut(8)
-	waitForFade()
-	_0acb25()
-	charSetParty(0, 1)
-	charSetParty(4, 0)
-	charSetParty(5, 0)
-	charSetParty(2, 0)
-	charSetParty(6, 0)
-	charSetParty(9, 0)
-	charSetParty(3, 0)
-	sortObjects()
-	setCharSwitchFlags(0xe1)
-	if mapFlagGet(427) then
-		charSetParty(11, 0)
-		objSetVisible(11, false)
-		deleteObj(11)
-		sortObjects()
-	end
-	setCharSwitchFlags(0xe1)
-	if mapFlagGet(426) then
-		charSetParty(10, 0)
-		objSetVisible(10, false)
-		deleteObj(10)
-		sortObjects()
-	end
-	charSetParty(1, 1)
-	sortObjects()
-	deleteObj(4)
-	deleteObj(5)
-	deleteObj(2)
-	deleteObj(9)
-	sortObjects()
-	objSetVisible(0, false)
-	objSetVisible(1, false)
-	objSetVisible(4, false)
-	objSetVisible(5, false)
-	objSetVisible(2, false)
-	objSetVisible(9, false)
-	updateParty()
-	RestoreParty()
-	mapFlagSet(1580, false)
-	mapFlagSet(1588, false)
-	mapFlagSet(1590, true)
-	mapFlagSet(1596, true)
-	mapFlagSet(1614, false)
-	setCharSwitchFlags(0xe1)
-	if mapFlagGet(427) then
-		mapFlagSet(1591, true)
-		charSetParty(11, 0)
-		objSetVisible(11, false)
-		deleteObj(11)
-		sortObjects()
-	end
-	setCharSwitchFlags(0xe1)
-	if mapFlagGet(426) then
-		mapFlagSet(1592, true)
-	end
-	mapFlagSet(125, true)
-	mapFlagSet(460, false)
-	mapFlagSet(700, false)
-	mapFlagSet(1300, false)
-	mapFlagSet(1301, true)
-	mapFlagSet(1628, false)
-	mapFlagSet(1629, true)
-	mapFlagSet(1633, false)
-	mapFlagSet(1635, false)
-	setMap{mapIndex=251, dir=2, pos={0x50, 0x19}, useStartEvent=true, async=true}
-	setScreenLocked(false)
 	setUserControl(true)
 end
 
@@ -1534,57 +1174,7 @@ map250_touch8=||do
 		{1, _0c9223},
 	}
 end
-_0c9223=||do
-	dialog"In addition, our troops have also pulled out of Doma."
-	mapFlagSet(1298, false)
-	mapFlagSet(631, true)
-	eventVars[0] = eventVarCmp(eventVars[0], 67)
-	charSwitch{
-		{2, _0c926e},
-		{0, _0c923b},
-		{1, _0c923b},
-	}
-end
-_0c923b=||do
-	dialog"We hereby give you the right to take any weapons you desire from the Imperial base to the east, near the sealed gate."
-	_0b2566()
-	mapFlagSet(632, true)
-	eventVars[0] = eventVarCmp(eventVars[0], 77)
-	charSwitch{
-		{2, _0c926e},
-		{0, _0c9254},
-		{1, _0c9254},
-	}
-end
-_0c9254=||do
-	dialog"And this is from the Emperor himself…[CLEAR]\n[TAB 5]Received “Tintinabar.”[END]"
-	giveItem(229)
-	eventVars[0] = eventVarCmp(eventVars[0], 90)
-	charSwitch{
-		{2, _0c926e},
-		{0, _0c9269},
-		{1, _0c9269},
-	}
-end
-_0c9269=||do
-	dialog"Your behavior at the banquet was impeccable. Please take this as well![CLEAR]\n[TAB 5]Received “Charm Bangle.”[END]"
-	giveItem(223)
-	_0c926e()
-end
-_0c926e=||do
-	sleep(1/2)
-	dialog"Well…"
-	sleep(1/2)
-	objScript{objIndex=20, block=true, cb=|objIndex|do
-		objMove(objIndex, 2, 7)
-	end}
-	objSetVisible(20, false)
-	sortObjects()
-	objSetSolid(20, true)
-	eventVars[0] = 0
-	mapFlagSet(568, true)
-	setUserControl(true)
-end
+
 map250_npc19=||do
 	dialog"[EDGAR]: Albrook's a port to the south of the Empire.\nA Magitek Armor hauling ship plies the waters between……[CLEAR]……there and Crescent Island…\nWe'll penetrate the Imperial base. You deal with the Espers!"
 	deleteObj(4)
