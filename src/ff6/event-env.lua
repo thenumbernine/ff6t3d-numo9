@@ -1586,14 +1586,14 @@ airshipSetAlt = |alt|print('airshipSetAlt', alt)
 airshipMoveFwd = |speed|print('airshipMoveFwd', speed)
 vehicleSetDirArrows  = |cmd|print('vehicleSetDirArrows', cmd)	-- 'show', 'lock', 'hide'
 unknown_de = |x,y|print('unknown_de', x,y)
-showEndingAirship = ||print'showEndingAirship'					-- TODO airshipShowEnding()
+airshipShowEnding = ||print'airshipShowEnding'
 showLightOfJudgment1 = ||print'showLightOfJudgment1'	-- these can all be one
 showLightOfJudgment2 = ||print'showLightOfJudgment2'
 showLightOfJudgment3 = ||print'showLightOfJudgment3'
 showLightOfJudgment4 = ||print'showLightOfJudgment4'
 showFalconRiseFromWater = ||print'showFalconRiseFromWater'
-showAirshipCrashing = ||print'showAirshipCrashing'				-- TODO airshipShowCrashing()
-showAirshipSmoking = ||print'showAirshipSmoking'				-- TODO airshipShowSmoking()
+airshipShowCrashing = ||print'airshipShowCrashing'
+airshipShowSmoking = ||print'airshipShowSmoking'
 showVectorApproach = ||print'showVectorApproach'
 vehicle = {}	-- vehicle.graphics = 'falcon', 'bird', 'morphed_terra' -- change to a function 'vehicleSetGfx'
 showCinematicF6 = ||print'showCinematicF6'

@@ -43577,7 +43577,7 @@ mapFlagSet(582, false)
 setMap{mapIndex=0, dir=3, pos={0xa0, 0xbc}, vehicle=1, async=true}
 vehicleScript{cb=||do
 	miniMapVisible = true
-	showAirshipSmoking()
+	airshipShowSmoking()
 	changeCameraDir(270)
 	unknown_c0(16)
 	changeDirC4(175)
@@ -43609,7 +43609,7 @@ vehicleScript{cb=||do
 	fadeOut()
 	objSetVisible(objIndex, false)
 	sleep(8/60)
-	showAirshipCrashing()
+	airshipShowCrashing()
 	setMap{mapIndex=0, dir=2, pos={0x53, 0xef}, async=true}
 end}
 worldScript{cb=|objIndex|do
