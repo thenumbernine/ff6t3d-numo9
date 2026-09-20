@@ -287,7 +287,7 @@ map218_npc12=||do
 		battleFlagSet(66, true)
 		_0c6928()
 		setMap{mapIndex=0, dir=0, pos={0x16, 0x5e}, vehicle=1, async=true}
-		moveVehicle{dir=32, dist=64}
+		vehicleMove(32, 64)
 		fadeOut()
 		sleep(2/60)
 	else

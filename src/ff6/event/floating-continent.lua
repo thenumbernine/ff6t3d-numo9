@@ -74,7 +74,7 @@ local _0a583a=||do
 	waitForFade()
 	setScreenLocked(false)
 	setMap{mapIndex=0, dir=0, pos={0xb4, 0xd8}, vehicle=1, async=true}
-	moveVehicle{dir=36, dist=96}
+	vehicleMove(36, 96)
 	setMap{mapIndex=10, zUpper=true, dir=3, pos={0x0e, 0x06}}
 	objSetSolid(49, false)
 	objSetSolid(16, false)

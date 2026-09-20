@@ -434,14 +434,14 @@ map3_touch1=||do
 	setUserControl(false)
 	mapFlagSet(582, true)
 	setMap{mapIndex=0, dir=0, pos={0xf9, 0x7e}, vehicle=1, async=true}
-	moveVehicle{dir=48, dist=64}
-	moveVehicle{dir=32, dist=16}
+	vehicleMove(48, 64)
+	vehicleMove(32, 16)
 	sleep(8/60)
-	moveVehicle{dir=4, dist=1}
+	vehicleMove(4, 1)
 	sleep(1/60)
-	moveVehicle{dir=4, dist=1}
+	vehicleMove(4, 1)
 	sleep(1/60)
-	moveVehicle{dir=4, dist=1}
+	vehicleMove(4, 1)
 	sleep(8/60)
 	setMap{mapIndex=6, setParentMap=true, zUpper=true, dir=2, pos={0x10, 0x06}, useStartEvent=true}
 	sleep(1/2)

@@ -8,103 +8,103 @@ _0a8ae3=||do	-- eventScript
 		miniMapVisible = true
 		changeCameraDir(180)
 		changeMoveDir(180)
-		moveVehicle{dir=32, dist=10}
-		moveVehicle{dir=4, dist=2}
+		vehicleMove(32, 10)
+		vehicleMove(4, 2)
 		sleep(2/60)
-		moveVehicle{dir=16, dist=34}
+		vehicleMove(16, 34)
 		sleep(5/60)
-		moveVehicle{dir=16, dist=4}
+		vehicleMove(16, 4)
 		sleep(8/60)
-		moveVehicle{dir=16, dist=40}
-		moveVehicle{dir=4, dist=2}
+		vehicleMove(16, 40)
+		vehicleMove(4, 2)
 		sleep(8/60)
-		moveVehicle{dir=16, dist=9}
+		vehicleMove(16, 9)
 		sleep(2/60)
-		moveVehicle{dir=8, dist=20}
+		vehicleMove(8, 20)
 		sleep(8/60)
-		moveVehicle{dir=17, dist=16}
+		vehicleMove(17, 16)
 		sleep(10/60)
-		moveVehicle{dir=8, dist=8}
-		moveVehicle{dir=16, dist=8}
+		vehicleMove(8, 8)
+		vehicleMove(16, 8)
 		sleep(8/60)
-		moveVehicle{dir=16, dist=16}
+		vehicleMove(16, 16)
 		sleep(12/60)
-		moveVehicle{dir=32, dist=10}
-		moveVehicle{dir=8, dist=32}
-		moveVehicle{dir=4, dist=1}
+		vehicleMove(32, 10)
+		vehicleMove(8, 32)
+		vehicleMove(4, 1)
 		sleep(9/60)
 		eventBattle{eventBattleOptionsIndex=19, background=35}
-		moveVehicle{dir=17, dist=2}
+		vehicleMove(17, 2)
 		sleep(4/60)
-		moveVehicle{dir=9, dist=14}
+		vehicleMove(9, 14)
 		sleep(8/60)
-		moveVehicle{dir=32, dist=14}
+		vehicleMove(32, 14)
 		sleep(4/60)
-		moveVehicle{dir=8, dist=12}
+		vehicleMove(8, 12)
 		sleep(8/60)
-		moveVehicle{dir=17, dist=18}
+		vehicleMove(17, 18)
 		sleep(12/60)
-		moveVehicle{dir=8, dist=10}
-		moveVehicle{dir=68, dist=6}
-		moveVehicle{dir=64, dist=10}
+		vehicleMove(8, 10)
+		vehicleMove(68, 6)
+		vehicleMove(64, 10)
 		sleep(4/60)
-		moveVehicle{dir=17, dist=12}
+		vehicleMove(17, 12)
 		sleep(12/60)
-		moveVehicle{dir=8, dist=12}
+		vehicleMove(8, 12)
 		vehicleDirArrows = "show"
 		sleep(26/60)
 		vehicleDirArrows = "lock"
 		vehicleDirArrows = "hide"
 		if not mapFlagGet(439) then
 			--_0a8c15
-			moveVehicle{dir=11, dist=3}
-			moveVehicle{dir=9, dist=18}
+			vehicleMove(11, 3)
+			vehicleMove(9, 18)
 			sleep(4/60)
-			moveVehicle{dir=4, dist=3}
+			vehicleMove(4, 3)
 			sleep(2/60)
-			moveVehicle{dir=17, dist=27}
-			moveVehicle{dir=4, dist=6}
+			vehicleMove(17, 27)
+			vehicleMove(4, 6)
 			sleep(8/60)
 			eventBattle{eventBattleOptionsIndex=20, background=35}
 			sleep(11/60)
-			moveVehicle{dir=11, dist=6}
-			moveVehicle{dir=9, dist=16}
+			vehicleMove(11, 6)
+			vehicleMove(9, 16)
 			sleep(2/60)
-			moveVehicle{dir=17, dist=27}
-			moveVehicle{dir=36, dist=8}
-			moveVehicle{dir=32, dist=22}
-			moveVehicle{dir=68, dist=26}
+			vehicleMove(17, 27)
+			vehicleMove(36, 8)
+			vehicleMove(32, 22)
+			vehicleMove(68, 26)
 			sleep(6/60)
 			setMap{mapIndex=175, zUpper=true, dir=0, pos={0x2c, 0x10}}
 		else
-			moveVehicle{dir=17, dist=9}
+			vehicleMove(17, 9)
 			sleep(3/60)
-			moveVehicle{dir=9, dist=18}
+			vehicleMove(9, 18)
 			sleep(1/60)
-			moveVehicle{dir=17, dist=25}
+			vehicleMove(17, 25)
 			sleep(4/60)
-			moveVehicle{dir=16, dist=4}
+			vehicleMove(16, 4)
 			sleep(1/60)
 			eventBattle{eventBattleOptionsIndex=20, background=35}
-			moveVehicle{dir=9, dist=6}
+			vehicleMove(9, 6)
 			sleep(1/60)
-			moveVehicle{dir=9, dist=8}
+			vehicleMove(9, 8)
 			sleep(1/60)
-			moveVehicle{dir=17, dist=8}
+			vehicleMove(17, 8)
 			sleep(8/60)
-			moveVehicle{dir=8, dist=14}
-			moveVehicle{dir=32, dist=28}
+			vehicleMove(8, 14)
+			vehicleMove(32, 28)
 			sleep(12/60)
 			eventBattle{eventBattleOptionsIndex=21, background=35}
-			moveVehicle{dir=16, dist=14}
+			vehicleMove(16, 14)
 			sleep(4/60)
-			moveVehicle{dir=8, dist=17}
+			vehicleMove(8, 17)
 			sleep(11/60)
-			moveVehicle{dir=9, dist=13}
+			vehicleMove(9, 13)
 			sleep(2/60)
-			moveVehicle{dir=9, dist=11}
+			vehicleMove(9, 11)
 			sleep(14/60)
-			moveVehicle{dir=17, dist=36}
+			vehicleMove(17, 36)
 			sleep(10/60)
 			_0a8b8e()
 		end
@@ -113,75 +113,75 @@ end
 
 -- map175, _0a8ae3 (map167, map168)
 _0a8b8e=||do	-- vehicleScript
-	moveVehicle{dir=64, dist=32}
+	vehicleMove(64, 32)
 	sleep(4/60)
-	moveVehicle{dir=9, dist=104}
-	moveVehicle{dir=4, dist=4}
+	vehicleMove(9, 104)
+	vehicleMove(4, 4)
 	sleep(3/60)
-	moveVehicle{dir=17, dist=22}
+	vehicleMove(17, 22)
 	vehicleDirArrows = "show"
 	sleep(6/60)
-	moveVehicle{dir=8, dist=10}
+	vehicleMove(8, 10)
 	sleep(12/60)
 	vehicleDirArrows = "lock"
 	vehicleDirArrows = "hide"
 	if not mapFlagGet(439) then
 		--_0a8c58
 		sleep(6/60)
-		moveVehicle{dir=9, dist=16}
+		vehicleMove(9, 16)
 		sleep(1/60)
-		moveVehicle{dir=17, dist=32}
-		moveVehicle{dir=2, dist=3}
+		vehicleMove(17, 32)
+		vehicleMove(2, 3)
 		sleep(2/60)
-		moveVehicle{dir=17, dist=24}
+		vehicleMove(17, 24)
 		sleep(1/60)
-		moveVehicle{dir=9, dist=49}
+		vehicleMove(9, 49)
 		sleep(16/60)
 		eventBattle{eventBattleOptionsIndex=21, background=35}
-		moveVehicle{dir=16, dist=6}
+		vehicleMove(16, 6)
 		sleep(4/60)
-		moveVehicle{dir=32, dist=96}
+		vehicleMove(32, 96)
 		sleep(10/60)
-		moveVehicle{dir=8, dist=32}
+		vehicleMove(8, 32)
 		sleep(10/60)
-		moveVehicle{dir=16, dist=8}
+		vehicleMove(16, 8)
 		sleep(10/60)
-		moveVehicle{dir=17, dist=15}
+		vehicleMove(17, 15)
 		sleep(10/60)
-		moveVehicle{dir=72, dist=8}
-		moveVehicle{dir=68, dist=28}
-		moveVehicle{dir=66, dist=13}
+		vehicleMove(72, 8)
+		vehicleMove(68, 28)
+		vehicleMove(66, 13)
 		sleep(1/60)
-		moveVehicle{dir=4, dist=30}
+		vehicleMove(4, 30)
 		setMap{mapIndex=175, zUpper=true, dir=0, pos={0x19, 0x10}}
 	else
-		moveVehicle{dir=17, dist=15}
+		vehicleMove(17, 15)
 		sleep(2/60)
-		moveVehicle{dir=9, dist=20}
-		moveVehicle{dir=17, dist=28}
-		moveVehicle{dir=19, dist=2}
-		moveVehicle{dir=9, dist=26}
-		moveVehicle{dir=32, dist=48}
+		vehicleMove(9, 20)
+		vehicleMove(17, 28)
+		vehicleMove(19, 2)
+		vehicleMove(9, 26)
+		vehicleMove(32, 48)
 		eventBattle{eventBattleOptionsIndex=20, background=35}
-		moveVehicle{dir=9, dist=13}
-		moveVehicle{dir=4, dist=2}
+		vehicleMove(9, 13)
+		vehicleMove(4, 2)
 		sleep(8/60)
-		moveVehicle{dir=16, dist=14}
+		vehicleMove(16, 14)
 		sleep(2/60)
-		moveVehicle{dir=8, dist=34}
+		vehicleMove(8, 34)
 		sleep(3/60)
-		moveVehicle{dir=17, dist=21}
-		moveVehicle{dir=9, dist=21}
-		moveVehicle{dir=4, dist=8}
+		vehicleMove(17, 21)
+		vehicleMove(9, 21)
+		vehicleMove(4, 8)
 		sleep(5/60)
 		eventBattle{eventBattleOptionsIndex=21, background=35}
-		moveVehicle{dir=11, dist=4}
-		moveVehicle{dir=9, dist=8}
-		moveVehicle{dir=17, dist=22}
+		vehicleMove(11, 4)
+		vehicleMove(9, 8)
+		vehicleMove(17, 22)
 		sleep(2/60)
-		moveVehicle{dir=8, dist=10}
+		vehicleMove(8, 10)
 		sleep(4/60)
-		moveVehicle{dir=68, dist=28}
+		vehicleMove(68, 28)
 		sleep(2/60)
 		return _0a8be3()
 	end

@@ -178,7 +178,7 @@ map157_npc7=||do
 				sleep(4/60)
 				changeMoveDir(0)
 				airshipMoveFwd(96)
-				moveVehicle{dir=64, dist=32}
+				vehicleMove(64, 32)
 				sleep(8/60)
 				airshipMoveFwd(0)
 				sleep(20/60)

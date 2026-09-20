@@ -1841,20 +1841,20 @@ map22_npc0=||do
 	playSong(57)
 	setMap{mapIndex=0, dir=0, pos={0x54, 0x22}, vehicle=1, async=true}
 	vehicle.graphics = "morphed_terra"
-	moveVehicle{dir=41, dist=88}
-	moveVehicle{dir=12, dist=48}
-	moveVehicle{dir=76, dist=32}
-	moveVehicle{dir=44, dist=16}
-	moveVehicle{dir=36, dist=16}
-	moveVehicle{dir=52, dist=16}
-	moveVehicle{dir=84, dist=16}
-	moveVehicle{dir=73, dist=36}
-	moveVehicle{dir=64, dist=160}
-	moveVehicle{dir=36, dist=48}
-	moveVehicle{dir=52, dist=64}
-	moveVehicle{dir=84, dist=48}
-	moveVehicle{dir=73, dist=96}
-	moveVehicle{dir=64, dist=128}
+	vehicleMove(41, 88)
+	vehicleMove(12, 48)
+	vehicleMove(76, 32)
+	vehicleMove(44, 16)
+	vehicleMove(36, 16)
+	vehicleMove(52, 16)
+	vehicleMove(84, 16)
+	vehicleMove(73, 36)
+	vehicleMove(64, 160)
+	vehicleMove(36, 48)
+	vehicleMove(52, 64)
+	vehicleMove(84, 48)
+	vehicleMove(73, 96)
+	vehicleMove(64, 128)
 	fadeOut()
 	sleep(6/60)
 	setMap{mapIndex=30, zUpper=true, dir=3, pos={0x3d, 0x1d}, noFadeIn=true, useStartEvent=true}

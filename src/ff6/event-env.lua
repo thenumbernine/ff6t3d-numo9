@@ -1576,7 +1576,7 @@ figaroSubmerge = ||print'figaroSubmerge'
 figaroEmerge = ||print'figaroEmerge'
 
 -- these are vehicleScript
-moveVehicle = |args|print('moveVehicle', args.dir, args.dist)	-- TODO rename 'vehicleMove' and just use two args instead of a table
+vehicleMove = |dir, dist|print('vehicleMove', dir, dist)
 unknown_c0 = |arg|print('unknown_c0', arg)
 changeCameraDir = |arg|print('unknown_c0', arg)
 changeMoveDir = |arg|print('changeMoveDir', arg)
