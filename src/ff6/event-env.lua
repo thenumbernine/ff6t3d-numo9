@@ -1595,7 +1595,7 @@ showFalconRiseFromWater = ||print'showFalconRiseFromWater'
 airshipShowCrashing = ||print'airshipShowCrashing'
 airshipShowSmoking = ||print'airshipShowSmoking'
 showVectorApproach = ||print'showVectorApproach'
-vehicle = {}	-- vehicle.graphics = 'falcon', 'bird', 'morphed_terra' -- change to a function 'vehicleSetGfx'
+vehicleSetGfx = |gfx|print('vehicleSetGfx', gfx)	-- 'falcon', 'bird', 'morphed_terra'
 showCinematicF6 = ||print'showCinematicF6'
 
 -- these are both worldScript and vehicleScript

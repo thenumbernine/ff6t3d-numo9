@@ -1840,7 +1840,7 @@ map22_npc0=||do
 	mapFlagSet(460, true)
 	playSong(57)
 	setMap{mapIndex=0, dir=0, pos={0x54, 0x22}, vehicle=1, async=true}
-	vehicle.graphics = "morphed_terra"
+	vehicleSetGfx"morphed_terra"
 	vehicleMove(41, 88)
 	vehicleMove(12, 48)
 	vehicleMove(76, 32)

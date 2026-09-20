@@ -13148,7 +13148,7 @@ fadeOut()
 waitForFade()
 objWaitFor(48)
 setMap{mapIndex=0, dir=0, pos={0x60, 0x77}, vehicle=1, async=true}
-vehicle.graphics = "falcon"
+vehicleSetGfx"falcon"
 airshipMoveFwd(800)
 vehicleMove(44, 24)
 vehicleMove(36, 24)
@@ -13423,7 +13423,7 @@ end}
 sleep(1/2)
 dialog"[CELES]: Hey!\nA bird!"
 setMap{mapIndex=1, dir=0, pos={0x19, 0xa0}, vehicle=1}
-vehicle.graphics = "bird"
+vehicleSetGfx"bird"
 airshipSetAlt(32256)
 changeCameraDir(180)
 changeMoveDir(180)
@@ -80838,7 +80838,7 @@ map284_npc17=||do
 	mapFlagSet(460, true)
 	playSong(57)
 	setMap{mapIndex=1, dir=0, pos={0x45, 0xb8}, vehicle=1, async=true}
-	vehicle.graphics = "bird"
+	vehicleSetGfx"bird"
 	vehicleMove(48, 238)
 	sleep(16/60)
 	airshipMoveFwd(640)
@@ -97652,7 +97652,7 @@ mapFlagSet(1672, false)
 mapFlagSet(460, true)
 playSong(57)
 setMap{mapIndex=0, dir=0, pos={0x54, 0x22}, vehicle=1, async=true}
-vehicle.graphics = "morphed_terra"
+vehicleSetGfx"morphed_terra"
 vehicleMove(41, 88)
 vehicleMove(12, 48)
 vehicleMove(76, 32)
