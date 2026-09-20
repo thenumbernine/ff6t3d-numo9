@@ -73245,69 +73245,7 @@ map348_npc1=||do
 	if mapFlagGet(164) then goto _0b756a end
 	dialog"MAYOR: I can only take some comfort in the fact that there were so few casualties."
 end
-::_0c09ab::
-dialog"I've learned a lot about our new world from the thieves and travelers that have come through here.[CLEAR]What shall I talk about?[CLEAR][PROMPT] (Narshe)\n[PROMPT] (The Veldt)\n[PROMPT] (Doma Castle)\n[PROMPT] (Nothing, thanks!)"
-callForDialogResult(
-	||do
-		sleep(1/2)
-		mapFlagSet(460, true)
-		setMap{mapIndex=1, dir=0, pos={0x73, 0x24}, vehicle=1}
-		objSetVisible(objIndex, false)
-		vehicleMove(32, 64)
-		sleep(64/60)
-		fadeOut()
-		sleep(2/60)
-		setMap{mapIndex=284, zUpper=true, dir=0, pos={0x0e, 0x0a}, noFadeIn=true, useStartEvent=true}
-		updateParty()
-		objScript{objIndex=49, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 0)
-		end}
-		fadeIn()
-		waitForFade()
-		mapFlagSet(460, false)
-		setUserControl(true)
-	end,
-	||do
-		sleep(1/2)
-		mapFlagSet(460, true)
-		setMap{mapIndex=1, dir=0, pos={0xcf, 0x5c}, vehicle=1}
-		objSetVisible(objIndex, false)
-		vehicleMove(32, 64)
-		sleep(64/60)
-		fadeOut()
-		sleep(2/60)
-		setMap{mapIndex=284, zUpper=true, dir=0, pos={0x0e, 0x0a}, noFadeIn=true, useStartEvent=true}
-		updateParty()
-		objScript{objIndex=49, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 0)
-		end}
-		fadeIn()
-		waitForFade()
-		mapFlagSet(460, false)
-		setUserControl(true)
-	end,
-	||do
-		sleep(1/2)
-		mapFlagSet(460, true)
-		setMap{mapIndex=1, dir=0, pos={0xab, 0x4e}, vehicle=1}
-		objSetVisible(objIndex, false)
-		vehicleMove(32, 64)
-		sleep(64/60)
-		fadeOut()
-		sleep(2/60)
-		setMap{mapIndex=284, zUpper=true, dir=0, pos={0x0e, 0x0a}, noFadeIn=true, useStartEvent=true}
-		updateParty()
-		objScript{objIndex=49, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 0)
-		end}
-		fadeIn()
-		waitForFade()
-		mapFlagSet(460, false)
-		setUserControl(true)
-	end,
-	||do end
-)
-end -- return
+
 _0c0a22=||do
 	SetPartyForCharFlag()
 	PartySetNotSolid()
@@ -80104,11 +80042,123 @@ map191_npc5=||do
 	mapFlagSet(202, true)
 	setUserControl(true)
 end
+
 map196_npc1=||do
-	if mapFlagGet(668) then goto _0c3eeb end
-	if mapFlagGet(210) then goto _0c3e45 end
-	if mapFlagGet(662) then goto _0c3dfc end
-	if mapFlagGet(661) then goto _0c3dbc end
+	if mapFlagGet(668) then
+		--_0c3eeb
+		dialog"I feel like I have a future now! I'll take your words to heart… [PAUSE]\nI'll be okay."
+		return
+	end
+	if mapFlagGet(210) then
+		--_0c3e45
+		MoveToFaceUpAtNPC()
+		objScript{objIndex=17, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		dialog"LOLA: I knew that these flowers and letters weren't sent by my boyfriend. I just didn't want to admit it.[CLEAR]I was lying to myself…\nBut I'm all right now.\nAs I read those letters…[CLEAR]…the pain I felt in my heart became bearable…\nI'm sure whoever wrote them has suffered greatly… [PAUSE][CLEAR]I wish I could meet him…"
+		setCharSwitchFlags(0xde)
+		if not mapFlagGet(418) then return end
+		_0ac5c1()
+		if mapFlagGet(416) then return end
+		sleep(1/2)
+		SetPartyForCharFlag()
+		PartySetNotSolid()
+		partySetChars(2, 255, 255, 255)
+		objScript{objIndex=50, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=51, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMoveDiag(objIndex, 1)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=52, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 2, 1)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objSetDir(objIndex, 0)
+			sleep(4/15)
+		end}
+		dialog"Actually, …"
+		sleep(1/2)
+		objScript{objIndex=2, block=true, cb=|objIndex|do
+			objMove(objIndex, 0, 1)
+			objSetDir(objIndex, 1)
+		end}
+		sleep(1/2)
+		objScript{objIndex=50, cb=|objIndex|do
+			objDisableAnimation(objIndex)
+			objMove(objIndex, 1, 1)
+			objSetDir(objIndex, 3)
+			objEnableAnimation(objIndex)
+		end}
+		objScript{objIndex=2, block=true, cb=|objIndex|do
+			objMove(objIndex, 1, 1)
+			sleep(2/15)
+			objSetDir(objIndex, 2)
+			sleep(4/15)
+		end}
+		sleep(1/2)
+		objScript{objIndex=2, block=true, cb=|objIndex|do
+			objAction(objIndex, 35, false)
+			sleep(2/15)
+			objAction(objIndex, 35, true)
+			sleep(2/15)
+		end}
+		objScript{objIndex=2, block=true, cb=|objIndex|do
+			objAction(objIndex, 35, false)
+			sleep(2/15)
+			objAction(objIndex, 35, true)
+			sleep(2/15)
+			objSetDir(objIndex, 2)
+		end}
+		sleep(1/2)
+		objScript{objIndex=2, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 1)
+			sleep(1/15)
+			objSetDir(objIndex, 0)
+		end}
+		sleep(1/2)
+		dialog"[CYAN]: Look to the future…\nWe have a lot of life left to live…"
+		sleep(1/2)
+		objScript{objIndex=2, block=true, cb=|objIndex|do
+			objAction(objIndex, 33, false)
+			sleep(3/15)
+			objSetDir(objIndex, 0)
+		end}
+		sleep(1)
+		objScript{objIndex=50, cb=|objIndex|do
+			objMoveDiag(objIndex, 2)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=51, cb=|objIndex|do
+			objMove(objIndex, 3, 1)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=52, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objMove(objIndex, 2, 1)
+			objSetDir(objIndex, 0)
+			sleep(4/15)
+		end}
+		PartySetSolid()
+		PartyHideAllExceptLeaderAndGiveUserControl()
+		mapFlagSet(668, true)
+		return
+	end
+	if mapFlagGet(662) then
+		--_0c3dfc
+		dialog"LOLA: I hope his reply comes soon!"
+		return
+	end
+	if mapFlagGet(661) then return _0c3dbc() end
 	dialog"LOLA: Look!\nMy boyfriend in Mobliz sent me all these flowers![CLEAR]They're all hand-made of silk. And these are letters he has written to me."
 	sleep(1/2)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
@@ -80139,52 +80189,72 @@ map196_npc1=||do
 	mapFlagSet(660, true)
 	setUserControl(true)
 end
+
 _0c3dbc=||do
-	if not mapFlagGet(432) then goto _0c3dd4 end
-	objScript{objIndex=17, block=true, cb=|objIndex|do
-		objJump(objIndex)
-		objSetDir(objIndex, 2)
-		sleep(4/15)
-	end}
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-	end}
-	if not mapFlagGet(559) then goto _0c3ddf end
-end
-::_0c3dd4::
-objScript{objIndex=17, block=true, cb=|objIndex|do
-	objJump(objIndex)
-	objSetDir(objIndex, 3)
-	sleep(4/15)
-end}
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 1)
-end}
-::_0c3ddf::
-sleep(1/2)
-dialog"LOLA: Could you please attach this reply to a carrier pigeon?[CLEAR]Do this favor for Lola?\n[PROMPT] Yes\n[PROMPT] No"
-callForDialogResult(
-	||do
+	if not mapFlagGet(432) then
+		--_0c3dd4
+		objScript{objIndex=17, block=true, cb=|objIndex|do
+			objJump(objIndex)
+			objSetDir(objIndex, 3)
+			sleep(4/15)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 1)
+		end}
+	else
 		objScript{objIndex=17, block=true, cb=|objIndex|do
 			objJump(objIndex)
 			objSetDir(objIndex, 2)
 			sleep(4/15)
 		end}
-		sleep(1/2)
-		dialog"LOLA: Thank you."
-		mapFlagSet(662, true)
-		mapFlagSet(471, true)
-		setUserControl(true)
-	end,
-	||do end
-)
-end -- return
-::_0c3dfc::
-dialog"LOLA: I hope his reply comes soon!"
-return
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		if mapFlagGet(559) then return end
+	end
+	--_0c3ddf
+	sleep(1/2)
+	dialog"LOLA: Could you please attach this reply to a carrier pigeon?[CLEAR]Do this favor for Lola?\n[PROMPT] Yes\n[PROMPT] No"
+	callForDialogResult(
+		||do
+			objScript{objIndex=17, block=true, cb=|objIndex|do
+				objJump(objIndex)
+				objSetDir(objIndex, 2)
+				sleep(4/15)
+			end}
+			sleep(1/2)
+			dialog"LOLA: Thank you."
+			mapFlagSet(662, true)
+			mapFlagSet(471, true)
+			setUserControl(true)
+		end,
+		assert(Return)
+	)
+end
+
 map196_npc2=||do
-	if mapFlagGet(210) then goto _0c3eef end
-::_0c3e06::
+	if mapFlagGet(210) then
+		--_0c3eef
+		if not mapFlagGet(669) then
+			setCharSwitchFlags(0xde)
+			if mapFlagGet(418) then
+				dialog"[CYAN] exchanged the letters…"
+				mapFlagSet(669, true)
+				setUserControl(true)
+				return
+			end
+		else
+			--_0c3f03
+			dialog"Read the letter?\n[PROMPT] Yes\n[PROMPT] No"
+			return callForDialogResult(
+				||do
+					dialog"Dear Lola,\nI am writing to beg for your forgiveness. I am guilty of perpetuating a terrible lie…[CLEAR]I have only now realized the error of my ways. I hope I can correct a great wrong.[CLEAR]Your boyfriend, who you thought was in Mobliz, passed away some time ago. I have been writing in his stead…[CLEAR]We humans tend to allow the past to destroy our lives.\nI implore you not to let this happen.[CLEAR]It is time to look forward, to rediscover love, and embrace the beauty of life.[CLEAR]You have so much of life left to live.\n[TAB 12][CYAN][END]"
+				end,
+				assert(Return)
+			)
+		end
+	end
+	--_0c3e06
 	if not mapFlagGet(660) then return end
 	dialog"Read the letter?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(
@@ -80213,134 +80283,14 @@ map196_npc2=||do
 			_0c3dbc()
 			setUserControl(true)
 		end,
-		||do end
+		assert(Return)
 	)
 end
+
 map180_npc0=map180_npc1:=map180_npc2:=map180_npc3:=map180_npc4:=map180_npc5:=map180_npc6:=map196_npc3:=map196_npc4:=map196_npc5:=map196_npc6:=map196_npc7:=map196_npc8:=map196_npc9:=map196_npc10:=map196_npc11:=map196_npc12:=map196_npc13:=||do
 	dialog"Silk flowers…\nBeautifully made, too…"
 end
-::_0c3e45::
-MoveToFaceUpAtNPC()
-objScript{objIndex=17, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-end}
-dialog"LOLA: I knew that these flowers and letters weren't sent by my boyfriend. I just didn't want to admit it.[CLEAR]I was lying to myself…\nBut I'm all right now.\nAs I read those letters…[CLEAR]…the pain I felt in my heart became bearable…\nI'm sure whoever wrote them has suffered greatly… [PAUSE][CLEAR]I wish I could meet him…"
-setCharSwitchFlags(0xde)
-if not mapFlagGet(418) then return end
-_0ac5c1()
-if mapFlagGet(416) then return end
-sleep(1/2)
-SetPartyForCharFlag()
-PartySetNotSolid()
-partySetChars(2, 255, 255, 255)
-objScript{objIndex=50, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=51, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMoveDiag(objIndex, 1)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=52, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 2, 1)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objSetDir(objIndex, 0)
-	sleep(4/15)
-end}
-dialog"Actually, …"
-sleep(1/2)
-objScript{objIndex=2, block=true, cb=|objIndex|do
-	objMove(objIndex, 0, 1)
-	objSetDir(objIndex, 1)
-end}
-sleep(1/2)
-objScript{objIndex=50, cb=|objIndex|do
-	objDisableAnimation(objIndex)
-	objMove(objIndex, 1, 1)
-	objSetDir(objIndex, 3)
-	objEnableAnimation(objIndex)
-end}
-objScript{objIndex=2, block=true, cb=|objIndex|do
-	objMove(objIndex, 1, 1)
-	sleep(2/15)
-	objSetDir(objIndex, 2)
-	sleep(4/15)
-end}
-sleep(1/2)
-objScript{objIndex=2, block=true, cb=|objIndex|do
-	objAction(objIndex, 35, false)
-	sleep(2/15)
-	objAction(objIndex, 35, true)
-	sleep(2/15)
-end}
-objScript{objIndex=2, block=true, cb=|objIndex|do
-	objAction(objIndex, 35, false)
-	sleep(2/15)
-	objAction(objIndex, 35, true)
-	sleep(2/15)
-	objSetDir(objIndex, 2)
-end}
-sleep(1/2)
-objScript{objIndex=2, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 1)
-	sleep(1/15)
-	objSetDir(objIndex, 0)
-end}
-sleep(1/2)
-dialog"[CYAN]: Look to the future…\nWe have a lot of life left to live…"
-sleep(1/2)
-objScript{objIndex=2, block=true, cb=|objIndex|do
-	objAction(objIndex, 33, false)
-	sleep(3/15)
-	objSetDir(objIndex, 0)
-end}
-sleep(1)
-objScript{objIndex=50, cb=|objIndex|do
-	objMoveDiag(objIndex, 2)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=51, cb=|objIndex|do
-	objMove(objIndex, 3, 1)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=52, cb=|objIndex|do
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objMove(objIndex, 2, 1)
-	objSetDir(objIndex, 0)
-	sleep(4/15)
-end}
-PartySetSolid()
-PartyHideAllExceptLeaderAndGiveUserControl()
-mapFlagSet(668, true)
-end -- return
-::_0c3eeb::
-dialog"I feel like I have a future now! I'll take your words to heart… [PAUSE]\nI'll be okay."
-return
-::_0c3eef::
-if mapFlagGet(669) then goto _0c3f03 end
-setCharSwitchFlags(0xde)
-if not mapFlagGet(418) then goto _0c3e06 end
-dialog"[CYAN] exchanged the letters…"
-mapFlagSet(669, true)
-setUserControl(true)
-return
-::_0c3f03::
-dialog"Read the letter?\n[PROMPT] Yes\n[PROMPT] No"
-callForDialogResult(
-	||do
-		dialog"Dear Lola,\nI am writing to beg for your forgiveness. I am guilty of perpetuating a terrible lie…[CLEAR]I have only now realized the error of my ways. I hope I can correct a great wrong.[CLEAR]Your boyfriend, who you thought was in Mobliz, passed away some time ago. I have been writing in his stead…[CLEAR]We humans tend to allow the past to destroy our lives.\nI implore you not to let this happen.[CLEAR]It is time to look forward, to rediscover love, and embrace the beauty of life.[CLEAR]You have so much of life left to live.\n[TAB 12][CYAN][END]"
-	end,
-	||do end
-)
-return
+
 map284_npc17=||do
 	if not mapFlagGet(471) then goto map157_npc14 end
 	mapFlagSet(471, false)
@@ -80430,6 +80380,7 @@ map284_npc17=||do
 	waitForFade()
 	setUserControl(true)
 end
+
 map180_touch0=||do
 	if mapFlagGet(210) then return end
 	mapFlagSet(460, true)
@@ -85662,16 +85613,14 @@ map284_start=||do
 	end}
 end
 map284_npc0=||do
-	if mapFlagGet(164) then goto _0c64c2 end
-	if mapFlagGet(125) then goto _0c64be end
-	dialog"Say, you wanna get hitched?"
+	if mapFlagGet(164) then
+		dialog"Recently Lola has been receiving a lot of letters.\nMust be from that guy in Mobliz…?"
+	elseif mapFlagGet(125) then
+		dialog"I feel a little down…"
+	else
+		dialog"Say, you wanna get hitched?"
+	end
 end
-::_0c64be::
-dialog"I feel a little down…"
-end -- return
-::_0c64c2::
-dialog"Recently Lola has been receiving a lot of letters.\nMust be from that guy in Mobliz…?"
-return
 map284_npc1=||do
 	dialog"Aishya, no!!"
 end
@@ -85694,62 +85643,124 @@ map284_npc9=||do
 	dialog"This is our only means of recreation."
 end
 map284_npc10=||do
-	if mapFlagGet(164) then goto _0c64f6 end
-	if mapFlagGet(125) then goto _0c64f2 end
-	dialog"Maranda used to be this continent's most beautiful town! Look what the Empire's done to it!"
+	if mapFlagGet(164) then
+		dialog"A Knight came through here recently…\nHe was amazing! But his heart was full of chaos…[CLEAR]When he can cope with his pain, he'll be the mightiest warrior alive."
+	elseif mapFlagGet(125) then
+		dialog"We must begin to rebuild!"
+	else
+		dialog"Maranda used to be this continent's most beautiful town! Look what the Empire's done to it!"
+	end
 end
-::_0c64f2::
-dialog"We must begin to rebuild!"
-end -- return
-::_0c64f6::
-dialog"A Knight came through here recently…\nHe was amazing! But his heart was full of chaos…[CLEAR]When he can cope with his pain, he'll be the mightiest warrior alive."
-return
 map284_npc2=||do
-	if mapFlagGet(164) then goto _0c09ab end
-	if mapFlagGet(125) then goto _0c650a end
+	if mapFlagGet(164) then
+		--_0c09ab
+		dialog"I've learned a lot about our new world from the thieves and travelers that have come through here.[CLEAR]What shall I talk about?[CLEAR][PROMPT] (Narshe)\n[PROMPT] (The Veldt)\n[PROMPT] (Doma Castle)\n[PROMPT] (Nothing, thanks!)"
+		callForDialogResult(
+			||do
+				sleep(1/2)
+				mapFlagSet(460, true)
+				setMap{mapIndex=1, dir=0, pos={0x73, 0x24}, vehicle=1}
+				objSetVisible(objIndex, false)
+				vehicleMove(32, 64)
+				sleep(64/60)
+				fadeOut()
+				sleep(2/60)
+				setMap{mapIndex=284, zUpper=true, dir=0, pos={0x0e, 0x0a}, noFadeIn=true, useStartEvent=true}
+				updateParty()
+				objScript{objIndex=49, block=true, cb=|objIndex|do
+					objSetDir(objIndex, 0)
+				end}
+				fadeIn()
+				waitForFade()
+				mapFlagSet(460, false)
+				setUserControl(true)
+			end,
+			||do
+				sleep(1/2)
+				mapFlagSet(460, true)
+				setMap{mapIndex=1, dir=0, pos={0xcf, 0x5c}, vehicle=1}
+				objSetVisible(objIndex, false)
+				vehicleMove(32, 64)
+				sleep(64/60)
+				fadeOut()
+				sleep(2/60)
+				setMap{mapIndex=284, zUpper=true, dir=0, pos={0x0e, 0x0a}, noFadeIn=true, useStartEvent=true}
+				updateParty()
+				objScript{objIndex=49, block=true, cb=|objIndex|do
+					objSetDir(objIndex, 0)
+				end}
+				fadeIn()
+				waitForFade()
+				mapFlagSet(460, false)
+				setUserControl(true)
+			end,
+			||do
+				sleep(1/2)
+				mapFlagSet(460, true)
+				setMap{mapIndex=1, dir=0, pos={0xab, 0x4e}, vehicle=1}
+				objSetVisible(objIndex, false)
+				vehicleMove(32, 64)
+				sleep(64/60)
+				fadeOut()
+				sleep(2/60)
+				setMap{mapIndex=284, zUpper=true, dir=0, pos={0x0e, 0x0a}, noFadeIn=true, useStartEvent=true}
+				updateParty()
+				objScript{objIndex=49, block=true, cb=|objIndex|do
+					objSetDir(objIndex, 0)
+				end}
+				fadeIn()
+				waitForFade()
+				mapFlagSet(460, false)
+				setUserControl(true)
+			end,
+			assert(Return)
+		)
+		return
+	end
+	if mapFlagGet(125) then
+		--_0c650a
+		dialog"That boy made to serve as a soldier has returned!"
+		return
+	end
 	dialog"My son's being forced to serve in the Empire's army."
 end
-::_0c650a::
-dialog"That boy made to serve as a soldier has returned!"
-end -- return
+
 map284_npc12=||do
-	if mapFlagGet(164) then goto _0c6522 end
-	if mapFlagGet(125) then goto _0c651e end
-	dialog"These troopers are crazy!\nHow long can things keep going on like this?"
+	if mapFlagGet(164) then
+		dialog"A spell ago, some oddball came strolling through here.\nKept callin' people “thou.”"
+	elseif mapFlagGet(125) then
+		dialog"When peace was reached, the soldiers left our town."
+	else
+		dialog"These troopers are crazy!\nHow long can things keep going on like this?"
+	end
 end
-::_0c651e::
-dialog"When peace was reached, the soldiers left our town."
-end -- return
-::_0c6522::
-dialog"A spell ago, some oddball came strolling through here.\nKept callin' people “thou.”"
-return
 map284_npc11=||do
-	if mapFlagGet(164) then goto _0c653a end
-	if mapFlagGet(125) then goto _0c6536 end
-	dialog"Tzen and Albrook, too, fell to the Empire."
+	if mapFlagGet(164) then
+		--_0c653a
+		mapFlagSet(1690, true)
+		dialog"Your own past can be your worst enemy. Friends…family…gotta let 'em all go…"
+		sleep(1/2)
+		setCharSwitchFlags(0xde)
+		if mapFlagGet(418) and not mapFlagGet(218) then
+			dialog"Could that have been you,\n[CYAN]…?\nYou look so confused, maybe\nyou'd better go back home."
+		end
+	elseif mapFlagGet(125) then
+		dialog"The Imperial troopers are gone! Let's dance! Let's sing!"
+	else
+		dialog"Tzen and Albrook, too, fell to the Empire."
+	end
 end
-::_0c6536::
-dialog"The Imperial troopers are gone! Let's dance! Let's sing!"
-end -- return
-::_0c653a::
-mapFlagSet(1690, true)
-dialog"Your own past can be your worst enemy. Friends…family…gotta let 'em all go…"
-sleep(1/2)
-setCharSwitchFlags(0xde)
-if not mapFlagGet(418) then return end
-if mapFlagGet(218) then return end
-dialog"Could that have been you,\n[CYAN]…?\nYou look so confused, maybe\nyou'd better go back home."
-return
+
 map284_npc15=||do
 	dialog"Hee, hee…\nThis town is ours to play with!"
 end
 map284_npc16=||do
-	if mapFlagGet(164) then goto _0c655f end
-	dialog"I was forced into the Empire's army. They made me do some awful things…"
+	if mapFlagGet(164) then
+		dialog"You know that guy in Zozo who says,\n“This place is dangerous!”?[CLEAR]He's the only one guy in that town who tells the truth.\nMaybe he can help you."
+	else
+		dialog"I was forced into the Empire's army. They made me do some awful things…"
+	end
 end
-::_0c655f::
-dialog"You know that guy in Zozo who says,\n“This place is dangerous!”?[CLEAR]He's the only one guy in that town who tells the truth.\nMaybe he can help you."
-end -- return
 map284_npc20=||do
 	dialog"I used to be a thief.\nBut one day I uncovered a secret so awesome, I had to run and hide!"
 end
@@ -85760,25 +85771,26 @@ map284_npc19=||do
 	dialog"I used to be a thief. I climbed the tower of Kefka's followers, in spite of the danger.[CLEAR]But I got hurt, and had to turn back after the first treasure room…"
 end
 map289_npc0=||do
-	if mapFlagGet(164) then goto _0c6578 end
-	openShopMenu(37)
+	if mapFlagGet(164) then
+		openShopMenu(80)
+	else
+		openShopMenu(37)
+	end
 end
-::_0c6578::
-openShopMenu(80)
-end -- return
 map290_npc0=||do
-	if mapFlagGet(164) then goto _0c6584 end
-	openShopMenu(38)
+	if mapFlagGet(164) then
+		openShopMenu(81)
+	else
+		openShopMenu(38)
+	end
 end
-::_0c6584::
-openShopMenu(81)
-end -- return
+
 map288_npc0=||do
 	dialog"200 GP per night!\nNeed a rest?\n[PROMPT] Sure\n[PROMPT] Nope"
 	callForDialogResult(
 		||do
 			takeGP(200)
-			if mapFlagGet(446) then goto NotEnoughGP end
+			if mapFlagGet(446) then return NotEnoughGP() end
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 3)
 				objMove(objIndex, 3, 5)
@@ -85800,9 +85812,10 @@ map288_npc0=||do
 			InnFadeIn()
 			setUserControl(true)
 		end,
-		||do end
+		assert(Return)
 	)
 end
+
 map157_start=||do
 	objSetSolid(28, false)
 	if mapFlagGet(438) then return end
@@ -86213,29 +86226,22 @@ return
 ::_0c68e4::
 dialog"I want to get better!\nI want to see Lola…"
 return
+
 map196_npc0=||do
-	if not mapFlagGet(648) or mapFlagGet(638) then goto _0c68f4 end
-	dialog"He sent that book!\nI'll read it every evening, before bed!"
+	if mapFlagGet(648) and not mapFlagGet(638) then
+		dialog"He sent that book!\nI'll read it every evening, before bed!"
+	elseif mapFlagGet(647) and not mapFlagGet(638) then
+		dialog"A letter came from him!\nHe's all right!"
+	elseif mapFlagGet(646) and not mapFlagGet(638) then
+		dialog"He sent some Tonic for Mom!\nHe's so kind!"
+	elseif mapFlagGet(645) and not mapFlagGet(638) then
+		dialog"He sent me a record!\nI'm so happy!"
+	elseif mapFlagGet(644) and not mapFlagGet(638) then
+		dialog"A letter came from him!\nHe's all right!"
+	else
+		dialog"My love hasn't sent me back any letters since he's been gone. I'm sick with worry…"
+	end
 end
-::_0c68f4::
-if not mapFlagGet(647) or mapFlagGet(638) then goto _0c6900 end
-dialog"A letter came from him!\nHe's all right!"
-end -- return
-::_0c6900::
-if not mapFlagGet(646) or mapFlagGet(638) then goto _0c690c end
-dialog"He sent some Tonic for Mom!\nHe's so kind!"
-return
-::_0c690c::
-if not mapFlagGet(645) or mapFlagGet(638) then goto _0c6918 end
-dialog"He sent me a record!\nI'm so happy!"
-return
-::_0c6918::
-if not mapFlagGet(644) or mapFlagGet(638) then goto _0c6924 end
-dialog"A letter came from him!\nHe's all right!"
-return
-::_0c6924::
-dialog"My love hasn't sent me back any letters since he's been gone. I'm sick with worry…"
-return
 _0c6928=||do
 	if mapFlagGet(638) or mapFlagGet(648) then return end
 	mapFlagSet(638, true)

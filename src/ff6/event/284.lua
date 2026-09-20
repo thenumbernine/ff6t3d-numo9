@@ -1,0 +1,493 @@
+return |env|do setfenv(1, env)
+---------------- map284_ ----------------
+-- Maranda: Exterior
+
+map284_npc17=||do
+	if not mapFlagGet(471) then return map157_npc14() end
+	mapFlagSet(471, false)
+	mapFlagSet(664, true)
+	mapFlagSet(900, true)
+	playSound(192)
+	sleep(1/4)
+	playSound(192)
+	sleep(1/4)
+	objSetSolid(33, false)
+	objSetSolid(34, false)
+	objScript{objIndex=33, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+		sleep(2/15)
+		objDisableAnimation(objIndex)
+		objSetSpeed(objIndex, 2)
+		objJump(objIndex)
+		objMove(objIndex, 0, 1)
+	end}
+	createObj(34)
+	sortObjects()
+	objSetVisible(34, true)
+	objSetVisible(33, false)
+	objSetSolid(34, false)
+	sleep(1/2)
+	setScreenLocked(true)
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+		sleep(2/15)
+		objMove(objIndex, 3, 1)
+	end}
+	objScript{objIndex=48, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+	end}
+	objScript{objIndex=34, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+	end}
+	sleep(1/2)
+	fadeOut(8)
+	waitForFade()
+	mapFlagSet(460, true)
+	playSong(57)
+	setMap{mapIndex=1, dir=0, pos={0x45, 0xb8}, vehicle=1, async=true}
+	vehicleSetGfx"bird"
+	vehicleMove(48, 238)
+	sleep(16/60)
+	airshipMoveFwd(640)
+	vehicleMove(32, 96)
+	vehicleMove(8, 16)
+	vehicleMove(32, 16)
+	vehicleMove(8, 16)
+	vehicleMove(32, 144)
+	vehicleMove(32, 144)
+	vehicleMove(8, 34)
+	vehicleMove(32, 180)
+	airshipMoveFwd(768)
+	vehicleMove(16, 128)
+	airshipMoveFwd(0)
+	vehicleMove(80, 112)
+	sleep(8/60)
+	fadeOut()
+	sleep(6/60)
+	setMap{mapIndex=284, zUpper=true, dir=3, pos={0x17, 0x0a}, noFadeIn=true, useStartEvent=true}
+	mapFlagSet(460, false)
+	playSong(52)
+	mapFlagSet(1660, false)
+	objSetVisible(33, false)
+	sortObjects()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	setScreenLocked(false)
+	fadeIn(8)
+	waitForFade()
+	setUserControl(true)
+end
+
+map284_start=||do
+	map196_start()
+	if mapFlagGet(438) then return end
+	objScript{objIndex=16, cb=|objIndex|do
+		repeat
+			objMove(objIndex, 3, 1)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 1)
+		until false
+	end}
+	objScript{objIndex=29, cb=|objIndex|do
+		repeat
+			sleep(32/15)
+			objMove(objIndex, 0, 2)
+			sleep(8/15)
+			objSetDir(objIndex, 2)
+			sleep(16/15)
+			objMove(objIndex, 0, 1)
+			objSetDir(objIndex, 3)
+			sleep(16/15)
+			objSetDir(objIndex, 2)
+			sleep(8/15)
+			objMove(objIndex, 2, 3)
+			sleep(4/15)
+			objSetDir(objIndex, 1)
+			sleep(8/15)
+			objSetDir(objIndex, 2)
+		until false
+	end}
+	if mapFlagGet(125) then return end
+	objScript{objIndex=17, cb=|objIndex|do
+		repeat
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 2)
+			objMove(objIndex, 2, 2)
+		until false
+	end}
+	objScript{objIndex=19, cb=|objIndex|do
+		repeat
+			sleep(6/15)
+			objJump(objIndex)
+			objMove(objIndex, 1, 1)
+			sleep(16/15)
+			objDisableAnimation(objIndex)
+			objJump(objIndex)
+			objMove(objIndex, 3, 1)
+			sleep(8/15)
+			objEnableAnimation(objIndex)
+			objMove(objIndex, 1, 1)
+			sleep(8/15)
+			objMove(objIndex, 3, 1)
+			objSetDir(objIndex, 1)
+		until false
+	end}
+	objScript{objIndex=20, cb=|objIndex|do
+		repeat
+			objMove(objIndex, 3, 1)
+			sleep(32/15)
+			objDisableAnimation(objIndex)
+			objJump(objIndex)
+			objMove(objIndex, 1, 1)
+			sleep(4/15)
+			objJump(objIndex)
+			objMove(objIndex, 3, 1)
+			sleep(4/15)
+			objEnableAnimation(objIndex)
+			objJump(objIndex)
+			objMove(objIndex, 1, 1)
+			sleep(4/15)
+			objJump(objIndex)
+			objMove(objIndex, 3, 1)
+			sleep(4/15)
+			objJump(objIndex)
+			objMove(objIndex, 1, 1)
+			sleep(4/15)
+			objMove(objIndex, 3, 1)
+			sleep(16/15)
+			objMove(objIndex, 1, 1)
+			objSetDir(objIndex, 3)
+			sleep(16/15)
+		until false
+	end}
+	objScript{objIndex=21, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 25, false)
+			sleep(4/15)
+			objSetDir(objIndex, 2)
+			sleep(4/15)
+			objAction(objIndex, 25, false)
+			sleep(4/15)
+			objSetDir(objIndex, 2)
+			sleep(8/15)
+			objAction(objIndex, 31, false)
+			sleep(6/15)
+			objSetDir(objIndex, 2)
+			sleep(4/15)
+			objAction(objIndex, 29, false)
+			sleep(1/15)
+			objAction(objIndex, 30, false)
+			sleep(1/15)
+			objAction(objIndex, 29, false)
+			sleep(1/15)
+			objAction(objIndex, 30, false)
+			sleep(1/15)
+			objAction(objIndex, 29, false)
+			sleep(1/15)
+			objAction(objIndex, 30, false)
+			sleep(1/15)
+			objAction(objIndex, 29, false)
+			sleep(1/15)
+			objAction(objIndex, 30, false)
+			sleep(1/15)
+			objSetDir(objIndex, 2)
+			sleep(8/15)
+		until false
+	end}
+	objScript{objIndex=25, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 35, false)
+			sleep(1/15)
+			objAction(objIndex, 35, true)
+			sleep(1/15)
+			objAction(objIndex, 35, false)
+			sleep(1/15)
+			objAction(objIndex, 35, true)
+			sleep(1/15)
+			objAction(objIndex, 35, false)
+			sleep(1/15)
+			objAction(objIndex, 35, true)
+			sleep(1/15)
+			objSetDir(objIndex, 2)
+			sleep(16/15)
+			objAction(objIndex, 36, false)
+			sleep(1/15)
+			objAction(objIndex, 37, false)
+			sleep(1/15)
+			objAction(objIndex, 36, false)
+			sleep(1/15)
+			objAction(objIndex, 37, false)
+			sleep(1/15)
+			objAction(objIndex, 36, false)
+			sleep(1/15)
+			objAction(objIndex, 37, false)
+			sleep(1/15)
+			objAction(objIndex, 36, false)
+			sleep(1/15)
+			objAction(objIndex, 37, false)
+			sleep(1/15)
+			objSetDir(objIndex, 2)
+			sleep(16/15)
+		until false
+	end}
+	objScript{objIndex=30, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 15, true)
+			sleep(1/15)
+			objSetDir(objIndex, 1)
+			sleep(1/15)
+			objAction(objIndex, 15, true)
+			sleep(1/15)
+			objSetDir(objIndex, 1)
+			sleep(1/15)
+			objAction(objIndex, 10, true)
+			sleep(8/15)
+			objSetDir(objIndex, 1)
+			sleep(4/15)
+			objAction(objIndex, 16, true)
+			sleep(1/15)
+			objAction(objIndex, 17, true)
+			sleep(1/15)
+			objAction(objIndex, 16, true)
+			sleep(1/15)
+			objAction(objIndex, 17, true)
+			sleep(1/15)
+			objAction(objIndex, 10, true)
+			sleep(8/15)
+			objSetDir(objIndex, 1)
+			sleep(4/15)
+		until false
+	end}
+	objScript{objIndex=31, cb=|objIndex|do
+		repeat
+			objSetDir(objIndex, 0)
+			sleep(8/15)
+			objAction(objIndex, 33, false)
+			sleep(1/15)
+			objSetDir(objIndex, 0)
+			sleep(1/15)
+			objAction(objIndex, 33, false)
+			sleep(1/15)
+			objSetDir(objIndex, 0)
+			sleep(1/15)
+			objAction(objIndex, 23, false)
+			sleep(8/15)
+			objAction(objIndex, 27, false)
+			sleep(1/15)
+			objSetDir(objIndex, 0)
+			sleep(1/15)
+			objAction(objIndex, 27, false)
+			sleep(1/15)
+			objSetDir(objIndex, 0)
+			sleep(1/15)
+		until false
+	end}
+	objScript{objIndex=22, cb=|objIndex|do
+		repeat
+			objJump(objIndex)
+			objSetDir(objIndex, 1)
+			sleep(2/15)
+			sleep(16/15)
+			objJump(objIndex)
+			objSetDir(objIndex, 1)
+			sleep(2/15)
+			objJump(objIndex)
+			objSetDir(objIndex, 1)
+			sleep(2/15)
+			objJump(objIndex)
+			objSetDir(objIndex, 1)
+			sleep(2/15)
+			sleep(16/15)
+		until false
+	end}
+end
+
+map284_npc0=||do
+	if mapFlagGet(164) then
+		dialog"Recently Lola has been receiving a lot of letters.\nMust be from that guy in Mobliz…?"
+	elseif mapFlagGet(125) then
+		dialog"I feel a little down…"
+	else
+		dialog"Say, you wanna get hitched?"
+	end
+end
+
+map284_npc1=||do
+	dialog"Aishya, no!!"
+end
+map284_npc14=||do
+	dialog"You should hear the gossip floating around here!"
+end
+map284_npc5=||do
+	dialog"Phew!"
+end
+map284_npc6=||do
+	dialog"My dog's the fiercest!"
+end
+map284_npc7=||do
+	dialog"Place all bets here!"
+end
+map284_npc8=||do
+	dialog"Scram!!"
+end
+map284_npc9=||do
+	dialog"This is our only means of recreation."
+end
+map284_npc10=||do
+	if mapFlagGet(164) then
+		dialog"A Knight came through here recently…\nHe was amazing! But his heart was full of chaos…[CLEAR]When he can cope with his pain, he'll be the mightiest warrior alive."
+	elseif mapFlagGet(125) then
+		dialog"We must begin to rebuild!"
+	else
+		dialog"Maranda used to be this continent's most beautiful town! Look what the Empire's done to it!"
+	end
+end
+
+map284_npc2=||do
+	if mapFlagGet(164) then
+		--_0c09ab
+		dialog"I've learned a lot about our new world from the thieves and travelers that have come through here.[CLEAR]What shall I talk about?[CLEAR][PROMPT] (Narshe)\n[PROMPT] (The Veldt)\n[PROMPT] (Doma Castle)\n[PROMPT] (Nothing, thanks!)"
+		callForDialogResult(
+			||do
+				sleep(1/2)
+				mapFlagSet(460, true)
+				setMap{mapIndex=1, dir=0, pos={0x73, 0x24}, vehicle=1}
+				objSetVisible(objIndex, false)
+				vehicleMove(32, 64)
+				sleep(64/60)
+				fadeOut()
+				sleep(2/60)
+				setMap{mapIndex=284, zUpper=true, dir=0, pos={0x0e, 0x0a}, noFadeIn=true, useStartEvent=true}
+				updateParty()
+				objScript{objIndex=49, block=true, cb=|objIndex|do
+					objSetDir(objIndex, 0)
+				end}
+				fadeIn()
+				waitForFade()
+				mapFlagSet(460, false)
+				setUserControl(true)
+			end,
+			||do
+				sleep(1/2)
+				mapFlagSet(460, true)
+				setMap{mapIndex=1, dir=0, pos={0xcf, 0x5c}, vehicle=1}
+				objSetVisible(objIndex, false)
+				vehicleMove(32, 64)
+				sleep(64/60)
+				fadeOut()
+				sleep(2/60)
+				setMap{mapIndex=284, zUpper=true, dir=0, pos={0x0e, 0x0a}, noFadeIn=true, useStartEvent=true}
+				updateParty()
+				objScript{objIndex=49, block=true, cb=|objIndex|do
+					objSetDir(objIndex, 0)
+				end}
+				fadeIn()
+				waitForFade()
+				mapFlagSet(460, false)
+				setUserControl(true)
+			end,
+			||do
+				sleep(1/2)
+				mapFlagSet(460, true)
+				setMap{mapIndex=1, dir=0, pos={0xab, 0x4e}, vehicle=1}
+				objSetVisible(objIndex, false)
+				vehicleMove(32, 64)
+				sleep(64/60)
+				fadeOut()
+				sleep(2/60)
+				setMap{mapIndex=284, zUpper=true, dir=0, pos={0x0e, 0x0a}, noFadeIn=true, useStartEvent=true}
+				updateParty()
+				objScript{objIndex=49, block=true, cb=|objIndex|do
+					objSetDir(objIndex, 0)
+				end}
+				fadeIn()
+				waitForFade()
+				mapFlagSet(460, false)
+				setUserControl(true)
+			end,
+			assert(Return)
+		)
+		return
+	end
+	if mapFlagGet(125) then
+		--_0c650a
+		dialog"That boy made to serve as a soldier has returned!"
+		return
+	end
+	dialog"My son's being forced to serve in the Empire's army."
+end
+
+map284_npc12=||do
+	if mapFlagGet(164) then
+		dialog"A spell ago, some oddball came strolling through here.\nKept callin' people “thou.”"
+	elseif mapFlagGet(125) then
+		dialog"When peace was reached, the soldiers left our town."
+	else
+		dialog"These troopers are crazy!\nHow long can things keep going on like this?"
+	end
+end
+
+map284_npc11=||do
+	if mapFlagGet(164) then
+		--_0c653a
+		mapFlagSet(1690, true)
+		dialog"Your own past can be your worst enemy. Friends…family…gotta let 'em all go…"
+		sleep(1/2)
+		setCharSwitchFlags(0xde)
+		if mapFlagGet(418) and not mapFlagGet(218) then
+			dialog"Could that have been you,\n[CYAN]…?\nYou look so confused, maybe\nyou'd better go back home."
+		end
+	elseif mapFlagGet(125) then
+		dialog"The Imperial troopers are gone! Let's dance! Let's sing!"
+	else
+		dialog"Tzen and Albrook, too, fell to the Empire."
+	end
+end
+
+map284_npc15=||do
+	dialog"Hee, hee…\nThis town is ours to play with!"
+end
+
+map284_npc16=||do
+	if mapFlagGet(164) then
+		dialog"You know that guy in Zozo who says,\n“This place is dangerous!”?[CLEAR]He's the only one guy in that town who tells the truth.\nMaybe he can help you."
+	else
+		dialog"I was forced into the Empire's army. They made me do some awful things…"
+	end
+end
+
+map284_npc20=||do
+	dialog"I used to be a thief.\nBut one day I uncovered a secret so awesome, I had to run and hide!"
+end
+
+map284_npc19=||do
+	dialog"I used to be a thief. I climbed the tower of Kefka's followers, in spite of the danger.[CLEAR]But I got hurt, and had to turn back after the first treasure room…"
+end
+
+-- also
+-- map150_npc4
+-- map157_npc16
+-- map158_npc0:=map158_npc1
+-- map165_npc3
+-- map191_npc1
+map284_npc3 = assert(map157_npc16)
+map284_npc4 = assert(map157_npc16)
+
+end	-- setfenv

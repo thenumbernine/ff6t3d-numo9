@@ -301,14 +301,14 @@ require 'ff6.event.328'(env)	-- Albrook: Item Shop
 require 'ff6.event.330'(env)	-- Albrook: Cafe/Relic Shop
 require 'ff6.event.332'(env)	-- Albrook: Docks
 
---[[ TODO everything beneath this line...
-
 -- maranda
 require 'ff6.event.196'(env)	-- Maranda: Lola's House
 require 'ff6.event.284'(env)	-- Maranda: Exterior
 require 'ff6.event.288'(env)	-- Maranda: Inn
 require 'ff6.event.289'(env)	-- Maranda: Weapon Shop
 require 'ff6.event.290'(env)	-- Maranda: Armor Shop
+
+--[[ TODO everything beneath this line...
 
 -- tzen
 require 'ff6.event.306'(env)	-- Tzen: Exterior (WoB)
