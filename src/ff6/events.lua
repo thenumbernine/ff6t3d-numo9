@@ -359,16 +359,17 @@ require 'ff6.event.373'(env)	-- Esper Mountain: Exterior B
 -- (no scripts) require 'ff6.event.374'(env)	-- Esper Mountain: Exterior C
 require 'ff6.event.375'(env)	-- Esper Mountain: Caves
 
---[[ TODO everything beneath this line...
-
 -- floating island
+require 'ff6.event.floating-island'
 require 'ff6.event.376'(env)	-- Floating Island: Exterior (Start of Collapse)
-require 'ff6.event.148'(env)	-- Mobliz: Exterior (Light of Judgement)
-require 'ff6.event.392'(env)	-- Jidoor: Exterior (Floating Island Shadow)
+-- (no scripts) require 'ff6.event.148'(env)	-- Mobliz: Exterior (Light of Judgement)
+-- (no scripts) require 'ff6.event.392'(env)	-- Jidoor: Exterior (Floating Island Shadow)
 require 'ff6.event.393'(env)	-- Floating Island: Exterior (Collapsing)
 require 'ff6.event.358'(env)	-- Floating Island: Save Point
-require 'ff6.event.380'(env)	-- Floating Island: Parallax Only
+-- (no scripts) require 'ff6.event.380'(env)	-- Floating Island: Parallax Only
 require 'ff6.event.394'(env)	-- Floating Island: Exterior
+
+--[[ TODO everything beneath this line...
 
 -- celes on solitary island
 require 'ff6.event.396'(env)	-- Solitary Island: House Exterior
