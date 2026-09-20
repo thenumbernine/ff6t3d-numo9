@@ -287,12 +287,10 @@ require 'ff6.event.253'(env)	-- Vector: Town Exterior (On Fire)
 require 'ff6.event.251'(env)	-- Vector: Castle Dining Room
 require 'ff6.event.252'(env)	-- Vector: Castle Barracks
 
---[[ TODO everything beneath this line...
-
 -- imperial base
 require 'ff6.event.377'(env)	-- Imperial Base: Exterior
 require 'ff6.event.378'(env)	-- Imperial Base: Interior
-require 'ff6.event.379'(env)	-- Imperial Base (Unused)
+-- (no scripts) require 'ff6.event.379'(env)	-- Imperial Base (Unused)
 
 -- albrook
 require 'ff6.event.323'(env)	-- Albrook: Exterior (WoB)
@@ -302,6 +300,8 @@ require 'ff6.event.327'(env)	-- Albrook: Armor Shop
 require 'ff6.event.328'(env)	-- Albrook: Item Shop
 require 'ff6.event.330'(env)	-- Albrook: Cafe/Relic Shop
 require 'ff6.event.332'(env)	-- Albrook: Docks
+
+--[[ TODO everything beneath this line...
 
 -- maranda
 require 'ff6.event.196'(env)	-- Maranda: Lola's House
