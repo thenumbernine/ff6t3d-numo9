@@ -15,6 +15,363 @@ local _0bcc80=||do
 	dialog"Rumor has it that the power of magic still exists on Crescent Island."
 end
 
+-- only map332_npc17
+local _0bcfce=||do
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 32, false)
+	end}
+	sleep(2)
+	dialog("[TERRA]: Funny, isn't it…\nI was used by the Empire…\neven had my thoughts ripped from me.[CLEAR]But here I am cooperating with the “enemy”…", {async=true})
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 35, true)
+	end}
+	waitForDialogWindow()
+	sleep(1/2)
+	objScript{objIndex=49, cb=|objIndex|do
+		sleep(4/15)
+		objSetDir(objIndex, 1)
+	end}
+	dialog"LEO: People are people.\nNot all of us are like Kefka."
+	objWaitFor(49)
+	sleep(6/4)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+		sleep(2/15)
+		objAction(objIndex, 34, false)
+		sleep(11/15)
+		objSetDir(objIndex, 3)
+	end}
+	dialog"[TERRA]: What…\n[PAUSE]what's with you?"
+	sleep(5/4)
+	objScript{objIndex=33, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+		sleep(3/15)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 0, 1)
+		sleep(6/15)
+		objAction(objIndex, 33, false)
+		sleep(6/15)
+	end}
+	dialog"LEO: I knew you were being used as a kind of biological weapon…[CLEAR]And because I didn't do anything about it, I'm no different than Kefka…"
+	sleep(10/4)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+		sleep(3/15)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 0, 1)
+		sleep(3/15)
+		objSetDir(objIndex, 1)
+		sleep(6/15)
+		objAction(objIndex, 34, true)
+	end}
+	sleep(1/2)
+	dialog"[TERRA]: I'm the product of a human and an Esper…\n[PAUSE]Will I ever be able to love someone?"
+	sleep(3/4)
+	objScript{objIndex=33, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	dialog"LEO: Of course!"
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 2, 2)
+		sleep(5/15)
+		objAction(objIndex, 32, false)
+	end}
+	dialog"[TERRA]: But…\n[PAUSE]I haven't felt that way yet…"
+	objScript{objIndex=33, cb=|objIndex|do
+		sleep(6/15)
+		objAction(objIndex, 34, false)
+	end}
+	sleep(5/4)
+	objScript{objIndex=33, block=true, cb=|objIndex|do
+		sleep(3/15)
+		objSetDir(objIndex, 0)
+	end}
+	sleep(2)
+	objScript{objIndex=33, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 1)
+	end}
+	sleep(6/4)
+	objScript{objIndex=33, cb=|objIndex|do
+		objMove(objIndex, 2, 2)
+		objSetDir(objIndex, 3)
+	end}
+	dialog"LEO: You're just young.\n[PAUSE]…but I understand what you mean. [PAUSE]I understand only too well…"
+	sleep(2)
+	objSetSolid(33, false)
+	objScript{objIndex=33, block=true, cb=|objIndex|do
+		objAction(objIndex, 35, true)
+		sleep(15/15)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 3)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		sleep(3/15)
+		objSetDir(objIndex, 2)
+		sleep(3/15)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 1, 2)
+	end}
+	objSetSolid(33, true)
+	objSetVisible(33, false)
+	deleteObj(33)
+	sortObjects()
+	sleep(3/4)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 34, true)
+	end}
+	sleep(6/4)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 32, false)
+	end}
+	sleep(2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 35, false)
+	end}
+	sleep(1)
+	dialog"[TERRA]: But…\n[PAUSE]I want to know what love is…\nnow!"
+	mapFlagSet(1288, true)
+	createObj(30)
+	sortObjects()
+	objSetVisible(30, true)
+	sleep(15/4)
+	playSound(44)
+	sleep(3/4)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 35, true)
+	end}
+	dialog"[TERRA]: Who is it?"
+	sleep(6/4)
+	objScript{objIndex=30, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 4)
+		objMove(objIndex, 2, 1)
+		sleep(2/15)
+		objAction(objIndex, 35, false)
+	end}
+	dialog"[SHADOW]: Thought I'd sleep out under the stars."
+	sleep(1)
+	objScript{objIndex=49, cb=|objIndex|do
+		objAction(objIndex, 32, false)
+		sleep(6/15)
+		objAction(objIndex, 35, false)
+	end}
+	dialog"[TERRA]: Did you hear…\n[PAUSE]…what we were just talking about?"
+	objWaitFor(49)
+	sleep(1)
+	objScript{objIndex=30, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 2)
+		objSetDir(objIndex, 0)
+	end}
+	dialog"[SHADOW]: I didn't mean to overhear anything."
+	sleep(1)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 0, 1)
+	end}
+	sleep(1/2)
+	dialog"[TERRA]: Umm…"
+	objScript{objIndex=30, block=true, cb=|objIndex|do
+		objAction(objIndex, 35, false)
+		sleep(2/15)
+		objAction(objIndex, 35, true)
+		sleep(2/15)
+		objAction(objIndex, 35, false)
+		sleep(2/15)
+		objAction(objIndex, 35, true)
+		sleep(2/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"[SHADOW]: I can't help you.\nYou must look within for answers."
+	sleep(3/4)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 34, true)
+	end}
+	sleep(2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 1)
+		objMove(objIndex, 1, 3)
+	end}
+	dialog"[SHADOW]: [TERRA]."
+	sleep(2)
+	objScript{objIndex=30, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 2, 1)
+	end}
+	sleep(1/2)
+	dialog"[SHADOW]: In this world are many like me who've killed their emotions. Don't forget that."
+	sleep(2)
+	objSetSolid(49, false)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 6)
+	end}
+	objSetSolid(49, true)
+	mapFlagSet(1286, true)
+	createObj(29)
+	objScript{objIndex=29, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 15, 13)
+	end}
+	objSetVisible(29, true)
+	sortObjects()
+	sleep(1)
+	objScript{objIndex=30, block=true, cb=|objIndex|do
+		objAction(objIndex, 35, true)
+		sleep(21/15)
+		objSetSpeed(objIndex, 1)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 2, 1)
+	end}
+	sleep(2)
+	playSong(43)
+	sleep(5/4)
+	objScript{objIndex=29, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objAction(objIndex, 9, false)
+		objDisableAnimation(objIndex)
+		objMoveDiag(objIndex, 3)
+	end}
+	dialog("[LOCKE]: Urgh… [PAUSE]Uooh… [PAUSE]Argh…", {bottomOfScreen=true})
+	sleep(3/4)
+	objScript{objIndex=29, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objDisableAnimation(objIndex)
+		objMoveDiag(objIndex, 2)
+		objEnableAnimation(objIndex)
+		objAction(objIndex, 40, false)
+	end}
+	sleep(5/4)
+	dialog("[LOCKE]: Ooh… [PAUSE]Ohhhhhhh…", {bottomOfScreen=true})
+	sleep(6/4)
+	objScript{objIndex=29, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+		sleep(3/15)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 2)
+		objMove(objIndex, 0, 1)
+		objAction(objIndex, 23, false)
+		sleep(2/15)
+		objDisableAnimation(objIndex)
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 0)
+	end}
+	dialog("[LOCKE]: I think I'm gonna…", {bottomOfScreen=true})
+	sleep(2)
+	objScript{objIndex=29, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objJump(objIndex)
+		objMove(objIndex, 2, 2)
+		objAction(objIndex, 40, false)
+		objEnableAnimation(objIndex)
+	end}
+	sleep(10/4)
+	objSetSolid(30, false)
+	objScript{objIndex=30, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 8)
+		objMove(objIndex, 1, 5)
+	end}
+	sleep(5/4)
+	objScript{objIndex=29, block=true, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+	end}
+	dialog("[LOCKE]: Not a word of this to anyone else, o shrouded one.", {bottomOfScreen=true})
+	sleep(6/4)
+	objScript{objIndex=29, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+		sleep(3/15)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 0, 1)
+		objAction(objIndex, 23, false)
+		sleep(2/15)
+		objDisableAnimation(objIndex)
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 0)
+	end}
+	dialog("[LOCKE]: I think I'm gonna…", {bottomOfScreen=true})
+	fadeOut(2)
+	waitForFade()
+	mapFlagSet(1286, false)
+	mapFlagSet(1297, true)
+	mapFlagSet(1288, false)
+	mapFlagSet(1287, true)
+	mapFlagSet(1314, true)
+	mapFlagSet(1299, false)
+	mapFlagSet(1346, true)
+	mapFlagSet(1381, true)
+	setScreenLocked(false)
+	sleep(1)
+	playSong(58)
+	sleep(1/2)
+	setMap{mapIndex=0, dir=2, pos={0xc1, 0x9d}, async=true}
+	worldScript{cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		changeToShip()
+		objMove(objIndex, 1, 7)
+		objMove(objIndex, 1, 7)
+		objMove(objIndex, 2, 3)
+		objMove(objIndex, 1, 7)
+		objMove(objIndex, 1, 7)
+	end}
+	setMap{mapIndex=332, zUpper=true, dir=2, pos={0x0e, 0x10}, noFadeIn=true, useStartEvent=true}
+	objSetVisible(19, false)
+	objSetVisible(33, false)
+	deleteObj(33)
+	deleteObj(19)
+	sortObjects()
+	objScript{objIndex=21, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 8, 15)
+		objAction(objIndex, 9, false)
+	end}
+	objScript{objIndex=22, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 7, 16)
+		objSetDir(objIndex, 1)
+	end}
+	createObj(29)
+	sortObjects()
+	objScript{objIndex=29, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 10, 14)
+		objSetDir(objIndex, 1)
+	end}
+	objSetVisible(29, true)
+	objScript{objIndex=20, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 7, 13)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=25, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 11, 13)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 10, 16)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=18, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 10, 12)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 11, 15)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=31, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 13, 13)
+		objSetDir(objIndex, 2)
+	end}
+	mapFlagSet(134, true)
+	changeBackgroundPalette{func=7, color=6, intensity=3}
+	_0b6a77()
+	fadeIn(8)
+	waitForFade()
+end
+
+
 map332_npc6 = assert(map147_npc2)
 map332_npc8 = assert(map147_npc2)
 
@@ -649,487 +1006,127 @@ map332_npc17=||do
 	setScreenLocked(true)
 	dialog"LEO: You all right?"
 	sleep(1/2)
-	if mapFlagGet(433) then goto _0bcf1c end
-	if mapFlagGet(432) then goto _0bcf4a end
-	if mapFlagGet(435) then goto _0bcf77 end
-	if mapFlagGet(434) then goto _0bcfa0 end
-	return
-::_0bcf1c::
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 34, true)
-		sleep(2/15)
-		objSetDir(objIndex, 1)
-		sleep(2/15)
-		objAction(objIndex, 34, true)
-		sleep(2/15)
-		objSetDir(objIndex, 1)
-	end}
-	sleep(1)
-	objScript{objIndex=33, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 1, 1)
-		objMove(objIndex, 2, 1)
-		sleep(3/15)
-		objAction(objIndex, 35, false)
-	end}
-	objScript{objIndex=48, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 1, 1)
-	end}
-	dialog"LEO: Looks like you're feeling better…"
-	sleep(3/4)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 2, 1)
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 2, 1)
-	end}
-	if not mapFlagGet(295) then goto _0bcfce end
-	return
-::_0bcf4a::
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 33, false)
-		sleep(2/15)
-		objSetDir(objIndex, 0)
-		sleep(2/15)
-		objAction(objIndex, 33, false)
-		sleep(2/15)
-		objSetDir(objIndex, 0)
-	end}
-	sleep(1)
-	objScript{objIndex=33, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 1, 1)
-		objMove(objIndex, 2, 1)
-		sleep(3/15)
-		objAction(objIndex, 35, false)
-	end}
-	objScript{objIndex=48, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMoveDiag(objIndex, 0)
-	end}
-	dialog"LEO: Looks like you're feeling better…"
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 3, 1)
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 2, 1)
-	end}
-	if not mapFlagGet(295) then goto _0bcfce end
-	return
-::_0bcf77::
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 34, false)
-		sleep(2/15)
-		objSetDir(objIndex, 3)
-		sleep(2/15)
-		objAction(objIndex, 34, false)
-		sleep(2/15)
-		objSetDir(objIndex, 3)
-	end}
-	sleep(1)
-	objScript{objIndex=33, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 2, 1)
-		objMove(objIndex, 1, 1)
-		sleep(3/15)
-		objAction(objIndex, 35, false)
-	end}
-	dialog"LEO: Looks like you're feeling better…"
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 3, 2)
-		objMove(objIndex, 2, 1)
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 2, 1)
-	end}
-	if not mapFlagGet(295) then goto _0bcfce end
-	return
-::_0bcfa0::
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 32, false)
-		sleep(2/15)
-		objSetDir(objIndex, 2)
-		sleep(2/15)
-		objAction(objIndex, 32, false)
-		sleep(2/15)
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1)
-	objScript{objIndex=33, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 2, 1)
-		objMove(objIndex, 1, 1)
-		sleep(3/15)
-		objAction(objIndex, 35, false)
-	end}
-	objScript{objIndex=48, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMoveDiag(objIndex, 1)
-	end}
-	dialog"LEO: Looks like you're feeling better…"
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 3, 1)
-		objMove(objIndex, 2, 2)
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 2, 1)
-	end}
-	if not mapFlagGet(295) then goto _0bcfce end
-	return
-::_0bcfce::
-	sleep(1/2)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 32, false)
-	end}
-	sleep(2)
-	dialog("[TERRA]: Funny, isn't it…\nI was used by the Empire…\neven had my thoughts ripped from me.[CLEAR]But here I am cooperating with the “enemy”…", {async=true})
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 35, true)
-	end}
-	waitForDialogWindow()
-	sleep(1/2)
-	objScript{objIndex=49, cb=|objIndex|do
-		sleep(4/15)
-		objSetDir(objIndex, 1)
-	end}
-	dialog"LEO: People are people.\nNot all of us are like Kefka."
-	objWaitFor(49)
-	sleep(6/4)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-		sleep(2/15)
-		objAction(objIndex, 34, false)
-		sleep(11/15)
-		objSetDir(objIndex, 3)
-	end}
-	dialog"[TERRA]: What…\n[PAUSE]what's with you?"
-	sleep(5/4)
-	objScript{objIndex=33, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-		sleep(3/15)
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 0, 1)
-		sleep(6/15)
-		objAction(objIndex, 33, false)
-		sleep(6/15)
-	end}
-	dialog"LEO: I knew you were being used as a kind of biological weapon…[CLEAR]And because I didn't do anything about it, I'm no different than Kefka…"
-	sleep(10/4)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-		sleep(3/15)
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 0, 1)
-		sleep(3/15)
-		objSetDir(objIndex, 1)
-		sleep(6/15)
-		objAction(objIndex, 34, true)
-	end}
-	sleep(1/2)
-	dialog"[TERRA]: I'm the product of a human and an Esper…\n[PAUSE]Will I ever be able to love someone?"
-	sleep(3/4)
-	objScript{objIndex=33, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	dialog"LEO: Of course!"
-	sleep(1/2)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 2, 2)
-		sleep(5/15)
-		objAction(objIndex, 32, false)
-	end}
-	dialog"[TERRA]: But…\n[PAUSE]I haven't felt that way yet…"
-	objScript{objIndex=33, cb=|objIndex|do
-		sleep(6/15)
-		objAction(objIndex, 34, false)
-	end}
-	sleep(5/4)
-	objScript{objIndex=33, block=true, cb=|objIndex|do
-		sleep(3/15)
-		objSetDir(objIndex, 0)
-	end}
-	sleep(2)
-	objScript{objIndex=33, block=true, cb=|objIndex|do
-		objMove(objIndex, 2, 1)
-	end}
-	sleep(6/4)
-	objScript{objIndex=33, cb=|objIndex|do
-		objMove(objIndex, 2, 2)
-		objSetDir(objIndex, 3)
-	end}
-	dialog"LEO: You're just young.\n[PAUSE]…but I understand what you mean. [PAUSE]I understand only too well…"
-	sleep(2)
-	objSetSolid(33, false)
-	objScript{objIndex=33, block=true, cb=|objIndex|do
-		objAction(objIndex, 35, true)
-		sleep(15/15)
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 1, 8)
-		objMove(objIndex, 1, 3)
-	end}
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		sleep(3/15)
-		objSetDir(objIndex, 2)
-		sleep(3/15)
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 1, 2)
-	end}
-	objSetSolid(33, true)
-	objSetVisible(33, false)
-	deleteObj(33)
-	sortObjects()
-	sleep(3/4)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 34, true)
-	end}
-	sleep(6/4)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 32, false)
-	end}
-	sleep(2)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 35, false)
-	end}
-	sleep(1)
-	dialog"[TERRA]: But…\n[PAUSE]I want to know what love is…\nnow!"
-	mapFlagSet(1288, true)
-	createObj(30)
-	sortObjects()
-	objSetVisible(30, true)
-	sleep(15/4)
-	playSound(44)
-	sleep(3/4)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 35, true)
-	end}
-	dialog"[TERRA]: Who is it?"
-	sleep(6/4)
-	objScript{objIndex=30, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 3, 4)
-		objMove(objIndex, 2, 1)
-		sleep(2/15)
-		objAction(objIndex, 35, false)
-	end}
-	dialog"[SHADOW]: Thought I'd sleep out under the stars."
-	sleep(1)
-	objScript{objIndex=49, cb=|objIndex|do
-		objAction(objIndex, 32, false)
-		sleep(6/15)
-		objAction(objIndex, 35, false)
-	end}
-	dialog"[TERRA]: Did you hear…\n[PAUSE]…what we were just talking about?"
-	objWaitFor(49)
-	sleep(1)
-	objScript{objIndex=30, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 3, 2)
-		objSetDir(objIndex, 0)
-	end}
-	dialog"[SHADOW]: I didn't mean to overhear anything."
-	sleep(1)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 0, 1)
-	end}
-	sleep(1/2)
-	dialog"[TERRA]: Umm…"
-	objScript{objIndex=30, block=true, cb=|objIndex|do
-		objAction(objIndex, 35, false)
-		sleep(2/15)
-		objAction(objIndex, 35, true)
-		sleep(2/15)
-		objAction(objIndex, 35, false)
-		sleep(2/15)
-		objAction(objIndex, 35, true)
-		sleep(2/15)
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	dialog"[SHADOW]: I can't help you.\nYou must look within for answers."
-	sleep(3/4)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 34, true)
-	end}
-	sleep(2)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 2, 1)
-		objMove(objIndex, 1, 3)
-	end}
-	dialog"[SHADOW]: [TERRA]."
-	sleep(2)
-	objScript{objIndex=30, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 2, 1)
-	end}
-	sleep(1/2)
-	dialog"[SHADOW]: In this world are many like me who've killed their emotions. Don't forget that."
-	sleep(2)
-	objSetSolid(49, false)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 1, 6)
-	end}
-	objSetSolid(49, true)
-	mapFlagSet(1286, true)
-	createObj(29)
-	objScript{objIndex=29, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 15, 13)
-	end}
-	objSetVisible(29, true)
-	sortObjects()
-	sleep(1)
-	objScript{objIndex=30, block=true, cb=|objIndex|do
-		objAction(objIndex, 35, true)
-		sleep(21/15)
-		objSetSpeed(objIndex, 1)
-		objMoveDiag(objIndex, 2)
-		objMove(objIndex, 2, 1)
-	end}
-	sleep(2)
-	playSong(43)
-	sleep(5/4)
-	objScript{objIndex=29, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objAction(objIndex, 9, false)
-		objDisableAnimation(objIndex)
-		objMoveDiag(objIndex, 3)
-	end}
-	dialog("[LOCKE]: Urgh… [PAUSE]Uooh… [PAUSE]Argh…", {bottomOfScreen=true})
-	sleep(3/4)
-	objScript{objIndex=29, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objDisableAnimation(objIndex)
-		objMoveDiag(objIndex, 2)
-		objEnableAnimation(objIndex)
-		objAction(objIndex, 40, false)
-	end}
-	sleep(5/4)
-	dialog("[LOCKE]: Ooh… [PAUSE]Ohhhhhhh…", {bottomOfScreen=true})
-	sleep(6/4)
-	objScript{objIndex=29, block=true, cb=|objIndex|do
-		objAction(objIndex, 31, false)
-		sleep(3/15)
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 3, 2)
-		objMove(objIndex, 0, 1)
-		objAction(objIndex, 23, false)
-		sleep(2/15)
-		objDisableAnimation(objIndex)
-		objMove(objIndex, 0, 1)
-		objSetDir(objIndex, 0)
-	end}
-	dialog("[LOCKE]: I think I'm gonna…", {bottomOfScreen=true})
-	sleep(2)
-	objScript{objIndex=29, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objJump(objIndex)
-		objMove(objIndex, 2, 2)
-		objAction(objIndex, 40, false)
-		objEnableAnimation(objIndex)
-	end}
-	sleep(10/4)
-	objSetSolid(30, false)
-	objScript{objIndex=30, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 1, 8)
-		objMove(objIndex, 1, 5)
-	end}
-	sleep(5/4)
-	objScript{objIndex=29, block=true, cb=|objIndex|do
-		objAction(objIndex, 9, false)
-	end}
-	dialog("[LOCKE]: Not a word of this to anyone else, o shrouded one.", {bottomOfScreen=true})
-	sleep(6/4)
-	objScript{objIndex=29, block=true, cb=|objIndex|do
-		objAction(objIndex, 31, false)
-		sleep(3/15)
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 0, 1)
-		objAction(objIndex, 23, false)
-		sleep(2/15)
-		objDisableAnimation(objIndex)
-		objMove(objIndex, 0, 1)
-		objSetDir(objIndex, 0)
-	end}
-	dialog("[LOCKE]: I think I'm gonna…", {bottomOfScreen=true})
-	fadeOut(2)
-	waitForFade()
-	mapFlagSet(1286, false)
-	mapFlagSet(1297, true)
-	mapFlagSet(1288, false)
-	mapFlagSet(1287, true)
-	mapFlagSet(1314, true)
-	mapFlagSet(1299, false)
-	mapFlagSet(1346, true)
-	mapFlagSet(1381, true)
-	setScreenLocked(false)
-	sleep(1)
-	playSong(58)
-	sleep(1/2)
-	setMap{mapIndex=0, dir=2, pos={0xc1, 0x9d}, async=true}
-	worldScript{cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		changeToShip()
-		objMove(objIndex, 1, 7)
-		objMove(objIndex, 1, 7)
-		objMove(objIndex, 2, 3)
-		objMove(objIndex, 1, 7)
-		objMove(objIndex, 1, 7)
-	end}
-	setMap{mapIndex=332, zUpper=true, dir=2, pos={0x0e, 0x10}, noFadeIn=true, useStartEvent=true}
-	objSetVisible(19, false)
-	objSetVisible(33, false)
-	deleteObj(33)
-	deleteObj(19)
-	sortObjects()
-	objScript{objIndex=21, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 8, 15)
-		objAction(objIndex, 9, false)
-	end}
-	objScript{objIndex=22, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 7, 16)
-		objSetDir(objIndex, 1)
-	end}
-	createObj(29)
-	sortObjects()
-	objScript{objIndex=29, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 10, 14)
-		objSetDir(objIndex, 1)
-	end}
-	objSetVisible(29, true)
-	objScript{objIndex=20, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 7, 13)
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=25, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 11, 13)
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=17, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 10, 16)
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=18, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 10, 12)
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 11, 15)
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=31, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 13, 13)
-		objSetDir(objIndex, 2)
-	end}
-	mapFlagSet(134, true)
-	changeBackgroundPalette{func=7, color=6, intensity=3}
-	_0b6a77()
-	fadeIn(8)
-	waitForFade()
+	if mapFlagGet(433) then
+		--_0bcf1c
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objAction(objIndex, 34, true)
+			sleep(2/15)
+			objSetDir(objIndex, 1)
+			sleep(2/15)
+			objAction(objIndex, 34, true)
+			sleep(2/15)
+			objSetDir(objIndex, 1)
+		end}
+		sleep(1)
+		objScript{objIndex=33, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 1, 1)
+			objMove(objIndex, 2, 1)
+			sleep(3/15)
+			objAction(objIndex, 35, false)
+		end}
+		objScript{objIndex=48, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 1, 1)
+		end}
+		dialog"LEO: Looks like you're feeling better…"
+		sleep(3/4)
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 2, 1)
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 2, 1)
+		end}
+	elseif mapFlagGet(432) then
+		--_0bcf4a
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objAction(objIndex, 33, false)
+			sleep(2/15)
+			objSetDir(objIndex, 0)
+			sleep(2/15)
+			objAction(objIndex, 33, false)
+			sleep(2/15)
+			objSetDir(objIndex, 0)
+		end}
+		sleep(1)
+		objScript{objIndex=33, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 1, 1)
+			objMove(objIndex, 2, 1)
+			sleep(3/15)
+			objAction(objIndex, 35, false)
+		end}
+		objScript{objIndex=48, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objMoveDiag(objIndex, 0)
+		end}
+		dialog"LEO: Looks like you're feeling better…"
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 3, 1)
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 2, 1)
+		end}
+	elseif mapFlagGet(435) then
+		--_0bcf77
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objAction(objIndex, 34, false)
+			sleep(2/15)
+			objSetDir(objIndex, 3)
+			sleep(2/15)
+			objAction(objIndex, 34, false)
+			sleep(2/15)
+			objSetDir(objIndex, 3)
+		end}
+		sleep(1)
+		objScript{objIndex=33, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 1, 1)
+			sleep(3/15)
+			objAction(objIndex, 35, false)
+		end}
+		dialog"LEO: Looks like you're feeling better…"
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 2, 1)
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 2, 1)
+		end}
+	elseif mapFlagGet(434) then
+		--_0bcfa0
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objAction(objIndex, 32, false)
+			sleep(2/15)
+			objSetDir(objIndex, 2)
+			sleep(2/15)
+			objAction(objIndex, 32, false)
+			sleep(2/15)
+			objSetDir(objIndex, 2)
+		end}
+		sleep(1)
+		objScript{objIndex=33, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 1, 1)
+			sleep(3/15)
+			objAction(objIndex, 35, false)
+		end}
+		objScript{objIndex=48, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+		end}
+		dialog"LEO: Looks like you're feeling better…"
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 3, 1)
+			objMove(objIndex, 2, 2)
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 2, 1)
+		end}
+	end
+	if not mapFlagGet(295) then return _0bcfce() end
 end
 
 map332_npc18=||do

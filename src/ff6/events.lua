@@ -369,19 +369,17 @@ require 'ff6.event.358'(env)	-- Floating Island: Save Point
 -- (no scripts) require 'ff6.event.380'(env)	-- Floating Island: Parallax Only
 require 'ff6.event.394'(env)	-- Floating Island: Exterior
 
---[[ TODO everything beneath this line...
-
 -- celes on solitary island
-require 'ff6.event.396'(env)	-- Solitary Island: House Exterior
+-- (no scripts) require 'ff6.event.396'(env)	-- Solitary Island: House Exterior
 require 'ff6.event.397'(env)	-- Solitary Island: House Interior
 require 'ff6.event.398'(env)	-- Solitary Island: Beach (Fish)
 require 'ff6.event.399'(env)	-- Solitary Island: Cliff
 require 'ff6.event.400'(env)	-- Solitary Island: Beach (Raft)
-require 'ff6.event.403'(env)	-- Solitary Island: Beach
+-- (no scripts) require 'ff6.event.403'(env)	-- Solitary Island: Beach
 
 -- world of ruin
 require 'ff6.event.1'(env)		-- World of Ruin
-require 'ff6.event.16'(env)		-- Chocobo Stable: Exterior (WoR)
+-- (no scripts) require 'ff6.event.16'(env)		-- Chocobo Stable: Exterior (WoR)
 require 'ff6.event.324'(env)	-- Albrook: Exterior (WoR)
 
 -- get sabin
@@ -396,13 +394,15 @@ require 'ff6.event.154'(env)	-- Mobliz: Cave 1
 require 'ff6.event.74'(env)		-- South Figaro: Exterior (WoR)
 require 'ff6.event.68'(env)		-- Cave to South Figaro (WoR)
 require 'ff6.event.90'(env)		-- Cave to South Figaro: Turtle Room (WoR)
-require 'ff6.event.92'(env)		-- South Figaro: Cave Behind Turtle
+-- (no scripts) require 'ff6.event.92'(env)		-- South Figaro: Cave Behind Turtle
 require 'ff6.event.53'(env)		-- Cave to South Figaro: Siegfried's Tunnel
 require 'ff6.event.62'(env)		-- Figaro Castle: Upper Basement
 require 'ff6.event.63'(env)		-- Figaro Castle: Lower Basement
 require 'ff6.event.64'(env)		-- Figaro Castle: Engine Room
-require 'ff6.event.65'(env)		-- Figaro Castle: Treasury
-require 'ff6.event.66'(env)		-- Figaro Castle: Basement Treasure Room
+-- (no scripts) require 'ff6.event.65'(env)		-- Figaro Castle: Treasury
+-- (no scripts) require 'ff6.event.66'(env)		-- Figaro Castle: Basement Treasure Room
+
+--[[ TODO everything beneath this line...
 
 -- daryl
 require 'ff6.event.189'(env)	-- Kohlingen: Exterior (WoR)

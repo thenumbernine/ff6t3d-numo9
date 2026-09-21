@@ -1036,4 +1036,14 @@ _0af61a=||do
 	charSetParty(15, 0)
 end
 
+-- used by map250 (vector) and map397 (solitary island)
+_0ac7f1=||do
+	mapFlagSet(771, true)
+	mapFlagSet(889, true)
+	mapFlagSet(780, false)
+	mapFlagSet(792, false)
+	mapFlagSet(793, false)
+	mapFlagSet(795, false)
+end
+
 end	-- setfenv

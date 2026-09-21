@@ -622,314 +622,308 @@ end
 
 map349_touch0=||do
 	if mapFlagGet(153) then
-		--_0bd3d2
-		if not mapFlagGet(164) then
-			if mapFlagGet(156) then goto _0bd3ec end
+		if mapFlagGet(164) then
+			setMap{mapIndex=344, dir=2, pos={0x1d, 0x0f}, useStartEvent=true}
+		elseif mapFlagGet(156) then
+			setMap{mapIndex=340, dir=2, pos={0x1d, 0x0f}, useStartEvent=true}
+		else
 			setMap{mapIndex=341, dir=2, pos={0x1d, 0x0f}, useStartEvent=true}
-			return
 		end
-		--_0bd3e5
-		setMap{mapIndex=344, dir=2, pos={0x1d, 0x0f}, useStartEvent=true}
-		return
-::_0bd3ec::
-		setMap{mapIndex=340, dir=2, pos={0x1d, 0x0f}, useStartEvent=true}
-		return
+	elseif not mapFlagGet(146) and mapFlagGet(145) then
+		fadeOut()
+		waitForFade()
+		setMap{mapIndex=343, dir=2, pos={0x1d, 0x0f}, noFadeIn=true, async=true}
+		playSong(7)
+		objUnequipAll(3)
+		objScript{objIndex=40, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 25, 18)
+			objSetDir(objIndex, 2)
+		end}
+		sleep(2)
+		fadeIn(4)
+		waitForFade()
+		setScreenLocked(true)
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objMove(objIndex, 2, 1)
+		end}
+		SetPartyForCharFlag()
+		partySetChars(1, 0, 7, 255)
+		objSetSolid(39, false)
+		objSetSolid(40, false)
+		PartySetNotSolid()
+		objScript{objIndex=7, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 3, 1)
+			objSetDir(objIndex, 2)
+		end}
+		objScript{objIndex=1, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		objScript{objIndex=0, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 1, 1)
+			objSetDir(objIndex, 2)
+		end}
+		waitForFade()
+		sleep(1/2)
+		objScript{objIndex=48, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+		end}
+		sleep(3/4)
+		objScript{objIndex=7, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 2, 3)
+			objSetDir(objIndex, 3)
+			sleep(2/15)
+			objAction(objIndex, 15, false)
+			sleep(4/15)
+			objSetDir(objIndex, 3)
+		end}
+		sleep(3/4)
+		objScript{objIndex=39, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 1)
+		end}
+		sleep(5/4)
+		objScript{objIndex=7, block=true, cb=|objIndex|do
+			objAction(objIndex, 34, false)
+			sleep(6/15)
+			objSetDir(objIndex, 3)
+		end}
+		sleep(5/4)
+		objScript{objIndex=39, block=true, cb=|objIndex|do
+			objAction(objIndex, 36, false)
+			sleep(2/15)
+			objAction(objIndex, 37, false)
+			sleep(2/15)
+			objAction(objIndex, 36, false)
+			sleep(2/15)
+			objAction(objIndex, 37, false)
+			sleep(2/15)
+		end}
+		objScript{objIndex=40, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 2, 1)
+			objSetDir(objIndex, 1)
+		end}
+		objScript{objIndex=39, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 0, 1)
+			objAction(objIndex, 9, true)
+		end}
+		sleep(5/4)
+		dialog"[SHADOW]: Don't misunderstand me. I just wanted my dog back."
+		sleep(3/4)
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 3, 2)
+			objSetDir(objIndex, 2)
+		end}
+		sleep(1/4)
+		objScript{objIndex=0, cb=|objIndex|do
+			sleep(8/15)
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 1)
+		end}
+		objScript{objIndex=39, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+			sleep(2/15)
+			objSetDir(objIndex, 1)
+			objSetDir(objIndex, 0)
+		end}
+		sleep(1/2)
+		objScript{objIndex=1, cb=|objIndex|do
+			objAction(objIndex, 32, false)
+		end}
+		sleep(2)
+		objScript{objIndex=1, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		dialog"[LOCKE]: Going somewhere?\n[SHADOW]: I'll search for the Espers in my own way."
+		sleep(3/4)
+		playSound(44)
+		setMapLayer{layer=1, x=29, y=12, w=1, h=2, data={4, 20}, refresh=true}
+		sleep(1/4)
+		mapFlagSet(1527, true)
+		createObj(41)
+		objSetVisible(41, true)
+		objSetSolid(41, false)
+		sortObjects()
+		objScript{objIndex=40, cb=|objIndex|do
+			sleep(10/15)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=1, cb=|objIndex|do
+			sleep(11/15)
+			objSetDir(objIndex, 3)
+		end}
+		objScript{objIndex=41, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 2, 2)
+			sleep(2/15)
+			objAction(objIndex, 31, false)
+			sleep(4/15)
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 3, 4)
+			objMove(objIndex, 2, 2)
+			objAction(objIndex, 9, false)
+		end}
+		sleep(1/4)
+		objScript{objIndex=39, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+		end}
+		sleep(2)
+		objScript{objIndex=1, cb=|objIndex|do
+			sleep(6/15)
+			objSetDir(objIndex, 2)
+		end}
+		objScript{objIndex=39, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 1)
+			sleep(7/15)
+			objAction(objIndex, 34, true)
+			sleep(2/15)
+			objSetDir(objIndex, 1)
+		end}
+		sleep(6/4)
+		objScript{objIndex=0, cb=|objIndex|do
+			objAction(objIndex, 34, false)
+			sleep(2/15)
+			objSetDir(objIndex, 3)
+			sleep(2/15)
+			objAction(objIndex, 34, false)
+			sleep(2/15)
+			objSetDir(objIndex, 3)
+		end}
+		objScript{objIndex=7, cb=|objIndex|do
+			objAction(objIndex, 34, false)
+			sleep(2/15)
+			objSetDir(objIndex, 3)
+			sleep(2/15)
+			objAction(objIndex, 34, false)
+			sleep(2/15)
+			objSetDir(objIndex, 3)
+		end}
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objAction(objIndex, 32, false)
+			sleep(2/15)
+			objSetDir(objIndex, 2)
+			sleep(2/15)
+			objAction(objIndex, 32, false)
+			sleep(2/15)
+			objSetDir(objIndex, 2)
+		end}
+		sleep(6/4)
+		objScript{objIndex=7, cb=|objIndex|do
+			sleep(5/15)
+			objSetDir(objIndex, 2)
+		end}
+		objScript{objIndex=0, cb=|objIndex|do
+			sleep(2/15)
+			objSetDir(objIndex, 2)
+		end}
+		objScript{objIndex=39, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 2, 3)
+			sleep(3/15)
+			objAction(objIndex, 35, false)
+		end}
+		dialog"[SHADOW]: Interceptor!\nCome!"
+		sleep(3/4)
+		objScript{objIndex=41, cb=|objIndex|do
+			sleep(4/15)
+			objSetDir(objIndex, 2)
+		end}
+		objScript{objIndex=40, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		sleep(5/4)
+		objScript{objIndex=41, cb=|objIndex|do
+			objAction(objIndex, 32, false)
+		end}
+		objScript{objIndex=40, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 2, 1)
+			objMoveDiag(objIndex, 1)
+			objMove(objIndex, 2, 2)
+		end}
+		objScript{objIndex=39, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 2, 4)
+			objSetVisible(objIndex, false)
+		end}
+		sleep(3/4)
+		objScript{objIndex=40, block=true, cb=|objIndex|do
+			objMove(objIndex, 0, 2)
+		end}
+		sleep(1/2)
+		playSound(151)
+		sleep(5/4)
+		objScript{objIndex=40, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 2, 4)
+			objSetVisible(objIndex, false)
+		end}
+		sleep(5/4)
+		objScript{objIndex=1, cb=|objIndex|do
+			sleep(3/15)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=7, cb=|objIndex|do
+			sleep(1/15)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=0, cb=|objIndex|do
+			sleep(5/15)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=41, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 4)
+			objMove(objIndex, 0, 2)
+		end}
+		setMapLayer{layer=1, x=29, y=12, w=1, h=2, data={5, 21}, refresh=true}
+		playSound(44)
+		objSetVisible(41, false)
+		sortObjects()
+		sleep(5/4)
+		objWaitFor(1)
+		objWaitFor(0)
+		objWaitFor(7)
+		sleep(3/4)
+		objScript{objIndex=0, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMoveDiag(objIndex, 10)
+		end}
+		objScript{objIndex=7, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMoveDiag(objIndex, 11)
+		end}
+		objScript{objIndex=1, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 2, 1)
+		end}
+		objWaitFor(0)
+		objWaitFor(1)
+		objWaitFor(7)
+		PartyHideAllExceptLeaderAndGiveUserControl()
+		setUserControl(false)
+		mapFlagSet(146, true)
+		mapFlagSet(1306, false)
+		mapFlagSet(1527, false)
+		objSetSolid(39, true)
+		objSetSolid(40, true)
+		objSetSolid(41, true)
+		PartySetSolid()
+		setScreenLocked(false)
+		playSong(8)
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		setUserControl(true)
 	end
-	if mapFlagGet(146) then return end
-	if not mapFlagGet(145) then return end
-	fadeOut()
-	waitForFade()
-	setMap{mapIndex=343, dir=2, pos={0x1d, 0x0f}, noFadeIn=true, async=true}
-	playSong(7)
-	objUnequipAll(3)
-	objScript{objIndex=40, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 25, 18)
-		objSetDir(objIndex, 2)
-	end}
-	sleep(2)
-	fadeIn(4)
-	waitForFade()
-	setScreenLocked(true)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objMove(objIndex, 2, 1)
-	end}
-	SetPartyForCharFlag()
-	partySetChars(1, 0, 7, 255)
-	objSetSolid(39, false)
-	objSetSolid(40, false)
-	PartySetNotSolid()
-	objScript{objIndex=7, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 3, 1)
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=1, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=0, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 1, 1)
-		objSetDir(objIndex, 2)
-	end}
-	waitForFade()
-	sleep(1/2)
-	objScript{objIndex=48, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMoveDiag(objIndex, 2)
-		objMoveDiag(objIndex, 2)
-	end}
-	sleep(3/4)
-	objScript{objIndex=7, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 2, 3)
-		objSetDir(objIndex, 3)
-		sleep(2/15)
-		objAction(objIndex, 15, false)
-		sleep(4/15)
-		objSetDir(objIndex, 3)
-	end}
-	sleep(3/4)
-	objScript{objIndex=39, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 1)
-	end}
-	sleep(5/4)
-	objScript{objIndex=7, block=true, cb=|objIndex|do
-		objAction(objIndex, 34, false)
-		sleep(6/15)
-		objSetDir(objIndex, 3)
-	end}
-	sleep(5/4)
-	objScript{objIndex=39, block=true, cb=|objIndex|do
-		objAction(objIndex, 36, false)
-		sleep(2/15)
-		objAction(objIndex, 37, false)
-		sleep(2/15)
-		objAction(objIndex, 36, false)
-		sleep(2/15)
-		objAction(objIndex, 37, false)
-		sleep(2/15)
-	end}
-	objScript{objIndex=40, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 2, 1)
-		objSetDir(objIndex, 1)
-	end}
-	objScript{objIndex=39, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 0, 1)
-		objAction(objIndex, 9, true)
-	end}
-	sleep(5/4)
-	dialog"[SHADOW]: Don't misunderstand me. I just wanted my dog back."
-	sleep(3/4)
-	objScript{objIndex=1, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 3, 2)
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/4)
-	objScript{objIndex=0, cb=|objIndex|do
-		sleep(8/15)
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 2, 2)
-		objMove(objIndex, 3, 1)
-	end}
-	objScript{objIndex=39, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-		sleep(2/15)
-		objSetDir(objIndex, 1)
-		objSetDir(objIndex, 0)
-	end}
-	sleep(1/2)
-	objScript{objIndex=1, cb=|objIndex|do
-		objAction(objIndex, 32, false)
-	end}
-	sleep(2)
-	objScript{objIndex=1, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	dialog"[LOCKE]: Going somewhere?\n[SHADOW]: I'll search for the Espers in my own way."
-	sleep(3/4)
-	playSound(44)
-	setMapLayer{layer=1, x=29, y=12, w=1, h=2, data={4, 20}, refresh=true}
-	sleep(1/4)
-	mapFlagSet(1527, true)
-	createObj(41)
-	objSetVisible(41, true)
-	objSetSolid(41, false)
-	sortObjects()
-	objScript{objIndex=40, cb=|objIndex|do
-		sleep(10/15)
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=1, cb=|objIndex|do
-		sleep(11/15)
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=41, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 2, 2)
-		sleep(2/15)
-		objAction(objIndex, 31, false)
-		sleep(4/15)
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 3, 4)
-		objMove(objIndex, 2, 2)
-		objAction(objIndex, 9, false)
-	end}
-	sleep(1/4)
-	objScript{objIndex=39, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	sleep(2)
-	objScript{objIndex=1, cb=|objIndex|do
-		sleep(6/15)
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=39, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 1)
-		sleep(7/15)
-		objAction(objIndex, 34, true)
-		sleep(2/15)
-		objSetDir(objIndex, 1)
-	end}
-	sleep(6/4)
-	objScript{objIndex=0, cb=|objIndex|do
-		objAction(objIndex, 34, false)
-		sleep(2/15)
-		objSetDir(objIndex, 3)
-		sleep(2/15)
-		objAction(objIndex, 34, false)
-		sleep(2/15)
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=7, cb=|objIndex|do
-		objAction(objIndex, 34, false)
-		sleep(2/15)
-		objSetDir(objIndex, 3)
-		sleep(2/15)
-		objAction(objIndex, 34, false)
-		sleep(2/15)
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=1, block=true, cb=|objIndex|do
-		objAction(objIndex, 32, false)
-		sleep(2/15)
-		objSetDir(objIndex, 2)
-		sleep(2/15)
-		objAction(objIndex, 32, false)
-		sleep(2/15)
-		objSetDir(objIndex, 2)
-	end}
-	sleep(6/4)
-	objScript{objIndex=7, cb=|objIndex|do
-		sleep(5/15)
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=0, cb=|objIndex|do
-		sleep(2/15)
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=39, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 2, 3)
-		sleep(3/15)
-		objAction(objIndex, 35, false)
-	end}
-	dialog"[SHADOW]: Interceptor!\nCome!"
-	sleep(3/4)
-	objScript{objIndex=41, cb=|objIndex|do
-		sleep(4/15)
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=40, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	sleep(5/4)
-	objScript{objIndex=41, cb=|objIndex|do
-		objAction(objIndex, 32, false)
-	end}
-	objScript{objIndex=40, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 2, 1)
-		objMoveDiag(objIndex, 1)
-		objMove(objIndex, 2, 2)
-	end}
-	objScript{objIndex=39, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 2, 4)
-		objSetVisible(objIndex, false)
-	end}
-	sleep(3/4)
-	objScript{objIndex=40, block=true, cb=|objIndex|do
-		objMove(objIndex, 0, 2)
-	end}
-	sleep(1/2)
-	playSound(151)
-	sleep(5/4)
-	objScript{objIndex=40, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 2, 4)
-		objSetVisible(objIndex, false)
-	end}
-	sleep(5/4)
-	objScript{objIndex=1, cb=|objIndex|do
-		sleep(3/15)
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=7, cb=|objIndex|do
-		sleep(1/15)
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=0, cb=|objIndex|do
-		sleep(5/15)
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=41, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 0, 2)
-		objMove(objIndex, 1, 4)
-		objMove(objIndex, 0, 2)
-	end}
-	setMapLayer{layer=1, x=29, y=12, w=1, h=2, data={5, 21}, refresh=true}
-	playSound(44)
-	objSetVisible(41, false)
-	sortObjects()
-	sleep(5/4)
-	objWaitFor(1)
-	objWaitFor(0)
-	objWaitFor(7)
-	sleep(3/4)
-	objScript{objIndex=0, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMoveDiag(objIndex, 10)
-	end}
-	objScript{objIndex=7, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMoveDiag(objIndex, 11)
-	end}
-	objScript{objIndex=1, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 2, 1)
-	end}
-	objWaitFor(0)
-	objWaitFor(1)
-	objWaitFor(7)
-	PartyHideAllExceptLeaderAndGiveUserControl()
-	setUserControl(false)
-	mapFlagSet(146, true)
-	mapFlagSet(1306, false)
-	mapFlagSet(1527, false)
-	objSetSolid(39, true)
-	objSetSolid(40, true)
-	objSetSolid(41, true)
-	PartySetSolid()
-	setScreenLocked(false)
-	playSong(8)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	setUserControl(true)
 end
 
 end	-- setfenv

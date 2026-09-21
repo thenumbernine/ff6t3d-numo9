@@ -395,7 +395,7 @@ local _0c818c=||do
 				dialog("[SABIN]: Uwaaoo!\nWhat in the.?", {bottomOfScreen=true})
 				mapFlagSet(498, true)
 			end
-			if (not mapFlagGet(498)) and (mapFlagGet(427)) then
+			if not mapFlagGet(498) and mapFlagGet(427) then
 				dialog("[GAU]: Gau!\n[GAU] go!!", {bottomOfScreen=true})
 				mapFlagSet(499, true)
 			end
@@ -431,19 +431,19 @@ local _0c818c=||do
 
 	--_0b4132
 	setCharSwitchFlags(0xde)
-	if (mapFlagGet(418)) and (not mapFlagGet(496)) then
+	if mapFlagGet(418) and not mapFlagGet(496) then
 		dialog("[CYAN]: Whoa!\nWhat IS that?!", {bottomOfScreen=true})
 		mapFlagSet(500, true)
 	end
-	if (mapFlagGet(420)) and ((not mapFlagGet(500)) and (not mapFlagGet(497))) then
+	if mapFlagGet(420) and not mapFlagGet(500) and not mapFlagGet(497) then
 		dialog("[EDGAR]: Something horrible's coming!!", {bottomOfScreen=true})
 		mapFlagSet(501, true)
 	end
-	if (mapFlagGet(421)) and ((not mapFlagGet(501)) and (not mapFlagGet(498))) then
+	if mapFlagGet(421) and not mapFlagGet(501) and not mapFlagGet(498) then
 		dialog("[SABIN]: Uwaaoo!\nWhat in the.?", {bottomOfScreen=true})
 		mapFlagSet(502, true)
 	end
-	if (mapFlagGet(427)) and ((not mapFlagGet(502)) and (not mapFlagGet(499))) then
+	if mapFlagGet(427) and not mapFlagGet(502) and not mapFlagGet(499) then
 		dialog("[GAU]: Gau!\n[GAU] go!!", {bottomOfScreen=true})
 	end
 
@@ -464,9 +464,7 @@ local _0c818c=||do
 	waitForFade()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
-
 	_0acfbd()
-
 	eventBattle{eventBattleOptionsIndex=71, background=37}
 	PostBattle()
 	for i=1,6 do
@@ -572,6 +570,7 @@ local _0c818c=||do
 		objIncMP(4, math.huge)
 		objStatusAnd(4, 0x0000)
 		mapFlagSet(820, true)
+	end
 	--_0ac49c
 	if not mapFlagGet(421) then
 		objSetFullHPMP(5)

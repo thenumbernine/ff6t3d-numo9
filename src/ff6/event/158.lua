@@ -1,0 +1,95 @@
+return |env|do setfenv(1, env)
+---------------- map158_ ----------------
+-- Mobliz: Exterior (WoR)
+
+map158_touch0=map158_touch1:=||do
+	if mapFlagGet(657) then
+		--_0c4af0
+		if not mapFlagGet(205) or not mapFlagGet(657) then return end
+		if mapFlagGet(190) then return end
+		mapFlagSet(1648, false)
+		mapFlagSet(1649, true)
+		mapFlagSet(1650, false)
+		mapFlagSet(1651, false)
+		mapFlagSet(1652, true)
+		mapFlagSet(190, true)
+		setUserControl(true)
+		return
+	end
+	if mapFlagGet(654) then return end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=17, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 4)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 2)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 2)
+	end}
+	playSound(151)
+	sleep(1/2)
+	playSound(151)
+	sleep(1/4)
+	playSound(151)
+	playSound(151)
+	setScreenLocked(true)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 3)
+	end}
+	sleep(1/2)
+	setMapLayer{layer=1, x=16, y=15, w=1, h=2, data={4, 20}, refresh=true}
+	playSound(44)
+	createObj(18)
+	objScript{objIndex=18, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 16, 16)
+		objSetDir(objIndex, 2)
+		objSetSpeed(objIndex, 3)
+	end}
+	objSetVisible(18, true)
+	objScript{objIndex=18, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 4)
+		objMove(objIndex, 1, 5)
+	end}
+	sleep(1/2)
+	objScript{objIndex=18, block=true, cb=|objIndex|do
+		objJump(objIndex)
+		objSetDir(objIndex, 1)
+		sleep(2/15)
+	end}
+	dialog"Uwaaa!\nSomeone's coming!!"
+	objScript{objIndex=48, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 1, 3)
+	end}
+	objScript{objIndex=18, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 5)
+		objMove(objIndex, 0, 4)
+	end}
+	objSetVisible(18, false)
+	setScreenLocked(false)
+	mapFlagSet(654, true)
+	setUserControl(true)
+end
+
+map158_start=||do
+	if mapFlagGet(460) then
+	elseif mapFlagGet(191) then
+		spcInterrupt(0xff8081)
+		playSong(5)
+	else
+		spcInterrupt(0xff8081)
+		playSong(57)
+	end
+end
+
+map158_npc0 = assert(map157_npc16)
+map158_npc1 = assert(map157_npc16)
+
+end	-- setfenv
