@@ -2,6 +2,10 @@ return |env|do setfenv(1, env)
 ---------------- map154_ ----------------
 -- Mobliz: Cave 1
 
+local _0c4b37=||do
+	dialog"Katarin's gone…"
+end
+
 map154_touch0=||do
 	if mapFlagGet(655) then return end
 	objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -122,40 +126,65 @@ map154_touch0=||do
 	PartySetSolid()
 	mapFlagSet(655, true)
 end
+
 map154_npc0=||do
-	if mapFlagGet(191) then goto _0c505a end
-	if mapFlagGet(190) then goto _0c4b37 end
-	dialog"Our papas and mamas are gone…"
+	if mapFlagGet(191) then
+		dialog"I wanna see Katarin's baby!"
+	elseif mapFlagGet(190) then
+		return _0c4b37()
+	else
+		dialog"Our papas and mamas are gone…"
+	end
 end
 map154_npc6=||do
-	if mapFlagGet(190) then goto _0c4b37 end
+	if mapFlagGet(190) then return _0c4b37() end
 	dialog"But we'll be happy,\nif [TERRA]'ll come back to us!"
 end
 map154_npc7=||do
-	if mapFlagGet(190) then goto _0c4b3b end
-	dialog"A badly wounded soldier passed away here in Mobliz."
+	if mapFlagGet(190) then
+		dialog"Katarin's belly's growing bigger!"
+	else
+		dialog"A badly wounded soldier passed away here in Mobliz."
+	end
 end
 map154_npc8=||do
-	if mapFlagGet(190) then goto _0c4b3f end
-	dialog"Everyone here calls [TERRA], “Mama.”"
+	if mapFlagGet(190) then
+		dialog"Duane was being mean to her, so Katarin took off!"
+	else
+		dialog"Everyone here calls [TERRA], “Mama.”"
+	end
 end
 map154_npc9=||do
-	if mapFlagGet(191) then goto _0c505e end
-	if mapFlagGet(190) then goto _0c4b43 end
-	dialog"Duane and Katarin are the oldest ones here."
+	if mapFlagGet(191) then
+		dialog"We'll be okay 'till mama comes back!"
+	elseif mapFlagGet(190) then
+		dialog"I know! Katarin's gonna have a baby! My Mom looked like that before my brother appeared!"
+	else
+		dialog"Duane and Katarin are the oldest ones here."
+	end
 end
 map154_npc10=||do
-	if mapFlagGet(191) then goto _0c5062 end
-	dialog"I saw Duane kissing Katarin!"
+	if mapFlagGet(191) then
+		dialog"Mama…\nDon't feel sad.\nWe'll be okay."
+	else
+		dialog"I saw Duane kissing Katarin!"
+	end
 end
 map154_npc11=||do
-	if mapFlagGet(191) then goto _0c5066 end
-	dialog"You're not gonna take [TERRA] away, are you?"
+	if mapFlagGet(191) then
+		dialog"Duane and Katarin'll take good care of us."
+	else
+		dialog"You're not gonna take [TERRA] away, are you?"
+	end
 end
 map154_npc12=||do
-	if mapFlagGet(191) then goto _0c506a end
-	if mapFlagGet(190) then goto _0c4b37 end
-	dialog"The light took everyone.\n…everyone. [PAUSE]… [PAUSE]\nDad…Mom…"
+	if mapFlagGet(191) then
+		dialog"I'm not gonna cry.\nIf I do, [TERRA]'ll feel sad…"
+	elseif mapFlagGet(190) then
+		return _0c4b37()
+	else
+		dialog"The light took everyone.\n…everyone. [PAUSE]… [PAUSE]\nDad…Mom…"
+	end
 end
 map154_npc13=||do
 	dialog"DUANE: This is our village.\nYou can't just waltz in here and start barking out orders!"

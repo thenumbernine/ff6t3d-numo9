@@ -81351,39 +81351,63 @@ map154_touch0=||do
 	mapFlagSet(655, true)
 end
 map154_npc0=||do
-	if mapFlagGet(191) then goto _0c505a end
-	if mapFlagGet(190) then goto _0c4b37 end
-	dialog"Our papas and mamas are gone…"
+	if mapFlagGet(191) then
+		dialog"I wanna see Katarin's baby!"
+	elseif mapFlagGet(190) then
+		return _0c4b37()
+	else
+		dialog"Our papas and mamas are gone…"
+	end
 end
 map154_npc6=||do
 	if mapFlagGet(190) then goto _0c4b37 end
 	dialog"But we'll be happy,\nif [TERRA]'ll come back to us!"
 end
 map154_npc7=||do
-	if mapFlagGet(190) then goto _0c4b3b end
-	dialog"A badly wounded soldier passed away here in Mobliz."
+	if mapFlagGet(190) then
+		dialog"Katarin's belly's growing bigger!"
+	else
+		dialog"A badly wounded soldier passed away here in Mobliz."
+	end
 end
 map154_npc8=||do
-	if mapFlagGet(190) then goto _0c4b3f end
-	dialog"Everyone here calls [TERRA], “Mama.”"
+	if mapFlagGet(190) then
+		dialog"Duane was being mean to her, so Katarin took off!"
+	else
+		dialog"Everyone here calls [TERRA], “Mama.”"
+	end
 end
 map154_npc9=||do
-	if mapFlagGet(191) then goto _0c505e end
-	if mapFlagGet(190) then goto _0c4b43 end
-	dialog"Duane and Katarin are the oldest ones here."
+	if mapFlagGet(191) then
+		dialog"We'll be okay 'till mama comes back!"
+	elseif mapFlagGet(190) then
+		dialog"I know! Katarin's gonna have a baby! My Mom looked like that before my brother appeared!"
+	else
+		dialog"Duane and Katarin are the oldest ones here."
+	end
 end
 map154_npc10=||do
-	if mapFlagGet(191) then goto _0c5062 end
-	dialog"I saw Duane kissing Katarin!"
+	if mapFlagGet(191) then
+		dialog"Mama…\nDon't feel sad.\nWe'll be okay."
+	else
+		dialog"I saw Duane kissing Katarin!"
+	end
 end
 map154_npc11=||do
-	if mapFlagGet(191) then goto _0c5066 end
-	dialog"You're not gonna take [TERRA] away, are you?"
+	if mapFlagGet(191) then
+		dialog"Duane and Katarin'll take good care of us."
+	else
+		dialog"You're not gonna take [TERRA] away, are you?"
+	end
 end
 map154_npc12=||do
-	if mapFlagGet(191) then goto _0c506a end
-	if mapFlagGet(190) then goto _0c4b37 end
-	dialog"The light took everyone.\n…everyone. [PAUSE]… [PAUSE]\nDad…Mom…"
+	if mapFlagGet(191) then
+		dialog"I'm not gonna cry.\nIf I do, [TERRA]'ll feel sad…"
+	elseif mapFlagGet(190) then
+		return _0c4b37()
+	else
+		dialog"The light took everyone.\n…everyone. [PAUSE]… [PAUSE]\nDad…Mom…"
+	end
 end
 map154_npc13=||do
 	dialog"DUANE: This is our village.\nYou can't just waltz in here and start barking out orders!"
@@ -82090,18 +82114,9 @@ map165_touch2=||do
 	setMap{mapIndex=150, dir=2, pos={0x28, 0x32}, useStartEvent=true}
 	setUserControl(true)
 end
-::_0c4b37::
-dialog"Katarin's gone…"
-end -- return
-::_0c4b3b::
-dialog"Katarin's belly's growing bigger!"
-return
-::_0c4b3f::
-dialog"Duane was being mean to her, so Katarin took off!"
-return
-::_0c4b43::
-dialog"I know! Katarin's gonna have a baby! My Mom looked like that before my brother appeared!"
-return
+_0c4b37=||do
+	dialog"Katarin's gone…"
+end
 map165_npc4=||do
 	dialog"DUANE: I…don't know what to do. Katarin's pregnant…"
 end
@@ -82983,21 +82998,6 @@ map150_touch1=||do
 	setScreenLocked(false)
 	setUserControl(true)
 end
-::_0c505a::
-dialog"I wanna see Katarin's baby!"
-end -- return
-::_0c505e::
-dialog"We'll be okay 'till mama comes back!"
-return
-::_0c5062::
-dialog"Mama…\nDon't feel sad.\nWe'll be okay."
-return
-::_0c5066::
-dialog"Duane and Katarin'll take good care of us."
-return
-::_0c506a::
-dialog"I'm not gonna cry.\nIf I do, [TERRA]'ll feel sad…"
-return
 map154_npc17=||do
 	dialog"The baby in Katarin's belly is kicking!"
 end
