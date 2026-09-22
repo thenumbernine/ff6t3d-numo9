@@ -494,29 +494,32 @@ end
 	local vehiclePaletteOffset
 	local vehicle = self.vehicle or self.eventVehicle
 	if vehicle then
-		local frame, hflip = animGetFrame(anims[vehicle], self.seq, self.frameIndex, viewRelAngle)
-		if frame then
-			-- TODO maybe
-			-- override char's seq to be riding the magitek ... but only to override stand or walk?
-			-- we still want other anims to do their thing?
-			-- but we will still have to clip them all?
-			spriteWidth = math.min(spriteWidth, 2)
-			spriteHeight = math.min(spriteHeight, 2)
+		-- TODO maybe
+		-- override char's seq to be riding the magitek ... but only to override stand or walk?
+		-- we still want other anims to do their thing?
+		-- but we will still have to clip them all?
+		spriteWidth = math.min(spriteWidth, 2)
+		spriteHeight = math.min(spriteHeight, 2)
 
-			vehiclePaletteOffset = vehicle == 'raft'
-				and 11 << 4	-- TODO raft looks off
-				or 7 << 4
-			poke(ramaddr'paletteBlobIndex', vehiclePalette)
-			spr(
-				frame.spriteIndex,	-- spriteIndex
-				self.spriteScale.x * 4 * frame.spriteWidth / 16,	-- screenX, screenY
-				-self.spriteScale.y * 8 * frame.spriteHeight / 16,
-				frame.spriteWidth, frame.spriteHeight,				-- tilesWide, tilesHigh
-				hflip and 1 or 0,									-- orientation2D
-				-self.spriteScale.x / 16, self.spriteScale.y / 16,	-- scaleX, scaleY
-				vehiclePaletteOffset
-			)
-			poke(ramaddr'paletteBlobIndex', 0)
+		vehiclePaletteOffset = vehicle == 'raft'
+			and 11 << 4	-- TODO raft looks off
+			or 7 << 4
+		local anim = anims[vehicle] -- TODO warn if missing?
+		if anim then
+			local frame, hflip = animGetFrame(anim, self.seq, self.frameIndex, viewRelAngle)
+			if frame then
+				poke(ramaddr'paletteBlobIndex', vehiclePalette)
+				spr(
+					frame.spriteIndex,	-- spriteIndex
+					self.spriteScale.x * 4 * frame.spriteWidth / 16,	-- screenX, screenY
+					-self.spriteScale.y * 8 * frame.spriteHeight / 16,
+					frame.spriteWidth, frame.spriteHeight,				-- tilesWide, tilesHigh
+					hflip and 1 or 0,									-- orientation2D
+					-self.spriteScale.x / 16, self.spriteScale.y / 16,	-- scaleX, scaleY
+					vehiclePaletteOffset
+				)
+				poke(ramaddr'paletteBlobIndex', 0)
+			end
 		end
 		mattrans(0, -1.5, 1e-3)
 		-- hide rider of it's a NPC with objSetVehicle to also hide rider

@@ -7,7 +7,7 @@ map28_touch0=||do
 	setMap{mapIndex=32, dir=2, pos={0x29, 0x26}, useStartEvent=true}
 end
 
-map28_start = assert(map28_start)
+map28_start = assert(map30_start)
 
 map28_npc0=||do
 	dialog"200 GP per night!\nNeed a rest?\n[PROMPT] Sure\n[PROMPT] Nope"
