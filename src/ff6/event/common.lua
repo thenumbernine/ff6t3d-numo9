@@ -1046,4 +1046,10 @@ _0ac7f1=||do
 	mapFlagSet(795, false)
 end
 
+-- called by WarpAnimation, map301_npc4
+_0a0159=||do
+	mapFlagSet(692, false)
+	mapFlagSet(694, false)
+end
+
 end	-- setfenv

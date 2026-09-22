@@ -1,6 +1,106 @@
 return |env|do setfenv(1, env)
 -- ending
 
+-- ending and map17 (aka KefkasTower)
+_0ac90b=||do
+	if mapFlagGet(752) then
+		createObj(0)
+	end
+	if mapFlagGet(753) then
+		createObj(1)
+	end
+	if mapFlagGet(754) then
+		createObj(2)
+	end
+	if mapFlagGet(755) then
+		createObj(3)
+	end
+	if mapFlagGet(756) then
+		createObj(4)
+	end
+	if mapFlagGet(757) then
+		createObj(5)
+	end
+	if mapFlagGet(758) then
+		createObj(6)
+	end
+	if mapFlagGet(759) then
+		createObj(7)
+	end
+	if mapFlagGet(760) then
+		createObj(8)
+	end
+	if mapFlagGet(761) then
+		createObj(9)
+	end
+	if mapFlagGet(762) then
+		createObj(10)
+	end
+	if mapFlagGet(763) then
+		createObj(11)
+	end
+	if mapFlagGet(764) then
+		createObj(12)
+	end
+	if mapFlagGet(765) then
+		createObj(13)
+	end
+	return
+end
+
+-- below, FinalBattleEnding, etc
+_0ac9f3=||do
+	if mapFlagGet(416) then
+		objSetVisible(0, true)
+	end
+	if mapFlagGet(417) then
+		objSetVisible(1, true)
+	end
+	if mapFlagGet(418) then
+		objSetVisible(2, true)
+	end
+	if mapFlagGet(419) then
+		objSetVisible(3, true)
+	end
+	if mapFlagGet(420) then
+		objSetVisible(4, true)
+	end
+	if mapFlagGet(421) then
+		objSetVisible(5, true)
+	end
+	if mapFlagGet(422) then
+		objSetVisible(6, true)
+	end
+	if mapFlagGet(423) then
+		objSetVisible(7, true)
+	end
+	if mapFlagGet(424) then
+		objSetVisible(8, true)
+	end
+	if mapFlagGet(425) then
+		objSetVisible(9, true)
+	end
+	if mapFlagGet(426) then
+		objSetVisible(10, true)
+	end
+	if mapFlagGet(427) then
+		objSetVisible(11, true)
+	end
+	if mapFlagGet(428) then
+		objSetVisible(12, true)
+	end
+	if mapFlagGet(429) then
+		objSetVisible(13, true)
+	end
+	return
+end
+
+-- ending & map17_touch0 == KefkasTower
+_0ac9ed=||do
+	setCharSwitchFlags(0xe1)
+	_0ac9f3()
+end
+
 -- only called by map356_npc0, map357_npc0
 _0a1afa=||do
 	waitForFade()

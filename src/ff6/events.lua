@@ -90,10 +90,10 @@ require 'ff6.event.75'(env)		-- South Figaro: Exterior (WoB)
 require 'ff6.event.76'(env)		-- South Figaro: Inn/Relic Shop
 require 'ff6.event.77'(env)		-- South Figaro: Arsenal
 require 'ff6.event.78'(env)		-- South Figaro: Cafe
---79	South Figaro (Unused)
+-- (no scripts) 79	South Figaro (Unused)
 require 'ff6.event.80'(env)		-- South Figaro: Chocobo Stable
 require 'ff6.event.81'(env)		-- South Figaro: Rich Man's House
---82	South Figaro: Interior (Unused)
+-- (no scripts) 82	South Figaro: Interior (Unused)
 require 'ff6.event.83'(env)		-- South Figaro: Basement
 require 'ff6.event.84'(env)		-- South Figaro: Clock Room
 require 'ff6.event.85'(env)		-- South Figaro: Item Shop
@@ -102,7 +102,7 @@ require 'ff6.event.86'(env)		-- South Figaro: Other Rooms
 require 'ff6.event.88'(env)		-- South Figaro: Basement Save Point
 -- (no scripts) require 'ff6.event.89'(env)	-- South Figaro: Basement Treasure Rooms
 require 'ff6.event.91'(env)		-- South Figaro: Docks
---220	South Figaro: Docks (Unused)
+-- (no scripts) 220	South Figaro: Docks (Unused)
 
 -- Mt Kolts:
 require 'ff6.event.95'(env)		-- Mt. Kolts: Entrance
@@ -113,7 +113,7 @@ require 'ff6.event.97'(env)		-- Mt. Kolts: Upper Exterior
 require 'ff6.event.103'(env)	-- Mt. Kolts: Save Point
 require 'ff6.event.98'(env)		-- Mt. Kolts: Vargas' Area
 require 'ff6.event.101'(env)	-- Mt. Kolts: Exit
---99	Mt. Kolts (Unused)
+-- (no scripts) 99	Mt. Kolts (Unused)
 
 -- Returner's Hideout:
 require 'ff6.event.returners-hideout'(env)
@@ -139,7 +139,7 @@ require 'ff6.event.70'(env)		-- Cave to South Figaro: Turtle Room (Locke/Celes)
 -- (no scripts) require 'ff6.event.48'(env)		-- Narshe: Cave to Checkpoint (WoB)
 require 'ff6.event.49'(env)		-- Narshe: Checkpoint Cave (WoB)
 require 'ff6.event.52'(env)		-- Narshe: Moogle Cave (WoB)
---40	Narshe: Caves (Unused)
+-- (no scripts) 40	Narshe: Caves (Unused)
 
 -- sabin's scenerio
 require 'ff6.event.gau-dad'(env)
@@ -208,8 +208,8 @@ require 'ff6.event.47'(env)		-- South Figaro: Exterior (Sneaking Out)
 require 'ff6.event.kohlingen'(env)
 require 'ff6.event.188'(env)	-- Kohlingen: Exterior (WoB)
 require 'ff6.event.191'(env)	-- Kohlingen: Inn
---require 'ff6.event.192'(env)	-- Kohlingen (Unused)
---require 'ff6.event.193'(env)	-- Kohlingen (Unused)
+require 'ff6.event.192'(env)	-- Kohlingen (Unused) ... but it has scripts ...
+require 'ff6.event.193'(env)	-- Kohlingen (Unused) ... but it has scripts ...
 require 'ff6.event.194'(env)	-- Kohlingen: General Store
 require 'ff6.event.195'(env)	-- Kohlingen: Crazy Man's House
 require 'ff6.event.197'(env)	-- Kohlingen: Rachel's House
@@ -321,7 +321,7 @@ require 'ff6.event.312'(env)	-- Tzen: Relic Shop
 require 'ff6.event.262'(env)	-- Magitek Factory: Upper Room
 require 'ff6.event.263'(env)	-- Magitek Factory: Lower Room
 require 'ff6.event.264'(env)	-- Magitek Factory: Garbage Room
---require 'ff6.event.265'(env)	-- Magitek Factory (Unused)
+-- (no scripts) require 'ff6.event.265'(env)	-- Magitek Factory (Unused)
 -- (no scripts) require 'ff6.event.266'(env)	-- Magitek Research Facility: Elevator
 -- (no scripts) require 'ff6.event.269'(env)	-- Magitek Research Facility: Stairway
 require 'ff6.event.270'(env)	-- Magitek Factory: Save Point
@@ -336,8 +336,8 @@ require 'ff6.event.274'(env)	-- Magitek Research Facility: Esper Room
 require 'ff6.event.384'(env)	-- Cave to the Sealed Gate: Other Caves
 require 'ff6.event.385'(env)	-- Cave to the Sealed Gate: Lava Puzzle
 require 'ff6.event.386'(env)	-- Cave to the Sealed Gate: Save Point
---require 'ff6.event.387'(env)	-- Cave to the Sealed Gate (Unused)
---require 'ff6.event.388'(env)	-- Cave to the Sealed Gate (Unused)
+-- (no scripts) require 'ff6.event.387'(env)	-- Cave to the Sealed Gate (Unused)
+-- (no scripts) require 'ff6.event.388'(env)	-- Cave to the Sealed Gate (Unused)
 
 -- thamasa
 require 'ff6.event.thamasa'(env)
@@ -402,20 +402,21 @@ require 'ff6.event.64'(env)		-- Figaro Castle: Engine Room
 -- (no scripts) require 'ff6.event.65'(env)		-- Figaro Castle: Treasury
 -- (no scripts) require 'ff6.event.66'(env)		-- Figaro Castle: Basement Treasure Room
 
---[[ TODO everything beneath this line...
-
 -- daryl
 require 'ff6.event.189'(env)	-- Kohlingen: Exterior (WoR)
+require 'ff6.event.daryls-tomb'(env)
 require 'ff6.event.297'(env)	-- Darill's Tomb: Entrance
-require 'ff6.event.298'(env)	-- Darill's Tomb: First Room
+-- (no scripts) require 'ff6.event.298'(env)	-- Darill's Tomb: First Room
 require 'ff6.event.299'(env)	-- Darill's Tomb: Upstairs
 require 'ff6.event.300'(env)	-- Darill's Tomb: Downstairs
 require 'ff6.event.301'(env)	-- Darill's Tomb: Stairway
-require 'ff6.event.214'(env)	-- Mt. Zozo: Bridge (Setzer/Darill Flashback)
+-- (no scripts) require 'ff6.event.214'(env)	-- Mt. Zozo: Bridge (Setzer/Darill Flashback)
 require 'ff6.event.11'(env)		-- Falcon: Exterior
 require 'ff6.event.12'(env)		-- Falcon: Interior
 require 'ff6.event.17'(env)		-- Falcon: Exterior (Cutscenes)
-require 'ff6.event.215'(env)	-- Blank (Falcon Flying Off)
+-- (no scripts) require 'ff6.event.215'(env)	-- Blank (Falcon Flying Off)
+
+--[[ TODO everything beneath this line...
 
 require 'ff6.event.413'(env)	-- Colosseum
 
@@ -511,7 +512,7 @@ require 'ff6.event.182'(env)	-- Thamasa: Exterior (Shadow's Dream)
 require 'ff6.event.342'(env)	-- Thamasa: Exterior (Baram & Clyde)
 
 -- kefka's tower
-require 'ff6.event.267'(env)	-- Kefka's Tower: Stairway (Unused)
+--(no scripts) require 'ff6.event.267'(env)	-- Kefka's Tower: Stairway (Unused)
 require 'ff6.event.287'(env)	-- Kefka's Tower: After Guardian
 require 'ff6.event.291'(env)	-- Kefka's Tower: Guardian's Room
 require 'ff6.event.292'(env)	-- Kefka's Tower: Small Switch Room
@@ -553,7 +554,7 @@ require 'ff6.event.213'(env)	-- Crescent Mountain: Interior (Ending)
 require 'ff6.event.268'(env)	-- Magitek Research Facility: Tube Room (Ending)
 require 'ff6.event.302'(env)	-- Thamasa: Exterior (Ending)
 
---require 'ff6.event.275'(env)	-- Unused
+-- (no scripts) require 'ff6.event.275'(env)	-- Unused
 --require 'ff6.event.45'(env)		-- missing
 --require 'ff6.event.46'(env)		-- missing
 --require 'ff6.event.118'(env)	-- missing

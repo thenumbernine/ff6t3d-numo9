@@ -3466,6 +3466,7 @@ end -- return
 ::_0a0154::
 _0c1001()
 return
+-- called by WarpAnimation, map301_npc4
 _0a0159=||do
 	mapFlagSet(692, false)
 	mapFlagSet(694, false)
@@ -3490,189 +3491,191 @@ TentAnimationWorld=map3_touch0:=||do
 	setMap{mapIndex=510, zUpper=true, dir=2, pos={0x00, 0x00}}
 	endScript()
 end
-::_0a0198::
-dialog"Right.\nWe're going in!"
-if not mapFlagGet(295) then goto _0a02d5 end
-end -- return
+
 KefkasTower=map17_touch0:=||do
-	if mapFlagGet(41) then goto _0a0198 end
-	dialog"Right.\nWe're going in!"
-	setMap{mapIndex=1, dir=2, pos={0x89, 0xc6}, vehicle=1}
-	airshipSetAlt(32256)
-	vehicleMove(64, 56)
-	airshipSetPos(137, 199)
-	setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x0f, 0x08}, noFadeIn=true}
-	setScreenLocked(true)
-	_0ac90b()
-	_0ac9ed()
-	if mapFlagGet(752) then
-		objScript{objIndex=0, cb=|objIndex|do
-			objSetPos(objIndex, 21, 7)
+	if mapFlagGet(41) then
+		--_0a0198
+		dialog"Right.\nWe're going in!"
+		if mapFlagGet(295) then return end
+	else
+		dialog"Right.\nWe're going in!"
+		setMap{mapIndex=1, dir=2, pos={0x89, 0xc6}, vehicle=1}
+		airshipSetAlt(32256)
+		vehicleMove(64, 56)
+		airshipSetPos(137, 199)
+		setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x0f, 0x08}, noFadeIn=true}
+		setScreenLocked(true)
+		_0ac90b()
+		_0ac9ed()
+		if mapFlagGet(752) then
+			objScript{objIndex=0, cb=|objIndex|do
+				objSetPos(objIndex, 21, 7)
+				objSetDir(objIndex, 2)
+			end}
+		end
+		if mapFlagGet(753) then
+			objScript{objIndex=1, cb=|objIndex|do
+				objSetPos(objIndex, 23, 9)
+				objSetDir(objIndex, 3)
+			end}
+		end
+		if mapFlagGet(754) then
+			objScript{objIndex=2, cb=|objIndex|do
+				objSetPos(objIndex, 24, 7)
+				objSetDir(objIndex, 3)
+			end}
+		end
+		if mapFlagGet(755) then
+			objScript{objIndex=3, cb=|objIndex|do
+				objSetPos(objIndex, 25, 9)
+				objSetDir(objIndex, 3)
+			end}
+		end
+		if mapFlagGet(756) then
+			objScript{objIndex=4, cb=|objIndex|do
+				objSetPos(objIndex, 16, 8)
+				objSetDir(objIndex, 2)
+			end}
+		end
+		if mapFlagGet(757) then
+			objScript{objIndex=5, cb=|objIndex|do
+				objSetPos(objIndex, 14, 6)
+				objSetDir(objIndex, 3)
+			end}
+		end
+		if mapFlagGet(758) then
+			objScript{objIndex=6, cb=|objIndex|do
+				objSetPos(objIndex, 17, 8)
+				objSetDir(objIndex, 3)
+			end}
+		end
+		if mapFlagGet(759) then
+			objScript{objIndex=7, cb=|objIndex|do
+				objSetPos(objIndex, 18, 9)
+				objSetDir(objIndex, 2)
+			end}
+		end
+		if mapFlagGet(760) then
+			objScript{objIndex=8, cb=|objIndex|do
+				objSetPos(objIndex, 11, 7)
+				objSetDir(objIndex, 3)
+			end}
+		end
+		if mapFlagGet(761) then
+			objScript{objIndex=9, cb=|objIndex|do
+				objSetPos(objIndex, 15, 8)
+				objAction(objIndex, 10, false)
+			end}
+		end
+		objSetVisible(10, false)
+		objSetVisible(11, false)
+		objSetVisible(12, false)
+		objSetVisible(13, false)
+		sleep(2)
+		fadeIn()
+		objScript{objIndex=6, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 2)
 		end}
-	end
-	if mapFlagGet(753) then
-		objScript{objIndex=1, cb=|objIndex|do
-			objSetPos(objIndex, 23, 9)
-			objSetDir(objIndex, 3)
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 2, 1)
+			sleep(8/15)
+			objAction(objIndex, 25, false)
 		end}
-	end
-	if mapFlagGet(754) then
-		objScript{objIndex=2, cb=|objIndex|do
-			objSetPos(objIndex, 24, 7)
-			objSetDir(objIndex, 3)
+		dialog"[EDGAR]: It's time to break into Kefka's domain!"
+		sleep(1/2)
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objAction(objIndex, 32, false)
+			sleep(8/15)
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 0, 2)
+			objAction(objIndex, 28, false)
 		end}
-	end
-	if mapFlagGet(755) then
-		objScript{objIndex=3, cb=|objIndex|do
-			objSetPos(objIndex, 25, 9)
-			objSetDir(objIndex, 3)
-		end}
-	end
-	if mapFlagGet(756) then
-		objScript{objIndex=4, cb=|objIndex|do
-			objSetPos(objIndex, 16, 8)
-			objSetDir(objIndex, 2)
-		end}
-	end
-	if mapFlagGet(757) then
-		objScript{objIndex=5, cb=|objIndex|do
-			objSetPos(objIndex, 14, 6)
-			objSetDir(objIndex, 3)
-		end}
-	end
-	if mapFlagGet(758) then
-		objScript{objIndex=6, cb=|objIndex|do
-			objSetPos(objIndex, 17, 8)
-			objSetDir(objIndex, 3)
-		end}
-	end
-	if mapFlagGet(759) then
-		objScript{objIndex=7, cb=|objIndex|do
-			objSetPos(objIndex, 18, 9)
-			objSetDir(objIndex, 2)
-		end}
-	end
-	if mapFlagGet(760) then
-		objScript{objIndex=8, cb=|objIndex|do
-			objSetPos(objIndex, 11, 7)
-			objSetDir(objIndex, 3)
-		end}
-	end
-	if mapFlagGet(761) then
 		objScript{objIndex=9, cb=|objIndex|do
-			objSetPos(objIndex, 15, 8)
-			objAction(objIndex, 10, false)
+			objAction(objIndex, 35, true)
 		end}
-	end
-	objSetVisible(10, false)
-	objSetVisible(11, false)
-	objSetVisible(12, false)
-	objSetVisible(13, false)
-	sleep(2)
-	fadeIn()
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=4, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 2, 1)
-		sleep(8/15)
-		objAction(objIndex, 25, false)
-	end}
-	dialog"[EDGAR]: It's time to break into Kefka's domain!"
-	sleep(1/2)
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objAction(objIndex, 32, false)
-		sleep(8/15)
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 0, 2)
-		objAction(objIndex, 28, false)
-	end}
-	objScript{objIndex=9, cb=|objIndex|do
-		objAction(objIndex, 35, true)
-	end}
-	objScript{objIndex=4, block=true, cb=|objIndex|do
-		objAction(objIndex, 35, true)
-	end}
-	dialog("[SETZER]: What's wrong?\n[CELES]……", {bottomOfScreen=true})
-	sleep(6/4)
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	sleep(1)
-	dialog("[CELES]: The Statues give the Espers the magical energy they need to live.\nIf we destroy the Statues…", {bottomOfScreen=true})
-	objScript{objIndex=4, block=true, cb=|objIndex|do
-		objMove(objIndex, 0, 2)
-	end}
-	dialog("[EDGAR]: What'll happen?", {bottomOfScreen=true})
-	sleep(1/2)
-	for i=1,3 do
-		objScript{objIndex=6, block=true, cb=|objIndex|do
-			objAction(objIndex, 21, false)
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objAction(objIndex, 35, true)
 		end}
+		dialog("[SETZER]: What's wrong?\n[CELES]……", {bottomOfScreen=true})
+		sleep(6/4)
 		objScript{objIndex=6, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 3)
 		end}
-	end
-	sleep(1/2)
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objAction(objIndex, 34, false)
-	end}
-	dialog("[CELES]: I'm really not sure,\nbut…", {bottomOfScreen=true})
-	setCharSwitchFlags(0xe1)
-	charSwitch{
-		{7, ||do
-			objScript{objIndex=7, block=true, cb=|objIndex|do
-				objSetSpeed(objIndex, 1)
-				objMove(objIndex, 3, 1)
-				objAction(objIndex, 34, false)
+		sleep(1)
+		dialog("[CELES]: The Statues give the Espers the magical energy they need to live.\nIf we destroy the Statues…", {bottomOfScreen=true})
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objMove(objIndex, 0, 2)
+		end}
+		dialog("[EDGAR]: What'll happen?", {bottomOfScreen=true})
+		sleep(1/2)
+		for i=1,3 do
+			objScript{objIndex=6, block=true, cb=|objIndex|do
+				objAction(objIndex, 21, false)
+			end}
+			objScript{objIndex=6, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 3)
+			end}
+		end
+		sleep(1/2)
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objAction(objIndex, 34, false)
+		end}
+		dialog("[CELES]: I'm really not sure,\nbut…", {bottomOfScreen=true})
+		setCharSwitchFlags(0xe1)
+		charSwitch{
+			{7, ||do
+				objScript{objIndex=7, block=true, cb=|objIndex|do
+					objSetSpeed(objIndex, 1)
+					objMove(objIndex, 3, 1)
+					objAction(objIndex, 34, false)
+				end}
+				objScript{objIndex=4, block=true, cb=|objIndex|do
+					objSetDir(objIndex, 1)
+				end}
+				dialog("[STRAGO]: The Espers…and magic, too, will most definitely disappear from this world.", {bottomOfScreen=true})
+			end},
+			{6, ||do
+				objScript{objIndex=6, block=true, cb=|objIndex|do
+					objSetDir(objIndex, 2)
+				end}
+				dialog("[CELES]: The Espers, and magic, too, will cease to exist.", {bottomOfScreen=true})
+			end},
+		}
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 1)
+		end}
+		sleep(1)
+		for i=1,3 do
+			objScript{objIndex=4, block=true, cb=|objIndex|do
+				objAction(objIndex, 21, true)
 			end}
 			objScript{objIndex=4, block=true, cb=|objIndex|do
 				objSetDir(objIndex, 1)
 			end}
-			dialog("[STRAGO]: The Espers…and magic, too, will most definitely disappear from this world.", {bottomOfScreen=true})
-		end},
-		{6, ||do
-			objScript{objIndex=6, block=true, cb=|objIndex|do
-				objSetDir(objIndex, 2)
+		end
+		sleep(1/2)
+		dialog("[EDGAR]: And then…", {bottomOfScreen=true})
+		sleep(3/4)
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objAction(objIndex, 35, true)
+		end}
+		dialog("[CELES]: What will happen to …\n[TERRA]…?", {bottomOfScreen=true})
+		if mapFlagGet(416) then
+			objScript{objIndex=48, block=true, cb=|objIndex|do
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 1, 2)
+				objSetSpeed(objIndex, 1)
+				objMove(objIndex, 1, 1)
+				objSetSpeed(objIndex, 0)
+				objMove(objIndex, 1, 1)
 			end}
-			dialog("[CELES]: The Espers, and magic, too, will cease to exist.", {bottomOfScreen=true})
-		end},
-	}
-	objScript{objIndex=4, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 1)
-	end}
-	sleep(1)
-	for i=1,3 do
-		objScript{objIndex=4, block=true, cb=|objIndex|do
-			objAction(objIndex, 21, true)
-		end}
-		objScript{objIndex=4, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 1)
-		end}
+			objScript{objIndex=0, block=true, cb=|objIndex|do
+				objAction(objIndex, 32, false)
+			end}
+		end
 	end
-	sleep(1/2)
-	dialog("[EDGAR]: And then…", {bottomOfScreen=true})
-	sleep(3/4)
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objAction(objIndex, 35, true)
-	end}
-	dialog("[CELES]: What will happen to …\n[TERRA]…?", {bottomOfScreen=true})
-	if mapFlagGet(416) then
-		objScript{objIndex=48, block=true, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 1, 2)
-			objSetSpeed(objIndex, 1)
-			objMove(objIndex, 1, 1)
-			objSetSpeed(objIndex, 0)
-			objMove(objIndex, 1, 1)
-		end}
-		objScript{objIndex=0, block=true, cb=|objIndex|do
-			objAction(objIndex, 32, false)
-		end}
-	end
-::_0a02d5::
+	--_0a02d5
 	sleep(2)
 	_0acbaf()
 	openSelectPartyMenu(131, 0, 0)
@@ -12455,11 +12458,17 @@ map299_touch8=||do
 end
 map299_touch9=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
-	if mapFlagGet(274) then goto _0a4050 end
+	if mapFlagGet(274) then
+		dialog"\nERAUQS SI DLROW EHT"
+		return
+	end
 	dialog"The tombstone is blank.\nCarve something?\n[PROMPT]  Yes\n [PROMPT]  No"
 	callForDialogResult(
 		||do
-			if not mapFlagGet(194) or not mapFlagGet(195) or not mapFlagGet(196) or not mapFlagGet(197) then goto _0a4071 end
+			if not mapFlagGet(194) or not mapFlagGet(195) or not mapFlagGet(196) or not mapFlagGet(197) then
+				dialog"Nothing appropriate comes to mind…"
+				return
+			end
 			dialog"[PROMPT] DLRO\n[PROMPT] ERAU\n[PROMPT] QSSI\n[PROMPT] WEHT"
 			callForDialogResult(
 				||do
@@ -12629,18 +12638,12 @@ map299_touch9=||do
 		||do end
 	)
 end
-::_0a4050::
-dialog"\nERAUQS SI DLROW EHT"
-end -- return
-::_0a4071::
-dialog"Nothing appropriate comes to mind…"
-return
 map299_touch0=||do
 	if mapFlagGet(689) or not mapFlagGet(432) or not mapFlagGet(436) then return end
 	mapFlagSet(689, true)
 	playSound(187)
 	shakeScreen(241)
-	return _0a41b3(objIndex)
+	return _0a41b3()
 end
 _0a41b3=||do
 	setMapLayer{layer=1, x=28, y=38, w=1, h=2, data={1, 11}}
@@ -12661,34 +12664,34 @@ end
 map300_touch1=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	playSound(235)
-	if mapFlagGet(693) then goto _0a4203 end
-	objScript{objIndex=16, cb=|objIndex|do
-		objMove(objIndex, 0, 2)
-	end}
-	scrollBackgroundLayer{layer=3, hscroll=0, vscroll=8}
-	sleep(6/4)
-	scrollBackgroundLayer{layer=3, hscroll=0, vscroll=0}
-	objWaitFor(16)
-	mapFlagSet(693, true)
-	mapFlagSet(918, true)
+	if mapFlagGet(693) then
+		objScript{objIndex=16, cb=|objIndex|do
+			objMove(objIndex, 2, 2)
+		end}
+		scrollBackgroundLayer{layer=3, hscroll=0, vscroll=-8}
+		sleep(6/4)
+		scrollBackgroundLayer{layer=3, hscroll=0, vscroll=0}
+		objWaitFor(16)
+		mapFlagSet(693, false)
+		mapFlagSet(918, false)
+	else
+		objScript{objIndex=16, cb=|objIndex|do
+			objMove(objIndex, 0, 2)
+		end}
+		scrollBackgroundLayer{layer=3, hscroll=0, vscroll=8}
+		sleep(6/4)
+		scrollBackgroundLayer{layer=3, hscroll=0, vscroll=0}
+		objWaitFor(16)
+		mapFlagSet(693, true)
+		mapFlagSet(918, true)
+	end
 end
-::_0a4203::
-objScript{objIndex=16, cb=|objIndex|do
-	objMove(objIndex, 2, 2)
-end}
-scrollBackgroundLayer{layer=3, hscroll=0, vscroll=-8}
-sleep(6/4)
-scrollBackgroundLayer{layer=3, hscroll=0, vscroll=0}
-objWaitFor(16)
-mapFlagSet(693, false)
-mapFlagSet(918, false)
-end -- return
 map300_touch5=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) or mapFlagGet(696) then return end
 	playSound(187)
 	shakeScreen(241)
 	mapFlagSet(696, true)
-	return _0a4226(objIndex)
+	return _0a4226()
 end
 _0a4226=||do
 	setMapLayer{layer=1, x=79, y=3, w=1, h=2, data={4, 20}, refresh=true}
@@ -12749,8 +12752,7 @@ map300_touch2=||do
 end
 map300_touch3=||do
 	if not mapFlagGet(433) or not mapFlagGet(436) or mapFlagGet(694) or not mapFlagGet(693) then return end
-::map300_touch3::
-	return _0a4299(objIndex)
+	return _0a4299()
 end
 _0a4299=||do
 	objSetSolid(49, false)
@@ -12933,35 +12935,559 @@ map299_touch1=||do
 	mapFlagSet(497, true)
 end
 map301_npc4=||do
-	if mapFlagGet(499) then goto _0a4502 end
-	if not mapFlagGet(497) or mapFlagGet(496) then return end
-	mapFlagSet(496, true)
-	dialog"[SETZER]: Watch your step."
-	setMapLayer{layer=1, x=9, y=12, w=3, h=4, data={1, 1, 1, 34, 34, 1, 2, 2, 1, 16, 3, 1}}
-	setMapLayer{layer=2, x=9, y=12, w=3, h=4, data={1, 1, 1, 1, 1, 27, 1, 1, 43, 47, 42, 43}}
-	setMapLayer{layer=1, x=15, y=0, w=9, h=8, data={1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}}
-	setMapLayer{layer=2, x=15, y=0, w=9, h=4, data={1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}}
-	setMapLayer{layer=2, x=15, y=5, w=2, h=3, data={1, 1, 1, 1, 1, 1}}
-	setMapLayer{layer=2, x=22, y=5, w=2, h=3, data={1, 1, 1, 1, 1, 1}}
-	setMapLayer{layer=2, x=16, y=8, w=7, h=1, data={1, 1, 1, 1, 1, 1, 1}}
-	refreshMapLayerChanges()
+	if not mapFlagGet(499) then
+		if not mapFlagGet(497) or mapFlagGet(496) then return end
+		mapFlagSet(496, true)
+		dialog"[SETZER]: Watch your step."
+		setMapLayer{layer=1, x=9, y=12, w=3, h=4, data={1, 1, 1, 34, 34, 1, 2, 2, 1, 16, 3, 1}}
+		setMapLayer{layer=2, x=9, y=12, w=3, h=4, data={1, 1, 1, 1, 1, 27, 1, 1, 43, 47, 42, 43}}
+		setMapLayer{layer=1, x=15, y=0, w=9, h=8, data={1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}}
+		setMapLayer{layer=2, x=15, y=0, w=9, h=4, data={1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}}
+		setMapLayer{layer=2, x=15, y=5, w=2, h=3, data={1, 1, 1, 1, 1, 1}}
+		setMapLayer{layer=2, x=22, y=5, w=2, h=3, data={1, 1, 1, 1, 1, 1}}
+		setMapLayer{layer=2, x=16, y=8, w=7, h=1, data={1, 1, 1, 1, 1, 1, 1}}
+		refreshMapLayerChanges()
+		objScript{objIndex=20, cb=|objIndex|do
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMove(objIndex, 3, 1)
+			objSetDir(objIndex, 1)
+		end}
+		sleep(1/2)
+		return
+	end
+	--_0a4502
 	objScript{objIndex=20, cb=|objIndex|do
 		objMoveDiag(objIndex, 2)
 		objMoveDiag(objIndex, 2)
 		objMoveDiag(objIndex, 2)
 		objMoveDiag(objIndex, 2)
 		objMoveDiag(objIndex, 2)
-		objMoveDiag(objIndex, 2)
-		objMoveDiag(objIndex, 2)
-		objMoveDiag(objIndex, 2)
-		objMoveDiag(objIndex, 2)
-		objMoveDiag(objIndex, 2)
-		objMoveDiag(objIndex, 2)
-		objMoveDiag(objIndex, 2)
+	end}
+	setScreenLocked(true)
+	sleep(1/2)
+	objScript{objIndex=49, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
-		objSetDir(objIndex, 1)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
 	end}
 	sleep(1/2)
+	fadeOut(8)
+	objWaitFor(49)
+	waitForFade()
+	charSetParty(9, 1)
+	setMap{mapIndex=0, dir=0, pos={0x60, 0x77}, vehicle=1, async=true}
+	miniMapVisible = true
+	objSetVisible(objIndex, false)
+	airshipMoveFwd(800)
+	vehicleMove(44, 24)
+	vehicleMove(36, 24)
+	vehicleMove(52, 24)
+	sleep(16/60)
+	vehicleMove(68, 8)
+	vehicleMove(76, 8)
+	sleep(8/60)
+	vehicleMove(9, 24)
+	vehicleMove(32, 16)
+	sleep(8/60)
+	vehicleMove(72, 16)
+	vehicleMove(80, 32)
+	vehicleMove(64, 32)
+	sleep(16/60)
+	vehicleMove(32, 32)
+	vehicleMove(40, 48)
+	sleep(8/60)
+	vehicleMove(81, 64)
+	sleep(16/60)
+	fadeOut()
+	sleep(2/60)
+	objSetVisible(objIndex, true)
+	setMap{mapIndex=10, zUpper=true, dir=3, pos={0x08, 0x06}, noFadeIn=true}
+	changeMapPalette(15, 20)
+	setScreenLocked(true)
+	objSetVisible(49, false)
+	objScript{objIndex=29, cb=|objIndex|do
+		objSetPos(objIndex, 1, 3)
+	end}
+	objScript{objIndex=30, cb=|objIndex|do
+		objSetPos(objIndex, 3, 3)
+	end}
+	objScript{objIndex=31, cb=|objIndex|do
+		objSetPos(objIndex, 3, 4)
+	end}
+	_0a48a4()
+	objScript{objIndex=9, cb=|objIndex|do
+		repeat
+			objAction(objIndex, 29, false)
+			sleep(1/15)
+			objAction(objIndex, 30, false)
+			sleep(1/15)
+		until false
+	end}
+	sleep(12/4)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 1, 5)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 1)
+	end}
+	sleep(1)
+	objScript{objIndex=9, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+		sleep(8/15)
+		objAction(objIndex, 15, false)
+		sleep(4/15)
+		objAction(objIndex, 10, false)
+	end}
+	dialog("[SETZER]: There's nothing like flying!", {bottomOfScreen=true})
+	objWaitFor(29)
+	setMap{mapIndex=11, zUpper=true, dir=3, pos={0x0f, 0x08}, noFadeIn=true}
+	changeMapPalette(6, 29)
+	objSetVisible(9, false)
+	fadeIn()
+	sleep(2)
+	dialog"DARYL: Come on!\nStop lagging back there!"
+	setMap{mapIndex=10, zUpper=true, dir=3, pos={0x0e, 0x06}, noFadeIn=true}
+	changeMapPalette(15, 20)
+	objSetVisible(9, true)
+	objScript{objIndex=29, cb=|objIndex|do
+		objSetPos(objIndex, 7, 3)
+	end}
+	objScript{objIndex=30, cb=|objIndex|do
+		objSetPos(objIndex, 9, 3)
+	end}
+	objScript{objIndex=31, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 9, 4)
+	end}
+	fadeIn()
+	waitForFade()
+	dialog("DARYL: Or do you like chewing on my wake!", {hideBG=true})
+	for i=1,3 do
+		objScript{objIndex=9, block=true, cb=|objIndex|do
+			objAction(objIndex, 21, false)
+		end}
+		objScript{objIndex=9, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+		end}
+	end
+	sleep(1/2)
+	objScript{objIndex=9, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 1)
+		objMoveDiag(objIndex, 3)
+		objAction(objIndex, 27, false)
+	end}
+	objScript{objIndex=29, cb=|objIndex|do
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 3, 8)
+	end}
+	objScript{objIndex=30, cb=|objIndex|do
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 3, 8)
+	end}
+	objScript{objIndex=31, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 3, 8)
+	end}
+	objScript{objIndex=9, block=true, cb=|objIndex|do
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 2, 1)
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1/2)
+	objScript{objIndex=48, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 1, 5)
+	end}
+	sleep(1/2)
+	fadeOut()
+	waitForFade()
+	objWaitFor(48)
+	setMap{mapIndex=0, dir=0, pos={0x60, 0x77}, vehicle=1, async=true}
+	vehicleSetGfx"falcon"
+	airshipMoveFwd(800)
+	vehicleMove(44, 24)
+	vehicleMove(36, 24)
+	vehicleMove(52, 24)
+	sleep(16/60)
+	vehicleMove(68, 8)
+	vehicleMove(76, 8)
+	sleep(8/60)
+	vehicleMove(9, 24)
+	vehicleMove(32, 16)
+	sleep(8/60)
+	vehicleMove(72, 16)
+	vehicleMove(80, 32)
+	vehicleMove(64, 32)
+	fadeOut()
+	sleep(2/60)
+	setMap{mapIndex=10, zUpper=true, dir=3, pos={0x0a, 0x06}, noFadeIn=true}
+	changeMapPalette(15, 20)
+	objScript{objIndex=29, cb=|objIndex|do
+		objSetPos(objIndex, 2, 11)
+	end}
+	objScript{objIndex=30, cb=|objIndex|do
+		objSetPos(objIndex, 4, 11)
+	end}
+	objScript{objIndex=31, cb=|objIndex|do
+		objSetPos(objIndex, 4, 12)
+	end}
+	_0a48a4()
+	sleep(10/4)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 1, 4)
+	end}
+	dialog"[SETZER]: Listen to you!"
+	sleep(1/4)
+	dialog("DARYL: This time's for real.\nI'm going to break every record![CLEAR]I'll be known as the woman who flew closest to the stars!", {hideBG=true})
+	objScript{objIndex=9, block=true, cb=|objIndex|do
+		objAction(objIndex, 15, false)
+		sleep(5/15)
+		objAction(objIndex, 10, false)
+	end}
+	dialog"[SETZER]: Be back before sunset! I'll be waiting for you on our hill."
+	local _0a465d=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 4)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 1, 1)
+	end
+	objScript{objIndex=29, cb=_0a465d}
+	objScript{objIndex=30, cb=_0a465d}
+	objScript{objIndex=31, block=true, cb=_0a465d}
+	objScript{objIndex=48, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 3)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 1)
+	end}
+	sleep(1/4)
+	local _0a467a=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 3, 2)
+		objSetSpeed(objIndex, 4)
+		repeat
+			objMoveDiag(objIndex, 10)
+		until false
+	end
+	objScript{objIndex=29, cb=_0a467a}
+	objScript{objIndex=30, cb=_0a467a}
+	objScript{objIndex=31, cb=_0a467a}
+	objWaitFor(48)
+	sleep(1/2)
+	fadeOut(8)
+	waitForFade()
+	sleep(2)
+	setMap{mapIndex=214, zUpper=true, dir=3, pos={0x1d, 0x02}, noFadeIn=true, async=true}
+	objScript{objIndex=9, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 31, 4)
+		objSetDir(objIndex, 0)
+	end}
+	fadeIn(8)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		objMove(objIndex, 2, 5)
+	end}
+	sleep(1)
+	objScript{objIndex=9, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objSetDir(objIndex, 3)
+		sleep(12/15)
+		objAction(objIndex, 34, false)
+		sleep(16/15)
+		objMove(objIndex, 2, 1)
+		sleep(20/15)
+		objAction(objIndex, 35, false)
+	end}
+	sleep(2)
+	for i=1,17 do
+		changeBackgroundPalette{func=4, color=7, intensity=3}
+		changeSpritePalette{func=4, color=7, intensity=3}
+		sleep(3/60)
+	end
+	sleep(2)
+	dialog("\n  The wreck of the Falcon was\n    found a full year later,\n[TAB 6]in a distant land…[END]", {hideBG=true,bottomOfScreen=true})
+	objWaitFor(48)
+	fadeOut(8)
+	waitForFade()
+	sleep(1)
+	mapFlagSet(1011, false)
+	setMap{mapIndex=11, zUpper=true, dir=3, pos={0x17, 0x08}, noFadeIn=true, async=true}
+	changeMapPalette(6, 29)
+	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+	setMapAnimationSpeed{tile=0, speed=0}
+	setMapAnimationSpeed{tile=1, speed=0}
+	setMapAnimationSpeed{tile=2, speed=0}
+	for i=1,26 do
+		changeBackgroundPalette{func=4, color=7, intensity=3, 96, 111}
+	end
+	objSetVisible(9, true)
+	partySetChars(9, 4, 6, 255)
+	local _0a46f2=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetPos(objIndex, 24, 8)
+		objSetDir(objIndex, 3)
+	end
+	objScript{objIndex=9, block=true, cb=_0a46f2}
+	objScript{objIndex=4, cb=_0a46f2}
+	objScript{objIndex=6, cb=_0a46f2}
+	objScript{objIndex=52, cb=_0a46f2}
+	sleep(1)
+	fadeIn(4)
+	sleep(1/4)
+	objScript{objIndex=48, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 3)
+	end}
+	objScript{objIndex=9, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 3, 4)
+	end}
+	objSetVisible(4, true)
+	objSetVisible(6, true)
+	objSetVisible(52, true)
+	objScript{objIndex=4, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 2)
+	end}
+	objScript{objIndex=6, cb=|objIndex|do
+		objMoveDiag(objIndex, 3)
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objMoveDiag(objIndex, 2)
+		objSetDir(objIndex, 3)
+	end}
+	objWaitFor(48)
+	dialog"[SETZER]: I restored the craft, and then put it to rest down here."
+	sleep(3/4)
+	objScript{objIndex=4, block=true, cb=|objIndex|do
+		objAction(objIndex, 35, true)
+		sleep(8/15)
+		objAction(objIndex, 35, false)
+	end}
+	sleep(3/4)
+	dialog"[EDGAR]: This is THE Falcon?"
+	fadeOutSong{speed=64}
+	sleep(1)
+	objScript{objIndex=9, block=true, cb=|objIndex|do
+		objAction(objIndex, 35, true)
+		sleep(10/15)
+		objSetDir(objIndex, 1)
+		sleep(8/15)
+		objAction(objIndex, 34, true)
+		sleep(1/15)
+		objSetDir(objIndex, 1)
+		sleep(16/15)
+		objSetDir(objIndex, 2)
+	end}
+	playSong(76)
+	dialog"[SETZER]: I put it in storage.\nI couldn't bear to look at it.\nBut now it just may save us…[CLEAR]\n[TAB 10]The Falcon.[END]"
+	setScreenLocked(false)
+	objScript{objIndex=4, cb=|objIndex|do
+		objMove(objIndex, 3, 5)
+	end}
+	objScript{objIndex=6, cb=|objIndex|do
+		objMove(objIndex, 3, 5)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objMove(objIndex, 3, 5)
+	end}
+	objScript{objIndex=9, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 5)
+		sleep(8/15)
+		objAction(objIndex, 15, false)
+		sleep(4/15)
+		objAction(objIndex, 10, false)
+	end}
+	setMapAnimationSpeed{tile=0, speed=32}
+	setMapAnimationSpeed{tile=1, speed=32}
+	setMapAnimationSpeed{tile=2, speed=32}
+	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-16, vscroll=0}
+	sleep(1/2)
+	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-64, vscroll=0}
+	sleep(1)
+	setMap{mapIndex=1, dir=0, pos={0x9e, 0x33}, vehicle=1}
+	unknown_c0(32)
+	changeMoveDir(100)
+	showFalconRiseFromWater()
+	setMap{mapIndex=17, zUpper=true, dir=3, pos={0x10, 0x08}, noFadeIn=true}
+	setScreenLocked(true)
+	objScript{objIndex=9, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 15, 8)
+		objSetDir(objIndex, 3)
+	end}
+	fadeIn()
+	sleep(1)
+	dialog"[EDGAR]: I finally think we're gonna pull this off![CLEAR][CELES]: We can attack Kefka's tower from the air![CLEAR][EDGAR]: The Falcon's going to give us one last chance at that guy…"
+	sleep(1)
+	objScript{objIndex=9, block=true, cb=|objIndex|do
+		objAction(objIndex, 35, true)
+	end}
+	dialog"[SETZER]: But first we need to find our friends!"
+	objScript{objIndex=4, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 1)
+		sleep(6/15)
+		objAction(objIndex, 34, false)
+		sleep(3/15)
+		objSetDir(objIndex, 3)
+	end}
+	dialog"[EDGAR]: Right.\nFirst things first.\n[PAUSE]For once I feel hopeful!"
+	sleep(2)
+	createObj(25)
+	objSetVisible(25, true)
+	objScript{objIndex=25, cb=|objIndex|do
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 3, 2)
+		objMoveDiag(objIndex, 10)
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 10)
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 10)
+		objSetSpeed(objIndex, 1)
+		objMoveDiag(objIndex, 10)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 2)
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 10)
+		objMoveDiag(objIndex, 10)
+	end}
+	sleep(1/2)
+	objScript{objIndex=6, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+		sleep(10/15)
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 2, 1)
+		sleep(6/15)
+		objAction(objIndex, 35, false)
+	end}
+	objScript{objIndex=4, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=9, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	dialog"[CELES]: Hey!\nA bird!"
+	setMap{mapIndex=1, dir=0, pos={0x19, 0xa0}, vehicle=1}
+	vehicleSetGfx"bird"
+	airshipSetAlt(32256)
+	changeCameraDir(180)
+	changeMoveDir(180)
+	airshipMoveFwd(800)
+	vehicleMove(16, 16)
+	sleep(24/60)
+	vehicleMove(64, 26)
+	vehicleMove(32, 26)
+	sleep(8/60)
+	vehicleMove(16, 18)
+	sleep(4/60)
+	vehicleMove(18, 2)
+	vehicleMove(80, 6)
+	sleep(4/60)
+	vehicleMove(80, 4)
+	vehicleMove(64, 10)
+	fadeOut()
+	sleep(2/60)
+	miniMapVisible = false
+	setMap{mapIndex=11, zUpper=true, dir=3, pos={0x10, 0x08}, noFadeIn=true}
+	objScript{objIndex=9, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 15, 8)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=6, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	fadeIn()
+	waitForFade()
+	sleep(1)
+	for i=1,3 do
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objAction(objIndex, 21, false)
+		end}
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+		end}
+	end
+	sleep(1/2)
+	objScript{objIndex=6, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+		sleep(4/15)
+		objAction(objIndex, 27, false)
+	end}
+	dialog"[CELES]: [SETZER]!\nFollow that bird![CLEAR][SETZER]: But why?[CLEAR][CELES]: I…don't know…!\nSomething inside just tells me it's important…"
+	objScript{objIndex=6, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+		sleep(8/15)
+		objAction(objIndex, 35, false)
+	end}
+	sleep(1)
+	fadeOut(2)
+	waitForFade()
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	mapFlagSet(460, false)
+	mapFlagSet(441, true)
+	mapFlagSet(440, true)
+	mapFlagSet(204, true)
+	mapFlagSet(205, true)
+	mapFlagSet(449, false)
+	mapFlagSet(450, false)
+	mapFlagSet(158, false)
+	mapFlagSet(844, false)
+	mapFlagSet(845, false)
+	mapFlagSet(846, false)
+	mapFlagSet(847, false)
+	mapFlagSet(848, false)
+	mapFlagSet(839, false)
+	mapFlagSet(1012, false)
+	mapFlagSet(833, false)
+	mapFlagSet(902, true)
+	mapFlagSet(879, true)
+	mapFlagSet(903, true)
+	mapFlagSet(841, false)
+	mapFlagSet(923, true)
+	objSetFullHPMP(11)
+	setScreenLocked(false)
+	_0a0159()
+	setMap{mapIndex=1, dir=0, pos={0x19, 0xa0}, vehicle=1, async=true}
+	airshipSetAlt(32256)
+	changeCameraDir(180)
+	changeMoveDir(180)
+	airshipMoveFwd(800)
+	miniMapVisible = false
+	vehicleMove(16, 16)
+	sleep(24/60)
+	vehicleMove(64, 26)
+	vehicleMove(32, 26)
+	sleep(8/60)
+	vehicleMove(16, 18)
+	sleep(4/60)
+	vehicleMove(18, 2)
+	vehicleMove(16, 6)
+	sleep(8/60)
+	vehicleMove(80, 4)
+	vehicleMove(66, 1)
 end
 map301_touch0=||do
 	if mapFlagGet(498) then return end
@@ -12998,529 +13524,7 @@ map301_touch0=||do
 	for i=1,24 do _0a434e() end
 	mapFlagSet(499, true)
 end
-::_0a4502::
-objScript{objIndex=20, cb=|objIndex|do
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-end}
-setScreenLocked(true)
-sleep(1/2)
-objScript{objIndex=49, cb=|objIndex|do
-	objMove(objIndex, 3, 1)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-end}
-sleep(1/2)
-fadeOut(8)
-objWaitFor(49)
-waitForFade()
-charSetParty(9, 1)
-setMap{mapIndex=0, dir=0, pos={0x60, 0x77}, vehicle=1, async=true}
-miniMapVisible = true
-objSetVisible(objIndex, false)
-airshipMoveFwd(800)
-vehicleMove(44, 24)
-vehicleMove(36, 24)
-vehicleMove(52, 24)
-sleep(16/60)
-vehicleMove(68, 8)
-vehicleMove(76, 8)
-sleep(8/60)
-vehicleMove(9, 24)
-vehicleMove(32, 16)
-sleep(8/60)
-vehicleMove(72, 16)
-vehicleMove(80, 32)
-vehicleMove(64, 32)
-sleep(16/60)
-vehicleMove(32, 32)
-vehicleMove(40, 48)
-sleep(8/60)
-vehicleMove(81, 64)
-sleep(16/60)
-fadeOut()
-sleep(2/60)
-objSetVisible(objIndex, true)
-setMap{mapIndex=10, zUpper=true, dir=3, pos={0x08, 0x06}, noFadeIn=true}
-changeMapPalette(15, 20)
-setScreenLocked(true)
-objSetVisible(49, false)
-objScript{objIndex=29, cb=|objIndex|do
-	objSetPos(objIndex, 1, 3)
-end}
-objScript{objIndex=30, cb=|objIndex|do
-	objSetPos(objIndex, 3, 3)
-end}
-objScript{objIndex=31, cb=|objIndex|do
-	objSetPos(objIndex, 3, 4)
-end}
-_0a48a4()
-objScript{objIndex=9, cb=|objIndex|do
-	repeat
-		objAction(objIndex, 29, false)
-		sleep(1/15)
-		objAction(objIndex, 30, false)
-		sleep(1/15)
-	until false
-end}
-sleep(12/4)
-objScript{objIndex=48, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 1, 5)
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 1, 1)
-end}
-sleep(1)
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 3)
-	sleep(8/15)
-	objAction(objIndex, 15, false)
-	sleep(4/15)
-	objAction(objIndex, 10, false)
-end}
-dialog("[SETZER]: There's nothing like flying!", {bottomOfScreen=true})
-objWaitFor(29)
-setMap{mapIndex=11, zUpper=true, dir=3, pos={0x0f, 0x08}, noFadeIn=true}
-changeMapPalette(6, 29)
-objSetVisible(9, false)
-fadeIn()
-sleep(2)
-dialog"DARYL: Come on!\nStop lagging back there!"
-setMap{mapIndex=10, zUpper=true, dir=3, pos={0x0e, 0x06}, noFadeIn=true}
-changeMapPalette(15, 20)
-objSetVisible(9, true)
-objScript{objIndex=29, cb=|objIndex|do
-	objSetPos(objIndex, 7, 3)
-end}
-objScript{objIndex=30, cb=|objIndex|do
-	objSetPos(objIndex, 9, 3)
-end}
-objScript{objIndex=31, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 9, 4)
-end}
-fadeIn()
-waitForFade()
-dialog("DARYL: Or do you like chewing on my wake!", {hideBG=true})
-for i=1,3 do
-	objScript{objIndex=9, block=true, cb=|objIndex|do
-		objAction(objIndex, 21, false)
-	end}
-	objScript{objIndex=9, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-end
-sleep(1/2)
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 0, 1)
-	objMoveDiag(objIndex, 3)
-	objAction(objIndex, 27, false)
-end}
-objScript{objIndex=29, cb=|objIndex|do
-	objSetSpeed(objIndex, 4)
-	objMove(objIndex, 3, 8)
-end}
-objScript{objIndex=30, cb=|objIndex|do
-	objSetSpeed(objIndex, 4)
-	objMove(objIndex, 3, 8)
-end}
-objScript{objIndex=31, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 4)
-	objMove(objIndex, 3, 8)
-end}
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objMoveDiag(objIndex, 1)
-	objMove(objIndex, 2, 1)
-	objSetDir(objIndex, 3)
-end}
-sleep(1/2)
-objScript{objIndex=48, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 1, 5)
-end}
-sleep(1/2)
-fadeOut()
-waitForFade()
-objWaitFor(48)
-setMap{mapIndex=0, dir=0, pos={0x60, 0x77}, vehicle=1, async=true}
-vehicleSetGfx"falcon"
-airshipMoveFwd(800)
-vehicleMove(44, 24)
-vehicleMove(36, 24)
-vehicleMove(52, 24)
-sleep(16/60)
-vehicleMove(68, 8)
-vehicleMove(76, 8)
-sleep(8/60)
-vehicleMove(9, 24)
-vehicleMove(32, 16)
-sleep(8/60)
-vehicleMove(72, 16)
-vehicleMove(80, 32)
-vehicleMove(64, 32)
-fadeOut()
-sleep(2/60)
-setMap{mapIndex=10, zUpper=true, dir=3, pos={0x0a, 0x06}, noFadeIn=true}
-changeMapPalette(15, 20)
-objScript{objIndex=29, cb=|objIndex|do
-	objSetPos(objIndex, 2, 11)
-end}
-objScript{objIndex=30, cb=|objIndex|do
-	objSetPos(objIndex, 4, 11)
-end}
-objScript{objIndex=31, cb=|objIndex|do
-	objSetPos(objIndex, 4, 12)
-end}
-_0a48a4()
-sleep(10/4)
-objScript{objIndex=48, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 1, 4)
-end}
-dialog"[SETZER]: Listen to you!"
-sleep(1/4)
-dialog("DARYL: This time's for real.\nI'm going to break every record![CLEAR]I'll be known as the woman who flew closest to the stars!", {hideBG=true})
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objAction(objIndex, 15, false)
-	sleep(5/15)
-	objAction(objIndex, 10, false)
-end}
-dialog"[SETZER]: Be back before sunset! I'll be waiting for you on our hill."
-local _0a465d=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 1, 4)
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 1, 1)
-end
-objScript{objIndex=29, cb=_0a465d}
-objScript{objIndex=30, cb=_0a465d}
-objScript{objIndex=31, block=true, cb=_0a465d}
-objScript{objIndex=48, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 3, 1)
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 3, 3)
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 3, 1)
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 3, 1)
-end}
-sleep(1/4)
-local _0a467a=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 3, 1)
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 3, 2)
-	objSetSpeed(objIndex, 4)
-	repeat
-		objMoveDiag(objIndex, 10)
-	until false
-end
-objScript{objIndex=29, cb=_0a467a}
-objScript{objIndex=30, cb=_0a467a}
-objScript{objIndex=31, cb=_0a467a}
-objWaitFor(48)
-sleep(1/2)
-fadeOut(8)
-waitForFade()
-sleep(2)
-setMap{mapIndex=214, zUpper=true, dir=3, pos={0x1d, 0x02}, noFadeIn=true, async=true}
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 31, 4)
-	objSetDir(objIndex, 0)
-end}
-fadeIn(8)
-objScript{objIndex=48, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 0)
-	objMove(objIndex, 2, 5)
-end}
-sleep(1)
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 1)
-	objSetDir(objIndex, 3)
-	sleep(12/15)
-	objAction(objIndex, 34, false)
-	sleep(16/15)
-	objMove(objIndex, 2, 1)
-	sleep(20/15)
-	objAction(objIndex, 35, false)
-end}
-sleep(2)
-for i=1,17 do
-	changeBackgroundPalette{func=4, color=7, intensity=3}
-	changeSpritePalette{func=4, color=7, intensity=3}
-	sleep(3/60)
-end
-sleep(2)
-dialog("\n  The wreck of the Falcon was\n    found a full year later,\n[TAB 6]in a distant land…[END]", {hideBG=true,bottomOfScreen=true})
-objWaitFor(48)
-fadeOut(8)
-waitForFade()
-sleep(1)
-mapFlagSet(1011, false)
-setMap{mapIndex=11, zUpper=true, dir=3, pos={0x17, 0x08}, noFadeIn=true, async=true}
-changeMapPalette(6, 29)
-scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
-setMapAnimationSpeed{tile=0, speed=0}
-setMapAnimationSpeed{tile=1, speed=0}
-setMapAnimationSpeed{tile=2, speed=0}
-for i=1,26 do
-	changeBackgroundPalette{func=4, color=7, intensity=3, 96, 111}
-end
-objSetVisible(9, true)
-partySetChars(9, 4, 6, 255)
-local _0a46f2=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objSetPos(objIndex, 24, 8)
-	objSetDir(objIndex, 3)
-end
-objScript{objIndex=9, block=true, cb=_0a46f2}
-objScript{objIndex=4, cb=_0a46f2}
-objScript{objIndex=6, cb=_0a46f2}
-objScript{objIndex=52, cb=_0a46f2}
-sleep(1)
-fadeIn(4)
-sleep(1/4)
-objScript{objIndex=48, cb=|objIndex|do
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 3, 3)
-end}
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 3, 4)
-end}
-objSetVisible(4, true)
-objSetVisible(6, true)
-objSetVisible(52, true)
-objScript{objIndex=4, block=true, cb=|objIndex|do
-	objMove(objIndex, 3, 2)
-end}
-objScript{objIndex=6, cb=|objIndex|do
-	objMoveDiag(objIndex, 3)
-	objSetDir(objIndex, 3)
-end}
-objScript{objIndex=52, cb=|objIndex|do
-	objMoveDiag(objIndex, 2)
-	objSetDir(objIndex, 3)
-end}
-objWaitFor(48)
-dialog"[SETZER]: I restored the craft, and then put it to rest down here."
-sleep(3/4)
-objScript{objIndex=4, block=true, cb=|objIndex|do
-	objAction(objIndex, 35, true)
-	sleep(8/15)
-	objAction(objIndex, 35, false)
-end}
-sleep(3/4)
-dialog"[EDGAR]: This is THE Falcon?"
-fadeOutSong{speed=64}
-sleep(1)
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objAction(objIndex, 35, true)
-	sleep(10/15)
-	objSetDir(objIndex, 1)
-	sleep(8/15)
-	objAction(objIndex, 34, true)
-	sleep(1/15)
-	objSetDir(objIndex, 1)
-	sleep(16/15)
-	objSetDir(objIndex, 2)
-end}
-playSong(76)
-dialog"[SETZER]: I put it in storage.\nI couldn't bear to look at it.\nBut now it just may save us…[CLEAR]\n[TAB 10]The Falcon.[END]"
-setScreenLocked(false)
-objScript{objIndex=4, cb=|objIndex|do
-	objMove(objIndex, 3, 5)
-end}
-objScript{objIndex=6, cb=|objIndex|do
-	objMove(objIndex, 3, 5)
-end}
-objScript{objIndex=52, cb=|objIndex|do
-	objMove(objIndex, 3, 5)
-end}
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 3, 5)
-	sleep(8/15)
-	objAction(objIndex, 15, false)
-	sleep(4/15)
-	objAction(objIndex, 10, false)
-end}
-setMapAnimationSpeed{tile=0, speed=32}
-setMapAnimationSpeed{tile=1, speed=32}
-setMapAnimationSpeed{tile=2, speed=32}
-scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-16, vscroll=0}
-sleep(1/2)
-scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-64, vscroll=0}
-sleep(1)
-setMap{mapIndex=1, dir=0, pos={0x9e, 0x33}, vehicle=1}
-unknown_c0(32)
-changeMoveDir(100)
-showFalconRiseFromWater()
-setMap{mapIndex=17, zUpper=true, dir=3, pos={0x10, 0x08}, noFadeIn=true}
-setScreenLocked(true)
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 15, 8)
-	objSetDir(objIndex, 3)
-end}
-fadeIn()
-sleep(1)
-dialog"[EDGAR]: I finally think we're gonna pull this off![CLEAR][CELES]: We can attack Kefka's tower from the air![CLEAR][EDGAR]: The Falcon's going to give us one last chance at that guy…"
-sleep(1)
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objAction(objIndex, 35, true)
-end}
-dialog"[SETZER]: But first we need to find our friends!"
-objScript{objIndex=4, block=true, cb=|objIndex|do
-	objMove(objIndex, 3, 1)
-	sleep(6/15)
-	objAction(objIndex, 34, false)
-	sleep(3/15)
-	objSetDir(objIndex, 3)
-end}
-dialog"[EDGAR]: Right.\nFirst things first.\n[PAUSE]For once I feel hopeful!"
-sleep(2)
-createObj(25)
-objSetVisible(25, true)
-objScript{objIndex=25, cb=|objIndex|do
-	objSetSpeed(objIndex, 4)
-	objMove(objIndex, 3, 2)
-	objMoveDiag(objIndex, 10)
-	objSetSpeed(objIndex, 3)
-	objMoveDiag(objIndex, 10)
-	objSetSpeed(objIndex, 2)
-	objMoveDiag(objIndex, 10)
-	objSetSpeed(objIndex, 1)
-	objMoveDiag(objIndex, 10)
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 3, 2)
-	objSetSpeed(objIndex, 3)
-	objMoveDiag(objIndex, 10)
-	objMoveDiag(objIndex, 10)
-end}
-sleep(1/2)
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objAction(objIndex, 31, false)
-	sleep(10/15)
-	objSetSpeed(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMove(objIndex, 2, 1)
-	sleep(6/15)
-	objAction(objIndex, 35, false)
-end}
-objScript{objIndex=4, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-end}
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-end}
-sleep(1/2)
-dialog"[CELES]: Hey!\nA bird!"
-setMap{mapIndex=1, dir=0, pos={0x19, 0xa0}, vehicle=1}
-vehicleSetGfx"bird"
-airshipSetAlt(32256)
-changeCameraDir(180)
-changeMoveDir(180)
-airshipMoveFwd(800)
-vehicleMove(16, 16)
-sleep(24/60)
-vehicleMove(64, 26)
-vehicleMove(32, 26)
-sleep(8/60)
-vehicleMove(16, 18)
-sleep(4/60)
-vehicleMove(18, 2)
-vehicleMove(80, 6)
-sleep(4/60)
-vehicleMove(80, 4)
-vehicleMove(64, 10)
-fadeOut()
-sleep(2/60)
-miniMapVisible = false
-setMap{mapIndex=11, zUpper=true, dir=3, pos={0x10, 0x08}, noFadeIn=true}
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 15, 8)
-	objSetDir(objIndex, 2)
-end}
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 3)
-end}
-fadeIn()
-waitForFade()
-sleep(1)
-for i=1,3 do
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objAction(objIndex, 21, false)
-	end}
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-end
-sleep(1/2)
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 0)
-	sleep(4/15)
-	objAction(objIndex, 27, false)
-end}
-dialog"[CELES]: [SETZER]!\nFollow that bird![CLEAR][SETZER]: But why?[CLEAR][CELES]: I…don't know…!\nSomething inside just tells me it's important…"
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-	sleep(8/15)
-	objAction(objIndex, 35, false)
-end}
-sleep(1)
-fadeOut(2)
-waitForFade()
-PartyHideAllExceptLeaderAndGiveUserControl()
-mapFlagSet(460, false)
-mapFlagSet(441, true)
-mapFlagSet(440, true)
-mapFlagSet(204, true)
-mapFlagSet(205, true)
-mapFlagSet(449, false)
-mapFlagSet(450, false)
-mapFlagSet(158, false)
-mapFlagSet(844, false)
-mapFlagSet(845, false)
-mapFlagSet(846, false)
-mapFlagSet(847, false)
-mapFlagSet(848, false)
-mapFlagSet(839, false)
-mapFlagSet(1012, false)
-mapFlagSet(833, false)
-mapFlagSet(902, true)
-mapFlagSet(879, true)
-mapFlagSet(903, true)
-mapFlagSet(841, false)
-mapFlagSet(923, true)
-objSetFullHPMP(11)
-setScreenLocked(false)
-_0a0159()
-setMap{mapIndex=1, dir=0, pos={0x19, 0xa0}, vehicle=1, async=true}
-airshipSetAlt(32256)
-changeCameraDir(180)
-changeMoveDir(180)
-airshipMoveFwd(800)
-miniMapVisible = false
-vehicleMove(16, 16)
-sleep(24/60)
-vehicleMove(64, 26)
-vehicleMove(32, 26)
-sleep(8/60)
-vehicleMove(16, 18)
-sleep(4/60)
-vehicleMove(18, 2)
-vehicleMove(16, 6)
-sleep(8/60)
-vehicleMove(80, 4)
-vehicleMove(66, 1)
-end -- return
+-- 301 only
 _0a48a4=||do
 	objSetVisible(9, true)
 	objScript{objIndex=9, block=true, cb=|objIndex|do
@@ -15840,9 +15844,6 @@ _0a5de7=||do
 end
 _0a5e01=||do
 	setMapLayer{layer=1, x=9, y=10, w=7, h=4, data={78, 0, 0, 0, 0, 0, 0, 93, 172, 0, 0, 0, 0, 0, 240, 93, 171, 171, 171, 79, 0, 240, 240, 240, 240, 240, 62, 171}, refresh=true}
-end
-Return=map0_start:=map1_start:=map2_start:=map4_start:=map4_npc0:=map4_npc1:=map4_npc2:=map5_start:=map5_npc0:=map7_npc5:=map8_start:=map9_npc5:=map10_npc7:=map10_npc8:=map10_npc9:=map10_npc10:=map10_npc11:=map10_npc12:=map11_npc0:=map12_start:=map13_start:=map13_npc0:=map13_npc1:=map13_npc2:=map13_npc3:=map13_npc4:=map13_npc5:=map13_npc6:=map13_npc7:=map13_npc8:=map13_npc9:=map13_npc10:=map13_npc11:=map13_npc12:=map14_start:=map15_start:=map15_npc0:=map16_start:=map17_start:=map17_npc2:=map17_npc3:=map17_npc7:=map17_npc8:=map17_npc9:=map17_npc10:=map17_npc11:=map17_npc12:=map18_start:=map19_start:=map19_npc0:=map19_npc1:=map19_npc2:=map19_npc3:=map19_npc4:=map20_npc7:=map20_npc8:=map20_npc9:=map20_npc10:=map20_npc11:=map20_npc12:=map20_npc13:=map20_npc14:=map20_npc15:=map20_npc16:=map20_npc17:=map20_npc23:=map20_npc24:=map20_npc25:=map21_npc0:=map21_npc1:=map22_npc22:=map23_start:=map23_npc1:=map23_npc2:=map23_npc3:=map23_npc4:=map23_npc5:=map23_npc6:=map23_npc7:=map23_npc8:=map23_npc9:=map23_npc10:=map23_npc13:=map24_npc1:=map30_npc21:=map31_start:=map32_npc0:=map34_npc0:=map35_npc1:=map36_start:=map37_start:=map38_start:=map39_start:=map39_npc0:=map39_npc1:=map39_npc2:=map39_npc3:=map40_start:=map41_npc0:=map41_npc1:=map42_start:=map43_start:=map44_start:=map45_start:=map46_start:=map47_npc1:=map48_start:=map49_start:=map50_start:=map50_npc0:=map50_npc1:=map50_npc2:=map50_npc3:=map50_npc4:=map51_npc0:=map51_npc1:=map51_npc10:=map51_npc11:=map52_start:=map53_npc0:=map54_start:=map54_npc0:=map54_npc1:=map54_npc2:=map55_npc12:=map55_npc13:=map55_npc14:=map55_npc15:=map55_npc16:=map55_npc21:=map56_start:=map56_npc0:=map56_npc1:=map56_npc2:=map56_npc3:=map56_npc4:=map56_npc5:=map56_npc6:=map56_npc7:=map56_npc8:=map56_npc9:=map56_npc10:=map56_npc11:=map56_npc12:=map57_start:=map57_npc2:=map57_npc3:=map58_start:=map58_npc3:=map59_npc11:=map59_npc12:=map60_npc2:=map60_npc3:=map61_npc7:=map62_start:=map63_start:=map64_npc0:=map64_npc1:=map64_npc2:=map64_npc3:=map64_npc4:=map64_npc5:=map64_npc6:=map64_npc7:=map64_npc8:=map64_npc9:=map64_npc11:=map64_npc12:=map64_npc13:=map64_npc14:=map65_start:=map66_start:=map67_start:=map67_npc0:=map68_start:=map70_start:=map70_npc0:=map71_start:=map71_npc0:=map71_npc3:=map72_start:=map73_start:=map73_npc0:=map74_npc0:=map75_npc5:=map75_npc9:=map75_npc15:=map76_start:=map76_npc6:=map77_start:=map79_start:=map82_start:=map83_npc0:=map83_npc2:=map84_npc0:=map85_start:=map87_start:=map88_start:=map88_npc0:=map89_start:=map90_npc0:=map90_npc5:=map90_npc6:=map91_npc6:=map91_npc7:=map92_start:=map93_start:=map94_start:=map95_start:=map96_npc0:=map97_npc0:=map98_start:=map99_start:=map100_start:=map100_npc0:=map101_start:=map101_npc0:=map102_start:=map103_start:=map103_npc0:=map104_start:=map105_start:=map107_start:=map107_npc0:=map110_npc6:=map110_npc7:=map114_npc0:=map114_npc1:=map114_npc2:=map114_npc3:=map117_npc4:=map117_npc8:=map117_npc9:=map117_npc11:=map118_start:=map119_start:=map119_npc0:=map119_npc1:=map119_npc3:=map119_npc4:=map119_npc5:=map119_npc6:=map119_npc7:=map119_npc8:=map119_npc9:=map119_npc10:=map119_npc11:=map120_npc14:=map120_npc15:=map120_npc16:=map120_npc17:=map121_npc1:=map121_npc2:=map121_npc3:=map121_npc4:=map121_npc5:=map121_npc6:=map121_npc7:=map121_npc8:=map121_npc9:=map122_start:=map123_npc2:=map123_npc3:=map123_npc4:=map123_npc5:=map123_npc6:=map123_npc7:=map124_npc0:=map124_npc1:=map125_npc0:=map125_npc1:=map125_npc2:=map125_npc3:=map125_npc4:=map125_npc5:=map126_npc0:=map126_npc1:=map126_npc2:=map126_npc3:=map126_npc4:=map126_npc5:=map126_npc6:=map126_npc7:=map126_npc8:=map126_npc9:=map126_npc10:=map126_npc12:=map126_npc13:=map126_npc14:=map126_npc15:=map127_start:=map127_npc0:=map129_start:=map129_npc0:=map129_npc1:=map129_npc2:=map129_npc3:=map129_npc4:=map129_npc5:=map129_npc6:=map129_npc7:=map129_npc8:=map129_npc9:=map130_start:=map130_npc0:=map130_npc1:=map130_npc2:=map130_npc3:=map130_npc4:=map130_npc5:=map130_npc6:=map130_npc7:=map130_npc8:=map131_npc0:=map132_start:=map133_start:=map134_start:=map135_start:=map136_start:=map136_npc0:=map136_npc1:=map136_npc2:=map136_npc3:=map138_start:=map139_start:=map139_npc0:=map139_npc1:=map139_npc2:=map139_npc3:=map139_npc4:=map139_npc5:=map139_npc6:=map139_npc7:=map139_npc8:=map139_npc9:=map139_npc10:=map139_npc11:=map139_npc12:=map139_npc13:=map139_npc14:=map139_npc15:=map139_npc16:=map139_npc17:=map139_npc18:=map141_start:=map143_npc0:=map143_npc1:=map143_npc2:=map143_npc3:=map143_npc4:=map143_npc5:=map144_npc0:=map144_npc1:=map144_npc2:=map146_npc1:=map147_start:=map148_start:=map148_npc0:=map148_npc1:=map148_npc2:=map148_npc3:=map148_npc4:=map148_npc5:=map149_npc3:=map151_start:=map152_start:=map153_npc0:=map153_npc1:=map156_npc0:=map156_npc1:=map156_npc2:=map156_npc3:=map157_npc12:=map158_npc2:=map158_npc3:=map158_npc4:=map158_npc5:=map158_npc6:=map158_npc7:=map158_npc8:=map158_npc9:=map158_npc10:=map158_npc11:=map158_npc12:=map158_npc13:=map159_start:=map159_npc0:=map160_start:=map161_start:=map164_start:=map166_start:=map167_npc0:=map167_npc1:=map167_npc2:=map168_start:=map169_npc11:=map169_npc12:=map169_npc13:=map169_npc14:=map170_start:=map170_npc0:=map170_npc1:=map174_start:=map174_npc0:=map174_npc1:=map176_start:=map177_start:=map178_start:=map179_npc1:=map180_start:=map181_start:=map181_npc0:=map181_npc1:=map182_start:=map182_npc4:=map182_npc5:=map182_npc6:=map183_start:=map183_npc0:=map183_npc1:=map183_npc2:=map183_npc3:=map183_npc4:=map183_npc5:=map183_npc6:=map183_npc7:=map183_npc8:=map183_npc9:=map183_npc10:=map184_start:=map184_npc0:=map184_npc1:=map184_npc2:=map184_npc3:=map184_npc4:=map184_npc5:=map185_start:=map186_start:=map187_npc5:=map188_npc7:=map188_npc8:=map188_npc9:=map188_npc10:=map188_npc11:=map188_npc14:=map188_npc15:=map188_npc16:=map188_npc17:=map188_npc18:=map188_npc19:=map188_npc20:=map190_start:=map190_npc0:=map195_npc0:=map195_npc1:=map195_npc4:=map195_npc5:=map195_npc6:=map195_npc7:=map195_npc8:=map195_npc9:=map195_npc10:=map195_npc11:=map195_npc12:=map195_npc13:=map197_npc0:=map197_npc1:=map199_start:=map200_npc4:=map200_npc7:=map200_npc8:=map200_npc12:=map200_npc13:=map200_npc14:=map200_npc15:=map200_npc16:=map200_npc17:=map201_npc1:=map201_npc2:=map201_npc3:=map201_npc4:=map201_npc5:=map201_npc6:=map201_npc7:=map201_npc8:=map201_npc9:=map201_npc10:=map201_npc11:=map206_npc2:=map206_npc3:=map206_npc4:=map206_npc5:=map206_npc6:=map206_npc7:=map206_npc8:=map206_npc9:=map206_npc10:=map207_npc0:=map207_npc1:=map207_npc2:=map207_npc3:=map207_npc4:=map207_npc5:=map208_npc3:=map208_npc5:=map209_npc3:=map209_npc4:=map210_start:=map211_start:=map212_start:=map213_start:=map214_start:=map215_start:=map216_start:=map216_npc0:=map216_npc1:=map216_npc2:=map216_npc3:=map217_npc6:=map217_npc7:=map217_npc8:=map218_npc0:=map218_npc1:=map218_npc2:=map218_npc3:=map218_npc4:=map218_npc5:=map218_npc6:=map218_npc7:=map218_npc8:=map218_npc9:=map218_npc10:=map218_npc11:=map218_npc13:=map218_npc14:=map218_npc15:=map218_npc16:=map219_npc5:=map220_start:=map221_npc11:=map221_npc12:=map221_npc17:=map222_start:=map223_start:=map224_start:=map226_npc1:=map226_npc12:=map226_npc13:=map226_npc14:=map226_npc15:=map227_start:=map228_start:=map229_start:=map230_start:=map231_npc0:=map231_npc1:=map231_npc2:=map231_npc3:=map231_npc4:=map231_npc5:=map231_npc6:=map231_npc11:=map231_npc12:=map231_npc13:=map231_npc14:=map231_npc15:=map231_npc16:=map231_npc18:=map231_npc19:=map231_npc20:=map231_npc21:=map231_npc22:=map232_npc0:=map233_npc0:=map233_npc1:=map233_npc2:=map233_npc3:=map233_npc4:=map233_npc5:=map233_npc6:=map233_npc11:=map233_npc12:=map233_npc13:=map233_npc14:=map233_npc15:=map233_npc16:=map233_npc18:=map233_npc19:=map233_npc20:=map233_npc21:=map233_npc22:=map234_npc1:=map234_npc2:=map234_npc3:=map234_npc4:=map234_npc5:=map234_npc6:=map235_npc0:=map235_npc1:=map235_npc2:=map235_npc3:=map235_npc4:=map235_npc5:=map235_npc6:=map235_npc13:=map236_start:=map236_npc1:=map236_npc2:=map237_npc0:=map237_npc5:=map237_npc6:=map237_npc8:=map237_npc9:=map238_npc1:=map239_start:=map239_npc0:=map239_npc1:=map239_npc2:=map239_npc3:=map239_npc4:=map239_npc5:=map239_npc6:=map239_npc7:=map239_npc8:=map239_npc9:=map239_npc10:=map239_npc11:=map239_npc12:=map239_npc13:=map240_npc0:=map240_npc5:=map240_npc6:=map240_npc7:=map240_npc8:=map240_npc9:=map241_start:=map242_npc25:=map242_npc26:=map242_npc27:=map243_start:=map243_npc0:=map243_npc1:=map243_npc2:=map243_npc5:=map244_start:=map244_npc0:=map244_npc1:=map244_npc2:=map244_npc3:=map244_npc4:=map244_npc5:=map244_npc6:=map244_npc7:=map244_npc8:=map244_npc9:=map244_npc10:=map244_npc11:=map244_npc12:=map244_npc13:=map244_npc14:=map244_npc15:=map244_npc16:=map244_npc17:=map244_npc18:=map244_npc19:=map245_start:=map246_start:=map247_start:=map248_start:=map249_start:=map249_npc1:=map249_npc2:=map250_npc5:=map250_npc6:=map250_npc10:=map250_npc13:=map251_start:=map251_npc1:=map251_npc7:=map251_npc8:=map251_npc9:=map251_npc10:=map252_start:=map254_start:=map254_npc14:=map255_start:=map255_npc0:=map255_npc1:=map255_npc2:=map255_npc3:=map255_npc4:=map256_start:=map257_start:=map258_start:=map259_start:=map260_start:=map260_npc0:=map260_npc1:=map261_start:=map261_npc4:=map263_npc7:=map265_start:=map266_start:=map266_npc0:=map267_start:=map268_start:=map268_npc0:=map268_npc1:=map268_npc2:=map268_npc3:=map268_npc4:=map269_start:=map270_start:=map270_npc0:=map271_start:=map272_npc2:=map273_start:=map274_npc0:=map274_npc1:=map274_npc2:=map274_npc3:=map274_npc4:=map274_npc5:=map274_npc12:=map274_npc13:=map274_npc14:=map274_npc15:=map274_npc16:=map275_start:=map277_start:=map278_start:=map279_start:=map279_npc0:=map281_start:=map282_start:=map283_npc2:=map284_npc13:=map284_npc18:=map286_start:=map287_start:=map291_npc9:=map293_start:=map294_start:=map295_start:=map296_start:=map298_start:=map299_npc0:=map299_npc1:=map300_npc0:=map300_npc1:=map300_npc2:=map301_start:=map301_npc0:=map301_npc1:=map301_npc2:=map301_npc3:=map302_start:=map302_npc0:=map302_npc1:=map302_npc2:=map302_npc3:=map302_npc4:=map302_npc5:=map302_npc6:=map302_npc7:=map302_npc8:=map302_npc9:=map302_npc10:=map302_npc11:=map302_npc12:=map303_start:=map304_start:=map305_npc16:=map311_npc1:=map313_npc0:=map313_npc1:=map313_npc2:=map314_start:=map315_npc1:=map316_start:=map317_npc26:=map317_npc27:=map317_npc28:=map317_npc29:=map319_npc0:=map319_npc1:=map320_npc0:=map320_npc1:=map320_npc2:=map320_npc3:=map320_npc4:=map322_npc0:=map323_npc12:=map330_npc12:=map330_npc13:=map331_npc1:=map332_npc4:=map332_npc11:=map332_npc12:=map333_start:=map334_npc11:=map336_npc0:=map336_npc1:=map336_npc2:=map336_npc3:=map336_npc4:=map337_npc4:=map337_npc5:=map338_start:=map339_start:=map340_npc0:=map340_npc1:=map340_npc3:=map340_npc4:=map340_npc5:=map340_npc6:=map340_npc13:=map340_npc14:=map340_npc15:=map340_npc16:=map341_npc0:=map341_npc1:=map341_npc2:=map341_npc3:=map341_npc4:=map341_npc5:=map341_npc9:=map341_npc10:=map341_npc11:=map341_npc12:=map341_npc13:=map341_npc14:=map341_npc15:=map341_npc16:=map341_npc18:=map341_npc19:=map341_npc20:=map341_npc21:=map341_npc22:=map341_npc23:=map341_npc24:=map341_npc25:=map341_npc26:=map341_npc27:=map341_npc28:=map341_npc29:=map342_start:=map342_npc0:=map342_npc1:=map343_npc5:=map343_npc6:=map343_npc7:=map343_npc8:=map343_npc9:=map343_npc11:=map343_npc12:=map343_npc13:=map343_npc14:=map343_npc15:=map343_npc16:=map343_npc17:=map343_npc18:=map343_npc19:=map343_npc20:=map343_npc23:=map343_npc25:=map343_npc26:=map344_npc7:=map344_npc8:=map349_npc6:=map349_npc8:=map349_npc9:=map349_npc10:=map349_npc12:=map349_npc13:=map349_npc14:=map349_npc15:=map349_npc16:=map349_npc17:=map349_npc18:=map349_npc19:=map351_npc3:=map351_npc4:=map351_npc5:=map351_npc6:=map351_npc8:=map351_npc11:=map351_npc13:=map352_start:=map353_npc0:=map353_npc1:=map353_npc2:=map353_npc3:=map353_npc4:=map354_npc3:=map355_npc6:=map356_npc1:=map356_npc2:=map356_npc3:=map356_npc4:=map356_npc5:=map356_npc6:=map356_npc7:=map357_start:=map357_npc1:=map357_npc2:=map357_npc3:=map357_npc4:=map358_start:=map358_npc0:=map359_start:=map360_start:=map361_start:=map362_npc0:=map362_npc1:=map362_npc2:=map362_npc3:=map362_npc4:=map362_npc5:=map364_start:=map364_npc0:=map364_npc1:=map364_npc2:=map364_npc3:=map364_npc4:=map364_npc5:=map364_npc6:=map364_npc7:=map364_npc8:=map364_npc9:=map364_npc10:=map364_npc11:=map364_npc12:=map364_npc13:=map364_npc14:=map364_npc15:=map364_npc16:=map364_npc17:=map364_npc18:=map365_start:=map366_start:=map367_start:=map369_start:=map370_start:=map371_start:=map371_npc0:=map371_npc1:=map371_npc2:=map372_start:=map372_npc0:=map372_npc1:=map373_start:=map373_npc0:=map374_start:=map375_npc0:=map375_npc1:=map375_npc2:=map375_npc3:=map375_npc4:=map375_npc5:=map375_npc6:=map375_npc7:=map375_npc8:=map375_npc9:=map375_npc10:=map375_npc11:=map375_npc12:=map376_npc9:=map376_npc10:=map376_npc11:=map376_npc12:=map377_start:=map378_start:=map379_start:=map380_start:=map381_start:=map381_npc0:=map381_npc1:=map381_npc2:=map381_npc3:=map381_npc4:=map381_npc5:=map382_start:=map383_start:=map386_start:=map386_npc0:=map387_start:=map388_start:=map389_start:=map389_npc0:=map389_npc1:=map389_npc2:=map389_npc3:=map389_npc4:=map389_npc5:=map389_npc6:=map389_npc7:=map390_start:=map390_npc0:=map390_npc1:=map390_npc2:=map390_npc3:=map390_npc4:=map391_npc9:=map391_npc23:=map392_start:=map392_npc0:=map392_npc1:=map392_npc2:=map393_npc1:=map394_npc1:=map394_npc12:=map394_npc13:=map394_npc14:=map394_npc15:=map394_npc16:=map394_npc17:=map394_npc18:=map394_npc19:=map395_start:=map395_npc0:=map395_npc1:=map395_npc2:=map395_npc3:=map395_npc4:=map396_start:=map397_npc2:=map397_npc4:=map397_npc5:=map399_npc1:=map399_npc2:=map399_npc3:=map399_npc4:=map400_npc0:=map400_npc1:=map400_npc2:=map400_npc3:=map400_npc4:=map400_npc5:=map401_start:=map402_start:=map402_npc0:=map403_start:=map405_npc1:=map405_npc2:=map405_npc4:=map406_npc0:=map406_npc1:=map406_npc2:=map406_npc4:=map406_npc5:=map406_npc6:=map406_npc7:=map406_npc8:=map406_npc9:=map406_npc10:=map406_npc11:=map406_npc12:=map406_npc13:=map406_npc14:=map406_npc15:=map406_npc16:=map407_npc0:=map407_npc1:=map407_npc2:=map407_npc3:=map407_npc4:=map407_npc5:=map407_npc6:=map407_npc7:=map407_npc8:=map409_start:=map410_start:=map410_npc0:=map410_npc1:=map412_start:=map412_npc0:=map413_start:=map413_npc11:=map414_start:=||do
-	return
 end
 ReturnWorld=||do
 	endScript()
@@ -35024,7 +35025,7 @@ map300_start=||do
 	setMapLayer{layer=3, x=64, y=36, w=1, h=4, data={7, 10, 0, 0}, refresh=true}
 	setMapLayer{layer=3, x=58, y=41, w=2, h=4, data={1, 1, 1, 1, 0, 0, 0, 0}, refresh=true}
 	setMapLayer{layer=3, x=63, y=41, w=2, h=4, data={1, 1, 1, 1, 0, 0, 0, 0}, refresh=true}
-	return _0af286(objIndex)
+	return _0af286()
 end
 _0af286=||do
 	setMapLayer{layer=1, x=61, y=32, w=1, h=1, data={102}, refresh=true}
@@ -79704,16 +79705,18 @@ map413_npc0=||do
 	dialog"I'm an Imperial Trooper! [PAUSE]\nProbably, the last of 'em…\nI have some valuable information for you![CLEAR]“Talk to the Emperor twice.”\nUse this when you've found the place where the Emperor hid a secret treasure."
 end
 map189_start=||do
-	if mapFlagGet(496) then goto _0c3b0b end
-	if mapFlagGet(215) then goto _0c3b0e end
-	playSong(52)
+	if mapFlagGet(496) then
+		playSong(13)
+	elseif mapFlagGet(215) then
+		return _0c3b0e()
+	else
+		playSong(52)
+	end
 end
-::_0c3b0b::
-playSong(13)
-end -- return
-::_0c3b0e::
-playSong(42)
-return
+-- 189, 191, 192
+_0c3b0e=||do
+	playSong(42)
+end
 map180_npc8=map181_npc2:=map189_npc0:=||do
 	dialog"Those beautiful days will never return…"
 	sleep(1/2)
@@ -79815,12 +79818,12 @@ map180_npc8=map181_npc2:=map189_npc0:=||do
 	setUserControl(true)
 end
 map189_npc1=||do
-	if mapFlagGet(202) then goto _0c3bac end
-	dialog"Narshe is filled with monsters. I don't have any place to go home to…"
+	if mapFlagGet(202) then
+		dialog"But I refuse to give up![CLEAR]I'm going back to Narshe.\nThere's that frozen Esper…\nWith you guys along, we'll be able to wake that thing up!"
+	else
+		dialog"Narshe is filled with monsters. I don't have any place to go home to…"
+	end
 end
-::_0c3bac::
-dialog"But I refuse to give up![CLEAR]I'm going back to Narshe.\nThere's that frozen Esper…\nWith you guys along, we'll be able to wake that thing up!"
-end -- return
 map189_npc2=||do
 	dialog"We planted some seeds, but nothing's growing…"
 end
@@ -79828,12 +79831,12 @@ map189_npc3=||do
 	dialog"It's as if the plants have lost their will to live…"
 end
 map189_npc4=||do
-	if mapFlagGet(163) then goto _0c3bd6 end
-	dialog"There's a real mean guy fighting at the colosseum. Seems he's looking for a weapon called the “Striker”…"
+	if mapFlagGet(163) then
+		dialog"Unless life begins to flourish again, it doesn't matter how beautifully we restore our village."
+	else
+		dialog"There's a real mean guy fighting at the colosseum. Seems he's looking for a weapon called the “Striker”…"
+	end
 end
-::_0c3bd6::
-dialog"Unless life begins to flourish again, it doesn't matter how beautifully we restore our village."
-end -- return
 map189_npc5=||do
 	dialog"A handsome man with a quaint way of talking visited our village recently. He kept saying, “Thou” to everyone!"
 end
@@ -87201,20 +87204,25 @@ dialog"Hope…\nWe must never give up hope!"
 return
 map191_start=||do
 	if mapFlagGet(215) then goto _0c3b0e end
-	if mapFlagGet(164) then goto _0c6f7b end
+	if mapFlagGet(164) then return _0c6f7b() end
 	if mapFlagGet(398) then goto map192_start end
 	if mapFlagGet(93) then goto map192_start end
 	playSong(7)
 end
 map192_start=map193_start:=map194_start:=map197_start:=||do
-	if mapFlagGet(729) then return end
-	if mapFlagGet(215) then goto _0c3b0e end
-	if mapFlagGet(164) then goto _0c6f7b end
-	playSong(42)
+	if mapFlagGet(729) then
+		return
+	elseif mapFlagGet(215) then
+		return _0c3b0e()
+	elseif mapFlagGet(164) then
+		return _0c6f7b()
+	else
+		playSong(42)
+	end
 end
-::_0c6f7b::
-playSong(52)
-end -- return
+_0c6f7b=||do
+	playSong(52)
+end
 map191_npc0=||do
 	if mapFlagGet(11) then goto _0c6fe2 end
 	mapFlagSet(11, true)
