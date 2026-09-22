@@ -495,14 +495,15 @@ end
 updateParty=||do
 print('updateParty')
 	--[[ maybe this reveal-all's?
-	-- it's called in tritoch cave right before changing to arvis' house
-	-- it's claled in arvis' house after showing the dogs outside
-	-- but it's called in lete river after calling objSetVisible 49/50/51/52 to true/false/false/false
-	--  so in that case it is bad to reset visibility of the team
-	for _,e in ipairs(gameState.client.army.ents) do
-		e.hidden = false
-		e.solid = true
-	end
+	it's called in tritoch cave right before changing to arvis' house
+	it's claled in arvis' house after showing the dogs outside
+	but it's called in lete river after calling objSetVisible 49/50/51/52 to true/false/false/false
+	so in that case it is bad to reset visibility of the team
+
+	but looks like the disasm says chars not used are removed from map
+	so .... use .scriptDeleted?
+	hmm actually the narshe script manually deletes unused characters after selection, hmm
+	so maybe this should clear all char del flags?
 	--]]
 end
 
@@ -539,9 +540,11 @@ print('createObj', objIndex)
 	obj.scriptDeleted = false
 end
 
+-- more than just hidden?
+-- looking at everything8215's disasm,
+-- this clears animation data
 deleteObj = |objIndex|do
 print('deleteObj', objIndex)
-	-- more than just hidden?
 	local obj = getObj(objIndex)
 	if not obj then return end
 	obj.scriptDeleted = true

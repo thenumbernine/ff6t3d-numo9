@@ -48,9 +48,9 @@ function ChoosePartyWindow:refresh()
 			local sel = self.partyIndex == partyIndex and self.indexInParty == indexInParty
 
 			local lineArgs ={}
+			lineArgs.text = (sel and '<' or ' ')
+				..(ch and padright(tostring(ch.name), 10 + 6) or '')	-- 10 letter names + 2 8x8 tiles x 3 chars wide
 			if ch then
-				lineArgs.text = (sel and '<' or ' ')
-					..padright(tostring(ch.name), 10 + 6)	-- 10 letter names + 2 8x8 tiles x 3 chars wide
 				lineArgs.onDraw = |line, x, y, sel|do
 					drawJob(
 						ch.job,
@@ -91,6 +91,12 @@ function ChoosePartyWindow:refresh()
 					eventEnv.charSetParty(charIndex, partyIndex)
 
 					-- un-delete them too
+					-- TODO hmm
+					-- after zozo
+					--- openSelectPartyMenu()
+					-- then deleteObj() all chars
+					-- then updateParty()
+					-- ... does updateParty do this?
 					local ch = gameState.characters[1+charIndex]
 					if ch then
 						ch.scriptDeleted = false
