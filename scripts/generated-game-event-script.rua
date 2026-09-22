@@ -93789,17 +93789,17 @@ map30_npc1=map30_npc5:=map30_npc6:=map30_npc7:=map30_npc8:=map30_npc9:=map30_npc
 	mapFlagSet(460, false)
 end
 map30_npc2=map30_npc3:=map30_npc4:=||do
-	if mapFlagGet(1) then goto _0ca268 end
-	dialog"Locked."
+	if mapFlagGet(1) then
+		playSound(230)
+		sleep(1/4)
+		playSound(230)
+		sleep(1/4)
+		playSound(230)
+		dialog"SOLDIER: Open this door!\nWe want that girl!\nShe's an officer of the Empire!"
+	else
+		dialog"Locked."
+	end
 end
-::_0ca268::
-playSound(230)
-sleep(1/4)
-playSound(230)
-sleep(1/4)
-playSound(230)
-dialog"SOLDIER: Open this door!\nWe want that girl!\nShe's an officer of the Empire!"
-end -- return
 ::_0ca274::
 dialog"OLD MAN: Make your way out through the mines! I'll keep these brutes occupied!"
 return
@@ -98182,11 +98182,7 @@ mapFlagSet(460, false)
 setParentMap{mapIndex=0, dir=0, pos={84, 33}}
 setUserControl(true)
 end -- return
-_0cc1b3=||do
-	fadeOut()
-	waitForFade()
-	return _0cc1b5(objIndex)
-end
+
 _0cc1b5=||do
 	objSetVisible(49, false)
 	objSetVisible(50, false)
@@ -98256,11 +98252,16 @@ _0cc1b5=||do
 	fadeIn(8)
 	waitForFade()
 end
+
 _0cc241=||do
 	dialog"Change group members?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(
 		||do
-			_0cc1b3()
+			--_0cc1b3
+			fadeOut()
+			waitForFade()
+			_0cc1b5()
+
 			setUserControl(true)
 		end,
 		||do end
@@ -98276,41 +98277,41 @@ map30_npc14=||do
 	_0cc241()
 end
 map30_npc15=||do
-	if mapFlagGet(84) then goto _0cc29b end
-	dialog"[CYAN]: We have to help her!"
-	_0cc241()
+	if mapFlagGet(84) then
+		dialog"[CYAN]: Can we just march right into the Empire?"
+		_0cc2bb()
+	else
+		dialog"[CYAN]: We have to help her!"
+		_0cc241()
+	end
 end
 map30_npc16=||do
-	if mapFlagGet(84) then goto _0cc2a3 end
-	dialog"[EDGAR]: Find [TERRA]!"
-	_0cc241()
+	if mapFlagGet(84) then
+		dialog"[EDGAR]: The Empire's Magitek Research Facility…\nCould the secret lie therein?"
+		_0cc2bb()
+	else
+		dialog"[EDGAR]: Find [TERRA]!"
+		_0cc241()
+	end
 end
 map30_npc17=||do
-	if mapFlagGet(84) then goto _0cc2ab end
-	dialog"[SABIN]: I'll watch over Narshe!\nGo quickly!"
-	_0cc241()
+	if mapFlagGet(84) then
+		dialog"[SABIN]: Leave Narshe to me!"
+		_0cc2bb()
+	else
+		dialog"[SABIN]: I'll watch over Narshe!\nGo quickly!"
+		_0cc241()
+	end
 end
 map30_npc18=||do
-	if mapFlagGet(84) then goto _0cc2b3 end
-	dialog"[GAU]: [GAU]…\n[GAU] do his best!"
-	_0cc241()
+	if mapFlagGet(84) then
+		dialog"[GAU]: [GAU]…\n[GAU] do his best!"
+		_0cc2bb()
+	else
+		dialog"[GAU]: [GAU]…\n[GAU] do his best!"
+		_0cc241()
+	end
 end
-::_0cc29b::
-dialog"[CYAN]: Can we just march right into the Empire?"
-_0cc2bb()
-end -- return
-::_0cc2a3::
-dialog"[EDGAR]: The Empire's Magitek Research Facility…\nCould the secret lie therein?"
-_0cc2bb()
-return
-::_0cc2ab::
-dialog"[SABIN]: Leave Narshe to me!"
-_0cc2bb()
-return
-::_0cc2b3::
-dialog"[GAU]: [GAU]…\n[GAU] do his best!"
-_0cc2bb()
-return
 _0cc2bb=||do
 	dialog"Change group members?\n[PROMPT] Yes\n[PROMPT] No"
 	callForDialogResult(

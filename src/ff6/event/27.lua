@@ -7,7 +7,7 @@ map27_touch0=||do
 	setMap{mapIndex=32, dir=2, pos={0x1d, 0x1b}, useStartEvent=true}
 end
 
-map27_start = assert(map24_start)
+map27_start = assert(map30_start)
 
 map27_npc0=||do
 	if mapFlagGet(164) then

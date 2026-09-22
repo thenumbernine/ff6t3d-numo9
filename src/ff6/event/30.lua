@@ -2,25 +2,32 @@ return |env|do setfenv(1, env)
 ---------------- map30_ ----------------
 -- Narshe Indoors
 
--- called from map30_npc25, map291_touch0, etc etc
-_0c9ae0=||do
-	for i=1,20 do
-		changeBackgroundPalette{func=1, color=4, intensity=3}
-	end
-	for i=1,20 do
-		changeBackgroundPalette{func=3, color=4, intensity=3}
-	end
+local _0cc241=||do
+	dialog"Change group members?\n[PROMPT] Yes\n[PROMPT] No"
+	callForDialogResult(
+		||do
+			--_0cc1b3
+			fadeOut()
+			waitForFade()
+			_0cc1b5()
+
+			setUserControl(true)
+		end,
+		assert(Return)
+	)
+	setUserControl(true)
 end
 
--- narshe maps start...
-map30_start=map24_start:=map25_start:=map26_start:=map27_start:=map28_start:=map29_start:=||do
-	if mapFlagGet(460) then return end
-	if mapFlagGet(164) then
---_0c3969:
-		playSong(79)
-	else
-		playSong(23)
-	end
+local _0cc2bb=||do
+	dialog"Change group members?\n[PROMPT] Yes\n[PROMPT] No"
+	callForDialogResult(
+		||do
+			_0cc2cd()
+			setUserControl(true)
+		end,
+		||do end
+	)
+	setUserControl(true)
 end
 
 map30_npc25=||do
@@ -56,6 +63,16 @@ end
 map30_touch6=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x20, 0x12}, useStartEvent=true}
+end
+
+-- also map24_start, map25_start, map26_start, map27_start, map28_start, map29_start
+map30_start=||do
+	if mapFlagGet(460) then return end
+	if mapFlagGet(164) then
+		playSong(79)
+	else
+		playSong(23)
+	end
 end
 
 map30_npc22=||do
@@ -561,6 +578,119 @@ map30_touch0=||do
 	mapFlagSet(812, false)
 	mapFlagSet(813, false)
 	return _0aad4c()
+end
+
+
+
+map30_npc13=||do
+	dialog"[LOCKE]: I promised [TERRA] I'd…keep her safe…"
+	_0cc241()
+end
+map30_npc14=||do
+	dialog"[CELES]: She ripped outta here!\nLooked just like…an Esper…"
+	_0cc241()
+end
+map30_npc15=||do
+	if mapFlagGet(84) then
+		dialog"[CYAN]: Can we just march right into the Empire?"
+		_0cc2bb()
+	else
+		dialog"[CYAN]: We have to help her!"
+		_0cc241()
+	end
+end
+map30_npc16=||do
+	if mapFlagGet(84) then
+		dialog"[EDGAR]: The Empire's Magitek Research Facility…\nCould the secret lie therein?"
+		_0cc2bb()
+	else
+		dialog"[EDGAR]: Find [TERRA]!"
+		_0cc241()
+	end
+end
+map30_npc17=||do
+	if mapFlagGet(84) then
+		dialog"[SABIN]: Leave Narshe to me!"
+		_0cc2bb()
+	else
+		dialog"[SABIN]: I'll watch over Narshe!\nGo quickly!"
+		_0cc241()
+	end
+end
+map30_npc18=||do
+	if mapFlagGet(84) then
+		dialog"[GAU]: [GAU]…\n[GAU] do his best!"
+		_0cc2bb()
+	else
+		dialog"[GAU]: [GAU]…\n[GAU] do his best!"
+		_0cc241()
+	end
+end
+map30_npc12=||do
+	dialog"BANON: Go find [TERRA]!\nShe holds the future to our survival."
+end
+map30_npc0=||do
+	dialog"ARVIS: Heard [TERRA] turned into light and streaked away toward the west.[CLEAR]Make your way to Figaro Castle.\nMaybe they can help you, there."
+end
+map30_npc11=||do
+	dialog"ELDER: I'm troubled…\nI want to avoid fighting…\nBut…"
+end
+map30_npc20=||do
+	dialog"Only the chest in the back is locked. Can it be opened…?"
+end
+map30_npc19=||do
+	dialog"Locked…"
+end
+map30_touch1=||do
+	if mapFlagGet(164) then return end
+	if not mapFlagGet(112) or mapFlagGet(569) then return end
+	objSetVisible(35, false)
+	objSetVisible(36, false)
+	sortObjects()
+	createObj(37)
+	objSetVisible(37, true)
+	sortObjects()
+	objSetSolid(37, false)
+	objScript{objIndex=37, block=true, cb=|objIndex|do
+		objJump(objIndex)
+		objSetDir(objIndex, 2)
+		sleep(4/15)
+	end}
+	dialog"G'whoa! I've been made!"
+	setUserControl(true)
+	sleep(6/4)
+	objScript{objIndex=37, block=true, cb=|objIndex|do
+		changeLayerPriority(2)
+		objJump(objIndex)
+		objMove(objIndex, 3, 1)
+	end}
+	sleep(1/4)
+	objScript{objIndex=37, block=true, cb=|objIndex|do
+		objJumpHigh(objIndex)
+		objMove(objIndex, 2, 2)
+	end}
+	sleep(2)
+	objScript{objIndex=37, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	dialog"I am Lone Wolf, the pickpocket! I wanted that treasure!"
+	objScript{objIndex=37, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+		sleep(1/15)
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1/2)
+	objScript{objIndex=37, block=true, cb=|objIndex|do
+		objJumpHigh(objIndex)
+		objMove(objIndex, 3, 2)
+	end}
+	objSetVisible(37, false)
+	sortObjects()
+	objSetSolid(37, true)
+	mapFlagSet(569, true)
+	mapFlagSet(1597, false)
+	mapFlagSet(1599, true)
+	setUserControl(true)
 end
 
 end	-- setfenv

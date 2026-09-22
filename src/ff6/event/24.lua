@@ -60,15 +60,7 @@ map24_touch0=||do
 	setMap{mapIndex=32, dir=2, pos={0x20, 0x20}, useStartEvent=true}
 end
 
--- also map25_start, map26_start, map27_start, map28_start, map29_start, map30_start
-map24_start=||do
-	if mapFlagGet(460) then return end
-	if mapFlagGet(164) then
-		playSong(79)
-	else
-		playSong(23)
-	end
-end
+map24_start=assert(map30_start)
 
 map24_npc0=||do
 	if mapFlagGet(164) then

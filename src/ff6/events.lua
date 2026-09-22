@@ -208,11 +208,11 @@ require 'ff6.event.47'(env)		-- South Figaro: Exterior (Sneaking Out)
 require 'ff6.event.kohlingen'(env)
 require 'ff6.event.188'(env)	-- Kohlingen: Exterior (WoB)
 require 'ff6.event.191'(env)	-- Kohlingen: Inn
-require 'ff6.event.192'(env)	-- Kohlingen (Unused) ... but it has scripts ...
-require 'ff6.event.193'(env)	-- Kohlingen (Unused) ... but it has scripts ...
 require 'ff6.event.194'(env)	-- Kohlingen: General Store
 require 'ff6.event.195'(env)	-- Kohlingen: Crazy Man's House
 require 'ff6.event.197'(env)	-- Kohlingen: Rachel's House
+require 'ff6.event.192'(env)	-- Kohlingen (Unused) ... but it has scripts ...
+require 'ff6.event.193'(env)	-- Kohlingen (Unused) ... but it has scripts ...
 
 -- dragon's neck
 -- (no scripts) require 'ff6.event.185'(env)	-- Colosseum Guy's House: Exterior
