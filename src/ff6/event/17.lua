@@ -302,7 +302,7 @@ KefkasTower=map17_touch0:=||do
 	--_0a02d5
 	sleep(2)
 	_0acbaf()
-	openSelectPartyMenu(131, 0, 0)
+	openSelectPartyMenu(3, 0, true)
 	setMap{mapIndex=17, zUpper=true, dir=3, pos={0x0f, 0x08}, noFadeIn=true, async=true}
 	partySetMap(3, 17)
 	_0a0429()
@@ -443,7 +443,7 @@ PhoenixCave=map17_touch1:=||do
 	end}
 	dialog"Right.\nWe're going in!"
 	_0acbaf()
-	openSelectPartyMenu(130, 0, 0)
+	openSelectPartyMenu(2, 0, true)
 	_0a0429()
 	_0a0456()
 	setMap{mapIndex=318, dir=2, pos={0x08, 0x07}, noFadeIn=true, useStartEvent=true}

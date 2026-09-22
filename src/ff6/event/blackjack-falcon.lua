@@ -196,7 +196,7 @@ _0af59d=||do
 				_0af61a()
 				charSetParty(1, 1)
 				charSetParty(6, 1)
-				openSelectPartyMenu(1, 66, 0)
+				openSelectPartyMenu(1, 66)
 				partySetActive(1)
 				_0acca4()
 			end

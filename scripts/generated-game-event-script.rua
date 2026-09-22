@@ -3679,7 +3679,7 @@ KefkasTower=map17_touch0:=||do
 	--_0a02d5
 	sleep(2)
 	_0acbaf()
-	openSelectPartyMenu(131, 0, 0)
+	openSelectPartyMenu(3, 0, true)
 	setMap{mapIndex=17, zUpper=true, dir=3, pos={0x0f, 0x08}, noFadeIn=true, async=true}
 	partySetMap(3, 17)
 	_0a0429()
@@ -3854,7 +3854,7 @@ PhoenixCave=map17_touch1:=||do
 	end}
 	dialog"Right.\nWe're going in!"
 	_0acbaf()
-	openSelectPartyMenu(130, 0, 0)
+	openSelectPartyMenu(2, 0, true)
 	_0a0429()
 	_0a0456()
 	setMap{mapIndex=318, dir=2, pos={0x08, 0x07}, noFadeIn=true, useStartEvent=true}
@@ -26879,7 +26879,7 @@ map226_npc6=map226_npc7:=map226_npc8:=map226_npc9:=map226_npc10:=map226_npc11:=|
 	charSetParty(5, 0)
 	charSetParty(11, 0)
 	charSetParty(6, 1)
-	openSelectPartyMenu(1, 66, 0)
+	openSelectPartyMenu(1, 66)
 	objSetVisible(1, true)
 	objSetVisible(6, true)
 	objSetVisible(2, true)
@@ -31005,7 +31005,7 @@ _0acb25=||do
 end
 _0acb9f=||do
 	_0acbaf()
-	openSelectPartyMenu(129, 0, 0)
+	openSelectPartyMenu(1, 0, true)
 	partySetActive(1)
 	_0acca4()
 	setUserControl(true)
@@ -35741,7 +35741,7 @@ _0af601=||do
 	_0af61a()
 	charSetParty(1, 1)
 	charSetParty(6, 1)
-	openSelectPartyMenu(1, 66, 0)
+	openSelectPartyMenu(1, 66)
 	partySetActive(1)
 	_0acca4()
 end
@@ -98340,7 +98340,7 @@ _0cc2cd=||do
 	charSetParty(6, 1)
 	sortObjects()
 	_0acbaf()
-	openSelectPartyMenu(1, 66, 0)
+	openSelectPartyMenu(1, 66)
 	partySetActive(1)
 	sortObjects()
 	_0acca4()
@@ -98780,7 +98780,7 @@ map22_npc8=||do
 					mapFlagSet(764, false)
 					mapFlagSet(765, false)
 					_0acbaf()
-					openSelectPartyMenu(131, 0, 0)
+					openSelectPartyMenu(3, 0, true)
 					partySetActive(1)
 					_0acca4()
 					mapFlagSet(1563, false)

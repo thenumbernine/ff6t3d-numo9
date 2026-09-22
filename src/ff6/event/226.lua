@@ -1554,7 +1554,7 @@ map226_npc6=map226_npc7:=map226_npc8:=map226_npc9:=map226_npc10:=map226_npc11:=|
 	charSetParty(5, 0)
 	charSetParty(11, 0)
 	charSetParty(6, 1)
-	openSelectPartyMenu(1, 66, 0)
+	openSelectPartyMenu(1, 66)
 	objSetVisible(1, true)
 	objSetVisible(6, true)
 	objSetVisible(2, true)

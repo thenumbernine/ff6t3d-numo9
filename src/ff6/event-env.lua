@@ -1558,7 +1558,14 @@ openShopMenu = |shopIndex|do
 	win:doModal()
 end
 
-openSelectPartyMenu = |...|print('openSelectPartyMenu', ...)
+--[[
+arg0 = byte, bits 0-2 are the party, bit 7 = whether to reset
+arg2:arg1 = word = 'eventObjects' lookup
+--]]
+openSelectPartyMenu = |numParties, eventIndex, reset|do
+	print('openSelectPartyMenu', numParties, eventIndex, reset)
+end
+
 openColosseumMenu = ||print('openColosseumMenu')
 colosseumBattle = ||print'colosseumBattle'
 openFinalBattleMenu = ||print('openFinalBattleMenu')
@@ -1573,7 +1580,16 @@ figaroEmerge = ||print'figaroEmerge'
 -- these are vehicleScript
 changeCameraDir = |arg|print('changeCameraDir', arg)
 changeMoveDir = |arg|print('changeMoveDir', arg)
--- what is dir? looks like bitflags...
+--[[ what is dir? looks like bitflags...
+from everything8215's:
+0 - Sharp Turn
+1 - Go Back
+2 - Go Forward
+3 - Turn Right
+4 - Turn Left
+5 - Go Up
+6 - Go Down
+--]]
 vehicleMove = |dir, dist|do
 	print('vehicleMove', dir, dist)
 end
@@ -1633,6 +1649,10 @@ vehicleScript=|args|do
 
 	gameState.screenLocked = pushScreenLocked
 	gameState.refreshClientControl()
+
+	-- TODO I have setMap on non-vehicle clear vehicles airship and raft ...
+	--  because those are set via setMap from vehicleScripts ...
+	-- should I just clear vehicles here instead?
 end
 
 -- this should be for setting event-env back when in worldScript or vehicleScript

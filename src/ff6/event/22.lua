@@ -108,7 +108,7 @@ local _0cc645 = ||do
 	mapFlagSet(764, false)
 	mapFlagSet(765, false)
 	_0acbaf()
-	openSelectPartyMenu(131, 0, 0)
+	openSelectPartyMenu(3, 0, true)
 	partySetActive(1)
 	_0acca4()
 	mapFlagSet(1563, false)

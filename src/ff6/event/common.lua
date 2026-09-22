@@ -305,7 +305,7 @@ end
 --	_0af59d
 _0acb9f=||do
 	_0acbaf()
-	openSelectPartyMenu(129, 0, 0)
+	openSelectPartyMenu(1, 0, true)
 	partySetActive(1)
 	_0acca4()
 	setUserControl(true)
