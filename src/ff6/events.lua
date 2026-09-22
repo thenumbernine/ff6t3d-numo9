@@ -90,10 +90,10 @@ require 'ff6.event.75'(env)		-- South Figaro: Exterior (WoB)
 require 'ff6.event.76'(env)		-- South Figaro: Inn/Relic Shop
 require 'ff6.event.77'(env)		-- South Figaro: Arsenal
 require 'ff6.event.78'(env)		-- South Figaro: Cafe
--- (no scripts) 79	South Figaro (Unused)
+-- (no scripts) require 'ff6.event.79'(env)	-- South Figaro (Unused)
 require 'ff6.event.80'(env)		-- South Figaro: Chocobo Stable
 require 'ff6.event.81'(env)		-- South Figaro: Rich Man's House
--- (no scripts) 82	South Figaro: Interior (Unused)
+-- (no scripts) require 'ff6.event.82'(env)	-- South Figaro: Interior (Unused)
 require 'ff6.event.83'(env)		-- South Figaro: Basement
 require 'ff6.event.84'(env)		-- South Figaro: Clock Room
 require 'ff6.event.85'(env)		-- South Figaro: Item Shop
@@ -102,7 +102,7 @@ require 'ff6.event.86'(env)		-- South Figaro: Other Rooms
 require 'ff6.event.88'(env)		-- South Figaro: Basement Save Point
 -- (no scripts) require 'ff6.event.89'(env)	-- South Figaro: Basement Treasure Rooms
 require 'ff6.event.91'(env)		-- South Figaro: Docks
--- (no scripts) 220	South Figaro: Docks (Unused)
+-- (no scripts) require 'ff6.event.220'(env)	-- South Figaro: Docks (Unused)
 
 -- Mt Kolts:
 require 'ff6.event.95'(env)		-- Mt. Kolts: Entrance
@@ -113,7 +113,7 @@ require 'ff6.event.97'(env)		-- Mt. Kolts: Upper Exterior
 require 'ff6.event.103'(env)	-- Mt. Kolts: Save Point
 require 'ff6.event.98'(env)		-- Mt. Kolts: Vargas' Area
 require 'ff6.event.101'(env)	-- Mt. Kolts: Exit
--- (no scripts) 99	Mt. Kolts (Unused)
+-- (no scripts) require 'ff6.event.99'(env)	-- Mt. Kolts (Unused)
 
 -- Returner's Hideout:
 require 'ff6.event.returners-hideout'(env)
@@ -139,7 +139,7 @@ require 'ff6.event.70'(env)		-- Cave to South Figaro: Turtle Room (Locke/Celes)
 -- (no scripts) require 'ff6.event.48'(env)		-- Narshe: Cave to Checkpoint (WoB)
 require 'ff6.event.49'(env)		-- Narshe: Checkpoint Cave (WoB)
 require 'ff6.event.52'(env)		-- Narshe: Moogle Cave (WoB)
--- (no scripts) 40	Narshe: Caves (Unused)
+-- (no scripts) require 'ff6.event.40'(env)	-- Narshe: Caves (Unused)
 
 -- sabin's scenerio
 require 'ff6.event.gau-dad'(env)
@@ -416,14 +416,12 @@ require 'ff6.event.12'(env)		-- Falcon: Interior
 require 'ff6.event.17'(env)		-- Falcon: Exterior (Cutscenes)
 -- (no scripts) require 'ff6.event.215'(env)	-- Blank (Falcon Flying Off)
 
---[[ TODO everything beneath this line...
-
 require 'ff6.event.413'(env)	-- Colosseum
 
 -- cyan in mt zozo
-require 'ff6.event.176'(env)	-- Mt. Zozo: Bridge
-require 'ff6.event.177'(env)	-- Mt. Zozo: Treasure Cliff
-require 'ff6.event.178'(env)	-- Mt. Zozo: Cliff to Cyan's Cave
+-- (no scripts) require 'ff6.event.176'(env)	-- Mt. Zozo: Bridge
+-- (no scripts) require 'ff6.event.177'(env)	-- Mt. Zozo: Treasure Cliff
+-- (no scripts) require 'ff6.event.178'(env)	-- Mt. Zozo: Cliff to Cyan's Cave
 require 'ff6.event.179'(env)	-- Mt. Zozo: Interior
 require 'ff6.event.180'(env)	-- Mt. Zozo: Cyan's Cave
 require 'ff6.event.181'(env)	-- Mt. Zozo: Cyan's Cliff
@@ -435,6 +433,12 @@ require 'ff6.event.208'(env)	-- Jidoor: Chadarnook's Room
 -- sabin's quest
 require 'ff6.event.127'(env)	-- Duncan's House: Exterior
 require 'ff6.event.128'(env)	-- Duncan's House: Interior
+
+-- gau's
+require 'ff6.event.353'(env)	-- Cave in the Veldt
+require 'ff6.event.131'(env)	-- Crazy Old Man's House: Exterior (WoR)
+
+--[[ TODO everything beneath this line...
 
 -- ancient castle
 require 'ff6.event.401'(env)	-- Ancient Castle: Cave
@@ -455,10 +459,6 @@ require 'ff6.event.44'(env)		-- Narshe: Moogle Cave (WoR)
 require 'ff6.event.281'(env)	-- Umaro's Cave: Other Caves
 require 'ff6.event.282'(env)	-- Umaro's Cave: Second Cave
 require 'ff6.event.283'(env)	-- Umaro's Cave: Umaro's Room
-
--- gau's
-require 'ff6.event.353'(env)	-- Cave in the Veldt
-require 'ff6.event.131'(env)	-- Crazy Old Man's House: Exterior (WoR)
 
 -- strago at fanatic's tower
 require 'ff6.event.359'(env)	-- Fanatics' Tower: 2nd Level

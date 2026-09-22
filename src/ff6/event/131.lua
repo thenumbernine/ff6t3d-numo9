@@ -1,0 +1,42 @@
+return |env|do setfenv(1, env)
+---------------- map131_ ----------------
+-- Crazy Old Man's House: Exterior (WoR)
+
+map131_start=||do
+	playSong(43)
+end
+
+map131_touch0=||do
+	if not mapFlagGet(581) or mapFlagGet(583) then return end
+	setCharSwitchFlags(0xde)
+	if not mapFlagGet(421) or not mapFlagGet(427) then return end
+
+	--_0b65a8
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 2, 2)
+	end}
+	SetPartyForCharFlag()
+	partySetChars(11, 5, 255, 255)
+	objScript{objIndex=50, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=11, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 2, 2)
+	end}
+	sleep(1)
+	return _0b65cc()
+end
+
+end	-- setfenv
