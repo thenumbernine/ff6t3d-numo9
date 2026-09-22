@@ -1578,7 +1578,20 @@ hidePyramidObject = ||print'hidePyramidObject'
 -- TODO these are worldScript, put them in their own env
 changeToShip = ||print'changeToShip'
 figaroSubmerge = ||print'figaroSubmerge'
-figaroEmerge = ||print'figaroEmerge'
+figaroEmerge = ||do
+	print'figaroEmerge'
+	-- is this where map flag 267 gets set?
+	-- in the event-script it tests 267 to determine if wer'e going to kohlingen or narshe
+	-- then the event-script clears the currently-set one
+	-- but it doesn't set the new one
+	-- soo ...
+	-- oh and it does this before calling figaroSubmerge()
+	if gameState.mapFlagGet'WoBFigaroCastleIsEast' then
+	elseif gameState.mapFlagGet'WoBFigaroCastleIsWest' then
+	else
+		print
+	end
+end
 
 -- these are vehicleScript
 changeCameraDir = |arg|print('changeCameraDir', arg)

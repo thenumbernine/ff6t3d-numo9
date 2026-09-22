@@ -66,7 +66,7 @@ end
 -- called by map61_npc5 & _0a694f (called by map61_npc5)
 local _0a695e=||do
 	dialog"There's something odd about this stratum…[CLEAR]It's as if we've bumped into something…\n[PROMPT] (Continue journey)\n[PROMPT] (Stop and explore)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			mapFlagSet(695, false)
 			mapFlagSet(623, false)
@@ -104,54 +104,56 @@ local _0a694f=|objIndex|do
 end
 
 map61_npc5=||do
-	if mapFlagGet(164) then
+	if mapFlagGet(164) then	-- in WoR
 		--_0a68dc
-		if mapFlagGet(198) then
-			--_0a68e6
-			if mapFlagGet(623) then
-				return _0a695e()
-			end
-			if not mapFlagGet(262) then
-				--_0a68fd
-				dialog"[PROMPT] (Go to Figaro?)\n[PROMPT] (Stop?)"
-				callForDialogResult(
-					||do
-						objScript{objIndex=21, block=true, cb=|objIndex|do
-							objMove(objIndex, 0, 3)
-						end}
-						dialog("Urgggh!", {bottomOfScreen=true})
-						mapFlagSet(220, false)
-						mapFlagSet(460, true)
-						setMap{mapIndex=1, dir=0, pos={0x35, 0x3a}}
-						worldScript{cb=|objIndex|do
-							objSetSpeed(objIndex, 1)
-							objSetVisible(objIndex, false)
-							figaroSubmerge()
-							objMoveDiag(objIndex, 1)
-							objMoveDiag(objIndex, 1)
-							objMoveDiag(objIndex, 1)
-							objMoveDiag(objIndex, 1)
-							objMoveDiag(objIndex, 1)
-							if mapFlagGet(205) then
-								return _0a694f(objIndex)
-							end
-							objMoveDiag(objIndex, 1)
-							objMoveDiag(objIndex, 1)
-							objMoveDiag(objIndex, 1)
-							objMoveDiag(objIndex, 1)
-							objMoveDiag(objIndex, 1)
-							objMoveDiag(objIndex, 1)
-							objMoveDiag(objIndex, 1)
-							objMoveDiag(objIndex, 1)
-							return _0a69ad(objIndex)
-						end}
-					end,
-					||do end
-				)
-				return
-			end
+		if not mapFlagGet(198) then
+			dialog"I…it was awful…"
+			return
+		end
+		--_0a68e6
+		if mapFlagGet(623) then
+			return _0a695e()
+		end
+		if not mapFlagGet(262) then
+			--_0a68fd
+			dialog"[PROMPT] (Go to Figaro?)\n[PROMPT] (Stop?)"
+			return callForDialogResult(
+				||do
+					objScript{objIndex=21, block=true, cb=|objIndex|do
+						objMove(objIndex, 0, 3)
+					end}
+					dialog("Urgggh!", {bottomOfScreen=true})
+					mapFlagSet(220, false)
+					mapFlagSet(460, true)
+					setMap{mapIndex=1, dir=0, pos={0x35, 0x3a}}
+					worldScript{cb=|objIndex|do
+						objSetSpeed(objIndex, 1)
+						objSetVisible(objIndex, false)
+						figaroSubmerge()
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						if mapFlagGet(205) then
+							return _0a694f(objIndex)
+						end
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						return _0a69ad(objIndex)
+					end}
+				end,
+				assert(Return)
+			)
+		else
 			dialog"[PROMPT] (Go to Kohlingen?)\n[PROMPT] (Stop?)"
-			callForDialogResult(
+			return callForDialogResult(
 				||do
 					objScript{objIndex=21, block=true, cb=|objIndex|do
 						objMove(objIndex, 0, 3)
@@ -185,116 +187,111 @@ map61_npc5=||do
 						return _0a6931(objIndex)
 					end}
 				end,
-				||do end
+				assert(Return)
 			)
-			return
-
 		end
-		dialog"I…it was awful…"
-		return
-	end
-	if not mapFlagGet(72) then
+	elseif not mapFlagGet(72) then
 		--_0a68d8
 		dialog"Beyond is the Figaro Castle Engine Room.\nWe're ready to leave at a moment's notice!"
-		return
+	else
+		dialog"Lots of requests this month!\nIf it's your wish, I'll take you beyond the mountains."
+		if mapFlagGet(267) then
+			dialog"[PROMPT] (Go to Kohlingen?)\n[PROMPT] (Stop?)"
+			return callForDialogResult(
+				||do
+					objScript{objIndex=21, block=true, cb=|objIndex|do
+						objMove(objIndex, 0, 3)
+					end}
+					dialog("Urgggh!", {bottomOfScreen=true})
+					mapFlagSet(267, false)
+					mapFlagSet(460, true)
+					setMap{mapIndex=0, dir=0, pos={0x40, 0x4c}}
+					worldScript{cb=|objIndex|do
+						objSetSpeed(objIndex, 1)
+						objSetVisible(objIndex, false)
+						figaroSubmerge()
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 3)
+						objMoveDiag(objIndex, 10)
+						objMoveDiag(objIndex, 10)
+						objMoveDiag(objIndex, 10)
+						objMoveDiag(objIndex, 10)
+						objMoveDiag(objIndex, 10)
+						objMoveDiag(objIndex, 10)
+					end}
+				end,
+				assert(Return)
+			)
+		else
+			--_0a684f
+			dialog"[PROMPT] (Go to Figaro?)\n[PROMPT] (Stop?)"
+			return callForDialogResult(
+				||do
+					objScript{objIndex=21, block=true, cb=|objIndex|do
+						objMove(objIndex, 0, 3)
+					end}
+					dialog("Urgggh!", {bottomOfScreen=true})
+					mapFlagSet(268, false)
+					mapFlagSet(460, true)
+					setMap{mapIndex=0, dir=0, pos={0x1f, 0x30}}
+					worldScript{cb=|objIndex|do
+						objSetSpeed(objIndex, 1)
+						objSetVisible(objIndex, false)
+						figaroSubmerge()
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 1)
+						objMoveDiag(objIndex, 6)
+						objMoveDiag(objIndex, 6)
+						objMoveDiag(objIndex, 6)
+						objMoveDiag(objIndex, 6)
+						objMoveDiag(objIndex, 6)
+						objMoveDiag(objIndex, 6)
+					end}
+				end,
+				assert(Return)
+			)
+		end
 	end
-	dialog"Lots of requests this month!\nIf it's your wish, I'll take you beyond the mountains."
-	if not mapFlagGet(267) then
-		--_0a684f
-		dialog"[PROMPT] (Go to Figaro?)\n[PROMPT] (Stop?)"
-		callForDialogResult(
-			||do
-				objScript{objIndex=21, block=true, cb=|objIndex|do
-					objMove(objIndex, 0, 3)
-				end}
-				dialog("Urgggh!", {bottomOfScreen=true})
-				mapFlagSet(268, false)
-				mapFlagSet(460, true)
-				setMap{mapIndex=0, dir=0, pos={0x1f, 0x30}}
-				worldScript{cb=|objIndex|do
-					objSetSpeed(objIndex, 1)
-					objSetVisible(objIndex, false)
-					figaroSubmerge()
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 1)
-					objMoveDiag(objIndex, 6)
-					objMoveDiag(objIndex, 6)
-					objMoveDiag(objIndex, 6)
-					objMoveDiag(objIndex, 6)
-					objMoveDiag(objIndex, 6)
-					objMoveDiag(objIndex, 6)
-				end}
-			end,
-			||do end
-		)
-		return
-	end
-	dialog"[PROMPT] (Go to Kohlingen?)\n[PROMPT] (Stop?)"
-	callForDialogResult(
-		||do
-			objScript{objIndex=21, block=true, cb=|objIndex|do
-				objMove(objIndex, 0, 3)
-			end}
-			dialog("Urgggh!", {bottomOfScreen=true})
-			mapFlagSet(267, false)
-			mapFlagSet(460, true)
-			setMap{mapIndex=0, dir=0, pos={0x40, 0x4c}}
-			worldScript{cb=|objIndex|do
-				objSetSpeed(objIndex, 1)
-				objSetVisible(objIndex, false)
-				figaroSubmerge()
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 3)
-				objMoveDiag(objIndex, 10)
-				objMoveDiag(objIndex, 10)
-				objMoveDiag(objIndex, 10)
-				objMoveDiag(objIndex, 10)
-				objMoveDiag(objIndex, 10)
-				objMoveDiag(objIndex, 10)
-			end}
-		end,
-		||do end
-	)
 end
 
 map61_npc6 = assert(map59_npc10)
@@ -388,25 +385,21 @@ map61_start=||do
 			repeat
 				objMove(objIndex, 2, 2)
 				repeat
-					repeat
-						repeat
-							objMove(objIndex, 3, 3)
-							sleep(2/15)
-							objMove(objIndex, 3, 3)
-							sleep(2/15)
-							objSetDir(objIndex, 2)
-							sleep(4/15)
-							objMove(objIndex, 1, 8)
-							objMove(objIndex, 1, 1)
-							sleep(2/15)
-							objMove(objIndex, 1, 3)
-							sleep(2/15)
-							objSetDir(objIndex, 2)
-							sleep(4/15)
-							objMove(objIndex, 3, 6)
-						until math.random() < .5
-					until math.random() < .5
-				until math.random() < .5
+					objMove(objIndex, 3, 3)
+					sleep(2/15)
+					objMove(objIndex, 3, 3)
+					sleep(2/15)
+					objSetDir(objIndex, 2)
+					sleep(4/15)
+					objMove(objIndex, 1, 8)
+					objMove(objIndex, 1, 1)
+					sleep(2/15)
+					objMove(objIndex, 1, 3)
+					sleep(2/15)
+					objSetDir(objIndex, 2)
+					sleep(4/15)
+					objMove(objIndex, 3, 6)
+				until math.random() < 1/8
 				objMove(objIndex, 0, 2)
 				objSetDir(objIndex, 2)
 				sleep(16/15)

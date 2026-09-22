@@ -58,7 +58,9 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	MagitekResearchLab_CraneBattle = 107,
 	-- 118 affects Narshe, affects dialog incl Lone Wolf
 	inWoR = 164,
-	WoBFigaroCastleIsEast = 267,
+
+	WoBFigaroCastleIsEast = 267,		-- aka next to Narshe
+	WoBFigaroCastleIsWest = 268,		-- aka next to Kohlingen
 
 	partyCount = 292,
 	partyCount_notEmpty = 292,
