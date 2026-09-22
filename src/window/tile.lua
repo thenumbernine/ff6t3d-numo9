@@ -1,3 +1,7 @@
+local colors = require 'util'.colors
+local dirIndexForName = require 'util'.dirIndexForName
+local dirForIndex = require 'util'.dirForIndex
+
 local Window = require 'window'
 
 --[[

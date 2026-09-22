@@ -1,3 +1,5 @@
+local colors = require 'util'.colors
+
 local TileWindow = require 'window.tile'
 
 --[[

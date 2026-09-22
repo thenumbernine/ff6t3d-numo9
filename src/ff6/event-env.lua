@@ -1561,6 +1561,12 @@ end
 openSelectPartyMenu = |numParties, eventIndex, reset|do
 	print('openSelectPartyMenu', numParties, eventIndex, reset)
 	-- based on charAvail
+	local ChoosePartyWindow = require 'ff6.choosepartywindow'
+	ChoosePartyWindow{
+		numParties = numParties,
+		eventIndex = eventIndex,
+		reset = reset,
+	}:doModal()
 end
 
 openColosseumMenu = ||print('openColosseumMenu')

@@ -1,6 +1,9 @@
 local vec2 = require 'vec.vec2'
+local jobs = require 'jobs'
 local Window = require 'window'
 local UI = require 'ui'
+local Army = require 'army'
+local skills = require 'skills'
 
 local padright = |s,n,ch| (s..(ch or ' '):rep(n-#s))
 
@@ -17,6 +20,7 @@ end
 
 UnitWindow.refresh = |:|do
 	local client = self.client
+	local drawJob = self.client.drawJob
 	local ent = self!.ent
 	local entArmy = ent!.army
 	local lines = table()

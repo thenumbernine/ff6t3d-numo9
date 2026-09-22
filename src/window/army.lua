@@ -30,6 +30,7 @@ end
 
 ArmyWindow.refresh = |:|do
 	local client = self.client
+	local drawJob = self.client.drawJob
 	local army = self.currentArmy
 	-- hmm TODO how to insert a preview sprite next to each character's name ...
 	-- with a few blank unselectable lines?

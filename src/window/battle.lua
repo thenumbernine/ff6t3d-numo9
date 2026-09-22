@@ -1,6 +1,11 @@
 local vec2 = require 'vec.vec2'
+local matpush = require 'numo9.matstack'.push
+local matpop = require 'numo9.matstack'.pop
+local fork = require 'util'.fork
+local dirNameForIndex = require 'util'.dirNameForIndex
 local Window = require 'window'
 local UI = require 'ui'
+local skills = require 'skills'
 
 -- used by army.lua
 -- has to be a subclass for detection's sake
@@ -40,6 +45,8 @@ BattleWindow.refresh = |:|do
 	if self.conciseStatsWin then
 		self.conciseStatsWin:close()
 	end
+
+	local drawJob = self.client.drawJob
 	self.conciseStatsWin = Window{
 		client = client,
 		noInteraction = true,

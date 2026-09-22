@@ -9,6 +9,7 @@ end
 
 PartyWindow.refresh = |:|do
 	local client = self.client
+	local drawJob = client.drawJob
 	local lines = table()
 	local armyIndex = client.armies:find(client.army)
 	if not armyIndex then

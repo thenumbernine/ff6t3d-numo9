@@ -1,28 +1,18 @@
-local class = require 'ext.class'
-local vec2 = require 'vec.vec2'
-local box2 = require 'vec.box2'
-local matpush = require 'numo9.matstack'.push
-local matpop = require 'numo9.matstack'.pop
 local Lights = require 'numo9.lights'
 local ClientAbs = require 'clientabs'
-local jobs = require 'jobs'
 local View = require 'view'
 local Threads = require 'ext.threads'
 local dt = require 'util'.dt
 local threads = require 'util'.threads
 local fork = require 'util'.fork
-local join = require 'util'.join
-local sleep = require 'util'.sleep
 local colors = require 'util'.colors
 local dirIndexForName = require 'util'.dirIndexForName
 local dirForIndex = require 'util'.dirForIndex
-local dirNameForIndex = require 'util'.dirNameForIndex
 local animGetFrame = require 'anim'.animGetFrame
 local anims = require 'anims'
 local Battle = require 'battle'	-- for Battle.battles
 local Window = require 'window'
 local Army = require 'army'
-local skills = require 'skills'
 
 -- I'm writing and reading .size and .bbox to this between main.lua and window.lua ...
 local UI = require 'ui'
@@ -34,8 +24,11 @@ useCullFace = true
 local epsilon = 1e-7
 
 
+local Client = ClientAbs:subclass()
+
+-- static method
 -- used a lot by the window system
-local drawJob = |job, x,y, seq, palBlob, palOfs|do
+Client.drawJob = |job, x,y, seq, palBlob, palOfs|do
 	if not job then return end
 	local frame = animGetFrame(
 		anims[job.sprite],
@@ -61,9 +54,6 @@ local drawJob = |job, x,y, seq, palBlob, palOfs|do
 
 	poke(ramaddr'paletteBlobIndex', 0)
 end
-
-
-local Client = ClientAbs:subclass()
 
 -- terminology ... this should be 'group' or 'team' or 'party' or idk...
 -- this is 4 practically in BattleEnt,
