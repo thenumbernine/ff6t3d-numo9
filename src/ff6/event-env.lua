@@ -1558,12 +1558,9 @@ openShopMenu = |shopIndex|do
 	win:doModal()
 end
 
---[[
-arg0 = byte, bits 0-2 are the party, bit 7 = whether to reset
-arg2:arg1 = word = 'eventObjects' lookup
---]]
 openSelectPartyMenu = |numParties, eventIndex, reset|do
 	print('openSelectPartyMenu', numParties, eventIndex, reset)
+	-- based on charAvail
 end
 
 openColosseumMenu = ||print('openColosseumMenu')

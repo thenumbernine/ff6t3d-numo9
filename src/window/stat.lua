@@ -1,0 +1,95 @@
+local Window = require 'window'
+local UI = require 'ui'
+
+local shorthandStat = {
+	level = 'Lv. ',
+	exp = 'Exp.',
+	hpMax = 'HP  ',
+	mpMax = 'MP  ',
+	speed = 'Spd.',
+	physPower = 'Atk.',
+	physDefense = 'Def.',
+	hitChance = 'Hit%',
+	physEvade = 'Ev.%',
+}
+
+local StatWindow = Window:subclass()
+
+StatWindow.init = |:, args| do
+	StatWindow.super.init(self, args)
+	self.pos.x = UI.size.x / 2
+	self.size.x = UI.size.x / 2
+	self:refreshBorder()
+	self:refresh()
+end
+
+StatWindow.noInteraction = true
+
+StatWindow.refresh = |:, field, equip|do
+	local ent = self.ent
+	if not ent then return end
+	local recordStats = |dest|do
+		local stats = table()
+		if ent.statFields then
+			for _,field in ipairs(ent.statFields) do
+				stats[field] = ent:stat(field)
+			end
+		end
+		return stats
+	end
+	local currentStats = recordStats()
+	local equipStats
+	if field then
+		local lastEquip = ent[field]
+		ent[field] = equip
+		equipStats = recordStats()
+		ent[field] = lastEquip
+	end
+
+	local lines = table()
+	lines:insert(ent.name)
+	if ent.statFields then
+		for _,field in ipairs(ent.statFields) do
+			if field ~= 'hp'
+			and field ~= 'mp'
+			then
+				local fieldName = shorthandStat[field] or field
+				local value = currentStats[field]
+				if equipStats and equipStats[field] then
+					local dif = equipStats[field] - currentStats[field]
+					if dif ~= 0 then
+						local sign = dif>0 and'+'or''
+						value = '('..sign..dif..') '..value
+					end
+				end
+				--if self.client.army.battle then
+					if field == 'hpMax' then
+						value = ent.hp..'/'..value
+					elseif field == 'mpMax' then
+						value = ent.mp..'/'..value
+					end
+				--end
+				local s = value..' - '..fieldName
+				lines:insert(s)
+			end
+		end
+	end
+
+	if ent.attributes and #ent.attributes > 0 then
+		lines:insert('attributes: '..ent.attributes:mapi(|v| v.name):concat', ')
+	end
+
+	local gold = ent.client?.gold
+	if gold then
+		lines:insert(tostring(gold)..' - gold')
+	end
+
+
+	self:setLines(lines)
+
+	self.pos.x = UI.size.x / 2
+	self.size.x = UI.size.x / 2
+	self:refreshBorder()
+end
+
+return StatWindow

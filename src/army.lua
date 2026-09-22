@@ -106,7 +106,8 @@ Army.beginBattle = |:,battle|do
 	local client = self.client
 	local Client = require 'client'
 	if Client:isa(client) then
-		self.battleWin = Client.BattleWindow{client = client}
+		local BattleWindow = require 'window.battle'
+		self.battleWin = BattleWindow{client = client}
 	end
 end
 Army.endBattle = |:|do
