@@ -116,12 +116,11 @@ end
 map221_npc14=||do
 	if not mapFlagGet(475) then
 		dialog"Rusted shut."
-		return
+	else
+		dialog"Rust dissolved."
+		deleteObj(30)
+		mapFlagSet(854, false)
 	end
-	--_0a95be
-	dialog"Rust dissolved."
-	deleteObj(30)
-	mapFlagSet(854, false)
 end
 
 map221_touch0=map221_touch4:=||do

@@ -329,6 +329,16 @@ giveItem = |item|do
 	gameState.client:addItem(item)
 end
 
+giveEsper = |esperIndex|do
+	esperIndex -= 54	-- because in-script they are +54 idk why
+	giveItem(256+esperIndex)
+end
+
+takeEsper = |esperIndex|do
+	esperIndex -= 54	-- because in-script they are +54 idk why
+	takeItem(256+esperIndex)
+end
+
 -- maybe this is the variable that really determines whether the view tracks the party or not?
 setUserControl = |value|do
 print('setUserControl', value)
