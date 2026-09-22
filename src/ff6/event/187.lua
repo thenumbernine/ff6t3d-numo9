@@ -2,6 +2,14 @@ return |env|do setfenv(1, env)
 ---------------- map187_ ----------------
 -- Nikeah: Docks
 
+-- here only
+local _0a8cef=||do
+	fadeOutSong{speed=64}
+	mapFlagSet(460, true)
+	waitForSPC{port=3}
+	playSong(58)
+end
+
 -- TODO docks.lua?
 map187_npc0=||do
 	if mapFlagGet(164) then

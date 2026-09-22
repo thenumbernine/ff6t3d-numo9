@@ -803,16 +803,11 @@ objMove = |objIndex, ff6dir, dist| do
 	local obj = getObj(objIndex)
 	if not obj then return end
 	local v = dirForIndex[obj.dirIndex]
-	--[[ skipping pathfinding so ...
-	obj:walkTo((obj.standPos + v * dist):unpack())
-	--]]
-	-- [[
 	obj:walkAlongPath(
 		range(0,dist):mapi(
 			|i| obj.standPos + v * i
 		)
 	)
-	--]]
 end
 
 local diags = {
@@ -1576,10 +1571,13 @@ figaroSubmerge = ||print'figaroSubmerge'
 figaroEmerge = ||print'figaroEmerge'
 
 -- these are vehicleScript
-vehicleMove = |dir, dist|print('vehicleMove', dir, dist)
-unknown_c0 = |arg|print('unknown_c0', arg)
-changeCameraDir = |arg|print('unknown_c0', arg)
+changeCameraDir = |arg|print('changeCameraDir', arg)
 changeMoveDir = |arg|print('changeMoveDir', arg)
+-- what is dir? looks like bitflags...
+vehicleMove = |dir, dist|do
+	print('vehicleMove', dir, dist)
+end
+unknown_c0 = |arg|print('unknown_c0', arg)
 changeDirC3 = |arg|print('changeDirC3', arg)
 changeDirC4 = |arg|print('changeDirC4', arg)
 airshipSetAlt = |alt|print('airshipSetAlt', alt)
@@ -1625,7 +1623,16 @@ vehicleScript=|args|do
 	if objIndex == 255 then
 		print'!!!!!!!!!! FIXME worldScript has bad objIndex !!!!!!!!!!'
 	end
+
+	-- make sure view is on manual
+	local pushScreenLocked = gameState.screenLocked
+	gameState.screenLocked = true
+	gameState.refreshClientControl()
+
 	args!.cb(objIndex)
+
+	gameState.screenLocked = pushScreenLocked
+	gameState.refreshClientControl()
 end
 
 -- this should be for setting event-env back when in worldScript or vehicleScript

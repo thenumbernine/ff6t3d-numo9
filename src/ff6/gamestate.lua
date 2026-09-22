@@ -51,6 +51,8 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	Narshe_SecretEntrance = 32,
 	Narshe_BanonElder = 33,
 
+	CrescentMountain_DivingHelmetFound = 65,
+
 	FigaroCastle_SabinWandering = 72,
 	-- 93 affects Narshe
 	MagitekResearchLab_CraneBattle = 107,
@@ -74,6 +76,12 @@ local mapFlagIndex = gameState.mapFlagIndex := {
 	howToRideChocobo = 308,
 
 	ImperialCamp_Scene1 = 337,
+
+	-- if these are set then diving helmet stuff is skipped
+	--388 searching for Gau's shiny treasure touch0
+	--389 searching for Gau's shiny treasure touch1
+	--390 searching for Gau's shiny treasure touch2
+	--379 searching for Gau's shiny treasure touch3
 
 	charSwitchFlags = 416,		-- 16 flags, 416-431 - used in charSwitch() based on which characters are present
 	charSwitch_terra = 416,
@@ -780,6 +788,15 @@ end
 			--e.vehicle?
 			e.eventVehicle = setMapVehicleNames[args.vehicle]
 			e.vehicleHideRider = false	-- right?
+		end
+	else
+		-- in vehicleScript, a setMap to a non-world-map will clear the airship-vehicle-state ...
+		for _,e in ipairs(client.army.ents) do
+			if e.eventVehicle == 'airship'
+			or e.eventVehicle == 'raft'
+			then
+				e.eventVehicle = nil
+			end
 		end
 	end
 

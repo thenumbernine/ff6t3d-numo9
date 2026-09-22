@@ -45,6 +45,10 @@ enemyFormationSlot = range(0,5):mapi(|i| ({}, i)):setmetatable(nil)
 characterFormationSlot = range(0,3):mapi(|i| ({}, i)):setmetatable(nil)
 
 
+-- these are run by monster #370, which is Gau when he pops in from the Veldt
+addGauToParty = ||print'addGauToParty'
+sendGauToVeldt = ||print'sendGauToVeldt'
+
 -- [[ battle-env stuff, runs on a separate script cmdset
 local battleEventEnv = {}
 do
