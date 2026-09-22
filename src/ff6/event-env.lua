@@ -1596,11 +1596,6 @@ figaroEmerge = ||do
 	-- but it doesn't set the new one
 	-- soo ...
 	-- oh and it does this before calling figaroSubmerge()
-	if gameState.mapFlagGet'WoBFigaroCastleIsEast' then
-	elseif gameState.mapFlagGet'WoBFigaroCastleIsWest' then
-	else
-		print
-	end
 end
 
 -- these are vehicleScript
