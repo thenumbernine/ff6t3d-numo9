@@ -791,15 +791,7 @@ end
 			e.eventVehicle = setMapVehicleNames[args.vehicle]
 			e.vehicleHideRider = false	-- right?
 		end
-	else
-		-- in vehicleScript, a setMap to a non-world-map will clear the airship-vehicle-state ...
-		for _,e in ipairs(client.army.ents) do
-			if e.eventVehicle == 'airship'
-			or e.eventVehicle == 'raft'
-			then
-				e.eventVehicle = nil
-			end
-		end
+		-- but don't clear airship/raft here, because too often in the script it'll set vehicle then setmap (without vehicle)
 	end
 
 	if args.showDestName

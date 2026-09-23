@@ -490,21 +490,21 @@ end
 -- it usually come right after objSetVisible on 49, 50, 51, 52
 updateParty=||do
 print('updateParty')
-	--[[ maybe this reveal-all's?
-	it's called in tritoch cave right before changing to arvis' house
-	it's called in arvis' house after showing the dogs outside
-	but it's called in lete river after calling objSetVisible 49/50/51/52 to true/false/false/false
-	so in that case it is bad to reset visibility of the team
-
-	but looks like the disasm says chars not used are removed from map
-	so .... use .scriptDeleted?
-	hmm actually the narshe script manually deletes unused characters after selection, hmm
-	so maybe this should clear all char del flags?
-
-	ok this is gonna un-delete chars, argument is because everything8215's event-cmd $47 `update_party` calls `GetTopChar` which I think does this?
-	--]]
 	for _,e in ipairs(gameState.client.army.ents) do
-		e.hidden = false
+		--[[
+		it's called in tritoch cave right before changing to arvis' house
+		it's called in arvis' house after showing the dogs outside
+		but it's called in lete river after calling objSetVisible 49/50/51/52 to true/false/false/false
+		so in that case it is bad to reset visibility of the team
+		--]]
+		--e.hidden = false
+		--[[
+		but looks like the disasm says chars not used are removed from map
+		so .... use .scriptDeleted?
+		hmm actually the narshe script manually deletes unused characters after selection, hmm
+		so maybe this should clear all char del flags?
+		ok this is gonna un-delete chars, argument is because everything8215's event-cmd $47 `update_party` calls `GetTopChar` which I think does this?
+		--]]
 		e.scriptDeleted = false
 	end
 end
@@ -1676,9 +1676,13 @@ vehicleScript=|args|do
 	gameState.screenLocked = pushScreenLocked
 	gameState.refreshClientControl()
 
-	-- TODO I have setMap on non-vehicle clear vehicles airship and raft ...
-	--  because those are set via setMap from vehicleScripts ...
-	-- should I just clear vehicles here instead?
+	for _,e in ipairs(gameState.client.army.ents) do
+		if e.eventVehicle == 'airship'
+		or e.eventVehicle == 'raft'
+		then
+			e.eventVehicle = nil
+		end
+	end
 end
 
 -- this should be for setting event-env back when in worldScript or vehicleScript
