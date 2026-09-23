@@ -57,7 +57,7 @@ TileWindow.update = |:|do
 			and self.cursorPos.y < stage.size.y
 			then
 				-- move down until solid
-				while self.cursorPos.z > 0 do
+				while self.cursorPos.z > -1 do
 					local blockType = stage:getBlockType(self.cursorPos:unpack())
 					if blockType and not blockType.solid then
 						self.cursorPos.z -= 1
@@ -75,9 +75,9 @@ TileWindow.update = |:|do
 					end
 				end
 				-- and now step back down
-				if self.cursorPos.z > 0 then self.cursorPos.z -= 1 end
+				if self.cursorPos.z > -1 then self.cursorPos.z -= 1 end
 			else
-				self.cursorPos.z = 0
+				self.cursorPos.z = -1
 			end
 
 			self:onMove()

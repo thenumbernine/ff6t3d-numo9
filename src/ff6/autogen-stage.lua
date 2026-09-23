@@ -9,7 +9,7 @@ local AutogenStage = Stage:subclass()
 
 AutogenStage.initData = |:, args|do
 	-- vec3 to be voxelmap-stage-compat
-	self.size = args!.size -> (|size| vec3(size![1], size![2], 1))
+	self.size = args!.size -> (|size| vec3(size![1], size![2], 0))
 	self.aux = mapAuxInfo![1+self!.originalIndex]
 	if #self.aux == 0 then
 		print('!!! WARNING !!! AutogenStage mapIndex='..tostring(self.originalIndex)..' has no layers, nothing will be drawn')

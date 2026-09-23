@@ -934,26 +934,13 @@ Battle.calcMovementTiles = |:, args| do
 					and tile.movesLeft >= horzDist
 					then
 						for z=-1,stage.size.z-1 do
-							if (
-								z == -1
-								and (x < 0 or x >= stage.size.x or y < 0 or y >= stage.size.y)
-							) or (
-								z >= 0
-								and stage:canStand(x,y,z)
-							)
-							then
+							if stage:canStand(x,y,z) then
 								local vertDist = math.abs(z - tile.pos.z)
 								if vertDist <= vert then
-									local nexttile = {
-										pos = vec3(x,y,z),
-										path = table(tile!.path),
-										movesLeft = tile.movesLeft - horzDist,
-									}
-									nexttile.path:insert(nexttile.pos:clone())
+									local nextpos = vec3(x,y,z)
 
 									local occluded = false
 									if occludeEnemies then
-print('len', #nexttile.path, 'testing occluded at', nexttile.pos)
 										-- if there is an enemy on this tile then don't add it.
 										for _,army in ipairs(armies) do
 											if army ~= currentArmy
@@ -966,7 +953,7 @@ print('len', #nexttile.path, 'testing occluded at', nexttile.pos)
 													if not ent.removeMe
 													and not ent:hasAttribute'RemovedFromBattle'
 													and ent.hp ~= 0
-													and ent.standPos == nexttile.pos
+													and ent.standPos == nextpos
 													then
 														occluded = true
 														break
@@ -975,16 +962,21 @@ print('len', #nexttile.path, 'testing occluded at', nexttile.pos)
 												if occluded then break end
 											end
 										end
-print('...got', occluded)
 									end
 
-									local compareTiles = |a,b| a.pos == b.pos
 
+									local findNextPos = |oldTile| oldTile.pos == nextpos
 									if not occluded
-									and not oldTiles:findi(nexttile, compareTiles)
-									and not lastNewTiles:findi(nexttile, compareTiles)
-									and not newTiles:findi(nexttile, compareTiles)
+									and not oldTiles:findi(nil, findNextPos)
+									and not lastNewTiles:findi(nil, findNextPos)
+									and not newTiles:findi(nil, findNextPos)
 									then
+										local nexttile = {
+											pos = nextpos,
+											path = table(tile!.path),
+											movesLeft = tile.movesLeft - horzDist,
+										}
+										nexttile.path:insert(nexttile.pos:clone())
 										newTiles:insert(nexttile)
 									end
 								end
@@ -1045,9 +1037,9 @@ Battle.calcTargetingTiles = |:, args|do
 				if x < 0 or x >= stage.size.x or y < 0 or y >= stage.size.y then
 					tiles:insert(vec3(x,y,-1))
 				else
-					for z=0,stage.size.z-1 do
+					for z=-1,stage.size.z-1 do
 						local tileHeight = stage:getSurfaceZ(x,y,z)
-						if math.abs(tileHeight - startZ) <= vert then
+						if tileHeight and math.abs(tileHeight - startZ) <= vert then
 							tiles:insert(vec3(x,y,z))
 						end
 					end
