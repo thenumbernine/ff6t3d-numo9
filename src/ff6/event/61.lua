@@ -44,6 +44,16 @@ local _0a69ad=|objIndex|do	-- worldScript
 	objMoveDiag(objIndex, 1)
 	objMoveDiag(objIndex, 1)
 	objMoveDiag(objIndex, 1)
+
+	-- TODO this didn't decode, so decoding it manually
+	-- has to do with figaroEmerge and return being the same 0xfe command
+	-- and that probably means I need to track figaroSubmerge() state when interpreting it...
+	figaroEmerge()
+	setMap{mapIndex=61, dir=0, zUpper=true, pos={6, 34}, setParentMap=true}
+	mapFlagSet(460, false)
+	dialog"Next stop, South Figaro.\nWatch your step!"
+	mapFlagSet(262, true)
+	mapFlagSet(697, true)
 end
 
 -- called by map61_npc5
@@ -61,6 +71,14 @@ local _0a6931=|objIndex|do	-- worldScript
 	objMoveDiag(objIndex, 3)
 	objMoveDiag(objIndex, 3)
 	objMoveDiag(objIndex, 3)
+
+	-- TODO figaroEmerge() decode bug ...
+	figaroEmerge()
+	setMap{mapIndex=61, dir=0, zUpper=true, pos={6, 34}, setParentMap=true}
+	mapFlagSet(460, false)
+	dialog"Next stop, Kohlingen!\nWatch your step!"
+	mapFlagSet(220, true)
+	mapFlagSet(697, false)
 end
 
 -- called by map61_npc5 & _0a694f (called by map61_npc5)
@@ -104,6 +122,7 @@ local _0a694f=|objIndex|do
 end
 
 map61_npc5=||do
+	--_0a682f
 	if mapFlagGet(164) then	-- in WoR
 		--_0a68dc
 		if not mapFlagGet(198) then
@@ -238,7 +257,16 @@ map61_npc5=||do
 						objMoveDiag(objIndex, 10)
 						objMoveDiag(objIndex, 10)
 						objMoveDiag(objIndex, 10)
+
+-- TODO here should be ... (but didn't decode...)
+-- TODO ... looks like world-script 'return' keeps decoding the event-script
+						figaroEmerge()
+						setMap{mapIndex=61, zUpper=true, dir=0, pos={6, 34}, setParentMap=true}
 					end}
+					mapFlagSet(460, false)
+					dialog"Next stop, Kohlingen!\nWatch your step!"
+					mapFlagSet(268, true)
+
 				end,
 				assert(Return)
 			)
@@ -286,7 +314,15 @@ map61_npc5=||do
 						objMoveDiag(objIndex, 6)
 						objMoveDiag(objIndex, 6)
 						objMoveDiag(objIndex, 6)
+
+-- TODO here should be ... (but didn't decode...)
+						figaroEmerge()
+						setMap{mapIndex=61, zUpper=true, dir=0, pos={6, 34}, setParentMap=true}
 					end}
+					mapFlagSet(460, false)
+					dialog"Next stop, South Figaro.\nWatch your step!"
+					mapFlagSet(267, true)
+
 				end,
 				assert(Return)
 			)
