@@ -939,45 +939,44 @@ Battle.calcMovementTiles = |:, args| do
 								if vertDist <= vert then
 									local nextpos = vec3(x,y,z)
 
-									local occluded = false
-									if occludeEnemies then
-										-- if there is an enemy on this tile then don't add it.
-										for _,army in ipairs(armies) do
-											if army ~= currentArmy
-											and not currentArmy?:isFriends(army)
-											then
-												for _,ent in ipairs(army.ents) do
-													-- should RemovedFromBattle ents block other ents?
-													-- - yes cuz they will reappear?
-													-- - no cuz they are removed from the battle?
-													if not ent.removeMe
-													and not ent:hasAttribute'RemovedFromBattle'
-													and ent.hp ~= 0
-													and ent.standPos == nextpos
-													then
-														occluded = true
-														break
-													end
-												end
-												if occluded then break end
-											end
-										end
-									end
-
-
-									local findNextPos = |oldTile| oldTile.pos == nextpos
-									if not occluded
-									and not oldTiles:findi(nil, findNextPos)
+									local findNextPos = |tile| tile.pos == nextpos
+									if not oldTiles:findi(nil, findNextPos)
 									and not lastNewTiles:findi(nil, findNextPos)
 									and not newTiles:findi(nil, findNextPos)
 									then
-										local nexttile = {
-											pos = nextpos,
-											path = table(tile!.path),
-											movesLeft = tile.movesLeft - horzDist,
-										}
-										nexttile.path:insert(nexttile.pos:clone())
-										newTiles:insert(nexttile)
+										local occluded = false
+										if occludeEnemies then
+											-- if there is an enemy on this tile then don't add it.
+											for _,army in ipairs(armies) do
+												if army ~= currentArmy
+												and not currentArmy?:isFriends(army)
+												then
+													for _,ent in ipairs(army.ents) do
+														-- should RemovedFromBattle ents block other ents?
+														-- - yes cuz they will reappear?
+														-- - no cuz they are removed from the battle?
+														if not ent.removeMe
+														and not ent:hasAttribute'RemovedFromBattle'
+														and ent.hp ~= 0
+														and ent.standPos == nextpos
+														then
+															occluded = true
+															break
+														end
+													end
+													if occluded then break end
+												end
+											end
+										end
+										if not occluded then
+											local nexttile = {
+												pos = nextpos,
+												path = table(tile!.path),
+												movesLeft = tile.movesLeft - horzDist,
+											}
+											nexttile.path:insert(nextpos:clone())
+											newTiles:insert(nexttile)
+										end
 									end
 								end
 							end

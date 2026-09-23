@@ -1763,21 +1763,13 @@ changeSpritePalette=|args|do
 end
 
 
-eventThreads = table()
+-- key = thread, value = true
+eventThreads = {}
 
 -- returns true/false if any eventThreads are running
 -- TODO can I now use mapFlagGet(mapFlagIndex.mapEventRunning)
 eventIsRunning = ||do
-	-- remove dead threads as we go...
-	for i=#eventThreads,1,-1 do
-		local th = eventThreads[i]
-		if coroutine.status(th) == 'dead' then
-			eventThreads:remove(i)
-		else
-			-- found a not-dead eventThread ...
-			return true
-		end
-	end
+	return not not next(eventThreads)
 end
 
 --[[
@@ -1786,7 +1778,10 @@ set the in-event flag accordingly
 --]]
 addEventThread=|func|do
 	assert.type(func, 'function')
-	local th = fork(||do
+	return fork(||do
+		local th = coroutine.running()
+print('starting runEvent with #eventThreads==', #table.keys(eventThreads))
+		eventThreads[th] = true
 		if not mapFlagGet(mapFlagIndex.mapEventRunning) then
 			-- if we're the first to enter event-script then set our mapPartyChars to our current party ... right?
 			mapPartyChars = table(gameState.partyCharIndexes[gameState.currentPartyIndex])
@@ -1808,7 +1803,14 @@ addEventThread=|func|do
 		scriptStartUserControl()
 
 		-- only if it's the last event ...
-		if #eventThreads == 1 then
+		eventThreads[th] = nil
+print('ending runEvent with #eventThreads==', #table.keys(eventThreads))
+		-- wait why would this be 0?
+		-- it should still be in eventThreads at this point...
+		-- unless there are no yield()'s in the function, then it would be added and run immediately...?
+		-- sure enough
+		-- if a script has animation then this will be 1 when it ends
+		if not next(eventThreads) then
 			mapFlagSet(mapFlagIndex.mapEventRunning, false, true)
 
 			-- after-script reveal-all so we can watch follow-ents
@@ -1823,8 +1825,6 @@ addEventThread=|func|do
 			mapPartyChars = nil
 		end
 	end)
-	eventThreads:insert(th)
-	return th
 end
 
 -- here and in ff6/scene.lua's mainThread ...
