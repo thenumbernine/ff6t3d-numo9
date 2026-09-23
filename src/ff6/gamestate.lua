@@ -781,6 +781,7 @@ end
 	-- always show party on setMap? nah, intro cutscene change to narshe shows your party there
 	-- only on entrance?  leave alone otherwise?
 	-- or only on entrance, and don't touch otherwise?
+	--[=[
 	for _,e in ipairs(client.army.ents) do
 		-- trying to go by GetTopChar behavior ...
 		-- (trying to get terra to reveal between the "open the door" map change
@@ -793,12 +794,30 @@ end
 				-- TODO only if there's no map start event
 				e.hidden = false
 			else
-			--]]
-				-- script-based, hide non leaders
 				e.hidden = e ~= e.army.leader
-			--end
+			end
+			--]]
+			--[[
+			-- script-based, hide non leaders
+			-- hmm, when terra locke and edgar leave figaro castle on chocobo, it is pointing to here as to why terra and locke are still hidden.
+			e.hidden = e ~= e.army.leader
+			--]]
+			-- [[ but terra and arvis knock on door, it hides terra, then it sets map back and hides all but leader...
+			-- ...implying the setmap revealed terra (and maybe the rest of the party)
+			e.hidden = false
+			--]]
 		end
 	end
+	--]=]
+	-- [=[ this can't be the condition...
+	if not args.async then
+		for _,e in ipairs(client.army.ents) do
+			if not e.scriptDeleted then
+				e.hidden = e ~= e.army.leader
+			end
+		end
+	end
+	--]=]
 
 	if args.vehicle then
 		-- set on the leader?

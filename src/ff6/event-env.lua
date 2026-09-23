@@ -290,7 +290,9 @@ print('charSetParty', charIndex, partyIndex)
 		end
 	end
 	--]]
-	-- [[ just make it visible?
+	--[[ just make it visible?
+	-- helps with locke&terra intro
+	-- but bad with vicks&wedge intro, it reveals them...
 	if partyIndex == 4 then
 		char.scriptDeleted = true
 		--char.hidden = false

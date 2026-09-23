@@ -65,6 +65,7 @@ clients = {}	-- key = connID
 onconnect=|connID|do
 	local Client = require 'client'
 	local client = Client()
+	_G.client = client	-- global shorthand for most-recent-client
 	clients[connID] = client
 
 	-- TODO test persist file for contents to see if theres a file to load
