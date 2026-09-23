@@ -90,18 +90,6 @@ function ChoosePartyWindow:refresh()
 				local newParty = self.newParties[partyIndex]
 				for _,charIndex in ipairs(newParty) do
 					eventEnv.charSetParty(charIndex, partyIndex)
-
-					-- un-delete them too
-					-- TODO hmm
-					-- after zozo
-					--- openSelectPartyMenu()
-					-- then deleteObj() all chars
-					-- then updateParty()
-					-- ... does updateParty do this?
-					local ch = gameState.characters[1+charIndex]
-					if ch then
-						ch.scriptDeleted = false
-					end
 				end
 			end
 			self:close()

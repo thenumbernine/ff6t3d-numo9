@@ -378,41 +378,37 @@ local charEntGetIndex=|e|(
 )
 
 setCharSwitchFlags=|cond|do
+	print('setCharSwitchFlags', cond)
 	for i=0,15 do
-		mapFlagSet(mapFlagIndex.charSwitchFlags+i, false)
+		mapFlagSet(mapFlagIndex.charSwitchFlags+i, false, true)
 	end
 	if cond == 0xde then
 	--0xde = all characters in the current active party.
 		for _,charIndex in ipairs(gameState.partyCharIndexes[gameState.currentPartyIndex]) do
 			if charIndex ~= 255 then
-				mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true)
+				mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
 			end
 		end
 	elseif cond == 0xdf then
 	--0xdf = all characters that are currently active objects.
-		-- "current active objects"
-		-- does that mean objects that have objScripts running and are characters?
-		-- or does it mean objects that are characters that had 'createObject' called?
-		error("not used and idk?")
+		for i=0,15 do
+			mapFlagSet(mapFlagIndex.charSwitchFlags+i, not gameState.characters[1+i]?.scriptDeleted, true)
+		end
 	elseif cond == 0xe0 then
 	--0xe0 = all initialied characters (name, properties, etc)
 		for i=0,15 do
-			mapFlagSet(mapFlagIndex.charSwitchFlags+i,
-				mapFlagGet(mapFlagIndex.charInitFlags+i)
-			)
+			mapFlagSet(mapFlagIndex.charSwitchFlags+i, mapFlagGet(mapFlagIndex.charInitFlags+i), true)
 		end
 	elseif cond == 0xe1 then
 	--0xe1 = all characters available in the party select screen
 		for i=0,15 do
-			mapFlagSet(mapFlagIndex.charSwitchFlags+i,
-				mapFlagGet(mapFlagIndex.charAvailFlags+i)
-			)
+			mapFlagSet(mapFlagIndex.charSwitchFlags+i, mapFlagGet(mapFlagIndex.charAvailFlags+i), true)
 		end
 	elseif cond == 0xe2 then
 	--0xe2 = the topmost character in the party (/ leader)
 		for _,charIndex in ipairs(gameState.partyCharIndexes[gameState.currentPartyIndex]) do
 			if charIndex ~= 255 then
-				mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true)
+				mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
 				break
 			end
 		end
@@ -421,7 +417,7 @@ setCharSwitchFlags=|cond|do
 		for i=1,3 do
 			for _,charIndex in ipairs(gameState.partyCharIndexes[i]) do
 				if charIndex ~= 255 then
-					mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true)
+					mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
 					break
 				end
 			end
@@ -504,7 +500,12 @@ print('updateParty')
 	so .... use .scriptDeleted?
 	hmm actually the narshe script manually deletes unused characters after selection, hmm
 	so maybe this should clear all char del flags?
+
+	ok this is gonna un-delete chars, argument is because everything8215's event-cmd $47 `update_party` calls `GetTopChar` which I think does this?
 	--]]
+	for _,e in ipairs(gameState.client.army.ents) do
+		e.scriptDeleted = false
+	end
 end
 
 -- cmd 0x7b
