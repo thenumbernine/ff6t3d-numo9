@@ -579,9 +579,11 @@ print('createObj', objIndex)
 	local obj = getObj(objIndex)
 	if not obj then return end
 	obj.scriptDeleted = false
-	-- does this also reveal?
+	--[[ does this also help reveal terra or locke in their intro scripts?
+	-- no, this will cause the monsters in the moogle 3 way battle to be revealed early.
 	obj.hidden = false
 	obj.solid = true
+	--]]
 end
 
 -- more than just hidden?
