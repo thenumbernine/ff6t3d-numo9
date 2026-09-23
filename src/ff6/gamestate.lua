@@ -725,10 +725,10 @@ end
 	-- and move all previously createObj'd objs into it ...
 	-- or just move the clients army into it?
 	-- note there is a separate move-party-to-map command...
-	local yFlippedDestPos = vec3(
+	local yFlippedDestStandPos = vec3(
 		destPos.x,
 		newStage.size.y-1-destPos.y,
-		0)
+		-1)
 
 	client.stage = newStage	-- client always use this stage, regardless of his army/ents
 
@@ -740,17 +740,17 @@ end
 	-- nahh doing this made the narshe 3party moogle battle view tracking stop working...
 	local charPoss = characters:mapi(|ch| ch.standPos:clone())
 	for armyIndex,army in ipairs(client.armies) do
-		army:moveToStage(newStage, yFlippedDestPos)
+		army:moveToStage(newStage, yFlippedDestStandPos)
 	end
 
-	gameState.view:setStandPos(yFlippedDestPos:unpack())
-	client.view.destCenter:set(yFlippedDestPos)
+	gameState.view:setStandPos(yFlippedDestStandPos:unpack())
+	client.view.destCenter:set(yFlippedDestStandPos)	-- z+1 for pos instead of standPos ?
 
 	for i=1,16 do
 		-- preserve characater positions?
 		--characters[i]:setStandPos(charPoss[i]:unpack())
 		-- or reset all to map start pos?
-		characters[i]:setStandPos(yFlippedDestPos:unpack())
+		characters[i]:setStandPos(yFlippedDestStandPos:unpack())
 		-- but then they're in the middle of the screen ...
 		-- can we hide them while they are out of party?
 		-- or do we need a new stat for out-of-party-hidden-but-not-hide-hidden?

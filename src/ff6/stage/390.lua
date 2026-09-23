@@ -21,7 +21,7 @@ return {
 		-- maps[390].npcs[0] = {script=0x05eb3, palette=0x6, flag=0x000, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x3, graphics=113, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x2, animation=0x2}
 		npcs[1] = Entity{
 			stage = stage,
-			standPos = vec3(0, 31, 0),
+			standPos = vec3(0, 31, -1),
 			anim = anims[1+113],
 			palette = paletteBlobIndexForName!['Characters #1'] + (6 >> 4),
 			paletteOffset = (6 & 0xf) << 4,
@@ -33,7 +33,7 @@ return {
 		-- maps[390].npcs[1] = {script=0x05eb3, palette=0x6, flag=0x000, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x3, graphics=113, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x2, animation=0x2}
 		npcs[2] = Entity{
 			stage = stage,
-			standPos = vec3(0, 31, 0),
+			standPos = vec3(0, 31, -1),
 			anim = anims[1+113],
 			palette = paletteBlobIndexForName!['Characters #1'] + (6 >> 4),
 			paletteOffset = (6 & 0xf) << 4,
@@ -45,7 +45,7 @@ return {
 		-- maps[390].npcs[2] = {script=0x05eb3, palette=0x6, flag=0x000, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x3, graphics=113, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x2, animation=0x2}
 		npcs[3] = Entity{
 			stage = stage,
-			standPos = vec3(0, 31, 0),
+			standPos = vec3(0, 31, -1),
 			anim = anims[1+113],
 			palette = paletteBlobIndexForName!['Characters #1'] + (6 >> 4),
 			paletteOffset = (6 & 0xf) << 4,
@@ -57,7 +57,7 @@ return {
 		-- maps[390].npcs[3] = {script=0x05eb3, palette=0x6, flag=0x000, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x3, graphics=113, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x2, animation=0x2}
 		npcs[4] = Entity{
 			stage = stage,
-			standPos = vec3(0, 31, 0),
+			standPos = vec3(0, 31, -1),
 			anim = anims[1+113],
 			palette = paletteBlobIndexForName!['Characters #1'] + (6 >> 4),
 			paletteOffset = (6 & 0xf) << 4,
@@ -69,7 +69,7 @@ return {
 		-- maps[390].npcs[4] = {script=0x05eb3, palette=0x6, flag=0x000, vramAddr=0x33, hflip=true, masterNPC=0x1e, masterOffset=0x2, x=0x00, y=0x00, speed=0x3, graphics=113, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x3, layerPriority=0x2, animation=0x2}
 		npcs[5] = Entity{
 			stage = stage,
-			standPos = vec3(0, 31, 0),
+			standPos = vec3(0, 31, -1),
 			anim = anims[1+113],
 			palette = paletteBlobIndexForName!['Characters #1'] + (6 >> 4),
 			paletteOffset = (6 & 0xf) << 4,

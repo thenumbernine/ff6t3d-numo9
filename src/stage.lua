@@ -144,7 +144,7 @@ end
 -- TODO defaults for oob blocks?
 -- accepts floats (vget casts to int)
 Stage.getBlock = |:, x, y, z| do
-	local block = vget(self.voxelmapIndex, x, y, z)
+	local block = z < 0 and 0 or vget(self.voxelmapIndex, x, y, z)
 
 	-- TODO subclass and put in that function
 	-- these are based on sheet 29 <-> for the world stages only
@@ -297,7 +297,7 @@ Stage.floodFillTiles=|:, pos, bbox|do
 		-- TODO here include jumping (climbing) etc movements
 		for dirIndex=0,3 do
 			local newpos = srcpos + dirForIndex[dirIndex]
-			if bbox:contains(newpos) then
+			if newpos.z == -1 or bbox:contains(newpos) then
 				if self:canStand(newpos:unpack()) then
 					if not allpositionset[self:ravelIndex(newpos:unpack())]
 					then
@@ -353,11 +353,8 @@ end
 --]]
 
 -- expects integers
--- TODO should I allow tiles above the top to be walkable?
 Stage.canStand=|:, x,y,z| do
-	if not self.bbox:contains(x,y,z) then return z == 0 end
-	-- TODO this instead?
-	--if not self.bbox:contains(x,y,z) then return z == -1 end
+	if not self.bbox:contains(x,y,z) then return z == -1 end
 
 	local blockType = self:getBlockType(x,y,z)
 
@@ -420,7 +417,7 @@ NOTICE the z plane *can* (and for [-.5, .5]^3 solid cubes, *will*)
 --]]
 Stage.getSurfaceZ=|:,x,y,z|do
 	local iz = math.floor(z)
-	if z < 0 then return iz end
+	if z < 0 then return 0 end
 	if z >= self.size.z then return end
 	if x < 0 or x >= self.size.x then return end
 	if y < 0 or y >= self.size.y then return end
@@ -472,7 +469,7 @@ Stage.calcPath = |:, args| do
 				local y = tile.pos.y + dir.y
 
 				-- how far to vertical move walk?
-				for z=math.max(0, tile.pos.z-1),math.min(self.size.z-1, tile.pos.z+1) do
+				for z=math.max(-1, tile.pos.z-1),math.min(self.size.z-1, tile.pos.z+1) do
 					if self:canStand(x,y,z) then
 						local nexttile = {
 							pos = vec3(x,y,z),

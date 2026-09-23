@@ -24,7 +24,7 @@ return {
 		-- maps[409].touchTriggers[0] = {pos={x=8, y=11}, script={lo=6147, hi=2}}
 		doors:insert(TouchTrigger{
 			stage = stage,
-			pos = vec3(8, 4, 1),
+			pos = vec3(8, 4, 0),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map409_touch0", ...),
 		})
@@ -32,7 +32,7 @@ return {
 		-- maps[409].touchTriggers[1] = {pos={x=8, y=9}, script={lo=6165, hi=2}}
 		doors:insert(TouchTrigger{
 			stage = stage,
-			pos = vec3(8, 6, 1),
+			pos = vec3(8, 6, 0),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map409_touch1", ...),
 		})
@@ -40,7 +40,7 @@ return {
 		-- maps[409].touchTriggers[2] = {pos={x=5, y=12}, script={lo=6147, hi=2}}
 		doors:insert(TouchTrigger{
 			stage = stage,
-			pos = vec3(5, 3, 1),
+			pos = vec3(5, 3, 0),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map409_touch2", ...),
 		})
@@ -48,7 +48,7 @@ return {
 		-- maps[409].touchTriggers[3] = {pos={x=5, y=10}, script={lo=6165, hi=2}}
 		doors:insert(TouchTrigger{
 			stage = stage,
-			pos = vec3(5, 5, 1),
+			pos = vec3(5, 5, 0),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = |...| mapTouch("map409_touch3", ...),
 		})
@@ -56,7 +56,7 @@ return {
 		-- maps[409].doors[0] = {pos={x=15, y=5}, mapIndex=338, destFacingDir=1, unknown_3_6=0, dest={x=54, y=29}}
 		doors:insert(TouchTrigger{
 			stage = stage,
-			pos = vec3(15, 10, 1),
+			pos = vec3(15, 10, 0),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = entranceSetMap{
 				mapIndex = 338,
@@ -68,7 +68,7 @@ return {
 		-- maps[409].doors[1] = {pos={x=0, y=7}, mapIndex=334, destFacingDir=3, unknown_3_6=0, dest={x=17, y=35}}
 		doors:insert(TouchTrigger{
 			stage = stage,
-			pos = vec3(0, 8, 1),
+			pos = vec3(0, 8, 0),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = entranceSetMap{
 				mapIndex = 334,
@@ -80,7 +80,7 @@ return {
 		-- maps[409].doors[2] = {pos={x=12, y=15}, mapIndex=329, destFacingDir=2, unknown_3_6=0, dest={x=109, y=9}}
 		doors:insert(TouchTrigger{
 			stage = stage,
-			pos = vec3(12, 0, 1),
+			pos = vec3(12, 0, 0),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = entranceSetMap{
 				mapIndex = 329,

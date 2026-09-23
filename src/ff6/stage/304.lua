@@ -24,7 +24,7 @@ return {
 		-- maps[304].treasures[0] = {pos={x=33, y=35}, flag=215, item="🃏Fixed Dice"}
 		treasures:insert(Treasure{
 			stage = stage,
-			standPos = vec3(33, 28, 0),
+			standPos = vec3(33, 28, -1),
 			treasureFlagIndex = 215,
 			items = {items['🃏Fixed Dice']},
 		})
@@ -32,7 +32,7 @@ return {
 		-- maps[304].doors[0] = {pos={x=40, y=46}, mapIndex=303, destFacingDir=2, unknown_3_6=0, dest={x=21, y=21}}
 		doors:insert(TouchTrigger{
 			stage = stage,
-			pos = vec3(40, 17, 1),
+			pos = vec3(40, 17, 0),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = entranceSetMap{
 				mapIndex = 303,
@@ -44,7 +44,7 @@ return {
 		-- maps[304].doors[1] = {pos={x=32, y=51}, mapIndex=334, destFacingDir=2, unknown_3_6=0, dest={x=11, y=33}}
 		doors:insert(TouchTrigger{
 			stage = stage,
-			pos = vec3(32, 12, 1),
+			pos = vec3(32, 12, 0),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = entranceSetMap{
 				mapIndex = 334,

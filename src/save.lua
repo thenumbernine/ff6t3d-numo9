@@ -91,9 +91,9 @@ xpcall(||do
   count=32,
   fields={
     {name="name", ofs=0, size=16, string=true},
-    {name="posx", ofs=16, size=4},
-    {name="posy", ofs=20, size=4},
-    {name="posz", ofs=24, size=4},
+    {name="posx", ofs=16, size=4, type='float'},
+    {name="posy", ofs=20, size=4, type='float'},
+    {name="posz", ofs=24, size=4, type='float'},
     {name="dirIndex", ofs=28, size=1},
     {name="gender", ofs=29, size=1},
     {name="level", ofs=30, size=1},
@@ -267,6 +267,8 @@ fieldstack:insert(field.name)
 fieldstack:remove()
 				elseif field.string then
 					o[field.name] = strcpy(addr + field.ofs, field.size):match'^%Z*'
+				elseif field.type == 'float' then
+					o[field.name] = peekf(addr + field.ofs)
 				elseif field.size == 1 then
 					o[field.name] = peek(addr + field.ofs)
 				elseif field.size == 2 then
@@ -588,7 +590,7 @@ end
 			trace(tabs..tab..'size='..(addr - laststruct.addr)..',')
 			trace(tabs..'},')
 		end
-		local reportfield = |name, size, isstring| do
+		local reportfield = |name, size, isstring, fieldType| do
 			if not name then return end
 			local uniquename = structs:mapi(|struct| struct.name):append{name}:concat'.'
 			if havereportedstructs[uniquename] then return end
@@ -598,7 +600,9 @@ end
 				'name="'..tostring(name)..'"',
 				'ofs='..getofs(),
 				'size='..size,
-				isstring and 'string=true' or nil
+				isstring and 'string=true'
+				or fieldType and 'type='..fieldType
+				or nil
 			}:concat', '
 			..'},')
 		end
@@ -627,6 +631,14 @@ end
 			reportfield(name, 4)
 			pokel(addr, tonumber(x) or 0)
 --trace('verifying', ('0x%08x'):format(peekl(addr)))
+			addr += 4
+		end
+		local pushfloat = |x, name| do
+-- extra debugging, to validate what is being written
+--trace('writing', addr-persistBlobAddr, name, x)
+			reportfield(name, 4, nil, 'float')
+			pokef(addr, tonumber(x) or 0)
+--trace('verifying', ('0x%08x'):format(peekf(addr)))
 			addr += 4
 		end
 		local pushstring = |s, len, name| do
@@ -663,9 +675,9 @@ trace'!!! how did you get so many units in your team? !!!'
 			local ent = allEnts[i] or {}
 			-- name
 			pushstring(ent.name or '', BattleEnt.maxNameLen, 'name')
-			pushlong(ent.standPos and ent.standPos.x or 0, 'posx')
-			pushlong(ent.standPos and ent.standPos.y or 0, 'posy')
-			pushlong(ent.standPos and ent.standPos.z or 0, 'posz')
+			pushfloat(ent.standPos and ent.standPos.x or 0, 'posx')
+			pushfloat(ent.standPos and ent.standPos.y or 0, 'posy')
+			pushfloat(ent.standPos and ent.standPos.z or 0, 'posz')
 			pushbyte(ent.dirIndex, 'dirIndex')
 			pushbyte((BattleEnt.genders:findi(ent.gender) or 0) - 1, 'gender')
 			pushbyte(ent.level, 'level')

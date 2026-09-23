@@ -23,7 +23,7 @@ return {
 		-- maps[369].treasures[0] = {pos={x=7, y=6}, flag=183, item="🧥Force Armor"}
 		treasures:insert(Treasure{
 			stage = stage,
-			standPos = vec3(7, 9, 0),
+			standPos = vec3(7, 9, -1),
 			treasureFlagIndex = 183,
 			items = {items['🧥Force Armor']},
 		})
@@ -31,7 +31,7 @@ return {
 		-- maps[369].doors[0] = {pos={x=7, y=13}, mapIndex=361, destFacingDir=2, unknown_3_6=0, dest={x=10, y=11}}
 		doors:insert(TouchTrigger{
 			stage = stage,
-			pos = vec3(7, 2, 1),
+			pos = vec3(7, 2, 0),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = entranceSetMap{
 				mapIndex = 361,

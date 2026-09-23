@@ -492,7 +492,7 @@ updateParty=||do
 print('updateParty')
 	--[[ maybe this reveal-all's?
 	it's called in tritoch cave right before changing to arvis' house
-	it's claled in arvis' house after showing the dogs outside
+	it's called in arvis' house after showing the dogs outside
 	but it's called in lete river after calling objSetVisible 49/50/51/52 to true/false/false/false
 	so in that case it is bad to reset visibility of the team
 
@@ -504,6 +504,7 @@ print('updateParty')
 	ok this is gonna un-delete chars, argument is because everything8215's event-cmd $47 `update_party` calls `GetTopChar` which I think does this?
 	--]]
 	for _,e in ipairs(gameState.client.army.ents) do
+		e.hidden = false
 		e.scriptDeleted = false
 	end
 end
@@ -784,7 +785,7 @@ print('objSetPos', objIndex, x, y)
 	end
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj:setStandPos(x, y, 0)
+	obj:setStandPos(x, y, -1)
 end
 
 objScrollTo = |objIndex|do
@@ -800,7 +801,7 @@ objScrollTo = |objIndex|do
 		return vec3(
 			gameState.view.standPos.x + (obj.standPos.x - gameState.view.standPos.x) * f,
 			gameState.view.standPos.y + (obj.standPos.y - gameState.view.standPos.y) * f,
-			0
+			-1
 		)
 	end))
 end

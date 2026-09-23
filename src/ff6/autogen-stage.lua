@@ -22,11 +22,8 @@ accepts floats (vget casts to int)
 bbox is int based tho so ...
 --]]
 AutogenStage.getBlock = |:,x,y,z| do
-	x = math.floor(x)
-	y = math.floor(y)
 	z = math.floor(z)
-	if self.bbox:contains(x,y,z) then return 0 end
-	return 0xffffffff
+	return z == -1 and 0 or 0xffffffff
 end
 
 AutogenStage.rotateVoxelsZ = || error'TODO AutogenStage.rotateVoxelsZ'
@@ -36,51 +33,34 @@ AutogenStage.rotateVoxelsZ = || error'TODO AutogenStage.rotateVoxelsZ'
 AutogenStage.voxeliter = || error'TODO AutogenStage.voxeliter'
 AutogenStage.addLightsFor = ||do end
 
---[[ hmmmmmmmm
 -- expects integers
 AutogenStage.canStand=|:, x,y,z| do
-	if x >= 0 and x < self.size.x
-	and y >= 0 and y < self.size.y
-	then
-		return z == 0
-	else
---		return z == -1
+	return z == -1
+end
+AutogenStage.getBlockSurfacePlane = |:, x, y, z| do
+	if z < 0 then return 0, 0, 1, -.5 end
+end
+AutogenStage.getSurfaceZ=|:,x,y,z|do
+	if z < 0 then return 0 end
+end
+AutogenStage.buildCanStands=|:|do
+	local canStands = table()
+	for j=0,self.size.y-1 do
+		for i=0,self.size.x-1 do
+			canStands:insert(vec3(i,j,-1))
+		end
 	end
+	trace('got', #canStands, 'canStands')
+	assert.gt(#canStands, 0, "TODO nowhere to stand, it'll crash")
+	return canStands
 end
---]]
--- [[
--- expects integers
-Stage.canStand=|:, x,y,z| do
-	if not self.bbox:contains(x,y,z) then return z == 0 end
-	-- TODO this instead?
-	--if not self.bbox:contains(x,y,z) then return z == -1 end
-
-	local blockType = self:getBlockType(x,y,z)
-
-	-- out of bounds?
-	if not blockType then return end
-
-	if not blockType.solid then return end
-	if blockType.cantStand then return end
-
-	local a,b,c,d = self:getBlockSurfacePlane(x,y,z)
-	-- if pos's voxel has a plane ...
-	if not a then return end
-
-	-- then if the block above us is solid then this is no good
-	local blockAbove = self:getBlockType(x, y, z+1)
-	if blockAbove and blockAbove.solid then return false end
-
-	return true
-end
---]]
 
 -- [[ relatively flat
-AutogenStage.zOffset = .8	-- any higher and it hides the debug tiles
+AutogenStage.zOffset = -.2	-- any higher and it hides the debug tiles
 AutogenStage.zScale = 1/16
 --]]
 --[[ some depth effect
-AutogenStage.zOffset = 0
+AutogenStage.zOffset = -1
 AutogenStage.zScale = 1
 --]]
 AutogenStage.draw = |:|do

@@ -21,7 +21,7 @@ return {
 		-- maps[8].npcs[0] = {script=0x11b0e, palette=0x4, flag=0x158, vramAddr=0x0e, masterNPC=0x1b, masterOffset=0x0, masterOffsetAxis=true, x=0x6d, y=0x28, speed=0x2, graphics=9, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x2, size_or_talkDoesntTurn=true, layerPriority=0x0, animation=0x0}
 		npcs[1] = Entity{
 			stage = stage,
-			standPos = vec3(109, 23, 0),
+			standPos = vec3(109, 23, -1),
 			anim = anims[1+9],
 			palette = paletteBlobIndexForName!['Characters #1'] + (4 >> 4),
 			paletteOffset = (4 & 0xf) << 4,
@@ -34,7 +34,7 @@ return {
 		-- maps[8].doors[0] = {pos={x=109, y=40}, mapIndex=7, destFacingDir=0, unknown_3_6=0, dest={x=50, y=8}}
 		doors:insert(TouchTrigger{
 			stage = stage,
-			pos = vec3(109, 23, 1),
+			pos = vec3(109, 23, 0),
 			size = vec3(1, 1, 1),
 			onPlayerTouch = entranceSetMap{
 				mapIndex = 7,

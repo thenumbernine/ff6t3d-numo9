@@ -66,7 +66,7 @@ assert.eq(army, client.armies[i])
 		gameState.view = BattleEnt{	-- BattleEnt just so it can go in an army, just so it can have a stage, just so client can have a stage ...
 			stage = client.stage,
 			name = 'view',
-			standPos = vec3(0, 0, 0),
+			standPos = vec3(0, 0, -1),
 			dirIndex = 0,
 			army = client.armies[5],
 			hidden = true,
@@ -80,7 +80,7 @@ assert.eq(army, client.armies[i])
 			gameState.characters[1+i] = BattleEnt{
 				stage = client.stage,
 				name = '??????',
-				standPos = vec3(0, 0, 0),
+				standPos = vec3(0, 0, -1),
 				dirIndex = 0,
 				army = client.armies[4],
 				-- match init jobs by the anim names
