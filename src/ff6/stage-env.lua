@@ -105,13 +105,21 @@ npcAct = |func, npcEnt, playerEnt, client|do
 end
 
 -- used in src/ff6/stage/*.lua Entrance->TouchTrigger (so I can fix the client.stage)
--- TODO wait neither this nor its start wont count as an event-script thread...
 entranceSetMap = |args| |touchTriggerEnt, who| do
 	-- only operate on human players
 	local army = who.army
 	if not army then return end
 	local client = army.client
 	if not client then return end
+
+	-- wait neither this nor its start wont count as an event-script thread...
+	-- ... and that means, when start is done, it wont reveal your party
+	-- ... and that means we can't just reveal them here either because start might fork and then start's fork would get bad non-leader positions...
+	-- but to fix this ...
+	-- ... we can
+	-- 1) set visibility here
+	-- 2) run the start-event on a new thread ...
+	-- ... but it is supposed to block sometimes, so bad idea?
 
 	assert(not getmetatable(args), "something is going to go wrong")
 	local args = table(args):setmetatable(nil)

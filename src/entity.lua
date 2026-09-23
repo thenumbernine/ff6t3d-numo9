@@ -37,6 +37,29 @@ Entity.billboardPitch = true
 Entity.billboardYaw = true
 
 Entity.init = |:,args| do
+
+	-- [[ ok lets see how well I can do this ...
+	-- this saves a traceback of where every field value was written
+	local private = {}
+	local where = {}
+	local oldmt = getmetatable(self)
+	local newmt = {
+		private = private,
+		where = where,
+		__index = |t,k|do
+			local v = private[k]
+			if v ~= nil then return v end
+			return oldmt.__index[k]
+		end,
+		__newindex = |t,k,v|do
+			private[k] = v
+			where[k] = traceback()
+		end,
+	}
+	setmetatable(self, newmt)
+	--]]
+
+
 	self.stage = args!.stage
 	self.stage.ents:insert(self)
 	self.dirIndex = args.dirIndex or dirIndexForName.down

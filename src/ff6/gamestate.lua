@@ -617,6 +617,11 @@ print('setMap mapIndex='..tostring(mapIndex)
 	..(args.entrance and ' entrance' or '')
 	..(args.vehicle and ' vehicle' or '')
 )
+if mapIndex == gameState.currentStage?.originalIndex then
+	-- what does this do? esp regarding your charactrs, because their positions dont reset like the NPCs do...
+	print('!!! SETTING TO SAME MAP!!!')
+end
+
 	local client = gameState.client
 
 -- [[ if we're changing maps then kill all our obj scripts ... ? or not?

@@ -208,12 +208,25 @@ print('charSetParty', charIndex, partyIndex)
 	for i,p in pairs(gameState.partyCharIndexes) do
 		for j=1,#p do
 			if p[j] == charIndex then
+				--[[ only keep party #4 compact
 				if i == 4 then
 					table.remove(p, j)
 					table.insert(p, 255)
 				else
 					p[j] = 255
 				end
+				--]]
+				-- [[ keep all compact?
+				-- this is because
+				-- at the narshe-locke intro,
+				-- it adds locke then removes terra, vicks, wedge)
+				-- Locke is added to the party sortObjects()
+				-- I guess by here the party should be {1, 255, 255, 255} i.e locke in first slot
+				-- but locke is getting put in the 2nd slot (cuz he's added when terra is already there before she gets deleted)
+				-- ... and that makes it so the next objSetVisible 50/51/52 false makes Locke invisible
+				table.remove(p, j)
+				table.insert(p, 255)
+				--]]
 			end
 		end
 	end
@@ -263,6 +276,31 @@ print('charSetParty', charIndex, partyIndex)
 		end
 	end
 	if #partyArmy.ents > 0 then assert.eq(partyArmy.leader, partyArmy.ents[1]) end
+
+	--[[ and also refresh deleted/hidden state?
+	-- going by EventCmd_3f here ... maybe i'm wrong...
+	-- doing this for Locke intro, going from Terra in party , to  charSetParty 1->1, 0->0, then objSetVisible all but leader...
+	-- but this still sets locke to 2nd-from-leader, whicch would still auto-hide him...
+	-- maybe always visible newly created objs?
+	if partyIndex == gameState.currentPartyIndex then
+		for _,e in ipairs(partyArmy.ents) do
+			e.scriptDeleted = false
+			e.solid = e == e.army.leader
+			e.hidden = e ~= e.army.leader
+		end
+	end
+	--]]
+	-- [[ just make it visible?
+	if partyIndex == 4 then
+		char.scriptDeleted = true
+		--char.hidden = false
+		--char.solid = true
+	else
+		char.scriptDeleted = false
+		char.hidden = false
+		char.solid = true
+	end
+	--]]
 
 	-- somewhere in here things are going out of sync ...
 	-- so I'll refresh the partyCharIndexes[4] here ...
@@ -541,6 +579,9 @@ print('createObj', objIndex)
 	local obj = getObj(objIndex)
 	if not obj then return end
 	obj.scriptDeleted = false
+	-- does this also reveal?
+	obj.hidden = false
+	obj.solid = true
 end
 
 -- more than just hidden?

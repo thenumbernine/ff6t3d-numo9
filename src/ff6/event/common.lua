@@ -272,20 +272,20 @@ _0acb25=||do
 	if not mapFlagGet(419) then return end
 	setCharSwitchFlags(0xde)
 	charSwitch{
-		{0, ||do charSetParty(0, 0) end},
-		{1, ||do charSetParty(1, 0) end},
-		{4, ||do charSetParty(4, 0) end},
-		{6, ||do charSetParty(6, 0) end},
-		{5, ||do charSetParty(5, 0) end},
-		{2, ||do charSetParty(2, 0) end},
-		{3, ||do charSetParty(3, 0) end},
-		{7, ||do charSetParty(7, 0) end},
-		{8, ||do charSetParty(8, 0) end},
-		{9, ||do charSetParty(9, 0) end},
-		{10, ||do charSetParty(10, 0) end},
-		{11, ||do charSetParty(11, 0) end},
-		{12, ||do charSetParty(12, 0) end},
-		{13, ||do charSetParty(13, 0) end},
+		{0, ||charSetParty(0, 0)},
+		{1, ||charSetParty(1, 0)},
+		{4, ||charSetParty(4, 0)},
+		{6, ||charSetParty(6, 0)},
+		{5, ||charSetParty(5, 0)},
+		{2, ||charSetParty(2, 0)},
+		{3, ||charSetParty(3, 0)},
+		{7, ||charSetParty(7, 0)},
+		{8, ||charSetParty(8, 0)},
+		{9, ||charSetParty(9, 0)},
+		{10, ||charSetParty(10, 0)},
+		{11, ||charSetParty(11, 0)},
+		{12, ||charSetParty(12, 0)},
+		{13, ||charSetParty(13, 0)},
 	}
 end
 
@@ -299,10 +299,13 @@ PartyHideAllExceptLeaderAndGiveUserControl=||do
 	setUserControl(true)
 end
 
--- called from:
---	_0cc1b5 (map22, map30)
---  _0af579 (map6, map11, FloatingIslandCinematic=map3_touch1 ...)
---	_0af59d
+--[[
+pick 1 party, reset stats, then delete all inactive party members
+called from:
+ _0cc1b5 (map22, map30)
+ _0af579 (map6, map11, FloatingIslandCinematic=map3_touch1 ...)
+ _0af59d
+--]]
 _0acb9f=||do
 	_0acbaf()
 	openSelectPartyMenu(1, 0, true)
@@ -330,6 +333,7 @@ _0acbaf=||do
 	sortObjects()
 end
 
+-- delete all inactive party members
 _0acca4=||do
 	setCharSwitchFlags(0xe3)
 

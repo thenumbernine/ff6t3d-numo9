@@ -552,7 +552,6 @@ map50_touch0=||do
 	charSetParty(0, 0)
 	charSetParty(14, 0)
 	charSetParty(15, 0)
-	sortObjects()
 	deleteObj(0)
 	sortObjects()
 	objSetVehicle(1, 0, false)
