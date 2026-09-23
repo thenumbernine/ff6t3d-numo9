@@ -615,6 +615,7 @@ print('setMap mapIndex='..tostring(mapIndex)
 	..(args.showDestName and ' showDestName' or '')
 	..(args.noFadeIn and ' noFadeIn' or '')
 	..(args.entrance and ' entrance' or '')
+	..(args.vehicle and ' vehicle' or '')
 )
 	local client = gameState.client
 
@@ -757,7 +758,6 @@ end
 		--characters[i].hidden = true
 		-- i'll just use army.hidden for hiding ents as well
 	end
-	--end
 
 	-- setup voxel flags, bg, etc
 	client:refreshStage(newStage)
@@ -776,10 +776,22 @@ end
 	-- always show party on setMap? nah, intro cutscene change to narshe shows your party there
 	-- only on entrance?  leave alone otherwise?
 	-- or only on entrance, and don't touch otherwise?
-	if args.entrance then
-		for _,e in ipairs(client.army.ents) do
-			e.hidden = false
-			e.solid = true
+	for _,e in ipairs(client.army.ents) do
+		-- trying to go by GetTopChar behavior ...
+		-- (trying to get terra to reveal between the "open the door" map change
+		-- (if it' not this, it might be the setUserControl(true)/setUserControl(false) that reveals her...)
+		if not e.scriptDeleted then
+			e.solid = e == e.army.leader
+			--[[
+			if args.entrance or then
+				-- manual entrance change, reveal non leaders
+				-- TODO only if there's no map start event
+				e.hidden = false
+			else
+			--]]
+				-- script-based, hide non leaders
+				e.hidden = e ~= e.army.leader
+			--end
 		end
 	end
 

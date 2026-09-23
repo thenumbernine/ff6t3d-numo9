@@ -504,6 +504,7 @@ print('updateParty')
 		hmm actually the narshe script manually deletes unused characters after selection, hmm
 		so maybe this should clear all char del flags?
 		ok this is gonna un-delete chars, argument is because everything8215's event-cmd $47 `update_party` calls `GetTopChar` which I think does this?
+			nah GetTopChar reveals top-party that is active, doesn't say it sets active
 		--]]
 		e.scriptDeleted = false
 	end
@@ -1784,7 +1785,7 @@ addEventThread=|func|do
 	assert.type(func, 'function')
 	return fork(||do
 		local th = coroutine.running()
-print('starting runEvent with #eventThreads==', #table.keys(eventThreads))
+--print('starting runEvent with #eventThreads==', #table.keys(eventThreads))
 		eventThreads[th] = true
 		if not mapFlagGet(mapFlagIndex.mapEventRunning) then
 			-- if we're the first to enter event-script then set our mapPartyChars to our current party ... right?
@@ -1808,7 +1809,7 @@ print('starting runEvent with #eventThreads==', #table.keys(eventThreads))
 
 		-- only if it's the last event ...
 		eventThreads[th] = nil
-print('ending runEvent with #eventThreads==', #table.keys(eventThreads))
+--print('ending runEvent with #eventThreads==', #table.keys(eventThreads))
 		-- wait why would this be 0?
 		-- it should still be in eventThreads at this point...
 		-- unless there are no yield()'s in the function, then it would be added and run immediately...?

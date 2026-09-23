@@ -105,6 +105,7 @@ npcAct = |func, npcEnt, playerEnt, client|do
 end
 
 -- used in src/ff6/stage/*.lua Entrance->TouchTrigger (so I can fix the client.stage)
+-- TODO wait neither this nor its start wont count as an event-script thread...
 entranceSetMap = |args| |touchTriggerEnt, who| do
 	-- only operate on human players
 	local army = who.army
