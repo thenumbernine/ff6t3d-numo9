@@ -443,6 +443,10 @@ Client.update = |:|do
 				-- armies with .hidden will be skipped
 				if not army.hidden then
 					self.army = army
+					-- this might mess up scripts, but meh:
+					for _,e in ipairs(army.ents) do
+						e.hidden = e ~= e.army.leader
+					end
 					return true
 				end
 			end
