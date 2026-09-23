@@ -38,7 +38,7 @@ function ChoosePartyWindow:refresh()
 	local lines = table()
 	for partyIndex=0,#self.newParties do
 		lines:insert{
-			text = partyIndex == 0 and '== Available ==' or '== Party #'..partyIndex..' ==',
+			text = partyIndex == 0 and '== Available ==' or '== Party #'..partyIndex,
 			cantSelect = true,
 		}
 		for indexInParty=1,#self.newParties[partyIndex] do
@@ -76,6 +76,7 @@ function ChoosePartyWindow:refresh()
 					self.partyIndex = nil
 					self.indexInParty = nil
 				end
+				self:refresh()
 			end
 			lines:insert(lineArgs)
 		end
