@@ -1637,7 +1637,11 @@ airshipSetPos = |x, y|print('airshipSetPos', x, y)
 -- put world scripts in blocks
 -- I could just clal setfenv() but it'd get a mess mixing with the function-calls of the script..
 worldScript=|args|do
-	local objIndex = gameState.partyCharIndexes[gameState.currentPartyIndex][1]
+	-- get leader... good reason to just make a filler Entity for Army.ents and stop using this shim layer.
+	local objIndex
+	for _,i in ipairs(gameState.partyCharIndexes[gameState.currentPartyIndex]) do
+		if i ~= 255 then objIndex = i break end
+	end
 	-- can I guarantee first partyCharIndexes[currentPartyIndex] will exist?
 	-- or should I search for the first non-255 value?
 	if objIndex == 255 then
@@ -1649,7 +1653,11 @@ end
 -- TODO new env
 -- does vehicleScript have objIndex arg like worldScript?
 vehicleScript=|args|do
-	local objIndex = gameState.partyCharIndexes[gameState.currentPartyIndex][1]
+	-- get leader
+	local objIndex
+	for _,i in ipairs(gameState.partyCharIndexes[gameState.currentPartyIndex]) do
+		if i ~= 255 then objIndex = i break end
+	end
 	-- can I guarantee first partyCharIndexes[currentPartyIndex] will exist?
 	-- or should I search for the first non-255 value?
 	if objIndex == 255 then
