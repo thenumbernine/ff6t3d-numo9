@@ -555,6 +555,7 @@ local npcFlagsSetHidden = gameState.npcFlagsSetHidden := ||do
 		if n.npcFlag then
 			-- 768 is the map flag size / offset to first npc flag
 			n.hidden = not mapFlagGet(768 + n.npcFlag)
+			n.scriptDeleted = n.hidden
 		end
 	end
 end
@@ -809,15 +810,23 @@ end
 		end
 	end
 	--]=]
-	-- [=[ this can't be the condition...
+	--[=[ this can't be the condition...
 	if not args.async then
 		for _,e in ipairs(client.army.ents) do
 			if not e.scriptDeleted then
 				e.hidden = e ~= e.army.leader
 			end
 		end
+	else
+		for _,e in ipairs(gameState.characters) do
+			e.hidden = true
+		end
 	end
 	--]=]
+	-- everything8215/ff6 setMap calls GetTopChar, which sets visible the top character
+	for _,e in ipairs(client.army.ents) do
+		e.hidden = e ~= e.army.leader
+	end
 
 	if args.vehicle then
 		-- set on the leader?

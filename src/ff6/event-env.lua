@@ -186,6 +186,12 @@ print('charResetStats', charIndex, statsIndex)
 		-- TODO setters? for jobs?
 		char[k] = v
 	end
+
+	-- everything8215/ff6/src/field/event.asm EventCmd_40
+	-- looks like you should also clear active and visible
+	-- and also what party it is in , what slot it is in in that party ,etc
+	char.hidden = true
+	char.scriptDeleted = true
 end
 
 --[[
@@ -278,7 +284,6 @@ print('charSetParty', charIndex, partyIndex)
 	if #partyArmy.ents > 0 then assert.eq(partyArmy.leader, partyArmy.ents[1]) end
 
 	--[[ and also refresh deleted/hidden state?
-	-- going by EventCmd_3f here ... maybe i'm wrong...
 	-- doing this for Locke intro, going from Terra in party , to  charSetParty 1->1, 0->0, then objSetVisible all but leader...
 	-- but this still sets locke to 2nd-from-leader, whicch would still auto-hide him...
 	-- maybe always visible newly created objs?
@@ -302,6 +307,13 @@ print('charSetParty', charIndex, partyIndex)
 		char.hidden = false
 		char.solid = true
 	end
+	--]]
+	-- [[
+	-- everything8215/ff6/src/field/event.asm EventCmd_3f
+	-- hmm I see pop char, and then it assigns the party and char slot
+	-- does it not touch flags?
+	-- `lda...; and #$e0; ora $1a; sta ...;`
+	-- looks like it preserves #$c0 hidden and active flags
 	--]]
 
 	-- somewhere in here things are going out of sync ...
@@ -530,6 +542,7 @@ end
 -- it usually come right after objSetVisible on 49, 50, 51, 52
 updateParty=||do
 print('updateParty')
+	--[=[
 	for _,e in ipairs(gameState.client.army.ents) do
 		--[[
 		it's called in tritoch cave right before changing to arvis' house
@@ -547,6 +560,11 @@ print('updateParty')
 			nah GetTopChar reveals top-party that is active, doesn't say it sets active
 		--]]
 		e.scriptDeleted = false
+	end
+	--]=]
+	-- everything8215/ff6/src/field/event.asm EventCmd_47 ("update party objects") calls GetTopChar which sets the top character to visible
+	for _,e in ipairs(gameState.client.army.ents) do
+		e.hidden = e ~= e.army.leader
 	end
 end
 
@@ -580,12 +598,11 @@ createObj = |objIndex|do
 print('createObj', objIndex)
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj.scriptDeleted = false
-	--[[ does this also help reveal terra or locke in their intro scripts?
-	-- no, this will cause the monsters in the moogle 3 way battle to be revealed early.
-	obj.hidden = false
-	obj.solid = true
-	--]]
+
+	-- everything8215/ff6/src/field/event.asm EventCmd_3d
+	if not obj.scriptDeleted then return end	-- already created
+	obj.scriptDeleted = false	-- set enabled
+	obj.hidden = true			-- set hidden
 end
 
 -- more than just hidden?
@@ -595,7 +612,11 @@ deleteObj = |objIndex|do
 print('deleteObj', objIndex)
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj.scriptDeleted = true
+
+	-- everything8215/ff6/src/field/event.asm EventCmd_3e
+	if obj.scriptDeleted then return end	-- already deleted
+	obj.scriptDeleted = true	-- set disabled
+	obj.hidden = true			-- set hidden
 end
 
 objSetSprite = |objIndex, spriteIndex| do
@@ -772,6 +793,11 @@ print('objSetVisible', objIndex, visible)
 	local hidden = not visible
 	local obj = getObj(objIndex)
 	if not obj then return end
+
+	-- per everything8215/ff6/src/field/event.asm's EventCmd_41
+	-- it looks like, for 'show object', if it's deleted then don't change its visibillity
+	if not hidden and obj.scriptDeleted then return end
+
 	obj.hidden = hidden
 end
 

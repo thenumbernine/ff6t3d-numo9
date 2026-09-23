@@ -92,6 +92,12 @@ function ChoosePartyWindow:refresh()
 					eventEnv.charSetParty(charIndex, partyIndex)
 				end
 			end
+
+			-- everything8215/ff6/src/field/event.asm's EventCmd_99 (set party menu) calls GetTopChar, which sets visible the top character
+			for _,e in ipairs(self.client.army.ents) do
+				e.hidden = e ~= e.army.leader
+			end
+
 			self:close()
 		end,
 	}
