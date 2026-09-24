@@ -357,7 +357,6 @@ local _0c6feb=||do
 						objMove(objIndex, 0, 2)
 						objMove(objIndex, 3, 1)
 					end}
-					_0c704f()
 				elseif mapFlagGet(432) then
 					--_0c7031
 					objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -368,7 +367,6 @@ local _0c6feb=||do
 						objSetSpeed(objIndex, 2)
 						objMove(objIndex, 3, 1)
 					end}
-					_0c704f()
 				elseif mapFlagGet(435) then
 					--_0c7040
 					objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -379,8 +377,8 @@ local _0c6feb=||do
 						objSetSpeed(objIndex, 2)
 						objMove(objIndex, 0, 1)
 					end}
-					_0c704f()
 				end
+				return _0c704f()
 			end,
 			assert(Return)
 		)

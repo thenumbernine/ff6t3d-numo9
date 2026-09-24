@@ -31168,14 +31168,15 @@ InnNormal=||do
 	InnFadeOut()
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(419) then
-		if math.random() < .5 then goto _0acd57 end
-		InnDream1()
-		objSetVisible(49, true)
-		objSetVisible(50, true)
-		objSetVisible(51, true)
-		objSetVisible(52, true)
+		if math.random() < .5 then
+			InnDream1()
+			objSetVisible(49, true)
+			objSetVisible(50, true)
+			objSetVisible(51, true)
+			objSetVisible(52, true)
+		end
 	end
-::_0acd57::
+	--_0acd57
 	playSong(184)
 	waitForSPC{port=3}
 end
@@ -31184,7 +31185,7 @@ InnDream1=||do
 	objSetVisible(50, false)
 	objSetVisible(51, false)
 	objSetVisible(52, false)
-	if mapFlagGet(36) then goto InnDream2 end
+	if mapFlagGet(36) then return InnDream2() end
 	setMap{mapIndex=4, dir=0, pos={0x08, 0x07}, noFadeIn=true, async=true}
 	createObj(16)
 	objSetVisible(16, true)

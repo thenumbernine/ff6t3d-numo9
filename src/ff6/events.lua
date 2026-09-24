@@ -438,6 +438,14 @@ require 'ff6.event.128'(env)	-- Duncan's House: Interior
 require 'ff6.event.353'(env)	-- Cave in the Veldt
 require 'ff6.event.131'(env)	-- Crazy Old Man's House: Exterior (WoR)
 
+-- shadow's dreams
+require 'ff6.event.shadows-dreams'(env)
+-- (no scripts) require 'ff6.event.4'(env)		-- Empty (Shadow's Dream)
+-- (no scripts) require 'ff6.event.174'(env)	-- Phantom Forest (Shadow's Dream)
+-- (no scripts) require 'ff6.event.170'(env)	-- Baren Falls: Riverbank (Shadow's Dream)
+-- (no scripts) require 'ff6.event.182'(env)	-- Thamasa: Exterior (Shadow's Dream)
+-- (no scripts) require 'ff6.event.342'(env)	-- Thamasa: Exterior (Baram & Clyde)
+
 --[[ TODO everything beneath this line...
 
 -- ancient castle
@@ -503,13 +511,6 @@ require 'ff6.event.319'(env)	-- Cyan's Dream: Cliffs
 require 'ff6.event.320'(env)	-- Cyan's Dream: Caves
 require 'ff6.event.321'(env)	-- Phantom Train: Third Train Car (Cyan's Dream)
 require 'ff6.event.322'(env)	-- Phantom Train: First Train Car (Cyan's Dream)
-
--- shadow's dreams
-require 'ff6.event.4'(env)	-- Empty (Shadow's Dream)
-require 'ff6.event.170'(env)	-- Baren Falls: Riverbank (Shadow's Dream)
-require 'ff6.event.174'(env)	-- Phantom Forest (Shadow's Dream)
-require 'ff6.event.182'(env)	-- Thamasa: Exterior (Shadow's Dream)
-require 'ff6.event.342'(env)	-- Thamasa: Exterior (Baram & Clyde)
 
 -- kefka's tower
 --(no scripts) require 'ff6.event.267'(env)	-- Kefka's Tower: Stairway (Unused)
