@@ -402,7 +402,19 @@ local partyCharIndexes = gameState.partyCharIndexes := {
 local characters = gameState.characters := table()
 
 -- use this for script overrides via partySetChars
+-- returns the character, char's index, then the index in mapPartyChars
 --gameState.mapPartyChars = {}
+-- everything8215's GetTopChar is based on latest partySetChars, right?
+-- ... which, in script, starts as the current party, right?
+gameState.getTopChar = ||do
+	if not gameState.mapPartyChars then return end
+	for i,v in ipairs(gameState.mapPartyChars) do
+		if v ~= 255 then
+			return GS.characters[1+v], v, i
+		end
+	end
+end
+
 
 gameState.userControl = false
 gameState.screenLocked = false	-- ??? on = follow 'view', off = follow party ... ?
@@ -774,7 +786,11 @@ end
 	-- always show party on setMap? nah, intro cutscene change to narshe shows your party there
 	-- everything8215/ff6 setMap calls GetTopChar, which sets visible the top character
 	-- yup, in src/field/init.asm LoadMap
-	client.army.leader.hidden = false
+	-- ... oh wait, should GetTopChar reveal the top mapPartyChars? hmm...
+	--client.army.leader.hidden = false
+	local leader = gameState.getTopChar()
+	if leader then leader.hidden = false end
+	-- (should this also be for setStandPos above?)
 
 	if args.vehicle then
 		-- set on the leader?

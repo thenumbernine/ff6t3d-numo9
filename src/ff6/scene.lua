@@ -224,15 +224,7 @@ end
 -- TODO just do a drawThread?
 scene.updateClient = |:, client|do
 	-- [==[ current working
-	local leaderIndex
-	if gameState.mapPartyChars then
-		for i=1,#gameState.mapPartyChars do
-			if gameState.mapPartyChars[i] ~= 255 then
-				leaderIndex = i
-				break
-			end
-		end
-	end
+	local leader, leaderCharIndex, leaderIndexInParty = gameState.getTopChar()
 	-- works for intro terra ledge script, versus the block below puts terra and vicks one tile off
 	if eventEnv.eventIsRunning() then
 		-- manual update view until I do this in client.lua ...
@@ -245,24 +237,20 @@ scene.updateClient = |:, client|do
 					-- manual means client tracks view-ent
 					client.view.destCenter:set(gameState.view.pos)
 				end
-			elseif gameState.mapPartyChars
-			and leaderIndex
-			then
+			elseif leader then
 				-- are we supposed to be tracking someone mid-event?
 				-- btw how often does this reset?
 				-- does it clear after every event or something?
-				local leader = gameState.characters[1+gameState.mapPartyChars[leaderIndex]]
-				if leader then
-					client.view.destCenter:set(leader.pos)
-					gameState.view:setStandPos(leader.standPos:unpack())
-					-- the non-leaders should copy position over as well?
-					for indexInParty=leaderIndex+1,#gameState.mapPartyChars do
-						local ch = gameState.characters[1+gameState.mapPartyChars[indexInParty]]
-						if ch and ch.hidden then
-							ch:setPos(leader.pos)
-						end
+				client.view.destCenter:set(leader.pos)
+				gameState.view:setStandPos(leader.standPos:unpack())
+				-- the non-leaders should copy position over as well?
+				for indexInParty=leaderIndexInParty+1,#gameState.mapPartyChars do
+					local ch = gameState.characters[1+gameState.mapPartyChars[indexInParty]]
+					if ch and ch.hidden then
+						ch:setPos(leader.pos)
 					end
 				end
+			--[[
 			else
 				-- not-manual means view-ent tracks client?
 				-- (maybe not?)
@@ -272,7 +260,7 @@ scene.updateClient = |:, client|do
 				if leader then
 					gameState.view:setStandPos(leader.standPos:unpack())
 				end
-				--]]
+			--]]
 			end
 		end
 	else

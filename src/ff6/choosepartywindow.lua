@@ -94,7 +94,11 @@ function ChoosePartyWindow:refresh()
 			end
 
 			-- everything8215/ff6/src/field/event.asm's EventCmd_99 (set party menu) calls GetTopChar, which sets visible the top character
-			self.client.army.leader.hidden = false
+			--self.client.army.leader.hidden = false
+			-- (but maybe this should undelete all too?)
+			-- TOOD ?. assignment...
+			local leader = gameState.getTopChar()
+			if leader then leader.hidden = false end
 
 			self:close()
 		end,

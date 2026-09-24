@@ -464,7 +464,7 @@ end
 -- tracks which characters the script cutscenes want to track the view
 -- (separate of the battle, which is handled by charSetParty.  not confusing at all.)
 partySetChars = |...|do
-print('partySetChars{'..table{...}:concat','..'} when party #'..gameState.currentPartyIndex..' was {'..table.concat(gameState.partyCharIndexes[gameState.currentPartyIndex], ',')..'}')
+print('partySetChars{'..table{...}:concat','..'} when it was {'..table.concat(gameState.mapPartyChars, ',')..'}')
 	gameState.mapPartyChars = {...}
 end
 
@@ -513,7 +513,9 @@ end
 updateParty=||do
 print('updateParty')
 	-- everything8215/ff6/src/field/event.asm EventCmd_47 ("update party objects") calls GetTopChar which sets the top character to visible
-	gameState.client.army.leader.hidden = false
+	--gameState.client.army.leader.hidden = false
+	local leader = gameState.getTopChar()
+	if leader then leader.hidden = false end
 end
 
 -- cmd 0x7b
