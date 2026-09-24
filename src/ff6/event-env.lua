@@ -165,6 +165,7 @@ getObj = |objIndex| do
 --print('parties')
 --print(getfenv(0).require'ext.tolua'(gameState.partyCharIndexes))
 		local partyCharIndex = 1 + objIndex - 49
+		-- don't use mapPartyChars or the party wont walk into the beds
 		local charIndex = gameState.partyCharIndexes[gameState.currentPartyIndex][partyCharIndex]
 		if charIndex == 255 then
 -- happens often:
@@ -283,31 +284,6 @@ print('charSetParty', charIndex, partyIndex)
 	end
 	if #partyArmy.ents > 0 then assert.eq(partyArmy.leader, partyArmy.ents[1]) end
 
-	--[[ and also refresh deleted/hidden state?
-	-- doing this for Locke intro, going from Terra in party , to  charSetParty 1->1, 0->0, then objSetVisible all but leader...
-	-- but this still sets locke to 2nd-from-leader, whicch would still auto-hide him...
-	-- maybe always visible newly created objs?
-	if partyIndex == gameState.currentPartyIndex then
-		for _,e in ipairs(partyArmy.ents) do
-			e.scriptDeleted = false
-			e.solid = e == e.army.leader
-			e.hidden = e ~= e.army.leader
-		end
-	end
-	--]]
-	--[[ just make it visible?
-	-- helps with locke&terra intro
-	-- but bad with vicks&wedge intro, it reveals them...
-	if partyIndex == 4 then
-		char.scriptDeleted = true
-		--char.hidden = false
-		--char.solid = true
-	else
-		char.scriptDeleted = false
-		char.hidden = false
-		char.solid = true
-	end
-	--]]
 	-- [[
 	-- everything8215/ff6/src/field/event.asm EventCmd_3f
 	-- hmm I see pop char, and then it assigns the party and char slot
@@ -487,15 +463,9 @@ end
 
 -- tracks which characters the script cutscenes want to track the view
 -- (separate of the battle, which is handled by charSetParty.  not confusing at all.)
---mapPartyChars = {}
 partySetChars = |...|do
 print('partySetChars{'..table{...}:concat','..'} when party #'..gameState.currentPartyIndex..' was {'..table.concat(gameState.partyCharIndexes[gameState.currentPartyIndex], ',')..'}')
-	mapPartyChars = {...}
-	for i=#mapPartyChars,1,-1 do
-		if mapPartyChars[i] == 255 then
-			table.remove(mapPartyChars, i)
-		end
-	end
+	gameState.mapPartyChars = {...}
 end
 
 -- everything8215's docs say this should "give user control"
@@ -542,30 +512,8 @@ end
 -- it usually come right after objSetVisible on 49, 50, 51, 52
 updateParty=||do
 print('updateParty')
-	--[=[
-	for _,e in ipairs(gameState.client.army.ents) do
-		--[[
-		it's called in tritoch cave right before changing to arvis' house
-		it's called in arvis' house after showing the dogs outside
-		but it's called in lete river after calling objSetVisible 49/50/51/52 to true/false/false/false
-		so in that case it is bad to reset visibility of the team
-		--]]
-		--e.hidden = false
-		--[[
-		but looks like the disasm says chars not used are removed from map
-		so .... use .scriptDeleted?
-		hmm actually the narshe script manually deletes unused characters after selection, hmm
-		so maybe this should clear all char del flags?
-		ok this is gonna un-delete chars, argument is because everything8215's event-cmd $47 `update_party` calls `GetTopChar` which I think does this?
-			nah GetTopChar reveals top-party that is active, doesn't say it sets active
-		--]]
-		e.scriptDeleted = false
-	end
-	--]=]
 	-- everything8215/ff6/src/field/event.asm EventCmd_47 ("update party objects") calls GetTopChar which sets the top character to visible
-	for _,e in ipairs(gameState.client.army.ents) do
-		e.hidden = e ~= e.army.leader
-	end
+	gameState.client.army.leader.hidden = false
 end
 
 -- cmd 0x7b
@@ -1860,8 +1808,7 @@ addEventThread=|func|do
 		eventThreads[th] = true
 		if not mapFlagGet(mapFlagIndex.mapEventRunning) then
 			-- if we're the first to enter event-script then set our mapPartyChars to our current party ... right?
-			mapPartyChars = table(gameState.partyCharIndexes[gameState.currentPartyIndex])
-				:filteri(|i| i ~= 255)
+			gameState.mapPartyChars = table(gameState.partyCharIndexes[gameState.currentPartyIndex])
 				:setmetatable(nil)
 		end
 
@@ -1898,14 +1845,13 @@ addEventThread=|func|do
 			-- TODO should this be here?
 			-- if Lete river uses this and lete river has battles, and after-battle calls this ...
 			---   then this shouldn't be here, have it at end of script or maybe nowhere?
-			mapPartyChars = nil
+			gameState.mapPartyChars = nil
 		end
 	end)
 end
 
 -- here and in ff6/scene.lua's mainThread ...
 runEvent = |func| do
-	if func == nil then return end
 	if type(func) == 'string' then
 		local events = require 'ff6.events'
 		func = events[func]

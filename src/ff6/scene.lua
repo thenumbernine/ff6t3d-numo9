@@ -224,6 +224,15 @@ end
 -- TODO just do a drawThread?
 scene.updateClient = |:, client|do
 	-- [==[ current working
+	local leaderIndex
+	if gameState.mapPartyChars then
+		for i=1,#gameState.mapPartyChars do
+			if gameState.mapPartyChars[i] ~= 255 then
+				leaderIndex = i
+				break
+			end
+		end
+	end
 	-- works for intro terra ledge script, versus the block below puts terra and vicks one tile off
 	if eventEnv.eventIsRunning() then
 		-- manual update view until I do this in client.lua ...
@@ -236,19 +245,19 @@ scene.updateClient = |:, client|do
 					-- manual means client tracks view-ent
 					client.view.destCenter:set(gameState.view.pos)
 				end
-			elseif eventEnv.mapPartyChars
-			and #eventEnv.mapPartyChars > 0
+			elseif gameState.mapPartyChars
+			and leaderIndex
 			then
 				-- are we supposed to be tracking someone mid-event?
 				-- btw how often does this reset?
 				-- does it clear after every event or something?
-				local leader = gameState.characters[1+eventEnv.mapPartyChars[1]]
+				local leader = gameState.characters[1+gameState.mapPartyChars[leaderIndex]]
 				if leader then
 					client.view.destCenter:set(leader.pos)
 					gameState.view:setStandPos(leader.standPos:unpack())
 					-- the non-leaders should copy position over as well?
-					for j=2,#eventEnv.mapPartyChars do
-						local ch = gameState.characters[1+eventEnv.mapPartyChars[j]]
+					for indexInParty=leaderIndex+1,#gameState.mapPartyChars do
+						local ch = gameState.characters[1+gameState.mapPartyChars[indexInParty]]
 						if ch and ch.hidden then
 							ch:setPos(leader.pos)
 						end
@@ -284,9 +293,9 @@ scene.updateClient = |:, client|do
 		if eventEnv.eventIsRunning() then
 
 			-- if there's hidden ents in the party then they should follow the leader
-			local leader = eventEnv.mapPartyChars
-			and #eventEnv.mapPartyChars > 0
-			and gameState.characters[1+eventEnv.mapPartyChars[1]]
+			local leader = gameState.mapPartyChars
+			and #gameState.mapPartyChars > 0
+			and gameState.characters[1+gameState.mapPartyChars[1]]
 
 			-- manual update view until I do this in client.lua ...
 			-- wait when will the gameState.view not exist?
@@ -311,10 +320,10 @@ scene.updateClient = |:, client|do
 			-- are we supposed to be tracking someone mid-event?
 			-- btw how often does this reset?
 			-- does it clear after every event or something?
-			if leader and eventEnv.mapPartyChars then
+			if leader and gameState.mapPartyChars then
 				-- the non-leaders should copy position over as well?
-				for j=2,#eventEnv.mapPartyChars do
-					local ch = gameState.characters[1+eventEnv.mapPartyChars[j]]
+				for indexInParty=2,#gameState.mapPartyChars do
+					local ch = gameState.characters[1+gameState.mapPartyChars[indexInParty]]
 					if ch and ch.hidden then
 						ch:setPos(leader.pos)
 					end

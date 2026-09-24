@@ -124,8 +124,11 @@ entranceSetMap = |args| |touchTriggerEnt, who| do
 	assert(not getmetatable(args), "something is going to go wrong")
 	local args = table(args):setmetatable(nil)
 	args.entrance = true
-	-- notice args.pos is not flipped (i.e. in original game coords) so setMap() can flip it
-	setMap(args)
+	local eventEnv = require 'ff6.event-env'
+	eventEnv.addEventThread(||do
+		-- notice args.pos is not flipped (i.e. in original game coords) so setMap() can flip it
+		setMap(args)
+	end)
 end
 
 _G.SE = env

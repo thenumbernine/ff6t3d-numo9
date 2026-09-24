@@ -443,9 +443,9 @@ Client.update = |:|do
 				-- armies with .hidden will be skipped
 				if not army.hidden then
 					self.army = army
-					-- this might mess up scripts, but meh:
+					-- let non-leaders follow.  this might mess up scripts, but meh:
 					for _,e in ipairs(army.ents) do
-						e.hidden = e ~= e.army.leader
+						e.hidden = false
 					end
 					return true
 				end
@@ -718,9 +718,10 @@ Client.render = |:|do
 		-- and it requested partySetChars() as to who (mid-event) the view should track
 		-- then don't track the clientEnt aka battle-party leader
 		local eventEnv = require 'ff6.event-env'
+		--local gameState = require 'ff6.gamestate'
 		if eventEnv.eventIsRunning()
-		and eventEnv.mapPartyChars
-		and #eventEnv.mapPartyChars > 0
+		--and gameState.mapPartyChars
+		--and #gameState.mapPartyChars > 0
 		then
 			-- then track the mapPartyChars leader
 			-- this is done in ff6.scene.updateClient

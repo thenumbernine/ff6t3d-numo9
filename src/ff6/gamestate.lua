@@ -401,6 +401,9 @@ local partyCharIndexes = gameState.partyCharIndexes := {
 -- holds 1-16 BattleEnt objects for your team characters
 local characters = gameState.characters := table()
 
+-- use this for script overrides via partySetChars
+--gameState.mapPartyChars = {}
+
 gameState.userControl = false
 gameState.screenLocked = false	-- ??? on = follow 'view', off = follow party ... ?
 local refreshClientControl = gameState.refreshClientControl := ||do
@@ -599,7 +602,7 @@ args:
 	noSizeUpdate = true/false
 	noFadeIn = true/false
 	useStartEvent = true/false
-	async = true/false
+	async = true/false = just whether we wait for fade out or not
 --]]
 gameState.setMap = |args|do
 	-- floor() so tostring() doesn't append .0
@@ -697,6 +700,7 @@ end
 	--{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
 	local newStage, freshlyLoaded = Stages.loadStage(Stages.stageIndexForName!["generated maps #"..mapIndex])
 	newStage.onClientExitBorder = ||do end -- instead, there should be touch-triggers everywhere ...
+	local sameMap = newStage == prevStage
 	gameState.currentStage = newStage
 
 	if not freshlyLoaded then
@@ -739,94 +743,56 @@ end
 
 	client.stage = newStage	-- client always use this stage, regardless of his army/ents
 
-	-- only move characters if we are changing stages?
-	-- this is to fix mobliz inn, or maybe any inn
-	--if newStage ~= prevStage then
-	-- move all? current? any?
-	-- hmm but don't set the entities positions? I guess? or do?
-	-- nahh doing this made the narshe 3party moogle battle view tracking stop working...
-	local charPoss = characters:mapi(|ch| ch.standPos:clone())
-	for armyIndex,army in ipairs(client.armies) do
-		army:moveToStage(newStage, yFlippedDestStandPos)
+	if not sameMap then
+		for i=1,16 do
+			-- preserve characater positions?
+			-- or reset all to map start pos?
+			characters[i]:setStandPos(yFlippedDestStandPos:unpack())
+			-- but then they're in the middle of the screen ...
+			-- can we hide them while they are out of party?
+			-- or do we need a new stat for out-of-party-hidden-but-not-hide-hidden?
+			--characters[i].hidden = true
+			-- i'll just use army.hidden for hiding ents as well
+		end
+
+		-- only move characters if we are changing stages
+		for armyIndex,army in ipairs(client.armies) do
+			army:moveToStage(newStage)
+		end
+	else
+		--[[ if it's same-map then only move the characters in the mapParty
+		for _,e in ipairs(client.army.ents) do
+			e:setStandPos(yFlippedDestStandPos:unpack())
+		end
+		--]]
+		-- [[ for inn's sake?
+		-- inn sets partySetChars (which sets mapPartyChars) based on "SetPartyForCharFlag"
+		--  which goes by setCharSwitchFlags(0xde) first char in party
+		for _,i in ipairs(gameState.mapPartyChars) do
+			characters[1+i]?:setStandPos(yFlippedDestStandPos:unpack())
+		end
+		--]]
 	end
 
 	gameState.view:setStandPos(yFlippedDestStandPos:unpack())
 	client.view.destCenter:set(yFlippedDestStandPos)	-- z+1 for pos instead of standPos ?
 
-	for i=1,16 do
-		-- preserve characater positions?
-		--characters[i]:setStandPos(charPoss[i]:unpack())
-		-- or reset all to map start pos?
-		characters[i]:setStandPos(yFlippedDestStandPos:unpack())
-		-- but then they're in the middle of the screen ...
-		-- can we hide them while they are out of party?
-		-- or do we need a new stat for out-of-party-hidden-but-not-hide-hidden?
-		--characters[i].hidden = true
-		-- i'll just use army.hidden for hiding ents as well
-	end
-
 	-- setup voxel flags, bg, etc
 	client:refreshStage(newStage)
 
-
-	-- it can't always be 'true' ... because mid-script scenes don't want it 'true' ...
 	if args.entrance then
+		gameState.screenLocked = false
 		gameState.userControl = true
+		refreshClientControl()
 	end
-	gameState.screenLocked = false
-	refreshClientControl()
 
 	-- reset visibility based on npc flag
 	npcFlagsSetHidden()
 
 	-- always show party on setMap? nah, intro cutscene change to narshe shows your party there
-	-- only on entrance?  leave alone otherwise?
-	-- or only on entrance, and don't touch otherwise?
-	--[=[
-	for _,e in ipairs(client.army.ents) do
-		-- trying to go by GetTopChar behavior ...
-		-- (trying to get terra to reveal between the "open the door" map change
-		-- (if it' not this, it might be the setUserControl(true)/setUserControl(false) that reveals her...)
-		if not e.scriptDeleted then
-			e.solid = e == e.army.leader
-			--[[
-			if args.entrance or then
-				-- manual entrance change, reveal non leaders
-				-- TODO only if there's no map start event
-				e.hidden = false
-			else
-				e.hidden = e ~= e.army.leader
-			end
-			--]]
-			--[[
-			-- script-based, hide non leaders
-			-- hmm, when terra locke and edgar leave figaro castle on chocobo, it is pointing to here as to why terra and locke are still hidden.
-			e.hidden = e ~= e.army.leader
-			--]]
-			-- [[ but terra and arvis knock on door, it hides terra, then it sets map back and hides all but leader...
-			-- ...implying the setmap revealed terra (and maybe the rest of the party)
-			e.hidden = false
-			--]]
-		end
-	end
-	--]=]
-	--[=[ this can't be the condition...
-	if not args.async then
-		for _,e in ipairs(client.army.ents) do
-			if not e.scriptDeleted then
-				e.hidden = e ~= e.army.leader
-			end
-		end
-	else
-		for _,e in ipairs(gameState.characters) do
-			e.hidden = true
-		end
-	end
-	--]=]
 	-- everything8215/ff6 setMap calls GetTopChar, which sets visible the top character
-	for _,e in ipairs(client.army.ents) do
-		e.hidden = e ~= e.army.leader
-	end
+	-- yup, in src/field/init.asm LoadMap
+	client.army.leader.hidden = false
 
 	if args.vehicle then
 		-- set on the leader?
