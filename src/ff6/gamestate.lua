@@ -783,14 +783,17 @@ end
 	-- reset visibility based on npc flag
 	npcFlagsSetHidden()
 
+	--[[
 	-- always show party on setMap? nah, intro cutscene change to narshe shows your party there
 	-- everything8215/ff6 setMap calls GetTopChar, which sets visible the top character
 	-- yup, in src/field/init.asm LoadMap
 	-- ... oh wait, should GetTopChar reveal the top mapPartyChars? hmm...
+	--]]
 	--client.army.leader.hidden = false
 	local leader = gameState.getTopChar()
 	if leader then leader.hidden = false end
 	-- (should this also be for setStandPos above?)
+	-- shadow's dreams says maybe you shouldn't reveal ...
 
 	if args.vehicle then
 		-- set on the leader?
