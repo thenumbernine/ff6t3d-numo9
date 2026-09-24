@@ -920,6 +920,7 @@ Stage.battleAgainstFormation = |client, formationIndex|do
 	local getFormationMonsters = require 'monsterstats'.getFormationMonsters
 	local battleArgs = getFormationMonsters(formationIndex)
 	if not battleArgs.monsters or #battleArgs.monsters == 0 then
+		-- TODO this constraint will have to be lifted, since some battles like kefka in imperial base are empty until the battle-script runs
 		print('!!! WARNING !!! Stage.battleAgainstFormation '..formationIndex..': got no monsters!')
 	end
 	battleArgs.client = client

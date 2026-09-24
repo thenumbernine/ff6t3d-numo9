@@ -214,7 +214,7 @@ scene.update = |:|do
 		if timer.cb
 		and timer.endTime <= t
 		then
-			timer.cb()
+			eventEnv.addEventThread(timer.cb)
 			-- clear? or multiple callbacks?
 			eventEnv.timers[i] = {}
 		end
