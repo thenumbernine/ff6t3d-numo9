@@ -69,7 +69,7 @@ InnDream1=||do
 end
 
 InnDream2=||do
-	if mapFlagGet(38) then goto InnDream3 end
+	if mapFlagGet(38) then return InnDream3() end
 	setMap{mapIndex=174, dir=0, pos={0x17, 0x09}, noFadeIn=true, async=true}
 	changeBackgroundPalette{func=5, color=7, intensity=0}
 	for i=1,31 do
@@ -140,7 +140,7 @@ InnDream2=||do
 	mapFlagSet(38, true)
 end
 InnDream3=||do
-	if mapFlagGet(39) then goto InnDream4 end
+	if mapFlagGet(39) then return InnDream4() end
 	setMap{mapIndex=170, dir=0, pos={0x08, 0x10}, noFadeIn=true, async=true}
 	changeBackgroundPalette{func=5, color=7, intensity=0}
 	changeSpritePalette{func=5, color=7, intensity=0}
