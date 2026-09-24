@@ -743,35 +743,17 @@ end
 
 	client.stage = newStage	-- client always use this stage, regardless of his army/ents
 
+	-- trying to go by everything8215/ff6 LoadMap
 	if not sameMap then
 		for i=1,16 do
-			-- preserve characater positions?
-			-- or reset all to map start pos?
 			characters[i]:setStandPos(yFlippedDestStandPos:unpack())
-			-- but then they're in the middle of the screen ...
-			-- can we hide them while they are out of party?
-			-- or do we need a new stat for out-of-party-hidden-but-not-hide-hidden?
-			--characters[i].hidden = true
-			-- i'll just use army.hidden for hiding ents as well
 		end
 
-		-- only move characters if we are changing stages
 		for armyIndex,army in ipairs(client.armies) do
 			army:moveToStage(newStage)
 		end
 	else
-		--[[ if it's same-map then only move the characters in the mapParty
-		for _,e in ipairs(client.army.ents) do
-			e:setStandPos(yFlippedDestStandPos:unpack())
-		end
-		--]]
-		-- [[ for inn's sake?
-		-- inn sets partySetChars (which sets mapPartyChars) based on "SetPartyForCharFlag"
-		--  which goes by setCharSwitchFlags(0xde) first char in party
-		for _,i in ipairs(gameState.mapPartyChars) do
-			characters[1+i]?:setStandPos(yFlippedDestStandPos:unpack())
-		end
-		--]]
+		client.army.leader:setStandPos(yFlippedDestStandPos:unpack())
 	end
 
 	gameState.view:setStandPos(yFlippedDestStandPos:unpack())
