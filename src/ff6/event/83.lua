@@ -427,7 +427,7 @@ map83_npc1=||do
 	if not mapFlagGet(29) or mapFlagGet(465) then return end
 	_0acad9()
 	dialog"There's a clock key in his pocket…\n[PROMPT](Take it.)\n[PROMPT](Stealing is wrong.)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objAction(objIndex, 26, true)
@@ -479,8 +479,7 @@ map83_touch2=||do
 		if not mapFlagGet(260) and not mapFlagGet(259) then return end
 		dialog"[PROMPT](Change clothes?)\n[PROMPT](These are fine.)"
 		mapFlagSet(437, true)
-		callForDialogResult(_0a867c, Return)
-		return
+		return callForDialogResult(assert(_0a867c), assert(Return))
 	end
 	SetPartyForCharFlag()
 	objScript{objIndex=1, cb=|objIndex|do
@@ -521,7 +520,7 @@ end
 
 map83_npc3=||do
 	dialog"[PROMPT] (Remove her chains?)\n[PROMPT] (Wait a few minutes.)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			MoveToFaceUpAtNPC()
 			createObj(16)

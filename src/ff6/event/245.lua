@@ -19,7 +19,7 @@ end
 
 map245_npc2=||do
 	dialog"It's on the house.\nHave a snooze!\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMove(objIndex, 3, 3)

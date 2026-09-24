@@ -69,7 +69,7 @@ end
 -- called by itself, _0b07cc (map114_touch2, _0b05f0 (called by map113_touch0, map113_npc0, map113_npc1))
 _0b07f2=||do
 	dialog"Hey, which way?\n[TAB 9][PROMPT]  (Up)\n\n [PROMPT] (Left)[END]"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=49, cb=|objIndex|do
 				objSetSpeed(objIndex, 3)

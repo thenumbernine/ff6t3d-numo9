@@ -758,7 +758,7 @@ SavePoint=||do
 		mapFlagSet(mapFlagIndex.somethingAboutSavePoints_307, true)
 		mapFlagSet(mapFlagIndex.partyIsOnASavePoint, true)
 		dialog"An eerie glow surrounds you.[CLEAR]Want info about Save Points?\n [PROMPT] Yes\n [PROMPT] No"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				dialog"At Save Points you can use a “Sleeping Bag” or “Tent”, and also save a game.[CLEAR]If you should perish, you'll automatically be able to play from your last save.[CLEAR]Though any GP, treasures, etc. you found will have to be found again, your Level and Exp. data will be retained.[CLEAR]You can save a game anywhere on the world map."
 				setUserControl(true)
@@ -771,7 +771,7 @@ end
 --_0c36a6:
 MagiciteGhost=||do
 	dialog"Seems you have a piece of Magicite.[CLEAR]Want to learn more about Espers?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"To use an Esper it must be equipped. Choose “Skills” from the menu, then select “Espers.”[CLEAR]During battle, select Magic, and press up on the Control Pad. Press the A Button to use the Esper.[CLEAR]Remember, an Esper can only be used once per battle.[CLEAR]\n[TAB 9]Learning Magic[CLEAR]Learn new spells by equipping Espers. Switch Espers to learn different sets of spells.[CLEAR]The higher the “Learning Speed” the faster a spell is learned.[CLEAR]When equipped, some Espers will raise qualities (Strength, HP, MP etc.) to their maximum limits at the next “level up.”[END]"
 		end,

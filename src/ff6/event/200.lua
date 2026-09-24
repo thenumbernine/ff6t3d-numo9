@@ -425,7 +425,7 @@ local _0b54c9=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 20000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		assert(_0b5559),
 		assert(_0b5508)
 	)
@@ -483,7 +483,7 @@ local _0b5460=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 5000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			sleep(1/2)
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -582,7 +582,7 @@ local _0b53a0=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 10000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		assert(_0b5407),
 		||do
 			--_0b53cc
@@ -704,7 +704,7 @@ local _0b5312=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 7000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			--_0b5394
 			sleep(1/2)
@@ -743,7 +743,7 @@ local _0b5201=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 20000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		assert(_0b527c),
 		assert(_0b522a)
 	)
@@ -801,7 +801,7 @@ local _0b5197=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 15000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			-- _0b51f5
 			sleep(1/2)
@@ -1056,7 +1056,7 @@ local _0b501d=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 10000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			--_0b509c
 			objScript{objIndex=49, cb=|objIndex|do
@@ -1335,7 +1335,7 @@ local _0b5d49=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 30000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			--_0b5dc0
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -1426,7 +1426,7 @@ local _0b5cad=||do
 	sleep(1/2)
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 5000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			--_0b5d28
 			objScript{objIndex=49, cb=|objIndex|do
@@ -1529,7 +1529,7 @@ local _0b5be5=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 10000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			sleep(1)
 			sleep(1/2)
@@ -1639,7 +1639,7 @@ local _0b5b85=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 5000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			--_0b5bd9
 			sleep(1/2)
@@ -1680,7 +1680,7 @@ local _0b5ac5=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 10000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		assert(_0b5b2c),
 		assert(_0b5af1)
 	)
@@ -1760,7 +1760,7 @@ local _0b5a39=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 7000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			-- _0b5ab9
 			sleep(1/2)
@@ -1857,7 +1857,7 @@ local _0b5964=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 20000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		assert(_0b59df),
 		||do
 			--_0b598d
@@ -1973,7 +1973,7 @@ local _0b58fa=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 12000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			--_0b5958
 			sleep(1/2)
@@ -2216,7 +2216,7 @@ local _0b57a5=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 60000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			--_0b580f
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -2261,7 +2261,7 @@ local _0b5766=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 40000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			--_0b579a
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -2316,7 +2316,7 @@ local _0b570c=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 10000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			--_0b5750
 			objScript{objIndex=49, cb=|objIndex|do
@@ -2497,7 +2497,7 @@ local _0b5623=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 50000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		assert(_0b56b4),
 		assert(_0b566a)
 	)
@@ -2558,7 +2558,7 @@ local _0b55b0=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 10000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			--_0b5617
 			sleep(1/2)
@@ -2726,7 +2726,7 @@ local _0b4f3f=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 10000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		assert(_0b4fc7),
 		assert(_0b4f73)
 	)
@@ -2790,7 +2790,7 @@ local _0b4ecc=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 5000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			--_0b4f33
 			sleep(1/2)
@@ -2857,7 +2857,7 @@ map200_npc11=||do
 	end
 
 	dialog"See anything you want?\nThe auction's about to start![CLEAR][PROMPT] (Bid on items!)\n[PROMPT] (Another time.)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			playSong(61)
 			if mapFlagGet(435) then

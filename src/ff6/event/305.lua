@@ -524,7 +524,7 @@ map305_npc0=||do
 	elseif mapFlagGet(164) then
 		--_0c5df4
 		dialog"The world's going to heck in a hand basket…just look at this weird stone![CLEAR]If you want it, just give me 10 GP.\n[PROMPT] Yes\n[PROMPT] No"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				takeGP(10)
 				if mapFlagGet(446) then return NotEnoughGP() end
@@ -538,7 +538,7 @@ map305_npc0=||do
 		)
 	else
 		dialog"Oh, NO! [PAUSE]\nWhew…don't SCARE people like that! I thought you were a trooper![CLEAR]A while ago someone broke into the Magitek Research Facility, and raised a ruckus! I took the opportunity to grab this.[CLEAR]For 3000 GP this glowing stone's yours.\n[PROMPT] Yes\n[PROMPT] No"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				takeGP(3000)
 				if mapFlagGet(446) then return NotEnoughGP() end

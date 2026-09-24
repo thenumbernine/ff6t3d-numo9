@@ -71,7 +71,7 @@ map113_touch0=map113_npc0:=map113_npc1:=||do
 	end
 	mapFlagSet(437, true)
 	dialog"Hop aboard the raft?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			--_0b05f0
 			mapFlagSet(1276, false)
@@ -153,7 +153,7 @@ map113_touch0=map113_npc0:=map113_npc1:=||do
 			end}
 			objWaitFor(49)
 			dialog"Which way?\n    [PROMPT] (Straight)\n\n [PROMPT] (Left)[TAB 6][PROMPT] (Right)[END]"
-			callForDialogResult(
+			return callForDialogResult(
 				||do
 					objScript{objIndex=49, cb=|objIndex|do
 						objSetSpeed(objIndex, 3)

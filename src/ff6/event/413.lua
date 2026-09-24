@@ -17,7 +17,7 @@ map413_npc8=||do
 end
 map413_npc2=||do
 	dialog("400 GP per night.\nWanna rest?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(400)
 			if mapFlagGet(446) then return NotEnoughGP() end
@@ -71,7 +71,7 @@ map413_npc9=||do
 		objSetDir(objIndex, 2)
 	end}
 	dialog"Care to fight in the colosseum?\n[PROMPT](With pleasure.)\n[PROMPT](No thanks.)\n[PROMPT](Explanation, please!)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			fadeOut(8)
 			waitForFade()

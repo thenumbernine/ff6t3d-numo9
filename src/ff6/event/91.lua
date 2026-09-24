@@ -8,7 +8,7 @@ map91_npc0=map91_npc1:=||do
 	if mapFlagGet(164) then
 		--_0a77e1
 		dialog"Nikeah-bound ferry.\n[PROMPT] (Still need to shop.)\n[PROMPT] (Hop aboard?)"
-		callForDialogResult(
+		return callForDialogResult(
 			assert(Return),
 			||do
 				setMap{mapIndex=1, dir=0, pos={0x71, 0x5b}}

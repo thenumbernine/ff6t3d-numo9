@@ -15,7 +15,7 @@ map251_npc2=map251_npc3:=map251_npc4:=map251_npc5:=||do
 	end
 	if mapFlagGet(567) then return _0c8a92() end
 	dialog"TROOPERS: We want to test your strength![CLEAR]Won't you fight with us for a couple of minutes?\n[PROMPT] Sure\n[PROMPT] Sorry"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			startTimer{duration=7200, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=Return}
 			eventBattle{eventBattleOptionsIndex=30, background=63}
@@ -51,7 +51,7 @@ map251_touch0=||do
 	if mapFlagGet(437) then return end
 	mapFlagSet(437, true)
 	dialog"Shall we begin again?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetDir(objIndex, 0)

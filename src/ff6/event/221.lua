@@ -51,7 +51,7 @@ map221_npc9=||do
 	dialog"Climb the stairs of the building with the CAFE sign on it, and you can find a path leading to Mt. Zozo."
 	if mapFlagGet(475) then return end
 	dialog"With this Rust-Rid you can open that door.[CLEAR]Yours for 1000 GP!\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(1000)
 			if mapFlagGet(446) then return NotEnoughGP() end
@@ -171,7 +171,7 @@ map221_touch8=||do
 	mapFlagSet(437, true)
 	clearOverlay()
 	dialog"Use the crane to go down?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				changeLayerPriority(2)

@@ -374,7 +374,7 @@ map109_touch3=||do
 		objAction(objIndex, 9, false)
 	end}
 	dialog"Someone dropped a scrap of paper…[CLEAR][PROMPT] Toss it in the trash.\n[PROMPT] Leave it there."
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 2)

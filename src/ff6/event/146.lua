@@ -4,7 +4,7 @@ return |env|do setfenv(1, env)
 
 map146_npc0=||do
 	dialog"IMPRESARIO: I manage this train! What business have you here?[CLEAR]Hmmm…\n[PROMPT](Tell us about the train.)\n[PROMPT](How do we stop it?)\n[PROMPT](Leave us in peace.)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"IMPRESARIO: This train ferries\nthe dear departed to the\n“other side.” There they can take their eternal rest."
 		end,

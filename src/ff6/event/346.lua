@@ -54,7 +54,7 @@ map346_npc0=||do
 		dialog("FIRE!!", {bottomOfScreen=true})
 	else
 		dialog("1 GP per night.\nWhy not relax for a spell?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-		return callForDialogResult(assert(assert(_0bd7ac)), assert(Return))
+		return callForDialogResult(assert(_0bd7ac), assert(Return))
 	end
 end
 

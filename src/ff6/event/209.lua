@@ -138,24 +138,27 @@ local _0b48f2=||do
 	dialog"I invited over an artist from Kohlingen. About as talented as a bucket…"
 	mapFlagSet(504, true)
 	dialog"[PROMPT] (Read the next page.)\n[PROMPT] (Read it later.)"
-	callForDialogResult(_0b4907, Return)
-	return _0b4907()
+	return callForDialogResult(assert(_0b4907), assert(Return))
+	-- callForDialogResult is really gotoForDialogResult, so...
+	--return _0b4907()
 end
 local _0b48dd=||do
 	if mapFlagGet(503) then return _0b48f2() end
 	dialog"Bought a new stairway lamp at the Item Shop. Expensive, but one flip of the switch and everything's bright and cheery."
 	mapFlagSet(503, true)
 	dialog"[PROMPT] (Read the next page.)\n[PROMPT] (Read it later.)"
-	callForDialogResult(_0b48f2, Return)
-	return _0b48f2()
+	return callForDialogResult(assert(_0b48f2), assert(Return))
+	-- callForDialogResult is really gotoForDialogResult, so...
+	--return _0b48f2()
 end
 local _0b48c8=||do
 	if mapFlagGet(502) then return _0b48dd() end
 	dialog"An artist came from Zozo today. He wanted me to see his work. What a waste of time."
 	mapFlagSet(502, true)
 	dialog"[PROMPT] (Read the next page.)\n[PROMPT] (Read it later.)"
-	callForDialogResult(_0b48dd, Return)
-	return _0b48dd()
+	return callForDialogResult(assert(_0b48dd), assert(Return))
+	-- callForDialogResult is really gotoForDialogResult, so...
+	--return _0b48dd()
 end
 -- declared above
 _0b48b3=||do
@@ -163,8 +166,9 @@ _0b48b3=||do
 	dialog"Just spent an absolute fortune. It's my largest painting yet,\nso I won't be able to put it with the others.[CLEAR]I'll decide later where to display it."
 	mapFlagSet(501, true)
 	dialog"[PROMPT] (Read the next page.)\n[PROMPT] (Read it later.)"
-	callForDialogResult(_0b48c8, Return)
-	return _0b48c8()
+	return callForDialogResult(assert(_0b48c8), assert(Return))
+	-- callForDialogResult is really gotoForDialogResult, so...
+	--return _0b48c8()
 end
 map209_touch10=||do
 	if not mapFlagGet(432)
@@ -177,7 +181,7 @@ map209_touch10=||do
 	if mapFlagGet(501) then return _0b48b3() end
 	stopTimer(0)
 	dialog"It's Owzer's diary…[CLEAR]Read it?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(_0b48b3, Return)
+	return callForDialogResult(assert(_0b48b3), assert(Return))
 end
 
 map209_touch9=||do

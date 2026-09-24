@@ -19,7 +19,7 @@ map187_npc0=||do
 		else
 			--_0a8ce4
 			dialog"South Figaro-bound ferry.\n[PROMPT] (Still need to shop.)\n[PROMPT] (Hop aboard?)"
-			callForDialogResult(
+			return callForDialogResult(
 				assert(Return),
 				||do
 					setMap{mapIndex=1, dir=0, pos={0x8e, 0x4c}}
@@ -82,7 +82,7 @@ map187_npc0=||do
 		dialog"South Figaro-bound ferry.\n[PROMPT] (Still need to shop.)\n[PROMPT] (Hop aboard?)"
 		if not mapFlagGet(68) then
 			--_0a8cd2
-			callForDialogResult(
+			return callForDialogResult(
 				assert(Return),
 				||do
 					_0a8cef()
@@ -164,7 +164,7 @@ map187_npc0=||do
 				end
 			)
 		else
-			callForDialogResult(
+			return callForDialogResult(
 				assert(Return),
 				||do
 					_0a8cef()

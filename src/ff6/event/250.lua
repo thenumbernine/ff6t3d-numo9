@@ -112,7 +112,7 @@ local _0c8cf9=||do
 	dialog"GESTAHL: With your permission, I'd like to talk about the Espers…"
 	sleep(1/2)
 	dialog"[PROMPT] One more question please!\n[PROMPT] Okay."
-	callForDialogResult(
+	return callForDialogResult(
 		assert(_0c8d09),
 		assert(_0c8d7d)
 	)
@@ -122,7 +122,7 @@ local _0c8c99=||do
 	dialog"GESTAHL: Kefka was lying.\nGeneral [CELES] realized the war was stupid before anyone else.[CLEAR]That's why she joined the returners. Any other questions for me?"
 	sleep(3/4)
 	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"GESTAHL: My desire for power got the best of me.\nNow I've come to my senses."
 			mapFlagSet(564, true)
@@ -170,7 +170,7 @@ local _0c8c58=||do
 	dialog"GESTAHL: By the way…\nWith regard to General [CELES]…"
 	sleep(3/4)
 	dialog"[PROMPT] Was she an Imperial spy?\n[PROMPT] [CELES] is one of us!\n[PROMPT] We trust [CELES]!"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			eventVars[0] += 1
 			if not mapFlagGet(559) then return _0c8c99() end
@@ -200,7 +200,7 @@ local _0c8c16=||do
 	end}
 	sleep(1/2)
 	dialog"[PROMPT] What's done is done…\n[PROMPT] That was inexcusable.\n[PROMPT] Apologize again!!"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			eventVars[0] += 1
 			if not mapFlagGet(559) then return _0c8c58() end
@@ -220,7 +220,7 @@ local _0c8be3=||do
 	dialog"GESTAHL: As you know, Kefka's in jail for war crimes.\nWhat shall we do with him?"
 	sleep(1/2)
 	dialog"[PROMPT] Leave him in jail…\n[PROMPT] Pardon him…\n[PROMPT] Execute him…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			eventVars[0] += 5
 			if not mapFlagGet(559) then return _0c8c16() end
@@ -263,7 +263,7 @@ local _0c8def=||do
 	end}
 	sleep(1)
 	dialog"[PROMPT] Yes, let's take a break.\n[PROMPT] Let's keep talking."
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=22, block=true, cb=|objIndex|do
 				objMove(objIndex, 1, 1)
@@ -350,7 +350,7 @@ local _0c8da3=||do
 	sleep(1/2)
 	dialog"GESTAHL: After the Espers went on their rampage, I knew I couldn't go on with my war.[CLEAR]I asked myself why I had started it in the first place.\nBy the way…[CLEAR]About those questions you asked me…\nwhich did you ask first?"
 	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			if not mapFlagGet(561) then return _0c8def() end
 			eventVars[0] += 5
@@ -376,7 +376,7 @@ _0c8d7d=||do
 	dialog"GESTAHL: My Empire's been decimated by the Espers that emerged from the sealed gate.[CLEAR]They're acting spiteful. Unless they're stopped, they'll rip the world asunder!"
 	sleep(1/2)
 	dialog"[PROMPT] Yes, the Espers have gone\n[TAB 5]too far.\n[PROMPT] But you unleashed their\n[TAB 5]power!![END]G"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			eventVars[0] += 5
 			if not mapFlagGet(559) then return _0c8da3() end
@@ -392,7 +392,7 @@ end
 local _0c8d71=||do
 	sleep(1/2)
 	dialog"[PROMPT] One more question please!\n[PROMPT] Let's talk about Espers…"
-	callForDialogResult(
+	return callForDialogResult(
 		assert(_0c8d09),
 		assert(_0c8d7d)
 	)
@@ -417,7 +417,7 @@ _0c8d09=||do
 	end}
 	sleep(1)
 	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			if mapFlagGet(564) then return _0c8d61() end
 			dialog"GESTAHL: My desire for power got the best of me.\nNow I've come to my senses."
@@ -890,7 +890,7 @@ map250_touch0=||do
 		dialog"GESTAHL: Imagine!\nAll of us here together, sharing a meal! First we must have a toast!"
 		sleep(1/2)
 		dialog"[PROMPT] To the Empire…\n[PROMPT] To the Returners…\n[PROMPT] To our hometowns…"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				dialog"GESTAHL: Well then…\nTo the Empire!"
 				eventVars[0] += 2

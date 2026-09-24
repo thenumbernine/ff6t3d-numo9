@@ -11,7 +11,7 @@ map28_start = assert(map30_start)
 
 map28_npc0=||do
 	dialog"200 GP per night!\nNeed a rest?\n[PROMPT] Sure\n[PROMPT] Nope"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(200)
 			if mapFlagGet(446) then return NotEnoughGP() end

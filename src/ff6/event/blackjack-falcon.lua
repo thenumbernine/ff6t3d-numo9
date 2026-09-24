@@ -15,7 +15,7 @@ end
 
 _0af56e=||do
 	dialog("[PROMPT](Lift-off)\n[PROMPT](Not just yet)", {bottomOfScreen=true})
-	callForDialogResult(
+	return callForDialogResult(
 		assert(_0af58d),
 		assert(Return)
 	)
@@ -30,7 +30,7 @@ _0af579=||do
 		return _0af56e()
 	end
 	dialog("[PROMPT] (Find the Floating Continent)\n[PROMPT] (Lift-off)\n[PROMPT] (Not just yet)", {bottomOfScreen=true})
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog("[SETZER]: Quick!\nLet's jump onto that thing![CLEAR]Only 3 allowed in your party.\nThe others must stay on board.", {bottomOfScreen=true})
 			_0acb9f()
@@ -174,7 +174,7 @@ end
 -- called from map7, map12
 _0af59d=||do
 	dialog"Change party members?\n[PROMPT] No\n[PROMPT] Yes"
-	callForDialogResult(
+	return callForDialogResult(
 		assert(Return),
 		||do
 			if mapFlagGet(164) then

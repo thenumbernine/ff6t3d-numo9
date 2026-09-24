@@ -372,7 +372,7 @@ end
 map116_touch1=||do
 	if mapFlagGet(437) then return end
 	dialog"Take a nap?\n[PROMPT] (Snooze)\n[PROMPT] (No thanks)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			mapFlagSet(460, true)
 			fadeOutSong{speed=96}

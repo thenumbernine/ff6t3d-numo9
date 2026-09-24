@@ -852,7 +852,7 @@ map7_npc3=||do
 end
 map7_npc2=||do
 	dialog"G'ho! Customers!\nNeed any refreshment?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(map7_npc20, Return)
+	return callForDialogResult(assert(map7_npc20), assert(Return))
 end
 map7_npc20=||do
 	createObj(36)
@@ -1226,7 +1226,7 @@ end
 -- also map12_npc14, map189_npc8
 map7_npc21=||do
 	dialog"Unequip some party members?\n[PROMPT] Those not now in your party.\n[PROMPT] All members.\n[PROMPT] Don't do a thing!"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			setUserControl(false)
 			playSound(79)

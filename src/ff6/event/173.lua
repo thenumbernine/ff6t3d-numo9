@@ -6,7 +6,7 @@ map173_npc1 = assert(map80_npc0)
 
 map173_npc0=||do
 	dialog"Chocobo ride for 80 GP.\nHop aboard?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			if not mapFlagGet(308) then
 				_0cd2e4()

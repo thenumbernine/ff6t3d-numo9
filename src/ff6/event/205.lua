@@ -4,7 +4,7 @@ return |env|do setfenv(1, env)
 
 map205_npc1=||do
 	dialog"250 GP for a Chocobo ride!\nWell?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			if not mapFlagGet(308) then
 				_0cd2e4()

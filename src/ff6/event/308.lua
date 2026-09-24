@@ -22,7 +22,7 @@ map308_npc0=||do
 	end
 	--_0c5ca3
 	dialog("350 GP per night!\nRest a while?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(350)
 			if mapFlagGet(446) then return NotEnoughGP() end

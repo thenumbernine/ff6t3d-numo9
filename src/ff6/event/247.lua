@@ -45,15 +45,13 @@ map247_npc1=||do
 		objSetDir(objIndex, 3)
 	end}
 	dialog"Not a problem by me. Shall I tell you something neat?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"All the soldiers in the Magitek Research Facility can use magic! That Prof. Cid is truly a genius!"
 			sleep(3/4)
 			dialog"Here's one for you… [PAUSE]\nThat guy Kefka? He was Cid's first experimental Magitek Knight.[CLEAR]But the process wasn't perfected yet. Something in Kefka's mind snapped that day…!"
 		end,
-		||do
-			dialog"Phew!"
-		end
+		||dialog"Phew!"
 	)
 end
 

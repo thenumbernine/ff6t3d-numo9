@@ -4,7 +4,7 @@ return |env|do setfenv(1, env)
 
 map80_npc1=||do
 	dialog"Chocobo ride for 80 GP.\nHop aboard?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			if not mapFlagGet(308) then
 				_0cd2e4()
@@ -45,7 +45,7 @@ map80_npc1=||do
 			setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2, async=true}
 			endScript()
 		end,
-		||do end
+		assert(Return)
 	)
 end
 

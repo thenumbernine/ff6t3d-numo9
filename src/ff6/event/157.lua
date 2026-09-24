@@ -137,10 +137,8 @@ map157_npc9=||do
 end
 map157_npc7=||do
 	dialog"Strong currents run through the Serpent Trench.[CLEAR]Heard about it?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
-		||do
-			dialog"If you had a helmet you could make it to Nikeah."
-		end,
+	return callForDialogResult(
+		||dialog"If you had a helmet you could make it to Nikeah.",
 		||do
 			fadeOutSong{speed=128}
 			sleep(1)

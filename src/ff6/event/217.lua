@@ -55,7 +55,7 @@ map217_npc4=||do
 end
 map217_npc1=||do
 	dialog"MADUIN: Listen well, and think clearly![CLEAR]What will you do?\n[PROMPT](Return together?)\n[PROMPT](Leave her here?)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objSetSolid(49, false)
 			objSetSolid(17, false)

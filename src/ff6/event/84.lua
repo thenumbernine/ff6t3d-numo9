@@ -16,7 +16,7 @@ map84_touch0=||do
 	if mapFlagGet(269) then return end
 	if not mapFlagGet(465) then return end
 	dialog"[PROMPT](Wind the clock?)\n[PROMPT](Leave it.)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			playSound(187)
 			_0aecf8()

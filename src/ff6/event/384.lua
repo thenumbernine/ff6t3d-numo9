@@ -454,7 +454,7 @@ map384_touch12=||do
 		mapFlagSet(504, true)
 	end
 	dialog"There's a switch inside.\nWhat will you do?\n[PROMPT] (Flick the switch.)\n[PROMPT] (Leave it alone.)"
-	callForDialogResult(assert(_0b386e), assert(Return))
+	return callForDialogResult(assert(_0b386e), assert(Return))
 end
 map384_touch13=||do
 	if not mapFlagGet(434) or not mapFlagGet(436) then return end
@@ -463,7 +463,7 @@ map384_touch13=||do
 		mapFlagSet(504, true)
 	end
 	dialog"There's a switch inside.\nWhat will you do?\n[PROMPT] (Flick the switch.)\n[PROMPT] (Leave it alone.)"
-	callForDialogResult(assert(_0b386e), assert(Return))
+	return callForDialogResult(assert(_0b386e), assert(Return))
 end
 map384_touch14=||do
 	if not mapFlagGet(435) or not mapFlagGet(436) then return end
@@ -472,7 +472,7 @@ map384_touch14=||do
 		mapFlagSet(504, true)
 	end
 	dialog"There's a switch inside.\nWhat will you do?\n[PROMPT] (Flick the switch.)\n[PROMPT] (Leave it alone.)"
-	callForDialogResult(assert(_0b386e), assert(Return))
+	return callForDialogResult(assert(_0b386e), assert(Return))
 end
 
 map384_npc0=map384_npc1:=map384_npc2:=||do

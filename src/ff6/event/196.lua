@@ -28,7 +28,7 @@ local _0c3dbc=||do
 	--_0c3ddf
 	sleep(1/2)
 	dialog"LOLA: Could you please attach this reply to a carrier pigeon?[CLEAR]Do this favor for Lola?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=17, block=true, cb=|objIndex|do
 				objJump(objIndex)
@@ -207,9 +207,7 @@ map196_npc2=||do
 			--_0c3f03
 			dialog"Read the letter?\n[PROMPT] Yes\n[PROMPT] No"
 			return callForDialogResult(
-				||do
-					dialog"Dear Lola,\nI am writing to beg for your forgiveness. I am guilty of perpetuating a terrible lie…[CLEAR]I have only now realized the error of my ways. I hope I can correct a great wrong.[CLEAR]Your boyfriend, who you thought was in Mobliz, passed away some time ago. I have been writing in his stead…[CLEAR]We humans tend to allow the past to destroy our lives.\nI implore you not to let this happen.[CLEAR]It is time to look forward, to rediscover love, and embrace the beauty of life.[CLEAR]You have so much of life left to live.\n[TAB 12][CYAN][END]"
-				end,
+				||dialog"Dear Lola,\nI am writing to beg for your forgiveness. I am guilty of perpetuating a terrible lie…[CLEAR]I have only now realized the error of my ways. I hope I can correct a great wrong.[CLEAR]Your boyfriend, who you thought was in Mobliz, passed away some time ago. I have been writing in his stead…[CLEAR]We humans tend to allow the past to destroy our lives.\nI implore you not to let this happen.[CLEAR]It is time to look forward, to rediscover love, and embrace the beauty of life.[CLEAR]You have so much of life left to live.\n[TAB 12][CYAN][END]",
 				assert(Return)
 			)
 		end
@@ -217,7 +215,7 @@ map196_npc2=||do
 	--_0c3e06
 	if not mapFlagGet(660) then return end
 	dialog"Read the letter?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"My beloved Lola,\nWe're still busy trying to rebuild this town…[CLEAR]If all goes well I'll be able to come home to you soon…"
 			if mapFlagGet(661) then return end

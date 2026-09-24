@@ -4,7 +4,7 @@ return |env|do setfenv(1, env)
 
 map160_npc0=||do
 	dialog"You look tired!\n100 GP for a snooze.\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(100)
 			if mapFlagGet(446) then return NotEnoughGP() end

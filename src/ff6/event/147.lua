@@ -220,7 +220,7 @@ map147_touch0=||do
 		objSetDir(objIndex, 3)
 	end}
 	dialog("WAITER: Care for something?\n[PROMPT](Yes, please!)\n[PROMPT](No, thanks)", {bottomOfScreen=true})
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			sleep(3/4)
 			dialog("WAITER: One moment, please.", {async=true,bottomOfScreen=true})

@@ -89,11 +89,11 @@ end
 -- only map225_touch1
 local _0a96fa=||do
 	dialog"Clock's hands have stopped.\nPlease reset the second.[CLEAR][PROMPT] (0:00:10)   [PROMPT] (0:00:20)\n[PROMPT] (0:00:30)   [PROMPT] (0:00:40)\n[PROMPT] (0:00:50)"
-	callForDialogResult(
-		_0a9716,
-		_0a9716,
-		_0a9716,
-		_0a9716,
+	return callForDialogResult(
+		assert(_0a9716),
+		assert(_0a9716),
+		assert(_0a9716),
+		assert(_0a9716),
 		||do
 			if mapFlagGet(497) and mapFlagGet(498) then
 				_0a9725()
@@ -106,15 +106,15 @@ end
 -- only map225_touch1
 local _0a96e4=||do
 	dialog"Clock's hands have stopped.\nPlease reset the minute.[CLEAR][PROMPT] (0:10)   [PROMPT] (0:20)\n[PROMPT] (0:30)   [PROMPT] (0:40)\n[PROMPT] (0:50)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			mapFlagSet(498, true)
 			_0a96fa()
 		end,
-		_0a96fa,
-		_0a96fa,
-		_0a96fa,
-		_0a96fa
+		assert(_0a96fa),
+		assert(_0a96fa),
+		assert(_0a96fa),
+		assert(_0a96fa)
 	)
 end
 map225_touch1=||do
@@ -122,16 +122,16 @@ map225_touch1=||do
 	mapFlagSet(498, false)
 	if not mapFlagGet(436) or not mapFlagGet(432) or mapFlagGet(496) then return end
 	dialog"Clock's hands have stopped.\nPlease reset the hour.[CLEAR][PROMPT] (2:00)   [PROMPT] (4:00)\n[PROMPT] (6:00)   [PROMPT] (8:00)\n[PROMPT] (10:00)  [PROMPT] (12:00)"
-	callForDialogResult(
-		_0a96e4,
-		_0a96e4,
+	return callForDialogResult(
+		assert(_0a96e4),
+		assert(_0a96e4),
 		||do
 			mapFlagSet(497, true)
 			_0a96e4()
 		end,
-		_0a96e4,
-		_0a96e4,
-		_0a96e4
+		assert(_0a96e4),
+		assert(_0a96e4),
+		assert(_0a96e4)
 	)
 end
 

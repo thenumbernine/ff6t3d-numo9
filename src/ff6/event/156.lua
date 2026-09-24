@@ -191,7 +191,7 @@ map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=m
 	if mapFlagGet(437) then return end
 	mapFlagSet(437, true)
 	dialog("Jump?\n[PROMPT](Why not?)\n[PROMPT](You crazy?)", {bottomOfScreen=true})
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			mapFlagSet(443, true)
 			sleep(3/4)

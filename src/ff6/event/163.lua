@@ -17,7 +17,7 @@ map163_start = assert(map162_start)
 map163_npc0=||do
 	if mapFlagGet(639) and not mapFlagGet(644) then
 		dialog"Postage to Maranda is 500 GP.[CLEAR]Gonna send a letter for that soldier, right?\n[PROMPT] (Send it)\n[PROMPT] (Forget it)"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				takeGP(500)
 				if mapFlagGet(446) then return NotEnoughGP() end
@@ -29,7 +29,7 @@ map163_npc0=||do
 	--_0c67f0
 	elseif mapFlagGet(640) and not mapFlagGet(645) then
 		dialog"For 500 GP you can send a record.\n[PROMPT] (Send it)\n[PROMPT] (Forget it)"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				takeGP(500)
 				if mapFlagGet(446) then return NotEnoughGP() end
@@ -41,7 +41,7 @@ map163_npc0=||do
 	--_0c6811
 	elseif mapFlagGet(641) and not mapFlagGet(646) then
 		dialog"For 500 GP you can send Tonic.\n[PROMPT] (Send it)\n[PROMPT] (Forget it)"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				takeGP(500)
 				if mapFlagGet(446) then return NotEnoughGP() end
@@ -53,7 +53,7 @@ map163_npc0=||do
 	--_0c6832
 	elseif mapFlagGet(642) and not mapFlagGet(647) then
 		dialog"For 500 GP you can send a letter.\n[PROMPT] (Send it)\n[PROMPT] (Forget it)"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				takeGP(500)
 				if mapFlagGet(446) then return NotEnoughGP() end
@@ -65,7 +65,7 @@ map163_npc0=||do
 	--_0c6853
 	elseif mapFlagGet(643) and not mapFlagGet(648) then
 		dialog"For 500 GP you can send a book.\n[PROMPT] (Send it)\n[PROMPT] (Forget it)"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				takeGP(500)
 				if mapFlagGet(446) then return NotEnoughGP() end

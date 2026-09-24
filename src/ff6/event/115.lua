@@ -48,7 +48,7 @@ map115_npc0=||do
 		mapFlagSet(11, true)
 	end
 	dialog"Welcome a partner?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			--_0b0aca
 			dialog"[SHADOW]: The Reaper is always just a step behind me…"
@@ -176,7 +176,7 @@ map115_npc2=||do
 		dialog"MERCHANT: You're…not from these parts, huh?"
 		dialog"MERCHANT: We'll, no matter!\n[PROMPT] See the goods\n[PROMPT] Not interested"
 	end
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			--_0b0bac
 			openShopMenu(39)

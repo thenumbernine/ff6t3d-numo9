@@ -36,7 +36,7 @@ end
 
 map108_npc0=||do
 	dialog"BANON: Have you made a decision?[CLEAR]Will you become our last ray of hope?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			if mapFlagGet(23) then
 				--_0afbc9

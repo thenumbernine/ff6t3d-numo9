@@ -32,7 +32,7 @@ map24_npc2=||do
 	objSetVisible(17, true)
 	_0c9ad5()
 	dialog"I ran a Weapon Shop for 70 years!\nThis stone gives off an eerie aura![CLEAR]If I melted it, and forged a sword, it'd be powerful![CLEAR]Well?\nMake this stone into a sword?\n[PROMPT] Leave it the stone “Ragnarok”\n[PROMPT] Make it the sword “Ragnarok”"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"Right."
 			playSound(103)

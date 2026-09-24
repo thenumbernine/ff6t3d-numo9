@@ -35,7 +35,7 @@ map325_npc0=||do
 	if not mapFlagGet(133) or mapFlagGet(135) then
 		--_0c62a6
 		dialog"300 GP if you wanna stay.\nHow 'bout it?\n[PROMPT] Yes\n[PROMPT] No"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				takeGP(300)
 				if mapFlagGet(446) then return NotEnoughGP() end
@@ -71,7 +71,6 @@ map325_npc0=||do
 			end,
 			assert(Return)
 		)
-		return
 	end
 	dialog"General Leo told us about you. By all means…"
 	sleep(1/2)

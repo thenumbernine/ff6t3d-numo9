@@ -50,7 +50,7 @@ end
 
 map151_npc1=||do
 	dialog"[SABIN]: What is it?\n[CYAN]: Seems to want to come with us.[CLEAR]Bring it along?\n[PROMPT](Sure)\n[PROMPT](No way)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			_0ac5c1()
 			if mapFlagGet(419) then return _0baad9() end

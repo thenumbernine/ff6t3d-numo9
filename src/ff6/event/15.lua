@@ -28,7 +28,7 @@ map15_npc1=||do
 		sleep(1/2)
 	end
 	dialog("Chocobo ride, 100 GP!\nHow about it?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(100)
 			if mapFlagGet(mapFlagIndex.notEnoughGP) then return NotEnoughGP() end

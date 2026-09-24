@@ -968,7 +968,7 @@ map117_npc10=||do
 end
 map117_npc13=||do
 	dialog"Urrgh! The top won't open.[CLEAR]Right…\n[PROMPT] (Kick it)\n[PROMPT] (Hit it)\n[PROMPT] (Leave it)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do	-- kick it
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objDisableAnimation(objIndex)

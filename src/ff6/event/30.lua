@@ -4,7 +4,7 @@ return |env|do setfenv(1, env)
 
 local _0cc241=||do
 	dialog"Change group members?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			--_0cc1b3
 			fadeOut()
@@ -15,19 +15,21 @@ local _0cc241=||do
 		end,
 		assert(Return)
 	)
-	setUserControl(true)
+	-- callForDialogResult should be gotoForDialogResult
+	--setUserControl(true)
 end
 
 local _0cc2bb=||do
 	dialog"Change group members?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			_0cc2cd()
 			setUserControl(true)
 		end,
-		||do end
+		assert(Return)
 	)
-	setUserControl(true)
+	-- callForDialogResult should be gotoForDialogResult
+	--setUserControl(true)
 end
 
 map30_npc25=||do

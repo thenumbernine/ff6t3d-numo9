@@ -248,7 +248,7 @@ end
 
 map191_npc3=||do
 	dialog"200 GP per night!\nNeed a rest?\n[PROMPT] Sure\n[PROMPT] Nope"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(200)
 			if mapFlagGet(446) then return NotEnoughGP() end
@@ -340,7 +340,7 @@ local _0c6feb=||do
 	else
 		sleep(1)
 		dialog"[SHADOW]: Just need 'nough to feed my dog.\nSay, oh…3000 GP.[CLEAR]Buy [SHADOW]'s help?\n [PROMPT] Yes\n [PROMPT] No"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				takeGP(3000)
 				if mapFlagGet(446) then return NotEnoughGP() end

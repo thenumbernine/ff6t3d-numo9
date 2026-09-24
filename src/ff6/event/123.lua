@@ -23,7 +23,7 @@ map123_touch2=||do
 	if not mapFlagGet(432) or mapFlagGet(496) or not mapFlagGet(50) then return end
 	mapFlagSet(496, true)
 	dialog"Need a rest?\n[PROMPT](Yes)\n[PROMPT](No)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			setCharSwitchFlags(0xde)
 			sortObjects()

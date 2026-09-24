@@ -364,7 +364,7 @@ map284_npc2=||do
 	if mapFlagGet(164) then
 		--_0c09ab
 		dialog"I've learned a lot about our new world from the thieves and travelers that have come through here.[CLEAR]What shall I talk about?[CLEAR][PROMPT] (Narshe)\n[PROMPT] (The Veldt)\n[PROMPT] (Doma Castle)\n[PROMPT] (Nothing, thanks!)"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				sleep(1/2)
 				mapFlagSet(460, true)
@@ -424,14 +424,12 @@ map284_npc2=||do
 			end,
 			assert(Return)
 		)
-		return
-	end
-	if mapFlagGet(125) then
+	elseif mapFlagGet(125) then
 		--_0c650a
 		dialog"That boy made to serve as a soldier has returned!"
-		return
+	else
+		dialog"My son's being forced to serve in the Empire's army."
 	end
-	dialog"My son's being forced to serve in the Empire's army."
 end
 
 map284_npc12=||do

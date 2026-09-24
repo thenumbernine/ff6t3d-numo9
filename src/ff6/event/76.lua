@@ -17,7 +17,7 @@ end
 
 map76_npc3=||do
 	dialog"80 GP per night!\nWell?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(80)
 			if mapFlagGet(mapFlagIndex.notEnoughGP) then return NotEnoughGP() end
@@ -192,7 +192,7 @@ map76_npc0=||do
 	if mapFlagGet(259) then
 		--_0a8623
 		dialog"MERCHANT: Look!\nAs luck would have it, I'm fresh out of merchandise![CLEAR][PROMPT](I'm gonna pound your face!)\n[PROMPT](Guess I'm out of luck!)"
-		callForDialogResult(
+		return callForDialogResult(
 			_0a85fb,
 			assert(Return)
 		)

@@ -305,7 +305,7 @@ map59_touch0=||do
 	if mapFlagGet(437) or not mapFlagGet(432) then return end
 	mapFlagSet(437, true)
 	dialog"Need a rest?\n[PROMPT](Yes)\n[PROMPT](No)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 3)
@@ -899,7 +899,7 @@ map59_touch0=||do
 			_0acfbd()
 			mapFlagSet(460, false)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 

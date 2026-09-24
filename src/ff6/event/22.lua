@@ -2448,7 +2448,7 @@ map22_touch0=||do
 end
 map22_npc8=||do
 	dialog"BANON: Prepared?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true}
 			objSetVisible(49, false)
@@ -2475,7 +2475,7 @@ map22_npc8=||do
 			end}
 			sleep(1/2)
 			dialog"Save the Esper from Kefka!\nNeed some info?\n[PROMPT] Yes\n[PROMPT] No"
-			callForDialogResult(
+			return callForDialogResult(
 				||do
 					dialog"You'll fight in 3 groups.\nUse the Y Button to switch between them.[CLEAR]Defeat Kefka before his men reach Banon. Otherwise, you lose!"
 					return _0cc645()
@@ -2485,7 +2485,8 @@ map22_npc8=||do
 		end,
 		assert(Return)
 	)
-	setUserControl(true)
+	-- but callForDialogResult should be gotoForDialogResult...
+	--setUserControl(true)
 end
 
 map22_npc21=||do

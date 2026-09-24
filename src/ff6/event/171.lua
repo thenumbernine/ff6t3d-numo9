@@ -12,7 +12,7 @@ end
 
 map171_npc0=||do
 	dialog"Good mattress for 150 GP!\nStay a while?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(150)
 			if mapFlagGet(446) then return NotEnoughGP() end

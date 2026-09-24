@@ -282,7 +282,7 @@ map242_npc0=||do
 	end}
 	sleep(1/2)
 	dialog"All ready?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=16, block=true, cb=|objIndex|do
 				objMove(objIndex, 1, 4)

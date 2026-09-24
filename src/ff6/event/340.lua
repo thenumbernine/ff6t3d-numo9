@@ -31,7 +31,7 @@ map340_npc18=||do
 		return
 	end
 	dialog("During the past year I've traveled the world over.[CLEAR]Wanna hear some of my stories?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog("North of the Veldt is a small, triangular island.", {bottomOfScreen=true})
 			mapFlagSet(460, true)

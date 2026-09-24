@@ -4,10 +4,8 @@ return |env|do setfenv(1, env)
 
 map105_npc0=||do
 	dialog"Need status info?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
-		||do
-			dialog"“Clear”\nEnemy can't strike you, but you're an easy target for spells.[CLEAR]You'll revert to normal if a spell hits you.[CLEAR]“Imp”\nLose use of spells and commands.[CLEAR]“Zombie”\nHP drops to 0, and you attack party members. Use “Revivify” to reverse.[CLEAR]For “Muddled” and “Psyche”\nYou'll revert to normal when struck by a weapon."
-		end,
+	return callForDialogResult(
+		||dialog"“Clear”\nEnemy can't strike you, but you're an easy target for spells.[CLEAR]You'll revert to normal if a spell hits you.[CLEAR]“Imp”\nLose use of spells and commands.[CLEAR]“Zombie”\nHP drops to 0, and you attack party members. Use “Revivify” to reverse.[CLEAR]For “Muddled” and “Psyche”\nYou'll revert to normal when struck by a weapon.",
 		assert(Return)
 	)
 end

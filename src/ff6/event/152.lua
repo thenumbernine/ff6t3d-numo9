@@ -4,7 +4,7 @@ return |env|do setfenv(1, env)
 
 map152_npc0=||do
 	dialog"[SABIN]: What is it?\n[CYAN]: Seems to want to come with us.[CLEAR]Bring it along?\n[PROMPT](Sure)\n[PROMPT](No way)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			-- count party, if count == 4 then complain
 			_0ac5c1()

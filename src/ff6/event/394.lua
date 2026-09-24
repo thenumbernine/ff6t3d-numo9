@@ -321,8 +321,8 @@ map394_touch21=||do
 		objMove(objIndex, 0, 3)
 	end}
 	setScreenLocked(false)
-	callForDialogResult(
-		||do end,
+	return callForDialogResult(
+		assert(Return),
 		||do
 			setCharSwitchFlags(0xde)
 			charSwitch{

@@ -320,8 +320,8 @@ map86_npc4=||do
 	if mapFlagGet(263) then
 		--_0a7c03
 		dialog"The password is…\n[PROMPT]“Rose bud”\n[PROMPT]“Courage”\n[PROMPT]“Failure”"
-		callForDialogResult(
-			_0a7c28,
+		return callForDialogResult(
+			assert(_0a7c28),
 			||do
 				dialog"Secret entrance."
 				objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -337,9 +337,8 @@ map86_npc4=||do
 				end}
 				mapFlagSet(497, true)
 			end,
-			_0a7c28
+			assert(_0a7c28)
 		)
-		return
 	end
 	dialog"My grandfather was a servant for the richest man in town."
 	if mapFlagGet(496) then return end

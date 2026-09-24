@@ -134,7 +134,7 @@ map238_npc2 = assert(map232_npc1)
 map238_touch0=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog"Read the score?\n[PROMPT] (Yes)\n[PROMPT] (No)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"Scene 1[CLEAR]Oh my hero, so far away now. Will I ever see your smile?\nLove goes away, like night into day. It's just a fading dream…[CLEAR]I'm the darkness, you're the stars. Our love is brighter than the sun. For eternity, for me there can be,[CLEAR]only you, my chosen one.\nMust I forget you? Our solemn promise? Will autumn take the place of spring?[CLEAR]What shall I do? I'm lost without you. Speak to me once more![CLEAR]…here you pick up the flowers.\nClimb the stairs to the balcony high atop the castle. Raise the flowers to the stars.[CLEAR](Hurry! You have just moments before Scene 2 starts!\n[TAB 7]The Impresario)[CLEAR]Scene 2\n…………………………[END]"
 		end,
@@ -164,7 +164,7 @@ map238_touch1=||do
 	end}
 	dialog("The next line is…?\n   [PROMPT](Oh my hero…)\n   [PROMPT](Alas, Draco…)[KEYPRESS 17][KEYPRESS][END]", {hideBG=true})
 	syncSPC{pos=1}
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog("♬ Oh [SLEEP 3]my [SLEEP 4]hero, [SLEEP 9]\n   so far away now. [SLEEP 12][KEYPRESS]\n   Will I ever [SLEEP 10]see your smile? [SLEEP 16][KEYPRESS][CLEAR]♬ Love goes away, [SLEEP 13]\n   like night into day. [SLEEP 12][KEYPRESS][CLEAR]♬ It's just a fading dream… ♬ [SLEEP 8][KEYPRESS]\n   [PROMPT](I wish I…)\n   [PROMPT](I'm the darkness) [KEYPRESS 14][KEYPRESS][END]♬ Alas, Drac", {async=true,hideBG=true})
 			for i=1,3 do
@@ -310,7 +310,7 @@ map238_touch1=||do
 			end}
 			sleep(32/60)
 			syncSPC{pos=2}
-			callForDialogResult(
+			return callForDialogResult(
 				||do
 					dialog("♬ I wish I…uh? [SLEEP 16][KEYPRESS][END]", {async=true,hideBG=true})
 					_0abdaf()
@@ -356,7 +356,7 @@ map238_touch1=||do
 						objSetDir(objIndex, 2)
 					end}
 					syncSPC{pos=3}
-					callForDialogResult(
+					return callForDialogResult(
 						||do
 							dialog("♬ Must I forget you? [SLEEP 10]\n   Our solemn promise? [SLEEP 11][KEYPRESS]\n   Will autumn [SLEEP 9]take the place\n   of spring? [SLEEP 16][KEYPRESS][CLEAR]♬ What shall I do? [SLEEP 10]\n   I'm lost without you. [SLEEP 12][KEYPRESS]\n   Speak [SLEEP 6]to me [SLEEP 3]once more! ♬ [SLEEP 16][KEYPRESS][END]♬ Prince R", {async=true,hideBG=true})
 							for i=1,3 do

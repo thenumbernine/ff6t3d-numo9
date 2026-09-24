@@ -9,7 +9,7 @@ end
 
 map206_npc0=||do
 	dialog"250 GP per night.\nLights out?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(250)
 			if mapFlagGet(446) then return NotEnoughGP() end

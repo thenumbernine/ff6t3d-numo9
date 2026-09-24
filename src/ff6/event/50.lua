@@ -1058,14 +1058,14 @@ map50_touch0=||do
 	end}
 	sleep(1/2)
 	dialog"MOOGLE: Use us to save [TERRA] from the guards![CLEAR]Need more information?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"You'll fight using 3 different groups. Press the Y Button to switch between them.[CLEAR]Your job is to defeat the commander of the guards before his men reach [TERRA]. Save her, or else."
 			fadeOut()
 			waitForFade()
 			_0ca93d()
 		end,
-		_0ca93d
+		assert(_0ca93d)
 	)
 end
 

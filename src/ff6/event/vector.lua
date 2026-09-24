@@ -397,7 +397,7 @@ end
 local _0c8f53
 _0c8f53=||do
 	dialog"GESTAHL: We cannot simply ignore the Espers!![CLEAR]Please…come with me!\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		assert(_0c8f62),
 		assert(_0c8f53)
 	)
@@ -452,7 +452,7 @@ local _0c8f0b=||do
 	end}
 	sleep(1/2)
 	dialog"GESTAHL: We must make for Crescent Island aboard the freighter from Albrook.[CLEAR]Will you accompany me?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			eventVars[0] += 3
 			return _0c8f62()
@@ -469,7 +469,7 @@ _0c8ece=||do
 	dialog"GESTAHL: Is there anything you wish to hear me say?"
 	sleep(1/2)
 	dialog"[PROMPT] That all you really want\n[TAB 5]is peace.\n[PROMPT] That your war's truly over.\n[PROMPT] That you're sorry…[END]"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"GESTAHL: I understand.\nMy only dream in life is…peace! Now I must ask for a favor…"
 			eventVars[0] += 3

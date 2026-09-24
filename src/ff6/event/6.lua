@@ -69,7 +69,7 @@ map6_npc1=||do
 	_0aa72d=||do
 		dialog("Control Pad:\nL/R = direction\nUp/down = Altitude[CLEAR]Press the A Button to move forward. Press the X Button to go amidships. There you can change your party,[CLEAR]or purchase items.\nPress the B Button to land.\nPress the A Button to lift off.", {bottomOfScreen=true})
 		dialog("All right?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				local _0aa747=||do
 					objSetSolid(9, false)
@@ -111,7 +111,7 @@ map6_npc1=||do
 
 				--_0aa73a
 				dialog("Shall I teach you a technique, too?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-				callForDialogResult(
+				return callForDialogResult(
 					||do
 						--_0aa744
 						dialog("Press the Start Button to view the world map.[CLEAR]Hold the Y Button down and use the Control Pad to move in all directions.[CLEAR]Use the L and R Buttons with the Control Pad for high speed turns.", {bottomOfScreen=true})

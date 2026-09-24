@@ -10,7 +10,7 @@ map168_touch0=map168_touch1:=||do
 	if mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	dialog"Jump?\n[PROMPT](Why not?)\n[PROMPT](You crazy?)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			setScreenLocked(true)
 			objScript{objIndex=49, block=true, cb=|objIndex|do

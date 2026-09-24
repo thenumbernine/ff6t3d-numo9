@@ -4,7 +4,7 @@ return |env|do setfenv(1, env)
 
 map111_npc0=||do
 	dialog"Take a nap?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			if not mapFlagGet(433) then
 				objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -33,7 +33,7 @@ map111_npc0=||do
 			end}
 			InnFadeIn()
 		end,
-		||do end
+		assert(Return)
 	)
 end
 

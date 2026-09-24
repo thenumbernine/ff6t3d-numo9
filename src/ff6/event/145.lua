@@ -158,7 +158,7 @@ end
 
 map145_npc6=||do
 	dialog"[SABIN]: What is it?\n[CYAN]: Seems to want to come with us.[CLEAR]Bring it along?\n[PROMPT](Sure)\n[PROMPT](No way)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			_0ac5c1()
 			if mapFlagGet(419) then return _0baad9() end
@@ -193,7 +193,7 @@ map145_npc6=||do
 end
 map145_npc7=||do
 	dialog"[SABIN]: What is it?\n[CYAN]: Seems to want to come with us.[CLEAR]Bring it along?\n[PROMPT](Sure)\n[PROMPT](No way)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			_0ac5c1()
 			if mapFlagGet(419) then return _0baad9() end
@@ -228,7 +228,7 @@ map145_npc7=||do
 end
 map145_npc8=||do
 	dialog"[SABIN]: What is it?\n[CYAN]: Seems to want to come with us.[CLEAR]Bring it along?\n[PROMPT](Sure)\n[PROMPT](No way)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			_0ac5c1()
 			if mapFlagGet(419) then return _0baad9() end
@@ -281,10 +281,8 @@ end
 
 map145_npc13=||do
 	dialog"Howdy, folks. I have some\ngreat, value-priced items!\n[PROMPT](Shop)\n[PROMPT](Don't shop)"
-	callForDialogResult(
-		||do
-			openShopMenu(85)
-		end,
+	return callForDialogResult(
+		||openShopMenu(85),
 		assert(Return)
 	)
 end

@@ -48,137 +48,99 @@ map299_touch9=||do
 		return
 	end
 	dialog"The tombstone is blank.\nCarve something?\n[PROMPT]  Yes\n [PROMPT]  No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			if not mapFlagGet(194) or not mapFlagGet(195) or not mapFlagGet(196) or not mapFlagGet(197) then
 				dialog"Nothing appropriate comes to mind…"
 				return
 			end
 			dialog"[PROMPT] DLRO\n[PROMPT] ERAU\n[PROMPT] QSSI\n[PROMPT] WEHT"
-			callForDialogResult(
+			return callForDialogResult(
 				||do
 					dialog"[PROMPT] ERAU\n[PROMPT] QSSI\n[PROMPT] WEHT"
-					callForDialogResult(
+					return callForDialogResult(
 						||do
 							dialog"\n[PROMPT] QSSI\n[PROMPT] WEHT"
-							callForDialogResult(
-								||do
-									dialog"\nWEHTQSSI ERAUDLRO"
-								end,
-								||do
-									dialog"\nQSSIWEHT ERAUDLRO"
-								end
+							return callForDialogResult(
+								||dialog"\nWEHTQSSI ERAUDLRO",
+								||dialog"\nQSSIWEHT ERAUDLRO"
 							)
 						end,
 						||do
 							dialog"\n[PROMPT] ERAU\n[PROMPT] WEHT"
-							callForDialogResult(
-								||do
-									dialog"\nWEHT ERAUQSSIRO DL"
-								end,
-								||do
-									dialog"\nERAUWEHT QSSIRO DL"
-								end
+							return callForDialogResult(
+								||dialog"\nWEHT ERAUQSSIRO DL",
+								||dialog"\nERAUWEHT QSSIRO DL"
 							)
 						end,
 						||do
 							dialog"\n[PROMPT] ERAU\n[PROMPT] QSSI"
-							callForDialogResult(
-								||do
-									dialog"\nQSSIAU ERWEHTDLRO"
-								end,
-								||do
-									dialog"\nERAUQSSIWEHTDLRO"
-								end
+							return callForDialogResult(
+								||dialog"\nQSSIAU ERWEHTDLRO",
+								||dialog"\nERAUQSSIWEHTDLRO"
 							)
 						end
 					)
 				end,
 				||do
 					dialog"[PROMPT] DLRO\n[PROMPT] QSSI\n[PROMPT] WEHT"
-					callForDialogResult(
+					return callForDialogResult(
 						||do
 							dialog"\n[PROMPT] QSSI\n[PROMPT] WEHT"
-							callForDialogResult(
-								||do
-									dialog"\nWEHTQSSIDLROERAU"
-								end,
-								||do
-									dialog"\nQSSIWEHTDLROERAU"
-								end
+							return callForDialogResult(
+								||dialog"\nWEHTQSSIDLROERAU",
+								||dialog"\nQSSIWEHTDLROERAU"
 							)
 						end,
 						||do
 							dialog"\n[PROMPT] DLRO\n[PROMPT] WEHT"
-							callForDialogResult(
-								||do
-									dialog"\nWEHTDLROQSSIERAU"
-								end,
-								||do
-									dialog"\nDLROWEHTQSSIERAU"
-								end
+							return callForDialogResult(
+								||dialog"\nWEHTDLROQSSIERAU",
+								||dialog"\nDLROWEHTQSSIERAU"
 							)
 						end,
 						||do
 							dialog"\n[PROMPT] DLRO\n[PROMPT] QSSI"
-							callForDialogResult(
-								||do
-									dialog"\nQSSIDLROWEHTERAU"
-								end,
-								||do
-									dialog"\nDLROQSSIWEHTERAU"
-								end
+							return callForDialogResult(
+								||dialog"\nQSSIDLROWEHTERAU",
+								||dialog"\nDLROQSSIWEHTERAU"
 							)
 						end
 					)
 				end,
 				||do
 					dialog"[PROMPT] DLRO\n[PROMPT] ERAU\n[PROMPT] WEHT"
-					callForDialogResult(
+					return callForDialogResult(
 						||do
 							dialog"\n[PROMPT] ERAU\n[PROMPT] WEHT"
-							callForDialogResult(
-								||do
-									dialog"\nWEHTERAUDLROQSSI"
-								end,
-								||do
-									dialog"\nERAUWEHTDLROQSSI"
-								end
+							return callForDialogResult(
+								||dialog"\nWEHTERAUDLROQSSI",
+								||dialog"\nERAUWEHTDLROQSSI"
 							)
 						end,
 						||do
 							dialog"\n[PROMPT] DLRO\n[PROMPT] WEHT"
-							callForDialogResult(
-								||do
-									dialog"\nWEHTDLRO ERAUQSSI"
-								end,
-								||do
-									dialog"\nDLROWEHT ERAUQSSI"
-								end
+							return callForDialogResult(
+								||dialog"\nWEHTDLRO ERAUQSSI",
+								||dialog"\nDLROWEHT ERAUQSSI"
 							)
 						end,
 						||do
 							dialog"\n[PROMPT] DLRO\n[PROMPT] ERAU"
-							callForDialogResult(
-								||do
-									dialog"\nERAUDLROHT WEQSSI"
-								end,
-								||do
-									dialog"\nDLRO ERAUHT WEQSSI"
-								end
+							return callForDialogResult(
+								||dialog"\nERAUDLROHT WEQSSI",
+								||dialog"\nDLRO ERAUHT WEQSSI"
 							)
 						end
 					)
 				end,
 				||do
 					dialog"[PROMPT] DLRO\n[PROMPT] ERAU\n[PROMPT] QSSI"
-					callForDialogResult(
+					return callForDialogResult(
 						||do
 							dialog"\n[PROMPT] ERAU\n[PROMPT] QSSI"
-							callForDialogResult(
-								||do
-									dialog"\nQSSI ERAUDL ROWEHT"
-								end,
+							return callForDialogResult(
+								||dialog"\nQSSI ERAUDL ROWEHT",
 								||do
 									dialog"\nERAUQS SI DLROW EHT"
 									mapFlagSet(274, true)
@@ -196,31 +158,23 @@ map299_touch9=||do
 						end,
 						||do
 							dialog"\n[PROMPT] DLRO\n[PROMPT] QSSI"
-							callForDialogResult(
-								||do
-									dialog"\nQSSIRO DLERAUWEHT"
-								end,
-								||do
-									dialog"\nDLROQSSIAU ERWEHT"
-								end
+							return callForDialogResult(
+								||dialog"\nQSSIRO DLERAUWEHT",
+								||dialog"\nDLROQSSIAU ERWEHT"
 							)
 						end,
 						||do
 							dialog"\n[PROMPT] DLRO\n[PROMPT] ERAU"
-							callForDialogResult(
-								||do
-									dialog"\nAUERDLRO QSSIWEHT"
-								end,
-								||do
-									dialog"\nDLROERAU QSSIWEHT"
-								end
+							return callForDialogResult(
+								||dialog"\nAUERDLRO QSSIWEHT",
+								||dialog"\nDLROERAU QSSIWEHT"
 							)
 						end
 					)
 				end
 			)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map299_touch0=||do

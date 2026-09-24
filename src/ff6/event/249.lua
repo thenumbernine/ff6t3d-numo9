@@ -22,10 +22,8 @@ map249_npc0=||do
 		return
 	end
 	dialog"Pledge your allegiance to the Empire?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
-		||do
-			dialog"Fine."
-		end,
+	return callForDialogResult(
+		||dialog"Fine.",
 		||do
 			dialog"What!!"
 			createObj(17)
