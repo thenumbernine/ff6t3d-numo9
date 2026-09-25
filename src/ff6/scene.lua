@@ -40,7 +40,7 @@ scene.startClient = |:, client, loaded|do
 		client.armies = table()
 
 		-- also make parties.
-		for i=1,gameState.maxArmies do
+		for i=1,gameState.maxArmies+1 do
 			local Army = require 'army'
 			local army = Army{
 				client = client,
@@ -80,13 +80,13 @@ assert.eq(army, client.armies[i])
 		end
 
 		gameState.view = BattleEnt{	-- BattleEnt just so it can go in an army, just so it can have a stage, just so client can have a stage ...
-			client = client,
 			stage = client.stage,
 			name = 'view',
 			standPos = vec3(0, 0, -1),
 			dirIndex = 0,
 			hidden = true,
 			anim = anims.imp,
+			army = client.armies[gameState.maxArmies],
 		}
 		assert.eq(gameState.view, client.ents[17])
 		-- TODO dist and alt, but they are now based on zoomParam...
@@ -154,7 +154,7 @@ print('stage', client.stage.name)
 for i,army in ipairs(client.armies) do
 	print('scene.load, #armies['..i..'].ents', #army.ents)
 end
-		assert.len(client.armies, gameState.maxArmies)
+		assert.len(client.armies, gameState.maxArmies+1)
 
 		for partyIndex,army in ipairs(client.armies) do
 			army.hidden = partyIndex ~= gameState.currentPartyIndex
@@ -233,7 +233,7 @@ scene.updateClient = |:, client|do
 				gameState.view:setStandPos(leader.standPos:unpack())
 				-- the non-leaders should copy position over as well?
 				for indexInParty=leaderIndexInParty+1,#gameState.mapPartyChars do
-					local ch = gameState.gameState.client.ents[1+gameState.mapPartyChars[indexInParty]]
+					local ch = gameState.client.ents[1+gameState.mapPartyChars[indexInParty]]
 					if ch and ch.hidden then
 						ch:setPos(leader.pos)
 					end
@@ -271,35 +271,7 @@ scene.updateClient = |:, client|do
 			-- if there's hidden ents in the party then they should follow the leader
 			local leader = gameState.mapPartyChars
 			and #gameState.mapPartyChars > 0
-			and gameState.gameState.client.ents[1+gameState.mapPartyChars[1]]
-
-			-- manual update view until I do this in client.lua ...
-			-- wait when will the gameState.view not exist?
-			--  only if we are after Client:load() and before scene:startClient() ....
-			if not client.view.manual then
-				-- not-manual means view-ent tracks client?
-				-- (maybe not?)
-				-- (maybe disabling this fixes camera problems in figaro?)
-
-				if leader then
-					gameState.view:setPos(leader.pos)
-				end
-				--]]
-			end
-
-			-- don't constantly overwrite destCenter if we're in a TileWindow
-			if client.view.manual ~= 'TileWindow' then
-				-- manual means client tracks view-ent
-				client.view.destCenter:set(gameState.view.pos)
-			end
-
-			-- are we supposed to be tracking someone mid-event?
-			-- btw how often does this reset?
-			-- does it clear after every event or something?
-			if leader and gameState.mapPartyChars then
-				-- the non-leaders should copy position over as well?
-				for indexInParty=2,#gameState.mapPartyChars do
-					local ch = gameState.gameState.client.ents[1+gameState.mapPartyChars[indexInParty]]
+			and gameState.client.ents[1+gameState.mapPartyChars[indexInParty]]
 					if ch and ch.hidden then
 						ch:setPos(leader.pos)
 					end

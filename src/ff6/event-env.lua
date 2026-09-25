@@ -198,10 +198,8 @@ end
 --[[
 1,2,3 = controllable parties
 0 = not in a party
-... wait does this do the same as partySetChars,
- or is it separate?
-
 errors if the party is full
+(original game just ovewrote the 4th party member)
 --]]
 charSetParty = |charIndex, partyIndex|do
 print('charSetParty', charIndex, partyIndex)

@@ -486,10 +486,10 @@ print('Client.load: #client.armies', #self.armies)
 for i,army in ipairs(self.armies) do
 	print('Client.load: #client.armies['..i..'].ents', #self.armies[i].ents)
 end
-if not self.armies[gameState.maxArmies] then
-	print('Client.load: !!! DANGER !!! lost armies[gameState.maxArmies], the view-army')
-elseif #self.armies[gameState.maxArmies].ents == 0 then
-	print('Client.load: !!! DANGER !!! lost armies[gameState.maxArmies].ents[1], the view-entity')
+if not self.armies[gameState.maxArmies+1] then
+	print('Client.load: !!! DANGER !!! lost armies[gameState.maxArmies+1], the view-army')
+elseif #self.armies[gameState.maxArmies+1].ents == 0 then
+	print('Client.load: !!! DANGER !!! lost armies[gameState.maxArmies+1].ents[1], the view-entity')
 end
 
 	end
