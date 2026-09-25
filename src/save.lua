@@ -322,7 +322,7 @@ trace(tstamp(), 'readfields() end')
 		for i,srcent in ipairs(o.ents) do
 --trace('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
 			-- whats an indicator of the ent field existence?
-			if srcent.hpMax and srcent.hpMax > 0 then
+			if srcent and srcent.hpMax and srcent.hpMax > 0 then
 				srcent.client = self
 				srcent.gender = BattleEnt.genders[1+srcent.gender]
 

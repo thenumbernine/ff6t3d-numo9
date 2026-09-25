@@ -153,8 +153,6 @@ print('stage', client.stage.name)
 for i,army in ipairs(client.armies) do
 	print('scene.load, #armies['..i..'].ents', #army.ents)
 end
-		assert.len(client.armies, gameState.maxArmies+1)
-
 
 		for partyIndex,army in ipairs(client.armies) do
 			army.hidden = army ~= client.army
@@ -171,6 +169,16 @@ end
 				end
 			end
 		end
+
+		for i=#client.armies,1,-1 do
+			if #client.armies[i].ents == 0 then
+				client.armies:remove(i)
+			else
+				break
+			end
+		end
+
+		assert.len(client.armies, gameState.maxArmies+1)
 
 		-- should we run the loaded map thread?
 		-- yes but only if we entered the map using a 'run start script' flag, right?
