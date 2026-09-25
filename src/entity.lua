@@ -130,6 +130,7 @@ Entity.init = |:,args| do
 end
 
 Entity.delete = |:|do
+	-- TODO remove from client during removeMe phase?
 	-- remove from client while we're here?
 	if self.client then
 		self.client:removeEnt(self)

@@ -945,21 +945,7 @@ Client.render = |:|do
 		local eventEnv = require 'ff6.event-env'
 		txt'userControl=' txt(tostring(gameState.userControl)) newline()
 		txt'screenLocked=' txt(tostring(gameState.screenLocked)) newline()
-		txt'curParty=' txt(tostring((self.armies:findi(self.armies)))) newline()
-		for i,army in ipairs(self.armies) do
-			txt('party['..i..'] = {')
-			local sep = ''
-			for j,ch in ipairs(army.ents) do
-				txt(sep)
-				if ch then
-					local charIndex = self.ents:findi(ch)-1
-					txt(tostring(charIndex))
-				end
-				sep = ', '
-			end
-			txt'}'
-			newline()
-		end
+		txt'curParty=' txt(tostring((self.armies:findi(self.army)))) newline()
 		for i,army in ipairs(self.armies) do
 			txt('army['..i..'] = {')
 			local sep = ''

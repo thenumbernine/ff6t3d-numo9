@@ -379,19 +379,15 @@ Battle.endBattle = |:|do
 	local Client = require 'client'
 	for _,army in ipairs(self.armies) do
 		if not Client:isa(army.client) then
-			--[[ invalidates army.ents iterator
-			for _,ent in ipairs(army.ents) do
-				if ent then ent:delete() end
+			while #army.ents > 0 do
+				local e = army.ents[1]
+				if e == false then
+					army.ents:remove(1)
+				else
+					assert.is(e, BattleEnt)
+					e:delete()
+				end
 			end
-			--]]
-			--[[ giving me weird BattleEnt.update .army is missing problems
-			army:deleteAll()
-			--]]
-			-- [[
-			for _,ent in ipairs(army.ents) do
-				if ent then ent:delete() end
-			end
-			--]]
 		end
 	end
 

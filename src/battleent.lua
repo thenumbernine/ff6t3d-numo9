@@ -327,6 +327,7 @@ end
 end
 
 BattleEnt.delete = |:|do
+	-- TODO remove from client during removeMe phase?
 	local Battle = require 'battle'
 	for _,battle in ipairs(Battle.battles) do
 		battle:removeEnt(self)
@@ -334,8 +335,7 @@ BattleEnt.delete = |:|do
 
 	if self.army then
 		self.army:removeEnt(self)
-		-- leave .army for debugging in case something goes wrong.
-		--self.army = nil
+		self.army = nil
 	end
 
 	BattleEnt.super.delete(self)
