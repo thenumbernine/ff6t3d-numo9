@@ -368,7 +368,7 @@ trace(tstamp(), 'readfields() end')
 			local entsForThisArmy = table()
 			local leader
 			for j,srcent in ipairs(srcarmy.ents) do
-				if srcent.ent then
+				if srcent and srcent.ent then
 					local e = entForIndex[srcent.ent]
 --print('setting army '..i..' ent '..j..' to entForIndex '..srcent.ent, e)
 					entsForThisArmy:insert(e or false)

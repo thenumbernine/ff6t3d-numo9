@@ -185,31 +185,37 @@ errors if the party is full
 charSetParty = |charIndex, partyIndex|do
 print('charSetParty', charIndex, partyIndex)
 
-for _,army in ipairs(gameState.client.armies) do
-	assert.eq(army.client, gameState.client)
-end
-
 	assert.ge(partyIndex, 0)	-- 1-7 = used parties
 	assert.le(partyIndex, gameState.maxArmies)
 	if charIndex == 255 then return end
 	local char = gameState.client.ents![1+charIndex]
-assert.eq(char.client, gameState.client)
+
+	-- remove from old army
 	if char.army then
-assert.eq(char.army.client, gameState.client)
 		char.army:removeEnt(char)
-assert.eq(char.client, gameState.client)
-assert.index(char, 'army')
 	end
 
 	if partyIndex == 0 then return end
 
-	-- add to party
-	local newArmy = gameState.client.armies![partyIndex]
-assert.eq(newArmy.client, gameState.client)
-	newArmy:addEnt(char)
-assert.eq(char.client, gameState.client)
-assert.eq(char.army, newArmy)
-assert.eq(newArmy.client, gameState.client)
+	-- add to new army
+	local army = gameState.client.armies![partyIndex]
+	army:addEnt(char)
+
+	-- assert it is last
+	assert.eq(army.ents:last(), char)
+	-- and move it first
+	for i=1,#army.ents-1 do
+		if army.ents[i] == false then
+			army.ents[i] = assert.eq(army.ents:remove(), char)
+			break
+		end
+	end
+	for _,e in ipairs(army.ents) do
+		if e then
+			army.leader = e
+			break
+		end
+	end
 
 	-- set ent to party-army
 	-- TODO ... what positions?  char prev pos? party leader pos?

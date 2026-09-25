@@ -51,7 +51,6 @@ scene.startClient = |:, client, loaded|do
 			}
 assert.eq(army, client.armies[i])
 assert.eq(army.client, client)
-			-- pad all empty
 			for j=1,4 do
 				army.ents[j] = false
 			end
