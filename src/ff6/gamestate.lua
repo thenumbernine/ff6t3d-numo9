@@ -759,7 +759,9 @@ end
 	-- trying to go by everything8215/ff6 LoadMap
 	if not sameMap then
 		for i=1,16 do
-			gameState.client.ents[i]:setStandPos(yFlippedDestStandPos:unpack())
+			local ch = gameState.client.ents[i]
+			ch:setStandPos(yFlippedDestStandPos:unpack())
+			ch:moveToStage(newStage)
 		end
 
 		for armyIndex,army in ipairs(client.armies) do

@@ -261,14 +261,13 @@ end
 				-- does it clear after every event or something?
 				client.view.destCenter:set(leader.pos)
 				gameState.view:setStandPos(leader.standPos:unpack())
-				-- the non-leaders should copy position over as well?
+				--[=[ the non-leaders should copy position over as well?
 				for indexInParty=leaderIndexInParty+1,#gameState.mapPartyChars do
 					local ch = gameState.client.ents[1+gameState.mapPartyChars[indexInParty]]
 					if ch and ch.hidden then
 						ch:setPos(leader.pos)
 					end
 				end
-			--[[
 			else
 				-- not-manual means view-ent tracks client?
 				-- (maybe not?)
@@ -278,7 +277,7 @@ end
 				if leader then
 					gameState.view:setStandPos(leader.standPos:unpack())
 				end
-			--]]
+				--]=]
 			end
 		end
 	else
@@ -286,10 +285,14 @@ end
 		-- without this, narshe first time you try to walk thru gate
 		-- and the guard say "who might you be?"
 		-- the cam is messed up without this
-		local army = client and client.army
-		local leader = army and army.leader
-		if leader then
-			gameState.view:setStandPos(leader.standPos:unpack())
+		if client then
+			local army = client.army
+			if army then
+				local leader = army.leader
+				if leader then
+					gameState.view:setStandPos(leader.standPos:unpack())
+				end
+			end
 		end
 	end
 	--]==]

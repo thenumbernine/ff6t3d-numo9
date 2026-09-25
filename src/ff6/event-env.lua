@@ -191,12 +191,11 @@ print('charSetParty', charIndex, partyIndex)
 	if char.army then
 		local army = char.army
 		if army == gameState.client.armies[partyIndex] then
-print('char is already in that party - returning')
 			return
 		end
-print('removing char from army', gameState.client.armies:findi(army))
 		-- [[ this removes and keeps dense...
-		char.army:removeEnt(char)
+		army:removeEnt(char)
+		while #army.ents < 4 do army.ents:insert(false) end
 		--]]
 		--[[ instead, don't? just put empty placeholder at that slot?
 		for i=1,#army.ents do
@@ -212,31 +211,19 @@ print('removing char from army', gameState.client.armies:findi(army))
 		if army == gameState.client.army then
 			gameState.rebuildMapPartyChars()
 		end
-print('new army leader is', army.ents:findi(army.leader), army.leader)
-	else
-print('removing char alreayd out of party')
 	end
 
 	if partyIndex == 0 then return end
 
 	-- add to new army
-print('adding char to army', partyIndex)
 	local army = gameState.client.armies![partyIndex]
 	army:addEnt(char)
 
 	army.leader = army:getLeader()
-print('new army leader is', army.ents:findi(army.leader), army.leader)
 
 	-- if we changed the current party then refresh it in mapPartyChars
 	if army == gameState.client.army then
 		gameState.rebuildMapPartyChars()
-	end
-
-	-- set ent to party-army
-	-- TODO ... what positions?  char prev pos? party leader pos?
-	-- or don't ?  just do it in createObj and setMap?
-	if char.stage ~= gameState.client.stage then
-		char:moveToStage(gameState.client.stage)
 	end
 
 	-- [[
@@ -459,9 +446,6 @@ print('updateParty')
 	local leader = gameState.getTopChar()
 	if leader then
 		leader.hidden = false
-		if leader.stage ~= gameState.client.stage then
-			leader:moveToStage(gameState.client.stage)
-		end
 	end
 end
 
@@ -500,10 +484,6 @@ print('createObj', objIndex)
 	if not obj.scriptDeleted then return end	-- already created
 	obj.scriptDeleted = false	-- set enabled
 	obj.hidden = true			-- set hidden
-
-	if obj.stage ~= gameState.client.stage then
-		obj:moveToStage(gameState.client.stage)
-	end
 end
 
 -- more than just hidden?
