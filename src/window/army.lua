@@ -99,6 +99,12 @@ ArmyWindow.refresh = |:|do
 				text = ' MP: '..tostring(ent.mp)..'/'..tostring(ent.mpMax),
 				cantSelect = true,
 			}
+		else
+			lines:insert''
+			lines:insert{text='', cantSelect=true}
+			lines:insert{text='', cantSelect=true}
+			lines:insert{text='', cantSelect=true}
+			lines:insert{text='', cantSelect=true}
 		end
 	end
 	self:setLines(lines)

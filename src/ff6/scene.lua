@@ -51,6 +51,10 @@ scene.startClient = |:, client, loaded|do
 			}
 assert.eq(army, client.armies[i])
 assert.eq(army.client, client)
+			-- pad all empty
+			for j=1,4 do
+				army.ents[j] = false
+			end
 		end
 
 		client.army = client.armies[1]	-- set to current party
@@ -86,7 +90,7 @@ assert.eq(army.client, client)
 			dirIndex = 0,
 			hidden = true,
 			anim = anims.imp,
-			army = client.armies![gameState.maxArmies],
+			army = client.armies![gameState.maxArmies+1],
 		}
 		assert.eq(gameState.view, client.ents[17])
 		-- TODO dist and alt, but they are now based on zoomParam...

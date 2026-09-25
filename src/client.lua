@@ -945,7 +945,7 @@ Client.render = |:|do
 		local eventEnv = require 'ff6.event-env'
 		txt'userControl=' txt(tostring(gameState.userControl)) newline()
 		txt'screenLocked=' txt(tostring(gameState.screenLocked)) newline()
-		txt'curParty=' txt(tostring(self.army:findi(self.armies))) newline()
+		txt'curParty=' txt(tostring((self.armies:findi(self.armies)))) newline()
 		for i,army in ipairs(self.armies) do
 			txt('party['..i..'] = {')
 			local sep = ''
@@ -970,7 +970,7 @@ Client.render = |:|do
 					if gameState.view == ent then
 						txt'view'
 					else
-						local charIndex = gameState.client.ents:findi(ent)
+						local charIndex = self.ents:findi(ent)
 						if charIndex then
 							txt'#'
 							txt(tostring(charIndex-1))
