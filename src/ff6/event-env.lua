@@ -195,10 +195,10 @@ print('char is already in that party - returning')
 			return
 		end
 print('removing char from army', gameState.client.armies:findi(army))
-		--[[ this removes and keeps dense...
+		-- [[ this removes and keeps dense...
 		char.army:removeEnt(char)
 		--]]
-		-- [[ instead, don't? just put empty placeholder at that slot?
+		--[[ instead, don't? just put empty placeholder at that slot?
 		for i=1,#army.ents do
 			if army.ents[i] == char then
 				army.ents[i] = false
@@ -207,6 +207,11 @@ print('removing char from army', gameState.client.armies:findi(army))
 		char.army = nil
 		army.leader = army:getLeader()
 		--]]
+
+		-- if we changed the current party then refresh it in mapPartyChars
+		if army == gameState.client.army then
+			gameState.rebuildMapPartyChars()
+		end
 print('new army leader is', army.ents:findi(army.leader), army.leader)
 	else
 print('removing char alreayd out of party')
@@ -221,6 +226,11 @@ print('adding char to army', partyIndex)
 
 	army.leader = army:getLeader()
 print('new army leader is', army.ents:findi(army.leader), army.leader)
+
+	-- if we changed the current party then refresh it in mapPartyChars
+	if army == gameState.client.army then
+		gameState.rebuildMapPartyChars()
+	end
 
 	-- set ent to party-army
 	-- TODO ... what positions?  char prev pos? party leader pos?
@@ -1736,12 +1746,7 @@ addEventThread=|func|do
 		eventThreads[th] = true
 		if not mapFlagGet(mapFlagIndex.mapEventRunning) then
 			-- if we're the first to enter event-script then set our mapPartyChars to our current party ... right?
-			gameState.mapPartyChars = gameState.client.army.ents
-				:mapi(|e|do
-					if not e then return 255 end
-					return gameState.client.ents:findi(e)-1
-				end)
-				:setmetatable(nil)
+			gameState.rebuildMapPartyChars()
 		end
 
 		--[[

@@ -402,6 +402,19 @@ gameState.getTopChar = ||do
 	end
 end
 
+-- rebuild the mapPartyChars indexes based on the current army members
+-- do this on
+-- - enter script
+-- - charSetParty
+-- - ... setting the active party?
+gameState.rebuildMapPartyChars = ||do
+	gameState.mapPartyChars = gameState.client.army.ents
+		:mapi(|e|
+			not e and 255
+			or gameState.client.ents:findi(e)-1
+		)
+		:setmetatable(nil)
+end
 
 gameState.userControl = false
 gameState.screenLocked = false	-- ??? on = follow 'view', off = follow party ... ?
