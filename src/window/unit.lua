@@ -35,29 +35,6 @@ UnitWindow.refresh = |:|do
 				self.armyWin:refresh()
 				self.partyWin:refresh()
 				self:refresh()
-
-				-- [[ now change gamestate
-				xpcall(||do
-					local gameState = require 'ff6.gamestate'
-					local partyIndex = client.armies:findi(entArmy)
-					if partyIndex < 1 or partyIndex > 3 then
-						-- this will still work fine as long as you're not playing an autogen ff6 map...
-						error('!!! changing leader of a party outside the gamestate...')
-					end
-					-- warn if we have more than 4 chars in our party?
-					assert.le(#entArmy.ents, 4, "!!! changing leader of party too big for gamestate...")
-					for entArmyIndex=1,gameState.maxArmies do
-						local oent = entArmy.ents[entArmyIndex]
-						if not oent then
-							gameState.partyCharIndexes![partyIndex][entArmyIndex] = 255
-						else
-							local charIndex = client.ents:findi(oent)	-- 1-based
-							assert(charIndex, "found a ent in army that wasn't a character...")
-							gameState.partyCharIndexes![partyIndex][entArmyIndex] = charIndex-1
-						end
-					end
-				end, |err|print(err..'\n'..traceback()))
-				--]]
 			end,
 		}
 	end

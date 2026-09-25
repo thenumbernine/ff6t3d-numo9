@@ -23,17 +23,6 @@ local charNames = require 'charstats'.charNames	-- 1-based
 --  and if both this and monster-battle-script use the same gamestate
 --  maybe they should use the same env binding layer? idk.
 
---[[
-when integrating with save(), what to save ...
-- current 16 character stats
-- current map
-- gameState's mapFlags
-- view position? or nah?
-- currentPartyIndex
-- partyCharIndexes ... and maybe a mapping between them and the underlying entity system? or to the client.armies[i].ents[j] ?
-- and then the underlying save-client-armies system
---]]
-
 -- ok I'll stuff the generated functions here I guess
 
 local env = setmetatable({}, {__index=_G})
@@ -86,7 +75,8 @@ scriptStopUserControl = ||do
 		-- reset all our animations before entering into script
 		ent.seq = nil
 	end
-	client.armies[gameState.currentPartyIndex].client = nil	-- don't do auto-follow or touch-triggers
+	-- don't do auto-follow or touch-triggers
+	client.army.disableTouch = true
 end
 
 -- called when an event-script begins or when a mid-event battle ends
@@ -113,7 +103,7 @@ scriptStartUserControl = ||do
 		ent.seq = nil
 	end
 	-- set the current army to the client's armies so that the touch-triggers register (TODO such a mess...)
-	client!.armies[gameState.currentPartyIndex].client = client
+	client.army.disableTouch = nil
 end
 
 -- call a callback associated with a character-index
@@ -160,20 +150,11 @@ getObj = |objIndex| do
 		return gameState.view
 	end
 	if objIndex < 53 then
---print('getting party')
---print('currentPartyIndex', gameState.currentPartyIndex)
---print('parties')
---print(getfenv(0).require'ext.tolua'(gameState.partyCharIndexes))
-		local partyCharIndex = 1 + objIndex - 49
+		local indexInParty = 1 + objIndex - 49
 		-- don't use mapPartyChars or the party wont walk into the beds
-		local charIndex = gameState.partyCharIndexes[gameState.currentPartyIndex][partyCharIndex]
-		if charIndex == 255 then
--- happens often:
---print("!!! getting empty party slot! obj "..objIndex.." partyCharIndex "..partyCharIndex.." charIndex "..charIndex)
-			return
-		end
-		local ch = gameState.client.ents[1+charIndex]
-		if ch == nil then error("failed to find obj "..objIndex.." partyCharIndex "..partyCharIndex.." charIndex "..charIndex) end
+		local ch = gameState.client.army.ents[indexInParty]
+		-- should be 'false' for empty place, or a valid entity
+		if ch == nil then error("failed to find obj "..objIndex) end
 		return ch
 	end
 	error("got unknown objIndex "..tostring(objIndex))
@@ -203,46 +184,36 @@ errors if the party is full
 --]]
 charSetParty = |charIndex, partyIndex|do
 print('charSetParty', charIndex, partyIndex)
+
+for _,army in ipairs(gameState.client.armies) do
+	assert.eq(army.client, gameState.client)
+end
+
 	assert.ge(partyIndex, 0)	-- 1-7 = used parties
 	assert.le(partyIndex, gameState.maxArmies)
 	if charIndex == 255 then return end
 	local char = gameState.client.ents![1+charIndex]
-	-- remove from all
-	for i,p in pairs(gameState.partyCharIndexes) do
-		for j=1,#p do
-			if p[j] == charIndex then
-				-- keep all compact?
-				-- this is because
-				-- at the narshe-locke intro,
-				-- it adds locke then removes terra, vicks, wedge)
-				-- Locke is added to the party sortObjects()
-				-- I guess by here the party should be {1, 255, 255, 255} i.e locke in first slot
-				-- but locke is getting put in the 2nd slot (cuz he's added when terra is already there before she gets deleted)
-				-- ... and that makes it so the next objSetVisible 50/51/52 false makes Locke invisible
-				table.remove(p, j)
-				table.insert(p, 255)
-			end
-		end
+assert.eq(char.client, gameState.client)
+	if char.army then
+assert.eq(char.army.client, gameState.client)
+		char.army:removeEnt(char)
+assert.eq(char.client, gameState.client)
+assert.index(char, 'army')
 	end
 
 	if partyIndex == 0 then return end
 
 	-- add to party
-	local p = gameState.partyCharIndexes![partyIndex]
+	local newArmy = gameState.client.armies![partyIndex]
+assert.eq(newArmy.client, gameState.client)
+	newArmy:addEnt(char)
+assert.eq(char.client, gameState.client)
+assert.eq(char.army, newArmy)
+assert.eq(newArmy.client, gameState.client)
 
-	for _,j in ipairs(range(1, #p)) do
-		if p[j] == 255 then
-			p[j] = charIndex
-			-- set ent to party-army
-			-- TODO ... what positions?  char prev pos? party leader pos?
-			char:moveToStage(gameState.client.stage, char.standPos)
-			-- otherwise for partyIndex==0 it should already be there
-			goto done
-		end
-	end
-	error("failed to move char "..charIndex.." to party "..partyIndex)
-
-::done::
+	-- set ent to party-army
+	-- TODO ... what positions?  char prev pos? party leader pos?
+	char:moveToStage(gameState.client.stage, char.standPos)
 
 	-- [[
 	-- everything8215/ff6/src/field/event.asm EventCmd_3f
@@ -355,8 +326,9 @@ setCharSwitchFlags=|cond|do
 	end
 	if cond == 0xde then
 	--0xde = all characters in the current active party.
-		for _,charIndex in ipairs(gameState.partyCharIndexes[gameState.currentPartyIndex]) do
-			if charIndex ~= 255 then
+		for _,ch in ipairs(gameState.client.army) do
+			if ch then
+				local charIndex = gameState.client.ents:find(ch)-1
 				mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
 			end
 		end
@@ -377,8 +349,9 @@ setCharSwitchFlags=|cond|do
 		end
 	elseif cond == 0xe2 then
 	--0xe2 = the topmost character in the party (/ leader)
-		for _,charIndex in ipairs(gameState.partyCharIndexes[gameState.currentPartyIndex]) do
-			if charIndex ~= 255 then
+		for _,ch in ipairs(gameState.client.army) do
+			if ch then
+				local charIndex = gameState.client.ents:find(ch)-1
 				mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
 				break
 			end
@@ -386,8 +359,9 @@ setCharSwitchFlags=|cond|do
 	elseif cond == 0xe3 then
 	--0xe3 = all characters in all parties
 		for i=1,gameState.maxArmies do
-			for _,charIndex in ipairs(gameState.partyCharIndexes[i]) do
-				if charIndex ~= 255 then
+			for _,ch in ipairs(gameState.client.ents[i]) do
+				if ch then
+					local charIndex = gameState.client.ents:find(ch)-1
 					mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
 					break
 				end
@@ -420,8 +394,7 @@ print('partySetActive', partyIndex)
 	assert.le(partyIndex, 3)
 	-- what does partySetActive(0) mean?
 	-- can't use ?. and assignment?
-	gameState.currentPartyIndex = partyIndex
-	gameState.client.army = gameState.client.armies[gameState.currentPartyIndex]
+	gameState.client.army = gameState.client.armies[partyIndex]
 end
 
 partySetMap = |partyIndex, mapIndex|do
@@ -682,7 +655,6 @@ end
 --  who knows maybe they set the state without the object present, and that means I'll have to start tracking the object state here even if there's no object...
 objSetVisible = |objIndex, visible|do
 print('objSetVisible', objIndex, visible)
---print('currentPartyIndex', gameState.currentPartyIndex)
 	-- TODO lhs ?. that just skips the statement on fail
 	--getObj(objIndex).hidden = not visible
 	local hidden = not visible
@@ -698,8 +670,6 @@ end
 
 objSetSolid = |objIndex, solid|do
 print('objSetSolid', solid)
---print('currentPartyIndex', gameState.currentPartyIndex)
---print('objIndex', objIndex, 'obj', getObj(objIndex))
 	local obj = getObj(objIndex)
 	if not obj then return end
 	obj.solid = solid
@@ -713,9 +683,7 @@ objSetScript = |objIndex, f|do
 end
 
 objSetPal = |objIndex, palIndex|do
---print'objSetPal'
---print('currentPartyIndex', gameState.currentPartyIndex)
---print('objIndex', objIndex, 'obj', getObj(objIndex))
+--print('objSetPal', objIndex, palIndex)
 	local obj = getObj(objIndex)
 	if not obj then return end
 	obj.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
@@ -735,9 +703,7 @@ from everything8215's notes:
 5 = 8 pixels/frame = 30 tiles/second (object-script only)
 --]]
 objSetSpeed = |objIndex, walkSpeed|do
---print'objSetSpeed'
---print('currentPartyIndex', gameState.currentPartyIndex)
---print('objIndex', objIndex, 'obj', getObj(objIndex))
+--print('objSetSpeed', objIndex, walkSpeed)
 	local obj = getObj(objIndex)
 	if not obj then return end
 	obj.walkSpeed = getWalkSpeedFromFF6(walkSpeed)
@@ -1607,12 +1573,13 @@ airshipSetPos = |x, y|print('airshipSetPos', x, y)
 -- I could just clal setfenv() but it'd get a mess mixing with the function-calls of the script..
 worldScript=|args|do
 	-- get leader... good reason to just make a filler Entity for Army.ents and stop using this shim layer.
-	local objIndex
-	for _,i in ipairs(gameState.partyCharIndexes[gameState.currentPartyIndex]) do
-		if i ~= 255 then objIndex = i break end
+	local objIndex = 255
+	for _,e in ipairs(gameState.client.army) do
+		if e then
+			objIndex = gameState.client.ents:findi(e)-1
+			break
+		end
 	end
-	-- can I guarantee first partyCharIndexes[currentPartyIndex] will exist?
-	-- or should I search for the first non-255 value?
 	if objIndex == 255 then
 		print'!!!!!!!!!! FIXME worldScript has bad objIndex !!!!!!!!!!'
 	end
@@ -1623,12 +1590,13 @@ end
 -- does vehicleScript have objIndex arg like worldScript?
 vehicleScript=|args|do
 	-- get leader
-	local objIndex
-	for _,i in ipairs(gameState.partyCharIndexes[gameState.currentPartyIndex]) do
-		if i ~= 255 then objIndex = i break end
+	local objIndex = 255
+	for _,e in ipairs(gameState.client.army) do
+		if e then
+			objIndex = gameState.client.ents:findi(e)-1
+			break
+		end
 	end
-	-- can I guarantee first partyCharIndexes[currentPartyIndex] will exist?
-	-- or should I search for the first non-255 value?
 	if objIndex == 255 then
 		print'!!!!!!!!!! FIXME worldScript has bad objIndex !!!!!!!!!!'
 	end
@@ -1757,7 +1725,11 @@ addEventThread=|func|do
 		eventThreads[th] = true
 		if not mapFlagGet(mapFlagIndex.mapEventRunning) then
 			-- if we're the first to enter event-script then set our mapPartyChars to our current party ... right?
-			gameState.mapPartyChars = table(gameState.partyCharIndexes[gameState.currentPartyIndex])
+			gameState.mapPartyChars = gameState.client.army.ents
+				:mapi(|e|do
+					if not e then return 255 end
+					return gameState.client.ents:findi(e)-1
+				end)
 				:setmetatable(nil)
 		end
 

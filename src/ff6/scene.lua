@@ -50,16 +50,16 @@ scene.startClient = |:, client, loaded|do
 				noSplitting = true,
 			}
 assert.eq(army, client.armies[i])
+assert.eq(army.client, client)
 		end
 
-		gameState.currentPartyIndex = 1
-		client.army = client.armies[gameState.currentPartyIndex]
+		client.army = client.armies[1]	-- set to current party
 		client.army.hidden = false
 
 		-- how to even handle view-as-ent ...
 		for i=0,15 do
 			local ent = BattleEnt{
-				client = client,
+				client = assert(client),
 				stage = client.stage,
 				name = '??????',
 				standPos = vec3(0, 0, -1),
@@ -86,14 +86,11 @@ assert.eq(army, client.armies[i])
 			dirIndex = 0,
 			hidden = true,
 			anim = anims.imp,
-			army = client.armies[gameState.maxArmies],
+			army = client.armies![gameState.maxArmies],
 		}
 		assert.eq(gameState.view, client.ents[17])
 		-- TODO dist and alt, but they are now based on zoomParam...
 		client.view.manual = true
-
-		-- reset these here
-		eventEnv.eventVars = range(0,7):mapi(|i| (0, i)):setmetatable(nil)
 
 -- [=[ initialize gameState...
 		gameState.mapFlagBytes = {
@@ -149,7 +146,6 @@ assert.eq(army, client.armies[i])
 		eventEnv.runEvent'GameStart'
 	else	-- if loaded
 print('loaded...')
---print('gameState.currentPartyIndex', gameState.currentPartyIndex)
 print('stage', client.stage.name)
 for i,army in ipairs(client.armies) do
 	print('scene.load, #armies['..i..'].ents', #army.ents)
@@ -157,7 +153,7 @@ end
 		assert.len(client.armies, gameState.maxArmies+1)
 
 		for partyIndex,army in ipairs(client.armies) do
-			army.hidden = partyIndex ~= gameState.currentPartyIndex
+			army.hidden = army ~= client.army
 			army.noSplitting = true
 		end
 
@@ -194,6 +190,11 @@ print('load found & running '..startFuncName)
 		end
 --]]
 	end
+
+
+for _,army in ipairs(gameState.client.armies) do
+	assert.eq(army.client, gameState.client)
+end
 end
 
 scene.update = |:|do
@@ -211,6 +212,12 @@ end
 
 -- TODO just do a drawThread?
 scene.updateClient = |:, client|do
+
+assert.eq(gameState.client, client)
+for _,army in ipairs(gameState.client.armies) do
+	assert.eq(army.client, gameState.client)
+end
+
 	-- [==[ current working
 	local leader, leaderCharIndex, leaderIndexInParty = gameState.getTopChar()
 	-- works for intro terra ledge script, versus the block below puts terra and vicks one tile off

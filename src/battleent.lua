@@ -215,6 +215,10 @@ BattleEnt.init = |:,args|do
 	setFieldsByRange(self,self.statFields)
 --]=]
 
+	-- this is also done by super but I want it dont first so that setJob -> checkEquip can unequip to your backpack
+	if args.client then
+		args.client:addEnt(self)
+	end
 	if args.army then
 		args.army:addEnt(self)
 	end
@@ -246,7 +250,7 @@ BattleEnt.init = |:,args|do
 
 	self.job = args.job or jobs.Knight
 	assert.is(self.job, Job)
-	self:setJob(self.job)
+	self:setJob(self.job)	-- calls checkEquip which will want a .client assigned
 
 	for _,field in ipairs(self.skillFields) do
 		self[field] = skill and assert.is(skill, Skill) or nil
@@ -267,10 +271,10 @@ BattleEnt.init = |:,args|do
 			self[field] = nil
 			if not self:canEquip(field, item) then
 				print("failed to re-equip item "..item.name.." to "..field.." on init")
-				if self.army and self.army.client then
-					self.army.client:addItem(item)
+				if self.client then
+					self.client:addItem(item)
 				else
-					print('...no .army.client, tossing item')
+					print('...no .client, tossing item')
 				end
 			else
 				-- hmm ... if this successively disequips something else ... then the client will get money back
@@ -933,16 +937,17 @@ end
 -- I did for the sake of setJob
 -- but this could be invoked by setSkill or setEquip
 BattleEnt.checkEquip = |:| do
-	if not self.army then
-		print("warning cannot checkEquip cut ent doesn't have an army/client to restash the item")
+	if not self.client then
+		print("warning cannot checkEquip ent doesn't have a client to restash the item")
+		print(traceback())
 		return
 	end
 	for _,equipField in ipairs(self.equipFields) do
 		local curEquip = self[equipField]
 		if curEquip and not self:canEquip(equipField, curEquip) then
 			self:setEquip(equipField, nil)
-			if self.army then
-				self.army.client:addItem(curEquip)
+			if self.client then
+				self.client:addItem(curEquip)
 			end
 		end
 	end
@@ -1154,7 +1159,8 @@ because if you set the characters there then they move out of place...
 
 	if not (
 		-- if we're not the selected army ...
-		army.client
+		army
+		and army.client
 		and army.client.army == army
 	) then
 		-- TODO move to Entity so NPCs can use this
@@ -1230,9 +1236,14 @@ because if you set the characters there then they move out of place...
 				-- ff6 event-script sets .hidden in objSetVisible()
 				-- and objSetVisible(true) implies no-interaction.
 				and not (
-					e.scriptDeleted
-					or e.hidden
-					or (e.army and e.army.hidden)
+					e.scriptDeleted	-- don't touch script-deleted
+					or e.hidden		-- don't touch hidden
+					or (e.army
+						and (
+							e.army.hidden	-- don't touch hidden armies
+							or e.army.disableTouch	-- don't touch with touch-disabled armies
+						)
+					)
 				)
 				then
 					-- what if one touch  moves us?  then we need to keep rechecking...

@@ -438,19 +438,6 @@ assert.eq(self.armies[i], army)
 			end
 		end
 
-		-- [[ setup party stuff now that ents are loaded
-		gameState.currentPartyIndex = o.gameState[1].currentPartyIndex
-		for partyIndex=1,#self.armies do
-			local army = self.armies[partyIndex]
-			if partyIndex <= gameState.maxArmies then
-				-- enumerate all valid partyCharIndexes <-> those should map to armies[].ents[]
-				for entIndex=1,4 do
-					local charIndex = o.gameState[1]['partyCharIndexes_'..partyIndex..'_'..entIndex]
-					gameState.partyCharIndexes[partyIndex][entIndex] = charIndex
-				end
-			end
-		end
-
 		-- this is saved from client.stage
 		self.stage = o.gameState[1].stage > 0 and loadStage(o.gameState[1].stage, self) or nil
 
@@ -768,19 +755,6 @@ trace('!!! how did you get so many units in your team? !!! only saving '..Client
 		pushword(gameState.parentMapIndex and gameState.parentMapIndex or -1, 'parentMapIndex')
 		pushbyte(gameState.parentMapPos.x, 'parentMapPosX')
 		pushbyte(gameState.parentMapPos.y, 'parentMapPosY')
-
-		-- originally I just had lead swap to first
-		-- but for ff6 state I need to track lead in the party char # layer
-		pushbyte(gameState.currentPartyIndex, 'currentPartyIndex')
-
-		-- TODO add empty placeholders to armies
-		--  and then this will be redundant.
-		for partyIndex=1,gameState.maxArmies do
-			for entIndex=1,4 do
---print('saving partyChartIndexes['..partyIndex..']['..entIndex..'] = '..gameState.partyCharIndexes[partyIndex][entIndex])
-				pushbyte(gameState.partyCharIndexes[partyIndex][entIndex], 'partyCharIndexes_'..partyIndex..'_'..entIndex)
-			end
-		end
 
 		for i=0,battleFlagSize-1 do
 			reportstructbegin('battleFlagBytes', battleFlagSize)

@@ -268,12 +268,12 @@ end
 
 	-- after setting check
 	if flagIndex == mapFlagIndex.enablePartySwitching then
-		for i=1,3 do
+		for i=1,gameState.maxArmies do
 			local hidden
 			if value then	-- enable switching <=> show all parties
 				hidden = false
 			else			-- disable switching <=> show only active party ...?
-				hidden = i ~= gameState.currentPartyIndex
+				hidden = gameState.client.armies[i] ~= gameState.client.army
 			end
 			gameState.client.armies[i].hidden = hidden
 		end
@@ -387,18 +387,6 @@ local formationFlagSet = gameState.formationFlagSet := |flagIndex,value| do
 		formationFlagBytes[k] &= ~mask
 	end
 end
-
--- which of the parties is currently active
-gameState.currentPartyIndex = 1
-
--- ... oof ...
--- my armies dont have empty slots
--- but ff6 does ...
--- gotta store that mapping separately as well...
-local partyCharIndexes = gameState.partyCharIndexes :=
-	range(gameState.maxArmies):mapi(|i|	-- 7 parties
-		range(4):mapi(|| 255)	-- of 4 slots
-	)
 
 -- use this for script overrides via partySetChars
 -- returns the character, char's index, then the index in mapPartyChars

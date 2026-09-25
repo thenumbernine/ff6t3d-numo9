@@ -411,10 +411,7 @@ Client.update = |:|do
 	local army = self.army
 	if army.battle then return end
 	local ent = army.leader
-	if not ent then
-		trace'*** DANGER your army has no leader!!! is it empty??? ***'
-		return
-	end
+	if not ent then return end
 
 	-- TODO do we ever want the client on a stage that its lead ent isn't on?
 	-- ... yes
@@ -948,13 +945,16 @@ Client.render = |:|do
 		local eventEnv = require 'ff6.event-env'
 		txt'userControl=' txt(tostring(gameState.userControl)) newline()
 		txt'screenLocked=' txt(tostring(gameState.screenLocked)) newline()
-		txt'curParty=' txt(tostring(gameState.currentPartyIndex)) newline()
-		for i,charIndexes in ipairs(gameState.partyCharIndexes) do
+		txt'curParty=' txt(tostring(self.army:findi(self.armies))) newline()
+		for i,army in ipairs(self.armies) do
 			txt('party['..i..'] = {')
 			local sep = ''
-			for j,charIndex in ipairs(charIndexes) do
+			for j,ch in ipairs(army.ents) do
 				txt(sep)
-				txt(tostring(charIndex))
+				if ch then
+					local charIndex = self.ents:findi(ch)-1
+					txt(tostring(charIndex))
+				end
 				sep = ', '
 			end
 			txt'}'

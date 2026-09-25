@@ -237,20 +237,20 @@ Entity.setDead = |:,dead|do
 			standPos = self.standPos,
 		}
 		if lastToDie then
-			t.gold = self.army.client.gold
-			self.army.client.gold = 0
+			t.gold = self.client.gold
+			self.client.gold = 0
 		end
 		for _,equip in ipairs(self.equipFields) do
 			local item = self[equip]
 			if item then
-				self.army.client:removeItem(item)
+				self.client:removeItem(item)
 				t:addItem(item)
 			end
 		end
 		if lastToDie then
-			for i=#self.army.client.items,1,-1 do
-				local item = self.army.client.items[i]
-				self.army.client:removeItem(item)
+			for i=#self.client.items,1,-1 do
+				local item = self.client.items[i]
+				self.client:removeItem(item)
 				t:addItem(item)
 			end
 		end
@@ -825,9 +825,7 @@ NarsheDoor.palette = paletteBlobIndexForName!['Narshe']
 NarsheDoor.anglePitch = -90	-- rotate up off the ground
 NarsheDoor.touch = |:,who|do
 	-- only operate on human players
-	local army = who.army
-	if not army then return end
-	local client = army.client
+	local client = who.client
 	if not client then return end
 	local Client = require 'client'
 	if not Client:isa(client) then return end
@@ -951,9 +949,7 @@ TouchTrigger.init = |:,args|do
 end
 TouchTrigger.touch = |:,who|do
 	-- only operate on human players
-	local army = who.army
-	if not army then return end
-	local client = army.client
+	local client = who.client
 	if not client then return end
 	local Client = require 'client'
 	if not Client:isa(client) then return end
@@ -1016,7 +1012,7 @@ Entrance.touch = |:,who|do
 	-- only operate on human players
 	local army = who.army
 	if not army then return end
-	local client = army.client
+	local client = who.client
 	if not client then return end
 	local Client = require 'client'
 	if not Client:isa(client) then return end

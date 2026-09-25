@@ -42,6 +42,7 @@ Army.init = |:,args|do
 end
 
 Army.addEnt = |:,ent|do
+assert.index(self, 'client')
 	if ent.army == self then return end
 
 	-- ... or should I just assert ent.client == army.client?
