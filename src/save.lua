@@ -75,7 +75,7 @@ xpcall(||do
 		and peekw(persistBlobAddr) > 0	-- test first field = save version to be nonzero
 	end
 
-	assert.ge(persistBlobSize, 2, "Where's the save file version info? Save files disasbled.")
+	assert.ge(persistBlobSize, 2, "Where's the save file version info? Save files disabled.")
 
 	-- generated from :save() when you turn on the 'reportfield' option
 	-- maybe I'll use this between versions or something so I can pull from old versions correctly
@@ -90,10 +90,10 @@ xpcall(||do
   ofs=2,
   count=32,
   fields={
-    {name="name", ofs=0, size=16, string=true},
-    {name="posx", ofs=16, size=4, type=float},
-    {name="posy", ofs=20, size=4, type=float},
-    {name="posz", ofs=24, size=4, type=float},
+    {name="name", ofs=0, size=16, type="string"},
+    {name="posx", ofs=16, size=4, type="float"},
+    {name="posy", ofs=20, size=4, type="float"},
+    {name="posz", ofs=24, size=4, type="float"},
     {name="dirIndex", ofs=28, size=1},
     {name="gender", ofs=29, size=1},
     {name="level", ofs=30, size=1},
@@ -235,7 +235,7 @@ fieldstack:insert(field.name)
 					end
 					o[field.name] = ar
 fieldstack:remove()
-				elseif field.string then
+				elseif field.type == 'string' then
 					o[field.name] = strcpy(addr + field.ofs, field.size):match'^%Z*'
 				elseif field.type == 'float' then
 					o[field.name] = peekf(addr + field.ofs)
@@ -268,7 +268,7 @@ trace(tstamp(), 'readfields() end')
 		-- truncate before debug-serialization
 		-- don't remove so we dont screw up indexing for armies
 		for i,srcent in ipairs(o.ents) do
-			if srcent.hpMax == 0 then o.ents[i] = {} end
+			if srcent.hpMax == 0 then o.ents[i] = false end
 		end
 		for _,army in ipairs(o.armies) do
 			for i,e in ipairs(army.ents) do
@@ -315,6 +315,8 @@ trace(tstamp(), 'readfields() end')
 			if x ~= 0 then gameState.formationFlagBytes[i] = x end
 		end
 
+		self.ents = table()
+
 		local eventEnv = require 'ff6.event-env'
 		local entForIndex = {}
 		for i,srcent in ipairs(o.ents) do
@@ -358,10 +360,6 @@ trace(tstamp(), 'readfields() end')
 				dstent.walkSpeed = srcent.walkSpeed
 			end
 		end
-
-		-- NOTICE theres no master list of entities-per-client
-		-- its all in the armies
-		-- so if no armies are saved to hold an ent then the ent gets lost
 
 		local armiesForIndex = {}
 		for i,srcarmy in ipairs(o.armies) do
@@ -514,7 +512,7 @@ end
 			trace(tabs..tab..'size='..(addr - laststruct.addr)..',')
 			trace(tabs..'},')
 		end
-		local reportfield = |name, size, isstring, fieldType| do
+		local reportfield = |name, size, fieldType| do
 			if not name then return end
 			local uniquename = structs:mapi(|struct| struct.name):append{name}:concat'.'
 			if havereportedstructs[uniquename] then return end
@@ -524,8 +522,7 @@ end
 				'name="'..tostring(name)..'"',
 				'ofs='..getofs(),
 				'size='..size,
-				isstring and 'string=true'
-				or fieldType and 'type='..fieldType
+				fieldType and 'type="'..fieldType..'"'
 				or nil
 			}:concat', '
 			..'},')
@@ -560,7 +557,7 @@ end
 		local pushfloat = |x, name| do
 -- extra debugging, to validate what is being written
 --trace('writing', addr-persistBlobAddr, name, x)
-			reportfield(name, 4, nil, 'float')
+			reportfield(name, 4, 'float')
 			pokef(addr, tonumber(x) or 0)
 --trace('verifying', ('0x%08x'):format(peekf(addr)))
 			addr += 4
@@ -568,7 +565,7 @@ end
 		local pushstring = |s, len, name| do
 -- extra debugging, to validate what is being written
 --trace('writing', addr-persistBlobAddr, name, s)
-			reportfield(name, len, true)
+			reportfield(name, len, 'string')
 			-- TODO strcpy(addr, str) for copying from string to mem
 			for j=0,len-1 do
 				poke(addr, s:byte(j+1) or 0)

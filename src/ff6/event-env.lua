@@ -201,21 +201,7 @@ print('charSetParty', charIndex, partyIndex)
 	local army = gameState.client.armies![partyIndex]
 	army:addEnt(char)
 
-	-- assert it is last
-	assert.eq(army.ents:last(), char)
-	-- and move it first
-	for i=1,#army.ents-1 do
-		if army.ents[i] == false then
-			army.ents[i] = assert.eq(army.ents:remove(), char)
-			break
-		end
-	end
-	for _,e in ipairs(army.ents) do
-		if e then
-			army.leader = e
-			break
-		end
-	end
+	army.leader = army:getLeader()
 
 	-- set ent to party-army
 	-- TODO ... what positions?  char prev pos? party leader pos?

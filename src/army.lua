@@ -60,25 +60,30 @@ assert.index(self, 'client')
 	--]]
 
 	ent.army = self
-	self.ents:insert(ent)
-	if not self.leader then
-		self.leader = ent
+
+	-- overwrite padding or insert last
+	for i=1,#self.ents+1 do
+		if not self.ents[i] then
+			self.ents[i] = ent
+			break
+		end
+		assert.le(i, #self.ents)	-- error if we didnt find a spot
 	end
+
+	self.leader = self:getLeader()
 end
 
 -- removes ent from the .ents list
 -- doesn't give the items back.  you have to yourself.
 Army.removeEnt = |:,ent|do
 --assert(self.ents:findi(ent))
+
+	-- remove, which invalidates order
+	-- (I could replace with padding...)
 	self.ents:removeObject(ent)
+
 	if ent == self.leader then
-		for i=1,#self.ents do
-			local leader = self.ents[i]
-			if leader then
-				self.leader = leader
-				break
-			end
-		end
+		self.leader = self:getLeader()
 		if not self.leader then
 			-- TODO should I delete here?
 			-- nah cuz army might have items that the client wants
@@ -96,6 +101,12 @@ Army.deleteAll = |:|do
 		if ent then
 			ent:delete()
 		end
+	end
+end
+
+Army.getLeader = |:|do
+	for _,e in ipairs(self.ents) do
+		if e then return e end
 	end
 end
 

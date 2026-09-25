@@ -155,9 +155,21 @@ for i,army in ipairs(client.armies) do
 end
 		assert.len(client.armies, gameState.maxArmies+1)
 
+
 		for partyIndex,army in ipairs(client.armies) do
 			army.hidden = army ~= client.army
 			army.noSplitting = true
+			local entMax = partyIndex <= gameState.maxArmies and 4		-- parties
+				or partyIndex == gameState.maxArmies+1 and 1			-- view
+				or 0
+			-- remove 'false' padding past the entMax, to preserve padding in usable armies
+			for i=#army.ents,entMax+1,-1 do
+				if army.ents[i] == false then
+					army.ents[i] = nil
+				else
+					break
+				end
+			end
 		end
 
 		-- should we run the loaded map thread?
@@ -165,7 +177,7 @@ end
 
 print('#client.armies', #client.armies)
 for i,army in ipairs(client.armies) do
-	print('#client.armies['..i..'].ents', #client.armies[i].ents)
+	print('#client.armies['..i..'].ents', #army.ents)
 end
 
 		gameState.view = client.ents![17]
