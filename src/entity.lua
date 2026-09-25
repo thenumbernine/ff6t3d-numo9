@@ -130,6 +130,11 @@ Entity.init = |:,args| do
 end
 
 Entity.delete = |:|do
+	-- remove from client while we're here?
+	if self.client then
+		self.client:removeEnt(self)
+	end
+	-- remove from army too? hmm...
 	-- remove later safely
 	self.removeMe = true
 end
