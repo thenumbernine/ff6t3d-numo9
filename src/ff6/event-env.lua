@@ -234,7 +234,10 @@ print('new army leader is', army.ents:findi(army.leader), army.leader)
 
 	-- set ent to party-army
 	-- TODO ... what positions?  char prev pos? party leader pos?
-	char:moveToStage(gameState.client.stage, char.standPos)
+	-- or don't ?  just do it in createObj and setMap?
+	if char.stage ~= gameState.client.stage then
+		char:moveToStage(gameState.client.stage)
+	end
 
 	-- [[
 	-- everything8215/ff6/src/field/event.asm EventCmd_3f
@@ -347,7 +350,7 @@ setCharSwitchFlags=|cond|do
 	end
 	if cond == 0xde then
 	--0xde = all characters in the current active party.
-		for _,ch in ipairs(gameState.client.army) do
+		for _,ch in ipairs(gameState.client.army.ents) do
 			if ch then
 				local charIndex = gameState.client.ents:find(ch)-1
 				mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
@@ -370,7 +373,7 @@ setCharSwitchFlags=|cond|do
 		end
 	elseif cond == 0xe2 then
 	--0xe2 = the topmost character in the party (/ leader)
-		for _,ch in ipairs(gameState.client.army) do
+		for _,ch in ipairs(gameState.client.army.ents) do
 			if ch then
 				local charIndex = gameState.client.ents:find(ch)-1
 				mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
@@ -454,7 +457,12 @@ print('updateParty')
 	-- everything8215/ff6/src/field/event.asm EventCmd_47 ("update party objects") calls GetTopChar which sets the top character to visible
 	--gameState.client.army.leader.hidden = false
 	local leader = gameState.getTopChar()
-	if leader then leader.hidden = false end
+	if leader then
+		leader.hidden = false
+		if leader.stage ~= gameState.client.stage then
+			leader:moveToStage(gameState.client.stage)
+		end
+	end
 end
 
 -- cmd 0x7b
@@ -492,6 +500,10 @@ print('createObj', objIndex)
 	if not obj.scriptDeleted then return end	-- already created
 	obj.scriptDeleted = false	-- set enabled
 	obj.hidden = true			-- set hidden
+
+	if obj.stage ~= gameState.client.stage then
+		obj:moveToStage(gameState.client.stage)
+	end
 end
 
 -- more than just hidden?
@@ -1595,7 +1607,7 @@ airshipSetPos = |x, y|print('airshipSetPos', x, y)
 worldScript=|args|do
 	-- get leader... good reason to just make a filler Entity for Army.ents and stop using this shim layer.
 	local objIndex = 255
-	for _,e in ipairs(gameState.client.army) do
+	for _,e in ipairs(gameState.client.army.ents) do
 		if e then
 			objIndex = gameState.client.ents:findi(e)-1
 			break
@@ -1612,7 +1624,7 @@ end
 vehicleScript=|args|do
 	-- get leader
 	local objIndex = 255
-	for _,e in ipairs(gameState.client.army) do
+	for _,e in ipairs(gameState.client.army.ents) do
 		if e then
 			objIndex = gameState.client.ents:findi(e)-1
 			break

@@ -268,7 +268,8 @@ end
 
 	-- after setting check
 	if flagIndex == mapFlagIndex.enablePartySwitching then
-		for i=1,gameState.maxArmies do
+		--for i=1,gameState.maxArmies do
+		for i=1,3 do	-- only switch 3 parties at once?
 			local hidden
 			if value then	-- enable switching <=> show all parties
 				hidden = false
@@ -792,7 +793,7 @@ end
 	--client.army.leader.hidden = false
 	local leader = gameState.getTopChar()
 	if leader then leader.hidden = false end
-	-- (should this also be for setStandPos above?)
+	-- should this also be for setStandPos above?
 	-- shadow's dreams says maybe you shouldn't reveal ...
 
 	if args.vehicle then
