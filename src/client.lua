@@ -86,7 +86,7 @@ Client.skipWithX = |:,args| do
 		yield()
 	end
 	-- should I have a do-finally or a do-if-'x' ?
-	args.finally?()
+	if args.finally then args.finally() end
 end
 
 
@@ -151,7 +151,7 @@ Client.dialog = |:, text, args| do
 	win = Window{
 		client = self,
 		hideCursor = true,
-		hideBG = args?.hideBG,
+		hideBG = args and args.hideBG,
 		lines = {},
 		ok = |:|do
 			-- TODO ok to skip to full window
@@ -216,7 +216,7 @@ Client.dialog = |:, text, args| do
 	win:setLines(wrappedlines)
 	-- async = async = let the calling thread mess with the window?
 	-- but that means you should run the window on a new thread?
-	if args?.async then
+	if args and args.async then
 		return win
 	else
 		-- wait for keypress
@@ -240,7 +240,7 @@ Client.prompt = |:, options, header, args| do
 	local resultKey
 	local resultValue
 
-	args ??= {}
+	args = args or {}
 	args.client = self
 	args.lines = table()
 	if header then
@@ -281,7 +281,10 @@ Client.pickTile = |:, args| do
 	local tilePoss = args!.tiles
 	assert.gt(#tilePoss, 0, "can't pickTile no tiles!")
 
-	local currentEnt = self.army?.battle?.currentEnt
+	local currentEnt =
+		self.army
+		and self.army.battle
+		and self.army.battle.currentEnt
 
 	local lastCursorPos =
 --[[ memory? auto select the last selected place?  or should I bother?
@@ -340,7 +343,7 @@ Client.pickTile = |:, args| do
 			win:close()
 		end
 		win.cancel = |win| do
-			cancel?()
+			if cancel then cancel() end
 			win:close()
 		end
 		win:doModal()
@@ -385,7 +388,7 @@ Client.update = |:|do
 		end
 	end
 
-	local winstack = self.army?.winstack
+	local winstack = self.army and self.army.winstack
 	-- see if we have a popup window:
 	for i=#winstack,1,-1 do
 		local win = winstack[i]
@@ -854,7 +857,7 @@ Client.render = |:|do
 		end
 	end
 
-	local winstack = self.army?.winstack
+	local winstack = self.army and self.army.winstack
 	for _,win in ipairs(winstack) do
 		if win.draw3D then
 			win:draw3D(self)
@@ -963,7 +966,7 @@ Client.render = |:|do
 				if gameState.view == ent then
 					txt'view'
 				else
-					local charIndex = gameState.characters:findi(ent)
+					local charIndex = gameState.client.ents:findi(ent)
 					if charIndex then
 						txt'#'
 						txt(tostring(charIndex-1))

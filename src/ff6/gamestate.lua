@@ -7,9 +7,16 @@ local vec3 = require 'vec.vec3'
 -- or maybe I should give it a metatable for when I do load/save?
 
 -- holds game-state flags
--- and gameState.currentStage
 -- and gameState.client
 local gameState = {}
+
+-- I'll store the master list here separately
+--gameState.client.ents will hold 1-16 BattleEnt objects for your team characters
+-- ... and 17 for the view
+
+
+-- this is turning into a generic constants file...
+gameState.maxArmies = 7
 
 -- keys 0 thru 63 <-> flags 0 thru 511
 local treasureFlagBytes = gameState.treasureFlagBytes := {}
@@ -388,18 +395,10 @@ gameState.currentPartyIndex = 1
 -- my armies dont have empty slots
 -- but ff6 does ...
 -- gotta store that mapping separately as well...
-local partyCharIndexes = gameState.partyCharIndexes := {
-	{255, 255, 255, 255},	-- \
-	{255, 255, 255, 255},	--  > paries 1-3
-	{255, 255, 255, 255},	-- /
-	range(0,15),			-- [4] = unassigned
-}
-
--- in the game i wrote, there was no master ent list per client, just clients -> armies -> ents
--- so I'll store the master list here separately
--- 1-based because lua
--- holds 1-16 BattleEnt objects for your team characters
-local characters = gameState.characters := table()
+local partyCharIndexes = gameState.partyCharIndexes :=
+	range(gameState.maxArmies):mapi(|i|	-- 7 parties
+		range(4):mapi(|| 255)	-- of 4 slots
+	)
 
 -- use this for script overrides via partySetChars
 -- returns the character, char's index, then the index in mapPartyChars
@@ -410,7 +409,7 @@ gameState.getTopChar = ||do
 	if not gameState.mapPartyChars then return end
 	for i,v in ipairs(gameState.mapPartyChars) do
 		if v ~= 255 then
-			return GS.characters[1+v], v, i
+			return gameState.client.ents[1+v], v, i
 		end
 	end
 end
@@ -427,7 +426,7 @@ end
 
 
 -- same with gameState.view? make a temp obj?  cuz i'm lazy? hmm
--- same with gameState.currentStage
+-- same with gameState.client.stage
 -- defined in src/ff6/scene.lua's init
 
 -- used in src/stages.lua's loadStage args.randomBattleIndex (which is generated-stage-specific)
@@ -448,15 +447,15 @@ local formationBattle = gameState.formationBattle := |formationIndex|do
 		ch.hidden = not gameState.client.army.ents:findi(ch)
 		ch.solid = true
 	end
-	for i,ch in ipairs(characters) do
+	for i,ch in ipairs(gameState.client.ents) do
 		pushChar(i, ch)
 	end
-	pushChar(#characters+1, gameState.view)
+	pushChar(#gameState.client.ents+1, gameState.view)
 
 	-- just clear it from npc since we're already saving state outside the entities
 	-- or don't?
 	local npcPush = {}
-	for i,n in ipairs(gameState.currentStage.npcs) do
+	for i,n in ipairs(gameState.client.stage.npcs) do
 		npcPush[i] = {
 			hidden = n.hidden,
 			solid = n.solid,
@@ -544,12 +543,12 @@ print('END script battle, restoring '..#pushThreads..' threads')
 		ch.solid = pop.solid
 		ch:setStandPos(pop.standPos:unpack())
 	end
-	for i,ch in ipairs(characters) do
+	for i,ch in ipairs(gameState.client.ents) do
 		popChar(i, ch)
 	end
-	popChar(#characters+1, gameState.view)
+	popChar(#gameState.client.ents+1, gameState.view)
 
-	for i,n in ipairs(gameState.currentStage.npcs) do
+	for i,n in ipairs(gameState.client.stage.npcs) do
 		local pop = npcPush[i]
 		n.hidden = pop.hidden
 		n.solid = pop.solid
@@ -633,7 +632,7 @@ print('setMap mapIndex='..tostring(mapIndex)
 	..(args.entrance and ' entrance' or '')
 	..(args.vehicle and ' vehicle' or '')
 )
-if mapIndex == gameState.currentStage?.originalIndex then
+if mapIndex == gameState.client.stage?.originalIndex then
 	-- what does this do? esp regarding your charactrs, because their positions dont reset like the NPCs do...
 	print('!!! SETTING TO SAME MAP!!!')
 end
@@ -669,7 +668,7 @@ TODO when do we use parentMapPos vs when do we use the door destPos?
 	(on setmap does it cycle all objs and bump you y+ past any?)
 --]]
 -- with all that said ...
-if gameState.currentStage.name == 'generated maps #20'
+if gameState.client.stage.name == 'generated maps #20'
 and mapIndex == 0
 and destPos == vec2(84, 33)
 then
@@ -682,9 +681,9 @@ end
 		-- maybe we don't want to hold onto the stage here?
 		-- maybe we just want the index
 		-- maybe we want the stage to unload... (and don't want to hold onto duplicate copies in memory...)
-		gameState.parentMapIndex = gameState.currentStage.originalIndex
+		gameState.parentMapIndex = gameState.client.stage.originalIndex
 		if not gameState.parentMapIndex then
-			print("!!! WARNING !!! couldn't determine ff6-map-index from currentStage with name", gameState.currentStage.name)
+			print("!!! WARNING !!! couldn't determine ff6-map-index from client.stage with name", gameState.client.stage.name)
 		else
 			-- floor() so tostring() doesn't append .0
 			gameState.parentMapIndex = math.floor(gameState.parentMapIndex)
@@ -707,13 +706,13 @@ end
 		end
 	end
 
-	local prevStage = gameState.currentStage
+	local prevStage = gameState.client.stage
 
 	--{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
 	local newStage, freshlyLoaded = Stages.loadStage(Stages.stageIndexForName!["generated maps #"..mapIndex])
 	newStage.onClientExitBorder = ||do end -- instead, there should be touch-triggers everywhere ...
 	local sameMap = newStage == prevStage
-	gameState.currentStage = newStage
+	gameState.client.stage = newStage
 
 	if not freshlyLoaded then
 		--[[
@@ -758,7 +757,7 @@ end
 	-- trying to go by everything8215/ff6 LoadMap
 	if not sameMap then
 		for i=1,16 do
-			characters[i]:setStandPos(yFlippedDestStandPos:unpack())
+			gameState.client.ents[i]:setStandPos(yFlippedDestStandPos:unpack())
 		end
 
 		for armyIndex,army in ipairs(client.armies) do

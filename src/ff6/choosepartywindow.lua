@@ -44,7 +44,7 @@ function ChoosePartyWindow:refresh()
 		for indexInParty=1,#self.newParties[partyIndex] do
 
 			local charIndex = self.newParties[partyIndex][indexInParty]
-			local ch = gameState.characters[1+charIndex]
+			local ch = self.client.ents[1+charIndex]
 			local sel = self.partyIndex == partyIndex and self.indexInParty == indexInParty
 
 			local lineArgs ={}

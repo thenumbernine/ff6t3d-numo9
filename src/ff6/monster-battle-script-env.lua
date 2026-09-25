@@ -28,7 +28,6 @@ battleVarGet = gameState.battleVarGet
 battleVarSet = gameState.battleVarSet
 battleVarInc = gameState.battleVarInc
 battleVarDec = gameState.battleVarDec
-characters = gameState.characters
 
 local eventEnv = require 'ff6.event-env'
 getObj = eventEnv.getObj
@@ -350,7 +349,7 @@ local getTargetIter=|...|do
 		end
 		if type(arg) == 'number' then
 			-- TODO only if they are in the battle... hmmm....
-			coroutine.yield(characters[1+arg])
+			coroutine.yield(gameState.client.ents[1+arg])
 			return
 		end
 		if arg == 'nothing' then

@@ -49,7 +49,13 @@ Entity.init = |:,args| do
 		__index = |t,k|do
 			local v = private[k]
 			if v ~= nil then return v end
-			return oldmt.__index[k]
+			if type(oldmt) == 'table' then
+				return oldmt.__index[k]
+			elseif type(oldmt) == 'function' then
+				return oldmt.__index(t,k)
+			else
+				assert.eq(oldmt, nil)
+			end
 		end,
 		__newindex = |t,k,v|do
 			private[k] = v
@@ -59,6 +65,10 @@ Entity.init = |:,args| do
 	setmetatable(self, newmt)
 	--]]
 
+	if args.client then
+		args.client:addEnt(self)
+	end
+	self.affiliation = args.affiliation
 
 	self.stage = args!.stage
 	self.stage.ents:insert(self)
@@ -78,23 +88,23 @@ Entity.init = |:,args| do
 	end
 
 	-- allow args to override self, which could have been set from job
-	self.anim = args.anim ?? self.anim
+	self.anim = args.anim or self.anim
 	self.solid = args.solid
 	self.hidden = args.hidden
 	self.scriptDeleted = args.scriptDeleted
 	self.npcFlag = args.npcFlag	-- used by autogen game
-	self.animSpeed = args.animSpeed ?? self.animSpeed
-	self.spriteIndex = args.spriteIndex ?? self.spriteIndex
-	self.spriteWidth = args.spriteWidth ?? self.spriteWidth
-	self.spriteHeight = args.spriteHeight ?? self.spriteHeight
-	self.palette = args.palette ?? self.palette
-	self.paletteOffset = args.paletteOffset ?? self.paletteOffset
+	self.animSpeed = args.animSpeed or self.animSpeed
+	self.spriteIndex = args.spriteIndex or self.spriteIndex
+	self.spriteWidth = args.spriteWidth or self.spriteWidth
+	self.spriteHeight = args.spriteHeight or self.spriteHeight
+	self.palette = args.palette or self.palette
+	self.paletteOffset = args.paletteOffset or self.paletteOffset
 	if args.spriteScale then
 		self.spriteScale = vec2(args.spriteScale)
 	end
 
-	self.billboardYaw = args.billboardYaw ?? self.billboardYaw
-	self.billboardPitch = args.billboardPitch ?? self.billboardPitch
+	self.billboardYaw = args.billboardYaw or self.billboardYaw
+	self.billboardPitch = args.billboardPitch or self.billboardPitch
 	self.angleYaw = args.angleYaw
 	self.anglePitch = args.anglePitch
 
@@ -109,7 +119,7 @@ Entity.init = |:,args| do
 	self.walkSpeed = args.walkSpeed
 	self.wanderIdle = args.wanderIdle
 
-	self.name = args.name ?? self.name
+	self.name = args.name or self.name
 
 	self.seq = args.seq
 	self.frameIndex = args.frameIndex
@@ -632,13 +642,18 @@ Entity.moveToStage = |:, destStage, destStandPos|do
 --trace('relocated ent to stage', destStage.index, 'standPos', self.standPos)
 end
 
+Entity.getAffiliation = |:|
+	self.affiliation
+	or (self.army and self.army.affiliation)
+	or (self.client and self.client.affiliation)
+
 -- used for drawing text in 3D env
 -- aligns to view, pushes lighting state
 -- will permute the matrix, better push/pop in the caller
 local borderOffsets = {{-1, -1}, {-1, 1}, {1, -1}, {1, 1}}
 drawTextWithBorder = |str, color, borderColor, scaleX, scaleY| do
-	color ??= colors.white
-	borderColor ??= colors.black
+	color = color or colors.white
+	borderColor = borderColor or colors.black
 
 	local pushHD2DFlags = peek(ramaddr'HD2DFlags')
 	poke(ramaddr'HD2DFlags', 0)

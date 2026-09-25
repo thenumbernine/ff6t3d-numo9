@@ -35,6 +35,11 @@ Army.init = |:,args|do
 end
 
 Army.addEnt = |:,ent|do
+	if ent.army == self then return end
+
+	-- ... or should I just assert ent.client == army.client?
+	self.client:addEnt(ent)
+
 	if ent.army then
 		ent.army:removeEnt(ent)
 	end
@@ -53,10 +58,10 @@ Army.addEnt = |:,ent|do
 	end
 end
 
--- removes ent from the army ents list
+-- removes ent from the .ents list
 -- doesn't give the items back.  you have to yourself.
 Army.removeEnt = |:,ent|do
-	assert(self.ents:find(ent))
+--assert(self.ents:findi(ent))
 	self.ents:removeObject(ent)
 	if ent == self.leader then
 		self.leader = self.ents[1]
@@ -143,7 +148,7 @@ Army.moveToStage = |:, destStage, destStandPos| do
 	end
 
 	local client = self.client
-	local view = client?.view
+	local view = client and client.view
 	local clientEnt = self.currentEnt or self.leader
 	if view and clientEnt then
 		view.destCenter:set(clientEnt.pos)
@@ -165,7 +170,7 @@ trace('turning', turnDirIndex)
 		ent.dirIndex += turnDirIndex
 		ent.dirIndex %= 4
 	end
-	local view = self?.client?.view
+	local view = self.client and self.client.view
 	if view then
 		view.angle += 90 * turnDirIndex
 		view.angle %= 360

@@ -352,6 +352,7 @@ trace(tstamp(), 'readfields() end')
 --trace('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
 			-- whats an indicator of the ent field existence?
 			if srcent.hpMax and srcent.hpMax > 0 then
+				srcent.client = self
 				srcent.gender = BattleEnt.genders[1+srcent.gender]
 
 				srcent.solid = 0 ~= 1 & srcent.solidHiddenVehicleFlags
@@ -435,16 +436,6 @@ assert.eq(self.armies[i], army)
 			trace("!!! DANGER !!! couldn't find the lead army in the army list")
 		end
 
-		-- TODO at this point if any created ents dont have an army thenn  they gotta be destroyed or the game crashes
-		for k,ent in pairs(entForIndex) do
-			if not ent.army then
-				trace('!!! DANGER !!! Loaded ent '..k..' was not attached to any army -- throwing it away')
-				-- we just inserted it so removing it should be no problem right...?
-				-- TODO rename table.removeObject to table.removeValue
-				ent.stage.ents:removeObject(ent)
-			end
-		end
-
 		self.backpack = table()
 		for _,entry in ipairs(o.backpack) do
 			if entry.item ~= 0xffff
@@ -466,26 +457,17 @@ assert.eq(self.armies[i], army)
 		gameState.currentPartyIndex = o.gameState[1].currentPartyIndex
 		for partyIndex=1,#self.armies do
 			local army = self.armies[partyIndex]
-			if partyIndex <= 4 then
-				local maxEntIndex = partyIndex == 4 and 16 or 4
+			if partyIndex <= gameState.maxArmies then
 				-- enumerate all valid partyCharIndexes <-> those should map to armies[].ents[]
-				local armyEntIndex = 1
-				for entIndex=1,maxEntIndex do
+				for entIndex=1,4 do
 					local charIndex = o.gameState[1]['partyCharIndexes_'..partyIndex..'_'..entIndex]
 					gameState.partyCharIndexes[partyIndex][entIndex] = charIndex
-					if charIndex < 16 then
-						gameState.characters[1+charIndex] = army.ents[armyEntIndex]
-print('assigning characters['..charIndex..'] =', army.ents[armyEntIndex].name, '(vs charstats', require'ff6.charstats'.charNames[1+charIndex], ')')
-						armyEntIndex += 1
-					end
---print('loading partyChartIndexes['..partyIndex..']['..entIndex..'] = '..charIndex, gameState.characters[1+charIndex])
 				end
 			end
 		end
 
-		-- this is saved from client.stage ... can we assert client.stage == gameState.currentStage ?
+		-- this is saved from client.stage
 		self.stage = o.gameState[1].stage > 0 and loadStage(o.gameState[1].stage, self) or nil
-		gameState.currentStage = self.stage
 
 		gameState.parentMapIndex =
 			o.gameState[1].parentMapIndex
@@ -504,10 +486,10 @@ print('Client.load: #client.armies', #self.armies)
 for i,army in ipairs(self.armies) do
 	print('Client.load: #client.armies['..i..'].ents', #self.armies[i].ents)
 end
-if not self.armies[5] then
-	print('Client.load: !!! DANGER !!! lost armies[5], the view-army')
-elseif #self.armies[5].ents == 0 then
-	print('Client.load: !!! DANGER !!! lost armies[5].ents[1], the view-entity')
+if not self.armies[gameState.maxArmies] then
+	print('Client.load: !!! DANGER !!! lost armies[gameState.maxArmies], the view-army')
+elseif #self.armies[gameState.maxArmies].ents == 0 then
+	print('Client.load: !!! DANGER !!! lost armies[gameState.maxArmies].ents[1], the view-entity')
 end
 
 	end
@@ -665,9 +647,9 @@ end
 		pushword(currentSaveVer, 'version')
 
 		-- then save units
-		local allEnts = table():append(self.armies:mapi(|army| army.ents):unpack())
+		local allEnts = self.ents
 		if #allEnts > Client.maxTeamSize then
-trace'!!! how did you get so many units in your team? !!!'
+trace('!!! how did you get so many units in your team? !!! only saving '..Client.maxTeamSize..' of your '..#allEnts..' ents')
 			allEnts = allEnts:sub(1, Client.maxTeamSize)
 		end
 		for i=1,Client.maxTeamSize do
@@ -798,7 +780,7 @@ trace'!!! how did you get so many units in your team? !!!'
 		-- [[
 		reportstructbegin('gameState', 1)
 
-		-- this is saved from client.stage, but loaded into both client.stage and gameState.currentStage
+		-- this is saved from client.stage, but loaded into both client.stage
 		local stage = self.stage
 		pushword(stage and stage!.index or 0, 'stage')
 
@@ -806,11 +788,14 @@ trace'!!! how did you get so many units in your team? !!!'
 		pushbyte(gameState.parentMapPos.x, 'parentMapPosX')
 		pushbyte(gameState.parentMapPos.y, 'parentMapPosY')
 
+		-- originally I just had lead swap to first
+		-- but for ff6 state I need to track lead in the party char # layer
 		pushbyte(gameState.currentPartyIndex, 'currentPartyIndex')
 
-		for partyIndex=1,4 do
-			local maxEntIndex = partyIndex == 4 and 16 or 4
-			for entIndex=1,maxEntIndex do
+		-- TODO add empty placeholders to armies
+		--  and then this will be redundant.
+		for partyIndex=1,gameState.maxArmies do
+			for entIndex=1,4 do
 --print('saving partyChartIndexes['..partyIndex..']['..entIndex..'] = '..gameState.partyCharIndexes[partyIndex][entIndex])
 				pushbyte(gameState.partyCharIndexes[partyIndex][entIndex], 'partyCharIndexes_'..partyIndex..'_'..entIndex)
 			end
@@ -850,14 +835,14 @@ print('Client.save: #client.armies', #self.armies)
 for i,army in ipairs(self.armies) do
 	print('Client.save: #client.armies['..i..'].ents', #self.armies[i].ents)
 end
-if not self.armies[5] then
-	print('Client.save: !!! DANGER !!! lost armies[5], the view-army')
-elseif #self.armies[5].ents == 0 then
-	print('Client.save: !!! DANGER !!! lost armies[5].ents[1], the view-entity')
+if not self.armies[gameState.maxArmies] then
+	print('Client.save: !!! DANGER !!! lost armies[gameState.maxArmies], the view-army')
+elseif #self.armies[gameState.maxArmies].ents == 0 then
+	print('Client.save: !!! DANGER !!! lost armies[gameState.maxArmies].ents[1], the view-entity')
 end
 -- TODO TODO
--- when view is lost. view.army still points to armies[5]
--- but armies[5].ents is empty, and its leader is nil
+-- when view is lost. view.army still points to armies[gameState.maxArmies]
+-- but armies[gameState.maxArmies].ents is empty, and its leader is nil
 
 -- TODO also warn if any characters sprites don't match their jobs (I think something in save() or load() is mixing these up...)
 

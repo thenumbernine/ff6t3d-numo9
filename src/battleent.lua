@@ -489,7 +489,7 @@ BattleEnt.stat = |:, statField| do
 	local baseValue = fv.value
 	for _,equipField in ipairs(self.equipFields) do
 		local equip = self[equipField]
-		local modifiers = equip?.calcUnitStat?[fv.statField]
+		local modifiers = equip and equip.calcUnitStat and equip.calcUnitStat[fv.statField]
 		if modifiers then
 			for _,modifier in ipairs(modifiers) do
 				-- option for modifier to return nil and opt out of modification
@@ -532,7 +532,8 @@ BattleEnt.addExp = |:,exp|do
 		self.hpMax += hpOnLevelUp[self.level-1] or 0
 		self.mpMax += mpOnLevelUp[self.level-1] or 0
 		for _,field in ipairs(self.equipFields) do
-			self[field]?.onLevelUp?(self)
+			local f = self[field]
+			if f and f.onLevelUp then f.onLevelUp(self) end
 		end
 	end
 	self.exp += exp
@@ -907,7 +908,7 @@ BattleEnt.canEquip = |:, field, item| do
 		return false
 	end
 
---trace('equipper job:', self.job?.name)
+--trace('equipper job:', self.job and self.job.name)
 	if not self.job then
 --trace('... has no job, cannot determine equipment -- failing')
 		return false
@@ -940,7 +941,9 @@ BattleEnt.checkEquip = |:| do
 		local curEquip = self[equipField]
 		if curEquip and not self:canEquip(equipField, curEquip) then
 			self:setEquip(equipField, nil)
-			self.army?.client:addItem(curEquip)
+			if self.army then
+				self.army.client:addItem(curEquip)
+			end
 		end
 	end
 end
@@ -981,14 +984,14 @@ BattleEnt.getAllSkills = |:| do
 		local skill = self[field]
 		if skill then unitSkills:insert(skill) end
 	end
-	if self.job?.primarySkill then
+	if self.job and self.job.primarySkill then
 		local skill = skills[self.job.primarySkill]
 		unitSkills:insert(skill)
 	end
 	-- duplicates possible?
 	return unitSkills:append(
 		table.mapi(
-			self.job?.innateSkills or {},
+			self.job and self.job.innateSkills or {},
 			|skillName| skills[skillName]
 		)
 	)
@@ -1147,10 +1150,12 @@ because if you set the characters there then they move out of place...
 --]]
 	if require 'ff6.event-env'.eventIsRunning() then return end
 
+	local army = self.army
+
 	if not (
 		-- if we're not the selected army ...
-		self.army.client
-		and self.army.client.army == self.army
+		army.client
+		and army.client.army == army
 	) then
 		-- TODO move to Entity so NPCs can use this
 		if self.wanderIdle
@@ -1173,11 +1178,11 @@ because if you set the characters there then they move out of place...
 			end
 		end
 	else
-		local leader = self.army.leader
+		local leader = army.leader
 		if leader ~= self then
-			local i = self.army.ents:findi(self)
+			local i = army.ents:findi(self)
 			assert.gt(i, 1)
-			local followme = assert(self.army.ents[i-1])
+			local followme = assert(army.ents[i-1])
 
 			if self.followFirst == self.followLast then
 				-- just started following?
@@ -1281,7 +1286,7 @@ BattleEnt.checkForBattleByProximity=|:, searchRadius|do
 		then
 			local dist = ipos:distL1(e.standPos)
 			if dist <= searchRadius then
-				closeEnts ??= table()
+				closeEnts = closeEnts or table()
 				closeEnts:insert(e)
 			end
 		end
@@ -1344,8 +1349,8 @@ BattleEnt.setJob = |:, job| do
 	self.job = job
 
 	self.anim = anims![job.sprite]
-	self.palette = job.palette ?? self.palette
-	self.paletteOffset = job.paletteOffset ?? self.paletteOffset
+	self.palette = job.palette or self.palette
+	self.paletteOffset = job.paletteOffset or self.paletteOffset
 
 	self:checkEquip()
 	self:checkAttributes()

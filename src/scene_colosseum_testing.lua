@@ -55,7 +55,7 @@ local makeGoodNPC = |stage, canStands|do
 				job = table.pickRandom(jobs),
 				onAct = BattleEnt.recruitableOnAct,
 				army = Army{
-					affiliation = 'good',	-- TODO more affiliations than this, like teams
+					affiliation = 'good',		-- TODO more affiliations than this, like teams
 					client = ClientAbs(),		-- dummy client for battle-able NPCs
 				},
 			}

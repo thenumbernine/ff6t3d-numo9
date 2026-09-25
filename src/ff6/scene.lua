@@ -32,26 +32,19 @@ scene.startClient = |:, client, loaded|do
 	if not loaded then
 
 		-- init stage
-		gameState.currentStage = Stages.loadStage(Stages.stageIndexForName!["generated maps #5"])
-		client.stage = gameState.currentStage
+		client.stage = Stages.loadStage(Stages.stageIndexForName!["generated maps #5"])
 
 		-- TODO
 		-- *) no more default army in client
-		-- *) ents don't need to be in an army
-		-- *) client has its own master ent list
-		-- *) ents don't need to be in a stage
 		-- *) ents get alignment, and armies, and clients, and that's hierarchy of determining alignment
 		client.armies = table()
 
-		-- also make dummy armies.
-		-- 1-3 is typical 1-3
-		-- 4 is for characters (on dummy-stage only)
-		-- 5 is for the view entity (same stage as the lead stage)
-		for i=1,5 do
+		-- also make parties.
+		for i=1,gameState.maxArmies do
 			local Army = require 'army'
 			local army = Army{
-				affiliation = 'good',
 				client = client,
+				affiliation = 'good',
 				-- don't set client tho, cuz that is atm tied to party-follow stuff, and don't do that? idk, it's a mess wip
 				hidden = true,
 				noSplitting = true,
@@ -63,26 +56,14 @@ assert.eq(army, client.armies[i])
 		client.army = client.armies[gameState.currentPartyIndex]
 		client.army.hidden = false
 
-		gameState.view = BattleEnt{	-- BattleEnt just so it can go in an army, just so it can have a stage, just so client can have a stage ...
-			stage = client.stage,
-			name = 'view',
-			standPos = vec3(0, 0, -1),
-			dirIndex = 0,
-			army = client.armies[5],
-			hidden = true,
-			anim = anims.imp,
-		}
-		-- TODO dist and alt, but they are now based on zoomParam...
-		client.view.manual = true
-
 		-- how to even handle view-as-ent ...
 		for i=0,15 do
-			gameState.characters[1+i] = BattleEnt{
+			local ent = BattleEnt{
+				client = client,
 				stage = client.stage,
 				name = '??????',
 				standPos = vec3(0, 0, -1),
 				dirIndex = 0,
-				army = client.armies[4],
 				-- match init jobs by the anim names
 				job = select(2, table.findi(jobs, nil, |j| do
 					assert.type(j.sprite, 'string')
@@ -90,13 +71,26 @@ assert.eq(army, client.armies[i])
 					return j.sprite == anims![1+i].name
 				end)),
 			}
+			assert.eq(ent, client.ents[1+i])
 			-- should we start all characters invisible, or just the party characters?
-			gameState.characters[1+i].scriptDeleted = true
+			client.ents[1+i].scriptDeleted = true
 			-- intro script, vicks and wedge are created before the intro even starts
 			-- so if they're not also invisible then they'll be in the intro script
-			gameState.characters[1+i].hidden = true
+			client.ents[1+i].hidden = true
 		end
-		gameState.client.armies[4].leader = gameState.client.armies[4].ents[1]
+
+		gameState.view = BattleEnt{	-- BattleEnt just so it can go in an army, just so it can have a stage, just so client can have a stage ...
+			client = client,
+			stage = client.stage,
+			name = 'view',
+			standPos = vec3(0, 0, -1),
+			dirIndex = 0,
+			hidden = true,
+			anim = anims.imp,
+		}
+		assert.eq(gameState.view, client.ents[17])
+		-- TODO dist and alt, but they are now based on zoomParam...
+		client.view.manual = true
 
 		-- reset these here
 		eventEnv.eventVars = range(0,7):mapi(|i| (0, i)):setmetatable(nil)
@@ -157,14 +151,10 @@ assert.eq(army, client.armies[i])
 print('loaded...')
 --print('gameState.currentPartyIndex', gameState.currentPartyIndex)
 print('stage', client.stage.name)
-		for i=#client.armies,6,-1 do
-			assert.len(client.armies[i], 0)
-			client.armies[i] = nil
-		end
 for i,army in ipairs(client.armies) do
 	print('scene.load, #armies['..i..'].ents', #army.ents)
 end
-		assert.len(client.armies, 5)
+		assert.len(client.armies, gameState.maxArmies)
 
 		for partyIndex,army in ipairs(client.armies) do
 			army.hidden = partyIndex ~= gameState.currentPartyIndex
@@ -179,9 +169,7 @@ for i,army in ipairs(client.armies) do
 	print('#client.armies['..i..'].ents', #client.armies[i].ents)
 end
 
-print('gameState', gameState)
-		gameState.view = client.armies[5].ents[1]
-print('gameState.view', gameState.view)
+		gameState.view = client.ents![17]
 		gameState.view.hidden = true
 
 		eventEnv.fadeAmount = 0
@@ -245,7 +233,7 @@ scene.updateClient = |:, client|do
 				gameState.view:setStandPos(leader.standPos:unpack())
 				-- the non-leaders should copy position over as well?
 				for indexInParty=leaderIndexInParty+1,#gameState.mapPartyChars do
-					local ch = gameState.characters[1+gameState.mapPartyChars[indexInParty]]
+					local ch = gameState.gameState.client.ents[1+gameState.mapPartyChars[indexInParty]]
 					if ch and ch.hidden then
 						ch:setPos(leader.pos)
 					end
@@ -283,7 +271,7 @@ scene.updateClient = |:, client|do
 			-- if there's hidden ents in the party then they should follow the leader
 			local leader = gameState.mapPartyChars
 			and #gameState.mapPartyChars > 0
-			and gameState.characters[1+gameState.mapPartyChars[1]]
+			and gameState.gameState.client.ents[1+gameState.mapPartyChars[1]]
 
 			-- manual update view until I do this in client.lua ...
 			-- wait when will the gameState.view not exist?
@@ -311,7 +299,7 @@ scene.updateClient = |:, client|do
 			if leader and gameState.mapPartyChars then
 				-- the non-leaders should copy position over as well?
 				for indexInParty=2,#gameState.mapPartyChars do
-					local ch = gameState.characters[1+gameState.mapPartyChars[indexInParty]]
+					local ch = gameState.gameState.client.ents[1+gameState.mapPartyChars[indexInParty]]
 					if ch and ch.hidden then
 						ch:setPos(leader.pos)
 					end

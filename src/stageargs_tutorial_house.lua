@@ -91,11 +91,6 @@ stageArgs:insert{
 		local gameState = {}
 
 
-		-- TODO make a proper NPC
-		local npcArmy =  Army{
-			affiliation = 'good',
-			client = ClientAbs(),
-		}
 		local NPC = |args|do
 			--args.job ??= jobs.Dancer -- mog for now
 			args.anim ??= anims.scholar
@@ -105,7 +100,6 @@ stageArgs:insert{
 			args.palette = paletteBlobIndexForName!['Characters #1'] + (paletteIndex >> 4)
 			args.paletteOffset = (paletteIndex & 0xf) << 4
 
-			args.army = npcArmy
 			-- TODO make a proper NPC non-battle-entity class that can walk and talk
 			-- or make battle a behavior/component
 			return BattleEnt(args)
@@ -248,7 +242,6 @@ BattleEnt{
 	standPos = map104pos(109, 49, 0),
 	--palette=0,
 	job = jobs.Ghost,
-	army = npcArmy,
 	dirIndex = getDirFromFF6(2),
 	wanderIdle = true,
 	walkSpeed = getWalkSpeedFromFF6(1),

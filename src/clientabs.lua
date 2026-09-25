@@ -17,6 +17,9 @@ ClientAbs.gold = 0
 ClientAbs.init = |:, args|do
 	args ??= {}
 
+	-- .ents is all ents, some outside of armies now
+	self.ents = table()
+
 	-- .army is your current army
 	-- .armies[] is all your armies
 	self.armies = table()
@@ -26,6 +29,25 @@ ClientAbs.init = |:, args|do
 
 	if args.items then self:addItems(args.items) end
 	self.gold = args.gold
+end
+
+ClientAbs.addEnt = |:,ent|do
+	if ent.client == self then return end
+
+	if ent.client then
+		ent.client:removeEnt(ent)
+	end
+
+	ent.client = self
+
+	self.ents:insert(ent)
+end
+
+-- removes ent from the .ents list
+ClientAbs.removeEnt = |:,ent|do
+--assert(self.ents:findi(ent))
+	self.ents:removeObject(ent)
+	ent.client = nil
 end
 
 ClientAbs.addItems = |:, items|do

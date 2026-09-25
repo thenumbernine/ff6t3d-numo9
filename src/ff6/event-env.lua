@@ -80,7 +80,7 @@ scriptStopUserControl = ||do
 	gameState.userControl = false
 	client.view.manual = true
 	gameState.refreshClientControl()
-	for _,ent in ipairs(gameState.characters) do
+	for _,ent in ipairs(client.ents) do
 		-- reset walk speed ...
 		ent.walkSpeed = 3.25
 		-- reset all our animations before entering into script
@@ -106,7 +106,7 @@ scriptStartUserControl = ||do
 	--gameState.screenLocked = false
 	gameState.refreshClientControl()
 	--]]
-	for _,ent in ipairs(gameState.characters) do
+	for _,ent in ipairs(client.ents) do
 		-- reset walk speed ...
 		ent.walkSpeed = 3.25
 		-- reset all our animations before entering into script
@@ -142,15 +142,15 @@ objects:
 --]]
 getObj = |objIndex| do
 	if objIndex < 16 then
-		local ch = gameState.characters[1+objIndex]
+		local ch = gameState.client.ents[1+objIndex]
 		if not ch then error("failed to find character "..objIndex) end
 		return ch
 	end
 	if objIndex < 48 then
 --print('getting NPCs', objIndex-16)
---print('currentStage has', #gameState.currentStage.npcs)
+--print('stage has', #gameState.client.stage.npcs)
 		local charIndex = 1 + objIndex - 16
-		local ch = gameState.currentStage.npcs[charIndex]
+		local ch = gameState.client.stage.npcs[charIndex]
 		--if not ch then error("failed to find obj "..objIndex.." == npc "..charIndex) end
 		return ch
 	end
@@ -172,7 +172,7 @@ getObj = |objIndex| do
 --print("!!! getting empty party slot! obj "..objIndex.." partyCharIndex "..partyCharIndex.." charIndex "..charIndex)
 			return
 		end
-		local ch = gameState.characters[1+charIndex]
+		local ch = gameState.client.ents[1+charIndex]
 		if ch == nil then error("failed to find obj "..objIndex.." partyCharIndex "..partyCharIndex.." charIndex "..charIndex) end
 		return ch
 	end
@@ -181,7 +181,7 @@ end
 
 charResetStats = |charIndex, statsIndex|do
 print('charResetStats', charIndex, statsIndex)
-	local char = gameState.characters![1+charIndex]
+	local char = gameState.client.ents![1+charIndex]
 	local stats = charBaselineStats![1+statsIndex]
 	for k,v in pairs(stats) do
 		-- TODO setters? for jobs?
@@ -205,25 +205,15 @@ errors if the party is full
 --]]
 charSetParty = |charIndex, partyIndex|do
 print('charSetParty', charIndex, partyIndex)
-	if partyIndex == 0 then partyIndex = 4 end	-- make 1-based index and 1:1 with .armies[]
-
-	assert.ge(partyIndex, 1)	-- 1-3 = used parties
-	assert.le(partyIndex, 4)	-- 4 = party of unused characters
+	assert.ge(partyIndex, 0)	-- 1-7 = used parties
+	assert.le(partyIndex, gameState.maxArmies)
 	if charIndex == 255 then return end
-	local char = gameState.characters![1+charIndex]
+	local char = gameState.client.ents![1+charIndex]
 	-- remove from all
 	for i,p in pairs(gameState.partyCharIndexes) do
 		for j=1,#p do
 			if p[j] == charIndex then
-				--[[ only keep party #4 compact
-				if i == 4 then
-					table.remove(p, j)
-					table.insert(p, 255)
-				else
-					p[j] = 255
-				end
-				--]]
-				-- [[ keep all compact?
+				-- keep all compact?
 				-- this is because
 				-- at the narshe-locke intro,
 				-- it adds locke then removes terra, vicks, wedge)
@@ -233,16 +223,11 @@ print('charSetParty', charIndex, partyIndex)
 				-- ... and that makes it so the next objSetVisible 50/51/52 false makes Locke invisible
 				table.remove(p, j)
 				table.insert(p, 255)
-				--]]
 			end
 		end
 	end
-	-- move the char ent to its individual army
-	local charArmy = gameState.client.armies![4]
-	charArmy:addEnt(char)
 
-	-- TODO, if we put all our party ents in other groups then this will be a group without a leader......
-	charArmy.leader = charArmy.ents[1]
+	if partyIndex == 0 then return end
 
 	-- add to party
 	local p = gameState.partyCharIndexes![partyIndex]
@@ -252,37 +237,14 @@ print('charSetParty', charIndex, partyIndex)
 			p[j] = charIndex
 			-- set ent to party-army
 			-- TODO ... what positions?  char prev pos? party leader pos?
-			char:moveToStage(gameState.currentStage, char.standPos)
-			-- otherwise for partyIndex==4 it should already be there
+			char:moveToStage(gameState.client.stage, char.standPos)
+			-- otherwise for partyIndex==0 it should already be there
 			goto done
 		end
 	end
 	error("failed to move char "..charIndex.." to party "..partyIndex)
 
 ::done::
-
-	--  don't trust army to line up,
-	-- instead rebuild army.ents to match partyCharIndexes[partyIndex]
-	local partyArmy = gameState.client.armies![partyIndex]
-	-- assume the ents in partyArmy are all in characters[]
-	-- remove all this party's characters
-	for _,i in ipairs(p) do
-		if i ~= 255 then
-			local ch = gameState.characters[1+i]
-			ch.army?:removeEnt(ch)
-			assert.eq(ch.army, nil)
-		end
-	end
-	assert.eq(#partyArmy.ents, 0)
-	partyArmy.leader = nil
-	-- add them to the party army
-	for _,i in ipairs(p) do
-		if i ~= 255 then
-			local ch = gameState.characters[1+i]
-			partyArmy:addEnt(ch)
-		end
-	end
-	if #partyArmy.ents > 0 then assert.eq(partyArmy.leader, partyArmy.ents[1]) end
 
 	-- [[
 	-- everything8215/ff6/src/field/event.asm EventCmd_3f
@@ -291,23 +253,6 @@ print('charSetParty', charIndex, partyIndex)
 	-- `lda...; and #$e0; ora $1a; sta ...;`
 	-- looks like it preserves #$c0 hidden and active flags
 	--]]
-
-	-- somewhere in here things are going out of sync ...
-	-- so I'll refresh the partyCharIndexes[4] here ...
-	do
-		local partyIndex = 4
-		local unusedPartyIndexes = gameState.partyCharIndexes[partyIndex]
-		for i=1,#unusedPartyIndexes do unusedPartyIndexes[i] = nil end
-		local entArmy = gameState.client.armies[partyIndex]
-		for entArmyIndex,oent in ipairs(entArmy.ents) do
-			local charIndex = gameState.characters:findi(oent)	-- 1-based
-			assert(charIndex, "found a ent in army that wasn't a character...")
-			unusedPartyIndexes[entArmyIndex] = charIndex-1
-		end
-		for i=#unusedPartyIndexes+1,16 do
-			unusedPartyIndexes[i] = 255
-		end
-	end
 end
 
 -- TODO how is this different from objSetName?
@@ -400,8 +345,8 @@ end
 
 -- what was I using this for?
 local charEntGetIndex=|e|(
-	 (gameState.characters:findi(e)
-		or error("couldn't find army ent in characters...")
+	 (gameState.client.ents:findi(e)
+		or error("couldn't find army ent in client.ents...")
 	)-1
 )
 
@@ -420,7 +365,7 @@ setCharSwitchFlags=|cond|do
 	elseif cond == 0xdf then
 	--0xdf = all characters that are currently active objects.
 		for i=0,15 do
-			mapFlagSet(mapFlagIndex.charSwitchFlags+i, not gameState.characters[1+i]?.scriptDeleted, true)
+			mapFlagSet(mapFlagIndex.charSwitchFlags+i, not gameState.client.ents[1+i]?.scriptDeleted, true)
 		end
 	elseif cond == 0xe0 then
 	--0xe0 = all initialied characters (name, properties, etc)
@@ -442,7 +387,7 @@ setCharSwitchFlags=|cond|do
 		end
 	elseif cond == 0xe3 then
 	--0xe3 = all characters in all parties
-		for i=1,3 do
+		for i=1,gameState.maxArmies do
 			for _,charIndex in ipairs(gameState.partyCharIndexes[i]) do
 				if charIndex ~= 255 then
 					mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
@@ -800,10 +745,10 @@ end
 
 objSetPos = |objIndex, x, y|do
 print('objSetPos', objIndex, x, y)
-	if not gameState.currentStage then
+	if not gameState.client.stage then
 		print("!!! WARNING !!! objSetPos can't y-flip without a stage")
 	else
-		y = gameState.currentStage.size.y - 1 - y
+		y = gameState.client.stage.size.y - 1 - y
 	end
 	local obj = getObj(objIndex)
 	if not obj then return end
@@ -1547,8 +1492,8 @@ openShopMenu = |shopIndex|do
 		-- either not a royal shop
 		if not shop.modRoyalsOnly
 		-- or if we have sabin or edgar
-		or client.army.ents:findi(gameState.characters[5])
-		or client.army.ents:findi(gameState.characters[6])
+		or client.army.ents:findi(client.ents[5])
+		or client.army.ents:findi(client.ents[6])
 		then
 			modifier = shop.modifier
 		end

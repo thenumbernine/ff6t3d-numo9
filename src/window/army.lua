@@ -43,6 +43,7 @@ ArmyWindow.refresh = |:|do
 				client.army = army
 				--[[ winstack per client, just refresh the menu
 				-- winstack per army, don't close anything
+				-- or TODO close out current window at least and just go back to main menu?
 				self.partyWin.currentLine = 1
 				self.partyWin:refresh()
 				self.currentLine = 1

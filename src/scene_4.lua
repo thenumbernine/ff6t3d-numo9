@@ -29,7 +29,6 @@ scene_4.startClient = |:, client|do
 		job = jobs.BlackMage,
 	}
 
-	local vicksArmy = Army{affiliation='good', client=ClientAbs()}
 	local vicks = BattleEnt(table.union({},
 		charBaselineStats[33],
 		{
@@ -40,11 +39,10 @@ scene_4.startClient = |:, client|do
 			vehicle = 'magitek',
 			standPos = vec3(7, 0, 8),
 			dirIndex = 1,
-			army = vicksArmy,
+			affiliation = 'good',
 		}
 	))
 
-	local wedgeArmy = Army{affiliation='good', client=ClientAbs()}
 	local wedge = BattleEnt(table.union({},
 		charBaselineStats[34],
 		{
@@ -55,7 +53,7 @@ scene_4.startClient = |:, client|do
 			vehicle = 'magitek',
 			standPos = vec3(5, 0, 8),
 			dirIndex = 1,
-			army = wedgeArmy,
+			affiliation = 'good',
 		}
 	))
 
@@ -108,8 +106,8 @@ Move out!]]
 
 	self.stage = loadStage(stageIndexForName!["Narshe - Intro"])	-- stageArgs[24].exitBorderDestStageIndex
 	client.army:moveToStage(self.stage, vec3(38, 0, 1))			-- stageArgs[24].exitBorderDestPos
-	vicksArmy:moveToStage(self.stage, vec3(37, 0, 1))
-	wedgeArmy:moveToStage(self.stage, vec3(39, 0, 1))
+	vicks:moveToStage(self.stage, vec3(37, 0, 1))
+	wedge:moveToStage(self.stage, vec3(39, 0, 1))
 	terra:look'N'
 	vicks:look'N'
 	wedge:look'N'
@@ -146,8 +144,8 @@ Forward!
 	vicks:setStandPos(38, 23, 2)
 	wedge:setStandPos(38, 23, 2)
 
-	client.army:mergeArmy(vicksArmy)
-	client.army:mergeArmy(wedgeArmy)
+	client.army:addEnt(vicks)
+	client.army:addEnt(wedge)
 
 	client.canTurnCamera = true
 	client.canControlLeader = true
