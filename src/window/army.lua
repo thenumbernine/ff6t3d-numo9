@@ -54,50 +54,52 @@ ArmyWindow.refresh = |:|do
 	end
 	-- TODO how about a window for alll armies, not just current army?
 	for _,ent in ipairs(army.ents) do
-		lines:insert{
-			text = ent.name,
-			onMove = ||do
-				self.statWin.ent = ent
-				self.statWin:refresh()
-			end,
-			onSelect = ||do
-				local UnitWindow = require 'window.unit'
-				UnitWindow{
-					client = client,
-					ent = ent,
-					armyWin = self,
-					partyWin = self.partyWin,
-					statWin = self.statWin,
-					pos = self.border.min + 1,
-				}
-			end,
-			onDraw = |line, x, y, sel|do
-				drawJob(
-					ent.job,
-					self.border.min.x << 3,
-					y + 8,
-					sel and 'cheer' or 'stand',
-					ent.palette,
-					ent.paletteOffset
-				)
-			end,
-		}
+		if ent then
+			lines:insert{
+				text = ent.name,
+				onMove = ||do
+					self.statWin.ent = ent
+					self.statWin:refresh()
+				end,
+				onSelect = ||do
+					local UnitWindow = require 'window.unit'
+					UnitWindow{
+						client = client,
+						ent = ent,
+						armyWin = self,
+						partyWin = self.partyWin,
+						statWin = self.statWin,
+						pos = self.border.min + 1,
+					}
+				end,
+				onDraw = |line, x, y, sel|do
+					drawJob(
+						ent.job,
+						self.border.min.x << 3,
+						y + 8,
+						sel and 'cheer' or 'stand',
+						ent.palette,
+						ent.paletteOffset
+					)
+				end,
+			}
 
-		-- insert a blank row after our current row
-		-- use its onDraw for drawing sprite
-		-- honestly maybe I should put onDraw on the current line for the party member
-		lines:insert{
-			text = ' Level: '..tostring(ent.level),
-			cantSelect = true,
-		}
-		lines:insert{
-			text = ' HP: '..tostring(ent.hp)..'/'..tostring(ent.hpMax),
-			cantSelect = true,
-		}
-		lines:insert{
-			text = ' MP: '..tostring(ent.mp)..'/'..tostring(ent.mpMax),
-			cantSelect = true,
-		}
+			-- insert a blank row after our current row
+			-- use its onDraw for drawing sprite
+			-- honestly maybe I should put onDraw on the current line for the party member
+			lines:insert{
+				text = ' Level: '..tostring(ent.level),
+				cantSelect = true,
+			}
+			lines:insert{
+				text = ' HP: '..tostring(ent.hp)..'/'..tostring(ent.hpMax),
+				cantSelect = true,
+			}
+			lines:insert{
+				text = ' MP: '..tostring(ent.mp)..'/'..tostring(ent.mpMax),
+				cantSelect = true,
+			}
+		end
 	end
 	self:setLines(lines)
 end

@@ -477,7 +477,7 @@ local formationBattle = gameState.formationBattle := |formationIndex|do
 	local leader = army?.leader
 	if leader then
 		for _,e in ipairs(army.ents) do
-			if e ~= leader then
+			if e and e ~= leader then
 				e:setPos(
 					leader.pos
 					+ vec3(
@@ -798,9 +798,11 @@ end
 		-- set on the leader?
 		-- set on the whole party?
 		for _,e in ipairs(client.army.ents) do
-			--e.vehicle?
-			e.eventVehicle = setMapVehicleNames[args.vehicle]
-			e.vehicleHideRider = false	-- right?
+			if e then
+				--e.vehicle?
+				e.eventVehicle = setMapVehicleNames[args.vehicle]
+				e.vehicleHideRider = false	-- right?
+			end
 		end
 		-- but don't clear airship/raft here, because too often in the script it'll set vehicle then setmap (without vehicle)
 	end

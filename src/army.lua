@@ -5,6 +5,9 @@ local Army = class()
 
 Army.init = |:,args|do
 	args ??= {}
+
+	-- list of ents in this army
+	-- I will allow padding with 'false' for empty spaces i.e. FF6 party char==255
 	self.ents = table()
 
 	-- ok winstack is for clients, but I'm going to make it per-client per-army,
@@ -29,7 +32,11 @@ Army.init = |:,args|do
 
 	if args.ents then
 		for _,ent in ipairs(args.ents) do
-			self:addEnt(ent)
+			if ent == false then
+				table.insert(self.ents, ent)	-- allow padding
+			else
+				self:addEnt(ent)
+			end
 		end
 	end
 end
@@ -64,7 +71,13 @@ Army.removeEnt = |:,ent|do
 --assert(self.ents:findi(ent))
 	self.ents:removeObject(ent)
 	if ent == self.leader then
-		self.leader = self.ents[1]
+		for i=1,#self.ents do
+			local leader = self.ents[i]
+			if leader then
+				self.leader = leader
+				break
+			end
+		end
 		if not self.leader then
 			-- TODO should I delete here?
 			-- nah cuz army might have items that the client wants
@@ -78,14 +91,19 @@ end
 Army.deleteAll = |:|do
 	assert(not self.battle, "i don't have deleting armies mid-battle done yet")
 	for i = #self.ents,1,-1 do
-		self.ents[i]:delete()
+		local ent = self.ents[i]
+		if ent then
+			ent:delete()
+		end
 	end
 end
 
 Army.mergeArmy = |:,army|do
 	assert.ne(army, self)
 	for _,ent in ipairs(army.ents) do
-		self:addEnt(ent)
+		if ent then
+			self:addEnt(ent)
+		end
 	end
 
 	-- last remove the other army from any clients it might have
@@ -127,24 +145,31 @@ Army.endBattle = |:|do
 end
 Army.hasLost = |:|do
 	for _,ent in ipairs(self.ents) do
-		if not ent:countsTowardsLose() then
+		if ent and not ent:countsTowardsLose() then
 			return false
 		end
 	end
 	return true
 end
 
+Army.getAffiliation = |:|
+	self.affiliation
+	or (self.client and self.client.affiliation)
+
 Army.isFriends = |:, otherArmy| do
-	-- no affiliation == everyone is your enemy ... right?
+	-- no affiliation == everyone is your enemy ... ?
 	if not self.affiliation then return false end
-	if self.affiliation ~= otherArmy?.affiliation then return false end
+	if not otherArmy then return false end
+	if self:getAffiliation() ~= otherArmy:getAffiliation() then return false end
 	return true
 end
 
 Army.moveToStage = |:, destStage, destStandPos| do
 --trace('Army.moveToStage', destStandPos)
 	for _,ent in ipairs(self.ents) do
-		ent:moveToStage(destStage, destStandPos)
+		if ent then
+			ent:moveToStage(destStage, destStandPos)
+		end
 	end
 
 	local client = self.client
@@ -167,8 +192,10 @@ end
 Army.turnView = |:, turnDirIndex| do
 trace('turning', turnDirIndex)
 	for _,ent in ipairs(self.ents) do
-		ent.dirIndex += turnDirIndex
-		ent.dirIndex %= 4
+		if ent then
+			ent.dirIndex += turnDirIndex
+			ent.dirIndex %= 4
+		end
 	end
 	local view = self.client and self.client.view
 	if view then
@@ -183,7 +210,9 @@ end
 Army.getEncounterRate = |:|do
 	local rate = {value=1}
 	for _,ent in ipairs(self.ents) do
-		ent:getEncounterRate(rate)
+		if ent then
+			ent:getEncounterRate(rate)
+		end
 	end
 	return rate.value
 end

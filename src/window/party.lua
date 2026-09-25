@@ -21,7 +21,7 @@ PartyWindow.refresh = |:|do
 		if not army.hidden then
 			local padding = (' '):rep(9)
 			lines:insert{
-				text = padding..table(army.ents):sub(1,2):mapi(|e| e.name):concat' ',
+				text = padding..table(army.ents):sub(1,2):mapi(|e| e and e.name or ''):concat' ',
 				onMove = ||do
 					self.currentArmy = army
 				end,
@@ -35,19 +35,21 @@ PartyWindow.refresh = |:|do
 				end,
 				onDraw = |line, x, y, sel|do
 					for i,ent in ipairs(army.ents) do
-						drawJob(
-							ent.job,
-							((self.border.min.x - 2) << 3) + (i << 4) + ((armyIndexOffset & 1) << 3) + 8,
-							y,
-							sel and 'cheer' or 'stand',
-							ent.palette,
-							ent.paletteOffset
-						)
+						if ent then
+							drawJob(
+								ent.job,
+								((self.border.min.x - 2) << 3) + (i << 4) + ((armyIndexOffset & 1) << 3) + 8,
+								y,
+								sel and 'cheer' or 'stand',
+								ent.palette,
+								ent.paletteOffset
+							)
+						end
 					end
 				end,
 			}
 			lines:insert{
-				text = padding..' '..table(army.ents):sub(3):mapi(|e| e.name):concat' ',
+				text = padding..' '..table(army.ents):sub(3):mapi(|e| e and e.name or ''):concat' ',
 				cantSelect = true,
 			}
 		end

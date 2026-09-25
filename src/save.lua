@@ -302,9 +302,8 @@ trace(tstamp(), 'readfields() end')
 		end
 		for _,army in ipairs(o.armies) do
 			for i,e in ipairs(army.ents) do
-				if e.ent == 0xff then army.ents[i] = {} end
+				if e.ent == 0xff then army.ents[i] = false end
 			end
-			if army.leader == 0xff then army.leader = nil end
 		end
 
 --trace(getfenv(0).require'ext.tolua'(o))
@@ -396,40 +395,26 @@ trace(tstamp(), 'readfields() end')
 
 		local armiesForIndex = {}
 		for i,srcarmy in ipairs(o.armies) do
-			local entsForThisArmy = {}
+			local entsForThisArmy = table()
+			local leader
 			for j,srcent in ipairs(srcarmy.ents) do
 				if srcent.ent then
 					local e = entForIndex[srcent.ent]
 --print('setting army '..i..' ent '..j..' to entForIndex '..srcent.ent, e)
-					entsForThisArmy[j-1] = e
-				end
-			end
-			do--if next(entsForThisArmy) then
-				local leader
-				if not srcarmy.leader then
-					if next(entsForThisArmy) then
-						trace("!!! DANGER !!! team "..i.." leader didn't appear in the army")
-					end
+					entsForThisArmy:insert(e or false)
+					leader = leader or e
 				else
-					leader = entsForThisArmy[srcarmy.leader]
-					if not leader then
-						trace("!!! DANGER !!! team "..i.." invalid leader")
-					end
+					entsForThisArmy:insert(false)
 				end
-				if not leader then
-					leader = select(2, next(entsForThisArmy))
-				end
-
-				-- make army
-				local army = Army{
-					client = self,
-					affiliation = 'good',	-- TODO move affiliation to client
-					ents = table.values(entsForThisArmy),
-					leader = leader,
-				}
-assert.eq(self.armies[i], army)
-				armiesForIndex[i-1] = army
 			end
+			-- make army
+			local army = Army{
+				client = self,
+				affiliation = 'good',
+				ents = leader and entsForThisArmy or {},	-- if none were found then just use empty, ditch padding (for sake of non vanilla game)
+			}
+assert.eq(self.armies[i], army)
+			armiesForIndex[i-1] = army
 		end
 		self.army = armiesForIndex[o.leadArmy]
 		if not self.army then
@@ -738,7 +723,6 @@ trace('!!! how did you get so many units in your team? !!! only saving '..Client
 					pushbyte(-1, 'ent')
 					reportstructend('ents')
 				end
-				pushbyte(-1, 'leader')
 			else
 				-- army unit indexes in client ent list
 				for j=1,Client.maxArmySize do
@@ -750,9 +734,6 @@ trace('!!! how did you get so many units in your team? !!! only saving '..Client
 					pushbyte(index, 'ent')
 					reportstructend('ents')
 				end
-				-- leader index in army
-				local index = (army.ents:findi(army.leader) or 0) - 1
-				pushbyte(index, 'leader')
 			end
 			reportstructend'armies'
 		end

@@ -128,10 +128,12 @@ scene.start = |:| do
 			if 'Yes' == client:prompt({'Yes', 'No'}, 'Change magitech status?') then
 				local srcMagitek = client.army.leader.vehicle == 'magitek'
 				for _,e in ipairs(client.army.ents) do
-					if srcMagitek then
-						e.vehicle = nil
-					else
-						e.vehicle = 'magitek'
+					if e then
+						if srcMagitek then
+							e.vehicle = nil
+						else
+							e.vehicle = 'magitek'
+						end
 					end
 				end
 			end
@@ -161,10 +163,12 @@ scene.start = |:| do
 
 				-- warp client team to colosseum
 				for i,ent in ipairs(client.army.ents) do
-					local dest = vec3(30+i, 47, 0)
-					ent.standPos:set(dest:unpack())
-					ent.pos:set((dest + .5):unpack())
-					ent:setStandPos(dest:unpack())
+					if ent then
+						local dest = vec3(30+i, 47, 0)
+						ent.standPos:set(dest:unpack())
+						ent.pos:set((dest + .5):unpack())
+						ent:setStandPos(dest:unpack())
+					end
 				end
 
 				-- start battle

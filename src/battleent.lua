@@ -1440,7 +1440,7 @@ BattleEnt.recruitableOnAct = |ent, otherEnt, client| do
 				if #client.army.ents >= 4 then
 					client:dialog"Sorry, your party is full."
 				else
-					local totalPlayerEnts = client.armies:mapi(|army| #army.ents):sum()
+					local totalPlayerEnts = client.armies:mapi(|army| #army.ents:filteri(|e|e)):sum()
 					if totalPlayerEnts >= Client.maxTeamSize then
 						client:dialog("Sorry, "..totalPlayerEnts.." is too many mouths to feed.")
 					else

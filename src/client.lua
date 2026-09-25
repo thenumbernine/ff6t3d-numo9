@@ -448,7 +448,7 @@ Client.update = |:|do
 					self.army = army
 					-- let non-leaders follow.  this might mess up scripts, but meh:
 					for _,e in ipairs(army.ents) do
-						e.hidden = false
+						if e then e.hidden = false end
 					end
 					return true
 				end
@@ -715,7 +715,10 @@ Client.render = |:|do
 	cls(nil, true)
 
 	local clientEnt = self.army.currentEnt or self.army.leader
-	local stage = clientEnt and clientEnt.stage or (scene and scene.stage)	-- TODO make this :getStage()
+	local stage = clientEnt and clientEnt.stage
+		or self.stage
+		or (scene and scene.stage)	-- should I use scene.stage?
+
 	if not view.manual and clientEnt then
 		-- if we're running an event
 		-- and it requested partySetChars() as to who (mid-event) the view should track
@@ -961,27 +964,29 @@ Client.render = |:|do
 			txt('army['..i..'] = {')
 			local sep = ''
 			for j,ent in ipairs(army.ents) do
-				txt(sep)
-				sep = ', '
-				if gameState.view == ent then
-					txt'view'
-				else
-					local charIndex = gameState.client.ents:findi(ent)
-					if charIndex then
-						txt'#'
-						txt(tostring(charIndex-1))
+				if ent then
+					txt(sep)
+					sep = ', '
+					if gameState.view == ent then
+						txt'view'
 					else
-						txt'???'
+						local charIndex = gameState.client.ents:findi(ent)
+						if charIndex then
+							txt'#'
+							txt(tostring(charIndex-1))
+						else
+							txt'???'
+						end
 					end
-				end
-				if ent.solid then
-					txt' so'
-				end
-				if ent.hidden then
-					txt' hi'
-				end
-				if ent.scriptDeleted then
-					txt' de'
+					if ent.solid then
+						txt' so'
+					end
+					if ent.hidden then
+						txt' hi'
+					end
+					if ent.scriptDeleted then
+						txt' de'
+					end
 				end
 			end
 			txt'}'

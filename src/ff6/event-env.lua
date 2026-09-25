@@ -445,8 +445,10 @@ print('partySetMap', partyIndex, mapIndex)
 	--]]
 	--army.hidden = false
 	for _,e in ipairs(army.ents) do
-		e.hidden = false
-		e.solid = true
+		if e then
+			e.hidden = false
+			e.solid = true
+		end
 	end
 end
 
@@ -1642,9 +1644,11 @@ vehicleScript=|args|do
 	gameState.refreshClientControl()
 
 	for _,e in ipairs(gameState.client.army.ents) do
-		if e.eventVehicle == 'airship'
-		or e.eventVehicle == 'raft'
-		then
+		if e
+		and (
+			e.eventVehicle == 'airship'
+			or e.eventVehicle == 'raft'
+		) then
 			e.eventVehicle = nil
 		end
 	end
@@ -1783,7 +1787,9 @@ addEventThread=|func|do
 
 			-- after-script reveal-all so we can watch follow-ents
 			for _,e in ipairs(gameState.client.army.ents) do
-				e.hidden = false
+				if e then
+					e.hidden = false
+				end
 			end
 
 			-- clear script-map-party-tracking and reset it back to party-leader default?

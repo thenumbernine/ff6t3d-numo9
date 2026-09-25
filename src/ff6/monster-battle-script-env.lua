@@ -200,7 +200,9 @@ local randomTarget=||do
 	local options = table()
 	for _,army in ipairs(battle.armies) do
 		if not ent.army:isFriends(army) then
-			options:append(army.ents)
+			for _,oent in ipairs(army.ents) do
+				if oent then options:insert(oent) end
+			end
 		end
 	end
 	return options:pickRandom()
@@ -263,7 +265,7 @@ isDead=|ent|do
 		if ent == enemyFormationSlot[i] then
 			local army = ctx()!.currentEnt.army
 			for _,oent in ipairs(army.ents) do
-				if oent.formationPlace == i then
+				if oent and oent.formationPlace == i then
 					ent = oent
 					goto done
 				end
@@ -302,7 +304,7 @@ numPartyAlive=||do
 	for _,army in ipairs(battle.armies) do
 		if army.affiliation == 'good' then
 			for _,ent in ipairs(army.ents) do
-				if not ent:countsTowardsLose() then
+				if ent and not ent:countsTowardsLose() then
 					numAlive += 1
 				end
 			end
@@ -316,7 +318,7 @@ numEnemiesAlive=|| do
 	local battle = ctx()!.battle
 	for _,army in ipairs(battle.armies) do
 		for _,ent in ipairs(army.ents) do
-			if not ent:countsTowardsLose() then
+			if ent and not ent:countsTowardsLose() then
 				numAlive += 1
 			end
 		end
@@ -433,7 +435,7 @@ print('!!! supposed to iter characterFormationSlot['..j.."] but couldn't find it
 			then
 				for _,oent in ipairs(oarmy.ents) do
 					-- dead flag
-					if (
+					if oent and (
 						arg == 'all dead characters'
 						or arg == 'random dead character'
 						or arg == 'all dead enemies'

@@ -44,13 +44,14 @@ Battle.init = |:,args|do
 	self.ents = table()
 	for _,army in ipairs(self.armies) do
 		for _,ent in ipairs(army.ents) do
-
+			if ent then
 if require 'ff6.gamestate'.view == ent then
 	print('!!! DANGER !!! adding the view to the battle ?!?!?!')
 end
 
-			self.ents:insert(ent)
-			-- remove attributes like death, RemovedFromBattle, etc here?
+				self.ents:insert(ent)
+				-- remove attributes like death, RemovedFromBattle, etc here?
+			end
 		end
 	end
 	self.index = 1
@@ -218,7 +219,7 @@ Battle.checkEndBattle = |:|do
 -- [=[ new code? based on affiliations? (from stupidtrpg)
 	local armiesAliveForAffiliation = table()
 	for _,army in ipairs(self.armies) do
-		local affiliation = army.affiliation or 'nil'
+		local affiliation = army:getAffiliation() or 'nil'
 		-- army:hasLost() checks BattleEnt:countsTowardsLose()
 		if not army:hasLost() then
 			local armies = armiesAliveForAffiliation[affiliation]
@@ -250,7 +251,7 @@ Battle.checkEndBattle = |:|do
 			winningClients:insertUnique(army.client)
 			for _,ent in ipairs(army.ents) do
 				-- if it was removed from battle then it doesn't get a share in the exp...
-				if not ent:hasAttribute'RemovedFromBattle' then
+				if ent and not ent:hasAttribute'RemovedFromBattle' then
 					winningEnts:insertUnique(ent)
 				end
 			end
@@ -265,16 +266,18 @@ Battle.checkEndBattle = |:|do
 		-- TODO test by affiliation with winner
 		--if not Client:isa(army.client) then
 		if army.affiliation ~= affiliationsAlive[1] then
-			for _,ent in ipairs(army.ents or {}) do
-				deadEnemies:insert(ent)
-				goldWon += ent.gold or 0
+			for _,ent in ipairs(army.ents) do
+				if ent then
+					deadEnemies:insert(ent)
+					goldWon += ent.gold or 0
 print('Battle.endBattle '..tostring(ent.name)..' gave gold '..tostring(ent.gold))
-				if math.random(8) == 8 then
-					itemsWon:insert(ent.rareReceive)
+					if math.random(8) == 8 then
+						itemsWon:insert(ent.rareReceive)
 print('Battle.endBattle '..tostring(ent.name)..' gave rare drop '..tostring(ent?.rareReceive?.name))
-				else
-					itemsWon:insert(ent.commonReceive)
+					else
+						itemsWon:insert(ent.commonReceive)
 print('Battle.endBattle '..tostring(ent.name)..' gave common drop '..tostring(ent?.commonReceive?.name))
+					end
 				end
 			end
 		end
@@ -378,15 +381,15 @@ Battle.endBattle = |:|do
 		if not Client:isa(army.client) then
 			--[[ invalidates army.ents iterator
 			for _,ent in ipairs(army.ents) do
-				ent:delete()
+				if ent then ent:delete() end
 			end
 			--]]
 			--[[ giving me weird BattleEnt.update .army is missing problems
 			army:deleteAll()
 			--]]
 			-- [[
-			for _,ent in ipairs(table(army.ents)) do
-				ent:delete()
+			for _,ent in ipairs(army.ents) do
+				if ent then ent:delete() end
 			end
 			--]]
 		end
@@ -400,7 +403,7 @@ end
 Battle.incrementTimers = |:|do
 	for _,army in ipairs(self.armies) do
 		for _,ent in ipairs(army.ents) do
-			if not self.turnReadyEnts:findi(ent) then
+			if ent and not self.turnReadyEnts:findi(ent) then
 				-- inc speed
 
 				if not defs.battleTimedAttributesOnTurnEnd then
@@ -466,7 +469,7 @@ Battle.enemiesOf=|:,ent|do
 	for _,army in ipairs(self.armies) do
 		if not army:isFriends(ent.army) then
 			for _,enemy in ipairs(army.ents) do
-				if not enemy:hasAttribute'RemovedFromBattle' then
+				if enemy and not enemy:hasAttribute'RemovedFromBattle' then
 					enemies:insert(enemy)
 				end
 			end
@@ -667,7 +670,7 @@ Battle.performSkill = |:, args| do
 	local reactionResponse
 	for _,army in ipairs(self.armies) do
 		for _,reactingEnt in ipairs(army.ents) do
-			if not reactingEnt:hasAttribute'RemovedFromBattle' then
+			if reactingEnt and not reactingEnt:hasAttribute'RemovedFromBattle' then
 				-- can people counter their own abilities?
 				-- sure!
 				-- but the real question is ... order precedence?
@@ -705,7 +708,7 @@ Battle.performSkill = |:, args| do
 
 		for _,army in ipairs(self.armies) do
 			for _,reactingEnt in ipairs(army.ents) do
-				if not reactingEnt:hasAttribute'RemovedFromBattle' then
+				if reactingEnt and not reactingEnt:hasAttribute'RemovedFromBattle' then
 					reactionResponse = self:entPerformSkillPostResponse(
 						table.union({}, args, {
 							actingEnt = ent,
@@ -720,7 +723,9 @@ Battle.performSkill = |:, args| do
 		-- now that the skill is done, clear any flags (i.e. 'tookdamage')
 		for _,army in ipairs(self.armies) do
 			for _,ent in ipairs(army.ents) do
-				ent.tookDamage = nil
+				if ent then
+					ent.tookDamage = nil
+				end
 			end
 		end
 		-- TODO battleRefreshUnitWin maybe
@@ -955,19 +960,20 @@ Battle.calcMovementTiles = |:, args| do
 														-- should RemovedFromBattle ents block other ents?
 														-- - yes cuz they will reappear?
 														-- - no cuz they are removed from the battle?
-														if not ent.removeMe
+														if ent
+														and not ent.removeMe
 														and not ent:hasAttribute'RemovedFromBattle'
 														and ent.hp ~= 0
 														and ent.standPos == nextpos
 														then
 															occluded = true
-															break
+															goto gotoccluded
 														end
 													end
-													if occluded then break end
 												end
 											end
 										end
+::gotoccluded::
 										if not occluded then
 											local nexttile = {
 												pos = nextpos,
@@ -1049,7 +1055,7 @@ Battle.calcTargetingTiles = |:, args|do
 
 	for _,army in ipairs(armies) do
 		for _,ent in ipairs(army.ents) do
-			if not ent:hasAttribute'RemovedFromBattle' then
+			if ent and not ent:hasAttribute'RemovedFromBattle' then
 				-- pos will be .5 offset to the center of the tile, mind you
 				-- TODO z difference ...
 				-- if I use standPos then half-heights won't be factored in ...
@@ -1077,7 +1083,7 @@ Battle.entsAtStandPos = |:,tilepos|do
 	local ents = table()
 	for _,army in ipairs(self!.armies) do
 		for _,ent in ipairs(army.ents) do
-			if not ent:hasAttribute'RemovedFromBattle' then
+			if ent and not ent:hasAttribute'RemovedFromBattle' then
 				if ent.standPos == tilepos then
 					ents:insert(ent)
 				end
@@ -1128,19 +1134,17 @@ Battle.calcEntMoveTiles = |:,ent|do
 
 	for i=#tiles,1,-1 do
 		local tile = tiles[i]
-		local removed = false
 		for _,army in ipairs(self.armies) do
 			for _,ent in ipairs(army.ents) do
-				if not ent:hasAttribute'RemovedFromBattle' then
-					if ent.standPos == tile.pos then
-						tiles:remove(i)
-						removed = true
-						break
-					end
+				if ent
+				and not ent:hasAttribute'RemovedFromBattle'
+				and ent.standPos == tile.pos then
+					tiles:remove(i)
+					goto gotremoved
 				end
 			end
-			if removed then break end
 		end
+::gotremoved::
 	end
 
 	return tiles
@@ -1264,26 +1268,27 @@ Battle.handleAIReact=|:,ctx|do
 		-- or only to client actions?
 		do--if army ~= ctx.attacker.army then
 			for _,ent in ipairs(army.ents) do
-				if not ent:hasAttribute'RemovedFromBattle' then
-					if ent ~= attacker then
-						local cb = ent.battleAIReact
-						if cb then
-							-- needs a new thread for contextPerThread's sake
-							local th = fork(||do
-								yield()
-								cb(ent)
-							end)
+				if ent
+				and not ent:hasAttribute'RemovedFromBattle'
+				and ent ~= attacker
+				then
+					local cb = ent.battleAIReact
+					if cb then
+						-- needs a new thread for contextPerThread's sake
+						local th = fork(||do
+							yield()
+							cb(ent)
+						end)
 
-							local thisctx = table.union({}, ctx)
-							thisctx.currentEnt = ent
+						local thisctx = table.union({}, ctx)
+						thisctx.currentEnt = ent
 
-							local monsterBattleScriptEnv = require 'ff6.monster-battle-script-env'
-							monsterBattleScriptEnv.contextPerThread[th] = thisctx
+						local monsterBattleScriptEnv = require 'ff6.monster-battle-script-env'
+						monsterBattleScriptEnv.contextPerThread[th] = thisctx
 
-							join(th)
+						join(th)
 
-							monsterBattleScriptEnv.contextPerThread[th] = nil
-						end
+						monsterBattleScriptEnv.contextPerThread[th] = nil
 					end
 				end
 			end

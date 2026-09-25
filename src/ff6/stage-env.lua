@@ -50,7 +50,7 @@ mapTouch = |func, triggerEnt, playerEnt|do
 	if army then
 		for _,ent in ipairs(army.ents) do
 			--if ent ~= army.leader then
-			if ent ~= playerEnt then
+			if ent and ent ~= playerEnt then
 				ent:setStandPos(triggerEnt.standPos:unpack())
 				-- always hide? so that hidden-ents will follow the player?
 				-- (I added this, delete it if it messes things up)
@@ -90,7 +90,7 @@ npcAct = |func, npcEnt, playerEnt, client|do
 	if army then
 		for _,ent in ipairs(army.ents) do
 			--if ent ~= army.leader then
-			if ent ~= playerEnt then
+			if ent and ent ~= playerEnt then
 				ent:setStandPos(playerEnt.standPos:unpack())
 				-- always hide? so that hidden-ents will follow the player?
 				-- (I added this, delete it if it messes things up)

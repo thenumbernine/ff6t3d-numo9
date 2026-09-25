@@ -227,7 +227,7 @@ Entity.setDead = |:,dead|do
 		-- TODO nah instead drop treasure any time a guy crystalizes
 		local lastToDie = true
 		for _,ent in ipairs(self.army.ents) do
-			if ent ~= self and not ent.dead then
+			if ent and ent ~= self and not ent.dead then
 				lastToDie = false
 				break
 			end

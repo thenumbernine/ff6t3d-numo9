@@ -648,14 +648,15 @@ Calc.adjustPoints = |:,defender, dmg, affectsMP, givesLife|do
 		}
 
 		-- do any battle attribute callbacks onAdjustPoints
-		local response
 		for _,army in ipairs(defender.battle.armies) do
 			for _,reactingEnt in ipairs(army.ents) do
-				response = reactingEnt:getAttributeMethodValue('adjustPointsResponse', reactingEnt, adjustPointsArgs)
-				if response ~= nil then break end
+				if reactingEnt then
+					local response = reactingEnt:getAttributeMethodValue('adjustPointsResponse', reactingEnt, adjustPointsArgs)
+					if response ~= nil then goto gotresponse end
+				end
 			end
-			if response ~= nil then break end
 		end
+::gotresponse::
 
 		defender = adjustPointsArgs.defender
 		dmg = adjustPointsArgs.dmg
