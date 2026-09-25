@@ -152,10 +152,7 @@ getObj = |objIndex| do
 	if objIndex < 53 then
 		local indexInParty = 1 + objIndex - 49
 		-- don't use mapPartyChars or the party wont walk into the beds
-		local ch = gameState.client.army.ents[indexInParty]
-		-- should be 'false' for empty place, or a valid entity
-		if ch == nil then error("failed to find obj "..objIndex) end
-		return ch
+		return gameState.client.army.ents[indexInParty] or nil
 	end
 	error("got unknown objIndex "..tostring(objIndex))
 end
@@ -184,24 +181,46 @@ errors if the party is full
 --]]
 charSetParty = |charIndex, partyIndex|do
 print('charSetParty', charIndex, partyIndex)
+	if charIndex == 255 then return end
 
 	assert.ge(partyIndex, 0)	-- 1-7 = used parties
 	assert.le(partyIndex, gameState.maxArmies)
-	if charIndex == 255 then return end
 	local char = gameState.client.ents![1+charIndex]
 
 	-- remove from old army
 	if char.army then
+		local army = char.army
+		if army == gameState.client.armies[partyIndex] then
+print('char is already in that party - returning')
+			return
+		end
+print('removing char from army', gameState.client.armies:findi(army))
+		--[[ this removes and keeps dense...
 		char.army:removeEnt(char)
+		--]]
+		-- [[ instead, don't? just put empty placeholder at that slot?
+		for i=1,#army.ents do
+			if army.ents[i] == char then
+				army.ents[i] = false
+			end
+		end
+		char.army = nil
+		army.leader = army:getLeader()
+		--]]
+print('new army leader is', army.ents:findi(army.leader), army.leader)
+	else
+print('removing char alreayd out of party')
 	end
 
 	if partyIndex == 0 then return end
 
 	-- add to new army
+print('adding char to army', partyIndex)
 	local army = gameState.client.armies![partyIndex]
 	army:addEnt(char)
 
 	army.leader = army:getLeader()
+print('new army leader is', army.ents:findi(army.leader), army.leader)
 
 	-- set ent to party-army
 	-- TODO ... what positions?  char prev pos? party leader pos?
