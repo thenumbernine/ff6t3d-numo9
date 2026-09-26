@@ -19,8 +19,14 @@ WindowLine.init = |:,args|do
 	self.onDraw = args.onDraw				-- callback ....
 	self.onSelect = args.onSelect			-- callback <-> on pressing 'a' on this line
 	self.disabled = args.disabled			-- callback <-> if 'true', shows grey and can't 'a' on this line (but still can select hmm....)
+	self.color = args.color					-- callback
 --trace('WindowLine', self.text, self.cantSelect, self.onSelect, self.disabled)
 end
+
+-- default color:
+WindowLine.color=|:,disabled|
+	disabled and colors.grey or colors.white
+
 
 local Window = class()
 Window.WindowLine = WindowLine
@@ -54,6 +60,7 @@ Window.init = |:,args|do
 	self.pos = args.pos
 		and args.pos:clone()
 		or (vec2() + (1 + #self.winstack))
+	self.border = box2()
 	self.size = (args.size or vec2(1,1)):clone()
 	self.canCancel = args.canCancel
 	self.update = args.update
@@ -74,12 +81,15 @@ Window.init = |:,args|do
 end
 
 Window.setPos = |:,pos|do
-	self.pos:set(assert(pos))
+	self.pos:set(pos)
 	self:refreshBorder()
 end
 
 Window.refreshBorder = |:|do
-	self.border = box2(self.pos, self.pos + self.size - 1)
+	self.border.min.x = self.pos.x
+	self.border.min.y = self.pos.y
+	self.border.max.x = self.pos.x + self.size.x - 1
+	self.border.max.y = self.pos.y + self.size.y - 1
 end
 
 Window.setLines = |:,lines|do
@@ -95,7 +105,7 @@ Window.setLines = |:,lines|do
 		end
 	end
 	if not self.fixed then
-		self.size = (vec2(self.textWidth + 1, #self.lines) + 2):clamp(ui.bbox)
+		self.size:set(self.textWidth + 3, #self.lines + 2):clamp(ui.bbox)
 		self:refreshBorder()
 	end
 end
@@ -199,32 +209,33 @@ Window.draw = |:|do
 	if not self.hideBG then
 		ui:drawWindow(self.border)
 	end
-	local box = box2(self.border.min+1, self.border.max-1)
-	local cursor = box.min - 1
+	local cursorx, cursory = self.border.min:unpack()
 	-- TODO some (more) and (less) display
 	local i = math.max(1, self.firstLine)
 	while
-	--cursor.y < self.border.max.y and
+	--cursory < self.border.max.y and
 	i <= #self.lines
 	do
 		local line = self.lines[i]
+
 		local disabled
 		if line.disabled then
 			disabled = line:disabled()
 		end
+
 		local lhs
 		local sel = line == self.selectableLines[self.currentLine]
-		if cursor.y >= 0 and cursor.y <= ui.size.y then
+		if cursory >= 0 and cursory <= ui.size.y then
 			if not (self.noInteraction or self.hideCursor)
 			and sel
 			then
-				text('>', cursor.x * 8, cursor.y * 8, colors.white, colors.clear)
+				text('>', cursorx * 8, cursory * 8, colors.white, colors.clear)
 			end
-			local x, y = (cursor.x + 1) * 8, cursor.y * 8
-			text(line.text, x, y, disabled and colors.grey or colors.white, colors.clear)
+			local x, y = (cursorx + 1) * 8, cursory * 8
+			text(line.text, x, y, line:color(), colors.clear)
 			if line.onDraw then line:onDraw(x,y, sel) end
 		end
-		cursor.y += 1
+		cursory += 1
 		i += 1
 	end
 	if self.transparent then

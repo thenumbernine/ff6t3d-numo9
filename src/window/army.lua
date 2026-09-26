@@ -93,6 +93,7 @@ ArmyWindow.refresh = |:|do
 					else
 						army.ents[self.indexInArmy], army.ents[indexInArmy]
 						= army.ents[indexInArmy], army.ents[self.indexInArmy]
+						army.leader = army:getLeader()
 					end
 					self.indexInArmy = nil
 				end

@@ -1,5 +1,7 @@
 local Window = require 'window'
 local UI = require 'ui'
+local colors = require 'util'.colors
+
 
 local shorthandStat = {
 	level = 'Lv. ',
@@ -13,13 +15,11 @@ local shorthandStat = {
 	physEvade = 'Ev.%',
 }
 
+
 local StatWindow = Window:subclass()
 
 StatWindow.init = |:, args| do
 	StatWindow.super.init(self, args)
-	self.pos.x = UI.size.x / 2
-	self.size.x = UI.size.x / 2
-	self:refreshBorder()
 	self:refresh()
 end
 
@@ -55,11 +55,17 @@ StatWindow.refresh = |:, field, equip|do
 			then
 				local fieldName = shorthandStat[field] or field
 				local value = currentStats[field]
+				local color
 				if equipStats and equipStats[field] then
 					local dif = equipStats[field] - currentStats[field]
 					if dif ~= 0 then
 						local sign = dif>0 and'+'or''
 						value = '('..sign..dif..') '..value
+						if dif < 0 then
+							color = ||colors.red
+						elseif dif > 0 then
+							color = ||colors.green
+						end
 					end
 				end
 				--if self.client.army.battle then
@@ -69,8 +75,10 @@ StatWindow.refresh = |:, field, equip|do
 						value = ent.mp..'/'..value
 					end
 				--end
-				local s = value..' - '..fieldName
-				lines:insert(s)
+				lines:insert{
+					text = value..' - '..fieldName,
+					color = color,
+				}
 			end
 		end
 	end
@@ -87,7 +95,8 @@ StatWindow.refresh = |:, field, equip|do
 
 	self:setLines(lines)
 
-	self.pos.x = UI.size.x / 2
+	self.pos.x = 2
+	self.pos.y = UI.size.y / 2
 	self.size.x = UI.size.x / 2
 	self:refreshBorder()
 end

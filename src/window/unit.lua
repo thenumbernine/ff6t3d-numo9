@@ -24,20 +24,19 @@ UnitWindow.refresh = |:|do
 	local ent = self!.ent
 	local entArmy = ent!.army
 	local lines = table()
-	if #entArmy.ents > 1 then
-		lines:insert{
-			text = 'Lead',
-			onSelect = ||do
-				entArmy.ents:removeObject(ent)
-				entArmy.ents:insert(1, ent)
-				entArmy.leader = entArmy.ents[1]
-				self.armyWin.currentLine = 1
-				self.armyWin:refresh()
-				self.partyWin:refresh()
-				self:refresh()
-			end,
-		}
-	end
+
+	lines:insert{
+		text = 'Equip',
+		onSelect = || do
+			local EquipFieldWindow = require 'window.equipfield'
+			EquipFieldWindow{
+				client = client,
+				ent = ent,
+				statWin = self.statWin,
+			}
+		end,
+	}
+
 	lines:insert{
 		text = 'Job : '..(ent and ent.job and ent.job.name or '-'),
 		onSelect = || do
@@ -161,17 +160,7 @@ UnitWindow.refresh = |:|do
 			refreshSkillFieldWin()
 		end,
 	}
-	lines:insert{
-		text = 'Equip',
-		onSelect = || do
-			local EquipFieldWindow = require 'window.equipfield'
-			EquipFieldWindow{
-				client = client,
-				ent = ent,
-				statWin = self.statWin,
-			}
-		end,
-	}
+
 	local UseItemWindow = require 'window.useitem'
 	lines:insert{
 		-- TODO instead of use -> client -> item
@@ -184,6 +173,7 @@ UnitWindow.refresh = |:|do
 				pos = vec2(math.floor(UI.size.x / 2), 1),
 			},
 	}
+
 	lines:insert{
 		-- TODO move this into the item menu? or nah not at all?
 		text = 'Drop Item',
@@ -196,6 +186,22 @@ UnitWindow.refresh = |:|do
 			}
 		end,
 	}
+
+	if #entArmy.ents > 1 then
+		lines:insert{
+			text = 'Lead',
+			onSelect = ||do
+				entArmy.ents:removeObject(ent)
+				entArmy.ents:insert(1, ent)
+				entArmy.leader = entArmy.ents[1]
+				self.armyWin.currentLine = 1
+				self.armyWin:refresh()
+				self.partyWin:refresh()
+				self:refresh()
+			end,
+		}
+	end
+
 	if not client.army.noSplitting
 	and #client.army.ents > 1
 	then
@@ -217,6 +223,7 @@ UnitWindow.refresh = |:|do
 		}
 		-- TODO drop unit option?
 	end
+
 	-- TODO keep the vehicle as an entity at this tile?
 	-- in fact, store the vehicle as its own Entity ...
 	if ent.vehicle or ent.eventVehicle then
