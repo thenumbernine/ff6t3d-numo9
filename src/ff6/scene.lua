@@ -267,7 +267,7 @@ end
 						ch:setPos(leader.pos)
 					end
 				end
-			--[[
+			--[[ seems adding this ruins a lot of event-script in-party-character movement
 			else
 				-- not-manual means view-ent tracks client?
 				-- (maybe not?)
