@@ -124,7 +124,7 @@ map123_touch2=||do
 				sleep(1/15)
 			end}
 			end--for
-			fadeOutSong{speed=6}
+			fadeOutSong(6)
 			sleep(2)
 			playSong(43)
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -329,7 +329,7 @@ map123_touch2=||do
 				objMove(objIndex, 3, 2)
 				objEnableAnimation(objIndex)
 			end}
-			fadeOutSong{speed=32}
+			fadeOutSong(32)
 			fadeOut(2)
 			waitForFade()
 			mapFlagSet(1527, false)
@@ -646,7 +646,7 @@ map123_touch0=||do
 	end}
 	sleep(1)
 	dialog"[CYAN]: There have to be some survivors in the castle!\nDOMA SENTRY: Let's split up…"
-	fadeOutSong{speed=8}
+	fadeOutSong(8)
 	sleep(3/4)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)

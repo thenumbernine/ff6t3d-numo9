@@ -98,7 +98,7 @@ map51_npc8=||do
 end -- return
 
 _0ccb82=||do
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	sleep(1/2)
 	fadeOut()
 	waitForFade()

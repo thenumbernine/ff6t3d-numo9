@@ -39,7 +39,7 @@ map231_npc17=||do
 		return
 	end
 	--_0ab744
-	fadeOutSong{speed=48}
+	fadeOutSong(48)
 	dialog"IMPRESARIO: What!!!?"
 	setScreenLocked(true)
 	if not mapFlagGet(698) then

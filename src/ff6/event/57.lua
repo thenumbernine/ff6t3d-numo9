@@ -27,7 +27,7 @@ map57_npc1=||do
 	mapFlagSet(790, true)
 	mapFlagSet(460, true)
 	mapFlagSet(5, true)
-	fadeOutSong{speed=112}
+	fadeOutSong(112)
 	dialog"MATRON: [EDGAR] has a twin brother. He was such a nice boy…"
 	sleep(10/4)
 	mapFlagSet(1022, true)
@@ -122,7 +122,7 @@ map57_npc1=||do
 	changeBackgroundPalette{func=5, color=7, intensity=0}
 	fadeIn()
 	sleep(1)
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	_0ad015()
 	sleep(1)
 	mapFlagSet(1022, false)
@@ -137,7 +137,7 @@ map57_npc1=||do
 	fadeIn()
 	sleep(1)
 	dialog"MATRON: Yes…\nHis name is [SABIN]. Oh, he looked so like his father![CLEAR]When he ran away, he was a sweet little child.\nI wonder what he's like now?"
-	fadeInPrevSong{speed=128}
+	fadeInPrevSong(128)
 	mapFlagSet(460, false)
 end
 

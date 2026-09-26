@@ -32,7 +32,7 @@ map127_touch0=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(421) then return end
 	if mapFlagGet(687) then return end
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	createObj(16)
 	sortObjects()
 	playSound(44)
@@ -620,7 +620,7 @@ map127_touch0=||do
 		objAction(objIndex, 24, false)
 	end}
 	sleep(2)
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	fadeOut(4)
 	waitForFade()
 	objScript{objIndex=5, block=true, cb=|objIndex|do

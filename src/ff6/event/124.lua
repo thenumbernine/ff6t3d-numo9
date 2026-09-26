@@ -4,7 +4,7 @@ return |env|do setfenv(1, env)
 
 map124_touch0=||do
 	if mapFlagGet(125) then return end
-	fadeOutSong{speed=10}
+	fadeOutSong(10)
 	sleep(6/4)
 	objScript{objIndex=2, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)

@@ -107,7 +107,7 @@ local _0c5980=||do
 	sleep(1/2)
 	spcInterrupt(0x0000f2)
 	shakeScreen(240)
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	sleep(2)
 	objScript{objIndex=49, cb=|objIndex|do
 		objMove(objIndex, 0, 2)
@@ -201,7 +201,7 @@ local _0c5980=||do
 	end}
 	sleep(2)
 	mapFlagSet(650, true)
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	fadeOut(4)
 	waitForFade()
 	sleep(2)

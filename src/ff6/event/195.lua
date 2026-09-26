@@ -214,7 +214,7 @@ map195_npc3=||do
 	end}
 	dialog("I used some herbs to put her into suspended animation.\nShe won't age a day! Uwaa, ha![CLEAR]That's what you wanted, right?\nHad to use my herbs, I did!", {bottomOfScreen=true})
 	if mapFlagGet(79) then return end
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	sleep(6/4)
 	pixelateScreen(2)
 	sleep(6/4)

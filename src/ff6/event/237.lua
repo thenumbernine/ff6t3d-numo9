@@ -79,7 +79,7 @@ end
 
 -- only map237
 local _0ab3bb=||do
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	_0ab316()
 	objScript{objIndex=18, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)

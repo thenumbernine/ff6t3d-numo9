@@ -633,7 +633,7 @@ map109_npc4=map109_npc5:=map109_npc6:=map109_npc7:=map109_npc8:=map109_npc9:=||d
 	end}
 	dialog"[TERRA]: I'll do it![CLEAR][SABIN]: What nonsense!\nYou sound as if you're enjoying this!"
 	sleep(32/60)
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	sleep(1/2)
 	spcInterrupt(0x140083)
 	playSound(154)

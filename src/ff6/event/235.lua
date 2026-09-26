@@ -192,7 +192,7 @@ map235_npc7=||do
 		objSetDir(objIndex, 3)
 		objEnableAnimation(objIndex)
 	end}
-	fadeOutSong{speed=6}
+	fadeOutSong(6)
 	sleep(12/4)
 	_0ac8e1()
 	playSong(44)
@@ -364,7 +364,7 @@ map235_npc7=||do
 			objAction(objIndex, 30, false)
 		end}
 	end
-	fadeOutSong{speed=64}
+	fadeOutSong(64)
 	dialog("Just a darn minute!", {hideBG=true})
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
@@ -559,7 +559,7 @@ map235_npc7=||do
 	end
 	objWaitFor(48)
 	sleep(16/4)
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	fadeOut(2)
 	waitForFade()
 	PartySetSolid()

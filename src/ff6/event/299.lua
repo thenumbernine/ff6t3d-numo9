@@ -147,7 +147,7 @@ map299_touch9=||do
 									objScript{objIndex=49, block=true, cb=|objIndex|do
 										objAction(objIndex, 33, false)
 									end}
-									fadeOutSong{speed=16}
+									fadeOutSong(16)
 									waitForSPC(3)
 									dialog("\nERAUQS SI DLROW EHT", {async=true,hideBG=true})
 									playSong(62)
@@ -279,7 +279,7 @@ map299_touch1=||do
 	fadeOut(8)
 	waitForFade()
 	mapFlagSet(460, true)
-	fadeOutSong{speed=48}
+	fadeOutSong(48)
 	waitForSPC(3)
 	playSong(17)
 	charSetParty(9, 0)

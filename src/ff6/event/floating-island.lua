@@ -854,7 +854,7 @@ _0a48d6=||do
 	showLightOfJudgment3()
 	setMap{mapIndex=3, zUpper=true, dir=2, pos={0x08, 0x10}}
 	shakeScreen(248)
-	fadeOutSong{speed=240}
+	fadeOutSong(240)
 	cutscene'world of ruin'
 	setMap{mapIndex=3, zUpper=true, dir=2, pos={0x08, 0x10}, noFadeIn=true, async=true}
 	dialog("\n[TAB 5]On that day, [PAUSE]the world\n[TAB 5]was changed forever… [SLEEP 32][KEYPRESS][END]CI", {async=true,hideBG=true})
@@ -879,7 +879,7 @@ _0a48d6=||do
 	sleep(255/60)
 	sleep(48/60)
 	setMap{mapIndex=398, zUpper=true, dir=2, pos={0x07, 0x07}, noFadeIn=true}
-	fadeOutSong{speed=32}
+	fadeOutSong(32)
 	fadeIn(4)
 	sleep(2)
 	playSong(58)

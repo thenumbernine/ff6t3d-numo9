@@ -148,7 +148,7 @@ map330_npc1=||do
 		sleep(1/2)
 		pixelateScreen(2)
 		sleep(1/2)
-		fadeOutSong{speed=160}
+		fadeOutSong(160)
 		fadeOut(4)
 		waitForFade()
 		mapFlagSet(1633, true)
@@ -167,7 +167,7 @@ map330_npc1=||do
 			objMove(objIndex, 0, 4)
 		end}
 		sleep(32/4)
-		fadeOutSong{speed=160}
+		fadeOutSong(160)
 		sleep(1)
 		fadeOut(2)
 		waitForFade()

@@ -257,7 +257,7 @@ map9_npc1=||do
 	end}
 	setScreenLocked(false)
 	dialog("What dire fate has befallen [SABIN], who fell from the raft after the fight with Ultros?…", {hideBG=true})
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	sleep(2)
 	fadeOut(8)
 	waitForFade()

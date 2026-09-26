@@ -55,7 +55,7 @@ map8_npc0=||do
 		objMove(objIndex, 0, 1)
 		objSetVisible(objIndex, false)
 	end}
-	fadeOutSong{speed=64}
+	fadeOutSong(64)
 	setMapLayer{layer=1, x=109, y=39, w=1, h=2, data={5, 21}, refresh=true}
 	playSound(152)
 	sleep(3/4)
@@ -481,7 +481,7 @@ map8_npc0=||do
 	end}
 	dialog"[CELES]: Yeah… [PAUSE][CLEAR][SETZER]: Don't misunderstand me. I'm still not sure if I'm going to help you."
 	sleep(5/4)
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	fadeOut(8)
 	waitForFade()
 	mapFlagSet(1112, false)

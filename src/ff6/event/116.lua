@@ -375,7 +375,7 @@ map116_touch1=||do
 	return callForDialogResult(
 		||do
 			mapFlagSet(460, true)
-			fadeOutSong{speed=96}
+			fadeOutSong(96)
 			fadeOut(8)
 			waitForFade()
 			sleep(4/4)
@@ -393,7 +393,7 @@ map116_touch1=||do
 			objIncMP(52, math.huge)
 			playSong(184)
 			waitForSPC(3)
-			fadeInPrevSong{speed=128}
+			fadeInPrevSong(128)
 			fadeIn(8)
 			sleep(2)
 			mapFlagSet(460, false)

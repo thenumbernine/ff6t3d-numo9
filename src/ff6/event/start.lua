@@ -393,7 +393,7 @@ Prologue=||do
 	objSetVisible(14, false)
 	objSetVisible(15, false)
 	sortObjects()
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	fadeOut(2)
 	waitForFade()
 	sleep(2)

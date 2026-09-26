@@ -17,7 +17,7 @@ map226_npc0=||do
 		dialog"[TERRA]…wait for us.\nWe'll be back!"
 		return
 	end
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	_0acaff()
 	SetPartyForCharFlag()
 	setCharSwitchFlags(0xde)
@@ -296,7 +296,7 @@ map226_npc0=||do
 		objSetDir(objIndex, 0)
 	end}
 	objWaitFor(16)
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	sleep(1/2)
 	objWaitFor(48)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -709,7 +709,7 @@ map226_npc0=||do
 	end}
 	sleep(1/2)
 	dialog("RAMUH: Gestahl's methods are incorrect. You can't drain a live Esper of all its power.[CLEAR]It is only when we are reduced to Magicite that our abilities can be transferred in total…", {bottomOfScreen=true})
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 1, 2)
@@ -1103,7 +1103,7 @@ map226_npc2=||do
 	battleFlagSet(67, true)
 end
 map226_npc6=map226_npc7:=map226_npc8:=map226_npc9:=map226_npc10:=map226_npc11:=||do
-	fadeOutSong{speed=64}
+	fadeOutSong(64)
 	dialog"Everyone here?\nI was thinking, …[CLEAR][EDGAR]: Let's talk on the way!"
 	mapFlagSet(816, false)
 	spcInterrupt(0x0000f1)

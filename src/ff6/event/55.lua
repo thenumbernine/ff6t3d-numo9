@@ -727,7 +727,7 @@ map55_npc3=||do
 	sleep(3/4)
 	dialog("[EDGAR]: Bravo, Figaro!!! [SLEEP 3][KEYPRESS][END]", {bottomOfScreen=true})
 	objWaitFor(0)
-	fadeOutSong{speed=64}
+	fadeOutSong(64)
 	dialog("KEFKA: Son of a submariner!\nThey'll pay for this…", {bottomOfScreen=true})
 	sleep(1)
 	objWaitFor(48)
@@ -821,7 +821,7 @@ map55_npc3=||do
 		if mapFlagGet(436) then break end
 	end
 	waitForDialogWindow()
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	objScript{objIndex=48, cb=|objIndex|do
 		objMove(objIndex, 1, 4)
 		objSetSpeed(objIndex, 2)
@@ -970,7 +970,7 @@ map55_npc4=||do
 		objSetDir(objIndex, 1)
 	end}
 	dialog"KEFKA: I truly hope nothing happens to your precious Figaro…!"
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	objScript{objIndex=20, cb=|objIndex|do
 		objMove(objIndex, 2, 8)
 		objMove(objIndex, 2, 8)

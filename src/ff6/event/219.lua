@@ -95,7 +95,7 @@ map219_npc3=||do
 			objSetDir(objIndex, 2)
 		end}
 		sleep(3/4)
-		fadeOutSong{speed=64}
+		fadeOutSong(64)
 		dialog"MADONNA: I, for one, will not miss the other side."
 		sleep(2)
 		objScript{objIndex=19, block=true, cb=|objIndex|do

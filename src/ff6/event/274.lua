@@ -628,7 +628,7 @@ map274_touch0=||do
 	end
 	sleep(1)
 	setScreenLocked(true)
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
 		objMove(objIndex, 2, 5)

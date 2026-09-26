@@ -6,7 +6,7 @@ return |env|do setfenv(1, env)
 _0aad4c=||do
 	waitForFade()
 	mapFlagSet(460, false)
-	fadeOutSong{speed=208}
+	fadeOutSong(208)
 	charSetName(13, 28)
 	charResetStats(13, 28)
 	createObj(13)
@@ -615,7 +615,7 @@ _0aad4c=||do
 		objAction(objIndex, 31, false)
 	end}
 	sleep(1)
-	fadeOutSong{speed=64}
+	fadeOutSong(64)
 	fadeOut(4)
 	waitForFade()
 	sleep(6/4)
@@ -1319,7 +1319,7 @@ _0aad4c=||do
 	sleep(1/2)
 	dialog"[CYAN]: Don't think for a moment I trust you!\n[CELES]: Fine. Use your own eyes, then decide."
 	sleep(1/2)
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	fadeOut(4)
 	objScript{objIndex=2, cb=|objIndex|do
 		objMoveDiag(objIndex, 0)

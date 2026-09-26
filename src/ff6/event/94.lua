@@ -114,14 +114,14 @@ end
 map94_touch5=map94_touch6:=map94_touch7:=||do
 	if mapFlagGet(437) then return end
 	mapFlagSet(437, true)
-	fadeOutSong{speed=48}
+	fadeOutSong(48)
 	sleep(1)
 	fadeOut(8)
 	waitForFade()
 	playSong(184)
 	_0acfbd()
 	waitForSPC(3)
-	fadeInPrevSong{speed=32}
+	fadeInPrevSong(32)
 	fadeIn(8)
 end
 

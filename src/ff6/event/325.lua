@@ -108,7 +108,7 @@ map325_npc0=||do
 		objMove(objIndex, 0, 1)
 		objMove(objIndex, 3, 1)
 	end}
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	fadeOut(4)
 	waitForFade()
 	sleep(2)
@@ -231,7 +231,7 @@ map325_npc0=||do
 		objAction(objIndex, 34, false)
 	end}
 	sleep(16/4)
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	fadeOut(4)
 	waitForFade()
 	sleep(16/4)

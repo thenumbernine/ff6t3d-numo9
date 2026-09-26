@@ -406,7 +406,7 @@ KefkasTower=map17_touch0:=||do
 	partySetActive(3)
 	sortObjects()
 	updateParty()
-	fadeOutSong{speed=64}
+	fadeOutSong(64)
 	objScript{objIndex=48, cb=|objIndex|do
 		objMove(objIndex, 1, 8)
 		objMoveDiag(objIndex, 1)

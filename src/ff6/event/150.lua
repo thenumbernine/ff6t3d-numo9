@@ -66,7 +66,7 @@ map150_touch0=||do
 		sleep(4/15)
 		objSetDir(objIndex, 0)
 	end}
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	sleep(2)
 	shakeScreen(243)
 	playSound(232)
@@ -566,7 +566,7 @@ map150_touch1=||do
 		objMove(objIndex, 2, 1)
 		objSetDir(objIndex, 1)
 	end}
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	sleep(2)
 	objScript{objIndex=20, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)

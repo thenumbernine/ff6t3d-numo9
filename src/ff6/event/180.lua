@@ -522,7 +522,7 @@ map180_touch0=||do
 		dialog("I bumped into Sir [GAU] in Maranda. He said he had to become stronger if he was to face Kefka.[CLEAR]He probably returned to the Veldt.", {bottomOfScreen=true})
 		sleep(1/2)
 	end
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	fadeOut(4)
 	waitForFade()
 	sleep(6/4)

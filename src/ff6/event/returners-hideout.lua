@@ -42,11 +42,11 @@ _0afff0=||do
 	deleteObj(1)
 	objSetVisible(1, false)
 	sortObjects()
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	waitForSPC(3)
 	sleep(1)
 	setMap{mapIndex=112, dir=2, pos={0x07, 0x2a}, noFadeIn=true, async=true}
-	fadeOutSong{speed=255}
+	fadeOutSong(255)
 	spcInterrupt(0x801e10)
 	mapFlagSet(460, false)
 

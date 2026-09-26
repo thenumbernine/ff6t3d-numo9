@@ -224,7 +224,7 @@ map50_touch0=||do
 	sleep(1/2)
 	pixelateScreen(1)
 	sleep(1)
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	fadeOut(2)
 	waitForFade()
 	mapFlagSet(460, true)
@@ -521,7 +521,7 @@ map50_touch0=||do
 	end}
 	waitForDialogWindow()
 	sleep(16/4)
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	fadeOut(2)
 	waitForFade()
 	setScreenLocked(false)

@@ -672,7 +672,7 @@ _0b65cc=||do
 	end
 	--_0b6277
 
-	fadeOutSong{speed=64}
+	fadeOutSong(64)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 2, 2)
@@ -995,7 +995,7 @@ _0b65cc=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	mapFlagSet(585, true)
 	mapFlagSet(460, false)
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	waitForSPC(3)
 	setMap{mapIndex=511, dir=2, pos={0x00, 0x00}, async=true}
 	endScript()

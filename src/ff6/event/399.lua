@@ -103,7 +103,7 @@ map399_npc0=||do
 	objWaitFor(48)
 	objWaitFor(49)
 	objSetSolid(49, true)
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	fadeOut(2)
 	sleep(48/4)
 	mapFlagSet(460, false)

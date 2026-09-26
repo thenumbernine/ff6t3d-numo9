@@ -7,7 +7,7 @@ map58_npc0=||do
 	if mapFlagGet(4) then
 		--_0a6d63
 		dialog"[EDGAR]: Well?\nHow do you like my castle?"
-		fadeOutSong{speed=8}
+		fadeOutSong(8)
 		createObj(19)
 		objSetVisible(19, true)
 		sortObjects()

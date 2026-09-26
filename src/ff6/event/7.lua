@@ -713,7 +713,7 @@ map7_npc1=||do
 	waitForFade()
 	mapFlagSet(1111, false)
 	deleteObj(17)
-	fadeOutSong{speed=192}
+	fadeOutSong(192)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	mapFlagSet(1113, true)
@@ -825,7 +825,7 @@ map7_npc1=||do
 	fadeOut(4)
 	waitForFade()
 	objWaitFor(48)
-	fadeOutSong{speed=64}
+	fadeOutSong(64)
 	mapFlagSet(1113, false)
 	setScreenLocked(false)
 	PartyHideAllExceptLeaderAndGiveUserControl()

@@ -373,7 +373,7 @@ map301_npc4=||do
 	end}
 	sleep(3/4)
 	dialog"[EDGAR]: This is THE Falcon?"
-	fadeOutSong{speed=64}
+	fadeOutSong(64)
 	sleep(1)
 	objScript{objIndex=9, block=true, cb=|objIndex|do
 		objAction(objIndex, 35, true)

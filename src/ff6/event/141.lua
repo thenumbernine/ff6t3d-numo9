@@ -317,7 +317,7 @@ map141_touch7=map141_touch8:=||do
 	dialog"PHANTOM TRAIN: I will let you go…\n[PAUSE]…but first there is something I must do…"
 	fadeOut(4)
 	waitForFade()
-	fadeOutSong{speed=32}
+	fadeOutSong(32)
 	waitForSPC(3)
 	playSong(0)
 	objSetVisible(49, false)
@@ -979,7 +979,7 @@ map141_touch7=map141_touch8:=||do
 	sleep(1/4)
 	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=35, vscroll=0}
 	sleep(1/4)
-	fadeOutSong{speed=48}
+	fadeOutSong(48)
 	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=0}
 	sleep(2)
 	playSound(146)

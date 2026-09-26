@@ -74,7 +74,7 @@ map191_npc5=||do
 	end}
 	sleep(1/2)
 	dialog"[CELES]: But before the world collapsed, you fought with all your heart! You were absolutely fearless…[CLEAR][SETZER]: That was then…\nWe can never have that world back![CLEAR][CELES]: You want to live in this world as it is?\nNo?\nThen do something about it!"
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	sleep(2)
 	objScript{objIndex=21, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)

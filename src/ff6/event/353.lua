@@ -195,7 +195,7 @@ map353_touch3=||do
 	airshipSetPos(250, 231)
 	miniMapVisible = false
 	setMap{mapIndex=349, setParentMap=true, zUpper=true, dir=2, pos={0x3f, 0x0d}, noFadeIn=true}
-	fadeOutSong{speed=64}
+	fadeOutSong(64)
 	waitForSPC(3)
 	playSong(0)
 	setScreenLocked(true)

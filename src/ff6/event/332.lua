@@ -627,7 +627,7 @@ map332_npc3=||do
 		mapFlagSet(1299, false)
 		mapFlagSet(1286, true)
 		fadeOut(4)
-		fadeOutSong{speed=10}
+		fadeOutSong(10)
 		waitForFade()
 		sleep(3/4)
 		playSong(58)
@@ -830,7 +830,7 @@ map332_npc3=||do
 		return
 	end
 	--_0bcd24
-	fadeOutSong{speed=16}
+	fadeOutSong(16)
 	waitForSPC(3)
 	playSong(135)
 	mapFlagSet(154, true)
@@ -885,11 +885,11 @@ map332_npc3=||do
 	objSetVisible(1, true)
 	sortObjects()
 	setScreenLocked(false)
-	fadeOutSong{speed=21}
+	fadeOutSong(21)
 	waitForSPC(3)
 	deleteObj(3)
 	sortObjects()
-	fadeInPrevSong{speed=32}
+	fadeInPrevSong(32)
 	mapFlagSet(154, false)
 	if mapFlagGet(295) then return end
 ::_0bcd99::

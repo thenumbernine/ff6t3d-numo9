@@ -111,7 +111,7 @@ local _0abd97=||do
 	spcInterrupt(0x7f1084)
 	spcInterrupt(0x7f1085)
 	sleep(2)
-	fadeOutSong{speed=0}
+	fadeOutSong(0)
 	spcInterrupt(0x000084)
 	spcInterrupt(0x000085)
 	sleep(2)
@@ -144,7 +144,7 @@ end
 
 map238_touch1=||do
 	if not mapFlagGet(86) or mapFlagGet(87) then return end
-	fadeOutSong{speed=16}
+	fadeOutSong(16)
 	fadeOut()
 	sleep(16/4)
 	playSong(39)

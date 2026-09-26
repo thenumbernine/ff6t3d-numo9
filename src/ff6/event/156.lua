@@ -232,7 +232,7 @@ map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=m
 			scrollBackgroundLayer{layer=3, _1scomp=true, hscroll=0, vscroll=0}
 			objWaitFor(49)
 			setScreenLocked(false)
-			fadeOutSong{speed=15}
+			fadeOutSong(15)
 			waitForSPC(3)
 			sleep(6/4)
 			if mapFlagGet(63) then
@@ -286,7 +286,7 @@ map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=m
 				objEnableAnimation(objIndex)
 				sleep(16/15)
 			end}
-			fadeOutSong{speed=31}
+			fadeOutSong(31)
 			sleep(2)
 			createObj(16)
 			objSetVisible(16, true)

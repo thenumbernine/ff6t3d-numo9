@@ -76,7 +76,7 @@ map59_npc3=||do
 		objAction(objIndex, 35, false)
 	end}
 	dialog"[LOCKE]: I can't tell you what to do.[CLEAR]You don't have to decide right now.\nYou'll soon find your way…"
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	objScript{objIndex=19, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
 		objMove(objIndex, 1, 1)
@@ -756,7 +756,7 @@ map59_touch0=||do
 				objMove(objIndex, 0, 1)
 			end}
 			sleep(16/4)
-			fadeOutSong{speed=255}
+			fadeOutSong(255)
 			fadeOut(4)
 			waitForFade()
 			objWaitFor(48)

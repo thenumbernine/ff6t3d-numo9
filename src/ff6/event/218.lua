@@ -157,7 +157,7 @@ map218_npc12=||do
 		shakeScreen(243)
 		shakeScreen(248)
 		sleep(2)
-		fadeOutSong{speed=160}
+		fadeOutSong(160)
 		fadeOut(4)
 		waitForFade()
 		mapFlagSet(788, false)
@@ -268,7 +268,7 @@ map218_npc12=||do
 			changeLayerPriority(0)
 		end}
 		sleep(3/4)
-		fadeOutSong{speed=128}
+		fadeOutSong(128)
 		dialog"[TERRA]: Come on!"
 		waitForSPC(3)
 		playSong(53)
@@ -881,7 +881,7 @@ map218_npc12=||do
 		objSetVisible(24, false)
 		createObj(29)
 		objSetVisible(29, true)
-		fadeOutSong{speed=176}
+		fadeOutSong(176)
 		for i=1,32 do
 			changeBackgroundPalette{func=4, color=7, intensity=3}
 			sleep(4/60)
@@ -1095,7 +1095,7 @@ end
 
 map218_touch0=||do
 	if not mapFlagGet(279) or mapFlagGet(280) then return end
-	fadeOutSong{speed=64}
+	fadeOutSong(64)
 	dialog("SOLDIER: Look what popped out!", {bottomOfScreen=true})
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMoveDiag(objIndex, 3)

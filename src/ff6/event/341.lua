@@ -880,7 +880,7 @@ map341_npc17=||do
 	sortObjects()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
-	fadeOutSong{speed=24}
+	fadeOutSong(24)
 	waitForSPC(3)
 	sleep(2)
 	setMap{mapIndex=340, dir=2, pos={0x36, 0x13}, noFadeIn=true, async=true}

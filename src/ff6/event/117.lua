@@ -575,7 +575,7 @@ local _0b0c75=||do
 	end}
 	dialog("DOMA SENTRY: So, it's finally happening…", {bottomOfScreen=true})
 	sleep(2)
-	fadeOutSong{speed=16}
+	fadeOutSong(16)
 	waitForSPC(3)
 	sleep(3/4)
 	dialog"A moment, Sir!"
@@ -1883,7 +1883,7 @@ map117_npc7=||do
 		sleep(2/15)
 		objSetDir(objIndex, 1)
 	end}
-	fadeOutSong{speed=32}
+	fadeOutSong(32)
 	sleep(1/2)
 	objScript{objIndex=2, cb=|objIndex|do
 		objSetDir(objIndex, 2)

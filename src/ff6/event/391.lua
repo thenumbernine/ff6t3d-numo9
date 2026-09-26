@@ -388,7 +388,7 @@ map391_touch0=map391_npc6:=map391_npc7:=map391_npc8:=||do
 	objSetVisible(24, false)
 	charSetParty(0, 1)
 	partySetChars(0, 255, 255, 255)
-	fadeInPrevSong{speed=32}
+	fadeInPrevSong(32)
 	objSetSprite(0, 0)
 	objSetPal(0, 2)
 	_0b3980()
@@ -678,7 +678,7 @@ map391_touch0=map391_npc6:=map391_npc7:=map391_npc8:=||do
 		objMoveDiag(objIndex, 6)
 	end}
 	sleep(3/4)
-	fadeOutSong{speed=64}
+	fadeOutSong(64)
 	shakeScreen(245)
 	sleep(6/4)
 	fadeInSong{song=57, speed=32}

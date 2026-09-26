@@ -194,7 +194,7 @@ map349_npc0=||do
 	end}
 	dialog"That's odd…"
 	sleep(3/4)
-	fadeOutSong{speed=8}
+	fadeOutSong(8)
 	waitForSPC(3)
 	playSong(15)
 	sleep(1)
@@ -442,7 +442,7 @@ map349_npc0=||do
 	sleep(1/2)
 	setMapLayer{layer=1, x=37, y=16, w=1, h=2, data={5, 21}, refresh=true}
 	playSound(44)
-	fadeOutSong{speed=6}
+	fadeOutSong(6)
 	waitForSPC(3)
 	sleep(1)
 	playSong(8)

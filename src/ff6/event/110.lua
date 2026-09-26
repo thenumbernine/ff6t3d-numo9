@@ -13,7 +13,7 @@ end
 map110_touch1 = assert(SavePoint)
 
 map110_npc0=||do
-	fadeOutSong{speed=32}
+	fadeOutSong(32)
 	if mapFlagGet(434) then
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -190,7 +190,7 @@ map110_npc0=||do
 		sleep(16/15)
 	end}
 	dialog"BANON: I'm so tired…\nLet me rest a while."
-	fadeOutSong{speed=192}
+	fadeOutSong(192)
 	objScript{objIndex=16, cb=|objIndex|do
 		sleep(8/15)
 		objMove(objIndex, 0, 2)
@@ -396,7 +396,7 @@ map110_touch0=||do
 	if not mapFlagGet(24) then return end
 	if mapFlagGet(501) then return end
 	mapFlagSet(501, true)
-	fadeOutSong{speed=255}
+	fadeOutSong(255)
 	dialog"Uwaaaa!\nThe Empire's invading!"
 	playSong(28)
 	objScript{objIndex=49, cb=|objIndex|do
@@ -411,7 +411,7 @@ map110_touch0=||do
 		objMove(objIndex, 2, 2)
 		sleep(8/15)
 	end}
-	fadeOutSong{speed=64}
+	fadeOutSong(64)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 35, false)
 		sleep(1/15)

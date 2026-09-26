@@ -450,7 +450,7 @@ map209_npc2=||do
 			sleep(4/15)
 		until false
 	end}
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	dialog"My Dear Maria,\nI want you for my wife.\nI'm coming for you…\n[TAB 6]The Wandering Gambler[END]"
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)

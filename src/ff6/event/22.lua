@@ -210,7 +210,7 @@ local _0cc645 = ||do
 	end)
 	fadeIn(4)
 	waitForFade()
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	dialog"BANON: They're coming!"
 	playSong(26)
 	mapFlagSet(460, true)
@@ -520,7 +520,7 @@ end
 
 -- called from map22
 local _0ccbaa=||do
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	sleep(1/2)
 	fadeOut()
 	waitForFade()
@@ -1376,7 +1376,7 @@ map22_npc0=||do
 		return
 	end
 	--_0cbcb1
-	fadeOutSong{speed=8}
+	fadeOutSong(8)
 	fadeIn()
 	waitForFade()
 	dialog"KEFKA: Aack!!\nI won't forget this!"
@@ -1612,7 +1612,7 @@ map22_npc0=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(6/4)
-	fadeOutSong{speed=64}
+	fadeOutSong(64)
 	dialog"[TERRA]: Nooo!!"
 	sleep(1)
 	playSong(0)
@@ -1717,7 +1717,7 @@ map22_npc0=||do
 	sleep(1)
 	eventBattle{eventBattleOptionsIndex=78, background=63, noSound=true, noBlur=true}
 	mapFlagSet(460, false)
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	sleep(1/2)
 	objSetVisible(0, false)
 	sortObjects()
@@ -1858,7 +1858,7 @@ map22_npc0=||do
 	fadeOut()
 	sleep(6/60)
 	setMap{mapIndex=30, zUpper=true, dir=3, pos={0x3d, 0x1d}, noFadeIn=true, useStartEvent=true}
-	fadeOutSong{speed=8}
+	fadeOutSong(8)
 	mapFlagSet(460, false)
 	mapFlagSet(700, false)
 	setScreenLocked(false)

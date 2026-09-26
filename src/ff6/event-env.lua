@@ -1043,13 +1043,13 @@ setMapAnimationSpeed = |args|do end
 
 
 playSong = |songIndex| do end
-playSound = |sfxIndex| do end
+playSound = |sfxIndex, pan, envelope|print('playSound ', sfxIndex, pan, envelope)
 waitForSound = ||do end
 spcInterrupt = ||do end
 fadeInSong = |args|do end
-fadeOutSong = |args|do end
-continueSong = ||do end
-fadeInPrevSong = |args|do end
+fadeOutSong = |speed|print('fadeOutSong', speed)
+continueSong = ||print'continueSong'
+fadeInPrevSong = |speed|print('fadeInPrevSong', speed)
 
 fadeThread = nil	-- drawThreads
 fadeAmount = 1	--- start fully black

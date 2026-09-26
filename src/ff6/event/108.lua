@@ -18,7 +18,7 @@ local _0afba6=||do
 	mapFlagSet(1051, true)
 	mapFlagSet(460, false)
 	mapFlagSet(19, true)
-	fadeOutSong{speed=32}
+	fadeOutSong(32)
 	fadeOut(8)
 	waitForFade()
 	sleep(1)
@@ -450,7 +450,7 @@ map108_npc0=||do
 					objAction(objIndex, 34, true)
 					sleep(12/15)
 				end}
-				fadeOutSong{speed=255}
+				fadeOutSong(255)
 				mapFlagSet(460, false)
 				setScreenLocked(true)
 				mapFlagSet(1052, true)

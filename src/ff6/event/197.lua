@@ -22,7 +22,7 @@ map197_touch0=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(417) then return end
 	mapFlagSet(729, true)
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	SetPartyForCharFlag()
 	partySetChars(1, 255, 255, 255)
 	objScript{objIndex=50, cb=|objIndex|do
@@ -394,7 +394,7 @@ map197_touch0=||do
 	end}
 	sleep(1)
 	dialog"A year passed…\nWhen I returned here, I learned that Rachel had perished in an Imperial attack.[CLEAR]Her memory returned just before she passed away.\nThe last thing she uttered was… [PAUSE]my name.[CLEAR]I should never have left her side.[CLEAR]I… [PAUSE]\nI failed her…"
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	sleep(1)
 	objScript{objIndex=51, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)

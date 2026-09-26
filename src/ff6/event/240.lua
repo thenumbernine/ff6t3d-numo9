@@ -593,7 +593,7 @@ local _0c818c=||do
 		objMove(objIndex, 0, 1)
 	end}
 	dialog"We're all here…"
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	SetPartyForCharFlag()
 	partySetChars(1, 9, 255, 255)
 	objScript{objIndex=1, cb=|objIndex|do

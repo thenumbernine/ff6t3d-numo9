@@ -150,7 +150,7 @@ _0aba0b=||do
 	objScript{objIndex=29, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 	end}
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	playSound(186)
 	objScript{objIndex=29, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)

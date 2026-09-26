@@ -59,7 +59,7 @@ map245_npc2=||do
 			end}
 			fadeOut(4)
 			waitForFade()
-			fadeOutSong{speed=8}
+			fadeOutSong(8)
 			sleep(1)
 			playSong(56)
 			waitForSPC(3)
@@ -161,7 +161,7 @@ map245_npc2=||do
 			RestoreParty()
 			PartySetSolid()
 			PartyHideAllExceptLeaderAndGiveUserControl()
-			fadeInPrevSong{speed=64}
+			fadeInPrevSong(64)
 			setScreenLocked(false)
 		end,
 		assert(Return)

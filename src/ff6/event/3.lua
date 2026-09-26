@@ -50,7 +50,7 @@ TentAnimationWorld=map3_touch0:=||do
 	end}
 	_0acfbd()
 	waitForSPC(3)
-	fadeInPrevSong{speed=16}
+	fadeInPrevSong(16)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
 	end}
@@ -81,7 +81,7 @@ map3_touch1=||do
 		objAction(objIndex, 34, false)
 	end}
 	sleep(1/2)
-	fadeOutSong{speed=32}
+	fadeOutSong(32)
 	mapFlagSet(1128, false)
 	setMap{mapIndex=391, zUpper=true, dir=2, pos={0x08, 0x0a}, noFadeIn=true, useStartEvent=true}
 	playSong(57)
@@ -174,7 +174,7 @@ map3_touch1=||do
 		objAction(objIndex, 35, false)
 	end}
 	sleep(3/4)
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	dialog("[CELES]: What's wrong, [TERRA]?[CLEAR][TERRA]: The island…\nThe world is groaning in pain…", {bottomOfScreen=true})
 	sleep(1/2)
 	objScript{objIndex=0, block=true, cb=|objIndex|do

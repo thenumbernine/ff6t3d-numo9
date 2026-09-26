@@ -187,7 +187,7 @@ map375_touch6=||do
 	mapFlagSet(381, false)
 	mapFlagSet(388, false)
 	setScreenLocked(true)
-	fadeOutSong{speed=80}
+	fadeOutSong(80)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 1, 1)
@@ -1428,7 +1428,7 @@ map375_touch6=||do
 		objSetDir(objIndex, 3)
 	end}
 	sleep(2)
-	fadeOutSong{speed=240}
+	fadeOutSong(240)
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -2604,7 +2604,7 @@ map375_touch6=||do
 	mapFlagSet(381, false)
 	mapFlagSet(388, false)
 	setScreenLocked(true)
-	fadeOutSong{speed=80}
+	fadeOutSong(80)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 1, 1)
@@ -3845,7 +3845,7 @@ map375_touch6=||do
 		objSetDir(objIndex, 3)
 	end}
 	sleep(2)
-	fadeOutSong{speed=240}
+	fadeOutSong(240)
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}

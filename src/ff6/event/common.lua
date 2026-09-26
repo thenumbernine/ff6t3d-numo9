@@ -397,7 +397,7 @@ end
 
 --_0acf67
 InnFadeOut=||do
-	fadeOutSong{speed=96}
+	fadeOutSong(96)
 	SetPartyForCharFlag()
 	PartySetNotSolid()
 	setScreenLocked(true)
@@ -438,7 +438,7 @@ end
 -- called from map76_npc3 & InnFadeIn
 _0acf98=||do
 	waitForSPC(3)
-	fadeInPrevSong{speed=32}
+	fadeInPrevSong(32)
 	fadeIn(8)
 	sleep(2)
 	objScript{objIndex=49, cb=|objIndex|do
@@ -555,7 +555,7 @@ end
 --_0ce566:
 GameOver=||do
 	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true, async=true}
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	objSetVehicle(49, 0, false)
 	objSetVehicle(50, 0, false)
 	objSetVehicle(51, 0, false)
@@ -616,7 +616,7 @@ GameOver=||do
 	playSong(62)
 	sleep(1)
 	dialog("[KEYPRESS 96][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	fadeOut(4)
 	waitForFade()
 	sleep(6/4)

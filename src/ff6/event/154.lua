@@ -207,7 +207,7 @@ map154_npc1=||do
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objAction(objIndex, 32, false)
 	end}
-	fadeOutSong{speed=160}
+	fadeOutSong(160)
 	sleep(2)
 	dialog"[TERRA]: The very day the world fell, Kefka turned some kind of beam on this town.[CLEAR]Almost all of the adults perished trying to save their children…"
 	mapFlagSet(460, true)
@@ -527,7 +527,7 @@ map154_npc1=||do
 	end}
 	dialog("[TAB 6]Papa!!\n[TAB 6]Mama!!![END]I'", {async=true,hideBG=true})
 	sleep(6/4)
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	fadeOut(4)
 	waitForFade()
 	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
@@ -646,7 +646,7 @@ map154_npc1=||do
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objAction(objIndex, 34, true)
 	end}
-	fadeOutSong{speed=240}
+	fadeOutSong(240)
 	sleep(2)
 	dialog"[TERRA]: I can honestly say I don't know what's going on inside of me…[CLEAR]And the more I try to understand it, the less inclined I am to fight."
 	playSong(0)

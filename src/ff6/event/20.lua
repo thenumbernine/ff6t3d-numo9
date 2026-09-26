@@ -353,7 +353,7 @@ map20_touch9=||do
 	end}
 	sleep(1)
 	dialog("BANON: We MUST get the Espers to understand.[CLEAR]We have to establish a bond of trust between humans and Espers. Only one person can do this…", {bottomOfScreen=true})
-	fadeOutSong{speed=128}
+	fadeOutSong(128)
 	sleep(1/2)
 	objScript{objIndex=39, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)

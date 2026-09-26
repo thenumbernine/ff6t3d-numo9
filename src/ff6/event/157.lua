@@ -140,7 +140,7 @@ map157_npc7=||do
 	return callForDialogResult(
 		||dialog"If you had a helmet you could make it to Nikeah.",
 		||do
-			fadeOutSong{speed=128}
+			fadeOutSong(128)
 			sleep(1)
 			playSong(58)
 			mapFlagSet(460, true)
