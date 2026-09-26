@@ -105,20 +105,20 @@ end
 -- also called by lots
 _0ac770=||do
 	charSwitch{
-		{0, ||do partySetChars(0, 255, 255, 255) end},
-		{1, ||do partySetChars(1, 255, 255, 255) end},
-		{4, ||do partySetChars(4, 255, 255, 255) end},
-		{6, ||do partySetChars(6, 255, 255, 255) end},
-		{5, ||do partySetChars(5, 255, 255, 255) end},
-		{2, ||do partySetChars(2, 255, 255, 255) end},
-		{3, ||do partySetChars(3, 255, 255, 255) end},
-		{7, ||do partySetChars(7, 255, 255, 255) end},
-		{8, ||do partySetChars(8, 255, 255, 255) end},
-		{9, ||do partySetChars(9, 255, 255, 255) end},
-		{10, ||do partySetChars(10, 255, 255, 255) end},
-		{11, ||do partySetChars(11, 255, 255, 255) end},
-		{12, ||do partySetChars(12, 255, 255, 255) end},
-		{13, ||do partySetChars(13, 255, 255, 255) end},
+		{0, ||partySetChars(0)},
+		{1, ||partySetChars(1)},
+		{4, ||partySetChars(4)},
+		{6, ||partySetChars(6)},
+		{5, ||partySetChars(5)},
+		{2, ||partySetChars(2)},
+		{3, ||partySetChars(3)},
+		{7, ||partySetChars(7)},
+		{8, ||partySetChars(8)},
+		{9, ||partySetChars(9)},
+		{10, ||partySetChars(10)},
+		{11, ||partySetChars(11)},
+		{12, ||partySetChars(12)},
+		{13, ||partySetChars(13)},
 	}
 end
 
@@ -174,15 +174,11 @@ _0ac7fe=||do
 	end}
 end
 
--- "this is a classroom for beginners" calls this ...
--- and celes "grandad you have to eat"
--- and edgar "get ready" "yes sir"
---_0aca8d:
+--_0aca8d
 MoveToFaceUpAtNPC=||do
 	SetCharFlagForDir()
 	charSwitch{
-		-- if facing down
-		{2, ||do
+		{2, ||do	-- facing down
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMoveDiag(objIndex, 2)
 				objMove(objIndex, 2, 1)
@@ -190,16 +186,14 @@ MoveToFaceUpAtNPC=||do
 				objSetDir(objIndex, 0)
 			end}
 		end},
-		-- if facing right
-		{1, ||do
+		{1, ||do	-- facing right
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMove(objIndex, 2, 1)
 				objMove(objIndex, 1, 1)
 				objSetDir(objIndex, 0)
 			end}
 		end},
-		-- if facing left
-		{3, ||do
+		{3, ||do	-- facing left
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMove(objIndex, 2, 1)
 				objMove(objIndex, 3, 1)
@@ -209,10 +203,11 @@ MoveToFaceUpAtNPC=||do
 	}
 end
 
+-- "MoveToFaceDownAtNPC"
 _0acab3=||do
 	SetCharFlagForDir()
 	charSwitch{
-		{0, ||do
+		{0, ||do	-- facing up
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMoveDiag(objIndex, 3)
 				objMove(objIndex, 0, 1)
@@ -220,14 +215,14 @@ _0acab3=||do
 				objSetDir(objIndex, 2)
 			end}
 		end},
-		{1, ||do
+		{1, ||do	-- facing right
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMove(objIndex, 0, 1)
 				objMove(objIndex, 1, 1)
 				objSetDir(objIndex, 2)
 			end}
 		end},
-		{3, ||do
+		{3, ||do	-- facing left
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMove(objIndex, 0, 1)
 				objMove(objIndex, 3, 1)
@@ -237,30 +232,60 @@ _0acab3=||do
 	}
 end
 
--- used by lots
+-- "MoveToFaceRightAtNPC"
 _0acad9=||do
 	SetCharFlagForDir()
 	charSwitch{
-		{2, ||do
+		{2, ||do	-- facing down
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMove(objIndex, 3, 1)
 				objMove(objIndex, 2, 1)
 				objSetDir(objIndex, 1)
 			end}
 		end},
-		{0, ||do
+		{0, ||do	-- facing up
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMove(objIndex, 3, 1)
 				objMove(objIndex, 0, 1)
 				objSetDir(objIndex, 1)
 			end}
 		end},
-		{3, ||do
+		{3, ||do	-- facing up
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMove(objIndex, 0, 1)
 				objMove(objIndex, 3, 2)
 				objMove(objIndex, 2, 1)
 				objSetDir(objIndex, 1)
+			end}
+		end},
+	}
+end
+
+-- called from map226 (Zozo Ramuh's Room), map219 (Esper World), map317 (Cyan's Dream: 3 Stooges)
+-- "MoveToFaceLeftAtNPC"
+_0acaff=||do
+	SetCharFlagForDir()
+	charSwitch{
+		{2, ||do	-- facing down
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 1, 1)
+				objMove(objIndex, 2, 1)
+				objSetDir(objIndex, 3)
+			end}
+		end},
+		{0, ||do	-- facing up
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 1, 1)
+				objMove(objIndex, 0, 1)
+				objSetDir(objIndex, 3)
+			end}
+		end},
+		{1, ||do	-- facing right
+			objScript{objIndex=49, block=true, cb=|objIndex|do
+				objMove(objIndex, 2, 1)
+				objMove(objIndex, 1, 2)
+				objMove(objIndex, 0, 1)
+				objSetDir(objIndex, 3)
 			end}
 		end},
 	}
@@ -828,53 +853,11 @@ _0b2caa=||do
 	stopTimer(3)
 end
 
--- called by ...
+-- "ClearLocalControl"
 _0b2dfa=||do
-	mapFlagSet(496, false)
-	mapFlagSet(497, false)
-	mapFlagSet(498, false)
-	mapFlagSet(499, false)
-	mapFlagSet(500, false)
-	mapFlagSet(501, false)
-	mapFlagSet(502, false)
-	mapFlagSet(503, false)
-	mapFlagSet(504, false)
-	mapFlagSet(505, false)
-	mapFlagSet(506, false)
-	mapFlagSet(507, false)
-	mapFlagSet(508, false)
-	mapFlagSet(509, false)
-	mapFlagSet(510, false)
-	mapFlagSet(511, false)
-end
-
--- called from map226 (Zozo Ramuh's Room), map219 (Esper World), map317 (Cyan's Dream: 3 Stooges)
-_0acaff=||do
-	SetCharFlagForDir()
-	charSwitch{
-		{2, ||do
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objMove(objIndex, 1, 1)
-				objMove(objIndex, 2, 1)
-				objSetDir(objIndex, 3)
-			end}
-		end},
-		{0, ||do
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objMove(objIndex, 1, 1)
-				objMove(objIndex, 0, 1)
-				objSetDir(objIndex, 3)
-			end}
-		end},
-		{1, ||do
-			objScript{objIndex=49, block=true, cb=|objIndex|do
-				objMove(objIndex, 2, 1)
-				objMove(objIndex, 1, 2)
-				objMove(objIndex, 0, 1)
-				objSetDir(objIndex, 3)
-			end}
-		end},
-	}
+	for i=0,15 do
+		mapFlagSet(mapFlagIndex.localControl+i, false)
+	end
 end
 
 -- called from map238 etc etc
@@ -1020,24 +1003,11 @@ _0ac8f6=||do
 	end}
 end
 
--- lots, change party member
+-- "ClearAllParties"
 _0af61a=||do
-	charSetParty(0, 0)
-	charSetParty(1, 0)
-	charSetParty(2, 0)
-	charSetParty(3, 0)
-	charSetParty(4, 0)
-	charSetParty(5, 0)
-	charSetParty(6, 0)
-	charSetParty(7, 0)
-	charSetParty(8, 0)
-	charSetParty(9, 0)
-	charSetParty(10, 0)
-	charSetParty(11, 0)
-	charSetParty(12, 0)
-	charSetParty(13, 0)
-	charSetParty(14, 0)
-	charSetParty(15, 0)
+	for i=0,15 do
+		charSetParty(i, 0)
+	end
 end
 
 -- used by map250 (vector) and map397 (solitary island)
