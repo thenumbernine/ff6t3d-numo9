@@ -6,25 +6,43 @@ _0aae11=||do
 	dialog"A dragon is sitting smack in the middle of the stage!"
 end
 
+_0af0fc=|objIndex|do
+	repeat
+		objDisableAnimation(objIndex)
+		repeat
+			objSetSpeed(objIndex, 2)
+			objMoveDiag(objIndex, 0)
+			objSetSpeed(objIndex, 4)
+			objMoveDiag(objIndex, 2)
+			sleep(1/15)
+		until math.random() < .5
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 1)
+		objSetSpeed(objIndex, 4)
+		objMoveDiag(objIndex, 3)
+	until false
+end
+
+local _0af10e=|objIndex|do
+	repeat
+		objDisableAnimation(objIndex)
+		repeat
+			objSetSpeed(objIndex, 2)
+			objMoveDiag(objIndex, 3)
+			objSetSpeed(objIndex, 4)
+			objMoveDiag(objIndex, 1)
+			sleep(1/15)
+		until math.random() < .5
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objSetSpeed(objIndex, 4)
+		objMoveDiag(objIndex, 0)
+	until false
+end
+
 -- called by 231, 233, 234
 _0af0fa=||do
 	objScript{objIndex=19, cb=_0af0fc}
-	local _0af10e=|objIndex|do
-		repeat
-			objDisableAnimation(objIndex)
-			repeat
-				objSetSpeed(objIndex, 2)
-				objMoveDiag(objIndex, 3)
-				objSetSpeed(objIndex, 4)
-				objMoveDiag(objIndex, 1)
-				sleep(1/15)
-			until math.random() < .5
-			objSetSpeed(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objSetSpeed(objIndex, 4)
-			objMoveDiag(objIndex, 0)
-		until false
-	end
 	objScript{objIndex=21, cb=_0af10e}
 end
 

@@ -45,6 +45,8 @@ getWalkSpeedFromFF6 = gameState!.getWalkSpeedFromFF6
 getDirFromFF6 = gameState!.getDirFromFF6
 mapFlagIndex = gameState!.mapFlagIndex
 mapFlagGet = gameState!.mapFlagGet
+
+-- event-cmds, world-cmds, vehicle-cmds
 mapFlagSet = gameState!.mapFlagSet
 
 
@@ -330,6 +332,8 @@ local charEntGetIndex=|e|(
 	)-1
 )
 
+showPortraitForCharacter = |charIndex|print('showPortraitForCharacter', charIndex)
+
 setCharSwitchFlags=|cond|do
 	print('setCharSwitchFlags', cond)
 	for i=0,15 do
@@ -568,6 +572,7 @@ local actionToSeq = {
 	[0x36] = {seq='frame29'},	-- Opera Singer: Mouth Open
 	[0x37] = {seq='frame30'},	-- Opera Singer: Mouth Closed
 }
+-- object-cmds and world-cmds
 objAction = |objIndex, actionIndex, hflip| do
 	local obj = getObj(objIndex)
 	if not obj then return end
@@ -652,7 +657,9 @@ end
 -- probably turns off/on walking animation for objMove
 -- since objMove controls lete river boat
 -- and otherwise you'd see your party walking through the river
+-- object-cmds
 objDisableAnimation = |objIndex|do end
+-- object-cmds
 objEnableAnimation = |objIndex|do end
 
 -- TODO how is this different from charSetName?
@@ -664,6 +671,7 @@ print('objSetName', objIndex, nameIndex, newname)
 	obj.name = newname
 end
 
+-- event-cmds, object-cmds, vehicle-cmds, world-cmds
 -- map19_touch4 is a great example that obj setters for empty objects just do nothing
 --  who knows maybe they set the state without the object present, and that means I'll have to start tracking the object state here even if there's no object...
 objSetVisible = |objIndex, visible|do
@@ -696,7 +704,7 @@ objSetScript = |objIndex, f|do
 end
 
 objSetPal = |objIndex, palIndex|do
---print('objSetPal', objIndex, palIndex)
+print('objSetPal', objIndex, palIndex)
 	local obj = getObj(objIndex)
 	if not obj then return end
 	obj.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
@@ -715,6 +723,7 @@ from everything8215's notes:
 4 = 4 pixels/frame = 15 tiles/second
 5 = 8 pixels/frame = 30 tiles/second (object-script only)
 --]]
+-- object-cmds and world-cmds
 objSetSpeed = |objIndex, walkSpeed|do
 --print('objSetSpeed', objIndex, walkSpeed)
 	local obj = getObj(objIndex)
@@ -722,6 +731,7 @@ objSetSpeed = |objIndex, walkSpeed|do
 	obj.walkSpeed = getWalkSpeedFromFF6(walkSpeed)
 end
 
+-- object-cmds
 objSetPos = |objIndex, x, y|do
 print('objSetPos', objIndex, x, y)
 	if not gameState.client.stage then
@@ -734,6 +744,7 @@ print('objSetPos', objIndex, x, y)
 	obj:setStandPos(x, y, -1)
 end
 
+-- object-cmds
 objScrollTo = |objIndex|do
 	local obj = getObj(objIndex)
 	if not obj then return end
@@ -752,6 +763,7 @@ objScrollTo = |objIndex|do
 	end))
 end
 
+-- object-cmds and world-cmds
 objSetDir = |objIndex, ff6dir|do
 	-- convert from theirs (clock hand) to mine (graph angle)
 	local obj = getObj(objIndex)
@@ -759,6 +771,7 @@ objSetDir = |objIndex, ff6dir|do
 	obj.dirIndex = getDirFromFF6(ff6dir)
 end
 
+-- object-cmds and world-cmds
 objMove = |objIndex, ff6dir, dist| do
 	objSetDir(objIndex, ff6dir)
 	local obj = getObj(objIndex)
@@ -785,6 +798,7 @@ local diags = {
 	vec3(-2, 1, 0),			-- up 1 left 2
 	vec3(-1, 2, 0),			-- up 2 left 1
 }
+-- object-cmds and world-cmds
 objMoveDiag = |objIndex, moveCmd| do
 	local obj = getObj(objIndex)
 	if not obj then return end
@@ -800,12 +814,18 @@ objMoveDiag = |objIndex, moveCmd| do
 	--]]
 end
 
+-- object-cmds
 objJump = |objIndex|do
 end
 
+-- object-cmds
 objJumpHigh = |objIndex|do
 end
 
+-- object-cmds
+eventFlagToggle = |flagIndex|print('eventFlagToggle', flagIndex)
+
+-- event-cmds
 objScript = |args|do
 	local objIndex = args!.objIndex
 	local block = args.block
@@ -829,7 +849,7 @@ objWaitFor = |objIndex| do
 	gameState.objScriptThreads[objIndex] = nil
 end
 
--- in fact this function can be called from event-cmds and object-cmds, so TODO obj->objIndex
+-- event-cmds and object-cmds
 objSetVehicle = |objIndex, vehicleIndex, showRider| do
 print('objSetVehicle', objIndex, vehicleIndex, showRider)
 	local obj = getObj(objIndex)
@@ -1018,8 +1038,10 @@ end
 -- this is supposed to modify tiles, but meh
 setMapLayer = ||do end
 refreshMapLayerChanges = ||do end
-changeLayerPriority = |layerIndex|do end
 scrollBackgroundLayer = |args|do end
+
+-- object-cmds:
+changeLayerPriority = |layerIndex|do end
 
 changeMapPalette=|...|do
 --	print('changeMapPalette', ...)
@@ -1044,12 +1066,14 @@ setMapAnimationSpeed = |args|do end
 
 playSong = |songIndex, volume, altStart|print('playSong', songIndex, volume, altStart)
 playSound = |sfxIndex, pan, envelope|print('playSound ', sfxIndex, pan, envelope)
-waitForSound = ||print'waitForSound'
-spcInterrupt = |destAddr|print('spcInterrupt', destAddr)
 fadeInSong = |songIndex, speed, altStart|print('fadeInSong', songIndex, speed, altStart)
 fadeOutSong = |speed|print('fadeOutSong', speed)
 continueSong = ||print'continueSong'
 fadeInPrevSong = |speed|print('fadeInPrevSong', speed)
+syncSPC=|pos|print('syncSPC', pos)
+waitForSPC=|port| print('waitForSPC', port)
+waitForSound = ||print'waitForSound'
+spcInterrupt = |destAddr|print('spcInterrupt', destAddr)
 
 fadeThread = nil	-- drawThreads
 fadeAmount = 1	--- start fully black
@@ -1076,11 +1100,14 @@ fadeTo = |dt, fadeEnd|do
 		end
 	end)
 end
+
+-- event-cmds, world-cmds, vehicle-cmds
 fadeIn = |dt| fadeTo((dt or 0)/4, 0)
+
+-- event-cmds, world-cmds, vehicle-cmds
 fadeOut = |dt| fadeTo((dt or 0)/4, 1)
 
-syncSPC=|pos|print('syncSPC', pos)
-waitForSPC=|port| print('waitForSPC', port)
+stopFade = ||print'stopFade'
 waitForFade = ||do
 	--[[
 	if fadeThread then join(fadeThread) end
@@ -1095,7 +1122,7 @@ waitForFade = ||do
 	fadeThread = nil
 end
 
-clearOverlay = ||do print'clearOverlay' end
+clearOverlay = ||'clearOverlay'
 
 -- arg is 242-248 ... aka 0xf2-0xf8 ... hmm
 shakeScreen = |arg|do
@@ -1151,7 +1178,7 @@ startTimer=|args|do
 	t.showInMap = args.showInMap
 	t.pauseInMenu = args.pauseInMenu
 	t.cb = args!.cb
---print('startTimer', require'ext.tolua'(t))
+print('startTimer', require'ext.tolua'(t))
 end
 
 -- 0-3
@@ -1454,10 +1481,15 @@ callForDialogResult = |...|do
 end
 
 waitForDialogWindow=|| do
+	print'waitForDialogWindow'
 	lastWin?:doModal()
 	lastWin = nil
 end
 
+waitForDialogButtonPress=||do
+	print'waitForDialogButtonPress'
+	waitForDialogWindow()
+end
 
 openShopMenu = |shopIndex|do
 	-- TODO this better
@@ -1538,12 +1570,12 @@ openFinalBattleMenu = ||print('openFinalBattleMenu')
 showPyramidObject = |arg|print('showPyramidObject', arg)
 hidePyramidObject = ||print'hidePyramidObject'
 
--- TODO these are worldScript, put them in their own env
+-- world-cmds
 changeToShip = ||print'changeToShip'
 figaroSubmerge = ||print'figaroSubmerge'
 figaroEmerge = ||print'figaroEmerge'
 
--- these are vehicleScript
+-- vehicle-cmds
 changeCameraDir = |arg|print('changeCameraDir', arg)
 changeMoveDir = |arg|print('changeMoveDir', arg)
 --[[ what is dir? looks like bitflags...
@@ -1578,8 +1610,10 @@ showVectorApproach = ||print'showVectorApproach'
 vehicleSetGfx = |gfx|print('vehicleSetGfx', gfx)	-- 'falcon', 'bird', 'morphed_terra'
 showCinematicF6 = ||print'showCinematicF6'
 
--- these are both worldScript and vehicleScript
+-- world-cmds and vehicle-cmds
 airshipSetPos = |x, y|print('airshipSetPos', x, y)
+
+-- world-cmds and vehicle-cmds
 --miniMapVisible  = true / false
 
 
@@ -1656,9 +1690,15 @@ eventBattle = |args|do
 	scriptStopUserControl()	-- back you go
 end
 
-disableFixedColorMath=|...|do
-	print('TODO disableFixedColorMath', ...)
-end
+randomBattle=||print'randomBattle'
+monsterInABoxBattle=||print'monsterInABoxBattle'
+
+unlockAllSwdTechs=||print'unlockAllSwdTechs'
+unlockBumRush=||print'unlockBumRush'
+
+setFixedColorMathAdd=|...|print('setFixedColorMathAdd', ...)
+setFixedColorMathSub=|...|print('setFixedColorMathSub', ...)
+disableFixedColorMath=|...|print('disableFixedColorMath', ...)
 
 --[[
 oops, changePalette functions were off one bit ... here's the ones I have to update:
