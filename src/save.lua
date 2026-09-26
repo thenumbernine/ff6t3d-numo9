@@ -421,17 +421,6 @@ assert.eq(self.armies[i], army)
 
 		self:refreshStage(self.stage)
 		--]]
-
-print('Client.load: #client.armies', #self.armies)
-for i,army in ipairs(self.armies) do
-	print('Client.load: #client.armies['..i..'].ents', #self.armies[i].ents)
-end
-if not self.armies[gameState.maxArmies+1] then
-	print('Client.load: !!! DANGER !!! lost armies[gameState.maxArmies+1], the view-army')
-elseif #self.armies[gameState.maxArmies+1].ents == 0 then
-	print('Client.load: !!! DANGER !!! lost armies[gameState.maxArmies+1].ents[1], the view-entity')
-end
-
 	end
 
 	Client.save = |:|do
@@ -750,24 +739,6 @@ trace('!!! how did you get so many units in your team? !!! only saving '..Client
 		--]]
 
 		reportfield('done', 0)
-
-
--- sometimes view gets lost, and if it saves view lost then the save file won't load ...
-print('Client.save: #client.armies', #self.armies)
-for i,army in ipairs(self.armies) do
-	print('Client.save: #client.armies['..i..'].ents', #self.armies[i].ents)
-end
-if not self.armies[gameState.maxArmies] then
-	print('Client.save: !!! DANGER !!! lost armies[gameState.maxArmies], the view-army')
-elseif #self.armies[gameState.maxArmies].ents == 0 then
-	print('Client.save: !!! DANGER !!! lost armies[gameState.maxArmies].ents[1], the view-entity')
-end
--- TODO TODO
--- when view is lost. view.army still points to armies[gameState.maxArmies]
--- but armies[gameState.maxArmies].ents is empty, and its leader is nil
-
--- TODO also warn if any characters sprites don't match their jobs (I think something in save() or load() is mixing these up...)
-
 	end
 end, |err| do
 	trace(err..'\n'..traceback())

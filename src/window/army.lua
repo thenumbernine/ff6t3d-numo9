@@ -17,15 +17,29 @@ ArmyWindow.init = |:, args| do
 
 	self.partyWin = args!.partyWin
 
-	local StatWindow = require 'window.stat'
-	self.statWin = StatWindow{
-		client = client,
-		ent = self.currentArmy.ents[1],
-	}
-	self.winstack:removeObject(self.statWin)
-	self.winstack:insert(#self.winstack, self.statWin)
-
 	self:refresh()
+end
+
+ArmyWindow.setStatWindowEnt = |:,ent|do
+	if ent then
+		if self.statWin then
+			self.statWin.ent = ent
+			self.statWin:refresh()
+		else
+			local StatWindow = require 'window.stat'
+			self.statWin = StatWindow{
+				client = client,
+				ent = self.currentArmy.ents[1],
+			}
+			self.winstack:removeObject(self.statWin)
+			self.winstack:insert(#self.winstack, self.statWin)
+		end
+	else
+		if self.statWin then
+			self.statWin:close()
+			self.statWin = nil
+		end
+	end
 end
 
 ArmyWindow.refresh = |:|do
@@ -56,10 +70,9 @@ ArmyWindow.refresh = |:|do
 	for indexInArmy,ent in ipairs(army.ents) do
 		local sel = self.indexInArmy == indexInArmy
 		lines:insert{
-			text = (sel and '<' or ' ') .. (ent?.name or ''),
+			text = (sel and '<' or ' ') .. (ent and ent.name or ''),
 			onMove = ||do
-				self.statWin.ent = ent
-				self.statWin:refresh()
+				self:setStatWindowEnt(ent)
 			end,
 			onSelect = ||do
 				if not self.indexInArmy then
@@ -114,10 +127,12 @@ ArmyWindow.refresh = |:|do
 		}
 	end
 	self:setLines(lines)
+
+	self:setStatWindowEnt(self.army.ents[1])
 end
 
 ArmyWindow.close = |:|do
-	self.statWin:close()
+	self.statWin?:close()
 	ArmyWindow.super.close(self)
 end
 

@@ -53,6 +53,7 @@ end
 map217_npc4=||do
 	dialog"Why has this happened now after all these years?"
 end
+
 map217_npc1=||do
 	dialog"MADUIN: Listen well, and think clearly![CLEAR]What will you do?\n[PROMPT](Return together?)\n[PROMPT](Leave her here?)"
 	return callForDialogResult(
