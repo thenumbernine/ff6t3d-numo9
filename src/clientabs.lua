@@ -15,7 +15,7 @@ local ClientAbs = class()
 ClientAbs.gold = 0
 
 ClientAbs.init = |:, args|do
-	args ??= {}
+	args = args or {}
 
 	-- .ents is all ents, some outside of armies now
 	self.ents = table()
@@ -58,7 +58,7 @@ end
 
 ClientAbs.addItem = |:,item, count|do
 	if not item then return end
-	count ??= 1
+	count = count or 1
 	if count <= 0 then return end
 	local _, entry = self.backpack:findi(nil, |entry| entry.item == item)
 	if entry then

@@ -4,7 +4,7 @@ local vec3 = require 'vec.vec3'
 local Army = class()
 
 Army.init = |:,args|do
-	args ??= {}
+	args = args or {}
 
 	-- list of ents in this army
 	-- I will allow padding with 'false' for empty spaces i.e. FF6 party char==255

@@ -98,7 +98,7 @@ local blockTypes = {
 local Stage = class()
 
 Stage.init = |:, args|do
-	args ??= {}
+	args = args or {}
 	self.index = args!.index 	-- stage index, used for saving
 	self.name = args.name	-- debugging?
 
@@ -831,7 +831,9 @@ Stage.placeMonstersAndFightClient = |args|do
 	-- in ff6 playthrough cutscenes, client.stage has precedence
 	local stage = client.stage or leader.stage
 
-	stage.canStands ??= stage:buildCanStands()
+	if not stage.canStands then
+		stage.canStands = stage:buildCanStands()
+	end
 
 	local monsterArmy = Army{
 		affiliation = 'evil',

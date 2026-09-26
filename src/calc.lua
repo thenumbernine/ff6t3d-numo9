@@ -343,7 +343,7 @@ print('Calc: attack elements', table.unpack(attackElements or {}))
 print('Calc: start',dmg)
 		if (weapon and weapon.oneSixteenthOfMax) or (spell and spell.oneSixteenthOfMax) then
 			local power
-			if spell then power = spell?.power ?? 0 end
+			if spell then power = spell and spell.power or 0 end
 			if weapon and not power then power = weapon.physPower or weapon.pointsGiven end
 			if not power then power = 0 end
 
@@ -369,7 +369,7 @@ print('Calc: magic power',dmg)
 					dmg = math.floor(dmg * 3 / 2)
 print('Calc: monster bonus',dmg)
 				end
-				local spellPower = spell?.power ?? 0
+				local spellPower = spell and spell.power or 0
 				dmg = spellPower * 4 + math.floor(attacker.level * dmg * spellPower / 32)
 print('Calc: spell power',spellPower)
 print('Calc: attacker level',attacker.level)

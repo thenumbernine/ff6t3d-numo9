@@ -39,7 +39,7 @@ UnitWindow.refresh = |:|do
 		}
 	end
 	lines:insert{
-		text = 'Job : '..(ent?.job?.name ?? '-'),
+		text = 'Job : '..(ent and ent.job and ent.job.name or '-'),
 		onSelect = || do
 			-- TODO "ChooseJobWindow"
 			local jobWin
@@ -96,7 +96,7 @@ UnitWindow.refresh = |:|do
 			local refreshSkillFieldWin
 			refreshSkillFieldWin = || do
 				local lines = ent.skillFields:mapi(|skillField| {
-					text = skillFieldIcons[skillField]..': '..(ent[skillField]?.name ?? '-'),
+					text = skillFieldIcons[skillField]..': '..(ent[skillField] and ent[skillField].name or '-'),
 					onSelect = || do
 						local nullSkill = {name = '-None-'}
 						local skillList = table{nullSkill}

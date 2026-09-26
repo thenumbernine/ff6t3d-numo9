@@ -1414,7 +1414,7 @@ Battle.castSpell = |:, caster, tile, spell|do
 	local entsOnTile = self:entsOnTiles{tile}
 
 	local chooseTileOrUnit = |tileOrUnit| do
-		tileOrUnit ??= 'tile'	-- tile by default
+		tileOrUnit = tileOrUnit or 'tile'	-- tile by default
 		local targetEnt
 		if tileOrUnit == 'unit' then
 			if #entsOnTile > 1 then

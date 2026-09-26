@@ -679,7 +679,10 @@ Client.refreshStage = |:, stage|do
 	self.drawBackground = stage.drawBackground
 
 	-- lazy hack for now, if a client enters a stage then set its lighting stuff up
-	self.useSunlight = stage.useSunlight ?? true	-- default to true? or only set if args has set?
+	-- default to true? or only set if args has set?
+	if self.useSunlight == nil then
+		self.useSunlight =  true
+	end
 
 	-- or maybe set it to the stage and poke it every frame?
 	if stage.voxelmapCullSideFlags then

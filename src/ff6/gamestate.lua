@@ -9,7 +9,7 @@ local vec3 = require 'vec.vec3'
 
 -- holds game-state flags
 -- and client
-local gameState = {}
+local gameState = setmetatable({}, {__index=_G})
 setfenv(1, gameState)
 
 -- I'll store the master list here separately
@@ -27,7 +27,7 @@ treasureFlagBytes = {}
 treasureFlagSet = |flagIndex, value|do
 	local k = flagIndex>>3
 	local mask = 1<<(flagIndex&7)
-	treasureFlagBytes[k] ??= 0
+	treasureFlagBytes[k] = treasureFlagBytes[k] or 0
 	if value then
 		treasureFlagBytes[k] |= mask
 	else
@@ -36,7 +36,7 @@ treasureFlagSet = |flagIndex, value|do
 end
 
 treasureFlagGet = |flagIndex|do
-	return 0 ~= 1 & ((treasureFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
+	return 0 ~= 1 & ((treasureFlagBytes[flagIndex>>3] or 0) >> (flagIndex&7))
 end
 
 -- keys 0 thru 223 <-> flags 0 thru 1791
@@ -261,7 +261,7 @@ end
 	else
 		local k = flagIndex>>3
 		local mask = 1<<(flagIndex&7)
-		mapFlagBytes[k] ??= 0
+		mapFlagBytes[k] = mapFlagBytes[k] or 0
 		if value then
 			mapFlagBytes[k] |= mask
 		else
@@ -296,7 +296,7 @@ mapFlagGet = |flagIndex|do
 	elseif flagIndex == mapFlagIndex.pressedA then
 		return btnp'a'
 	else
-		return 0 ~= 1 & ((mapFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
+		return 0 ~= 1 & ((mapFlagBytes[flagIndex>>3] or 0) >> (flagIndex&7))
 	end
 end
 
@@ -340,13 +340,13 @@ BYTE		BIT		DESC
 --]]
 battleFlagGet = |flagIndex|do
 	if flagIndex == 64 then return true end	-- set to 'false' when you lose the battle
-	return 0 ~= 1 & ((battleFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
+	return 0 ~= 1 & ((battleFlagBytes[flagIndex>>3] or 0) >> (flagIndex&7))
 end
 
 battleFlagSet = |flagIndex,value| do
 	local k = flagIndex>>3
 	local mask = 1<<(flagIndex&7)
-	battleFlagBytes[k] ??= 0
+	battleFlagBytes[k] = battleFlagBytes[k] or 0
 	if value then
 		battleFlagBytes[k] |= mask
 	else
@@ -363,12 +363,12 @@ battleVarSet = |flagIndex, value| do
 	battleFlagBytes[flagIndex] = 0xff & value
 end
 battleVarInc = |flagIndex, value| do
-	battleFlagBytes[flagIndex] ??= 0
+	battleFlagBytes[flagIndex] = battleFlagBytes[flagIndex] or 0
 	battleFlagBytes[flagIndex] += value
 	battleFlagBytes[flagIndex] &= 0xff
 end
 battleVarInc = |flagIndex, value| do
-	battleFlagBytes[flagIndex] ??= 0
+	battleFlagBytes[flagIndex] = battleFlagBytes[flagIndex] or 0
 	battleFlagBytes[flagIndex] -= value
 	battleFlagBytes[flagIndex] &= 0xff
 end
@@ -378,12 +378,12 @@ end
 -- for Gau's Rage
 formationFlagBytes = {}
 formationFlagGet = |flagIndex|do
-	return 0 ~= 1 & ((formationFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
+	return 0 ~= 1 & ((formationFlagBytes[flagIndex>>3] or 0) >> (flagIndex&7))
 end
 formationFlagSet = |flagIndex,value| do
 	local k = flagIndex>>3
 	local mask = 1<<(flagIndex&7)
-	formationFlagBytes[k] ??= 0
+	formationFlagBytes[k] = formationFlagBytes[k] or 0
 	if value then
 		formationFlagBytes[k] |= mask
 	else

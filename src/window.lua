@@ -35,7 +35,7 @@ args:
 	a lot more, eventually all fields
 --]]
 Window.init = |:,args|do
-	args ??= {}
+	args = args or {}
 
 	self.client = args!.client
 
@@ -119,7 +119,7 @@ Window.update = |:|do
 		self:cancel()
 		return true
 	elseif self.client:btnp'x' then
-		self?:onMenu()
+		if self.onMenu then self:onMenu() end
 		return true
 	elseif self.client:btnp'l' then
 		self:moveCursor(-ui.size.y)
@@ -131,7 +131,7 @@ Window.update = |:|do
 
 	-- if a menu option became disabled ... advance
 	local line = self.selectableLines[self.currentLine]
-	if line and line?:disabled() then
+	if line and line.disabled and line:disabled() then
 		self:moveCursor(0)
 	end
 end
@@ -174,7 +174,7 @@ Window.moveCursor = |:,step|do
 
 		-- if we got a moveCursor(0) to refresh disabled, then cycle fwd if it's disabled:
 		if step == 0 then step = 1 end
-	until not line?:disabled()
+	until not (line.disabled and line:disabled())
 	or self.currentLine == startLine
 
 	line.onMove?()
@@ -222,7 +222,7 @@ Window.draw = |:|do
 			end
 			local x, y = (cursor.x + 1) * 8, cursor.y * 8
 			text(line.text, x, y, disabled and colors.grey or colors.white, colors.clear)
-			line?:onDraw(x,y, sel)
+			if line.onDraw then line:onDraw(x,y, sel) end
 		end
 		cursor.y += 1
 		i += 1
