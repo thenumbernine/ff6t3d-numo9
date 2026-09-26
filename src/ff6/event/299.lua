@@ -148,7 +148,7 @@ map299_touch9=||do
 										objAction(objIndex, 33, false)
 									end}
 									fadeOutSong{speed=16}
-									waitForSPC{port=3}
+									waitForSPC(3)
 									dialog("\nERAUQS SI DLROW EHT", {async=true,hideBG=true})
 									playSong(62)
 									waitForDialogWindow()
@@ -280,7 +280,7 @@ map299_touch1=||do
 	waitForFade()
 	mapFlagSet(460, true)
 	fadeOutSong{speed=48}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	playSong(17)
 	charSetParty(9, 0)
 	updateParty()

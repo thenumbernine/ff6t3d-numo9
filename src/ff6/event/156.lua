@@ -233,7 +233,7 @@ map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=m
 			objWaitFor(49)
 			setScreenLocked(false)
 			fadeOutSong{speed=15}
-			waitForSPC{port=3}
+			waitForSPC(3)
 			sleep(6/4)
 			if mapFlagGet(63) then
 				--_0bc1fb

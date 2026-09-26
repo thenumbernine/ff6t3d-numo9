@@ -195,7 +195,7 @@ map349_npc0=||do
 	dialog"That's odd…"
 	sleep(3/4)
 	fadeOutSong{speed=8}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	playSong(15)
 	sleep(1)
 	dialog("Grandpa!", {bottomOfScreen=true})
@@ -443,7 +443,7 @@ map349_npc0=||do
 	setMapLayer{layer=1, x=37, y=16, w=1, h=2, data={5, 21}, refresh=true}
 	playSound(44)
 	fadeOutSong{speed=6}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	sleep(1)
 	playSong(8)
 	sleep(1)

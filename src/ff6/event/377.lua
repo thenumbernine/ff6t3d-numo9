@@ -487,7 +487,7 @@ map377_touch0=map377_touch1:=map377_touch2:=||do
 		sleep(2)
 		mapFlagSet(460, false)
 		fadeOutSong{speed=96}
-		waitForSPC{port=3}
+		waitForSPC(3)
 		setParentMap{mapIndex=0, dir=2, pos={83, 239}}
 		setMap{mapIndex=6, dir=2, pos={0x10, 0x06}, noFadeIn=true, useStartEvent=true, async=true}
 		playSong(0)

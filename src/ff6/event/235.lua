@@ -196,7 +196,7 @@ map235_npc7=||do
 	sleep(12/4)
 	_0ac8e1()
 	playSong(44)
-	waitForSPC{port=3}
+	waitForSPC(3)
 	objScript{objIndex=33, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 23, 21)
 		objSetSpeed(objIndex, 3)
@@ -212,7 +212,7 @@ map235_npc7=||do
 	end}
 	playSong(0)
 	playSong(44)
-	waitForSPC{port=3}
+	waitForSPC(3)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}

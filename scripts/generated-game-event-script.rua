@@ -3412,7 +3412,7 @@ TentAnimation=||do
 	end}
 	playSong(184)
 	_0acfbd()
-	waitForSPC{port=3}
+	waitForSPC(3)
 	fadeInPrevSong{speed=16}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -3481,7 +3481,7 @@ TentAnimationWorld=map3_touch0:=||do
 		objAction(objIndex, 39, false)
 	end}
 	_0acfbd()
-	waitForSPC{port=3}
+	waitForSPC(3)
 	fadeInPrevSong{speed=16}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -6539,7 +6539,7 @@ map356_npc0=map357_npc0:=||do
 	setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x08}, noFadeIn=true, async=true}
 	mapFlagSet(704, true)
 	mapFlagSet(928, true)
-	syncSPC{pos=1}
+	syncSPC(1)
 	cutscene("ending character 50")
 	if not mapFlagGet(754) then goto _0a149a end
 	showPortraitForCharacter(2)
@@ -6721,7 +6721,7 @@ map356_npc0=map357_npc0:=||do
 	waitForFade()
 	objWaitFor(48)
 	_0ac97c()
-	syncSPC{pos=2}
+	syncSPC(2)
 	cutscene("ending character 130")
 	setMap{mapIndex=255, zUpper=true, dir=0, pos={0x0c, 0x0f}, noFadeIn=true, async=true}
 	tintColors{fixed=7, first=4, last=255}
@@ -6959,7 +6959,7 @@ map356_npc0=map357_npc0:=||do
 	fadeOut(8)
 	waitForFade()
 	_0ac97c()
-	syncSPC{pos=3}
+	syncSPC(3)
 	cutscene("ending character 64")
 	setMap{mapIndex=258, zUpper=true, dir=0, pos={0x04, 0x09}, noFadeIn=true, async=true}
 	tintColors{fixed=7, first=4, last=255}
@@ -7236,7 +7236,7 @@ map356_npc0=map357_npc0:=||do
 	fadeOut(8)
 	waitForFade()
 	_0ac97c()
-	syncSPC{pos=4}
+	syncSPC(4)
 	cutscene("ending character 60")
 	if not mapFlagGet(762) then goto _0a193d end
 	showPortraitForCharacter(10)
@@ -7408,7 +7408,7 @@ map356_npc0=map357_npc0:=||do
 	waitForFade()
 	objWaitFor(48)
 	_0ac97c()
-	syncSPC{pos=5}
+	syncSPC(5)
 	cutscene("ending character 135")
 	if not mapFlagGet(765) then goto _0a1abd end
 	showPortraitForCharacter(13)
@@ -7608,7 +7608,7 @@ mapFlagSet(454, false)
 waitForFade()
 objWaitFor(48)
 _0ac97c()
-syncSPC{pos=6}
+syncSPC(6)
 cutscene("ending character 70")
 if not mapFlagGet(764) then goto _0a1d12 end
 showPortraitForCharacter(12)
@@ -7937,7 +7937,7 @@ mapFlagSet(454, false)
 waitForFade()
 objWaitFor(48)
 _0ac97c()
-syncSPC{pos=7}
+syncSPC(7)
 cutscene("ending character 80")
 if not mapFlagGet(763) then goto _0a1ed5 end
 showPortraitForCharacter(11)
@@ -8253,7 +8253,7 @@ mapFlagSet(454, false)
 waitForFade()
 objWaitFor(48)
 _0ac97c()
-syncSPC{pos=8}
+syncSPC(8)
 cutscene("ending character 100")
 setMap{mapIndex=260, zUpper=true, dir=0, pos={0x08, 0x0a}, noFadeIn=true, async=true}
 changeMapPalette(14, 8)
@@ -8605,7 +8605,7 @@ sleep(1)
 fadeOut(4)
 waitForFade()
 _0ac97c()
-syncSPC{pos=9}
+syncSPC(9)
 cutscene("ending character 90")
 showPortraitForCharacter(0)
 setMap{mapIndex=268, zUpper=true, dir=0, pos={0x1c, 0x20}, noFadeIn=true, async=true}
@@ -8787,7 +8787,7 @@ waitForFade()
 if not mapFlagGet(295) then goto _0a226f end
 ::_0a226f::
 _0ac97c()
-syncSPC{pos=10}
+syncSPC(10)
 cutscene("ending character 110")
 if not mapFlagGet(760) then goto _0a240e end
 showPortraitForCharacter(8)
@@ -9076,7 +9076,7 @@ mapFlagSet(454, false)
 waitForFade()
 objWaitFor(48)
 _0ac97c()
-syncSPC{pos=11}
+syncSPC(11)
 cutscene("ending character 40")
 if not mapFlagGet(755) then goto _0a257a end
 showPortraitForCharacter(3)
@@ -9295,7 +9295,7 @@ mapFlagSet(454, false)
 waitForFade()
 objWaitFor(48)
 _0ac97c()
-syncSPC{pos=12}
+syncSPC(12)
 cutscene("ending character 120")
 if not mapFlagGet(759) then goto _0a267f end
 showPortraitForCharacter(7)
@@ -12602,7 +12602,7 @@ map299_touch9=||do
 										objAction(objIndex, 33, false)
 									end}
 									fadeOutSong{speed=16}
-									waitForSPC{port=3}
+									waitForSPC(3)
 									dialog("\nERAUQS SI DLROW EHT", {async=true,hideBG=true})
 									playSong(62)
 									waitForDialogWindow()
@@ -12873,7 +12873,7 @@ map299_touch1=||do
 	waitForFade()
 	mapFlagSet(460, true)
 	fadeOutSong{speed=48}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	playSong(17)
 	charSetParty(9, 0)
 	updateParty()
@@ -15161,7 +15161,7 @@ map397_npc3=||do
 	vehicleMove(64, 48)
 	setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x08}, noFadeIn=true}
 	fadeOutSong{speed=64}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	mapFlagSet(460, false)
 	_0ac7f1()
 	mapFlagSet(877, false)
@@ -22575,7 +22575,7 @@ return
 _0a8cef=||do
 	fadeOutSong{speed=64}
 	mapFlagSet(460, true)
-	waitForSPC{port=3}
+	waitForSPC(3)
 	playSong(58)
 end
 map171_npc0=||do
@@ -26193,7 +26193,7 @@ end}
 sleep(3/4)
 fadeOutSong{speed=128}
 dialog"[TERRA]: Come on!"
-waitForSPC{port=3}
+waitForSPC(3)
 playSong(53)
 fadeOut(8)
 waitForFade()
@@ -27914,7 +27914,7 @@ map237_npc2=||do
 		changeBackgroundPalette{func=4, color=6, intensity=3, 4, 79}
 		sleep(3/60)
 	end
-	waitForSPC{port=3}
+	waitForSPC(3)
 	playSong(66)
 	dialog("♬ Oh [SLEEP 10]Maria [SLEEP 16][KEYPRESS]\n   Oh [SLEEP 10]Maria [SLEEP 14][KEYPRESS]\n   Please, [SLEEP 13]hear my [SLEEP 13]voice! [SLEEP 23][KEYPRESS]\n   How I long to [SLEEP 19]be with you! ♬ [SLEEP 29][KEYPRESS][END][LOCKE]: I'm going to", {async=true,hideBG=true,bottomOfScreen=true})
 	objScript{objIndex=18, cb=|objIndex|do
@@ -28025,7 +28025,7 @@ map237_npc2=||do
 		end}
 		sleep(6/4)
 	end
-	waitForSPC{port=3}
+	waitForSPC(3)
 	playSong(67)
 	_0ab342()
 	objScript{objIndex=48, cb=|objIndex|do
@@ -28842,7 +28842,7 @@ objScript{objIndex=18, cb=|objIndex|do
 	sleep(1/15)
 	objSetDir(objIndex, 2)
 end}
-waitForSPC{port=3}
+waitForSPC(3)
 playSong(69)
 dialog("♬ Maria [SLEEP 18][KEYPRESS][END]", {async=true,hideBG=true,bottomOfScreen=true})
 for i=1,3 do
@@ -28858,7 +28858,7 @@ sleep(10/4)
 objScript{objIndex=18, cb=|objIndex|do
 	objSetDir(objIndex, 0)
 end}
-syncSPC{pos=2}
+syncSPC(2)
 dialog("♬ Draco, [SLEEP 12][KEYPRESS]\n   I've waited so long. [SLEEP 12][KEYPRESS]\n   I knew you'd come. ♬ [SLEEP 16][KEYPRESS][END]♬ ", {async=true,hideBG=true,bottomOfScreen=true})
 for i=1,3 do
 	objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -28894,7 +28894,7 @@ objScript{objIndex=17, cb=|objIndex|do
 	objMove(objIndex, 3, 1)
 	objSetDir(objIndex, 2)
 end}
-syncSPC{pos=3}
+syncSPC(3)
 objScript{objIndex=16, cb=|objIndex|do
 	objSetDir(objIndex, 2)
 end}
@@ -28949,7 +28949,7 @@ for i=1,6 do
 	end}
 	sleep(1/4)
 end
-syncSPC{pos=4}
+syncSPC(4)
 dialog("♬ For the [SLEEP 7][KEYPRESS]rest of my [SLEEP 8][KEYPRESS]life [SLEEP 3][KEYPRESS]\n   I'll keep you [SLEEP 7][KEYPRESS]near… ♬ [SLEEP 8][KEYPRESS][END]  It", {async=true,hideBG=true,bottomOfScreen=true})
 objScript{objIndex=18, block=true, cb=|objIndex|do
 	objMove(objIndex, 3, 2)
@@ -28980,7 +28980,7 @@ for i=1,3 do
 	end}
 	sleep(1/4)
 end
-syncSPC{pos=5}
+syncSPC(5)
 dialog("  It's a duel! ♬ [SLEEP 8][KEYPRESS][END]", {async=true,hideBG=true,bottomOfScreen=true})
 for i=1,4 do
 	objScript{objIndex=17, block=true, cb=|objIndex|do
@@ -28995,7 +28995,7 @@ objScript{objIndex=18, cb=|objIndex|do
 	objSetDir(objIndex, 1)
 end}
 sleep(16/4)
-waitForSPC{port=3}
+waitForSPC(3)
 playSong(70)
 objScript{objIndex=48, block=true, cb=|objIndex|do
 	objMove(objIndex, 2, 8)
@@ -29260,7 +29260,7 @@ map238_touch1=||do
 		objMove(objIndex, 2, 1)
 	end}
 	dialog("The next line is…?\n   [PROMPT](Oh my hero…)\n   [PROMPT](Alas, Draco…)[KEYPRESS 17][KEYPRESS][END]", {hideBG=true})
-	syncSPC{pos=1}
+	syncSPC(1)
 	callForDialogResult(
 		||do
 			dialog("♬ Oh [SLEEP 3]my [SLEEP 4]hero, [SLEEP 9]\n   so far away now. [SLEEP 12][KEYPRESS]\n   Will I ever [SLEEP 10]see your smile? [SLEEP 16][KEYPRESS][CLEAR]♬ Love goes away, [SLEEP 13]\n   like night into day. [SLEEP 12][KEYPRESS][CLEAR]♬ It's just a fading dream… ♬ [SLEEP 8][KEYPRESS]\n   [PROMPT](I wish I…)\n   [PROMPT](I'm the darkness) [KEYPRESS 14][KEYPRESS][END]♬ Alas, Drac", {async=true,hideBG=true})
@@ -29406,7 +29406,7 @@ map238_touch1=||do
 				objAction(objIndex, 55, false)
 			end}
 			sleep(32/60)
-			syncSPC{pos=2}
+			syncSPC(2)
 			callForDialogResult(
 				||do
 					dialog("♬ I wish I…uh? [SLEEP 16][KEYPRESS][END]", {async=true,hideBG=true})
@@ -29452,7 +29452,7 @@ map238_touch1=||do
 						sleep(1/15)
 						objSetDir(objIndex, 2)
 					end}
-					syncSPC{pos=3}
+					syncSPC(3)
 					callForDialogResult(
 						||do
 							dialog("♬ Must I forget you? [SLEEP 10]\n   Our solemn promise? [SLEEP 11][KEYPRESS]\n   Will autumn [SLEEP 9]take the place\n   of spring? [SLEEP 16][KEYPRESS][CLEAR]♬ What shall I do? [SLEEP 10]\n   I'm lost without you. [SLEEP 12][KEYPRESS]\n   Speak [SLEEP 6]to me [SLEEP 3]once more! ♬ [SLEEP 16][KEYPRESS][END]♬ Prince R", {async=true,hideBG=true})
@@ -29750,7 +29750,7 @@ map236_touch0=||do
 		objSetSpeed(objIndex, 0)
 		objMove(objIndex, 0, 1)
 	end}
-	syncSPC{pos=4}
+	syncSPC(4)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 45, false)
 	end}
@@ -29773,7 +29773,7 @@ map236_touch0=||do
 		objMoveDiag(objIndex, 8)
 	end}
 	dialog("♬ We must part now. [SLEEP 10]\n   My life goes on. [SLEEP 12][KEYPRESS]\n   But my heart [SLEEP 8]won't give\n   you up. [SLEEP 17][KEYPRESS][CLEAR]♬ Ere I walk away, [SLEEP 10]\n   let me hear you say. [SLEEP 12][KEYPRESS]\n   I meant as much to you… ♬ [SLEEP 19][KEYPRESS][END]♬ So gen", {hideBG=true})
-	syncSPC{pos=5}
+	syncSPC(5)
 	dialog("♬ So gently, [SLEEP 10]\n   you touched my heart. [SLEEP 11][KEYPRESS]\n   I will be [SLEEP 9]forever [SLEEP 6]yours. [SLEEP 10][KEYPRESS][CLEAR]♬ Come what may, [SLEEP 12]\n   I won't age a day, [SLEEP 12][KEYPRESS]\n   I'll wait [SLEEP 7]for you, [SLEEP 4]always… ♬ [SLEEP 12][KEYPRESS][END]DRACO: Com", {hideBG=true})
 	sleep(6/4)
 	createObj(17)
@@ -29818,7 +29818,7 @@ map236_touch0=||do
 	sleep(22/4)
 	fadeOut(8)
 	waitForFade()
-	waitForSPC{port=3}
+	waitForSPC(3)
 	sleep(8/4)
 	objSetSolid(6, true)
 	charSetParty(1, 1)
@@ -30065,7 +30065,7 @@ map235_npc7=||do
 	sleep(12/4)
 	_0ac8e1()
 	playSong(44)
-	waitForSPC{port=3}
+	waitForSPC(3)
 	objScript{objIndex=33, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 23, 21)
 		objSetSpeed(objIndex, 3)
@@ -30081,7 +30081,7 @@ map235_npc7=||do
 	end}
 	playSong(0)
 	playSong(44)
-	waitForSPC{port=3}
+	waitForSPC(3)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -31155,7 +31155,7 @@ map24_touch1=map94_touch5:=map94_touch6:=map94_touch7:=map162_touch1:=||do
 	waitForFade()
 	playSong(184)
 	_0acfbd()
-	waitForSPC{port=3}
+	waitForSPC(3)
 	fadeInPrevSong{speed=32}
 	fadeIn(8)
 end
@@ -31178,7 +31178,7 @@ InnNormal=||do
 	end
 	--_0acd57
 	playSong(184)
-	waitForSPC{port=3}
+	waitForSPC(3)
 end
 InnDream1=||do
 	objSetVisible(49, false)
@@ -31512,7 +31512,7 @@ InnFadeIn=||do
 	return _0acf98(objIndex)
 end
 _0acf98=||do
-	waitForSPC{port=3}
+	waitForSPC(3)
 	fadeInPrevSong{speed=32}
 	fadeIn(8)
 	sleep(2)
@@ -37225,7 +37225,7 @@ _0afff0=||do
 	objSetVisible(1, false)
 	sortObjects()
 	fadeOutSong{speed=128}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	sleep(1)
 	setMap{mapIndex=112, dir=2, pos={0x07, 0x2a}, noFadeIn=true, async=true}
 	fadeOutSong{speed=255}
@@ -43433,7 +43433,7 @@ map377_touch0=map377_touch1:=map377_touch2:=||do
 		sleep(2)
 		mapFlagSet(460, false)
 		fadeOutSong{speed=96}
-		waitForSPC{port=3}
+		waitForSPC(3)
 		setParentMap{mapIndex=0, dir=2, pos={83, 239}}
 		setMap{mapIndex=6, dir=2, pos={0x10, 0x06}, noFadeIn=true, useStartEvent=true, async=true}
 		playSong(0)
@@ -50742,7 +50742,7 @@ _0b65cc=||dl
 	mapFlagSet(585, true)
 	mapFlagSet(460, false)
 	fadeOutSong{speed=160}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	setMap{mapIndex=511, dir=2, pos={0x00, 0x00}, async=true}
 	endScript()
 end
@@ -50925,7 +50925,7 @@ map116_touch1=||do
 			objIncMP(51, math.huge)
 			objIncMP(52, math.huge)
 			playSong(184)
-			waitForSPC{port=3}
+			waitForSPC(3)
 			fadeInPrevSong{speed=128}
 			fadeIn(8)
 			sleep(2)
@@ -51634,7 +51634,7 @@ map405_npc3=||do
 	sleep(26/60)
 	objWaitFor(49)
 	objWaitFor(20)
-	waitForSPC{port=3}
+	waitForSPC(3)
 	objSetSolid(49, true)
 	objSetSolid(20, true)
 	setScreenLocked(false)
@@ -52839,7 +52839,7 @@ map353_touch3=||do
 	miniMapVisible = false
 	setMap{mapIndex=349, setParentMap=true, zUpper=true, dir=2, pos={0x3f, 0x0d}, noFadeIn=true}
 	fadeOutSong{speed=64}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	playSong(0)
 	setScreenLocked(true)
 	objSetVisible(49, true)
@@ -53883,7 +53883,7 @@ map123_touch2=||do
 			sleep(4/4)
 			_0acfbd()
 			playSong(184)
-			waitForSPC{port=3}
+			waitForSPC(3)
 			fadeIn()
 			sleep(2)
 			objScript{objIndex=49, cb=|objIndex|do
@@ -57443,7 +57443,7 @@ _0b9aae=||do
 	dialog("DOMA SENTRY: So, it's finally happening…", {bottomOfScreen=true})
 	sleep(2)
 	fadeOutSong{speed=16}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	sleep(3/4)
 	dialog"A moment, Sir!"
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -58373,7 +58373,7 @@ _0ba0ec=||do
 	dialog"DOMA SENTRY: What lowdown, contemptible.!"
 	sleep(3/4)
 	mapFlagSet(460, true)
-	waitForSPC{port=3}
+	waitForSPC(3)
 	objScript{objIndex=2, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
 	end}
@@ -61365,7 +61365,7 @@ map141_touch7=map141_touch8:=||do
 	fadeOut(4)
 	waitForFade()
 	fadeOutSong{speed=32}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	playSong(0)
 	objSetVisible(49, false)
 	sortObjects()
@@ -62331,7 +62331,7 @@ map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=m
 			objWaitFor(49)
 			setScreenLocked(false)
 			fadeOutSong{speed=15}
-			waitForSPC{port=3}
+			waitForSPC(3)
 			sleep(6/4)
 			if mapFlagGet(63) then goto _0bc1fb end
 			playSong(0)
@@ -64062,7 +64062,7 @@ map332_npc3=||do
 	end
 	--_0bcd24
 	fadeOutSong{speed=16}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	playSong(135)
 	mapFlagSet(154, true)
 	sleep(1)
@@ -64117,7 +64117,7 @@ map332_npc3=||do
 	sortObjects()
 	setScreenLocked(false)
 	fadeOutSong{speed=21}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	deleteObj(3)
 	sortObjects()
 	fadeInPrevSong{speed=32}
@@ -65173,7 +65173,7 @@ _0bd7ac=||do
 		sleep(4/4)
 		_0acfbd()
 		playSong(184)
-		waitForSPC{port=3}
+		waitForSPC(3)
 		playSong(0)
 		charSetParty(3, 0)
 		sortObjects()
@@ -65730,7 +65730,7 @@ map349_npc0=||do
 	dialog"That's odd…"
 	sleep(3/4)
 	fadeOutSong{speed=8}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	playSong(15)
 	sleep(1)
 	dialog("Grandpa!", {bottomOfScreen=true})
@@ -65978,7 +65978,7 @@ map349_npc0=||do
 	setMapLayer{layer=1, x=37, y=16, w=1, h=2, data={5, 21}, refresh=true}
 	playSound(44)
 	fadeOutSong{speed=6}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	sleep(1)
 	playSong(8)
 	sleep(1)
@@ -72550,7 +72550,7 @@ map341_npc17=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	fadeOutSong{speed=24}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	sleep(2)
 	setMap{mapIndex=340, dir=2, pos={0x36, 0x13}, noFadeIn=true, async=true}
 	setMapLayer{layer=1, x=50, y=18, w=2, h=7, data={2, 2, 2, 2, 2, 2, 61, 61, 240, 240, 240, 59, 240, 240}}
@@ -92637,7 +92637,7 @@ map245_npc2=||do
 			fadeOutSong{speed=8}
 			sleep(1)
 			playSong(56)
-			waitForSPC{port=3}
+			waitForSPC(3)
 			if math.random() < .5 then
 				setFixedColorMathSub(6, 3, 1)
 				sleep(1/2)

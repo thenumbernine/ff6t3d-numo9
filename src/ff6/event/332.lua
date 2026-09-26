@@ -831,7 +831,7 @@ map332_npc3=||do
 	end
 	--_0bcd24
 	fadeOutSong{speed=16}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	playSong(135)
 	mapFlagSet(154, true)
 	sleep(1)
@@ -886,7 +886,7 @@ map332_npc3=||do
 	sortObjects()
 	setScreenLocked(false)
 	fadeOutSong{speed=21}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	deleteObj(3)
 	sortObjects()
 	fadeInPrevSong{speed=32}

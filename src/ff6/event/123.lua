@@ -81,7 +81,7 @@ map123_touch2=||do
 			sleep(4/4)
 			_0acfbd()
 			playSong(184)
-			waitForSPC{port=3}
+			waitForSPC(3)
 			fadeIn()
 			sleep(2)
 			objScript{objIndex=49, cb=|objIndex|do

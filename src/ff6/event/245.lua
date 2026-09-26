@@ -62,7 +62,7 @@ map245_npc2=||do
 			fadeOutSong{speed=8}
 			sleep(1)
 			playSong(56)
-			waitForSPC{port=3}
+			waitForSPC(3)
 			if math.random() < .5 then
 				setFixedColorMathSub(6, 3, 1)
 				sleep(1/2)

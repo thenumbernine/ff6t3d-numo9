@@ -12,7 +12,7 @@ map24_touch1 = ||do
 	waitForFade()
 	playSong(184)
 	_0acfbd()
-	waitForSPC{port=3}
+	waitForSPC(3)
 	fadeInPrevSong{speed=32}
 	fadeIn(8)
 end

@@ -49,7 +49,7 @@ TentAnimationWorld=map3_touch0:=||do
 		objAction(objIndex, 39, false)
 	end}
 	_0acfbd()
-	waitForSPC{port=3}
+	waitForSPC(3)
 	fadeInPrevSong{speed=16}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)

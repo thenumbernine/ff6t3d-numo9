@@ -392,7 +392,7 @@ InnNormal=||do
 	end
 	--_0acd57
 	playSong(184)
-	waitForSPC{port=3}
+	waitForSPC(3)
 end
 
 --_0acf67
@@ -437,7 +437,7 @@ end
 
 -- called from map76_npc3 & InnFadeIn
 _0acf98=||do
-	waitForSPC{port=3}
+	waitForSPC(3)
 	fadeInPrevSong{speed=32}
 	fadeIn(8)
 	sleep(2)

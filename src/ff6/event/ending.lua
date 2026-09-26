@@ -106,7 +106,7 @@ _0a1afa=||do
 	waitForFade()
 	objWaitFor(48)
 	_0ac97c()
-	syncSPC{pos=6}
+	syncSPC(6)
 	cutscene("ending character 70")
 	if mapFlagGet(764) then
 		showPortraitForCharacter(12)
@@ -450,7 +450,7 @@ _0a1afa=||do
 	waitForFade()
 	objWaitFor(48)
 	_0ac97c()
-	syncSPC{pos=7}
+	syncSPC(7)
 	cutscene("ending character 80")
 	if mapFlagGet(763) then
 		showPortraitForCharacter(11)
@@ -778,7 +778,7 @@ _0a1afa=||do
 	waitForFade()
 	objWaitFor(48)
 	_0ac97c()
-	syncSPC{pos=8}
+	syncSPC(8)
 	cutscene("ending character 100")
 	setMap{mapIndex=260, zUpper=true, dir=0, pos={0x08, 0x0a}, noFadeIn=true, async=true}
 	changeMapPalette(14, 8)
@@ -1134,7 +1134,7 @@ _0a1afa=||do
 	fadeOut(4)
 	waitForFade()
 	_0ac97c()
-	syncSPC{pos=9}
+	syncSPC(9)
 	cutscene("ending character 90")
 	showPortraitForCharacter(0)
 	setMap{mapIndex=268, zUpper=true, dir=0, pos={0x1c, 0x20}, noFadeIn=true, async=true}
@@ -1317,7 +1317,7 @@ _0a1afa=||do
 	--if not mapFlagGet(295) then goto _0a226f end
 	--::_0a226f::
 	_0ac97c()
-	syncSPC{pos=10}
+	syncSPC(10)
 	cutscene("ending character 110")
 	if not mapFlagGet(760) then
 		--_0a240e
@@ -1629,7 +1629,7 @@ _0a2446=||do
 	waitForFade()
 	objWaitFor(48)
 	_0ac97c()
-	syncSPC{pos=11}
+	syncSPC(11)
 	cutscene("ending character 40")
 	if mapFlagGet(755) then
 		showPortraitForCharacter(3)
@@ -1860,7 +1860,7 @@ _0a2446=||do
 	waitForFade()
 	objWaitFor(48)
 	_0ac97c()
-	syncSPC{pos=12}
+	syncSPC(12)
 	cutscene("ending character 120")
 	if mapFlagGet(759) then
 		showPortraitForCharacter(7)

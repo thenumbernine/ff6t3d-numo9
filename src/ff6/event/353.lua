@@ -196,7 +196,7 @@ map353_touch3=||do
 	miniMapVisible = false
 	setMap{mapIndex=349, setParentMap=true, zUpper=true, dir=2, pos={0x3f, 0x0d}, noFadeIn=true}
 	fadeOutSong{speed=64}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	playSong(0)
 	setScreenLocked(true)
 	objSetVisible(49, true)

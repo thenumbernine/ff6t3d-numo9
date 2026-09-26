@@ -235,7 +235,7 @@ map231_npc17=||do
 			sleep(1/15)
 			objSetDir(objIndex, 2)
 		end}
-		waitForSPC{port=3}
+		waitForSPC(3)
 		playSong(69)
 		dialog("♬ Maria [SLEEP 18][KEYPRESS][END]", {async=true,hideBG=true,bottomOfScreen=true})
 		for i=1,3 do
@@ -251,7 +251,7 @@ map231_npc17=||do
 		objScript{objIndex=18, cb=|objIndex|do
 			objSetDir(objIndex, 0)
 		end}
-		syncSPC{pos=2}
+		syncSPC(2)
 		dialog("♬ Draco, [SLEEP 12][KEYPRESS]\n   I've waited so long. [SLEEP 12][KEYPRESS]\n   I knew you'd come. ♬ [SLEEP 16][KEYPRESS][END]♬ ", {async=true,hideBG=true,bottomOfScreen=true})
 		for i=1,3 do
 			objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -287,7 +287,7 @@ map231_npc17=||do
 			objMove(objIndex, 3, 1)
 			objSetDir(objIndex, 2)
 		end}
-		syncSPC{pos=3}
+		syncSPC(3)
 		objScript{objIndex=16, cb=|objIndex|do
 			objSetDir(objIndex, 2)
 		end}
@@ -342,7 +342,7 @@ map231_npc17=||do
 			end}
 			sleep(1/4)
 		end
-		syncSPC{pos=4}
+		syncSPC(4)
 		dialog("♬ For the [SLEEP 7][KEYPRESS]rest of my [SLEEP 8][KEYPRESS]life [SLEEP 3][KEYPRESS]\n   I'll keep you [SLEEP 7][KEYPRESS]near… ♬ [SLEEP 8][KEYPRESS][END]  It", {async=true,hideBG=true,bottomOfScreen=true})
 		objScript{objIndex=18, block=true, cb=|objIndex|do
 			objMove(objIndex, 3, 2)
@@ -373,7 +373,7 @@ map231_npc17=||do
 			end}
 			sleep(1/4)
 		end
-		syncSPC{pos=5}
+		syncSPC(5)
 		dialog("  It's a duel! ♬ [SLEEP 8][KEYPRESS][END]", {async=true,hideBG=true,bottomOfScreen=true})
 		for i=1,4 do
 			objScript{objIndex=17, block=true, cb=|objIndex|do
@@ -388,7 +388,7 @@ map231_npc17=||do
 			objSetDir(objIndex, 1)
 		end}
 		sleep(16/4)
-		waitForSPC{port=3}
+		waitForSPC(3)
 		playSong(70)
 		objScript{objIndex=48, block=true, cb=|objIndex|do
 			objMove(objIndex, 2, 8)

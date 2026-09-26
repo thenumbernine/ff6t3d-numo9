@@ -881,7 +881,7 @@ map341_npc17=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	fadeOutSong{speed=24}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	sleep(2)
 	setMap{mapIndex=340, dir=2, pos={0x36, 0x13}, noFadeIn=true, async=true}
 	setMapLayer{layer=1, x=50, y=18, w=2, h=7, data={2, 2, 2, 2, 2, 2, 61, 61, 240, 240, 240, 59, 240, 240}}

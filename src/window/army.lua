@@ -53,59 +53,65 @@ ArmyWindow.refresh = |:|do
 		}
 	end
 	-- TODO how about a window for alll armies, not just current army?
-	for _,ent in ipairs(army.ents) do
-		if ent then
-			lines:insert{
-				text = ent.name,
-				onMove = ||do
-					self.statWin.ent = ent
-					self.statWin:refresh()
-				end,
-				onSelect = ||do
-					local UnitWindow = require 'window.unit'
-					UnitWindow{
-						client = client,
-						ent = ent,
-						armyWin = self,
-						partyWin = self.partyWin,
-						statWin = self.statWin,
-						pos = self.border.min + 1,
-					}
-				end,
-				onDraw = |line, x, y, sel|do
-					drawJob(
-						ent.job,
-						self.border.min.x << 3,
-						y + 8,
-						sel and 'cheer' or 'stand',
-						ent.palette,
-						ent.paletteOffset
-					)
-				end,
-			}
+	for indexInArmy,ent in ipairs(army.ents) do
+		local sel = self.indexInArmy == indexInArmy
+		lines:insert{
+			text = (sel and '<' or ' ') .. (ent?.name or ''),
+			onMove = ||do
+				self.statWin.ent = ent
+				self.statWin:refresh()
+			end,
+			onSelect = ||do
+				if not self.indexInArmy then
+					self.indexInArmy = indexInArmy
+				else
+					if self.indexInArmy == indexInArmy then
+						if ent then
+							local UnitWindow = require 'window.unit'
+							UnitWindow{
+								client = client,
+								ent = ent,
+								armyWin = self,
+								partyWin = self.partyWin,
+								statWin = self.statWin,
+								pos = self.border.min + 1,
+							}
+						end
+					else
+						army.ents[self.indexInArmy], army.ents[indexInArmy]
+						= army.ents[indexInArmy], army.ents[self.indexInArmy]
+					end
+					self.indexInArmy = nil
+				end
+				self:refresh()
+			end,
+			onDraw = ent and |line, x, y, sel|do
+				drawJob(
+					ent.job,
+					self.border.min.x << 3,
+					y + 8,
+					sel and 'cheer' or 'stand',
+					ent.palette,
+					ent.paletteOffset
+				)
+			end,
+		}
 
-			-- insert a blank row after our current row
-			-- use its onDraw for drawing sprite
-			-- honestly maybe I should put onDraw on the current line for the party member
-			lines:insert{
-				text = ' Level: '..tostring(ent.level),
-				cantSelect = true,
-			}
-			lines:insert{
-				text = ' HP: '..tostring(ent.hp)..'/'..tostring(ent.hpMax),
-				cantSelect = true,
-			}
-			lines:insert{
-				text = ' MP: '..tostring(ent.mp)..'/'..tostring(ent.mpMax),
-				cantSelect = true,
-			}
-		else
-			lines:insert''
-			lines:insert{text='', cantSelect=true}
-			lines:insert{text='', cantSelect=true}
-			lines:insert{text='', cantSelect=true}
-			lines:insert{text='', cantSelect=true}
-		end
+		-- insert a blank row after our current row
+		-- use its onDraw for drawing sprite
+		-- honestly maybe I should put onDraw on the current line for the party member
+		lines:insert{
+			text = ent and (' Level: '..tostring(ent.level)) or '',
+			cantSelect = true,
+		}
+		lines:insert{
+			text = ent and (' HP: '..tostring(ent.hp)..'/'..tostring(ent.hpMax)) or '',
+			cantSelect = true,
+		}
+		lines:insert{
+			text = ent and (' MP: '..tostring(ent.mp)..'/'..tostring(ent.mpMax)) or '',
+			cantSelect = true,
+		}
 	end
 	self:setLines(lines)
 end

@@ -392,7 +392,7 @@ map116_touch1=||do
 			objIncMP(51, math.huge)
 			objIncMP(52, math.huge)
 			playSong(184)
-			waitForSPC{port=3}
+			waitForSPC(3)
 			fadeInPrevSong{speed=128}
 			fadeIn(8)
 			sleep(2)

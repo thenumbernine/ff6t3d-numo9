@@ -507,7 +507,10 @@ Client.update = |:|do
 				-- does that mean you can still talk to them?
 				-- when can't you?
 				-- will the airship help me determine that?
-				or (o.army and o.army.hidden)
+				--or (o.army and o.army.hidden)
+				-- NOTICE this blocks celes opera, where she's in party #7...
+				-- so instead, only block our own party (i.e. followers)
+				or (o.army == self.army)
 			) then
 				if o.say then
 					walking = false

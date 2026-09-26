@@ -935,7 +935,7 @@ map237_npc2=||do
 		changeBackgroundPalette{func=4, color=6, intensity=3, 4, 79}
 		sleep(3/60)
 	end
-	waitForSPC{port=3}
+	waitForSPC(3)
 	playSong(66)
 	dialog("♬ Oh [SLEEP 10]Maria [SLEEP 16][KEYPRESS]\n   Oh [SLEEP 10]Maria [SLEEP 14][KEYPRESS]\n   Please, [SLEEP 13]hear my [SLEEP 13]voice! [SLEEP 23][KEYPRESS]\n   How I long to [SLEEP 19]be with you! ♬ [SLEEP 29][KEYPRESS][END][LOCKE]: I'm going to", {async=true,hideBG=true,bottomOfScreen=true})
 	objScript{objIndex=18, cb=|objIndex|do
@@ -1046,7 +1046,7 @@ map237_npc2=||do
 		end}
 		sleep(6/4)
 	end
-	waitForSPC{port=3}
+	waitForSPC(3)
 	playSong(67)
 	_0ab342()
 	objScript{objIndex=48, cb=|objIndex|do

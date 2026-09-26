@@ -163,7 +163,7 @@ map238_touch1=||do
 		objMove(objIndex, 2, 1)
 	end}
 	dialog("The next line is…?\n   [PROMPT](Oh my hero…)\n   [PROMPT](Alas, Draco…)[KEYPRESS 17][KEYPRESS][END]", {hideBG=true})
-	syncSPC{pos=1}
+	syncSPC(1)
 	return callForDialogResult(
 		||do
 			dialog("♬ Oh [SLEEP 3]my [SLEEP 4]hero, [SLEEP 9]\n   so far away now. [SLEEP 12][KEYPRESS]\n   Will I ever [SLEEP 10]see your smile? [SLEEP 16][KEYPRESS][CLEAR]♬ Love goes away, [SLEEP 13]\n   like night into day. [SLEEP 12][KEYPRESS][CLEAR]♬ It's just a fading dream… ♬ [SLEEP 8][KEYPRESS]\n   [PROMPT](I wish I…)\n   [PROMPT](I'm the darkness) [KEYPRESS 14][KEYPRESS][END]♬ Alas, Drac", {async=true,hideBG=true})
@@ -309,7 +309,7 @@ map238_touch1=||do
 				objAction(objIndex, 55, false)
 			end}
 			sleep(32/60)
-			syncSPC{pos=2}
+			syncSPC(2)
 			return callForDialogResult(
 				||do
 					dialog("♬ I wish I…uh? [SLEEP 16][KEYPRESS][END]", {async=true,hideBG=true})
@@ -355,7 +355,7 @@ map238_touch1=||do
 						sleep(1/15)
 						objSetDir(objIndex, 2)
 					end}
-					syncSPC{pos=3}
+					syncSPC(3)
 					return callForDialogResult(
 						||do
 							dialog("♬ Must I forget you? [SLEEP 10]\n   Our solemn promise? [SLEEP 11][KEYPRESS]\n   Will autumn [SLEEP 9]take the place\n   of spring? [SLEEP 16][KEYPRESS][CLEAR]♬ What shall I do? [SLEEP 10]\n   I'm lost without you. [SLEEP 12][KEYPRESS]\n   Speak [SLEEP 6]to me [SLEEP 3]once more! ♬ [SLEEP 16][KEYPRESS][END]♬ Prince R", {async=true,hideBG=true})

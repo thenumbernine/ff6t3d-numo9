@@ -43,7 +43,7 @@ _0afff0=||do
 	objSetVisible(1, false)
 	sortObjects()
 	fadeOutSong{speed=128}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	sleep(1)
 	setMap{mapIndex=112, dir=2, pos={0x07, 0x2a}, noFadeIn=true, async=true}
 	fadeOutSong{speed=255}

@@ -346,7 +346,7 @@ map397_npc3=||do
 	vehicleMove(64, 48)
 	setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x08}, noFadeIn=true}
 	fadeOutSong{speed=64}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	mapFlagSet(460, false)
 	_0ac7f1()
 	mapFlagSet(877, false)

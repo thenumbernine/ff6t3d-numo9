@@ -69,7 +69,7 @@ map236_touch0=||do
 		objSetSpeed(objIndex, 0)
 		objMove(objIndex, 0, 1)
 	end}
-	syncSPC{pos=4}
+	syncSPC(4)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 45, false)
 	end}
@@ -92,7 +92,7 @@ map236_touch0=||do
 		objMoveDiag(objIndex, 8)
 	end}
 	dialog("♬ We must part now. [SLEEP 10]\n   My life goes on. [SLEEP 12][KEYPRESS]\n   But my heart [SLEEP 8]won't give\n   you up. [SLEEP 17][KEYPRESS][CLEAR]♬ Ere I walk away, [SLEEP 10]\n   let me hear you say. [SLEEP 12][KEYPRESS]\n   I meant as much to you… ♬ [SLEEP 19][KEYPRESS][END]♬ So gen", {hideBG=true})
-	syncSPC{pos=5}
+	syncSPC(5)
 	dialog("♬ So gently, [SLEEP 10]\n   you touched my heart. [SLEEP 11][KEYPRESS]\n   I will be [SLEEP 9]forever [SLEEP 6]yours. [SLEEP 10][KEYPRESS][CLEAR]♬ Come what may, [SLEEP 12]\n   I won't age a day, [SLEEP 12][KEYPRESS]\n   I'll wait [SLEEP 7]for you, [SLEEP 4]always… ♬ [SLEEP 12][KEYPRESS][END]DRACO: Com", {hideBG=true})
 	sleep(6/4)
 	createObj(17)
@@ -137,7 +137,7 @@ map236_touch0=||do
 	sleep(22/4)
 	fadeOut(8)
 	waitForFade()
-	waitForSPC{port=3}
+	waitForSPC(3)
 	sleep(8/4)
 	objSetSolid(6, true)
 	charSetParty(1, 1)

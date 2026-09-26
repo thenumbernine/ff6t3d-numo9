@@ -996,7 +996,7 @@ _0b65cc=||do
 	mapFlagSet(585, true)
 	mapFlagSet(460, false)
 	fadeOutSong{speed=160}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	setMap{mapIndex=511, dir=2, pos={0x00, 0x00}, async=true}
 	endScript()
 end

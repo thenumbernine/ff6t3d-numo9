@@ -318,7 +318,7 @@ map141_touch7=map141_touch8:=||do
 	fadeOut(4)
 	waitForFade()
 	fadeOutSong{speed=32}
-	waitForSPC{port=3}
+	waitForSPC(3)
 	playSong(0)
 	objSetVisible(49, false)
 	sortObjects()

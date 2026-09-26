@@ -6,7 +6,7 @@ return |env|do setfenv(1, env)
 local _0a8cef=||do
 	fadeOutSong{speed=64}
 	mapFlagSet(460, true)
-	waitForSPC{port=3}
+	waitForSPC(3)
 	playSong(58)
 end
 

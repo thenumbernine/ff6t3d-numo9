@@ -1079,7 +1079,8 @@ end
 fadeIn = |dt| fadeTo((dt or 0)/4, 0)
 fadeOut = |dt| fadeTo((dt or 0)/4, 1)
 
-waitForSPC=|args| print'waitForSPC'
+syncSPC=|pos|print('syncSPC', pos)
+waitForSPC=|port| print('waitForSPC', port)
 waitForFade = ||do
 	--[[
 	if fadeThread then join(fadeThread) end

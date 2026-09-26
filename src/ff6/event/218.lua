@@ -270,7 +270,7 @@ map218_npc12=||do
 		sleep(3/4)
 		fadeOutSong{speed=128}
 		dialog"[TERRA]: Come on!"
-		waitForSPC{port=3}
+		waitForSPC(3)
 		playSong(53)
 		fadeOut(8)
 		waitForFade()

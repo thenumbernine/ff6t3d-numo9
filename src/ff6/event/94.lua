@@ -120,7 +120,7 @@ map94_touch5=map94_touch6:=map94_touch7:=||do
 	waitForFade()
 	playSong(184)
 	_0acfbd()
-	waitForSPC{port=3}
+	waitForSPC(3)
 	fadeInPrevSong{speed=32}
 	fadeIn(8)
 end
