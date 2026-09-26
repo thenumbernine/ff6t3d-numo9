@@ -1208,7 +1208,7 @@ print('dialog', text)
 			-- if we're not done then ... skip to end of dialog
 		end
 
-		win = lastWin := Window{
+		win = Window{
 			client = gameState.client,
 			hideCursor = true,
 			hideBG = args?.hideBG,
@@ -1218,6 +1218,7 @@ print('dialog', text)
 			ok = buttonPress,
 			cancel = buttonPress,
 		}
+		lastWin = win
 		local currentLine = 1
 		win.lines[currentLine] = Window.WindowLine{
 			cantSelect = true,

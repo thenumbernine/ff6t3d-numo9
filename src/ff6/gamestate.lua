@@ -1,4 +1,5 @@
 local range = require 'ext.range'
+local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
 
 -- the event script glue layer and battle script glue layer have some overlaps...
@@ -7,42 +8,44 @@ local vec3 = require 'vec.vec3'
 -- or maybe I should give it a metatable for when I do load/save?
 
 -- holds game-state flags
--- and gameState.client
+-- and client
 local gameState = {}
+setfenv(1, gameState)
 
 -- I'll store the master list here separately
---gameState.client.ents will hold 1-16 BattleEnt objects for your team characters
+--client.ents will hold 1-16 BattleEnt objects for your team characters
 -- ... and 17 for the view
 
 
 -- this is turning into a generic constants file...
-gameState.maxArmies = 7
+maxArmies = 7
+numSwitchingParties = 3	-- only switch 3 parties at once
 
 -- keys 0 thru 63 <-> flags 0 thru 511
-local treasureFlagBytes = gameState.treasureFlagBytes := {}
+treasureFlagBytes = {}
 
-local treasureFlagSet = gameState.treasureFlagSet := |flagIndex, value|do
+treasureFlagSet = |flagIndex, value|do
 	local k = flagIndex>>3
 	local mask = 1<<(flagIndex&7)
-	gameState.treasureFlagBytes[k] ??= 0
+	treasureFlagBytes[k] ??= 0
 	if value then
-		gameState.treasureFlagBytes[k] |= mask
+		treasureFlagBytes[k] |= mask
 	else
-		gameState.treasureFlagBytes[k] &= ~mask
+		treasureFlagBytes[k] &= ~mask
 	end
 end
 
-local treasureFlagGet = gameState.treasureFlagGet := |flagIndex|do
-	return 0 ~= 1 & ((gameState.treasureFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
+treasureFlagGet = |flagIndex|do
+	return 0 ~= 1 & ((treasureFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
 end
 
 -- keys 0 thru 223 <-> flags 0 thru 1791
 -- first 0x60 are map flags, next 0x80 are npc flags
 -- this table is 0-based
-local mapFlagBytes = gameState.mapFlagBytes := {}
+mapFlagBytes = {}
 
 -- there's 768 map flags, 1024 npc flags, total 1792 bits = 224 bytes
-local mapFlagIndex = gameState.mapFlagIndex := {
+mapFlagIndex = {
 	intro_terra = 1,	-- 1 is used for intro tritoch
 	intro_locke = 3,
 	intro_edgar = 4,
@@ -240,7 +243,7 @@ mapFlagNameForIndex = table.map(mapFlagIndex, |i,name| (name,i)):setmetatable(ni
 
 -- map flag getter
 -- this is its own function because some flags double as vars, so I'll need to conditionally read/write their values
-local mapFlagSet = gameState.mapFlagSet := |flagIndex, value, silent|do
+mapFlagSet = |flagIndex, value, silent|do
 if not silent then	-- hide any out-of-script calls
 	print('mapFlagSet', flagIndex, value, mapFlagNameForIndex[flagIndex] or '')
 end
@@ -248,59 +251,58 @@ end
 	-- 164 is 'inWoR'
 	-- 416-431 are the 'charSwitch' options
 	if flagIndex == mapFlagIndex.partyDirUp then
-		gameState.client.army.leader.dirIndex = 1
+		client.army.leader.dirIndex = 1
 	elseif flagIndex == mapFlagIndex.partyDirRight then
-		gameState.client.army.leader.dirIndex = 0
+		client.army.leader.dirIndex = 0
 	elseif flagIndex == mapFlagIndex.partyDirDown then
-		gameState.client.army.leader.dirIndex = 3
+		client.army.leader.dirIndex = 3
 	elseif flagIndex == mapFlagIndex.partyDirLeft then
-		gameState.client.army.leader.dirIndex = 2
+		client.army.leader.dirIndex = 2
 	else
 		local k = flagIndex>>3
 		local mask = 1<<(flagIndex&7)
-		gameState.mapFlagBytes[k] ??= 0
+		mapFlagBytes[k] ??= 0
 		if value then
-			gameState.mapFlagBytes[k] |= mask
+			mapFlagBytes[k] |= mask
 		else
-			gameState.mapFlagBytes[k] &= ~mask
+			mapFlagBytes[k] &= ~mask
 		end
 	end
 
 	-- after setting check
 	if flagIndex == mapFlagIndex.enablePartySwitching then
-		--for i=1,gameState.maxArmies do
-		for i=1,3 do	-- only switch 3 parties at once?
+		for i=1,numSwitchingParties do
 			local hidden
 			if value then	-- enable switching <=> show all parties
 				hidden = false
 			else			-- disable switching <=> show only active party ...?
-				hidden = gameState.client.armies[i] ~= gameState.client.army
+				hidden = client.armies[i] ~= client.army
 			end
-			gameState.client.armies[i].hidden = hidden
+			client.armies[i].hidden = hidden
 		end
 	end
 end
 
-local mapFlagGet = gameState.mapFlagGet := |flagIndex|do
+mapFlagGet = |flagIndex|do
 	if type(flagIndex) == 'string' then flagIndex = mapFlagIndex![flagIndex] end
 	if flagIndex == mapFlagIndex.partyDirUp then
-		return gameState.client.army.leader.dirIndex == 1
+		return client.army.leader.dirIndex == 1
 	elseif flagIndex == mapFlagIndex.partyDirRight then
-		return gameState.client.army.leader.dirIndex == 0
+		return client.army.leader.dirIndex == 0
 	elseif flagIndex == mapFlagIndex.partyDirDown then
-		return gameState.client.army.leader.dirIndex == 3
+		return client.army.leader.dirIndex == 3
 	elseif flagIndex == mapFlagIndex.partyDirLeft then
-		return gameState.client.army.leader.dirIndex == 2
+		return client.army.leader.dirIndex == 2
 	elseif flagIndex == mapFlagIndex.pressedA then
 		return btnp'a'
 	else
-		return 0 ~= 1 & ((gameState.mapFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
+		return 0 ~= 1 & ((mapFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
 	end
 end
 
 -- keys 0 thru 36 for battle flags 0 thru 295
 -- ff6.lua's SaveSlot 'battleVars' overlaps this starting at the 4th byte...
-local battleFlagBytes = gameState.battleFlagBytes := {}
+battleFlagBytes = {}
 
 --[[
 in everything8215's ff6tool, battle-flags are called "local battle switch"
@@ -336,12 +338,12 @@ BYTE		BIT		DESC
 27-34:6		216-278		'local'
 36			288-295		'monster flags' (like which of the 6 formation slots are used??)
 --]]
-local battleFlagGet = gameState.battleFlagGet := |flagIndex|do
+battleFlagGet = |flagIndex|do
 	if flagIndex == 64 then return true end	-- set to 'false' when you lose the battle
 	return 0 ~= 1 & ((battleFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
 end
 
-local battleFlagSet = gameState.battleFlagSet := |flagIndex,value| do
+battleFlagSet = |flagIndex,value| do
 	local k = flagIndex>>3
 	local mask = 1<<(flagIndex&7)
 	battleFlagBytes[k] ??= 0
@@ -354,18 +356,18 @@ end
 
 -- battle vars overlap battle flags, right?
 -- and battle flags start at byte 0, because the highest i see referenced is 295...
-local battleVarGet = gameState.battleVarGet := |flagIndex|
+battleVarGet = |flagIndex|
 	battleFlagBytes[flagIndex] or 0
 
-local battleVarSet = gameState.battleVarSet := |flagIndex, value| do
+battleVarSet = |flagIndex, value| do
 	battleFlagBytes[flagIndex] = 0xff & value
 end
-local battleVarInc = gameState.battleVarInc := |flagIndex, value| do
+battleVarInc = |flagIndex, value| do
 	battleFlagBytes[flagIndex] ??= 0
 	battleFlagBytes[flagIndex] += value
 	battleFlagBytes[flagIndex] &= 0xff
 end
-local battleVarInc = gameState.battleVarInc := |flagIndex, value| do
+battleVarInc = |flagIndex, value| do
 	battleFlagBytes[flagIndex] ??= 0
 	battleFlagBytes[flagIndex] -= value
 	battleFlagBytes[flagIndex] &= 0xff
@@ -374,11 +376,11 @@ end
 
 -- which of the 512 formations you've encountered
 -- for Gau's Rage
-local formationFlagBytes = gameState.formationFlagBytes := {}
-local formationFlagGet = gameState.formationFlagGet := |flagIndex|do
+formationFlagBytes = {}
+formationFlagGet = |flagIndex|do
 	return 0 ~= 1 & ((formationFlagBytes[flagIndex>>3] ?? 0) >> (flagIndex&7))
 end
-local formationFlagSet = gameState.formationFlagSet := |flagIndex,value| do
+formationFlagSet = |flagIndex,value| do
 	local k = flagIndex>>3
 	local mask = 1<<(flagIndex&7)
 	formationFlagBytes[k] ??= 0
@@ -391,14 +393,14 @@ end
 
 -- use this for script overrides via partySetChars
 -- returns the character, char's index, then the index in mapPartyChars
---gameState.mapPartyChars = {}
+--mapPartyChars = {}
 -- everything8215's GetTopChar is based on latest partySetChars, right?
 -- ... which, in script, starts as the current party, right?
-gameState.getTopChar = ||do
-	if not gameState.mapPartyChars then return end
-	for i,v in ipairs(gameState.mapPartyChars) do
+getTopChar = ||do
+	if not mapPartyChars then return end
+	for i,v in ipairs(mapPartyChars) do
 		if v ~= 255 then
-			return gameState.client.ents[1+v], v, i
+			return client.ents[1+v], v, i
 		end
 	end
 end
@@ -408,32 +410,32 @@ end
 -- - enter script
 -- - charSetParty
 -- - ... setting the active party?
-gameState.rebuildMapPartyChars = ||do
-	gameState.mapPartyChars = gameState.client.army.ents
+rebuildMapPartyChars = ||do
+	mapPartyChars = client.army.ents
 		:mapi(|e|
 			not e and 255
-			or gameState.client.ents:findi(e)-1
+			or client.ents:findi(e)-1
 		)
 		:setmetatable(nil)
 end
 
-gameState.userControl = false
-gameState.screenLocked = false	-- ??? on = follow 'view', off = follow party ... ?
-local refreshClientControl = gameState.refreshClientControl := ||do
+userControl = false
+screenLocked = false	-- ??? on = follow 'view', off = follow party ... ?
+refreshClientControl = ||do
 	-- and not screenLocked
-	gameState.client.canTurnCamera = gameState.userControl
-	gameState.client.canControlLeader = gameState.userControl
-	gameState.client.view.manual = gameState.screenLocked
+	client.canTurnCamera = userControl
+	client.canControlLeader = userControl
+	client.view.manual = screenLocked
 end
 
 
--- same with gameState.view? make a temp obj?  cuz i'm lazy? hmm
--- same with gameState.client.stage
+-- same with view? make a temp obj?  cuz i'm lazy? hmm
+-- same with client.stage
 -- defined in src/ff6/scene.lua's init
 
 -- used in src/stages.lua's loadStage args.randomBattleIndex (which is generated-stage-specific)
 -- still autogen-centric
-local formationBattle = gameState.formationBattle := |formationIndex|do
+formationBattle = |formationIndex|do
 
 	-- save what battle we've encountered
 	formationFlagSet(formationIndex, true, true)
@@ -446,18 +448,18 @@ local formationBattle = gameState.formationBattle := |formationIndex|do
 			solid = ch.solid,
 			standPos = ch.standPos:clone(),
 		}
-		ch.hidden = not gameState.client.army.ents:findi(ch)
+		ch.hidden = not client.army.ents:findi(ch)
 		ch.solid = true
 	end
-	for i,ch in ipairs(gameState.client.ents) do
+	for i,ch in ipairs(client.ents) do
 		pushChar(i, ch)
 	end
-	pushChar(#gameState.client.ents+1, gameState.view)
+	pushChar(#client.ents+1, view)
 
 	-- just clear it from npc since we're already saving state outside the entities
 	-- or don't?
 	local npcPush = {}
-	for i,n in ipairs(gameState.client.stage.npcs) do
+	for i,n in ipairs(client.stage.npcs) do
 		npcPush[i] = {
 			hidden = n.hidden,
 			solid = n.solid,
@@ -474,9 +476,9 @@ local formationBattle = gameState.formationBattle := |formationIndex|do
 	so just in case, reposition them here.
 	do it even if they are following since follow position is arbitrary at time of battle.
 	--]]
-	local client = gameState.client
-	local army = client?.army
-	local leader = army?.leader
+	local client = client
+	local army = client and client.army
+	local leader = army and army.leader
 	if leader then
 		for _,e in ipairs(army.ents) do
 			if e and e ~= leader then
@@ -507,7 +509,7 @@ print('new script battle -- pushing '..#pushThreads..' threads, leaving '..#thre
 	xpcall(||do
 		-- start a new battle
 		local Stage = require 'stage'
-		local battle, monsterArmy = Stage.battleAgainstFormation(gameState.client, formationIndex)
+		local battle, monsterArmy = Stage.battleAgainstFormation(client, formationIndex)
 
 		-- wait for battle to finish
 		local join = require 'util'.join
@@ -545,12 +547,12 @@ print('END script battle, restoring '..#pushThreads..' threads')
 		ch.solid = pop.solid
 		ch:setStandPos(pop.standPos:unpack())
 	end
-	for i,ch in ipairs(gameState.client.ents) do
+	for i,ch in ipairs(client.ents) do
 		popChar(i, ch)
 	end
-	popChar(#gameState.client.ents+1, gameState.view)
+	popChar(#client.ents+1, view)
 
-	for i,n in ipairs(gameState.client.stage.npcs) do
+	for i,n in ipairs(client.stage.npcs) do
 		local pop = npcPush[i]
 		n.hidden = pop.hidden
 		n.solid = pop.solid
@@ -558,14 +560,14 @@ print('END script battle, restoring '..#pushThreads..' threads')
 end
 
 -- where 2 = normal and 3 = sprint shoes and 5 = obj-script-only
-local getWalkSpeedFromFF6 = gameState.getWalkSpeedFromFF6 := |walkSpeed| 15 / 16 * (1 << walkSpeed)
+getWalkSpeedFromFF6 := |walkSpeed| 15 / 16 * (1 << walkSpeed)
 
 -- game dirs: 0=up, 1=right, 2=down, 3=left
 -- my dirs: 0=right, 1=up, 2=left, 3=down
-gameState.getDirFromFF6 = |ff6dir| 3 & (1 - ff6dir)
+getDirFromFF6 = |ff6dir| 3 & (1 - ff6dir)
 
-local npcFlagsSetHidden = gameState.npcFlagsSetHidden := ||do
-	for _,n in ipairs(gameState.client.stage.npcs) do
+npcFlagsSetHidden = ||do
+	for _,n in ipairs(client.stage.npcs) do
 		-- is it 0-based or 1-based?
 		-- is 0 a special value for 'always visible'?
 		if n.npcFlag then
@@ -576,30 +578,29 @@ local npcFlagsSetHidden = gameState.npcFlagsSetHidden := ||do
 	end
 end
 
-local sortObjects = gameState.sortObjects := ||do
+sortObjects = ||do
 print('sortObjects')
 	-- does sortObjects also npcFlagsSetHidden()?
 end
 
 
-gameState.objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
+objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
 
 
 -- master-list of vehicle names, used for save/load
-gameState.allVehicleNames = table{'chocobo', 'magitek', 'raft', 'airship'}
+allVehicleNames = table{'chocobo', 'magitek', 'raft', 'airship'}
 
 -- put this somehwere else maybe? idk?
 -- used in eventEnv's objSetVehicle
 -- and in stageEnv's NPC init
-local vehicleNames = gameState.vehicleNames := {'chocobo', 'magitek', 'raft'}
+vehicleNames = {'chocobo', 'magitek', 'raft'}
 
 -- separate table for setMap w/ args.vehicle
-local setMapVehicleNames = {'airship', 'chocobo'}
+setMapVehicleNames = {'airship', 'chocobo'}
 
 -- defaults:
-local vec2 = require 'vec.vec2'
-gameState.parentMapIndex = 0
-gameState.parentMapPos = vec2(84, 33)	-- coords in vanilla, i.e. not yet y-flipped
+parentMapIndex = 0
+parentMapPos = vec2(84, 33)	-- coords in vanilla, i.e. not yet y-flipped
 
 --[[
 args:
@@ -617,7 +618,7 @@ args:
 	useStartEvent = true/false
 	async = true/false = just whether we wait for fade out or not
 --]]
-gameState.setMap = |args|do
+setMap = |args|do
 	-- floor() so tostring() doesn't append .0
 	local mapIndex = math.floor(args!.mapIndex)
 	-- pos in original coords (y-flipped from numo9 voxelmap coords)
@@ -634,31 +635,29 @@ print('setMap mapIndex='..tostring(mapIndex)
 	..(args.entrance and ' entrance' or '')
 	..(args.vehicle and ' vehicle' or '')
 )
-if mapIndex == gameState.client.stage?.originalIndex then
+if mapIndex == client.stage.originalIndex then
 	-- what does this do? esp regarding your charactrs, because their positions dont reset like the NPCs do...
 	print('!!! SETTING TO SAME MAP!!!')
 end
 
-	local client = gameState.client
-
 -- [[ if we're changing maps then kill all our obj scripts ... ? or not?
 -- hmm but will setMap be called mid-obj-thread?
 	local threads = require 'util'.threads
-	for _,th in ipairs(gameState.objScriptThreads:values()) do
+	for _,th in ipairs(objScriptThreads:values()) do
 		threads:remove(th)
 	end
-	gameState.objScriptThreads = table()
+	objScriptThreads = table()
 --]]
 
 	local Stages = require 'stages'
 
 	if mapIndex == 511 then
-		if not gameState.parentMapIndex then
+		if not parentMapIndex then
 			print("!!! WARNING !!! got a request to set stage to parent, but there was no parent...")
 			return
 		end
-		mapIndex = gameState.parentMapIndex
-		destPos:set(gameState.parentMapPos)
+		mapIndex = parentMapIndex
+		destPos:set(parentMapPos)
 --[[
 TODO when do we use parentMapPos vs when do we use the door destPos?
 - almost all doors to 511==parent have correct parentMapPos ..
@@ -670,7 +669,7 @@ TODO when do we use parentMapPos vs when do we use the door destPos?
 	(on setmap does it cycle all objs and bump you y+ past any?)
 --]]
 -- with all that said ...
-if gameState.client.stage.name == 'generated maps #20'
+if client.stage.name == 'generated maps #20'
 and mapIndex == 0
 and destPos == vec2(84, 33)
 then
@@ -683,15 +682,15 @@ end
 		-- maybe we don't want to hold onto the stage here?
 		-- maybe we just want the index
 		-- maybe we want the stage to unload... (and don't want to hold onto duplicate copies in memory...)
-		gameState.parentMapIndex = gameState.client.stage.originalIndex
-		if not gameState.parentMapIndex then
-			print("!!! WARNING !!! couldn't determine ff6-map-index from client.stage with name", gameState.client.stage.name)
+		parentMapIndex = client.stage.originalIndex
+		if not parentMapIndex then
+			print("!!! WARNING !!! couldn't determine ff6-map-index from client.stage with name", client.stage.name)
 		else
 			-- floor() so tostring() doesn't append .0
-			gameState.parentMapIndex = math.floor(gameState.parentMapIndex)
+			parentMapIndex = math.floor(parentMapIndex)
 			-- y-flip this, but that means loading the stage...
 			-- or at least looking at its voxelmap ...
-			local stageArgs = Stages.stageArgs![Stages.stageIndexForName!['generated maps #'..gameState.parentMapIndex]]
+			local stageArgs = Stages.stageArgs![Stages.stageIndexForName!['generated maps #'..parentMapIndex]]
 			--[[ as voxelmaps
 			local voxelmapIndex = stageArgs!.voxelmapIndex
 			local voxelmapAddr = blobaddr('voxelmap', voxelmapIndex)
@@ -700,21 +699,21 @@ end
 			-- [[ as tilemaps
 			local sx, sy = table.unpack(stageArgs.size)
 			--]]
-			gameState.parentMapPos:set(
-				gameState.view.standPos.x,
-				sy-1-gameState.view.standPos.y
+			parentMapPos:set(
+				view.standPos.x,
+				sy-1-view.standPos.y
 			)
-			print('setMap setting parent mapIndex', gameState.parentMapIndex, gameState.parentMapPos)
+			print('setMap setting parent mapIndex', parentMapIndex, parentMapPos)
 		end
 	end
 
-	local prevStage = gameState.client.stage
+	local prevStage = client.stage
 
 	--{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
 	local newStage, freshlyLoaded = Stages.loadStage(Stages.stageIndexForName!["generated maps #"..mapIndex])
 	newStage.onClientExitBorder = ||do end -- instead, there should be touch-triggers everywhere ...
 	local sameMap = newStage == prevStage
-	gameState.client.stage = newStage
+	client.stage = newStage
 
 	if not freshlyLoaded then
 		--[[
@@ -743,7 +742,7 @@ end
 		end
 		-- in with the new...
 		-- (this trusts heavily that Stage.onload only builds these entities...)
-		newStage?:onload()
+		if newStage.onload then newStage:onload() end
 	end
 
 	-- and move all previously createObj'd objs into it ...
@@ -759,7 +758,7 @@ end
 	-- trying to go by everything8215/ff6 LoadMap
 	if not sameMap then
 		for i=1,16 do
-			local ch = gameState.client.ents[i]
+			local ch = client.ents[i]
 			ch:setStandPos(yFlippedDestStandPos:unpack())
 			ch:moveToStage(newStage)
 		end
@@ -771,15 +770,15 @@ end
 		client.army.leader:setStandPos(yFlippedDestStandPos:unpack())
 	end
 
-	gameState.view:setStandPos(yFlippedDestStandPos:unpack())
+	view:setStandPos(yFlippedDestStandPos:unpack())
 	client.view.destCenter:set(yFlippedDestStandPos)	-- z+1 for pos instead of standPos ?
 
 	-- setup voxel flags, bg, etc
 	client:refreshStage(newStage)
 
 	if args.entrance then
-		gameState.screenLocked = false
-		gameState.userControl = true
+		screenLocked = false
+		userControl = true
 		refreshClientControl()
 	end
 
@@ -793,7 +792,7 @@ end
 	-- ... oh wait, should GetTopChar reveal the top mapPartyChars? hmm...
 	--]]
 	--client.army.leader.hidden = false
-	local leader = gameState.getTopChar()
+	local leader = getTopChar()
 	if leader then leader.hidden = false end
 	-- should this also be for setStandPos above?
 	-- shadow's dreams says maybe you shouldn't reveal ...
@@ -818,7 +817,7 @@ end
 		require 'util'.fork(||do
 			local Window = require 'window'
 			local win = Window{
-				client = gameState.client,
+				client = client,
 				noInteraction = true,
 				hideCursor = true,
 				hideBG = true,
@@ -864,7 +863,8 @@ end
 	or args.entrance
 	then
 		local events = require 'ff6.events'
-		events['map'..mapIndex..'_start']?()
+		local f = events['map'..mapIndex..'_start']
+		if f then f() end
 	end
 end
 
