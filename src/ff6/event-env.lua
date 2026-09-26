@@ -402,7 +402,7 @@ end
 partySetActive = |partyIndex|do
 print('partySetActive', partyIndex)
 	assert.ge(partyIndex, 1)
-	assert.le(partyIndex, 3)
+	assert.le(partyIndex, gameState.maxArmies)
 	-- what does partySetActive(0) mean?
 	-- can't use ?. and assignment?
 	gameState.client.army = gameState.client.armies[partyIndex]
@@ -411,7 +411,7 @@ end
 partySetMap = |partyIndex, mapIndex|do
 print('partySetMap', partyIndex, mapIndex)
 	assert.ge(partyIndex, 1)
-	assert.le(partyIndex, 3)
+	assert.le(partyIndex, gameState.maxArmies)
 	local army = gameState.client.armies[partyIndex]
 	-- TODO to what position on the stage?
 	local Stages = require 'stages'
@@ -1753,6 +1753,12 @@ addEventThread=|func|do
 
 		xpcall(func, |err| print(err..'\n'..traceback()))
 
+		-- TODO only do this on the first thread?
+		-- ... who else calls addEventThread?
+		-- ... timer does ...
+		-- ... but I wouldn't want timer events to call this ...
+		-- hmmmmmmmmm
+		-- TODO TODO TODO TODO TODO
 		scriptStartUserControl()
 
 		-- only if it's the last event ...
@@ -1770,6 +1776,7 @@ addEventThread=|func|do
 			for _,e in ipairs(gameState.client.army.ents) do
 				if e then
 					e.hidden = false
+					e.scriptDeleted = false
 				end
 			end
 

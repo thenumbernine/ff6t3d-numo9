@@ -445,10 +445,12 @@ formationBattle = |formationIndex|do
 	local pushChar = |i, ch|do
 		charPush[i] = {
 			hidden = ch.hidden,
+			scriptDeleted = ch.scriptDeleted,
 			solid = ch.solid,
 			standPos = ch.standPos:clone(),
 		}
 		ch.hidden = not client.army.ents:findi(ch)
+		ch.scriptDeleted = ch.hidden
 		ch.solid = true
 	end
 	for i,ch in ipairs(client.ents) do
@@ -466,6 +468,7 @@ formationBattle = |formationIndex|do
 		}
 		n.hidden = true
 		n.solid = false
+		--n.scriptDeleted or nah hidden is enough?
 	end
 
 
@@ -544,6 +547,7 @@ print('END script battle, restoring '..#pushThreads..' threads')
 	local popChar = |i, ch|do
 		local pop = charPush[i]
 		ch.hidden = pop.hidden
+		ch.scriptDeleted = pop.scriptDeleted
 		ch.solid = pop.solid
 		ch:setStandPos(pop.standPos:unpack())
 	end

@@ -8,6 +8,8 @@ local padright = |s,n,ch| (s..(ch or ' '):rep(n-#s))
 
 local ChoosePartyWindow = Window:subclass()
 
+ChoosePartyWindow.canCancel = false
+
 --[[
 args:
 	numParties
@@ -34,7 +36,8 @@ ChoosePartyWindow.init = |:,args|do
 end
 
 function ChoosePartyWindow:refresh()
-	local drawJob = self.client.drawJob
+	local client = self.client
+	local drawJob = client.drawJob
 	local lines = table()
 	for partyIndex=0,#self.newParties do
 		lines:insert{
@@ -44,7 +47,7 @@ function ChoosePartyWindow:refresh()
 		for indexInParty=1,#self.newParties[partyIndex] do
 
 			local charIndex = self.newParties[partyIndex][indexInParty]
-			local ch = self.client.ents[1+charIndex]
+			local ch = client.ents[1+charIndex]
 			local sel = self.partyIndex == partyIndex and self.indexInParty == indexInParty
 
 			local lineArgs ={}
@@ -94,11 +97,22 @@ function ChoosePartyWindow:refresh()
 			end
 
 			-- everything8215/ff6/src/field/event.asm's EventCmd_99 (set party menu) calls GetTopChar, which sets visible the top character
-			--self.client.army.leader.hidden = false
+			--client.army.leader.hidden = false
 			-- (but maybe this should undelete all too?)
-			-- TOOD ?. assignment...
+			-- TODO ?. assignment...
 			local leader = gameState.getTopChar()
 			if leader then leader.hidden = false end
+
+			--[[ wait who does this?
+			-- narshe after kefka battle, without this the chars are all deleted...
+			-- or maybe end-of-script should always do this?
+			for _,e in ipairs(client.army.ents) do
+				if e then
+					e.scriptDeleted = false
+				end
+			end
+			-- here or upon addEventThread all finishing?
+			--]]
 
 			self:close()
 		end,
