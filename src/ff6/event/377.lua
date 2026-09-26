@@ -224,6 +224,19 @@ local _0b27c0=||do
 	end
 end
 
+-- only called by map377
+local _0b2569=||do
+	_0b0e1c()
+	eventBattle{eventBattleOptionsIndex=39, background=63}
+	PostBattle()
+	updateParty()
+	setMap{mapIndex=377, dir=3, pos={0x06, 0x11}, async=true}
+	objScript{objIndex=49, cb=|objIndex|do
+		objAction(objIndex, 40, false)
+	end}
+	dialog"\n[TAB 6]Chucked out…![END]"
+end
+
 map377_npc1=map377_npc3:=map377_npc5:=map377_npc7:=map377_npc8:=||do
 	_0b2569()
 	setMap{mapIndex=0, dir=3, pos={0xa4, 0xc2}}

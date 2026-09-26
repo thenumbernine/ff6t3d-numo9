@@ -1178,7 +1178,7 @@ startTimer=|args|do
 	t.showInMap = args.showInMap
 	t.pauseInMenu = args.pauseInMenu
 	t.cb = args!.cb
-print('startTimer', require'ext.tolua'(t))
+print('startTimer', getfenv(0).require'ext.tolua'(t))
 end
 
 -- 0-3
