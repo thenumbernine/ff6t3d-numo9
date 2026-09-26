@@ -229,7 +229,7 @@ map375_touch6=||do
 	sleep(1)
 	dialog("[RELM]: Are these.Espers?!", {async=true})
 	sleep(6/4)
-	fadeInSong{song=33, speed=112, altStart=true}
+	fadeInSong(33, 112, true)
 	objScript{objIndex=8, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 2, 2)
@@ -2646,7 +2646,7 @@ map375_touch6=||do
 	sleep(1)
 	dialog("[RELM]: Are these.Espers?!", {async=true})
 	sleep(6/4)
-	fadeInSong{song=33, speed=112, altStart=true}
+	fadeInSong(33, 112, true)
 	objScript{objIndex=8, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 2, 2)

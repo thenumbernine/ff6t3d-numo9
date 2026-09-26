@@ -120,7 +120,7 @@ map42_touch0=||do
 	sleep(2)
 	fadeIn(1)
 	waitForFade()
-	fadeInSong{song=5, speed=0, altStart=true}
+	fadeInSong(5, 0, true)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 2)
 	end}

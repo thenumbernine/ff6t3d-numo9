@@ -51,7 +51,7 @@ map81_touch0=map81_touch1:=map81_touch2:=||do
 	if not mapFlagGet(26) or mapFlagGet(30) or mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	playSong(0)
-	playSong{57, volume=8}
+	playSong(57, 8)
 end
 
 map81_touch3=||do

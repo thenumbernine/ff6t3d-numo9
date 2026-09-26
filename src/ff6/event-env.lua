@@ -1042,11 +1042,11 @@ setMapAnimationCounter = |args|do end
 setMapAnimationSpeed = |args|do end
 
 
-playSong = |songIndex| do end
+playSong = |songIndex, volume, altStart|print('playSong', songIndex, volume, altStart)
 playSound = |sfxIndex, pan, envelope|print('playSound ', sfxIndex, pan, envelope)
-waitForSound = ||do end
-spcInterrupt = ||do end
-fadeInSong = |args|do end
+waitForSound = ||print'waitForSound'
+spcInterrupt = |destAddr|print('spcInterrupt', destAddr)
+fadeInSong = |songIndex, speed, altStart|print('fadeInSong', songIndex, speed, altStart)
 fadeOutSong = |speed|print('fadeOutSong', speed)
 continueSong = ||print'continueSong'
 fadeInPrevSong = |speed|print('fadeInPrevSong', speed)

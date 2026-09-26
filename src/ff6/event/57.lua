@@ -32,7 +32,7 @@ map57_npc1=||do
 	sleep(10/4)
 	mapFlagSet(1022, true)
 	setMap{mapIndex=60, zUpper=true, dir=2, pos={0x64, 0x14}, noFadeIn=true}
-	fadeInSong{song=139, speed=127, altStart=true}
+	fadeInSong(139, 127, true)
 	objSetSprite(0, 4)
 	objSetPal(0, 0)
 	objSetVisible(16, false)

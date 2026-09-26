@@ -153,7 +153,7 @@ map330_npc1=||do
 		waitForFade()
 		mapFlagSet(1633, true)
 		setMap{mapIndex=330, dir=0, pos={0x0c, 0x14}, noFadeIn=true, async=true}
-		fadeInSong{song=21, speed=32, altStart=true}
+		fadeInSong(21, 32, true)
 		_0c5e72()
 		objSetVisible(49, false)
 		sortObjects()

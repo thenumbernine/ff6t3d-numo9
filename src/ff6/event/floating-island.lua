@@ -863,7 +863,7 @@ _0a48d6=||do
 	sleep(32/4)
 	fadeOut(8)
 	waitForFade()
-	playSong{57, volume=8}
+	playSong(57, 8)
 	spcInterrupt(0x80ff81)
 	sleep(64/4)
 	createObj(6)

@@ -705,7 +705,7 @@ map141_touch7=map141_touch8:=||do
 		objMove(objIndex, 1, 8)
 		objMove(objIndex, 1, 4)
 	end}
-	fadeInSong{song=23, speed=127, altStart=true}
+	fadeInSong(23, 127, true)
 	objWaitFor(48)
 	sleep(15/4)
 	objScript{objIndex=48, block=true, cb=|objIndex|do

@@ -511,7 +511,7 @@ map353_touch3=||do
 	sleep(2)
 	waitForFade()
 	sleep(1)
-	fadeInSong{song=8, speed=48}
+	fadeInSong(8, 48)
 	sleep(1)
 	for i=1,2 do _0ac7fe() end
 	sleep(1/2)

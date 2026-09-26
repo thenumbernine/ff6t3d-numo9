@@ -681,7 +681,7 @@ map391_touch0=map391_npc6:=map391_npc7:=map391_npc8:=||do
 	fadeOutSong(64)
 	shakeScreen(245)
 	sleep(6/4)
-	fadeInSong{song=57, speed=32}
+	fadeInSong(57, 32)
 	shakeScreen(244)
 
 	sleep(12/4)

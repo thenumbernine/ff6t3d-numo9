@@ -233,7 +233,7 @@ map50_touch0=||do
 	objSetVisible(49, false)
 	sortObjects()
 	setScreenLocked(true)
-	fadeInSong{song=27, speed=64}
+	fadeInSong(27, 64)
 	tintColors{fixed=3, first=4, last=119}
 	tintColors{fixed=3, first=128, last=255}
 	createObj(29)

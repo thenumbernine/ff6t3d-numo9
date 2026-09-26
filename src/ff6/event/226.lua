@@ -928,7 +928,7 @@ map226_npc0=||do
 		objMoveDiag(objIndex, 0)
 		objSetDir(objIndex, 0)
 	end}
-	fadeInSong{song=64, speed=127, altStart=true}
+	fadeInSong(64, 127, true)
 	sleep(2)
 
 	local _0aad28=||do

@@ -429,7 +429,7 @@ Prologue=||do
 	end}
 	waitForFade()
 	sleep(40/4)
-	fadeInSong{song=57, speed=32, altStart=true}
+	fadeInSong(57, 32, true)
 	sleep(16/4)
 	createObj(0)
 	createObj(14)
@@ -639,7 +639,7 @@ end
 StartNarsheIntro=||do
 	setMap{mapIndex=19, dir=0, pos={0x26, 0x3a}, noFadeIn=true, async=true}
 	sleep(1/2)
-	fadeInSong{song=57, speed=32, altStart=true}
+	fadeInSong(57, 32, true)
 	mapFlagSet(460, false)
 	spcInterrupt(0xff0082)
 	sleep(1/2)
@@ -14377,7 +14377,7 @@ _0a48d6=||do
 	sleep(32/4)
 	fadeOut(8)
 	waitForFade()
-	playSong{57, volume=8}
+	playSong(57, 8)
 	spcInterrupt(0x80ff81)
 	sleep(64/4)
 	createObj(6)
@@ -17781,7 +17781,7 @@ map57_npc1=||do
 	sleep(10/4)
 	mapFlagSet(1022, true)
 	setMap{mapIndex=60, zUpper=true, dir=2, pos={0x64, 0x14}, noFadeIn=true}
-	fadeInSong{song=139, speed=127, altStart=true}
+	fadeInSong(139, 127, true)
 	objSetSprite(0, 4)
 	objSetPal(0, 0)
 	objSetVisible(16, false)
@@ -19999,7 +19999,7 @@ map81_touch0=map81_touch1:=map81_touch2:=map83_touch3:=||do
 	if not mapFlagGet(26) or mapFlagGet(30) or mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	playSong(0)
-	playSong{57, volume=8}
+	playSong(57, 8)
 end
 map75_touch0=map83_touch4:=||do
 	if not mapFlagGet(26) or mapFlagGet(30) or mapFlagGet(496) then return end
@@ -24653,7 +24653,7 @@ map226_npc0=||do
 		objMoveDiag(objIndex, 0)
 		objSetDir(objIndex, 0)
 	end}
-	fadeInSong{song=64, speed=127, altStart=true}
+	fadeInSong(64, 127, true)
 	sleep(2)
 	charSwitch{
 		{1, _0aad28},
@@ -40638,7 +40638,7 @@ fadeIn()
 createObj(2)
 charSetParty(2, 1)
 sortObjects()
-fadeInSong{song=28, speed=64, altStart=true}
+fadeInSong(28, 64, true)
 SetPartyForCharFlag()
 PartySetNotSolid()
 setCharSwitchFlags(0xde)
@@ -43365,7 +43365,7 @@ map377_touch0=map377_touch1:=map377_touch2:=||do
 			setScreenLocked(false)
 		end
 		::_0b2948::
-		fadeInSong{song=50, speed=32}
+		fadeInSong(50, 32)
 		mapFlagSet(122, true)
 		mapFlagSet(442, true)
 		mapFlagSet(123, true)
@@ -45003,7 +45003,7 @@ _0b3c58=||do
 	fadeOutSong(64)
 	shakeScreen(245)
 	sleep(6/4)
-	fadeInSong{song=57, speed=32}
+	fadeInSong(57, 32)
 	shakeScreen(244)
 end
 map384_npc0=map384_npc1:=map384_npc2:=||do
@@ -53154,7 +53154,7 @@ map353_touch3=||do
 	sleep(2)
 	waitForFade()
 	sleep(1)
-	fadeInSong{song=8, speed=48}
+	fadeInSong(8, 48)
 	sleep(1)
 	for i=1,2 do _0ac7fe() end
 	sleep(1/2)
@@ -56226,7 +56226,7 @@ map319_touch0=||do
 	objSetVisible(18, true)
 	flashScreenColor(32)
 	sleep(1)
-	fadeInSong{song=23, speed=48}
+	fadeInSong(23, 48)
 	dialog("\nPlease…\n[PAUSE]Save my husband…\n[PAUSE]Save [CYAN]…", {hideBG=true,bottomOfScreen=true})
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
@@ -56725,7 +56725,7 @@ map126_touch2=||do
 		objJump(objIndex)
 		objMove(objIndex, 2, 1)
 	end}
-	fadeInSong{song=23, speed=80}
+	fadeInSong(23, 80)
 	sleep(3/4)
 	pixelateScreen(14)
 	flashScreenColor(32)
@@ -57025,7 +57025,7 @@ map126_touch2=||do
 	flashScreenColor(224)
 	sleep(1/2)
 	dialog"\n[CYAN]'s swordsmanship attained its peak level of skill."
-	fadeInSong{song=12, speed=32, altStart=true}
+	fadeInSong(12, 32, true)
 	sleep(1/2)
 	PartySetNotSolid()
 	objScript{objIndex=2, cb=|objIndex|do
@@ -61752,7 +61752,7 @@ map141_touch7=map141_touch8:=||do
 		objMove(objIndex, 1, 8)
 		objMove(objIndex, 1, 4)
 	end}
-	fadeInSong{song=23, speed=127, altStart=true}
+	fadeInSong(23, 127, true)
 	objWaitFor(48)
 	sleep(15/4)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -69459,7 +69459,7 @@ map375_touch6=||do
 	sleep(1)
 	dialog("[RELM]: Are these.Espers?!", {async=true})
 	sleep(6/4)
-	fadeInSong{song=33, speed=112, altStart=true}
+	fadeInSong(33, 112, true)
 	objScript{objIndex=8, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 2, 2)
@@ -75509,7 +75509,7 @@ map407_touch1=||do
 	createObj(24)
 	sortObjects()
 	sleep(1)
-	fadeInSong{song=72, speed=0, altStart=true}
+	fadeInSong(72, 0, true)
 	shakeScreen(246)
 	sleep(2)
 	setMapLayer{layer=1, x=14, y=10, w=3, h=2, data={8, 9, 10, 24, 25, 26}, refresh=true}
@@ -75742,7 +75742,7 @@ map407_touch1=||do
 	waitForFade()
 	mapFlagSet(1691, true)
 	setMap{mapIndex=406, dir=0, pos={0x34, 0x2b}, noFadeIn=true, useStartEvent=true, async=true}
-	fadeInSong{song=72, speed=0, altStart=true}
+	fadeInSong(72, 0, true)
 	objSetVisible(49, false)
 	for i=1,6 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
@@ -75824,7 +75824,7 @@ map407_touch1=||do
 	waitForFade()
 	mapFlagSet(1691, true)
 	setMap{mapIndex=406, dir=0, pos={0x22, 0x0e}, noFadeIn=true, useStartEvent=true, async=true}
-	fadeInSong{song=72, speed=0, altStart=true}
+	fadeInSong(72, 0, true)
 	objSetVisible(49, false)
 	for i=1,6 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
@@ -81784,7 +81784,7 @@ map154_npc1=||do
 		objAction(objIndex, 32, false)
 	end}
 	sleep(2)
-	fadeInSong{song=5, speed=32, altStart=true}
+	fadeInSong(5, 32, true)
 	fadeIn(2)
 	waitForFade()
 	sleep(1/2)
@@ -82074,7 +82074,7 @@ map154_touch1=||do
 	sleep(1)
 	dialog"[TERRA]: Maybe after a little more time passes…\nI need to understand what's happening to me."
 	mapFlagSet(460, false)
-	fadeInSong{song=52, speed=112, altStart=true}
+	fadeInSong(52, 112, true)
 	mapFlagSet(657, true)
 	setScreenLocked(false)
 	setUserControl(true)
@@ -82730,7 +82730,7 @@ map150_touch1=||do
 	end}
 	sleep(1/2)
 	dialog"Mama… [PAUSE]\nIt is you, isn't it! [PAUSE]\nI can tell…"
-	fadeInSong{song=5, speed=32, altStart=true}
+	fadeInSong(5, 32, true)
 	sleep(1)
 	objScript{objIndex=28, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -85024,7 +85024,7 @@ map330_npc1=||do
 		waitForFade()
 		mapFlagSet(1633, true)
 		setMap{mapIndex=330, dir=0, pos={0x0c, 0x14}, noFadeIn=true, async=true}
-		fadeInSong{song=21, speed=32, altStart=true}
+		fadeInSong(21, 32, true)
 		_0c5e72()
 		objSetVisible(49, false)
 		sortObjects()
@@ -93451,7 +93451,7 @@ map42_touch0=||do
 	sleep(2)
 	fadeIn(1)
 	waitForFade()
-	fadeInSong{song=5, speed=0, altStart=true}
+	fadeInSong(5, 0, true)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 2)
 	end}
@@ -94033,7 +94033,7 @@ map50_touch0=||do
 	objSetVisible(49, false)
 	sortObjects()
 	setScreenLocked(true)
-	fadeInSong{song=27, speed=64}
+	fadeInSong(27, 64)
 	tintColors{fixed=3, first=4, last=119}
 	tintColors{fixed=3, first=128, last=255}
 	createObj(29)
@@ -96608,7 +96608,7 @@ _0cb4da=||do
 	sleep(6/4)
 	mapFlagSet(1553, true)
 	setMap{mapIndex=56, dir=0, pos={0x10, 0x27}, noFadeIn=true, async=true}
-	fadeInSong{song=28, speed=64}
+	fadeInSong(28, 64)
 	sleep(6/4)
 	objSetVisible(49, false)
 	objSetVisible(0, false)
@@ -97347,7 +97347,7 @@ _0cb4da=||do
 	charSetParty(6, 0)
 	sortObjects()
 	mapFlagSet(69, true)
-	fadeInSong{song=57, speed=112, altStart=true}
+	fadeInSong(57, 112, true)
 	fadeIn(4)
 	waitForFade()
 	RestoreParty()
@@ -97483,7 +97483,7 @@ objSetVisible(5, true)
 objSetVisible(2, true)
 objSetVisible(11, true)
 objSetVisible(6, true)
-fadeInSong{song=57, speed=32, altStart=true}
+fadeInSong(57, 32, true)
 fadeIn(2)
 objScript{objIndex=48, block=true, cb=|objIndex|do
 	objSetSpeed(objIndex, 2)
@@ -97918,7 +97918,7 @@ objSetVisible(6, true)
 sortObjects()
 RestoreParty()
 sleep(10/4)
-fadeInSong{song=5, speed=32, altStart=true}
+fadeInSong(5, 32, true)
 fadeIn(2)
 objScript{objIndex=6, block=true, cb=|objIndex|do
 	objMove(objIndex, 0, 2)

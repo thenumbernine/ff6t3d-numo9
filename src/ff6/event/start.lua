@@ -193,7 +193,7 @@ Prologue=||do
 	end}
 	waitForFade()
 	sleep(40/4)
-	fadeInSong{song=57, speed=32, altStart=true}
+	fadeInSong(57, 32, true)
 	sleep(16/4)
 	createObj(0)
 	createObj(14)
@@ -407,7 +407,7 @@ end
 StartNarsheIntro=||do
 	setMap{mapIndex=19, dir=0, pos={0x26, 0x3a}, noFadeIn=true, async=true}
 	sleep(1/2)
-	fadeInSong{song=57, speed=32, altStart=true}
+	fadeInSong(57, 32, true)
 	mapFlagSet(mapFlagIndex.songOverride, false)
 	spcInterrupt(0xff0082)
 	sleep(1/2)

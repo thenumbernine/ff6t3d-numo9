@@ -1490,7 +1490,7 @@ map22_npc0=||do
 	objSetVisible(2, true)
 	objSetVisible(11, true)
 	objSetVisible(6, true)
-	fadeInSong{song=57, speed=32, altStart=true}
+	fadeInSong(57, 32, true)
 	fadeIn(2)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -1925,7 +1925,7 @@ map22_npc0=||do
 	sortObjects()
 	RestoreParty()
 	sleep(10/4)
-	fadeInSong{song=5, speed=32, altStart=true}
+	fadeInSong(5, 32, true)
 	fadeIn(2)
 	objScript{objIndex=6, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 2)

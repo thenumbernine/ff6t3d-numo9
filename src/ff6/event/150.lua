@@ -592,7 +592,7 @@ map150_touch1=||do
 	end}
 	sleep(1/2)
 	dialog"Mama… [PAUSE]\nIt is you, isn't it! [PAUSE]\nI can tell…"
-	fadeInSong{song=5, speed=32, altStart=true}
+	fadeInSong(5, 32, true)
 	sleep(1)
 	objScript{objIndex=28, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)

@@ -648,7 +648,7 @@ map119_npc2=||do
 		createObj(2)
 		charSetParty(2, 1)
 		sortObjects()
-		fadeInSong{song=28, speed=64, altStart=true}
+		fadeInSong(28, 64, true)
 		SetPartyForCharFlag()
 		PartySetNotSolid()
 		setCharSwitchFlags(0xde)

@@ -419,7 +419,7 @@ map377_touch0=map377_touch1:=map377_touch2:=||do
 			setScreenLocked(false)
 		end
 		::_0b2948::
-		fadeInSong{song=50, speed=32}
+		fadeInSong(50, 32)
 		mapFlagSet(122, true)
 		mapFlagSet(442, true)
 		mapFlagSet(123, true)

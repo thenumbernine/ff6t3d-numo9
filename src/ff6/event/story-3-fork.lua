@@ -621,7 +621,7 @@ _0aad4c=||do
 	sleep(6/4)
 	mapFlagSet(1553, true)
 	setMap{mapIndex=56, dir=0, pos={0x10, 0x27}, noFadeIn=true, async=true}
-	fadeInSong{song=28, speed=64}
+	fadeInSong(28, 64)
 	sleep(6/4)
 	objSetVisible(49, false)
 	objSetVisible(0, false)
@@ -1360,7 +1360,7 @@ _0aad4c=||do
 	charSetParty(6, 0)
 	sortObjects()
 	mapFlagSet(69, true)
-	fadeInSong{song=57, speed=112, altStart=true}
+	fadeInSong(57, 112, true)
 	fadeIn(4)
 	waitForFade()
 	RestoreParty()

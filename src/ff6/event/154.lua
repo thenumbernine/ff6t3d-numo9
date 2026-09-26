@@ -542,7 +542,7 @@ map154_npc1=||do
 		objAction(objIndex, 32, false)
 	end}
 	sleep(2)
-	fadeInSong{song=5, speed=32, altStart=true}
+	fadeInSong(5, 32, true)
 	fadeIn(2)
 	waitForFade()
 	sleep(1/2)
@@ -832,7 +832,7 @@ map154_touch1=||do
 	sleep(1)
 	dialog"[TERRA]: Maybe after a little more time passes…\nI need to understand what's happening to me."
 	mapFlagSet(460, false)
-	fadeInSong{song=52, speed=112, altStart=true}
+	fadeInSong(52, 112, true)
 	mapFlagSet(657, true)
 	setScreenLocked(false)
 	setUserControl(true)
