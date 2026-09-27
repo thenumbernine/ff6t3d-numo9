@@ -7,7 +7,7 @@ args:
 	TileWithOptionsWindow's args and ...
 	ent is now required instead of optional
 --]]
-BattleMoveWindow = TileWithOptionsWindow:subclass()
+local BattleMoveWindow = TileWithOptionsWindow:subclass()
 
 BattleMoveWindow.getTiles = |:|do
 	local ent = self!.ent
