@@ -2,8 +2,11 @@ local vec3 = require 'vec.vec3'
 local Stage = require 'stage'
 local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
-
 local mapAuxInfo = require 'ff6.autogen-stage-aux'
+local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
+
+local baseSheetIndex = sheetBlobIndexForName['generated tileset world 0']
+
 
 local AutogenStage = Stage:subclass()
 
@@ -76,6 +79,7 @@ AutogenStage.draw = |:|do
 	local tilemapIndexOffset = self.paletteOffset << 5
 
 	for i,layer in ipairs(aux) do
+		local sheetIndex = layer.sheetOffset + baseSheetIndex
 		matpush()
 		mattrans(0, self.size.y, self.zOffset + (i-1) * self.zScale)
 		matscale(1/16, -1/16, 1/16)
@@ -86,7 +90,7 @@ AutogenStage.draw = |:|do
 			0, 0,						-- screenX, screenY
 			tilemapIndexOffset,			-- tilemapIndexOffset
 			true,						-- draw16x16Sprites
-			layer.sheet,				-- sheetIndex
+			sheetIndex,					-- sheetIndex
 			layer.tilemap				-- tilemapIndex
 		)
 

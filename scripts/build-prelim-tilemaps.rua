@@ -34,8 +34,10 @@ local numsuffix = |i| i==0 and '' or i
 
 
 local voxelmapIndex = 28	-- start of autogen voxelmaps
-local sheetIndex = 35	-- 35 = start of autogen voxelmap sheets
+local startSheetIndex = 36	-- = start of autogen voxelmap sheets
 local tilemapIndex = 0	-- start of autogen tilemaps
+
+local sheetIndex = startSheetIndex
 
 local tileSheetCache = {}
 --[[
@@ -281,10 +283,10 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 				tilemapDescFile:write("\t'generated tilemap map="..mapIndex.." z="..zIndex.." layer="..layerIndex.."',\t-- "..tilemapIndex..'\n')
 
 				mapAuxInfo[1+mapIndex]:insert{
-					z=zIndex,
-					layer=layerIndex,
-					tilemap=tilemapIndex,
-					sheet=tileSheetCacheEntry.sheetIndex,
+					z = zIndex,
+					layer = layerIndex,
+					tilemap = tilemapIndex,
+					sheetOffset = tileSheetCacheEntry.sheetIndex - startSheetIndex,
 				}
 
 				tilemapIndex += 1
@@ -297,7 +299,7 @@ end
 sheetDescFile:write'\n\n\n'
 for _,sheetIndex in ipairs(histPerSheet:keys():sort()) do
 	local hist = histPerSheet[sheetIndex]
-	sheetDescFile:write('\t\t-- sheet='..sheetIndex..' uniqueTiles='..#hist:keys()..'\n')
+	sheetDescFile:write('\t\t-- sheetOffset='..(sheetIndex - startSheetIndex)..' uniqueTiles='..#hist:keys()..'\n')
 end
 
 -- from vanilla map index+1 to sheet indexes

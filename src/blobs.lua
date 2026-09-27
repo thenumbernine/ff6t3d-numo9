@@ -1654,407 +1654,408 @@ local sheetBlobNameForIndex = {
 	'Characters #5',
 	'Characters #6',		-- 5
 	'Characters #7',
-	'Characters #8',		-- 7
+	'Characters #8',
+	'Characters #9',		-- 8
 
-	'generic',				-- 8, goes with palette "generic"
-	'old quantized world map',	-- 9
-	'Narshe',				-- 10
+	'generic',				-- 9, goes with palette "generic"
+	'old quantized world map',	-- 10
+	'Narshe',				-- 11
 
-	'Monsters #1',			-- 11
-	'Monsters #2',			-- 12
-	'Monsters #3',			-- 13
-	'Monsters #4',			-- 14
-	'Monsters #5',			-- 15
-	'Monsters #6',			-- 16
-	'Monsters #7',			-- 17
-	'Monsters #8',			-- 18
-	'Monsters #9',			-- 19
-	'Monsters #10',			-- 20
+	'Monsters #1',			-- 12
+	'Monsters #2',			-- 13
+	'Monsters #3',			-- 14
+	'Monsters #4',			-- 15
+	'Monsters #5',			-- 16
+	'Monsters #6',			-- 17
+	'Monsters #7',			-- 18
+	'Monsters #8',			-- 19
+	'Monsters #9',			-- 20
+	'Monsters #10',			-- 21
 
-	'Battle Animations #1',	-- 21
-	'Battle Animations #2',	-- 22
-	'Battle Animations #3',	-- 23
-	'Battle Animations #4',	-- 24
-	'Battle Animations #5',	-- 25
-	'Battle Animations #6',	-- 26
-	'Battle Animations #7',	-- 27
+	'Battle Animations #1',	-- 22
+	'Battle Animations #2',	-- 23
+	'Battle Animations #3',	-- 24
+	'Battle Animations #4',	-- 25
+	'Battle Animations #5',	-- 26
+	'Battle Animations #6',	-- 27
+	'Battle Animations #7',	-- 28
 
-	'World of Balance',		-- 28 ... very similar to genearted tileset 0, but with extra billboards for 3D voxel popups
-	'World of Ruin',		-- 29 ... identical to generated tileset 1 but I reserve the right to add things to it
+	'World of Balance',		-- 29 ... very similar to genearted tileset 0, but with extra billboards for 3D voxel popups
+	'World of Ruin',		-- 30 ... identical to generated tileset 1 but I reserve the right to add things to it
 
-	'Narshe Indoors',		-- 30
-	'Vehicles',				-- 31 .. chocobo, magitek, raft ... copied from ff6lib's run-vehicle-gfx.lua / vehicle-sheet.png
-	'Narshe Cliff Background',	-- 32
-	'Narshe Mines',			-- 33
-	'Narshe Animations',	-- 34	steam, smoke, gears
+	'Narshe Indoors',		-- 31
+	'Vehicles',				-- 32 .. chocobo, magitek, raft ... copied from ff6lib's run-vehicle-gfx.lua / vehicle-sheet.png
+	'Narshe Cliff Background',	-- 33
+	'Narshe Mines',			-- 34
+	'Narshe Animations',	-- 35	steam, smoke, gears
 
 	-- generated from scripts/build-prelim-tilemaps.rua ...
 
-	'generated tileset world 0',	-- 35
-	'generated tileset world 1',	-- 36
-	'generated tileset world 2',	-- 37
-	'generated tileset 25 z 0 gfxs 42 17 27 0 gfx3 0 anim12 0',	-- 38
-	'generated tileset 25 z 1 gfxs 42 17 27 0 gfx3 0 anim12 0',	-- 39
-	'generated tileset 26 z 0 gfxs 42 17 27 0 gfx3 0 anim12 0',	-- 40
-	'generated tileset 26 z 1 gfxs 42 17 27 0 gfx3 0 anim12 0',	-- 41
-	'generated tileset 50 z 0 gfxs 61 62 79 62 gfx3 0 anim12 10',	-- 42
-	'generated tileset 50 z 1 gfxs 61 62 79 62 gfx3 0 anim12 10',	-- 43
-	'generated tileset 51 z 0 gfxs 61 62 79 62 gfx3 0 anim12 10',	-- 44
-	'generated tileset 51 z 1 gfxs 61 62 79 62 gfx3 0 anim12 10',	-- 45
-	'generated tileset 52 z 0 gfxs 61 59 60 60 gfx3 0 anim12 9',	-- 46
-	'generated tileset 52 z 1 gfxs 61 59 60 60 gfx3 0 anim12 9',	-- 47
-	'generated tileset 52 z 0 gfxs 61 59 60 62 gfx3 0 anim12 9',	-- 48
-	'generated tileset 52 z 1 gfxs 61 59 60 62 gfx3 0 anim12 9',	-- 49
-	'generated tileset 50 z 0 gfxs 61 62 79 62 gfx3 11 anim12 10',	-- 50
-	'generated tileset 50 z 1 gfxs 61 62 79 62 gfx3 11 anim12 10',	-- 51
-	'generated tileset 39 z 0 gfxs 4 5 52 7 gfx3 8 anim12 7',	-- 52
-	'generated tileset 39 z 1 gfxs 4 5 52 7 gfx3 8 anim12 7',	-- 53
-	'generated tileset 40 z 0 gfxs 4 5 52 7 gfx3 8 anim12 7',	-- 54
-	'generated tileset 40 z 1 gfxs 4 5 52 7 gfx3 8 anim12 7',	-- 55
-	'generated tileset 16 z 0 gfxs 25 17 27 26 gfx3 0 anim12 11',	-- 56
-	'generated tileset 16 z 1 gfxs 25 17 27 26 gfx3 0 anim12 11',	-- 57
-	'generated tileset 17 z 0 gfxs 25 17 27 26 gfx3 0 anim12 11',	-- 58
-	'generated tileset 17 z 1 gfxs 25 17 27 26 gfx3 0 anim12 11',	-- 59
-	'generated tileset 23 z 0 gfxs 34 0 31 32 gfx3 0 anim12 0',	-- 60
-	'generated tileset 23 z 1 gfxs 34 0 31 32 gfx3 0 anim12 0',	-- 61
-	'generated tileset 49 z 0 gfxs 34 0 31 32 gfx3 0 anim12 0',	-- 62
-	'generated tileset 49 z 1 gfxs 34 0 31 32 gfx3 0 anim12 0',	-- 63
-	'generated tileset 53 z 0 gfxs 10 30 31 32 gfx3 3 anim12 3',	-- 64
-	'generated tileset 53 z 1 gfxs 10 30 31 32 gfx3 3 anim12 3',	-- 65
-	'generated tileset 20 z 0 gfxs 10 30 31 32 gfx3 3 anim12 3',	-- 66
-	'generated tileset 20 z 1 gfxs 10 30 31 32 gfx3 3 anim12 3',	-- 67
-	'generated tileset 19 z 0 gfxs 10 30 31 32 gfx3 3 anim12 3',	-- 68
-	'generated tileset 19 z 1 gfxs 10 30 31 32 gfx3 3 anim12 3',	-- 69
-	'generated tileset 23 z 0 gfxs 34 0 31 32 gfx3 5 anim12 0',	-- 70
-	'generated tileset 23 z 1 gfxs 34 0 31 32 gfx3 5 anim12 0',	-- 71
-	'generated tileset 49 z 0 gfxs 34 0 31 32 gfx3 5 anim12 0',	-- 72
-	'generated tileset 49 z 1 gfxs 34 0 31 32 gfx3 5 anim12 0',	-- 73
-	'generated tileset 19 z 0 gfxs 10 30 31 32 gfx3 11 anim12 3',	-- 74
-	'generated tileset 19 z 1 gfxs 10 30 31 32 gfx3 11 anim12 3',	-- 75
-	'generated tileset 20 z 0 gfxs 10 30 31 32 gfx3 11 anim12 3',	-- 76
-	'generated tileset 20 z 1 gfxs 10 30 31 32 gfx3 11 anim12 3',	-- 77
-	'generated tileset 9 z 0 gfxs 14 49 14 14 gfx3 4 anim12 0',	-- 78
-	'generated tileset 9 z 1 gfxs 14 49 14 14 gfx3 4 anim12 0',	-- 79
-	'generated tileset 38 z 0 gfxs 14 49 14 14 gfx3 4 anim12 0',	-- 80
-	'generated tileset 38 z 1 gfxs 14 49 14 14 gfx3 4 anim12 0',	-- 81
-	'generated tileset 9 z 0 gfxs 14 49 14 14 gfx3 0 anim12 0',	-- 82
-	'generated tileset 9 z 1 gfxs 14 49 14 14 gfx3 0 anim12 0',	-- 83
-	'generated tileset 38 z 0 gfxs 14 49 14 14 gfx3 0 anim12 0',	-- 84
-	'generated tileset 38 z 1 gfxs 14 49 14 14 gfx3 0 anim12 0',	-- 85
-	'generated tileset 9 z 0 gfxs 14 49 14 14 gfx3 5 anim12 0',	-- 86
-	'generated tileset 9 z 1 gfxs 14 49 14 14 gfx3 5 anim12 0',	-- 87
-	'generated tileset 38 z 0 gfxs 14 49 14 14 gfx3 5 anim12 0',	-- 88
-	'generated tileset 38 z 1 gfxs 14 49 14 14 gfx3 5 anim12 0',	-- 89
-	'generated tileset 0 z 0 gfxs 0 0 0 0 gfx3 0 anim12 0',	-- 90
-	'generated tileset 0 z 1 gfxs 0 0 0 0 gfx3 0 anim12 0',	-- 91
-	'generated tileset 5 z 0 gfxs 10 11 7 8 gfx3 0 anim12 4',	-- 92
-	'generated tileset 5 z 1 gfxs 10 11 7 8 gfx3 0 anim12 4',	-- 93
-	'generated tileset 6 z 0 gfxs 10 11 7 8 gfx3 0 anim12 4',	-- 94
-	'generated tileset 6 z 1 gfxs 10 11 7 8 gfx3 0 anim12 4',	-- 95
-	'generated tileset 0 z 0 gfxs 0 1 2 3 gfx3 8 anim12 6',	-- 96
-	'generated tileset 0 z 1 gfxs 0 1 2 3 gfx3 8 anim12 6',	-- 97
-	'generated tileset 0 z 0 gfxs 0 1 2 3 gfx3 0 anim12 0',	-- 98
-	'generated tileset 0 z 1 gfxs 0 1 2 3 gfx3 0 anim12 0',	-- 99
-	'generated tileset 10 z 0 gfxs 15 16 17 18 gfx3 0 anim12 11',	-- 100
-	'generated tileset 10 z 1 gfxs 15 16 17 18 gfx3 0 anim12 11',	-- 101
-	'generated tileset 11 z 0 gfxs 15 16 17 18 gfx3 0 anim12 11',	-- 102
-	'generated tileset 11 z 1 gfxs 15 16 17 18 gfx3 0 anim12 11',	-- 103
-	'generated tileset 31 z 0 gfxs 15 16 17 18 gfx3 0 anim12 11',	-- 104
-	'generated tileset 31 z 1 gfxs 15 16 17 18 gfx3 0 anim12 11',	-- 105
-	'generated tileset 32 z 0 gfxs 15 16 17 18 gfx3 0 anim12 11',	-- 106
-	'generated tileset 32 z 1 gfxs 15 16 17 18 gfx3 0 anim12 11',	-- 107
-	'generated tileset 31 z 0 gfxs 15 16 17 18 gfx3 0 anim12 0',	-- 108
-	'generated tileset 31 z 1 gfxs 15 16 17 18 gfx3 0 anim12 0',	-- 109
-	'generated tileset 32 z 0 gfxs 15 16 17 18 gfx3 0 anim12 0',	-- 110
-	'generated tileset 32 z 1 gfxs 15 16 17 18 gfx3 0 anim12 0',	-- 111
-	'generated tileset 0 z 0 gfxs 0 1 53 64 gfx3 0 anim12 6',	-- 112
-	'generated tileset 0 z 1 gfxs 0 1 53 64 gfx3 0 anim12 6',	-- 113
-	'generated tileset 42 z 0 gfxs 0 1 53 64 gfx3 0 anim12 6',	-- 114
-	'generated tileset 42 z 1 gfxs 0 1 53 64 gfx3 0 anim12 6',	-- 115
-	'generated tileset 46 z 0 gfxs 14 49 14 14 gfx3 4 anim12 0',	-- 116
-	'generated tileset 46 z 1 gfxs 14 49 14 14 gfx3 4 anim12 0',	-- 117
-	'generated tileset 46 z 0 gfxs 14 49 14 14 gfx3 5 anim12 0',	-- 118
-	'generated tileset 46 z 1 gfxs 14 49 14 14 gfx3 5 anim12 0',	-- 119
-	'generated tileset 18 z 0 gfxs 28 29 47 50 gfx3 0 anim12 0',	-- 120
-	'generated tileset 18 z 1 gfxs 28 29 47 50 gfx3 0 anim12 0',	-- 121
-	'generated tileset 37 z 0 gfxs 28 29 47 50 gfx3 0 anim12 0',	-- 122
-	'generated tileset 37 z 1 gfxs 28 29 47 50 gfx3 0 anim12 0',	-- 123
-	'generated tileset 16 z 0 gfxs 25 17 27 26 gfx3 0 anim12 0',	-- 124
-	'generated tileset 16 z 1 gfxs 25 17 27 26 gfx3 0 anim12 0',	-- 125
-	'generated tileset 17 z 0 gfxs 25 17 27 26 gfx3 0 anim12 0',	-- 126
-	'generated tileset 17 z 1 gfxs 25 17 27 26 gfx3 0 anim12 0',	-- 127
-	'generated tileset 7 z 0 gfxs 12 13 8 19 gfx3 0 anim12 8',	-- 128
-	'generated tileset 7 z 1 gfxs 12 13 8 19 gfx3 0 anim12 8',	-- 129
-	'generated tileset 8 z 0 gfxs 12 13 8 19 gfx3 0 anim12 8',	-- 130
-	'generated tileset 8 z 1 gfxs 12 13 8 19 gfx3 0 anim12 8',	-- 131
-	'generated tileset 1 z 0 gfxs 4 5 52 7 gfx3 8 anim12 7',	-- 132
-	'generated tileset 1 z 1 gfxs 4 5 52 7 gfx3 8 anim12 7',	-- 133
-	'generated tileset 2 z 0 gfxs 4 5 52 7 gfx3 8 anim12 7',	-- 134
-	'generated tileset 2 z 1 gfxs 4 5 52 7 gfx3 8 anim12 7',	-- 135
-	'generated tileset 18 z 0 gfxs 28 29 47 50 gfx3 0 anim12 13',	-- 136
-	'generated tileset 18 z 1 gfxs 28 29 47 50 gfx3 0 anim12 13',	-- 137
-	'generated tileset 37 z 0 gfxs 28 29 47 50 gfx3 0 anim12 13',	-- 138
-	'generated tileset 37 z 1 gfxs 28 29 47 50 gfx3 0 anim12 13',	-- 139
-	'generated tileset 18 z 0 gfxs 28 29 47 50 gfx3 11 anim12 13',	-- 140
-	'generated tileset 18 z 1 gfxs 28 29 47 50 gfx3 11 anim12 13',	-- 141
-	'generated tileset 37 z 0 gfxs 28 29 47 50 gfx3 11 anim12 13',	-- 142
-	'generated tileset 37 z 1 gfxs 28 29 47 50 gfx3 11 anim12 13',	-- 143
-	'generated tileset 18 z 0 gfxs 28 29 53 50 gfx3 11 anim12 13',	-- 144
-	'generated tileset 18 z 1 gfxs 28 29 53 50 gfx3 11 anim12 13',	-- 145
-	'generated tileset 44 z 0 gfxs 28 29 53 50 gfx3 11 anim12 13',	-- 146
-	'generated tileset 44 z 1 gfxs 28 29 53 50 gfx3 11 anim12 13',	-- 147
-	'generated tileset 15 z 0 gfxs 23 24 0 17 gfx3 0 anim12 0',	-- 148
-	'generated tileset 15 z 1 gfxs 23 24 0 17 gfx3 0 anim12 0',	-- 149
-	'generated tileset 33 z 0 gfxs 14 17 18 5 gfx3 4 anim12 19',	-- 150
-	'generated tileset 33 z 1 gfxs 14 17 18 5 gfx3 4 anim12 19',	-- 151
-	'generated tileset 33 z 0 gfxs 14 17 18 5 gfx3 4 anim12 0',	-- 152
-	'generated tileset 33 z 1 gfxs 14 17 18 5 gfx3 4 anim12 0',	-- 153
-	'generated tileset 12 z 0 gfxs 20 5 5 5 gfx3 1 anim12 1',	-- 154
-	'generated tileset 12 z 1 gfxs 20 5 5 5 gfx3 1 anim12 1',	-- 155
-	'generated tileset 9 z 0 gfxs 14 49 14 14 gfx3 1 anim12 1',	-- 156
-	'generated tileset 9 z 1 gfxs 14 49 14 14 gfx3 1 anim12 1',	-- 157
-	'generated tileset 46 z 0 gfxs 14 49 14 14 gfx3 1 anim12 1',	-- 158
-	'generated tileset 46 z 1 gfxs 14 49 14 14 gfx3 1 anim12 1',	-- 159
-	'generated tileset 13 z 0 gfxs 21 22 17 0 gfx3 11 anim12 2',	-- 160
-	'generated tileset 13 z 1 gfxs 21 22 17 0 gfx3 11 anim12 2',	-- 161
-	'generated tileset 14 z 0 gfxs 21 22 17 0 gfx3 11 anim12 2',	-- 162
-	'generated tileset 14 z 1 gfxs 21 22 17 0 gfx3 11 anim12 2',	-- 163
-	'generated tileset 13 z 0 gfxs 21 22 17 0 gfx3 0 anim12 2',	-- 164
-	'generated tileset 13 z 1 gfxs 21 22 17 0 gfx3 0 anim12 2',	-- 165
-	'generated tileset 14 z 0 gfxs 21 22 17 0 gfx3 0 anim12 2',	-- 166
-	'generated tileset 14 z 1 gfxs 21 22 17 0 gfx3 0 anim12 2',	-- 167
-	'generated tileset 3 z 0 gfxs 0 51 9 1 gfx3 0 anim12 6',	-- 168
-	'generated tileset 3 z 1 gfxs 0 51 9 1 gfx3 0 anim12 6',	-- 169
-	'generated tileset 4 z 0 gfxs 0 51 9 1 gfx3 0 anim12 6',	-- 170
-	'generated tileset 4 z 1 gfxs 0 51 9 1 gfx3 0 anim12 6',	-- 171
-	'generated tileset 55 z 0 gfxs 65 41 66 18 gfx3 6 anim12 0',	-- 172
-	'generated tileset 55 z 1 gfxs 65 41 66 18 gfx3 6 anim12 0',	-- 173
-	'generated tileset 56 z 0 gfxs 65 41 66 18 gfx3 6 anim12 0',	-- 174
-	'generated tileset 56 z 1 gfxs 65 41 66 18 gfx3 6 anim12 0',	-- 175
-	'generated tileset 18 z 0 gfxs 28 29 53 64 gfx3 15 anim12 13',	-- 176
-	'generated tileset 18 z 1 gfxs 28 29 53 64 gfx3 15 anim12 13',	-- 177
-	'generated tileset 42 z 0 gfxs 28 29 53 64 gfx3 15 anim12 13',	-- 178
-	'generated tileset 42 z 1 gfxs 28 29 53 64 gfx3 15 anim12 13',	-- 179
-	'generated tileset 24 z 0 gfxs 38 39 40 74 gfx3 2 anim12 5',	-- 180
-	'generated tileset 24 z 1 gfxs 38 39 40 74 gfx3 2 anim12 5',	-- 181
-	'generated tileset 45 z 0 gfxs 38 39 40 74 gfx3 2 anim12 5',	-- 182
-	'generated tileset 45 z 1 gfxs 38 39 40 74 gfx3 2 anim12 5',	-- 183
-	'generated tileset 33 z 0 gfxs 14 17 18 5 gfx3 4 anim12 11',	-- 184
-	'generated tileset 33 z 1 gfxs 14 17 18 5 gfx3 4 anim12 11',	-- 185
-	'generated tileset 15 z 0 gfxs 23 24 0 0 gfx3 0 anim12 0',	-- 186
-	'generated tileset 15 z 1 gfxs 23 24 0 0 gfx3 0 anim12 0',	-- 187
-	'generated tileset 1 z 0 gfxs 4 5 6 7 gfx3 8 anim12 7',	-- 188
-	'generated tileset 1 z 1 gfxs 4 5 6 7 gfx3 8 anim12 7',	-- 189
-	'generated tileset 2 z 0 gfxs 4 5 6 7 gfx3 8 anim12 7',	-- 190
-	'generated tileset 2 z 1 gfxs 4 5 6 7 gfx3 8 anim12 7',	-- 191
-	'generated tileset 18 z 0 gfxs 28 29 53 50 gfx3 0 anim12 0',	-- 192
-	'generated tileset 18 z 1 gfxs 28 29 53 50 gfx3 0 anim12 0',	-- 193
-	'generated tileset 44 z 0 gfxs 28 29 53 50 gfx3 0 anim12 0',	-- 194
-	'generated tileset 44 z 1 gfxs 28 29 53 50 gfx3 0 anim12 0',	-- 195
-	'generated tileset 1 z 0 gfxs 4 5 6 7 gfx3 0 anim12 7',	-- 196
-	'generated tileset 1 z 1 gfxs 4 5 6 7 gfx3 0 anim12 7',	-- 197
-	'generated tileset 2 z 0 gfxs 4 5 6 7 gfx3 0 anim12 7',	-- 198
-	'generated tileset 2 z 1 gfxs 4 5 6 7 gfx3 0 anim12 7',	-- 199
-	'generated tileset 18 z 0 gfxs 28 29 53 50 gfx3 11 anim12 0',	-- 200
-	'generated tileset 18 z 1 gfxs 28 29 53 50 gfx3 11 anim12 0',	-- 201
-	'generated tileset 44 z 0 gfxs 28 29 53 50 gfx3 11 anim12 0',	-- 202
-	'generated tileset 44 z 1 gfxs 28 29 53 50 gfx3 11 anim12 0',	-- 203
-	'generated tileset 18 z 0 gfxs 28 29 47 50 gfx3 11 anim12 0',	-- 204
-	'generated tileset 18 z 1 gfxs 28 29 47 50 gfx3 11 anim12 0',	-- 205
-	'generated tileset 37 z 0 gfxs 28 29 47 50 gfx3 11 anim12 0',	-- 206
-	'generated tileset 37 z 1 gfxs 28 29 47 50 gfx3 11 anim12 0',	-- 207
-	'generated tileset 39 z 0 gfxs 4 5 52 7 gfx3 0 anim12 0',	-- 208
-	'generated tileset 39 z 1 gfxs 4 5 52 7 gfx3 0 anim12 0',	-- 209
-	'generated tileset 40 z 0 gfxs 4 5 52 7 gfx3 0 anim12 0',	-- 210
-	'generated tileset 40 z 1 gfxs 4 5 52 7 gfx3 0 anim12 0',	-- 211
-	'generated tileset 16 z 0 gfxs 25 17 27 26 gfx3 11 anim12 11',	-- 212
-	'generated tileset 16 z 1 gfxs 25 17 27 26 gfx3 11 anim12 11',	-- 213
-	'generated tileset 17 z 0 gfxs 25 17 27 26 gfx3 11 anim12 11',	-- 214
-	'generated tileset 17 z 1 gfxs 25 17 27 26 gfx3 11 anim12 11',	-- 215
-	'generated tileset 5 z 0 gfxs 10 11 7 8 gfx3 0 anim12 0',	-- 216
-	'generated tileset 5 z 1 gfxs 10 11 7 8 gfx3 0 anim12 0',	-- 217
-	'generated tileset 6 z 0 gfxs 10 11 7 8 gfx3 0 anim12 0',	-- 218
-	'generated tileset 6 z 1 gfxs 10 11 7 8 gfx3 0 anim12 0',	-- 219
-	'generated tileset 33 z 0 gfxs 14 17 18 4 gfx3 4 anim12 11',	-- 220
-	'generated tileset 33 z 1 gfxs 14 17 18 4 gfx3 4 anim12 11',	-- 221
-	'generated tileset 27 z 0 gfxs 43 44 6 7 gfx3 10 anim12 0',	-- 222
-	'generated tileset 27 z 1 gfxs 43 44 6 7 gfx3 10 anim12 0',	-- 223
-	'generated tileset 28 z 0 gfxs 43 44 6 7 gfx3 10 anim12 0',	-- 224
-	'generated tileset 28 z 1 gfxs 43 44 6 7 gfx3 10 anim12 0',	-- 225
-	'generated tileset 71 z 0 gfxs 73 3 15 15 gfx3 0 anim12 15',	-- 226
-	'generated tileset 71 z 1 gfxs 73 3 15 15 gfx3 0 anim12 15',	-- 227
-	'generated tileset 72 z 0 gfxs 73 3 15 15 gfx3 0 anim12 15',	-- 228
-	'generated tileset 72 z 1 gfxs 73 3 15 15 gfx3 0 anim12 15',	-- 229
-	'generated tileset 10 z 0 gfxs 15 16 17 18 gfx3 0 anim12 0',	-- 230
-	'generated tileset 10 z 1 gfxs 15 16 17 18 gfx3 0 anim12 0',	-- 231
-	'generated tileset 11 z 0 gfxs 15 16 17 18 gfx3 0 anim12 0',	-- 232
-	'generated tileset 11 z 1 gfxs 15 16 17 18 gfx3 0 anim12 0',	-- 233
-	'generated tileset 71 z 0 gfxs 73 3 75 75 gfx3 0 anim12 15',	-- 234
-	'generated tileset 71 z 1 gfxs 73 3 75 75 gfx3 0 anim12 15',	-- 235
-	'generated tileset 72 z 0 gfxs 73 3 75 75 gfx3 0 anim12 15',	-- 236
-	'generated tileset 72 z 1 gfxs 73 3 75 75 gfx3 0 anim12 15',	-- 237
-	'generated tileset 0 z 0 gfxs 0 1 53 64 gfx3 0 anim12 0',	-- 238
-	'generated tileset 0 z 1 gfxs 0 1 53 64 gfx3 0 anim12 0',	-- 239
-	'generated tileset 42 z 0 gfxs 0 1 53 64 gfx3 0 anim12 0',	-- 240
-	'generated tileset 42 z 1 gfxs 0 1 53 64 gfx3 0 anim12 0',	-- 241
-	'generated tileset 29 z 0 gfxs 45 11 57 8 gfx3 0 anim12 16',	-- 242
-	'generated tileset 29 z 1 gfxs 45 11 57 8 gfx3 0 anim12 16',	-- 243
-	'generated tileset 30 z 0 gfxs 45 11 57 8 gfx3 0 anim12 16',	-- 244
-	'generated tileset 30 z 1 gfxs 45 11 57 8 gfx3 0 anim12 16',	-- 245
-	'generated tileset 57 z 0 gfxs 67 55 69 70 gfx3 0 anim12 16',	-- 246
-	'generated tileset 57 z 1 gfxs 67 55 69 70 gfx3 0 anim12 16',	-- 247
-	'generated tileset 59 z 0 gfxs 67 55 69 70 gfx3 0 anim12 16',	-- 248
-	'generated tileset 59 z 1 gfxs 67 55 69 70 gfx3 0 anim12 16',	-- 249
-	'generated tileset 57 z 0 gfxs 67 55 68 57 gfx3 0 anim12 16',	-- 250
-	'generated tileset 57 z 1 gfxs 67 55 68 57 gfx3 0 anim12 16',	-- 251
-	'generated tileset 58 z 0 gfxs 67 55 68 57 gfx3 0 anim12 16',	-- 252
-	'generated tileset 58 z 1 gfxs 67 55 68 57 gfx3 0 anim12 16',	-- 253
-	'generated tileset 61 z 0 gfxs 72 17 27 18 gfx3 0 anim12 0',	-- 254
-	'generated tileset 61 z 1 gfxs 72 17 27 18 gfx3 0 anim12 0',	-- 255
-	'generated tileset 62 z 0 gfxs 72 17 27 18 gfx3 0 anim12 0',	-- 256
-	'generated tileset 62 z 1 gfxs 72 17 27 18 gfx3 0 anim12 0',	-- 257
-	'generated tileset 29 z 0 gfxs 45 11 57 8 gfx3 8 anim12 16',	-- 258
-	'generated tileset 29 z 1 gfxs 45 11 57 8 gfx3 8 anim12 16',	-- 259
-	'generated tileset 30 z 0 gfxs 45 11 57 8 gfx3 8 anim12 16',	-- 260
-	'generated tileset 30 z 1 gfxs 45 11 57 8 gfx3 8 anim12 16',	-- 261
-	'generated tileset 34 z 0 gfxs 54 55 56 58 gfx3 1 anim12 14',	-- 262
-	'generated tileset 34 z 1 gfxs 54 55 56 58 gfx3 1 anim12 14',	-- 263
-	'generated tileset 67 z 0 gfxs 54 55 56 58 gfx3 1 anim12 14',	-- 264
-	'generated tileset 67 z 1 gfxs 54 55 56 58 gfx3 1 anim12 14',	-- 265
-	'generated tileset 61 z 0 gfxs 72 17 27 18 gfx3 0 anim12 14',	-- 266
-	'generated tileset 61 z 1 gfxs 72 17 27 18 gfx3 0 anim12 14',	-- 267
-	'generated tileset 62 z 0 gfxs 72 17 27 18 gfx3 0 anim12 14',	-- 268
-	'generated tileset 62 z 1 gfxs 72 17 27 18 gfx3 0 anim12 14',	-- 269
-	'generated tileset 43 z 0 gfxs 35 36 66 79 gfx3 11 anim12 18',	-- 270
-	'generated tileset 43 z 1 gfxs 35 36 66 79 gfx3 11 anim12 18',	-- 271
-	'generated tileset 41 z 0 gfxs 35 36 66 79 gfx3 11 anim12 18',	-- 272
-	'generated tileset 41 z 1 gfxs 35 36 66 79 gfx3 11 anim12 18',	-- 273
-	'generated tileset 41 z 0 gfxs 35 36 66 0 gfx3 1 anim12 0',	-- 274
-	'generated tileset 41 z 1 gfxs 35 36 66 0 gfx3 1 anim12 0',	-- 275
-	'generated tileset 43 z 0 gfxs 35 36 66 0 gfx3 1 anim12 0',	-- 276
-	'generated tileset 43 z 1 gfxs 35 36 66 0 gfx3 1 anim12 0',	-- 277
-	'generated tileset 57 z 0 gfxs 67 55 68 57 gfx3 1 anim12 16',	-- 278
-	'generated tileset 57 z 1 gfxs 67 55 68 57 gfx3 1 anim12 16',	-- 279
-	'generated tileset 58 z 0 gfxs 67 55 68 57 gfx3 1 anim12 16',	-- 280
-	'generated tileset 58 z 1 gfxs 67 55 68 57 gfx3 1 anim12 16',	-- 281
-	'generated tileset 43 z 0 gfxs 35 36 66 62 gfx3 0 anim12 18',	-- 282
-	'generated tileset 43 z 1 gfxs 35 36 66 62 gfx3 0 anim12 18',	-- 283
-	'generated tileset 41 z 0 gfxs 35 36 66 62 gfx3 0 anim12 18',	-- 284
-	'generated tileset 41 z 1 gfxs 35 36 66 62 gfx3 0 anim12 18',	-- 285
-	'generated tileset 47 z 0 gfxs 54 55 56 57 gfx3 1 anim12 14',	-- 286
-	'generated tileset 47 z 1 gfxs 54 55 56 57 gfx3 1 anim12 14',	-- 287
-	'generated tileset 48 z 0 gfxs 54 55 56 57 gfx3 1 anim12 14',	-- 288
-	'generated tileset 48 z 1 gfxs 54 55 56 57 gfx3 1 anim12 14',	-- 289
-	'generated tileset 63 z 0 gfxs 54 55 56 78 gfx3 0 anim12 14',	-- 290
-	'generated tileset 63 z 1 gfxs 54 55 56 78 gfx3 0 anim12 14',	-- 291
-	'generated tileset 67 z 0 gfxs 54 55 56 78 gfx3 0 anim12 14',	-- 292
-	'generated tileset 67 z 1 gfxs 54 55 56 78 gfx3 0 anim12 14',	-- 293
-	'generated tileset 47 z 0 gfxs 54 55 56 58 gfx3 0 anim12 14',	-- 294
-	'generated tileset 47 z 1 gfxs 54 55 56 58 gfx3 0 anim12 14',	-- 295
-	'generated tileset 48 z 0 gfxs 54 55 56 58 gfx3 0 anim12 14',	-- 296
-	'generated tileset 48 z 1 gfxs 54 55 56 58 gfx3 0 anim12 14',	-- 297
-	'generated tileset 47 z 0 gfxs 54 55 56 57 gfx3 0 anim12 14',	-- 298
-	'generated tileset 47 z 1 gfxs 54 55 56 57 gfx3 0 anim12 14',	-- 299
-	'generated tileset 48 z 0 gfxs 54 55 56 57 gfx3 0 anim12 14',	-- 300
-	'generated tileset 48 z 1 gfxs 54 55 56 57 gfx3 0 anim12 14',	-- 301
-	'generated tileset 34 z 0 gfxs 54 55 56 58 gfx3 14 anim12 14',	-- 302
-	'generated tileset 34 z 1 gfxs 54 55 56 58 gfx3 14 anim12 14',	-- 303
-	'generated tileset 67 z 0 gfxs 54 55 56 58 gfx3 14 anim12 14',	-- 304
-	'generated tileset 67 z 1 gfxs 54 55 56 58 gfx3 14 anim12 14',	-- 305
-	'generated tileset 34 z 0 gfxs 54 55 56 58 gfx3 0 anim12 14',	-- 306
-	'generated tileset 34 z 1 gfxs 54 55 56 58 gfx3 0 anim12 14',	-- 307
-	'generated tileset 67 z 0 gfxs 54 55 56 58 gfx3 0 anim12 14',	-- 308
-	'generated tileset 67 z 1 gfxs 54 55 56 58 gfx3 0 anim12 14',	-- 309
-	'generated tileset 9 z 0 gfxs 14 49 14 14 gfx3 11 anim12 0',	-- 310
-	'generated tileset 9 z 1 gfxs 14 49 14 14 gfx3 11 anim12 0',	-- 311
-	'generated tileset 64 z 0 gfxs 14 49 14 14 gfx3 11 anim12 0',	-- 312
-	'generated tileset 64 z 1 gfxs 14 49 14 14 gfx3 11 anim12 0',	-- 313
-	'generated tileset 21 z 0 gfxs 10 11 33 8 gfx3 0 anim12 0',	-- 314
-	'generated tileset 21 z 1 gfxs 10 11 33 8 gfx3 0 anim12 0',	-- 315
-	'generated tileset 22 z 0 gfxs 10 11 33 8 gfx3 0 anim12 0',	-- 316
-	'generated tileset 22 z 1 gfxs 10 11 33 8 gfx3 0 anim12 0',	-- 317
-	'generated tileset 73 z 0 gfxs 25 46 81 17 gfx3 12 anim12 11',	-- 318
-	'generated tileset 73 z 1 gfxs 25 46 81 17 gfx3 12 anim12 11',	-- 319
-	'generated tileset 74 z 0 gfxs 25 46 81 17 gfx3 12 anim12 11',	-- 320
-	'generated tileset 74 z 1 gfxs 25 46 81 17 gfx3 12 anim12 11',	-- 321
-	'generated tileset 54 z 0 gfxs 63 49 0 0 gfx3 0 anim12 0',	-- 322
-	'generated tileset 54 z 1 gfxs 63 49 0 0 gfx3 0 anim12 0',	-- 323
-	'generated tileset 43 z 0 gfxs 35 36 66 62 gfx3 11 anim12 18',	-- 324
-	'generated tileset 43 z 1 gfxs 35 36 66 62 gfx3 11 anim12 18',	-- 325
-	'generated tileset 41 z 0 gfxs 35 36 66 62 gfx3 11 anim12 18',	-- 326
-	'generated tileset 41 z 1 gfxs 35 36 66 62 gfx3 11 anim12 18',	-- 327
-	'generated tileset 41 z 0 gfxs 35 36 66 53 gfx3 11 anim12 18',	-- 328
-	'generated tileset 41 z 1 gfxs 35 36 66 53 gfx3 11 anim12 18',	-- 329
-	'generated tileset 68 z 0 gfxs 35 36 66 53 gfx3 11 anim12 18',	-- 330
-	'generated tileset 68 z 1 gfxs 35 36 66 53 gfx3 11 anim12 18',	-- 331
-	'generated tileset 57 z 0 gfxs 67 55 68 57 gfx3 1 anim12 0',	-- 332
-	'generated tileset 57 z 1 gfxs 67 55 68 57 gfx3 1 anim12 0',	-- 333
-	'generated tileset 58 z 0 gfxs 67 55 68 57 gfx3 1 anim12 0',	-- 334
-	'generated tileset 58 z 1 gfxs 67 55 68 57 gfx3 1 anim12 0',	-- 335
-	'generated tileset 70 z 0 gfxs 37 5 6 7 gfx3 9 anim12 0',	-- 336
-	'generated tileset 70 z 1 gfxs 37 5 6 7 gfx3 9 anim12 0',	-- 337
-	'generated tileset 34 z 0 gfxs 54 55 56 58 gfx3 1 anim12 0',	-- 338
-	'generated tileset 34 z 1 gfxs 54 55 56 58 gfx3 1 anim12 0',	-- 339
-	'generated tileset 67 z 0 gfxs 54 55 56 58 gfx3 1 anim12 0',	-- 340
-	'generated tileset 67 z 1 gfxs 54 55 56 58 gfx3 1 anim12 0',	-- 341
-	'generated tileset 41 z 0 gfxs 35 36 66 64 gfx3 11 anim12 0',	-- 342
-	'generated tileset 41 z 1 gfxs 35 36 66 64 gfx3 11 anim12 0',	-- 343
-	'generated tileset 68 z 0 gfxs 35 36 66 64 gfx3 11 anim12 0',	-- 344
-	'generated tileset 68 z 1 gfxs 35 36 66 64 gfx3 11 anim12 0',	-- 345
-	'generated tileset 41 z 0 gfxs 35 36 66 0 gfx3 8 anim12 0',	-- 346
-	'generated tileset 41 z 1 gfxs 35 36 66 0 gfx3 8 anim12 0',	-- 347
-	'generated tileset 43 z 0 gfxs 35 36 66 0 gfx3 8 anim12 0',	-- 348
-	'generated tileset 43 z 1 gfxs 35 36 66 0 gfx3 8 anim12 0',	-- 349
-	'generated tileset 46 z 0 gfxs 14 49 14 14 gfx3 0 anim12 0',	-- 350
-	'generated tileset 46 z 1 gfxs 14 49 14 14 gfx3 0 anim12 0',	-- 351
-	'generated tileset 27 z 0 gfxs 43 44 6 7 gfx3 11 anim12 0',	-- 352
-	'generated tileset 27 z 1 gfxs 43 44 6 7 gfx3 11 anim12 0',	-- 353
-	'generated tileset 28 z 0 gfxs 43 44 6 7 gfx3 11 anim12 0',	-- 354
-	'generated tileset 28 z 1 gfxs 43 44 6 7 gfx3 11 anim12 0',	-- 355
-	'generated tileset 18 z 0 gfxs 28 29 53 50 gfx3 0 anim12 13',	-- 356
-	'generated tileset 18 z 1 gfxs 28 29 53 50 gfx3 0 anim12 13',	-- 357
-	'generated tileset 44 z 0 gfxs 28 29 53 50 gfx3 0 anim12 13',	-- 358
-	'generated tileset 44 z 1 gfxs 28 29 53 50 gfx3 0 anim12 13',	-- 359
-	'generated tileset 18 z 0 gfxs 28 29 53 64 gfx3 15 anim12 0',	-- 360
-	'generated tileset 18 z 1 gfxs 28 29 53 64 gfx3 15 anim12 0',	-- 361
-	'generated tileset 42 z 0 gfxs 28 29 53 64 gfx3 15 anim12 0',	-- 362
-	'generated tileset 42 z 1 gfxs 28 29 53 64 gfx3 15 anim12 0',	-- 363
-	'generated tileset 35 z 0 gfxs 48 49 0 0 gfx3 11 anim12 0',	-- 364
-	'generated tileset 35 z 1 gfxs 48 49 0 0 gfx3 11 anim12 0',	-- 365
-	'generated tileset 36 z 0 gfxs 48 49 0 0 gfx3 11 anim12 0',	-- 366
-	'generated tileset 36 z 1 gfxs 48 49 0 0 gfx3 11 anim12 0',	-- 367
-	'generated tileset 64 z 0 gfxs 14 49 14 14 gfx3 0 anim12 0',	-- 368
-	'generated tileset 64 z 1 gfxs 14 49 14 14 gfx3 0 anim12 0',	-- 369
-	'generated tileset 64 z 0 gfxs 14 49 14 14 gfx3 4 anim12 0',	-- 370
-	'generated tileset 64 z 1 gfxs 14 49 14 14 gfx3 4 anim12 0',	-- 371
-	'generated tileset 1 z 0 gfxs 4 5 6 7 gfx3 11 anim12 0',	-- 372
-	'generated tileset 1 z 1 gfxs 4 5 6 7 gfx3 11 anim12 0',	-- 373
-	'generated tileset 2 z 0 gfxs 4 5 6 7 gfx3 11 anim12 0',	-- 374
-	'generated tileset 2 z 1 gfxs 4 5 6 7 gfx3 11 anim12 0',	-- 375
-	'generated tileset 12 z 0 gfxs 20 5 5 5 gfx3 0 anim12 1',	-- 376
-	'generated tileset 12 z 1 gfxs 20 5 5 5 gfx3 0 anim12 1',	-- 377
-	'generated tileset 65 z 0 gfxs 75 76 14 77 gfx3 0 anim12 0',	-- 378
-	'generated tileset 65 z 1 gfxs 75 76 14 77 gfx3 0 anim12 0',	-- 379
-	'generated tileset 66 z 0 gfxs 75 76 14 77 gfx3 0 anim12 0',	-- 380
-	'generated tileset 66 z 1 gfxs 75 76 14 77 gfx3 0 anim12 0',	-- 381
-	'generated tileset 5 z 0 gfxs 10 11 7 8 gfx3 11 anim12 4',	-- 382
-	'generated tileset 5 z 1 gfxs 10 11 7 8 gfx3 11 anim12 4',	-- 383
-	'generated tileset 6 z 0 gfxs 10 11 7 8 gfx3 11 anim12 4',	-- 384
-	'generated tileset 6 z 1 gfxs 10 11 7 8 gfx3 11 anim12 4',	-- 385
-	'generated tileset 1 z 0 gfxs 4 5 52 7 gfx3 8 anim12 0',	-- 386
-	'generated tileset 1 z 1 gfxs 4 5 52 7 gfx3 8 anim12 0',	-- 387
-	'generated tileset 2 z 0 gfxs 4 5 52 7 gfx3 8 anim12 0',	-- 388
-	'generated tileset 2 z 1 gfxs 4 5 52 7 gfx3 8 anim12 0',	-- 389
-	'generated tileset 60 z 0 gfxs 28 71 0 0 gfx3 7 anim12 0',	-- 390
-	'generated tileset 60 z 1 gfxs 28 71 0 0 gfx3 7 anim12 0',	-- 391
-	'generated tileset 44 z 0 gfxs 28 29 80 0 gfx3 0 anim12 13',	-- 392
-	'generated tileset 44 z 1 gfxs 28 29 80 0 gfx3 0 anim12 13',	-- 393
-	'generated tileset 38 z 0 gfxs 14 49 14 14 gfx3 11 anim12 0',	-- 394
-	'generated tileset 38 z 1 gfxs 14 49 14 14 gfx3 11 anim12 0',	-- 395
-	'generated tileset 43 z 0 gfxs 35 36 66 79 gfx3 0 anim12 18',	-- 396
-	'generated tileset 43 z 1 gfxs 35 36 66 79 gfx3 0 anim12 18',	-- 397
-	'generated tileset 41 z 0 gfxs 35 36 66 79 gfx3 0 anim12 18',	-- 398
-	'generated tileset 41 z 1 gfxs 35 36 66 79 gfx3 0 anim12 18',	-- 399
+	'generated tileset world 0',	-- 36
+	'generated tileset world 1',	-- 37
+	'generated tileset world 2',	-- 38
+	'generated tileset 25 z 0 gfxs 42 17 27 0 gfx3 0 anim12 0',	-- 39
+	'generated tileset 25 z 1 gfxs 42 17 27 0 gfx3 0 anim12 0',	-- 40
+	'generated tileset 26 z 0 gfxs 42 17 27 0 gfx3 0 anim12 0',	-- 41
+	'generated tileset 26 z 1 gfxs 42 17 27 0 gfx3 0 anim12 0',	-- 42
+	'generated tileset 50 z 0 gfxs 61 62 79 62 gfx3 0 anim12 10',	-- 43
+	'generated tileset 50 z 1 gfxs 61 62 79 62 gfx3 0 anim12 10',	-- 44
+	'generated tileset 51 z 0 gfxs 61 62 79 62 gfx3 0 anim12 10',	-- 45
+	'generated tileset 51 z 1 gfxs 61 62 79 62 gfx3 0 anim12 10',	-- 46
+	'generated tileset 52 z 0 gfxs 61 59 60 60 gfx3 0 anim12 9',	-- 47
+	'generated tileset 52 z 1 gfxs 61 59 60 60 gfx3 0 anim12 9',	-- 48
+	'generated tileset 52 z 0 gfxs 61 59 60 62 gfx3 0 anim12 9',	-- 49
+	'generated tileset 52 z 1 gfxs 61 59 60 62 gfx3 0 anim12 9',	-- 50
+	'generated tileset 50 z 0 gfxs 61 62 79 62 gfx3 11 anim12 10',	-- 51
+	'generated tileset 50 z 1 gfxs 61 62 79 62 gfx3 11 anim12 10',	-- 52
+	'generated tileset 39 z 0 gfxs 4 5 52 7 gfx3 8 anim12 7',	-- 53
+	'generated tileset 39 z 1 gfxs 4 5 52 7 gfx3 8 anim12 7',	-- 54
+	'generated tileset 40 z 0 gfxs 4 5 52 7 gfx3 8 anim12 7',	-- 55
+	'generated tileset 40 z 1 gfxs 4 5 52 7 gfx3 8 anim12 7',	-- 56
+	'generated tileset 16 z 0 gfxs 25 17 27 26 gfx3 0 anim12 11',	-- 57
+	'generated tileset 16 z 1 gfxs 25 17 27 26 gfx3 0 anim12 11',	-- 58
+	'generated tileset 17 z 0 gfxs 25 17 27 26 gfx3 0 anim12 11',	-- 59
+	'generated tileset 17 z 1 gfxs 25 17 27 26 gfx3 0 anim12 11',	-- 60
+	'generated tileset 23 z 0 gfxs 34 0 31 32 gfx3 0 anim12 0',	-- 61
+	'generated tileset 23 z 1 gfxs 34 0 31 32 gfx3 0 anim12 0',	-- 62
+	'generated tileset 49 z 0 gfxs 34 0 31 32 gfx3 0 anim12 0',	-- 63
+	'generated tileset 49 z 1 gfxs 34 0 31 32 gfx3 0 anim12 0',	-- 64
+	'generated tileset 53 z 0 gfxs 10 30 31 32 gfx3 3 anim12 3',	-- 65
+	'generated tileset 53 z 1 gfxs 10 30 31 32 gfx3 3 anim12 3',	-- 66
+	'generated tileset 20 z 0 gfxs 10 30 31 32 gfx3 3 anim12 3',	-- 67
+	'generated tileset 20 z 1 gfxs 10 30 31 32 gfx3 3 anim12 3',	-- 68
+	'generated tileset 19 z 0 gfxs 10 30 31 32 gfx3 3 anim12 3',	-- 69
+	'generated tileset 19 z 1 gfxs 10 30 31 32 gfx3 3 anim12 3',	-- 70
+	'generated tileset 23 z 0 gfxs 34 0 31 32 gfx3 5 anim12 0',	-- 71
+	'generated tileset 23 z 1 gfxs 34 0 31 32 gfx3 5 anim12 0',	-- 72
+	'generated tileset 49 z 0 gfxs 34 0 31 32 gfx3 5 anim12 0',	-- 73
+	'generated tileset 49 z 1 gfxs 34 0 31 32 gfx3 5 anim12 0',	-- 74
+	'generated tileset 19 z 0 gfxs 10 30 31 32 gfx3 11 anim12 3',	-- 75
+	'generated tileset 19 z 1 gfxs 10 30 31 32 gfx3 11 anim12 3',	-- 76
+	'generated tileset 20 z 0 gfxs 10 30 31 32 gfx3 11 anim12 3',	-- 77
+	'generated tileset 20 z 1 gfxs 10 30 31 32 gfx3 11 anim12 3',	-- 78
+	'generated tileset 9 z 0 gfxs 14 49 14 14 gfx3 4 anim12 0',	-- 79
+	'generated tileset 9 z 1 gfxs 14 49 14 14 gfx3 4 anim12 0',	-- 80
+	'generated tileset 38 z 0 gfxs 14 49 14 14 gfx3 4 anim12 0',	-- 81
+	'generated tileset 38 z 1 gfxs 14 49 14 14 gfx3 4 anim12 0',	-- 82
+	'generated tileset 9 z 0 gfxs 14 49 14 14 gfx3 0 anim12 0',	-- 83
+	'generated tileset 9 z 1 gfxs 14 49 14 14 gfx3 0 anim12 0',	-- 84
+	'generated tileset 38 z 0 gfxs 14 49 14 14 gfx3 0 anim12 0',	-- 85
+	'generated tileset 38 z 1 gfxs 14 49 14 14 gfx3 0 anim12 0',	-- 86
+	'generated tileset 9 z 0 gfxs 14 49 14 14 gfx3 5 anim12 0',	-- 87
+	'generated tileset 9 z 1 gfxs 14 49 14 14 gfx3 5 anim12 0',	-- 88
+	'generated tileset 38 z 0 gfxs 14 49 14 14 gfx3 5 anim12 0',	-- 89
+	'generated tileset 38 z 1 gfxs 14 49 14 14 gfx3 5 anim12 0',	-- 90
+	'generated tileset 0 z 0 gfxs 0 0 0 0 gfx3 0 anim12 0',	-- 91
+	'generated tileset 0 z 1 gfxs 0 0 0 0 gfx3 0 anim12 0',	-- 92
+	'generated tileset 5 z 0 gfxs 10 11 7 8 gfx3 0 anim12 4',	-- 93
+	'generated tileset 5 z 1 gfxs 10 11 7 8 gfx3 0 anim12 4',	-- 94
+	'generated tileset 6 z 0 gfxs 10 11 7 8 gfx3 0 anim12 4',	-- 95
+	'generated tileset 6 z 1 gfxs 10 11 7 8 gfx3 0 anim12 4',	-- 96
+	'generated tileset 0 z 0 gfxs 0 1 2 3 gfx3 8 anim12 6',	-- 97
+	'generated tileset 0 z 1 gfxs 0 1 2 3 gfx3 8 anim12 6',	-- 98
+	'generated tileset 0 z 0 gfxs 0 1 2 3 gfx3 0 anim12 0',	-- 99
+	'generated tileset 0 z 1 gfxs 0 1 2 3 gfx3 0 anim12 0',	-- 100
+	'generated tileset 10 z 0 gfxs 15 16 17 18 gfx3 0 anim12 11',	-- 101
+	'generated tileset 10 z 1 gfxs 15 16 17 18 gfx3 0 anim12 11',	-- 102
+	'generated tileset 11 z 0 gfxs 15 16 17 18 gfx3 0 anim12 11',	-- 103
+	'generated tileset 11 z 1 gfxs 15 16 17 18 gfx3 0 anim12 11',	-- 104
+	'generated tileset 31 z 0 gfxs 15 16 17 18 gfx3 0 anim12 11',	-- 105
+	'generated tileset 31 z 1 gfxs 15 16 17 18 gfx3 0 anim12 11',	-- 106
+	'generated tileset 32 z 0 gfxs 15 16 17 18 gfx3 0 anim12 11',	-- 107
+	'generated tileset 32 z 1 gfxs 15 16 17 18 gfx3 0 anim12 11',	-- 108
+	'generated tileset 31 z 0 gfxs 15 16 17 18 gfx3 0 anim12 0',	-- 109
+	'generated tileset 31 z 1 gfxs 15 16 17 18 gfx3 0 anim12 0',	-- 110
+	'generated tileset 32 z 0 gfxs 15 16 17 18 gfx3 0 anim12 0',	-- 111
+	'generated tileset 32 z 1 gfxs 15 16 17 18 gfx3 0 anim12 0',	-- 112
+	'generated tileset 0 z 0 gfxs 0 1 53 64 gfx3 0 anim12 6',	-- 113
+	'generated tileset 0 z 1 gfxs 0 1 53 64 gfx3 0 anim12 6',	-- 114
+	'generated tileset 42 z 0 gfxs 0 1 53 64 gfx3 0 anim12 6',	-- 115
+	'generated tileset 42 z 1 gfxs 0 1 53 64 gfx3 0 anim12 6',	-- 116
+	'generated tileset 46 z 0 gfxs 14 49 14 14 gfx3 4 anim12 0',	-- 117
+	'generated tileset 46 z 1 gfxs 14 49 14 14 gfx3 4 anim12 0',	-- 118
+	'generated tileset 46 z 0 gfxs 14 49 14 14 gfx3 5 anim12 0',	-- 119
+	'generated tileset 46 z 1 gfxs 14 49 14 14 gfx3 5 anim12 0',	-- 120
+	'generated tileset 18 z 0 gfxs 28 29 47 50 gfx3 0 anim12 0',	-- 121
+	'generated tileset 18 z 1 gfxs 28 29 47 50 gfx3 0 anim12 0',	-- 122
+	'generated tileset 37 z 0 gfxs 28 29 47 50 gfx3 0 anim12 0',	-- 123
+	'generated tileset 37 z 1 gfxs 28 29 47 50 gfx3 0 anim12 0',	-- 124
+	'generated tileset 16 z 0 gfxs 25 17 27 26 gfx3 0 anim12 0',	-- 125
+	'generated tileset 16 z 1 gfxs 25 17 27 26 gfx3 0 anim12 0',	-- 126
+	'generated tileset 17 z 0 gfxs 25 17 27 26 gfx3 0 anim12 0',	-- 127
+	'generated tileset 17 z 1 gfxs 25 17 27 26 gfx3 0 anim12 0',	-- 128
+	'generated tileset 7 z 0 gfxs 12 13 8 19 gfx3 0 anim12 8',	-- 129
+	'generated tileset 7 z 1 gfxs 12 13 8 19 gfx3 0 anim12 8',	-- 130
+	'generated tileset 8 z 0 gfxs 12 13 8 19 gfx3 0 anim12 8',	-- 131
+	'generated tileset 8 z 1 gfxs 12 13 8 19 gfx3 0 anim12 8',	-- 132
+	'generated tileset 1 z 0 gfxs 4 5 52 7 gfx3 8 anim12 7',	-- 133
+	'generated tileset 1 z 1 gfxs 4 5 52 7 gfx3 8 anim12 7',	-- 134
+	'generated tileset 2 z 0 gfxs 4 5 52 7 gfx3 8 anim12 7',	-- 135
+	'generated tileset 2 z 1 gfxs 4 5 52 7 gfx3 8 anim12 7',	-- 136
+	'generated tileset 18 z 0 gfxs 28 29 47 50 gfx3 0 anim12 13',	-- 137
+	'generated tileset 18 z 1 gfxs 28 29 47 50 gfx3 0 anim12 13',	-- 138
+	'generated tileset 37 z 0 gfxs 28 29 47 50 gfx3 0 anim12 13',	-- 139
+	'generated tileset 37 z 1 gfxs 28 29 47 50 gfx3 0 anim12 13',	-- 140
+	'generated tileset 18 z 0 gfxs 28 29 47 50 gfx3 11 anim12 13',	-- 141
+	'generated tileset 18 z 1 gfxs 28 29 47 50 gfx3 11 anim12 13',	-- 142
+	'generated tileset 37 z 0 gfxs 28 29 47 50 gfx3 11 anim12 13',	-- 143
+	'generated tileset 37 z 1 gfxs 28 29 47 50 gfx3 11 anim12 13',	-- 144
+	'generated tileset 18 z 0 gfxs 28 29 53 50 gfx3 11 anim12 13',	-- 145
+	'generated tileset 18 z 1 gfxs 28 29 53 50 gfx3 11 anim12 13',	-- 146
+	'generated tileset 44 z 0 gfxs 28 29 53 50 gfx3 11 anim12 13',	-- 147
+	'generated tileset 44 z 1 gfxs 28 29 53 50 gfx3 11 anim12 13',	-- 148
+	'generated tileset 15 z 0 gfxs 23 24 0 17 gfx3 0 anim12 0',	-- 149
+	'generated tileset 15 z 1 gfxs 23 24 0 17 gfx3 0 anim12 0',	-- 150
+	'generated tileset 33 z 0 gfxs 14 17 18 5 gfx3 4 anim12 19',	-- 151
+	'generated tileset 33 z 1 gfxs 14 17 18 5 gfx3 4 anim12 19',	-- 152
+	'generated tileset 33 z 0 gfxs 14 17 18 5 gfx3 4 anim12 0',	-- 153
+	'generated tileset 33 z 1 gfxs 14 17 18 5 gfx3 4 anim12 0',	-- 154
+	'generated tileset 12 z 0 gfxs 20 5 5 5 gfx3 1 anim12 1',	-- 155
+	'generated tileset 12 z 1 gfxs 20 5 5 5 gfx3 1 anim12 1',	-- 156
+	'generated tileset 9 z 0 gfxs 14 49 14 14 gfx3 1 anim12 1',	-- 157
+	'generated tileset 9 z 1 gfxs 14 49 14 14 gfx3 1 anim12 1',	-- 158
+	'generated tileset 46 z 0 gfxs 14 49 14 14 gfx3 1 anim12 1',	-- 159
+	'generated tileset 46 z 1 gfxs 14 49 14 14 gfx3 1 anim12 1',	-- 160
+	'generated tileset 13 z 0 gfxs 21 22 17 0 gfx3 11 anim12 2',	-- 161
+	'generated tileset 13 z 1 gfxs 21 22 17 0 gfx3 11 anim12 2',	-- 162
+	'generated tileset 14 z 0 gfxs 21 22 17 0 gfx3 11 anim12 2',	-- 163
+	'generated tileset 14 z 1 gfxs 21 22 17 0 gfx3 11 anim12 2',	-- 164
+	'generated tileset 13 z 0 gfxs 21 22 17 0 gfx3 0 anim12 2',	-- 165
+	'generated tileset 13 z 1 gfxs 21 22 17 0 gfx3 0 anim12 2',	-- 166
+	'generated tileset 14 z 0 gfxs 21 22 17 0 gfx3 0 anim12 2',	-- 167
+	'generated tileset 14 z 1 gfxs 21 22 17 0 gfx3 0 anim12 2',	-- 168
+	'generated tileset 3 z 0 gfxs 0 51 9 1 gfx3 0 anim12 6',	-- 169
+	'generated tileset 3 z 1 gfxs 0 51 9 1 gfx3 0 anim12 6',	-- 170
+	'generated tileset 4 z 0 gfxs 0 51 9 1 gfx3 0 anim12 6',	-- 171
+	'generated tileset 4 z 1 gfxs 0 51 9 1 gfx3 0 anim12 6',	-- 172
+	'generated tileset 55 z 0 gfxs 65 41 66 18 gfx3 6 anim12 0',	-- 173
+	'generated tileset 55 z 1 gfxs 65 41 66 18 gfx3 6 anim12 0',	-- 174
+	'generated tileset 56 z 0 gfxs 65 41 66 18 gfx3 6 anim12 0',	-- 175
+	'generated tileset 56 z 1 gfxs 65 41 66 18 gfx3 6 anim12 0',	-- 176
+	'generated tileset 18 z 0 gfxs 28 29 53 64 gfx3 15 anim12 13',	-- 177
+	'generated tileset 18 z 1 gfxs 28 29 53 64 gfx3 15 anim12 13',	-- 178
+	'generated tileset 42 z 0 gfxs 28 29 53 64 gfx3 15 anim12 13',	-- 179
+	'generated tileset 42 z 1 gfxs 28 29 53 64 gfx3 15 anim12 13',	-- 180
+	'generated tileset 24 z 0 gfxs 38 39 40 74 gfx3 2 anim12 5',	-- 181
+	'generated tileset 24 z 1 gfxs 38 39 40 74 gfx3 2 anim12 5',	-- 182
+	'generated tileset 45 z 0 gfxs 38 39 40 74 gfx3 2 anim12 5',	-- 183
+	'generated tileset 45 z 1 gfxs 38 39 40 74 gfx3 2 anim12 5',	-- 184
+	'generated tileset 33 z 0 gfxs 14 17 18 5 gfx3 4 anim12 11',	-- 185
+	'generated tileset 33 z 1 gfxs 14 17 18 5 gfx3 4 anim12 11',	-- 186
+	'generated tileset 15 z 0 gfxs 23 24 0 0 gfx3 0 anim12 0',	-- 187
+	'generated tileset 15 z 1 gfxs 23 24 0 0 gfx3 0 anim12 0',	-- 188
+	'generated tileset 1 z 0 gfxs 4 5 6 7 gfx3 8 anim12 7',	-- 189
+	'generated tileset 1 z 1 gfxs 4 5 6 7 gfx3 8 anim12 7',	-- 190
+	'generated tileset 2 z 0 gfxs 4 5 6 7 gfx3 8 anim12 7',	-- 191
+	'generated tileset 2 z 1 gfxs 4 5 6 7 gfx3 8 anim12 7',	-- 192
+	'generated tileset 18 z 0 gfxs 28 29 53 50 gfx3 0 anim12 0',	-- 193
+	'generated tileset 18 z 1 gfxs 28 29 53 50 gfx3 0 anim12 0',	-- 194
+	'generated tileset 44 z 0 gfxs 28 29 53 50 gfx3 0 anim12 0',	-- 195
+	'generated tileset 44 z 1 gfxs 28 29 53 50 gfx3 0 anim12 0',	-- 196
+	'generated tileset 1 z 0 gfxs 4 5 6 7 gfx3 0 anim12 7',	-- 197
+	'generated tileset 1 z 1 gfxs 4 5 6 7 gfx3 0 anim12 7',	-- 198
+	'generated tileset 2 z 0 gfxs 4 5 6 7 gfx3 0 anim12 7',	-- 199
+	'generated tileset 2 z 1 gfxs 4 5 6 7 gfx3 0 anim12 7',	-- 200
+	'generated tileset 18 z 0 gfxs 28 29 53 50 gfx3 11 anim12 0',
+	'generated tileset 18 z 1 gfxs 28 29 53 50 gfx3 11 anim12 0',
+	'generated tileset 44 z 0 gfxs 28 29 53 50 gfx3 11 anim12 0',
+	'generated tileset 44 z 1 gfxs 28 29 53 50 gfx3 11 anim12 0',
+	'generated tileset 18 z 0 gfxs 28 29 47 50 gfx3 11 anim12 0',
+	'generated tileset 18 z 1 gfxs 28 29 47 50 gfx3 11 anim12 0',
+	'generated tileset 37 z 0 gfxs 28 29 47 50 gfx3 11 anim12 0',
+	'generated tileset 37 z 1 gfxs 28 29 47 50 gfx3 11 anim12 0',
+	'generated tileset 39 z 0 gfxs 4 5 52 7 gfx3 0 anim12 0',
+	'generated tileset 39 z 1 gfxs 4 5 52 7 gfx3 0 anim12 0',
+	'generated tileset 40 z 0 gfxs 4 5 52 7 gfx3 0 anim12 0',
+	'generated tileset 40 z 1 gfxs 4 5 52 7 gfx3 0 anim12 0',
+	'generated tileset 16 z 0 gfxs 25 17 27 26 gfx3 11 anim12 11',
+	'generated tileset 16 z 1 gfxs 25 17 27 26 gfx3 11 anim12 11',
+	'generated tileset 17 z 0 gfxs 25 17 27 26 gfx3 11 anim12 11',
+	'generated tileset 17 z 1 gfxs 25 17 27 26 gfx3 11 anim12 11',
+	'generated tileset 5 z 0 gfxs 10 11 7 8 gfx3 0 anim12 0',
+	'generated tileset 5 z 1 gfxs 10 11 7 8 gfx3 0 anim12 0',
+	'generated tileset 6 z 0 gfxs 10 11 7 8 gfx3 0 anim12 0',
+	'generated tileset 6 z 1 gfxs 10 11 7 8 gfx3 0 anim12 0',
+	'generated tileset 33 z 0 gfxs 14 17 18 4 gfx3 4 anim12 11',
+	'generated tileset 33 z 1 gfxs 14 17 18 4 gfx3 4 anim12 11',
+	'generated tileset 27 z 0 gfxs 43 44 6 7 gfx3 10 anim12 0',
+	'generated tileset 27 z 1 gfxs 43 44 6 7 gfx3 10 anim12 0',
+	'generated tileset 28 z 0 gfxs 43 44 6 7 gfx3 10 anim12 0',
+	'generated tileset 28 z 1 gfxs 43 44 6 7 gfx3 10 anim12 0',
+	'generated tileset 71 z 0 gfxs 73 3 15 15 gfx3 0 anim12 15',
+	'generated tileset 71 z 1 gfxs 73 3 15 15 gfx3 0 anim12 15',
+	'generated tileset 72 z 0 gfxs 73 3 15 15 gfx3 0 anim12 15',
+	'generated tileset 72 z 1 gfxs 73 3 15 15 gfx3 0 anim12 15',
+	'generated tileset 10 z 0 gfxs 15 16 17 18 gfx3 0 anim12 0',
+	'generated tileset 10 z 1 gfxs 15 16 17 18 gfx3 0 anim12 0',
+	'generated tileset 11 z 0 gfxs 15 16 17 18 gfx3 0 anim12 0',
+	'generated tileset 11 z 1 gfxs 15 16 17 18 gfx3 0 anim12 0',
+	'generated tileset 71 z 0 gfxs 73 3 75 75 gfx3 0 anim12 15',
+	'generated tileset 71 z 1 gfxs 73 3 75 75 gfx3 0 anim12 15',
+	'generated tileset 72 z 0 gfxs 73 3 75 75 gfx3 0 anim12 15',
+	'generated tileset 72 z 1 gfxs 73 3 75 75 gfx3 0 anim12 15',
+	'generated tileset 0 z 0 gfxs 0 1 53 64 gfx3 0 anim12 0',
+	'generated tileset 0 z 1 gfxs 0 1 53 64 gfx3 0 anim12 0',
+	'generated tileset 42 z 0 gfxs 0 1 53 64 gfx3 0 anim12 0',
+	'generated tileset 42 z 1 gfxs 0 1 53 64 gfx3 0 anim12 0',
+	'generated tileset 29 z 0 gfxs 45 11 57 8 gfx3 0 anim12 16',
+	'generated tileset 29 z 1 gfxs 45 11 57 8 gfx3 0 anim12 16',
+	'generated tileset 30 z 0 gfxs 45 11 57 8 gfx3 0 anim12 16',
+	'generated tileset 30 z 1 gfxs 45 11 57 8 gfx3 0 anim12 16',
+	'generated tileset 57 z 0 gfxs 67 55 69 70 gfx3 0 anim12 16',
+	'generated tileset 57 z 1 gfxs 67 55 69 70 gfx3 0 anim12 16',
+	'generated tileset 59 z 0 gfxs 67 55 69 70 gfx3 0 anim12 16',
+	'generated tileset 59 z 1 gfxs 67 55 69 70 gfx3 0 anim12 16',
+	'generated tileset 57 z 0 gfxs 67 55 68 57 gfx3 0 anim12 16',
+	'generated tileset 57 z 1 gfxs 67 55 68 57 gfx3 0 anim12 16',
+	'generated tileset 58 z 0 gfxs 67 55 68 57 gfx3 0 anim12 16',
+	'generated tileset 58 z 1 gfxs 67 55 68 57 gfx3 0 anim12 16',
+	'generated tileset 61 z 0 gfxs 72 17 27 18 gfx3 0 anim12 0',
+	'generated tileset 61 z 1 gfxs 72 17 27 18 gfx3 0 anim12 0',
+	'generated tileset 62 z 0 gfxs 72 17 27 18 gfx3 0 anim12 0',
+	'generated tileset 62 z 1 gfxs 72 17 27 18 gfx3 0 anim12 0',
+	'generated tileset 29 z 0 gfxs 45 11 57 8 gfx3 8 anim12 16',
+	'generated tileset 29 z 1 gfxs 45 11 57 8 gfx3 8 anim12 16',
+	'generated tileset 30 z 0 gfxs 45 11 57 8 gfx3 8 anim12 16',
+	'generated tileset 30 z 1 gfxs 45 11 57 8 gfx3 8 anim12 16',
+	'generated tileset 34 z 0 gfxs 54 55 56 58 gfx3 1 anim12 14',
+	'generated tileset 34 z 1 gfxs 54 55 56 58 gfx3 1 anim12 14',
+	'generated tileset 67 z 0 gfxs 54 55 56 58 gfx3 1 anim12 14',
+	'generated tileset 67 z 1 gfxs 54 55 56 58 gfx3 1 anim12 14',
+	'generated tileset 61 z 0 gfxs 72 17 27 18 gfx3 0 anim12 14',
+	'generated tileset 61 z 1 gfxs 72 17 27 18 gfx3 0 anim12 14',
+	'generated tileset 62 z 0 gfxs 72 17 27 18 gfx3 0 anim12 14',
+	'generated tileset 62 z 1 gfxs 72 17 27 18 gfx3 0 anim12 14',
+	'generated tileset 43 z 0 gfxs 35 36 66 79 gfx3 11 anim12 18',
+	'generated tileset 43 z 1 gfxs 35 36 66 79 gfx3 11 anim12 18',
+	'generated tileset 41 z 0 gfxs 35 36 66 79 gfx3 11 anim12 18',
+	'generated tileset 41 z 1 gfxs 35 36 66 79 gfx3 11 anim12 18',
+	'generated tileset 41 z 0 gfxs 35 36 66 0 gfx3 1 anim12 0',
+	'generated tileset 41 z 1 gfxs 35 36 66 0 gfx3 1 anim12 0',
+	'generated tileset 43 z 0 gfxs 35 36 66 0 gfx3 1 anim12 0',
+	'generated tileset 43 z 1 gfxs 35 36 66 0 gfx3 1 anim12 0',
+	'generated tileset 57 z 0 gfxs 67 55 68 57 gfx3 1 anim12 16',
+	'generated tileset 57 z 1 gfxs 67 55 68 57 gfx3 1 anim12 16',
+	'generated tileset 58 z 0 gfxs 67 55 68 57 gfx3 1 anim12 16',
+	'generated tileset 58 z 1 gfxs 67 55 68 57 gfx3 1 anim12 16',
+	'generated tileset 43 z 0 gfxs 35 36 66 62 gfx3 0 anim12 18',
+	'generated tileset 43 z 1 gfxs 35 36 66 62 gfx3 0 anim12 18',
+	'generated tileset 41 z 0 gfxs 35 36 66 62 gfx3 0 anim12 18',
+	'generated tileset 41 z 1 gfxs 35 36 66 62 gfx3 0 anim12 18',
+	'generated tileset 47 z 0 gfxs 54 55 56 57 gfx3 1 anim12 14',
+	'generated tileset 47 z 1 gfxs 54 55 56 57 gfx3 1 anim12 14',
+	'generated tileset 48 z 0 gfxs 54 55 56 57 gfx3 1 anim12 14',
+	'generated tileset 48 z 1 gfxs 54 55 56 57 gfx3 1 anim12 14',
+	'generated tileset 63 z 0 gfxs 54 55 56 78 gfx3 0 anim12 14',
+	'generated tileset 63 z 1 gfxs 54 55 56 78 gfx3 0 anim12 14',
+	'generated tileset 67 z 0 gfxs 54 55 56 78 gfx3 0 anim12 14',
+	'generated tileset 67 z 1 gfxs 54 55 56 78 gfx3 0 anim12 14',
+	'generated tileset 47 z 0 gfxs 54 55 56 58 gfx3 0 anim12 14',
+	'generated tileset 47 z 1 gfxs 54 55 56 58 gfx3 0 anim12 14',
+	'generated tileset 48 z 0 gfxs 54 55 56 58 gfx3 0 anim12 14',
+	'generated tileset 48 z 1 gfxs 54 55 56 58 gfx3 0 anim12 14',
+	'generated tileset 47 z 0 gfxs 54 55 56 57 gfx3 0 anim12 14',
+	'generated tileset 47 z 1 gfxs 54 55 56 57 gfx3 0 anim12 14',
+	'generated tileset 48 z 0 gfxs 54 55 56 57 gfx3 0 anim12 14',
+	'generated tileset 48 z 1 gfxs 54 55 56 57 gfx3 0 anim12 14',
+	'generated tileset 34 z 0 gfxs 54 55 56 58 gfx3 14 anim12 14',
+	'generated tileset 34 z 1 gfxs 54 55 56 58 gfx3 14 anim12 14',
+	'generated tileset 67 z 0 gfxs 54 55 56 58 gfx3 14 anim12 14',
+	'generated tileset 67 z 1 gfxs 54 55 56 58 gfx3 14 anim12 14',
+	'generated tileset 34 z 0 gfxs 54 55 56 58 gfx3 0 anim12 14',
+	'generated tileset 34 z 1 gfxs 54 55 56 58 gfx3 0 anim12 14',
+	'generated tileset 67 z 0 gfxs 54 55 56 58 gfx3 0 anim12 14',
+	'generated tileset 67 z 1 gfxs 54 55 56 58 gfx3 0 anim12 14',
+	'generated tileset 9 z 0 gfxs 14 49 14 14 gfx3 11 anim12 0',
+	'generated tileset 9 z 1 gfxs 14 49 14 14 gfx3 11 anim12 0',
+	'generated tileset 64 z 0 gfxs 14 49 14 14 gfx3 11 anim12 0',
+	'generated tileset 64 z 1 gfxs 14 49 14 14 gfx3 11 anim12 0',
+	'generated tileset 21 z 0 gfxs 10 11 33 8 gfx3 0 anim12 0',
+	'generated tileset 21 z 1 gfxs 10 11 33 8 gfx3 0 anim12 0',
+	'generated tileset 22 z 0 gfxs 10 11 33 8 gfx3 0 anim12 0',
+	'generated tileset 22 z 1 gfxs 10 11 33 8 gfx3 0 anim12 0',
+	'generated tileset 73 z 0 gfxs 25 46 81 17 gfx3 12 anim12 11',
+	'generated tileset 73 z 1 gfxs 25 46 81 17 gfx3 12 anim12 11',
+	'generated tileset 74 z 0 gfxs 25 46 81 17 gfx3 12 anim12 11',
+	'generated tileset 74 z 1 gfxs 25 46 81 17 gfx3 12 anim12 11',
+	'generated tileset 54 z 0 gfxs 63 49 0 0 gfx3 0 anim12 0',
+	'generated tileset 54 z 1 gfxs 63 49 0 0 gfx3 0 anim12 0',
+	'generated tileset 43 z 0 gfxs 35 36 66 62 gfx3 11 anim12 18',
+	'generated tileset 43 z 1 gfxs 35 36 66 62 gfx3 11 anim12 18',
+	'generated tileset 41 z 0 gfxs 35 36 66 62 gfx3 11 anim12 18',
+	'generated tileset 41 z 1 gfxs 35 36 66 62 gfx3 11 anim12 18',
+	'generated tileset 41 z 0 gfxs 35 36 66 53 gfx3 11 anim12 18',
+	'generated tileset 41 z 1 gfxs 35 36 66 53 gfx3 11 anim12 18',
+	'generated tileset 68 z 0 gfxs 35 36 66 53 gfx3 11 anim12 18',
+	'generated tileset 68 z 1 gfxs 35 36 66 53 gfx3 11 anim12 18',
+	'generated tileset 57 z 0 gfxs 67 55 68 57 gfx3 1 anim12 0',
+	'generated tileset 57 z 1 gfxs 67 55 68 57 gfx3 1 anim12 0',
+	'generated tileset 58 z 0 gfxs 67 55 68 57 gfx3 1 anim12 0',
+	'generated tileset 58 z 1 gfxs 67 55 68 57 gfx3 1 anim12 0',
+	'generated tileset 70 z 0 gfxs 37 5 6 7 gfx3 9 anim12 0',
+	'generated tileset 70 z 1 gfxs 37 5 6 7 gfx3 9 anim12 0',
+	'generated tileset 34 z 0 gfxs 54 55 56 58 gfx3 1 anim12 0',
+	'generated tileset 34 z 1 gfxs 54 55 56 58 gfx3 1 anim12 0',
+	'generated tileset 67 z 0 gfxs 54 55 56 58 gfx3 1 anim12 0',
+	'generated tileset 67 z 1 gfxs 54 55 56 58 gfx3 1 anim12 0',
+	'generated tileset 41 z 0 gfxs 35 36 66 64 gfx3 11 anim12 0',
+	'generated tileset 41 z 1 gfxs 35 36 66 64 gfx3 11 anim12 0',
+	'generated tileset 68 z 0 gfxs 35 36 66 64 gfx3 11 anim12 0',
+	'generated tileset 68 z 1 gfxs 35 36 66 64 gfx3 11 anim12 0',
+	'generated tileset 41 z 0 gfxs 35 36 66 0 gfx3 8 anim12 0',
+	'generated tileset 41 z 1 gfxs 35 36 66 0 gfx3 8 anim12 0',
+	'generated tileset 43 z 0 gfxs 35 36 66 0 gfx3 8 anim12 0',
+	'generated tileset 43 z 1 gfxs 35 36 66 0 gfx3 8 anim12 0',
+	'generated tileset 46 z 0 gfxs 14 49 14 14 gfx3 0 anim12 0',
+	'generated tileset 46 z 1 gfxs 14 49 14 14 gfx3 0 anim12 0',
+	'generated tileset 27 z 0 gfxs 43 44 6 7 gfx3 11 anim12 0',
+	'generated tileset 27 z 1 gfxs 43 44 6 7 gfx3 11 anim12 0',
+	'generated tileset 28 z 0 gfxs 43 44 6 7 gfx3 11 anim12 0',
+	'generated tileset 28 z 1 gfxs 43 44 6 7 gfx3 11 anim12 0',
+	'generated tileset 18 z 0 gfxs 28 29 53 50 gfx3 0 anim12 13',
+	'generated tileset 18 z 1 gfxs 28 29 53 50 gfx3 0 anim12 13',
+	'generated tileset 44 z 0 gfxs 28 29 53 50 gfx3 0 anim12 13',
+	'generated tileset 44 z 1 gfxs 28 29 53 50 gfx3 0 anim12 13',
+	'generated tileset 18 z 0 gfxs 28 29 53 64 gfx3 15 anim12 0',
+	'generated tileset 18 z 1 gfxs 28 29 53 64 gfx3 15 anim12 0',
+	'generated tileset 42 z 0 gfxs 28 29 53 64 gfx3 15 anim12 0',
+	'generated tileset 42 z 1 gfxs 28 29 53 64 gfx3 15 anim12 0',
+	'generated tileset 35 z 0 gfxs 48 49 0 0 gfx3 11 anim12 0',
+	'generated tileset 35 z 1 gfxs 48 49 0 0 gfx3 11 anim12 0',
+	'generated tileset 36 z 0 gfxs 48 49 0 0 gfx3 11 anim12 0',
+	'generated tileset 36 z 1 gfxs 48 49 0 0 gfx3 11 anim12 0',
+	'generated tileset 64 z 0 gfxs 14 49 14 14 gfx3 0 anim12 0',
+	'generated tileset 64 z 1 gfxs 14 49 14 14 gfx3 0 anim12 0',
+	'generated tileset 64 z 0 gfxs 14 49 14 14 gfx3 4 anim12 0',
+	'generated tileset 64 z 1 gfxs 14 49 14 14 gfx3 4 anim12 0',
+	'generated tileset 1 z 0 gfxs 4 5 6 7 gfx3 11 anim12 0',
+	'generated tileset 1 z 1 gfxs 4 5 6 7 gfx3 11 anim12 0',
+	'generated tileset 2 z 0 gfxs 4 5 6 7 gfx3 11 anim12 0',
+	'generated tileset 2 z 1 gfxs 4 5 6 7 gfx3 11 anim12 0',
+	'generated tileset 12 z 0 gfxs 20 5 5 5 gfx3 0 anim12 1',
+	'generated tileset 12 z 1 gfxs 20 5 5 5 gfx3 0 anim12 1',
+	'generated tileset 65 z 0 gfxs 75 76 14 77 gfx3 0 anim12 0',
+	'generated tileset 65 z 1 gfxs 75 76 14 77 gfx3 0 anim12 0',
+	'generated tileset 66 z 0 gfxs 75 76 14 77 gfx3 0 anim12 0',
+	'generated tileset 66 z 1 gfxs 75 76 14 77 gfx3 0 anim12 0',
+	'generated tileset 5 z 0 gfxs 10 11 7 8 gfx3 11 anim12 4',
+	'generated tileset 5 z 1 gfxs 10 11 7 8 gfx3 11 anim12 4',
+	'generated tileset 6 z 0 gfxs 10 11 7 8 gfx3 11 anim12 4',
+	'generated tileset 6 z 1 gfxs 10 11 7 8 gfx3 11 anim12 4',
+	'generated tileset 1 z 0 gfxs 4 5 52 7 gfx3 8 anim12 0',
+	'generated tileset 1 z 1 gfxs 4 5 52 7 gfx3 8 anim12 0',
+	'generated tileset 2 z 0 gfxs 4 5 52 7 gfx3 8 anim12 0',
+	'generated tileset 2 z 1 gfxs 4 5 52 7 gfx3 8 anim12 0',
+	'generated tileset 60 z 0 gfxs 28 71 0 0 gfx3 7 anim12 0',
+	'generated tileset 60 z 1 gfxs 28 71 0 0 gfx3 7 anim12 0',
+	'generated tileset 44 z 0 gfxs 28 29 80 0 gfx3 0 anim12 13',
+	'generated tileset 44 z 1 gfxs 28 29 80 0 gfx3 0 anim12 13',
+	'generated tileset 38 z 0 gfxs 14 49 14 14 gfx3 11 anim12 0',
+	'generated tileset 38 z 1 gfxs 14 49 14 14 gfx3 11 anim12 0',
+	'generated tileset 43 z 0 gfxs 35 36 66 79 gfx3 0 anim12 18',
+	'generated tileset 43 z 1 gfxs 35 36 66 79 gfx3 0 anim12 18',
+	'generated tileset 41 z 0 gfxs 35 36 66 79 gfx3 0 anim12 18',
+	'generated tileset 41 z 1 gfxs 35 36 66 79 gfx3 0 anim12 18',	-- 400
 }
 local sheetBlobIndexForName = table.map(sheetBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 

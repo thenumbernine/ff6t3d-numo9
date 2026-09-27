@@ -2,6 +2,9 @@ local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
 local Entity = require 'entity'
 
+local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
+local genericSheetIndex = sheetBlobIndexForName.generic
+
 local TouchTrigger = Entity:subclass()
 TouchTrigger.name = 'TouchTrigger'
 TouchTrigger.noGravity = true
@@ -36,9 +39,9 @@ TouchTrigger.draw=|:,client|do
 	mattrans(self.pos.x, self.pos.y, self.pos.z - .45)	-- cuz its at .5 already?
 	matscale(self.size:unpack())
 	drawvoxel(
-		(2 << 10)	-- mesh #2 = quad
-		| 18,		-- 8x8 tile (18,0) = 16x16 tile (9,0)
-		8			-- sheetIndex
+		(2 << 10)			-- mesh #2 = quad
+		| 18,				-- 8x8 tile (18,0) = 16x16 tile (9,0)
+		genericSheetIndex	-- sheetIndex
 	)
 	matpop()
 end
