@@ -86,14 +86,26 @@ assert.eq(army.client, client)
 			stage = client.stage,
 			name = 'view',
 			standPos = vec3(0, 0, -1),
-			dirIndex = 0,
 			hidden = true,
 			anim = anims.imp,
 			army = client.armies![gameState.maxArmies+1],
 		}
 		assert.eq(gameState.view, client.ents[17])
+
+		-- view.manual == screenLocked, except when event-scripts aren't running
+		-- and that could be mid-event-script during something like a battle...
 		-- TODO dist and alt, but they are now based on zoomParam...
 		client.view.manual = true
+
+		gameState.airship = BattleEnt{
+			stage = client.stage,
+			name = 'airship',
+			standPos = vec3(0, 0, -1),
+			hidden = true,
+			anim = anims.airship,
+			army = client.armies![gameState.maxArmies+1],
+		}
+		assert.eq(gameState.airship, client.ents[18])
 
 -- [=[ initialize gameState...
 		gameState.mapFlagBytes = {
