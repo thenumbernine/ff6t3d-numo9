@@ -2,7 +2,8 @@ local vec3 = require 'vec.vec3'
 local jobs = require 'jobs'
 local loadStage = require 'stages'.loadStage
 local stageIndexForName = require 'stages'.stageIndexForName
-local BattleEnt = require 'battleent'
+local BattleEnt = require 'entity.battle'
+local PointLight = require 'entity.pointlight'
 
 
 local scene_2 = {}

@@ -23,6 +23,7 @@ local applyNamedFields = require 'util'.applyNamedFields
 local calc = require 'calc'
 local elements = require 'dbgen'.elements
 local equipFields = require 'util'.equipFields
+local drawTextWithBorder = require 'util'.drawTextWithBorder
 local skills = require 'skills'	-- skills and attributes are circular so ...
 
 
@@ -398,7 +399,7 @@ local attributeClasses = table{
 			matpush()
 			mattrans(args.pos:unpack())
 
-			-- also in TextObj.draw
+			-- also in Text.draw
 			-- align to camera
 			matrot(math.rad(view.angle + 90), 0, 0, 1)
 			matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)

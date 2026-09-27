@@ -12,11 +12,12 @@ local voxelPlanes = require 'voxelplanes'
 local Army = require 'army'
 local Battle = require 'battle'
 local ClientAbs = require 'clientabs'
-local Monster = require 'monster'
+local Monster = require 'entity.monster'
 local dt = require 'util'.dt
 local dirForIndex = require 'util'.dirForIndex
 local colors = require 'util'.colors
 local monsterStats = require 'monsterstats'.monsterStats
+local Light = require 'entity.light'
 
 
 local Particle = class()

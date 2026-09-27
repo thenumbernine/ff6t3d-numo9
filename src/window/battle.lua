@@ -3,6 +3,7 @@ local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
 local fork = require 'util'.fork
 local dirNameForIndex = require 'util'.dirNameForIndex
+local drawTextWithBorder = require 'util'.drawTextWithBorder
 local Window = require 'window'
 local UI = require 'ui'
 local skills = require 'skills'
@@ -205,7 +206,7 @@ BattleWindow.refresh = |:|do
 	end
 
 --[[ TODO pick up ... move-find ... always enabled?
--- (note to self, this is done in battleent.lua)
+-- (note to self, this is done in entity/battle.lua)
 	local getEnt
 	for _,ent in ipairs(stage:entsAtPos(currentEnt.standPos:unpack())) do
 		if not e.removeMe

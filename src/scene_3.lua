@@ -1,12 +1,12 @@
 local vec3 = require 'vec.vec3'
 local ClientAbs = require 'clientabs'
 local stageIndexForName = require 'stages'.stageIndexForName
-local Army = require 'army'
-local BattleEnt = require 'battleent'
 local jobs = require 'jobs'
 local items = require 'items'
 local charBaselineStats = require 'charstats'.charBaselineStats
 local expForLevelUp = require 'charstats'.expForLevelUp
+local BattleEnt = require 'entity.battle'
+local Army = require 'army'
 
 
 local scene_3 = {}

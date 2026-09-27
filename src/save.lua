@@ -3,12 +3,12 @@ return |Client|do
 
 local vec3 = require 'vec.vec3'
 local getItem = require 'dbgen'.getItem
-local Army = require 'army'
-local BattleEnt = require 'battleent'
 local items = require 'items'
 local jobs = require 'jobs'
 local skills = require 'skills'
 local anims = require 'anims'
+local BattleEnt = require 'entity.battle'
+local Army = require 'army'
 
 -- gameState variables, maybe put them in gameState?
 local battleFlagSize = 37

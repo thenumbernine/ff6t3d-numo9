@@ -1,5 +1,5 @@
 local vec2 = require 'vec.vec2'
-local BattleEnt = require 'battleent'
+local BattleEnt = require 'entity.battle'
 
 
 local Monster = BattleEnt:subclass()

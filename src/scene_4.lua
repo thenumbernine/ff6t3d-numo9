@@ -6,10 +6,10 @@ local join = require 'util'.join
 local ClientAbs = require 'clientabs'
 local loadStage = require 'stages'.loadStage
 local stageIndexForName = require 'stages'.stageIndexForName
-local Army = require 'army'
-local BattleEnt = require 'battleent'
 local jobs = require 'jobs'
 local charBaselineStats = require 'charstats'.charBaselineStats
+local Army = require 'army'
+local BattleEnt = require 'entity.battle'
 
 
 local scene_4 = {}

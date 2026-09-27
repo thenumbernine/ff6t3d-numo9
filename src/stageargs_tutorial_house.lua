@@ -6,11 +6,13 @@ local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local jobs = require 'jobs'
 local anims = require 'anims'
 local ClientAbs = require 'clientabs'
-local Treasure = require 'treasure'
 local View = require 'view'
 local Stage = require 'stage'
 local Army = require 'army'
-local BattleEnt = require 'battleent'
+local BattleEnt = require 'entity.battle'
+local Treasure = require 'entity.treasure'
+local Entrance = require 'entity.entrance'
+local Light = require 'entity.light'
 local items = require 'items'
 
 

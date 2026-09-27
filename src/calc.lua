@@ -14,7 +14,7 @@ local class = require 'ext.class'
 local fork = require 'util'.fork
 local colors = require 'util'.colors
 local spells = require 'spells'
-
+local Text = require 'entity.text'
 
 --singleton of damage calculations
 local Calc = class()
@@ -695,7 +695,7 @@ Calc.adjustPoints = |:,defender, dmg, affectsMP, givesLife|do
 	end
 
 	if defender.battle then
-		TextObj{
+		Text{
 			stage = defender.battle.stage,
 			text = text,
 			pos = defender.pos,
@@ -742,7 +742,7 @@ end
 
 Calc.miss = |:,who|do
 	if who.battle then
-		TextObj{
+		Text{
 			stage = who.battle.stage,
 			text = 'Miss!',
 			pos = who.pos,

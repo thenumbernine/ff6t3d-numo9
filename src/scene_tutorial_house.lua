@@ -1,5 +1,5 @@
 local vec3 = require 'vec.vec3'
-local BattleEnt = require 'battleent'
+local BattleEnt = require 'entity.battle'
 local loadStage = require 'stages'.loadStage
 local stageIndexForName = require 'stages'.stageIndexForName
 local jobs = require 'jobs'

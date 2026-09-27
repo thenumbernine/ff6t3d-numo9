@@ -288,7 +288,7 @@ print('!!! supposed to iter enemyFormationSlot['..i.."] but couldn't find it")
 		end
 	end
 ::done::
-	local BattleEnt = require 'battleent'
+	local BattleEnt = require 'entity.battle'
 	assert.is(ent, BattleEnt)
 	--return ent.dead
 	-- setVis(false) => RemovedFromBattle => 'true'
@@ -344,7 +344,7 @@ local getTargetIter=|...|do
 
 	-- yield arg if you can
 	local yieldArg=|arg|do
-		local BattleEnt = require 'battleent'
+		local BattleEnt = require 'entity.battle'
 		if BattleEnt:isa(arg) then
 			coroutine.yield(arg)	-- namely 'self'
 			return
@@ -528,7 +528,7 @@ monsterTimer=|ent|
 	time() - ent.monsterTimer
 
 resetMonsterTimer=|ent|do
-	local BattleEnt = require 'battleent'
+	local BattleEnt = require 'entity.battle'
 	assert.is(ent, BattleEnt)
 	ent.monsterTimer = time()
 end

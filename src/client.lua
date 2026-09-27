@@ -6,6 +6,7 @@ local dt = require 'util'.dt
 local threads = require 'util'.threads
 local fork = require 'util'.fork
 local colors = require 'util'.colors
+local drawTextWithBorder = require 'util'.drawTextWithBorder
 local dirIndexForName = require 'util'.dirIndexForName
 local dirForIndex = require 'util'.dirForIndex
 local animGetFrame = require 'anim'.animGetFrame

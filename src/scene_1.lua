@@ -1,11 +1,11 @@
 local range = require 'ext.range'
 local vec3 = require 'vec.vec3'
 local ClientAbs = require 'clientabs'
-local Treasure = require 'treasure'
-local Monster = require 'monster'
+local Monster = require 'entity.monster'
 local monsterStats = require 'monsterstats'.monsterStats
 local Army = require 'army'
-local BattleEnt = require 'battleent'
+local Treasure = require 'entity.treasure'
+local BattleEnt = require 'entity.battle'
 local charBaselineStats = require 'charstats'.charBaselineStats
 local expForLevelUp = require 'charstats'.expForLevelUp
 local items = require 'items'

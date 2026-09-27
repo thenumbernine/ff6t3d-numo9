@@ -2,9 +2,9 @@ local vec3 = require 'vec.vec3'
 local fork = require 'util'.fork
 local range = require 'ext.range'
 local anims = require 'anims'
-local Stages = require 'stages'
-local BattleEnt = require 'battleent'
 local jobs = require 'jobs'
+local Stages = require 'stages'
+local BattleEnt = require 'entity.battle'
 
 ----------------------------------------------------------------
 -- THE SCENE OBJECT.

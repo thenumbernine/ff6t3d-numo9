@@ -4,16 +4,16 @@ TODO rename 'scene' to 'gamemode' or something
 local range = require 'ext.range'
 local vec3 = require 'vec.vec3'
 local ClientAbs = require 'clientabs'
-local Treasure = require 'treasure'
-local Monster = require 'monster'
 local monsterStats = require 'monsterstats'.monsterStats
-local Army = require 'army'
-local BattleEnt = require 'battleent'
 local charBaselineStats = require 'charstats'.charBaselineStats
 local expForLevelUp = require 'charstats'.expForLevelUp
 local items = require 'items'
 local jobs = require 'jobs'
 local fork = require 'util'.fork
+local Army = require 'army'
+local Treasure = require 'entity.treasure'
+local Monster = require 'entity.monster'
+local BattleEnt = require 'entity.battle'
 
 
 local scene = {}

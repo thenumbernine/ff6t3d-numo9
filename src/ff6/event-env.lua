@@ -904,7 +904,7 @@ local effectFlagNames = table{
 	'Dark',					-- 0x0001
 	'Zombie',				-- 0x0002
 	'Poison',				-- 0x0004
-	'Magitek',				-- 0x0008 ... there's no Magitek attribute, instead I hardcode it to the ent.vehicle == 'magitek' flag (used by both entity and battleent)
+	'Magitek',				-- 0x0008 ... there's no Magitek attribute, instead I hardcode it to the ent.vehicle == 'magitek' flag (used by both Entity and BattleEnt)
 	'Clear',				-- 0x0010
 	'Imp',					-- 0x0020
 	'Petrify',				-- 0x0040

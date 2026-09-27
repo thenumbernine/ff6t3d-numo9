@@ -96,6 +96,31 @@ colors.restoresMP = colors.lightBlue
 colors.damageHP = colors.white
 colors.damageMP = colors.lightPurple
 
+
+-- used for drawing text in 3D env
+-- aligns to view, pushes lighting state
+-- will permute the matrix, better push/pop in the caller
+local borderOffsets = {{-1, -1}, {-1, 1}, {1, -1}, {1, 1}}
+local drawTextWithBorder = |str, color, borderColor, scaleX, scaleY| do
+	color = color or colors.white
+	borderColor = borderColor or colors.black
+
+	local pushHD2DFlags = peek(ramaddr'HD2DFlags')
+	poke(ramaddr'HD2DFlags', 0)
+
+	for _,ofs in ipairs(borderOffsets) do
+		text(str, ofs[1], ofs[2], borderColor, colors.clear, scaleX, scaleY)
+	end
+	mattrans(0, 0, .01)
+
+	local width = text(str, 0, 0, color, colors.clear, scaleX, scaleY)
+
+	poke(ramaddr'HD2DFlags', pushHD2DFlags)
+
+	return width
+end
+
+
 return {
 	dt = dt,
 	applyNamedFields = applyNamedFields,
@@ -109,4 +134,5 @@ return {
 	sleep = sleep,
 	join = join,
 	colors = colors,
+	drawTextWithBorder = drawTextWithBorder,
 }

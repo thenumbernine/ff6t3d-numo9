@@ -14,8 +14,9 @@ paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 Stage = require 'stage'
 anims = require 'anims'
 items = require 'items'
-Treasure = require 'treasure'
 Entity = require 'entity'
+Treasure = require 'entity.treasure'
+TouchTrigger = require 'entity.touchtrigger'
 
 local gameState = require 'ff6.gamestate'
 getWalkSpeedFromFF6 = gameState!.getWalkSpeedFromFF6
