@@ -4,55 +4,6 @@ local vec2 = require 'vec.vec2'
 local applyNamedFields = require 'util'.applyNamedFields
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 
-local charFrameNames = table{
-	'walkd1',
-	'standd',
-	'walkd2',
-	'walku1',
-	'standu',
-	'walku2',
-	'walkl1',
-	'standl',
-	'walkl2',
-
-	'wound',
-
-	'ready',
-	'pain',
-	'stand',
-	'swing',
-	'handsupl1',
-	'handsupl2',
-	'cast1',
-	'cast2',
-	'dead',
-	'eyesclosed',
-
-	'winkd',
-	'eyesclosedl',
-	'handsupd',
-	'handsupu',
-	'growl',
-	'waved1',
-	'waved2',
-	'waveu1',
-	'waveu2',
-	'laugh1',
-
-	'laugh2',
-	'startled',
-	'sadd',
-	'sadu',
-	'sadl',
-	'peeved',
-	'finger1',
-	'finger2',
-	--'jikuu',	-- wait does "jikuu" mean "joke" ?
-	'tent',
-
-	'dead2',
-}
-
 local setindex = |t,...|do
 	for i=1,select('#', ...) do
 		t[i] = select(i, ...)
@@ -208,13 +159,82 @@ local buildStillAnim=|args|do
 	return anim
 end
 
-local buildCharAnim40=|name,sheetFrameIndex|do
+local charFrameNamesForSize = {
+	[40] = table{
+		'walkd1',
+		'standd',
+		'walkd2',
+		'walku1',
+		'standu',
+		'walku2',
+		'walkl1',
+		'standl',
+		'walkl2',
+
+		'wound',
+
+		'ready',
+		'pain',
+		'stand',
+		'swing',
+		'handsupl1',
+		'handsupl2',
+		'cast1',
+		'cast2',
+		'dead',
+		'eyesclosed',
+
+		'winkd',
+		'eyesclosedl',
+		'handsupd',
+		'handsupu',
+		'growl',
+		'waved1',
+		'waved2',
+		'waveu1',
+		'waveu2',
+		'laugh1',
+
+		'laugh2',
+		'startled',
+		'sadd',
+		'sadu',
+		'sadl',
+		'peeved',
+		'finger1',
+		'finger2',
+		--'jikuu',	-- wait does "jikuu" mean "joke" ?
+		'tent',
+
+		'dead2',
+	},
+	[9] = {
+		'walkd1',
+		'standd',
+		'walkd2',
+		'walku1',
+		'standu',
+		'walku2',
+		'walkl1',
+		'standl',
+		'walkl2',
+	},
+	[1] = {
+		'standd',
+	},
+}
+
+
+local buildCharAnim=|name,sheetFrameIndex,frameCount|do
+	frameCount = frameCount or 40
+	local charFrameNames = charFrameNamesForSize![frameCount]
+	assert.le(frameCount, #charFrameNames)
 	local sheetIndex = math.floor(sheetFrameIndex / 160)
 	local offsetInSheet = sheetFrameIndex % 160
 	-- frames
 	-- key = frame name
 	-- value = spriteIndex, spriteWidth, spriteHeight
-	local frames = charFrameNames:mapi(|name,frameIndexPlus1|do
+	local frames = table.mapi(charFrameNames, |name,frameIndexPlus1|do
 		local frameIndex = frameIndexPlus1 - 1
 		frameIndex += offsetInSheet
 		local tx = frameIndex & 0xf
@@ -249,37 +269,6 @@ local buildCharAnim40=|name,sheetFrameIndex|do
 	return anim
 end
 
-local buildCharAnim9=|name,sheetFrameIndex|do
-	local sheetIndex = math.floor(sheetFrameIndex / 160)
-	local offsetInSheet = sheetFrameIndex % 160
-	-- frames
-	-- key = frame name
-	-- value = spriteIndex, spriteWidth, spriteHeight
-	local frames = charFrameNames:sub(1,9):mapi(|name,frameIndexPlus1|do
-		local frameIndex = frameIndexPlus1 - 1
-		frameIndex += offsetInSheet
-		local tx = frameIndex & 0xf
-		local ty = frameIndex >> 4
-		local u = tx << 1
-		local v = ty * 3
-		local spriteIndex = u | v << 5 | sheetIndex << 10
-		return {
-			spriteIndex = spriteIndex,
-			spriteWidth = 2,
-			spriteHeight = 3,
-		}, name
-	end):setmetatable(nil)
-	local anim = {
-		name = name,
-		frames = frames,
-		seqs = charSeqs,
-	}
-	anim.frame0 = anim.frames!.standd
-	anim.seq0 = anim.seqs!.stand
-	return anim
-end
-
-
 local anims
 do
 	local i = 0
@@ -288,89 +277,191 @@ do
 	local inc = |d| do
 		local oldi = i
 		i += d
-		return oldi
+		return oldi, d
 	end
 	anims = {
 		-- sheet 0
-		buildCharAnim40('terra', inc(40)),
-		buildCharAnim40('locke', inc(40)),	-- in 8x8 tiles, 16 tiles right, 6 tiles down
-		buildCharAnim40('cyan', inc(40)),
-		buildCharAnim40('shadow', inc(40)),
+		buildCharAnim('terra', inc(40)),
+		buildCharAnim('locke', inc(40)),	-- in 8x8 tiles, 16 tiles right, 6 tiles down
+		buildCharAnim('cyan', inc(40)),
+		buildCharAnim('shadow', inc(40)),
 		-- sheet 1
-		buildCharAnim40('edgar', inc(40)),
-		buildCharAnim40('sabin', inc(40)),
-		buildCharAnim40('celes', inc(40)),
-		buildCharAnim40('strago', inc(40)),
+		buildCharAnim('edgar', inc(40)),
+		buildCharAnim('sabin', inc(40)),
+		buildCharAnim('celes', inc(40)),
+		buildCharAnim('strago', inc(40)),
 		-- sheet 2
-		buildCharAnim40('relm', inc(40)),
-		buildCharAnim40('setzer', inc(40)),
-		buildCharAnim40('mog', inc(40)),
-		buildCharAnim40('gau', inc(40)),
+		buildCharAnim('relm', inc(40)),
+		buildCharAnim('setzer', inc(40)),
+		buildCharAnim('mog', inc(40)),
+		buildCharAnim('gau', inc(40)),
 		-- sheet 3
-		buildCharAnim40('gogo', inc(40)),
-		buildCharAnim40('umaro', inc(40)),
-		buildCharAnim40('soldier', inc(40)),
-		buildCharAnim40('imp', inc(40)),
+		buildCharAnim('gogo', inc(40)),
+		buildCharAnim('umaro', inc(40)),
+		buildCharAnim('soldier', inc(40)),
+		buildCharAnim('imp', inc(40)),
 		-- sheet 4
-		buildCharAnim40('leo', inc(40)),
-		buildCharAnim40('banon', inc(40)),
-		buildCharAnim40('morphed_terra', inc(40)),
-		buildCharAnim40('merchant', inc(40)),
+		buildCharAnim('leo', inc(40)),
+		buildCharAnim('banon', inc(40)),
+		buildCharAnim('morphed_terra', inc(40)),
+		buildCharAnim('merchant', inc(40)),
 		-- sheet 5
-		buildCharAnim40('ghost', inc(40)),
-		buildCharAnim40('kefka', inc(40)),
-		buildCharAnim9('gestahl', inc(9)),
-		buildCharAnim9('elder', inc(9)),
-		buildCharAnim9('man', inc(9)),
-		buildCharAnim9('dog', inc(9)),
-		buildCharAnim9('celes_in_dress', inc(9)),
-		buildCharAnim9('scholar', inc(9)),
-		buildCharAnim9('draco', inc(9)),
-		buildCharAnim9('arvis', inc(9)),
-		buildCharAnim9('returner', inc(9)),
-		-- sheet 6
-		buildCharAnim9('ultros', inc(9)),
-		buildCharAnim9('gau_dressed_up', inc(9)),
-		buildCharAnim9('hooker', inc(9)),
-		buildCharAnim9('figaro_chancellor', inc(9)),
-		buildCharAnim9('clyde', inc(9)),
-		buildCharAnim9('matron', inc(9)),
-		buildCharAnim9('blonde', inc(9)),
-		buildCharAnim9('boy', inc(9)),
-		buildCharAnim9('girl', inc(9)),
-		buildCharAnim9('bird', inc(9)),
-		buildCharAnim9('brunette', inc(9)),
-		buildCharAnim9('woman', inc(9)),
-		buildCharAnim9('opera_impressario', inc(9)),
-		buildCharAnim9('elder_esper', inc(9)),
-		buildCharAnim9('madiun', inc(9)),
-		buildCharAnim9('seigfreid', inc(9)),
-		buildCharAnim9('cid', inc(9)),
-		buildCharAnim9('maduin_or_idk', inc(9)),
-		-- sheet 7
-		buildCharAnim9('zozo_thief', inc(9)),
-		buildCharAnim9('another_madiun_or_idk', inc(9)),
-		buildCharAnim9('lone_wolf_or_esper', inc(9)),
-		buildCharAnim9('narshe_guard', inc(9)),
-		buildCharAnim9('phantom_train_conductor', inc(9)),
-		buildCharAnim9('sailor', inc(9)),
-		buildCharAnim9('bubbles_the_esper', inc(9)),
-		buildCharAnim9('another_lone_wolf', inc(9)),
-		buildCharAnim9('dragon', inc(9)),
-		buildCharAnim9('fish', inc(9)),
-		buildCharAnim9('some_guard', inc(9)),
-		buildCharAnim9('daryl', inc(9)),
-		buildCharAnim9('hidon_or_chupon', inc(9)),
-		buildCharAnim9('emperial_elite_guard', inc(9)),
-		--[[ 1x animations:
-		buildCharAnim1('ramuh', inc(1))
-		buildCharAnim1('riding_returner', inc(1))
-		buildCharAnim1('celes_in_chains', inc(1))
-		buildCharAnim1('gau_dressed_1', inc(1))
-		buildCharAnim1('gau_dressed_2', inc(1))
-		--]]
-		-- etc there's too many, and they change after a while, especially for animated sprites liek save pionts or multi sized like owzer etc
+		buildCharAnim('ghost', inc(40)),
+		buildCharAnim('kefka', inc(40)),
+		buildCharAnim('gestahl', inc(9)),
+		buildCharAnim('elder', inc(9)),
+		buildCharAnim('man', inc(9)),
+		buildCharAnim('dog', inc(9)),
+		buildCharAnim('celes_in_dress', inc(9)),
+		buildCharAnim('scholar', inc(9)),
+		buildCharAnim('draco', inc(9)),
+		buildCharAnim('arvis', inc(9)),
 	}
+	i = 6 * 160	-- sheet 6
+	table.append(anims, {
+		buildCharAnim('returner', inc(9)),
+		buildCharAnim('ultros', inc(9)),
+		buildCharAnim('gau_dressed_up', inc(9)),
+		buildCharAnim('hooker', inc(9)),
+		buildCharAnim('figaro_chancellor', inc(9)),
+		buildCharAnim('clyde', inc(9)),
+		buildCharAnim('matron', inc(9)),
+		buildCharAnim('blonde', inc(9)),
+		buildCharAnim('boy', inc(9)),
+		buildCharAnim('girl', inc(9)),
+		buildCharAnim('bird', inc(9)),
+		buildCharAnim('brunette', inc(9)),
+		buildCharAnim('woman', inc(9)),
+		buildCharAnim('opera_impressario', inc(9)),
+		buildCharAnim('elder_esper', inc(9)),
+		buildCharAnim('madiun', inc(9)),
+		buildCharAnim('seigfreid', inc(9)),
+	})
+	i = 7 * 160	-- sheet 7
+	table.append(anims, {
+		buildCharAnim('cid', inc(9)),
+		buildCharAnim('maduin_or_idk', inc(9)),
+		buildCharAnim('zozo_thief', inc(9)),
+		buildCharAnim('another_madiun_or_idk', inc(9)),
+		buildCharAnim('lone_wolf_or_esper', inc(9)),
+		buildCharAnim('narshe_guard', inc(9)),
+		buildCharAnim('phantom_train_conductor', inc(9)),
+		buildCharAnim('sailor', inc(9)),
+		buildCharAnim('bubbles_the_esper', inc(9)),
+		buildCharAnim('another_lone_wolf', inc(9)),
+		buildCharAnim('dragon', inc(9)),
+		buildCharAnim('fish', inc(9)),
+		buildCharAnim('some_guard', inc(9)),
+		buildCharAnim('daryl', inc(9)),
+		buildCharAnim('hidon_or_chupon', inc(9)),
+		buildCharAnim('emperial_elite_guard', inc(9)),
+		-- 1x animations:
+		buildCharAnim('ramuh', inc(1)),
+		buildCharAnim('riding_returner', inc(1)),
+		buildCharAnim('celes_in_chains', inc(1)),
+		buildCharAnim('gau_dressed_1', inc(1)),
+		buildCharAnim('gau_dressed_2', inc(1)),
+		buildCharAnim('king_doma', inc(1)),
+		buildCharAnim('number_128', inc(1)),
+		buildCharAnim('magi_warrior_1', inc(1)),
+		buildCharAnim('skull_statue', inc(1)),
+		buildCharAnim('ifrit', inc(1)),
+		buildCharAnim('phantom', inc(1)),
+		buildCharAnim('shiva', inc(1)),
+		buildCharAnim('unicorn', inc(1)),
+		buildCharAnim('bismark', inc(1)),
+		buildCharAnim('carbuncl', inc(1)),
+		buildCharAnim('shoat', inc(1)),
+	})
+	i = 8 * 160	-- sheet 8
+	table.append(anims, {
+		buildCharAnim('owzer_1', inc(1)),
+		buildCharAnim('owzer_2', inc(1)),
+		buildCharAnim('blackjack', inc(1)),
+		buildCharAnim('dead_figaro_guard', inc(1)),
+		buildCharAnim('number_024', inc(1)),
+		buildCharAnim('treasure_chest', inc(1)),
+		buildCharAnim('magi_warrior_2', inc(1)),
+		buildCharAnim('atma', inc(1)),
+		buildCharAnim('small_statue', inc(1)),
+		buildCharAnim('flowers', inc(1)),
+		buildCharAnim('envelope', inc(1)),
+		buildCharAnim('plant', inc(1)),
+		buildCharAnim('magicite', inc(1)),
+		buildCharAnim('book', inc(1)),
+		buildCharAnim('baby', inc(1)),
+		buildCharAnim('question_mark', inc(1)),
+		buildCharAnim('exclamation_point', inc(1)),
+		buildCharAnim('slave_crown', inc(1)),
+		buildCharAnim('opera_4t_weight', inc(1)),
+		buildCharAnim('bird_w_bandana', inc(1)),
+		buildCharAnim('eyes_in_dark', inc(1)),
+		buildCharAnim('banadana', inc(1)),
+		buildCharAnim('empty', inc(1)),
+		buildCharAnim('bird_fly_left', inc(1)),
+		buildCharAnim('bird_fly_up', inc(1)),
+		buildCharAnim('big_sparkle', inc(1)),
+		buildCharAnim('multiple_sparkles', inc(1)),
+		buildCharAnim('small_sparkles', inc(1)),
+		buildCharAnim('coin', inc(1)),
+		buildCharAnim('rat', inc(1)),
+		buildCharAnim('turtle', inc(1)),
+		buildCharAnim('small_bird_flying_up', inc(1)),
+		buildCharAnim('save_point', inc(1)),
+		buildCharAnim('flame', inc(1)),
+		buildCharAnim('explosion', inc(1)),
+		buildCharAnim('tentacle_1', inc(1)),
+		buildCharAnim('tentacle_2', inc(1)),
+		buildCharAnim('big_switch', inc(1)),
+		buildCharAnim('floor_switch', inc(1)),
+		buildCharAnim('rock', inc(1)),
+		buildCharAnim('crane_hook_c', inc(1)),
+		buildCharAnim('elevator', inc(1)),
+		buildCharAnim('flying_esper_terra_a1', inc(1)),
+		buildCharAnim('flying_esper_terra_a2', inc(1)),
+		buildCharAnim('ending_terra_c', inc(1)),
+		buildCharAnim('diving_helmet', inc(1)),
+		buildCharAnim("guardian_a", inc(1)),
+		buildCharAnim("guardian_b", inc(1)),
+		buildCharAnim("guardian_c", inc(1)),
+		buildCharAnim("crane_hook_b", inc(1)),
+		buildCharAnim("guardian_d", inc(1)),
+		buildCharAnim("guardian_e", inc(1)),
+		buildCharAnim("guardian_f", inc(1)),
+		buildCharAnim("crane_hook_a", inc(1)),
+		buildCharAnim("magitek_factory_machine", inc(1)),
+		buildCharAnim("gate_a", inc(1)),
+		buildCharAnim("gate_b", inc(1)),
+		buildCharAnim("gate_c", inc(1)),
+		buildCharAnim("air_force", inc(1)),
+		buildCharAnim("leo's_sword", inc(1)),
+		buildCharAnim("magitek_train_car_a", inc(1)),
+		buildCharAnim("magitek_train_car_b", inc(1)),
+		buildCharAnim("magitek_train_car_c", inc(1)),
+		buildCharAnim("magitek_train_car_d", inc(1)),
+		buildCharAnim("crane_a", inc(1)),
+		buildCharAnim("crane_b", inc(1)),
+		buildCharAnim("crane_c", inc(1)),
+		buildCharAnim("chadarnook_a", inc(1)),
+		buildCharAnim("chadarnook_b", inc(1)),
+		buildCharAnim("chadarnook_c", inc(1)),
+		buildCharAnim("falcon_a", inc(1)),
+		buildCharAnim("falcon_b", inc(1)),
+		buildCharAnim("falcon_c", inc(1)),
+		buildCharAnim("flying_esper_terra_b", inc(1)),
+		buildCharAnim("tritoch", inc(1)),
+		buildCharAnim("odin", inc(1)),
+		buildCharAnim("goddess_a", inc(1)),
+		buildCharAnim("doom_a", inc(1)),
+		buildCharAnim("poltergeist_a", inc(1)),
+		buildCharAnim("goddess_b", inc(1)),
+		buildCharAnim("goddess_c", inc(1)),
+		buildCharAnim("doom/poltergeist_b", inc(1)),
+		buildCharAnim("doom/poltergeist_c", inc(1)),
+		buildCharAnim("ending_terra_a", inc(1)),
+		buildCharAnim("ending_terra_b", inc(1)),
+		buildCharAnim("small_bird_flying_left", inc(1)),
+	})
 end
 
 table.insert(anims, buildStillAnim{

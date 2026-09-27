@@ -61,7 +61,7 @@ eventVarCmp = |value, cmp|do
 	return 0
 end
 
-endScript=|| print'endScript'
+endScript=||do end-- print'endScript'
 
 -- called when an event-script ends or when a mid-event battle begins
 scriptStopUserControl = ||do
