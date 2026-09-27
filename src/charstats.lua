@@ -67,7 +67,9 @@ local spritesForChars = {
 
 -- 1-based, table from ff6.characterPaletteIndexes at 0x02ce2b - 0x02ced0
 -- matches spritesForChars
+-- NOTICE this is only good for battle palettes
 local characterPaletteIndexes = require 'ff6.charstats'.characterPaletteIndexes
+
 local charStatsSrc = require 'ff6.charstats'.characterStats
 
 local numChars = 0x2F

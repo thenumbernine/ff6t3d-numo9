@@ -203,6 +203,24 @@ end
 		gameState.view = client.ents![17]
 		gameState.view.hidden = true
 
+		gameState.airship = client.ents[18]
+-- [=[ since my old save files are missing it...
+if not gameState.airship then
+	gameState.airship = BattleEnt{
+		stage = client.stage,
+		name = 'airship',
+		standPos = vec3(0, 0, -1),
+		hidden = true,
+		anim = anims.airship,
+		army = client.armies![gameState.maxArmies+1],
+	}
+	assert.eq(gameState.airship, client.ents[18])
+end
+--]=]
+		gameState.airship.anim = anims.airship
+
+
+
 		eventEnv.fadeAmount = 0
 		eventEnv.fadeThread = nil
 		client.canTurnCamera = true
