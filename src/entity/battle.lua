@@ -937,17 +937,18 @@ end
 -- I did for the sake of setJob
 -- but this could be invoked by setSkill or setEquip
 BattleEnt.checkEquip = |:| do
-	if not self.client then
-		print("warning cannot checkEquip ent doesn't have a client to restash the item")
-		print(traceback())
-		return
-	end
 	for _,equipField in ipairs(self.equipFields) do
 		local curEquip = self[equipField]
 		if curEquip and not self:canEquip(equipField, curEquip) then
-			self:setEquip(equipField, nil)
-			if self.client then
-				self.client:addItem(curEquip)
+			if not self.client then
+				print("warning cannot checkEquip ent doesn't have a client to restash the item")
+				print(traceback())
+				return
+			else
+				self:setEquip(equipField, nil)
+				if self.client then
+					self.client:addItem(curEquip)
+				end
 			end
 		end
 	end

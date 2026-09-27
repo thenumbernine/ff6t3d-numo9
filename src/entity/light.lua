@@ -1,6 +1,7 @@
 local Entity = require 'entity'
 local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
+local Lights = require 'numo9.lights'
 local viewMatrixIndex = require 'numo9.matstack'.viewMatrixIndex
 local projMatrixIndex = require 'numo9.matstack'.projMatrixIndex
 

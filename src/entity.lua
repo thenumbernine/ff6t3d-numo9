@@ -3,7 +3,6 @@ local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
 local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
-local Lights = require 'numo9.lights'
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local defs = require 'defs'
 local dirIndexForName = require 'util'.dirIndexForName
