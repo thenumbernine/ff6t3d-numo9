@@ -515,13 +515,22 @@ end
 
 	local viewRelAngle = 90 * (self.dirIndex + 2) - view.angle
 
+	local vehicle = self.vehicle or self.eventVehicle
 	local spriteIndex = self.spriteIndex
 	local spriteWidth = self.spriteWidth or 2
 	local spriteHeight = self.spriteHeight or 3
 	local hflip
 	if self.anim then
 		local frame
-		frame, hflip = animGetFrame(self.anim, self.seq, self.frameIndex, viewRelAngle)
+		local seq = self.seq
+		if vehicle then
+			if not seq or seq == 'stand' then	-- assuming default is stand...
+				seq = 'stand_ride'
+			elseif seq == 'walk' then
+				seq = 'walk_ride'
+			end
+		end
+		frame, hflip = animGetFrame(self.anim, seq, self.frameIndex, viewRelAngle)
 		spriteIndex = frame.spriteIndex
 		spriteWidth = frame.spriteWidth
 		spriteHeight = frame.spriteHeight
@@ -529,14 +538,14 @@ end
 
 	local vehicleHideRider
 	local vehiclePaletteOffset
-	local vehicle = self.vehicle or self.eventVehicle
+	local vofs = 0
 	if vehicle then
-		-- TODO maybe
-		-- override char's seq to be riding the magitek ... but only to override stand or walk?
-		-- we still want other anims to do their thing?
-		-- but we will still have to clip them all?
-		spriteWidth = math.min(spriteWidth, 2)
-		spriteHeight = math.min(spriteHeight, 2)
+		if vehicle == 'magitek' then
+			spriteWidth = math.min(spriteWidth, 2)
+			spriteHeight = math.min(spriteHeight, 2)
+		elseif vehicle == 'chocobo' then
+			vofs = .5
+		end
 
 		vehiclePaletteOffset = vehicle == 'raft'
 			and 11 << 4	-- TODO raft looks off
@@ -577,7 +586,7 @@ end
 			-- so to get left, we have to apply mirror to what is normal left
 			spr(spriteIndex,
 				self.spriteScale.x * 4 * spriteWidth / 16,
-				-self.spriteScale.y * 8 * spriteHeight / 16,
+				vofs - self.spriteScale.y * 8 * spriteHeight / 16,
 				spriteWidth, spriteHeight,
 				hflip and 1 or 0,
 				-self.spriteScale.x / 16, self.spriteScale.y / 16,
@@ -602,6 +611,8 @@ end
 		matpop()
 	end
 
+	-- notice, this is the level sprite used in chocobo stables.
+	-- note to self, also use/add the world map sprite.
 	if vehicle == 'chocobo'
 	and (
 		-- TODO which will it be ...

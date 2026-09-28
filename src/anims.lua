@@ -193,6 +193,14 @@ local charSeqs = {
 		SeqFrame{n='waveu1', s='waved1'},
 		SeqFrame{n='waveu2', s='waved2'},
 	},
+
+	stand_ride = {
+		SeqFrame{n='standu', s='standd', w='riding_left_1'},
+	},
+	walk_ride = {
+		SeqFrame{n='walku2', s='walkd2', w='riding_left_2'},
+		SeqFrame{n='walku1', s='walkd1', w='riding_left_1'},
+	},
 }
 
 --[[
@@ -322,7 +330,7 @@ owzer_2 stand1
 blackjack stand1
 figaro_guard_dead stand1
 number_024 stand1
-treasure_chest stand1
+treasure_chest +stand1
 magi_warrior_2 stand1
 atma stand1
 small_statue stand1
@@ -354,62 +362,63 @@ flame stand1 stand2 stand3 stand4
 explosion stand1 stand2 stand3 stand4
 tentacle_1 stand1 stand2 stand3 stand4
 tentacle_2 stand1 stand2 stand3 stand4
-big_switch stand1
-floor_switch stand1
-rock stand1
-crane_hook_3 stand1
+big_switch +stand1
+floor_switch +stand1
+rock +stand1
+crane_hook_3 +stand1
 elevator *stand1
-flying_terra_1 stand1 stand2
-flying_terra_2 stand1 stand2
-ending_terra_3 stand1
-diving_helmet stand1
-guardian_1 stand1
-guardian_2 stand1
-guardian_3 stand1
+flying_terra_1 +stand1 +stand2
+flying_terra_2 +stand1 +stand2
+ending_terra_3 +stand1
+diving_helmet +stand1
+guardian_1 +stand1
+guardian_2 +stand1
+guardian_3 +stand1
 _new_sheet_
-crane_hook_2 stand1
-guardian_4 stand1
-guardian_5 stand1
-guardian_6 stand1
-crane_hook_1 stand1
+crane_hook_2 +stand1
+guardian_4 +stand1
+guardian_5 +stand1
+guardian_6 +stand1
+crane_hook_1 +stand1
 magitek_machine *stand1
 gate_1 *stand1
-gate_2 stand1
-gate_3 stand1
-air_force stand1
-leo_sword stand1
-magitek_train_1 stand1
-magitek_train_2 stand1
-magitek_train_3 stand1
-magitek_train_4 stand1
-crane_1 stand1
-crane_2 stand1
-crane_3 stand1
-chadarnook_1 stand1
-chadarnook_2 stand1
+gate_2 +stand1
+gate_3 +stand1
+air_force +stand1
+leo_sword +stand1
+magitek_train_1 +stand1
+magitek_train_2 +stand1
+magitek_train_3 +stand1
+magitek_train_4 +stand1
+crane_1 +stand1
+crane_2 +stand1
+crane_3 +stand1
+chadarnook_1 +stand1
+chadarnook_2 +stand1
 chadarnook_3 *stand1
 falcon_1 *stand1
-falcon_2 stand1
-falcon_3 stand1
-flying_terra_3 stand1 stand2
+falcon_2 +stand1
+falcon_3 +stand1
+flying_terra_3 +stand1 +stand2
 tritoch *stand1
 odin *stand1
 goddess_1 *stand1
 doom_1 *stand1
 poltergeist_1 *stand1
-goddess_2 stand1
-goddess_3 stand1
-doom_2 stand1
-doom_3 stand1
-ending_terra_1 stand1 stand2
-ending_terra_2 stand1 stand2
-small_bird_left stand1 stand2
+goddess_2 +stand1
+goddess_3 +stand1
+doom_2 +stand1
+doom_3 +stand1
+ending_terra_1 +stand1 +stand2
+ending_terra_2 +stand1 +stand2
+small_bird_left +stand1 +stand2
 _new_sheet_
 ]]
 -- ===========================================================================================
 -- ==  END AUTO-GENERATED CODE IN ff6/npc_sprites/anims.lua FROM ff6/run-vehicle-sheet.lua  ==
 -- ===========================================================================================
 
+-- note to self, I manually changed treasure_chest to + i.e. 16x16
 do
 	local u, v = 0, 0
 	local sheetIndex = 0
