@@ -464,11 +464,15 @@ do
 	})
 end
 
+--[[
+I used the vanilla game's sprite sheet isntead.
+treasure chest sprite is no longer used on generic sheet.
 table.insert(anims, buildStillAnim{
 	name = 'treasure',
 	sprite = (sheetBlobIndexForName!['generic'] << 10) | 2,
 	size = vec2(2,2),
 })
+--]]
 
 do
 	local anim = {

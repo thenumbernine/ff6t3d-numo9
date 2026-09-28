@@ -19,11 +19,32 @@ return {
 		stage.doors = doors
 		local treasures = table()
 		stage.treasures = treasures
-		-- maps[42].npcs[0] = {script=0x08000, palette=0x2, flag=0x305, vramAddr=0x00, masterNPC=0x00, masterOffset=0x4, x=0x56, showRider_or_specialGraphics=true, y=0x07, speed=0x3, graphics=153, movement=0x0, spritePriority=0x0, vehicle_or_speed=0x0, direction_or_type=0x0, size_or_talkDoesntTurn=true, layerPriority=0x0, animation=0x0}
+		--[[
+		maps[42].npcs[0] = {
+			script=0x08000,
+			palette=0x2,
+			flag=0x305,
+			vramAddr=0x00,
+			masterNPC=0x00,
+			masterOffset=0x4,
+			x=0x56,
+			showRider_or_specialGraphics=true,
+			y=0x07,
+			speed=0x3,
+			graphics=153,
+			movement=0x0,
+			spritePriority=0x0,
+			vehicle_or_speed=0x0,
+			direction_or_type=0x0,
+			size_or_talkDoesntTurn=true,
+			layerPriority=0x0,
+			animation=0x0,
+		}
+		--]]
 		npcs[1] = Entity{
 			stage = stage,
 			standPos = vec3(86, 56, -1),
-			anim = anims[1+153],
+			anim = anims[1+153],			-- some kind of extra sprite
 			palette = paletteBlobIndexForName!['Characters #1'] + (2 >> 4),
 			paletteOffset = (2 & 0xf) << 4,
 			npcFlag = 773,

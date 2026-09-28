@@ -1,6 +1,7 @@
 local fork = require 'util'.fork
 local anims = require 'anims'
 local Entity = require 'entity'
+local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 
 
 local Treasure = Entity:subclass()
@@ -9,7 +10,14 @@ Treasure.solid = false
 Treasure.canBattle = false
 
 -- TODO just use spriteIndex spriteWidth spriteHeight
-Treasure.anim = anims!.treasure
+Treasure.anim = anims!.treasure_chest
+
+-- require 'ff6.charstats'.characterPaletteIndexes[1+84],
+-- where 84 is the treasure_chest sprite
+-- and that might be in the require 'charstats'.spritesForChars, but I haven't filled it out all the way
+local ff6PalIndex = 17
+Treasure.palette = paletteBlobIndexForName!['Characters #1'] + (ff6PalIndex >> 4)
+Treasure.paletteOffset = (ff6PalIndex & 0xf) << 4
 
 -- TODO ... Unit is for battles ... Entity is for general ...
 -- what kind of ents have gold and items only?  Treasure ... and what else? meh?
