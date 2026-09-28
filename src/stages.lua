@@ -83,16 +83,20 @@ local entStepShouldBattle = |leader, rateModifier|do
 	if not army then
 		return print('!!! DANGER !!! Stages.entStepShouldBattle leader lost army !!!\n'..traceback())
 	end
-	local client = army.client
+	local client = leader.client
 	if not client then
-		return print('!!! DANGER !!! Stages.entStepShouldBattle leader.army lost client !!!\n'..traceback())
+		return print('!!! DANGER !!! Stages.entStepShouldBattle leader lost client !!!\n'..traceback())
 	end
 	-- encounter rate is based on tile properties (rarely ... but it is at least in the first Narshe & Figaro zones ...)
 	-- and on whether you have charm bangle equipped.
 	client.worldEncounterStepCounter += 192 * (rateModifier or 1) * army:getEncounterRate()
-	local r = math.random(0,255)
-	if r >= (client.worldEncounterStepCounter >> 8) then return false end
+	-- I think this doesn't get reset until the next battle...
+	if client.worldEncounterNext >= (client.worldEncounterStepCounter >> 8) then return false end
+
+	-- reset
 	client.worldEncounterStepCounter = 0
+	client.worldEncounterNext = math.random(0,255)
+
 	return true
 end
 
@@ -1223,24 +1227,10 @@ require 'stageargs_tutorial_house'(stageArgs)
 		drawBackground = Stage.drawBackground_black,
 
 		onClientStep = |:, playerEnt|do
-			-- that has uint16[4],
-			-- and the lower 10 bits are the formation #
-			-- into formations[]
-			-- which has .monster1 thru .monster6
-			-- TODO rip those blobs and use them here
-			-- and then support battle-groups and batlte-formations
-			-- until then ...
-			local army = playerEnt!.army
-			local client = army!.client
-			-- encounter rate is based on tile properties (rarely ... but it is at least in the first Narshe & Figaro zones ...)
-			-- and on whether you have charm bangle equipped.
-			client.worldEncounterStepCounter += 192 * army:getEncounterRate()
-			local r = math.random(0,255)
-			if r >= (client.worldEncounterStepCounter >> 8) then return end
-			client.worldEncounterStepCounter = 0
-
-			-- pick from randomBattleOptions[1+0x39]
-			Stage.battleAgainstFormation(client, 0x39)
+			if entStepShouldBattle(playerEnt) then
+				-- pick from randomBattleOptions[1+0x39]
+				Stage.battleAgainstFormation(client, 0x39)
+			end
 		end,
 
 		onload = |stage|do

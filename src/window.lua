@@ -218,11 +218,6 @@ Window.draw = |:|do
 	do
 		local line = self.lines[i]
 
-		local disabled
-		if line.disabled then
-			disabled = line:disabled()
-		end
-
 		local lhs
 		local sel = line == self.selectableLines[self.currentLine]
 		if cursory >= 0 and cursory <= ui.size.y then
@@ -232,7 +227,16 @@ Window.draw = |:|do
 				text('>', cursorx * 8, cursory * 8, colors.white, colors.clear)
 			end
 			local x, y = (cursorx + 1) * 8, cursory * 8
-			text(line.text, x, y, line:color(), colors.clear)
+
+			if line.text and #line.text > 0 then
+				local disabled
+				if line.disabled then
+					disabled = line:disabled()
+				end
+
+				text(line.text, x, y, line:color(disabled), colors.clear)
+			end
+
 			if line.onDraw then line:onDraw(x,y, sel) end
 		end
 		cursory += 1

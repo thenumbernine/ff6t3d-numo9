@@ -365,10 +365,11 @@ Client.init = |:, ...|do
 
 	-- put threads here to have them draw in this client
 	self.drawThreads = Threads()
-
-	-- used by world map for random battles
-	self.worldEncounterStepCounter = 0
 end
+
+-- used by world map for random battles
+Client.worldEncounterStepCounter = 0
+Client.worldEncounterNext = math.random(0,255)
 
 -- fork for drawing
 Client.fork = |:, ...| self.drawThreads:add(...)
@@ -674,7 +675,9 @@ Client.update = |:|do
 	ent.lastpos:set(ent.pos:unpack())
 end
 
--- TODO do we ever want the client on a stage that its lead ent isn't on?
+-- TODO what about client.stage?
+-- but this is only used with battle windows,
+-- and battle requires all ents to be in armies
 Client.getStage = |:| self.army.leader.stage
 
 Client.refreshStage = |:, stage|do
@@ -692,6 +695,10 @@ Client.refreshStage = |:, stage|do
 	if stage.voxelmapCullSideFlags then
 		poke(ramaddr'voxelmapCullSideFlags', stage.voxelmapCullSideFlags)
 	end
+
+	-- reset encounter counter
+	self.worldEncounterStepCounter = 0
+	self.worldEncounterNext = math.random(0,255)
 end
 
 Client.render = |:|do
