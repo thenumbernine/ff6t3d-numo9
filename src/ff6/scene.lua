@@ -102,7 +102,7 @@ assert.eq(army.client, client)
 			name = 'airship',
 			standPos = vec3(0, 0, -1),
 			hidden = true,
-			anim = anims.airship,
+			anim = anims.blackjack,
 			army = client.armies![gameState.maxArmies+1],
 		}
 		assert.eq(gameState.airship, client.ents[18])
@@ -197,7 +197,7 @@ end
 
 print('#client.armies', #client.armies)
 for i,army in ipairs(client.armies) do
-	print('#client.armies['..i..'].ents', #army.ents)
+	print('#client.armies['..i..'].ents', #client.armies[i])
 end
 
 		gameState.view = client.ents![17]
@@ -217,8 +217,23 @@ if not gameState.airship then
 	assert.eq(gameState.airship, client.ents[18])
 end
 --]=]
-		gameState.airship.anim = anims.airship
+		gameState.airship.anim = anims.blackjack	-- TODO this is the auction house mini-blackjack.  i still haven't extracted the world sprites.
+		gameState.airship.hidden = false			-- TODO set this by map flags
+		gameState.airship.onAct = |:, playerEnt, client|do
+			-- enter airship
+			if not client then return end
 
+			eventEnv.addEventThread(||do
+				-- notice args.pos is not flipped (i.e. in original game coords) so setMap() can flip it
+				gameState.setMap{
+					entrance = true,
+					mapIndex = 6,	-- blackjack (6) or falcon (11)
+					pos = {17, 25},	-- make this y-flipped
+					dir = 1,
+					setParentMap = true,
+				}
+			end)
+		end
 
 
 		eventEnv.fadeAmount = 0

@@ -422,21 +422,22 @@ _new_sheet_
 do
 	local u, v = 0, 0
 	local sheetIndex = 0
-print('reading sheet', sheetIndex)
+--print('reading sheet', sheetIndex)
+	local maxth = 0
 	for line in charSpriteAnimDesc:gmatch'[^\n]+' do
 		if line == '_new_sheet_' then
-print('reading sheet', sheetIndex)
+--print('reading sheet', sheetIndex)
 			u, v = 0, 0
 			sheetIndex += 1
+			maxth = 0
 		else
 			local anim = {}
 			anim.frames = {}
 			local firstFrame, firstSeq
-			local maxth = 0
 			for w in line:gmatch'%S+' do
 				if not anim.name then
 					anim.name = w
-print('reading anim', anim.name)
+--print('reading anim', anim.name)
 				else
 					local tw, th = 2, 3
 					if w:sub(1,1) == '+' then
@@ -454,8 +455,8 @@ print('reading anim', anim.name)
 					}
 					anim.frames[w] = frame
 					if not firstFrame then firstFrame = frame end
-print('reading frame', w, tw, th)
 					maxth = math.max(maxth, th)
+--print('reading frame', w, 'at', u, v, 'size', tw, th, 'maxth', maxth)
 					u += tw
 					if u >= 32 then
 						u = 0
@@ -482,7 +483,7 @@ print('reading frame', w, tw, th)
 			table.insert(anims, anim)
 		end
 	end
-print('done reading sheets')
+--print('done reading sheets')
 end
 
 do

@@ -104,6 +104,6 @@ map11_start=||do
 	end
 end
 
-map11_touch0 = assert(map6_touch0)
+map11_touch0=assert(_0af532)
 
 end	-- setfenv

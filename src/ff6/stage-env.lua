@@ -108,9 +108,7 @@ end
 -- used in src/ff6/stage/*.lua Entrance->TouchTrigger (so I can fix the client.stage)
 entranceSetMap = |args| |touchTriggerEnt, who| do
 	-- only operate on human players
-	local army = who.army
-	if not army then return end
-	local client = army.client
+	local client = who.client
 	if not client then return end
 
 	-- wait neither this nor its start wont count as an event-script thread...

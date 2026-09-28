@@ -89,6 +89,9 @@ mapFlagIndex = {
 
 	ImperialCamp_Scene1 = 337,
 
+	Airship_earnedControls = 367,
+	Airship_ready = 368,
+
 	-- if these are set then diving helmet stuff is skipped
 	--388 searching for Gau's shiny treasure touch0
 	--389 searching for Gau's shiny treasure touch1
@@ -151,6 +154,9 @@ mapFlagIndex = {
 	-- 572 affects Narshe
 	-- 573 affects Narshe
 
+	-- 582 = used with airship, set in AirshipDeck(), set when you're on the airship?
+	--
+
 	timer = 683,				-- 4 flags, 683-686
 	timer1 = 683,
 	timer2 = 684,
@@ -205,6 +211,22 @@ mapFlagIndex = {
 	-- hmm
 	npcAlwaysOn = 768,
 
+	falconFlags = 904,
+	falcon_terra = 904,
+	falcon_locke = 905,
+	falcon_shadow = 906,
+	falcon_cyan = 907,
+	falcon_edgar = 908,
+	falcon_sabin = 909,
+	falcon_celes = 910,
+	falcon_strago = 911,
+	falcon_relm = 912,
+	falcon_setzer = 913,
+	falcon_mog = 914,
+	falcon_gau = 915,
+	falcon_gogo = 916,
+	falcon_umaro = 917,
+
 	ImperialBase_Soldier1 = 1118,
 	ImperialBase_Soldier2 = 1119,
 	ImperialBase_Soldier3 = 1120,
@@ -214,6 +236,22 @@ mapFlagIndex = {
 	ImperialBase_Soldier7 = 1124,
 	ImperialBase_Soldier8 = 1125,
 	ImperialBase_Soldier9 = 1126,
+
+	blackjackFlags = 1143,
+	blackjack_terra = 1143,
+	blackjack_locke = 1144,
+	blackjack_cyan = 1145,
+	blackjack_shadow = 1146,
+	blackjack_edgar = 1147,
+	blackjack_sabin = 1148,
+	blackjack_celes = 1149,
+	blackjack_strago = 1150,
+	blackjack_relm = 1151,
+	blackjack_setzer = 1152,
+	blackjack_mog = 1153,
+	blackjack_gau = 1154,
+	blackjack_gogo = 1155,
+	blackjack_umaro = 1156,
 
 	Narshe_ArvisHouse_ArvisBanon = 1538,
 	Narshe_ArvisHouseInside_LockedBackDoor = 1542,

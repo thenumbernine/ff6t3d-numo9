@@ -127,26 +127,7 @@ map6_npc1=||do
 	return _0aa72d()
 end
 
--- also map11_touch0
-map6_touch0=||do
-	if not mapFlagGet(435) or not mapFlagGet(436) then return end
-	if mapFlagGet(122) or mapFlagGet(157) then
-		if not mapFlagGet(374) then return end
-	end
-	if not mapFlagGet(367) then return end
-	if mapFlagGet(158) then return _0af579() end
-	if mapFlagGet(368) then return _0af56e() end
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 15, false)
-		sleep(6/15)
-		objSetDir(objIndex, 3)
-	end}
-	mapFlagSet(368, true)
-	mapFlagSet(582, false)
-	mapFlagSet(460, false)
-	setMap{mapIndex=511, dir=2, pos={0x00, 0x00}, vehicle=1}
-	endScript()
-end
+map6_touch0=assert(_0af532)
 
 map6_start=||do
 	if mapFlagGet(582) then
