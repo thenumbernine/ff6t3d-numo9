@@ -33,11 +33,10 @@ local tile44to55 = |index| (
 local numsuffix = |i| i==0 and '' or i
 
 
-local voxelmapIndex = 28	-- start of autogen voxelmaps
-local startSheetIndex = 36	-- = start of autogen voxelmap sheets
+local baseSheetIndex = 38	-- = start of autogen voxelmap sheets
 local tilemapIndex = 0	-- start of autogen tilemaps
 
-local sheetIndex = startSheetIndex
+local sheetIndex = baseSheetIndex
 
 local tileSheetCache = {}
 --[[

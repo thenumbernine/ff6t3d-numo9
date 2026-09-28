@@ -80,6 +80,69 @@ SeqFrame.forAngle=|:,deg|do
 	return self[deg+1]
 end
 
+-- this lines up with the named frames in the game, which are 0-based
+local charFrameNames = {
+					--everything8215's:
+	'walkd1', 		--'walking_down_1', == 0
+	'standd',		--'walking_down_2',
+	'walkd2',		--'walking_down_3',
+	'walku1',		--'walking_up_1',
+	'standu',		--'walking_up_2',
+	'walku2',		--'walking_up_3',
+	'walkl1',		--'walking_left_1',
+	'standl',		--'walking_left_2',
+	'walkl2',		--'walking_left_3',
+	'wound',		--'near_fatal',
+	'ready',
+	'pain',			--'hit',
+	'stand',		--'attacking_1',
+	'swing',		--'attacking_2',
+	'handsupl1',	--'attacking_3',
+	'handsupl2',	--'jumping',
+	'cast1',		--'casting_1',
+	'cast2',		--'casting_2',
+	'dead',			--'dead_vert',
+	'eyesclosed',	--'eyes_closed_down',
+	'winkd',		--'winking_down',
+	'eyesclosedl',	--'eyes_closed_left',
+	'handsupd',		--'arms_up_down',
+	'handsupu',		--'arms_up_up',
+	'growl',		--'angry',
+	'waved1',		--'waving_1_down',
+	'waved2',		--'waving_2_down',
+	'waveu1',		--'waving_1_up',
+	'waveu2',		--'waving_2_up',
+	'laugh1',		--'laughing_1',
+	'laugh2',		--'laughing_2',
+	'startled',		--'surprised',
+	'sadd',			--'head_down_down',
+	'sadu',			--'head_down_up',
+	'sadl',			--'head_down_left',
+	'peeved',		--'head_turned',
+	'finger1',		--'wagging_finger_1',
+	'finger2',		--'wagging_finger_2',
+	'special',
+	'tent',
+	'dead2',		--'dead_horz',
+	'npc_special_1',
+	'npc_waving_1',
+	'npc_waving_2',
+	'npc_head_down_down',
+	'npc_special_2',
+	'riding_left_1',
+	'riding_left_2',
+	'ramuh_staff_raised',
+	'ramuh_eyes_closed',
+	'special_anim_1',
+	'special_anim_2',
+	'special_anim_3',
+	'special_anim_4',
+	'opera_singer_mouth_open',
+	'opera_singer_mouth_closed',
+	'opera_singer_unused',
+	'map_sprite_frame_57',	-- == 57
+}
+
 -- table for each animation-class, list of animation-sequences (list of frame-names per direction)
 local charSeqs = {
 	stand = {
@@ -159,320 +222,259 @@ local buildStillAnim=|args|do
 	return anim
 end
 
-local charFrameNamesForSize = {
-	[40] = table{
-		'walkd1',
-		'standd',
-		'walkd2',
-		'walku1',
-		'standu',
-		'walku2',
-		'walkl1',
-		'standl',
-		'walkl2',
 
-		'wound',
+local anims = {}
 
-		'ready',
-		'pain',
-		'stand',
-		'swing',
-		'handsupl1',
-		'handsupl2',
-		'cast1',
-		'cast2',
-		'dead',
-		'eyesclosed',
+-- ===========================================================================================
+-- == BEGIN AUTO-GENERATED CODE IN ff6/npc_sprites/anims.lua FROM ff6/run-vehicle-sheet.lua ==
+-- ===========================================================================================
+local charSpriteAnimDesc = [[
+terra walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 special tent riding_left_1 riding_left_2
+locke walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent riding_left_1 riding_left_2
+cyan walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent riding_left_1 riding_left_2
+_new_sheet_
+shadow walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent riding_left_1 riding_left_2
+edgar walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent riding_left_1 riding_left_2
+sabin walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent riding_left_1 riding_left_2
+_new_sheet_
+celes walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent riding_left_1 riding_left_2
+strago walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent riding_left_1 riding_left_2
+relm walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent riding_left_1 riding_left_2
+_new_sheet_
+setzer walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent riding_left_1 riding_left_2
+mog walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent riding_left_1 riding_left_2
+gau walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent riding_left_1 riding_left_2
+_new_sheet_
+gogo walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent riding_left_1 riding_left_2
+umaro walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent riding_left_1 riding_left_2
+soldier walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent riding_left_1 riding_left_2
+_new_sheet_
+imp walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent riding_left_1 riding_left_2
+leo walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent
+banon walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent
+morphed_terra walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent
+_new_sheet_
+merchant walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent
+ghost walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent
+kefka walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 wound ready pain stand swing handsupl1 handsupl2 cast1 cast2 dead eyesclosed winkd eyesclosedl handsupd handsupu growl waved1 waved2 waveu1 waveu2 laugh1 laugh2 startled sadd sadu sadl peeved finger1 finger2 tent
+gestahl walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_1 npc_waving_1 npc_waving_2 npc_head_down_down
+elder walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_1 npc_waving_1 npc_waving_2 npc_head_down_down
+man walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_waving_1 npc_waving_2 npc_head_down_down
+_new_sheet_
+dog walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 handsupl1 npc_head_down_down
+celes_in_dress walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2 opera_singer_mouth_open opera_singer_mouth_closed opera_singer_unused
+scholar walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2 opera_singer_mouth_open opera_singer_mouth_closed opera_singer_unused
+draco walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2 opera_singer_mouth_open opera_singer_mouth_closed opera_singer_unused
+arvis walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+returner walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+ultros walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+gau_dressed_up walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
+hooker walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+figaro_chancellor walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+clyde walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+matron walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+woman walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+boy walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+girl walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+_new_sheet_
+bird walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+rachel walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+katarin walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+opera_impresario walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+elder_esper walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
+yura walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+siegfried walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+cid walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
+maduin walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 npc_special_2
+bandit walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
+vargas walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
+monster walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
+narshe_guard walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
+train_conductor walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
+shopkeeper walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
+faerie walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
+_new_sheet_
+wolf walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
+dragon walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
+fish walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
+figaro_guard walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 riding_left_1 riding_left_2
+darill walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
+chupon walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
+emperor_servant walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
+ramuh stand1 stand2 stand2
+figaro_guard_riding stand1
+celes_chains stand1
+gau_kung_fu stand1
+gau_bandana stand1
+king_doma stand1
+number_128 stand1
+magi_warrior_1 stand1
+skull_statue stand1
+ifrit stand1
+phantom stand1
+shiva stand1
+unicorn stand1
+bismark stand1
+carbunkl stand1
+shoat stand1
+owzer_1 stand1
+owzer_2 stand1
+blackjack stand1
+figaro_guard_dead stand1
+number_024 stand1
+treasure_chest stand1
+magi_warrior_2 stand1
+atma stand1
+small_statue stand1
+flowers stand1
+envelope stand1
+plant stand1
+magicite stand1
+book stand1
+baby stand1
+question_mark stand1
+exclamation_point stand1
+slave_crown stand1
+weight stand1
+bird_bandana stand1
+eyes stand1
+bandana stand1
+nothing stand1
+flying_bird_1 stand1 stand2
+flying_bird_2 stand1 stand2
+big_sparkle stand1 stand2
+multi_sparkles stand1 stand2
+small_sparkle stand1 stand2
+coin stand1 stand2
+rat stand1 stand2
+turtle stand1 stand2
+small_bird_up stand1 stand2
+save_point stand1 stand2 stand3 stand4
+flame stand1 stand2 stand3 stand4
+explosion stand1 stand2 stand3 stand4
+tentacle_1 stand1 stand2 stand3 stand4
+tentacle_2 stand1 stand2 stand3 stand4
+big_switch stand1
+floor_switch stand1
+rock stand1
+crane_hook_3 stand1
+elevator *stand1
+flying_terra_1 stand1 stand2
+flying_terra_2 stand1 stand2
+ending_terra_3 stand1
+diving_helmet stand1
+guardian_1 stand1
+guardian_2 stand1
+guardian_3 stand1
+_new_sheet_
+crane_hook_2 stand1
+guardian_4 stand1
+guardian_5 stand1
+guardian_6 stand1
+crane_hook_1 stand1
+magitek_machine *stand1
+gate_1 *stand1
+gate_2 stand1
+gate_3 stand1
+air_force stand1
+leo_sword stand1
+magitek_train_1 stand1
+magitek_train_2 stand1
+magitek_train_3 stand1
+magitek_train_4 stand1
+crane_1 stand1
+crane_2 stand1
+crane_3 stand1
+chadarnook_1 stand1
+chadarnook_2 stand1
+chadarnook_3 *stand1
+falcon_1 *stand1
+falcon_2 stand1
+falcon_3 stand1
+flying_terra_3 stand1 stand2
+tritoch *stand1
+odin *stand1
+goddess_1 *stand1
+doom_1 *stand1
+poltergeist_1 *stand1
+goddess_2 stand1
+goddess_3 stand1
+doom_2 stand1
+doom_3 stand1
+ending_terra_1 stand1 stand2
+ending_terra_2 stand1 stand2
+small_bird_left stand1 stand2
+_new_sheet_
+]]
+-- ===========================================================================================
+-- ==  END AUTO-GENERATED CODE IN ff6/npc_sprites/anims.lua FROM ff6/run-vehicle-sheet.lua  ==
+-- ===========================================================================================
 
-		'winkd',
-		'eyesclosedl',
-		'handsupd',
-		'handsupu',
-		'growl',
-		'waved1',
-		'waved2',
-		'waveu1',
-		'waveu2',
-		'laugh1',
-
-		'laugh2',
-		'startled',
-		'sadd',
-		'sadu',
-		'sadl',
-		'peeved',
-		'finger1',
-		'finger2',
-		--'jikuu',	-- wait does "jikuu" mean "joke" ?
-		'tent',
-
-		'dead2',
-	},
-	[9] = {
-		'walkd1',
-		'standd',
-		'walkd2',
-		'walku1',
-		'standu',
-		'walku2',
-		'walkl1',
-		'standl',
-		'walkl2',
-	},
-	[1] = {
-		'standd',
-	},
-}
-
-
-local buildCharAnim=|name,sheetFrameIndex,frameCount|do
-	frameCount = frameCount or 40
-	local charFrameNames = charFrameNamesForSize![frameCount]
-	assert.le(frameCount, #charFrameNames)
-	local sheetIndex = math.floor(sheetFrameIndex / 160)
-	local offsetInSheet = sheetFrameIndex % 160
-	-- frames
-	-- key = frame name
-	-- value = spriteIndex, spriteWidth, spriteHeight
-	local frames = table.mapi(charFrameNames, |name,frameIndexPlus1|do
-		local frameIndex = frameIndexPlus1 - 1
-		frameIndex += offsetInSheet
-		local tx = frameIndex & 0xf
-		local ty = frameIndex >> 4
-		local u = tx << 1
-		local v = ty * 3
-		local spriteIndex = u | v << 5 | sheetIndex << 10
-		return {
-			spriteIndex = spriteIndex,
-			spriteWidth = 2,
-			spriteHeight = 3,
-		}, name
-	end):setmetatable(nil)
-
-	local seqs = table.union({}, charSeqs)
-	-- while I'm here, how about some sequences for single-frames
-	-- how else should I specify to use these?
-	for frameIndexPlus1,frameName in ipairs(charFrameNames) do
-		local frameIndex = frameIndexPlus1 - 1
-		seqs['frame'..frameIndex]  = {
-			range(numAngles):mapi(|| {frame=frameName}):setmetatable(SeqFrame),
-		}
-	end
-
-	local anim = {
-		name = name,
-		frames = frames,
-		seqs = seqs,
-	}
-	anim.frame0 = anim.frames!.standd
-	anim.seq0 = anim.seqs!.stand
-	return anim
-end
-
-local anims
 do
-	local i = 0
-	-- +:= returns the value *after* increment
-	-- do I need to introduce ++i and i++ operators?
-	local inc = |d| do
-		local oldi = i
-		i += d
-		return oldi, d
-	end
-	anims = {
-		-- sheet 0
-		buildCharAnim('terra', inc(40)),
-		buildCharAnim('locke', inc(40)),	-- in 8x8 tiles, 16 tiles right, 6 tiles down
-		buildCharAnim('cyan', inc(40)),
-		buildCharAnim('shadow', inc(40)),
-		-- sheet 1
-		buildCharAnim('edgar', inc(40)),
-		buildCharAnim('sabin', inc(40)),
-		buildCharAnim('celes', inc(40)),
-		buildCharAnim('strago', inc(40)),
-		-- sheet 2
-		buildCharAnim('relm', inc(40)),
-		buildCharAnim('setzer', inc(40)),
-		buildCharAnim('mog', inc(40)),
-		buildCharAnim('gau', inc(40)),
-		-- sheet 3
-		buildCharAnim('gogo', inc(40)),
-		buildCharAnim('umaro', inc(40)),
-		buildCharAnim('soldier', inc(40)),
-		buildCharAnim('imp', inc(40)),
-		-- sheet 4
-		buildCharAnim('leo', inc(40)),
-		buildCharAnim('banon', inc(40)),
-		buildCharAnim('morphed_terra', inc(40)),
-		buildCharAnim('merchant', inc(40)),
-		-- sheet 5
-		buildCharAnim('ghost', inc(40)),
-		buildCharAnim('kefka', inc(40)),
-		buildCharAnim('gestahl', inc(9)),
-		buildCharAnim('elder', inc(9)),
-		buildCharAnim('man', inc(9)),
-		buildCharAnim('dog', inc(9)),
-		buildCharAnim('celes_in_dress', inc(9)),
-		buildCharAnim('scholar', inc(9)),
-		buildCharAnim('draco', inc(9)),
-		buildCharAnim('arvis', inc(9)),
-	}
-	i = 6 * 160	-- sheet 6
-	table.append(anims, {
-		buildCharAnim('returner', inc(9)),
-		buildCharAnim('ultros', inc(9)),
-		buildCharAnim('gau_dressed_up', inc(9)),
-		buildCharAnim('hooker', inc(9)),
-		buildCharAnim('figaro_chancellor', inc(9)),
-		buildCharAnim('clyde', inc(9)),
-		buildCharAnim('matron', inc(9)),
-		buildCharAnim('blonde', inc(9)),
-		buildCharAnim('boy', inc(9)),
-		buildCharAnim('girl', inc(9)),
-		buildCharAnim('bird', inc(9)),
-		buildCharAnim('brunette', inc(9)),
-		buildCharAnim('woman', inc(9)),
-		buildCharAnim('opera_impressario', inc(9)),
-		buildCharAnim('elder_esper', inc(9)),
-		buildCharAnim('madiun', inc(9)),
-		buildCharAnim('seigfreid', inc(9)),
-	})
-	i = 7 * 160	-- sheet 7
-	table.append(anims, {
-		buildCharAnim('cid', inc(9)),
-		buildCharAnim('maduin_or_idk', inc(9)),
-		buildCharAnim('zozo_thief', inc(9)),
-		buildCharAnim('another_madiun_or_idk', inc(9)),
-		buildCharAnim('lone_wolf_or_esper', inc(9)),
-		buildCharAnim('narshe_guard', inc(9)),
-		buildCharAnim('phantom_train_conductor', inc(9)),
-		buildCharAnim('sailor', inc(9)),
-		buildCharAnim('bubbles_the_esper', inc(9)),
-		buildCharAnim('another_lone_wolf', inc(9)),
-		buildCharAnim('dragon', inc(9)),
-		buildCharAnim('fish', inc(9)),
-		buildCharAnim('some_guard', inc(9)),
-		buildCharAnim('daryl', inc(9)),
-		buildCharAnim('hidon_or_chupon', inc(9)),
-		buildCharAnim('emperial_elite_guard', inc(9)),
-		-- 1x animations:
-		buildCharAnim('ramuh', inc(1)),
-		buildCharAnim('riding_returner', inc(1)),
-		buildCharAnim('celes_in_chains', inc(1)),
-		buildCharAnim('gau_dressed_1', inc(1)),
-		buildCharAnim('gau_dressed_2', inc(1)),
-		buildCharAnim('king_doma', inc(1)),
-		buildCharAnim('number_128', inc(1)),
-		buildCharAnim('magi_warrior_1', inc(1)),
-		buildCharAnim('skull_statue', inc(1)),
-		buildCharAnim('ifrit', inc(1)),
-		buildCharAnim('phantom', inc(1)),
-		buildCharAnim('shiva', inc(1)),
-		buildCharAnim('unicorn', inc(1)),
-		buildCharAnim('bismark', inc(1)),
-		buildCharAnim('carbuncl', inc(1)),
-		buildCharAnim('shoat', inc(1)),
-	})
-	i = 8 * 160	-- sheet 8
-	table.append(anims, {
-		buildCharAnim('owzer_1', inc(1)),
-		buildCharAnim('owzer_2', inc(1)),
-		buildCharAnim('blackjack', inc(1)),
-		buildCharAnim('dead_figaro_guard', inc(1)),
-		buildCharAnim('number_024', inc(1)),
-		buildCharAnim('treasure_chest', inc(1)),
-		buildCharAnim('magi_warrior_2', inc(1)),
-		buildCharAnim('atma', inc(1)),
-		buildCharAnim('small_statue', inc(1)),
-		buildCharAnim('flowers', inc(1)),
-		buildCharAnim('envelope', inc(1)),
-		buildCharAnim('plant', inc(1)),
-		buildCharAnim('magicite', inc(1)),
-		buildCharAnim('book', inc(1)),
-		buildCharAnim('baby', inc(1)),
-		buildCharAnim('question_mark', inc(1)),
-		buildCharAnim('exclamation_point', inc(1)),
-		buildCharAnim('slave_crown', inc(1)),
-		buildCharAnim('opera_4t_weight', inc(1)),
-		buildCharAnim('bird_w_bandana', inc(1)),
-		buildCharAnim('eyes_in_dark', inc(1)),
-		buildCharAnim('banadana', inc(1)),
-		buildCharAnim('empty', inc(1)),
-		buildCharAnim('bird_fly_left', inc(1)),
-		buildCharAnim('bird_fly_up', inc(1)),
-		buildCharAnim('big_sparkle', inc(1)),
-		buildCharAnim('multiple_sparkles', inc(1)),
-		buildCharAnim('small_sparkles', inc(1)),
-		buildCharAnim('coin', inc(1)),
-		buildCharAnim('rat', inc(1)),
-		buildCharAnim('turtle', inc(1)),
-		buildCharAnim('small_bird_flying_up', inc(1)),
-		buildCharAnim('save_point', inc(1)),
-		buildCharAnim('flame', inc(1)),
-		buildCharAnim('explosion', inc(1)),
-		buildCharAnim('tentacle_1', inc(1)),
-		buildCharAnim('tentacle_2', inc(1)),
-		buildCharAnim('big_switch', inc(1)),
-		buildCharAnim('floor_switch', inc(1)),
-		buildCharAnim('rock', inc(1)),
-		buildCharAnim('crane_hook_c', inc(1)),
-		buildCharAnim('elevator', inc(1)),
-		buildCharAnim('flying_esper_terra_a1', inc(1)),
-		buildCharAnim('flying_esper_terra_a2', inc(1)),
-		buildCharAnim('ending_terra_c', inc(1)),
-		buildCharAnim('diving_helmet', inc(1)),
-		buildCharAnim("guardian_a", inc(1)),
-		buildCharAnim("guardian_b", inc(1)),
-		buildCharAnim("guardian_c", inc(1)),
-		buildCharAnim("crane_hook_b", inc(1)),
-		buildCharAnim("guardian_d", inc(1)),
-		buildCharAnim("guardian_e", inc(1)),
-		buildCharAnim("guardian_f", inc(1)),
-		buildCharAnim("crane_hook_a", inc(1)),
-		buildCharAnim("magitek_factory_machine", inc(1)),
-		buildCharAnim("gate_a", inc(1)),
-		buildCharAnim("gate_b", inc(1)),
-		buildCharAnim("gate_c", inc(1)),
-		buildCharAnim("air_force", inc(1)),
-		buildCharAnim("leo's_sword", inc(1)),
-		buildCharAnim("magitek_train_car_a", inc(1)),
-		buildCharAnim("magitek_train_car_b", inc(1)),
-		buildCharAnim("magitek_train_car_c", inc(1)),
-		buildCharAnim("magitek_train_car_d", inc(1)),
-		buildCharAnim("crane_a", inc(1)),
-		buildCharAnim("crane_b", inc(1)),
-		buildCharAnim("crane_c", inc(1)),
-		buildCharAnim("chadarnook_a", inc(1)),
-		buildCharAnim("chadarnook_b", inc(1)),
-		buildCharAnim("chadarnook_c", inc(1)),
-		buildCharAnim("falcon_a", inc(1)),
-		buildCharAnim("falcon_b", inc(1)),
-		buildCharAnim("falcon_c", inc(1)),
-		buildCharAnim("flying_esper_terra_b", inc(1)),
-		buildCharAnim("tritoch", inc(1)),
-		buildCharAnim("odin", inc(1)),
-		buildCharAnim("goddess_a", inc(1)),
-		buildCharAnim("doom_a", inc(1)),
-		buildCharAnim("poltergeist_a", inc(1)),
-		buildCharAnim("goddess_b", inc(1)),
-		buildCharAnim("goddess_c", inc(1)),
-		buildCharAnim("doom/poltergeist_b", inc(1)),
-		buildCharAnim("doom/poltergeist_c", inc(1)),
-		buildCharAnim("ending_terra_a", inc(1)),
-		buildCharAnim("ending_terra_b", inc(1)),
-		buildCharAnim("small_bird_flying_left", inc(1)),
-	})
-end
+	local u, v = 0, 0
+	local sheetIndex = 0
+print('reading sheet', sheetIndex)
+	for line in charSpriteAnimDesc:gmatch'[^\n]+' do
+		if line == '_new_sheet_' then
+print('reading sheet', sheetIndex)
+			u, v = 0, 0
+			sheetIndex += 1
+		else
+			local anim = {}
+			anim.frames = {}
+			local firstFrame, firstSeq
+			local maxth = 0
+			for w in line:gmatch'%S+' do
+				if not anim.name then
+					anim.name = w
+print('reading anim', anim.name)
+				else
+					local tw, th = 2, 3
+					if w:sub(1,1) == '+' then
+						tw, th = 2, 2
+						w = w:sub(2)
+					elseif w:sub(1,1) == '*' then
+						tw, th = 4, 4
+						w = w:sub(2)
+					end
 
---[[
-I used the vanilla game's sprite sheet isntead.
-treasure chest sprite is no longer used on generic sheet.
-table.insert(anims, buildStillAnim{
-	name = 'treasure',
-	sprite = (sheetBlobIndexForName!['generic'] << 10) | 2,
-	size = vec2(2,2),
-})
---]]
+					local frame = {
+						spriteIndex = u | (v << 5) | ((sheetIndex + sheetBlobIndexForName['Characters #1']) << 10),
+						spriteWidth = tw,
+						spriteHeight = th,
+					}
+					anim.frames[w] = frame
+					if not firstFrame then firstFrame = frame end
+print('reading frame', w, tw, th)
+					maxth = math.max(maxth, th)
+					u += tw
+					if u >= 32 then
+						u = 0
+						v += maxth
+						maxth = 0
+					end
+				end
+			end
+			anim.seqs = table.union({}, charSeqs)
+			-- while I'm here, how about some sequences for single-frames
+			-- how else should I specify to use these?
+			for frameIndexPlus1,frameName in ipairs(charFrameNames) do
+				if anim.frames[frameName] then
+					local frameIndex = frameIndexPlus1 - 1
+					local seq = {
+						range(numAngles):mapi(|| {frame=frameName}):setmetatable(SeqFrame),
+					}
+					anim.seqs['frame'..frameIndex] = seq
+					if not firstSeq then firstSeq = seq end
+				end
+			end
+			anim.frame0 = anim.frames.standd or firstFrame
+			anim.seq0 = anim.seqs.stand or firstSeq
+			table.insert(anims, anim)
+		end
+	end
+print('done reading sheets')
+end
 
 do
 	local anim = {
