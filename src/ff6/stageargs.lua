@@ -50,9 +50,16 @@ return |stageArgs|do
 					npcs:insert(Entity(so))
 				elseif cl == 'Treasure' then
 					so.standPos = vec3(table.unpack(so.standPos))
-					if so.items then
-						for i=1,#so.items do
-							so.items[i] = items[so.items[i]]
+					local soItems = so.items
+					if soItems then
+						so.items = table()
+						for i,itemName in ipairs(soItems) do
+							local item = items[itemName]
+							if item then
+								so.items:insert(item)
+							else
+								print("!!! WARNING !!! couldn't find item "..tostring(itemName))
+							end
 						end
 					end
 					treasures:insert(Treasure(so))

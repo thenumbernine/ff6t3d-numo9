@@ -309,7 +309,7 @@ figaro_guard walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2 ridi
 darill walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
 chupon walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
 emperor_servant walkd1 standd walkd2 walku1 standu walku2 walkl1 standl walkl2
-ramuh stand1 stand2 stand2
+ramuh stand1 stand2 stand3
 figaro_guard_riding stand1
 celes_chains stand1
 gau_kung_fu stand1
@@ -431,6 +431,7 @@ do
 			sheetIndex += 1
 			maxth = 0
 		else
+			local frameNames = table()
 			local anim = {}
 			anim.frames = {}
 			local firstFrame, firstSeq
@@ -447,6 +448,8 @@ do
 						tw, th = 4, 4
 						w = w:sub(2)
 					end
+
+					frameNames:insert(w)
 
 					local frame = {
 						spriteIndex = u | (v << 5) | ((sheetIndex + sheetBlobIndexForName['Characters #1']) << 10),
@@ -477,6 +480,13 @@ do
 					anim.seqs['frame'..frameIndex] = seq
 					if not firstSeq then firstSeq = seq end
 				end
+			end
+			-- if it's just a simple animated sprite then add the animated sequence
+			-- I think valid for everything except maybe the ramuh sprite, which fits the animated bill but is just 3 distinct frames
+			if anim.name ~= 'ramuh' and frameNames[1] == 'stand1' and #frameNames > 0 then
+				anim.seqs.stand = frameNames:mapi(|frameName|
+					range(numAngles):mapi(|| {frame=frameName}):setmetatable(SeqFrame)
+				)
 			end
 			anim.frame0 = anim.frames.standd or firstFrame
 			anim.seq0 = anim.seqs.stand or firstSeq
