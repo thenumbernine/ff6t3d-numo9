@@ -270,12 +270,19 @@ scene.update = |:|do
 	local t = time()
 	for i,timer in ipairs(eventEnv.timers) do
 		if timer.cb then
-			if timer.endTime <= t then
+			timer.dt = timer.endTime - t
+			if timer.dt <= 0 then
 				eventEnv.clearTimer(i-1)
 				eventEnv.addEventThread(timer.cb)
 			end
 			if timer.mapWin then
-				timer.mapWin.lines[1].text = tostring(math.max(0, timer.endTime - t))
+				local dti = math.floor(timer.dt)
+				if dti ~= timer.lastDti then
+					timer.lastDti = dti
+					local sec = dti % 60
+					local min = math.floor((dti - sec) / 60)
+					timer.mapWin.lines[1].text = ('%d:%02d'):format(min, sec)
+				end
 			end
 		end
 	end

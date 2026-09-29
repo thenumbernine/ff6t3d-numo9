@@ -1160,10 +1160,10 @@ timers = range(4):mapi(|| {})
 -- called when the timer is done.
 -- always same as stopTimer() ?
 clearTimer=|timerIndex|do
-	local t = timers[1+timerIndex]
-	if t then
-		if t.mapWin then
-			t.mapWin:close()
+	local timer = timers[1+timerIndex]
+	if timer then
+		if timer.mapWin then
+			timer.mapWin:close()
 		end
 	end
 	timers[1+timerIndex] = {}
@@ -1182,21 +1182,21 @@ args:
 startTimer=|args|do
 	local timerIndex = args!.timerIndex
 	clearTimer(timerIndex)
-	local t = timers[1+timerIndex]
+	local timer = timers[1+timerIndex]
 	local duration = args!.duration
-	t.duration = duration
-	t.startTime = time()
-	t.endTime = t.startTime + duration / 60
-	t.showInMenu = args.showInMenu
-	t.endsBattle = args.endsBattle
-	t.showInMap = args.showInMap
-	t.pauseInMenu = args.pauseInMenu
-	t.cb = args!.cb
-print('startTimer', table.map(t,|v,k,t|(tostring(k)..'='..tostring(v),#t+1)):concat',')
+	timer.duration = duration
+	timer.startTime = time()
+	timer.endTime = timer.startTime + duration / 60
+	timer.showInMenu = args.showInMenu
+	timer.endsBattle = args.endsBattle
+	timer.showInMap = args.showInMap
+	timer.pauseInMenu = args.pauseInMenu
+	timer.cb = args!.cb
+print('startTimer', table.map(timer,|v,k,t|(tostring(k)..'='..tostring(v),#t+1)):concat',')
 
-	if t.showInMap then
+	if timer.showInMap or timer.showInMenu then
 		local Window = require 'window'
-		t.mapWin = Window{
+		timer.mapWin = Window{
 			client = gameState.client,
 			noInteraction = true,
 			hideCursor = true,

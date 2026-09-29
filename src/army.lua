@@ -135,8 +135,11 @@ Army.closeAllWindows = |:|do
 end
 
 Army.beginBattle = |:,battle|do
+	assert(not self.battle, "army in one battle, can't join another")
 	self.battle = battle
-	self:closeAllWindows()
+
+	self.pushWinStack = self.winstack
+	self.winstack = table()
 
 	local client = self.client
 	local Client = require 'client'
@@ -147,13 +150,18 @@ Army.beginBattle = |:,battle|do
 end
 Army.endBattle = |:|do
 	self.battle = nil
+
 	self.currentEnt = nil
+
 	local client = self.client
 	local Client = require 'client'
 	if Client:isa(client) then
 		self!.battleWin:close()
 		self.battleWin = nil
 	end
+
+	self.winstack = self.pushWinStack
+	self.pushWinStack = nil
 end
 Army.hasLost = |:|do
 	for _,ent in ipairs(self.ents) do
