@@ -134,13 +134,31 @@ end
 
 --------------------------  stage args --------------------------
 
-for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
-	local f = assert((outSrcDir/(mapIndex..'.lua')):open'w')
+local cartDir = path'..'
+local baseDataBlobIndex = 14
 
+--[[ one master file
+local f = assert(cartDir'data14.bin':open'w')
+f:write'-- generated with ff6t3d/scripts/build-stages.lua\n\n'
+f:write'return {\n'
+--]]
+for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
+	--[[ one file per stage - as script
+	local f = assert((outSrcDir/(mapIndex..'.lua')):open'w')
 	f:write'-- generated with ff6t3d/scripts/build-stages.lua\n\n'
+	f:write('return {\n')
+	--]]
+	-- [[ one file per stage - as data
+	local f = assert((cartDir('data'..(baseDataBlobIndex+mapIndex)..'.bin'):open'w'))
+	f:write'-- generated with ff6t3d/scripts/build-stages.lua\n\n'
+	f:write('return {\n')
+	--]]
+
+	-- [[ one master file
+	f:write('{\n')
+	--]]
 
 	-- TODO here include the script-gen for this level
-
 
 	local mapInfo = game.getMap(mapIndex)
 	local layerSizes = mapInfo.layerSizes
@@ -153,10 +171,9 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	if name == '' then name = nil end
 	local ident = table{tostring(mapIndex), name}:concat' - '
 
-	f:write'\n'
-	f:write('-- map ', ident, '\n')
-	f:write('return {\n')
+
 	-- game args:
+	f:write('\t', '-- map ', ident, '\n')
 	f:write('\t', '{\n')
 	f:write('\t\t', 'class = "World",\n')
 	f:write('\t\t', 'name = "generated maps #'..mapIndex..'",\n')
@@ -413,10 +430,19 @@ these are all outside vs inside flags:
 		f:write('\t\t', '},\n')
 		f:write('\t', '},\n')
 	end
-	--f:write'\tend,\n'
-	f:write'}\n'
 
+	-- [[ one file per map
+	f:write'}\n'
 	f:close()
+	--]]
+	--[[ one master file
+	f:write'},\n'
+	--]]
 end
+
+--[[ one master file
+f:write'}\n'
+f:close()
+--]]
 
 print'done'

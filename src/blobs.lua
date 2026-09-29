@@ -1609,6 +1609,7 @@ local dataBlobNameForIndex = {
 	'map1_tileprops',					-- 11 - map1_tileprops uint16_t[256] - WoR's " " " "
 	'map0_layout',						-- 12 - map0_layout uint8_t[256][256] - WoB's 256x256 tile data
 	'map1_layout',						-- 13 - map1_layout uint8_t[256][256] - WoR's " " " "
+	'stageObjs',						-- 14
 }
 local dataBlobIndexForName = table.map(dataBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 
