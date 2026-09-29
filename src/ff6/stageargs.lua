@@ -1,6 +1,9 @@
 return |stageArgs|do
 	local Stage = require 'stage'
 
+	-- generated with ff6t3d/scripts/build-stages.lua
+	setfenv(1, require 'ff6.stage-env')
+
 	for mapIndex=0,414 do
 
 		local spawnObjs = table(require('ff6.stage.'..mapIndex))
@@ -9,12 +12,9 @@ return |stageArgs|do
 		assert.eq(stageArg.class, 'World')
 		stageArg.class = nil
 		stageArg.makeAutogenTilemaps = true
-		stageArg.drawBackground = Stage.drawBackground_black
 		stageArg.voxelmapCullSideFlags = 0
+		stageArg.drawBackground = Stage.drawBackground_black
 		stageArg.onload = |stage|do
-			-- generated with ff6t3d/scripts/build-stages.lua
-			setfenv(1, require 'ff6.stage-env')
-
 			local npcs = table()
 			stage.npcs = npcs
 			local doors = table()
