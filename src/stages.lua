@@ -1354,11 +1354,7 @@ require 'stageargs_tutorial_house'(stageArgs)
 	end
 
 	-- add autogen 2D game levels:
-	for i=0,414 do
-		local autogenStageArgs = require('ff6.stage.'..i)
-		autogenStageArgs.makeAutogenTilemaps = true
-		stageArgs:insert(autogenStageArgs)
-	end
+	require 'ff6.stageargs'(stageArgs)
 end
 
 -- save all indexes
