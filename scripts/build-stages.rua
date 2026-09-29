@@ -145,6 +145,9 @@ f:write'return {\n'
 for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	-- [[ one file per stage - as script
 	local f = assert((outSrcDir/(mapIndex..'.lua')):open'w')
+	f:write'-- codeReadMethod = plain-lua\n'
+	f:write'-- codeSaveMethod = binary-lua\n'
+	f:write'\n'
 	f:write'-- generated with ff6t3d/scripts/build-stages.lua\n\n'
 	f:write('return {\n')
 	--]]
