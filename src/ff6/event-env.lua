@@ -1157,6 +1157,18 @@ end
 
 timers = range(4):mapi(|| {})
 
+-- called when the timer is done.
+-- always same as stopTimer() ?
+clearTimer=|timerIndex|do
+	local t = timers[1+timerIndex]
+	if t then
+		if t.mapWin then
+			t.mapWin:close()
+		end
+	end
+	timers[1+timerIndex] = {}
+end
+
 --[[
 args:
 	cb = callback
@@ -1168,7 +1180,9 @@ args:
 	pauseInMenu = optional bool
 --]]
 startTimer=|args|do
-	local t = timers[1+args!.timerIndex]
+	local timerIndex = args!.timerIndex
+	clearTimer(timerIndex)
+	local t = timers[1+timerIndex]
 	local duration = args!.duration
 	t.duration = duration
 	t.startTime = time()
@@ -1179,13 +1193,26 @@ startTimer=|args|do
 	t.pauseInMenu = args.pauseInMenu
 	t.cb = args!.cb
 print('startTimer', table.map(t,|v,k,t|(tostring(k)..'='..tostring(v),#t+1)):concat',')
+
+	if t.showInMap then
+		local Window = require 'window'
+		t.mapWin = Window{
+			client = gameState.client,
+			noInteraction = true,
+			hideCursor = true,
+			hideBG = true,
+			lines = {''},
+		}
+	end
 end
 
 -- 0-3
 stopTimer=|timerIndex|do
 --print('stopTimer', timerIndex)
-	timers[1+timerIndex] = {}
+	clearTimer(timerIndex)
 end
+
+
 
 local lastWin
 local promptIndex

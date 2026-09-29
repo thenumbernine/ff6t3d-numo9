@@ -269,12 +269,14 @@ end
 scene.update = |:|do
 	local t = time()
 	for i,timer in ipairs(eventEnv.timers) do
-		if timer.cb
-		and timer.endTime <= t
-		then
-			eventEnv.addEventThread(timer.cb)
-			-- clear? or multiple callbacks?
-			eventEnv.timers[i] = {}
+		if timer.cb then
+			if timer.endTime <= t then
+				eventEnv.clearTimer(i-1)
+				eventEnv.addEventThread(timer.cb)
+			end
+			if t.mapWin then
+				t.mapWin.lines[1].text = tostring(math.max(0, timer.endTime - t))
+			end
 		end
 	end
 end
