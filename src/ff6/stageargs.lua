@@ -1,16 +1,9 @@
 return |stageArgs|do
 	local Stage = require 'stage'
 
-	local dataBlobIndexForName = require 'blobs'!.dataBlobIndexForName
-	local dataBlobIndex = dataBlobIndexForName!.stageObjs
-	local savedStageArgs = assert(load(
-		strcpy(
-			blobaddr('data', 14),
-			blobsize('data', 14)
-		)
-	))()
+	for mapIndex=0,414 do
 
-	for mapIndexPlus1,spawnObjs in ipairs(savedStageArgs) do
+		local spawnObjs = table(require('ff6.stage.'..mapIndex))
 		local stageArg = assert(spawnObjs:remove(1))
 		stageArg = table.union({}, stageArg)
 		assert.eq(stageArg.class, 'World')
