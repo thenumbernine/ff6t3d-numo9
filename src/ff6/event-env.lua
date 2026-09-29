@@ -77,7 +77,7 @@ scriptStopUserControl = ||do
 	local client = gameState!.client
 	-- on start thread
 	gameState.userControl = false
-	client.view.manual = true
+	--client.view.manual = true
 	gameState.refreshClientControl()
 	for _,ent in ipairs(client.ents) do
 		-- reset walk speed ...

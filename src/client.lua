@@ -730,22 +730,10 @@ Client.render = |:|do
 		or self.stage
 		or (scene and scene.stage)	-- should I use scene.stage?
 
-	if not view.manual and clientEnt then
-		-- if we're running an event
-		-- and it requested partySetChars() as to who (mid-event) the view should track
-		-- then don't track the clientEnt aka battle-party leader
-		local eventEnv = require 'ff6.event-env'
-		--local gameState = require 'ff6.gamestate'
-		if eventEnv.eventIsRunning()
-		--and gameState.mapPartyChars
-		--and #gameState.mapPartyChars > 0
-		then
-			-- then track the mapPartyChars leader
-			-- this is done in ff6.scene.updateClient
-		else
-			-- do track the leader
-			view.destCenter:set(clientEnt.pos)
-		end
+	if not view.manual
+	and clientEnt
+	then
+		view.destCenter:set(clientEnt.pos)
 	end
 	view:setup()
 

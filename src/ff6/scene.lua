@@ -296,89 +296,31 @@ for _,army in ipairs(gameState.client.armies) do
 	assert.eq(army.client, gameState.client)
 end
 
-	-- [==[ current working
 	local leader, leaderCharIndex, leaderIndexInParty = gameState.getTopChar()
-	-- works for intro terra ledge script, versus the block below puts terra and vicks one tile off
-	if eventEnv.eventIsRunning() then
-		-- manual update view until I do this in client.lua ...
-		-- wait when will the gameState.view not exist?
-		--  only if we are after Client:load() and before scene:startClient() ....
-		if gameState.view then
-			if client.view.manual then
-				-- don't constantly overwrite destCenter if we're in a TileWindow
-				if client.view.manual ~= 'TileWindow' then
-					-- manual means client tracks view-ent
-					client.view.destCenter:set(gameState.view.pos)
-				end
-			elseif leader then
-				-- are we supposed to be tracking someone mid-event?
-				-- btw how often does this reset?
-				-- does it clear after every event or something?
-				client.view.destCenter:set(leader.pos)
-				gameState.view:setStandPos(leader.standPos:unpack())
-				for indexInParty=leaderIndexInParty+1,#gameState.mapPartyChars do
-					local ch = gameState.client.ents[1+gameState.mapPartyChars[indexInParty]]
-					if ch and ch.hidden then
-						ch:setPos(leader.pos)
-					end
-				end
-			--[[ seems adding this ruins a lot of event-script in-party-character movement
-			else
-				-- not-manual means view-ent tracks client?
-				-- (maybe not?)
-				-- (maybe disabling this fixes camera problems in figaro?)
-				local army = client and client.army
-				local leader = army and army.leader
-				if leader then
-					gameState.view:setStandPos(leader.standPos:unpack())
-				end
-			--]]
-			end
-		end
-	else
-		-- not in script? copy the leader's pos to the view pos?
-		-- without this, narshe first time you try to walk thru gate
-		-- and the guard say "who might you be?"
-		-- the cam is messed up without this
-		if client then
-			local army = client.army
-			if army then
-				local leader = army.leader
-				if leader then
-					gameState.view:setStandPos(leader.standPos:unpack())
-				end
-			end
-		end
-	end
-	--]==]
-	--[==[ cleaner?
-	-- but in its current form, intro script puts terra one tile off the ledge of the intro peak
 	if gameState.view then
-		if eventEnv.eventIsRunning() then
-
-			-- if there's hidden ents in the party then they should follow the leader
-			local leader = gameState.mapPartyChars
-			and #gameState.mapPartyChars > 0
-			and gameState.client.ents[1+gameState.mapPartyChars[indexInParty]]
-					if ch and ch.hidden then
-						ch:setPos(leader.pos)
-					end
-				end
+		if client.view.manual then
+			if client.view.manual ~= 'TileWindow' then
+				client.view.destCenter:set(gameState.view.pos)
 			end
-
 		else
-			-- not in script? copy the leader's pos to the view pos?
-			-- without this, narshe first time you try to walk thru gate
-			-- and the guard say "who might you be?"
-			-- the cam is messed up without this
 			local army = client and client.army
 			local leader = army and army.leader
 			if leader then
-				gameState.view:setPos(leader.pos)
+				gameState.view:setStandPos(leader.standPos:unpack())
+
+				if eventEnv.eventIsRunning()
+				-- this breaks with inn
+				--and gameState.userControl
+				then
+					for _,e in ipairs(army.ents) do
+						if e ~= leader then
+							e:setPos(leader.pos)
+						end
+					end
+				end
 			end
 		end
 	end
-	--]==]
 
 	if gameState.shakeEndTime then
 		if gameState.shakeEndTime < time() then
