@@ -54,11 +54,19 @@ mapFlagSet = gameState!.mapFlagSet
 -- or is this saved ever?
 -- var #6 is # dragons left ... thats saved? i think?
 eventVars = range(0,7):mapi(|i| (0, i)):setmetatable(nil)
+
 eventVarCmp = |value, cmp|do
-	-- wait is it returned to the var, or stored somewhere else?
-	if value < cmp then return 1 end
-	if value > cmp then return 2 end
-	return 0
+print('eventVarCmp', value, cmp)
+	for i=0,15 do
+		mapFlagSet(mapFlagIndex.charSwitchFlags+i, false, true)
+	end
+	if value > cmp then
+		mapFlagSet(mapFlagIndex.charSwitchFlags+1, true, true)
+	elseif value < cmp then
+		mapFlagSet(mapFlagIndex.charSwitchFlags+2, true, true)
+	else	-- equal
+		mapFlagSet(mapFlagIndex.charSwitchFlags+0, true, true)
+	end
 end
 
 endScript=||do end-- print'endScript'

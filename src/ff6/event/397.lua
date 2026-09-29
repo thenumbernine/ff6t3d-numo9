@@ -157,45 +157,45 @@ map397_npc0=map397_npc1:=||do
 		end
 		dialog"[CELES]: Granddad, here's a fish! Eat up!\nCID: Oh! Yum…\nChomp, munch, chew…"
 	end
-	eventVars[7] = eventVarCmp(eventVars[7], 256)
+	eventVarCmp(eventVars[7], 256)
 	if mapFlagGet(417) then return _0a5713() end
-	eventVars[7] = eventVarCmp(eventVars[7], 230)
+	eventVarCmp(eventVars[7], 230)
 	if mapFlagGet(417) then
 		--_0a5746
 		dialog"CID: My dear,\nI…feel I'm not going to be around much longer…"
 		return
 	end
-	eventVars[7] = eventVarCmp(eventVars[7], 200)
+	eventVarCmp(eventVars[7], 200)
 	if mapFlagGet(417) then
 		--_0a574a
 		dialog"CID: [CELES], thanks for all you've done for me!"
 		return
 	end
-	eventVars[7] = eventVarCmp(eventVars[7], 160)
+	eventVarCmp(eventVars[7], 160)
 	if mapFlagGet(417) then
 		--_0a574e
 		dialog"CID: Hackack!!\nI feel a little better!"
 		return
 	end
-	eventVars[7] = eventVarCmp(eventVars[7], 120)
+	eventVarCmp(eventVars[7], 120)
 	if mapFlagGet(417) then
 		--_0a5752
 		dialog"CID: Cough…wheeze.\nI can't bear this any longer…"
 		return
 	end
-	eventVars[7] = eventVarCmp(eventVars[7], 90)
+	eventVarCmp(eventVars[7], 90)
 	if mapFlagGet(417) then
 		--_0a5756
 		dialog"CID: I…I'm not long for this cruel new world…"
 		return
 	end
-	eventVars[7] = eventVarCmp(eventVars[7], 60)
+	eventVarCmp(eventVars[7], 60)
 	if mapFlagGet(417) then
 		--_0a575a
 		dialog"CID: My worst nightmare is to think of you alone here on this wretched island…hack…wheeze!!"
 		return
 	end
-	eventVars[7] = eventVarCmp(eventVars[7], 30)
+	eventVarCmp(eventVars[7], 30)
 	if mapFlagGet(417) then
 		--_0a575e
 		dialog"CID: Cough…hack…ACK!!\nWhile I can still talk, I…wheeze…pant…want to thank you…cough!"
@@ -373,7 +373,7 @@ end
 map397_start=||do
 	changeMapPalette(15, 11)
 	if mapFlagGet(438) or mapFlagGet(179) or mapFlagGet(180) then return end
-	eventVars[7] = eventVarCmp(eventVars[7], 30)
+	eventVarCmp(eventVars[7], 30)
 	if not mapFlagGet(417) then
 		mapFlagSet(180, true)
 		return

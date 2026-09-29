@@ -97,7 +97,7 @@ map49_touch18=||do
 	mapFlagSet(728, true)
 end
 map49_touch0=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 0)
+	eventVarCmp(eventVars[0], 0)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -193,7 +193,7 @@ map49_touch0=||do
 	setUserControl(true)
 end
 map49_touch1=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 7)
+	eventVarCmp(eventVars[0], 7)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -289,7 +289,7 @@ map49_touch1=||do
 	setUserControl(true)
 end
 map49_touch2=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 1)
+	eventVarCmp(eventVars[0], 1)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -385,7 +385,7 @@ map49_touch2=||do
 	setUserControl(true)
 end
 map49_touch3=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 3)
+	eventVarCmp(eventVars[0], 3)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -574,7 +574,7 @@ map49_touch4=||do
 	setUserControl(true)
 end
 map49_touch5=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 16)
+	eventVarCmp(eventVars[0], 16)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -670,7 +670,7 @@ map49_touch5=||do
 	setUserControl(true)
 end
 map49_touch6=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 6)
+	eventVarCmp(eventVars[0], 6)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -773,9 +773,9 @@ local _0cde9e=||do
 	setUserControl(true)
 end
 map49_touch7=||do
-	eventVars[1] = eventVarCmp(eventVars[1], 7)
+	eventVarCmp(eventVars[1], 7)
 	if mapFlagGet(416) then
-		eventVars[0] = eventVarCmp(eventVars[0], 21)
+		eventVarCmp(eventVars[0], 21)
 		if mapFlagGet(416) then
 			return _0cde9e()
 		-- else run through _0cde25 and then call _0cde9e
@@ -874,7 +874,7 @@ map49_touch7=||do
 end
 
 map49_touch8=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 4)
+	eventVarCmp(eventVars[0], 4)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -970,7 +970,7 @@ map49_touch8=||do
 	setUserControl(true)
 end
 map49_touch9=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 9)
+	eventVarCmp(eventVars[0], 9)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -1066,7 +1066,7 @@ map49_touch9=||do
 	setUserControl(true)
 end
 map49_touch10=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 18)
+	eventVarCmp(eventVars[0], 18)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -1162,9 +1162,9 @@ map49_touch10=||do
 	setUserControl(true)
 end
 map49_touch11=||do
-	eventVars[1] = eventVarCmp(eventVars[1], 7)
+	eventVarCmp(eventVars[1], 7)
 	if mapFlagGet(416) then
-		eventVars[0] = eventVarCmp(eventVars[0], 8)
+		eventVarCmp(eventVars[0], 8)
 		if mapFlagGet(416) then goto _0ce0d4 end
 	end
 	--_0ce05b
@@ -1355,7 +1355,7 @@ map49_touch12=||do
 	setUserControl(true)
 end
 map49_touch13=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 17)
+	eventVarCmp(eventVars[0], 17)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -1727,9 +1727,9 @@ map49_touch16=||do
 	setUserControl(true)
 end
 map49_touch17=||do
-	eventVars[1] = eventVarCmp(eventVars[1], 7)
+	eventVarCmp(eventVars[1], 7)
 	if mapFlagGet(416) then
-		eventVars[0] = eventVarCmp(eventVars[0], 2)
+		eventVarCmp(eventVars[0], 2)
 		if mapFlagGet(416) then goto _0ce3ec end
 	end
 	--_0ce373

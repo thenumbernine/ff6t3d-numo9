@@ -917,56 +917,56 @@ end
 -- 8 dragons
 -- 34, 170, 232, 335, 354, 315, 408, 368
 _0c1f9f=||do
-	eventVars[6] = eventVarCmp(eventVars[6], 8)
+	eventVarCmp(eventVars[6], 8)
 	if mapFlagGet(416) then
 		dialog("[TAB 7]7 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 		eventVars[6] -= 1
 		return
 	end
 	--_0c1fb1
-	eventVars[6] = eventVarCmp(eventVars[6], 7)
+	eventVarCmp(eventVars[6], 7)
 	if mapFlagGet(416) then
 		dialog("[TAB 7]6 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 		eventVars[6] -= 1
 		return
 	end
 	--_0c1fc3
-	eventVars[6] = eventVarCmp(eventVars[6], 6)
+	eventVarCmp(eventVars[6], 6)
 	if mapFlagGet(416) then
 		dialog("[TAB 7]5 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 		eventVars[6] -= 1
 		return
 	end
 	--_0c1fd5
-	eventVars[6] = eventVarCmp(eventVars[6], 5)
+	eventVarCmp(eventVars[6], 5)
 	if mapFlagGet(416) then
 		dialog("[TAB 7]4 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 		eventVars[6] -= 1
 		return
 	end
 	--_0c1fe7
-	eventVars[6] = eventVarCmp(eventVars[6], 4)
+	eventVarCmp(eventVars[6], 4)
 	if mapFlagGet(416) then
 		dialog("[TAB 7]3 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 		eventVars[6] -= 1
 		return
 	end
 	--_0c1ff9
-	eventVars[6] = eventVarCmp(eventVars[6], 3)
+	eventVarCmp(eventVars[6], 3)
 	if mapFlagGet(416) then
 		dialog("[TAB 7]2 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 		eventVars[6] -= 1
 		return
 	end
 	--_0c200b
-	eventVars[6] = eventVarCmp(eventVars[6], 2)
+	eventVarCmp(eventVars[6], 2)
 	if mapFlagGet(416) then
 		dialog("[TAB 7]1 dragon left.[END]", {hideBG=true,bottomOfScreen=true})
 		eventVars[6] -= 1
 		return
 	end
 	--_0c201d
-	eventVars[6] = eventVarCmp(eventVars[6], 1)
+	eventVarCmp(eventVars[6], 1)
 	if mapFlagGet(416) then
 		dialog("  Defeated all 8 dragons…[CLEAR]    Dragon Seal broken!!", {hideBG=true,bottomOfScreen=true})
 		eventVars[6] -= 1

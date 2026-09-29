@@ -32,7 +32,7 @@ end
 local _0c9254=||do
 	dialog"And this is from the Emperor himself…[CLEAR]\n[TAB 5]Received “Tintinabar.”[END]"
 	giveItem(229)
-	eventVars[0] = eventVarCmp(eventVars[0], 90)
+	eventVarCmp(eventVars[0], 90)
 	charSwitch{
 		{2, _0c926e},
 		{0, _0c9269},
@@ -47,7 +47,7 @@ local _0c923b=||do
 	mapFlagSet(1117, false)
 
 	mapFlagSet(632, true)
-	eventVars[0] = eventVarCmp(eventVars[0], 77)
+	eventVarCmp(eventVars[0], 77)
 	charSwitch{
 		{2, _0c926e},
 		{0, _0c9254},
@@ -59,7 +59,7 @@ local _0c9223=||do
 	dialog"In addition, our troops have also pulled out of Doma."
 	mapFlagSet(1298, false)
 	mapFlagSet(631, true)
-	eventVars[0] = eventVarCmp(eventVars[0], 67)
+	eventVarCmp(eventVars[0], 67)
 	charSwitch{
 		{2, _0c926e},
 		{0, _0c923b},
@@ -1167,7 +1167,7 @@ map250_touch8=||do
 	dialog"Imperial troops have withdrawn from South Figaro."
 	_0ac7f1()
 	mapFlagSet(630, true)
-	eventVars[0] = eventVarCmp(eventVars[0], 50)
+	eventVarCmp(eventVars[0], 50)
 	charSwitch{
 		{2, _0c926e},
 		{0, _0c9223},

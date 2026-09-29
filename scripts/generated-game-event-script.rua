@@ -14771,45 +14771,45 @@ map397_npc0=map397_npc1:=||do
 		end
 		dialog"[CELES]: Granddad, here's a fish! Eat up!\nCID: Oh! Yum…\nChomp, munch, chew…"
 	end
-	eventVars[7] = eventVarCmp(eventVars[7], 256)
+	eventVarCmp(eventVars[7], 256)
 	if mapFlagGet(417) then return _0a5713() end
-	eventVars[7] = eventVarCmp(eventVars[7], 230)
+	eventVarCmp(eventVars[7], 230)
 	if mapFlagGet(417) then
 		--_0a5746
 		dialog"CID: My dear,\nI…feel I'm not going to be around much longer…"
 		return
 	end
-	eventVars[7] = eventVarCmp(eventVars[7], 200)
+	eventVarCmp(eventVars[7], 200)
 	if mapFlagGet(417) then
 		--_0a574a
 		dialog"CID: [CELES], thanks for all you've done for me!"
 		return
 	end
-	eventVars[7] = eventVarCmp(eventVars[7], 160)
+	eventVarCmp(eventVars[7], 160)
 	if mapFlagGet(417) then
 		--_0a574e
 		dialog"CID: Hackack!!\nI feel a little better!"
 		return
 	end
-	eventVars[7] = eventVarCmp(eventVars[7], 120)
+	eventVarCmp(eventVars[7], 120)
 	if mapFlagGet(417) then
 		--_0a5752
 		dialog"CID: Cough…wheeze.\nI can't bear this any longer…"
 		return
 	end
-	eventVars[7] = eventVarCmp(eventVars[7], 90)
+	eventVarCmp(eventVars[7], 90)
 	if mapFlagGet(417) then
 		--_0a5756
 		dialog"CID: I…I'm not long for this cruel new world…"
 		return
 	end
-	eventVars[7] = eventVarCmp(eventVars[7], 60)
+	eventVarCmp(eventVars[7], 60)
 	if mapFlagGet(417) then
 		--_0a575a
 		dialog"CID: My worst nightmare is to think of you alone here on this wretched island…hack…wheeze!!"
 		return
 	end
-	eventVars[7] = eventVarCmp(eventVars[7], 30)
+	eventVarCmp(eventVars[7], 30)
 	if mapFlagGet(417) then
 		--_0a575e
 		dialog"CID: Cough…hack…ACK!!\nWhile I can still talk, I…wheeze…pant…want to thank you…cough!"
@@ -35254,7 +35254,7 @@ map397_start=||do
 	if mapFlagGet(438) then return end
 	if mapFlagGet(179) then return end
 	if mapFlagGet(180) then return end
-	eventVars[7] = eventVarCmp(eventVars[7], 30)
+	eventVarCmp(eventVars[7], 30)
 	if not mapFlagGet(417) then
 		mapFlagSet(180, true)
 		return
@@ -51477,12 +51477,12 @@ map405_touch0=map405_npc0:=||do
 	dialog("I like to eat “Coral”!\nHave any?[CLEAR]Hand over some “Coral”?\n[PROMPT](Sure.)\n[PROMPT](I don't think so.)", {bottomOfScreen=true})
 	callForDialogResult(
 		||do
-			eventVars[7] = eventVarCmp(eventVars[7], 0)
+			eventVarCmp(eventVars[7], 0)
 			charSwitch{
 				{2, _0b711b},
 				{0, _0b711b},
 				{1, ||do
-					eventVars[7] = eventVarCmp(eventVars[7], 21)
+					eventVarCmp(eventVars[7], 21)
 					charSwitch{
 						{2, _0b7127},
 						{0, _0b7127},
@@ -76314,49 +76314,49 @@ map406_touch0=||do
 	setUserControl(true)
 end
 _0c1f9f=||do
-	eventVars[6] = eventVarCmp(eventVars[6], 8)
+	eventVarCmp(eventVars[6], 8)
 	if not mapFlagGet(416) then goto _0c1fb1 end
 	dialog("[TAB 7]7 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 	eventVars[6] -= 1
 end
 ::_0c1fb1::
-eventVars[6] = eventVarCmp(eventVars[6], 7)
+eventVarCmp(eventVars[6], 7)
 if not mapFlagGet(416) then goto _0c1fc3 end
 dialog("[TAB 7]6 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 eventVars[6] -= 1
 end -- return
 ::_0c1fc3::
-eventVars[6] = eventVarCmp(eventVars[6], 6)
+eventVarCmp(eventVars[6], 6)
 if not mapFlagGet(416) then goto _0c1fd5 end
 dialog("[TAB 7]5 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 eventVars[6] -= 1
 return
 ::_0c1fd5::
-eventVars[6] = eventVarCmp(eventVars[6], 5)
+eventVarCmp(eventVars[6], 5)
 if not mapFlagGet(416) then goto _0c1fe7 end
 dialog("[TAB 7]4 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 eventVars[6] -= 1
 return
 ::_0c1fe7::
-eventVars[6] = eventVarCmp(eventVars[6], 4)
+eventVarCmp(eventVars[6], 4)
 if not mapFlagGet(416) then goto _0c1ff9 end
 dialog("[TAB 7]3 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 eventVars[6] -= 1
 return
 ::_0c1ff9::
-eventVars[6] = eventVarCmp(eventVars[6], 3)
+eventVarCmp(eventVars[6], 3)
 if not mapFlagGet(416) then goto _0c200b end
 dialog("[TAB 7]2 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 eventVars[6] -= 1
 return
 ::_0c200b::
-eventVars[6] = eventVarCmp(eventVars[6], 2)
+eventVarCmp(eventVars[6], 2)
 if not mapFlagGet(416) then goto _0c201d end
 dialog("[TAB 7]1 dragon left.[END]", {hideBG=true,bottomOfScreen=true})
 eventVars[6] -= 1
 return
 ::_0c201d::
-eventVars[6] = eventVarCmp(eventVars[6], 1)
+eventVarCmp(eventVars[6], 1)
 if not mapFlagGet(416) then return end
 dialog("  Defeated all 8 dragons…[CLEAR]    Dragon Seal broken!!", {hideBG=true,bottomOfScreen=true})
 eventVars[6] -= 1
@@ -92296,7 +92296,7 @@ map250_touch8=||do
 	dialog"Imperial troops have withdrawn from South Figaro."
 	_0ac7f1()
 	mapFlagSet(630, true)
-	eventVars[0] = eventVarCmp(eventVars[0], 50)
+	eventVarCmp(eventVars[0], 50)
 	charSwitch{
 		{2, _0c926e},
 		{0, _0c9223},
@@ -92307,7 +92307,7 @@ _0c9223=||do
 	dialog"In addition, our troops have also pulled out of Doma."
 	mapFlagSet(1298, false)
 	mapFlagSet(631, true)
-	eventVars[0] = eventVarCmp(eventVars[0], 67)
+	eventVarCmp(eventVars[0], 67)
 	charSwitch{
 		{2, _0c926e},
 		{0, _0c923b},
@@ -92321,7 +92321,7 @@ _0c923b=||do
 	mapFlagSet(1117, false)
 
 	mapFlagSet(632, true)
-	eventVars[0] = eventVarCmp(eventVars[0], 77)
+	eventVarCmp(eventVars[0], 77)
 	charSwitch{
 		{2, _0c926e},
 		{0, _0c9254},
@@ -92331,7 +92331,7 @@ end
 _0c9254=||do
 	dialog"And this is from the Emperor himself…[CLEAR]\n[TAB 5]Received “Tintinabar.”[END]"
 	giveItem(229)
-	eventVars[0] = eventVarCmp(eventVars[0], 90)
+	eventVarCmp(eventVars[0], 90)
 	charSwitch{
 		{2, _0c926e},
 		{0, _0c9269},
@@ -101162,7 +101162,7 @@ map49_touch18=||do
 	mapFlagSet(728, true)
 end
 map49_touch0=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 0)
+	eventVarCmp(eventVars[0], 0)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -101258,7 +101258,7 @@ map49_touch0=||do
 	setUserControl(true)
 end
 map49_touch1=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 7)
+	eventVarCmp(eventVars[0], 7)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -101354,7 +101354,7 @@ map49_touch1=||do
 	setUserControl(true)
 end
 map49_touch2=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 1)
+	eventVarCmp(eventVars[0], 1)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -101450,7 +101450,7 @@ map49_touch2=||do
 	setUserControl(true)
 end
 map49_touch3=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 3)
+	eventVarCmp(eventVars[0], 3)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -101639,7 +101639,7 @@ map49_touch4=||do
 	setUserControl(true)
 end
 map49_touch5=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 16)
+	eventVarCmp(eventVars[0], 16)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -101735,7 +101735,7 @@ map49_touch5=||do
 	setUserControl(true)
 end
 map49_touch6=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 6)
+	eventVarCmp(eventVars[0], 6)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -101832,9 +101832,9 @@ map49_touch6=||do
 	setUserControl(true)
 end
 map49_touch7=||do
-	eventVars[1] = eventVarCmp(eventVars[1], 7)
+	eventVarCmp(eventVars[1], 7)
 	if not mapFlagGet(416) then goto _0cde25 end
-	eventVars[0] = eventVarCmp(eventVars[0], 21)
+	eventVarCmp(eventVars[0], 21)
 	if not mapFlagGet(416) then
 ::_0cde25::
 		if mapFlagGet(437) then return end
@@ -101931,7 +101931,7 @@ map49_touch7=||do
 	setUserControl(true)
 end
 map49_touch8=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 4)
+	eventVarCmp(eventVars[0], 4)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -102027,7 +102027,7 @@ map49_touch8=||do
 	setUserControl(true)
 end
 map49_touch9=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 9)
+	eventVarCmp(eventVars[0], 9)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -102123,7 +102123,7 @@ map49_touch9=||do
 	setUserControl(true)
 end
 map49_touch10=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 18)
+	eventVarCmp(eventVars[0], 18)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -102219,9 +102219,9 @@ map49_touch10=||do
 	setUserControl(true)
 end
 map49_touch11=||do
-	eventVars[1] = eventVarCmp(eventVars[1], 7)
+	eventVarCmp(eventVars[1], 7)
 	if not mapFlagGet(416) then goto _0ce05b end
-	eventVars[0] = eventVarCmp(eventVars[0], 8)
+	eventVarCmp(eventVars[0], 8)
 	if not mapFlagGet(416) then
 ::_0ce05b::
 		if mapFlagGet(437) then return end
@@ -102411,7 +102411,7 @@ map49_touch12=||do
 	setUserControl(true)
 end
 map49_touch13=||do
-	eventVars[0] = eventVarCmp(eventVars[0], 17)
+	eventVarCmp(eventVars[0], 17)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
 		_0ce405()
@@ -102783,9 +102783,9 @@ map49_touch16=||do
 	setUserControl(true)
 end
 map49_touch17=||do
-	eventVars[1] = eventVarCmp(eventVars[1], 7)
+	eventVarCmp(eventVars[1], 7)
 	if not mapFlagGet(416) then goto _0ce373 end
-	eventVars[0] = eventVarCmp(eventVars[0], 2)
+	eventVarCmp(eventVars[0], 2)
 	if not mapFlagGet(416) then
 ::_0ce373::
 		if mapFlagGet(437) then return end
