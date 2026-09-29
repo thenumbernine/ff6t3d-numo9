@@ -274,8 +274,8 @@ scene.update = |:|do
 				eventEnv.clearTimer(i-1)
 				eventEnv.addEventThread(timer.cb)
 			end
-			if t.mapWin then
-				t.mapWin.lines[1].text = tostring(math.max(0, timer.endTime - t))
+			if timer.mapWin then
+				timer.mapWin.lines[1].text = tostring(math.max(0, timer.endTime - t))
 			end
 		end
 	end
