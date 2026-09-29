@@ -24,7 +24,7 @@ end
 
 map175_touch0=||do
 	setMap{mapIndex=2, dir=2, pos={0x53, 0x43}, vehicle=1}
-	vehicleScript{cb=||do
+	vehicleScript{cb=|objIndex|do
 		vehicleMove(36, 14)
 		sleep(3/60)
 		vehicleMove(17, 7)
@@ -37,7 +37,7 @@ end
 
 map175_touch1=||do
 	setMap{mapIndex=2, dir=2, pos={0x1f, 0x21}, vehicle=1}
-	vehicleScript{cb=||do
+	vehicleScript{cb=|objIndex|do
 		vehicleMove(4, 4)
 		sleep(2/60)
 		vehicleMove(48, 16)

@@ -4,7 +4,7 @@ return |env|do setfenv(1, env)
 -- called by 167, 168
 _0a8ae3=||do	-- eventScript
 	setMap{mapIndex=2, dir=2, pos={0x75, 0x78}, vehicle=1}
-	vehicleScript{cb=||do
+	vehicleScript{cb=|objIndex|do
 		miniMapVisible = true
 		changeCameraDir(180)
 		changeMoveDir(180)

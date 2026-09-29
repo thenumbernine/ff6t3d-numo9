@@ -438,7 +438,7 @@ map377_touch0=map377_touch1:=map377_touch2:=||do
 		mapFlagSet(123, true)
 		mapFlagSet(582, false)
 		setMap{mapIndex=0, dir=3, pos={0xa0, 0xbc}, vehicle=1, async=true}
-		vehicleScript{cb=||do
+		vehicleScript{cb=|objIndex|do
 			miniMapVisible = true
 			airshipShowSmoking()
 			changeCameraDir(270)
