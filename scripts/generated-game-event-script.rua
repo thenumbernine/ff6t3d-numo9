@@ -3501,9 +3501,11 @@ KefkasTower=map17_touch0:=||do
 	else
 		dialog"Right.\nWe're going in!"
 		setMap{mapIndex=1, dir=2, pos={0x89, 0xc6}, vehicle=1}
-		airshipSetAlt(32256)
-		vehicleMove(64, 56)
-		airshipSetPos(137, 199)
+		vehicleScript{cb=|objIndex|do
+			airshipSetAlt(32256)
+			vehicleMove(64, 56)
+			airshipSetPos(137, 199)
+		end}
 		setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x0f, 0x08}, noFadeIn=true}
 		setScreenLocked(true)
 		_0ac90b()
@@ -5201,7 +5203,9 @@ FinalBattleEnding=||do
 	hidePyramidObject()
 	mapFlagSet(460, true)
 	setMap{mapIndex=1, dir=0, pos={0x1a, 0x37}, vehicle=1}
-	showLightOfJudgment2()
+	vehicleScript{cb=|objIndex|do
+		showLightOfJudgment2()
+	end}
 	setMap{mapIndex=357, zUpper=true, dir=2, pos={0x0f, 0x11}, noFadeIn=true}
 	shakeScreen(250)
 	changeBackgroundPalette{func=5, color=7, intensity=0, 5, 7}
@@ -5811,7 +5815,9 @@ FinalBattleEnding=||do
 	mapFlagSet(926, true)
 	mapFlagSet(1013, false)
 	setMap{mapIndex=1, dir=0, pos={0x3f, 0x68}, vehicle=1}
-	showLightOfJudgment1()
+	vehicleScript{cb=|objIndex|do
+		showLightOfJudgment1()
+	end}
 	setMap{mapIndex=356, zUpper=true, dir=2, pos={0x0f, 0x02}, noFadeIn=true}
 	_0ac9f3()
 	partySetMap(1, 356)
@@ -12990,31 +12996,33 @@ map301_npc4=||do
 	waitForFade()
 	charSetParty(9, 1)
 	setMap{mapIndex=0, dir=0, pos={0x60, 0x77}, vehicle=1, async=true}
-	miniMapVisible = true
-	objSetVisible(objIndex, false)
-	airshipMoveFwd(800)
-	vehicleMove(44, 24)
-	vehicleMove(36, 24)
-	vehicleMove(52, 24)
-	sleep(16/60)
-	vehicleMove(68, 8)
-	vehicleMove(76, 8)
-	sleep(8/60)
-	vehicleMove(9, 24)
-	vehicleMove(32, 16)
-	sleep(8/60)
-	vehicleMove(72, 16)
-	vehicleMove(80, 32)
-	vehicleMove(64, 32)
-	sleep(16/60)
-	vehicleMove(32, 32)
-	vehicleMove(40, 48)
-	sleep(8/60)
-	vehicleMove(81, 64)
-	sleep(16/60)
-	fadeOut()
-	sleep(2/60)
-	objSetVisible(objIndex, true)
+	vehicleScript{cb=|objIndex|do
+		miniMapVisible = true
+		objSetVisible(objIndex, false)
+		airshipMoveFwd(800)
+		vehicleMove(44, 24)
+		vehicleMove(36, 24)
+		vehicleMove(52, 24)
+		sleep(16/60)
+		vehicleMove(68, 8)
+		vehicleMove(76, 8)
+		sleep(8/60)
+		vehicleMove(9, 24)
+		vehicleMove(32, 16)
+		sleep(8/60)
+		vehicleMove(72, 16)
+		vehicleMove(80, 32)
+		vehicleMove(64, 32)
+		sleep(16/60)
+		vehicleMove(32, 32)
+		vehicleMove(40, 48)
+		sleep(8/60)
+		vehicleMove(81, 64)
+		sleep(16/60)
+		fadeOut()
+		sleep(2/60)
+		objSetVisible(objIndex, true)
+	end}
 	setMap{mapIndex=10, zUpper=true, dir=3, pos={0x08, 0x06}, noFadeIn=true}
 	changeMapPalette(15, 20)
 	setScreenLocked(true)
@@ -13117,23 +13125,25 @@ map301_npc4=||do
 	waitForFade()
 	objWaitFor(48)
 	setMap{mapIndex=0, dir=0, pos={0x60, 0x77}, vehicle=1, async=true}
-	vehicleSetGfx"falcon"
-	airshipMoveFwd(800)
-	vehicleMove(44, 24)
-	vehicleMove(36, 24)
-	vehicleMove(52, 24)
-	sleep(16/60)
-	vehicleMove(68, 8)
-	vehicleMove(76, 8)
-	sleep(8/60)
-	vehicleMove(9, 24)
-	vehicleMove(32, 16)
-	sleep(8/60)
-	vehicleMove(72, 16)
-	vehicleMove(80, 32)
-	vehicleMove(64, 32)
-	fadeOut()
-	sleep(2/60)
+	vehicleScript{cb=|objIndex|do
+		vehicleSetGfx"falcon"
+		airshipMoveFwd(800)
+		vehicleMove(44, 24)
+		vehicleMove(36, 24)
+		vehicleMove(52, 24)
+		sleep(16/60)
+		vehicleMove(68, 8)
+		vehicleMove(76, 8)
+		sleep(8/60)
+		vehicleMove(9, 24)
+		vehicleMove(32, 16)
+		sleep(8/60)
+		vehicleMove(72, 16)
+		vehicleMove(80, 32)
+		vehicleMove(64, 32)
+		fadeOut()
+		sleep(2/60)
+	end}
 	setMap{mapIndex=10, zUpper=true, dir=3, pos={0x0a, 0x06}, noFadeIn=true}
 	changeMapPalette(15, 20)
 	objScript{objIndex=29, cb=|objIndex|do
@@ -13328,9 +13338,11 @@ map301_npc4=||do
 	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-64, vscroll=0}
 	sleep(1)
 	setMap{mapIndex=1, dir=0, pos={0x9e, 0x33}, vehicle=1}
-	unknown_c0(32)
-	changeMoveDir(100)
-	showFalconRiseFromWater()
+	vehicleScript{cb=|objIndex|do
+		unknown_c0(32)
+		changeMoveDir(100)
+		showFalconRiseFromWater()
+	end}
 	setMap{mapIndex=17, zUpper=true, dir=3, pos={0x10, 0x08}, noFadeIn=true}
 	setScreenLocked(true)
 	objScript{objIndex=9, block=true, cb=|objIndex|do
@@ -13392,26 +13404,28 @@ map301_npc4=||do
 	sleep(1/2)
 	dialog"[CELES]: Hey!\nA bird!"
 	setMap{mapIndex=1, dir=0, pos={0x19, 0xa0}, vehicle=1}
-	vehicleSetGfx"bird"
-	airshipSetAlt(32256)
-	changeCameraDir(180)
-	changeMoveDir(180)
-	airshipMoveFwd(800)
-	vehicleMove(16, 16)
-	sleep(24/60)
-	vehicleMove(64, 26)
-	vehicleMove(32, 26)
-	sleep(8/60)
-	vehicleMove(16, 18)
-	sleep(4/60)
-	vehicleMove(18, 2)
-	vehicleMove(80, 6)
-	sleep(4/60)
-	vehicleMove(80, 4)
-	vehicleMove(64, 10)
-	fadeOut()
-	sleep(2/60)
-	miniMapVisible = false
+	vehicleScript{cb=|objIndex|do
+		vehicleSetGfx"bird"
+		airshipSetAlt(32256)
+		changeCameraDir(180)
+		changeMoveDir(180)
+		airshipMoveFwd(800)
+		vehicleMove(16, 16)
+		sleep(24/60)
+		vehicleMove(64, 26)
+		vehicleMove(32, 26)
+		sleep(8/60)
+		vehicleMove(16, 18)
+		sleep(4/60)
+		vehicleMove(18, 2)
+		vehicleMove(80, 6)
+		sleep(4/60)
+		vehicleMove(80, 4)
+		vehicleMove(64, 10)
+		fadeOut()
+		sleep(2/60)
+		miniMapVisible = false
+	end}
 	setMap{mapIndex=11, zUpper=true, dir=3, pos={0x10, 0x08}, noFadeIn=true}
 	objScript{objIndex=9, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 15, 8)
@@ -13472,23 +13486,25 @@ map301_npc4=||do
 	setScreenLocked(false)
 	_0a0159()
 	setMap{mapIndex=1, dir=0, pos={0x19, 0xa0}, vehicle=1, async=true}
-	airshipSetAlt(32256)
-	changeCameraDir(180)
-	changeMoveDir(180)
-	airshipMoveFwd(800)
-	miniMapVisible = false
-	vehicleMove(16, 16)
-	sleep(24/60)
-	vehicleMove(64, 26)
-	vehicleMove(32, 26)
-	sleep(8/60)
-	vehicleMove(16, 18)
-	sleep(4/60)
-	vehicleMove(18, 2)
-	vehicleMove(16, 6)
-	sleep(8/60)
-	vehicleMove(80, 4)
-	vehicleMove(66, 1)
+	vehicleScript{cb=|objIndex|do
+		airshipSetAlt(32256)
+		changeCameraDir(180)
+		changeMoveDir(180)
+		airshipMoveFwd(800)
+		miniMapVisible = false
+		vehicleMove(16, 16)
+		sleep(24/60)
+		vehicleMove(64, 26)
+		vehicleMove(32, 26)
+		sleep(8/60)
+		vehicleMove(16, 18)
+		sleep(4/60)
+		vehicleMove(18, 2)
+		vehicleMove(16, 6)
+		sleep(8/60)
+		vehicleMove(80, 4)
+		vehicleMove(66, 1)
+	end}
 end
 map301_touch0=||do
 	if mapFlagGet(498) then return end
@@ -14365,11 +14381,13 @@ _0a48d6=||do
 	end}
 	sleep(1/4)
 	setMap{mapIndex=0, dir=0, pos={0x60, 0x77}, vehicle=1}
-	showLightOfJudgment3()
-	setMap{mapIndex=3, zUpper=true, dir=2, pos={0x08, 0x10}}
-	shakeScreen(248)
-	fadeOutSong(240)
-	cutscene'world of ruin'
+	vehicleScript{cb=|objIndex|do
+		showLightOfJudgment3()
+		setMap{mapIndex=3, zUpper=true, dir=2, pos={0x08, 0x10}}
+		shakeScreen(248)
+		fadeOutSong(240)
+		cutscene'world of ruin'
+	end}
 	setMap{mapIndex=3, zUpper=true, dir=2, pos={0x08, 0x10}, noFadeIn=true, async=true}
 	dialog("\n[TAB 5]On that day, [PAUSE]the world\n[TAB 5]was changed forever… [SLEEP 32][KEYPRESS][END]CI", {async=true,hideBG=true})
 	sleep(8/4)
@@ -14385,13 +14403,15 @@ _0a48d6=||do
 	charSetParty(0, 0)
 	deleteObj(0)
 	setMap{mapIndex=1, dir=0, pos={0x4a, 0x16}, vehicle=1, async=true}
-	objSetVisible(objIndex, false)
-	miniMapVisible = true
-	airshipSetAlt(32256)
-	changeMoveDir(30)
-	airshipMoveFwd(150)
-	sleep(255/60)
-	sleep(48/60)
+	vehicleScript{cb=|objIndex|do
+		objSetVisible(objIndex, false)
+		miniMapVisible = true
+		airshipSetAlt(32256)
+		changeMoveDir(30)
+		airshipMoveFwd(150)
+		sleep(255/60)
+		sleep(48/60)
+	end}
 	setMap{mapIndex=398, zUpper=true, dir=2, pos={0x07, 0x07}, noFadeIn=true}
 	fadeOutSong(32)
 	fadeIn(4)
@@ -15148,17 +15168,19 @@ map397_npc3=||do
 	objSetSolid(49, true)
 	objSetVehicle(6, 0, false)
 	setMap{mapIndex=1, dir=1, pos={0x4b, 0xf5}, vehicle=1}
-	objSetVisible(objIndex, false)
-	miniMapVisible = true
-	vehicleMove(32, 48)
-	unknown_c0(32)
-	changeCameraDir(0)
-	changeMoveDir(290)
-	airshipMoveFwd(180)
-	sleep(240/60)
-	changeMoveDir(300)
-	sleep(192/60)
-	vehicleMove(64, 48)
+	vehicleScript{cb=|objIndex|do
+		objSetVisible(objIndex, false)
+		miniMapVisible = true
+		vehicleMove(32, 48)
+		unknown_c0(32)
+		changeCameraDir(0)
+		changeMoveDir(290)
+		airshipMoveFwd(180)
+		sleep(240/60)
+		changeMoveDir(300)
+		sleep(192/60)
+		vehicleMove(64, 48)
+	end}
 	setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x08}, noFadeIn=true}
 	fadeOutSong(64)
 	waitForSPC(3)
@@ -15549,13 +15571,15 @@ FloatingIslandCinematic=map3_touch1:=||do
 	deleteObj(9)
 	spcInterrupt(0xa03082)
 	setMap{mapIndex=0, dir=0, pos={0xb4, 0xd8}, vehicle=1, async=true}
-	objSetVisible(objIndex, false)
-	miniMapVisible = true
-	airshipSetAlt(32256)
-	unknown_c0(32)
-	changeCameraDir(20)
-	airshipMoveFwd(120)
-	sleep(112/60)
+	vehicleScript{cb=|objIndex|do
+		objSetVisible(objIndex, false)
+		miniMapVisible = true
+		airshipSetAlt(32256)
+		unknown_c0(32)
+		changeCameraDir(20)
+		airshipMoveFwd(120)
+		sleep(112/60)
+	end}
 	setMap{mapIndex=395, zUpper=true, dir=2, pos={0x08, 0x07}, noFadeIn=true}
 	spcInterrupt(0x003082)
 	fadeIn()
@@ -15785,15 +15809,17 @@ FloatingIslandCinematic=map3_touch1:=||do
 	setUserControl(false)
 	mapFlagSet(582, true)
 	setMap{mapIndex=0, dir=0, pos={0xf9, 0x7e}, vehicle=1, async=true}
-	vehicleMove(48, 64)
-	vehicleMove(32, 16)
-	sleep(8/60)
-	vehicleMove(4, 1)
-	sleep(1/60)
-	vehicleMove(4, 1)
-	sleep(1/60)
-	vehicleMove(4, 1)
-	sleep(8/60)
+	vehicleScript{cb=|objIndex|do
+		vehicleMove(48, 64)
+		vehicleMove(32, 16)
+		sleep(8/60)
+		vehicleMove(4, 1)
+		sleep(1/60)
+		vehicleMove(4, 1)
+		sleep(1/60)
+		vehicleMove(4, 1)
+		sleep(8/60)
+	end}
 	setMap{mapIndex=6, setParentMap=true, zUpper=true, dir=2, pos={0x10, 0x06}, useStartEvent=true}
 	sleep(1/2)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -16808,7 +16834,9 @@ mapFlagSet(264, true)
 mapFlagSet(222, false)
 PartyHideAllExceptLeaderAndGiveUserControl()
 setMap{mapIndex=0, dir=2, pos={0x41, 0x4d}, vehicle=2, async=true}
-miniMapVisible = false
+vehicleScript{cb=|objIndex|do
+	miniMapVisible = false
+end}
 end -- return
 _0a652b=||do
 	setMapLayer{layer=1, x=21, y=19, w=16, h=13, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, refresh=true}
@@ -25423,9 +25451,11 @@ map218_npc12=||do
 		battleFlagSet(66, true)
 		_0c6928()
 		setMap{mapIndex=0, dir=0, pos={0x16, 0x5e}, vehicle=1, async=true}
-		vehicleMove(32, 64)
-		fadeOut()
-		sleep(2/60)
+		vehicleScript{cb=|objIndex|do
+			vehicleMove(32, 64)
+			fadeOut()
+			sleep(2/60)
+		end}
 	else
 		objScript{objIndex=28, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 2)
@@ -35415,7 +35445,9 @@ _0af579=||do
 			waitForFade()
 			setScreenLocked(false)
 			setMap{mapIndex=0, dir=0, pos={0xb4, 0xd8}, vehicle=1, async=true}
-			vehicleMove(36, 96)
+			vehicleScript{cb=|objIndex|do
+				vehicleMove(36, 96)
+			end}
 			setMap{mapIndex=10, zUpper=true, dir=3, pos={0x0e, 0x06}}
 			objSetSolid(49, false)
 			objSetSolid(16, false)
@@ -42671,9 +42703,11 @@ _0b22bb=||do
 	mapFlagSet(460, true)
 	setParentMap{mapIndex=0, dir=2, pos={137, 203}}
 	setMap{mapIndex=0, dir=2, pos={0x8c, 0xcb}, vehicle=1, async=true}
-	airshipSetPos(137, 202)
-	showVectorApproach()
-	mapFlagSet(460, false)
+	vehicleScript{cb=|objIndex|do
+		airshipSetPos(137, 202)
+		showVectorApproach()
+		mapFlagSet(460, false)
+	end}
 	setMap{mapIndex=0, dir=2, pos={0x89, 0xcb}, async=true}
 	endScript()
 end
@@ -51659,7 +51693,9 @@ map405_npc3=||do
 	objSetSolid(20, true)
 	setScreenLocked(false)
 	setMap{mapIndex=1, dir=0, pos={0xfb, 0xe7}, vehicle=1, async=true}
-	airshipSetPos(250, 231)
+	vehicleScript{cb=|objIndex|do
+		airshipSetPos(250, 231)
+	end}
 	setMap{mapIndex=349, setParentMap=true, zUpper=true, dir=0, pos={0x3f, 0x0c}, noFadeIn=true}
 	mapFlagSet(460, false)
 	playSong(42)
@@ -52089,17 +52125,19 @@ map340_npc18=map344_npc6:=||do
 			fadeOut(4)
 			waitForFade()
 			setMap{mapIndex=1, dir=2, pos={0xcb, 0x60}, vehicle=1, async=true}
-			objSetVisible(objIndex, false)
-			miniMapVisible = false
-			changeCameraDir(330)
-			changeMoveDir(330)
-			vehicleMove(32, 48)
-			sleep(8/60)
-			vehicleMove(4, 16)
-			sleep(48/60)
-			vehicleMove(2, 32)
-			vehicleMove(8, 48)
-			sleep(32/60)
+			vehicleScript{cb=|objIndex|do
+				objSetVisible(objIndex, false)
+				miniMapVisible = false
+				changeCameraDir(330)
+				changeMoveDir(330)
+				vehicleMove(32, 48)
+				sleep(8/60)
+				vehicleMove(4, 16)
+				sleep(48/60)
+				vehicleMove(2, 32)
+				vehicleMove(8, 48)
+				sleep(32/60)
+			end}
 			setMap{mapIndex=344, zUpper=true, dir=0, pos={0x0a, 0x16}, noFadeIn=true, useStartEvent=true}
 			fadeIn(4)
 			waitForFade()
@@ -52833,30 +52871,32 @@ map353_touch3=||do
 	end
 
 	setMap{mapIndex=1, dir=1, pos={0xcf, 0x5c}, vehicle=1, async=true}
-	miniMapVisible = true
-	changeCameraDir(40)
-	changeMoveDir(40)
-	sleep(5/60)
-	vehicleMove(40, 64)
-	sleep(6/60)
-	vehicleMove(4, 64)
-	sleep(24/60)
-	vehicleMove(76, 16)
-	vehicleMove(12, 16)
-	sleep(43/60)
-	vehicleMove(8, 23)
-	vehicleMove(2, 5)
-	sleep(10/60)
-	vehicleMove(2, 2)
-	vehicleMove(8, 8)
-	sleep(5/60)
-	vehicleMove(74, 32)
-	sleep(11/60)
-	fadeOut()
-	sleep(4/60)
-	setMap{mapIndex=1, dir=0, pos={0xfb, 0xe7}, vehicle=1, async=true}
-	airshipSetPos(250, 231)
-	miniMapVisible = false
+	vehicleScript{cb=|objIndex|do
+		miniMapVisible = true
+		changeCameraDir(40)
+		changeMoveDir(40)
+		sleep(5/60)
+		vehicleMove(40, 64)
+		sleep(6/60)
+		vehicleMove(4, 64)
+		sleep(24/60)
+		vehicleMove(76, 16)
+		vehicleMove(12, 16)
+		sleep(43/60)
+		vehicleMove(8, 23)
+		vehicleMove(2, 5)
+		sleep(10/60)
+		vehicleMove(2, 2)
+		vehicleMove(8, 8)
+		sleep(5/60)
+		vehicleMove(74, 32)
+		sleep(11/60)
+		fadeOut()
+		sleep(4/60)
+		setMap{mapIndex=1, dir=0, pos={0xfb, 0xe7}, vehicle=1, async=true}
+		airshipSetPos(250, 231)
+		miniMapVisible = false
+	end}
 	setMap{mapIndex=349, setParentMap=true, zUpper=true, dir=2, pos={0x3f, 0x0d}, noFadeIn=true}
 	fadeOutSong(64)
 	waitForSPC(3)
@@ -71897,30 +71937,32 @@ map341_npc17=||do
 	_0b3f08()
 	eventBattle{eventBattleOptionsIndex=105, background=63, noSound=true, noBlur=true}
 	setMap{mapIndex=0, dir=2, pos={0xb5, 0xc5}, vehicle=1, async=true}
-	objSetVisible(objIndex, false)
-	miniMapVisible = true
-	changeCameraDir(180)
-	changeMoveDir(180)
-	vehicleMove(32, 48)
-	sleep(3/60)
-	vehicleMove(8, 32)
-	sleep(8/60)
-	vehicleMove(4, 32)
-	sleep(16/60)
-	vehicleMove(64, 48)
-	vehicleMove(8, 88)
-	sleep(16/60)
-	vehicleMove(32, 80)
-	sleep(17/60)
-	vehicleMove(16, 32)
-	sleep(5/60)
-	vehicleMove(64, 80)
-	vehicleMove(2, 16)
-	sleep(5/60)
-	vehicleMove(32, 64)
-	vehicleMove(8, 16)
-	vehicleMove(4, 2)
-	vehicleMove(64, 48)
+	vehicleScript{cb=|objIndex|do
+		objSetVisible(objIndex, false)
+		miniMapVisible = true
+		changeCameraDir(180)
+		changeMoveDir(180)
+		vehicleMove(32, 48)
+		sleep(3/60)
+		vehicleMove(8, 32)
+		sleep(8/60)
+		vehicleMove(4, 32)
+		sleep(16/60)
+		vehicleMove(64, 48)
+		vehicleMove(8, 88)
+		sleep(16/60)
+		vehicleMove(32, 80)
+		sleep(17/60)
+		vehicleMove(16, 32)
+		sleep(5/60)
+		vehicleMove(64, 80)
+		vehicleMove(2, 16)
+		sleep(5/60)
+		vehicleMove(32, 64)
+		vehicleMove(8, 16)
+		vehicleMove(4, 2)
+		vehicleMove(64, 48)
+	end}
 	setMap{mapIndex=341, zUpper=true, dir=2, pos={0x18, 0x13}, noFadeIn=true, useStartEvent=true}
 	objSetVisible(29, false)
 	objSetVisible(30, false)
@@ -72787,14 +72829,16 @@ map341_npc17=||do
 	playSong(29)
 	mapFlagSet(460, true)
 	setMap{mapIndex=0, dir=1, pos={0xd3, 0xaa}, vehicle=1, async=true}
-	vehicleMove(4, 15)
-	sleep(5/60)
-	vehicleMove(8, 18)
-	sleep(43/60)
-	vehicleMove(2, 15)
-	sleep(2/60)
-	fadeOut()
-	sleep(2/60)
+	vehicleScript{cb=|objIndex|do
+		vehicleMove(4, 15)
+		sleep(5/60)
+		vehicleMove(8, 18)
+		sleep(43/60)
+		vehicleMove(2, 15)
+		sleep(2/60)
+		fadeOut()
+		sleep(2/60)
+	end}
 	setMap{mapIndex=340, zUpper=true, dir=2, pos={0x16, 0x1c}, noFadeIn=true, useStartEvent=true}
 	setScreenLocked(true)
 	mapFlagSet(460, false)
@@ -78560,7 +78604,9 @@ map313_touch20=||do
 	objSetVisible(6, false)
 	sortObjects()
 	setMap{mapIndex=1, dir=0, pos={0x26, 0x2e}, vehicle=1, async=true}
-	airshipSetPos(38, 48)
+	vehicleScript{cb=|objIndex|do
+		airshipSetPos(38, 48)
+	end}
 	setMap{mapIndex=189, setParentMap=true, zUpper=true, dir=2, pos={0x1a, 0x06}, noFadeIn=true}
 	setMapLayer{layer=1, x=26, y=6, w=1, h=2, data={4, 20}, refresh=true}
 	updateParty()
@@ -80084,26 +80130,28 @@ map191_npc5=||do
 	end}
 	mapFlagSet(460, true)
 	setMap{mapIndex=1, dir=0, pos={0x26, 0x30}, vehicle=1, async=true}
-	objSetVisible(objIndex, false)
-	airshipSetAlt(32256)
-	unknown_c0(32)
-	changeCameraDir(0)
-	changeMoveDir(90)
-	sleep(16/60)
-	airshipMoveFwd(256)
-	sleep(8/60)
-	changeMoveDir(130)
-	sleep(48/60)
-	airshipMoveFwd(0)
-	sleep(4/60)
-	changeMoveDir(0)
-	airshipMoveFwd(96)
-	vehicleMove(64, 32)
-	sleep(8/60)
-	airshipMoveFwd(0)
-	sleep(20/60)
-	fadeOut()
-	sleep(6/60)
+	vehicleScript{cb=|objIndex|do
+		objSetVisible(objIndex, false)
+		airshipSetAlt(32256)
+		unknown_c0(32)
+		changeCameraDir(0)
+		changeMoveDir(90)
+		sleep(16/60)
+		airshipMoveFwd(256)
+		sleep(8/60)
+		changeMoveDir(130)
+		sleep(48/60)
+		airshipMoveFwd(0)
+		sleep(4/60)
+		changeMoveDir(0)
+		airshipMoveFwd(96)
+		vehicleMove(64, 32)
+		sleep(8/60)
+		airshipMoveFwd(0)
+		sleep(20/60)
+		fadeOut()
+		sleep(6/60)
+	end}
 	setMap{mapIndex=189, zUpper=true, dir=2, pos={0x10, 0x19}, noFadeIn=true, useStartEvent=true}
 	playSong(52)
 	mapFlagSet(460, false)
@@ -80436,25 +80484,27 @@ map284_npc17=||do
 	mapFlagSet(460, true)
 	playSong(57)
 	setMap{mapIndex=1, dir=0, pos={0x45, 0xb8}, vehicle=1, async=true}
-	vehicleSetGfx"bird"
-	vehicleMove(48, 238)
-	sleep(16/60)
-	airshipMoveFwd(640)
-	vehicleMove(32, 96)
-	vehicleMove(8, 16)
-	vehicleMove(32, 16)
-	vehicleMove(8, 16)
-	vehicleMove(32, 144)
-	vehicleMove(32, 144)
-	vehicleMove(8, 34)
-	vehicleMove(32, 180)
-	airshipMoveFwd(768)
-	vehicleMove(16, 128)
-	airshipMoveFwd(0)
-	vehicleMove(80, 112)
-	sleep(8/60)
-	fadeOut()
-	sleep(6/60)
+	vehicleScript{cb=|objIndex|do
+		vehicleSetGfx"bird"
+		vehicleMove(48, 238)
+		sleep(16/60)
+		airshipMoveFwd(640)
+		vehicleMove(32, 96)
+		vehicleMove(8, 16)
+		vehicleMove(32, 16)
+		vehicleMove(8, 16)
+		vehicleMove(32, 144)
+		vehicleMove(32, 144)
+		vehicleMove(8, 34)
+		vehicleMove(32, 180)
+		airshipMoveFwd(768)
+		vehicleMove(16, 128)
+		airshipMoveFwd(0)
+		vehicleMove(80, 112)
+		sleep(8/60)
+		fadeOut()
+		sleep(6/60)
+	end}
 	setMap{mapIndex=284, zUpper=true, dir=3, pos={0x17, 0x0a}, noFadeIn=true, useStartEvent=true}
 	mapFlagSet(460, false)
 	playSong(52)
@@ -85768,11 +85818,13 @@ map284_npc2=||do
 				sleep(1/2)
 				mapFlagSet(460, true)
 				setMap{mapIndex=1, dir=0, pos={0x73, 0x24}, vehicle=1}
-				objSetVisible(objIndex, false)
-				vehicleMove(32, 64)
-				sleep(64/60)
-				fadeOut()
-				sleep(2/60)
+				vehicleScript{cb=|objIndex|do
+					objSetVisible(objIndex, false)
+					vehicleMove(32, 64)
+					sleep(64/60)
+					fadeOut()
+					sleep(2/60)
+				end}
 				setMap{mapIndex=284, zUpper=true, dir=0, pos={0x0e, 0x0a}, noFadeIn=true, useStartEvent=true}
 				updateParty()
 				objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -85787,11 +85839,13 @@ map284_npc2=||do
 				sleep(1/2)
 				mapFlagSet(460, true)
 				setMap{mapIndex=1, dir=0, pos={0xcf, 0x5c}, vehicle=1}
-				objSetVisible(objIndex, false)
-				vehicleMove(32, 64)
-				sleep(64/60)
-				fadeOut()
-				sleep(2/60)
+				vehicleScript{cb=|objIndex|do
+					objSetVisible(objIndex, false)
+					vehicleMove(32, 64)
+					sleep(64/60)
+					fadeOut()
+					sleep(2/60)
+				end}
 				setMap{mapIndex=284, zUpper=true, dir=0, pos={0x0e, 0x0a}, noFadeIn=true, useStartEvent=true}
 				updateParty()
 				objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -85806,11 +85860,13 @@ map284_npc2=||do
 				sleep(1/2)
 				mapFlagSet(460, true)
 				setMap{mapIndex=1, dir=0, pos={0xab, 0x4e}, vehicle=1}
-				objSetVisible(objIndex, false)
-				vehicleMove(32, 64)
-				sleep(64/60)
-				fadeOut()
-				sleep(2/60)
+				vehicleScript{cb=|objIndex|do
+					objSetVisible(objIndex, false)
+					vehicleMove(32, 64)
+					sleep(64/60)
+					fadeOut()
+					sleep(2/60)
+				end}
 				setMap{mapIndex=284, zUpper=true, dir=0, pos={0x0e, 0x0a}, noFadeIn=true, useStartEvent=true}
 				updateParty()
 				objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -86128,40 +86184,42 @@ map157_npc7=||do
 end
 _0c66f5=||do
 	setMap{mapIndex=0, dir=0, pos={0xd5, 0x95}, vehicle=1}
-	objSetVisible(objIndex, false)
-	airshipSetAlt(32256)
-	unknown_c0(32)
-	changeCameraDir(0)
-	changeMoveDir(180)
-	sleep(16/60)
-	airshipMoveFwd(256)
-	sleep(32/60)
-	airshipMoveFwd(1024)
-	changeMoveDir(80)
-	sleep(28/60)
-	changeMoveDir(60)
-	sleep(16/60)
-	changeMoveDir(30)
-	sleep(16/60)
-	changeMoveDir(5)
-	sleep(52/60)
-	changeMoveDir(80)
-	sleep(8/60)
-	changeMoveDir(70)
-	sleep(8/60)
-	airshipMoveFwd(768)
-	changeMoveDir(80)
-	sleep(16/60)
-	airshipMoveFwd(0)
-	sleep(4/60)
-	changeMoveDir(0)
-	airshipMoveFwd(96)
-	vehicleMove(64, 32)
-	sleep(8/60)
-	airshipMoveFwd(0)
-	sleep(20/60)
-	fadeOut()
-	sleep(6/60)
+	vehicleScript{cb=|objIndex|do
+		objSetVisible(objIndex, false)
+		airshipSetAlt(32256)
+		unknown_c0(32)
+		changeCameraDir(0)
+		changeMoveDir(180)
+		sleep(16/60)
+		airshipMoveFwd(256)
+		sleep(32/60)
+		airshipMoveFwd(1024)
+		changeMoveDir(80)
+		sleep(28/60)
+		changeMoveDir(60)
+		sleep(16/60)
+		changeMoveDir(30)
+		sleep(16/60)
+		changeMoveDir(5)
+		sleep(52/60)
+		changeMoveDir(80)
+		sleep(8/60)
+		changeMoveDir(70)
+		sleep(8/60)
+		airshipMoveFwd(768)
+		changeMoveDir(80)
+		sleep(16/60)
+		airshipMoveFwd(0)
+		sleep(4/60)
+		changeMoveDir(0)
+		airshipMoveFwd(96)
+		vehicleMove(64, 32)
+		sleep(8/60)
+		airshipMoveFwd(0)
+		sleep(20/60)
+		fadeOut()
+		sleep(6/60)
+	end}
 	setMap{mapIndex=157, zUpper=true, dir=0, pos={0x16, 0x12}, useStartEvent=true}
 end
 map157_npc10=||do
@@ -90269,12 +90327,14 @@ _0c818c=||do
 	mapFlagSet(460, true)
 	playSong(53)
 	setMap{mapIndex=0, dir=0, pos={0x79, 0xbc}, vehicle=1, async=true}
-	vehicleMove(41, 72)
-	vehicleMove(36, 32)
-	vehicleMove(72, 32)
-	vehicleMove(80, 32)
-	vehicleMove(48, 32)
-	sleep(16/60)
+	vehicleScript{cb=|objIndex|do
+		vehicleMove(41, 72)
+		vehicleMove(36, 32)
+		vehicleMove(72, 32)
+		vehicleMove(80, 32)
+		vehicleMove(48, 32)
+		sleep(16/60)
+	end}
 	setMap{mapIndex=6, zUpper=true, dir=3, pos={0x0f, 0x06}, noFadeIn=true}
 	SetPartyForCharFlag()
 	objSetVisible(9, true)
@@ -90320,22 +90380,24 @@ _0c818c=||do
 	waitForFade()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setMap{mapIndex=0, dir=0, pos={0x60, 0xa2}, vehicle=1, async=true}
-	vehicleMove(52, 24)
-	sleep(8/60)
-	vehicleMove(8, 24)
-	sleep(8/60)
-	vehicleMove(16, 16)
-	sleep(16/60)
-	vehicleMove(36, 16)
-	sleep(10/60)
-	vehicleMove(50, 4)
-	vehicleMove(16, 88)
-	vehicleMove(2, 6)
-	sleep(16/60)
-	vehicleMove(80, 48)
-	vehicleMove(83, 32)
-	sleep(8/60)
-	airshipSetPos(22, 90)
+	vehicleScript{cb=|objIndex|do
+		vehicleMove(52, 24)
+		sleep(8/60)
+		vehicleMove(8, 24)
+		sleep(8/60)
+		vehicleMove(16, 16)
+		sleep(16/60)
+		vehicleMove(36, 16)
+		sleep(10/60)
+		vehicleMove(50, 4)
+		vehicleMove(16, 88)
+		vehicleMove(2, 6)
+		sleep(16/60)
+		vehicleMove(80, 48)
+		vehicleMove(83, 32)
+		sleep(8/60)
+		airshipSetPos(22, 90)
+	end}
 	setMap{mapIndex=226, setParentMap=true, zUpper=true, dir=0, pos={0x52, 0x25}, noFadeIn=true}
 	setCharSwitchFlags(0xe1)
 	if mapFlagGet(427) then
@@ -97853,23 +97915,25 @@ mapFlagSet(1672, false)
 mapFlagSet(460, true)
 playSong(57)
 setMap{mapIndex=0, dir=0, pos={0x54, 0x22}, vehicle=1, async=true}
-vehicleSetGfx"morphed_terra"
-vehicleMove(41, 88)
-vehicleMove(12, 48)
-vehicleMove(76, 32)
-vehicleMove(44, 16)
-vehicleMove(36, 16)
-vehicleMove(52, 16)
-vehicleMove(84, 16)
-vehicleMove(73, 36)
-vehicleMove(64, 160)
-vehicleMove(36, 48)
-vehicleMove(52, 64)
-vehicleMove(84, 48)
-vehicleMove(73, 96)
-vehicleMove(64, 128)
-fadeOut()
-sleep(6/60)
+vehicleScript{cb=|objIndex|do
+	vehicleSetGfx"morphed_terra"
+	vehicleMove(41, 88)
+	vehicleMove(12, 48)
+	vehicleMove(76, 32)
+	vehicleMove(44, 16)
+	vehicleMove(36, 16)
+	vehicleMove(52, 16)
+	vehicleMove(84, 16)
+	vehicleMove(73, 36)
+	vehicleMove(64, 160)
+	vehicleMove(36, 48)
+	vehicleMove(52, 64)
+	vehicleMove(84, 48)
+	vehicleMove(73, 96)
+	vehicleMove(64, 128)
+	fadeOut()
+	sleep(6/60)
+end}
 setMap{mapIndex=30, zUpper=true, dir=3, pos={0x3d, 0x1d}, noFadeIn=true, useStartEvent=true}
 fadeOutSong(8)
 mapFlagSet(460, false)

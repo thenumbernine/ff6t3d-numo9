@@ -1215,33 +1215,35 @@ _0a48d6=||do
 	end}
 	sleep(1/4)
 	setMap{mapIndex=0, dir=0, pos={0x60, 0x77}, vehicle=1}
-	showLightOfJudgment3()
-	setMap{mapIndex=3, zUpper=true, dir=2, pos={0x08, 0x10}}
-	shakeScreen(248)
-	fadeOutSong(240)
-	cutscene'world of ruin'
-	setMap{mapIndex=3, zUpper=true, dir=2, pos={0x08, 0x10}, noFadeIn=true, async=true}
-	dialog("\n[TAB 5]On that day, [PAUSE]the world\n[TAB 5]was changed forever… [SLEEP 32][KEYPRESS][END]CI", {async=true,hideBG=true})
-	sleep(8/4)
-	fadeIn(8)
-	sleep(32/4)
-	fadeOut(8)
-	waitForFade()
-	playSong(57, 8)
-	spcInterrupt(0x80ff81)
-	sleep(64/4)
-	createObj(6)
-	charSetParty(6, 1)
-	charSetParty(0, 0)
-	deleteObj(0)
-	setMap{mapIndex=1, dir=0, pos={0x4a, 0x16}, vehicle=1, async=true}
-	objSetVisible(objIndex, false)
-	miniMapVisible = true
-	airshipSetAlt(32256)
-	changeMoveDir(30)
-	airshipMoveFwd(150)
-	sleep(255/60)
-	sleep(48/60)
+	vehicleScript{cb=|objIndex|do
+		showLightOfJudgment3()
+		setMap{mapIndex=3, zUpper=true, dir=2, pos={0x08, 0x10}}
+		shakeScreen(248)
+		fadeOutSong(240)
+		cutscene'world of ruin'
+		setMap{mapIndex=3, zUpper=true, dir=2, pos={0x08, 0x10}, noFadeIn=true, async=true}
+		dialog("\n[TAB 5]On that day, [PAUSE]the world\n[TAB 5]was changed forever… [SLEEP 32][KEYPRESS][END]CI", {async=true,hideBG=true})
+		sleep(8/4)
+		fadeIn(8)
+		sleep(32/4)
+		fadeOut(8)
+		waitForFade()
+		playSong(57, 8)
+		spcInterrupt(0x80ff81)
+		sleep(64/4)
+		createObj(6)
+		charSetParty(6, 1)
+		charSetParty(0, 0)
+		deleteObj(0)
+		setMap{mapIndex=1, dir=0, pos={0x4a, 0x16}, vehicle=1, async=true}
+		objSetVisible(objIndex, false)
+		miniMapVisible = true
+		airshipSetAlt(32256)
+		changeMoveDir(30)
+		airshipMoveFwd(150)
+		sleep(255/60)
+		sleep(48/60)
+	end}
 	setMap{mapIndex=398, zUpper=true, dir=2, pos={0x07, 0x07}, noFadeIn=true}
 	fadeOutSong(32)
 	fadeIn(4)

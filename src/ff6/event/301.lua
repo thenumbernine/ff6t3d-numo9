@@ -418,9 +418,11 @@ map301_npc4=||do
 	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-64, vscroll=0}
 	sleep(1)
 	setMap{mapIndex=1, dir=0, pos={0x9e, 0x33}, vehicle=1}
-	unknown_c0(32)
-	changeMoveDir(100)
-	showFalconRiseFromWater()
+	vehicleScript{cb=|objIndex|do
+		unknown_c0(32)
+		changeMoveDir(100)
+		showFalconRiseFromWater()
+	end}
 	setMap{mapIndex=17, zUpper=true, dir=3, pos={0x10, 0x08}, noFadeIn=true}
 	setScreenLocked(true)
 	objScript{objIndex=9, block=true, cb=|objIndex|do

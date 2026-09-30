@@ -913,7 +913,9 @@ map55_npc3=||do
 	mapFlagSet(222, false)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setMap{mapIndex=0, dir=2, pos={0x41, 0x4d}, vehicle=2, async=true}
-	miniMapVisible = false
+	vehicleScript{cb=|objIndex|do
+		miniMapVisible = false
+	end}
 end
 
 -- also called by map58_npc1 & map58_npc2 ... figaro castle common?

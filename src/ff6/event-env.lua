@@ -84,6 +84,7 @@ scriptStopUserControl = ||do
 		ent.walkSpeed = 3.25
 		-- reset all our animations before entering into script
 		ent.seq = nil
+		ent.hflip = nil
 	end
 	-- don't do auto-follow or touch-triggers
 	client.army.disableTouch = true
@@ -111,6 +112,7 @@ scriptStartUserControl = ||do
 		ent.walkSpeed = 3.25
 		-- reset all our animations before entering into script
 		ent.seq = nil
+		ent.hflip = nil
 	end
 	-- set the current army to the client's armies so that the touch-triggers register (TODO such a mess...)
 	client.army.disableTouch = nil
@@ -521,7 +523,7 @@ end
 
 -- object-cmds and world-cmds
 objAction = |objIndex, actionIndex, hflip| do
-print('objAction', objIndex, actionIndex, hflip)
+--print('objAction', objIndex, actionIndex, hflip)
 	local obj = getObj(objIndex)
 	if not obj then return end
 	-- TODO hflip versus dirIndex ... and boolean vs nil ...
@@ -543,7 +545,6 @@ end
 objEnableCollisionEvent = |objIndex, enabled|do
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj.hflip = hflip
 	if not enabled then
 		obj.touch = nil
 		-- will this also clear the current object-script thread as well?
@@ -719,6 +720,8 @@ objSetDir = |objIndex, ff6dir|do
 	-- convert from theirs (clock hand) to mine (graph angle)
 	local obj = getObj(objIndex)
 	if not obj then return end
+	obj.seq = nil
+	obj.hflip = nil
 	obj.dirIndex = getDirFromFF6(ff6dir)
 end
 
@@ -728,6 +731,8 @@ objMove = |objIndex, ff6dir, dist| do
 	objSetDir(objIndex, ff6dir)
 	local obj = getObj(objIndex)
 	if not obj then return end
+	obj.seq = nil
+	obj.hflip = nil
 	local v = dirForIndex[obj.dirIndex]
 	obj:walkAlongPath(
 		range(0,dist):mapi(
@@ -770,6 +775,8 @@ objMoveDiag = |objIndex, moveCmd| do
 --print('objMoveDiag objIndex='..tostring(objIndex)..' moveCmd='..tostring(moveCmd)..'/'..tostring(ff6MoveDiagName[moveCmd]))
 	local obj = getObj(objIndex)
 	if not obj then return end
+	obj.seq = nil
+	obj.hflip = nil
 	local delta = diags[moveCmd]
 	--[[ doesn't handle diag so ...
 	obj:walkTo((obj.standPos + delta):unpack())
@@ -784,10 +791,18 @@ end
 
 -- object-cmds
 objJump = |objIndex|do
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.seq = nil
+	obj.hflip = nil
 end
 
 -- object-cmds
 objJumpHigh = |objIndex|do
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.seq = nil
+	obj.hflip = nil
 end
 
 -- object-cmds
