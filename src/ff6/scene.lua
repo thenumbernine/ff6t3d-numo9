@@ -300,21 +300,6 @@ end
 		end
 	end
 
-	-- if it's a cutscene
-	-- and the mapCharIndexes leader is moving
-	-- then all members of mapCharIndexes should move as well
-	if eventEnv.eventIsRunning() then
-		local leader, leaderCharIndex, leaderIndexInParty = gameState.getTopChar()
-		if leader then
-			for i=leaderIndexInParty+1,#gameState.mapPartyChars do
-				local ch = client.ents[1+gameState.mapPartyChars[i]]
-				if ch and ch.hidden then
-					ch:setPos(leader.pos)
-				end
-			end
-		end
-	end
-
 	if gameState.shakeEndTime then
 		if gameState.shakeEndTime < time() then
 			gameState.shakeEndTime = nil

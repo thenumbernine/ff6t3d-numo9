@@ -1070,6 +1070,10 @@ end
 args:
 	layer = 1,2,3
 	x, y, w, h, data
+	refresh = true <-> refresh changes immediately
+		(or manually call refreshMapLayerChanges later...)
+I think it's safe to assume refresh=false / refreshMapLayerChanges is used to amortize refresh calls
+and that I can just always refresh and not worry since the FC solves that for me.
 --]]
 setMapLayer = |args|do
 	-- maybe don't name the args?
@@ -1099,7 +1103,13 @@ end
 
 refreshMapLayerChanges = ||do end
 
--- and here I was baking in the scroll to the tiles...
+--[[
+args:
+	layer = 1,2,3
+	_1scomp
+	hscroll = h scroll speed
+	vscroll = v scroll speed
+--]]
 scrollBackgroundLayer = |args|do end
 
 -- object-cmds:
