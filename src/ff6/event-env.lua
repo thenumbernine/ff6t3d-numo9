@@ -1043,15 +1043,51 @@ print('setParentMap', args!.mapIndex, args!.pos[1], args!.pos[2])
 	-- dir? or meh?
 end
 
--- this is supposed to modify tiles, but meh
-setMapLayer = ||do end
+--[[
+args:
+	layer = 1,2,3
+	x, y, w, h, data
+--]]
+setMapLayer = |args|do
+	-- maybe don't name the args?
+	local layer, x, y, w, h, data =
+		args!.layer, args!.x, args!.y, args!.w, args!.h, args!.data
+	local stage = gameState.client.stage
+	for _,layerAux in ipairs(stage.aux) do
+		if layerAux.layer == layer then
+			local di = 1
+			for j=0,h-1 do
+				for i=0,w-1 do
+					local d = data[di]
+					di += 1
+					tset(
+						layerAux.tilemapIndex,
+						layerAux.tilemapOfsX + x + i,
+						layerAux.tilemapOfsY + y + j,
+						((d & 0xf) << 1)
+						| ((d & 0xf0) << 2)
+					)
+				end
+			end
+		end
+	end
+end
+
 refreshMapLayerChanges = ||do end
+
+-- and here I was baking in the scroll to the tiles...
 scrollBackgroundLayer = |args|do end
 
 -- object-cmds:
 changeLayerPriority = |layerIndex|do end
 
-changeMapPalette=|...|do
+--[[
+dst = vram palette 0-15
+src = char palette 0-31
+copies the 16-color palette from 'src' to the 16-color palette in 'dst'
+... maybe I should reserve palette 0 for dynamic stuff like this?
+--]]
+changeMapPalette=|dst, src|do
 --	print('changeMapPalette', ...)
 end
 

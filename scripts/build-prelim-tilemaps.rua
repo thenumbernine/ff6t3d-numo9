@@ -54,12 +54,6 @@ paste into src/blobs.lua, within sheetBlobNameForIndex[], at generated with scri
 
 ]]
 
-local tilemapDescFile = assert(prelimDir'tilemapdescs.txt':open'w')
-tilemapDescFile:write[[
-paste into src/blobs.lua, within tilemapBlobNameForIndex[], at generated with scripts/build-prelim-tilemap.rua area
-
-]]
-
 local tilemapImgCache = table()
 local Entry = class()
 Entry.init = |:,size|do
@@ -290,10 +284,6 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 				end
 			end
 
-			-- save per z and per layer
-			--tilemapImg:save(prelimDir('tilemap'..numsuffix(tilemapIndex)..'.png'))
-			tilemapDescFile:write("\t'generated tilemap map="..mapIndex.." z="..zIndex.." layer="..layerIndex.."',\t-- "..(tilemapIndex-1)..'\n')
-
 			mapAuxInfo[1+mapIndex]:insert{
 				z = zIndex,
 				layer = layerIndex,
@@ -322,10 +312,16 @@ return ]=]..tolua(mapAuxInfo))
 
 -- from sheet index to vanilla desc: tileset, gfx1-4
 sheetDescFile:close()
-tilemapDescFile:close()
 
+local tilemapDescFile = assert(prelimDir'tilemapdescs.txt':open'w')
+tilemapDescFile:write[[
+paste into src/blobs.lua, within tilemapBlobNameForIndex[], at generated with scripts/build-prelim-tilemap.rua area
+
+]]
 for i,entry in ipairs(tilemapImgCache) do
 	entry.img:save(prelimDir('tilemap'..numsuffix(i-1)..'.png'))
+	tilemapDescFile:write("\t'generated tilemap #"..(i-1).."',\n")
 end
+tilemapDescFile:close()
 
 print'done!'

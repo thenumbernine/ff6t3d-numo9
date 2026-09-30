@@ -307,17 +307,6 @@ end
 			local leader = army and army.leader
 			if leader then
 				gameState.view:setStandPos(leader.standPos:unpack())
-
-				if eventEnv.eventIsRunning()
-				-- this breaks with inn
-				--and gameState.userControl
-				then
-					for _,e in ipairs(army.ents) do
-						if e ~= leader then
-							e:setPos(leader.pos)
-						end
-					end
-				end
 			end
 		end
 	end
