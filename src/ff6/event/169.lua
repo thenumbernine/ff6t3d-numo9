@@ -149,7 +149,7 @@ map169_npc10=||do
 				objMove(objIndex, 2, 2)
 				objMove(objIndex, 3, 2)
 				objMove(objIndex, 2, 1)
-				eventFlagToggle(243)
+				mapFlagToggle(243)
 			end}
 		end
 	else
@@ -162,7 +162,7 @@ map169_npc10=||do
 				objMove(objIndex, 3, 1)
 				objMove(objIndex, 2, 4)
 				objSetDir(objIndex, 1)
-				eventFlagToggle(241)
+				mapFlagToggle(241)
 				repeat
 					objAction(objIndex, 34, true)
 					sleep(1/15)

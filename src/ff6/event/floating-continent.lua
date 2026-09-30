@@ -345,7 +345,7 @@ local _0a583a=||do
 					sleep(8/15)
 					objMove(objIndex, 0, 1)
 					objSetDir(objIndex, 3)
-					eventFlagToggle(240)
+					mapFlagToggle(240)
 				end}
 				startTimer{duration=416, timerIndex=0, pauseInMenu=true, cb=||do
 					stopTimer(0)

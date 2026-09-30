@@ -45,6 +45,7 @@ getWalkSpeedFromFF6 = gameState!.getWalkSpeedFromFF6
 getDirFromFF6 = gameState!.getDirFromFF6
 mapFlagIndex = gameState!.mapFlagIndex
 mapFlagGet = gameState!.mapFlagGet
+mapFlagToggle = gameState!.mapFlagToggle
 
 -- event-cmds, world-cmds, vehicle-cmds
 mapFlagSet = gameState!.mapFlagSet
@@ -771,8 +772,11 @@ objScrollTo = |objIndex|do
 	end))
 end
 
+local ff6DirName = {[0]='up', 'right', 'down', 'left'}
+
 -- object-cmds and world-cmds
 objSetDir = |objIndex, ff6dir|do
+print('objSetDir objIndex='..tostring(objIndex)..' dir='..tostring(ff6dir)..'/'..tostring(ff6DirName[ff6dir]))
 	-- convert from theirs (clock hand) to mine (graph angle)
 	local obj = getObj(objIndex)
 	if not obj then return end
@@ -781,6 +785,7 @@ end
 
 -- object-cmds and world-cmds
 objMove = |objIndex, ff6dir, dist| do
+print('objMove objIndex='..tostring(objIndex)..' dir='..tostring(ff6dir)..'/'..tostring(ff6DirName[ff6dir])..' dist='..tostring(dist))
 	objSetDir(objIndex, ff6dir)
 	local obj = getObj(objIndex)
 	if not obj then return end
@@ -792,6 +797,21 @@ objMove = |objIndex, ff6dir, dist| do
 	)
 end
 
+local ff6MoveDiagName = {
+	[0] = 'up 1 right 1',
+	'down 1 right 1',
+	'down 1 left 1',
+	'up 1 left 1',
+	'up 1 right 2',
+	'up 2 right 1',
+	'down 1 right 2',
+	'down 2 right 1',
+	'down 2 left 1',
+	'down 1 left 2',
+	'up 1 left 2',
+	'up 2 left 1',
+
+}
 local diags = {
 	[0] = vec3(1, 1, 0),	-- up 1 right 1
 	vec3(1, -1, 0),			-- down 1 right 1
@@ -808,6 +828,7 @@ local diags = {
 }
 -- object-cmds and world-cmds
 objMoveDiag = |objIndex, moveCmd| do
+print('objMoveDiag objIndex='..tostring(objIndex)..' moveCmd='..tostring(moveCmd)..'/'..tostring(ff6MoveDiagName[moveCmd]))
 	local obj = getObj(objIndex)
 	if not obj then return end
 	local delta = diags[moveCmd]
@@ -831,7 +852,10 @@ objJumpHigh = |objIndex|do
 end
 
 -- object-cmds
-eventFlagToggle = |flagIndex|print('eventFlagToggle', flagIndex)
+mapFlagToggle = |flagIndex|do
+print('mapFlagToggle', flagIndex)
+	gameState.mapFlagSet(flagIndex, not gameState.mapFlagGet(flagIndex), true)
+end
 
 -- event-cmds
 objScript = |args|do

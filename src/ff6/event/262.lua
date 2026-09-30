@@ -78,13 +78,13 @@ map262_start=||do
 	objScript{objIndex=20, cb=|objIndex|do
 		repeat
 			objMove(objIndex, 1, 3)
-			eventFlagToggle(113)
+			mapFlagToggle(113)
 			sleep(2/15)
-			eventFlagToggle(113)
+			mapFlagToggle(113)
 			objMove(objIndex, 3, 3)
-			eventFlagToggle(112)
+			mapFlagToggle(112)
 			sleep(2/15)
-			eventFlagToggle(112)
+			mapFlagToggle(112)
 		until false
 	end}
 end
