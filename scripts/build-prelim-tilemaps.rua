@@ -34,7 +34,6 @@ local numsuffix = |i| i==0 and '' or i
 
 
 local baseSheetIndex = 38	-- = start of autogen voxelmap sheets
-local tilemapIndex = 0	-- start of autogen tilemaps
 
 local sheetIndex = baseSheetIndex
 
@@ -61,10 +60,44 @@ paste into src/blobs.lua, within tilemapBlobNameForIndex[], at generated with sc
 
 ]]
 
--- temp buffer for histogram keys
-local tileBytes = ffi.new('uint8_t[?]', 16*16)
-
-local histPerSheet = table()	-- key = sheetIndex, value = hist of 16x6 tile indxes
+local tilemapImgCache = table()
+local Entry = class()
+Entry.init = |:,size|do
+	self.img = Image(256, 256, 3, 'uint8_t'):clear()
+	self.size = size:clone()
+	self.pos = vec2i()
+end
+Entry.inc = |:|do
+	assert(not self.full)
+	local pos = self.pos:clone()
+	self.pos.x += self.size.x
+	if self.pos.x >= 256 then
+		self.pos.x = 0
+		self.pos.y += self.size.y
+		if self.pos.y >= 256 then
+			self.pos.y = 0
+			self.full = true
+		end
+	end
+	return pos, self.img
+end
+local getTileMapRegion = |size|do
+--print('trying to add size',size)
+	for index,entry in ipairs(tilemapImgCache) do
+--print('entry',index,'has size',entry.size,'full',entry.full,'pos',entry.pos)
+		if not entry.full
+		and entry.size == size	--- make it easy, just search for matching size
+		then
+--print('set its pos to', entry.pos,'flul',entry.full,'and using it')
+			return index, entry:inc()
+		end
+	end
+	-- make a new sheet
+	local entry = Entry(size)
+	tilemapImgCache:insert(entry)
+--print('making a new entry', #tilemapImgCache)
+	return #tilemapImgCache, entry:inc()
+end
 
 for mapIndex=0,game.countof(game.maps)-1 do
 	-- now 1) we need to reduce from 512 to 256 tiles, so count them up
@@ -178,10 +211,6 @@ for mapIndex=0,game.countof(game.maps)-1 do
 					..'\n'
 				)
 
-				-- histogram of what tiles are being used by all tilemaps
-				histPerSheet[sheetIndex] ??= table()
-				tileSheetCacheEntry.hist = histPerSheet[sheetIndex]
-
 				sheetIndex += 1
 			end
 			tileSheetCachePerLayer[layerIndex] ??= {}
@@ -232,73 +261,49 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 			print('!!! WARNING !!! missing layoutData for map '..mapIndex..' layer '..layerIndex)
 		else
 			local tileSheetCacheEntry = tileSheetCachePerLayer[layerIndex][zIndex]
-			do
-				-- TODO instead of using a whole tilemap per map, use a few maps per tilemap and save in a file somewhere
-				local tilemapImg = Image(256, 256, 3, 'uint8_t'):clear()
 
-				local posx, posy = 0, 0
-				if mapInfo!.layerPos[layerIndex]
-				-- if we have a position for the layer, but we're using parallax, then the position is going to be relative to the view
-				--and map.parallax == 0
-				then
-					posx, posy = mapInfo.layerPos[layerIndex]:unpack()
-				end
+			-- TODO instead of using a whole tilemap per map, use a few maps per tilemap and save in a file somewhere
+			--local tilemapImg = Image(256, 256, 3, 'uint8_t'):clear()
+			local tilemapIndex, tilemapOfs, tilemapImg = getTileMapRegion(vec2i(size.x, size.y))
 
-				local layoutptr = ffi.cast('uint8_t*', layoutData)
-				local layerSize = mapInfo.layerSizes[layerIndex]
-
-				for y=0,tonumber(size.y)-1 do	-- from bottom to top of 2D map, per-row (important for north-facing-stairs sake)
-					for x=0,tonumber(size.x)-1 do
-						local srcX = (x - posx) % layerSize.x
-						local srcY = (y - posy) % layerSize.y
-						local tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
-
-						local tileKey
-						do
-							-- [[ key by the tile data itself?
-							local xhi = (tile16x16Index & 0x0f) << 4
-							local yhi = tile16x16Index & 0xf0
-							for y=0,15 do
-								for x=0,15 do
-									tileBytes[x|(y<<4)] = tileSheetCacheEntry.img.buffer[x | xhi | ((y | yhi) << 8)]
-								end
-							end
-							tileKey = ffi.string(tileBytes, 16*16)
-							--]]
-							--[[ just key by index in the sheet ... grows # by 10 or so
-							tileKey = tile16x16Index
-							--]]
-						end
-						tileSheetCacheEntry.hist[tileKey] = tileSheetCacheEntry.hist[tileKey] or 0
-						tileSheetCacheEntry.hist[tileKey] += 1
-
-						local ptr = ffi.cast('uint16_t*', tilemapImg.buffer + tilemapImg.channels * (x + y * tilemapImg.width))
-						ptr[0] = tile44to55(tile16x16Index)
-					end
-				end
-
-				-- save per z and per layer
-				tilemapImg:save(prelimDir('tilemap'..numsuffix(tilemapIndex)..'.png'))
-				tilemapDescFile:write("\t'generated tilemap map="..mapIndex.." z="..zIndex.." layer="..layerIndex.."',\t-- "..tilemapIndex..'\n')
-
-				mapAuxInfo[1+mapIndex]:insert{
-					z = zIndex,
-					layer = layerIndex,
-					tilemap = tilemapIndex,
-					sheetOffset = tileSheetCacheEntry.sheetIndex - startSheetIndex,
-				}
-
-				tilemapIndex += 1
+			local posx, posy = 0, 0
+			if mapInfo!.layerPos[layerIndex]
+			-- if we have a position for the layer, but we're using parallax, then the position is going to be relative to the view
+			--and map.parallax == 0
+			then
+				posx, posy = mapInfo.layerPos[layerIndex]:unpack()
 			end
+
+			local layoutptr = ffi.cast('uint8_t*', layoutData)
+			local layerSize = mapInfo.layerSizes[layerIndex]
+
+			for y=0,tonumber(size.y)-1 do	-- from bottom to top of 2D map, per-row (important for north-facing-stairs sake)
+				for x=0,tonumber(size.x)-1 do
+					local srcX = (x - posx) % layerSize.x
+					local srcY = (y - posy) % layerSize.y
+					local tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
+
+					local dstX = x + tilemapOfs.x
+					local dstY = y + tilemapOfs.y
+					local ptr = ffi.cast('uint16_t*', tilemapImg.buffer + tilemapImg.channels * (dstX + dstY * tilemapImg.width))
+					ptr[0] = tile44to55(tile16x16Index)
+				end
+			end
+
+			-- save per z and per layer
+			--tilemapImg:save(prelimDir('tilemap'..numsuffix(tilemapIndex)..'.png'))
+			tilemapDescFile:write("\t'generated tilemap map="..mapIndex.." z="..zIndex.." layer="..layerIndex.."',\t-- "..(tilemapIndex-1)..'\n')
+
+			mapAuxInfo[1+mapIndex]:insert{
+				z = zIndex,
+				layer = layerIndex,
+				tilemap = tilemapIndex-1,
+				tilemapOfsX = tilemapOfs.x,
+				tilemapOfsY = tilemapOfs.y,
+				sheetOffset = tileSheetCacheEntry.sheetIndex - baseSheetIndex,
+			}
 		end
 	end
-end
-
--- output master cache list
-sheetDescFile:write'\n\n\n'
-for _,sheetIndex in ipairs(histPerSheet:keys():sort()) do
-	local hist = histPerSheet[sheetIndex]
-	sheetDescFile:write('\t\t-- sheetOffset='..(sheetIndex - startSheetIndex)..' uniqueTiles='..#hist:keys()..'\n')
 end
 
 -- from vanilla map index+1 to sheet indexes
@@ -318,5 +323,9 @@ return ]=]..tolua(mapAuxInfo))
 -- from sheet index to vanilla desc: tileset, gfx1-4
 sheetDescFile:close()
 tilemapDescFile:close()
+
+for i,entry in ipairs(tilemapImgCache) do
+	entry.img:save(prelimDir('tilemap'..numsuffix(i-1)..'.png'))
+end
 
 print'done!'

@@ -85,7 +85,7 @@ AutogenStage.draw = |:|do
 		matscale(1/16, -1/16, 1/16)
 
 		tilemap(
-			0, 0,						-- tileX, tileY
+			layer.tilemapOfsX, layer.tilemapOfsY,-- tileX, tileY
 			self.size.x, self.size.y,	-- tilesWide, tilesHigh
 			0, 0,						-- screenX, screenY
 			tilemapIndexOffset,			-- tilemapIndexOffset
