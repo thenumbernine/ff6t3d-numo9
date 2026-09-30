@@ -250,9 +250,9 @@ end
 	gameState.airship.anim = anims.blackjack	-- TODO this is the auction house mini-blackjack.  i still haven't extracted the world sprites.
 	gameState.airship.hidden = false			-- TODO set this by map flags
 	gameState.airship.onAct = |:, playerEnt, client|do
-		eventEnv.addEventThread(||do
-			gameState.runEvent(events!.AirshipGround)
-		end)
+		-- enter airship
+		if not client then return end
+		eventEnv.runEvent(events!.AirshipGround)
 	end
 end
 

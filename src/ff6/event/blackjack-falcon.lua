@@ -14,7 +14,9 @@ AirshipGround=||do	-- worldScript
 	end
 end
 
--- call then when you switch from flying the airship back to the deck
+-- when to call this?
+-- if I call then when you switch from flying the airship back to the deck
+--   then it just no longer lets me use airship controls, and i can't get out the bottom cuz it's flying...
 AirshipDeck=||do	-- worldScript
 	-- 582 = on airship deck?
 	mapFlagSet(582, true)
