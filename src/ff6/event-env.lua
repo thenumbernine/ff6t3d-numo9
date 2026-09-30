@@ -1662,12 +1662,12 @@ from everything8215's:
 vehicleMove = |dir, dist|do
 	print('vehicleMove', dir, dist)
 end
-unknown_c0 = |arg|print('unknown_c0', arg)
-changeDirC3 = |arg|print('changeDirC3', arg)
-changeDirC4 = |arg|print('changeDirC4', arg)
 airshipSetAlt = |alt|print('airshipSetAlt', alt)
 airshipMoveFwd = |speed|print('airshipMoveFwd', speed)
+changeDirC3 = |arg|print('changeDirC3', arg)
+changeDirC4 = |arg|print('changeDirC4', arg)
 vehicleSetDirArrows  = |cmd|print('vehicleSetDirArrows', cmd)	-- 'show', 'lock', 'hide'
+unknown_c0 = |arg|print('unknown_c0', arg)
 unknown_de = |x,y|print('unknown_de', x,y)
 airshipShowEnding = ||print'airshipShowEnding'
 showLightOfJudgment1 = ||print'showLightOfJudgment1'	-- these can all be one
@@ -1682,7 +1682,10 @@ vehicleSetGfx = |gfx|print('vehicleSetGfx', gfx)	-- 'falcon', 'bird', 'morphed_t
 showCinematicF6 = ||print'showCinematicF6'
 
 -- world-cmds and vehicle-cmds
-airshipSetPos = |x, y|print('airshipSetPos', x, y)
+airshipSetPos = |x, y|do
+	print('airshipSetPos', x, y)
+	gameState.client.ents[18]:setStandPos(x, 255 - y, -1)
+end
 
 -- world-cmds and vehicle-cmds
 --miniMapVisible  = true / false
