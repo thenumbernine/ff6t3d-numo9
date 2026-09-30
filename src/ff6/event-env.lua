@@ -1052,6 +1052,7 @@ setMapLayer = |args|do
 	-- maybe don't name the args?
 	local layer, x, y, w, h, data =
 		args!.layer, args!.x, args!.y, args!.w, args!.h, args!.data
+print('setMapLayer', layer, x, y, w, h)
 	local stage = gameState.client.stage
 	for _,layerAux in ipairs(stage.aux) do
 		if layerAux.layer == layer then
@@ -1061,7 +1062,7 @@ setMapLayer = |args|do
 					local d = data[di]
 					di += 1
 					tset(
-						layerAux.tilemapIndex,
+						layerAux.tilemap,
 						layerAux.tilemapOfsX + x + i,
 						layerAux.tilemapOfsY + y + j,
 						((d & 0xf) << 1)
