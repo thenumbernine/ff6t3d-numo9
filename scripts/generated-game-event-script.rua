@@ -10614,7 +10614,7 @@ objScript{objIndex=19, cb=|objIndex|do
 end}
 objScript{objIndex=21, cb=|objIndex|do
 	objMove(objIndex, 2, 1)
-	while true do end
+	while true do yield() end
 end}
 sleep(3/4)
 fadeOut(8)
@@ -33438,7 +33438,7 @@ map394_touch19=||do
 		repeat
 			sleep(3/15)
 		until math.random() < .5
-		while true do end
+		while true do yield() end
 	end}
 	objScript{objIndex=30, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)

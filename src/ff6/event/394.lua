@@ -1899,7 +1899,7 @@ map394_touch19=||do
 		repeat
 			sleep(3/15)
 		until math.random() < .5
-		while true do end
+		while true do yield() end
 	end}
 	objScript{objIndex=30, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)

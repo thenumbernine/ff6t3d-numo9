@@ -325,7 +325,7 @@ path = table of vec3 for the tiles to walk along
 TODO this is called by objMove, and objMove needs collision objects to call their own :touch when they run into client-ents / characters
 	but this is also used by battle for pathfinding I think.
 --]]
-Entity.walkAlongPath = |:, path| do
+Entity.walkAlongPath = |:, path, seq| do
 
 	-- clone path just in case its holding a vector like an ent's standPos ...
 	path = table.mapi(path, |pos| pos:clone())
@@ -333,7 +333,7 @@ Entity.walkAlongPath = |:, path| do
 	local startTime = time()
 	local lastSeq = self.seq
 	local lastFrame = self.frameIndex
-	self.seq = 'walk'
+	self.seq = seq or 'walk'
 	self.frameIndex = nil
 
 	local lastTime = startTime
@@ -579,6 +579,7 @@ end
 
 	if spriteIndex then
 		if not vehicleHideRider then
+			if self.hflip then hflip = not hflip end
 			poke(ramaddr'paletteBlobIndex', self.palette or 0)
 			-- left should be left
 			-- but because i flipped the coordinate system from left-hand to right-hand

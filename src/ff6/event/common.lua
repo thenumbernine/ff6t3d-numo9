@@ -869,6 +869,7 @@ _0ac807=||do
 		objSetDir(objIndex, 3)
 	end}
 end
+
 _0ac810=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 21, true)
@@ -877,6 +878,7 @@ _0ac810=||do
 		objSetDir(objIndex, 1)
 	end}
 end
+
 _0ad033=||do
 	flashScreenColor(224)
 	sleep(1/4)
