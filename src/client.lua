@@ -948,6 +948,21 @@ Client.render = |:|do
 		txt'userControl=' txt(tostring(gameState.userControl)) newline()
 		txt'screenLocked=' txt(tostring(gameState.screenLocked)) newline()
 		txt'curParty=' txt(tostring((self.armies:findi(self.army)))) newline()
+		txt'mapPartyChars='
+		if not gameState.mapPartyChars then
+			txt'nil'
+		else
+			txt'{'
+			local sep = ''
+			for _,i in ipairs(gameState.mapPartyChars) do
+				txt(sep)
+				sep = ', '
+				txt'#'
+				txt(tostring(i))
+			end
+			txt'}'
+			newline()
+		end
 		for i,army in ipairs(self.armies) do
 			txt('army['..i..'] = {')
 			local sep = ''
