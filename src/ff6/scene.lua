@@ -296,7 +296,6 @@ for _,army in ipairs(gameState.client.armies) do
 	assert.eq(army.client, gameState.client)
 end
 
-	local leader, leaderCharIndex, leaderIndexInParty = gameState.getTopChar()
 	if gameState.view then
 		if client.view.manual then
 			if client.view.manual ~= 'TileWindow' then
@@ -307,6 +306,21 @@ end
 			local leader = army and army.leader
 			if leader then
 				gameState.view:setStandPos(leader.standPos:unpack())
+			end
+		end
+	end
+
+	-- if it's a cutscene
+	-- and the mapCharIndexes leader is moving
+	-- then all members of mapCharIndexes should move as well
+	if eventEnv.eventIsRunning() then
+		local leader, leaderCharIndex, leaderIndexInParty = gameState.getTopChar()
+		if leader then
+			for i=leaderIndexInParty+1,#gameState.mapPartyChars do
+				local ch = client.ents[i]
+				if ch then
+					ch:setPos(leader.pos)
+				end
 			end
 		end
 	end
