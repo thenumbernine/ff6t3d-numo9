@@ -52,7 +52,7 @@ _0a5a42=||do
 end
 
 -- called from _0af579 ("find the floating continent?")
-local _0a583a=||do
+_0a583a=||do
 	if mapFlagGet(160) then
 		--_0a597f
 		fadeIn()

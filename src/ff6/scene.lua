@@ -312,6 +312,7 @@ end
 	-- and the mapCharIndexes leader is moving
 	-- then all members of mapCharIndexes should move as well
 	-- needed for inns to work.
+	-- (but causes terra to step out of bounds in intro...)
 	if eventEnv.eventIsRunning() then
 		local leader, leaderCharIndex, leaderIndexInParty = gameState.getTopChar()
 		if leader then

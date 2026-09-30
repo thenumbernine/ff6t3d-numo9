@@ -1270,7 +1270,7 @@ startTimer=|args|do
 	timer.showInMap = args.showInMap
 	timer.pauseInMenu = args.pauseInMenu
 	timer.cb = args!.cb
-print('startTimer', table.map(timer,|v,k,t|(tostring(k)..'='..tostring(v),#t+1)):concat',')
+print('startTimer', table.map(timer,|v,k,t|(tostring(k)..'='..tostring(v),#t+1)):concat', ')
 
 	if timer.showInMap or timer.showInMenu then
 		local Window = require 'window'

@@ -96,6 +96,10 @@ mapFlagIndex = {
 	--388 searching for Gau's shiny treasure touch0
 	--389 searching for Gau's shiny treasure touch1
 	--390 searching for Gau's shiny treasure touch2
+
+	-- also Lete river?
+	Airship_IdlePartyVisible = 374,
+
 	--379 searching for Gau's shiny treasure touch3
 
 	charSwitchFlags = 416,		-- 16 flags, 416-431 - used in charSwitch() based on which characters are present
