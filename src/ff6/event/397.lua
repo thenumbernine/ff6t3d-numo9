@@ -333,17 +333,19 @@ map397_npc3=||do
 	objSetSolid(49, true)
 	objSetVehicle(6, 0, false)
 	setMap{mapIndex=1, dir=1, pos={0x4b, 0xf5}, vehicle=1}
-	objSetVisible(objIndex, false)
-	miniMapVisible = true
-	vehicleMove(32, 48)
-	unknown_c0(32)
-	changeCameraDir(0)
-	changeMoveDir(290)
-	airshipMoveFwd(180)
-	sleep(240/60)
-	changeMoveDir(300)
-	sleep(192/60)
-	vehicleMove(64, 48)
+	vehicleScript{cb=|objIndex|do
+		objSetVisible(objIndex, false)
+		miniMapVisible = true
+		vehicleMove(32, 48)
+		unknown_c0(32)
+		changeCameraDir(0)
+		changeMoveDir(290)
+		airshipMoveFwd(180)
+		sleep(240/60)
+		changeMoveDir(300)
+		sleep(192/60)
+		vehicleMove(64, 48)
+	end}
 	setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x08}, noFadeIn=true}
 	fadeOutSong(64)
 	waitForSPC(3)

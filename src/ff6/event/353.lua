@@ -170,30 +170,32 @@ map353_touch3=||do
 	end
 
 	setMap{mapIndex=1, dir=1, pos={0xcf, 0x5c}, vehicle=1, async=true}
-	miniMapVisible = true
-	changeCameraDir(40)
-	changeMoveDir(40)
-	sleep(5/60)
-	vehicleMove(40, 64)
-	sleep(6/60)
-	vehicleMove(4, 64)
-	sleep(24/60)
-	vehicleMove(76, 16)
-	vehicleMove(12, 16)
-	sleep(43/60)
-	vehicleMove(8, 23)
-	vehicleMove(2, 5)
-	sleep(10/60)
-	vehicleMove(2, 2)
-	vehicleMove(8, 8)
-	sleep(5/60)
-	vehicleMove(74, 32)
-	sleep(11/60)
-	fadeOut()
-	sleep(4/60)
-	setMap{mapIndex=1, dir=0, pos={0xfb, 0xe7}, vehicle=1, async=true}
-	airshipSetPos(250, 231)
-	miniMapVisible = false
+	vehicleScript{cb=|objIndex|do
+		miniMapVisible = true
+		changeCameraDir(40)
+		changeMoveDir(40)
+		sleep(5/60)
+		vehicleMove(40, 64)
+		sleep(6/60)
+		vehicleMove(4, 64)
+		sleep(24/60)
+		vehicleMove(76, 16)
+		vehicleMove(12, 16)
+		sleep(43/60)
+		vehicleMove(8, 23)
+		vehicleMove(2, 5)
+		sleep(10/60)
+		vehicleMove(2, 2)
+		vehicleMove(8, 8)
+		sleep(5/60)
+		vehicleMove(74, 32)
+		sleep(11/60)
+		fadeOut()
+		sleep(4/60)
+		setMap{mapIndex=1, dir=0, pos={0xfb, 0xe7}, vehicle=1, async=true}
+		airshipSetPos(250, 231)
+		miniMapVisible = false
+	end}
 	setMap{mapIndex=349, setParentMap=true, zUpper=true, dir=2, pos={0x3f, 0x0d}, noFadeIn=true}
 	fadeOutSong(64)
 	waitForSPC(3)

@@ -106,13 +106,13 @@ _0a8ae3=||do	-- eventScript
 			sleep(14/60)
 			vehicleMove(17, 36)
 			sleep(10/60)
-			_0a8b8e()
+			_0a8b8e(objIndex)
 		end
 	end}
 end
 
 -- map175, _0a8ae3 (map167, map168)
-_0a8b8e=||do	-- vehicleScript
+_0a8b8e=|objIndex|do	-- vehicleScript
 	vehicleMove(64, 32)
 	sleep(4/60)
 	vehicleMove(9, 104)
@@ -183,12 +183,12 @@ _0a8b8e=||do	-- vehicleScript
 		sleep(4/60)
 		vehicleMove(68, 28)
 		sleep(2/60)
-		return _0a8be3()
+		return _0a8be3(objIndex)
 	end
 end
 
 -- map175_touch1, _0a8b8e (map167, map168)
-_0a8be3=||do	-- vehicleScript
+_0a8be3=|objIndex|do	-- vehicleScript
 	mapFlagSet(460, true)
 	setMap{mapIndex=0, dir=2, pos={0x80, 0x49}}
 	worldScript{cb=|objIndex|do

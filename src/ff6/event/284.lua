@@ -58,25 +58,27 @@ map284_npc17=||do
 	mapFlagSet(460, true)
 	playSong(57)
 	setMap{mapIndex=1, dir=0, pos={0x45, 0xb8}, vehicle=1, async=true}
-	vehicleSetGfx"bird"
-	vehicleMove(48, 238)
-	sleep(16/60)
-	airshipMoveFwd(640)
-	vehicleMove(32, 96)
-	vehicleMove(8, 16)
-	vehicleMove(32, 16)
-	vehicleMove(8, 16)
-	vehicleMove(32, 144)
-	vehicleMove(32, 144)
-	vehicleMove(8, 34)
-	vehicleMove(32, 180)
-	airshipMoveFwd(768)
-	vehicleMove(16, 128)
-	airshipMoveFwd(0)
-	vehicleMove(80, 112)
-	sleep(8/60)
-	fadeOut()
-	sleep(6/60)
+	vehicleScript{cb=|objIndex|do
+		vehicleSetGfx"bird"
+		vehicleMove(48, 238)
+		sleep(16/60)
+		airshipMoveFwd(640)
+		vehicleMove(32, 96)
+		vehicleMove(8, 16)
+		vehicleMove(32, 16)
+		vehicleMove(8, 16)
+		vehicleMove(32, 144)
+		vehicleMove(32, 144)
+		vehicleMove(8, 34)
+		vehicleMove(32, 180)
+		airshipMoveFwd(768)
+		vehicleMove(16, 128)
+		airshipMoveFwd(0)
+		vehicleMove(80, 112)
+		sleep(8/60)
+		fadeOut()
+		sleep(6/60)
+	end}
 	setMap{mapIndex=284, zUpper=true, dir=3, pos={0x17, 0x0a}, noFadeIn=true, useStartEvent=true}
 	mapFlagSet(460, false)
 	playSong(52)
@@ -369,11 +371,13 @@ map284_npc2=||do
 				sleep(1/2)
 				mapFlagSet(460, true)
 				setMap{mapIndex=1, dir=0, pos={0x73, 0x24}, vehicle=1}
-				objSetVisible(objIndex, false)
-				vehicleMove(32, 64)
-				sleep(64/60)
-				fadeOut()
-				sleep(2/60)
+				vehicleScript{cb=|objIndex|do
+					objSetVisible(objIndex, false)
+					vehicleMove(32, 64)
+					sleep(64/60)
+					fadeOut()
+					sleep(2/60)
+				end}
 				setMap{mapIndex=284, zUpper=true, dir=0, pos={0x0e, 0x0a}, noFadeIn=true, useStartEvent=true}
 				updateParty()
 				objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -388,11 +392,13 @@ map284_npc2=||do
 				sleep(1/2)
 				mapFlagSet(460, true)
 				setMap{mapIndex=1, dir=0, pos={0xcf, 0x5c}, vehicle=1}
-				objSetVisible(objIndex, false)
-				vehicleMove(32, 64)
-				sleep(64/60)
-				fadeOut()
-				sleep(2/60)
+				vehicleScript{cb=|objIndex|do
+					objSetVisible(objIndex, false)
+					vehicleMove(32, 64)
+					sleep(64/60)
+					fadeOut()
+					sleep(2/60)
+				end}
 				setMap{mapIndex=284, zUpper=true, dir=0, pos={0x0e, 0x0a}, noFadeIn=true, useStartEvent=true}
 				updateParty()
 				objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -407,11 +413,13 @@ map284_npc2=||do
 				sleep(1/2)
 				mapFlagSet(460, true)
 				setMap{mapIndex=1, dir=0, pos={0xab, 0x4e}, vehicle=1}
-				objSetVisible(objIndex, false)
-				vehicleMove(32, 64)
-				sleep(64/60)
-				fadeOut()
-				sleep(2/60)
+				vehicleScript{cb=|objIndex|do
+					objSetVisible(objIndex, false)
+					vehicleMove(32, 64)
+					sleep(64/60)
+					fadeOut()
+					sleep(2/60)
+				end}
 				setMap{mapIndex=284, zUpper=true, dir=0, pos={0x0e, 0x0a}, noFadeIn=true, useStartEvent=true}
 				updateParty()
 				objScript{objIndex=49, block=true, cb=|objIndex|do

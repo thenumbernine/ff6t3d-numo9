@@ -30,7 +30,7 @@ map175_touch0=||do
 		vehicleMove(17, 7)
 		vehicleMove(32, 16)
 		sleep(1/60)
-		if not mapFlagGet(295) then return _0a8b8e() end
+		if not mapFlagGet(295) then return _0a8b8e(objIndex) end
 		endScript()
 	end}
 end
@@ -45,7 +45,7 @@ map175_touch1=||do
 		vehicleMove(8, 22)
 		sleep(4/60)
 		vehicleMove(68, 16)
-		if not mapFlagGet(295) then return _0a8be3() end
+		if not mapFlagGet(295) then return _0a8be3(objIndex) end
 		return map175_touch2()
 	end}
 end

@@ -124,9 +124,11 @@ KefkasTower=map17_touch0:=||do
 	else
 		dialog"Right.\nWe're going in!"
 		setMap{mapIndex=1, dir=2, pos={0x89, 0xc6}, vehicle=1}
-		airshipSetAlt(32256)
-		vehicleMove(64, 56)
-		airshipSetPos(137, 199)
+		vehicleScript{cb=|objIndex|do
+			airshipSetAlt(32256)
+			vehicleMove(64, 56)
+			airshipSetPos(137, 199)
+		end}
 		setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x0f, 0x08}, noFadeIn=true}
 		setScreenLocked(true)
 		_0ac90b()

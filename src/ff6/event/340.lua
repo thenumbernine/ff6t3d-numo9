@@ -38,17 +38,19 @@ map340_npc18=||do
 			fadeOut(4)
 			waitForFade()
 			setMap{mapIndex=1, dir=2, pos={0xcb, 0x60}, vehicle=1, async=true}
-			objSetVisible(objIndex, false)
-			miniMapVisible = false
-			changeCameraDir(330)
-			changeMoveDir(330)
-			vehicleMove(32, 48)
-			sleep(8/60)
-			vehicleMove(4, 16)
-			sleep(48/60)
-			vehicleMove(2, 32)
-			vehicleMove(8, 48)
-			sleep(32/60)
+			vehicleScript{cb=|objIndex|do
+				objSetVisible(objIndex, false)
+				miniMapVisible = false
+				changeCameraDir(330)
+				changeMoveDir(330)
+				vehicleMove(32, 48)
+				sleep(8/60)
+				vehicleMove(4, 16)
+				sleep(48/60)
+				vehicleMove(2, 32)
+				vehicleMove(8, 48)
+				sleep(32/60)
+			end}
 			setMap{mapIndex=344, zUpper=true, dir=0, pos={0x0a, 0x16}, noFadeIn=true, useStartEvent=true}
 			fadeIn(4)
 			waitForFade()
