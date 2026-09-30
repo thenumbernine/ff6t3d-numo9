@@ -205,7 +205,296 @@ map341_npc17=||do
 	setScreenLocked(false)
 	mapFlagSet(155, true)
 	sleep(6/4)
-	_0b3f08()
+
+	--_0b3f08 begin
+	fadeOutSong(64)
+	mapFlagSet(1278, true)
+	mapFlagSet(1275, true)
+	setMap{mapIndex=391, dir=0, pos={0x08, 0x0e}, noFadeIn=true, useStartEvent=true, async=true}
+	spcInterrupt(0x003910)
+	spcInterrupt(0x782881)
+	--_0b3dcf begin
+	objSetSolid(26, false)
+	objSetSolid(27, false)
+	objSetSolid(28, false)
+	objSetSolid(29, false)
+	objSetSolid(30, false)
+	objSetSolid(31, false)
+	objSetSolid(32, false)
+	objSetSolid(33, false)
+	objSetSolid(34, false)
+	objSetSolid(35, false)
+	objSetSolid(36, false)
+	objSetSolid(37, false)
+	objSetSolid(38, false)
+	--_0b3dcf end
+	objScript{objIndex=26, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 9, 8)
+	end}
+	objScript{objIndex=27, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 8, 7)
+	end}
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 8, 8)
+	end}
+	objScript{objIndex=29, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 7, 8)
+	end}
+	objScript{objIndex=30, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 7, 7)
+	end}
+	objScript{objIndex=31, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 8, 8)
+	end}
+	objScript{objIndex=32, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 8, 8)
+	end}
+	objScript{objIndex=33, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 7, 8)
+	end}
+	objScript{objIndex=34, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 9, 7)
+	end}
+	objScript{objIndex=35, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 7, 7)
+	end}
+	objScript{objIndex=36, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 8, 7)
+	end}
+	objScript{objIndex=37, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 8, 7)
+	end}
+	objScript{objIndex=38, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 8, 6)
+	end}
+	_0b39ac()
+	fadeIn(4)
+	waitForFade()
+	sleep(1)
+	sleep(6/4)
+	--_0b3dea begin
+	objScript{objIndex=39, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objJump(objIndex)
+		objMove(objIndex, 2, 1)
+	end}
+	playSound(243)
+	objScript{objIndex=39, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		objJump(objIndex)
+		objMoveDiag(objIndex, 1)
+	end}
+	playSound(243)
+	waitForSound()
+	sleep(10/4)
+	setScreenLocked(true)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		objMove(objIndex, 0, 6)
+	end}
+	shakeScreen(246)
+	sleep(2)
+	spcInterrupt(0xff4810)
+	shakeScreen(247)
+	sleep(16/4)
+	flashScreenColor(224)
+	deleteObj(16)
+	deleteObj(17)
+	deleteObj(18)
+	deleteObj(19)
+	deleteObj(20)
+	deleteObj(21)
+	sortObjects()
+	objSetVisible(16, false)
+	objSetVisible(17, false)
+	objSetVisible(18, false)
+	objSetVisible(19, false)
+	objSetVisible(20, false)
+	objSetVisible(21, false)
+	playSound(240)
+	objScript{objIndex=38, cb=|objIndex|do
+		objSetSpeed(objIndex, 5)
+		objMoveDiag(objIndex, 11)
+		objMoveDiag(objIndex, 11)
+		objJump(objIndex)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objSetVisible(objIndex, false)
+	end}
+	objScript{objIndex=37, cb=|objIndex|do
+		objSetSpeed(objIndex, 5)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objSetVisible(objIndex, false)
+	end}
+	objScript{objIndex=27, cb=|objIndex|do
+		objSetSpeed(objIndex, 5)
+		sleep(2/15)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+		objSetVisible(objIndex, false)
+	end}
+	objScript{objIndex=35, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 5)
+		objMoveDiag(objIndex, 11)
+		objMoveDiag(objIndex, 3)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 10)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 9)
+		objMoveDiag(objIndex, 2)
+		objSetVisible(objIndex, false)
+	end}
+	sleep(10/4)
+	flashScreenColor(224)
+	playSound(240)
+	objScript{objIndex=30, cb=|objIndex|do
+		objSetSpeed(objIndex, 5)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 10)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 3, 2)
+		objMoveDiag(objIndex, 2)
+		objSetVisible(objIndex, false)
+	end}
+	objScript{objIndex=36, cb=|objIndex|do
+		objSetSpeed(objIndex, 5)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 11)
+		objMoveDiag(objIndex, 11)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 11)
+		objMoveDiag(objIndex, 3)
+		objSetVisible(objIndex, false)
+	end}
+	objScript{objIndex=34, cb=|objIndex|do
+		objSetSpeed(objIndex, 5)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 5)
+		objMoveDiag(objIndex, 5)
+		objSetVisible(objIndex, false)
+	end}
+	objScript{objIndex=29, cb=|objIndex|do
+		objSetSpeed(objIndex, 5)
+		sleep(2/15)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 10)
+		objMoveDiag(objIndex, 10)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 9)
+		objMoveDiag(objIndex, 2)
+		objSetVisible(objIndex, false)
+	end}
+	objScript{objIndex=26, cb=|objIndex|do
+		objSetSpeed(objIndex, 5)
+		sleep(2/15)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 0)
+		objMoveDiag(objIndex, 5)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 6)
+		objSetVisible(objIndex, false)
+	end}
+	objScript{objIndex=33, cb=|objIndex|do
+		objSetSpeed(objIndex, 5)
+		sleep(4/15)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 11)
+		objMoveDiag(objIndex, 11)
+		objMoveDiag(objIndex, 11)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 3)
+		objMoveDiag(objIndex, 3)
+		objSetVisible(objIndex, false)
+	end}
+	objScript{objIndex=28, cb=|objIndex|do
+		objSetSpeed(objIndex, 5)
+		sleep(4/15)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 6)
+		objMoveDiag(objIndex, 6)
+		objMoveDiag(objIndex, 6)
+		objMoveDiag(objIndex, 1)
+		objSetVisible(objIndex, false)
+	end}
+	objScript{objIndex=32, cb=|objIndex|do
+		objSetSpeed(objIndex, 5)
+		sleep(4/15)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+		objMoveDiag(objIndex, 4)
+		objSetVisible(objIndex, false)
+	end}
+	objScript{objIndex=31, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 5)
+		sleep(6/15)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 8)
+		objMoveDiag(objIndex, 8)
+		objMoveDiag(objIndex, 8)
+		objJump(objIndex)
+		objMove(objIndex, 2, 1)
+		objSetVisible(objIndex, false)
+		sleep(5/15)
+	end}
+	--_0b3ed2 begin
+	deleteObj(26)
+	deleteObj(27)
+	deleteObj(28)
+	deleteObj(29)
+	deleteObj(30)
+	deleteObj(31)
+	deleteObj(32)
+	deleteObj(33)
+	deleteObj(34)
+	deleteObj(35)
+	deleteObj(36)
+	deleteObj(37)
+	deleteObj(38)
+	sortObjects()
+	objSetVisible(26, false)
+	objSetVisible(27, false)
+	objSetVisible(28, false)
+	objSetVisible(29, false)
+	objSetVisible(30, false)
+	objSetVisible(31, false)
+	objSetVisible(32, false)
+	objSetVisible(33, false)
+	objSetVisible(34, false)
+	objSetVisible(35, false)
+	objSetVisible(36, false)
+	objSetVisible(37, false)
+	objSetVisible(38, false)
+	--_0b3ed2 end
+	--_0b3dea end
+	sleep(6/4)
+	shakeScreen(244)
+	spcInterrupt(0x002882)
+	sleep(6/4)
+	_0b38ac()	-- in esper-wob
+	fadeOut()
+	waitForFade()
+	setScreenLocked(false)
+	playSong(31)
+	mapFlagSet(460, true)
+	mapFlagSet(1278, false)
+	mapFlagSet(1275, false)
+	_0b3995()	-- in esper-wob
+	--_0b3f08 end
+
 	eventBattle{eventBattleOptionsIndex=105, background=63, noSound=true, noBlur=true}
 	setMap{mapIndex=0, dir=2, pos={0xb5, 0xc5}, vehicle=1, async=true}
 	objSetVisible(objIndex, false)
@@ -1543,14 +1832,13 @@ map341_npc17=||do
 	mapFlagSet(761, true)
 	mapFlagSet(763, true)
 	mapFlagSet(758, true)
-
-	--_0c0935
+	--_0c0935 begin
 	if mapFlagGet(762) then
 		mapFlagSet(762, false)
 		objSetFullHPMP(10)
 		mapFlagSet(762, true)
 	end
-
+	--_0c0935 end
 	objStatusAnd(3, 0x0000)
 	mapFlagSet(460, false)
 	mapFlagSet(157, true)
