@@ -45,7 +45,6 @@ getWalkSpeedFromFF6 = gameState!.getWalkSpeedFromFF6
 getDirFromFF6 = gameState!.getDirFromFF6
 mapFlagIndex = gameState!.mapFlagIndex
 mapFlagGet = gameState!.mapFlagGet
-mapFlagToggle = gameState!.mapFlagToggle
 
 -- event-cmds, world-cmds, vehicle-cmds
 mapFlagSet = gameState!.mapFlagSet
