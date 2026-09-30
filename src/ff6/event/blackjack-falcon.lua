@@ -1,6 +1,7 @@
 return |env|do setfenv(1, env)
 -- blackjack / falcon common
 
+-- call this when entering the airship on the ground?
 AirshipGround=||do	-- worldScript
 	-- 157 == Thamasa / Events Completed
 	-- 158 == Floating Island is Accessible
@@ -13,6 +14,7 @@ AirshipGround=||do	-- worldScript
 	end
 end
 
+-- call then when you switch from flying the airship back to the deck
 AirshipDeck=||do	-- worldScript
 	-- 582 = on airship deck?
 	mapFlagSet(582, true)

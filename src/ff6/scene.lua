@@ -250,18 +250,8 @@ end
 	gameState.airship.anim = anims.blackjack	-- TODO this is the auction house mini-blackjack.  i still haven't extracted the world sprites.
 	gameState.airship.hidden = false			-- TODO set this by map flags
 	gameState.airship.onAct = |:, playerEnt, client|do
-		-- enter airship
-		if not client then return end
-
 		eventEnv.addEventThread(||do
-			-- notice args.pos is not flipped (i.e. in original game coords) so setMap() can flip it
-			gameState.setMap{
-				entrance = true,
-				mapIndex = 6,	-- blackjack (6) or falcon (11)
-				pos = {17, 31-25},	-- make this y-flipped
-				dir = 1,
-				setParentMap = true,
-			}
+			gameState.runEvent(events!.AirshipGround)
 		end)
 	end
 end
