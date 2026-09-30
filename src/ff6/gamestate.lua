@@ -845,6 +845,7 @@ end
 	--client.army.leader.hidden = false
 	local leader = getTopChar()
 	if leader then leader.hidden = false end
+	-- un-delete also?
 	-- should this also be for setStandPos above?
 	-- shadow's dreams says maybe you shouldn't reveal ...
 

@@ -10,6 +10,7 @@ end
 map10_touch0=map10_touch1:=map10_touch2:=||do
 	if not mapFlagGet(496) then return end
 	objSetSolid(49, true)
+	-- 477: Ultros
 	eventBattle{eventBattleOptionsIndex=107, background=48}
 	PostBattle()
 	fadeIn()
@@ -27,6 +28,7 @@ map10_touch0=map10_touch1:=map10_touch2:=||do
 	end}
 	mapFlagSet(460, false)
 	_0acfbd()
+	-- 459: Air Force, Laser Gun, MissileBay
 	eventBattle{eventBattleOptionsIndex=89, background=7}
 	PostBattle()
 	return _0a5a42()	-- floating-continent

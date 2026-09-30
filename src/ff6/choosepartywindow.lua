@@ -103,7 +103,7 @@ function ChoosePartyWindow:refresh()
 			local leader = gameState.getTopChar()
 			if leader then leader.hidden = false end
 
-			-- [[ wait who does this?
+			--[[ wait who does this?
 			-- narshe after kefka battle, without this the chars are all deleted...
 			-- or maybe end-of-script should always do this?
 			for _,e in ipairs(client.army.ents) do

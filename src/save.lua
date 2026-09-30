@@ -426,32 +426,24 @@ assert.eq(self.armies[i], army)
 	Client.save = |:|do
 		if self.battle then
 			-- or how about dialog popup? or assertion, this shouldnt happen
-			local msg = "!!! tried to save mid-battle -- bailing out"
-			print(msg)
-			local fork = require 'util'.fork
-			fork(|| self:dialog(msg))
-			return
+			trace("!!! WARNING !!! tried to save mid-battle")
 		end
 		-- make sure there's no threads, as we aren't going to bother saving them
 		if #require'util'.threads.threads > 0 then
-			local msg = "!!! tried to save with #util.threads == "..#require'util'.threads.threads..' -- bailing out'
-			print(msg)
-			local fork = require 'util'.fork
-			fork(|| self:dialog(msg))
-			return
+			trace("!!! WARNING !!! tried to save with #util.threads == "..#require'util'.threads.threads)
 		end
 
 		-- don't hard limit drawThreads, cuz they shouldnt modify game state
 		-- and the save flash is a drawThread
 		if #self.drawThreads.threads > 0 then
-			trace("!!! warning !!! #client.drawThreads == "..#self.drawThreads.threads)
+			trace("!!! WARNING !!! #client.drawThreads == "..#self.drawThreads.threads)
 		end
 
 		-- if the map had a start script then we also probably don't want to save it ...
 		local clientStageIndex = self.stage.index
 		local clientStageArgs = require 'stages'.stageArgs[clientStageIndex]
 		if clientStageArgs.useStartEvent then
-			trace('!!! WARNING !!! map had a start-script.  Saving then reloading will skip its contents.  This might be a bad idea...')
+			trace('!!! WARNING !!! map had a start-script.')
 		end
 
 		-- TODO offset for save file #

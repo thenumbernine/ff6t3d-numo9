@@ -2,9 +2,7 @@
 -- THE GENERATED GAME SCRIPT                                  --
 -- generated from scripts/build-monster-battle-script.lua     --
 ----------------------------------------------------------------
-
 setfenv(1, require 'ff6.monster-battle-script-env')
-
 return {
 
 	[0] = {	--  0x0f8700-0x0f8706 Guard
@@ -463,7 +461,7 @@ return {
 			then
 				battleFlagSet(0, true)
 				playSound(241, 48)
-				dialog("Alarm's ringing!F")	-- 68
+				dialog("Alarm's ringing![PAUSE]")	-- 68
 				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[2], enemyFormationSlot[3], enemyFormationSlot[4], enemyFormationSlot[5]}}
 				resetMonsterTimer(self)
 			end--if
@@ -472,7 +470,7 @@ return {
 			then
 				battleFlagSet(1, true)
 				playSound(241, 48)
-				dialog("Alarm's ringing!F")	-- 68
+				dialog("Alarm's ringing![PAUSE]")	-- 68
 				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[2], enemyFormationSlot[3], enemyFormationSlot[4]}}
 			end--if
 			if monsterTimer(self) > 50
@@ -480,7 +478,7 @@ return {
 			then
 				battleFlagSet(2, true)
 				playSound(241, 48)
-				dialog("Alarm's ringing!F")	-- 68
+				dialog("Alarm's ringing![PAUSE]")	-- 68
 				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[2], enemyFormationSlot[3]}}
 			end--if
 			if battleVarGet(3) > 3
@@ -1655,19 +1653,19 @@ return {
 	},
 	[76] = {	--  0x0f9152-0x0f9174 Cactrot
 		act=|:|do
-			dialog("Bundling up somethingF")	-- 134
+			dialog("Bundling up something[PAUSE]")	-- 134
 			passTurn()
 			doAttack(144)	-- Blow Fish
 			passTurn()
-			dialog("Bundling up somethingF")	-- 134
+			dialog("Bundling up something[PAUSE]")	-- 134
 			passTurn()
 			doAttack(144)	-- Blow Fish
 			passTurn()
-			dialog("Bundling up somethingF")	-- 134
+			dialog("Bundling up something[PAUSE]")	-- 134
 			passTurn()
 			doAttack(144)	-- Blow Fish
 			passTurn()
-			dialog("Work load up 10 times!F")	-- 135
+			dialog("Work load up 10 times![PAUSE]")	-- 135
 			passTurn()
 			doAttack(144)	-- Blow Fish
 			doAttack(144)	-- Blow Fish
@@ -3215,8 +3213,8 @@ return {
 		act=|:|do
 			if battleFlagGet(289)
 			then
-				dialog("Included battle program!F")	-- 130
-				dialog("Ran Ultros's battle program!F")	-- 126
+				dialog("Included battle program![PAUSE]")	-- 130
+				dialog("Ran Ultros's battle program![PAUSE]")	-- 126
 				pickAttack(238, 208, 208)	-- options: Battle, Tentacle, Tentacle
 				passTurn()
 				pickAttack(238, 176, 239)	-- options: Battle, Entwine, Special
@@ -3229,8 +3227,8 @@ return {
 			end--if
 			if battleFlagGet(290)
 			then
-				dialog("Included battle program!F")	-- 130
-				dialog("Ran battle program!F")	-- 127
+				dialog("Included battle program![PAUSE]")	-- 130
+				dialog("Ran battle program![PAUSE]")	-- 127
 				pickAttack(238, 227, 227)	-- options: Battle, Shock Wave, Shock Wave
 				passTurn()
 				pickAttack(238, 227, 227)	-- options: Battle, Shock Wave, Shock Wave
@@ -3246,32 +3244,32 @@ return {
 			end--if
 			if battleFlagGet(291)
 			then
-				dialog("Included battle program!F")	-- 130
-				dialog("Ran Air Force's battle program!F")	-- 128
+				dialog("Included battle program![PAUSE]")	-- 130
+				dialog("Ran Air Force's battle program![PAUSE]")	-- 128
 				pickAttack(181, 182, 182)	-- options: Tek Laser, Diffuser, Diffuser
 				passTurn()
 				pickAttack(181, 182, 182)	-- options: Tek Laser, Diffuser, Diffuser
 				passTurn()
 				pickAttack(181, 205, 205)	-- options: Tek Laser, Launcher, Launcher
 				passTurn()
-				dialog("Wave Cannon! Count down!!FBCount 3!F")	-- 103
-				dialog("Count 2!F")	-- 60
-				dialog("Count 1!F")	-- 69
+				dialog("Wave Cannon! Count down!![PAUSE]\nCount 3![PAUSE]")	-- 103
+				dialog("Count 2![PAUSE]")	-- 60
+				dialog("Count 1![PAUSE]")	-- 69
 				doAttack(183)	-- WaveCannon
 				battleFlagSet(291, false)
 				battleFlagSet(0, false)
 			end--if
 			if battleFlagGet(292)
 			then
-				dialog("Included battle program!F")	-- 130
-				dialog("Ran Atma's battle program!F")	-- 129
+				dialog("Included battle program![PAUSE]")	-- 130
+				dialog("Ran Atma's battle program![PAUSE]")	-- 129
 				pickAttack(15, 223, 223)	-- options: 🔴Flare, Meteo, Meteo
 				passTurn()
 				pickAttack(238, 15, 15)	-- options: Battle, 🔴Flare, 🔴Flare
 				passTurn()
 				pickAttack(238, 223, 238)	-- options: Battle, Meteo, Battle
 				passTurn()
-				dialog("Vast energy focusedF")	-- 101
+				dialog("Vast energy focused[PAUSE]")	-- 101
 				anim(12, 1, 0)
 				anim(12, 1, 0)
 				anim(12, 1, 0)
@@ -3308,7 +3306,7 @@ return {
 				battleVarSet(36, 0)
 				battleFlagSet(289, true)
 			end--if
-			dialog("Ran basic program!F")	-- 104
+			dialog("Ran basic program![PAUSE]")	-- 104
 			pickAttack(238, 181, 221)	-- options: Battle, Tek Laser, Missile
 			passTurn()
 			pickAttack(180, 221, 181)	-- options: Atomic Ray, Missile, Tek Laser
@@ -3847,14 +3845,14 @@ return {
 			if monsterTimer(self) > 20
 			and isDead(enemyFormationSlot[1])
 			then
-				dialog("Gruuu……F")	-- 5
+				dialog("Gruuu……[PAUSE]")	-- 5
 				setVis{visible=true, anim=9, targets={enemyFormationSlot[1]}}
 				resetMonsterTimer(self)
 			end--if
 			if monsterTimer(self) > 20
 			and isAlive(enemyFormationSlot[1])
 			then
-				dialog("Gruuu……F")	-- 5
+				dialog("Gruuu……[PAUSE]")	-- 5
 				setVis{visible=false, allowTargeting=false, anim=8, targets={enemyFormationSlot[1]}}
 				resetMonsterTimer(self)
 			end--if
@@ -3901,7 +3899,7 @@ return {
 			and 0 == targetStatus(characters[1+5]) & (1 << 0x08)
 			then
 				doAttack(239)	-- Special
-				dialog("Phew…FBI tire of this!F")	-- 18
+				dialog("Phew…[PAUSE]\nI tire of this![PAUSE]")	-- 18
 				battleFlagSet(4, true)
 			end--if
 			if battleFlagGet(4)
@@ -3909,12 +3907,12 @@ return {
 			and 0 ~= targetStatus(characters[1+5]) & (1 << 0x028)
 			then
 				battleFlagSet(2, true)
-				dialog("Come on, CF!FBThere's no going back!F")	-- 67
+				dialog("Come on, [SLEEP 5]![PAUSE]\nThere's no going back![PAUSE][END]")	-- 67
 			end--if
 			if monsterTimer(self) > 100
 			then
 				resetMonsterTimer(self)
-				dialog("Come on.F What's the matter?F")	-- 10
+				dialog("Come on.[PAUSE] What's the matter?[PAUSE]")	-- 10
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 			end--if
@@ -3939,7 +3937,7 @@ return {
 			and not battleFlagGet(0)
 			then
 				battleFlagSet(0, true)
-				dialog("Enough!!FBOff with ya now!F")	-- 66
+				dialog("Enough!![PAUSE]\nOff with ya now![PAUSE]")	-- 66
 				doBattleEvent(7)
 			end--if
 			if wasTargeted()
@@ -4109,10 +4107,10 @@ return {
 		react=|:|do
 			if isDead(self)
 			then
-				dialog("Who're you…?F")	-- 27
+				dialog("Who're you…?[PAUSE]")	-- 27
 				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[0], enemyFormationSlot[1]}}
-				dialog("I sensed a kindred spirit…F")	-- 28
-				dialog("You have Ramuh's power…?FBWait!FBWe're…FBEspers…F")	-- 29
+				dialog("I sensed a kindred spirit…[PAUSE]")	-- 28
+				dialog("You have Ramuh's power…?[PAUSE]\nWait![PAUSE]\nWe're…[PAUSE]\nEspers…[PAUSE]")	-- 29
 				endBattle()
 			end--if
 			if wasTargetedWithAction("Magic")
@@ -4156,10 +4154,10 @@ return {
 		react=|:|do
 			if isDead(self)
 			then
-				dialog("I sensed a kindred spirit…F")	-- 28
+				dialog("I sensed a kindred spirit…[PAUSE]")	-- 28
 				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[0], enemyFormationSlot[1]}}
-				dialog("Who're you…?F")	-- 27
-				dialog("You have Ramuh's power…?FBWait!FBWe're…FBEspers…F")	-- 29
+				dialog("Who're you…?[PAUSE]")	-- 27
+				dialog("You have Ramuh's power…?[PAUSE]\nWait![PAUSE]\nWe're…[PAUSE]\nEspers…[PAUSE]")	-- 29
 				endBattle()
 			end--if
 			if wasTargetedWithAction("Magic")
@@ -4185,7 +4183,7 @@ return {
 			end--if
 			if battleVarGet(3) > 3
 			then
-				dialog("System error!F")	-- 0
+				dialog("System error![PAUSE]")	-- 0
 				setTargets(self)
 				pickAttack(102, 124, 24)	-- options: Sun Bath, Ice Rabbit, 🔵Scan
 				passTurn()
@@ -4385,7 +4383,7 @@ return {
 			if battleTimer() < 60
 			then
 				resetBattleTimer()
-				dialog("The crane shook the deck!F")	-- 31
+				dialog("The crane shook the deck![PAUSE]")	-- 31
 				doAttack(188)	-- Magnitude8
 			end--if
 			pickAttack(238, 2, 2)	-- options: Battle, 🔴Bolt, 🔴Bolt
@@ -4397,7 +4395,7 @@ return {
 			and battleVarGet(3) > 2
 			then
 				dialog("Electrified LV 3")	-- 49
-				dialog("Unleashed electric energy!F")	-- 38
+				dialog("Unleashed electric energy![PAUSE]")	-- 38
 				battleVarSet(3, 0)
 				setTargets("all characters")
 				doAttack(185)	-- Giga Volt
@@ -4439,7 +4437,7 @@ return {
 			if battleTimer() < 60
 			then
 				resetBattleTimer()
-				dialog("The crane shook the deck!F")	-- 31
+				dialog("The crane shook the deck![PAUSE]")	-- 31
 				doAttack(188)	-- Magnitude8
 			end--if
 			pickAttack(238, 0, 0)	-- options: Battle, 🔴Fire, 🔴Fire
@@ -4451,7 +4449,7 @@ return {
 			and battleVarGet(2) > 2
 			then
 				dialog("Heat source LV 3")	-- 71
-				dialog("Unleashed thermal energy!F")	-- 50
+				dialog("Unleashed thermal energy![PAUSE]")	-- 50
 				battleVarSet(2, 0)
 				setTargets("all characters")
 				doAttack(9)	-- 🔴Fire 3
@@ -4506,7 +4504,7 @@ return {
 				setTargets(self)
 				useItem("Green Cherry", "Green Cherry")
 				anim(0, 1, 0)
-				dialog("Power 100 times up!FBDefense upFBMag Def upFBSpeed upFBRecovery upF")	-- 73
+				dialog("Power 100 times up![PAUSE]\nDefense up[PAUSE]\nMag Def up[PAUSE]\nSpeed up[PAUSE]\nRecovery up[PAUSE]")	-- 73
 				setStatus(self, 22)
 				setStatus(self, 21)
 				setStatus(self, 19)
@@ -4541,7 +4539,7 @@ return {
 			and wasTargetedWithItem("Green Cherry")
 			then
 				anim(0, 1, 0)
-				dialog("Power 100 times up!FBDefense upFBMag Def upFBSpeed upFBRecovery upF")	-- 73
+				dialog("Power 100 times up![PAUSE]\nDefense up[PAUSE]\nMag Def up[PAUSE]\nSpeed up[PAUSE]\nRecovery up[PAUSE]")	-- 73
 				setStatus(self, 22)
 				setStatus(self, 21)
 				setStatus(self, 19)
@@ -4567,7 +4565,7 @@ return {
 			if not battleFlagGet(0)
 			then
 				makeInvisible(54)
-				dialog("Won't let you pass!!F")	-- 48
+				dialog("Won't let you pass!![PAUSE]")	-- 48
 				battleFlagSet(0, true)
 			end--if
 		end,
@@ -4576,12 +4574,12 @@ return {
 			and battleVarGet(1) > 2
 			then
 				battleVarSet(1, 0)
-				dialog("No use!F")	-- 47
+				dialog("No use![PAUSE]")	-- 47
 			end--if
 			if wasTargetedWithAction("Fight")
 			then
 				battleVarInc(1, 1)
-				dialog("No use!F")	-- 46
+				dialog("No use![PAUSE]")	-- 46
 				doAttack(238)	-- Battle
 			end--if
 		end,
@@ -4598,31 +4596,31 @@ return {
 			if battleFlagGet(0)
 			and battleVarGet(1) > 5
 			then
-				dialog("Count 1!F")	-- 69
+				dialog("Count 1![PAUSE]")	-- 69
 				battleVarInc(1, 1)
 			end--if
 			if battleFlagGet(0)
 			and battleVarGet(1) > 4
 			then
-				dialog("Count 2!F")	-- 60
+				dialog("Count 2![PAUSE]")	-- 60
 				battleVarInc(1, 1)
 			end--if
 			if battleFlagGet(0)
 			and battleVarGet(1) > 3
 			then
-				dialog("Count 3!F")	-- 59
+				dialog("Count 3![PAUSE]")	-- 59
 				battleVarInc(1, 1)
 			end--if
 			if battleFlagGet(0)
 			and battleVarGet(1) > 2
 			then
-				dialog("Count 4!F")	-- 58
+				dialog("Count 4![PAUSE]")	-- 58
 				battleVarInc(1, 1)
 			end--if
 			if battleFlagGet(0)
 			and battleVarGet(1) > 1
 			then
-				dialog("Count 5!F")	-- 57
+				dialog("Count 5![PAUSE]")	-- 57
 				battleVarInc(1, 1)
 			end--if
 			if battleFlagGet(0)
@@ -4630,8 +4628,8 @@ return {
 			then
 				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[3]}}
 				setStatus(self, 19)
-				dialog("Air Force launched a Speck.FBA Speck absorbs magic!F")	-- 34
-				dialog("Count 6!F")	-- 56
+				dialog("Air Force launched a Speck.[PAUSE]\nA Speck absorbs magic![PAUSE]")	-- 34
+				dialog("Count 6![PAUSE]")	-- 56
 				battleVarInc(1, 1)
 			end--if
 			if numEnemiesAlive() <= 2
@@ -4758,12 +4756,12 @@ return {
 		act=|:|do
 			if not battleFlagGet(295)
 			then
-				dialog("My name is Atma……FBI am pure energy…FBand as ancient as the cosmos.FBFeeble creatures,F GO!F")	-- 133
+				dialog("My name is Atma……[PAUSE]\nI am pure energy…[PAUSE]\nand as ancient as the cosmos.[PAUSE]\nFeeble creatures,[PAUSE] GO![PAUSE]")	-- 133
 				battleFlagSet(295, true)
 			end--if
 			if battleFlagGet(288)
 			then
-				dialog("Vast energy focusedF")	-- 101
+				dialog("Vast energy focused[PAUSE]")	-- 101
 				setStatus(self, 21)
 				setStatus(self, 22)
 				setStatus(self, 19)
@@ -4825,7 +4823,7 @@ return {
 		act=|:|do
 			if not battleFlagGet(288)
 			then
-				dialog("Mwa ha ha……FYou can't run!F")	-- 102
+				dialog("Mwa ha ha……[PAUSE]You can't run![PAUSE]")	-- 102
 				setTargets(characterFormationSlot[0])
 				doAttack(139)	-- Condemned
 				setTargets(characterFormationSlot[1])
@@ -4931,9 +4929,9 @@ return {
 			then
 				battleFlagSet(80, true)
 				setVis{visible=false, allowTargeting=true, anim=11, targets={self}}
-				dialog("Enemy's coming from behind!F")	-- 124
+				dialog("Enemy's coming from behind![PAUSE]")	-- 124
 				anim(6, 0, 0)
-				dialog("Another monster appeared!F")	-- 125
+				dialog("Another monster appeared![PAUSE]")	-- 125
 				changeBattle{exitEffect=0, scrollBG=false, battleIndex=424, restoreMonsters=true}
 				battleFlagSet(0, true)
 			end--if
@@ -5112,7 +5110,7 @@ return {
 		act=|:|do
 			if not battleFlagGet(288)
 			then
-				dialog("DEMON:FBThe girl in the picture is mine!FBYou can't have her!F")	-- 95
+				dialog("DEMON:[PAUSE]\nThe girl in the picture is mine![PAUSE]\nYou can't have her![PAUSE]")	-- 95
 				battleFlagSet(288, true)
 			end--if
 			if battleVarGet(3) > 1
@@ -5230,7 +5228,7 @@ return {
 				battleFlagSet(289, true)
 				battleFlagSet(290, true)
 				battleFlagSet(288, false)
-				dialog("Larry came backF")	-- 100
+				dialog("Larry came back[PAUSE]")	-- 100
 				setVis{visible=true, restoreHP=true, anim=2, targets={enemyFormationSlot[1]}}
 			end--if
 			if not battleFlagGet(288)
@@ -5239,7 +5237,7 @@ return {
 			and battleVarGet(2) > 4
 			then
 				battleVarSet(2, 0)
-				dialog("Larry ran awayF")	-- 91
+				dialog("Larry ran away[PAUSE]")	-- 91
 				battleFlagSet(288, true)
 				resetMonsterTimer(self)
 				setVis{visible=false, allowTargeting=true, anim=2, targets={enemyFormationSlot[1]}}
@@ -5434,7 +5432,7 @@ return {
 			and battleTimer() < 40
 			then
 				anim(12, 1, 0)
-				dialog("KatanaSoul's power up!F")	-- 99
+				dialog("KatanaSoul's power up![PAUSE]")	-- 99
 				setTargets(self)
 				setStatus(self, 10)
 				setStatus(self, 23)
@@ -5552,7 +5550,7 @@ return {
 			then
 				anim(12, 1, 0)
 				anim(12, 1, 0)
-				dialog("Doom's aura is shaking!F")	-- 136
+				dialog("Doom's aura is shaking![PAUSE]")	-- 136
 				setTargets(self)
 				setStatus(self, 10)
 				setStatus(self, 23)
@@ -5669,7 +5667,7 @@ return {
 			if self.hp < 7680
 			and not battleFlagGet(1)
 			then
-				dialog("The end comes…beyond chaos.F")	-- 140
+				dialog("The end comes…beyond chaos.[PAUSE]")	-- 140
 				battleFlagSet(0, true)
 				anim(10, 1, 0)
 				passTurn()
@@ -5682,7 +5680,7 @@ return {
 			end--if
 			if self.hp < 32640
 			then
-				dialog("The end comes…beyond chaos.F")	-- 140
+				dialog("The end comes…beyond chaos.[PAUSE]")	-- 140
 				battleFlagSet(0, true)
 				battleFlagSet(1, true)
 				anim(10, 1, 0)
@@ -5742,7 +5740,7 @@ return {
 		act=|:|do
 			if not battleFlagGet(0)
 			then
-				dialog("Uwee hee hee…FBGame over!FBDon't tease the octopus, kids!F")	-- 12
+				dialog("Uwee hee hee…[PAUSE]\nGame over![PAUSE]\nDon't tease the octopus, kids![PAUSE]")	-- 12
 				battleFlagSet(0, not battleFlagGet(0))
 				doAttack(238)	-- Battle
 			end--if
@@ -5750,7 +5748,7 @@ return {
 			and monsterTimer(self) > 20
 			and getObj(0).level > 0
 			then
-				dialog("Delicious morsel!FBLet me get my bib…!F")	-- 13
+				dialog("Delicious morsel![PAUSE]\nLet me get my bib…![PAUSE]")	-- 13
 				doAttack(208)	-- Tentacle
 				battleFlagSet(1, not battleFlagGet(1))
 				resetMonsterTimer(self)
@@ -5759,7 +5757,7 @@ return {
 			and monsterTimer(self) > 20
 			and getObj(5).level > 0
 			then
-				dialog("Muscle-heads? Hate 'em!F")	-- 14
+				dialog("Muscle-heads? Hate 'em![PAUSE]")	-- 14
 				doAttack(208)	-- Tentacle
 				battleFlagSet(2, not battleFlagGet(2))
 				resetMonsterTimer(self)
@@ -5772,7 +5770,7 @@ return {
 			doAttack(238)	-- Battle
 			pickAttack(238, 239, 208)	-- options: Battle, Special, Tentacle
 			passTurn()
-			dialog("Y…you frighten me!F")	-- 77
+			dialog("Y…you frighten me![PAUSE]")	-- 77
 			setTargets(characters[1+14])
 			doAttack(208)	-- Tentacle
 		end,
@@ -5780,12 +5778,12 @@ return {
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=true, anim=4, targets={self}}
-				dialog("Th…that's all, friends!F")	-- 9
+				dialog("Th…that's all, friends![PAUSE]")	-- 9
 				doBattleEvent(10)
 			end--if
 			if wasHitByElement(1)
 			then
-				dialog("Yaaooouch!FBSeafood soup!F")	-- 11
+				dialog("Yaaooouch![PAUSE]\nSeafood soup![PAUSE]")	-- 11
 				doAttack(239)	-- Special
 			end--if
 		end,
@@ -5794,13 +5792,13 @@ return {
 		act=|:|do
 			if not battleFlagGet(0)
 			then
-				dialog("Long time no see!FBYou've changed!FBDid ya miss me?F")	-- 19
+				dialog("Long time no see![PAUSE]\nYou've changed![PAUSE]\nDid ya miss me?[PAUSE]")	-- 19
 				battleFlagSet(0, true)
 			end--if
 			if battleTimer() < 60
 			then
 				resetBattleTimer()
-				dialog("Imp! Pal! Buddy!F")	-- 98
+				dialog("Imp! Pal! Buddy![PAUSE]")	-- 98
 				pickAttack(163, 163, 163)	-- options: Imp Song, Imp Song, Imp Song
 			end--if
 			if battlePlaceAvailable(0)
@@ -5827,7 +5825,7 @@ return {
 		react=|:|do
 			if isDead(self)
 			then
-				dialog("What an unlucky day!FBAdios!F")	-- 4
+				dialog("What an unlucky day![PAUSE]\nAdios![PAUSE]")	-- 4
 				setVis{visible=false, allowTargeting=false, anim=3, targets={"all enemies"}}
 			end--if
 			if wasTargetedWithAction("SwdTech", "Blitz")
@@ -5841,7 +5839,7 @@ return {
 				battleFlagSet(23, true)
 				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[1]}}
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[2]}}
-				dialog("I ain't ready ta go yet.F")	-- 30
+				dialog("I ain't ready ta go yet.[PAUSE]")	-- 30
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[1]}}
 				battleVarSet(3, 0)
 			end--if
@@ -5852,7 +5850,7 @@ return {
 				battleFlagSet(22, true)
 				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[3]}}
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[1]}}
-				dialog("I ain't no…FBgarden-variety octopus!F")	-- 25
+				dialog("I ain't no…[PAUSE]\ngarden-variety octopus![PAUSE]")	-- 25
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[3]}}
 			end--if
 			if battlePlaceAvailable(0)
@@ -5862,7 +5860,7 @@ return {
 				battleFlagSet(21, true)
 				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[0]}}
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[3]}}
-				dialog("Here! Over here!F")	-- 22
+				dialog("Here! Over here![PAUSE]")	-- 22
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[0]}}
 			end--if
 			if battlePlaceAvailable(1)
@@ -5872,7 +5870,7 @@ return {
 				battleFlagSet(20, true)
 				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[1]}}
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[0]}}
-				dialog("How sweet it is!F")	-- 26
+				dialog("How sweet it is![PAUSE]")	-- 26
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[1]}}
 			end--if
 			if battlePlaceAvailable(7)
@@ -5882,7 +5880,7 @@ return {
 				battleFlagSet(19, true)
 				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[3]}}
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[1]}}
-				dialog("Have ya read it?F")	-- 24
+				dialog("Have ya read it?[PAUSE]")	-- 24
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[3]}}
 			end--if
 			if battlePlaceAvailable(1)
@@ -5892,7 +5890,7 @@ return {
 				battleFlagSet(18, true)
 				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[1]}}
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[3]}}
-				dialog("Havin' fun?F")	-- 23
+				dialog("Havin' fun?[PAUSE]")	-- 23
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[1]}}
 			end--if
 			if battlePlaceAvailable(3)
@@ -5902,7 +5900,7 @@ return {
 				battleFlagSet(17, true)
 				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[2]}}
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[1]}}
-				dialog("I ain't no…FBgarden-variety octopus!F")	-- 25
+				dialog("I ain't no…[PAUSE]\ngarden-variety octopus![PAUSE]")	-- 25
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[2]}}
 			end--if
 			if battlePlaceAvailable(0)
@@ -5912,7 +5910,7 @@ return {
 				battleFlagSet(16, true)
 				setVis{visible=false, allowTargeting=true, anim=6, targets={enemyFormationSlot[0]}}
 				setVis{visible=true, anim=6, targets={enemyFormationSlot[2]}}
-				dialog("Here! Over here!F")	-- 22
+				dialog("Here! Over here![PAUSE]")	-- 22
 				setVis{visible=false, allowTargeting=false, anim=0, targets={enemyFormationSlot[0]}}
 			end--if
 		end,
@@ -5921,7 +5919,7 @@ return {
 		act=|:|do
 			if not battleFlagGet(6)
 			then
-				dialog("I was just thinking about you!FBI've more lives than I do arms!F")	-- 79
+				dialog("I was just thinking about you![PAUSE]\nI've more lives than I do arms![PAUSE]")	-- 79
 				battleFlagSet(6, true)
 			end--if
 			if not battleFlagGet(5)
@@ -5931,7 +5929,7 @@ return {
 				doAttack(31)	-- 🔵Haste
 				doAttack(28)	-- 🔵Safe
 				battleFlagSet(5, true)
-				dialog("Hope I'm not making a nuisanceFBof myself!F So sorry!F")	-- 78
+				dialog("Hope I'm not making a nuisance[PAUSE]\nof myself![PAUSE] So sorry![PAUSE]")	-- 78
 			end--if
 			if monsterTimer(self) > 120
 			then
@@ -5972,7 +5970,7 @@ return {
 			end--if
 			if wasTargetedWithSpell(208)
 			then
-				dialog("How can this be?FBI…I'm nothing more than aFBstupid octopus!F")	-- 80
+				dialog("How can this be?[PAUSE]\nI…I'm nothing more than a[PAUSE]\nstupid octopus![PAUSE]")	-- 80
 				setVis{visible=false, allowTargeting=false, anim=6, targets={"all enemies"}}
 			end--if
 			if battleVarGet(3) > 8
@@ -6017,7 +6015,7 @@ return {
 				battleFlagSet(2, true)
 				battleFlagSet(3, true)
 				anim(0, 1, 0)
-				dialog("Ultros's form has changed!FBBeware his tri-elemental attack!F")	-- 1
+				dialog("Ultros's form has changed![PAUSE]\nBeware his tri-elemental attack![PAUSE]")	-- 1
 			end--if
 		end,
 	},
@@ -6040,7 +6038,7 @@ return {
 		act=|:|do
 			if not battleFlagGet(0)
 			then
-				dialog("Go!F Guys!!FBHa,F ha,F ha!FBGive up?F")	-- 93
+				dialog("Go![PAUSE] Guys!![PAUSE]\nHa,[PAUSE] ha,[PAUSE] ha![PAUSE]\nGive up?[PAUSE]")	-- 93
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
@@ -6049,7 +6047,7 @@ return {
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
 				doAttack(238)	-- Battle
-				dialog("Ha,F ha,F ha!FBGive up?F")	-- 94
+				dialog("Ha,[PAUSE] ha,[PAUSE] ha![PAUSE]\nGive up?[PAUSE]")	-- 94
 				battleFlagSet(0, not battleFlagGet(0))
 			end--if
 			doAttack(238)	-- Battle
@@ -6232,7 +6230,7 @@ return {
 	},
 	[315] = {	--  0x0fb403-0x0fb40e B.Day Suit
 		act=|:|do
-			dialog("Wh…whew!!F")	-- 8
+			dialog("Wh…whew!![PAUSE]")	-- 8
 			setTargets(self)
 			pickAttack(194, 194, 194)	-- options: Escape, Escape, Escape
 		end,
@@ -6602,7 +6600,7 @@ return {
 		react=|:|do
 			if isDead(self)
 			then
-				dialog("I…I'm…FBThis can't be……F")	-- 122
+				dialog("I…I'm…[PAUSE]\nThis can't be……[PAUSE]")	-- 122
 				setVis{visible=false, allowTargeting=false, anim=12, targets={"all enemies"}}
 			end--if
 			if wasTargeted()
@@ -6657,7 +6655,7 @@ return {
 		react=|:|do
 			if isDead(self)
 			then
-				dialog("Don't think you won.FBI'll be back!F")	-- 21
+				dialog("Don't think you won.[PAUSE]\nI'll be back![PAUSE]")	-- 21
 				setTargets(self)
 				doAttack(194)	-- Escape
 			end--if
@@ -6822,7 +6820,7 @@ return {
 			and not battleFlagGet(0)
 			then
 				battleFlagSet(0, true)
-				dialog("Gold Dragon begins toFBstore energy!F")	-- 115
+				dialog("Gold Dragon begins to[PAUSE]\nstore energy![PAUSE]")	-- 115
 			end--if
 			if wasTargetedWithAction("Magic")
 			and not battleFlagGet(0)
@@ -7434,28 +7432,28 @@ return {
 		act=|:|do
 			if not battleFlagGet(288)
 			then
-				dialog("No, really,FBthis is our LAST battle!FBTrust me!F")	-- 81
+				dialog("No, really,[PAUSE]\nthis is our LAST battle![PAUSE]\nTrust me![PAUSE]")	-- 81
 				battleFlagSet(288, true)
 			end--if
 			if battleFlagGet(289)
 			and not battleFlagGet(292)
 			and battleVarGet(0) > 2
 			then
-				dialog("Ultros:FBI was drowsing the other dayFBwhen Mr. Chupon gnawed onFBmy head!FBHe needed something toFBpolish his teeth on!F")	-- 86
+				dialog("Ultros:[PAUSE]\nI was drowsing the other day[PAUSE]\nwhen Mr. Chupon gnawed on[PAUSE]\nmy head![PAUSE]\nHe needed something to[PAUSE]\npolish his teeth on![PAUSE]")	-- 86
 				battleFlagSet(292, true)
 			end--if
 			if battleFlagGet(289)
 			and not battleFlagGet(291)
 			and battleVarGet(0) > 1
 			then
-				dialog("Ultros:FBBetter not irritate him!FBHe gets hungry when he'sFBirritated…F")	-- 82
+				dialog("Ultros:[PAUSE]\nBetter not irritate him![PAUSE]\nHe gets hungry when he's[PAUSE]\nirritated…[PAUSE]")	-- 82
 				battleFlagSet(291, true)
 			end--if
 			if battleFlagGet(289)
 			and not battleFlagGet(290)
 			and battleVarGet(0) > 0
 			then
-				dialog("Ultros:FBMr. Chupon's taciturn,FBbut terribly powerful!F")	-- 84
+				dialog("Ultros:[PAUSE]\nMr. Chupon's taciturn,[PAUSE]\nbut terribly powerful![PAUSE]")	-- 84
 				battleFlagSet(290, true)
 			end--if
 			if battleFlagGet(289)
@@ -7474,9 +7472,9 @@ return {
 			and not battleFlagGet(289)
 			and self.hp < 12800
 			then
-				dialog("Ultros:FBI lose AGAIN!FBWell, today I've brought a pal!FBMr. Chupon! Come on down!F")	-- 83
+				dialog("Ultros:[PAUSE]\nI lose AGAIN![PAUSE]\nWell, today I've brought a pal![PAUSE]\nMr. Chupon! Come on down![PAUSE]")	-- 83
 				setVis{visible=true, restoreHP=true, anim=3, targets={enemyFormationSlot[0]}}
-				dialog("Chupon:FBFungahhh!F")	-- 87
+				dialog("Chupon:[PAUSE]\nFungahhh![PAUSE]")	-- 87
 				battleFlagSet(289, true)
 			end--if
 		end,
@@ -7640,10 +7638,10 @@ return {
 		act=|:|do
 			if not battleFlagGet(105)
 			then
-				dialog("Ooh…I'm hungry!F")	-- 35
+				dialog("Ooh…I'm hungry![PAUSE]")	-- 35
 			end--if
 			addGauToParty()
-			dialog("Uwao, aooh!F I'm CL!FBI'm your friend!FBLet's travel together!F")	-- 36
+			dialog("Uwao, aooh![PAUSE] I'm [SLEEP 11]![PAUSE]\nI'm your friend![PAUSE]\nLet's travel together![PAUSE][END]")	-- 36
 			sendGauToVeldt()
 		end,
 		react=|:|do
@@ -7696,7 +7694,7 @@ return {
 		react=|:|do
 			if isDead(self)
 			then
-				dialog("Look!FBThe, the door's opening!F")	-- 75
+				dialog("Look![PAUSE]\nThe, the door's opening![PAUSE]")	-- 75
 				endBattle()
 			end--if
 			if wasTargeted()
@@ -7796,7 +7794,7 @@ return {
 		act=|:|do
 			if battleFlagGet(288)
 			then
-				dialog("Unknown light surrounded Atma!F")	-- 131
+				dialog("Unknown light surrounded Atma![PAUSE]")	-- 131
 				anim(12, 1, 0)
 				pickAttack(254, 254, 254)	-- options: nothing, nothing, nothing
 				passTurn()
@@ -7824,7 +7822,7 @@ return {
 			end--if
 			if not battleFlagGet(291)
 			then
-				dialog("I'm Atma……FBLeft here since birth…FBForgotten in the river of time…FBI've had an eternity to…FBponder the meaning of things…FBAnd now I have an answer…F")	-- 139
+				dialog("I'm Atma……[PAUSE]\nLeft here since birth…[PAUSE]\nForgotten in the river of time…[PAUSE]\nI've had an eternity to…[PAUSE]\nponder the meaning of things…[PAUSE]\nAnd now I have an answer…[PAUSE]")	-- 139
 				anim(11, 1, 0)
 				battleFlagSet(291, true)
 			end--if

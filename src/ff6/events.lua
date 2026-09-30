@@ -359,8 +359,7 @@ require 'ff6.event.373'(env)	-- Esper Mountain: Exterior B
 -- (no scripts) require 'ff6.event.374'(env)	-- Esper Mountain: Exterior C
 require 'ff6.event.375'(env)	-- Esper Mountain: Caves
 
--- floating island
-require 'ff6.event.floating-island'
+-- floating continent
 require 'ff6.event.376'(env)	-- Floating Island: Exterior (Start of Collapse)
 -- (no scripts) require 'ff6.event.148'(env)	-- Mobliz: Exterior (Light of Judgement)
 -- (no scripts) require 'ff6.event.392'(env)	-- Jidoor: Exterior (Floating Island Shadow)
