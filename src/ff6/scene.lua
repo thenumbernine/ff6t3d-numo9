@@ -292,10 +292,34 @@ end
 				client.view.destCenter:set(gameState.view.pos)
 			end
 		else
-			local army = client and client.army
-			local leader = army and army.leader
+			local leader
+			-- [[
+			if eventEnv.eventIsRunning() then
+				leader = gameState.getTopChar()
+			else
+			--]]
+				leader = client and client.army and client.army.leader
+			-- [[
+			end
+			--]]
 			if leader then
 				gameState.view:setStandPos(leader.standPos:unpack())
+			end
+		end
+	end
+
+	-- if it's a cutscene
+	-- and the mapCharIndexes leader is moving
+	-- then all members of mapCharIndexes should move as well
+	-- needed for inns to work.
+	if eventEnv.eventIsRunning() then
+		local leader, leaderCharIndex, leaderIndexInParty = gameState.getTopChar()
+		if leader then
+			for i=leaderIndexInParty+1,#gameState.mapPartyChars do
+				local ch = client.ents[1+gameState.mapPartyChars[i]]
+				if ch and ch.hidden then
+					ch:setPos(leader.pos)
+				end
 			end
 		end
 	end
