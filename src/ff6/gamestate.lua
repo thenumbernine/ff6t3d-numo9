@@ -782,6 +782,11 @@ end
 				e:delete()
 			end
 		end
+
+		for _,aux in ipairs(newStage.aux) do
+			reset('tilemap', aux.tilemap)
+		end
+
 		-- in with the new...
 		-- (this trusts heavily that Stage.onload only builds these entities...)
 		if newStage.onload then newStage:onload() end
