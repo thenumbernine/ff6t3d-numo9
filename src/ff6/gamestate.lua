@@ -141,8 +141,36 @@ mapFlagIndex = {
 	disableRandomBattles = 461,	-- set by 'WarpAnimation' to false, never reset ever
 	enablePartySwitching = 462,
 	mapEventRunning = 463,
-	rareItem = 464,				-- 28 flags, 464-491
+
+	rareItem = 464,				-- 28 flags, 464-491 (484- are unused)
+	rareItem_cider = 464,
+	rareItem_oldClockKey = 465,
+	rareItem_yummyFish = 466,
+	rareItem_normalFish = 467,
+	rareItem_rottenFish = 468,
+	rareItem_fish = 469,
+	rareItem_lumpOfMetal = 470,
+	rareItem_lolasLetter = 471,
+	rareItem_coral = 472,
+	rareItem_books = 473,
+	rareItem_royalLetter = 474,
+	rareItem_rustRid = 475,
+	rareItem_autograph = 476,
+	rareItem_manicure = 477,
+	rareItem_operaRecord = 478,
+	rareItem_magnifyingGlass = 479,
+	rareItem_eerieStone = 480,
+	rareItem_oddPicture = 481,
+	rareItem_dullPicture = 482,
 	rareItem_pendant = 483,
+	rareItem_unused_20 = 484,
+	rareItem_unused_21 = 485,
+	rareItem_unused_22 = 486,
+	rareItem_unused_23 = 487,
+	rareItem_unused_24 = 488,
+	rareItem_unused_25 = 489,
+	rareItem_unused_26 = 490,
+	rareItem_unused_27 = 491,
 
 	localControl = 496,			-- 16 flags, 496-511 = local control flags
 	-- (localControl needs to be 'false' for sabin's house npc to talk to you)

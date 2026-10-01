@@ -50,9 +50,14 @@ mapFlagGet = gameState!.mapFlagGet
 mapFlagSet = gameState!.mapFlagSet
 
 
--- gameState?
--- or is this saved ever?
--- var #6 is # dragons left ... thats saved? i think?
+--[[
+gameState?
+or is this saved ever?
+0 = banquet points, or also used in narshe battle or something?
+1 = I see this cleared and compared in map 49...
+6 = #dragons left
+7 = solitary island cid's life
+--]]
 eventVars = range(0,7):mapi(|i| (0, i)):setmetatable(nil)
 
 eventVarCmp = |value, cmp|do
