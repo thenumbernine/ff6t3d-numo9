@@ -23062,7 +23062,7 @@ map169_npc10=||do
 		objMove(objIndex, 3, 1)
 		objMove(objIndex, 2, 4)
 		objSetDir(objIndex, 1)
-		mapFlagToggle(241)
+		mapFlagSet(497, true)
 		repeat
 			objAction(objIndex, 34, true)
 			sleep(1/15)
@@ -23081,7 +23081,7 @@ objScript{objIndex=26, cb=|objIndex|do
 	objMove(objIndex, 2, 2)
 	objMove(objIndex, 3, 2)
 	objMove(objIndex, 2, 1)
-	mapFlagToggle(243)
+	mapFlagSet(499, true)
 end}
 end -- return
 ::_0a921a::
@@ -34508,9 +34508,9 @@ _0aed53=||do
 			objMove(objIndex, 1, 1)
 			sleep(4/15)
 			objMove(objIndex, 1, 1)
-			mapFlagToggle(240)
+			mapFlagSet(496, true)
 			sleep(2/15)
-			mapFlagToggle(240)
+			mapFlagSet(496, false)
 			sleep(2/15)
 			objMove(objIndex, 1, 1)
 			sleep(4/15)
@@ -34519,9 +34519,9 @@ _0aed53=||do
 			objMove(objIndex, 3, 1)
 			sleep(4/15)
 			objMove(objIndex, 3, 1)
-			mapFlagToggle(240)
+			mapFlagSet(496, true)
 			sleep(2/15)
-			mapFlagToggle(240)
+			mapFlagSet(496, false)
 			sleep(2/15)
 			objMove(objIndex, 3, 1)
 			sleep(4/15)
@@ -35301,7 +35301,7 @@ map397_start=||do
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 2)
 		objEnableAnimation(objIndex)
-		mapFlagToggle(240)
+		mapFlagSet(496, true)
 	end}
 end
 map398_start=||do
@@ -35720,7 +35720,7 @@ _0af579=||do
 							sleep(8/15)
 							objMove(objIndex, 0, 1)
 							objSetDir(objIndex, 3)
-							mapFlagToggle(240)
+							mapFlagSet(496, true)
 						end}
 						startTimer{duration=416, timerIndex=0, pauseInMenu=true, cb=||do
 							stopTimer(0)
@@ -74440,9 +74440,9 @@ _0c10e6=||do
 			objMoveDiag(objIndex, 2)
 			objSetSpeed(objIndex, 1)
 			objMoveDiag(objIndex, 2)
-			mapFlagToggle(240)
+			mapFlagSet(496, true)
 			sleep(10/15)
-			mapFlagToggle(240)
+			mapFlagSet(496, false)
 			objSetSpeed(objIndex, 2)
 			objMoveDiag(objIndex, 3)
 			objMoveDiag(objIndex, 3)
@@ -74453,9 +74453,9 @@ _0c10e6=||do
 			objMove(objIndex, 3, 1)
 			objSetSpeed(objIndex, 1)
 			objMoveDiag(objIndex, 2)
-			mapFlagToggle(241)
+			mapFlagSet(497, true)
 			sleep(10/15)
-			mapFlagToggle(241)
+			mapFlagSet(497, false)
 			objSetSpeed(objIndex, 2)
 			objMoveDiag(objIndex, 3)
 			objMoveDiag(objIndex, 3)
@@ -74476,9 +74476,9 @@ _0c10e6=||do
 			objMoveDiag(objIndex, 2)
 			objSetSpeed(objIndex, 1)
 			objMoveDiag(objIndex, 2)
-			mapFlagToggle(242)
+			mapFlagSet(498, true)
 			sleep(10/15)
-			mapFlagToggle(242)
+			mapFlagSet(498, false)
 			objSetSpeed(objIndex, 2)
 			objMoveDiag(objIndex, 3)
 			objMoveDiag(objIndex, 3)
@@ -87524,13 +87524,13 @@ map262_start=||do
 	objScript{objIndex=20, cb=|objIndex|do
 		repeat
 			objMove(objIndex, 1, 3)
-			mapFlagToggle(113)
+			mapFlagSet(625, true)
 			sleep(2/15)
-			mapFlagToggle(113)
+			mapFlagSet(625, false)
 			objMove(objIndex, 3, 3)
-			mapFlagToggle(112)
+			mapFlagSet(624, true)
 			sleep(2/15)
-			mapFlagToggle(112)
+			mapFlagSet(624, false)
 		until false
 	end}
 end

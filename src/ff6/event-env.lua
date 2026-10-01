@@ -815,12 +815,6 @@ objJumpHigh = |objIndex|do
 	obj.hflip = nil
 end
 
--- object-cmds
-mapFlagToggle = |flagIndex|do
-print('mapFlagToggle', flagIndex)
-	gameState.mapFlagSet(flagIndex, not gameState.mapFlagGet(flagIndex), true)
-end
-
 -- event-cmds
 objScript = |args|do
 	local objIndex = args!.objIndex

@@ -31,6 +31,11 @@ mapTouch = |func, triggerEnt, playerEnt|do
 	-- (touch-only) only let the leader touch?
 	if playerEnt ~= army.leader then return end
 
+	-- only if we moved?
+	-- TODO how to get around the fact so many change-levels go to doors...
+	-- this line broke turtle scene touch trigger in south figaro cave
+	--if playerEnt.standPos == playerEnt.lastStandPos then return end
+
 	local eventEnv = require 'ff6.event-env'
 
 	-- if we're mid-cutscene then don't do touch-events

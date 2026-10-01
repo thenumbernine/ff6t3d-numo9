@@ -414,7 +414,7 @@ map397_start=||do
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 2)
 		objEnableAnimation(objIndex)
-		mapFlagToggle(240)
+		mapFlagSet(496, true)
 	end}
 end
 

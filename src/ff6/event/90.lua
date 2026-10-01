@@ -2,6 +2,7 @@ return |env|do setfenv(1, env)
 ---------------- map90_ ----------------
 -- Cave to South Figaro: Turtle Room (WoR)
 
+-- TurtleMove
 -- called by map90
 local _0aed53=||do
 	objScript{objIndex=16, cb=|objIndex|do
@@ -9,9 +10,9 @@ local _0aed53=||do
 			objMove(objIndex, 1, 1)
 			sleep(4/15)
 			objMove(objIndex, 1, 1)
-			mapFlagToggle(240)
+			mapFlagSet(496, true)
 			sleep(2/15)
-			mapFlagToggle(240)
+			mapFlagSet(496, false)
 			sleep(2/15)
 			objMove(objIndex, 1, 1)
 			sleep(4/15)
@@ -20,9 +21,9 @@ local _0aed53=||do
 			objMove(objIndex, 3, 1)
 			sleep(4/15)
 			objMove(objIndex, 3, 1)
-			mapFlagToggle(240)
+			mapFlagSet(496, true)
 			sleep(2/15)
-			mapFlagToggle(240)
+			mapFlagSet(496, false)
 			sleep(2/15)
 			objMove(objIndex, 3, 1)
 			sleep(4/15)

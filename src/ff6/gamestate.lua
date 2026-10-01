@@ -751,24 +751,6 @@ end
 		end
 		mapIndex = parentMapIndex
 		destPos:set(parentMapPos)
---[[
-TODO when do we use parentMapPos vs when do we use the door destPos?
-- almost all doors to 511==parent have correct parentMapPos ..
-... except places like chocobo stables, whose dest is {0,0}
-... and if we used 511's destPos then what would be the purpose of setParentMap's destPos anyways?
-- meanwhile the start script parentMapPos is set to narshe exactly,
-... then the bigdoor to leave narshe would take you right to land directly on narshe
-... but for some reason the game bumps it to one beneath narshe
-	(on setmap does it cycle all objs and bump you y+ past any?)
---]]
--- with all that said ...
-if client.stage.name == 'generated maps #20'
-and mapIndex == 0
-and destPos == vec2(84, 33)
-then
-	destPos.y += 1
-end
-
 		print('setMap to parent mapIndex', mapIndex, 'pos', destPos)
 	end
 	if args.setParentMap then
@@ -873,6 +855,7 @@ end
 		for i=1,16 do
 			local ch = client.ents[i]
 			ch:setStandPos(yFlippedDestStandPos:unpack())
+			ch.lastStandPos:set(yFlippedDestStandPos:unpack())
 			ch:moveToStage(newStage)
 		end
 
@@ -880,7 +863,9 @@ end
 			army:moveToStage(newStage)
 		end
 	else
-		client.army.leader:setStandPos(yFlippedDestStandPos:unpack())
+		local leader = client.army.leader
+		leader:setStandPos(yFlippedDestStandPos:unpack())
+		leader.lastStandPos:set(yFlippedDestStandPos:unpack())
 	end
 
 	view:setStandPos(yFlippedDestStandPos:unpack())

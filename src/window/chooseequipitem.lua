@@ -36,7 +36,7 @@ ChooseEquipItemWindow.init = |:, args| do
 			}, #t+1
 		end)
 	)
-	self.statWin:refresh(equipField, ent[equipField])
+	self.statWin:refresh(equipField, nil)	-- assume "None" is highlighted first...
 end
 
 ChooseEquipItemWindow.close = |:, ...|do
