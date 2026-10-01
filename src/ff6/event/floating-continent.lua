@@ -1488,6 +1488,8 @@ _0a48d6=||do
 	mapFlagSet(1266, false)
 	mapFlagSet(1170, true)
 
+	-- this function is cutscene from floating continent to solitary island.
+	-- if timer is only set here then does that mean timers are saved in save file?
 	local _0a533f
 	_0a533f=||do
 		eventVars[7] -= 1

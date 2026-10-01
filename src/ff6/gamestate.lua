@@ -69,6 +69,10 @@ mapFlagIndex = {
 	-- 118 affects Narshe, affects dialog incl Lone Wolf
 	inWoR = 164,
 
+	SolitaryIsland_DiscoveredDeadCid = 178,
+	SolitaryIsland_CidRecovered = 179,
+	SolitaryIsland_CidDied = 180,
+
 	WoBFigaroCastleIsEast = 267,		-- aka next to Narshe
 	WoBFigaroCastleIsWest = 268,		-- aka next to Kohlingen
 
@@ -370,6 +374,11 @@ mapFlagGet = |flagIndex|do
 	end
 end
 
+mapFlag = setmetatable({}, {
+	__index = |t,k| mapFlagGet(k),
+	__newindex = |t,k,v| mapFlagSet(k,v,true),
+})
+
 -- keys 0 thru 36 for battle flags 0 thru 295
 -- ff6.lua's SaveSlot 'battleVars' overlaps this starting at the 4th byte...
 battleFlagBytes = {}
@@ -424,6 +433,11 @@ battleFlagSet = |flagIndex,value| do
 	end
 end
 
+battleFlag = setmetatable({}, {
+	__index = |t,k| battleFlagGet(k),
+	__newindex = |t,k,v| battleFlagSet(k,v,true),
+})
+
 -- battle vars overlap battle flags, right?
 -- and battle flags start at byte 0, because the highest i see referenced is 295...
 battleVarGet = |flagIndex|
@@ -460,6 +474,11 @@ formationFlagSet = |flagIndex,value| do
 		formationFlagBytes[k] &= ~mask
 	end
 end
+
+formationFlag = setmetatable({}, {
+	__index = |t,k| formationFlagGet(k),
+	__newindex = |t,k,v| formationFlagSet(k,v,true),
+})
 
 -- use this for script overrides via partySetChars
 -- returns the character, char's index, then the index in mapPartyChars

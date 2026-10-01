@@ -5,8 +5,11 @@ return |env|do setfenv(1, env)
 local _0a5713=||do
 	stopTimer(0)
 	dialog"CID: I feel much better!\nThanks, [CELES]!"
+
+	-- 179 = SolitaryIsland_CidRecovered
 	if mapFlagGet(179) then return end
 	mapFlagSet(179, true)
+
 	sleep(3/4)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -35,12 +38,19 @@ end -- return
 
 map397_npc0=map397_npc1:=||do
 	_0a534a()
+
+	-- 179 = SolitaryIsland_CidRecovered
 	if mapFlagGet(179) then return _0a5713() end
+
+	-- 180 = SolitaryIsland_CidDied
 	if mapFlagGet(180) then
 		--_0a5419
 		dialog"……"
+
+		-- 178 = SolitaryIsland_DiscoveredDeadCid
 		if mapFlagGet(178) then return end
 		mapFlagSet(178, true)
+
 		stopTimer(0)
 		MoveToFaceUpAtNPC()
 		dialog"[CELES]: Granddad.\nYou have to eat, or else…[CLEAR]W…what's the matter?"
@@ -137,7 +147,10 @@ map397_npc0=map397_npc1:=||do
 		end}
 		return
 	end
+
 	if not mapFlagGet(496) then return end
+
+	-- 466-469 = fish
 	if mapFlagGet(466) and not mapFlagGet(467) and not mapFlagGet(468) and not mapFlagGet(469) then
 		if mapFlagGet(466) then
 			mapFlagSet(466, false)
@@ -157,8 +170,11 @@ map397_npc0=map397_npc1:=||do
 		end
 		dialog"[CELES]: Granddad, here's a fish! Eat up!\nCID: Oh! Yum…\nChomp, munch, chew…"
 	end
+
+	-- eventVar[7] = Cid's health
 	eventVarCmp(eventVars[7], 256)
 	if mapFlagGet(417) then return _0a5713() end
+
 	eventVarCmp(eventVars[7], 230)
 	if mapFlagGet(417) then
 		--_0a5746
@@ -195,13 +211,18 @@ map397_npc0=map397_npc1:=||do
 		dialog"CID: My worst nightmare is to think of you alone here on this wretched island…hack…wheeze!!"
 		return
 	end
+
+	-- eventVarCmp(x, y); mapFlagGet(416) <-> x == y
+	-- eventVarCmp(x, y); mapFlagGet(417) <-> x > y
+	-- eventVarCmp(x, y); mapFlagGet(418) <-> x < y
+	-- so this is "if eventVars[7] > 30"
 	eventVarCmp(eventVars[7], 30)
 	if mapFlagGet(417) then
 		--_0a575e
 		dialog"CID: Cough…hack…ACK!!\nWhile I can still talk, I…wheeze…pant…want to thank you…cough!"
-		return
+	else
+		dialog"CID: Good-bye."
 	end
-	dialog"CID: Good-bye."
 end
 
 map397_npc6=||do
