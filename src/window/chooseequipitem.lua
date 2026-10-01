@@ -36,7 +36,7 @@ ChooseEquipItemWindow.init = |:, args| do
 			}, #t+1
 		end)
 	)
-	self.statWin:refresh(equipField, nil)
+	self.statWin:refresh(equipField, ent[equipField])
 end
 
 ChooseEquipItemWindow.close = |:, ...|do
