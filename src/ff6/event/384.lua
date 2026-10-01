@@ -44,7 +44,7 @@ map384_start=||do
 		setMapLayer{layer=2, x=41, y=11, w=5, h=1, data={143, 143, 143, 143, 143}}
 		refreshMapLayerChanges()
 	end
-	if mapFlagGet(505) or not mapFlagGet(506) then
+	if mapFlagGet(505) and mapFlagGet(506) then
 		--_0b2ebc
 		setMapLayer{layer=1, x=48, y=12, w=3, h=1, data={28, 171, 28}}
 		setMapLayer{layer=2, x=48, y=12, w=3, h=1, data={203, 143, 206}}

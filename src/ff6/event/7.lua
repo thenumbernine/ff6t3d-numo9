@@ -218,12 +218,12 @@ end
 
 map7_touch1=||do
 	if not mapFlagGet(582) then
-		if mapFlagGet(94) or mapFlagGet(112) then
+		if mapFlagGet(94) and not mapFlagGet(112) then
 			mapFlagSet(582, false)
 			setMap{mapIndex=511, dir=2, pos={0x00, 0x00}}
 			if not mapFlagGet(374) then return ReturnWorld() end
 		end
-		if mapFlagGet(119) or mapFlagGet(157) then
+		if mapFlagGet(119) and not mapFlagGet(157) then
 			mapFlagSet(582, false)
 			setMap{mapIndex=511, dir=2, pos={0x00, 0x00}}
 			if not mapFlagGet(374) then return ReturnWorld() end
@@ -626,7 +626,7 @@ map7_npc1=||do
 		objSetDir(objIndex, 2)
 	end}
 	dialog"[SETZER]: How…unusual!\nA coin with identical sides…!"
-	if mapFlagGet(421) or not mapFlagGet(420) then
+	if mapFlagGet(421) and mapFlagGet(420) then
 		objScript{objIndex=5, cb=|objIndex|do
 			objSetDir(objIndex, 2)
 		end}
@@ -641,7 +641,7 @@ map7_npc1=||do
 		objSetDir(objIndex, 2)
 	end}
 	dialog"[CELES]: I think you've been hustled, Mr. Gambler."
-	if mapFlagGet(421) or not mapFlagGet(420) then
+	if mapFlagGet(421) and mapFlagGet(420) then
 		objScript{objIndex=5, cb=|objIndex|do
 			objSetDir(objIndex, 3)
 		end}

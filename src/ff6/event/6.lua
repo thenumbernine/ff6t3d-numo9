@@ -40,7 +40,7 @@ map6_npc1=||do
 			objSetDir(objIndex, 3)
 		end}
 	end
-	if (not mapFlagGet(427)) and (mapFlagGet(419)) then
+	if not mapFlagGet(427) and mapFlagGet(419) then
 		objSetVisible(51, true)
 		objScript{objIndex=51, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)

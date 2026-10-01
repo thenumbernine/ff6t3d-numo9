@@ -75,8 +75,7 @@ map207_start=||do
 	objSetVisible(16, true)
 	sortObjects()
 	-- really goto's the next line ...
-	-- TODO my if-block prepend-not might not ()-wrap...
-	--if mapFlagGet(579) and not mapFlagGet(595) then end
+	--if mapFlagGet(579) or mapFlagGet(595) then end
 	mapFlagSet(1160, true)
 	if not mapFlagGet(595) then
 		changeBackgroundPalette{func=7, color=7, intensity=3}
@@ -109,7 +108,10 @@ map207_start=||do
 	if mapFlagGet(510) then
 		_0b49cf()
 	end
-	if not mapFlagGet(508) or mapFlagGet(509) or mapFlagGet(510) then
+	if not mapFlagGet(508)
+	and not mapFlagGet(509)
+	and not mapFlagGet(510)
+	then
 		_0b2caa()
 	end
 	if not mapFlagGet(438) then

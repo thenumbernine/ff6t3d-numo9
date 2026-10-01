@@ -199,7 +199,7 @@ map8_npc0=||do
 		objScript{objIndex=5, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 101, 51)
 		end}
-		if mapFlagGet(418) and not mapFlagGet(420) then
+		if mapFlagGet(418) or mapFlagGet(420) then
 			objScript{objIndex=5, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 103, 51)
 			end}

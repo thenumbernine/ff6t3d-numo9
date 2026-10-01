@@ -285,7 +285,7 @@ _0b65cc=||do
 	partySetChars(11, 5, 255, 255)
 	_0b39b5()
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(417) or not mapFlagGet(420) then
+	if mapFlagGet(417) and mapFlagGet(420) then
 		partySetChars(11, 5, 1, 4)
 	end
 	objScript{objIndex=52, cb=|objIndex|do

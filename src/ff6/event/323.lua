@@ -4,7 +4,7 @@ return |env|do setfenv(1, env)
 
 map323_start=||do
 	map325_start()
-	if (not mapFlagGet(164)) and (mapFlagGet(158)) then
+	if not mapFlagGet(164) and mapFlagGet(158) then
 		for i=1,6 do
 			changeBackgroundPalette{func=4, color=7, intensity=3}
 		end

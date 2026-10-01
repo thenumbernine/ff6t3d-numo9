@@ -105,7 +105,8 @@ _0b41a5=||do
 
 	-- 125 == Vector / After Banquet
 	-- 157 == Thamasa / Events Completed
-	if (mapFlagGet(125) or mapFlagGet(157))
+	if mapFlagGet(125)
+	and not mapFlagGet(157)
 	and not mapFlagGet(374)
 	then
 		return _0b4188()
@@ -145,15 +146,17 @@ _0b41a5=||do
 	if not mapFlagGet(427) then mapFlagSet(1154, false) end
 	if not mapFlagGet(428) then mapFlagSet(1155, false) end
 	if not mapFlagGet(429) then mapFlagSet(1156, false) end
-	if mapFlagGet(92) or mapFlagGet(106) then
+
+	if mapFlagGet(92) and not mapFlagGet(106) then
 		mapFlagSet(1152, false)
 	end
 
 	-- 125 == Vector / After Banquet
 	-- 157 == Thamasa / Events Completed
-	if mapFlagGet(125) or mapFlagGet(157) then
+	if mapFlagGet(125) and not mapFlagGet(157) then
 		mapFlagSet(1152, false)
 	end
+
 	return
 end
 
@@ -214,7 +217,8 @@ _0af532=||do
 	-- 122 == Cave to the Sealed Gate / Airship Crashed
 	-- 157 == Thamasa / Events Completed
 	-- 374 == ???
-	if (mapFlagGet(122) or mapFlagGet(157))
+	if mapFlagGet(122)
+	and not mapFlagGet(157)
 	and not mapFlagGet(374)
 	then
 		return

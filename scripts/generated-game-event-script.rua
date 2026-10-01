@@ -188,7 +188,7 @@ GameOver=||do
 	end}
 	clearOverlay()
 	shakeScreen(244)
-	if (not mapFlagGet(683)) and ((not mapFlagGet(684)) and ((not mapFlagGet(685)) and (not mapFlagGet(686)))) then
+	if not mapFlagGet(683) and not mapFlagGet(684) and not mapFlagGet(685) and not mapFlagGet(686) then
 		stopTimer(0)
 		stopTimer(1)
 		stopTimer(2)
@@ -248,7 +248,7 @@ SavePoint=map9_touch0:=map34_touch0:=map41_touch3:=map50_touch1:=map84_touch2:=m
 	mapFlagSet(307, true)
 	mapFlagSet(447, true)
 	dialog"An eerie glow surrounds you.[CLEAR]Want info about Save Points?\n [PROMPT] Yes\n [PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"At Save Points you can use a “Sleeping Bag” or “Tent”, and also save a game.[CLEAR]If you should perish, you'll automatically be able to play from your last save.[CLEAR]Though any GP, treasures, etc. you found will have to be found again, your Level and Exp. data will be retained.[CLEAR]You can save a game anywhere on the world map."
 			setUserControl(true)
@@ -259,11 +259,11 @@ SavePoint=map9_touch0:=map34_touch0:=map41_touch3:=map50_touch1:=map84_touch2:=m
 end
 MagiciteGhost=map104_npc4:=map221_npc18:=||do
 	dialog"Seems you have a piece of Magicite.[CLEAR]Want to learn more about Espers?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"To use an Esper it must be equipped. Choose “Skills” from the menu, then select “Espers.”[CLEAR]During battle, select Magic, and press up on the Control Pad. Press the A Button to use the Esper.[CLEAR]Remember, an Esper can only be used once per battle.[CLEAR]\n[TAB 9]Learning Magic[CLEAR]Learn new spells by equipping Espers. Switch Espers to learn different sets of spells.[CLEAR]The higher the “Learning Speed” the faster a spell is learned.[CLEAR]When equipped, some Espers will raise qualities (Strength, HP, MP etc.) to their maximum limits at the next “level up.”[END]"
 		end,
-		||do end
+		assert(Return)
 	)
 end
 GameStart=||do
@@ -6115,7 +6115,7 @@ FinalBattleEnding=||do
 	end}
 	dialog"It's breaking up!"
 	_0ac819()
-	if not mapFlagGet(416) or not mapFlagGet(752) then
+	if not mapFlagGet(416) and mapFlagGet(752) then
 		createObj(0)
 		objSetVisible(0, true)
 		objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -6126,7 +6126,7 @@ FinalBattleEnding=||do
 		end}
 		mapFlagSet(496, true)
 	end
-	if not mapFlagGet(417) or not mapFlagGet(753) then
+	if not mapFlagGet(417) and mapFlagGet(753) then
 		createObj(1)
 		objSetVisible(1, true)
 		objScript{objIndex=1, cb=|objIndex|do
@@ -6139,7 +6139,7 @@ FinalBattleEnding=||do
 		end}
 		mapFlagSet(496, true)
 	end
-	if not mapFlagGet(418) or not mapFlagGet(754) then
+	if not mapFlagGet(418) and mapFlagGet(754) then
 		createObj(2)
 		objSetVisible(2, true)
 		objScript{objIndex=2, cb=|objIndex|do
@@ -6152,7 +6152,7 @@ FinalBattleEnding=||do
 		end}
 		mapFlagSet(496, true)
 	end
-	if not mapFlagGet(419) or not mapFlagGet(755) then
+	if not mapFlagGet(419) and mapFlagGet(755) then
 		createObj(3)
 		objSetVisible(3, true)
 		objScript{objIndex=3, cb=|objIndex|do
@@ -6164,7 +6164,7 @@ FinalBattleEnding=||do
 		end}
 		mapFlagSet(496, true)
 	end
-	if not mapFlagGet(420) or not mapFlagGet(756) then
+	if not mapFlagGet(420) and mapFlagGet(756) then
 		createObj(4)
 		objSetVisible(4, true)
 		objScript{objIndex=4, cb=|objIndex|do
@@ -6176,7 +6176,7 @@ FinalBattleEnding=||do
 		end}
 		mapFlagSet(496, true)
 	end
-	if not mapFlagGet(421) or not mapFlagGet(757) then
+	if not mapFlagGet(421) and mapFlagGet(757) then
 		createObj(5)
 		objSetVisible(5, true)
 		objScript{objIndex=5, cb=|objIndex|do
@@ -6188,7 +6188,7 @@ FinalBattleEnding=||do
 		end}
 		mapFlagSet(496, true)
 	end
-	if not mapFlagGet(422) or not mapFlagGet(758) then
+	if not mapFlagGet(422) and mapFlagGet(758) then
 		createObj(6)
 		objSetVisible(6, true)
 		objScript{objIndex=6, cb=|objIndex|do
@@ -6200,7 +6200,7 @@ FinalBattleEnding=||do
 		end}
 		mapFlagSet(496, true)
 	end
-	if not mapFlagGet(423) or not mapFlagGet(759) then
+	if not mapFlagGet(423) and mapFlagGet(759) then
 		createObj(7)
 		objSetVisible(7, true)
 		objScript{objIndex=7, cb=|objIndex|do
@@ -6212,7 +6212,7 @@ FinalBattleEnding=||do
 		end}
 		mapFlagSet(496, true)
 	end
-	if not mapFlagGet(424) or not mapFlagGet(760) then
+	if not mapFlagGet(424) and mapFlagGet(760) then
 		createObj(8)
 		objSetVisible(8, true)
 		objScript{objIndex=8, cb=|objIndex|do
@@ -6224,7 +6224,7 @@ FinalBattleEnding=||do
 		end}
 		mapFlagSet(496, true)
 	end
-	if not mapFlagGet(425) or not mapFlagGet(761) then
+	if not mapFlagGet(425) and mapFlagGet(761) then
 		createObj(9)
 		objSetVisible(9, true)
 		objScript{objIndex=9, cb=|objIndex|do
@@ -6236,7 +6236,7 @@ FinalBattleEnding=||do
 		end}
 		mapFlagSet(496, true)
 	end
-	if not mapFlagGet(426) or not mapFlagGet(762) then
+	if not mapFlagGet(426) and mapFlagGet(762) then
 		createObj(10)
 		objSetVisible(10, true)
 		objScript{objIndex=10, cb=|objIndex|do
@@ -6248,7 +6248,7 @@ FinalBattleEnding=||do
 		end}
 		mapFlagSet(496, true)
 	end
-	if not mapFlagGet(427) or not mapFlagGet(763) then
+	if not mapFlagGet(427) and mapFlagGet(763) then
 		createObj(11)
 		objSetVisible(11, true)
 		objScript{objIndex=11, cb=|objIndex|do
@@ -6260,7 +6260,7 @@ FinalBattleEnding=||do
 		end}
 		mapFlagSet(496, true)
 	end
-	if not mapFlagGet(428) or not mapFlagGet(764) then
+	if not mapFlagGet(428) and mapFlagGet(764) then
 		createObj(12)
 		objSetVisible(12, true)
 		objScript{objIndex=12, cb=|objIndex|do
@@ -6272,7 +6272,7 @@ FinalBattleEnding=||do
 		end}
 		mapFlagSet(496, true)
 	end
-	if not mapFlagGet(429) or not mapFlagGet(765) then
+	if not mapFlagGet(429) and mapFlagGet(765) then
 		createObj(13)
 		objSetVisible(13, true)
 		objScript{objIndex=13, cb=|objIndex|do
@@ -12470,20 +12470,20 @@ map299_touch9=||do
 		return
 	end
 	dialog"The tombstone is blank.\nCarve something?\n[PROMPT]  Yes\n [PROMPT]  No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			if not mapFlagGet(194) or not mapFlagGet(195) or not mapFlagGet(196) or not mapFlagGet(197) then
 				dialog"Nothing appropriate comes to mind…"
 				return
 			end
 			dialog"[PROMPT] DLRO\n[PROMPT] ERAU\n[PROMPT] QSSI\n[PROMPT] WEHT"
-			callForDialogResult(
+			return callForDialogResult(
 				||do
 					dialog"[PROMPT] ERAU\n[PROMPT] QSSI\n[PROMPT] WEHT"
-					callForDialogResult(
+					return callForDialogResult(
 						||do
 							dialog"\n[PROMPT] QSSI\n[PROMPT] WEHT"
-							callForDialogResult(
+							return callForDialogResult(
 								||do
 									dialog"\nWEHTQSSI ERAUDLRO"
 								end,
@@ -12494,7 +12494,7 @@ map299_touch9=||do
 						end,
 						||do
 							dialog"\n[PROMPT] ERAU\n[PROMPT] WEHT"
-							callForDialogResult(
+							return callForDialogResult(
 								||do
 									dialog"\nWEHT ERAUQSSIRO DL"
 								end,
@@ -12505,7 +12505,7 @@ map299_touch9=||do
 						end,
 						||do
 							dialog"\n[PROMPT] ERAU\n[PROMPT] QSSI"
-							callForDialogResult(
+							return callForDialogResult(
 								||do
 									dialog"\nQSSIAU ERWEHTDLRO"
 								end,
@@ -12518,10 +12518,10 @@ map299_touch9=||do
 				end,
 				||do
 					dialog"[PROMPT] DLRO\n[PROMPT] QSSI\n[PROMPT] WEHT"
-					callForDialogResult(
+					return callForDialogResult(
 						||do
 							dialog"\n[PROMPT] QSSI\n[PROMPT] WEHT"
-							callForDialogResult(
+							return callForDialogResult(
 								||do
 									dialog"\nWEHTQSSIDLROERAU"
 								end,
@@ -12532,7 +12532,7 @@ map299_touch9=||do
 						end,
 						||do
 							dialog"\n[PROMPT] DLRO\n[PROMPT] WEHT"
-							callForDialogResult(
+							return callForDialogResult(
 								||do
 									dialog"\nWEHTDLROQSSIERAU"
 								end,
@@ -12543,7 +12543,7 @@ map299_touch9=||do
 						end,
 						||do
 							dialog"\n[PROMPT] DLRO\n[PROMPT] QSSI"
-							callForDialogResult(
+							return callForDialogResult(
 								||do
 									dialog"\nQSSIDLROWEHTERAU"
 								end,
@@ -12556,10 +12556,10 @@ map299_touch9=||do
 				end,
 				||do
 					dialog"[PROMPT] DLRO\n[PROMPT] ERAU\n[PROMPT] WEHT"
-					callForDialogResult(
+					return callForDialogResult(
 						||do
 							dialog"\n[PROMPT] ERAU\n[PROMPT] WEHT"
-							callForDialogResult(
+							return callForDialogResult(
 								||do
 									dialog"\nWEHTERAUDLROQSSI"
 								end,
@@ -12570,7 +12570,7 @@ map299_touch9=||do
 						end,
 						||do
 							dialog"\n[PROMPT] DLRO\n[PROMPT] WEHT"
-							callForDialogResult(
+							return callForDialogResult(
 								||do
 									dialog"\nWEHTDLRO ERAUQSSI"
 								end,
@@ -12581,7 +12581,7 @@ map299_touch9=||do
 						end,
 						||do
 							dialog"\n[PROMPT] DLRO\n[PROMPT] ERAU"
-							callForDialogResult(
+							return callForDialogResult(
 								||do
 									dialog"\nERAUDLROHT WEQSSI"
 								end,
@@ -12594,10 +12594,10 @@ map299_touch9=||do
 				end,
 				||do
 					dialog"[PROMPT] DLRO\n[PROMPT] ERAU\n[PROMPT] QSSI"
-					callForDialogResult(
+					return callForDialogResult(
 						||do
 							dialog"\n[PROMPT] ERAU\n[PROMPT] QSSI"
-							callForDialogResult(
+							return callForDialogResult(
 								||do
 									dialog"\nQSSI ERAUDL ROWEHT"
 								end,
@@ -12618,7 +12618,7 @@ map299_touch9=||do
 						end,
 						||do
 							dialog"\n[PROMPT] DLRO\n[PROMPT] QSSI"
-							callForDialogResult(
+							return callForDialogResult(
 								||do
 									dialog"\nQSSIRO DLERAUWEHT"
 								end,
@@ -12629,7 +12629,7 @@ map299_touch9=||do
 						end,
 						||do
 							dialog"\n[PROMPT] DLRO\n[PROMPT] ERAU"
-							callForDialogResult(
+							return callForDialogResult(
 								||do
 									dialog"\nAUERDLRO QSSIWEHT"
 								end,
@@ -12642,7 +12642,7 @@ map299_touch9=||do
 				end
 			)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map299_touch0=||do
@@ -14772,7 +14772,7 @@ map397_npc0=map397_npc1:=||do
 		return
 	end
 	if not mapFlagGet(496) then return end
-	if mapFlagGet(466) and not mapFlagGet(467) and not mapFlagGet(468) and not mapFlagGet(469) then
+	if mapFlagGet(466) or mapFlagGet(467) or mapFlagGet(468) or mapFlagGet(469) then
 		if mapFlagGet(466) then
 			mapFlagSet(466, false)
 			eventVars[7] += 32
@@ -15279,7 +15279,7 @@ map393_touch15=||do
 	if mapFlagGet(509) then
 		--_0a57a8
 		dialog"[PROMPT] (Jump!!)\n[PROMPT] (Gotta wait for [SHADOW]…)"
-		callForDialogResult(_0a48c1, Return)
+		return callForDialogResult(_0a48c1, Return)
 		return
 	end
 	mapFlagSet(509, true)
@@ -15298,7 +15298,7 @@ map393_touch15=||do
 		until false
 	end}
 	dialog"The airship's below.\n[PROMPT] (Jump!!)\n[PROMPT] (Wait!!)"
-	callForDialogResult(_0a48c1, Return)
+	return callForDialogResult(_0a48c1, Return)
 end
 -- called by map393_touch15, map394_touch19
 _0a5806=||do
@@ -15383,8 +15383,8 @@ map394_touch21=||do
 		objMove(objIndex, 0, 3)
 	end}
 	setScreenLocked(false)
-	callForDialogResult(
-		||do end,
+	return callForDialogResult(
+		assert(Return),
 		||do
 			setCharSwitchFlags(0xde)
 			charSwitch{
@@ -17176,7 +17176,7 @@ map61_npc5=||do
 	dialog"Lots of requests this month!\nIf it's your wish, I'll take you beyond the mountains."
 	if not mapFlagGet(267) then goto _0a684f end
 	dialog"[PROMPT] (Go to Kohlingen?)\n[PROMPT] (Stop?)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=21, block=true, cb=|objIndex|do
 				objMove(objIndex, 0, 3)
@@ -17219,12 +17219,12 @@ map61_npc5=||do
 				objMoveDiag(objIndex, 10)
 			end}
 		end,
-		||do end
+		assert(Return)
 	)
 end
 ::_0a684f::
 dialog"[PROMPT] (Go to Figaro?)\n[PROMPT] (Stop?)"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		objScript{objIndex=21, block=true, cb=|objIndex|do
 			objMove(objIndex, 0, 3)
@@ -17267,7 +17267,7 @@ callForDialogResult(
 			objMoveDiag(objIndex, 6)
 		end}
 	end,
-	||do end
+	assert(Return)
 )
 end -- return
 ::_0a68d8::
@@ -17281,7 +17281,7 @@ return
 if mapFlagGet(623) then goto _0a695e end
 if not mapFlagGet(262) then goto _0a68fd end
 dialog"[PROMPT] (Go to Kohlingen?)\n[PROMPT] (Stop?)"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		objScript{objIndex=21, block=true, cb=|objIndex|do
 			objMove(objIndex, 0, 3)
@@ -17326,12 +17326,12 @@ callForDialogResult(
 			objMoveDiag(objIndex, 3)
 		end}
 	end,
-	||do end
+	assert(Return)
 )
 return
 ::_0a68fd::
 dialog"[PROMPT] (Go to Figaro?)\n[PROMPT] (Stop?)"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		objScript{objIndex=21, block=true, cb=|objIndex|do
 			objMove(objIndex, 0, 3)
@@ -17374,7 +17374,7 @@ callForDialogResult(
 		objMoveDiag(objIndex, 1)
 		objMoveDiag(objIndex, 1)
 	end,
-	||do end
+	assert(Return)
 )
 return
 ::_0a694f::
@@ -17386,7 +17386,7 @@ mapFlagSet(919, true)
 sleep(1/2)
 ::_0a695e::
 dialog"There's something odd about this stratum…[CLEAR]It's as if we've bumped into something…\n[PROMPT] (Continue journey)\n[PROMPT] (Stop and explore)"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		mapFlagSet(695, false)
 		mapFlagSet(623, false)
@@ -17399,7 +17399,7 @@ callForDialogResult(
 		if not mapFlagGet(295) then goto _0a6931 end
 		endScript()
 	end,
-	||do end
+	assert(Return)
 )
 return
 map61_touch0=||do
@@ -18620,7 +18620,7 @@ map59_touch0=||do
 	if mapFlagGet(437) or not mapFlagGet(432) then return end
 	mapFlagSet(437, true)
 	dialog"Need a rest?\n[PROMPT](Yes)\n[PROMPT](No)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 3)
@@ -19211,7 +19211,7 @@ map59_touch0=||do
 			_0acfbd()
 			mapFlagSet(460, false)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 ::_0a71d4::
@@ -19565,8 +19565,8 @@ map47_npc0=map91_npc0:=map91_npc1:=||do
 end
 ::_0a77e1::
 dialog"Nikeah-bound ferry.\n[PROMPT] (Still need to shop.)\n[PROMPT] (Hop aboard?)"
-callForDialogResult(
-	||do end,
+return callForDialogResult(
+	assert(Return),
 	||do
 		setMap{mapIndex=1, dir=0, pos={0x71, 0x5b}}
 		objSetSpeed(objIndex, 1)
@@ -19690,7 +19690,7 @@ map76_npc1=||do
 end
 map76_npc3=||do
 	dialog"80 GP per night!\nWell?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(80)
 			if mapFlagGet(446) then goto NotEnoughGP end
@@ -19716,7 +19716,7 @@ map76_npc3=||do
 ::_0a78d7::
 			_0acf98()
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map76_npc4=||do
@@ -19766,13 +19766,13 @@ map84_touch0=||do
 	if mapFlagGet(269) then return end
 	if not mapFlagGet(465) then return end
 	dialog"[PROMPT](Wind the clock?)\n[PROMPT](Leave it.)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			playSound(187)
 			_0aecf8()
 			mapFlagSet(269, true)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map84_touch1=||do
@@ -19892,7 +19892,7 @@ dialog"There's nothing left of my home town."
 return
 map80_npc1=||do
 	dialog"Chocobo ride for 80 GP.\nHop aboard?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			if mapFlagGet(308) then goto _0a7a4b end
 			_0cd2e4()
@@ -19928,7 +19928,7 @@ map80_npc1=||do
 			setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2, async=true}
 			endScript()
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map80_npc0=map173_npc1:=map205_npc0:=||do
@@ -20099,7 +20099,7 @@ end}
 end -- return
 ::_0a7c03::
 dialog"The password is…\n[PROMPT]“Rose bud”\n[PROMPT]“Courage”\n[PROMPT]“Failure”"
-callForDialogResult(
+return callForDialogResult(
 	_0a7c28,
 	||do
 		dialog"Secret entrance."
@@ -20512,7 +20512,7 @@ map83_npc1=||do
 	if not mapFlagGet(29) or mapFlagGet(465) then return end
 	_0acad9()
 	dialog"There's a clock key in his pocket…\n[PROMPT](Take it.)\n[PROMPT](Stealing is wrong.)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objAction(objIndex, 26, true)
@@ -20553,7 +20553,7 @@ map83_npc1=||do
 			mapFlagSet(465, true)
 			mapFlagSet(496, true)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 ::_0a7f74::
@@ -21500,13 +21500,13 @@ mapFlagSet(504, true)
 end -- return
 ::_0a8623::
 dialog"MERCHANT: Look!\nAs luck would have it, I'm fresh out of merchandise![CLEAR][PROMPT](I'm gonna pound your face!)\n[PROMPT](Guess I'm out of luck!)"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		eventBattle{eventBattleOptionsIndex=10, background=43}
 		if battleFlagGet(64) then goto _0a8608 end
 		_0a85ba()
 	end,
-	||do end
+	assert(Return)
 )
 return
 ::_0a862e::
@@ -21542,7 +21542,7 @@ if mapFlagGet(437) then return end
 if not mapFlagGet(260) and not mapFlagGet(259) then return end
 dialog"[PROMPT](Change clothes?)\n[PROMPT](These are fine.)"
 mapFlagSet(437, true)
-callForDialogResult(_0a867c, Return)
+return callForDialogResult(_0a867c, Return)
 end -- return
 _0a867c=||do
 	objSetSprite(1, 1)
@@ -21815,7 +21815,7 @@ _0a880f=||do
 end
 map83_npc3=||do
 	dialog"[PROMPT] (Remove her chains?)\n[PROMPT] (Wait a few minutes.)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			MoveToFaceUpAtNPC()
 			createObj(16)
@@ -21854,7 +21854,7 @@ map83_npc3=||do
 			dialog"[CELES]: You're awfully short for a soldier.\n[LOCKE]: Oh, I forgot I was wearing a uniform!"
 			if not mapFlagGet(295) then goto _0a889d end
 		end,
-		||do end
+		assert(Return)
 	)
 end
 ::_0a888a::
@@ -22427,8 +22427,8 @@ map187_npc0=||do
 	if mapFlagGet(164) then goto _0a8cda end
 	dialog"South Figaro-bound ferry.\n[PROMPT] (Still need to shop.)\n[PROMPT] (Hop aboard?)"
 	if not mapFlagGet(68) then goto _0a8cd2 end
-	callForDialogResult(
-		||do end,
+	return callForDialogResult(
+		assert(Return),
 		||do
 			_0a8cef()
 			setMap{mapIndex=0, dir=0, pos={0x79, 0x3d}}
@@ -22457,8 +22457,8 @@ map187_npc0=||do
 	)
 end
 ::_0a8cd2::
-callForDialogResult(
-	||do end,
+return callForDialogResult(
+	assert(Return),
 	||do
 		_0a8cef()
 		setMap{mapIndex=0, dir=0, pos={0x79, 0x3d}}
@@ -22543,8 +22543,8 @@ dialog"This ship belongs to the Crimson Robbers."
 return
 ::_0a8ce4::
 dialog"South Figaro-bound ferry.\n[PROMPT] (Still need to shop.)\n[PROMPT] (Hop aboard?)"
-callForDialogResult(
-	||do end,
+return callForDialogResult(
+	assert(Return),
 	||do
 		setMap{mapIndex=1, dir=0, pos={0x8e, 0x4c}}
 		objSetSpeed(objIndex, 1)
@@ -22608,7 +22608,7 @@ _0a8cef=||do
 end
 map171_npc0=||do
 	dialog"Good mattress for 150 GP!\nStay a while?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(150)
 			if mapFlagGet(446) then goto NotEnoughGP end
@@ -22631,7 +22631,7 @@ map171_npc0=||do
 			end}
 			InnFadeIn()
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map169_npc1=||do
@@ -22711,7 +22711,7 @@ dialog"I'm hiding away from Kefka."
 return
 map173_npc0=||do
 	dialog"Chocobo ride for 80 GP.\nHop aboard?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			if mapFlagGet(308) then goto _0a8fc9 end
 			_0cd2e4()
@@ -22740,7 +22740,7 @@ map173_npc0=||do
 			setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2, async=true}
 			endScript()
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map172_npc0=||do
@@ -23482,7 +23482,7 @@ end
 dialog"Climb the stairs of the building with the CAFE sign on it, and you can find a path leading to Mt. Zozo."
 if mapFlagGet(475) then return end
 dialog"With this Rust-Rid you can open that door.[CLEAR]Yours for 1000 GP!\n[PROMPT] Yes\n[PROMPT] No"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		takeGP(1000)
 		if mapFlagGet(446) then goto NotEnoughGP end
@@ -23490,7 +23490,7 @@ callForDialogResult(
 		dialog"Purchased Rust-Rid!"
 		mapFlagSet(475, true)
 	end,
-	||do end
+	assert(Return)
 )
 end -- return
 map221_npc16=||do
@@ -23664,7 +23664,7 @@ map221_touch8=||do
 	mapFlagSet(437, true)
 	clearOverlay()
 	dialog"Use the crane to go down?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				changeLayerPriority(2)
@@ -23733,7 +23733,7 @@ map221_touch8=||do
 				objSetSpeed(objIndex, 2)
 			end}
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map221_npc13=||do
@@ -23751,7 +23751,7 @@ map225_touch1=||do
 	mapFlagSet(498, false)
 	if not mapFlagGet(436) or not mapFlagGet(432) or mapFlagGet(496) then return end
 	dialog"Clock's hands have stopped.\nPlease reset the hour.[CLEAR][PROMPT] (2:00)   [PROMPT] (4:00)\n[PROMPT] (6:00)   [PROMPT] (8:00)\n[PROMPT] (10:00)  [PROMPT] (12:00)"
-	callForDialogResult(
+	return callForDialogResult(
 		_0a96e4,
 		_0a96e4,
 		||do
@@ -23765,7 +23765,7 @@ map225_touch1=||do
 end
 _0a96e4=||do
 	dialog"Clock's hands have stopped.\nPlease reset the minute.[CLEAR][PROMPT] (0:10)   [PROMPT] (0:20)\n[PROMPT] (0:30)   [PROMPT] (0:40)\n[PROMPT] (0:50)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			mapFlagSet(498, true)
 			return _0a96fa(objIndex)
@@ -23778,7 +23778,7 @@ _0a96e4=||do
 end
 _0a96fa=||do
 	dialog"Clock's hands have stopped.\nPlease reset the second.[CLEAR][PROMPT] (0:00:10)   [PROMPT] (0:00:20)\n[PROMPT] (0:00:30)   [PROMPT] (0:00:40)\n[PROMPT] (0:00:50)"
-	callForDialogResult(
+	return callForDialogResult(
 		_0a9716,
 		_0a9716,
 		_0a9716,
@@ -25013,7 +25013,7 @@ end
 
 map217_npc1=||do
 	dialog"MADUIN: Listen well, and think clearly![CLEAR]What will you do?\n[PROMPT](Return together?)\n[PROMPT](Leave her here?)"
-	return callForDialogResult(
+	return return callForDialogResult(
 		||do
 			objSetSolid(49, false)
 			objSetSolid(17, false)
@@ -26294,7 +26294,7 @@ blackjack_book=map6_npc1:=||do
 			objSetDir(objIndex, 3)
 		end}
 	end
-	if (not mapFlagGet(427)) and (mapFlagGet(419)) then
+	if not mapFlagGet(427) and mapFlagGet(419) then
 		objSetVisible(51, true)
 		objScript{objIndex=51, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -27197,7 +27197,7 @@ _0aad4c=||do
 	objSetVisible(49, true)
 	fadeIn()
 	waitForFade()
-	if not mapFlagGet(33) or mapFlagGet(30) or mapFlagGet(68) then
+	if mapFlagGet(33) and not mapFlagGet(30) and not mapFlagGet(68) then
 		dialog"[EDGAR] and [TERRA] race toward Narshe while protecting Banon…[CLEAR]…but what about [SABIN], who was swallowed by the raging waters…?\nAnd…[CLEAR]…how is [LOCKE] faring, after having penetrated the Empire's defenses in South Figaro…[CLEAR]Is all going according to plan…?"
 	end
 	sleep(1/2)
@@ -29280,11 +29280,11 @@ end -- return
 map238_touch0=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog"Read the score?\n[PROMPT] (Yes)\n[PROMPT] (No)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"Scene 1[CLEAR]Oh my hero, so far away now. Will I ever see your smile?\nLove goes away, like night into day. It's just a fading dream…[CLEAR]I'm the darkness, you're the stars. Our love is brighter than the sun. For eternity, for me there can be,[CLEAR]only you, my chosen one.\nMust I forget you? Our solemn promise? Will autumn take the place of spring?[CLEAR]What shall I do? I'm lost without you. Speak to me once more![CLEAR]…here you pick up the flowers.\nClimb the stairs to the balcony high atop the castle. Raise the flowers to the stars.[CLEAR](Hurry! You have just moments before Scene 2 starts!\n[TAB 7]The Impresario)[CLEAR]Scene 2\n…………………………[END]"
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map238_touch1=||do
@@ -29309,7 +29309,7 @@ map238_touch1=||do
 	end}
 	dialog("The next line is…?\n   [PROMPT](Oh my hero…)\n   [PROMPT](Alas, Draco…)[KEYPRESS 17][KEYPRESS][END]", {hideBG=true})
 	syncSPC(1)
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog("♬ Oh [SLEEP 3]my [SLEEP 4]hero, [SLEEP 9]\n   so far away now. [SLEEP 12][KEYPRESS]\n   Will I ever [SLEEP 10]see your smile? [SLEEP 16][KEYPRESS][CLEAR]♬ Love goes away, [SLEEP 13]\n   like night into day. [SLEEP 12][KEYPRESS][CLEAR]♬ It's just a fading dream… ♬ [SLEEP 8][KEYPRESS]\n   [PROMPT](I wish I…)\n   [PROMPT](I'm the darkness) [KEYPRESS 14][KEYPRESS][END]♬ Alas, Drac", {async=true,hideBG=true})
 			for i=1,3 do
@@ -29455,7 +29455,7 @@ map238_touch1=||do
 			end}
 			sleep(32/60)
 			syncSPC(2)
-			callForDialogResult(
+			return callForDialogResult(
 				||do
 					dialog("♬ I wish I…uh? [SLEEP 16][KEYPRESS][END]", {async=true,hideBG=true})
 					_0abdaf()
@@ -29501,7 +29501,7 @@ map238_touch1=||do
 						objSetDir(objIndex, 2)
 					end}
 					syncSPC(3)
-					callForDialogResult(
+					return callForDialogResult(
 						||do
 							dialog("♬ Must I forget you? [SLEEP 10]\n   Our solemn promise? [SLEEP 11][KEYPRESS]\n   Will autumn [SLEEP 9]take the place\n   of spring? [SLEEP 16][KEYPRESS][CLEAR]♬ What shall I do? [SLEEP 10]\n   I'm lost without you. [SLEEP 12][KEYPRESS]\n   Speak [SLEEP 6]to me [SLEEP 3]once more! ♬ [SLEEP 16][KEYPRESS][END]♬ Prince R", {async=true,hideBG=true})
 							for i=1,3 do
@@ -35332,8 +35332,7 @@ _0af493=||do
 	sortObjects()
 	objSetVisible(16, false)
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(425) then return end
-	if mapFlagGet(761) then return end
+	if mapFlagGet(425) or mapFlagGet(761) then return end
 	mapFlagSet(1110, true)
 	createObj(16)
 	sortObjects()
@@ -35342,12 +35341,12 @@ _0af493=||do
 end
 map7_touch1=||do
 	if mapFlagGet(582) then goto _0af4fa end
-	if mapFlagGet(94) or mapFlagGet(112) then
+	if mapFlagGet(94) and not mapFlagGet(112) then
 		mapFlagSet(582, false)
 		setMap{mapIndex=511, dir=2, pos={0x00, 0x00}}
 		if not mapFlagGet(374) then goto ReturnWorld end
 	end
-	if mapFlagGet(119) or mapFlagGet(157) then
+	if mapFlagGet(119) and not mapFlagGet(157) then
 		mapFlagSet(582, false)
 		setMap{mapIndex=511, dir=2, pos={0x00, 0x00}}
 		if not mapFlagGet(374) then goto ReturnWorld end
@@ -35384,13 +35383,17 @@ end -- return
 
 local _0af56e=||do
 	dialog("[PROMPT](Lift-off)\n[PROMPT](Not just yet)", {bottomOfScreen=true})
-	callForDialogResult(assert(_0af58d), Return)
+	return callForDialogResult(assert(_0af58d), Return)
 end
 map6_touch0=map11_touch0:=||do
 	if not mapFlagGet(435) or not mapFlagGet(436) then return end
-	if mapFlagGet(122) or mapFlagGet(157) then
-		if not mapFlagGet(374) then return end
+	if mapFlagGet(122)
+	and not mapFlagGet(157)
+	and not mapFlagGet(374)
+	then
+		return
 	end
+
 	if not mapFlagGet(367) then return end
 	if mapFlagGet(158) then return _0af579() end
 	if mapFlagGet(368) then return _0af56e() end
@@ -35408,7 +35411,7 @@ end
 _0af579=||do
 	if mapFlagGet(159) then return _0af56e() end
 	dialog("[PROMPT] (Find the Floating Continent)\n[PROMPT] (Lift-off)\n[PROMPT] (Not just yet)", {bottomOfScreen=true})
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog("[SETZER]: Quick!\nLet's jump onto that thing![CLEAR]Only 3 allowed in your party.\nThe others must stay on board.", {bottomOfScreen=true})
 			_0acb9f()
@@ -35751,8 +35754,8 @@ _0af58d=||do
 end
 _0af59d=||do
 	dialog"Change party members?\n[PROMPT] No\n[PROMPT] Yes"
-	callForDialogResult(
-		||do end,
+	return callForDialogResult(
+		assert(Return),
 		||do
 			if mapFlagGet(164) then goto _0a047d end
 			_0b0e1c()
@@ -35821,7 +35824,7 @@ map109_npc10=||do
 end
 map111_npc0=||do
 	dialog"Take a nap?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			if mapFlagGet(433) then goto _0af667 end
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -35848,7 +35851,7 @@ map111_npc0=||do
 			end}
 			InnFadeIn()
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map109_npc0=||do
@@ -36456,7 +36459,7 @@ dialog"Banon?\nHe went outside a moment ago."
 return
 map108_npc0=||do
 	dialog"BANON: Have you made a decision?[CLEAR]Will you become our last ray of hope?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			if mapFlagGet(23) then goto _0afbc9 end
 			if not mapFlagGet(432) then goto _0afb31 end
@@ -37301,7 +37304,7 @@ map109_touch3=||do
 		objAction(objIndex, 9, false)
 	end}
 	dialog"Someone dropped a scrap of paper…[CLEAR][PROMPT] Toss it in the trash.\n[PROMPT] Leave it there."
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 2)
@@ -38182,7 +38185,7 @@ map113_touch0=map113_npc0:=map113_npc1:=||do
 	end
 	mapFlagSet(437, true)
 	dialog"Hop aboard the raft?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			mapFlagSet(1276, false)
 			mapFlagSet(1277, false)
@@ -38259,7 +38262,7 @@ map113_touch0=map113_npc0:=map113_npc1:=||do
 			end}
 			objWaitFor(49)
 			dialog"Which way?\n    [PROMPT] (Straight)\n\n [PROMPT] (Left)[TAB 6][PROMPT] (Right)[END]"
-			callForDialogResult(
+			return callForDialogResult(
 				||do
 					objScript{objIndex=49, cb=|objIndex|do
 						objSetSpeed(objIndex, 3)
@@ -38519,13 +38522,13 @@ map113_touch0=map113_npc0:=map113_npc1:=||do
 				end
 			)
 		end,
-		||do end
+		assert(Return)
 	)
 	return _0b05f0(objIndex)
 end
 ::_0b07f2::
 dialog"Hey, which way?\n[TAB 9][PROMPT]  (Up)\n\n [PROMPT] (Left)[END]"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		objScript{objIndex=49, cb=|objIndex|do
 			objSetSpeed(objIndex, 3)
@@ -38938,13 +38941,13 @@ map115_npc0=||do
 	sleep(6/4)
 	mapFlagSet(11, true)
 	dialog"Welcome a partner?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(_0b0aca, _0b0b07)
+	return callForDialogResult(_0b0aca, _0b0b07)
 end
 ::_0b0ab9::
 dialog"[SABIN]: You…on a journey?\nI got separated from my friends. Say, can you tell me how to get to Narshe?"
 dialog"[SHADOW]: Imperial soldiers have built a base somewhere beyond the forest.[CLEAR][SABIN]: …Already!?\n[SHADOW]: They seem to have their sights set on Doma Castle.[CLEAR][SABIN]: So Doma's next, huh?\nI have to reach Narshe immediately![CLEAR][SHADOW]: Your only hope is through Doma.\nI'll show you the way.[CLEAR]Just know that I may take off at any time, if I feel like it."
 dialog"Welcome a partner?\n[PROMPT] Yes\n[PROMPT] No"
-callForDialogResult(_0b0aca, _0b0b07)
+return callForDialogResult(_0b0aca, _0b0b07)
 end -- return
 _0b0aca=||do
 	dialog"[SHADOW]: The Reaper is always just a step behind me…"
@@ -39061,11 +39064,11 @@ map115_npc2=||do
 	dialog"MERCHANT: Howdy. I own the dry goods business out here!"
 	dialog"MERCHANT: You're…not from these parts, huh?"
 	dialog"MERCHANT: We'll, no matter!\n[PROMPT] See the goods\n[PROMPT] Not interested"
-	callForDialogResult(_0b0bac, _0b0bb4)
+	return callForDialogResult(_0b0bac, _0b0bb4)
 end
 ::_0b0ba1::
 dialog"MERCHANT: Welcome!\nNeed anything?\n[PROMPT] What have you?\n[PROMPT] No thanks."
-callForDialogResult(_0b0bac, _0b0bb4)
+return callForDialogResult(_0b0bac, _0b0bb4)
 end -- return
 _0b0bac=||do
 	openShopMenu(39)
@@ -39376,7 +39379,7 @@ map117_npc10=||do
 end
 map117_npc13=||do
 	dialog"Urrgh! The top won't open.[CLEAR]Right…\n[PROMPT] (Kick it)\n[PROMPT] (Hit it)\n[PROMPT] (Leave it)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objDisableAnimation(objIndex)
@@ -41620,7 +41623,7 @@ map8_npc0=||do
 		objScript{objIndex=5, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 101, 51)
 		end}
-		if mapFlagGet(418) and not mapFlagGet(420) then
+		if mapFlagGet(418) or mapFlagGet(420) then
 			objScript{objIndex=5, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 103, 51)
 			end}
@@ -42453,7 +42456,7 @@ map7_npc1=||do
 		objSetDir(objIndex, 2)
 	end}
 	dialog"[SETZER]: How…unusual!\nA coin with identical sides…!"
-	if mapFlagGet(421) or not mapFlagGet(420) then
+	if mapFlagGet(421) and mapFlagGet(420) then
 		objScript{objIndex=5, cb=|objIndex|do
 			objSetDir(objIndex, 2)
 		end}
@@ -42468,7 +42471,7 @@ map7_npc1=||do
 		objSetDir(objIndex, 2)
 	end}
 	dialog"[CELES]: I think you've been hustled, Mr. Gambler."
-	if mapFlagGet(421) or not mapFlagGet(420) then
+	if mapFlagGet(421) and mapFlagGet(420) then
 		objScript{objIndex=5, cb=|objIndex|do
 			objSetDir(objIndex, 3)
 		end}
@@ -42552,7 +42555,7 @@ map7_npc3=||do
 end
 map7_npc2=||do
 	dialog"G'ho! Customers!\nNeed any refreshment?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(map7_npc20, Return)
+	return callForDialogResult(map7_npc20, Return)
 end
 map7_npc20=||do
 	createObj(36)
@@ -43876,7 +43879,7 @@ map384_start=||do
 		setMapLayer{layer=2, x=41, y=11, w=5, h=1, data={143, 143, 143, 143, 143}}
 		refreshMapLayerChanges()
 	end
-	if mapFlagGet(505) or not mapFlagGet(506) then
+	if mapFlagGet(505) and mapFlagGet(506) then
 		--_0b2ebc
 		setMapLayer{layer=1, x=48, y=12, w=3, h=1, data={28, 171, 28}}
 		setMapLayer{layer=2, x=48, y=12, w=3, h=1, data={203, 143, 206}}
@@ -44284,7 +44287,7 @@ map384_touch12=||do
 		mapFlagSet(504, true)
 	end
 	dialog"There's a switch inside.\nWhat will you do?\n[PROMPT] (Flick the switch.)\n[PROMPT] (Leave it alone.)"
-	callForDialogResult(assert(_0b386e), assert(Return))
+	return callForDialogResult(assert(_0b386e), assert(Return))
 end
 map384_touch13=||do
 	if not mapFlagGet(434) or not mapFlagGet(436) then return end
@@ -44293,7 +44296,7 @@ map384_touch13=||do
 		mapFlagSet(504, true)
 	end
 	dialog"There's a switch inside.\nWhat will you do?\n[PROMPT] (Flick the switch.)\n[PROMPT] (Leave it alone.)"
-	callForDialogResult(assert(_0b386e), assert(Return))
+	return callForDialogResult(assert(_0b386e), assert(Return))
 end
 map384_touch14=||do
 	if not mapFlagGet(435) or not mapFlagGet(436) then return end
@@ -44302,7 +44305,7 @@ map384_touch14=||do
 		mapFlagSet(504, true)
 	end
 	dialog"There's a switch inside.\nWhat will you do?\n[PROMPT] (Flick the switch.)\n[PROMPT] (Leave it alone.)"
-	callForDialogResult(assert(_0b386e), assert(Return))
+	return callForDialogResult(assert(_0b386e), assert(Return))
 end
 
 _0b3890=||do
@@ -45422,8 +45425,10 @@ _0b4188=||do
 end
 _0b41a5=||do
 	if not mapFlagGet(112) then goto _0b4188 end
-	if mapFlagGet(125) or mapFlagGet(157) then
-		if not mapFlagGet(374) then goto _0b4188 end
+	if mapFlagGet(125)
+	and not mapFlagGet(157)
+	and not mapFlagGet(374) then
+		goto _0b4188
 	end
 	_0b4188()
 	setCharSwitchFlags(0xde)
@@ -45512,10 +45517,10 @@ _0b41a5=||do
 	if not mapFlagGet(429) then
 		mapFlagSet(1156, false)
 	end
-	if mapFlagGet(92) or mapFlagGet(106) then
+	if mapFlagGet(92) and not mapFlagGet(106) then
 		mapFlagSet(1152, false)
 	end
-	if mapFlagGet(125) or mapFlagGet(157) then
+	if mapFlagGet(125) and not mapFlagGet(157) then
 		mapFlagSet(1152, false)
 	end
 	return
@@ -45720,7 +45725,7 @@ openShopMenu(79)
 end -- return
 map206_npc0=||do
 	dialog"250 GP per night.\nLights out?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(250)
 			if mapFlagGet(446) then goto NotEnoughGP end
@@ -45743,12 +45748,12 @@ map206_npc0=||do
 			end}
 			InnFadeIn()
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map205_npc1=||do
 	dialog"250 GP for a Chocobo ride!\nWell?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			if mapFlagGet(308) then goto _0b44e2 end
 			_0cd2e4()
@@ -45773,7 +45778,7 @@ map205_npc1=||do
 			setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=2, async=true}
 			endScript()
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map198_npc0=||do
@@ -45899,8 +45904,7 @@ map207_start=||do
 	objSetVisible(16, true)
 	sortObjects()
 	-- really goto's the next line ...
-	-- TODO my if-block prepend-not might not ()-wrap...
-	--if mapFlagGet(579) and not mapFlagGet(595) then end
+	--if mapFlagGet(579) or mapFlagGet(595) then end
 	mapFlagSet(1160, true)
 	if not mapFlagGet(595) then
 		changeBackgroundPalette{func=7, color=7, intensity=3}
@@ -45933,7 +45937,7 @@ map207_start=||do
 	if mapFlagGet(510) then
 		_0b49cf()
 	end
-	if not mapFlagGet(508) or mapFlagGet(509) or mapFlagGet(510) then
+	if not mapFlagGet(508) and not mapFlagGet(509) and not mapFlagGet(510) then
 		_0b2caa()
 	end
 	if not mapFlagGet(438) then
@@ -46119,7 +46123,7 @@ map209_touch10=||do
 	if mapFlagGet(501) then goto _0b48b3 end
 	stopTimer(0)
 	dialog"It's Owzer's diary…[CLEAR]Read it?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(_0b48b3, Return)
+	return callForDialogResult(_0b48b3, Return)
 	return _0b48b3(objIndex)
 end
 _0b48b3=||do
@@ -46127,7 +46131,7 @@ _0b48b3=||do
 	dialog"Just spent an absolute fortune. It's my largest painting yet,\nso I won't be able to put it with the others.[CLEAR]I'll decide later where to display it."
 	mapFlagSet(501, true)
 	dialog"[PROMPT] (Read the next page.)\n[PROMPT] (Read it later.)"
-	callForDialogResult(_0b48c8, Return)
+	return callForDialogResult(_0b48c8, Return)
 	return _0b48c8(objIndex)
 end
 _0b48c8=||do
@@ -46135,7 +46139,7 @@ _0b48c8=||do
 	dialog"An artist came from Zozo today. He wanted me to see his work. What a waste of time."
 	mapFlagSet(502, true)
 	dialog"[PROMPT] (Read the next page.)\n[PROMPT] (Read it later.)"
-	callForDialogResult(_0b48dd, Return)
+	return callForDialogResult(_0b48dd, Return)
 	return _0b48dd(objIndex)
 end
 _0b48dd=||do
@@ -46143,7 +46147,7 @@ _0b48dd=||do
 	dialog"Bought a new stairway lamp at the Item Shop. Expensive, but one flip of the switch and everything's bright and cheery."
 	mapFlagSet(503, true)
 	dialog"[PROMPT] (Read the next page.)\n[PROMPT] (Read it later.)"
-	callForDialogResult(_0b48f2, Return)
+	return callForDialogResult(_0b48f2, Return)
 	return _0b48f2(objIndex)
 end
 _0b48f2=||do
@@ -46151,7 +46155,7 @@ _0b48f2=||do
 	dialog"I invited over an artist from Kohlingen. About as talented as a bucket…"
 	mapFlagSet(504, true)
 	dialog"[PROMPT] (Read the next page.)\n[PROMPT] (Read it later.)"
-	callForDialogResult(_0b4907, Return)
+	return callForDialogResult(_0b4907, Return)
 	return _0b4907(objIndex)
 end
 _0b4907=||do
@@ -46802,7 +46806,7 @@ map200_npc11=||do
 	if mapFlagGet(496) then goto _0b5ec5 end
 	if not mapFlagGet(107) then goto _0b5ec5 end
 	dialog"See anything you want?\nThe auction's about to start![CLEAR][PROMPT] (Bid on items!)\n[PROMPT] (Another time.)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			playSong(61)
 			if not mapFlagGet(435) then goto _0b4e72 end
@@ -46851,7 +46855,7 @@ map200_npc11=||do
 			setScreenLocked(false)
 			mapFlagSet(496, true)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 _0b4eb1=||do
@@ -46919,7 +46923,7 @@ _0b4ecc=||do
 	end}
 	dialog"Well, how 'bout it?"
 	dialog"[PROMPT] Buy it for 5000 GP.\n[PROMPT] I'll pass…"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			sleep(1/2)
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -46960,7 +46964,7 @@ _0b4ecc=||do
 			end}
 			dialog"Well, how 'bout it?"
 			dialog"[PROMPT] Buy it for 10000 GP.\n[PROMPT] I'll pass…"
-			callForDialogResult(
+			return callForDialogResult(
 				||do
 					sleep(1/2)
 					objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -47151,7 +47155,7 @@ objScript{objIndex=20, block=true, cb=|objIndex|do
 end}
 dialog"Well, how 'bout it?"
 dialog"[PROMPT] Buy it for 10000 GP.\n[PROMPT] I'll pass…"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		objScript{objIndex=49, cb=|objIndex|do
 			objSetDir(objIndex, 1)
@@ -47384,7 +47388,7 @@ objScript{objIndex=20, block=true, cb=|objIndex|do
 end}
 dialog"Well, how 'bout it?"
 dialog"[PROMPT] Buy it for 15000 GP.\n[PROMPT] I'll pass…"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		sleep(1/2)
 		objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -47418,7 +47422,7 @@ callForDialogResult(
 		end}
 		dialog"Well, how 'bout it?"
 		dialog"[PROMPT] Buy it for 20000 GP.\n[PROMPT] I'll pass…"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				sleep(1)
 				sleep(1/2)
@@ -47635,7 +47639,7 @@ objScript{objIndex=20, block=true, cb=|objIndex|do
 end}
 dialog"Well, how 'bout it?"
 dialog"[PROMPT] Buy it for 7000 GP.\n[PROMPT] I'll pass…"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		sleep(1/2)
 		objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -47670,7 +47674,7 @@ callForDialogResult(
 		end}
 		dialog"Well, how 'bout it?"
 		dialog"[PROMPT] Buy it for 10000 GP.\n[PROMPT] I'll pass…"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				sleep(1)
 				sleep(1/2)
@@ -47825,7 +47829,7 @@ objScript{objIndex=20, block=true, cb=|objIndex|do
 end}
 dialog"Well, how 'bout it?"
 dialog"[PROMPT] Buy it for 5000 GP.\n[PROMPT] I'll pass…"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		sleep(1/2)
 		objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -47873,7 +47877,7 @@ callForDialogResult(
 		end}
 		dialog"Well, how 'bout it?"
 		dialog"[PROMPT] Buy it for 20000 GP.\n[PROMPT] I'll pass…"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				sleep(1/2)
 				objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -48041,7 +48045,7 @@ objScript{objIndex=20, block=true, cb=|objIndex|do
 end}
 dialog"Well, how 'bout it?"
 dialog"[PROMPT] Buy it for 10000 GP.\n[PROMPT] I'll pass…"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		sleep(1/2)
 		objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -48095,7 +48099,7 @@ callForDialogResult(
 		end}
 		dialog"Well, how 'bout it?"
 		dialog"[PROMPT] Buy it for 50000 GP.\n[PROMPT] I'll pass…"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				sleep(1/2)
 				objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -48241,7 +48245,7 @@ objScript{objIndex=20, block=true, cb=|objIndex|do
 end}
 dialog"Well, how 'bout it?"
 dialog"[PROMPT] Buy it for 10000 GP.\n[PROMPT] I'll pass…"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		objScript{objIndex=49, cb=|objIndex|do
 			objSetDir(objIndex, 1)
@@ -48288,7 +48292,7 @@ callForDialogResult(
 		end}
 		dialog"Well, how 'bout it?"
 		dialog"[PROMPT] Buy it for 40000 GP.\n[PROMPT] I'll pass…"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				objScript{objIndex=49, block=true, cb=|objIndex|do
 					objAction(objIndex, 27, false)
@@ -48362,7 +48366,7 @@ callForDialogResult(
 				end}
 				dialog"Well, how 'bout it?"
 				dialog"[PROMPT] Buy it for 60000 GP.\n[PROMPT] I'll pass…"
-				callForDialogResult(
+				return callForDialogResult(
 					||do
 						objScript{objIndex=49, block=true, cb=|objIndex|do
 							objAction(objIndex, 27, false)
@@ -48592,7 +48596,7 @@ objScript{objIndex=20, block=true, cb=|objIndex|do
 end}
 dialog"Well, how 'bout it?"
 dialog"[PROMPT] Buy it for 12000 GP.\n[PROMPT] I'll pass…"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		sleep(1/2)
 		objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -48626,7 +48630,7 @@ callForDialogResult(
 		end}
 		dialog"Well, how 'bout it?"
 		dialog"[PROMPT] Buy it for 20000 GP.\n[PROMPT] I'll pass…"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				sleep(1)
 				sleep(1/2)
@@ -48818,7 +48822,7 @@ objScript{objIndex=20, block=true, cb=|objIndex|do
 end}
 dialog"Well, how 'bout it?"
 dialog"[PROMPT] Buy it for 7000 GP.\n[PROMPT] I'll pass…"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		sleep(1/2)
 		objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -48853,7 +48857,7 @@ callForDialogResult(
 		end}
 		dialog"Well, how 'bout it?"
 		dialog"[PROMPT] Buy it for 10000 GP.\n[PROMPT] I'll pass…"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				sleep(1)
 				sleep(1/2)
@@ -49000,7 +49004,7 @@ objScript{objIndex=20, block=true, cb=|objIndex|do
 end}
 dialog"Well, how 'bout it?"
 dialog"[PROMPT] Buy it for 5000 GP.\n[PROMPT] I'll pass…"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		sleep(1/2)
 		objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -49042,7 +49046,7 @@ callForDialogResult(
 		end}
 		dialog"Well, how 'bout it?"
 		dialog"[PROMPT] Buy it for 10000 GP.\n[PROMPT] I'll pass…"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				sleep(1)
 				sleep(1/2)
@@ -49216,7 +49220,7 @@ end}
 sleep(1/2)
 dialog"Well, how 'bout it?"
 dialog"[PROMPT] Buy it for 5000 GP.\n[PROMPT] I'll pass…"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		objScript{objIndex=49, cb=|objIndex|do
 			objSetDir(objIndex, 1)
@@ -49314,7 +49318,7 @@ callForDialogResult(
 		end}
 		dialog"Well, how 'bout it?"
 		dialog"[PROMPT] Buy it for 30000 GP.\n[PROMPT] I'll pass…"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				objScript{objIndex=49, block=true, cb=|objIndex|do
 					objAction(objIndex, 27, false)
@@ -49751,7 +49755,7 @@ _0b606b=||do
 	partySetChars(11, 5, 255, 255)
 	_0b39b5()
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(417) or not mapFlagGet(420) then
+	if mapFlagGet(417) and mapFlagGet(420) then
 		partySetChars(11, 5, 1, 4)
 	end
 	objScript{objIndex=52, cb=|objIndex|do
@@ -50959,7 +50963,7 @@ end
 map116_touch1=||do
 	if mapFlagGet(437) then return end
 	dialog"Take a nap?\n[PROMPT] (Snooze)\n[PROMPT] (No thanks)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			mapFlagSet(460, true)
 			fadeOutSong(96)
@@ -51509,7 +51513,7 @@ map405_touch0=map405_npc0:=||do
 		dialog("TREASURE: I'm hungry![CLEAR]Hungry hungry hungry\nhungry hungry hungry\nhungry hungry hungry\nhungry hungry hungry!![CLEAR]Feed me! [PAUSE]\nOtherwise, I won't let you by!", {bottomOfScreen=true})
 	end
 	dialog("I like to eat “Coral”!\nHave any?[CLEAR]Hand over some “Coral”?\n[PROMPT](Sure.)\n[PROMPT](I don't think so.)", {bottomOfScreen=true})
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			eventVarCmp(eventVars[7], 0)
 			charSwitch{
@@ -52118,7 +52122,7 @@ map340_npc18=map344_npc6:=||do
 		return
 	end
 	dialog("During the past year I've traveled the world over.[CLEAR]Wanna hear some of my stories?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog("North of the Veldt is a small, triangular island.", {bottomOfScreen=true})
 			mapFlagSet(460, true)
@@ -52145,7 +52149,7 @@ map340_npc18=map344_npc6:=||do
 			sleep(1/2)
 			dialog("The island is home to a monster that could suck up an entire ocean.[CLEAR]What do you suppose might happen if it sucked you inside? That much I don't know!", {bottomOfScreen=true})
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map344_touch1=||do
@@ -52554,7 +52558,7 @@ map413_npc8=||do
 end
 map413_npc2=||do
 	dialog("400 GP per night.\nWanna rest?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(400)
 			if mapFlagGet(446) then goto NotEnoughGP end
@@ -52580,7 +52584,7 @@ map413_npc2=||do
 			end}
 			InnFadeIn()
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map413_npc3=||do
@@ -52613,7 +52617,7 @@ map413_npc9=||do
 		objSetDir(objIndex, 2)
 	end}
 	dialog"Care to fight in the colosseum?\n[PROMPT](With pleasure.)\n[PROMPT](No thanks.)\n[PROMPT](Explanation, please!)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			fadeOut(8)
 			waitForFade()
@@ -53893,7 +53897,7 @@ map123_touch2=||do
 	if not mapFlagGet(432) or mapFlagGet(496) or not mapFlagGet(50) then return end
 	mapFlagSet(496, true)
 	dialog"Need a rest?\n[PROMPT](Yes)\n[PROMPT](No)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			setCharSwitchFlags(0xde)
 			sortObjects()
@@ -54208,7 +54212,7 @@ map123_touch2=||do
 			waitForFade()
 			_0b6a09()
 		end,
-		||do end
+		assert(Return)
 	)
 end
 ::_0b8294::
@@ -59412,7 +59416,7 @@ dialog"[SABIN]: But…\nThe greater our number,\nthe slower we can move.\n[PAUSE
 end -- return
 map145_npc6=||do
 	dialog"[SABIN]: What is it?\n[CYAN]: Seems to want to come with us.[CLEAR]Bring it along?\n[PROMPT](Sure)\n[PROMPT](No way)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			_0ac5c1()
 			if mapFlagGet(419) then goto _0baad9 end
@@ -59429,12 +59433,12 @@ map145_npc6=||do
 			objIncMP(7, math.huge)
 			objSetVisible(22, false)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map145_npc7=||do
 	dialog"[SABIN]: What is it?\n[CYAN]: Seems to want to come with us.[CLEAR]Bring it along?\n[PROMPT](Sure)\n[PROMPT](No way)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			_0ac5c1()
 			if mapFlagGet(419) then goto _0baad9 end
@@ -59451,12 +59455,12 @@ map145_npc7=||do
 			objIncMP(7, math.huge)
 			objSetVisible(23, false)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map145_npc8=||do
 	dialog"[SABIN]: What is it?\n[CYAN]: Seems to want to come with us.[CLEAR]Bring it along?\n[PROMPT](Sure)\n[PROMPT](No way)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			_0ac5c1()
 			if mapFlagGet(419) then goto _0baad9 end
@@ -59473,12 +59477,12 @@ map145_npc8=||do
 			objIncMP(7, math.huge)
 			objSetVisible(24, false)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map152_npc0=||do
 	dialog"[SABIN]: What is it?\n[CYAN]: Seems to want to come with us.[CLEAR]Bring it along?\n[PROMPT](Sure)\n[PROMPT](No way)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			_0ac5c1()
 			if mapFlagGet(419) then goto _0baad9 end
@@ -59495,12 +59499,12 @@ map152_npc0=||do
 			objIncMP(7, math.huge)
 			objSetVisible(16, false)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map149_npc0=||do
 	dialog"[SABIN]: What is it?\n[CYAN]: Seems to want to come with us.[CLEAR]Bring it along?\n[PROMPT](Sure)\n[PROMPT](No way)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			_0ac5c1()
 			if mapFlagGet(419) then goto _0baad9 end
@@ -59517,12 +59521,12 @@ map149_npc0=||do
 			objIncMP(7, math.huge)
 			objSetVisible(16, false)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map151_npc1=||do
 	dialog"[SABIN]: What is it?\n[CYAN]: Seems to want to come with us.[CLEAR]Bring it along?\n[PROMPT](Sure)\n[PROMPT](No way)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			_0ac5c1()
 			if mapFlagGet(419) then goto _0baad9 end
@@ -59539,7 +59543,7 @@ map151_npc1=||do
 			objIncMP(7, math.huge)
 			objSetVisible(17, false)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 ::_0bab4e::
@@ -59664,11 +59668,11 @@ map149_npc2=||do
 end
 map145_npc13=||do
 	dialog"Howdy, folks. I have some\ngreat, value-priced items!\n[PROMPT](Shop)\n[PROMPT](Don't shop)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			openShopMenu(85)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map141_touch9=||do
@@ -59901,12 +59905,12 @@ PartyHideAllExceptLeaderAndGiveUserControl()
 return
 map146_npc0=||do
 	dialog"IMPRESARIO: I manage this train! What business have you here?[CLEAR]Hmmm…\n[PROMPT](Tell us about the train.)\n[PROMPT](How do we stop it?)\n[PROMPT](Leave us in peace.)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"IMPRESARIO: This train ferries\nthe dear departed to the\n“other side.” There they can take their eternal rest."
 		end,
 		map151_npc0,
-		||do end
+		assert(Return)
 	)
 end
 map146_touch0=||do
@@ -60099,7 +60103,7 @@ map147_touch0=||do
 		objSetDir(objIndex, 3)
 	end}
 	dialog("WAITER: Care for something?\n[PROMPT](Yes, please!)\n[PROMPT](No, thanks)", {bottomOfScreen=true})
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			sleep(3/4)
 			dialog("WAITER: One moment, please.", {async=true,bottomOfScreen=true})
@@ -62349,7 +62353,7 @@ map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=m
 	if mapFlagGet(437) then return end
 	mapFlagSet(437, true)
 	dialog("Jump?\n[PROMPT](Why not?)\n[PROMPT](You crazy?)", {bottomOfScreen=true})
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			mapFlagSet(443, true)
 			sleep(3/4)
@@ -62608,7 +62612,7 @@ map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=m
 			setUserControl(true)
 			mapFlagSet(1292, false)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 ::_0bc1fb::
@@ -63645,7 +63649,7 @@ map168_touch0=map168_touch1:=||do
 	if mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	dialog"Jump?\n[PROMPT](Why not?)\n[PROMPT](You crazy?)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			setScreenLocked(true)
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -65141,7 +65145,7 @@ end
 map346_npc0=||do
 	if not mapFlagGet(141) or not mapFlagGet(125) then
 		dialog("You're strangers…[CLEAR]1500 GP if you wanna stay.\n[PROMPT] (Well, okay.)\n[PROMPT] (No way!)", {bottomOfScreen=true})
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				takeGP(1500)
 				if mapFlagGet(446) then goto NotEnoughGP end
@@ -65162,16 +65166,16 @@ map346_npc0=||do
 				end}
 				InnFadeIn()
 			end,
-			||do end
+			assert(Return)
 		)
 	elseif mapFlagGet(144) then
 		dialog("1 GP per night.\nWhy not relax for a spell?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-		callForDialogResult(assert(_0bd7ac), Return)
+		return callForDialogResult(assert(_0bd7ac), Return)
 	elseif mapFlagGet(142) then
 		dialog("FIRE!!", {bottomOfScreen=true})
 	else
 		dialog("1 GP per night.\nWhy not relax for a spell?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-		callForDialogResult(assert(assert(_0bd7ac)), assert(Return))
+		return callForDialogResult(assert(assert(_0bd7ac)), assert(Return))
 	end
 end
 
@@ -73518,7 +73522,7 @@ map24_npc2=||do
 	objSetVisible(17, true)
 	_0c9ad5()
 	dialog"I ran a Weapon Shop for 70 years!\nThis stone gives off an eerie aura![CLEAR]If I melted it, and forged a sword, it'd be powerful![CLEAR]Well?\nMake this stone into a sword?\n[PROMPT] Leave it the stone “Ragnarok”\n[PROMPT] Make it the sword “Ragnarok”"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"Right."
 			playSound(103)
@@ -74973,17 +74977,17 @@ map355_touch1=||do
 end
 map355_touch2=map355_touch3:=map355_touch4:=||do
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(417) or mapFlagGet(709) then
+	if mapFlagGet(417) and not mapFlagGet(709) then
 		playSound(150)
 		mapFlagSet(709, true)
 	end
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(418) or mapFlagGet(713) then
+	if mapFlagGet(418) and not mapFlagGet(713) then
 		playSound(150)
 		mapFlagSet(713, true)
 	end
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(419) or mapFlagGet(717) then
+	if mapFlagGet(419) and not mapFlagGet(717) then
 		playSound(150)
 		mapFlagSet(717, true)
 	end
@@ -75410,17 +75414,17 @@ map411_start=||do
 end
 map411_touch0=map411_touch1:=map411_touch2:=||do
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(417) or mapFlagGet(710) then
+	if mapFlagGet(417) and not mapFlagGet(710) then
 		playSound(150)
 		mapFlagSet(710, true)
 	end
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(418) or mapFlagGet(714) then
+	if mapFlagGet(418) and not mapFlagGet(714) then
 		playSound(150)
 		mapFlagSet(714, true)
 	end
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(419) or mapFlagGet(718) then
+	if mapFlagGet(419) and not mapFlagGet(718) then
 		playSound(150)
 		mapFlagSet(718, true)
 	end
@@ -77278,7 +77282,7 @@ map315_touch7=map315_touch8:=map315_touch9:=||do
 end
 map315_touch10=map315_touch11:=map315_touch12:=map315_touch13:=map315_touch14:=map315_touch15:=||do
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(417) or mapFlagGet(708) or mapFlagGet(676) then
+	if mapFlagGet(417) and not mapFlagGet(708) and not mapFlagGet(676) then
 		_0c27d7()
 		mapFlagSet(708, true)
 	end
@@ -77358,7 +77362,7 @@ map315_touch17=||do
 end
 map313_touch0=map313_touch6:=||do
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(417) or mapFlagGet(708) then
+	if mapFlagGet(417) and not mapFlagGet(708) then
 		_0c27d7()
 		mapFlagSet(708, true)
 	end
@@ -77404,7 +77408,7 @@ map315_touch27=map315_touch28:=map315_touch29:=map315_touch30:=||do
 end
 map315_touch18=map315_touch19:=map315_touch20:=map315_touch21:=map315_touch22:=map315_touch23:=map315_touch24:=map315_touch25:=||do
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(417) or mapFlagGet(708) or mapFlagGet(681) then
+	if mapFlagGet(417) and not mapFlagGet(708) and not mapFlagGet(681) then
 		_0c27d7()
 		mapFlagSet(708, true)
 	end
@@ -77450,7 +77454,7 @@ map315_touch32=map315_touch33:=map315_touch34:=map315_touch35:=||do
 end
 map315_touch36=map315_touch37:=map315_touch38:=map315_touch39:=map315_touch40:=map315_touch41:=map315_touch42:=map315_touch43:=map315_touch44:=map315_touch45:=map315_touch46:=map315_touch47:=map315_touch48:=||do
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(417) or mapFlagGet(708) or mapFlagGet(721) then
+	if mapFlagGet(417) and not mapFlagGet(708) and not mapFlagGet(721) then
 		_0c27d7()
 		mapFlagSet(708, true)
 	end
@@ -78841,7 +78845,7 @@ map15_npc1=||do
 		sleep(1/2)
 	end
 	dialog("Chocobo ride, 100 GP!\nHow about it?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(100)
 			if mapFlagGet(446) then goto NotEnoughGP end
@@ -78854,7 +78858,7 @@ map15_npc1=||do
 			setMap{mapIndex=16, dir=2, pos={0x08, 0x08}}
 			if not mapFlagGet(559) then goto _0c3365 end
 		end,
-		||do end
+		assert(Return)
 	)
 end
 ::_0c335f::
@@ -79033,7 +79037,7 @@ map106_start=||do
 end
 map7_npc21=map12_npc14:=map189_npc8:=||do
 	dialog"Unequip some party members?\n[PROMPT] Those not now in your party.\n[PROMPT] All members.\n[PROMPT] Don't do a thing!"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			setUserControl(false)
 			playSound(79)
@@ -79180,16 +79184,16 @@ map7_npc21=map12_npc14:=map189_npc8:=||do
 			sleep(1/2)
 			setUserControl(true)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map105_npc0=||do
 	dialog"Need status info?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"“Clear”\nEnemy can't strike you, but you're an easy target for spells.[CLEAR]You'll revert to normal if a spell hits you.[CLEAR]“Imp”\nLose use of spells and commands.[CLEAR]“Zombie”\nHP drops to 0, and you attack party members. Use “Revivify” to reverse.[CLEAR]For “Muddled” and “Psyche”\nYou'll revert to normal when struck by a weapon."
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map105_npc1=||do
@@ -79359,7 +79363,7 @@ end
 map35_touch1=||do
 	if not mapFlagGet(670) then return end
 	dialog"There's an opening in the cliff. Hop into it?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			sleep(1/2)
 			setScreenLocked(true)
@@ -80352,7 +80356,7 @@ _0c3dbc=||do
 	--_0c3ddf
 	sleep(1/2)
 	dialog"LOLA: Could you please attach this reply to a carrier pigeon?[CLEAR]Do this favor for Lola?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=17, block=true, cb=|objIndex|do
 				objJump(objIndex)
@@ -80383,7 +80387,7 @@ map196_npc2=||do
 		else
 			--_0c3f03
 			dialog"Read the letter?\n[PROMPT] Yes\n[PROMPT] No"
-			return callForDialogResult(
+			return return callForDialogResult(
 				||do
 					dialog"Dear Lola,\nI am writing to beg for your forgiveness. I am guilty of perpetuating a terrible lie…[CLEAR]I have only now realized the error of my ways. I hope I can correct a great wrong.[CLEAR]Your boyfriend, who you thought was in Mobliz, passed away some time ago. I have been writing in his stead…[CLEAR]We humans tend to allow the past to destroy our lives.\nI implore you not to let this happen.[CLEAR]It is time to look forward, to rediscover love, and embrace the beauty of life.[CLEAR]You have so much of life left to live.\n[TAB 12][CYAN][END]"
 				end,
@@ -80394,7 +80398,7 @@ map196_npc2=||do
 	--_0c3e06
 	if not mapFlagGet(660) then return end
 	dialog"Read the letter?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"My beloved Lola,\nWe're still busy trying to rebuild this town…[CLEAR]If all goes well I'll be able to come home to you soon…"
 			if mapFlagGet(661) then return end
@@ -83268,7 +83272,7 @@ map362_npc7=||do
 end
 map362_npc8=||do
 	dialog"For 100000 GP I'll tell ya 'bout a secret treasure!\n[PROMPT] (Hand over 100000 GP!)\n[PROMPT] (No way!)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(60000)
 			if mapFlagGet(446) then goto NotEnoughGP end
@@ -83276,7 +83280,7 @@ map362_npc8=||do
 			if mapFlagGet(446) then goto _0c5220 end
 			dialog"Hooey!!!! [PAUSE]\nRight, here's the scoop:\nBeneath the Desert of Figaro lies an ancient castle.[CLEAR]…loaded with treasure.\nBy the way, an old man who lives in the Weapon Shop in Narshe is looking for you…"
 		end,
-		||do end
+		assert(Return)
 	)
 end
 ::_0c5220::
@@ -84566,7 +84570,7 @@ map308_npc0=||do
 	end
 	--_0c5ca3
 	dialog("350 GP per night!\nRest a while?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(350)
 			if mapFlagGet(446) then return NotEnoughGP() end
@@ -84745,7 +84749,7 @@ map305_npc0=map306_npc6:=||do
 	elseif mapFlagGet(164) then
 		--_0c5df4
 		dialog"The world's going to heck in a hand basket…just look at this weird stone![CLEAR]If you want it, just give me 10 GP.\n[PROMPT] Yes\n[PROMPT] No"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				takeGP(10)
 				if mapFlagGet(446) then return NotEnoughGP() end
@@ -84759,7 +84763,7 @@ map305_npc0=map306_npc6:=||do
 		)
 	else
 		dialog"Oh, NO! [PAUSE]\nWhew…don't SCARE people like that! I thought you were a trooper![CLEAR]A while ago someone broke into the Magitek Research Facility, and raised a ruckus! I took the opportunity to grab this.[CLEAR]For 3000 GP this glowing stone's yours.\n[PROMPT] Yes\n[PROMPT] No"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				takeGP(3000)
 				if mapFlagGet(446) then return NotEnoughGP() end
@@ -84791,7 +84795,7 @@ map306_npc11=||do
 end
 map323_start=||do
 	map325_start()
-	if (not mapFlagGet(164)) and (mapFlagGet(158)) then
+	if not mapFlagGet(164) and mapFlagGet(158) then
 		for i=1,6 do
 			changeBackgroundPalette{func=4, color=7, intensity=3}
 		end
@@ -85214,7 +85218,7 @@ map325_npc0=||do
 	if not mapFlagGet(133) or mapFlagGet(135) then
 		--_0c62a6
 		dialog"300 GP if you wanna stay.\nHow 'bout it?\n[PROMPT] Yes\n[PROMPT] No"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				takeGP(300)
 				if mapFlagGet(446) then return NotEnoughGP() end
@@ -85813,7 +85817,7 @@ map284_npc2=||do
 	if mapFlagGet(164) then
 		--_0c09ab
 		dialog"I've learned a lot about our new world from the thieves and travelers that have come through here.[CLEAR]What shall I talk about?[CLEAR][PROMPT] (Narshe)\n[PROMPT] (The Veldt)\n[PROMPT] (Doma Castle)\n[PROMPT] (Nothing, thanks!)"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				sleep(1/2)
 				mapFlagSet(460, true)
@@ -85951,7 +85955,7 @@ end
 
 map288_npc0=||do
 	dialog"200 GP per night!\nNeed a rest?\n[PROMPT] Sure\n[PROMPT] Nope"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(200)
 			if mapFlagGet(446) then return NotEnoughGP() end
@@ -86089,7 +86093,7 @@ map161_npc1=||do
 end
 map160_npc0=||do
 	dialog"You look tired!\n100 GP for a snooze.\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(100)
 			if mapFlagGet(446) then goto NotEnoughGP end
@@ -86113,7 +86117,7 @@ map160_npc0=||do
 			_0c6928()
 			setUserControl(true)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map164_npc0=||do
@@ -86159,7 +86163,7 @@ map157_npc9=||do
 end
 map157_npc7=||do
 	dialog"Strong currents run through the Serpent Trench.[CLEAR]Heard about it?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"If you had a helmet you could make it to Nikeah."
 		end,
@@ -86285,66 +86289,66 @@ end
 map163_npc0=||do
 	if not mapFlagGet(639) or mapFlagGet(644) then goto _0c67f0 end
 	dialog"Postage to Maranda is 500 GP.[CLEAR]Gonna send a letter for that soldier, right?\n[PROMPT] (Send it)\n[PROMPT] (Forget it)"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(500)
 			if mapFlagGet(446) then goto NotEnoughGP end
 			mapFlagSet(644, true)
 			mapFlagSet(638, false)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 ::_0c67f0::
 if not mapFlagGet(640) or mapFlagGet(645) then goto _0c6811 end
 dialog"For 500 GP you can send a record.\n[PROMPT] (Send it)\n[PROMPT] (Forget it)"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		takeGP(500)
 		if mapFlagGet(446) then goto NotEnoughGP end
 		mapFlagSet(645, true)
 		mapFlagSet(638, false)
 	end,
-	||do end
+	assert(Return)
 )
 end -- return
 ::_0c6811::
 if not mapFlagGet(641) or mapFlagGet(646) then goto _0c6832 end
 dialog"For 500 GP you can send Tonic.\n[PROMPT] (Send it)\n[PROMPT] (Forget it)"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		takeGP(500)
 		if mapFlagGet(446) then goto NotEnoughGP end
 		mapFlagSet(646, true)
 		mapFlagSet(638, false)
 	end,
-	||do end
+	assert(Return)
 )
 return
 ::_0c6832::
 if not mapFlagGet(642) or mapFlagGet(647) then goto _0c6853 end
 dialog"For 500 GP you can send a letter.\n[PROMPT] (Send it)\n[PROMPT] (Forget it)"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		takeGP(500)
 		if mapFlagGet(446) then goto NotEnoughGP end
 		mapFlagSet(647, true)
 		mapFlagSet(638, false)
 	end,
-	||do end
+	assert(Return)
 )
 return
 ::_0c6853::
 if not mapFlagGet(643) or mapFlagGet(648) then goto _0c6874 end
 dialog"For 500 GP you can send a book.\n[PROMPT] (Send it)\n[PROMPT] (Forget it)"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		takeGP(500)
 		if mapFlagGet(446) then goto NotEnoughGP end
 		mapFlagSet(648, true)
 		mapFlagSet(638, false)
 	end,
-	||do end
+	assert(Return)
 )
 return
 ::_0c6874::
@@ -86488,7 +86492,7 @@ openShopMenu(67)
 end -- return
 map191_npc3=||do
 	dialog"200 GP per night!\nNeed a rest?\n[PROMPT] Sure\n[PROMPT] Nope"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(200)
 			if mapFlagGet(446) then goto NotEnoughGP end
@@ -86505,7 +86509,7 @@ map191_npc3=||do
 			end}
 			InnFadeIn()
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map188_npc0=||do
@@ -87379,7 +87383,7 @@ _0c6feb=||do
 	if mapFlagGet(419) then goto _0c707b end
 	sleep(1)
 	dialog"[SHADOW]: Just need 'nough to feed my dog.\nSay, oh…3000 GP.[CLEAR]Buy [SHADOW]'s help?\n [PROMPT] Yes\n [PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(3000)
 			if mapFlagGet(446) then goto NotEnoughGP end
@@ -87389,7 +87393,7 @@ _0c6feb=||do
 			if mapFlagGet(432) then goto _0c7031 end
 			if mapFlagGet(435) then goto _0c7040 end
 		end,
-		||do end
+		assert(Return)
 	)
 end
 ::_0c7021::
@@ -90246,7 +90250,7 @@ _0c818c=||do
 				dialog("[SABIN]: Uwaaoo!\nWhat in the.?", {bottomOfScreen=true})
 				mapFlagSet(498, true)
 			end
-			if (not mapFlagGet(498)) and (mapFlagGet(427)) then
+			if not mapFlagGet(498) and mapFlagGet(427) then
 				dialog("[GAU]: Gau!\n[GAU] go!!", {bottomOfScreen=true})
 				mapFlagSet(499, true)
 			end
@@ -90282,19 +90286,19 @@ _0c818c=||do
 
 	--_0b4132
 	setCharSwitchFlags(0xde)
-	if (mapFlagGet(418)) and (not mapFlagGet(496)) then
+	if mapFlagGet(418) and not mapFlagGet(496) then
 		dialog("[CYAN]: Whoa!\nWhat IS that?!", {bottomOfScreen=true})
 		mapFlagSet(500, true)
 	end
-	if (mapFlagGet(420)) and ((not mapFlagGet(500)) and (not mapFlagGet(497))) then
+	if mapFlagGet(420) and not mapFlagGet(500) and not mapFlagGet(497) then
 		dialog("[EDGAR]: Something horrible's coming!!", {bottomOfScreen=true})
 		mapFlagSet(501, true)
 	end
-	if (mapFlagGet(421)) and ((not mapFlagGet(501)) and (not mapFlagGet(498))) then
+	if mapFlagGet(421) and not mapFlagGet(501) and not mapFlagGet(498) then
 		dialog("[SABIN]: Uwaaoo!\nWhat in the.?", {bottomOfScreen=true})
 		mapFlagSet(502, true)
 	end
-	if (mapFlagGet(427)) and ((not mapFlagGet(502)) and (not mapFlagGet(499))) then
+	if mapFlagGet(427) and not mapFlagGet(502) and not mapFlagGet(499) then
 		dialog("[GAU]: Gau!\n[GAU] go!!", {bottomOfScreen=true})
 	end
 
@@ -91089,7 +91093,7 @@ map250_touch0=||do
 		dialog"GESTAHL: Imagine!\nAll of us here together, sharing a meal! First we must have a toast!"
 		sleep(1/2)
 		dialog"[PROMPT] To the Empire…\n[PROMPT] To the Returners…\n[PROMPT] To our hometowns…"
-		callForDialogResult(
+		return callForDialogResult(
 			||do
 				dialog"GESTAHL: Well then…\nTo the Empire!"
 				eventVars[0] += 2
@@ -91416,7 +91420,7 @@ end
 map251_npc2=map251_npc3:=map251_npc4:=map251_npc5:=||do
 	if mapFlagGet(567) then return _0c8a92() end
 	dialog"TROOPERS: We want to test your strength![CLEAR]Won't you fight with us for a couple of minutes?\n[PROMPT] Sure\n[PROMPT] Sorry"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			startTimer{duration=7200, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=Return}
 			eventBattle{eventBattleOptionsIndex=30, background=63}
@@ -91486,7 +91490,7 @@ end
 dialog"GESTAHL: As you know, Kefka's in jail for war crimes.\nWhat shall we do with him?"
 sleep(1/2)
 dialog"[PROMPT] Leave him in jail…\n[PROMPT] Pardon him…\n[PROMPT] Execute him…"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		eventVars[0] += 5
 		if not mapFlagGet(559) then goto _0c8c16 end
@@ -91515,7 +91519,7 @@ objScript{objIndex=16, block=true, cb=|objIndex|do
 end}
 sleep(1/2)
 dialog"[PROMPT] What's done is done…\n[PROMPT] That was inexcusable.\n[PROMPT] Apologize again!!"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		eventVars[0] += 1
 		if not mapFlagGet(559) then goto _0c8c58 end
@@ -91544,7 +91548,7 @@ sleep(1/2)
 dialog"GESTAHL: By the way…\nWith regard to General [CELES]…"
 sleep(3/4)
 dialog"[PROMPT] Was she an Imperial spy?\n[PROMPT] [CELES] is one of us!\n[PROMPT] We trust [CELES]!"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		eventVars[0] += 1
 		if not mapFlagGet(559) then goto _0c8c99 end
@@ -91563,7 +91567,7 @@ return
 dialog"GESTAHL: Kefka was lying.\nGeneral [CELES] realized the war was stupid before anyone else.[CLEAR]That's why she joined the returners. Any other questions for me?"
 sleep(3/4)
 dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
-callForDialogResult(
+return callForDialogResult(
 	||do
 		dialog"GESTAHL: My desire for power got the best of me.\nNow I've come to my senses."
 		mapFlagSet(564, true)
@@ -91601,7 +91605,7 @@ sleep(1)
 dialog"GESTAHL: With your permission, I'd like to talk about the Espers…"
 sleep(1/2)
 dialog"[PROMPT] One more question please!\n[PROMPT] Okay."
-callForDialogResult(_0c8d09, _0c8d7d)
+return callForDialogResult(_0c8d09, _0c8d7d)
 return
 
 
@@ -91609,7 +91613,7 @@ return
 local _0c8d71=||do
 	sleep(1/2)
 	dialog"[PROMPT] One more question please!\n[PROMPT] Let's talk about Espers…"
-	callForDialogResult(_0c8d09, _0c8d7d)
+	return callForDialogResult(_0c8d09, _0c8d7d)
 end
 -- only called by _0c8d09
 local _0c8d61=||do
@@ -91627,7 +91631,7 @@ _0c8d09=||do
 	end}
 	sleep(1)
 	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			if mapFlagGet(564) then return _0c8d61() end
 			dialog"GESTAHL: My desire for power got the best of me.\nNow I've come to my senses."
@@ -91657,7 +91661,7 @@ _0c8d7d=||do
 	dialog"GESTAHL: My Empire's been decimated by the Espers that emerged from the sealed gate.[CLEAR]They're acting spiteful. Unless they're stopped, they'll rip the world asunder!"
 	sleep(1/2)
 	dialog"[PROMPT] Yes, the Espers have gone\n[TAB 5]too far.\n[PROMPT] But you unleashed their\n[TAB 5]power!![END]G"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			eventVars[0] += 5
 			if not mapFlagGet(559) then return _0c8da3() end
@@ -91678,7 +91682,7 @@ _0c8da3=||do
 	sleep(1/2)
 	dialog"GESTAHL: After the Espers went on their rampage, I knew I couldn't go on with my war.[CLEAR]I asked myself why I had started it in the first place.\nBy the way…[CLEAR]About those questions you asked me…\nwhich did you ask first?"
 	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			if not mapFlagGet(561) then return _0c8def() end
 			eventVars[0] += 5
@@ -91703,7 +91707,7 @@ local _0c8ece=||do
 	dialog"GESTAHL: Is there anything you wish to hear me say?"
 	sleep(1/2)
 	dialog"[PROMPT] That all you really want\n[TAB 5]is peace.\n[PROMPT] That your war's truly over.\n[PROMPT] That you're sorry…[END]"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"GESTAHL: I understand.\nMy only dream in life is…peace! Now I must ask for a favor…"
 			eventVars[0] += 3
@@ -91749,7 +91753,7 @@ _0c8def=||do
 	end}
 	sleep(1)
 	dialog"[PROMPT] Yes, let's take a break.\n[PROMPT] Let's keep talking."
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=22, block=true, cb=|objIndex|do
 				objMove(objIndex, 1, 1)
@@ -91830,7 +91834,7 @@ map251_touch0=||do
 	if mapFlagGet(437) then return end
 	mapFlagSet(437, true)
 	dialog"Shall we begin again?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetDir(objIndex, 0)
@@ -92248,7 +92252,7 @@ end
 -- called by _0c8f0b
 local _0c8f53=||do
 	dialog"GESTAHL: We cannot simply ignore the Espers!![CLEAR]Please…come with me!\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		assert(_0c8f62),
 		assert(_0c8f53)
 	)
@@ -92301,7 +92305,7 @@ _0c8f0b=||do
 	end}
 	sleep(1/2)
 	dialog"GESTAHL: We must make for Crescent Island aboard the freighter from Albrook.[CLEAR]Will you accompany me?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			eventVars[0] += 3
 			return _0c8f62()
@@ -92540,7 +92544,7 @@ map249_npc0=||do
 		return
 	end
 	dialog"Pledge your allegiance to the Empire?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"Fine."
 		end,
@@ -92676,7 +92680,7 @@ map245_npc1=||do
 end
 map245_npc2=||do
 	dialog"It's on the house.\nHave a snooze!\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMove(objIndex, 3, 3)
@@ -92984,7 +92988,7 @@ map247_npc1=||do
 		objSetDir(objIndex, 3)
 	end}
 	dialog"Not a problem by me. Shall I tell you something neat?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"All the soldiers in the Magitek Research Facility can use magic! That Prof. Cid is truly a genius!"
 			sleep(3/4)
@@ -93024,7 +93028,7 @@ map242_npc0=||do
 	end}
 	sleep(1/2)
 	dialog"All ready?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			objScript{objIndex=16, block=true, cb=|objIndex|do
 				objMove(objIndex, 1, 4)
@@ -94941,7 +94945,7 @@ map50_touch0=||do
 	end}
 	sleep(1/2)
 	dialog"MOOGLE: Use us to save [TERRA] from the guards![CLEAR]Need more information?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			dialog"You'll fight using 3 different groups. Press the Y Button to switch between them.[CLEAR]Your job is to defeat the commander of the guards before his men reach [TERRA]. Save her, or else."
 			fadeOut()
@@ -98340,7 +98344,7 @@ end
 
 _0cc241=||do
 	dialog"Change group members?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			--_0cc1b3
 			fadeOut()
@@ -98349,7 +98353,7 @@ _0cc241=||do
 
 			setUserControl(true)
 		end,
-		||do end
+		assert(Return)
 	)
 	setUserControl(true)
 end
@@ -98399,12 +98403,12 @@ map30_npc18=||do
 end
 _0cc2bb=||do
 	dialog"Change group members?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			_0cc2cd()
 			setUserControl(true)
 		end,
-		||do end
+		assert(Return)
 	)
 	setUserControl(true)
 end
@@ -98817,7 +98821,7 @@ map22_touch0=||do
 end
 map22_npc8=||do
 	dialog"BANON: Prepared?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true}
 			objSetVisible(49, false)
@@ -98844,7 +98848,7 @@ map22_npc8=||do
 			end}
 			sleep(1/2)
 			dialog"Save the Esper from Kefka!\nNeed some info?\n[PROMPT] Yes\n[PROMPT] No"
-			callForDialogResult(
+			return callForDialogResult(
 				||do
 					dialog"You'll fight in 3 groups.\nUse the Y Button to switch between them.[CLEAR]Defeat Kefka before his men reach Banon. Otherwise, you lose!"
 					return _0cc645(objIndex)
@@ -99217,7 +99221,7 @@ map22_npc8=||do
 				end
 			)
 		end,
-		||do end
+		assert(Return)
 	)
 	setUserControl(true)
 end
@@ -100605,7 +100609,7 @@ map248_npc0=||do
 end
 map28_npc0=||do
 	dialog"200 GP per night!\nNeed a rest?\n[PROMPT] Sure\n[PROMPT] Nope"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			takeGP(200)
 			if mapFlagGet(446) then goto NotEnoughGP end
@@ -100628,7 +100632,7 @@ map28_npc0=||do
 			InnFadeIn()
 			setUserControl(true)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 _0cd2e4=||do
@@ -100767,7 +100771,7 @@ map283_npc0=||do
 	flashScreenColor(128)
 	sleep(1)
 	dialog"Remove the Magicite from the eye of the carving?\n[PROMPT] Yes\n[PROMPT] No"
-	callForDialogResult(
+	return callForDialogResult(
 		||do
 			sleep(1/2)
 			createObj(18)
@@ -100859,7 +100863,7 @@ map283_npc0=||do
 			giveEsper(58)
 			setUserControl(true)
 		end,
-		||do end
+		assert(Return)
 	)
 end
 map283_npc1=||do
