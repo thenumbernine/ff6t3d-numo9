@@ -162,9 +162,6 @@ assert.eq(army.client, client)
 	else	-- if loaded
 print('loaded...')
 print('stage', client.stage.name)
-for i,army in ipairs(client.armies) do
-	print('scene.load, #armies['..i..'].ents', #army.ents)
-end
 
 		for partyIndex,army in ipairs(client.armies) do
 			army.hidden = army ~= client.army

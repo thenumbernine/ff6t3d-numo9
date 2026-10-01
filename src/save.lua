@@ -15,6 +15,7 @@ local battleFlagSize = 37
 local treasureFlagSize = 64
 local mapFlagSize = 224
 local formationFlagSize = 512>>3	-- gau only saves 256 but meh let's save them all
+local eventVarsSize = 8
 -- TODO battleFormationFlagSize = 64
 
 --[[
@@ -296,6 +297,7 @@ trace(tstamp(), 'readfields() end')
 		local gameState = require 'ff6.gamestate'	-- hmm ... this and multiplayer?
 		-- also set later, immediately in scene.startClient, but I'm getting a runEvent() error that it's not set ... hmm ...
 		gameState.client = self
+		local eventEnv = require 'ff6.event-env'
 
 		-- these are zero-based. in fact, they are empty by default.
 		for i=0,battleFlagSize-1 do
@@ -314,10 +316,13 @@ trace(tstamp(), 'readfields() end')
 			local x = o.gameState[1].formationFlagBytes[i+1].i
 			if x ~= 0 then gameState.formationFlagBytes[i] = x end
 		end
+		for i=0,eventVarsSize-1 do
+			local x = o.gameState[1].eventVars[i+1].i
+			eventEnv.eventVars[i] = x or 0
+		end
 
 		self.ents = table()
 
-		local eventEnv = require 'ff6.event-env'
 		local entForIndex = {}
 		for i,srcent in ipairs(o.ents) do
 --trace('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
@@ -723,6 +728,12 @@ trace('!!! how did you get so many units in your team? !!! only saving '..Client
 			reportstructbegin('formationFlagBytes', formationFlagSize)
 			pushbyte(gameState.formationFlagBytes[i] or 0, 'i')
 			reportstructend'formationFlagBytes'
+		end
+
+		for i=0,eventVarsSize-1 do
+			reportstructbegin('eventVars', eventVarsSize)
+			pushword(eventEnv.eventVars[i] or 0, 'i')
+			reportstructend'eventVars'
 		end
 
 		-- TODO eventually, parent-map too

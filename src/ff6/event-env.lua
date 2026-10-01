@@ -648,8 +648,13 @@ end
 objSetScript = |objIndex, f|do
 	local obj = getObj(objIndex)
 	if not obj then return end
-	local npcAct = require 'ff6.stage-env'.npcAct
-	obj.onAct = |...| npcAct(f, ...)
+	local events = require 'ff6.events'
+	if not f or f == events.Return then
+		obj.onAct = nil
+	else
+		local npcAct = require 'ff6.stage-env'.npcAct
+		obj.onAct = |...| npcAct(f, ...)
+	end
 end
 
 objSetPal = |objIndex, palIndex|do
