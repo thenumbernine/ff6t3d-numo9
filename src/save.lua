@@ -211,10 +211,19 @@ xpcall(||do
       },
       size=1,
     },
+    {
+      name="eventVars",
+      ofs=395,
+      count=8,
+      fields={
+        {name="i", ofs=0, size=2},
+      },
+      size=2,
+    },
   },
-  size=395,
+  size=411,
 },
-{name="done", ofs=4786, size=0},
+{name="done", ofs=4802, size=0},
 -- END AUTOGEN --
 
 		}
@@ -317,8 +326,7 @@ trace(tstamp(), 'readfields() end')
 			if x ~= 0 then gameState.formationFlagBytes[i] = x end
 		end
 		for i=0,eventVarsSize-1 do
-			local x = o.gameState[1].eventVars?[i+1]?.i
-			eventEnv.eventVars[i] = x or 0
+			eventEnv.eventVars[i] = o.gameState[1].eventVars[i+1].i
 		end
 
 		self.ents = table()
@@ -568,6 +576,7 @@ assert.eq(self.armies[i], army)
 
 
 		local gameState = require 'ff6.gamestate'	-- hmm ... this and multiplayer?
+		local eventEnv = require 'ff6.event-env'
 
 		pushword(currentSaveVer, 'version')
 
@@ -614,7 +623,6 @@ trace('!!! how did you get so many units in your team? !!! only saving '..Client
 			-- status-effects
 			-- bit of a hack to be like the OG, but doesn't scale to my current system just yet ...
 			-- honestly my system is variable with attributes, but the save file is currently all fixed arrays... might have to change that...
-			local eventEnv = require 'ff6.event-env'
 			pushword(eventEnv.getEntEffectFlagsInt(ent), 'effects')
 			-- solid + hidden flags
 			pushbyte(
@@ -729,7 +737,6 @@ trace('!!! how did you get so many units in your team? !!! only saving '..Client
 			pushbyte(gameState.formationFlagBytes[i] or 0, 'i')
 			reportstructend'formationFlagBytes'
 		end
-
 		for i=0,eventVarsSize-1 do
 			reportstructbegin('eventVars', eventVarsSize)
 			pushword(eventEnv.eventVars[i] or 0, 'i')
