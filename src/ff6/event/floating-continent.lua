@@ -394,6 +394,7 @@ _0ae46f=||do
 	end
 end
 
+-- "solitary island set random fish"
 -- called by 393, 394 (floating island), 397 (solitary island)
 _0a534a=||do
 	mapFlagSet(873, false)
@@ -1395,7 +1396,7 @@ _0a48d6=||do
 	mapFlagSet(164, true)
 	setParentMap{mapIndex=1, dir=2, pos={76, 240}}
 	eventVars[7] = 120
-	_0a534a()
+	_0a534a()	-- "solitary island set random fish"
 	objSetFullHPMP(6)
 	objIncHP(6, math.huge)
 	objIncMP(6, math.huge)

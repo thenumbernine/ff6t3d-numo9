@@ -37,7 +37,7 @@ local _0a5713=||do
 end -- return
 
 map397_npc0=map397_npc1:=||do
-	_0a534a()
+	_0a534a()	-- "solitary island set random fish"
 
 	-- 179 = SolitaryIsland_CidRecovered
 	if mapFlagGet(179) then return _0a5713() end
@@ -148,10 +148,12 @@ map397_npc0=map397_npc1:=||do
 		return
 	end
 
+	-- "local control" ... if it is 'false' then return??? hmmmm
+	-- when does this get set anyways?
 	if not mapFlagGet(496) then return end
 
 	-- 466-469 = fish
-	if mapFlagGet(466) and not mapFlagGet(467) and not mapFlagGet(468) and not mapFlagGet(469) then
+	if mapFlagGet(466) or mapFlagGet(467) or mapFlagGet(468) or mapFlagGet(469) then
 		if mapFlagGet(466) then
 			mapFlagSet(466, false)
 			eventVars[7] += 32

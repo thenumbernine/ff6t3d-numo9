@@ -152,7 +152,7 @@ mapFlagIndex = {
 	rareItem_yummyFish = 466,
 	rareItem_normalFish = 467,
 	rareItem_rottenFish = 468,
-	rareItem_fish = 469,
+	rareItem_fish = 469,			-- ??? worse than rotten fish? what is this, poison fish?  poisson fish?
 	rareItem_lumpOfMetal = 470,
 	rareItem_lolasLetter = 471,
 	rareItem_coral = 472,
@@ -940,9 +940,18 @@ end
 		--]]
 	end
 
-	-- when are local control flags cleared?
-	for i=0,15 do
-		mapFlagSet(mapFlagIndex.localControl+i, false, true)
+	--[[
+	when are local control flags cleared?
+	should I ever clear them manually?
+	function _0b2dfa does this itself...
+	... but it is only ever called by maps 208 & 385
+	... but lots of other maps read & write to local-control-flags
+	if we do this automatically then only on entrance?
+	--]]
+	if args.entrance then
+		for i=0,15 do
+			mapFlagSet(mapFlagIndex.localControl+i, false, true)
+		end
 	end
 
 	--[[
