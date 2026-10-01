@@ -10,6 +10,62 @@ local _0a8cef=||do
 	playSong(58)
 end
 
+local _0a92ca=||do
+	setMap{mapIndex=1, dir=0, pos={0x8e, 0x4c}}
+	worldScript{cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		changeToShip()
+		objMove(objIndex, 3, 7)
+		objMove(objIndex, 3, 7)
+		objMove(objIndex, 3, 7)
+		objMove(objIndex, 3, 5)
+		objMove(objIndex, 2, 7)
+		objMove(objIndex, 2, 7)
+	end}
+	setMap{mapIndex=91, zUpper=true, dir=3, pos={0x0e, 0x0c}}
+	setParentMap{mapIndex=1, dir=0, pos={113, 95}}
+	if mapFlagGet(172) then return end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+	end}
+	local _0a92f1=|objIndex|do
+		objMove(objIndex, 0, 3)
+		objMove(objIndex, 3, 4)
+		objMove(objIndex, 0, 7)
+		objSetVisible(objIndex, false)
+	end
+	objScript{objIndex=22, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		return _0a92f1(objIndex)
+	end}
+	sleep(1)
+	local _0a92f9=|objIndex|do
+		objMove(objIndex, 1, 2)
+		return _0a92f1(objIndex)
+	end
+	objScript{objIndex=18, cb=_0a92f9}
+	local _0a92ff=|objIndex|do
+		objMove(objIndex, 0, 1)
+		return _0a92f9(objIndex)
+	end
+	objScript{objIndex=19, cb=_0a92ff}
+	local _0a9305=|objIndex|do
+		objMove(objIndex, 0, 1)
+		return _0a92ff(objIndex)
+	end
+	objScript{objIndex=20, cb=_0a9305}
+	objScript{objIndex=21, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+		return _0a9305(objIndex)
+	end}
+	sleep(16/4)
+	mapFlagSet(172, true)
+	mapFlagSet(1022, false)
+	mapFlagSet(887, false)
+	mapFlagSet(888, false)
+	mapFlagSet(894, true)
+end
+
 -- TODO docks.lua?
 map187_npc0=||do
 	if mapFlagGet(164) then
@@ -21,61 +77,7 @@ map187_npc0=||do
 			dialog"South Figaro-bound ferry.\n[PROMPT] (Still need to shop.)\n[PROMPT] (Hop aboard?)"
 			return callForDialogResult(
 				assert(Return),
-				||do
-					setMap{mapIndex=1, dir=0, pos={0x8e, 0x4c}}
-					worldScript{cb=|objIndex|do
-						objSetSpeed(objIndex, 1)
-						changeToShip()
-						objMove(objIndex, 3, 7)
-						objMove(objIndex, 3, 7)
-						objMove(objIndex, 3, 7)
-						objMove(objIndex, 3, 5)
-						objMove(objIndex, 2, 7)
-						objMove(objIndex, 2, 7)
-					end}
-					setMap{mapIndex=91, zUpper=true, dir=3, pos={0x0e, 0x0c}}
-					setParentMap{mapIndex=1, dir=0, pos={113, 95}}
-					if mapFlagGet(172) then return end
-					objScript{objIndex=49, block=true, cb=|objIndex|do
-						objAction(objIndex, 9, false)
-					end}
-					local _0a92f1=|objIndex|do
-						objMove(objIndex, 0, 3)
-						objMove(objIndex, 3, 4)
-						objMove(objIndex, 0, 7)
-						objSetVisible(objIndex, false)
-					end
-					objScript{objIndex=22, cb=|objIndex|do
-						objMove(objIndex, 0, 1)
-						return _0a92f1(objIndex)
-					end}
-					sleep(1)
-					local _0a92f9=|objIndex|do
-						objMove(objIndex, 1, 2)
-						return _0a92f1(objIndex)
-					end
-							objScript{objIndex=18, cb=_0a92f9}
-					local _0a92ff=|objIndex|do
-						objMove(objIndex, 0, 1)
-						return _0a92f9(objIndex)
-					end
-							objScript{objIndex=19, cb=_0a92ff}
-					local _0a9305=|objIndex|do
-						objMove(objIndex, 0, 1)
-						return _0a92ff(objIndex)
-					end
-							objScript{objIndex=20, cb=_0a9305}
-					objScript{objIndex=21, cb=|objIndex|do
-						objMove(objIndex, 0, 1)
-						return _0a9305(objIndex)
-					end}
-					sleep(16/4)
-					mapFlagSet(172, true)
-					mapFlagSet(1022, false)
-					mapFlagSet(887, false)
-					mapFlagSet(888, false)
-					mapFlagSet(894, true)
-				end
+				assert(_0a92ca)
 			)
 		end
 	else

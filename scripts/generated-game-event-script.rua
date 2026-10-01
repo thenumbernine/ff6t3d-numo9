@@ -23196,8 +23196,9 @@ map187_touch0=||do
 	end}
 	sleep(2)
 	mapFlagSet(1022, true)
-	return _0a92ca(objIndex)
+	return _0a92ca()
 end
+
 map209_npc0=||do
 	dialog"IMPRESARIO: Maria!?"
 	objScript{objIndex=49, block=true, cb=|objIndex|do
