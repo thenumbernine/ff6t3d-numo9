@@ -317,7 +317,7 @@ trace(tstamp(), 'readfields() end')
 			if x ~= 0 then gameState.formationFlagBytes[i] = x end
 		end
 		for i=0,eventVarsSize-1 do
-			local x = o.gameState[1].eventVars[i+1].i
+			local x = o.gameState[1].eventVars?[i+1]?.i
 			eventEnv.eventVars[i] = x or 0
 		end
 
