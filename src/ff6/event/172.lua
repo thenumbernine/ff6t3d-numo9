@@ -2,6 +2,34 @@ return |env|do setfenv(1, env)
 ---------------- map172_ ----------------
 -- Nikeah: Cafe
 
+local _0a91b1=||do
+	if mapFlagGet(171)
+	or not mapFlagGet(167)
+	or not mapFlagGet(168)
+	or not mapFlagGet(169)
+	or not mapFlagGet(170)
+	then
+		return
+	end
+
+	mapFlagSet(171, true)
+	objScript{objIndex=22, block=true, cb=|objIndex|do
+		changeLayerPriority(0)
+		objMoveDiag(objIndex, 0)
+	end}
+	dialog"All right, let's go!"
+	objScript{objIndex=22, cb=|objIndex|do
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 2, 2)
+		objSetVisible(objIndex, false)
+	end}
+	mapFlagSet(884, false)
+	mapFlagSet(885, true)
+	mapFlagSet(886, true)
+	mapFlagSet(887, true)
+end
+
 map172_npc0=||do
 	if not mapFlagGet(164) then
 		dialog"There used to be ships sailing to the southern continent.\nTzen, Albrook, Maranda…\nThey've all been smashed."
@@ -13,12 +41,13 @@ end
 map172_npc1=||do
 	dialog"Ya met that odd man, lives near the Lete River? His wife bore 'im a son 13 years ago.[CLEAR]It was a problem birth, and the woman passed away. The man totally lost it.[CLEAR]He thought the newborn was a monster. Wonder what happened to the poor little baby?"
 end
+
 map172_npc2=||do
 	if mapFlagGet(164) then
-		--_0a9185
 		dialog"I've been chatting with the boss of this gang, Gerad.\nHe's kinda handsome!"
 		return
 	end
+
 	dialog"DANCER: Yoo hoo!\nYou handsome thing.\nHow 'bout joining me?\nTee hee!"
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(67) or not mapFlagGet(418) then return end
@@ -272,27 +301,6 @@ map172_npc2=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	mapFlagSet(67, true)
 end
-map172_npc3=||do
-	mapFlagSet(167, true)
-	dialog"From out of nowhere a bunch of huge sandworms burrowed into the prison![CLEAR]We followed their tunnels back to the surface and escaped."
-	_0a91b1()
-end
-map172_npc4=||do
-	mapFlagSet(168, true)
-	dialog"Our last boss perished that day. We met up with Gerad in this town."
-	_0a91b1()
-end
-map172_npc5=||do
-	mapFlagSet(169, true)
-	dialog"The boss wants to sneak into Figaro Castle. He wants to get our booty back from the storage room there."
-	_0a91b1()
-end
-map172_npc6=||do
-	mapFlagSet(170, true)
-	dialog"We'll enter da castle through a secret cave dat only we knows about!"
-	_0a91b1()
-end
-
 map172_npc3=||do
 	mapFlagSet(167, true)
 	dialog"From out of nowhere a bunch of huge sandworms burrowed into the prison![CLEAR]We followed their tunnels back to the surface and escaped."

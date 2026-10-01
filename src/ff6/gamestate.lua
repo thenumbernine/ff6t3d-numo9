@@ -855,6 +855,21 @@ end
 
 	-- trying to go by everything8215/ff6 LoadMap
 	if not sameMap then
+		-- everything8215/src/field/init.asm LoadMap
+		-- local control is cleared when loading a new map
+		for i=0,15 do
+			mapFlagSet(mapFlagIndex.localControl+i, false, true)
+		end
+		-- clear flags 432-439 0xbf == 10111111_2
+		-- (i.e. memFlagBytes[54] & 0xbf)
+		mapFlagSet(432, false, true)
+		mapFlagSet(433, false, true)
+		mapFlagSet(434, false, true)
+		mapFlagSet(435, false, true)
+		mapFlagSet(436, false, true)
+		mapFlagSet(437, false, true)
+		mapFlagSet(439, false, true)
+
 		for i=1,16 do
 			local ch = client.ents[i]
 			ch:setStandPos(yFlippedDestStandPos:unpack())
@@ -938,20 +953,6 @@ end
 		require 'ff6.event-env'.fadeThread = nil
 		require 'ff6.event-env'.fadeAmount = 0
 		--]]
-	end
-
-	--[[
-	when are local control flags cleared?
-	should I ever clear them manually?
-	function _0b2dfa does this itself...
-	... but it is only ever called by maps 208 & 385
-	... but lots of other maps read & write to local-control-flags
-	if we do this automatically then only on entrance?
-	--]]
-	if args.entrance then
-		for i=0,15 do
-			mapFlagSet(mapFlagIndex.localControl+i, false, true)
-		end
 	end
 
 	--[[
