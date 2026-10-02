@@ -3,9 +3,9 @@ return |env|do setfenv(1, env)
 
 -- call this when entering the airship on the ground?
 AirshipGround=||do	-- worldScript
-	-- 157 == Thamasa / Events Completed
-	-- 158 == Floating Island is Accessible
-	if mapFlagGet(157) and not mapFlagGet(158) then
+	if mapFlagGet(157)			-- 157 == Thamasa / Events Completed
+	and not mapFlagGet(158)		-- 158 == Floating Island is Accessible
+	then
 		-- only tested in map3_start to hide the party leader
 		mapFlagSet(701, true)
 		setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x09}, noFadeIn=true, useStartEvent=true}

@@ -5,7 +5,7 @@ return |env|do setfenv(1, env)
 map284_npc17=||do
 	if not mapFlagGet(471) then return map157_npc14() end
 	mapFlagSet(471, false)
-	mapFlagSet(664, true)
+	mapFlagSet(664, true)	-- 664 = WoRZozo_RustRidForSale
 	mapFlagSet(900, true)
 	playSound(192)
 	sleep(1/4)

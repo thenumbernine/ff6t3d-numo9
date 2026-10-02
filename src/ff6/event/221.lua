@@ -43,7 +43,7 @@ map221_npc8=||do
 end
 
 map221_npc9=||do
-	if not mapFlagGet(664) then
+	if not mapFlagGet(664) then	-- 664 = WoRZozo_RustRidForSale
 		dialog"This place is dangerous!\nAnd don't you dare think about jumping between buildings!"
 		return
 	end

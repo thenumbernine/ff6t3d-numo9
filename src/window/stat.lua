@@ -6,13 +6,19 @@ local colors = require 'util'.colors
 local shorthandStat = {
 	level = 'Lv. ',
 	exp = 'Exp.',
+	expForLevelUp = 'next',
 	hpMax = 'HP  ',
 	mpMax = 'MP  ',
 	speed = 'Spd.',
-	physPower = 'Atk.',
-	physDefense = 'Def.',
 	hitChance = 'Hit%',
+	vigor = 'Vig.',
+	stamina = 'Sta.',
+	physPower = 'Atk.',
+	magicPower = '-mag',
+	physDefense = 'Def.',
+	magicDefense = '-mag',
 	physEvade = 'Ev.%',
+	magicEvade = '-mag',
 }
 
 
@@ -82,7 +88,7 @@ StatWindow.refresh = |:, field, equip|do
 					end
 				--end
 				lines:insert{
-					text = value..' - '..fieldName,
+					text = fieldName..' - '..value,
 					color = color,
 				}
 			end

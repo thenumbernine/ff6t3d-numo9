@@ -164,7 +164,7 @@ mapFlagIndex = {
 	rareItem_lumpOfMetal = 470,
 	rareItem_lolasLetter = 471,
 	rareItem_coral = 472,
-	rareItem_books = 473,
+	rareItem_cyansBooks = 473,
 	rareItem_royalLetter = 474,
 	rareItem_rustRid = 475,
 	rareItem_autograph = 476,
@@ -201,11 +201,15 @@ mapFlagIndex = {
 	-- 582 = used with airship, set in AirshipDeck(), set when you're on the airship?
 	--
 
+	WoRZozo_RustRidForSale = 664,
+
 	timer = 683,				-- 4 flags, 683-686
 	timer1 = 683,
 	timer2 = 684,
 	timer3 = 685,
 	timer4 = 686,
+
+	--701 = AirshipGround sets before switching to map 3, which checks it and hides leader if it's set (and clears it)
 
 	AncientCastle_gotRaiden = 733,
 	AncientCastle_PressedSwitch = 734,

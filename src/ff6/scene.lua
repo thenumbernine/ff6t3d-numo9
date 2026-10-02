@@ -245,6 +245,11 @@ print('load found & running '..startFuncName)
 	end
 	--]=]
 
+	-- clear the default "recruitableOnAct"
+	for i=1,17 do
+		client.ents[i].onAct = nil
+	end
+
 	gameState.airship.anim = anims.blackjack	-- TODO this is the auction house mini-blackjack.  i still haven't extracted the world sprites.
 	gameState.airship.hidden = false			-- TODO set this by map flags
 	gameState.airship.onAct = |:, playerEnt, client|do
@@ -264,8 +269,9 @@ print('load found & running '..startFuncName)
 
 	local Lights = require 'numo9.lights'
 	Lights.sunlight.diffuse:set(.5, .5, .5)
-	Lights.sunlight.specular:set(1, .7, .4)
-	Lights.sunlight.shininess = 3
+	Lights.sunlight.specular:set(.3, .2, .1)
+	Lights.sunlight.shininess = 1
+	Lights.sunlight.pitch = 10
 	pokef(ramaddr'spriteNormalExhaggeration', 8)
 end
 
