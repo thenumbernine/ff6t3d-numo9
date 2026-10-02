@@ -459,26 +459,26 @@ require 'ff6.event.281'(env)	-- Umaro's Cave: Other Caves
 require 'ff6.event.282'(env)	-- Umaro's Cave: Second Cave
 require 'ff6.event.283'(env)	-- Umaro's Cave: Umaro's Room
 
---[[ TODO everything beneath this line...
-
 -- strago at fanatic's tower
-require 'ff6.event.359'(env)	-- Fanatics' Tower: 2nd Level
-require 'ff6.event.360'(env)	-- Fanatics' Tower: 3rd Level
-require 'ff6.event.361'(env)	-- Fanatics' Tower: 4th Level
 require 'ff6.event.362'(env)	-- Fanatics' Tower: Bottom
 require 'ff6.event.363'(env)	-- Fanatics' Tower: 1st Level
+-- (no scripts) require 'ff6.event.359'(env)	-- Fanatics' Tower: 2nd Level
+-- (no scripts) require 'ff6.event.360'(env)	-- Fanatics' Tower: 3rd Level
+-- (no scripts) require 'ff6.event.361'(env)	-- Fanatics' Tower: 4th Level
 require 'ff6.event.364'(env)	-- Fanatics' Tower: Top
 require 'ff6.event.365'(env)	-- Fanatics' Tower: 1st Treasure Room
-require 'ff6.event.366'(env)	-- Fanatics' Tower: Top Treasure Room
-require 'ff6.event.367'(env)	-- Fanatics' Tower: 2nd Treasure Room
+-- (no scripts) require 'ff6.event.367'(env)	-- Fanatics' Tower: 2nd Treasure Room
 require 'ff6.event.368'(env)	-- Fanatics' Tower: 3rd Treasure Room
-require 'ff6.event.369'(env)	-- Fanatics' Tower: 4th Treasure Room
-require 'ff6.event.370'(env)	-- Fanatics' Tower: Secret Treasure Room
+-- (no scripts) require 'ff6.event.369'(env)	-- Fanatics' Tower: 4th Treasure Room
+-- (no scripts) require 'ff6.event.370'(env)	-- Fanatics' Tower: Secret Treasure Room
+require 'ff6.event.366'(env)	-- Fanatics' Tower: Top Treasure Room
 
 -- thamasa wor / ebot's rock
 require 'ff6.event.344'(env)	-- Thamasa: Exterior (WoR)
 require 'ff6.event.404'(env)	-- Ebot's Rock: Teleport Caves
 require 'ff6.event.405'(env)	-- Ebot's Rock: Other Caves
+
+--[[ TODO everything beneath this line...
 
 -- locke at phoenix cave
 require 'ff6.event.313'(env)	-- Phoenix Cave: Downstairs

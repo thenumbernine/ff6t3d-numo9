@@ -51312,186 +51312,191 @@ map405_touch1=||do
 end
 map405_touch2=||do
 	setMapLayer{layer=1, x=7, y=15, w=1, h=1, data={122}, refresh=true}
-	if not mapFlagGet(385) then goto _0b6ee4 end
-	_0b6ef9()
+	if not mapFlagGet(385) then
+		--_0b6ee4
+		playSound(133)
+		showLamp(0)
+		fadeOut()
+		sleep(24/60)
+		waitForFade()
+		mapFlagSet(385, true)
+		setMap{mapIndex=405, dir=2, pos={0x17, 0x14}, noFadeIn=true, async=true}
+		showLamp(20)
+		fadeIn()
+		waitForFade()
+	else
+		_0b6ef9()
+	end
 end
 map405_touch3=||do
 	setMapLayer{layer=1, x=23, y=22, w=1, h=1, data={122}, refresh=true}
 	stopTimer(0)
 	_0b6ef9()
 end
-::_0b6ee4::
-playSound(133)
-showLamp(0)
-fadeOut()
-sleep(24/60)
-waitForFade()
-mapFlagSet(385, true)
-setMap{mapIndex=405, dir=2, pos={0x17, 0x14}, noFadeIn=true, async=true}
-showLamp(20)
-fadeIn()
-waitForFade()
-end -- return
+
+-- called by 404 & 405 ... teleport?
 _0b6ef9=||do
 	playSound(133)
 	showLamp(0)
 	fadeOut()
 	sleep(24/60)
 	waitForFade()
-	_0b6f0e()
-	_0b6fbe()
+
+	-- begin _0b6f0e
+	if math.random() < .5 then
+		--_0b6f21
+		if math.random() < .5 then
+			--_0b6f34
+			if math.random() < .5 then
+				--_0b6f4e
+				if math.random() < .5 then
+					--_0b6f9c
+					setMap{mapIndex=404, dir=2, pos={0x19, 0x1b}, noFadeIn=true, async=true}
+				elseif not mapFlagGet(295) then
+					--_0b6f95
+					setMap{mapIndex=404, dir=2, pos={0x0e, 0x1a}, noFadeIn=true, async=true}
+				end
+			elseif math.random() < .5 then
+				--_0b6f87
+				setMap{mapIndex=404, dir=2, pos={0x19, 0x12}, noFadeIn=true, async=true}
+			elseif not mapFlagGet(295) then
+				--_0b6f8e
+				setMap{mapIndex=404, dir=2, pos={0x06, 0x1c}, noFadeIn=true, async=true}
+			end
+		elseif math.random() < .5 then
+			--_0b6f43
+			if math.random() < .5 then
+				--_0b6f79
+				setMap{mapIndex=404, dir=2, pos={0x05, 0x12}, noFadeIn=true, async=true}
+			elseif not mapFlagGet(295) then
+				--_0b6f72
+				setMap{mapIndex=404, dir=2, pos={0x18, 0x07}, noFadeIn=true, async=true}
+			end
+		elseif math.random() < .5 then
+			--_0b6f6b
+			setMap{mapIndex=404, dir=2, pos={0x0f, 0x06}, noFadeIn=true, async=true}
+		elseif not mapFlagGet(295) then
+			--_0b6f64
+			setMap{mapIndex=404, dir=2, pos={0x07, 0x07}, noFadeIn=true, async=true}
+		end
+	elseif math.random() < .5 then
+		--_0b6f59
+		if math.random() < .5 then
+			--_0b6fb5
+			setMap{mapIndex=405, dir=2, pos={0x17, 0x15}, noFadeIn=true, async=true}
+			mapFlagSet(511, true)
+		elseif not mapFlagGet(295) then
+			--_0b6f80
+			setMap{mapIndex=404, dir=2, pos={0x11, 0x10}, noFadeIn=true, async=true}
+		end
+	elseif math.random() < .5 then
+		--_0b6fac
+		setMap{mapIndex=405, dir=2, pos={0x07, 0x15}, noFadeIn=true, async=true}
+		mapFlagSet(511, true)
+	elseif not mapFlagGet(295) then
+		--_0b6fa3
+		setMap{mapIndex=405, dir=2, pos={0x07, 0x08}, noFadeIn=true, async=true}
+		mapFlagSet(511, true)
+	end
+	-- end _0b6f0e
+
+	-- begin _0b6fbe
+	if mapFlagGet(511) then
+		-- nothing
+	elseif math.random() < .5 then
+		--_0b6fd7
+		if math.random() < .5 then
+			--_0b6fe6
+			if math.random() < .5 then
+				_0b7013()
+			elseif not mapFlagGet(295) then
+				_0b6ffc()
+			end
+		elseif math.random() < .5 then
+			_0b7041()
+		elseif not mapFlagGet(295) then
+			_0b702a()
+		end
+	elseif math.random() < .5 then
+		--_0b6ff1
+		if math.random() < .5 then
+			_0b706b()
+		elseif not mapFlagGet(295) then
+			_0b7058()
+		end
+	elseif math.random() < .5 then
+		_0b707e()
+	elseif not mapFlagGet(295) then
+		_0b7091()
+	end
+	-- end _0b6fbe
+
 	showLamp(20)
 	fadeIn()
 	waitForFade()
 end
-_0b6f0e=||do
-	if math.random() < .5 then goto _0b6f21 end
-	if math.random() < .5 then goto _0b6f59 end
-	if math.random() < .5 then goto _0b6fac end
-	if not mapFlagGet(295) then goto _0b6fa3 end
+
+-- called by _0b6ef9 (404 & 405) & map404_start
+_0b6ffc=||do
+	mapFlagSet(497, true)
+	_0b6ae3()
+	_0b6bee()
+	_0b6c3b()
+	_0b6d61()
+	_0b6db6()
 end
-::_0b6f21::
-if math.random() < .5 then goto _0b6f34 end
-if math.random() < .5 then goto _0b6f43 end
-if math.random() < .5 then goto _0b6f6b end
-if not mapFlagGet(295) then goto _0b6f64 end
-end -- return
-::_0b6f34::
-if math.random() < .5 then goto _0b6f4e end
-if math.random() < .5 then goto _0b6f87 end
-if not mapFlagGet(295) then goto _0b6f8e end
-return
-::_0b6f43::
-if math.random() < .5 then goto _0b6f79 end
-if not mapFlagGet(295) then goto _0b6f72 end
-return
-::_0b6f4e::
-if math.random() < .5 then goto _0b6f9c end
-if not mapFlagGet(295) then goto _0b6f95 end
-return
-::_0b6f59::
-if math.random() < .5 then goto _0b6fb5 end
-if not mapFlagGet(295) then goto _0b6f80 end
-return
-::_0b6f64::
-setMap{mapIndex=404, dir=2, pos={0x07, 0x07}, noFadeIn=true, async=true}
-return
-::_0b6f6b::
-setMap{mapIndex=404, dir=2, pos={0x0f, 0x06}, noFadeIn=true, async=true}
-return
-::_0b6f72::
-setMap{mapIndex=404, dir=2, pos={0x18, 0x07}, noFadeIn=true, async=true}
-return
-::_0b6f79::
-setMap{mapIndex=404, dir=2, pos={0x05, 0x12}, noFadeIn=true, async=true}
-return
-::_0b6f80::
-setMap{mapIndex=404, dir=2, pos={0x11, 0x10}, noFadeIn=true, async=true}
-return
-::_0b6f87::
-setMap{mapIndex=404, dir=2, pos={0x19, 0x12}, noFadeIn=true, async=true}
-return
-::_0b6f8e::
-setMap{mapIndex=404, dir=2, pos={0x06, 0x1c}, noFadeIn=true, async=true}
-return
-::_0b6f95::
-setMap{mapIndex=404, dir=2, pos={0x0e, 0x1a}, noFadeIn=true, async=true}
-return
-::_0b6f9c::
-setMap{mapIndex=404, dir=2, pos={0x19, 0x1b}, noFadeIn=true, async=true}
-return
-::_0b6fa3::
-setMap{mapIndex=405, dir=2, pos={0x07, 0x08}, noFadeIn=true, async=true}
-mapFlagSet(511, true)
-return
-::_0b6fac::
-setMap{mapIndex=405, dir=2, pos={0x07, 0x15}, noFadeIn=true, async=true}
-mapFlagSet(511, true)
-return
-::_0b6fb5::
-setMap{mapIndex=405, dir=2, pos={0x17, 0x15}, noFadeIn=true, async=true}
-mapFlagSet(511, true)
-return
-_0b6fbe=||do
-	if mapFlagGet(511) then return end
-	if math.random() < .5 then goto _0b6fd7 end
-	if math.random() < .5 then goto _0b6ff1 end
-	if math.random() < .5 then goto _0b707e end
-	if not mapFlagGet(295) then goto _0b7091 end
+_0b7013=||do
+	mapFlagSet(498, true)
+	_0b6b21()
+	_0b6b6c()
+	_0b6c62()
+	_0b6cac()
+	_0b6e01()
 end
-::_0b6fd7::
-if math.random() < .5 then goto _0b6fe6 end
-if math.random() < .5 then goto _0b7041 end
-if not mapFlagGet(295) then goto _0b702a end
-end -- return
-::_0b6fe6::
-if math.random() < .5 then goto _0b7013 end
-if not mapFlagGet(295) then goto _0b6ffc end
-return
-::_0b6ff1::
-if math.random() < .5 then goto _0b706b end
-if not mapFlagGet(295) then goto _0b7058 end
-return
-::_0b6ffc::
-mapFlagSet(497, true)
-_0b6ae3()
-_0b6bee()
-_0b6c3b()
-_0b6d61()
-_0b6db6()
-return
-::_0b7013::
-mapFlagSet(498, true)
-_0b6b21()
-_0b6b6c()
-_0b6c62()
-_0b6cac()
-_0b6e01()
-return
-::_0b702a::
-mapFlagSet(499, true)
-_0b6b6c()
-_0b6bab()
-_0b6bee()
-_0b6db6()
-_0b6e01()
-return
-::_0b7041::
-mapFlagSet(500, true)
-_0b6ae3()
-_0b6b21()
-_0b6cac()
-_0b6d01()
-_0b6d61()
-return
-::_0b7058::
-mapFlagSet(501, true)
-_0b6ae3()
-_0b6b6c()
-_0b6bee()
-_0b6c62()
-return
-::_0b706b::
-mapFlagSet(502, true)
-_0b6ae3()
-_0b6bab()
-_0b6cac()
-_0b6db6()
-return
-::_0b707e::
-mapFlagSet(503, true)
-_0b6b21()
-_0b6bee()
-_0b6d01()
-_0b6e01()
-return
-::_0b7091::
-mapFlagSet(504, true)
-_0b6c3b()
-_0b6cac()
-_0b6d61()
-_0b6e01()
-return
+_0b702a=||do
+	mapFlagSet(499, true)
+	_0b6b6c()
+	_0b6bab()
+	_0b6bee()
+	_0b6db6()
+	_0b6e01()
+end
+_0b7041=||do
+	mapFlagSet(500, true)
+	_0b6ae3()
+	_0b6b21()
+	_0b6cac()
+	_0b6d01()
+	_0b6d61()
+end
+_0b7058=||do
+	mapFlagSet(501, true)
+	_0b6ae3()
+	_0b6b6c()
+	_0b6bee()
+	_0b6c62()
+end
+_0b706b=||do
+	mapFlagSet(502, true)
+	_0b6ae3()
+	_0b6bab()
+	_0b6cac()
+	_0b6db6()
+end
+_0b707e=||do
+	mapFlagSet(503, true)
+	_0b6b21()
+	_0b6bee()
+	_0b6d01()
+	_0b6e01()
+end
+_0b7091=||do
+	mapFlagSet(504, true)
+	_0b6c3b()
+	_0b6cac()
+	_0b6d61()
+	_0b6e01()
+end
 _0b70a4=||do
 	setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={19}, refresh=true}
 	sleep(8/60)
@@ -51527,8 +51532,63 @@ map405_touch0=map405_npc0:=||do
 						{0, _0b7127},
 						{1, ||do
 							setCharSwitchFlags(0xde)
-							if mapFlagGet(412) or mapFlagGet(423) then goto _0b714f end
-							_0b7127()
+							if mapFlagGet(412) or mapFlagGet(423) then
+								--_0b714f
+								_0b70a4()
+								dialog("Munch [PAUSE]munch [PAUSE]munch [PAUSE]\nG'nnnaa! What a feast!\nI'm stuffed. Completely full!", {bottomOfScreen=true})
+								playSound(166)
+								setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={19}, refresh=true}
+								sleep(15/4)
+								setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={18}, refresh=true}
+								dialog("TREASURE: Bluuurp! Whew!", {bottomOfScreen=true})
+								sleep(1)
+								for i=1,3 do
+									objScript{objIndex=49, block=true, cb=|objIndex|do
+										objAction(objIndex, 23, false)
+										sleep(1/15)
+										objSetDir(objIndex, 0)
+										sleep(1/15)
+									end}
+								end
+								sleep(1)
+								setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={19}, refresh=true}
+								dialog("TREASURE: Oh, yeah,\nyou wanna pass through here, right?", {bottomOfScreen=true})
+								mapFlagSet(1527, true)
+								changeMapPalette(15, 17)
+								createObj(17)
+								sortObjects()
+								objSetVisible(17, true)
+								objSetVisible(16, false)
+								deleteObj(16)
+								sortObjects()
+								mapFlagSet(1373, false)
+								setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={13}, refresh=true}
+								sleep(1)
+								playSound(106)
+								objScript{objIndex=17, block=true, cb=|objIndex|do
+									objSetSpeed(objIndex, 2)
+									objJump(objIndex)
+									objMove(objIndex, 0, 1)
+								end}
+								dialog("TREASURE: Eh!!\nWhat the…!", {bottomOfScreen=true})
+								for i=1,3 do
+									playSound(106)
+									objScript{objIndex=17, block=true, cb=|objIndex|do
+										objSetSpeed(objIndex, 2)
+										objJump(objIndex)
+										objMove(objIndex, 0, 1)
+									end}
+								end
+								playSound(4)
+								objSetVisible(17, false)
+								deleteObj(17)
+								sortObjects()
+								mapFlagSet(1373, true)
+								mapFlagSet(1527, false)
+								mapFlagSet(505, true)
+							else
+								_0b7127()
+							end
 						end},
 					}
 					eventVars[7] = 0
@@ -51547,6 +51607,8 @@ map405_touch0=map405_npc0:=||do
 		end
 	)
 end
+
+-- called by map405 only
 _0b711b=||do
 	dialog("You must have more than one of those!", {bottomOfScreen=true})
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -51557,9 +51619,16 @@ _0b711b=||do
 		objEnableAnimation(objIndex)
 	end}
 end
+
+-- called by map405 only
 _0b7127=||do
 	dialog("Munch [PAUSE]munch [PAUSE]munch [PAUSE]\nMuurp…that was great. [PAUSE]\nBring me some more!!", {bottomOfScreen=true})
-	_0b7137()
+
+	--_0b7137
+	if mapFlagGet(411) then
+		dialog("I'm not happy unless I have plenty to eat!", {bottomOfScreen=true})
+	end
+
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 11, false)
 		objDisableAnimation(objIndex)
@@ -51568,64 +51637,7 @@ _0b7127=||do
 		objEnableAnimation(objIndex)
 	end}
 end
-_0b7137=||do
-	if not mapFlagGet(411) then return end
-	dialog("I'm not happy unless I have plenty to eat!", {bottomOfScreen=true})
-end
-::_0b714f::
-_0b70a4()
-dialog("Munch [PAUSE]munch [PAUSE]munch [PAUSE]\nG'nnnaa! What a feast!\nI'm stuffed. Completely full!", {bottomOfScreen=true})
-playSound(166)
-setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={19}, refresh=true}
-sleep(15/4)
-setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={18}, refresh=true}
-dialog("TREASURE: Bluuurp! Whew!", {bottomOfScreen=true})
-sleep(1)
-for i=1,3 do
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 23, false)
-		sleep(1/15)
-		objSetDir(objIndex, 0)
-		sleep(1/15)
-	end}
-end
-sleep(1)
-setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={19}, refresh=true}
-dialog("TREASURE: Oh, yeah,\nyou wanna pass through here, right?", {bottomOfScreen=true})
-mapFlagSet(1527, true)
-changeMapPalette(15, 17)
-createObj(17)
-sortObjects()
-objSetVisible(17, true)
-objSetVisible(16, false)
-deleteObj(16)
-sortObjects()
-mapFlagSet(1373, false)
-setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={13}, refresh=true}
-sleep(1)
-playSound(106)
-objScript{objIndex=17, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objJump(objIndex)
-	objMove(objIndex, 0, 1)
-end}
-dialog("TREASURE: Eh!!\nWhat the…!", {bottomOfScreen=true})
-for i=1,3 do
-	playSound(106)
-	objScript{objIndex=17, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objJump(objIndex)
-		objMove(objIndex, 0, 1)
-	end}
-end
-playSound(4)
-objSetVisible(17, false)
-deleteObj(17)
-sortObjects()
-mapFlagSet(1373, true)
-mapFlagSet(1527, false)
-mapFlagSet(505, true)
-end -- return
+
 map405_touch5=||do
 	if mapFlagGet(508) or mapFlagGet(412) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -51644,7 +51656,11 @@ map405_npc3=||do
 	objSetVisible(19, false)
 	deleteObj(19)
 	sortObjects()
-	if mapFlagGet(412) then goto _0b7410 end
+	local _0b7410=||do
+		fadeIn(4)
+		waitForFade()
+	end
+	if mapFlagGet(412) then return _0b7410() end
 	mapFlagSet(412, true)
 	objSetVisible(49, false)
 	mapFlagSet(1375, true)
@@ -51991,33 +52007,32 @@ map340_npc17=map344_npc5:=||do
 	end
 end
 
-_0b7410=||do
-	fadeIn(4)
-	waitForFade()
-end
+
 map349_npc11=||do
 	dialog("GUNGHO: Oooh…cough, cough…", {bottomOfScreen=true})
 end
 _0b7418=||do
 	mapFlagSet(472, true)
-	if math.random() < .5 then goto _0b742a end
-	if math.random() < .5 then goto _0b743e end
-	dialog"\n  Received 5 pieces of “Coral.”"
-	eventVars[7] += 5
+	if math.random() < .5 then
+		--_0b742a
+		if math.random() < .5 then
+			--_0b7436
+			dialog"\n  Received 2 pieces of “Coral.”"
+			eventVars[7] += 2
+		else
+			dialog"\n  Received a piece of “Coral.”"
+			eventVars[7] += 1
+		end
+	elseif math.random() < .5 then
+		--_0b743e
+		dialog"\n  Received 3 pieces of “Coral.”"
+		eventVars[7] += 3
+	else
+		dialog"\n  Received 5 pieces of “Coral.”"
+		eventVars[7] += 5
+	end
 end
-::_0b742a::
-if math.random() < .5 then goto _0b7436 end
-dialog"\n  Received a piece of “Coral.”"
-eventVars[7] += 1
-end -- return
-::_0b7436::
-dialog"\n  Received 2 pieces of “Coral.”"
-eventVars[7] += 2
-return
-::_0b743e::
-dialog"\n  Received 3 pieces of “Coral.”"
-eventVars[7] += 3
-return
+
 map404_npc0=||do
 	if mapFlagGet(506) then return end
 	mapFlagSet(506, true)
@@ -52053,47 +52068,45 @@ map404_npc4=||do
 	_0b754b()
 	_0b7418()
 end
-_0b74a5=||do
-	if not mapFlagGet(505) then return end
-	setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={13}, refresh=true}
-end
+
 map404_start=||do
 	showLamp(20)
-	_0b750c()
-	_0b7513()
-	_0b751a()
-	_0b7521()
-	_0b7528()
-	_0b74a5()
-	if mapFlagGet(497) then goto _0b6ffc end
-	if mapFlagGet(498) then goto _0b7013 end
-	if mapFlagGet(499) then goto _0b702a end
-	if mapFlagGet(500) then goto _0b7041 end
-	if mapFlagGet(501) then goto _0b7058 end
-	if mapFlagGet(502) then goto _0b706b end
-	if mapFlagGet(503) then goto _0b707e end
-	if mapFlagGet(504) then goto _0b7091 end
+
+	--_0b750c
+	if mapFlagGet(506) then _0b752f() end
+
+	--_0b7513
+	if mapFlagGet(507) then _0b7536() end
+
+	--_0b751a
+	if mapFlagGet(508) then _0b753d() end
+
+	--_0b7521
+	if mapFlagGet(509) then _0b7544() end
+
+	--_0b7528
+	if mapFlagGet(510) then _0b754b() end
+
+	--_0b74a5
+	if mapFlagGet(505) then
+		setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={13}, refresh=true}
+	end
+
+	if mapFlagGet(497) then return _0b6ffc() end
+	if mapFlagGet(498) then return _0b7013() end
+	if mapFlagGet(499) then return _0b702a() end
+	if mapFlagGet(500) then return _0b7041() end
+	if mapFlagGet(501) then return _0b7058() end
+	if mapFlagGet(502) then return _0b706b() end
+	if mapFlagGet(503) then return _0b707e() end
+	if mapFlagGet(504) then return _0b7091() end
 end
 map405_start=||do
 	showLamp(20)
 	if not mapFlagGet(505) then return end
 	setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={13}, refresh=true}
 end
-_0b750c=||do
-	if mapFlagGet(506) then goto _0b752f end
-end
-_0b7513=||do
-	if mapFlagGet(507) then goto _0b7536 end
-end
-_0b751a=||do
-	if mapFlagGet(508) then goto _0b753d end
-end
-_0b7521=||do
-	if mapFlagGet(509) then goto _0b7544 end
-end
-_0b7528=||do
-	if mapFlagGet(510) then goto _0b754b end
-end
+
 _0b752f=||do
 	setMapLayer{layer=1, x=15, y=15, w=1, h=1, data={18}, refresh=true}
 end
@@ -52109,6 +52122,7 @@ end
 _0b754b=||do
 	setMapLayer{layer=1, x=5, y=7, w=1, h=1, data={18}, refresh=true}
 end
+
 map340_npc8=map344_npc1:=||do
 	dialog"\n    Locked…"
 end
@@ -52159,7 +52173,7 @@ map344_touch1=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 	end}
-	if not mapFlagGet(295) then goto map344_touch2 end
+	if not mapFlagGet(295) then return map344_touch2() end
 end
 map344_touch2=||do
 	setCharSwitchFlags(0xde)
@@ -53298,15 +53312,16 @@ end
 map344_touch3=map344_touch4:=map344_touch5:=map344_touch6:=map344_touch7:=map344_touch8:=map344_touch9:=map344_touch10:=map344_touch11:=map344_touch12:=||do
 	if not mapFlagGet(406) then return end
 	mapFlagSet(406, false)
-	if mapFlagGet(414) then goto _0b7d7a end
-	mapFlagSet(414, true)
+	if mapFlagGet(414) then
+		--_0b7d7a
+		mapFlagSet(1366, false)
+		mapFlagSet(1382, false)
+		mapFlagSet(1371, false)
+		mapFlagSet(415, true)
+	else
+		mapFlagSet(414, true)
+	end
 end
-::_0b7d7a::
-mapFlagSet(1366, false)
-mapFlagSet(1382, false)
-mapFlagSet(1371, false)
-mapFlagSet(415, true)
-end -- return
 
 map276_touch43=||do
 	fadeOutSong(32)
@@ -83282,18 +83297,18 @@ map362_npc8=||do
 	return callForDialogResult(
 		||do
 			takeGP(60000)
-			if mapFlagGet(446) then goto NotEnoughGP end
+			if mapFlagGet(446) then return NotEnoughGP() end
 			takeGP(40000)
-			if mapFlagGet(446) then goto _0c5220 end
-			dialog"Hooey!!!! [PAUSE]\nRight, here's the scoop:\nBeneath the Desert of Figaro lies an ancient castle.[CLEAR]…loaded with treasure.\nBy the way, an old man who lives in the Weapon Shop in Narshe is looking for you…"
+			if mapFlagGet(446) then
+				giveGP(60000)
+				if not mapFlagGet(559) then goto NotEnoughGP end
+			else
+				dialog"Hooey!!!! [PAUSE]\nRight, here's the scoop:\nBeneath the Desert of Figaro lies an ancient castle.[CLEAR]…loaded with treasure.\nBy the way, an old man who lives in the Weapon Shop in Narshe is looking for you…"
+			end
 		end,
 		assert(Return)
 	)
 end
-::_0c5220::
-giveGP(60000)
-if not mapFlagGet(559) then goto NotEnoughGP end
-end -- return
 map362_npc9=||do
 	dialog"No use talking to them. They've sold their hearts to Kefka.\nAll they do is mope around, thinking of him…"
 end
@@ -83306,7 +83321,7 @@ map362_touch1=||do
 		objMoveDiag(objIndex, 0)
 		objSetDir(objIndex, 0)
 	end}
-	if not mapFlagGet(559) then goto map362_touch0 end
+	if not mapFlagGet(559) then return map362_touch0() end
 end
 map362_touch2=||do
 	if mapFlagGet(186) then return end
@@ -83317,7 +83332,7 @@ map362_touch2=||do
 		objMoveDiag(objIndex, 3)
 		objSetDir(objIndex, 0)
 	end}
-	if not mapFlagGet(559) then goto map362_touch0 end
+	if not mapFlagGet(559) then return map362_touch0() end
 end
 map362_touch3=||do
 	if mapFlagGet(186) then return end
@@ -83328,7 +83343,7 @@ map362_touch3=||do
 		objMove(objIndex, 0, 2)
 		objSetDir(objIndex, 0)
 	end}
-	return map362_touch0(objIndex)
+	return map362_touch0()
 end
 map362_touch0=||do
 	if mapFlagGet(186) then return end

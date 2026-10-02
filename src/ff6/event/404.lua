@@ -1,0 +1,149 @@
+return |env|do setfenv(1, env)
+---------------- map404_ ----------------
+-- Ebot's Rock: Teleport Caves
+
+local _0b752f=||do
+	setMapLayer{layer=1, x=15, y=15, w=1, h=1, data={18}, refresh=true}
+end
+local _0b7536=||do
+	setMapLayer{layer=1, x=5, y=27, w=1, h=1, data={18}, refresh=true}
+end
+local _0b753d=||do
+	setMapLayer{layer=1, x=22, y=28, w=1, h=1, data={18}, refresh=true}
+end
+local _0b7544=||do
+	setMapLayer{layer=1, x=26, y=6, w=1, h=1, data={18}, refresh=true}
+end
+local _0b754b=||do
+	setMapLayer{layer=1, x=5, y=7, w=1, h=1, data={18}, refresh=true}
+end
+
+local _0b7418=||do
+	mapFlagSet(472, true)
+	if math.random() < .5 then
+		--_0b742a
+		if math.random() < .5 then
+			--_0b7436
+			dialog"\n  Received 2 pieces of “Coral.”"
+			eventVars[7] += 2
+		else
+			dialog"\n  Received a piece of “Coral.”"
+			eventVars[7] += 1
+		end
+	elseif math.random() < .5 then
+		--_0b743e
+		dialog"\n  Received 3 pieces of “Coral.”"
+		eventVars[7] += 3
+	else
+		dialog"\n  Received 5 pieces of “Coral.”"
+		eventVars[7] += 5
+	end
+end
+
+map404_touch0=||do
+	setMapLayer{layer=1, x=3, y=6, w=1, h=1, data={122}, refresh=true}
+	_0b6ef9()
+end
+map404_touch1=||do
+	setMapLayer{layer=1, x=15, y=4, w=1, h=1, data={122}, refresh=true}
+	_0b6ef9()
+end
+map404_touch2=||do
+	setMapLayer{layer=1, x=25, y=5, w=1, h=1, data={122}, refresh=true}
+	_0b6ef9()
+end
+map404_touch3=||do
+	setMapLayer{layer=1, x=3, y=16, w=1, h=1, data={122}, refresh=true}
+	_0b6ef9()
+end
+map404_touch4=||do
+	setMapLayer{layer=1, x=18, y=16, w=1, h=1, data={122}, refresh=true}
+	_0b6ef9()
+end
+map404_touch5=||do
+	setMapLayer{layer=1, x=26, y=17, w=1, h=1, data={122}, refresh=true}
+	_0b6ef9()
+end
+map404_touch6=||do
+	setMapLayer{layer=1, x=4, y=27, w=1, h=1, data={122}, refresh=true}
+	_0b6ef9()
+end
+map404_touch7=||do
+	setMapLayer{layer=1, x=14, y=28, w=1, h=1, data={122}, refresh=true}
+	_0b6ef9()
+end
+map404_touch8=||do
+	setMapLayer{layer=1, x=28, y=27, w=1, h=1, data={122}, refresh=true}
+	_0b6ef9()
+end
+
+map404_npc0=||do
+	if mapFlagGet(506) then return end
+	mapFlagSet(506, true)
+	playSound(166)
+	_0b752f()
+	_0b7418()
+end
+map404_npc1=||do
+	if mapFlagGet(507) then return end
+	mapFlagSet(507, true)
+	playSound(166)
+	_0b7536()
+	_0b7418()
+end
+map404_npc2=||do
+	if mapFlagGet(508) then return end
+	mapFlagSet(508, true)
+	playSound(166)
+	_0b753d()
+	_0b7418()
+end
+map404_npc3=||do
+	if mapFlagGet(509) then return end
+	mapFlagSet(509, true)
+	playSound(166)
+	_0b7544()
+	_0b7418()
+end
+map404_npc4=||do
+	if mapFlagGet(510) then return end
+	mapFlagSet(510, true)
+	playSound(166)
+	_0b754b()
+	_0b7418()
+end
+
+map404_start=||do
+	showLamp(20)
+
+	--_0b750c
+	if mapFlagGet(506) then _0b752f() end
+
+	--_0b7513
+	if mapFlagGet(507) then _0b7536() end
+
+	--_0b751a
+	if mapFlagGet(508) then _0b753d() end
+
+	--_0b7521
+	if mapFlagGet(509) then _0b7544() end
+
+	--_0b7528
+	if mapFlagGet(510) then _0b754b() end
+
+	--_0b74a5
+	if mapFlagGet(505) then
+		setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={13}, refresh=true}
+	end
+
+	if mapFlagGet(497) then return _0b6ffc() end
+	if mapFlagGet(498) then return _0b7013() end
+	if mapFlagGet(499) then return _0b702a() end
+	if mapFlagGet(500) then return _0b7041() end
+	if mapFlagGet(501) then return _0b7058() end
+	if mapFlagGet(502) then return _0b706b() end
+	if mapFlagGet(503) then return _0b707e() end
+	if mapFlagGet(504) then return _0b7091() end
+end
+
+end	-- setfenv
