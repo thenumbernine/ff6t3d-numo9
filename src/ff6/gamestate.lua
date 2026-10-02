@@ -1,6 +1,7 @@
 local range = require 'ext.range'
 local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
+local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 
 -- the event script glue layer and battle script glue layer have some overlaps...
 -- maybe I should rename this to src/ff6/common or util or env-common something...
@@ -677,6 +678,17 @@ print('sortObjects')
 end
 
 
+initStagePalette = ||do
+	-- [[ setup palette for event script effects
+	local stage = client?.stage
+	if  not stage then return end
+	local srcaddr = blobaddr('palette', stage.palette) + (stage.paletteOffset << 1)
+	local dstaddr = blobaddr('palette', paletteBlobIndexForName.map_dynamic)
+	memcpy(dstaddr, srcaddr, 256)	-- 128 colors x 2 bytes per color
+	--]]
+end
+
+
 objScriptThreads = table()	-- keys = 0-63 to correspond with object indexes
 
 
@@ -728,10 +740,10 @@ print('setMap mapIndex='..tostring(mapIndex)
 	..(args.entrance and ' entrance' or '')
 	..(args.vehicle and ' vehicle' or '')
 )
-if mapIndex == client.stage.originalIndex then
-	-- what does this do? esp regarding your charactrs, because their positions dont reset like the NPCs do...
-	print('!!! SETTING TO SAME MAP!!!')
-end
+	if mapIndex == client.stage.originalIndex then
+		-- what does this do? esp regarding your charactrs, because their positions dont reset like the NPCs do...
+		print('!!! SETTING TO SAME MAP!!!')
+	end
 
 -- [[ if we're changing maps then kill all our obj scripts ... ? or not?
 -- hmm but will setMap be called mid-obj-thread?
@@ -873,6 +885,8 @@ end
 
 	-- setup voxel flags, bg, etc
 	client:refreshStage(newStage)
+
+	initStagePalette()
 
 	if args.entrance then
 		screenLocked = false

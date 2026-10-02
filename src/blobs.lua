@@ -584,82 +584,83 @@ local sheetBlobNameForIndex = {
 local sheetBlobIndexForName = table.map(sheetBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 
 local paletteBlobNameForIndex = {
-	[0] = 'generic',
-	'old quantized world map',	-- 1
-	'Narshe',	-- 2
+	[0] = 'generic',			-- 0 = I was using for handmade voxelmaps , then I used it in too many places...
+	'map_dynamic',				-- 1 = dynamic palette for map for scripted sequences
+	'old quantized world map',	-- 2 ... still used by the cube world voxelmaps
+	'Narshe',					-- 3
 
-	'Battle Animations #1',		-- 3
-	'Battle Animations #2',		-- 4
-	'Battle Animations #3',		-- 5
-	'Battle Animations #4',		-- 6
-	'Battle Animations #5',		-- 7
-	'Battle Animations #6',		-- 8
-	'Battle Animations #7',		-- 9
-	'Battle Animations #8',		-- 10
+	'Battle Animations #1',		-- 4
+	'Battle Animations #2',
+	'Battle Animations #3',
+	'Battle Animations #4',
+	'Battle Animations #5',
+	'Battle Animations #6',
+	'Battle Animations #7',
+	'Battle Animations #8',		-- 11
 
-	'World of Balance',			-- 11 - NO LONGER NEEDED.  this is same as 'generated world'
-	'World of Ruin',			-- 12 - NO LONGER NEEDED.  this is same as 'generated world' with offset==0x80)
+	'World of Balance',			-- 12 - NO LONGER NEEDED.  this is same as 'generated world'
+	'World of Ruin',			-- 13 - NO LONGER NEEDED.  this is same as 'generated world' with offset==0x80)
 
-	'Narshe Cliff Background',	-- 13 - the old Vehicle palette ... still used by Narshe Cliff Background, I switched because vehicle palette is really just 16-color character palette 7 and 11 (0-based)
+	'Narshe Cliff Background',	-- 14 - the old Vehicle palette ... still used by Narshe Cliff Background, I switched because vehicle palette is really just 16-color character palette 7 and 11 (0-based)
 
-	'Narshe Indoors',			-- 14 .. goes with sheet "Narshe Indoors" used in voxelmaps 13-23
-	'Narshe Cliff Background',	-- 15
-	'Narshe Mines',				-- 16 .. sheet "Narshe Mines"
-	'Narshe Animations',		-- 17 .. sheet "Narshe Animations": narshe town steam, gears, windmill
+	'Narshe Indoors',			-- 15 .. goes with sheet "Narshe Indoors" used in voxelmaps 13-23
+	'Narshe Cliff Background',	-- 16
+	'Narshe Mines',				-- 17 .. sheet "Narshe Mines"
+	'Narshe Animations',		-- 18 .. sheet "Narshe Animations": narshe town steam, gears, windmill
 
-	'Characters #1',			-- 18 \_ sheets: "Characters #1"-8
-	'Characters #2',			-- 19 /
+	'Characters #1',			-- 19 \_ sheets: "Characters #1"-8
+	'Characters #2',			-- 20 /
 
-	'Monsters #1',				-- 20
-	'Monsters #2',				-- 21
-	'Monsters #3',				-- 22
-	'Monsters #4',				-- 23
-	'Monsters #5',				-- 24
-	'Monsters #6',				-- 25
-	'Monsters #7',				-- 26
-	'Monsters #8',				-- 27
-	'Monsters #9',				-- 28
-	'Monsters #10',				-- 29
-	'Monsters #11',				-- 30
-	'Monsters #12',				-- 31
-	'Monsters #13',				-- 32
-	'Monsters #14',				-- 33
-	'Monsters #15',				-- 34
-	'Monsters #16',				-- 35
-	'Monsters #17',				-- 36
-	'Monsters #18',				-- 37
-	'Monsters #19',				-- 38
-	'Monsters #20',				-- 39
-	'Monsters #21',				-- 40
+	'Monsters #1',				-- 21
+	'Monsters #2',
+	'Monsters #3',
+	'Monsters #4',
+	'Monsters #5',
+	'Monsters #6',
+	'Monsters #7',
+	'Monsters #8',
+	'Monsters #9',
+	'Monsters #10',
+	'Monsters #11',
+	'Monsters #12',
+	'Monsters #13',
+	'Monsters #14',
+	'Monsters #15',
+	'Monsters #16',
+	'Monsters #17',
+	'Monsters #18',
+	'Monsters #19',
+	'Monsters #20',
+	'Monsters #21',				-- 41
 
 	-- generated from scripts/build-stages.lua
-	'generated maps #0',		-- 41
-	'generated maps #1',		-- 42
-	'generated maps #2',		-- 43
-	'generated maps #3',		-- 44
-	'generated maps #4',		-- 45
-	'generated maps #5',		-- 46
-	'generated maps #6',		-- 47
-	'generated maps #7',		-- 48
-	'generated maps #8',		-- 49
-	'generated maps #9',		-- 50
-	'generated maps #10',		-- 51
-	'generated maps #11',		-- 52
-	'generated maps #12',		-- 53
-	'generated maps #13',		-- 54
-	'generated maps #14',		-- 55
-	'generated maps #15',		-- 56
-	'generated maps #16',		-- 57
-	'generated maps #17',		-- 58
-	'generated maps #18',		-- 59
-	'generated maps #19',		-- 60
-	'generated maps #20',		-- 61
-	'generated maps #21',		-- 62
-	'generated maps #22',		-- 63
-	'generated maps #23',		-- 64
-	'generated world',			-- 65
-	'generated airship',		-- 66
-	'generated serpent trench',	-- 67
+	'generated maps #0',		-- 42
+	'generated maps #1',
+	'generated maps #2',
+	'generated maps #3',
+	'generated maps #4',
+	'generated maps #5',
+	'generated maps #6',
+	'generated maps #7',
+	'generated maps #8',
+	'generated maps #9',
+	'generated maps #10',
+	'generated maps #11',
+	'generated maps #12',
+	'generated maps #13',
+	'generated maps #14',
+	'generated maps #15',
+	'generated maps #16',
+	'generated maps #17',
+	'generated maps #18',
+	'generated maps #19',
+	'generated maps #20',
+	'generated maps #21',
+	'generated maps #22',
+	'generated maps #23',		-- 65
+	'generated world',			-- 66
+	'generated airship',		-- 67
+	'generated serpent trench',	-- 68
 }
 local paletteBlobIndexForName = table.map(paletteBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 

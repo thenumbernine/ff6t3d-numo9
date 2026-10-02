@@ -4,6 +4,7 @@ local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
 local mapAuxInfo = require 'ff6.autogen-stage-aux'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
+local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 
 local baseSheetIndex = sheetBlobIndexForName['generated tileset world 0']
 
@@ -69,14 +70,18 @@ AutogenStage.zScale = 1
 AutogenStage.draw = |:|do
 	local aux = self.aux
 	if #aux == 0 then return end
-
-	-- TODO wait do I need a unique palette per layer???
-	poke(ramaddr'paletteBlobIndex', self.palette)
 	poke(ramaddr'cullFace', 0)
 
--- bits 10-12 of tilemapIndexOffset
--- will map to bits 5-7 of paletteOffset
+	--[[ use fixed palette per map
+	poke(ramaddr'paletteBlobIndex', self.palette)
+	-- bits 10-12 of tilemapIndexOffset
+	-- will map to bits 5-7 of paletteOffset
 	local tilemapIndexOffset = self.paletteOffset << 5
+	--]]
+	-- [[ use the map-dynamic palette
+	poke(ramaddr'paletteBlobIndex', paletteBlobIndexForName.map_dynamic)
+	local tilemapIndexOffset = 0
+	--]]
 
 	for i,layer in ipairs(aux) do
 		local sheetIndex = layer.sheetOffset + baseSheetIndex

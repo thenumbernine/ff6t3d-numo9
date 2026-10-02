@@ -433,7 +433,8 @@ Try bouncing an attack off a Rflect-protected individual in your party!
 NPC{
 	stage = stage,
 	standPos = map106pos(57, 30, 0),
-	palette = 1, -- 6,
+	palette = paletteBlobIndexForName!['Characters #1'] + (6 >> 4),
+	paletteOffset = (6 & 0xf),
 	dirIndex = getDirFromFF6(2),
 	walkSpeed = getWalkSpeedFromFF6(1),
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -445,7 +446,8 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map106pos(56, 30, 0),
-	palette = 1, -- 6,
+	palette = paletteBlobIndexForName!['Characters #1'] + (6 >> 4),
+	paletteOffset = (6 & 0xf),
 	dirIndex = getDirFromFF6(2),
 	walkSpeed = getWalkSpeedFromFF6(1),
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -458,7 +460,8 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map106pos(55, 30, 0),
-	palette = 1, -- 6,
+	palette = paletteBlobIndexForName!['Characters #1'] + (6 >> 4),
+	paletteOffset = (6 & 0xf),
 	dirIndex = getDirFromFF6(2),
 	walkSpeed = getWalkSpeedFromFF6(1),
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -470,7 +473,8 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map106pos(54, 30, 0),
-	palette = 1, -- 6,
+	palette = paletteBlobIndexForName!['Characters #1'] + (6 >> 4),
+	paletteOffset = (6 & 0xf),
 	dirIndex = getDirFromFF6(2),
 	walkSpeed = getWalkSpeedFromFF6(1),
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -483,7 +487,8 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map106pos(60, 28, 0),
-	palette = 1, -- 6,
+	palette = paletteBlobIndexForName!['Characters #1'] + (6 >> 4),
+	paletteOffset = (6 & 0xf),
 	dirIndex = getDirFromFF6(2),
 	walkSpeed = getWalkSpeedFromFF6(1),
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -498,7 +503,8 @@ Use care when running!
 NPC{
 	stage = stage,
 	standPos = map106pos(59, 32, 0),
-	palette = 1, -- 6,
+	palette = paletteBlobIndexForName!['Characters #1'] + (6 >> 4),
+	paletteOffset = (6 & 0xf),
 	dirIndex = getDirFromFF6(2),
 	wanderIdle = true,
 	walkSpeed = getWalkSpeedFromFF6(1),
@@ -513,7 +519,8 @@ White numerals appearing during battle are damage points. Green numerals are rec
 NPC{
 	stage = stage,
 	standPos = map106pos(61, 31, 0),
-	palette = 1, -- 6,
+	palette = paletteBlobIndexForName!['Characters #1'] + (6 >> 4),
+	paletteOffset = (6 & 0xf),
 	dirIndex = getDirFromFF6(3),
 	walkSpeed = getWalkSpeedFromFF6(1),
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -526,7 +533,8 @@ NPC{
 NPC{
 	stage = stage,
 	standPos = map106pos(54, 33, 0),
-	palette = 1, -- 6,
+	palette = paletteBlobIndexForName!['Characters #1'] + (6 >> 4),
+	paletteOffset = (6 & 0xf),
 	dirIndex = getDirFromFF6(1),
 	walkSpeed = getWalkSpeedFromFF6(1),
 	onAct = stopAndTurn(|ent, clientEnt, client|do
@@ -645,7 +653,8 @@ Time stops!
 NPC{
 	stage = stage,
 	standPos = map107pos(60, 32, 0),
-	palette = 1, -- 6,
+	palette = paletteBlobIndexForName!['Characters #1'] + (6 >> 4),
+	paletteOffset = (6 & 0xf),
 	--sprite=111,
 	dirIndex = getDirFromFF6(3),
 	walkSpeed = getWalkSpeedFromFF6(2),

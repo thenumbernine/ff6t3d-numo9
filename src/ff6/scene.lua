@@ -226,9 +226,9 @@ print('load found & running '..startFuncName)
 	end
 
 
-for _,army in ipairs(gameState.client.armies) do
-	assert.eq(army.client, gameState.client)
-end
+	for _,army in ipairs(gameState.client.armies) do
+		assert.eq(army.client, gameState.client)
+	end
 
 	-- [=[ since my old save files are missing it...
 	if not gameState.airship then
@@ -251,6 +251,8 @@ end
 		if not client then return end
 		eventEnv.runEvent(events!.AirshipGround)
 	end
+
+	gameState.initStagePalette()
 end
 
 scene.update = |:|do

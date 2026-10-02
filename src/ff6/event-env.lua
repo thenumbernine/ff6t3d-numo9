@@ -1078,10 +1078,22 @@ changeLayerPriority = |layerIndex|do end
 dst = vram palette 0-15
 src = char palette 0-31
 copies the 16-color palette from 'src' to the 16-color palette in 'dst'
-... maybe I should reserve palette 0 for dynamic stuff like this?
+... wait where?
 --]]
 changeMapPalette=|dst, src|do
---	print('changeMapPalette', ...)
+print('changeMapPalette', dst, src)
+--[[
+	local dstaddr = blobaddr(
+		'palette',
+		paletteBlobIndexForName.map_dynamic
+	) + (dst << 5)
+	local srcaddr = blobaddr(
+		'palette',
+		paletteBlobIndexForName!['Characters #1']
+		+ (src & 0xf)
+	)
+	memcpy(dstaddr, srcaddr, 32)	-- 16 colors x 2 bytes per color
+--]]
 end
 
 --[[
