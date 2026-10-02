@@ -1778,63 +1778,80 @@ setFixedColorMathAdd=|...|print('setFixedColorMathAdd', ...)
 setFixedColorMathSub=|...|print('setFixedColorMathSub', ...)
 disableFixedColorMath=|...|print('disableFixedColorMath', ...)
 
---[[
-oops, changePalette functions were off one bit ... here's the ones I have to update:
-- changeBackgroundPalette
-- changeSpritePalette
---]]
+-- returns r,g,b,a in range [0,31]
+rgba_5551_to_4ch = |x|(
+	x & 0x1f,
+	(x >> 5) & 0x1f,
+	(x >> 10) & 0x1f,
+	(x & 0x8000 == 0 and 0 or 31)
+)
+
+-- accepts r,g,b,a in range [0,31]
+rgba_4ch_to_5551 = |r,g,b,a|(
+	(0x001f & r)
+	| (0x03e0 & (g << 5))
+	| (0x7c00 & (b << 10))
+	| (a == 0 and 0 or 0x8000)
+)
 
 --[[
 args:
+	target = 'background' or 'sprite'
 	func = 0-7
-	color = 0-7, bits: r:g:b
+	color flag = 0-7, bits: r:g:b
 	intensity = 0-3
 	[1] (optional) = first color
 	[2] (optional) = last color
 --]]
-changeBackgroundPalette=|args|do
-	--print('changeBackgroundPalette', ...)	-- prints often
-	local red = 4 & args.color
-	local green = 2 & args.color
-	local blue = 1 & args.color
-	-- funcs from everything8215/ff6:
-	-- what are the lower 5 bits of 'func' for?
-	if args.func == 0 then		-- restore
-	elseif args.func == 1 then	-- inc
-	elseif args.func == 2 then	-- add
-	elseif args.func == 3 then	-- 'un-increment'
-	elseif args.func == 4 then	-- dec
-	elseif args.func == 5 then	-- sub
-	elseif args.func == 6 then	-- 'un-dec'
-	elseif args.func == 7 then	-- restore
+changePalette=|target, args|do
+	local rangeStart = args[1] or 4	-- 0-3 are font colors
+	local rangeEnd = args[2] or 120	-- 120-127 are dialog window palette colors
+	local rflag = 0 ~= 4 & args.color
+	local gflag = 0 ~= 2 & args.color
+	local bflag = 0 ~= 1 & args.color
+	local intensity = args.intensity
+	if args.func == 0 or args.func == 7 then
+		-- reset all colors, irrespective of range
+		gameState.initStagePalette()
+	else
+		for i=rangeStart,rangeEnd-1 do
+			local pi = i | (paletteBlobIndexForName.map_dynamic << 8)
+			local r,g,b,a = rgba_5551_to_4ch(pal(pi))
+
+			-- TODO properly implement these
+			if args.func == 1 then	-- inc
+				if rflag then r = math.min(r+intensity, 31) end
+				if gflag then g = math.min(g+intensity, 31) end
+				if bflag then b = math.min(b+intensity, 31) end
+			elseif args.func == 2 then	-- add
+				if rflag then r = math.min(r+intensity, 31) end
+				if gflag then g = math.min(g+intensity, 31) end
+				if bflag then b = math.min(b+intensity, 31) end
+			elseif args.func == 3 then	-- 'un-increment'
+				if rflag then r = math.max(r-intensity, 0) end
+				if gflag then g = math.max(g-intensity, 0) end
+				if bflag then b = math.max(b-intensity, 0) end
+			elseif args.func == 4 then	-- dec
+				if rflag then r = math.max(r-intensity, 0) end
+				if gflag then g = math.max(g-intensity, 0) end
+				if bflag then b = math.max(b-intensity, 0) end
+			elseif args.func == 5 then	-- sub
+				if rflag then r = math.max(r-intensity, 0) end
+				if gflag then g = math.max(g-intensity, 0) end
+				if bflag then b = math.max(b-intensity, 0) end
+			elseif args.func == 6 then	-- 'un-dec'
+				if rflag then r = math.min(r+intensity, 31) end
+				if gflag then g = math.min(g+intensity, 31) end
+				if bflag then b = math.min(b+intensity, 31) end
+			end
+			pal(pi, rgba_4ch_to_5551(r,g,b,a))
+		end
 	end
 end
 
---[[
-args: (same as changeBackgroundPalette)
-	func
-	color
-	intensity
-	[1]
-	[2]
---]]
-changeSpritePalette=|args|do
-	--print('changeSpritePalette', ...)	-- prints often
-	local red = 4 & args.color
-	local green = 2 & args.color
-	local blue = 1 & args.color
-	-- funcs from everything8215/ff6:
-	-- what are the lower 5 bits of 'func' for?
-	if args.func == 0 then		-- restore
-	elseif args.func == 1 then	-- inc
-	elseif args.func == 2 then	-- add
-	elseif args.func == 3 then	-- 'un-increment'
-	elseif args.func == 4 then	-- dec
-	elseif args.func == 5 then	-- sub
-	elseif args.func == 6 then	-- 'un-dec'
-	elseif args.func == 7 then	-- restore
-	end
-end
+changeBackgroundPalette=|args| changePalette('background', args)
+changeSpritePalette=|args| changePalette('sprite', args)
+
 
 
 -- key = thread, value = true

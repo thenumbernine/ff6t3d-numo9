@@ -192,21 +192,19 @@ map209_touch9=||do
 	then
 		return
 	end
+	playSound(150)
 	if mapFlagGet(593) then
-		--_0b4956
-		playSound(150)
 		mapFlagSet(579, false)
 		sleep(1/4)
 		_0b4928()
 		mapFlagSet(593, false)
-		return
+	else
+		mapFlagSet(579, true)
+		sleep(1/4)
+		changeBackgroundPalette{func=7, color=7, intensity=3}
+		stopTimer(0)
+		mapFlagSet(593, true)
 	end
-	playSound(150)
-	mapFlagSet(579, true)
-	sleep(1/4)
-	changeBackgroundPalette{func=7, color=7, intensity=3}
-	stopTimer(0)
-	mapFlagSet(593, true)
 end
 
 map209_touch7=||do
