@@ -74,6 +74,15 @@ mapFlagIndex = {
 	SolitaryIsland_CidRecovered = 179,
 	SolitaryIsland_CidDied = 180,
 
+	WoRFigaroCastle_GotEdgar = 198,
+	WoRFigaroCastle_Tentacles = 199,
+
+	DarylsTomb_GotFalcon = 205,
+
+	WoRFigaroCastleIsWest = 220,
+
+	WoRFigaroCastleIsEast = 262,
+
 	WoBFigaroCastleIsEast = 267,		-- aka next to Narshe
 	WoBFigaroCastleIsWest = 268,		-- aka next to Kohlingen
 
@@ -81,7 +90,7 @@ mapFlagIndex = {
 	partyCount_notEmpty = 292,
 	partyCount_bit1 = 293,
 	partyCount_bit0 = 294,
-
+	disableWarp = 295,		-- "disable warp" according to everything8215/ff6tool (and not in /ff6), but why is it a condition tested for figaro castle submerge/emerge?
 	NarsheGuards1 = 296,
 	NarsheGuards2 = 297,
 	NarsheGuards3 = 298,
@@ -130,14 +139,12 @@ mapFlagIndex = {
 	partyDirRight = 433,
 	partyDirDown = 434,
 	partyDirLeft = 435,
-
 	pressedA = 436,
-
 	-- set many times, tested many times, only cleared by map 49 (narshe security checkpoint) npcs 0,1,2,3,4,5,7
 	-- gets cleared when you open "save" menu in the world map.
 	clearWhenPartySteps = 437,
-
-	-- 438 = affects Narshe ... seems to get set when I save on the world map?
+	mapObjNeedsLoad = 438,		-- everything8215/ff6/notes/field-ram.txt $1EB6 has ??? after it...
+	serpentTrench_arrowDir = 439,	-- false = right, true = left
 
 	notEnoughGP = 446,
 	partyIsOnASavePoint = 447,
@@ -199,6 +206,10 @@ mapFlagIndex = {
 	timer2 = 684,
 	timer3 = 685,
 	timer4 = 686,
+
+	AncientCastle_gotRaiden = 733,
+	AncientCastle_PressedSwitch = 734,
+	AncientCastle_Flashback = 735,
 
 	charInitFlags = 736,		-- 16 flags, 736-751
 	charInit_terra = 736,
@@ -739,10 +750,6 @@ print('setMap mapIndex='..tostring(mapIndex)
 	..(args.entrance and ' entrance' or '')
 	..(args.vehicle and ' vehicle' or '')
 )
-	if mapIndex == client.stage.originalIndex then
-		-- what does this do? esp regarding your charactrs, because their positions dont reset like the NPCs do...
-		print('!!! SETTING TO SAME MAP!!!')
-	end
 
 -- [[ if we're changing maps then kill all our obj scripts ... ? or not?
 -- hmm but will setMap be called mid-obj-thread?
@@ -794,6 +801,7 @@ print('setMap mapIndex='..tostring(mapIndex)
 	end
 
 	local prevStage = client.stage
+	print('... prev map', prevStage?.originalIndex)
 
 	--{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
 	local newStage, freshlyLoaded = Stages.loadStage(Stages.stageIndexForName!["generated maps #"..mapIndex])

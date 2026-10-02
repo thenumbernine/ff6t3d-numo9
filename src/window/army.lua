@@ -17,10 +17,12 @@ ArmyWindow.init = |:, args| do
 
 	self.partyWin = args!.partyWin
 
+	self.cursorEnt = self.army.ents[1]
 	self:refresh()
 end
 
-ArmyWindow.setStatWindowEnt = |:,ent|do
+ArmyWindow.refreshStatWin = |:|do
+	local ent = self.cursorEnt
 	if ent then
 		if self.statWin then
 			self.statWin.ent = ent
@@ -29,7 +31,7 @@ ArmyWindow.setStatWindowEnt = |:,ent|do
 			local StatWindow = require 'window.stat'
 			self.statWin = StatWindow{
 				client = client,
-				ent = self.currentArmy.ents[1],
+				ent = ent,
 			}
 			self.winstack:removeObject(self.statWin)
 			self.winstack:insert(#self.winstack, self.statWin)
@@ -72,7 +74,9 @@ ArmyWindow.refresh = |:|do
 		lines:insert{
 			text = (sel and '<' or ' ') .. (ent and ent.name or ''),
 			onMove = ||do
-				self:setStatWindowEnt(ent)
+--print('armyWin onMove ent', ent?.name)
+				self.cursorEnt = ent
+				self:refreshStatWin()
 			end,
 			onSelect = ||do
 				if not self.indexInArmy then
@@ -80,6 +84,7 @@ ArmyWindow.refresh = |:|do
 				else
 					if self.indexInArmy == indexInArmy then
 						if ent then
+--print('opening UnitWindow with ent', ent and ent.name)
 							local UnitWindow = require 'window.unit'
 							UnitWindow{
 								client = client,
@@ -129,7 +134,7 @@ ArmyWindow.refresh = |:|do
 	end
 	self:setLines(lines)
 
-	self:setStatWindowEnt(self.army.ents[1])
+	self:refreshStatWin()
 end
 
 ArmyWindow.close = |:|do

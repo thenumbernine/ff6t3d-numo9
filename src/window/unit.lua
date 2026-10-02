@@ -28,6 +28,7 @@ UnitWindow.refresh = |:|do
 	lines:insert{
 		text = 'Equip',
 		onSelect = || do
+--print('opening EquipFieldWindow with ent', ent and ent.name)
 			local EquipFieldWindow = require 'window.equipfield'
 			EquipFieldWindow{
 				client = client,
@@ -187,6 +188,7 @@ UnitWindow.refresh = |:|do
 		end,
 	}
 
+	--[[ not needed if I am allowing the party-exchange
 	if #entArmy.ents > 1 then
 		lines:insert{
 			text = 'Lead',
@@ -201,6 +203,7 @@ UnitWindow.refresh = |:|do
 			end,
 		}
 	end
+	--]]
 
 	if not client.army.noSplitting
 	and #client.army.ents > 1

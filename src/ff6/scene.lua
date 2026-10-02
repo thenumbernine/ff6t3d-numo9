@@ -253,6 +253,12 @@ print('load found & running '..startFuncName)
 	end
 
 	gameState.initStagePalette()
+
+	local Lights = require 'numo9.lights'
+	Lights.sunlight.diffuse:set(.5, .5, .5)
+	Lights.sunlight.specular:set(1, .7, .4)
+	Lights.sunlight.shininess = 3
+	pokef(ramaddr'spriteNormalExhaggeration', 8)
 end
 
 scene.update = |:|do

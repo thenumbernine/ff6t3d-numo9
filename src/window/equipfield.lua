@@ -41,6 +41,7 @@ EquipFieldWindow.refresh = |:|do
 		lines:insert{
 			text = s,
 			onSelect = || do
+--print('opening ChooseEquipItemWindow with ent', ent and ent.name)
 				local ChooseEquipItemWindow = require 'window.chooseequipitem'
 				ChooseEquipItemWindow{
 					client = client,

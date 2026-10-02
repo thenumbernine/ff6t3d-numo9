@@ -29,7 +29,7 @@ StatWindow.refresh = |:, field, equip|do
 	local ent = self.ent
 	if not ent then return end
 	local recordStats = |dest|do
-		local stats = table()
+		local stats = {}
 		if ent.statFields then
 			for _,field in ipairs(ent.statFields) do
 				stats[field] = ent:stat(field)
@@ -38,12 +38,18 @@ StatWindow.refresh = |:, field, equip|do
 		return stats
 	end
 	local currentStats = recordStats()
+--print()
+--print('StatWindow ent', ent and ent.name)
+--print'StatWindow recordStats'
+--print(getfenv(0).require 'ext.tolua'(currentStats))
 	local equipStats
 	if field then
 		local lastEquip = ent[field]
 		ent[field] = equip
 		equipStats = recordStats()
 		ent[field] = lastEquip
+--print('StatWindow recordStats', field, equip?.name, '(previously was', lastEquip?.name)
+--print(getfenv(0).require 'ext.tolua'(equipStats))
 	end
 
 	local lines = table()
