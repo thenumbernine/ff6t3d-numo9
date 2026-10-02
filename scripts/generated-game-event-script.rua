@@ -73464,47 +73464,49 @@ _0c0a22=||do
 	end}
 	setUserControl(true)
 end
-::_0c0a9a::
-dialog"Locked!"
-end -- return
+
+local _0c0a9a=||do
+	dialog"Locked!"
+end
+
 map32_npc1=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then goto _0c0a9a end
+	if not mapFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(17, false)
 	mapFlagSet(1728, false)
 end
 map32_npc2=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then goto _0c0a9a end
+	if not mapFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(18, false)
 	mapFlagSet(1729, false)
 end
 map32_npc3=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then goto _0c0a9a end
+	if not mapFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(19, false)
 	mapFlagSet(1730, false)
 end
 map32_npc4=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then goto _0c0a9a end
+	if not mapFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(20, false)
 	mapFlagSet(1731, false)
 end
 map32_npc5=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then goto _0c0a9a end
+	if not mapFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(21, false)
 	mapFlagSet(1732, false)
 end
 map32_npc6=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then goto _0c0a9a end
+	if not mapFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(22, false)
 	mapFlagSet(1733, false)
@@ -79356,7 +79358,7 @@ end
 map35_start=||do
 	if not mapFlagGet(670) then return end
 	setMapLayer{layer=3, x=8, y=9, w=3, h=4, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, refresh=true}
-	return _0c37c3(objIndex)
+	return _0c37c3()
 end
 _0c37c3=||do
 	setMapLayer{layer=1, x=7, y=8, w=5, h=6, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 9, 9, 9, 9, 85, 24, 25, 166, 108, 101, 146, 146, 146, 212, 244, 146, 146, 146, 212}, refresh=true}
@@ -79527,265 +79529,269 @@ map24_start=map25_start:=map26_start:=map27_start:=map28_start:=map29_start:=map
 	if mapFlagGet(164) then goto _0c3969 end
 	playSong(23)
 end
-::_0c3969::
-playSong(79)
-end -- return
+_0c3969=||do
+	playSong(79)
+end
+
 map44_npc0=||do
 	MoveToFaceUpAtNPC()
 	mapFlagSet(460, true)
 	playSong(49)
-	if not mapFlagGet(671) then goto _0c3a4c end
-	sleep(1/2)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objAction(objIndex, 31, false)
-	end}
-	sleep(1)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	dialog"MOG: Kupoppo! You're alive!\nI thought you were all feeding the worms, kupo!\nKupohoho! Let's go!"
-	sleep(1/2)
-	playSound(220)
-	objScript{objIndex=49, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objJump(objIndex)
-		objMoveDiag(objIndex, 2)
-	end}
-	objScript{objIndex=49, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	playSound(220)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objJump(objIndex)
-		objMoveDiag(objIndex, 1)
-	end}
-	playSound(220)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objJump(objIndex)
-		objMoveDiag(objIndex, 0)
-	end}
-	objScript{objIndex=49, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-	end}
-	playSound(220)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objJump(objIndex)
-		objMove(objIndex, 0, 1)
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objAction(objIndex, 26, false)
-	end}
-	sleep(12/60)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objAction(objIndex, 22, false)
-	end}
-	sleep(12/60)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objAction(objIndex, 24, false)
-	end}
-	sleep(1/2)
-	playSound(220)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objDisableAnimation(objIndex)
-		objAction(objIndex, 29, false)
-		objJump(objIndex)
-		sleep(8/15)
-		objEnableAnimation(objIndex)
-	end}
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objAction(objIndex, 20, false)
-	end}
-	sleep(1/2)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objAction(objIndex, 36, false)
-	end}
-	sleep(1/2)
-	dialog"MOG: Say, we could use some sasquatch muscle!!\nBesides, he'd be helpless here without me![CLEAR]He's somewhere in the mines. Once we find him, I'll order him to join us!"
-	sleep(1/2)
-	playSound(220)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objDisableAnimation(objIndex)
-		objAction(objIndex, 29, false)
-		objJump(objIndex)
-		sleep(8/15)
-		objEnableAnimation(objIndex)
-	end}
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	sleep(1/2)
-	objScript{objIndex=49, cb=|objIndex|do
-		objSetDir(objIndex, 1)
-	end}
-	playSound(220)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objJump(objIndex)
-		objMove(objIndex, 2, 1)
-	end}
-	objScript{objIndex=49, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	playSound(220)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objJump(objIndex)
-		objMoveDiag(objIndex, 2)
-		objSetDir(objIndex, 0)
-	end}
-	playSound(220)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objDisableAnimation(objIndex)
-		objJump(objIndex)
-		objMove(objIndex, 2, 1)
-	end}
-	sleep(1/2)
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objEnableAnimation(objIndex)
-		objAction(objIndex, 23, false)
-	end}
-	sleep(1)
-	fadeOut(8)
-	waitForFade()
-	_0ac5c1()
-	if not mapFlagGet(419) then
+	if not mapFlagGet(671) then
+		--_0c3a4c
+		charResetStats(10, 10)
 		createObj(10)
-		charSetParty(10, 1)
+		objSetSprite(10, 10)
+		objSetPal(10, 5)
+		mapFlagSet(762, true)
+		mapFlagSet(746, true)
 		sortObjects()
+		sleep(1/2)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+		end}
+		sleep(1)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		dialog"Kupo!!!\nDon't scare me like that!"
+		sleep(1/2)
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+		end}
+		sleep(1)
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		sleep(1/2)
+		dialog"Can you talk?!"
+		sleep(1/2)
+		for i=1,12 do
+			objScript{objIndex=16, block=true, cb=|objIndex|do
+				objAction(objIndex, 29, false)
+			end}
+			objScript{objIndex=16, block=true, cb=|objIndex|do
+				objAction(objIndex, 30, false)
+			end}
+		end
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objAction(objIndex, 29, false)
+		end}
+		objSetVisible(49, false)
+		_0ad00f()
+		setScreenLocked(true)
+		objScript{objIndex=48, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 2, 4)
+		end}
+		sleep(1)
+		objScript{objIndex=48, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 4)
+			objMove(objIndex, 0, 4)
+		end}
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objAction(objIndex, 9, false)
+		end}
+		shakeScreen(243)
+		sleep(1/2)
+		dialog("Human-loving, fast-talking,\nstreet-smart, SLAM-dancing…\nMoogle…", {hideBG=true,bottomOfScreen=true})
+		sleep(1/2)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objAction(objIndex, 29, false)
+		end}
+		sleep(1)
+		fadeOut()
+		waitForFade()
+		setScreenLocked(false)
+		charSetName(10, 10)
+		charNameChange(10)
+		objSetVisible(49, true)
+		sortObjects()
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		fadeIn()
+		waitForFade()
+		_0ad015()
+		sleep(1/2)
+		dialog"That old psycho, Ramuh, came to me in a dream and told me to be expectin' you![CLEAR]And now… [PAUSE] I'm… [PAUSE]\ngonna join your party!"
+		sleep(1)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objAction(objIndex, 36, false)
+		end}
+		sleep(1/2)
+		dialog"MOG: Say, we could use some sasquatch muscle!!\nBesides, he'd be helpless here without me![CLEAR]He's somewhere in the mines. Once we find him, I'll order him to join us!"
+		deleteObj(10)
+		sortObjects()
+		_0ac5c1()
+		if not mapFlagGet(419) then
+			createObj(10)
+			charSetParty(10, 1)
+			sortObjects()
+		end
+		--_0c3ade
+		objIncHP(10, math.huge)
+		objIncMP(10, math.huge)
+		objStatusAnd(10, 0x0000)
+		fadeOut()
+		waitForFade()
+		objSetVisible(16, false)
+		sortObjects()
+		mapFlagSet(1677, false)
+		sleep(1/2)
+		fadeIn()
+		waitForFade()
+		mapFlagSet(460, false)
+		playSong(79)
+		setUserControl(true)
+	else
+		sleep(1/2)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+		end}
+		sleep(1)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		sleep(1/2)
+		dialog"MOG: Kupoppo! You're alive!\nI thought you were all feeding the worms, kupo!\nKupohoho! Let's go!"
+		sleep(1/2)
+		playSound(220)
+		objScript{objIndex=49, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+		end}
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objJump(objIndex)
+			objMoveDiag(objIndex, 2)
+		end}
+		objScript{objIndex=49, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		playSound(220)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objJump(objIndex)
+			objMoveDiag(objIndex, 1)
+		end}
+		playSound(220)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objJump(objIndex)
+			objMoveDiag(objIndex, 0)
+		end}
+		objScript{objIndex=49, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		playSound(220)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objJump(objIndex)
+			objMove(objIndex, 0, 1)
+			objSetDir(objIndex, 2)
+		end}
+		sleep(1)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objAction(objIndex, 26, false)
+		end}
+		sleep(12/60)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objAction(objIndex, 22, false)
+		end}
+		sleep(12/60)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objAction(objIndex, 24, false)
+		end}
+		sleep(1/2)
+		playSound(220)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objDisableAnimation(objIndex)
+			objAction(objIndex, 29, false)
+			objJump(objIndex)
+			sleep(8/15)
+			objEnableAnimation(objIndex)
+		end}
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		sleep(1/2)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objAction(objIndex, 20, false)
+		end}
+		sleep(1/2)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		sleep(1/2)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objAction(objIndex, 36, false)
+		end}
+		sleep(1/2)
+		dialog"MOG: Say, we could use some sasquatch muscle!!\nBesides, he'd be helpless here without me![CLEAR]He's somewhere in the mines. Once we find him, I'll order him to join us!"
+		sleep(1/2)
+		playSound(220)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objDisableAnimation(objIndex)
+			objAction(objIndex, 29, false)
+			objJump(objIndex)
+			sleep(8/15)
+			objEnableAnimation(objIndex)
+		end}
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		sleep(1/2)
+		objScript{objIndex=49, cb=|objIndex|do
+			objSetDir(objIndex, 1)
+		end}
+		playSound(220)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objJump(objIndex)
+			objMove(objIndex, 2, 1)
+		end}
+		objScript{objIndex=49, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		playSound(220)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objJump(objIndex)
+			objMoveDiag(objIndex, 2)
+			objSetDir(objIndex, 0)
+		end}
+		playSound(220)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objDisableAnimation(objIndex)
+			objJump(objIndex)
+			objMove(objIndex, 2, 1)
+		end}
+		sleep(1/2)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objEnableAnimation(objIndex)
+			objAction(objIndex, 23, false)
+		end}
+		sleep(1)
+		fadeOut(8)
+		waitForFade()
+		_0ac5c1()
+		if not mapFlagGet(419) then
+			createObj(10)
+			charSetParty(10, 1)
+			sortObjects()
+		end
+		objSetFullHPMP(10)
+		objIncHP(10, math.huge)
+		objIncMP(10, math.huge)
+		objStatusAnd(10, 0x0000)
+		mapFlagSet(762, true)
+		objSetVisible(16, false)
+		sortObjects()
+		mapFlagSet(1677, false)
+		sleep(1)
+		fadeIn()
+		waitForFade()
+		mapFlagSet(460, false)
+		setUserControl(true)
 	end
-	objSetFullHPMP(10)
-	objIncHP(10, math.huge)
-	objIncMP(10, math.huge)
-	objStatusAnd(10, 0x0000)
-	mapFlagSet(762, true)
-	objSetVisible(16, false)
-	sortObjects()
-	mapFlagSet(1677, false)
-	sleep(1)
-	fadeIn()
-	waitForFade()
-	mapFlagSet(460, false)
-	setUserControl(true)
 end
-::_0c3a4c::
-charResetStats(10, 10)
-createObj(10)
-objSetSprite(10, 10)
-objSetPal(10, 5)
-mapFlagSet(762, true)
-mapFlagSet(746, true)
-sortObjects()
-sleep(1/2)
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objAction(objIndex, 31, false)
-end}
-sleep(1)
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-end}
-dialog"Kupo!!!\nDon't scare me like that!"
-sleep(1/2)
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objAction(objIndex, 31, false)
-end}
-sleep(1)
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 0)
-end}
-sleep(1/2)
-dialog"Can you talk?!"
-sleep(1/2)
-for i=1,12 do
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objAction(objIndex, 29, false)
-	end}
-	objScript{objIndex=16, block=true, cb=|objIndex|do
-		objAction(objIndex, 30, false)
-	end}
-end
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objAction(objIndex, 29, false)
-end}
-objSetVisible(49, false)
-_0ad00f()
-setScreenLocked(true)
-objScript{objIndex=48, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 2, 4)
-end}
-sleep(1)
-objScript{objIndex=48, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 4)
-	objMove(objIndex, 0, 4)
-end}
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objAction(objIndex, 9, false)
-end}
-shakeScreen(243)
-sleep(1/2)
-dialog("Human-loving, fast-talking,\nstreet-smart, SLAM-dancing…\nMoogle…", {hideBG=true,bottomOfScreen=true})
-sleep(1/2)
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objAction(objIndex, 29, false)
-end}
-sleep(1)
-fadeOut()
-waitForFade()
-setScreenLocked(false)
-charSetName(10, 10)
-charNameChange(10)
-objSetVisible(49, true)
-sortObjects()
-objScript{objIndex=49, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 0)
-end}
-fadeIn()
-waitForFade()
-_0ad015()
-sleep(1/2)
-dialog"That old psycho, Ramuh, came to me in a dream and told me to be expectin' you![CLEAR]And now… [PAUSE] I'm… [PAUSE]\ngonna join your party!"
-sleep(1)
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objAction(objIndex, 36, false)
-end}
-sleep(1/2)
-dialog"MOG: Say, we could use some sasquatch muscle!!\nBesides, he'd be helpless here without me![CLEAR]He's somewhere in the mines. Once we find him, I'll order him to join us!"
-deleteObj(10)
-sortObjects()
-_0ac5c1()
-if mapFlagGet(419) then goto _0c3ade end
-createObj(10)
-charSetParty(10, 1)
-sortObjects()
-::_0c3ade::
-objIncHP(10, math.huge)
-objIncMP(10, math.huge)
-objStatusAnd(10, 0x0000)
-fadeOut()
-waitForFade()
-objSetVisible(16, false)
-sortObjects()
-mapFlagSet(1677, false)
-sleep(1/2)
-fadeIn()
-waitForFade()
-mapFlagSet(460, false)
-playSong(79)
-setUserControl(true)
-end -- return
+
 map413_npc0=||do
 	dialog"I'm an Imperial Trooper! [PAUSE]\nProbably, the last of 'em…\nI have some valuable information for you![CLEAR]“Talk to the Emperor twice.”\nUse this when you've found the place where the Emperor hid a secret treasure."
 end
@@ -100869,7 +100875,14 @@ map283_npc0=||do
 end
 map283_npc1=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(426) then goto _0cd88e end
+	if not mapFlagGet(426) then
+		--_0cd88e
+		dialog"Ooh…"
+		objScript{objIndex=17, block=true, cb=|objIndex|do
+			objAction(objIndex, 9, false)
+		end}
+		return
+	end
 	charResetStats(13, 13)
 	createObj(13)
 	objSetSprite(13, 13)
@@ -101026,12 +101039,6 @@ map283_npc1=||do
 	mapFlagSet(126, true)
 	setUserControl(true)
 end
-::_0cd88e::
-dialog"Ooh…"
-objScript{objIndex=17, block=true, cb=|objIndex|do
-	objAction(objIndex, 9, false)
-end}
-end -- return
 map283_start=||do
 	if not mapFlagGet(634) then return end
 	if mapFlagGet(126) then return end

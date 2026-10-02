@@ -1,0 +1,61 @@
+return |env|do setfenv(1, env)
+---------------- map281_ ----------------
+-- Umaro's Cave: Other Caves
+
+map281_touch0=||do
+	if mapFlagGet(437) then return end
+	mapFlagSet(633, true)
+	mapFlagSet(437, true)
+end
+
+map281_touch1=||do
+	playSound(169)
+	shakeScreen(242)
+	setMapLayer{layer=1, x=10, y=54, w=1, h=2, data={241, 146}}
+	setMapLayer{layer=2, x=10, y=54, w=1, h=2, data={17, 16}}
+	refreshMapLayerChanges()
+	_0cd994()
+	setMap{mapIndex=281, dir=2, pos={0x30, 0x32}, noFadeIn=true}
+	_0cd9a6()
+end
+
+map281_touch2=||do
+	playSound(169)
+	shakeScreen(242)
+	setMapLayer{layer=1, x=11, y=53, w=1, h=2, data={241, 146}}
+	setMapLayer{layer=2, x=11, y=53, w=1, h=2, data={17, 16}}
+	refreshMapLayerChanges()
+	_0cd994()
+	setMap{mapIndex=281, dir=2, pos={0x31, 0x31}, noFadeIn=true}
+	_0cd9a6()
+end
+
+map281_touch3=||do
+	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	playSound(150)
+	sleep(1/2)
+	playSound(169)
+	shakeScreen(242)
+	setMapLayer{layer=1, x=31, y=9, w=1, h=2, data={241, 146}}
+	setMapLayer{layer=2, x=31, y=9, w=1, h=2, data={17, 16}}
+	refreshMapLayerChanges()
+	_0cd994()
+	setMap{mapIndex=281, dir=2, pos={0x3b, 0x26}, noFadeIn=true}
+	_0cd9a6()
+end
+
+map281_touch4=||do
+	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	playSound(150)
+	sleep(1/2)
+	playSound(169)
+	shakeScreen(242)
+	setMapLayer{layer=1, x=40, y=12, w=1, h=2, data={241, 146}}
+	setMapLayer{layer=2, x=40, y=12, w=1, h=2, data={17, 16}}
+	refreshMapLayerChanges()
+	_0cd994()
+	setMap{mapIndex=283, dir=2, pos={0x3a, 0x15}, noFadeIn=true}
+	_0cd9a6()
+end
+
+end	-- setfenv

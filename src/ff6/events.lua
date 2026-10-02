@@ -445,27 +445,21 @@ require 'ff6.event.shadows-dreams'(env)
 -- (no scripts) require 'ff6.event.182'(env)	-- Thamasa: Exterior (Shadow's Dream)
 -- (no scripts) require 'ff6.event.342'(env)	-- Thamasa: Exterior (Baram & Clyde)
 
---[[ TODO everything beneath this line...
-
--- ancient castle
-require 'ff6.event.401'(env)	-- Ancient Castle: Cave
-require 'ff6.event.402'(env)	-- Ancient Castle: Save Point Cave
-require 'ff6.event.406'(env)	-- Ancient Castle: Interior
-require 'ff6.event.407'(env)	-- Ancient Castle: Exterior
-require 'ff6.event.408'(env)	-- Ancient Castle: Library/Basement
-
 -- narshe / mog / umaro
 require 'ff6.event.32'(env)		-- Narshe: South Exterior (WoR)
 require 'ff6.event.33'(env)		-- Narshe: North Exterior (WoR)
 require 'ff6.event.34'(env)		-- Narshe: Hills Maze (WoR)
+require 'ff6.event.umaros-cave'(env)
 require 'ff6.event.35'(env)		-- Narshe: Cliffs (WoR)
-require 'ff6.event.36'(env)		-- Narshe: North Caves (WoR)
-require 'ff6.event.37'(env)		-- Narshe: 3-Party Cave (WoR)
-require 'ff6.event.38'(env)		-- Narshe: South Caves (WoR)
+-- (no scripts) require 'ff6.event.36'(env)		-- Narshe: North Caves (WoR)
+-- (no scripts) require 'ff6.event.37'(env)		-- Narshe: 3-Party Cave (WoR)
+-- (no scripts) require 'ff6.event.38'(env)		-- Narshe: South Caves (WoR)
 require 'ff6.event.44'(env)		-- Narshe: Moogle Cave (WoR)
 require 'ff6.event.281'(env)	-- Umaro's Cave: Other Caves
 require 'ff6.event.282'(env)	-- Umaro's Cave: Second Cave
 require 'ff6.event.283'(env)	-- Umaro's Cave: Umaro's Room
+
+--[[ TODO everything beneath this line...
 
 -- strago at fanatic's tower
 require 'ff6.event.359'(env)	-- Fanatics' Tower: 2nd Level
@@ -510,6 +504,13 @@ require 'ff6.event.319'(env)	-- Cyan's Dream: Cliffs
 require 'ff6.event.320'(env)	-- Cyan's Dream: Caves
 require 'ff6.event.321'(env)	-- Phantom Train: Third Train Car (Cyan's Dream)
 require 'ff6.event.322'(env)	-- Phantom Train: First Train Car (Cyan's Dream)
+
+-- ancient castle
+require 'ff6.event.401'(env)	-- Ancient Castle: Cave
+require 'ff6.event.402'(env)	-- Ancient Castle: Save Point Cave
+require 'ff6.event.406'(env)	-- Ancient Castle: Interior
+require 'ff6.event.407'(env)	-- Ancient Castle: Exterior
+require 'ff6.event.408'(env)	-- Ancient Castle: Library/Basement
 
 -- kefka's tower
 --(no scripts) require 'ff6.event.267'(env)	-- Kefka's Tower: Stairway (Unused)

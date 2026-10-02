@@ -1028,4 +1028,20 @@ _0a0159=||do
 	mapFlagSet(694, false)
 end
 
+-- used by maps 281 & 282 (umaro's cave), 315 (phoenix cave)
+_0cd994=||do
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		changeLayerPriority(3)
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 22, false)
+		objMove(objIndex, 2, 1)
+	end}
+	objSetVisible(49, false)
+	sortObjects()
+	mapFlagSet(460, true)
+	playSound(186)
+	sleep(1/4)
+end
+
 end	-- setfenv

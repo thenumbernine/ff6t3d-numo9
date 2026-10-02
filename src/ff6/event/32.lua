@@ -1,0 +1,191 @@
+return |env|do setfenv(1, env)
+---------------- map32_ ----------------
+-- Narshe: South Exterior (WoR)
+
+local _0c0a9a=||do
+	dialog"Locked!"
+end
+
+local _0c0a22=||do
+	SetPartyForCharFlag()
+	PartySetNotSolid()
+	partySetChars(1, 255, 255, 255)
+	objScript{objIndex=50, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 2)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 0)
+		sleep(8/15)
+	end}
+	for i=1,2 do
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objAction(objIndex, 27, false)
+		end}
+		sleep(2/60)
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objAction(objIndex, 28, false)
+		end}
+		sleep(2/60)
+	end
+	playSound(166)
+	sleep(1/4)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1/4)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+		sleep(1/15)
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objAction(objIndex, 20, false)
+	end}
+	sleep(1/4)
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	objScript{objIndex=50, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 0)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 3)
+		objSetDir(objIndex, 2)
+	end}
+	objScript{objIndex=1, block=true, cb=|objIndex|do
+		sleep(6/15)
+	end}
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setUserControl(false)
+	PartySetSolid()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+		sleep(1/15)
+		objSetDir(objIndex, 0)
+	end}
+	setUserControl(true)
+end
+
+
+map32_npc1=||do
+	setCharSwitchFlags(0xde)
+	if not mapFlagGet(417) then return _0c0a9a() end
+	_0c0a22()
+	objSetVisible(17, false)
+	mapFlagSet(1728, false)
+end
+map32_npc2=||do
+	setCharSwitchFlags(0xde)
+	if not mapFlagGet(417) then return _0c0a9a() end
+	_0c0a22()
+	objSetVisible(18, false)
+	mapFlagSet(1729, false)
+end
+map32_npc3=||do
+	setCharSwitchFlags(0xde)
+	if not mapFlagGet(417) then return _0c0a9a() end
+	_0c0a22()
+	objSetVisible(19, false)
+	mapFlagSet(1730, false)
+end
+map32_npc4=||do
+	setCharSwitchFlags(0xde)
+	if not mapFlagGet(417) then return _0c0a9a() end
+	_0c0a22()
+	objSetVisible(20, false)
+	mapFlagSet(1731, false)
+end
+map32_npc5=||do
+	setCharSwitchFlags(0xde)
+	if not mapFlagGet(417) then return _0c0a9a() end
+	_0c0a22()
+	objSetVisible(21, false)
+	mapFlagSet(1732, false)
+end
+map32_npc6=||do
+	setCharSwitchFlags(0xde)
+	if not mapFlagGet(417) then return _0c0a9a() end
+	_0c0a22()
+	objSetVisible(22, false)
+	mapFlagSet(1733, false)
+end
+
+-- also map33_start
+map32_start=||do
+	mapFlagSet(672, true)
+	for i=1,31 do
+		changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
+	end
+	for i=1,2 do
+		changeBackgroundPalette{func=1, color=7, intensity=3, 7, 7}
+	end
+	for i=1,3 do
+		changeBackgroundPalette{func=1, color=7, intensity=3, 6, 6}
+	end
+	for i=1,4 do
+		changeBackgroundPalette{func=1, color=7, intensity=3, 5, 5}
+	end
+end
+
+map32_touch0=map32_touch1:=map32_touch2:=||do
+	if mapFlagGet(667) then return end
+	createObj(16)
+	sortObjects()
+	objSetVisible(16, true)
+	objSetSolid(16, false)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 3)
+	end}
+	sleep(1/2)
+	dialog"PICKPOCKET: Eh!?\nWhat're you doing here? [PAUSE]\nDoesn't matter, really…\nnothing left anyway…[CLEAR]There's only one Moogle still around, and only a treasure hunter could pick that lock…"
+	sleep(1/2)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 2, 2)
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 4)
+	end}
+	objSetVisible(16, false)
+	sortObjects()
+	mapFlagSet(667, true)
+	setUserControl(true)
+end
+
+map32_touch3=||do
+	if mapFlagGet(496) or not mapFlagGet(436) or not mapFlagGet(432) then return end
+	setMapLayer{layer=1, x=14, y=54, w=3, h=3, data={246, 247, 210, 82, 0, 248, 98, 0, 97}}
+	setMapLayer{layer=2, x=14, y=54, w=3, h=3, data={219, 219, 1, 219, 219, 219, 219, 251, 240}}
+	refreshMapLayerChanges()
+	playSound(187)
+	shakeScreen(243)
+	sleep(1/2)
+	mapFlagSet(496, true)
+end
+
+end	-- setfenv
