@@ -693,9 +693,14 @@ end
 initStagePalette = ||do
 	local stage = client and client.stage
 	if not stage then return end
-	local srcaddr = blobaddr('palette', stage.palette) + (stage.paletteOffset << 1)
+	local mapPalAddr = blobaddr('palette', stage.palette) + (stage.paletteOffset << 1)
 	local dstaddr = blobaddr('palette', paletteBlobIndexForName.map_dynamic)
-	memcpy(dstaddr, srcaddr, 256)	-- 128 colors x 2 bytes per color
+	memcpy(dstaddr, mapPalAddr, 256)	-- 128 colors x 2 bytes per color
+
+	-- also set colors 128-255 to character colors?
+	-- hmm how to use character #1 palette indexes >= 128, or character #2 palette?
+	local spritePalAddr = blobaddr('palette', paletteBlobIndexForName!['Characters #1'])
+	memcpy(dstaddr + 256, spritePalAddr, 256)
 end
 
 

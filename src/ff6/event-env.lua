@@ -667,8 +667,7 @@ objSetPal = |objIndex, palIndex|do
 print('objSetPal', objIndex, palIndex)
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
-	obj.paletteOffset = (palIndex & 0xf) << 4
+	obj.paletteOffset = ((palIndex & 0x7) + 8) << 4
 end
 
 -- TODO convert the object-commands to objIndex for consistency
@@ -1808,8 +1807,19 @@ print('changePalette', target, getfenv(0).require'ext.tolua'(args))
 	local stage = client and client.stage
 	if not stage then return end
 
-	local rangeStart = args[1] or 4	-- 0-3 are font colors
-	local rangeEnd = args[2] or 120	-- 120-127 are dialog window palette colors
+	local rangeStart = args[1]
+	local rangeEnd = args[2]
+	if target == 'background' then
+		rangeStart = rangeStart or 4	-- 0-3 are font colors
+		rangeEnd = rangeEnd or 120      -- 120-127 are dialog window palette colors
+	else
+		rangeStart = 0
+		rangeEnd = 128
+	end
+	if target == 'sprite' then
+		rangeStart += 128
+		rangeEnd += 128
+	end
 	local rflag = 0 ~= 4 & args.color
 	local gflag = 0 ~= 2 & args.color
 	local bflag = 0 ~= 1 & args.color
