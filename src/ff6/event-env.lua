@@ -1804,45 +1804,57 @@ args:
 	[2] (optional) = last color
 --]]
 changePalette=|target, args|do
+print('changePalette', target, getfenv(0).require'ext.tolua'(args))
+	local stage = client and client.stage
+	if not stage then return end
+
 	local rangeStart = args[1] or 4	-- 0-3 are font colors
 	local rangeEnd = args[2] or 120	-- 120-127 are dialog window palette colors
 	local rflag = 0 ~= 4 & args.color
 	local gflag = 0 ~= 2 & args.color
 	local bflag = 0 ~= 1 & args.color
 	local intensity = args.intensity
+	-- 0,1,2,3 to 4,8,16,31
+	local channelValue = math.min(4 << intensity, 31)
+
 	if args.func == 0 or args.func == 7 then
 		-- reset all colors, irrespective of range
 		gameState.initStagePalette()
 	else
 		for i=rangeStart,rangeEnd-1 do
+			-- original r,g,b,a
+			local ro,go,bo,ao = rgba_5551_to_4ch(pal(
+				(i + stage.paletteOffset) | (stage.palette << 8)
+			))
+
+			-- active r,g,b,a
 			local pi = i | (paletteBlobIndexForName.map_dynamic << 8)
 			local r,g,b,a = rgba_5551_to_4ch(pal(pi))
 
-			-- TODO properly implement these
 			if args.func == 1 then	-- inc
-				if rflag then r = math.min(r+intensity, 31) end
-				if gflag then g = math.min(g+intensity, 31) end
-				if bflag then b = math.min(b+intensity, 31) end
+				if rflag then r = math.min(r+1, 31) end	-- channelValue) end
+				if gflag then g = math.min(g+1, 31) end	-- channelValue) end
+				if bflag then b = math.min(b+1, 31) end	-- channelValue) end
 			elseif args.func == 2 then	-- add
 				if rflag then r = math.min(r+intensity, 31) end
 				if gflag then g = math.min(g+intensity, 31) end
 				if bflag then b = math.min(b+intensity, 31) end
 			elseif args.func == 3 then	-- 'un-increment'
-				if rflag then r = math.max(r-intensity, 0) end
-				if gflag then g = math.max(g-intensity, 0) end
-				if bflag then b = math.max(b-intensity, 0) end
+				if rflag then r = math.max(r-1, ro) end
+				if gflag then g = math.max(g-1, go) end
+				if bflag then b = math.max(b-1, bo) end
 			elseif args.func == 4 then	-- dec
-				if rflag then r = math.max(r-intensity, 0) end
-				if gflag then g = math.max(g-intensity, 0) end
-				if bflag then b = math.max(b-intensity, 0) end
+				if rflag then r = math.max(r-1, 0) end	-- channelValue) end
+				if gflag then g = math.max(g-1, 0) end	-- channelValue) end
+				if bflag then b = math.max(b-1, 0) end	-- channelValue) end
 			elseif args.func == 5 then	-- sub
 				if rflag then r = math.max(r-intensity, 0) end
 				if gflag then g = math.max(g-intensity, 0) end
 				if bflag then b = math.max(b-intensity, 0) end
 			elseif args.func == 6 then	-- 'un-dec'
-				if rflag then r = math.min(r+intensity, 31) end
-				if gflag then g = math.min(g+intensity, 31) end
-				if bflag then b = math.min(b+intensity, 31) end
+				if rflag then r = math.min(r+1, ro) end
+				if gflag then g = math.min(g+1, go) end
+				if bflag then b = math.min(b+1, bo) end
 			end
 			pal(pi, rgba_4ch_to_5551(r,g,b,a))
 		end
