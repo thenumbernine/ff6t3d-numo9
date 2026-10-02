@@ -657,7 +657,8 @@ objSetScript = |objIndex, f|do
 	if not f or f == events.Return then
 		obj.onAct = nil
 	else
-		local npcAct = require 'ff6.stage-env'.npcAct
+		local stageEnv = require 'ff6.stage-env'
+		local npcAct = stageEnv.npcAct
 		obj.onAct = |...| npcAct(f, ...)
 	end
 end
@@ -1082,7 +1083,6 @@ copies the 16-color palette from 'src' to the 16-color palette in 'dst'
 --]]
 changeMapPalette=|dst, src|do
 print('changeMapPalette', dst, src)
---[[
 	local dstaddr = blobaddr(
 		'palette',
 		paletteBlobIndexForName.map_dynamic
@@ -1090,10 +1090,9 @@ print('changeMapPalette', dst, src)
 	local srcaddr = blobaddr(
 		'palette',
 		paletteBlobIndexForName!['Characters #1']
-		+ (src & 0xf)
-	)
+		+ (src >> 4)
+	) + ((src & 0xf) << 5)
 	memcpy(dstaddr, srcaddr, 32)	-- 16 colors x 2 bytes per color
---]]
 end
 
 --[[

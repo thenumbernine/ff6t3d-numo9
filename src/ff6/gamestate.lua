@@ -678,14 +678,13 @@ print('sortObjects')
 end
 
 
+-- setup palette for event script effects
 initStagePalette = ||do
-	-- [[ setup palette for event script effects
 	local stage = client?.stage
 	if  not stage then return end
 	local srcaddr = blobaddr('palette', stage.palette) + (stage.paletteOffset << 1)
 	local dstaddr = blobaddr('palette', paletteBlobIndexForName.map_dynamic)
 	memcpy(dstaddr, srcaddr, 256)	-- 128 colors x 2 bytes per color
-	--]]
 end
 
 

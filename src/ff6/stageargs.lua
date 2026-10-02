@@ -1,9 +1,20 @@
+local vec3 = require 'vec.vec3'
+local Stage = require 'stage'
+local anims = require 'anims'
+local items = require 'items'
+local eventEnv = require 'ff6.event-env'
+local setMap = require 'ff6.gamestate'.setMap
+local Entity = require 'entity'
+local events = require 'ff6.events'
+local Treasure = require 'entity.treasure'
+local TouchTrigger = require 'entity.touchtrigger'
+local gameState = require 'ff6.gamestate'
+local getWalkSpeedFromFF6 = gameState!.getWalkSpeedFromFF6
+local getDirFromFF6 = gameState!.getDirFromFF6
+local vehicleNames = gameState!.vehicleNames
+local stageEnv = require 'ff6.stage-env'
+
 return |stageArgs|do
-	local Stage = require 'stage'
-
-	-- generated with ff6t3d/scripts/build-stages.lua
-	setfenv(1, require 'ff6.stage-env')
-
 	for mapIndex=0,414 do
 
 		local spawnObjs = table(require('ff6.stage.'..mapIndex))
@@ -41,7 +52,7 @@ return |stageArgs|do
 
 					local npcID = so!.npcID
 					so.npcID = nil
-					so.onAct = |...| npcAct(npcID, ...)
+					so.onAct = |...| stageEnv.npcAct(npcID, ...)
 
 					if so.eventVehicle then
 						so.eventVehicle = vehicleNames[so.eventVehicle]
@@ -69,17 +80,38 @@ return |stageArgs|do
 
 					local touchID = so.touchID
 					so.touchID = nil
-					so.onPlayerTouch = |...| mapTouch(touchID, ...)
+					so.onPlayerTouch = |...| stageEnv.mapTouch(touchID, ...)
 
 					doors:insert(TouchTrigger(so))
 				elseif cl == 'Door' then
 					so.pos = vec3(table.unpack(so.pos))
 					so.size = vec3(table.unpack(so.size))
 
+					-- notice doorInfo.pos is not flipped (i.e. in original game coords) so setMap() can flip it
 					local doorInfo = so.doorInfo
 					so.doorInfo = nil
-					so.onPlayerTouch = entranceSetMap(doorInfo)
-					doors:insert(TouchTrigger(so))
+					doorInfo.entrance = true
+					so.onPlayerTouch = |touchTriggerEnt, who| do
+						-- only operate on human players
+						local client = who.client
+						if not client then return end
+
+						-- wait neither this nor its start wont count as an event-script thread...
+						-- ... and that means, when start is done, it wont reveal your party
+						-- ... and that means we can't just reveal them here either because start might fork and then start's fork would get bad non-leader positions...
+						-- but to fix this ...
+						-- ... we can
+						-- 1) set visibility here
+						-- 2) run the start-event on a new thread ...
+						-- ... but it is supposed to block sometimes, so bad idea?
+
+						eventEnv.addEventThread(|| setMap(doorInfo))
+					end
+
+					local door = TouchTrigger(so)
+					doors:insert(door)
+					-- save for debugging
+					door.doorInfo = doorInfo
 				else
 					error'idk'
 				end
