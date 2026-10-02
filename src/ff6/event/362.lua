@@ -103,7 +103,7 @@ map362_npc8=||do
 			takeGP(40000)
 			if mapFlagGet(446) then
 				giveGP(60000)
-				if not mapFlagGet(559) then goto NotEnoughGP end
+				if not mapFlagGet(559) then return NotEnoughGP() end
 			else
 				dialog"Hooey!!!! [PAUSE]\nRight, here's the scoop:\nBeneath the Desert of Figaro lies an ancient castle.[CLEAR]…loaded with treasure.\nBy the way, an old man who lives in the Weapon Shop in Narshe is looking for you…"
 			end
