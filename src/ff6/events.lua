@@ -493,18 +493,19 @@ require 'ff6.event.279'(env)	-- Gogo's Cave: Save Point
 require 'ff6.event.280'(env)	-- Gogo's Cave: Last 2 Rooms
 require 'ff6.event.278'(env)	-- Gogo's Cave: Gogo's Room
 
---[[ TODO everything beneath this line...
-
 -- cyan's dreams / doma castle wor
-require 'ff6.event.143'(env)	-- Phantom Train: Exterior (Cyan's Dream)
-require 'ff6.event.144'(env)	-- Phantom Train: 2nd Train Car (Cyan's Dream)
+require 'ff6.event.cyans-dream'(env)
 require 'ff6.event.125'(env)	-- Doma Castle: Exterior (Cyan's Dream)
 require 'ff6.event.126'(env)	-- Doma Castle: Interior (Cyan's Dream)
 require 'ff6.event.317'(env)	-- Cyan's Dream: 3 Stooges
+require 'ff6.event.143'(env)	-- Phantom Train: Exterior (Cyan's Dream)
+require 'ff6.event.322'(env)	-- Phantom Train: 1st Train Car (Cyan's Dream)
+require 'ff6.event.144'(env)	-- Phantom Train: 2nd Train Car (Cyan's Dream)
+require 'ff6.event.321'(env)	-- Phantom Train: 3rd Train Car (Cyan's Dream)
 require 'ff6.event.319'(env)	-- Cyan's Dream: Cliffs
 require 'ff6.event.320'(env)	-- Cyan's Dream: Caves
-require 'ff6.event.321'(env)	-- Phantom Train: Third Train Car (Cyan's Dream)
-require 'ff6.event.322'(env)	-- Phantom Train: First Train Car (Cyan's Dream)
+
+--[[ TODO everything beneath this line...
 
 -- ancient castle
 require 'ff6.event.401'(env)	-- Ancient Castle: Cave
@@ -557,8 +558,8 @@ require 'ff6.event.268'(env)	-- Magitek Research Facility: Tube Room (Ending)
 require 'ff6.event.302'(env)	-- Thamasa: Exterior (Ending)
 
 -- (no scripts) require 'ff6.event.275'(env)	-- Unused
---require 'ff6.event.45'(env)		-- missing
---require 'ff6.event.46'(env)		-- missing
+--require 'ff6.event.45'(env)	-- missing
+--require 'ff6.event.46'(env)	-- missing
 --require 'ff6.event.118'(env)	-- missing
 --require 'ff6.event.122'(env)	-- missing
 --require 'ff6.event.199'(env)	-- missing
