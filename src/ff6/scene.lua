@@ -258,13 +258,17 @@ print('load found & running '..startFuncName)
 	end
 
 	gameState.initStagePalette()
-	-- init our char palettes too...
+
+	--[[ init our char palettes for dynamic use too...
+	-- (todo this doesn't work so well with extra npcs like mog in 3way battle etc...)
+	-- (also palettes seem bugged until you reset later)
 	local characterPaletteIndexes = require 'ff6.charstats'.characterPaletteIndexes
 	for i=0,15 do
 		local ch = gameState.client.ents[1+i]
 		ch.palette = paletteBlobIndexForName!.map_dynamic
 		ch.paletteOffset = 0xff & ((characterPaletteIndexes[1+i] + 8) << 4)
 	end
+	--]]
 
 	local Lights = require 'numo9.lights'
 	Lights.sunlight.diffuse:set(.5, .5, .5)

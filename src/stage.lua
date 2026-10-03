@@ -847,11 +847,13 @@ Stage.placeMonstersAndFightClient = |args|do
 
 	print('starting battle with: {'..table(args.monsters):mapi(|m| m.name or '(no name)'):concat', '..'}')
 
+print'filtering canStands...'
 	local canStands = stage.canStands
 	:filteri(|canStand|
 		((canStand - leader.standPos):lInfLength() <= 5)
 	)
 
+print'inserting floor to oob battleBox'
 	-- [[ range oob? add floor
 	for y=battleBox.min.y,battleBox.max.y do
 		for x=battleBox.min.x,battleBox.max.x do
@@ -864,6 +866,7 @@ Stage.placeMonstersAndFightClient = |args|do
 	end
 	--]]
 
+print'creating monsters and stretching battleBox'
 	local s = ''
 	local sep = ''
 	for j,stat in ipairs(args!.monsters) do
@@ -897,6 +900,7 @@ print('!!! WARNING !!! Stage.placeMonstersAndFightClient, monsterArmy got 0 ents
 	end
 
 	-- [[ force only our new monters into our battle
+print'creating Battle object...'
 	local battle = Battle{
 		stage = stage,
 		bbox = battleBox,
@@ -909,6 +913,7 @@ print('!!! WARNING !!! Stage.placeMonstersAndFightClient, monsterArmy got 0 ents
 		expGiven = args.expGiven,
 		jpGiven = args.jpGiven,
 	}
+print('... created Battle object')
 	return battle, monsterArmy
 	--]]
 	--[[ rope in other clients nearby

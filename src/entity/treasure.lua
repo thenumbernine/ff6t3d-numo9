@@ -64,8 +64,8 @@ Treasure.removeItem = |:,item|do
 end
 --]]
 
-Treasure.onAct=|:,who, client|do
-	who:resetSeq()
+Treasure.onAct=|:, playerEnt, client|do
+	playerEnt:resetSeq()
 
 	if self.treasureEmpty then
 		fork(|| client:dialog'Empty!')
@@ -80,7 +80,7 @@ Treasure.onAct=|:,who, client|do
 	end
 	if #gottext > 0 then
 		fork(||
-			client:dialog(who.name..' got '..gottext:concat', ')
+			client:dialog(playerEnt.name..' got '..gottext:concat', ')
 		)
 	end
 	for _,item in ipairs(self.items) do
@@ -97,7 +97,7 @@ Treasure.onAct=|:,who, client|do
 			eventEnv.eventBattle{
 				eventBattleOptionsIndex = self.eventBattleOptionsIndex,
 			}
-		end, self, who, client)
+		end, self, playerEnt, client)
 	end
 
 	-- record the treasure's flag ...
