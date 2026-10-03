@@ -53360,22 +53360,27 @@ map276_start=||do
 		changeBackgroundPalette{func=4, color=7, intensity=3, 46, 46}
 	end
 	if not mapFlagGet(496) then return end
-	return _0b7dd5(objIndex)
+	return _0b7dd5()
 end
-_0b7dd5=||do
+
+-- 276 only
+local _0b7dd5=||do
 	setMapLayer{layer=1, x=46, y=17, w=1, h=1, data={9}}
 	setMapLayer{layer=1, x=47, y=16, w=6, h=6, data={129, 129, 130, 131, 131, 180, 232, 126, 142, 158, 232, 187, 187, 232, 232, 232, 187, 32, 13, 187, 187, 187, 13, 69, 86, 161, 162, 163, 84, 85, 1, 84, 85, 86, 1, 1}}
 	setMapLayer{layer=2, x=47, y=16, w=6, h=5, data={1, 130, 130, 130, 1, 1, 193, 146, 146, 146, 195, 196, 54, 52, 64, 54, 52, 1, 70, 68, 69, 70, 68, 1, 1, 1, 1, 1, 1, 1}}
 	refreshMapLayerChanges()
 end
+
 map280_start=||do
 	for i=1,31 do
 		changeBackgroundPalette{func=4, color=7, intensity=3, 46, 46}
 	end
 	if not mapFlagGet(396) then return end
-	return _0b7e36(objIndex)
+	return _0b7e36()
 end
-_0b7e36=||do
+
+-- 280 only
+local _0b7e36=||do
 	setMapLayer{layer=1, x=12, y=51, w=1, h=1, data={9}}
 	setMapLayer{layer=1, x=14, y=51, w=1, h=2, data={77, 93}}
 	setMapLayer{layer=1, x=6, y=54, w=1, h=2, data={42, 58}}
@@ -53681,31 +53686,42 @@ map280_touch41=||do
 		objEnableAnimation(objIndex)
 	end}
 end
-_0b8017=||do
+
+-- 280 only
+local _0b8017=||do
 	setMapLayer{layer=1, x=12, y=54, w=1, h=1, data={19}, refresh=true}
 	playSound(166)
 	setMapLayer{layer=1, x=12, y=54, w=1, h=1, data={18}, refresh=true}
 end
-_0b8026=||do
+
+-- 280 only
+local _0b8053=||do
+	setMapLayer{layer=1, x=8, y=50, w=1, h=1, data={19}, refresh=true}
+	playSound(166)
+	setMapLayer{layer=1, x=8, y=50, w=1, h=1, data={18}, refresh=true}
+end
+
+-- 280 only
+local _0b8026=||do
 	setMapLayer{layer=1, x=4, y=54, w=1, h=1, data={19}, refresh=true}
 	playSound(166)
 	setMapLayer{layer=1, x=4, y=54, w=1, h=1, data={18}, refresh=true}
 end
-_0b8035=||do
+
+-- 280 only
+local _0b8035=||do
 	setMapLayer{layer=1, x=1, y=50, w=1, h=1, data={19}, refresh=true}
 	playSound(166)
 	setMapLayer{layer=1, x=1, y=50, w=1, h=1, data={18}, refresh=true}
 end
+
+-- 280 only
 _0b8044=||do
 	setMapLayer{layer=1, x=8, y=48, w=1, h=1, data={19}, refresh=true}
 	playSound(166)
 	setMapLayer{layer=1, x=8, y=48, w=1, h=1, data={18}, refresh=true}
 end
-_0b8053=||do
-	setMapLayer{layer=1, x=8, y=50, w=1, h=1, data={19}, refresh=true}
-	playSound(166)
-	setMapLayer{layer=1, x=8, y=50, w=1, h=1, data={18}, refresh=true}
-end
+
 map276_touch42=||do
 	if mapFlagGet(496) then return end
 	playSound(150)
@@ -53749,6 +53765,7 @@ map280_touch28=map280_touch29:=||do
 	setUserControl(true)
 	_0b812c()
 end
+
 _0b812c=||do
 	shakeScreen(251)
 	objScript{objIndex=49, cb=|objIndex|do
@@ -53764,45 +53781,46 @@ _0b812c=||do
 		setUserControl(false)
 		shakeScreen(251)
 		scrollBackgroundLayer{layer=2, hscroll=0, vscroll=-128}
-		if not mapFlagGet(497) or mapFlagGet(437) then goto _0b8170 end
-		if not mapFlagGet(497) or mapFlagGet(447) then goto _0b818a end
-		sleep(1/4)
-		scrollBackgroundLayer{layer=2, hscroll=0, vscroll=0}
-		playSound(187)
-		shakeScreen(248)
-		sleep(1)
-		fadeOut(1)
-		waitForFade()
-		GameOver()
+		if not mapFlagGet(497) or mapFlagGet(437) then
+			--_0b8170
+			sleep(1/4)
+			objScript{objIndex=49, cb=|objIndex|do
+				changeLayerPriority(2)
+				objAction(objIndex, 9, false)
+			end}
+			scrollBackgroundLayer{layer=2, hscroll=0, vscroll=0}
+			playSound(187)
+			objWaitFor(49)
+			sleep(1/2)
+			shakeScreen(248)
+			sleep(6/4)
+			if not mapFlagGet(295) then return _0b812c() end
+		elseif not mapFlagGet(497) or mapFlagGet(447) then
+			--_0b818a
+			sleep(1/4)
+			objScript{objIndex=49, cb=|objIndex|do
+				objAction(objIndex, 9, false)
+			end}
+			scrollBackgroundLayer{layer=2, hscroll=0, vscroll=0}
+			playSound(187)
+			objWaitFor(49)
+			sleep(1/2)
+			shakeScreen(248)
+			sleep(6/4)
+			if not mapFlagGet(295) then return _0b812c() end
+		else
+			sleep(1/4)
+			scrollBackgroundLayer{layer=2, hscroll=0, vscroll=0}
+			playSound(187)
+			shakeScreen(248)
+			sleep(1)
+			fadeOut(1)
+			waitForFade()
+			GameOver()
+		end
 	end}
 end
-::_0b8170::
-sleep(1/4)
-objScript{objIndex=49, cb=|objIndex|do
-	changeLayerPriority(2)
-	objAction(objIndex, 9, false)
-end}
-scrollBackgroundLayer{layer=2, hscroll=0, vscroll=0}
-playSound(187)
-objWaitFor(49)
-sleep(1/2)
-shakeScreen(248)
-sleep(6/4)
-if not mapFlagGet(295) then goto _0b812c end
-end -- return
-::_0b818a::
-sleep(1/4)
-objScript{objIndex=49, cb=|objIndex|do
-	objAction(objIndex, 9, false)
-end}
-scrollBackgroundLayer{layer=2, hscroll=0, vscroll=0}
-playSound(187)
-objWaitFor(49)
-sleep(1/2)
-shakeScreen(248)
-sleep(6/4)
-if not mapFlagGet(295) then goto _0b812c end
-return
+
 map280_touch0=map280_touch1:=map280_touch2:=map280_touch3:=map280_touch4:=map280_touch5:=map280_touch6:=map280_touch7:=map280_touch8:=map280_touch9:=||do
 	if mapFlagGet(437) then return end
 	mapFlagSet(437, true)
@@ -53887,12 +53905,13 @@ map278_npc0=||do
 	mapFlagSet(748, true)
 	mapFlagSet(764, true)
 	_0ac5c1()
-	if mapFlagGet(419) then goto _0b824d end
-	charSetParty(12, 1)
+	if mapFlagGet(419) then
+		charSetParty(12, 0)
+	else
+		charSetParty(12, 1)
+	end
 end
-::_0b824d::
-charSetParty(12, 0)
-end -- return
+
 map276_npc0=map276_npc1:=map276_npc2:=||do
 	playSound(45)
 	objScript{objIndex=49, cb=|objIndex|do

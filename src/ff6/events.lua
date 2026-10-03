@@ -486,14 +486,14 @@ require 'ff6.event.313'(env)	-- Phoenix Cave: Downstairs
 -- (no scripts) require 'ff6.event.316'(env)	-- Phoenix Cave: Upstairs (?)
 -- (no scripts) require 'ff6.event.314'(env)	-- Phoenix Cave: Downstairs (?)
 
---[[ TODO everything beneath this line...
-
 -- gogo
 require 'ff6.event.276'(env)	-- Gogo's Cave: First 3 Rooms
-require 'ff6.event.277'(env)	-- Gogo's Cave: Short Tunnel
-require 'ff6.event.278'(env)	-- Gogo's Cave: Gogo's Room
+-- (no scripts) require 'ff6.event.277'(env)	-- Gogo's Cave: Short Tunnel
 require 'ff6.event.279'(env)	-- Gogo's Cave: Save Point
 require 'ff6.event.280'(env)	-- Gogo's Cave: Last 2 Rooms
+require 'ff6.event.278'(env)	-- Gogo's Cave: Gogo's Room
+
+--[[ TODO everything beneath this line...
 
 -- cyan's dreams / doma castle wor
 require 'ff6.event.143'(env)	-- Phantom Train: Exterior (Cyan's Dream)
