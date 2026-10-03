@@ -533,8 +533,9 @@ BattleEnt.addExp = |:,exp|do
 	while self.expForLevelUp <= 0 do
 		self.level += 1
 		self.expForLevelUp += expForLevelUp[self.level] or 0
-		self.hpMax += hpOnLevelUp[self.level-1] or 0
-		self.mpMax += mpOnLevelUp[self.level-1] or 0
+		if not hpOnLevelUp[self.level-1] or not mpOnLevelUp[self.level-1] then break end
+		self.hpMax += hpOnLevelUp[self.level-1]
+		self.mpMax += mpOnLevelUp[self.level-1]
 		for _,field in ipairs(self.equipFields) do
 			local f = self[field]
 			if f and f.onLevelUp then f.onLevelUp(self) end
@@ -1196,40 +1197,48 @@ because if you set the characters there then they move out of place...
 				if followme then break end
 			end
 			if followme then	-- should exist, at least be leader
+				local distL1 = followme.pos:distL1(self.pos)
 				if self.followFirst == self.followLast then
-					-- just started following?
-					-- init path leading up to the guy
-					self.followFirst = 0
-					self.followLast = 0
-					local n = 10
-					for i=0,n-1 do
-						self.followLast += 1
-						self.followLast %= self.followMax
-						local f = i / n
-						local g = 1 - f
-						self.followBuffer[1+self.followLast]:set(
-							g * self.pos.x + f * followme.pos.x,
-							g * self.pos.y + f * followme.pos.y,
-							g * self.pos.z + f * followme.pos.z
-						)
+					local dx = followme.pos.x - self.pos.x
+					local dy = followme.pos.y - self.pos.y
+					local dz = followme.pos.z - self.pos.z
+					if distL1 > 1 then
+						-- just started following?
+						-- init path leading up to the guy
+						self.followFirst = 0
+						self.followLast = 0
+						local n = 10
+						for i=0,n-1 do
+							local f = i / n
+							local g = 1 - f
+							local dst = self.followBuffer[1+self.followLast]
+							dst.x = g * self.pos.x + f * followme.pos.x
+							dst.y = g * self.pos.y + f * followme.pos.y
+							dst.z = g * self.pos.z + f * followme.pos.z
+							self.followLast += 1
+							self.followLast %= self.followMax
+						end
 					end
 				else
 					if self.followBuffer[1+self.followLast]:distL1(followme.pos) > .0625 then
-						self.followBuffer[1+self.followLast]:set(followme.pos:unpack())
+						local dst = self.followBuffer[1+self.followLast]
+						dst.x = followme.pos.x
+						dst.y = followme.pos.y
+						dst.z = followme.pos.z
 						self.followLast += 1
 						self.followLast %= self.followMax
 					end
 				end
 
 				if (self.followLast - self.followFirst) % self.followMax > 0
-				and followme.pos:distL1(self.pos) > 1
+				and distL1 > 1
 				then
 					self.seq = 'walk'
-					local nextStep = self.followBuffer[1+self.followFirst]
+					local dst = self.followBuffer[1+self.followFirst]
 					self.followFirst += 1
 					self.followFirst %= self.followMax
-					self:lookAt(nextStep)
-					self:setPos(nextStep)
+					self:lookAt(dst)
+					self:setPos(dst)
 				else
 					self:resetSeq()
 				end

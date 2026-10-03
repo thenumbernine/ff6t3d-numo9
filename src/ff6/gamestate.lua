@@ -993,6 +993,11 @@ print('setMap mapIndex='..tostring(mapIndex)
 		local f = events['map'..mapIndex..'_start']
 		if f then f() end
 	end
+
+	for i,e in ipairs(client.ents) do
+		e.followFirst = 0
+		e.followLast = 0
+	end
 end
 
 _G.GS = gameState	-- debugging

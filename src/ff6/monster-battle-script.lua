@@ -3741,7 +3741,6 @@ return {
 	},
 	[255] = {	--  0x0f9f11-0x0f9fef Pugs
 		act=|:|do
-print('Pug act')
 			if battlePlaceAvailable(3)
 			and battleVarGet(36) > 8
 			then
@@ -3789,7 +3788,6 @@ print('Pug act')
 			end--if
 		end,
 		react=|:|do
-print('Pug react')
 			if isDead(self)
 			then
 				setVis{visible=false, allowTargeting=false, anim=11, targets={self}}

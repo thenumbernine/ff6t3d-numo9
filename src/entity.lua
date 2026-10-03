@@ -34,7 +34,6 @@ Entity.billboardPitch = true
 Entity.billboardYaw = true
 
 Entity.init = |:,args| do
-
 	-- [[ ok lets see how well I can do this ...
 	-- this saves a traceback of where every field value was written
 	local private = {}
@@ -199,11 +198,12 @@ Entity.look = |:, dirNameDesc| do
 	self.dirIndex = dirIndexForName![dirName]
 end
 Entity.lookAt=|:,pos|do
-	return self:lookDir(pos - self.pos)
+	return self:lookDirv(pos.x - self.pos.x, pos.y - self.pos.y)
 end
-Entity.lookDir=|:,dir|do
-	local x,y = dir:unpack()
+Entity.lookDir=|:,dir|
+	self:lookDirv(dir:unpack())
 
+Entity.lookDirv=|:,x,y|do
 	if math.abs(x) < 1e-7 and math.abs(y) < 1e-7 then
 		-- this will happen especially when jumping/falling ... just dont change dir
 	else

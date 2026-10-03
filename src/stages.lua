@@ -155,7 +155,8 @@ local onClientStepWorld = |:,leader| do
 		if monsterIndex then
 			-- add this monster
 			local e = Monster(
-				table(
+				table.union(
+					{},
 					monsterStats[monsterIndex+1],
 					{
 						stage = self,
@@ -163,7 +164,7 @@ local onClientStepWorld = |:,leader| do
 						dirIndex = math.random(0, 3),
 						army = monsterArmy,
 					}
-				):setmetatable(nil)
+				)
 			)
 			-- TODO monster jobs
 			-- until then, just clear the anim to use the spriteIndex
