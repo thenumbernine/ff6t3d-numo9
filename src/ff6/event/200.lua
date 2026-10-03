@@ -937,7 +937,7 @@ local _0b50b2=||do
 	end}
 	sleep(1/2)
 	playSound(217)
-	waitForSound()
+	nop()
 	objScript{objIndex=23, block=true, cb=|objIndex|do
 		objJumpHigh(objIndex)
 		objMove(objIndex, 2, 2)
@@ -1224,7 +1224,7 @@ local _0b5dcb=||do
 	end}
 	sleep(1/2)
 	playSound(57)
-	waitForSound()
+	nop()
 	sleep(1/2)
 	objScript{objIndex=31, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -2647,7 +2647,7 @@ _0b4f73=||do
 	end}
 	dialog"Sold, to this lucky person.\nTake it away, please!"
 	playSound(184)
-	waitForSound()
+	nop()
 	playSound(225)
 	objScript{objIndex=22, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)

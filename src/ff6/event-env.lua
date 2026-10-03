@@ -1119,8 +1119,11 @@ continueSong = ||print'continueSong'
 fadeInPrevSong = |speed|print('fadeInPrevSong', speed)
 syncSPC=|pos|print('syncSPC', pos)
 waitForSPC=|port| print('waitForSPC', port)
-waitForSound = ||print'waitForSound'
 spcInterrupt = |destAddr|print('spcInterrupt', destAddr)
+
+-- events 0xfb (used 13 times) and 0xfd (not used) are nops in script, which at least call IncEventPtrReturn in everything8215's disasm
+-- the delay is 1 frame <-> 1/60 sec
+nop = yield
 
 fadeThread = nil	-- drawThreads
 fadeAmount = 1	--- start fully black
@@ -1869,6 +1872,8 @@ print('changePalette', target, getfenv(0).require'ext.tolua'(args))
 			pal(pi, rgba_4ch_to_5551(r,g,b,a))
 		end
 	end
+
+	yield()	-- what delay?
 end
 
 changeBackgroundPalette=|args| changePalette('background', args)

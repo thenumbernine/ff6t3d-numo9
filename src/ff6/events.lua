@@ -478,14 +478,15 @@ require 'ff6.event.344'(env)	-- Thamasa: Exterior (WoR)
 require 'ff6.event.404'(env)	-- Ebot's Rock: Teleport Caves
 require 'ff6.event.405'(env)	-- Ebot's Rock: Other Caves
 
---[[ TODO everything beneath this line...
-
 -- locke at phoenix cave
-require 'ff6.event.313'(env)	-- Phoenix Cave: Downstairs
-require 'ff6.event.314'(env)	-- Phoenix Cave: Downstairs (?)
-require 'ff6.event.315'(env)	-- Phoenix Cave: Upstairs
-require 'ff6.event.316'(env)	-- Phoenix Cave: Upstairs (?)
+require 'ff6.event.phoenix-cave'(env)
 require 'ff6.event.318'(env)	-- Phoenix Cave: Entrance
+require 'ff6.event.315'(env)	-- Phoenix Cave: Upstairs
+require 'ff6.event.313'(env)	-- Phoenix Cave: Downstairs
+-- (no scripts) require 'ff6.event.316'(env)	-- Phoenix Cave: Upstairs (?)
+-- (no scripts) require 'ff6.event.314'(env)	-- Phoenix Cave: Downstairs (?)
+
+--[[ TODO everything beneath this line...
 
 -- gogo
 require 'ff6.event.276'(env)	-- Gogo's Cave: First 3 Rooms

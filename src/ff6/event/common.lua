@@ -1044,4 +1044,140 @@ _0cd994=||do
 	sleep(1/4)
 end
 
+-- called by 318, 313 (phoenix cave), 334 (kefka's tower exterior),
+-- and _0c0ff6 and _0c1001: both by WarpAnimation.
+_0c2109=||do
+	partySetActive(1)
+	sortObjects()
+	_0acb25()
+	createObj(9)
+	sortObjects()
+	charSetParty(9, 1)
+	charSetParty(0, 0)
+	charSetParty(1, 0)
+	charSetParty(4, 0)
+	charSetParty(5, 0)
+	charSetParty(6, 0)
+	charSetParty(2, 0)
+	charSetParty(3, 0)
+	charSetParty(11, 0)
+	charSetParty(7, 0)
+	charSetParty(8, 0)
+	charSetParty(10, 0)
+	charSetParty(12, 0)
+	charSetParty(13, 0)
+	sortObjects()
+	updateParty()
+	_0acca4()
+	setMap{mapIndex=11, dir=2, pos={0x10, 0x08}, noFadeIn=true, useStartEvent=true, async=true}
+	updateParty()
+	RestoreParty()
+	mapFlagSet(462, false)
+	mapFlagSet(703, false)
+	mapFlagSet(674, false)
+	mapFlagSet(678, false)
+	mapFlagSet(675, false)
+	mapFlagSet(679, false)
+	fadeIn()
+	waitForFade()
+	setScreenLocked(false)
+end
+
+-- called by WarpAnimation and _0c0f5e (called by map334)
+_0c0f7d=||do
+	mapFlagSet(113, false)
+	mapFlagSet(103, false)
+	mapFlagSet(102, false)
+	mapFlagSet(101, false)
+	mapFlagSet(100, false)
+	mapFlagSet(99, false)
+	mapFlagSet(98, false)
+	mapFlagSet(128, false)
+	mapFlagSet(127, false)
+	mapFlagSet(208, false)
+	mapFlagSet(1701, true)
+	mapFlagSet(1703, true)
+	mapFlagSet(1706, false)
+	mapFlagSet(1707, false)
+	mapFlagSet(1702, true)
+	mapFlagSet(708, false)
+	mapFlagSet(709, false)
+	mapFlagSet(710, false)
+	mapFlagSet(711, false)
+	mapFlagSet(712, false)
+	mapFlagSet(713, false)
+	mapFlagSet(714, false)
+	mapFlagSet(715, false)
+	mapFlagSet(716, false)
+	mapFlagSet(717, false)
+	mapFlagSet(718, false)
+	mapFlagSet(719, false)
+	mapFlagSet(702, false)
+	mapFlagSet(462, false)
+	if not mapFlagGet(116) then
+		mapFlagSet(1711, true)
+		mapFlagSet(1714, false)
+		setScreenLocked(false)
+	end
+end
+
+WarpAnimation=||do
+	playSound(76)
+	for i=1,2 do
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 1)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+	end
+	fadeOut()
+	for i=1,2 do
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 1)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+		end}
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+	end
+	waitForFade()
+	mapFlagSet(460, false)
+	mapFlagSet(461, false)
+	mapFlagSet(700, false)
+	if mapFlagGet(703) then
+		--_0a0154
+		--_0c1001
+		_0c2109()
+		mapFlagSet(703, false)
+		return
+	end
+	if mapFlagGet(702) then
+		--_0a014f
+		--_0c0ff6
+		_0c0f7d()
+		_0c2109()
+		mapFlagSet(702, false)
+		return
+	end
+	_0a0159()
+	setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, async=true}
+	endScript()
+end
+
+Warp=||do
+	if not mapFlagGet(295) then return WarpAnimation() end
+end
+
 end	-- setfenv

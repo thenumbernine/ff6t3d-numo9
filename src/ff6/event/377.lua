@@ -487,11 +487,11 @@ map377_touch0=map377_touch1:=map377_touch2:=||do
 		for i=1,2 do
 			spcInterrupt(0x1e0083)
 			playSound(137)
-			waitForSound()
+			nop()
 			sleep(1/2)
 			spcInterrupt(0xdc0083)
 			playSound(137)
-			waitForSound()
+			nop()
 		end
 		spcInterrupt(0x800083)
 		spcInterrupt(0xff0081)

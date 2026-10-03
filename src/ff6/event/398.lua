@@ -4,7 +4,7 @@ return |env|do setfenv(1, env)
 
 map398_npc0=||do
 	playSound(192)
-	waitForSound()
+	nop()
 	sleep(1)
 end
 

@@ -9,7 +9,7 @@ local _0b3890=||do
 	spcInterrupt(0x640082)
 	playSound(227)
 	changeBackgroundPalette{func=7, color=6, intensity=3, 99, 99}
-	waitForSound()
+	nop()
 	spcInterrupt(0xff0082)
 	spcInterrupt(0x800083)
 end
@@ -187,7 +187,7 @@ map391_touch0=map391_npc6:=map391_npc7:=map391_npc8:=||do
 	spcInterrupt(0x000081)
 	playSound(205)
 	sleep(2)
-	waitForSound()
+	nop()
 	sleep(1/4)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)

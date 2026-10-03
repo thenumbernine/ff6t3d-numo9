@@ -7,7 +7,7 @@ map69_touch0=||do
 	mapFlagSet(174, true)
 	spcInterrupt(0x400082)
 	playSound(6)
-	waitForSound()
+	nop()
 	spcInterrupt(0xff0082)
 end
 map69_touch1=||do
@@ -15,7 +15,7 @@ map69_touch1=||do
 	mapFlagSet(175, true)
 	spcInterrupt(0x800082)
 	playSound(6)
-	waitForSound()
+	nop()
 	spcInterrupt(0xff0082)
 end
 

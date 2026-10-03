@@ -8,7 +8,7 @@ _0b38ac=||do
 	spcInterrupt(0x500082)
 	playSound(227)
 	changeBackgroundPalette{func=7, color=6, intensity=3, 99, 99}
-	waitForSound()
+	nop()
 	spcInterrupt(0xff0082)
 	spcInterrupt(0x800083)
 end

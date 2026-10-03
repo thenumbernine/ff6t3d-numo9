@@ -285,7 +285,7 @@ map341_npc17=||do
 		objMoveDiag(objIndex, 1)
 	end}
 	playSound(243)
-	waitForSound()
+	nop()
 	sleep(10/4)
 	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do

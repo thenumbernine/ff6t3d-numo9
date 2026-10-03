@@ -1,0 +1,610 @@
+return |env|do setfenv(1, env)
+---------------- map315_ ----------------
+-- Phoenix Cave: Upstairs
+
+-- 315 only
+local _0c251b=||do
+	setMapLayer{layer=1, x=32, y=52, w=1, h=2, data={198, 123}, refresh=true}
+end
+
+-- 315 only
+local _0c2523=||do
+	setMapLayer{layer=1, x=32, y=52, w=1, h=2, data={6, 22}, refresh=true}
+end
+
+-- 315 only
+local _0c252b=||do
+	setMapLayer{layer=1, x=38, y=52, w=1, h=2, data={198, 123}, refresh=true}
+end
+
+-- 315 only
+local _0c2533=||do
+	setMapLayer{layer=1, x=38, y=52, w=1, h=2, data={6, 22}, refresh=true}
+end
+
+-- 315 only
+local _0c253b=||do
+	setMapLayer{layer=1, x=33, y=37, w=2, h=6, data={109, 2, 2, 109, 109, 2, 2, 109, 109, 2, 2, 109}, refresh=true}
+end
+
+-- 315 only
+local _0c254d=||do
+	setMapLayer{layer=1, x=33, y=37, w=2, h=6, data={109, 3, 3, 109, 109, 3, 3, 109, 109, 3, 3, 109}, refresh=true}
+end
+
+-- 315 only
+local _0c2596=||do
+	setMapLayer{layer=1, x=42, y=41, w=2, h=5, data={118, 3, 3, 92, 12, 3, 3, 109, 86, 3}}
+	setMapLayer{layer=1, x=49, y=38, w=3, h=2, data={3, 146, 3, 150, 3, 82}}
+	refreshMapLayerChanges()
+end
+
+-- 315 only
+local _0c25b2=||do
+	setMapLayer{layer=1, x=42, y=41, w=2, h=5, data={118, 2, 2, 92, 12, 2, 2, 109, 86, 2}}
+	setMapLayer{layer=1, x=49, y=38, w=3, h=2, data={2, 146, 2, 150, 2, 82}}
+	refreshMapLayerChanges()
+end
+
+-- 315 only
+local _0c262e=||do
+	setMapLayer{layer=1, x=36, y=9, w=9, h=3, data={109, 3, 109, 3, 109, 3, 109, 3, 130, 3, 109, 3, 109, 3, 109, 3, 109, 3, 109, 3, 109, 3, 109, 3, 109, 3, 150}, refresh=true}
+end
+
+-- 315 only
+local _0c264f=||do
+	setMapLayer{layer=1, x=36, y=9, w=9, h=3, data={109, 2, 109, 2, 109, 2, 109, 2, 130, 2, 109, 2, 109, 2, 109, 2, 109, 2, 109, 2, 109, 2, 109, 2, 109, 2, 150}, refresh=true}
+end
+
+-- 315 only
+local _0c268e=||do
+	setMapLayer{layer=1, x=18, y=22, w=3, h=3, data={17, 17, 17, 28, 28, 28, 17, 17, 17}}
+	setMapLayer{layer=2, x=18, y=22, w=3, h=3, data={52, 52, 52, 146, 150, 146, 52, 52, 52}}
+	refreshMapLayerChanges()
+end
+
+-- 315 only
+local _0c2670=||do
+	setMapLayer{layer=1, x=18, y=22, w=3, h=3, data={17, 28, 17, 17, 28, 17, 17, 28, 17}}
+	setMapLayer{layer=2, x=18, y=22, w=3, h=3, data={52, 150, 52, 52, 150, 52, 52, 150, 52}}
+	refreshMapLayerChanges()
+end
+
+-- 315 only
+local _0c26b9=||do
+	setMapLayer{layer=2, x=8, y=24, w=1, h=1, data={150}, refresh=true}
+	setMapLayer{layer=2, x=6, y=24, w=1, h=1, data={103}, refresh=true}
+end
+
+-- 315 only
+local _0c26ac=||do
+	setMapLayer{layer=2, x=8, y=24, w=1, h=1, data={52}, refresh=true}
+	setMapLayer{layer=2, x=6, y=24, w=1, h=1, data={52}, refresh=true}
+end
+
+-- 315 only
+local _0c26db=||do
+	setMapLayer{layer=1, x=10, y=35, w=3, h=5, data={28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28}}
+	setMapLayer{layer=2, x=10, y=35, w=3, h=5, data={107, 107, 107, 48, 49, 50, 90, 150, 92, 76, 150, 74, 150, 75, 150}}
+	refreshMapLayerChanges()
+end
+
+map315_touch63 = assert(SavePoint)
+
+map315_npc0=||do
+	eventBattle{eventBattleOptionsIndex=138, background=63}
+	PostBattle()
+	objSetVisible(16, false)
+	mapFlagSet(1692, false)
+	fadeIn()
+	waitForFade()
+	_0c1f9f()
+	setUserControl(true)
+end
+
+map315_touch59=||do
+	if (not mapFlagGet(433) or not mapFlagGet(724))
+	and (not mapFlagGet(433) or not mapFlagGet(725))
+	then
+		return
+	end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 1)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 1, 2)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 0)
+		objMove(objIndex, 1, 1)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		changeLayerPriority(0)
+	end}
+	setUserControl(true)
+end
+
+map315_touch60=||do
+	if (not mapFlagGet(435) or not mapFlagGet(724))
+	and (not mapFlagGet(435) or not mapFlagGet(725))
+	then
+		return
+	end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 3, 2)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 3)
+		objMove(objIndex, 3, 1)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		changeLayerPriority(0)
+	end}
+	setUserControl(true)
+end
+
+map315_touch64=||do
+	if not mapFlagGet(434) then return end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 3)
+	end}
+end
+map315_touch65=||do
+	if not mapFlagGet(432) then return end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 3)
+	end}
+end
+
+map315_start=||do
+	if not mapFlagGet(720) then
+		for i=1,6 do
+			changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
+		end
+		if not mapFlagGet(559) then goto _0c244f_2 end
+	end
+	--_0c244f
+	objEnableCollisionEvent(16, true)
+	for i=1,31 do
+		changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
+	end
+::_0c244f_2::
+	if not (mapFlagGet(674) or mapFlagGet(678)) then
+		_0c2523()
+		if not mapFlagGet(559) then goto _0c246e_2 end
+	end
+	--_0c246e
+	_0c251b()
+::_0c246e_2::
+	if not (mapFlagGet(675) or mapFlagGet(679)) then
+		_0c2533()
+		if not mapFlagGet(559) then goto _0c2488_2 end
+	end
+	--_0c2488
+	_0c252b()
+::_0c2488_2::
+	if not mapFlagGet(676) then
+		_0c254d()
+		if not mapFlagGet(559) then goto _0c249c_2 end
+	end
+	--_0c249c
+	_0c253b()
+::_0c249c_2::
+	if mapFlagGet(677) then
+		--_0c255f
+		setMapLayer{layer=1, x=24, y=46, w=1, h=2, data={110, 126}, refresh=true}
+		setMapLayer{layer=1, x=24, y=44, w=1, h=4, data={110, 126, 110, 110}, refresh=true}
+	end
+	if not mapFlagGet(681) then
+		_0c2596()
+		if not mapFlagGet(559) then goto _0c24ba_2 end
+	end
+	--_0c24ba
+	_0c25b2()
+::_0c24ba_2::
+	if not mapFlagGet(721) then
+		_0c262e()
+		if not mapFlagGet(559) then goto _0c24ce_2 end
+	end
+	--_0c24ce
+	_0c264f()
+::_0c24ce_2::
+	if not (mapFlagGet(722) or mapFlagGet(723)) then
+		_0c268e()
+		if not mapFlagGet(559) then goto _0c24e8_2 end
+	end
+	--_0c24e8
+	_0c2670()
+::_0c24e8_2::
+	if not (mapFlagGet(724) or mapFlagGet(725)) then
+		_0c26b9()
+		if not mapFlagGet(559) then goto _0c2502_2 end
+	end
+	--_0c2502
+	_0c26ac()
+::_0c2502_2::
+	if mapFlagGet(720) then
+		--_0c26c6
+		setMapLayer{layer=1, x=19, y=15, w=1, h=1, data={28}}
+		setMapLayer{layer=1, x=24, y=26, w=1, h=1, data={28}}
+		refreshMapLayerChanges()
+		for i=1,31 do
+			changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
+		end
+	end
+	if mapFlagGet(726) then
+		_0c26db()
+	end
+end
+
+map315_touch0=||do
+	setCharSwitchFlags(0xe4)
+	if not mapFlagGet(417) or mapFlagGet(674) then
+		--_0c2717
+		setCharSwitchFlags(0xe4)
+		if not mapFlagGet(418) or mapFlagGet(678) then return end
+		mapFlagSet(678, true)
+	else
+		mapFlagSet(674, true)
+	end
+	playSound(187)
+	_0c251b()
+end
+
+map315_touch1=map315_touch2:=map315_touch3:=||do
+	setCharSwitchFlags(0xe4)
+	if not mapFlagGet(417) or not mapFlagGet(674) then
+		--_0c273b
+		setCharSwitchFlags(0xe4)
+		if not mapFlagGet(418) or not mapFlagGet(678) then return end
+		playSound(187)
+		_0c2523()
+		mapFlagSet(678, false)
+	else
+		playSound(187)
+		_0c2523()
+		mapFlagSet(674, false)
+	end
+end
+
+map315_touch4=||do
+	setCharSwitchFlags(0xe4)
+	if not mapFlagGet(417) or mapFlagGet(675) then
+		--_0c275f
+		setCharSwitchFlags(0xe4)
+		if not mapFlagGet(418) or mapFlagGet(679) then return end
+		mapFlagSet(679, true)
+	else
+		mapFlagSet(675, true)
+	end
+	playSound(187)
+	_0c252b()
+end
+
+map315_touch5=||do
+	setCharSwitchFlags(0xe4)
+	if not mapFlagGet(417) or not mapFlagGet(675) then
+		--_0c2783
+		setCharSwitchFlags(0xe4)
+		if not mapFlagGet(418) or not mapFlagGet(679) then return end
+		playSound(187)
+		_0c2533()
+		mapFlagSet(679, false)
+	else
+		playSound(187)
+		_0c2533()
+		mapFlagSet(675, false)
+	end
+end
+map315_touch6=||do
+	if mapFlagGet(676) then return end
+	mapFlagSet(676, true)
+	playSound(46)
+	_0c253b()
+end
+map315_touch7=map315_touch8:=map315_touch9:=||do
+	if not mapFlagGet(676) then return end
+	mapFlagSet(676, false)
+	playSound(46)
+	_0c254d()
+end
+map315_touch10=map315_touch11:=map315_touch12:=map315_touch13:=map315_touch14:=map315_touch15:=||do
+	setCharSwitchFlags(0xe4)
+	if mapFlagGet(417) and not mapFlagGet(708) and not mapFlagGet(676) then
+		_0c27d7()
+		mapFlagSet(708, true)
+	end
+	setCharSwitchFlags(0xe4)
+	if not mapFlagGet(418) or mapFlagGet(712) or mapFlagGet(676) then return end
+	_0c27d7()
+	mapFlagSet(712, true)
+	setUserControl(true)
+end
+
+map315_touch16=||do
+	if mapFlagGet(677) then return end
+	shakeScreen(242)
+	playSound(169)
+	setMapLayer{layer=1, x=24, y=44, w=1, h=1, data={241}}
+	setMapLayer{layer=2, x=24, y=45, w=1, h=1, data={16}}
+	refreshMapLayerChanges()
+	_0cd994()
+	setMap{mapIndex=313, dir=2, pos={0x19, 0x2c}, noFadeIn=true, useStartEvent=true}
+	setScreenLocked(true)
+	objSetVisible(49, true)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 0, 8)
+	end}
+	fadeIn()
+	waitForFade()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		changeLayerPriority(2)
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 22, false)
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 2, 8)
+		objAction(objIndex, 9, false)
+		objEnableAnimation(objIndex)
+		changeLayerPriority(0)
+	end}
+	setScreenLocked(false)
+	mapFlagSet(460, false)
+	setUserControl(true)
+end
+map315_touch17=||do
+	if mapFlagGet(677) then return end
+	mapFlagSet(677, true)
+	playSound(169)
+	setMapLayer{layer=1, x=24, y=46, w=1, h=2, data={110, 126}, refresh=true}
+	sleep(1/4)
+	playSound(169)
+	setMapLayer{layer=1, x=24, y=44, w=1, h=4, data={110, 126, 110, 110}, refresh=true}
+	setUserControl(true)
+end
+
+map315_touch26=||do
+	if mapFlagGet(681) then return end
+	mapFlagSet(681, true)
+	playSound(46)
+	_0c25b2()
+end
+map315_touch27=map315_touch28:=map315_touch29:=map315_touch30:=||do
+	if not mapFlagGet(681) then return end
+	mapFlagSet(681, false)
+	playSound(46)
+	_0c2596()
+end
+map315_touch18=map315_touch19:=map315_touch20:=map315_touch21:=map315_touch22:=map315_touch23:=map315_touch24:=map315_touch25:=||do
+	setCharSwitchFlags(0xe4)
+	if mapFlagGet(417) and not mapFlagGet(708) and not mapFlagGet(681) then
+		_0c27d7()
+		mapFlagSet(708, true)
+	end
+	setCharSwitchFlags(0xe4)
+	if not mapFlagGet(418) or mapFlagGet(712) or mapFlagGet(681) then return end
+	_0c27d7()
+	mapFlagSet(712, true)
+	setUserControl(true)
+end
+
+map315_touch31=||do
+	if mapFlagGet(721) then return end
+	mapFlagSet(721, true)
+	playSound(46)
+	_0c264f()
+end
+map315_touch32=map315_touch33:=map315_touch34:=map315_touch35:=||do
+	if not mapFlagGet(721) then return end
+	mapFlagSet(721, false)
+	playSound(46)
+	_0c262e()
+end
+map315_touch36=map315_touch37:=map315_touch38:=map315_touch39:=map315_touch40:=map315_touch41:=map315_touch42:=map315_touch43:=map315_touch44:=map315_touch45:=map315_touch46:=map315_touch47:=map315_touch48:=||do
+	setCharSwitchFlags(0xe4)
+	if mapFlagGet(417) and not mapFlagGet(708) and not mapFlagGet(721) then
+		_0c27d7()
+		mapFlagSet(708, true)
+	end
+	setCharSwitchFlags(0xe4)
+	if not mapFlagGet(418) or mapFlagGet(712) or mapFlagGet(721) then return end
+	_0c27d7()
+	mapFlagSet(712, true)
+	setUserControl(true)
+end
+map315_touch49=||do
+	setCharSwitchFlags(0xe4)
+	if not mapFlagGet(417) or mapFlagGet(722) then
+		--_0c2999
+		setCharSwitchFlags(0xe4)
+		if not mapFlagGet(418) or mapFlagGet(723) then return end
+		mapFlagSet(723, true)
+		playSound(187)
+		_0c2670()
+	else
+		mapFlagSet(722, true)
+		playSound(187)
+		_0c2670()
+	end
+end
+map315_touch50=map315_touch51:=map315_touch52:=map315_touch53:=||do
+	setCharSwitchFlags(0xe4)
+	if not mapFlagGet(417) or not mapFlagGet(722) then
+		setCharSwitchFlags(0xe4)
+		if not mapFlagGet(418) or not mapFlagGet(723) then return end
+		playSound(187)
+		_0c268e()
+		mapFlagSet(723, false)
+	else
+		playSound(187)
+		_0c268e()
+		mapFlagSet(722, false)
+	end
+end
+map315_touch54=||do
+	setCharSwitchFlags(0xe4)
+	if not mapFlagGet(417) or mapFlagGet(724) then
+		--_0c29e3
+		setCharSwitchFlags(0xe4)
+		if not mapFlagGet(418) or mapFlagGet(725) then return end
+		mapFlagSet(725, true)
+		mapFlagSet(682, true)
+		playSound(187)
+		_0c26ac()
+	else
+		mapFlagSet(724, true)
+		mapFlagSet(682, true)
+		playSound(187)
+		_0c26ac()
+	end
+end
+map315_touch55=map315_touch56:=map315_touch57:=||do
+	setCharSwitchFlags(0xe4)
+	if not mapFlagGet(417) or not mapFlagGet(724) then
+		--_0c2a0b
+		setCharSwitchFlags(0xe4)
+		if not mapFlagGet(418) or not mapFlagGet(725) then return end
+		playSound(187)
+		_0c26b9()
+		mapFlagSet(725, false)
+		mapFlagSet(682, false)
+	else
+		playSound(187)
+		_0c26b9()
+		mapFlagSet(724, false)
+		mapFlagSet(682, false)
+	end
+end
+map315_touch58=||do
+	if mapFlagGet(720) or not mapFlagGet(432) or not mapFlagGet(436) then return end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 23, false)
+	end}
+	playSound(150)
+	setScreenLocked(true)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 1)
+	end}
+	playSound(234)
+	for i=1,8 do
+		changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
+		sleep(1/4)
+	end
+	for i=1,24 do
+		changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
+	end
+	setMapLayer{layer=1, x=19, y=15, w=1, h=1, data={28}}
+	setMapLayer{layer=1, x=24, y=26, w=1, h=1, data={28}}
+	setMapLayer{layer=1, x=13, y=29, w=4, h=1, data={95, 175, 175, 95}}
+	refreshMapLayerChanges()
+	setScreenLocked(false)
+	setMap{mapIndex=313, dir=0, pos={0x0a, 0x10}, noFadeIn=true, useStartEvent=true}
+	objSetVisible(49, false)
+	fadeIn()
+	waitForFade()
+	playSound(95)
+	for i=1,8 do
+		changeBackgroundPalette{func=4, color=7, intensity=3, 96, 111}
+		sleep(1/4)
+	end
+	for i=1,16 do
+		changeBackgroundPalette{func=4, color=7, intensity=3, 96, 111}
+		sleep(8/60)
+	end
+	for i=1,2 do
+		changeBackgroundPalette{func=1, color=7, intensity=3, 7, 7}
+		sleep(8/60)
+	end
+	for i=1,3 do
+		changeBackgroundPalette{func=1, color=7, intensity=3, 6, 6}
+		sleep(8/60)
+	end
+	for i=1,4 do
+		changeBackgroundPalette{func=1, color=7, intensity=3, 5, 5}
+		sleep(8/60)
+	end
+	sleep(2)
+	mapFlagSet(720, true)
+	mapFlagSet(1692, true)
+	setMap{mapIndex=315, dir=2, pos={0x13, 0x0a}, noFadeIn=true, useStartEvent=true}
+	objSetVisible(49, true)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	fadeIn(8)
+	waitForFade()
+	setUserControl(true)
+end
+map315_touch61=||do
+	setCharSwitchFlags(0xe4)
+	if mapFlagGet(417) and not mapFlagGet(709) then
+		mapFlagSet(709, true)
+		playSound(150)
+		if not mapFlagGet(559) then goto _0c2abf_2 end
+	end
+	--_0c2abf
+	setCharSwitchFlags(0xe4)
+	if not mapFlagGet(418) or mapFlagGet(713) then return end
+	mapFlagSet(713, true)
+	playSound(150)
+::_0c2abf_2::
+	if mapFlagGet(710) then
+		_0c26db()
+		shakeScreen(242)
+		playSound(187)
+		mapFlagSet(726, true)
+		setUserControl(true)
+	--_0c2ade
+	elseif not mapFlagGet(714) then
+		_0c26db()
+		shakeScreen(242)
+		playSound(187)
+		mapFlagSet(726, true)
+		setUserControl(true)
+	end
+end
+
+map315_touch62=||do
+	setCharSwitchFlags(0xe4)
+	if mapFlagGet(417) and not mapFlagGet(710) then
+		mapFlagSet(710, true)
+		playSound(150)
+		if not mapFlagGet(559) then goto _0c2b03_2 end
+	end
+	--_0c2b03
+	setCharSwitchFlags(0xe4)
+	if not mapFlagGet(418) or mapFlagGet(714) then return end
+	mapFlagSet(714, true)
+	playSound(150)
+::_0c2b03_2::
+	if mapFlagGet(709) then
+		_0c26db()
+		shakeScreen(242)
+		playSound(187)
+		mapFlagSet(726, true)
+		setUserControl(true)
+	else
+		--_0c2b22
+		if not mapFlagGet(713) then return end
+		_0c26db()
+		shakeScreen(242)
+		playSound(187)
+		mapFlagSet(726, true)
+		setUserControl(true)
+	end
+end
+
+end	-- setfenv
