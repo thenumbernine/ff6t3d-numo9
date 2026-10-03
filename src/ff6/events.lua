@@ -474,6 +474,7 @@ require 'ff6.event.368'(env)	-- Fanatics' Tower: 3rd Treasure Room
 require 'ff6.event.366'(env)	-- Fanatics' Tower: Top Treasure Room
 
 -- thamasa wor / ebot's rock
+require 'ff6.event.ebots-rock'(env)
 require 'ff6.event.344'(env)	-- Thamasa: Exterior (WoR)
 require 'ff6.event.404'(env)	-- Ebot's Rock: Teleport Caves
 require 'ff6.event.405'(env)	-- Ebot's Rock: Other Caves

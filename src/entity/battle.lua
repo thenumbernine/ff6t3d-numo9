@@ -324,6 +324,8 @@ end
 	self.followLast = 0
 	-- 1-based
 	self.followBuffer = range(self.followMax):mapi(|i| vec3())
+
+	self.lastCheckBattlePos = vec3(math.huge, math.huge, math.huge)
 end
 
 BattleEnt.delete = |:|do
@@ -1299,8 +1301,7 @@ BattleEnt.checkForBattleByProximity=|:, searchRadius|do
 
 	-- only check every time we step on a new tile
 	if self.standPos == self.lastCheckBattlePos then return end
-	local ipos = self.standPos:clone()
-	self.lastCheckBattlePos = ipos
+	self.lastCheckBattlePos:set(self.standPos:unpack())
 
 	local closeEnts
 	for _,e in ipairs(self.stage.ents) do
@@ -1311,7 +1312,7 @@ BattleEnt.checkForBattleByProximity=|:, searchRadius|do
 		and e.army
 		and e.army.affiliation ~= self.army.affiliation
 		then
-			local dist = ipos:distL1(e.standPos)
+			local dist = self.standPos:distL1(e.standPos)
 			if dist <= searchRadius then
 				closeEnts = closeEnts or table()
 				closeEnts:insert(e)
@@ -1321,13 +1322,13 @@ BattleEnt.checkForBattleByProximity=|:, searchRadius|do
 	if closeEnts and #closeEnts > 0 then
 		local Battle = require 'battle'
 		local battleBox = box3(
-			(ipos - Battle.radius):floor(),
-			(ipos + Battle.radius):floor()
+			(self.standPos - Battle.radius):floor(),
+			(self.standPos + Battle.radius):floor()
 		)
 		local armies = table()
 		local battlePositions
 		while true do
-			battlePositions = self.stage:floodFillTiles(ipos, battleBox)
+			battlePositions = self.stage:floodFillTiles(self.standPos, battleBox)
 			local battleEnts = self.stage:entsAtPositions(battlePositions)
 				:filteri(|ent|ent.canBattle and not ent.dead)
 			local stretchedBBox

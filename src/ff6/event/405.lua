@@ -32,6 +32,23 @@ local _0b7127=||do
 	end}
 end
 
+local _0b70a4=||do
+	setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={19}, refresh=true}
+	sleep(8/60)
+	setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={18}, refresh=true}
+	playSound(166)
+	sleep(8/60)
+	setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={19}, refresh=true}
+	sleep(8/60)
+	setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={18}, refresh=true}
+	playSound(166)
+end
+
+local _0b7410=||do
+	fadeIn(4)
+	waitForFade()
+end
+
 map405_touch4 = assert(SavePoint)
 
 map405_touch6=||do
@@ -45,7 +62,7 @@ end
 
 map405_touch1=||do
 	setMapLayer{layer=1, x=8, y=9, w=1, h=1, data={122}, refresh=true}
-	_0b6ef9()
+	_0b6ef9()	-- ebots-rock
 end
 
 map405_touch2=||do
@@ -63,18 +80,19 @@ map405_touch2=||do
 		fadeIn()
 		waitForFade()
 	else
-		_0b6ef9()
+		_0b6ef9()	-- ebots-rock
 	end
 end
 
 map405_touch3=||do
 	setMapLayer{layer=1, x=23, y=22, w=1, h=1, data={122}, refresh=true}
 	stopTimer(0)
-	_0b6ef9()
+	_0b6ef9()	-- ebots-rock
 end
 
 map405_touch0=map405_npc0:=||do
 	if mapFlagGet(505) then return end
+
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
@@ -97,63 +115,62 @@ map405_touch0=map405_npc0:=||do
 						{0, assert(_0b7127)},
 						{1, ||do
 							setCharSwitchFlags(0xde)
-							if mapFlagGet(412) or mapFlagGet(423) then
-								--_0b714f
-								_0b70a4()
-								dialog("Munch [PAUSE]munch [PAUSE]munch [PAUSE]\nG'nnnaa! What a feast!\nI'm stuffed. Completely full!", {bottomOfScreen=true})
-								playSound(166)
-								setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={19}, refresh=true}
-								sleep(15/4)
-								setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={18}, refresh=true}
-								dialog("TREASURE: Bluuurp! Whew!", {bottomOfScreen=true})
-								sleep(1)
-								for i=1,3 do
-									objScript{objIndex=49, block=true, cb=|objIndex|do
-										objAction(objIndex, 23, false)
-										sleep(1/15)
-										objSetDir(objIndex, 0)
-										sleep(1/15)
-									end}
-								end
-								sleep(1)
-								setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={19}, refresh=true}
-								dialog("TREASURE: Oh, yeah,\nyou wanna pass through here, right?", {bottomOfScreen=true})
-								mapFlagSet(1527, true)
-								changeMapPalette(15, 17)
-								createObj(17)
-								sortObjects()
-								objSetVisible(17, true)
-								objSetVisible(16, false)
-								deleteObj(16)
-								sortObjects()
-								mapFlagSet(1373, false)
-								setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={13}, refresh=true}
-								sleep(1)
+							if not mapFlagGet(412) and not mapFlagGet(423) then
+								return _0b7127()
+							end
+							--_0b714f
+							_0b70a4()
+							dialog("Munch [PAUSE]munch [PAUSE]munch [PAUSE]\nG'nnnaa! What a feast!\nI'm stuffed. Completely full!", {bottomOfScreen=true})
+							playSound(166)
+							setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={19}, refresh=true}
+							sleep(15/4)
+							setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={18}, refresh=true}
+							dialog("TREASURE: Bluuurp! Whew!", {bottomOfScreen=true})
+							sleep(1)
+							for i=1,3 do
+								objScript{objIndex=49, block=true, cb=|objIndex|do
+									objAction(objIndex, 23, false)
+									sleep(1/15)
+									objSetDir(objIndex, 0)
+									sleep(1/15)
+								end}
+							end
+							sleep(1)
+							setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={19}, refresh=true}
+							dialog("TREASURE: Oh, yeah,\nyou wanna pass through here, right?", {bottomOfScreen=true})
+							mapFlagSet(1527, true)
+							changeMapPalette(15, 17)
+							createObj(17)
+							sortObjects()
+							objSetVisible(17, true)
+							objSetVisible(16, false)
+							deleteObj(16)
+							sortObjects()
+							mapFlagSet(1373, false)
+							setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={13}, refresh=true}
+							sleep(1)
+							playSound(106)
+							objScript{objIndex=17, block=true, cb=|objIndex|do
+								objSetSpeed(objIndex, 2)
+								objJump(objIndex)
+								objMove(objIndex, 0, 1)
+							end}
+							dialog("TREASURE: Eh!!\nWhat the…!", {bottomOfScreen=true})
+							for i=1,3 do
 								playSound(106)
 								objScript{objIndex=17, block=true, cb=|objIndex|do
 									objSetSpeed(objIndex, 2)
 									objJump(objIndex)
 									objMove(objIndex, 0, 1)
 								end}
-								dialog("TREASURE: Eh!!\nWhat the…!", {bottomOfScreen=true})
-								for i=1,3 do
-									playSound(106)
-									objScript{objIndex=17, block=true, cb=|objIndex|do
-										objSetSpeed(objIndex, 2)
-										objJump(objIndex)
-										objMove(objIndex, 0, 1)
-									end}
-								end
-								playSound(4)
-								objSetVisible(17, false)
-								deleteObj(17)
-								sortObjects()
-								mapFlagSet(1373, true)
-								mapFlagSet(1527, false)
-								mapFlagSet(505, true)
-							else
-								_0b7127()
 							end
+							playSound(4)
+							objSetVisible(17, false)
+							deleteObj(17)
+							sortObjects()
+							mapFlagSet(1373, true)
+							mapFlagSet(1527, false)
+							mapFlagSet(505, true)
 						end},
 					}
 					eventVars[7] = 0
@@ -192,10 +209,6 @@ map405_npc3=||do
 	objSetVisible(19, false)
 	deleteObj(19)
 	sortObjects()
-	local _0b7410=||do
-		fadeIn(4)
-		waitForFade()
-	end
 	if mapFlagGet(412) then return _0b7410() end
 	mapFlagSet(412, true)
 	objSetVisible(49, false)
@@ -379,7 +392,7 @@ map405_npc3=||do
 	fadeOut(4)
 	waitForFade()
 	setMap{mapIndex=343, dir=0, pos={0x1e, 0x0d}, noFadeIn=true, async=true}
-	_0b6a03()
+	_0b6a03()	-- thamasa
 	fadeIn(4)
 	waitForFade()
 	sleep(3/4)
@@ -437,7 +450,7 @@ map405_npc3=||do
 	mapFlagSet(1369, false)
 	sleep(5/4)
 	setMap{mapIndex=340, dir=0, pos={0x1a, 0x11}, noFadeIn=true, async=true}
-	_0b6a03()
+	_0b6a03()	-- thamasa
 	setMapLayer{layer=1, x=29, y=12, w=1, h=2, data={4, 20}, refresh=true}
 	playSound(44)
 	fadeIn(4)

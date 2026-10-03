@@ -346,19 +346,19 @@ Entity.walkAlongPath = |:, path, seq| do
 -- TODO entity walk speed
 		local index = math.floor(elapsed)
 		local frac = elapsed - index
+		local ifrac = 1 - frac
 		index += 1		-- because lua is 1-based
 
 		if index >= #path then break end
 
 		local src = path[index]
 		local dst = path[index+1]
-		local delta = dst - src
-		self:lookDir(delta)
+		self:lookDirv(dst.x - src.x, dst.y - src.y)
 		self.standPos:set(dst:unpack())
---trace('moving from', src, 'to', dst, 'frac', frac, 'delta', delta, 'lookDir', self.dirIndex)
-		self.pos.x = src.x + delta.x * frac + .5
-		self.pos.y = src.y + delta.y * frac + .5
-		self.pos.z = src.z + delta.z * frac
+--trace('moving from', src, 'to', dst, 'frac', frac, 'lookDir', self.dirIndex)
+		self.pos.x = src.x * ifrac + dst.x * frac + .5
+		self.pos.y = src.y * ifrac + dst.y * frac + .5
+		self.pos.z = src.z * ifrac + dst.z * frac
 		self.pos.z = self.stage:getSurfaceZ(self.pos.x, self.pos.y, self.standPos.z)
 			or self.pos.z	-- TODO what if getSurfaceZ fails us?
 		yield()
