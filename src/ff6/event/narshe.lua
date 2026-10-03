@@ -109,15 +109,4 @@ _0cc1b5=||do
 	waitForFade()
 end
 
--- used by map42_touch0 when you find Tritoch
--- and by map22_npc0, map24_npc2, map331_npc0 etc
-_0c9ad5=||do
-	for i=1,20 do
-		changeBackgroundPalette{func=1, color=1, intensity=3}
-	end
-	for i=1,20 do
-		changeBackgroundPalette{func=3, color=1, intensity=3}
-	end
-end
-
 end	-- setfenv

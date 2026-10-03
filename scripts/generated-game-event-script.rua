@@ -75605,7 +75605,7 @@ map407_touch2=||do
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 0)
 	end}
-	if not mapFlagGet(559) then goto map407_touch1 end
+	if not mapFlagGet(559) then return map407_touch1() end
 end
 map407_touch0=||do
 	if mapFlagGet(735) then return end
@@ -75614,7 +75614,7 @@ map407_touch0=||do
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 0)
 	end}
-	return map407_touch1(objIndex)
+	return map407_touch1()
 end
 map407_touch1=||do
 	if mapFlagGet(735) then return end

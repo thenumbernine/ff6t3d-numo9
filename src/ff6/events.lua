@@ -505,14 +505,14 @@ require 'ff6.event.321'(env)	-- Phantom Train: 3rd Train Car (Cyan's Dream)
 require 'ff6.event.319'(env)	-- Cyan's Dream: Cliffs
 require 'ff6.event.320'(env)	-- Cyan's Dream: Caves
 
---[[ TODO everything beneath this line...
-
 -- ancient castle
-require 'ff6.event.401'(env)	-- Ancient Castle: Cave
+-- (no scripts) require 'ff6.event.401'(env)	-- Ancient Castle: Cave
 require 'ff6.event.402'(env)	-- Ancient Castle: Save Point Cave
-require 'ff6.event.406'(env)	-- Ancient Castle: Interior
 require 'ff6.event.407'(env)	-- Ancient Castle: Exterior
+require 'ff6.event.406'(env)	-- Ancient Castle: Interior
 require 'ff6.event.408'(env)	-- Ancient Castle: Library/Basement
+
+--[[ TODO everything beneath this line...
 
 -- kefka's tower
 --(no scripts) require 'ff6.event.267'(env)	-- Kefka's Tower: Stairway (Unused)

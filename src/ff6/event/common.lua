@@ -1180,4 +1180,16 @@ Warp=||do
 	if not mapFlagGet(295) then return WarpAnimation() end
 end
 
+-- used by map42_touch0 when you find Tritoch
+-- and by map22_npc0, map24_npc2, map331_npc0 etc
+-- even by map406_npc17, map406_npc18 (ancient castle)
+_0c9ad5=||do
+	for i=1,20 do
+		changeBackgroundPalette{func=1, color=1, intensity=3}
+	end
+	for i=1,20 do
+		changeBackgroundPalette{func=3, color=1, intensity=3}
+	end
+end
+
 end	-- setfenv
