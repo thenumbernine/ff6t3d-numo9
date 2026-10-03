@@ -8,9 +8,9 @@ map282_touch0=||do
 	setMapLayer{layer=1, x=14, y=30, w=1, h=2, data={241, 146}}
 	setMapLayer{layer=2, x=14, y=30, w=1, h=2, data={17, 16}}
 	refreshMapLayerChanges()
-	_0cd994()
+	_0cd994()	-- common
 	setMap{mapIndex=281, dir=2, pos={0x2a, 0x35}, noFadeIn=true}
-	_0cd9a6()
+	_0cd9a6()	-- umaros-cave
 end
 map282_touch1=||do
 	playSound(169)
@@ -18,9 +18,9 @@ map282_touch1=||do
 	setMapLayer{layer=1, x=33, y=26, w=1, h=2, data={241, 146}}
 	setMapLayer{layer=2, x=33, y=26, w=1, h=2, data={17, 16}}
 	refreshMapLayerChanges()
-	_0cd994()
+	_0cd994()	-- common
 	setMap{mapIndex=281, dir=2, pos={0x3c, 0x32}, noFadeIn=true}
-	_0cd9a6()
+	_0cd9a6()	-- umaros-cave
 end
 
 end	-- setfenv

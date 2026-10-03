@@ -212,7 +212,8 @@ end
 		-- needs gameState.client.stage defined
 		gameState.npcFlagsSetHidden()
 
---[[ should we run the map's start script if it's there?
+-- should we run the map's start script if it's there?
+-- yeah otherwise intro mines tiles wont bet setup correctly
 		local mapIndex = client.stage.originalIndex
 		if mapIndex then mapIndex = tonumber(mapIndex) end
 		if mapIndex then
@@ -223,9 +224,7 @@ print('load found & running '..startFuncName)
 				eventEnv.runEvent(startFunc)
 			end
 		end
---]]
 	end
-
 
 	for _,army in ipairs(gameState.client.armies) do
 		assert.eq(army.client, gameState.client)

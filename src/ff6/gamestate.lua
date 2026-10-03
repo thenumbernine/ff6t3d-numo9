@@ -74,6 +74,8 @@ mapFlagIndex = {
 	SolitaryIsland_CidRecovered = 179,
 	SolitaryIsland_CidDied = 180,
 
+	WoRNarshe_GotCursedShield = 184,
+
 	WoRFigaroCastle_GotEdgar = 198,
 	WoRFigaroCastle_Tentacles = 199,
 
@@ -455,7 +457,8 @@ battleFlag = setmetatable({}, {
 })
 
 -- battle vars overlap battle flags, right?
--- and battle flags start at byte 0, because the highest i see referenced is 295...
+-- and battle flags start at byte 0, because the highest i see referenced is 295 (296 flags = 37 flags)
+-- ... but only 4-24 are saved?
 battleVarGet = |flagIndex|
 	battleFlagBytes[flagIndex] or 0
 

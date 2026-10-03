@@ -266,7 +266,7 @@ map144_touch9=map144_touch10:=map144_touch11:=||do
 	mapFlagSet(504, false)
 end
 map144_touch7=||do
-	if not mapFlagGet(436) or not mapFlagGet(470) or mapFlagGet(391) or not mapFlagGet(432) then goto map144_touch9 end
+	if not mapFlagGet(436) or not mapFlagGet(470) or mapFlagGet(391) or not mapFlagGet(432) then return map144_touch9() end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 23, false)
 		sleep(5/15)

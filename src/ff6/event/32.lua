@@ -6,10 +6,13 @@ local _0c0a9a=||do
 	dialog"Locked!"
 end
 
+-- Locke-unlocke
 local _0c0a22=||do
 	SetPartyForCharFlag()
 	PartySetNotSolid()
+	-- wait does this rearrange the old party while excluding them from mapPartyChars?
 	partySetChars(1, 255, 255, 255)
+	-- wait so this is making 50,51,52 == previous non-#1 members?
 	objScript{objIndex=50, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 2)

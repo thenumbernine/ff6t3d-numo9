@@ -1,6 +1,7 @@
 return |env|do setfenv(1, env)
 -- umaro's cave generic scripts
 
+-- fall through floor landing
 -- called by 35, 281, 282
 _0cd9a6=||do
 	setScreenLocked(true)

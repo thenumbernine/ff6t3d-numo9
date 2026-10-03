@@ -1806,7 +1806,7 @@ args:
 	[2] (optional) = last color
 --]]
 changePalette=|target, args|do
-print('changePalette', target, getfenv(0).require'ext.tolua'(args))
+--print('changePalette', target, getfenv(0).require'ext.tolua'(args))
 	local stage = client and client.stage
 	if not stage then return end
 
@@ -1964,5 +1964,8 @@ runEvent = |func| do
 end
 
 _G.EV = env	-- debugging
+
+-- debugging
+_G.moogleCharm = ||do client.army.leader.equipRelic1 = require 'items'[223] end
 
 return env

@@ -33,15 +33,15 @@ local _0cc2bb=||do
 end
 
 map30_npc25=||do
-	if mapFlagGet(184) then
-		dialog"“Cursed Shld”…\nIf we could break its curse.\nImagine its defensive power!"
-	else
+	if not mapFlagGet(184) then	-- 184 = WoRNarshe_GotCursedShield
 		dialog"Cough…\nTake…this…"
 		sleep(1/2)
 		playSound(103)
 		_0c9ae0()
-		dialog"“Cursed Shld”…\nIf we could break its curse.\nImagine its defensive power!"
-		mapFlagSet(184, true)
+	end
+	dialog"“Cursed Shld”…\nIf we could break its curse.\nImagine its defensive power!"
+	if not mapFlagGet(184) then	-- 184 = WoRNarshe_GotCursedShield
+		mapFlagSet(184, true)	-- 184 = WoRNarshe_GotCursedShield
 		giveItem(102)
 	end
 end

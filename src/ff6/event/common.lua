@@ -1028,6 +1028,7 @@ _0a0159=||do
 	mapFlagSet(694, false)
 end
 
+-- "fall through the floor"
 -- used by maps 281 & 282 (umaro's cave), 315 (phoenix cave)
 _0cd994=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
