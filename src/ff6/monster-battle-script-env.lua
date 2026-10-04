@@ -96,6 +96,7 @@ do
 			-- needs its own party in battle right?
 			-- add as current party?
 			--eventEnv.charSetParty(charIndex, armyIndex)
+		end
 	end
 
 	-- flag 0x80 means hide from battle menu

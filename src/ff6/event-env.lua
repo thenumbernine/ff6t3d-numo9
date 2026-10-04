@@ -195,6 +195,9 @@ end
 0 = not in a party
 errors if the party is full
 (original game just ovewrote the 4th party member)
+
+disasm looks like this searches for an empty slot to put the char
+it determines "emptiness" of a party-slot based on whether any character "active" (not-scriptDeleted) has matching party and index-in-party
 --]]
 charSetParty = |charIndex, partyIndex|do
 print('charSetParty', charIndex, partyIndex)
@@ -210,11 +213,11 @@ print('charSetParty', charIndex, partyIndex)
 		if army == gameState.client.armies[partyIndex] then
 			return
 		end
-		-- [[ this removes and keeps dense...
+		--[[ this removes and keeps dense...
 		army:removeEnt(char)
 		while #army.ents < 4 do army.ents:insert(false) end
 		--]]
-		--[[ instead, don't? just put empty placeholder at that slot?
+		-- [[ instead, don't? just put empty placeholder at that slot?
 		for i=1,#army.ents do
 			if army.ents[i] == char then
 				army.ents[i] = false
@@ -411,11 +414,28 @@ setCharSwitchFlags=|cond|do
 	end
 end
 
--- tracks which characters the script cutscenes want to track the view
--- (separate of the battle, which is handled by charSetParty.  not confusing at all.)
+--[[
+tracks which characters the script cutscenes want to track the view
+(separate of the battle, which is handled by charSetParty.  not confusing at all.)
+
+the disasm looks like:
+1) init party map slots 2,3,4 to map-obj 49 (i.e. party leader? or does that mean 'invalid' ?)
+2) for i=1,4 do
+	if mapPartyChars[i] == 255 then break end
+	party map slot[i] = getObj(mapPartyChar[i])
+end
+--]]
 partySetChars = |...|do
 print('partySetChars{'..table{...}:concat','..'} when it was {'..table.concat(gameState.mapPartyChars, ',')..'}')
-	gameState.mapPartyChars = {...}
+	gameState.mapPartyChars = table()
+	for i=1,select('#', ...) do
+		local x = select(i, ...)
+		if x >= 16 then break end
+		gameState.mapPartyChars[i] = x
+	end
+	while #gameState.mapPartyChars < 4 do
+		gameState.mapPartyChars:insert(255)
+	end
 end
 
 -- everything8215's docs say this should "give user control"
@@ -472,13 +492,19 @@ print('updateParty')
 end
 
 -- cmd 0x7b
+-- "restore default party" in disasm
 restorePreviousParty=||do
-print('TODO restorePreviousParty')
+print('restorePreviousParty')
 end
 
 -- cmd 0x82
+-- "reset default party" in disasm
 resetPreviousParty=||do
-print('TODO resetPreviousParty')
+print('resetPreviousParty')
+	local client = gameState.client
+	client.army = client.armies[1]
+	client:refreshStage(client.stage)
+	gameState.initStagePalette()
 end
 
 -- this is run from object-script mode I guess?
@@ -506,6 +532,11 @@ print('createObj', objIndex)
 	if not obj.scriptDeleted then return end	-- already created
 	obj.scriptDeleted = false	-- set enabled
 	obj.hidden = true			-- set hidden
+
+	-- do the 16 characters even have distinct stages in the vanilla game?
+	if gameState.client.ents:findi(obj) then
+		obj:moveToStage(gameState.client.stage)
+	end
 end
 
 -- more than just hidden?
@@ -515,6 +546,22 @@ deleteObj = |objIndex|do
 print('deleteObj', objIndex)
 	local obj = getObj(objIndex)
 	if not obj then return end
+
+	-- looks like vanilla game, characters remember their party and position-in-party even after being deleted
+	-- even if another character takes their old place...
+	-- and then when adding char to party, it can overwrite the place of a scriptDelete'd character ...
+	for i,army in ipairs(gameState.client.armies) do
+		for j,ent in ipairs(army.ents) do
+			if ent == obj then
+				army.ents[j] = false
+				army.leader = army:getLeader()
+				-- so technically when I delete an ent from a party, I should remember its party and position-in-party
+				--ent.lastParty = i
+				--ent.lastPlaceInParty = j
+				-- but do I need this ever?  will createObj be called on deleteObj without a charSetParty between it?
+			end
+		end
+	end
 
 	-- everything8215/ff6/src/field/event.asm EventCmd_3e
 	if obj.scriptDeleted then return end	-- already deleted
