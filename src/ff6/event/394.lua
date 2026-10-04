@@ -306,6 +306,82 @@ local _0af419=||do
 	end}
 end
 
+timerAddrs[0x0ae414]=||do
+	stopTimer(0)
+	stopTimer(2)
+	setScreenLocked(true)
+	playSound(165)
+	shakeScreen(247)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+	end}
+	objScript{objIndex=48, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 8)
+		objMove(objIndex, 0, 8)
+	end}
+	sleep(2)
+	spcInterrupt(0x00a082)
+	fadeOut(8)
+	sleep(32/4)
+	objWaitFor(48)
+	GameOver()
+end
+
+timerAddrs[0x0a57b3]=||do
+	if not mapFlagGet(510) or not mapFlagGet(509) then return end
+	stopTimer(0)
+	stopTimer(2)
+	createObj(3)
+	sortObjects()
+	objScript{objIndex=3, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 104, 12)
+		objDisableAnimation(objIndex)
+		objSetSpeed(objIndex, 1)
+		objAction(objIndex, 15, true)
+	end}
+	objSetVisible(3, true)
+	objScript{objIndex=3, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 2)
+		objAction(objIndex, 11, true)
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 6)
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 6)
+		objAction(objIndex, 9, true)
+	end}
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+		sleep(3/15)
+		objSetDir(objIndex, 3)
+	end}
+	playSound(24)
+	dialog("“[SHADOW]!!”\n[SHADOW]: I'll be blown to bits before I can even collect my pay…", {bottomOfScreen=true})
+	mapFlagSet(893, true)
+	_0a5806()
+	objScript{objIndex=3, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		sleep(3/15)
+		objAction(objIndex, 22, false)
+		sleep(1/15)
+		objAction(objIndex, 9, false)
+		sleep(1/15)
+		objAction(objIndex, 10, true)
+		objDisableAnimation(objIndex)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 2, 2)
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 2, 6)
+	end}
+	_0a48d6()
+end
+
 map394_touch20 = assert(SavePoint)
 
 map394_touch21=||do
@@ -2034,80 +2110,8 @@ map394_touch19=||do
 	objUnequipAll(3)
 	playSong(31)
 	mapFlagSet(700, true)
-	startTimer{duration=21600, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=||do
-		stopTimer(0)
-		stopTimer(2)
-		setScreenLocked(true)
-		playSound(165)
-		shakeScreen(247)
-		objScript{objIndex=49, block=true, cb=|objIndex|do
-			objAction(objIndex, 31, false)
-		end}
-		objScript{objIndex=48, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 0, 8)
-			objMove(objIndex, 0, 8)
-		end}
-		sleep(2)
-		spcInterrupt(0x00a082)
-		fadeOut(8)
-		sleep(32/4)
-		objWaitFor(48)
-		GameOver()
-	end}
-	startTimer{duration=21300, timerIndex=2, showInMenu=true, endsBattle=true, showInMap=true, cb=||do
-		if not mapFlagGet(510) or not mapFlagGet(509) then return end
-		stopTimer(0)
-		stopTimer(2)
-		createObj(3)
-		sortObjects()
-		objScript{objIndex=3, block=true, cb=|objIndex|do
-			objSetPos(objIndex, 104, 12)
-			objDisableAnimation(objIndex)
-			objSetSpeed(objIndex, 1)
-			objAction(objIndex, 15, true)
-		end}
-		objSetVisible(3, true)
-		objScript{objIndex=3, block=true, cb=|objIndex|do
-			objMove(objIndex, 1, 2)
-			objAction(objIndex, 11, true)
-			objSetSpeed(objIndex, 2)
-			objMoveDiag(objIndex, 6)
-			objSetSpeed(objIndex, 3)
-			objMoveDiag(objIndex, 6)
-			objAction(objIndex, 9, true)
-		end}
-		sleep(1/2)
-		objScript{objIndex=49, block=true, cb=|objIndex|do
-			objAction(objIndex, 31, false)
-			sleep(3/15)
-			objSetDir(objIndex, 3)
-		end}
-		playSound(24)
-		dialog("“[SHADOW]!!”\n[SHADOW]: I'll be blown to bits before I can even collect my pay…", {bottomOfScreen=true})
-		mapFlagSet(893, true)
-		_0a5806()
-		objScript{objIndex=3, block=true, cb=|objIndex|do
-			objEnableAnimation(objIndex)
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 1, 1)
-			objMoveDiag(objIndex, 1)
-			objMoveDiag(objIndex, 1)
-			objMoveDiag(objIndex, 1)
-			sleep(3/15)
-			objAction(objIndex, 22, false)
-			sleep(1/15)
-			objAction(objIndex, 9, false)
-			sleep(1/15)
-			objAction(objIndex, 10, true)
-			objDisableAnimation(objIndex)
-			objJumpHigh(objIndex)
-			objMove(objIndex, 2, 2)
-			objSetSpeed(objIndex, 4)
-			objMove(objIndex, 2, 6)
-		end}
-		_0a48d6()
-	end}
+	startTimer{duration=21600, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=0x0ae414}
+	startTimer{duration=21300, timerIndex=2, showInMenu=true, endsBattle=true, showInMap=true, cb=0x0a57b3}
 end
 
 map394_start=||do

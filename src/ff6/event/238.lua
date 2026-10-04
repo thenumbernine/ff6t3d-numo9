@@ -129,6 +129,18 @@ local _0abdaf=||do
 	return _0abdba()
 end
 
+timerAddrs[0x0abd21 ]=||do
+	stopTimer(0)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	_0abd97()
+	dialog"Uhnn…not in time…\nWe messed up."
+	fadeOut()
+	waitForFade()
+	_0abdba()
+end
+
 map238_npc2 = assert(map232_npc1)
 
 map238_touch0=||do
@@ -464,17 +476,7 @@ map238_touch1=||do
 							end--for
 							objSetSolid(6, false)
 							objSetSolid(19, false)
-							startTimer{duration=2336, timerIndex=0, endsBattle=true, cb=||do
-								stopTimer(0)
-								objScript{objIndex=49, block=true, cb=|objIndex|do
-									objSetDir(objIndex, 2)
-								end}
-								_0abd97()
-								dialog"Uhnn…not in time…\nWe messed up."
-								fadeOut()
-								waitForFade()
-								_0abdba()
-							end}
+							startTimer{duration=2336, timerIndex=0, endsBattle=true, cb=0x0abd21}
 						end,
 						||do
 							dialog("♬ Prince Ralse…yeah, so?\n   I hate him! [PAUSE]Everyone does. [SLEEP 16][KEYPRESS][END]", {async=true,hideBG=true})

@@ -21,8 +21,9 @@ local _0b49ab=||do
 	playSound(152)
 	mapFlagSet(509, true)
 	mapFlagSet(508, false)
-	startTimer{duration=160, timerIndex=2, cb=assert(_0b49cf)}
+	startTimer{duration=160, timerIndex=2, cb=0x0b49cf}
 end
+timerAddrs[0x0b49ab] = assert(_0b49ab)
 
 -- map207 only
 local _0b4987=||do
@@ -43,8 +44,9 @@ local _0b4987=||do
 	playSound(152)
 	mapFlagSet(508, true)
 	mapFlagSet(510, false)
-	startTimer{duration=160, timerIndex=1, cb=assert(_0b49ab)}
+	startTimer{duration=160, timerIndex=1, cb=0x0b49ab}
 end
+timerAddrs[0x0b4987] = 0b4987
 
 -- map207 only
 local _0b49cf=||do
@@ -65,8 +67,9 @@ local _0b49cf=||do
 	playSound(152)
 	mapFlagSet(510, true)
 	mapFlagSet(509, false)
-	startTimer{duration=160, timerIndex=3, cb=assert(_0b4987)}
+	startTimer{duration=160, timerIndex=3, cb=0x0b4987}
 end
+timerAddrs[0x0b49cf] = assert(_0b49cf)
 
 map207_touch5 = assert(SavePoint)
 
@@ -170,7 +173,7 @@ map207_touch0=||do
 	if not (mapFlagGet(508) or mapFlagGet(509) or mapFlagGet(510))
 	or mapFlagGet(374)
 	then
-		startTimer{duration=1, timerIndex=0, cb=assert(_0b49ab)}
+		startTimer{duration=1, timerIndex=0, cb=0x0b49ab}
 	end
 	mapFlagSet(437, true)
 end

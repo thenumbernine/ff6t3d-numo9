@@ -230,6 +230,30 @@ local _0c5980=||do
 	setUserControl(true)
 end
 
+timerAddrs[0x0c592e]=||do
+	mapFlagSet(1642, false)
+	setMap{mapIndex=305, dir=0, pos={0x0f, 0x09}, noFadeIn=true, useStartEvent=true}
+	objSetVisible(49, false)
+	sortObjects()
+	fadeIn(4)
+	waitForFade()
+	sleep(1)
+	dialog("[SABIN]: I…I…\nI'm losing my grip…\nKeep up the fight, brother!", {async=true,hideBG=true})
+	sleep(1)
+	_0ad00f()
+	sleep(1)
+	objScript{objIndex=17, block=true, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+	end}
+	sleep(2)
+	waitForDialogWindow()
+	mapFlagSet(460, false)
+	mapFlagSet(700, false)
+	fadeOut(4)
+	waitForFade()
+	GameOver()
+end
+
 map305_start=||do
 	if not mapFlagGet(650) then
 		--_0c56ef
@@ -441,29 +465,7 @@ map305_touch4=||do
 	sleep(1/2)
 	dialog"[SABIN]: If I move.\nThe whole house'll collapse. First… [PAUSE]save the child that's in there…[CLEAR]I can't hold this up forever, so…\nGet out on the hum…urgh…"
 	sleep(1/2)
-	startTimer{duration=21600, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=||do
-		mapFlagSet(1642, false)
-		setMap{mapIndex=305, dir=0, pos={0x0f, 0x09}, noFadeIn=true, useStartEvent=true}
-		objSetVisible(49, false)
-		sortObjects()
-		fadeIn(4)
-		waitForFade()
-		sleep(1)
-		dialog("[SABIN]: I…I…\nI'm losing my grip…\nKeep up the fight, brother!", {async=true,hideBG=true})
-		sleep(1)
-		_0ad00f()
-		sleep(1)
-		objScript{objIndex=17, block=true, cb=|objIndex|do
-			objAction(objIndex, 9, false)
-		end}
-		sleep(2)
-		waitForDialogWindow()
-		mapFlagSet(460, false)
-		mapFlagSet(700, false)
-		fadeOut(4)
-		waitForFade()
-		GameOver()
-	end}
+	startTimer{duration=21600, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=0x0c592e}
 	mapFlagSet(652, true)
 	setUserControl(true)
 end

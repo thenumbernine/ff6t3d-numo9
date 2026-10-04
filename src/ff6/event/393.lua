@@ -36,7 +36,7 @@ local _0ae661=||do
 end
 
 -- only called by 383
-local _0ae4d4=||do
+timerAddrs[0x0ae4d4]=||do
 	stopTimer(1)
 	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
 end
@@ -173,7 +173,7 @@ map393_touch5=||do
 	end}
 	setScreenLocked(false)
 	mapFlagSet(497, true)
-	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=assert(_0ae4d4)}
+	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=0x0ae4d4}
 end
 map393_touch6=map393_touch7:=||do
 	if mapFlagGet(498) then return end
@@ -201,7 +201,7 @@ map393_touch8=map393_touch9:=||do
 	sleep(1/2)
 	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=4, vscroll=-36}
 	_0ad033()
-	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=assert(_0ae4d4)}
+	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=0x0ae4d4}
 	mapFlagSet(499, true)
 end
 map393_touch10=||do
@@ -223,7 +223,7 @@ map393_touch11=||do
 	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=3}
 	sleep(3/4)
 	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-1, vscroll=-32}
-	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=assert(_0ae4d4)}
+	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=0x0ae4d4}
 	mapFlagSet(501, true)
 end
 map393_touch12=||do
@@ -246,7 +246,7 @@ map393_touch13=map393_touch14:=||do
 	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-1}
 	sleep(3/4)
 	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-8}
-	startTimer{duration=480, timerIndex=1, pauseInMenu=true, cb=assert(_0ae4d4)}
+	startTimer{duration=480, timerIndex=1, pauseInMenu=true, cb=0x0ae4d4}
 	mapFlagSet(503, true)
 end
 map393_touch0=||do

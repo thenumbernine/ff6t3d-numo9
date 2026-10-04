@@ -38,22 +38,23 @@ local _0b2cb3=||do
 	_0b2dfa()
 end
 
+timerAddrs[0x0b2c57]=||do
+	if not mapFlagGet(496) then return _0b2b06() end
+	_0b2bc9()
+	mapFlagSet(502, false)
+	mapFlagSet(501, true)
+	playSound(152)
+	startTimer{duration=144, timerIndex=2, cb=0x0b2bb2}
+end
+
 -- only called by map385
-local _0b2bb2
-_0b2bb2=||do
+timerAddrs[0x0b2bb2]=||do
 	if not mapFlagGet(496) then return _0b2b06() end
 	_0b2b24()
 	mapFlagSet(501, false)
 	mapFlagSet(502, true)
 	playSound(152)
-	startTimer{duration=144, timerIndex=1, cb=||do
-		if not mapFlagGet(496) then return _0b2b06() end
-		_0b2bc9()
-		mapFlagSet(502, false)
-		mapFlagSet(501, true)
-		playSound(152)
-		startTimer{duration=144, timerIndex=2, cb=assert(_0b2bb2)}
-	end}
+	startTimer{duration=144, timerIndex=1, cb=0x0b2c57}
 end
 
 local _0b2cbc=||do
@@ -76,22 +77,23 @@ local _0b2d35=||do
 	refreshMapLayerChanges()
 end
 
+timerAddrs[0x0b2d97]=||do
+	if not mapFlagGet(497) then return _0b2cb3() end
+	_0b2d35()
+	mapFlagSet(502, false)
+	mapFlagSet(501, true)
+	playSound(152)
+	startTimer{duration=144, timerIndex=2, cb=0x0b2d1e}
+end
+
 -- only called by map385
-local _0b2d1e
-_0b2d1e=||do
+timerAddrs[0x0b2d1e]=||do
 	if not mapFlagGet(497) then return _0b2cb3() end
 	_0b2cbc()
 	mapFlagSet(501, false)
 	mapFlagSet(502, true)
 	playSound(152)
-	startTimer{duration=144, timerIndex=1, cb=||do
-		if not mapFlagGet(497) then return _0b2cb3() end
-		_0b2d35()
-		mapFlagSet(502, false)
-		mapFlagSet(501, true)
-		playSound(152)
-		startTimer{duration=144, timerIndex=2, cb=assert(_0b2d1e)}
-	end}
+	startTimer{duration=144, timerIndex=1, cb=0x0b2d97}
 end
 
 -- only called by map385
@@ -116,7 +118,7 @@ map385_touch0=||do
 	if mapFlagGet(496) then return end
 	_0b2cb3()
 	setUserControl(true)
-	startTimer{duration=1, timerIndex=0, cb=assert(_0b2bb2)}
+	startTimer{duration=1, timerIndex=0, cb=0x0b2bb2}
 	mapFlagSet(496, true)
 	mapFlagSet(498, true)
 	mapFlagSet(499, false)
@@ -128,7 +130,7 @@ map385_touch1=||do
 	if mapFlagGet(496) then return end
 	_0b2cb3()
 	setUserControl(true)
-	startTimer{duration=1, timerIndex=0, cb=assert(_0b2bb2)}
+	startTimer{duration=1, timerIndex=0, cb=0x0b2bb2}
 	mapFlagSet(496, true)
 	mapFlagSet(499, true)
 	mapFlagSet(498, false)
@@ -148,7 +150,7 @@ map385_touch2=||do
 	if mapFlagGet(497) then return end
 	_0b2b06()
 	setUserControl(true)
-	startTimer{duration=1, timerIndex=0, cb=assert(_0b2d1e)}
+	startTimer{duration=1, timerIndex=0, cb=0x0b2d1e}
 	mapFlagSet(497, true)
 	mapFlagSet(499, true)
 	mapFlagSet(498, false)
@@ -161,7 +163,7 @@ map385_touch3=||do
 	if mapFlagGet(497) then return end
 	_0b2b06()
 	setUserControl(true)
-	startTimer{duration=1, timerIndex=0, cb=asesrt(_0b2d1e)}
+	startTimer{duration=1, timerIndex=0, cb=0x0b2d1e}
 	mapFlagSet(497, true)
 	mapFlagSet(500, true)
 	mapFlagSet(498, false)

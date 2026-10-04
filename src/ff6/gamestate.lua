@@ -20,6 +20,8 @@ setfenv(1, gameState)
 
 -- this is turning into a generic constants file...
 maxArmies = 7
+viewArmyIndex = 8	-- ... army #8 will be for view (always on current map)
+airshipArmyIndex = 9	-- ... army #9 will be for airship (always on world 1 or 2)
 numSwitchingParties = 3	-- only switch 3 parties at once
 
 -- keys 0 thru 63 <-> flags 0 thru 511
@@ -770,14 +772,12 @@ print('setMap mapIndex='..tostring(mapIndex)
 	..(args.vehicle and ' vehicle' or '')
 )
 
--- [[ if we're changing maps then kill all our obj scripts ... ? or not?
--- hmm but will setMap be called mid-obj-thread?
+	-- if we're changing maps then kill all our obj scripts
 	local threads = require 'util'.threads
 	for _,th in ipairs(objScriptThreads:values()) do
 		threads:remove(th)
 	end
 	objScriptThreads = table()
---]]
 
 	local Stages = require 'stages'
 
@@ -881,7 +881,7 @@ print('setMap mapIndex='..tostring(mapIndex)
 			mapFlagSet(mapFlagIndex.localControl+i, false, true)
 		end
 		-- clear flags 432-439 0xbf == 10111111_2
-		-- (i.e. memFlagBytes[54] & 0xbf)
+		-- (i.e. mapFlagBytes[54] & 0xbf)
 		mapFlagSet(432, false, true)
 		mapFlagSet(433, false, true)
 		mapFlagSet(434, false, true)
@@ -897,9 +897,8 @@ print('setMap mapIndex='..tostring(mapIndex)
 			ch:moveToStage(newStage)
 		end
 
-		for armyIndex,army in ipairs(client.armies) do
-			army:moveToStage(newStage)
-		end
+		client.army:moveToStage(newStage)
+		client.armies[viewArmyIndex]:moveToStage(newStage)
 	else
 		local leader = client.army.leader
 		leader:setStandPos(yFlippedDestStandPos:unpack())

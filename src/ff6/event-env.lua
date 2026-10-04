@@ -402,8 +402,8 @@ setCharSwitchFlags=|cond|do
 		-- looks like 416-431 are referenced after
 		-- and 708-719 are referenced after
 		-- party #1-3 flag #0-2
-		local armyIndex = client.armies:findi(client.army) or 1
-		mapFlagSet(mapFlagIndex.charSwitchFlags+armyIndex-1, true, true)
+		local armyIndex = client.armies:findi(client.army) or 0
+		mapFlagSet(mapFlagIndex.charSwitchFlags+armyIndex, true, true)
 	else
 		error("setCharSwitchFlags unknown cond "..cond)
 	end
@@ -1220,9 +1220,13 @@ clearTimer=|timerIndex|do
 	timers[1+timerIndex] = {}
 end
 
+-- timers need to be serialized so, make sure anything a timer runs is stored in this table.
+timerAddrs = {}
+
+
 --[[
 args:
-	cb = callback
+	cb = callback as a 24-bit number used as key for 'timerAddrs' ... and saved
 	duration = in frames, aka 1/60'th of a second
 	timerIndex = 0-3
 	showInMenu = optional bool
@@ -1242,7 +1246,7 @@ startTimer=|args|do
 	timer.endsBattle = args.endsBattle
 	timer.showInMap = args.showInMap
 	timer.pauseInMenu = args.pauseInMenu
-	timer.cb = args!.cb
+	timer.cb = timerAddrs![assert.type(args.cb, 'number')]
 print('startTimer', table.map(timer,|v,k,t|(tostring(k)..'='..tostring(v),#t+1)):concat', ')
 
 	if timer.showInMap or timer.showInMenu then

@@ -9,6 +9,9 @@ map251_npc6=||do
 	dialog"CID: All will be put right if we can achieve peace…!"
 end
 
+-- why is the timer callback set to Return? hmm...
+timerAddrs[0x0a5eb3] = Assert(Return)
+
 map251_npc2=map251_npc3:=map251_npc4:=map251_npc5:=||do
 	local _0c8a92=||do
 		dialog"TROOPER: Just as we thought…"
@@ -17,7 +20,8 @@ map251_npc2=map251_npc3:=map251_npc4:=map251_npc5:=||do
 	dialog"TROOPERS: We want to test your strength![CLEAR]Won't you fight with us for a couple of minutes?\n[PROMPT] Sure\n[PROMPT] Sorry"
 	return callForDialogResult(
 		||do
-			startTimer{duration=7200, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=Return}
+			-- why is the timer callback set to Return? hmm...
+			startTimer{duration=7200, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=0x0a5eb3}
 			eventBattle{eventBattleOptionsIndex=30, background=63}
 			if not battleFlagGet(64) then
 				flashScreenColor(32)

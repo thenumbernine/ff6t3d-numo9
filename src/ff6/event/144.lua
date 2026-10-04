@@ -17,6 +17,24 @@ local _0b91e8=||do
 	setMapLayer{layer=1, x=14, y=7, w=2, h=1, data={43, 18}, refresh=true}
 end
 
+-- map144_touch0 only
+local _0b92db=||do
+	setUserControl(false)
+	setMapLayer{layer=1, x=27, y=3, w=1, h=1, data={61}, refresh=true}
+	sleep(1/2)
+	shakeScreen(251)
+	playSound(187)
+	setMapLayer{layer=1, x=24, y=5, w=1, h=2, data={52, 44}}
+	setMapLayer{layer=2, x=24, y=4, w=1, h=2, data={2, 1}}
+	refreshMapLayerChanges()
+	sleep(1/2)
+	shakeScreen(248)
+	mapFlagSet(505, false)
+	mapFlagSet(506, false)
+	stopTimer(0)
+end
+timerAddrs[0x0b92db] = assert(_0b92db)
+
 -- also map321_touch4
 map144_touch13=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
@@ -290,23 +308,6 @@ map144_touch0=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) or mapFlagGet(510) or mapFlagGet(507) then return end
 	_0b6ac3()	-- common
 
-	-- map144_touch0 only
-	local _0b92db=||do
-		setUserControl(false)
-		setMapLayer{layer=1, x=27, y=3, w=1, h=1, data={61}, refresh=true}
-		sleep(1/2)
-		shakeScreen(251)
-		playSound(187)
-		setMapLayer{layer=1, x=24, y=5, w=1, h=2, data={52, 44}}
-		setMapLayer{layer=2, x=24, y=4, w=1, h=2, data={2, 1}}
-		refreshMapLayerChanges()
-		sleep(1/2)
-		shakeScreen(248)
-		mapFlagSet(505, false)
-		mapFlagSet(506, false)
-		stopTimer(0)
-	end
-
 	if mapFlagGet(506) then
 		--_0b9300
 		stopTimer(0)
@@ -336,7 +337,7 @@ map144_touch0=||do
 		shakeScreen(248)
 		mapFlagSet(505, true)
 		mapFlagSet(506, true)
-		startTimer{duration=240, timerIndex=0, pauseInMenu=true, cb=assert(_0b92db)}
+		startTimer{duration=240, timerIndex=0, pauseInMenu=true, cb=0x0b92db}
 	end
 end
 

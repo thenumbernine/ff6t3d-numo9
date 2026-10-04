@@ -2,6 +2,74 @@ return |env|do setfenv(1, env)
 ---------------- map23_ ----------------
 -- Intro Cutscene Narshe North Cliff
 
+timerAddrs[0x0cd52d]=||do
+	if not mapFlagGet(574) or mapFlagGet(575) then return end
+	setUserControl(false)
+	stopTimer(0)
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	for i=1,4 do
+		objScript{objIndex=28, block=true, cb=|objIndex|do
+			objAction(objIndex, 35, false)
+		end}
+		objScript{objIndex=28, block=true, cb=|objIndex|do
+			objAction(objIndex, 35, true)
+		end}
+	end
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	dialog("Kupo!!", {bottomOfScreen=true})
+	objScript{objIndex=28, cb=|objIndex|do
+		while true do
+			objAction(objIndex, 26, false)
+			sleep(1/15)
+			objAction(objIndex, 13, true)
+			sleep(1/15)
+			objAction(objIndex, 28, false)
+			sleep(1/15)
+			objAction(objIndex, 14, false)
+			sleep(1/15)
+		end
+	end}
+	dialog("G'heh!\nGot a wild one, here…!\nUwaaa!", {bottomOfScreen=true})
+	sleep(6/4)
+	objSetSolid(27, false)
+	objSetSolid(28, false)
+	objScript{objIndex=27, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objSetDir(objIndex, 3)
+		objSetSpeed(objIndex, 4)
+		objJump(objIndex)
+		objMove(objIndex, 1, 3)
+		objSetDir(objIndex, 0)
+		objDisableAnimation(objIndex)
+	end}
+	objScript{objIndex=28, block=true, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 31, false)
+		objSetSpeed(objIndex, 4)
+		objJump(objIndex)
+		objMove(objIndex, 3, 4)
+		objAction(objIndex, 9, false)
+		objDisableAnimation(objIndex)
+	end}
+	playSound(187)
+	shakeScreen(243)
+	sleep(1)
+	dialog("\n[TAB 5]Grrrr…\n[TAB 5]You'll never get this\n[TAB 5]“Gold Hairpin”![END]Ku", {hideBG=true,bottomOfScreen=true})
+	mapFlagSet(mapFlagIndex.Narshe_Cliffs_BlockedBridge, true)
+	createObj(29)
+	objSetVisible(29, true)
+	sortObjects()
+	mapFlagSet(575, true)
+	objSetSolid(27, true)
+	objSetSolid(28, true)
+	setUserControl(true)
+end
+
 --_0cd4a8:
 map23_touch0=||do
 	if not mapFlagGet(572) or mapFlagGet(573) then return end
@@ -76,73 +144,7 @@ map23_touch2=||do
 	end}
 	setUserControl(true)
 	mapFlagSet(574, true)
-	startTimer{duration=240, timerIndex=0, endsBattle=true, cb=||do
-		if not mapFlagGet(574) or mapFlagGet(575) then return end
-		setUserControl(false)
-		stopTimer(0)
-		objScript{objIndex=28, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 2)
-		end}
-		sleep(1/2)
-		for i=1,4 do
-			objScript{objIndex=28, block=true, cb=|objIndex|do
-				objAction(objIndex, 35, false)
-			end}
-			objScript{objIndex=28, block=true, cb=|objIndex|do
-				objAction(objIndex, 35, true)
-			end}
-		end
-		objScript{objIndex=28, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 2)
-		end}
-		dialog("Kupo!!", {bottomOfScreen=true})
-		objScript{objIndex=28, cb=|objIndex|do
-			while true do
-				objAction(objIndex, 26, false)
-				sleep(1/15)
-				objAction(objIndex, 13, true)
-				sleep(1/15)
-				objAction(objIndex, 28, false)
-				sleep(1/15)
-				objAction(objIndex, 14, false)
-				sleep(1/15)
-			end
-		end}
-		dialog("G'heh!\nGot a wild one, here…!\nUwaaa!", {bottomOfScreen=true})
-		sleep(6/4)
-		objSetSolid(27, false)
-		objSetSolid(28, false)
-		objScript{objIndex=27, cb=|objIndex|do
-			objDisableAnimation(objIndex)
-			objSetDir(objIndex, 3)
-			objSetSpeed(objIndex, 4)
-			objJump(objIndex)
-			objMove(objIndex, 1, 3)
-			objSetDir(objIndex, 0)
-			objDisableAnimation(objIndex)
-		end}
-		objScript{objIndex=28, block=true, cb=|objIndex|do
-			objDisableAnimation(objIndex)
-			objAction(objIndex, 31, false)
-			objSetSpeed(objIndex, 4)
-			objJump(objIndex)
-			objMove(objIndex, 3, 4)
-			objAction(objIndex, 9, false)
-			objDisableAnimation(objIndex)
-		end}
-		playSound(187)
-		shakeScreen(243)
-		sleep(1)
-		dialog("\n[TAB 5]Grrrr…\n[TAB 5]You'll never get this\n[TAB 5]“Gold Hairpin”![END]Ku", {hideBG=true,bottomOfScreen=true})
-		mapFlagSet(mapFlagIndex.Narshe_Cliffs_BlockedBridge, true)
-		createObj(29)
-		objSetVisible(29, true)
-		sortObjects()
-		mapFlagSet(575, true)
-		objSetSolid(27, true)
-		objSetSolid(28, true)
-		setUserControl(true)
-	end}
+	startTimer{duration=240, timerIndex=0, endsBattle=true, cb=0x0cd52d}
 end
 
 --_0cd523:

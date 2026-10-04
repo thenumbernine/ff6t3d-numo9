@@ -442,6 +442,163 @@ _0c8d09=||do
 	)
 end
 
+timerAddrs[0x0c8a96]=||do
+	stopTimer(0)
+	mapFlagSet(316, true)
+	objSetScript(0, Return)
+	objSetScript(1, Return)
+	objSetScript(4, Return)
+	objSetScript(5, Return)
+	objSetScript(2, Return)
+	objSetScript(11, Return)
+	objSetScript(9, Return)
+	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true}
+	objSetVisible(49, false)
+	sortObjects()
+	fadeIn()
+	waitForFade()
+	dialog("\nThat evening, the banquet\nwith the Emperor took place.", {hideBG=true})
+	sleep(1/2)
+	mapFlagSet(1580, true)
+	mapFlagSet(460, true)
+	mapFlagSet(700, true)
+	playSong(46)
+	setMap{mapIndex=251, dir=0, pos={0x50, 0x19}, noFadeIn=true, useStartEvent=true}
+	updateParty()
+	fadeIn(4)
+	waitForFade()
+	objScript{objIndex=23, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 2)
+		objMoveDiag(objIndex, 1)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 2)
+		objMoveDiag(objIndex, 1)
+		objSetDir(objIndex, 1)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1/2)
+	dialog"TROOPER: This way, please."
+	objSetSolid(23, false)
+	objScript{objIndex=23, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 4)
+		objSetDir(objIndex, 2)
+		sleep(2/15)
+		objAction(objIndex, 25, true)
+	end}
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 3)
+		objMoveDiag(objIndex, 0)
+		objSetDir(objIndex, 0)
+	end}
+	SetPartyForCharFlag()
+	PartySetNotSolid()
+	objScript{objIndex=49, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=50, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 3, 1)
+		objMoveDiag(objIndex, 3)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 1)
+		objMoveDiag(objIndex, 0)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 3)
+		objMoveDiag(objIndex, 0)
+		objMove(objIndex, 3, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=23, block=true, cb=|objIndex|do
+		objMove(objIndex, 2, 6)
+		sleep(6/15)
+	end}
+	objSetVisible(23, false)
+	sortObjects()
+	objSetSolid(23, true)
+	PartySetSolid()
+	sleep(1/2)
+	setScreenLocked(true)
+	objScript{objIndex=22, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 3)
+	end}
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=50, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=51, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	objScript{objIndex=52, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+	end}
+	sleep(1/2)
+	dialog"CID: You can count me in as a Returner!"
+	sleep(1/2)
+	objScript{objIndex=22, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 2)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=50, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=51, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=52, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	sleep(1/2)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 1)
+		objMove(objIndex, 0, 5)
+	end}
+	sleep(1)
+	dialog"GESTAHL: Imagine!\nAll of us here together, sharing a meal! First we must have a toast!"
+	sleep(1/2)
+	dialog"[PROMPT] To the Empire…\n[PROMPT] To the Returners…\n[PROMPT] To our hometowns…"
+	return callForDialogResult(
+		||do
+			dialog"GESTAHL: Well then…\nTo the Empire!"
+			eventVars[0] += 2
+			_0c8bb7()
+			if not mapFlagGet(559) then return _0c8be3() end
+		end,
+		||do
+			dialog"GESTAHL: Well then…\nTo the Returners!"
+			eventVars[0] += 1
+			_0c8bb7()
+			if not mapFlagGet(559) then return _0c8be3() end
+		end,
+		||do
+			dialog"GESTAHL: Well then…\nTo our hometowns!"
+			eventVars[0] += 5
+			_0c8bb7()
+			if not mapFlagGet(559) then return _0c8be3() end
+		end
+	)
+end
+
 map250_touch4=map250_touch5:=map250_touch6:=map250_touch7:=||do
 	if not mapFlagGet(436) or mapFlagGet(437) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -606,6 +763,7 @@ map250_touch3=||do
 		end}
 	end
 end
+
 map250_touch0=||do
 	if not mapFlagGet(436) or not mapFlagGet(432) or mapFlagGet(124) then return end
 	PartySetNotSolid()
@@ -755,162 +913,7 @@ map250_touch0=||do
 	PartySetSolid()
 	mapFlagSet(124, true)
 	eventVars[0] = 0
-	startTimer{duration=14400, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=||do
-		stopTimer(0)
-		mapFlagSet(316, true)
-		objSetScript(0, Return)
-		objSetScript(1, Return)
-		objSetScript(4, Return)
-		objSetScript(5, Return)
-		objSetScript(2, Return)
-		objSetScript(11, Return)
-		objSetScript(9, Return)
-		setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true}
-		objSetVisible(49, false)
-		sortObjects()
-		fadeIn()
-		waitForFade()
-		dialog("\nThat evening, the banquet\nwith the Emperor took place.", {hideBG=true})
-		sleep(1/2)
-		mapFlagSet(1580, true)
-		mapFlagSet(460, true)
-		mapFlagSet(700, true)
-		playSong(46)
-		setMap{mapIndex=251, dir=0, pos={0x50, 0x19}, noFadeIn=true, useStartEvent=true}
-		updateParty()
-		fadeIn(4)
-		waitForFade()
-		objScript{objIndex=23, block=true, cb=|objIndex|do
-			objMove(objIndex, 1, 2)
-			objMoveDiag(objIndex, 1)
-			objMoveDiag(objIndex, 1)
-			objMove(objIndex, 1, 2)
-			objMoveDiag(objIndex, 1)
-			objSetDir(objIndex, 1)
-		end}
-		objScript{objIndex=49, block=true, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			objSetDir(objIndex, 3)
-		end}
-		sleep(1/2)
-		dialog"TROOPER: This way, please."
-		objSetSolid(23, false)
-		objScript{objIndex=23, block=true, cb=|objIndex|do
-			objMove(objIndex, 0, 4)
-			objSetDir(objIndex, 2)
-			sleep(2/15)
-			objAction(objIndex, 25, true)
-		end}
-		sleep(1/2)
-		objScript{objIndex=49, block=true, cb=|objIndex|do
-			objMove(objIndex, 0, 3)
-			objMoveDiag(objIndex, 0)
-			objSetDir(objIndex, 0)
-		end}
-		SetPartyForCharFlag()
-		PartySetNotSolid()
-		objScript{objIndex=49, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 0, 1)
-			objMove(objIndex, 3, 1)
-			objSetDir(objIndex, 0)
-		end}
-		objScript{objIndex=50, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 3, 1)
-			objMoveDiag(objIndex, 3)
-			objMove(objIndex, 3, 1)
-			objSetDir(objIndex, 0)
-		end}
-		objScript{objIndex=51, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 1, 1)
-			objMoveDiag(objIndex, 0)
-			objMove(objIndex, 3, 1)
-			objSetDir(objIndex, 0)
-		end}
-		objScript{objIndex=52, cb=|objIndex|do
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 1, 3)
-			objMoveDiag(objIndex, 0)
-			objMove(objIndex, 3, 1)
-			objSetDir(objIndex, 0)
-		end}
-		objScript{objIndex=23, block=true, cb=|objIndex|do
-			objMove(objIndex, 2, 6)
-			sleep(6/15)
-		end}
-		objSetVisible(23, false)
-		sortObjects()
-		objSetSolid(23, true)
-		PartySetSolid()
-		sleep(1/2)
-		setScreenLocked(true)
-		objScript{objIndex=22, block=true, cb=|objIndex|do
-			objMove(objIndex, 1, 3)
-		end}
-		sleep(1/2)
-		objScript{objIndex=49, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 3)
-		end}
-		objScript{objIndex=50, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 3)
-		end}
-		objScript{objIndex=51, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 3)
-		end}
-		objScript{objIndex=52, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 3)
-		end}
-		sleep(1/2)
-		dialog"CID: You can count me in as a Returner!"
-		sleep(1/2)
-		objScript{objIndex=22, block=true, cb=|objIndex|do
-			objMove(objIndex, 1, 2)
-			objSetDir(objIndex, 0)
-		end}
-		objScript{objIndex=49, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 0)
-		end}
-		objScript{objIndex=50, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 0)
-		end}
-		objScript{objIndex=51, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 0)
-		end}
-		objScript{objIndex=52, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 0)
-		end}
-		sleep(1/2)
-		objScript{objIndex=48, block=true, cb=|objIndex|do
-			objSetSpeed(objIndex, 1)
-			objMove(objIndex, 0, 5)
-		end}
-		sleep(1)
-		dialog"GESTAHL: Imagine!\nAll of us here together, sharing a meal! First we must have a toast!"
-		sleep(1/2)
-		dialog"[PROMPT] To the Empire…\n[PROMPT] To the Returners…\n[PROMPT] To our hometowns…"
-		return callForDialogResult(
-			||do
-				dialog"GESTAHL: Well then…\nTo the Empire!"
-				eventVars[0] += 2
-				_0c8bb7()
-				if not mapFlagGet(559) then return _0c8be3() end
-			end,
-			||do
-				dialog"GESTAHL: Well then…\nTo the Returners!"
-				eventVars[0] += 1
-				_0c8bb7()
-				if not mapFlagGet(559) then return _0c8be3() end
-			end,
-			||do
-				dialog"GESTAHL: Well then…\nTo our hometowns!"
-				eventVars[0] += 5
-				_0c8bb7()
-				if not mapFlagGet(559) then return _0c8be3() end
-			end
-		)
-	end}
+	startTimer{duration=14400, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=0x0c8a96}
 
 	if not mapFlagGet(496) then
 		objScript{objIndex=23, block=true, cb=|objIndex|do

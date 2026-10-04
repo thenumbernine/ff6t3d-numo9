@@ -51,6 +51,95 @@ _0a5a42=||do
 	dialog"Kefka, Gestahl…and the Statues are just ahead."
 end
 
+timerAddrs[0x0a5a0b]=||do
+	stopTimer(0)
+	-- 175: spit fire, sky armor x2 -or- 176: spit fire, sky armor
+	eventBattle{eventBattleOptionsIndex=126, background=37}
+	PostBattle()
+	fadeIn()
+end
+
+timerAddrs[0x0a59fa]=||do
+	stopTimer(0)
+	eventBattle{eventBattleOptionsIndex=126, background=37}
+	PostBattle()
+	fadeIn()
+	startTimer{duration=512, timerIndex=0, pauseInMenu=true, cb=0x0a5a0b}
+end
+
+timerAddrs[0x0a59b1]=||do
+	stopTimer(0)
+	eventBattle{eventBattleOptionsIndex=126, background=37}
+	PostBattle()
+	fadeIn()
+	sleep(3/4)
+	dialog"Something…\ncurious…approaches!!"
+	objScript{objIndex=23, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objMoveDiag(objIndex, 6)
+		objSetSpeed(objIndex, 0)
+		objMoveDiag(objIndex, 6)
+		objMove(objIndex, 2, 2)
+		objMoveDiag(objIndex, 2)
+		sleep(16/15)
+		objMoveDiag(objIndex, 6)
+		objSetSpeed(objIndex, 1)
+		objMoveDiag(objIndex, 6)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 1, 8)
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 1, 2)
+		objSetSpeed(objIndex, 1)
+		objMoveDiag(objIndex, 5)
+		objMoveDiag(objIndex, 6)
+		objMoveDiag(objIndex, 5)
+		objMoveDiag(objIndex, 5)
+		objSetSpeed(objIndex, 3)
+		objMoveDiag(objIndex, 0)
+		objSetSpeed(objIndex, 2)
+		objMoveDiag(objIndex, 0)
+		objMove(objIndex, 0, 1)
+	end}
+	objScript{objIndex=24, cb=|objIndex|do
+		sleep(240/15)
+		sleep(72/15)
+		objSetPos(objIndex, 28, 6)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 3, 2)
+		sleep(3/15)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 10)
+		objJumpHigh(objIndex)
+		objMoveDiag(objIndex, 8)
+		sleep(8/15)
+		objMove(objIndex, 0, 1)
+		objSetDir(objIndex, 3)
+		mapFlagSet(496, true)
+	end}
+	startTimer{duration=416, timerIndex=0, pauseInMenu=true, cb=0x0a59fa}
+end
+
+timerAddrs[0x0a59a0]=||do
+	stopTimer(0)
+	eventBattle{eventBattleOptionsIndex=126, background=37}
+	PostBattle()
+	fadeIn()
+	startTimer{duration=320, timerIndex=0, pauseInMenu=true, cb=0x0a59b1}
+end
+
+timerAddrs[0x0a598f]=||do
+	stopTimer(0)
+	eventBattle{eventBattleOptionsIndex=126, background=37}
+	PostBattle()
+	fadeIn()
+	startTimer{duration=384, timerIndex=0, pauseInMenu=true, cb=0x0a59a0}
+end
+
+timerAddrs[0x0a533f]=||do
+	eventVars[7] -= 1
+	startTimer{duration=64, timerIndex=0, pauseInMenu=true, cb=0x0a533f}
+end
+
 -- called from _0af579 ("find the floating continent?")
 _0a583a=||do
 	if mapFlagGet(160) then
@@ -288,81 +377,7 @@ _0a583a=||do
 		until false
 	end}
 	mapFlagSet(160, true)
-	startTimer{duration=256, timerIndex=0, pauseInMenu=true, cb=||do
-		stopTimer(0)
-		eventBattle{eventBattleOptionsIndex=126, background=37}
-		PostBattle()
-		fadeIn()
-		startTimer{duration=384, timerIndex=0, pauseInMenu=true, cb=||do
-			stopTimer(0)
-			eventBattle{eventBattleOptionsIndex=126, background=37}
-			PostBattle()
-			fadeIn()
-			startTimer{duration=320, timerIndex=0, pauseInMenu=true, cb=||do
-				stopTimer(0)
-				eventBattle{eventBattleOptionsIndex=126, background=37}
-				PostBattle()
-				fadeIn()
-				sleep(3/4)
-				dialog"Something…\ncurious…approaches!!"
-				objScript{objIndex=23, cb=|objIndex|do
-					objDisableAnimation(objIndex)
-					objMoveDiag(objIndex, 6)
-					objSetSpeed(objIndex, 0)
-					objMoveDiag(objIndex, 6)
-					objMove(objIndex, 2, 2)
-					objMoveDiag(objIndex, 2)
-					sleep(16/15)
-					objMoveDiag(objIndex, 6)
-					objSetSpeed(objIndex, 1)
-					objMoveDiag(objIndex, 6)
-					objMoveDiag(objIndex, 1)
-					objMove(objIndex, 1, 8)
-					objSetSpeed(objIndex, 4)
-					objMove(objIndex, 1, 2)
-					objSetSpeed(objIndex, 1)
-					objMoveDiag(objIndex, 5)
-					objMoveDiag(objIndex, 6)
-					objMoveDiag(objIndex, 5)
-					objMoveDiag(objIndex, 5)
-					objSetSpeed(objIndex, 3)
-					objMoveDiag(objIndex, 0)
-					objSetSpeed(objIndex, 2)
-					objMoveDiag(objIndex, 0)
-					objMove(objIndex, 0, 1)
-				end}
-				objScript{objIndex=24, cb=|objIndex|do
-					sleep(240/15)
-					sleep(72/15)
-					objSetPos(objIndex, 28, 6)
-					objJumpHigh(objIndex)
-					objMove(objIndex, 3, 2)
-					sleep(3/15)
-					objJumpHigh(objIndex)
-					objMoveDiag(objIndex, 10)
-					objJumpHigh(objIndex)
-					objMoveDiag(objIndex, 8)
-					sleep(8/15)
-					objMove(objIndex, 0, 1)
-					objSetDir(objIndex, 3)
-					mapFlagSet(496, true)
-				end}
-				startTimer{duration=416, timerIndex=0, pauseInMenu=true, cb=||do
-					stopTimer(0)
-					eventBattle{eventBattleOptionsIndex=126, background=37}
-					PostBattle()
-					fadeIn()
-					startTimer{duration=512, timerIndex=0, pauseInMenu=true, cb=||do
-						stopTimer(0)
-						-- 175: spit fire, sky armor x2 -or- 176: spit fire, sky armor
-						eventBattle{eventBattleOptionsIndex=126, background=37}
-						PostBattle()
-						fadeIn()
-					end}
-				end}
-			end}
-		end}
-	end}
+	startTimer{duration=256, timerIndex=0, pauseInMenu=true, cb=0x0a598f}
 end
 
 -- called by map393_touch15, map394_touch19
@@ -1489,14 +1504,7 @@ _0a48d6=||do
 	mapFlagSet(1266, false)
 	mapFlagSet(1170, true)
 
-	-- this function is cutscene from floating continent to solitary island.
-	-- if timer is only set here then does that mean timers are saved in save file?
-	local _0a533f
-	_0a533f=||do
-		eventVars[7] -= 1
-		startTimer{duration=64, timerIndex=0, pauseInMenu=true, cb=assert(_0a533f)}
-	end
-	startTimer{duration=64, timerIndex=0, pauseInMenu=true, cb=assert(_0a533f)}
+	startTimer{duration=64, timerIndex=0, pauseInMenu=true, cb=0x0a533f}
 end
 
 -- 394, 358

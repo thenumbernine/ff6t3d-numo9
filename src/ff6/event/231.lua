@@ -2,6 +2,12 @@ return |env|do setfenv(1, env)
 ---------------- map231_ ----------------
 -- Opera House: Theater (WoR)
 
+timerAddrs[0x0aba09]=||do
+	fadeOut()
+	waitForFade()
+	return _0aba0b()
+end
+
 map231_npc24 = assert(map219_npc8)
 map231_npc23 = assert(_0aae11)
 
@@ -487,11 +493,7 @@ map231_npc17=||do
 	mapFlagSet(272, true)
 	mapFlagSet(698, true)
 	mapFlagSet(700, true)
-	startTimer{duration=18000, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=||do
-		fadeOut()
-		waitForFade()
-		return _0aba0b()
-	end}
+	startTimer{duration=18000, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=0x0aba09}
 end
 
 -- also map233_start

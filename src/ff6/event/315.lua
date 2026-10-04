@@ -248,12 +248,19 @@ map315_start=||do
 	end
 end
 
+-- hmm not working for first party...
 map315_touch0=||do
 	setCharSwitchFlags(0xe4)
-	if not mapFlagGet(417) or mapFlagGet(674) then
+	if not mapFlagGet(417)
+	or mapFlagGet(674)
+	then
 		--_0c2717
 		setCharSwitchFlags(0xe4)
-		if not mapFlagGet(418) or mapFlagGet(678) then return end
+		if not mapFlagGet(418)
+		or mapFlagGet(678)
+		then
+			return
+		end
 		mapFlagSet(678, true)
 	else
 		mapFlagSet(674, true)

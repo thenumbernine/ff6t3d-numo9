@@ -41,7 +41,7 @@ scene.startClient = |:, client, loaded|do
 		client.armies = table()
 
 		-- also make parties.
-		for i=1,gameState.maxArmies+1 do
+		for i=1,gameState.maxArmies+2 do
 			local Army = require 'army'
 			local army = Army{
 				client = client,
@@ -89,7 +89,7 @@ assert.eq(army.client, client)
 			standPos = vec3(0, 0, -1),
 			hidden = true,
 			anim = anims.imp,
-			army = client.armies![gameState.maxArmies+1],
+			army = client.armies![gameState.viewArmyIndex],
 		}
 		assert.eq(gameState.view, client.ents[17])
 
@@ -104,7 +104,7 @@ assert.eq(army.client, client)
 			standPos = vec3(0, 0, -1),
 			hidden = true,
 			anim = anims.blackjack,
-			army = client.armies![gameState.maxArmies+1],
+			army = client.armies![gameState.airshipArmyIndex],
 		}
 		assert.eq(gameState.airship, client.ents[18])
 
@@ -168,7 +168,8 @@ print('stage', client.stage.name)
 			army.hidden = army ~= client.army
 			army.noSplitting = true
 			local entMax = partyIndex <= gameState.maxArmies and 4		-- parties
-				or partyIndex == gameState.maxArmies+1 and 1			-- view
+				or partyIndex == gameState.viewArmyIndex and 1			-- view
+				or partyIndex == gameState.airshipArmyIndex and 1			-- airship
 				or 0
 			-- remove 'false' padding past the entMax, to preserve padding in usable armies
 			for i=#army.ents,entMax+1,-1 do
@@ -180,15 +181,12 @@ print('stage', client.stage.name)
 			end
 		end
 
-		for i=#client.armies,1,-1 do
-			if #client.armies[i].ents == 0 then
-				client.armies:remove(i)
-			else
-				break
-			end
+		for i=#client.armies,gameState.maxArmies+3,-1 do
+			assert.len(client.armies[i].ents, 0)
+			client.armies:remove(i)
 		end
 
-		assert.len(client.armies, gameState.maxArmies+1)
+		assert.len(client.armies, gameState.maxArmies+2)
 
 		-- should we run the loaded map thread?
 		-- yes but only if we entered the map using a 'run start script' flag, right?
@@ -200,8 +198,10 @@ end
 
 		gameState.view = client.ents![17]
 		gameState.view.hidden = true
+		client.armies[gameState.viewArmyIndex]:addEnt(gameState.view)
 
 		gameState.airship = client.ents[18]
+		client.armies[gameState.airshipArmyIndex]:addEnt(gameState.airship)
 
 		eventEnv.fadeAmount = 0
 		eventEnv.fadeThread = nil
@@ -238,7 +238,7 @@ print('load found & running '..startFuncName)
 			standPos = vec3(0, 0, -1),
 			hidden = true,
 			anim = anims.airship,
-			army = client.armies![gameState.maxArmies+1],
+			army = client.armies![gameState.airshipArmyIndex],
 		}
 		assert.eq(gameState.airship, client.ents[18])
 	end

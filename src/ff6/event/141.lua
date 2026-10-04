@@ -2,6 +2,29 @@ return |env|do setfenv(1, env)
 ---------------- map141_ ----------------
 -- Phantom Train: Exterior (Front Cars)
 
+timerAddrs[0x0bbea3]=||do
+	fadeOut(4)
+	waitForFade()
+	setUserControl(false)
+	charSetParty(2, 1)
+	if mapFlagGet(397) then
+		--_0bbee5
+		mapFlagSet(1527, false)
+		charSetParty(3, 1)
+		mapFlagSet(397, false)
+	end
+
+	--_0bbeb0
+	_0b6a37()
+	PartyHideAllExceptLeaderAndGiveUserControl()
+	setUserControl(false)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	setMap{mapIndex=0, dir=2, pos={0xb2, 0x5d}, async=true}
+	endScript()
+end
+
 -- also map146_touch9, map149_touch0, map149_touch1, map149_touch2, map153_touch5:
 map141_touch0=||do
 	if mapFlagGet(164) or mapFlagGet(437) then return end
@@ -1022,28 +1045,7 @@ map141_touch7=map141_touch8:=||do
 	end}
 	fadeIn(4)
 	waitForFade()
-	startTimer{duration=1200, timerIndex=0, cb=||do
-		fadeOut(4)
-		waitForFade()
-		setUserControl(false)
-		charSetParty(2, 1)
-		if mapFlagGet(397) then
-			--_0bbee5
-			mapFlagSet(1527, false)
-			charSetParty(3, 1)
-			mapFlagSet(397, false)
-		end
-
-		--_0bbeb0
-		_0b6a37()
-		PartyHideAllExceptLeaderAndGiveUserControl()
-		setUserControl(false)
-		objScript{objIndex=49, block=true, cb=|objIndex|do
-			objSetDir(objIndex, 2)
-		end}
-		setMap{mapIndex=0, dir=2, pos={0xb2, 0x5d}, async=true}
-		endScript()
-	end}
+	startTimer{duration=1200, timerIndex=0, cb=0x0bbea3}
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objAction(objIndex, 34, false)
 	end}

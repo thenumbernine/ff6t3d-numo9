@@ -10,8 +10,7 @@ local _0b7e36=||do
 	refreshMapLayerChanges()
 end
 
-local _0b812c
-_0b812c=||do
+local _0b812c=||do
 	shakeScreen(251)
 	objScript{objIndex=49, cb=|objIndex|do
 		changeLayerPriority(3)
@@ -22,48 +21,50 @@ _0b812c=||do
 	playSound(187)
 	shakeScreen(248)
 	_0b6a37()	-- commmon
-	startTimer{duration=256, timerIndex=0, pauseInMenu=true, cb=||do
-		setUserControl(false)
-		shakeScreen(251)
-		scrollBackgroundLayer{layer=2, hscroll=0, vscroll=-128}
-		if not mapFlagGet(497) or mapFlagGet(437) then
-			--_0b8170
-			sleep(1/4)
-			objScript{objIndex=49, cb=|objIndex|do
-				changeLayerPriority(2)
-				objAction(objIndex, 9, false)
-			end}
-			scrollBackgroundLayer{layer=2, hscroll=0, vscroll=0}
-			playSound(187)
-			objWaitFor(49)
-			sleep(1/2)
-			shakeScreen(248)
-			sleep(6/4)
-			if not mapFlagGet(295) then return _0b812c() end
-		elseif not mapFlagGet(497) or mapFlagGet(447) then
-			--_0b818a
-			sleep(1/4)
-			objScript{objIndex=49, cb=|objIndex|do
-				objAction(objIndex, 9, false)
-			end}
-			scrollBackgroundLayer{layer=2, hscroll=0, vscroll=0}
-			playSound(187)
-			objWaitFor(49)
-			sleep(1/2)
-			shakeScreen(248)
-			sleep(6/4)
-			if not mapFlagGet(295) then return _0b812c() end
-		else
-			sleep(1/4)
-			scrollBackgroundLayer{layer=2, hscroll=0, vscroll=0}
-			playSound(187)
-			shakeScreen(248)
-			sleep(1)
-			fadeOut(1)
-			waitForFade()
-			GameOver()
-		end
-	end}
+	startTimer{duration=256, timerIndex=0, pauseInMenu=true, cb=0x0b8149}
+end
+
+timerAddrs[0x0b8149]=||do
+	setUserControl(false)
+	shakeScreen(251)
+	scrollBackgroundLayer{layer=2, hscroll=0, vscroll=-128}
+	if not mapFlagGet(497) or mapFlagGet(437) then
+		--_0b8170
+		sleep(1/4)
+		objScript{objIndex=49, cb=|objIndex|do
+			changeLayerPriority(2)
+			objAction(objIndex, 9, false)
+		end}
+		scrollBackgroundLayer{layer=2, hscroll=0, vscroll=0}
+		playSound(187)
+		objWaitFor(49)
+		sleep(1/2)
+		shakeScreen(248)
+		sleep(6/4)
+		if not mapFlagGet(295) then return _0b812c() end
+	elseif not mapFlagGet(497) or mapFlagGet(447) then
+		--_0b818a
+		sleep(1/4)
+		objScript{objIndex=49, cb=|objIndex|do
+			objAction(objIndex, 9, false)
+		end}
+		scrollBackgroundLayer{layer=2, hscroll=0, vscroll=0}
+		playSound(187)
+		objWaitFor(49)
+		sleep(1/2)
+		shakeScreen(248)
+		sleep(6/4)
+		if not mapFlagGet(295) then return _0b812c() end
+	else
+		sleep(1/4)
+		scrollBackgroundLayer{layer=2, hscroll=0, vscroll=0}
+		playSound(187)
+		shakeScreen(248)
+		sleep(1)
+		fadeOut(1)
+		waitForFade()
+		GameOver()
+	end
 end
 
 -- 280 only
