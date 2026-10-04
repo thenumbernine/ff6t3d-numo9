@@ -484,8 +484,8 @@ require 'ff6.event.phoenix-cave'(env)
 require 'ff6.event.318'(env)	-- Phoenix Cave: Entrance
 require 'ff6.event.315'(env)	-- Phoenix Cave: Upstairs
 require 'ff6.event.313'(env)	-- Phoenix Cave: Downstairs
--- (no scripts) require 'ff6.event.316'(env)	-- Phoenix Cave: Upstairs (?)
--- (no scripts) require 'ff6.event.314'(env)	-- Phoenix Cave: Downstairs (?)
+-- (no scripts) require 'ff6.event.316'(env)	-- Phoenix Cave: Upstairs (Unused)
+-- (no scripts) require 'ff6.event.314'(env)	-- Phoenix Cave: Downstairs (Unused)
 
 -- gogo
 require 'ff6.event.276'(env)	-- Gogo's Cave: First 3 Rooms

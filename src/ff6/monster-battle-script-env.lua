@@ -107,6 +107,10 @@ wasHitByElement = |elementFlags|do
 	print'TODO wasHitByElement'
 end
 
+anim = |a,b,c|do
+	-- idk
+end
+
 -- TODO use this for the next doAttack...
 -- notice Whelk, sets target to 'nothing' before 'Mega Volt' and it hits either all or one random party member...
 local nextAttackTargets

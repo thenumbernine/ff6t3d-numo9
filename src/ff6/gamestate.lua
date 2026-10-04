@@ -892,6 +892,11 @@ print('setMap mapIndex='..tostring(mapIndex)
 
 		client.army:moveToStage(newStage, yFlippedDestStandPos)
 		client.armies[viewArmyIndex]:moveToStage(newStage, yFlippedDestStandPos)
+
+		-- if it's a scripted map change then we want to move over all parties?
+		-- or wait nah?
+		-- some scripted map changes in Phoenix Cave did want only active party to change map (like fall through floor)
+		-- other times, non-party members needed to change map (finding Locke / going to Kohlingen)
 	else
 		local leader = client.army.leader
 		leader:setStandPos(yFlippedDestStandPos:unpack())

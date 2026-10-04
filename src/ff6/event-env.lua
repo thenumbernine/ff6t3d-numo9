@@ -282,7 +282,7 @@ takeGP = |gp|do
 	end
 end
 
-giveItem = |item|do
+local itemForArg = |item|do
 	local Item = require 'item'
 	if Item:isa(item) then
 	elseif type(item) == 'number' then
@@ -295,9 +295,11 @@ giveItem = |item|do
 	else
 		error("idk how to giveItem "..tostring(item))
 	end
-	-- TODO which army to add items to?
-	gameState.client:addItem(item)
+	return item
 end
+
+giveItem = |item| gameState.client:addItem(itemForArg(item))
+takeItem = |item| gameState.client:removeItem(itemForArg(item))
 
 giveEsper = |esperIndex|do
 	esperIndex -= 54	-- because in-script they are +54 idk why

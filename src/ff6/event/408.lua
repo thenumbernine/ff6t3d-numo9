@@ -80,6 +80,7 @@ map408_npc0=map408_npc2:=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 end
 map408_npc1=||do
+	-- 200 must be set externally somewhere... not in script...
 	if not mapFlagGet(200) or mapFlagGet(733) then return end
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=49, block=true, cb=|objIndex|do

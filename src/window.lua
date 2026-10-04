@@ -135,7 +135,7 @@ Window.update = |:|do
 		then
 			-- already +1 since border offsets by 1
 			local lineIndex = math.floor(y / 8 - self.pos.y)
-			lineIndex += 1 -- why?
+			lineIndex += self.firstLine
 			while lineIndex > 1
 			and self.lines[lineIndex]
 			and self.lines[lineIndex].cantSelect
