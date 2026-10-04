@@ -890,15 +890,8 @@ print('setMap mapIndex='..tostring(mapIndex)
 		mapFlagSet(437, false, true)
 		mapFlagSet(439, false, true)
 
-		for i=1,16 do
-			local ch = client.ents[i]
-			ch:setStandPos(yFlippedDestStandPos:unpack())
-			ch.lastStandPos:set(yFlippedDestStandPos:unpack())
-			ch:moveToStage(newStage)
-		end
-
-		client.army:moveToStage(newStage)
-		client.armies[viewArmyIndex]:moveToStage(newStage)
+		client.army:moveToStage(newStage, yFlippedDestStandPos)
+		client.armies[viewArmyIndex]:moveToStage(newStage, yFlippedDestStandPos)
 	else
 		local leader = client.army.leader
 		leader:setStandPos(yFlippedDestStandPos:unpack())

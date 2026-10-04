@@ -446,7 +446,15 @@ Client.update = |:|do
 				if not army.hidden	-- skip armies with .hidden
 				and #army.ents:filteri(|e| e) > 0	-- skip empty armies
 				then
+
 					self.army = army
+					-- TODO need a client refresh lead-army check
+					-- for when the army is in a dif stage...
+					client.stage = army?.leader?.stage or client.stage
+					client:refreshStage(client.stage)
+					local gameState = require 'ff6.gamestate'
+					gameState.initStagePalette()
+
 					-- let non-leaders follow.  this might mess up scripts, but meh:
 					for _,e in ipairs(army.ents) do
 						if e then e.hidden = false end

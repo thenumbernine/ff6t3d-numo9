@@ -10,7 +10,7 @@ map251_npc6=||do
 end
 
 -- why is the timer callback set to Return? hmm...
-timerAddrs[0x0a5eb3] = Assert(Return)
+timerAddrs[0x0a5eb3] = assert(Return)
 
 map251_npc2=map251_npc3:=map251_npc4:=map251_npc5:=||do
 	local _0c8a92=||do
