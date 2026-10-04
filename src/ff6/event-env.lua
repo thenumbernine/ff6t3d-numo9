@@ -351,21 +351,22 @@ showPortraitForCharacter = |charIndex|print('showPortraitForCharacter', charInde
 
 setCharSwitchFlags=|cond|do
 	print('setCharSwitchFlags', cond)
+	local client = gameState.client
 	for i=0,15 do
 		mapFlagSet(mapFlagIndex.charSwitchFlags+i, false, true)
 	end
 	if cond == 0xde then
 	--0xde = all characters in the current active party.
-		for _,ch in ipairs(gameState.client.army.ents) do
+		for _,ch in ipairs(client.army.ents) do
 			if ch then
-				local charIndex = gameState.client.ents:findi(ch)-1
+				local charIndex = client.ents:findi(ch)-1
 				mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
 			end
 		end
 	elseif cond == 0xdf then
 	--0xdf = all characters that are currently active objects.
 		for i=0,15 do
-			mapFlagSet(mapFlagIndex.charSwitchFlags+i, not gameState.client.ents[1+i]?.scriptDeleted, true)
+			mapFlagSet(mapFlagIndex.charSwitchFlags+i, not client.ents[1+i]?.scriptDeleted, true)
 		end
 	elseif cond == 0xe0 then
 	--0xe0 = all initialied characters (name, properties, etc)
@@ -379,9 +380,9 @@ setCharSwitchFlags=|cond|do
 		end
 	elseif cond == 0xe2 then
 	--0xe2 = the topmost character in the party (/ leader)
-		for _,ch in ipairs(gameState.client.army.ents) do
+		for _,ch in ipairs(client.army.ents) do
 			if ch then
-				local charIndex = gameState.client.ents:findi(ch)-1
+				local charIndex = client.ents:findi(ch)-1
 				mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
 				break
 			end
@@ -389,18 +390,20 @@ setCharSwitchFlags=|cond|do
 	elseif cond == 0xe3 then
 	--0xe3 = all characters in all parties
 		for i=1,gameState.maxArmies do
-			for _,ch in ipairs(gameState.client.ents[i]) do
+			for _,ch in ipairs(client.armies[i].ents) do
 				if ch then
-					local charIndex = gameState.client.ents:findi(ch)-1
+					local charIndex = client.ents:findi(ch)-1
 					mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
 				end
 			end
 		end
 	elseif cond == 0xe4 then
 	--0xe4 = "sets a switch for the current active party index"
-	-- looks like 416-431 are referenced after
-	-- and 708-719 are referenced after
-	-- party #1-3 flag #0-3
+		local armyIndex = client.armies:findi(client.army) or 1
+		mapFlagSet(mapFlagIndex.charSwitchFlags+armyIndex-1, true, true)
+		-- looks like 416-431 are referenced after
+		-- and 708-719 are referenced after
+		-- party #1-3 flag #0-2
 		error("idk and not yet?")
 	else
 		error("setCharSwitchFlags unknown cond "..cond)

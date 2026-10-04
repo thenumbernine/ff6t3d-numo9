@@ -1,4 +1,5 @@
 local Lights = require 'numo9.lights'
+local getScreenSize = require 'numo9.screen'.getScreenSize
 local ClientAbs = require 'clientabs'
 local View = require 'view'
 local Threads = require 'ext.threads'
@@ -921,6 +922,13 @@ Client.render = |:|do
 		if win.draw then
 			win:draw()
 		end
+	end
+	if #winstack > 0 then
+		local mx, my = mouse()
+		local sx, sy = getScreenSize()
+		local x = mx / sx * UI.size.x
+		local y = my / sy * UI.size.y
+		text('\132', 8 * x, 8 * y, colors.white, colors.clear)
 	end
 --]]
 

@@ -1,6 +1,7 @@
 local class = require 'ext.class'
 local vec2 = require 'vec.vec2'
 local box2 = require 'vec.box2'
+local getScreenSize = require 'numo9.screen'.getScreenSize
 local colors = require 'util'.colors
 
 -- I'm writing and reading .size and .bbox to this between main.lua and window.lua ...
@@ -110,9 +111,46 @@ Window.setLines = |:,lines|do
 	end
 end
 
+local mousePosAddr = ramaddr'mousePos'
+local lastMousePosAddr = ramaddr'lastMousePos'
 Window.update = |:|do
 	if self.hidden then return end
 	if self.noInteraction then return end
+
+	--[[
+	if mouse press then
+	set line according to xy
+	and then do an 'ok'
+	(no cancel?  right-click?)
+	--]]
+	-- only reselect upon movement
+	local mx, my = peekw(mousePosAddr), peekw(mousePosAddr+2)
+	local lmx, lmy = peekw(lastMousePosAddr), peekw(lastMousePosAddr+2)
+	if not (mx == lmx and my == lmy) then
+		local sx, sy = getScreenSize()
+		local x = mx / sx * ui.size.x * 8
+		local y = my / sy * ui.size.y * 8
+		if (self.pos.x + 1) * 8 <= x and x < (self.pos.x + self.size.x - 1) * 8
+		and (self.pos.y + 1) * 8 <= y and y < (self.pos.y + self.size.y - 1) * 8
+		then
+			-- already +1 since border offsets by 1
+			local lineIndex = math.floor(y / 8 - self.pos.y)
+			lineIndex += 1 -- why?
+			while lineIndex > 1
+			and self.lines[lineIndex]
+			and self.lines[lineIndex].cantSelect
+			do
+				lineIndex -= 1
+			end
+			self.currentLine = self.lines[lineIndex] and self.selectableLines:findi(self.lines[lineIndex]) or 1
+			self:moveCursor(0)
+		end
+	end
+	if keyp'mouse_left' then
+		self:ok()
+	elseif keyp'mouse_right' then
+		self:cancel()
+	end
 
 	-- TODO what should page-up / page-down be?
 	-- note that I've already got l/r for rotate camera and l2/r2 for switch party ...
