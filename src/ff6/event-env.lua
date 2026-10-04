@@ -399,12 +399,11 @@ setCharSwitchFlags=|cond|do
 		end
 	elseif cond == 0xe4 then
 	--0xe4 = "sets a switch for the current active party index"
-		local armyIndex = client.armies:findi(client.army) or 1
-		mapFlagSet(mapFlagIndex.charSwitchFlags+armyIndex-1, true, true)
 		-- looks like 416-431 are referenced after
 		-- and 708-719 are referenced after
 		-- party #1-3 flag #0-2
-		error("idk and not yet?")
+		local armyIndex = client.armies:findi(client.army) or 1
+		mapFlagSet(mapFlagIndex.charSwitchFlags+armyIndex-1, true, true)
 	else
 		error("setCharSwitchFlags unknown cond "..cond)
 	end

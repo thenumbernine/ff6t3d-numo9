@@ -443,8 +443,9 @@ Client.update = |:|do
 			for try=1,#self.armies do
 				armyIndex = (armyIndex-1 + pm) % #self.armies + 1
 				local army = self.armies[armyIndex]
-				-- armies with .hidden will be skipped
-				if not army.hidden then
+				if not army.hidden	-- skip armies with .hidden
+				and #army.ents:filteri(|e| e) > 0	-- skip empty armies
+				then
 					self.army = army
 					-- let non-leaders follow.  this might mess up scripts, but meh:
 					for _,e in ipairs(army.ents) do
