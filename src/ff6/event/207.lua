@@ -46,7 +46,7 @@ local _0b4987=||do
 	mapFlagSet(510, false)
 	startTimer{duration=160, timerIndex=1, cb=0x0b49ab}
 end
-timerAddrs[0x0b4987] = 0b4987
+timerAddrs[0x0b4987] = assert(_0b4987)
 
 -- map207 only
 local _0b49cf=||do
