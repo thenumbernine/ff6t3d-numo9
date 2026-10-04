@@ -75,9 +75,32 @@ do
 
 	-- one of these adds the character to the party mid-battle ...
 	-- flag 0x80 means remove from battle
-	battleEventEnv.addCharTarget = |target|do end
+	battleEventEnv.addCharTarget = |charIndex|do
+		local remove = 0 ~= 0x80 & charIndex
+		charIndex &= 0x7f
+		local client = gameState.client
+		local ch = client.ents![1+charIndex]
+		local battle = ctx()!.battle
+		if remove then
+			battle:removeEnt(ch)
+			-- fully fully remove?
+			--eventEnv.charSetParty(charIndex, 0)
+		else
+			local army = select(2, battle.armies:findi(nil, |army| army.client == client))
+			assert(army, "tried to battleEvent addCharTarget when there's no client army in the battle...")
+			local armyIndex = client.armies:findi(army)
+			-- TODO this only allows 4
+			-- what about gau when you have a full party?
+			-- it might bump an ent but battle.ents keeps it?
+			battle.ents:insert(ch)
+			-- needs its own party in battle right?
+			-- add as current party?
+			--eventEnv.charSetParty(charIndex, armyIndex)
+	end
+
 	-- flag 0x80 means hide from battle menu
-	battleEventEnv.showCharMenu = |target|do end
+	battleEventEnv.showCharMenu = |charIndex|do
+	end
 	-- BUT NOTICE TODO - this adds to battle-party, not necessarily map-party (right?)
 
 	battleEventEnv.endScript = ||do

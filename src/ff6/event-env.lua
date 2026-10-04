@@ -670,6 +670,7 @@ objSetPal = |objIndex, palIndex|do
 print('objSetPal', objIndex, palIndex)
 	local obj = getObj(objIndex)
 	if not obj then return end
+	obj.palette = paletteBlobIndexForName.map_dynamic
 	obj.paletteOffset = ((palIndex & 0x7) + 8) << 4
 end
 
