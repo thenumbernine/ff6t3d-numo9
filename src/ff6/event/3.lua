@@ -40,7 +40,7 @@ _0a5d94=||do
 	end}
 end
 
-TentAnimationWorld=map3_touch0:=||do
+map3_touch0=||do
 	mapFlagSet(450, false)
 	playSong(184)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -60,6 +60,7 @@ TentAnimationWorld=map3_touch0:=||do
 	setMap{mapIndex=510, zUpper=true, dir=2, pos={0x00, 0x00}}
 	endScript()
 end
+TentAnimationWorld = assert(map3_touch0)
 
 map3_touch1=||do
 	setMap{mapIndex=10, zUpper=true, dir=3, pos={0x10, 0x06}, noFadeIn=true}

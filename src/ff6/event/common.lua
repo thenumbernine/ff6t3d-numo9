@@ -1193,4 +1193,75 @@ _0c9ad5=||do
 	end
 end
 
+Chest_Item=||do
+	dialog"\n[TAB 5]Received “[ITEM]”![END]"
+end
+Chest_Spell=||do
+	dialog"\n[TAB 5]Learned “[SPELL]”![END]"
+end
+Chest_GP=||do
+	dialog"\n[TAB 5]Found [GP] GP![END]"
+end
+Chest_Empty=||do
+	dialog"\n[TAB 13]Empty![END]"
+end
+Chest_Monster=||do
+	dialog"\n[TAB 5]Monster-in-a-box! [KEYPRESS 4][KEYPRESS][END]U"
+	_0b0e1c()
+	monsterInABoxBattle()
+	PostBattle()
+	updateParty()
+	fadeIn()
+end
+
+RandomBattle=||do
+	objScript{objIndex=50, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+	objScript{objIndex=51, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+	objScript{objIndex=52, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+	randomBattle()
+	if not battleFlagGet(64) then
+		GameOver()
+	end
+	updateParty()
+end
+
+-- not sure were to put this
+-- (TentAnimationWorld = map3_touch0)
+TentAnimation=||do
+	fadeIn()
+	fadeOutSong(48)
+	objScript{objIndex=49, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+		sleep(6/15)
+		objAction(objIndex, 39, false)
+	end}
+	playSong(184)
+	_0acfbd()
+	waitForSPC(3)
+	fadeInPrevSong(16)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+	end}
+	sleep(1)
+	for i=1,3 do _0ac7fe() end
+end
+Tent=||do
+	TentAnimation()
+end
+
+WorldTent=||do	-- worldScript
+	fadeOut()
+	sleep(2/60)
+	setMap{mapIndex=3, setParentMap=true, zUpper=true, dir=0, pos={0x08, 0x08}}
+end
+
 end	-- setfenv

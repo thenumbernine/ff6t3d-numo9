@@ -63,7 +63,7 @@ local _0a0456=||do
 	_0a0469()
 end
 
-DoomGaze=map17_touch2:=||do
+map17_touch2=||do
 	createObj(18)
 	objSetVisible(18, true)
 	sortObjects()
@@ -511,5 +511,21 @@ PhoenixCave=map17_touch1:=||do
 
 	mapFlagSet(703, true)
 end
+
+-- not sure where to put these right now...
+EnterKefkasTower=||do	-- vehicle-script
+	vehicleMove(32, 64)
+	setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x0f, 0x08}}
+end
+EnterPhoenixCave=||do	-- worldScript
+	setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x10, 0x08}}
+end
+EnterGogosLair=||do	-- worldScript
+	setMap{mapIndex=276, setParentMap=true, zUpper=true, dir=0, pos={0x0a, 0x0c}, useStartEvent=true}
+end
+DoomGazeDefeated=||do	-- worldScript
+	setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x11, 0x08}, vehicle=1}
+end
+DoomGaze = assert(map17_touch2)
 
 end	-- setfenv

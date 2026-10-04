@@ -358,7 +358,7 @@ setCharSwitchFlags=|cond|do
 	--0xde = all characters in the current active party.
 		for _,ch in ipairs(gameState.client.army.ents) do
 			if ch then
-				local charIndex = gameState.client.ents:find(ch)-1
+				local charIndex = gameState.client.ents:findi(ch)-1
 				mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
 			end
 		end
@@ -381,7 +381,7 @@ setCharSwitchFlags=|cond|do
 	--0xe2 = the topmost character in the party (/ leader)
 		for _,ch in ipairs(gameState.client.army.ents) do
 			if ch then
-				local charIndex = gameState.client.ents:find(ch)-1
+				local charIndex = gameState.client.ents:findi(ch)-1
 				mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
 				break
 			end
@@ -391,9 +391,8 @@ setCharSwitchFlags=|cond|do
 		for i=1,gameState.maxArmies do
 			for _,ch in ipairs(gameState.client.ents[i]) do
 				if ch then
-					local charIndex = gameState.client.ents:find(ch)-1
+					local charIndex = gameState.client.ents:findi(ch)-1
 					mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
-					break
 				end
 			end
 		end

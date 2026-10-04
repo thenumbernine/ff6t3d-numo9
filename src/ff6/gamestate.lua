@@ -88,7 +88,6 @@ mapFlagIndex = {
 	WoBFigaroCastleIsEast = 267,		-- aka next to Narshe
 	WoBFigaroCastleIsWest = 268,		-- aka next to Kohlingen
 
-	partyCount = 292,
 	partyCount_notEmpty = 292,
 	partyCount_bit1 = 293,
 	partyCount_bit0 = 294,
@@ -118,7 +117,7 @@ mapFlagIndex = {
 
 	--379 searching for Gau's shiny treasure touch3
 
-	charSwitchFlags = 416,		-- 16 flags, 416-431 - used in charSwitch() based on which characters are present
+	-- 16 flags, 416-431 - used in charSwitch() based on which characters are present
 	charSwitch_terra = 416,
 	charSwitch_locke = 417,
 	charSwitch_cyan = 418,
@@ -136,7 +135,7 @@ mapFlagIndex = {
 	charSwitch_char15 = 430,
 	charSwitch_char16 = 431,
 
-	partyDir = 432,				-- 4 flags, 432-435
+	-- 4 flags, 432-435
 	partyDirUp = 432,
 	partyDirRight = 433,
 	partyDirDown = 434,
@@ -156,7 +155,7 @@ mapFlagIndex = {
 	enablePartySwitching = 462,
 	mapEventRunning = 463,
 
-	rareItem = 464,				-- 28 flags, 464-491 (484- are unused)
+	-- 28 flags, 464-491 (484- are unused)
 	rareItem_cider = 464,
 	rareItem_oldClockKey = 465,
 	rareItem_yummyFish = 466,
@@ -217,7 +216,7 @@ mapFlagIndex = {
 	AncientCastle_PressedSwitch = 734,
 	AncientCastle_Flashback = 735,
 
-	charInitFlags = 736,		-- 16 flags, 736-751
+	-- 16 flags, 736-751
 	charInit_terra = 736,
 	charInit_locke = 737,
 	charInit_cyan = 738,
@@ -235,7 +234,7 @@ mapFlagIndex = {
 	charInit_char15 = 750,
 	charInit_char16 = 751,
 
-	charAvailFlags = 752,		-- 14 flags, 752-765
+	-- 14 flags, 752-765
 	charAvail_terra = 752,
 	charAvail_locke = 753,
 	charAvail_cyan = 754,
@@ -265,7 +264,6 @@ mapFlagIndex = {
 	-- hmm
 	npcAlwaysOn = 768,
 
-	falconFlags = 904,
 	falcon_terra = 904,
 	falcon_locke = 905,
 	falcon_shadow = 906,
@@ -291,7 +289,6 @@ mapFlagIndex = {
 	ImperialBase_Soldier8 = 1125,
 	ImperialBase_Soldier9 = 1126,
 
-	blackjackFlags = 1143,
 	blackjack_terra = 1143,
 	blackjack_locke = 1144,
 	blackjack_cyan = 1145,
@@ -332,6 +329,16 @@ mapFlagIndex = {
 	Narshe_ArvisHouse_LockedFrontDoor = 1672,
 }
 mapFlagNameForIndex = table.map(mapFlagIndex, |i,name| (name,i)):setmetatable(nil)
+
+-- assign dup names here so they don't overwrite in mapFlagNameForIndex
+mapFlagIndex.partyCount = mapFlagIndex.partyCount_notEmpty
+mapFlagIndex.charSwitchFlags = mapFlagIndex.charSwitch_terra
+mapFlagIndex.partyDir = mapFlagIndex.partyDirUp
+mapFlagIndex.rareItem = mapFlagIndex.rareItem_cider
+mapFlagIndex.charInitFlags = mapFlagIndex.charInit_terra
+mapFlagIndex.charAvailFlags = mapFlagIndex.charAvail_terra
+mapFlagIndex.falconFlags = mapFlagIndex.falcon_terra
+mapFlagIndex.blackjackFlags = mapFlagIndex.blackjack_terra
 
 -- map flag getter
 -- this is its own function because some flags double as vars, so I'll need to conditionally read/write their values
