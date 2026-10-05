@@ -1,6 +1,7 @@
 local vec2 = require 'vec.vec2'
 local BattleEnt = require 'entity.battle'
-
+local sheetBlobIndexForName = require 'blobs'!.sheetBlobIndexForName
+local paletteBlobIndexForName = require 'blobs'!.paletteBlobIndexForName
 
 local Monster = BattleEnt:subclass()
 
@@ -56,8 +57,8 @@ Monster.setDead = |:,dead, ...|do
 		-- tombstone
 		self.spriteIndex = nil
 		self.voxelIndex = 0x040068c2
-		self.sheetIndex = 8	-- usu this is the 10th bit of spriteIndex, but spriteIndex is also my sprite-indicator, and I want to use the voxelmap pathway....
-		self.palette = 0
+		self.sheetIndex = sheetBlobIndexForName!.generic	-- usu this is the 10th bit of spriteIndex, but spriteIndex is also my sprite-indicator, and I want to use the voxelmap pathway....
+		self.palette = paletteBlobIndexForName!.generic
 		self.paletteOffset = 0
 		self.billboardPitch = false
 		self.billboardYaw = false

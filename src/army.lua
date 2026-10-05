@@ -156,7 +156,7 @@ Army.endBattle = |:|do
 	local client = self.client
 	local Client = require 'client'
 	if Client:isa(client) then
-		self!.battleWin:close()
+		self?.battleWin:close()
 		self.battleWin = nil
 	end
 

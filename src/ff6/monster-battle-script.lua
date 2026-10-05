@@ -204,7 +204,7 @@ return {
 			if battleVarGet(0) > 3
 			then
 				battleVarSet(0, 0)
-				setTargets(characters[1+14])
+				setTargets(getObj(14))
 				pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
 			end--if
 			doAttack(238)	-- Battle
@@ -222,7 +222,7 @@ return {
 			if battleVarGet(0) > 3
 			then
 				battleVarSet(0, 0)
-				setTargets(characters[1+14])
+				setTargets(getObj(14))
 				doAttack(238)	-- Battle
 			end--if
 			pickAttack(238, 238, 239)	-- options: Battle, Battle, Special
@@ -234,7 +234,7 @@ return {
 			if battleVarGet(0) > 3
 			then
 				battleVarSet(0, 0)
-				setTargets(characters[1+14])
+				setTargets(getObj(14))
 				doAttack(238)	-- Battle
 			end--if
 			pickAttack(238, 238, 254)	-- options: Battle, Battle, nothing
@@ -3896,7 +3896,7 @@ return {
 		act=|:|do
 			if battleFlagGet(0)
 			and not battleFlagGet(4)
-			and 0 == targetStatus(characters[1+5]) & (1 << 0x08)
+			and 0 == targetStatus(getObj(5)) & (1 << 0x08)
 			then
 				doAttack(239)	-- Special
 				dialog("Phew…[PAUSE]\nI tire of this![PAUSE]")	-- 18
@@ -3904,7 +3904,7 @@ return {
 			end--if
 			if battleFlagGet(4)
 			and not battleFlagGet(2)
-			and 0 ~= targetStatus(characters[1+5]) & (1 << 0x028)
+			and 0 ~= targetStatus(getObj(5)) & (1 << 0x028)
 			then
 				battleFlagSet(2, true)
 				dialog("Come on, [SLEEP 5]![PAUSE]\nThere's no going back![PAUSE][END]")	-- 67
@@ -5771,7 +5771,7 @@ return {
 			pickAttack(238, 239, 208)	-- options: Battle, Special, Tentacle
 			passTurn()
 			dialog("Y…you frighten me![PAUSE]")	-- 77
-			setTargets(characters[1+14])
+			setTargets(getObj(14))
 			doAttack(208)	-- Tentacle
 		end,
 		react=|:|do

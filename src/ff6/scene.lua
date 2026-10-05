@@ -271,7 +271,7 @@ print('load found & running '..startFuncName)
 	--]]
 
 	local Lights = require 'numo9.lights'
-	Lights.sunlight.diffuse:set(.5, .5, .5)
+	Lights.sunlight.diffuse:set(.85, .85, .85)
 	Lights.sunlight.specular:set(.3, .2, .1)
 	Lights.sunlight.shininess = 1
 	pokef(ramaddr'spriteNormalExhaggeration', 8)

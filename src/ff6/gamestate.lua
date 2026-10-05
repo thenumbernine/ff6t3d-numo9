@@ -575,6 +575,11 @@ formationBattle = |formationIndex|do
 	end
 	pushChar(#client.ents+1, view)
 
+	-- push the army characters as well
+	-- (battle event scripts can add/remove to the army cuz the battle regards the army as the list of playable characters
+	--  while the event-script regards the army as the current party)
+	local pushArmy = table(client.ents)
+
 	-- just clear it from npc since we're already saving state outside the entities
 	-- or don't?
 	local npcPush = {}
@@ -635,6 +640,19 @@ print('new script battle -- pushing '..#pushThreads..' threads, leaving '..#thre
 		local join = require 'util'.join
 		join(battle.updateThread)
 	end, |err| print(err..'\n'..traceback()))
+
+
+
+	-- restore party to original form
+	for _,e in ipairs(client.army) do
+		e?.army:removeEnt(e)
+	end
+	client.army.ents = pushArmy
+	for _,e in ipairs(client.army) do
+		if e then e.army = client.army end
+	end
+	client.army.leader = client.army:getLeader()
+
 
 	-- TODO this glitches if you start a battle on a touch tile ...
 	-- ... so ... just don't do that ...

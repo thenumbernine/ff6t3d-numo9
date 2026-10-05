@@ -78,11 +78,14 @@ do
 	battleEventEnv.addCharTarget = |charIndex|do
 		local remove = 0 ~= 0x80 & charIndex
 		charIndex &= 0x7f
+print('addCharTarget', charIndex, remove)
 		local client = gameState.client
 		local ch = client.ents![1+charIndex]
 		local battle = ctx()!.battle
 		if remove then
 			battle:removeEnt(ch)
+			ch.hidden = true
+			ch.army?:removeEnt(ch)
 			-- fully fully remove?
 			--eventEnv.charSetParty(charIndex, 0)
 		else
@@ -92,10 +95,24 @@ do
 			-- TODO this only allows 4
 			-- what about gau when you have a full party?
 			-- it might bump an ent but battle.ents keeps it?
+			ch.hidden = false
+			ch.scriptDeleted = false
 			battle.ents:insert(ch)
-			-- needs its own party in battle right?
-			-- add as current party?
-			--eventEnv.charSetParty(charIndex, armyIndex)
+
+			-- pick a stand-pos
+			local validEnts = client.army.ents:filteri(|e| e)
+			if #validEnts > 0 then
+				local avg = validEnts:mapi(|e| e.standPos):sum() / #validEnts
+				ch:setStandPos(avg:floor():unpack())
+			end
+
+			-- TODO needs its own party in battle
+			-- but don't add to clients party because script does that
+			-- so we need a temp friendly army...
+			-- and we'll need to delete it after battle...
+			-- but the ui is driven by client.army, one army at a time per battle...
+			-- so I really should be adding to the client army and then restoring client army state at end of battle...
+			client.army:addEnt(ch)
 		end
 	end
 
