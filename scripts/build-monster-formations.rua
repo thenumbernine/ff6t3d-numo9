@@ -128,7 +128,8 @@ for i=0,game.countof(game.battleScripts)-1 do
 	local sep = ''
 	for fieldname,ctype,field in sc:fielditer() do
 		if fieldname == 'chars' then
-			fprint(sep, 'chars={')
+			f:write(sep)
+			fprint'chars={'
 			sep = ', '
 			for j=0,3 do
 				local ch = sc.chars + j
@@ -159,7 +160,7 @@ for i=0,game.countof(game.battleScripts)-1 do
 				end
 				fprint','
 			end
-			f:write'\t'
+			f:write'\t}'
 		else
 			local value = sc[fieldname]
 			if value == 0 then
