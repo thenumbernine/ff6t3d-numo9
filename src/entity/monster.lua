@@ -55,6 +55,7 @@ Monster.setDead = |:,dead, ...|do
 
 	if dead then
 		-- tombstone
+		self.anim = nil
 		self.spriteIndex = nil
 		self.voxelIndex = 0x040068c2
 		self.sheetIndex = sheetBlobIndexForName!.generic	-- usu this is the 10th bit of spriteIndex, but spriteIndex is also my sprite-indicator, and I want to use the voxelmap pathway....
