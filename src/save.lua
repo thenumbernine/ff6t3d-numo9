@@ -743,8 +743,8 @@ trace('!!! how did you get so many units in your team? !!! only saving '..Client
 			reportstructend'eventVars'
 		end
 
-		-- TODO eventually, parent-map too
-		-- TODO viewPos
+		-- TODO timers
+
 		reportstructend'gameState'
 		--]]
 
