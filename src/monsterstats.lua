@@ -289,8 +289,6 @@ local getFormationMonsters=|formationIndex|do
 		makeBattleArgs.noJokerDoom = formation.noJokerDoom
 		makeBattleArgs.noLeap = formation.noLeap
 
-		makeBattleArgs.event = formation.hasEvent and (formation.event or 0) or nil
-
 		makeBattleArgs.cantRun = formation.cantRun
 		--makeBattleArgs.notOnVeldt = formation.notOnVeldt
 		makeBattleArgs.noPreEmptiveAttack = formation.noPreEmptiveAttack
@@ -313,6 +311,37 @@ local getFormationMonsters=|formationIndex|do
 		end
 		-- "MP"? "JP"?
 		makeBattleArgs.jpGiven = formation.jpGiven
+
+		-- really it's not a script, it's more like battle-character-data
+		local battleScriptIndex = formation.hasScript and (formation.script or 0) or nil
+		local battleChars = battleScriptIndex and require 'ff6.monster-formations'.battleScripts[battleScriptIndex]
+		if battleChars then
+			for i=1,4 do
+				local info = battleChars.chars[i]
+				if info then
+					if info.enemy then
+						local s = table.union({}, monsterStats[1+info.monster])
+						s.formationPlace = i-1
+						local anims = require 'anims'
+						s.anim = anims[1+info.graphic]
+						if s.anim then
+							-- don't use the monster sprite
+							s.spriteIndex = nil
+							s.spriteWidth = nil
+							s.spriteHeight = nil
+							-- use the battle palettes instead...
+							local palIndex = require 'ff6.charstats'.characterPaletteIndexes[1+info.graphic]
+							s.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
+							s.paletteOffset = (palIndex & 0xf) << 4
+						end
+						makeBattleArgs.monsters:insert(s)
+					else
+						-- new army for this one...
+						print('!!! TODO !!! need to add a friendly to this battle')
+					end
+				end
+			end
+		end
 
 		-- TODO Formation2 .normal .back .pincer .side battle type ...
 		-- TODO Formation2.event ?

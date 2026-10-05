@@ -128,13 +128,16 @@ for i=0,game.countof(game.battleScripts)-1 do
 	local sep = ''
 	for fieldname,ctype,field in sc:fielditer() do
 		if fieldname == 'chars' then
-			fprint(sep, 'chars=')
+			fprint(sep, 'chars={')
 			sep = ', '
 			for j=0,3 do
 				local ch = sc.chars + j
-				f:write'\t\t{'
 				local noChar = ch.character == 0x3f and ch.enemy == 1 and ch.hidden == 1
-				if not noChar then
+				f:write'\t\t'
+				if noChar then
+					f:write'nil'
+				else
+					f:write'{'
 					f:write('character=', ch.character)
 					if ch.enemy ~= 0 then
 						f:write(', enemy=', ch.enemy)
@@ -151,9 +154,10 @@ for i=0,game.countof(game.battleScripts)-1 do
 					if 0 ~= ch.monster & 0x80 then
 						f:write', monsterHi=1'
 					end
-					f:write(', pos=', tostring(ch.pos))
+					f:write(', pos={', ch.pos.x, ', ', ch.pos.y, '}')
+					f:write'}'
 				end
-				fprint'},'
+				fprint','
 			end
 			f:write'\t'
 		else
