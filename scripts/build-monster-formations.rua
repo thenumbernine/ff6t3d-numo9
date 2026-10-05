@@ -119,6 +119,63 @@ end
 fprint'}'
 fprint()
 
+-- formation2's .hasScript and .script
+fprint'M.battleScripts = {'
+for i=0,game.countof(game.battleScripts)-1 do
+	local sc = game.battleScripts + i
+	f:write'\t{'
+
+	local sep = ''
+	for fieldname,ctype,field in sc:fielditer() do
+		if fieldname == 'chars' then
+			fprint(sep, 'chars=')
+			sep = ', '
+			for j=0,3 do
+				local ch = sc.chars + j
+				f:write'\t\t{'
+				local noChar = ch.character == 0x3f and ch.enemy == 1 and ch.hidden == 1
+				if not noChar then
+					f:write('character=', ch.character)
+					if ch.enemy ~= 0 then
+						f:write(', enemy=', ch.enemy)
+					end
+					if ch.hidden ~= 0 then
+						f:write(', hidden=', ch.hidden)
+					end
+					if ch.graphics ~= 255 then
+						f:write(', graphics=', ch.graphics)
+					end
+					-- wait there's only 384 monsters. and we're already offsetting by 256.
+					-- so that means the high bit of 'monster' should be something else...
+					f:write(', monster=', (ch.monster & 0x7f)+256)
+					if 0 ~= ch.monster & 0x80 then
+						f:write', monsterHi=1'
+					end
+					f:write(', pos=', tostring(ch.pos))
+				end
+				fprint'},'
+			end
+			f:write'\t'
+		else
+			local value = sc[fieldname]
+			if value == 0 then
+				value = nil
+			end
+			if fieldname == 'background' then
+				if value == 255 then value = nil end
+			end
+			if value then
+				f:write(sep, fieldname, '=', tostring(value))
+				sep = ', '
+			end
+		end
+	end
+
+	fprint'},'
+end
+fprint'}'
+fprint()
+
 fprint'return M'
 
 f:close()
