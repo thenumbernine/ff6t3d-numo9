@@ -1231,6 +1231,7 @@ Battle.attackTile = |:,attacker, tile|do
 
 	self:handleAIReact{
 		--spell = spells.Battle, -- maybe? not needed by script tho.
+		skillName = 'Fight',
 		attacker = attacker,
 		hitEnts = hitEnts,
 		targetedEnts = targetedEnts,
@@ -1379,6 +1380,7 @@ Battle.castSpellNow = |:,args|do
 	-- run any AI counters
 	-- same as attackTile for physical attacks...
 	self:handleAIReact{
+		skillName = 'Spell',	-- since sending the skill could be any of many for a spell... hmm
 		spell = spell,
 		attacker = caster,
 		hitEnts = hitEnts,
@@ -1549,6 +1551,13 @@ print('Battle.stealFrom target had no items!')
 
 	-- and say something too
 	thief:runAnim'attack'
+
+	self:handleAIReact{
+		skillName = 'Steal',	-- TODO capture as well?
+		attacker = thief,
+		hitEnts = table{target},
+		targetedEnts = table{target},
+	}
 end
 
 Battle.tellClients = |:, clients, text| do

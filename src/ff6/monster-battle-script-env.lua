@@ -274,6 +274,7 @@ wasTargeted=|| not not ctx()!.targetedEnts:findi(ctx()!.currentEnt)
 
 wasTargetedWithAction=|skillName|do
 	return wasTargeted()
+	and skillName == ctx().skillName
 	-- and attacking-skill's name matches ...
 	-- notice "action" is ff6 menu name...
 end
@@ -287,6 +288,7 @@ only used in ff6 script with:
 	- 208 = Tentacle
 --]]
 wasTargetedWithSpell=|...|do
+	if not wasTargeted() then return end
 	local spell = ctx().spell
 	if not spell then return end
 	local spells = require 'spells'

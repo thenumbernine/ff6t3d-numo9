@@ -90,6 +90,8 @@ AutogenStage.draw = |:, client|do
 	local tx = math.round(vx / sx)
 	local ty = math.round(vy / sy)
 
+	-- TODO only wrap for some stages ... world, serpent trench, lete river, leaving figaro castle on chocobo, etc
+
 	for i,layer in ipairs(aux) do
 		local sheetIndex = layer.sheetOffset + baseSheetIndex
 		for dy=-1,0 do
@@ -121,5 +123,19 @@ AutogenStage.draw = |:, client|do
 	poke(ramaddr'paletteBlobIndex', 0)
 end
 
+AutogenStage.onClientExitBorder = |:,ent|do
+	local x,y,z = ent.pos:unpack()
+	x %= self.size.x
+	y %= self.size.y
+	ent:setPos(x,y,z)
+	if ent.army then
+		for _,e in ipairs(ent.army.ents) do
+			if e then
+				e.followFirst = 0
+				e.followLast = 0
+			end
+		end
+	end
+end
 
 return AutogenStage

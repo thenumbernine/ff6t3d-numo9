@@ -645,7 +645,7 @@ print('new script battle -- pushing '..#pushThreads..' threads, leaving '..#thre
 
 	-- restore party to original form
 	for _,e in ipairs(client.army.ents) do
-		e?.army:removeEnt(e)
+		if e and e.army then e.army:removeEnt(e) end
 	end
 	client.army.ents = pushArmy
 	for _,e in ipairs(client.army.ents) do
