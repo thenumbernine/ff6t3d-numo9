@@ -410,6 +410,19 @@ end
 
 
 local vehiclePalette = paletteBlobIndexForName!['Characters #1']
+
+Entity.vehicleYOfs = {
+	0,
+	raft = 1,
+	airship = 0,
+}
+Entity.vehicleCharYOfs = {
+	-1.5,
+	raft = -1,
+	chocobo = -.75,
+	airship = 0,
+}
+Entity.chocoboHeadTailOfs = -.5
 Entity.draw = |:,client|do
 	if self.hidden then return end
 	if self.scriptDeleted then return end
@@ -516,6 +529,7 @@ end
 	local viewRelAngle = 90 * (self.dirIndex + 2) - view.angle
 
 	local vehicle = self.vehicle or self.eventVehicle
+	local raft = vehicle == 'raft'
 	local spriteIndex = self.spriteIndex
 	local spriteWidth = self.spriteWidth or 2
 	local spriteHeight = self.spriteHeight or 3
@@ -523,7 +537,7 @@ end
 	if self.anim then
 		local frame
 		local seq = self.seq
-		if vehicle then
+		if vehicle and not raft then
 			if not seq or seq == 'stand' then	-- assuming default is stand...
 				seq = 'stand_ride'
 			elseif seq == 'walk' then
@@ -543,12 +557,14 @@ end
 		if vehicle == 'magitek' then
 			spriteWidth = math.min(spriteWidth, 2)
 			spriteHeight = math.min(spriteHeight, 2)
-		elseif vehicle == 'chocobo' then
-			vofs = .5
 		end
+		-- pre-vehicle-draw offset
+		mattrans(0, self.vehicleYOfs[vehicle] or self.vehicleYOfs[1] or 0, 1e-3)
+		-- post-vehicle-draw-offset
+		vofs = self.vehicleCharYOfs[vehicle] or self.vehicleCharYOfs[1] or 0
 
-		vehiclePaletteOffset = vehicle == 'raft'
-			and 11 << 4	-- TODO raft looks off
+		vehiclePaletteOffset = raft
+			and 11 << 4
 			or 7 << 4
 		local anim = anims[vehicle] -- TODO warn if missing?
 		if anim then
@@ -567,7 +583,6 @@ end
 				poke(ramaddr'paletteBlobIndex', 0)
 			end
 		end
-		mattrans(0, -1.5, 1e-3)
 		-- hide rider of it's a NPC with objSetVehicle to also hide rider
 		-- but remember, vehicle is from set-status, and doesn't care about eventVehicle (which is the one that hides the rider)
 		-- in terra's flashback, she has hide-rider set (to draw as the magitek-without-rider next to the fake-npc terra) before entering the terra-and-kefka battle,
@@ -627,7 +642,7 @@ end
 		local frame, hflip = animGetFrame(anims.chocobo, tail and 'tail_u' or 'head_d', 0, 0)
 		if frame then
 			-- TODO bob head or something?
-			mattrans(0, .5, 1e-3)
+			mattrans(0, self.chocoboHeadTailOfs, 1e-3)
 			poke(ramaddr'paletteBlobIndex', vehiclePalette)
 			spr(
 				frame.spriteIndex,	-- spriteIndex

@@ -136,7 +136,8 @@ print('doBattleEvent', eventIndex)
 		print('!!! WARNING !!! doBattleEvent failed to find event '..tostring(eventIndex))
 		return
 	end
-	return f()
+	f()
+	-- TODO block until all dialogs are closed?
 end
 
 -- this is a hard quit of the battle, do not pass go etc
