@@ -823,6 +823,11 @@ and mapIndex == 0
 and destPos == vec2(84, 33)
 then
 	destPos.y += 1
+elseif client.stage.originalIndex == 75
+and mapIndex == 0
+and destPos == vec2(85, 112)
+then
+	destPos.y -= 1
 end
 
 	if args.setParentMap then
@@ -859,7 +864,6 @@ end
 
 	--{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
 	local newStage, freshlyLoaded = Stages.loadStage(Stages.stageIndexForName!["generated maps #"..mapIndex])
-	newStage.onClientExitBorder = ||do end -- instead, there should be touch-triggers everywhere ...
 	local sameMap = newStage == prevStage
 	client.stage = newStage
 

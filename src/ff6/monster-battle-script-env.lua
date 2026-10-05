@@ -64,7 +64,7 @@ do
 
 	-- slot = 0-3
 	-- character = charStats entry
-	-- addr = TODO
+	-- addr = TODO yet *another* script to implement
 	battleEventEnv.charAnim = |slot, character, addr|do end
 	battleEventEnv.monsterAnim = |slot, monster, addr|do end
 

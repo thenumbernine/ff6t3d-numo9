@@ -127,7 +127,7 @@ AutogenStage.onClientExitBorder = |:,ent|do
 	local x,y,z = ent.pos:unpack()
 	x %= self.size.x
 	y %= self.size.y
-	ent:setPos(x,y,z)
+	ent:setPosv(x,y,z)
 	if ent.army then
 		for _,e in ipairs(ent.army.ents) do
 			if e then

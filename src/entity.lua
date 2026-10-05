@@ -136,18 +136,19 @@ Entity.delete = |:|do
 	self.removeMe = true
 end
 
-Entity.setPos = |:,pos|do
-	assert(pos)
+Entity.setPos = |:,pos| self:setPosv((pos!.unpack or table.unpack)(pos))
+
+Entity.setPosv = |:,x,y,z|do
 	self.lastpos:set(self.pos)
-	self.pos:set(pos)
+	self.pos:set(x,y,z)
 
 	-- re-determine standPos as whatever is directly under us
 	-- This is just for followers mid-jump when you get into a battle, they would otherwise get stuck in the air.
 	-- TODO for flying units I'll have to redo calcMovementTiles, and in their case, don't bother with this.
 	self.standPos:set(
-		math.floor(self.pos.x),
-		math.floor(self.pos.y),
-		math.floor(self.pos.z))
+		math.floor(x),
+		math.floor(y),
+		math.floor(z))
 	if not self.noGravity then
 		while self.standPos.z > 0 do
 			local blockType = self.stage:getBlockType(self.standPos:unpack())
@@ -189,7 +190,7 @@ Entity.setStandPos = |:,ix,iy,iz|do
 
 	self.lastStandPos:set(self.standPos)
 	self.standPos:set(ix, iy, iz)
-	self:setPos(vec3(x,y,z))
+	self:setPosv(x,y,z)
 end
 
 Entity.look = |:, dirNameDesc| do
