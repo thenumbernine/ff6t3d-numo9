@@ -782,7 +782,7 @@ Client.render = |:|do
 	poke(ramaddr'cullFace', useCullFace)
 
 	if stage and not hideVoxelMap then
-		stage:draw()
+		stage:draw(self)
 	end
 
 	poke(ramaddr'cullFace', 0)

@@ -67,7 +67,7 @@ AutogenStage.zScale = 1/16
 AutogenStage.zOffset = -1
 AutogenStage.zScale = 1
 --]]
-AutogenStage.draw = |:|do
+AutogenStage.draw = |:, client|do
 	local aux = self.aux
 	if #aux == 0 then return end
 	poke(ramaddr'cullFace', 0)
@@ -83,23 +83,38 @@ AutogenStage.draw = |:|do
 	local tilemapIndexOffset = 0
 	--]]
 
+	local view = client.view
+	local vx, vy = view.center.x, view.center.y
+	local sx, sy = self.size.x, self.size.y
+
+	local tx = math.round(vx / sx)
+	local ty = math.round(vy / sy)
+
 	for i,layer in ipairs(aux) do
 		local sheetIndex = layer.sheetOffset + baseSheetIndex
-		matpush()
-		mattrans(0, self.size.y, self.zOffset + (i-1) * self.zScale)
-		matscale(1/16, -1/16, 1/16)
+		for dy=-1,0 do
+			for dx=-1,0 do
+				matpush()
+				mattrans(
+					(tx + dx) * sx,
+					(ty + dy + 1) * sy,
+					self.zOffset + (i-1) * self.zScale
+				)
+				matscale(1/16, -1/16, 1/16)
 
-		tilemap(
-			layer.tilemapOfsX, layer.tilemapOfsY,-- tileX, tileY
-			self.size.x, self.size.y,	-- tilesWide, tilesHigh
-			0, 0,						-- screenX, screenY
-			tilemapIndexOffset,			-- tilemapIndexOffset
-			true,						-- draw16x16Sprites
-			sheetIndex,					-- sheetIndex
-			layer.tilemap				-- tilemapIndex
-		)
+				tilemap(
+					layer.tilemapOfsX, layer.tilemapOfsY,-- tileX, tileY
+					sx, sy,						-- tilesWide, tilesHigh
+					0, 0,						-- screenX, screenY
+					tilemapIndexOffset,			-- tilemapIndexOffset
+					true,						-- draw16x16Sprites
+					sheetIndex,					-- sheetIndex
+					layer.tilemap				-- tilemapIndex
+				)
 
-		matpop()
+				matpop()
+			end
+		end
 	end
 
 	poke(ramaddr'cullFace', useCullFace)
