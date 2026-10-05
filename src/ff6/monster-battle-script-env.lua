@@ -84,6 +84,7 @@ print('addCharTarget', charIndex, remove)
 		local battle = ctx()!.battle
 		if remove then
 			battle:removeEnt(ch)
+			ch.battle = nil
 			ch.hidden = true
 			ch.army?:removeEnt(ch)
 			-- fully fully remove?
@@ -92,11 +93,10 @@ print('addCharTarget', charIndex, remove)
 			local army = select(2, battle.armies:findi(nil, |army| army.client == client))
 			assert(army, "tried to battleEvent addCharTarget when there's no client army in the battle...")
 			local armyIndex = client.armies:findi(army)
-			-- TODO this only allows 4
-			-- what about gau when you have a full party?
-			-- it might bump an ent but battle.ents keeps it?
+
 			ch.hidden = false
 			ch.scriptDeleted = false
+			ch.battle = battle
 			battle.ents:insert(ch)
 
 			-- pick a stand-pos
