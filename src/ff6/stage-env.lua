@@ -1,3 +1,5 @@
+local threads = require 'util'.threads
+local gameState = require 'ff6.gamestate'
 local eventEnv = require 'ff6.event-env'
 local events = require 'ff6.events'
 
@@ -85,9 +87,37 @@ npcAct = |func, npcEnt, playerEnt, client|do
 	end
 
 	-- here push obj script thread of this npc
+	local objIndex = npcEnt.npcIndex + 16
+	local origObjScriptThreads = gameState.objScriptThreads
+	local th = origObjScriptThreads[objIndex]
+	if th then
+		-- then push and remove th ...
+		threads.threads:removeObject(th)
+
+		gameState.objScriptThreads[objIndex] = nil
+
+		--assert.index(eventEnv.eventThreads, th)
+		eventEnv.eventThreads[th] = nil
+	end
+
+	-- TODO also turn and face client, only if it's a 41-frame sprite
 
 	-- runs func on a new thread
-	eventEnv.runEvent(func)
+	eventEnv.runEvent(||do
+		func()
+
+		-- restore pushed object-thread.
+		-- only re-insert it if we didn't change maps,
+		-- and the obj-script wasn't replaced
+		if th
+		and gameState.objScriptThreads == origObjScriptThreads
+		and not gameState.objScriptThreads[objIndex]
+		then
+			threads.threads:insert(th)
+			gameState.objScriptThreads[objIndex] = th
+			eventEnv.eventThreads[th] = true
+		end
+	end)
 end
 
 _G.SE = env
