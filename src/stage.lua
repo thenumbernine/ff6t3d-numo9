@@ -884,7 +884,7 @@ Stage.placeMonstersAndFightClient = |args|do
 		local e = Monster(stat)
 		-- TODO monster jobs
 		-- until then, just clear the anim to use the spriteIndex
-		e.anim = nil
+		e.anim = stat.anim
 		if not battleBox:contains(e.standPos) then
 			battleBox:stretch(e.standPos)
 		end

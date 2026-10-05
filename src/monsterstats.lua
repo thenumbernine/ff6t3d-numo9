@@ -314,7 +314,8 @@ local getFormationMonsters=|formationIndex|do
 
 		-- really it's not a script, it's more like battle-character-data
 		local battleScriptIndex = formation.hasScript and (formation.script or 0) or nil
-		local battleChars = battleScriptIndex and require 'ff6.monster-formations'.battleScripts[battleScriptIndex]
+		local battleScripts = require 'ff6.monster-formations'.battleScripts
+		local battleChars = battleScriptIndex and battleScripts[1+battleScriptIndex]
 		if battleChars then
 			for i=1,4 do
 				local info = battleChars.chars[i]
@@ -322,17 +323,19 @@ local getFormationMonsters=|formationIndex|do
 					if info.enemy then
 						local s = table.union({}, monsterStats[1+info.monster])
 						s.formationPlace = i-1
-						local anims = require 'anims'
-						s.anim = anims[1+info.graphic]
-						if s.anim then
-							-- don't use the monster sprite
-							s.spriteIndex = nil
-							s.spriteWidth = nil
-							s.spriteHeight = nil
-							-- use the battle palettes instead...
-							local palIndex = require 'ff6.charstats'.characterPaletteIndexes[1+info.graphic]
-							s.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
-							s.paletteOffset = (palIndex & 0xf) << 4
+						if info.graphics then
+							local anims = require 'anims'
+							s.anim = anims[1+info.graphics]
+							if s.anim then
+								-- don't use the monster sprite
+								s.spriteIndex = nil
+								s.spriteWidth = nil
+								s.spriteHeight = nil
+								-- use the battle palettes instead...
+								local palIndex = require 'ff6.charstats'.characterPaletteIndexes[1+info.graphics]
+								s.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
+								s.paletteOffset = (palIndex & 0xf) << 4
+							end
 						end
 						makeBattleArgs.monsters:insert(s)
 					else

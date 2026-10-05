@@ -166,9 +166,8 @@ for i=0,game.countof(game.battleScripts)-1 do
 			if value == 0 then
 				value = nil
 			end
-			if fieldname == 'background' then
-				if value == 255 then value = nil end
-			end
+			if fieldname == 'background' and value == 255 then value = nil end
+			if fieldname == 'song' and value == 255 then value = nil end
 			if value then
 				f:write(sep, fieldname, '=', tostring(value))
 				sep = ', '
