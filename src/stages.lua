@@ -26,7 +26,6 @@ local Monster = require 'entity.monster'
 local monsterStats = require 'monsterstats'.monsterStats
 local getMonsterRandomBattleArgs = require 'monsterstats'.getMonsterRandomBattleArgs
 local randomBattleOptions = require 'ff6.monster-formations'.randomBattleOptions
-local formations = require 'ff6.monster-formations'.formations
 local worldSectorRandomBattlesPerTerrain = require 'ff6.monster-formations'.worldSectorRandomBattlesPerTerrain
 
 
@@ -100,6 +99,7 @@ local entStepShouldBattle = |leader, rateModifier|do
 	return true
 end
 
+-- in my hand-made world maps
 -- not called unless you assign onClientStep to this:
 local onClientStepWorld = |:,leader| do
 	if not entStepShouldBattle(leader) then return end
@@ -136,6 +136,7 @@ local onClientStepWorld = |:,leader| do
 	local randomBattleOption = randomBattleOptions![1+encounterOptionsIndex]
 	local formationIndex = table.pickRandom(randomBattleOption)
 	if not formationIndex then return end	-- I think it's always there...
+	local formations = require 'ff6.monster-formations'.formations
 	local formation = formations![1+formationIndex]
 	local chooseFromNextFour = randomBattleOption.chooseFromNextFour
 

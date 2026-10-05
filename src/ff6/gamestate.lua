@@ -553,7 +553,7 @@ end
 -- used in src/stages.lua's loadStage args.randomBattleIndex (which is generated-stage-specific)
 -- still autogen-centric
 formationBattle = |formationIndex|do
-
+print('formationBattle', formationIndex)
 	-- save what battle we've encountered
 	formationFlagSet(formationIndex, true, true)
 

@@ -86,6 +86,7 @@ fprint()
 fprint'M.formations = {'
 for i=0,game.numFormations-1 do
 	local formation = game.formations+i
+	local formation2 = game.formation2s+i
 	f:write'\t{'
 
 	-- keys are 0-5 index of monster location
@@ -98,6 +99,15 @@ for i=0,game.numFormations-1 do
 		:filter(|info| info.active)	-- filter so keys aren't changed
 		:map(|info,i| (info.monster, i-1))	-- dec key from 1-6 to 0-5
 	))
+	for fieldname,ctype,field in formation2:fielditer() do
+		local value = formation2[fieldname]
+		if value == 0 then
+			value = nil
+		end
+		if value then
+			f:write(', ', fieldname, '=', tostring(value))
+		end
+	end
 	if i < 0x200 then
 		local mp = game.formationMPs[i]
 		if mp > 0 then

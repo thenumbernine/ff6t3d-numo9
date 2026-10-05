@@ -892,7 +892,6 @@ Stage.placeMonstersAndFightClient = |args|do
 
 	if #monsterArmy.ents == 0 then
 		print('!!! WARNING !!! Stage.placeMonstersAndFightClient, monsterArmy got 0 ents!')
-		return false
 	end
 
 	-- [[ force only our new monters into our battle

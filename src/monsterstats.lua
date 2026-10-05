@@ -280,6 +280,23 @@ local getFormationMonsters=|formationIndex|do
 	else
 		local formation = formations![1+formationIndex]
 
+		--makeBattleArgs.monsterIntro = formation.intro
+		makeBattleArgs.noNormal = formation.noNormal
+		makeBattleArgs.noBack = formation.noBack
+		makeBattleArgs.noPincer = formation.noPincer
+		makeBattleArgs.noSide = formation.noSide
+		makeBattleArgs.noFanFare = formation.noFanFare
+		makeBattleArgs.noJokerDoom = formation.noJokerDoom
+		makeBattleArgs.noLeap = formation.noLeap
+
+		makeBattleArgs.event = formation.hasEvent and (formation.event or 0) or nil
+
+		makeBattleArgs.cantRun = formation.cantRun
+		--makeBattleArgs.notOnVeldt = formation.notOnVeldt
+		makeBattleArgs.noPreEmptiveAttack = formation.noPreEmptiveAttack
+		--makeBattleArgs.music = formation.music
+		--makeBattleArgs.continuousMusic = formation.continuousMusic
+
 		-- now pick monster info out of the formation_t ...
 		makeBattleArgs.monsters = table()
 
