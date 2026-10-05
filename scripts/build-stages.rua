@@ -308,7 +308,7 @@ these are all outside vs inside flags:
 				end
 			end
 		end
-		f:write('\t\t', "npcID = 'map", mapIndex, '_npc', npcIndex, "',\n")
+		f:write('\t\t', "npcIndex = ", npcIndex, ",\n")
 		--f:write('\t\t', 'onAct = |...| npcAct("map'..mapIndex..'_npc'..npcIndex..'", ...)\n')
 		f:write('\t', '},\n')
 	end

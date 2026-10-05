@@ -50,15 +50,21 @@ return |stageArgs|do
 					so.walkSpeed = getWalkSpeedFromFF6(so.ff6WalkSpeed)
 					so.ff6WalkSpeed = nil
 
-					local npcID = so!.npcID
-					so.npcID = nil
+					local npcIndex = so!.npcIndex
+					so.npcIndex = nil
+
+					local npcID = 'map'..mapIndex..'_npc'..npcIndex
 					so.onAct = |...| stageEnv.npcAct(npcID, ...)
 
 					if so.eventVehicle then
 						so.eventVehicle = vehicleNames[so.eventVehicle]
 					end
 
-					npcs:insert(Entity(so))
+					local ent = Entity(so)
+					npcs:insert(ent)
+
+					-- keep track of this for the sake of push/pop object-scripts when you talk to this npc
+					ent.npcIndex = npcIndex
 				elseif cl == 'Treasure' then
 					so.standPos = vec3(table.unpack(so.standPos))
 					local soItems = so.items

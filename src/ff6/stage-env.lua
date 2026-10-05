@@ -53,7 +53,8 @@ npcAct = |func, npcEnt, playerEnt, client|do
 
 	-- if we're already in an event then should we be doing npcAct?
 	-- especially the locke/mog battle to save terra ...
-	if eventEnv.eventIsRunning() then return end
+	--if eventEnv.eventIsRunning() then return end
+	-- sometimes yeah if it is a background start event...
 
 	-- see if the callback exists first
 	-- before fixing the party at our leader's location
@@ -82,6 +83,8 @@ npcAct = |func, npcEnt, playerEnt, client|do
 			end
 		end
 	end
+
+	-- here push obj script thread of this npc
 
 	-- runs func on a new thread
 	eventEnv.runEvent(func)
