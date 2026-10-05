@@ -1561,13 +1561,23 @@ Battle.tellClients = |:, clients, text| do
 	end
 end
 
-Battle.tellAllClients = |:,text|do
+-- TODO modal <=> just tellClients() ?
+-- or vice versa? since tellClients will block in client order...
+Battle.tellAllClients = |:,text,modal|do
+	local wins = table()
 	for client in self:clientiter() do
-		Window{
+		wins:insert(Window{
 			client = client,
 			lines = {text},
 			ok = |win| win:close(),
-		}
+		})
+	end
+	if modal then
+		join(
+			wins:mapi(
+				|win| fork(|| win:doModal())
+			):unpack()
+		)
 	end
 end
 

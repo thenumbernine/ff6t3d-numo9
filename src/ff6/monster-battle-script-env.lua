@@ -87,8 +87,6 @@ print('addCharTarget', charIndex, remove)
 			ch.battle = nil
 			ch.hidden = true
 			ch.army?:removeEnt(ch)
-			-- fully fully remove?
-			--eventEnv.charSetParty(charIndex, 0)
 		else
 			local army = select(2, battle.armies:findi(nil, |army| army.client == client))
 			assert(army, "tried to battleEvent addCharTarget when there's no client army in the battle...")
@@ -528,8 +526,13 @@ print('!!! supposed to iter characterFormationSlot['..j.."] but couldn't find it
 end
 
 dialog=|text|do
+	-- [[
 	local battle = ctx()!.battle
-	battle:tellAllClients(text)
+	battle:tellAllClients(text, true)
+	--]]
+	--[[ freezing?
+	eventEnv.dialog(text)
+	--]]
 end
 
 --[[
