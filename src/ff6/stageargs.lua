@@ -53,8 +53,7 @@ return |stageArgs|do
 					local npcIndex = so!.npcIndex
 					so.npcIndex = nil
 
-					local npcID = 'map'..mapIndex..'_npc'..npcIndex
-					so.onAct = |...| stageEnv.npcAct(npcID, ...)
+					so.onAct = |:, ...| stageEnv.npcAct(self.npcID, self, ...)
 
 					if so.eventVehicle then
 						so.eventVehicle = vehicleNames[so.eventVehicle]
@@ -65,6 +64,7 @@ return |stageArgs|do
 
 					-- keep track of this for the sake of push/pop object-scripts when you talk to this npc
 					ent.npcIndex = npcIndex
+					ent.npcID = 'map'..mapIndex..'_npc'..npcIndex
 				elseif cl == 'Treasure' then
 					so.standPos = vec3(table.unpack(so.standPos))
 					local soItems = so.items

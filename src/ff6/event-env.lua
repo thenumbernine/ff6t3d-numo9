@@ -725,6 +725,10 @@ objSetScript = |objIndex, f|do
 	else
 		local stageEnv = require 'ff6.stage-env'
 		local npcAct = stageEnv.npcAct
+		-- because npcAct needs npcIndex...
+		if not obj.npcIndex then
+			obj.npcIndex = objIndex - 16
+		end
 		obj.onAct = |...| npcAct(f, ...)
 	end
 end

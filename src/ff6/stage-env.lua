@@ -88,14 +88,20 @@ npcAct = |func, npcEnt, playerEnt, client|do
 	end
 
 	eventEnv.addEventThread(||do
-		-- here push obj script thread of this npc
-		local objIndex = npcEnt.npcIndex + 16
-		local origObjScriptThreads = gameState.objScriptThreads
-		local th = origObjScriptThreads[objIndex]
-		if th then
-			-- then push and remove th ...
-			threads.threads:removeObject(th)
-			gameState.objScriptThreads[objIndex] = nil
+		-- who calls npcAct without .npcIndex set?
+		local npcIndex = npcEnt.npcIndex
+
+		local objIndex, origObjScriptThreads, th
+		if npcIndex then
+			-- here push obj script thread of this npc
+			objIndex = npcEnt.npcIndex + 16
+			origObjScriptThreads = gameState.objScriptThreads
+			th = origObjScriptThreads[objIndex]
+			if th then
+				-- then push and remove th ...
+				threads.threads:removeObject(th)
+				gameState.objScriptThreads[objIndex] = nil
+			end
 		end
 
 		func()
