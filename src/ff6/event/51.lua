@@ -2,7 +2,7 @@ return |env|do setfenv(1, env)
 ---------------- map51_ ----------------
 -- Narshe West Caves Defend-Terra Locke+Moogles Battle
 
-_0caaba=||do
+local _0caaba=||do
 	objIncHP(49, 1)
 	objIncHP(50, 1)
 	objIncHP(51, 1)
@@ -15,7 +15,32 @@ _0caaba=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 	end}
-	restorePreviousParty()
+	restoreDefaultParty()
+end
+
+-- called by map51 only
+local _0ccb82=||do
+	fadeOutSong(128)
+	sleep(1/2)
+	fadeOut()
+	waitForFade()
+	curPartySetPos(15, 12)
+	mapFlagSet(460, false)
+	mapFlagSet(462, false)
+	mapFlagSet(458, false)
+	mapFlagSet(449, false)
+	restoreDefaultParty()
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+	end}
+	sleep(6/4)
+	dialog"[LOCKE]: Couldn't hold out…?!\nUh oh…"
+	sleep(1/2)
+	fadeOut(8)
+	waitForFade()
+	_0ccbd2()
+	GameOver()
 end
 
 map51_npc9=||do
@@ -32,7 +57,7 @@ map51_npc3=||do
 	objSetVisible(19, false)
 	sortObjects()
 	mapFlagSet(1546, false)
-	restorePreviousParty()
+	restoreDefaultParty()
 end
 
 map51_npc4=||do
@@ -45,7 +70,7 @@ map51_npc4=||do
 	objSetVisible(20, false)
 	sortObjects()
 	mapFlagSet(1547, false)
-	restorePreviousParty()
+	restoreDefaultParty()
 end -- return
 
 map51_npc5=||do
@@ -58,7 +83,7 @@ map51_npc5=||do
 	objSetVisible(21, false)
 	sortObjects()
 	mapFlagSet(1548, false)
-	restorePreviousParty()
+	restoreDefaultParty()
 end -- return
 map51_npc6=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
@@ -70,7 +95,7 @@ map51_npc6=||do
 	objSetVisible(22, false)
 	sortObjects()
 	mapFlagSet(1549, false)
-	restorePreviousParty()
+	restoreDefaultParty()
 end -- return
 map51_npc7=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
@@ -82,7 +107,7 @@ map51_npc7=||do
 	objSetVisible(23, false)
 	sortObjects()
 	mapFlagSet(1550, false)
-	restorePreviousParty()
+	restoreDefaultParty()
 end -- return
 map51_npc8=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
@@ -94,32 +119,8 @@ map51_npc8=||do
 	objSetVisible(24, false)
 	sortObjects()
 	mapFlagSet(1551, false)
-	restorePreviousParty()
+	restoreDefaultParty()
 end -- return
-
-_0ccb82=||do
-	fadeOutSong(128)
-	sleep(1/2)
-	fadeOut()
-	waitForFade()
-	curPartySetPos(15, 12)
-	mapFlagSet(460, false)
-	mapFlagSet(462, false)
-	mapFlagSet(458, false)
-	mapFlagSet(449, false)
-	restorePreviousParty()
-	sleep(1/2)
-	objScript{objIndex=49, block=true, cb=|objIndex|do
-		objAction(objIndex, 9, false)
-	end}
-	sleep(6/4)
-	dialog"[LOCKE]: Couldn't hold out…?!\nUh oh…"
-	sleep(1/2)
-	fadeOut(8)
-	waitForFade()
-	_0ccbd2()
-	GameOver()
-end
 
 map51_start=||do
 	if not mapFlagGet(303) then return end

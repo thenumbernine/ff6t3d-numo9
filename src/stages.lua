@@ -1398,56 +1398,72 @@ loadStage = |index|do
 
 	stage?:onload()
 
-	-- currently only for generated stages, so I'll use some generated-stage-specific stuff here ...
-	local randomBattleIndex = args.randomBattleIndex
-	if randomBattleIndex then
+	-- autogen stage battle stuff
+	if args.randomBattleIndex
+	or args.worldRandomBattles
+	then
 		assert.eq(stage.onClientStep, nil, "can't randomBattleIndex and onClientStep, TODO just fwd one to the other")
-		stage.onClientStep = |:, playerEnt|do
-			if not entStepShouldBattle(playerEnt) then return end
 
-			fork(||do
-				local formationIndex, chooseNextFour = getMonsterRandomBattleArgs(randomBattleIndex)
-				local gameState = require 'ff6.gamestate'
-				gameState.formationBattle(formationIndex)
-			end)
+		-- helper for all autogen stages:
+		stage.doRandomBattleIndex = |:, randomBattleIndex|do
+			if not randomBattleIndex then return end
+			local formationIndex, chooseNextFour = getMonsterRandomBattleArgs(randomBattleIndex)
+			local gameState = require 'ff6.gamestate'
+			gameState.formationBattle(formationIndex)
 		end
-	elseif args.worldRandomBattles then
-		assert.eq(stage.onClientStep, nil, "can't randomBattleIndex and onClientStep, TODO just fwd one to the other")
-		-- mapIndex = 0 or 1
-		local mapIndex = args.originalIndex
-		assert(mapIndex == 0 or mapIndex == 1, "worldRandomBattles only works for mapIndex 0 or 1, got "..tostring(mapIndex))
-		local terrainForBattleBG = {[0]=0, 1, 2, 1, 0, 3, 0, 0}
-		-- 0-3: <-> {normal, low, high, none}
-		local rateModifierForEncounterRate = {[0]=1, .5, 2, 0}
+
+		-- script calls this to invoke a random-battle
+		--  so this runs an extra getter on the randomBattleIndex
+		-- (unlike above with grabs the index and encounter-rate in one fell swoop)
+		stage.doRandomBattle = |:|
+			self:doRandomBattleIndex(stage:getRandomBattleIndexAndModifier())
+
 		stage.onClientStep = |:, playerEnt|do
-			local x = math.floor(math.clamp(playerEnt.pos.x, 0, 255))
-			local y = math.floor(math.clamp(255 - playerEnt.pos.y, 0, 255))
+			local randomBattleIndex, rateModifier = self:getRandomBattleIndexAndRateModifier()
+			if entStepShouldBattle(playerEnt, rateModifier) then
+				fork(||do
+					self:doRandomBattleIndex(randomBattleIndex)
+				end)
+			end
+		end
 
-			local tileIndex = peek(mapLayoutDataBlobAddrs![mapIndex] + (x | (y << 8)))
-			local tileProps = peekw(mapTilePropsDataBlobAddrs![mapIndex] + (tileIndex << 1))
-			local battleBG = 0xf & (tileProps >> 8)
+		-- currently only for autogen stages, so I'll use some generated-stage-specific stuff here ...
+		local randomBattleIndex = args.randomBattleIndex
+		if randomBattleIndex then
+			stage.getRandomBattleIndexAndRateModifier = |:|(randomBattleIndex, nil)
 
-			-- this is {grass, forest, desert, dirt}
-			-- and now I have to export the terrain/tile data of the original world maps ...
-			local terrainIndex = terrainForBattleBG![battleBG]
+		elseif args.worldRandomBattles then
+			-- mapIndex = 0 or 1
+			local mapIndex = args.originalIndex
+			assert(mapIndex == 0 or mapIndex == 1, "worldRandomBattles only works for mapIndex 0 or 1, got "..tostring(mapIndex))
+			local terrainForBattleBG = {[0]=0, 1, 2, 1, 0, 3, 0, 0}
+			-- 0-3: <-> {normal, low, high, none}
+			local rateModifierForEncounterRate = {[0]=1, .5, 2, 0}
 
-			local sx = x >> 5
-			local sy = y >> 5
-			local sectorIndex = sx | (sy << 3) | (mapIndex << 6)
-			local worldSectorRandomBattleInfo = worldSectorRandomBattlesPerTerrain![1+sectorIndex]
+			stage.getRandomBattleIndexAndRateModifier = |:|do
+				local x = math.floor(math.clamp(playerEnt.pos.x, 0, 255))
+				local y = math.floor(math.clamp(255 - playerEnt.pos.y, 0, 255))
 
-			local encounterRate = 3 & (worldSectorRandomBattleInfo![5] >> (terrainIndex << 1))
-			if not entStepShouldBattle(playerEnt, rateModifierForEncounterRate![encounterRate]) then return end
+				local tileIndex = peek(mapLayoutDataBlobAddrs![mapIndex] + (x | (y << 8)))
+				local tileProps = peekw(mapTilePropsDataBlobAddrs![mapIndex] + (tileIndex << 1))
+				local battleBG = 0xf & (tileProps >> 8)
 
-			-- 0-255: lookup into randomBattleOptions / game.monsterRandomBattles
-			local battleIndex = worldSectorRandomBattleInfo![1+terrainIndex]
+				-- this is {grass, forest, desert, dirt}
+				-- and now I have to export the terrain/tile data of the original world maps ...
+				local terrainIndex = terrainForBattleBG![battleBG]
 
-			-- pick one from randomBattleOptions![1+battleIndex]
-			fork(||do
-				local formationIndex, chooseNextFour = getMonsterRandomBattleArgs(battleIndex)
-				local gameState = require 'ff6.gamestate'
-				gameState.formationBattle(formationIndex)
-			end)
+				local sx = x >> 5
+				local sy = y >> 5
+				local sectorIndex = sx | (sy << 3) | (mapIndex << 6)
+				local worldSectorRandomBattleInfo = worldSectorRandomBattlesPerTerrain![1+sectorIndex]
+
+				local encounterRate = 3 & (worldSectorRandomBattleInfo![5] >> (terrainIndex << 1))
+
+				-- 0-255: lookup into randomBattleOptions / game.monsterRandomBattles
+				local randomBattleIndex = worldSectorRandomBattleInfo![1+terrainIndex]
+
+				return randomBattleIndex, rateModifierForEncounterRate![encounterRate]
+			end
 		end
 	end
 

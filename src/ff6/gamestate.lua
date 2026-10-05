@@ -699,12 +699,6 @@ npcFlagsSetHidden = ||do
 	end
 end
 
-sortObjects = ||do
-print('sortObjects')
-	-- does sortObjects also npcFlagsSetHidden()?
-end
-
-
 -- setup palette for event script effects
 initStagePalette = ||do
 	local stage = client and client.stage
@@ -1004,6 +998,8 @@ print('setMap mapIndex='..tostring(mapIndex)
 		e.followFirst = 0
 		e.followLast = 0
 	end
+
+	yield()
 end
 
 _G.GS = gameState	-- debugging

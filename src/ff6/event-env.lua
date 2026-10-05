@@ -40,7 +40,6 @@ sleep = require 'util'.sleep
 battleFlagSet = gameState!.battleFlagSet
 battleFlagGet = gameState!.battleFlagGet
 setMap = gameState!.setMap
-sortObjects = gameState!.sortObjects
 getWalkSpeedFromFF6 = gameState!.getWalkSpeedFromFF6
 getDirFromFF6 = gameState!.getDirFromFF6
 mapFlagIndex = gameState!.mapFlagIndex
@@ -213,11 +212,11 @@ print('charSetParty', charIndex, partyIndex)
 		if army == gameState.client.armies[partyIndex] then
 			return
 		end
-		--[[ this removes and keeps dense...
+		-- [[ this removes and keeps dense...
 		army:removeEnt(char)
 		while #army.ents < 4 do army.ents:insert(false) end
 		--]]
-		-- [[ instead, don't? just put empty placeholder at that slot?
+		--[[ instead, don't? just put empty placeholder at that slot?
 		for i=1,#army.ents do
 			if army.ents[i] == char then
 				army.ents[i] = false
@@ -269,6 +268,7 @@ print('charNameChange', charIndex)
 	local obj = getObj(charIndex)
 	if not obj then return end
 	-- TODO let the user change names
+	yield()
 end
 
 giveGP = |gp|do
@@ -414,12 +414,22 @@ setCharSwitchFlags=|cond|do
 	end
 end
 
+
+-- event script 0x45
+-- this sets a "objsNeedSort" flag
+-- the flag is set by this event cmd and setPartyChars().
+-- and then every event-script execution that flag is checked.
+sortObjects=||do
+print('sortObjects')
+end
+
 --[[
 tracks which characters the script cutscenes want to track the view
 (separate of the battle, which is handled by charSetParty.  not confusing at all.)
 
+so should mapPartyChars reflect the activeParty pointer list at $7fb?
 the disasm looks like:
-1) init party map slots 2,3,4 to map-obj 49 (i.e. party leader? or does that mean 'invalid' ?)
+1) init party map slots 2,3,4 to invalid
 2) for i=1,4 do
 	if mapPartyChars[i] == 255 then break end
 	party map slot[i] = getObj(mapPartyChar[i])
@@ -493,14 +503,14 @@ end
 
 -- cmd 0x7b
 -- "restore default party" in disasm
-restorePreviousParty=||do
-print('restorePreviousParty')
+restoreDefaultParty=||do
+print('restoreDefaultParty')
 end
 
 -- cmd 0x82
--- "reset default party" in disasm
-resetPreviousParty=||do
-print('resetPreviousParty')
+-- in disasm all this does is assign mem[0x55d] = 1, nothing else.
+resetDefaultParty=||do
+print('resetDefaultParty')
 	local client = gameState.client
 	client.army = client.armies[1]
 	client:refreshStage(client.stage)
@@ -511,7 +521,13 @@ end
 -- or it can be (for the baddies walking to terra)
 -- but also can be in map npc events like map51_npc3
 curPartySetPos=|x,y|do
-print('TODO curPartySetPos', x, y)
+print('curPartySetPos', x, y)
+	for _,e in ipairs(gameState.client.army.ents) do
+		if e then
+			e:setStandPos(x,y,-1)
+		end
+	end
+	yield()
 end
 
 --[[
@@ -1111,7 +1127,7 @@ print('setMapLayer', layer, x, y, w, h)
 	end
 end
 
-refreshMapLayerChanges = ||do end
+refreshMapLayerChanges = || yield()
 
 --[[
 args:
@@ -1683,6 +1699,7 @@ openShopMenu = |shopIndex|do
 		)
 	refreshWin()
 	win:doModal()
+	yield()
 end
 
 openSelectPartyMenu = |numParties, eventIndex, reset|do
@@ -1694,11 +1711,32 @@ openSelectPartyMenu = |numParties, eventIndex, reset|do
 		eventIndex = eventIndex,
 		reset = reset,
 	}:doModal()
+	yield()
 end
 
-openColosseumMenu = ||print('openColosseumMenu')
-colosseumBattle = ||print'colosseumBattle'
-openFinalBattleMenu = ||print('openFinalBattleMenu')
+-- called from GameOver
+--  which is called by PostBattle, RandomBattle, and any other thing in script that can kill you
+reloadSavedGame = ||do
+	print'reloadSavedGame'
+	yield()
+end
+
+openColosseumMenu = ||do
+	print('openColosseumMenu')
+	yield()
+end
+
+-- only called from map413_npc9 ... at the colosseum
+colosseumBattle = ||do
+	print'colosseumBattle'
+	yield()
+end
+
+openFinalBattleMenu = ||do
+	print('openFinalBattleMenu')
+	yield()
+end
+
 showPyramidObject = |arg|print('showPyramidObject', arg)
 hidePyramidObject = ||print'hidePyramidObject'
 
@@ -1816,6 +1854,7 @@ end
 -- only 'args.eventBattleOptionsIndex' used for eventBattleOptions getting formationIndex
 -- maybe I should call this 'eventBattle' ?
 eventBattle = |args|do
+	yield()
 	scriptStartUserControl()	-- regain control for battle
 
 	-- eventBattleOptions is 1-based
@@ -1825,8 +1864,20 @@ eventBattle = |args|do
 	scriptStopUserControl()	-- back you go
 end
 
-randomBattle=||print'randomBattle'
-monsterInABoxBattle=||print'monsterInABoxBattle'
+-- only called from eventscript's RandomBattle() global
+-- (and it is called externally)
+randomBattle=||do
+	gameState.client.stage?:doRandomBattle()
+	yield()
+end
+
+-- event-script $8e
+-- only called from Chest_Monster global,
+--  which is only called externally
+monsterInABoxBattle=||do
+	print'monsterInABoxBattle'
+	yield()
+end
 
 unlockAllSwdTechs=||print'unlockAllSwdTechs'
 unlockBumRush=||print'unlockBumRush'
@@ -1928,7 +1979,7 @@ changePalette=|target, args|do
 		end
 	end
 
-	yield()	-- what delay?
+	yield()
 end
 
 changeBackgroundPalette=|args| changePalette('background', args)

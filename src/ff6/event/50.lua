@@ -1190,7 +1190,7 @@ map50_touch0=||do
 		objSetScript(9, Return)
 		objSetScript(11, Return)
 		objSetScript(12, Return)
-		resetPreviousParty()
+		resetDefaultParty()
 		mapFlagSet(462, true)
 		mapFlagSet(458, true)
 		mapFlagSet(449, true)

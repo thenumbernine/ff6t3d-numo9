@@ -95213,7 +95213,7 @@ map50_touch0=||do
 			objSetScript(9, return)
 			objSetScript(11, return)
 			objSetScript(12, return)
-			resetPreviousParty()
+			resetDefaultParty()
 			mapFlagSet(462, true)
 			mapFlagSet(458, true)
 			mapFlagSet(449, true)
@@ -95247,7 +95247,7 @@ _0caaba=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 	end}
-	restorePreviousParty()
+	restoreDefaultParty()
 end
 map51_npc3=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
@@ -95261,7 +95261,7 @@ playSound(45)
 objSetVisible(19, false)
 sortObjects()
 mapFlagSet(1546, false)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 map51_npc4=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
@@ -95275,7 +95275,7 @@ playSound(45)
 objSetVisible(20, false)
 sortObjects()
 mapFlagSet(1547, false)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 map51_npc5=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
@@ -95289,7 +95289,7 @@ playSound(45)
 objSetVisible(21, false)
 sortObjects()
 mapFlagSet(1548, false)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 map51_npc6=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
@@ -95303,7 +95303,7 @@ playSound(45)
 objSetVisible(22, false)
 sortObjects()
 mapFlagSet(1549, false)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 map51_npc7=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
@@ -95317,7 +95317,7 @@ playSound(45)
 objSetVisible(23, false)
 sortObjects()
 mapFlagSet(1550, false)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 map51_npc8=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
@@ -95331,7 +95331,7 @@ playSound(45)
 objSetVisible(24, false)
 sortObjects()
 mapFlagSet(1551, false)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 map51_start=||do
 	if not mapFlagGet(303) then return end
@@ -99329,7 +99329,7 @@ map22_npc8=||do
 					partySetActive(1)
 					sortObjects()
 					updateParty()
-					resetPreviousParty()
+					resetDefaultParty()
 					mapFlagSet(462, true)
 					mapFlagSet(458, true)
 					mapFlagSet(449, true)
@@ -99413,7 +99413,7 @@ _0cc8e7=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 	end}
-	restorePreviousParty()
+	restoreDefaultParty()
 end
 map22_npc9=||do
 	eventBattle{eventBattleOptionsIndex=22, background=63, onTouch=true}
@@ -99434,7 +99434,7 @@ objScript{objIndex=25, block=true, cb=|objIndex|do
 end}
 _0ccc3e()
 mapFlagSet(318, true)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 ::_0cc935::
 objScript{objIndex=25, block=true, cb=|objIndex|do
@@ -99446,7 +99446,7 @@ sleep(1/2)
 objSetVisible(25, false)
 sortObjects()
 mapFlagSet(1565, false)
-restorePreviousParty()
+restoreDefaultParty()
 return
 map22_npc10=||do
 	eventBattle{eventBattleOptionsIndex=22, background=63, onTouch=true}
@@ -99467,7 +99467,7 @@ objScript{objIndex=26, block=true, cb=|objIndex|do
 end}
 _0ccc9d()
 mapFlagSet(319, true)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 ::_0cc96c::
 objScript{objIndex=26, block=true, cb=|objIndex|do
@@ -99479,7 +99479,7 @@ sleep(1/2)
 objSetVisible(26, false)
 sortObjects()
 mapFlagSet(1566, false)
-restorePreviousParty()
+restoreDefaultParty()
 return
 map22_npc11=||do
 	eventBattle{eventBattleOptionsIndex=22, background=63, onTouch=true}
@@ -99500,7 +99500,7 @@ objScript{objIndex=27, block=true, cb=|objIndex|do
 end}
 _0ccd07()
 mapFlagSet(320, true)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 ::_0cc9a3::
 objScript{objIndex=27, block=true, cb=|objIndex|do
@@ -99512,7 +99512,7 @@ sleep(1/2)
 objSetVisible(27, false)
 sortObjects()
 mapFlagSet(1567, false)
-restorePreviousParty()
+restoreDefaultParty()
 return
 map22_npc12=||do
 	eventBattle{eventBattleOptionsIndex=22, background=63, onTouch=true}
@@ -99533,7 +99533,7 @@ objScript{objIndex=28, block=true, cb=|objIndex|do
 end}
 _0ccd72()
 mapFlagSet(321, true)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 ::_0cc9da::
 objScript{objIndex=28, block=true, cb=|objIndex|do
@@ -99545,7 +99545,7 @@ sleep(1/2)
 objSetVisible(28, false)
 sortObjects()
 mapFlagSet(1568, false)
-restorePreviousParty()
+restoreDefaultParty()
 return
 map22_npc13=||do
 	eventBattle{eventBattleOptionsIndex=22, background=63, onTouch=true}
@@ -99566,7 +99566,7 @@ objScript{objIndex=29, block=true, cb=|objIndex|do
 end}
 _0ccde0()
 mapFlagSet(322, true)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 ::_0cca11::
 objScript{objIndex=29, block=true, cb=|objIndex|do
@@ -99578,7 +99578,7 @@ sleep(1/2)
 objSetVisible(29, false)
 sortObjects()
 mapFlagSet(1569, false)
-restorePreviousParty()
+restoreDefaultParty()
 return
 map22_npc14=||do
 	eventBattle{eventBattleOptionsIndex=22, background=63, onTouch=true}
@@ -99599,7 +99599,7 @@ objScript{objIndex=30, block=true, cb=|objIndex|do
 end}
 _0cce49()
 mapFlagSet(323, true)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 ::_0cca48::
 objScript{objIndex=30, block=true, cb=|objIndex|do
@@ -99611,7 +99611,7 @@ sleep(1/2)
 objSetVisible(30, false)
 sortObjects()
 mapFlagSet(1570, false)
-restorePreviousParty()
+restoreDefaultParty()
 return
 map22_npc15=||do
 	eventBattle{eventBattleOptionsIndex=24, background=63, onTouch=true}
@@ -99626,7 +99626,7 @@ playSound(45)
 objSetVisible(31, false)
 sortObjects()
 mapFlagSet(1571, false)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 map22_npc16=||do
 	eventBattle{eventBattleOptionsIndex=23, background=63, onTouch=true}
@@ -99647,7 +99647,7 @@ objScript{objIndex=32, block=true, cb=|objIndex|do
 end}
 _0cced5()
 mapFlagSet(324, true)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 ::_0cca98::
 objScript{objIndex=32, block=true, cb=|objIndex|do
@@ -99659,7 +99659,7 @@ sleep(1/2)
 objSetVisible(32, false)
 sortObjects()
 mapFlagSet(1572, false)
-restorePreviousParty()
+restoreDefaultParty()
 return
 map22_npc17=||do
 	eventBattle{eventBattleOptionsIndex=23, background=63, onTouch=true}
@@ -99680,7 +99680,7 @@ objScript{objIndex=33, block=true, cb=|objIndex|do
 end}
 _0ccf36()
 mapFlagSet(325, true)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 ::_0ccacf::
 objScript{objIndex=33, block=true, cb=|objIndex|do
@@ -99692,7 +99692,7 @@ sleep(1/2)
 objSetVisible(33, false)
 sortObjects()
 mapFlagSet(1573, false)
-restorePreviousParty()
+restoreDefaultParty()
 return
 map22_npc18=||do
 	eventBattle{eventBattleOptionsIndex=23, background=63, onTouch=true}
@@ -99713,7 +99713,7 @@ objScript{objIndex=34, block=true, cb=|objIndex|do
 end}
 _0ccf94()
 mapFlagSet(326, true)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 ::_0ccb06::
 objScript{objIndex=34, block=true, cb=|objIndex|do
@@ -99725,7 +99725,7 @@ sleep(1/2)
 objSetVisible(34, false)
 sortObjects()
 mapFlagSet(1574, false)
-restorePreviousParty()
+restoreDefaultParty()
 return
 map22_npc19=||do
 	eventBattle{eventBattleOptionsIndex=23, background=63, onTouch=true}
@@ -99746,7 +99746,7 @@ objScript{objIndex=35, block=true, cb=|objIndex|do
 end}
 _0ccfff()
 mapFlagSet(327, true)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 ::_0ccb3d::
 objScript{objIndex=35, block=true, cb=|objIndex|do
@@ -99758,7 +99758,7 @@ sleep(1/2)
 objSetVisible(35, false)
 sortObjects()
 mapFlagSet(1575, false)
-restorePreviousParty()
+restoreDefaultParty()
 return
 map22_npc20=||do
 	eventBattle{eventBattleOptionsIndex=23, background=63, onTouch=true}
@@ -99779,7 +99779,7 @@ objScript{objIndex=36, block=true, cb=|objIndex|do
 end}
 _0cd070()
 mapFlagSet(328, true)
-restorePreviousParty()
+restoreDefaultParty()
 end -- return
 ::_0ccb74::
 objScript{objIndex=36, block=true, cb=|objIndex|do
@@ -99791,7 +99791,7 @@ sleep(1/2)
 objSetVisible(36, false)
 sortObjects()
 mapFlagSet(1564, false)
-restorePreviousParty()
+restoreDefaultParty()
 return
 ::_0ccb82::
 fadeOutSong(128)
@@ -99803,7 +99803,7 @@ mapFlagSet(460, false)
 mapFlagSet(462, false)
 mapFlagSet(458, false)
 mapFlagSet(449, false)
-restorePreviousParty()
+restoreDefaultParty()
 sleep(1/2)
 objScript{objIndex=49, block=true, cb=|objIndex|do
 	objAction(objIndex, 9, false)
@@ -99826,7 +99826,7 @@ mapFlagSet(460, false)
 mapFlagSet(462, false)
 mapFlagSet(458, false)
 mapFlagSet(449, false)
-restorePreviousParty()
+restoreDefaultParty()
 sleep(1/2)
 objScript{objIndex=49, block=true, cb=|objIndex|do
 	objAction(objIndex, 9, false)

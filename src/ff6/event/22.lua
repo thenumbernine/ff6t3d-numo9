@@ -14,7 +14,7 @@ local _0cc35b=||do
 end
 
 -- map22 only
-_0cc36a=||do
+local _0cc36a=||do
 	objSetSolid(17, true)
 	objSetSolid(18, true)
 	objSetSolid(21, true)
@@ -480,7 +480,7 @@ local _0cc645 = ||do
 	partySetActive(1)
 	sortObjects()
 	updateParty()
-	resetPreviousParty()
+	resetDefaultParty()
 	mapFlagSet(462, true)
 	mapFlagSet(458, true)
 	mapFlagSet(449, true)
@@ -515,10 +515,10 @@ local _0cc8e7=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 	end}
-	restorePreviousParty()
+	restoreDefaultParty()
 end
 
--- called from map22
+-- called from map22 only
 local _0ccbaa=||do
 	fadeOutSong(128)
 	sleep(1/2)
@@ -529,7 +529,7 @@ local _0ccbaa=||do
 	mapFlagSet(462, false)
 	mapFlagSet(458, false)
 	mapFlagSet(449, false)
-	restorePreviousParty()
+	restoreDefaultParty()
 	sleep(1/2)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -2513,7 +2513,7 @@ map22_npc9=||do
 		end}
 		_0ccc3e()
 		mapFlagSet(318, true)
-		restorePreviousParty()
+		restoreDefaultParty()
 	--_0cc935
 	else
 		objScript{objIndex=25, block=true, cb=|objIndex|do
@@ -2525,7 +2525,7 @@ map22_npc9=||do
 		objSetVisible(25, false)
 		sortObjects()
 		mapFlagSet(1565, false)
-		restorePreviousParty()
+		restoreDefaultParty()
 	end
 end
 
@@ -2546,7 +2546,7 @@ map22_npc10=||do
 		end}
 		_0ccc9d()
 		mapFlagSet(319, true)
-		restorePreviousParty()
+		restoreDefaultParty()
 	else
 		--_0cc96c
 		objScript{objIndex=26, block=true, cb=|objIndex|do
@@ -2558,7 +2558,7 @@ map22_npc10=||do
 		objSetVisible(26, false)
 		sortObjects()
 		mapFlagSet(1566, false)
-		restorePreviousParty()
+		restoreDefaultParty()
 	end
 end
 
@@ -2580,7 +2580,7 @@ map22_npc11=||do
 		end}
 		_0ccd07()
 		mapFlagSet(320, true)
-		restorePreviousParty()
+		restoreDefaultParty()
 	else
 		--_0cc9a3
 		objScript{objIndex=27, block=true, cb=|objIndex|do
@@ -2592,7 +2592,7 @@ map22_npc11=||do
 		objSetVisible(27, false)
 		sortObjects()
 		mapFlagSet(1567, false)
-		restorePreviousParty()
+		restoreDefaultParty()
 	end
 end
 map22_npc12=||do
@@ -2613,7 +2613,7 @@ map22_npc12=||do
 		end}
 		_0ccd72()
 		mapFlagSet(321, true)
-		restorePreviousParty()
+		restoreDefaultParty()
 	else
 		--_0cc9da
 		objScript{objIndex=28, block=true, cb=|objIndex|do
@@ -2625,7 +2625,7 @@ map22_npc12=||do
 		objSetVisible(28, false)
 		sortObjects()
 		mapFlagSet(1568, false)
-		restorePreviousParty()
+		restoreDefaultParty()
 	end
 end
 
@@ -2647,7 +2647,7 @@ map22_npc13=||do
 		end}
 		_0ccde0()
 		mapFlagSet(322, true)
-		restorePreviousParty()
+		restoreDefaultParty()
 	else
 		--_0cca11
 		objScript{objIndex=29, block=true, cb=|objIndex|do
@@ -2659,7 +2659,7 @@ map22_npc13=||do
 		objSetVisible(29, false)
 		sortObjects()
 		mapFlagSet(1569, false)
-		restorePreviousParty()
+		restoreDefaultParty()
 	end
 end
 
@@ -2681,7 +2681,7 @@ map22_npc14=||do
 		end}
 		_0cce49()
 		mapFlagSet(323, true)
-		restorePreviousParty()
+		restoreDefaultParty()
 	else
 		--_0cca48
 		objScript{objIndex=30, block=true, cb=|objIndex|do
@@ -2693,7 +2693,7 @@ map22_npc14=||do
 		objSetVisible(30, false)
 		sortObjects()
 		mapFlagSet(1570, false)
-		restorePreviousParty()
+		restoreDefaultParty()
 	end
 end
 
@@ -2710,7 +2710,7 @@ map22_npc15=||do
 		objSetVisible(31, false)
 		sortObjects()
 		mapFlagSet(1571, false)
-		restorePreviousParty()
+		restoreDefaultParty()
 	end
 end
 
@@ -2732,7 +2732,7 @@ map22_npc16=||do
 		end}
 		_0cced5()
 		mapFlagSet(324, true)
-		restorePreviousParty()
+		restoreDefaultParty()
 	else
 		--_0cca98
 		objScript{objIndex=32, block=true, cb=|objIndex|do
@@ -2744,7 +2744,7 @@ map22_npc16=||do
 		objSetVisible(32, false)
 		sortObjects()
 		mapFlagSet(1572, false)
-		restorePreviousParty()
+		restoreDefaultParty()
 	end
 end
 
@@ -2766,7 +2766,7 @@ map22_npc17=||do
 		end}
 		_0ccf36()
 		mapFlagSet(325, true)
-		restorePreviousParty()
+		restoreDefaultParty()
 	else
 		--_0ccacf
 		objScript{objIndex=33, block=true, cb=|objIndex|do
@@ -2778,7 +2778,7 @@ map22_npc17=||do
 		objSetVisible(33, false)
 		sortObjects()
 		mapFlagSet(1573, false)
-		restorePreviousParty()
+		restoreDefaultParty()
 	end
 end
 
@@ -2800,7 +2800,7 @@ map22_npc18=||do
 		end}
 		_0ccf94()
 		mapFlagSet(326, true)
-		restorePreviousParty()
+		restoreDefaultParty()
 	else
 		--_0ccb06
 		objScript{objIndex=34, block=true, cb=|objIndex|do
@@ -2812,7 +2812,7 @@ map22_npc18=||do
 		objSetVisible(34, false)
 		sortObjects()
 		mapFlagSet(1574, false)
-		restorePreviousParty()
+		restoreDefaultParty()
 	end
 end
 
@@ -2834,7 +2834,7 @@ map22_npc19=||do
 		end}
 		_0ccfff()
 		mapFlagSet(327, true)
-		restorePreviousParty()
+		restoreDefaultParty()
 	else
 		--_0ccb3d
 		objScript{objIndex=35, block=true, cb=|objIndex|do
@@ -2846,7 +2846,7 @@ map22_npc19=||do
 		objSetVisible(35, false)
 		sortObjects()
 		mapFlagSet(1575, false)
-		restorePreviousParty()
+		restoreDefaultParty()
 	end
 end
 
@@ -2868,7 +2868,7 @@ map22_npc20=||do
 		end}
 		_0cd070()
 		mapFlagSet(328, true)
-		restorePreviousParty()
+		restoreDefaultParty()
 	else
 		--_0ccb74
 		objScript{objIndex=36, block=true, cb=|objIndex|do
@@ -2880,7 +2880,7 @@ map22_npc20=||do
 		objSetVisible(36, false)
 		sortObjects()
 		mapFlagSet(1564, false)
-		restorePreviousParty()
+		restoreDefaultParty()
 	end
 end
 

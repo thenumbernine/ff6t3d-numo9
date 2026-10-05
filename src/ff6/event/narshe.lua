@@ -10,7 +10,7 @@ end
 
 -- called from monsters of both multi-party battles ...
 -- map51 locke and moogles defending terra -> _0ccb82 -> here
--- map22 all your party defending banon -> _0ccb82 -> here
+-- map22 all your party defending banon -> _0ccbaa -> here
 _0ccbd2=||do
 	partySetActive(1)
 	sortObjects()
