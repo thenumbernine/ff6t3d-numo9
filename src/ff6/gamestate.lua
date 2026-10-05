@@ -784,6 +784,29 @@ print('setMap mapIndex='..tostring(mapIndex)
 		destPos:set(parentMapPos)
 		print('setMap to parent mapIndex', mapIndex, 'pos', destPos)
 	end
+
+--[[
+TODO when do we use parentMapPos vs when do we use the door destPos?
+- almost all doors to 511==parent have correct parentMapPos ..
+... except places like chocobo stables, whose dest is {0,0}
+... and if we used 511's destPos then what would be the purpose of setParentMap's destPos anyways?
+- meanwhile the start script parentMapPos is set to narshe exactly,
+... then the bigdoor to leave narshe would take you right to land directly on narshe
+... but for some reason the game bumps it to one beneath narshe
+       (on setmap does it cycle all objs and bump you y+ past any?)
+
+with all that said ...
+... and it turns out there's a few other places in game that have this problem.
+another is south figaro.
+and another is cave to south figaro WoR turtle scene.
+--]]
+if client.stage.originalIndex == 20
+and mapIndex == 0
+and destPos == vec2(84, 33)
+then
+	destPos.y += 1
+end
+
 	if args.setParentMap then
 		-- maybe we don't want to hold onto the stage here?
 		-- maybe we just want the index

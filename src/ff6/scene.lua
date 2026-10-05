@@ -274,7 +274,6 @@ print('load found & running '..startFuncName)
 	Lights.sunlight.diffuse:set(.5, .5, .5)
 	Lights.sunlight.specular:set(.3, .2, .1)
 	Lights.sunlight.shininess = 1
-	Lights.sunlight.pitch = 10
 	pokef(ramaddr'spriteNormalExhaggeration', 8)
 end
 

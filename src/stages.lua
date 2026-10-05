@@ -1416,10 +1416,10 @@ loadStage = |index|do
 		--  so this runs an extra getter on the randomBattleIndex
 		-- (unlike above with grabs the index and encounter-rate in one fell swoop)
 		stage.doRandomBattle = |:|
-			self:doRandomBattleIndex(stage:getRandomBattleIndexAndModifier())
+			self:doRandomBattleIndex(stage:getRandomBattleIndexAndRateModifier(gameState.client.army.leader))
 
 		stage.onClientStep = |:, playerEnt|do
-			local randomBattleIndex, rateModifier = self:getRandomBattleIndexAndRateModifier()
+			local randomBattleIndex, rateModifier = self:getRandomBattleIndexAndRateModifier(playerEnt)
 			if entStepShouldBattle(playerEnt, rateModifier) then
 				fork(||do
 					self:doRandomBattleIndex(randomBattleIndex)
@@ -1430,7 +1430,7 @@ loadStage = |index|do
 		-- currently only for autogen stages, so I'll use some generated-stage-specific stuff here ...
 		local randomBattleIndex = args.randomBattleIndex
 		if randomBattleIndex then
-			stage.getRandomBattleIndexAndRateModifier = |:|(randomBattleIndex, nil)
+			stage.getRandomBattleIndexAndRateModifier = |:, playerEnt|(randomBattleIndex, nil)
 
 		elseif args.worldRandomBattles then
 			-- mapIndex = 0 or 1
@@ -1440,7 +1440,7 @@ loadStage = |index|do
 			-- 0-3: <-> {normal, low, high, none}
 			local rateModifierForEncounterRate = {[0]=1, .5, 2, 0}
 
-			stage.getRandomBattleIndexAndRateModifier = |:|do
+			stage.getRandomBattleIndexAndRateModifier = |:, playerEnt|do
 				local x = math.floor(math.clamp(playerEnt.pos.x, 0, 255))
 				local y = math.floor(math.clamp(255 - playerEnt.pos.y, 0, 255))
 
