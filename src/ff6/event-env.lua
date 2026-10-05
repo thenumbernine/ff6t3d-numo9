@@ -883,6 +883,7 @@ objJumpHigh = |objIndex|do
 end
 
 -- event-cmds
+-- (should this be event-threads?  I think no...)
 objScript = |args|do
 	local objIndex = args!.objIndex
 	local block = args.block
