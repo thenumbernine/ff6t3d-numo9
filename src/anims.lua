@@ -93,7 +93,7 @@ local charFrameNames = {
 	'standl',		--'walking_left_2',
 	'walkl2',		--'walking_left_3',
 	'wound',		--'near_fatal',
-	'ready',
+	'ready',		--					= 10
 	'pain',			--'hit',
 	'stand',		--'attacking_1',
 	'swing',		--'attacking_2',
@@ -103,7 +103,7 @@ local charFrameNames = {
 	'cast2',		--'casting_2',
 	'dead',			--'dead_vert',
 	'eyesclosed',	--'eyes_closed_down',
-	'winkd',		--'winking_down',
+	'winkd',		--'winking_down',	= 20
 	'eyesclosedl',	--'eyes_closed_left',
 	'handsupd',		--'arms_up_down',
 	'handsupu',		--'arms_up_up',
@@ -113,7 +113,7 @@ local charFrameNames = {
 	'waveu1',		--'waving_1_up',
 	'waveu2',		--'waving_2_up',
 	'laugh1',		--'laughing_1',
-	'laugh2',		--'laughing_2',
+	'laugh2',		--'laughing_2',	= 30
 	'startled',		--'surprised',
 	'sadd',			--'head_down_down',
 	'sadu',			--'head_down_up',
@@ -123,7 +123,7 @@ local charFrameNames = {
 	'finger2',		--'wagging_finger_2',
 	'special',
 	'tent',
-	'dead2',		--'dead_horz',
+	'dead2',		--'dead_horz', = 40
 	'npc_special_1',
 	'npc_waving_1',
 	'npc_waving_2',
@@ -468,6 +468,11 @@ do
 					end
 				end
 			end
+
+			-- all the 40-frame sprites have dead and dead2/dead_horz, but i didn't save any dead2 cuz it's duplicated,
+			-- so just duplicate it here
+			anim.frames.dead2 ??= anim.frames.dead
+
 			anim.seqs = table.union({}, charSeqs)
 			-- while I'm here, how about some sequences for single-frames
 			-- how else should I specify to use these?

@@ -884,9 +884,9 @@ print('setMap mapIndex='..tostring(mapIndex)
 		mapFlagSet(437, false, true)
 		mapFlagSet(439, false, true)
 
-		if args.entrance then
-			client.army:moveToStage(newStage, yFlippedDestStandPos)
-		end
+		--if args.entrance then
+		client.army:moveToStage(newStage, yFlippedDestStandPos)
+		--end
 		client.armies[viewArmyIndex]:moveToStage(newStage, yFlippedDestStandPos)
 
 		-- if it's a scripted map change then we want to move over all parties?
