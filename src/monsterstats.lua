@@ -331,6 +331,7 @@ local getFormationMonsters=|formationIndex|do
 								s.spriteIndex = nil
 								s.spriteWidth = nil
 								s.spriteHeight = nil
+								s.spriteScale = {1,1}	-- override Monster's vec2(.75,.75)
 								-- use the battle palettes instead...
 								local palIndex = require 'ff6.charstats'.characterPaletteIndexes[1+info.graphics]
 								s.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
