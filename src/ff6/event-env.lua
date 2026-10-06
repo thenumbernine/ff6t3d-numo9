@@ -1665,45 +1665,98 @@ openShopMenu = |shopIndex|do
 		end
 	end
 
-	local items = require 'items'
 	local Window = require 'window'
-	local win, refreshWin
-	win = Window{
+	local UI = require 'ui'
+	local items = require 'items'
+
+	local moneyWin = Window{client=client, lines={''}}
+	local refreshMoneyWin = ||do
+		moneyWin:setLines{'$'..tostring(client.gold)}
+		moneyWin.pos.x = UI.size.x - moneyWin.size.x - 1
+		moneyWin:refreshBorder()
+	end
+	refreshMoneyWin()
+
+	local buySellWin = Window{
 		client = client,
-	}
-	refreshWin = ||
-		win:setLines(
-			table{
-				{
-					text = shop.shopType..' shop     you: $'..tostring(client?.gold),
-					cantSelect = true,
-				},
-				{
-					text = '',
-					cantSelect = true,
-				},
-			}:append(table.mapi(shop, |itemName| items![itemName])
-			:mapi(|item| do
-				local count = select(2, client.backpack:findi(nil, |entry| entry.item == item))?.count ?? 0
-				local itemPrice = math.ceil(item.price * modifier)
-				return {
-					text = 'x'..count..' $'..itemPrice..' '..item.name,
-					onSelect = |win|do
-						if client.gold < itemPrice then
-							fork(||do
-								client:dialog'Not enough GP!'
-							end)
-						else
-							client.gold -= itemPrice
-							client:addItem(item)
-							refreshWin()
-						end
-					end,
-				}
-			end))
-		)
-	refreshWin()
-	win:doModal()
+		-- on-close, close the moneyWin also
+		close = |:|do
+			moneyWin:close()
+			Window.close(self)
+		end,
+		lines = {
+			{
+				text = 'Buy',
+				onSelect = ||do
+					local win = Window{
+						client = client,
+					}
+					local refresh
+					refresh = ||
+						win:setLines(
+							table{
+								{
+									text = shop.shopType..' shop',
+									cantSelect = true,
+								},
+								{
+									text = '',
+									cantSelect = true,
+								},
+							}:append(table.mapi(shop, |itemName| items![itemName])
+							:mapi(|item| do
+								local count = select(2, client.backpack:findi(nil, |entry| entry.item == item))?.count ?? 0
+								local itemPrice = math.ceil(item.price * modifier)
+								return {
+									text = 'x'..count..' $'..itemPrice..' '..item.name,
+									onSelect = |win|do
+										if client.gold < itemPrice then
+											client:dialog'Not enough GP!'
+										else
+											client.gold -= itemPrice
+											refreshMoneyWin()
+											client:addItem(item)
+											refresh()
+										end
+									end,
+								}
+							end))
+						)
+					refresh()
+					fork(|| win:doModal())
+				end,
+			},
+			{
+				text = 'Sell',
+				onSelect = ||do
+					local win = Window{
+						client = client,
+					}
+					local refresh
+					refresh = ||do
+						win:setLines(client.backpack:mapi(|entry|do
+							return {
+								text = 'x'..entry.count..' $'..entry.item.price..' '..entry.item.name,
+								onSelect = ||do
+									client.gold += entry.item.price
+									refreshMoneyWin()
+									client:removeItem(entry.item)
+									refresh()
+								end,
+							}
+						end))
+					end
+					refresh()
+					fork(|| win:doModal())
+				end,
+			},
+			{
+				text = 'Done',
+				onSelect = |win| win:close(),
+			}
+		}
+	}:doModal()
+
 	yield()
 end
 

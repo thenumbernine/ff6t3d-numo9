@@ -69,6 +69,7 @@ Window.init = |:,args|do
 	self.draw3D = args.draw3D
 	self.ok = args.ok
 	self.cancel = args.cancel
+	self.close = args.close
 	self.transparent = args.transparent
 	self.hidden = args.hidden
 	self.noInteraction = args.noInteraction	-- hides >, disables arrow input

@@ -825,6 +825,7 @@ args:
 	monsters = table of names of monsters
 	expGiven = fwded to battle
 	jpGiven = fwded to battle
+	allies (optional) = allies
 --]]
 Stage.placeMonstersAndFightClient = |args|do
 	local client = args!.client
@@ -840,6 +841,7 @@ Stage.placeMonstersAndFightClient = |args|do
 		affiliation = 'evil',
 		client = ClientAbs(),	-- dummy client for enemies
 	}
+
 	local battleBox = box3(
 		(leader.standPos - Battle.radius):floor(),
 		(leader.standPos + Battle.radius):floor()
@@ -864,31 +866,54 @@ Stage.placeMonstersAndFightClient = |args|do
 	end
 	--]]
 
+	local allyArmy
+
 	local s = ''
 	local sep = ''
-	for j,stat in ipairs(args!.monsters) do
-		if type(stat) ~= 'table' then
-			stat = monsterStats![stat]
-		end
-		stat = table.union(
-			{},
-			stat,
-			{
-				stage = stage,
-				standPos = canStands:pickRandom(),
-				dirIndex = math.random(0, 3),
-				army = monsterArmy,
-			}
-		)
-		-- add this monster
-		local e = Monster(stat)
-		-- TODO monster jobs
-		-- until then, just clear the anim to use the spriteIndex
-		e.anim = stat.anim
-		if not battleBox:contains(e.standPos) then
-			battleBox:stretch(e.standPos)
+	for _,team in ipairs{'monsters', 'allies'} do
+		local monsterArgTable = args[team]
+		if monsterArgTable and #monsterArgTable > 0 then
+			local army
+			if team == 'monsters' then
+				army = monsterArmy
+			else
+				--if args.allies and #args.allies > 0 then
+				army = allyArmy ??:= Army{
+					affiliation = 'good',
+					client = ClientAbs(),
+				}
+			end
+
+			for j,stat in ipairs(monsterArgTable) do
+				if type(stat) ~= 'table' then
+					stat = monsterStats![stat]
+				end
+				stat = table.union(
+					{},
+					stat,
+					{
+						stage = stage,
+						standPos = canStands:pickRandom(),
+						dirIndex = math.random(0, 3),
+						army = army,
+					}
+				)
+				-- add this monster
+				local e = Monster(stat)
+				-- TODO monster jobs
+				-- until then, just clear the anim to use the spriteIndex
+				e.anim = stat.anim
+				if not battleBox:contains(e.standPos) then
+					battleBox:stretch(e.standPos)
+				end
+			end
 		end
 	end
+
+	local battleArmies = table()
+	battleArmies:insert(client.army)
+	if #monsterArmy.ents > 0 then battleArmies:insert(monsterArmy) end
+	if allyArmy and #allyArmy.ents > 0 then battleArmies:insert(allyArmy) end
 
 	if #monsterArmy.ents == 0 then
 		print('!!! WARNING !!! Stage.placeMonstersAndFightClient, monsterArmy got 0 ents!')
@@ -898,11 +923,7 @@ Stage.placeMonstersAndFightClient = |args|do
 	local battle = Battle{
 		stage = stage,
 		bbox = battleBox,
-		armies = {
-			client.army,
-			monsterArmy,
-			-- TODO include neighboring clients ...
-		},
+		armies = battleArmies,
 		-- TODO determine this in Battle based on winners and loser?
 		expGiven = args.expGiven,
 		jpGiven = args.jpGiven,
@@ -916,15 +937,100 @@ end
 
 -- static helper
 Stage.battleAgainstFormation = |client, formationIndex|do
-	-- this is gonna get all the battle info ...
-	-- .monsters, .exp, .jp ...
-	local getFormationMonsters = require 'monsterstats'.getFormationMonsters
-	local battleArgs = getFormationMonsters(formationIndex)
+	-- this creates and returns the args that get passed to Stage.placeMonstersAndFightClient
+	-- formationIndex is 0-based
+	--local getFormationMonsters = require 'monsterstats'.getFormationMonsters
+	--local battleArgs = getFormationMonsters(formationIndex)
+	--local getFormationMonsters=|formationIndex|do
+	-- formations is 1-based
+	local formations = require 'ff6.monster-formations'.formations
+
+	local battleArgs = {}
+	if formationIndex >= #formations then
+		print'formationIndex is OOB'
+	else
+		local formation = formations![1+formationIndex]
+
+		--battleArgs.monsterIntro = formation.intro
+		battleArgs.noNormal = formation.noNormal
+		battleArgs.noBack = formation.noBack
+		battleArgs.noPincer = formation.noPincer
+		battleArgs.noSide = formation.noSide
+		battleArgs.noFanFare = formation.noFanFare
+		battleArgs.noJokerDoom = formation.noJokerDoom
+		battleArgs.noLeap = formation.noLeap
+
+		battleArgs.cantRun = formation.cantRun
+		--battleArgs.notOnVeldt = formation.notOnVeldt
+		battleArgs.noPreEmptiveAttack = formation.noPreEmptiveAttack
+		--battleArgs.music = formation.music
+		--battleArgs.continuousMusic = formation.continuousMusic
+
+		-- now pick monster info out of the formation_t ...
+		battleArgs.monsters = table()
+
+		-- should I give exp upon monster death or all at once at the end?
+		battleArgs.expGiven = 0
+		for formationPlace=0,5 do
+			local monsterIndex = formation.monsters[formationPlace]
+			if monsterIndex then
+				local s = table.union({}, monsterStats[1+monsterIndex])
+				s.formationPlace = formationPlace
+				battleArgs.monsters:insert(s)
+				battleArgs.expGiven += s.expGiven or 0
+			end
+		end
+		-- "MP"? "JP"?
+		battleArgs.jpGiven = formation.jpGiven
+
+		-- really it's not a script, it's more like battle-character-data
+		if formation.battleChars then
+			for i=1,4 do
+				local info = formation.battleChars.chars[i]
+				if info then
+					local charStats = info.graphics and require 'ff6.charstats'!.characterStats[1+info.graphics]?.name
+					local s = table.union({}, monsterStats[1+info.monster])
+					-- sometimes monsterStats doesn't have the name ...
+					-- ... then use the charStats' name?
+					-- or always use charStats' name?
+					if s.name == '' and charStats?.name then s.name = charStats.name end
+					s.formationPlace = i-1
+					if info.graphics then
+						local anims = require 'anims'
+						s.anim = anims[1+info.graphics]
+						if s.anim then
+							-- don't use the monster sprite
+							s.spriteIndex = nil
+							s.spriteWidth = nil
+							s.spriteHeight = nil
+							s.spriteScale = {1,1}	-- override Monster's vec2(.75,.75)
+							-- use the battle palettes instead...
+							local palIndex = require 'ff6.charstats'.characterPaletteIndexes[1+info.graphics]
+							s.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
+							s.paletteOffset = (palIndex & 0xf) << 4
+						end
+					end
+					if info.enemy then
+						battleArgs.monsters:insert(s)
+					else
+						battleArgs.allies ??= table()
+						battleArgs.allies:insert(s)
+					end
+				end
+			end
+		end
+
+		-- TODO Formation2 .normal .back .pincer .side battle type ...
+		-- TODO Formation2.event ?
+	end
+
 	if not battleArgs.monsters or #battleArgs.monsters == 0 then
 		-- TODO this constraint will have to be lifted, since some battles like kefka in imperial base are empty until the battle-script runs
 		print('!!! WARNING !!! Stage.battleAgainstFormation '..formationIndex..': got no monsters!')
 	end
+
 	battleArgs.client = client
+
 	return Stage.placeMonstersAndFightClient(battleArgs)
 end
 

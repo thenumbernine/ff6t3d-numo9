@@ -240,11 +240,14 @@ Battle.checkEndBattle = |:|do
 	cheer animation stop
 	--]]
 
-	local winningClients = table()
+	local winningClients = table()	-- who to send battle-ending messages to
 	local winningEnts = table()
 	for _,affiliation in ipairs(affiliationsAlive) do
 		for _,army in ipairs(armiesAliveForAffiliation[affiliation]) do
-			winningClients:insertUnique(army.client)
+			local Client = require 'client'
+			if Client:isa(army.client) then
+				winningClients:insertUnique(army.client)
+			end
 			for _,ent in ipairs(army.ents) do
 				-- if it was removed from battle then it doesn't get a share in the exp...
 				if ent and not ent:hasAttribute'RemovedFromBattle' then
@@ -286,7 +289,7 @@ print('Battle.endBattle '..tostring(ent.name)..' gave common drop '..tostring(en
 	-- [[
 	if self.expGiven and self.expGiven > 0 then
 		-- TODO or just tell per winning army's clients?
-		self:tellClients(winningClients, 'Got '..self.expGiven..' Exp!')
+		self:tellClients(winningClients, 'Got '..self.expGiven..' Exp!', true)
 		for _,ent in ipairs(winningEnts) do
 			local oldLevel = ent.level
 			ent:addExp(self.expGiven)
@@ -305,7 +308,7 @@ print('Battle.endBattle '..tostring(ent.name)..' gave common drop '..tostring(en
 		end
 	end
 	if self.jpGiven and self.jpGiven > 0 then
-		self:tellClients(winningClients, 'Got '..self.jpGiven..' JP!')
+		self:tellClients(winningClients, 'Got '..self.jpGiven..' JP!', true)
 		for _,ent in ipairs(winningEnts) do
 			if ent.job then
 				ent:addJP(self.jpGiven, ent.job)
@@ -314,14 +317,14 @@ print('Battle.endBattle '..tostring(ent.name)..' gave common drop '..tostring(en
 	end
 	-- collect gold from dead monsters
 	if goldWon > 0 then
-		self:tellClients(winningClients, 'Got '..goldWon..' gold!')
+		self:tellClients(winningClients, 'Got '..goldWon..' gold!', true)
 		-- TODO divide into shares?
 		for _,client in ipairs(winningClients) do
 			client.gold += goldWon
 		end
 	end
 	for _,item in ipairs(itemsWon) do
-		self:tellClients(winningClients, 'Got '..tostring(item.name))
+		self:tellClients(winningClients, 'Got '..tostring(item.name), true)
 		for _,client in ipairs(winningClients) do
 			client:addItem(item)
 		end
@@ -374,6 +377,7 @@ Battle.endBattle = |:|do
 	-- remove monsters after battle
 	local Client = require 'client'
 	for _,army in ipairs(self.armies) do
+		-- delete ents of all non-player armies
 		if not Client:isa(army.client) then
 			while #army.ents > 0 do
 				local e = army.ents[1]
@@ -1560,21 +1564,9 @@ print('Battle.stealFrom target had no items!')
 	}
 end
 
-Battle.tellClients = |:, clients, text| do
-	for _,client in ipairs(clients) do
-		Window{
-			client = client,
-			lines = {text},
-			ok = |win| win:close(),
-		}:doModal()
-	end
-end
-
--- TODO modal <=> just tellClients() ?
--- or vice versa? since tellClients will block in client order...
-Battle.tellAllClients = |:,text,modal|do
+Battle.tellClients = |:, clients, text, modal| do
 	local wins = table()
-	for client in self:clientiter() do
+	for _,client in ipairs(clients) do
 		wins:insert(Window{
 			client = client,
 			lines = {text},
@@ -1589,6 +1581,8 @@ Battle.tellAllClients = |:,text,modal|do
 		)
 	end
 end
+
+Battle.tellAllClients = |:,...| self:tellClients(self:getAllClients(), ...)
 
 Battle.useItemOnTile = |:, attacker, item, tilepos| do
 	attacker:lookAt(tilepos + .5)

@@ -314,17 +314,16 @@ end
 			end
 		else
 			local leader
-			-- [[
 			if eventEnv.eventIsRunning() then
 				leader = gameState.getTopChar()
+				-- TODO this still won't track
+				-- because Client will track the army.leader
+				-- sooo ... in-cutscene always set view.manual == false?
 			else
-			--]]
 				leader = client and client.army and client.army.leader
-			-- [[
 			end
-			--]]
 			if leader then
-				gameState.view:setStandPos(leader.standPos:unpack())
+				gameState.view:setPos(leader.pos)
 			end
 		end
 	end
@@ -334,7 +333,9 @@ end
 	-- then all members of mapCharIndexes should move as well
 	-- needed for inns to work.
 	-- (but causes terra to step out of bounds in intro...)
-	if eventEnv.eventIsRunning() then
+	if eventEnv.eventIsRunning()
+	and not client.army.battle
+	then
 		local leader, leaderCharIndex, leaderIndexInParty = gameState.getTopChar()
 		if leader then
 			for i=leaderIndexInParty+1,#gameState.mapPartyChars do

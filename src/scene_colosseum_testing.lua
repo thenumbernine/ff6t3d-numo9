@@ -151,6 +151,10 @@ scene.start = |:| do
 			local formationNames = table()
 			local formations = require 'ff6.monster-formations'.formations
 			for formationIndex=0,0x23f do	-- numMonsterBattleFormations
+				-- this is all still very ugly.
+				-- maybe I should just allocate the Monster objects and get their name...
+				-- but that'd be very bloated
+				-- hmmmmmmmm
 				local formation = formations![1+formationIndex]
 				local s = '#'..formationIndex..': '
 				-- add monsters

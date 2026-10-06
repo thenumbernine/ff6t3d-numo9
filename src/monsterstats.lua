@@ -268,93 +268,6 @@ end):setmetatable(nil)
 
 applyNamedFields(monsterStats)
 
--- this creates and returns the args that get passed to Stage.placeMonstersAndFightClient
--- formationIndex is 0-based
-local getFormationMonsters=|formationIndex|do
-	-- formations is 1-based
-	local formations = require 'ff6.monster-formations'.formations
-
-	local makeBattleArgs = {}
-	if formationIndex >= #formations then
-		print'formationIndex is OOB'
-	else
-		local formation = formations![1+formationIndex]
-
-		--makeBattleArgs.monsterIntro = formation.intro
-		makeBattleArgs.noNormal = formation.noNormal
-		makeBattleArgs.noBack = formation.noBack
-		makeBattleArgs.noPincer = formation.noPincer
-		makeBattleArgs.noSide = formation.noSide
-		makeBattleArgs.noFanFare = formation.noFanFare
-		makeBattleArgs.noJokerDoom = formation.noJokerDoom
-		makeBattleArgs.noLeap = formation.noLeap
-
-		makeBattleArgs.cantRun = formation.cantRun
-		--makeBattleArgs.notOnVeldt = formation.notOnVeldt
-		makeBattleArgs.noPreEmptiveAttack = formation.noPreEmptiveAttack
-		--makeBattleArgs.music = formation.music
-		--makeBattleArgs.continuousMusic = formation.continuousMusic
-
-		-- now pick monster info out of the formation_t ...
-		makeBattleArgs.monsters = table()
-
-		-- should I give exp upon monster death or all at once at the end?
-		makeBattleArgs.expGiven = 0
-		for formationPlace=0,5 do
-			local monsterIndex = formation.monsters[formationPlace]
-			if monsterIndex then
-				local s = table.union({}, monsterStats[1+monsterIndex])
-				s.formationPlace = formationPlace
-				makeBattleArgs.monsters:insert(s)
-				makeBattleArgs.expGiven += s.expGiven or 0
-			end
-		end
-		-- "MP"? "JP"?
-		makeBattleArgs.jpGiven = formation.jpGiven
-
-		-- really it's not a script, it's more like battle-character-data
-		if formation.battleChars then
-			for i=1,4 do
-				local info = formation.battleChars.chars[i]
-				if info then
-					local charStats = info.graphics and require 'ff6.charstats'!.characterStats[1+info.graphics]?.name
-					if info.enemy then
-						local s = table.union({}, monsterStats[1+info.monster])
-						-- sometimes monsterStats doesn't have the name ...
-						-- ... then use the charStats' name?
-						-- or always use charStats' name?
-						if s.name == '' and charStats?.name then s.name = charStats.name end
-						s.formationPlace = i-1
-						if info.graphics then
-							local anims = require 'anims'
-							s.anim = anims[1+info.graphics]
-							if s.anim then
-								-- don't use the monster sprite
-								s.spriteIndex = nil
-								s.spriteWidth = nil
-								s.spriteHeight = nil
-								s.spriteScale = {1,1}	-- override Monster's vec2(.75,.75)
-								-- use the battle palettes instead...
-								local palIndex = require 'ff6.charstats'.characterPaletteIndexes[1+info.graphics]
-								s.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
-								s.paletteOffset = (palIndex & 0xf) << 4
-							end
-						end
-						makeBattleArgs.monsters:insert(s)
-					else
-						-- new army for this one...
-						print('!!! TODO !!! need to add a friendly to this battle')
-					end
-				end
-			end
-		end
-
-		-- TODO Formation2 .normal .back .pincer .side battle type ...
-		-- TODO Formation2.event ?
-	end
-	return makeBattleArgs
-end
-
 -- TODO where to put this ...
 -- randomBattleIndex is 0-based
 local getMonsterRandomBattleArgs = |randomBattleIndex|do
@@ -372,5 +285,4 @@ end
 return {
 	monsterStats = monsterStats,
 	getMonsterRandomBattleArgs = getMonsterRandomBattleArgs,
-	getFormationMonsters = getFormationMonsters,
 }
