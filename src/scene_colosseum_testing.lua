@@ -4,7 +4,6 @@ TODO rename 'scene' to 'gamemode' or something
 local range = require 'ext.range'
 local vec3 = require 'vec.vec3'
 local ClientAbs = require 'clientabs'
-local monsterStats = require 'monsterstats'.monsterStats
 local charBaselineStats = require 'charstats'.charBaselineStats
 local expForLevelUp = require 'charstats'.expForLevelUp
 local items = require 'items'
@@ -147,14 +146,41 @@ scene.start = |:| do
 		onAct = |ent, otherEnt, client|do
 			if not client then return end
 
-			local monsterStats = require 'monsterstats'
-			local formationNames = range(0,0x240-1)	-- numMonsterBattleFormations
-			:mapi(|formationIndex|do
-				return '#'..formationIndex..': '
-				..monsterStats.getFormationMonsters(formationIndex)
-					.monsters:mapi(|monster| monster.name)
-					:concat', '
-			end)
+			local monsterStats = require 'monsterstats'.monsterStats
+			local sep = ''
+			local formationNames = table()
+			local formations = require 'ff6.monster-formations'.formations
+			for formationIndex=0,0x23f do	-- numMonsterBattleFormations
+				local formation = formations![1+formationIndex]
+				local s = '#'..formationIndex..': '
+				-- add monsters
+				for formationIndex=0,5 do
+					local monsterIndex = formation.monsters[formationIndex]
+					if monsterIndex then
+						local monsterArgs = monsterStats[1+monsterIndex]
+						s ..= sep .. monsterArgs.name
+						sep = ', '
+					end
+				end
+				-- add characters
+				if formation.battleChars then
+					for i=1,4 do
+						local info = formation.battleChars.chars[i]
+						if info and info.enemy then
+							local name = monsterStats[1+info.monster].name
+							if name == '' and info.graphics then
+								local charStats = require 'ff6.charstats'!.characterStats[1+info.graphics]
+								if charStats then
+									name = charStats.name or ''
+								end
+							end
+							s ..= sep .. name
+							sep = ', '
+						end
+					end
+				end
+				formationNames:insert(s)
+			end
 			fork(||do
 				local formationIndexPlus1
 				formationName, formationIndexPlus1 = client:prompt(formationNames)

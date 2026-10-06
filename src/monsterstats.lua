@@ -313,15 +313,17 @@ local getFormationMonsters=|formationIndex|do
 		makeBattleArgs.jpGiven = formation.jpGiven
 
 		-- really it's not a script, it's more like battle-character-data
-		local battleScriptIndex = formation.hasScript and (formation.script or 0) or nil
-		local battleScripts = require 'ff6.monster-formations'.battleScripts
-		local battleChars = battleScriptIndex and battleScripts[1+battleScriptIndex]
-		if battleChars then
+		if formation.battleChars then
 			for i=1,4 do
-				local info = battleChars.chars[i]
+				local info = formation.battleChars.chars[i]
 				if info then
+					local charStats = info.graphics and require 'ff6.charstats'!.characterStats[1+info.graphics]?.name
 					if info.enemy then
 						local s = table.union({}, monsterStats[1+info.monster])
+						-- sometimes monsterStats doesn't have the name ...
+						-- ... then use the charStats' name?
+						-- or always use charStats' name?
+						if s.name == '' and charStats?.name then s.name = charStats.name end
 						s.formationPlace = i-1
 						if info.graphics then
 							local anims = require 'anims'
