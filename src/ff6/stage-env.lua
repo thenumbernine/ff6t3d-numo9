@@ -56,8 +56,11 @@ npcAct = |func, npcEnt, playerEnt, client|do
 
 	-- if we're already in an event then should we be doing npcAct?
 	-- especially the locke/mog battle to save terra ...
-	--if eventEnv.eventIsRunning() then return end
-	-- sometimes yeah if it is a background start event...
+	if eventEnv.eventIsRunning() then return end
+	-- but what if it is a background start event?
+	--  wait does start events trigger "eventIsRunning"?
+	--  should start events trigger "eventIsRunning"?
+	-- NOTICE without this line, cyan intro fight with sabin shadow stalls short when they should jump into magiteks
 
 	-- see if the callback exists first
 	-- before fixing the party at our leader's location
