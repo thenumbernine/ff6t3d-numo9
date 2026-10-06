@@ -136,7 +136,7 @@ Entity.delete = |:|do
 	self.removeMe = true
 end
 
-Entity.setPos = |:,pos| self:setPosv((pos!.unpack or table.unpack)(pos))
+Entity.setPos = |:,pos| self:setPosv((pos.unpack or table.unpack)(pos))
 
 Entity.setPosv = |:,x,y,z|do
 	self.lastpos:set(self.pos)
