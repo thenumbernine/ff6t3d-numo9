@@ -104,7 +104,6 @@ StatWindow.refresh = |:, field, equip|do
 		lines:insert(tostring(gold)..' - gold')
 	end
 
-
 	self:setLines(lines)
 
 	self.pos.x = 2

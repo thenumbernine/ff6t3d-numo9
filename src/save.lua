@@ -16,6 +16,7 @@ local treasureFlagSize = 64
 local mapFlagSize = 224
 local formationFlagSize = 512>>3	-- gau only saves 256 but meh let's save them all
 local eventVarsSize = 8
+local numTimers = 4
 -- TODO battleFormationFlagSize = 64
 
 --[[
@@ -743,7 +744,24 @@ trace('!!! how did you get so many units in your team? !!! only saving '..Client
 			reportstructend'eventVars'
 		end
 
-		-- TODO timers
+		-- timers
+		for i=0,numTimers-1 do
+			local timer = eventEnv.timers[i+1]
+			local cb = timer.cb or 0
+			reportstructbegin('timer', numTimers)
+			local duration = timer.endTime and (timer.endTime - time()) * 60 or 0
+			pushword('duration', duration)
+			pushword(cb & 0xffff, 'cblo')
+			pushbyte(
+				(cb >> 16) & f,
+				| (timer.showInMenu and 0x10 or 0)
+				| (timer.endsBattle and 0x20 or 0)
+				| (timer.showInMap and 0x40 or 0)
+				| (timer.pauseInMenu and 0x80 or 0),
+				'cbHiAndFlags'
+			)
+			reportstructend'timer'
+		end
 
 		reportstructend'gameState'
 		--]]
