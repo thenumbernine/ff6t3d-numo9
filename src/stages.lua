@@ -1392,25 +1392,28 @@ loadStage = |index|do
 		assert.eq(stage.onClientStep, nil, "can't randomBattleIndex and onClientStep, TODO just fwd one to the other")
 
 		-- helper for all autogen stages:
-		stage.doRandomBattleIndex = |:, randomBattleIndex|do
+		stage.doRandomBattleIndex = |:, randomBattleIndex, isVeldt|do
 			if not randomBattleIndex then return end
 			local formationIndex, chooseNextFour = getMonsterRandomBattleArgs(randomBattleIndex)
 			local gameState = require 'ff6.gamestate'
-			gameState.formationBattle(formationIndex)
+			gameState.formationBattle(formationIndex, isVeldt)
 		end
 
 		-- script calls this to invoke a random-battle
 		--  so this runs an extra getter on the randomBattleIndex
 		-- (unlike above with grabs the index and encounter-rate in one fell swoop)
-		stage.doRandomBattle = |:|
-			self:doRandomBattleIndex(stage:getRandomBattleIndexAndRateModifier(gameState.client.army.leader))
+		stage.doRandomBattle = |:| do
+			local playerEnt = gameState.client.army.leader
+			local randomBattleIndex, rateModifier, isVeldt = self:getRandomBattleIndexAndRateModifier(playerEnt)
+			self:doRandomBattleIndex(randomBattleIndex, isVeldt)
+		end
 
 		stage.onClientStep = |:, playerEnt|do
-			local randomBattleIndex, rateModifier = self:getRandomBattleIndexAndRateModifier(playerEnt)
+			local randomBattleIndex, rateModifier, isVeldt = self:getRandomBattleIndexAndRateModifier(playerEnt)
 			if entStepShouldBattle(playerEnt, rateModifier) then
 				-- TODO here lookup the world tile info and determine if it's veldt or not
 				fork(||do
-					self:doRandomBattleIndex(randomBattleIndex)
+					self:doRandomBattleIndex(randomBattleIndex, isVeldt)
 				end)
 			end
 		end
@@ -1441,8 +1444,14 @@ loadStage = |index|do
 
 				local tilePropsDataBlobIndex = aux.tilePropsDataRelIndex + tilePropsDataBlobBaseIndex
 				local tilePropsBlobAddr = blobaddr('data', tilePropsDataBlobIndex)
+				-- "WorldTileProps" in ff6/ff6.lua
 				local tileProps = peekw(tilePropsBlobAddr + (tileIndex << 1))
 				local battleBG = 0xf & (tileProps >> 8)
+				local isVeldt = 0 ~= 0x2000 & tileProps
+				--local hasMonsterBattles = 0 ~= 0x40 & tileProps	-- this is everywhere tho, right?
+				--local blocksWalking = 0 ~= 0x10 & tileProps		-- TODO this but not here
+				--local isPhoenixCave = 0 ~= 0x4000 & tileProps		-- TODO this but not here... as a touch trigger?
+				--local isKefkasTower = 0 ~= 0x8000 & tileProps		-- TODO this but not here... as a touch trigger?
 
 				-- this is {grass, forest, desert, dirt}
 				-- and now I have to export the terrain/tile data of the original world maps ...
@@ -1458,7 +1467,7 @@ loadStage = |index|do
 				-- 0-255: lookup into randomBattleOptions / game.monsterRandomBattles
 				local randomBattleIndex = worldSectorRandomBattleInfo![1+terrainIndex]
 
-				return randomBattleIndex, rateModifierForEncounterRate![encounterRate]
+				return randomBattleIndex, rateModifierForEncounterRate![encounterRate], isVeldt
 			end
 		end
 	end

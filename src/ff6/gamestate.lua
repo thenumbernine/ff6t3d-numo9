@@ -552,8 +552,8 @@ end
 
 -- used in src/stages.lua's loadStage args.randomBattleIndex (which is generated-stage-specific)
 -- still autogen-centric
-formationBattle = |formationIndex|do
-print('formationBattle', formationIndex)
+formationBattle = |formationIndex, isVeldt|do
+print('formationBattle', formationIndex, isVeldt)
 	-- save what battle we've encountered
 	formationFlagSet(formationIndex, true, true)
 
@@ -634,7 +634,7 @@ print('new script battle -- pushing '..#pushThreads..' threads, leaving '..#thre
 	xpcall(||do
 		-- start a new battle
 		local Stage = require 'stage'
-		local battle, monsterArmy = Stage.battleAgainstFormation(client, formationIndex)
+		local battle, monsterArmy = Stage.battleAgainstFormation(client, formationIndex, isVeldt)
 
 		-- wait for battle to finish
 		local join = require 'util'.join

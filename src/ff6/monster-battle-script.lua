@@ -7642,7 +7642,7 @@ return {
 			end--if
 			addGauToParty()
 			dialog("Uwao, aooh![PAUSE] I'm [SLEEP 11]![PAUSE]\nI'm your friend![PAUSE]\nLet's travel together![PAUSE][END]")	-- 36
-			sendGauToVeldt()
+			endBattleAfterGauReturnsFromVeldt()
 		end,
 		react=|:|do
 			if wasTargetedWithItem("Dried Meat")

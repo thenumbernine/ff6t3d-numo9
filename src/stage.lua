@@ -935,8 +935,32 @@ Stage.placeMonstersAndFightClient = |args|do
 	--]]
 end
 
--- static helper
-Stage.battleAgainstFormation = |client, formationIndex|do
+--[[
+static helper
+
+isVeldt:
+if this is set then a battle needs some special things on ending:
+When the monsters all die, battleEvent27 is run, which adds character 11 (Gau) to the battle and dialogs "Uwaoo~!!".
+	... but I don't see how things go further.
+
+Gau is represented by monster #370
+- monster 370 is the only monster in formation 502...
+	... so when battles finish, it is as if they switch over to battle 502 (maybe?).
+- monster 370 is also the only entry in battle-character-set #10.
+	- it has a single character with graphic=11 (Gau) with monster 370 (Gau's monster-AI tied to battle-events in Veldt)
+	... so it it as if they switch the battle-chars to 10
+	... and formation 458 runs battle-chars 10
+	... but formation 458 already has a monster in it: monster 332 in spot #2 ... the dirt dragon ... weird ...
+	(does anyone ever use formation 458?)
+	- it is used by event-battle-options #88, which is never used.
+	- it is used by a random-battle in map #157 ... which has random-battles disabled.
+Monster 370 has a react-AI, if you used Dried Meat on it:
+- if you've not got Gau then run battleEvent 13 for Gau's intro.
+- if you hit Gau then run battleEvent 28 and he runs off
+- act-AI, Gau calls 'addGauToParty'.  unconditionally.
+	This must skip adding Gau if you haven't got him yet (battle flag 105 is clear)
+--]]
+Stage.battleAgainstFormation = |client, formationIndex, isVeldt|do
 	-- this creates and returns the args that get passed to Stage.placeMonstersAndFightClient
 	-- formationIndex is 0-based
 	--local getFormationMonsters = require 'monsterstats'.getFormationMonsters
