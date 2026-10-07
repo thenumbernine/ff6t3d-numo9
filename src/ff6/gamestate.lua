@@ -486,8 +486,8 @@ battleVarInc = |flagIndex, value| do
 end
 
 
--- which of the 512 formations you've encountered
--- for Gau's Rage
+-- which of the 576 formations you've encountered for Gau's Rage
+-- (but Gau can only learn 256 of them)
 formationFlagBytes = {}
 formationFlagGet = |flagIndex|do
 	return 0 ~= 1 & ((formationFlagBytes[flagIndex>>3] or 0) >> (flagIndex&7))

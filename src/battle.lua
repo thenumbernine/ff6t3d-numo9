@@ -105,7 +105,10 @@ Battle.runBattleTicks = |:|do
 		self:incrementTimers()
 
 		-- stop the battle
-		if self:checkEndBattle() then return end
+		if self:checkEndBattle() then
+			self:endBattle()
+			return
+		end
 
 		-- run next ready ent
 		if #self.turnReadyEnts > 0 then
@@ -169,7 +172,6 @@ end
 
 -- run every tick to see if we're done
 Battle.checkEndBattle = |:|do
-
 --[=[ old code? only based on armies
 
 	local armiesAlive = table()
@@ -269,13 +271,13 @@ Battle.checkEndBattle = |:|do
 				if ent then
 					deadEnemies:insert(ent)
 					goldWon += ent.gold or 0
-print('Battle.endBattle '..tostring(ent.name)..' gave gold '..tostring(ent.gold))
+print('Battle.checkEndBattle '..tostring(ent.name)..' gave gold '..tostring(ent.gold))
 					if math.random(8) == 8 then
 						itemsWon:insert(ent.rareReceive)
-print('Battle.endBattle '..tostring(ent.name)..' gave rare drop '..tostring(ent?.rareReceive?.name))
+print('Battle.checkEndBattle '..tostring(ent.name)..' gave rare drop '..tostring(ent?.rareReceive?.name))
 					else
 						itemsWon:insert(ent.commonReceive)
-print('Battle.endBattle '..tostring(ent.name)..' gave common drop '..tostring(ent?.commonReceive?.name))
+print('Battle.checkEndBattle '..tostring(ent.name)..' gave common drop '..tostring(ent?.commonReceive?.name))
 					end
 				end
 			end
@@ -297,9 +299,10 @@ print('Battle.endBattle '..tostring(ent.name)..' gave common drop '..tostring(en
 			if newLevel > oldLevel then
 				-- it blocks, right?
 				local entClient = ent.army.client
-				if entClient then
+				local Client = require 'client'
+				if entClient and Client:isa(entClient) then
 					Window{
-						client = entClient ,
+						client = entClient,
 						lines = {tostring(ent.name)..' is now level '..newLevel..'!'},
 						ok = |win| win:close(),
 					}:doModal()
@@ -354,13 +357,12 @@ print('Battle.endBattle '..tostring(ent.name)..' gave common drop '..tostring(en
 	end
 	--]]
 
-	self:endBattle()
-	return true	-- don't run the next battle tick
+	return true	-- tell caller to call endBattle and don't run the next battle tick
 --]=]
 end
 
 -- call externally to end the battle immediately, no given exp or jp or etc
--- called by checkEndBattle
+-- called by whoever calls checkEndBattle if it returns true
 Battle.endBattle = |:|do
 	self.currentEnt = nil
 	self.done = true
@@ -1565,6 +1567,7 @@ print('Battle.stealFrom target had no items!')
 end
 
 Battle.tellClients = |:, clients, text, modal| do
+print('Battle:tellAllClients', text, modal)
 	local wins = table()
 	for _,client in ipairs(clients) do
 		wins:insert(Window{
@@ -1586,30 +1589,18 @@ Battle.tellAllClients = |:,...| self:tellClients(self:getAllClients(), ...)
 
 Battle.useItemOnTile = |:, attacker, item, tilepos| do
 	attacker:lookAt(tilepos + .5)
-	for _,ent in ipairs(self:entsAtStandPos(tilepos)) do
+	local hitEnts = self:entsAtStandPos(tilepos)
+	for _,ent in ipairs(hitEnts) do
 		calc:useItemOnUnit(ent, item, attacker)
 	end
-end
 
--- used for drawing borders around battles etc
-Battle.drawBorder=|:|do
---[=[ TODO something that looks nice
-	local colors = require 'util'.colors
-	local b = self.bbox
-
-	matpush()
-	for i=0,self.stage.size.z do
-		mattrans(0,0,1)
-		rectb(
-			b.min.x,
-			b.min.y,
-			b.max.x - b.min.x + 1,
-			b.max.y - b.min.y + 1,
-			colors.white
-		)
-	end
-	matpop()
---]=]
+	self:handleAIReact{
+		skillName = 'Item',
+		attacker = attacker,
+		item = item,
+		hitEnts = hitEnts,
+		targetedEnts = hitEnts,
+	}
 end
 
 return Battle

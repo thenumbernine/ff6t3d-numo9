@@ -18,6 +18,7 @@ local dirForIndex = require 'util'.dirForIndex
 local colors = require 'util'.colors
 local monsterStats = require 'monsterstats'.monsterStats
 local Light = require 'entity.light'
+local anims = require 'anims'
 
 
 local Particle = class()
@@ -826,6 +827,7 @@ args:
 	expGiven = fwded to battle
 	jpGiven = fwded to battle
 	allies (optional) = allies
+	isVeldt
 --]]
 Stage.placeMonstersAndFightClient = |args|do
 	local client = args!.client
@@ -928,38 +930,86 @@ Stage.placeMonstersAndFightClient = |args|do
 		expGiven = args.expGiven,
 		jpGiven = args.jpGiven,
 	}
+
+	--[[
+	isVeldt:
+	if this is set then a battle needs some special things on ending:
+	When the monsters all die, battleEvent 27 is run, which adds character 11 (Gau) to the battle and dialogs "Uwaoo~!!".
+		... but I don't see how things go further.
+
+	Gau is represented by monster #370
+	- monster 370 is the only monster in formation 502...
+		... so when battles finish, it is as if they switch over to battle 502 (maybe?).
+	- monster 370 is also the only entry in battle-character-set #10.
+		- it has a single character with graphic=11 (Gau) with monster 370 (Gau's monster-AI tied to battleEvent in Veldt)
+		... so it it as if they switch the battle-chars to 10
+		... and formation 458 runs battle-chars 10
+		... but formation 458 already has a monster in it: monster 332 in spot #2 ... the dirt dragon ... weird ...
+		(does anyone ever use formation 458?)
+		- it is used by event-battle-options #88, which is never used.
+		- it is used by a random-battle in map #157 ... which has random-battles disabled.
+	Monster 370 has a react-AI, if you used Dried Meat on it:
+	- if you've not got Gau then run battleEvent 13 for Gau's intro.
+	- if you hit Gau then run battleEvent 28 and he runs off
+	- act-AI, Gau calls 'addGauToParty'.  unconditionally.
+	This must skip adding Gau if you haven't got him yet (battle flag 105 is clear)
+	--]]
+	if args.isVeldt then
+		local oldCheckEndBattle = battle.checkEndBattle
+		battle.checkEndBattle = |:|do
+			if self.hasAddedGau then return end
+
+			-- wait til its over and intercept the end signal
+			-- (this call will also give exp, so don't do it more than once... vanilla game did it never mind you)
+			if not oldCheckEndBattle(self) then return end
+
+			-- only do this once (then properly end)
+			self.hasAddedGau = true
+
+			-- add gau.
+			-- just happens to be battleCharSet 10
+			local gauArmy = Army{
+				affiliation = 'good',
+				client = ClientAbs(),
+			}
+			local battleChar = require 'ff6.monster-formations'.battleChars[11].chars[1]
+			local charStats = require 'ff6.charstats'.characterStats[1+battleChar.graphics]?.name
+			local gauArgs = table.union(
+				{},
+				monsterStats[1+battleChar.monster],
+				{
+					name = charStats.name,
+					formationPlace = 0,
+					stage = stage,
+					standPos = canStands:pickRandom(),
+					dirIndex = math.random(0,3),
+					army = gauArmy,
+				}
+			)
+			-- undo the monster stuff
+			gauArgs.spriteIndex = nil
+			gauArgs.spriteWidth = nil
+			gauArgs.spriteHeight = nil
+			gauArgs.spriteScale = {1,1}
+			local palIndex = require 'ff6.charstats'.characterPaletteIndexes[1+battleChar.graphics]
+			gauArgs.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
+			gauArgs.paletteOffset = (palIndex & 0xf) << 4
+
+			local gau = Monster(gauArgs)
+			gau.anim = anims[1+battleChar.graphics]
+
+			battle.ents:insert(gau)
+			battle.armies:insert(gauArmy)
+
+			gau:beginBattle(battle)
+			gauArmy:beginBattle(battle)
+		end
+	end
+
 	return battle, monsterArmy
-	--]]
-	--[[ rope in other clients nearby
-	leader:checkForBattleByProximity(5)
-	--]]
 end
 
---[[
-static helper
-
-isVeldt:
-if this is set then a battle needs some special things on ending:
-When the monsters all die, battleEvent27 is run, which adds character 11 (Gau) to the battle and dialogs "Uwaoo~!!".
-	... but I don't see how things go further.
-
-Gau is represented by monster #370
-- monster 370 is the only monster in formation 502...
-	... so when battles finish, it is as if they switch over to battle 502 (maybe?).
-- monster 370 is also the only entry in battle-character-set #10.
-	- it has a single character with graphic=11 (Gau) with monster 370 (Gau's monster-AI tied to battle-events in Veldt)
-	... so it it as if they switch the battle-chars to 10
-	... and formation 458 runs battle-chars 10
-	... but formation 458 already has a monster in it: monster 332 in spot #2 ... the dirt dragon ... weird ...
-	(does anyone ever use formation 458?)
-	- it is used by event-battle-options #88, which is never used.
-	- it is used by a random-battle in map #157 ... which has random-battles disabled.
-Monster 370 has a react-AI, if you used Dried Meat on it:
-- if you've not got Gau then run battleEvent 13 for Gau's intro.
-- if you hit Gau then run battleEvent 28 and he runs off
-- act-AI, Gau calls 'addGauToParty'.  unconditionally.
-	This must skip adding Gau if you haven't got him yet (battle flag 105 is clear)
---]]
+-- static helper
 Stage.battleAgainstFormation = |client, formationIndex, isVeldt|do
 	-- this creates and returns the args that get passed to Stage.placeMonstersAndFightClient
 	-- formationIndex is 0-based
@@ -1010,18 +1060,17 @@ Stage.battleAgainstFormation = |client, formationIndex, isVeldt|do
 		-- really it's not a script, it's more like battle-character-data
 		if formation.battleChars then
 			for i=1,4 do
-				local info = formation.battleChars.chars[i]
-				if info then
-					local charStats = info.graphics and require 'ff6.charstats'!.characterStats[1+info.graphics]?.name
-					local s = table.union({}, monsterStats[1+info.monster])
+				local battleChar = formation.battleChars.chars[i]
+				if battleChar then
+					local charStats = battleChar.graphics and require 'ff6.charstats'!.characterStats[1+battleChar.graphics]?.name
+					local s = table.union({}, monsterStats[1+battleChar.monster])
 					-- sometimes monsterStats doesn't have the name ...
 					-- ... then use the charStats' name?
 					-- or always use charStats' name?
 					if s.name == '' and charStats?.name then s.name = charStats.name end
 					s.formationPlace = i-1
-					if info.graphics then
-						local anims = require 'anims'
-						s.anim = anims[1+info.graphics]
+					if battleChar.graphics then
+						s.anim = anims[1+battleChar.graphics]
 						if s.anim then
 							-- don't use the monster sprite
 							s.spriteIndex = nil
@@ -1029,12 +1078,12 @@ Stage.battleAgainstFormation = |client, formationIndex, isVeldt|do
 							s.spriteHeight = nil
 							s.spriteScale = {1,1}	-- override Monster's vec2(.75,.75)
 							-- use the battle palettes instead...
-							local palIndex = require 'ff6.charstats'.characterPaletteIndexes[1+info.graphics]
+							local palIndex = require 'ff6.charstats'.characterPaletteIndexes[1+battleChar.graphics]
 							s.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
 							s.paletteOffset = (palIndex & 0xf) << 4
 						end
 					end
-					if info.enemy then
+					if battleChar.enemy then
 						battleArgs.monsters:insert(s)
 					else
 						battleArgs.allies ??= table()
@@ -1054,6 +1103,7 @@ Stage.battleAgainstFormation = |client, formationIndex, isVeldt|do
 	end
 
 	battleArgs.client = client
+	battleArgs.isVeldt = isVeldt
 
 	return Stage.placeMonstersAndFightClient(battleArgs)
 end

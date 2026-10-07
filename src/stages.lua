@@ -1391,10 +1391,32 @@ loadStage = |index|do
 	then
 		assert.eq(stage.onClientStep, nil, "can't randomBattleIndex and onClientStep, TODO just fwd one to the other")
 
+		local getVeldtRandomBattle = ||do
+			-- pick a random formation flag that has been set
+			local gameState = require 'ff6.gamestate'
+			local formationFlags = table()
+			for i=0,0x23f do
+				local formation = require 'ff6.monster-formations'.formations[1+i]
+				if gameState.formationFlag[i]
+				and not (formation and formation.notOnVeldt)
+				then
+					formationFlags:insert(i)
+				end
+			end
+			local randomBattleIndex = formationFlags:pickRandom()
+print('picking veldt battle', randomBattleIndex)
+			return randomBattleIndex
+		end
+
 		-- helper for all autogen stages:
 		stage.doRandomBattleIndex = |:, randomBattleIndex, isVeldt|do
-			if not randomBattleIndex then return end
-			local formationIndex, chooseNextFour = getMonsterRandomBattleArgs(randomBattleIndex)
+			local formationIndex
+			if isVeldt then
+				formationIndex = getVeldtRandomBattle()
+			else
+				if not randomBattleIndex then return end
+				formationIndex, chooseNextFour = getMonsterRandomBattleArgs(randomBattleIndex)
+			end
 			local gameState = require 'ff6.gamestate'
 			gameState.formationBattle(formationIndex, isVeldt)
 		end

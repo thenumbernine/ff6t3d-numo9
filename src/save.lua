@@ -14,7 +14,11 @@ local Army = require 'army'
 local battleFlagSize = 37
 local treasureFlagSize = 64
 local mapFlagSize = 224
+
+-- TODO make this 576>>3 and add 8 more bytes into the save files maybe
+-- but the vanilla game only ever saves the first 512 of them so :shrug:
 local formationFlagSize = 512>>3	-- gau only saves 256 but meh let's save them all
+
 local eventVarsSize = 8
 local numTimers = 4
 -- TODO battleFormationFlagSize = 64

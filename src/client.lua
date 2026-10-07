@@ -861,13 +861,6 @@ Client.render = |:|do
 	-- should we store battles in stage?
 	-- should we draw battle borders at all?
 	-- should we someday enforce battle borders?
-	if stage then
-		for _,battle in ipairs(Battle.battles) do
-			if battle.stage == stage then
-				battle:drawBorder()
-			end
-		end
-	end
 
 	local winstack = self.army and self.army.winstack
 	for _,win in ipairs(winstack) do
@@ -875,42 +868,6 @@ Client.render = |:|do
 			win:draw3D(self)
 		end
 	end
-
---[[ debug final pass show all the stand tiles as wireframe
-	if self.army.leader then
-		local color = colors.white
-		blend(1)	-- average with background
-		--pokew(ramaddr'blendColor', 0xffff)
-		--blend(5)	-- average with constant color
-		--cls(nil, true)	-- without depth testing?
-		local cx, cy, cz = self.army.leader.pos:unpack()
-		cx = math.floor(cx)
-		cy = math.floor(cy)
-		cz = math.floor(cz)
-		local radius = 3
-		for x = math.max(0, cx - radius), math.min(cx + radius, stage.size.x-1) do
-			for y = math.max(0, cy - radius), math.min(cy + radius, stage.size.y-1) do
-				--for z = math.max(0, cz - radius), math.min(cz + radius, stage.size.z-1) do
-				for z = 0,stage.size.z-1 do
-					if stage:canStand(x,y,z) then
-						hiliteTileSurface(self.client:getStage(), x,y,z)
-					end
-				end
-			end
-		end
-		blend(-1)
-	end
---]]
---[[ debug show the surface of the tile we're standing on
-	local leader = self.army.leader
-	if leader then
-		pokew(ramaddr'blendColor', 0xffff)
-		blend(1)
-		hiliteTileSurface(self.client:getStage(), leader.standPos.x, leader.standPos.y, leader.standPos.z, colors.red)
-		blend(-1)
-	end
---]]
-
 
 -- [[ update menus.
 -- TODO

@@ -279,7 +279,7 @@ local getMonsterRandomBattleArgs = |randomBattleIndex|do
 	local groupIndex = math.floor(math.random(0,15) / 5)
 	local formationIndex = formationEntry![1+groupIndex]
 
-	return formationIndex,  formationEntry.chooseFromNextFour
+	return formationIndex, formationEntry.chooseFromNextFour
 end
 
 return {

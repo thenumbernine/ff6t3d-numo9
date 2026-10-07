@@ -45,8 +45,28 @@ characterFormationSlot = range(0,3):mapi(|i| ({}, i)):setmetatable(nil)
 
 
 -- these are run by monster #370, which is Gau when he pops in from the Veldt
-addGauToParty = ||print'addGauToParty'
-sendGauToVeldt = ||print'sendGauToVeldt'
+addGauToParty = ||do
+print'addGauToParty'
+	-- but this is called on Gau act, even after he says "I'm hungry"
+	-- with no other condition
+	-- so I think I still have to check here whether he was targeted with Dried Meat
+	if not wasTargetedWithItem'Dried Meat' then return end
+
+	local client = gameState.client
+	local numChars = #client.army.ents:filteri(|e| e)
+	if numChars >= 4 then return end	-- can't add
+
+	local armyIndex = client.armies:findi(client.army)
+	eventEnv.charSetParty(11, armyIndex)
+
+	client.ents[12].hidden = false
+	client.ents[12].scriptDeleted = false
+end
+endBattleAfterGauReturnsFromVeldt = ||do
+	print'endBattleAfterGauReturnsFromVeldt'
+	-- assume we are operating on a Battle that has had its checkEndBattle overridden so ...
+	local battle = ctx()!.battle!:endBattle()
+end
 
 -- [[ battle-env stuff, runs on a separate script cmdset
 local battleEventEnv = {}
@@ -272,12 +292,10 @@ end
 
 wasTargeted=|| not not ctx()!.targetedEnts:findi(ctx()!.currentEnt)
 
-wasTargetedWithAction=|skillName|do
-	return wasTargeted()
-	and skillName == ctx().skillName
+wasTargetedWithAction=|skillName|
+	wasTargeted() and skillName == ctx().skillName
 	-- and attacking-skill's name matches ...
 	-- notice "action" is ff6 menu name...
-end
 
 --[[
 ... are 0-based spell-indexes
@@ -289,6 +307,7 @@ only used in ff6 script with:
 --]]
 wasTargetedWithSpell=|...|do
 	if not wasTargeted() then return end
+	--if ctx().skillName ~= 'Spell' then return end	-- "Magic"? "X-Magic"?
 	local spell = ctx().spell
 	if not spell then return end
 	local spells = require 'spells'
@@ -296,6 +315,11 @@ wasTargetedWithSpell=|...|do
 		:mapi(|i| spells![1+i])
 		:findi(spell)
 end
+
+wasTargetedWithItem=|itemName|
+	wasTargeted()
+	and ctx().skillName == 'Item'
+	and itemName == ctx().item?.name
 
 -- Ipooh only, which is Vargas' bear, as makeTargetable(48)
 -- does this bring them back into the battle?
