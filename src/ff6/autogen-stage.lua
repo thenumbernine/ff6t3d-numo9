@@ -6,7 +6,7 @@ local mapAuxInfo = require 'ff6.autogen-stage-aux'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 
-local baseSheetIndex = sheetBlobIndexForName['generated tileset world 0']
+local baseSheetIndex = sheetBlobIndexForName['generated map sheet world 0']
 
 
 local AutogenStage = Stage:subclass()
@@ -15,7 +15,7 @@ AutogenStage.initData = |:, args|do
 	-- vec3 to be voxelmap-stage-compat
 	self.size = args!.size -> (|size| vec3(size![1], size![2], 0))
 	self.aux = mapAuxInfo![1+self!.originalIndex]
-	if #self.aux == 0 then
+	if #self.aux.zAndLayers == 0 then
 		print('!!! WARNING !!! AutogenStage mapIndex='..tostring(self.originalIndex)..' has no layers, nothing will be drawn')
 	end
 end
@@ -69,7 +69,7 @@ AutogenStage.zScale = 1
 --]]
 AutogenStage.draw = |:, client|do
 	local aux = self.aux
-	if #aux == 0 then return end
+	if #aux.zAndLayers == 0 then return end
 	poke(ramaddr'cullFace', 0)
 
 	--[[ use fixed palette per map
@@ -92,29 +92,33 @@ AutogenStage.draw = |:, client|do
 
 	-- TODO only wrap for some stages ... world, serpent trench, lete river, leaving figaro castle on chocobo, etc
 
-	for i,layer in ipairs(aux) do
-		local sheetIndex = layer.sheetOffset + baseSheetIndex
-		for dy=-1,0 do
-			for dx=-1,0 do
-				matpush()
-				mattrans(
-					(tx + dx) * sx,
-					(ty + dy + 1) * sy,
-					self.zOffset + (i-1) * self.zScale
-				)
-				matscale(1/16, -1/16, 1/16)
+	for i,zAndLayer in ipairs(aux.zAndLayers) do
+		local tilemapInfo = aux.layerTilemaps[zAndLayer.layer]
+		if tilemapInfo then
+			local sheetIndex = zAndLayer.sheetOffset + baseSheetIndex
+			for dy=-1,0 do
+				for dx=-1,0 do
+					matpush()
+					mattrans(
+						(tx + dx) * sx,
+						(ty + dy + 1) * sy,
+						self.zOffset + (i-1) * self.zScale
+					)
+					matscale(1/16, -1/16, 1/16)
 
-				tilemap(
-					layer.tilemapOfsX, layer.tilemapOfsY,-- tileX, tileY
-					sx, sy,						-- tilesWide, tilesHigh
-					0, 0,						-- screenX, screenY
-					tilemapIndexOffset,			-- tilemapIndexOffset
-					true,						-- draw16x16Sprites
-					sheetIndex,					-- sheetIndex
-					layer.tilemap				-- tilemapIndex
-				)
+					tilemap(
+						tilemapInfo.tilemapOfsX,	-- tileX
+						tilemapInfo.tilemapOfsY,	-- tileY
+						sx, sy,						-- tilesWide, tilesHigh
+						0, 0,						-- screenX, screenY
+						tilemapIndexOffset,			-- tilemapIndexOffset
+						true,						-- draw16x16Sprites
+						sheetIndex,					-- sheetIndex
+						tilemapInfo.tilemap			-- tilemapIndex
+					)
 
-				matpop()
+					matpop()
+				end
 			end
 		end
 	end

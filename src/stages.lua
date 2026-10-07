@@ -1422,6 +1422,7 @@ loadStage = |index|do
 		stage.onClientStep = |:, playerEnt|do
 			local randomBattleIndex, rateModifier = self:getRandomBattleIndexAndRateModifier(playerEnt)
 			if entStepShouldBattle(playerEnt, rateModifier) then
+				-- TODO here lookup the world tile info and determine if it's veldt or not
 				fork(||do
 					self:doRandomBattleIndex(randomBattleIndex)
 				end)
@@ -1445,6 +1446,7 @@ loadStage = |index|do
 				local x = math.floor(math.clamp(playerEnt.pos.x, 0, 255))
 				local y = math.floor(math.clamp(255 - playerEnt.pos.y, 0, 255))
 
+				-- so the layout data is a lookup per-tile into the tileprops, which is a uint16 of flags
 				local tileIndex = peek(mapLayoutDataBlobAddrs![mapIndex] + (x | (y << 8)))
 				local tileProps = peekw(mapTilePropsDataBlobAddrs![mapIndex] + (tileIndex << 1))
 				local battleBG = 0xf & (tileProps >> 8)

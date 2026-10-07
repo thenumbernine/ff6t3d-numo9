@@ -262,7 +262,7 @@ fieldstack:remove()
 				else
 					trace('!!! WARNING idk how to handle '..tostring(field.name))
 				end
-trace('reading', addr + field.ofs - persistBlobAddr, fieldstack:concat'.'..'.'..field.name, o[field.name])
+--print('reading', addr + field.ofs - persistBlobAddr, fieldstack:concat'.'..'.'..field.name, o[field.name])
 			end
 			return o
 		end
@@ -272,9 +272,9 @@ trace('reading', addr + field.ofs - persistBlobAddr, fieldstack:concat'.'..'.'..
 
 		local saveVer = peekw(addr)
 		local fields = assert.index(fieldsForVersion, saveVer, "can't load that version")
-trace(tstamp(), 'readfields() begin')
+--print(tstamp(), 'readfields() begin')
 		local o = readfields(fields, addr)
-trace(tstamp(), 'readfields() end')
+--print(tstamp(), 'readfields() end')
 
 		-- truncate before debug-serialization
 		-- don't remove so we dont screw up indexing for armies
@@ -287,7 +287,7 @@ trace(tstamp(), 'readfields() end')
 			end
 		end
 
---trace(getfenv(0).require'ext.tolua'(o))
+--print(getfenv(0).require'ext.tolua'(o))
 		self.gold = o.gold
 
 		-- reset client.armies before adding them
@@ -334,7 +334,7 @@ trace(tstamp(), 'readfields() end')
 
 		local entForIndex = {}
 		for i,srcent in ipairs(o.ents) do
---trace('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
+--print('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
 			-- whats an indicator of the ent field existence?
 			if srcent and srcent.hpMax and srcent.hpMax > 0 then
 				srcent.client = self
@@ -527,39 +527,39 @@ assert.eq(self.armies[i], army)
 
 		local pushbyte = |x, name| do
 -- extra debugging, to validate what is being written
---trace('writing', addr-persistBlobAddr, name, x)
+--print('writing', addr-persistBlobAddr, name, x)
 			reportfield(name, 1)
 			poke(addr, tonumber(x) or 0)
---trace('verifying', ('0x%02x'):format(peek(addr)))
+--print('verifying', ('0x%02x'):format(peek(addr)))
 			addr += 1
 		end
 		local pushword = |x, name| do
 -- extra debugging, to validate what is being written
---trace('writing', addr-persistBlobAddr, name, x)
+--print('writing', addr-persistBlobAddr, name, x)
 			reportfield(name, 2)
 			pokew(addr, tonumber(x) or 0)
---trace('verifying', ('0x%04x'):format(peekw(addr)))
+--print('verifying', ('0x%04x'):format(peekw(addr)))
 			addr += 2
 		end
 		local pushlong = |x, name| do
 -- extra debugging, to validate what is being written
---trace('writing', addr-persistBlobAddr, name, x)
+--print('writing', addr-persistBlobAddr, name, x)
 			reportfield(name, 4)
 			pokel(addr, tonumber(x) or 0)
---trace('verifying', ('0x%08x'):format(peekl(addr)))
+--print('verifying', ('0x%08x'):format(peekl(addr)))
 			addr += 4
 		end
 		local pushfloat = |x, name| do
 -- extra debugging, to validate what is being written
---trace('writing', addr-persistBlobAddr, name, x)
+--print('writing', addr-persistBlobAddr, name, x)
 			reportfield(name, 4, 'float')
 			pokef(addr, tonumber(x) or 0)
---trace('verifying', ('0x%08x'):format(peekf(addr)))
+--print('verifying', ('0x%08x'):format(peekf(addr)))
 			addr += 4
 		end
 		local pushstring = |s, len, name| do
 -- extra debugging, to validate what is being written
---trace('writing', addr-persistBlobAddr, name, s)
+--print('writing', addr-persistBlobAddr, name, s)
 			reportfield(name, len, 'string')
 			-- TODO strcpy(addr, str) for copying from string to mem
 			for j=0,len-1 do
@@ -571,7 +571,7 @@ assert.eq(self.armies[i], army)
 -- extra debugging, to validate what is being written
 			local i = (table.findi(items, item) or 0) - 1
 			-- how many max items? 64k?
---trace('writing', addr-persistBlobAddr, name, i, item?.name)
+--print('writing', addr-persistBlobAddr, name, i, item?.name)
 			pushword(i, name)
 		end
 
@@ -584,7 +584,7 @@ assert.eq(self.armies[i], army)
 		-- then save units
 		local allEnts = self.ents
 		if #allEnts > Client.maxTeamSize then
-trace('!!! how did you get so many units in your team? !!! only saving '..Client.maxTeamSize..' of your '..#allEnts..' ents')
+print('!!! how did you get so many units in your team? !!! only saving '..Client.maxTeamSize..' of your '..#allEnts..' ents')
 			allEnts = allEnts:sub(1, Client.maxTeamSize)
 		end
 		for i=1,Client.maxTeamSize do
@@ -753,7 +753,7 @@ trace('!!! how did you get so many units in your team? !!! only saving '..Client
 			pushword('duration', duration)
 			pushword(cb & 0xffff, 'cblo')
 			pushbyte(
-				(cb >> 16) & f,
+				((cb >> 16) & 0xf)
 				| (timer.showInMenu and 0x10 or 0)
 				| (timer.endsBattle and 0x20 or 0)
 				| (timer.showInMap and 0x40 or 0)

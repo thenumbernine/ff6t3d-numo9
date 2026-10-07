@@ -47,7 +47,7 @@ value =
 local mapAuxInfo = {}
 
 -- lines to output to a file, for pasting into src/blobs.lua
--- just says "	'generated tileset # gfxs # # # #',	-- sheet#"
+-- just says "	'generated map sheet # gfxs # # # #',	-- sheet#"
 local sheetDescFile = assert(prelimDir'sheetdescs.txt':open'w')
 sheetDescFile:write[[
 paste into src/blobs.lua, within sheetBlobNameForIndex[], at generated with scripts/build-prelim-tilemap.rua area
@@ -60,19 +60,20 @@ Entry.init = |:,size|do
 	self.img = Image(256, 256, 3, 'uint8_t'):clear()
 	self.size = size:clone()
 	self.pos = vec2i()
+	self.index = 0
+	self.sizeInTiles = vec2i(256 / self.size.x, 256 / self.size.y)
+	self.indexMax = self.sizeInTiles.x * self.sizeInTiles.y
+	assert.gt(self.indexMax, 0)
 end
 Entry.inc = |:|do
 	assert(not self.full)
-	local pos = self.pos:clone()
-	self.pos.x += self.size.x
-	if self.pos.x >= 256 then
-		self.pos.x = 0
-		self.pos.y += self.size.y
-		if self.pos.y >= 256 then
-			self.pos.y = 0
-			self.full = true
-		end
-	end
+	assert.lt(self.index, self.indexMax)
+	local lastIndex = self.index
+	self.index = self.index + 1
+	self.full = self.index >= self.indexMax
+	local tileX = lastIndex % self.sizeInTiles.x
+	local tileY = (lastIndex - tileX) / self.sizeInTiles.x
+	local pos = vec2i(tileX * self.size.x, tileY * self.size.y)
 	return pos, self.img
 end
 local getTileMapRegion = |size|do
@@ -112,112 +113,6 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	local tileSheetCachePerLayer = {} -- [layerIndex][zIndex]
 	mapAuxInfo[1+mapIndex] = table()
 
-	-- unique identifier for the tilesheet
-	local maxTileSet = 2
-	if mapIndex < 3 then maxTileSet = 1 end
-	for layerIndex=1,maxTileSet do
-		local maxZ = 1
-		if mapIndex < 3 then maxZ = 0 end
-		for zIndex=0,maxZ do
-			local animIndex = map.animatedLayers1And2
-			-- unique tilesheet: {map.tileset#, map.gfx1, map.gfx2, map.gfx3, map.gfx4}
-			local tilesetIndex = tonumber(map['tileset'..layerIndex])
-			local tileSheetKey = mapIndex < 3
-				and 'worldmap_'..mapIndex
-				or tilesetIndex..'_'..zIndex..'_'..mapInfo!.gfxIndexes:mapi(tostring):concat'_'
-					..'_'..gfxLayer3Index
-					..'_'..animIndex
-			local tileSheetCacheEntry = tileSheetCache[tileSheetKey]
-			if not tileSheetCacheEntry then
-				-- save with the first palette
-				-- (TODO count palette usage and save with most prevalent palette?)
-				--local paletteIndex = tonumber(map.palette)
-				--local palette = require 'ff6.graphics'.makePalette(game, game.mapPalettes + paletteIndex, 4, 16*8)
-				-- but this fails on world maps so...
-				local palette = mapInfo!.palette
-
-				-- use animations
--- unique: map.animatedLayers1And2
-				local frameIndex = 0
-				local startOffset = game.mapAnimPropOfs[animIndex]
-				assert.eq(startOffset % ffi.sizeof(game.MapAnimProps), 0)
-				local startIndex = startOffset / ffi.sizeof(game.MapAnimProps)
-				local count = 32
-
-				gfxDatas[5] = range(0,count-1):mapi(function(i)
-					local p = game.mapAnimProps[startIndex + i]
-					return ffi.string(game.mapAnimGraphics + p.frames.s[frameIndex], 0x80)
-				end):concat()
-
-				-- size-in-tiles
-				local size = vec2i(16, 16)
-				local sheetImg = Image(16 * size.x, 16 * size.y, 1, 'uint8_t'):clear()
-				local tile16x16Index = 0
-				for j=0,size.y-1 do
-					local y0 = j << 4
-					for i=0,size.x-1 do
-						local x0 = i << 4
-						if mapIndex < 3 then
-							-- world maps
-							game.layer1worlddrawtile16x16(
-								sheetImg,
-								x0, y0,
-								tile16x16Index,
-								worldInfo.tilesetdata,
-								worldInfo.gfxdata
-							)
-						else
-							-- TODO ... need gfx layer3 index for truly unique sheets
-							-- otherwise mt kolts bridge wont show
-							game.layer1and2drawtile16x16(
-								sheetImg,
-								x0, y0,
-								tile16x16Index,
-								game.mapTilesetCache![tilesetIndex]!.data,--mapInfo.tilesetDatas[layer]
-								1 << zIndex,
-								gfxDatas,
-								gfxLayer3Data,
-								gfxLayer3Ofs
-							)
-						end
-						tile16x16Index += 1
-					end
-				end
-
-				sheetImg.palette = palette
-				sheetImg:save(prelimDir('sheet'..numsuffix(sheetIndex)..'.png'))
-				tileSheetCacheEntry = {
-					img = sheetImg,
-					sheetIndex = sheetIndex,
-				}
-				tileSheetCache[tileSheetKey] = tileSheetCacheEntry
-				sheetDescFile:write(
-					"\t'generated tileset "
-					..(mapIndex < 3
-						and 'world '..mapIndex.."'"
-						or tilesetIndex
-							..' z '..zIndex
-							.." gfxs "..mapInfo!.gfxIndexes:mapi(tostring):concat' '
-								..' gfx3 '..gfxLayer3Index
-								..' anim12 '..animIndex
-							.."'"
-					)..",	-- "..sheetIndex
-					..'\n'
-				)
-
-				sheetIndex += 1
-			end
-			tileSheetCachePerLayer[layerIndex] ??= {}
-			tileSheetCachePerLayer[layerIndex][zIndex] = tileSheetCacheEntry
-print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
-	..' ... has tileset '..tilesetIndex
-	..' gfxs '..mapInfo!.gfxIndexes:mapi(tostring):concat' '
-	..' gfx3 '..gfxLayer3Index
-	..' anim12'..animIndex
-	..' ... got sheet '..tileSheetCacheEntry!.sheetIndex)
-		end
-	end
-
 	local zAndLayers =
 		mapIndex < 3
 		-- world maps: remove all but layer 1's
@@ -225,27 +120,132 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 		-- remove layer-3's
 		or table.filteri(mapInfo!.zAndLayers, |v| v[2] ~= 3)
 
+	mapAuxInfo[1+mapIndex].zAndLayers = table()	-- z and layers info
+
+	-- unique identifier for the tilesheet
+	for _,zAndLayer in ipairs(zAndLayers) do
+		local zIndex, layerIndex = table.unpack(zAndLayer)
+		local animIndex = map.animatedLayers1And2
+		-- unique tilesheet: {map.tileset#, map.gfx1, map.gfx2, map.gfx3, map.gfx4}
+		local tilesetIndex = tonumber(map['tileset'..layerIndex])
+		local tileSheetKey = mapIndex < 3
+			and 'worldmap_'..mapIndex
+			or tilesetIndex..'_'..zIndex..'_'..mapInfo!.gfxIndexes:mapi(tostring):concat'_'
+				..'_'..gfxLayer3Index
+				..'_'..animIndex
+		local tileSheetCacheEntry = tileSheetCache[tileSheetKey]
+		if not tileSheetCacheEntry then
+			-- save with the first palette
+			-- (TODO count palette usage and save with most prevalent palette?)
+			--local paletteIndex = tonumber(map.palette)
+			--local palette = require 'ff6.graphics'.makePalette(game, game.mapPalettes + paletteIndex, 4, 16*8)
+			-- but this fails on world maps so...
+			local palette = mapInfo!.palette
+
+			-- use animations
+-- unique: map.animatedLayers1And2
+			local frameIndex = 0
+			local startOffset = game.mapAnimPropOfs[animIndex]
+			assert.eq(startOffset % ffi.sizeof(game.MapAnimProps), 0)
+			local startIndex = startOffset / ffi.sizeof(game.MapAnimProps)
+			local count = 32
+
+			gfxDatas[5] = range(0,count-1):mapi(function(i)
+				local p = game.mapAnimProps[startIndex + i]
+				return ffi.string(game.mapAnimGraphics + p.frames.s[frameIndex], 0x80)
+			end):concat()
+
+			-- size-in-tiles
+			local size = vec2i(16, 16)
+			local sheetImg = Image(16 * size.x, 16 * size.y, 1, 'uint8_t'):clear()
+			local tile16x16Index = 0
+			for j=0,size.y-1 do
+				local y0 = j << 4
+				for i=0,size.x-1 do
+					local x0 = i << 4
+					if mapIndex < 3 then
+						-- world maps
+						game.layer1worlddrawtile16x16(
+							sheetImg,
+							x0, y0,
+							tile16x16Index,
+							worldInfo.tilesetdata,
+							worldInfo.gfxdata
+						)
+					else
+						-- TODO ... need gfx layer3 index for truly unique sheets
+						-- otherwise mt kolts bridge wont show
+						game.layer1and2drawtile16x16(
+							sheetImg,
+							x0, y0,
+							tile16x16Index,
+							game.mapTilesetCache![tilesetIndex]!.data,--mapInfo.tilesetDatas[layer]
+							1 << zIndex,
+							gfxDatas,
+							gfxLayer3Data,
+							gfxLayer3Ofs
+						)
+					end
+					tile16x16Index += 1
+				end
+			end
+
+			sheetImg.palette = palette
+			sheetImg:save(prelimDir('sheet'..numsuffix(sheetIndex)..'.png'))
+			tileSheetCacheEntry = {
+				img = sheetImg,
+				sheetIndex = sheetIndex,
+			}
+			tileSheetCache[tileSheetKey] = tileSheetCacheEntry
+			sheetDescFile:write(
+				"\t'generated map sheet "
+				..(mapIndex < 3
+					and 'world '..mapIndex.."'"
+					or tilesetIndex
+						..' z '..zIndex
+						.." gfxs "..mapInfo!.gfxIndexes:mapi(tostring):concat' '
+							..' gfx3 '..gfxLayer3Index
+							..' anim12 '..animIndex
+						.."'"
+				)..",	-- "..sheetIndex
+				..'\n'
+			)
+
+			sheetIndex += 1
+		end
+		tileSheetCachePerLayer[layerIndex] ??= {}
+		tileSheetCachePerLayer[layerIndex][zIndex] = tileSheetCacheEntry
+print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
+	..' ... has tileset '..tilesetIndex
+	..' gfxs '..mapInfo!.gfxIndexes:mapi(tostring):concat' '
+	..' gfx3 '..gfxLayer3Index
+	..' anim12'..animIndex
+	..' ... got sheet '..tileSheetCacheEntry!.sheetIndex)
+
+		mapAuxInfo[1+mapIndex].zAndLayers:insert{
+			z = zIndex,
+			layer = layerIndex,
+			sheetOffset = tileSheetCacheEntry.sheetIndex - baseSheetIndex,
+		}
+	end
+
 	local layer1size = mapInfo!.layerSizes![1]
 	local size = vec3i(layer1size.x, layer1size.y, #zAndLayers)
 
+	mapAuxInfo[1+mapIndex].size = {size.x, size.y}
 
-	-- [[ output tilemap stuff
-	if mapIndex < 2 then
-		-- sized 256 x 256 x u8, points into the tileProps array
-		local layoutptr = ffi.cast('uint8_t*', mapInfo!.layouts![1]!.data)
-		-- sized 256 x u16, game.WorldTileProps, namely battleBG
-		local tilePropsPtr = ffi.cast('uint16_t*', mapInfo!.tilePropsData)
+	-- output tilemap stuff
+	-- sized 256 x u16, game.WorldTileProps, namely battleBG
+	print('map', mapIndex, 'tilePropsData', not not mapInfo.tilePropsData)
+	if mapInfo.tilePropsData then
+		local tilePropsPtr = ffi.cast('uint16_t*', mapInfo.tilePropsData)
 		-- then tilePropsPtr[tileIndex].battleBg is 3 bits and is mapped to the 2-bits of terrain type as:
 		--terrainForBg[bg] = {0, 1, 2, 1, 0, 3, veldt, WoR ocean}
-		prelimDir('map'..mapIndex..'_layout.u8'):write(ffi.string(layoutptr, 256*256))
 		prelimDir('map'..mapIndex..'_tileprops.u16'):write(ffi.string(tilePropsPtr, 256*2))
 	end
-	--]]
 
-
-	-- use 'zAndLayerIndex' for voxelmap z index
-	for zAndLayerIndex,zAndLayer in ipairs(zAndLayers) do
-		local zIndex, layerIndex = table.unpack(zAndLayer)
+	mapAuxInfo[1+mapIndex].layerTilemaps = table()
+	for layerIndex=1,2 do
 		assert.le(1, layerIndex)
 		assert.le(layerIndex, 2)
 
@@ -254,8 +254,6 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 		if not layoutData then
 			print('!!! WARNING !!! missing layoutData for map '..mapIndex..' layer '..layerIndex)
 		else
-			local tileSheetCacheEntry = tileSheetCachePerLayer[layerIndex][zIndex]
-
 			-- TODO instead of using a whole tilemap per map, use a few maps per tilemap and save in a file somewhere
 			--local tilemapImg = Image(256, 256, 3, 'uint8_t'):clear()
 			local tilemapIndex, tilemapOfs, tilemapImg = getTileMapRegion(vec2i(size.x, size.y))
@@ -284,13 +282,10 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 				end
 			end
 
-			mapAuxInfo[1+mapIndex]:insert{
-				z = zIndex,
-				layer = layerIndex,
+			mapAuxInfo[1+mapIndex].layerTilemaps[layerIndex] = {
 				tilemap = tilemapIndex-1,
 				tilemapOfsX = tilemapOfs.x,
 				tilemapOfsY = tilemapOfs.y,
-				sheetOffset = tileSheetCacheEntry.sheetIndex - baseSheetIndex,
 			}
 		end
 	end
