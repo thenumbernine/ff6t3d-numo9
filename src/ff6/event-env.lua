@@ -544,15 +544,15 @@ print('createObj', objIndex)
 	local obj = getObj(objIndex)
 	if not obj then return end
 
-	-- everything8215/ff6/src/field/event.asm EventCmd_3d
-	if not obj.scriptDeleted then return end	-- already created
-	obj.scriptDeleted = false	-- set enabled
-	obj.hidden = true			-- set hidden
-
 	-- do the 16 characters even have distinct stages in the vanilla game?
 	if gameState.client.ents:findi(obj) then
 		obj:moveToStage(gameState.client.stage)
 	end
+
+	-- everything8215/ff6/src/field/event.asm EventCmd_3d
+	if not obj.scriptDeleted then return end	-- already created
+	obj.scriptDeleted = false	-- set enabled
+	obj.hidden = true			-- set hidden
 end
 
 -- more than just hidden?

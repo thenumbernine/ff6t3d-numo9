@@ -366,11 +366,6 @@ local skills = table{
 		attributes = {'KnightRider'},
 	},
 
--- TODO:
-
-	{name='Sketch', type='active'},
-	{name='Control', type='active'},
-	{name='Rage', type='active'},
 	{
 		name = 'Leap',
 		type = 'active',
@@ -382,6 +377,11 @@ local skills = table{
 			args.battle:endBattle()
 		end,
 	},
+
+-- TODO:
+	{name='Sketch', type='active'},
+	{name='Control', type='active'},
+	{name='Rage', type='active'},
 	{name='Mimic', type='active'},
 	{name='Defend', type='active'},
 	{name='X Magic', type='active'},

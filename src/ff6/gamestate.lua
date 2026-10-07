@@ -850,6 +850,11 @@ and mapIndex == 0
 and destPos == vec2(85, 112)
 then
 	destPos.y -= 1
+elseif client.stage.originalIndex == 169
+and mapIndex == 0
+and destPos == vec2(117,61)
+then
+	destPos.y -= 1
 end
 
 	if args.setParentMap then
