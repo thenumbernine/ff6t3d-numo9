@@ -1395,7 +1395,8 @@ loadStage = |index|do
 			-- pick a random formation flag that has been set
 			local gameState = require 'ff6.gamestate'
 			local formationFlags = table()
-			for i=0,0x23f do
+			--for i=0,575 do	-- all formations ever
+			for i=0,383 do		-- is 384 the limit in vanilla game?
 				local formation = require 'ff6.monster-formations'.formations[1+i]
 				if gameState.formationFlag[i]
 				and not (formation and formation.notOnVeldt)

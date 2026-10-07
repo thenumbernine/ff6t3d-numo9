@@ -4111,7 +4111,7 @@ return {
 				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[0], enemyFormationSlot[1]}}
 				dialog("I sensed a kindred spirit…[PAUSE]")	-- 28
 				dialog("You have Ramuh's power…?[PAUSE]\nWait![PAUSE]\nWe're…[PAUSE]\nEspers…[PAUSE]")	-- 29
-				endBattle()
+				return endBattle()
 			end--if
 			if wasTargetedWithAction("Magic")
 			then
@@ -4158,7 +4158,7 @@ return {
 				setVis{visible=true, restoreHP=true, anim=0, targets={enemyFormationSlot[0], enemyFormationSlot[1]}}
 				dialog("Who're you…?[PAUSE]")	-- 27
 				dialog("You have Ramuh's power…?[PAUSE]\nWait![PAUSE]\nWe're…[PAUSE]\nEspers…[PAUSE]")	-- 29
-				endBattle()
+				return endBattle()
 			end--if
 			if wasTargetedWithAction("Magic")
 			then
@@ -4648,13 +4648,13 @@ return {
 	[276] = {	--  0x0fa6bf-0x0fa6c6 Tritoch
 		act=|:|do
 			doBattleEvent(4)
-			endBattle()
+			return endBattle()
 		end,
 	},
 	[277] = {	--  0x0fa6c6-0x0fa6cd Tritoch
 		act=|:|do
 			doBattleEvent(18)
-			endBattle()
+			return endBattle()
 		end,
 	},
 	[278] = {	--  0x0fa6cd-0x0fa7ae FlameEater
@@ -6030,7 +6030,7 @@ return {
 			then
 				setTargets("all characters")
 				doAttack(203)	-- Sneeze
-				endBattle()
+				return endBattle()
 			end--if
 		end,
 	},
@@ -7564,7 +7564,7 @@ return {
 				doAttack(234)	-- BabaBreath
 				setTargets("random character")
 				doAttack(234)	-- BabaBreath
-				endBattle()
+				return endBattle()
 			end--if
 		end,
 	},
@@ -7591,7 +7591,7 @@ return {
 		act=|:|do
 			doAttack(131)	-- Fire Beam
 			doBattleEvent(17)
-			endBattle()
+			return endBattle()
 		end,
 	},
 	[367] = {	--  0x0fbe79-0x0fbe85
@@ -7602,7 +7602,7 @@ return {
 			if wasTargeted()
 			then
 				doBattleEvent(29)
-				endBattle()
+				return endBattle()
 			end--if
 		end,
 	},
@@ -7642,7 +7642,7 @@ return {
 			end--if
 			addGauToParty()
 			dialog("Uwao, aooh![PAUSE] I'm [SLEEP 11]![PAUSE]\nI'm your friend![PAUSE]\nLet's travel together![PAUSE][END]")	-- 36
-			endBattleAfterGauReturnsFromVeldt()
+			return endBattleAfterGauReturnsFromVeldt()
 		end,
 		react=|:|do
 			if wasTargetedWithItem("Dried Meat")
@@ -7651,12 +7651,12 @@ return {
 				addGauToParty()
 				battleFlagSet(105, true)
 				doBattleEvent(13)
-				endBattle()
+				return endBattle()
 			end--if
 			if wasTargeted()
 			then
 				doBattleEvent(28)
-				endBattle()
+				return endBattle()
 			end--if
 		end,
 	},
@@ -7673,7 +7673,7 @@ return {
 			then
 				setVis{visible=false, allowTargeting=true, anim=11, targets={enemyFormationSlot[1]}}
 				doBattleEvent(23)
-				endBattle()
+				return endBattle()
 			end--if
 		end,
 	},
@@ -7695,7 +7695,7 @@ return {
 			if isDead(self)
 			then
 				dialog("Look![PAUSE]\nThe, the door's opening![PAUSE]")	-- 75
-				endBattle()
+				return endBattle()
 			end--if
 			if wasTargeted()
 			then
@@ -7747,7 +7747,7 @@ return {
 			doAttack(5)	-- 🔴Fire 2
 			doAttack(9)	-- 🔴Fire 3
 			doBattleEvent(26)
-			endBattle()
+			return endBattle()
 		end,
 	},
 	[379] = {	--  0x0fbf71-0x0fbfb3
@@ -7761,27 +7761,27 @@ return {
 			if battleIndex[33051]
 			then
 				doBattleEvent(20)
-				endBattle()
+				return endBattle()
 			end--if
 			if battleIndex[33307]
 			then
 				doBattleEvent(21)
-				endBattle()
+				return endBattle()
 			end--if
 			if battleIndex[34075]
 			then
 				doBattleEvent(24)
-				endBattle()
+				return endBattle()
 			end--if
 			if battleIndex[34331]
 			then
 				doBattleEvent(25)
-				endBattle()
+				return endBattle()
 			end--if
 			if battleIndex[35099]
 			then
 				doBattleEvent(30)
-				endBattle()
+				return endBattle()
 			end--if
 		end,
 	},

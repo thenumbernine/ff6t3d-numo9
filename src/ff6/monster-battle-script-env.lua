@@ -47,6 +47,7 @@ characterFormationSlot = range(0,3):mapi(|i| ({}, i)):setmetatable(nil)
 -- these are run by monster #370, which is Gau when he pops in from the Veldt
 addGauToParty = ||do
 print'addGauToParty'
+	if ctx().call ~= 'react' then return end 	-- not called during react() <-> no targeted ents
 	-- but this is called on Gau act, even after he says "I'm hungry"
 	-- with no other condition
 	-- so I think I still have to check here whether he was targeted with Dried Meat
@@ -56,16 +57,35 @@ print'addGauToParty'
 	local numChars = #client.army.ents:filteri(|e| e)
 	if numChars >= 4 then return end	-- can't add
 
-	local armyIndex = client.armies:findi(client.army)
-	eventEnv.charSetParty(11, armyIndex)
+	local gau = client.ents[12]
+	gau:moveToStage(client.army.leader.stage)
+	gau.hidden = false
+	gau.scriptDeleted = false
 
-	client.ents[12].hidden = false
-	client.ents[12].scriptDeleted = false
+	--local armyIndex = client.armies:findi(client.army)
+	--eventEnv.charSetParty(11, armyIndex)
+	-- and this won't work
+	-- because we're in-battle
+	-- and to get friendlies to work in-battle i had to push/pop the army characters
+	-- so I gotta add Gau to the pushed army list
+	for i=1,#gameState.formationBattlePushArmy+1 do
+		if not gameState.formationBattlePushArmy[i] then
+			gameState.formationBattlePushArmy[i] = gau
+			break
+		end
+	end
+	-- in case it was first
+	client.army.leader = client.army:getLeader()
+	-- and this too
+	gameState.formationBattlePushChar[12].hidden = false
+	gameState.formationBattlePushChar[12].scriptDeleted= false
+
 end
 endBattleAfterGauReturnsFromVeldt = ||do
 	print'endBattleAfterGauReturnsFromVeldt'
+	if ctx().call ~= 'react' then return end 	-- not called during react() <-> no targeted ents
 	-- assume we are operating on a Battle that has had its checkEndBattle overridden so ...
-	local battle = ctx()!.battle!:endBattle()
+	endBattle()
 end
 
 -- [[ battle-env stuff, runs on a separate script cmdset

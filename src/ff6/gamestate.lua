@@ -558,9 +558,9 @@ print('formationBattle', formationIndex, isVeldt)
 	formationFlagSet(formationIndex, true, true)
 
 	-- push hidden and solid
-	local charPush = {}
+	formationBattlePushChar = {}
 	local pushChar = |i, ch|do
-		charPush[i] = {
+		formationBattlePushChar[i] = {
 			hidden = ch.hidden,
 			scriptDeleted = ch.scriptDeleted,
 			solid = ch.solid,
@@ -578,7 +578,7 @@ print('formationBattle', formationIndex, isVeldt)
 	-- push the army characters as well
 	-- (battle event scripts can add/remove to the army cuz the battle regards the army as the list of playable characters
 	--  while the event-script regards the army as the current party)
-	local pushArmy = table(client.army.ents)
+	formationBattlePushArmy = table(client.army.ents)
 
 	-- just clear it from npc since we're already saving state outside the entities
 	-- or don't?
@@ -647,7 +647,8 @@ print('new script battle -- pushing '..#pushThreads..' threads, leaving '..#thre
 	for _,e in ipairs(client.army.ents) do
 		if e and e.army then e.army:removeEnt(e) end
 	end
-	client.army.ents = pushArmy
+	client.army.ents = formationBattlePushArmy
+	formationBattlePushArmy = nil
 	for _,e in ipairs(client.army.ents) do
 		if e then e.army = client.army end
 	end
@@ -680,7 +681,7 @@ print('END script battle, restoring '..#pushThreads..' threads')
 
 	-- pop hidden and solid
 	local popChar = |i, ch|do
-		local pop = charPush[i]
+		local pop = formationBattlePushChar[i]
 		ch.hidden = pop.hidden
 		ch.scriptDeleted = pop.scriptDeleted
 		ch.solid = pop.solid
@@ -690,6 +691,7 @@ print('END script battle, restoring '..#pushThreads..' threads')
 		popChar(i, ch)
 	end
 	popChar(#client.ents+1, view)
+	formationBattlePushChar = nil
 
 	for i,n in ipairs(client.stage.npcs) do
 		local pop = npcPush[i]

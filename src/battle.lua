@@ -1598,8 +1598,8 @@ Battle.useItemOnTile = |:, attacker, item, tilepos| do
 		skillName = 'Item',
 		attacker = attacker,
 		item = item,
-		hitEnts = hitEnts,
-		targetedEnts = hitEnts,
+		hitEnts = table(hitEnts),
+		targetedEnts = table(hitEnts),
 	}
 end
 

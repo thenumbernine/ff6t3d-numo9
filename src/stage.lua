@@ -1058,7 +1058,10 @@ Stage.battleAgainstFormation = |client, formationIndex, isVeldt|do
 		battleArgs.jpGiven = formation.jpGiven
 
 		-- really it's not a script, it's more like battle-character-data
-		if formation.battleChars then
+		if formation.battleChars
+		-- don't add battle-characters to Veldt battles
+		and not isVeldt
+		then
 			for i=1,4 do
 				local battleChar = formation.battleChars.chars[i]
 				if battleChar then
