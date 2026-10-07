@@ -80,6 +80,7 @@ print'addGauToParty'
 	gameState.formationBattlePushChar[12].hidden = false
 	gameState.formationBattlePushChar[12].scriptDeleted= false
 
+	ctx().battle?:setGauLeapFlags()	-- TODO this should be written as `args.battle:setGauLeapFlags?()`
 end
 endBattleAfterGauReturnsFromVeldt = ||do
 	print'endBattleAfterGauReturnsFromVeldt'

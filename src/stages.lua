@@ -1418,6 +1418,9 @@ print('picking veldt battle', randomBattleIndex)
 				if not randomBattleIndex then return end
 				formationIndex, chooseNextFour = getMonsterRandomBattleArgs(randomBattleIndex)
 			end
+			if not formationIndex then
+				print('!!! WARNING !!! doRandomBattleIndex failed to find a formationIndex')
+			end
 			local gameState = require 'ff6.gamestate'
 			gameState.formationBattle(formationIndex, isVeldt)
 		end

@@ -19,6 +19,9 @@ local mapFlagSize = 224
 -- but the vanilla game only ever saves the first 512 of them so :shrug:
 local formationFlagSize = 512>>3	-- gau only saves 256 but meh let's save them all
 
+-- here's another one that maybe I could grow
+local gauLeapFlagSize = 256>>3
+
 local eventVarsSize = 8
 local numTimers = 4
 -- TODO battleFormationFlagSize = 64
@@ -127,7 +130,7 @@ xpcall(||do
     {name="equipRelic1", ofs=64, size=2},
     {name="equipRelic2", ofs=66, size=2},
     {name="equipEsper", ofs=68, size=2},
-	{name="effects", ofs=70, size=2},
+    {name="effects", ofs=70, size=2},
     {name="solidHiddenVehicleFlags", ofs=72, size=1},
     {name="spriteIndex", ofs=73, size=1},
     {name="palette", ofs=74, size=1},
@@ -225,10 +228,30 @@ xpcall(||do
       },
       size=2,
     },
+    {
+      name="timer",
+      ofs=411,
+      count=4,
+      fields={
+        {name="0", ofs=0, size=2},
+        {name="cblo", ofs=2, size=2},
+        {name="cbHiAndFlags", ofs=4, size=1},
+      },
+      size=5,
+    },
+    {
+      name="gauLeapFlagBytes",
+      ofs=431,
+      count=32,
+      fields={
+        {name="i", ofs=0, size=1},
+      },
+      size=1,
+    },
   },
-  size=411,
+  size=463,
 },
-{name="done", ofs=4802, size=0},
+{name="done", ofs=4854, size=0},
 -- END AUTOGEN --
 
 		}
@@ -333,6 +356,11 @@ fieldstack:remove()
 		for i=0,eventVarsSize-1 do
 			eventEnv.eventVars[i] = o.gameState[1].eventVars[i+1].i
 		end
+		for i=0,gauLeapFlagSize-1 do
+			local x = o.gameState[1].gauLeapFlagBytes[i+1].i
+			if x ~= 0 then gameState.gauLeapFlagBytes[i] = x end
+		end
+		-- TODO load timers
 
 		self.ents = table()
 
@@ -765,6 +793,12 @@ print('!!! how did you get so many units in your team? !!! only saving '..Client
 				'cbHiAndFlags'
 			)
 			reportstructend'timer'
+		end
+
+		for i=0,gauLeapFlagSize-1 do
+			reportstructbegin('gauLeapFlagBytes', gauLeapFlagSize)
+			pushbyte(gameState.gauLeapFlagBytes[i] or 0, 'i')
+			reportstructend'gauLeapFlagBytes'
 		end
 
 		reportstructend'gameState'

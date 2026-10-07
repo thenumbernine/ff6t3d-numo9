@@ -502,11 +502,31 @@ formationFlagSet = |flagIndex,value| do
 		formationFlagBytes[k] &= ~mask
 	end
 end
-
 formationFlag = setmetatable({}, {
 	__index = |t,k| formationFlagGet(k),
 	__newindex = |t,k,v| formationFlagSet(k,v,true),
 })
+
+
+gauLeapFlagBytes = {}
+gauLeapFlagGet = |flagIndex|do
+	return 0 ~= 1 & ((gauLeapFlagBytes[flagIndex>>3] or 0) >> (flagIndex&7))
+end
+gauLeapFlagSet = |flagIndex,value| do
+	local k = flagIndex>>3
+	local mask = 1<<(flagIndex&7)
+	gauLeapFlagBytes[k] = gauLeapFlagBytes[k] or 0
+	if value then
+		gauLeapFlagBytes[k] |= mask
+	else
+		gauLeapFlagBytes[k] &= ~mask
+	end
+end
+gauLeapFlag = setmetatable({}, {
+	__index = |t,k| gauLeapFlagGet(k),
+	__newindex = |t,k,v| gauLeapFlagSet(k,v,true),
+})
+
 
 -- use this for script overrides via partySetChars
 -- returns the character, char's index, then the index in mapPartyChars

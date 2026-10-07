@@ -869,6 +869,7 @@ Stage.placeMonstersAndFightClient = |args|do
 	--]]
 
 	local allyArmy
+	local monsterIndexes = table()	-- for setGauLeapFlags
 
 	local s = ''
 	local sep = ''
@@ -890,6 +891,7 @@ Stage.placeMonstersAndFightClient = |args|do
 				if type(stat) ~= 'table' then
 					stat = monsterStats![stat]
 				end
+				monsterIndexes:insert(stat.monsterIndex)
 				stat = table.union(
 					{},
 					stat,
@@ -955,6 +957,16 @@ Stage.placeMonstersAndFightClient = |args|do
 	This must skip adding Gau if you haven't got him yet (battle flag 105 is clear)
 	--]]
 	if args.isVeldt then
+
+		-- called below or by Gau's "Leap"
+		battle.setGauLeapFlags = |:|do
+			local gameState = require 'ff6.gamestate'
+			for _,i in ipairs(monsterIndexes) do
+				gameState.gauLeapFlag[i] = true
+			end
+		end
+
+		-- TODO only set this up if Gau is on the veldt
 		local oldCheckEndBattle = battle.checkEndBattle
 		battle.checkEndBattle = |:|do
 			if self.hasAddedGau then return end
@@ -1049,6 +1061,7 @@ Stage.battleAgainstFormation = |client, formationIndex, isVeldt|do
 			local monsterIndex = formation.monsters[formationPlace]
 			if monsterIndex then
 				local s = table.union({}, monsterStats[1+monsterIndex])
+				s.monsterIndex = monsterIndex
 				s.formationPlace = formationPlace
 				battleArgs.monsters:insert(s)
 				battleArgs.expGiven += s.expGiven or 0
@@ -1066,7 +1079,9 @@ Stage.battleAgainstFormation = |client, formationIndex, isVeldt|do
 				local battleChar = formation.battleChars.chars[i]
 				if battleChar then
 					local charStats = battleChar.graphics and require 'ff6.charstats'!.characterStats[1+battleChar.graphics]?.name
-					local s = table.union({}, monsterStats[1+battleChar.monster])
+					local monsterIndex = battleChar.monster
+					local s = table.union({}, monsterStats[1+monsterIndex])
+					s.monsterIndex = monsterIndex
 					-- sometimes monsterStats doesn't have the name ...
 					-- ... then use the charStats' name?
 					-- or always use charStats' name?

@@ -306,6 +306,11 @@ local skills = table{
 	{
 		name = 'Possess',	-- TODO charm target .. and dont kill the ghost (like that one other monster skill)
 		type = 'active',
+		performSkill = |:, args|do
+			args.battle:removeEnt(args.ent)
+			args.ent.army:removeEnt(args.ent)
+			-- and then doom on whoever you targeted
+		end,
 	},
 
 	-- passive skills
@@ -363,15 +368,25 @@ local skills = table{
 
 -- TODO:
 
-	{name='Sketch', type='active',
-	},{name='Control', type='active',
-	},{name='Rage', type='active',
-	},{name='Mimic', type='active',
-	},{name='Defend', type='active',
-	},{name='X Magic', type='active',
-	},{name='Health', type='active',
-	},{name='Shock', type='active',
+	{name='Sketch', type='active'},
+	{name='Control', type='active'},
+	{name='Rage', type='active'},
+	{
+		name = 'Leap',
+		type = 'active',
+		performSkill = |:, args|do
+			args.battle?:setGauLeapFlags()	-- TODO this should be written as `args.battle:setGauLeapFlags?()`
+
+			-- TODO also remove Gau from party and set his on-veldt flags
+
+			args.battle:endBattle()
+		end,
 	},
+	{name='Mimic', type='active'},
+	{name='Defend', type='active'},
+	{name='X Magic', type='active'},
+	{name='Health', type='active'},
+	{name='Shock', type='active'},
 
 	--[[
 	artifact skills turned fft...

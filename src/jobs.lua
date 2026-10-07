@@ -100,7 +100,7 @@ local jobs = table{
 		name='Trainer',
 		sprite = 'gau',
 		primarySkill = 'Rage',
-		skills = {'Raise Vigor'},
+		skills = {'Leap', 'Raise Vigor'},
 	},
 	{
 		name='Gambler',
