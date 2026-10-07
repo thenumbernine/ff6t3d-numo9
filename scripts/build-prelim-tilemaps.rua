@@ -33,9 +33,11 @@ local tile44to55 = |index| (
 local numsuffix = |i| i==0 and '' or i
 
 
-local baseSheetIndex = 38	-- = start of autogen voxelmap sheets
+local baseSheetIndex = 38	-- start of autogen voxelmap sheets
+local baseDataIndex = 10	-- start of data blobs
 
 local sheetIndex = baseSheetIndex
+local dataIndex = baseDataIndex
 
 local tileSheetCache = {}
 --[[
@@ -45,6 +47,10 @@ value =
 	tillemaps = {...} list of tilemap indexes
 --]]
 local mapAuxInfo = {}
+
+-- key = unique for map.tileProps or world maps
+-- value = data index, starting at baseDataIndex
+local dataBlobForTileProps = {}
 
 -- lines to output to a file, for pasting into src/blobs.lua
 -- just says "	'generated map sheet # gfxs # # # #',	-- sheet#"
@@ -242,11 +248,23 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 	-- output tilemap stuff
 	-- sized 256 x u16, game.WorldTileProps, namely battleBG
 --print('map', mapIndex, 'tilePropsData', not not mapInfo.tilePropsData)
+	-- TODO unique per world or per map.tileProps integer value
 	if mapInfo.tilePropsData then
-		local tilePropsPtr = ffi.cast('uint16_t*', mapInfo.tilePropsData)
-		-- then tilePropsPtr[tileIndex].battleBg is 3 bits and is mapped to the 2-bits of terrain type as:
-		--terrainForBg[bg] = {0, 1, 2, 1, 0, 3, veldt, WoR ocean}
-		prelimDir('map'..mapIndex..'_tileprops.u16'):write(ffi.string(tilePropsPtr, 256*2))
+		local tilePropsKey = worldInfo
+			and 'map'..mapIndex
+			or map.tileProps
+		local tilePropsDataIndex = dataBlobForTileProps[tilePropsKey]
+		if not tilePropsDataIndex then
+			tilePropsDataIndex = dataIndex
+			-- for world map,
+			-- tilePropsPtr[tileIndex].battleBg is 3 bits and is mapped to the 2-bits of terrain type as:
+			--terrainForBg[bg] = {0, 1, 2, 1, 0, 3, veldt, WoR ocean}
+			local tilePropsPtr = ffi.cast('uint16_t*', mapInfo.tilePropsData)
+			prelimDir('data'..tilePropsDataIndex..'.bin'):write(ffi.string(tilePropsPtr, 256*2))
+			dataBlobForTileProps[tilePropsKey] = tilePropsDataIndex
+			dataIndex += 1
+		end
+		mapAuxInfo[1+mapIndex].tilePropsDataRelIndex = tilePropsDataIndex - baseDataIndex
 	end
 
 	mapAuxInfo[1+mapIndex].layerTilemaps = table()
@@ -267,7 +285,7 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 			local layoutKey = worldInfo
 				and 'world-'..mapIndex
 				or map['layout'..layerIndex]..'_'..size.x..'_'..size.y
-print(mapIndex, 'layout', layoutKey)
+--print(mapIndex, 'layout', layoutKey)
 			local layoutTilemapEntry = mapRegionPerLayout[layoutKey]
 			if not layoutTilemapEntry then
 

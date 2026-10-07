@@ -30,21 +30,7 @@ local worldSectorRandomBattlesPerTerrain = require 'ff6.monster-formations'.worl
 
 
 -- used for the autogen 2D WoB WoR monsters
-local map0LayoutDataBlobIndex = dataBlobIndexForName!.map0_layout
-assert.eq(blobsize('data', map0LayoutDataBlobIndex+0), 256*256)
-assert.eq(blobsize('data', map0LayoutDataBlobIndex+1), 256*256)
-local mapLayoutDataBlobAddrs = {
-	[0] = blobaddr('data', map0LayoutDataBlobIndex+0),
-	[1] = blobaddr('data', map0LayoutDataBlobIndex+1),
-}
-
-local map0TilePropsDataBlobIndex = dataBlobIndexForName!.map0_tileprops
-assert.eq(blobsize('data', map0TilePropsDataBlobIndex+0), 256*2)
-assert.eq(blobsize('data', map0TilePropsDataBlobIndex+1), 256*2)
-local mapTilePropsDataBlobAddrs = {
-	[0] = blobaddr('data', map0TilePropsDataBlobIndex+0),
-	[1] = blobaddr('data', map0TilePropsDataBlobIndex+1),
-}
+local tilePropsDataBlobBaseIndex = dataBlobIndexForName!['generated world 0 tile props']
 
 -- defined later
 local loadStage, unloadStage
@@ -1447,8 +1433,15 @@ loadStage = |index|do
 				local y = math.floor(math.clamp(255 - playerEnt.pos.y, 0, 255))
 
 				-- so the layout data is a lookup per-tile into the tileprops, which is a uint16 of flags
-				local tileIndex = peek(mapLayoutDataBlobAddrs![mapIndex] + (x | (y << 8)))
-				local tileProps = peekw(mapTilePropsDataBlobAddrs![mapIndex] + (tileIndex << 1))
+				local aux = stage.aux
+				local zAndLayer = aux.zAndLayers[1]
+				local layerInfo = aux.layerTilemaps[zAndLayer.layer]
+				local tile55 = tget(layerInfo.tilemap, x + layerInfo.tilemapOfsX, y + layerInfo.tilemapOfsY)
+				local tileIndex = ((tile55 >> 1) & 0xf) | ((tile55 >> 2) & 0xf0)
+
+				local tilePropsDataBlobIndex = aux.tilePropsDataRelIndex + tilePropsDataBlobBaseIndex
+				local tilePropsBlobAddr = blobaddr('data', tilePropsDataBlobIndex)
+				local tileProps = peekw(tilePropsBlobAddr + (tileIndex << 1))
 				local battleBG = 0xf & (tileProps >> 8)
 
 				-- this is {grass, forest, desert, dirt}

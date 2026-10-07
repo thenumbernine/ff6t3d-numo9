@@ -38,11 +38,54 @@ local dataBlobNameForIndex = {
 	'battleAnimScripts',				-- 7
 	'worldTilePropLayout',				-- 8	-- this is for cube-world's 6 sides 6x144x144xU32
 	'monsterSprites',					-- 9
-	'map0_tileprops',					-- 10 - map0_tileprops uint16_t[256] - WoB's tile props table
-	'map1_tileprops',					-- 11 - map1_tileprops uint16_t[256] - WoR's " " " "
-	-- TODO this should match the tilemaps, so we can get rid of it.
-	'map0_layout',						-- 12 - map0_layout uint8_t[256][256] - WoB's 256x256 tile data
-	'map1_layout',						-- 13 - map1_layout uint8_t[256][256] - WoR's " " " "
+
+	-- these are uint16_t[256] - tile props table
+	-- first two are WorldTileProps format
+	-- rest are MapTileProps format
+	'generated world 0 tile props',		-- 10
+	'generated world 1 tile props',		-- 11
+	'generated map tile props 12',		-- 12
+	'generated map tile props 13',
+	'generated map tile props 14',
+	'generated map tile props 15',
+	'generated map tile props 16',
+	'generated map tile props 17',
+	'generated map tile props 18',
+	'generated map tile props 19',
+	'generated map tile props 20',
+	'generated map tile props 21',
+	'generated map tile props 22',
+	'generated map tile props 23',
+	'generated map tile props 24',
+	'generated map tile props 25',
+	'generated map tile props 26',
+	'generated map tile props 27',
+	'generated map tile props 28',
+	'generated map tile props 29',
+	'generated map tile props 30',
+	'generated map tile props 31',
+	'generated map tile props 32',
+	'generated map tile props 33',
+	'generated map tile props 34',
+	'generated map tile props 35',
+	'generated map tile props 36',
+	'generated map tile props 37',
+	'generated map tile props 38',
+	'generated map tile props 39',
+	'generated map tile props 40',
+	'generated map tile props 41',
+	'generated map tile props 42',
+	'generated map tile props 43',
+	'generated map tile props 44',
+	'generated map tile props 45',
+	'generated map tile props 46',
+	'generated map tile props 47',
+	'generated map tile props 48',
+	'generated map tile props 49',
+	'generated map tile props 50',
+	'generated map tile props 51',
+	'generated map tile props 52',
+	'generated map tile props 53',	-- 53
 }
 local dataBlobIndexForName = table.map(dataBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 
