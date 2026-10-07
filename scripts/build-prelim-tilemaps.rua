@@ -94,6 +94,10 @@ local getTileMapRegion = |size|do
 	return #tilemapImgCache, entry:inc()
 end
 
+-- uses layoutkey, which is based on the layer layout index and the map size
+-- stores the tilemap region
+local mapRegionPerLayout = {}
+
 for mapIndex=0,game.countof(game.maps)-1 do
 	-- now 1) we need to reduce from 512 to 256 tiles, so count them up
 	-- and 2) output a voxelmap per FF6 map, and maybe trim them down to traversable region
@@ -114,7 +118,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	mapAuxInfo[1+mapIndex] = table()
 
 	local zAndLayers =
-		mapIndex < 3
+		worldInfo
 		-- world maps: remove all but layer 1's
 		and table.filteri(mapInfo!.zAndLayers, |v| v[1] == 0 and v[2] == 1)
 		-- remove layer-3's
@@ -128,7 +132,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 		local animIndex = map.animatedLayers1And2
 		-- unique tilesheet: {map.tileset#, map.gfx1, map.gfx2, map.gfx3, map.gfx4}
 		local tilesetIndex = tonumber(map['tileset'..layerIndex])
-		local tileSheetKey = mapIndex < 3
+		local tileSheetKey = worldInfo
 			and 'worldmap_'..mapIndex
 			or tilesetIndex..'_'..zIndex..'_'..mapInfo!.gfxIndexes:mapi(tostring):concat'_'
 				..'_'..gfxLayer3Index
@@ -163,7 +167,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 				local y0 = j << 4
 				for i=0,size.x-1 do
 					local x0 = i << 4
-					if mapIndex < 3 then
+					if worldInfo then
 						-- world maps
 						game.layer1worlddrawtile16x16(
 							sheetImg,
@@ -199,7 +203,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 			tileSheetCache[tileSheetKey] = tileSheetCacheEntry
 			sheetDescFile:write(
 				"\t'generated map sheet "
-				..(mapIndex < 3
+				..(worldInfo
 					and 'world '..mapIndex.."'"
 					or tilesetIndex
 						..' z '..zIndex
@@ -215,13 +219,14 @@ for mapIndex=0,game.countof(game.maps)-1 do
 		end
 		tileSheetCachePerLayer[layerIndex] ??= {}
 		tileSheetCachePerLayer[layerIndex][zIndex] = tileSheetCacheEntry
+--[[
 print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 	..' ... has tileset '..tilesetIndex
 	..' gfxs '..mapInfo!.gfxIndexes:mapi(tostring):concat' '
 	..' gfx3 '..gfxLayer3Index
 	..' anim12'..animIndex
 	..' ... got sheet '..tileSheetCacheEntry!.sheetIndex)
-
+--]]
 		mapAuxInfo[1+mapIndex].zAndLayers:insert{
 			z = zIndex,
 			layer = layerIndex,
@@ -236,7 +241,7 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 
 	-- output tilemap stuff
 	-- sized 256 x u16, game.WorldTileProps, namely battleBG
-	print('map', mapIndex, 'tilePropsData', not not mapInfo.tilePropsData)
+--print('map', mapIndex, 'tilePropsData', not not mapInfo.tilePropsData)
 	if mapInfo.tilePropsData then
 		local tilePropsPtr = ffi.cast('uint16_t*', mapInfo.tilePropsData)
 		-- then tilePropsPtr[tileIndex].battleBg is 3 bits and is mapped to the 2-bits of terrain type as:
@@ -252,41 +257,57 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 		local layout = mapInfo.layouts[layerIndex]
 		local layoutData = layout and layout.data
 		if not layoutData then
+			-- only map 3 (serpent trench) is missing layer 2 layout data
 			print('!!! WARNING !!! missing layoutData for map '..mapIndex..' layer '..layerIndex)
 		else
-			-- TODO instead of using a whole tilemap per map, use a few maps per tilemap and save in a file somewhere
-			--local tilemapImg = Image(256, 256, 3, 'uint8_t'):clear()
-			local tilemapIndex, tilemapOfs, tilemapImg = getTileMapRegion(vec2i(size.x, size.y))
+			-- layout index determines the tiles of a stage
+			-- but not uniquely
+			-- because two stages of differing sizes could use the same layout data
+			-- but their differing sizes would cause the data to unravel differently
+			local layoutKey = worldInfo
+				and 'world-'..mapIndex
+				or map['layout'..layerIndex]..'_'..size.x..'_'..size.y
+print(mapIndex, 'layout', layoutKey)
+			local layoutTilemapEntry = mapRegionPerLayout[layoutKey]
+			if not layoutTilemapEntry then
 
-			local posx, posy = 0, 0
-			if mapInfo!.layerPos[layerIndex]
-			-- if we have a position for the layer, but we're using parallax, then the position is going to be relative to the view
-			--and map.parallax == 0
-			then
-				posx, posy = mapInfo.layerPos[layerIndex]:unpack()
-			end
+				-- TODO instead of using a whole tilemap per map, use a few maps per tilemap and save in a file somewhere
+				--local tilemapImg = Image(256, 256, 3, 'uint8_t'):clear()
+				local tilemapIndex, tilemapOfs, tilemapImg = getTileMapRegion(vec2i(size.x, size.y))
 
-			local layoutptr = ffi.cast('uint8_t*', layoutData)
-			local layerSize = mapInfo.layerSizes[layerIndex]
-
-			for y=0,tonumber(size.y)-1 do	-- from bottom to top of 2D map, per-row (important for north-facing-stairs sake)
-				for x=0,tonumber(size.x)-1 do
-					local srcX = (x - posx) % layerSize.x
-					local srcY = (y - posy) % layerSize.y
-					local tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
-
-					local dstX = x + tilemapOfs.x
-					local dstY = y + tilemapOfs.y
-					local ptr = ffi.cast('uint16_t*', tilemapImg.buffer + tilemapImg.channels * (dstX + dstY * tilemapImg.width))
-					ptr[0] = tile44to55(tile16x16Index)
+				local posx, posy = 0, 0
+				if mapInfo!.layerPos[layerIndex]
+				-- if we have a position for the layer, but we're using parallax, then the position is going to be relative to the view
+				--and map.parallax == 0
+				then
+					posx, posy = mapInfo.layerPos[layerIndex]:unpack()
 				end
+
+				local layoutptr = ffi.cast('uint8_t*', layoutData)
+				local layerSize = mapInfo.layerSizes[layerIndex]
+
+				for y=0,tonumber(size.y)-1 do	-- from bottom to top of 2D map, per-row (important for north-facing-stairs sake)
+					for x=0,tonumber(size.x)-1 do
+						local srcX = (x - posx) % layerSize.x
+						local srcY = (y - posy) % layerSize.y
+						local tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
+
+						local dstX = x + tilemapOfs.x
+						local dstY = y + tilemapOfs.y
+						local ptr = ffi.cast('uint16_t*', tilemapImg.buffer + tilemapImg.channels * (dstX + dstY * tilemapImg.width))
+						ptr[0] = tile44to55(tile16x16Index)
+					end
+				end
+
+				layoutTilemapEntry = {
+					tilemap = tilemapIndex-1,
+					tilemapOfsX = tilemapOfs.x,
+					tilemapOfsY = tilemapOfs.y,
+				}
+				mapRegionPerLayout[layoutKey] = layoutTilemapEntry
 			end
 
-			mapAuxInfo[1+mapIndex].layerTilemaps[layerIndex] = {
-				tilemap = tilemapIndex-1,
-				tilemapOfsX = tilemapOfs.x,
-				tilemapOfsY = tilemapOfs.y,
-			}
+			mapAuxInfo[1+mapIndex].layerTilemaps[layerIndex] = table.union({}, layoutTilemapEntry)
 		end
 	end
 end
