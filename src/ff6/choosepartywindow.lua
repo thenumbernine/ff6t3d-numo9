@@ -3,6 +3,7 @@
 local range = require 'ext.range'
 local gameState = require 'ff6.gamestate'
 local Window = require 'window'
+local colors = require 'util'.colors
 
 local padright = |s,n,ch| (s..(ch or ' '):rep(n-#s))
 
@@ -53,6 +54,9 @@ function ChoosePartyWindow:refresh()
 			local lineArgs ={}
 			lineArgs.text = (sel and '<' or ' ')
 				..(ch and padright(tostring(ch.name), 10 + 6) or '')	-- 10 letter names + 2 8x8 tiles x 3 chars wide
+			if sel then
+				lineArgs.color = || colors.green
+			end
 			if ch then
 				lineArgs.onDraw = |line, x, y, sel|do
 					drawJob(

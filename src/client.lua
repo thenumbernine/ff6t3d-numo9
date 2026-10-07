@@ -909,7 +909,7 @@ Client.render = |:|do
 		local txt = |s|do
 			text(s, x, y, colors.white, colors.clear, 1, 1)
 			x += 8 * #s
-			if x > 8*50 then
+			if x > 8*58 then
 				newline()
 				x = 8
 			end
@@ -934,37 +934,43 @@ Client.render = |:|do
 			txt'}'
 			newline()
 		end
+		local checkent=|ent|do
+			if gameState.view == ent then
+				txt'view'
+			else
+				local charIndex = self.ents:findi(ent)
+				if charIndex then
+					txt'#'
+					txt(tostring(charIndex-1))
+				else
+					txt'???'
+				end
+			end
+			if ent.solid then
+				txt' so'
+			end
+			if ent.hidden then
+				txt' hi'
+			end
+			if ent.scriptDeleted then
+				txt' de'
+			end
+		end
 		for i,army in ipairs(self.armies) do
 			txt('army['..i..'] = {')
 			local sep = ''
 			for j,ent in ipairs(army.ents) do
-				if ent then
-					txt(sep)
-					sep = ', '
-					if gameState.view == ent then
-						txt'view'
-					else
-						local charIndex = self.ents:findi(ent)
-						if charIndex then
-							txt'#'
-							txt(tostring(charIndex-1))
-						else
-							txt'???'
-						end
-					end
-					if ent.solid then
-						txt' so'
-					end
-					if ent.hidden then
-						txt' hi'
-					end
-					if ent.scriptDeleted then
-						txt' de'
-					end
-				end
+				txt(sep)
+				sep = ', '
+				if ent then checkent(ent) end
 			end
 			txt'}'
 			newline()
+		end
+		for i=1,18 do
+			checkent(self.ents[i])
+			txt', '
+			if i % 4 == 0 then newline() end
 		end
 	end
 --]]

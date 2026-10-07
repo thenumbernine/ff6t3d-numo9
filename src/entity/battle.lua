@@ -1192,11 +1192,13 @@ because if you set the characters there then they move out of place...
 		if leader ~= self then
 			local i = army.ents:findi(self)
 			local followme
-			for j=1,#army.ents do
-				i=i-1
-				if i == 0 then i = #army.ents end
-				followme = army.ents[i]
-				if followme then break end
+			if i then
+				for j=1,#army.ents do
+					i=i-1
+					if i == 0 then i = #army.ents end
+					followme = army.ents[i]
+					if followme then break end
+				end
 			end
 			if followme then	-- should exist, at least be leader
 				local distL1 = followme.pos:distL1(self.pos)
