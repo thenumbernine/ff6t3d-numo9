@@ -529,31 +529,68 @@ gauLeapFlag = setmetatable({}, {
 
 
 -- use this for script overrides via partySetChars
--- returns the character, char's index, then the index in mapPartyChars
---mapPartyChars = {}
+-- returns the character, char's index, then the index in activePartyCharIndexes
+--activePartyCharIndexes = {}
 -- everything8215's GetTopChar is based on latest partySetChars, right?
 -- ... which, in script, starts as the current party, right?
 getTopChar = ||do
-	if not mapPartyChars then return end
-	for i,v in ipairs(mapPartyChars) do
+	if not activePartyCharIndexes then return end
+	for i,v in ipairs(activePartyCharIndexes) do
 		if v ~= 255 then
 			return client.ents[1+v], v, i
 		end
 	end
 end
 
--- rebuild the mapPartyChars indexes based on the current army members
+-- now use sortedObjs[1-4] for objIndexes 49-52
+rebuildSortedObjs=||do
+	local client = gameState.client
+	sortedObjs = table()
+	for ii,i in ipairs(activePartyCharIndexes) do
+		local ch = client.ents[1+i]
+		if ch then
+			if ch.scriptDeleted then
+				for j=ii,4 do
+					activePartyCharIndexes[ii] = 255
+				end
+			elseif ch.army == client.army then
+				sortedObjs:insert(ch)
+			end
+		end
+	end
+	-- TODO pad anything anywhere here? or force entries to be nil?
+	-- now add non-active-party
+	for _,e in ipairs(client.army.ents) do
+		if e then
+			sortedObjs:insertUnique(e)
+		end
+	end
+	-- now view
+	sortedObjs:insertUnique(client.ents[17])
+	-- now add the rest
+	for i=1,16 do
+		sortedObjs:insertUnique(client.ents[i])
+	end
+	-- now NPCs
+	sortedObjs:append(client.stage.npcs)
+end
+
+
+-- rebuild the activePartyCharIndexes indexes based on the current army members
 -- do this on
 -- - enter script
 -- - charSetParty
 -- - ... setting the active party?
-rebuildMapPartyChars = ||do
-	mapPartyChars = client.army.ents
+rebuildActivePartyCharIndexes = ||do
+	activePartyCharIndexes = client.army.ents
 		:mapi(|e|
 			not e and 255
 			or client.ents:findi(e)-1
 		)
 		:setmetatable(nil)
+	while #activePartyCharIndexes < 4 do activePartyCharIndexes:insert(255) end
+	-- maybe this is the real "rebuildActivePartyCharIndexes" ?
+	rebuildSortedObjs()
 end
 
 userControl = false
@@ -992,7 +1029,7 @@ end
 	-- always show party on setMap? nah, intro cutscene change to narshe shows your party there
 	-- everything8215/ff6 setMap calls GetTopChar, which sets visible the top character
 	-- yup, in src/field/init.asm LoadMap
-	-- ... oh wait, should GetTopChar reveal the top mapPartyChars? hmm...
+	-- ... oh wait, should GetTopChar reveal the top activePartyCharIndexes? hmm...
 	--]]
 	--client.army.leader.hidden = false
 	local leader = getTopChar()

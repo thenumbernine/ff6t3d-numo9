@@ -167,8 +167,16 @@ getObj = |objIndex| do
 	end
 	if objIndex < 53 then
 		local indexInParty = 1 + objIndex - 49
-		-- don't use mapPartyChars or the party wont walk into the beds
+		--[[ don't use activePartyCharIndexes or the party wont walk into the beds
 		return gameState.client.army.ents[indexInParty] or nil
+		--]]
+		-- [[ turns out behind-the-scenes this is all a big mess
+		if gameState.sortedObjs then
+			return gameState.sortedObjs[indexInParty] or nil
+		else
+			return gameState.client.army.ents[indexInParty] or nil
+		end
+		--]]
 	end
 	error("got unknown objIndex "..tostring(objIndex))
 end
@@ -226,9 +234,9 @@ print('charSetParty', charIndex, partyIndex)
 		army.leader = army:getLeader()
 		--]]
 
-		-- if we changed the current party then refresh it in mapPartyChars
+		-- if we changed the current party then refresh it in activePartyCharIndexes
 		if army == gameState.client.army then
-			gameState.rebuildMapPartyChars()
+			gameState.rebuildActivePartyCharIndexes()
 		end
 	end
 
@@ -240,9 +248,9 @@ print('charSetParty', charIndex, partyIndex)
 
 	army.leader = army:getLeader()
 
-	-- if we changed the current party then refresh it in mapPartyChars
+	-- if we changed the current party then refresh it in activePartyCharIndexes
 	if army == gameState.client.army then
-		gameState.rebuildMapPartyChars()
+		gameState.rebuildActivePartyCharIndexes()
 	end
 
 	-- [[
@@ -414,38 +422,42 @@ setCharSwitchFlags=|cond|do
 	end
 end
 
-
 -- event script 0x45
 -- this sets a "objsNeedSort" flag
 -- the flag is set by this event cmd and setPartyChars().
 -- and then every event-script execution that flag is checked.
 sortObjects=||do
 print('sortObjects')
+	gameState.rebuildSortedObjs()	-- technically this is flagged then done once every 4 frames...
 end
 
 --[[
 tracks which characters the script cutscenes want to track the view
 (separate of the battle, which is handled by charSetParty.  not confusing at all.)
 
-so should mapPartyChars reflect the activeParty pointer list at $7fb?
+so should activePartyCharIndexes reflect the activePartyCharPtrs[] at $7fb?
+notice, every 4 frames, activePartyCharPtrs is taken and sorted into sortedObjPtrs[] at $803
+and from there, sortedObjPtrs[] is what is used for objIndex 49-52
+
 the disasm looks like:
 1) init party map slots 2,3,4 to invalid
 2) for i=1,4 do
-	if mapPartyChars[i] == 255 then break end
+	if activePartyCharIndexes[i] == 255 then break end
 	party map slot[i] = getObj(mapPartyChar[i])
 end
 --]]
 partySetChars = |...|do
-print('partySetChars{'..table{...}:concat','..'} when it was {'..table.concat(gameState.mapPartyChars, ',')..'}')
-	gameState.mapPartyChars = table()
+print('partySetChars{'..table{...}:concat','..'} when it was {'..table.concat(gameState.activePartyCharIndexes, ',')..'}')
+	gameState.activePartyCharIndexes = table()
 	for i=1,select('#', ...) do
 		local x = select(i, ...)
 		if x >= 16 then break end
-		gameState.mapPartyChars[i] = x
+		gameState.activePartyCharIndexes[i] = x
 	end
-	while #gameState.mapPartyChars < 4 do
-		gameState.mapPartyChars:insert(255)
+	while #gameState.activePartyCharIndexes < 4 do
+		gameState.activePartyCharIndexes:insert(255)
 	end
+	gameState.rebuildSortedObjs()
 end
 
 -- everything8215's docs say this should "give user control"
@@ -2065,8 +2077,8 @@ addEventThread=|func|do
 --print('starting runEvent with #eventThreads==', #table.keys(eventThreads))
 		eventThreads[th] = true
 		if not mapFlagGet(mapFlagIndex.mapEventRunning) then
-			-- if we're the first to enter event-script then set our mapPartyChars to our current party ... right?
-			gameState.rebuildMapPartyChars()
+			-- if we're the first to enter event-script then set our activePartyCharIndexes to our current party ... right?
+			gameState.rebuildActivePartyCharIndexes()
 		end
 
 		--[[
@@ -2111,7 +2123,8 @@ addEventThread=|func|do
 			-- TODO should this be here?
 			-- if Lete river uses this and lete river has battles, and after-battle calls this ...
 			---   then this shouldn't be here, have it at end of script or maybe nowhere?
-			gameState.mapPartyChars = nil
+			gameState.activePartyCharIndexes = nil
+			gameState.sortedObjs = nil
 		end
 	end)
 end

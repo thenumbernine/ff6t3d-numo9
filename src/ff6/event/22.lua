@@ -3,6 +3,7 @@ return |env|do setfenv(1, env)
 -- Narshe: Hills Maze (WoB)
 
 -- map22 only
+-- "remove solid from all narshe battle npcs"
 local _0cc35b=||do
 	objSetSolid(17, false)
 	objSetSolid(18, false)
@@ -14,6 +15,7 @@ local _0cc35b=||do
 end
 
 -- map22 only
+-- "set solid to all narshe battle npcs"
 local _0cc36a=||do
 	objSetSolid(17, true)
 	objSetSolid(18, true)

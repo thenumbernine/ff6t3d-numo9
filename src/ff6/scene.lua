@@ -338,8 +338,8 @@ end
 	then
 		local leader, leaderCharIndex, leaderIndexInParty = gameState.getTopChar()
 		if leader then
-			for i=leaderIndexInParty+1,#gameState.mapPartyChars do
-				local ch = client.ents[1+gameState.mapPartyChars[i]]
+			for i=leaderIndexInParty+1,#gameState.activePartyCharIndexes do
+				local ch = client.ents[1+gameState.activePartyCharIndexes[i]]
 				if ch and ch.hidden then
 					ch:setPos(leader.pos)
 				end
