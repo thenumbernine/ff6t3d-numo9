@@ -533,11 +533,15 @@ gauLeapFlag = setmetatable({}, {
 --activePartyCharIndexes = {}
 -- everything8215's GetTopChar is based on latest partySetChars, right?
 -- ... which, in script, starts as the current party, right?
+-- nahhh
+-- if this is based on GetTopChar in asm, then it should be clearing the activePartyCharIndexes as well
+-- so TODO I should get rid of this function...
 getTopChar = ||do
-	if not activePartyCharIndexes then return end
-	for i,v in ipairs(activePartyCharIndexes) do
-		if v ~= 255 then
-			return client.ents[1+v], v, i
+	if not sortedObjs then return nil end
+	for i=1,4 do
+		local e = sortedObjs[i]
+		if e then
+			return e, client.army.ents:findi(e), i
 		end
 	end
 end
