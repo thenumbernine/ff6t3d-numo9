@@ -317,7 +317,9 @@ these are all outside vs inside flags:
 			f:write('\t\t', 'animType = '..n.dir_or_animType..',\n')
 			--]]
 		else
-			if not specialAndNotVehicle then
+			if not specialAndNotVehicle
+			and vehicle ~= 0
+			then
 				f:write('\t\t', 'eventVehicle = '..n.vehicle_or_animSpeed..',\n')
 			end
 			f:write('\t\t', 'ff6DirIndex = '..n.dir_or_animType..',\n')
