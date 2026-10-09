@@ -167,16 +167,13 @@ getObj = |objIndex| do
 	end
 	if objIndex < 53 then
 		local indexInParty = 1 + objIndex - 49
-		--[[ don't use activePartyCharIndexes or the party wont walk into the beds
-		return gameState.client.army.ents[indexInParty] or nil
-		--]]
-		-- [[ turns out behind-the-scenes this is all a big mess
+
+		-- turns out behind-the-scenes this is all a big mess
 		if gameState.sortedObjs then
 			return gameState.sortedObjs[indexInParty] or nil
 		else
 			return gameState.client.army.ents[indexInParty] or nil
 		end
-		--]]
 	end
 	error("got unknown objIndex "..tostring(objIndex))
 end
@@ -198,6 +195,8 @@ print('charResetStats', charIndex, statsIndex)
 end
 
 --[[
+event cmd $3f
+
 1,2,3 = controllable parties
 0 = not in a party
 errors if the party is full
@@ -234,9 +233,9 @@ print('charSetParty', charIndex, partyIndex)
 		army.leader = army:getLeader()
 		--]]
 
-		-- if we changed the current party then refresh it in activePartyCharIndexes
+		-- if we changed the current party then refresh it in eventPriorityChars
 		if army == gameState.client.army then
-			gameState.rebuildActivePartyCharIndexes()
+			gameState.rebuildSortedObjs()
 		end
 	end
 
@@ -248,9 +247,9 @@ print('charSetParty', charIndex, partyIndex)
 
 	army.leader = army:getLeader()
 
-	-- if we changed the current party then refresh it in activePartyCharIndexes
+	-- if we changed the current party then refresh it in eventPriorityChars
 	if army == gameState.client.army then
-		gameState.rebuildActivePartyCharIndexes()
+		gameState.rebuildSortedObjs()
 	end
 
 	-- [[
@@ -322,6 +321,7 @@ takeEsper = |esperIndex|do
 	takeItem(256+esperIndex)
 end
 
+-- event cmd $3a (true) / $3b (false)
 -- maybe this is the variable that really determines whether the view tracks the party or not?
 setUserControl = |value|do
 print('setUserControl', value)
@@ -428,34 +428,32 @@ end
 -- and then every event-script execution that flag is checked.
 sortObjects=||do
 print('sortObjects')
-	gameState.rebuildSortedObjs()	-- technically this is flagged then done once every 4 frames...
+	-- technically this is flagged then done once every 4 frames...
+	gameState.rebuildSortedObjs()
 end
 
 --[[
-tracks which characters the script cutscenes want to track the view
-(separate of the battle, which is handled by charSetParty.  not confusing at all.)
-
-so should activePartyCharIndexes reflect the activePartyCharPtrs[] at $7fb?
-notice, every 4 frames, activePartyCharPtrs is taken and sorted into sortedObjPtrs[] at $803
-and from there, sortedObjPtrs[] is what is used for objIndex 49-52
-
+sets the eventPriorityChars (those that have priority when sorting)
 the disasm looks like:
 1) init party map slots 2,3,4 to invalid
 2) for i=1,4 do
-	if activePartyCharIndexes[i] == 255 then break end
+	if eventPriorityChars[i] == 255 then break end
 	party map slot[i] = getObj(mapPartyChar[i])
 end
 --]]
 partySetChars = |...|do
-print('partySetChars{'..table{...}:concat','..'} when it was {'..table.concat(gameState.activePartyCharIndexes, ',')..'}')
-	gameState.activePartyCharIndexes = table()
+print('partySetChars{'..table{...}:concat','..'} when it was {'
+	..gameState.eventPriorityChars:mapi(|c|do
+		local i = client.ents:findi(c)
+		return i and i-1 or 'nil'
+	end):concat', '
+	..'}'
+)
+	gameState.eventPriorityChars = table()
 	for i=1,select('#', ...) do
 		local x = select(i, ...)
 		if x >= 16 then break end
-		gameState.activePartyCharIndexes[i] = x
-	end
-	while #gameState.activePartyCharIndexes < 4 do
-		gameState.activePartyCharIndexes:insert(255)
+		gameState.eventPriorityChars[i] = client.ents[1+x]
 	end
 	gameState.rebuildSortedObjs()
 end
@@ -470,6 +468,8 @@ print('partySetActive', partyIndex)
 	-- what does partySetActive(0) mean?
 	-- can't use ?. and assignment?
 	gameState.client.army = gameState.client.armies[partyIndex]
+	gameState.eventPriorityChars = table()
+	gameState.rebuildSortedObjs()
 end
 
 partySetMap = |partyIndex, mapIndex|do
@@ -500,17 +500,17 @@ print('partySetMap', partyIndex, mapIndex)
 	end
 end
 
--- ???
--- let me guess, this copies from 'partySetChars' sram contents to 'charSetParty' whatever contents
--- it usually come right after objSetVisible on 49, 50, 51, 52
+GetTopChar=||do
+	gameState.client.army.leader?.hidden = false
+	gameState.eventPriorityChars = table{gameState.client.army.leader}
+	-- technically GetTopChar in asm would set a request and call this in the next 4 frames
+	gameState.rebuildSortedObjs()
+end
+
+-- event cmd $47
 updateParty=||do
 print('updateParty')
-	-- everything8215/ff6/src/field/event.asm EventCmd_47 ("update party objects") calls GetTopChar which sets the top character to visible
-	--gameState.client.army.leader.hidden = false
-	local leader = gameState.getTopChar()
-	if leader then
-		leader.hidden = false
-	end
+	GetTopChar()
 end
 
 -- cmd 0x7b
@@ -918,6 +918,8 @@ objScript = |args|do
 		gameState.objScriptThreads[objIndex] = nil
 	end
 end
+
+-- event cmd $35
 objWaitFor = |objIndex| do
 	join(gameState.objScriptThreads[objIndex])
 	gameState.objScriptThreads[objIndex] = nil
@@ -1656,6 +1658,7 @@ waitForDialogButtonPress=||do
 	waitForDialogWindow()
 end
 
+-- event cmd $9b
 openShopMenu = |shopIndex|do
 	-- TODO this better
 	local shop = require 'ff6.shops'[1+shopIndex]
@@ -1772,9 +1775,13 @@ openShopMenu = |shopIndex|do
 	yield()
 end
 
+-- event cmd $99
 openSelectPartyMenu = |numParties, eventIndex, reset|do
 	print('openSelectPartyMenu', numParties, eventIndex, reset)
 	-- based on charAvail
+
+	GetTopChar()
+
 	local ChoosePartyWindow = require 'ff6.choosepartywindow'
 	ChoosePartyWindow{
 		numParties = numParties,
@@ -1782,6 +1789,10 @@ openSelectPartyMenu = |numParties, eventIndex, reset|do
 		reset = reset,
 	}:doModal()
 	yield()
+
+	gameState.rebuildSortedObjs()	-- uses GetTopChar priority
+	GetTopChar()					-- uses sortedObjs[1]
+	gameState.rebuildSortedObjs()	-- usees GetTopChar's priority
 end
 
 -- called from GameOver
@@ -1812,8 +1823,14 @@ hidePyramidObject = ||print'hidePyramidObject'
 
 -- world-cmds
 changeToShip = ||print'changeToShip'
-figaroSubmerge = ||print'figaroSubmerge'
-figaroEmerge = ||print'figaroEmerge'
+figaroSubmerge = ||do
+	print'figaroSubmerge'
+	sleep(1)
+end
+figaroEmerge = ||do
+	print'figaroEmerge'
+	sleep(1)
+end
 
 -- vehicle-cmds
 changeCameraDir = |arg|print('changeCameraDir', arg)
@@ -2077,8 +2094,8 @@ addEventThread=|func|do
 --print('starting runEvent with #eventThreads==', #table.keys(eventThreads))
 		eventThreads[th] = true
 		if not mapFlagGet(mapFlagIndex.mapEventRunning) then
-			-- if we're the first to enter event-script then set our activePartyCharIndexes to our current party ... right?
-			gameState.rebuildActivePartyCharIndexes()
+			-- if we're the first to enter event-script then rebuild our sortedObjs
+			gameState.rebuildSortedObjs()
 		end
 
 		--[[
@@ -2119,11 +2136,9 @@ addEventThread=|func|do
 				end
 			end
 
-			-- clear script-map-party-tracking and reset it back to party-leader default?
+			-- clear sortedObjs reset it back to party-leader default?
 			-- TODO should this be here?
-			-- if Lete river uses this and lete river has battles, and after-battle calls this ...
-			---   then this shouldn't be here, have it at end of script or maybe nowhere?
-			gameState.activePartyCharIndexes = nil
+			gameState.eventPriorityChars = nil
 			gameState.sortedObjs = nil
 		end
 	end)

@@ -100,24 +100,6 @@ function ChoosePartyWindow:refresh()
 				end
 			end
 
-			-- everything8215/ff6/src/field/event.asm's EventCmd_99 (set party menu) calls GetTopChar, which sets visible the top character
-			--client.army.leader.hidden = false
-			-- (but maybe this should undelete all too?)
-			-- TODO ?. assignment...
-			local leader = gameState.getTopChar()
-			if leader then leader.hidden = false end
-
-			--[[ wait who does this?
-			-- narshe after kefka battle, without this the chars are all deleted...
-			-- or maybe end-of-script should always do this?
-			for _,e in ipairs(client.army.ents) do
-				if e then
-					e.scriptDeleted = false
-				end
-			end
-			-- here or upon addEventThread all finishing?
-			--]]
-
 			self:close()
 		end,
 	}

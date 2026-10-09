@@ -643,7 +643,7 @@ end
 		local frame, hflip = animGetFrame(anims.chocobo, tail and 'tail_u' or 'head_d', 0, 0)
 		if frame then
 			-- TODO bob head or something?
-			mattrans(0, self.chocoboHeadTailOfs, 1e-3)
+			mattrans(0, self.chocoboHeadTailOfs, 2e-3)	-- hmm, z-fighting
 			poke(ramaddr'paletteBlobIndex', vehiclePalette)
 			spr(
 				frame.spriteIndex,	-- spriteIndex

@@ -315,7 +315,7 @@ end
 		else
 			local leader
 			if eventEnv.eventIsRunning() then
-				leader = gameState.getTopChar()
+				leader = gameState.eventGetLeader()
 				-- TODO this still won't track
 				-- because Client will track the army.leader
 				-- sooo ... in-cutscene always set view.manual == false?
@@ -336,11 +336,10 @@ end
 	if eventEnv.eventIsRunning()
 	and not client.army.battle
 	then
-		local leader, leaderCharIndex, leaderIndexInParty = gameState.getTopChar()
+		local leader = gameState.eventGetLeader()
 		if leader then
-			for i=leaderIndexInParty+1,#gameState.activePartyCharIndexes do
-				local ch = client.ents[1+gameState.activePartyCharIndexes[i]]
-				if ch and ch.hidden then
+			for _,ch in ipairs(client.army.ents) do
+				if ch and ch.hidden and ch ~= leader then
 					ch:setPos(leader.pos)
 				end
 			end

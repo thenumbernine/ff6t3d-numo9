@@ -922,10 +922,10 @@ Client.render = |:|do
 		txt'userControl=' txt(tostring(gameState.userControl)) newline()
 		txt'screenLocked=' txt(tostring(gameState.screenLocked)) newline()
 		txt'curParty=' txt(tostring((self.armies:findi(self.army)))) newline()
-		if gameState.activePartyCharIndexes then
+		if gameState.eventPartyCharIndexes then
 			txt'activeParty={'
 			local sep = ''
-			for _,i in ipairs(gameState.activePartyCharIndexes) do
+			for _,i in ipairs(gameState.eventPartyCharIndexes) do
 				txt(sep)
 				sep = ', '
 				txt'#'
