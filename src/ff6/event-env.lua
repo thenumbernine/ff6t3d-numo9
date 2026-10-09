@@ -369,7 +369,9 @@ setCharSwitchFlags=|cond|do
 		mapFlagSet(mapFlagIndex.charSwitchFlags+i, false, true)
 	end
 	if cond == 0xde then
-	--0xde = all characters in the current active party.
+		--0xde = all characters in the current active party.
+		-- technically this cycles all characters and flags those pointed to the current-party
+		-- remember, in snes ff6, chars point to parties distinct of parties pointing to chars
 		for _,ch in ipairs(client.army.ents) do
 			if ch then
 				local charIndex = client.ents:findi(ch)-1
@@ -377,9 +379,12 @@ setCharSwitchFlags=|cond|do
 			end
 		end
 	elseif cond == 0xdf then
-	--0xdf = all characters that are currently active objects.
+		--0xdf = all characters that are currently active i.e. not-script-deleted
 		for i=0,15 do
-			mapFlagSet(mapFlagIndex.charSwitchFlags+i, not client.ents[1+i]?.scriptDeleted, true)
+			local ch = client.ents[1+i]
+			if not ch.scriptDeleted then
+				mapFlagSet(mapFlagIndex.charSwitchFlags+i, true, true)
+			end
 		end
 	elseif cond == 0xe0 then
 	--0xe0 = all initialied characters (name, properties, etc)
@@ -818,7 +823,7 @@ objSetDir = |objIndex, ff6dir|do
 	obj.dirIndex = getDirFromFF6(ff6dir)
 end
 
--- object-cmds and world-cmds
+-- object-cmds and world-cmds 0x80-0x9f
 objMove = |objIndex, ff6dir, dist| do
 --print('objMove objIndex='..tostring(objIndex)..' dir='..tostring(ff6dir)..'/'..tostring(ff6DirName[ff6dir])..' dist='..tostring(dist))
 	objSetDir(objIndex, ff6dir)

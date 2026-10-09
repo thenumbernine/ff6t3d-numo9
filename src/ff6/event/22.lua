@@ -3,7 +3,7 @@ return |env|do setfenv(1, env)
 -- Narshe: Hills Maze (WoB)
 
 -- map22 only
--- "remove solid from all narshe battle npcs"
+-- remove solid from all party-mirror npcs
 local _0cc35b=||do
 	objSetSolid(17, false)
 	objSetSolid(18, false)
@@ -15,7 +15,7 @@ local _0cc35b=||do
 end
 
 -- map22 only
--- "set solid to all narshe battle npcs"
+-- set solid to all party-mirror npcs
 local _0cc36a=||do
 	objSetSolid(17, true)
 	objSetSolid(18, true)
@@ -28,11 +28,13 @@ end
 
 -- map22 only
 local _0cc379=||do
+	-- 0xde = set flags for all characters in the current active party.
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(416) then
-		createObj(17)
+	if mapFlagGet(416) then		-- if terra was in active party
+		createObj(17)			-- create terra npc ... but its pos is (0, 63)...
 		objScript{objIndex=17, block=true, cb=|objIndex|do
 			objScrollTo(objIndex)
+			-- should move npc 17 down 1 step ... to whoever you exchange with
 			objMove(objIndex, 2, 1)
 		end}
 		objSetVisible(17, true)
@@ -42,6 +44,7 @@ local _0cc379=||do
 		createObj(18)
 		objScript{objIndex=18, block=true, cb=|objIndex|do
 			objScrollTo(objIndex)
+			-- should move npc 18 down 1 step ... to whoever you exchange with
 			objMove(objIndex, 2, 1)
 		end}
 		objSetVisible(18, true)
@@ -2196,7 +2199,7 @@ map22_npc0=||do
 end
 
 map22_npc2=||do
-	_0cc35b()
+	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
 	objSetVisible(49, false)
 	sortObjects()
@@ -2219,11 +2222,11 @@ map22_npc2=||do
 	sortObjects()
 	objSetVisible(18, false)
 	sortObjects()
-	_0cc36a()
+	_0cc36a()	-- set solid to all party-mirror npcs
 	setUserControl(true)
 end
 map22_npc5=||do
-	_0cc35b()
+	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
 	objSetVisible(49, false)
 	sortObjects()
@@ -2246,11 +2249,11 @@ map22_npc5=||do
 	sortObjects()
 	objSetVisible(21, false)
 	sortObjects()
-	_0cc36a()
+	_0cc36a()	-- set solid to all party-mirror npcs
 	setUserControl(true)
 end
 map22_npc6=||do
-	_0cc35b()
+	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
 	objSetVisible(49, false)
 	sortObjects()
@@ -2273,11 +2276,11 @@ map22_npc6=||do
 	sortObjects()
 	objSetVisible(22, false)
 	sortObjects()
-	_0cc36a()
+	_0cc36a()	-- set solid to all party-mirror npcs
 	setUserControl(true)
 end
 map22_npc4=||do
-	_0cc35b()
+	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
 	objSetVisible(49, false)
 	sortObjects()
@@ -2300,11 +2303,11 @@ map22_npc4=||do
 	sortObjects()
 	objSetVisible(20, false)
 	sortObjects()
-	_0cc36a()
+	_0cc36a()	-- set solid to all party-mirror npcs
 	setUserControl(true)
 end
 map22_npc3=||do
-	_0cc35b()
+	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
 	objSetVisible(49, false)
 	sortObjects()
@@ -2327,11 +2330,11 @@ map22_npc3=||do
 	sortObjects()
 	objSetVisible(19, false)
 	sortObjects()
-	_0cc36a()
+	_0cc36a()	-- set solid to all party-mirror npcs
 	setUserControl(true)
 end
 map22_npc7=||do
-	_0cc35b()
+	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
 	objSetVisible(49, false)
 	sortObjects()
@@ -2354,11 +2357,11 @@ map22_npc7=||do
 	sortObjects()
 	objSetVisible(23, false)
 	sortObjects()
-	_0cc36a()
+	_0cc36a()	-- set solid to all party-mirror npcs
 	setUserControl(true)
 end
 map22_npc1=||do
-	_0cc35b()
+	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
 	objSetVisible(49, false)
 	sortObjects()
@@ -2381,7 +2384,7 @@ map22_npc1=||do
 	sortObjects()
 	objSetVisible(17, false)
 	sortObjects()
-	_0cc36a()
+	_0cc36a()	-- set solid to all party-mirror npcs
 	setUserControl(true)
 end
 map22_touch0=||do
