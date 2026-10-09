@@ -267,6 +267,11 @@ these are all outside vs inside flags:
 	for npcIndexPlus1,n in ipairs(mapInfo.npcs) do
 		local npcIndex = npcIndexPlus1 - 1
 		local x, y = n.x, mapHeight-1 - n.y
+
+		local vehicle = n.vehicle_or_animSpeed
+		local specialNPC = n.showRider_or_specialGraphics
+		local specialAndNotVehicle = specialNPC ~= 0 and vehicle == 0
+
 		f:write'\n'
 		f:write('\t-- maps['..mapIndex..'].npcs['..npcIndex..'] = '..n, '\n')
 		f:write('\t', '{\n')
@@ -281,7 +286,17 @@ these are all outside vs inside flags:
 		-- NPC visibility flag index:
 		f:write('\t\t', 'npcFlag = '..n.flag..',\n')
 
-		f:write('\t\t', 'ff6DirIndex = '..n.direction_or_type..',\n')
+		if specialAndNotVehicle then
+			--[[
+			f:write('\t\t', 'specialGraphics = true,\n')
+			--]]
+		else
+			if vehicle ~= 0
+			and n.showRider_or_specialGraphics ~= 0
+			then
+				f:write('\t\t', 'vehicleHideRider = true,\n')
+			end
+		end
 
 		if n.movement == 0 then	-- none
 		elseif n.movement == 1 then -- user
@@ -295,18 +310,17 @@ these are all outside vs inside flags:
 		end
 		f:write('\t\t', 'ff6WalkSpeed = '..n.speed..',\n')
 		if n.animation ~= 0 then
-			--[[ wait what?
-			if n.vehicle_or_speed ~= 0 then
-				f:write('\t\t', 'speed = '..n.vehicle_or_speed..',\n')
+			--[[
+			if n.vehicle_or_animSpeed ~= 0 then
+				f:write('\t\t', 'animSpeed = '..n.vehicle_or_animSpeed..',\n')
 			end
+			f:write('\t\t', 'animType = '..n.dir_or_animType..',\n')
 			--]]
 		else
-			if n.vehicle_or_speed ~= 0 then
-				f:write('\t\t', 'eventVehicle = '..n.vehicle_or_speed..',\n')
-				if n.showRider_or_specialGraphics == 0 then
-					f:write('\t\t', 'vehicleHideRider = true,\n')
-				end
+			if not specialAndNotVehicle then
+				f:write('\t\t', 'eventVehicle = '..n.vehicle_or_animSpeed..',\n')
 			end
+			f:write('\t\t', 'ff6DirIndex = '..n.dir_or_animType..',\n')
 		end
 		f:write('\t\t', "npcIndex = ", npcIndex, ",\n")
 		--f:write('\t\t', 'onAct = |...| npcAct("map'..mapIndex..'_npc'..npcIndex..'", ...)\n')
