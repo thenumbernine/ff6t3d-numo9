@@ -217,6 +217,9 @@ mapFlagIndex = {
 	-- 582 = used with airship, set in AirshipDeck(), set when you're on the airship?
 	--
 
+	Mobliz_letterRead = 638,	-- maybe
+	--Mobliz_letterHidden = 648,	-- maybe
+
 	WoRZozo_RustRidForSale = 664,
 
 	timer = 683,				-- 4 flags, 683-686

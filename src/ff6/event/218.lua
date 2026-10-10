@@ -285,13 +285,14 @@ map218_npc12=||do
 		mapFlagSet(752, true)
 		mapFlagSet(112, true)
 		battleFlagSet(66, true)
-		_0c6928()
+		_0c6928()-- hide mobliz letter
 		setMap{mapIndex=0, dir=0, pos={0x16, 0x5e}, vehicle=1, async=true}
 		vehicleScript{cb=|objIndex|do
 			vehicleMove(32, 64)
 			fadeOut()
 			sleep(2/60)
 		end}
+		BlackjackManual()	-- blackjack-falcon
 	else
 		objScript{objIndex=28, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 2)

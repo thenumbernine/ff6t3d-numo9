@@ -66,7 +66,7 @@ local _0c67c0=||do
 	sleep(1/2)
 end
 map165_npc2=||do
-	mapFlagSet(638, true)
+	mapFlagSet(638, true)	-- letter read
 	if not mapFlagGet(639) then
 		if mapFlagGet(649) then
 			_0c67c0()
@@ -124,7 +124,7 @@ map165_npc1=||do
 	elseif mapFlagGet(643) and not mapFlagGet(648) then
 		dialog"I'd give Lola everything…\nIf only I could move…"
 	--_0c68da
-	elseif mapFlagGet(638) then
+	elseif mapFlagGet(638) then	-- letter not available?
 		dialog"Another letter has arrived. Could you read it?"
 	else
 		--_0c68e4

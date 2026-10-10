@@ -804,10 +804,11 @@ MagiciteGhost=||do
 	)
 end
 
+-- hide mobliz letter
 _0c6928=||do
 	if mapFlagGet(638) or mapFlagGet(648) then return end
-	mapFlagSet(638, true)
-	mapFlagSet(1620, true)
+	mapFlagSet(638, true)	-- letter read? or maybe wait for another?
+	mapFlagSet(1620, true)	-- hide Mobliz injured soldier's letter: map 162 npc 2
 end
 
 _0cd2e4=||do

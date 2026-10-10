@@ -22,7 +22,7 @@ map163_npc0=||do
 				takeGP(500)
 				if mapFlagGet(446) then return NotEnoughGP() end
 				mapFlagSet(644, true)
-				mapFlagSet(638, false)
+				mapFlagSet(638, false)	-- letter not read
 			end,
 			assert(Return)
 		)
@@ -34,7 +34,7 @@ map163_npc0=||do
 				takeGP(500)
 				if mapFlagGet(446) then return NotEnoughGP() end
 				mapFlagSet(645, true)
-				mapFlagSet(638, false)
+				mapFlagSet(638, false)	-- letter not read
 			end,
 			assert(Return)
 		)
@@ -46,7 +46,7 @@ map163_npc0=||do
 				takeGP(500)
 				if mapFlagGet(446) then return NotEnoughGP() end
 				mapFlagSet(646, true)
-				mapFlagSet(638, false)
+				mapFlagSet(638, false)	-- letter not read
 			end,
 			assert(Return)
 		)
@@ -58,7 +58,7 @@ map163_npc0=||do
 				takeGP(500)
 				if mapFlagGet(446) then return NotEnoughGP() end
 				mapFlagSet(647, true)
-				mapFlagSet(638, false)
+				mapFlagSet(638, false)	-- letter not read
 			end,
 			assert(Return)
 		)
@@ -70,7 +70,7 @@ map163_npc0=||do
 				takeGP(500)
 				if mapFlagGet(446) then return NotEnoughGP() end
 				mapFlagSet(648, true)
-				mapFlagSet(638, false)
+				mapFlagSet(638, false)	-- letter not read
 			end,
 			assert(Return)
 		)
