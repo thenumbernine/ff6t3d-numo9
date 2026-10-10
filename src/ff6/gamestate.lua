@@ -677,6 +677,10 @@ print('formationBattle', formationIndex, isVeldt)
 print('new script battle -- pushing '..#pushThreads..' threads, leaving '..#threads.threads)
 	-- we should have 1 thread left (or 0 if the main thread is calling this...)
 
+	local eventEnv = require 'ff6.event-env'
+	local pushFade = eventEnv.fadeAmount
+	eventEnv.fadeAmount = 0
+
 	xpcall(||do
 		-- start a new battle
 		local Stage = require 'stage'
@@ -687,7 +691,7 @@ print('new script battle -- pushing '..#pushThreads..' threads, leaving '..#thre
 		join(battle.updateThread)
 	end, |err| print(err..'\n'..traceback()))
 
-
+	eventEnv.fadeAmount = pushFade
 
 	-- restore party to original form
 	for _,e in ipairs(client.army.ents) do

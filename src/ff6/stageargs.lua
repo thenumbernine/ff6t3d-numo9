@@ -33,6 +33,7 @@ return |stageArgs|do
 			[2] = true,		-- Serpent Trench
 			[56] = true,	-- Figaro Castle: Empty Desert (Figaro Castle excape & Kefka invasion to Narshe)
 			[113] = true,	-- Lete River
+			[266] = true,	-- Magitek Factory Elevator
 		})[mapIndex]
 
 		stageArg.onload = |stage|do

@@ -187,6 +187,9 @@ end
 wasHitByElement = |elementFlags|do
 	print'TODO wasHitByElement'
 end
+wasHitWithElement = |something, elementFlags|do
+	print'TODO wasHitWithElement'
+end
 
 anim = |a,b,c|do
 	-- idk

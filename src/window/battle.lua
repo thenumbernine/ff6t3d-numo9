@@ -51,7 +51,7 @@ BattleWindow.refresh = |:|do
 	self.conciseStatsWin = Window{
 		client = client,
 		noInteraction = true,
-		pos = UI.size - vec2(10, 4),
+		pos = UI.size - vec2(12, 4),
 		lines = {
 			-- remember when you had to cast 'Scan' to see this ...
 			' '..currentEnt.name,

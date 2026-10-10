@@ -1909,7 +1909,12 @@ showCinematicF6 = ||print'showCinematicF6'
 -- world-cmds and vehicle-cmds
 airshipSetPos = |x, y|do
 	print('airshipSetPos', x, y)
-	gameState.client.ents[18]:setStandPos(x, 255 - y, -1)
+	local client = gameState.client
+	local airship = client.ents[18]
+	if airship.stage ~= client.stage then
+		airship:moveToStage(client.stage)
+	end
+	airship:setStandPos(x, 255 - y, -1)
 end
 
 -- world-cmds and vehicle-cmds
