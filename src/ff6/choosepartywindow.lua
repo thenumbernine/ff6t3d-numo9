@@ -96,7 +96,9 @@ function ChoosePartyWindow:refresh()
 			for partyIndex = 0,#self.newParties do
 				local newParty = self.newParties[partyIndex]
 				for _,charIndex in ipairs(newParty) do
-					eventEnv.charSetParty(charIndex, partyIndex)
+					if charIndex < 16 then
+						eventEnv.charSetParty(charIndex, partyIndex)
+					end
 				end
 			end
 

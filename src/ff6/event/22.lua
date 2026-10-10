@@ -506,6 +506,7 @@ local _0cc645 = ||do
 	setUserControl(true)
 end
 
+-- if you lose a battle
 -- map22 only
 local _0cc8e7=||do
 	objIncHP(49, 1)
@@ -549,6 +550,7 @@ local _0ccbaa=||do
 end
 
 -- map22 only
+-- setup soldier npc 9 movement
 local _0ccc3e=||do
 	objScript{objIndex=25, cb=|objIndex|do
 		objMove(objIndex, 0, 5)
@@ -615,6 +617,7 @@ local _0ccc3e=||do
 end
 
 -- map22 only
+-- setup soldier npc 10 movement
 local _0ccc9d=||do
 	objScript{objIndex=26, cb=|objIndex|do
 		sleep(4/15)
@@ -688,6 +691,7 @@ local _0ccc9d=||do
 end
 
 -- map22 only
+-- setup soldier npc 11 movement
 local _0ccd07=||do
 	objScript{objIndex=27, cb=|objIndex|do
 		sleep(12/15)
@@ -761,6 +765,7 @@ local _0ccd07=||do
 end
 
 -- map22 only
+-- setup soldier npc 12 movement
 local _0ccd72=||do
 	objScript{objIndex=28, cb=|objIndex|do
 		sleep(8/15)
@@ -836,6 +841,7 @@ local _0ccd72=||do
 end
 
 -- map22 only
+-- setup soldier npc 13 movement
 local _0ccde0=||do
 	objScript{objIndex=29, cb=|objIndex|do
 		sleep(4/15)
@@ -908,6 +914,7 @@ local _0ccde0=||do
 end
 
 -- map22 only
+-- setup soldier npc 14 movement
 local _0cce49=||do
 	objScript{objIndex=30, cb=|objIndex|do
 		objMove(objIndex, 0, 2)
@@ -993,6 +1000,7 @@ local _0cce49=||do
 end
 
 -- map22 only
+-- setup soldier npc 15 movement
 local _0ccec5=||do
 	objScript{objIndex=31, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -1009,6 +1017,7 @@ local _0ccec5=||do
 end
 
 -- map22 only
+-- setup soldier npc 16 movement
 local _0cced5=||do
 	objScript{objIndex=32, cb=|objIndex|do
 		sleep(240/15)
@@ -1076,6 +1085,7 @@ local _0cced5=||do
 end
 
 -- map22 only
+-- setup soldier npc 17 movement
 local _0ccf36=||do
 	objScript{objIndex=33, cb=|objIndex|do
 		sleep(240/15)
@@ -1141,6 +1151,7 @@ local _0ccf36=||do
 end
 
 -- map22 only
+-- setup soldier npc 18 movement
 local _0ccf94=||do
 	objScript{objIndex=34, cb=|objIndex|do
 		sleep(240/15)
@@ -1214,6 +1225,7 @@ local _0ccf94=||do
 end
 
 -- map22 only
+-- setup soldier npc 19 movement
 local _0ccfff=||do
 	objScript{objIndex=35, cb=|objIndex|do
 		sleep(240/15)
@@ -1291,6 +1303,7 @@ local _0ccfff=||do
 end
 
 -- map22 only
+-- setup soldier npc 20 movement
 local _0cd070=||do
 	objScript{objIndex=36, cb=|objIndex|do
 		sleep(240/15)
@@ -2517,27 +2530,35 @@ map22_npc21=||do
 	dialog("BANON: We're history if they reach me!\nGood luck!", {async=true})
 end
 
+-- npc 9-20 are soldiers
+
 map22_npc9=||do
 	eventBattle{eventBattleOptionsIndex=22, background=63, onTouch=true}
 	if not battleFlagGet(64) then
 		_0cc8e7()
-	--_0cc919
+	-- if we haven't defeated this soldier yet?
 	elseif not mapFlagGet(318) then
+		--_0cc919
+		-- show dead soldier animation
 		objScript{objIndex=25, block=true, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 		end}
+		-- fade-in from battle & pause
 		fadeIn()
 		waitForFade()
 		sleep(1/2)
+		-- reset position?
 		objScript{objIndex=25, block=true, cb=|objIndex|do
-			objSetPos(objIndex, 18, 33)
-			objSetDir(objIndex, 0)
+			objSetPos(objIndex, 18, 33)	-- reset position to npc start pos
+			objSetDir(objIndex, 0)		-- reset dir to npc start dir
 		end}
+		-- re-run the soldier movement??
 		_0ccc3e()
+		-- but flag this soldier as defeated?
 		mapFlagSet(318, true)
 		restoreDefaultParty()
-	--_0cc935
 	else
+		--_0cc935
 		objScript{objIndex=25, block=true, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 		end}
@@ -2910,6 +2931,7 @@ map22_start=||do
 	if not mapFlagGet(306) then return end
 	if mapFlagGet(313) then return end
 	if mapFlagGet(438) then return end
+	-- setup movement for soldier npcs 9-20
 	_0ccc3e()
 	_0ccc9d()
 	_0ccd07()

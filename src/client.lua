@@ -762,7 +762,7 @@ Client.render = |:|do
 		--]]
 		-- [[ on client only
 		Lights:makeSunLight(
-			2 * (view.distBase + view.altBase),		-- orthoSize
+			3 * (view.distBase + view.altBase),		-- orthoSize
 			view.center
 		)
 		--]]

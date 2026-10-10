@@ -215,6 +215,8 @@ print('charSetParty', charIndex, partyIndex)
 	assert.le(partyIndex, gameState.maxArmies)
 	local char = gameState.client.ents![1+charIndex]
 
+-- somewhere army removes char but charstill points to army...
+
 	-- remove from old army
 	if char.army then
 		local army = char.army
@@ -224,6 +226,7 @@ print('charSetParty', charIndex, partyIndex)
 		-- [[ this removes and keeps dense...
 		army:removeEnt(char)
 		while #army.ents < 4 do army.ents:insert(false) end
+		army.leader = army:getLeader()
 		--]]
 		--[[ instead, don't? just put empty placeholder at that slot?
 		for i=1,#army.ents do
@@ -246,7 +249,6 @@ print('charSetParty', charIndex, partyIndex)
 	-- add to new army
 	local army = gameState.client.armies![partyIndex]
 	army:addEnt(char)
-
 	army.leader = army:getLeader()
 
 	-- if we changed the current party then refresh it in eventPriorityChars
@@ -585,6 +587,7 @@ print('deleteObj', objIndex)
 	-- looks like vanilla game, characters remember their party and position-in-party even after being deleted
 	-- even if another character takes their old place...
 	-- and then when adding char to party, it can overwrite the place of a scriptDelete'd character ...
+--[[ doing this will erase entire parties too soon, esp kefka battle stage 22
 	for i,army in ipairs(gameState.client.armies) do
 		for j,ent in ipairs(army.ents) do
 			if ent == obj then
@@ -597,6 +600,7 @@ print('deleteObj', objIndex)
 			end
 		end
 	end
+--]]
 
 	-- everything8215/ff6/src/field/event.asm EventCmd_3e
 	if obj.scriptDeleted then return end	-- already deleted

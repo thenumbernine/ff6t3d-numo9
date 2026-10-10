@@ -104,6 +104,19 @@ mapFlagIndex = {
 	somethingAboutSavePoints_307 = 307,
 	howToRideChocobo = 308,
 
+	-- 318-328 are used by kefka narshe battle soldier npcs 9-20
+	Narshe_KefkaBattle_Soldier1 = 318,
+	Narshe_KefkaBattle_Soldier2 = 319,
+	Narshe_KefkaBattle_Soldier3 = 320,
+	Narshe_KefkaBattle_Soldier4 = 321,
+	Narshe_KefkaBattle_Soldier5 = 322,
+	Narshe_KefkaBattle_Soldier6 = 323,
+	Narshe_KefkaBattle_Soldier7 = 324,
+	Narshe_KefkaBattle_Soldier8 = 325,
+	Narshe_KefkaBattle_Soldier9 = 326,
+	Narshe_KefkaBattle_Soldier10 = 327,
+	Narshe_KefkaBattle_Soldier11 = 328,
+
 	ImperialCamp_Scene1 = 337,
 
 	Airship_earnedControls = 367,
