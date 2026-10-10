@@ -128,15 +128,18 @@ AutogenStage.draw = |:, client|do
 end
 
 AutogenStage.onClientExitBorder = |:,ent|do
-	local x,y,z = ent.pos:unpack()
-	x %= self.size.x
-	y %= self.size.y
-	ent:setPosv(x,y,z)
-	if ent.army then
-		for _,e in ipairs(ent.army.ents) do
-			if e then
-				e.followFirst = 0
-				e.followLast = 0
+	-- only remap world map edges?
+	if self.originalIndex < 3 then
+		local x,y,z = ent.pos:unpack()
+		x %= self.size.x
+		y %= self.size.y
+		ent:setPosv(x,y,z)
+		if ent.army then
+			for _,e in ipairs(ent.army.ents) do
+				if e then
+					e.followFirst = 0
+					e.followLast = 0
+				end
 			end
 		end
 	end

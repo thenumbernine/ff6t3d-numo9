@@ -754,7 +754,18 @@ Client.render = |:|do
 
 	-- daytime?
 	if stage and self.useSunlight then
-		Lights:makeSunLight(stage.size)
+		--[[ on whole stage
+		Lights:makeSunLight(
+			.5 * stage.size:len(),		-- orthoSize
+			stage.size
+		)
+		--]]
+		-- [[ on client only
+		Lights:makeSunLight(
+			2 * (view.distBase + view.altBase),		-- orthoSize
+			view.center
+		)
+		--]]
 	else
 --[[ light on main client only
 	if self.useTorch == 2 then
