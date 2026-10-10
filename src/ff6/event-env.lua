@@ -630,6 +630,7 @@ end
 objEnableCollisionEvent = |objIndex, enabled|do
 	local obj = getObj(objIndex)
 	if not obj then return end
+	obj.scriptCollisionEnabled = enabled
 	if not enabled then
 		obj.touch = nil
 		-- will this also clear the current object-script thread as well?
@@ -678,7 +679,9 @@ objEnableCollisionEvent = |objIndex, enabled|do
 			end
 
 			local th = fork(self.onAct, self, other, client)
+
 			gameState.objScriptThreads[objIndex] = th
+
 			if block then
 				join(th)
 				gameState.objScriptThreads[objIndex] = nil
@@ -729,6 +732,11 @@ print('objSetVisible', objIndex, visible)
 	-- per everything8215/ff6/src/field/event.asm's EventCmd_41
 	-- it looks like, for 'show object', if it's deleted then don't change its visibillity
 	if not hidden and obj.scriptDeleted then return end
+
+-- if it's made visible then move to current stage?
+	if obj.stage ~= gameState.client.stage then
+		obj:moveToStage(gameState.client.stage)
+	end
 
 	obj.hidden = hidden
 end
@@ -842,6 +850,8 @@ objMove = |objIndex, ff6dir, dist| do
 	if not obj.scriptDisabledAnimation then
 		obj.seq = nil
 		obj.hflip = nil
+	else
+		-- find the current frame and fix it as the single-frame seq
 	end
 	local v = dirForIndex[obj.dirIndex]
 	obj:walkAlongPath(

@@ -90,12 +90,18 @@ npcAct = |func, npcEnt, playerEnt, client|do
 		end
 	end
 
+	-- hmm, push/pop script is messing with kefka battle
+	-- how to tell when you're talking to a npc versus that
+
 	eventEnv.addEventThread(||do
 		-- who calls npcAct without .npcIndex set?
 		local npcIndex = npcEnt.npcIndex
 
 		local objIndex, origObjScriptThreads, th
-		if npcIndex then
+		-- don't push/pop collision events - or kefka's narshe battle soldiers will keep fighting after death
+		if not npcEnt.scriptCollisionEnabled
+		and npcIndex
+		then
 			-- here push obj script thread of this npc
 			objIndex = npcEnt.npcIndex + 16
 			origObjScriptThreads = gameState.objScriptThreads
