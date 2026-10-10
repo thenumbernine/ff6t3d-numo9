@@ -1497,7 +1497,9 @@ BattleEnt.getEncounterRate = |:, fv|do
 	-- should it stack uniquely? do so as an attribute? idk.
 	if self:stat'reducedRandomBattles' then fv.value *= .5 end
 	if self:stat'preventRandomBattles' then fv.value *= 0 end
-	if (self.vehicle or self.eventVehicle) == 'chocobo' then fv.value *= .5 end
+	local vehicle = self.vehicle or self.eventVehicle
+	if vehicle == 'airship' then fv.value = 0 end
+	if vehicle == 'chocobo' then fv.value *= .5 end
 end
 
 BattleEnt.moveToStage = |:,...|do

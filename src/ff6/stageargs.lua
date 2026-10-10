@@ -113,6 +113,9 @@ return |stageArgs|do
 						local client = who.client
 						if not client then return end
 
+						-- airship can't trigger doors in world map
+						if (who.vehicle or who.eventVehicle) == 'airship' then return end
+
 						-- wait neither this nor its start wont count as an event-script thread...
 						-- ... and that means, when start is done, it wont reveal your party
 						-- ... and that means we can't just reveal them here either because start might fork and then start's fork would get bad non-leader positions...

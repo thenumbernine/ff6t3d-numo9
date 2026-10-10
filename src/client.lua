@@ -500,11 +500,26 @@ Client.update = |:|do
 		walking = true
 	end
 
+	local vehicle = ent.vehicle or ent.eventVehicle
+
 	if self:btnp'x' then
-		yield()	-- wait one frame for btnp to stop
-		local MapOptionsWindow = require 'window.mapoptions'
-		MapOptionsWindow{client = self}
+		if vehicle == 'airship' then
+			-- dismount
+			for _,e in ipairs(army.ents) do
+				if e then
+					e.vehicle = nil
+					e.eventVehicle = nil
+				end
+			end
+			-- return to airship deck
+			require 'ff6.event-env'.runEvent'AirshipDeck'
+		else
+			yield()	-- wait one frame for btnp to stop
+			local MapOptionsWindow = require 'window.mapoptions'
+			MapOptionsWindow{client = self}
+		end
 	end
+
 	if self:btnp'a' then
 		ent.seq = nil
 		local standPos = ent.standPos + dirForIndex![ent.dirIndex]
@@ -549,10 +564,29 @@ Client.update = |:|do
 
 	ent.seq = walking and 'walk' or nil
 
-	if ent.onground and self:btnp'b' then
-		ent.jumpTime = time()
+	if self:btnp'b' then
+		if vehicle == 'airship'
+		or vehicle == 'chocobo'	-- or should I let chocobos jump?
+		then
+			-- dismount all in party
+			for _,e in ipairs(army.ents) do
+				if e then
+					e.vehicle = nil
+					e.eventVehicle = nil
+				end
+			end
+			if vehicle == 'airship' then
+				-- position the airship wherever the leader is
+				local gameState = require 'ff6.gamestate'
+				gameState.airship.hidden = false
+				gameState.airship:moveToStage(ent.stage, ent.standPos)
+			end
+		else
+			if ent.onground then
+				ent.jumpTime = time()
+			end
+		end
 	end
-
 
 	-- test horizontal movement first
 	local ioldX, ioldY, ioldZ = math.floor(oldX), math.floor(oldY), math.floor(oldZ)

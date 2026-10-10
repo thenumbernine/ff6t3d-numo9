@@ -254,7 +254,10 @@ print('load found & running '..startFuncName)
 	gameState.airship.onAct = |:, playerEnt, client|do
 		-- enter airship
 		if not client then return end
-		eventEnv.runEvent(events!.AirshipGround)
+		gameState.airship.hidden = true	-- hide until we land again
+		eventEnv.runEvent(events!.AirshipDeck)
+		-- even if we do walk into the airship, the flags are still set so that it thinks it's immediately flying
+		--eventEnv.runEvent(events!.AirshipGround)
 	end
 
 	gameState.initStagePalette()

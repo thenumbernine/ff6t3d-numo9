@@ -7,11 +7,15 @@ local events = require 'ff6.events'
 local env = setmetatable({}, {__index=_G})
 setfenv(1, env)
 
+-- used by TouchTrigger of the autogen stages
 mapTouch = |func, triggerEnt, playerEnt|do
 	local army = playerEnt.army
 
 	-- (touch-only) only let the leader touch?
 	if playerEnt ~= army.leader then return end
+
+	-- airship can't trigger touch-trigger events in world map
+	if (playerEnt.vehicle or playerEnt.eventVehicle) == 'airship' then return end
 
 	-- only if we moved?
 	-- TODO how to get around the fact so many change-levels go to doors...
