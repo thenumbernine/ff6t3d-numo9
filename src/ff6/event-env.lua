@@ -696,7 +696,7 @@ end
 -- and otherwise you'd see your party walking through the river
 -- object-cmds
 objDisableAnimation = |objIndex|do
-	print('objDisableAnimation')
+--print('objDisableAnimation')
 	local obj = getObj(objIndex)
 	if not obj then return end
 	obj.scriptFreezeAnimation = true
@@ -706,7 +706,7 @@ objDisableAnimation = |objIndex|do
 end
 -- object-cmds
 objEnableAnimation = |objIndex|do
-	print('objEnableAnimation')
+--print('objEnableAnimation')
 	local obj = getObj(objIndex)
 	if not obj then return end
 	obj.scriptFreezeAnimation = false
@@ -1002,6 +1002,15 @@ objOptEquip = |objIndex|do
 end
 objUnequipAll = |objIndex|do
 	print('objUnequipAll', objIndex)
+	local obj = getObj(objIndex)
+	if not obj then return end
+	for _,field in ipairs(require'util'.equipFields) do
+		local item = obj[field]
+		if item then
+			obj.client:addItem(item)
+			obj:setEquip(field, nil)
+		end
+	end
 end
 
 -- vanilla game effect flags

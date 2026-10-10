@@ -868,19 +868,24 @@ and another is cave to south figaro WoR turtle scene.
 --]]
 if client.stage.originalIndex == 20
 and mapIndex == 0
-and destPos == vec2(84, 33)
+and destPos.x == 84 and destPos.y == 33
 then
 	destPos.y += 1
 elseif client.stage.originalIndex == 75
 and mapIndex == 0
-and destPos == vec2(85, 112)
+and destPos.x == 85 and destPos.y == 112
 then
 	destPos.y -= 1
 elseif client.stage.originalIndex == 169
 and mapIndex == 0
-and destPos == vec2(117,61)
+and destPos.x == 117 and destPos.y == 61
 then
 	destPos.y -= 1
+elseif client.stage.originalIndex == 55
+and mapIndex == 0
+and destPos.x == 30 and destPos.y == 48
+then
+	destPos.y += 1
 end
 
 	if args.setParentMap then

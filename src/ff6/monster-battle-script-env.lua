@@ -196,6 +196,7 @@ end
 -- notice Whelk, sets target to 'nothing' before 'Mega Volt' and it hits either all or one random party member...
 local nextAttackTargets
 
+-- spellIndex?
 doAttack = |attackIndex|do
 	local battle = ctx()!.battle
 	local ent = ctx()!.currentEnt
@@ -276,6 +277,44 @@ print('pickAttack', ...)
 	-- maybe this only runs if we haven't acted?
 	if ent.acted then return end
 	doAttack(table{...}:pickRandom())
+end
+
+-- run one of the cmds?  menu-cmds?
+cmd=|...|do
+print('cmd', ...)
+end
+
+useItem=|...|do
+print('useItem', ...)
+	local itemName = table{...}:pickRandom()
+	local items = require 'items'
+	local item = items[itemName]
+	if not item then
+		print("!!! couldn't find item", itemName)
+		return
+	end
+
+	-- below copied from doAttack.
+	-- TODO really cut out the difference and make it a general function
+	local battle = ctx()!.battle
+	local ent = ctx()!.currentEnt
+
+	local performSkill = |tile, enemy|do
+		battle:userItemOnTile(ent, item, tile)
+		ent.acted = true
+	end
+
+	-- and TODO allow this to target self/friendlies for items
+	if ctx()!.call == 'act' then
+		battle:aiBehavior_moveAndRun(ent, performSkill)
+	else
+		-- counterattack?
+		local attacker = ctx().attacker	-- optional for react() only
+		-- will attacker always be there?
+		if attacker then
+			performSkill(attacker.standPos, attacker)
+		end
+	end
 end
 
 local randomTarget=||do
@@ -422,6 +461,8 @@ end
 
 onlyOneTypeOfEnemyAlive = ||do
 end
+
+playSound=||do end
 
 -- ???
 battleIndex = {}

@@ -12,7 +12,7 @@ ChooseEquipItemWindow.init = |:, args| do
 	local nullItem = {name='-None-'}
 	self:setLines(
 		table{{item=nullItem, count=1}}
-		:append(self.army.client.backpack)
+		:append(ent.client.backpack)
 		:mapi(|entry,i,t| do
 			local item = entry.item
 			local text = item.name..(entry.count == 1 and '' or ' x'..entry.count)
@@ -25,10 +25,10 @@ ChooseEquipItemWindow.init = |:, args| do
 				-- grey out unequippable?
 				--disabled = || item and not ent:canEquip(equipField, item),
 				onSelect = ||do
-					self.army.client:addItem(ent[equipField])
+					ent.client:addItem(ent[equipField])
 					ent:setEquip(equipField, nil)
 
-					self.army.client:removeItem(item)
+					ent.client:removeItem(item)
 					ent:setEquip(equipField, item)
 
 					self:close()

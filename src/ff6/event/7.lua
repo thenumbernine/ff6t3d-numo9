@@ -838,12 +838,12 @@ map7_npc1=||do
 	mapFlagSet(460, true)
 	setParentMap{mapIndex=0, dir=2, pos={137, 203}}
 	setMap{mapIndex=0, dir=2, pos={0x8c, 0xcb}, vehicle=1, async=true}
-	worldScript{cb=|objIndex|do
+	vehicleScript{cb=|objIndex|do
 		airshipSetPos(137, 202)
 		showVectorApproach()
 		mapFlagSet(460, false)
-		setMap{mapIndex=0, dir=2, pos={0x89, 0xcb}, async=true}
 	end}
+	setMap{mapIndex=0, dir=2, pos={0x89, 0xcb}, async=true}
 	endScript()
 end
 
