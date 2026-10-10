@@ -3933,9 +3933,6 @@ setUserControl(false)
 updateParty()
 setMap{mapIndex=11, dir=3, pos={0x10, 0x08}, useStartEvent=true, async=true}
 end -- return
-_0a048a=||do
-	setMapLayer{layer=1, x=8, y=19, w=15, h=13, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, refresh=true}
-end
 _0a0553=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 15, 27)
@@ -3943,6 +3940,7 @@ _0a0553=||do
 	objSetVisible(49, true)
 	sortObjects()
 end
+
 _0a055d=||do
 	SetPartyForCharFlag()
 	objScript{objIndex=49, cb=|objIndex|do
@@ -3968,6 +3966,7 @@ _0a055d=||do
 	partySetActive(3)
 	sortObjects()
 end
+
 FinalBattleEnding=||do
 	setMap{mapIndex=336, zUpper=true, dir=2, pos={0x0f, 0x14}, noFadeIn=true, async=true}
 	setScreenLocked(true)
@@ -4090,7 +4089,52 @@ FinalBattleEnding=||do
 	end}
 	dialog("How long are you going to let the destruction continue?[CLEAR]KEFKA: I've tapped into the ultimate power. Observe.!", {hideBG=true,bottomOfScreen=true})
 	_0ac819()
-	_0ac853()
+
+	--begin _0ac853
+	objScript{objIndex=0, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=1, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=2, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=3, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=4, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=5, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=6, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=7, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=8, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=9, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=10, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=11, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=12, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	objScript{objIndex=13, cb=|objIndex|do
+		changeLayerPriority(2)
+	end}
+	--end _0ac853
+
 	objSetSolid(17, false)
 	objSetSolid(18, false)
 	objSetSolid(19, false)
@@ -5243,7 +5287,11 @@ FinalBattleEnding=||do
 	setMapLayer{layer=2, x=16, y=2, w=4, h=8, data={0, 14, 15, 0, 0, 30, 31, 0, 0, 93, 47, 0, 0, 253, 47, 0, 14, 166, 61, 94, 30, 182, 135, 63, 46, 179, 151, 47, 62, 191, 167, 61}}
 	refreshMapLayerChanges()
 	playSound(6)
-	_0a048a()
+
+	-- begin _0a048a
+	setMapLayer{layer=1, x=8, y=19, w=15, h=13, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, refresh=true}
+	-- end _0a048a
+
 	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=2}
 	sleep(1/2)
 	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-8}
@@ -6539,8 +6587,9 @@ FinalBattleEnding=||do
 	partySetActive(1)
 	sortObjects()
 	_0ac8e1()
-	return map356_npc0(objIndex)
+	return map356_npc0()
 end
+
 map356_npc0=map357_npc0:=||do
 	mapFlagSet(460, true)
 	setScreenLocked(true)
@@ -7032,15 +7081,17 @@ map356_npc0=map357_npc0:=||do
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
 	end}
-	if not mapFlagGet(757) then goto _0a16ea end
-	objScript{objIndex=5, cb=|objIndex|do
-		objAction(objIndex, 31, false)
-		sleep(10/15)
-		objMove(objIndex, 0, 3)
-		objMoveDiag(objIndex, 3)
-		objMove(objIndex, 0, 1)
-		objAction(objIndex, 22, false)
-	end}
+	if mapFlagGet(757) then
+		objScript{objIndex=5, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+			sleep(10/15)
+			objMove(objIndex, 0, 3)
+			objMoveDiag(objIndex, 3)
+			objMove(objIndex, 0, 1)
+			objAction(objIndex, 22, false)
+		end}
+	end
+	--_0a16ea
 	for i=1,2 do
 		shakeScreen(243)
 		sleep(1/2)
@@ -7425,155 +7476,1600 @@ map356_npc0=map357_npc0:=||do
 	_0ac97c()
 	syncSPC(5)
 	cutscene("ending character 135")
-	if not mapFlagGet(765) then goto _0a1abd end
-	showPortraitForCharacter(13)
-	setMap{mapIndex=256, zUpper=true, dir=0, pos={0x24, 0x31}, noFadeIn=true, async=true}
-	tintColors{fixed=7, first=4, last=255}
-	createObj(13)
-	createObj(6)
-	createObj(9)
-	objSetVisible(13, true)
-	objSetVisible(6, true)
-	objSetVisible(9, true)
-	_0ac819()
-	objScript{objIndex=13, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objSetPos(objIndex, 37, 54)
-	end}
-	objScript{objIndex=6, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objSetPos(objIndex, 37, 54)
-	end}
-	objScript{objIndex=9, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objSetPos(objIndex, 37, 54)
-	end}
-	fadeIn()
-	objScript{objIndex=6, cb=|objIndex|do
-		objMove(objIndex, 0, 8)
-		sleep(8/15)
-		repeat
+	if mapFlagGet(765) then
+		showPortraitForCharacter(13)
+		setMap{mapIndex=256, zUpper=true, dir=0, pos={0x24, 0x31}, noFadeIn=true, async=true}
+		tintColors{fixed=7, first=4, last=255}
+		createObj(13)
+		createObj(6)
+		createObj(9)
+		objSetVisible(13, true)
+		objSetVisible(6, true)
+		objSetVisible(9, true)
+		_0ac819()
+		objScript{objIndex=13, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objSetPos(objIndex, 37, 54)
+		end}
+		objScript{objIndex=6, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objSetPos(objIndex, 37, 54)
+		end}
+		objScript{objIndex=9, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objSetPos(objIndex, 37, 54)
+		end}
+		fadeIn()
+		objScript{objIndex=6, cb=|objIndex|do
+			objMove(objIndex, 0, 8)
+			sleep(8/15)
+			repeat
+				objAction(objIndex, 27, false)
+				sleep(1/15)
+				objAction(objIndex, 28, false)
+				sleep(1/15)
+			until false
+		end}
+		sleep(3/4)
+		objScript{objIndex=9, block=true, cb=|objIndex|do
+			objMove(objIndex, 0, 7)
+			sleep(6/15)
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 3, 1)
+			objSetDir(objIndex, 1)
+		end}
+		objScript{objIndex=13, cb=|objIndex|do
+			objMove(objIndex, 0, 4)
+			sleep(4/15)
+			objSetDir(objIndex, 2)
+		end}
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 2, 2)
+			objSetDir(objIndex, 0)
+			objDisableAnimation(objIndex)
+			objAction(objIndex, 11, false)
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 0, 2)
+		end}
+		shakeScreen(242)
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 2, 1)
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 2, 1)
+			objAction(objIndex, 9, false)
+			objEnableAnimation(objIndex)
+		end}
+		objScript{objIndex=48, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 2, 1)
+		end}
+		sleep(1/4)
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+			objEnableAnimation(objIndex)
+		end}
+		sleep(1/4)
+		objWaitFor(48)
+		dialog("\n[CELES]: It won't open! [SLEEP 12][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		sleep(1/2)
+		objScript{objIndex=9, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		objScript{objIndex=13, cb=|objIndex|do
+			repeat
+				objAction(objIndex, 22, false)
+				sleep(2/15)
+				objAction(objIndex, 9, false)
+				sleep(2/15)
+			until false
+		end}
+		dialog("\n[UMARO]: U'ghaaaa! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		sleep(1/2)
+		_0a1aa6()
+		setMapLayer{layer=1, x=35, y=47, w=2, h=4, data={188, 220, 204, 112, 220, 32, 251, 251}, refresh=true}
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+		end}
+		objScript{objIndex=9, block=true, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+		end}
+		_0a1ab3()
+		_0a1aa6()
+		setMapLayer{layer=1, x=32, y=48, w=3, h=3, data={172, 204, 194, 188, 220, 210, 195, 251, 251}, refresh=true}
+		_0a1ab3()
+		_0a1aa6()
+		setMapLayer{layer=1, x=30, y=48, w=3, h=4, data={210, 194, 218, 251, 210, 234, 251, 251, 251, 251, 251, 50}, refresh=true}
+		sleep(4/4)
+		objScript{objIndex=48, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 3, 4)
+		end}
+		objScript{objIndex=13, block=true, cb=|objIndex|do
+			objMove(objIndex, 3, 5)
+			objSetDir(objIndex, 1)
+		end}
+		objScript{objIndex=9, cb=|objIndex|do
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 7)
+			objMove(objIndex, 0, 3)
+		end}
+		sleep(1/2)
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 3, 8)
+		end}
+		objWaitFor(48)
+		setMapLayer{layer=1, x=28, y=45, w=3, h=2, data={8, 9, 10, 24, 25, 26}, refresh=true}
+		sleep(1/2)
+		objScript{objIndex=9, cb=|objIndex|do
+			objMove(objIndex, 0, 2)
+			objSetVisible(objIndex, false)
+		end}
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objMove(objIndex, 0, 6)
+			objSetVisible(objIndex, false)
+		end}
+		objScript{objIndex=13, cb=|objIndex|do
+			repeat
+				objAction(objIndex, 22, false)
+				sleep(1/15)
+				objAction(objIndex, 9, false)
+				sleep(1/15)
+			until false
+		end}
+		dialog("\n[UMARO]: U'ghaaaa! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		sleep(1)
+		fadeOut(8)
+		if not mapFlagGet(295) then goto _0a1afa end
+		return _0a1aa6()
+	else
+		--_0a1abd
+		showPortraitForCharacter(13)
+		mapFlagSet(454, true)
+		setMap{mapIndex=211, zUpper=true, dir=0, pos={0x0c, 0x07}, noFadeIn=true, async=true}
+		table: 0x7ae3d8bdf4b8
+		tintColors{fixed=7, first=4, last=119}
+		for i=1,6 do
+			changeBackgroundPalette{func=4, color=7, intensity=3}
+		end
+		fadeIn()
+		objScript{objIndex=48, cb=|objIndex|do
+			objSetSpeed(objIndex, 0)
+			objMove(objIndex, 2, 8)
+			objMove(objIndex, 2, 8)
+			objMove(objIndex, 2, 8)
+			objMove(objIndex, 2, 4)
+		end}
+		sleep(96/4)
+		for i=1,25 do
+			changeBackgroundPalette{func=4, color=7, intensity=3}
+		end
+		sleep(14/4)
+		fadeOut()
+		mapFlagSet(454, false)
+		::_0a1afa::
+		waitForFade()
+		objWaitFor(48)
+		_0ac97c()
+		syncSPC(6)
+		cutscene("ending character 70")
+		if not mapFlagGet(764) then goto _0a1d12 end
+		showPortraitForCharacter(12)
+		setMap{mapIndex=254, zUpper=true, dir=0, pos={0x55, 0x0e}, noFadeIn=true, async=true}
+		changeMapPalette(14, 13)
+		tintColors{fixed=7, first=4, last=255}
+		setMapLayer{layer=1, x=82, y=13, w=4, h=3, data={196, 197, 196, 197, 212, 213, 212, 213, 66, 64, 66, 96}, refresh=true}
+		setMapLayer{layer=1, x=85, y=11, w=1, h=2, data={96, 96}, refresh=true}
+		createObj(12)
+		objSetVisible(12, true)
+		createObj(9)
+		objSetVisible(9, true)
+		createObj(4)
+		objSetVisible(4, true)
+		createObj(6)
+		objSetVisible(6, true)
+		objScript{objIndex=30, cb=|objIndex|do
+			objAction(objIndex, 50, false)
+		end}
+		local _0a1b48=|objIndex|do
+			objSetPos(objIndex, 85, 18)
+			objSetSpeed(objIndex, 3)
+		end
+		objScript{objIndex=12, cb=_0a1b48}
+		objScript{objIndex=9, cb=_0a1b48}
+		objScript{objIndex=6, cb=_0a1b48}
+		objScript{objIndex=4, block=true, cb=_0a1b48}
+		_0ac819()
+		fadeIn()
+		objScript{objIndex=48, cb=|objIndex|do
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 0, 1)
+		end}
+		objScript{objIndex=6, cb=|objIndex|do
+			objMove(objIndex, 0, 6)
+			objMove(objIndex, 1, 1)
+			objMove(objIndex, 0, 3)
+			objMove(objIndex, 1, 1)
+		end}
+		sleep(1)
+		objScript{objIndex=12, cb=|objIndex|do
+			objMove(objIndex, 0, 7)
+		end}
+		sleep(1/4)
+		objScript{objIndex=4, cb=|objIndex|do
+			objMove(objIndex, 0, 4)
+		end}
+		sleep(1/4)
+		objScript{objIndex=9, cb=|objIndex|do
+			objMove(objIndex, 0, 3)
+			objMoveDiag(objIndex, 3)
+		end}
+		objWaitFor(12)
+		objWaitFor(48)
+		setMapLayer{layer=1, x=83, y=11, w=4, h=4, data={33, 34, 0, 32, 0, 0, 0, 32, 0, 196, 197, 105, 0, 212, 213, 105}, refresh=true}
+		shakeScreen(243)
+		objScript{objIndex=12, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+			objDisableAnimation(objIndex)
+			objSetSpeed(objIndex, 2)
+			objJump(objIndex)
+			objMoveDiag(objIndex, 3)
+			objAction(objIndex, 40, false)
+			objEnableAnimation(objIndex)
+		end}
+		objScript{objIndex=9, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+		end}
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+		end}
+		sleep(3/4)
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objAction(objIndex, 35, false)
+			sleep(8/15)
+			objMove(objIndex, 3, 1)
+			objMove(objIndex, 2, 1)
+		end}
+		objScript{objIndex=48, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 2, 2)
+		end}
+		objScript{objIndex=9, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		sleep(1/2)
+		objScript{objIndex=48, block=true, cb=|objIndex|do
+			objMove(objIndex, 0, 4)
+		end}
+		objScript{objIndex=12, block=true, cb=|objIndex|do
+			objAction(objIndex, 9, true)
+		end}
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objMove(objIndex, 0, 2)
+		end}
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objAction(objIndex, 27, true)
+		end}
+		sleep(1/4)
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objAction(objIndex, 28, true)
+		end}
+		objScript{objIndex=12, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		objScript{objIndex=48, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 2, 3)
+		end}
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objMove(objIndex, 2, 2)
+		end}
+		dialog("[CELES]: Both buttons have to be pressed simultaneously… [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		objWaitFor(48)
+		objScript{objIndex=9, cb=|objIndex|do
+			objMove(objIndex, 0, 1)
+			repeat
+				objJump(objIndex)
+				objSetDir(objIndex, 0)
+				sleep(6/15)
+			until false
+		end}
+		objScript{objIndex=4, cb=|objIndex|do
+			objMove(objIndex, 0, 1)
+		end}
+		dialog("\n[SETZER]: [GOGO]!\nWatch [CELES] and do exactly what she does! [SLEEP 12][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		objScript{objIndex=48, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 0, 4)
+		end}
+		objScript{objIndex=9, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		sleep(1/4)
+		for i=1,3 do
+			objScript{objIndex=6, cb=|objIndex|do
+				objAction(objIndex, 19, false)
+			end}
+			objScript{objIndex=12, block=true, cb=|objIndex|do
+				objAction(objIndex, 19, false)
+			end}
+			objScript{objIndex=6, cb=|objIndex|do
+				objSetDir(objIndex, 2)
+			end}
+			objScript{objIndex=12, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 2)
+			end}
+		end
+		sleep(1/2)
+		objScript{objIndex=6, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 0, 2)
 			objAction(objIndex, 27, false)
 			sleep(1/15)
 			objAction(objIndex, 28, false)
-			sleep(1/15)
-		until false
-	end}
-	sleep(3/4)
-	objScript{objIndex=9, block=true, cb=|objIndex|do
-		objMove(objIndex, 0, 7)
-		sleep(6/15)
-		objMove(objIndex, 2, 1)
-		objMove(objIndex, 3, 1)
-		objSetDir(objIndex, 1)
-	end}
-	objScript{objIndex=13, cb=|objIndex|do
-		objMove(objIndex, 0, 4)
-		sleep(4/15)
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 2, 2)
-		objSetDir(objIndex, 0)
-		objDisableAnimation(objIndex)
-		objAction(objIndex, 11, false)
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 0, 2)
-	end}
-	shakeScreen(242)
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 2, 1)
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 2, 1)
-		objAction(objIndex, 9, false)
-		objEnableAnimation(objIndex)
-	end}
-	objScript{objIndex=48, cb=|objIndex|do
-		objSetSpeed(objIndex, 1)
-		objMove(objIndex, 2, 1)
-	end}
-	sleep(1/4)
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-		objEnableAnimation(objIndex)
-	end}
-	sleep(1/4)
-	objWaitFor(48)
-	dialog("\n[CELES]: It won't open! [SLEEP 12][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-	sleep(1/2)
-	objScript{objIndex=9, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=13, cb=|objIndex|do
-		repeat
-			objAction(objIndex, 22, false)
+			sleep(3/15)
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 1, 1)
+			objMoveDiag(objIndex, 0)
+			objMoveDiag(objIndex, 0)
+			objSetDir(objIndex, 0)
 			sleep(2/15)
+			objAction(objIndex, 27, false)
+			sleep(1/15)
+			objAction(objIndex, 28, false)
+			sleep(3/15)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMove(objIndex, 0, 1)
+			objAction(objIndex, 23, false)
+			sleep(4/15)
+		end}
+		objScript{objIndex=12, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 0, 2)
+			objAction(objIndex, 27, false)
+			sleep(1/15)
+			objAction(objIndex, 28, false)
+			sleep(3/15)
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 3, 1)
+			objMoveDiag(objIndex, 3)
+			objMoveDiag(objIndex, 3)
+			objSetDir(objIndex, 0)
+			sleep(2/15)
+			objAction(objIndex, 27, false)
+			sleep(1/15)
+			objAction(objIndex, 28, false)
+			sleep(3/15)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMove(objIndex, 0, 1)
+			objAction(objIndex, 23, false)
+			sleep(4/15)
+		end}
+		objWaitFor(12)
+		shakeScreen(241)
+		objScript{objIndex=48, block=true, cb=|objIndex|do
+			objMove(objIndex, 2, 3)
+		end}
+		shakeScreen(241)
+		setMapLayer{layer=1, x=84, y=13, w=3, h=3, data={0, 196, 197, 0, 212, 213, 0, 96, 66}, refresh=true}
+		objScript{objIndex=9, cb=|objIndex|do
+			objSetPos(objIndex, 85, 13)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 86, 13)
+			objSetDir(objIndex, 0)
+		end}
+		sleep(1/4)
+		shakeScreen(241)
+		setMapLayer{layer=1, x=85, y=12, w=2, h=4, data={196, 197, 212, 213, 66, 66, 96, 0}, refresh=true}
+		objScript{objIndex=9, cb=|objIndex|do
+			objSetPos(objIndex, 85, 12)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 86, 12)
+			objSetDir(objIndex, 0)
+		end}
+		sleep(1/4)
+		shakeScreen(241)
+		setMapLayer{layer=1, x=85, y=11, w=2, h=4, data={196, 197, 212, 213, 66, 66, 0, 0}, refresh=true}
+		objScript{objIndex=9, cb=|objIndex|do
+			objSetPos(objIndex, 85, 11)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 86, 11)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=48, cb=|objIndex|do
+			objMove(objIndex, 0, 3)
+		end}
+		local _0a1cbb=|objIndex|do
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 1)
+			objMoveDiag(objIndex, 0)
+			objMoveDiag(objIndex, 0)
+			objMove(objIndex, 1, 1)
+			objSetVisible(objIndex, false)
+		end
+		objScript{objIndex=4, cb=_0a1cbb}
+		sleep(1/4)
+		objScript{objIndex=9, block=true, cb=|objIndex|do
+			objMove(objIndex, 1, 1)
+			return _0a1cbb(objIndex)
+		end}
+		objScript{objIndex=6, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objSetDir(objIndex, 3)
+			sleep(3/15)
+			objSetDir(objIndex, 2)
+			sleep(8/15)
+			objMove(objIndex, 1, 1)
+			objMoveDiag(objIndex, 0)
+			objMoveDiag(objIndex, 0)
+			objMove(objIndex, 1, 1)
+		end}
+		objScript{objIndex=12, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMoveDiag(objIndex, 1)
+			objSetDir(objIndex, 1)
+			sleep(3/15)
+			objSetDir(objIndex, 2)
+			sleep(8/15)
+			objMove(objIndex, 1, 1)
+			sleep(1/15)
+			objAction(objIndex, 31, false)
+			sleep(4/15)
+			objSetSpeed(objIndex, 4)
+			objMove(objIndex, 2, 1)
+			objSetVisible(objIndex, false)
+		end}
+		objWaitFor(48)
+		objScript{objIndex=48, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 2, 7)
+		end}
+		for i=1,31 do
+			changeBackgroundPalette{func=4, color=7, intensity=3}
+		end
+		objWaitFor(48)
+		objScript{objIndex=30, cb=|objIndex|do
+			objSetPos(objIndex, 85, 17)
+			repeat
+				objAction(objIndex, 50, false)
+				sleep(1/15)
+				objAction(objIndex, 50, true)
+				sleep(1/15)
+			until false
+		end}
+		sleep(2/4)
+		fadeOut(8)
+		if not mapFlagGet(295) then goto _0a1d4e end
+		::_0a1d12::
+		showPortraitForCharacter(12)
+		mapFlagSet(454, true)
+		setMap{mapIndex=212, zUpper=true, dir=0, pos={0x59, 0x1e}, noFadeIn=true, async=true}
+		table: 0x7ae3d8e3e5f0
+		tintColors{fixed=7, first=4, last=119}
+		for i=1,2 do
+			changeBackgroundPalette{func=4, color=7, intensity=3}
+		end
+		fadeIn()
+		objScript{objIndex=48, cb=|objIndex|do
+			objSetSpeed(objIndex, 0)
+			objMove(objIndex, 1, 8)
+			objMove(objIndex, 1, 8)
+			objMove(objIndex, 1, 8)
+			objMove(objIndex, 1, 1)
+		end}
+		sleep(88/4)
+		for i=1,29 do
+			changeBackgroundPalette{func=4, color=7, intensity=3}
+		end
+		sleep(1)
+		fadeOut()
+		mapFlagSet(454, false)
+		::_0a1d4e::
+		waitForFade()
+		objWaitFor(48)
+		_0ac97c()
+		syncSPC(7)
+		cutscene("ending character 80")
+		if not mapFlagGet(763) then goto _0a1ed5 end
+		showPortraitForCharacter(11)
+		setMap{mapIndex=261, zUpper=true, dir=0, pos={0x0c, 0x1d}, noFadeIn=true, async=true}
+		changeMapPalette(14, 19)
+		tintColors{fixed=7, first=4, last=255}
+		createObj(11)
+		objSetVisible(11, true)
+		createObj(6)
+		objSetVisible(6, true)
+		createObj(4)
+		objSetVisible(4, true)
+		objScript{objIndex=6, cb=|objIndex|do
+			objSetPos(objIndex, 19, 20)
+			objSetSpeed(objIndex, 3)
+		end}
+		objScript{objIndex=4, cb=|objIndex|do
+			objSetPos(objIndex, 19, 20)
+			objSetSpeed(objIndex, 3)
+		end}
+		objScript{objIndex=11, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 19, 20)
+			objSetSpeed(objIndex, 3)
+		end}
+		_0ac819()
+		fadeIn()
+		objScript{objIndex=6, cb=|objIndex|do
+			objMove(objIndex, 2, 3)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMove(objIndex, 3, 6)
+			sleep(8/15)
+			objAction(objIndex, 35, true)
+		end}
+		sleep(1/2)
+		objScript{objIndex=11, cb=|objIndex|do
+			objMove(objIndex, 2, 3)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMove(objIndex, 3, 2)
+			objMove(objIndex, 2, 1)
+			sleep(10/15)
+			objAction(objIndex, 35, true)
+		end}
+		sleep(1/2)
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objMove(objIndex, 2, 3)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMove(objIndex, 3, 4)
+			objAction(objIndex, 31, false)
+			sleep(3/15)
+			objSetDir(objIndex, 3)
+			sleep(6/15)
+			objSetDir(objIndex, 1)
+		end}
+		sleep(3/4)
+		objWaitFor(11)
+		objScript{objIndex=11, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+			sleep(4/15)
+			objSetDir(objIndex, 0)
+		end}
+		dialog("[GAU]: [GAU] find short cut! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		objScript{objIndex=11, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 1, 1)
+			objAction(objIndex, 9, true)
+			sleep(8/15)
+			objDisableAnimation(objIndex)
+			changeLayerPriority(2)
+			objJump(objIndex)
+			objMove(objIndex, 1, 1)
+			objAction(objIndex, 9, true)
+			sleep(8/15)
+			objAction(objIndex, 9, false)
+		end}
+		shakeScreen(242)
+		objScript{objIndex=48, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 2, 8)
+			objMove(objIndex, 2, 8)
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 2, 8)
+			objSetSpeed(objIndex, 1)
+			objMoveDiag(objIndex, 7)
+		end}
+		objScript{objIndex=17, cb=|objIndex|do
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 8)
+			objMoveDiag(objIndex, 8)
+			objJumpHigh(objIndex)
+			objMove(objIndex, 2, 4)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 8)
+			objMoveDiag(objIndex, 8)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 7)
+			objMoveDiag(objIndex, 7)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 7)
+			objMoveDiag(objIndex, 7)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 8)
+			objMoveDiag(objIndex, 8)
+			objJump(objIndex)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+		end}
+		objScript{objIndex=18, cb=|objIndex|do
+			objJumpHigh(objIndex)
+			objMove(objIndex, 2, 4)
+			objSetSpeed(objIndex, 2)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 7)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 7)
+			objMoveDiag(objIndex, 8)
+			objMoveDiag(objIndex, 2)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 6)
+			objJumpHigh(objIndex)
+			objMove(objIndex, 2, 5)
+			objMoveDiag(objIndex, 7)
+			objMoveDiag(objIndex, 7)
+			objMoveDiag(objIndex, 7)
+			objJumpHigh(objIndex)
+			objMove(objIndex, 3, 2)
+		end}
+		objScript{objIndex=19, cb=|objIndex|do
+			objJump(objIndex)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 9)
+			objMoveDiag(objIndex, 9)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 7)
+			objMoveDiag(objIndex, 7)
+			objJumpHigh(objIndex)
+			objMove(objIndex, 2, 4)
+			objJump(objIndex)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 6)
+			objMoveDiag(objIndex, 7)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 8)
+			objMoveDiag(objIndex, 8)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 7)
+			objMoveDiag(objIndex, 7)
+			objMove(objIndex, 2, 1)
+		end}
+		local _0a1e32=|objIndex|do
+			objJumpHigh(objIndex)
+			objMove(objIndex, 2, 4)
+			objJump(objIndex)
+			objMoveDiag(objIndex, 8)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 7)
+			objMoveDiag(objIndex, 7)
+			objJump(objIndex)
+			objMoveDiag(objIndex, 8)
+			objJumpHigh(objIndex)
+			objMove(objIndex, 2, 8)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 7)
+			objMoveDiag(objIndex, 7)
+			objJumpHigh(objIndex)
+			objMove(objIndex, 2, 4)
+			objJump(objIndex)
+			objMoveDiag(objIndex, 3)
+		end
+		objScript{objIndex=16, cb=_0a1e32}
+		objScript{objIndex=11, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			return _0a1e32(objIndex)
+		end}
+		objWaitFor(48)
+		sleep(1)
+		local _0a1e53=|objIndex|do
+			objMove(objIndex, 2, 3)
+			objAction(objIndex, 31, false)
+			sleep(2/15)
+			objSetDir(objIndex, 2)
+		end
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 18, 49)
+			return _0a1e53(objIndex)
+		end}
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 17, 48)
+			return _0a1e53(objIndex)
+		end}
+		objScript{objIndex=11, block=true, cb=|objIndex|do
+			objAction(objIndex, 23, false)
+			sleep(6/15)
+			objJumpHigh(objIndex)
+			objSetDir(objIndex, 0)
+			objAction(objIndex, 23, false)
+			sleep(8/15)
+			objJumpHigh(objIndex)
+			objSetDir(objIndex, 0)
+			objAction(objIndex, 23, false)
+			sleep(8/15)
+		end}
+		dialog("[GAU]: [GAU] find short cut! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		sleep(1)
+		objScript{objIndex=11, block=true, cb=|objIndex|do
+			objEnableAnimation(objIndex)
+			objMoveDiag(objIndex, 5)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 3, 1)
+			objSetDir(objIndex, 2)
+		end}
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+			changeLayerPriority(2)
+		end}
+		objScript{objIndex=11, block=true, cb=|objIndex|do
 			objAction(objIndex, 9, false)
 			sleep(2/15)
-		until false
-	end}
-	dialog("\n[UMARO]: U'ghaaaa! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-	sleep(1/2)
-	_0a1aa6()
-	setMapLayer{layer=1, x=35, y=47, w=2, h=4, data={188, 220, 204, 112, 220, 32, 251, 251}, refresh=true}
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objAction(objIndex, 31, false)
-	end}
-	objScript{objIndex=9, block=true, cb=|objIndex|do
-		objAction(objIndex, 31, false)
-	end}
-	_0a1ab3()
-	_0a1aa6()
-	setMapLayer{layer=1, x=32, y=48, w=3, h=3, data={172, 204, 194, 188, 220, 210, 195, 251, 251}, refresh=true}
-	_0a1ab3()
-	_0a1aa6()
-	setMapLayer{layer=1, x=30, y=48, w=3, h=4, data={210, 194, 218, 251, 210, 234, 251, 251, 251, 251, 251, 50}, refresh=true}
-	sleep(4/4)
-	objScript{objIndex=48, cb=|objIndex|do
-		objSetSpeed(objIndex, 2)
-		objMove(objIndex, 3, 4)
-	end}
-	objScript{objIndex=13, block=true, cb=|objIndex|do
-		objMove(objIndex, 3, 5)
-		objSetDir(objIndex, 1)
-	end}
-	objScript{objIndex=9, cb=|objIndex|do
-		objMove(objIndex, 2, 2)
-		objMove(objIndex, 3, 7)
-		objMove(objIndex, 0, 3)
-	end}
-	sleep(1/2)
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objSetSpeed(objIndex, 3)
-		objMove(objIndex, 2, 2)
-		objMove(objIndex, 3, 8)
-	end}
-	objWaitFor(48)
-	setMapLayer{layer=1, x=28, y=45, w=3, h=2, data={8, 9, 10, 24, 25, 26}, refresh=true}
-	sleep(1/2)
-	objScript{objIndex=9, cb=|objIndex|do
-		objMove(objIndex, 0, 2)
-		objSetVisible(objIndex, false)
-	end}
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objMove(objIndex, 0, 6)
-		objSetVisible(objIndex, false)
-	end}
-	objScript{objIndex=13, cb=|objIndex|do
-		repeat
 			objAction(objIndex, 22, false)
-			sleep(1/15)
+		end}
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objDisableAnimation(objIndex)
+			objAction(objIndex, 31, false)
+			objJump(objIndex)
+			objMove(objIndex, 2, 1)
+		end}
+		local _0a1e94=|objIndex|do
+			objJumpHigh(objIndex)
+			objMove(objIndex, 2, 2)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 7)
+			objJumpHigh(objIndex)
+			objMove(objIndex, 2, 2)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 8)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 8)
+		end
+		objScript{objIndex=6, cb=_0a1e94}
+		objScript{objIndex=19, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			return _0a1e94(objIndex)
+		end}
+		sleep(2)
+		objScript{objIndex=11, block=true, cb=|objIndex|do
+			objMove(objIndex, 2, 2)
 			objAction(objIndex, 9, false)
+			sleep(4/15)
+			objAction(objIndex, 15, false)
+			objJump(objIndex)
+			objMoveDiag(objIndex, 2)
+			objAction(objIndex, 9, false)
+		end}
+		local _0a1eb3=|objIndex|do
+			objJump(objIndex)
+			objMove(objIndex, 2, 2)
+			objJumpHigh(objIndex)
+			objMoveDiag(objIndex, 9)
+			objMoveDiag(objIndex, 9)
+			objJump(objIndex)
+			objMoveDiag(objIndex, 9)
+		end
+		objScript{objIndex=11, cb=_0a1eb3}
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			return _0a1eb3(objIndex)
+		end}
+		sleep(1/4)
+		fadeOut(8)
+		waitForFade()
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objEnableAnimation(objIndex)
+			changeLayerPriority(0)
+		end}
+		objScript{objIndex=11, block=true, cb=|objIndex|do
+			objEnableAnimation(objIndex)
+		end}
+		if not mapFlagGet(295) then goto _0a1f0b end
+		::_0a1ed5::
+		showPortraitForCharacter(11)
+		mapFlagSet(454, true)
+		setMap{mapIndex=213, zUpper=true, dir=0, pos={0x1a, 0x14}, noFadeIn=true, async=true}
+		table: 0x7ae3d8d46e30
+		tintColors{fixed=7, first=4, last=119}
+		for i=1,2 do
+			changeBackgroundPalette{func=4, color=7, intensity=3}
+		end
+		fadeIn()
+		objScript{objIndex=48, cb=|objIndex|do
+			objSetSpeed(objIndex, 0)
+			objMove(objIndex, 3, 8)
+			objMove(objIndex, 3, 8)
+			objMove(objIndex, 3, 8)
+			objMove(objIndex, 3, 1)
+		end}
+		sleep(104/4)
+		fadeOut()
+		mapFlagSet(454, false)
+		::_0a1f0b::
+		waitForFade()
+		objWaitFor(48)
+		_0ac97c()
+		syncSPC(8)
+		cutscene("ending character 100")
+		setMap{mapIndex=260, zUpper=true, dir=0, pos={0x08, 0x0a}, noFadeIn=true, async=true}
+		changeMapPalette(14, 8)
+		tintColors{fixed=7, first=4, last=255}
+		createObj(6)
+		objSetVisible(6, true)
+		createObj(9)
+		objSetVisible(9, true)
+		createObj(4)
+		objSetVisible(4, true)
+		objScript{objIndex=4, cb=|objIndex|do
+			objSetPos(objIndex, 0, 8)
+			objSetSpeed(objIndex, 3)
+		end}
+		objScript{objIndex=9, cb=|objIndex|do
+			objSetPos(objIndex, 0, 8)
+			objSetSpeed(objIndex, 3)
+		end}
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 0, 8)
+			objSetSpeed(objIndex, 3)
+		end}
+		if not mapFlagGet(753) then goto _0a1f61 end
+		createObj(1)
+		objSetVisible(1, true)
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 0, 8)
+			objSetSpeed(objIndex, 3)
+		end}
+		objScript{objIndex=1, cb=|objIndex|do
+			sleep(48/15)
+			objMove(objIndex, 1, 5)
+			objJump(objIndex)
+			objMoveDiag(objIndex, 5)
+			objMove(objIndex, 1, 4)
 			sleep(1/15)
-		until false
-	end}
-	dialog("\n[UMARO]: U'ghaaaa! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-	sleep(1)
-	fadeOut(8)
-	if not mapFlagGet(295) then goto _0a1afa end
-	return _0a1aa6(objIndex)
+			objAction(objIndex, 35, false)
+		end}
+		::_0a1f61::
+		_0ac819()
+		fadeIn()
+		objScript{objIndex=17, cb=|objIndex|do
+			objMove(objIndex, 1, 5)
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 6)
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 3)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 1, 8)
+		end}
+		sleep(8/4)
+		objScript{objIndex=4, cb=|objIndex|do
+			objMove(objIndex, 1, 5)
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 6)
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 2)
+			objSetDir(objIndex, 2)
+		end}
+		sleep(10/4)
+		objScript{objIndex=9, cb=|objIndex|do
+			objMove(objIndex, 1, 5)
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 1)
+			objMoveDiag(objIndex, 6)
+			objMove(objIndex, 1, 3)
+			sleep(5/15)
+			objAction(objIndex, 9, false)
+		end}
+		sleep(10/4)
+		objScript{objIndex=6, cb=|objIndex|do
+			objMove(objIndex, 1, 5)
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 2)
+			objDisableAnimation(objIndex)
+			objAction(objIndex, 31, false)
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 1, 1)
+		end}
+		sleep(3/4)
+		createObj(16)
+		sortObjects()
+		objSetVisible(16, true)
+		objWaitFor(6)
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objAction(objIndex, 15, false)
+			sleep(3/15)
+			objAction(objIndex, 10, false)
+		end}
+		sleep(1/2)
+		dialog("\nCome on!\nThis floor's about to break apart! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		for i=1,3 do
+			objScript{objIndex=6, block=true, cb=|objIndex|do
+				objAction(objIndex, 21, true)
+			end}
+			objScript{objIndex=6, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 1)
+			end}
+		end
+		sleep(1/4)
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objEnableAnimation(objIndex)
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 3, 3)
+			sleep(4/15)
+			objAction(objIndex, 9, false)
+		end}
+		sleep(1/2)
+		deleteObj(16)
+		sleep(3/4)
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+			sleep(4/15)
+			objAction(objIndex, 35, true)
+		end}
+		sleep(3/4)
+		objScript{objIndex=6, cb=|objIndex|do
+			objDisableAnimation(objIndex)
+			objSetSpeed(objIndex, 2)
+			objJumpHigh(objIndex)
+			objSetDir(objIndex, 2)
+			objAction(objIndex, 31, false)
+		end}
+		shakeScreen(242)
+		setMapLayer{layer=1, x=0, y=7, w=2, h=3, data={0, 0, 0, 0, 0, 0}}
+		setMapLayer{layer=2, x=0, y=7, w=2, h=3, data={162, 163, 178, 179, 23, 24}}
+		refreshMapLayerChanges()
+		scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-8}
+		sleep(1/2)
+		scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+		shakeScreen(242)
+		setMapLayer{layer=1, x=2, y=7, w=2, h=4, data={0, 0, 0, 0, 0, 0, 0, 0}}
+		setMapLayer{layer=2, x=2, y=6, w=2, h=4, data={0, 178, 162, 163, 178, 179, 23, 24}}
+		refreshMapLayerChanges()
+		scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-8}
+		sleep(1/2)
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 3)
+			sleep(3/15)
+			objSetDir(objIndex, 2)
+			sleep(2/15)
+			objAction(objIndex, 32, false)
+		end}
+		scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+		shakeScreen(242)
+		setMapLayer{layer=1, x=4, y=7, w=2, h=3, data={0, 0, 0, 0, 0, 0}}
+		setMapLayer{layer=2, x=4, y=4, w=2, h=3, data={162, 163, 178, 179, 23, 24}}
+		refreshMapLayerChanges()
+		objScript{objIndex=6, cb=|objIndex|do
+			objAction(objIndex, 9, true)
+			objDisableAnimation(objIndex)
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 2, 2)
+			objAction(objIndex, 15, true)
+			objJump(objIndex)
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 1, 1)
+			objAction(objIndex, 23, false)
+		end}
+		scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-8}
+		sleep(1)
+		if not mapFlagGet(753) then goto _0a2079 end
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+			sleep(6/15)
+			objMove(objIndex, 3, 4)
+			objDisableAnimation(objIndex)
+			objAction(objIndex, 40, false)
+			objSetSpeed(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+		end}
+		sleep(6/4)
+		scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+		dialog("\n[CELES]: [LOCKE]!! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		sleep(1/4)
+		dialog("\n[LOCKE]: I will not let go…\n[PAUSE]…I promise! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		sleep(1)
+		local _0a206a=|objIndex|do
+			objMoveDiag(objIndex, 0)
+			objSetSpeed(objIndex, 1)
+			objAction(objIndex, 9, false)
+			objMove(objIndex, 1, 1)
+			objEnableAnimation(objIndex)
+			sleep(8/15)
+			objSetDir(objIndex, 3)
+		end
+		objScript{objIndex=1, cb=|objIndex|do
+			objDisableAnimation(objIndex)
+			objSetSpeed(objIndex, 3)
+			objAction(objIndex, 15, false)
+			return _0a206a(objIndex)
+		end}
+		if not mapFlagGet(295) then goto _0a2092 end
+		::_0a2079::
+		objScript{objIndex=9, block=true, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+			sleep(6/15)
+			objMove(objIndex, 3, 4)
+			objDisableAnimation(objIndex)
+			objAction(objIndex, 40, false)
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 3, 1)
+		end}
+		sleep(6/4)
+		scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+		dialog("[SETZER]: Don't fall!\nRemember, you promised me you'd do your “Maria” act again! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		sleep(1)
+		objScript{objIndex=9, cb=_0a206a}
+		::_0a2092::
+		objScript{objIndex=6, cb=|objIndex|do
+			objJumpHigh(objIndex)
+			objMove(objIndex, 0, 2)
+			objAction(objIndex, 40, false)
+		end}
+		sleep(1)
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objAction(objIndex, 9, true)
+		end}
+		sleep(1/2)
+		if not mapFlagGet(753) then goto _0a20bb end
+		local _0a20a8=|objIndex|do
+			sleep(4/15)
+			objAction(objIndex, 15, false)
+			sleep(1/15)
+			objSetDir(objIndex, 3)
+			sleep(2/15)
+			objAction(objIndex, 34, false)
+		end
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 3, 1)
+			return _0a20a8(objIndex)
+		end}
+		dialog("\nYou almost ate it trying to pick up that silly trinket! [SLEEP 12][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		if not mapFlagGet(295) then goto _0a20c3 end
+		::_0a20bb::
+		objScript{objIndex=9, block=true, cb=_0a20a8}
+		dialog("\n[SETZER]: What a woman!\nYour life is hanging by a bandana! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		::_0a20c3::
+		sleep(1)
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objMoveDiag(objIndex, 1)
+			objMove(objIndex, 1, 4)
+		end}
+		if not mapFlagGet(753) then goto _0a2127 end
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+			sleep(6/15)
+			objAction(objIndex, 32, false)
+		end}
+		sleep(1/2)
+		shakeScreen(243)
+		objScript{objIndex=9, cb=|objIndex|do
+			sleep(4/15)
+			objMove(objIndex, 0, 2)
+			objMove(objIndex, 1, 3)
+			objMove(objIndex, 2, 1)
+			objMove(objIndex, 1, 8)
+		end}
+		objScript{objIndex=1, block=true, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+			sleep(10/15)
+			objSetDir(objIndex, 3)
+			sleep(4/15)
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 3, 1)
+			objAction(objIndex, 32, false)
+			sleep(4/15)
+			objAction(objIndex, 35, true)
+			objDisableAnimation(objIndex)
+			objSetSpeed(objIndex, 3)
+		end}
+		objScript{objIndex=1, cb=|objIndex|do
+			objMoveDiag(objIndex, 1)
+			objMove(objIndex, 1, 4)
+			objAction(objIndex, 9, true)
+			sleep(2/15)
+			objAction(objIndex, 25, false)
+			objSetSpeed(objIndex, 2)
+			objJumpHigh(objIndex)
+			objMove(objIndex, 1, 2)
+			objEnableAnimation(objIndex)
+			objAction(objIndex, 9, true)
+			sleep(3/15)
+			objSetSpeed(objIndex, 3)
+			objSetDir(objIndex, 1)
+			sleep(12/15)
+			objMove(objIndex, 1, 6)
+		end}
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objAction(objIndex, 11, false)
+			objMoveDiag(objIndex, 1)
+			objMove(objIndex, 1, 4)
+			objAction(objIndex, 9, false)
+			sleep(2/15)
+			objAction(objIndex, 11, false)
+			objSetSpeed(objIndex, 2)
+			objJumpHigh(objIndex)
+			objMove(objIndex, 1, 2)
+			objEnableAnimation(objIndex)
+			objAction(objIndex, 9, true)
+			sleep(3/15)
+			objSetSpeed(objIndex, 3)
+			objMoveDiag(objIndex, 0)
+			objSetDir(objIndex, 3)
+			sleep(4/15)
+			objMove(objIndex, 1, 6)
+		end}
+		sleep(3/4)
+		if not mapFlagGet(295) then goto _0a2154 end
+		::_0a2127::
+		shakeScreen(243)
+		sleep(1/4)
+		objScript{objIndex=9, cb=|objIndex|do
+			objEnableAnimation(objIndex)
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 1, 3)
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 1, 2)
+			objMoveDiag(objIndex, 1)
+			objMoveDiag(objIndex, 1)
+			objMove(objIndex, 1, 5)
+		end}
+		sleep(1)
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 1)
+			sleep(8/15)
+			objAction(objIndex, 34, true)
+			objEnableAnimation(objIndex)
+			objSetSpeed(objIndex, 2)
+		end}
+		dialog("[CELES]: This is my good luck charm… [PAUSE]When I found this, my life took a turn for the better… [SLEEP 12][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objMove(objIndex, 1, 3)
+			objAction(objIndex, 35, false)
+		end}
+		dialog("[CELES]: [LOCKE]…\nPromise me someday you'll look after me again?! [SLEEP 12][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		sleep(1/2)
+		objScript{objIndex=6, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objMoveDiag(objIndex, 5)
+			objMove(objIndex, 1, 3)
+			objMove(objIndex, 2, 2)
+			objMove(objIndex, 1, 3)
+		end}
+		sleep(1)
+		::_0a2154::
+		fadeOut(4)
+		waitForFade()
+		_0ac97c()
+		syncSPC(9)
+		cutscene("ending character 90")
+		showPortraitForCharacter(0)
+		setMap{mapIndex=268, zUpper=true, dir=0, pos={0x1c, 0x20}, noFadeIn=true, async=true}
+		changeMapPalette(14, 8)
+		tintColors{fixed=7, first=4, last=255}
+		createObj(6)
+		createObj(9)
+		createObj(4)
+		objSetVisible(4, true)
+		objSetVisible(9, true)
+		objSetVisible(6, true)
+		objScript{objIndex=4, cb=|objIndex|do
+			objSetPos(objIndex, 0, 0)
+			objSetSpeed(objIndex, 3)
+		end}
+		objScript{objIndex=9, cb=|objIndex|do
+			objSetPos(objIndex, 0, 0)
+			objSetSpeed(objIndex, 3)
+		end}
+		objScript{objIndex=6, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 0, 0)
+			objSetSpeed(objIndex, 3)
+		end}
+		_0ac819()
+		objSetSolid(16, false)
+		fadeIn()
+		createObj(16)
+		objSetVisible(16, true)
+		sortObjects()
+		objScript{objIndex=16, cb=|objIndex|do
+			objMove(objIndex, 2, 5)
+			objMove(objIndex, 3, 8)
+			objMove(objIndex, 3, 5)
+			objAction(objIndex, 31, false)
+			sleep(6/15)
+			objSetDir(objIndex, 2)
+			sleep(6/15)
+			objAction(objIndex, 32, false)
+		end}
+		sleep(1/2)
+		objScript{objIndex=48, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMoveDiag(objIndex, 2)
+			objMove(objIndex, 3, 7)
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 3, 1)
+		end}
+		objScript{objIndex=4, cb=|objIndex|do
+			objSetPos(objIndex, 31, 27)
+			objMove(objIndex, 2, 5)
+			objMove(objIndex, 3, 5)
+			objMoveDiag(objIndex, 9)
+			objMove(objIndex, 3, 8)
+			objSetDir(objIndex, 1)
+		end}
+		sleep(1/4)
+		objScript{objIndex=6, cb=|objIndex|do
+			objSetPos(objIndex, 31, 27)
+			objMove(objIndex, 2, 5)
+			objMove(objIndex, 3, 8)
+			objMoveDiag(objIndex, 9)
+			objMove(objIndex, 3, 4)
+			objSetDir(objIndex, 1)
+		end}
+		sleep(1/4)
+		objScript{objIndex=9, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 31, 27)
+			objMove(objIndex, 2, 5)
+			objMove(objIndex, 3, 8)
+			objMoveDiag(objIndex, 9)
+			objMove(objIndex, 3, 1)
+		end}
+		objWaitFor(48)
+		objScript{objIndex=48, cb=|objIndex|do
+			objMove(objIndex, 0, 2)
+		end}
+		sleep(1/2)
+		createObj(17)
+		objSetVisible(17, true)
+		sortObjects()
+		objSetSolid(17, false)
+		sleep(1/2)
+		objScript{objIndex=17, cb=|objIndex|do
+			objMove(objIndex, 0, 1)
+			objMove(objIndex, 2, 1)
+			sleep(3/15)
+			objSetSpeed(objIndex, 3)
+			objJumpHigh(objIndex)
+			objMove(objIndex, 0, 4)
+			objSetSpeed(objIndex, 0)
+			repeat
+				objMove(objIndex, 0, 1)
+				objMove(objIndex, 2, 1)
+			until false
+		end}
+		sleep(2)
+		objWaitFor(48)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 1)
+			sleep(2/15)
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=6, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=9, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		objScript{objIndex=4, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+		end}
+		sleep(1)
+		dialog("\n[TERRA]: Father……? [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		dialog("MADUIN: [TERRA]…we must part now. We Espers will disappear from this world…\nforever. [SLEEP 16][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		dialog("MADUIN: But if the human part of you is very strongly attached to something or someone… [SLEEP 16][KEYPRESS][CLEAR]\nYou will probably be able to remain in this world as a human being… [SLEEP 16][KEYPRESS][END]\n", {hideBG=true,bottomOfScreen=true})
+		sleep(1/2)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objAction(objIndex, 33, false)
+			sleep(1/15)
+			objSetDir(objIndex, 0)
+		end}
+		sleep(1/2)
+		deleteObj(17)
+		objScript{objIndex=18, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 18, 28)
+			objMove(objIndex, 0, 1)
+			objSetVisible(objIndex, false)
+		end}
+		objScript{objIndex=19, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 18, 27)
+			objMove(objIndex, 0, 1)
+			objSetVisible(objIndex, false)
+		end}
+		objScript{objIndex=20, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 18, 26)
+			objMove(objIndex, 0, 1)
+			objSetVisible(objIndex, false)
+		end}
+		objScript{objIndex=48, block=true, cb=|objIndex|do
+			objMove(objIndex, 2, 2)
+		end}
+		sleep(1/2)
+		objScript{objIndex=16, cb=|objIndex|do
+			objSetSpeed(objIndex, 2)
+			objMove(objIndex, 3, 2)
+		end}
+		sleep(1/2)
+		objScript{objIndex=4, cb=|objIndex|do
+			objMove(objIndex, 3, 8)
+		end}
+		sleep(1/4)
+		objScript{objIndex=9, cb=|objIndex|do
+			objMove(objIndex, 3, 8)
+			objMove(objIndex, 3, 8)
+		end}
+		objScript{objIndex=6, cb=|objIndex|do
+			objMove(objIndex, 3, 8)
+		end}
+		sleep(8/4)
+		for i=1,3 do
+			objScript{objIndex=6, block=true, cb=|objIndex|do
+				objAction(objIndex, 21, false)
+			end}
+			objScript{objIndex=6, block=true, cb=|objIndex|do
+				objSetDir(objIndex, 3)
+			end}
+		end
+		sleep(8/4)
+		objScript{objIndex=16, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 0)
+			sleep(16/15)
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 3, 8)
+			objMove(objIndex, 3, 2)
+		end}
+		fadeOut(8)
+		waitForFade()
+		if not mapFlagGet(295) then goto _0a226f end
+		::_0a226f::
+		_0ac97c()
+		syncSPC(10)
+		cutscene("ending character 110")
+		if not mapFlagGet(760) then goto _0a240e end
+		showPortraitForCharacter(8)
+		setMap{mapIndex=410, zUpper=true, dir=0, pos={0x24, 0x2b}, noFadeIn=true, async=true}
+		tintColors{fixed=7, first=4, last=255}
+		createObj(8)
+		objSetVisible(8, true)
+		_0ac819()
+		if not mapFlagGet(759) then goto _0a232e end
+		createObj(7)
+		objSetVisible(7, true)
+		objScript{objIndex=7, cb=|objIndex|do
+			objSetPos(objIndex, 36, 38)
+			objSetDir(objIndex, 2)
+			objSetSpeed(objIndex, 1)
+		end}
+		objScript{objIndex=8, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 36, 39)
+			objSetDir(objIndex, 2)
+			objSetSpeed(objIndex, 1)
+		end}
+		fadeIn()
+		objScript{objIndex=8, cb=|objIndex|do
+			objMove(objIndex, 2, 4)
+			objSetDir(objIndex, 1)
+		end}
+		objScript{objIndex=7, cb=|objIndex|do
+			objMove(objIndex, 2, 3)
+			objSetSpeed(objIndex, 0)
+			objMove(objIndex, 2, 1)
+			repeat
+				objAction(objIndex, 0, false)
+				sleep(1/15)
+				objAction(objIndex, 1, false)
+				sleep(1/15)
+			until false
+		end}
+		sleep(2)
+		objScript{objIndex=7, block=true, cb=|objIndex|do
+			objAction(objIndex, 9, false)
+			objDisableAnimation(objIndex)
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 0, 3)
+			objEnableAnimation(objIndex)
+		end}
+		objScript{objIndex=8, block=true, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+			sleep(2/15)
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 0, 3)
+			objAction(objIndex, 23, false)
+			objDisableAnimation(objIndex)
+			objSetSpeed(objIndex, 1)
+		end}
+		objScript{objIndex=7, block=true, cb=|objIndex|do
+			objAction(objIndex, 9, true)
+		end}
+		dialog("\n[RELM]: Grandpa!\nStop goofing around!! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		objScript{objIndex=8, block=true, cb=|objIndex|do
+			objEnableAnimation(objIndex)
+			objMove(objIndex, 0, 1)
+			objSetDir(objIndex, 1)
+			sleep(3/15)
+			objAction(objIndex, 9, true)
+		end}
+		sleep(3/4)
+		objScript{objIndex=7, block=true, cb=|objIndex|do
+			objJump(objIndex)
+			objSetDir(objIndex, 2)
+			objAction(objIndex, 22, false)
+			objAction(objIndex, 32, false)
+		end}
+		objScript{objIndex=8, block=true, cb=|objIndex|do
+			objAction(objIndex, 32, false)
+		end}
+		dialog("[STRAGO]: Sorry, dear…\n[RELM]: If I hear even a peep out of you, I'm gonna draw your portrait! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		objScript{objIndex=7, cb=|objIndex|do
+			objJump(objIndex)
+			objAction(objIndex, 31, false)
+			objMove(objIndex, 0, 1)
+			repeat
+				objSetDir(objIndex, 2)
+				sleep(1/15)
+				objAction(objIndex, 31, false)
+				sleep(1/15)
+			until false
+		end}
+		dialog("\n[STRAGO]: No!\nAnything but that! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		objScript{objIndex=8, block=true, cb=|objIndex|do
+			objMove(objIndex, 0, 1)
+			objAction(objIndex, 9, true)
+			sleep(8/15)
+			objAction(objIndex, 32, false)
+		end}
+		objScript{objIndex=7, block=true, cb=|objIndex|do
+			objJump(objIndex)
+			objSetDir(objIndex, 2)
+		end}
+		local _0a2312=|objIndex|do
+			sleep(13/15)
+			objSetSpeed(objIndex, 1)
+			repeat
+				objMove(objIndex, 2, 1)
+				sleep(10/15)
+			until false
+		end
+		objScript{objIndex=8, cb=_0a2312}
+		objScript{objIndex=7, cb=_0a2312}
+		dialog("[RELM]: … [PAUSE] …but you know…\nJust once I'd really like to do a portrait of you…on canvas, of course! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		sleep(1/4)
+		dialog("\n[STRAGO]: [RELM]!\nHow can you be thinking about pictures at a time like this?! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		sleep(1/2)
+		if not mapFlagGet(295) then goto _0a23e5 end
+		::_0a232e::
+		createObj(9)
+		objSetVisible(9, true)
+		createObj(6)
+		objSetVisible(6, true)
+		createObj(4)
+		objSetVisible(4, true)
+		objScript{objIndex=6, cb=|objIndex|do
+			objSetPos(objIndex, 36, 36)
+			objSetSpeed(objIndex, 3)
+		end}
+		objScript{objIndex=9, cb=|objIndex|do
+			objSetPos(objIndex, 36, 36)
+			objSetSpeed(objIndex, 3)
+		end}
+		objScript{objIndex=4, cb=|objIndex|do
+			objSetPos(objIndex, 36, 36)
+			objSetSpeed(objIndex, 3)
+		end}
+		objScript{objIndex=8, block=true, cb=|objIndex|do
+			objSetPos(objIndex, 36, 36)
+		end}
+		fadeIn()
+		objScript{objIndex=8, block=true, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 2, 2)
+		end}
+		local _0a235d=|objIndex|do
+			sleep(36/15)
+			objMove(objIndex, 2, 3)
+			objSetSpeed(objIndex, 2)
+			objJump(objIndex)
+			objMoveDiag(objIndex, 1)
+			objMove(objIndex, 2, 1)
+			objJump(objIndex)
+			objMoveDiag(objIndex, 2)
+			objSetSpeed(objIndex, 3)
+			objAction(objIndex, 35, true)
+			sleep(40/15)
+			objMove(objIndex, 2, 3)
+			objSetVisible(objIndex, false)
+		end
+		objScript{objIndex=6, cb=_0a235d}
+		_0a23ec()
+		dialog("\n[RELM]: I won't be done in by an older woman! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		sleep(1/2)
+		objScript{objIndex=4, cb=_0a235d}
+		_0a23ec()
+		dialog("\n[RELM]: Wait a minute,\nlover boy! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		sleep(1/2)
+		objScript{objIndex=9, cb=_0a235d}
+		_0a23ec()
+		dialog("\n[RELM]: You can't just throw me aside! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		sleep(1/2)
+		objScript{objIndex=8, cb=|objIndex|do
+			objEnableAnimation(objIndex)
+			objMove(objIndex, 2, 1)
+			changeLayerPriority(2)
+			repeat
+				objJump(objIndex)
+				objSetDir(objIndex, 2)
+				objAction(objIndex, 25, false)
+				sleep(8/15)
+			until false
+		end}
+		dialog("\n[RELM]: How about a nice portrait for you, hmm?! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
+		objSetVisible(6, true)
+		objScript{objIndex=6, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+			objDisableAnimation(objIndex)
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 0, 5)
+		end}
+		sleep(1/2)
+		objSetVisible(4, true)
+		objScript{objIndex=4, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+			objDisableAnimation(objIndex)
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 0, 4)
+		end}
+		sleep(1/2)
+		objSetVisible(9, true)
+		objScript{objIndex=9, block=true, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+			objDisableAnimation(objIndex)
+			objSetSpeed(objIndex, 1)
+			objMove(objIndex, 0, 3)
+		end}
+		objScript{objIndex=8, cb=|objIndex|do
+			changeLayerPriority(0)
+			objSetSpeed(objIndex, 3)
+			objMove(objIndex, 2, 6)
+			objSetVisible(objIndex, false)
+		end}
+		sleep(6/60)
+		local _0a23cc=|objIndex|do
+			sleep(1/15)
+			objMove(objIndex, 2, 1)
+			objAction(objIndex, 40, false)
+			objEnableAnimation(objIndex)
+		end
+		local _0a23c9=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objAction(objIndex, 11, false)
+			objMoveDiag(objIndex, 0)
+			return _0a23cc(objIndex)
+		end
+		objScript{objIndex=6, cb=_0a23c9}
+		sleep(6/60)
+		objScript{objIndex=4, cb=|objIndex|do
+			objSetSpeed(objIndex, 3)
+			objAction(objIndex, 11, false)
+			objMoveDiag(objIndex, 3)
+			return _0a23cc(objIndex)
+		end}
+		sleep(6/60)
+		objScript{objIndex=9, cb=_0a23c9}
+		objWaitFor(8)
+		::_0a23e5::
+		fadeOut()
+		if not mapFlagGet(295) then goto _0a2446 end
+	end
 end
 _0a1aa6=||do
 	objScript{objIndex=13, block=true, cb=|objIndex|do
@@ -7586,6 +9082,8 @@ _0a1aa6=||do
 	end}
 	shakeScreen(243)
 end
+
+-- 356 only
 _0a1ab3=||do
 	sleep(1/2)
 	objScript{objIndex=13, block=true, cb=|objIndex|do
@@ -7595,1449 +9093,6 @@ _0a1ab3=||do
 	end}
 	sleep(1/4)
 end
-::_0a1abd::
-showPortraitForCharacter(13)
-mapFlagSet(454, true)
-setMap{mapIndex=211, zUpper=true, dir=0, pos={0x0c, 0x07}, noFadeIn=true, async=true}
-table: 0x7ae3d8bdf4b8
-tintColors{fixed=7, first=4, last=119}
-for i=1,6 do
-	changeBackgroundPalette{func=4, color=7, intensity=3}
-end
-fadeIn()
-objScript{objIndex=48, cb=|objIndex|do
-	objSetSpeed(objIndex, 0)
-	objMove(objIndex, 2, 8)
-	objMove(objIndex, 2, 8)
-	objMove(objIndex, 2, 8)
-	objMove(objIndex, 2, 4)
-end}
-sleep(96/4)
-for i=1,25 do
-	changeBackgroundPalette{func=4, color=7, intensity=3}
-end
-sleep(14/4)
-fadeOut()
-mapFlagSet(454, false)
-::_0a1afa::
-waitForFade()
-objWaitFor(48)
-_0ac97c()
-syncSPC(6)
-cutscene("ending character 70")
-if not mapFlagGet(764) then goto _0a1d12 end
-showPortraitForCharacter(12)
-setMap{mapIndex=254, zUpper=true, dir=0, pos={0x55, 0x0e}, noFadeIn=true, async=true}
-changeMapPalette(14, 13)
-tintColors{fixed=7, first=4, last=255}
-setMapLayer{layer=1, x=82, y=13, w=4, h=3, data={196, 197, 196, 197, 212, 213, 212, 213, 66, 64, 66, 96}, refresh=true}
-setMapLayer{layer=1, x=85, y=11, w=1, h=2, data={96, 96}, refresh=true}
-createObj(12)
-objSetVisible(12, true)
-createObj(9)
-objSetVisible(9, true)
-createObj(4)
-objSetVisible(4, true)
-createObj(6)
-objSetVisible(6, true)
-objScript{objIndex=30, cb=|objIndex|do
-	objAction(objIndex, 50, false)
-end}
-local _0a1b48=|objIndex|do
-	objSetPos(objIndex, 85, 18)
-	objSetSpeed(objIndex, 3)
-end
-objScript{objIndex=12, cb=_0a1b48}
-objScript{objIndex=9, cb=_0a1b48}
-objScript{objIndex=6, cb=_0a1b48}
-objScript{objIndex=4, block=true, cb=_0a1b48}
-_0ac819()
-fadeIn()
-objScript{objIndex=48, cb=|objIndex|do
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 0, 1)
-end}
-objScript{objIndex=6, cb=|objIndex|do
-	objMove(objIndex, 0, 6)
-	objMove(objIndex, 1, 1)
-	objMove(objIndex, 0, 3)
-	objMove(objIndex, 1, 1)
-end}
-sleep(1)
-objScript{objIndex=12, cb=|objIndex|do
-	objMove(objIndex, 0, 7)
-end}
-sleep(1/4)
-objScript{objIndex=4, cb=|objIndex|do
-	objMove(objIndex, 0, 4)
-end}
-sleep(1/4)
-objScript{objIndex=9, cb=|objIndex|do
-	objMove(objIndex, 0, 3)
-	objMoveDiag(objIndex, 3)
-end}
-objWaitFor(12)
-objWaitFor(48)
-setMapLayer{layer=1, x=83, y=11, w=4, h=4, data={33, 34, 0, 32, 0, 0, 0, 32, 0, 196, 197, 105, 0, 212, 213, 105}, refresh=true}
-shakeScreen(243)
-objScript{objIndex=12, cb=|objIndex|do
-	objAction(objIndex, 31, false)
-	objDisableAnimation(objIndex)
-	objSetSpeed(objIndex, 2)
-	objJump(objIndex)
-	objMoveDiag(objIndex, 3)
-	objAction(objIndex, 40, false)
-	objEnableAnimation(objIndex)
-end}
-objScript{objIndex=9, cb=|objIndex|do
-	objAction(objIndex, 31, false)
-end}
-objScript{objIndex=4, block=true, cb=|objIndex|do
-	objAction(objIndex, 31, false)
-end}
-sleep(3/4)
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objAction(objIndex, 35, false)
-	sleep(8/15)
-	objMove(objIndex, 3, 1)
-	objMove(objIndex, 2, 1)
-end}
-objScript{objIndex=48, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 2, 2)
-end}
-objScript{objIndex=9, cb=|objIndex|do
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=4, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 0)
-end}
-sleep(1/2)
-objScript{objIndex=48, block=true, cb=|objIndex|do
-	objMove(objIndex, 0, 4)
-end}
-objScript{objIndex=12, block=true, cb=|objIndex|do
-	objAction(objIndex, 9, true)
-end}
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objMove(objIndex, 0, 2)
-end}
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objAction(objIndex, 27, true)
-end}
-sleep(1/4)
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objAction(objIndex, 28, true)
-end}
-objScript{objIndex=12, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-end}
-objScript{objIndex=48, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 2, 3)
-end}
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objMove(objIndex, 2, 2)
-end}
-dialog("[CELES]: Both buttons have to be pressed simultaneously… [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-objWaitFor(48)
-objScript{objIndex=9, cb=|objIndex|do
-	objMove(objIndex, 0, 1)
-	repeat
-		objJump(objIndex)
-		objSetDir(objIndex, 0)
-		sleep(6/15)
-	until false
-end}
-objScript{objIndex=4, cb=|objIndex|do
-	objMove(objIndex, 0, 1)
-end}
-dialog("\n[SETZER]: [GOGO]!\nWatch [CELES] and do exactly what she does! [SLEEP 12][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-objScript{objIndex=48, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 0, 4)
-end}
-objScript{objIndex=9, cb=|objIndex|do
-	objSetDir(objIndex, 0)
-end}
-sleep(1/4)
-for i=1,3 do
-	objScript{objIndex=6, cb=|objIndex|do
-		objAction(objIndex, 19, false)
-	end}
-	objScript{objIndex=12, block=true, cb=|objIndex|do
-		objAction(objIndex, 19, false)
-	end}
-	objScript{objIndex=6, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-	objScript{objIndex=12, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 2)
-	end}
-end
-sleep(1/2)
-objScript{objIndex=6, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 0, 2)
-	objAction(objIndex, 27, false)
-	sleep(1/15)
-	objAction(objIndex, 28, false)
-	sleep(3/15)
-	objMove(objIndex, 2, 1)
-	objMove(objIndex, 1, 1)
-	objMoveDiag(objIndex, 0)
-	objMoveDiag(objIndex, 0)
-	objSetDir(objIndex, 0)
-	sleep(2/15)
-	objAction(objIndex, 27, false)
-	sleep(1/15)
-	objAction(objIndex, 28, false)
-	sleep(3/15)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMove(objIndex, 0, 1)
-	objAction(objIndex, 23, false)
-	sleep(4/15)
-end}
-objScript{objIndex=12, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 0, 2)
-	objAction(objIndex, 27, false)
-	sleep(1/15)
-	objAction(objIndex, 28, false)
-	sleep(3/15)
-	objMove(objIndex, 2, 1)
-	objMove(objIndex, 3, 1)
-	objMoveDiag(objIndex, 3)
-	objMoveDiag(objIndex, 3)
-	objSetDir(objIndex, 0)
-	sleep(2/15)
-	objAction(objIndex, 27, false)
-	sleep(1/15)
-	objAction(objIndex, 28, false)
-	sleep(3/15)
-	objMoveDiag(objIndex, 1)
-	objMoveDiag(objIndex, 1)
-	objMove(objIndex, 0, 1)
-	objAction(objIndex, 23, false)
-	sleep(4/15)
-end}
-objWaitFor(12)
-shakeScreen(241)
-objScript{objIndex=48, block=true, cb=|objIndex|do
-	objMove(objIndex, 2, 3)
-end}
-shakeScreen(241)
-setMapLayer{layer=1, x=84, y=13, w=3, h=3, data={0, 196, 197, 0, 212, 213, 0, 96, 66}, refresh=true}
-objScript{objIndex=9, cb=|objIndex|do
-	objSetPos(objIndex, 85, 13)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=4, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 86, 13)
-	objSetDir(objIndex, 0)
-end}
-sleep(1/4)
-shakeScreen(241)
-setMapLayer{layer=1, x=85, y=12, w=2, h=4, data={196, 197, 212, 213, 66, 66, 96, 0}, refresh=true}
-objScript{objIndex=9, cb=|objIndex|do
-	objSetPos(objIndex, 85, 12)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=4, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 86, 12)
-	objSetDir(objIndex, 0)
-end}
-sleep(1/4)
-shakeScreen(241)
-setMapLayer{layer=1, x=85, y=11, w=2, h=4, data={196, 197, 212, 213, 66, 66, 0, 0}, refresh=true}
-objScript{objIndex=9, cb=|objIndex|do
-	objSetPos(objIndex, 85, 11)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=4, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 86, 11)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=48, cb=|objIndex|do
-	objMove(objIndex, 0, 3)
-end}
-local _0a1cbb=|objIndex|do
-	objMove(objIndex, 0, 2)
-	objMove(objIndex, 1, 1)
-	objMoveDiag(objIndex, 0)
-	objMoveDiag(objIndex, 0)
-	objMove(objIndex, 1, 1)
-	objSetVisible(objIndex, false)
-end
-objScript{objIndex=4, cb=_0a1cbb}
-sleep(1/4)
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objMove(objIndex, 1, 1)
-	return _0a1cbb(objIndex)
-end}
-objScript{objIndex=6, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objSetDir(objIndex, 3)
-	sleep(3/15)
-	objSetDir(objIndex, 2)
-	sleep(8/15)
-	objMove(objIndex, 1, 1)
-	objMoveDiag(objIndex, 0)
-	objMoveDiag(objIndex, 0)
-	objMove(objIndex, 1, 1)
-end}
-objScript{objIndex=12, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMoveDiag(objIndex, 1)
-	objSetDir(objIndex, 1)
-	sleep(3/15)
-	objSetDir(objIndex, 2)
-	sleep(8/15)
-	objMove(objIndex, 1, 1)
-	sleep(1/15)
-	objAction(objIndex, 31, false)
-	sleep(4/15)
-	objSetSpeed(objIndex, 4)
-	objMove(objIndex, 2, 1)
-	objSetVisible(objIndex, false)
-end}
-objWaitFor(48)
-objScript{objIndex=48, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 2, 7)
-end}
-for i=1,31 do
-	changeBackgroundPalette{func=4, color=7, intensity=3}
-end
-objWaitFor(48)
-objScript{objIndex=30, cb=|objIndex|do
-	objSetPos(objIndex, 85, 17)
-	repeat
-		objAction(objIndex, 50, false)
-		sleep(1/15)
-		objAction(objIndex, 50, true)
-		sleep(1/15)
-	until false
-end}
-sleep(2/4)
-fadeOut(8)
-if not mapFlagGet(295) then goto _0a1d4e end
-::_0a1d12::
-showPortraitForCharacter(12)
-mapFlagSet(454, true)
-setMap{mapIndex=212, zUpper=true, dir=0, pos={0x59, 0x1e}, noFadeIn=true, async=true}
-table: 0x7ae3d8e3e5f0
-tintColors{fixed=7, first=4, last=119}
-for i=1,2 do
-	changeBackgroundPalette{func=4, color=7, intensity=3}
-end
-fadeIn()
-objScript{objIndex=48, cb=|objIndex|do
-	objSetSpeed(objIndex, 0)
-	objMove(objIndex, 1, 8)
-	objMove(objIndex, 1, 8)
-	objMove(objIndex, 1, 8)
-	objMove(objIndex, 1, 1)
-end}
-sleep(88/4)
-for i=1,29 do
-	changeBackgroundPalette{func=4, color=7, intensity=3}
-end
-sleep(1)
-fadeOut()
-mapFlagSet(454, false)
-::_0a1d4e::
-waitForFade()
-objWaitFor(48)
-_0ac97c()
-syncSPC(7)
-cutscene("ending character 80")
-if not mapFlagGet(763) then goto _0a1ed5 end
-showPortraitForCharacter(11)
-setMap{mapIndex=261, zUpper=true, dir=0, pos={0x0c, 0x1d}, noFadeIn=true, async=true}
-changeMapPalette(14, 19)
-tintColors{fixed=7, first=4, last=255}
-createObj(11)
-objSetVisible(11, true)
-createObj(6)
-objSetVisible(6, true)
-createObj(4)
-objSetVisible(4, true)
-objScript{objIndex=6, cb=|objIndex|do
-	objSetPos(objIndex, 19, 20)
-	objSetSpeed(objIndex, 3)
-end}
-objScript{objIndex=4, cb=|objIndex|do
-	objSetPos(objIndex, 19, 20)
-	objSetSpeed(objIndex, 3)
-end}
-objScript{objIndex=11, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 19, 20)
-	objSetSpeed(objIndex, 3)
-end}
-_0ac819()
-fadeIn()
-objScript{objIndex=6, cb=|objIndex|do
-	objMove(objIndex, 2, 3)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMove(objIndex, 3, 6)
-	sleep(8/15)
-	objAction(objIndex, 35, true)
-end}
-sleep(1/2)
-objScript{objIndex=11, cb=|objIndex|do
-	objMove(objIndex, 2, 3)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMove(objIndex, 3, 2)
-	objMove(objIndex, 2, 1)
-	sleep(10/15)
-	objAction(objIndex, 35, true)
-end}
-sleep(1/2)
-objScript{objIndex=4, block=true, cb=|objIndex|do
-	objMove(objIndex, 2, 3)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMove(objIndex, 3, 4)
-	objAction(objIndex, 31, false)
-	sleep(3/15)
-	objSetDir(objIndex, 3)
-	sleep(6/15)
-	objSetDir(objIndex, 1)
-end}
-sleep(3/4)
-objWaitFor(11)
-objScript{objIndex=11, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 3)
-	sleep(4/15)
-	objSetDir(objIndex, 0)
-end}
-dialog("[GAU]: [GAU] find short cut! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-objScript{objIndex=11, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 1, 1)
-	objAction(objIndex, 9, true)
-	sleep(8/15)
-	objDisableAnimation(objIndex)
-	changeLayerPriority(2)
-	objJump(objIndex)
-	objMove(objIndex, 1, 1)
-	objAction(objIndex, 9, true)
-	sleep(8/15)
-	objAction(objIndex, 9, false)
-end}
-shakeScreen(242)
-objScript{objIndex=48, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 2, 8)
-	objMove(objIndex, 2, 8)
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 2, 8)
-	objSetSpeed(objIndex, 1)
-	objMoveDiag(objIndex, 7)
-end}
-objScript{objIndex=17, cb=|objIndex|do
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 8)
-	objMoveDiag(objIndex, 8)
-	objJumpHigh(objIndex)
-	objMove(objIndex, 2, 4)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 8)
-	objMoveDiag(objIndex, 8)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 7)
-	objMoveDiag(objIndex, 7)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 7)
-	objMoveDiag(objIndex, 7)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 8)
-	objMoveDiag(objIndex, 8)
-	objJump(objIndex)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-end}
-objScript{objIndex=18, cb=|objIndex|do
-	objJumpHigh(objIndex)
-	objMove(objIndex, 2, 4)
-	objSetSpeed(objIndex, 2)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 7)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 7)
-	objMoveDiag(objIndex, 8)
-	objMoveDiag(objIndex, 2)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 6)
-	objJumpHigh(objIndex)
-	objMove(objIndex, 2, 5)
-	objMoveDiag(objIndex, 7)
-	objMoveDiag(objIndex, 7)
-	objMoveDiag(objIndex, 7)
-	objJumpHigh(objIndex)
-	objMove(objIndex, 3, 2)
-end}
-objScript{objIndex=19, cb=|objIndex|do
-	objJump(objIndex)
-	objMoveDiag(objIndex, 1)
-	objMoveDiag(objIndex, 1)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 9)
-	objMoveDiag(objIndex, 9)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 7)
-	objMoveDiag(objIndex, 7)
-	objJumpHigh(objIndex)
-	objMove(objIndex, 2, 4)
-	objJump(objIndex)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 6)
-	objMoveDiag(objIndex, 7)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 8)
-	objMoveDiag(objIndex, 8)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 7)
-	objMoveDiag(objIndex, 7)
-	objMove(objIndex, 2, 1)
-end}
-local _0a1e32=|objIndex|do
-	objJumpHigh(objIndex)
-	objMove(objIndex, 2, 4)
-	objJump(objIndex)
-	objMoveDiag(objIndex, 8)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 7)
-	objMoveDiag(objIndex, 7)
-	objJump(objIndex)
-	objMoveDiag(objIndex, 8)
-	objJumpHigh(objIndex)
-	objMove(objIndex, 2, 8)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 7)
-	objMoveDiag(objIndex, 7)
-	objJumpHigh(objIndex)
-	objMove(objIndex, 2, 4)
-	objJump(objIndex)
-	objMoveDiag(objIndex, 3)
-end
-objScript{objIndex=16, cb=_0a1e32}
-objScript{objIndex=11, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	return _0a1e32(objIndex)
-end}
-objWaitFor(48)
-sleep(1)
-local _0a1e53=|objIndex|do
-	objMove(objIndex, 2, 3)
-	objAction(objIndex, 31, false)
-	sleep(2/15)
-	objSetDir(objIndex, 2)
-end
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 18, 49)
-	return _0a1e53(objIndex)
-end}
-objScript{objIndex=4, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 17, 48)
-	return _0a1e53(objIndex)
-end}
-objScript{objIndex=11, block=true, cb=|objIndex|do
-	objAction(objIndex, 23, false)
-	sleep(6/15)
-	objJumpHigh(objIndex)
-	objSetDir(objIndex, 0)
-	objAction(objIndex, 23, false)
-	sleep(8/15)
-	objJumpHigh(objIndex)
-	objSetDir(objIndex, 0)
-	objAction(objIndex, 23, false)
-	sleep(8/15)
-end}
-dialog("[GAU]: [GAU] find short cut! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-sleep(1)
-objScript{objIndex=11, block=true, cb=|objIndex|do
-	objEnableAnimation(objIndex)
-	objMoveDiag(objIndex, 5)
-	objMove(objIndex, 0, 2)
-	objMove(objIndex, 3, 1)
-	objSetDir(objIndex, 2)
-end}
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objAction(objIndex, 31, false)
-	changeLayerPriority(2)
-end}
-objScript{objIndex=11, block=true, cb=|objIndex|do
-	objAction(objIndex, 9, false)
-	sleep(2/15)
-	objAction(objIndex, 22, false)
-end}
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objDisableAnimation(objIndex)
-	objAction(objIndex, 31, false)
-	objJump(objIndex)
-	objMove(objIndex, 2, 1)
-end}
-local _0a1e94=|objIndex|do
-	objJumpHigh(objIndex)
-	objMove(objIndex, 2, 2)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 7)
-	objJumpHigh(objIndex)
-	objMove(objIndex, 2, 2)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 8)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 8)
-end
-objScript{objIndex=6, cb=_0a1e94}
-objScript{objIndex=19, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	return _0a1e94(objIndex)
-end}
-sleep(2)
-objScript{objIndex=11, block=true, cb=|objIndex|do
-	objMove(objIndex, 2, 2)
-	objAction(objIndex, 9, false)
-	sleep(4/15)
-	objAction(objIndex, 15, false)
-	objJump(objIndex)
-	objMoveDiag(objIndex, 2)
-	objAction(objIndex, 9, false)
-end}
-local _0a1eb3=|objIndex|do
-	objJump(objIndex)
-	objMove(objIndex, 2, 2)
-	objJumpHigh(objIndex)
-	objMoveDiag(objIndex, 9)
-	objMoveDiag(objIndex, 9)
-	objJump(objIndex)
-	objMoveDiag(objIndex, 9)
-end
-objScript{objIndex=11, cb=_0a1eb3}
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	return _0a1eb3(objIndex)
-end}
-sleep(1/4)
-fadeOut(8)
-waitForFade()
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objEnableAnimation(objIndex)
-	changeLayerPriority(0)
-end}
-objScript{objIndex=11, block=true, cb=|objIndex|do
-	objEnableAnimation(objIndex)
-end}
-if not mapFlagGet(295) then goto _0a1f0b end
-::_0a1ed5::
-showPortraitForCharacter(11)
-mapFlagSet(454, true)
-setMap{mapIndex=213, zUpper=true, dir=0, pos={0x1a, 0x14}, noFadeIn=true, async=true}
-table: 0x7ae3d8d46e30
-tintColors{fixed=7, first=4, last=119}
-for i=1,2 do
-	changeBackgroundPalette{func=4, color=7, intensity=3}
-end
-fadeIn()
-objScript{objIndex=48, cb=|objIndex|do
-	objSetSpeed(objIndex, 0)
-	objMove(objIndex, 3, 8)
-	objMove(objIndex, 3, 8)
-	objMove(objIndex, 3, 8)
-	objMove(objIndex, 3, 1)
-end}
-sleep(104/4)
-fadeOut()
-mapFlagSet(454, false)
-::_0a1f0b::
-waitForFade()
-objWaitFor(48)
-_0ac97c()
-syncSPC(8)
-cutscene("ending character 100")
-setMap{mapIndex=260, zUpper=true, dir=0, pos={0x08, 0x0a}, noFadeIn=true, async=true}
-changeMapPalette(14, 8)
-tintColors{fixed=7, first=4, last=255}
-createObj(6)
-objSetVisible(6, true)
-createObj(9)
-objSetVisible(9, true)
-createObj(4)
-objSetVisible(4, true)
-objScript{objIndex=4, cb=|objIndex|do
-	objSetPos(objIndex, 0, 8)
-	objSetSpeed(objIndex, 3)
-end}
-objScript{objIndex=9, cb=|objIndex|do
-	objSetPos(objIndex, 0, 8)
-	objSetSpeed(objIndex, 3)
-end}
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 0, 8)
-	objSetSpeed(objIndex, 3)
-end}
-if not mapFlagGet(753) then goto _0a1f61 end
-createObj(1)
-objSetVisible(1, true)
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 0, 8)
-	objSetSpeed(objIndex, 3)
-end}
-objScript{objIndex=1, cb=|objIndex|do
-	sleep(48/15)
-	objMove(objIndex, 1, 5)
-	objJump(objIndex)
-	objMoveDiag(objIndex, 5)
-	objMove(objIndex, 1, 4)
-	sleep(1/15)
-	objAction(objIndex, 35, false)
-end}
-::_0a1f61::
-_0ac819()
-fadeIn()
-objScript{objIndex=17, cb=|objIndex|do
-	objMove(objIndex, 1, 5)
-	objMove(objIndex, 0, 1)
-	objMove(objIndex, 1, 6)
-	objMove(objIndex, 0, 1)
-	objMove(objIndex, 1, 3)
-	objMove(objIndex, 2, 2)
-	objMove(objIndex, 1, 8)
-end}
-sleep(8/4)
-objScript{objIndex=4, cb=|objIndex|do
-	objMove(objIndex, 1, 5)
-	objMove(objIndex, 0, 1)
-	objMove(objIndex, 1, 6)
-	objMove(objIndex, 0, 1)
-	objMove(objIndex, 1, 2)
-	objSetDir(objIndex, 2)
-end}
-sleep(10/4)
-objScript{objIndex=9, cb=|objIndex|do
-	objMove(objIndex, 1, 5)
-	objMove(objIndex, 0, 1)
-	objMove(objIndex, 1, 1)
-	objMoveDiag(objIndex, 6)
-	objMove(objIndex, 1, 3)
-	sleep(5/15)
-	objAction(objIndex, 9, false)
-end}
-sleep(10/4)
-objScript{objIndex=6, cb=|objIndex|do
-	objMove(objIndex, 1, 5)
-	objMove(objIndex, 0, 1)
-	objMove(objIndex, 1, 2)
-	objDisableAnimation(objIndex)
-	objAction(objIndex, 31, false)
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 1, 1)
-end}
-sleep(3/4)
-createObj(16)
-sortObjects()
-objSetVisible(16, true)
-objWaitFor(6)
-objScript{objIndex=4, block=true, cb=|objIndex|do
-	objAction(objIndex, 15, false)
-	sleep(3/15)
-	objAction(objIndex, 10, false)
-end}
-sleep(1/2)
-dialog("\nCome on!\nThis floor's about to break apart! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-for i=1,3 do
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objAction(objIndex, 21, true)
-	end}
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 1)
-	end}
-end
-sleep(1/4)
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objEnableAnimation(objIndex)
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 3, 3)
-	sleep(4/15)
-	objAction(objIndex, 9, false)
-end}
-sleep(1/2)
-deleteObj(16)
-sleep(3/4)
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-	sleep(4/15)
-	objAction(objIndex, 35, true)
-end}
-sleep(3/4)
-objScript{objIndex=6, cb=|objIndex|do
-	objDisableAnimation(objIndex)
-	objSetSpeed(objIndex, 2)
-	objJumpHigh(objIndex)
-	objSetDir(objIndex, 2)
-	objAction(objIndex, 31, false)
-end}
-shakeScreen(242)
-setMapLayer{layer=1, x=0, y=7, w=2, h=3, data={0, 0, 0, 0, 0, 0}}
-setMapLayer{layer=2, x=0, y=7, w=2, h=3, data={162, 163, 178, 179, 23, 24}}
-refreshMapLayerChanges()
-scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-8}
-sleep(1/2)
-scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
-shakeScreen(242)
-setMapLayer{layer=1, x=2, y=7, w=2, h=4, data={0, 0, 0, 0, 0, 0, 0, 0}}
-setMapLayer{layer=2, x=2, y=6, w=2, h=4, data={0, 178, 162, 163, 178, 179, 23, 24}}
-refreshMapLayerChanges()
-scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-8}
-sleep(1/2)
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 3)
-	sleep(3/15)
-	objSetDir(objIndex, 2)
-	sleep(2/15)
-	objAction(objIndex, 32, false)
-end}
-scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
-shakeScreen(242)
-setMapLayer{layer=1, x=4, y=7, w=2, h=3, data={0, 0, 0, 0, 0, 0}}
-setMapLayer{layer=2, x=4, y=4, w=2, h=3, data={162, 163, 178, 179, 23, 24}}
-refreshMapLayerChanges()
-objScript{objIndex=6, cb=|objIndex|do
-	objAction(objIndex, 9, true)
-	objDisableAnimation(objIndex)
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 2, 2)
-	objAction(objIndex, 15, true)
-	objJump(objIndex)
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 1, 1)
-	objAction(objIndex, 23, false)
-end}
-scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-8}
-sleep(1)
-if not mapFlagGet(753) then goto _0a2079 end
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objAction(objIndex, 31, false)
-	sleep(6/15)
-	objMove(objIndex, 3, 4)
-	objDisableAnimation(objIndex)
-	objAction(objIndex, 40, false)
-	objSetSpeed(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-end}
-sleep(6/4)
-scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
-dialog("\n[CELES]: [LOCKE]!! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-sleep(1/4)
-dialog("\n[LOCKE]: I will not let go…\n[PAUSE]…I promise! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-sleep(1)
-local _0a206a=|objIndex|do
-	objMoveDiag(objIndex, 0)
-	objSetSpeed(objIndex, 1)
-	objAction(objIndex, 9, false)
-	objMove(objIndex, 1, 1)
-	objEnableAnimation(objIndex)
-	sleep(8/15)
-	objSetDir(objIndex, 3)
-end
-objScript{objIndex=1, cb=|objIndex|do
-	objDisableAnimation(objIndex)
-	objSetSpeed(objIndex, 3)
-	objAction(objIndex, 15, false)
-	return _0a206a(objIndex)
-end}
-if not mapFlagGet(295) then goto _0a2092 end
-::_0a2079::
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objAction(objIndex, 31, false)
-	sleep(6/15)
-	objMove(objIndex, 3, 4)
-	objDisableAnimation(objIndex)
-	objAction(objIndex, 40, false)
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 3, 1)
-end}
-sleep(6/4)
-scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
-dialog("[SETZER]: Don't fall!\nRemember, you promised me you'd do your “Maria” act again! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-sleep(1)
-objScript{objIndex=9, cb=_0a206a}
-::_0a2092::
-objScript{objIndex=6, cb=|objIndex|do
-	objJumpHigh(objIndex)
-	objMove(objIndex, 0, 2)
-	objAction(objIndex, 40, false)
-end}
-sleep(1)
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objAction(objIndex, 9, true)
-end}
-sleep(1/2)
-if not mapFlagGet(753) then goto _0a20bb end
-local _0a20a8=|objIndex|do
-	sleep(4/15)
-	objAction(objIndex, 15, false)
-	sleep(1/15)
-	objSetDir(objIndex, 3)
-	sleep(2/15)
-	objAction(objIndex, 34, false)
-end
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 3, 1)
-	return _0a20a8(objIndex)
-end}
-dialog("\nYou almost ate it trying to pick up that silly trinket! [SLEEP 12][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-if not mapFlagGet(295) then goto _0a20c3 end
-::_0a20bb::
-objScript{objIndex=9, block=true, cb=_0a20a8}
-dialog("\n[SETZER]: What a woman!\nYour life is hanging by a bandana! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-::_0a20c3::
-sleep(1)
-objScript{objIndex=4, block=true, cb=|objIndex|do
-	objMoveDiag(objIndex, 1)
-	objMove(objIndex, 1, 4)
-end}
-if not mapFlagGet(753) then goto _0a2127 end
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 2)
-	sleep(6/15)
-	objAction(objIndex, 32, false)
-end}
-sleep(1/2)
-shakeScreen(243)
-objScript{objIndex=9, cb=|objIndex|do
-	sleep(4/15)
-	objMove(objIndex, 0, 2)
-	objMove(objIndex, 1, 3)
-	objMove(objIndex, 2, 1)
-	objMove(objIndex, 1, 8)
-end}
-objScript{objIndex=1, block=true, cb=|objIndex|do
-	objAction(objIndex, 31, false)
-	sleep(10/15)
-	objSetDir(objIndex, 3)
-	sleep(4/15)
-	objMove(objIndex, 0, 1)
-	objMove(objIndex, 3, 1)
-	objAction(objIndex, 32, false)
-	sleep(4/15)
-	objAction(objIndex, 35, true)
-	objDisableAnimation(objIndex)
-	objSetSpeed(objIndex, 3)
-end}
-objScript{objIndex=1, cb=|objIndex|do
-	objMoveDiag(objIndex, 1)
-	objMove(objIndex, 1, 4)
-	objAction(objIndex, 9, true)
-	sleep(2/15)
-	objAction(objIndex, 25, false)
-	objSetSpeed(objIndex, 2)
-	objJumpHigh(objIndex)
-	objMove(objIndex, 1, 2)
-	objEnableAnimation(objIndex)
-	objAction(objIndex, 9, true)
-	sleep(3/15)
-	objSetSpeed(objIndex, 3)
-	objSetDir(objIndex, 1)
-	sleep(12/15)
-	objMove(objIndex, 1, 6)
-end}
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objAction(objIndex, 11, false)
-	objMoveDiag(objIndex, 1)
-	objMove(objIndex, 1, 4)
-	objAction(objIndex, 9, false)
-	sleep(2/15)
-	objAction(objIndex, 11, false)
-	objSetSpeed(objIndex, 2)
-	objJumpHigh(objIndex)
-	objMove(objIndex, 1, 2)
-	objEnableAnimation(objIndex)
-	objAction(objIndex, 9, true)
-	sleep(3/15)
-	objSetSpeed(objIndex, 3)
-	objMoveDiag(objIndex, 0)
-	objSetDir(objIndex, 3)
-	sleep(4/15)
-	objMove(objIndex, 1, 6)
-end}
-sleep(3/4)
-if not mapFlagGet(295) then goto _0a2154 end
-::_0a2127::
-shakeScreen(243)
-sleep(1/4)
-objScript{objIndex=9, cb=|objIndex|do
-	objEnableAnimation(objIndex)
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 1, 3)
-	objMove(objIndex, 0, 1)
-	objMove(objIndex, 1, 2)
-	objMoveDiag(objIndex, 1)
-	objMoveDiag(objIndex, 1)
-	objMove(objIndex, 1, 5)
-end}
-sleep(1)
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 1)
-	sleep(8/15)
-	objAction(objIndex, 34, true)
-	objEnableAnimation(objIndex)
-	objSetSpeed(objIndex, 2)
-end}
-dialog("[CELES]: This is my good luck charm… [PAUSE]When I found this, my life took a turn for the better… [SLEEP 12][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objMove(objIndex, 1, 3)
-	objAction(objIndex, 35, false)
-end}
-dialog("[CELES]: [LOCKE]…\nPromise me someday you'll look after me again?! [SLEEP 12][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-sleep(1/2)
-objScript{objIndex=6, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMoveDiag(objIndex, 5)
-	objMove(objIndex, 1, 3)
-	objMove(objIndex, 2, 2)
-	objMove(objIndex, 1, 3)
-end}
-sleep(1)
-::_0a2154::
-fadeOut(4)
-waitForFade()
-_0ac97c()
-syncSPC(9)
-cutscene("ending character 90")
-showPortraitForCharacter(0)
-setMap{mapIndex=268, zUpper=true, dir=0, pos={0x1c, 0x20}, noFadeIn=true, async=true}
-changeMapPalette(14, 8)
-tintColors{fixed=7, first=4, last=255}
-createObj(6)
-createObj(9)
-createObj(4)
-objSetVisible(4, true)
-objSetVisible(9, true)
-objSetVisible(6, true)
-objScript{objIndex=4, cb=|objIndex|do
-	objSetPos(objIndex, 0, 0)
-	objSetSpeed(objIndex, 3)
-end}
-objScript{objIndex=9, cb=|objIndex|do
-	objSetPos(objIndex, 0, 0)
-	objSetSpeed(objIndex, 3)
-end}
-objScript{objIndex=6, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 0, 0)
-	objSetSpeed(objIndex, 3)
-end}
-_0ac819()
-objSetSolid(16, false)
-fadeIn()
-createObj(16)
-objSetVisible(16, true)
-sortObjects()
-objScript{objIndex=16, cb=|objIndex|do
-	objMove(objIndex, 2, 5)
-	objMove(objIndex, 3, 8)
-	objMove(objIndex, 3, 5)
-	objAction(objIndex, 31, false)
-	sleep(6/15)
-	objSetDir(objIndex, 2)
-	sleep(6/15)
-	objAction(objIndex, 32, false)
-end}
-sleep(1/2)
-objScript{objIndex=48, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMoveDiag(objIndex, 2)
-	objMove(objIndex, 3, 7)
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 3, 1)
-end}
-objScript{objIndex=4, cb=|objIndex|do
-	objSetPos(objIndex, 31, 27)
-	objMove(objIndex, 2, 5)
-	objMove(objIndex, 3, 5)
-	objMoveDiag(objIndex, 9)
-	objMove(objIndex, 3, 8)
-	objSetDir(objIndex, 1)
-end}
-sleep(1/4)
-objScript{objIndex=6, cb=|objIndex|do
-	objSetPos(objIndex, 31, 27)
-	objMove(objIndex, 2, 5)
-	objMove(objIndex, 3, 8)
-	objMoveDiag(objIndex, 9)
-	objMove(objIndex, 3, 4)
-	objSetDir(objIndex, 1)
-end}
-sleep(1/4)
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 31, 27)
-	objMove(objIndex, 2, 5)
-	objMove(objIndex, 3, 8)
-	objMoveDiag(objIndex, 9)
-	objMove(objIndex, 3, 1)
-end}
-objWaitFor(48)
-objScript{objIndex=48, cb=|objIndex|do
-	objMove(objIndex, 0, 2)
-end}
-sleep(1/2)
-createObj(17)
-objSetVisible(17, true)
-sortObjects()
-objSetSolid(17, false)
-sleep(1/2)
-objScript{objIndex=17, cb=|objIndex|do
-	objMove(objIndex, 0, 1)
-	objMove(objIndex, 2, 1)
-	sleep(3/15)
-	objSetSpeed(objIndex, 3)
-	objJumpHigh(objIndex)
-	objMove(objIndex, 0, 4)
-	objSetSpeed(objIndex, 0)
-	repeat
-		objMove(objIndex, 0, 1)
-		objMove(objIndex, 2, 1)
-	until false
-end}
-sleep(2)
-objWaitFor(48)
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 1)
-	sleep(2/15)
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=6, cb=|objIndex|do
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=9, cb=|objIndex|do
-	objSetDir(objIndex, 0)
-end}
-objScript{objIndex=4, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 0)
-end}
-sleep(1)
-dialog("\n[TERRA]: Father……? [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-dialog("MADUIN: [TERRA]…we must part now. We Espers will disappear from this world…\nforever. [SLEEP 16][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-dialog("MADUIN: But if the human part of you is very strongly attached to something or someone… [SLEEP 16][KEYPRESS][CLEAR]\nYou will probably be able to remain in this world as a human being… [SLEEP 16][KEYPRESS][END]\n", {hideBG=true,bottomOfScreen=true})
-sleep(1/2)
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objAction(objIndex, 33, false)
-	sleep(1/15)
-	objSetDir(objIndex, 0)
-end}
-sleep(1/2)
-deleteObj(17)
-objScript{objIndex=18, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 18, 28)
-	objMove(objIndex, 0, 1)
-	objSetVisible(objIndex, false)
-end}
-objScript{objIndex=19, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 18, 27)
-	objMove(objIndex, 0, 1)
-	objSetVisible(objIndex, false)
-end}
-objScript{objIndex=20, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 18, 26)
-	objMove(objIndex, 0, 1)
-	objSetVisible(objIndex, false)
-end}
-objScript{objIndex=48, block=true, cb=|objIndex|do
-	objMove(objIndex, 2, 2)
-end}
-sleep(1/2)
-objScript{objIndex=16, cb=|objIndex|do
-	objSetSpeed(objIndex, 2)
-	objMove(objIndex, 3, 2)
-end}
-sleep(1/2)
-objScript{objIndex=4, cb=|objIndex|do
-	objMove(objIndex, 3, 8)
-end}
-sleep(1/4)
-objScript{objIndex=9, cb=|objIndex|do
-	objMove(objIndex, 3, 8)
-	objMove(objIndex, 3, 8)
-end}
-objScript{objIndex=6, cb=|objIndex|do
-	objMove(objIndex, 3, 8)
-end}
-sleep(8/4)
-for i=1,3 do
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objAction(objIndex, 21, false)
-	end}
-	objScript{objIndex=6, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 3)
-	end}
-end
-sleep(8/4)
-objScript{objIndex=16, block=true, cb=|objIndex|do
-	objSetDir(objIndex, 0)
-	sleep(16/15)
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 3, 8)
-	objMove(objIndex, 3, 2)
-end}
-fadeOut(8)
-waitForFade()
-if not mapFlagGet(295) then goto _0a226f end
-::_0a226f::
-_0ac97c()
-syncSPC(10)
-cutscene("ending character 110")
-if not mapFlagGet(760) then goto _0a240e end
-showPortraitForCharacter(8)
-setMap{mapIndex=410, zUpper=true, dir=0, pos={0x24, 0x2b}, noFadeIn=true, async=true}
-tintColors{fixed=7, first=4, last=255}
-createObj(8)
-objSetVisible(8, true)
-_0ac819()
-if not mapFlagGet(759) then goto _0a232e end
-createObj(7)
-objSetVisible(7, true)
-objScript{objIndex=7, cb=|objIndex|do
-	objSetPos(objIndex, 36, 38)
-	objSetDir(objIndex, 2)
-	objSetSpeed(objIndex, 1)
-end}
-objScript{objIndex=8, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 36, 39)
-	objSetDir(objIndex, 2)
-	objSetSpeed(objIndex, 1)
-end}
-fadeIn()
-objScript{objIndex=8, cb=|objIndex|do
-	objMove(objIndex, 2, 4)
-	objSetDir(objIndex, 1)
-end}
-objScript{objIndex=7, cb=|objIndex|do
-	objMove(objIndex, 2, 3)
-	objSetSpeed(objIndex, 0)
-	objMove(objIndex, 2, 1)
-	repeat
-		objAction(objIndex, 0, false)
-		sleep(1/15)
-		objAction(objIndex, 1, false)
-		sleep(1/15)
-	until false
-end}
-sleep(2)
-objScript{objIndex=7, block=true, cb=|objIndex|do
-	objAction(objIndex, 9, false)
-	objDisableAnimation(objIndex)
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 0, 3)
-	objEnableAnimation(objIndex)
-end}
-objScript{objIndex=8, block=true, cb=|objIndex|do
-	objAction(objIndex, 31, false)
-	sleep(2/15)
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 0, 3)
-	objAction(objIndex, 23, false)
-	objDisableAnimation(objIndex)
-	objSetSpeed(objIndex, 1)
-end}
-objScript{objIndex=7, block=true, cb=|objIndex|do
-	objAction(objIndex, 9, true)
-end}
-dialog("\n[RELM]: Grandpa!\nStop goofing around!! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-objScript{objIndex=8, block=true, cb=|objIndex|do
-	objEnableAnimation(objIndex)
-	objMove(objIndex, 0, 1)
-	objSetDir(objIndex, 1)
-	sleep(3/15)
-	objAction(objIndex, 9, true)
-end}
-sleep(3/4)
-objScript{objIndex=7, block=true, cb=|objIndex|do
-	objJump(objIndex)
-	objSetDir(objIndex, 2)
-	objAction(objIndex, 22, false)
-	objAction(objIndex, 32, false)
-end}
-objScript{objIndex=8, block=true, cb=|objIndex|do
-	objAction(objIndex, 32, false)
-end}
-dialog("[STRAGO]: Sorry, dear…\n[RELM]: If I hear even a peep out of you, I'm gonna draw your portrait! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-objScript{objIndex=7, cb=|objIndex|do
-	objJump(objIndex)
-	objAction(objIndex, 31, false)
-	objMove(objIndex, 0, 1)
-	repeat
-		objSetDir(objIndex, 2)
-		sleep(1/15)
-		objAction(objIndex, 31, false)
-		sleep(1/15)
-	until false
-end}
-dialog("\n[STRAGO]: No!\nAnything but that! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-objScript{objIndex=8, block=true, cb=|objIndex|do
-	objMove(objIndex, 0, 1)
-	objAction(objIndex, 9, true)
-	sleep(8/15)
-	objAction(objIndex, 32, false)
-end}
-objScript{objIndex=7, block=true, cb=|objIndex|do
-	objJump(objIndex)
-	objSetDir(objIndex, 2)
-end}
-local _0a2312=|objIndex|do
-	sleep(13/15)
-	objSetSpeed(objIndex, 1)
-	repeat
-		objMove(objIndex, 2, 1)
-		sleep(10/15)
-	until false
-end
-objScript{objIndex=8, cb=_0a2312}
-objScript{objIndex=7, cb=_0a2312}
-dialog("[RELM]: … [PAUSE] …but you know…\nJust once I'd really like to do a portrait of you…on canvas, of course! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-sleep(1/4)
-dialog("\n[STRAGO]: [RELM]!\nHow can you be thinking about pictures at a time like this?! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-sleep(1/2)
-if not mapFlagGet(295) then goto _0a23e5 end
-::_0a232e::
-createObj(9)
-objSetVisible(9, true)
-createObj(6)
-objSetVisible(6, true)
-createObj(4)
-objSetVisible(4, true)
-objScript{objIndex=6, cb=|objIndex|do
-	objSetPos(objIndex, 36, 36)
-	objSetSpeed(objIndex, 3)
-end}
-objScript{objIndex=9, cb=|objIndex|do
-	objSetPos(objIndex, 36, 36)
-	objSetSpeed(objIndex, 3)
-end}
-objScript{objIndex=4, cb=|objIndex|do
-	objSetPos(objIndex, 36, 36)
-	objSetSpeed(objIndex, 3)
-end}
-objScript{objIndex=8, block=true, cb=|objIndex|do
-	objSetPos(objIndex, 36, 36)
-end}
-fadeIn()
-objScript{objIndex=8, block=true, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 2, 2)
-end}
-local _0a235d=|objIndex|do
-	sleep(36/15)
-	objMove(objIndex, 2, 3)
-	objSetSpeed(objIndex, 2)
-	objJump(objIndex)
-	objMoveDiag(objIndex, 1)
-	objMove(objIndex, 2, 1)
-	objJump(objIndex)
-	objMoveDiag(objIndex, 2)
-	objSetSpeed(objIndex, 3)
-	objAction(objIndex, 35, true)
-	sleep(40/15)
-	objMove(objIndex, 2, 3)
-	objSetVisible(objIndex, false)
-end
-objScript{objIndex=6, cb=_0a235d}
-_0a23ec()
-dialog("\n[RELM]: I won't be done in by an older woman! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-sleep(1/2)
-objScript{objIndex=4, cb=_0a235d}
-_0a23ec()
-dialog("\n[RELM]: Wait a minute,\nlover boy! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-sleep(1/2)
-objScript{objIndex=9, cb=_0a235d}
-_0a23ec()
-dialog("\n[RELM]: You can't just throw me aside! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-sleep(1/2)
-objScript{objIndex=8, cb=|objIndex|do
-	objEnableAnimation(objIndex)
-	objMove(objIndex, 2, 1)
-	changeLayerPriority(2)
-	repeat
-		objJump(objIndex)
-		objSetDir(objIndex, 2)
-		objAction(objIndex, 25, false)
-		sleep(8/15)
-	until false
-end}
-dialog("\n[RELM]: How about a nice portrait for you, hmm?! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-objSetVisible(6, true)
-objScript{objIndex=6, cb=|objIndex|do
-	objAction(objIndex, 31, false)
-	objDisableAnimation(objIndex)
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 0, 5)
-end}
-sleep(1/2)
-objSetVisible(4, true)
-objScript{objIndex=4, cb=|objIndex|do
-	objAction(objIndex, 31, false)
-	objDisableAnimation(objIndex)
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 0, 4)
-end}
-sleep(1/2)
-objSetVisible(9, true)
-objScript{objIndex=9, block=true, cb=|objIndex|do
-	objAction(objIndex, 31, false)
-	objDisableAnimation(objIndex)
-	objSetSpeed(objIndex, 1)
-	objMove(objIndex, 0, 3)
-end}
-objScript{objIndex=8, cb=|objIndex|do
-	changeLayerPriority(0)
-	objSetSpeed(objIndex, 3)
-	objMove(objIndex, 2, 6)
-	objSetVisible(objIndex, false)
-end}
-sleep(6/60)
-local _0a23cc=|objIndex|do
-	sleep(1/15)
-	objMove(objIndex, 2, 1)
-	objAction(objIndex, 40, false)
-	objEnableAnimation(objIndex)
-end
-local _0a23c9=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objAction(objIndex, 11, false)
-	objMoveDiag(objIndex, 0)
-	return _0a23cc(objIndex)
-end
-objScript{objIndex=6, cb=_0a23c9}
-sleep(6/60)
-objScript{objIndex=4, cb=|objIndex|do
-	objSetSpeed(objIndex, 3)
-	objAction(objIndex, 11, false)
-	objMoveDiag(objIndex, 3)
-	return _0a23cc(objIndex)
-end}
-sleep(6/60)
-objScript{objIndex=9, cb=_0a23c9}
-objWaitFor(8)
-::_0a23e5::
-fadeOut()
-if not mapFlagGet(295) then goto _0a2446 end
 _0a23ec=||do
 	objScript{objIndex=8, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -30720,50 +30775,7 @@ _0ac819=||do
 	objSetSolid(12, false)
 	objSetSolid(13, false)
 end
-_0ac853=||do
-	objScript{objIndex=0, cb=|objIndex|do
-		changeLayerPriority(2)
-	end}
-	objScript{objIndex=1, cb=|objIndex|do
-		changeLayerPriority(2)
-	end}
-	objScript{objIndex=2, cb=|objIndex|do
-		changeLayerPriority(2)
-	end}
-	objScript{objIndex=3, cb=|objIndex|do
-		changeLayerPriority(2)
-	end}
-	objScript{objIndex=4, cb=|objIndex|do
-		changeLayerPriority(2)
-	end}
-	objScript{objIndex=5, cb=|objIndex|do
-		changeLayerPriority(2)
-	end}
-	objScript{objIndex=6, cb=|objIndex|do
-		changeLayerPriority(2)
-	end}
-	objScript{objIndex=7, cb=|objIndex|do
-		changeLayerPriority(2)
-	end}
-	objScript{objIndex=8, cb=|objIndex|do
-		changeLayerPriority(2)
-	end}
-	objScript{objIndex=9, cb=|objIndex|do
-		changeLayerPriority(2)
-	end}
-	objScript{objIndex=10, cb=|objIndex|do
-		changeLayerPriority(2)
-	end}
-	objScript{objIndex=11, cb=|objIndex|do
-		changeLayerPriority(2)
-	end}
-	objScript{objIndex=12, cb=|objIndex|do
-		changeLayerPriority(2)
-	end}
-	objScript{objIndex=13, cb=|objIndex|do
-		changeLayerPriority(2)
-	end}
-end
+
 _0ac8e1=||do
 	objScript{objIndex=50, cb=|objIndex|do
 		changeLayerPriority(0)
@@ -30837,6 +30849,8 @@ _0ac90b=||do
 	end
 	return
 end
+
+-- called by FinalBattleEnding, 356, 357
 _0ac97c=||do
 	if mapFlagGet(752) then
 		deleteObj(0)
@@ -35094,9 +35108,10 @@ _0af286=||do
 end
 map336_start=||do
 	changeMapPalette(5, 22)
-::map336_start::
-	return _0af290(objIndex)
+	return _0af290()
 end
+
+-- called by 336 and FinalBattleEnding
 _0af290=||do
 	objScript{objIndex=17, cb=|objIndex|do
 		repeat
@@ -74373,6 +74388,8 @@ map128_npc1=||do
 		objAction(objIndex, 24, false)
 	end}
 end
+
+-- called by 334 only
 _0c0f5e=||do
 	objScript{objIndex=19, block=true, cb=|objIndex|do
 		sleep(4/15)
@@ -74399,6 +74416,7 @@ _0c0f5e=||do
 	waitForFade()
 	return _0c0f7d()
 end
+
 _0c0f7d=||do
 	mapFlagSet(113, false)
 	mapFlagSet(103, false)
@@ -74521,69 +74539,7 @@ end
 map329_start=||do
 	setMapLayer{layer=1, x=92, y=5, w=7, h=21, data={0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14}, refresh=true}
 end
-_0c10e6=||do
-	changeMapPalette(14, 12)
-	if mapFlagGet(438) then return end
-	objScript{objIndex=19, cb=|objIndex|do
-		repeat
-			objSetSpeed(objIndex, 2)
-			objSetPos(objIndex, 69, 10)
-			objMove(objIndex, 3, 8)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objSetSpeed(objIndex, 1)
-			objMoveDiag(objIndex, 2)
-			mapFlagSet(496, true)
-			sleep(10/15)
-			mapFlagSet(496, false)
-			objSetSpeed(objIndex, 2)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 1)
-			objSetSpeed(objIndex, 1)
-			objMoveDiag(objIndex, 2)
-			mapFlagSet(497, true)
-			sleep(10/15)
-			mapFlagSet(497, false)
-			objSetSpeed(objIndex, 2)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMove(objIndex, 0, 8)
-			objMove(objIndex, 0, 5)
-			objSetSpeed(objIndex, 3)
-			objMove(objIndex, 3, 8)
-			objMove(objIndex, 3, 8)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objSetSpeed(objIndex, 2)
-			objMove(objIndex, 2, 7)
-			objMoveDiag(objIndex, 2)
-			objMoveDiag(objIndex, 2)
-			objSetSpeed(objIndex, 1)
-			objMoveDiag(objIndex, 2)
-			mapFlagSet(498, true)
-			sleep(10/15)
-			mapFlagSet(498, false)
-			objSetSpeed(objIndex, 2)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMoveDiag(objIndex, 3)
-			objMove(objIndex, 0, 4)
-		until false
-	end}
-end
+
 map335_start=||do
 	setMapLayer{layer=1, x=87, y=30, w=1, h=4, data={101, 117, 116, 113}, refresh=true}
 end
@@ -74611,15 +74567,82 @@ map355_start=||do
 		setMapLayer{layer=2, x=42, y=9, w=1, h=1, data={17}}
 		refreshMapLayerChanges()
 	end
-	return
 end
+
 map334_start=||do
 	changeMapPalette(15, 16)
 	_0c11ae()
-	_0c10e6()
+
+	--begin _0c10e6
+	changeMapPalette(14, 12)
+	if not mapFlagGet(438) then
+		objScript{objIndex=19, cb=|objIndex|do
+			repeat
+				objSetSpeed(objIndex, 2)
+				objSetPos(objIndex, 69, 10)
+				objMove(objIndex, 3, 8)
+				objMoveDiag(objIndex, 2)
+				objMoveDiag(objIndex, 2)
+				objMoveDiag(objIndex, 2)
+				objMoveDiag(objIndex, 2)
+				objSetSpeed(objIndex, 1)
+				objMoveDiag(objIndex, 2)
+				mapFlagSet(496, true)
+				sleep(10/15)
+				mapFlagSet(496, false)
+				objSetSpeed(objIndex, 2)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMove(objIndex, 3, 8)
+				objMove(objIndex, 3, 1)
+				objSetSpeed(objIndex, 1)
+				objMoveDiag(objIndex, 2)
+				mapFlagSet(497, true)
+				sleep(10/15)
+				mapFlagSet(497, false)
+				objSetSpeed(objIndex, 2)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMove(objIndex, 0, 8)
+				objMove(objIndex, 0, 5)
+				objSetSpeed(objIndex, 3)
+				objMove(objIndex, 3, 8)
+				objMove(objIndex, 3, 8)
+				objMoveDiag(objIndex, 2)
+				objMoveDiag(objIndex, 2)
+				objMoveDiag(objIndex, 2)
+				objMoveDiag(objIndex, 2)
+				objMoveDiag(objIndex, 2)
+				objSetSpeed(objIndex, 2)
+				objMove(objIndex, 2, 7)
+				objMoveDiag(objIndex, 2)
+				objMoveDiag(objIndex, 2)
+				objSetSpeed(objIndex, 1)
+				objMoveDiag(objIndex, 2)
+				mapFlagSet(498, true)
+				sleep(10/15)
+				mapFlagSet(498, false)
+				objSetSpeed(objIndex, 2)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMoveDiag(objIndex, 3)
+				objMove(objIndex, 0, 4)
+			until false
+		end}
+	end
+	--end _0c10e6
+
 	if not mapFlagGet(127) then return end
 	_0c14a6()
 end
+
+-- 334 only
 _0c11ae=||do
 	for i=1,31 do
 		changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
@@ -74665,53 +74688,70 @@ map337_start=||do
 	end
 	return
 end
-_0c1229=||do
+
+-- called by 337 and _0c14cd
+local _0c1229=||do
 	setMapLayer{layer=1, x=7, y=10, w=3, h=2, data={8, 9, 10, 24, 25, 26}}
 	setMapLayer{layer=2, x=7, y=10, w=3, h=2, data={7, 7, 7, 226, 226, 226}}
 	refreshMapLayerChanges()
 end
+
+-- 337 only
 _0c1241=||do
 	setMapLayer{layer=1, x=7, y=15, w=1, h=4, data={85, 101, 206, 53}}
 	setMapLayer{layer=2, x=7, y=15, w=1, h=4, data={231, 231, 140, 231}}
 	setMapLayer{layer=1, x=8, y=17, w=1, h=1, data={207}}
 	refreshMapLayerChanges()
 end
+
+-- 337 only
 _0c125b=||do
 	setMapLayer{layer=1, x=9, y=15, w=1, h=4, data={82, 98, 206, 50}}
 	setMapLayer{layer=2, x=9, y=15, w=1, h=4, data={215, 215, 139, 231}}
 	setMapLayer{layer=1, x=8, y=17, w=1, h=1, data={207}}
 	refreshMapLayerChanges()
 end
+
+-- 355 only
 _0c1275=||do
 	setMapLayer{layer=1, x=38, y=6, w=3, h=3, data={69, 55, 116, 85, 55, 84, 101, 55, 100}}
 	setMapLayer{layer=2, x=38, y=6, w=3, h=3, data={221, 1, 20, 237, 1, 252, 221, 220, 220}}
 	refreshMapLayerChanges()
 end
+
+-- 355 only
 _0c1293=||do
 	setMapLayer{layer=1, x=38, y=3, w=3, h=3, data={8, 5, 6, 25, 21, 28, 69, 55, 68}}
 	setMapLayer{layer=2, x=38, y=3, w=3, h=3, data={221, 0, 173, 237, 0, 173, 253, 1, 189}}
 	refreshMapLayerChanges()
 end
-_0c12b1=||do
+
+-- 355 only
+local _0c12b1=||do
 	setMapLayer{layer=1, x=38, y=14, w=3, h=5, data={68, 98, 69, 68, 82, 69, 226, 98, 226, 2, 82, 2, 2, 98, 2}}
 	setMapLayer{layer=2, x=38, y=14, w=3, h=5, data={17, 0, 17, 33, 0, 33, 190, 0, 191, 206, 0, 207, 222, 0, 223}}
 	refreshMapLayerChanges()
 end
+
+-- 355 only
 _0c12db=||do
 	setMapLayer{layer=1, x=38, y=10, w=3, h=4, data={28, 98, 25, 68, 82, 69, 68, 98, 69, 68, 82, 69}}
 	setMapLayer{layer=2, x=38, y=10, w=3, h=4, data={17, 33, 17, 33, 0, 33, 17, 0, 17, 33, 0, 33}}
 	refreshMapLayerChanges()
 end
+
 map292_start=||do
 	if not mapFlagGet(98) then return end
-::map292_start::
 	return _0c1305(objIndex)
 end
+
+-- 292 only
 _0c1305=||do
 	setMapLayer{layer=1, x=81, y=13, w=4, h=3, data={32, 34, 196, 197, 7, 7, 212, 213, 105, 105, 66, 64}}
 	setMapLayer{layer=2, x=82, y=13, w=3, h=3, data={77, 78, 62, 74, 77, 78, 110, 0, 0}}
 	refreshMapLayerChanges()
 end
+
 map412_touch0=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 22, false)
@@ -74938,7 +74978,9 @@ map337_touch1=||do
 	mapFlagSet(716, true)
 	_0c14cd()
 end
-_0c14cd=||do
+
+-- 337 only
+local _0c14cd=||do
 	if mapFlagGet(128) or not mapFlagGet(712) or not mapFlagGet(716) then return end
 	sleep(1/2)
 	_0c1229()
@@ -74951,11 +74993,12 @@ _0c14cd=||do
 	mapFlagSet(1714, true)
 	setUserControl(true)
 end
+
 map337_npc6=||do
 	dialog"Locked!"
 end
 map337_npc2=||do
-	if mapFlagGet(712) then goto _0c1544 end
+	if mapFlagGet(712) then return _0c1544() end
 	PartySetNotSolid()
 	objSetSolid(18, false)
 	objSetSolid(20, false)
@@ -75003,11 +75046,14 @@ map337_npc2=||do
 	mapFlagSet(99, true)
 	setUserControl(true)
 end
-::_0c1544::
-dialog"Look out!\nGet outta the way!"
-end -- return
+
+-- 337 only
+_0c1544=||do
+	dialog"Look out!\nGet outta the way!"
+end
+
 map337_npc3=||do
-	if mapFlagGet(716) then goto _0c1544 end
+	if mapFlagGet(716) then return _0c1544() end
 	PartySetNotSolid()
 	objSetSolid(19, false)
 	objSetSolid(21, false)
@@ -75087,9 +75133,8 @@ map355_touch2=map355_touch3:=map355_touch4:=||do
 		playSound(150)
 		mapFlagSet(717, true)
 	end
-	_0c15f8()
-end
-_0c15f8=||do
+
+	--_0c15f8
 	if not mapFlagGet(709) or not mapFlagGet(713) or not mapFlagGet(717) then return end
 	if not mapFlagGet(103) then
 		_0c1275()
@@ -75100,44 +75145,48 @@ _0c15f8=||do
 		sleep(1/2)
 		mapFlagSet(103, true)
 	end
-	if mapFlagGet(113) then goto _0c1636 end
-	_0c12b1()
-	playSound(187)
-	sleep(1/2)
-	_0c12db()
-	playSound(187)
-	sleep(1/2)
-	mapFlagSet(113, true)
-	mapFlagSet(709, false)
-	mapFlagSet(713, false)
-	mapFlagSet(717, false)
-	setUserControl(true)
+	if mapFlagGet(113) then
+		--_0c1636
+		mapFlagSet(709, false)
+		mapFlagSet(713, false)
+		mapFlagSet(717, false)
+		if not mapFlagGet(208) then return end
+		setMapLayer{layer=1, x=38, y=10, w=3, h=4, data={22, 23, 24, 38, 55, 40, 38, 55, 40, 54, 55, 56}}
+		setMapLayer{layer=2, x=38, y=10, w=3, h=4, data={17, 33, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0}}
+		refreshMapLayerChanges()
+		playSound(187)
+		sleep(1/4)
+		setMapLayer{layer=1, x=38, y=14, w=3, h=5, data={70, 71, 72, 96, 96, 96, 226, 96, 226, 1, 96, 1, 2, 96, 2}}
+		setMapLayer{layer=2, x=38, y=14, w=3, h=5, data={0, 0, 0, 0, 0, 0, 190, 0, 191, 206, 0, 207, 222, 0, 223}}
+		refreshMapLayerChanges()
+		playSound(187)
+		sleep(1/2)
+		mapFlagSet(113, false)
+		setUserControl(true)
+	else
+		_0c12b1()
+		playSound(187)
+		sleep(1/2)
+		_0c12db()
+		playSound(187)
+		sleep(1/2)
+		mapFlagSet(113, true)
+		mapFlagSet(709, false)
+		mapFlagSet(713, false)
+		mapFlagSet(717, false)
+		setUserControl(true)
+	end
 end
-::_0c1636::
-mapFlagSet(709, false)
-mapFlagSet(713, false)
-mapFlagSet(717, false)
-if not mapFlagGet(208) then return end
-setMapLayer{layer=1, x=38, y=10, w=3, h=4, data={22, 23, 24, 38, 55, 40, 38, 55, 40, 54, 55, 56}}
-setMapLayer{layer=2, x=38, y=10, w=3, h=4, data={17, 33, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0}}
-refreshMapLayerChanges()
-playSound(187)
-sleep(1/4)
-setMapLayer{layer=1, x=38, y=14, w=3, h=5, data={70, 71, 72, 96, 96, 96, 226, 96, 226, 1, 96, 1, 2, 96, 2}}
-setMapLayer{layer=2, x=38, y=14, w=3, h=5, data={0, 0, 0, 0, 0, 0, 190, 0, 191, 206, 0, 207, 222, 0, 223}}
-refreshMapLayerChanges()
-playSound(187)
-sleep(1/2)
-mapFlagSet(113, false)
-setUserControl(true)
-end -- return
+
+
 map355_touch5=||do
-	if mapFlagGet(113) then goto _0c16a5 end
-	setMap{mapIndex=337, dir=2, pos={0x08, 0x0c}, useStartEvent=true}
+	if mapFlagGet(113) then
+		setMap{mapIndex=337, dir=2, pos={0x08, 0x05}, useStartEvent=true}
+	else
+		setMap{mapIndex=337, dir=2, pos={0x08, 0x0c}, useStartEvent=true}
+	end
 end
-::_0c16a5::
-setMap{mapIndex=337, dir=2, pos={0x08, 0x05}, useStartEvent=true}
-end -- return
+
 map337_touch2=||do
 	if mapFlagGet(208) then return end
 	setMapLayer{layer=1, x=14, y=4, w=1, h=2, data={5, 21}}
@@ -75273,6 +75322,8 @@ map334_touch5=||do
 	_0c17df()
 	setUserControl(true)
 end
+
+-- 354, 355
 _0c17b2=||do
 	playSound(187)
 	_0c9ae0()
@@ -75294,6 +75345,8 @@ _0c17b2=||do
 	end
 	shakeScreen(244)
 end
+
+-- 334, 354, 355
 _0c17df=||do
 	if not mapFlagGet(114) or not mapFlagGet(115) or not mapFlagGet(116) then return end
 	sleep(1/2)
@@ -75314,6 +75367,7 @@ _0c17df=||do
 	sleep(1/2)
 	dialog"Defeat the Statues, and magical power will not disappear…[CLEAR]Kefka drained the Statues' power, the source of magic…?"
 end
+
 map355_touch8=map409_touch0:=map409_touch2:=||do
 	if not mapFlagGet(432) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -75578,7 +75632,9 @@ map411_touch0=map411_touch1:=map411_touch2:=||do
 	mapFlagSet(710, false)
 	mapFlagSet(714, false)
 	mapFlagSet(718, false)
-	if not mapFlagGet(559) then goto FinalBattleEnding end
+	if mapFlagGet(559) then return end
+
+	FinalBattleEnding()
 end
 map407_start=||do
 	for i=1,4 do

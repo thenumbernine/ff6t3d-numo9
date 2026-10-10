@@ -1,0 +1,133 @@
+return |env|do setfenv(1, env)
+---------------- map410_ ----------------
+-- Kefka's Tower: Inferno's Room
+
+map410_touch3 = assert(SavePoint)
+
+map410_touch0=||do
+	if not mapFlagGet(432) then return end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objJump(objIndex)
+		objMove(objIndex, 0, 1)
+		objDisableAnimation(objIndex)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		changeLayerPriority(3)
+		objMove(objIndex, 0, 3)
+	end}
+	setMap{mapIndex=410, dir=0, pos={0x24, 0x2e}, useStartEvent=true}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 8)
+		objMove(objIndex, 0, 2)
+	end}
+	setMap{mapIndex=410, dir=0, pos={0x30, 0x1b}, useStartEvent=true}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 2)
+		objEnableAnimation(objIndex)
+		objJump(objIndex)
+		objMove(objIndex, 0, 1)
+		changeLayerPriority(0)
+	end}
+end
+
+map410_touch1=||do
+	if not mapFlagGet(434) then return end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 31, false)
+	end}
+	sleep(1/4)
+	for i=1,3 do
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objAction(objIndex, 22, false)
+		end}
+		sleep(2/60)
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objAction(objIndex, 31, false)
+		end}
+		sleep(2/60)
+	end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		changeLayerPriority(3)
+		objDisableAnimation(objIndex)
+		objMove(objIndex, 2, 2)
+	end}
+	setMap{mapIndex=410, dir=2, pos={0x1e, 0x25}}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 8)
+		objMove(objIndex, 2, 1)
+	end}
+	setMap{mapIndex=410, dir=2, pos={0x03, 0x0f}, noFadeIn=true}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		changeLayerPriority(2)
+		objSetSpeed(objIndex, 4)
+		objMove(objIndex, 0, 1)
+		objMove(objIndex, 2, 1)
+		objAction(objIndex, 31, false)
+	end}
+	fadeIn()
+	waitForFade()
+	sleep(1/4)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 2)
+		objAction(objIndex, 9, true)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 1, 2)
+		objEnableAnimation(objIndex)
+		objJump(objIndex)
+		objMove(objIndex, 1, 1)
+		changeLayerPriority(0)
+	end}
+	setUserControl(true)
+end
+
+map410_touch2=||do
+	if mapFlagGet(189) then return end
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 4)
+	end}
+	sleep(1/4)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	sleep(1/2)
+	for i=1,2 do
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objAction(objIndex, 19, false)
+		end}
+		sleep(2/60)
+		objScript{objIndex=49, block=true, cb=|objIndex|do
+			objSetDir(objIndex, 2)
+		end}
+		sleep(2/60)
+	end
+	sleep(1)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	playSound(186)
+	objSetSolid(16, false)
+	objScript{objIndex=16, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objJump(objIndex)
+		objMoveDiag(objIndex, 1)
+		objMove(objIndex, 2, 2)
+	end}
+	sleep(1/4)
+	eventBattle{eventBattleOptionsIndex=114, background=63}
+	PostBattle()
+	objSetVisible(16, false)
+	mapFlagSet(1724, false)
+	fadeIn()
+	waitForFade()
+	mapFlagSet(189, true)
+	setUserControl(true)
+end
+
+end	-- setfenv

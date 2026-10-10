@@ -1,0 +1,182 @@
+return |env|do setfenv(1, env)
+---------------- map355_ ----------------
+-- Kefka's Tower: Doom/Upper Switch Rooms
+
+-- 355 only
+local _0c12b1=||do
+	setMapLayer{layer=1, x=38, y=14, w=3, h=5, data={68, 98, 69, 68, 82, 69, 226, 98, 226, 2, 82, 2, 2, 98, 2}}
+	setMapLayer{layer=2, x=38, y=14, w=3, h=5, data={17, 0, 17, 33, 0, 33, 190, 0, 191, 206, 0, 207, 222, 0, 223}}
+	refreshMapLayerChanges()
+end
+
+-- 355 only
+local _0c12db=||do
+	setMapLayer{layer=1, x=38, y=10, w=3, h=4, data={28, 98, 25, 68, 82, 69, 68, 98, 69, 68, 82, 69}}
+	setMapLayer{layer=2, x=38, y=10, w=3, h=4, data={17, 33, 17, 33, 0, 33, 17, 0, 17, 33, 0, 33}}
+	refreshMapLayerChanges()
+end
+
+-- 355 only
+local _0c1275=||do
+	setMapLayer{layer=1, x=38, y=6, w=3, h=3, data={69, 55, 116, 85, 55, 84, 101, 55, 100}}
+	setMapLayer{layer=2, x=38, y=6, w=3, h=3, data={221, 1, 20, 237, 1, 252, 221, 220, 220}}
+	refreshMapLayerChanges()
+end
+
+-- 355 only
+local _0c1293=||do
+	setMapLayer{layer=1, x=38, y=3, w=3, h=3, data={8, 5, 6, 25, 21, 28, 69, 55, 68}}
+	setMapLayer{layer=2, x=38, y=3, w=3, h=3, data={221, 0, 173, 237, 0, 173, 253, 1, 189}}
+	refreshMapLayerChanges()
+end
+
+map355_touch7 = assert(SavePoint)
+
+map355_start=||do
+	changeMapPalette(15, 16)
+	if mapFlagGet(113) then
+		_0c12b1()
+		_0c12db()
+	end
+	if mapFlagGet(103) then
+		_0c1275()
+		_0c1293()
+	end
+	if mapFlagGet(101) then
+		setMapLayer{layer=1, x=36, y=7, w=1, h=3, data={69, 69, 69}}
+		setMapLayer{layer=2, x=36, y=9, w=1, h=1, data={17}}
+		refreshMapLayerChanges()
+	end
+	if mapFlagGet(102) then
+		setMapLayer{layer=1, x=42, y=7, w=1, h=3, data={68, 68, 68}}
+		setMapLayer{layer=2, x=42, y=9, w=1, h=1, data={17}}
+		refreshMapLayerChanges()
+	end
+end
+
+map355_touch0=||do
+	if mapFlagGet(101) then return end
+	setMapLayer{layer=1, x=36, y=7, w=1, h=3, data={69, 69, 69}}
+	setMapLayer{layer=2, x=36, y=9, w=1, h=1, data={17}}
+	refreshMapLayerChanges()
+	playSound(187)
+	mapFlagSet(101, true)
+end
+map355_touch1=||do
+	if mapFlagGet(102) then return end
+	setMapLayer{layer=1, x=42, y=7, w=1, h=3, data={68, 68, 68}}
+	setMapLayer{layer=2, x=42, y=9, w=1, h=1, data={17}}
+	refreshMapLayerChanges()
+	playSound(187)
+	mapFlagSet(102, true)
+end
+map355_touch2=map355_touch3:=map355_touch4:=||do
+	setCharSwitchFlags(0xe4)
+	if mapFlagGet(417) and not mapFlagGet(709) then
+		playSound(150)
+		mapFlagSet(709, true)
+	end
+	setCharSwitchFlags(0xe4)
+	if mapFlagGet(418) and not mapFlagGet(713) then
+		playSound(150)
+		mapFlagSet(713, true)
+	end
+	setCharSwitchFlags(0xe4)
+	if mapFlagGet(419) and not mapFlagGet(717) then
+		playSound(150)
+		mapFlagSet(717, true)
+	end
+
+	--_0c15f8
+	if not mapFlagGet(709) or not mapFlagGet(713) or not mapFlagGet(717) then return end
+	if not mapFlagGet(103) then
+		_0c1275()
+		playSound(187)
+		sleep(1/4)
+		_0c1293()
+		playSound(187)
+		sleep(1/2)
+		mapFlagSet(103, true)
+	end
+	if mapFlagGet(113) then
+		--_0c1636
+		mapFlagSet(709, false)
+		mapFlagSet(713, false)
+		mapFlagSet(717, false)
+		if not mapFlagGet(208) then return end
+		setMapLayer{layer=1, x=38, y=10, w=3, h=4, data={22, 23, 24, 38, 55, 40, 38, 55, 40, 54, 55, 56}}
+		setMapLayer{layer=2, x=38, y=10, w=3, h=4, data={17, 33, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0}}
+		refreshMapLayerChanges()
+		playSound(187)
+		sleep(1/4)
+		setMapLayer{layer=1, x=38, y=14, w=3, h=5, data={70, 71, 72, 96, 96, 96, 226, 96, 226, 1, 96, 1, 2, 96, 2}}
+		setMapLayer{layer=2, x=38, y=14, w=3, h=5, data={0, 0, 0, 0, 0, 0, 190, 0, 191, 206, 0, 207, 222, 0, 223}}
+		refreshMapLayerChanges()
+		playSound(187)
+		sleep(1/2)
+		mapFlagSet(113, false)
+		setUserControl(true)
+	else
+		_0c12b1()
+		playSound(187)
+		sleep(1/2)
+		_0c12db()
+		playSound(187)
+		sleep(1/2)
+		mapFlagSet(113, true)
+		mapFlagSet(709, false)
+		mapFlagSet(713, false)
+		mapFlagSet(717, false)
+		setUserControl(true)
+	end
+end
+
+map355_touch5=||do
+	if mapFlagGet(113) then
+		setMap{mapIndex=337, dir=2, pos={0x08, 0x05}, useStartEvent=true}
+	else
+		setMap{mapIndex=337, dir=2, pos={0x08, 0x0c}, useStartEvent=true}
+	end
+end
+
+map355_touch6=||do
+	if mapFlagGet(114) then return end
+	eventBattle{eventBattleOptionsIndex=98, background=63}
+	PostBattle()
+	createObj(22)
+	sortObjects()
+	fadeIn()
+	waitForFade()
+	_0c17b2()
+	objSetVisible(19, false)
+	objSetVisible(20, false)
+	objSetVisible(21, false)
+	mapFlagSet(1712, false)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objSetDir(objIndex, 0)
+		objJump(objIndex)
+		objMoveDiag(objIndex, 0)
+	end}
+	sleep(1/2)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+		sleep(1/15)
+		objSetDir(objIndex, 2)
+		sleep(3/15)
+		objAction(objIndex, 10, false)
+		objEnableAnimation(objIndex)
+	end}
+	sleep(1/2)
+	playSound(141)
+	objSetVisible(22, true)
+	mapFlagSet(1720, true)
+	mapFlagSet(114, true)
+	_0c17df()
+	setUserControl(true)
+end
+
+map355_touch8 = assert(map409_touch0)
+map355_touch9 = assert(map409_touch1)
+
+end	-- setfenv

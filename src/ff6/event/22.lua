@@ -1372,6 +1372,7 @@ local _0cd070=||do
 	end}
 end
 
+-- kefka
 map22_npc0=||do
 	mapFlagSet(700, false)
 	eventBattle{eventBattleOptionsIndex=57, background=63}
@@ -2198,6 +2199,7 @@ map22_npc0=||do
 	setUserControl(true)
 end
 
+-- locke
 map22_npc2=||do
 	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
@@ -2225,6 +2227,8 @@ map22_npc2=||do
 	_0cc36a()	-- set solid to all party-mirror npcs
 	setUserControl(true)
 end
+
+-- edgar
 map22_npc5=||do
 	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
@@ -2252,6 +2256,8 @@ map22_npc5=||do
 	_0cc36a()	-- set solid to all party-mirror npcs
 	setUserControl(true)
 end
+
+-- sabin
 map22_npc6=||do
 	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
@@ -2279,6 +2285,8 @@ map22_npc6=||do
 	_0cc36a()	-- set solid to all party-mirror npcs
 	setUserControl(true)
 end
+
+-- cyan
 map22_npc4=||do
 	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
@@ -2306,6 +2314,8 @@ map22_npc4=||do
 	_0cc36a()	-- set solid to all party-mirror npcs
 	setUserControl(true)
 end
+
+-- celes
 map22_npc3=||do
 	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
@@ -2333,6 +2343,8 @@ map22_npc3=||do
 	_0cc36a()	-- set solid to all party-mirror npcs
 	setUserControl(true)
 end
+
+-- gau
 map22_npc7=||do
 	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
@@ -2360,6 +2372,8 @@ map22_npc7=||do
 	_0cc36a()	-- set solid to all party-mirror npcs
 	setUserControl(true)
 end
+
+-- terra
 map22_npc1=||do
 	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
@@ -2453,6 +2467,8 @@ map22_touch0=||do
 	mapFlagSet(447, true)
 	setUserControl(true)
 end
+
+-- banon #1
 map22_npc8=||do
 	dialog"BANON: Prepared?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
@@ -2496,6 +2512,7 @@ map22_npc8=||do
 	--setUserControl(true)
 end
 
+-- banon #2
 map22_npc21=||do
 	dialog("BANON: We're history if they reach me!\nGood luck!", {async=true})
 end

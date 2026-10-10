@@ -32,7 +32,6 @@ return |stageArgs|do
 			stage.doors = doors
 			local treasures = table()
 			stage.treasures = treasures
-
 			for _,so in ipairs(spawnObjs) do
 				so = table.union({}, so)
 				local cl = so.class
@@ -44,7 +43,8 @@ return |stageArgs|do
 					so.anim = anims[so.animIndex]
 					so.animIndex = nil
 
-					so.dirIndex = getDirFromFF6(so.ff6DirIndex)
+					-- "animated" npcs don't have a dir so just use down
+					so.dirIndex = getDirFromFF6(so.ff6DirIndex or 2)
 					so.ff6DirIndex = nil
 
 					so.walkSpeed = getWalkSpeedFromFF6(so.ff6WalkSpeed)

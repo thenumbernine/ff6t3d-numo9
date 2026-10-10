@@ -1,0 +1,201 @@
+return |env|do setfenv(1, env)
+---------------- map337_ ----------------
+-- Kefka's Tower: Lower Switch Room
+
+-- 337 only
+local _0c1241=||do
+	setMapLayer{layer=1, x=7, y=15, w=1, h=4, data={85, 101, 206, 53}}
+	setMapLayer{layer=2, x=7, y=15, w=1, h=4, data={231, 231, 140, 231}}
+	setMapLayer{layer=1, x=8, y=17, w=1, h=1, data={207}}
+	refreshMapLayerChanges()
+end
+
+-- 337 only
+local _0c125b=||do
+	setMapLayer{layer=1, x=9, y=15, w=1, h=4, data={82, 98, 206, 50}}
+	setMapLayer{layer=2, x=9, y=15, w=1, h=4, data={215, 215, 139, 231}}
+	setMapLayer{layer=1, x=8, y=17, w=1, h=1, data={207}}
+	refreshMapLayerChanges()
+end
+
+-- called by 337 and _0c14cd
+local _0c1229=||do
+	setMapLayer{layer=1, x=7, y=10, w=3, h=2, data={8, 9, 10, 24, 25, 26}}
+	setMapLayer{layer=2, x=7, y=10, w=3, h=2, data={7, 7, 7, 226, 226, 226}}
+	refreshMapLayerChanges()
+end
+
+-- 337 only
+local _0c14cd=||do
+	if mapFlagGet(128) or not mapFlagGet(712) or not mapFlagGet(716) then return end
+	sleep(1/2)
+	_0c1229()
+	playSound(187)
+	objSetVisible(22, false)
+	mapFlagSet(1702, false)
+	mapFlagSet(128, true)
+	if mapFlagGet(116) then return end
+	mapFlagSet(1711, false)
+	mapFlagSet(1714, true)
+	setUserControl(true)
+end
+
+-- 337 only
+local _0c1544=||do
+	dialog"Look out!\nGet outta the way!"
+end
+
+map337_start=||do
+	if mapFlagGet(208) then
+		setMapLayer{layer=1, x=14, y=4, w=1, h=2, data={5, 21}}
+		setMapLayer{layer=2, x=14, y=4, w=1, h=1, data={1}}
+		refreshMapLayerChanges()
+		setMapLayer{layer=1, x=2, y=4, w=1, h=2, data={5, 21}}
+		setMapLayer{layer=2, x=2, y=4, w=1, h=1, data={1}}
+		refreshMapLayerChanges()
+	end
+	if mapFlagGet(99) then
+		_0c1241()
+	end
+	if mapFlagGet(100) then
+		_0c125b()
+	end
+	if mapFlagGet(128) then
+		_0c1229()
+	end
+	return
+end
+
+map337_touch0=||do
+	if mapFlagGet(712) then return end
+	playSound(150)
+	mapFlagSet(712, true)
+	_0c14cd()
+end
+
+map337_touch1=||do
+	if mapFlagGet(716) then return end
+	playSound(150)
+	mapFlagSet(716, true)
+	_0c14cd()
+end
+
+map337_npc6=||do
+	dialog"Locked!"
+end
+
+map337_npc2=||do
+	if mapFlagGet(712) then return _0c1544() end
+	PartySetNotSolid()
+	objSetSolid(18, false)
+	objSetSolid(20, false)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 24, false)
+	end}
+	sleep(1/2)
+	objScript{objIndex=18, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		objMove(objIndex, 2, 1)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		objMove(objIndex, 2, 1)
+	end}
+	playSound(186)
+	objScript{objIndex=18, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 4)
+	end}
+	playSound(187)
+	createObj(20)
+	sortObjects()
+	objSetVisible(20, true)
+	objSetVisible(18, false)
+	mapFlagSet(1706, true)
+	mapFlagSet(1701, false)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+	end}
+	setScreenLocked(true)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 8)
+	end}
+	_0c1241()
+	playSound(187)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 8)
+	end}
+	setScreenLocked(false)
+	PartySetSolid()
+	mapFlagSet(99, true)
+	setUserControl(true)
+end
+
+map337_npc3=||do
+	if mapFlagGet(716) then return _0c1544() end
+	PartySetNotSolid()
+	objSetSolid(19, false)
+	objSetSolid(21, false)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objDisableAnimation(objIndex)
+		objAction(objIndex, 24, false)
+	end}
+	sleep(1/2)
+	objScript{objIndex=19, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		objMove(objIndex, 2, 1)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		objMove(objIndex, 2, 1)
+	end}
+	playSound(186)
+	objScript{objIndex=19, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 3)
+		objMove(objIndex, 2, 4)
+	end}
+	playSound(187)
+	createObj(21)
+	sortObjects()
+	objSetVisible(21, true)
+	objSetVisible(19, false)
+	mapFlagSet(1707, true)
+	mapFlagSet(1703, false)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objEnableAnimation(objIndex)
+	end}
+	setScreenLocked(true)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 2, 8)
+	end}
+	_0c125b()
+	playSound(187)
+	objScript{objIndex=48, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 2)
+		objMove(objIndex, 0, 8)
+	end}
+	setScreenLocked(false)
+	PartySetSolid()
+	mapFlagSet(100, true)
+	setUserControl(true)
+end
+
+map337_touch2=||do
+	if mapFlagGet(208) then return end
+	setMapLayer{layer=1, x=14, y=4, w=1, h=2, data={5, 21}}
+	setMapLayer{layer=2, x=14, y=4, w=1, h=1, data={1}}
+	refreshMapLayerChanges()
+	playSound(187)
+	sleep(1/2)
+	setMapLayer{layer=1, x=2, y=4, w=1, h=2, data={5, 21}}
+	setMapLayer{layer=2, x=2, y=4, w=1, h=1, data={1}}
+	refreshMapLayerChanges()
+	playSound(187)
+	mapFlagSet(208, true)
+end
+
+end	-- setfenv

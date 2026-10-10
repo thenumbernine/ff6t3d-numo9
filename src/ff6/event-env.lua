@@ -89,6 +89,7 @@ scriptStopUserControl = ||do
 		-- reset all our animations before entering into script
 		ent.seq = nil
 		ent.hflip = nil
+		ent.scriptDisabledAnimation = false
 	end
 	-- don't do auto-follow or touch-triggers
 	client.army.disableTouch = true
@@ -117,6 +118,7 @@ scriptStartUserControl = ||do
 		-- reset all our animations before entering into script
 		ent.seq = nil
 		ent.hflip = nil
+		ent.scriptDisabledAnimation = false
 	end
 	-- set the current army to the client's armies so that the touch-triggers register (TODO such a mess...)
 	client.army.disableTouch = nil
@@ -617,17 +619,8 @@ objAction = |objIndex, actionIndex, hflip| do
 	-- TODO hflip versus dirIndex ... and boolean vs nil ...
 	obj.hflip = hflip
 	local seq = 'frame'..actionIndex
-	--[[ run a seq for how long?
-	obj:runAnim(
-		seq,
-		1,	-- how many anim frames?
-		6	-- anim fps?
-	)
-	--]]
-	-- [[ indefinitely?
 	obj.seq = seq
 	for i=1,6 do yield() end
-	--]]
 end
 
 objEnableCollisionEvent = |objIndex, enabled|do
@@ -695,9 +688,19 @@ end
 -- since objMove controls lete river boat
 -- and otherwise you'd see your party walking through the river
 -- object-cmds
-objDisableAnimation = |objIndex|do end
+objDisableAnimation = |objIndex|do
+	print('objDisableAnimation')
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.scriptDisabledAnimation = true
+end
 -- object-cmds
-objEnableAnimation = |objIndex|do end
+objEnableAnimation = |objIndex|do
+	print('objEnableAnimation')
+	local obj = getObj(objIndex)
+	if not obj then return end
+	obj.scriptDisabledAnimation = false
+end
 
 -- TODO how is this different from charSetName?
 objSetName = |objIndex, nameIndex|do
@@ -818,8 +821,10 @@ objSetDir = |objIndex, ff6dir|do
 	-- convert from theirs (clock hand) to mine (graph angle)
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj.seq = nil
-	obj.hflip = nil
+	if not obj.scriptDisabledAnimation then
+		obj.seq = nil
+		obj.hflip = nil
+	end
 	obj.dirIndex = getDirFromFF6(ff6dir)
 end
 
@@ -829,13 +834,17 @@ objMove = |objIndex, ff6dir, dist| do
 	objSetDir(objIndex, ff6dir)
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj.seq = nil
-	obj.hflip = nil
+
+	if not obj.scriptDisabledAnimation then
+		obj.seq = nil
+		obj.hflip = nil
+	end
 	local v = dirForIndex[obj.dirIndex]
 	obj:walkAlongPath(
 		range(0,dist):mapi(
 			|i| obj.standPos + v * i
-		)
+		),
+		obj.seq
 	)
 end
 
@@ -873,34 +882,35 @@ objMoveDiag = |objIndex, moveCmd| do
 --print('objMoveDiag objIndex='..tostring(objIndex)..' moveCmd='..tostring(moveCmd)..'/'..tostring(ff6MoveDiagName[moveCmd]))
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj.seq = nil
-	obj.hflip = nil
+	if not obj.scriptDisabledAnimation then
+		obj.seq = nil
+		obj.hflip = nil
+	end
 	local delta = diags[moveCmd]
-	--[[ doesn't handle diag so ...
-	obj:walkTo((obj.standPos + delta):unpack())
-	--]]
-	-- [[
 	obj:walkAlongPath(table{
 		obj.standPos:clone(),
 		obj.standPos + delta
-	})
-	--]]
+	}, obj.seq)
 end
 
 -- object-cmds
 objJump = |objIndex|do
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj.seq = nil
-	obj.hflip = nil
+	if not obj.scriptDisabledAnimation then
+		obj.seq = nil
+		obj.hflip = nil
+	end
 end
 
 -- object-cmds
 objJumpHigh = |objIndex|do
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj.seq = nil
-	obj.hflip = nil
+	if not obj.scriptDisabledAnimation then
+		obj.seq = nil
+		obj.hflip = nil
+	end
 end
 
 -- event-cmds

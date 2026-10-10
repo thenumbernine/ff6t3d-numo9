@@ -513,50 +513,54 @@ require 'ff6.event.407'(env)	-- Ancient Castle: Exterior
 require 'ff6.event.406'(env)	-- Ancient Castle: Interior
 require 'ff6.event.408'(env)	-- Ancient Castle: Library/Basement
 
---[[ TODO everything beneath this line...
-
 -- kefka's tower
---(no scripts) require 'ff6.event.267'(env)	-- Kefka's Tower: Stairway (Unused)
-require 'ff6.event.287'(env)	-- Kefka's Tower: After Guardian
-require 'ff6.event.291'(env)	-- Kefka's Tower: Guardian's Room
-require 'ff6.event.292'(env)	-- Kefka's Tower: Small Switch Room
-require 'ff6.event.293'(env)	-- Kefka's Tower
-require 'ff6.event.294'(env)	-- Kefka's Tower: Before Gold Dragon
-require 'ff6.event.295'(env)	-- Kefka's Tower: Before Tube Room
-require 'ff6.event.296'(env)	-- Kefka's Tower: Inferno's Room (Upstairs)
-require 'ff6.event.303'(env)	-- Kefka's Tower
-require 'ff6.event.304'(env)	-- Kefka's Tower: Fixed Dice Room
-require 'ff6.event.329'(env)	-- Kefka's Tower
-require 'ff6.event.331'(env)	-- Kefka's Tower: Atma's Room
+	-- party 1 route
+require 'ff6.event.kefkas-tower'(env)
 require 'ff6.event.334'(env)	-- Kefka's Tower: Exterior
-require 'ff6.event.335'(env)	-- Kefka's Tower: Gold Dragon's Room
-require 'ff6.event.336'(env)	-- Kefka's Tower
-require 'ff6.event.337'(env)	-- Kefka's Tower: Lower Switch Room
+require 'ff6.event.303'(env)	-- Kefka's Tower
+-- (no scripts) require 'ff6.event.304'(env)	-- Kefka's Tower: Fixed Dice Room
+require 'ff6.event.292'(env)	-- Kefka's Tower: Small Switch Room
+	-- stuck ... party 2 route
 require 'ff6.event.338'(env)	-- Kefka's Tower: Minerva Room and Tack Star Room
-require 'ff6.event.339'(env)	-- Kefka's Tower
-require 'ff6.event.352'(env)	-- Kefka's Tower: Tube Room
-require 'ff6.event.354'(env)	-- Kefka's Tower: Goddess/Skull Dragon Rooms
-require 'ff6.event.355'(env)	-- Kefka's Tower: Doom/Upper Switch Rooms
+require 'ff6.event.331'(env)	-- Kefka's Tower: Atma's Room
+require 'ff6.event.329'(env)	-- Kefka's Tower
 require 'ff6.event.409'(env)	-- Kefka's Tower: Tube Room
+	-- ... party 1 continues
+-- (no scripts) require 'ff6.event.352'(env)	-- Kefka's Tower: Tube Room
+-- (no scripts) require 'ff6.event.295'(env)	-- Kefka's Tower: Before Tube Room
+require 'ff6.event.337'(env)	-- Kefka's Tower: Lower Switch Room
+	-- ... party 2 continues
+-- (no scripts) require 'ff6.event.294'(env)	-- Kefka's Tower: Before Gold Dragon
+require 'ff6.event.335'(env)	-- Kefka's Tower: Gold Dragon's Room
+require 'ff6.event.354'(env)	-- Kefka's Tower: Goddess/Skull Dragon Rooms
+	-- party 3
+-- (no scripts) require 'ff6.event.339'(env)	-- Kefka's Tower
+-- (no scripts) require 'ff6.event.296'(env)	-- Kefka's Tower: Inferno's Room (Upstairs)
 require 'ff6.event.410'(env)	-- Kefka's Tower: Inferno's Room
+-- (no scripts) require 'ff6.event.293'(env)	-- Kefka's Tower
+	-- all 3 parties
+require 'ff6.event.355'(env)	-- Kefka's Tower: Doom/Upper Switch Rooms
+require 'ff6.event.291'(env)	-- Kefka's Tower: Guardian's Room
 require 'ff6.event.411'(env)	-- Kefka's Tower: Final Switch Room
+require 'ff6.event.287'(env)	-- Kefka's Tower: After Guardian
 require 'ff6.event.412'(env)	-- Kefka's Tower: Behind Poltergeist
+require 'ff6.event.336'(env)	-- Kefka's Tower
 require 'ff6.event.356'(env)	-- Kefka's Tower: Top
 require 'ff6.event.357'(env)	-- Kefka's Tower: Top
+--(no scripts) require 'ff6.event.267'(env)	-- Kefka's Tower: Stairway (Unused)
 
 -- ending
-require 'ff6.event.ending'(env)
-require 'ff6.event.129'(env)	-- Mountaintop (Ending)
-require 'ff6.event.136'(env)	-- Mountain Waterfall (Ending)
-require 'ff6.event.183'(env)	-- Mobliz: Cave 1 (Ending)
-require 'ff6.event.184'(env)	-- Mobliz: Exterior (Ending)
-require 'ff6.event.190'(env)	-- Lete River: Exterior (Ending)
-require 'ff6.event.210'(env)	-- Doma Castle: Exterior (Ending)
-require 'ff6.event.211'(env)	-- Narshe: Cliffs (Ending)
-require 'ff6.event.212'(env)	-- Gogo's Cave: Bridges (Ending)
-require 'ff6.event.213'(env)	-- Crescent Mountain: Interior (Ending)
-require 'ff6.event.268'(env)	-- Magitek Research Facility: Tube Room (Ending)
-require 'ff6.event.302'(env)	-- Thamasa: Exterior (Ending)
+-- (no scripts) require 'ff6.event.129'(env)	-- Mountaintop (Ending)
+-- (no scripts) require 'ff6.event.136'(env)	-- Mountain Waterfall (Ending)
+-- (no scripts) require 'ff6.event.183'(env)	-- Mobliz: Cave 1 (Ending)
+-- (no scripts) require 'ff6.event.184'(env)	-- Mobliz: Exterior (Ending)
+-- (no scripts) require 'ff6.event.190'(env)	-- Lete River: Exterior (Ending)
+-- (no scripts) require 'ff6.event.210'(env)	-- Doma Castle: Exterior (Ending)
+-- (no scripts) require 'ff6.event.211'(env)	-- Narshe: Cliffs (Ending)
+-- (no scripts) require 'ff6.event.212'(env)	-- Gogo's Cave: Bridges (Ending)
+-- (no scripts) require 'ff6.event.213'(env)	-- Crescent Mountain: Interior (Ending)
+-- (no scripts) require 'ff6.event.268'(env)	-- Magitek Research Facility: Tube Room (Ending)
+-- (no scripts) require 'ff6.event.302'(env)	-- Thamasa: Exterior (Ending)
 
 -- (no scripts) require 'ff6.event.275'(env)	-- Unused
 --require 'ff6.event.45'(env)	-- missing
@@ -586,6 +590,5 @@ require 'ff6.event.302'(env)	-- Thamasa: Exterior (Ending)
 --require 'ff6.event.390'(env)	-- missing
 --require 'ff6.event.395'(env)	-- missing
 --require 'ff6.event.414'(env)	-- missing
---]]
 
 return env
