@@ -89,7 +89,7 @@ scriptStopUserControl = ||do
 		-- reset all our animations before entering into script
 		ent.seq = nil
 		ent.hflip = nil
-		ent.scriptDisabledAnimation = false
+		ent.scriptFreezeAnimation = false
 	end
 	-- don't do auto-follow or touch-triggers
 	client.army.disableTouch = true
@@ -118,7 +118,7 @@ scriptStartUserControl = ||do
 		-- reset all our animations before entering into script
 		ent.seq = nil
 		ent.hflip = nil
-		ent.scriptDisabledAnimation = false
+		ent.scriptFreezeAnimation = false
 	end
 	-- set the current army to the client's armies so that the touch-triggers register (TODO such a mess...)
 	client.army.disableTouch = nil
@@ -699,14 +699,17 @@ objDisableAnimation = |objIndex|do
 	print('objDisableAnimation')
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj.scriptDisabledAnimation = true
+	obj.scriptFreezeAnimation = true
+	-- also while we're here, assign the seq to the frame being used for stand if necessary
+	-- TODO walk and jump as well?
+	obj.seq = obj.seq or 'stand'
 end
 -- object-cmds
 objEnableAnimation = |objIndex|do
 	print('objEnableAnimation')
 	local obj = getObj(objIndex)
 	if not obj then return end
-	obj.scriptDisabledAnimation = false
+	obj.scriptFreezeAnimation = false
 end
 
 -- TODO how is this different from charSetName?
@@ -833,7 +836,7 @@ objSetDir = |objIndex, ff6dir|do
 	-- convert from theirs (clock hand) to mine (graph angle)
 	local obj = getObj(objIndex)
 	if not obj then return end
-	if not obj.scriptDisabledAnimation then
+	if not obj.scriptFreezeAnimation then
 		obj.seq = nil
 		obj.hflip = nil
 	end
@@ -847,11 +850,9 @@ objMove = |objIndex, ff6dir, dist| do
 	local obj = getObj(objIndex)
 	if not obj then return end
 
-	if not obj.scriptDisabledAnimation then
+	if not obj.scriptFreezeAnimation then
 		obj.seq = nil
 		obj.hflip = nil
-	else
-		-- find the current frame and fix it as the single-frame seq
 	end
 	local v = dirForIndex[obj.dirIndex]
 	obj:walkAlongPath(
@@ -896,7 +897,7 @@ objMoveDiag = |objIndex, moveCmd| do
 --print('objMoveDiag objIndex='..tostring(objIndex)..' moveCmd='..tostring(moveCmd)..'/'..tostring(ff6MoveDiagName[moveCmd]))
 	local obj = getObj(objIndex)
 	if not obj then return end
-	if not obj.scriptDisabledAnimation then
+	if not obj.scriptFreezeAnimation then
 		obj.seq = nil
 		obj.hflip = nil
 	end
@@ -911,7 +912,7 @@ end
 objJump = |objIndex|do
 	local obj = getObj(objIndex)
 	if not obj then return end
-	if not obj.scriptDisabledAnimation then
+	if not obj.scriptFreezeAnimation then
 		obj.seq = nil
 		obj.hflip = nil
 	end
@@ -921,7 +922,7 @@ end
 objJumpHigh = |objIndex|do
 	local obj = getObj(objIndex)
 	if not obj then return end
-	if not obj.scriptDisabledAnimation then
+	if not obj.scriptFreezeAnimation then
 		obj.seq = nil
 		obj.hflip = nil
 	end

@@ -15,6 +15,7 @@ AutogenStage.initData = |:, args|do
 	-- vec3 to be voxelmap-stage-compat
 	self.size = args!.size -> (|size| vec3(size![1], size![2], 0))
 	self.aux = mapAuxInfo![1+self!.originalIndex]
+	self.drawWrap = args.drawWrap
 	if #self.aux.zAndLayers == 0 then
 		print('!!! WARNING !!! AutogenStage mapIndex='..tostring(self.originalIndex)..' has no layers, nothing will be drawn')
 	end
@@ -87,8 +88,13 @@ AutogenStage.draw = |:, client|do
 	local vx, vy = view.center.x, view.center.y
 	local sx, sy = self.size.x, self.size.y
 
-	local tx = math.round(vx / sx)
-	local ty = math.round(vy / sy)
+	local mindx, mindy = 0, 0
+	local tx, ty = 0, 0
+	if self.drawWrap then
+		mindx, mindy = -1, -1
+		tx = math.round(vx / sx)
+		ty = math.round(vy / sy)
+	end
 
 	-- TODO only wrap for some stages ... world, serpent trench, lete river, leaving figaro castle on chocobo, etc
 
@@ -96,8 +102,8 @@ AutogenStage.draw = |:, client|do
 		local tilemapInfo = aux.layerTilemaps[zAndLayer.layer]
 		if tilemapInfo then
 			local sheetIndex = zAndLayer.sheetOffset + baseSheetIndex
-			for dy=-1,0 do
-				for dx=-1,0 do
+			for dy=mindx,0 do
+				for dx=mindy,0 do
 					matpush()
 					mattrans(
 						(tx + dx) * sx,

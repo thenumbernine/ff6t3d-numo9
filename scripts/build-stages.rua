@@ -292,7 +292,7 @@ these are all outside vs inside flags:
 			--]]
 		else
 			if vehicle ~= 0
-			and n.showRider_or_specialGraphics ~= 0
+			and n.showRider_or_specialGraphics == 0
 			then
 				f:write('\t\t', 'vehicleHideRider = true,\n')
 			end

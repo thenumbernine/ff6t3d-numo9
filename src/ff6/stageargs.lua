@@ -25,6 +25,16 @@ return |stageArgs|do
 		stageArg.makeAutogenTilemaps = true
 		stageArg.voxelmapCullSideFlags = 0
 		stageArg.drawBackground = Stage.drawBackground_black
+
+		-- pick which stages to wrap drawing for
+		stageArg.drawWrap = ({
+			[0] = true,
+			[1] = true,
+			[2] = true,		-- Serpent Trench
+			[56] = true,	-- Figaro Castle: Empty Desert (Figaro Castle excape & Kefka invasion to Narshe)
+			[113] = true,	-- Lete River
+		})[mapIndex]
+
 		stageArg.onload = |stage|do
 			local npcs = table()
 			stage.npcs = npcs
