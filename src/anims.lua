@@ -578,61 +578,61 @@ do
 		name = 'chocobo',
 		frames = {
 			stand_d = {
-				spriteIndex = 0 | (12 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteIndex = 0 | (16 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 4,
 			},
 			walk_d = {
-				spriteIndex = 2 | (12 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteIndex = 2 | (16 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 4,
 			},
 
 			stand_u = {
-				spriteIndex = 4 | (12 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteIndex = 4 | (16 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 4,
 			},
 			walk_u = {
-				spriteIndex = 6 | (12 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteIndex = 6 | (16 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 4,
 			},
 
 			stand_l = {
-				spriteIndex = 0 | (16 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteIndex = 0 | (20 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
 			walk_l_1 = {
-				spriteIndex = 4 | (16 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteIndex = 4 | (20 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
 			walk_l_2 = {
-				spriteIndex = 8 | (16 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteIndex = 8 | (20 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
 
 			-- TODO put in another anim or nah?
 			head_d = {
-				spriteIndex = 10 | (12 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteIndex = 10 | (16 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 2,
 			},
 			head_wark_d = {
-				spriteIndex = 8 | (12 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteIndex = 8 | (16 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 2,
 			},
 			head_eyes_closed_d = {
-				spriteIndex = 8 | (14 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteIndex = 8 | (18 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 2,
 			},
 			tail_u = {
-				spriteIndex = 10 | (14 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteIndex = 10 | (18 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 2,
 				spriteHeight = 2,
 			},

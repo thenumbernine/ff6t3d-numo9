@@ -554,7 +554,6 @@ end
 	end
 	if self.hflip then hflip = not hflip end
 
-	local vehiclehflip
 	local vehicleHideRider
 	local vehiclePaletteOffset
 	local vehiclePaletteIndex = char1PalIndex
@@ -587,9 +586,7 @@ end
 		end
 
 		if anim then
-			local frame
-			frame, vehiclehflip = animGetFrame(anim, self.seq, self.frameIndex, viewRelAngle)
-			if hflip then vehiclehflip = not vehiclehflip end
+			local frame, vehiclehflip = animGetFrame(anim, self.seq, self.frameIndex, viewRelAngle)
 			if frame then
 				poke(ramaddr'paletteBlobIndex', vehiclePaletteIndex)
 				spr(
@@ -659,7 +656,7 @@ end
 	then
 		-- head vs tail?
 		local tail = viewRelAngle >= 180-45 and viewRelAngle <= 180+45
-		local frame, hflip = animGetFrame(anims.chocobo, tail and 'tail_u' or 'head_d', 0, 0)
+		local frame, vehiclehflip = animGetFrame(anims.chocobo, tail and 'tail_u' or 'head_d', 0, 0)
 		if frame then
 			-- TODO bob head or something?
 			mattrans(0, self.chocoboHeadTailOfs, 2e-3)	-- hmm, z-fighting
