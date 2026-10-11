@@ -104,6 +104,7 @@ assert.eq(army.client, client)
 			standPos = vec3(0, 0, -1),
 			hidden = true,
 			anim = anims.blackjack,
+			palette = paletteBlobIndexForName!['generated airship'],
 			army = client.armies![gameState.airshipArmyIndex],
 		}
 		assert.eq(gameState.airship, client.ents[18])

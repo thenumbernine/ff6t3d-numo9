@@ -327,7 +327,7 @@ carbunkl stand1
 shoat stand1
 owzer_1 stand1
 owzer_2 stand1
-blackjack stand1
+mini_blackjack stand1
 figaro_guard_dead stand1
 number_024 stand1
 treasure_chest +stand1
