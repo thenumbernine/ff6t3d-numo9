@@ -47,6 +47,10 @@ local _0af58d=||do	-- _0af58d
 	-- or airship on ground?
 	mapFlagSet(582, false)
 
+	-- here we are setting to vehicle and ending script
+	-- this is probably what actually sets us on the airship
+	-- (I'm trying to find where to refresh the view)
+	-- (Maybe I'll do it upon changemap)
 	setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=1}
 	endScript()
 end

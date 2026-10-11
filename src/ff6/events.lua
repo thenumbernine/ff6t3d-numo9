@@ -233,7 +233,7 @@ require 'ff6.event.209'(env)	-- Jidoor: Owzer's House
 
 -- maybe this goes further down ...
 require 'ff6.event.floating-continent'(env)	-- place before map 10
-require 'ff6.event.blackjack-falcon'(env)	-- place before map 3, 6
+require 'ff6.event.airship'(env)	-- place before map 3, 6
 require 'ff6.event.3'(env)		-- Empty
 
 -- zozo

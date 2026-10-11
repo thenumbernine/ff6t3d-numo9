@@ -427,15 +427,6 @@ Client.update = |:|do
 	local vehicle = ent.vehicle or ent.eventVehicle
 	local inAirship = vehicle == 'airship'
 
-	-- TODO setter?
-	-- do this somewhere else? on boarding airship? not? idk?
-	-- if we leave airship below in this func then it'll reset this var
-	if inAirship then
-		view.tiltUpAngle = 75
-		view.distBase = 8
-		view.altBase = 3
-	end
-
 	local walkSpeed = ent.walkSpeed * dt
 	if self:btn'y' then walkSpeed *= 2 end
 
@@ -539,12 +530,8 @@ Client.update = |:|do
 					e.eventVehicle = nil
 				end
 			end
-			-- align to 90
-			view.destAngle = math.round(view.destAngle / 90) * 90
-			-- set to whatever src/ff6/scene inits it to
-			view.tiltUpAngle = 10
-			view.distBase = 1
-			view.altBase = 8
+			local gameState = require 'ff6.gamestate'
+			gameState.refreshViewForVehicle()
 
 			-- return to airship deck
 			require 'ff6.event-env'.runEvent'AirshipDeck'
@@ -629,15 +616,10 @@ Client.update = |:|do
 					e.eventVehicle = nil
 				end
 			end
-			-- align to 90
-			view.destAngle = math.round(view.destAngle / 90) * 90
-			-- set to whatever src/ff6/scene inits it to
-			view.tiltUpAngle = 10
-			view.distBase = 1
-			view.altBase = 8
+			local gameState = require 'ff6.gamestate'
+			gameState.refreshViewForVehicle()
 
 			-- position the airship wherever the leader is
-			local gameState = require 'ff6.gamestate'
 			gameState.airship.hidden = false
 			gameState.airship:moveToStage(ent.stage, ent.standPos)
 		elseif vehicle == 'chocobo' then	-- or should I let chocobos jump?
@@ -764,21 +746,55 @@ Client.update = |:|do
 		end
 	end
 
+	if inAirship then
+		local dx = 0
+		if self:btn'left' then dx = -1
+		elseif self:btn'right' then dx = 1
+		end
+		local dy = 0
+		if self:btn'up' then dy = -1
+		elseif self:btn'down' then dy = 1
+		end
+		if dx == 0 and dy == 0 then
+			ent.seq = 'back'
+		end
+		if dy < 0 then
+			if dx < 0 then
+				ent.seq = 'ul'
+			elseif dx > 0 then
+				ent.seq = 'ur'
+			else
+				ent.seq = 'u'
+			end
+		elseif dy > 0 then
+			if dx < 0 then
+				ent.seq = 'dl'
+			elseif dx > 0 then
+				ent.seq = 'dr'
+			else
+				ent.seq = 'd'
+			end
+		else
+			if dx < 0 then
+				ent.seq = 'l'
+			elseif dx > 0 then
+				ent.seq = 'r'
+			else
+				ent.seq = 'back'
+			end
+		end
+	end
+
 	-- handle map transitions here
 	-- see if we walked outside the stage
-	if not ent.battle
+	if scene.onClientStep
+	and not ent.battle
 	and (
 		math.floor(ent.lastpos.x) ~= math.floor(ent.pos.x)
 		or math.floor(ent.lastpos.y) ~= math.floor(ent.pos.y)
 		or math.floor(ent.lastpos.z) ~= math.floor(ent.pos.z)
 	) then
-		-- clear this flag every step
-		local gameState = require 'ff6.gamestate'
-		gameState.mapFlagSet(gameState.mapFlagIndex.clearWhenPartySteps, false, true)
-
-		if stage.onClientStep then
-			stage:onClientStep(ent)
-		end
+		scene:onClientStep(self)
 	end
 
 	if not ent.battle

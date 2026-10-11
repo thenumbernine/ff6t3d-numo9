@@ -235,6 +235,7 @@ UnitWindow.refresh = |:|do
 			onSelect = ||do
 				ent.vehicle = nil
 				ent.eventVehicle = nil
+				gameState.refreshViewForVehicle()
 				self:refresh()
 			end,
 		}

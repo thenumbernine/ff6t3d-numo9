@@ -24,11 +24,6 @@ scene.startClient = |:, client, loaded|do
 	assert(client)
 	gameState.client = client
 
-	-- even when the party is nonzero the view will move, so ...
-	client.view.tiltUpAngle = 10
-	client.view.distBase = 1
-	client.view.altBase = 8
-
 	-- defaults:
 	if not loaded then
 
@@ -262,6 +257,7 @@ print('load found & running '..startFuncName)
 	end
 
 	gameState.initStagePalette()
+	gameState.refreshViewForVehicle()
 
 	--[[ init our char palettes for dynamic use too...
 	-- (todo this doesn't work so well with extra npcs like mog in 3way battle etc...)
@@ -304,12 +300,11 @@ scene.update = |:|do
 end
 
 -- TODO just do a drawThread?
+-- nah, I'll have an entity update in here...or should I move that to another function?
 scene.updateClient = |:, client|do
 
 assert.eq(gameState.client, client)
-for _,army in ipairs(gameState.client.armies) do
-	assert.eq(army.client, gameState.client)
-end
+	local army = client.army
 
 	if gameState.view then
 		if client.view.manual then
@@ -324,7 +319,7 @@ end
 				-- because Client will track the army.leader
 				-- sooo ... in-cutscene always set view.manual == false?
 			else
-				leader = client and client.army and client.army.leader
+				leader = client and army and army.leader
 			end
 			if leader then
 				gameState.view:setPos(leader.pos)
@@ -338,11 +333,11 @@ end
 	-- needed for inns to work.
 	-- (but causes terra to step out of bounds in intro...)
 	if eventEnv.eventIsRunning()
-	and not client.army.battle
+	and not army.battle
 	then
 		local leader = gameState.eventGetLeader()
 		if leader then
-			for _,ch in ipairs(client.army.ents) do
+			for _,ch in ipairs(army.ents) do
 				if ch and ch.hidden and ch ~= leader then
 					ch:setPos(leader.pos)
 				end
@@ -358,6 +353,11 @@ end
 			client.view.center.y += math.random() - .5
 		end
 	end
+end
+
+scene.onClientStep = |:,ent|do
+	-- clear this flag every step
+	gameState.mapFlagSet(gameState.mapFlagIndex.clearWhenPartySteps, false, true)
 end
 
 local matpush = require 'numo9.matstack'.push

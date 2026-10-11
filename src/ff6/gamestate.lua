@@ -801,6 +801,44 @@ vehicleNames = {'chocobo', 'magitek', 'raft'}
 -- separate table for setMap w/ args.vehicle
 setMapVehicleNames = {'airship', 'chocobo'}
 
+refreshViewForVehicle=||do
+	if not client then return end
+	local army = client.army
+	if not army then return end
+	local leader = army.leader
+	if not leader then return end	-- load will call set ent effect flags which will cause refresh view, but shortly after it'll assign leader and correctly call this
+	local vehicle = leader.vehicle or leader.eventVehicle
+	local view = client.view
+	if vehicle == 'airship' then
+		view.tiltUpAngle = 75
+		view.distBase = 8
+		view.altBase = 3
+		--[[
+		for _,e in ipairs(army.ents) do
+			if e and e ~= leader then
+				e.hidden = true
+			end
+		end
+		--]]
+	else
+		-- align to 90
+		view.destAngle = math.round(view.destAngle / 90) * 90
+		-- set to whatever src/ff6/scene inits it to
+		view.tiltUpAngle = 10
+		view.distBase = 1
+		view.altBase = 8
+		-- I think I can only do this in a fixed place and trcking previous-to-current-vehicle state
+		-- if I do it here then it messes up the new map position
+		--[[
+		for _,e in ipairs(army.ents) do
+			if e then
+				e.hidden = false
+			end
+		end
+		--]]
+	end
+end
+
 -- defaults:
 parentMapIndex = 0
 parentMapPos = vec2(84, 33)	-- coords in vanilla, i.e. not yet y-flipped
@@ -1050,6 +1088,7 @@ end
 			end
 		end
 		-- but don't clear airship/raft here, because too often in the script it'll set vehicle then setmap (without vehicle)
+		refreshViewForVehicle()
 	end
 
 	if args.showDestName

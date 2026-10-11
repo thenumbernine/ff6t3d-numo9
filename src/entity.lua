@@ -574,6 +574,7 @@ end
 			or 7 << 4
 		local anim
 		if vehicle == 'airship' then
+			vehicleHideRider = true
 			if self.stage and self.stage.originalIndex == 1 then
 				anim = anims.falcon
 			else
@@ -607,8 +608,8 @@ end
 		-- but remember, vehicle is from set-status, and doesn't care about eventVehicle (which is the one that hides the rider)
 		-- in terra's flashback, she has hide-rider set (to draw as the magitek-without-rider next to the fake-npc terra) before entering the terra-and-kefka battle,
 		-- so if you don't do this then she will be hidden inside her magitek if you don't do this condition:
-		if not self.battle then
-			vehicleHideRider = self.vehicleHideRider
+		if not self.battle and self.vehicleHideRider then
+			vehicleHideRider = true
 		end
 	end
 

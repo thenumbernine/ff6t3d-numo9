@@ -292,7 +292,7 @@ map218_npc12=||do
 			fadeOut()
 			sleep(2/60)
 		end}
-		BlackjackManual()	-- blackjack-falcon
+		BlackjackManual()	-- airship
 	else
 		objScript{objIndex=28, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 2)

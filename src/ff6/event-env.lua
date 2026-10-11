@@ -970,6 +970,8 @@ print('objSetVehicle', objIndex, vehicleIndex, showRider)
 	-- is this "show rider" flag, or is this really "objSetVisible" flag?
 	-- is this always 'false' for vehicle==0?
 	obj.vehicleHideRider = not showRider
+
+	gameState.refreshViewForVehicle()
 end
 
 objIncHP=|objIndex, x|do
@@ -1068,6 +1070,7 @@ setEntEffectFlagsInt = |ent,statusFlags|do
 			end
 		end
 	end
+	gameState.refreshViewForVehicle()
 end
 
 -- character commands ... but are all character commands really object commands, that htey can be chars 0-15 and also objs 49-52 ?
@@ -1090,6 +1093,7 @@ print(('objStatusOr(%d, 0x%04x)'):format(objIndex, statusFlags))
 	-- wait is magitek status-8 or is it vehicle-2 ?
 	-- or is it both?
 	-- or is one the sprite and the other the battle command?
+	gameState.refreshViewForVehicle()
 end
 
 objStatusAnd = |objIndex, statusFlags|do
@@ -1106,6 +1110,7 @@ print(('objStatusAnd(%d, 0x%04x)'):format(objIndex, statusFlags))
 			end
 		end
 	end
+	gameState.refreshViewForVehicle()
 end
 
 objStatusXor = |objIndex, statusFlags|do
@@ -1126,6 +1131,9 @@ print(('objStatusXor(%d, 0x%04x)'):format(objIndex, statusFlags))
 			end
 		end
 	end
+
+	-- if this is too often then only do this when magitek status changes
+	gameState.refreshViewForVehicle()
 end
 
 
@@ -1964,6 +1972,7 @@ vehicleScript=|args|do
 	gameState.screenLocked = pushScreenLocked
 	gameState.refreshClientControl()
 
+	-- TODO what about airship tutorial?
 	for _,e in ipairs(gameState.client.army.ents) do
 		if e
 		and (
@@ -1973,6 +1982,7 @@ vehicleScript=|args|do
 			e.eventVehicle = nil
 		end
 	end
+	gameState.refreshViewForVehicle()
 end
 
 -- this should be for setting event-env back when in worldScript or vehicleScript
