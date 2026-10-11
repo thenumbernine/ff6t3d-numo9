@@ -422,11 +422,24 @@ Client.update = |:|do
 		self.stage	-- manual override, only used in ff6.scene so far...
 		or ent.stage
 
+	local view = self.view
+
+	local vehicle = ent.vehicle or ent.eventVehicle
+	local inAirship = vehicle == 'airship'
+
+	-- TODO setter?
+	-- do this somewhere else? on boarding airship? not? idk?
+	-- if we leave airship below in this func then it'll reset this var
+	if inAirship then
+		view.tiltUpAngle = 75
+		view.distBase = 8
+		view.altBase = 3
+	end
+
 	local walkSpeed = ent.walkSpeed * dt
 	if self:btn'y' then walkSpeed *= 2 end
 
 	local walking = false
-	local view = self.view
 	local oldX, oldY, oldZ = ent.pos:unpack()
 	local newX, newY, newZ = oldX, oldY, oldZ
 
@@ -472,38 +485,53 @@ Client.update = |:|do
 	end
 
 	if self:btn'up' then
-		ent.dirIndex = (dirIndexForName.up + math.round(view.destAngle / 90) - 1) & 3
-		local dir = dirForIndex![ent.dirIndex]
-		newX += walkSpeed * dir.x
-		newY += walkSpeed * dir.y
-		walking = true
+		if inAirship then
+			ent.vel.z += dt * 1
+		else
+			ent.dirIndex = (dirIndexForName.up + math.round(view.destAngle / 90) - 1) & 3
+			local dir = dirForIndex![ent.dirIndex]
+			newX += walkSpeed * dir.x
+			newY += walkSpeed * dir.y
+			walking = true
+		end
 	end
 	if self:btn'down' then
-		ent.dirIndex = (dirIndexForName.down + math.round(view.destAngle / 90) - 1) & 3
-		local dir = dirForIndex![ent.dirIndex]
-		newX += walkSpeed * dir.x
-		newY += walkSpeed * dir.y
-		walking = true
+		if inAirship then
+			ent.vel.z -= dt * 1
+		else
+			ent.dirIndex = (dirIndexForName.down + math.round(view.destAngle / 90) - 1) & 3
+			local dir = dirForIndex![ent.dirIndex]
+			newX += walkSpeed * dir.x
+			newY += walkSpeed * dir.y
+			walking = true
+		end
 	end
 	if self:btn'left' then
-		ent.dirIndex = (dirIndexForName.left + math.round(view.destAngle / 90) - 1) & 3
-		local dir = dirForIndex![ent.dirIndex]
-		newX += walkSpeed * dir.x
-		newY += walkSpeed * dir.y
-		walking = true
+		if inAirship then
+			self.view.destAngle += 90 * dt
+		else
+			ent.dirIndex = (dirIndexForName.left + math.round(view.destAngle / 90) - 1) & 3
+			local dir = dirForIndex![ent.dirIndex]
+			newX += walkSpeed * dir.x
+			newY += walkSpeed * dir.y
+			walking = true
+		end
 	end
 	if self:btn'right' then
-		ent.dirIndex = (dirIndexForName.right + math.round(view.destAngle / 90) - 1) & 3
-		local dir = dirForIndex![ent.dirIndex]
-		newX += walkSpeed * dir.x
-		newY += walkSpeed * dir.y
-		walking = true
+		if inAirship then
+			self.view.destAngle -= 90 * dt
+		else
+			ent.dirIndex = (dirIndexForName.right + math.round(view.destAngle / 90) - 1) & 3
+			local dir = dirForIndex![ent.dirIndex]
+			newX += walkSpeed * dir.x
+			newY += walkSpeed * dir.y
+			walking = true
+		end
 	end
 
-	local vehicle = ent.vehicle or ent.eventVehicle
-
 	if self:btnp'x' then
-		if vehicle == 'airship' then
+		if inAirship then
+			-- (same as 'b' at first)
 			-- dismount
 			for _,e in ipairs(army.ents) do
 				if e then
@@ -511,6 +539,13 @@ Client.update = |:|do
 					e.eventVehicle = nil
 				end
 			end
+			-- align to 90
+			view.destAngle = math.round(view.destAngle / 90) * 90
+			-- set to whatever src/ff6/scene inits it to
+			view.tiltUpAngle = 10
+			view.distBase = 1
+			view.altBase = 8
+
 			-- return to airship deck
 			require 'ff6.event-env'.runEvent'AirshipDeck'
 		else
@@ -520,43 +555,63 @@ Client.update = |:|do
 		end
 	end
 
-	if self:btnp'a' then
-		ent.seq = nil
-		local standPos = ent.standPos + dirForIndex![ent.dirIndex]
-		local entsAtPos = stage:entsAtStandPos(standPos:unpack())
-		for _,o in ipairs(entsAtPos) do
-			if not o.removeMe
-			and not (
-				o.scriptDeleted
-				or o.hidden
-				-- army-hidden means 'hide army from menu'
-				-- but its characters right now are the unused ones, who should still be visible on world map
-				-- does that mean you can still talk to them?
-				-- when can't you?
-				-- will the airship help me determine that?
-				--or (o.army and o.army.hidden)
-				-- NOTICE this blocks celes opera, where she's in party #7...
-				-- so instead, only block our own party (i.e. followers)
-				or (o.army == self.army)
-			) then
-				if o.say then
-					walking = false
-					fork(|| do
-						coroutine.yield()
-						self:dialog(o.say)
-					end)
-				elseif o.onAct then
-					--[[ TODO
-					fork seems nice at first but
-					imperial base, map 117, treasure you kick, hit , or leave
-					that is a NPC on top of the treasure
-					and the NPC has to run first
-					- and "leave it" runs an object-script that stalls and turns your party to the side, so that upon next interaction-resolution you are no longer facing to the treasure chest.
-					so to reproduce this we would have to fork *around* the loop-over-all-objects...
-					--]]
-					fork(|| do
-						o:onAct(ent, self)
-					end)
+	if inAirship
+	--or vehicle == 'chocobo'	-- or should I let chocobos jump?
+	then
+		if self:btn'a' then
+			local airshipSpeed = 5 * walkSpeed
+			ent.dirIndex = (dirIndexForName.up + math.round(view.destAngle / 90) - 1) & 3
+			--[[
+			local dir = dirForIndex![ent.dirIndex]
+			newX += airshipSpeed * dir.x
+			newY += airshipSpeed * dir.y
+			--]]
+			-- [[
+			local dir = dirForIndex![ent.dirIndex]
+			newX += airshipSpeed * math.cos(math.rad(view.destAngle))
+			newY += airshipSpeed * math.sin(math.rad(view.destAngle))
+			--]]
+			walking = true
+		end
+	else
+		if self:btnp'a' then
+			ent.seq = nil
+			local standPos = ent.standPos + dirForIndex![ent.dirIndex]
+			local entsAtPos = stage:entsAtStandPos(standPos:unpack())
+			for _,o in ipairs(entsAtPos) do
+				if not o.removeMe
+				and not (
+					o.scriptDeleted
+					or o.hidden
+					-- army-hidden means 'hide army from menu'
+					-- but its characters right now are the unused ones, who should still be visible on world map
+					-- does that mean you can still talk to them?
+					-- when can't you?
+					-- will the airship help me determine that?
+					--or (o.army and o.army.hidden)
+					-- NOTICE this blocks celes opera, where she's in party #7...
+					-- so instead, only block our own party (i.e. followers)
+					or (o.army == self.army)
+				) then
+					if o.say then
+						walking = false
+						fork(|| do
+							coroutine.yield()
+							self:dialog(o.say)
+						end)
+					elseif o.onAct then
+						--[[ TODO
+						fork seems nice at first but
+						imperial base, map 117, treasure you kick, hit , or leave
+						that is a NPC on top of the treasure
+						and the NPC has to run first
+						- and "leave it" runs an object-script that stalls and turns your party to the side, so that upon next interaction-resolution you are no longer facing to the treasure chest.
+						so to reproduce this we would have to fork *around* the loop-over-all-objects...
+						--]]
+						fork(|| do
+							o:onAct(ent, self)
+						end)
+					end
 				end
 			end
 		end
@@ -565,9 +620,8 @@ Client.update = |:|do
 	ent.seq = walking and 'walk' or nil
 
 	if self:btnp'b' then
-		if vehicle == 'airship'
-		or vehicle == 'chocobo'	-- or should I let chocobos jump?
-		then
+		if inAirship then
+			-- (same as 'x' at first)
 			-- dismount all in party
 			for _,e in ipairs(army.ents) do
 				if e then
@@ -575,11 +629,24 @@ Client.update = |:|do
 					e.eventVehicle = nil
 				end
 			end
-			if vehicle == 'airship' then
-				-- position the airship wherever the leader is
-				local gameState = require 'ff6.gamestate'
-				gameState.airship.hidden = false
-				gameState.airship:moveToStage(ent.stage, ent.standPos)
+			-- align to 90
+			view.destAngle = math.round(view.destAngle / 90) * 90
+			-- set to whatever src/ff6/scene inits it to
+			view.tiltUpAngle = 10
+			view.distBase = 1
+			view.altBase = 8
+
+			-- position the airship wherever the leader is
+			local gameState = require 'ff6.gamestate'
+			gameState.airship.hidden = false
+			gameState.airship:moveToStage(ent.stage, ent.standPos)
+		elseif vehicle == 'chocobo' then	-- or should I let chocobos jump?
+			-- dismount all in party
+			for _,e in ipairs(army.ents) do
+				if e then
+					e.vehicle = nil
+					e.eventVehicle = nil
+				end
 			end
 		else
 			if ent.onground then
@@ -649,7 +716,10 @@ Client.update = |:|do
 		ent.onground = false
 	end
 
-	if ent.jumpTime then
+	local flying = inAirship
+	if not flying
+	and ent.jumpTime
+	then
 		local jumpDuration = .0334
 		local jumpAccel = 10 * dt
 		if time() < ent.jumpTime + jumpDuration and self:btn'b' then
@@ -662,10 +732,15 @@ Client.update = |:|do
 
 	-- ok here's me doing falling, just for the client
 	-- TODO this somewhere else and maybe for more things
-	if not ent.onground then
+	if flying or not ent.onground then
 		local grav = -2 * dt
-		ent.vel.z += grav
+		if not flying then
+			ent.vel.z += grav
+		end
 		ent.pos.z += ent.vel.z
+		if flying then
+			ent.vel.z *= .9
+		end
 		newZ = ent.pos.z
 		inewZ = math.floor(ent.pos.z)
 		if ent.pos.z < 0 then

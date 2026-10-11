@@ -410,7 +410,9 @@ Entity.runAnim = |:, seq, durationInFrames, animFPS| do
 end
 
 
-local vehiclePalette = paletteBlobIndexForName!['Characters #1']
+-- pal 0x70 is magitek & chocobo, pal 0xb0 is raft
+local char1PalIndex = paletteBlobIndexForName!['Characters #1']
+local airshipPalIndex = paletteBlobIndexForName!['generated airship']
 
 Entity.vehicleYOfs = {
 	0,
@@ -550,9 +552,12 @@ end
 		spriteWidth = frame.spriteWidth
 		spriteHeight = frame.spriteHeight
 	end
+	if self.hflip then hflip = not hflip end
 
+	local vehiclehflip
 	local vehicleHideRider
 	local vehiclePaletteOffset
+	local vehiclePaletteIndex = char1PalIndex
 	local vofs = 0
 	if vehicle then
 		if vehicle == 'magitek' then
@@ -567,17 +572,31 @@ end
 		vehiclePaletteOffset = raft
 			and 11 << 4
 			or 7 << 4
-		local anim = anims[vehicle] -- TODO warn if missing?
+		local anim
+		if vehicle == 'airship' then
+			if self.stage and self.stage.originalIndex == 1 then
+				anim = anims.falcon
+			else
+				anim = anims.blackjack
+			end
+			vehiclePaletteIndex = airshipPalIndex
+			vehiclePaletteOffset = 0
+		else
+			anim = anims[vehicle]
+		end
+
 		if anim then
-			local frame, hflip = animGetFrame(anim, self.seq, self.frameIndex, viewRelAngle)
+			local frame
+			frame, vehiclehflip = animGetFrame(anim, self.seq, self.frameIndex, viewRelAngle)
+			if hflip then vehiclehflip = not vehiclehflip end
 			if frame then
-				poke(ramaddr'paletteBlobIndex', vehiclePalette)
+				poke(ramaddr'paletteBlobIndex', vehiclePaletteIndex)
 				spr(
 					frame.spriteIndex,	-- spriteIndex
 					self.spriteScale.x * 4 * frame.spriteWidth / 16,	-- screenX, screenY
 					-self.spriteScale.y * 8 * frame.spriteHeight / 16,
 					frame.spriteWidth, frame.spriteHeight,				-- tilesWide, tilesHigh
-					hflip and 1 or 0,									-- orientation2D
+					vehiclehflip and 1 or 0,									-- orientation2D
 					-self.spriteScale.x / 16, self.spriteScale.y / 16,	-- scaleX, scaleY
 					vehiclePaletteOffset
 				)
@@ -595,7 +614,6 @@ end
 
 	if spriteIndex then
 		if not vehicleHideRider then
-			if self.hflip then hflip = not hflip end
 			poke(ramaddr'paletteBlobIndex', self.palette or 0)
 			-- left should be left
 			-- but because i flipped the coordinate system from left-hand to right-hand
@@ -644,13 +662,13 @@ end
 		if frame then
 			-- TODO bob head or something?
 			mattrans(0, self.chocoboHeadTailOfs, 2e-3)	-- hmm, z-fighting
-			poke(ramaddr'paletteBlobIndex', vehiclePalette)
+			poke(ramaddr'paletteBlobIndex', vehiclePaletteIndex)
 			spr(
 				frame.spriteIndex,	-- spriteIndex
 				self.spriteScale.x * 4 * frame.spriteWidth / 16,	-- screenX, screenY
 				-self.spriteScale.y * 8 * frame.spriteHeight / 16,
 				frame.spriteWidth, frame.spriteHeight,				-- tilesWide, tilesHigh
-				hflip and 1 or 0,									-- orientation2D
+				vehiclehflip and 1 or 0,									-- orientation2D
 				-self.spriteScale.x / 16, self.spriteScale.y / 16,	-- scaleX, scaleY
 				vehiclePaletteOffset
 			)
