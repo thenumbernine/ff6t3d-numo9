@@ -104,10 +104,10 @@ do
 	makePaletteSets(
 		game,
 		tmpDir,
-		game.setzerAirshipPalette,
+		game.blackjackPalette,
 		(
-			ffi.sizeof(game.setzerAirshipPalette)
-			+ ffi.sizeof(game.darylAirshipPalette)
+			ffi.sizeof(game.blackjackPalette)
+			+ ffi.sizeof(game.falconPalette)
 		) / ffi.sizeof(game.RGBA5551),
 		|index| 0xf & index == 0
 	)

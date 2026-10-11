@@ -535,23 +535,23 @@ do
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
-			stand_l = {
+			walk_l_1 = {
 				spriteIndex = 0 | (8 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
-			walk_l_1 = {
+			walk_l_2 = {
 				spriteIndex = 4 | (8 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
-			walk_l_2 = {
+			walk_l_3 = {
 				spriteIndex = 8 | (8 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
-			walk_l_3 = {
-				spriteIndex = 12 | (8 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+			stand_l = {
+				spriteIndex = 0 | (12 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
@@ -666,13 +666,13 @@ do
 		name = 'raft',
 		frames = {
 			stand_d = {
-				spriteIndex = 12 | (0 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteIndex = 4 | (12 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
 
 			stand_l = {
-				spriteIndex = 12 | (4 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
+				spriteIndex = 8 | (12 << 5) | (sheetBlobIndexForName!['Vehicles'] << 10),
 				spriteWidth = 4,
 				spriteHeight = 4,
 			},
@@ -684,6 +684,94 @@ do
 		},
 	}
 	anim.frame0 = anim.frames!.stand_d
+	anim.seq0 = anim.seqs!.stand
+	table.insert(anims, anim)
+end
+
+do
+	local anim = {
+		name = 'blackjack',
+		frames = {
+			side1 = {spriteIndex = 0 | (24 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 5, spriteHeight = 3},
+			side2 = {spriteIndex = 5 | (24 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 5, spriteHeight = 3},
+			back1 = {spriteIndex = 12 | (0 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			back2 = {spriteIndex = 15 | (0 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			l1 = {spriteIndex = 18 | (0 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			l2 = {spriteIndex = 21 | (0 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			r1 = {spriteIndex = 24 | (0 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			r2 = {spriteIndex = 27 | (0 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			u1 = {spriteIndex = 12 | (4 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			u2 = {spriteIndex = 15 | (4 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			ul1 = {spriteIndex = 18 | (4 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			ul2 = {spriteIndex = 21 | (4 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			ur1 = {spriteIndex = 24 | (4 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			ur2 = {spriteIndex = 27 | (4 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			d1 = {spriteIndex = 12 | (8 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			d2 = {spriteIndex = 15 | (8 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			dl1 = {spriteIndex = 18 | (8 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			dl2 = {spriteIndex = 21 | (8 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			dr1 = {spriteIndex = 24 | (8 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			dr2 = {spriteIndex = 27 | (8 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},	
+		},
+		seqs = {
+			stand = {SeqFrame'side1'},
+			side = {SeqFrame'side1', SeqFrame'side2'},
+			back = {SeqFrame'back1', SeqFrame'back2'},
+			l = {SeqFrame'l1', SeqFrame'l2'},
+			r = {SeqFrame'r1', SeqFrame'r2'},
+			u = {SeqFrame'u1', SeqFrame'u2'},
+			ul = {SeqFrame'ul1', SeqFrame'ul2'},
+			ur = {SeqFrame'ur1', SeqFrame'ur2'},
+			d = {SeqFrame'd1', SeqFrame'd2'},
+			dl = {SeqFrame'dl1', SeqFrame'dl2'},
+			dr = {SeqFrame'dr1', SeqFrame'dr2'},
+		},
+	}
+	anim.frame0 = anim.frames!.side1
+	anim.seq0 = anim.seqs!.stand
+	table.insert(anims, anim)
+end
+
+do
+	local anim = {
+		name = 'falcon',
+		frames = {
+			side1 = {spriteIndex = 0 | (27 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 5, spriteHeight = 3},
+			side2 = {spriteIndex = 5 | (27 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 5, spriteHeight = 3},
+			back1 = {spriteIndex = 12 | (12 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			back2 = {spriteIndex = 15 | (12 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			l1 = {spriteIndex = 18 | (12 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			l2 = {spriteIndex = 21 | (12 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			r1 = {spriteIndex = 24 | (12 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			r2 = {spriteIndex = 27 | (12 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			u1 = {spriteIndex = 12 | (16 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			u2 = {spriteIndex = 15 | (16 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			ul1 = {spriteIndex = 18 | (16 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			ul2 = {spriteIndex = 21 | (16 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			ur1 = {spriteIndex = 24 | (16 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			ur2 = {spriteIndex = 27 | (16 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			d1 = {spriteIndex = 12 | (20 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			d2 = {spriteIndex = 15 | (20 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			dl1 = {spriteIndex = 18 | (20 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			dl2 = {spriteIndex = 21 | (20 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			dr1 = {spriteIndex = 24 | (20 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},
+			dr2 = {spriteIndex = 27 | (20 << 5) | (sheetBlobIndexForName!.Vehicles << 10), spriteWidth = 3, spriteHeight = 4},	
+		},
+		seqs = {
+			stand = {SeqFrame'side1'},
+			side = {SeqFrame'side1', SeqFrame'side2'},
+			back = {SeqFrame'back1', SeqFrame'back2'},
+			l = {SeqFrame'l1', SeqFrame'l2'},
+			r = {SeqFrame'r1', SeqFrame'r2'},
+			u = {SeqFrame'u1', SeqFrame'u2'},
+			ul = {SeqFrame'ul1', SeqFrame'ul2'},
+			ur = {SeqFrame'ur1', SeqFrame'ur2'},
+			d = {SeqFrame'd1', SeqFrame'd2'},
+			dl = {SeqFrame'dl1', SeqFrame'dl2'},
+			dr = {SeqFrame'dr1', SeqFrame'dr2'},
+		},
+	}
+	anim.frame0 = anim.frames!.side1
 	anim.seq0 = anim.seqs!.stand
 	table.insert(anims, anim)
 end

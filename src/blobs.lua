@@ -163,7 +163,7 @@ local sheetBlobNameForIndex = {
 	'World of Ruin',		-- 32 ... identical to generated map sheet 1 but I reserve the right to add things to it
 
 	'Narshe Indoors',		-- 33
-	'Vehicles',				-- 34 .. chocobo, magitek, raft ... copied from ff6lib's run-vehicle-gfx.lua / vehicle-sheet.png
+	'Vehicles',				-- 34 .. chocobo, magitek, raft, airship ... copied from ff6lib's run-vehicle-sheet.lua to produce its worldgfx/vehicle-sheet.png
 	'Narshe Cliff Background',	-- 35
 	'Narshe Mines',			-- 36
 	'Narshe Animations',	-- 37	steam, smoke, gears
