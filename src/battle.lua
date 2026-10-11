@@ -367,18 +367,20 @@ Battle.endBattle = |:|do
 	self.currentEnt = nil
 	self.done = true
 
+	local armies = table(self.armies)
+
 	-- removes .battle from ents
-	for _,ent in ipairs(self.ents) do
+	for _,ent in ipairs(table(self.ents)) do
 		ent:endBattle()
 	end
 	-- removes .battle from armies
-	for _,army in ipairs(self.armies) do
+	for _,army in ipairs(armies) do
 		army:endBattle(self)
 	end
 
 	-- remove monsters after battle
 	local Client = require 'client'
-	for _,army in ipairs(self.armies) do
+	for _,army in ipairs(armies) do
 		-- delete ents of all non-player armies
 		if not Client:isa(army.client) then
 			while #army.ents > 0 do

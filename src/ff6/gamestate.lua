@@ -813,13 +813,14 @@ refreshViewForVehicle=||do
 		view.tiltUpAngle = 75
 		view.distBase = 8
 		view.altBase = 3
-		--[[
-		for _,e in ipairs(army.ents) do
-			if e and e ~= leader then
-				e.hidden = true
+		-- but this won't help because the party gets revealed somewhere else
+		if not require 'ff6.event-env'.eventIsRunning() then
+			for _,e in ipairs(army.ents) do
+				if e and e ~= leader then
+					e.hidden = true
+				end
 			end
 		end
-		--]]
 	else
 		-- align to 90
 		view.destAngle = math.round(view.destAngle / 90) * 90
@@ -829,13 +830,14 @@ refreshViewForVehicle=||do
 		view.altBase = 8
 		-- I think I can only do this in a fixed place and trcking previous-to-current-vehicle state
 		-- if I do it here then it messes up the new map position
-		--[[
-		for _,e in ipairs(army.ents) do
-			if e then
-				e.hidden = false
+		-- then again, it seems like an intermittant bug regardless of this
+		if not require 'ff6.event-env'.eventIsRunning() then
+			for _,e in ipairs(army.ents) do
+				if e then
+					e.hidden = false
+				end
 			end
 		end
-		--]]
 	end
 end
 
@@ -1072,7 +1074,9 @@ end
 	--]]
 	--client.army.leader.hidden = false
 	local leader = eventGetLeader()
-	if leader then leader.hidden = false end
+	if args.entrance then
+		if leader then leader.hidden = false end
+	end
 	-- un-delete also?
 	-- should this also be for setStandPos above?
 	-- shadow's dreams says maybe you shouldn't reveal ...

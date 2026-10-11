@@ -1173,22 +1173,19 @@ setMapLayer = |args|do
 		args!.layer, args!.x, args!.y, args!.w, args!.h, args!.data
 print('setMapLayer', layer, x, y, w, h)
 	local stage = gameState.client.stage
-	for _,layerAux in ipairs(stage.aux) do
-		if layerAux.layer == layer then
-			local di = 1
-			for j=0,h-1 do
-				for i=0,w-1 do
-					local d = data[di]
-					di += 1
-					tset(
-						layerAux.tilemap,
-						layerAux.tilemapOfsX + x + i,
-						layerAux.tilemapOfsY + y + j,
-						((d & 0xf) << 1)
-						| ((d & 0xf0) << 2)
-					)
-				end
-			end
+	local tilemapInfo = stage.aux.layerTilemaps[layer]
+	local di = 1
+	for j=0,h-1 do
+		for i=0,w-1 do
+			local d = data[di]
+			di += 1
+			tset(
+				tilemapInfo.tilemap,
+				tilemapInfo.tilemapOfsX + x + i,
+				tilemapInfo.tilemapOfsY + y + j,
+				((d & 0xf) << 1)
+				| ((d & 0xf0) << 2)
+			)
 		end
 	end
 end

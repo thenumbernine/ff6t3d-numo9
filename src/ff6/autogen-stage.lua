@@ -65,8 +65,11 @@ AutogenStage.zOffset = -.2	-- any higher and it hides the debug tiles
 AutogenStage.zScale = 1/16
 --]]
 --[[ some depth effect
-AutogenStage.zOffset = -1
-AutogenStage.zScale = 1
+-- ... any smaller than 1/4 and the billboard npc sprites poke through the ceiling.
+-- ... any larger and the parallel becomes obnoxious
+-- nah it hides some npcs sometimes, like in cave to sealed gate
+AutogenStage.zOffset = -1/4
+AutogenStage.zScale = 1/4
 --]]
 AutogenStage.draw = |:, client|do
 	local aux = self.aux
