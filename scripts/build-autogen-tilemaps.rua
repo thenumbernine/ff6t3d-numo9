@@ -10,19 +10,31 @@ local vector = require 'stl.vector-lua'
 local Image = require 'image'
 
 -- load ROM relative to exec path
-local infn = assert(..., "expected ROM filename")
-local game = require 'ff6'((assert(path(infn):read())))
+local game
+local infn = ...
+if infn then
+	infn = path(infn)
+	assert(infn:exists(), "failed to find "..infn)
+	game = require 'ff6'((assert(path(infn):read())))
+end
 
 -- then chdir to the script's location
 path(arg[0]):getdir():cd()
+
+assert.eq(not infn, not game)
+if not infn then
+	infn = path'../../../ff6/ff3usa.sfc'
+	assert(infn:exists(), "failed to find default file "..infn)
+	game = require 'ff6'((assert(infn:read())))
+end
 
 -- then add numo9s location to the requires...
 package.path ..= ';../../?.lua'
 local BlobVoxelMap = require 'numo9.blob.voxelmap'
 local Voxel = ffi.typeof'Voxel'
 
-local prelimDir = path'prelim-voxelmaps'
-prelimDir:mkdir(true)
+local outDir = path'autogen-tilemaps'
+outDir:mkdir(true)
 
 -- convert from 4-bit xy ff6 16x16 tilemap index to numo9 5-bit xy 8x8 tilemap index
 local tile44to55 = |index| (
@@ -54,7 +66,7 @@ local dataBlobForTileProps = {}
 
 -- lines to output to a file, for pasting into src/blobs.lua
 -- just says "	'generated map sheet # gfxs # # # #',	-- sheet#"
-local sheetDescFile = assert(prelimDir'sheetdescs.txt':open'w')
+local sheetDescFile = assert(outDir'sheetdescs.txt':open'w')
 sheetDescFile:write[[
 paste into src/blobs.lua, within sheetBlobNameForIndex[], at generated with scripts/build-prelim-tilemap.rua area
 
@@ -114,8 +126,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	-- used for building tilesheet
 	local gfxDatas = range(4):mapi(|i| mapInfo.gfxs[i]?.data)
 	-- using non-animation gfx layer 3 for now
-	local gfxLayer3Data = mapInfo.gfxLayer3?.data
-	local gfxLayer3Ofs = 0x40
+	local gfxLayer3BaseData = mapInfo.gfxLayer3?.data
 	-- identifier for sheet cache
 	local gfxLayer3Index = map.gfxLayer3
 
@@ -127,8 +138,8 @@ for mapIndex=0,game.countof(game.maps)-1 do
 		worldInfo
 		-- world maps: remove all but layer 1's
 		and table.filteri(mapInfo!.zAndLayers, |v| v[1] == 0 and v[2] == 1)
-		-- remove layer-3's
-		or table.filteri(mapInfo!.zAndLayers, |v| v[2] ~= 3)
+		-- keep orig
+		or mapInfo!.zAndLayers
 
 	mapAuxInfo[1+mapIndex].zAndLayers = table()	-- z and layers info
 
@@ -137,32 +148,51 @@ for mapIndex=0,game.countof(game.maps)-1 do
 		local zIndex, layerIndex = table.unpack(zAndLayer)
 		local animIndex = map.animatedLayers1And2
 		-- unique tilesheet: {map.tileset#, map.gfx1, map.gfx2, map.gfx3, map.gfx4}
-		local tilesetIndex = tonumber(map['tileset'..layerIndex])
+		local tilesetIndex = layerIndex < 3 and tonumber(map['tileset'..layerIndex])
 		local tileSheetKey = worldInfo
 			and 'worldmap_'..mapIndex
-			or tilesetIndex..'_'..zIndex..'_'..mapInfo!.gfxIndexes:mapi(tostring):concat'_'
+			or (tilesetIndex and tilesetIndex..'_'
+				or layerIndex == 3 and 'layer3'
+				or ''
+			)
+				..zIndex..'_'..mapInfo!.gfxIndexes:mapi(tostring):concat'_'
 				..'_'..gfxLayer3Index
 				..'_'..animIndex
 		local tileSheetCacheEntry = tileSheetCache[tileSheetKey]
 		if not tileSheetCacheEntry then
-			-- save with the first palette
-			-- (TODO count palette usage and save with most prevalent palette?)
-			--local paletteIndex = tonumber(map.palette)
-			--local palette = require 'ff6.graphics'.makePalette(game, game.mapPalettes + paletteIndex, 4, 16*8)
-			-- but this fails on world maps so...
-			local palette = mapInfo!.palette
-
 			-- use animations
--- unique: map.animatedLayers1And2
-			local frameIndex = 0
+			local animFrameIndex = 0
+
+			local gfxLayer3AnimData, animLayer3Props
+
+			if layerIndex == 3
+			and map.animatedLayer3 ~= 0
+			then
+				local index = map.animatedLayer3-1
+				local offset = game.mapAnimGraphicsLayer3Ofs[index]:value()
+				local nextOffset = game.mapAnimGraphicsLayer3Ofs[index+1]:value()
+				local addr = offset + ffi.offsetof(game.Game, 'mapAnimGraphicsLayer3')
+				local size = nextOffset - offset
+				gfxLayer3AnimData = game.getMapTileGraphicsLayer3ForAddr(addr, size, index, offset).data
+				animLayer3Props = game.mapAnimPropsLayer3 + index
+			end
+
+			local gfxLayer3Data = gfxLayer3BaseData
+			local gfxLayer3Ofs = 0x40
+			if animLayer3Props then
+				local ofs = animLayer3Props.frames.s[animFrameIndex]
+				gfxLayer3Data = gfxLayer3AnimData:sub(ofs+1, ofs+animLayer3Props.size)
+				gfxLayer3Ofs = 0
+			end
+
 			local startOffset = game.mapAnimPropOfs[animIndex]
 			assert.eq(startOffset % ffi.sizeof(game.MapAnimProps), 0)
 			local startIndex = startOffset / ffi.sizeof(game.MapAnimProps)
-			local count = 32
 
+			local count = 32
 			gfxDatas[5] = range(0,count-1):mapi(function(i)
 				local p = game.mapAnimProps[startIndex + i]
-				return ffi.string(game.mapAnimGraphics + p.frames.s[frameIndex], 0x80)
+				return ffi.string(game.mapAnimGraphics + p.frames.s[animFrameIndex], 0x80)
 			end):concat()
 
 			-- size-in-tiles
@@ -182,6 +212,14 @@ for mapIndex=0,game.countof(game.maps)-1 do
 							worldInfo.tilesetdata,
 							worldInfo.gfxdata
 						)
+					elseif layerIndex == 3 then
+						game.layer3drawtile16x16(
+							sheetImg,
+							x0, y0,
+							tile16x16Index,
+							gfxLayer3Data,
+							gfxLayer3Ofs
+						)
 					else
 						-- TODO ... need gfx layer3 index for truly unique sheets
 						-- otherwise mt kolts bridge wont show
@@ -200,8 +238,8 @@ for mapIndex=0,game.countof(game.maps)-1 do
 				end
 			end
 
-			sheetImg.palette = palette
-			sheetImg:save(prelimDir('sheet'..numsuffix(sheetIndex)..'.png'))
+			sheetImg.palette = mapInfo!.palette
+			sheetImg:save(outDir('sheet'..numsuffix(sheetIndex)..'.png'))
 			tileSheetCacheEntry = {
 				img = sheetImg,
 				sheetIndex = sheetIndex,
@@ -260,7 +298,7 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 			-- tilePropsPtr[tileIndex].battleBg is 3 bits and is mapped to the 2-bits of terrain type as:
 			--terrainForBg[bg] = {0, 1, 2, 1, 0, 3, veldt, WoR ocean}
 			local tilePropsPtr = ffi.cast('uint16_t*', mapInfo.tilePropsData)
-			prelimDir('data'..tilePropsDataIndex..'.bin'):write(ffi.string(tilePropsPtr, 256*2))
+			outDir('data'..tilePropsDataIndex..'.bin'):write(ffi.string(tilePropsPtr, 256*2))
 			dataBlobForTileProps[tilePropsKey] = tilePropsDataIndex
 			dataIndex += 1
 		end
@@ -268,10 +306,7 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 	end
 
 	mapAuxInfo[1+mapIndex].layerTilemaps = table()
-	for layerIndex=1,2 do
-		assert.le(1, layerIndex)
-		assert.le(layerIndex, 2)
-
+	for layerIndex=1,3 do
 		local layout = mapInfo.layouts[layerIndex]
 		local layoutData = layout and layout.data
 		if not layoutData then
@@ -342,18 +377,18 @@ keys: sheets = per-ff6-layer which tile sheet to use
 		sheet = sheet blob #
 		tilemap = tilemap blob #
 --]]
-return ]=]..tolua(mapAuxInfo))
+return ]=]..tolua(mapAuxInfo)..'\n')
 
 -- from sheet index to vanilla desc: tileset, gfx1-4
 sheetDescFile:close()
 
-local tilemapDescFile = assert(prelimDir'tilemapdescs.txt':open'w')
+local tilemapDescFile = assert(outDir'tilemapdescs.txt':open'w')
 tilemapDescFile:write[[
 paste into src/blobs.lua, within tilemapBlobNameForIndex[], at generated with scripts/build-prelim-tilemap.rua area
 
 ]]
 for i,entry in ipairs(tilemapImgCache) do
-	entry.img:save(prelimDir('tilemap'..numsuffix(i-1)..'.png'))
+	entry.img:save(outDir('tilemap'..numsuffix(i-1)..'.png'))
 	tilemapDescFile:write("\t'generated tilemap #"..(i-1).."',\n")
 end
 tilemapDescFile:close()

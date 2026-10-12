@@ -1870,7 +1870,11 @@ showPyramidObject = |arg|print('showPyramidObject', arg)
 hidePyramidObject = ||print'hidePyramidObject'
 
 -- world-cmds
-changeToShip = ||print'changeToShip'
+changeToShip = ||do
+	print'changeToShip'
+	-- TODO draw ship sprite instead of player.  use vehicle=ship maybe?  then reset upon stage-change.
+end
+
 figaroSubmerge = ||do
 	print'figaroSubmerge'
 	sleep(1)

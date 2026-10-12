@@ -27,8 +27,8 @@ local tile44to55 = |index| (
 	| ((0xf0 & index) << 2)
 )
 
-local prelimDir = path'prelim-voxelmaps'
-prelimDir:mkdir(true)
+local outDir = path'autogen-voxelmaps'
+outDir:mkdir(true)
 
 local voxelmapIndex = 27
 local nextSheetIndex = 35
@@ -64,8 +64,8 @@ for mapIndex=0,game.countof(game.maps)-1 do
 		local tilePropsPtr = ffi.cast('uint16_t*', mapInfo!.tilePropsData)
 		-- then tilePropsPtr[tileIndex].battleBg is 3 bits and is mapped to the 2-bits of terrain type as:
 		--terrainForBg[bg] = {0, 1, 2, 1, 0, 3, veldt, WoR ocean}
-		prelimDir('map'..mapIndex..'_layout.u8'):write(ffi.string(layoutptr, 256*256))
-		prelimDir('map'..mapIndex..'_tileprops.u16'):write(ffi.string(tilePropsPtr, 256*2))
+		outDir('map'..mapIndex..'_layout.u8'):write(ffi.string(layoutptr, 256*256))
+		outDir('map'..mapIndex..'_tileprops.u16'):write(ffi.string(tilePropsPtr, 256*2))
 	end
 	--]]
 
@@ -205,7 +205,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 				end
 			end
 		end
-		prelimDir('voxelmap'..voxelmapIndex..'.vox'):write(voxelmap:toBinStr())
+		outDir('voxelmap'..voxelmapIndex..'.vox'):write(voxelmap:toBinStr())
 	end
 
 	if uniqueTileCount > 16*16 then
@@ -214,12 +214,12 @@ for mapIndex=0,game.countof(game.maps)-1 do
 
 	-- [=[
 	sheetImg.palette = mapInfo.palette
-	local sheetPath = prelimDir/('sheet'..nextSheetIndex..'.png')
+	local sheetPath = outDir/('sheet'..nextSheetIndex..'.png')
 	sheetImg:save(sheetPath)
 	nextSheetIndex += 1
 	--[==[ don't run this again, its way too slow, instead just code the routein in here, or whtever the ff6.graphics has.
 	-- now that it's saved, make a palette out of it
-	local palettePath = prelimDir/('palette'..paletteFileIndex..'.png')
+	local palettePath = outDir/('palette'..paletteFileIndex..'.png')
 	assert(os.execute('../../extra-scripts/savepal.rua '..sheetPath:escape()..' '..palettePath:escape()))
 	paletteFileIndex += 1
 	--]==]
@@ -236,7 +236,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 		nextSheetIndex += 1
 
 		sheetImg.palette = mapInfo.palette
-		sheetImg:save(prelimDir/('sheet'..sheetIndex..'.png'))
+		sheetImg:save(outDir/('sheet'..sheetIndex..'.png'))
 		nextSheetIndex += 1
 	end
 	print('map '..mapIndex..' uses sheet '..sheetIndex)
@@ -289,7 +289,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 			end
 		end
 		img.palette = mapInfo.palette
-		img:save(prelimDir/('sheet'..sheetIndex..'.png'))
+		img:save(outDir/('sheet'..sheetIndex..'.png'))
 	end
 	print('map '..mapIndex..' uses sheet '..sheetIndex)
 	--]=]
