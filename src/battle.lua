@@ -1571,8 +1571,8 @@ print('Battle.stealFrom client equipField', equipField, 'item', item?.name)
 		-- also TODO that popup shouldnt block the battle
 		self:tellAllClients('stole '..item.name..'!')
 	else
-print('Battle.stealFrom target had no items!')
-		self:tellAllClients("enemy had no items!")
+print("Battle.stealFrom couldn't steal!")
+		self:tellAllClients("couldn't steal!")
 	end
 
 	-- and say something too

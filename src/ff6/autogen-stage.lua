@@ -61,7 +61,7 @@ AutogenStage.buildCanStands=|:|do
 end
 
 -- [[ relatively flat
-AutogenStage.zOffset = -.2	-- any higher and it hides the debug tiles
+AutogenStage.zOffset = -.3	-- any higher and it hides the debug tiles ... lowered to -.3 for falling-off-airship fight-with-airforce battle
 AutogenStage.zScale = 1/16
 --]]
 --[[ some depth effect
