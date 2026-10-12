@@ -81,7 +81,7 @@ scriptStopUserControl = ||do
 	local client = gameState!.client
 	-- on start thread
 	gameState.userControl = false
-	--client.view.manual = true
+	client.view.manual = true
 	gameState.refreshClientControl()
 	for _,ent in ipairs(client.ents) do
 		-- reset walk speed ...
@@ -103,9 +103,9 @@ scriptStartUserControl = ||do
 	client.canTurnCamera = true
 	client.canControlLeader = true
 	--- have view follow party
-	client.view.manual = false
 	--]]
 	-- [[
+	client.view.manual = false
 	-- should ending script always restore control?
 	gameState.userControl = true
 	-- should it always restore view to follow player?

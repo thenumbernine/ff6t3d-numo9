@@ -623,7 +623,9 @@ refreshClientControl = ||do
 	-- and not screenLocked
 	client.canTurnCamera = userControl
 	client.canControlLeader = userControl
-	client.view.manual = screenLocked
+	-- I'm starting to think manual should always be true during cutscenes...
+	-- and screenLocked should determine whether we follow the view or the event-leader
+	--client.view.manual = screenLocked
 end
 
 

@@ -126,24 +126,7 @@ assert.eq(army.client, client)
 --]=]
 
 --[[ map flags set from gamestart to first save point:
-
-21:3
-25:0
-25:1
-25:2
-25:3
-26:0
-26:1
-26:3
-36:5
-37:7
-38:1
-3c:3
-5c:0
-5c:0
-5e:0
-5d:6
-5d:7
+21:3 25:0 25:1 25:2 25:3 26:0 26:1 26:3 36:5 37:7 38:1 3c:3 5c:0 5c:0 5e:0 5d:6 5d:7
 ... offset 0x36 bits 2 & 6 (0x44) were also set in the first save point, who sets them... i.e. flags 434 and 438 ... and they are never set in the game script ...
 ... now 434 is party-facing-down
 ... but 438 is unspecified, never set, but it is read many times ...
@@ -152,7 +135,6 @@ assert.eq(army.client, client)
 
 ... which are all map flags ...
 ... none are npc flags ...
-
 --]]
 
 		eventEnv.runEvent'GameStart'
@@ -306,22 +288,20 @@ scene.updateClient = |:, client|do
 assert.eq(gameState.client, client)
 	local army = client.army
 
-	if gameState.view then
-		if client.view.manual then
-			if client.view.manual ~= 'TileWindow' then
+	-- and always set view.manual when in event cutscenes...
+	if eventEnv.eventIsRunning()
+	and not client.battle
+	then
+		if gameState.screenLocked then
+			if gameState.view
+			and client.view.manual ~= 'TileWindow'	-- for mid-event battles I guess?
+			then
 				client.view.destCenter:set(gameState.view.pos)
 			end
 		else
-			local leader
-			if eventEnv.eventIsRunning() then
-				leader = gameState.eventGetLeader()
-				-- TODO this still won't track
-				-- because Client will track the army.leader
-				-- sooo ... in-cutscene always set view.manual == false?
-			else
-				leader = client and army and army.leader
-			end
+			local leader = gameState.eventGetLeader()
 			if leader then
+				client.view.destCenter:set(leader.pos)
 				gameState.view:setPos(leader.pos)
 			end
 		end
@@ -338,7 +318,13 @@ assert.eq(gameState.client, client)
 		local leader = gameState.eventGetLeader()
 		if leader then
 			for _,ch in ipairs(army.ents) do
-				if ch and ch.hidden and ch ~= leader then
+				if ch
+				-- banquet table intro, your party isnt hidden so this cond fails.
+				-- but maybe they should be? maybe map change hides non-leaders?
+				-- and removing the hidden condition here makes party members affix to leader too often
+				and ch.hidden
+				and ch ~= leader
+				then
 					ch:setPos(leader.pos)
 				end
 			end
