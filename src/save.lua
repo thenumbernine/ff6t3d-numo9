@@ -465,6 +465,25 @@ assert.eq(self.armies[i], army)
 			o.gameState[1].parentMapPosY or 33	-- default from ff6/event/start.lua's setParentMap
 		)
 
+		for i=0,numTimers-1 do
+			local srcTimer = o.gameState[1].timer[i+1]
+			if srcTimer then
+				local cb = srcTimer.cblo | ((0xf & srcTimer.cbHiAndFlags) << 16)
+				if cb and cb ~= 0 then
+					local startTime = time()
+					eventEnv.timers[i+1] = {
+						cb = cb,
+						showInMenu = 0 ~= srcTimer.cbHiAndFlags & 0x10,
+						endsBattle = 0 ~= srcTimer.cbHiAndFlags & 0x20,
+						showInMap = 0 ~= srcTimer.cbHiAndFlags & 0x40,
+						pauseInMenu = 0 ~= srcTimer.cbHiAndFlags & 0x80,
+						startTime = startTime,
+						endTime = startTime + srcTimer.duration / 60,
+					}
+				end
+			end
+		end
+
 		self:refreshStage(self.stage)
 		--]]
 	end

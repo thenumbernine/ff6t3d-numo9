@@ -24,9 +24,7 @@ MapOptionsWindow.init = |:,args|do
 	}
 	args.lines:insert{
 		text = 'Save',
-		onSelect = || do
-			client:save()
-		end,
+		onSelect = || xpcall(|| client:save()),
 	}
 	args.lines:insert{
 		text = 'Zoom',
