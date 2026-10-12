@@ -1174,6 +1174,10 @@ setMapLayer = |args|do
 print('setMapLayer', layer, x, y, w, h)
 	local stage = gameState.client.stage
 	local tilemapInfo = stage.aux.layerTilemaps[layer]
+	if not tilemapInfo then
+		print('!!! WARNING !!! tried to change tilemap on map '..stage.originalIndex..' of layer '..layer..' when there was no tilemap')
+		return
+	end
 	local di = 1
 	for j=0,h-1 do
 		for i=0,w-1 do
