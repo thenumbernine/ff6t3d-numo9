@@ -140,6 +140,18 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	if map.paletteAnimation ~= 0 then
 		mapAuxInfo[1+mapIndex].paletteAnimation = map.paletteAnimation
 	end
+	if map.colorMath ~= 0 then
+		assert.le(0, map.colorMath)
+		assert.lt(map.colorMath, game.countof(game.mapColorMathProps))
+		local colorMathProps = game.mapColorMathProps[map.colorMath]
+		mapAuxInfo[1+mapIndex].colorMath = {
+			half = 0 ~= colorMathProps.half or nil,
+			subtract = 0 ~= colorMathProps.subtract or nil,
+			cm = 0 ~= colorMathProps.layer and colorMathProps.layer or nil,
+			main = 0 ~= colorMathProps.mainScreen and colorMathProps.mainScreen or nil,
+			sub = 0 ~= colorMathProps.subScreen and colorMathProps.subScreen or nil,
+		}
+	end
 
 	local zAndLayers =
 		worldInfo

@@ -199,6 +199,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=16, tilemapOfsY=0},
 			{tilemap=3, tilemapOfsX=32, tilemapOfsY=0}
@@ -229,6 +230,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=16, tilemapOfsY=0},
 			{tilemap=3, tilemapOfsX=32, tilemapOfsY=0}
@@ -274,6 +276,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=5, tilemapOfsX=192, tilemapOfsY=0},
@@ -291,6 +294,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=5, tilemapOfsX=192, tilemapOfsY=0},
@@ -308,6 +312,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=64, tilemapOfsY=64},
 			{tilemap=5, tilemapOfsX=128, tilemapOfsY=64},
@@ -340,6 +345,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=4, tilemapOfsX=96, tilemapOfsY=0},
@@ -476,6 +482,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=5, tilemapOfsX=192, tilemapOfsY=0},
@@ -492,6 +499,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=64, tilemapOfsY=64},
 			{tilemap=5, tilemapOfsX=128, tilemapOfsY=64},
@@ -523,6 +531,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=4, tilemapOfsX=96, tilemapOfsY=0},
@@ -539,6 +548,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=6, tilemapOfsX=128, tilemapOfsY=128},
@@ -570,6 +580,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=128, tilemapOfsY=192},
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=0},
@@ -586,6 +597,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=64, tilemapOfsY=64},
 			{tilemap=5, tilemapOfsX=128, tilemapOfsY=64},
@@ -603,6 +615,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=6, tilemapOfsX=128, tilemapOfsY=128},
@@ -619,6 +632,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=6, tilemapOfsX=128, tilemapOfsY=128},
@@ -635,6 +649,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=6, tilemapOfsX=128, tilemapOfsY=128},
@@ -651,6 +666,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=6, tilemapOfsX=128, tilemapOfsY=128},
@@ -706,6 +722,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=192, tilemapOfsY=128},
 			{tilemap=5, tilemapOfsX=0, tilemapOfsY=192},
@@ -722,6 +739,39 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
+		layerTilemaps={
+			{tilemap=6, tilemapOfsX=128, tilemapOfsY=192},
+			{tilemap=8, tilemapOfsX=0, tilemapOfsY=0},
+			{tilemap=8, tilemapOfsX=128, tilemapOfsY=0}
+		},
+		size={128, 64},
+		tilePropsDataRelIndex=10,
+		zAndLayers={
+			{layer=2, sheetOffset=54, z=0},
+			{layer=1, sheetOffset=55, z=0},
+			{layer=2, sheetOffset=56, z=1},
+			{layer=1, sheetOffset=57, z=1},
+			{layer=3, sheetOffset=58, z=0}
+		}
+	},
+	{
+		layerTilemaps={
+			{tilemap=6, tilemapOfsX=128, tilemapOfsY=192},
+			{tilemap=8, tilemapOfsX=0, tilemapOfsY=0}
+		},
+		size={128, 64},
+		tilePropsDataRelIndex=10,
+		zAndLayers={
+			{layer=2, sheetOffset=59, z=0},
+			{layer=1, sheetOffset=60, z=0},
+			{layer=2, sheetOffset=61, z=1},
+			{layer=1, sheetOffset=62, z=1},
+			{layer=3, sheetOffset=63, z=0}
+		}
+	},
+	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=128, tilemapOfsY=192},
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=0},
@@ -755,22 +805,6 @@ return {
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=128, tilemapOfsY=192},
-			{tilemap=8, tilemapOfsX=0, tilemapOfsY=0},
-			{tilemap=8, tilemapOfsX=128, tilemapOfsY=0}
-		},
-		size={128, 64},
-		tilePropsDataRelIndex=10,
-		zAndLayers={
-			{layer=2, sheetOffset=54, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=56, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
-		}
-	},
-	{
-		layerTilemaps={
-			{tilemap=6, tilemapOfsX=128, tilemapOfsY=192},
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=0}
 		},
 		size={128, 64},
@@ -784,21 +818,7 @@ return {
 		}
 	},
 	{
-		layerTilemaps={
-			{tilemap=6, tilemapOfsX=128, tilemapOfsY=192},
-			{tilemap=8, tilemapOfsX=0, tilemapOfsY=0}
-		},
-		size={128, 64},
-		tilePropsDataRelIndex=10,
-		zAndLayers={
-			{layer=2, sheetOffset=59, z=0},
-			{layer=1, sheetOffset=60, z=0},
-			{layer=2, sheetOffset=61, z=1},
-			{layer=1, sheetOffset=62, z=1},
-			{layer=3, sheetOffset=63, z=0}
-		}
-	},
-	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=128, tilemapOfsY=192},
 			{tilemap=5, tilemapOfsX=192, tilemapOfsY=192}
@@ -814,6 +834,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=7, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=7, tilemapOfsX=192, tilemapOfsY=0}
@@ -829,6 +850,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=0, tilemapOfsY=0},
 			{tilemap=9, tilemapOfsX=64, tilemapOfsY=0}
@@ -1023,6 +1045,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=9, tilemapOfsX=192, tilemapOfsY=0},
@@ -1039,6 +1062,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=9, tilemapOfsX=192, tilemapOfsY=0},
@@ -1055,6 +1079,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=9, tilemapOfsX=192, tilemapOfsY=0},
@@ -1086,6 +1111,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=9, tilemapOfsX=192, tilemapOfsY=0},
@@ -1102,6 +1128,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=9, tilemapOfsX=192, tilemapOfsY=0},
@@ -1118,6 +1145,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=192, tilemapOfsY=128},
 			{tilemap=5, tilemapOfsX=0, tilemapOfsY=192},
@@ -1134,6 +1162,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=192, tilemapOfsY=128},
 			{tilemap=5, tilemapOfsX=0, tilemapOfsY=192},
@@ -1360,6 +1389,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=9, tilemapOfsX=192, tilemapOfsY=0},
@@ -1376,6 +1406,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=48, tilemapOfsY=0},
 			{tilemap=3, tilemapOfsX=64, tilemapOfsY=0},
@@ -1392,6 +1423,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=192},
 			{tilemap=8, tilemapOfsX=128, tilemapOfsY=192}
@@ -1452,6 +1484,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=64, tilemapOfsY=64},
 			{tilemap=9, tilemapOfsX=128, tilemapOfsY=64}
@@ -1467,6 +1500,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=64, tilemapOfsY=64},
 			{tilemap=9, tilemapOfsX=128, tilemapOfsY=64},
@@ -1483,6 +1517,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=192, tilemapOfsY=128},
 			{tilemap=9, tilemapOfsX=0, tilemapOfsY=192}
@@ -1498,6 +1533,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=64, tilemapOfsY=64},
 			{tilemap=9, tilemapOfsX=128, tilemapOfsY=64},
@@ -1514,6 +1550,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=64, tilemapOfsY=192},
 			{tilemap=9, tilemapOfsX=128, tilemapOfsY=192},
@@ -1530,6 +1567,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=64, tilemapOfsY=64},
 			{tilemap=9, tilemapOfsX=128, tilemapOfsY=64}
@@ -1545,6 +1583,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=64, tilemapOfsY=64},
 			{tilemap=9, tilemapOfsX=128, tilemapOfsY=64}
@@ -1560,6 +1599,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=64, tilemapOfsY=64},
 			{tilemap=5, tilemapOfsX=128, tilemapOfsY=64},
@@ -1652,6 +1692,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=11, tilemapOfsX=192, tilemapOfsY=0},
@@ -1668,6 +1709,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=11, tilemapOfsX=192, tilemapOfsY=0},
@@ -1684,6 +1726,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=128, tilemapOfsY=192},
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=0}
@@ -1699,6 +1742,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=11, tilemapOfsX=192, tilemapOfsY=0},
@@ -1715,6 +1759,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=10, tilemapOfsX=128, tilemapOfsY=64},
 			{tilemap=10, tilemapOfsX=0, tilemapOfsY=128},
@@ -1732,6 +1777,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=1, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=224, tilemapOfsY=0},
 			{tilemap=4, tilemapOfsX=0, tilemapOfsY=32},
@@ -1962,6 +2008,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=64, tilemapOfsY=32},
 			{tilemap=4, tilemapOfsX=96, tilemapOfsY=32}
@@ -2072,6 +2119,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=64, tilemapOfsY=64},
 			{tilemap=11, tilemapOfsX=64, tilemapOfsY=192},
@@ -2253,6 +2301,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=14, tilemapOfsX=0, tilemapOfsY=0},
 			{tilemap=14, tilemapOfsX=32, tilemapOfsY=0},
@@ -2284,6 +2333,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=9, tilemapOfsX=192, tilemapOfsY=0},
@@ -2345,6 +2395,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=6, tilemapOfsX=128, tilemapOfsY=128},
@@ -2361,6 +2412,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=16, tilemapOfsY=16},
 			{tilemap=3, tilemapOfsX=32, tilemapOfsY=16},
@@ -2377,6 +2429,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=64, tilemapOfsY=32},
 			{tilemap=4, tilemapOfsX=192, tilemapOfsY=32},
@@ -2394,6 +2447,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=14, tilemapOfsX=0, tilemapOfsY=0},
 			{tilemap=14, tilemapOfsX=32, tilemapOfsY=0},
@@ -2410,6 +2464,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=0, tilemapOfsY=64},
 			{tilemap=4, tilemapOfsX=32, tilemapOfsY=64},
@@ -2426,6 +2481,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=64, tilemapOfsY=16},
 			{tilemap=3, tilemapOfsX=80, tilemapOfsY=16},
@@ -2547,6 +2603,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=96, tilemapOfsY=64},
 			{tilemap=4, tilemapOfsX=128, tilemapOfsY=64}
@@ -2562,6 +2619,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=160, tilemapOfsY=64},
 			{tilemap=4, tilemapOfsX=192, tilemapOfsY=64},
@@ -2579,6 +2637,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=14, tilemapOfsX=96, tilemapOfsY=0},
 			{tilemap=14, tilemapOfsX=128, tilemapOfsY=0},
@@ -2671,6 +2730,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=128, tilemapOfsY=192},
 			{tilemap=5, tilemapOfsX=192, tilemapOfsY=192},
@@ -2687,6 +2747,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=7, tilemapOfsX=64, tilemapOfsY=32},
 			{tilemap=7, tilemapOfsX=128, tilemapOfsY=32},
@@ -2703,6 +2764,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=144, tilemapOfsY=16},
 			{tilemap=3, tilemapOfsX=160, tilemapOfsY=16},
@@ -2719,6 +2781,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=14, tilemapOfsX=192, tilemapOfsY=0},
 			{tilemap=14, tilemapOfsX=224, tilemapOfsY=0},
@@ -2735,6 +2798,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=16, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=16, tilemapOfsX=192, tilemapOfsY=0},
@@ -2751,6 +2815,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=16, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=16, tilemapOfsX=192, tilemapOfsY=0},
@@ -2767,6 +2832,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=64, tilemapOfsY=32},
 			{tilemap=4, tilemapOfsX=96, tilemapOfsY=32}
@@ -2797,6 +2863,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=6, tilemapOfsX=128, tilemapOfsY=128},
@@ -2813,6 +2880,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=0, tilemapOfsY=64},
 			{tilemap=4, tilemapOfsX=32, tilemapOfsY=64},
@@ -2829,6 +2897,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=192, tilemapOfsY=16},
 			{tilemap=3, tilemapOfsX=208, tilemapOfsY=16},
@@ -2860,6 +2929,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=0, tilemapOfsY=96},
 			{tilemap=4, tilemapOfsX=32, tilemapOfsY=96},
@@ -2876,6 +2946,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=96, tilemapOfsY=96},
 			{tilemap=4, tilemapOfsX=128, tilemapOfsY=96},
@@ -2892,6 +2963,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=96, tilemapOfsY=96},
 			{tilemap=4, tilemapOfsX=128, tilemapOfsY=96},
@@ -2908,6 +2980,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=10, tilemapOfsX=128, tilemapOfsY=64},
 			{tilemap=10, tilemapOfsX=0, tilemapOfsY=128},
@@ -2985,6 +3058,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=0, tilemapOfsY=0},
 			{tilemap=11, tilemapOfsX=64, tilemapOfsY=0},
@@ -3239,6 +3313,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=16, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=16, tilemapOfsX=64, tilemapOfsY=128},
@@ -3255,6 +3330,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=96, tilemapOfsY=64},
 			{tilemap=4, tilemapOfsX=128, tilemapOfsY=64}
@@ -3315,6 +3391,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=16, tilemapOfsX=192, tilemapOfsY=128},
 			{tilemap=16, tilemapOfsX=0, tilemapOfsY=192},
@@ -3331,6 +3408,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=64, tilemapOfsY=64},
 			{tilemap=5, tilemapOfsX=128, tilemapOfsY=64},
@@ -3347,6 +3425,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=16, tilemapOfsX=128, tilemapOfsY=192},
 			{tilemap=16, tilemapOfsX=192, tilemapOfsY=192},
@@ -3363,6 +3442,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=48, tilemapOfsY=0},
 			{tilemap=3, tilemapOfsX=64, tilemapOfsY=0},
@@ -3379,6 +3459,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=64, tilemapOfsY=0},
 			{tilemap=17, tilemapOfsX=128, tilemapOfsY=0},
@@ -3839,6 +3920,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=128, tilemapOfsY=128},
 			{tilemap=17, tilemapOfsX=192, tilemapOfsY=128},
@@ -3855,6 +3937,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=0},
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=0}
@@ -3930,6 +4013,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=16, tilemapOfsY=32},
 			{tilemap=3, tilemapOfsX=32, tilemapOfsY=32},
@@ -3977,6 +4061,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=14, tilemapOfsX=160, tilemapOfsY=64},
 			{tilemap=14, tilemapOfsX=192, tilemapOfsY=64},
@@ -3993,6 +4078,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=64, tilemapOfsY=0},
 			{tilemap=20, tilemapOfsX=128, tilemapOfsY=0},
@@ -4054,6 +4140,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=64},
 			{tilemap=20, tilemapOfsX=64, tilemapOfsY=64},
@@ -4070,6 +4157,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=64},
 			{tilemap=20, tilemapOfsX=64, tilemapOfsY=64},
@@ -4086,6 +4174,39 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
+		layerTilemaps={
+			{tilemap=20, tilemapOfsX=0, tilemapOfsY=64},
+			{tilemap=20, tilemapOfsX=64, tilemapOfsY=64},
+			{tilemap=20, tilemapOfsX=128, tilemapOfsY=64}
+		},
+		size={64, 64},
+		tilePropsDataRelIndex=32,
+		zAndLayers={
+			{layer=2, sheetOffset=335, z=0},
+			{layer=1, sheetOffset=336, z=0},
+			{layer=2, sheetOffset=337, z=1},
+			{layer=1, sheetOffset=338, z=1},
+			{layer=3, sheetOffset=339, z=0}
+		}
+	},
+	{
+		layerTilemaps={
+			{tilemap=20, tilemapOfsX=0, tilemapOfsY=64},
+			{tilemap=20, tilemapOfsX=64, tilemapOfsY=64}
+		},
+		size={64, 64},
+		tilePropsDataRelIndex=32,
+		zAndLayers={
+			{layer=2, sheetOffset=340, z=0},
+			{layer=1, sheetOffset=341, z=0},
+			{layer=2, sheetOffset=342, z=1},
+			{layer=1, sheetOffset=343, z=1},
+			{layer=3, sheetOffset=329, z=0}
+		}
+	},
+	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=64},
 			{tilemap=20, tilemapOfsX=64, tilemapOfsY=64},
@@ -4119,22 +4240,6 @@ return {
 	{
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=64},
-			{tilemap=20, tilemapOfsX=64, tilemapOfsY=64},
-			{tilemap=20, tilemapOfsX=128, tilemapOfsY=64}
-		},
-		size={64, 64},
-		tilePropsDataRelIndex=32,
-		zAndLayers={
-			{layer=2, sheetOffset=335, z=0},
-			{layer=1, sheetOffset=336, z=0},
-			{layer=2, sheetOffset=337, z=1},
-			{layer=1, sheetOffset=338, z=1},
-			{layer=3, sheetOffset=339, z=0}
-		}
-	},
-	{
-		layerTilemaps={
-			{tilemap=20, tilemapOfsX=0, tilemapOfsY=64},
 			{tilemap=20, tilemapOfsX=64, tilemapOfsY=64}
 		},
 		size={64, 64},
@@ -4148,21 +4253,7 @@ return {
 		}
 	},
 	{
-		layerTilemaps={
-			{tilemap=20, tilemapOfsX=0, tilemapOfsY=64},
-			{tilemap=20, tilemapOfsX=64, tilemapOfsY=64}
-		},
-		size={64, 64},
-		tilePropsDataRelIndex=32,
-		zAndLayers={
-			{layer=2, sheetOffset=340, z=0},
-			{layer=1, sheetOffset=341, z=0},
-			{layer=2, sheetOffset=342, z=1},
-			{layer=1, sheetOffset=343, z=1},
-			{layer=3, sheetOffset=329, z=0}
-		}
-	},
-	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=4, tilemapOfsX=32, tilemapOfsY=128},
@@ -4179,6 +4270,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=128, tilemapOfsY=32},
 			{tilemap=3, tilemapOfsX=144, tilemapOfsY=32},
@@ -4195,6 +4287,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=16, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=16, tilemapOfsX=64, tilemapOfsY=128},
@@ -4211,6 +4304,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=64, tilemapOfsY=128},
 			{tilemap=9, tilemapOfsX=128, tilemapOfsY=128}
@@ -4226,6 +4320,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=2, main=19, sub=4},
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=176, tilemapOfsY=32},
 			{tilemap=3, tilemapOfsX=192, tilemapOfsY=32},
@@ -4242,6 +4337,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=16, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=16, tilemapOfsX=64, tilemapOfsY=128}
@@ -4257,6 +4353,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=16, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=16, tilemapOfsX=64, tilemapOfsY=128}
@@ -4272,6 +4369,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=20, tilemapOfsX=64, tilemapOfsY=128},
@@ -4288,6 +4386,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=20, tilemapOfsX=64, tilemapOfsY=128},
@@ -4304,6 +4403,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=20, tilemapOfsX=64, tilemapOfsY=128},
@@ -4320,6 +4420,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=96, tilemapOfsY=128},
 			{tilemap=4, tilemapOfsX=128, tilemapOfsY=128},
@@ -4440,6 +4541,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=0},
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=0},
@@ -4504,6 +4606,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=192, tilemapOfsY=128},
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=192},
@@ -4520,6 +4623,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=160, tilemapOfsY=0},
 			{tilemap=3, tilemapOfsX=176, tilemapOfsY=0}
@@ -4535,6 +4639,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=34, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=10, tilemapOfsX=0, tilemapOfsY=0},
 			{tilemap=10, tilemapOfsX=128, tilemapOfsY=0},
@@ -4552,6 +4657,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=1, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=10, tilemapOfsX=0, tilemapOfsY=0},
 			{tilemap=10, tilemapOfsX=128, tilemapOfsY=0},
@@ -4569,6 +4675,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=10, tilemapOfsX=0, tilemapOfsY=0},
 			{tilemap=10, tilemapOfsX=128, tilemapOfsY=0},
@@ -4767,6 +4874,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=128, tilemapOfsY=192},
 			{tilemap=20, tilemapOfsX=192, tilemapOfsY=192},
@@ -4784,6 +4892,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=128, tilemapOfsY=192},
 			{tilemap=20, tilemapOfsX=192, tilemapOfsY=192},
@@ -4801,6 +4910,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=2, main=19, sub=4},
 		layerTilemaps={
 			{tilemap=21, tilemapOfsX=64, tilemapOfsY=0},
 			{tilemap=21, tilemapOfsX=128, tilemapOfsY=0},
@@ -4817,6 +4927,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=2, main=19, sub=4},
 		layerTilemaps={
 			{tilemap=21, tilemapOfsX=64, tilemapOfsY=0},
 			{tilemap=21, tilemapOfsX=128, tilemapOfsY=0},
@@ -4834,6 +4945,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=1, main=23, sub=22},
 		layerTilemaps={
 			{tilemap=21, tilemapOfsX=0, tilemapOfsY=64},
 			{tilemap=21, tilemapOfsX=64, tilemapOfsY=64}
@@ -4865,6 +4977,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=64, tilemapOfsY=160},
 			{tilemap=4, tilemapOfsX=96, tilemapOfsY=160}
@@ -4880,6 +4993,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=128, tilemapOfsY=160},
 			{tilemap=4, tilemapOfsX=160, tilemapOfsY=160},
@@ -4926,6 +5040,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=1, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=7, tilemapOfsX=0, tilemapOfsY=64},
 			{tilemap=7, tilemapOfsX=64, tilemapOfsY=64},
@@ -4942,6 +5057,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=1, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=7, tilemapOfsX=0, tilemapOfsY=64},
 			{tilemap=7, tilemapOfsX=64, tilemapOfsY=64},
@@ -5063,6 +5179,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=224, tilemapOfsY=160},
 			{tilemap=4, tilemapOfsX=0, tilemapOfsY=192},
@@ -5079,6 +5196,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=64, tilemapOfsY=192},
 			{tilemap=4, tilemapOfsX=96, tilemapOfsY=192},
@@ -5095,6 +5213,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=192, tilemapOfsY=192},
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=0},
@@ -5128,6 +5247,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=160, tilemapOfsY=192},
 			{tilemap=4, tilemapOfsX=192, tilemapOfsY=192},
@@ -5144,6 +5264,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=18, tilemapOfsX=32, tilemapOfsY=0},
 			{tilemap=18, tilemapOfsX=48, tilemapOfsY=0},
@@ -5237,6 +5358,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=16, tilemapOfsX=64, tilemapOfsY=64},
 			{tilemap=16, tilemapOfsX=128, tilemapOfsY=64},
@@ -5358,6 +5480,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=6, main=21, sub=2, subtract=true},
 		layerTilemaps={
 			{tilemap=21, tilemapOfsX=192, tilemapOfsY=64},
 			{tilemap=21, tilemapOfsX=0, tilemapOfsY=128},
@@ -5374,6 +5497,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=64},
 			{tilemap=20, tilemapOfsX=64, tilemapOfsY=64},
@@ -5390,6 +5514,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=21, tilemapOfsX=128, tilemapOfsY=128},
 			{tilemap=21, tilemapOfsX=192, tilemapOfsY=128},
@@ -5421,6 +5546,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=0},
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=0},
@@ -5437,6 +5563,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=160, tilemapOfsY=192},
 			{tilemap=4, tilemapOfsX=0, tilemapOfsY=224},
@@ -5453,6 +5580,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=160, tilemapOfsY=192},
 			{tilemap=4, tilemapOfsX=32, tilemapOfsY=224},
@@ -5469,6 +5597,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=224, tilemapOfsY=32},
 			{tilemap=3, tilemapOfsX=240, tilemapOfsY=32},
@@ -5485,6 +5614,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=32, main=19, sub=20},
 		layerTilemaps={
 			{tilemap=18, tilemapOfsX=80, tilemapOfsY=0},
 			{tilemap=18, tilemapOfsX=96, tilemapOfsY=0},
@@ -5501,6 +5631,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=32, main=19, sub=20},
 		layerTilemaps={
 			{tilemap=18, tilemapOfsX=80, tilemapOfsY=0},
 			{tilemap=18, tilemapOfsX=96, tilemapOfsY=0},
@@ -5517,6 +5648,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=32, main=19, sub=20},
 		layerTilemaps={
 			{tilemap=18, tilemapOfsX=80, tilemapOfsY=0},
 			{tilemap=18, tilemapOfsX=96, tilemapOfsY=0},
@@ -5533,6 +5665,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=32, main=19, sub=20},
 		layerTilemaps={
 			{tilemap=18, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=18, tilemapOfsX=144, tilemapOfsY=0},
@@ -5549,6 +5682,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=32, main=19, sub=20},
 		layerTilemaps={
 			{tilemap=18, tilemapOfsX=80, tilemapOfsY=0},
 			{tilemap=18, tilemapOfsX=96, tilemapOfsY=0},
@@ -5565,6 +5699,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=32, main=19, sub=20},
 		layerTilemaps={
 			{tilemap=18, tilemapOfsX=160, tilemapOfsY=0},
 			{tilemap=18, tilemapOfsX=176, tilemapOfsY=0},
@@ -5671,6 +5806,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=21, tilemapOfsX=64, tilemapOfsY=192},
 			{tilemap=21, tilemapOfsX=128, tilemapOfsY=192},
@@ -5702,6 +5838,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=64, tilemapOfsY=224},
 			{tilemap=4, tilemapOfsX=192, tilemapOfsY=32},
@@ -5734,6 +5871,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=22, tilemapOfsX=0, tilemapOfsY=0},
 			{tilemap=22, tilemapOfsX=64, tilemapOfsY=0},
@@ -5950,6 +6088,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=18, tilemapOfsX=192, tilemapOfsY=0},
 			{tilemap=18, tilemapOfsX=208, tilemapOfsY=0},
@@ -5996,6 +6135,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=3, main=19, sub=4, subtract=true},
 		layerTilemaps={
 			{tilemap=14, tilemapOfsX=32, tilemapOfsY=64},
 			{tilemap=14, tilemapOfsX=64, tilemapOfsY=64},
@@ -6012,6 +6152,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=32, main=19, sub=20},
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=64},
 			nil,
@@ -6028,6 +6169,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=64},
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=128},
@@ -6089,6 +6231,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=17, main=19, sub=4},
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=112, tilemapOfsY=48},
 			{tilemap=3, tilemapOfsX=128, tilemapOfsY=48},
@@ -6121,6 +6264,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=3, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=112, tilemapOfsY=48},
 			{tilemap=3, tilemapOfsX=128, tilemapOfsY=48},
@@ -6168,6 +6312,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=1, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=112, tilemapOfsY=48},
 			{tilemap=3, tilemapOfsX=128, tilemapOfsY=48},
@@ -6199,6 +6344,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=23, tilemapOfsX=64, tilemapOfsY=0},
 			{tilemap=23, tilemapOfsX=96, tilemapOfsY=0}
@@ -6274,6 +6420,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=192, tilemapOfsY=128},
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=192},
@@ -6290,6 +6437,7 @@ return {
 		}
 	},
 	{
+		colorMath={cm=4, main=23, sub=19},
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=0},
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=0},
@@ -6336,6 +6484,7 @@ return {
 		}
 	},
 	{
+		colorMath={half=true, cm=2, main=19, sub=23},
 		layerTilemaps={
 			{tilemap=18, tilemapOfsX=176, tilemapOfsY=0},
 			{tilemap=18, tilemapOfsX=32, tilemapOfsY=32}

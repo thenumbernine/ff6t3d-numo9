@@ -3,6 +3,8 @@ return |env|do setfenv(1, env)
 
 -- call this when entering the airship on the ground?
 AirshipGround=||do	-- worldScript
+	--_0a0059
+
 	if mapFlagGet(157)			-- 157 == Thamasa / Events Completed
 	and not mapFlagGet(158)		-- 158 == Floating Island is Accessible
 	then
@@ -18,6 +20,8 @@ end
 -- if I call then when you switch from flying the airship back to the deck
 --   then it just no longer lets me use airship controls, and i can't get out the bottom cuz it's flying...
 AirshipDeck=||do	-- worldScript
+	--_0a0068
+
 	-- 582 = on airship deck?
 	mapFlagSet(582, true)
 
@@ -31,6 +35,7 @@ AirshipDeck=||do	-- worldScript
 end
 
 FalconDeck=|objIndex|do	-- worldScript
+	--_0a0078
 	setMap{mapIndex=11, setParentMap=true, dir=3, pos={0x10, 0x08}, useStartEvent=true}
 end
 

@@ -967,7 +967,13 @@ and mapIndex == 0
 and destPos.x == 30 and destPos.y == 48
 then
 	destPos.y += 1
+elseif client.stage.originalIndex == 396
+and mapIndex == 1
+and destPos.x == 76 and destPos.y == 240
+then
+	destPos.x -= 1
 end
+
 
 	if args.setParentMap then
 		-- maybe we don't want to hold onto the stage here?

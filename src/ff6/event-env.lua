@@ -1379,7 +1379,7 @@ startTimer=|args|do
 	timer.endsBattle = args.endsBattle
 	timer.showInMap = args.showInMap
 	timer.pauseInMenu = args.pauseInMenu
-	timer.cb = timerAddrs![assert.type(args.cb, 'number')]
+	timer.cb = assert.type(args.cb, 'number')
 print('startTimer', table.map(timer,|v,k,t|(tostring(k)..'='..tostring(v),#t+1)):concat', ')
 
 	if timer.showInMap or timer.showInMenu then
@@ -2034,9 +2034,16 @@ end
 unlockAllSwdTechs=||print'unlockAllSwdTechs'
 unlockBumRush=||print'unlockBumRush'
 
-setFixedColorMathAdd=|...|print('setFixedColorMathAdd', ...)
-setFixedColorMathSub=|...|print('setFixedColorMathSub', ...)
-disableFixedColorMath=|...|print('disableFixedColorMath', ...)
+-- why are these args so different from the color math props table args?
+setFixedColorMathAdd=|intensity, speed, colorFlags|do
+	print('setFixedColorMathAdd', intensity, speed, colorFlags)
+end
+setFixedColorMathSub=|intensity, speed, colorFlags|do
+	print('setFixedColorMathSub', intensity, speed, colorFlags)
+end
+disableFixedColorMath=||do
+	print'disableFixedColorMath'
+end
 
 -- returns r,g,b,a in range [0,31]
 rgba_5551_to_4ch = |x|(

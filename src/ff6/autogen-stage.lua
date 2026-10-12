@@ -110,14 +110,30 @@ AutogenStage.draw = |:, client|do
 
 	-- TODO only wrap for some stages ... world, serpent trench, lete river, leaving figaro castle on chocobo, etc
 
+	local cm = aux.colorMath
+	local cmblend = cm and (
+		(cm.half and 1 or 0)
+		| (cm.subtract and 2 or 0)
+	)
+
+	-- i still don't get this but I at least have figured out for certain specific main vs sub flags that certain blending should occur ...
+	-- but for certain stages (floating island) it is equivalent to drawing layer 3 between layers 1 and 2
+	-- i'm sure that'll change with subtract, and a general solution is ultimately needed
 	for i,zAndLayer in ipairs(aux.zAndLayers) do
-		local tilemapInfo = aux.layerTilemaps[zAndLayer.layer]
+		local layer = zAndLayer.layer
+		local tilemapInfo = aux.layerTilemaps[layer]
 		if tilemapInfo then
 			local tilemapIndexOffset = 0
-			if zAndLayer.layer == 3 then
-				blend(0)
+			if layer == 3 then
+				poke(ramaddr'HD2DFlags', 1)
 				poke(ramaddr'paletteBlobIndex', paletteAnimBlobIndex)
 				tilemapIndexOffset = paletteAnimOffset
+			end
+			if layer == 3 then --0 ~= cm.layer & (1 << (layer-1)) then
+				blend(cmblend)
+			else
+				blend(-1)
+				poke(ramaddr'HD2DFlags', HD2DFlags)
 			end
 			local sheetIndex = zAndLayer.sheetOffset + baseSheetIndex
 			for dy=mindx,0 do
@@ -144,13 +160,14 @@ AutogenStage.draw = |:, client|do
 					matpop()
 				end
 			end
-			if zAndLayer.layer == 3 then
-				blend(-1)
+			if layer == 3 then
 				poke(ramaddr'paletteBlobIndex', paletteBlobIndexForName.map_dynamic)
 			end
 		end
 	end
 
+	blend(-1)
+	poke(ramaddr'HD2DFlags', HD2DFlags)
 	poke(ramaddr'cullFace', useCullFace)
 	poke(ramaddr'paletteBlobIndex', 0)
 end

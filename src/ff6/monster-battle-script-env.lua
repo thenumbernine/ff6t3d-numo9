@@ -388,6 +388,9 @@ wasTargetedWithItem=|itemName|
 -- does this bring them back into the battle?
 makeTargetable=|...|do end
 
+-- formation 373 , kefka vs gestahl does this on 54, which is target 'self' ... hmm
+makeUntargetable=|...|do end
+
 -- dead? or counts-towards-loss?
 -- cuz if it's a zombie it's not inactive but counts towards loss?
 isDead=|ent|do
