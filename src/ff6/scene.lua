@@ -233,9 +233,11 @@ print('load found & running '..startFuncName)
 		-- enter airship
 		if not client then return end
 		gameState.airship.hidden = true	-- hide until we land again
-		eventEnv.runEvent(events!.AirshipDeck)
+		-- wait we do need AirshipDeck when we usually get in an airship...
+		-- but we need AirshipGround for cutscenes like after thamasa
+		--eventEnv.runEvent(events!.AirshipDeck)
 		-- even if we do walk into the airship, the flags are still set so that it thinks it's immediately flying
-		--eventEnv.runEvent(events!.AirshipGround)
+		eventEnv.runEvent(events!.AirshipGround)
 	end
 
 	gameState.initStagePalette()
@@ -289,17 +291,23 @@ assert.eq(gameState.client, client)
 	local army = client.army
 
 	-- and always set view.manual when in event cutscenes...
-	if eventEnv.eventIsRunning()
-	and not client.battle
+	if not client.battle
+	and client.view.manual ~= 'TileWindow'	-- for mid-event battles I guess?
 	then
-		if gameState.screenLocked then
-			if gameState.view
-			and client.view.manual ~= 'TileWindow'	-- for mid-event battles I guess?
-			then
-				client.view.destCenter:set(gameState.view.pos)
+		if eventEnv.eventIsRunning() then
+			if gameState.screenLocked then
+				if gameState.view then
+					client.view.destCenter:set(gameState.view.pos)
+				end
+			else
+				local leader = gameState.eventGetLeader()
+				if leader then
+					client.view.destCenter:set(leader.pos)
+					gameState.view:setPos(leader.pos)
+				end
 			end
 		else
-			local leader = gameState.eventGetLeader()
+			local leader = client.army.leader
 			if leader then
 				client.view.destCenter:set(leader.pos)
 				gameState.view:setPos(leader.pos)

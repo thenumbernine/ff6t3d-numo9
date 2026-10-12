@@ -95,9 +95,14 @@ for i=0,game.numFormations-1 do
 	f:write'monsters='
 	f:write(tolua(
 		range(6)
-		:mapi(|i| formation:getMonsterInfo(i))
-		:filter(|info| info.active)	-- filter so keys aren't changed
-		:map(|info,i| (info.monster, i-1))	-- dec key from 1-6 to 0-5
+		:mapi(|i| do
+			local info = formation:getMonsterInfo(i)
+			local monster = info.monster
+			if monster >= game.numMonsters then return nil end	-- filter out invalid monsters
+			if not info.active then monster = 0x200 | monster end	-- bake inactive as a high bit
+			-- pos = last info remaining...
+			return monster, i-1	-- key = 0-5 formation slot
+		end)
 	))
 	for fieldname,ctype,field in formation2:fielditer() do
 		local value = formation2[fieldname]

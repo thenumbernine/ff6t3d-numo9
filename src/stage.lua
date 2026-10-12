@@ -1060,9 +1060,12 @@ Stage.battleAgainstFormation = |client, formationIndex, isVeldt|do
 		for formationPlace=0,5 do
 			local monsterIndex = formation.monsters[formationPlace]
 			if monsterIndex then
+				local hidden = 0 ~= monsterIndex & 0x200
+				monsterIndex &= 0x1ff
 				local s = table.union({}, monsterStats[1+monsterIndex])
 				s.monsterIndex = monsterIndex
 				s.formationPlace = formationPlace
+				s.hidden = hidden
 				battleArgs.monsters:insert(s)
 				battleArgs.expGiven += s.expGiven or 0
 			end

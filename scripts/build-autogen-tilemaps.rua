@@ -57,6 +57,8 @@ key = mapIndex+1 = 1-415
 value =
 	sheets = {sheetIndex, sheetIndex}, 1 per layer
 	tillemaps = {...} list of tilemap indexes
+
+TODO merge this into build-stages and make it numo9-entity-compat
 --]]
 local mapAuxInfo = {}
 
@@ -132,7 +134,12 @@ for mapIndex=0,game.countof(game.maps)-1 do
 
 	-- key 1-2 for each map.tileset# ... # is per layer?
 	local tileSheetCachePerLayer = {} -- [layerIndex][zIndex]
-	mapAuxInfo[1+mapIndex] = table()
+	mapAuxInfo[1+mapIndex] = {}
+
+	-- here for now, but later I'll move it to scripts/build-stages (along with the rest of the layers)
+	if map.paletteAnimation ~= 0 then
+		mapAuxInfo[1+mapIndex].paletteAnimation = map.paletteAnimation
+	end
 
 	local zAndLayers =
 		worldInfo

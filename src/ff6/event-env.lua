@@ -1417,6 +1417,11 @@ print('dialog', text)
 		yield()
 	end
 
+	-- wait until button-press goes away?  1 frame?
+	for i=1,5 do
+		yield()
+	end
+
 	-- I think if the prev async dialog is open then we still have to block and wait for it ...
 	local UI = require 'ui'
 	local maxline = UI.size.x-4	-- 2 border on either side
@@ -1564,7 +1569,8 @@ assert.index(win.lines, currentLine)
 			elseif match'%[KEYPRESS%]' then
 				-- this isn't wait-for-keypress ... ?
 				-- this is is issue-keypress so that the next [END] won't wait?
-				keypressCmd += 1
+				-- TODO this is triggering for the next dialog not the current one
+				--keypressCmd += 1
 			elseif match'%[KEYPRESS (%d+)%]' then
 				-- what is the arg of [KEYPRESS #]?  the key?
 				-- and how come there's always a [KEYPRESS] following?
@@ -1573,7 +1579,7 @@ assert.index(win.lines, currentLine)
 					(assert(tonumber(last[3]), "failed to parse number from "..text:sub(last[1], last[2])))
 					/ 60
 				)
-				keypressCmd += 1
+				--keypressCmd += 1
 			elseif match'%[SLEEP (%d+)%]' then
 				-- sleep in frames or 2x or 4x frames?
 				sleep(

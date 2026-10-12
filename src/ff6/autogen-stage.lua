@@ -84,7 +84,16 @@ AutogenStage.draw = |:, client|do
 	--]]
 	-- [[ use the map-dynamic palette
 	poke(ramaddr'paletteBlobIndex', paletteBlobIndexForName.map_dynamic)
-	local tilemapIndexOffset = 0
+	--]]
+
+	-- [[ for layer 3? or for animated layers, which layer 3 is very often?
+	-- bake this into build/stages eventually
+	local paletteAnimBlobIndex, paletteAnimOffset = paletteBlobIndexForName.map_dynamic, 0
+	if aux.paletteAnimation then
+		local paletteAnimIndex = (aux.paletteAnimation or 0) << 7
+		paletteAnimBlobIndex = paletteBlobIndexForName!['generated maps #0'] + (paletteAnimIndex >> 8)
+		paletteAnimOffset = paletteAnimIndex & 0xff
+	end
 	--]]
 
 	local view = client.view
@@ -104,6 +113,12 @@ AutogenStage.draw = |:, client|do
 	for i,zAndLayer in ipairs(aux.zAndLayers) do
 		local tilemapInfo = aux.layerTilemaps[zAndLayer.layer]
 		if tilemapInfo then
+			local tilemapIndexOffset = 0
+			if zAndLayer.layer == 3 then
+				blend(0)
+				poke(ramaddr'paletteBlobIndex', paletteAnimBlobIndex)
+				tilemapIndexOffset = paletteAnimOffset
+			end
 			local sheetIndex = zAndLayer.sheetOffset + baseSheetIndex
 			for dy=mindx,0 do
 				for dx=mindy,0 do
@@ -128,6 +143,10 @@ AutogenStage.draw = |:, client|do
 
 					matpop()
 				end
+			end
+			if zAndLayer.layer == 3 then
+				blend(-1)
+				poke(ramaddr'paletteBlobIndex', paletteBlobIndexForName.map_dynamic)
 			end
 		end
 	end

@@ -542,7 +542,7 @@ local attributeClasses = table{
 			args.ent:removeAttribute(self)
 		end,
 	},
-	{
+	{	-- TODO maybe just use .hidden?
 		name='RemovedFromBattle',
 	},
 	{

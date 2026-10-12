@@ -252,7 +252,10 @@ Battle.checkEndBattle = |:|do
 			end
 			for _,ent in ipairs(army.ents) do
 				-- if it was removed from battle then it doesn't get a share in the exp...
-				if ent and not ent:hasAttribute'RemovedFromBattle' then
+				if ent
+				and not ent.hidden
+				and not ent:hasAttribute'RemovedFromBattle'
+				then
 					winningEnts:insertUnique(ent)
 				end
 			end
@@ -428,6 +431,7 @@ Battle.incrementTimers = |:|do
 
 			if not (
 				ent:getAttributeField'stopChargeTimer'
+				or ent.hidden
 				or ent:hasAttribute'RemovedFromBattle'
 			) then
 				local deltaCharge = ent:getDeltaCharge()
@@ -472,7 +476,10 @@ Battle.enemiesOf=|:,ent|do
 	for _,army in ipairs(self.armies) do
 		if not army:isFriends(ent.army) then
 			for _,enemy in ipairs(army.ents) do
-				if enemy and not enemy:hasAttribute'RemovedFromBattle' then
+				if enemy
+				and not enemy.hidden
+				and not enemy:hasAttribute'RemovedFromBattle'
+				then
 					enemies:insert(enemy)
 				end
 			end
@@ -672,7 +679,9 @@ Battle.performSkill = |:, args| do
 
 	local reactionResponse
 	for _,reactingEnt in ipairs(self.ents) do
-		if not reactingEnt:hasAttribute'RemovedFromBattle' then
+		if not reactingEnt.hidden
+		and not reactingEnt:hasAttribute'RemovedFromBattle'
+		then
 			-- can people counter their own abilities?
 			-- sure!
 			-- but the real question is ... order precedence?
@@ -708,7 +717,9 @@ Battle.performSkill = |:, args| do
 		-- push/pop again
 
 		for _,reactingEnt in ipairs(self.ents) do
-			if not reactingEnt:hasAttribute'RemovedFromBattle' then
+			if not reactingEnt.hidden
+			and not reactingEnt:hasAttribute'RemovedFromBattle'
+			then
 				reactionResponse = self:entPerformSkillPostResponse(
 					table.union({}, args, {
 						actingEnt = ent,
@@ -956,6 +967,7 @@ Battle.calcMovementTiles = |:, args| do
 													-- - no cuz they are removed from the battle?
 													if ent
 													and not ent.removeMe
+													and not ent.hidden
 													and not ent:hasAttribute'RemovedFromBattle'
 													and ent.hp ~= 0
 													and ent.standPos == nextpos
@@ -1047,7 +1059,9 @@ Battle.calcTargetingTiles = |:, args|do
 	end
 
 	for _,ent in ipairs(self.ents) do
-		if not ent:hasAttribute'RemovedFromBattle' then
+		if not ent.hidden
+		and not ent:hasAttribute'RemovedFromBattle'
+		then
 			-- pos will be .5 offset to the center of the tile, mind you
 			-- TODO z difference ...
 			-- if I use standPos then half-heights won't be factored in ...
@@ -1073,7 +1087,9 @@ end
 Battle.entsAtStandPos = |:,tilepos|do
 	local ents = table()
 	for _,ent in ipairs(self.ents) do
-		if not ent:hasAttribute'RemovedFromBattle' then
+		if not ent.hidden
+		and not ent:hasAttribute'RemovedFromBattle'
+		then
 			if ent.standPos == tilepos then
 				ents:insert(ent)
 			end
@@ -1124,7 +1140,8 @@ Battle.calcEntMoveTiles = |:,ent|do
 	for i=#tiles,1,-1 do
 		local tile = tiles[i]
 		for _,ent in ipairs(self.ents) do
-			if not ent:hasAttribute'RemovedFromBattle'
+			if not ent.hidden
+			and not ent:hasAttribute'RemovedFromBattle'
 			and ent.standPos == tile.pos
 			then
 				tiles:remove(i)
@@ -1255,7 +1272,8 @@ Battle.handleAIReact=|:,ctx|do
 		-- do enemies react to other enemies actions?
 		-- or only to client actions?
 		--if ent.army ~= ctx.attacker.army then
-		if not ent:hasAttribute'RemovedFromBattle'
+		if not ent.hidden
+		and not ent:hasAttribute'RemovedFromBattle'
 		and ent ~= attacker
 		then
 			local cb = ent.battleAIReact

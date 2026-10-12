@@ -160,7 +160,9 @@ scene.start = |:| do
 				-- add monsters
 				for formationIndex=0,5 do
 					local monsterIndex = formation.monsters[formationIndex]
-					if monsterIndex then
+					if monsterIndex
+					and monsterIndex < 384	-- filter out inactive monsters
+					then
 						local monsterArgs = monsterStats[1+monsterIndex]
 						s ..= sep .. monsterArgs.name
 						sep = ', '

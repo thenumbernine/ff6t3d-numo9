@@ -87,6 +87,7 @@ end
 
 -- in my hand-made world maps
 -- not called unless you assign onClientStep to this:
+-- TODO just use Stage.battleAgainstFormation like vanilla does?
 local onClientStepWorld = |:,leader| do
 	if not entStepShouldBattle(leader) then return end
 
@@ -139,7 +140,9 @@ local onClientStepWorld = |:,leader| do
 	local sep = ''
 	for j=1,6 do
 		local monsterIndex = formation.monsters[j]
-		if monsterIndex then
+		if monsterIndex
+		and monsterIndex < 384	-- filter out inactive monsters
+		then
 			-- add this monster
 			local e = Monster(
 				table.union(
