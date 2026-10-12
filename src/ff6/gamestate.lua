@@ -361,10 +361,10 @@ mapFlagIndex.blackjackFlags = mapFlagIndex.blackjack_terra
 -- map flag getter
 -- this is its own function because some flags double as vars, so I'll need to conditionally read/write their values
 mapFlagSet = |flagIndex, value, silent|do
+	if type(flagIndex) == 'string' then flagIndex = mapFlagIndex![flagIndex] end
 if not silent then	-- hide any out-of-script calls
 	print('mapFlagSet', flagIndex, value, mapFlagNameForIndex[flagIndex] or '')
 end
-	if type(flagIndex) == 'string' then flagIndex = mapFlagIndex![flagIndex] end
 	-- 164 is 'inWoR'
 	-- 416-431 are the 'charSwitch' options
 	if flagIndex == mapFlagIndex.partyDirUp then
@@ -426,6 +426,22 @@ mapFlag = setmetatable({}, {
 -- ff6.lua's SaveSlot 'battleVars' overlaps this starting at the 4th byte...
 battleFlagBytes = {}
 
+battleFlagIndex = {
+	magicOnly = 56, 	-- i.e. fanatics tower
+	morphLasts2x = 57,
+	morphLastsInf = 58,
+	wonBattle = 64,		-- false == lost
+	mmmmagic = 65,
+	morphAvail = 66,
+	espersAvail = 67,
+	didntRun = 68,		-- false == ran away
+	endedInTime = 69,	-- false == timer ended
+	timerShown = 70,
+	zoneEaterAteYou = 71,
+	doomGazeDefeated = 72,
+}
+battleFlagNameForIndex = table.map(battleFlagIndex, |i,name| (name,i)):setmetatable(nil)
+
 --[[
 in everything8215's ff6tool, battle-flags are called "local battle switch"
 and they seem to be 0-295 = 36 bytes
@@ -461,11 +477,27 @@ BYTE		BIT		DESC
 36			288-295		'monster flags' (like which of the 6 formation slots are used??)
 --]]
 battleFlagGet = |flagIndex|do
-	if flagIndex == 64 then return true end	-- set to 'false' when you lose the battle
+	if type(flagIndex) == 'string' then flagIndex = battleFlagIndex![flagIndex] end
+
+	-- set to 'false' when you lose the battle
+	if flagIndex == battleFlagIndex.wonBattle
+	-- set to 'false' when you run away ... I don't have running away though
+	or flagIndex == battleFlagIndex.didntRun
+	-- set to 'false' if the timer runs out
+	or flagIndex == battleFlagIndex.endedInTime
+	then
+		return true
+	end
+
 	return 0 ~= 1 & ((battleFlagBytes[flagIndex>>3] or 0) >> (flagIndex&7))
 end
 
 battleFlagSet = |flagIndex,value| do
+	if type(flagIndex) == 'string' then flagIndex = battleFlagIndex![flagIndex] end
+if not silent then	-- hide any out-of-script calls
+	print('battleFlagSet', flagIndex, value, battleFlagNameForIndex[flagIndex] or '')
+end
+
 	local k = flagIndex>>3
 	local mask = 1<<(flagIndex&7)
 	battleFlagBytes[k] = battleFlagBytes[k] or 0

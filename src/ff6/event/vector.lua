@@ -9,9 +9,9 @@ _0c88bf=||do
 		if not mapFlagGet(flag) then
 			mapFlagSet(flag, true)
 			eventVars[0] += 1
-			-- TODO eventVars[0] holds the points, not the number of people
-			-- but verify the base is 0 when the talk scene starts, and maybe this will work:
-			dialog("         "..eventVars[0].." person[END]", {hideBG=true})
+			dialog("         "
+				..(i == 0 and '1 person' or (i+1)..' people')
+				.."[END]", {hideBG=true})
 			return
 		end
 	end

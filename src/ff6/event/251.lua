@@ -2,6 +2,10 @@ return |env|do setfenv(1, env)
 ---------------- map251_ ----------------
 -- Vector: Castle Dining Room
 
+local _0c8a92=||do
+	dialog"TROOPER: Just as we thought…"
+end
+
 map251_npc0=||do
 	dialog"GESTAHL: ……"
 end
@@ -13,9 +17,6 @@ end
 timerAddrs[0x0a5eb3] = assert(Return)
 
 map251_npc2=map251_npc3:=map251_npc4:=map251_npc5:=||do
-	local _0c8a92=||do
-		dialog"TROOPER: Just as we thought…"
-	end
 	if mapFlagGet(567) then return _0c8a92() end
 	dialog"TROOPERS: We want to test your strength![CLEAR]Won't you fight with us for a couple of minutes?\n[PROMPT] Sure\n[PROMPT] Sorry"
 	return callForDialogResult(
