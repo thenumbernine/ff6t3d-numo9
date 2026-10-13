@@ -2,6 +2,8 @@ return |env|do setfenv(1, env)
 -- blackjack / falcon common
 
 -- call this when entering the airship on the ground?
+-- seems like it always just goes to the floating continent cutscene in the WoR
+-- seems like it is only for the Blackjack in the WoB
 AirshipGround=||do	-- worldScript
 	--_0a0059
 
@@ -10,6 +12,12 @@ AirshipGround=||do	-- worldScript
 	then
 		-- only tested in map3_start to hide the party leader
 		mapFlagSet(701, true)
+		-- this seems to auto-run map3_touch1 aka "FloatingIslandCinematic", which does the jump onto floating island.
+		-- should 158 be set?
+		-- map3_touch1 sets it at the end (and skips this)
+		-- but 301 daryls tomb clears it again (thus hitting this?)
+		-- then maybe 157 needs to be cleared?
+		-- or maybe AirshipGround just shouldn't be called?
 		setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x09}, noFadeIn=true, useStartEvent=true}
 	else
 		setMap{mapIndex=7, setParentMap=true, dir=0, pos={0x08, 0x23}}

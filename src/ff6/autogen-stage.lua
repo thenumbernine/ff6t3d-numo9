@@ -14,10 +14,35 @@ local AutogenStage = Stage:subclass()
 AutogenStage.initData = |:, args|do
 	-- vec3 to be voxelmap-stage-compat
 	self.size = args!.size -> (|size| vec3(size![1], size![2], 0))
-	self.aux = mapAuxInfo![1+self!.originalIndex]
+	local aux = mapAuxInfo![1+self!.originalIndex]
+	self.aux = aux
 	self.drawWrap = args.drawWrap
-	if #self.aux.zAndLayers == 0 then
+	if #aux.zAndLayers == 0 then
 		print('!!! WARNING !!! AutogenStage mapIndex='..tostring(self.originalIndex)..' has no layers, nothing will be drawn')
+	end
+
+	-- i still don't get this but I at least have figured out for certain specific main vs sub flags that certain blending should occur ...
+	-- but for certain stages (floating island) it is equivalent to drawing layer 3 between layers 1 and 2
+	-- i'm sure that'll change with subtract, and a general solution is ultimately needed
+	-- ...
+	-- so for colorMath #4 i.e. {cm=0000:0010b, main=0001:0011b, sub=0001:0111b, half=true}
+	-- I'm just gonna re-insert layer-3 between layers 1 and 2
+		-- color-math #4:
+	if aux.colorMath
+	and aux.colorMath.main == 19
+	and aux.colorMath.sub == 23
+	and aux.colorMath.cm == 2
+		-- layer-3 priority: 2/0, 1/0, 2/1, 1/1, 3/0
+	and aux.zAndLayers
+	and #aux.zAndLayers == 5
+	and aux.zAndLayers[1].layer == 2
+	and aux.zAndLayers[1].z == 0
+	and aux.zAndLayers[2].layer == 1
+	and aux.zAndLayers[2].z == 0
+	and #aux.layerTilemaps == 3
+	then
+		local layer3 = table.remove(aux.zAndLayers)
+		table.insert(aux.zAndLayers, 2, layer3)
 	end
 end
 
@@ -116,9 +141,6 @@ AutogenStage.draw = |:, client|do
 		| (cm.subtract and 2 or 0)
 	)
 
-	-- i still don't get this but I at least have figured out for certain specific main vs sub flags that certain blending should occur ...
-	-- but for certain stages (floating island) it is equivalent to drawing layer 3 between layers 1 and 2
-	-- i'm sure that'll change with subtract, and a general solution is ultimately needed
 	for i,zAndLayer in ipairs(aux.zAndLayers) do
 		local layer = zAndLayer.layer
 		local tilemapInfo = aux.layerTilemaps[layer]

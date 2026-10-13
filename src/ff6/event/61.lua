@@ -356,7 +356,17 @@ map61_touch0=||do
 		worldScript{cb=|objIndex|do
 			objSetSpeed(objIndex, 1)
 			objSetVisible(objIndex, false)
+
+-- BEGIN Another figaroEmerge that didn't decode
+			figaroEmerge()
 		end}
+		setMap{mapIndex=61, zUpper=true, dir=0, pos={6, 34}}
+		setParentMap{mapIndex=1, dir=0, pos={81, 85}}
+		mapFlagSet(262, 1)
+		mapFlagSet(199, 1)
+		mapFlagSet(695, 0)
+		mapFlagSet(460, 0)
+-- END Another figaroEmerge that didn't decode
 		return
 	end
 	if mapFlagGet(164) then return end	-- 164 = inWoR

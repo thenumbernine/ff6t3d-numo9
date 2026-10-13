@@ -576,11 +576,12 @@ end
 			vehicleHideRider = true
 			if self.stage and self.stage.originalIndex == 1 then
 				anim = anims.falcon
+				vehiclePaletteOffset = 128
 			else
 				anim = anims.blackjack
+				vehiclePaletteOffset = 0
 			end
 			vehiclePaletteIndex = airshipPalIndex
-			vehiclePaletteOffset = 0
 		else
 			anim = anims[vehicle]
 		end

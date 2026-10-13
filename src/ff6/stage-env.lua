@@ -65,6 +65,7 @@ npcAct = |func, npcEnt, playerEnt, client|do
 	--  wait does start events trigger "eventIsRunning"?
 	--  should start events trigger "eventIsRunning"?
 	-- NOTICE without this line, cyan intro fight with sabin shadow stalls short when they should jump into magiteks
+	-- but WITh this line, you cannot talk to Duane until the dog walks down the stairs
 
 	-- see if the callback exists first
 	-- before fixing the party at our leader's location

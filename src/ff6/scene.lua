@@ -237,7 +237,11 @@ print('load found & running '..startFuncName)
 		-- but we need AirshipGround for cutscenes like after thamasa
 		--eventEnv.runEvent(events!.AirshipDeck)
 		-- even if we do walk into the airship, the flags are still set so that it thinks it's immediately flying
-		eventEnv.runEvent(events!.AirshipGround)
+		if gameState.mapFlagGet'inWoR' then
+			eventEnv.runEvent(events!.AirshipDeck)
+		else
+			eventEnv.runEvent(events!.AirshipGround)
+		end
 	end
 
 	gameState.initStagePalette()

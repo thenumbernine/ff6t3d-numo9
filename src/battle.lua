@@ -398,6 +398,16 @@ Battle.endBattle = |:|do
 		end
 	end
 
+	-- remove ai threads
+	local monsterBattleScriptEnv = require 'ff6.monster-battle-script-env'
+	local ctxs = monsterBattleScriptEnv.contextPerThread
+	for _,th in ipairs(table.keys(ctxs)) do
+		local ctx = ctxs[th]
+		if ctx.battle == self then
+			ctxs[th] = nil
+		end
+	end
+
 	battles:removeObject(self)
 end
 

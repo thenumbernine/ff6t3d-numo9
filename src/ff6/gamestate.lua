@@ -527,7 +527,7 @@ battleVarInc = |flagIndex, value| do
 	battleFlagBytes[flagIndex] += value
 	battleFlagBytes[flagIndex] &= 0xff
 end
-battleVarInc = |flagIndex, value| do
+battleVarDec = |flagIndex, value| do
 	battleFlagBytes[flagIndex] = battleFlagBytes[flagIndex] or 0
 	battleFlagBytes[flagIndex] -= value
 	battleFlagBytes[flagIndex] &= 0xff
@@ -583,6 +583,7 @@ eventGetLeader = ||sortedObjs[1]
 -- this is my "SortObjs" method
 -- ... which in snes is called every 4 frames upon request
 -- but I'll just do it immediately and hope nothing bad happens.
+-- (should this also move current-army to current-stage?)
 rebuildSortedObjs=||do
 	eventPriorityChars = eventPriorityChars or table()
 	local client = gameState.client
@@ -947,12 +948,12 @@ with all that said ...
 another is south figaro.
 and another is cave to south figaro WoR turtle scene.
 --]]
-if client.stage.originalIndex == 20
+if client.stage.originalIndex == 20		-- WoB Narshe at intro
 and mapIndex == 0
 and destPos.x == 84 and destPos.y == 33
 then
 	destPos.y += 1
-elseif client.stage.originalIndex == 75
+elseif client.stage.originalIndex == 75	-- WoB South Figaro
 and mapIndex == 0
 and destPos.x == 85 and destPos.y == 112
 then
@@ -962,7 +963,7 @@ and mapIndex == 0
 and destPos.x == 117 and destPos.y == 61
 then
 	destPos.y -= 1
-elseif client.stage.originalIndex == 55
+elseif client.stage.originalIndex == 55		-- WoB Figaro Castle
 and mapIndex == 0
 and destPos.x == 30 and destPos.y == 48
 then
@@ -972,6 +973,21 @@ and mapIndex == 1
 and destPos.x == 76 and destPos.y == 240
 then
 	destPos.x -= 1
+elseif client.stage.originalIndex == 74	-- WoR South Figaro
+and mapIndex == 1
+and destPos.x == 113 and destPos.y == 95
+then
+	destPos.x += 1
+elseif client.stage.originalIndex == 90	-- WoR South Figaro Turtle Cave Room
+and mapIndex == 92
+and destPos.x == 68 and destPos.y == 12
+then
+	destPos.y -= 1
+elseif client.stage.originalIndex == 55	-- WoR Figaro Castle
+and mapIndex == 1
+and destPos.x == 81 and destPos.y == 85
+then
+	destPos.y += 1
 end
 
 
@@ -1038,8 +1054,10 @@ end
 			end
 		end
 
-		for _,aux in ipairs(newStage.aux) do
-			reset('tilemap', aux.tilemap)
+		if newStage.aux and newStage.aux.layerTilemaps then
+			for _,tilemapInfo in ipairs(newStage.aux.layerTilemaps) do
+				reset('tilemap', tilemapInfo.tilemap)
+			end
 		end
 
 		-- in with the new...
@@ -1057,13 +1075,16 @@ end
 
 	client.stage = newStage	-- client always use this stage, regardless of his army/ents
 
+	-- everything8215/src/field/init.asm LoadMap
+	-- local control is cleared when loading a new map
+	-- hmmmm but Ebot's Rock seems to expect these to clear even when loading same map.
+	-- does anyone need them to preserve when loading same map?
+	for i=0,15 do
+		mapFlagSet(mapFlagIndex.localControl+i, false, true)
+	end
+
 	-- trying to go by everything8215/ff6 LoadMap
 	if not sameMap then
-		-- everything8215/src/field/init.asm LoadMap
-		-- local control is cleared when loading a new map
-		for i=0,15 do
-			mapFlagSet(mapFlagIndex.localControl+i, false, true)
-		end
 		-- clear flags 432-439 0xbf == 10111111_2
 		-- (i.e. mapFlagBytes[54] & 0xbf)
 		mapFlagSet(432, false, true)

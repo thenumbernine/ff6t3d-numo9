@@ -43,16 +43,7 @@ enemyFormationSlot = range(0,5):mapi(|i| ({}, i)):setmetatable(nil)
 -- 0-3 placeholder
 characterFormationSlot = range(0,3):mapi(|i| ({}, i)):setmetatable(nil)
 
-
--- these are run by monster #370, which is Gau when he pops in from the Veldt
-addGauToParty = ||do
-print'addGauToParty'
-	if ctx().call ~= 'react' then return end 	-- not called during react() <-> no targeted ents
-	-- but this is called on Gau act, even after he says "I'm hungry"
-	-- with no other condition
-	-- so I think I still have to check here whether he was targeted with Dried Meat
-	if not wasTargetedWithItem'Dried Meat' then return end
-
+reallyAddGauToParty=||do
 	local client = gameState.client
 	local numChars = #client.army.ents:filteri(|e| e)
 	if numChars >= 4 then return end	-- can't add
@@ -80,13 +71,41 @@ print'addGauToParty'
 	gameState.formationBattlePushChar[12].hidden = false
 	gameState.formationBattlePushChar[12].scriptDeleted= false
 
+	GS.mapFlagSet(763, true, true)	-- charAvail_gau
+
 	ctx().battle?:setGauLeapFlags()	-- TODO this should be written as `args.battle:setGauLeapFlags?()`
+end
+
+-- these are run by monster #370, which is Gau when he pops in from the Veldt
+addGauToParty = ||do
+print'addGauToParty'
+	if ctx().call ~= 'react' then return end 	-- not called during react() <-> no targeted ents
+	-- but this is called on Gau act, even after he says "I'm hungry"
+	-- with no other condition
+	-- so I think I still have to check here whether he was targeted with Dried Meat
+	if not wasTargetedWithItem'Dried Meat' then return end
+
+	reallyAddGauToParty()
+	-- but don't end because there are a few more setFlags that should run in the ai script
 end
 endBattleAfterGauReturnsFromVeldt = ||do
 	print'endBattleAfterGauReturnsFromVeldt'
-	if ctx().call ~= 'react' then return end 	-- not called during react() <-> no targeted ents
+	if ctx().call ~= 'act' then return end 	-- only allow call during act()
 	-- assume we are operating on a Battle that has had its checkEndBattle overridden so ...
+	reallyAddGauToParty()
+	-- this has to end, because in the act(), there is no trailing commands or endBattle()
 	endBattle()
+end
+
+--[[
+args:
+	exitEffect
+	scrollBG
+	battleIndex = next formationIndex to use
+	restoreMonsters = idk, restore monsters HP?
+--]]
+changeBattle=|args|do
+	print'changeBattle'
 end
 
 -- [[ battle-env stuff, runs on a separate script cmdset

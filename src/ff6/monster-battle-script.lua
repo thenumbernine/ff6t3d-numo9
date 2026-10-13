@@ -3907,7 +3907,7 @@ return {
 			and 0 ~= targetStatus(getObj(5)) & (1 << 0x028)
 			then
 				battleFlagSet(2, true)
-				dialog("Come on, [SLEEP 5]![PAUSE]\nThere's no going back![PAUSE][END]")	-- 67
+				dialog("Come on, [SABIN]![PAUSE]\nThere's no going back![PAUSE][END]")	-- 67
 			return end--if
 			if monsterTimer(self) > 100
 			then
@@ -7641,7 +7641,7 @@ return {
 				dialog("Ooh…I'm hungry![PAUSE]")	-- 35
 			return end--if
 			addGauToParty()
-			dialog("Uwao, aooh![PAUSE] I'm [SLEEP 11]![PAUSE]\nI'm your friend![PAUSE]\nLet's travel together![PAUSE][END]")	-- 36
+			dialog("Uwao, aooh![PAUSE] I'm [GAU]![PAUSE]\nI'm your friend![PAUSE]\nLet's travel together![PAUSE][END]")	-- 36
 			endBattleAfterGauReturnsFromVeldt()
 		end,
 		react=|:|do

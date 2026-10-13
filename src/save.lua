@@ -233,7 +233,7 @@ xpcall(||do
       ofs=411,
       count=4,
       fields={
-        {name="0", ofs=0, size=2},
+        {name="duration", ofs=0, size=2},
         {name="cblo", ofs=2, size=2},
         {name="cbHiAndFlags", ofs=4, size=1},
       },
@@ -801,7 +801,7 @@ print('!!! how did you get so many units in your team? !!! only saving '..Client
 			local cb = timer.cb or 0
 			reportstructbegin('timer', numTimers)
 			local duration = timer.endTime and (timer.endTime - time()) * 60 or 0
-			pushword('duration', duration)
+			pushword(duration, 'duration')
 			pushword(cb & 0xffff, 'cblo')
 			pushbyte(
 				((cb >> 16) & 0xf)

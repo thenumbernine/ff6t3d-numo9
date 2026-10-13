@@ -1918,10 +1918,20 @@ showLightOfJudgment1 = ||print'showLightOfJudgment1'	-- these can all be one
 showLightOfJudgment2 = ||print'showLightOfJudgment2'
 showLightOfJudgment3 = ||print'showLightOfJudgment3'
 showLightOfJudgment4 = ||print'showLightOfJudgment4'
-showFalconRiseFromWater = ||print'showFalconRiseFromWater'
+showFalconRiseFromWater = ||do
+	print'showFalconRiseFromWater'
+	gameState.airship.hidden = false
+	gameState.airship:moveToStage(gameState.client.stage, client.army.leader.standPos)
+	gameState.airship.anim = require 'anims'.falcon
+	gameState.airship.paletteOffset = 128
+end
 airshipShowCrashing = ||print'airshipShowCrashing'
 airshipShowSmoking = ||print'airshipShowSmoking'
-showVectorApproach = ||print'showVectorApproach'
+showVectorApproach = ||do
+	print'showVectorApproach'
+	--gameState.airship.hidden = false
+	--gameState.airship:moveToStage(gameState.client.stage, client.army.leader.standPos)
+end
 vehicleSetGfx = |gfx|print('vehicleSetGfx', gfx)	-- 'falcon', 'bird', 'morphed_terra'
 showCinematicF6 = ||print'showCinematicF6'
 
@@ -1929,7 +1939,7 @@ showCinematicF6 = ||print'showCinematicF6'
 airshipSetPos = |x, y|do
 	print('airshipSetPos', x, y)
 	local client = gameState.client
-	local airship = client.ents[18]
+	local airship = gameState.airship
 	if airship.stage ~= client.stage then
 		airship:moveToStage(client.stage)
 	end
