@@ -74,13 +74,13 @@ local entStepShouldBattle = |leader, rateModifier|do
 	end
 	-- encounter rate is based on tile properties (rarely ... but it is at least in the first Narshe & Figaro zones ...)
 	-- and on whether you have charm bangle equipped.
-	client.worldEncounterStepCounter += 192 * (rateModifier or 1) * army:getEncounterRate()
+	client.encounterStepCounter += 192 * (rateModifier or 1) * army:getEncounterRate()
 	-- I think this doesn't get reset until the next battle...
-	if client.worldEncounterNext >= (client.worldEncounterStepCounter >> 8) then return false end
+	if client.encounterNext >= (client.encounterStepCounter >> 8) then return false end
 
 	-- reset
-	client.worldEncounterStepCounter = 0
-	client.worldEncounterNext = math.random(0,255)
+	client.encounterStepCounter = 0
+	client.encounterNext = math.random(0,255)
 
 	return true
 end
@@ -1408,7 +1408,6 @@ loadStage = |index|do
 				end
 			end
 			local randomBattleIndex = formationFlags:pickRandom()
-print('picking veldt battle', randomBattleIndex)
 			return randomBattleIndex
 		end
 
@@ -1440,7 +1439,6 @@ print('picking veldt battle', randomBattleIndex)
 		stage.onClientStep = |:, playerEnt|do
 			local randomBattleIndex, rateModifier, isVeldt = self:getRandomBattleIndexAndRateModifier(playerEnt)
 			if entStepShouldBattle(playerEnt, rateModifier) then
-				-- TODO here lookup the world tile info and determine if it's veldt or not
 				fork(||do
 					self:doRandomBattleIndex(randomBattleIndex, isVeldt)
 				end)

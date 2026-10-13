@@ -369,8 +369,8 @@ Client.init = |:, ...|do
 end
 
 -- used by world map for random battles
-Client.worldEncounterStepCounter = 0
-Client.worldEncounterNext = math.random(0,255)
+Client.encounterStepCounter = 0
+Client.encounterNext = math.random(0,255)
 
 -- fork for drawing
 Client.fork = |:, ...| self.drawThreads:add(...)
@@ -787,14 +787,20 @@ Client.update = |:|do
 
 	-- handle map transitions here
 	-- see if we walked outside the stage
-	if scene.onClientStep
-	and not ent.battle
+	if not ent.battle
 	and (
 		math.floor(ent.lastpos.x) ~= math.floor(ent.pos.x)
 		or math.floor(ent.lastpos.y) ~= math.floor(ent.pos.y)
 		or math.floor(ent.lastpos.z) ~= math.floor(ent.pos.z)
 	) then
-		scene:onClientStep(self)
+		-- check for battles
+		if stage.onClientStep then
+			stage:onClientStep(ent)
+		end
+		-- clear our 'has stepped' flag
+		if scene.onClientStep then
+			scene:onClientStep(ent)
+		end
 	end
 
 	if not ent.battle
@@ -832,8 +838,8 @@ Client.refreshStage = |:, stage|do
 	end
 
 	-- reset encounter counter
-	self.worldEncounterStepCounter = 0
-	self.worldEncounterNext = math.random(0,255)
+	self.encounterStepCounter = 0
+	self.encounterNext = math.random(0,255)
 end
 
 Client.render = |:|do
