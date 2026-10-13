@@ -33,6 +33,7 @@ Entity.animSpeed = 6
 Entity.walkSpeed = 3.25	-- in tiles-per-second.  3.25 is default for ff6
 Entity.billboardPitch = true
 Entity.billboardYaw = true
+Entity.billboardOfs = vec2()	-- offset in view space to draw sprite from its typical anchor point of bottom-center
 
 Entity.init = |:,args| do
 	-- [[ ok lets see how well I can do this ...
@@ -99,6 +100,10 @@ Entity.init = |:,args| do
 	if args.spriteScale then
 		self.spriteScale = vec2(args.spriteScale)
 	end
+	if args.billboardOfs then
+		self.billboardOfs = vec2(args.billboardOfs)
+	end
+	self.hflip = args.hflip	-- TODO use spriteScale?  spriteScale is for vertexes, hflip is for tile orientation
 
 	self.billboardYaw = args.billboardYaw or self.billboardYaw
 	self.billboardPitch = args.billboardPitch or self.billboardPitch
@@ -582,11 +587,11 @@ end
 		spriteHeight = frame.spriteHeight
 	end
 	if self.hflip then hflip = not hflip end
+	local billboardOfsX, billboardOfsY = self.billboardOfs.x, self.billboardOfs.y
 
 	local vehicleHideRider
 	local vehiclePaletteOffset
 	local vehiclePaletteIndex = char1PalIndex
-	local vofs = 0
 	if vehicle then
 		if vehicle == 'magitek' then
 			spriteWidth = math.min(spriteWidth, 2)
@@ -595,7 +600,7 @@ end
 		-- pre-vehicle-draw offset
 		mattrans(0, self.vehicleYOfs[vehicle] or self.vehicleYOfs[1] or 0, 1e-3)
 		-- post-vehicle-draw-offset
-		vofs = self.vehicleCharYOfs[vehicle] or self.vehicleCharYOfs[1] or 0
+		billboardOfsX += self.vehicleCharYOfs[vehicle] or self.vehicleCharYOfs[1] or 0
 
 		vehiclePaletteOffset = raft
 			and 11 << 4
@@ -621,8 +626,8 @@ end
 				poke(ramaddr'paletteBlobIndex', vehiclePaletteIndex)
 				spr(
 					frame.spriteIndex,	-- spriteIndex
-					self.spriteScale.x * 4 * frame.spriteWidth / 16,	-- screenX, screenY
-					-self.spriteScale.y * 8 * frame.spriteHeight / 16,
+					self.spriteScale.x * frame.spriteWidth * .25,	-- screenX
+					-self.spriteScale.y * frame.spriteHeight * .5,	-- screenY
 					frame.spriteWidth, frame.spriteHeight,				-- tilesWide, tilesHigh
 					vehiclehflip and 1 or 0,									-- orientation2D
 					-self.spriteScale.x / 16, self.spriteScale.y / 16,	-- scaleX, scaleY
@@ -648,8 +653,8 @@ end
 			-- now everything is mirrored
 			-- so to get left, we have to apply mirror to what is normal left
 			spr(spriteIndex,
-				self.spriteScale.x * 4 * spriteWidth / 16,
-				vofs - self.spriteScale.y * 8 * spriteHeight / 16,
+				self.spriteScale.x * spriteWidth * .25 + billboardOfsX,
+				-self.spriteScale.y * spriteHeight * .5 + billboardOfsY,
 				spriteWidth, spriteHeight,
 				hflip and 1 or 0,
 				-self.spriteScale.x / 16, self.spriteScale.y / 16,

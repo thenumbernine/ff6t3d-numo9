@@ -280,6 +280,19 @@ these are all outside vs inside flags:
 		f:write('\t\t', 'standPos = {'..x..', '..y..', -1},\n')
 
 		f:write('\t\t', 'animIndex = '..(1+n.graphics)..',\n')
+
+		-- the npc itself has a 'specialNPC' flag, but that info should've been associated with the sprite instead of the npc ...
+		local specialType = game.spriteSpecial[game.spriteNames[n.graphics]]
+		if specialType == '32x32' then
+			-- fun fact, increasing billboardOfs.x moved it left and not right
+			f:write('\t\t', 'billboardOfs = {-.25, 1},\n')
+		elseif specialType then
+			f:write('\t\t', 'billboardOfs = {.25, 0},\n')
+		end
+		if n.hflip ~= 0 then
+			f:write('\t\t', 'spriteScale = {-1, 1},\n')
+		end
+
 		f:write('\t\t', 'palette = '..(blobs.paletteBlobIndexForName!['Characters #1'] + (n.palette >> 4))..',\n')
 		f:write('\t\t', 'paletteOffset = '..((n.palette & 0xf) << 4)..',\n')
 
