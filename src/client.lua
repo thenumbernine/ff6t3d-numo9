@@ -1049,12 +1049,11 @@ Client.render = |:|do
 			y += 8
 		end
 		local txt = |s|do
+			if x + 8 * #s > 8*60 then
+				newline()
+			end
 			text(s, x, y, colors.white, colors.clear, 1, 1)
 			x += 8 * #s
-			if x > 8*58 then
-				newline()
-				x = 8
-			end
 		end
 		txt'canTurnCamera=' txt(tostring(self.canTurnCamera)) newline()
 		txt'canControlLeader=' txt(tostring(self.canControlLeader)) newline()
@@ -1099,7 +1098,7 @@ Client.render = |:|do
 			end
 		end
 		for i,army in ipairs(self.armies) do
-			txt('army['..i..'] = {')
+			txt(('army[%d] = {'):format(i))
 			local sep = ''
 			for j,ent in ipairs(army.ents) do
 				txt(sep)
@@ -1113,6 +1112,41 @@ Client.render = |:|do
 			checkent(self.ents[i])
 			txt', '
 			if i % 4 == 0 then newline() end
+		end
+
+		if clientEnt
+		and stage.getTileProps
+		and stage.originalIndex
+		and stage.originalIndex > 3	-- TODO make another one for world props, but they are a different set of flags
+		then
+			for layer=1,2 do
+				local tileProps = stage:getTileProps(layer, clientEnt.standPos.x, clientEnt.standPos.y)
+				if tileProps then
+					newline()
+					txt(('layer=%d'):format(layer))
+					txt((' tileProps=%04x'):format(tileProps))
+					if tileProps == 7 then
+						txt' thruTile'
+					elseif tileProps == 0xfff7 then
+						txt' impassible'
+					else
+						txt((' zLevel=%d'):format(tileProps&7))
+						if 0 ~= 8 & tileProps then txt' topPrio' end
+						if 0 ~= 0x10 & tileProps then txt' botPrio' end
+						if 0 ~= 0x20 & tileProps then txt' door' end
+						if 0 ~= 0x40 & tileProps then txt' stairUR' end
+						if 0 ~= 0x80 & tileProps then txt' stairUL' end
+						if 0 ~= 0x100 & tileProps then txt' passR' end
+						if 0 ~= 0x200 & tileProps then txt' passL' end
+						if 0 ~= 0x400 & tileProps then txt' passD' end
+						if 0 ~= 0x800 & tileProps then txt' passU' end
+						if 0 ~= 0x1000 & tileProps then txt' unk14' end
+						if 0 ~= 0x2000 & tileProps then txt' unk15' end
+						if 0 ~= 0x4000 & tileProps then txt' ladder' end
+						if 0 ~= 0x8000 & tileProps then txt' passNPC' end
+					end
+				end
+			end
 		end
 	end
 --]]

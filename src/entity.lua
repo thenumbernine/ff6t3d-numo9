@@ -11,6 +11,7 @@ local colors = require 'util'.colors
 local drawTextWithBorder = require 'util'.drawTextWithBorder
 local animGetFrame = require 'anim'.animGetFrame
 local anims = require 'anims'
+local fork = require 'util'.fork
 
 
 local compassDirs = {
@@ -214,6 +215,34 @@ Entity.lookDirv=|:,x,y|do
 end
 
 Entity.update = |:|do
+	if not self.client
+	and self.wanderIdle
+	then
+		self:doWanderIdle()
+	end
+end
+
+--Entity.nextWanderIdleTime = 0
+Entity.doWanderIdle=|:|do
+	-- TODO move to Entity so NPCs can use this
+	local t = time()
+	if not self.walkThread
+	--and t > self.nextWanderIdleTime
+	then
+		--self.nextWanderIdleTime = t + 1 + math.random()
+		local newDirIndex = math.random(0,3)
+		self.dirIndex = newDirIndex
+		local newDir = dirForIndex[newDirIndex]
+		local nx = self.standPos.x + newDir.x
+		local ny = self.standPos.y + newDir.y
+		local nz = self.standPos.z + newDir.z
+		if self.stage:canWanderOnto(self, nx, ny, nz) then
+			self.walkThread = fork(||do
+				self:walkAlongPath{self.standPos, vec3(nx, ny, nz)}
+				self.walkThread = nil
+			end)
+		end
+	end
 end
 
 -- this is called when battle ends to reset stast on living units

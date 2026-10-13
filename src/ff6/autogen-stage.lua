@@ -5,8 +5,10 @@ local matpop = require 'numo9.matstack'.pop
 local mapAuxInfo = require 'ff6.autogen-stage-aux'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
+local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 
 local baseSheetIndex = sheetBlobIndexForName['generated map sheet world 0']
+local tilePropsDataBlobBaseIndex = dataBlobIndexForName!['generated world 0 tile props']
 
 
 local AutogenStage = Stage:subclass()
@@ -210,6 +212,59 @@ AutogenStage.onClientExitBorder = |:,ent|do
 			end
 		end
 	end
+end
+
+-- expects integers
+-- returns for the world x,y
+AutogenStage.getTileProps = |:, layer, x, y|do
+	if x < 0 or x >= self.size.x
+	or y < 0 or y >= self.size.y
+	then return end
+
+	local aux = self!.aux
+	if not aux.tilePropsDataRelIndex then return end	-- serpent trench doesn't have
+	local tilePropsDataBlobIndex = aux.tilePropsDataRelIndex + tilePropsDataBlobBaseIndex
+--assert.eq(bloblen('data', tilePropsDataBlobIndex), 512)
+	local layerInfo = aux.layerTilemaps[layer]
+	if not layerInfo then return end
+
+	local tx = x  + layerInfo.tilemapOfsX
+	-- TODO ever need to wrap?
+	local ty = self.size.y - 1 - y + layerInfo.tilemapOfsY
+	local tile55 = tget(layerInfo.tilemap, tx, ty)
+	local tileIndex = ((tile55 >> 1) & 0xf) | ((tile55 >> 2) & 0xf0)
+	local tilePropsBlobAddr = blobaddr('data', tilePropsDataBlobIndex)
+	return peekw(tilePropsBlobAddr + (tileIndex << 1))
+end
+
+-- expects integers
+AutogenStage.canWanderOnto = |:, e, x, y, z|do
+	if x < 0 or x >= self.size.x
+	or y < 0 or y >= self.size.y
+	then return false end
+
+	if not self.originalIndex then
+		if not self:canStand(x, y, z) then return false end
+	else
+		if self.originalIndex > 3 then	 -- world maps have dif flags
+			-- instead of canStand (used for battle placement)
+			-- use the npc wander flag of the tilemap
+			-- ... which layer is the npc on?
+
+			local tileProps = self:getTileProps(1, x, y)
+			if tileProps then
+				if tileProps == 0xfff7 then return false end	-- impassible
+				if tileProps ~= 7 then	-- thru-tile
+					local passableNPC = 0 ~= 0x8000 & tileProps
+--print('passable at', x, y, ('0x%04x'):format(tileProps), passableNPC)
+					if not passableNPC then return false end
+				end
+			end
+		end
+	end
+
+	-- and no solid ents at the position to block you
+	return not self:hasBlockingEntAtStandPos(e, x, y, z)
 end
 
 return AutogenStage

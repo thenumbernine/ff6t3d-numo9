@@ -1167,27 +1167,10 @@ because if you set the characters there then they move out of place...
 		and army.client
 		and army.client.army == army
 	) then
-		-- TODO move to Entity so NPCs can use this
-		if self.wanderIdle
-		and time() > (self.nextMoveTime or 0)
-		then
-			local newDir = math.random(0,3)
-			local newStandPos = self.standPos + dirForIndex[newDir]
-			if self.stage:canStand(newStandPos:unpack())
-			-- and no solid ents at the position to block you
-			and not self.stage:hasBlockingEntAtStandPos(self, newStandPos:unpack())
-			then
-				if not self.walkThread then
-					self.walkThread = fork(||do
-						self.dirIndex = newDir
-						self:walkAlongPath{self.standPos, newStandPos}
-						self.nextMoveTime = time() + 1 + math.random()
-						self.walkThread = nil
-					end)
-				end
-			end
+		if self.wanderIdle then
+			self:doWanderIdle()
 		end
-	else
+	else	-- if we have an army and we're the leader of it
 		local leader = army.leader
 		if leader ~= self then
 			local i = army.ents:findi(self)

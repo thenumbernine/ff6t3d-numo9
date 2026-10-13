@@ -383,27 +383,37 @@ Stage.hasBlockingEntAtStandPos = |:, movingEnt, x,y,z| do
 	local z = math.floor(z)
 
 	for _,ent in ipairs(self.ents) do
-		local exmin = math.floor(ent.pos.x)
-		local eymin = math.floor(ent.pos.y)
-		local ezmin = math.floor(ent.pos.z) - 1	-- minus one because that's where standPos is I guess? idk
-		local exmax = exmin + ent.size.x - 1
-		local eymax = eymin + ent.size.y - 1
-		local ezmax = ezmin + ent.size.z - 1
-		if exmin <= x and x <= exmax
-		and eymin <= y and y <= eymax
-		and ezmin <= z and z <= ezmax
-		-- if the solid ent is a friendly then it wont block you
-		-- so only if it either has no army, or if its army is unfriendly
-		--  then it blocks, and we bail out of tests.
+		if not ent.removeMe
+		and not ent.hidden
+		and not ent.scriptDeleted
 		and ent.solid
-		and not (ent.army and ent.army:isFriends(movingEnt.army))
 		then
-			return true
+			local exmin = math.floor(ent.pos.x)
+			local eymin = math.floor(ent.pos.y)
+			local ezmin = math.floor(ent.pos.z) - 1	-- minus one because that's where standPos is I guess? idk
+			local exmax = exmin + ent.size.x - 1
+			local eymax = eymin + ent.size.y - 1
+			local ezmax = ezmin + ent.size.z - 1
+			if exmin <= x and x <= exmax
+			and eymin <= y and y <= eymax
+			and ezmin <= z and z <= ezmax
+			-- if the solid ent is a friendly then it wont block you
+			-- so only if it either has no army, or if its army is unfriendly
+			--  then it blocks, and we bail out of tests.
+			and not (ent.army and ent.army:isFriends(movingEnt.army))
+			then
+				return true
+			end
 		end
 	end
 
 	return false
 end
+
+Stage.canWanderOnto = |:, e, x, y, z|
+	self:canStand(x, y, z)
+	-- and no solid ents at the position to block you
+	and not self:hasBlockingEntAtStandPos(e, x, y, z)
 
 --[[
 x is float
