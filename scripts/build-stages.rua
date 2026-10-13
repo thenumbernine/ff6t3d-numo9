@@ -290,7 +290,12 @@ these are all outside vs inside flags:
 			f:write('\t\t', 'billboardOfs = {.25, 0},\n')
 		end
 		if n.hflip ~= 0 then
-			f:write('\t\t', 'spriteScale = {-1, 1},\n')
+			if specialType then
+				f:write('\t\t', 'spriteScale = {-1, 1},\n')
+			else
+				-- walkign clears hflip but doesnt clear spriteScale (so with spriteScale ppl walk backwards...)
+				f:write('\t\t', 'hfilp = true,\n')
+			end
 		end
 
 		f:write('\t\t', 'palette = '..(blobs.paletteBlobIndexForName!['Characters #1'] + (n.palette >> 4))..',\n')

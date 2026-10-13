@@ -13,8 +13,8 @@ map153_touch5 = assert(map141_touch0)
 
 -- where to put this ...
 map319_start=map320_start:=||do
-	tintColors{fixed=3, first=4, last=119}
-	tintColors{fixed=3, first=224, last=255}
+	tintColors(3, 4, 119)
+	tintColors(3, 224, 255)
 end
 
 map153_start=||do

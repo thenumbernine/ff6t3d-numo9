@@ -4,7 +4,7 @@ return |env|do setfenv(1, env)
 
 map406_start=||do
 	changeMapPalette(14, 21)
-	tintColors{fixed=7, first=224, last=239}
+	tintColors(7, 224, 239)
 end
 
 map406_npc17=map406_npc18:=||do

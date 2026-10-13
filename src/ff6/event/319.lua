@@ -4,8 +4,8 @@ return |env|do setfenv(1, env)
 
 -- also map320_start
 map319_start=||do
-	tintColors{fixed=3, first=4, last=119}
-	tintColors{fixed=3, first=224, last=255}
+	tintColors(3, 4, 119)
+	tintColors(3, 224, 255)
 end
 
 map319_touch1=||do

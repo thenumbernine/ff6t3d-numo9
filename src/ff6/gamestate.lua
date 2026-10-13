@@ -1174,18 +1174,21 @@ end
 		end)
 	end
 
+	local eventEnv = require 'ff6.event-env'
 	if not args.noFadeIn then
 		-- [[ hmm, should I be fading out also? and blocking?
-		require 'ff6.event-env'.fadeAmount = 1
-		require 'ff6.event-env'.fadeIn(1)	-- fade in (to 0) over 1 second
+		eventEnv.fadeAmount = 1
+		eventEnv.fadeIn(1)	-- fade in (to 0) over 1 second
 		-- hmm this is bailing out too quickly and leaving with epsilon fade
 		-- and that kills lighting
 		--]]
 		--[[ for now
-		require 'ff6.event-env'.fadeThread = nil
-		require 'ff6.event-env'.fadeAmount = 0
+		eventEnv.fadeThread = nil
+		eventEnv.fadeAmount = 0
 		--]]
 	end
+	eventEnv.flashAmount = 0
+	eventEnv.finalBlendMode = nil
 
 	--[[
 	ok so intro west narshe caves in map 50 ...

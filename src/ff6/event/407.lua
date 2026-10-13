@@ -647,28 +647,28 @@ map407_touch1=||do
 	end}
 	sleep(1)
 	playSound(9)
-	tintColors{fixed=7, first=224, last=225}
+	tintColors(7, 224, 225)
 	sleep(1/4)
 	playSound(9)
-	tintColors{fixed=7, first=226, last=227}
+	tintColors(7, 226, 227)
 	sleep(1/4)
 	playSound(9)
-	tintColors{fixed=7, first=228, last=229}
+	tintColors(7, 228, 229)
 	sleep(1/4)
 	playSound(9)
-	tintColors{fixed=7, first=230, last=231}
+	tintColors(7, 230, 231)
 	sleep(1/4)
 	playSound(9)
-	tintColors{fixed=7, first=232, last=233}
+	tintColors(7, 232, 233)
 	sleep(1/4)
 	playSound(9)
-	tintColors{fixed=7, first=234, last=235}
+	tintColors(7, 234, 235)
 	sleep(1/4)
 	playSound(9)
-	tintColors{fixed=7, first=236, last=237}
+	tintColors(7, 236, 237)
 	sleep(1/4)
 	playSound(9)
-	tintColors{fixed=7, first=238, last=239}
+	tintColors(7, 238, 239)
 	sleep(1)
 	dialog("ODIN: Don't do it…\nYou can't turn me into Magicite.", {hideBG=true,bottomOfScreen=true})
 	sleep(1)

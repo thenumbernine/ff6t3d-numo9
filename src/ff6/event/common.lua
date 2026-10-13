@@ -708,8 +708,8 @@ end
 
 -- called by map126, map149, map153, map322, map319
 _0b6a55=||do
-	tintColors{fixed=3, first=4, last=119}
-	tintColors{fixed=3, first=240, last=255}
+	tintColors(3, 4, 119)
+	tintColors(3, 240, 255)
 end
 
 -- called by map142, map276, map375

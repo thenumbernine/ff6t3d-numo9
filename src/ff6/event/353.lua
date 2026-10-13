@@ -4,8 +4,8 @@ return |env|do setfenv(1, env)
 
 -- only 353
 local _0b6a6e=||do
-	tintColors{fixed=7, first=4, last=119}
-	tintColors{fixed=7, first=4, last=255}
+	tintColors(7, 4, 119)
+	tintColors(7, 4, 255)
 end
 
 map353_touch0 = assert(SavePoint)

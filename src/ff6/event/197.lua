@@ -70,8 +70,8 @@ map197_touch0=||do
 	createObj(16)
 	objSetVisible(16, true)
 	sortObjects()
-	tintColors{fixed=3, first=4, last=119}
-	tintColors{fixed=3, first=128, last=255}
+	tintColors(3, 4, 119)
+	tintColors(3, 128, 255)
 	fadeIn()
 	waitForFade()
 	objScript{objIndex=16, cb=|objIndex|do
@@ -202,8 +202,8 @@ map197_touch0=||do
 	createObj(16)
 	objSetVisible(16, true)
 	sortObjects()
-	tintColors{fixed=3, first=4, last=119}
-	tintColors{fixed=3, first=128, last=255}
+	tintColors(3, 4, 119)
+	tintColors(3, 128, 255)
 	fadeIn(4)
 	waitForFade()
 	sleep(12/4)
@@ -262,8 +262,8 @@ map197_touch0=||do
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 4, 7)
 	end}
-	tintColors{fixed=3, first=4, last=119}
-	tintColors{fixed=3, first=128, last=255}
+	tintColors(3, 4, 119)
+	tintColors(3, 128, 255)
 	fadeIn(8)
 	waitForFade()
 	sleep(1)
@@ -325,8 +325,8 @@ map197_touch0=||do
 	createObj(25)
 	objSetVisible(25, true)
 	sortObjects()
-	tintColors{fixed=3, first=4, last=119}
-	tintColors{fixed=3, first=128, last=255}
+	tintColors(3, 4, 119)
+	tintColors(3, 128, 255)
 	fadeIn(8)
 	waitForFade()
 	sleep(12/4)

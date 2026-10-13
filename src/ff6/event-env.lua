@@ -1228,13 +1228,22 @@ print('changeMapPalette', dst, src)
 	memcpy(dstaddr, srcaddr, 32)	-- 16 colors x 2 bytes per color
 end
 
---[[
-args:
-	fixed
-	first
-	last
---]]
-tintColors=|args|do end
+tintColors=|colorFlags, first, last|do
+	local stage = client and client.stage
+	if not stage then return end
+	for i=first,last do
+		-- sometimes first/last are up to 255, so how will that work with stages with paletteOffset?
+		local r,g,b,a = rgba_5551_to_4ch(pal(
+			(i + stage.paletteOffset) | (stage.palette << 8)
+		))
+		local l = (r+g+b)/3
+		r = 0 == colorFlags & 1 and 0 or l
+		g = 0 == colorFlags & 2 and 0 or g
+		b = 0 == colorFlags & 4 and 0 or b
+		local pi = i | (paletteBlobIndexForName.map_dynamic << 8)
+		pal(pi, rgba_4ch_to_5551(r,g,b,a))
+	end
+end
 
 showLamp = |radius|do end
 
@@ -2044,15 +2053,32 @@ end
 unlockAllSwdTechs=||print'unlockAllSwdTechs'
 unlockBumRush=||print'unlockBumRush'
 
--- why are these args so different from the color math props table args?
+-- what uses this? and what should it do?
+finalBlendColor = vec3(1,1,1)
 setFixedColorMathAdd=|intensity, speed, colorFlags|do
 	print('setFixedColorMathAdd', intensity, speed, colorFlags)
+	finalBlendMode = 0
+	local lum = intensity / 7
+	finalBlendColor:set(
+		(colorFlags & 1) * lum,
+		((colorFlags >> 1) & 1) * lum,
+		((colorFlags >> 2) & 1) * lum
+	)
 end
 setFixedColorMathSub=|intensity, speed, colorFlags|do
 	print('setFixedColorMathSub', intensity, speed, colorFlags)
+	finalBlendMode = 2
+	local lum = intensity / 7
+	finalBlendColor:set(
+		(colorFlags & 1) * lum,
+		((colorFlags >> 1) & 1) * lum,
+		((colorFlags >> 2) & 1) * lum
+	)
 end
 disableFixedColorMath=||do
 	print'disableFixedColorMath'
+	finalBlendMode = nil
+	finalBlendColor:set(1,1,1)
 end
 
 -- returns r,g,b,a in range [0,31]

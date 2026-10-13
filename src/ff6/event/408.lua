@@ -4,7 +4,7 @@ return |env|do setfenv(1, env)
 
 map408_start=||do
 	changeMapPalette(15, 0)
-	tintColors{fixed=7, first=240, last=255}
+	tintColors(7, 240, 255)
 	objEnableCollisionEvent(19, true)
 	if not mapFlagGet(734) then return end
 	setMapLayer{layer=1, x=31, y=47, w=5, h=5, data={156, 110, 74, 74, 48, 30, 72, 73, 79, 48, 42, 88, 89, 73, 48, 15, 104, 15, 106, 15, 15, 1, 1, 15, 106}}

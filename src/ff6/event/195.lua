@@ -233,8 +233,8 @@ map195_npc3=||do
 		objAction(objIndex, 34, false)
 		objSetSpeed(objIndex, 2)
 	end}
-	tintColors{fixed=3, first=4, last=119}
-	tintColors{fixed=3, first=128, last=255}
+	tintColors(3, 4, 119)
+	tintColors(3, 128, 255)
 	fadeIn(8)
 	waitForFade()
 	sleep(1)

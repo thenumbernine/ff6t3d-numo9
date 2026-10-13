@@ -235,7 +235,7 @@ end
 InnDream4=||do
 	if mapFlagGet(40) then return end
 	setMap{mapIndex=182, dir=0, pos={0x18, 0x1a}, noFadeIn=true, async=true}
-	tintColors{fixed=7, first=4, last=255}
+	tintColors(7, 4, 255)
 	pixelateScreen(1)
 	fadeIn()
 	waitForFade()

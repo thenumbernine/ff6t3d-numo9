@@ -234,8 +234,8 @@ map50_touch0=||do
 	sortObjects()
 	setScreenLocked(true)
 	fadeInSong(27, 64)
-	tintColors{fixed=3, first=4, last=119}
-	tintColors{fixed=3, first=128, last=255}
+	tintColors(3, 4, 119)
+	tintColors(3, 128, 255)
 	createObj(29)
 	createObj(26)
 	objScript{objIndex=26, block=true, cb=|objIndex|do
@@ -343,8 +343,8 @@ map50_touch0=||do
 	end}
 	objSetVisible(16, true)
 	sortObjects()
-	tintColors{fixed=3, first=4, last=119}
-	tintColors{fixed=3, first=128, last=255}
+	tintColors(3, 4, 119)
+	tintColors(3, 128, 255)
 	fadeIn(4)
 	waitForFade()
 	objScript{objIndex=48, block=true, cb=|objIndex|do

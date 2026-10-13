@@ -423,7 +423,7 @@ _0a1afa=||do
 		showPortraitForCharacter(12)
 		setMap{mapIndex=254, zUpper=true, dir=0, pos={0x55, 0x0e}, noFadeIn=true, async=true}
 		changeMapPalette(14, 13)
-		tintColors{fixed=7, first=4, last=255}
+		tintColors(7, 4, 255)
 		setMapLayer{layer=1, x=82, y=13, w=4, h=3, data={196, 197, 196, 197, 212, 213, 212, 213, 66, 64, 66, 96}, refresh=true}
 		setMapLayer{layer=1, x=85, y=11, w=1, h=2, data={96, 96}, refresh=true}
 		createObj(12)
@@ -742,7 +742,7 @@ _0a1afa=||do
 		objScript{objIndex=19, cb=_0a1d1e}
 	end
 
-	tintColors{fixed=7, first=4, last=119}
+	tintColors(7, 4, 119)
 	for i=1,2 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
 	end
@@ -771,7 +771,7 @@ _0a1afa=||do
 		showPortraitForCharacter(11)
 		setMap{mapIndex=261, zUpper=true, dir=0, pos={0x0c, 0x1d}, noFadeIn=true, async=true}
 		changeMapPalette(14, 19)
-		tintColors{fixed=7, first=4, last=255}
+		tintColors(7, 4, 255)
 		createObj(11)
 		objSetVisible(11, true)
 		createObj(6)
@@ -1077,7 +1077,7 @@ _0a1afa=||do
 		objScript{objIndex=19, cb=_0a1ee1}
 	end
 
-	tintColors{fixed=7, first=4, last=119}
+	tintColors(7, 4, 119)
 	for i=1,2 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
 	end
@@ -1100,7 +1100,7 @@ _0a1afa=||do
 	cutscene("ending character 100")
 	setMap{mapIndex=260, zUpper=true, dir=0, pos={0x08, 0x0a}, noFadeIn=true, async=true}
 	changeMapPalette(14, 8)
-	tintColors{fixed=7, first=4, last=255}
+	tintColors(7, 4, 255)
 	createObj(6)
 	objSetVisible(6, true)
 	createObj(9)
@@ -1457,7 +1457,7 @@ _0a1afa=||do
 	showPortraitForCharacter(0)
 	setMap{mapIndex=268, zUpper=true, dir=0, pos={0x1c, 0x20}, noFadeIn=true, async=true}
 	changeMapPalette(14, 8)
-	tintColors{fixed=7, first=4, last=255}
+	tintColors(7, 4, 255)
 	createObj(6)
 	createObj(9)
 	createObj(4)
@@ -1655,7 +1655,7 @@ _0a1afa=||do
 		objScript{objIndex=18, cb=_0a241c}
 		objScript{objIndex=19, cb=_0a241c}
 
-		tintColors{fixed=7, first=4, last=119}
+		tintColors(7, 4, 119)
 		for i=1,4 do
 			changeBackgroundPalette{func=4, color=7, intensity=3}
 		end
@@ -1675,7 +1675,7 @@ _0a1afa=||do
 
 	showPortraitForCharacter(8)
 	setMap{mapIndex=410, zUpper=true, dir=0, pos={0x24, 0x2b}, noFadeIn=true, async=true}
-	tintColors{fixed=7, first=4, last=255}
+	tintColors(7, 4, 255)
 	createObj(8)
 	objSetVisible(8, true)
 	_0ac819()	-- above
@@ -1931,7 +1931,7 @@ _0a2446=||do
 	if mapFlagGet(755) then
 		showPortraitForCharacter(3)
 		setMap{mapIndex=261, zUpper=true, dir=0, pos={0x35, 0x2a}, noFadeIn=true, async=true}
-		tintColors{fixed=7, first=4, last=255}
+		tintColors(7, 4, 255)
 		createObj(3)
 		objSetVisible(3, true)
 		createObj(6)
@@ -2135,7 +2135,7 @@ _0a2446=||do
 		objScript{objIndex=19, cb=_0a2588}
 	end
 
-	tintColors{fixed=7, first=4, last=119}
+	tintColors(7, 4, 119)
 	for i=1,4 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
 	end
@@ -2164,7 +2164,7 @@ _0a2446=||do
 		showPortraitForCharacter(7)
 		setMap{mapIndex=261, zUpper=true, dir=0, pos={0x0b, 0x13}, noFadeIn=true, async=true}
 		changeMapPalette(14, 12)
-		tintColors{fixed=7, first=4, last=255}
+		tintColors(7, 4, 255)
 		createObj(7)
 		objSetVisible(7, true)
 		createObj(8)
@@ -2305,7 +2305,7 @@ _0a2446=||do
 		objScript{objIndex=19, cb=_0a268d}
 	end
 
-	tintColors{fixed=7, first=4, last=119}
+	tintColors(7, 4, 119)
 	for i=1,6 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
 	end

@@ -46,7 +46,7 @@ map356_npc0=||do
 		showPortraitForCharacter(2)
 		setMap{mapIndex=254, zUpper=true, dir=0, pos={0x25, 0x06}, noFadeIn=true, async=true}
 		map355_start()
-		tintColors{fixed=7, first=4, last=255}
+		tintColors(7, 4, 255)
 		createObj(2)
 		createObj(4)
 		createObj(6)
@@ -223,7 +223,7 @@ map356_npc0=||do
 		end}
 	end
 
-	tintColors{fixed=7, first=4, last=119}
+	tintColors(7, 4, 119)
 	for i=1,6 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
 	end
@@ -249,7 +249,7 @@ map356_npc0=||do
 	syncSPC(2)
 	cutscene("ending character 130")
 	setMap{mapIndex=255, zUpper=true, dir=0, pos={0x0c, 0x0f}, noFadeIn=true, async=true}
-	tintColors{fixed=7, first=4, last=255}
+	tintColors(7, 4, 255)
 	createObj(9)
 	objSetVisible(9, true)
 	createObj(6)
@@ -487,7 +487,7 @@ map356_npc0=||do
 	syncSPC(3)
 	cutscene("ending character 64")
 	setMap{mapIndex=258, zUpper=true, dir=0, pos={0x04, 0x09}, noFadeIn=true, async=true}
-	tintColors{fixed=7, first=4, last=255}
+	tintColors(7, 4, 255)
 	fadeIn()
 	createObj(4)
 	objSetVisible(4, true)
@@ -778,7 +778,7 @@ map356_npc0=||do
 		showPortraitForCharacter(10)
 		setMap{mapIndex=254, zUpper=true, dir=0, pos={0x40, 0x0b}, noFadeIn=true, async=true}
 		changeMapPalette(14, 12)
-		tintColors{fixed=7, first=4, last=255}
+		tintColors(7, 4, 255)
 		createObj(10)
 		createObj(4)
 		objSetVisible(10, true)
@@ -945,7 +945,7 @@ map356_npc0=||do
 		end}
 	end
 
-	tintColors{fixed=7, first=4, last=119}
+	tintColors(7, 4, 119)
 	for i=1,6 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
 	end
@@ -973,7 +973,7 @@ map356_npc0=||do
 	if mapFlagGet(765) then
 		showPortraitForCharacter(13)
 		setMap{mapIndex=256, zUpper=true, dir=0, pos={0x24, 0x31}, noFadeIn=true, async=true}
-		tintColors{fixed=7, first=4, last=255}
+		tintColors(7, 4, 255)
 		createObj(13)
 		createObj(6)
 		createObj(9)
@@ -1149,7 +1149,7 @@ map356_npc0=||do
 			end}
 		end
 
-		tintColors{fixed=7, first=4, last=119}
+		tintColors(7, 4, 119)
 		for i=1,6 do
 			changeBackgroundPalette{func=4, color=7, intensity=3}
 		end

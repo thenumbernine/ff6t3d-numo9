@@ -3,8 +3,8 @@ return |env|do setfenv(1, env)
 
 -- 144 & 321
 _0b6a5e=||do
-	tintColors{fixed=3, first=4, last=119}
-	tintColors{fixed=3, first=240, last=255}
+	tintColors(3, 4, 119)
+	tintColors(3, 240, 255)
 	for i=1,31 do
 		changeBackgroundPalette{func=1, color=5, intensity=3, 75, 75}
 	end

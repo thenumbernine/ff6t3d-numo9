@@ -885,13 +885,13 @@ Client.render = |:|do
 
 	-- daytime?
 	if stage and self.useSunlight then
-		--[[ on whole stage
+		-- [[ on whole stage
 		Lights:makeSunLight(
-			.5 * stage.size:len(),		-- orthoSize
+			stage.size:len(),		-- orthoSize
 			stage.size
 		)
 		--]]
-		-- [[ on client only
+		--[[ on client only
 		Lights:makeSunLight(
 			3 * (view.distBase + view.altBase),		-- orthoSize
 			view.center

@@ -365,6 +365,7 @@ local UI = require 'ui'
 scene.preDrawUI = |:, client|do
 -- [=[
 -- TODO TODO TODO why is the lightmap being drawn with the solid rect?
+-- and how many ways to do the same thing?
 	if eventEnv.fadeAmount > 0 then
 		poke(ramaddr'HD2DFlags', 1) -- this fixes the lightmap bug but kills shadows ...
 		local l = math.floor(31 * math.clamp(eventEnv.fadeAmount, 0, 1))
@@ -392,6 +393,17 @@ scene.preDrawUI = |:, client|do
 		local b = ((c >> 10) & 0x1f) * eventEnv.flashAmount
 		pokew(ramaddr'blendColor', r | (g << 5) | (b << 10) | 0x8000)
 		blend(4)	-- add with constant color
+		rect(0, 0, UI.size.x * 8, UI.size.y * 8, colors.black)
+		blend(-1)
+		poke(ramaddr'HD2DFlags', 0)
+	end
+	if eventEnv.finalBlendMode then
+		poke(ramaddr'HD2DFlags', 1) -- this fixes the lightmap bug but kills shadows ...
+		blend(eventEnv.finalBlendMode)
+		local r = eventEnv.finalBlendColor.x * 31
+		local g = eventEnv.finalBlendColor.y * 31
+		local b = eventEnv.finalBlendColor.z * 31
+		pokew(ramaddr'blendColor', r | (g << 5) | (b << 10) | 0x8000)
 		rect(0, 0, UI.size.x * 8, UI.size.y * 8, colors.black)
 		blend(-1)
 		poke(ramaddr'HD2DFlags', 0)

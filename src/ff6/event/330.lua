@@ -158,8 +158,8 @@ map330_npc1=||do
 		objSetVisible(49, false)
 		sortObjects()
 		setScreenLocked(true)
-		tintColors{fixed=3, first=4, last=119}
-		tintColors{fixed=3, first=128, last=255}
+		tintColors(3, 4, 119)
+		tintColors(3, 128, 255)
 		fadeIn(4)
 		objScript{objIndex=48, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 1)

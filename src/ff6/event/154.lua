@@ -217,9 +217,9 @@ map154_npc1=||do
 	waitForFade()
 	sleep(2)
 	setMap{mapIndex=148, dir=0, pos={0x16, 0x28}, noFadeIn=true, useStartEvent=true, async=true}
-	tintColors{fixed=3, first=4, last=119}
-	tintColors{fixed=3, first=120, last=127}
-	tintColors{fixed=3, first=128, last=255}
+	tintColors(3, 4, 119)
+	tintColors(3, 120, 127)
+	tintColors(3, 128, 255)
 	playSong(0)
 	shakeScreen(246)
 	objSetVisible(49, false)
