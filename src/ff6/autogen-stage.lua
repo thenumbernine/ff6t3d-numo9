@@ -23,6 +23,21 @@ AutogenStage.initData = |:, args|do
 		print('!!! WARNING !!! AutogenStage mapIndex='..tostring(self.originalIndex)..' has no layers, nothing will be drawn')
 	end
 
+	--[[ colorMaths used
+	colorMath=1,
+	colorMath=3,
+	colorMath=4,	<- appears as layer 2 on bottom, layer 3 avgd, then layer 1 on top.  used by floating continent and south figaro cave turtle room
+	colorMath=5,	<- appears sa layer 1 on bottom, layer 2 above, then layer 3 additive-blend on top
+	colorMath=6,
+	colorMath=7,
+	colorMath=8,
+	colorMath=12,
+	colorMath=13,
+	colorMath=14,
+	colorMath=15,
+	colorMath=17,
+	--]]
+
 	-- i still don't get this but I at least have figured out for certain specific main vs sub flags that certain blending should occur ...
 	-- but for certain stages (floating island) it is equivalent to drawing layer 3 between layers 1 and 2
 	-- i'm sure that'll change with subtract, and a general solution is ultimately needed

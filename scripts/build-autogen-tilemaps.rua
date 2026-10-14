@@ -144,13 +144,16 @@ for mapIndex=0,game.countof(game.maps)-1 do
 		assert.le(0, map.colorMath)
 		assert.lt(map.colorMath, game.countof(game.mapColorMathProps))
 		local colorMathProps = game.mapColorMathProps[map.colorMath]
-		mapAuxInfo[1+mapIndex].colorMath = {
+		mapAuxInfo[1+mapIndex].colorMath = map.colorMath
+		--[[
+		{
 			half = 0 ~= colorMathProps.half or nil,
 			subtract = 0 ~= colorMathProps.subtract or nil,
 			cm = 0 ~= colorMathProps.layer and colorMathProps.layer or nil,
 			main = 0 ~= colorMathProps.mainScreen and colorMathProps.mainScreen or nil,
 			sub = 0 ~= colorMathProps.subScreen and colorMathProps.subScreen or nil,
 		}
+		--]]
 	end
 
 	local zAndLayers =
@@ -385,7 +388,9 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 end
 
 -- from vanilla map index+1 to sheet indexes
-path'../src/ff6/autogen-stage-aux.lua':write([=[
+do
+	local f = assert(path'../src/ff6/autogen-stage-aux.lua':open'w')
+	f:write[=[
 --[[
 index is 1+ vanilla map index
 keys: sheets = per-ff6-layer which tile sheet to use
@@ -396,7 +401,34 @@ keys: sheets = per-ff6-layer which tile sheet to use
 		sheet = sheet blob #
 		tilemap = tilemap blob #
 --]]
-return ]=]..tolua(mapAuxInfo)..'\n')
+]=]
+
+	f:write'local colorMaths = {\n'
+	for i=0,game.countof(game.mapColorMathProps)-1 do
+		local colorMathProps = game.mapColorMathProps + i
+		f:write('\t', tolua{
+			cm = 0 ~= colorMathProps.cm and colorMathProps.cm or nil,
+			half = 0 ~= colorMathProps.half or nil,
+			subtract = 0 ~= colorMathProps.subtract or nil,
+			main = 0 ~= colorMathProps.main and colorMathProps.main or nil,
+			sub = 0 ~= colorMathProps.sub and colorMathProps.sub or nil,
+		}, ',\n')
+	end
+	f:write'}\n'
+	f:write'\n'
+
+	f:write('local auxs = ', tolua(mapAuxInfo), '\n')
+	f:write'\n'
+
+	f:write[[
+for _,aux in ipairs(auxs) do
+	aux.colorMath = colorMaths[1+aux.colorMath]
+end
+]]
+
+	f:write'return auxs\n'
+	f:close()
+end
 
 -- from sheet index to vanilla desc: tileset, gfx1-4
 sheetDescFile:close()
