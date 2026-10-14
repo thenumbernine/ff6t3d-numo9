@@ -140,20 +140,11 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	if map.paletteAnimation ~= 0 then
 		mapAuxInfo[1+mapIndex].paletteAnimation = map.paletteAnimation
 	end
+	if map.scroll ~= 0 then
+		mapAuxInfo[1+mapIndex].scroll = map.scroll
+	end
 	if map.colorMath ~= 0 then
-		assert.le(0, map.colorMath)
-		assert.lt(map.colorMath, game.countof(game.mapColorMathProps))
-		local colorMathProps = game.mapColorMathProps[map.colorMath]
 		mapAuxInfo[1+mapIndex].colorMath = map.colorMath
-		--[[
-		{
-			half = 0 ~= colorMathProps.half or nil,
-			subtract = 0 ~= colorMathProps.subtract or nil,
-			cm = 0 ~= colorMathProps.layer and colorMathProps.layer or nil,
-			main = 0 ~= colorMathProps.mainScreen and colorMathProps.mainScreen or nil,
-			sub = 0 ~= colorMathProps.subScreen and colorMathProps.subScreen or nil,
-		}
-		--]]
 	end
 
 	local zAndLayers =
@@ -417,12 +408,30 @@ keys: sheets = per-ff6-layer which tile sheet to use
 	f:write'}\n'
 	f:write'\n'
 
+	f:write'local scrolls = {\n'
+	for i=0,game.countof(game.mapScrolls)-1 do
+		local scroll = game.mapScrolls + i
+		f:write('\t', tolua({
+			{
+				vel={scroll.layer2vel.x, scroll.layer2vel.y},
+				parallax={scroll.layer2magn.x, scroll.layer2magn.y},
+			},
+			{
+				vel={scroll.layer3vel.x, scroll.layer3vel.y},
+				parallax={scroll.layer3magn.x, scroll.layer3magn.y},
+			}
+		}, {indent=false}), ',\n')
+	end
+	f:write'}\n'
+	f:write'\n'
+
 	f:write('local auxs = ', tolua(mapAuxInfo), '\n')
 	f:write'\n'
 
 	f:write[[
 for _,aux in ipairs(auxs) do
 	aux.colorMath = aux.colorMath and colorMaths[1+aux.colorMath]
+	aux.scroll = aux.scroll and scrolls[1+aux.scroll]
 end
 ]]
 

@@ -18,7 +18,7 @@ AutogenStage.initData = |:, args|do
 	self.size = args!.size -> (|size| vec3(size![1], size![2], 0))
 	local aux = mapAuxInfo![1+self!.originalIndex]
 	self.aux = aux
-	self.drawWrap = args.drawWrap
+	self.drawWrap = true -- args.drawWrap
 	if #aux.zAndLayers == 0 then
 		print('!!! WARNING !!! AutogenStage mapIndex='..tostring(self.originalIndex)..' has no layers, nothing will be drawn')
 	end
@@ -118,6 +118,8 @@ AutogenStage.draw = |:, client|do
 	if #aux.zAndLayers == 0 then return end
 	poke(ramaddr'cullFace', 0)
 
+	local t = time()
+
 	--[[ use fixed palette per map
 	poke(ramaddr'paletteBlobIndex', self.palette)
 	-- bits 10-12 of tilemapIndexOffset
@@ -140,14 +142,14 @@ AutogenStage.draw = |:, client|do
 
 	local view = client.view
 	local vx, vy = view.center.x, view.center.y
-	local sx, sy = self.size.x, self.size.y
+	local sizex, sizey = self.size.x, self.size.y
 
 	local mindx, mindy = 0, 0
-	local tx, ty = 0, 0
+	local tbasex, tbasey = 0, 0
 	if self.drawWrap then
 		mindx, mindy = -1, -1
-		tx = math.round(vx / sx)
-		ty = math.round(vy / sy)
+		tbasex = math.round(vx / sizex)
+		tbasey = math.round(vy / sizey)
 	end
 
 	-- TODO only wrap for some stages ... world, serpent trench, lete river, leaving figaro castle on chocobo, etc
@@ -168,19 +170,34 @@ AutogenStage.draw = |:, client|do
 				poke(ramaddr'paletteBlobIndex', paletteAnimBlobIndex)
 				tilemapIndexOffset = paletteAnimOffset
 			end
+
 			if layer == 3 then --0 ~= cm.layer & (1 << (layer-1)) then
 				blend(cmblend)
 			else
 				blend(-1)
 				poke(ramaddr'HD2DFlags', HD2DFlags)
 			end
+
+			local tx, ty = tbasex, tbasey
+			if layer > 1 then
+				local scroll = aux.scroll
+				local layerscroll = scroll and scroll[layer-1]
+				if layerscroll then
+					local vel, parallax = layerscroll.vel, layerscroll.parallax
+					local scrollx = vel[1] * t + (parallax[1] / 16 - 1) * client.view.center.x
+					local scrolly = vel[2] * t + (parallax[2] / 16 - 1) * client.view.center.y
+					tx += (((scrollx / sizex) + .5) % 1) - .5
+					ty += (((scrolly / sizey) + .5) % 1) - .5
+				end
+			end
+
 			local sheetIndex = zAndLayer.sheetOffset + baseSheetIndex
 			for dy=mindx,0 do
 				for dx=mindy,0 do
 					matpush()
 					mattrans(
-						(tx + dx) * sx,
-						(ty + dy + 1) * sy,
+						(tx + dx) * sizex,
+						(ty + dy + 1) * sizey,
 						self.zOffset + (i-1) * self.zScale
 					)
 					matscale(1/16, -1/16, 1/16)
@@ -188,7 +205,7 @@ AutogenStage.draw = |:, client|do
 					tilemap(
 						tilemapInfo.tilemapOfsX,	-- tileX
 						tilemapInfo.tilemapOfsY,	-- tileY
-						sx, sy,						-- tilesWide, tilesHigh
+						sizex, sizey,						-- tilesWide, tilesHigh
 						0, 0,						-- screenX, screenY
 						tilemapIndexOffset,			-- tilemapIndexOffset
 						true,						-- draw16x16Sprites
