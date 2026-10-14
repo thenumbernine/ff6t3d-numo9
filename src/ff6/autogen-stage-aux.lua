@@ -54,6 +54,19 @@ local scrolls = {
 	{{parallax={16, 16},vel={0, 0}},{parallax={16, 16},vel={8, 8}}},
 }
 
+local palAnims= {
+	{{colorCounter=1, type=1, frameCounter=4, firstColor=136, numColors=4, romColorOffset=0},{colorCounter=1, type=1, frameCounter=4, firstColor=18, numColors=4, romColorOffset=0},},
+	{{colorCounter=1, type=1, frameCounter=8, firstColor=194, numColors=14, romColorOffset=0},{colorCounter=0, type=8, frameCounter=0, firstColor=0, numColors=0, romColorOffset=0},},
+	{{colorCounter=1, type=1, frameCounter=8, firstColor=122, numColors=4, romColorOffset=0},{colorCounter=0, type=8, frameCounter=0, firstColor=0, numColors=0, romColorOffset=0},},
+	{{colorCounter=8, type=2, frameCounter=16, firstColor=192, numColors=30, romColorOffset=0},{colorCounter=0, type=8, frameCounter=0, firstColor=0, numColors=0, romColorOffset=0},},
+	{{colorCounter=0, type=8, frameCounter=0, firstColor=0, numColors=0, romColorOffset=0},{colorCounter=0, type=8, frameCounter=0, firstColor=0, numColors=0, romColorOffset=0},},
+	{{colorCounter=4, type=2, frameCounter=24, firstColor=160, numColors=30, romColorOffset=256},{colorCounter=4, type=2, frameCounter=24, firstColor=224, numColors=14, romColorOffset=384},},
+	{{colorCounter=1, type=1, frameCounter=8, firstColor=18, numColors=4, romColorOffset=0},{colorCounter=0, type=8, frameCounter=0, firstColor=0, numColors=0, romColorOffset=0},},
+	{{colorCounter=15, type=3, frameCounter=4, firstColor=186, numColors=0, romColorOffset=0},{colorCounter=0, type=8, frameCounter=0, firstColor=0, numColors=0, romColorOffset=0},},
+	{{colorCounter=15, type=3, frameCounter=16, firstColor=162, numColors=16, romColorOffset=0},{colorCounter=15, type=3, frameCounter=8, firstColor=34, numColors=0, romColorOffset=0},},
+	{{colorCounter=15, type=3, frameCounter=16, firstColor=62, numColors=0, romColorOffset=0},{colorCounter=0, type=8, frameCounter=0, firstColor=0, numColors=0, romColorOffset=0},},
+}
+
 local auxs = {
 	{
 		layerTilemaps={
@@ -334,7 +347,7 @@ local auxs = {
 			{tilemap=5, tilemapOfsX=192, tilemapOfsY=0},
 			{tilemap=5, tilemapOfsX=0, tilemapOfsY=64}
 		},
-		paletteAnimation=8,
+		palAnim=8,
 		size={64, 64},
 		tilePropsDataRelIndex=8,
 		zAndLayers={
@@ -352,7 +365,7 @@ local auxs = {
 			{tilemap=5, tilemapOfsX=192, tilemapOfsY=0},
 			{tilemap=5, tilemapOfsX=0, tilemapOfsY=64}
 		},
-		paletteAnimation=8,
+		palAnim=8,
 		size={64, 64},
 		tilePropsDataRelIndex=9,
 		zAndLayers={
@@ -370,7 +383,7 @@ local auxs = {
 			{tilemap=5, tilemapOfsX=128, tilemapOfsY=64},
 			{tilemap=5, tilemapOfsX=192, tilemapOfsY=64}
 		},
-		paletteAnimation=8,
+		palAnim=8,
 		size={64, 64},
 		tilePropsDataRelIndex=9,
 		zAndLayers={
@@ -659,7 +672,7 @@ local auxs = {
 			{tilemap=5, tilemapOfsX=128, tilemapOfsY=64},
 			{tilemap=5, tilemapOfsX=192, tilemapOfsY=64}
 		},
-		paletteAnimation=8,
+		palAnim=8,
 		size={64, 64},
 		tilePropsDataRelIndex=8,
 		zAndLayers={
@@ -1826,7 +1839,7 @@ local auxs = {
 			{tilemap=10, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=10, tilemapOfsX=128, tilemapOfsY=128}
 		},
-		paletteAnimation=1,
+		palAnim=1,
 		size={128, 64},
 		tilePropsDataRelIndex=21,
 		zAndLayers={
@@ -1889,7 +1902,7 @@ local auxs = {
 			{tilemap=11, tilemapOfsX=64, tilemapOfsY=64},
 			{tilemap=11, tilemapOfsX=128, tilemapOfsY=64}
 		},
-		paletteAnimation=3,
+		palAnim=3,
 		size={64, 64},
 		tilePropsDataRelIndex=22,
 		zAndLayers={
@@ -1905,7 +1918,7 @@ local auxs = {
 			{tilemap=10, tilemapOfsX=0, tilemapOfsY=192},
 			{tilemap=10, tilemapOfsX=128, tilemapOfsY=192}
 		},
-		paletteAnimation=3,
+		palAnim=3,
 		size={128, 64},
 		tilePropsDataRelIndex=11,
 		zAndLayers={
@@ -1921,7 +1934,7 @@ local auxs = {
 			{tilemap=11, tilemapOfsX=192, tilemapOfsY=64},
 			{tilemap=11, tilemapOfsX=0, tilemapOfsY=128}
 		},
-		paletteAnimation=3,
+		palAnim=3,
 		size={64, 64},
 		tilePropsDataRelIndex=22,
 		zAndLayers={
@@ -1937,7 +1950,7 @@ local auxs = {
 			{tilemap=11, tilemapOfsX=64, tilemapOfsY=128},
 			{tilemap=11, tilemapOfsX=128, tilemapOfsY=128}
 		},
-		paletteAnimation=6,
+		palAnim=6,
 		size={64, 64},
 		tilePropsDataRelIndex=23,
 		zAndLayers={
@@ -2191,7 +2204,7 @@ local auxs = {
 			{tilemap=11, tilemapOfsX=64, tilemapOfsY=192},
 			{tilemap=11, tilemapOfsX=128, tilemapOfsY=192}
 		},
-		paletteAnimation=7,
+		palAnim=7,
 		scroll=17,
 		size={64, 64},
 		tilePropsDataRelIndex=16,
@@ -2505,7 +2518,7 @@ local auxs = {
 			{tilemap=4, tilemapOfsX=192, tilemapOfsY=32},
 			{tilemap=4, tilemapOfsX=224, tilemapOfsY=32}
 		},
-		paletteAnimation=7,
+		palAnim=7,
 		scroll=17,
 		size={32, 32},
 		tilePropsDataRelIndex=16,
@@ -2696,7 +2709,7 @@ local auxs = {
 			{tilemap=4, tilemapOfsX=192, tilemapOfsY=64},
 			{tilemap=4, tilemapOfsX=224, tilemapOfsY=64}
 		},
-		paletteAnimation=1,
+		palAnim=1,
 		size={32, 32},
 		tilePropsDataRelIndex=21,
 		zAndLayers={
@@ -3062,7 +3075,7 @@ local auxs = {
 			{tilemap=10, tilemapOfsX=0, tilemapOfsY=128},
 			{tilemap=10, tilemapOfsX=128, tilemapOfsY=128}
 		},
-		paletteAnimation=1,
+		palAnim=1,
 		size={128, 64},
 		tilePropsDataRelIndex=21,
 		zAndLayers={
@@ -3362,7 +3375,7 @@ local auxs = {
 			{tilemap=11, tilemapOfsX=64, tilemapOfsY=128},
 			{tilemap=11, tilemapOfsX=128, tilemapOfsY=128}
 		},
-		paletteAnimation=6,
+		palAnim=6,
 		size={64, 64},
 		tilePropsDataRelIndex=23,
 		zAndLayers={
@@ -4527,7 +4540,7 @@ local auxs = {
 			{tilemap=11, tilemapOfsX=64, tilemapOfsY=128},
 			{tilemap=11, tilemapOfsX=128, tilemapOfsY=128}
 		},
-		paletteAnimation=6,
+		palAnim=6,
 		size={64, 64},
 		tilePropsDataRelIndex=23,
 		zAndLayers={
@@ -4555,7 +4568,7 @@ local auxs = {
 			{tilemap=17, tilemapOfsX=64, tilemapOfsY=192},
 			{tilemap=17, tilemapOfsX=128, tilemapOfsY=192}
 		},
-		paletteAnimation=9,
+		palAnim=9,
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
@@ -4648,7 +4661,7 @@ local auxs = {
 			{tilemap=17, tilemapOfsX=64, tilemapOfsY=192},
 			{tilemap=17, tilemapOfsX=128, tilemapOfsY=192}
 		},
-		paletteAnimation=9,
+		palAnim=9,
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
@@ -4664,7 +4677,7 @@ local auxs = {
 			{tilemap=17, tilemapOfsX=64, tilemapOfsY=192},
 			{tilemap=17, tilemapOfsX=128, tilemapOfsY=192}
 		},
-		paletteAnimation=9,
+		palAnim=9,
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
@@ -4680,7 +4693,7 @@ local auxs = {
 			{tilemap=17, tilemapOfsX=64, tilemapOfsY=192},
 			{tilemap=17, tilemapOfsX=128, tilemapOfsY=192}
 		},
-		paletteAnimation=9,
+		palAnim=9,
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
@@ -4731,7 +4744,7 @@ local auxs = {
 			{tilemap=10, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=10, tilemapOfsX=0, tilemapOfsY=64}
 		},
-		paletteAnimation=10,
+		palAnim=10,
 		size={128, 64},
 		tilePropsDataRelIndex=38,
 		zAndLayers={
@@ -4749,7 +4762,7 @@ local auxs = {
 			{tilemap=10, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=10, tilemapOfsX=0, tilemapOfsY=64}
 		},
-		paletteAnimation=10,
+		palAnim=10,
 		size={128, 64},
 		tilePropsDataRelIndex=38,
 		zAndLayers={
@@ -4767,7 +4780,7 @@ local auxs = {
 			{tilemap=10, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=10, tilemapOfsX=0, tilemapOfsY=64}
 		},
-		paletteAnimation=10,
+		palAnim=10,
 		size={128, 64},
 		tilePropsDataRelIndex=38,
 		zAndLayers={
@@ -4813,7 +4826,7 @@ local auxs = {
 			{tilemap=17, tilemapOfsX=64, tilemapOfsY=192},
 			{tilemap=17, tilemapOfsX=128, tilemapOfsY=192}
 		},
-		paletteAnimation=9,
+		palAnim=9,
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
@@ -4966,7 +4979,7 @@ local auxs = {
 			{tilemap=20, tilemapOfsX=192, tilemapOfsY=192},
 			{tilemap=21, tilemapOfsX=0, tilemapOfsY=0}
 		},
-		paletteAnimation=2,
+		palAnim=2,
 		scroll=13,
 		size={64, 64},
 		tilePropsDataRelIndex=10,
@@ -4985,7 +4998,7 @@ local auxs = {
 			{tilemap=20, tilemapOfsX=192, tilemapOfsY=192},
 			{tilemap=21, tilemapOfsX=0, tilemapOfsY=0}
 		},
-		paletteAnimation=2,
+		palAnim=2,
 		scroll=13,
 		size={64, 64},
 		tilePropsDataRelIndex=10,
@@ -5021,7 +5034,7 @@ local auxs = {
 			{tilemap=21, tilemapOfsX=128, tilemapOfsY=0},
 			{tilemap=21, tilemapOfsX=192, tilemapOfsY=0}
 		},
-		paletteAnimation=2,
+		palAnim=2,
 		size={64, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
@@ -5038,7 +5051,7 @@ local auxs = {
 			{tilemap=21, tilemapOfsX=0, tilemapOfsY=64},
 			{tilemap=21, tilemapOfsX=64, tilemapOfsY=64}
 		},
-		paletteAnimation=2,
+		palAnim=2,
 		size={64, 64},
 		tilePropsDataRelIndex=39,
 		zAndLayers={
@@ -5307,7 +5320,7 @@ local auxs = {
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=0},
 			{tilemap=5, tilemapOfsX=128, tilemapOfsY=128}
 		},
-		paletteAnimation=9,
+		palAnim=9,
 		scroll=18,
 		size={64, 64},
 		tilePropsDataRelIndex=33,
@@ -5375,7 +5388,7 @@ local auxs = {
 			{tilemap=17, tilemapOfsX=64, tilemapOfsY=192},
 			{tilemap=17, tilemapOfsX=128, tilemapOfsY=192}
 		},
-		paletteAnimation=9,
+		palAnim=9,
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
@@ -5391,7 +5404,7 @@ local auxs = {
 			{tilemap=17, tilemapOfsX=64, tilemapOfsY=192},
 			{tilemap=17, tilemapOfsX=128, tilemapOfsY=192}
 		},
-		paletteAnimation=9,
+		palAnim=9,
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
@@ -5942,7 +5955,7 @@ local auxs = {
 			{tilemap=4, tilemapOfsX=192, tilemapOfsY=32},
 			{tilemap=4, tilemapOfsX=224, tilemapOfsY=32}
 		},
-		paletteAnimation=7,
+		palAnim=7,
 		scroll=17,
 		size={32, 32},
 		tilePropsDataRelIndex=16,
@@ -6082,7 +6095,7 @@ local auxs = {
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=128},
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=192}
 		},
-		paletteAnimation=2,
+		palAnim=2,
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
@@ -6098,7 +6111,7 @@ local auxs = {
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=128},
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=192}
 		},
-		paletteAnimation=2,
+		palAnim=2,
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
@@ -6114,7 +6127,7 @@ local auxs = {
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=128},
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=192}
 		},
-		paletteAnimation=2,
+		palAnim=2,
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
@@ -6130,7 +6143,7 @@ local auxs = {
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=128},
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=192}
 		},
-		paletteAnimation=2,
+		palAnim=2,
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
@@ -6161,7 +6174,7 @@ local auxs = {
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=128},
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=192}
 		},
-		paletteAnimation=2,
+		palAnim=2,
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
@@ -6177,7 +6190,7 @@ local auxs = {
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=128},
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=192}
 		},
-		paletteAnimation=2,
+		palAnim=2,
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
@@ -6342,7 +6355,7 @@ local auxs = {
 			{tilemap=3, tilemapOfsX=128, tilemapOfsY=48},
 			{tilemap=3, tilemapOfsX=144, tilemapOfsY=48}
 		},
-		paletteAnimation=4,
+		palAnim=4,
 		size={16, 16},
 		tilePropsDataRelIndex=43,
 		zAndLayers={
@@ -6376,7 +6389,7 @@ local auxs = {
 			{tilemap=3, tilemapOfsX=128, tilemapOfsY=48},
 			{tilemap=3, tilemapOfsX=144, tilemapOfsY=48}
 		},
-		paletteAnimation=4,
+		palAnim=4,
 		size={16, 16},
 		tilePropsDataRelIndex=43,
 		zAndLayers={
@@ -6610,5 +6623,6 @@ local auxs = {
 for _,aux in ipairs(auxs) do
 	aux.colorMath = aux.colorMath and colorMaths[1+aux.colorMath]
 	aux.scroll = aux.scroll and scrolls[1+aux.scroll]
+	aux.palAnim = aux.palAnim and palAnims[aux.palAnim]
 end
 return auxs

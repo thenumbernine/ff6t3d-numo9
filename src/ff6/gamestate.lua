@@ -900,6 +900,11 @@ args:
 TODO should've renamed mapIndex to map
 --]]
 setMap = |args|do
+	-- shorthand
+	if type(args) == 'number' then
+		args = {dir=0, pos={1,1}, mapIndex=args}
+	end
+
 	-- floor() so tostring() doesn't append .0
 	local mapIndex = math.floor(args!.mapIndex)
 	-- pos in original coords (y-flipped from numo9 voxelmap coords)

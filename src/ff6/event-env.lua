@@ -1232,15 +1232,18 @@ tintColors=|colorFlags, first, last|do
 	local stage = client and client.stage
 	if not stage then return end
 	for i=first,last do
+		local rgba5551 =  pal(
+			i < 128
+			and (i + stage.paletteOffset) + (stage.palette << 8)
+			or (i - 128) | (paletteBlobIndexForName!['Characters #1'] << 8)
+		)
 		-- sometimes first/last are up to 255, so how will that work with stages with paletteOffset?
-		local r,g,b,a = rgba_5551_to_4ch(pal(
-			(i + stage.paletteOffset) | (stage.palette << 8)
-		))
+		local r,g,b,a = rgba_5551_to_4ch(rgba5551)
 		local l = math.round((r+g+b)/3)
 		r = 0 == colorFlags & 1 and 0 or l
 		g = 0 == colorFlags & 2 and 0 or l
 		b = 0 == colorFlags & 4 and 0 or l
-		local pi = i | (paletteBlobIndexForName.map_dynamic << 8)
+		local pi = i | (paletteBlobIndexForName!.map_dynamic << 8)
 		pal(pi, rgba_4ch_to_5551(r,g,b,a))
 	end
 end

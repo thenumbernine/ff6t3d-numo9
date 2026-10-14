@@ -10,6 +10,8 @@ local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local baseSheetIndex = sheetBlobIndexForName['generated map sheet world 0']
 local tilePropsDataBlobBaseIndex = dataBlobIndexForName!['generated world 0 tile props']
 
+local paletteDynamicBlobIndex = paletteBlobIndexForName.map_dynamic
+
 
 local AutogenStage = Stage:subclass()
 
@@ -78,6 +80,25 @@ AutogenStage.draw = |:, client|do
 
 	local t = time()
 
+	-- TODO on update instead of draw?
+	if aux.palAnim then
+		for _,palAnim in ipairs(aux.palAnim) do	-- what about 2? per-layer? hmm then I need separate palettes for each layer?
+			if math.floor(t*60) % math.max(1, palAnim.frameCounter) == 0 then
+				local firstColor = palAnim.firstColor >> 1
+				local numColors = (palAnim.numColors >> 1)+1
+				local pi0 = firstColor | (paletteDynamicBlobIndex << 8)
+				local rgb = pal(pi0)
+				for i=1,numColors-1 do
+					local pi = ((i + firstColor) & 0xff) | (paletteDynamicBlobIndex << 8)
+					local rgbNext = pal(pi)
+					pal(pi, rgb)
+					rgb = rgbNext
+				end
+				pal(pi0, rgb)
+			end
+		end
+	end
+
 	--[[ use fixed palette per map
 	poke(ramaddr'paletteBlobIndex', self.palette)
 	-- bits 10-12 of tilemapIndexOffset
@@ -85,12 +106,12 @@ AutogenStage.draw = |:, client|do
 	local tilemapIndexOffset = self.paletteOffset << 5
 	--]]
 	-- [[ use the map-dynamic palette
-	poke(ramaddr'paletteBlobIndex', paletteBlobIndexForName.map_dynamic)
+	poke(ramaddr'paletteBlobIndex', paletteDynamicBlobIndex)
 	--]]
 
 	-- [[ for layer 3? or for animated layers, which layer 3 is very often?
 	-- bake this into build/stages eventually
-	local paletteAnimBlobIndex, paletteAnimOffset = paletteBlobIndexForName.map_dynamic, 0
+	local paletteAnimBlobIndex, paletteAnimOffset = paletteDynamicBlobIndex, 0
 	if aux.paletteAnimation then
 		local paletteAnimIndex = (aux.paletteAnimation or 0) << 7
 		paletteAnimBlobIndex = paletteBlobIndexForName!['generated maps #0'] + (paletteAnimIndex >> 8)
@@ -163,7 +184,7 @@ AutogenStage.draw = |:, client|do
 					tilemap(
 						tilemapInfo.tilemapOfsX,	-- tileX
 						tilemapInfo.tilemapOfsY,	-- tileY
-						sizex, sizey,						-- tilesWide, tilesHigh
+						sizex, sizey,				-- tilesWide, tilesHigh
 						0, 0,						-- screenX, screenY
 						tilemapIndexOffset,			-- tilemapIndexOffset
 						true,						-- draw16x16Sprites
@@ -175,7 +196,7 @@ AutogenStage.draw = |:, client|do
 				end
 			end
 			if layer == 3 then
-				poke(ramaddr'paletteBlobIndex', paletteBlobIndexForName.map_dynamic)
+				poke(ramaddr'paletteBlobIndex', paletteDynamicBlobIndex)
 			end
 		end
 	end

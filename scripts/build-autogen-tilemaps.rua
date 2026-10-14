@@ -138,7 +138,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 
 	-- here for now, but later I'll move it to scripts/build-stages (along with the rest of the layers)
 	if map.paletteAnimation ~= 0 then
-		mapAuxInfo[1+mapIndex].paletteAnimation = map.paletteAnimation
+		mapAuxInfo[1+mapIndex].palAnim = map.paletteAnimation
 	end
 	if map.scroll ~= 0 then
 		mapAuxInfo[1+mapIndex].scroll = map.scroll
@@ -192,10 +192,12 @@ for mapIndex=0,game.countof(game.maps)-1 do
 
 			local gfxLayer3Data = gfxLayer3BaseData
 			local gfxLayer3Ofs = 0x40
+			local layer3palor = 4
 			if animLayer3Props then
 				local ofs = animLayer3Props.frames.s[animFrameIndex]
 				gfxLayer3Data = gfxLayer3AnimData:sub(ofs+1, ofs+animLayer3Props.size)
 				gfxLayer3Ofs = 0
+				layer3palor = 8
 			end
 
 			local startOffset = game.mapAnimPropOfs[animIndex]
@@ -231,7 +233,8 @@ for mapIndex=0,game.countof(game.maps)-1 do
 							x0, y0,
 							tile16x16Index,
 							gfxLayer3Data,
-							gfxLayer3Ofs
+							gfxLayer3Ofs,
+							layer3palor
 						)
 					else
 						-- TODO ... need gfx layer3 index for truly unique sheets
@@ -296,6 +299,7 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 
 	mapAuxInfo[1+mapIndex].size = {size.x, size.y}
 
+	-- TODO TODO TODO note to self ... should I bake in the odd number map-palette paletteOffset=128 into the tilemaps?
 	-- output tilemap stuff
 	-- sized 256 x u16, game.WorldTileProps, namely battleBG
 --print('map', mapIndex, 'tilePropsData', not not mapInfo.tilePropsData)
@@ -454,6 +458,18 @@ keys: sheets = per-ff6-layer which tile sheet to use
 	f:write'}\n'
 	f:write'\n'
 
+	f:write'local palAnims= {\n'
+	for i=0,game.countof(game.mapPalAnim)-1,2 do
+		f:write'\t{'
+		for j=0,1 do
+			local palAnim = game.mapPalAnim + (i + j)
+			f:write(tostring(palAnim)..',')
+		end
+		f:write'},\n'
+	end
+	f:write'}\n'
+	f:write'\n'
+
 	f:write('local auxs = ', tolua(mapAuxInfo), '\n')
 	f:write'\n'
 
@@ -461,6 +477,7 @@ keys: sheets = per-ff6-layer which tile sheet to use
 for _,aux in ipairs(auxs) do
 	aux.colorMath = aux.colorMath and colorMaths[1+aux.colorMath]
 	aux.scroll = aux.scroll and scrolls[1+aux.scroll]
+	aux.palAnim = aux.palAnim and palAnims[aux.palAnim]
 end
 ]]
 
