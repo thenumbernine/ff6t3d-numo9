@@ -298,8 +298,13 @@ these are all outside vs inside flags:
 			end
 		end
 
-		f:write('\t\t', 'palette = '..(blobs.paletteBlobIndexForName!['Characters #1'] + (n.palette >> 4))..',\n')
-		f:write('\t\t', 'paletteOffset = '..((n.palette & 0xf) << 4)..',\n')
+		local paletteIndex = n.palette
+		if n.showRider_or_specialGraphics ~= 0 then
+			paletteIndex = table.last(game.palettesForSprites[game.spriteNames[n.graphics]] or {0})
+		end
+
+		f:write('\t\t', 'palette = '..(blobs.paletteBlobIndexForName!['Characters #1'] + (paletteIndex >> 4))..',\n')
+		f:write('\t\t', 'paletteOffset = '..(paletteIndex << 4)..',\n')
 
 		-- NPC visibility flag index:
 		f:write('\t\t', 'npcFlag = '..n.flag..',\n')

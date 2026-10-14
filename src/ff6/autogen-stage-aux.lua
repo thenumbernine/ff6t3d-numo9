@@ -6524,6 +6524,6 @@ local auxs = {
 }
 
 for _,aux in ipairs(auxs) do
-	aux.colorMath = colorMaths[1+aux.colorMath]
+	aux.colorMath = aux.colorMath and colorMaths[1+aux.colorMath]
 end
 return auxs

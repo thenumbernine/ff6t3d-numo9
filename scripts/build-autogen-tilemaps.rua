@@ -422,7 +422,7 @@ keys: sheets = per-ff6-layer which tile sheet to use
 
 	f:write[[
 for _,aux in ipairs(auxs) do
-	aux.colorMath = colorMaths[1+aux.colorMath]
+	aux.colorMath = aux.colorMath and colorMaths[1+aux.colorMath]
 end
 ]]
 
