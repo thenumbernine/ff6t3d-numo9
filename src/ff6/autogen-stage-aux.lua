@@ -258,10 +258,10 @@ local auxs = {
 		tilePropsDataRelIndex=5,
 		zAndLayers={
 			{layer=2, sheetOffset=22, z=0},
+			{layer=3, sheetOffset=26, z=0},
 			{layer=1, sheetOffset=23, z=0},
 			{layer=2, sheetOffset=24, z=1},
-			{layer=1, sheetOffset=25, z=1},
-			{layer=3, sheetOffset=26, z=0}
+			{layer=1, sheetOffset=25, z=1}
 		}
 	},
 	{
@@ -289,10 +289,10 @@ local auxs = {
 		tilePropsDataRelIndex=5,
 		zAndLayers={
 			{layer=2, sheetOffset=22, z=0},
+			{layer=3, sheetOffset=26, z=0},
 			{layer=1, sheetOffset=23, z=0},
 			{layer=2, sheetOffset=24, z=1},
-			{layer=1, sheetOffset=25, z=1},
-			{layer=3, sheetOffset=26, z=0}
+			{layer=1, sheetOffset=25, z=1}
 		}
 	},
 	{
@@ -788,10 +788,10 @@ local auxs = {
 		tilePropsDataRelIndex=12,
 		zAndLayers={
 			{layer=2, sheetOffset=72, z=0},
+			{layer=3, sheetOffset=76, z=0},
 			{layer=1, sheetOffset=73, z=0},
 			{layer=2, sheetOffset=74, z=1},
-			{layer=1, sheetOffset=75, z=1},
-			{layer=3, sheetOffset=76, z=0}
+			{layer=1, sheetOffset=75, z=1}
 		}
 	},
 	{
@@ -1146,10 +1146,10 @@ local auxs = {
 		tilePropsDataRelIndex=10,
 		zAndLayers={
 			{layer=2, sheetOffset=104, z=0},
+			{layer=3, sheetOffset=68, z=0},
 			{layer=1, sheetOffset=65, z=0},
 			{layer=2, sheetOffset=105, z=1},
-			{layer=1, sheetOffset=67, z=1},
-			{layer=3, sheetOffset=68, z=0}
+			{layer=1, sheetOffset=67, z=1}
 		}
 	},
 	{
@@ -1195,10 +1195,10 @@ local auxs = {
 		tilePropsDataRelIndex=10,
 		zAndLayers={
 			{layer=2, sheetOffset=104, z=0},
+			{layer=3, sheetOffset=68, z=0},
 			{layer=1, sheetOffset=65, z=0},
 			{layer=2, sheetOffset=105, z=1},
-			{layer=1, sheetOffset=67, z=1},
-			{layer=3, sheetOffset=68, z=0}
+			{layer=1, sheetOffset=67, z=1}
 		}
 	},
 	{
@@ -1212,10 +1212,10 @@ local auxs = {
 		tilePropsDataRelIndex=12,
 		zAndLayers={
 			{layer=2, sheetOffset=72, z=0},
+			{layer=3, sheetOffset=76, z=0},
 			{layer=1, sheetOffset=73, z=0},
 			{layer=2, sheetOffset=74, z=1},
-			{layer=1, sheetOffset=75, z=1},
-			{layer=3, sheetOffset=76, z=0}
+			{layer=1, sheetOffset=75, z=1}
 		}
 	},
 	{
@@ -1229,10 +1229,10 @@ local auxs = {
 		tilePropsDataRelIndex=12,
 		zAndLayers={
 			{layer=2, sheetOffset=72, z=0},
+			{layer=3, sheetOffset=76, z=0},
 			{layer=1, sheetOffset=73, z=0},
 			{layer=2, sheetOffset=74, z=1},
-			{layer=1, sheetOffset=75, z=1},
-			{layer=3, sheetOffset=76, z=0}
+			{layer=1, sheetOffset=75, z=1}
 		}
 	},
 	{
@@ -1456,10 +1456,10 @@ local auxs = {
 		tilePropsDataRelIndex=10,
 		zAndLayers={
 			{layer=2, sheetOffset=104, z=0},
+			{layer=3, sheetOffset=68, z=0},
 			{layer=1, sheetOffset=65, z=0},
 			{layer=2, sheetOffset=105, z=1},
-			{layer=1, sheetOffset=67, z=1},
-			{layer=3, sheetOffset=68, z=0}
+			{layer=1, sheetOffset=67, z=1}
 		}
 	},
 	{
@@ -1473,10 +1473,10 @@ local auxs = {
 		tilePropsDataRelIndex=17,
 		zAndLayers={
 			{layer=2, sheetOffset=116, z=0},
+			{layer=3, sheetOffset=120, z=0},
 			{layer=1, sheetOffset=117, z=0},
 			{layer=2, sheetOffset=118, z=1},
-			{layer=1, sheetOffset=119, z=1},
-			{layer=3, sheetOffset=120, z=0}
+			{layer=1, sheetOffset=119, z=1}
 		}
 	},
 	{
@@ -1831,10 +1831,10 @@ local auxs = {
 		tilePropsDataRelIndex=21,
 		zAndLayers={
 			{layer=2, sheetOffset=149, z=0},
+			{layer=3, sheetOffset=151, z=0},
 			{layer=1, sheetOffset=149, z=0},
 			{layer=2, sheetOffset=150, z=1},
-			{layer=1, sheetOffset=150, z=1},
-			{layer=3, sheetOffset=151, z=0}
+			{layer=1, sheetOffset=150, z=1}
 		}
 	},
 	{
@@ -2197,10 +2197,10 @@ local auxs = {
 		tilePropsDataRelIndex=16,
 		zAndLayers={
 			{layer=2, sheetOffset=177, z=0},
+			{layer=3, sheetOffset=181, z=0},
 			{layer=1, sheetOffset=178, z=0},
 			{layer=2, sheetOffset=179, z=1},
-			{layer=1, sheetOffset=180, z=1},
-			{layer=3, sheetOffset=181, z=0}
+			{layer=1, sheetOffset=180, z=1}
 		}
 	},
 	{
@@ -2381,10 +2381,10 @@ local auxs = {
 		tilePropsDataRelIndex=5,
 		zAndLayers={
 			{layer=2, sheetOffset=121, z=0},
+			{layer=3, sheetOffset=26, z=0},
 			{layer=1, sheetOffset=122, z=0},
 			{layer=2, sheetOffset=123, z=1},
-			{layer=1, sheetOffset=124, z=1},
-			{layer=3, sheetOffset=26, z=0}
+			{layer=1, sheetOffset=124, z=1}
 		}
 	},
 	{
@@ -2511,10 +2511,10 @@ local auxs = {
 		tilePropsDataRelIndex=16,
 		zAndLayers={
 			{layer=2, sheetOffset=177, z=0},
+			{layer=3, sheetOffset=181, z=0},
 			{layer=1, sheetOffset=178, z=0},
 			{layer=2, sheetOffset=179, z=1},
-			{layer=1, sheetOffset=180, z=1},
-			{layer=3, sheetOffset=181, z=0}
+			{layer=1, sheetOffset=180, z=1}
 		}
 	},
 	{
@@ -2528,10 +2528,10 @@ local auxs = {
 		tilePropsDataRelIndex=5,
 		zAndLayers={
 			{layer=2, sheetOffset=22, z=0},
+			{layer=3, sheetOffset=26, z=0},
 			{layer=1, sheetOffset=23, z=0},
 			{layer=2, sheetOffset=24, z=1},
-			{layer=1, sheetOffset=25, z=1},
-			{layer=3, sheetOffset=26, z=0}
+			{layer=1, sheetOffset=25, z=1}
 		}
 	},
 	{
@@ -2545,10 +2545,10 @@ local auxs = {
 		tilePropsDataRelIndex=5,
 		zAndLayers={
 			{layer=2, sheetOffset=22, z=0},
+			{layer=3, sheetOffset=26, z=0},
 			{layer=1, sheetOffset=23, z=0},
 			{layer=2, sheetOffset=24, z=1},
-			{layer=1, sheetOffset=25, z=1},
-			{layer=3, sheetOffset=26, z=0}
+			{layer=1, sheetOffset=25, z=1}
 		}
 	},
 	{
@@ -2562,10 +2562,10 @@ local auxs = {
 		tilePropsDataRelIndex=18,
 		zAndLayers={
 			{layer=2, sheetOffset=193, z=0},
+			{layer=3, sheetOffset=197, z=0},
 			{layer=1, sheetOffset=194, z=0},
 			{layer=2, sheetOffset=195, z=1},
-			{layer=1, sheetOffset=196, z=1},
-			{layer=3, sheetOffset=197, z=0}
+			{layer=1, sheetOffset=196, z=1}
 		}
 	},
 	{
@@ -2701,10 +2701,10 @@ local auxs = {
 		tilePropsDataRelIndex=21,
 		zAndLayers={
 			{layer=2, sheetOffset=149, z=0},
+			{layer=3, sheetOffset=151, z=0},
 			{layer=1, sheetOffset=149, z=0},
 			{layer=2, sheetOffset=150, z=1},
-			{layer=1, sheetOffset=150, z=1},
-			{layer=3, sheetOffset=151, z=0}
+			{layer=1, sheetOffset=150, z=1}
 		}
 	},
 	{
@@ -2718,10 +2718,10 @@ local auxs = {
 		tilePropsDataRelIndex=12,
 		zAndLayers={
 			{layer=2, sheetOffset=72, z=0},
+			{layer=3, sheetOffset=76, z=0},
 			{layer=1, sheetOffset=73, z=0},
 			{layer=2, sheetOffset=74, z=1},
-			{layer=1, sheetOffset=75, z=1},
-			{layer=3, sheetOffset=76, z=0}
+			{layer=1, sheetOffset=75, z=1}
 		}
 	},
 	{
@@ -2812,10 +2812,10 @@ local auxs = {
 		tilePropsDataRelIndex=10,
 		zAndLayers={
 			{layer=2, sheetOffset=104, z=0},
+			{layer=3, sheetOffset=68, z=0},
 			{layer=1, sheetOffset=65, z=0},
 			{layer=2, sheetOffset=105, z=1},
-			{layer=1, sheetOffset=67, z=1},
-			{layer=3, sheetOffset=68, z=0}
+			{layer=1, sheetOffset=67, z=1}
 		}
 	},
 	{
@@ -2966,10 +2966,10 @@ local auxs = {
 		tilePropsDataRelIndex=5,
 		zAndLayers={
 			{layer=2, sheetOffset=22, z=0},
+			{layer=3, sheetOffset=26, z=0},
 			{layer=1, sheetOffset=23, z=0},
 			{layer=2, sheetOffset=24, z=1},
-			{layer=1, sheetOffset=25, z=1},
-			{layer=3, sheetOffset=26, z=0}
+			{layer=1, sheetOffset=25, z=1}
 		}
 	},
 	{
@@ -2983,10 +2983,10 @@ local auxs = {
 		tilePropsDataRelIndex=18,
 		zAndLayers={
 			{layer=2, sheetOffset=121, z=0},
+			{layer=3, sheetOffset=26, z=0},
 			{layer=1, sheetOffset=122, z=0},
 			{layer=2, sheetOffset=123, z=1},
-			{layer=1, sheetOffset=124, z=1},
-			{layer=3, sheetOffset=26, z=0}
+			{layer=1, sheetOffset=124, z=1}
 		}
 	},
 	{
@@ -3015,10 +3015,10 @@ local auxs = {
 		tilePropsDataRelIndex=17,
 		zAndLayers={
 			{layer=2, sheetOffset=116, z=0},
+			{layer=3, sheetOffset=120, z=0},
 			{layer=1, sheetOffset=117, z=0},
 			{layer=2, sheetOffset=118, z=1},
-			{layer=1, sheetOffset=119, z=1},
-			{layer=3, sheetOffset=120, z=0}
+			{layer=1, sheetOffset=119, z=1}
 		}
 	},
 	{
@@ -3032,10 +3032,10 @@ local auxs = {
 		tilePropsDataRelIndex=5,
 		zAndLayers={
 			{layer=2, sheetOffset=22, z=0},
+			{layer=3, sheetOffset=26, z=0},
 			{layer=1, sheetOffset=23, z=0},
 			{layer=2, sheetOffset=24, z=1},
-			{layer=1, sheetOffset=25, z=1},
-			{layer=3, sheetOffset=26, z=0}
+			{layer=1, sheetOffset=25, z=1}
 		}
 	},
 	{
@@ -3049,10 +3049,10 @@ local auxs = {
 		tilePropsDataRelIndex=5,
 		zAndLayers={
 			{layer=2, sheetOffset=22, z=0},
+			{layer=3, sheetOffset=26, z=0},
 			{layer=1, sheetOffset=23, z=0},
 			{layer=2, sheetOffset=24, z=1},
-			{layer=1, sheetOffset=25, z=1},
-			{layer=3, sheetOffset=26, z=0}
+			{layer=1, sheetOffset=25, z=1}
 		}
 	},
 	{
@@ -3067,10 +3067,10 @@ local auxs = {
 		tilePropsDataRelIndex=21,
 		zAndLayers={
 			{layer=2, sheetOffset=149, z=0},
+			{layer=3, sheetOffset=151, z=0},
 			{layer=1, sheetOffset=149, z=0},
 			{layer=2, sheetOffset=150, z=1},
-			{layer=1, sheetOffset=150, z=1},
-			{layer=3, sheetOffset=151, z=0}
+			{layer=1, sheetOffset=150, z=1}
 		}
 	},
 	{
@@ -3480,10 +3480,10 @@ local auxs = {
 		tilePropsDataRelIndex=18,
 		zAndLayers={
 			{layer=2, sheetOffset=121, z=0},
+			{layer=3, sheetOffset=26, z=0},
 			{layer=1, sheetOffset=122, z=0},
 			{layer=2, sheetOffset=123, z=1},
-			{layer=1, sheetOffset=124, z=1},
-			{layer=3, sheetOffset=26, z=0}
+			{layer=1, sheetOffset=124, z=1}
 		}
 	},
 	{
@@ -4108,10 +4108,10 @@ local auxs = {
 		tilePropsDataRelIndex=34,
 		zAndLayers={
 			{layer=2, sheetOffset=300, z=0},
+			{layer=3, sheetOffset=304, z=0},
 			{layer=1, sheetOffset=301, z=0},
 			{layer=2, sheetOffset=302, z=1},
-			{layer=1, sheetOffset=303, z=1},
-			{layer=3, sheetOffset=304, z=0}
+			{layer=1, sheetOffset=303, z=1}
 		}
 	},
 	{
@@ -4516,10 +4516,10 @@ local auxs = {
 		tilePropsDataRelIndex=37,
 		zAndLayers={
 			{layer=2, sheetOffset=349, z=0},
+			{layer=3, sheetOffset=353, z=0},
 			{layer=1, sheetOffset=350, z=0},
 			{layer=2, sheetOffset=351, z=1},
-			{layer=1, sheetOffset=352, z=1},
-			{layer=3, sheetOffset=353, z=0}
+			{layer=1, sheetOffset=352, z=1}
 		}
 	},
 	{
@@ -4718,10 +4718,10 @@ local auxs = {
 		tilePropsDataRelIndex=18,
 		zAndLayers={
 			{layer=2, sheetOffset=121, z=0},
+			{layer=3, sheetOffset=26, z=0},
 			{layer=1, sheetOffset=122, z=0},
 			{layer=2, sheetOffset=123, z=1},
-			{layer=1, sheetOffset=124, z=1},
-			{layer=3, sheetOffset=26, z=0}
+			{layer=1, sheetOffset=124, z=1}
 		}
 	},
 	{
@@ -4772,10 +4772,10 @@ local auxs = {
 		tilePropsDataRelIndex=38,
 		zAndLayers={
 			{layer=2, sheetOffset=354, z=0},
+			{layer=3, sheetOffset=358, z=0},
 			{layer=1, sheetOffset=355, z=0},
 			{layer=2, sheetOffset=356, z=1},
-			{layer=1, sheetOffset=357, z=1},
-			{layer=3, sheetOffset=358, z=0}
+			{layer=1, sheetOffset=357, z=1}
 		}
 	},
 	{
@@ -5277,10 +5277,10 @@ local auxs = {
 		tilePropsDataRelIndex=17,
 		zAndLayers={
 			{layer=2, sheetOffset=116, z=0},
+			{layer=3, sheetOffset=120, z=0},
 			{layer=1, sheetOffset=117, z=0},
 			{layer=2, sheetOffset=118, z=1},
-			{layer=1, sheetOffset=119, z=1},
-			{layer=3, sheetOffset=120, z=0}
+			{layer=1, sheetOffset=119, z=1}
 		}
 	},
 	{
@@ -5948,10 +5948,10 @@ local auxs = {
 		tilePropsDataRelIndex=16,
 		zAndLayers={
 			{layer=2, sheetOffset=407, z=0},
+			{layer=3, sheetOffset=411, z=0},
 			{layer=1, sheetOffset=408, z=0},
 			{layer=2, sheetOffset=409, z=1},
-			{layer=1, sheetOffset=410, z=1},
-			{layer=3, sheetOffset=411, z=0}
+			{layer=1, sheetOffset=410, z=1}
 		}
 	},
 	{
@@ -6284,10 +6284,10 @@ local auxs = {
 		tilePropsDataRelIndex=41,
 		zAndLayers={
 			{layer=2, sheetOffset=412, z=0},
+			{layer=3, sheetOffset=416, z=0},
 			{layer=1, sheetOffset=413, z=0},
 			{layer=2, sheetOffset=414, z=1},
-			{layer=1, sheetOffset=415, z=1},
-			{layer=3, sheetOffset=416, z=0}
+			{layer=1, sheetOffset=415, z=1}
 		}
 	},
 	{
@@ -6599,10 +6599,10 @@ local auxs = {
 		tilePropsDataRelIndex=18,
 		zAndLayers={
 			{layer=2, sheetOffset=121, z=0},
+			{layer=3, sheetOffset=26, z=0},
 			{layer=1, sheetOffset=122, z=0},
 			{layer=2, sheetOffset=123, z=1},
-			{layer=1, sheetOffset=124, z=1},
-			{layer=3, sheetOffset=26, z=0}
+			{layer=1, sheetOffset=124, z=1}
 		}
 	}
 }

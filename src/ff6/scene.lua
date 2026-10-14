@@ -244,6 +244,16 @@ print('load found & running '..startFuncName)
 		end
 	end
 
+
+	for i,e in ipairs(client.ents) do
+		if e.palette == paletteBlobIndexForName!['Characters #1']
+		and e.paletteOffset < 128
+		then
+			e.palette = paletteBlobIndexForName.map_dynamic
+			e.paletteOffset += 128
+		end
+	end
+
 	gameState.initStagePalette()
 	gameState.refreshViewForVehicle()
 

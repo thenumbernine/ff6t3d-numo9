@@ -1236,10 +1236,10 @@ tintColors=|colorFlags, first, last|do
 		local r,g,b,a = rgba_5551_to_4ch(pal(
 			(i + stage.paletteOffset) | (stage.palette << 8)
 		))
-		local l = (r+g+b)/3
+		local l = math.round((r+g+b)/3)
 		r = 0 == colorFlags & 1 and 0 or l
-		g = 0 == colorFlags & 2 and 0 or g
-		b = 0 == colorFlags & 4 and 0 or b
+		g = 0 == colorFlags & 2 and 0 or l
+		b = 0 == colorFlags & 4 and 0 or l
 		local pi = i | (paletteBlobIndexForName.map_dynamic << 8)
 		pal(pi, rgba_4ch_to_5551(r,g,b,a))
 	end
@@ -2089,7 +2089,7 @@ rgba_5551_to_4ch = |x|(
 	(x & 0x8000 == 0 and 0 or 31)
 )
 
--- accepts r,g,b,a in range [0,31]
+-- accepts r,g,b in range [0,31] and a as zero or nonzero
 rgba_4ch_to_5551 = |r,g,b,a|(
 	(0x001f & r)
 	| (0x03e0 & (g << 5))

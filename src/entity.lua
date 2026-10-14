@@ -600,7 +600,7 @@ end
 		-- pre-vehicle-draw offset
 		mattrans(0, self.vehicleYOfs[vehicle] or self.vehicleYOfs[1] or 0, 1e-3)
 		-- post-vehicle-draw-offset
-		billboardOfsX += self.vehicleCharYOfs[vehicle] or self.vehicleCharYOfs[1] or 0
+		billboardOfsY += self.vehicleCharYOfs[vehicle] or self.vehicleCharYOfs[1] or 0
 
 		vehiclePaletteOffset = raft
 			and 11 << 4

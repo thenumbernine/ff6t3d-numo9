@@ -45,6 +45,7 @@ end
 -- keys 0 thru 223 <-> flags 0 thru 1791
 -- first 0x60 are map flags, next 0x80 are npc flags
 -- this table is 0-based
+-- TODO should've called these "eventFlag*" instead of mapFlag
 mapFlagBytes = {}
 
 -- there's 768 map flags, 1024 npc flags, total 1792 bits = 224 bytes
@@ -815,7 +816,7 @@ initStagePalette = ||do
 	local dstaddr = blobaddr('palette', paletteBlobIndexForName.map_dynamic)
 	memcpy(dstaddr, mapPalAddr, 256)	-- 128 colors x 2 bytes per color
 
-	-- also set colors 128-255 to character colors?
+	-- also set colors 128-255 to character colors? i.e. Character palettes 0-7
 	-- hmm how to use character #1 palette indexes >= 128, or character #2 palette?
 	local spritePalAddr = blobaddr('palette', paletteBlobIndexForName!['Characters #1'])
 	memcpy(dstaddr + 256, spritePalAddr, 256)
@@ -895,6 +896,8 @@ args:
 	noFadeIn = true/false
 	useStartEvent = true/false
 	async = true/false = just whether we wait for fade out or not
+
+TODO should've renamed mapIndex to map
 --]]
 setMap = |args|do
 	-- floor() so tostring() doesn't append .0
@@ -1116,8 +1119,6 @@ end
 	-- setup voxel flags, bg, etc
 	client:refreshStage(newStage)
 
-	initStagePalette()
-
 	if args.entrance then
 		screenLocked = false
 		userControl = true
@@ -1189,6 +1190,9 @@ end
 	end
 	eventEnv.flashAmount = 0
 	eventEnv.finalBlendMode = nil
+
+	-- do this here so the function can redirect any character-palette npcs or client-ents to use dynamic palettes instead
+	initStagePalette()
 
 	--[[
 	ok so intro west narshe caves in map 50 ...

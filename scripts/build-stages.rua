@@ -298,13 +298,21 @@ these are all outside vs inside flags:
 			end
 		end
 
-		local paletteIndex = n.palette
+		local paletteBlobIndex, paletteOffset
 		if n.showRider_or_specialGraphics ~= 0 then
-			paletteIndex = table.last(game.palettesForSprites[game.spriteNames[n.graphics]] or {0})
+			local paletteIndex = table.last(game.palettesForSprites[game.spriteNames[n.graphics]] or {0})
+			paletteBlobIndex = blobs.paletteBlobIndexForName!['Characters #1'] + (paletteIndex >> 4)
+			paletteOffset = paletteIndex << 4
+		else
+			-- npcs can only have palettes 0-7, right? only 3 bits?
+			assert.le(0, n.palette)
+			assert.lt(n.palette, 8)
+			paletteBlobIndex = blobs.paletteBlobIndexForName!.map_dynamic
+			paletteOffset = (n.palette + 8) << 4
 		end
 
-		f:write('\t\t', 'palette = '..(blobs.paletteBlobIndexForName!['Characters #1'] + (paletteIndex >> 4))..',\n')
-		f:write('\t\t', 'paletteOffset = '..(paletteIndex << 4)..',\n')
+		f:write('\t\t', 'palette = '..paletteBlobIndex..',\n')
+		f:write('\t\t', 'paletteOffset = '..paletteOffset..',\n')
 
 		-- NPC visibility flag index:
 		f:write('\t\t', 'npcFlag = '..n.flag..',\n')
