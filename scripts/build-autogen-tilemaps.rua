@@ -413,12 +413,12 @@ keys: sheets = per-ff6-layer which tile sheet to use
 		local scroll = game.mapScrolls + i
 		f:write('\t', tolua({
 			{
-				vel={scroll.layer2vel.x, scroll.layer2vel.y},
-				parallax={scroll.layer2magn.x, scroll.layer2magn.y},
+				vel={scroll.layer23vels[0].x, scroll.layer23vels[0].y},
+				parallax={scroll.layer23parallax[0].x, scroll.layer23parallax[0].y},
 			},
 			{
-				vel={scroll.layer3vel.x, scroll.layer3vel.y},
-				parallax={scroll.layer3magn.x, scroll.layer3magn.y},
+				vel={scroll.layer23vels[1].x, scroll.layer23vels[1].y},
+				parallax={scroll.layer23parallax[1].x, scroll.layer23parallax[1].y},
 			}
 		}, {indent=false}), ',\n')
 	end
