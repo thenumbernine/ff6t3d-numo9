@@ -332,7 +332,7 @@ fieldstack:remove()
 		-- make sure to load the gameState flags *before* loading the stage
 		-- so that the stage ctor will know what things like treasures to make and what not to
 		local gameState = require 'ff6.gamestate'	-- hmm ... this and multiplayer?
-		-- also set later, immediately in scene.startClient, but I'm getting a runEvent() error that it's not set ... hmm ...
+		-- also set later, immediately in scene.startClient, but I'm getting a eventEnv.run() error that it's not set ... hmm ...
 		gameState.client = self
 		local eventEnv = require 'ff6.event-env'
 

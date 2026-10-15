@@ -534,7 +534,8 @@ Client.update = |:|do
 			gameState.refreshViewForVehicle()
 
 			-- return to airship deck
-			require 'ff6.event-env'.runEvent'AirshipDeck'
+			local eventEnv = require 'ff6.event-env'
+			eventEnv.run'AirshipDeck'
 		else
 			yield()	-- wait one frame for btnp to stop
 			local MapOptionsWindow = require 'window.mapoptions'

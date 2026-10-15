@@ -229,7 +229,7 @@ mapFlagIndex = {
 	timer3 = 685,
 	timer4 = 686,
 
-	--701 = AirshipGround sets before switching to map 3, which checks it and hides leader if it's set (and clears it)
+	--701 = BlackjackGround sets before switching to map 3, which checks it and hides leader if it's set (and clears it)
 
 	AncientCastle_gotRaiden = 733,
 	AncientCastle_PressedSwitch = 734,

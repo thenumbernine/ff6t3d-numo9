@@ -644,7 +644,7 @@ objEnableCollisionEvent = |objIndex, enabled|do
 
 			--[[
 			TODO ... pause all other running scripts
-			in fact, should that TODO be applied to all mapTouch's, or all runEvent's?
+			in fact, should that TODO be applied to all mapTouch's, or all eventEnv.run's?
 
 			narshe locke/mog protect terra battle...
 			event script is running / thread is in eventThreads ...
@@ -2202,7 +2202,7 @@ addEventThread=|func|do
 	assert.type(func, 'function')
 	return fork(||do
 		local th = coroutine.running()
---print('starting runEvent with #eventThreads==', #table.keys(eventThreads))
+--print('begin eventEnv.run with #eventThreads==', #table.keys(eventThreads))
 		eventThreads[th] = true
 		if not mapFlagGet(mapFlagIndex.mapEventRunning) then
 			-- if we're the first to enter event-script then rebuild our sortedObjs
@@ -2230,7 +2230,7 @@ addEventThread=|func|do
 
 		-- only if it's the last event ...
 		eventThreads[th] = nil
---print('ending runEvent with #eventThreads==', #table.keys(eventThreads))
+--print('end eventEnv.run with #eventThreads==', #table.keys(eventThreads))
 		-- wait why would this be 0?
 		-- it should still be in eventThreads at this point...
 		-- unless there are no yield()'s in the function, then it would be added and run immediately...?
@@ -2256,7 +2256,7 @@ addEventThread=|func|do
 end
 
 -- here and in ff6/scene.lua's mainThread ...
-runEvent = |func| do
+run = |func| do
 	if type(func) == 'string' then
 		local events = require 'ff6.events'
 		func = events[func]

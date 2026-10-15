@@ -3,7 +3,7 @@ return |env|do setfenv(1, env)
 -- Empty
 -- setMap from:
 -- WorldTent()
--- AirshipGround()
+-- BlackjackGround()
 -- used by top of kefka's tower (356, 357)
 
 -- only used by map3_touch1 / FloatingIslandCinematic

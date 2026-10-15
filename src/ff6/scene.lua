@@ -137,7 +137,7 @@ assert.eq(army.client, client)
 ... none are npc flags ...
 --]]
 
-		eventEnv.runEvent'GameStart'
+		eventEnv.run'GameStart'
 	else	-- if loaded
 print('loaded...')
 print('stage', client.stage.name)
@@ -199,7 +199,7 @@ end
 			local startFunc = events[startFuncName]
 			if startFunc then
 print('load found & running '..startFuncName)
-				eventEnv.runEvent(startFunc)
+				eventEnv.run(startFunc)
 			end
 		end
 	end
@@ -234,13 +234,13 @@ print('load found & running '..startFuncName)
 		if not client then return end
 		gameState.airship.hidden = true	-- hide until we land again
 		-- wait we do need AirshipDeck when we usually get in an airship...
-		-- but we need AirshipGround for cutscenes like after thamasa
-		--eventEnv.runEvent(events!.AirshipDeck)
+		-- but we need BlackjackGround for cutscenes like after thamasa
+		--eventEnv.run(events!.AirshipDeck)
 		-- even if we do walk into the airship, the flags are still set so that it thinks it's immediately flying
 		if gameState.mapFlagGet'inWoR' then
-			eventEnv.runEvent(events!.AirshipDeck)
+			eventEnv.run(events!.AirshipDeck)
 		else
-			eventEnv.runEvent(events!.AirshipGround)
+			eventEnv.run(events!.BlackjackGround)
 		end
 	end
 

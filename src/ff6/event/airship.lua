@@ -4,7 +4,7 @@ return |env|do setfenv(1, env)
 -- call this when entering the airship on the ground?
 -- seems like it always just goes to the floating continent cutscene in the WoR
 -- seems like it is only for the Blackjack in the WoB
-AirshipGround=||do	-- worldScript
+BlackjackGround=||do	-- worldScript
 	--_0a0059
 
 	if mapFlagGet(157)			-- 157 == Thamasa / Events Completed
@@ -17,7 +17,7 @@ AirshipGround=||do	-- worldScript
 		-- map3_touch1 sets it at the end (and skips this)
 		-- but 301 daryls tomb clears it again (thus hitting this?)
 		-- then maybe 157 needs to be cleared?
-		-- or maybe AirshipGround just shouldn't be called?
+		-- maybe BlackjackGround just shouldn't be called except from WoB?
 		setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x09}, noFadeIn=true, useStartEvent=true}
 	else
 		setMap{mapIndex=7, setParentMap=true, dir=0, pos={0x08, 0x23}}

@@ -52,7 +52,7 @@ mapTouch = |func, triggerEnt, playerEnt|do
 	end
 	--]]
 
-	eventEnv.runEvent(func)
+	eventEnv.run(func)
 end
 
 npcAct = |func, npcEnt, playerEnt, client|do
