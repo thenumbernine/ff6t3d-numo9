@@ -147,6 +147,15 @@ for mapIndex=0,game.countof(game.maps)-1 do
 		mapAuxInfo[1+mapIndex].colorMath = map.colorMath
 	end
 
+	-- reverse bit-order because why did they ordere it 3-2-1?
+	local wavyLayerFlags =
+		map.wavyLayer1
+		| (map.wavyLayer2 << 1)
+		| (map.wavyLayer3 << 2)
+	if wavyLayerFlags ~= 0 then
+		mapAuxInfo[1+mapIndex].wavyLayerFlags = wavyLayerFlags
+	end
+
 	local zAndLayers =
 		worldInfo
 		-- world maps: remove all but layer 1's
@@ -192,12 +201,10 @@ for mapIndex=0,game.countof(game.maps)-1 do
 
 			local gfxLayer3Data = gfxLayer3BaseData
 			local gfxLayer3Ofs = 0x40
-			local layer3palor = 4
 			if animLayer3Props then
 				local ofs = animLayer3Props.frames.s[animFrameIndex]
 				gfxLayer3Data = gfxLayer3AnimData:sub(ofs+1, ofs+animLayer3Props.size)
 				gfxLayer3Ofs = 0
-				layer3palor = 8
 			end
 
 			local startOffset = game.mapAnimPropOfs[animIndex]
@@ -234,7 +241,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 							tile16x16Index,
 							gfxLayer3Data,
 							gfxLayer3Ofs,
-							layer3palor
+							ffi.cast('uint8_t*', gfxLayer3BaseData)
 						)
 					else
 						-- TODO ... need gfx layer3 index for truly unique sheets
@@ -404,7 +411,13 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 	-- I'm just gonna re-insert layer-3 between layers 1 and 2
 	-- ...
 	-- but for tilemap order sake, do this after everything else?
-	if map.colorMath == 4 and map.layer3Priority ~= 0 then
+	if map.layer3Priority ~= 0 and (
+		map.colorMath == 2
+		or map.colorMath == 3
+		or map.colorMath == 4
+		or map.colorMath == 8
+		or map.colorMath == 15
+	) then
 		local zAndLayers = mapAuxInfo[1+mapIndex].zAndLayers
 		local layer3 = table.remove(zAndLayers)
 		table.insert(zAndLayers, 2, layer3)

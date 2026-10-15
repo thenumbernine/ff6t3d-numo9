@@ -799,6 +799,7 @@ local auxs = {
 		},
 		size={64, 64},
 		tilePropsDataRelIndex=12,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=72, z=0},
 			{layer=3, sheetOffset=76, z=0},
@@ -1157,6 +1158,7 @@ local auxs = {
 		},
 		size={64, 64},
 		tilePropsDataRelIndex=10,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=104, z=0},
 			{layer=3, sheetOffset=68, z=0},
@@ -1206,6 +1208,7 @@ local auxs = {
 		},
 		size={64, 64},
 		tilePropsDataRelIndex=10,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=104, z=0},
 			{layer=3, sheetOffset=68, z=0},
@@ -1223,6 +1226,7 @@ local auxs = {
 		},
 		size={64, 64},
 		tilePropsDataRelIndex=12,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=72, z=0},
 			{layer=3, sheetOffset=76, z=0},
@@ -1240,6 +1244,7 @@ local auxs = {
 		},
 		size={64, 64},
 		tilePropsDataRelIndex=12,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=72, z=0},
 			{layer=3, sheetOffset=76, z=0},
@@ -1467,6 +1472,7 @@ local auxs = {
 		},
 		size={64, 64},
 		tilePropsDataRelIndex=10,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=104, z=0},
 			{layer=3, sheetOffset=68, z=0},
@@ -1484,6 +1490,7 @@ local auxs = {
 		},
 		size={16, 16},
 		tilePropsDataRelIndex=17,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=116, z=0},
 			{layer=3, sheetOffset=120, z=0},
@@ -1861,10 +1868,10 @@ local auxs = {
 		tilePropsDataRelIndex=10,
 		zAndLayers={
 			{layer=2, sheetOffset=152, z=0},
+			{layer=3, sheetOffset=156, z=0},
 			{layer=1, sheetOffset=153, z=0},
 			{layer=2, sheetOffset=154, z=1},
-			{layer=1, sheetOffset=155, z=1},
-			{layer=3, sheetOffset=156, z=0}
+			{layer=1, sheetOffset=155, z=1}
 		}
 	},
 	{
@@ -2539,6 +2546,7 @@ local auxs = {
 		},
 		size={32, 64},
 		tilePropsDataRelIndex=5,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=22, z=0},
 			{layer=3, sheetOffset=26, z=0},
@@ -2556,6 +2564,7 @@ local auxs = {
 		},
 		size={32, 32},
 		tilePropsDataRelIndex=5,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=22, z=0},
 			{layer=3, sheetOffset=26, z=0},
@@ -2573,6 +2582,7 @@ local auxs = {
 		},
 		size={16, 16},
 		tilePropsDataRelIndex=18,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=193, z=0},
 			{layer=3, sheetOffset=197, z=0},
@@ -2729,6 +2739,7 @@ local auxs = {
 		},
 		size={32, 64},
 		tilePropsDataRelIndex=12,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=72, z=0},
 			{layer=3, sheetOffset=76, z=0},
@@ -2823,6 +2834,7 @@ local auxs = {
 		},
 		size={64, 64},
 		tilePropsDataRelIndex=10,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=104, z=0},
 			{layer=3, sheetOffset=68, z=0},
@@ -2977,6 +2989,7 @@ local auxs = {
 		},
 		size={32, 32},
 		tilePropsDataRelIndex=5,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=22, z=0},
 			{layer=3, sheetOffset=26, z=0},
@@ -2994,6 +3007,7 @@ local auxs = {
 		},
 		size={16, 16},
 		tilePropsDataRelIndex=18,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=121, z=0},
 			{layer=3, sheetOffset=26, z=0},
@@ -3026,6 +3040,7 @@ local auxs = {
 		},
 		size={32, 32},
 		tilePropsDataRelIndex=17,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=116, z=0},
 			{layer=3, sheetOffset=120, z=0},
@@ -3043,6 +3058,7 @@ local auxs = {
 		},
 		size={32, 32},
 		tilePropsDataRelIndex=5,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=22, z=0},
 			{layer=3, sheetOffset=26, z=0},
@@ -3060,6 +3076,7 @@ local auxs = {
 		},
 		size={32, 32},
 		tilePropsDataRelIndex=5,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=22, z=0},
 			{layer=3, sheetOffset=26, z=0},
@@ -3491,6 +3508,7 @@ local auxs = {
 		},
 		size={64, 64},
 		tilePropsDataRelIndex=18,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=121, z=0},
 			{layer=3, sheetOffset=26, z=0},
@@ -4429,10 +4447,10 @@ local auxs = {
 		tilePropsDataRelIndex=19,
 		zAndLayers={
 			{layer=2, sheetOffset=140, z=0},
+			{layer=3, sheetOffset=142, z=0},
 			{layer=1, sheetOffset=140, z=0},
 			{layer=2, sheetOffset=141, z=1},
-			{layer=1, sheetOffset=141, z=1},
-			{layer=3, sheetOffset=142, z=0}
+			{layer=1, sheetOffset=141, z=1}
 		}
 	},
 	{
@@ -4527,6 +4545,7 @@ local auxs = {
 		},
 		size={32, 32},
 		tilePropsDataRelIndex=37,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=349, z=0},
 			{layer=3, sheetOffset=353, z=0},
@@ -4747,12 +4766,13 @@ local auxs = {
 		palAnim=10,
 		size={128, 64},
 		tilePropsDataRelIndex=38,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=354, z=0},
+			{layer=3, sheetOffset=358, z=0},
 			{layer=1, sheetOffset=355, z=0},
 			{layer=2, sheetOffset=356, z=1},
-			{layer=1, sheetOffset=357, z=1},
-			{layer=3, sheetOffset=358, z=0}
+			{layer=1, sheetOffset=357, z=1}
 		}
 	},
 	{
@@ -4765,12 +4785,13 @@ local auxs = {
 		palAnim=10,
 		size={128, 64},
 		tilePropsDataRelIndex=38,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=354, z=0},
+			{layer=3, sheetOffset=358, z=0},
 			{layer=1, sheetOffset=355, z=0},
 			{layer=2, sheetOffset=356, z=1},
-			{layer=1, sheetOffset=357, z=1},
-			{layer=3, sheetOffset=358, z=0}
+			{layer=1, sheetOffset=357, z=1}
 		}
 	},
 	{
@@ -4783,6 +4804,7 @@ local auxs = {
 		palAnim=10,
 		size={128, 64},
 		tilePropsDataRelIndex=38,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=354, z=0},
 			{layer=3, sheetOffset=358, z=0},
@@ -4798,6 +4820,7 @@ local auxs = {
 		},
 		size={32, 32},
 		tilePropsDataRelIndex=38,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=354, z=0},
 			{layer=1, sheetOffset=355, z=0},
@@ -4983,6 +5006,7 @@ local auxs = {
 		scroll=13,
 		size={64, 64},
 		tilePropsDataRelIndex=10,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=344, z=0},
 			{layer=1, sheetOffset=345, z=0},
@@ -5019,12 +5043,13 @@ local auxs = {
 		},
 		size={64, 64},
 		tilePropsDataRelIndex=10,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=64, z=0},
+			{layer=3, sheetOffset=68, z=0},
 			{layer=1, sheetOffset=65, z=0},
 			{layer=2, sheetOffset=66, z=1},
-			{layer=1, sheetOffset=67, z=1},
-			{layer=3, sheetOffset=68, z=0}
+			{layer=1, sheetOffset=67, z=1}
 		}
 	},
 	{
@@ -5037,12 +5062,13 @@ local auxs = {
 		palAnim=2,
 		size={64, 64},
 		tilePropsDataRelIndex=10,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=64, z=0},
+			{layer=3, sheetOffset=68, z=0},
 			{layer=1, sheetOffset=65, z=0},
 			{layer=2, sheetOffset=66, z=1},
-			{layer=1, sheetOffset=67, z=1},
-			{layer=3, sheetOffset=68, z=0}
+			{layer=1, sheetOffset=67, z=1}
 		}
 	},
 	{
@@ -5054,6 +5080,7 @@ local auxs = {
 		palAnim=2,
 		size={64, 64},
 		tilePropsDataRelIndex=39,
+		wavyLayerFlags=2,
 		zAndLayers={
 			{layer=2, sheetOffset=359, z=0},
 			{layer=1, sheetOffset=359, z=0},
@@ -5149,12 +5176,13 @@ local auxs = {
 		},
 		size={64, 32},
 		tilePropsDataRelIndex=37,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=349, z=0},
+			{layer=3, sheetOffset=353, z=0},
 			{layer=1, sheetOffset=350, z=0},
 			{layer=2, sheetOffset=351, z=1},
-			{layer=1, sheetOffset=352, z=1},
-			{layer=3, sheetOffset=353, z=0}
+			{layer=1, sheetOffset=352, z=1}
 		}
 	},
 	{
@@ -5166,12 +5194,13 @@ local auxs = {
 		},
 		size={64, 32},
 		tilePropsDataRelIndex=37,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=349, z=0},
+			{layer=3, sheetOffset=353, z=0},
 			{layer=1, sheetOffset=350, z=0},
 			{layer=2, sheetOffset=351, z=1},
-			{layer=1, sheetOffset=352, z=1},
-			{layer=3, sheetOffset=353, z=0}
+			{layer=1, sheetOffset=352, z=1}
 		}
 	},
 	{
@@ -5288,6 +5317,7 @@ local auxs = {
 		},
 		size={32, 32},
 		tilePropsDataRelIndex=17,
+		wavyLayerFlags=4,
 		zAndLayers={
 			{layer=2, sheetOffset=116, z=0},
 			{layer=3, sheetOffset=120, z=0},
@@ -5591,6 +5621,7 @@ local auxs = {
 		},
 		size={64, 64},
 		tilePropsDataRelIndex=40,
+		wavyLayerFlags=3,
 		zAndLayers={
 			{layer=3, sheetOffset=377, z=0},
 			{layer=2, sheetOffset=378, z=0},
@@ -6441,10 +6472,10 @@ local auxs = {
 		tilePropsDataRelIndex=43,
 		zAndLayers={
 			{layer=2, sheetOffset=444, z=0},
+			{layer=3, sheetOffset=446, z=0},
 			{layer=1, sheetOffset=444, z=0},
 			{layer=2, sheetOffset=445, z=1},
-			{layer=1, sheetOffset=445, z=1},
-			{layer=3, sheetOffset=446, z=0}
+			{layer=1, sheetOffset=445, z=1}
 		}
 	},
 	{
