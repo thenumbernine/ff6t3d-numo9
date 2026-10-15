@@ -122,16 +122,27 @@ AutogenStage.draw = |:, client|do
 	--]]
 
 	local view = client.view
-	local vx, vy = view.center.x, view.center.y
-	local sizex, sizey = self.size.x, self.size.y
+	local viewX, viewY = view.center.x, view.center.y
+	local sizeX, sizeY = self.size.x, self.size.y
 
-	local mindx, mindy = 0, 0
-	local tbasex, tbasey = 0, 0
+	-- proper way to get bounds:
+	-- inverse-project 4 corners of the screen into tilemap space to determine tilemap coords
+	-- ofc if the top of the view is inclined past horizon, these will be infinite
 	if self.drawWrap then
-		mindx, mindy = -1, -1
-		tbasex = math.round(vx / sizex)
-		tbasey = math.round(vy / sizey)
+		tbasex = math.round(viewX / sizeX)
+		tbasey = math.round(viewY / sizeY)
 	end
+
+	--[[
+	when pos = 145.5, 65.75
+	then upper-left is 131.5, 76.25 ... length 17.5?
+	and lower-right is 135, 58.5
+	--]]
+	local radius = 18
+	local tminx = (viewX - radius) / sizeX
+	local tminy = (viewY - radius) / sizeY
+	local tmaxx = (viewX + radius) / sizeX
+	local tmaxy = (viewY + radius) / sizeY
 
 	-- TODO only wrap for some stages ... world, serpent trench, lete river, leaving figaro castle on chocobo, etc
 
@@ -162,26 +173,26 @@ AutogenStage.draw = |:, client|do
 					poke(ramaddr'HD2DFlags', HD2DFlags)
 				end
 
-				local tx, ty = tbasex, tbasey
+				local scrollX, scrollY = 0, 0
 				if layer > 1 then
 					local scroll = aux.scroll
 					local layerscroll = scroll and scroll[layer-1]
 					if layerscroll then
 						local vel, parallax = layerscroll.vel, layerscroll.parallax
-						local scrollx = vel[1] * t - (parallax[1] - 16) / 16 * client.view.center.x
-						local scrolly = vel[2] * t + (parallax[2] - 16) / 16 * client.view.center.y + 8 -- what offset?
-						tx += (((scrollx / sizex) + .5) % 1) - .5
-						ty += (scrolly / sizey) % 1
+						scrollX = vel[1] * t - (parallax[1] - 16) / 16 * viewX
+						scrollY = vel[2] * t + (parallax[2] - 16) / 16 * viewY + 8 -- what offset?
+						scrollX = (scrollX / sizeX) % 1
+						scrollY = (scrollY / sizeY) % 1
 					end
 				end
 
 				local sheetIndex = sheetBlobIndexOffsets[(self.animFrameIndex % numAnimFrames) + 1] + baseSheetIndex
-				for dy=mindx,0 do
-					for dx=mindy,0 do
+				for ty=math.floor(tminy),math.ceil(tmaxy) do
+					for tx=math.floor(tminx),math.ceil(tmaxx) do
 						matpush()
 						mattrans(
-							(tx + dx) * sizex,
-							(ty + dy + 1) * sizey,
+							(tx + scrollX) * sizeX,
+							(ty + scrollY) * sizeY,
 							self.zOffset + (i-1) * self.zScale
 						)
 						matscale(1/16, -1/16, 1/16)
@@ -189,7 +200,7 @@ AutogenStage.draw = |:, client|do
 						tilemap(
 							tilemapInfo.tilemapOfsX,	-- tileX
 							tilemapInfo.tilemapOfsY,	-- tileY
-							sizex, sizey,				-- tilesWide, tilesHigh
+							sizeX, sizeY,				-- tilesWide, tilesHigh
 							0, 0,						-- screenX, screenY
 							tilemapIndexOffset,			-- tilemapIndexOffset
 							true,						-- draw16x16Sprites

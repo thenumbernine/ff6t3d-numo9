@@ -426,6 +426,8 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 		mapAuxInfo[1+mapIndex].tilePropsDataRelIndex = tilePropsDataIndex - baseDataIndex
 	end
 
+	-- if mapInfo.size is 0,0 then it's wrapping
+
 	mapAuxInfo[1+mapIndex].layerTilemaps = table()
 	for layerIndex=1,3 do
 		local layout = mapInfo.layouts[layerIndex]
