@@ -163,10 +163,10 @@ AutogenStage.draw = |:, client|do
 				local layerscroll = scroll and scroll[layer-1]
 				if layerscroll then
 					local vel, parallax = layerscroll.vel, layerscroll.parallax
-					local scrollx = vel[1] * t + (parallax[1] / 16 - 1) * client.view.center.x
-					local scrolly = vel[2] * t + (parallax[2] / 16 - 1) * client.view.center.y
+					local scrollx = vel[1] * t - parallax[1] / 16 * client.view.center.x
+					local scrolly = vel[2] * t + parallax[2] / 16 * client.view.center.y + 8 -- what offset?
 					tx += (((scrollx / sizex) + .5) % 1) - .5
-					ty += (((scrolly / sizey) + .5) % 1) - .5
+					ty += (scrolly / sizey) % 1
 				end
 			end
 
