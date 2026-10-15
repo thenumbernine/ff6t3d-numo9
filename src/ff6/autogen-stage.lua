@@ -7,7 +7,7 @@ local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 
-local baseSheetIndex = sheetBlobIndexForName['generated map sheet world 0']
+local baseSheetIndex = sheetBlobIndexForName['generated map sheet worldmap_0']
 local tilePropsDataBlobBaseIndex = dataBlobIndexForName!['generated world 0 tile props']
 
 local paletteDynamicBlobIndex = paletteBlobIndexForName.map_dynamic
@@ -80,6 +80,8 @@ AutogenStage.draw = |:, client|do
 
 	local t = time()
 
+	self.animFrameIndex = math.floor(t * 15)
+
 	-- TODO on update instead of draw?
 	if aux.palAnim then
 		for _,palAnim in ipairs(aux.palAnim) do	-- what about 2? per-layer? hmm then I need separate palettes for each layer?
@@ -140,63 +142,67 @@ AutogenStage.draw = |:, client|do
 	)
 
 	for i,zAndLayer in ipairs(aux.zAndLayers) do
-		local layer = zAndLayer.layer
-		local tilemapInfo = aux.layerTilemaps[layer]
-		if tilemapInfo then
-			local tilemapIndexOffset = 0
-			if layer == 3 then
-				poke(ramaddr'HD2DFlags', 1)
-				poke(ramaddr'paletteBlobIndex', paletteAnimBlobIndex)
-				tilemapIndexOffset = paletteAnimOffset
-			end
-
-			if layer == 3 then --0 ~= cm.layer & (1 << (layer-1)) then
-				blend(cmblend)
-			else
-				blend(-1)
-				poke(ramaddr'HD2DFlags', HD2DFlags)
-			end
-
-			local tx, ty = tbasex, tbasey
-			if layer > 1 then
-				local scroll = aux.scroll
-				local layerscroll = scroll and scroll[layer-1]
-				if layerscroll then
-					local vel, parallax = layerscroll.vel, layerscroll.parallax
-					local scrollx = vel[1] * t - parallax[1] / 16 * client.view.center.x
-					local scrolly = vel[2] * t + parallax[2] / 16 * client.view.center.y + 8 -- what offset?
-					tx += (((scrollx / sizex) + .5) % 1) - .5
-					ty += (scrolly / sizey) % 1
+		local sheetBlobIndexOffsets = zAndLayer.sheetBlobIndexOffsets
+		local numAnimFrames = #sheetBlobIndexOffsets
+		if numAnimFrames > 0 then
+			local layer = zAndLayer.layer
+			local tilemapInfo = aux.layerTilemaps[layer]
+			if tilemapInfo then
+				local tilemapIndexOffset = 0
+				if layer == 3 then
+					poke(ramaddr'HD2DFlags', 1)
+					poke(ramaddr'paletteBlobIndex', paletteAnimBlobIndex)
+					tilemapIndexOffset = paletteAnimOffset
 				end
-			end
 
-			local sheetIndex = zAndLayer.sheetOffset + baseSheetIndex
-			for dy=mindx,0 do
-				for dx=mindy,0 do
-					matpush()
-					mattrans(
-						(tx + dx) * sizex,
-						(ty + dy + 1) * sizey,
-						self.zOffset + (i-1) * self.zScale
-					)
-					matscale(1/16, -1/16, 1/16)
-
-					tilemap(
-						tilemapInfo.tilemapOfsX,	-- tileX
-						tilemapInfo.tilemapOfsY,	-- tileY
-						sizex, sizey,				-- tilesWide, tilesHigh
-						0, 0,						-- screenX, screenY
-						tilemapIndexOffset,			-- tilemapIndexOffset
-						true,						-- draw16x16Sprites
-						sheetIndex,					-- sheetIndex
-						tilemapInfo.tilemap			-- tilemapIndex
-					)
-
-					matpop()
+				if layer == 3 then --0 ~= cm.layer & (1 << (layer-1)) then
+					blend(cmblend)
+				else
+					blend(-1)
+					poke(ramaddr'HD2DFlags', HD2DFlags)
 				end
-			end
-			if layer == 3 then
-				poke(ramaddr'paletteBlobIndex', paletteDynamicBlobIndex)
+
+				local tx, ty = tbasex, tbasey
+				if layer > 1 then
+					local scroll = aux.scroll
+					local layerscroll = scroll and scroll[layer-1]
+					if layerscroll then
+						local vel, parallax = layerscroll.vel, layerscroll.parallax
+						local scrollx = vel[1] * t - parallax[1] / 16 * client.view.center.x
+						local scrolly = vel[2] * t + parallax[2] / 16 * client.view.center.y + 8 -- what offset?
+						tx += (((scrollx / sizex) + .5) % 1) - .5
+						ty += (scrolly / sizey) % 1
+					end
+				end
+
+				local sheetIndex = sheetBlobIndexOffsets[(self.animFrameIndex % numAnimFrames) + 1] + baseSheetIndex
+				for dy=mindx,0 do
+					for dx=mindy,0 do
+						matpush()
+						mattrans(
+							(tx + dx) * sizex,
+							(ty + dy + 1) * sizey,
+							self.zOffset + (i-1) * self.zScale
+						)
+						matscale(1/16, -1/16, 1/16)
+
+						tilemap(
+							tilemapInfo.tilemapOfsX,	-- tileX
+							tilemapInfo.tilemapOfsY,	-- tileY
+							sizex, sizey,				-- tilesWide, tilesHigh
+							0, 0,						-- screenX, screenY
+							tilemapIndexOffset,			-- tilemapIndexOffset
+							true,						-- draw16x16Sprites
+							sheetIndex,					-- sheetIndex
+							tilemapInfo.tilemap			-- tilemapIndex
+						)
+
+						matpop()
+					end
+				end
+				if layer == 3 then
+					poke(ramaddr'paletteBlobIndex', paletteDynamicBlobIndex)
+				end
 			end
 		end
 	end

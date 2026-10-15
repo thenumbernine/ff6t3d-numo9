@@ -68,6 +68,7 @@ local palAnims= {
 }
 
 local auxs = {
+	-- 0
 	{
 		layerTilemaps={
 			{tilemap=0, tilemapOfsX=0, tilemapOfsY=0}
@@ -75,9 +76,15 @@ local auxs = {
 		size={256, 256},
 		tilePropsDataRelIndex=0,
 		zAndLayers={
-			{layer=1, sheetOffset=0, z=0}
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={0, 0, 0, 0},
+				z=0
+			}
 		}
 	},
+	-- 1
 	{
 		layerTilemaps={
 			{tilemap=1, tilemapOfsX=0, tilemapOfsY=0}
@@ -85,18 +92,30 @@ local auxs = {
 		size={256, 256},
 		tilePropsDataRelIndex=1,
 		zAndLayers={
-			{layer=1, sheetOffset=1, z=0}
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={1, 1, 1, 1},
+				z=0
+			}
 		}
 	},
+	-- 2
 	{
 		layerTilemaps={
 			{tilemap=2, tilemapOfsX=0, tilemapOfsY=0}
 		},
 		size={128, 128},
 		zAndLayers={
-			{layer=1, sheetOffset=2, z=0}
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={2, 2, 2, 2},
+				z=0
+			}
 		}
 	},
+	-- 3
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=0, tilemapOfsY=0}
@@ -104,13 +123,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=2,
 		zAndLayers={
-			{layer=3, sheetOffset=3, z=0},
-			{layer=2, sheetOffset=4, z=0},
-			{layer=1, sheetOffset=5, z=0},
-			{layer=2, sheetOffset=6, z=1},
-			{layer=1, sheetOffset=7, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={4, 5, 6, 7},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={8, 8, 8, 8},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={9, 9, 9, 9},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={10, 10, 10, 10},
+				z=1
+			}
 		}
 	},
+	-- 4
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=0, tilemapOfsY=0}
@@ -118,13 +162,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=2,
 		zAndLayers={
-			{layer=2, sheetOffset=4, z=0},
-			{layer=1, sheetOffset=5, z=0},
-			{layer=2, sheetOffset=6, z=1},
-			{layer=1, sheetOffset=7, z=1},
-			{layer=3, sheetOffset=3, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={4, 5, 6, 7},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={8, 8, 8, 8},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={9, 9, 9, 9},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={10, 10, 10, 10},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 5
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=0, tilemapOfsY=0}
@@ -132,13 +201,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=2,
 		zAndLayers={
-			{layer=2, sheetOffset=4, z=0},
-			{layer=1, sheetOffset=5, z=0},
-			{layer=2, sheetOffset=6, z=1},
-			{layer=1, sheetOffset=7, z=1},
-			{layer=3, sheetOffset=3, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={4, 5, 6, 7},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={8, 8, 8, 8},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={9, 9, 9, 9},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={10, 10, 10, 10},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 6
 	{
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=0, tilemapOfsY=0},
@@ -148,13 +242,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=3,
 		zAndLayers={
-			{layer=3, sheetOffset=8, z=0},
-			{layer=2, sheetOffset=9, z=0},
-			{layer=1, sheetOffset=10, z=0},
-			{layer=2, sheetOffset=11, z=1},
-			{layer=1, sheetOffset=12, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={11, 11, 11, 11},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={12, 12, 12, 12},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={14, 15, 16, 17},
+				z=1
+			}
 		}
 	},
+	-- 7
 	{
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=0, tilemapOfsY=0},
@@ -163,13 +282,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=4,
 		zAndLayers={
-			{layer=3, sheetOffset=13, z=0},
-			{layer=2, sheetOffset=14, z=0},
-			{layer=1, sheetOffset=14, z=0},
-			{layer=2, sheetOffset=15, z=1},
-			{layer=1, sheetOffset=15, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={18, 19, 20, 21},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={18, 19, 20, 21},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={22, 22, 22, 22},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={22, 22, 22, 22},
+				z=1
+			}
 		}
 	},
+	-- 8
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=0},
@@ -178,13 +322,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=4,
 		zAndLayers={
-			{layer=3, sheetOffset=13, z=0},
-			{layer=2, sheetOffset=14, z=0},
-			{layer=1, sheetOffset=14, z=0},
-			{layer=2, sheetOffset=15, z=1},
-			{layer=1, sheetOffset=15, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={18, 19, 20, 21},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={18, 19, 20, 21},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={22, 22, 22, 22},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={22, 22, 22, 22},
+				z=1
+			}
 		}
 	},
+	-- 9
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=0, tilemapOfsY=0}
@@ -192,13 +361,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=2,
 		zAndLayers={
-			{layer=2, sheetOffset=4, z=0},
-			{layer=1, sheetOffset=5, z=0},
-			{layer=2, sheetOffset=6, z=1},
-			{layer=1, sheetOffset=7, z=1},
-			{layer=3, sheetOffset=3, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={4, 5, 6, 7},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={8, 8, 8, 8},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={9, 9, 9, 9},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={10, 10, 10, 10},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 10
 	{
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=0, tilemapOfsY=0},
@@ -208,13 +402,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=3,
 		zAndLayers={
-			{layer=3, sheetOffset=8, z=0},
-			{layer=2, sheetOffset=9, z=0},
-			{layer=1, sheetOffset=10, z=0},
-			{layer=2, sheetOffset=11, z=1},
-			{layer=1, sheetOffset=12, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={11, 11, 11, 11},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={12, 12, 12, 12},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={14, 15, 16, 17},
+				z=1
+			}
 		}
 	},
+	-- 11
 	{
 		layerTilemaps={
 			{tilemap=7, tilemapOfsX=0, tilemapOfsY=0},
@@ -224,13 +443,38 @@ local auxs = {
 		size={64, 32},
 		tilePropsDataRelIndex=3,
 		zAndLayers={
-			{layer=3, sheetOffset=8, z=0},
-			{layer=2, sheetOffset=9, z=0},
-			{layer=1, sheetOffset=10, z=0},
-			{layer=2, sheetOffset=11, z=1},
-			{layer=1, sheetOffset=12, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={11, 11, 11, 11},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={12, 12, 12, 12},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={14, 15, 16, 17},
+				z=1
+			}
 		}
 	},
+	-- 12
 	{
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=0, tilemapOfsY=0},
@@ -239,13 +483,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=4,
 		zAndLayers={
-			{layer=3, sheetOffset=16, z=0},
-			{layer=2, sheetOffset=17, z=0},
-			{layer=1, sheetOffset=17, z=0},
-			{layer=2, sheetOffset=18, z=1},
-			{layer=1, sheetOffset=18, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={18, 19, 20, 21},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={18, 19, 20, 21},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={22, 22, 22, 22},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={22, 22, 22, 22},
+				z=1
+			}
 		}
 	},
+	-- 13
 	{
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=0, tilemapOfsY=0}
@@ -254,13 +523,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=3,
 		zAndLayers={
-			{layer=3, sheetOffset=19, z=0},
-			{layer=2, sheetOffset=20, z=0},
-			{layer=1, sheetOffset=20, z=0},
-			{layer=2, sheetOffset=21, z=1},
-			{layer=1, sheetOffset=21, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={12, 12, 12, 12},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={12, 12, 12, 12},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={14, 15, 16, 17},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={14, 15, 16, 17},
+				z=1
+			}
 		}
 	},
+	-- 14
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -270,13 +564,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=5,
 		zAndLayers={
-			{layer=2, sheetOffset=22, z=0},
-			{layer=3, sheetOffset=26, z=0},
-			{layer=1, sheetOffset=23, z=0},
-			{layer=2, sheetOffset=24, z=1},
-			{layer=1, sheetOffset=25, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={24, 24, 24, 24},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={25, 25, 25, 25},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={26, 26, 26, 26},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={27, 27, 27, 27},
+				z=1
+			}
 		}
 	},
+	-- 15
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=64},
@@ -285,13 +604,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 16
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -301,13 +645,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=5,
 		zAndLayers={
-			{layer=2, sheetOffset=22, z=0},
-			{layer=3, sheetOffset=26, z=0},
-			{layer=1, sheetOffset=23, z=0},
-			{layer=2, sheetOffset=24, z=1},
-			{layer=1, sheetOffset=25, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={24, 24, 24, 24},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={25, 25, 25, 25},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={26, 26, 26, 26},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={27, 27, 27, 27},
+				z=1
+			}
 		}
 	},
+	-- 17
 	{
 		layerTilemaps={
 			{tilemap=7, tilemapOfsX=0, tilemapOfsY=0},
@@ -317,13 +686,38 @@ local auxs = {
 		size={64, 32},
 		tilePropsDataRelIndex=3,
 		zAndLayers={
-			{layer=3, sheetOffset=8, z=0},
-			{layer=2, sheetOffset=9, z=0},
-			{layer=1, sheetOffset=10, z=0},
-			{layer=2, sheetOffset=11, z=1},
-			{layer=1, sheetOffset=12, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={11, 11, 11, 11},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={12, 12, 12, 12},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={14, 15, 16, 17},
+				z=1
+			}
 		}
 	},
+	-- 18
 	{
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=64, tilemapOfsY=0},
@@ -333,13 +727,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=7,
 		zAndLayers={
-			{layer=3, sheetOffset=32, z=0},
-			{layer=2, sheetOffset=33, z=0},
-			{layer=1, sheetOffset=34, z=0},
-			{layer=2, sheetOffset=35, z=1},
-			{layer=1, sheetOffset=36, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={36, 37, 38, 39},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={40, 41, 42, 43},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={44, 45, 46, 47},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={48, 48, 48, 48},
+				z=1
+			}
 		}
 	},
+	-- 19
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -351,13 +770,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=8,
 		zAndLayers={
-			{layer=2, sheetOffset=37, z=0},
-			{layer=1, sheetOffset=38, z=0},
-			{layer=2, sheetOffset=39, z=1},
-			{layer=1, sheetOffset=40, z=1},
-			{layer=3, sheetOffset=41, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={49, 49, 49, 49},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={50, 51, 52, 53},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={54, 55, 56, 57},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={58, 59, 60, 61},
+				z=1
+			},
+			{
+				animSpeed=128,
+				layer=3,
+				sheetBlobIndexOffsets={62, 63, 64, 65, 62, 63, 64, 65},
+				z=0
+			}
 		}
 	},
+	-- 20
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -369,13 +814,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=9,
 		zAndLayers={
-			{layer=2, sheetOffset=37, z=0},
-			{layer=1, sheetOffset=42, z=0},
-			{layer=2, sheetOffset=39, z=1},
-			{layer=1, sheetOffset=43, z=1},
-			{layer=3, sheetOffset=41, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={49, 49, 49, 49},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={66, 67, 68, 69},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={54, 55, 56, 57},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={70, 71, 72, 73},
+				z=1
+			},
+			{
+				animSpeed=128,
+				layer=3,
+				sheetBlobIndexOffsets={62, 63, 64, 65, 62, 63, 64, 65},
+				z=0
+			}
 		}
 	},
+	-- 21
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -387,13 +858,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=9,
 		zAndLayers={
-			{layer=2, sheetOffset=37, z=0},
-			{layer=1, sheetOffset=42, z=0},
-			{layer=2, sheetOffset=39, z=1},
-			{layer=1, sheetOffset=43, z=1},
-			{layer=3, sheetOffset=41, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={49, 49, 49, 49},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={66, 67, 68, 69},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={54, 55, 56, 57},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={70, 71, 72, 73},
+				z=1
+			},
+			{
+				animSpeed=128,
+				layer=3,
+				sheetBlobIndexOffsets={62, 63, 64, 65, 62, 63, 64, 65},
+				z=0
+			}
 		}
 	},
+	-- 22
 	{
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=0, tilemapOfsY=128},
@@ -402,13 +899,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=7,
 		zAndLayers={
-			{layer=2, sheetOffset=34, z=0},
-			{layer=1, sheetOffset=34, z=0},
-			{layer=2, sheetOffset=36, z=1},
-			{layer=1, sheetOffset=36, z=1},
-			{layer=3, sheetOffset=32, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={40, 41, 42, 43},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={40, 41, 42, 43},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={48, 48, 48, 48},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={48, 48, 48, 48},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 23
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -420,13 +942,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=7,
 		zAndLayers={
-			{layer=2, sheetOffset=44, z=0},
-			{layer=1, sheetOffset=45, z=0},
-			{layer=2, sheetOffset=46, z=1},
-			{layer=1, sheetOffset=47, z=1},
-			{layer=3, sheetOffset=48, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={36, 37, 38, 39},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={40, 41, 42, 43},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={44, 45, 46, 47},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={48, 48, 48, 48},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={74},
+				z=0
+			}
 		}
 	},
+	-- 24
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=0},
@@ -435,13 +982,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 25
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=0},
@@ -450,13 +1022,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 26
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=0},
@@ -465,13 +1062,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 27
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=0},
@@ -480,13 +1102,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 28
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=0},
@@ -495,13 +1142,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 29
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=0},
@@ -510,13 +1182,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 30
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=0},
@@ -525,13 +1222,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 31
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=64},
@@ -540,13 +1262,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 32
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -558,13 +1305,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=9,
 		zAndLayers={
-			{layer=2, sheetOffset=49, z=0},
-			{layer=1, sheetOffset=50, z=0},
-			{layer=2, sheetOffset=51, z=1},
-			{layer=1, sheetOffset=52, z=1},
-			{layer=3, sheetOffset=53, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={49, 49, 49, 49},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={66, 67, 68, 69},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={54, 55, 56, 57},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={70, 71, 72, 73},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 33
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -576,13 +1348,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=9,
 		zAndLayers={
-			{layer=2, sheetOffset=49, z=0},
-			{layer=1, sheetOffset=50, z=0},
-			{layer=2, sheetOffset=51, z=1},
-			{layer=1, sheetOffset=52, z=1},
-			{layer=3, sheetOffset=53, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={49, 49, 49, 49},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={66, 67, 68, 69},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={54, 55, 56, 57},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={70, 71, 72, 73},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 34
 	{
 		layerTilemaps={
 			{tilemap=5, tilemapOfsX=0, tilemapOfsY=128},
@@ -591,13 +1388,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=7,
 		zAndLayers={
-			{layer=2, sheetOffset=34, z=0},
-			{layer=1, sheetOffset=34, z=0},
-			{layer=2, sheetOffset=36, z=1},
-			{layer=1, sheetOffset=36, z=1},
-			{layer=3, sheetOffset=32, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={40, 41, 42, 43},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={40, 41, 42, 43},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={48, 48, 48, 48},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={48, 48, 48, 48},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 35
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -609,13 +1431,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=7,
 		zAndLayers={
-			{layer=2, sheetOffset=44, z=0},
-			{layer=1, sheetOffset=45, z=0},
-			{layer=2, sheetOffset=46, z=1},
-			{layer=1, sheetOffset=47, z=1},
-			{layer=3, sheetOffset=48, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={36, 37, 38, 39},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={40, 41, 42, 43},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={44, 45, 46, 47},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={48, 48, 48, 48},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={74},
+				z=0
+			}
 		}
 	},
+	-- 36
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -626,13 +1473,39 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=54, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=56, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 37
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=128, tilemapOfsY=192},
@@ -641,13 +1514,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=59, z=0},
-			{layer=1, sheetOffset=60, z=0},
-			{layer=2, sheetOffset=61, z=1},
-			{layer=1, sheetOffset=62, z=1},
-			{layer=3, sheetOffset=63, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 38
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -658,13 +1556,39 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=54, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=56, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 39
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -676,13 +1600,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=8,
 		zAndLayers={
-			{layer=2, sheetOffset=37, z=0},
-			{layer=1, sheetOffset=38, z=0},
-			{layer=2, sheetOffset=39, z=1},
-			{layer=1, sheetOffset=40, z=1},
-			{layer=3, sheetOffset=41, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={49, 49, 49, 49},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={50, 51, 52, 53},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={54, 55, 56, 57},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={58, 59, 60, 61},
+				z=1
+			},
+			{
+				animSpeed=128,
+				layer=3,
+				sheetBlobIndexOffsets={62, 63, 64, 65, 62, 63, 64, 65},
+				z=0
+			}
 		}
 	},
+	-- 40
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -693,13 +1643,39 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=54, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=56, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 41
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -710,13 +1686,39 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=54, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=56, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 42
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -727,13 +1729,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=64, z=0},
-			{layer=1, sheetOffset=65, z=0},
-			{layer=2, sheetOffset=66, z=1},
-			{layer=1, sheetOffset=67, z=1},
-			{layer=3, sheetOffset=68, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={74},
+				z=0
+			}
 		}
 	},
+	-- 43
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -744,13 +1771,39 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=54, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=56, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 44
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=128, tilemapOfsY=192},
@@ -759,37 +1812,112 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=59, z=0},
-			{layer=1, sheetOffset=60, z=0},
-			{layer=2, sheetOffset=61, z=1},
-			{layer=1, sheetOffset=62, z=1},
-			{layer=3, sheetOffset=63, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 45
 	{
 		layerTilemaps={},
 		size={16, 16},
 		tilePropsDataRelIndex=11,
 		zAndLayers={
-			{layer=3, sheetOffset=69, z=0},
-			{layer=2, sheetOffset=70, z=0},
-			{layer=1, sheetOffset=70, z=0},
-			{layer=2, sheetOffset=71, z=1},
-			{layer=1, sheetOffset=71, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			}
 		}
 	},
+	-- 46
 	{
 		layerTilemaps={},
 		size={16, 16},
 		tilePropsDataRelIndex=11,
 		zAndLayers={
-			{layer=3, sheetOffset=69, z=0},
-			{layer=2, sheetOffset=70, z=0},
-			{layer=1, sheetOffset=70, z=0},
-			{layer=2, sheetOffset=71, z=1},
-			{layer=1, sheetOffset=71, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			}
 		}
 	},
+	-- 47
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -801,13 +1929,38 @@ local auxs = {
 		tilePropsDataRelIndex=12,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=72, z=0},
-			{layer=3, sheetOffset=76, z=0},
-			{layer=1, sheetOffset=73, z=0},
-			{layer=2, sheetOffset=74, z=1},
-			{layer=1, sheetOffset=75, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={95, 95, 95, 95},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={96, 96, 96, 96},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={97, 98, 99, 100},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={101, 102, 103, 104},
+				z=1
+			}
 		}
 	},
+	-- 48
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -818,13 +1971,39 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=54, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=56, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 49
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=128, tilemapOfsY=192},
@@ -833,13 +2012,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=59, z=0},
-			{layer=1, sheetOffset=60, z=0},
-			{layer=2, sheetOffset=61, z=1},
-			{layer=1, sheetOffset=62, z=1},
-			{layer=3, sheetOffset=63, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 50
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -850,13 +2054,39 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=54, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=56, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 51
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=128, tilemapOfsY=192},
@@ -865,13 +2095,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=59, z=0},
-			{layer=1, sheetOffset=60, z=0},
-			{layer=2, sheetOffset=61, z=1},
-			{layer=1, sheetOffset=62, z=1},
-			{layer=3, sheetOffset=63, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 52
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=128, tilemapOfsY=192},
@@ -880,13 +2135,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=59, z=0},
-			{layer=1, sheetOffset=60, z=0},
-			{layer=2, sheetOffset=61, z=1},
-			{layer=1, sheetOffset=62, z=1},
-			{layer=3, sheetOffset=63, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 53
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -896,13 +2176,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=54, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=56, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 54
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -912,13 +2218,39 @@ local auxs = {
 		size={64, 32},
 		tilePropsDataRelIndex=13,
 		zAndLayers={
-			{layer=2, sheetOffset=77, z=0},
-			{layer=1, sheetOffset=77, z=0},
-			{layer=2, sheetOffset=78, z=1},
-			{layer=1, sheetOffset=78, z=1},
-			{layer=3, sheetOffset=79, z=0}
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={105, 106, 107, 108},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={105, 106, 107, 108},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={109, 110, 111, 112},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={109, 110, 111, 112},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=3,
+				sheetBlobIndexOffsets={113, 114, 115, 116, 113, 114, 115, 116},
+				z=0
+			}
 		}
 	},
+	-- 55
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -928,13 +2260,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=13,
 		zAndLayers={
-			{layer=2, sheetOffset=77, z=0},
-			{layer=1, sheetOffset=77, z=0},
-			{layer=2, sheetOffset=78, z=1},
-			{layer=1, sheetOffset=78, z=1},
-			{layer=3, sheetOffset=79, z=0}
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={105, 106, 107, 108},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={105, 106, 107, 108},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={109, 110, 111, 112},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={109, 110, 111, 112},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=3,
+				sheetBlobIndexOffsets={113, 114, 115, 116, 113, 114, 115, 116},
+				z=0
+			}
 		}
 	},
+	-- 56
 	{
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=192, tilemapOfsY=0}
@@ -942,13 +2300,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=13,
 		zAndLayers={
-			{layer=3, sheetOffset=80, z=0},
-			{layer=2, sheetOffset=81, z=0},
-			{layer=1, sheetOffset=81, z=0},
-			{layer=2, sheetOffset=82, z=1},
-			{layer=1, sheetOffset=82, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={117, 118, 119, 120},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={117, 118, 119, 120},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={121, 122, 123, 124},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={121, 122, 123, 124},
+				z=1
+			}
 		}
 	},
+	-- 57
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=64},
@@ -957,13 +2340,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=14,
 		zAndLayers={
-			{layer=3, sheetOffset=83, z=0},
-			{layer=2, sheetOffset=84, z=0},
-			{layer=1, sheetOffset=85, z=0},
-			{layer=2, sheetOffset=86, z=1},
-			{layer=1, sheetOffset=87, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={125, 125, 125, 125},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={126, 127, 128, 129},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={130, 130, 130, 130},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={131, 131, 131, 131},
+				z=1
+			}
 		}
 	},
+	-- 58
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=64},
@@ -972,13 +2380,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=14,
 		zAndLayers={
-			{layer=3, sheetOffset=83, z=0},
-			{layer=2, sheetOffset=84, z=0},
-			{layer=1, sheetOffset=85, z=0},
-			{layer=2, sheetOffset=86, z=1},
-			{layer=1, sheetOffset=87, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={125, 125, 125, 125},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={126, 127, 128, 129},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={130, 130, 130, 130},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={131, 131, 131, 131},
+				z=1
+			}
 		}
 	},
+	-- 59
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=64},
@@ -987,13 +2420,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=14,
 		zAndLayers={
-			{layer=3, sheetOffset=83, z=0},
-			{layer=2, sheetOffset=84, z=0},
-			{layer=1, sheetOffset=85, z=0},
-			{layer=2, sheetOffset=86, z=1},
-			{layer=1, sheetOffset=87, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={125, 125, 125, 125},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={126, 127, 128, 129},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={130, 130, 130, 130},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={131, 131, 131, 131},
+				z=1
+			}
 		}
 	},
+	-- 60
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=64},
@@ -1002,13 +2460,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=14,
 		zAndLayers={
-			{layer=3, sheetOffset=83, z=0},
-			{layer=2, sheetOffset=84, z=0},
-			{layer=1, sheetOffset=85, z=0},
-			{layer=2, sheetOffset=86, z=1},
-			{layer=1, sheetOffset=87, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={125, 125, 125, 125},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={126, 127, 128, 129},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={130, 130, 130, 130},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={131, 131, 131, 131},
+				z=1
+			}
 		}
 	},
+	-- 61
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=128},
@@ -1017,13 +2500,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=15,
 		zAndLayers={
-			{layer=3, sheetOffset=83, z=0},
-			{layer=2, sheetOffset=88, z=0},
-			{layer=1, sheetOffset=89, z=0},
-			{layer=2, sheetOffset=90, z=1},
-			{layer=1, sheetOffset=91, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={132, 132, 132, 132},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={133, 133, 133, 133},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
+				z=1
+			}
 		}
 	},
+	-- 62
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=128},
@@ -1032,13 +2540,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=15,
 		zAndLayers={
-			{layer=2, sheetOffset=92, z=0},
-			{layer=1, sheetOffset=93, z=0},
-			{layer=2, sheetOffset=94, z=1},
-			{layer=1, sheetOffset=95, z=1},
-			{layer=3, sheetOffset=96, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={132, 132, 132, 132},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={133, 133, 133, 133},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 63
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=128},
@@ -1047,13 +2580,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=15,
 		zAndLayers={
-			{layer=2, sheetOffset=92, z=0},
-			{layer=1, sheetOffset=93, z=0},
-			{layer=2, sheetOffset=94, z=1},
-			{layer=1, sheetOffset=95, z=1},
-			{layer=3, sheetOffset=96, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={132, 132, 132, 132},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={133, 133, 133, 133},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 64
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=128},
@@ -1062,13 +2620,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=15,
 		zAndLayers={
-			{layer=2, sheetOffset=92, z=0},
-			{layer=1, sheetOffset=93, z=0},
-			{layer=2, sheetOffset=94, z=1},
-			{layer=1, sheetOffset=95, z=1},
-			{layer=3, sheetOffset=96, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={132, 132, 132, 132},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={133, 133, 133, 133},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 65
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=128},
@@ -1077,13 +2660,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=15,
 		zAndLayers={
-			{layer=3, sheetOffset=96, z=0},
-			{layer=2, sheetOffset=92, z=0},
-			{layer=1, sheetOffset=93, z=0},
-			{layer=2, sheetOffset=94, z=1},
-			{layer=1, sheetOffset=95, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={132, 132, 132, 132},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={133, 133, 133, 133},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
+				z=1
+			}
 		}
 	},
+	-- 66
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=128},
@@ -1092,13 +2700,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=15,
 		zAndLayers={
-			{layer=3, sheetOffset=96, z=0},
-			{layer=2, sheetOffset=92, z=0},
-			{layer=1, sheetOffset=93, z=0},
-			{layer=2, sheetOffset=94, z=1},
-			{layer=1, sheetOffset=95, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={132, 132, 132, 132},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={133, 133, 133, 133},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
+				z=1
+			}
 		}
 	},
+	-- 67
 	{
 		layerTilemaps={
 			{tilemap=7, tilemapOfsX=128, tilemapOfsY=0},
@@ -1108,13 +2741,38 @@ local auxs = {
 		size={64, 32},
 		tilePropsDataRelIndex=11,
 		zAndLayers={
-			{layer=3, sheetOffset=97, z=0},
-			{layer=2, sheetOffset=98, z=0},
-			{layer=1, sheetOffset=99, z=0},
-			{layer=2, sheetOffset=100, z=1},
-			{layer=1, sheetOffset=101, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={136, 136, 136, 136},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={137, 138, 139, 140},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={109, 110, 111, 112},
+				z=1
+			}
 		}
 	},
+	-- 68
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -1125,13 +2783,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=102, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=103, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={141, 142, 143, 144},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={145, 146, 147, 148},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 69
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -1142,13 +2826,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=102, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=103, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={141, 142, 143, 144},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={145, 146, 147, 148},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 70
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -1160,13 +2870,38 @@ local auxs = {
 		tilePropsDataRelIndex=10,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=104, z=0},
-			{layer=3, sheetOffset=68, z=0},
-			{layer=1, sheetOffset=65, z=0},
-			{layer=2, sheetOffset=105, z=1},
-			{layer=1, sheetOffset=67, z=1}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={141, 142, 143, 144},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={74},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={145, 146, 147, 148},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			}
 		}
 	},
+	-- 71
 	{
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=64, tilemapOfsY=64},
@@ -1175,13 +2910,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=3, sheetOffset=106, z=0},
-			{layer=2, sheetOffset=107, z=0},
-			{layer=1, sheetOffset=108, z=0},
-			{layer=2, sheetOffset=109, z=1},
-			{layer=1, sheetOffset=110, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={149, 149, 149, 149},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={150, 151, 152, 153},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={154, 155, 156, 157},
+				z=1
+			}
 		}
 	},
+	-- 72
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -1192,13 +2952,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=102, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=103, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={141, 142, 143, 144},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={145, 146, 147, 148},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 73
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -1210,13 +2996,38 @@ local auxs = {
 		tilePropsDataRelIndex=10,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=104, z=0},
-			{layer=3, sheetOffset=68, z=0},
-			{layer=1, sheetOffset=65, z=0},
-			{layer=2, sheetOffset=105, z=1},
-			{layer=1, sheetOffset=67, z=1}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={141, 142, 143, 144},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={74},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={145, 146, 147, 148},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			}
 		}
 	},
+	-- 74
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -1228,13 +3039,38 @@ local auxs = {
 		tilePropsDataRelIndex=12,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=72, z=0},
-			{layer=3, sheetOffset=76, z=0},
-			{layer=1, sheetOffset=73, z=0},
-			{layer=2, sheetOffset=74, z=1},
-			{layer=1, sheetOffset=75, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={95, 95, 95, 95},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={96, 96, 96, 96},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={97, 98, 99, 100},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={101, 102, 103, 104},
+				z=1
+			}
 		}
 	},
+	-- 75
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -1246,13 +3082,38 @@ local auxs = {
 		tilePropsDataRelIndex=12,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=72, z=0},
-			{layer=3, sheetOffset=76, z=0},
-			{layer=1, sheetOffset=73, z=0},
-			{layer=2, sheetOffset=74, z=1},
-			{layer=1, sheetOffset=75, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={95, 95, 95, 95},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={96, 96, 96, 96},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={97, 98, 99, 100},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={101, 102, 103, 104},
+				z=1
+			}
 		}
 	},
+	-- 76
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=64},
@@ -1261,13 +3122,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 77
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=64},
@@ -1276,13 +3162,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 78
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=64},
@@ -1291,13 +3202,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 79
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=64},
@@ -1306,13 +3242,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 80
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=64},
@@ -1321,13 +3282,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 81
 	{
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=192, tilemapOfsY=64},
@@ -1336,13 +3322,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 82
 	{
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=192, tilemapOfsY=64},
@@ -1351,13 +3362,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 83
 	{
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=64, tilemapOfsY=128},
@@ -1366,13 +3402,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 84
 	{
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=64, tilemapOfsY=128},
@@ -1381,13 +3442,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 85
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=64},
@@ -1396,13 +3482,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 86
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=64},
@@ -1411,13 +3522,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 87
 	{
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=64, tilemapOfsY=128},
@@ -1426,13 +3562,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 88
 	{
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=192, tilemapOfsY=64},
@@ -1441,13 +3602,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=111, z=0},
-			{layer=2, sheetOffset=112, z=0},
-			{layer=1, sheetOffset=113, z=0},
-			{layer=2, sheetOffset=114, z=1},
-			{layer=1, sheetOffset=115, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={158, 159, 160, 161},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={162, 163, 164, 165},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={166, 167, 168, 169},
+				z=1
+			}
 		}
 	},
+	-- 89
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=128},
@@ -1456,13 +3642,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=15,
 		zAndLayers={
-			{layer=3, sheetOffset=96, z=0},
-			{layer=2, sheetOffset=92, z=0},
-			{layer=1, sheetOffset=93, z=0},
-			{layer=2, sheetOffset=94, z=1},
-			{layer=1, sheetOffset=95, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={132, 132, 132, 132},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={133, 133, 133, 133},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
+				z=1
+			}
 		}
 	},
+	-- 90
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -1474,13 +3685,38 @@ local auxs = {
 		tilePropsDataRelIndex=10,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=104, z=0},
-			{layer=3, sheetOffset=68, z=0},
-			{layer=1, sheetOffset=65, z=0},
-			{layer=2, sheetOffset=105, z=1},
-			{layer=1, sheetOffset=67, z=1}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={141, 142, 143, 144},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={74},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={145, 146, 147, 148},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			}
 		}
 	},
+	-- 91
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -1492,13 +3728,38 @@ local auxs = {
 		tilePropsDataRelIndex=17,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=116, z=0},
-			{layer=3, sheetOffset=120, z=0},
-			{layer=1, sheetOffset=117, z=0},
-			{layer=2, sheetOffset=118, z=1},
-			{layer=1, sheetOffset=119, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={170, 171, 170, 171},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={172, 172, 172, 172},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={173, 173, 173, 173},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={174, 174, 174, 174},
+				z=1
+			}
 		}
 	},
+	-- 92
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -1508,13 +3769,39 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=54, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=56, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 93
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=96, tilemapOfsY=0},
@@ -1523,13 +3810,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=18,
 		zAndLayers={
-			{layer=3, sheetOffset=26, z=0},
-			{layer=2, sheetOffset=121, z=0},
-			{layer=1, sheetOffset=122, z=0},
-			{layer=2, sheetOffset=123, z=1},
-			{layer=1, sheetOffset=124, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={175, 175, 175, 175},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={176, 176, 176, 176},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={177, 177, 177, 177},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={178, 178, 178, 178},
+				z=1
+			}
 		}
 	},
+	-- 94
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=192},
@@ -1538,13 +3850,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 95
 	{
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=64, tilemapOfsY=64},
@@ -1553,13 +3890,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=3, sheetOffset=125, z=0},
-			{layer=2, sheetOffset=126, z=0},
-			{layer=1, sheetOffset=127, z=0},
-			{layer=2, sheetOffset=128, z=1},
-			{layer=1, sheetOffset=129, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={149, 149, 149, 149},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={179, 179, 179, 179},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={180, 180, 180, 180},
+				z=1
+			}
 		}
 	},
+	-- 96
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -1570,13 +3932,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=130, z=0},
-			{layer=1, sheetOffset=131, z=0},
-			{layer=2, sheetOffset=132, z=1},
-			{layer=1, sheetOffset=133, z=1},
-			{layer=3, sheetOffset=134, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={149, 149, 149, 149},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={179, 179, 179, 179},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={180, 180, 180, 180},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 97
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -1588,13 +3975,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=130, z=0},
-			{layer=1, sheetOffset=131, z=0},
-			{layer=2, sheetOffset=132, z=1},
-			{layer=1, sheetOffset=133, z=1},
-			{layer=3, sheetOffset=134, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={149, 149, 149, 149},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={179, 179, 179, 179},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={180, 180, 180, 180},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 98
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -1604,13 +4016,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=135, z=0},
-			{layer=1, sheetOffset=136, z=0},
-			{layer=2, sheetOffset=137, z=1},
-			{layer=1, sheetOffset=138, z=1},
-			{layer=3, sheetOffset=139, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={181, 181, 181, 181},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={179, 179, 179, 179},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={182, 182, 182, 182},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={183, 183, 183, 183},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 99
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -1621,13 +4058,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=130, z=0},
-			{layer=1, sheetOffset=131, z=0},
-			{layer=2, sheetOffset=132, z=1},
-			{layer=1, sheetOffset=133, z=1},
-			{layer=3, sheetOffset=134, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={149, 149, 149, 149},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={179, 179, 179, 179},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={180, 180, 180, 180},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 100
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -1638,13 +4100,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=19,
 		zAndLayers={
-			{layer=2, sheetOffset=140, z=0},
-			{layer=1, sheetOffset=140, z=0},
-			{layer=2, sheetOffset=141, z=1},
-			{layer=1, sheetOffset=141, z=1},
-			{layer=3, sheetOffset=142, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 101
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -1655,13 +4142,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=130, z=0},
-			{layer=1, sheetOffset=131, z=0},
-			{layer=2, sheetOffset=132, z=1},
-			{layer=1, sheetOffset=133, z=1},
-			{layer=3, sheetOffset=134, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={149, 149, 149, 149},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={179, 179, 179, 179},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={180, 180, 180, 180},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 102
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -1672,13 +4184,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=130, z=0},
-			{layer=1, sheetOffset=131, z=0},
-			{layer=2, sheetOffset=132, z=1},
-			{layer=1, sheetOffset=133, z=1},
-			{layer=3, sheetOffset=134, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={149, 149, 149, 149},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={179, 179, 179, 179},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={180, 180, 180, 180},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 103
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -1689,13 +4226,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=19,
 		zAndLayers={
-			{layer=2, sheetOffset=140, z=0},
-			{layer=1, sheetOffset=140, z=0},
-			{layer=2, sheetOffset=141, z=1},
-			{layer=1, sheetOffset=141, z=1},
-			{layer=3, sheetOffset=142, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 104
 	{
 		layerTilemaps={
 			{tilemap=10, tilemapOfsX=0, tilemapOfsY=0},
@@ -1705,13 +4267,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 105
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=0, tilemapOfsY=0},
@@ -1720,13 +4307,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 106
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=0, tilemapOfsY=0},
@@ -1735,13 +4347,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 107
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=0, tilemapOfsY=0},
@@ -1750,13 +4387,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 108
 	{
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=64, tilemapOfsY=64},
@@ -1765,13 +4427,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=3, sheetOffset=106, z=0},
-			{layer=2, sheetOffset=107, z=0},
-			{layer=1, sheetOffset=108, z=0},
-			{layer=2, sheetOffset=109, z=1},
-			{layer=1, sheetOffset=110, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={149, 149, 149, 149},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={150, 151, 152, 153},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={154, 155, 156, 157},
+				z=1
+			}
 		}
 	},
+	-- 109
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -1782,13 +4469,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=20,
 		zAndLayers={
-			{layer=2, sheetOffset=143, z=0},
-			{layer=1, sheetOffset=143, z=0},
-			{layer=2, sheetOffset=144, z=1},
-			{layer=1, sheetOffset=144, z=1},
-			{layer=3, sheetOffset=145, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={186, 187, 188, 189},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={186, 187, 188, 189},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={190, 190, 190, 190},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={190, 190, 190, 190},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 110
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -1799,13 +4512,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=20,
 		zAndLayers={
-			{layer=2, sheetOffset=143, z=0},
-			{layer=1, sheetOffset=143, z=0},
-			{layer=2, sheetOffset=144, z=1},
-			{layer=1, sheetOffset=144, z=1},
-			{layer=3, sheetOffset=145, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={186, 187, 188, 189},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={186, 187, 188, 189},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={190, 190, 190, 190},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={190, 190, 190, 190},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 111
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -1815,13 +4554,39 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=20,
 		zAndLayers={
-			{layer=2, sheetOffset=143, z=0},
-			{layer=1, sheetOffset=143, z=0},
-			{layer=2, sheetOffset=144, z=1},
-			{layer=1, sheetOffset=144, z=1},
-			{layer=3, sheetOffset=145, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={186, 187, 188, 189},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={186, 187, 188, 189},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={190, 190, 190, 190},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={190, 190, 190, 190},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 112
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -1832,13 +4597,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=20,
 		zAndLayers={
-			{layer=2, sheetOffset=146, z=0},
-			{layer=1, sheetOffset=146, z=0},
-			{layer=2, sheetOffset=147, z=1},
-			{layer=1, sheetOffset=147, z=1},
-			{layer=3, sheetOffset=148, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={191, 192, 193, 194},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={191, 192, 193, 194},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={190, 190, 190, 190},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={190, 190, 190, 190},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={195},
+				z=0
+			}
 		}
 	},
+	-- 113
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -1850,13 +4640,39 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=21,
 		zAndLayers={
-			{layer=2, sheetOffset=149, z=0},
-			{layer=3, sheetOffset=151, z=0},
-			{layer=1, sheetOffset=149, z=0},
-			{layer=2, sheetOffset=150, z=1},
-			{layer=1, sheetOffset=150, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={196, 197, 198, 199},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=3,
+				sheetBlobIndexOffsets={201, 202, 203, 204, 201, 202, 203, 204},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={196, 197, 198, 199},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={200, 200, 200, 200},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={200, 200, 200, 200},
+				z=1
+			}
 		}
 	},
+	-- 114
 	{
 		colorMath=8,
 		layerTilemaps={
@@ -1867,13 +4683,39 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=152, z=0},
-			{layer=3, sheetOffset=156, z=0},
-			{layer=1, sheetOffset=153, z=0},
-			{layer=2, sheetOffset=154, z=1},
-			{layer=1, sheetOffset=155, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={205, 206, 207, 208},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=3,
+				sheetBlobIndexOffsets={201, 202, 203, 204, 201, 202, 203, 204},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={209, 210, 211, 212},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={213, 214, 215, 216},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			}
 		}
 	},
+	-- 115
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=128, tilemapOfsY=0},
@@ -1882,13 +4724,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=18,
 		zAndLayers={
-			{layer=3, sheetOffset=26, z=0},
-			{layer=2, sheetOffset=121, z=0},
-			{layer=1, sheetOffset=122, z=0},
-			{layer=2, sheetOffset=123, z=1},
-			{layer=1, sheetOffset=124, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={175, 175, 175, 175},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={176, 176, 176, 176},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={177, 177, 177, 177},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={178, 178, 178, 178},
+				z=1
+			}
 		}
 	},
+	-- 116
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=192},
@@ -1897,13 +4764,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 117
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=64, tilemapOfsY=64},
@@ -1913,13 +4805,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=22,
 		zAndLayers={
-			{layer=2, sheetOffset=157, z=0},
-			{layer=1, sheetOffset=158, z=0},
-			{layer=2, sheetOffset=159, z=1},
-			{layer=1, sheetOffset=160, z=1},
-			{layer=3, sheetOffset=161, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={217, 217, 217, 217},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={218, 219, 218, 219},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={220, 221, 220, 221},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={222, 222, 222, 222},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 118
 	{
 		layerTilemaps={
 			{tilemap=10, tilemapOfsX=0, tilemapOfsY=192},
@@ -1929,13 +4846,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=11,
 		zAndLayers={
-			{layer=2, sheetOffset=162, z=0},
-			{layer=1, sheetOffset=163, z=0},
-			{layer=2, sheetOffset=164, z=1},
-			{layer=1, sheetOffset=165, z=1},
-			{layer=3, sheetOffset=166, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={217, 217, 217, 217},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={218, 219, 218, 219},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={220, 221, 220, 221},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={222, 222, 222, 222},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 119
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=192, tilemapOfsY=64},
@@ -1945,13 +4887,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=22,
 		zAndLayers={
-			{layer=2, sheetOffset=162, z=0},
-			{layer=1, sheetOffset=163, z=0},
-			{layer=2, sheetOffset=164, z=1},
-			{layer=1, sheetOffset=165, z=1},
-			{layer=3, sheetOffset=166, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={217, 217, 217, 217},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={218, 219, 218, 219},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={220, 221, 220, 221},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={222, 222, 222, 222},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 120
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=64, tilemapOfsY=128},
@@ -1961,13 +4928,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=23,
 		zAndLayers={
-			{layer=2, sheetOffset=167, z=0},
-			{layer=1, sheetOffset=168, z=0},
-			{layer=2, sheetOffset=169, z=1},
-			{layer=1, sheetOffset=170, z=1},
-			{layer=3, sheetOffset=171, z=0}
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={223, 224, 223, 224},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={225, 226, 227, 228},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={229, 230, 231, 232},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={233, 234, 235, 236},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 121
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=64, tilemapOfsY=128},
@@ -1976,13 +4968,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=23,
 		zAndLayers={
-			{layer=2, sheetOffset=167, z=0},
-			{layer=1, sheetOffset=168, z=0},
-			{layer=2, sheetOffset=169, z=1},
-			{layer=1, sheetOffset=170, z=1},
-			{layer=3, sheetOffset=171, z=0}
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={223, 224, 223, 224},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={225, 226, 227, 228},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={229, 230, 231, 232},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={233, 234, 235, 236},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 122
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=160, tilemapOfsY=0},
@@ -1991,13 +5008,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=17,
 		zAndLayers={
-			{layer=3, sheetOffset=120, z=0},
-			{layer=2, sheetOffset=116, z=0},
-			{layer=1, sheetOffset=117, z=0},
-			{layer=2, sheetOffset=118, z=1},
-			{layer=1, sheetOffset=119, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={170, 171, 170, 171},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={172, 172, 172, 172},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={173, 173, 173, 173},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={174, 174, 174, 174},
+				z=1
+			}
 		}
 	},
+	-- 123
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=192, tilemapOfsY=128},
@@ -2006,13 +5048,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=14,
 		zAndLayers={
-			{layer=3, sheetOffset=83, z=0},
-			{layer=2, sheetOffset=84, z=0},
-			{layer=1, sheetOffset=85, z=0},
-			{layer=2, sheetOffset=86, z=1},
-			{layer=1, sheetOffset=87, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={125, 125, 125, 125},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={126, 127, 128, 129},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={130, 130, 130, 130},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={131, 131, 131, 131},
+				z=1
+			}
 		}
 	},
+	-- 124
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=192, tilemapOfsY=128},
@@ -2021,13 +5088,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=14,
 		zAndLayers={
-			{layer=3, sheetOffset=83, z=0},
-			{layer=2, sheetOffset=84, z=0},
-			{layer=1, sheetOffset=85, z=0},
-			{layer=2, sheetOffset=86, z=1},
-			{layer=1, sheetOffset=87, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={125, 125, 125, 125},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={126, 127, 128, 129},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={130, 130, 130, 130},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={131, 131, 131, 131},
+				z=1
+			}
 		}
 	},
+	-- 125
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=64, tilemapOfsY=128},
@@ -2036,13 +5128,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=23,
 		zAndLayers={
-			{layer=2, sheetOffset=167, z=0},
-			{layer=1, sheetOffset=168, z=0},
-			{layer=2, sheetOffset=169, z=1},
-			{layer=1, sheetOffset=170, z=1},
-			{layer=3, sheetOffset=171, z=0}
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={223, 224, 223, 224},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={225, 226, 227, 228},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={229, 230, 231, 232},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={233, 234, 235, 236},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 126
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=192, tilemapOfsY=128},
@@ -2051,13 +5168,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=14,
 		zAndLayers={
-			{layer=2, sheetOffset=84, z=0},
-			{layer=1, sheetOffset=85, z=0},
-			{layer=2, sheetOffset=86, z=1},
-			{layer=1, sheetOffset=87, z=1},
-			{layer=3, sheetOffset=83, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={125, 125, 125, 125},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={126, 127, 128, 129},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={130, 130, 130, 130},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={131, 131, 131, 131},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 127
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=96, tilemapOfsY=0},
@@ -2066,13 +5208,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=18,
 		zAndLayers={
-			{layer=3, sheetOffset=26, z=0},
-			{layer=2, sheetOffset=121, z=0},
-			{layer=1, sheetOffset=122, z=0},
-			{layer=2, sheetOffset=123, z=1},
-			{layer=1, sheetOffset=124, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={175, 175, 175, 175},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={176, 176, 176, 176},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={177, 177, 177, 177},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={178, 178, 178, 178},
+				z=1
+			}
 		}
 	},
+	-- 128
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=192},
@@ -2081,13 +5248,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 129
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -2098,13 +5290,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=130, z=0},
-			{layer=1, sheetOffset=131, z=0},
-			{layer=2, sheetOffset=132, z=1},
-			{layer=1, sheetOffset=133, z=1},
-			{layer=3, sheetOffset=134, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={149, 149, 149, 149},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={179, 179, 179, 179},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={180, 180, 180, 180},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 130
 	{
 		layerTilemaps={
 			{tilemap=12, tilemapOfsX=0, tilemapOfsY=0},
@@ -2115,13 +5332,38 @@ local auxs = {
 		size={32, 16},
 		tilePropsDataRelIndex=24,
 		zAndLayers={
-			{layer=2, sheetOffset=172, z=0},
-			{layer=1, sheetOffset=173, z=0},
-			{layer=2, sheetOffset=174, z=1},
-			{layer=1, sheetOffset=175, z=1},
-			{layer=3, sheetOffset=176, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={237, 237, 237, 237},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={238, 238, 238, 238},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={239, 239, 239, 239},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={240},
+				z=0
+			}
 		}
 	},
+	-- 131
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=128, tilemapOfsY=0},
@@ -2130,13 +5372,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=18,
 		zAndLayers={
-			{layer=3, sheetOffset=26, z=0},
-			{layer=2, sheetOffset=121, z=0},
-			{layer=1, sheetOffset=122, z=0},
-			{layer=2, sheetOffset=123, z=1},
-			{layer=1, sheetOffset=124, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={175, 175, 175, 175},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={176, 176, 176, 176},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={177, 177, 177, 177},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={178, 178, 178, 178},
+				z=1
+			}
 		}
 	},
+	-- 132
 	{
 		layerTilemaps={
 			{tilemap=12, tilemapOfsX=96, tilemapOfsY=0},
@@ -2147,13 +5414,38 @@ local auxs = {
 		size={32, 16},
 		tilePropsDataRelIndex=24,
 		zAndLayers={
-			{layer=2, sheetOffset=172, z=0},
-			{layer=1, sheetOffset=173, z=0},
-			{layer=2, sheetOffset=174, z=1},
-			{layer=1, sheetOffset=175, z=1},
-			{layer=3, sheetOffset=176, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={237, 237, 237, 237},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={238, 238, 238, 238},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={239, 239, 239, 239},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={240},
+				z=0
+			}
 		}
 	},
+	-- 133
 	{
 		layerTilemaps={
 			{tilemap=12, tilemapOfsX=0, tilemapOfsY=0},
@@ -2164,13 +5456,38 @@ local auxs = {
 		size={32, 16},
 		tilePropsDataRelIndex=24,
 		zAndLayers={
-			{layer=2, sheetOffset=172, z=0},
-			{layer=1, sheetOffset=173, z=0},
-			{layer=2, sheetOffset=174, z=1},
-			{layer=1, sheetOffset=175, z=1},
-			{layer=3, sheetOffset=176, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={237, 237, 237, 237},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={238, 238, 238, 238},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={239, 239, 239, 239},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={240},
+				z=0
+			}
 		}
 	},
+	-- 134
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=192, tilemapOfsY=0},
@@ -2180,13 +5497,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=24,
 		zAndLayers={
-			{layer=2, sheetOffset=172, z=0},
-			{layer=1, sheetOffset=173, z=0},
-			{layer=2, sheetOffset=174, z=1},
-			{layer=1, sheetOffset=175, z=1},
-			{layer=3, sheetOffset=176, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={237, 237, 237, 237},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={238, 238, 238, 238},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={239, 239, 239, 239},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={240},
+				z=0
+			}
 		}
 	},
+	-- 135
 	{
 		layerTilemaps={
 			{tilemap=12, tilemapOfsX=128, tilemapOfsY=0},
@@ -2197,13 +5539,38 @@ local auxs = {
 		size={32, 16},
 		tilePropsDataRelIndex=24,
 		zAndLayers={
-			{layer=2, sheetOffset=172, z=0},
-			{layer=1, sheetOffset=173, z=0},
-			{layer=2, sheetOffset=174, z=1},
-			{layer=1, sheetOffset=175, z=1},
-			{layer=3, sheetOffset=176, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={237, 237, 237, 237},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={238, 238, 238, 238},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={239, 239, 239, 239},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={240},
+				z=0
+			}
 		}
 	},
+	-- 136
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -2216,13 +5583,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=177, z=0},
-			{layer=3, sheetOffset=181, z=0},
-			{layer=1, sheetOffset=178, z=0},
-			{layer=2, sheetOffset=179, z=1},
-			{layer=1, sheetOffset=180, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={241, 241, 241, 241},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={242},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={179, 179, 179, 179},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={183, 183, 183, 183},
+				z=1
+			}
 		}
 	},
+	-- 137
 	{
 		layerTilemaps={
 			[2]={tilemap=12, tilemapOfsX=160, tilemapOfsY=0}
@@ -2230,13 +5622,38 @@ local auxs = {
 		size={32, 16},
 		tilePropsDataRelIndex=25,
 		zAndLayers={
-			{layer=3, sheetOffset=182, z=0},
-			{layer=2, sheetOffset=183, z=0},
-			{layer=1, sheetOffset=184, z=0},
-			{layer=2, sheetOffset=185, z=1},
-			{layer=1, sheetOffset=186, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={243},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={244, 244, 244, 244},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={245, 246, 245, 246},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={247, 247, 247, 247},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={248, 248, 248, 248},
+				z=1
+			}
 		}
 	},
+	-- 138
 	{
 		layerTilemaps={
 			{tilemap=13, tilemapOfsX=0, tilemapOfsY=0},
@@ -2245,13 +5662,38 @@ local auxs = {
 		size={128, 16},
 		tilePropsDataRelIndex=25,
 		zAndLayers={
-			{layer=3, sheetOffset=182, z=0},
-			{layer=2, sheetOffset=183, z=0},
-			{layer=1, sheetOffset=184, z=0},
-			{layer=2, sheetOffset=185, z=1},
-			{layer=1, sheetOffset=186, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={243},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={244, 244, 244, 244},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={245, 246, 245, 246},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={247, 247, 247, 247},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={248, 248, 248, 248},
+				z=1
+			}
 		}
 	},
+	-- 139
 	{
 		layerTilemaps={
 			{tilemap=13, tilemapOfsX=0, tilemapOfsY=0},
@@ -2260,13 +5702,38 @@ local auxs = {
 		size={128, 16},
 		tilePropsDataRelIndex=25,
 		zAndLayers={
-			{layer=3, sheetOffset=182, z=0},
-			{layer=2, sheetOffset=183, z=0},
-			{layer=1, sheetOffset=184, z=0},
-			{layer=2, sheetOffset=185, z=1},
-			{layer=1, sheetOffset=186, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={243},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={244, 244, 244, 244},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={245, 246, 245, 246},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={247, 247, 247, 247},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={248, 248, 248, 248},
+				z=1
+			}
 		}
 	},
+	-- 140
 	{
 		layerTilemaps={
 			{tilemap=13, tilemapOfsX=0, tilemapOfsY=16},
@@ -2275,13 +5742,38 @@ local auxs = {
 		size={128, 16},
 		tilePropsDataRelIndex=25,
 		zAndLayers={
-			{layer=3, sheetOffset=182, z=0},
-			{layer=2, sheetOffset=183, z=0},
-			{layer=1, sheetOffset=184, z=0},
-			{layer=2, sheetOffset=185, z=1},
-			{layer=1, sheetOffset=186, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={243},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={244, 244, 244, 244},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={245, 246, 245, 246},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={247, 247, 247, 247},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={248, 248, 248, 248},
+				z=1
+			}
 		}
 	},
+	-- 141
 	{
 		layerTilemaps={
 			{tilemap=13, tilemapOfsX=0, tilemapOfsY=0},
@@ -2291,13 +5783,38 @@ local auxs = {
 		size={128, 16},
 		tilePropsDataRelIndex=25,
 		zAndLayers={
-			{layer=2, sheetOffset=183, z=0},
-			{layer=1, sheetOffset=184, z=0},
-			{layer=2, sheetOffset=185, z=1},
-			{layer=1, sheetOffset=186, z=1},
-			{layer=3, sheetOffset=182, z=0}
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={244, 244, 244, 244},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={245, 246, 245, 246},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={247, 247, 247, 247},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={248, 248, 248, 248},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={243},
+				z=0
+			}
 		}
 	},
+	-- 142
 	{
 		layerTilemaps={
 			{tilemap=13, tilemapOfsX=0, tilemapOfsY=16},
@@ -2307,13 +5824,38 @@ local auxs = {
 		size={128, 16},
 		tilePropsDataRelIndex=25,
 		zAndLayers={
-			{layer=2, sheetOffset=183, z=0},
-			{layer=1, sheetOffset=184, z=0},
-			{layer=2, sheetOffset=185, z=1},
-			{layer=1, sheetOffset=186, z=1},
-			{layer=3, sheetOffset=182, z=0}
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={244, 244, 244, 244},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={245, 246, 245, 246},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={247, 247, 247, 247},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={248, 248, 248, 248},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={243},
+				z=0
+			}
 		}
 	},
+	-- 143
 	{
 		layerTilemaps={
 			{tilemap=13, tilemapOfsX=0, tilemapOfsY=0},
@@ -2323,13 +5865,38 @@ local auxs = {
 		size={128, 16},
 		tilePropsDataRelIndex=25,
 		zAndLayers={
-			{layer=2, sheetOffset=183, z=0},
-			{layer=1, sheetOffset=184, z=0},
-			{layer=2, sheetOffset=185, z=1},
-			{layer=1, sheetOffset=186, z=1},
-			{layer=3, sheetOffset=182, z=0}
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={244, 244, 244, 244},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={245, 246, 245, 246},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={247, 247, 247, 247},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={248, 248, 248, 248},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={243},
+				z=0
+			}
 		}
 	},
+	-- 144
 	{
 		layerTilemaps={
 			{tilemap=12, tilemapOfsX=192, tilemapOfsY=0},
@@ -2338,13 +5905,38 @@ local auxs = {
 		size={32, 16},
 		tilePropsDataRelIndex=2,
 		zAndLayers={
-			{layer=2, sheetOffset=4, z=0},
-			{layer=1, sheetOffset=5, z=0},
-			{layer=2, sheetOffset=6, z=1},
-			{layer=1, sheetOffset=7, z=1},
-			{layer=3, sheetOffset=3, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={4, 5, 6, 7},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={8, 8, 8, 8},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={9, 9, 9, 9},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={10, 10, 10, 10},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 145
 	{
 		layerTilemaps={
 			{tilemap=12, tilemapOfsX=0, tilemapOfsY=16},
@@ -2353,13 +5945,38 @@ local auxs = {
 		size={32, 16},
 		tilePropsDataRelIndex=2,
 		zAndLayers={
-			{layer=2, sheetOffset=4, z=0},
-			{layer=1, sheetOffset=5, z=0},
-			{layer=2, sheetOffset=6, z=1},
-			{layer=1, sheetOffset=7, z=1},
-			{layer=3, sheetOffset=3, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={4, 5, 6, 7},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={8, 8, 8, 8},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={9, 9, 9, 9},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={10, 10, 10, 10},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 146
 	{
 		layerTilemaps={
 			{tilemap=12, tilemapOfsX=64, tilemapOfsY=16},
@@ -2368,13 +5985,38 @@ local auxs = {
 		size={32, 16},
 		tilePropsDataRelIndex=2,
 		zAndLayers={
-			{layer=3, sheetOffset=3, z=0},
-			{layer=2, sheetOffset=4, z=0},
-			{layer=1, sheetOffset=5, z=0},
-			{layer=2, sheetOffset=6, z=1},
-			{layer=1, sheetOffset=7, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={4, 5, 6, 7},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={8, 8, 8, 8},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={9, 9, 9, 9},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={10, 10, 10, 10},
+				z=1
+			}
 		}
 	},
+	-- 147
 	{
 		layerTilemaps={
 			{tilemap=12, tilemapOfsX=128, tilemapOfsY=16},
@@ -2383,13 +6025,38 @@ local auxs = {
 		size={32, 16},
 		tilePropsDataRelIndex=2,
 		zAndLayers={
-			{layer=3, sheetOffset=3, z=0},
-			{layer=2, sheetOffset=4, z=0},
-			{layer=1, sheetOffset=5, z=0},
-			{layer=2, sheetOffset=6, z=1},
-			{layer=1, sheetOffset=7, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={4, 5, 6, 7},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={8, 8, 8, 8},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={9, 9, 9, 9},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={10, 10, 10, 10},
+				z=1
+			}
 		}
 	},
+	-- 148
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -2400,13 +6067,38 @@ local auxs = {
 		size={32, 64},
 		tilePropsDataRelIndex=5,
 		zAndLayers={
-			{layer=2, sheetOffset=121, z=0},
-			{layer=3, sheetOffset=26, z=0},
-			{layer=1, sheetOffset=122, z=0},
-			{layer=2, sheetOffset=123, z=1},
-			{layer=1, sheetOffset=124, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={175, 175, 175, 175},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={176, 176, 176, 176},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={177, 177, 177, 177},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={178, 178, 178, 178},
+				z=1
+			}
 		}
 	},
+	-- 149
 	{
 		layerTilemaps={
 			{tilemap=12, tilemapOfsX=192, tilemapOfsY=16},
@@ -2415,13 +6107,38 @@ local auxs = {
 		size={32, 16},
 		tilePropsDataRelIndex=2,
 		zAndLayers={
-			{layer=2, sheetOffset=4, z=0},
-			{layer=1, sheetOffset=5, z=0},
-			{layer=2, sheetOffset=6, z=1},
-			{layer=1, sheetOffset=7, z=1},
-			{layer=3, sheetOffset=3, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={4, 5, 6, 7},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={8, 8, 8, 8},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={9, 9, 9, 9},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={10, 10, 10, 10},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 150
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -2432,13 +6149,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=20,
 		zAndLayers={
-			{layer=2, sheetOffset=187, z=0},
-			{layer=1, sheetOffset=187, z=0},
-			{layer=2, sheetOffset=188, z=1},
-			{layer=1, sheetOffset=188, z=1},
-			{layer=3, sheetOffset=189, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={186, 187, 188, 189},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={186, 187, 188, 189},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={190, 190, 190, 190},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={190, 190, 190, 190},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 151
 	{
 		layerTilemaps={
 			{tilemap=12, tilemapOfsX=0, tilemapOfsY=32},
@@ -2447,13 +6190,38 @@ local auxs = {
 		size={32, 16},
 		tilePropsDataRelIndex=2,
 		zAndLayers={
-			{layer=2, sheetOffset=4, z=0},
-			{layer=1, sheetOffset=5, z=0},
-			{layer=2, sheetOffset=6, z=1},
-			{layer=1, sheetOffset=7, z=1},
-			{layer=3, sheetOffset=3, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={4, 5, 6, 7},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={8, 8, 8, 8},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={9, 9, 9, 9},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={10, 10, 10, 10},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 152
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=240, tilemapOfsY=0},
@@ -2462,13 +6230,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=2,
 		zAndLayers={
-			{layer=2, sheetOffset=4, z=0},
-			{layer=1, sheetOffset=5, z=0},
-			{layer=2, sheetOffset=6, z=1},
-			{layer=1, sheetOffset=7, z=1},
-			{layer=3, sheetOffset=3, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={4, 5, 6, 7},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={8, 8, 8, 8},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={9, 9, 9, 9},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={10, 10, 10, 10},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 153
 	{
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=128, tilemapOfsY=32},
@@ -2477,13 +6270,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=2,
 		zAndLayers={
-			{layer=2, sheetOffset=4, z=0},
-			{layer=1, sheetOffset=5, z=0},
-			{layer=2, sheetOffset=6, z=1},
-			{layer=1, sheetOffset=7, z=1},
-			{layer=3, sheetOffset=3, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={4, 5, 6, 7},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={8, 8, 8, 8},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={9, 9, 9, 9},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={10, 10, 10, 10},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 154
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -2494,13 +6312,39 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=20,
 		zAndLayers={
-			{layer=2, sheetOffset=187, z=0},
-			{layer=1, sheetOffset=187, z=0},
-			{layer=2, sheetOffset=188, z=1},
-			{layer=1, sheetOffset=188, z=1},
-			{layer=3, sheetOffset=189, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={186, 187, 188, 189},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={186, 187, 188, 189},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={190, 190, 190, 190},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={190, 190, 190, 190},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 155
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -2511,13 +6355,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=19,
 		zAndLayers={
-			{layer=2, sheetOffset=190, z=0},
-			{layer=1, sheetOffset=190, z=0},
-			{layer=2, sheetOffset=191, z=1},
-			{layer=1, sheetOffset=191, z=1},
-			{layer=3, sheetOffset=192, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={249, 249, 249, 249},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={249, 249, 249, 249},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={250, 250, 250, 250},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={250, 250, 250, 250},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 156
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -2530,13 +6399,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=177, z=0},
-			{layer=3, sheetOffset=181, z=0},
-			{layer=1, sheetOffset=178, z=0},
-			{layer=2, sheetOffset=179, z=1},
-			{layer=1, sheetOffset=180, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={241, 241, 241, 241},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={242},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={179, 179, 179, 179},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={183, 183, 183, 183},
+				z=1
+			}
 		}
 	},
+	-- 157
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -2548,13 +6442,38 @@ local auxs = {
 		tilePropsDataRelIndex=5,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=22, z=0},
-			{layer=3, sheetOffset=26, z=0},
-			{layer=1, sheetOffset=23, z=0},
-			{layer=2, sheetOffset=24, z=1},
-			{layer=1, sheetOffset=25, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={24, 24, 24, 24},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={25, 25, 25, 25},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={26, 26, 26, 26},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={27, 27, 27, 27},
+				z=1
+			}
 		}
 	},
+	-- 158
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -2566,13 +6485,38 @@ local auxs = {
 		tilePropsDataRelIndex=5,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=22, z=0},
-			{layer=3, sheetOffset=26, z=0},
-			{layer=1, sheetOffset=23, z=0},
-			{layer=2, sheetOffset=24, z=1},
-			{layer=1, sheetOffset=25, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={24, 24, 24, 24},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={25, 25, 25, 25},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={26, 26, 26, 26},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={27, 27, 27, 27},
+				z=1
+			}
 		}
 	},
+	-- 159
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -2584,13 +6528,38 @@ local auxs = {
 		tilePropsDataRelIndex=18,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=193, z=0},
-			{layer=3, sheetOffset=197, z=0},
-			{layer=1, sheetOffset=194, z=0},
-			{layer=2, sheetOffset=195, z=1},
-			{layer=1, sheetOffset=196, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={251, 251, 251, 251},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={252, 252, 252, 252},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={253, 253, 253, 253},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={254, 254, 254, 254},
+				z=1
+			}
 		}
 	},
+	-- 160
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=0},
@@ -2599,13 +6568,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 161
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=0},
@@ -2614,13 +6608,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 162
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=192, tilemapOfsY=192},
@@ -2629,13 +6648,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 163
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=192, tilemapOfsY=192},
@@ -2644,13 +6688,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 164
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=192, tilemapOfsY=192},
@@ -2659,13 +6728,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 165
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=192, tilemapOfsY=192},
@@ -2674,13 +6768,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 166
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=112, tilemapOfsY=16},
@@ -2689,13 +6808,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=3, sheetOffset=198, z=0},
-			{layer=2, sheetOffset=199, z=0},
-			{layer=1, sheetOffset=200, z=0},
-			{layer=2, sheetOffset=201, z=1},
-			{layer=1, sheetOffset=202, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={181, 181, 181, 181},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={150, 151, 152, 153},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={182, 182, 182, 182},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={255, 256, 257, 258},
+				z=1
+			}
 		}
 	},
+	-- 167
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -2705,13 +6849,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=19,
 		zAndLayers={
-			{layer=2, sheetOffset=140, z=0},
-			{layer=1, sheetOffset=140, z=0},
-			{layer=2, sheetOffset=141, z=1},
-			{layer=1, sheetOffset=141, z=1},
-			{layer=3, sheetOffset=142, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 168
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -2723,13 +6892,39 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=21,
 		zAndLayers={
-			{layer=2, sheetOffset=149, z=0},
-			{layer=3, sheetOffset=151, z=0},
-			{layer=1, sheetOffset=149, z=0},
-			{layer=2, sheetOffset=150, z=1},
-			{layer=1, sheetOffset=150, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={196, 197, 198, 199},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=3,
+				sheetBlobIndexOffsets={201, 202, 203, 204, 201, 202, 203, 204},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={196, 197, 198, 199},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={200, 200, 200, 200},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={200, 200, 200, 200},
+				z=1
+			}
 		}
 	},
+	-- 169
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -2741,13 +6936,38 @@ local auxs = {
 		tilePropsDataRelIndex=12,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=72, z=0},
-			{layer=3, sheetOffset=76, z=0},
-			{layer=1, sheetOffset=73, z=0},
-			{layer=2, sheetOffset=74, z=1},
-			{layer=1, sheetOffset=75, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={95, 95, 95, 95},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={96, 96, 96, 96},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={97, 98, 99, 100},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={101, 102, 103, 104},
+				z=1
+			}
 		}
 	},
+	-- 170
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=64, tilemapOfsY=16},
@@ -2756,13 +6976,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=18,
 		zAndLayers={
-			{layer=2, sheetOffset=203, z=0},
-			{layer=1, sheetOffset=204, z=0},
-			{layer=2, sheetOffset=205, z=1},
-			{layer=1, sheetOffset=206, z=1},
-			{layer=3, sheetOffset=207, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={251, 251, 251, 251},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={252, 252, 252, 252},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={253, 253, 253, 253},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={254, 254, 254, 254},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 171
 	{
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=192, tilemapOfsY=64},
@@ -2771,13 +7016,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 172
 	{
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=192, tilemapOfsY=64},
@@ -2786,13 +7056,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 173
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=64},
@@ -2801,13 +7096,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 174
 	{
 		layerTilemaps={
 			{tilemap=12, tilemapOfsX=128, tilemapOfsY=0},
@@ -2818,13 +7138,38 @@ local auxs = {
 		size={32, 16},
 		tilePropsDataRelIndex=24,
 		zAndLayers={
-			{layer=2, sheetOffset=172, z=0},
-			{layer=1, sheetOffset=173, z=0},
-			{layer=2, sheetOffset=174, z=1},
-			{layer=1, sheetOffset=175, z=1},
-			{layer=3, sheetOffset=176, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={237, 237, 237, 237},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={238, 238, 238, 238},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={239, 239, 239, 239},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={240},
+				z=0
+			}
 		}
 	},
+	-- 175
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -2836,13 +7181,38 @@ local auxs = {
 		tilePropsDataRelIndex=10,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=104, z=0},
-			{layer=3, sheetOffset=68, z=0},
-			{layer=1, sheetOffset=65, z=0},
-			{layer=2, sheetOffset=105, z=1},
-			{layer=1, sheetOffset=67, z=1}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={141, 142, 143, 144},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={74},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={145, 146, 147, 148},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			}
 		}
 	},
+	-- 176
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -2854,13 +7224,38 @@ local auxs = {
 		size={64, 32},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=130, z=0},
-			{layer=1, sheetOffset=131, z=0},
-			{layer=2, sheetOffset=132, z=1},
-			{layer=1, sheetOffset=133, z=1},
-			{layer=3, sheetOffset=134, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={149, 149, 149, 149},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={179, 179, 179, 179},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={180, 180, 180, 180},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 177
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -2872,13 +7267,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=208, z=0},
-			{layer=1, sheetOffset=209, z=0},
-			{layer=2, sheetOffset=210, z=1},
-			{layer=1, sheetOffset=211, z=1},
-			{layer=3, sheetOffset=212, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={181, 181, 181, 181},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={150, 151, 152, 153},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={182, 182, 182, 182},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={255, 256, 257, 258},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 178
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -2890,13 +7310,38 @@ local auxs = {
 		size={32, 64},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=213, z=0},
-			{layer=1, sheetOffset=214, z=0},
-			{layer=2, sheetOffset=215, z=1},
-			{layer=1, sheetOffset=216, z=1},
-			{layer=3, sheetOffset=217, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={149, 149, 149, 149},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={150, 151, 152, 153},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={154, 155, 156, 157},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 179
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -2907,13 +7352,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=19,
 		zAndLayers={
-			{layer=2, sheetOffset=140, z=0},
-			{layer=1, sheetOffset=140, z=0},
-			{layer=2, sheetOffset=141, z=1},
-			{layer=1, sheetOffset=141, z=1},
-			{layer=3, sheetOffset=142, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 180
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -2924,13 +7394,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=19,
 		zAndLayers={
-			{layer=2, sheetOffset=140, z=0},
-			{layer=1, sheetOffset=140, z=0},
-			{layer=2, sheetOffset=141, z=1},
-			{layer=1, sheetOffset=141, z=1},
-			{layer=3, sheetOffset=142, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 181
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -2941,13 +7436,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=130, z=0},
-			{layer=1, sheetOffset=131, z=0},
-			{layer=2, sheetOffset=132, z=1},
-			{layer=1, sheetOffset=133, z=1},
-			{layer=3, sheetOffset=134, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={149, 149, 149, 149},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={179, 179, 179, 179},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={180, 180, 180, 180},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 182
 	{
 		layerTilemaps={
 			{tilemap=16, tilemapOfsX=64, tilemapOfsY=64},
@@ -2956,13 +7476,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=5,
 		zAndLayers={
-			{layer=3, sheetOffset=218, z=0},
-			{layer=2, sheetOffset=219, z=0},
-			{layer=1, sheetOffset=220, z=0},
-			{layer=2, sheetOffset=221, z=1},
-			{layer=1, sheetOffset=222, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={259, 260, 261, 262},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={25, 25, 25, 25},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={26, 26, 26, 26},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={27, 27, 27, 27},
+				z=1
+			}
 		}
 	},
+	-- 183
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -2973,13 +7518,39 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=20,
 		zAndLayers={
-			{layer=2, sheetOffset=187, z=0},
-			{layer=1, sheetOffset=187, z=0},
-			{layer=2, sheetOffset=188, z=1},
-			{layer=1, sheetOffset=188, z=1},
-			{layer=3, sheetOffset=189, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={186, 187, 188, 189},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={186, 187, 188, 189},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={190, 190, 190, 190},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={190, 190, 190, 190},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 184
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -2991,13 +7562,38 @@ local auxs = {
 		tilePropsDataRelIndex=5,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=22, z=0},
-			{layer=3, sheetOffset=26, z=0},
-			{layer=1, sheetOffset=23, z=0},
-			{layer=2, sheetOffset=24, z=1},
-			{layer=1, sheetOffset=25, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={24, 24, 24, 24},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={25, 25, 25, 25},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={26, 26, 26, 26},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={27, 27, 27, 27},
+				z=1
+			}
 		}
 	},
+	-- 185
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -3009,13 +7605,38 @@ local auxs = {
 		tilePropsDataRelIndex=18,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=121, z=0},
-			{layer=3, sheetOffset=26, z=0},
-			{layer=1, sheetOffset=122, z=0},
-			{layer=2, sheetOffset=123, z=1},
-			{layer=1, sheetOffset=124, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={175, 175, 175, 175},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={176, 176, 176, 176},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={177, 177, 177, 177},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={178, 178, 178, 178},
+				z=1
+			}
 		}
 	},
+	-- 186
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=192},
@@ -3024,13 +7645,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=111, z=0},
-			{layer=2, sheetOffset=112, z=0},
-			{layer=1, sheetOffset=113, z=0},
-			{layer=2, sheetOffset=114, z=1},
-			{layer=1, sheetOffset=115, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={158, 159, 160, 161},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={162, 163, 164, 165},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={166, 167, 168, 169},
+				z=1
+			}
 		}
 	},
+	-- 187
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -3042,13 +7688,38 @@ local auxs = {
 		tilePropsDataRelIndex=17,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=116, z=0},
-			{layer=3, sheetOffset=120, z=0},
-			{layer=1, sheetOffset=117, z=0},
-			{layer=2, sheetOffset=118, z=1},
-			{layer=1, sheetOffset=119, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={170, 171, 170, 171},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={172, 172, 172, 172},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={173, 173, 173, 173},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={174, 174, 174, 174},
+				z=1
+			}
 		}
 	},
+	-- 188
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -3060,13 +7731,38 @@ local auxs = {
 		tilePropsDataRelIndex=5,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=22, z=0},
-			{layer=3, sheetOffset=26, z=0},
-			{layer=1, sheetOffset=23, z=0},
-			{layer=2, sheetOffset=24, z=1},
-			{layer=1, sheetOffset=25, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={24, 24, 24, 24},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={25, 25, 25, 25},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={26, 26, 26, 26},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={27, 27, 27, 27},
+				z=1
+			}
 		}
 	},
+	-- 189
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -3078,13 +7774,38 @@ local auxs = {
 		tilePropsDataRelIndex=5,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=22, z=0},
-			{layer=3, sheetOffset=26, z=0},
-			{layer=1, sheetOffset=23, z=0},
-			{layer=2, sheetOffset=24, z=1},
-			{layer=1, sheetOffset=25, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={24, 24, 24, 24},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={25, 25, 25, 25},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={26, 26, 26, 26},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={27, 27, 27, 27},
+				z=1
+			}
 		}
 	},
+	-- 190
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -3096,13 +7817,39 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=21,
 		zAndLayers={
-			{layer=2, sheetOffset=149, z=0},
-			{layer=3, sheetOffset=151, z=0},
-			{layer=1, sheetOffset=149, z=0},
-			{layer=2, sheetOffset=150, z=1},
-			{layer=1, sheetOffset=150, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={196, 197, 198, 199},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=3,
+				sheetBlobIndexOffsets={201, 202, 203, 204, 201, 202, 203, 204},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={196, 197, 198, 199},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={200, 200, 200, 200},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={200, 200, 200, 200},
+				z=1
+			}
 		}
 	},
+	-- 191
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=0, tilemapOfsY=0},
@@ -3111,13 +7858,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 192
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=0, tilemapOfsY=0},
@@ -3126,13 +7898,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 193
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=0, tilemapOfsY=0},
@@ -3141,13 +7938,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 194
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=0, tilemapOfsY=0},
@@ -3156,13 +7978,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 195
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -3173,13 +8020,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=223, z=0},
-			{layer=1, sheetOffset=224, z=0},
-			{layer=2, sheetOffset=225, z=1},
-			{layer=1, sheetOffset=226, z=1},
-			{layer=3, sheetOffset=227, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 196
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=0, tilemapOfsY=0},
@@ -3188,13 +8060,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 197
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=0, tilemapOfsY=0},
@@ -3203,13 +8100,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 198
 	{
 		layerTilemaps={
 			{tilemap=14, tilemapOfsX=32, tilemapOfsY=64},
@@ -3218,25 +8140,75 @@ local auxs = {
 		size={32, 64},
 		tilePropsDataRelIndex=12,
 		zAndLayers={
-			{layer=3, sheetOffset=228, z=0},
-			{layer=2, sheetOffset=229, z=0},
-			{layer=1, sheetOffset=230, z=0},
-			{layer=2, sheetOffset=231, z=1},
-			{layer=1, sheetOffset=232, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={263, 263, 263, 263},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={96, 96, 96, 96},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={264, 265, 266, 267},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={268, 269, 270, 271},
+				z=1
+			}
 		}
 	},
+	-- 199
 	{
 		layerTilemaps={},
 		size={16, 16},
 		tilePropsDataRelIndex=11,
 		zAndLayers={
-			{layer=3, sheetOffset=69, z=0},
-			{layer=2, sheetOffset=70, z=0},
-			{layer=1, sheetOffset=70, z=0},
-			{layer=2, sheetOffset=71, z=1},
-			{layer=1, sheetOffset=71, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			}
 		}
 	},
+	-- 200
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=64},
@@ -3245,13 +8217,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 201
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=64},
@@ -3260,13 +8257,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 202
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=64},
@@ -3275,13 +8297,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 203
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=64},
@@ -3290,13 +8337,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 204
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=64},
@@ -3305,13 +8377,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 205
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=64},
@@ -3320,13 +8417,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 206
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=64},
@@ -3335,13 +8457,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 207
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=64},
@@ -3350,13 +8497,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 208
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=64},
@@ -3365,13 +8537,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 209
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=64},
@@ -3380,13 +8577,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 210
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=64, tilemapOfsY=128},
@@ -3396,13 +8618,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=23,
 		zAndLayers={
-			{layer=2, sheetOffset=167, z=0},
-			{layer=1, sheetOffset=168, z=0},
-			{layer=2, sheetOffset=169, z=1},
-			{layer=1, sheetOffset=170, z=1},
-			{layer=3, sheetOffset=171, z=0}
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={223, 224, 223, 224},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={225, 226, 227, 228},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={229, 230, 231, 232},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={233, 234, 235, 236},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 211
 	{
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=128, tilemapOfsY=0},
@@ -3412,13 +8659,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=7,
 		zAndLayers={
-			{layer=3, sheetOffset=48, z=0},
-			{layer=2, sheetOffset=44, z=0},
-			{layer=1, sheetOffset=45, z=0},
-			{layer=2, sheetOffset=46, z=1},
-			{layer=1, sheetOffset=47, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={74},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={36, 37, 38, 39},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={40, 41, 42, 43},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={44, 45, 46, 47},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={48, 48, 48, 48},
+				z=1
+			}
 		}
 	},
+	-- 212
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -3429,13 +8701,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=19,
 		zAndLayers={
-			{layer=2, sheetOffset=140, z=0},
-			{layer=1, sheetOffset=140, z=0},
-			{layer=2, sheetOffset=141, z=1},
-			{layer=1, sheetOffset=141, z=1},
-			{layer=3, sheetOffset=142, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 213
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -3445,13 +8742,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=19,
 		zAndLayers={
-			{layer=2, sheetOffset=140, z=0},
-			{layer=1, sheetOffset=140, z=0},
-			{layer=2, sheetOffset=141, z=1},
-			{layer=1, sheetOffset=141, z=1},
-			{layer=3, sheetOffset=142, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 214
 	{
 		layerTilemaps={
 			{tilemap=7, tilemapOfsX=64, tilemapOfsY=32},
@@ -3461,13 +8783,38 @@ local auxs = {
 		size={64, 32},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=130, z=0},
-			{layer=1, sheetOffset=131, z=0},
-			{layer=2, sheetOffset=132, z=1},
-			{layer=1, sheetOffset=133, z=1},
-			{layer=3, sheetOffset=134, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={149, 149, 149, 149},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={179, 179, 179, 179},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={180, 180, 180, 180},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 215
 	{
 		layerTilemaps={
 			[2]={tilemap=4, tilemapOfsX=32, tilemapOfsY=0}
@@ -3476,13 +8823,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=3,
 		zAndLayers={
-			{layer=3, sheetOffset=8, z=0},
-			{layer=2, sheetOffset=9, z=0},
-			{layer=1, sheetOffset=10, z=0},
-			{layer=2, sheetOffset=11, z=1},
-			{layer=1, sheetOffset=12, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={11, 11, 11, 11},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={12, 12, 12, 12},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={14, 15, 16, 17},
+				z=1
+			}
 		}
 	},
+	-- 216
 	{
 		layerTilemaps={
 			{tilemap=12, tilemapOfsX=64, tilemapOfsY=32},
@@ -3492,13 +8864,38 @@ local auxs = {
 		size={32, 16},
 		tilePropsDataRelIndex=11,
 		zAndLayers={
-			{layer=2, sheetOffset=172, z=0},
-			{layer=1, sheetOffset=173, z=0},
-			{layer=2, sheetOffset=174, z=1},
-			{layer=1, sheetOffset=175, z=1},
-			{layer=3, sheetOffset=176, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={237, 237, 237, 237},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={238, 238, 238, 238},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={239, 239, 239, 239},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={240},
+				z=0
+			}
 		}
 	},
+	-- 217
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -3510,13 +8907,38 @@ local auxs = {
 		tilePropsDataRelIndex=18,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=121, z=0},
-			{layer=3, sheetOffset=26, z=0},
-			{layer=1, sheetOffset=122, z=0},
-			{layer=2, sheetOffset=123, z=1},
-			{layer=1, sheetOffset=124, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={175, 175, 175, 175},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={176, 176, 176, 176},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={177, 177, 177, 177},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={178, 178, 178, 178},
+				z=1
+			}
 		}
 	},
+	-- 218
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -3527,13 +8949,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=19,
 		zAndLayers={
-			{layer=2, sheetOffset=140, z=0},
-			{layer=1, sheetOffset=140, z=0},
-			{layer=2, sheetOffset=141, z=1},
-			{layer=1, sheetOffset=141, z=1},
-			{layer=3, sheetOffset=142, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 219
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -3544,13 +8991,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=20,
 		zAndLayers={
-			{layer=2, sheetOffset=233, z=0},
-			{layer=1, sheetOffset=233, z=0},
-			{layer=2, sheetOffset=234, z=1},
-			{layer=1, sheetOffset=234, z=1},
-			{layer=3, sheetOffset=235, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={186, 187, 188, 189},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={186, 187, 188, 189},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={190, 190, 190, 190},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={190, 190, 190, 190},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 220
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -3561,13 +9034,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=17,
 		zAndLayers={
-			{layer=3, sheetOffset=120, z=0},
-			{layer=2, sheetOffset=116, z=0},
-			{layer=1, sheetOffset=117, z=0},
-			{layer=2, sheetOffset=118, z=1},
-			{layer=1, sheetOffset=119, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={170, 171, 170, 171},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={172, 172, 172, 172},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={173, 173, 173, 173},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={174, 174, 174, 174},
+				z=1
+			}
 		}
 	},
+	-- 221
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -3578,49 +9076,150 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=26,
 		zAndLayers={
-			{layer=2, sheetOffset=236, z=0},
-			{layer=1, sheetOffset=237, z=0},
-			{layer=2, sheetOffset=238, z=1},
-			{layer=1, sheetOffset=239, z=1},
-			{layer=3, sheetOffset=240, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={272, 272, 272, 272},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={273, 273, 273, 273},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={274, 274, 274, 274},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={275, 275, 275, 275},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=3,
+				sheetBlobIndexOffsets={276, 277, 278, 279, 280, 281, 282, 283},
+				z=0
+			}
 		}
 	},
+	-- 222
 	{
 		layerTilemaps={},
 		size={16, 16},
 		tilePropsDataRelIndex=11,
 		zAndLayers={
-			{layer=3, sheetOffset=69, z=0},
-			{layer=2, sheetOffset=70, z=0},
-			{layer=1, sheetOffset=70, z=0},
-			{layer=2, sheetOffset=71, z=1},
-			{layer=1, sheetOffset=71, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			}
 		}
 	},
+	-- 223
 	{
 		layerTilemaps={},
 		size={16, 16},
 		tilePropsDataRelIndex=11,
 		zAndLayers={
-			{layer=3, sheetOffset=69, z=0},
-			{layer=2, sheetOffset=70, z=0},
-			{layer=1, sheetOffset=70, z=0},
-			{layer=2, sheetOffset=71, z=1},
-			{layer=1, sheetOffset=71, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			}
 		}
 	},
+	-- 224
 	{
 		layerTilemaps={},
 		size={16, 16},
 		tilePropsDataRelIndex=11,
 		zAndLayers={
-			{layer=3, sheetOffset=69, z=0},
-			{layer=2, sheetOffset=70, z=0},
-			{layer=1, sheetOffset=70, z=0},
-			{layer=2, sheetOffset=71, z=1},
-			{layer=1, sheetOffset=71, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			}
 		}
 	},
+	-- 225
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=128},
@@ -3629,13 +9228,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 226
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=128},
@@ -3644,61 +9268,186 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 227
 	{
 		layerTilemaps={},
 		size={16, 16},
 		tilePropsDataRelIndex=11,
 		zAndLayers={
-			{layer=3, sheetOffset=69, z=0},
-			{layer=2, sheetOffset=70, z=0},
-			{layer=1, sheetOffset=70, z=0},
-			{layer=2, sheetOffset=71, z=1},
-			{layer=1, sheetOffset=71, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			}
 		}
 	},
+	-- 228
 	{
 		layerTilemaps={},
 		size={16, 16},
 		tilePropsDataRelIndex=11,
 		zAndLayers={
-			{layer=3, sheetOffset=69, z=0},
-			{layer=2, sheetOffset=70, z=0},
-			{layer=1, sheetOffset=70, z=0},
-			{layer=2, sheetOffset=71, z=1},
-			{layer=1, sheetOffset=71, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			}
 		}
 	},
+	-- 229
 	{
 		layerTilemaps={},
 		size={16, 16},
 		tilePropsDataRelIndex=11,
 		zAndLayers={
-			{layer=3, sheetOffset=69, z=0},
-			{layer=2, sheetOffset=70, z=0},
-			{layer=1, sheetOffset=70, z=0},
-			{layer=2, sheetOffset=71, z=1},
-			{layer=1, sheetOffset=71, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			}
 		}
 	},
+	-- 230
 	{
 		layerTilemaps={},
 		size={16, 16},
 		tilePropsDataRelIndex=11,
 		zAndLayers={
-			{layer=3, sheetOffset=69, z=0},
-			{layer=2, sheetOffset=70, z=0},
-			{layer=1, sheetOffset=70, z=0},
-			{layer=2, sheetOffset=71, z=1},
-			{layer=1, sheetOffset=71, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			}
 		}
 	},
+	-- 231
 	{
 		layerTilemaps={
 			{tilemap=14, tilemapOfsX=96, tilemapOfsY=64},
@@ -3708,13 +9457,38 @@ local auxs = {
 		size={32, 64},
 		tilePropsDataRelIndex=27,
 		zAndLayers={
-			{layer=2, sheetOffset=241, z=0},
-			{layer=1, sheetOffset=242, z=0},
-			{layer=2, sheetOffset=243, z=1},
-			{layer=1, sheetOffset=244, z=1},
-			{layer=3, sheetOffset=245, z=0}
+			{
+				animSpeed=1792,
+				layer=2,
+				sheetBlobIndexOffsets={284, 285, 284, 285},
+				z=0
+			},
+			{
+				animSpeed=1792,
+				layer=1,
+				sheetBlobIndexOffsets={286, 286, 286, 286},
+				z=0
+			},
+			{
+				animSpeed=1792,
+				layer=2,
+				sheetBlobIndexOffsets={287, 287, 287, 287},
+				z=1
+			},
+			{
+				animSpeed=1792,
+				layer=1,
+				sheetBlobIndexOffsets={288, 288, 288, 288},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 232
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=128},
@@ -3723,13 +9497,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=14,
 		zAndLayers={
-			{layer=3, sheetOffset=96, z=0},
-			{layer=2, sheetOffset=246, z=0},
-			{layer=1, sheetOffset=247, z=0},
-			{layer=2, sheetOffset=248, z=1},
-			{layer=1, sheetOffset=249, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={125, 125, 125, 125},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={289, 290, 291, 292},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={130, 130, 130, 130},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={131, 131, 131, 131},
+				z=1
+			}
 		}
 	},
+	-- 233
 	{
 		layerTilemaps={
 			{tilemap=14, tilemapOfsX=96, tilemapOfsY=64},
@@ -3739,13 +9538,38 @@ local auxs = {
 		size={32, 64},
 		tilePropsDataRelIndex=27,
 		zAndLayers={
-			{layer=2, sheetOffset=241, z=0},
-			{layer=1, sheetOffset=242, z=0},
-			{layer=2, sheetOffset=243, z=1},
-			{layer=1, sheetOffset=244, z=1},
-			{layer=3, sheetOffset=245, z=0}
+			{
+				animSpeed=1792,
+				layer=2,
+				sheetBlobIndexOffsets={284, 285, 284, 285},
+				z=0
+			},
+			{
+				animSpeed=1792,
+				layer=1,
+				sheetBlobIndexOffsets={286, 286, 286, 286},
+				z=0
+			},
+			{
+				animSpeed=1792,
+				layer=2,
+				sheetBlobIndexOffsets={287, 287, 287, 287},
+				z=1
+			},
+			{
+				animSpeed=1792,
+				layer=1,
+				sheetBlobIndexOffsets={288, 288, 288, 288},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 234
 	{
 		layerTilemaps={
 			{tilemap=14, tilemapOfsX=96, tilemapOfsY=64},
@@ -3755,13 +9579,38 @@ local auxs = {
 		size={32, 64},
 		tilePropsDataRelIndex=27,
 		zAndLayers={
-			{layer=2, sheetOffset=250, z=0},
-			{layer=1, sheetOffset=251, z=0},
-			{layer=2, sheetOffset=252, z=1},
-			{layer=1, sheetOffset=253, z=1},
-			{layer=3, sheetOffset=254, z=0}
+			{
+				animSpeed=1792,
+				layer=2,
+				sheetBlobIndexOffsets={293, 294, 293, 294},
+				z=0
+			},
+			{
+				animSpeed=1792,
+				layer=1,
+				sheetBlobIndexOffsets={286, 286, 286, 286},
+				z=0
+			},
+			{
+				animSpeed=1792,
+				layer=2,
+				sheetBlobIndexOffsets={295, 295, 295, 295},
+				z=1
+			},
+			{
+				animSpeed=1792,
+				layer=1,
+				sheetBlobIndexOffsets={288, 288, 288, 288},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 235
 	{
 		layerTilemaps={
 			{tilemap=14, tilemapOfsX=96, tilemapOfsY=64},
@@ -3771,13 +9620,38 @@ local auxs = {
 		size={32, 64},
 		tilePropsDataRelIndex=27,
 		zAndLayers={
-			{layer=2, sheetOffset=241, z=0},
-			{layer=1, sheetOffset=242, z=0},
-			{layer=2, sheetOffset=243, z=1},
-			{layer=1, sheetOffset=244, z=1},
-			{layer=3, sheetOffset=245, z=0}
+			{
+				animSpeed=1792,
+				layer=2,
+				sheetBlobIndexOffsets={284, 285, 284, 285},
+				z=0
+			},
+			{
+				animSpeed=1792,
+				layer=1,
+				sheetBlobIndexOffsets={286, 286, 286, 286},
+				z=0
+			},
+			{
+				animSpeed=1792,
+				layer=2,
+				sheetBlobIndexOffsets={287, 287, 287, 287},
+				z=1
+			},
+			{
+				animSpeed=1792,
+				layer=1,
+				sheetBlobIndexOffsets={288, 288, 288, 288},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 236
 	{
 		layerTilemaps={
 			{tilemap=18, tilemapOfsX=0, tilemapOfsY=0},
@@ -3787,13 +9661,38 @@ local auxs = {
 		size={16, 32},
 		tilePropsDataRelIndex=28,
 		zAndLayers={
-			{layer=2, sheetOffset=255, z=0},
-			{layer=1, sheetOffset=256, z=0},
-			{layer=2, sheetOffset=257, z=1},
-			{layer=1, sheetOffset=258, z=1},
-			{layer=3, sheetOffset=259, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={136, 136, 136, 136},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={296, 297, 298, 299},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={121, 122, 123, 124},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 237
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=128},
@@ -3802,13 +9701,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=14,
 		zAndLayers={
-			{layer=2, sheetOffset=246, z=0},
-			{layer=1, sheetOffset=247, z=0},
-			{layer=2, sheetOffset=248, z=1},
-			{layer=1, sheetOffset=249, z=1},
-			{layer=3, sheetOffset=96, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={125, 125, 125, 125},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={289, 290, 291, 292},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={130, 130, 130, 130},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={131, 131, 131, 131},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 238
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=128},
@@ -3817,13 +9741,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=14,
 		zAndLayers={
-			{layer=3, sheetOffset=96, z=0},
-			{layer=2, sheetOffset=246, z=0},
-			{layer=1, sheetOffset=247, z=0},
-			{layer=2, sheetOffset=248, z=1},
-			{layer=1, sheetOffset=249, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={125, 125, 125, 125},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={289, 290, 291, 292},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={130, 130, 130, 130},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={131, 131, 131, 131},
+				z=1
+			}
 		}
 	},
+	-- 239
 	{
 		layerTilemaps={
 			{tilemap=14, tilemapOfsX=96, tilemapOfsY=64},
@@ -3833,13 +9782,38 @@ local auxs = {
 		size={32, 64},
 		tilePropsDataRelIndex=27,
 		zAndLayers={
-			{layer=2, sheetOffset=241, z=0},
-			{layer=1, sheetOffset=242, z=0},
-			{layer=2, sheetOffset=243, z=1},
-			{layer=1, sheetOffset=244, z=1},
-			{layer=3, sheetOffset=245, z=0}
+			{
+				animSpeed=1792,
+				layer=2,
+				sheetBlobIndexOffsets={284, 285, 284, 285},
+				z=0
+			},
+			{
+				animSpeed=1792,
+				layer=1,
+				sheetBlobIndexOffsets={286, 286, 286, 286},
+				z=0
+			},
+			{
+				animSpeed=1792,
+				layer=2,
+				sheetBlobIndexOffsets={287, 287, 287, 287},
+				z=1
+			},
+			{
+				animSpeed=1792,
+				layer=1,
+				sheetBlobIndexOffsets={288, 288, 288, 288},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 240
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=0, tilemapOfsY=64},
@@ -3848,13 +9822,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=29,
 		zAndLayers={
-			{layer=2, sheetOffset=260, z=0},
-			{layer=1, sheetOffset=261, z=0},
-			{layer=2, sheetOffset=262, z=1},
-			{layer=1, sheetOffset=263, z=1},
-			{layer=3, sheetOffset=264, z=0}
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={300, 300, 300, 300},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={301, 301, 301, 301},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={302, 302, 302, 302},
+				z=1
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={303, 303, 303, 303},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 241
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=128, tilemapOfsY=64},
@@ -3863,13 +9862,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=30,
 		zAndLayers={
-			{layer=2, sheetOffset=265, z=0},
-			{layer=1, sheetOffset=266, z=0},
-			{layer=2, sheetOffset=267, z=1},
-			{layer=1, sheetOffset=268, z=1},
-			{layer=3, sheetOffset=269, z=0}
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={304, 304, 304, 304},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={305, 305, 305, 305},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={306, 306, 306, 306},
+				z=1
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={307, 307, 307, 307},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 242
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=0, tilemapOfsY=64},
@@ -3878,13 +9902,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=29,
 		zAndLayers={
-			{layer=2, sheetOffset=260, z=0},
-			{layer=1, sheetOffset=261, z=0},
-			{layer=2, sheetOffset=262, z=1},
-			{layer=1, sheetOffset=263, z=1},
-			{layer=3, sheetOffset=264, z=0}
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={300, 300, 300, 300},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={301, 301, 301, 301},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={302, 302, 302, 302},
+				z=1
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={303, 303, 303, 303},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 243
 	{
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=192, tilemapOfsY=96},
@@ -3893,13 +9942,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=30,
 		zAndLayers={
-			{layer=2, sheetOffset=270, z=0},
-			{layer=1, sheetOffset=271, z=0},
-			{layer=2, sheetOffset=272, z=1},
-			{layer=1, sheetOffset=273, z=1},
-			{layer=3, sheetOffset=274, z=0}
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={308, 308, 308, 308},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={309, 309, 309, 309},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={310, 310, 310, 310},
+				z=1
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={307, 307, 307, 307},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 244
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=128, tilemapOfsY=64},
@@ -3908,13 +9982,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=30,
 		zAndLayers={
-			{layer=2, sheetOffset=265, z=0},
-			{layer=1, sheetOffset=266, z=0},
-			{layer=2, sheetOffset=267, z=1},
-			{layer=1, sheetOffset=268, z=1},
-			{layer=3, sheetOffset=269, z=0}
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={304, 304, 304, 304},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={305, 305, 305, 305},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={306, 306, 306, 306},
+				z=1
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={307, 307, 307, 307},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 245
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=0, tilemapOfsY=128},
@@ -3923,13 +10022,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 246
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=0, tilemapOfsY=128},
@@ -3938,13 +10062,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 247
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=0, tilemapOfsY=128},
@@ -3953,13 +10102,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 248
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=0, tilemapOfsY=128},
@@ -3968,13 +10142,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 249
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=0, tilemapOfsY=128},
@@ -3983,13 +10182,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 250
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=192},
@@ -3998,13 +10222,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=31,
 		zAndLayers={
-			{layer=2, sheetOffset=275, z=0},
-			{layer=1, sheetOffset=276, z=0},
-			{layer=2, sheetOffset=277, z=1},
-			{layer=1, sheetOffset=278, z=1},
-			{layer=3, sheetOffset=279, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={311, 311, 311, 311},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={312, 312, 312, 312},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 251
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=192},
@@ -4013,13 +10262,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=31,
 		zAndLayers={
-			{layer=2, sheetOffset=275, z=0},
-			{layer=1, sheetOffset=276, z=0},
-			{layer=2, sheetOffset=277, z=1},
-			{layer=1, sheetOffset=278, z=1},
-			{layer=3, sheetOffset=279, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={311, 311, 311, 311},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={312, 312, 312, 312},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 252
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=192},
@@ -4028,13 +10302,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=31,
 		zAndLayers={
-			{layer=2, sheetOffset=275, z=0},
-			{layer=1, sheetOffset=276, z=0},
-			{layer=2, sheetOffset=277, z=1},
-			{layer=1, sheetOffset=278, z=1},
-			{layer=3, sheetOffset=279, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={311, 311, 311, 311},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={312, 312, 312, 312},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 253
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -4045,13 +10344,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=29,
 		zAndLayers={
-			{layer=2, sheetOffset=280, z=0},
-			{layer=1, sheetOffset=281, z=0},
-			{layer=2, sheetOffset=282, z=1},
-			{layer=1, sheetOffset=283, z=1},
-			{layer=3, sheetOffset=284, z=0}
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={300, 300, 300, 300},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={301, 301, 301, 301},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={302, 302, 302, 302},
+				z=1
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={303, 303, 303, 303},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=3,
+				sheetBlobIndexOffsets={113, 114, 115, 116, 113, 114, 115, 116},
+				z=0
+			}
 		}
 	},
+	-- 254
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -4061,13 +10386,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=32,
 		zAndLayers={
-			{layer=2, sheetOffset=285, z=0},
-			{layer=1, sheetOffset=286, z=0},
-			{layer=2, sheetOffset=287, z=1},
-			{layer=1, sheetOffset=288, z=1},
-			{layer=3, sheetOffset=289, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={315, 316, 317, 318},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={319, 320, 321, 322},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={323, 324, 325, 326},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={327, 327, 327, 327},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={328},
+				z=0
+			}
 		}
 	},
+	-- 255
 	{
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=0},
@@ -4076,13 +10426,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=31,
 		zAndLayers={
-			{layer=2, sheetOffset=290, z=0},
-			{layer=1, sheetOffset=291, z=0},
-			{layer=2, sheetOffset=292, z=1},
-			{layer=1, sheetOffset=293, z=1},
-			{layer=3, sheetOffset=294, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={311, 311, 311, 311},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={312, 312, 312, 312},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 256
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=64, tilemapOfsY=192},
@@ -4091,13 +10466,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
-			{layer=2, sheetOffset=295, z=0},
-			{layer=1, sheetOffset=296, z=0},
-			{layer=2, sheetOffset=297, z=1},
-			{layer=1, sheetOffset=298, z=1},
-			{layer=3, sheetOffset=299, z=0}
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={329, 329, 329, 329},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={330, 331, 332, 333},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={334, 335, 336, 337},
+				z=1
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={338, 338, 338, 338},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 257
 	{
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=0},
@@ -4106,13 +10506,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=30,
 		zAndLayers={
-			{layer=2, sheetOffset=270, z=0},
-			{layer=1, sheetOffset=271, z=0},
-			{layer=2, sheetOffset=272, z=1},
-			{layer=1, sheetOffset=273, z=1},
-			{layer=3, sheetOffset=274, z=0}
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={308, 308, 308, 308},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={309, 309, 309, 309},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={310, 310, 310, 310},
+				z=1
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={307, 307, 307, 307},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 258
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=240, tilemapOfsY=16},
@@ -4121,13 +10546,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=30,
 		zAndLayers={
-			{layer=2, sheetOffset=270, z=0},
-			{layer=1, sheetOffset=271, z=0},
-			{layer=2, sheetOffset=272, z=1},
-			{layer=1, sheetOffset=273, z=1},
-			{layer=3, sheetOffset=274, z=0}
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={308, 308, 308, 308},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={309, 309, 309, 309},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={310, 310, 310, 310},
+				z=1
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={307, 307, 307, 307},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 259
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -4138,13 +10588,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=34,
 		zAndLayers={
-			{layer=2, sheetOffset=300, z=0},
-			{layer=3, sheetOffset=304, z=0},
-			{layer=1, sheetOffset=301, z=0},
-			{layer=2, sheetOffset=302, z=1},
-			{layer=1, sheetOffset=303, z=1}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={339, 340, 341, 342},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={328},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={343, 343, 343, 343},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={338, 338, 338, 338},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={337, 337, 337, 337},
+				z=1
+			}
 		}
 	},
+	-- 260
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=64, tilemapOfsY=32},
@@ -4153,13 +10628,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=30,
 		zAndLayers={
-			{layer=2, sheetOffset=305, z=0},
-			{layer=1, sheetOffset=306, z=0},
-			{layer=2, sheetOffset=307, z=1},
-			{layer=1, sheetOffset=308, z=1},
-			{layer=3, sheetOffset=309, z=0}
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={308, 308, 308, 308},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={309, 309, 309, 309},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={310, 310, 310, 310},
+				z=1
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={307, 307, 307, 307},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={328},
+				z=0
+			}
 		}
 	},
+	-- 261
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=192, tilemapOfsY=192},
@@ -4170,13 +10670,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
-			{layer=3, sheetOffset=310, z=0},
-			{layer=2, sheetOffset=311, z=0},
-			{layer=1, sheetOffset=312, z=0},
-			{layer=2, sheetOffset=313, z=1},
-			{layer=1, sheetOffset=314, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={344, 344, 344, 344},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={330, 331, 332, 333},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={334, 335, 336, 337},
+				z=1
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={338, 338, 338, 338},
+				z=1
+			}
 		}
 	},
+	-- 262
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -4187,13 +10712,38 @@ local auxs = {
 		size={32, 64},
 		tilePropsDataRelIndex=35,
 		zAndLayers={
-			{layer=2, sheetOffset=315, z=0},
-			{layer=1, sheetOffset=316, z=0},
-			{layer=2, sheetOffset=317, z=1},
-			{layer=1, sheetOffset=318, z=1},
-			{layer=3, sheetOffset=319, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={345, 346, 347, 348},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={349, 350, 351, 352},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={353, 354, 355, 356},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={357, 357, 357, 357},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={328},
+				z=0
+			}
 		}
 	},
+	-- 263
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -4204,13 +10754,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=35,
 		zAndLayers={
-			{layer=2, sheetOffset=315, z=0},
-			{layer=1, sheetOffset=316, z=0},
-			{layer=2, sheetOffset=317, z=1},
-			{layer=1, sheetOffset=318, z=1},
-			{layer=3, sheetOffset=319, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={345, 346, 347, 348},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={349, 350, 351, 352},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={353, 354, 355, 356},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={357, 357, 357, 357},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={328},
+				z=0
+			}
 		}
 	},
+	-- 264
 	{
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=64},
@@ -4219,13 +10794,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=36,
 		zAndLayers={
-			{layer=2, sheetOffset=320, z=0},
-			{layer=1, sheetOffset=321, z=0},
-			{layer=2, sheetOffset=322, z=1},
-			{layer=1, sheetOffset=323, z=1},
-			{layer=3, sheetOffset=324, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={358, 359, 360, 361},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={362, 363, 364, 365},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={366, 367, 368, 369},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={370, 370, 370, 370},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 265
 	{
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=64},
@@ -4234,13 +10834,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=35,
 		zAndLayers={
-			{layer=2, sheetOffset=325, z=0},
-			{layer=1, sheetOffset=326, z=0},
-			{layer=2, sheetOffset=327, z=1},
-			{layer=1, sheetOffset=328, z=1},
-			{layer=3, sheetOffset=329, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={371, 372, 373, 374},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={375, 376, 377, 378},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={379, 380, 381, 382},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={383, 383, 383, 383},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 266
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=96, tilemapOfsY=32},
@@ -4249,13 +10874,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=35,
 		zAndLayers={
-			{layer=2, sheetOffset=330, z=0},
-			{layer=1, sheetOffset=331, z=0},
-			{layer=2, sheetOffset=332, z=1},
-			{layer=1, sheetOffset=333, z=1},
-			{layer=3, sheetOffset=334, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={345, 346, 347, 348},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={349, 350, 351, 352},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={353, 354, 355, 356},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={357, 357, 357, 357},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 267
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -4266,13 +10916,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=32,
 		zAndLayers={
-			{layer=2, sheetOffset=335, z=0},
-			{layer=1, sheetOffset=336, z=0},
-			{layer=2, sheetOffset=337, z=1},
-			{layer=1, sheetOffset=338, z=1},
-			{layer=3, sheetOffset=339, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={315, 316, 317, 318},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={319, 320, 321, 322},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={323, 324, 325, 326},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={327, 327, 327, 327},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={384},
+				z=0
+			}
 		}
 	},
+	-- 268
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -4283,13 +10958,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=32,
 		zAndLayers={
-			{layer=2, sheetOffset=335, z=0},
-			{layer=1, sheetOffset=336, z=0},
-			{layer=2, sheetOffset=337, z=1},
-			{layer=1, sheetOffset=338, z=1},
-			{layer=3, sheetOffset=339, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={315, 316, 317, 318},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={319, 320, 321, 322},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={323, 324, 325, 326},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={327, 327, 327, 327},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={384},
+				z=0
+			}
 		}
 	},
+	-- 269
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -4300,13 +11000,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=32,
 		zAndLayers={
-			{layer=2, sheetOffset=335, z=0},
-			{layer=1, sheetOffset=336, z=0},
-			{layer=2, sheetOffset=337, z=1},
-			{layer=1, sheetOffset=338, z=1},
-			{layer=3, sheetOffset=339, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={315, 316, 317, 318},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={319, 320, 321, 322},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={323, 324, 325, 326},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={327, 327, 327, 327},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={384},
+				z=0
+			}
 		}
 	},
+	-- 270
 	{
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=64},
@@ -4315,13 +11040,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=32,
 		zAndLayers={
-			{layer=2, sheetOffset=340, z=0},
-			{layer=1, sheetOffset=341, z=0},
-			{layer=2, sheetOffset=342, z=1},
-			{layer=1, sheetOffset=343, z=1},
-			{layer=3, sheetOffset=329, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={315, 316, 317, 318},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={319, 320, 321, 322},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={323, 324, 325, 326},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={327, 327, 327, 327},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 271
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -4332,13 +11082,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=32,
 		zAndLayers={
-			{layer=2, sheetOffset=335, z=0},
-			{layer=1, sheetOffset=336, z=0},
-			{layer=2, sheetOffset=337, z=1},
-			{layer=1, sheetOffset=338, z=1},
-			{layer=3, sheetOffset=339, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={315, 316, 317, 318},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={319, 320, 321, 322},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={323, 324, 325, 326},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={327, 327, 327, 327},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={384},
+				z=0
+			}
 		}
 	},
+	-- 272
 	{
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=64},
@@ -4347,13 +11122,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=32,
 		zAndLayers={
-			{layer=2, sheetOffset=340, z=0},
-			{layer=1, sheetOffset=341, z=0},
-			{layer=2, sheetOffset=342, z=1},
-			{layer=1, sheetOffset=343, z=1},
-			{layer=3, sheetOffset=329, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={315, 316, 317, 318},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={319, 320, 321, 322},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={323, 324, 325, 326},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={327, 327, 327, 327},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 273
 	{
 		layerTilemaps={
 			{tilemap=20, tilemapOfsX=0, tilemapOfsY=64},
@@ -4362,13 +11162,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=32,
 		zAndLayers={
-			{layer=2, sheetOffset=340, z=0},
-			{layer=1, sheetOffset=341, z=0},
-			{layer=2, sheetOffset=342, z=1},
-			{layer=1, sheetOffset=343, z=1},
-			{layer=3, sheetOffset=329, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={315, 316, 317, 318},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={319, 320, 321, 322},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={323, 324, 325, 326},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={327, 327, 327, 327},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 274
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -4379,13 +11204,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=32,
 		zAndLayers={
-			{layer=2, sheetOffset=335, z=0},
-			{layer=1, sheetOffset=336, z=0},
-			{layer=2, sheetOffset=337, z=1},
-			{layer=1, sheetOffset=338, z=1},
-			{layer=3, sheetOffset=339, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={315, 316, 317, 318},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={319, 320, 321, 322},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={323, 324, 325, 326},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={327, 327, 327, 327},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={384},
+				z=0
+			}
 		}
 	},
+	-- 275
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -4396,13 +11246,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=344, z=0},
-			{layer=1, sheetOffset=345, z=0},
-			{layer=2, sheetOffset=346, z=1},
-			{layer=1, sheetOffset=347, z=1},
-			{layer=3, sheetOffset=348, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={385, 385, 385, 385},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={386, 386, 386, 386},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 276
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -4413,13 +11288,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=19,
 		zAndLayers={
-			{layer=2, sheetOffset=140, z=0},
-			{layer=1, sheetOffset=140, z=0},
-			{layer=2, sheetOffset=141, z=1},
-			{layer=1, sheetOffset=141, z=1},
-			{layer=3, sheetOffset=142, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 277
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -4429,13 +11329,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=19,
 		zAndLayers={
-			{layer=2, sheetOffset=140, z=0},
-			{layer=1, sheetOffset=140, z=0},
-			{layer=2, sheetOffset=141, z=1},
-			{layer=1, sheetOffset=141, z=1},
-			{layer=3, sheetOffset=142, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 278
 	{
 		colorMath=3,
 		layerTilemaps={
@@ -4446,13 +11371,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=19,
 		zAndLayers={
-			{layer=2, sheetOffset=140, z=0},
-			{layer=3, sheetOffset=142, z=0},
-			{layer=1, sheetOffset=140, z=0},
-			{layer=2, sheetOffset=141, z=1},
-			{layer=1, sheetOffset=141, z=1}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			}
 		}
 	},
+	-- 279
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -4462,13 +11412,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=19,
 		zAndLayers={
-			{layer=2, sheetOffset=140, z=0},
-			{layer=1, sheetOffset=140, z=0},
-			{layer=2, sheetOffset=141, z=1},
-			{layer=1, sheetOffset=141, z=1},
-			{layer=3, sheetOffset=142, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 280
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -4478,13 +11453,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=19,
 		zAndLayers={
-			{layer=2, sheetOffset=140, z=0},
-			{layer=1, sheetOffset=140, z=0},
-			{layer=2, sheetOffset=141, z=1},
-			{layer=1, sheetOffset=141, z=1},
-			{layer=3, sheetOffset=142, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 281
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -4495,13 +11495,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=54, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=56, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 282
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -4512,13 +11538,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=54, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=56, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 283
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -4529,13 +11581,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=54, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=56, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 284
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -4547,13 +11625,38 @@ local auxs = {
 		tilePropsDataRelIndex=37,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=349, z=0},
-			{layer=3, sheetOffset=353, z=0},
-			{layer=1, sheetOffset=350, z=0},
-			{layer=2, sheetOffset=351, z=1},
-			{layer=1, sheetOffset=352, z=1}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={387, 387, 387, 387},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={388, 388, 388, 388},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={389, 389, 389, 389},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={390, 390, 390, 390},
+				z=1
+			}
 		}
 	},
+	-- 285
 	{
 		layerTilemaps={
 			{tilemap=11, tilemapOfsX=64, tilemapOfsY=128},
@@ -4563,25 +11666,75 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=23,
 		zAndLayers={
-			{layer=2, sheetOffset=167, z=0},
-			{layer=1, sheetOffset=168, z=0},
-			{layer=2, sheetOffset=169, z=1},
-			{layer=1, sheetOffset=170, z=1},
-			{layer=3, sheetOffset=171, z=0}
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={223, 224, 223, 224},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={225, 226, 227, 228},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={229, 230, 231, 232},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={233, 234, 235, 236},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 286
 	{
 		layerTilemaps={},
 		size={16, 16},
 		tilePropsDataRelIndex=11,
 		zAndLayers={
-			{layer=3, sheetOffset=69, z=0},
-			{layer=2, sheetOffset=70, z=0},
-			{layer=1, sheetOffset=70, z=0},
-			{layer=2, sheetOffset=71, z=1},
-			{layer=1, sheetOffset=71, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={87, 88, 89, 90},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={91, 92, 93, 94},
+				z=1
+			}
 		}
 	},
+	-- 287
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=64, tilemapOfsY=192},
@@ -4591,13 +11744,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
-			{layer=2, sheetOffset=295, z=0},
-			{layer=1, sheetOffset=296, z=0},
-			{layer=2, sheetOffset=297, z=1},
-			{layer=1, sheetOffset=298, z=1},
-			{layer=3, sheetOffset=299, z=0}
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={329, 329, 329, 329},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={330, 331, 332, 333},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={334, 335, 336, 337},
+				z=1
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={338, 338, 338, 338},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 288
 	{
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=192, tilemapOfsY=64},
@@ -4606,13 +11784,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 289
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=64},
@@ -4621,13 +11824,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 290
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=0},
@@ -4636,13 +11864,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 291
 	{
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=0},
@@ -4651,13 +11904,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=31,
 		zAndLayers={
-			{layer=2, sheetOffset=290, z=0},
-			{layer=1, sheetOffset=291, z=0},
-			{layer=2, sheetOffset=292, z=1},
-			{layer=1, sheetOffset=293, z=1},
-			{layer=3, sheetOffset=294, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={311, 311, 311, 311},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={312, 312, 312, 312},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 292
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -4668,13 +11946,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=32,
 		zAndLayers={
-			{layer=2, sheetOffset=285, z=0},
-			{layer=1, sheetOffset=286, z=0},
-			{layer=2, sheetOffset=287, z=1},
-			{layer=1, sheetOffset=288, z=1},
-			{layer=3, sheetOffset=289, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={315, 316, 317, 318},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={319, 320, 321, 322},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={323, 324, 325, 326},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={327, 327, 327, 327},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={328},
+				z=0
+			}
 		}
 	},
+	-- 293
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=64, tilemapOfsY=192},
@@ -4684,13 +11987,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
-			{layer=2, sheetOffset=295, z=0},
-			{layer=1, sheetOffset=296, z=0},
-			{layer=2, sheetOffset=297, z=1},
-			{layer=1, sheetOffset=298, z=1},
-			{layer=3, sheetOffset=299, z=0}
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={329, 329, 329, 329},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={330, 331, 332, 333},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={334, 335, 336, 337},
+				z=1
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={338, 338, 338, 338},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 294
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=64, tilemapOfsY=192},
@@ -4700,13 +12028,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
-			{layer=2, sheetOffset=295, z=0},
-			{layer=1, sheetOffset=296, z=0},
-			{layer=2, sheetOffset=297, z=1},
-			{layer=1, sheetOffset=298, z=1},
-			{layer=3, sheetOffset=299, z=0}
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={329, 329, 329, 329},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={330, 331, 332, 333},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={334, 335, 336, 337},
+				z=1
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={338, 338, 338, 338},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 295
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=64, tilemapOfsY=192},
@@ -4716,13 +12069,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
-			{layer=2, sheetOffset=295, z=0},
-			{layer=1, sheetOffset=296, z=0},
-			{layer=2, sheetOffset=297, z=1},
-			{layer=1, sheetOffset=298, z=1},
-			{layer=3, sheetOffset=299, z=0}
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={329, 329, 329, 329},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={330, 331, 332, 333},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={334, 335, 336, 337},
+				z=1
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={338, 338, 338, 338},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 296
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -4733,13 +12111,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=35,
 		zAndLayers={
-			{layer=2, sheetOffset=315, z=0},
-			{layer=1, sheetOffset=316, z=0},
-			{layer=2, sheetOffset=317, z=1},
-			{layer=1, sheetOffset=318, z=1},
-			{layer=3, sheetOffset=319, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={345, 346, 347, 348},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={349, 350, 351, 352},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={353, 354, 355, 356},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={357, 357, 357, 357},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={328},
+				z=0
+			}
 		}
 	},
+	-- 297
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -4749,13 +12152,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=18,
 		zAndLayers={
-			{layer=2, sheetOffset=121, z=0},
-			{layer=3, sheetOffset=26, z=0},
-			{layer=1, sheetOffset=122, z=0},
-			{layer=2, sheetOffset=123, z=1},
-			{layer=1, sheetOffset=124, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={175, 175, 175, 175},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={176, 176, 176, 176},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={177, 177, 177, 177},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={178, 178, 178, 178},
+				z=1
+			}
 		}
 	},
+	-- 298
 	{
 		colorMath=15,
 		layerTilemaps={
@@ -4768,13 +12196,38 @@ local auxs = {
 		tilePropsDataRelIndex=38,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=354, z=0},
-			{layer=3, sheetOffset=358, z=0},
-			{layer=1, sheetOffset=355, z=0},
-			{layer=2, sheetOffset=356, z=1},
-			{layer=1, sheetOffset=357, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={391, 391, 391, 391},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={399},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={392, 393, 392, 393},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={394, 395, 396, 397},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={398, 398, 398, 398},
+				z=1
+			}
 		}
 	},
+	-- 299
 	{
 		colorMath=8,
 		layerTilemaps={
@@ -4787,13 +12240,38 @@ local auxs = {
 		tilePropsDataRelIndex=38,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=354, z=0},
-			{layer=3, sheetOffset=358, z=0},
-			{layer=1, sheetOffset=355, z=0},
-			{layer=2, sheetOffset=356, z=1},
-			{layer=1, sheetOffset=357, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={391, 391, 391, 391},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={399},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={392, 393, 392, 393},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={394, 395, 396, 397},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={398, 398, 398, 398},
+				z=1
+			}
 		}
 	},
+	-- 300
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -4806,13 +12284,38 @@ local auxs = {
 		tilePropsDataRelIndex=38,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=354, z=0},
-			{layer=3, sheetOffset=358, z=0},
-			{layer=1, sheetOffset=355, z=0},
-			{layer=2, sheetOffset=356, z=1},
-			{layer=1, sheetOffset=357, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={391, 391, 391, 391},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={399},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={392, 393, 392, 393},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={394, 395, 396, 397},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={398, 398, 398, 398},
+				z=1
+			}
 		}
 	},
+	-- 301
 	{
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=192, tilemapOfsY=128},
@@ -4822,13 +12325,38 @@ local auxs = {
 		tilePropsDataRelIndex=38,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=354, z=0},
-			{layer=1, sheetOffset=355, z=0},
-			{layer=2, sheetOffset=356, z=1},
-			{layer=1, sheetOffset=357, z=1},
-			{layer=3, sheetOffset=358, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={391, 391, 391, 391},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={392, 393, 392, 393},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={394, 395, 396, 397},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={398, 398, 398, 398},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={399},
+				z=0
+			}
 		}
 	},
+	-- 302
 	{
 		layerTilemaps={
 			{tilemap=16, tilemapOfsX=64, tilemapOfsY=64},
@@ -4837,13 +12365,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=5,
 		zAndLayers={
-			{layer=3, sheetOffset=218, z=0},
-			{layer=2, sheetOffset=219, z=0},
-			{layer=1, sheetOffset=220, z=0},
-			{layer=2, sheetOffset=221, z=1},
-			{layer=1, sheetOffset=222, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={259, 260, 261, 262},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={25, 25, 25, 25},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={26, 26, 26, 26},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={27, 27, 27, 27},
+				z=1
+			}
 		}
 	},
+	-- 303
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=64, tilemapOfsY=192},
@@ -4853,13 +12406,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
-			{layer=2, sheetOffset=295, z=0},
-			{layer=1, sheetOffset=296, z=0},
-			{layer=2, sheetOffset=297, z=1},
-			{layer=1, sheetOffset=298, z=1},
-			{layer=3, sheetOffset=299, z=0}
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={329, 329, 329, 329},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={330, 331, 332, 333},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={334, 335, 336, 337},
+				z=1
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={338, 338, 338, 338},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 304
 	{
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=0},
@@ -4868,13 +12446,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=31,
 		zAndLayers={
-			{layer=2, sheetOffset=290, z=0},
-			{layer=1, sheetOffset=291, z=0},
-			{layer=2, sheetOffset=292, z=1},
-			{layer=1, sheetOffset=293, z=1},
-			{layer=3, sheetOffset=294, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={311, 311, 311, 311},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={312, 312, 312, 312},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 305
 	{
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=0, tilemapOfsY=160},
@@ -4883,13 +12486,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=37,
 		zAndLayers={
-			{layer=3, sheetOffset=353, z=0},
-			{layer=2, sheetOffset=349, z=0},
-			{layer=1, sheetOffset=350, z=0},
-			{layer=2, sheetOffset=351, z=1},
-			{layer=1, sheetOffset=352, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={387, 387, 387, 387},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={388, 388, 388, 388},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={389, 389, 389, 389},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={390, 390, 390, 390},
+				z=1
+			}
 		}
 	},
+	-- 306
 	{
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=0, tilemapOfsY=160},
@@ -4898,13 +12526,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=37,
 		zAndLayers={
-			{layer=3, sheetOffset=353, z=0},
-			{layer=2, sheetOffset=349, z=0},
-			{layer=1, sheetOffset=350, z=0},
-			{layer=2, sheetOffset=351, z=1},
-			{layer=1, sheetOffset=352, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={387, 387, 387, 387},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={388, 388, 388, 388},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={389, 389, 389, 389},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={390, 390, 390, 390},
+				z=1
+			}
 		}
 	},
+	-- 307
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=64},
@@ -4913,13 +12566,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=111, z=0},
-			{layer=2, sheetOffset=112, z=0},
-			{layer=1, sheetOffset=113, z=0},
-			{layer=2, sheetOffset=114, z=1},
-			{layer=1, sheetOffset=115, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={158, 159, 160, 161},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={162, 163, 164, 165},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={166, 167, 168, 169},
+				z=1
+			}
 		}
 	},
+	-- 308
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=64},
@@ -4928,13 +12606,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=111, z=0},
-			{layer=2, sheetOffset=112, z=0},
-			{layer=1, sheetOffset=113, z=0},
-			{layer=2, sheetOffset=114, z=1},
-			{layer=1, sheetOffset=115, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={158, 159, 160, 161},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={162, 163, 164, 165},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={166, 167, 168, 169},
+				z=1
+			}
 		}
 	},
+	-- 309
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=64},
@@ -4943,13 +12646,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=111, z=0},
-			{layer=2, sheetOffset=112, z=0},
-			{layer=1, sheetOffset=113, z=0},
-			{layer=2, sheetOffset=114, z=1},
-			{layer=1, sheetOffset=115, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={158, 159, 160, 161},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={162, 163, 164, 165},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={166, 167, 168, 169},
+				z=1
+			}
 		}
 	},
+	-- 310
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=64},
@@ -4958,13 +12686,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=111, z=0},
-			{layer=2, sheetOffset=112, z=0},
-			{layer=1, sheetOffset=113, z=0},
-			{layer=2, sheetOffset=114, z=1},
-			{layer=1, sheetOffset=115, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={158, 159, 160, 161},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={162, 163, 164, 165},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={166, 167, 168, 169},
+				z=1
+			}
 		}
 	},
+	-- 311
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=0},
@@ -4973,13 +12726,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 312
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=0},
@@ -4988,13 +12766,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=111, z=0},
-			{layer=2, sheetOffset=112, z=0},
-			{layer=1, sheetOffset=113, z=0},
-			{layer=2, sheetOffset=114, z=1},
-			{layer=1, sheetOffset=115, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={158, 159, 160, 161},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={162, 163, 164, 165},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={166, 167, 168, 169},
+				z=1
+			}
 		}
 	},
+	-- 313
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -5008,13 +12811,38 @@ local auxs = {
 		tilePropsDataRelIndex=10,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=344, z=0},
-			{layer=1, sheetOffset=345, z=0},
-			{layer=2, sheetOffset=346, z=1},
-			{layer=1, sheetOffset=347, z=1},
-			{layer=3, sheetOffset=348, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={385, 385, 385, 385},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={386, 386, 386, 386},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 314
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -5027,13 +12855,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=344, z=0},
-			{layer=1, sheetOffset=345, z=0},
-			{layer=2, sheetOffset=346, z=1},
-			{layer=1, sheetOffset=347, z=1},
-			{layer=3, sheetOffset=348, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={385, 385, 385, 385},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={386, 386, 386, 386},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 315
 	{
 		colorMath=3,
 		layerTilemaps={
@@ -5045,13 +12898,38 @@ local auxs = {
 		tilePropsDataRelIndex=10,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=64, z=0},
-			{layer=3, sheetOffset=68, z=0},
-			{layer=1, sheetOffset=65, z=0},
-			{layer=2, sheetOffset=66, z=1},
-			{layer=1, sheetOffset=67, z=1}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={74},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			}
 		}
 	},
+	-- 316
 	{
 		colorMath=3,
 		layerTilemaps={
@@ -5064,13 +12942,38 @@ local auxs = {
 		tilePropsDataRelIndex=10,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=64, z=0},
-			{layer=3, sheetOffset=68, z=0},
-			{layer=1, sheetOffset=65, z=0},
-			{layer=2, sheetOffset=66, z=1},
-			{layer=1, sheetOffset=67, z=1}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={74},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			}
 		}
 	},
+	-- 317
 	{
 		colorMath=6,
 		layerTilemaps={
@@ -5082,13 +12985,38 @@ local auxs = {
 		tilePropsDataRelIndex=39,
 		wavyLayerFlags=2,
 		zAndLayers={
-			{layer=2, sheetOffset=359, z=0},
-			{layer=1, sheetOffset=359, z=0},
-			{layer=2, sheetOffset=360, z=1},
-			{layer=1, sheetOffset=360, z=1},
-			{layer=3, sheetOffset=361, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={400, 400, 400, 400},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={400, 400, 400, 400},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={401, 401, 401, 401},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={401, 401, 401, 401},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 318
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=144, tilemapOfsY=16},
@@ -5097,13 +13025,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=3, sheetOffset=198, z=0},
-			{layer=2, sheetOffset=199, z=0},
-			{layer=1, sheetOffset=200, z=0},
-			{layer=2, sheetOffset=201, z=1},
-			{layer=1, sheetOffset=202, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={181, 181, 181, 181},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={150, 151, 152, 153},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={182, 182, 182, 182},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={255, 256, 257, 258},
+				z=1
+			}
 		}
 	},
+	-- 319
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -5113,13 +13066,39 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=54, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=56, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 320
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -5130,13 +13109,39 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=54, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=56, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 321
 	{
 		layerTilemaps={
 			{tilemap=12, tilemapOfsX=128, tilemapOfsY=32},
@@ -5145,13 +13150,38 @@ local auxs = {
 		size={32, 16},
 		tilePropsDataRelIndex=2,
 		zAndLayers={
-			{layer=2, sheetOffset=4, z=0},
-			{layer=1, sheetOffset=5, z=0},
-			{layer=2, sheetOffset=6, z=1},
-			{layer=1, sheetOffset=7, z=1},
-			{layer=3, sheetOffset=3, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={4, 5, 6, 7},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={8, 8, 8, 8},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={9, 9, 9, 9},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={10, 10, 10, 10},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 322
 	{
 		layerTilemaps={
 			{tilemap=12, tilemapOfsX=0, tilemapOfsY=16},
@@ -5160,13 +13190,38 @@ local auxs = {
 		size={32, 16},
 		tilePropsDataRelIndex=2,
 		zAndLayers={
-			{layer=2, sheetOffset=4, z=0},
-			{layer=1, sheetOffset=5, z=0},
-			{layer=2, sheetOffset=6, z=1},
-			{layer=1, sheetOffset=7, z=1},
-			{layer=3, sheetOffset=3, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={4, 5, 6, 7},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={8, 8, 8, 8},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={9, 9, 9, 9},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={10, 10, 10, 10},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 323
 	{
 		colorMath=8,
 		layerTilemaps={
@@ -5178,13 +13233,38 @@ local auxs = {
 		tilePropsDataRelIndex=37,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=349, z=0},
-			{layer=3, sheetOffset=353, z=0},
-			{layer=1, sheetOffset=350, z=0},
-			{layer=2, sheetOffset=351, z=1},
-			{layer=1, sheetOffset=352, z=1}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={387, 387, 387, 387},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={388, 388, 388, 388},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={389, 389, 389, 389},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={390, 390, 390, 390},
+				z=1
+			}
 		}
 	},
+	-- 324
 	{
 		colorMath=8,
 		layerTilemaps={
@@ -5196,13 +13276,38 @@ local auxs = {
 		tilePropsDataRelIndex=37,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=349, z=0},
-			{layer=3, sheetOffset=353, z=0},
-			{layer=1, sheetOffset=350, z=0},
-			{layer=2, sheetOffset=351, z=1},
-			{layer=1, sheetOffset=352, z=1}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={387, 387, 387, 387},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={388, 388, 388, 388},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={389, 389, 389, 389},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={390, 390, 390, 390},
+				z=1
+			}
 		}
 	},
+	-- 325
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=192},
@@ -5211,13 +13316,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 326
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=192},
@@ -5226,13 +13356,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 327
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=192},
@@ -5241,13 +13396,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 328
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=192},
@@ -5256,13 +13436,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 329
 	{
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=0},
@@ -5271,13 +13476,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=30,
 		zAndLayers={
-			{layer=2, sheetOffset=270, z=0},
-			{layer=1, sheetOffset=271, z=0},
-			{layer=2, sheetOffset=272, z=1},
-			{layer=1, sheetOffset=273, z=1},
-			{layer=3, sheetOffset=274, z=0}
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={308, 308, 308, 308},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={309, 309, 309, 309},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={310, 310, 310, 310},
+				z=1
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={307, 307, 307, 307},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 330
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=192},
@@ -5286,13 +13516,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 331
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=192},
@@ -5301,13 +13556,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=31,
 		zAndLayers={
-			{layer=2, sheetOffset=275, z=0},
-			{layer=1, sheetOffset=276, z=0},
-			{layer=2, sheetOffset=277, z=1},
-			{layer=1, sheetOffset=278, z=1},
-			{layer=3, sheetOffset=279, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={311, 311, 311, 311},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={312, 312, 312, 312},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 332
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -5319,13 +13599,38 @@ local auxs = {
 		tilePropsDataRelIndex=17,
 		wavyLayerFlags=4,
 		zAndLayers={
-			{layer=2, sheetOffset=116, z=0},
-			{layer=3, sheetOffset=120, z=0},
-			{layer=1, sheetOffset=117, z=0},
-			{layer=2, sheetOffset=118, z=1},
-			{layer=1, sheetOffset=119, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={170, 171, 170, 171},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={172, 172, 172, 172},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={173, 173, 173, 173},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={174, 174, 174, 174},
+				z=1
+			}
 		}
 	},
+	-- 333
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -5336,13 +13641,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=35,
 		zAndLayers={
-			{layer=2, sheetOffset=315, z=0},
-			{layer=1, sheetOffset=316, z=0},
-			{layer=2, sheetOffset=317, z=1},
-			{layer=1, sheetOffset=318, z=1},
-			{layer=3, sheetOffset=319, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={345, 346, 347, 348},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={349, 350, 351, 352},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={353, 354, 355, 356},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={357, 357, 357, 357},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={328},
+				z=0
+			}
 		}
 	},
+	-- 334
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -5355,13 +13685,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
-			{layer=2, sheetOffset=362, z=0},
-			{layer=1, sheetOffset=363, z=0},
-			{layer=2, sheetOffset=364, z=1},
-			{layer=1, sheetOffset=365, z=1},
-			{layer=3, sheetOffset=366, z=0}
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={344, 344, 344, 344},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={330, 331, 332, 333},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={334, 335, 336, 337},
+				z=1
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={338, 338, 338, 338},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 335
 	{
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=0},
@@ -5371,13 +13726,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=31,
 		zAndLayers={
-			{layer=2, sheetOffset=290, z=0},
-			{layer=1, sheetOffset=291, z=0},
-			{layer=2, sheetOffset=292, z=1},
-			{layer=1, sheetOffset=293, z=1},
-			{layer=3, sheetOffset=294, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={311, 311, 311, 311},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={312, 312, 312, 312},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 336
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -5389,13 +13769,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
-			{layer=2, sheetOffset=367, z=0},
-			{layer=1, sheetOffset=368, z=0},
-			{layer=2, sheetOffset=369, z=1},
-			{layer=1, sheetOffset=370, z=1},
-			{layer=3, sheetOffset=371, z=0}
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={402, 402, 402, 402},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={403, 403, 403, 403},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={334, 335, 336, 337},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 337
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -5406,13 +13811,38 @@ local auxs = {
 		size={16, 32},
 		tilePropsDataRelIndex=30,
 		zAndLayers={
-			{layer=2, sheetOffset=372, z=0},
-			{layer=1, sheetOffset=373, z=0},
-			{layer=2, sheetOffset=374, z=1},
-			{layer=1, sheetOffset=375, z=1},
-			{layer=3, sheetOffset=376, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={308, 308, 308, 308},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={309, 309, 309, 309},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={404, 405, 406, 407},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={307, 307, 307, 307},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={328},
+				z=0
+			}
 		}
 	},
+	-- 338
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=64, tilemapOfsY=192},
@@ -5422,13 +13852,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
-			{layer=2, sheetOffset=295, z=0},
-			{layer=1, sheetOffset=296, z=0},
-			{layer=2, sheetOffset=297, z=1},
-			{layer=1, sheetOffset=298, z=1},
-			{layer=3, sheetOffset=299, z=0}
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={329, 329, 329, 329},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={330, 331, 332, 333},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={334, 335, 336, 337},
+				z=1
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={338, 338, 338, 338},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 339
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=64, tilemapOfsY=192},
@@ -5438,13 +13893,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
-			{layer=2, sheetOffset=295, z=0},
-			{layer=1, sheetOffset=296, z=0},
-			{layer=2, sheetOffset=297, z=1},
-			{layer=1, sheetOffset=298, z=1},
-			{layer=3, sheetOffset=299, z=0}
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={329, 329, 329, 329},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={330, 331, 332, 333},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={334, 335, 336, 337},
+				z=1
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={338, 338, 338, 338},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 340
 	{
 		layerTilemaps={
 			{tilemap=16, tilemapOfsX=64, tilemapOfsY=64},
@@ -5453,13 +13933,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=5,
 		zAndLayers={
-			{layer=3, sheetOffset=218, z=0},
-			{layer=2, sheetOffset=219, z=0},
-			{layer=1, sheetOffset=220, z=0},
-			{layer=2, sheetOffset=221, z=1},
-			{layer=1, sheetOffset=222, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={259, 260, 261, 262},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={25, 25, 25, 25},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={26, 26, 26, 26},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={27, 27, 27, 27},
+				z=1
+			}
 		}
 	},
+	-- 341
 	{
 		layerTilemaps={
 			{tilemap=16, tilemapOfsX=64, tilemapOfsY=64},
@@ -5468,13 +13973,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=5,
 		zAndLayers={
-			{layer=2, sheetOffset=219, z=0},
-			{layer=1, sheetOffset=220, z=0},
-			{layer=2, sheetOffset=221, z=1},
-			{layer=1, sheetOffset=222, z=1},
-			{layer=3, sheetOffset=218, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={259, 260, 261, 262},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={25, 25, 25, 25},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={26, 26, 26, 26},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={27, 27, 27, 27},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 342
 	{
 		layerTilemaps={
 			{tilemap=16, tilemapOfsX=64, tilemapOfsY=64},
@@ -5483,13 +14013,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=5,
 		zAndLayers={
-			{layer=3, sheetOffset=218, z=0},
-			{layer=2, sheetOffset=219, z=0},
-			{layer=1, sheetOffset=220, z=0},
-			{layer=2, sheetOffset=221, z=1},
-			{layer=1, sheetOffset=222, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={259, 260, 261, 262},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={25, 25, 25, 25},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={26, 26, 26, 26},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={27, 27, 27, 27},
+				z=1
+			}
 		}
 	},
+	-- 343
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -5500,13 +14055,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=5,
 		zAndLayers={
-			{layer=2, sheetOffset=22, z=0},
-			{layer=1, sheetOffset=23, z=0},
-			{layer=2, sheetOffset=24, z=1},
-			{layer=1, sheetOffset=25, z=1},
-			{layer=3, sheetOffset=26, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={24, 24, 24, 24},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={25, 25, 25, 25},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={26, 26, 26, 26},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={27, 27, 27, 27},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=3,
+				sheetBlobIndexOffsets={113, 114, 115, 116, 113, 114, 115, 116},
+				z=0
+			}
 		}
 	},
+	-- 344
 	{
 		layerTilemaps={
 			{tilemap=16, tilemapOfsX=64, tilemapOfsY=64},
@@ -5515,13 +14096,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=5,
 		zAndLayers={
-			{layer=3, sheetOffset=218, z=0},
-			{layer=2, sheetOffset=219, z=0},
-			{layer=1, sheetOffset=220, z=0},
-			{layer=2, sheetOffset=221, z=1},
-			{layer=1, sheetOffset=222, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={259, 260, 261, 262},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={25, 25, 25, 25},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={26, 26, 26, 26},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={27, 27, 27, 27},
+				z=1
+			}
 		}
 	},
+	-- 345
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=0},
@@ -5530,13 +14136,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=111, z=0},
-			{layer=2, sheetOffset=112, z=0},
-			{layer=1, sheetOffset=113, z=0},
-			{layer=2, sheetOffset=114, z=1},
-			{layer=1, sheetOffset=115, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={158, 159, 160, 161},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={162, 163, 164, 165},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={166, 167, 168, 169},
+				z=1
+			}
 		}
 	},
+	-- 346
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=0},
@@ -5545,13 +14176,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=111, z=0},
-			{layer=2, sheetOffset=112, z=0},
-			{layer=1, sheetOffset=113, z=0},
-			{layer=2, sheetOffset=114, z=1},
-			{layer=1, sheetOffset=115, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={158, 159, 160, 161},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={162, 163, 164, 165},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={166, 167, 168, 169},
+				z=1
+			}
 		}
 	},
+	-- 347
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=0},
@@ -5560,13 +14216,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=111, z=0},
-			{layer=2, sheetOffset=112, z=0},
-			{layer=1, sheetOffset=113, z=0},
-			{layer=2, sheetOffset=114, z=1},
-			{layer=1, sheetOffset=115, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={158, 159, 160, 161},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={162, 163, 164, 165},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={166, 167, 168, 169},
+				z=1
+			}
 		}
 	},
+	-- 348
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=0},
@@ -5575,13 +14256,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 349
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=0},
@@ -5590,13 +14296,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=111, z=0},
-			{layer=2, sheetOffset=112, z=0},
-			{layer=1, sheetOffset=113, z=0},
-			{layer=2, sheetOffset=114, z=1},
-			{layer=1, sheetOffset=115, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={158, 159, 160, 161},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={162, 163, 164, 165},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={166, 167, 168, 169},
+				z=1
+			}
 		}
 	},
+	-- 350
 	{
 		layerTilemaps={
 			{tilemap=6, tilemapOfsX=0, tilemapOfsY=0},
@@ -5605,13 +14336,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=27, z=0},
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			}
 		}
 	},
+	-- 351
 	{
 		colorMath=17,
 		layerTilemaps={
@@ -5623,13 +14379,38 @@ local auxs = {
 		tilePropsDataRelIndex=40,
 		wavyLayerFlags=3,
 		zAndLayers={
-			{layer=3, sheetOffset=377, z=0},
-			{layer=2, sheetOffset=378, z=0},
-			{layer=1, sheetOffset=378, z=0},
-			{layer=2, sheetOffset=379, z=1},
-			{layer=1, sheetOffset=379, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={408},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={409, 409, 409, 409},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={409, 409, 409, 409},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			}
 		}
 	},
+	-- 352
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -5640,13 +14421,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=32,
 		zAndLayers={
-			{layer=2, sheetOffset=335, z=0},
-			{layer=1, sheetOffset=336, z=0},
-			{layer=2, sheetOffset=337, z=1},
-			{layer=1, sheetOffset=338, z=1},
-			{layer=3, sheetOffset=339, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={315, 316, 317, 318},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={319, 320, 321, 322},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={323, 324, 325, 326},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={327, 327, 327, 327},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={384},
+				z=0
+			}
 		}
 	},
+	-- 353
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -5657,13 +14463,39 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=102, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=103, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={141, 142, 143, 144},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={145, 146, 147, 148},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 354
 	{
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=0, tilemapOfsY=0},
@@ -5672,13 +14504,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=31,
 		zAndLayers={
-			{layer=2, sheetOffset=290, z=0},
-			{layer=1, sheetOffset=291, z=0},
-			{layer=2, sheetOffset=292, z=1},
-			{layer=1, sheetOffset=293, z=1},
-			{layer=3, sheetOffset=294, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={311, 311, 311, 311},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={312, 312, 312, 312},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 355
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -5689,13 +14546,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=32,
 		zAndLayers={
-			{layer=2, sheetOffset=380, z=0},
-			{layer=1, sheetOffset=381, z=0},
-			{layer=2, sheetOffset=382, z=1},
-			{layer=1, sheetOffset=383, z=1},
-			{layer=3, sheetOffset=384, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={410, 411, 412, 413},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={414, 415, 416, 417},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={418, 419, 420, 421},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={327, 327, 327, 327},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={328},
+				z=0
+			}
 		}
 	},
+	-- 356
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -5707,13 +14589,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=34,
 		zAndLayers={
-			{layer=2, sheetOffset=385, z=0},
-			{layer=1, sheetOffset=386, z=0},
-			{layer=2, sheetOffset=387, z=1},
-			{layer=1, sheetOffset=388, z=1},
-			{layer=3, sheetOffset=389, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={422, 422, 422, 422},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={423, 423, 423, 423},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={337, 337, 337, 337},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 357
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -5724,13 +14631,39 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=34,
 		zAndLayers={
-			{layer=2, sheetOffset=390, z=0},
-			{layer=1, sheetOffset=391, z=0},
-			{layer=2, sheetOffset=392, z=1},
-			{layer=1, sheetOffset=393, z=1},
-			{layer=3, sheetOffset=394, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={339, 340, 341, 342},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={343, 343, 343, 343},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={338, 338, 338, 338},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={337, 337, 337, 337},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=3,
+				sheetBlobIndexOffsets={113, 114, 115, 116, 113, 114, 115, 116},
+				z=0
+			}
 		}
 	},
+	-- 358
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -5741,13 +14674,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=395, z=0},
-			{layer=1, sheetOffset=60, z=0},
-			{layer=2, sheetOffset=396, z=1},
-			{layer=1, sheetOffset=62, z=1},
-			{layer=3, sheetOffset=63, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={141, 142, 143, 144},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={145, 146, 147, 148},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 359
 	{
 		colorMath=12,
 		layerTilemaps={
@@ -5759,13 +14717,38 @@ local auxs = {
 		size={16, 32},
 		tilePropsDataRelIndex=26,
 		zAndLayers={
-			{layer=2, sheetOffset=397, z=0},
-			{layer=1, sheetOffset=398, z=0},
-			{layer=2, sheetOffset=399, z=1},
-			{layer=1, sheetOffset=400, z=1},
-			{layer=3, sheetOffset=401, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={272, 272, 272, 272},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={273, 273, 273, 273},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={274, 274, 274, 274},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={275, 275, 275, 275},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 360
 	{
 		colorMath=12,
 		layerTilemaps={
@@ -5777,13 +14760,38 @@ local auxs = {
 		size={16, 32},
 		tilePropsDataRelIndex=26,
 		zAndLayers={
-			{layer=2, sheetOffset=397, z=0},
-			{layer=1, sheetOffset=398, z=0},
-			{layer=2, sheetOffset=399, z=1},
-			{layer=1, sheetOffset=400, z=1},
-			{layer=3, sheetOffset=401, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={272, 272, 272, 272},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={273, 273, 273, 273},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={274, 274, 274, 274},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={275, 275, 275, 275},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 361
 	{
 		colorMath=12,
 		layerTilemaps={
@@ -5795,13 +14803,38 @@ local auxs = {
 		size={16, 32},
 		tilePropsDataRelIndex=26,
 		zAndLayers={
-			{layer=2, sheetOffset=397, z=0},
-			{layer=1, sheetOffset=398, z=0},
-			{layer=2, sheetOffset=399, z=1},
-			{layer=1, sheetOffset=400, z=1},
-			{layer=3, sheetOffset=401, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={272, 272, 272, 272},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={273, 273, 273, 273},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={274, 274, 274, 274},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={275, 275, 275, 275},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 362
 	{
 		colorMath=12,
 		layerTilemaps={
@@ -5813,13 +14846,38 @@ local auxs = {
 		size={16, 32},
 		tilePropsDataRelIndex=26,
 		zAndLayers={
-			{layer=2, sheetOffset=397, z=0},
-			{layer=1, sheetOffset=398, z=0},
-			{layer=2, sheetOffset=399, z=1},
-			{layer=1, sheetOffset=400, z=1},
-			{layer=3, sheetOffset=401, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={272, 272, 272, 272},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={273, 273, 273, 273},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={274, 274, 274, 274},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={275, 275, 275, 275},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 363
 	{
 		colorMath=12,
 		layerTilemaps={
@@ -5831,13 +14889,38 @@ local auxs = {
 		size={16, 32},
 		tilePropsDataRelIndex=26,
 		zAndLayers={
-			{layer=2, sheetOffset=397, z=0},
-			{layer=1, sheetOffset=398, z=0},
-			{layer=2, sheetOffset=399, z=1},
-			{layer=1, sheetOffset=400, z=1},
-			{layer=3, sheetOffset=401, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={272, 272, 272, 272},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={273, 273, 273, 273},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={274, 274, 274, 274},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={275, 275, 275, 275},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 364
 	{
 		colorMath=12,
 		layerTilemaps={
@@ -5849,13 +14932,38 @@ local auxs = {
 		size={16, 32},
 		tilePropsDataRelIndex=26,
 		zAndLayers={
-			{layer=2, sheetOffset=397, z=0},
-			{layer=1, sheetOffset=398, z=0},
-			{layer=2, sheetOffset=399, z=1},
-			{layer=1, sheetOffset=400, z=1},
-			{layer=3, sheetOffset=401, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={272, 272, 272, 272},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={273, 273, 273, 273},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={274, 274, 274, 274},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={275, 275, 275, 275},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 365
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=16, tilemapOfsY=48},
@@ -5864,13 +14972,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 366
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=48, tilemapOfsY=48},
@@ -5879,13 +15012,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 367
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=16, tilemapOfsY=48},
@@ -5894,13 +15052,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 368
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=16, tilemapOfsY=48},
@@ -5909,13 +15092,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 369
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=16, tilemapOfsY=48},
@@ -5924,13 +15132,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 370
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=16, tilemapOfsY=48},
@@ -5939,13 +15172,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 371
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -5956,13 +15214,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=19,
 		zAndLayers={
-			{layer=2, sheetOffset=140, z=0},
-			{layer=1, sheetOffset=140, z=0},
-			{layer=2, sheetOffset=141, z=1},
-			{layer=1, sheetOffset=141, z=1},
-			{layer=3, sheetOffset=142, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 372
 	{
 		layerTilemaps={
 			{tilemap=21, tilemapOfsX=64, tilemapOfsY=192},
@@ -5972,13 +15255,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=402, z=0},
-			{layer=1, sheetOffset=403, z=0},
-			{layer=2, sheetOffset=404, z=1},
-			{layer=1, sheetOffset=405, z=1},
-			{layer=3, sheetOffset=406, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={181, 181, 181, 181},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={179, 179, 179, 179},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={182, 182, 182, 182},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={183, 183, 183, 183},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 373
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -5991,13 +15299,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=407, z=0},
-			{layer=3, sheetOffset=411, z=0},
-			{layer=1, sheetOffset=408, z=0},
-			{layer=2, sheetOffset=409, z=1},
-			{layer=1, sheetOffset=410, z=1}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={241, 241, 241, 241},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={242},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={150, 151, 152, 153},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={255, 256, 257, 258},
+				z=1
+			}
 		}
 	},
+	-- 374
 	{
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=96, tilemapOfsY=224},
@@ -6007,13 +15340,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=107, z=0},
-			{layer=1, sheetOffset=108, z=0},
-			{layer=2, sheetOffset=109, z=1},
-			{layer=1, sheetOffset=110, z=1},
-			{layer=3, sheetOffset=106, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={149, 149, 149, 149},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={150, 151, 152, 153},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={154, 155, 156, 157},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 375
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -6024,13 +15382,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=19,
 		zAndLayers={
-			{layer=2, sheetOffset=140, z=0},
-			{layer=1, sheetOffset=140, z=0},
-			{layer=2, sheetOffset=141, z=1},
-			{layer=1, sheetOffset=141, z=1},
-			{layer=3, sheetOffset=142, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={184, 184, 184, 184},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={185, 185, 185, 185},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 376
 	{
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=64},
@@ -6040,13 +15423,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=41,
 		zAndLayers={
-			{layer=2, sheetOffset=412, z=0},
-			{layer=1, sheetOffset=413, z=0},
-			{layer=2, sheetOffset=414, z=1},
-			{layer=1, sheetOffset=415, z=1},
-			{layer=3, sheetOffset=416, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={424, 425, 426, 427},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={428, 428, 428, 428},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={429, 429, 429, 429},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 377
 	{
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=128, tilemapOfsY=224},
@@ -6055,13 +15463,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=29,
 		zAndLayers={
-			{layer=2, sheetOffset=260, z=0},
-			{layer=1, sheetOffset=261, z=0},
-			{layer=2, sheetOffset=262, z=1},
-			{layer=1, sheetOffset=263, z=1},
-			{layer=3, sheetOffset=264, z=0}
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={300, 300, 300, 300},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={301, 301, 301, 301},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={302, 302, 302, 302},
+				z=1
+			},
+			{
+				animSpeed=2304,
+				layer=1,
+				sheetBlobIndexOffsets={303, 303, 303, 303},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 378
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=0, tilemapOfsY=128},
@@ -6070,13 +15503,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 379
 	{
 		layerTilemaps={
 			{tilemap=17, tilemapOfsX=0, tilemapOfsY=128},
@@ -6085,13 +15543,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=2, sheetOffset=28, z=0},
-			{layer=1, sheetOffset=29, z=0},
-			{layer=2, sheetOffset=30, z=1},
-			{layer=1, sheetOffset=31, z=1},
-			{layer=3, sheetOffset=27, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={30, 31, 32, 33},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={34, 34, 34, 34},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={35, 35, 35, 35},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 380
 	{
 		layerTilemaps={
 			[2]={tilemap=19, tilemapOfsX=0, tilemapOfsY=128}
@@ -6099,13 +15582,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=41,
 		zAndLayers={
-			{layer=2, sheetOffset=412, z=0},
-			{layer=1, sheetOffset=413, z=0},
-			{layer=2, sheetOffset=414, z=1},
-			{layer=1, sheetOffset=415, z=1},
-			{layer=3, sheetOffset=416, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={424, 425, 426, 427},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={428, 428, 428, 428},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={429, 429, 429, 429},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 381
 	{
 		layerTilemaps={
 			{tilemap=9, tilemapOfsX=64, tilemapOfsY=64},
@@ -6114,13 +15622,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=2, sheetOffset=131, z=0},
-			{layer=1, sheetOffset=131, z=0},
-			{layer=2, sheetOffset=133, z=1},
-			{layer=1, sheetOffset=133, z=1},
-			{layer=3, sheetOffset=134, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={179, 179, 179, 179},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={179, 179, 179, 179},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={180, 180, 180, 180},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={180, 180, 180, 180},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 382
 	{
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=128},
@@ -6130,13 +15663,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=417, z=0},
-			{layer=1, sheetOffset=60, z=0},
-			{layer=2, sheetOffset=418, z=1},
-			{layer=1, sheetOffset=62, z=1},
-			{layer=3, sheetOffset=63, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={385, 385, 385, 385},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={386, 386, 386, 386},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 383
 	{
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=128},
@@ -6146,13 +15704,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=417, z=0},
-			{layer=1, sheetOffset=60, z=0},
-			{layer=2, sheetOffset=418, z=1},
-			{layer=1, sheetOffset=62, z=1},
-			{layer=3, sheetOffset=63, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={385, 385, 385, 385},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={386, 386, 386, 386},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 384
 	{
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=128},
@@ -6162,13 +15745,39 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=419, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=420, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={385, 385, 385, 385},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={386, 386, 386, 386},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 385
 	{
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=128},
@@ -6178,13 +15787,39 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=419, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=420, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={385, 385, 385, 385},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={386, 386, 386, 386},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={85, 86, 85, 86, 85, 86, 85, 86},
+				z=0
+			}
 		}
 	},
+	-- 386
 	{
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=128},
@@ -6193,13 +15828,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=417, z=0},
-			{layer=1, sheetOffset=60, z=0},
-			{layer=2, sheetOffset=418, z=1},
-			{layer=1, sheetOffset=62, z=1},
-			{layer=3, sheetOffset=63, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={385, 385, 385, 385},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={386, 386, 386, 386},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 387
 	{
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=128},
@@ -6209,13 +15869,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=417, z=0},
-			{layer=1, sheetOffset=60, z=0},
-			{layer=2, sheetOffset=418, z=1},
-			{layer=1, sheetOffset=62, z=1},
-			{layer=3, sheetOffset=63, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={385, 385, 385, 385},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={386, 386, 386, 386},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 388
 	{
 		layerTilemaps={
 			{tilemap=19, tilemapOfsX=128, tilemapOfsY=128},
@@ -6225,13 +15910,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=417, z=0},
-			{layer=1, sheetOffset=60, z=0},
-			{layer=2, sheetOffset=418, z=1},
-			{layer=1, sheetOffset=62, z=1},
-			{layer=3, sheetOffset=63, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={385, 385, 385, 385},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={386, 386, 386, 386},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 389
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -6243,13 +15953,38 @@ local auxs = {
 		size={16, 32},
 		tilePropsDataRelIndex=20,
 		zAndLayers={
-			{layer=2, sheetOffset=421, z=0},
-			{layer=1, sheetOffset=422, z=0},
-			{layer=2, sheetOffset=423, z=1},
-			{layer=1, sheetOffset=424, z=1},
-			{layer=3, sheetOffset=425, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={430, 431, 432, 433},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={252, 252, 252, 252},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={253, 253, 253, 253},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={254, 254, 254, 254},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 390
 	{
 		layerTilemaps={
 			{tilemap=4, tilemapOfsX=192, tilemapOfsY=224},
@@ -6258,13 +15993,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=21,
 		zAndLayers={
-			{layer=3, sheetOffset=426, z=0},
-			{layer=2, sheetOffset=427, z=0},
-			{layer=1, sheetOffset=427, z=0},
-			{layer=2, sheetOffset=428, z=1},
-			{layer=1, sheetOffset=428, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={196, 197, 198, 199},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={196, 197, 198, 199},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={200, 200, 200, 200},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={200, 200, 200, 200},
+				z=1
+			}
 		}
 	},
+	-- 391
 	{
 		layerTilemaps={
 			{tilemap=18, tilemapOfsX=224, tilemapOfsY=0},
@@ -6274,13 +16034,38 @@ local auxs = {
 		size={16, 32},
 		tilePropsDataRelIndex=42,
 		zAndLayers={
-			{layer=2, sheetOffset=429, z=0},
-			{layer=1, sheetOffset=430, z=0},
-			{layer=2, sheetOffset=431, z=1},
-			{layer=1, sheetOffset=432, z=1},
-			{layer=3, sheetOffset=433, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={434, 434, 434, 434},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={435, 435, 435, 435},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={436, 436, 436, 436},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={437, 437, 437, 437},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 392
 	{
 		colorMath=13,
 		layerTilemaps={
@@ -6291,13 +16076,38 @@ local auxs = {
 		size={32, 64},
 		tilePropsDataRelIndex=12,
 		zAndLayers={
-			{layer=2, sheetOffset=434, z=0},
-			{layer=1, sheetOffset=435, z=0},
-			{layer=2, sheetOffset=436, z=1},
-			{layer=1, sheetOffset=437, z=1},
-			{layer=3, sheetOffset=438, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={95, 95, 95, 95},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={96, 96, 96, 96},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={97, 98, 99, 100},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={101, 102, 103, 104},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			}
 		}
 	},
+	-- 393
 	{
 		colorMath=12,
 		layerTilemaps={
@@ -6309,13 +16119,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=41,
 		zAndLayers={
-			{layer=3, sheetOffset=416, z=0},
-			{layer=2, sheetOffset=413, z=0},
-			{layer=1, sheetOffset=413, z=0},
-			{layer=2, sheetOffset=415, z=1},
-			{layer=1, sheetOffset=415, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={428, 428, 428, 428},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={428, 428, 428, 428},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={429, 429, 429, 429},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={429, 429, 429, 429},
+				z=1
+			}
 		}
 	},
+	-- 394
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -6327,13 +16162,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=41,
 		zAndLayers={
-			{layer=2, sheetOffset=412, z=0},
-			{layer=3, sheetOffset=416, z=0},
-			{layer=1, sheetOffset=413, z=0},
-			{layer=2, sheetOffset=414, z=1},
-			{layer=1, sheetOffset=415, z=1}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={424, 425, 426, 427},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={23},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={428, 428, 428, 428},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={13, 13, 13, 13},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={429, 429, 429, 429},
+				z=1
+			}
 		}
 	},
+	-- 395
 	{
 		layerTilemaps={
 			{tilemap=18, tilemapOfsX=192, tilemapOfsY=0},
@@ -6342,13 +16202,38 @@ local auxs = {
 		size={16, 32},
 		tilePropsDataRelIndex=20,
 		zAndLayers={
-			{layer=3, sheetOffset=439, z=0},
-			{layer=2, sheetOffset=440, z=0},
-			{layer=1, sheetOffset=441, z=0},
-			{layer=2, sheetOffset=442, z=1},
-			{layer=1, sheetOffset=443, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={438, 439, 440, 441},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={176, 176, 176, 176},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={177, 177, 177, 177},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={178, 178, 178, 178},
+				z=1
+			}
 		}
 	},
+	-- 396
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=80, tilemapOfsY=48},
@@ -6357,13 +16242,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=5,
 		zAndLayers={
-			{layer=3, sheetOffset=218, z=0},
-			{layer=2, sheetOffset=219, z=0},
-			{layer=1, sheetOffset=220, z=0},
-			{layer=2, sheetOffset=221, z=1},
-			{layer=1, sheetOffset=222, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={259, 260, 261, 262},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={25, 25, 25, 25},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={26, 26, 26, 26},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={27, 27, 27, 27},
+				z=1
+			}
 		}
 	},
+	-- 397
 	{
 		layerTilemaps={
 			{tilemap=8, tilemapOfsX=0, tilemapOfsY=192},
@@ -6372,13 +16282,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=6,
 		zAndLayers={
-			{layer=3, sheetOffset=111, z=0},
-			{layer=2, sheetOffset=112, z=0},
-			{layer=1, sheetOffset=113, z=0},
-			{layer=2, sheetOffset=114, z=1},
-			{layer=1, sheetOffset=115, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={29, 29, 29, 29},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={158, 159, 160, 161},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={162, 163, 164, 165},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={166, 167, 168, 169},
+				z=1
+			}
 		}
 	},
+	-- 398
 	{
 		colorMath=14,
 		layerTilemaps={
@@ -6390,13 +16325,39 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=43,
 		zAndLayers={
-			{layer=2, sheetOffset=444, z=0},
-			{layer=1, sheetOffset=444, z=0},
-			{layer=2, sheetOffset=445, z=1},
-			{layer=1, sheetOffset=445, z=1},
-			{layer=3, sheetOffset=446, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={442, 442, 442, 442},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={442, 442, 442, 442},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={443, 443, 443, 443},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={443, 443, 443, 443},
+				z=1
+			},
+			{
+				animSpeed=64,
+				layer=3,
+				sheetBlobIndexOffsets={444, 445, 446, 447, 448, 449, 450, 451},
+				z=0
+			}
 		}
 	},
+	-- 399
 	{
 		layerTilemaps={
 			{tilemap=18, tilemapOfsX=0, tilemapOfsY=32},
@@ -6406,13 +16367,38 @@ local auxs = {
 		size={16, 32},
 		tilePropsDataRelIndex=16,
 		zAndLayers={
-			{layer=3, sheetOffset=447, z=0},
-			{layer=2, sheetOffset=448, z=0},
-			{layer=1, sheetOffset=448, z=0},
-			{layer=2, sheetOffset=449, z=1},
-			{layer=1, sheetOffset=449, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={452, 452, 452, 452},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={452, 452, 452, 452},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={182, 182, 182, 182},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={182, 182, 182, 182},
+				z=1
+			}
 		}
 	},
+	-- 400
 	{
 		colorMath=7,
 		layerTilemaps={
@@ -6424,13 +16410,39 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=43,
 		zAndLayers={
-			{layer=2, sheetOffset=444, z=0},
-			{layer=1, sheetOffset=444, z=0},
-			{layer=2, sheetOffset=445, z=1},
-			{layer=1, sheetOffset=445, z=1},
-			{layer=3, sheetOffset=446, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={442, 442, 442, 442},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={442, 442, 442, 442},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={443, 443, 443, 443},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={443, 443, 443, 443},
+				z=1
+			},
+			{
+				animSpeed=64,
+				layer=3,
+				sheetBlobIndexOffsets={444, 445, 446, 447, 448, 449, 450, 451},
+				z=0
+			}
 		}
 	},
+	-- 401
 	{
 		layerTilemaps={
 			{tilemap=22, tilemapOfsX=192, tilemapOfsY=0},
@@ -6439,13 +16451,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=417, z=0},
-			{layer=1, sheetOffset=60, z=0},
-			{layer=2, sheetOffset=418, z=1},
-			{layer=1, sheetOffset=62, z=1},
-			{layer=3, sheetOffset=63, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={385, 385, 385, 385},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={386, 386, 386, 386},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 402
 	{
 		layerTilemaps={
 			{tilemap=22, tilemapOfsX=192, tilemapOfsY=0},
@@ -6454,13 +16491,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=3, sheetOffset=63, z=0},
-			{layer=2, sheetOffset=417, z=0},
-			{layer=1, sheetOffset=60, z=0},
-			{layer=2, sheetOffset=418, z=1},
-			{layer=1, sheetOffset=62, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={385, 385, 385, 385},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={386, 386, 386, 386},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			}
 		}
 	},
+	-- 403
 	{
 		colorMath=8,
 		layerTilemaps={
@@ -6471,13 +16533,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=43,
 		zAndLayers={
-			{layer=2, sheetOffset=444, z=0},
-			{layer=3, sheetOffset=446, z=0},
-			{layer=1, sheetOffset=444, z=0},
-			{layer=2, sheetOffset=445, z=1},
-			{layer=1, sheetOffset=445, z=1}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={442, 442, 442, 442},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={453},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={442, 442, 442, 442},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={443, 443, 443, 443},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={443, 443, 443, 443},
+				z=1
+			}
 		}
 	},
+	-- 404
 	{
 		layerTilemaps={
 			{tilemap=23, tilemapOfsX=0, tilemapOfsY=0},
@@ -6486,13 +16573,39 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=450, z=0},
-			{layer=1, sheetOffset=345, z=0},
-			{layer=2, sheetOffset=451, z=1},
-			{layer=1, sheetOffset=347, z=1},
-			{layer=3, sheetOffset=348, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=3,
+				sheetBlobIndexOffsets={454, 455, 454, 455, 454, 455, 454, 455},
+				z=0
+			}
 		}
 	},
+	-- 405
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -6502,13 +16615,38 @@ local auxs = {
 		size={32, 32},
 		tilePropsDataRelIndex=10,
 		zAndLayers={
-			{layer=2, sheetOffset=54, z=0},
-			{layer=1, sheetOffset=55, z=0},
-			{layer=2, sheetOffset=56, z=1},
-			{layer=1, sheetOffset=57, z=1},
-			{layer=3, sheetOffset=58, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={75, 75, 75, 75},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={76, 77, 78, 79},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={80, 81, 82, 83},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={84, 84, 84, 84},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={195},
+				z=0
+			}
 		}
 	},
+	-- 406
 	{
 		layerTilemaps={
 			{tilemap=22, tilemapOfsX=64, tilemapOfsY=64},
@@ -6517,13 +16655,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=15,
 		zAndLayers={
-			{layer=2, sheetOffset=92, z=0},
-			{layer=1, sheetOffset=93, z=0},
-			{layer=2, sheetOffset=94, z=1},
-			{layer=1, sheetOffset=95, z=1},
-			{layer=3, sheetOffset=96, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={132, 132, 132, 132},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={133, 133, 133, 133},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 407
 	{
 		layerTilemaps={
 			{tilemap=14, tilemapOfsX=32, tilemapOfsY=128},
@@ -6532,13 +16695,38 @@ local auxs = {
 		size={32, 64},
 		tilePropsDataRelIndex=23,
 		zAndLayers={
-			{layer=2, sheetOffset=167, z=0},
-			{layer=1, sheetOffset=168, z=0},
-			{layer=2, sheetOffset=169, z=1},
-			{layer=1, sheetOffset=170, z=1},
-			{layer=3, sheetOffset=171, z=0}
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={223, 224, 223, 224},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={225, 226, 227, 228},
+				z=0
+			},
+			{
+				animSpeed=512,
+				layer=2,
+				sheetBlobIndexOffsets={229, 230, 231, 232},
+				z=1
+			},
+			{
+				animSpeed=512,
+				layer=1,
+				sheetBlobIndexOffsets={233, 234, 235, 236},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 408
 	{
 		layerTilemaps={
 			{tilemap=22, tilemapOfsX=64, tilemapOfsY=64},
@@ -6547,13 +16735,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=15,
 		zAndLayers={
-			{layer=2, sheetOffset=92, z=0},
-			{layer=1, sheetOffset=93, z=0},
-			{layer=2, sheetOffset=94, z=1},
-			{layer=1, sheetOffset=95, z=1},
-			{layer=3, sheetOffset=96, z=0}
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={132, 132, 132, 132},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={133, 133, 133, 133},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=1
+			},
+			{
+				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 409
 	{
 		layerTilemaps={
 			{tilemap=3, tilemapOfsX=160, tilemapOfsY=48},
@@ -6562,13 +16775,38 @@ local auxs = {
 		size={16, 16},
 		tilePropsDataRelIndex=35,
 		zAndLayers={
-			{layer=2, sheetOffset=315, z=0},
-			{layer=1, sheetOffset=316, z=0},
-			{layer=2, sheetOffset=317, z=1},
-			{layer=1, sheetOffset=318, z=1},
-			{layer=3, sheetOffset=319, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={345, 346, 347, 348},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={349, 350, 351, 352},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={353, 354, 355, 356},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={357, 357, 357, 357},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={328},
+				z=0
+			}
 		}
 	},
+	-- 410
 	{
 		colorMath=1,
 		layerTilemaps={
@@ -6579,13 +16817,38 @@ local auxs = {
 		size={64, 64},
 		tilePropsDataRelIndex=35,
 		zAndLayers={
-			{layer=2, sheetOffset=315, z=0},
-			{layer=1, sheetOffset=316, z=0},
-			{layer=2, sheetOffset=317, z=1},
-			{layer=1, sheetOffset=318, z=1},
-			{layer=3, sheetOffset=319, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={345, 346, 347, 348},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={349, 350, 351, 352},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={353, 354, 355, 356},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={357, 357, 357, 357},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={328},
+				z=0
+			}
 		}
 	},
+	-- 411
 	{
 		colorMath=5,
 		layerTilemaps={
@@ -6596,13 +16859,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=33,
 		zAndLayers={
-			{layer=2, sheetOffset=452, z=0},
-			{layer=1, sheetOffset=453, z=0},
-			{layer=2, sheetOffset=454, z=1},
-			{layer=1, sheetOffset=455, z=1},
-			{layer=3, sheetOffset=456, z=0}
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={329, 329, 329, 329},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={330, 331, 332, 333},
+				z=0
+			},
+			{
+				animSpeed=6180,
+				layer=2,
+				sheetBlobIndexOffsets={334, 335, 336, 337},
+				z=1
+			},
+			{
+				animSpeed=6180,
+				layer=1,
+				sheetBlobIndexOffsets={338, 338, 338, 338},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 412
 	{
 		layerTilemaps={
 			{tilemap=15, tilemapOfsX=0, tilemapOfsY=0},
@@ -6611,13 +16899,38 @@ local auxs = {
 		size={128, 64},
 		tilePropsDataRelIndex=31,
 		zAndLayers={
-			{layer=2, sheetOffset=290, z=0},
-			{layer=1, sheetOffset=291, z=0},
-			{layer=2, sheetOffset=292, z=1},
-			{layer=1, sheetOffset=293, z=1},
-			{layer=3, sheetOffset=294, z=0}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={311, 311, 311, 311},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={312, 312, 312, 312},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
+				z=1
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			}
 		}
 	},
+	-- 413
 	{
 		layerTilemaps={
 			{tilemap=7, tilemapOfsX=192, tilemapOfsY=64},
@@ -6626,13 +16939,38 @@ local auxs = {
 		size={64, 32},
 		tilePropsDataRelIndex=14,
 		zAndLayers={
-			{layer=3, sheetOffset=83, z=0},
-			{layer=2, sheetOffset=84, z=0},
-			{layer=1, sheetOffset=85, z=0},
-			{layer=2, sheetOffset=86, z=1},
-			{layer=1, sheetOffset=87, z=1}
+			{
+				layer=3,
+				sheetBlobIndexOffsets={3},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={125, 125, 125, 125},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={126, 127, 128, 129},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={130, 130, 130, 130},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={131, 131, 131, 131},
+				z=1
+			}
 		}
 	},
+	-- 414
 	{
 		colorMath=4,
 		layerTilemaps={
@@ -6642,13 +16980,37 @@ local auxs = {
 		size={16, 32},
 		tilePropsDataRelIndex=18,
 		zAndLayers={
-			{layer=2, sheetOffset=121, z=0},
-			{layer=3, sheetOffset=26, z=0},
-			{layer=1, sheetOffset=122, z=0},
-			{layer=2, sheetOffset=123, z=1},
-			{layer=1, sheetOffset=124, z=1}
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={175, 175, 175, 175},
+				z=0
+			},
+			{
+				layer=3,
+				sheetBlobIndexOffsets={28},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={176, 176, 176, 176},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={177, 177, 177, 177},
+				z=1
+			},
+			{
+				animSpeed=1024,
+				layer=1,
+				sheetBlobIndexOffsets={178, 178, 178, 178},
+				z=1
+			}
 		}
-	}
+	},
 }
 
 for _,aux in ipairs(auxs) do
