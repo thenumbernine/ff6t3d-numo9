@@ -155,26 +155,18 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	-- identifier for sheet cache
 	local gfxLayer3Index = map.gfxLayer3
 
-	mapAuxInfo[1+mapIndex] = {}
+	local thisMapAuxInfo = {}
+	mapAuxInfo[1+mapIndex] = thisMapAuxInfo
 
 	-- here for now, but later I'll move it to scripts/build-stages (along with the rest of the layers)
 	if map.paletteAnimation ~= 0 then
-		mapAuxInfo[1+mapIndex].palAnim = map.paletteAnimation
+		thisMapAuxInfo.palAnim = map.paletteAnimation
 	end
 	if map.scroll ~= 0 then
-		mapAuxInfo[1+mapIndex].scroll = map.scroll
+		thisMapAuxInfo.scroll = map.scroll
 	end
 	if map.colorMath ~= 0 then
-		mapAuxInfo[1+mapIndex].colorMath = map.colorMath
-	end
-
-	-- reverse bit-order because why did they ordere it 3-2-1?
-	local wavyLayerFlags =
-		map.wavyLayer1
-		| (map.wavyLayer2 << 1)
-		| (map.wavyLayer3 << 2)
-	if wavyLayerFlags ~= 0 then
-		mapAuxInfo[1+mapIndex].wavyLayerFlags = wavyLayerFlags
+		thisMapAuxInfo.colorMath = map.colorMath
 	end
 
 	local zAndLayers =
@@ -184,7 +176,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 		-- keep orig
 		or mapInfo!.zAndLayers
 
-	mapAuxInfo[1+mapIndex].zAndLayers = table()	-- z and layers info
+	thisMapAuxInfo.zAndLayers = table()	-- z and layers info
 
 	-- unique identifier for the tilesheet
 	for _,zAndLayer in ipairs(zAndLayers) do
@@ -390,7 +382,7 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 	..' ... got sheet '..tolua(sheetBlobIndexOffsets))
 --]]
 
-		mapAuxInfo[1+mapIndex].zAndLayers:insert{
+		thisMapAuxInfo.zAndLayers:insert{
 			animSpeed = animSpeed,
 			z = zIndex,
 			layer = layerIndex,
@@ -401,7 +393,7 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 	local layer1size = mapInfo!.layerSizes![1]
 	local size = vec3i(layer1size.x, layer1size.y, #zAndLayers)
 
-	mapAuxInfo[1+mapIndex].size = {size.x, size.y}
+	thisMapAuxInfo.size = {size.x, size.y}
 
 	-- TODO TODO TODO note to self ... should I bake in the odd number map-palette paletteOffset=128 into the tilemaps?
 	-- output tilemap stuff
@@ -423,12 +415,16 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 			dataBlobForTileProps[tilePropsKey] = tilePropsDataIndex
 			dataIndex += 1
 		end
-		mapAuxInfo[1+mapIndex].tilePropsDataRelIndex = tilePropsDataIndex - baseDataIndex
+		thisMapAuxInfo.tilePropsDataRelIndex = tilePropsDataIndex - baseDataIndex
 	end
 
-	-- if mapInfo.size is 0,0 then it's wrapping
+	-- if map.size is 0,0 then it's wrapping
+	--if map.size.x == 0 then thisMapAuxInfo.wrapX = true end
+	--if map.size.y == 0 then thisMapAuxInfo.wrapY = true end
+	thisMapAuxInfo.origSize = {map.size.x, map.size.y}
 
-	mapAuxInfo[1+mapIndex].layerTilemaps = table()
+	thisMapAuxInfo.layers = table()
+
 	for layerIndex=1,3 do
 		local layout = mapInfo.layouts[layerIndex]
 		local layoutData = layout and layout.data
@@ -483,7 +479,17 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 				mapRegionPerLayout[layoutKey] = layoutTilemapEntry
 			end
 
-			mapAuxInfo[1+mapIndex].layerTilemaps[layerIndex] = table.union({}, layoutTilemapEntry)
+			local layerInfo = table.union({}, layoutTilemapEntry)
+			thisMapAuxInfo.layers[layerIndex] = layerInfo
+
+			if map['wavyLayer'..layerIndex] ~= 0 then
+				layerInfo.wavy = true
+			end
+
+			local srcSize = mapInfo.layerSizes[layerIndex]
+			if srcSize then
+				layerInfo.size = {srcSize.x, srcSize.y}
+			end
 		end
 	end
 
@@ -517,7 +523,7 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 		or map.colorMath == 8
 		or map.colorMath == 15
 	) then
-		local zAndLayers = mapAuxInfo[1+mapIndex].zAndLayers
+		local zAndLayers = thisMapAuxInfo.zAndLayers
 		local layer3 = table.remove(zAndLayers)
 		table.insert(zAndLayers, 2, layer3)
 	end

@@ -1464,7 +1464,7 @@ loadStage = |index|do
 
 				-- so the layout data is a lookup per-tile into the tileprops, which is a uint16 of flags
 				local aux = stage.aux
-				local layerInfo = aux.layerTilemaps[1]
+				local layerInfo = aux.layers[1]
 				local tile55 = tget(layerInfo.tilemap, x + layerInfo.tilemapOfsX, y + layerInfo.tilemapOfsY)
 				local tileIndex = ((tile55 >> 1) & 0xf) | ((tile55 >> 2) & 0xf0)
 

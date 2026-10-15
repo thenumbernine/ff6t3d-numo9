@@ -157,7 +157,7 @@ AutogenStage.draw = |:, client|do
 		local numAnimFrames = #sheetBlobIndexOffsets
 		if numAnimFrames > 0 then
 			local layer = zAndLayer.layer
-			local tilemapInfo = aux.layerTilemaps[layer]
+			local tilemapInfo = aux.layers[layer]
 			if tilemapInfo then
 				local tilemapIndexOffset = 0
 				if layer == 3 then
@@ -253,7 +253,7 @@ AutogenStage.getTileProps = |:, layer, x, y|do
 	if not aux.tilePropsDataRelIndex then return end	-- serpent trench doesn't have
 	local tilePropsDataBlobIndex = aux.tilePropsDataRelIndex + tilePropsDataBlobBaseIndex
 --assert.eq(bloblen('data', tilePropsDataBlobIndex), 512)
-	local layerInfo = aux.layerTilemaps[layer]
+	local layerInfo = aux.layers[layer]
 	if not layerInfo then return end
 
 	local tx = x  + layerInfo.tilemapOfsX

@@ -1062,8 +1062,8 @@ end
 			end
 		end
 
-		if newStage.aux and newStage.aux.layerTilemaps then
-			for _,tilemapInfo in ipairs(newStage.aux.layerTilemaps) do
+		if newStage.aux and newStage.aux.layers then
+			for _,tilemapInfo in ipairs(newStage.aux.layers) do
 				reset('tilemap', tilemapInfo.tilemap)
 			end
 		end
