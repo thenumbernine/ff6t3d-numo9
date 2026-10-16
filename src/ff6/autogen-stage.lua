@@ -13,6 +13,14 @@ local tilePropsDataBlobBaseIndex = dataBlobIndexForName!['generated world 0 tile
 local paletteDynamicBlobIndex = paletteBlobIndexForName.map_dynamic
 
 
+--[[
+aux:
+.size is size of all tilemaps.
+	it is taken from the vanilla layer1 size
+.origSize is the vanilla map size, where 0 entries means it wraps
+then each .layers own .size is taken from the vanilla layer size (such that .size should always match .layers[1].size)
+--]]
+
 local AutogenStage = Stage:subclass()
 
 AutogenStage.initData = |:, args|do
@@ -139,10 +147,10 @@ AutogenStage.draw = |:, client|do
 	and lower-right is 135, 58.5
 	--]]
 	local radius = 18
-	local tminx = (viewX - radius) / sizeX
-	local tminy = (viewY - radius) / sizeY
-	local tmaxx = (viewX + radius) / sizeX
-	local tmaxy = (viewY + radius) / sizeY
+	local tminBaseX = (viewX - radius) / sizeX
+	local tminBaseY = (viewY - radius) / sizeY
+	local tmaxBaseX = (viewX + radius) / sizeX
+	local tmaxBaseY = (viewY + radius) / sizeY
 
 	-- TODO only wrap for some stages ... world, serpent trench, lete river, leaving figaro castle on chocobo, etc
 
@@ -186,13 +194,30 @@ AutogenStage.draw = |:, client|do
 					end
 				end
 
+				local tminx, tminy, tmaxx, tmaxy
+				if aux.origSize[1] == 0 then
+					tminx, tmaxx = tminBaseX, tmaxBaseX
+				else
+					tminx, tmaxx = 0, 0
+				end
+				if aux.origSize[2] == 0 then
+					tminy, tmaxy = tminBaseY, tmaxBaseY
+				else
+					tminy, tmaxy = 0, 0
+				end
+
+				tminx -= scrollX
+				tminy -= scrollY
+				tmaxx -= scrollX
+				tmaxy -= scrollY
+
 				local sheetIndex = sheetBlobIndexOffsets[(self.animFrameIndex % numAnimFrames) + 1] + baseSheetIndex
 				for ty=math.floor(tminy),math.ceil(tmaxy) do
 					for tx=math.floor(tminx),math.ceil(tmaxx) do
 						matpush()
 						mattrans(
 							(tx + scrollX) * sizeX,
-							(ty + scrollY) * sizeY,
+							(ty + scrollY + 1) * sizeY,
 							self.zOffset + (i-1) * self.zScale
 						)
 						matscale(1/16, -1/16, 1/16)
