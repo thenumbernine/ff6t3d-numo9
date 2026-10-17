@@ -235,12 +235,11 @@ print('load found & running '..startFuncName)
 		gameState.airship.hidden = true	-- hide until we land again
 		-- wait we do need AirshipDeck when we usually get in an airship...
 		-- but we need BlackjackGround for cutscenes like after thamasa
-		--eventEnv.run(events!.AirshipDeck)
 		-- even if we do walk into the airship, the flags are still set so that it thinks it's immediately flying
 		if gameState.mapFlagGet'inWoR' then
-			eventEnv.run(events!.AirshipDeck)
+			eventEnv.run'AirshipDeck'
 		else
-			eventEnv.run(events!.BlackjackGround)
+			eventEnv.run'BlackjackGround'
 		end
 	end
 

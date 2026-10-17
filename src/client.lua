@@ -626,7 +626,15 @@ Client.update = |:|do
 
 				-- position the airship wherever the leader is
 				gameState.airship.hidden = false
-				gameState.airship:moveToStage(ent.stage, ent.standPos)
+				gameState.airship:moveToStage(stage, ent.standPos)
+
+				-- see if we are landing on anything
+				local tileProps = stage.getTileProps and stage:getTileProps(1, ent.standPos.x, ent.standPos.y)
+				if 0 ~= 0x4000 & tileProps then
+					eventEnv.run'EnterPhoenixCave'
+				elseif 0 ~= 0x8000 & tileProps then
+					eventEnv.run'EnterKefkasTower'
+				end
 			end
 		end
 	elseif vehicle == 'chocobo' then	-- or should I let chocobos jump?
