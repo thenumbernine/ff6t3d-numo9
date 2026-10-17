@@ -404,12 +404,12 @@ require 'ff6.event.64'(env)		-- Figaro Castle: Engine Room
 -- daryl
 require 'ff6.event.189'(env)	-- Kohlingen: Exterior (WoR)
 require 'ff6.event.daryls-tomb'(env)
-require 'ff6.event.297'(env)	-- Darill's Tomb: Entrance
--- (no scripts) require 'ff6.event.298'(env)	-- Darill's Tomb: First Room
-require 'ff6.event.299'(env)	-- Darill's Tomb: Upstairs
-require 'ff6.event.300'(env)	-- Darill's Tomb: Downstairs
-require 'ff6.event.301'(env)	-- Darill's Tomb: Stairway
--- (no scripts) require 'ff6.event.214'(env)	-- Mt. Zozo: Bridge (Setzer/Darill Flashback)
+require 'ff6.event.297'(env)	-- Daryl's Tomb: Entrance
+-- (no scripts) require 'ff6.event.298'(env)	-- Daryl's Tomb: First Room
+require 'ff6.event.299'(env)	-- Daryl's Tomb: Upstairs
+require 'ff6.event.300'(env)	-- Daryl's Tomb: Downstairs
+require 'ff6.event.301'(env)	-- Daryl's Tomb: Stairway
+-- (no scripts) require 'ff6.event.214'(env)	-- Mt. Zozo: Bridge (Setzer/Daryl Flashback)
 require 'ff6.event.11'(env)		-- Falcon: Exterior
 require 'ff6.event.12'(env)		-- Falcon: Interior
 require 'ff6.event.17'(env)		-- Falcon: Exterior (Cutscenes)

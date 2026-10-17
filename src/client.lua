@@ -12,7 +12,6 @@ local dirIndexForName = require 'util'.dirIndexForName
 local dirForIndex = require 'util'.dirForIndex
 local animGetFrame = require 'anim'.animGetFrame
 local anims = require 'anims'
-local Battle = require 'battle'	-- for Battle.battles
 local Window = require 'window'
 local Army = require 'army'
 
@@ -391,7 +390,7 @@ Client.update = |:|do
 		end
 	end
 
-	local winstack = self.army and self.army.winstack
+	local winstack = self.army and self.army!.winstack
 	-- see if we have a popup window:
 	for i=#winstack,1,-1 do
 		local win = winstack[i]
@@ -638,8 +637,10 @@ Client.update = |:|do
 
 						-- see if we are landing on anything
 						if phoenixCave then
+							local eventEnv = require 'ff6.event-env'
 							eventEnv.run'EnterPhoenixCave'
 						elseif kefkasTower then
+							local eventEnv = require 'ff6.event-env'
 							eventEnv.run'EnterKefkasTower'
 						end
 					end
@@ -1086,7 +1087,6 @@ Client.render = |:|do
 		txt'canControlLeader=' txt(tostring(self.canControlLeader)) newline()
 		txt'view.manual=' txt(tostring(self.view and self.view.manual)) newline()
 		local gameState = require 'ff6.gamestate'
-		local eventEnv = require 'ff6.event-env'
 		txt'userControl=' txt(tostring(gameState.userControl)) newline()
 		txt'screenLocked=' txt(tostring(gameState.screenLocked)) newline()
 		txt'curParty=' txt(tostring((self.armies:findi(self.army)))) newline()

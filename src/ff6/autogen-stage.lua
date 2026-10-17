@@ -89,12 +89,25 @@ AutogenStage.draw = |:, client|do
 	local t = time()
 
 	self.animFrameIndex = math.floor(t * 15)
+
 --[[
-type == 2: is messing up
-palAnim==2
-used by: 313, 314, 316, 317, 382
-palAnim==6
-used by: 120, 210, 285
+type==0 <-> none
+type==1 <-> cycle
+
+type==2 <-> "ROM" is messing up
+... lookup from mapPalAnim.romColorOffset
+palAnim 4 (1), used by 398, 400 Solitary Island Beach
+palAnim 6 (1 & 2), used by: 120, 210, 285 Doma Exterior ... looks bugged
+
+type==3 <-> "pulse"
+used by
+palAnim 8 (1): 19, 20, 21, 39: Narshe Outdoors Intro & WoB
+palAnim 9 (1&2): 287, 293, 294, 295, 303, 334, 338, 339: Kefka's Tower
+palAnim 10 (1): 298, 299, 300: Daryl's Tomb
+
+type==8 <-> "disabled"
+... is it ever enabled?
+
 --]]
 
 	-- TODO on update instead of draw?

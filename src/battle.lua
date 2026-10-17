@@ -377,6 +377,8 @@ Battle.endBattle = |:|do
 		ent:endBattle()
 	end
 	-- removes .battle from armies
+	-- also closes battle windows
+	-- and for that reason
 	for _,army in ipairs(armies) do
 		army:endBattle(self)
 	end
@@ -1308,21 +1310,25 @@ Battle.handleAIReact=|:,ctx|do
 	end
 end
 
--- TODO this is get all non-AI clients now
-Battle.getAllClients = |:|do
-	-- maybe I should store this upon battle init?
+-- get all armies with non-AI clients now
+Battle.getPlayerArmies = |:|do
 	local Client = require 'client'
+	return self.armies:filteri(|army| Client:isa(army.client))
+end
+
+-- TODO this is get all non-AI clients now
+-- so rename it? "getPlayerClients" ?
+Battle.getAllClients = |:|do
 	local clients = table()
-	for _,army in ipairs(self.armies) do
-		if Client:isa(army.client) then
-			clients:insertUnique(army.client)
-		end
+	for _,army in ipairs(self:getPlayerArmies()) do
+		clients:insertUnique(army.client)
 	end
 	return clients
 end
 
 -- TODO this is iterate all non-AI clients now
 Battle.clientiter = |:| do
+	-- why use iter if I'm allocating a table anyways?
 	return coroutine.wrap(||do
 		for _,client in ipairs(self:getAllClients()) do
 			coroutine.yield(client)
@@ -1412,6 +1418,39 @@ Battle.castSpellNow = |:,args|do
 			false		-- multiple targets <-> half damage ... should I even do this ever?
 		)
 	)
+
+	if spell.specialAbility == 57 then	-- Engulf
+		-- hmmm ... remove from target ...
+		-- and only if all are removed via Engulf then change stage to zone eater
+		--EnterGogosLair
+		for _,e in ipairs(hitEnts) do
+			e:setAttribute'RemovedFromBattle'	-- different attr for consumed?
+			local consumed = true
+			for _,o in ipairs(e.army.ents) do
+				if o then
+					if not o:hasAttribute'RemovedFromBattle' then
+						consumed = false
+						break
+					end
+				end
+			end
+			if consumed then
+				-- end battle
+				--self:endBattle()
+				-- it'll end on its own now that the army is gone
+
+				fork(||do
+					join(self.updateThread)
+
+					-- wait until our state has popped form battle and positions restored
+					for i=1,5 do yield() end
+
+					local eventEnv = require 'ff6.event-env'
+					eventEnv.run'EnterGogosLair'
+				end)
+			end
+		end
+	end
 
 	-- run any AI counters
 	-- same as attackTile for physical attacks...
@@ -1597,7 +1636,7 @@ print("Battle.stealFrom couldn't steal!")
 end
 
 Battle.tellClients = |:, clients, text, modal| do
-print('Battle:tellAllClients', text, modal)
+print('Battle:tellClients', text, modal)
 	local wins = table()
 	for _,client in ipairs(clients) do
 		wins:insert(Window{

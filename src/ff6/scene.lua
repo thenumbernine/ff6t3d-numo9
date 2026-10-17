@@ -233,14 +233,21 @@ print('load found & running '..startFuncName)
 		-- enter airship
 		if not client then return end
 		gameState.airship.hidden = true	-- hide until we land again
-		-- wait we do need AirshipDeck when we usually get in an airship...
-		-- but we need BlackjackGround for cutscenes like after thamasa
-		-- even if we do walk into the airship, the flags are still set so that it thinks it's immediately flying
-		if gameState.mapFlagGet'inWoR' then
-			eventEnv.run'AirshipDeck'
-		else
-			eventEnv.run'BlackjackGround'
-		end
+
+		fork(||do
+			-- how come sometimes positions in the dest get messed up?
+			-- do I have to yield a few times?
+			for i=1,5 do yield() end
+
+			-- wait we do need AirshipDeck when we usually get in an airship...
+			-- but we need BlackjackGround for cutscenes like after thamasa
+			-- even if we do walk into the airship, the flags are still set so that it thinks it's immediately flying
+			if gameState.mapFlagGet'inWoR' then
+				eventEnv.run'AirshipDeck'
+			else
+				eventEnv.run'BlackjackGround'
+			end
+		end)
 	end
 
 

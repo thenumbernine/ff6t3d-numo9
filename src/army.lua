@@ -129,7 +129,7 @@ end
 
 Army.closeAllWindows = |:|do
 	-- remove all previous windows
-	for _,k in ipairs(table.keys(self.winstack)) do
+	for _,k in ipairs(table.keys(self!.winstack)) do
 		self.winstack[k] = nil
 	end
 end
@@ -138,7 +138,7 @@ Army.beginBattle = |:,battle|do
 	assert(not self.battle, "army in one battle, can't join another")
 	self.battle = battle
 
-	self.pushWinStack = self.winstack
+	self.pushWinStack = self!.winstack
 	self.winstack = table()
 
 	local client = self.client
@@ -156,11 +156,11 @@ Army.endBattle = |:|do
 	local client = self.client
 	local Client = require 'client'
 	if Client:isa(client) then
-		self?.battleWin:close()
+		self.battleWin?:close()
 		self.battleWin = nil
 	end
 
-	self.winstack = self.pushWinStack
+	self.winstack = self!.pushWinStack
 	self.pushWinStack = nil
 end
 Army.hasLost = |:|do

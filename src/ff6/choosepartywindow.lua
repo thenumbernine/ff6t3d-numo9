@@ -92,8 +92,18 @@ function ChoosePartyWindow:refresh()
 	lines:insert{
 		text = 'Done',
 		onSelect = ||do
+			local partyIsEmpty
+			for partyIndex=1,#self.newParties do
+				local newParty = self.newParties[partyIndex]:filteri(|i| i < 16)
+				-- condition - fail if any party is empty
+				-- TODO other conditions like "Must have Locke" etc
+				if #newParty == 0 then
+					return -- party is empty
+				end
+			end
+
 			local eventEnv = require 'ff6.event-env'
-			for partyIndex = 0,#self.newParties do
+			for partyIndex=0,#self.newParties do
 				local newParty = self.newParties[partyIndex]
 				for _,charIndex in ipairs(newParty) do
 					if charIndex < 16 then
