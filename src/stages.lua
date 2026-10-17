@@ -1464,7 +1464,7 @@ loadStage = |index|do
 
 				local battleBG = 0xf & (tileProps >> 8)
 				local isVeldt = 0 ~= 0x2000 & tileProps
-				local enemyEncounters = 0 ~= 0x0020 & tileProps
+				local enemyEncounters = 0 ~= 0x0040 & tileProps
 				if enemyEncounters then
 					--local hasMonsterBattles = 0 ~= 0x40 & tileProps	-- this is everywhere tho, right?
 					--local blocksWalking = 0 ~= 0x10 & tileProps		-- TODO this but not here
