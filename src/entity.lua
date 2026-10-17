@@ -713,9 +713,12 @@ end
 end
 
 Entity.moveToStage = |:, destStage, destStandPos|do
-	self.stage.ents:removeObject(self)
-	destStage.ents:insertUnique(self)
-	self.stage = destStage
+	if self.stage ~= destStage then
+		self.stage.ents:removeObject(self)
+		destStage.ents:insertUnique(self)
+		self.stage = destStage
+	end
+
 	-- might complain if it's a bad tile so...
 	if destStandPos then
 		self.standPos:set(destStandPos:unpack())

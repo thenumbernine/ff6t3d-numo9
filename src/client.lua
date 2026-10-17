@@ -607,23 +607,30 @@ Client.update = |:|do
 
 	ent.seq = walking and 'walk' or nil
 
-	if self:btnp'b' then
-		if inAirship then
-			-- (same as 'x' at first)
-			-- dismount all in party
-			for _,e in ipairs(army.ents) do
-				if e then
-					e.vehicle = nil
-					e.eventVehicle = nil
+	if inAirship then
+		if self:btn'b' then
+			-- lower until near the ground
+			if ent.pos.z > .5 then	-- can I use 'onground' flag here?
+				ent.vel.z -= dt * 1
+			else
+				-- (same as 'x' at first)
+				-- dismount all in party
+				for _,e in ipairs(army.ents) do
+					if e then
+						e.vehicle = nil
+						e.eventVehicle = nil
+					end
 				end
-			end
-			local gameState = require 'ff6.gamestate'
-			gameState.refreshViewForVehicle()
+				local gameState = require 'ff6.gamestate'
+				gameState.refreshViewForVehicle()
 
-			-- position the airship wherever the leader is
-			gameState.airship.hidden = false
-			gameState.airship:moveToStage(ent.stage, ent.standPos)
-		elseif vehicle == 'chocobo' then	-- or should I let chocobos jump?
+				-- position the airship wherever the leader is
+				gameState.airship.hidden = false
+				gameState.airship:moveToStage(ent.stage, ent.standPos)
+			end
+		end
+	elseif vehicle == 'chocobo' then	-- or should I let chocobos jump?
+		if self:btnp'b' then
 			-- dismount all in party
 			for _,e in ipairs(army.ents) do
 				if e then
@@ -631,7 +638,9 @@ Client.update = |:|do
 					e.eventVehicle = nil
 				end
 			end
-		else
+		end
+	else
+		if self:btnp'b' then
 			if ent.onground then
 				ent.jumpTime = time()
 			end
