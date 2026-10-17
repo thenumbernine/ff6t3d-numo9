@@ -1199,11 +1199,56 @@ refreshMapLayerChanges = || yield()
 --[[
 args:
 	layer = 1,2,3
-	_1scomp
 	hscroll = h scroll speed
 	vscroll = v scroll speed
+	_1scomp
+
+is to scroll or immediate set pos?
 --]]
-scrollBackgroundLayer = |args|do end
+local vec2 = require 'vec.vec2'
+scrollLayer = |layer, dstx, dsty, _1scomp|do
+
+-- [[ is this unsigned? esp when _1scomp isn't set?
+if dstx < 0 then dstx += 0x100 end
+if dsty < 0 then dsty += 0x100 end
+--]]
+
+print('scrollLayer', layer, dstx, dsty, _1scomp)
+	local client = gameState.client
+	local layerPos = client?.stage?.layersPos?[layer]
+	if not layerPos then return end
+
+	-- block?
+	if scrollLayerThread then
+		client.drawThreads.threads:removeObject(scrollLayerThread)
+		if scrollLayerDest then
+			layerPos:set(scrollLayerDest)
+		end
+	end
+
+	local srcx, srcy = layerPos.x, layerPos.y
+
+	dsty = -dsty	-- why?
+
+--[[ relative?
+	dstx += srcx
+	dsty += srcy
+--]]
+
+	local dt = 1	-- how long?
+	local startTime = time()
+	local endTime = startTime + dt
+	scrollLayerDest = vec2(dstx, dsty)
+	scrollLayerThread = client:fork(||do
+		while true do
+			local t = time()
+			local f = math.clamp((t - startTime) / (endTime - startTime), 0, 1)
+			layerPos:set(math.mix(srcx, dstx, f), math.mix(srcy, dsty, f))
+			if f >= 1 then break end
+			yield()
+		end
+	end)
+end
 
 -- object-cmds:
 changeLayerPriority = |layerIndex|do end

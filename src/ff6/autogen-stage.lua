@@ -1,3 +1,4 @@
+local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
 local Stage = require 'stage'
 local matpush = require 'numo9.matstack'.push
@@ -29,6 +30,9 @@ AutogenStage.initData = |:, args|do
 	local aux = mapAuxInfo![1+self!.originalIndex]
 	self.aux = aux
 	self.drawWrap = true -- args.drawWrap
+
+	-- store here so we can dynamically update
+	self.layersPos = table.map(self.aux.layers, |layer| vec2(layer.pos))
 end
 
 --[[
@@ -231,13 +235,15 @@ type==8 <-> "disabled"
 				tmaxx -= scrollX
 				tmaxy -= scrollY
 
+				local layerPos = self.layersPos[layer]
 				local sheetIndex = sheetBlobIndexOffsets[(self.animFrameIndex % numAnimFrames) + 1] + baseSheetIndex
 				for ty=math.floor(tminy),math.ceil(tmaxy) do
 					for tx=math.floor(tminx),math.ceil(tmaxx) do
 						matpush()
 						mattrans(
-							-layerInfo.pos[1] + (tx + scrollX) * sizeX,
-							-layerInfo.pos[2] + (ty + scrollY + 1) * sizeY,
+							-- if layerInfo exists then layerPos should exist too
+							-layerPos.x + (tx + scrollX) * sizeX,
+							-layerPos.y + (ty + scrollY + 1) * sizeY,
 							self.zOffset + (i-1) * self.zScale
 						)
 						matscale(1/16, -1/16, 1/16)

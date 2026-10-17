@@ -360,6 +360,8 @@ setTargets=|...|do
 	nextAttackTargets = table.pack(...)
 end
 
+setStatus=|e, statusFlags| eventEnv.setEntEffectFlagsInt(e, statusFlags)
+
 -- never called by counterattack
 passTurn=|...|do
 	local battle = ctx()!.battle

@@ -324,7 +324,7 @@ map301_npc4=||do
 	mapFlagSet(1011, false)
 	setMap{mapIndex=11, zUpper=true, dir=3, pos={0x17, 0x08}, noFadeIn=true, async=true}
 	changeMapPalette(6, 29)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+	scrollLayer(2, 0, 0, true)
 	setMapAnimationSpeed{tile=0, speed=0}
 	setMapAnimationSpeed{tile=1, speed=0}
 	setMapAnimationSpeed{tile=2, speed=0}
@@ -413,9 +413,9 @@ map301_npc4=||do
 	setMapAnimationSpeed{tile=0, speed=32}
 	setMapAnimationSpeed{tile=1, speed=32}
 	setMapAnimationSpeed{tile=2, speed=32}
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-16, vscroll=0}
+	scrollLayer(2, -16, 0, true)
 	sleep(1/2)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-64, vscroll=0}
+	scrollLayer(2, -64, 0, true)
 	sleep(1)
 	setMap{mapIndex=1, dir=0, pos={0x9e, 0x33}, vehicle=1}
 	vehicleScript{cb=|objIndex|do

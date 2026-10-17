@@ -16,7 +16,7 @@ map6_start=||do
 		setMapAnimationSpeed{tile=2, speed=32}
 		setMapAnimationSpeed{tile=3, speed=32}
 		setMapAnimationSpeed{tile=4, speed=32}
-		scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-8, vscroll=0}
+		scrollLayer(2, -8, 0, true)
 		changeBackgroundPalette{func=7, color=7, intensity=3, 96, 111}
 
 	else
@@ -26,7 +26,7 @@ map6_start=||do
 		setMapAnimationSpeed{tile=2, speed=0}
 		setMapAnimationSpeed{tile=3, speed=0}
 		setMapAnimationSpeed{tile=4, speed=0}
-		scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+		scrollLayer(2, 0, 0, true)
 		for i=1,31 do
 			changeBackgroundPalette{func=4, color=7, intensity=3, 96, 111}
 		end

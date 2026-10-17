@@ -363,35 +363,35 @@ map141_touch7=map141_touch8:=||do
 	playSong(60)
 	sleep(3/4)
 	mapFlagSet(460, true)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=20, vscroll=0}
+	scrollLayer(1, 20, 0, true)
 	sleep(3/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=19, vscroll=0}
+	scrollLayer(1, 19, 0, true)
 	sleep(1)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=18, vscroll=0}
+	scrollLayer(1, 18, 0, true)
 	sleep(1)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=17, vscroll=0}
+	scrollLayer(1, 17, 0, true)
 	sleep(1)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=16, vscroll=0}
+	scrollLayer(1, 16, 0, true)
 	sleep(1)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=9, vscroll=0}
+	scrollLayer(1, 9, 0, true)
 	sleep(1)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=8, vscroll=0}
+	scrollLayer(1, 8, 0, true)
 	sleep(1)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=7, vscroll=0}
+	scrollLayer(1, 7, 0, true)
 	sleep(1)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=6, vscroll=0}
+	scrollLayer(1, 6, 0, true)
 	sleep(1)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=5, vscroll=0}
+	scrollLayer(1, 5, 0, true)
 	sleep(3/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=4, vscroll=0}
+	scrollLayer(1, 4, 0, true)
 	sleep(3/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=3, vscroll=0}
+	scrollLayer(1, 3, 0, true)
 	sleep(3/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=2, vscroll=0}
+	scrollLayer(1, 2, 0, true)
 	sleep(1)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=1, vscroll=0}
+	scrollLayer(1, 1, 0, true)
 	sleep(1)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=0}
+	scrollLayer(1, 0, 0, true)
 	sleep(2)
 	playSound(146)
 	sleep(1)
@@ -465,9 +465,9 @@ map141_touch7=map141_touch8:=||do
 	setMapLayer{layer=1, x=109, y=7, w=1, h=2, data={184, 200}}
 	setMapLayer{layer=1, x=116, y=7, w=1, h=2, data={184, 190}}
 	refreshMapLayerChanges()
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=16, vscroll=0}
+	scrollLayer(2, 16, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+	scrollLayer(2, 0, 0, true)
 	objSetVisible(49, false)
 	sortObjects()
 	setMapLayer{layer=2, x=26, y=5, w=1, h=5, data={0, 0, 0, 0, 196}, refresh=true}
@@ -819,7 +819,7 @@ map141_touch7=map141_touch8:=||do
 	end}
 	dialog"Departing?!"
 	spcInterrupt(0x802010)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=1, vscroll=0}
+	scrollLayer(1, 1, 0, true)
 	sleep(1/2)
 	objScript{objIndex=32, cb=|objIndex|do
 		sleep(1/15)
@@ -860,7 +860,7 @@ map141_touch7=map141_touch8:=||do
 		objMove(objIndex, 1, 8)
 	end}
 	sleep(3/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=2, vscroll=0}
+	scrollLayer(1, 2, 0, true)
 	objWaitFor(33)
 	objScript{objIndex=33, cb=|objIndex|do
 		repeat
@@ -870,31 +870,31 @@ map141_touch7=map141_touch8:=||do
 			sleep(3/15)
 		until false
 	end}
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=3, vscroll=0}
+	scrollLayer(1, 3, 0, true)
 	sleep(1)
 	objSetVisible(32, false)
 	objSetVisible(34, false)
 	dialog("[CYAN]: Please, wait! [SLEEP 2][KEYPRESS][END]", {async=true})
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=4, vscroll=0}
+	scrollLayer(1, 4, 0, true)
 	objScript{objIndex=33, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 0)
 	end}
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=5, vscroll=0}
+	scrollLayer(1, 5, 0, true)
 	sleep(6/4)
 	objScript{objIndex=33, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 3, 2)
 		objSetDir(objIndex, 0)
 	end}
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=6, vscroll=0}
+	scrollLayer(1, 6, 0, true)
 	sleep(1/2)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 		changeLayerPriority(3)
 	end}
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=7, vscroll=0}
+	scrollLayer(1, 7, 0, true)
 	objSetSolid(17, false)
 	objSetVisible(17, true)
 	sleep(3/4)
@@ -910,7 +910,7 @@ map141_touch7=map141_touch8:=||do
 	end}
 	objSetSolid(18, false)
 	objSetVisible(18, true)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=8, vscroll=0}
+	scrollLayer(1, 8, 0, true)
 	sleep(1/4)
 	dialog("[CYAN]: Owain… [SLEEP 2][KEYPRESS][END]", {async=true})
 	objScript{objIndex=48, cb=|objIndex|do
@@ -929,7 +929,7 @@ map141_touch7=map141_touch8:=||do
 	objScript{objIndex=17, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=9, vscroll=0}
+	scrollLayer(1, 9, 0, true)
 	sleep(1/4)
 	objScript{objIndex=33, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -945,69 +945,69 @@ map141_touch7=map141_touch8:=||do
 	setMapAnimationSpeed{tile=3, speed=10}
 	setMapAnimationSpeed{tile=4, speed=10}
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=10, vscroll=0}
+	scrollLayer(1, 10, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=11, vscroll=0}
+	scrollLayer(1, 11, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=12, vscroll=0}
+	scrollLayer(1, 12, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=13, vscroll=0}
+	scrollLayer(1, 13, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=14, vscroll=0}
+	scrollLayer(1, 14, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=15, vscroll=0}
+	scrollLayer(1, 15, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=16, vscroll=0}
+	scrollLayer(1, 16, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=17, vscroll=0}
+	scrollLayer(1, 17, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=18, vscroll=0}
+	scrollLayer(1, 18, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=19, vscroll=0}
+	scrollLayer(1, 19, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=20, vscroll=0}
+	scrollLayer(1, 20, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=21, vscroll=0}
+	scrollLayer(1, 21, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=22, vscroll=0}
+	scrollLayer(1, 22, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=23, vscroll=0}
+	scrollLayer(1, 23, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=24, vscroll=0}
+	scrollLayer(1, 24, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=25, vscroll=0}
+	scrollLayer(1, 25, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=26, vscroll=0}
+	scrollLayer(1, 26, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=27, vscroll=0}
+	scrollLayer(1, 27, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=28, vscroll=0}
+	scrollLayer(1, 28, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=28, vscroll=0}
+	scrollLayer(1, 28, 0, true)
 	sleep(3/4)
 	dialog("My love.\nYou made me so happy.\nDon't forget me. [SLEEP 8][KEYPRESS][END]", {hideBG=true})
 	sleep(1/4)
 	dialog("Dad!\nI'll make sure Mom's all right! [SLEEP 8][KEYPRESS][END]", {hideBG=true})
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=29, vscroll=0}
+	scrollLayer(1, 29, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=30, vscroll=0}
+	scrollLayer(1, 30, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=31, vscroll=0}
+	scrollLayer(1, 31, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=32, vscroll=0}
+	scrollLayer(1, 32, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=33, vscroll=0}
+	scrollLayer(1, 33, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=34, vscroll=0}
+	scrollLayer(1, 34, 0, true)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=35, vscroll=0}
+	scrollLayer(1, 35, 0, true)
 	sleep(1/4)
 	fadeOutSong(48)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=0}
+	scrollLayer(1, 0, 0, true)
 	sleep(2)
 	playSound(146)
 	sleep(3/4)
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=0}
+	scrollLayer(1, 0, 0, true)
 	sleep(1)
 	objScript{objIndex=33, block=true, cb=|objIndex|do
 		sleep(5/15)

@@ -200,20 +200,20 @@ map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=m
 				objMove(objIndex, 2, 2)
 				objSetDir(objIndex, 0)
 			end}
-			scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=-6}
-			scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=4}
-			scrollBackgroundLayer{layer=3, _1scomp=true, hscroll=0, vscroll=4}
+			scrollLayer(1, 0, -6, true)
+			scrollLayer(2, 0, 4, true)
+			scrollLayer(3, 0, 4, true)
 			spcInterrupt(0xff0881)
 			objWaitFor(49)
 			sleep(2)
-			scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=0}
-			scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
-			scrollBackgroundLayer{layer=3, _1scomp=true, hscroll=0, vscroll=0}
+			scrollLayer(1, 0, 0, true)
+			scrollLayer(2, 0, 0, true)
+			scrollLayer(3, 0, 0, true)
 			sleep(6/4)
 			setScreenLocked(true)
-			scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=-6}
-			scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=4}
-			scrollBackgroundLayer{layer=3, _1scomp=true, hscroll=0, vscroll=4}
+			scrollLayer(1, 0, -6, true)
+			scrollLayer(2, 0, 4, true)
+			scrollLayer(3, 0, 4, true)
 			objScript{objIndex=49, cb=|objIndex|do
 				objSetSpeed(objIndex, 3)
 				objMove(objIndex, 0, 2)
@@ -227,9 +227,9 @@ map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=m
 			sleep(6/4)
 			fadeOut(16)
 			waitForFade()
-			scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=0, vscroll=0}
-			scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
-			scrollBackgroundLayer{layer=3, _1scomp=true, hscroll=0, vscroll=0}
+			scrollLayer(1, 0, 0, true)
+			scrollLayer(2, 0, 0, true)
+			scrollLayer(3, 0, 0, true)
 			objWaitFor(49)
 			setScreenLocked(false)
 			fadeOutSong(15)

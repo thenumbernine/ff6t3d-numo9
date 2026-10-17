@@ -603,10 +603,10 @@ _0a48d6=||do
 	setMapLayer{layer=1, x=9, y=15, w=2, h=2, data={0, 0, 3, 4}}
 	setMapLayer{layer=1, x=6, y=10, w=2, h=4, data={8, 0, 24, 0, 8, 0, 24, 0}}
 	refreshMapLayerChanges()
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=16}
+	scrollLayer(2, 0, 16, true)
 	flashScreenColor(32)
 	sleep(1/2)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=10}
+	scrollLayer(2, 0, 10, true)
 	sleep(1/4)
 	playSound(18)
 	flashScreenColor(224)
@@ -648,7 +648,7 @@ _0a48d6=||do
 	setMapLayer{layer=2, x=7, y=7, w=5, h=14, data={0, 0, 0, 2, 3, 0, 0, 0, 103, 136, 0, 0, 0, 119, 136, 0, 0, 0, 176, 152, 0, 0, 0, 200, 103, 0, 0, 0, 184, 119, 0, 0, 0, 200, 176, 0, 0, 0, 0, 200, 0, 0, 0, 0, 184, 0, 0, 0, 0, 200, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}
 	refreshMapLayerChanges()
 	flashScreenColor(224)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=10}
+	scrollLayer(2, 0, 10, true)
 	sleep(1/4)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -658,7 +658,7 @@ _0a48d6=||do
 	end}
 	sleep(1/2)
 	playSound(6)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=2}
+	scrollLayer(2, 0, 2, true)
 	sleep(1/2)
 	for i=1,2 do _0ad033() end
 	objWaitFor(48)
@@ -718,12 +718,12 @@ _0a48d6=||do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 2, 2)
 	end}
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-16}
+	scrollLayer(2, 0, -16, true)
 	sleep(1/2)
 	playSound(6)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-27}
+	scrollLayer(2, 0, -27, true)
 	sleep(1)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+	scrollLayer(2, 0, 0, true)
 	sleep(1/4)
 	objWaitFor(48)
 	sleep(1/4)
@@ -784,14 +784,14 @@ _0a48d6=||do
 		objSetSpeed(objIndex, 0)
 		objMove(objIndex, 2, 1)
 	end}
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-12, vscroll=0}
+	scrollLayer(2, -12, 0, true)
 	sleep(1/4)
 	playSound(6)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-4, vscroll=0}
+	scrollLayer(2, -4, 0, true)
 	sleep(8/4)
 	fadeOut()
 	waitForFade()
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+	scrollLayer(2, 0, 0, true)
 	objWaitFor(48)
 	setMap{mapIndex=389, zUpper=true, dir=3, pos={0x08, 0x09}, noFadeIn=true, async=true}
 	changeBackgroundPalette{func=5, color=7, intensity=0, 5, 7}
@@ -901,10 +901,10 @@ _0a48d6=||do
 	_0a5dcc()
 	_0a5de7()
 	_0a5e01()
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-8, vscroll=0}
+	scrollLayer(2, -8, 0, true)
 	playSound(6)
 	sleep(1)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-4, vscroll=0}
+	scrollLayer(2, -4, 0, true)
 	objScript{objIndex=22, cb=|objIndex|do
 		objAction(objIndex, 15, false)
 	end}
@@ -917,7 +917,7 @@ _0a48d6=||do
 		objSetVisible(objIndex, false)
 	end}
 	sleep(1/4)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+	scrollLayer(2, 0, 0, true)
 	objScript{objIndex=22, cb=|objIndex|do
 		objAction(objIndex, 23, false)
 		sleep(1/15)
@@ -931,10 +931,10 @@ _0a48d6=||do
 		objAction(objIndex, 40, false)
 	end}
 	sleep(1/4)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=32, vscroll=0}
+	scrollLayer(2, 32, 0, true)
 	objSetVisible(20, false)
 	sleep(1/4)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+	scrollLayer(2, 0, 0, true)
 	objScript{objIndex=21, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 		objSetSpeed(objIndex, 4)
@@ -943,9 +943,9 @@ _0a48d6=||do
 		objMoveDiag(objIndex, 9)
 	end}
 	playSound(187)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-3, vscroll=0}
+	scrollLayer(2, -3, 0, true)
 	sleep(2)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+	scrollLayer(2, 0, 0, true)
 	setMap{mapIndex=381, zUpper=true, dir=3, pos={0x28, 0x1a}, noFadeIn=true}
 	playSound(165)
 	objScript{objIndex=16, cb=|objIndex|do
@@ -994,8 +994,8 @@ _0a48d6=||do
 		until false
 	end}
 	fadeIn()
-	scrollBackgroundLayer{layer=1, _1scomp=true, hscroll=4, vscroll=-6}
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=4, vscroll=2}
+	scrollLayer(1, 4, -6, true)
+	scrollLayer(2, 4, 2, true)
 	sleep(1/2)
 	objScript{objIndex=17, cb=|objIndex|do
 		objDisableAnimation(objIndex)
@@ -1126,7 +1126,7 @@ _0a48d6=||do
 		sleep(3/15)
 		objAction(objIndex, 35, true)
 	end}
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=2, vscroll=-12}
+	scrollLayer(2, 2, -12, true)
 	sleep(1/2)
 	objScript{objIndex=27, cb=|objIndex|do
 		objAction(objIndex, 9, true)
@@ -1212,7 +1212,7 @@ _0a48d6=||do
 		objSetVisible(objIndex, false)
 	end}
 	sleep(1/2)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+	scrollLayer(2, 0, 0, true)
 	playSound(18)
 	for i=1,3 do _0ad033() end
 	objScript{objIndex=49, cb=|objIndex|do

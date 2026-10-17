@@ -277,7 +277,7 @@ map3_touch1=||do
 	spcInterrupt(0xa00182)
 	playSound(165)
 	shakeScreen(250)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-5, vscroll=8}
+	scrollLayer(2, -5, 8, true)
 	sleep(2)
 	objScript{objIndex=20, cb=|objIndex|do
 		objJumpHigh(objIndex)
@@ -292,9 +292,9 @@ map3_touch1=||do
 		objMove(objIndex, 2, 5)
 		objSetVisible(objIndex, false)
 	end}
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-2, vscroll=-2}
+	scrollLayer(2, -2, -2, true)
 	sleep(1)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-1, vscroll=14}
+	scrollLayer(2, -1, 14, true)
 	sleep(12/4)
 	shakeScreen(249)
 	setMap{mapIndex=392, zUpper=true, dir=2, pos={0x0e, 0x28}, noFadeIn=true}
@@ -305,7 +305,7 @@ map3_touch1=||do
 		changeBackgroundPalette{func=6, color=7, intensity=0, 5, 7}
 	end
 	fadeIn()
-	scrollBackgroundLayer{layer=3, _1scomp=true, hscroll=0, vscroll=-12}
+	scrollLayer(3, 0, -12, true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
 		objMove(objIndex, 2, 8)
@@ -360,7 +360,7 @@ map3_touch1=||do
 	objWaitFor(48)
 	fadeOut()
 	waitForFade()
-	scrollBackgroundLayer{layer=3, _1scomp=true, hscroll=0, vscroll=0}
+	scrollLayer(3, 0, 0, true)
 	cutscene'floating island'
 	setMap{mapIndex=394, zUpper=true, dir=2, pos={0x34, 0x14}, noFadeIn=true, useStartEvent=true, async=true}
 	spcInterrupt(0x00f082)

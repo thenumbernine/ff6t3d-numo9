@@ -446,7 +446,7 @@ map154_npc1=||do
 		objDisableAnimation(objIndex)
 		objMove(objIndex, 2, 1)
 	end}
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-10}
+	scrollLayer(2, 0, -10, true)
 	objScript{objIndex=18, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objDisableAnimation(objIndex)
@@ -466,9 +466,9 @@ map154_npc1=||do
 		objMoveDiag(objIndex, 3)
 	end}
 	sleep(3/4)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+	scrollLayer(2, 0, 0, true)
 	sleep(1/2)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-3}
+	scrollLayer(2, 0, -3, true)
 	objScript{objIndex=18, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objEnableAnimation(objIndex)
@@ -519,7 +519,7 @@ map154_npc1=||do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 1)
 	end}
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-2}
+	scrollLayer(2, 0, -2, true)
 	sleep(1)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -530,7 +530,7 @@ map154_npc1=||do
 	fadeOutSong(128)
 	fadeOut(4)
 	waitForFade()
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+	scrollLayer(2, 0, 0, true)
 	shakeScreen(240)
 	setScreenLocked(false)
 	setMap{mapIndex=154, dir=0, pos={0x32, 0x2d}, noFadeIn=true, useStartEvent=true, async=true}

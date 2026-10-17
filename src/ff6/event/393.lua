@@ -38,7 +38,7 @@ end
 -- only called by 383
 timerAddrs[0x0ae4d4]=||do
 	stopTimer(1)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=0}
+	scrollLayer(2, 0, 0, true)
 end
 
 -- only called by 383
@@ -162,9 +162,9 @@ map393_touch5=||do
 	_0ae661()
 
 	playSound(6)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=2}
+	scrollLayer(2, 0, 2, true)
 	sleep(3/4)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=2, vscroll=-16}
+	scrollLayer(2, 2, -16, true)
 	sleep(1)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objMoveDiag(objIndex, 11)
@@ -197,9 +197,9 @@ map393_touch8=map393_touch9:=||do
 	_0ae786()
 
 	playSound(6)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=6}
+	scrollLayer(2, 0, 6, true)
 	sleep(1/2)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=4, vscroll=-36}
+	scrollLayer(2, 4, -36, true)
 	_0ad033()
 	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=0x0ae4d4}
 	mapFlagSet(499, true)
@@ -220,9 +220,9 @@ map393_touch11=||do
 	_0ae82e()
 
 	playSound(6)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=3}
+	scrollLayer(2, 0, 3, true)
 	sleep(3/4)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=-1, vscroll=-32}
+	scrollLayer(2, -1, -32, true)
 	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=0x0ae4d4}
 	mapFlagSet(501, true)
 end
@@ -243,9 +243,9 @@ map393_touch13=map393_touch14:=||do
 	_0ae892()
 
 	playSound(6)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-1}
+	scrollLayer(2, 0, -1, true)
 	sleep(3/4)
-	scrollBackgroundLayer{layer=2, _1scomp=true, hscroll=0, vscroll=-8}
+	scrollLayer(2, 0, -8, true)
 	startTimer{duration=480, timerIndex=1, pauseInMenu=true, cb=0x0ae4d4}
 	mapFlagSet(503, true)
 end

@@ -15,9 +15,9 @@ local _0b812c=||do
 	objScript{objIndex=49, cb=|objIndex|do
 		changeLayerPriority(3)
 	end}
-	scrollBackgroundLayer{layer=2, hscroll=0, vscroll=16}
+	scrollLayer(2, 0, 16)
 	sleep(2)
-	scrollBackgroundLayer{layer=2, hscroll=0, vscroll=0}
+	scrollLayer(2, 0, 0)
 	playSound(187)
 	shakeScreen(248)
 	_0b6a37()	-- commmon
@@ -27,7 +27,7 @@ end
 timerAddrs[0x0b8149]=||do
 	setUserControl(false)
 	shakeScreen(251)
-	scrollBackgroundLayer{layer=2, hscroll=0, vscroll=-128}
+	scrollLayer(2, 0, -128)
 	if not mapFlagGet(497) or mapFlagGet(437) then
 		--_0b8170
 		sleep(1/4)
@@ -35,7 +35,7 @@ timerAddrs[0x0b8149]=||do
 			changeLayerPriority(2)
 			objAction(objIndex, 9, false)
 		end}
-		scrollBackgroundLayer{layer=2, hscroll=0, vscroll=0}
+		scrollLayer(2, 0, 0)
 		playSound(187)
 		objWaitFor(49)
 		sleep(1/2)
@@ -48,7 +48,7 @@ timerAddrs[0x0b8149]=||do
 		objScript{objIndex=49, cb=|objIndex|do
 			objAction(objIndex, 9, false)
 		end}
-		scrollBackgroundLayer{layer=2, hscroll=0, vscroll=0}
+		scrollLayer(2, 0, 0)
 		playSound(187)
 		objWaitFor(49)
 		sleep(1/2)
@@ -57,7 +57,7 @@ timerAddrs[0x0b8149]=||do
 		if not mapFlagGet(295) then return _0b812c() end
 	else
 		sleep(1/4)
-		scrollBackgroundLayer{layer=2, hscroll=0, vscroll=0}
+		scrollLayer(2, 0, 0)
 		playSound(187)
 		shakeScreen(248)
 		sleep(1)

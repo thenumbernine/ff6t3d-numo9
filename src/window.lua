@@ -127,7 +127,11 @@ Window.update = |:|do
 	-- only reselect upon movement
 	local mx, my = peekw(mousePosAddr), peekw(mousePosAddr+2)
 	local lmx, lmy = peekw(lastMousePosAddr), peekw(lastMousePosAddr+2)
-	if not (mx == lmx and my == lmy) then
+	local needsRefresh = not (mx == lmx and my == lmy)
+	-- should we do an initial mouse update?
+	-- yes if the client is using the mouse
+	-- no if it they're not (or it'll make the menu init at a random location)
+	if needsRefresh then
 		local sx, sy = getScreenSize()
 		local x = mx / sx * ui.size.x * 8
 		local y = my / sy * ui.size.y * 8
