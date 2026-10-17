@@ -22381,7 +22381,7 @@ local auxs = {
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={453},
+				sheetBlobIndexOffsets={444},
 				z=0
 			},
 			{
@@ -22453,7 +22453,7 @@ local auxs = {
 			{
 				animSpeed=512,
 				layer=3,
-				sheetBlobIndexOffsets={454, 455, 454, 455, 454, 455, 454, 455},
+				sheetBlobIndexOffsets={453, 454, 453, 454, 453, 454, 453, 454},
 				z=0
 			}
 		}
