@@ -165,8 +165,8 @@ AutogenStage.draw = |:, client|do
 		local numAnimFrames = #sheetBlobIndexOffsets
 		if numAnimFrames > 0 then
 			local layer = zAndLayer.layer
-			local tilemapInfo = aux.layers[layer]
-			if tilemapInfo then
+			local layerInfo = aux.layers[layer]
+			if layerInfo then
 				local tilemapIndexOffset = 0
 				if layer == 3 then
 					poke(ramaddr'HD2DFlags', 1)
@@ -188,7 +188,7 @@ AutogenStage.draw = |:, client|do
 					if layerscroll then
 						local vel, parallax = layerscroll.vel, layerscroll.parallax
 						scrollX = vel[1] * t - (parallax[1] - 16) / 16 * viewX
-						scrollY = vel[2] * t + (parallax[2] - 16) / 16 * viewY + 8 -- what offset?
+						scrollY = vel[2] * t - (parallax[2] - 16) / 16 * viewY
 						scrollX = (scrollX / sizeX) % 1
 						scrollY = (scrollY / sizeY) % 1
 					end
@@ -216,21 +216,21 @@ AutogenStage.draw = |:, client|do
 					for tx=math.floor(tminx),math.ceil(tmaxx) do
 						matpush()
 						mattrans(
-							(tx + scrollX) * sizeX,
-							(ty + scrollY + 1) * sizeY,
+							-layerInfo.pos[1] + (tx + scrollX) * sizeX,
+							-layerInfo.pos[2] + (ty + scrollY + 1) * sizeY,
 							self.zOffset + (i-1) * self.zScale
 						)
 						matscale(1/16, -1/16, 1/16)
 
 						tilemap(
-							tilemapInfo.tilemapOfsX,	-- tileX
-							tilemapInfo.tilemapOfsY,	-- tileY
+							layerInfo.tilemapOfsX,		-- tileX
+							layerInfo.tilemapOfsY,		-- tileY
 							sizeX, sizeY,				-- tilesWide, tilesHigh
 							0, 0,						-- screenX, screenY
 							tilemapIndexOffset,			-- tilemapIndexOffset
 							true,						-- draw16x16Sprites
 							sheetIndex,					-- sheetIndex
-							tilemapInfo.tilemap			-- tilemapIndex
+							layerInfo.tilemap			-- tilemapIndex
 						)
 
 						matpop()

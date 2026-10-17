@@ -460,8 +460,9 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 
 				for y=0,tonumber(size.y)-1 do	-- from bottom to top of 2D map, per-row (important for north-facing-stairs sake)
 					for x=0,tonumber(size.x)-1 do
-						local srcX = (x - posx) % layerSize.x
-						local srcY = (y - posy) % layerSize.y
+						-- offset in the renderer
+						local srcX = x % layerSize.x
+						local srcY = y % layerSize.y
 						local tile16x16Index = layoutptr[((srcX + layerSize.x * srcY) % #layoutData)]
 
 						local dstX = x + tilemapOfs.x
@@ -472,6 +473,7 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 				end
 
 				layoutTilemapEntry = {
+					pos = {posx, posy},
 					tilemap = tilemapIndex-1,
 					tilemapOfsX = tilemapOfs.x,
 					tilemapOfsY = tilemapOfs.y,

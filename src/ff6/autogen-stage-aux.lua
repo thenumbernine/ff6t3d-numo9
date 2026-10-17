@@ -72,6 +72,7 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={256, 256},
 				tilemap=0,
 				tilemapOfsX=0,
@@ -94,6 +95,7 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={256, 256},
 				tilemap=1,
 				tilemapOfsX=0,
@@ -116,6 +118,7 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 128},
 				tilemap=2,
 				tilemapOfsX=0,
@@ -137,6 +140,7 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=0,
@@ -182,6 +186,7 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=0,
@@ -227,6 +232,7 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=0,
@@ -272,12 +278,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=4,
 				tilemapOfsX=32,
@@ -324,12 +332,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=64,
@@ -375,12 +385,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -426,6 +438,7 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=0,
@@ -471,12 +484,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=4,
 				tilemapOfsX=32,
@@ -523,12 +538,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 32},
 				tilemap=7,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, -2},
 				size={16, 16},
 				tilemap=7,
 				tilemapOfsX=64,
@@ -575,12 +592,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=64,
@@ -626,6 +645,7 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=0,
@@ -673,12 +693,14 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=16,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=32,
@@ -724,12 +746,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -776,12 +800,14 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=16,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=32,
@@ -827,12 +853,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 32},
 				tilemap=7,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, -2},
 				size={16, 16},
 				tilemap=7,
 				tilemapOfsX=64,
@@ -879,12 +907,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=64,
 				tilemapOfsY=0
 			},
 			{
+				pos={7, 7},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=96,
@@ -932,18 +962,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=0,
@@ -992,18 +1025,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=0,
@@ -1052,18 +1088,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=128,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=192,
@@ -1111,12 +1150,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=64,
@@ -1163,18 +1204,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={7, 7},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=96,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=160,
@@ -1221,12 +1265,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -1272,12 +1318,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -1323,12 +1371,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -1374,12 +1424,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -1425,12 +1477,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -1476,12 +1530,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -1527,12 +1583,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -1578,12 +1636,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -1630,18 +1690,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=5,
 				tilemapOfsX=128,
@@ -1689,18 +1752,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=128,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=5,
 				tilemapOfsX=128,
@@ -1747,12 +1813,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=64,
@@ -1799,18 +1867,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={7, 7},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=96,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=160,
@@ -1858,18 +1929,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
@@ -1916,12 +1990,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
@@ -1968,18 +2044,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -2027,18 +2106,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=128,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=192,
@@ -2087,18 +2169,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
@@ -2146,18 +2231,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
@@ -2205,18 +2293,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
@@ -2263,18 +2354,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
@@ -2321,12 +2415,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
@@ -2449,18 +2545,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=192,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=64,
@@ -2508,18 +2607,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -2566,12 +2668,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
@@ -2618,18 +2722,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -2676,12 +2783,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
@@ -2727,12 +2836,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
@@ -2779,12 +2890,14 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=128,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=192,
@@ -2832,12 +2945,14 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 32},
 				tilemap=7,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 32},
 				tilemap=7,
 				tilemapOfsX=192,
@@ -2885,12 +3000,14 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
@@ -2937,6 +3054,7 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=192,
@@ -2982,12 +3100,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -3033,12 +3153,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -3084,12 +3206,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -3135,12 +3259,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -3186,12 +3312,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -3237,12 +3365,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -3288,12 +3418,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -3339,12 +3471,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -3390,12 +3524,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -3441,12 +3577,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -3492,12 +3630,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 32},
 				tilemap=7,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, -21},
 				size={16, 32},
 				tilemap=7,
 				tilemapOfsX=0,
@@ -3545,18 +3685,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=0,
@@ -3604,18 +3747,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=0,
@@ -3663,18 +3809,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=0,
@@ -3721,12 +3870,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=128,
@@ -3773,18 +3924,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=0,
@@ -3832,18 +3986,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=0,
@@ -3891,18 +4048,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=192,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=64,
@@ -3950,18 +4110,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=192,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=64,
@@ -4008,12 +4171,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -4059,12 +4224,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -4110,12 +4277,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -4161,12 +4330,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -4212,12 +4383,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -4263,12 +4436,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=192,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=0,
@@ -4314,12 +4489,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=192,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=0,
@@ -4365,12 +4542,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=128,
@@ -4416,12 +4595,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=128,
@@ -4467,12 +4648,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -4518,12 +4701,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -4569,12 +4754,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=128,
@@ -4620,12 +4807,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=192,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=0,
@@ -4671,12 +4860,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -4723,18 +4914,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=0,
@@ -4782,18 +4976,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=48,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=64,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=80,
@@ -4841,12 +5038,14 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -4893,12 +5092,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=96,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=112,
@@ -4944,12 +5145,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -4995,12 +5198,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=9,
 				tilemapOfsX=128,
@@ -5047,12 +5252,14 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=9,
 				tilemapOfsX=128,
@@ -5100,18 +5307,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=9,
 				tilemapOfsX=128,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=5,
 				tilemapOfsX=128,
@@ -5159,12 +5369,14 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=192,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=0,
@@ -5211,18 +5423,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=9,
 				tilemapOfsX=128,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=5,
 				tilemapOfsX=128,
@@ -5269,18 +5484,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=128,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=192,
@@ -5327,12 +5545,14 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=9,
 				tilemapOfsX=128,
@@ -5380,12 +5600,14 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=9,
 				tilemapOfsX=128,
@@ -5433,18 +5655,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=128,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=192,
@@ -5490,18 +5715,21 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=0,
@@ -5547,12 +5775,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=64,
@@ -5598,12 +5828,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=64,
@@ -5649,12 +5881,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=64,
@@ -5700,12 +5934,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=128,
@@ -5752,18 +5988,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
@@ -5811,18 +6050,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
@@ -5870,12 +6112,14 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
@@ -5923,18 +6167,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
@@ -5981,18 +6228,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=128,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=128,
@@ -6041,18 +6291,21 @@ local auxs = {
 		colorMath=8,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=224,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=0,
 				tilemapOfsY=32
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=32,
@@ -6099,12 +6352,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=144,
@@ -6150,12 +6405,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -6201,12 +6458,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=128,
@@ -6253,12 +6512,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=128,
@@ -6305,12 +6566,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=192,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
@@ -6357,12 +6620,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=64,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=128,
@@ -6409,12 +6674,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=64,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=128,
@@ -6460,12 +6727,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=160,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=176,
@@ -6511,12 +6780,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=192,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
@@ -6562,12 +6833,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=192,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
@@ -6613,12 +6886,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=64,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=128,
@@ -6664,12 +6939,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=192,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
@@ -6715,12 +6992,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=96,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=112,
@@ -6766,12 +7045,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -6818,12 +7099,14 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=64,
 				tilemapOfsY=32
 			},
 			{
+				pos={10, 7},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=96,
@@ -6870,18 +7153,21 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={4, 7},
 				size={64, 16},
 				tilemap=12,
 				tilemapOfsX=32,
 				tilemapOfsY=0
 			},
 			{
+				pos={-5, 9},
 				size={64, 16},
 				tilemap=12,
 				tilemapOfsX=64,
@@ -6928,12 +7214,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=144,
@@ -6979,18 +7267,21 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=96,
 				tilemapOfsY=0
 			},
 			{
+				pos={4, 7},
 				size={64, 16},
 				tilemap=12,
 				tilemapOfsX=32,
 				tilemapOfsY=0
 			},
 			{
+				pos={-5, 9},
 				size={64, 16},
 				tilemap=12,
 				tilemapOfsX=64,
@@ -7037,18 +7328,21 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={4, 7},
 				size={64, 16},
 				tilemap=12,
 				tilemapOfsX=32,
 				tilemapOfsY=0
 			},
 			{
+				pos={-5, 9},
 				size={64, 16},
 				tilemap=12,
 				tilemapOfsX=64,
@@ -7095,18 +7389,21 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={-30, 0},
 				size={64, 16},
 				tilemap=3,
 				tilemapOfsX=208,
 				tilemapOfsY=0
 			},
 			{
+				pos={-30, 0},
 				size={64, 16},
 				tilemap=3,
 				tilemapOfsX=224,
@@ -7152,18 +7449,21 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={4, 7},
 				size={64, 16},
 				tilemap=12,
 				tilemapOfsX=32,
 				tilemapOfsY=0
 			},
 			{
+				pos={-5, 9},
 				size={64, 16},
 				tilemap=12,
 				tilemapOfsX=64,
@@ -7211,18 +7511,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={-8, 3},
 				size={32, 32},
 				tilemap=11,
 				tilemapOfsX=64,
 				tilemapOfsY=192
 			},
 			{
+				pos={-8, 3},
 				size={32, 32},
 				tilemap=11,
 				tilemapOfsX=128,
@@ -7270,6 +7573,7 @@ local auxs = {
 	{
 		layers={
 			[2]={
+				pos={-2, -1},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=160,
@@ -7315,12 +7619,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 16},
 				tilemap=13,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={-10, -1},
 				size={32, 16},
 				tilemap=13,
 				tilemapOfsX=128,
@@ -7366,12 +7672,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 16},
 				tilemap=13,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={-10, -1},
 				size={32, 16},
 				tilemap=13,
 				tilemapOfsX=128,
@@ -7417,12 +7725,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 16},
 				tilemap=13,
 				tilemapOfsX=0,
 				tilemapOfsY=16
 			},
 			{
+				pos={-10, -1},
 				size={32, 16},
 				tilemap=13,
 				tilemapOfsX=128,
@@ -7468,12 +7778,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 16},
 				tilemap=13,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, -1},
 				size={16, 16},
 				tilemap=13,
 				tilemapOfsX=128,
@@ -7520,12 +7832,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 16},
 				tilemap=13,
 				tilemapOfsX=0,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, -1},
 				size={16, 16},
 				tilemap=13,
 				tilemapOfsX=128,
@@ -7572,12 +7886,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 16},
 				tilemap=13,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, -1},
 				size={16, 16},
 				tilemap=13,
 				tilemapOfsX=0,
@@ -7624,12 +7940,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=224,
@@ -7675,12 +7993,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=0,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=32,
@@ -7726,12 +8046,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=64,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=96,
@@ -7777,12 +8099,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=128,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=160,
@@ -7829,18 +8153,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=32,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=64,
@@ -7886,12 +8213,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=192,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=224,
@@ -7938,18 +8267,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=0,
@@ -7996,12 +8328,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=0,
 				tilemapOfsY=32
 			},
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=32,
@@ -8047,12 +8381,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=240,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=0,
@@ -8098,12 +8434,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=128,
 				tilemapOfsY=32
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=160,
@@ -8150,18 +8488,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
@@ -8209,18 +8550,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=16,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=32,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=48,
@@ -8267,18 +8611,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=64,
 				tilemapOfsY=32
 			},
 			{
+				pos={8, 3},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=192,
 				tilemapOfsY=32
 			},
 			{
+				pos={8, 3},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=224,
@@ -8327,18 +8674,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=32,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=64,
@@ -8386,18 +8736,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=32,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=64,
@@ -8445,18 +8798,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=64,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=80,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=96,
@@ -8503,12 +8859,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -8554,12 +8912,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -8605,12 +8965,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=192,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=0,
@@ -8656,12 +9018,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=192,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=0,
@@ -8707,12 +9071,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=192,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=0,
@@ -8758,12 +9124,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=192,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=0,
@@ -8809,12 +9177,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=112,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=128,
@@ -8861,12 +9231,14 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=96,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=128,
@@ -8913,18 +9285,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=160,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=192,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=224,
@@ -8973,18 +9348,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=96,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=160,
@@ -9031,12 +9409,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=64,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=80,
@@ -9082,12 +9462,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=192,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=0,
@@ -9133,12 +9515,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=192,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=0,
@@ -9184,12 +9568,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -9235,18 +9621,21 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={4, 7},
 				size={64, 16},
 				tilemap=12,
 				tilemapOfsX=32,
 				tilemapOfsY=0
 			},
 			{
+				pos={-5, 9},
 				size={64, 16},
 				tilemap=12,
 				tilemapOfsX=64,
@@ -9294,18 +9683,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=128,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=192,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=64,
@@ -9353,18 +9745,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 32},
 				tilemap=7,
 				tilemapOfsX=64,
 				tilemapOfsY=32
 			},
 			{
+				pos={9, 6},
 				size={32, 32},
 				tilemap=7,
 				tilemapOfsX=128,
 				tilemapOfsY=32
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=7,
 				tilemapOfsX=192,
@@ -9412,18 +9807,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=144,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=160,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=3,
 				tilemapOfsX=176,
@@ -9471,18 +9869,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={-2, 8},
 				size={32, 32},
 				tilemap=14,
 				tilemapOfsX=224,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=14,
 				tilemapOfsX=0,
@@ -9530,18 +9931,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=0,
@@ -9588,18 +9992,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=0,
@@ -9646,12 +10053,14 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=64,
 				tilemapOfsY=32
 			},
 			{
+				pos={10, 7},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=96,
@@ -9698,12 +10107,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=128,
@@ -9750,18 +10161,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
@@ -9809,18 +10223,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=32,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=64,
@@ -9868,18 +10285,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=192,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=208,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=224,
@@ -9926,12 +10346,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -9978,18 +10400,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=0,
 				tilemapOfsY=96
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=32,
 				tilemapOfsY=96
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=64,
@@ -10037,18 +10462,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=96,
 				tilemapOfsY=96
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=128,
 				tilemapOfsY=96
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=160,
@@ -10096,18 +10524,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=96,
 				tilemapOfsY=96
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=128,
 				tilemapOfsY=96
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=160,
@@ -10155,18 +10586,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=128,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=128,
@@ -10214,12 +10648,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=64,
@@ -10265,12 +10701,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=64,
@@ -10316,12 +10754,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=64,
@@ -10367,12 +10807,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=64,
@@ -10419,18 +10861,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=64,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, -48},
 				size={16, 32},
 				tilemap=16,
 				tilemapOfsX=192,
@@ -10476,12 +10921,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=64,
@@ -10527,12 +10974,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=64,
@@ -10578,12 +11027,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=32,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=64,
@@ -10667,12 +11118,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -10718,12 +11171,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -10769,12 +11224,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -10820,12 +11277,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -10871,12 +11330,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -10922,12 +11383,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -10973,12 +11436,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -11024,12 +11489,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -11075,12 +11542,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -11126,12 +11595,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -11177,12 +11648,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=64,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=128,
@@ -11229,12 +11702,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={7, 7},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=96,
@@ -11282,18 +11757,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=64,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=128,
@@ -11340,12 +11818,14 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=96,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=128,
@@ -11391,12 +11871,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 32},
 				tilemap=7,
 				tilemapOfsX=64,
 				tilemapOfsY=32
 			},
 			{
+				pos={9, 6},
 				size={32, 32},
 				tilemap=7,
 				tilemapOfsX=128,
@@ -11443,6 +11925,7 @@ local auxs = {
 	{
 		layers={
 			[2]={
+				pos={0, 0},
 				size={16, 16},
 				tilemap=4,
 				tilemapOfsX=32,
@@ -11489,18 +11972,21 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=64,
 				tilemapOfsY=32
 			},
 			{
+				pos={4, 7},
 				size={64, 16},
 				tilemap=12,
 				tilemapOfsX=32,
 				tilemapOfsY=0
 			},
 			{
+				pos={14, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=96,
@@ -11547,18 +12033,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=192,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=64,
@@ -11606,18 +12095,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=128,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=5,
 				tilemapOfsX=192,
@@ -11664,18 +12156,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=128,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=192,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=0,
@@ -11723,18 +12218,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=48,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=64,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=80,
@@ -11781,18 +12279,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=17,
 				tilemapOfsX=192,
@@ -11953,12 +12454,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -12004,12 +12507,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -12207,12 +12712,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=96,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 3},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=128,
@@ -12259,12 +12766,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -12310,12 +12819,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=96,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 3},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=128,
@@ -12362,12 +12873,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=96,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 3},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=128,
@@ -12414,12 +12927,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=96,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 3},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=128,
@@ -12466,12 +12981,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={7, 6},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=16,
@@ -12518,12 +13035,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -12569,12 +13088,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -12620,12 +13141,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=96,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 3},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=128,
@@ -12672,12 +13195,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
@@ -12723,12 +13248,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=128,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=192,
@@ -12774,12 +13301,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
@@ -12825,12 +13354,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=192,
 				tilemapOfsY=96
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=224,
@@ -12876,12 +13407,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=128,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=192,
@@ -12927,12 +13460,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
@@ -12978,12 +13513,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
@@ -13029,12 +13566,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
@@ -13080,12 +13619,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
@@ -13131,12 +13672,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
@@ -13182,12 +13725,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -13233,12 +13778,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -13284,12 +13831,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -13336,18 +13885,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=192,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=0,
@@ -13395,12 +13947,14 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
@@ -13446,12 +14000,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
@@ -13497,12 +14053,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=128,
@@ -13548,12 +14106,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
@@ -13599,12 +14159,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=240,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 5},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=0,
@@ -13651,18 +14213,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=16,
 				tilemapOfsY=32
 			},
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=3,
 				tilemapOfsX=32,
 				tilemapOfsY=32
 			},
 			{
+				pos={0, 8},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=48,
@@ -13708,12 +14273,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=64,
 				tilemapOfsY=32
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=80,
@@ -13759,18 +14326,21 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=192,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=5,
 				tilemapOfsX=128,
@@ -13818,18 +14388,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=160,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=192,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=224,
@@ -13876,18 +14449,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=64,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=192,
@@ -13933,12 +14509,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=64,
@@ -13984,12 +14562,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=64,
@@ -14035,12 +14615,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=96,
 				tilemapOfsY=32
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=112,
@@ -14087,18 +14669,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=128,
@@ -14145,18 +14730,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={-8, -23},
 				size={32, 32},
 				tilemap=20,
 				tilemapOfsX=192,
@@ -14203,18 +14791,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=128,
@@ -14260,12 +14851,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=64,
@@ -14312,18 +14905,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=128,
@@ -14369,12 +14965,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=64,
@@ -14420,12 +15018,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=64,
@@ -14472,18 +15072,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=32,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=64,
@@ -14530,18 +15133,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=128,
 				tilemapOfsY=32
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=144,
 				tilemapOfsY=32
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=160,
@@ -14588,18 +15194,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=64,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=128,
@@ -14646,12 +15255,14 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=128,
@@ -14698,18 +15309,21 @@ local auxs = {
 		colorMath=3,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=176,
 				tilemapOfsY=32
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=192,
 				tilemapOfsY=32
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=208,
@@ -14756,12 +15370,14 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=64,
@@ -14808,12 +15424,14 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=64,
@@ -14860,18 +15478,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=64,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=128,
@@ -14919,18 +15540,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=64,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=128,
@@ -14978,18 +15602,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=64,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=128,
@@ -15037,18 +15664,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=96,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=160,
@@ -15095,12 +15725,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=64,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=11,
 				tilemapOfsX=128,
@@ -15185,12 +15817,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=128,
@@ -15237,12 +15871,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=192,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=0,
@@ -15288,12 +15924,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -15339,12 +15977,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -15390,12 +16030,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
@@ -15442,18 +16084,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
@@ -15499,12 +16144,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=128,
@@ -15551,12 +16198,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=128,
@@ -15603,12 +16252,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=128,
@@ -15656,18 +16307,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=192,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=64,
@@ -15714,12 +16368,14 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=160,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=176,
@@ -15766,18 +16422,21 @@ local auxs = {
 		colorMath=15,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=0,
@@ -15826,18 +16485,21 @@ local auxs = {
 		colorMath=8,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=0,
@@ -15886,18 +16548,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=10,
 				tilemapOfsX=0,
@@ -15945,12 +16610,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=192,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=224,
@@ -15996,12 +16663,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=128,
@@ -16047,12 +16716,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=128,
@@ -16099,12 +16770,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
@@ -16150,12 +16823,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=0,
 				tilemapOfsY=160
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=32,
@@ -16201,12 +16876,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=0,
 				tilemapOfsY=160
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=32,
@@ -16252,12 +16929,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -16303,12 +16982,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -16354,12 +17035,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -16405,12 +17088,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -16456,12 +17141,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -16507,12 +17194,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -16559,18 +17248,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=128,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=192,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=21,
 				tilemapOfsX=0,
@@ -16620,18 +17312,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=128,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=192,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=21,
 				tilemapOfsX=0,
@@ -16680,18 +17375,21 @@ local auxs = {
 		colorMath=3,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=64,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=192,
@@ -16739,18 +17437,21 @@ local auxs = {
 		colorMath=3,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=64,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=192,
@@ -16799,12 +17500,14 @@ local auxs = {
 		colorMath=6,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=21,
 				tilemapOfsX=64,
@@ -16852,12 +17555,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=144,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=160,
@@ -16904,12 +17609,14 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=64,
 				tilemapOfsY=160
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=96,
@@ -16957,18 +17664,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=128,
 				tilemapOfsY=160
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=160,
 				tilemapOfsY=160
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=192,
@@ -17015,12 +17725,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=128,
 				tilemapOfsY=32
 			},
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=160,
@@ -17066,12 +17778,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=0,
 				tilemapOfsY=16
 			},
 			{
+				pos={0, 0},
 				size={32, 16},
 				tilemap=12,
 				tilemapOfsX=32,
@@ -17118,18 +17832,21 @@ local auxs = {
 		colorMath=8,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 32},
 				tilemap=7,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 32},
 				tilemap=7,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 32},
 				tilemap=7,
 				tilemapOfsX=128,
@@ -17177,18 +17894,21 @@ local auxs = {
 		colorMath=8,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 32},
 				tilemap=7,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 32},
 				tilemap=7,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 32},
 				tilemap=7,
 				tilemapOfsX=128,
@@ -17235,12 +17955,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -17286,12 +18008,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -17337,12 +18061,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -17388,12 +18114,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -17439,12 +18167,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
@@ -17490,12 +18220,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -17541,12 +18273,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -17593,18 +18327,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=224,
 				tilemapOfsY=160
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=32,
@@ -17652,18 +18389,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=64,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=96,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=128,
@@ -17710,18 +18450,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=192,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=5,
 				tilemapOfsX=128,
@@ -17769,18 +18512,21 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
@@ -17827,18 +18573,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=160,
 				tilemapOfsY=192
 			},
 			{
+				pos={7, 3},
 				size={16, 32},
 				tilemap=4,
 				tilemapOfsX=192,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=4,
 				tilemapOfsX=224,
@@ -17886,18 +18635,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=32,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=48,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=64,
@@ -17943,12 +18695,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=128,
@@ -17995,12 +18749,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=128,
@@ -18047,12 +18803,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=128,
@@ -18098,12 +18856,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=128,
@@ -18149,12 +18909,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=128,
@@ -18201,18 +18963,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=128,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=128,
@@ -18259,12 +19024,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=16,
 				tilemapOfsX=128,
@@ -18310,12 +19077,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -18361,12 +19130,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -18412,12 +19183,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -18463,12 +19236,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -18514,12 +19289,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -18565,12 +19342,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=6,
 				tilemapOfsX=128,
@@ -18617,6 +19396,7 @@ local auxs = {
 		colorMath=17,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=192,
@@ -18624,6 +19404,7 @@ local auxs = {
 				wavy=true
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=0,
@@ -18631,6 +19412,7 @@ local auxs = {
 				wavy=true
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=64,
@@ -18677,18 +19459,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={-8, -23},
 				size={32, 32},
 				tilemap=20,
 				tilemapOfsX=192,
@@ -18735,18 +19520,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=192,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=0,
@@ -18793,12 +19581,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
@@ -18845,18 +19635,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
@@ -18903,18 +19696,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=160,
 				tilemapOfsY=192
 			},
 			{
+				pos={7, 4},
 				size={16, 32},
 				tilemap=4,
 				tilemapOfsX=0,
 				tilemapOfsY=224
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=4,
 				tilemapOfsX=224,
@@ -18958,16 +19754,19 @@ local auxs = {
 		}
 	},
 	-- 357
-	{
+	(function()
+		local root = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=160,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=32,
@@ -19015,24 +19814,30 @@ local auxs = {
 				z=0
 			}
 		}
-	},
+	} 
+	root.layers[3].pos = root.layers[2].pos 
+		return root 
+	end)(),
 	-- 358
 	{
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=224,
 				tilemapOfsY=32
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=240,
 				tilemapOfsY=32
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=0,
@@ -19079,18 +19884,21 @@ local auxs = {
 		colorMath=12,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=80,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=96,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=18,
 				tilemapOfsX=112,
@@ -19138,18 +19946,21 @@ local auxs = {
 		colorMath=12,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=80,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=96,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=18,
 				tilemapOfsX=112,
@@ -19197,18 +20008,21 @@ local auxs = {
 		colorMath=12,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=80,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=96,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=18,
 				tilemapOfsX=112,
@@ -19256,18 +20070,21 @@ local auxs = {
 		colorMath=12,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=144,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=18,
 				tilemapOfsX=112,
@@ -19315,18 +20132,21 @@ local auxs = {
 		colorMath=12,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=80,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=96,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=18,
 				tilemapOfsX=112,
@@ -19374,18 +20194,21 @@ local auxs = {
 		colorMath=12,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=160,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=176,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=18,
 				tilemapOfsX=112,
@@ -19432,12 +20255,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=16,
 				tilemapOfsY=48
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=32,
@@ -19483,12 +20308,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=48,
 				tilemapOfsY=48
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=64,
@@ -19534,12 +20361,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=16,
 				tilemapOfsY=48
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=32,
@@ -19585,12 +20414,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=16,
 				tilemapOfsY=48
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=32,
@@ -19636,12 +20467,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=16,
 				tilemapOfsY=48
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=32,
@@ -19687,12 +20520,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=16,
 				tilemapOfsY=48
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=32,
@@ -19739,18 +20574,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=64,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=128,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=192,
@@ -19796,12 +20634,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=64,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=21,
 				tilemapOfsX=128,
@@ -19849,18 +20689,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=64,
 				tilemapOfsY=224
 			},
 			{
+				pos={8, 3},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=192,
 				tilemapOfsY=32
 			},
 			{
+				pos={8, 3},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=224,
@@ -19908,12 +20751,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=96,
 				tilemapOfsY=224
 			},
 			{
+				pos={10, 7},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=96,
@@ -19961,18 +20806,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=22,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=22,
 				tilemapOfsX=64,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=22,
 				tilemapOfsX=128,
@@ -20018,12 +20866,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=19,
 				tilemapOfsX=0,
@@ -20070,12 +20920,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=128,
 				tilemapOfsY=224
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=160,
@@ -20121,12 +20973,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
@@ -20172,12 +21026,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=17,
 				tilemapOfsX=64,
@@ -20223,6 +21079,7 @@ local auxs = {
 	{
 		layers={
 			[2]={
+				pos={0, 0},
 				size={32, 32},
 				tilemap=19,
 				tilemapOfsX=0,
@@ -20265,9 +21122,11 @@ local auxs = {
 		}
 	},
 	-- 381
-	{
+	(function()
+		local root = {
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
@@ -20314,17 +21173,22 @@ local auxs = {
 				z=0
 			}
 		}
-	},
+	} 
+	root.layers[2].pos = root.layers[1].pos 
+		return root 
+	end)(),
 	-- 382
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
@@ -20371,12 +21235,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
@@ -20423,12 +21289,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
@@ -20476,12 +21344,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
@@ -20529,12 +21399,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
@@ -20580,12 +21452,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
@@ -20632,12 +21506,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
@@ -20685,18 +21561,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=208,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=18,
 				tilemapOfsX=112,
@@ -20743,12 +21622,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=192,
 				tilemapOfsY=224
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=224,
@@ -20794,12 +21675,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=224,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 4},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=240,
@@ -20847,18 +21730,21 @@ local auxs = {
 		colorMath=13,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=32,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={10, 14},
 				size={16, 32},
 				tilemap=14,
 				tilemapOfsX=0,
@@ -20905,6 +21791,7 @@ local auxs = {
 		colorMath=12,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
@@ -20912,6 +21799,7 @@ local auxs = {
 			},
 			nil,
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=19,
 				tilemapOfsX=128,
@@ -20959,18 +21847,21 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=19,
 				tilemapOfsX=0,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=19,
 				tilemapOfsX=128,
@@ -21017,12 +21908,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=208,
@@ -21068,12 +21961,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=80,
 				tilemapOfsY=48
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=96,
@@ -21119,12 +22014,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=8,
 				tilemapOfsX=128,
@@ -21171,18 +22068,21 @@ local auxs = {
 		colorMath=14,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=112,
 				tilemapOfsY=48
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=128,
 				tilemapOfsY=48
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=144,
@@ -21230,12 +22130,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=0,
 				tilemapOfsY=32
 			},
 			{
+				pos={0, 15},
 				size={16, 64},
 				tilemap=18,
 				tilemapOfsX=16,
@@ -21283,18 +22185,21 @@ local auxs = {
 		colorMath=7,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=112,
 				tilemapOfsY=48
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=128,
 				tilemapOfsY=48
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=144,
@@ -21342,12 +22247,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=22,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=22,
 				tilemapOfsX=0,
@@ -21393,12 +22300,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=22,
 				tilemapOfsX=192,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=22,
 				tilemapOfsX=0,
@@ -21445,18 +22354,21 @@ local auxs = {
 		colorMath=8,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=112,
 				tilemapOfsY=48
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=128,
 				tilemapOfsY=48
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=144,
@@ -21502,12 +22414,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=23,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=23,
 				tilemapOfsX=32,
@@ -21555,12 +22469,14 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=23,
 				tilemapOfsX=64,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=23,
 				tilemapOfsX=96,
@@ -21606,12 +22522,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=22,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=22,
 				tilemapOfsX=128,
@@ -21657,12 +22575,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=32,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={32, 64},
 				tilemap=14,
 				tilemapOfsX=64,
@@ -21708,12 +22628,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=22,
 				tilemapOfsX=64,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=22,
 				tilemapOfsX=128,
@@ -21759,12 +22681,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=160,
 				tilemapOfsY=48
 			},
 			{
+				pos={0, 0},
 				size={16, 16},
 				tilemap=3,
 				tilemapOfsX=176,
@@ -21811,18 +22735,21 @@ local auxs = {
 		colorMath=1,
 		layers={
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=192,
 				tilemapOfsY=128
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=0,
 				tilemapOfsY=192
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=20,
 				tilemapOfsX=64,
@@ -21869,18 +22796,21 @@ local auxs = {
 		colorMath=5,
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=128,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=19,
 				tilemapOfsX=0,
@@ -21926,12 +22856,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=0,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={128, 64},
 				tilemap=15,
 				tilemapOfsX=128,
@@ -21977,12 +22909,14 @@ local auxs = {
 	{
 		layers={
 			{
+				pos={0, 0},
 				size={64, 32},
 				tilemap=7,
 				tilemapOfsX=192,
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 32},
 				tilemap=7,
 				tilemapOfsX=0,
@@ -22029,12 +22963,14 @@ local auxs = {
 		colorMath=4,
 		layers={
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=176,
 				tilemapOfsY=0
 			},
 			{
+				pos={0, 0},
 				size={16, 32},
 				tilemap=18,
 				tilemapOfsX=32,
