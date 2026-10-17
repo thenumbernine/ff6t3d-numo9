@@ -28,7 +28,7 @@ map411_touch0=map411_touch1:=map411_touch2:=||do
 	fadeOutSong(192)
 	playSound(103)
 	_0c9ad5()	-- common
-	scrollLayer(3, 0, -10, true)
+	setLayerVel(3, 0, -10, true)
 	for i=1,31 do
 		changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
 		changeBackgroundPalette{func=4, color=7, intensity=3, 9, 11}
@@ -62,7 +62,7 @@ map411_touch0=map411_touch1:=map411_touch2:=||do
 		changeBackgroundPalette{func=1, color=3, intensity=3, 11, 11}
 		sleep(1/4)
 	end
-	scrollLayer(3, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
 	sleep(1/2)
 	playSound(103)
 	for i=1,8 do
@@ -1424,7 +1424,7 @@ FinalBattleEnding=||do
 	end}
 	changeBackgroundPalette{func=2, color=7, intensity=3, 5, 7}
 	setFixedColorMathAdd(3, 1, 0)
-	scrollLayer(3, 0, 48, true)
+	setLayerVel(3, 0, 48, true)
 	sleep(3/4)
 	dialog("KEFKA: Now, for my next trick, I will make you all…disappear!", {hideBG=true,bottomOfScreen=true})
 	dialog("Kefka, you don't know what you're doing! Stop!", {hideBG=true,bottomOfScreen=true})
@@ -1549,30 +1549,30 @@ FinalBattleEnding=||do
 	setMapLayer{layer=1, x=8, y=19, w=15, h=13, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, refresh=true}
 	-- end _0a048a
 
-	scrollLayer(2, 0, 2, true)
+	setLayerVel(2, 0, 2, true)
 	sleep(1/2)
-	scrollLayer(2, 0, -8, true)
-	scrollLayer(1, 0, 2, true)
-	scrollLayer(3, 0, 2, true)
+	setLayerVel(2, 0, -8, true)
+	setLayerVel(1, 0, 2, true)
+	setLayerVel(3, 0, 2, true)
 	sleep(1/2)
-	scrollLayer(2, 0, -32, true)
+	setLayerVel(2, 0, -32, true)
 	sleep(1)
-	scrollLayer(1, 0, 1, true)
-	scrollLayer(3, 0, 1, true)
+	setLayerVel(1, 0, 1, true)
+	setLayerVel(3, 0, 1, true)
 	sleep(1)
-	scrollLayer(1, 0, 0, true)
-	scrollLayer(3, 0, 0, true)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(1, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	sleep(1/60)
 	_0a3e3a()
 	sleep(1/60)
-	scrollLayer(1, 0, -8, true)
-	scrollLayer(3, 0, -8, true)
-	scrollLayer(2, 0, 120, true)
+	setLayerVel(1, 0, -8, true)
+	setLayerVel(3, 0, -8, true)
+	setLayerVel(2, 0, 120, true)
 	sleep(1/2)
-	scrollLayer(1, 0, 0, true)
-	scrollLayer(3, 0, 0, true)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(1, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	flashScreenColor(224)
 	setMapLayer{layer=2, x=8, y=1, w=15, h=13, data={0, 0, 0, 0, 0, 0, 0, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 15, 0, 0, 46, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 31, 0, 0, 62, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 63, 0, 0, 93, 61, 0, 0, 0, 14, 15, 0, 0, 0, 66, 191, 47, 0, 93, 253, 151, 45, 0, 0, 30, 31, 0, 14, 15, 30, 151, 61, 85, 98, 166, 148, 45, 0, 0, 46, 47, 0, 30, 31, 46, 167, 154, 203, 167, 182, 164, 59, 0, 0, 60, 61, 0, 46, 47, 253, 151, 170, 187, 132, 199, 191, 191, 85, 51, 150, 151, 15, 62, 151, 166, 123, 202, 203, 203, 215, 196, 196, 188, 158, 139, 167, 31, 253, 167, 182, 187, 83, 215, 219, 231, 211, 195, 196, 148, 155, 197, 47, 166, 126, 127, 191, 171, 172, 54, 55, 56, 162, 163, 164, 171, 196, 61, 182, 142, 143, 191, 187, 188, 1, 1, 1, 178, 179, 180, 187, 27, 26}}
 	setMapLayer{layer=1, x=8, y=1, w=15, h=24, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 150, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 166, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 150, 45, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 166, 151, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 166, 162, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 22, 182, 155, 45, 76, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 150, 199, 171, 159, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 203, 215, 187, 196, 108, 0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 218, 219, 212, 196, 75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 234, 235, 228, 57, 91, 0, 0, 0, 0}}
@@ -1599,30 +1599,30 @@ FinalBattleEnding=||do
 	sortObjects()
 	playSound(6)
 	changeBackgroundPalette{func=5, color=7, intensity=0, 5, 7}
-	scrollLayer(2, 0, -8, true)
-	scrollLayer(1, 0, 32, true)
-	scrollLayer(3, 0, 32, true)
+	setLayerVel(2, 0, -8, true)
+	setLayerVel(1, 0, 32, true)
+	setLayerVel(3, 0, 32, true)
 	sleep(1)
-	scrollLayer(2, 0, -16, true)
-	scrollLayer(1, 0, 16, true)
-	scrollLayer(3, 0, 16, true)
+	setLayerVel(2, 0, -16, true)
+	setLayerVel(1, 0, 16, true)
+	setLayerVel(3, 0, 16, true)
 	for i=1,31 do
 		changeBackgroundPalette{func=6, color=7, intensity=3, 5, 7}
 	end
-	scrollLayer(1, 0, 2, true)
-	scrollLayer(3, 0, 2, true)
+	setLayerVel(1, 0, 2, true)
+	setLayerVel(3, 0, 2, true)
 	sleep(1)
-	scrollLayer(1, 0, 0, true)
-	scrollLayer(3, 0, 0, true)
+	setLayerVel(1, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
 	sleep(1/2)
-	scrollLayer(2, 0, -32, true)
-	scrollLayer(1, 0, -4, true)
-	scrollLayer(3, 0, -4, true)
+	setLayerVel(2, 0, -32, true)
+	setLayerVel(1, 0, -4, true)
+	setLayerVel(3, 0, -4, true)
 	sleep(1)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	sleep(1)
-	scrollLayer(1, 0, 0, true)
-	scrollLayer(3, 0, 0, true)
+	setLayerVel(1, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
 	objScript{objIndex=16, cb=|objIndex|do
 		repeat
 			objAction(objIndex, 36, false)
@@ -1876,15 +1876,15 @@ FinalBattleEnding=||do
 		end},
 	}
 	playSound(6)
-	scrollLayer(2, 0, 32, true)
+	setLayerVel(2, 0, 32, true)
 	sleep(6/4)
-	scrollLayer(2, 0, 16, true)
+	setLayerVel(2, 0, 16, true)
 	sleep(1/2)
-	scrollLayer(2, 0, 4, true)
+	setLayerVel(2, 0, 4, true)
 	sleep(1)
-	scrollLayer(2, 0, -4, true)
+	setLayerVel(2, 0, -4, true)
 	sleep(1/2)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	setMapLayer{layer=1, x=19, y=17, w=4, h=7, data={0, 6, 15, 0, 0, 22, 31, 0, 248, 150, 47, 0, 248, 159, 47, 0, 14, 166, 45, 7, 30, 182, 135, 63, 46, 179, 151, 47}}
 	refreshMapLayerChanges()
 	_0a3e3a()
@@ -2101,13 +2101,13 @@ FinalBattleEnding=||do
 	}
 	sleep(1/4)
 	playSound(6)
-	scrollLayer(2, 0, 32, true)
+	setLayerVel(2, 0, 32, true)
 	sleep(1/2)
-	scrollLayer(2, 0, 4, true)
+	setLayerVel(2, 0, 4, true)
 	sleep(1)
-	scrollLayer(2, 0, -2, true)
+	setLayerVel(2, 0, -2, true)
 	sleep(1/2)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	dialog("We will not allow you to harm another living thing.", {hideBG=true})
 	sleep(3/4)
 	objScript{objIndex=16, block=true, cb=|objIndex|do

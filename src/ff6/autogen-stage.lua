@@ -33,6 +33,7 @@ AutogenStage.initData = |:, args|do
 
 	-- store here so we can dynamically update
 	self.layersPos = table.map(self.aux.layers, |layer| vec2(layer.pos))
+	self.layersVel = table.map(self.aux.layers, |layer| vec2())
 end
 
 --[[
@@ -236,6 +237,11 @@ type==8 <-> "disabled"
 				tmaxy -= scrollY
 
 				local layerPos = self.layersPos[layer]
+				local layerVel = self.layersVel[layer]
+				local dt = 1/60/8
+				layerPos.x += layerVel.x * dt
+				layerPos.y += layerVel.y * dt
+
 				local sheetIndex = sheetBlobIndexOffsets[(self.animFrameIndex % numAnimFrames) + 1] + baseSheetIndex
 				for ty=math.floor(tminy),math.ceil(tmaxy) do
 					for tx=math.floor(tminx),math.ceil(tmaxx) do

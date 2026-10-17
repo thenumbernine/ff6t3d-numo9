@@ -1071,6 +1071,9 @@ end
 		-- in with the new...
 		-- (this trusts heavily that Stage.onload only builds these entities...)
 		if newStage.onload then newStage:onload() end
+
+		for _,layerPos in pairs(newStage.layersPos) do layerPos:set(0,0) end
+		for _,layerVel in pairs(newStage.layersVel) do layerVel:set(0,0) end
 	end
 
 	-- and move all previously createObj'd objs into it ...

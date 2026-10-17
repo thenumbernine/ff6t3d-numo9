@@ -14,12 +14,12 @@ map175_touch3=||do
 	setUserControl(true)
 	_0aee5a()
 	playSound(234)
-	scrollLayer(3, 0, -8, true)
+	setLayerVel(3, 0, -8, true)
 	for i=1,31 do
 		changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
 		sleep(5/60)
 	end
-	scrollLayer(3, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
 end
 
 map175_touch0=||do

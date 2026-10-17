@@ -1225,14 +1225,14 @@ _0a1afa=||do
 	setMapLayer{layer=1, x=0, y=7, w=2, h=3, data={0, 0, 0, 0, 0, 0}}
 	setMapLayer{layer=2, x=0, y=7, w=2, h=3, data={162, 163, 178, 179, 23, 24}}
 	refreshMapLayerChanges()
-	scrollLayer(2, 0, -8, true)
+	setLayerVel(2, 0, -8, true)
 	sleep(1/2)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	shakeScreen(242)
 	setMapLayer{layer=1, x=2, y=7, w=2, h=4, data={0, 0, 0, 0, 0, 0, 0, 0}}
 	setMapLayer{layer=2, x=2, y=6, w=2, h=4, data={0, 178, 162, 163, 178, 179, 23, 24}}
 	refreshMapLayerChanges()
-	scrollLayer(2, 0, -8, true)
+	setLayerVel(2, 0, -8, true)
 	sleep(1/2)
 	objScript{objIndex=6, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
@@ -1241,7 +1241,7 @@ _0a1afa=||do
 		sleep(2/15)
 		objAction(objIndex, 32, false)
 	end}
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	shakeScreen(242)
 	setMapLayer{layer=1, x=4, y=7, w=2, h=3, data={0, 0, 0, 0, 0, 0}}
 	setMapLayer{layer=2, x=4, y=4, w=2, h=3, data={162, 163, 178, 179, 23, 24}}
@@ -1257,7 +1257,7 @@ _0a1afa=||do
 		objMove(objIndex, 1, 1)
 		objAction(objIndex, 23, false)
 	end}
-	scrollLayer(2, 0, -8, true)
+	setLayerVel(2, 0, -8, true)
 	sleep(1)
 	if mapFlagGet(753) then
 		objScript{objIndex=1, block=true, cb=|objIndex|do
@@ -1270,7 +1270,7 @@ _0a1afa=||do
 			objMoveDiag(objIndex, 2)
 		end}
 		sleep(6/4)
-		scrollLayer(2, 0, 0, true)
+		setLayerVel(2, 0, 0, true)
 		dialog("\n[CELES]: [LOCKE]!! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
 		sleep(1/4)
 		dialog("\n[LOCKE]: I will not let go…\n[PAUSE]…I promise! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
@@ -1303,7 +1303,7 @@ _0a1afa=||do
 		objMove(objIndex, 3, 1)
 	end}
 	sleep(6/4)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	dialog("[SETZER]: Don't fall!\nRemember, you promised me you'd do your “Maria” act again! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
 	sleep(1)
 	objScript{objIndex=9, cb=_0a206a}
@@ -2345,7 +2345,7 @@ _0a2446=||do
 	_0ac90b()	-- above
 	createObj(19)
 	objSetVisible(19, true)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	_0ac9ed()	-- above
 	objSetVisible(0, false)
 	_0ac819()	-- above
@@ -2453,7 +2453,7 @@ _0a2446=||do
 	sleep(1/4)
 	shakeScreen(243)
 	sleep(1/2)
-	scrollLayer(2, -64, 0, true)
+	setLayerVel(2, -64, 0, true)
 	sleep(1/2)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
@@ -2508,8 +2508,8 @@ _0a2446=||do
 	objSetSolid(17, false)
 	objSetSolid(18, false)
 	objSetSolid(49, false)
-	scrollLayer(1, -58, 0, true)
-	scrollLayer(2, -106, 0, true)
+	setLayerVel(1, -58, 0, true)
+	setLayerVel(2, -106, 0, true)
 	changeBackgroundPalette{func=5, color=7, intensity=0, 9, 9}
 	local _0a280b=|objIndex|do
 		objSetSpeed(objIndex, 4)
@@ -2521,7 +2521,7 @@ _0a2446=||do
 	objScript{objIndex=17, cb=_0a280b}
 	objScript{objIndex=18, cb=_0a280b}
 	sleep(2)
-	scrollLayer(1, -48, 0, true)
+	setLayerVel(1, -48, 0, true)
 	sleep(1)
 	local _0a2821=|objIndex|do
 		objSetSpeed(objIndex, 4)
@@ -4404,23 +4404,23 @@ _0a2446=||do
 	objScript{objIndex=25, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
 	end}
-	scrollLayer(1, 0, -32, true)
-	scrollLayer(2, 0, -10, true)
+	setLayerVel(1, 0, -32, true)
+	setLayerVel(2, 0, -10, true)
 	sleep(6/4)
-	scrollLayer(1, 0, -16, true)
-	scrollLayer(2, 0, -6, true)
+	setLayerVel(1, 0, -16, true)
+	setLayerVel(2, 0, -6, true)
 	sleep(1/2)
 	deleteObj(16)
 	deleteObj(17)
 	deleteObj(18)
 	deleteObj(19)
 	deleteObj(20)
-	scrollLayer(1, 0, 0, true)
-	scrollLayer(2, 1, -4, true)
+	setLayerVel(1, 0, 0, true)
+	setLayerVel(2, 1, -4, true)
 	sleep(1/4)
-	scrollLayer(2, 2, -2, true)
+	setLayerVel(2, 2, -2, true)
 	sleep(1/4)
-	scrollLayer(2, 3, -1, true)
+	setLayerVel(2, 3, -1, true)
 	changeSpritePalette{func=5, color=7, intensity=0, 64, 79}
 	objScript{objIndex=21, cb=|objIndex|do
 		objMoveDiag(objIndex, 7)
@@ -4443,7 +4443,7 @@ _0a2446=||do
 		until false
 	end}
 	sleep(1/4)
-	scrollLayer(2, 1, 1, true)
+	setLayerVel(2, 1, 1, true)
 	objScript{objIndex=22, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)
 		objMoveDiag(objIndex, 7)
@@ -4483,7 +4483,7 @@ _0a2446=||do
 		until false
 	end}
 	sleep(1/4)
-	scrollLayer(2, 2, 4, true)
+	setLayerVel(2, 2, 4, true)
 	sleep(10/4)
 	objScript{objIndex=23, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
@@ -4503,7 +4503,7 @@ _0a2446=||do
 		changeSpritePalette{func=6, color=7, intensity=3, 64, 79}
 		sleep(1/60)
 	end
-	scrollLayer(2, 1, 2, true)
+	setLayerVel(2, 1, 2, true)
 	objScript{objIndex=21, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
 		objMove(objIndex, 2, 1)
@@ -4516,7 +4516,7 @@ _0a2446=||do
 		until false
 	end}
 	sleep(3/4)
-	scrollLayer(2, 0, -2, true)
+	setLayerVel(2, 0, -2, true)
 	objScript{objIndex=22, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
 		objMoveDiag(objIndex, 2)

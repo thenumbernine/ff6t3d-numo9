@@ -146,13 +146,13 @@ map218_npc12=||do
 		end}
 		dialog"GESTAHL: We will own this world!\nHa, ha, ha…"
 		shakeScreen(243)
-		scrollLayer(3, -4, 0, true)
+		setLayerVel(3, -4, 0, true)
 		sleep(56/60)
 		shakeScreen(245)
-		scrollLayer(1, 4, 0, true)
+		setLayerVel(1, 4, 0, true)
 		sleep(15/4)
-		scrollLayer(3, 0, 0, true)
-		scrollLayer(1, 0, 0, true)
+		setLayerVel(3, 0, 0, true)
+		setLayerVel(1, 0, 0, true)
 		playSound(237)
 		shakeScreen(243)
 		shakeScreen(248)

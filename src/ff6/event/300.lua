@@ -53,9 +53,9 @@ map300_touch0=||do
 	_0af286()
 	sleep(1/2)
 	playSound(235)
-	scrollLayer(3, 0, 9, true)
+	setLayerVel(3, 0, 9, true)
 	sleep(1)
-	scrollLayer(3, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
 end
 map300_touch1=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
@@ -64,9 +64,9 @@ map300_touch1=||do
 		objScript{objIndex=16, cb=|objIndex|do
 			objMove(objIndex, 2, 2)
 		end}
-		scrollLayer(3, 0, -8)
+		setLayerVel(3, 0, -8)
 		sleep(6/4)
-		scrollLayer(3, 0, 0)
+		setLayerVel(3, 0, 0)
 		objWaitFor(16)
 		mapFlagSet(693, false)
 		mapFlagSet(918, false)
@@ -74,9 +74,9 @@ map300_touch1=||do
 		objScript{objIndex=16, cb=|objIndex|do
 			objMove(objIndex, 0, 2)
 		end}
-		scrollLayer(3, 0, 8)
+		setLayerVel(3, 0, 8)
 		sleep(6/4)
-		scrollLayer(3, 0, 0)
+		setLayerVel(3, 0, 0)
 		objWaitFor(16)
 		mapFlagSet(693, true)
 		mapFlagSet(918, true)

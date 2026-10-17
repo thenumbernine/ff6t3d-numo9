@@ -557,17 +557,17 @@ map356_npc0=||do
 		shakeScreen(243)
 		sleep(1/2)
 	end
-	scrollLayer(2, 0, -26, true)
+	setLayerVel(2, 0, -26, true)
 	if mapFlagGet(757) then
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 		end}
 		sleep(1)
-		scrollLayer(2, 0, 0, true)
+		setLayerVel(2, 0, 0, true)
 		shakeScreen(241)
-		scrollLayer(2, 0, 8, true)
+		setLayerVel(2, 0, 8, true)
 		sleep(1/2)
-		scrollLayer(2, 0, 0, true)
+		setLayerVel(2, 0, 0, true)
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objAction(objIndex, 9, false)
 		end}
@@ -603,9 +603,9 @@ map356_npc0=||do
 			objAction(objIndex, 9, false)
 		end}
 		setMapLayer{layer=1, x=6, y=4, w=3, h=1, data={8, 9, 10}, refresh=true}
-		scrollLayer(2, 24, -40, true)
+		setLayerVel(2, 24, -40, true)
 		sleep(1)
-		scrollLayer(2, 0, 0, true)
+		setLayerVel(2, 0, 0, true)
 		sleep(1/2)
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objMove(objIndex, 0, 1)
@@ -648,7 +648,7 @@ map356_npc0=||do
 		objEnableAnimation(objIndex)
 	end}
 	sleep(5/4)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	shakeScreen(242)
 	sleep(1/2)
 
@@ -674,7 +674,7 @@ map356_npc0=||do
 	sleep(1/4)
 	dialog("[EDGAR]: Where's [SABIN] when you need him…? [SLEEP 16][KEYPRESS][END]", {async=true,hideBG=true,bottomOfScreen=true})
 	for i=1,3 do
-		scrollLayer(2, 4, 0, true)
+		setLayerVel(2, 4, 0, true)
 		objScript{objIndex=9, cb=|objIndex|do
 			objMove(objIndex, 3, 1)
 		end}
@@ -684,7 +684,7 @@ map356_npc0=||do
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objMove(objIndex, 3, 1)
 		end}
-		scrollLayer(2, 0, 0, true)
+		setLayerVel(2, 0, 0, true)
 		local _0a17b8=|objIndex|do
 			objSetSpeed(objIndex, 3)
 			objEnableAnimation(objIndex)
@@ -711,11 +711,11 @@ map356_npc0=||do
 		objScript{objIndex=4, block=true, cb=_0a17cd}
 	end
 
-	scrollLayer(2, 32, 0, true)
+	setLayerVel(2, 32, 0, true)
 	sleep(1/2)
-	scrollLayer(2, 8, -48, true)
+	setLayerVel(2, 8, -48, true)
 	sleep(1)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	sleep(1/2)
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 2)

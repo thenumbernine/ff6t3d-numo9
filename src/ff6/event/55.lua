@@ -415,10 +415,10 @@ map55_npc3=||do
 		objMove(objIndex, 0, 1)
 		objSetVisible(objIndex, false)
 	end}
-	scrollLayer(1, -10, 0, true)
+	setLayerVel(1, -10, 0, true)
 	sleep(7/4)
 	sleep(7/60)
-	scrollLayer(1, 0, 0, true)
+	setLayerVel(1, 0, 0, true)
 	setMapLayer{layer=1, x=16, y=19, w=5, h=12, data={217, 217, 245, 217, 245, 0, 0, 0, 0, 217, 0, 69, 54, 81, 81, 0, 241, 67, 96, 96, 0, 249, 58, 59, 60, 0, 85, 11, 12, 13, 0, 85, 27, 28, 29, 0, 120, 210, 194, 194, 0, 194, 194, 194, 194, 0, 87, 88, 81, 40, 217, 103, 104, 96, 56, 217, 116, 117, 231, 56}, refresh=true}
 	objScript{objIndex=18, cb=|objIndex|do
 		sleep(20/15)
@@ -447,10 +447,10 @@ map55_npc3=||do
 		objMove(objIndex, 0, 1)
 		objSetVisible(objIndex, false)
 	end}
-	scrollLayer(1, 10, 0, true)
+	setLayerVel(1, 10, 0, true)
 	sleep(7/4)
 	sleep(1/60)
-	scrollLayer(1, 0, 0, true)
+	setLayerVel(1, 0, 0, true)
 	setMapLayer{layer=1, x=32, y=16, w=4, h=1, data={195, 195, 195, 195}, refresh=true}
 	setMapLayer{layer=1, x=32, y=21, w=5, h=7, data={54, 81, 81, 68, 0, 67, 96, 96, 240, 0, 58, 59, 60, 248, 0, 11, 12, 13, 84, 0, 27, 28, 29, 84, 0, 210, 194, 194, 119, 0, 0, 244, 194, 194, 0}, refresh=true}
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -481,11 +481,11 @@ map55_npc3=||do
 		objSetVisible(objIndex, false)
 	end}
 	shakeScreen(245)
-	scrollLayer(1, 0, -10, true)
+	setLayerVel(1, 0, -10, true)
 	sleep(11/4)
 	fadeOut()
 	waitForFade()
-	scrollLayer(1, 0, 0, true)
+	setLayerVel(1, 0, 0, true)
 	mapFlagSet(267, false)
 	setMap{mapIndex=0, dir=0, pos={0x40, 0x4c}, async=true}
 	worldScript{cb=|objIndex|do

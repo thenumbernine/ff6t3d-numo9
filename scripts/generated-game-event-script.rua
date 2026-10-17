@@ -5167,7 +5167,7 @@ FinalBattleEnding=||do
 	end}
 	changeBackgroundPalette{func=2, color=7, intensity=3, 5, 7}
 	setFixedColorMathAdd(3, 1, 0)
-	scrollLayer(3, 0, 48, true)
+	setLayerVel(3, 0, 48, true)
 	sleep(3/4)
 	dialog("KEFKA: Now, for my next trick, I will make you all…disappear!", {hideBG=true,bottomOfScreen=true})
 	dialog("Kefka, you don't know what you're doing! Stop!", {hideBG=true,bottomOfScreen=true})
@@ -5292,30 +5292,30 @@ FinalBattleEnding=||do
 	setMapLayer{layer=1, x=8, y=19, w=15, h=13, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, refresh=true}
 	-- end _0a048a
 
-	scrollLayer(2, 0, 2, true)
+	setLayerVel(2, 0, 2, true)
 	sleep(1/2)
-	scrollLayer(2, 0, -8, true)
-	scrollLayer(1, 0, 2, true)
-	scrollLayer(3, 0, 2, true)
+	setLayerVel(2, 0, -8, true)
+	setLayerVel(1, 0, 2, true)
+	setLayerVel(3, 0, 2, true)
 	sleep(1/2)
-	scrollLayer(2, 0, -32, true)
+	setLayerVel(2, 0, -32, true)
 	sleep(1)
-	scrollLayer(1, 0, 1, true)
-	scrollLayer(3, 0, 1, true)
+	setLayerVel(1, 0, 1, true)
+	setLayerVel(3, 0, 1, true)
 	sleep(1)
-	scrollLayer(1, 0, 0, true)
-	scrollLayer(3, 0, 0, true)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(1, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	sleep(1/60)
 	_0a3e3a()
 	sleep(1/60)
-	scrollLayer(1, 0, -8, true)
-	scrollLayer(3, 0, -8, true)
-	scrollLayer(2, 0, 120, true)
+	setLayerVel(1, 0, -8, true)
+	setLayerVel(3, 0, -8, true)
+	setLayerVel(2, 0, 120, true)
 	sleep(1/2)
-	scrollLayer(1, 0, 0, true)
-	scrollLayer(3, 0, 0, true)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(1, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	flashScreenColor(224)
 	setMapLayer{layer=2, x=8, y=1, w=15, h=13, data={0, 0, 0, 0, 0, 0, 0, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 15, 0, 0, 46, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 31, 0, 0, 62, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 63, 0, 0, 93, 61, 0, 0, 0, 14, 15, 0, 0, 0, 66, 191, 47, 0, 93, 253, 151, 45, 0, 0, 30, 31, 0, 14, 15, 30, 151, 61, 85, 98, 166, 148, 45, 0, 0, 46, 47, 0, 30, 31, 46, 167, 154, 203, 167, 182, 164, 59, 0, 0, 60, 61, 0, 46, 47, 253, 151, 170, 187, 132, 199, 191, 191, 85, 51, 150, 151, 15, 62, 151, 166, 123, 202, 203, 203, 215, 196, 196, 188, 158, 139, 167, 31, 253, 167, 182, 187, 83, 215, 219, 231, 211, 195, 196, 148, 155, 197, 47, 166, 126, 127, 191, 171, 172, 54, 55, 56, 162, 163, 164, 171, 196, 61, 182, 142, 143, 191, 187, 188, 1, 1, 1, 178, 179, 180, 187, 27, 26}}
 	setMapLayer{layer=1, x=8, y=1, w=15, h=24, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 150, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 166, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 150, 45, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 166, 151, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 166, 162, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 22, 182, 155, 45, 76, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 150, 199, 171, 159, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 203, 215, 187, 196, 108, 0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 218, 219, 212, 196, 75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 234, 235, 228, 57, 91, 0, 0, 0, 0}}
@@ -5342,30 +5342,30 @@ FinalBattleEnding=||do
 	sortObjects()
 	playSound(6)
 	changeBackgroundPalette{func=5, color=7, intensity=0, 5, 7}
-	scrollLayer(2, 0, -8, true)
-	scrollLayer(1, 0, 32, true)
-	scrollLayer(3, 0, 32, true)
+	setLayerVel(2, 0, -8, true)
+	setLayerVel(1, 0, 32, true)
+	setLayerVel(3, 0, 32, true)
 	sleep(1)
-	scrollLayer(2, 0, -16, true)
-	scrollLayer(1, 0, 16, true)
-	scrollLayer(3, 0, 16, true)
+	setLayerVel(2, 0, -16, true)
+	setLayerVel(1, 0, 16, true)
+	setLayerVel(3, 0, 16, true)
 	for i=1,31 do
 		changeBackgroundPalette{func=6, color=7, intensity=3, 5, 7}
 	end
-	scrollLayer(1, 0, 2, true)
-	scrollLayer(3, 0, 2, true)
+	setLayerVel(1, 0, 2, true)
+	setLayerVel(3, 0, 2, true)
 	sleep(1)
-	scrollLayer(1, 0, 0, true)
-	scrollLayer(3, 0, 0, true)
+	setLayerVel(1, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
 	sleep(1/2)
-	scrollLayer(2, 0, -32, true)
-	scrollLayer(1, 0, -4, true)
-	scrollLayer(3, 0, -4, true)
+	setLayerVel(2, 0, -32, true)
+	setLayerVel(1, 0, -4, true)
+	setLayerVel(3, 0, -4, true)
 	sleep(1)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	sleep(1)
-	scrollLayer(1, 0, 0, true)
-	scrollLayer(3, 0, 0, true)
+	setLayerVel(1, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
 	objScript{objIndex=16, cb=|objIndex|do
 		repeat
 			objAction(objIndex, 36, false)
@@ -5619,15 +5619,15 @@ FinalBattleEnding=||do
 		end},
 	}
 	playSound(6)
-	scrollLayer(2, 0, 32, true)
+	setLayerVel(2, 0, 32, true)
 	sleep(6/4)
-	scrollLayer(2, 0, 16, true)
+	setLayerVel(2, 0, 16, true)
 	sleep(1/2)
-	scrollLayer(2, 0, 4, true)
+	setLayerVel(2, 0, 4, true)
 	sleep(1)
-	scrollLayer(2, 0, -4, true)
+	setLayerVel(2, 0, -4, true)
 	sleep(1/2)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	setMapLayer{layer=1, x=19, y=17, w=4, h=7, data={0, 6, 15, 0, 0, 22, 31, 0, 248, 150, 47, 0, 248, 159, 47, 0, 14, 166, 45, 7, 30, 182, 135, 63, 46, 179, 151, 47}}
 	refreshMapLayerChanges()
 	_0a3e3a()
@@ -5844,13 +5844,13 @@ FinalBattleEnding=||do
 	}
 	sleep(1/4)
 	playSound(6)
-	scrollLayer(2, 0, 32, true)
+	setLayerVel(2, 0, 32, true)
 	sleep(1/2)
-	scrollLayer(2, 0, 4, true)
+	setLayerVel(2, 0, 4, true)
 	sleep(1)
-	scrollLayer(2, 0, -2, true)
+	setLayerVel(2, 0, -2, true)
 	sleep(1/2)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	dialog("We will not allow you to harm another living thing.", {hideBG=true})
 	sleep(3/4)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -7096,17 +7096,17 @@ map356_npc0=map357_npc0:=||do
 		shakeScreen(243)
 		sleep(1/2)
 	end
-	scrollLayer(2, 0, -26, true)
+	setLayerVel(2, 0, -26, true)
 	if not mapFlagGet(757) then goto _0a1775 end
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 	end}
 	sleep(1)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	shakeScreen(241)
-	scrollLayer(2, 0, 8, true)
+	setLayerVel(2, 0, 8, true)
 	sleep(1/2)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
 	end}
@@ -7142,9 +7142,9 @@ map356_npc0=map357_npc0:=||do
 		objAction(objIndex, 9, false)
 	end}
 	setMapLayer{layer=1, x=6, y=4, w=3, h=1, data={8, 9, 10}, refresh=true}
-	scrollLayer(2, 24, -40, true)
+	setLayerVel(2, 24, -40, true)
 	sleep(1)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	sleep(1/2)
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
@@ -7186,7 +7186,7 @@ map356_npc0=map357_npc0:=||do
 			objEnableAnimation(objIndex)
 		end}
 		sleep(5/4)
-		scrollLayer(2, 0, 0, true)
+		setLayerVel(2, 0, 0, true)
 		shakeScreen(242)
 		sleep(1/2)
 		local _0a178f=|objIndex|do
@@ -7208,7 +7208,7 @@ map356_npc0=map357_npc0:=||do
 		sleep(1/4)
 		dialog("[EDGAR]: Where's [SABIN] when you need him…? [SLEEP 16][KEYPRESS][END]", {async=true,hideBG=true,bottomOfScreen=true})
 		for i=1,3 do
-			scrollLayer(2, 4, 0, true)
+			setLayerVel(2, 4, 0, true)
 			objScript{objIndex=9, cb=|objIndex|do
 				objMove(objIndex, 3, 1)
 			end}
@@ -7218,7 +7218,7 @@ map356_npc0=map357_npc0:=||do
 			objScript{objIndex=4, block=true, cb=|objIndex|do
 				objMove(objIndex, 3, 1)
 			end}
-			scrollLayer(2, 0, 0, true)
+			setLayerVel(2, 0, 0, true)
 			local _0a17b8=|objIndex|do
 				objSetSpeed(objIndex, 3)
 				objEnableAnimation(objIndex)
@@ -7241,11 +7241,11 @@ map356_npc0=map357_npc0:=||do
 				objScript{objIndex=9, cb=_0a17cd}
 				objScript{objIndex=6, cb=_0a17cd}
 				objScript{objIndex=4, block=true, cb=_0a17cd}
-		scrollLayer(2, 32, 0, true)
+		setLayerVel(2, 32, 0, true)
 		sleep(1/2)
-		scrollLayer(2, 8, -48, true)
+		setLayerVel(2, 8, -48, true)
 		sleep(1)
-		scrollLayer(2, 0, 0, true)
+		setLayerVel(2, 0, 0, true)
 		sleep(1/2)
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objMove(objIndex, 0, 2)
@@ -8427,14 +8427,14 @@ map356_npc0=map357_npc0:=||do
 		setMapLayer{layer=1, x=0, y=7, w=2, h=3, data={0, 0, 0, 0, 0, 0}}
 		setMapLayer{layer=2, x=0, y=7, w=2, h=3, data={162, 163, 178, 179, 23, 24}}
 		refreshMapLayerChanges()
-		scrollLayer(2, 0, -8, true)
+		setLayerVel(2, 0, -8, true)
 		sleep(1/2)
-		scrollLayer(2, 0, 0, true)
+		setLayerVel(2, 0, 0, true)
 		shakeScreen(242)
 		setMapLayer{layer=1, x=2, y=7, w=2, h=4, data={0, 0, 0, 0, 0, 0, 0, 0}}
 		setMapLayer{layer=2, x=2, y=6, w=2, h=4, data={0, 178, 162, 163, 178, 179, 23, 24}}
 		refreshMapLayerChanges()
-		scrollLayer(2, 0, -8, true)
+		setLayerVel(2, 0, -8, true)
 		sleep(1/2)
 		objScript{objIndex=6, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 3)
@@ -8443,7 +8443,7 @@ map356_npc0=map357_npc0:=||do
 			sleep(2/15)
 			objAction(objIndex, 32, false)
 		end}
-		scrollLayer(2, 0, 0, true)
+		setLayerVel(2, 0, 0, true)
 		shakeScreen(242)
 		setMapLayer{layer=1, x=4, y=7, w=2, h=3, data={0, 0, 0, 0, 0, 0}}
 		setMapLayer{layer=2, x=4, y=4, w=2, h=3, data={162, 163, 178, 179, 23, 24}}
@@ -8459,7 +8459,7 @@ map356_npc0=map357_npc0:=||do
 			objMove(objIndex, 1, 1)
 			objAction(objIndex, 23, false)
 		end}
-		scrollLayer(2, 0, -8, true)
+		setLayerVel(2, 0, -8, true)
 		sleep(1)
 		if not mapFlagGet(753) then goto _0a2079 end
 		objScript{objIndex=1, block=true, cb=|objIndex|do
@@ -8472,7 +8472,7 @@ map356_npc0=map357_npc0:=||do
 			objMoveDiag(objIndex, 2)
 		end}
 		sleep(6/4)
-		scrollLayer(2, 0, 0, true)
+		setLayerVel(2, 0, 0, true)
 		dialog("\n[CELES]: [LOCKE]!! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
 		sleep(1/4)
 		dialog("\n[LOCKE]: I will not let go…\n[PAUSE]…I promise! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
@@ -8504,7 +8504,7 @@ map356_npc0=map357_npc0:=||do
 			objMove(objIndex, 3, 1)
 		end}
 		sleep(6/4)
-		scrollLayer(2, 0, 0, true)
+		setLayerVel(2, 0, 0, true)
 		dialog("[SETZER]: Don't fall!\nRemember, you promised me you'd do your “Maria” act again! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
 		sleep(1)
 		objScript{objIndex=9, cb=_0a206a}
@@ -9537,7 +9537,7 @@ end
 _0ac90b()
 createObj(19)
 objSetVisible(19, true)
-scrollLayer(2, 0, 0, true)
+setLayerVel(2, 0, 0, true)
 _0ac9ed()
 objSetVisible(0, false)
 _0ac819()
@@ -9642,7 +9642,7 @@ objWaitFor(48)
 sleep(1/4)
 shakeScreen(243)
 sleep(1/2)
-scrollLayer(2, -64, 0, true)
+setLayerVel(2, -64, 0, true)
 sleep(1/2)
 objScript{objIndex=16, block=true, cb=|objIndex|do
 	objSetSpeed(objIndex, 1)
@@ -9697,8 +9697,8 @@ objSetSolid(16, false)
 objSetSolid(17, false)
 objSetSolid(18, false)
 objSetSolid(49, false)
-scrollLayer(1, -58, 0, true)
-scrollLayer(2, -106, 0, true)
+setLayerVel(1, -58, 0, true)
+setLayerVel(2, -106, 0, true)
 changeBackgroundPalette{func=5, color=7, intensity=0, 9, 9}
 local _0a280b=|objIndex|do
 	objSetSpeed(objIndex, 4)
@@ -9710,7 +9710,7 @@ objScript{objIndex=16, cb=_0a280b}
 objScript{objIndex=17, cb=_0a280b}
 objScript{objIndex=18, cb=_0a280b}
 sleep(2)
-scrollLayer(1, -48, 0, true)
+setLayerVel(1, -48, 0, true)
 sleep(1)
 local _0a2821=|objIndex|do
 	objSetSpeed(objIndex, 4)
@@ -11572,23 +11572,23 @@ end}
 objScript{objIndex=25, cb=|objIndex|do
 	objMove(objIndex, 0, 1)
 end}
-scrollLayer(1, 0, -32, true)
-scrollLayer(2, 0, -10, true)
+setLayerVel(1, 0, -32, true)
+setLayerVel(2, 0, -10, true)
 sleep(6/4)
-scrollLayer(1, 0, -16, true)
-scrollLayer(2, 0, -6, true)
+setLayerVel(1, 0, -16, true)
+setLayerVel(2, 0, -6, true)
 sleep(1/2)
 deleteObj(16)
 deleteObj(17)
 deleteObj(18)
 deleteObj(19)
 deleteObj(20)
-scrollLayer(1, 0, 0, true)
-scrollLayer(2, 1, -4, true)
+setLayerVel(1, 0, 0, true)
+setLayerVel(2, 1, -4, true)
 sleep(1/4)
-scrollLayer(2, 2, -2, true)
+setLayerVel(2, 2, -2, true)
 sleep(1/4)
-scrollLayer(2, 3, -1, true)
+setLayerVel(2, 3, -1, true)
 changeSpritePalette{func=5, color=7, intensity=0, 64, 79}
 objScript{objIndex=21, cb=|objIndex|do
 	objMoveDiag(objIndex, 7)
@@ -11611,7 +11611,7 @@ objScript{objIndex=23, cb=|objIndex|do
 	until false
 end}
 sleep(1/4)
-scrollLayer(2, 1, 1, true)
+setLayerVel(2, 1, 1, true)
 objScript{objIndex=22, cb=|objIndex|do
 	objSetSpeed(objIndex, 4)
 	objMoveDiag(objIndex, 7)
@@ -11651,7 +11651,7 @@ objScript{objIndex=25, cb=|objIndex|do
 	until false
 end}
 sleep(1/4)
-scrollLayer(2, 2, 4, true)
+setLayerVel(2, 2, 4, true)
 sleep(10/4)
 objScript{objIndex=23, cb=|objIndex|do
 	objSetSpeed(objIndex, 0)
@@ -11671,7 +11671,7 @@ for i=1,31 do
 	changeSpritePalette{func=6, color=7, intensity=3, 64, 79}
 	sleep(1/60)
 end
-scrollLayer(2, 1, 2, true)
+setLayerVel(2, 1, 2, true)
 objScript{objIndex=21, cb=|objIndex|do
 	objSetSpeed(objIndex, 0)
 	objMove(objIndex, 2, 1)
@@ -11684,7 +11684,7 @@ objScript{objIndex=21, cb=|objIndex|do
 	until false
 end}
 sleep(3/4)
-scrollLayer(2, 0, -2, true)
+setLayerVel(2, 0, -2, true)
 objScript{objIndex=22, cb=|objIndex|do
 	objMove(objIndex, 2, 1)
 	objMoveDiag(objIndex, 2)
@@ -12728,9 +12728,9 @@ map300_touch0=||do
 	_0af286()
 	sleep(1/2)
 	playSound(235)
-	scrollLayer(3, 0, 9, true)
+	setLayerVel(3, 0, 9, true)
 	sleep(1)
-	scrollLayer(3, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
 end
 map300_touch1=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
@@ -12739,9 +12739,9 @@ map300_touch1=||do
 		objScript{objIndex=16, cb=|objIndex|do
 			objMove(objIndex, 2, 2)
 		end}
-		scrollLayer(3, 0, -8)
+		setLayerVel(3, 0, -8)
 		sleep(6/4)
-		scrollLayer(3, 0, 0)
+		setLayerVel(3, 0, 0)
 		objWaitFor(16)
 		mapFlagSet(693, false)
 		mapFlagSet(918, false)
@@ -12749,9 +12749,9 @@ map300_touch1=||do
 		objScript{objIndex=16, cb=|objIndex|do
 			objMove(objIndex, 0, 2)
 		end}
-		scrollLayer(3, 0, 8)
+		setLayerVel(3, 0, 8)
 		sleep(6/4)
-		scrollLayer(3, 0, 0)
+		setLayerVel(3, 0, 0)
 		objWaitFor(16)
 		mapFlagSet(693, true)
 		mapFlagSet(918, true)
@@ -13308,7 +13308,7 @@ map301_npc4=||do
 	mapFlagSet(1011, false)
 	setMap{mapIndex=11, zUpper=true, dir=3, pos={0x17, 0x08}, noFadeIn=true, async=true}
 	changeMapPalette(6, 29)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	setMapAnimationSpeed{tile=0, speed=0}
 	setMapAnimationSpeed{tile=1, speed=0}
 	setMapAnimationSpeed{tile=2, speed=0}
@@ -13397,9 +13397,9 @@ map301_npc4=||do
 	setMapAnimationSpeed{tile=0, speed=32}
 	setMapAnimationSpeed{tile=1, speed=32}
 	setMapAnimationSpeed{tile=2, speed=32}
-	scrollLayer(2, -16, 0, true)
+	setLayerVel(2, -16, 0, true)
 	sleep(1/2)
-	scrollLayer(2, -64, 0, true)
+	setLayerVel(2, -64, 0, true)
 	sleep(1)
 	setMap{mapIndex=1, dir=0, pos={0x9e, 0x33}, vehicle=1}
 	vehicleScript{cb=|objIndex|do
@@ -13817,10 +13817,10 @@ _0a48d6=||do
 	setMapLayer{layer=1, x=9, y=15, w=2, h=2, data={0, 0, 3, 4}}
 	setMapLayer{layer=1, x=6, y=10, w=2, h=4, data={8, 0, 24, 0, 8, 0, 24, 0}}
 	refreshMapLayerChanges()
-	scrollLayer(2, 0, 16, true)
+	setLayerVel(2, 0, 16, true)
 	flashScreenColor(32)
 	sleep(1/2)
-	scrollLayer(2, 0, 10, true)
+	setLayerVel(2, 0, 10, true)
 	sleep(1/4)
 	playSound(18)
 	flashScreenColor(224)
@@ -13862,7 +13862,7 @@ _0a48d6=||do
 	setMapLayer{layer=2, x=7, y=7, w=5, h=14, data={0, 0, 0, 2, 3, 0, 0, 0, 103, 136, 0, 0, 0, 119, 136, 0, 0, 0, 176, 152, 0, 0, 0, 200, 103, 0, 0, 0, 184, 119, 0, 0, 0, 200, 176, 0, 0, 0, 0, 200, 0, 0, 0, 0, 184, 0, 0, 0, 0, 200, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}
 	refreshMapLayerChanges()
 	flashScreenColor(224)
-	scrollLayer(2, 0, 10, true)
+	setLayerVel(2, 0, 10, true)
 	sleep(1/4)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -13872,7 +13872,7 @@ _0a48d6=||do
 	end}
 	sleep(1/2)
 	playSound(6)
-	scrollLayer(2, 0, 2, true)
+	setLayerVel(2, 0, 2, true)
 	sleep(1/2)
 	for i=1,2 do _0ad033() end
 	objWaitFor(48)
@@ -13932,12 +13932,12 @@ _0a48d6=||do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 2, 2)
 	end}
-	scrollLayer(2, 0, -16, true)
+	setLayerVel(2, 0, -16, true)
 	sleep(1/2)
 	playSound(6)
-	scrollLayer(2, 0, -27, true)
+	setLayerVel(2, 0, -27, true)
 	sleep(1)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	sleep(1/4)
 	objWaitFor(48)
 	sleep(1/4)
@@ -13998,14 +13998,14 @@ _0a48d6=||do
 		objSetSpeed(objIndex, 0)
 		objMove(objIndex, 2, 1)
 	end}
-	scrollLayer(2, -12, 0, true)
+	setLayerVel(2, -12, 0, true)
 	sleep(1/4)
 	playSound(6)
-	scrollLayer(2, -4, 0, true)
+	setLayerVel(2, -4, 0, true)
 	sleep(8/4)
 	fadeOut()
 	waitForFade()
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	objWaitFor(48)
 	setMap{mapIndex=389, zUpper=true, dir=3, pos={0x08, 0x09}, noFadeIn=true, async=true}
 	changeBackgroundPalette{func=5, color=7, intensity=0, 5, 7}
@@ -14115,10 +14115,10 @@ _0a48d6=||do
 	_0a5dcc()
 	_0a5de7()
 	_0a5e01()
-	scrollLayer(2, -8, 0, true)
+	setLayerVel(2, -8, 0, true)
 	playSound(6)
 	sleep(1)
-	scrollLayer(2, -4, 0, true)
+	setLayerVel(2, -4, 0, true)
 	objScript{objIndex=22, cb=|objIndex|do
 		objAction(objIndex, 15, false)
 	end}
@@ -14131,7 +14131,7 @@ _0a48d6=||do
 		objSetVisible(objIndex, false)
 	end}
 	sleep(1/4)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	objScript{objIndex=22, cb=|objIndex|do
 		objAction(objIndex, 23, false)
 		sleep(1/15)
@@ -14145,10 +14145,10 @@ _0a48d6=||do
 		objAction(objIndex, 40, false)
 	end}
 	sleep(1/4)
-	scrollLayer(2, 32, 0, true)
+	setLayerVel(2, 32, 0, true)
 	objSetVisible(20, false)
 	sleep(1/4)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	objScript{objIndex=21, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 		objSetSpeed(objIndex, 4)
@@ -14157,9 +14157,9 @@ _0a48d6=||do
 		objMoveDiag(objIndex, 9)
 	end}
 	playSound(187)
-	scrollLayer(2, -3, 0, true)
+	setLayerVel(2, -3, 0, true)
 	sleep(2)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	setMap{mapIndex=381, zUpper=true, dir=3, pos={0x28, 0x1a}, noFadeIn=true}
 	playSound(165)
 	objScript{objIndex=16, cb=|objIndex|do
@@ -14208,8 +14208,8 @@ _0a48d6=||do
 		until false
 	end}
 	fadeIn()
-	scrollLayer(1, 4, -6, true)
-	scrollLayer(2, 4, 2, true)
+	setLayerVel(1, 4, -6, true)
+	setLayerVel(2, 4, 2, true)
 	sleep(1/2)
 	objScript{objIndex=17, cb=|objIndex|do
 		objDisableAnimation(objIndex)
@@ -14340,7 +14340,7 @@ _0a48d6=||do
 		sleep(3/15)
 		objAction(objIndex, 35, true)
 	end}
-	scrollLayer(2, 2, -12, true)
+	setLayerVel(2, 2, -12, true)
 	sleep(1/2)
 	objScript{objIndex=27, cb=|objIndex|do
 		objAction(objIndex, 9, true)
@@ -14426,7 +14426,7 @@ _0a48d6=||do
 		objSetVisible(objIndex, false)
 	end}
 	sleep(1/2)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	playSound(18)
 	for i=1,3 do _0ad033() end
 	objScript{objIndex=49, cb=|objIndex|do
@@ -15715,7 +15715,7 @@ FloatingIslandCinematic=map3_touch1:=||do
 	spcInterrupt(0xa00182)
 	playSound(165)
 	shakeScreen(250)
-	scrollLayer(2, -5, 8, true)
+	setLayerVel(2, -5, 8, true)
 	sleep(2)
 	objScript{objIndex=20, cb=|objIndex|do
 		objJumpHigh(objIndex)
@@ -15730,9 +15730,9 @@ FloatingIslandCinematic=map3_touch1:=||do
 		objMove(objIndex, 2, 5)
 		objSetVisible(objIndex, false)
 	end}
-	scrollLayer(2, -2, -2, true)
+	setLayerVel(2, -2, -2, true)
 	sleep(1)
-	scrollLayer(2, -1, 14, true)
+	setLayerVel(2, -1, 14, true)
 	sleep(12/4)
 	shakeScreen(249)
 	setMap{mapIndex=392, zUpper=true, dir=2, pos={0x0e, 0x28}, noFadeIn=true}
@@ -15743,7 +15743,7 @@ FloatingIslandCinematic=map3_touch1:=||do
 		changeBackgroundPalette{func=6, color=7, intensity=0, 5, 7}
 	end
 	fadeIn()
-	scrollLayer(3, 0, -12, true)
+	setLayerVel(3, 0, -12, true)
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
 		objMove(objIndex, 2, 8)
@@ -15798,7 +15798,7 @@ FloatingIslandCinematic=map3_touch1:=||do
 	objWaitFor(48)
 	fadeOut()
 	waitForFade()
-	scrollLayer(3, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
 	cutscene'floating island'
 	setMap{mapIndex=394, zUpper=true, dir=2, pos={0x34, 0x14}, noFadeIn=true, useStartEvent=true, async=true}
 	spcInterrupt(0x00f082)
@@ -16400,10 +16400,10 @@ objScript{objIndex=17, cb=|objIndex|do
 	objMove(objIndex, 0, 1)
 	objSetVisible(objIndex, false)
 end}
-scrollLayer(1, -10, 0, true)
+setLayerVel(1, -10, 0, true)
 sleep(7/4)
 sleep(7/60)
-scrollLayer(1, 0, 0, true)
+setLayerVel(1, 0, 0, true)
 setMapLayer{layer=1, x=16, y=19, w=5, h=12, data={217, 217, 245, 217, 245, 0, 0, 0, 0, 217, 0, 69, 54, 81, 81, 0, 241, 67, 96, 96, 0, 249, 58, 59, 60, 0, 85, 11, 12, 13, 0, 85, 27, 28, 29, 0, 120, 210, 194, 194, 0, 194, 194, 194, 194, 0, 87, 88, 81, 40, 217, 103, 104, 96, 56, 217, 116, 117, 231, 56}, refresh=true}
 objScript{objIndex=18, cb=|objIndex|do
 	sleep(20/15)
@@ -16432,10 +16432,10 @@ objScript{objIndex=16, cb=|objIndex|do
 	objMove(objIndex, 0, 1)
 	objSetVisible(objIndex, false)
 end}
-scrollLayer(1, 10, 0, true)
+setLayerVel(1, 10, 0, true)
 sleep(7/4)
 sleep(1/60)
-scrollLayer(1, 0, 0, true)
+setLayerVel(1, 0, 0, true)
 setMapLayer{layer=1, x=32, y=16, w=4, h=1, data={195, 195, 195, 195}, refresh=true}
 setMapLayer{layer=1, x=32, y=21, w=5, h=7, data={54, 81, 81, 68, 0, 67, 96, 96, 240, 0, 58, 59, 60, 248, 0, 11, 12, 13, 84, 0, 27, 28, 29, 84, 0, 210, 194, 194, 119, 0, 0, 244, 194, 194, 0}, refresh=true}
 objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -16466,11 +16466,11 @@ objScript{objIndex=18, cb=|objIndex|do
 	objSetVisible(objIndex, false)
 end}
 shakeScreen(245)
-scrollLayer(1, 0, -10, true)
+setLayerVel(1, 0, -10, true)
 sleep(11/4)
 fadeOut()
 waitForFade()
-scrollLayer(1, 0, 0, true)
+setLayerVel(1, 0, 0, true)
 mapFlagSet(267, false)
 setMap{mapIndex=0, dir=0, pos={0x40, 0x4c}, async=true}
 worldScript{cb=|objIndex|do
@@ -22250,12 +22250,12 @@ map175_touch3=||do
 	setUserControl(true)
 	_0aee5a()
 	playSound(234)
-	scrollLayer(3, 0, -8, true)
+	setLayerVel(3, 0, -8, true)
 	for i=1,31 do
 		changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
 		sleep(5/60)
 	end
-	scrollLayer(3, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
 end
 -- called by 167, 168
 _0a8ae3=||do
@@ -25375,13 +25375,13 @@ map218_npc12=||do
 		end}
 		dialog"GESTAHL: We will own this world!\nHa, ha, ha…"
 		shakeScreen(243)
-		scrollLayer(3, -4, 0, true)
+		setLayerVel(3, -4, 0, true)
 		sleep(56/60)
 		shakeScreen(245)
-		scrollLayer(1, 4, 0, true)
+		setLayerVel(1, 4, 0, true)
 		sleep(15/4)
-		scrollLayer(3, 0, 0, true)
-		scrollLayer(1, 0, 0, true)
+		setLayerVel(3, 0, 0, true)
+		setLayerVel(1, 0, 0, true)
 		playSound(237)
 		shakeScreen(243)
 		shakeScreen(248)
@@ -33739,7 +33739,7 @@ end
 -- only called by 383
 local _0ae4d4=||do
 	stopTimer(1)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 end
 map393_touch5=||do
 	if mapFlagGet(497) then return end
@@ -33761,9 +33761,9 @@ map393_touch5=||do
 	_0ae661()
 
 	playSound(6)
-	scrollLayer(2, 0, 2, true)
+	setLayerVel(2, 0, 2, true)
 	sleep(3/4)
-	scrollLayer(2, 2, -16, true)
+	setLayerVel(2, 2, -16, true)
 	sleep(1)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objMoveDiag(objIndex, 11)
@@ -33796,9 +33796,9 @@ map393_touch8=map393_touch9:=||do
 	_0ae786()
 
 	playSound(6)
-	scrollLayer(2, 0, 6, true)
+	setLayerVel(2, 0, 6, true)
 	sleep(1/2)
-	scrollLayer(2, 4, -36, true)
+	setLayerVel(2, 4, -36, true)
 	_0ad033()
 	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=_0ae4d4}
 	mapFlagSet(499, true)
@@ -33819,9 +33819,9 @@ map393_touch11=||do
 	_0ae82e()
 
 	playSound(6)
-	scrollLayer(2, 0, 3, true)
+	setLayerVel(2, 0, 3, true)
 	sleep(3/4)
-	scrollLayer(2, -1, -32, true)
+	setLayerVel(2, -1, -32, true)
 	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=_0ae4d4}
 	mapFlagSet(501, true)
 end
@@ -33842,9 +33842,9 @@ map393_touch13=map393_touch14:=||do
 	_0ae892()
 
 	playSound(6)
-	scrollLayer(2, 0, -1, true)
+	setLayerVel(2, 0, -1, true)
 	sleep(3/4)
-	scrollLayer(2, 0, -8, true)
+	setLayerVel(2, 0, -8, true)
 	startTimer{duration=480, timerIndex=1, pauseInMenu=true, cb=_0ae4d4}
 	mapFlagSet(503, true)
 end
@@ -43631,7 +43631,7 @@ _0b2a07=||do
 	setMapAnimationSpeed{tile=2, speed=32}
 	setMapAnimationSpeed{tile=3, speed=32}
 	setMapAnimationSpeed{tile=4, speed=32}
-	scrollLayer(2, -8, 0, true)
+	setLayerVel(2, -8, 0, true)
 	changeBackgroundPalette{func=7, color=7, intensity=3, 96, 111}
 end
 _0b2a1e=||do
@@ -43640,7 +43640,7 @@ _0b2a1e=||do
 	setMapAnimationSpeed{tile=2, speed=0}
 	setMapAnimationSpeed{tile=3, speed=0}
 	setMapAnimationSpeed{tile=4, speed=0}
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	for i=1,31 do
 		changeBackgroundPalette{func=4, color=7, intensity=3, 96, 111}
 	end
@@ -53788,16 +53788,16 @@ _0b812c=||do
 	objScript{objIndex=49, cb=|objIndex|do
 		changeLayerPriority(3)
 	end}
-	scrollLayer(2, 0, 16)
+	setLayerVel(2, 0, 16)
 	sleep(2)
-	scrollLayer(2, 0, 0)
+	setLayerVel(2, 0, 0)
 	playSound(187)
 	shakeScreen(248)
 	_0b6a37()
 	startTimer{duration=256, timerIndex=0, pauseInMenu=true, cb=||do
 		setUserControl(false)
 		shakeScreen(251)
-		scrollLayer(2, 0, -128)
+		setLayerVel(2, 0, -128)
 		if not mapFlagGet(497) or mapFlagGet(437) then
 			--_0b8170
 			sleep(1/4)
@@ -53805,7 +53805,7 @@ _0b812c=||do
 				changeLayerPriority(2)
 				objAction(objIndex, 9, false)
 			end}
-			scrollLayer(2, 0, 0)
+			setLayerVel(2, 0, 0)
 			playSound(187)
 			objWaitFor(49)
 			sleep(1/2)
@@ -53818,7 +53818,7 @@ _0b812c=||do
 			objScript{objIndex=49, cb=|objIndex|do
 				objAction(objIndex, 9, false)
 			end}
-			scrollLayer(2, 0, 0)
+			setLayerVel(2, 0, 0)
 			playSound(187)
 			objWaitFor(49)
 			sleep(1/2)
@@ -53827,7 +53827,7 @@ _0b812c=||do
 			if not mapFlagGet(295) then return _0b812c() end
 		else
 			sleep(1/4)
-			scrollLayer(2, 0, 0)
+			setLayerVel(2, 0, 0)
 			playSound(187)
 			shakeScreen(248)
 			sleep(1)
@@ -61569,35 +61569,35 @@ map141_touch7=map141_touch8:=||do
 	playSong(60)
 	sleep(3/4)
 	mapFlagSet(460, true)
-	scrollLayer(1, 20, 0, true)
+	setLayerVel(1, 20, 0, true)
 	sleep(3/4)
-	scrollLayer(1, 19, 0, true)
+	setLayerVel(1, 19, 0, true)
 	sleep(1)
-	scrollLayer(1, 18, 0, true)
+	setLayerVel(1, 18, 0, true)
 	sleep(1)
-	scrollLayer(1, 17, 0, true)
+	setLayerVel(1, 17, 0, true)
 	sleep(1)
-	scrollLayer(1, 16, 0, true)
+	setLayerVel(1, 16, 0, true)
 	sleep(1)
-	scrollLayer(1, 9, 0, true)
+	setLayerVel(1, 9, 0, true)
 	sleep(1)
-	scrollLayer(1, 8, 0, true)
+	setLayerVel(1, 8, 0, true)
 	sleep(1)
-	scrollLayer(1, 7, 0, true)
+	setLayerVel(1, 7, 0, true)
 	sleep(1)
-	scrollLayer(1, 6, 0, true)
+	setLayerVel(1, 6, 0, true)
 	sleep(1)
-	scrollLayer(1, 5, 0, true)
+	setLayerVel(1, 5, 0, true)
 	sleep(3/4)
-	scrollLayer(1, 4, 0, true)
+	setLayerVel(1, 4, 0, true)
 	sleep(3/4)
-	scrollLayer(1, 3, 0, true)
+	setLayerVel(1, 3, 0, true)
 	sleep(3/4)
-	scrollLayer(1, 2, 0, true)
+	setLayerVel(1, 2, 0, true)
 	sleep(1)
-	scrollLayer(1, 1, 0, true)
+	setLayerVel(1, 1, 0, true)
 	sleep(1)
-	scrollLayer(1, 0, 0, true)
+	setLayerVel(1, 0, 0, true)
 	sleep(2)
 	playSound(146)
 	sleep(1)
@@ -61671,9 +61671,9 @@ map141_touch7=map141_touch8:=||do
 	setMapLayer{layer=1, x=109, y=7, w=1, h=2, data={184, 200}}
 	setMapLayer{layer=1, x=116, y=7, w=1, h=2, data={184, 190}}
 	refreshMapLayerChanges()
-	scrollLayer(2, 16, 0, true)
+	setLayerVel(2, 16, 0, true)
 	sleep(1/4)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	objSetVisible(49, false)
 	sortObjects()
 	setMapLayer{layer=2, x=26, y=5, w=1, h=5, data={0, 0, 0, 0, 196}, refresh=true}
@@ -62025,7 +62025,7 @@ map141_touch7=map141_touch8:=||do
 	end}
 	dialog"Departing?!"
 	spcInterrupt(0x802010)
-	scrollLayer(1, 1, 0, true)
+	setLayerVel(1, 1, 0, true)
 	sleep(1/2)
 	objScript{objIndex=32, cb=|objIndex|do
 		sleep(1/15)
@@ -62066,7 +62066,7 @@ map141_touch7=map141_touch8:=||do
 		objMove(objIndex, 1, 8)
 	end}
 	sleep(3/4)
-	scrollLayer(1, 2, 0, true)
+	setLayerVel(1, 2, 0, true)
 	objWaitFor(33)
 	objScript{objIndex=33, cb=|objIndex|do
 		repeat
@@ -62076,31 +62076,31 @@ map141_touch7=map141_touch8:=||do
 			sleep(3/15)
 		until false
 	end}
-	scrollLayer(1, 3, 0, true)
+	setLayerVel(1, 3, 0, true)
 	sleep(1)
 	objSetVisible(32, false)
 	objSetVisible(34, false)
 	dialog("[CYAN]: Please, wait! [SLEEP 2][KEYPRESS][END]", {async=true})
-	scrollLayer(1, 4, 0, true)
+	setLayerVel(1, 4, 0, true)
 	objScript{objIndex=33, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 0)
 	end}
-	scrollLayer(1, 5, 0, true)
+	setLayerVel(1, 5, 0, true)
 	sleep(6/4)
 	objScript{objIndex=33, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 3, 2)
 		objSetDir(objIndex, 0)
 	end}
-	scrollLayer(1, 6, 0, true)
+	setLayerVel(1, 6, 0, true)
 	sleep(1/2)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 		changeLayerPriority(3)
 	end}
-	scrollLayer(1, 7, 0, true)
+	setLayerVel(1, 7, 0, true)
 	objSetSolid(17, false)
 	objSetVisible(17, true)
 	sleep(3/4)
@@ -62116,7 +62116,7 @@ map141_touch7=map141_touch8:=||do
 	end}
 	objSetSolid(18, false)
 	objSetVisible(18, true)
-	scrollLayer(1, 8, 0, true)
+	setLayerVel(1, 8, 0, true)
 	sleep(1/4)
 	dialog("[CYAN]: Owain… [SLEEP 2][KEYPRESS][END]", {async=true})
 	objScript{objIndex=48, cb=|objIndex|do
@@ -62135,7 +62135,7 @@ map141_touch7=map141_touch8:=||do
 	objScript{objIndex=17, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}
-	scrollLayer(1, 9, 0, true)
+	setLayerVel(1, 9, 0, true)
 	sleep(1/4)
 	objScript{objIndex=33, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -62151,69 +62151,69 @@ map141_touch7=map141_touch8:=||do
 	setMapAnimationSpeed{tile=3, speed=10}
 	setMapAnimationSpeed{tile=4, speed=10}
 	sleep(1/4)
-	scrollLayer(1, 10, 0, true)
+	setLayerVel(1, 10, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 11, 0, true)
+	setLayerVel(1, 11, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 12, 0, true)
+	setLayerVel(1, 12, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 13, 0, true)
+	setLayerVel(1, 13, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 14, 0, true)
+	setLayerVel(1, 14, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 15, 0, true)
+	setLayerVel(1, 15, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 16, 0, true)
+	setLayerVel(1, 16, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 17, 0, true)
+	setLayerVel(1, 17, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 18, 0, true)
+	setLayerVel(1, 18, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 19, 0, true)
+	setLayerVel(1, 19, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 20, 0, true)
+	setLayerVel(1, 20, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 21, 0, true)
+	setLayerVel(1, 21, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 22, 0, true)
+	setLayerVel(1, 22, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 23, 0, true)
+	setLayerVel(1, 23, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 24, 0, true)
+	setLayerVel(1, 24, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 25, 0, true)
+	setLayerVel(1, 25, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 26, 0, true)
+	setLayerVel(1, 26, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 27, 0, true)
+	setLayerVel(1, 27, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 28, 0, true)
+	setLayerVel(1, 28, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 28, 0, true)
+	setLayerVel(1, 28, 0, true)
 	sleep(3/4)
 	dialog("My love.\nYou made me so happy.\nDon't forget me. [SLEEP 8][KEYPRESS][END]", {hideBG=true})
 	sleep(1/4)
 	dialog("Dad!\nI'll make sure Mom's all right! [SLEEP 8][KEYPRESS][END]", {hideBG=true})
-	scrollLayer(1, 29, 0, true)
+	setLayerVel(1, 29, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 30, 0, true)
+	setLayerVel(1, 30, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 31, 0, true)
+	setLayerVel(1, 31, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 32, 0, true)
+	setLayerVel(1, 32, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 33, 0, true)
+	setLayerVel(1, 33, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 34, 0, true)
+	setLayerVel(1, 34, 0, true)
 	sleep(1/4)
-	scrollLayer(1, 35, 0, true)
+	setLayerVel(1, 35, 0, true)
 	sleep(1/4)
 	fadeOutSong(48)
-	scrollLayer(1, 0, 0, true)
+	setLayerVel(1, 0, 0, true)
 	sleep(2)
 	playSound(146)
 	sleep(3/4)
-	scrollLayer(1, 0, 0, true)
+	setLayerVel(1, 0, 0, true)
 	sleep(1)
 	objScript{objIndex=33, block=true, cb=|objIndex|do
 		sleep(5/15)
@@ -62480,20 +62480,20 @@ map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=m
 				objMove(objIndex, 2, 2)
 				objSetDir(objIndex, 0)
 			end}
-			scrollLayer(1, 0, -6, true)
-			scrollLayer(2, 0, 4, true)
-			scrollLayer(3, 0, 4, true)
+			setLayerVel(1, 0, -6, true)
+			setLayerVel(2, 0, 4, true)
+			setLayerVel(3, 0, 4, true)
 			spcInterrupt(0xff0881)
 			objWaitFor(49)
 			sleep(2)
-			scrollLayer(1, 0, 0, true)
-			scrollLayer(2, 0, 0, true)
-			scrollLayer(3, 0, 0, true)
+			setLayerVel(1, 0, 0, true)
+			setLayerVel(2, 0, 0, true)
+			setLayerVel(3, 0, 0, true)
 			sleep(6/4)
 			setScreenLocked(true)
-			scrollLayer(1, 0, -6, true)
-			scrollLayer(2, 0, 4, true)
-			scrollLayer(3, 0, 4, true)
+			setLayerVel(1, 0, -6, true)
+			setLayerVel(2, 0, 4, true)
+			setLayerVel(3, 0, 4, true)
 			objScript{objIndex=49, cb=|objIndex|do
 				objSetSpeed(objIndex, 3)
 				objMove(objIndex, 0, 2)
@@ -62507,9 +62507,9 @@ map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=m
 			sleep(6/4)
 			fadeOut(16)
 			waitForFade()
-			scrollLayer(1, 0, 0, true)
-			scrollLayer(2, 0, 0, true)
-			scrollLayer(3, 0, 0, true)
+			setLayerVel(1, 0, 0, true)
+			setLayerVel(2, 0, 0, true)
+			setLayerVel(3, 0, 0, true)
 			objWaitFor(49)
 			setScreenLocked(false)
 			fadeOutSong(15)
@@ -75582,7 +75582,7 @@ map411_touch0=map411_touch1:=map411_touch2:=||do
 	fadeOutSong(192)
 	playSound(103)
 	_0c9ad5()
-	scrollLayer(3, 0, -10, true)
+	setLayerVel(3, 0, -10, true)
 	for i=1,31 do
 		changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
 		changeBackgroundPalette{func=4, color=7, intensity=3, 9, 11}
@@ -75616,7 +75616,7 @@ map411_touch0=map411_touch1:=map411_touch2:=||do
 		changeBackgroundPalette{func=1, color=3, intensity=3, 11, 11}
 		sleep(1/4)
 	end
-	scrollLayer(3, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
 	sleep(1/2)
 	playSound(103)
 	for i=1,8 do
@@ -78698,11 +78698,11 @@ map313_touch20=||do
 	--end _0c32db
 
 	sleep(2)
-	scrollLayer(3, 0, 10, true)
+	setLayerVel(3, 0, 10, true)
 	sleep(20/4)
 	_0c32b9()
 	sleep(1)
-	scrollLayer(3, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
 	sleep(6/4)
 	fadeOutSong(240)
 	fadeOut(2)
@@ -81948,7 +81948,7 @@ map154_npc1=||do
 		objDisableAnimation(objIndex)
 		objMove(objIndex, 2, 1)
 	end}
-	scrollLayer(2, 0, -10, true)
+	setLayerVel(2, 0, -10, true)
 	objScript{objIndex=18, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objDisableAnimation(objIndex)
@@ -81968,9 +81968,9 @@ map154_npc1=||do
 		objMoveDiag(objIndex, 3)
 	end}
 	sleep(3/4)
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	sleep(1/2)
-	scrollLayer(2, 0, -3, true)
+	setLayerVel(2, 0, -3, true)
 	objScript{objIndex=18, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objEnableAnimation(objIndex)
@@ -82021,7 +82021,7 @@ map154_npc1=||do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 1)
 	end}
-	scrollLayer(2, 0, -2, true)
+	setLayerVel(2, 0, -2, true)
 	sleep(1)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -82032,7 +82032,7 @@ map154_npc1=||do
 	fadeOutSong(128)
 	fadeOut(4)
 	waitForFade()
-	scrollLayer(2, 0, 0, true)
+	setLayerVel(2, 0, 0, true)
 	shakeScreen(240)
 	setScreenLocked(false)
 	setMap{mapIndex=154, dir=0, pos={0x32, 0x2d}, noFadeIn=true, useStartEvent=true, async=true}

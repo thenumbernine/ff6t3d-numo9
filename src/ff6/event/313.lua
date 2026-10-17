@@ -1381,11 +1381,11 @@ map313_touch20=||do
 	--end _0c32db
 
 	sleep(2)
-	scrollLayer(3, 0, 10, true)
+	setLayerVel(3, 0, 10, true)
 	sleep(20/4)
 	_0c32b9()
 	sleep(1)
-	scrollLayer(3, 0, 0, true)
+	setLayerVel(3, 0, 0, true)
 	sleep(6/4)
 	fadeOutSong(240)
 	fadeOut(2)
