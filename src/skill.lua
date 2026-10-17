@@ -8,7 +8,9 @@ local buildChooseListEntries = |skill, ent, job| do
 	local entries = table()
 	if job then
 		for _,subskill in ipairs(skill.subskills) do
-			if ent.skillsUnlocked[skill.name..'/'..subskill.name] then
+			if ent.skillsUnlocked[skill.name..'/'..subskill.name]
+			and (not skill.canSeeSubSkill or skill:canSeeSubSkill(subskill, ent))
+			then
 				local canUse = true
 				if skill.canUseSubSkill then
 					canUse = skill:canUseSubSkill(subskill, ent)
@@ -40,7 +42,9 @@ skill:
 		...
 	},
 
-	canUseSubSkill(self, subskill) returns true|false whether the subskill can be used (optional, dependant on subskills),
+	canUseSubSkill(self, subskill, ent) returns true|false whether the subskill can be used (optional, dependant on subskills),
+
+	canSeeSubSkill(self, subskill, ent) returns bool whether to show or hide this subskill (optional)
 
 	onClick = what to do when the client clicks on this skill.
 		typically calculates targeting info and passes it to the server

@@ -447,10 +447,10 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 				--local tilemapImg = Image(256, 256, 3, 'uint8_t'):clear()
 				local tilemapIndex, tilemapOfs, tilemapImg = getTileMapRegion(vec2i(size.x, size.y))
 
+				-- what about event-script tile setting?
+				-- should I set position here or in renderer?
 				local posx, posy = 0, 0
 				if mapInfo!.layerPos[layerIndex]
-				-- if we have a position for the layer, but we're using parallax, then the position is going to be relative to the view
-				--and map.parallax == 0
 				then
 					posx, posy = mapInfo.layerPos[layerIndex]:unpack()
 				end

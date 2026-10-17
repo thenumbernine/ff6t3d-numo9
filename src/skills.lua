@@ -118,7 +118,8 @@ local skills = table{
 			table.filteri(items, |item| item.useInBattle)
 			:mapi(createSubSkillForItem)
 			:setmetatable(nil),
-		canUseSubSkill = canUseSubSkillItem,
+		--canUseSubSkill = canUseSubSkillItem,	-- grey out missing items (properly depicts what you have unlocked in-battle)
+		canSeeSubSkill = canUseSubSkillItem,		-- hide missing items (... but seeing all possible items gets cluttered)
 		getTargetRange = |:, args| {1,99},
 		performSkill = |:, args| do
 			args.ent:runAnim'handsup'
@@ -202,7 +203,8 @@ local skills = table{
 			table.filteri(items, |item| item.throwable)
 			:mapi(createSubSkillForItem)
 			:setmetatable(nil),
-		canUseSubSkill = canUseSubSkillItem,
+		--canUseSubSkill = canUseSubSkillItem,	-- grey out missing
+		canSeeSubSkill = canUseSubSkillItem,	-- hide missing
 		getTargetRange = |:, args| {args.ent:stat'move', args.ent:stat'jump'},
 		getTargetArea = |:, args| args.subskill.item.area or {0,1},
 		performSkill = |:, args| do
@@ -221,7 +223,8 @@ local skills = table{
 			table.filteri(items, |item| item.type == 'Tool')
 			:mapi(createSubSkillForItem)
 			:setmetatable(nil),
-		canUseSubSkill = canUseSubSkillItem,
+		--canUseSubSkill = canUseSubSkillItem,	-- grey out missing
+		canSeeSubSkill = canUseSubSkillItem,	-- hide missing
 		-- necessary? don't exist?
 		--getEntTargetingInfo = |:, args| args.subskill.item:getEntTargetingInfo(args),
 		--getAreaGenerator = |:, args| args.subskill.item:getAreaGenerator(args),
