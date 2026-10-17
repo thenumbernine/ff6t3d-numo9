@@ -482,6 +482,7 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 			end
 
 			local layerInfo = table.union({}, layoutTilemapEntry)
+			layerInfo.pos = table.union({}, layerInfo.pos)
 			thisMapAuxInfo.layers[layerIndex] = layerInfo
 
 			if map['wavyLayer'..layerIndex] ~= 0 then

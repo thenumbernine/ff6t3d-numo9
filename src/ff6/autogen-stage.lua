@@ -89,6 +89,13 @@ AutogenStage.draw = |:, client|do
 	local t = time()
 
 	self.animFrameIndex = math.floor(t * 15)
+--[[
+type == 2: is messing up
+palAnim==2
+used by: 313, 314, 316, 317, 382
+palAnim==6
+used by: 120, 210, 285
+--]]
 
 	-- TODO on update instead of draw?
 	if aux.palAnim then

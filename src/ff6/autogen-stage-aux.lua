@@ -19754,8 +19754,7 @@ local auxs = {
 		}
 	},
 	-- 357
-	(function()
-		local root = {
+	{
 		colorMath=1,
 		layers={
 			{
@@ -19773,6 +19772,7 @@ local auxs = {
 				tilemapOfsY=224
 			},
 			{
+				pos={0, 0},
 				size={32, 32},
 				tilemap=4,
 				tilemapOfsX=32,
@@ -19814,10 +19814,7 @@ local auxs = {
 				z=0
 			}
 		}
-	} 
-	root.layers[3].pos = root.layers[2].pos 
-		return root 
-	end)(),
+	},
 	-- 358
 	{
 		colorMath=1,
@@ -21122,8 +21119,7 @@ local auxs = {
 		}
 	},
 	-- 381
-	(function()
-		local root = {
+	{
 		layers={
 			{
 				pos={0, 0},
@@ -21133,6 +21129,7 @@ local auxs = {
 				tilemapOfsY=64
 			},
 			{
+				pos={0, 0},
 				size={64, 64},
 				tilemap=9,
 				tilemapOfsX=64,
@@ -21173,10 +21170,7 @@ local auxs = {
 				z=0
 			}
 		}
-	} 
-	root.layers[2].pos = root.layers[1].pos 
-		return root 
-	end)(),
+	},
 	-- 382
 	{
 		layers={

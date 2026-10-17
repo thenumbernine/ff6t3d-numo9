@@ -1461,32 +1461,24 @@ loadStage = |index|do
 				local y = math.floor(math.clamp(255 - playerEnt.pos.y, 0, 255))
 
 				local tileProps = stage.getTileProps and stage:getTileProps(1, x, y)
-
-				local battleBG = 0xf & (tileProps >> 8)
-				local isVeldt = 0 ~= 0x2000 & tileProps
 				local enemyEncounters = 0 ~= 0x0040 & tileProps
-				if enemyEncounters then
-					--local hasMonsterBattles = 0 ~= 0x40 & tileProps	-- this is everywhere tho, right?
-					--local blocksWalking = 0 ~= 0x10 & tileProps		-- TODO this but not here
-					--local isPhoenixCave = 0 ~= 0x4000 & tileProps		-- TODO this but not here... as a touch trigger?
-					--local isKefkasTower = 0 ~= 0x8000 & tileProps		-- TODO this but not here... as a touch trigger?
+				if not enemyEncounters then return end
 
-					-- this is {grass, forest, desert, dirt}
-					-- and now I have to export the terrain/tile data of the original world maps ...
-					local terrainIndex = terrainForBattleBG![battleBG]
+				-- this is {grass, forest, desert, dirt}
+				-- and now I have to export the terrain/tile data of the original world maps ...
+				local battleBG = 0xf & (tileProps >> 8)
+				local terrainIndex = terrainForBattleBG![battleBG]
 
-					local sx = x >> 5
-					local sy = y >> 5
-					local sectorIndex = sx | (sy << 3) | (mapIndex << 6)
-					local worldSectorRandomBattleInfo = worldSectorRandomBattlesPerTerrain![1+sectorIndex]
+				local sectorIndex = (x >> 5) | ((y >> 5) << 3) | (mapIndex << 6)
+				local worldSectorRandomBattleInfo = worldSectorRandomBattlesPerTerrain![1+sectorIndex]
 
-					local encounterRate = 3 & (worldSectorRandomBattleInfo![5] >> (terrainIndex << 1))
+				local encounterRate = 3 & (worldSectorRandomBattleInfo![5] >> (terrainIndex << 1))
 
-					-- 0-255: lookup into randomBattleOptions / game.monsterRandomBattles
-					local randomBattleIndex = worldSectorRandomBattleInfo![1+terrainIndex]
+				-- 0-255: lookup into randomBattleOptions / game.monsterRandomBattles
+				local randomBattleIndex = worldSectorRandomBattleInfo![1+terrainIndex]
 
-					return randomBattleIndex, rateModifierForEncounterRate![encounterRate], isVeldt
-				end
+				local isVeldt = 0 ~= 0x2000 & tileProps
+				return randomBattleIndex, rateModifierForEncounterRate![encounterRate], isVeldt
 			end
 		end
 	end
