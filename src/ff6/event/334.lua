@@ -74,6 +74,12 @@ local _0c11ae=||do
 	end
 end
 
+-- 334 only
+local _0c14a6=||do
+	setMapLayer{layer=1, x=30, y=50, w=1, h=2, data={69, 69}}
+	refreshMapLayerChanges()
+end
+
 map334_touch0=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) or not mapFlagGet(496) then return end
 	_0a03e7()

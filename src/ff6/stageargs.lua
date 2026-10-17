@@ -125,7 +125,10 @@ return |stageArgs|do
 						-- 2) run the start-event on a new thread ...
 						-- ... but it is supposed to block sometimes, so bad idea?
 
-						eventEnv.addEventThread(|| setMap(doorInfo))
+						eventEnv.addEventThread(|| do
+							for i=1,5 do yield() end	-- wait for other position setters to finish, esp if you just ended a battle
+							setMap(doorInfo)
+						end)
 					end
 
 					local door = TouchTrigger(so)
