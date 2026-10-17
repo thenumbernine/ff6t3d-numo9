@@ -29,9 +29,6 @@ local randomBattleOptions = require 'ff6.monster-formations'.randomBattleOptions
 local worldSectorRandomBattlesPerTerrain = require 'ff6.monster-formations'.worldSectorRandomBattlesPerTerrain
 
 
--- used for the autogen 2D WoB WoR monsters
-local tilePropsDataBlobBaseIndex = dataBlobIndexForName!['generated world 0 tile props']
-
 -- defined later
 local loadStage, unloadStage
 
@@ -1389,6 +1386,7 @@ loadStage = |index|do
 	stage?:onload()
 
 	-- autogen stage battle stuff
+	-- TODO move to autogen map class?
 	if args.randomBattleIndex
 	or args.worldRandomBattles
 	then
@@ -1462,38 +1460,33 @@ loadStage = |index|do
 				local x = math.floor(math.clamp(playerEnt.pos.x, 0, 255))
 				local y = math.floor(math.clamp(255 - playerEnt.pos.y, 0, 255))
 
-				-- so the layout data is a lookup per-tile into the tileprops, which is a uint16 of flags
-				local aux = stage.aux
-				local layerInfo = aux.layers[1]
-				local tile55 = tget(layerInfo.tilemap, x + layerInfo.tilemapOfsX, y + layerInfo.tilemapOfsY)
-				local tileIndex = ((tile55 >> 1) & 0xf) | ((tile55 >> 2) & 0xf0)
+				local tileProps = stage.getTileProps and stage:getTileProps(1, x, y)
 
-				local tilePropsDataBlobIndex = aux.tilePropsDataRelIndex + tilePropsDataBlobBaseIndex
-				local tilePropsBlobAddr = blobaddr('data', tilePropsDataBlobIndex)
-				-- "WorldTileProps" in ff6/ff6.lua
-				local tileProps = peekw(tilePropsBlobAddr + (tileIndex << 1))
 				local battleBG = 0xf & (tileProps >> 8)
 				local isVeldt = 0 ~= 0x2000 & tileProps
-				--local hasMonsterBattles = 0 ~= 0x40 & tileProps	-- this is everywhere tho, right?
-				--local blocksWalking = 0 ~= 0x10 & tileProps		-- TODO this but not here
-				--local isPhoenixCave = 0 ~= 0x4000 & tileProps		-- TODO this but not here... as a touch trigger?
-				--local isKefkasTower = 0 ~= 0x8000 & tileProps		-- TODO this but not here... as a touch trigger?
+				local enemyEncounters = 0 ~= 0x0020 & tileProps
+				if enemyEncounters then
+					--local hasMonsterBattles = 0 ~= 0x40 & tileProps	-- this is everywhere tho, right?
+					--local blocksWalking = 0 ~= 0x10 & tileProps		-- TODO this but not here
+					--local isPhoenixCave = 0 ~= 0x4000 & tileProps		-- TODO this but not here... as a touch trigger?
+					--local isKefkasTower = 0 ~= 0x8000 & tileProps		-- TODO this but not here... as a touch trigger?
 
-				-- this is {grass, forest, desert, dirt}
-				-- and now I have to export the terrain/tile data of the original world maps ...
-				local terrainIndex = terrainForBattleBG![battleBG]
+					-- this is {grass, forest, desert, dirt}
+					-- and now I have to export the terrain/tile data of the original world maps ...
+					local terrainIndex = terrainForBattleBG![battleBG]
 
-				local sx = x >> 5
-				local sy = y >> 5
-				local sectorIndex = sx | (sy << 3) | (mapIndex << 6)
-				local worldSectorRandomBattleInfo = worldSectorRandomBattlesPerTerrain![1+sectorIndex]
+					local sx = x >> 5
+					local sy = y >> 5
+					local sectorIndex = sx | (sy << 3) | (mapIndex << 6)
+					local worldSectorRandomBattleInfo = worldSectorRandomBattlesPerTerrain![1+sectorIndex]
 
-				local encounterRate = 3 & (worldSectorRandomBattleInfo![5] >> (terrainIndex << 1))
+					local encounterRate = 3 & (worldSectorRandomBattleInfo![5] >> (terrainIndex << 1))
 
-				-- 0-255: lookup into randomBattleOptions / game.monsterRandomBattles
-				local randomBattleIndex = worldSectorRandomBattleInfo![1+terrainIndex]
+					-- 0-255: lookup into randomBattleOptions / game.monsterRandomBattles
+					local randomBattleIndex = worldSectorRandomBattleInfo![1+terrainIndex]
 
-				return randomBattleIndex, rateModifierForEncounterRate![encounterRate], isVeldt
+					return randomBattleIndex, rateModifierForEncounterRate![encounterRate], isVeldt
+				end
 			end
 		end
 	end

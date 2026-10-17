@@ -613,27 +613,36 @@ Client.update = |:|do
 			if ent.pos.z > .5 then	-- can I use 'onground' flag here?
 				ent.vel.z -= dt * 1
 			else
-				-- (same as 'x' at first)
-				-- dismount all in party
-				for _,e in ipairs(army.ents) do
-					if e then
-						e.vehicle = nil
-						e.eventVehicle = nil
-					end
-				end
-				local gameState = require 'ff6.gamestate'
-				gameState.refreshViewForVehicle()
+				ent.pos.z = .5
 
-				-- position the airship wherever the leader is
-				gameState.airship.hidden = false
-				gameState.airship:moveToStage(stage, ent.standPos)
-
-				-- see if we are landing on anything
 				local tileProps = stage.getTileProps and stage:getTileProps(1, ent.standPos.x, ent.standPos.y)
-				if 0 ~= 0x4000 & tileProps then
-					eventEnv.run'EnterPhoenixCave'
-				elseif 0 ~= 0x8000 & tileProps then
-					eventEnv.run'EnterKefkasTower'
+				if tileProps then
+					local airshipCanLand = 0 == 2 & tileProps
+					local phoenixCave = 0 ~= 0x4000 & tileProps
+					local kefkasTower = 0 ~= 0x8000 & tileProps
+					if airshipCanLand or phoenixCave or kefkasTower then
+						-- (same as 'x' at first)
+						-- dismount all in party
+						for _,e in ipairs(army.ents) do
+							if e then
+								e.vehicle = nil
+								e.eventVehicle = nil
+							end
+						end
+						local gameState = require 'ff6.gamestate'
+						gameState.refreshViewForVehicle()
+
+						-- position the airship wherever the leader is
+						gameState.airship.hidden = false
+						gameState.airship:moveToStage(stage, ent.standPos)
+
+						-- see if we are landing on anything
+						if phoenixCave then
+							eventEnv.run'EnterPhoenixCave'
+						elseif kefkasTower then
+							eventEnv.run'EnterKefkasTower'
+						end
+					end
 				end
 			end
 		end
