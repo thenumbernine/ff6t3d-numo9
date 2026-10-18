@@ -13,6 +13,8 @@ local dirForIndex = require 'util'.dirForIndex
 local fork = require 'util'.fork
 local join = require 'util'.join
 local threads = require 'util'.threads
+local rgba_5551_to_4ch = require 'util'.rgba_5551_to_4ch
+local rgba_4ch_to_5551 = require 'util'.rgba_4ch_to_5551
 local anims = require 'anims'
 local charBaselineStats = require 'charstats'.charBaselineStats
 local charNames = require 'charstats'.charNames	-- 1-based
@@ -1233,7 +1235,7 @@ tintColors=|colorFlags, first, last|do
 	local stage = client and client.stage
 	if not stage then return end
 	for i=first,last do
-		local rgba5551 =  pal(
+		local rgba5551 = pal(
 			i < 128
 			and (i + stage.paletteOffset) + (stage.palette << 8)
 			or (i - 128) | (paletteBlobIndexForName!['Characters #1'] << 8)
@@ -2084,22 +2086,6 @@ disableFixedColorMath=||do
 	finalBlendMode = nil
 	finalBlendColor:set(1,1,1)
 end
-
--- returns r,g,b,a in range [0,31]
-rgba_5551_to_4ch = |x|(
-	x & 0x1f,
-	(x >> 5) & 0x1f,
-	(x >> 10) & 0x1f,
-	(x & 0x8000 == 0 and 0 or 31)
-)
-
--- accepts r,g,b in range [0,31] and a as zero or nonzero
-rgba_4ch_to_5551 = |r,g,b,a|(
-	(0x001f & r)
-	| (0x03e0 & (g << 5))
-	| (0x7c00 & (b << 10))
-	| (a == 0 and 0 or 0x8000)
-)
 
 --[[
 args:

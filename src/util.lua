@@ -120,6 +120,21 @@ local drawTextWithBorder = |str, color, borderColor, scaleX, scaleY| do
 	return width
 end
 
+-- returns r,g,b,a in range [0,31]
+rgba_5551_to_4ch = |x|(
+	x & 0x1f,
+	(x >> 5) & 0x1f,
+	(x >> 10) & 0x1f,
+	(x & 0x8000 == 0 and 0 or 31)
+)
+
+-- accepts r,g,b in range [0,31] and a as zero or nonzero
+rgba_4ch_to_5551 = |r,g,b,a|(
+	(0x001f & r)
+	| (0x03e0 & (g << 5))
+	| (0x7c00 & (b << 10))
+	| (a == 0 and 0 or 0x8000)
+)
 
 return {
 	dt = dt,
@@ -135,4 +150,6 @@ return {
 	join = join,
 	colors = colors,
 	drawTextWithBorder = drawTextWithBorder,
+	rgba_5551_to_4ch = rgba_5551_to_4ch,
+	rgba_4ch_to_5551 = rgba_4ch_to_5551,
 }

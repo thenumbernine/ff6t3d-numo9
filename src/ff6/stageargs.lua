@@ -126,7 +126,8 @@ return |stageArgs|do
 						-- ... but it is supposed to block sometimes, so bad idea?
 
 						eventEnv.addEventThread(|| do
-							for i=1,5 do yield() end	-- wait for other position setters to finish, esp if you just ended a battle
+							-- wait for other position setters to finish, esp if you just ended a battle
+							for i=1,5 do yield() end
 							setMap(doorInfo)
 						end)
 					end

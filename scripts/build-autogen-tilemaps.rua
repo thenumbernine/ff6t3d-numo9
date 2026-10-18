@@ -159,8 +159,8 @@ for mapIndex=0,game.countof(game.maps)-1 do
 	mapAuxInfo[1+mapIndex] = thisMapAuxInfo
 
 	-- here for now, but later I'll move it to scripts/build-stages (along with the rest of the layers)
-	if map.paletteAnimation ~= 0 then
-		thisMapAuxInfo.palAnim = map.paletteAnimation
+	if map.palAnim ~= 0 then
+		thisMapAuxInfo.palAnim = map.palAnim
 	end
 	if map.scroll ~= 0 then
 		thisMapAuxInfo.scroll = map.scroll
@@ -581,14 +581,54 @@ keys: sheets = per-ff6-layer which tile sheet to use
 	f:write'}\n'
 	f:write'\n'
 
+	f:write'local palAnimPulseData = {'
+	for i=0,ffi.sizeof(game.palAnimPulseData)-1 do
+		f:write(i > 0 and ', ' or '')
+		f:write(tostring(game.palAnimPulseData[i] >> 4))
+	end
+	f:write'}\n'
+	f:write'\n'
+
 	f:write'local palAnims= {\n'
 	for i=0,game.countof(game.mapPalAnim)-1,2 do
-		f:write'\t{'
+		f:write'\t{\n'
 		for j=0,1 do
 			local palAnim = game.mapPalAnim + (i + j)
-			f:write(tostring(palAnim)..',')
+			if palAnim.type == 8 then
+				-- disabled
+				f:write'\t\tnil,\n'
+			else
+				f:write'\t\t{\n'
+				f:write('\t\t\t', 'frameDelay=', palAnim.frameDelay, ',\n')
+				f:write('\t\t\t', 'firstColor=', palAnim.firstColor_x2 >> 1, ',\n')
+				local numColors = (palAnim.numColors_x2_1 >> 1) + 1
+				f:write('\t\t\t', 'numColors=', numColors, ',\n')
+				if palAnim.type == 2 then
+					-- for type==8 numFrames==0
+					-- for type==1 numFrames==1
+					-- for type==3 numFrames==15
+					-- but only type==2 has varying numFrames
+					--f:write('\t\t\t', 'numFrames=', palAnim.numFrames, ',\n')
+					--f:write('\t\t\t', 'offset=', palAnim.customOffset, ',\n')
+					f:write('\t\t\t', 'frames={\n')
+					local srcp = ffi.cast('uint16_t*', game.mapPalAnimCustomData + palAnim.customOffset)
+					for frame=0,palAnim.numFrames-1 do
+						f:write'\t\t\t\t{'
+						for i=0,numColors-1 do
+							if i > 0 then f:write', ' end
+							f:write(('0x%04x'):format(srcp[0]))
+							srcp+=1
+						end
+						f:write'},\n'
+					end
+					f:write'\t\t\t},\n'
+				elseif palAnim.type == 3 then
+					f:write('\t\t\t', 'pulseData=palAnimPulseData,\n')
+				end
+				f:write'\t\t},\n'
+			end
 		end
-		f:write'},\n'
+		f:write'\t},\n'
 	end
 	f:write'}\n'
 	f:write'\n'

@@ -54,17 +54,123 @@ local scrolls = {
 	{{parallax={16, 16},vel={0, 0}},{parallax={16, 16},vel={8, 8}}},
 }
 
+local palAnimPulseData = {7, 8, 9, 10, 11, 12, 13, 14, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6}
+
 local palAnims= {
-	{{colorCounter=1, type=1, frameCounter=4, firstColor=136, numColors=4, romColorOffset=0},{colorCounter=1, type=1, frameCounter=4, firstColor=18, numColors=4, romColorOffset=0},},
-	{{colorCounter=1, type=1, frameCounter=8, firstColor=194, numColors=14, romColorOffset=0},{colorCounter=0, type=8, frameCounter=0, firstColor=0, numColors=0, romColorOffset=0},},
-	{{colorCounter=1, type=1, frameCounter=8, firstColor=122, numColors=4, romColorOffset=0},{colorCounter=0, type=8, frameCounter=0, firstColor=0, numColors=0, romColorOffset=0},},
-	{{colorCounter=8, type=2, frameCounter=16, firstColor=192, numColors=30, romColorOffset=0},{colorCounter=0, type=8, frameCounter=0, firstColor=0, numColors=0, romColorOffset=0},},
-	{{colorCounter=0, type=8, frameCounter=0, firstColor=0, numColors=0, romColorOffset=0},{colorCounter=0, type=8, frameCounter=0, firstColor=0, numColors=0, romColorOffset=0},},
-	{{colorCounter=4, type=2, frameCounter=24, firstColor=160, numColors=30, romColorOffset=256},{colorCounter=4, type=2, frameCounter=24, firstColor=224, numColors=14, romColorOffset=384},},
-	{{colorCounter=1, type=1, frameCounter=8, firstColor=18, numColors=4, romColorOffset=0},{colorCounter=0, type=8, frameCounter=0, firstColor=0, numColors=0, romColorOffset=0},},
-	{{colorCounter=15, type=3, frameCounter=4, firstColor=186, numColors=0, romColorOffset=0},{colorCounter=0, type=8, frameCounter=0, firstColor=0, numColors=0, romColorOffset=0},},
-	{{colorCounter=15, type=3, frameCounter=16, firstColor=162, numColors=16, romColorOffset=0},{colorCounter=15, type=3, frameCounter=8, firstColor=34, numColors=0, romColorOffset=0},},
-	{{colorCounter=15, type=3, frameCounter=16, firstColor=62, numColors=0, romColorOffset=0},{colorCounter=0, type=8, frameCounter=0, firstColor=0, numColors=0, romColorOffset=0},},
+	{
+		{
+			frameDelay=4,
+			firstColor=68,
+			numColors=3,
+		},
+		{
+			frameDelay=4,
+			firstColor=9,
+			numColors=3,
+		},
+	},
+	{
+		{
+			frameDelay=8,
+			firstColor=97,
+			numColors=8,
+		},
+		nil,
+	},
+	{
+		{
+			frameDelay=8,
+			firstColor=61,
+			numColors=3,
+		},
+		nil,
+	},
+	{
+		{
+			frameDelay=16,
+			firstColor=96,
+			numColors=16,
+			frames={
+				{0x0000, 0x21b0, 0x1d8e, 0x194c, 0x194c, 0x152b, 0x150a, 0x194c, 0x152b, 0x150a, 0x152b, 0x150a, 0x14e9, 0x150a, 0x14e9, 0x10c8},
+				{0x0000, 0x21b0, 0x1d8e, 0x194c, 0x1d8e, 0x194c, 0x152b, 0x194c, 0x152b, 0x150a, 0x150a, 0x14e9, 0x10c8, 0x150a, 0x14e9, 0x10c8},
+				{0x0000, 0x21b0, 0x1d8e, 0x194c, 0x1d8e, 0x194c, 0x152b, 0x150a, 0x14e9, 0x10c8, 0x150a, 0x14e9, 0x10c8, 0x150a, 0x14e9, 0x10c8},
+				{0x0000, 0x21b0, 0x1d8e, 0x194c, 0x150a, 0x14e9, 0x10c8, 0x150a, 0x14e9, 0x10c8, 0x150a, 0x14e9, 0x10c8, 0x150a, 0x14e9, 0x10c8},
+				{0x0000, 0x21b0, 0x1d8e, 0x194c, 0x150a, 0x14e9, 0x10c8, 0x150a, 0x14e9, 0x10c8, 0x150a, 0x14e9, 0x10c8, 0x150a, 0x14e9, 0x10c8},
+				{0x0000, 0x21b0, 0x1d8e, 0x194c, 0x152b, 0x150a, 0x14e9, 0x150a, 0x14e9, 0x10c8, 0x150a, 0x14e9, 0x10c8, 0x150a, 0x14e9, 0x10c8},
+				{0x0000, 0x21b0, 0x1d8e, 0x194c, 0x152b, 0x150a, 0x14e9, 0x152b, 0x150a, 0x14e9, 0x150a, 0x14e9, 0x10c8, 0x150a, 0x14e9, 0x10c8},
+				{0x0000, 0x21b0, 0x1d8e, 0x194c, 0x194c, 0x152b, 0x150a, 0x152b, 0x150a, 0x14e9, 0x152b, 0x150a, 0x14e9, 0x150a, 0x14e9, 0x10c8},
+			},
+		},
+		nil,
+	},
+	{
+		nil,
+		nil,
+	},
+	{
+		{
+			frameDelay=24,
+			firstColor=80,
+			numColors=16,
+			frames={
+				{0x0000, 0x1a4c, 0x15cb, 0x1569, 0x0d47, 0x15a9, 0x0842, 0x14a6, 0x218d, 0x1d2b, 0x10c8, 0x0c85, 0x20a5, 0x20a5, 0x20a5, 0x398a},
+				{0x0000, 0x1a4c, 0x15cb, 0x1569, 0x0d47, 0x15a9, 0x0842, 0x14a6, 0x218d, 0x1d2b, 0x10c8, 0x0c85, 0x20a5, 0x398a, 0x20a5, 0x0c85},
+				{0x0000, 0x1a4c, 0x15cb, 0x1569, 0x0d47, 0x15a9, 0x0842, 0x14a6, 0x218d, 0x1d2b, 0x10c8, 0x0c85, 0x398a, 0x0c85, 0x20a5, 0x10c8},
+				{0x0000, 0x1a4c, 0x15cb, 0x1569, 0x0d47, 0x15a9, 0x0842, 0x14a6, 0x218d, 0x1d2b, 0x10c8, 0x0c85, 0x20a5, 0x398a, 0x20a5, 0x10c8},
+			},
+		},
+		{
+			frameDelay=24,
+			firstColor=112,
+			numColors=8,
+			frames={
+				{0x0000, 0x0842, 0x0c85, 0x20a5, 0x20a5, 0x20a5, 0x398a, 0x7c1f},
+				{0x7c1f, 0x7c1f, 0x7c1f, 0x7c1f, 0x7c1f, 0x7c1f, 0x7c1f, 0x7c1f},
+				{0x0000, 0x0842, 0x0c85, 0x20a5, 0x20a5, 0x398a, 0x0842, 0x7c1f},
+				{0x7c1f, 0x7c1f, 0x7c1f, 0x7c1f, 0x7c1f, 0x7c1f, 0x7c1f, 0x7c1f},
+			},
+		},
+	},
+	{
+		{
+			frameDelay=8,
+			firstColor=9,
+			numColors=3,
+		},
+		nil,
+	},
+	{
+		{
+			frameDelay=4,
+			firstColor=93,
+			numColors=1,
+			pulseData=palAnimPulseData,
+		},
+		nil,
+	},
+	{
+		{
+			frameDelay=16,
+			firstColor=81,
+			numColors=9,
+			pulseData=palAnimPulseData,
+		},
+		{
+			frameDelay=8,
+			firstColor=17,
+			numColors=1,
+			pulseData=palAnimPulseData,
+		},
+	},
+	{
+		{
+			frameDelay=16,
+			firstColor=31,
+			numColors=1,
+			pulseData=palAnimPulseData,
+		},
+		nil,
+	},
 }
 
 local auxs = {

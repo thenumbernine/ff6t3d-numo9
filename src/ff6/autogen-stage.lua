@@ -3,6 +3,8 @@ local vec3 = require 'vec.vec3'
 local Stage = require 'stage'
 local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
+local rgba_5551_to_4ch = require 'util'.rgba_5551_to_4ch
+local rgba_4ch_to_5551 = require 'util'.rgba_4ch_to_5551
 local mapAuxInfo = require 'ff6.autogen-stage-aux'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
@@ -34,6 +36,8 @@ AutogenStage.initData = |:, args|do
 	-- store here so we can dynamically update
 	self.layersPos = table.map(self.aux.layers, |layer| vec2(layer.pos))
 	self.layersVel = table.map(self.aux.layers, |layer| vec2())
+
+	self.palAnimFrames = {0,0}
 end
 
 --[[
@@ -117,19 +121,50 @@ type==8 <-> "disabled"
 
 	-- TODO on update instead of draw?
 	if aux.palAnim then
-		for _,palAnim in ipairs(aux.palAnim) do	-- what about 2? per-layer? hmm then I need separate palettes for each layer?
-			if math.floor(t*60) % math.max(1, palAnim.frameCounter) == 0 then
-				local firstColor = palAnim.firstColor >> 1
-				local numColors = (palAnim.numColors >> 1)+1
-				local pi0 = firstColor | (paletteDynamicBlobIndex << 8)
-				local rgb = pal(pi0)
-				for i=1,numColors-1 do
-					local pi = ((i + firstColor) & 0xff) | (paletteDynamicBlobIndex << 8)
-					local rgbNext = pal(pi)
-					pal(pi, rgb)
-					rgb = rgbNext
+		for palAnim12Index=1,2 do
+			local palAnim = aux.palAnim[palAnim12Index]
+			if palAnim
+			and math.floor(t*60) % math.max(1, palAnim.frameDelay) == 0
+			then
+				local firstColor = palAnim.firstColor
+				local numColors = palAnim.numColors
+				if palAnim.frames then
+					-- read next frame
+					self.palAnimFrames[palAnim12Index] += 1
+					self.palAnimFrames[palAnim12Index] %= #palAnim.frames
+					local frame = palAnim.frames[1+self.palAnimFrames[palAnim12Index]]
+					for i=0,numColors-1 do
+						pal(((i + firstColor) & 0xff) | (paletteDynamicBlobIndex << 8), 0x8000 ~ frame[1+i])
+					end
+				elseif palAnim.pulseData then
+					-- pulse
+					self.palAnimFrames[palAnim12Index] += 1
+					self.palAnimFrames[palAnim12Index] %= #palAnim.pulseData
+					local pulseData = palAnim.pulseData
+					local intensity = pulseData[1 + self.palAnimFrames[palAnim12Index]] / 15
+
+					for i=0,numColors-1 do
+						local ii = ((i + firstColor) & 0xff)
+						local rgba5551 = pal((ii + self.paletteOffset) + (self.palette << 8))	-- should we inc past 128 into the next map palette?
+						local r,g,b,a = rgba_5551_to_4ch(rgba5551)
+						r *= intensity
+						g *= intensity
+						b *= intensity
+						rgba5551 = rgba_4ch_to_5551(r,g,b,a)
+						pal(ii | (paletteDynamicBlobIndex << 8), rgba5551)
+					end
+				else -- cycle colors
+					-- cycle palette colors
+					local pi0 = firstColor | (paletteDynamicBlobIndex << 8)
+					local rgb = pal(pi0)
+					for i=1,numColors-1 do
+						local pi = ((i + firstColor) & 0xff) | (paletteDynamicBlobIndex << 8)
+						local rgbNext = pal(pi)
+						pal(pi, rgb)
+						rgb = rgbNext
+					end
+					pal(pi0, rgb)
 				end
-				pal(pi0, rgb)
 			end
 		end
 	end
@@ -144,11 +179,12 @@ type==8 <-> "disabled"
 	poke(ramaddr'paletteBlobIndex', paletteDynamicBlobIndex)
 	--]]
 
-	-- [[ for layer 3? or for animated layers, which layer 3 is very often?
+	-- for layer 3? or for animated layers, which layer 3 is very often?
 	-- bake this into build/stages eventually
 	local paletteAnimBlobIndex, paletteAnimOffset = paletteDynamicBlobIndex, 0
-	if aux.paletteAnimation then
-		local paletteAnimIndex = (aux.paletteAnimation or 0) << 7
+	--[[
+	if aux.palAnim then -- hmm why use the original if it's an animated palette?
+		local paletteAnimIndex = (aux.palAnim or 0) << 7
 		paletteAnimBlobIndex = paletteBlobIndexForName!['generated maps #0'] + (paletteAnimIndex >> 8)
 		paletteAnimOffset = paletteAnimIndex & 0xff
 	end

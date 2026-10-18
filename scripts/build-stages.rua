@@ -219,7 +219,7 @@ these are all outside vs inside flags:
 	-- args of original game
 		--[[
 		{name='palette', type='uint8_t'},						-- 0x19
-		{name='paletteAnimation', type='uint8_t'},				-- 0x1a
+		{name='palAnim', type='uint8_t'},						-- 0x1a
 		{name='attacks', type='uint8_t:7'},						-- 5.0-6
 		{name='windowMask', type='uint8_t:2'},					-- 6.0-1: 0=default, 1=imperial camp, 2=ebot's rock, 3=kefka's tower spotlight
 		{name='unknown_6_2', type='uint8_t:6'},					-- 6.2-7
