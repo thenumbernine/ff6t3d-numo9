@@ -306,6 +306,7 @@ type==8 <-> "disabled"
 						-- TODO here, ripple effects ...
 						--  but you have to do that by splitting up per scanline
 
+						--[[ works ish but it's slow
 						if layerInfo.wavy then
 							local wavyInfo = layer == 3 and self.wavyInfos[2] or self.wavyInfos[1]
 							local waveAmpl = wavyInfo.ampl / 16
@@ -333,6 +334,7 @@ type==8 <-> "disabled"
 								lastY = y0
 							end
 						else
+						--]]do
 							tilemap(
 								layerInfo.tilemapOfsX,		-- tileX
 								layerInfo.tilemapOfsY,		-- tileY
