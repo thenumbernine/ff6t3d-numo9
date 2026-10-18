@@ -616,9 +616,9 @@ keys: sheets = per-ff6-layer which tile sheet to use
 						f:write'\t\t\t\t{'
 						for i=0,numColors-1 do
 							if i > 0 then f:write', ' end
-							f:write(('0x%04x'):format(srcp[0]))
-							srcp+=1
+							f:write(('0x%04x'):format(srcp[i]))
 						end
+						srcp += 16
 						f:write'},\n'
 					end
 					f:write'\t\t\t},\n'
