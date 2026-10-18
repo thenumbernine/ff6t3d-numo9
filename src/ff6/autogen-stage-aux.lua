@@ -2685,7 +2685,7 @@ local auxs = {
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={3},
+				sheetBlobIndexOffsets={105},
 				z=0
 			},
 			{
@@ -3072,31 +3072,31 @@ local auxs = {
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={105, 106, 107, 108},
+				sheetBlobIndexOffsets={106, 107, 108, 109},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={105, 106, 107, 108},
+				sheetBlobIndexOffsets={106, 107, 108, 109},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={109, 110, 111, 112},
+				sheetBlobIndexOffsets={110, 111, 112, 113},
 				z=1
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={109, 110, 111, 112},
+				sheetBlobIndexOffsets={110, 111, 112, 113},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=3,
-				sheetBlobIndexOffsets={113, 114, 115, 116, 113, 114, 115, 116},
+				sheetBlobIndexOffsets={114, 115, 116, 117, 114, 115, 116, 117},
 				z=0
 			}
 		}
@@ -3127,31 +3127,31 @@ local auxs = {
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={105, 106, 107, 108},
+				sheetBlobIndexOffsets={106, 107, 108, 109},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={105, 106, 107, 108},
+				sheetBlobIndexOffsets={106, 107, 108, 109},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={109, 110, 111, 112},
+				sheetBlobIndexOffsets={110, 111, 112, 113},
 				z=1
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={109, 110, 111, 112},
+				sheetBlobIndexOffsets={110, 111, 112, 113},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=3,
-				sheetBlobIndexOffsets={113, 114, 115, 116, 113, 114, 115, 116},
+				sheetBlobIndexOffsets={114, 115, 116, 117, 114, 115, 116, 117},
 				z=0
 			}
 		}
@@ -3179,25 +3179,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={117, 118, 119, 120},
+				sheetBlobIndexOffsets={118, 119, 120, 121},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={117, 118, 119, 120},
+				sheetBlobIndexOffsets={118, 119, 120, 121},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={121, 122, 123, 124},
+				sheetBlobIndexOffsets={122, 123, 124, 125},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={121, 122, 123, 124},
+				sheetBlobIndexOffsets={122, 123, 124, 125},
 				z=1
 			}
 		}
@@ -3232,25 +3232,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={125, 125, 125, 125},
+				sheetBlobIndexOffsets={126, 126, 126, 126},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={126, 127, 128, 129},
+				sheetBlobIndexOffsets={127, 128, 129, 130},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={130, 130, 130, 130},
+				sheetBlobIndexOffsets={131, 131, 131, 131},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={131, 131, 131, 131},
+				sheetBlobIndexOffsets={132, 132, 132, 132},
 				z=1
 			}
 		}
@@ -3285,25 +3285,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={125, 125, 125, 125},
+				sheetBlobIndexOffsets={126, 126, 126, 126},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={126, 127, 128, 129},
+				sheetBlobIndexOffsets={127, 128, 129, 130},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={130, 130, 130, 130},
+				sheetBlobIndexOffsets={131, 131, 131, 131},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={131, 131, 131, 131},
+				sheetBlobIndexOffsets={132, 132, 132, 132},
 				z=1
 			}
 		}
@@ -3338,25 +3338,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={125, 125, 125, 125},
+				sheetBlobIndexOffsets={126, 126, 126, 126},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={126, 127, 128, 129},
+				sheetBlobIndexOffsets={127, 128, 129, 130},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={130, 130, 130, 130},
+				sheetBlobIndexOffsets={131, 131, 131, 131},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={131, 131, 131, 131},
+				sheetBlobIndexOffsets={132, 132, 132, 132},
 				z=1
 			}
 		}
@@ -3391,25 +3391,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={125, 125, 125, 125},
+				sheetBlobIndexOffsets={126, 126, 126, 126},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={126, 127, 128, 129},
+				sheetBlobIndexOffsets={127, 128, 129, 130},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={130, 130, 130, 130},
+				sheetBlobIndexOffsets={131, 131, 131, 131},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={131, 131, 131, 131},
+				sheetBlobIndexOffsets={132, 132, 132, 132},
 				z=1
 			}
 		}
@@ -3444,25 +3444,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={132, 132, 132, 132},
-				z=0
-			},
-			{
-				animSpeed=1024,
-				layer=1,
 				sheetBlobIndexOffsets={133, 133, 133, 133},
 				z=0
 			},
 			{
 				animSpeed=1024,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={135, 135, 135, 135},
+				sheetBlobIndexOffsets={136, 136, 136, 136},
 				z=1
 			}
 		}
@@ -3492,25 +3492,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={132, 132, 132, 132},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={133, 133, 133, 133},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={135, 135, 135, 135},
+				sheetBlobIndexOffsets={136, 136, 136, 136},
 				z=1
 			},
 			{
@@ -3545,25 +3545,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={132, 132, 132, 132},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={133, 133, 133, 133},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={135, 135, 135, 135},
+				sheetBlobIndexOffsets={136, 136, 136, 136},
 				z=1
 			},
 			{
@@ -3598,25 +3598,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={132, 132, 132, 132},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={133, 133, 133, 133},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={135, 135, 135, 135},
+				sheetBlobIndexOffsets={136, 136, 136, 136},
 				z=1
 			},
 			{
@@ -3656,25 +3656,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={132, 132, 132, 132},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={133, 133, 133, 133},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={135, 135, 135, 135},
+				sheetBlobIndexOffsets={136, 136, 136, 136},
 				z=1
 			}
 		}
@@ -3709,25 +3709,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={132, 132, 132, 132},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={133, 133, 133, 133},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={135, 135, 135, 135},
+				sheetBlobIndexOffsets={136, 136, 136, 136},
 				z=1
 			}
 		}
@@ -3763,13 +3763,13 @@ local auxs = {
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={136, 136, 136, 136},
+				sheetBlobIndexOffsets={137, 137, 137, 137},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={137, 138, 139, 140},
+				sheetBlobIndexOffsets={138, 139, 140, 141},
 				z=0
 			},
 			{
@@ -3781,7 +3781,7 @@ local auxs = {
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={109, 110, 111, 112},
+				sheetBlobIndexOffsets={110, 111, 112, 113},
 				z=1
 			}
 		}
@@ -3819,7 +3819,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={141, 142, 143, 144},
+				sheetBlobIndexOffsets={142, 143, 144, 145},
 				z=0
 			},
 			{
@@ -3831,7 +3831,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={145, 146, 147, 148},
+				sheetBlobIndexOffsets={146, 147, 148, 149},
 				z=1
 			},
 			{
@@ -3881,7 +3881,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={141, 142, 143, 144},
+				sheetBlobIndexOffsets={142, 143, 144, 145},
 				z=0
 			},
 			{
@@ -3893,7 +3893,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={145, 146, 147, 148},
+				sheetBlobIndexOffsets={146, 147, 148, 149},
 				z=1
 			},
 			{
@@ -3944,7 +3944,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={141, 142, 143, 144},
+				sheetBlobIndexOffsets={142, 143, 144, 145},
 				z=0
 			},
 			{
@@ -3961,7 +3961,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={145, 146, 147, 148},
+				sheetBlobIndexOffsets={146, 147, 148, 149},
 				z=1
 			},
 			{
@@ -4002,13 +4002,13 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={149, 149, 149, 149},
+				sheetBlobIndexOffsets={150, 150, 150, 150},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={150, 151, 152, 153},
+				sheetBlobIndexOffsets={151, 152, 153, 154},
 				z=0
 			},
 			{
@@ -4020,7 +4020,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={154, 155, 156, 157},
+				sheetBlobIndexOffsets={155, 156, 157, 158},
 				z=1
 			}
 		}
@@ -4058,7 +4058,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={141, 142, 143, 144},
+				sheetBlobIndexOffsets={142, 143, 144, 145},
 				z=0
 			},
 			{
@@ -4070,7 +4070,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={145, 146, 147, 148},
+				sheetBlobIndexOffsets={146, 147, 148, 149},
 				z=1
 			},
 			{
@@ -4121,7 +4121,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={141, 142, 143, 144},
+				sheetBlobIndexOffsets={142, 143, 144, 145},
 				z=0
 			},
 			{
@@ -4138,7 +4138,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={145, 146, 147, 148},
+				sheetBlobIndexOffsets={146, 147, 148, 149},
 				z=1
 			},
 			{
@@ -4188,7 +4188,7 @@ local auxs = {
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={3},
+				sheetBlobIndexOffsets={105},
 				z=0
 			},
 			{
@@ -4250,7 +4250,7 @@ local auxs = {
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={3},
+				sheetBlobIndexOffsets={105},
 				z=0
 			},
 			{
@@ -4945,19 +4945,19 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={158, 159, 160, 161},
+				sheetBlobIndexOffsets={159, 160, 161, 162},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={162, 163, 164, 165},
+				sheetBlobIndexOffsets={163, 164, 165, 166},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={166, 167, 168, 169},
+				sheetBlobIndexOffsets={167, 168, 169, 170},
 				z=1
 			}
 		}
@@ -4992,25 +4992,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={132, 132, 132, 132},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={133, 133, 133, 133},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={135, 135, 135, 135},
+				sheetBlobIndexOffsets={136, 136, 136, 136},
 				z=1
 			}
 		}
@@ -5049,7 +5049,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={141, 142, 143, 144},
+				sheetBlobIndexOffsets={142, 143, 144, 145},
 				z=0
 			},
 			{
@@ -5066,7 +5066,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={145, 146, 147, 148},
+				sheetBlobIndexOffsets={146, 147, 148, 149},
 				z=1
 			},
 			{
@@ -5111,30 +5111,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={170, 171, 170, 171},
+				sheetBlobIndexOffsets={171, 172, 171, 172},
 				z=0
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={3},
+				sheetBlobIndexOffsets={105},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={172, 172, 172, 172},
+				sheetBlobIndexOffsets={173, 173, 173, 173},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={173, 173, 173, 173},
+				sheetBlobIndexOffsets={174, 174, 174, 174},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={174, 174, 174, 174},
+				sheetBlobIndexOffsets={175, 175, 175, 175},
 				z=1
 			}
 		}
@@ -5224,25 +5224,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={175, 175, 175, 175},
-				z=0
-			},
-			{
-				animSpeed=1024,
-				layer=1,
 				sheetBlobIndexOffsets={176, 176, 176, 176},
 				z=0
 			},
 			{
 				animSpeed=1024,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={177, 177, 177, 177},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={178, 178, 178, 178},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={178, 178, 178, 178},
+				sheetBlobIndexOffsets={179, 179, 179, 179},
 				z=1
 			}
 		}
@@ -5330,13 +5330,13 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={149, 149, 149, 149},
+				sheetBlobIndexOffsets={150, 150, 150, 150},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={179, 179, 179, 179},
+				sheetBlobIndexOffsets={180, 180, 180, 180},
 				z=0
 			},
 			{
@@ -5348,7 +5348,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={180, 180, 180, 180},
+				sheetBlobIndexOffsets={181, 181, 181, 181},
 				z=1
 			}
 		}
@@ -5380,13 +5380,13 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={149, 149, 149, 149},
+				sheetBlobIndexOffsets={150, 150, 150, 150},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={179, 179, 179, 179},
+				sheetBlobIndexOffsets={180, 180, 180, 180},
 				z=0
 			},
 			{
@@ -5398,7 +5398,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={180, 180, 180, 180},
+				sheetBlobIndexOffsets={181, 181, 181, 181},
 				z=1
 			},
 			{
@@ -5442,13 +5442,13 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={149, 149, 149, 149},
+				sheetBlobIndexOffsets={150, 150, 150, 150},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={179, 179, 179, 179},
+				sheetBlobIndexOffsets={180, 180, 180, 180},
 				z=0
 			},
 			{
@@ -5460,7 +5460,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={180, 180, 180, 180},
+				sheetBlobIndexOffsets={181, 181, 181, 181},
 				z=1
 			},
 			{
@@ -5496,25 +5496,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={181, 181, 181, 181},
+				sheetBlobIndexOffsets={182, 182, 182, 182},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={179, 179, 179, 179},
+				sheetBlobIndexOffsets={180, 180, 180, 180},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={182, 182, 182, 182},
+				sheetBlobIndexOffsets={183, 183, 183, 183},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={183, 183, 183, 183},
+				sheetBlobIndexOffsets={184, 184, 184, 184},
 				z=1
 			},
 			{
@@ -5557,13 +5557,13 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={149, 149, 149, 149},
+				sheetBlobIndexOffsets={150, 150, 150, 150},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={179, 179, 179, 179},
+				sheetBlobIndexOffsets={180, 180, 180, 180},
 				z=0
 			},
 			{
@@ -5575,7 +5575,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={180, 180, 180, 180},
+				sheetBlobIndexOffsets={181, 181, 181, 181},
 				z=1
 			},
 			{
@@ -5618,25 +5618,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
@@ -5673,13 +5673,13 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={149, 149, 149, 149},
+				sheetBlobIndexOffsets={150, 150, 150, 150},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={179, 179, 179, 179},
+				sheetBlobIndexOffsets={180, 180, 180, 180},
 				z=0
 			},
 			{
@@ -5691,7 +5691,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={180, 180, 180, 180},
+				sheetBlobIndexOffsets={181, 181, 181, 181},
 				z=1
 			},
 			{
@@ -5728,13 +5728,13 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={149, 149, 149, 149},
+				sheetBlobIndexOffsets={150, 150, 150, 150},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={179, 179, 179, 179},
+				sheetBlobIndexOffsets={180, 180, 180, 180},
 				z=0
 			},
 			{
@@ -5746,7 +5746,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={180, 180, 180, 180},
+				sheetBlobIndexOffsets={181, 181, 181, 181},
 				z=1
 			},
 			{
@@ -5789,25 +5789,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
@@ -6066,13 +6066,13 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={149, 149, 149, 149},
+				sheetBlobIndexOffsets={150, 150, 150, 150},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={150, 151, 152, 153},
+				sheetBlobIndexOffsets={151, 152, 153, 154},
 				z=0
 			},
 			{
@@ -6084,7 +6084,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={154, 155, 156, 157},
+				sheetBlobIndexOffsets={155, 156, 157, 158},
 				z=1
 			}
 		}
@@ -6122,25 +6122,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={186, 187, 188, 189},
+				sheetBlobIndexOffsets={187, 188, 189, 190},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={186, 187, 188, 189},
+				sheetBlobIndexOffsets={187, 188, 189, 190},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={190, 190, 190, 190},
+				sheetBlobIndexOffsets={191, 191, 191, 191},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={190, 190, 190, 190},
+				sheetBlobIndexOffsets={191, 191, 191, 191},
 				z=1
 			},
 			{
@@ -6184,25 +6184,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={186, 187, 188, 189},
+				sheetBlobIndexOffsets={187, 188, 189, 190},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={186, 187, 188, 189},
+				sheetBlobIndexOffsets={187, 188, 189, 190},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={190, 190, 190, 190},
+				sheetBlobIndexOffsets={191, 191, 191, 191},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={190, 190, 190, 190},
+				sheetBlobIndexOffsets={191, 191, 191, 191},
 				z=1
 			},
 			{
@@ -6239,25 +6239,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={186, 187, 188, 189},
+				sheetBlobIndexOffsets={187, 188, 189, 190},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={186, 187, 188, 189},
+				sheetBlobIndexOffsets={187, 188, 189, 190},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={190, 190, 190, 190},
+				sheetBlobIndexOffsets={191, 191, 191, 191},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={190, 190, 190, 190},
+				sheetBlobIndexOffsets={191, 191, 191, 191},
 				z=1
 			},
 			{
@@ -6301,30 +6301,30 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={191, 192, 193, 194},
+				sheetBlobIndexOffsets={192, 193, 194, 195},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={191, 192, 193, 194},
+				sheetBlobIndexOffsets={192, 193, 194, 195},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={190, 190, 190, 190},
+				sheetBlobIndexOffsets={191, 191, 191, 191},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={190, 190, 190, 190},
+				sheetBlobIndexOffsets={191, 191, 191, 191},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={195},
+				sheetBlobIndexOffsets={196},
 				z=0
 			}
 		}
@@ -6363,31 +6363,31 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={196, 197, 198, 199},
+				sheetBlobIndexOffsets={197, 198, 199, 200},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=3,
-				sheetBlobIndexOffsets={201, 202, 203, 204, 201, 202, 203, 204},
+				sheetBlobIndexOffsets={202, 203, 204, 205, 202, 203, 204, 205},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={196, 197, 198, 199},
+				sheetBlobIndexOffsets={197, 198, 199, 200},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={200, 200, 200, 200},
+				sheetBlobIndexOffsets={201, 201, 201, 201},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={200, 200, 200, 200},
+				sheetBlobIndexOffsets={201, 201, 201, 201},
 				z=1
 			}
 		}
@@ -6425,25 +6425,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={205, 206, 207, 208},
+				sheetBlobIndexOffsets={206, 207, 208, 209},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=3,
-				sheetBlobIndexOffsets={201, 202, 203, 204, 201, 202, 203, 204},
+				sheetBlobIndexOffsets={202, 203, 204, 205, 202, 203, 204, 205},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={209, 210, 211, 212},
+				sheetBlobIndexOffsets={210, 211, 212, 213},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={213, 214, 215, 216},
+				sheetBlobIndexOffsets={214, 215, 216, 217},
 				z=1
 			},
 			{
@@ -6484,25 +6484,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={175, 175, 175, 175},
-				z=0
-			},
-			{
-				animSpeed=1024,
-				layer=1,
 				sheetBlobIndexOffsets={176, 176, 176, 176},
 				z=0
 			},
 			{
 				animSpeed=1024,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={177, 177, 177, 177},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={178, 178, 178, 178},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={178, 178, 178, 178},
+				sheetBlobIndexOffsets={179, 179, 179, 179},
 				z=1
 			}
 		}
@@ -6586,25 +6586,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={217, 217, 217, 217},
+				sheetBlobIndexOffsets={218, 218, 218, 218},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={218, 219, 218, 219},
+				sheetBlobIndexOffsets={219, 220, 219, 220},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={220, 221, 220, 221},
+				sheetBlobIndexOffsets={221, 222, 221, 222},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={222, 222, 222, 222},
+				sheetBlobIndexOffsets={223, 223, 223, 223},
 				z=1
 			},
 			{
@@ -6640,25 +6640,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={217, 217, 217, 217},
+				sheetBlobIndexOffsets={218, 218, 218, 218},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={218, 219, 218, 219},
+				sheetBlobIndexOffsets={219, 220, 219, 220},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={220, 221, 220, 221},
+				sheetBlobIndexOffsets={221, 222, 221, 222},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={222, 222, 222, 222},
+				sheetBlobIndexOffsets={223, 223, 223, 223},
 				z=1
 			},
 			{
@@ -6694,25 +6694,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={217, 217, 217, 217},
+				sheetBlobIndexOffsets={218, 218, 218, 218},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={218, 219, 218, 219},
+				sheetBlobIndexOffsets={219, 220, 219, 220},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={220, 221, 220, 221},
+				sheetBlobIndexOffsets={221, 222, 221, 222},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={222, 222, 222, 222},
+				sheetBlobIndexOffsets={223, 223, 223, 223},
 				z=1
 			},
 			{
@@ -6748,25 +6748,25 @@ local auxs = {
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={223, 224, 223, 224},
+				sheetBlobIndexOffsets={224, 225, 224, 225},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={225, 226, 227, 228},
+				sheetBlobIndexOffsets={226, 227, 228, 229},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={229, 230, 231, 232},
+				sheetBlobIndexOffsets={230, 231, 232, 233},
 				z=1
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={233, 234, 235, 236},
+				sheetBlobIndexOffsets={234, 235, 236, 237},
 				z=1
 			},
 			{
@@ -6801,25 +6801,25 @@ local auxs = {
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={223, 224, 223, 224},
+				sheetBlobIndexOffsets={224, 225, 224, 225},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={225, 226, 227, 228},
+				sheetBlobIndexOffsets={226, 227, 228, 229},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={229, 230, 231, 232},
+				sheetBlobIndexOffsets={230, 231, 232, 233},
 				z=1
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={233, 234, 235, 236},
+				sheetBlobIndexOffsets={234, 235, 236, 237},
 				z=1
 			},
 			{
@@ -6859,25 +6859,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={170, 171, 170, 171},
+				sheetBlobIndexOffsets={171, 172, 171, 172},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={172, 172, 172, 172},
+				sheetBlobIndexOffsets={173, 173, 173, 173},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={173, 173, 173, 173},
+				sheetBlobIndexOffsets={174, 174, 174, 174},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={174, 174, 174, 174},
+				sheetBlobIndexOffsets={175, 175, 175, 175},
 				z=1
 			}
 		}
@@ -6912,25 +6912,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={125, 125, 125, 125},
+				sheetBlobIndexOffsets={126, 126, 126, 126},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={126, 127, 128, 129},
+				sheetBlobIndexOffsets={127, 128, 129, 130},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={130, 130, 130, 130},
+				sheetBlobIndexOffsets={131, 131, 131, 131},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={131, 131, 131, 131},
+				sheetBlobIndexOffsets={132, 132, 132, 132},
 				z=1
 			}
 		}
@@ -6965,25 +6965,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={125, 125, 125, 125},
+				sheetBlobIndexOffsets={126, 126, 126, 126},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={126, 127, 128, 129},
+				sheetBlobIndexOffsets={127, 128, 129, 130},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={130, 130, 130, 130},
+				sheetBlobIndexOffsets={131, 131, 131, 131},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={131, 131, 131, 131},
+				sheetBlobIndexOffsets={132, 132, 132, 132},
 				z=1
 			}
 		}
@@ -7013,25 +7013,25 @@ local auxs = {
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={223, 224, 223, 224},
+				sheetBlobIndexOffsets={224, 225, 224, 225},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={225, 226, 227, 228},
+				sheetBlobIndexOffsets={226, 227, 228, 229},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={229, 230, 231, 232},
+				sheetBlobIndexOffsets={230, 231, 232, 233},
 				z=1
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={233, 234, 235, 236},
+				sheetBlobIndexOffsets={234, 235, 236, 237},
 				z=1
 			},
 			{
@@ -7066,25 +7066,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={125, 125, 125, 125},
+				sheetBlobIndexOffsets={126, 126, 126, 126},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={126, 127, 128, 129},
+				sheetBlobIndexOffsets={127, 128, 129, 130},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={130, 130, 130, 130},
+				sheetBlobIndexOffsets={131, 131, 131, 131},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={131, 131, 131, 131},
+				sheetBlobIndexOffsets={132, 132, 132, 132},
 				z=1
 			},
 			{
@@ -7124,25 +7124,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={175, 175, 175, 175},
-				z=0
-			},
-			{
-				animSpeed=1024,
-				layer=1,
 				sheetBlobIndexOffsets={176, 176, 176, 176},
 				z=0
 			},
 			{
 				animSpeed=1024,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={177, 177, 177, 177},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={178, 178, 178, 178},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={178, 178, 178, 178},
+				sheetBlobIndexOffsets={179, 179, 179, 179},
 				z=1
 			}
 		}
@@ -7227,13 +7227,13 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={149, 149, 149, 149},
+				sheetBlobIndexOffsets={150, 150, 150, 150},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={179, 179, 179, 179},
+				sheetBlobIndexOffsets={180, 180, 180, 180},
 				z=0
 			},
 			{
@@ -7245,7 +7245,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={180, 180, 180, 180},
+				sheetBlobIndexOffsets={181, 181, 181, 181},
 				z=1
 			},
 			{
@@ -7288,13 +7288,13 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={237, 237, 237, 237},
+				sheetBlobIndexOffsets={238, 238, 238, 238},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={238, 238, 238, 238},
+				sheetBlobIndexOffsets={239, 239, 239, 239},
 				z=0
 			},
 			{
@@ -7306,12 +7306,12 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={239, 239, 239, 239},
+				sheetBlobIndexOffsets={240, 240, 240, 240},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={240},
+				sheetBlobIndexOffsets={241},
 				z=0
 			}
 		}
@@ -7346,25 +7346,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={175, 175, 175, 175},
-				z=0
-			},
-			{
-				animSpeed=1024,
-				layer=1,
 				sheetBlobIndexOffsets={176, 176, 176, 176},
 				z=0
 			},
 			{
 				animSpeed=1024,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={177, 177, 177, 177},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={178, 178, 178, 178},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={178, 178, 178, 178},
+				sheetBlobIndexOffsets={179, 179, 179, 179},
 				z=1
 			}
 		}
@@ -7402,13 +7402,13 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={237, 237, 237, 237},
+				sheetBlobIndexOffsets={238, 238, 238, 238},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={238, 238, 238, 238},
+				sheetBlobIndexOffsets={239, 239, 239, 239},
 				z=0
 			},
 			{
@@ -7420,12 +7420,12 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={239, 239, 239, 239},
+				sheetBlobIndexOffsets={240, 240, 240, 240},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={240},
+				sheetBlobIndexOffsets={241},
 				z=0
 			}
 		}
@@ -7463,13 +7463,13 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={237, 237, 237, 237},
+				sheetBlobIndexOffsets={238, 238, 238, 238},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={238, 238, 238, 238},
+				sheetBlobIndexOffsets={239, 239, 239, 239},
 				z=0
 			},
 			{
@@ -7481,12 +7481,12 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={239, 239, 239, 239},
+				sheetBlobIndexOffsets={240, 240, 240, 240},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={240},
+				sheetBlobIndexOffsets={241},
 				z=0
 			}
 		}
@@ -7523,13 +7523,13 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={237, 237, 237, 237},
+				sheetBlobIndexOffsets={238, 238, 238, 238},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={238, 238, 238, 238},
+				sheetBlobIndexOffsets={239, 239, 239, 239},
 				z=0
 			},
 			{
@@ -7541,12 +7541,12 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={239, 239, 239, 239},
+				sheetBlobIndexOffsets={240, 240, 240, 240},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={240},
+				sheetBlobIndexOffsets={241},
 				z=0
 			}
 		}
@@ -7584,13 +7584,13 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={237, 237, 237, 237},
+				sheetBlobIndexOffsets={238, 238, 238, 238},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={238, 238, 238, 238},
+				sheetBlobIndexOffsets={239, 239, 239, 239},
 				z=0
 			},
 			{
@@ -7602,12 +7602,12 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={239, 239, 239, 239},
+				sheetBlobIndexOffsets={240, 240, 240, 240},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={240},
+				sheetBlobIndexOffsets={241},
 				z=0
 			}
 		}
@@ -7647,18 +7647,18 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={241, 241, 241, 241},
+				sheetBlobIndexOffsets={242, 242, 242, 242},
 				z=0
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={242},
+				sheetBlobIndexOffsets={243},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={179, 179, 179, 179},
+				sheetBlobIndexOffsets={180, 180, 180, 180},
 				z=0
 			},
 			{
@@ -7670,7 +7670,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={183, 183, 183, 183},
+				sheetBlobIndexOffsets={184, 184, 184, 184},
 				z=1
 			}
 		}
@@ -7692,31 +7692,31 @@ local auxs = {
 		zAndLayers={
 			{
 				layer=3,
-				sheetBlobIndexOffsets={243},
+				sheetBlobIndexOffsets={244},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={244, 244, 244, 244},
+				sheetBlobIndexOffsets={245, 245, 245, 245},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={245, 246, 245, 246},
+				sheetBlobIndexOffsets={246, 247, 246, 247},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={247, 247, 247, 247},
+				sheetBlobIndexOffsets={248, 248, 248, 248},
 				z=1
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={248, 248, 248, 248},
+				sheetBlobIndexOffsets={249, 249, 249, 249},
 				z=1
 			}
 		}
@@ -7745,31 +7745,31 @@ local auxs = {
 		zAndLayers={
 			{
 				layer=3,
-				sheetBlobIndexOffsets={243},
+				sheetBlobIndexOffsets={244},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={244, 244, 244, 244},
+				sheetBlobIndexOffsets={245, 245, 245, 245},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={245, 246, 245, 246},
+				sheetBlobIndexOffsets={246, 247, 246, 247},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={247, 247, 247, 247},
+				sheetBlobIndexOffsets={248, 248, 248, 248},
 				z=1
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={248, 248, 248, 248},
+				sheetBlobIndexOffsets={249, 249, 249, 249},
 				z=1
 			}
 		}
@@ -7798,31 +7798,31 @@ local auxs = {
 		zAndLayers={
 			{
 				layer=3,
-				sheetBlobIndexOffsets={243},
+				sheetBlobIndexOffsets={244},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={244, 244, 244, 244},
+				sheetBlobIndexOffsets={245, 245, 245, 245},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={245, 246, 245, 246},
+				sheetBlobIndexOffsets={246, 247, 246, 247},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={247, 247, 247, 247},
+				sheetBlobIndexOffsets={248, 248, 248, 248},
 				z=1
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={248, 248, 248, 248},
+				sheetBlobIndexOffsets={249, 249, 249, 249},
 				z=1
 			}
 		}
@@ -7851,31 +7851,31 @@ local auxs = {
 		zAndLayers={
 			{
 				layer=3,
-				sheetBlobIndexOffsets={243},
+				sheetBlobIndexOffsets={244},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={244, 244, 244, 244},
+				sheetBlobIndexOffsets={245, 245, 245, 245},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={245, 246, 245, 246},
+				sheetBlobIndexOffsets={246, 247, 246, 247},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={247, 247, 247, 247},
+				sheetBlobIndexOffsets={248, 248, 248, 248},
 				z=1
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={248, 248, 248, 248},
+				sheetBlobIndexOffsets={249, 249, 249, 249},
 				z=1
 			}
 		}
@@ -7906,30 +7906,30 @@ local auxs = {
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={244, 244, 244, 244},
+				sheetBlobIndexOffsets={245, 245, 245, 245},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={245, 246, 245, 246},
+				sheetBlobIndexOffsets={246, 247, 246, 247},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={247, 247, 247, 247},
+				sheetBlobIndexOffsets={248, 248, 248, 248},
 				z=1
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={248, 248, 248, 248},
+				sheetBlobIndexOffsets={249, 249, 249, 249},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={243},
+				sheetBlobIndexOffsets={244},
 				z=0
 			}
 		}
@@ -7960,30 +7960,30 @@ local auxs = {
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={244, 244, 244, 244},
+				sheetBlobIndexOffsets={245, 245, 245, 245},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={245, 246, 245, 246},
+				sheetBlobIndexOffsets={246, 247, 246, 247},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={247, 247, 247, 247},
+				sheetBlobIndexOffsets={248, 248, 248, 248},
 				z=1
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={248, 248, 248, 248},
+				sheetBlobIndexOffsets={249, 249, 249, 249},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={243},
+				sheetBlobIndexOffsets={244},
 				z=0
 			}
 		}
@@ -8014,30 +8014,30 @@ local auxs = {
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={244, 244, 244, 244},
+				sheetBlobIndexOffsets={245, 245, 245, 245},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={245, 246, 245, 246},
+				sheetBlobIndexOffsets={246, 247, 246, 247},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={247, 247, 247, 247},
+				sheetBlobIndexOffsets={248, 248, 248, 248},
 				z=1
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={248, 248, 248, 248},
+				sheetBlobIndexOffsets={249, 249, 249, 249},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={243},
+				sheetBlobIndexOffsets={244},
 				z=0
 			}
 		}
@@ -8287,7 +8287,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={175, 175, 175, 175},
+				sheetBlobIndexOffsets={176, 176, 176, 176},
 				z=0
 			},
 			{
@@ -8298,19 +8298,19 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={176, 176, 176, 176},
+				sheetBlobIndexOffsets={177, 177, 177, 177},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={177, 177, 177, 177},
+				sheetBlobIndexOffsets={178, 178, 178, 178},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={178, 178, 178, 178},
+				sheetBlobIndexOffsets={179, 179, 179, 179},
 				z=1
 			}
 		}
@@ -8401,25 +8401,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={186, 187, 188, 189},
+				sheetBlobIndexOffsets={187, 188, 189, 190},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={186, 187, 188, 189},
+				sheetBlobIndexOffsets={187, 188, 189, 190},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={190, 190, 190, 190},
+				sheetBlobIndexOffsets={191, 191, 191, 191},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={190, 190, 190, 190},
+				sheetBlobIndexOffsets={191, 191, 191, 191},
 				z=1
 			},
 			{
@@ -8622,25 +8622,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={186, 187, 188, 189},
+				sheetBlobIndexOffsets={187, 188, 189, 190},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={186, 187, 188, 189},
+				sheetBlobIndexOffsets={187, 188, 189, 190},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={190, 190, 190, 190},
+				sheetBlobIndexOffsets={191, 191, 191, 191},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={190, 190, 190, 190},
+				sheetBlobIndexOffsets={191, 191, 191, 191},
 				z=1
 			},
 			{
@@ -8684,25 +8684,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={249, 249, 249, 249},
+				sheetBlobIndexOffsets={250, 250, 250, 250},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={249, 249, 249, 249},
+				sheetBlobIndexOffsets={250, 250, 250, 250},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={250, 250, 250, 250},
+				sheetBlobIndexOffsets={251, 251, 251, 251},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={250, 250, 250, 250},
+				sheetBlobIndexOffsets={251, 251, 251, 251},
 				z=1
 			},
 			{
@@ -8747,18 +8747,18 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={241, 241, 241, 241},
+				sheetBlobIndexOffsets={242, 242, 242, 242},
 				z=0
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={242},
+				sheetBlobIndexOffsets={243},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={179, 179, 179, 179},
+				sheetBlobIndexOffsets={180, 180, 180, 180},
 				z=0
 			},
 			{
@@ -8770,7 +8770,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={183, 183, 183, 183},
+				sheetBlobIndexOffsets={184, 184, 184, 184},
 				z=1
 			}
 		}
@@ -8933,7 +8933,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={251, 251, 251, 251},
+				sheetBlobIndexOffsets={252, 252, 252, 252},
 				z=0
 			},
 			{
@@ -8944,19 +8944,19 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={252, 252, 252, 252},
+				sheetBlobIndexOffsets={253, 253, 253, 253},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={253, 253, 253, 253},
+				sheetBlobIndexOffsets={254, 254, 254, 254},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={254, 254, 254, 254},
+				sheetBlobIndexOffsets={255, 255, 255, 255},
 				z=1
 			}
 		}
@@ -9309,25 +9309,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={181, 181, 181, 181},
+				sheetBlobIndexOffsets={182, 182, 182, 182},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={150, 151, 152, 153},
+				sheetBlobIndexOffsets={151, 152, 153, 154},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={182, 182, 182, 182},
+				sheetBlobIndexOffsets={183, 183, 183, 183},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={255, 256, 257, 258},
+				sheetBlobIndexOffsets={256, 257, 258, 259},
 				z=1
 			}
 		}
@@ -9358,25 +9358,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
@@ -9420,31 +9420,31 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={196, 197, 198, 199},
+				sheetBlobIndexOffsets={197, 198, 199, 200},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=3,
-				sheetBlobIndexOffsets={201, 202, 203, 204, 201, 202, 203, 204},
+				sheetBlobIndexOffsets={202, 203, 204, 205, 202, 203, 204, 205},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={196, 197, 198, 199},
+				sheetBlobIndexOffsets={197, 198, 199, 200},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={200, 200, 200, 200},
+				sheetBlobIndexOffsets={201, 201, 201, 201},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={200, 200, 200, 200},
+				sheetBlobIndexOffsets={201, 201, 201, 201},
 				z=1
 			}
 		}
@@ -9488,7 +9488,7 @@ local auxs = {
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={3},
+				sheetBlobIndexOffsets={105},
 				z=0
 			},
 			{
@@ -9536,30 +9536,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={251, 251, 251, 251},
-				z=0
-			},
-			{
-				animSpeed=1024,
-				layer=1,
 				sheetBlobIndexOffsets={252, 252, 252, 252},
 				z=0
 			},
 			{
 				animSpeed=1024,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={253, 253, 253, 253},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={254, 254, 254, 254},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={254, 254, 254, 254},
+				sheetBlobIndexOffsets={255, 255, 255, 255},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={3},
+				sheetBlobIndexOffsets={105},
 				z=0
 			}
 		}
@@ -9756,13 +9756,13 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={237, 237, 237, 237},
+				sheetBlobIndexOffsets={238, 238, 238, 238},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={238, 238, 238, 238},
+				sheetBlobIndexOffsets={239, 239, 239, 239},
 				z=0
 			},
 			{
@@ -9774,12 +9774,12 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={239, 239, 239, 239},
+				sheetBlobIndexOffsets={240, 240, 240, 240},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={240},
+				sheetBlobIndexOffsets={241},
 				z=0
 			}
 		}
@@ -9818,7 +9818,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={141, 142, 143, 144},
+				sheetBlobIndexOffsets={142, 143, 144, 145},
 				z=0
 			},
 			{
@@ -9835,7 +9835,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={145, 146, 147, 148},
+				sheetBlobIndexOffsets={146, 147, 148, 149},
 				z=1
 			},
 			{
@@ -9880,13 +9880,13 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={149, 149, 149, 149},
+				sheetBlobIndexOffsets={150, 150, 150, 150},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={179, 179, 179, 179},
+				sheetBlobIndexOffsets={180, 180, 180, 180},
 				z=0
 			},
 			{
@@ -9898,7 +9898,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={180, 180, 180, 180},
+				sheetBlobIndexOffsets={181, 181, 181, 181},
 				z=1
 			},
 			{
@@ -9942,25 +9942,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={181, 181, 181, 181},
+				sheetBlobIndexOffsets={182, 182, 182, 182},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={150, 151, 152, 153},
+				sheetBlobIndexOffsets={151, 152, 153, 154},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={182, 182, 182, 182},
+				sheetBlobIndexOffsets={183, 183, 183, 183},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={255, 256, 257, 258},
+				sheetBlobIndexOffsets={256, 257, 258, 259},
 				z=1
 			},
 			{
@@ -10004,13 +10004,13 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={149, 149, 149, 149},
+				sheetBlobIndexOffsets={150, 150, 150, 150},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={150, 151, 152, 153},
+				sheetBlobIndexOffsets={151, 152, 153, 154},
 				z=0
 			},
 			{
@@ -10022,7 +10022,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={154, 155, 156, 157},
+				sheetBlobIndexOffsets={155, 156, 157, 158},
 				z=1
 			},
 			{
@@ -10065,25 +10065,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
@@ -10126,25 +10126,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
@@ -10181,13 +10181,13 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={149, 149, 149, 149},
+				sheetBlobIndexOffsets={150, 150, 150, 150},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={179, 179, 179, 179},
+				sheetBlobIndexOffsets={180, 180, 180, 180},
 				z=0
 			},
 			{
@@ -10199,7 +10199,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={180, 180, 180, 180},
+				sheetBlobIndexOffsets={181, 181, 181, 181},
 				z=1
 			},
 			{
@@ -10239,7 +10239,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={259, 260, 261, 262},
+				sheetBlobIndexOffsets={260, 261, 262, 263},
 				z=0
 			},
 			{
@@ -10295,25 +10295,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={186, 187, 188, 189},
+				sheetBlobIndexOffsets={187, 188, 189, 190},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={186, 187, 188, 189},
+				sheetBlobIndexOffsets={187, 188, 189, 190},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={190, 190, 190, 190},
+				sheetBlobIndexOffsets={191, 191, 191, 191},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={190, 190, 190, 190},
+				sheetBlobIndexOffsets={191, 191, 191, 191},
 				z=1
 			},
 			{
@@ -10420,7 +10420,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={175, 175, 175, 175},
+				sheetBlobIndexOffsets={176, 176, 176, 176},
 				z=0
 			},
 			{
@@ -10431,19 +10431,19 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={176, 176, 176, 176},
+				sheetBlobIndexOffsets={177, 177, 177, 177},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={177, 177, 177, 177},
+				sheetBlobIndexOffsets={178, 178, 178, 178},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={178, 178, 178, 178},
+				sheetBlobIndexOffsets={179, 179, 179, 179},
 				z=1
 			}
 		}
@@ -10484,19 +10484,19 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={158, 159, 160, 161},
+				sheetBlobIndexOffsets={159, 160, 161, 162},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={162, 163, 164, 165},
+				sheetBlobIndexOffsets={163, 164, 165, 166},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={166, 167, 168, 169},
+				sheetBlobIndexOffsets={167, 168, 169, 170},
 				z=1
 			}
 		}
@@ -10535,30 +10535,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={170, 171, 170, 171},
+				sheetBlobIndexOffsets={171, 172, 171, 172},
 				z=0
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={3},
+				sheetBlobIndexOffsets={105},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={172, 172, 172, 172},
+				sheetBlobIndexOffsets={173, 173, 173, 173},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={173, 173, 173, 173},
+				sheetBlobIndexOffsets={174, 174, 174, 174},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={174, 174, 174, 174},
+				sheetBlobIndexOffsets={175, 175, 175, 175},
 				z=1
 			}
 		}
@@ -10721,31 +10721,31 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={196, 197, 198, 199},
+				sheetBlobIndexOffsets={197, 198, 199, 200},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=3,
-				sheetBlobIndexOffsets={201, 202, 203, 204, 201, 202, 203, 204},
+				sheetBlobIndexOffsets={202, 203, 204, 205, 202, 203, 204, 205},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={196, 197, 198, 199},
+				sheetBlobIndexOffsets={197, 198, 199, 200},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={200, 200, 200, 200},
+				sheetBlobIndexOffsets={201, 201, 201, 201},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={200, 200, 200, 200},
+				sheetBlobIndexOffsets={201, 201, 201, 201},
 				z=1
 			}
 		}
@@ -11159,7 +11159,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={263, 263, 263, 263},
+				sheetBlobIndexOffsets={264, 264, 264, 264},
 				z=0
 			},
 			{
@@ -11171,13 +11171,13 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={264, 265, 266, 267},
+				sheetBlobIndexOffsets={265, 266, 267, 268},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={268, 269, 270, 271},
+				sheetBlobIndexOffsets={269, 270, 271, 272},
 				z=1
 			}
 		}
@@ -11776,25 +11776,25 @@ local auxs = {
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={223, 224, 223, 224},
+				sheetBlobIndexOffsets={224, 225, 224, 225},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={225, 226, 227, 228},
+				sheetBlobIndexOffsets={226, 227, 228, 229},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={229, 230, 231, 232},
+				sheetBlobIndexOffsets={230, 231, 232, 233},
 				z=1
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={233, 234, 235, 236},
+				sheetBlobIndexOffsets={234, 235, 236, 237},
 				z=1
 			},
 			{
@@ -11891,25 +11891,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
@@ -11945,25 +11945,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
@@ -11999,13 +11999,13 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={149, 149, 149, 149},
+				sheetBlobIndexOffsets={150, 150, 150, 150},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={179, 179, 179, 179},
+				sheetBlobIndexOffsets={180, 180, 180, 180},
 				z=0
 			},
 			{
@@ -12017,7 +12017,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={180, 180, 180, 180},
+				sheetBlobIndexOffsets={181, 181, 181, 181},
 				z=1
 			},
 			{
@@ -12106,13 +12106,13 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={237, 237, 237, 237},
+				sheetBlobIndexOffsets={238, 238, 238, 238},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={238, 238, 238, 238},
+				sheetBlobIndexOffsets={239, 239, 239, 239},
 				z=0
 			},
 			{
@@ -12124,12 +12124,12 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={239, 239, 239, 239},
+				sheetBlobIndexOffsets={240, 240, 240, 240},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={240},
+				sheetBlobIndexOffsets={241},
 				z=0
 			}
 		}
@@ -12168,7 +12168,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={175, 175, 175, 175},
+				sheetBlobIndexOffsets={176, 176, 176, 176},
 				z=0
 			},
 			{
@@ -12179,19 +12179,19 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={176, 176, 176, 176},
+				sheetBlobIndexOffsets={177, 177, 177, 177},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={177, 177, 177, 177},
+				sheetBlobIndexOffsets={178, 178, 178, 178},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={178, 178, 178, 178},
+				sheetBlobIndexOffsets={179, 179, 179, 179},
 				z=1
 			}
 		}
@@ -12229,25 +12229,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
@@ -12290,25 +12290,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={186, 187, 188, 189},
+				sheetBlobIndexOffsets={187, 188, 189, 190},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={186, 187, 188, 189},
+				sheetBlobIndexOffsets={187, 188, 189, 190},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={190, 190, 190, 190},
+				sheetBlobIndexOffsets={191, 191, 191, 191},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={190, 190, 190, 190},
+				sheetBlobIndexOffsets={191, 191, 191, 191},
 				z=1
 			},
 			{
@@ -12351,31 +12351,31 @@ local auxs = {
 		zAndLayers={
 			{
 				layer=3,
-				sheetBlobIndexOffsets={3},
+				sheetBlobIndexOffsets={105},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={170, 171, 170, 171},
+				sheetBlobIndexOffsets={171, 172, 171, 172},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={172, 172, 172, 172},
+				sheetBlobIndexOffsets={173, 173, 173, 173},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={173, 173, 173, 173},
+				sheetBlobIndexOffsets={174, 174, 174, 174},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={174, 174, 174, 174},
+				sheetBlobIndexOffsets={175, 175, 175, 175},
 				z=1
 			}
 		}
@@ -12413,31 +12413,31 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={272, 272, 272, 272},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={273, 273, 273, 273},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={274, 274, 274, 274},
-				z=1
+				z=0
 			},
 			{
 				animSpeed=256,
-				layer=1,
+				layer=2,
 				sheetBlobIndexOffsets={275, 275, 275, 275},
 				z=1
 			},
 			{
 				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={276, 276, 276, 276},
+				z=1
+			},
+			{
+				animSpeed=256,
 				layer=3,
-				sheetBlobIndexOffsets={276, 277, 278, 279, 280, 281, 282, 283},
+				sheetBlobIndexOffsets={277, 278, 279, 280, 281, 282, 283, 284},
 				z=0
 			}
 		}
@@ -12840,25 +12840,25 @@ local auxs = {
 			{
 				animSpeed=1792,
 				layer=2,
-				sheetBlobIndexOffsets={284, 285, 284, 285},
+				sheetBlobIndexOffsets={285, 286, 285, 286},
 				z=0
 			},
 			{
 				animSpeed=1792,
 				layer=1,
-				sheetBlobIndexOffsets={286, 286, 286, 286},
+				sheetBlobIndexOffsets={287, 287, 287, 287},
 				z=0
 			},
 			{
 				animSpeed=1792,
 				layer=2,
-				sheetBlobIndexOffsets={287, 287, 287, 287},
+				sheetBlobIndexOffsets={288, 288, 288, 288},
 				z=1
 			},
 			{
 				animSpeed=1792,
 				layer=1,
-				sheetBlobIndexOffsets={288, 288, 288, 288},
+				sheetBlobIndexOffsets={289, 289, 289, 289},
 				z=1
 			},
 			{
@@ -12898,25 +12898,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={125, 125, 125, 125},
+				sheetBlobIndexOffsets={126, 126, 126, 126},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={289, 290, 291, 292},
+				sheetBlobIndexOffsets={290, 291, 292, 293},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={130, 130, 130, 130},
+				sheetBlobIndexOffsets={131, 131, 131, 131},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={131, 131, 131, 131},
+				sheetBlobIndexOffsets={132, 132, 132, 132},
 				z=1
 			}
 		}
@@ -12947,25 +12947,25 @@ local auxs = {
 			{
 				animSpeed=1792,
 				layer=2,
-				sheetBlobIndexOffsets={284, 285, 284, 285},
+				sheetBlobIndexOffsets={285, 286, 285, 286},
 				z=0
 			},
 			{
 				animSpeed=1792,
 				layer=1,
-				sheetBlobIndexOffsets={286, 286, 286, 286},
+				sheetBlobIndexOffsets={287, 287, 287, 287},
 				z=0
 			},
 			{
 				animSpeed=1792,
 				layer=2,
-				sheetBlobIndexOffsets={287, 287, 287, 287},
+				sheetBlobIndexOffsets={288, 288, 288, 288},
 				z=1
 			},
 			{
 				animSpeed=1792,
 				layer=1,
-				sheetBlobIndexOffsets={288, 288, 288, 288},
+				sheetBlobIndexOffsets={289, 289, 289, 289},
 				z=1
 			},
 			{
@@ -13001,25 +13001,25 @@ local auxs = {
 			{
 				animSpeed=1792,
 				layer=2,
-				sheetBlobIndexOffsets={293, 294, 293, 294},
+				sheetBlobIndexOffsets={294, 295, 294, 295},
 				z=0
 			},
 			{
 				animSpeed=1792,
 				layer=1,
-				sheetBlobIndexOffsets={286, 286, 286, 286},
+				sheetBlobIndexOffsets={287, 287, 287, 287},
 				z=0
 			},
 			{
 				animSpeed=1792,
 				layer=2,
-				sheetBlobIndexOffsets={295, 295, 295, 295},
+				sheetBlobIndexOffsets={296, 296, 296, 296},
 				z=1
 			},
 			{
 				animSpeed=1792,
 				layer=1,
-				sheetBlobIndexOffsets={288, 288, 288, 288},
+				sheetBlobIndexOffsets={289, 289, 289, 289},
 				z=1
 			},
 			{
@@ -13055,25 +13055,25 @@ local auxs = {
 			{
 				animSpeed=1792,
 				layer=2,
-				sheetBlobIndexOffsets={284, 285, 284, 285},
+				sheetBlobIndexOffsets={285, 286, 285, 286},
 				z=0
 			},
 			{
 				animSpeed=1792,
 				layer=1,
-				sheetBlobIndexOffsets={286, 286, 286, 286},
+				sheetBlobIndexOffsets={287, 287, 287, 287},
 				z=0
 			},
 			{
 				animSpeed=1792,
 				layer=2,
-				sheetBlobIndexOffsets={287, 287, 287, 287},
+				sheetBlobIndexOffsets={288, 288, 288, 288},
 				z=1
 			},
 			{
 				animSpeed=1792,
 				layer=1,
-				sheetBlobIndexOffsets={288, 288, 288, 288},
+				sheetBlobIndexOffsets={289, 289, 289, 289},
 				z=1
 			},
 			{
@@ -13109,13 +13109,13 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={136, 136, 136, 136},
+				sheetBlobIndexOffsets={137, 137, 137, 137},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={296, 297, 298, 299},
+				sheetBlobIndexOffsets={297, 298, 299, 300},
 				z=0
 			},
 			{
@@ -13127,7 +13127,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={121, 122, 123, 124},
+				sheetBlobIndexOffsets={122, 123, 124, 125},
 				z=1
 			},
 			{
@@ -13162,25 +13162,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={125, 125, 125, 125},
+				sheetBlobIndexOffsets={126, 126, 126, 126},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={289, 290, 291, 292},
+				sheetBlobIndexOffsets={290, 291, 292, 293},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={130, 130, 130, 130},
+				sheetBlobIndexOffsets={131, 131, 131, 131},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={131, 131, 131, 131},
+				sheetBlobIndexOffsets={132, 132, 132, 132},
 				z=1
 			},
 			{
@@ -13220,25 +13220,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={125, 125, 125, 125},
+				sheetBlobIndexOffsets={126, 126, 126, 126},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={289, 290, 291, 292},
+				sheetBlobIndexOffsets={290, 291, 292, 293},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={130, 130, 130, 130},
+				sheetBlobIndexOffsets={131, 131, 131, 131},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={131, 131, 131, 131},
+				sheetBlobIndexOffsets={132, 132, 132, 132},
 				z=1
 			}
 		}
@@ -13269,25 +13269,25 @@ local auxs = {
 			{
 				animSpeed=1792,
 				layer=2,
-				sheetBlobIndexOffsets={284, 285, 284, 285},
+				sheetBlobIndexOffsets={285, 286, 285, 286},
 				z=0
 			},
 			{
 				animSpeed=1792,
 				layer=1,
-				sheetBlobIndexOffsets={286, 286, 286, 286},
+				sheetBlobIndexOffsets={287, 287, 287, 287},
 				z=0
 			},
 			{
 				animSpeed=1792,
 				layer=2,
-				sheetBlobIndexOffsets={287, 287, 287, 287},
+				sheetBlobIndexOffsets={288, 288, 288, 288},
 				z=1
 			},
 			{
 				animSpeed=1792,
 				layer=1,
-				sheetBlobIndexOffsets={288, 288, 288, 288},
+				sheetBlobIndexOffsets={289, 289, 289, 289},
 				z=1
 			},
 			{
@@ -13322,25 +13322,25 @@ local auxs = {
 			{
 				animSpeed=2304,
 				layer=2,
-				sheetBlobIndexOffsets={300, 300, 300, 300},
-				z=0
-			},
-			{
-				animSpeed=2304,
-				layer=1,
 				sheetBlobIndexOffsets={301, 301, 301, 301},
 				z=0
 			},
 			{
 				animSpeed=2304,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={302, 302, 302, 302},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={303, 303, 303, 303},
 				z=1
 			},
 			{
 				animSpeed=2304,
 				layer=1,
-				sheetBlobIndexOffsets={303, 303, 303, 303},
+				sheetBlobIndexOffsets={304, 304, 304, 304},
 				z=1
 			},
 			{
@@ -13375,25 +13375,25 @@ local auxs = {
 			{
 				animSpeed=2304,
 				layer=2,
-				sheetBlobIndexOffsets={304, 304, 304, 304},
-				z=0
-			},
-			{
-				animSpeed=2304,
-				layer=1,
 				sheetBlobIndexOffsets={305, 305, 305, 305},
 				z=0
 			},
 			{
 				animSpeed=2304,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={306, 306, 306, 306},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={307, 307, 307, 307},
 				z=1
 			},
 			{
 				animSpeed=2304,
 				layer=1,
-				sheetBlobIndexOffsets={307, 307, 307, 307},
+				sheetBlobIndexOffsets={308, 308, 308, 308},
 				z=1
 			},
 			{
@@ -13428,25 +13428,25 @@ local auxs = {
 			{
 				animSpeed=2304,
 				layer=2,
-				sheetBlobIndexOffsets={300, 300, 300, 300},
-				z=0
-			},
-			{
-				animSpeed=2304,
-				layer=1,
 				sheetBlobIndexOffsets={301, 301, 301, 301},
 				z=0
 			},
 			{
 				animSpeed=2304,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={302, 302, 302, 302},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={303, 303, 303, 303},
 				z=1
 			},
 			{
 				animSpeed=2304,
 				layer=1,
-				sheetBlobIndexOffsets={303, 303, 303, 303},
+				sheetBlobIndexOffsets={304, 304, 304, 304},
 				z=1
 			},
 			{
@@ -13481,25 +13481,25 @@ local auxs = {
 			{
 				animSpeed=2304,
 				layer=2,
-				sheetBlobIndexOffsets={308, 308, 308, 308},
-				z=0
-			},
-			{
-				animSpeed=2304,
-				layer=1,
 				sheetBlobIndexOffsets={309, 309, 309, 309},
 				z=0
 			},
 			{
 				animSpeed=2304,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={310, 310, 310, 310},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={311, 311, 311, 311},
 				z=1
 			},
 			{
 				animSpeed=2304,
 				layer=1,
-				sheetBlobIndexOffsets={307, 307, 307, 307},
+				sheetBlobIndexOffsets={308, 308, 308, 308},
 				z=1
 			},
 			{
@@ -13534,25 +13534,25 @@ local auxs = {
 			{
 				animSpeed=2304,
 				layer=2,
-				sheetBlobIndexOffsets={304, 304, 304, 304},
-				z=0
-			},
-			{
-				animSpeed=2304,
-				layer=1,
 				sheetBlobIndexOffsets={305, 305, 305, 305},
 				z=0
 			},
 			{
 				animSpeed=2304,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={306, 306, 306, 306},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={307, 307, 307, 307},
 				z=1
 			},
 			{
 				animSpeed=2304,
 				layer=1,
-				sheetBlobIndexOffsets={307, 307, 307, 307},
+				sheetBlobIndexOffsets={308, 308, 308, 308},
 				z=1
 			},
 			{
@@ -13852,25 +13852,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={311, 311, 311, 311},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={312, 312, 312, 312},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={314, 314, 314, 314},
+				sheetBlobIndexOffsets={315, 315, 315, 315},
 				z=1
 			},
 			{
@@ -13905,25 +13905,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={311, 311, 311, 311},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={312, 312, 312, 312},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={314, 314, 314, 314},
+				sheetBlobIndexOffsets={315, 315, 315, 315},
 				z=1
 			},
 			{
@@ -13958,25 +13958,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={311, 311, 311, 311},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={312, 312, 312, 312},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={314, 314, 314, 314},
+				sheetBlobIndexOffsets={315, 315, 315, 315},
 				z=1
 			},
 			{
@@ -14019,31 +14019,31 @@ local auxs = {
 			{
 				animSpeed=2304,
 				layer=2,
-				sheetBlobIndexOffsets={300, 300, 300, 300},
-				z=0
-			},
-			{
-				animSpeed=2304,
-				layer=1,
 				sheetBlobIndexOffsets={301, 301, 301, 301},
 				z=0
 			},
 			{
 				animSpeed=2304,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={302, 302, 302, 302},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={303, 303, 303, 303},
 				z=1
 			},
 			{
 				animSpeed=2304,
 				layer=1,
-				sheetBlobIndexOffsets={303, 303, 303, 303},
+				sheetBlobIndexOffsets={304, 304, 304, 304},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=3,
-				sheetBlobIndexOffsets={113, 114, 115, 116, 113, 114, 115, 116},
+				sheetBlobIndexOffsets={114, 115, 116, 117, 114, 115, 116, 117},
 				z=0
 			}
 		}
@@ -14074,30 +14074,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={315, 316, 317, 318},
+				sheetBlobIndexOffsets={316, 317, 318, 319},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={319, 320, 321, 322},
+				sheetBlobIndexOffsets={320, 321, 322, 323},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={323, 324, 325, 326},
+				sheetBlobIndexOffsets={324, 325, 326, 327},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={327, 327, 327, 327},
+				sheetBlobIndexOffsets={328, 328, 328, 328},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={328},
+				sheetBlobIndexOffsets={329},
 				z=0
 			}
 		}
@@ -14127,25 +14127,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={311, 311, 311, 311},
-				z=0
-			},
-			{
-				animSpeed=1024,
-				layer=1,
 				sheetBlobIndexOffsets={312, 312, 312, 312},
 				z=0
 			},
 			{
 				animSpeed=1024,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={314, 314, 314, 314},
+				sheetBlobIndexOffsets={315, 315, 315, 315},
 				z=1
 			},
 			{
@@ -14180,25 +14180,25 @@ local auxs = {
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={329, 329, 329, 329},
+				sheetBlobIndexOffsets={330, 330, 330, 330},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={330, 331, 332, 333},
+				sheetBlobIndexOffsets={331, 332, 333, 334},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={334, 335, 336, 337},
+				sheetBlobIndexOffsets={335, 336, 337, 338},
 				z=1
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={338, 338, 338, 338},
+				sheetBlobIndexOffsets={339, 339, 339, 339},
 				z=1
 			},
 			{
@@ -14233,25 +14233,25 @@ local auxs = {
 			{
 				animSpeed=2304,
 				layer=2,
-				sheetBlobIndexOffsets={308, 308, 308, 308},
-				z=0
-			},
-			{
-				animSpeed=2304,
-				layer=1,
 				sheetBlobIndexOffsets={309, 309, 309, 309},
 				z=0
 			},
 			{
 				animSpeed=2304,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={310, 310, 310, 310},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={311, 311, 311, 311},
 				z=1
 			},
 			{
 				animSpeed=2304,
 				layer=1,
-				sheetBlobIndexOffsets={307, 307, 307, 307},
+				sheetBlobIndexOffsets={308, 308, 308, 308},
 				z=1
 			},
 			{
@@ -14286,25 +14286,25 @@ local auxs = {
 			{
 				animSpeed=2304,
 				layer=2,
-				sheetBlobIndexOffsets={308, 308, 308, 308},
-				z=0
-			},
-			{
-				animSpeed=2304,
-				layer=1,
 				sheetBlobIndexOffsets={309, 309, 309, 309},
 				z=0
 			},
 			{
 				animSpeed=2304,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={310, 310, 310, 310},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={311, 311, 311, 311},
 				z=1
 			},
 			{
 				animSpeed=2304,
 				layer=1,
-				sheetBlobIndexOffsets={307, 307, 307, 307},
+				sheetBlobIndexOffsets={308, 308, 308, 308},
 				z=1
 			},
 			{
@@ -14347,30 +14347,30 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={339, 340, 341, 342},
+				sheetBlobIndexOffsets={340, 341, 342, 343},
 				z=0
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={328},
+				sheetBlobIndexOffsets={329},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={343, 343, 343, 343},
+				sheetBlobIndexOffsets={344, 344, 344, 344},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={338, 338, 338, 338},
+				sheetBlobIndexOffsets={339, 339, 339, 339},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={337, 337, 337, 337},
+				sheetBlobIndexOffsets={338, 338, 338, 338},
 				z=1
 			}
 		}
@@ -14400,30 +14400,30 @@ local auxs = {
 			{
 				animSpeed=2304,
 				layer=2,
-				sheetBlobIndexOffsets={308, 308, 308, 308},
-				z=0
-			},
-			{
-				animSpeed=2304,
-				layer=1,
 				sheetBlobIndexOffsets={309, 309, 309, 309},
 				z=0
 			},
 			{
 				animSpeed=2304,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={310, 310, 310, 310},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={311, 311, 311, 311},
 				z=1
 			},
 			{
 				animSpeed=2304,
 				layer=1,
-				sheetBlobIndexOffsets={307, 307, 307, 307},
+				sheetBlobIndexOffsets={308, 308, 308, 308},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={328},
+				sheetBlobIndexOffsets={329},
 				z=0
 			}
 		}
@@ -14466,25 +14466,25 @@ local auxs = {
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={344, 344, 344, 344},
+				sheetBlobIndexOffsets={345, 345, 345, 345},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={330, 331, 332, 333},
+				sheetBlobIndexOffsets={331, 332, 333, 334},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={334, 335, 336, 337},
+				sheetBlobIndexOffsets={335, 336, 337, 338},
 				z=1
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={338, 338, 338, 338},
+				sheetBlobIndexOffsets={339, 339, 339, 339},
 				z=1
 			}
 		}
@@ -14522,30 +14522,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={345, 346, 347, 348},
+				sheetBlobIndexOffsets={346, 347, 348, 349},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={349, 350, 351, 352},
+				sheetBlobIndexOffsets={350, 351, 352, 353},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={353, 354, 355, 356},
+				sheetBlobIndexOffsets={354, 355, 356, 357},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={357, 357, 357, 357},
+				sheetBlobIndexOffsets={358, 358, 358, 358},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={328},
+				sheetBlobIndexOffsets={329},
 				z=0
 			}
 		}
@@ -14583,30 +14583,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={345, 346, 347, 348},
+				sheetBlobIndexOffsets={346, 347, 348, 349},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={349, 350, 351, 352},
+				sheetBlobIndexOffsets={350, 351, 352, 353},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={353, 354, 355, 356},
+				sheetBlobIndexOffsets={354, 355, 356, 357},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={357, 357, 357, 357},
+				sheetBlobIndexOffsets={358, 358, 358, 358},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={328},
+				sheetBlobIndexOffsets={329},
 				z=0
 			}
 		}
@@ -14636,25 +14636,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={358, 359, 360, 361},
+				sheetBlobIndexOffsets={359, 360, 361, 362},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={362, 363, 364, 365},
+				sheetBlobIndexOffsets={363, 364, 365, 366},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={366, 367, 368, 369},
+				sheetBlobIndexOffsets={367, 368, 369, 370},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={370, 370, 370, 370},
+				sheetBlobIndexOffsets={371, 371, 371, 371},
 				z=1
 			},
 			{
@@ -14689,25 +14689,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={371, 372, 373, 374},
+				sheetBlobIndexOffsets={372, 373, 374, 375},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={375, 376, 377, 378},
+				sheetBlobIndexOffsets={376, 377, 378, 379},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={379, 380, 381, 382},
+				sheetBlobIndexOffsets={380, 381, 382, 383},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={383, 383, 383, 383},
+				sheetBlobIndexOffsets={384, 384, 384, 384},
 				z=1
 			},
 			{
@@ -14742,25 +14742,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={345, 346, 347, 348},
+				sheetBlobIndexOffsets={346, 347, 348, 349},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={349, 350, 351, 352},
+				sheetBlobIndexOffsets={350, 351, 352, 353},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={353, 354, 355, 356},
+				sheetBlobIndexOffsets={354, 355, 356, 357},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={357, 357, 357, 357},
+				sheetBlobIndexOffsets={358, 358, 358, 358},
 				z=1
 			},
 			{
@@ -14803,30 +14803,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={315, 316, 317, 318},
+				sheetBlobIndexOffsets={316, 317, 318, 319},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={319, 320, 321, 322},
+				sheetBlobIndexOffsets={320, 321, 322, 323},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={323, 324, 325, 326},
+				sheetBlobIndexOffsets={324, 325, 326, 327},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={327, 327, 327, 327},
+				sheetBlobIndexOffsets={328, 328, 328, 328},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={384},
+				sheetBlobIndexOffsets={385},
 				z=0
 			}
 		}
@@ -14864,30 +14864,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={315, 316, 317, 318},
+				sheetBlobIndexOffsets={316, 317, 318, 319},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={319, 320, 321, 322},
+				sheetBlobIndexOffsets={320, 321, 322, 323},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={323, 324, 325, 326},
+				sheetBlobIndexOffsets={324, 325, 326, 327},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={327, 327, 327, 327},
+				sheetBlobIndexOffsets={328, 328, 328, 328},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={384},
+				sheetBlobIndexOffsets={385},
 				z=0
 			}
 		}
@@ -14925,30 +14925,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={315, 316, 317, 318},
+				sheetBlobIndexOffsets={316, 317, 318, 319},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={319, 320, 321, 322},
+				sheetBlobIndexOffsets={320, 321, 322, 323},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={323, 324, 325, 326},
+				sheetBlobIndexOffsets={324, 325, 326, 327},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={327, 327, 327, 327},
+				sheetBlobIndexOffsets={328, 328, 328, 328},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={384},
+				sheetBlobIndexOffsets={385},
 				z=0
 			}
 		}
@@ -14978,25 +14978,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={315, 316, 317, 318},
+				sheetBlobIndexOffsets={316, 317, 318, 319},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={319, 320, 321, 322},
+				sheetBlobIndexOffsets={320, 321, 322, 323},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={323, 324, 325, 326},
+				sheetBlobIndexOffsets={324, 325, 326, 327},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={327, 327, 327, 327},
+				sheetBlobIndexOffsets={328, 328, 328, 328},
 				z=1
 			},
 			{
@@ -15039,30 +15039,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={315, 316, 317, 318},
+				sheetBlobIndexOffsets={316, 317, 318, 319},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={319, 320, 321, 322},
+				sheetBlobIndexOffsets={320, 321, 322, 323},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={323, 324, 325, 326},
+				sheetBlobIndexOffsets={324, 325, 326, 327},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={327, 327, 327, 327},
+				sheetBlobIndexOffsets={328, 328, 328, 328},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={384},
+				sheetBlobIndexOffsets={385},
 				z=0
 			}
 		}
@@ -15092,25 +15092,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={315, 316, 317, 318},
+				sheetBlobIndexOffsets={316, 317, 318, 319},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={319, 320, 321, 322},
+				sheetBlobIndexOffsets={320, 321, 322, 323},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={323, 324, 325, 326},
+				sheetBlobIndexOffsets={324, 325, 326, 327},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={327, 327, 327, 327},
+				sheetBlobIndexOffsets={328, 328, 328, 328},
 				z=1
 			},
 			{
@@ -15145,25 +15145,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={315, 316, 317, 318},
+				sheetBlobIndexOffsets={316, 317, 318, 319},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={319, 320, 321, 322},
+				sheetBlobIndexOffsets={320, 321, 322, 323},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={323, 324, 325, 326},
+				sheetBlobIndexOffsets={324, 325, 326, 327},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={327, 327, 327, 327},
+				sheetBlobIndexOffsets={328, 328, 328, 328},
 				z=1
 			},
 			{
@@ -15206,30 +15206,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={315, 316, 317, 318},
+				sheetBlobIndexOffsets={316, 317, 318, 319},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={319, 320, 321, 322},
+				sheetBlobIndexOffsets={320, 321, 322, 323},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={323, 324, 325, 326},
+				sheetBlobIndexOffsets={324, 325, 326, 327},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={327, 327, 327, 327},
+				sheetBlobIndexOffsets={328, 328, 328, 328},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={384},
+				sheetBlobIndexOffsets={385},
 				z=0
 			}
 		}
@@ -15267,7 +15267,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={385, 385, 385, 385},
+				sheetBlobIndexOffsets={386, 386, 386, 386},
 				z=0
 			},
 			{
@@ -15279,7 +15279,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={386, 386, 386, 386},
+				sheetBlobIndexOffsets={387, 387, 387, 387},
 				z=1
 			},
 			{
@@ -15328,25 +15328,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
@@ -15382,25 +15382,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
@@ -15443,7 +15443,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
@@ -15454,19 +15454,19 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			}
 		}
@@ -15497,25 +15497,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
@@ -15551,25 +15551,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
@@ -15799,30 +15799,30 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={387, 387, 387, 387},
+				sheetBlobIndexOffsets={388, 388, 388, 388},
 				z=0
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={3},
+				sheetBlobIndexOffsets={105},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={388, 388, 388, 388},
+				sheetBlobIndexOffsets={389, 389, 389, 389},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={389, 389, 389, 389},
+				sheetBlobIndexOffsets={390, 390, 390, 390},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={390, 390, 390, 390},
+				sheetBlobIndexOffsets={391, 391, 391, 391},
 				z=1
 			}
 		}
@@ -15853,25 +15853,25 @@ local auxs = {
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={223, 224, 223, 224},
+				sheetBlobIndexOffsets={224, 225, 224, 225},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={225, 226, 227, 228},
+				sheetBlobIndexOffsets={226, 227, 228, 229},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={229, 230, 231, 232},
+				sheetBlobIndexOffsets={230, 231, 232, 233},
 				z=1
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={233, 234, 235, 236},
+				sheetBlobIndexOffsets={234, 235, 236, 237},
 				z=1
 			},
 			{
@@ -15945,25 +15945,25 @@ local auxs = {
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={329, 329, 329, 329},
+				sheetBlobIndexOffsets={330, 330, 330, 330},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={330, 331, 332, 333},
+				sheetBlobIndexOffsets={331, 332, 333, 334},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={334, 335, 336, 337},
+				sheetBlobIndexOffsets={335, 336, 337, 338},
 				z=1
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={338, 338, 338, 338},
+				sheetBlobIndexOffsets={339, 339, 339, 339},
 				z=1
 			},
 			{
@@ -16157,25 +16157,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={311, 311, 311, 311},
-				z=0
-			},
-			{
-				animSpeed=1024,
-				layer=1,
 				sheetBlobIndexOffsets={312, 312, 312, 312},
 				z=0
 			},
 			{
 				animSpeed=1024,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={314, 314, 314, 314},
+				sheetBlobIndexOffsets={315, 315, 315, 315},
 				z=1
 			},
 			{
@@ -16218,30 +16218,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={315, 316, 317, 318},
+				sheetBlobIndexOffsets={316, 317, 318, 319},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={319, 320, 321, 322},
+				sheetBlobIndexOffsets={320, 321, 322, 323},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={323, 324, 325, 326},
+				sheetBlobIndexOffsets={324, 325, 326, 327},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={327, 327, 327, 327},
+				sheetBlobIndexOffsets={328, 328, 328, 328},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={328},
+				sheetBlobIndexOffsets={329},
 				z=0
 			}
 		}
@@ -16272,25 +16272,25 @@ local auxs = {
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={329, 329, 329, 329},
+				sheetBlobIndexOffsets={330, 330, 330, 330},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={330, 331, 332, 333},
+				sheetBlobIndexOffsets={331, 332, 333, 334},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={334, 335, 336, 337},
+				sheetBlobIndexOffsets={335, 336, 337, 338},
 				z=1
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={338, 338, 338, 338},
+				sheetBlobIndexOffsets={339, 339, 339, 339},
 				z=1
 			},
 			{
@@ -16326,25 +16326,25 @@ local auxs = {
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={329, 329, 329, 329},
+				sheetBlobIndexOffsets={330, 330, 330, 330},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={330, 331, 332, 333},
+				sheetBlobIndexOffsets={331, 332, 333, 334},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={334, 335, 336, 337},
+				sheetBlobIndexOffsets={335, 336, 337, 338},
 				z=1
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={338, 338, 338, 338},
+				sheetBlobIndexOffsets={339, 339, 339, 339},
 				z=1
 			},
 			{
@@ -16380,25 +16380,25 @@ local auxs = {
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={329, 329, 329, 329},
+				sheetBlobIndexOffsets={330, 330, 330, 330},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={330, 331, 332, 333},
+				sheetBlobIndexOffsets={331, 332, 333, 334},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={334, 335, 336, 337},
+				sheetBlobIndexOffsets={335, 336, 337, 338},
 				z=1
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={338, 338, 338, 338},
+				sheetBlobIndexOffsets={339, 339, 339, 339},
 				z=1
 			},
 			{
@@ -16441,30 +16441,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={345, 346, 347, 348},
+				sheetBlobIndexOffsets={346, 347, 348, 349},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={349, 350, 351, 352},
+				sheetBlobIndexOffsets={350, 351, 352, 353},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={353, 354, 355, 356},
+				sheetBlobIndexOffsets={354, 355, 356, 357},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={357, 357, 357, 357},
+				sheetBlobIndexOffsets={358, 358, 358, 358},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={328},
+				sheetBlobIndexOffsets={329},
 				z=0
 			}
 		}
@@ -16495,7 +16495,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={175, 175, 175, 175},
+				sheetBlobIndexOffsets={176, 176, 176, 176},
 				z=0
 			},
 			{
@@ -16506,19 +16506,19 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={176, 176, 176, 176},
+				sheetBlobIndexOffsets={177, 177, 177, 177},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={177, 177, 177, 177},
+				sheetBlobIndexOffsets={178, 178, 178, 178},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={178, 178, 178, 178},
+				sheetBlobIndexOffsets={179, 179, 179, 179},
 				z=1
 			}
 		}
@@ -16558,30 +16558,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={391, 391, 391, 391},
+				sheetBlobIndexOffsets={392, 392, 392, 392},
 				z=0
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={399},
+				sheetBlobIndexOffsets={400},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={392, 393, 392, 393},
+				sheetBlobIndexOffsets={393, 394, 393, 394},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={394, 395, 396, 397},
+				sheetBlobIndexOffsets={395, 396, 397, 398},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={398, 398, 398, 398},
+				sheetBlobIndexOffsets={399, 399, 399, 399},
 				z=1
 			}
 		}
@@ -16621,30 +16621,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={391, 391, 391, 391},
+				sheetBlobIndexOffsets={392, 392, 392, 392},
 				z=0
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={399},
+				sheetBlobIndexOffsets={400},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={392, 393, 392, 393},
+				sheetBlobIndexOffsets={393, 394, 393, 394},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={394, 395, 396, 397},
+				sheetBlobIndexOffsets={395, 396, 397, 398},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={398, 398, 398, 398},
+				sheetBlobIndexOffsets={399, 399, 399, 399},
 				z=1
 			}
 		}
@@ -16684,30 +16684,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={391, 391, 391, 391},
+				sheetBlobIndexOffsets={392, 392, 392, 392},
 				z=0
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={399},
+				sheetBlobIndexOffsets={400},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={392, 393, 392, 393},
+				sheetBlobIndexOffsets={393, 394, 393, 394},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={394, 395, 396, 397},
+				sheetBlobIndexOffsets={395, 396, 397, 398},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={398, 398, 398, 398},
+				sheetBlobIndexOffsets={399, 399, 399, 399},
 				z=1
 			}
 		}
@@ -16737,30 +16737,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={391, 391, 391, 391},
+				sheetBlobIndexOffsets={392, 392, 392, 392},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={392, 393, 392, 393},
+				sheetBlobIndexOffsets={393, 394, 393, 394},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={394, 395, 396, 397},
+				sheetBlobIndexOffsets={395, 396, 397, 398},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={398, 398, 398, 398},
+				sheetBlobIndexOffsets={399, 399, 399, 399},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={399},
+				sheetBlobIndexOffsets={400},
 				z=0
 			}
 		}
@@ -16795,7 +16795,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={259, 260, 261, 262},
+				sheetBlobIndexOffsets={260, 261, 262, 263},
 				z=0
 			},
 			{
@@ -16844,25 +16844,25 @@ local auxs = {
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={329, 329, 329, 329},
+				sheetBlobIndexOffsets={330, 330, 330, 330},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={330, 331, 332, 333},
+				sheetBlobIndexOffsets={331, 332, 333, 334},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={334, 335, 336, 337},
+				sheetBlobIndexOffsets={335, 336, 337, 338},
 				z=1
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={338, 338, 338, 338},
+				sheetBlobIndexOffsets={339, 339, 339, 339},
 				z=1
 			},
 			{
@@ -16897,25 +16897,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={311, 311, 311, 311},
-				z=0
-			},
-			{
-				animSpeed=1024,
-				layer=1,
 				sheetBlobIndexOffsets={312, 312, 312, 312},
 				z=0
 			},
 			{
 				animSpeed=1024,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={314, 314, 314, 314},
+				sheetBlobIndexOffsets={315, 315, 315, 315},
 				z=1
 			},
 			{
@@ -16955,25 +16955,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={387, 387, 387, 387},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={388, 388, 388, 388},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={389, 389, 389, 389},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={390, 390, 390, 390},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={390, 390, 390, 390},
+				sheetBlobIndexOffsets={391, 391, 391, 391},
 				z=1
 			}
 		}
@@ -17008,25 +17008,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={387, 387, 387, 387},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={388, 388, 388, 388},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={389, 389, 389, 389},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={390, 390, 390, 390},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={390, 390, 390, 390},
+				sheetBlobIndexOffsets={391, 391, 391, 391},
 				z=1
 			}
 		}
@@ -17067,19 +17067,19 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={158, 159, 160, 161},
+				sheetBlobIndexOffsets={159, 160, 161, 162},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={162, 163, 164, 165},
+				sheetBlobIndexOffsets={163, 164, 165, 166},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={166, 167, 168, 169},
+				sheetBlobIndexOffsets={167, 168, 169, 170},
 				z=1
 			}
 		}
@@ -17120,19 +17120,19 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={158, 159, 160, 161},
+				sheetBlobIndexOffsets={159, 160, 161, 162},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={162, 163, 164, 165},
+				sheetBlobIndexOffsets={163, 164, 165, 166},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={166, 167, 168, 169},
+				sheetBlobIndexOffsets={167, 168, 169, 170},
 				z=1
 			}
 		}
@@ -17173,19 +17173,19 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={158, 159, 160, 161},
+				sheetBlobIndexOffsets={159, 160, 161, 162},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={162, 163, 164, 165},
+				sheetBlobIndexOffsets={163, 164, 165, 166},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={166, 167, 168, 169},
+				sheetBlobIndexOffsets={167, 168, 169, 170},
 				z=1
 			}
 		}
@@ -17226,19 +17226,19 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={158, 159, 160, 161},
+				sheetBlobIndexOffsets={159, 160, 161, 162},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={162, 163, 164, 165},
+				sheetBlobIndexOffsets={163, 164, 165, 166},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={166, 167, 168, 169},
+				sheetBlobIndexOffsets={167, 168, 169, 170},
 				z=1
 			}
 		}
@@ -17332,19 +17332,19 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={158, 159, 160, 161},
+				sheetBlobIndexOffsets={159, 160, 161, 162},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={162, 163, 164, 165},
+				sheetBlobIndexOffsets={163, 164, 165, 166},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={166, 167, 168, 169},
+				sheetBlobIndexOffsets={167, 168, 169, 170},
 				z=1
 			}
 		}
@@ -17385,7 +17385,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={385, 385, 385, 385},
+				sheetBlobIndexOffsets={386, 386, 386, 386},
 				z=0
 			},
 			{
@@ -17397,7 +17397,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={386, 386, 386, 386},
+				sheetBlobIndexOffsets={387, 387, 387, 387},
 				z=1
 			},
 			{
@@ -17448,7 +17448,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={385, 385, 385, 385},
+				sheetBlobIndexOffsets={386, 386, 386, 386},
 				z=0
 			},
 			{
@@ -17460,7 +17460,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={386, 386, 386, 386},
+				sheetBlobIndexOffsets={387, 387, 387, 387},
 				z=1
 			},
 			{
@@ -17629,25 +17629,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={400, 400, 400, 400},
+				sheetBlobIndexOffsets={401, 401, 401, 401},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={400, 400, 400, 400},
+				sheetBlobIndexOffsets={401, 401, 401, 401},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={401, 401, 401, 401},
+				sheetBlobIndexOffsets={402, 402, 402, 402},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={401, 401, 401, 401},
+				sheetBlobIndexOffsets={402, 402, 402, 402},
 				z=1
 			},
 			{
@@ -17687,25 +17687,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={181, 181, 181, 181},
+				sheetBlobIndexOffsets={182, 182, 182, 182},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={150, 151, 152, 153},
+				sheetBlobIndexOffsets={151, 152, 153, 154},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={182, 182, 182, 182},
+				sheetBlobIndexOffsets={183, 183, 183, 183},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={255, 256, 257, 258},
+				sheetBlobIndexOffsets={256, 257, 258, 259},
 				z=1
 			}
 		}
@@ -17967,30 +17967,30 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={387, 387, 387, 387},
+				sheetBlobIndexOffsets={388, 388, 388, 388},
 				z=0
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={3},
+				sheetBlobIndexOffsets={105},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={388, 388, 388, 388},
+				sheetBlobIndexOffsets={389, 389, 389, 389},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={389, 389, 389, 389},
+				sheetBlobIndexOffsets={390, 390, 390, 390},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={390, 390, 390, 390},
+				sheetBlobIndexOffsets={391, 391, 391, 391},
 				z=1
 			}
 		}
@@ -18029,30 +18029,30 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={387, 387, 387, 387},
+				sheetBlobIndexOffsets={388, 388, 388, 388},
 				z=0
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={3},
+				sheetBlobIndexOffsets={105},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={388, 388, 388, 388},
+				sheetBlobIndexOffsets={389, 389, 389, 389},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={389, 389, 389, 389},
+				sheetBlobIndexOffsets={390, 390, 390, 390},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={390, 390, 390, 390},
+				sheetBlobIndexOffsets={391, 391, 391, 391},
 				z=1
 			}
 		}
@@ -18294,25 +18294,25 @@ local auxs = {
 			{
 				animSpeed=2304,
 				layer=2,
-				sheetBlobIndexOffsets={308, 308, 308, 308},
-				z=0
-			},
-			{
-				animSpeed=2304,
-				layer=1,
 				sheetBlobIndexOffsets={309, 309, 309, 309},
 				z=0
 			},
 			{
 				animSpeed=2304,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={310, 310, 310, 310},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={311, 311, 311, 311},
 				z=1
 			},
 			{
 				animSpeed=2304,
 				layer=1,
-				sheetBlobIndexOffsets={307, 307, 307, 307},
+				sheetBlobIndexOffsets={308, 308, 308, 308},
 				z=1
 			},
 			{
@@ -18400,25 +18400,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={311, 311, 311, 311},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={312, 312, 312, 312},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={314, 314, 314, 314},
+				sheetBlobIndexOffsets={315, 315, 315, 315},
 				z=1
 			},
 			{
@@ -18462,30 +18462,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={170, 171, 170, 171},
+				sheetBlobIndexOffsets={171, 172, 171, 172},
 				z=0
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={3},
+				sheetBlobIndexOffsets={105},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={172, 172, 172, 172},
+				sheetBlobIndexOffsets={173, 173, 173, 173},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={173, 173, 173, 173},
+				sheetBlobIndexOffsets={174, 174, 174, 174},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={174, 174, 174, 174},
+				sheetBlobIndexOffsets={175, 175, 175, 175},
 				z=1
 			}
 		}
@@ -18523,30 +18523,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={345, 346, 347, 348},
+				sheetBlobIndexOffsets={346, 347, 348, 349},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={349, 350, 351, 352},
+				sheetBlobIndexOffsets={350, 351, 352, 353},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={353, 354, 355, 356},
+				sheetBlobIndexOffsets={354, 355, 356, 357},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={357, 357, 357, 357},
+				sheetBlobIndexOffsets={358, 358, 358, 358},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={328},
+				sheetBlobIndexOffsets={329},
 				z=0
 			}
 		}
@@ -18586,25 +18586,25 @@ local auxs = {
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={344, 344, 344, 344},
+				sheetBlobIndexOffsets={345, 345, 345, 345},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={330, 331, 332, 333},
+				sheetBlobIndexOffsets={331, 332, 333, 334},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={334, 335, 336, 337},
+				sheetBlobIndexOffsets={335, 336, 337, 338},
 				z=1
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={338, 338, 338, 338},
+				sheetBlobIndexOffsets={339, 339, 339, 339},
 				z=1
 			},
 			{
@@ -18646,25 +18646,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={311, 311, 311, 311},
-				z=0
-			},
-			{
-				animSpeed=1024,
-				layer=1,
 				sheetBlobIndexOffsets={312, 312, 312, 312},
 				z=0
 			},
 			{
 				animSpeed=1024,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={314, 314, 314, 314},
+				sheetBlobIndexOffsets={315, 315, 315, 315},
 				z=1
 			},
 			{
@@ -18708,13 +18708,13 @@ local auxs = {
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={402, 402, 402, 402},
+				sheetBlobIndexOffsets={403, 403, 403, 403},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={403, 403, 403, 403},
+				sheetBlobIndexOffsets={404, 404, 404, 404},
 				z=0
 			},
 			{
@@ -18726,7 +18726,7 @@ local auxs = {
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={334, 335, 336, 337},
+				sheetBlobIndexOffsets={335, 336, 337, 338},
 				z=1
 			},
 			{
@@ -18769,30 +18769,30 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={308, 308, 308, 308},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={309, 309, 309, 309},
 				z=0
 			},
 			{
 				animSpeed=256,
+				layer=1,
+				sheetBlobIndexOffsets={310, 310, 310, 310},
+				z=0
+			},
+			{
+				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={404, 405, 406, 407},
+				sheetBlobIndexOffsets={405, 406, 407, 408},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={307, 307, 307, 307},
+				sheetBlobIndexOffsets={308, 308, 308, 308},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={328},
+				sheetBlobIndexOffsets={329},
 				z=0
 			}
 		}
@@ -18823,25 +18823,25 @@ local auxs = {
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={329, 329, 329, 329},
+				sheetBlobIndexOffsets={330, 330, 330, 330},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={330, 331, 332, 333},
+				sheetBlobIndexOffsets={331, 332, 333, 334},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={334, 335, 336, 337},
+				sheetBlobIndexOffsets={335, 336, 337, 338},
 				z=1
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={338, 338, 338, 338},
+				sheetBlobIndexOffsets={339, 339, 339, 339},
 				z=1
 			},
 			{
@@ -18877,25 +18877,25 @@ local auxs = {
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={329, 329, 329, 329},
+				sheetBlobIndexOffsets={330, 330, 330, 330},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={330, 331, 332, 333},
+				sheetBlobIndexOffsets={331, 332, 333, 334},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={334, 335, 336, 337},
+				sheetBlobIndexOffsets={335, 336, 337, 338},
 				z=1
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={338, 338, 338, 338},
+				sheetBlobIndexOffsets={339, 339, 339, 339},
 				z=1
 			},
 			{
@@ -18935,7 +18935,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={259, 260, 261, 262},
+				sheetBlobIndexOffsets={260, 261, 262, 263},
 				z=0
 			},
 			{
@@ -18983,7 +18983,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={259, 260, 261, 262},
+				sheetBlobIndexOffsets={260, 261, 262, 263},
 				z=0
 			},
 			{
@@ -19041,7 +19041,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={259, 260, 261, 262},
+				sheetBlobIndexOffsets={260, 261, 262, 263},
 				z=0
 			},
 			{
@@ -19121,7 +19121,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=3,
-				sheetBlobIndexOffsets={113, 114, 115, 116, 113, 114, 115, 116},
+				sheetBlobIndexOffsets={114, 115, 116, 117, 114, 115, 116, 117},
 				z=0
 			}
 		}
@@ -19156,7 +19156,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={259, 260, 261, 262},
+				sheetBlobIndexOffsets={260, 261, 262, 263},
 				z=0
 			},
 			{
@@ -19215,19 +19215,19 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={158, 159, 160, 161},
+				sheetBlobIndexOffsets={159, 160, 161, 162},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={162, 163, 164, 165},
+				sheetBlobIndexOffsets={163, 164, 165, 166},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={166, 167, 168, 169},
+				sheetBlobIndexOffsets={167, 168, 169, 170},
 				z=1
 			}
 		}
@@ -19268,19 +19268,19 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={158, 159, 160, 161},
+				sheetBlobIndexOffsets={159, 160, 161, 162},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={162, 163, 164, 165},
+				sheetBlobIndexOffsets={163, 164, 165, 166},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={166, 167, 168, 169},
+				sheetBlobIndexOffsets={167, 168, 169, 170},
 				z=1
 			}
 		}
@@ -19321,19 +19321,19 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={158, 159, 160, 161},
+				sheetBlobIndexOffsets={159, 160, 161, 162},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={162, 163, 164, 165},
+				sheetBlobIndexOffsets={163, 164, 165, 166},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={166, 167, 168, 169},
+				sheetBlobIndexOffsets={167, 168, 169, 170},
 				z=1
 			}
 		}
@@ -19427,19 +19427,19 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={158, 159, 160, 161},
+				sheetBlobIndexOffsets={159, 160, 161, 162},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={162, 163, 164, 165},
+				sheetBlobIndexOffsets={163, 164, 165, 166},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={166, 167, 168, 169},
+				sheetBlobIndexOffsets={167, 168, 169, 170},
 				z=1
 			}
 		}
@@ -19531,19 +19531,19 @@ local auxs = {
 		zAndLayers={
 			{
 				layer=3,
-				sheetBlobIndexOffsets={408},
+				sheetBlobIndexOffsets={409},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={409, 409, 409, 409},
+				sheetBlobIndexOffsets={410, 410, 410, 410},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={409, 409, 409, 409},
+				sheetBlobIndexOffsets={410, 410, 410, 410},
 				z=0
 			},
 			{
@@ -19593,30 +19593,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={315, 316, 317, 318},
+				sheetBlobIndexOffsets={316, 317, 318, 319},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={319, 320, 321, 322},
+				sheetBlobIndexOffsets={320, 321, 322, 323},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={323, 324, 325, 326},
+				sheetBlobIndexOffsets={324, 325, 326, 327},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={327, 327, 327, 327},
+				sheetBlobIndexOffsets={328, 328, 328, 328},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={384},
+				sheetBlobIndexOffsets={385},
 				z=0
 			}
 		}
@@ -19654,7 +19654,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={141, 142, 143, 144},
+				sheetBlobIndexOffsets={142, 143, 144, 145},
 				z=0
 			},
 			{
@@ -19666,7 +19666,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={145, 146, 147, 148},
+				sheetBlobIndexOffsets={146, 147, 148, 149},
 				z=1
 			},
 			{
@@ -19708,25 +19708,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={311, 311, 311, 311},
-				z=0
-			},
-			{
-				animSpeed=1024,
-				layer=1,
 				sheetBlobIndexOffsets={312, 312, 312, 312},
 				z=0
 			},
 			{
 				animSpeed=1024,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={314, 314, 314, 314},
+				sheetBlobIndexOffsets={315, 315, 315, 315},
 				z=1
 			},
 			{
@@ -19769,30 +19769,30 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={410, 411, 412, 413},
+				sheetBlobIndexOffsets={411, 412, 413, 414},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={414, 415, 416, 417},
+				sheetBlobIndexOffsets={415, 416, 417, 418},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={418, 419, 420, 421},
+				sheetBlobIndexOffsets={419, 420, 421, 422},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={327, 327, 327, 327},
+				sheetBlobIndexOffsets={328, 328, 328, 328},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={328},
+				sheetBlobIndexOffsets={329},
 				z=0
 			}
 		}
@@ -19831,13 +19831,13 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={422, 422, 422, 422},
+				sheetBlobIndexOffsets={423, 423, 423, 423},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={423, 423, 423, 423},
+				sheetBlobIndexOffsets={424, 424, 424, 424},
 				z=0
 			},
 			{
@@ -19849,7 +19849,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={337, 337, 337, 337},
+				sheetBlobIndexOffsets={338, 338, 338, 338},
 				z=1
 			},
 			{
@@ -19892,31 +19892,31 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={339, 340, 341, 342},
+				sheetBlobIndexOffsets={340, 341, 342, 343},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={343, 343, 343, 343},
+				sheetBlobIndexOffsets={344, 344, 344, 344},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={338, 338, 338, 338},
+				sheetBlobIndexOffsets={339, 339, 339, 339},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={337, 337, 337, 337},
+				sheetBlobIndexOffsets={338, 338, 338, 338},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=3,
-				sheetBlobIndexOffsets={113, 114, 115, 116, 113, 114, 115, 116},
+				sheetBlobIndexOffsets={114, 115, 116, 117, 114, 115, 116, 117},
 				z=0
 			}
 		}
@@ -19954,7 +19954,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={141, 142, 143, 144},
+				sheetBlobIndexOffsets={142, 143, 144, 145},
 				z=0
 			},
 			{
@@ -19966,7 +19966,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={145, 146, 147, 148},
+				sheetBlobIndexOffsets={146, 147, 148, 149},
 				z=1
 			},
 			{
@@ -20016,25 +20016,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={272, 272, 272, 272},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={273, 273, 273, 273},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={274, 274, 274, 274},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={275, 275, 275, 275},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={275, 275, 275, 275},
+				sheetBlobIndexOffsets={276, 276, 276, 276},
 				z=1
 			},
 			{
@@ -20078,25 +20078,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={272, 272, 272, 272},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={273, 273, 273, 273},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={274, 274, 274, 274},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={275, 275, 275, 275},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={275, 275, 275, 275},
+				sheetBlobIndexOffsets={276, 276, 276, 276},
 				z=1
 			},
 			{
@@ -20140,25 +20140,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={272, 272, 272, 272},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={273, 273, 273, 273},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={274, 274, 274, 274},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={275, 275, 275, 275},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={275, 275, 275, 275},
+				sheetBlobIndexOffsets={276, 276, 276, 276},
 				z=1
 			},
 			{
@@ -20202,25 +20202,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={272, 272, 272, 272},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={273, 273, 273, 273},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={274, 274, 274, 274},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={275, 275, 275, 275},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={275, 275, 275, 275},
+				sheetBlobIndexOffsets={276, 276, 276, 276},
 				z=1
 			},
 			{
@@ -20264,25 +20264,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={272, 272, 272, 272},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={273, 273, 273, 273},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={274, 274, 274, 274},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={275, 275, 275, 275},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={275, 275, 275, 275},
+				sheetBlobIndexOffsets={276, 276, 276, 276},
 				z=1
 			},
 			{
@@ -20326,25 +20326,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={272, 272, 272, 272},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={273, 273, 273, 273},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={274, 274, 274, 274},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={275, 275, 275, 275},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={275, 275, 275, 275},
+				sheetBlobIndexOffsets={276, 276, 276, 276},
 				z=1
 			},
 			{
@@ -20705,25 +20705,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
@@ -20759,25 +20759,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={181, 181, 181, 181},
+				sheetBlobIndexOffsets={182, 182, 182, 182},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={179, 179, 179, 179},
+				sheetBlobIndexOffsets={180, 180, 180, 180},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={182, 182, 182, 182},
+				sheetBlobIndexOffsets={183, 183, 183, 183},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={183, 183, 183, 183},
+				sheetBlobIndexOffsets={184, 184, 184, 184},
 				z=1
 			},
 			{
@@ -20822,18 +20822,18 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={241, 241, 241, 241},
+				sheetBlobIndexOffsets={242, 242, 242, 242},
 				z=0
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={242},
+				sheetBlobIndexOffsets={243},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={150, 151, 152, 153},
+				sheetBlobIndexOffsets={151, 152, 153, 154},
 				z=0
 			},
 			{
@@ -20845,7 +20845,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={255, 256, 257, 258},
+				sheetBlobIndexOffsets={256, 257, 258, 259},
 				z=1
 			}
 		}
@@ -20876,13 +20876,13 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={149, 149, 149, 149},
+				sheetBlobIndexOffsets={150, 150, 150, 150},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={150, 151, 152, 153},
+				sheetBlobIndexOffsets={151, 152, 153, 154},
 				z=0
 			},
 			{
@@ -20894,7 +20894,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={154, 155, 156, 157},
+				sheetBlobIndexOffsets={155, 156, 157, 158},
 				z=1
 			},
 			{
@@ -20937,25 +20937,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={184, 184, 184, 184},
+				sheetBlobIndexOffsets={185, 185, 185, 185},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={185, 185, 185, 185},
+				sheetBlobIndexOffsets={186, 186, 186, 186},
 				z=1
 			},
 			{
@@ -20991,13 +20991,13 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={424, 425, 426, 427},
+				sheetBlobIndexOffsets={425, 426, 427, 428},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={428, 428, 428, 428},
+				sheetBlobIndexOffsets={429, 429, 429, 429},
 				z=0
 			},
 			{
@@ -21009,7 +21009,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={429, 429, 429, 429},
+				sheetBlobIndexOffsets={430, 430, 430, 430},
 				z=1
 			},
 			{
@@ -21044,25 +21044,25 @@ local auxs = {
 			{
 				animSpeed=2304,
 				layer=2,
-				sheetBlobIndexOffsets={300, 300, 300, 300},
-				z=0
-			},
-			{
-				animSpeed=2304,
-				layer=1,
 				sheetBlobIndexOffsets={301, 301, 301, 301},
 				z=0
 			},
 			{
 				animSpeed=2304,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={302, 302, 302, 302},
+				z=0
+			},
+			{
+				animSpeed=2304,
+				layer=2,
+				sheetBlobIndexOffsets={303, 303, 303, 303},
 				z=1
 			},
 			{
 				animSpeed=2304,
 				layer=1,
-				sheetBlobIndexOffsets={303, 303, 303, 303},
+				sheetBlobIndexOffsets={304, 304, 304, 304},
 				z=1
 			},
 			{
@@ -21196,13 +21196,13 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={424, 425, 426, 427},
+				sheetBlobIndexOffsets={425, 426, 427, 428},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={428, 428, 428, 428},
+				sheetBlobIndexOffsets={429, 429, 429, 429},
 				z=0
 			},
 			{
@@ -21214,7 +21214,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={429, 429, 429, 429},
+				sheetBlobIndexOffsets={430, 430, 430, 430},
 				z=1
 			},
 			{
@@ -21249,25 +21249,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={179, 179, 179, 179},
+				sheetBlobIndexOffsets={180, 180, 180, 180},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={179, 179, 179, 179},
+				sheetBlobIndexOffsets={180, 180, 180, 180},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={180, 180, 180, 180},
+				sheetBlobIndexOffsets={181, 181, 181, 181},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={180, 180, 180, 180},
+				sheetBlobIndexOffsets={181, 181, 181, 181},
 				z=1
 			},
 			{
@@ -21303,7 +21303,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={385, 385, 385, 385},
+				sheetBlobIndexOffsets={386, 386, 386, 386},
 				z=0
 			},
 			{
@@ -21315,7 +21315,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={386, 386, 386, 386},
+				sheetBlobIndexOffsets={387, 387, 387, 387},
 				z=1
 			},
 			{
@@ -21357,7 +21357,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={385, 385, 385, 385},
+				sheetBlobIndexOffsets={386, 386, 386, 386},
 				z=0
 			},
 			{
@@ -21369,7 +21369,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={386, 386, 386, 386},
+				sheetBlobIndexOffsets={387, 387, 387, 387},
 				z=1
 			},
 			{
@@ -21411,7 +21411,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={385, 385, 385, 385},
+				sheetBlobIndexOffsets={386, 386, 386, 386},
 				z=0
 			},
 			{
@@ -21423,7 +21423,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={386, 386, 386, 386},
+				sheetBlobIndexOffsets={387, 387, 387, 387},
 				z=1
 			},
 			{
@@ -21466,7 +21466,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={385, 385, 385, 385},
+				sheetBlobIndexOffsets={386, 386, 386, 386},
 				z=0
 			},
 			{
@@ -21478,7 +21478,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={386, 386, 386, 386},
+				sheetBlobIndexOffsets={387, 387, 387, 387},
 				z=1
 			},
 			{
@@ -21520,7 +21520,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={385, 385, 385, 385},
+				sheetBlobIndexOffsets={386, 386, 386, 386},
 				z=0
 			},
 			{
@@ -21532,7 +21532,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={386, 386, 386, 386},
+				sheetBlobIndexOffsets={387, 387, 387, 387},
 				z=1
 			},
 			{
@@ -21574,7 +21574,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={385, 385, 385, 385},
+				sheetBlobIndexOffsets={386, 386, 386, 386},
 				z=0
 			},
 			{
@@ -21586,7 +21586,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={386, 386, 386, 386},
+				sheetBlobIndexOffsets={387, 387, 387, 387},
 				z=1
 			},
 			{
@@ -21628,7 +21628,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={385, 385, 385, 385},
+				sheetBlobIndexOffsets={386, 386, 386, 386},
 				z=0
 			},
 			{
@@ -21640,7 +21640,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={386, 386, 386, 386},
+				sheetBlobIndexOffsets={387, 387, 387, 387},
 				z=1
 			},
 			{
@@ -21690,25 +21690,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={430, 431, 432, 433},
+				sheetBlobIndexOffsets={431, 432, 433, 434},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={252, 252, 252, 252},
+				sheetBlobIndexOffsets={253, 253, 253, 253},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={253, 253, 253, 253},
+				sheetBlobIndexOffsets={254, 254, 254, 254},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={254, 254, 254, 254},
+				sheetBlobIndexOffsets={255, 255, 255, 255},
 				z=1
 			},
 			{
@@ -21748,25 +21748,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={196, 197, 198, 199},
+				sheetBlobIndexOffsets={197, 198, 199, 200},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={196, 197, 198, 199},
+				sheetBlobIndexOffsets={197, 198, 199, 200},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={200, 200, 200, 200},
+				sheetBlobIndexOffsets={201, 201, 201, 201},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={200, 200, 200, 200},
+				sheetBlobIndexOffsets={201, 201, 201, 201},
 				z=1
 			}
 		}
@@ -21797,25 +21797,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={434, 434, 434, 434},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={435, 435, 435, 435},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={436, 436, 436, 436},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={437, 437, 437, 437},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={437, 437, 437, 437},
+				sheetBlobIndexOffsets={438, 438, 438, 438},
 				z=1
 			},
 			{
@@ -21919,25 +21919,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={428, 428, 428, 428},
+				sheetBlobIndexOffsets={429, 429, 429, 429},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={428, 428, 428, 428},
+				sheetBlobIndexOffsets={429, 429, 429, 429},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={429, 429, 429, 429},
+				sheetBlobIndexOffsets={430, 430, 430, 430},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={429, 429, 429, 429},
+				sheetBlobIndexOffsets={430, 430, 430, 430},
 				z=1
 			}
 		}
@@ -21976,7 +21976,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={424, 425, 426, 427},
+				sheetBlobIndexOffsets={425, 426, 427, 428},
 				z=0
 			},
 			{
@@ -21987,7 +21987,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={428, 428, 428, 428},
+				sheetBlobIndexOffsets={429, 429, 429, 429},
 				z=0
 			},
 			{
@@ -21999,7 +21999,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={429, 429, 429, 429},
+				sheetBlobIndexOffsets={430, 430, 430, 430},
 				z=1
 			}
 		}
@@ -22034,25 +22034,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={438, 439, 440, 441},
+				sheetBlobIndexOffsets={439, 440, 441, 442},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={176, 176, 176, 176},
+				sheetBlobIndexOffsets={177, 177, 177, 177},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={177, 177, 177, 177},
+				sheetBlobIndexOffsets={178, 178, 178, 178},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={178, 178, 178, 178},
+				sheetBlobIndexOffsets={179, 179, 179, 179},
 				z=1
 			}
 		}
@@ -22087,7 +22087,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={259, 260, 261, 262},
+				sheetBlobIndexOffsets={260, 261, 262, 263},
 				z=0
 			},
 			{
@@ -22146,19 +22146,19 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={158, 159, 160, 161},
+				sheetBlobIndexOffsets={159, 160, 161, 162},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={162, 163, 164, 165},
+				sheetBlobIndexOffsets={163, 164, 165, 166},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={166, 167, 168, 169},
+				sheetBlobIndexOffsets={167, 168, 169, 170},
 				z=1
 			}
 		}
@@ -22197,31 +22197,31 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={442, 442, 442, 442},
+				sheetBlobIndexOffsets={443, 443, 443, 443},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={442, 442, 442, 442},
+				sheetBlobIndexOffsets={443, 443, 443, 443},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={443, 443, 443, 443},
+				sheetBlobIndexOffsets={444, 444, 444, 444},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={443, 443, 443, 443},
+				sheetBlobIndexOffsets={444, 444, 444, 444},
 				z=1
 			},
 			{
 				animSpeed=64,
 				layer=3,
-				sheetBlobIndexOffsets={444, 445, 446, 447, 448, 449, 450, 451},
+				sheetBlobIndexOffsets={445, 446, 447, 448, 449, 450, 451, 452},
 				z=0
 			}
 		}
@@ -22257,25 +22257,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={452, 452, 452, 452},
+				sheetBlobIndexOffsets={453, 453, 453, 453},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={452, 452, 452, 452},
+				sheetBlobIndexOffsets={453, 453, 453, 453},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={182, 182, 182, 182},
+				sheetBlobIndexOffsets={183, 183, 183, 183},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={182, 182, 182, 182},
+				sheetBlobIndexOffsets={183, 183, 183, 183},
 				z=1
 			}
 		}
@@ -22314,31 +22314,31 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={442, 442, 442, 442},
+				sheetBlobIndexOffsets={443, 443, 443, 443},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={442, 442, 442, 442},
+				sheetBlobIndexOffsets={443, 443, 443, 443},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={443, 443, 443, 443},
+				sheetBlobIndexOffsets={444, 444, 444, 444},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={443, 443, 443, 443},
+				sheetBlobIndexOffsets={444, 444, 444, 444},
 				z=1
 			},
 			{
 				animSpeed=64,
 				layer=3,
-				sheetBlobIndexOffsets={444, 445, 446, 447, 448, 449, 450, 451},
+				sheetBlobIndexOffsets={445, 446, 447, 448, 449, 450, 451, 452},
 				z=0
 			}
 		}
@@ -22368,7 +22368,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={385, 385, 385, 385},
+				sheetBlobIndexOffsets={386, 386, 386, 386},
 				z=0
 			},
 			{
@@ -22380,7 +22380,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={386, 386, 386, 386},
+				sheetBlobIndexOffsets={387, 387, 387, 387},
 				z=1
 			},
 			{
@@ -22426,7 +22426,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={385, 385, 385, 385},
+				sheetBlobIndexOffsets={386, 386, 386, 386},
 				z=0
 			},
 			{
@@ -22438,7 +22438,7 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={386, 386, 386, 386},
+				sheetBlobIndexOffsets={387, 387, 387, 387},
 				z=1
 			},
 			{
@@ -22482,30 +22482,30 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={442, 442, 442, 442},
+				sheetBlobIndexOffsets={443, 443, 443, 443},
 				z=0
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={444},
+				sheetBlobIndexOffsets={445},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={442, 442, 442, 442},
+				sheetBlobIndexOffsets={443, 443, 443, 443},
 				z=0
 			},
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={443, 443, 443, 443},
+				sheetBlobIndexOffsets={444, 444, 444, 444},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={443, 443, 443, 443},
+				sheetBlobIndexOffsets={444, 444, 444, 444},
 				z=1
 			}
 		}
@@ -22559,7 +22559,7 @@ local auxs = {
 			{
 				animSpeed=512,
 				layer=3,
-				sheetBlobIndexOffsets={453, 454, 453, 454, 453, 454, 453, 454},
+				sheetBlobIndexOffsets={454, 455, 454, 455, 454, 455, 454, 455},
 				z=0
 			}
 		}
@@ -22613,7 +22613,7 @@ local auxs = {
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={195},
+				sheetBlobIndexOffsets={196},
 				z=0
 			}
 		}
@@ -22643,25 +22643,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={132, 132, 132, 132},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={133, 133, 133, 133},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={135, 135, 135, 135},
+				sheetBlobIndexOffsets={136, 136, 136, 136},
 				z=1
 			},
 			{
@@ -22696,25 +22696,25 @@ local auxs = {
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={223, 224, 223, 224},
+				sheetBlobIndexOffsets={224, 225, 224, 225},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={225, 226, 227, 228},
+				sheetBlobIndexOffsets={226, 227, 228, 229},
 				z=0
 			},
 			{
 				animSpeed=512,
 				layer=2,
-				sheetBlobIndexOffsets={229, 230, 231, 232},
+				sheetBlobIndexOffsets={230, 231, 232, 233},
 				z=1
 			},
 			{
 				animSpeed=512,
 				layer=1,
-				sheetBlobIndexOffsets={233, 234, 235, 236},
+				sheetBlobIndexOffsets={234, 235, 236, 237},
 				z=1
 			},
 			{
@@ -22749,25 +22749,25 @@ local auxs = {
 			{
 				animSpeed=256,
 				layer=2,
-				sheetBlobIndexOffsets={132, 132, 132, 132},
-				z=0
-			},
-			{
-				animSpeed=256,
-				layer=1,
 				sheetBlobIndexOffsets={133, 133, 133, 133},
 				z=0
 			},
 			{
 				animSpeed=256,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={134, 134, 134, 134},
+				z=0
+			},
+			{
+				animSpeed=256,
+				layer=2,
+				sheetBlobIndexOffsets={135, 135, 135, 135},
 				z=1
 			},
 			{
 				animSpeed=256,
 				layer=1,
-				sheetBlobIndexOffsets={135, 135, 135, 135},
+				sheetBlobIndexOffsets={136, 136, 136, 136},
 				z=1
 			},
 			{
@@ -22802,30 +22802,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={345, 346, 347, 348},
+				sheetBlobIndexOffsets={346, 347, 348, 349},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={349, 350, 351, 352},
+				sheetBlobIndexOffsets={350, 351, 352, 353},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={353, 354, 355, 356},
+				sheetBlobIndexOffsets={354, 355, 356, 357},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={357, 357, 357, 357},
+				sheetBlobIndexOffsets={358, 358, 358, 358},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={328},
+				sheetBlobIndexOffsets={329},
 				z=0
 			}
 		}
@@ -22863,30 +22863,30 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={345, 346, 347, 348},
+				sheetBlobIndexOffsets={346, 347, 348, 349},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={349, 350, 351, 352},
+				sheetBlobIndexOffsets={350, 351, 352, 353},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={353, 354, 355, 356},
+				sheetBlobIndexOffsets={354, 355, 356, 357},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={357, 357, 357, 357},
+				sheetBlobIndexOffsets={358, 358, 358, 358},
 				z=1
 			},
 			{
 				layer=3,
-				sheetBlobIndexOffsets={328},
+				sheetBlobIndexOffsets={329},
 				z=0
 			}
 		}
@@ -22924,25 +22924,25 @@ local auxs = {
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={329, 329, 329, 329},
+				sheetBlobIndexOffsets={330, 330, 330, 330},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={330, 331, 332, 333},
+				sheetBlobIndexOffsets={331, 332, 333, 334},
 				z=0
 			},
 			{
 				animSpeed=6180,
 				layer=2,
-				sheetBlobIndexOffsets={334, 335, 336, 337},
+				sheetBlobIndexOffsets={335, 336, 337, 338},
 				z=1
 			},
 			{
 				animSpeed=6180,
 				layer=1,
-				sheetBlobIndexOffsets={338, 338, 338, 338},
+				sheetBlobIndexOffsets={339, 339, 339, 339},
 				z=1
 			},
 			{
@@ -22977,25 +22977,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={311, 311, 311, 311},
-				z=0
-			},
-			{
-				animSpeed=1024,
-				layer=1,
 				sheetBlobIndexOffsets={312, 312, 312, 312},
 				z=0
 			},
 			{
 				animSpeed=1024,
-				layer=2,
+				layer=1,
 				sheetBlobIndexOffsets={313, 313, 313, 313},
+				z=0
+			},
+			{
+				animSpeed=1024,
+				layer=2,
+				sheetBlobIndexOffsets={314, 314, 314, 314},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={314, 314, 314, 314},
+				sheetBlobIndexOffsets={315, 315, 315, 315},
 				z=1
 			},
 			{
@@ -23035,25 +23035,25 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={125, 125, 125, 125},
+				sheetBlobIndexOffsets={126, 126, 126, 126},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={126, 127, 128, 129},
+				sheetBlobIndexOffsets={127, 128, 129, 130},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={130, 130, 130, 130},
+				sheetBlobIndexOffsets={131, 131, 131, 131},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={131, 131, 131, 131},
+				sheetBlobIndexOffsets={132, 132, 132, 132},
 				z=1
 			}
 		}
@@ -23084,7 +23084,7 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={175, 175, 175, 175},
+				sheetBlobIndexOffsets={176, 176, 176, 176},
 				z=0
 			},
 			{
@@ -23095,19 +23095,19 @@ local auxs = {
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={176, 176, 176, 176},
+				sheetBlobIndexOffsets={177, 177, 177, 177},
 				z=0
 			},
 			{
 				animSpeed=1024,
 				layer=2,
-				sheetBlobIndexOffsets={177, 177, 177, 177},
+				sheetBlobIndexOffsets={178, 178, 178, 178},
 				z=1
 			},
 			{
 				animSpeed=1024,
 				layer=1,
-				sheetBlobIndexOffsets={178, 178, 178, 178},
+				sheetBlobIndexOffsets={179, 179, 179, 179},
 				z=1
 			}
 		}
