@@ -33,7 +33,7 @@ AutogenStage.initData = |:, args|do
 	self.aux = aux
 	self.drawWrap = true -- args.drawWrap
 
-	-- store here so we can dynamically update
+	-- store here so we can dynamically update, separate of layerPos and layerVel
 	self.layersPos = table.map(self.aux.layers, |layer| vec2(layer.pos))
 	self.layersVel = table.map(self.aux.layers, |layer| vec2())
 
@@ -78,6 +78,19 @@ AutogenStage.buildCanStands=|:|do
 	assert.gt(#canStands, 0, "TODO nowhere to stand, it'll crash")
 	return canStands
 end
+
+AutogenStage.wavyInfos = {
+	{	-- layers 12
+		ampl = 4,	-- pixels
+		len = 64,	-- pixels
+		freq = 32,	-- seconds
+	},
+	{	-- layer 3
+		ampl = 2,	-- pixels
+		len = 32,	-- pixels
+		freq = 16,	-- seconds
+	},
+}
 
 -- [[ relatively flat
 AutogenStage.zOffset = -.3	-- any higher and it hides the debug tiles ... lowered to -.3 for falling-off-airship fight-with-airforce battle
@@ -290,16 +303,47 @@ type==8 <-> "disabled"
 						)
 						matscale(1/16, -1/16, 1/16)
 
-						tilemap(
-							layerInfo.tilemapOfsX,		-- tileX
-							layerInfo.tilemapOfsY,		-- tileY
-							sizeX, sizeY,				-- tilesWide, tilesHigh
-							0, 0,						-- screenX, screenY
-							tilemapIndexOffset,			-- tilemapIndexOffset
-							true,						-- draw16x16Sprites
-							sheetIndex,					-- sheetIndex
-							layerInfo.tilemap			-- tilemapIndex
-						)
+						-- TODO here, ripple effects ...
+						--  but you have to do that by splitting up per scanline
+
+						if layerInfo.wavy then
+							local wavyInfo = layer == 3 and self.wavyInfos[2] or self.wavyInfos[1]
+							local waveAmpl = wavyInfo.ampl / 16
+							local waveSpeed = 2 * math.pi / (wavyInfo.len / 16)
+							local waveAngleFreq = 2 * math.pi * (wavyInfo.freq / 16)
+							local lastY = 0
+							for y=0,sizeY-1 do
+								local y0 = y + waveAmpl * math.sin(waveSpeed * y - waveAngleFreq * t)
+								local y1 = (y+1) + waveAmpl * math.sin(waveSpeed * (y+1) - waveAngleFreq * t)
+								mattrans(0, 16 * (y0 - lastY), 0)
+								matpush()
+								matscale(1, y1 - y0, 1)
+								-- and do delta between two
+								tilemap(
+									layerInfo.tilemapOfsX,		-- tileX
+									layerInfo.tilemapOfsY+y,	-- tileY
+									sizeX, 1,					-- tilesWide, tilesHigh
+									0, 0,						-- screenX, screenY
+									tilemapIndexOffset,			-- tilemapIndexOffset
+									true,						-- draw16x16Sprites
+									sheetIndex,					-- sheetIndex
+									layerInfo.tilemap			-- tilemapIndex
+								)
+								matpop()
+								lastY = y0
+							end
+						else
+							tilemap(
+								layerInfo.tilemapOfsX,		-- tileX
+								layerInfo.tilemapOfsY,		-- tileY
+								sizeX, sizeY,				-- tilesWide, tilesHigh
+								0, 0,						-- screenX, screenY
+								tilemapIndexOffset,			-- tilemapIndexOffset
+								true,						-- draw16x16Sprites
+								sheetIndex,					-- sheetIndex
+								layerInfo.tilemap			-- tilemapIndex
+							)
+						end
 
 						matpop()
 					end

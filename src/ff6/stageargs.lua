@@ -125,10 +125,21 @@ return |stageArgs|do
 						-- 2) run the start-event on a new thread ...
 						-- ... but it is supposed to block sometimes, so bad idea?
 
+						local parentMapPos = gameState.view.standPos:clone()
 						eventEnv.addEventThread(|| do
 							-- wait for other position setters to finish, esp if you just ended a battle
-							for i=1,5 do yield() end
+							--for i=1,5 do yield() end
 							setMap(doorInfo)
+							-- but doing so messes up view.standPos for assining to parentMapPos so ...
+							-- so reset it here
+							--[[
+							if doorInfo.setParentMap then
+								gameState.parentMapPos:set(
+									parentMapPos.x,
+									gameState.client.stage.size.y-1-parentMapPos.y
+								)
+							end
+							--]]
 						end)
 					end
 

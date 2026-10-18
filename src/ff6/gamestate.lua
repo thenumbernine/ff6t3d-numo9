@@ -1024,8 +1024,9 @@ end
 			-- (but I was sus that battles on step on door touch were messing up the  door destination ...)
 			-- so I added yield() before setMap, but that made view.stadnPos here always on the door location and you get trapped when trying to leave
 			-- so I kept the yield there and changed this to lastStandPos
-			--parentMapPos:set(view.standPos.x, sy-1-view.standPos.y)
-			parentMapPos:set(view.lastStandPos.x, sy-1-view.lastStandPos.y)
+			parentMapPos:set(view.standPos.x, sy-1-view.standPos.y)
+			-- but this is setting airship parentMapPos to {0,0} always...
+			--parentMapPos:set(view.lastStandPos.x, sy-1-view.lastStandPos.y)
 			print('setMap setting parent mapIndex', parentMapIndex, parentMapPos)
 		end
 	end
