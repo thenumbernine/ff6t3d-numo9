@@ -1362,6 +1362,11 @@ for _,args in pairs(stageArgs) do
 end
 --]]
 
+local terrainForBattleBG = {[0]=0, 1, 2, 1, 0, 3, 0, 0}
+-- 0-3: <-> {normal, low, high, none}
+local rateModifierForEncounterRate = {[0]=1, .5, 2, 0}
+
+
 -- hmm, should loadStage be for server pre-client (as 'scene' has been designed so far?)
 -- but then we still want a separate 'onClientLoad' or whatever for assigning 'useSunlight' etc client properties ...
 loadStage = |index|do
@@ -1414,9 +1419,11 @@ loadStage = |index|do
 			local formationIndex
 			if isVeldt then
 				formationIndex = getVeldtRandomBattle()
+--print('got veldt formation', formationIndex)
 			else
 				if not randomBattleIndex then return end
 				formationIndex, chooseNextFour = getMonsterRandomBattleArgs(randomBattleIndex)
+--print('got formation', formationIndex)
 			end
 			if not formationIndex then
 				print('!!! WARNING !!! doRandomBattleIndex failed to find a formationIndex')
@@ -1452,32 +1459,38 @@ loadStage = |index|do
 			-- mapIndex = 0 or 1
 			local mapIndex = args.originalIndex
 			assert(mapIndex == 0 or mapIndex == 1, "worldRandomBattles only works for mapIndex 0 or 1, got "..tostring(mapIndex))
-			local terrainForBattleBG = {[0]=0, 1, 2, 1, 0, 3, 0, 0}
-			-- 0-3: <-> {normal, low, high, none}
-			local rateModifierForEncounterRate = {[0]=1, .5, 2, 0}
 
 			stage.getRandomBattleIndexAndRateModifier = |:, playerEnt|do
-				local x = math.floor(math.clamp(playerEnt.pos.x, 0, 255))
-				local y = math.floor(math.clamp(255 - playerEnt.pos.y, 0, 255))
+--print'stage.getRandomBattleIndexAndRateModifier...'
+				local x = math.floor(math.clamp(playerEnt.standPos.x, 0, 255))
+				-- y-flip for sector calc
+				local y = math.floor(math.clamp(255 - playerEnt.standPos.y, 0, 255))
+--print('vanilla pos', x, y)
 
-				local tileProps = stage.getTileProps and stage:getTileProps(1, x, y)
+				-- y-flip again since autogen map expects in numo9 y-coords and it y-flips
+				local tileProps = stage.getTileProps and stage:getTileProps(1, x, 255-y)
+--print('tileProps', getfenv(0).require 'ext.number'.bin(tileProps))
 				local enemyEncounters = 0 ~= 0x0040 & tileProps
 				if not enemyEncounters then return end
 
 				-- this is {grass, forest, desert, dirt}
 				-- and now I have to export the terrain/tile data of the original world maps ...
 				local battleBG = 0xf & (tileProps >> 8)
+--print('battleBG', battleBG)
 				local terrainIndex = terrainForBattleBG![battleBG]
-
+--print('terrainIndex for battleBG', terrainIndex)
 				local sectorIndex = (x >> 5) | ((y >> 5) << 3) | (mapIndex << 6)
+--print('sectorIndex', sectorIndex)
 				local worldSectorRandomBattleInfo = worldSectorRandomBattlesPerTerrain![1+sectorIndex]
 
+--print('encounter rate flags for all terrain types:', getfenv(0).require 'ext.number'.bin(worldSectorRandomBattleInfo![5]))
 				local encounterRate = 3 & (worldSectorRandomBattleInfo![5] >> (terrainIndex << 1))
-
+--print('encounterRate for this terrain:', encounterRate, 'rate modifier', rateModifierForEncounterRate![encounterRate])
 				-- 0-255: lookup into randomBattleOptions / game.monsterRandomBattles
 				local randomBattleIndex = worldSectorRandomBattleInfo![1+terrainIndex]
-
+--print('randomBattleIndex', randomBattleIndex)	-- index into random battle options [4] list of formations
 				local isVeldt = 0 ~= 0x2000 & tileProps
+--print('isVeldt?', isVeldt)
 				return randomBattleIndex, rateModifierForEncounterRate![encounterRate], isVeldt
 			end
 		end

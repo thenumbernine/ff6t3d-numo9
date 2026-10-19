@@ -400,7 +400,7 @@ AutogenStage.onClientExitBorder = |:,ent|do
 	end
 end
 
--- expects integers
+-- expects integers in numo9 (y-flipped from vanilla) coordinates
 -- returns for the world x,y
 AutogenStage.getTileProps = |:, layer, x, y|do
 	if x < 0 or x >= self.size.x
@@ -409,17 +409,20 @@ AutogenStage.getTileProps = |:, layer, x, y|do
 
 	local aux = self!.aux
 	if not aux.tilePropsDataRelIndex then return end	-- serpent trench doesn't have
-	local tilePropsDataBlobIndex = aux.tilePropsDataRelIndex + tilePropsDataBlobBaseIndex
---assert.eq(bloblen('data', tilePropsDataBlobIndex), 512)
+
 	local layerInfo = aux.layers[layer]
 	if not layerInfo then return end
 
-	local tx = x  + layerInfo.tilemapOfsX
+	local tx = layerInfo.tilemapOfsX + x
 	-- TODO ever need to wrap?
-	local ty = self.size.y - 1 - y + layerInfo.tilemapOfsY
+	local ty = layerInfo.tilemapOfsY + self.size.y - 1 - y
 	local tile55 = tget(layerInfo.tilemap, tx, ty)
 	local tileIndex = ((tile55 >> 1) & 0xf) | ((tile55 >> 2) & 0xf0)
+
+	local tilePropsDataBlobIndex = aux.tilePropsDataRelIndex + tilePropsDataBlobBaseIndex
+--assert.eq(bloblen('data', tilePropsDataBlobIndex), 512)
 	local tilePropsBlobAddr = blobaddr('data', tilePropsDataBlobIndex)
+
 	return peekw(tilePropsBlobAddr + (tileIndex << 1))
 end
 
