@@ -6,6 +6,8 @@ local UseItemWindow = Window:subclass()
 
 UseItemWindow.init = |:, args|do
 	UseItemWindow.super.init(self, args)
+	self.statWin = args.statWin
+	self.armyWin = args.armyWin
 	self:refresh()
 end
 
@@ -24,6 +26,8 @@ UseItemWindow.refresh = |:|do
 					local calc = require 'calc'
 					calc:useItemOnUnit(ent, item, ent)
 					self:refresh()
+					self.statWin?:refresh()
+					self.armyWin?:refresh()
 				end
 			end,
 		},#t+1

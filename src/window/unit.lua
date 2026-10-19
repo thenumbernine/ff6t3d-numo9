@@ -172,6 +172,8 @@ UnitWindow.refresh = |:|do
 				client = client,
 				ent = ent,
 				pos = vec2(math.floor(UI.size.x / 2), 1),
+				statWin = self.statWin,
+				armyWin = self.armyWin,
 			},
 	}
 
