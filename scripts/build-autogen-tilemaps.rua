@@ -308,6 +308,8 @@ for mapIndex=0,game.countof(game.maps)-1 do
 								worldInfo.gfxdata
 							)
 						elseif layerIndex == 3 then
+							-- notice the tile16x16 does have hflip 16x16 and vflip 16x16 bits,
+							-- which I could just translate into my own 16x16 tilemap orientation bits.
 							game.layer3drawtile16x16(
 								sheetImg,
 								x0, y0,
@@ -317,8 +319,10 @@ for mapIndex=0,game.countof(game.maps)-1 do
 								layer3PalHiPtr
 							)
 						else
-							-- TODO ... need gfx layer3 index for truly unique sheets
-							-- otherwise mt kolts bridge wont show
+							-- for ff6, its layers 1 & 2 only point to another table that says 8x8 flip
+							-- so I can't take advantage of my own FC orientation bits
+							-- unless I want to save the tilemaps as 8x8 graphics and apply orientations there.
+							-- (and save the 16x16 separately, and decouple the two, and require the event-script updates to update the both)
 							game.layer1and2drawtile16x16(
 								sheetImg,
 								x0, y0,

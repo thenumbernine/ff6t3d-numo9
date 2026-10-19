@@ -182,26 +182,11 @@ type==8 <-> "disabled"
 		end
 	end
 
-	--[[ use fixed palette per map
-	poke(ramaddr'paletteBlobIndex', self.palette)
-	-- bits 10-12 of tilemapIndexOffset
-	-- will map to bits 5-7 of paletteOffset
-	local tilemapIndexOffset = self.paletteOffset << 5
-	--]]
-	-- [[ use the map-dynamic palette
 	poke(ramaddr'paletteBlobIndex', paletteDynamicBlobIndex)
-	--]]
 
 	-- for layer 3? or for animated layers, which layer 3 is very often?
 	-- bake this into build/stages eventually
-	local paletteAnimBlobIndex, paletteAnimOffset = paletteDynamicBlobIndex, 0
-	--[[
-	if aux.palAnim then -- hmm why use the original if it's an animated palette?
-		local paletteAnimIndex = (aux.palAnim or 0) << 7
-		paletteAnimBlobIndex = paletteBlobIndexForName!['generated maps #0'] + (paletteAnimIndex >> 8)
-		paletteAnimOffset = paletteAnimIndex & 0xff
-	end
-	--]]
+	local paletteAnimBlobIndex = paletteDynamicBlobIndex
 
 	local view = client.view
 	local viewX, viewY = view.center.x, view.center.y
@@ -241,11 +226,9 @@ type==8 <-> "disabled"
 			local layer = zAndLayer.layer
 			local layerInfo = aux.layers[layer]
 			if layerInfo then
-				local tilemapIndexOffset = 0
 				if layer == 3 then
 					poke(ramaddr'HD2DFlags', 1)
 					poke(ramaddr'paletteBlobIndex', paletteAnimBlobIndex)
-					tilemapIndexOffset = paletteAnimOffset
 				end
 
 				if layer == 3 then --0 ~= cm.layer & (1 << (layer-1)) then
@@ -325,7 +308,7 @@ type==8 <-> "disabled"
 									layerInfo.tilemapOfsY+y,	-- tileY
 									sizeX, 1,					-- tilesWide, tilesHigh
 									0, 0,						-- screenX, screenY
-									tilemapIndexOffset,			-- tilemapIndexOffset
+									0,							-- tilemapIndexOffset
 									true,						-- draw16x16Sprites
 									sheetIndex,					-- sheetIndex
 									layerInfo.tilemap			-- tilemapIndex
@@ -335,16 +318,52 @@ type==8 <-> "disabled"
 							end
 						else
 						--]]do
+							-- [[
 							tilemap(
 								layerInfo.tilemapOfsX,		-- tileX
 								layerInfo.tilemapOfsY,		-- tileY
 								sizeX, sizeY,				-- tilesWide, tilesHigh
 								0, 0,						-- screenX, screenY
-								tilemapIndexOffset,			-- tilemapIndexOffset
+								0,							-- tilemapIndexOffset
 								true,						-- draw16x16Sprites
 								sheetIndex,					-- sheetIndex
 								layerInfo.tilemap			-- tilemapIndex
 							)
+							--]]
+							--[[ will manual tiles be any better?
+							for y=0,sizeY-1 do
+								for x=0,sizeX-1 do
+									--[=[ horribly slow
+									tilemap(
+										layerInfo.tilemapOfsX+x,	-- tileX
+										layerInfo.tilemapOfsY+y,	-- tileY
+										1, 1,						-- tilesWide, tilesHigh
+										x<<4, y<<4,					-- screenX, screenY
+										0,							-- tilemapIndexOffset
+										true,						-- draw16x16Sprites
+										sheetIndex,					-- sheetIndex
+										layerInfo.tilemap			-- tilemapIndex
+									)
+									--]=]
+									-- [=[ also horribly slow
+									local tile = tget(layerInfo.tilemap, layerInfo.tilemapOfsX + x, layerInfo.tilemapOfsY + y)
+									local spriteX = tile & 0x1f
+									local spriteY = (tile >> 5) & 0x1f
+									quad(
+										x<<4, y<<4,
+										16, 16,
+										(spriteX << 5) / 32,
+										(spriteY << 5) / 32,
+										1/16,
+										1/16,
+										sheetIndex,
+										0,	-- orientation2D
+										0,	-- paletteOffset
+										-1)	-- transparentIndex
+									--]=]
+								end
+							end
+							--]]
 						end
 
 						matpop()
