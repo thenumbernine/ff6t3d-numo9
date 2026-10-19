@@ -479,17 +479,6 @@ BYTE		BIT		DESC
 --]]
 battleFlagGet = |flagIndex|do
 	if type(flagIndex) == 'string' then flagIndex = battleFlagIndex![flagIndex] end
-
-	-- set to 'false' when you lose the battle
-	if flagIndex == battleFlagIndex.wonBattle
-	-- set to 'false' when you run away ... I don't have running away though
-	or flagIndex == battleFlagIndex.didntRun
-	-- set to 'false' if the timer runs out
-	or flagIndex == battleFlagIndex.endedInTime
-	then
-		return true
-	end
-
 	return 0 ~= 1 & ((battleFlagBytes[flagIndex>>3] or 0) >> (flagIndex&7))
 end
 
@@ -716,6 +705,11 @@ print('formationBattle', formationIndex, isVeldt)
 print('new script battle -- pushing '..#pushThreads..' threads, leaving '..#threads.threads)
 	-- we should have 1 thread left (or 0 if the main thread is calling this...)
 
+	-- clear our battle state
+	battleFlagSet(battleFlagIndex.wonBattle, false)
+	battleFlagSet(battleFlagIndex.didntRun, false)
+	battleFlagSet(battleFlagIndex.endedInTime, false)
+
 	local eventEnv = require 'ff6.event-env'
 	local pushFade = eventEnv.fadeAmount
 	eventEnv.fadeAmount = 0
@@ -726,9 +720,17 @@ print('new script battle -- pushing '..#pushThreads..' threads, leaving '..#thre
 		local battle, monsterArmy = Stage.battleAgainstFormation(client, formationIndex, isVeldt)
 
 		-- wait for battle to finish
+		-- TODO can a client ever leave a battle before it finishes, while others are still fighting in it?
 		local join = require 'util'.join
 		join(battle.updateThread)
 	end, |err| print(err..'\n'..traceback()))
+
+	-- set our battle state
+	-- (notice how to handle this with multi-simultaneous-battle?)
+	local won = not not battle.winningClients:findi(client)
+	battleFlagSet(battleFlagIndex.wonBattle, won)
+	battleFlagSet(battleFlagIndex.didntRun, true)	-- I don't have running yet (ever?)
+	battleFlagSet(battleFlagIndex.endedInTime, true)	-- I don't have battles end by timer
 
 	eventEnv.fadeAmount = pushFade
 
@@ -787,6 +789,12 @@ print('END script battle, restoring '..#pushThreads..' threads')
 		n.hidden = pop.hidden
 		n.solid = pop.solid
 	end
+
+	-- this checks if we won, and shows the game-over screen if we didn't.
+	-- TODO what about events that want to check the won-battle flag and do other stuff?
+	-- should we call this here (and risk skipping those scripts?)
+	-- or call this after event threads (but what about mid-event-script battles?)
+	eventEnv.run'PostBattle'
 end
 
 -- where 2 = normal and 3 = sprint shoes and 5 = obj-script-only

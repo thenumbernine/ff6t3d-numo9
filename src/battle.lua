@@ -242,13 +242,13 @@ Battle.checkEndBattle = |:|do
 	cheer animation stop
 	--]]
 
-	local winningClients = table()	-- who to send battle-ending messages to
-	local winningEnts = table()
+	self.winningClients = table()	-- who to send battle-ending messages to
+	self.winningEnts = table()		-- who to split exp between
 	for _,affiliation in ipairs(affiliationsAlive) do
 		for _,army in ipairs(armiesAliveForAffiliation[affiliation]) do
 			local Client = require 'client'
 			if Client:isa(army.client) then
-				winningClients:insertUnique(army.client)
+				self.winningClients:insertUnique(army.client)
 			end
 			for _,ent in ipairs(army.ents) do
 				-- if it was removed from battle then it doesn't get a share in the exp...
@@ -256,14 +256,14 @@ Battle.checkEndBattle = |:|do
 				and not ent.hidden
 				and not ent:hasAttribute'RemovedFromBattle'
 				then
-					winningEnts:insertUnique(ent)
+					self.winningEnts:insertUnique(ent)
 				end
 			end
 		end
 	end
 
 	-- TODO only do this if you win...
-	local deadEnemies = table()
+	self.losingEnts = table()
 	local goldWon = 0
 	local itemsWon = table()
 	for _,army in ipairs(self.armies) do
@@ -271,8 +271,12 @@ Battle.checkEndBattle = |:|do
 		--if not Client:isa(army.client) then
 		if army.affiliation ~= affiliationsAlive[1] then
 			for _,ent in ipairs(army.ents) do
-				if ent then
-					deadEnemies:insert(ent)
+				if ent
+				and not ent.hidden
+				and not ent:hasAttribute'RemovedFromBattle'	-- if a monster leaevs battle then it can't win/lose, right?
+				-- and the monster is dead?  only if it's dead? how to determine dead...
+				then
+					self.losingEnts:insert(ent)
 					goldWon += ent.gold or 0
 print('Battle.checkEndBattle '..tostring(ent.name)..' gave gold '..tostring(ent.gold))
 					if math.random(8) == 8 then
@@ -294,8 +298,8 @@ print('Battle.checkEndBattle '..tostring(ent.name)..' gave common drop '..tostri
 	-- [[
 	if self.expGiven and self.expGiven > 0 then
 		-- TODO or just tell per winning army's clients?
-		self:tellClients(winningClients, 'Got '..self.expGiven..' Exp!', true)
-		for _,ent in ipairs(winningEnts) do
+		self:tellClients(self.winningClients, 'Got '..self.expGiven..' Exp!', true)
+		for _,ent in ipairs(self.winningEnts) do
 			local oldLevel = ent.level
 			ent:addExp(self.expGiven)
 			local newLevel = ent.level
@@ -314,8 +318,8 @@ print('Battle.checkEndBattle '..tostring(ent.name)..' gave common drop '..tostri
 		end
 	end
 	if self.jpGiven and self.jpGiven > 0 then
-		self:tellClients(winningClients, 'Got '..self.jpGiven..' JP!', true)
-		for _,ent in ipairs(winningEnts) do
+		self:tellClients(self.winningClients, 'Got '..self.jpGiven..' JP!', true)
+		for _,ent in ipairs(self.winningEnts) do
 			if ent.job then
 				ent:addJP(self.jpGiven, ent.job)
 			end
@@ -323,15 +327,15 @@ print('Battle.checkEndBattle '..tostring(ent.name)..' gave common drop '..tostri
 	end
 	-- collect gold from dead monsters
 	if goldWon > 0 then
-		self:tellClients(winningClients, 'Got '..goldWon..' gold!', true)
+		self:tellClients(self.winningClients, 'Got '..goldWon..' gold!', true)
 		-- TODO divide into shares?
-		for _,client in ipairs(winningClients) do
+		for _,client in ipairs(self.winningClients) do
 			client.gold += goldWon
 		end
 	end
 	for _,item in ipairs(itemsWon) do
-		self:tellClients(winningClients, 'Got '..tostring(item.name), true)
-		for _,client in ipairs(winningClients) do
+		self:tellClients(self.winningClients, 'Got '..tostring(item.name), true)
+		for _,client in ipairs(self.winningClients) do
 			client:addItem(item)
 		end
 	end

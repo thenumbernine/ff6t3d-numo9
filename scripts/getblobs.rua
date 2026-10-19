@@ -20,7 +20,7 @@ nextdatapath():write(ffi.string(rom+0x12c000, 0x2c00))		-- battleAnimGraphicsSet
 nextdatapath():write(ffi.string(rom+0x120000, 0x6000))		-- battleAnimGraphicsSets3bpp 2[0x20][0x180]
 nextdatapath():write(ffi.string(rom+0x110141, 0xe996))		-- battleAnimFrame16x16Tiles 2[0x74cb]
 nextdatapath():write(ffi.string(rom+0x11ead8, 2*0x294))		-- battleAnimScriptOffsets 2[0x294] same index as battleAnimEffects, offsets into...
-nextdatapath():write(ffi.string(rom+0x100000, 0x7fb2))		-- battleAnimScripts
+nextdatapath():write(ffi.string(rom+0x100000, 0x7fb2))		-- battleAnimScriptData
 
 -- these are from `the-world-is-cube` script folder ... because atm I am taking the original map, wrapping it on a cube, then unwrapping each side into smaller blobs, and then putting the result in that folder.
 if path'../the-world-is-cube':exists() then

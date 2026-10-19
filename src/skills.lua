@@ -14,7 +14,15 @@ local getSpell = require 'dbgen'.getSpell
 -- item-centric subskills
 
 local createSubSkillForItem = |item| {
+	-- .name used for skillsUnlocked[] table
 	name = item.name,
+	-- .getName used in menu battle
+	getName = |subskill, ent, skill, job|
+		subskill.name..' x'
+			..(select(2, ent.client.backpack
+				:findi(nil, |entry|entry.item == item)
+			)?.count or 0)
+	,
 	jp = 100,
 	item = item,
 }
@@ -27,6 +35,9 @@ local canUseSubSkillItem = |:, subskill, ent|
 
 local createSubSkillForSpell = |spell| {
 	name = spell.name,
+	getName = |subskill, ent, skill, job|
+		spell.name..' ('..spell.cost..')'
+	,
 	jp = 100,
 	spell = spell,
 }
@@ -169,7 +180,7 @@ local skills = table{
 		end,
 	},
 
-	-- NOTICE indexes are 1-based
+	-- NOTICE spell indexes are 1-based
 	createSpellSkill('Black Magic', 'BlackMage', range(1,24)),
 	createSpellSkill('Grey Magic', 'Oracle', {26, 30, 31, 32, 33, 35, 37, 39, 40, 41, 42, 45}),
 	createSpellSkill('Time Magic', 'Time Mage', {27, 28, 34, 36, 43, 44}),

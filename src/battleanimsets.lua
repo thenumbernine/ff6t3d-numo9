@@ -190,11 +190,28 @@ end
 local battleAnimSetSize = 0xe
 local numBattleAnimSets = 0x1bc
 assert.eq(battleAnimSetSize * numBattleAnimSets, blobsize('data', dataBlobIndexForName.battleAnimSets), 'battleAnimSetBlobSize')
-local battleAnimSetBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimSets)	-- 0x1e[0x1bc]
+local battleAnimSetBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimSets)	-- 0x1e[0x1bc] ... from game.battleAnimSets at addr $107fb2 (everything8215/ff6/src/data/attack_anim_prop.asm)
 
--- 0-based, global scope
--- wait ... if battleAnimSets is 0..443 ... but spells is 0..255 ...
--- why are there 188 extra animations?
+--[[
+0-based, global scope
+wait ... if battleAnimSets is 0..443 ... but spells is 0..255 ...
+why are there 188 extra animations?
+(everything8215/src/btlgfx/attack_anim_script.asm has up to 0x289 == 649
+and ff6lib has up to battleAnimScript[649]
+but 'scripts' and 'sets' are different, right?
+there's 444 sets (everything8215 has 406, rest are proly empty) which are sets of 3 sprite animation sequences
+there's 660 scripts (everything8215 has 650, rest are proly empty)
+what indexes into what?
+I would think 'script' references 'set', but I don't see it, so maybe the action has to reference both?
+
+0x107fb2 battleAnimSets[406]
+.uint16_t effect[3]
+	- effect points into 0x14d000 battleAnimEffects[650]
+		has animation frames
+	- effect points into 0x11ead8 battleAnimScriptOffsets[660]
+		- offsets into 0x100000 battleAnimScriptData[]
+			- has the script of what to play for this effect
+--]]
 local battleAnimSets = range(0,numBattleAnimSets-1):mapi(|animIndex|do
 	local animAddr = battleAnimSetBlobAddr + battleAnimSetSize * animIndex
 	return {

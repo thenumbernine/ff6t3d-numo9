@@ -39,6 +39,7 @@ local formationBattle = gameState!.formationBattle
 
 -- used by events env:
 sleep = require 'util'.sleep
+battleFlagIndex = gameState!.battleFlagIndex
 battleFlagSet = gameState!.battleFlagSet
 battleFlagGet = gameState!.battleFlagGet
 setMap = gameState!.setMap
@@ -74,8 +75,6 @@ print('eventVarCmp', value, cmp)
 		mapFlagSet(mapFlagIndex.charSwitchFlags+0, true, true)
 	end
 end
-
-endScript=||do end-- print'endScript'
 
 -- called when an event-script ends or when a mid-event battle begins
 scriptStopUserControl = ||do
@@ -1864,10 +1863,15 @@ openSelectPartyMenu = |numParties, eventIndex, reset|do
 	gameState.rebuildSortedObjs()	-- usees GetTopChar's priority
 end
 
+endScript=||do
+-- print'endScript' -- called often...
+end
+
 -- called from GameOver
 --  which is called by PostBattle, RandomBattle, and any other thing in script that can kill you
 reloadSavedGame = ||do
 	print'reloadSavedGame'
+	-- same with endScript, this should kill all threads or something, then force the on-event-thread-done code
 	yield()
 end
 
@@ -2224,6 +2228,11 @@ addEventThread=|func|do
 		-- sure enough
 		-- if a script has animation then this will be 1 when it ends
 		if not next(eventThreads) then
+			-- do we do this here or immediately after a battle?
+			-- what about other scripts that test for battle-success after-battle?
+			--local events = require 'ff6.events'
+			--events.PostBattle()
+
 			mapFlagSet(mapFlagIndex.mapEventRunning, false, true)
 
 			-- after-script reveal-all so we can watch follow-ents

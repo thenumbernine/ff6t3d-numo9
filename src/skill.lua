@@ -16,7 +16,7 @@ local buildChooseListEntries = |skill, ent, job| do
 					canUse = skill:canUseSubSkill(subskill, ent)
 				end
 				entries:insert{
-					text = subskill.name,
+					text = subskill?:getName(ent, skill, job) or subskill.name,
 					subskill = subskill,
 					canUse = canUse,
 				}

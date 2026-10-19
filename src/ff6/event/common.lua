@@ -10,7 +10,7 @@ ReturnWorld=||do
 	endScript()
 end
 
--- called by map71_npc1 & map101_npc1
+-- called by map71_npc1 (cave to South Figaro) & map101_npc1 (Mt. Kolts)
 _0a8482=||do
 	dialog"Scum!\nYou're Returners!"
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -103,6 +103,7 @@ _0ac5c1=||do
 end
 
 -- also called by lots
+-- (wonder why it is out of order...)
 _0ac770=||do
 	charSwitch{
 		{0, ||partySetChars(0)},
@@ -142,7 +143,6 @@ end
 
 -- set party to the character whose flag is set
 -- I guess this is proof charSwitch is just one and not all
--- now is it sync or async?
 --_0ac6ac:
 SetPartyForCharFlag=||do
 	setCharSwitchFlags(0xde)
@@ -292,6 +292,7 @@ _0acaff=||do
 end
 
 -- common function? called from banquet and others
+-- "Set Party To Leader" ?
 _0acb25=||do
 	_0ac5c1()
 	if not mapFlagGet(419) then return end
@@ -339,6 +340,7 @@ _0acb9f=||do
 	setUserControl(true)
 end
 
+-- RestorePartyHP
 _0acbaf=||do
 	for i=0,15 do
 		deleteObj(i)
