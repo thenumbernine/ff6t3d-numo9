@@ -415,6 +415,11 @@ local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 
+local Lights = require 'numo9.lights'
+local matpush = require 'numo9.matstack'.push
+local matpop = require 'numo9.matstack'.pop
+--battleAnimSet is used by spells, items, throw, skills, etc
+
 
 local battleAnimGraphicsSets2bppBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimGraphicsSets2bpp)	-- 2[0x20][0xb0]
 local battleAnimGraphicsSets3bppBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimGraphicsSets3bpp)	-- 2[0x20][0x180]
@@ -597,27 +602,8 @@ BattleAnimEffect.draw = |animeffect, frameIndex|do
 end
 
 
-
-local battleAnimSetSize = 0xe
-local numBattleAnimSets = 0x1bc
-assert.eq(battleAnimSetSize * numBattleAnimSets, blobsize('data', dataBlobIndexForName.battleAnimSets), 'battleAnimSetBlobSize')
-local battleAnimSetBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimSets)	-- 0x1e[0x1bc] ... from game.battleAnimSets at addr $107fb2 (everything8215/ff6/src/data/attack_anim_prop.asm)
-
-local BattleAnimSet = class()
-
-local Lights = require 'numo9.lights'
-local matpush = require 'numo9.matstack'.push
-local matpop = require 'numo9.matstack'.pop
--- TODO this should go somewhere else
---battleAnimSet is used by spells, items, throw, skills, etc
-BattleAnimSet.runAnimEffectAtPos = |:, effectNo, x, y, z, client|do
-print('BattleAnimSet.runAnimEffectAtPos', effectNo, x, y, z, client)
-	local animeffect = self.effects[effectNo]
-	if not animeffect then
-print('has no effectNo', effectNo)
-		return
-	end
-	local effect = animeffect.effect
+BattleAnimEffect.run = |:, x, y, z, client|do
+	local effect = self.effect
 
 	local view = client.view
 
@@ -637,7 +623,7 @@ print('has no effectNo', effectNo)
 			-- TODO figure out alignment with flip and with our weird billboard coordinate system
 			mattrans(-2, -effect.height, .1)
 			matscale(1/16, 1/16, 1/16)
-			local result = animeffect:draw(frameIndex)
+			local result = self:draw(frameIndex)
 --trace('drawBattleAnim', effectNo, frameIndex, 'result', result)
 			matpop()
 			poke(ramaddr'HD2DFlags', pushHD2DFlags)
@@ -653,6 +639,25 @@ print('has no effectNo', effectNo)
 	end
 end
 
+
+
+
+
+local battleAnimSetSize = 0xe
+local numBattleAnimSets = 0x1bc
+assert.eq(battleAnimSetSize * numBattleAnimSets, blobsize('data', dataBlobIndexForName.battleAnimSets), 'battleAnimSetBlobSize')
+local battleAnimSetBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimSets)	-- 0x1e[0x1bc] ... from game.battleAnimSets at addr $107fb2 (everything8215/ff6/src/data/attack_anim_prop.asm)
+
+local BattleAnimSet = class()
+
+BattleAnimSet.run = |:, ...|do
+	for effectNo=0,2 do
+		local animeffect = self.effects[effectNo]
+		if animeffect then
+			animeffect:run(...)
+		end
+	end
+end
 
 --[[
 0-based, global scope

@@ -3,11 +3,7 @@ this was before trasnspile-caching to save on load time
 now I can use lua generated tables
 --]]
 local class = require 'ext.class'
-local matpush = require 'numo9.matstack'.push
-local matpop = require 'numo9.matstack'.pop
-local Lights = require 'numo9.lights'
 local sleep = require 'util'.sleep
-local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
 
 -- hmm spells[] is only for finding the index of a spell and then finding the equivalent battleAnimSets ...
@@ -119,15 +115,10 @@ Spell.runAnim=|:, args|do
 	end
 end
 
---[[
-This is for running the animation effect one time per target-tile
---]]
+-- This is for running the animation effect one time per target-tile
 Spell.runAnimAtPos = |:, x, y, z, client|do
-print('Spell.runAnimAtPos', x, y, z)
-	for effectNo=0,2 do
-print('...running effectNo', effectNo)
-		self.battleAnimSet:runAnimEffectAtPos(effectNo, x, y, z, client)
-	end
+	if not self.battleAnimSet then return end
+	self.battleAnimSet:run(x, y, z, client)
 end
 
 
