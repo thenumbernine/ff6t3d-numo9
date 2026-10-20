@@ -26,4 +26,10 @@ Item.getAreaGenerator = |:,args|do
 	end
 end
 
+Item.getEntTargetingInfo = |:,args|do
+	local rangeTiles = self:getTargetTiles(args)
+	local areaGenerator = self:getAreaGenerator(args)
+	return rangeTiles, areaGenerator, vec3(1,0,0)
+end
+
 return Item
