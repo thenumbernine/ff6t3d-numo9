@@ -1,7 +1,14 @@
 #!/usr/bin/env rua
 -- this is just running the ff6 run-* script and piping into the right file
 
--- chdir to the script's location
+--[[ chdir to the script's location
 path(arg[0]):getdir():cd()
-
 print(os.exec('../../../ff6/run-monster-script.lua ../../../ff6/ff3usa.sfc hideAddrs > ../src/ff6/monster-battle-script.lua'))
+--]]
+
+error[[
+This has been phased out in favor of the ff6/script.lua / run-script.lua
+which now outputs (and optimizes?) everything.
+
+The monster scripts are functions named "monsters_#_act" and "monsters_#_react"
+]]

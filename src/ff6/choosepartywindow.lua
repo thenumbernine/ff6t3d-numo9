@@ -36,7 +36,7 @@ ChoosePartyWindow.init = |:,args|do
 	self:refresh()
 end
 
-function ChoosePartyWindow:refresh()
+ChoosePartyWindow.refresh = |:|do
 	local client = self.client
 	local drawJob = client.drawJob
 	local lines = table()

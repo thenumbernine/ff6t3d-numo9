@@ -123,52 +123,12 @@ end
 This is for running the animation effect one time per target-tile
 --]]
 Spell.runAnimAtPos = |:, x, y, z, client|do
---trace('client fork spell anim begin')
+print('Spell.runAnimAtPos', x, y, z)
 	for effectNo=0,2 do
-		self:runAnimEffectAtPos(effectNo, x, y, z, client)
+print('...running effectNo', effectNo)
+		self.battleAnimSet:runAnimEffectAtPos(effectNo, x, y, z, client)
 	end
 end
-
-Spell.runAnimEffectAtPos = |:, effectNo, x, y, z, client|do
-	if not self.battleAnimSet then return end
-	local animeffect = self.battleAnimSet.effects[effectNo]
-	if not animeffect then return end
-	local effect = animeffect.effect
-
-	local view = client.view
-
---trace('getBattleAnimSize', effect.width, effect.height, effect.numFrames, self.battleAnimSet.wait)
-	for frameIndex=0,effect.numFrames-1 do
---trace('...drawing frame', frameIndex, 'at time', time())
-		for wait=1,effect.animSpeed do
-			local pushHD2DFlags = peek(ramaddr'HD2DFlags')
-			poke(ramaddr'HD2DFlags', 0)
-			matpush()
-			mattrans(x,y,z)
-			matscale(view.spriteZoomScale, view.spriteZoomScale, view.spriteZoomScale)
-			matrot(math.rad(view.angle + 90), 0, 0, 1)
-			matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
-			-- right-align with sprite
-			-- TODO what about sprite flip?
-			-- TODO figure out alignment with flip and with our weird billboard coordinate system
-			mattrans(-2, -effect.height, .1)
-			matscale(1/16, 1/16, 1/16)
-			local result = animeffect:draw(frameIndex)
---trace('drawBattleAnim', effectNo, frameIndex, 'result', result)
-			matpop()
-			poke(ramaddr'HD2DFlags', pushHD2DFlags)
-
-			-- also add a light or something?
-			-- but only if it's not daytime?
-			if not client.useSunlight then
-				Lights.makePointLight(x, y, z - 3)
-			end
-
-			yield()
-		end
-	end
-end
-
 
 
 -- traceline along some fixed distance
@@ -226,7 +186,7 @@ BeamSpell.runAnim=|:,args|do
 	-- beams are gonna hit in a straight line so ...
 	for _,tile in ipairs(args.tiles) do
 		local x,y,z = tile:unpack()
-		self:runAnimEffectAtPos(0, x,y,z,args.client)
+		self.battleAnimSet?:runAnimEffectAtPos(0, x,y,z,args.client)
 	end
 end
 --]]
@@ -240,7 +200,7 @@ local spells = table.mapi(require 'ff6.spells', |spell,spellIndexPlus1| do
 		spell[k] = v
 	end
 
-	-- battleAnimSets is 0-based...
+	-- battleAnimSets[] is 0-based...
 	spell.battleAnimSet = battleAnimSets[spellIndex]
 
 	-- magitek actions:

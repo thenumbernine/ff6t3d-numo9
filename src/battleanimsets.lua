@@ -1,3 +1,414 @@
+--[[
+from everything8215/ff6/src/data/attack_anim_prop.asm:
+
+; 0: FIRE
+; 1: BLIZZARD
+; 2: THUNDER
+; 3: POISON
+; 4: DRAIN
+; 5: FIRA
+; 6: BLIZZARA
+; 7: THUNDARA
+; 8: BIO
+; 9: FIRAGA
+; 10: BLIZZAGA
+; 11: THUNDAGA
+; 12: BREAK
+; 13: DOOM
+; 14: HOLY
+; 15: FLARE
+; 16: DEMI
+; 17: QUARTR
+; 18: DEZONE
+; 19: METEOR
+; 20: ULTIMA
+; 21: QUAKE
+; 22: TORNADO
+; 23: MELTDOWN
+; 24: SCAN
+; 25: SLOW
+; 26: RASP
+; 27: MUTE
+; 28: SAFE
+; 29: SLEEP
+; 30: CONFUSE
+; 31: HASTE
+; 32: STOP
+; 33: BERSERK
+; 34: FLOAT
+; 35: IMP
+; 36: REFLECT
+; 37: SHELL
+; 38: VANISH
+; 39: HASTE2
+; 40: SLOW_2
+; 41: OSMOSE
+; 42: WARP
+; 43: QUICK
+; 44: DISPEL
+; 45: CURE
+; 46: CURA
+; 47: CURAGA
+; 48: RAISE
+; 49: ARISE
+; 50: POISONA
+; 51: REMEDY
+; 52: REGEN
+; 53: RERAISE
+; 54: RAMUH
+; 55: IFRIT
+; 56: SHIVA
+; 57: SIREN
+; 58: TERRATO
+; 59: SHOAT
+; 60: MADUIN
+; 61: BISMARK
+; 62: STRAY
+; 63: PALIDOR
+; 64: TRITOCH
+; 65: ODIN
+; 66: RAIDEN
+; 67: BAHAMUT
+; 68: ALEXANDR
+; 69: CRUSADER
+; 70: RAGNAROK
+; 71: KIRIN
+; 72: ZONESEEK
+; 73: CARBUNKL
+; 74: PHANTOM
+; 75: SRAPHIM
+; 76: GOLEM
+; 77: UNICORN
+; 78: FENRIR
+; 79: STARLET
+; 80: PHOENIX
+; 81: FIRE_SKEAN
+; 82: WATER_EDGE
+; 83: BOLT_EDGE
+; 84: STORM
+; 85: DISPATCH
+; 86: RETORT
+; 87: SLASH
+; 88: QUADRA_SLAM
+; 89: EMPOWERER
+; 90: STUNNER
+; 91: QUADRA_SLICE
+; 92: CLEAVE
+; 93: PUMMEL
+; 94: AURABOLT
+; 95: SUPLEX
+; 96: FIRE_DANCE
+; 97: MANTRA
+; 98: AIR_BLADE
+; 99: SPIRALER
+; 100: BUM_RUSH
+; 101: WIND_SLASH
+; 102: SUN_BATH
+; 103: RAGE
+; 104: HARVESTER
+; 105: SAND_STORM
+; 106: ANTLION
+; 107: ELF_FIRE
+; 108: SPECTER
+; 109: LAND_SLIDE
+; 110: SONIC_BOOM
+; 111: EL_NINO
+; 112: PLASMA
+; 113: SNARE
+; 114: CAVE_IN
+; 115: SNOWBALL
+; 116: SURGE
+; 117: COKATRICE
+; 118: WOMBAT
+; 119: KITTY
+; 120: TAPIR
+; 121: WHUMP
+; 122: WILD_BEAR
+; 123: POIS_FROG
+; 124: ICE_RABBIT
+; 125: SUPER_BALL
+; 126: FLASH_SLOT
+; 127: CHOCOBOP
+; 128: H_BOMB
+; 129: SEVEN_FLUSH
+; 130: SHOCK
+; 131: FIRE_BEAM
+; 132: BOLT_BEAM
+; 133: ICE_BEAM
+; 134: BIO_BLAST
+; 135: HEAL_FORCE
+; 136: CONFUSER
+; 137: XFER
+; 138: TEKMISSILE
+; 139: CONDEMNED
+; 140: ROULETTE
+; 141: CLEANSWEEP
+; 142: AQUA_RAKE
+; 143: AERO
+; 144: BLOW_FISH
+; 145: BIG_GUARD
+; 146: REVENGE
+; 147: WHITE_WIND
+; 148: L5_DOOM
+; 149: L4_FLARE
+; 150: L3_CONFUSE
+; 151: REFLECT_LORE
+; 152: PEARL_LORE
+; 153: STEP_MINE
+; 154: FORCEFIELD
+; 155: DISCHORD
+; 156: SOUR_MOUTH
+; 157: PEP_UP
+; 158: RIPPLER
+; 159: STONE
+; 160: QUASAR
+; 161: GRANDTRAIN
+; 162: EXPLODER
+; 163: IMP_SONG
+; 164: CLEAR
+; 165: VIRITE
+; 166: CHOKESMOKE
+; 167: SCHILLER
+; 168: LULLABY
+; 169: ACID_RAIN
+; 170: CONFUSION
+; 171: MEGAZERK
+; 172: ENEMY_MUTE
+; 173: NET
+; 174: SLIMER
+; 175: DELTA_HIT
+; 176: ENTWINE
+; 177: BLASTER
+; 178: CYCLONIC
+; 179: FIRE_BALL
+; 180: ATOMIC_RAY
+; 181: TEK_LASER
+; 182: DIFFUSER
+; 183: WAVECANNON
+; 184: MEGA_VOLT
+; 185: GIGA_VOLT
+; 186: SNOWSTORM
+; 187: ABSOLUTE0
+; 188: MAGNITUDE8
+; 189: RAID
+; 190: FLASH_RAIN
+; 191: TEKBARRIER
+; 192: FALLEN_ONE
+; 193: WALLCHANGE
+; 194: ESCAPE
+; 195: FIFTY_GS
+; 196: MIND_BLAST
+; 197: N_CROSS
+; 198: FLARE_STAR
+; 199: LOVE_TOKEN
+; 200: SEIZE
+; 201: R_POLARITY
+; 202: TARGETTING
+; 203: SNEEZE
+; 204: S_CROSS
+; 205: LAUNCHER
+; 206: CHARM
+; 207: COLD_DUST
+; 208: TENTACLE
+; 209: HYPERDRIVE
+; 210: TRAIN
+; 211: EVIL_TOOT
+; 212: GRAV_BOMB
+; 213: ENGULF
+; 214: DISASTER
+; 215: SHRAPNEL
+; 216: BOMBLET
+; 217: HEART_BURN
+; 218: ZINGER
+; 219: DISCARD
+; 220: OVERCAST
+; 221: MISSILE
+; 222: GONER
+; 223: METEO
+; 224: REVENGER
+; 225: PHANTASM
+; 226: DREAD
+; 227: SHOCK_WAVE
+; 228: BLAZE
+; 229: SOUL_OUT
+; 230: GALE_CUT
+; 231: SHIMSHAM
+; 232: LODE_STONE
+; 233: SCAR_BEAM
+; 234: BABABREATH
+; 235: LIFESHAVER
+; 236: FIRE_WALL
+; 237: SLIDE
+; 238: BATTLE
+; 239: SPECIAL
+; 240: RIOT_BLADE
+; 241: MIRAGER
+; 242: BACK_BLADE
+; 243: SHADOWFANG
+; 244: ROYALSHOCK
+; 245: TIGERBREAK
+; 246: SPIN_EDGE
+; 247: SABRESOUL
+; 248: STAR_PRISM
+; 249: RED_CARD
+; 250: MOOGLERUSH
+; 251: X_METEO
+; 252: TAKEDOWN
+; 253: WILD_FANG
+; 254: LAGOMORPH
+; 255: NONE
+; 256: STEP_FORWARD_MAGITEK
+; 257: TERRA_TRITOCH
+; 258: BLIZZARD_FIST
+; 259: TERRA_TRITOCH_ALT
+; 260: WATER_SPLASH_BG1
+; 261: WATER_SPLASH_SPRITE
+; 262: EVENT_BAHAMUT
+; 263: EVENT_ZONESEEK
+; 264: EVENT_FENRIR
+; 265: EVENT_TERRATO
+; 266: EVENT_SHIVA
+; 267: EVENT_KIRIN
+; 268: EVENT_BISMARK
+; 269: EVENT_CARBUNKL
+; 270: EVENT_PHANTOM
+; 271: TRANSFORM_MAGICITE
+; 272: MOVE_FORWARD_SLOW
+; 273: MOVE_BACK_SLOW
+; 274: FLASH_RED
+; 275: RUNIC_ABSORB
+; 276: UMARO_THROW
+; 277: UMARO_TACKLE
+; 278: POSSESS
+; 279: JUMP_UNARMED
+; 280: JUMP_CMD
+; 281: ATTACK_GFX_281
+; 282: STEP_FORWARD
+; 283: MORPH
+; 284: BLACK_MAGIC
+; 285: WHITE_MAGIC
+; 286: SUMMON
+; 287: LORE
+; 288: REVERT
+; 289: STEAL
+; 290: BUSHIDO
+; 291: BLITZ
+; 292: RUNIC
+; 293: DANCE
+; 294: KEFKA_LEO_SMOKE
+; 295: JUMP_MONSTER_UP
+; 296: GIL_TOSS
+; 297: JUMP_MONSTER_DOWN
+; 298: JUMP_CHAR_MISS
+; 299: JUMP_MONSTER_MISS
+; 300: SKETCH
+; 301: LEAP
+; 302: HEALTH
+; 303: RUN_AWAY
+; 304: JUMP_THICK_KNIFE
+; 305: JUMP_THIN_KNIFE
+; 306: JUMP_SWORD
+; 307: JUMP_KATANA
+; 308: JUMP_ROD
+; 309: JUMP_SPEAR
+; 310: JUMP_HAWK_EYE
+; 311: JUMP_UNUSED
+; 312: THROW_THICK_KNIFE
+; 313: THROW_THIN_KNIFE
+; 314: THROW_SWORD
+; 315: THROW_KATANA
+; 316: THROW_ROD
+; 317: THROW_SPEAR
+; 318: THROW_HAWK_EYE
+; 319: THROW_ARISE
+; 320: THROW_FIRE_SKEAN
+; 321: THROW_WATER_EDGE
+; 322: THROW_BOLT_EDGE
+; 323: THROW_INVIZ_EDGE
+; 324: THROW_SHADOW_EDGE
+; 325: THROW_FULL_MOON
+; 326: THROW_BOOMERANG
+; 327: THROW_UNUSED
+; 328: NOISEBLASTER
+; 329: BIO_BLASTER
+; 330: FLASH_TOOL
+; 331: CHAIN_SAW
+; 332: DEBILITATOR
+; 333: DRILL
+; 334: AIR_ANCHOR
+; 335: AUTOCROSSBOW
+; 336: CHAINSAW_ALT
+; 337: TONIC
+; 338: POTION
+; 339: X_POTION
+; 340: TINCTURE
+; 341: ETHER
+; 342: X_ETHER
+; 343: ELIXIR
+; 344: MEGALIXIR
+; 345: FENIX_DOWN
+; 346: REVIVIFY
+; 347: ANTIDOTE
+; 348: EYEDROP
+; 349: SOFT
+; 350: REMEDY
+; 351: SLEEPING_BAG
+; 352: TENT
+; 353: GREEN_CHERRY
+; 354: MAGICITE
+; 355: SUPER_BALL
+; 356: ECHO_SCREEN
+; 357: SMOKE_BOMB
+; 358: WARP_STONE
+; 359: DRIED_MEAT
+; 360: SMOKE_ENTRY
+; 361: CEILING_EXIT
+; 362: CEILING_ENTRY
+; 363: SIDE_EXIT
+; 364: SIDE_ENTRY
+; 365: WATER_EXIT
+; 366: WATER_ENTRY
+; 367: FLOAT_EXIT
+; 368: FLOAT_ENTRY
+; 369: SAND_EXIT
+; 370: SAND_ENTRY
+; 371: FADE_DOWN_EXIT
+; 372: FADE_DOWN_ENTRY
+; 373: FADE_UP_EXIT
+; 374: FADE_UP_ENTRY
+; 375: MATERIALIZE_EXIT
+; 376: MATERIALIZE_ENTRY
+; 377: HORZ_FADE_EXIT
+; 378: HORZ_FADE_ENTRY
+; 379: DANCE_FAIL
+; 380: THREE_DICE
+; 381: TWO_DICE
+; 382: MOVE_FORWARD_8
+; 383: MOVE_BACK_8
+; 384: GESTAHL_LIGHTNING
+; 385: GESTAHL_BLACK_MAGIC
+; 386: CAPTURE_TO
+; 387: CAPTURE_FROM
+; 388: CHARS_RUN_LEFT
+; 389: CHARS_RUN_RIGHT
+; 390: SMOKE_EXIT
+; 391: BOSS_DEATH
+; 392: MOVE_FORWARD_64
+; 393: MOVE_BACK_64
+; 394: CHARDARNOOK_EXIT
+; 395: CHARDARNOOK_ENTRY
+; 396: SIDE_EXIT_INSTANT
+; 397: SIDE_ENTRY_INSTANT
+; 398: KEFKA_ENTRY
+; 399: KEFKA_HEAD
+; 400: MONSTER_GLOW_LONG
+; 401: MONSTER_GLOW_SHORT
+; 402: RENAME_CARD
+; 403: KEFKA_DEATH
+; 404: CONTROL
+; 405: MONSTER_STEAL
+
+--]]
 local class = require 'ext.class'
 local range = require 'ext.range'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
@@ -192,6 +603,57 @@ local numBattleAnimSets = 0x1bc
 assert.eq(battleAnimSetSize * numBattleAnimSets, blobsize('data', dataBlobIndexForName.battleAnimSets), 'battleAnimSetBlobSize')
 local battleAnimSetBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimSets)	-- 0x1e[0x1bc] ... from game.battleAnimSets at addr $107fb2 (everything8215/ff6/src/data/attack_anim_prop.asm)
 
+local BattleAnimSet = class()
+
+local Lights = require 'numo9.lights'
+local matpush = require 'numo9.matstack'.push
+local matpop = require 'numo9.matstack'.pop
+-- TODO this should go somewhere else
+--battleAnimSet is used by spells, items, throw, skills, etc
+BattleAnimSet.runAnimEffectAtPos = |:, effectNo, x, y, z, client|do
+print('BattleAnimSet.runAnimEffectAtPos', effectNo, x, y, z, client)
+	local animeffect = self.effects[effectNo]
+	if not animeffect then
+print('has no effectNo', effectNo)
+		return
+	end
+	local effect = animeffect.effect
+
+	local view = client.view
+
+--trace('getBattleAnimSize', effect.width, effect.height, effect.numFrames, self.battleAnimSet.wait)
+	for frameIndex=0,effect.numFrames-1 do
+--trace('...drawing frame', frameIndex, 'at time', time())
+		for wait=1,effect.animSpeed do
+			local pushHD2DFlags = peek(ramaddr'HD2DFlags')
+			poke(ramaddr'HD2DFlags', 0)
+			matpush()
+			mattrans(x,y,z)
+			matscale(view.spriteZoomScale, view.spriteZoomScale, view.spriteZoomScale)
+			matrot(math.rad(view.angle + 90), 0, 0, 1)
+			matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
+			-- right-align with sprite
+			-- TODO what about sprite flip?
+			-- TODO figure out alignment with flip and with our weird billboard coordinate system
+			mattrans(-2, -effect.height, .1)
+			matscale(1/16, 1/16, 1/16)
+			local result = animeffect:draw(frameIndex)
+--trace('drawBattleAnim', effectNo, frameIndex, 'result', result)
+			matpop()
+			poke(ramaddr'HD2DFlags', pushHD2DFlags)
+
+			-- also add a light or something?
+			-- but only if it's not daytime?
+			if not client.useSunlight then
+				Lights.makePointLight(x, y, z - 3)
+			end
+
+			yield()
+		end
+	end
+end
+
+
 --[[
 0-based, global scope
 wait ... if battleAnimSets is 0..443 ... but spells is 0..255 ...
@@ -214,7 +676,7 @@ I would think 'script' references 'set', but I don't see it, so maybe the action
 --]]
 local battleAnimSets = range(0,numBattleAnimSets-1):mapi(|animIndex|do
 	local animAddr = battleAnimSetBlobAddr + battleAnimSetSize * animIndex
-	return {
+	return setmetatable({
 		effects = range(0,2):mapi(|effectNo,_,t| do
 			local effectIndex = peekw(animAddr + (effectNo << 1))
 			if effectIndex == 0xffff then return end
@@ -243,7 +705,7 @@ local battleAnimSets = range(0,numBattleAnimSets-1):mapi(|animIndex|do
 		--unknown10 = peek(animAddr + 0xa),
 		--unknown11 = peekw(animAddr + 0xb),
 		wait = peek(animAddr + 0xd),
-	}, animIndex
+	}, BattleAnimSet), animIndex
 end):setmetatable(nil)
 
 return battleAnimSets

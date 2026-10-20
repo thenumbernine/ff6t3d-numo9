@@ -59,7 +59,7 @@ local tileSheetCache = {}	-- key = unique properties used to create this
 -- key = md5 of sheet image
 -- value = list of all tileSheetCache entries
 local tileSheetCachesPerImgBufferHash = {}
-local function crc32(data, length)
+local crc32=|data, length|do
 	data = ffi.cast('uint8_t*', data)
 	local hash = 0xFFFFFFFF
 	for i=0,length-1 do
@@ -255,7 +255,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 				gfxLayer3Ofs = 0
 			end
 
-			gfxDatas[5] = range(0,gfxData5PartCount-1):mapi(function(i)
+			gfxDatas[5] = range(0,gfxData5PartCount-1):mapi(|i|do
 				local p = game.mapAnimProps[anim12StartIndex + i]
 				return ffi.string(game.mapAnimGraphics + p.frames.s[animFrameIndex], 0x80)
 			end):concat()
@@ -271,7 +271,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 					) or ''
 			else	-- 1 & 2
 				animNoAndFrameKey = map.animatedLayers1And2
-					..'_'..range(0,gfxData5PartCount-1):mapi(function(i)
+					..'_'..range(0,gfxData5PartCount-1):mapi(|i|do
 						return tostring(game.mapAnimProps[anim12StartIndex + i].frames.s[animFrameIndex])
 					end):concat'_'
 			end
