@@ -1672,15 +1672,15 @@ Battle.useItemOnTile = |:, attacker, item, tilepos| do
 		return true
 	end)
 
-	-- if the item is 'useInBattle' then it should have a 'useBattleAnimSet'
+	-- if the item is 'useInBattle' then it should have a 'useBattleAnim'
 	-- (but if it's useInMenu only ... Rename Card, Tent, Sleeping Bag ... then I still call this, and those won't have this I think?)
-	if item.useBattleAnimSet then
+	if item.useBattleAnim then
 		join(self:getAllClients()
 			:filteri(|client| client.view)
 			:mapi(|client|
 				client:fork(||do
 					for _,hitEnt in ipairs(hitEnts) do
-						item.useBattleAnimSet:run(client, hitEnt.pos:unpack())
+						item.useBattleAnim:run(client, hitEnt.pos:unpack())
 						sleep(.5)
 					end
 				end)

@@ -13,7 +13,7 @@ local i=-1
 local nextdatapath=|| path('../data'..((i+:=1) == 0 and '' or i)..'.bin')
 
 -- battle animation blobs...
-nextdatapath():write(ffi.string(rom+0x107fb2, 0x1848))		-- battleAnimSets 0x1e[0x1bc]
+nextdatapath():write(ffi.string(rom+0x107fb2, 0x1848))		-- battleAnims 0x1e[0x1bc]
 nextdatapath():write(ffi.string(rom+0x14d000, 0xf3c))		-- battleAnimEffects 6[0x28a]
 nextdatapath():write(ffi.string(rom+0x14df3c, 0x20c4))		-- battleAnimFrame16x16TileOffsets 2[0x1062]
 nextdatapath():write(ffi.string(rom+0x12c000, 0x2c00))		-- battleAnimGraphicsSets2bpp 2[0x20][0xb0]

@@ -266,7 +266,7 @@ local buildRangeFromTargetingFlags = require 'dbgen'.buildRangeFromTargetingFlag
 local Item = require 'item'
 -- items goes after charstats...
 local charBaselineStats = require 'charstats'.charBaselineStats
-local battleAnimSets = require 'battleanimsets'
+local battleAnims = require 'battleanims'
 
 --[[
 local itemTypes = table{	-- zero-based
@@ -396,11 +396,11 @@ local items = table.mapi(require 'ff6.items', |item, indexPlus1| do
 	end
 
 	-- use in menu only? rename card, sleeping bag, tent
-	-- give them battleAnimSets
+	-- give them battleAnims
 	if index >= 232 and index <= 254 then
-		item.useBattleAnimSet = battleAnimSets[index-232+337]
+		item.useBattleAnim = battleAnims[index-232+337]
 	elseif index == 402 then
-		item.useBattleAnimSet = battleAnimSets[402]
+		item.useBattleAnim = battleAnims[402]
 	end
 
 --[[ throw?

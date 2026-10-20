@@ -31,7 +31,7 @@ local tilemapBlobIndexForName = table.map(tilemapBlobNameForIndex, |name,i| (i,n
 
 -- used by the game and by scripts/getblobs.rua
 local dataBlobNameForIndex = {
-	[0] = 'battleAnimSets',				-- 0
+	[0] = 'battleAnims',				-- 0
 	'battleAnimEffects',				-- 1
 	'battleAnimFrame16x16TileOffsets',	-- 2
 	'battleAnimGraphicsSets2bpp',		-- 3

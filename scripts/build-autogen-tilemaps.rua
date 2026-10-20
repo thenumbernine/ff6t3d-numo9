@@ -555,14 +555,14 @@ keys: sheets = per-ff6-layer which tile sheet to use
 ]=]
 
 	f:write'local colorMaths = {\n'
-	for i=0,game.countof(game.mapColorMathProps)-1 do
-		local colorMathProps = game.mapColorMathProps + i
+	for i=0,game.countof(game.mapColorMath)-1 do
+		local colorMath = game.mapColorMath + i
 		f:write('\t', tolua{
-			cm = 0 ~= colorMathProps.cm and colorMathProps.cm or nil,
-			half = 0 ~= colorMathProps.half or nil,
-			subtract = 0 ~= colorMathProps.subtract or nil,
-			main = 0 ~= colorMathProps.main and colorMathProps.main or nil,
-			sub = 0 ~= colorMathProps.sub and colorMathProps.sub or nil,
+			cm = 0 ~= colorMath.cm and colorMath.cm or nil,
+			half = 0 ~= colorMath.half or nil,
+			subtract = 0 ~= colorMath.subtract or nil,
+			main = 0 ~= colorMath.main and colorMath.main or nil,
+			sub = 0 ~= colorMath.sub and colorMath.sub or nil,
 		}, ',\n')
 	end
 	f:write'}\n'

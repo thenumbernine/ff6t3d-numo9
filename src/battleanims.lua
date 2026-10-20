@@ -409,6 +409,7 @@ from everything8215/ff6/src/data/attack_anim_prop.asm:
 ; 405: MONSTER_STEAL
 
 --]]
+--battleAnim is used by spells, items, throw, skills, etc
 local class = require 'ext.class'
 local range = require 'ext.range'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
@@ -418,7 +419,6 @@ local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local Lights = require 'numo9.lights'
 local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
---battleAnimSet is used by spells, items, throw, skills, etc
 
 
 local battleAnimGraphicsSets2bppBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimGraphicsSets2bpp)	-- 2[0x20][0xb0]
@@ -450,7 +450,7 @@ local battleAnimFrame16x16TileOffsetBlobAddr = blobaddr('data', dataBlobIndexFor
 local battleAnimFrame16x16TileOffsetBlobSize = blobsize('data', dataBlobIndexForName.battleAnimFrame16x16TileOffsets)
 assert.eq(2 * numBattleAnimFrame16x16TileOffsetBlobAddr, battleAnimFrame16x16TileOffsetBlobSize, 'battleAnimFrame16x16TileOffsetBlobSize')
 
--- 0-based, doesn't include the palette or wait info, that is in the battleAnimSets[] and their .effect[]s
+-- 0-based, doesn't include the palette or wait info, that is in the battleAnims[] and their .effect[]s
 local battleAnimEffects = range(0,numBattleAnimEffects-1):mapi(|effectIndex|do
 	local effectAddr = battleAnimEffectBlobAddr + battleAnimEffectSize * effectIndex
 
@@ -607,7 +607,7 @@ BattleAnimEffect.run = |:, client, x, y, z|do
 
 	local view = client.view
 
---trace('getBattleAnimSize', effect.width, effect.height, effect.numFrames, self.battleAnimSet.wait)
+--trace('getBattleAnimSize', effect.width, effect.height, effect.numFrames, self.battleAnim.wait)
 	for frameIndex=0,effect.numFrames-1 do
 --trace('...drawing frame', frameIndex, 'at time', time())
 		for wait=1,effect.animSpeed do
@@ -643,14 +643,14 @@ end
 
 
 
-local battleAnimSetSize = 0xe
-local numBattleAnimSets = 0x1bc
-assert.eq(battleAnimSetSize * numBattleAnimSets, blobsize('data', dataBlobIndexForName.battleAnimSets), 'battleAnimSetBlobSize')
-local battleAnimSetBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnimSets)	-- 0x1e[0x1bc] ... from game.battleAnimSets at addr $107fb2 (everything8215/ff6/src/data/attack_anim_prop.asm)
+local battleAnimSize = 0xe
+local numBattleAnims = 0x1bc
+assert.eq(battleAnimSize * numBattleAnims, blobsize('data', dataBlobIndexForName.battleAnims), 'battleAnimBlobSize')
+local battleAnimBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnims)	-- 0x1e[0x1bc] ... from game.battleAnims at addr $107fb2 (everything8215/ff6/src/data/attack_anim_prop.asm)
 
-local BattleAnimSet = class()
+local BattleAnim = class()
 
-BattleAnimSet.run = |:, ...|do
+BattleAnim.run = |:, ...|do
 	for effectNo=0,2 do
 		local animeffect = self.effects[effectNo]
 		if animeffect then
@@ -661,7 +661,7 @@ end
 
 --[[
 0-based, global scope
-wait ... if battleAnimSets is 0..443 ... but spells is 0..255 ...
+wait ... if battleAnims is 0..443 ... but spells is 0..255 ...
 why are there 188 extra animations?
 (everything8215/src/btlgfx/attack_anim_script.asm has up to 0x289 == 649
 and ff6lib has up to battleAnimScript[649]
@@ -671,7 +671,7 @@ there's 660 scripts (everything8215 has 650, rest are proly empty)
 what indexes into what?
 I would think 'script' references 'set', but I don't see it, so maybe the action has to reference both?
 
-0x107fb2 battleAnimSets[406]
+0x107fb2 battleAnims[406]
 .uint16_t effect[3]
 	- effect points into 0x14d000 battleAnimEffects[650]
 		has animation frames
@@ -679,8 +679,8 @@ I would think 'script' references 'set', but I don't see it, so maybe the action
 		- offsets into 0x100000 battleAnimScriptData[]
 			- has the script of what to play for this effect
 --]]
-local battleAnimSets = range(0,numBattleAnimSets-1):mapi(|animIndex|do
-	local animAddr = battleAnimSetBlobAddr + battleAnimSetSize * animIndex
+local battleAnims = range(0,numBattleAnims-1):mapi(|animIndex|do
+	local animAddr = battleAnimBlobAddr + battleAnimSize * animIndex
 	return setmetatable({
 		effects = range(0,2):mapi(|effectNo,_,t| do
 			local effectIndex = peekw(animAddr + (effectNo << 1))
@@ -710,7 +710,7 @@ local battleAnimSets = range(0,numBattleAnimSets-1):mapi(|animIndex|do
 		--unknown10 = peek(animAddr + 0xa),
 		--unknown11 = peekw(animAddr + 0xb),
 		wait = peek(animAddr + 0xd),
-	}, BattleAnimSet), animIndex
+	}, BattleAnim), animIndex
 end):setmetatable(nil)
 
-return battleAnimSets
+return battleAnims

@@ -6,9 +6,9 @@ local class = require 'ext.class'
 local sleep = require 'util'.sleep
 local vec3 = require 'vec.vec3'
 
--- hmm spells[] is only for finding the index of a spell and then finding the equivalent battleAnimSets ...
+-- hmm spells[] is only for finding the index of a spell and then finding the equivalent battleAnims ...
 -- ... so ... just do the mapping beforehand, and make it a spells[] memeber?
-local battleAnimSets = require 'battleanimsets'
+local battleAnims = require 'battleanims'
 
 
 local Spell = class()
@@ -101,14 +101,14 @@ args:
 	hitEnts = list of entities hit on those tiles
 --]]
 Spell.runAnim=|:, args|do
-	if not self.battleAnimSet then return end
+	if not self.battleAnim then return end
 
 	for _,hitEnt in ipairs(args.hitEnts) do
 		-- do spell animation
 		-- TODO how to get spell battle animation
 		-- TODO link spells to their anim data beforehand?
 		-- TODO extract anim data to tables beforehand?
-		self.battleAnimSet:run(args.client, hitEnt.pos:unpack())
+		self.battleAnim:run(args.client, hitEnt.pos:unpack())
 
 		-- wait half a second or so between animations per ent
 		sleep(.5)
@@ -166,11 +166,11 @@ ice: same as fire
 --]]
 --[[
 BeamSpell.runAnim=|:,args|do
-	if not self.battleAnimSet then return end
+	if not self.battleAnim then return end
 	-- beams are gonna hit in a straight line so ...
 	for _,tile in ipairs(args.tiles) do
 		local x,y,z = tile:unpack()
-		self.battleAnimSet?:runAnimEffectAtPos(0, x,y,z,args.client)
+		self.battleAnim?:runAnimEffectAtPos(0, x,y,z,args.client)
 	end
 end
 --]]
@@ -184,8 +184,8 @@ local spells = table.mapi(require 'ff6.spells', |spell,spellIndexPlus1| do
 		spell[k] = v
 	end
 
-	-- battleAnimSets[] is 0-based...
-	spell.battleAnimSet = battleAnimSets[spellIndex]
+	-- battleAnims[] is 0-based...
+	spell.battleAnim = battleAnims[spellIndex]
 
 	-- magitek actions:
 	-- (tempting to just port all spells to actions by hand....)
