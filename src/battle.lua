@@ -6,6 +6,7 @@ local defs = require 'defs'
 local dt = require 'util'.dt
 local fork = require 'util'.fork
 local join = require 'util'.join
+local sleep = require 'util'.sleep
 local BattleEnt = require 'entity.battle'	-- only for statFields, skillFields, equipFields ... maybe move to util or dbgen?
 local Window = require 'window'
 local calc = require 'calc'
@@ -1387,11 +1388,11 @@ Battle.castSpellNow = |:,args|do
 
 	-- if theres an animation for the spell to play ...
 	-- TODO specify per-ent animations vs per-spell animations, or both
-	local clientDrawThreads = table()
-	for client in self:clientiter() do
-		if client.view then
--- fork and block per client
-			clientDrawThreads:insert(client:fork(||do
+	-- wait for all clientDrawThreads to finish
+	join(self:getAllClients()
+		:filteri(|client| client.view)
+		:mapi(|client|
+			client:fork(||
 				spell:runAnim{
 					client = client,
 					caster = caster,		-- who cast it
@@ -1401,13 +1402,9 @@ Battle.castSpellNow = |:,args|do
 					tiles = tiles,			-- action area tiles
 					hitEnts = hitEnts,		-- hit ents in the area tiles
 				}
---trace('client fork spell anim end')
-			end))
-		end
-	end
+			)
+		):unpack())
 
-	-- wait for all clientDrawThreads to finish
-	join(clientDrawThreads:unpack())
 	-- last handle damage and counter-attack
 
 	-- after all clients are done showing effects...
@@ -1662,7 +1659,35 @@ Battle.tellAllClients = |:,...| self:tellClients(self:getAllClients(), ...)
 
 Battle.useItemOnTile = |:, attacker, item, tilepos| do
 	attacker:lookAt(tilepos + .5)
-	local hitEnts = self:entsAtStandPos(tilepos)
+
+	local areaGenerator = item:getAreaGenerator{
+		battle = self,
+		ent = attacker,
+	}
+	local tiles = areaGenerator(tilepos)
+
+	local targetedEnts = self:entsOnTiles(tiles)
+	local hitEnts = table(targetedEnts):filteri(|hitEnt|do
+		-- TODO this and spell is similar...
+		return true
+	end)
+
+	-- if the item is 'useInBattle' then it should have a 'useBattleAnimSet'
+	-- (but if it's useInMenu only ... Rename Card, Tent, Sleeping Bag ... then I still call this, and those won't have this I think?)
+	if item.useBattleAnimSet then
+		join(self:getAllClients()
+			:filteri(|client| client.view)
+			:mapi(|client|
+				client:fork(||do
+					for _,hitEnt in ipairs(hitEnts) do
+						item.useBattleAnimSet:run(client, hitEnt.pos:unpack())
+						sleep(.5)
+					end
+				end)
+			):unpack()
+		)
+	end
+
 	for _,ent in ipairs(hitEnts) do
 		calc:useItemOnUnit(ent, item, attacker)
 	end

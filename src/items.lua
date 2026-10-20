@@ -388,6 +388,7 @@ local items = table.mapi(require 'ff6.items', |item, indexPlus1| do
 	-- only Tool? what about throwable items?
 	if item.type == 'Tool'
 	or item.throwable
+	or item.useInBattle
 	then
 		for k,v in pairs(buildRangeFromTargetingFlags(item.targeting)) do
 			item[k] = v

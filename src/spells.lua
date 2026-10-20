@@ -47,6 +47,7 @@ print('Spell.getTargetTiles', self.name)
 end
 
 --[[
+also items[] has similar
 args:
 	battle
 	ent
@@ -107,20 +108,12 @@ Spell.runAnim=|:, args|do
 		-- TODO how to get spell battle animation
 		-- TODO link spells to their anim data beforehand?
 		-- TODO extract anim data to tables beforehand?
-		local x,y,z = hitEnt.pos:unpack()
-		self:runAnimAtPos(x, y, z, args.client)
+		self.battleAnimSet:run(args.client, hitEnt.pos:unpack())
 
 		-- wait half a second or so between animations per ent
 		sleep(.5)
 	end
 end
-
--- This is for running the animation effect one time per target-tile
-Spell.runAnimAtPos = |:, x, y, z, client|do
-	if not self.battleAnimSet then return end
-	self.battleAnimSet:run(x, y, z, client)
-end
-
 
 -- traceline along some fixed distance
 local beamAreaGenerator = |:,args|do

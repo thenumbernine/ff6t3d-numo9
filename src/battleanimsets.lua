@@ -602,7 +602,7 @@ BattleAnimEffect.draw = |animeffect, frameIndex|do
 end
 
 
-BattleAnimEffect.run = |:, x, y, z, client|do
+BattleAnimEffect.run = |:, client, x, y, z|do
 	local effect = self.effect
 
 	local view = client.view
