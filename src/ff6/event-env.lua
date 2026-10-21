@@ -799,7 +799,7 @@ end
 
 -- object-cmds
 objSetPos = |objIndex, x, y|do
---print('objSetPos', objIndex, x, y)
+print('objSetPos', objIndex, x, y)
 	if not gameState.client.stage then
 		print("!!! WARNING !!! objSetPos can't y-flip without a stage")
 	else

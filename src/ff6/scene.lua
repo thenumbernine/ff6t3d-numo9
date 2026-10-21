@@ -335,11 +335,16 @@ assert.eq(gameState.client, client)
 		end
 	end
 
+	--[[ (this breaks intro script positioning)
+	-- ... causes terra to step out of bounds in intro...
+	-- ... because intro calls createObj(), then objSetPos, then objSetVisible(true) ...
+	-- ... so for a frame the obj is created, invisible, and where it shoudl be
+	-- ... and in that condition this would affix its position back to the view/leader ...
+	--
 	-- if it's a cutscene
 	-- and the mapCharIndexes leader is moving
 	-- then all members of mapCharIndexes should move as well
-	-- needed for inns to work.
-	-- (but causes terra to step out of bounds in intro...)
+	-- ... needed for inns to work ...
 	if eventEnv.eventIsRunning()
 	and not army.battle
 	then
@@ -358,6 +363,7 @@ assert.eq(gameState.client, client)
 			end
 		end
 	end
+	--]]
 
 	if gameState.shakeEndTime then
 		if gameState.shakeEndTime < time() then

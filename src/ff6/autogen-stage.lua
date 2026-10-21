@@ -1,3 +1,9 @@
+--[[
+TODO
+- convert aux zAndLayers into object entries in src/ff6/stage/#.lua
+... bake 'layers' into 'zAndLayers'
+... prepares it for the numo9 object-editor tab I haven't got around to making yet
+--]]
 local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
 local Stage = require 'stage'

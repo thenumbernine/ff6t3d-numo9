@@ -727,7 +727,7 @@ print('new script battle -- pushing '..#pushThreads..' threads, leaving '..#thre
 
 	-- set our battle state
 	-- (notice how to handle this with multi-simultaneous-battle?)
-	local won = not not battle.winningClients:findi(client)
+	local won = not not battle.winningClients?:findi(client)
 	battleFlagSet(battleFlagIndex.wonBattle, won)
 	battleFlagSet(battleFlagIndex.didntRun, true)	-- I don't have running yet (ever?)
 	battleFlagSet(battleFlagIndex.endedInTime, true)	-- I don't have battles end by timer
