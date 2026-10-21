@@ -1445,9 +1445,7 @@ print('dialog', text)
 
 		local pressed
 		local waitForPause = ||do
-			while not pressed do
-				yield()
-			end
+			while not pressed do yield() end
 			pressed = nil
 		end
 

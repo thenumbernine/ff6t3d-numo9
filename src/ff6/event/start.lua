@@ -173,6 +173,10 @@ Prologue=||do
 	end}
 	sleep(48/4)
 	fadeOut(8)
+	-- notice that in the vanilla game, the fade-out coincides with the dialog close
+	-- (such that you don't see the dialog close, it just fades out and fades in)
+	-- so that means sleep(2) + fadeIn(2) + sleep(27/4) + sleep(48/4) + fadeOut(8) == dialog-sleep 255
+	-- (unless dialog-sleep-255 is a special code for "close on fade-out" or something...)
 	objWaitFor(48)
 	mapFlagSet(mapFlagIndex.Narshe_GuardsAtFrontEntrance, false)
 
