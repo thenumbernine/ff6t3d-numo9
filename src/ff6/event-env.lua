@@ -1443,31 +1443,16 @@ print('dialog', text)
 		local Window = require 'window'
 		local win
 
-		-- meant to fix the intro [KEYPRESS][END] that should auto close, but it's not working
-		local keypressCmd = 0
-
-		local doneWithText
-		local waitingForPause
+		local pressed
 		local waitForPause = ||do
-			waitingForPause = true
-			repeat
+			while not pressed do
 				yield()
-				if keypressCmd > 0 then
-					keypressCmd -= 1
-					waitingForPause = nil
-				end
-			until not waitingForPause
+			end
+			pressed = nil
 		end
-		local buttonPress = ||do
-			if waitingForPause then
-				waitingForPause = nil
-				return
-			end
-			-- if we're done then ...
-			if doneWithText then
-				win:close()
-			end
-			-- if we're not done then ... skip to end of dialog
+
+		local winButtonPress = ||do
+			pressed = true
 		end
 
 		win = Window{
@@ -1477,8 +1462,8 @@ print('dialog', text)
 			lines = {''},
 			--canCancel = false,
 			-- by default, press button to close.  override for prompts...
-			ok = buttonPress,
-			cancel = buttonPress,
+			ok = winButtonPress,
+			cancel = winButtonPress,
 		}
 		lastWin = win
 		local currentLine = 1
@@ -1520,7 +1505,6 @@ assert.index(win.lines, currentLine)
 				end
 				--]]
 				if currentPromptIndex > 1 then break end	-- need this condition or Lete River locks up
-				waitForPause()
 				break
 			elseif text:sub(i, i-1+#('”')) == '”' then
 				i += #('”')
@@ -1584,7 +1568,7 @@ assert.index(win.lines, currentLine)
 				-- this isn't wait-for-keypress ... ?
 				-- this is is issue-keypress so that the next [END] won't wait?
 				-- TODO this is triggering for the next dialog not the current one
-				--keypressCmd += 1
+				pressed = true
 			elseif match'%[KEYPRESS (%d+)%]' then
 				-- what is the arg of [KEYPRESS #]?  the key?
 				-- and how come there's always a [KEYPRESS] following?
@@ -1593,7 +1577,7 @@ assert.index(win.lines, currentLine)
 					(assert(tonumber(last[3]), "failed to parse number from "..text:sub(last[1], last[2])))
 					/ 60
 				)
-				--keypressCmd += 1
+				pressed = true
 			elseif match'%[SLEEP (%d+)%]' then
 				-- sleep in frames or 2x or 4x frames?
 				sleep(
@@ -1681,9 +1665,9 @@ assert.index(win.lines, currentLine)
 			end
 		end
 
-		-- wait for close
-		doneWithText = true
-		win:doModal()
+		waitForPause()
+		win:close()
+
 		if lastWin then
 			-- TODO this failed ... namely, when first speaking to Banon ...
 			if lastWin ~= win then

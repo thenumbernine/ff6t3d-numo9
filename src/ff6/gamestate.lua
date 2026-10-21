@@ -728,6 +728,8 @@ print('new script battle -- pushing '..#pushThreads..' threads, leaving '..#thre
 	-- set our battle state
 	-- (notice how to handle this with multi-simultaneous-battle?)
 	local won = not not battle.winningClients?:findi(client)
+-- TODO...
+won = true
 	battleFlagSet(battleFlagIndex.wonBattle, won)
 	battleFlagSet(battleFlagIndex.didntRun, true)	-- I don't have running yet (ever?)
 	battleFlagSet(battleFlagIndex.endedInTime, true)	-- I don't have battles end by timer
@@ -794,7 +796,12 @@ print('END script battle, restoring '..#pushThreads..' threads')
 	-- TODO what about events that want to check the won-battle flag and do other stuff?
 	-- should we call this here (and risk skipping those scripts?)
 	-- or call this after event threads (but what about mid-event-script battles?)
-	eventEnv.run'PostBattle'
+	-- yeahhhh...
+	-- this kills us right after the intro Tritoch battle
+	-- TODO how to avoid that?  when to call this?
+	-- wait is this ever called outside EventScript?
+	-- how do normal battles deal with this?
+	--eventEnv.run'PostBattle'
 end
 
 -- where 2 = normal and 3 = sprint shoes and 5 = obj-script-only
