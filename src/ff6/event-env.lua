@@ -1443,6 +1443,7 @@ print('dialog', text)
 		local Window = require 'window'
 		local win
 
+		local inPrompt
 		local pressed
 		local waitForPause = ||do
 			while not pressed do yield() end
@@ -1592,6 +1593,7 @@ assert.index(win.lines, currentLine)
 
 				-- restore original ok/cancel for prompt-choosing
 				-- what will this do with pause's ?
+				inPrompt = true
 				win.ok = Window.ok
 				win.cancel = Window.cancel
 				-- split into a new window line that is a selectable prompt ...
@@ -1663,8 +1665,14 @@ assert.index(win.lines, currentLine)
 			end
 		end
 
-		waitForPause()
-		win:close()
+		if inPrompt then
+			-- wait for prompt input to close it
+			win:doModal()
+		else
+			-- wait for pause, close, return
+			waitForPause()
+			win:close()
+		end
 
 		if lastWin then
 			-- TODO this failed ... namely, when first speaking to Banon ...

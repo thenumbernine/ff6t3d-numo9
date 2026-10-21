@@ -913,20 +913,23 @@ Client.render = |:|do
 
 	-- daytime?
 	if stage and self.useSunlight then
-		-- [[ on whole stage
-		Lights:makeSunLight(
-			stage.size:len(),		-- orthoSize
-			stage.size
-		)
-		--]]
-		--[[ on client only
-		Lights:makeSunLight(
-			3 * (view.distBase + view.altBase),		-- orthoSize
-			view.center
-		)
-		--]]
+		local vehicle = clientEnt and (clientEnt.vehicle or clientEnt.eventVehicle)
+		local inAirship = vehicle == 'airship'
+		if inAirship then
+			-- on whole stage
+			Lights:makeSunLight(
+				stage.size:len(),		-- orthoSize
+				stage.size
+			)
+		else
+			-- on client only
+			Lights:makeSunLight(
+				3 * (view.distBase + view.altBase),		-- orthoSize
+				view.center
+			)
+		end
 	else
---[[ light on main client only
+--[[ spotlight/torchlight on main client only
 	if self.useTorch == 2 then
 		Lights.makeSpotLight(
 			-- pos
