@@ -140,7 +140,6 @@ assert.eq(army.client, client)
 		eventEnv.run'GameStart'
 	else	-- if loaded
 print('loaded...')
-print('stage', client.stage.name)
 
 		for partyIndex,army in ipairs(client.armies) do
 			army.hidden = army ~= client.army
@@ -168,11 +167,6 @@ print('stage', client.stage.name)
 
 		-- should we run the loaded map thread?
 		-- yes but only if we entered the map using a 'run start script' flag, right?
-
-print('#client.armies', #client.armies)
-for i,army in ipairs(client.armies) do
-	print('#client.armies['..i..'].ents', #client.armies[i])
-end
 
 		gameState.view = client.ents![17]
 		gameState.view.hidden = true

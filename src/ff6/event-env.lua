@@ -1751,8 +1751,8 @@ waitForDialogButtonPress=||do
 end
 
 -- event cmd $9b
-openShopMenu = |...|
-	require 'ff6.shopwindow'(...)
+openShopMenu = |shopIndex|
+	require 'ff6.shopwindow'(shopIndex, gameState.client)
 
 -- event cmd $99
 openSelectPartyMenu = |numParties, eventIndex, reset|do

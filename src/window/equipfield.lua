@@ -2,15 +2,7 @@ local vec2 = require 'vec.vec2'
 local Window = require 'window'
 local UI = require 'ui'
 
-local equipFieldIcons = {
-	equipLHand = '\132',
-	equipRHand = '\141',
-	equipBody = '\143',
-	equipHead = '\142',
-	equipRelic1 = '\146',
-	equipRelic2 = '\146',
-	equipEsper = '\147',
-}
+local equipFieldIcons = Window.equipFieldIcons
 
 local EquipFieldWindow = Window:subclass()
 

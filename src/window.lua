@@ -30,6 +30,18 @@ WindowLine.color=|:,disabled|
 
 
 local Window = class()
+
+-- useful for subclasses
+Window.equipFieldIcons = {
+	equipLHand = '\132',
+	equipRHand = '\141',
+	equipBody = '\143',
+	equipHead = '\142',
+	equipRelic1 = '\146',
+	equipRelic2 = '\146',
+	equipEsper = '\147',
+}
+
 Window.WindowLine = WindowLine
 
 Window.canCancel = true	-- override with args canCancel=false
@@ -59,7 +71,7 @@ Window.init = |:,args|do
 	self.currentLine = args.currentLine or 1
 	self.firstLine = 1	-- for scrolling
 	self.pos = args.pos
-		and args.pos:clone()
+		and vec2(args.pos)
 		or (vec2() + (1 + #self.winstack))
 	self.border = box2()
 	self.size = (args.size or vec2(1,1)):clone()
@@ -70,6 +82,7 @@ Window.init = |:,args|do
 	self.ok = args.ok
 	self.cancel = args.cancel
 	self.close = args.close
+	self.refresh = args.refresh			-- often enough but not used here
 	self.transparent = args.transparent
 	self.hidden = args.hidden
 	self.noInteraction = args.noInteraction	-- hides >, disables arrow input
@@ -110,6 +123,7 @@ Window.setLines = |:,lines|do
 		self.size:set(self.textWidth + 3, #self.lines + 2):clamp(ui.bbox)
 		self:refreshBorder()
 	end
+	return self
 end
 
 local mousePosAddr = ramaddr'mousePos'
