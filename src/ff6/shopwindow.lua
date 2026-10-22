@@ -30,6 +30,16 @@ return |shopIndex, client|do
 	-- used by fitting window and moneyWin:refresh
 	local fittingEquipFields = {}	-- key = equip field, value = item if it was equipped from the shop
 
+	-- returns nil for no fitting, or cost of fitting clothes
+	local getFittingCost = ||do
+		local fittingCost
+		for equipField, item in pairs(fittingEquipFields) do
+			fittingCost ??= 0
+			fittingCost += (item.price or 0) * modifier
+		end
+		return fittingCost
+	end
+
 	local moneyWin = Window{
 		client = client,
 		refresh = |:|do
@@ -37,11 +47,7 @@ return |shopIndex, client|do
 
 			lines:insert('$'..tostring(client.gold))
 
-			local fittingCost
-			for equipField, item in pairs(fittingEquipFields) do
-				fittingCost ??= 0
-				fittingCost += (item.price or 0) * modifier
-			end
+			local fittingCost = getFittingCost()
 			if fittingCost then
 				lines:insert{
 					text = '($'..fittingCost..')',
@@ -141,7 +147,7 @@ return |shopIndex, client|do
 				end,
 			},
 			{
-				text = 'Fit',
+				text = 'Fitting Room',
 				onSelect = |:|do
 					-- 0) create stat window
 					-- 1) pick army member
@@ -183,8 +189,60 @@ return |shopIndex, client|do
 					armyWin = Window{
 						client = client,
 						close = |:|do
-							statWin?:close()
-							Window.close(self)
+							local promptWin
+							local closeWins = ||do
+								promptWin?:close()
+								moneyWin:refresh()
+								statWin?:close()
+								Window.close(self)
+							end
+
+							-- prompt to pay
+							local fittingCost = getFittingCost()
+
+							if not fittingCost then
+								closeWins()
+								return
+							end
+
+							promptWin = Window{
+								client = client,
+								lines = {
+									{
+										text = "That'll be $"..fittingCost,
+										cantSelect = true,
+									},
+									{
+										text = 'Ok',
+										onSelect = ||do
+											if client.gold < fittingCost then
+												Window{client=client, lines={'Not enough GP!'}}
+												-- and don't close this prompt, i.e. don't use client:prompt ...
+											else
+												client.gold -= fittingCost
+												closeWins()
+											end
+										end,
+									},
+									{
+										text = "Nevermind, put it back, I don't want it",
+										onSelect = ||do
+											-- remove fit equipment
+											for equipField, item in pairs(fittingEquipFields) do
+												equipEnt:setEquip(equipField, nil)
+											end
+											-- TODO put the old equipment back on again
+											closeWins()
+										end,
+									},
+									{
+										text = 'Let me keep trying on items...',
+										onSelect = ||do
+											promptWin:close()
+										end,
+									},
+								},
+							}
 						end,
 						refresh = |:|do
 							local lines = table()
@@ -228,7 +286,7 @@ return |shopIndex, client|do
 															local refreshTopWinLine = ||do
 																local top = winstack:last()
 																-- refresh based on whatever we're selected on
-																top.selectableLines[top.currentLine].onMove?()
+																top.selectableLines[top.currentLine]?.onMove?()
 															end
 															local shopAndBackpackWinUpdate = |:|do
 																-- have to re-test...
@@ -294,22 +352,29 @@ return |shopIndex, client|do
 																refresh = |:|do
 																	local nullItem = {name='-None-'}
 																	self:setLines(
-																		table{{item=nullItem, count=1}}
-																		:append(client.backpack)
-																		:mapi(|entry,i,t| do
-																			local item = entry.item
-																			local text = item.name..(entry.count == 1 and '' or ' x'..entry.count)
-																			if item == nullItem then item = nil end
-																			-- filter out unequippable?
-																			if item and not equipEnt:canEquip(equipField, item) then return end
-																			return {
-																				text = text,
-																				onMove = || statWin:refresh(equipField, item),
-																				-- grey out unequippable?
-																				--disabled = || item and not equipEnt:canEquip(equipField, item),
-																				onSelect = || setEquipEntItem(item),
-																			}, #t+1
-																		end)
+																		table{
+																			{
+																				text = ' \207 Backpack Items \206',
+																				cantSelect = true,
+																			},
+																		}:append(
+																			table{{item=nullItem, count=1}}
+																			:append(client.backpack)
+																			:mapi(|entry,i,t| do
+																				local item = entry.item
+																				local text = item.name..(entry.count == 1 and '' or ' x'..entry.count)
+																				if item == nullItem then item = nil end
+																				-- filter out unequippable?
+																				if item and not equipEnt:canEquip(equipField, item) then return end
+																				return {
+																					text = text,
+																					onMove = || statWin:refresh(equipField, item),
+																					-- grey out unequippable?
+																					--disabled = || item and not equipEnt:canEquip(equipField, item),
+																					onSelect = || setEquipEntItem(item),
+																				}, #t+1
+																			end)
+																		)
 																	)
 																	return self
 																end,
@@ -330,7 +395,7 @@ return |shopIndex, client|do
 																	self:setLines(
 																		table{
 																			{
-																				text = '  '..shop.shopType..' shop items:',
+																				text = ' \207 '..shop.shopType..' Shop Items \206',
 																				cantSelect = true,
 																			},
 																		}:append(items:mapi(|item,_,t| do
