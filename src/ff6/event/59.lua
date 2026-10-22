@@ -159,6 +159,7 @@ map59_npc3=||do
 			objMove(objIndex, 1, 1)
 		until false
 	end}
+print('!!!!! SETTING OBJINDEX=19 <-> NPCS[4] TO 28, 15 (FLIPPED 48)')
 	objScript{objIndex=19, cb=|objIndex|do
 		objSetPos(objIndex, 28, 15)
 		objSetDir(objIndex, 2)

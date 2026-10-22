@@ -434,7 +434,7 @@ end
 
 -- event script 0x45
 -- this sets a "objsNeedSort" flag
--- the flag is set by this event cmd and setPartyChars().
+-- the flag is set by this event cmd and partySetChars().
 -- and then every event-script execution that flag is checked.
 sortObjects=||do
 print('sortObjects')
@@ -867,6 +867,7 @@ objMove = |objIndex, ff6dir, dist| do
 	local v = dirForIndex[obj.dirIndex]
 	local path = range(0,dist):mapi(|i| obj.standPos + v * i)
 	obj:walkAlongPath(path, obj.seq)
+
 	--[[
 	I tried putting in client update that, if it's a cutscene, and the leader moves, and the party is hidden, then move them too ...
 	that messes up the intro where it will create-obj, set-position, then set-visible (because that will make these objs affix to the leader after setting their position)
@@ -975,6 +976,15 @@ objScript = |args|do
 	if oldth and coroutine.status(oldth) == 'suspended' then
 		threads:remove(oldth)
 		print('!!! WARNING !!! objScript', objIndex, 'called when the object already had a script')
+	end
+
+	-- figaro castle, a npc that is wander-idle has its pos & dir set, and that makes it stop wandering
+	-- so either objScript, or objSetPos is what clears wander-idle ?
+	-- (or maybe only setMap .entrance sets wander-idle?)
+	local obj = getObj(objIndex)
+	if obj then
+		obj.wanderIdle = false
+		obj.walkThread = nil
 	end
 
 	gameState.objScriptThreads[objIndex] = th
