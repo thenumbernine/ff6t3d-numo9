@@ -14,6 +14,7 @@ local rgba_4ch_to_5551 = require 'util'.rgba_4ch_to_5551
 local mapAuxInfo = require 'ff6.autogen-stage-aux'
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
+local tilemapBlobNameForIndex = require 'blobs'.tilemapBlobNameForIndex
 local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 
 local baseSheetIndex = sheetBlobIndexForName['generated map sheet worldmap_0']
@@ -28,6 +29,11 @@ aux:
 	it is taken from the vanilla layer1 size
 .origSize is the vanilla map size, where 0 entries means it wraps
 then each .layers own .size is taken from the vanilla layer size (such that .size should always match .layers[1].size)
+
+
+TODO needs a scripted layer 3 even though it doesn't use one:
+map 53 is 64x32
+map 55 is 64x64
 --]]
 
 local AutogenStage = Stage:subclass()
@@ -38,6 +44,23 @@ AutogenStage.initData = |:, args|do
 	local aux = mapAuxInfo![1+self!.originalIndex]
 	self.aux = aux
 	self.drawWrap = true -- args.drawWrap
+
+	-- fill in missing layers with our temp tilempa
+	-- don't bother with 0,1,2 because they are 256x256 so I'd need 2 temp tilemaps for them
+	-- but nothing is setting their layers 2 & 3 anyways (right?)
+	if self.originalIndex >= 3 then
+		for layer=1,3 do
+			if not self.aux.layers[layer] then
+				self.aux.layers[layer] = {
+					pos = {0,0},
+					size = {self.size:unpack()},
+					tilemap = tilemapBlobNameForIndex.temp,
+					tilemapOfsX = ((layer-1) & 1) << 7,
+					tilemapOfsY = ((layer-1) & 2) << 6,
+				}
+			end
+		end
+	end
 
 	-- store here so we can dynamically update, separate of layerPos and layerVel
 	self.layersPos = table.map(self.aux.layers, |layer| vec2(layer.pos))
@@ -69,9 +92,30 @@ AutogenStage.blocksMovement = |:, x, y|do
 	if not tileProps then return end
 	if self.originalIndex < 3 then
 		return 0 ~= tileProps & 0x10
-	else
-		return tileProps == 0xfff7
 	end
+
+	-- while we're here,
+	-- also cycle thru all doors and touch-triggers
+	-- and if any are on solid tiles then clear their solid state
+	-- because vanilla ff6 handles door and touch testing before solid movement testing
+	for _,d in ipairs(self.doors) do
+		-- allow doors to trigger
+		if d.standPos.x == x and d.standPos.y == y then
+			return false
+		end
+	end
+
+	-- see if any object is blocking us
+	for _,n in ipairs(self.npcs) do
+		if not n.scriptDeleted
+		and n.solid
+		and n.standPos.x == x and n.standPos.y == y
+		then
+			return true
+		end
+	end
+
+	return tileProps == 0xfff7
 	-- TODO other passable up/down/left/right?
 end
 

@@ -1091,34 +1091,40 @@ Stage.battleAgainstFormation = |client, formationIndex, isVeldt|do
 			for i=1,4 do
 				local battleChar = formation.battleChars.chars[i]
 				if battleChar then
-					local charStats = battleChar.graphics and require 'ff6.charstats'!.characterStats[1+battleChar.graphics]?.name
 					local monsterIndex = battleChar.monster
-					local s = table.union({}, monsterStats[1+monsterIndex])
-					s.monsterIndex = monsterIndex
-					-- sometimes monsterStats doesn't have the name ...
-					-- ... then use the charStats' name?
-					-- or always use charStats' name?
-					if s.name == '' and charStats?.name then s.name = charStats.name end
-					s.formationPlace = i-1
-					if battleChar.graphics then
-						s.anim = anims[1+battleChar.graphics]
-						if s.anim then
-							-- don't use the monster sprite
-							s.spriteIndex = nil
-							s.spriteWidth = nil
-							s.spriteHeight = nil
-							s.spriteScale = {1,1}	-- override Monster's vec2(.75,.75)
-							-- use the battle palettes instead...
-							local palIndex = require 'ff6.charstats'.characterPaletteIndexes[1+battleChar.graphics]
-							s.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
-							s.paletteOffset = (palIndex & 0xf) << 4
+					-- weird exception, only once, in the terra-kefka flashback battle,
+					-- terra is set to a monster-256
+					-- and in that case, it is the one time that the monster isn't used
+					-- (because monster 256 is Whelk, and we don't want Whelk in the Kefka battle)
+					if monsterIndex ~= 256 then
+						local charStats = battleChar.graphics and require 'ff6.charstats'!.characterStats[1+battleChar.graphics]?.name
+						local s = table.union({}, monsterStats[1+monsterIndex])
+						s.monsterIndex = monsterIndex
+						-- sometimes monsterStats doesn't have the name ...
+						-- ... then use the charStats' name?
+						-- or always use charStats' name?
+						if s.name == '' and charStats?.name then s.name = charStats.name end
+						s.formationPlace = i-1
+						if battleChar.graphics then
+							s.anim = anims[1+battleChar.graphics]
+							if s.anim then
+								-- don't use the monster sprite
+								s.spriteIndex = nil
+								s.spriteWidth = nil
+								s.spriteHeight = nil
+								s.spriteScale = {1,1}	-- override Monster's vec2(.75,.75)
+								-- use the battle palettes instead...
+								local palIndex = require 'ff6.charstats'.characterPaletteIndexes[1+battleChar.graphics]
+								s.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
+								s.paletteOffset = (palIndex & 0xf) << 4
+							end
 						end
-					end
-					if battleChar.enemy then
-						battleArgs.monsters:insert(s)
-					else
-						battleArgs.allies ??= table()
-						battleArgs.allies:insert(s)
+						if battleChar.enemy then
+							battleArgs.monsters:insert(s)
+						else
+							battleArgs.allies ??= table()
+							battleArgs.allies:insert(s)
+						end
 					end
 				end
 			end

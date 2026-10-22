@@ -29,6 +29,7 @@ local _0ad04f=||do
 	setMapLayer{layer=1, x=32, y=24, w=3, h=2, data={8, 9, 10, 24, 25, 26}, refresh=true}
 end
 
+-- (why is this npc wandering?)
 map55_npc3=||do
 	if not mapFlagGet(504) then
 		setCharSwitchFlags(0xde)

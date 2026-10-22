@@ -1201,6 +1201,8 @@ args:
 		(or manually call refreshMapLayerChanges later...)
 I think it's safe to assume refresh=false / refreshMapLayerChanges is used to amortize refresh calls
 and that I can just always refresh and not worry since the FC solves that for me.
+
+TODO rename to setMapTiles
 --]]
 setMapLayer = |args|do
 	-- maybe don't name the args?

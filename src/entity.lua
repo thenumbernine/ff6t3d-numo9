@@ -598,7 +598,7 @@ end
 			spriteHeight = math.min(spriteHeight, 2)
 		end
 		-- pre-vehicle-draw offset
-		mattrans(0, self.vehicleYOfs[vehicle] or self.vehicleYOfs[1] or 0, 1e-3)
+		mattrans(0, self.vehicleYOfs[vehicle] or self.vehicleYOfs[1] or 0, 1e-2)
 		-- post-vehicle-draw-offset
 		billboardOfsY += self.vehicleCharYOfs[vehicle] or self.vehicleCharYOfs[1] or 0
 
@@ -694,7 +694,7 @@ end
 		local frame, vehiclehflip = animGetFrame(anims.chocobo, tail and 'tail_u' or 'head_d', 0, 0)
 		if frame then
 			-- TODO bob head or something?
-			mattrans(0, self.chocoboHeadTailOfs, 2e-3)	-- hmm, z-fighting
+			mattrans(0, self.chocoboHeadTailOfs, 2e-2)	-- hmm, z-fighting
 			poke(ramaddr'paletteBlobIndex', vehiclePaletteIndex)
 			spr(
 				frame.spriteIndex,	-- spriteIndex

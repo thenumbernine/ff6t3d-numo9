@@ -331,9 +331,9 @@ these are all outside vs inside flags:
 
 		if n.movement == 0 then	-- none
 		elseif n.movement == 1 then -- user
-			f:write('\t\t', 'movementIsUserControlled_TODO = true,\n')
-		elseif n.movement == 2 then	-- script (address?)
 			f:write('\t\t', 'movementIsScriptControlled_TODO = true,\n')
+		elseif n.movement == 2 then	-- script (address?)
+			f:write('\t\t', 'movementIsUserControlled_TODO = true,\n')
 		elseif n.movement == 3 then	-- random
 			f:write('\t\t', 'wanderIdle = true,\n')
 		else

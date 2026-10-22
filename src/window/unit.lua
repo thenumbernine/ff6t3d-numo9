@@ -237,6 +237,7 @@ UnitWindow.refresh = |:|do
 			onSelect = ||do
 				ent.vehicle = nil
 				ent.eventVehicle = nil
+				local gameState = require 'ff6.gamestate'
 				gameState.refreshViewForVehicle()
 				self:refresh()
 			end,

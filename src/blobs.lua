@@ -26,6 +26,7 @@ local tilemapBlobNameForIndex = {
 	'generated tilemap #21',
 	'generated tilemap #22',
 	'generated tilemap #23',
+	'temp',						-- blank tilemap for spare layer effects
 }
 local tilemapBlobIndexForName = table.map(tilemapBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 

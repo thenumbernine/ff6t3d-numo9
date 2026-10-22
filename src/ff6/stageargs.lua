@@ -70,6 +70,8 @@ return |stageArgs|do
 						so.eventVehicle = vehicleNames[so.eventVehicle]
 					end
 
+					so.solid = true
+
 					local ent = Entity(so)
 					npcs:insert(ent)
 
@@ -127,6 +129,10 @@ return |stageArgs|do
 
 						local parentMapPos = gameState.view.standPos:clone()
 						eventEnv.addEventThread(|| do
+							-- TODO setMap is going to change the player stage
+							-- and then move the player
+							-- but then its touch will continue and keep hitting things from the old stage...
+
 							-- wait for other position setters to finish, esp if you just ended a battle
 							--for i=1,5 do yield() end
 							setMap(doorInfo)

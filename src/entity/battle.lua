@@ -1233,7 +1233,8 @@ because if you set the characters there then they move out of place...
 		else	-- leader of our party
 			self.followFirst = 0
 			self.followLast = 0
-			for _,e in ipairs(self.stage.ents) do
+			local stage = self.stage
+			for _,e in ipairs(stage.ents) do
 				if not e.removeMe
 				and e.touch
 				-- ff6 event-script sets .hidden in objSetVisible()
@@ -1264,6 +1265,8 @@ because if you set the characters there then they move out of place...
 					and ezmin <= sz and sz <= ezmax
 					then
 						e:touch(self)
+						-- if we changed stage then stop checking touches
+						if self.stage ~= stage then return end
 					end
 				end
 			end
