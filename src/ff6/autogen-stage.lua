@@ -63,7 +63,8 @@ AutogenStage.rotateVoxelsZ = || error'TODO AutogenStage.rotateVoxelsZ'
 AutogenStage.voxeliter = || error'TODO AutogenStage.voxeliter'
 AutogenStage.addLightsFor = ||do end
 
-AutogenStage.blocksMovement = |:, layer, x, y|do
+-- expects integers
+AutogenStage.blocksMovement = |:, x, y|do
 	local tileProps = self:getTileProps(1, x, y)
 	if not tileProps then return end
 	if self.originalIndex < 3 then
@@ -71,6 +72,7 @@ AutogenStage.blocksMovement = |:, layer, x, y|do
 	else
 		return tileProps == 0xfff7
 	end
+	-- TODO other passable up/down/left/right?
 end
 
 -- expects integers
@@ -78,7 +80,7 @@ AutogenStage.canStand=|:, x,y,z| do
 	if z ~= -1 then return false end
 
 --[[ impassible blocks canStand would severely limit mobility in battles...
-	local blocks = self:blocksMovement(1, x, y)
+	local blocks = self:blocksMovement(x, y)
 	-- impassible ... pretend the block is tall
 	if blocks then return false end
 --]]
@@ -91,12 +93,6 @@ AutogenStage.getBlockSurfacePlane = |:, x, y, z| do
 end
 
 AutogenStage.getSurfaceZ=|:,x,y,z|do
-	local blocks = self:blocksMovement(1, math.floor(x), math.floor(y))
-
-	-- impassible ... pretend the block is tall
-	if blocks then return 1 end
-
-	-- TODO other passable up/down/left/right?
 	if z < 0 then return 0 end
 end
 

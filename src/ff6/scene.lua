@@ -378,11 +378,10 @@ idk...
 			HD2DFlags &= ~0x80	-- disable DoF
 		else
 			HD2DFlags |= 0x80	-- enable DoF
-			local dist = 10 * dt
-			pokef(ramaddr'dofFocalDist', dist)
+			pokef(ramaddr'dofFocalDist', 12*dt+9)
+			pokef(ramaddr'dofBlurMax', 10)
+			pokef(ramaddr'dofAperature', .8)
 		end
-	else
-		HD2DFlags &= ~0x80	-- disable DoF
 	end
 end
 

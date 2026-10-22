@@ -677,35 +677,42 @@ Client.update = |:|do
 		local hitXY, hitZ
 
 		for testZ=inewZ-1,inewZ+1 do
-			-- horitontal movement
-			-- if we touch a new block
-			--if inewX ~= ioldX or inewY ~= ioldY
-			--and stage:canStand(inewX, inewY, testZ)
-			-- or we want to always test, in case we walk through a slope while on the same voxel
-			-- then test its solid
-			-- if it's solid then get its slope
-			local z = stage:getSurfaceZ(newX, newY, testZ)
-			if z then
-				z += epsilon
-				-- if our position in it is within stepHeight of the slope height at our new point
-				-- then walk up the slope
-				-- if we're above stepHeight then ignore
-				-- if we're below stepHeight then block
-	--trace('oldZ', oldZ, 'newZ', newZ, 'planeZ', z)
-				if newZ > z then
-					-- we are over the slope, then we are fine
-				elseif newZ > z - stepHeight then
-					-- if we are beneath the slope then step up
-					newZ = z
-					inewStandZ = testZ
-					hitZ = true
-				else
-					-- we are blocked
-					-- TODO clip vel and slide along wall
-					hitXY = true
-				end
+			-- for snes vanilla compat, let some tiles block everything above them.
+			if stage.blocksMovement
+			and stage:blocksMovement(inewX, inewY, testZ)
+			then
+				hitXY = true
 			else
-				-- no plane means no collision and is fine
+				-- horitontal movement
+				-- if we touch a new block
+				--if inewX ~= ioldX or inewY ~= ioldY
+				--and stage:canStand(inewX, inewY, testZ)
+				-- or we want to always test, in case we walk through a slope while on the same voxel
+				-- then test its solid
+				-- if it's solid then get its slope
+				local z = stage:getSurfaceZ(newX, newY, testZ)
+				if z then
+					z += epsilon
+					-- if our position in it is within stepHeight of the slope height at our new point
+					-- then walk up the slope
+					-- if we're above stepHeight then ignore
+					-- if we're below stepHeight then block
+		--trace('oldZ', oldZ, 'newZ', newZ, 'planeZ', z)
+					if newZ > z then
+						-- we are over the slope, then we are fine
+					elseif newZ > z - stepHeight then
+						-- if we are beneath the slope then step up
+						newZ = z
+						inewStandZ = testZ
+						hitZ = true
+					else
+						-- we are blocked
+						-- TODO clip vel and slide along wall
+						hitXY = true
+					end
+				else
+					-- no plane means no collision and is fine
+				end
 			end
 		end
 

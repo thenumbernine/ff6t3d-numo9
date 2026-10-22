@@ -813,7 +813,7 @@ print('objSetPos', objIndex, x, y)
 	if obj == gameState.client.army.leader then
 		for _,e in ipairs(gameState.client.army.ents) do
 			if e and e ~= obj and e.hidden then
-				e:setPos(x, y, -1)
+				e:setStandPos(x, y, -1)
 			end
 		end
 	end
