@@ -807,7 +807,16 @@ print('objSetPos', objIndex, x, y)
 	end
 	local obj = getObj(objIndex)
 	if not obj then return end
+
 	obj:setStandPos(x, y, -1)
+
+	if obj == gameState.client.army.leader then
+		for _,e in ipairs(gameState.client.army.ents) do
+			if e and e ~= obj and e.hidden then
+				e:setPos(x, y, -1)
+			end
+		end
+	end
 end
 
 -- object-cmds
@@ -856,12 +865,28 @@ objMove = |objIndex, ff6dir, dist| do
 		obj.hflip = nil
 	end
 	local v = dirForIndex[obj.dirIndex]
-	obj:walkAlongPath(
-		range(0,dist):mapi(
-			|i| obj.standPos + v * i
-		),
-		obj.seq
-	)
+	local path = range(0,dist):mapi(|i| obj.standPos + v * i)
+	obj:walkAlongPath(path, obj.seq)
+	--[[
+	I tried putting in client update that, if it's a cutscene, and the leader moves, and the party is hidden, then move them too ...
+	that messes up the intro where it will create-obj, set-position, then set-visible (because that will make these objs affix to the leader after setting their position)
+	so alternatively, what if, when a move/setpos is issued, issue it to all other hidden objs in party as well?
+
+	hmm it looks like in the game, all move does is change obj move-dest state
+	then the busy loop does the moving
+	and in it is conditions on whether it's a npc, view, etc...
+	--]]
+	if
+	-- eventIsRunning() and	-- is this a given?
+	--obj == gameState.eventGetLeader()
+	obj == gameState.client.army.leader	-- which condition to use?
+	then
+		for _,e in ipairs(gameState.client.army.ents) do
+			if e and e ~= obj and e.hidden then
+				e:setPos(obj.pos)
+			end
+		end
+	end
 end
 
 local ff6MoveDiagName = {
@@ -903,10 +928,19 @@ objMoveDiag = |objIndex, moveCmd| do
 		obj.hflip = nil
 	end
 	local delta = diags[moveCmd]
-	obj:walkAlongPath(table{
+	local path = table{
 		obj.standPos:clone(),
 		obj.standPos + delta
-	}, obj.seq)
+	}
+	obj:walkAlongPath(path, obj.seq)
+
+	if obj == gameState.client.army.leader then
+		for _,e in ipairs(gameState.client.army.ents) do
+			if e and e ~= obj and e.hidden then
+				e:setPos(obj.pos)
+			end
+		end
+	end
 end
 
 -- object-cmds
@@ -1717,121 +1751,8 @@ waitForDialogButtonPress=||do
 end
 
 -- event cmd $9b
-openShopMenu = |shopIndex|do
-	-- TODO this better
-	local shop = require 'ff6.shops'[1+shopIndex]
-	if not shop then
-		return print("!!! WARNING !!! couldn't find shop "..tostring(shopIndex))
-	end
-
-	local client = gameState.client
-
-	local modifier = 1
-	if shop.modifier then
-		-- either not a royal shop
-		if not shop.modRoyalsOnly
-		-- or if we have sabin or edgar
-		or client.army.ents:findi(client.ents[5])
-		or client.army.ents:findi(client.ents[6])
-		then
-			modifier = shop.modifier
-		end
-	end
-
-	local Window = require 'window'
-	local UI = require 'ui'
-	local items = require 'items'
-
-	local moneyWin = Window{client=client, lines={''}}
-	local refreshMoneyWin = ||do
-		moneyWin:setLines{'$'..tostring(client.gold)}
-		moneyWin.pos.x = UI.size.x - moneyWin.size.x - 1
-		moneyWin:refreshBorder()
-	end
-	refreshMoneyWin()
-
-	local buySellWin = Window{
-		client = client,
-		-- on-close, close the moneyWin also
-		close = |:|do
-			moneyWin:close()
-			Window.close(self)
-		end,
-		lines = {
-			{
-				text = 'Buy',
-				onSelect = ||do
-					local win = Window{
-						client = client,
-					}
-					local refresh
-					refresh = ||
-						win:setLines(
-							table{
-								{
-									text = shop.shopType..' shop',
-									cantSelect = true,
-								},
-								{
-									text = '',
-									cantSelect = true,
-								},
-							}:append(table.mapi(shop, |itemName| items![itemName])
-							:mapi(|item| do
-								local count = select(2, client.backpack:findi(nil, |entry| entry.item == item))?.count ?? 0
-								local itemPrice = math.ceil(item.price * modifier)
-								return {
-									text = 'x'..count..' $'..itemPrice..' '..item.name,
-									onSelect = |win|do
-										if client.gold < itemPrice then
-											client:dialog'Not enough GP!'
-										else
-											client.gold -= itemPrice
-											refreshMoneyWin()
-											client:addItem(item)
-											refresh()
-										end
-									end,
-								}
-							end))
-						)
-					refresh()
-					fork(|| win:doModal())
-				end,
-			},
-			{
-				text = 'Sell',
-				onSelect = ||do
-					local win = Window{
-						client = client,
-					}
-					local refresh
-					refresh = ||do
-						win:setLines(client.backpack:mapi(|entry|do
-							return {
-								text = 'x'..entry.count..' $'..entry.item.price..' '..entry.item.name,
-								onSelect = ||do
-									client.gold += entry.item.price
-									refreshMoneyWin()
-									client:removeItem(entry.item)
-									refresh()
-								end,
-							}
-						end))
-					end
-					refresh()
-					fork(|| win:doModal())
-				end,
-			},
-			{
-				text = 'Done',
-				onSelect = |win| win:close(),
-			}
-		}
-	}:doModal()
-
-	yield()
-end
+openShopMenu = |...|
+	require 'ff6.shopwindow'(...)
 
 -- event cmd $99
 openSelectPartyMenu = |numParties, eventIndex, reset|do

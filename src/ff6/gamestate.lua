@@ -639,6 +639,7 @@ print('formationBattle', formationIndex, isVeldt)
 			scriptDeleted = ch.scriptDeleted,
 			solid = ch.solid,
 			standPos = ch.standPos:clone(),
+			lastStandPos = ch.lastStandPos:clone(),
 		}
 		ch.hidden = not client.army.ents:findi(ch)
 		ch.scriptDeleted = ch.hidden
@@ -779,6 +780,7 @@ print('END script battle, restoring '..#pushThreads..' threads')
 		ch.scriptDeleted = pop.scriptDeleted
 		ch.solid = pop.solid
 		ch:setStandPos(pop.standPos:unpack())
+		ch.lastStandPos:set(pop.lastStandPos:unpack())
 	end
 	for i,ch in ipairs(client.ents) do
 		popChar(i, ch)

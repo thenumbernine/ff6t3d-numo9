@@ -356,6 +356,8 @@ assert.eq(gameState.client, client)
 				-- but maybe they should be? maybe map change hides non-leaders?
 				-- and removing the hidden condition here makes party members affix to leader too often
 				and ch.hidden
+hmm maybe it's only when visible?
+idk...
 				and ch ~= leader
 				then
 					ch:setPos(leader.pos)
