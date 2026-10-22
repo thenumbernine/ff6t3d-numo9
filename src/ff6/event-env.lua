@@ -1364,9 +1364,8 @@ end
 
 -- arg is only ever 1-15
 pixelateScreen=|arg|do
-	-- TODO
-	print('pixelateScreen', arg)
-	shakeScreen(0xf0 | arg)
+print('pixelateScreen', arg)
+	gameState.pixelateEndTime = time() + (arg+1)/16
 end
 
 flashAmount = 0		-- 0 to 1

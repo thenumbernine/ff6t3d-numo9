@@ -369,6 +369,21 @@ idk...
 			client.view.center.y += math.random() - .5
 		end
 	end
+
+	if gameState.pixelateEndTime then
+		-- TODO use DoF blur
+		local dt = gameState.pixelateEndTime - time()
+		if dt < 0 then
+			gameState.pixelateEndTime = nil
+			HD2DFlags &= ~0x80	-- disable DoF
+		else
+			HD2DFlags |= 0x80	-- enable DoF
+			local dist = 10 * dt
+			pokef(ramaddr'dofFocalDist', dist)
+		end
+	else
+		HD2DFlags &= ~0x80	-- disable DoF
+	end
 end
 
 scene.onClientStep = |:,ent|do
