@@ -99,22 +99,8 @@ local onClientStepWorld = |:,leader| do
 	local addr = blobaddr('data', dataBlobIndexForName.worldTilePropLayout) + ((x + cubeSideSize * (y + cubeSideSize * worldSide)) << 2)
 	local v = peekl(addr)
 
-	-- WorldMapTileProps_t:
-	local blocksChocobo = 0 ~= (v & 1)
-	local airshipCantLand = 0 ~= (v & 2)
-	local airshipShadow = (v >> 2) & 3
-	local blocksWalking = 0 ~= (v & 0x10)
-	local forest = 0 ~= (v & 0x20)
-	local monsters = 0 ~= (v & 0x40)
-	local unknown07 = 0 ~= (v & 0x80)
-	local battleBG = (v >> 8) & 0xF
-	local unknown = 0 ~= (v & 0x1000)
-	local veldt = 0 ~= (v & 0x2000)
-	local phoenixCave = 0 ~= (v & 0x4000)
-	local kefkasTower = 0 ~= (v & 0x8000)
 	-- battle group ... points into data 29 ... which then points into data in 26, 27, 28
 	local encounterOptionsIndex = (v >> 16) & 0xFF
-
 
 	--pick a random formation ... (is it 5:5:5:1? I have this in a function somewhere else...)
 	local randomBattleOption = randomBattleOptions![1+encounterOptionsIndex]

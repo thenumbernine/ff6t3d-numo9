@@ -995,7 +995,10 @@ objScript = |args|do
 	local obj = getObj(objIndex)
 	if obj then
 		obj.wanderIdle = false
-		obj.walkThread = nil
+		if obj.walkThread then
+			require 'util'.threads.threads:removeObject(obj.walkThread)
+			obj.walkThread = nil
+		end
 	end
 
 	gameState.objScriptThreads[objIndex] = th

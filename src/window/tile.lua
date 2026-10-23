@@ -1,3 +1,4 @@
+local dirNameForIndex = require 'util'.dirNameForIndex
 local colors = require 'util'.colors
 local dirIndexForName = require 'util'.dirIndexForName
 local dirForIndex = require 'util'.dirForIndex
@@ -31,11 +32,29 @@ TileWindow.init = |:,args|do
 	self:onMove()
 end
 
--- did I pick this order for a reason, or should I do 0-3?
-local dirs = {'up', 'down', 'left', 'right'}
+local mousePosAddr = ramaddr'mousePos'
+local lastMousePosAddr = ramaddr'lastMousePos'
+local getScreenSize = require 'numo9.screen'.getScreenSize
 
 TileWindow.update = |:|do
 	local client = self.client
+
+	-- mouse support
+	local mx, my = peekw(mousePosAddr), peekw(mousePosAddr+2)
+	local lmx, lmy = peekw(lastMousePosAddr), peekw(lastMousePosAddr+2)
+	local needsRefresh = not (mx == lmx and my == lmy)
+	if needsRefresh then
+		local sx, sy = getScreenSize()
+		-- inverse-project
+		-- inverse-view
+		-- (inverse-model or nah?)
+		-- then find where it clicked
+		-- (but I can't read a depth buffer?)
+		-- (without depth buffer, do I need to traceline through the voxelmap?)
+		-- (should I put the depth buffer in FC RAM as well?)
+	end
+
+
 	if client:btnp'a' then
 		self?:chooseTile()
 		return true
@@ -45,7 +64,8 @@ TileWindow.update = |:|do
 		return true
 	end
 	local stage = client:getStage()
-	for _,dirname in ipairs(dirs) do
+	for dirIndex=0,3 do
+		local dirname = dirNameForIndex[dirIndex]
 		if client:btnp(dirname) then
 
 			local view = client.view
