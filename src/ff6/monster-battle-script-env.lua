@@ -240,6 +240,15 @@ doAttack = |attackIndex|do
 		return
 	end
 
+	-- if it's not startOnEnemy and it is cantChangeParty then target yourself...
+	if spell.targeting.cantChangeParty
+	and not spell.targeting.startOnEnemy
+	then
+		battle:castSpell(ent, ent.standPos, spell)
+		ent.acted = true
+		return
+	end
+
 	-- TODO battle:aiBehavior_moveToAndAttackTargets(getTargetIter(nextAttackTargets))
 
 	local performSkill = |tile, enemy|do
@@ -262,6 +271,8 @@ doAttack = |attackIndex|do
 			}
 		else
 			if ctx()!.call == 'react' then
+-- TODO what about spell targetting...
+-- especially Escape / targets-self spells ...
 				-- if it's a counter-attack then run immediatly
 				battle:castSpellNow{
 					caster = ent,

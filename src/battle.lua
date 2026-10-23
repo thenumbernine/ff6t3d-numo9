@@ -597,7 +597,6 @@ Battle.aiBehavior_moveAndRun=|:,ent,actCB|do
 			break
 		end
 	end
-
 end
 
 -- static method, default AI behavior coroutine

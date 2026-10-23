@@ -524,6 +524,10 @@ print('Calc: setting attributes ', table.unpack(damageAttributes or {}))
 		defender:setAttributes(damageAttributes)
 	end
 
+	if spell and spell.removesFromBattle then
+		defender:setAttribute'RemovedFromBattle'
+	end
+
 	local attributesRemoved = (spell and spell.attributesRemoved) or (weapon and weapon.attributesRemoved)
 print('Calc: removing attributes ', table.unpack(attributesRemoved or {}))
 	if attributesRemoved then
