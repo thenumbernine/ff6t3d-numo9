@@ -664,6 +664,8 @@ Client.update = |:|do
 		end
 	end
 
+	local flying = inAirship
+
 	-- test horizontal movement first
 	local ioldX, ioldY, ioldZ = math.floor(oldX), math.floor(oldY), math.floor(oldZ)
 	local inewX, inewY, inewZ = math.floor(newX), math.floor(newY), math.floor(newZ)
@@ -677,7 +679,8 @@ Client.update = |:|do
 
 		for testZ=inewZ-1,inewZ+1 do
 			-- for snes vanilla compat, let some tiles block everything above them.
-			if stage.blocksMovement
+			if not flying
+			and stage.blocksMovement
 			and stage:blocksMovement(inewX, inewY, testZ)
 			then
 				hitXY = true
@@ -696,7 +699,7 @@ Client.update = |:|do
 					-- then walk up the slope
 					-- if we're above stepHeight then ignore
 					-- if we're below stepHeight then block
-		--trace('oldZ', oldZ, 'newZ', newZ, 'planeZ', z)
+--trace('oldZ', oldZ, 'newZ', newZ, 'planeZ', z)
 					if newZ > z then
 						-- we are over the slope, then we are fine
 					elseif newZ > z - stepHeight then
@@ -732,7 +735,6 @@ Client.update = |:|do
 		ent.onground = false
 	end
 
-	local flying = inAirship
 	if not flying
 	and ent.jumpTime
 	then

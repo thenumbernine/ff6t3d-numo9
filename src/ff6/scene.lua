@@ -228,6 +228,7 @@ print('load found & running '..startFuncName)
 		if not client then return end
 
 		-- only if it's not on the ground then ...
+		-- (TODO this condition isnt enough, airship isn't hididng when you lift off...)
 		if gameState.mapFlagGet(157)			-- 157 == Thamasa / Events Completed
 		and not gameState.mapFlagGet(158)		-- 158 == Floating Island is Accessible
 		then
@@ -245,6 +246,7 @@ print('load found & running '..startFuncName)
 			if gameState.mapFlagGet'inWoR' then
 				eventEnv.run'AirshipDeck'
 			else
+				-- TODO this isn't enough, even after terra-zozo when you can fly the airship, this will cause you to enter in the bottom part
 				eventEnv.run'BlackjackGround'
 			end
 		end)

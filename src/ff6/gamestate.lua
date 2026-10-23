@@ -1133,14 +1133,20 @@ end
 
 		-- wait maybe instead of setting position for whole army, maybe just leader?
 		-- otherwise I think it messes up some script transitions (ramuh showing off esper world, then back to zozo, party pos is messed up...)
-		if args.entrance then
+		--if args.entrance then
 			client.army:moveToStage(newStage, yFlippedDestStandPos)
+		--[[
 		else
 			client.army:moveToStage(newStage)
 			-- non-entrance, i.e. scripted, then only move the leader
 			client.army.leader:setStandPos(yFlippedDestStandPos:unpack())
 			-- FIXME hmm this ain't it.  army is still mashed together.  its probably the objMove stuff converging party when the members are hidden...
 		end
+		--]]
+		-- but this alone didn't fix it
+		-- while changing objIsLeader to add hidden condition did fix it.
+		-- and doing this messes up the transition from vector to zozo terra
+		-- so don't do this.
 
 		client.armies[viewArmyIndex]:moveToStage(newStage, yFlippedDestStandPos)
 
