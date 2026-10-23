@@ -810,7 +810,7 @@ print('objSetPos', objIndex, x, y)
 
 	obj:setStandPos(x, y, -1)
 
-	if obj == gameState.client.army.leader then
+	if objIndex == 49 then
 		for _,e in ipairs(gameState.client.army.ents) do
 			if e and e ~= obj and e.hidden then
 				e:setStandPos(x, y, -1)
@@ -836,6 +836,14 @@ objScrollTo = |objIndex|do
 			-1
 		)
 	end))
+
+	if objIndex == 49 then
+		for _,e in ipairs(gameState.client.army.ents) do
+			if e and e ~= obj and e.hidden then
+				e:setStandPos(x, y, -1)
+			end
+		end
+	end
 end
 
 local ff6DirName = {[0]='up', 'right', 'down', 'left'}
@@ -880,7 +888,8 @@ objMove = |objIndex, ff6dir, dist| do
 	if
 	-- eventIsRunning() and	-- is this a given?
 	--obj == gameState.eventGetLeader()
-	obj == gameState.client.army.leader	-- which condition to use?
+	--obj == gameState.client.army.leader	-- which condition to use?
+	objIndex == 49
 	then
 		for _,e in ipairs(gameState.client.army.ents) do
 			if e and e ~= obj and e.hidden then
@@ -935,7 +944,9 @@ objMoveDiag = |objIndex, moveCmd| do
 	}
 	obj:walkAlongPath(path, obj.seq)
 
-	if obj == gameState.client.army.leader then
+	-- update everyone else once we're done walking ...
+	-- (i should do a separate thread and just update while the first thread exists and is updating the leader...)
+	if objIndex == 49 then
 		for _,e in ipairs(gameState.client.army.ents) do
 			if e and e ~= obj and e.hidden then
 				e:setPos(obj.pos)

@@ -418,6 +418,20 @@ Battle.endBattle = |:|do
 	battles:removeObject(self)
 end
 
+-- just for debugging, kill all enemies
+Battle.forceWin = |:|do
+	for _,army in ipairs(self.armies) do
+		if army.affiliation == 'evil' then
+			for _,e in ipairs(army.ents) do
+				if e then
+					-- kill all?
+					e.hp = 0
+				end
+			end
+		end
+	end
+end
+
 -- increase timers of all entities in the battle
 --  to find whose turn or what action gets to go next
 Battle.incrementTimers = |:|do

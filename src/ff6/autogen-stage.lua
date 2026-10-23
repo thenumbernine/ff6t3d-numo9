@@ -48,7 +48,16 @@ AutogenStage.initData = |:, args|do
 	-- fill in missing layers with our temp tilempa
 	-- don't bother with 0,1,2 because they are 256x256 so I'd need 2 temp tilemaps for them
 	-- but nothing is setting their layers 2 & 3 anyways (right?)
-	if self.originalIndex >= 3 then
+	-- TODO don't always do this, because it adds garbage to some scenes ...
+	-- ... some scenes (244) will have a garbage tile as tile #0, so drawing a 0'd layer will show garbage on top.
+	-- I guess a test of whether we need it or not would be if there's layout data or not?
+	-- nah?
+	-- hmmm....
+	--if self.originalIndex >= 3 then
+	if self.originalIndex == 54
+	or self.originalIndex == 55
+	or self.originalIndex == 59
+	then
 		for layer=1,3 do
 			if not self.aux.layers[layer] then
 				self.aux.layers[layer] = {
@@ -108,6 +117,7 @@ AutogenStage.blocksMovement = |:, x, y|do
 	-- see if any object is blocking us
 	for _,n in ipairs(self.npcs) do
 		if not n.scriptDeleted
+		and not n.hidden	-- in snes, hidden objects can't block
 		and n.solid
 		and n.standPos.x == x and n.standPos.y == y
 		then

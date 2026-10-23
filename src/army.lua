@@ -28,6 +28,7 @@ Army.init = |:,args|do
 	assert.index(self, 'client', "armies need .client for items and gold")
 
 	-- TODO move this to client too
+	-- "alignment" ? or is that mean something from its D&D term?
 	self.affiliation = args.affiliation
 
 	if args.ents then
