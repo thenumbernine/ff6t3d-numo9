@@ -28,14 +28,17 @@ return |shopIndex, client|do
 	end
 
 	-- used by fitting window and moneyWin:refresh
-	local fittingEquipFields = {}	-- key = equip field, value = item if it was equipped from the shop
+	-- fittingEquipped[ent][equipField] = item, if it was equipped from the shop
+	local fittingEquipped = {}
 
 	-- returns nil for no fitting, or cost of fitting clothes
 	local getFittingCost = ||do
 		local fittingCost
-		for equipField, item in pairs(fittingEquipFields) do
-			fittingCost ??= 0
-			fittingCost += (item.price or 0) * modifier
+		for fitEnt,fitPerEnt in pairs(fittingEquipped) do
+			for equipField, item in pairs(fitPerEnt) do
+				fittingCost ??= 0
+				fittingCost += (item.price or 0) * modifier
+			end
 		end
 		return fittingCost
 	end
@@ -90,10 +93,9 @@ return |shopIndex, client|do
 									},
 								}:append(table.mapi(shop, |itemName| items![itemName])
 								:mapi(|item| do
-									local count = select(2, client.backpack:findi(nil, |entry| entry.item == item))?.count ?? 0
 									local itemPrice = math.ceil(item.price * modifier)
 									return {
-										text = 'x'..count..' $'..itemPrice..' '..item.name,
+										text = 'x'..client:getItemCountStr(item)..' $'..itemPrice..' '..item.name,
 										onSelect = ||do
 											if client.gold < itemPrice then
 												client:dialog'Not enough GP!'
@@ -129,7 +131,7 @@ return |shopIndex, client|do
 								-- don't sell "items" with no price (i made espers items to lump everything into one giant bureaucracy)
 								if type(price) ~= 'number' then return end
 								return {
-									text = 'x'..entry.count..' $'..price..' '..entry.item.name,
+									text = 'x'..client:getItemCountStr(entry.item)..' $'..price..' '..entry.item.name,
 									onSelect = ||do
 										client.gold += price
 										moneyWin:refresh()
@@ -219,7 +221,15 @@ return |shopIndex, client|do
 												Window{client=client, lines={'Not enough GP!'}}
 												-- and don't close this prompt, i.e. don't use client:prompt ...
 											else
+												-- pay for it
 												client.gold -= fittingCost
+
+												-- clear fittingEquipped so you don't have to buy it again
+												fittingEquipped = {}
+												for _,ent in ipairs(army.ents) do
+													if ent then fittingEquipped[ent] = {} end
+												end
+
 												closeWins()
 											end
 										end,
@@ -228,8 +238,14 @@ return |shopIndex, client|do
 										text = "Nevermind, put it back, I don't want it",
 										onSelect = ||do
 											-- remove fit equipment
-											for equipField, item in pairs(fittingEquipFields) do
-												equipEnt:setEquip(equipField, nil)
+											for fitEnt,fitPerEnt in pairs(fittingEquipped) do
+												for equipField,item in pairs(fitPerEnt) do
+													fitEnt:setEquip(equipField, nil)
+												end
+											end
+											fittingEquipped = {}
+											for _,ent in ipairs(army.ents) do
+												if ent then fittingEquipped[ent] = {} end
 											end
 											-- TODO put the old equipment back on again
 											closeWins()
@@ -256,6 +272,11 @@ return |shopIndex, client|do
 									onSelect = ||do
 										if not ent then return end
 
+										-- assert equals equipEnt?
+										-- assign equipEnt here?
+										-- use equipEnt vs ent?
+										fittingEquipped[ent] ??= {}
+
 										-- similar to EquipFieldWindow:
 										local equipFieldWin
 										local equipFieldIcons = Window.equipFieldIcons
@@ -279,7 +300,7 @@ return |shopIndex, client|do
 													end
 													lines:insert{
 														text = s,
-														color = || fittingEquipFields[equipField] and colors.green or colors.white,
+														color = || fittingEquipped[equipEnt][equipField] and colors.green or colors.white,
 														onSelect = || do
 															local chooseBackpackItemWin, chooseShopItemWin
 
@@ -318,15 +339,15 @@ return |shopIndex, client|do
 																Window.close(chooseShopItemWin)
 															end
 															local setEquipEntItem = |item, fromShop| do
-																if not fittingEquipFields[equipField] then
+																if not fittingEquipped[equipEnt][equipField] then
 																	-- we removed an item that belonged to us
 																	client:addItem(equipEnt[equipField])
 																end
 																equipEnt:setEquip(equipField, nil)
-																fittingEquipFields[equipField] = nil
+																fittingEquipped[equipEnt][equipField] = nil
 
 																if fromShop then
-																	fittingEquipFields[equipField] = item
+																	fittingEquipped[equipEnt][equipField] = item
 																else
 																	client:removeItem(item)
 																end
@@ -362,7 +383,7 @@ return |shopIndex, client|do
 																			:append(client.backpack)
 																			:mapi(|entry,i,t| do
 																				local item = entry.item
-																				local text = item.name..(entry.count == 1 and '' or ' x'..entry.count)
+																				local text = item.name..' x'..client:getItemCountStr(entry.item)
 																				if item == nullItem then item = nil end
 																				-- filter out unequippable?
 																				if item and not equipEnt:canEquip(equipField, item) then return end
@@ -399,10 +420,9 @@ return |shopIndex, client|do
 																				cantSelect = true,
 																			},
 																		}:append(items:mapi(|item,_,t| do
-																			local count = select(2, client.backpack:findi(nil, |entry| entry.item == item))?.count ?? 0
 																			local itemPrice = math.ceil(item.price * modifier)
 																			return {
-																				text = 'x'..count..' $'..itemPrice..' '..item.name,
+																				text = 'x'..client:getItemCountStr(item)..' $'..itemPrice..' '..item.name,
 
 																				-- same as ChooseEquipItemWindow
 																				-- except keep track of how much we're charging so far
