@@ -73,11 +73,11 @@ local entStepShouldBattle = |leader, rateModifier|do
 	-- and on whether you have charm bangle equipped.
 	client.encounterStepCounter += 192 * (rateModifier or 1) * army:getEncounterRate()
 	-- I think this doesn't get reset until the next battle...
-	if client.encounterNext >= (client.encounterStepCounter >> 8) then return false end
+	local encounterNext = math.random(0,255)
+	if encounterNext >= (client.encounterStepCounter >> 8) then return false end
 
 	-- reset
 	client.encounterStepCounter = 0
-	client.encounterNext = math.random(0,255)
 
 	return true
 end

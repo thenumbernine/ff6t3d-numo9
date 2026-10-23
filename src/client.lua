@@ -369,7 +369,6 @@ end
 
 -- used by world map for random battles
 Client.encounterStepCounter = 0
-Client.encounterNext = math.random(0,255)
 
 -- fork for drawing
 Client.fork = |:, ...| self.drawThreads:add(...)
@@ -874,7 +873,6 @@ Client.refreshStage = |:, stage|do
 
 	-- reset encounter counter
 	self.encounterStepCounter = 0
-	self.encounterNext = math.random(0,255)
 end
 
 Client.render = |:|do
