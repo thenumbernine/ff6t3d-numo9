@@ -328,8 +328,6 @@ update=||do
 				ents:remove(i)
 			end
 		end
-
-		stage.particles:update()
 	end
 
 	if scene and scene.update then scene:update() end

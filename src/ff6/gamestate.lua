@@ -776,11 +776,13 @@ print('END script battle, restoring '..#pushThreads..' threads')
 	-- pop hidden and solid
 	local popChar = |i, ch|do
 		local pop = formationBattlePushChar[i]
-		ch.hidden = pop.hidden
-		ch.scriptDeleted = pop.scriptDeleted
-		ch.solid = pop.solid
-		ch:setStandPos(pop.standPos:unpack())
-		ch.lastStandPos:set(pop.lastStandPos:unpack())
+		if pop then	-- hmmmmmmm
+			ch.hidden = pop.hidden
+			ch.scriptDeleted = pop.scriptDeleted
+			ch.solid = pop.solid
+			ch:setStandPos(pop.standPos:unpack())
+			ch.lastStandPos:set(pop.lastStandPos:unpack())
+		end
 	end
 	for i,ch in ipairs(client.ents) do
 		popChar(i, ch)
@@ -790,8 +792,10 @@ print('END script battle, restoring '..#pushThreads..' threads')
 
 	for i,n in ipairs(client.stage.npcs) do
 		local pop = npcPush[i]
-		n.hidden = pop.hidden
-		n.solid = pop.solid
+		if pop then
+			n.hidden = pop.hidden
+			n.solid = pop.solid
+		end
 	end
 
 	-- this checks if we won, and shows the game-over screen if we didn't.
@@ -980,7 +984,8 @@ then
 	destPos.y += 1
 elseif client.stage.originalIndex == 75	-- WoB South Figaro
 and mapIndex == 0
-and destPos.x == 85 and destPos.y == 112
+and ((destPos.x == 85 and destPos.y == 112)
+	or (destPos.x == 87 and destPos.y == 112))	-- hmm what changed this, or what determines/sets it?
 then
 	destPos.y -= 1
 elseif client.stage.originalIndex == 169
@@ -1126,9 +1131,17 @@ end
 		mapFlagSet(437, false, true)
 		mapFlagSet(439, false, true)
 
-		--if args.entrance then
-		client.army:moveToStage(newStage, yFlippedDestStandPos)
-		--end
+		-- wait maybe instead of setting position for whole army, maybe just leader?
+		-- otherwise I think it messes up some script transitions (ramuh showing off esper world, then back to zozo, party pos is messed up...)
+		if args.entrance then
+			client.army:moveToStage(newStage, yFlippedDestStandPos)
+		else
+			client.army:moveToStage(newStage)
+			-- non-entrance, i.e. scripted, then only move the leader
+			client.army.leader:setStandPos(yFlippedDestStandPos:unpack())
+			-- FIXME hmm this ain't it.  army is still mashed together.  its probably the objMove stuff converging party when the members are hidden...
+		end
+
 		client.armies[viewArmyIndex]:moveToStage(newStage, yFlippedDestStandPos)
 
 		-- if it's a scripted map change then we want to move over all parties?

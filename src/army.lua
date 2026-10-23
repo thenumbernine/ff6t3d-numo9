@@ -178,11 +178,11 @@ Army.getAffiliation = |:|
 	or (self.client and self.client.affiliation)
 
 Army.isFriends = |:, otherArmy| do
+	if otherArmy == self then return true end
 	-- no affiliation == everyone is your enemy ... ?
 	if not self.affiliation then return false end
 	if not otherArmy then return false end
-	if self:getAffiliation() ~= otherArmy:getAffiliation() then return false end
-	return true
+	return self:getAffiliation() == otherArmy:getAffiliation()
 end
 
 Army.moveToStage = |:, destStage, destStandPos| do

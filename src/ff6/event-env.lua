@@ -797,6 +797,32 @@ objSetSpeed = |objIndex, walkSpeed|do
 	obj.walkSpeed = getWalkSpeedFromFF6(walkSpeed)
 end
 
+objIsLeader=|objIndex|do
+	--[[
+	I tried putting in client update that, if it's a cutscene, and the leader moves, and the party is hidden, then move them too ...
+	that messes up the intro where it will create-obj, set-position, then set-visible (because that will make these objs affix to the leader after setting their position)
+	so alternatively, what if, when a move/setpos is issued, issue it to all other hidden objs in party as well?
+
+	hmm it looks like in the game, all move does is change obj move-dest state
+	then the busy loop does the moving
+	and in it is conditions on whether it's a npc, view, etc...
+	--]]
+	-- eventIsRunning() and	-- is this a given?
+	--obj == gameState.eventGetLeader()
+	--obj == gameState.client.army.leader	-- which condition to use?
+	--return getObj(objIndex) == gameState.client.army.leader
+	-- for objMove, objMoveDiag, objSetPos, have the party follow if the moved entity is the leader
+	-- at first i thought it was for objIndex == 49 only
+	-- but phantom train map142_touch11 "noescape" does all to Sabin directly and expects the party to follow
+	local obj = getObj(objIndex)
+	-- maybe this messes up inn beds and other stuff?
+	--if gameState.sortedObjs then return obj == gameState.sortedObjs[1] end
+	return obj == gameState.client.army.leader
+		-- this too? looking at ramuh zozo scene
+		and not obj.hidden
+		and not obj.scriptDeleted
+end
+
 -- object-cmds
 objSetPos = |objIndex, x, y|do
 print('objSetPos', objIndex, x, y)
@@ -810,7 +836,7 @@ print('objSetPos', objIndex, x, y)
 
 	obj:setStandPos(x, y, -1)
 
-	if objIndex == 49 then
+	if objIsLeader(objIndex) then
 		for _,e in ipairs(gameState.client.army.ents) do
 			if e and e ~= obj and e.hidden then
 				e:setStandPos(x, y, -1)
@@ -836,14 +862,6 @@ objScrollTo = |objIndex|do
 			-1
 		)
 	end))
-
-	if objIndex == 49 then
-		for _,e in ipairs(gameState.client.army.ents) do
-			if e and e ~= obj and e.hidden then
-				e:setStandPos(x, y, -1)
-			end
-		end
-	end
 end
 
 local ff6DirName = {[0]='up', 'right', 'down', 'left'}
@@ -876,21 +894,7 @@ objMove = |objIndex, ff6dir, dist| do
 	local path = range(0,dist):mapi(|i| obj.standPos + v * i)
 	obj:walkAlongPath(path, obj.seq)
 
-	--[[
-	I tried putting in client update that, if it's a cutscene, and the leader moves, and the party is hidden, then move them too ...
-	that messes up the intro where it will create-obj, set-position, then set-visible (because that will make these objs affix to the leader after setting their position)
-	so alternatively, what if, when a move/setpos is issued, issue it to all other hidden objs in party as well?
-
-	hmm it looks like in the game, all move does is change obj move-dest state
-	then the busy loop does the moving
-	and in it is conditions on whether it's a npc, view, etc...
-	--]]
-	if
-	-- eventIsRunning() and	-- is this a given?
-	--obj == gameState.eventGetLeader()
-	--obj == gameState.client.army.leader	-- which condition to use?
-	objIndex == 49
-	then
+	if objIsLeader(objIndex) then
 		for _,e in ipairs(gameState.client.army.ents) do
 			if e and e ~= obj and e.hidden then
 				e:setPos(obj.pos)
@@ -946,7 +950,7 @@ objMoveDiag = |objIndex, moveCmd| do
 
 	-- update everyone else once we're done walking ...
 	-- (i should do a separate thread and just update while the first thread exists and is updating the leader...)
-	if objIndex == 49 then
+	if objIsLeader(objIndex) then
 		for _,e in ipairs(gameState.client.army.ents) do
 			if e and e ~= obj and e.hidden then
 				e:setPos(obj.pos)

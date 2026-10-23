@@ -219,10 +219,13 @@ local skills = table{
 		getTargetRange = |:, args| {args.ent:stat'move', args.ent:stat'jump'},
 		getTargetArea = |:, args| args.subskill.item.area or {0,1},
 		performSkill = |:, args| do
-			args.ent:runAnim'handsup'
+			local ent = args!.ent
+			local item = args!.subskill!.item
+			ent:runAnim'handsup'
 			for _,defender in ipairs(args.battle:entsAtStandPos(args.tile)) do
-				calc:physAttackWithWeapon(defender, args.ent, args.subskill.item)
+				calc:physAttackWithWeapon(defender, ent, item)
 			end
+			ent.client:removeItem(item)
 		end,
 	},
 
@@ -320,10 +323,20 @@ local skills = table{
 	{
 		name = 'Possess',	-- TODO charm target .. and dont kill the ghost (like that one other monster skill)
 		type = 'active',
+		rangeExcludesCaster = true,
+		getTargetRange = |:, args| {1,99},
 		performSkill = |:, args|do
-			args.battle:removeEnt(args.ent)
-			args.ent.army:removeEnt(args.ent)
-			-- and then doom on whoever you targeted
+			local battle = args!.battle
+			-- doom on whoever you targeted
+			for _,defender in ipairs(self:getTargetedEnts(args)) do
+				calc:killUnit(defender)
+				-- TODO ai reaction?
+			end
+			-- remove ghost from everything
+			local ent = args.ent
+			battle:removeEnt(ent)
+			ent.army:removeEnt(ent)
+			ent:setAttribute'RemovedFromBattle'
 		end,
 	},
 
@@ -380,13 +393,21 @@ local skills = table{
 		attributes = {'KnightRider'},
 	},
 
+	-- TODO condition for when to even allow this ... only on veldt...
 	{
 		name = 'Leap',
 		type = 'active',
 		performSkill = |:, args|do
 			args.battle?:setGauLeapFlags()	-- TODO this should be written as `args.battle:setGauLeapFlags?()`
 
-			-- TODO also remove Gau from party and set his on-veldt flags
+			-- also remove Gau from party and set his on-veldt flags
+			local ent = args.ent
+			battle:removeEnt(ent)
+			ent.army:removeEnt(ent)
+			ent:setAttribute'RemovedFromBattle'
+
+			local gameState = require 'ff6.gamestate'
+			gameState.mapFlagSet(763, false, true)	-- charAvail_gau
 
 			args.battle:endBattle()
 		end,

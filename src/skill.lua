@@ -369,11 +369,11 @@ args:
 	subskill = (optional) the subskill
 	tile = position of the tile that is being targetted
 --]]
-Skill.getTargettedUnits = |:, args| do
+Skill.getTargetedEnts = |:, args| do
 	local areaGenerator = self:getAreaGenerator(args)
 	local tiles = areaGenerator(args.tile)
-	local units = args.battle:entsAtStandPositions(tiles)	-- battlecommon
-	return units
+	local ents = args.battle:entsAtStandPositions(tiles)	-- battlecommon
+	return ents
 end
 
 return Skill

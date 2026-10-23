@@ -50,7 +50,7 @@ View.setup=|:|do
 
 	-- do convergence here, means you should call setup() reguarly, i.e. once per frame
 	self.zoomParam += ((self.zoomed and 0 or 1) - self.zoomParam) * .1
-	self.spriteZoomScale = math.mix(1/2, 1, self.zoomParam)
+	self.spriteZoomScale = math.mix(.75, 1, self.zoomParam)
 	local dist = math.mix(1/2 * self.distBase, self.distBase, self.zoomParam)
 	local alt = math.mix(1/2 * self.altBase, self.altBase, self.zoomParam)
 

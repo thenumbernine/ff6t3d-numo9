@@ -1267,6 +1267,10 @@ because if you set the characters there then they move out of place...
 						e:touch(self)
 						-- if we changed stage then stop checking touches
 						if self.stage ~= stage then return end
+
+						-- if we changed battle then stop checking touches
+						-- FIXME this doesn't help in the battle teleport problem
+						if self.battle then return end
 					end
 				end
 			end
@@ -1422,6 +1426,12 @@ end
 
 BattleEnt.countsTowardsLose = |:| do
 	return self:getAttributeField'countsTowardsLose'
+
+		-- telstar battle, soldiers are added hidden...
+		-- if you kill it before they are revealed then the battle stalls
+		-- unless you exclude hidden ents from lose condition
+		or self.hidden
+
 		-- this means it's not counting towards a win ...
 		-- hmm how to handle this ...
 		or self:hasAttribute'RemovedFromBattle'

@@ -226,7 +226,13 @@ print('load found & running '..startFuncName)
 	gameState.airship.onAct = |:, playerEnt, client|do
 		-- enter airship
 		if not client then return end
-		gameState.airship.hidden = true	-- hide until we land again
+
+		-- only if it's not on the ground then ...
+		if gameState.mapFlagGet(157)			-- 157 == Thamasa / Events Completed
+		and not gameState.mapFlagGet(158)		-- 158 == Floating Island is Accessible
+		then
+			gameState.airship.hidden = true	-- hide until we land again
+		end
 
 		fork(||do
 			-- how come sometimes positions in the dest get messed up?

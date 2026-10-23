@@ -95,7 +95,10 @@ return |shopIndex, client|do
 								:mapi(|item| do
 									local itemPrice = math.ceil(item.price * modifier)
 									return {
-										text = 'x'..client:getItemCountStr(item)..' $'..itemPrice..' '..item.name,
+										-- show backpack/equipped?
+										--text = 'x'..client:getItemCountStr(item)..' $'..itemPrice..' '..item.name,
+										-- buy shop? just show total
+										text = 'x'..client:countItem(item)..' $'..itemPrice..' '..item.name,
 										onSelect = ||do
 											if client.gold < itemPrice then
 												client:dialog'Not enough GP!'
@@ -131,7 +134,10 @@ return |shopIndex, client|do
 								-- don't sell "items" with no price (i made espers items to lump everything into one giant bureaucracy)
 								if type(price) ~= 'number' then return end
 								return {
-									text = 'x'..client:getItemCountStr(entry.item)..' $'..price..' '..entry.item.name,
+									-- show backpack/equipped?
+									--text = 'x'..client:getItemCountStr(entry.item)..' $'..price..' '..entry.item.name,
+									-- sell shop? just show backpack (i.e. sellable)
+									text = 'x'..select(2, client:countItem(entry.item))..' $'..price..' '..entry.item.name,
 									onSelect = ||do
 										client.gold += price
 										moneyWin:refresh()

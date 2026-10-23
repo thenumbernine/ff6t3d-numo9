@@ -425,7 +425,7 @@ Battle.forceWin = |:|do
 			for _,e in ipairs(army.ents) do
 				if e then
 					-- kill all?
-					e.hp = 0
+					calc:killUnit(e)
 				end
 			end
 		end
@@ -964,6 +964,7 @@ Battle.calcMovementTiles = |:, args| do
 			makes it tempting to do two passes on movement: one for walking, one for jumping
 			but what about jumping through water?
 			--]]
+			local nbhdTilesToTest = table()
 			for x = math.ceil(tile.pos.x - thisHorzMovement),
 				math.floor(tile.pos.x + thisHorzMovement)
 			do
@@ -979,50 +980,72 @@ Battle.calcMovementTiles = |:, args| do
 								local vertDist = math.abs(z - tile.pos.z)
 								if vertDist <= vert then
 									local nextpos = vec3(x,y,z)
+--print('checking from ', tile.pos, 'hmove', thisHorzMovement, 'hjump', horzJump, 'vmove', vert, 'nextpos', nextpos)
 
 									local findNextPos = |tile| tile.pos == nextpos
 									if not oldTiles:findi(nil, findNextPos)
 									and not lastNewTiles:findi(nil, findNextPos)
 									and not newTiles:findi(nil, findNextPos)
 									then
-										local occluded = false
-										if occludeEnemies then
-											-- if there is an enemy on this tile then don't add it.
-											for _,ent in ipairs(self.ents) do
-												if ent.army ~= currentArmy
-												and not currentArmy?:isFriends(ent.army)
-												then
-													-- should RemovedFromBattle ents block other ents?
-													-- - yes cuz they will reappear?
-													-- - no cuz they are removed from the battle?
-													if ent
-													and not ent.removeMe
-													and not ent.hidden
-													and not ent:hasAttribute'RemovedFromBattle'
-													and ent.hp ~= 0
-													and ent.standPos == nextpos
-													then
-														occluded = true
-														goto gotoccluded
-													end
-												end
-											end
-										end
-::gotoccluded::
-										if not occluded then
-											local nexttile = {
-												pos = nextpos,
-												path = table(tile!.path),
-												movesLeft = tile.movesLeft - horzDist,
-											}
-											nexttile.path:insert(nextpos:clone())
-											newTiles:insert(nexttile)
-										end
+										nbhdTilesToTest:insert(nextpos)
 									end
 								end
 							end
 						end
 					end
+				end
+			end
+
+			-- sort by dist from pos
+			nbhdTilesToTest:sort(|a,b| vec2.distL1(a, tile.pos) < vec2.distL1(b, tile.pos))
+
+			for _,nextpos in ipairs(nbhdTilesToTest) do
+				local horzDist = vec2.distL1(tile.pos, nextpos)
+
+				local occluded = false
+				if occludeEnemies then
+--print'checking occlude tiles with enemies...'
+
+				-- also make sure there's no objects blocking a hjump...
+					for i=1,horzDist do
+						local f = i/horzDist
+						local checkPos = (
+							(nextpos + vec3(.5, .5, 0)) * f
+							+ (tile.pos + vec3(.5, .5, 0)) * (1-f)
+						):floor()
+						if checkPos ~= tile.pos then
+
+							-- if there is an enemy on this tile then don't add it.
+							for _,ent in ipairs(self.ents) do
+								if ent
+								-- should RemovedFromBattle ents block other ents?
+								-- - yes cuz they will reappear?
+								-- - no cuz they are removed from the battle?
+								and not ent.removeMe
+								and not ent.hidden
+								and not ent:hasAttribute'RemovedFromBattle'
+								and ent.hp ~= 0
+								-- if there's no currentArmy then everyone blocks
+								and (not currentArmy or not currentArmy:isFriends(ent.army))
+								and ent.standPos == checkPos
+								then
+--print('...occluded')
+									occluded = true
+									goto gotoccluded
+								end
+							end
+						end
+					end
+				end
+::gotoccluded::
+				if not occluded then
+					local nexttile = {
+						pos = nextpos,
+						path = table(tile!.path),
+						movesLeft = tile.movesLeft - horzDist,
+					}
+					nexttile.path:insert(nextpos:clone())
+					newTiles:insert(nexttile)
 				end
 			end
 		end

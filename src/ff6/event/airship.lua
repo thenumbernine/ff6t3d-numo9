@@ -20,6 +20,7 @@ BlackjackGround=||do	-- worldScript
 		-- maybe BlackjackGround just shouldn't be called except from WoB?
 		setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x09}, noFadeIn=true, useStartEvent=true}
 	else
+		-- enter from the bottom
 		setMap{mapIndex=7, setParentMap=true, dir=0, pos={0x08, 0x23}}
 	end
 end

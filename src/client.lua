@@ -1027,15 +1027,6 @@ Client.render = |:|do
 		end
 	end
 
-	if stage then
-		for _,particle in ipairs(stage.particles) do
-			particle:draw(view)
-		end
-	end
-	-- particles will turn on blending, so turn it off here
-	blend(-1)
-
-
 	-- should we store battles in stage?
 	-- should we draw battle borders at all?
 	-- should we someday enforce battle borders?

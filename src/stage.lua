@@ -51,37 +51,6 @@ Particle.draw = |:, view|do
 end
 
 
-local Particles = class(table)
-
-Particles.add = |:, args| do
-	setmetatable(args, Particle)
-	args.endTime = args.endTime or (time() + 3)
-	assert.index(args, 'pos')
-	assert.index(args, 'vel')
-	args.lastPos = args.pos:clone()
-	self:insert(args)
-end
-
-Particles.update = |:|do
-	for i=#self,1,-1 do
-		local p = self[i]
-		if p.endTime < time() then
-			self:remove(i)
-		else
-			p.lastPos.x = p.pos.x
-			p.lastPos.y = p.pos.y
-			p.lastPos.z = p.pos.z
-
-			p.pos.x += p.vel.x * dt
-			p.pos.y += p.vel.y * dt
-			p.pos.z += p.vel.z * dt
-
-			if p.update then p:update() end
-		end
-	end
-end
-
-
 
 
 local blockTypes = {
@@ -119,7 +88,6 @@ Stage.init = |:, args|do
 	self.paletteOffset = args.paletteOffset
 
 	self.ents = table(args.ents)
-	self.particles = Particles()
 
 	-- TODO just copy all args?
 	self.onClientExitBorder = args.onClientExitBorder
@@ -967,64 +935,66 @@ Stage.placeMonstersAndFightClient = |args|do
 	This must skip adding Gau if you haven't got him yet (battle flag 105 is clear)
 	--]]
 	if args.isVeldt then
+		local gameState = require 'ff6.gamestate'
+		if not gameState.mapFlagGet(763) then	-- Gau not available ... this gets set when Gau returns
 
-		-- called below or by Gau's "Leap"
-		battle.setGauLeapFlags = |:|do
-			local gameState = require 'ff6.gamestate'
-			for _,i in ipairs(monsterIndexes) do
-				gameState.gauLeapFlag[i] = true
+			-- called below or by Gau's "Leap"
+			battle.setGauLeapFlags = |:|do
+				for _,i in ipairs(monsterIndexes) do
+					gameState.gauLeapFlag[i] = true
+				end
 			end
-		end
 
-		-- TODO only set this up if Gau is on the veldt
-		local oldCheckEndBattle = battle.checkEndBattle
-		battle.checkEndBattle = |:|do
-			if self.hasAddedGau then return end
+			-- TODO only set this up if Gau is on the veldt
+			local oldCheckEndBattle = battle.checkEndBattle
+			battle.checkEndBattle = |:|do
+				if self.hasAddedGau then return end
 
-			-- wait til its over and intercept the end signal
-			-- (this call will also give exp, so don't do it more than once... vanilla game did it never mind you)
-			if not oldCheckEndBattle(self) then return end
+				-- wait til its over and intercept the end signal
+				-- (this call will also give exp, so don't do it more than once... vanilla game did it never mind you)
+				if not oldCheckEndBattle(self) then return end
 
-			-- only do this once (then properly end)
-			self.hasAddedGau = true
+				-- only do this once (then properly end)
+				self.hasAddedGau = true
 
-			-- add gau.
-			-- just happens to be battleCharSet 10
-			local gauArmy = Army{
-				affiliation = 'good',
-				client = ClientAbs(),
-			}
-			local battleChar = require 'ff6.monster-formations'.battleChars[11].chars[1]
-			local charStats = require 'ff6.charstats'.characterStats[1+battleChar.graphics]?.name
-			local gauArgs = table.union(
-				{},
-				monsterStats[1+battleChar.monster],
-				{
-					name = charStats.name,
-					formationPlace = 0,
-					stage = stage,
-					standPos = canStands:pickRandom(),
-					dirIndex = math.random(0,3),
-					army = gauArmy,
+				-- add gau.
+				-- just happens to be battleCharSet 10
+				local gauArmy = Army{
+					affiliation = 'good',
+					client = ClientAbs(),
 				}
-			)
-			-- undo the monster stuff
-			gauArgs.spriteIndex = nil
-			gauArgs.spriteWidth = nil
-			gauArgs.spriteHeight = nil
-			gauArgs.spriteScale = {1,1}
-			local palIndex = require 'ff6.charstats'.characterPaletteIndexes[1+battleChar.graphics]
-			gauArgs.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
-			gauArgs.paletteOffset = (palIndex & 0xf) << 4
+				local battleChar = require 'ff6.monster-formations'.battleChars[11].chars[1]
+				local charStats = require 'ff6.charstats'.characterStats[1+battleChar.graphics]?.name
+				local gauArgs = table.union(
+					{},
+					monsterStats[1+battleChar.monster],
+					{
+						name = charStats.name,
+						formationPlace = 0,
+						stage = stage,
+						standPos = canStands:pickRandom(),
+						dirIndex = math.random(0,3),
+						army = gauArmy,
+					}
+				)
+				-- undo the monster stuff
+				gauArgs.spriteIndex = nil
+				gauArgs.spriteWidth = nil
+				gauArgs.spriteHeight = nil
+				gauArgs.spriteScale = {1,1}
+				local palIndex = require 'ff6.charstats'.characterPaletteIndexes[1+battleChar.graphics]
+				gauArgs.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
+				gauArgs.paletteOffset = (palIndex & 0xf) << 4
 
-			local gau = Monster(gauArgs)
-			gau.anim = anims[1+battleChar.graphics]
+				local gau = Monster(gauArgs)
+				gau.anim = anims[1+battleChar.graphics]
 
-			battle.ents:insert(gau)
-			battle.armies:insert(gauArmy)
+				battle.ents:insert(gau)
+				battle.armies:insert(gauArmy)
 
-			gau:beginBattle(battle)
-			gauArmy:beginBattle(battle)
+				gau:beginBattle(battle)
+				gauArmy:beginBattle(battle)
+			end
 		end
 	end
 
