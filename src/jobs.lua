@@ -3,6 +3,34 @@
 -- so that info before mapping is here
 
 --[[
+whatever I've done...
+sprite			job
+Soldier			Knight
+Locke			Thief
+Sabin			Monk
+Cyan			Samurai
+Umaro			Berserker
+Shadow			Ninja
+Edgar			Engineer
+Leo				HolyKnight
+Merchant		Chemist
+Strago			BlueMage
+Relm			Artist
+Gau				MonsterTrainer
+Setzer			Gambler
+Mog				Dancer
+Gogo			Mime
+Terra			BlackMage
+Banon			WhiteMage
+Celes			TimeMage
+Merchant		Oracle
+Kefka			Summoner
+... ?
+Imp				Imp
+Ghost			Ghost
+MorphedTerra	Esper
+Leo				Magitek
+
 the original "job names" of FF6: https://finalfantasy.fandom.com/wiki/Final_Fantasy_VI_translations#Jobs
 Terra	Sorcery Soldier		Magitek Elite
 Locke	Adventurer			Adventurer
@@ -23,6 +51,59 @@ Leo		General				General
 Ghost	Ghost				Ghost
 Wedge	Imperial Soldier	Soldier
 Vicks	Soldier				Soldier
+
+FF5 jobs:
+Freelancer		|
+Knight			\ wind
+Monk			|
+Thief			|
+White Mage		|
+Black Mage		|
+Blue Mage		/
+Berserker		\ water
+Mystic Knight	|
+Time Mage		|
+Summoner		|
+Red Mage		|
+Mime			/
+Geomancer		\ fire
+Beastmaster		|
+Ninja			|
+Bard			|
+Ranger			/
+Samurai			\ earth
+Dancer			|
+Dragoon			|
+Chemist			/
+Gladiator		\ advanced
+Cannoneer		|
+Oracle			|
+Necromancer		/
+
+FFT Jobs:
+Squire:									—
+|_ Knight:								Squire (Lv.2)
+  |_ Monk:								Knight (Lv.3)
+    |_ Geomancer:						Monk (Lv.4)
+|_ Archer:								Squire (Lv.2)
+  |_ Thief:								Archer (Lv.3)
+    |_ Dragoon / Lancer:				Thief (Lv.4)
+      |_ Samurai:						Knight (Lv.4), Monk (Lv.5), Dragoon (Lv.2)
+      |_ Ninja:							Archer (Lv.4), Thief (Lv.5), Geomancer (Lv.2)
+      |_ Dancer (Female):				Geomancer (Lv.5), Dragoon (Lv.5)
+Chemist:								—
+|_ White Mage / Priest: 	 	 	 	Chemist (Lv.2)
+  |_ Mystic / Oracle:					White Mage (Lv.3)
+    |_ Orator / Mediator:				Mystic (Lv.3)
+      |_ Arithmetician / Calculator:	White mage (Lv.5), Black Mage (Lv.5), Time Mage (Lv.4), Mystic (Lv.4)
+|_ Black Mage / Wizard:					Chemist (Lv.2)
+  |_ Time Mage:							Black Mage (Lv.3)
+    |_ Summoner:						Time Mage (Lv.3)
+      |_ Bard (Male):					Summoner (Lv.5), Orator (Lv.5)
+        |_ Mime:						Squire (Lv.8), Chemist (Lv.8), Geomancer (Lv.5), Dragoon (Lv.5), Orator (Lv.5), Summoner (Lv.5)
+          |_ Dark Knight:				20 kills, Knight (mastered), Black Mage (mastered), Dragoon (Lv.8), Samurai (Lv.8), Ninja (Lv.8), Geomancer (Lv.8)
+          |_ Onion Knight:				Squire (Lv.6), Chemist (Lv.6)
+
 --]]
 local Job = require 'job'
 local applyNamedFields = require 'util'.applyNamedFields

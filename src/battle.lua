@@ -1236,10 +1236,11 @@ Battle.entGetPotentialActions = |:,ent|do
 	-- add the ent's secondary
 	for _,skillField in ipairs(BattleEnt.skillFields) do
 		local skill = ent[skillField]
-		if skill then
-			if skill.performSkill then
-				usableSkills:insertUnique(skill)
-			end
+		if skill
+		and skill.type == 'active'	-- yeah this?
+		and skill.performSkill
+		then
+			usableSkills:insertUnique(skill)
 		end
 	end
 
