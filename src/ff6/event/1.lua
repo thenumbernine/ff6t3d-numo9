@@ -20,4 +20,43 @@ map1_touch4=||do	-- worldScript
 	end
 end
 
+-- like map0, this is not the default start function
+-- instead I copied it from WorldMod
+map1_start=||do
+	for _,info in ipairs{
+        {	-- show figaro castle in figaro desert
+			mapFlag=0x106,
+			x=81, y=84,
+			w=2, h=2,
+			data={
+				0x57,0x58,
+				0x67,0x68,
+			},
+		},
+		{	-- show figaro castle near kohlingen
+			mapFlag=0x0dc,
+			x=53, y=57,
+			w=2, h=2,
+			data={
+				0x57,0x58,
+				0x67,0x68,
+			},
+		},
+		{	-- show ebot's rock
+			mapFlag=0x19a,
+			x=249, y=223,
+			w=1, h=2,
+			data={
+				0x41,
+				0x64,
+			},
+		},
+	} do
+		info.layer=1
+		if mapFlagGet(info.mapFlag) then
+			setMapLayer(info)
+		end
+	end
+end
+
 end	-- setfenv
