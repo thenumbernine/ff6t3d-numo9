@@ -149,8 +149,8 @@ Window.update = |:|do
 		local sx, sy = getScreenSize()
 		local x = mx / sx * ui.size.x * 8
 		local y = my / sy * ui.size.y * 8
-		if (self.pos.x + 1) * 8 <= x and x < (self.pos.x + self.size.x - 1) * 8
-		and (self.pos.y + 1) * 8 <= y and y < (self.pos.y + self.size.y - 1) * 8
+		if self.pos.x * 8 <= x and x < (self.pos.x + self.size.x - 1) * 8
+		and self.pos.y * 8 <= y and y < (self.pos.y + self.size.y - 1) * 8
 		then
 			-- already +1 since border offsets by 1
 			local lineIndex = math.floor(y / 8 - self.pos.y)
