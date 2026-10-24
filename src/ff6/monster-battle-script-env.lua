@@ -252,38 +252,20 @@ doAttack = |attackIndex|do
 	-- TODO battle:aiBehavior_moveToAndAttackTargets(getTargetIter(nextAttackTargets))
 
 	local performSkill = |tile, enemy|do
-		if attackIndex == 238 then	-- spell.name == 'Battle'
-			local skills = require 'skills'
-			battle:performSkill{
-				ent = ent,
-				skill = skills.Fight,
-				tile = tile,
-			}
-		elseif attackIndex == 239 then	-- spell.name == 'Special'
-			-- TODO elseif it's 239 <-> "Special" then ...
-			--  use the ent's .specialAttack (and .specialAttackName)
-			--  ff6.lua has a list of what the modifiers do
-			local skills = require 'skills'
-			battle:performSkill{
-				ent = ent,
-				skill = skills.Fight,
-				tile = tile,
-			}
-		else
-			if ctx()!.call == 'react' then
+		if ctx()!.call == 'react' then
 -- TODO what about spell targetting...
 -- especially Escape / targets-self spells ...
-				-- if it's a counter-attack then run immediatly
-				battle:castSpellNow{
-					caster = ent,
-					spell = spell,
-					tile = tile,			-- TODO only if in range
-					--target = attacker,	-- TODO only if in range
-				}
-			else
-				-- if it's an action then run after charge-time
-				battle:castSpell(ent, tile, spell)
-			end
+			-- if it's a counter-attack then run immediatly
+			battle:castSpellNow{
+				caster = ent,
+				spell = spell,
+				tile = tile,			-- TODO only if in range
+				--target = attacker,	-- TODO only if in range
+			}
+		else
+			-- if it's an action then run after charge-time
+			local skills = require 'skills'
+			battle:castSpell(ent, tile, spell, skills.Magic)
 		end
 		ent.acted = true
 	end
@@ -402,7 +384,7 @@ only used in ff6 script with:
 --]]
 wasTargetedWithSpell=|...|do
 	if not wasTargeted() then return end
-	--if ctx().skillName ~= 'Spell' then return end	-- "Magic"? "X-Magic"?
+	--if ctx().skillName ~= 'Magic' then return end	-- "Magic"? "X-Magic"?
 	local spell = ctx().spell
 	if not spell then return end
 	local spells = require 'spells'
@@ -696,6 +678,14 @@ print('setVis', visible, 'on', targetEnt)
 			targetEnt:removeAttribute'RemovedFromBattle'
 		end
 print('setVis target attrs:', table.unpack(table.mapi(targetEnt.attributes, |v| v.name)))
+	end
+end
+
+-- TODO just use setVis?
+makeInvisible=|target|do
+	for target in getTargetIter(target) do
+		-- is .hidden the same as the invisibility spell?
+		target.hidden = true
 	end
 end
 

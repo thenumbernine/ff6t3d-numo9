@@ -1378,10 +1378,32 @@ Battle.clientiter = |:| do
 	end)
 end
 
+Battle.castSpellHandleFightOrSpecial = |:,args|do
+	-- if the spell is fight then do fight ...
+	if args.spell == spells.Battle
+	or args.spell == spells.Special
+	then
+		-- TODO elseif it's 239 <-> "Special" then ...
+		--  use the ent's .specialAttack (and .specialAttackName)
+		--  ff6.lua has a list of what the modifiers do
+		args = table.union({}, args)
+
+		-- TODO ... ent vs caster
+		args.ent = args.caster
+		args.caster = nil
+
+		if args.skill == skills.Magic then args.skill = skills.Fight end
+		self:performSkill(args)
+		return true
+	end
+end
+
 -- no charge-timer, but still costs mp to use spell
 -- (called by players and monster-battle-script)
 Battle.castSpellNow = |:,args|do
-	local caster = args!.caster
+	if self:castSpellHandleFightOrSpecial(args) then return end
+
+	local caster = args!.caster	-- TODO rename to .ent for consistency with performSkill ?
 	local spell = args!.spell
 	local tile = args.tile
 	local targetEnt = args.target
@@ -1390,16 +1412,22 @@ Battle.castSpellNow = |:,args|do
 	caster:runAnim'waitForCast'
 	caster:runAnim'cast'
 
-	-- pay for spell
-	local cost = caster:modifySpellCost(spell.cost)
+	if args.skill == skills.Sketch
+	or args.skill == skills.Rage
+	then
+		-- no need to pay
+	else
+		-- pay for spell
+		local cost = caster:modifySpellCost(spell.cost)
 --print('Battle.castSpellNow spell cost',cost)
-	if cost > 0 then
-		-- i.e. drain mp before the spell goes off
-		if caster.mp < cost then
-			self:tellAllClients'Not enough MP!'
-			return
+		if cost > 0 then
+			-- i.e. drain mp before the spell goes off
+			if caster.mp < cost then
+				self:tellAllClients'Not enough MP!'
+				return
+			end
+			caster.mp -= cost
 		end
-		caster.mp -= cost
 	end
 
 	local targetPos
@@ -1493,7 +1521,7 @@ Battle.castSpellNow = |:,args|do
 	-- run any AI counters
 	-- same as attackTile for physical attacks...
 	self:handleAIReact{
-		skillName = 'Spell',	-- since sending the skill could be any of many for a spell... hmm
+		skillName = args.skill?.name or 'Magic',	-- since sending the skill could be any of many for a spell... hmm
 		spell = spell,
 		attacker = caster,
 		hitEnts = hitEnts,
@@ -1502,7 +1530,14 @@ Battle.castSpellNow = |:,args|do
 end
 
 -- cast spell, including charge-action delay (so it overwrites any previous charge-action)
-Battle.castSpell = |:, caster, tile, spell|do
+Battle.castSpell = |:, caster, tile, spell, skill|do
+	if self:castSpellHandleFightOrSpecial{
+		ent = caster,
+		tile = tile,
+		spell = spell,
+		skill = skill,
+	} then return end
+
 	local Client = require 'client'
 --print('Battle.castSpell')
 	local entsOnTile = self:entsOnTiles{tile}

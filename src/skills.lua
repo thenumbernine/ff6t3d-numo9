@@ -59,7 +59,7 @@ local createSpellSkill = |actionName, jobName, spellIndexes| {
 	getAreaGenerator = |:, args| args.subskill.spell:getAreaGenerator(args),
 	getTargetRange = |:, args| args.subskill.spell:getTargetRange(args),
 	getTargetArea = |:, args| args.subskill.spell:getTargetArea(args),
-	performSkill = |:, args| args.battle:castSpell(args.ent, args.tile, args.subskill.spell),
+	performSkill = |:, args| args.battle:castSpell(args.ent, args.tile, args.subskill.spell, args.skill),
 }
 
 local createJumpSkill = |name, numJumps, area| do
@@ -415,10 +415,51 @@ local skills = table{
 		end,
 	},
 
+	{
+		name='Sketch',
+		type='active',
+		range = {3, 99},
+		performSkill = |:, args|do
+			-- 1) do sketch battle-anim
+			-- 2) lookup monster sketch spells
+			local target = self:getTargetedEnts(args)[1]
+			if not target then return end
+			-- 3) do one of them on the monster
+			-- 4) make sure the ai react's skillName is "Sketch" and not "Magic"
+			if not target.sketches then return end
+			local spell = table.pickRandom(target.sketches)
+
+			-- TODO run fight vs special vs spell ...
+			args.battle:castSpellNow{
+				caster = args.ent,
+				spell = spell,
+				target = target,
+				skill = self,
+			}
+		end,
+	},
+
+	{
+		name = 'Rage',
+		type = 'active',
+		range = {3, 99},
+		performSkill = |:, args|do
+			local target = self:getTargetedEnts(args)[1]
+			if not target then return end
+			if not target.sketches then return end
+			local spell = table.pickRandom(target.rages)
+
+			args.battle:castSpellNow{
+				caster = args.ent,
+				spell = spell,
+				target = target,
+				skill = self,
+			}
+		end,
+	},
+
 -- TODO:
-	{name='Sketch', type='active'},
 	{name='Control', type='active'},
-	{name='Rage', type='active'},
 	{name='Mimic', type='active'},
 	{name='Defend', type='active'},
 	{name='X Magic', type='active'},

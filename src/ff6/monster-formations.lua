@@ -1231,192 +1231,229 @@ M.formations = {
 }
 
 M.battleChars = {
+	-- 0
 	{valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		nil,
 		nil,
 		nil,
 		nil,
 	}},
+	-- 1
 	{valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, song=7, chars={
 		{character=3, enemy=1, graphics=3, monster=382, pos={40, 48}},
 		nil,
 		nil,
 		nil,
 	}},
+	-- 2
 	{hideName=1, hideParty=1, background=25, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=41, hidden=1, graphics=21, monster=256, pos={255, 255}},
 		{character=0, monster=366, pos={255, 255}},
 		nil,
 		nil,
 	}},
+	-- 3
 	{valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=5, hidden=1, monster=383, monsterHi=1, pos={60, 108}},
 		nil,
 		nil,
 		nil,
 	}},
+	-- 4
 	{valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=41, enemy=1, graphics=21, monster=367, pos={32, 48}},
 		nil,
 		nil,
 		nil,
 	}},
+	-- 5
 	{valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=2, graphics=2, monster=368, pos={80, 48}},
 		nil,
 		nil,
 		nil,
 	}},
+	-- 6
 	{valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=2, graphics=2, monster=368, pos={80, 48}},
 		nil,
 		nil,
 		nil,
 	}},
+	-- 7
 	{valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		nil,
 		nil,
 		nil,
 		nil,
 	}},
+	-- 8
 	{valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=42, enemy=1, graphics=21, monster=367, pos={32, 44}},
 		nil,
 		nil,
 		nil,
 	}},
+	-- 9
 	{hideParty=1, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=41, graphics=21, monster=383, monsterHi=1, pos={100, 100}},
 		{character=0, graphics=0, monster=383, monsterHi=1, pos={32, 60}},
 		nil,
 		nil,
 	}},
+	-- 10
 	{valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=11, enemy=1, hidden=1, graphics=11, monster=370, pos={48, 52}},
 		nil,
 		nil,
 		nil,
 	}},
+	-- 11
 	{hideName=1, hideParty=1, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=0, graphics=0, monster=383, monsterHi=1, pos={60, 100}},
 		{character=1, graphics=1, monster=383, monsterHi=1, pos={60, 100}},
 		{character=6, graphics=6, monster=383, monsterHi=1, pos={60, 100}},
 		nil,
 	}},
+	-- 12
 	{valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=42, enemy=1, graphics=21, monster=372, pos={100, 44}},
 		nil,
 		nil,
 		nil,
 	}},
+	-- 13
 	{valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=42, enemy=1, graphics=21, monster=383, monsterHi=1, pos={100, 48}},
 		nil,
 		nil,
 		nil,
 	}},
+	-- 14
 	{hideParty=1, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, song=31, chars={
 		{character=0, graphics=0, monster=383, monsterHi=1, pos={60, 100}},
 		{character=1, graphics=1, monster=383, monsterHi=1, pos={60, 100}},
 		{character=9, graphics=9, monster=383, monsterHi=1, pos={60, 100}},
 		nil,
 	}},
+	-- 15
 	{valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=8, hidden=1, graphics=8, monster=383, monsterHi=1, pos={255, 255}},
 		nil,
 		nil,
 		nil,
 	}},
+	-- 16
 	{hideName=1, hideParty=1, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=0, graphics=0, monster=383, monsterHi=1, pos={100, 100}},
 		nil,
 		nil,
 		nil,
 	}},
+	-- 17
 	{hideName=1, hideParty=1, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=0, graphics=21, monster=383, monsterHi=1, pos={64, 88}},
 		{character=1, graphics=14, monster=383, monsterHi=1, pos={92, 80}},
 		{character=2, graphics=14, monster=383, monsterHi=1, pos={40, 84}},
 		{character=3, graphics=14, monster=383, monsterHi=1, pos={100, 100}},
 	}},
+	-- 18
 	{hideName=1, hideParty=1, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=43, graphics=21, monster=383, monsterHi=1, pos={92, 44}},
 		nil,
 		nil,
 		nil,
 	}},
+	-- 19
 	{hideName=1, hideParty=1, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=0, graphics=21, monster=383, monsterHi=1, pos={88, 84}},
 		{character=1, graphics=22, monster=383, monsterHi=1, pos={48, 84}},
 		nil,
 		nil,
 	}},
+	-- 20
+	-- Leo vs Kefka
+	-- formation 388
+	-- which has monster 371 (unnamed but it's kefka)
+	-- and here it has graphics=21 (kefka) tied to monster 383 (unnamed but it's kefka)
+	-- ... one ofthese unknown flags is probably friendly vs enemy?
 	{valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=0, hidden=1, graphics=21, monster=383, monsterHi=1, pos={60, 100}},
 		nil,
 		nil,
 		nil,
 	}},
+	-- 21
 	{hideParty=1, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		{character=41, graphics=21, monster=383, monsterHi=1, pos={255, 255}},
 		nil,
 		nil,
 		nil,
 	}},
+	-- 22
 	{valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		nil,
 		nil,
 		nil,
 		nil,
 	}},
+	-- 23
 	{valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		nil,
 		nil,
 		nil,
 		nil,
 	}},
+	-- 24
 	{hideName=1, unknown_0_1=1, unknown_0_2=1, unknown_0_3=1, unknown_0_4=1, unknown_0_5=1, unknown_0_6=1, hideParty=1, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		nil,
 		nil,
 		nil,
 		nil,
 	}},
+	-- 25
 	{hideName=1, unknown_0_1=1, unknown_0_2=1, unknown_0_3=1, unknown_0_4=1, unknown_0_5=1, unknown_0_6=1, hideParty=1, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		nil,
 		nil,
 		nil,
 		nil,
 	}},
+	-- 26
 	{hideName=1, unknown_0_1=1, unknown_0_2=1, unknown_0_3=1, unknown_0_4=1, unknown_0_5=1, unknown_0_6=1, hideParty=1, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		nil,
 		nil,
 		nil,
 		nil,
 	}},
+	-- 27
 	{hideName=1, unknown_0_1=1, unknown_0_2=1, unknown_0_3=1, unknown_0_4=1, unknown_0_5=1, unknown_0_6=1, hideParty=1, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		nil,
 		nil,
 		nil,
 		nil,
 	}},
+	-- 28
 	{hideName=1, unknown_0_1=1, unknown_0_2=1, unknown_0_3=1, unknown_0_4=1, unknown_0_5=1, unknown_0_6=1, hideParty=1, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		nil,
 		nil,
 		nil,
 		nil,
 	}},
+	-- 29
 	{hideName=1, unknown_0_1=1, unknown_0_2=1, unknown_0_3=1, unknown_0_4=1, unknown_0_5=1, unknown_0_6=1, hideParty=1, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		nil,
 		nil,
 		nil,
 		nil,
 	}},
+	-- 30
 	{hideName=1, unknown_0_1=1, unknown_0_2=1, unknown_0_3=1, unknown_0_4=1, unknown_0_5=1, unknown_0_6=1, hideParty=1, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		nil,
 		nil,
 		nil,
 		nil,
 	}},
+	-- 31
 	{hideName=1, unknown_0_1=1, unknown_0_2=1, unknown_0_3=1, unknown_0_4=1, unknown_0_5=1, unknown_0_6=1, hideParty=1, valid1=1, valid2=1, valid3=1, valid4=1, valid5=1, valid6=1, unknown_2_6=1, unknown_2_7=1, chars={
 		nil,
 		nil,

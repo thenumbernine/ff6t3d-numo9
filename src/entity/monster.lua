@@ -48,6 +48,9 @@ Monster.init=|:, args, ...|do
 	self.commonReceive = args.commonReceive
 	self.rareReceive = args.rareReceive
 	self.gold = args.gold
+
+	self.sketches = args.sketches
+	self.rages = args.rages
 end
 
 Monster.setDead = |:,dead, ...|do

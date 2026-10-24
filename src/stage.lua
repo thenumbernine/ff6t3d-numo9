@@ -1075,6 +1075,7 @@ Stage.battleAgainstFormation = |client, formationIndex, isVeldt|do
 						-- or always use charStats' name?
 						if s.name == '' and charStats?.name then s.name = charStats.name end
 						s.formationPlace = i-1
+						s.hidden = battleChar.hidden ~= 0
 						if battleChar.graphics then
 							s.anim = anims[1+battleChar.graphics]
 							if s.anim then
