@@ -625,7 +625,11 @@ assert.eq(self.armies[i], army)
 --print('writing', addr-persistBlobAddr, name, i, item?.name)
 			pushword(i, name)
 		end
-
+		local pushskill = |skill, name|do
+			local i = (table.findi(skills, skill) or 0) - 1
+			-- max skills 64k
+			pushword(i, name)
+		end
 
 		local gameState = require 'ff6.gamestate'	-- hmm ... this and multiplayer?
 		local eventEnv = require 'ff6.event-env'
@@ -701,9 +705,7 @@ print('!!! how did you get so many units in your team? !!! only saving '..Client
 			pushword(jobIndex, 'job')
 			-- skills
 			for _,field in ipairs(BattleEnt.skillFields) do
-				local j = (table.findi(skills, ent[field]) or 0) - 1
-				-- max skills 64k
-				pushword(j, field)
+				pushskill(ent[field], field)
 			end
 
 			local stage = ent.stage

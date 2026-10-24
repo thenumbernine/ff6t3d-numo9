@@ -103,6 +103,8 @@ local skills = table{
 		type = 'active',
 		range = {1,3},
 		performSkill = |:, args| do
+			-- TODO lookup weapon-props (need to extract weaponProps bin)
+			-- and then the battle-anim associated with which hand is equipped
 			args.battle:attackTile(args.ent, args.tile)
 		end,
 	},

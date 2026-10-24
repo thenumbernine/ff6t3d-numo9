@@ -253,6 +253,7 @@ BattleEnt.init = |:,args|do
 	self:setJob(self.job)	-- calls checkEquip which will want a .client assigned
 
 	for _,field in ipairs(self.skillFields) do
+		local skill = args[field]
 		self[field] = skill and assert.is(skill, Skill) or nil
 	end
 
