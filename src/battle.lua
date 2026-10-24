@@ -1310,6 +1310,7 @@ Battle.attackTile = |:,attacker, tile|do
 
 	self:handleAIReact{
 		--spell = spells.Battle, -- maybe? not needed by script tho.
+		skill = skills.Fight,
 		skillName = 'Fight',
 		attacker = attacker,
 		hitEnts = hitEnts,
@@ -1380,6 +1381,7 @@ end
 
 Battle.castSpellHandleFightOrSpecial = |:,args|do
 	-- if the spell is fight then do fight ...
+	local spells = require 'spells'
 	if args.spell == spells.Battle
 	or args.spell == spells.Special
 	then
@@ -1521,6 +1523,7 @@ Battle.castSpellNow = |:,args|do
 	-- run any AI counters
 	-- same as attackTile for physical attacks...
 	self:handleAIReact{
+		--skill = skills.Magic,	--tehre is no "Magic" skill ... just dif kinds of "Magic" .... BlackMagic WhiteMagic BlueMagic etc
 		skillName = args.skill?.name or 'Magic',	-- since sending the skill could be any of many for a spell... hmm
 		spell = spell,
 		attacker = caster,
@@ -1532,7 +1535,7 @@ end
 -- cast spell, including charge-action delay (so it overwrites any previous charge-action)
 Battle.castSpell = |:, caster, tile, spell, skill|do
 	if self:castSpellHandleFightOrSpecial{
-		ent = caster,
+		caster = caster,
 		tile = tile,
 		spell = spell,
 		skill = skill,
