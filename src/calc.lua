@@ -411,7 +411,7 @@ print('Calc: dmg',dmg)
 				and not (spell and spell.noPenaltyForMultiple)
 				then
 					dmg = math.floor(dmg / 2)
-print('Calc: multiple targets',dmg)
+print('Calc: multiple targets', dmg)
 				end
 
 				--[[
@@ -466,7 +466,7 @@ print('Calc: defender morphed',dmg)
 			end
 
 			if not healing and not (attackerIsMonster or defenderIsMonster) then dmg = math.floor(dmg / 2) end
-print('Calc: character hits character',dmg)
+print('Calc: character hits character', dmg)
 
 			if not attackIsMagic
 			and not undefendable

@@ -56,18 +56,19 @@ for i=0,game.numMonsters-1 do
 
 			local desc = game.monsterSpecialAttackDescs[1+value]
 			if desc then
-				local dmgMul = desc:match'(.*)x damage'
+				local damageMult = desc:match'(.*)x damage'
 				local inflicts = desc:match'inflict (.*)'
 				if inflicts then
-					specialAttack.attributesGiven = inflicts
-				elseif dmgMul then
-					specialAttack.damageMult = dmgMul
+					specialAttack.attributes = {inflicts}
+				elseif damageMult then
+					specialAttack.damageMult = assert(tonumber(damageMult))
 				elseif desc == 'drain HP' then
-					specialAttack.drainsHP = true
+					specialAttack.drains = true
 				elseif desc == 'drain MP' then
-					specialAttack.drainsMP = true
+					specialAttack.drains = true
+					specialAttack.affectsMP = true
 				elseif desc == 'remove reflect' then
-					specialAttack.attributesRemoved = 'Reflect'
+					specialAttack.attributesRemoved = {'Reflect'}
 				elseif desc == 'skull dragon' then
 					specialAttack.skullDragon = true
 				else
@@ -85,14 +86,14 @@ for i=0,game.numMonsters-1 do
 			end
 
 			if monster.specialAttackDealsNoDamage ~= 0 then
-				specialAttack.dealsNoDamage = true
+				specialAttack.noDamage = true
 			end
 			if monster.specialAttackCantMiss ~= 0 then
-				specialAttack.cantMiss = true
+				specialAttack.hitChance = true	-- aka 100%
 			end
 
 			specialAttack.name = tostring(game.monsterAttackNames[i])
-			fprint('\t\t'..'specialAttack = '..tolua(specialAttack)..',')
+			fprint('\t\t'..'specialAttack = '..tolua(specialAttack, {indent=false})..',')
 
 		elseif fieldname == 'specialAttackDealsNoDamage'
 		or fieldname == 'specialAttackCantMiss'
