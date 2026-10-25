@@ -83,9 +83,11 @@ return |stageArgs|do
 						ent.onAct = |:, ...| stageEnv.npcAct(npcID, self, ...)
 					elseif npcIndex then
 						-- new onAct method
-						local map = require('ff6.event.'..mapIndex)
-						if type(map) == 'table' then
-							local npcCB = map.npc[npcIndex]
+						local has, mapFuncs = pcall(require, 'ff6.event.'..mapIndex)
+						if has
+						and type(mapFuncs) == 'table'
+						then
+							local npcCB = mapFuncs.npc[npcIndex]
 							if npcCB then
 								ent.onAct = |:, ...| stageEnv.npcAct(npcCB, self, ...)
 							end
@@ -117,8 +119,18 @@ return |stageArgs|do
 					elseif so.touchIndex then
 						local touchIndex = so.touchIndex
 						so.touchIndex = nil
-						local mapFuncs = require('ff6.event.'..mapIndex)
-						so.onPlayerTouch = |...| stageEnv.mapTouch(mapFuncs.touch[touchIndex], ...)
+
+						local events = require 'ff6.events'
+						local touchCB = events['map'..mapIndex..'_touch'..touchIndex]
+						if not touchCB then
+							local has, mapFuncs = pcall(require, 'ff6.event.'..mapIndex)
+							if has and type(mapFuncs) == 'table' then
+								touchCB = mapFuncs.touch![touchIndex]
+							end
+						end
+						if touchCB then
+							so.onPlayerTouch = |...| stageEnv.mapTouch(touchCB, ...)
+						end
 					end
 
 					doors:insert(TouchTrigger(so))
@@ -181,13 +193,13 @@ return |stageArgs|do
 
 		stageArgs:insert(stageArg)
 
-		local has, map = pcall(require, 'ff6.event.'..mapIndex)
+		local has, mapFuncs = pcall(require, 'ff6.event.'..mapIndex)
 		if has
-		and map
-		and type(map) == 'table'
-		and map.start
+		and mapFuncs
+		and type(mapFuncs) == 'table'
+		and mapFuncs.start
 		then
-			events['map'..mapIndex..'_start'] = map.start
+			events['map'..mapIndex..'_start'] = mapFuncs.start
 		end
 	end
 end
