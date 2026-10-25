@@ -10,10 +10,12 @@ and this works smoothly for generated levels loading into generated event/touch 
 but it gets messy when remapping all internal calls to common functions.
 so to smooth that over, I'll just put it in one env
 --]]
-local env = setmetatable({}, {__index=require 'ff6.event-env'})
 
+local env = require 'ff6.events-env'
+
+-- for now merge common into events fenv
 -- includes GameOver which loads map 5
-require 'ff6.event.common'(env)
+table.union(env, require 'ff6.event.common')
 
 -- this has the playback of maps 23, 20, 244, 18, 19
 require 'ff6.event.start'(env)
@@ -59,7 +61,7 @@ require 'ff6.event.244'(env)	-- Vector: Upper Castle Exterior
 require 'ff6.event.250'(env)	-- Vector: Castle Interior
 
 -- World Map, Narshe to Figaro Castle:
-require 'ff6.event.0'(env)		-- World of Balance
+--require 'ff6.event.0'(env)		-- World of Balance
 -- (no scripts) require 'ff6.event.14'(env)	-- Chocobo Stable: Exterior (WoB)
 require 'ff6.event.15'(env)		-- Chocobo Stable: Interior
 
@@ -129,7 +131,7 @@ require 'ff6.event.113'(env)	-- Lete River: Exterior
 require 'ff6.event.114'(env)	-- Lete River: Caves
 
 -- 3-split choose-your-adventure...
-require 'ff6.event.9'(env)		-- Blank Map (3 Scenarios)
+--require 'ff6.event.9'(env)		-- Blank Map (3 Scenarios)
 
 -- locke's scenerio:
 require 'ff6.event.69'(env)		-- Cave to South Figaro (Locke/Celes)
@@ -234,7 +236,7 @@ require 'ff6.event.209'(env)	-- Jidoor: Owzer's House
 -- maybe this goes further down ...
 require 'ff6.event.floating-continent'(env)	-- place before map 10
 require 'ff6.event.airship'(env)	-- place before map 3, 6
-require 'ff6.event.3'(env)		-- Empty
+--require 'ff6.event.3'(env)		-- Empty
 
 -- zozo
 require 'ff6.event.221'(env)	-- Zozo: Exterior
@@ -267,10 +269,10 @@ require 'ff6.event.238'(env)	-- Opera House: Backstage (During Opera)
 -- (no scripts) require 'ff6.event.239'(env)	-- Opera House: Stage (Lights Out)
 
 -- blackjack
-require 'ff6.event.6'(env)		-- Blackjack: Exterior
-require 'ff6.event.7'(env)		-- Blackjack: Interior
-require 'ff6.event.8'(env)		-- Blackjack: Parlor
-require 'ff6.event.10'(env)		-- Blackjack: Exterior (Cutscenes)
+--require 'ff6.event.6'(env)		-- Blackjack: Exterior
+--require 'ff6.event.7'(env)		-- Blackjack: Interior
+--require 'ff6.event.8'(env)		-- Blackjack: Parlor
+--require 'ff6.event.10'(env)		-- Blackjack: Exterior (Cutscenes)
 -- (no scripts) require 'ff6.event.13'(env)		-- Blackjack: Exterior (Breaking Apart)
 
 -- vector
@@ -377,7 +379,7 @@ require 'ff6.event.400'(env)	-- Solitary Island: Beach (Raft)
 -- (no scripts) require 'ff6.event.403'(env)	-- Solitary Island: Beach
 
 -- world of ruin
-require 'ff6.event.1'(env)		-- World of Ruin
+--require 'ff6.event.1'(env)		-- World of Ruin
 -- (no scripts) require 'ff6.event.16'(env)		-- Chocobo Stable: Exterior (WoR)
 require 'ff6.event.324'(env)	-- Albrook: Exterior (WoR)
 
@@ -402,7 +404,7 @@ require 'ff6.event.64'(env)		-- Figaro Castle: Engine Room
 -- (no scripts) require 'ff6.event.66'(env)		-- Figaro Castle: Basement Treasure Room
 
 -- daryl
-require 'ff6.event.189'(env)	-- Kohlingen: Exterior (WoR)
+--require 'ff6.event.189'(env)	-- Kohlingen: Exterior (WoR)
 require 'ff6.event.daryls-tomb'(env)
 require 'ff6.event.297'(env)	-- Daryl's Tomb: Entrance
 -- (no scripts) require 'ff6.event.298'(env)	-- Daryl's Tomb: First Room
@@ -410,8 +412,8 @@ require 'ff6.event.299'(env)	-- Daryl's Tomb: Upstairs
 require 'ff6.event.300'(env)	-- Daryl's Tomb: Downstairs
 require 'ff6.event.301'(env)	-- Daryl's Tomb: Stairway
 -- (no scripts) require 'ff6.event.214'(env)	-- Mt. Zozo: Bridge (Setzer/Daryl Flashback)
-require 'ff6.event.11'(env)		-- Falcon: Exterior
-require 'ff6.event.12'(env)		-- Falcon: Interior
+--require 'ff6.event.11'(env)		-- Falcon: Exterior
+--require 'ff6.event.12'(env)		-- Falcon: Interior
 require 'ff6.event.17'(env)		-- Falcon: Exterior (Cutscenes)
 -- (no scripts) require 'ff6.event.215'(env)	-- Blank (Falcon Flying Off)
 

@@ -1,12 +1,15 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map6_ ----------------
 -- Blackjack: Exterior
 
-map6_touch0 = assert(_0af532)
+map.touch[0] = assert(_0af532)
 
-map6_npc1 = assert(BlackjackManual)
+map.npc[1] = assert(BlackjackManual)
 
-map6_start=||do
+map.start=||do
 	if mapFlagGet(582) then
 		playSong(53)
 
@@ -50,4 +53,4 @@ map6_start=||do
 	end
 end
 
-end	-- setfenv
+return map

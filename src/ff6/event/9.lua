@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map9_ ----------------
 -- Blank Map (3 Scenarios)
 
-map9_touch0 = assert(SavePoint)
+map.touch[0] = require 'ff6.event.common'!.SavePoint
 
 -- map9 only
 local _0aadd5=||do
@@ -23,14 +26,14 @@ local _0aade5=||do
 end
 
 -- map9 only
-_0aadc9=||do
+local _0aadc9=||do
 	if not mapFlagGet(809) then return end
 	objSetVisible(16, false)
 	objSetVisible(49, false)
 	sortObjects()
 end
 
-map9_npc0=||do
+map.npc[0]=||do
 	setParentMap{mapIndex=0, dir=1, pos={85, 112}}
 	mapFlagSet(771, false)
 	mapFlagSet(889, false)
@@ -118,11 +121,11 @@ map9_npc0=||do
 	setUserControl(true)
 end
 
-map9_start=||do
+map.start=||do
 	playSong(0)
 end
 
-map9_npc2=map9_npc3:=map9_npc4:=||do
+map.npc[2]=map.npc[3]:=map.npc[4]:=||do
 	objSetVisible(21, false)
 	_0aadc9()
 	_0aade5()
@@ -242,7 +245,8 @@ map9_npc2=map9_npc3:=map9_npc4:=||do
 	setMap{mapIndex=0, dir=3, pos={0x5d, 0x29}}
 	endScript()
 end
-map9_npc1=||do
+
+map.npc[1]=||do
 	objSetVisible(21, false)
 	_0aadc9()
 	_0aadd5()
@@ -273,4 +277,4 @@ map9_npc1=||do
 	endScript()
 end
 
-end	-- setfenv
+return map

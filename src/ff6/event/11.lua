@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map11_ ----------------
 -- Falcon: Exterior
 
-map11_start=||do
+map.start=||do
 	mapFlagSet(904, false)
 	mapFlagSet(905, false)
 	mapFlagSet(907, false)
@@ -104,6 +107,6 @@ map11_start=||do
 	end
 end
 
-map11_touch0=assert(_0af532)
+map.touch[0]=assert(_0af532)
 
-end	-- setfenv
+return map

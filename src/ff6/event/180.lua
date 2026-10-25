@@ -2,7 +2,7 @@ return |env|do setfenv(1, env)
 ---------------- map180_ ----------------
 -- Mt. Zozo: Cyan's Cave
 
-map180_npc8 = assert(map189_npc0)
+map180_npc8 = require 'ff6.event.189'.npc![0]
 
 map180_npc0=map180_npc1:=map180_npc2:=map180_npc3:=map180_npc4:=map180_npc5:=map180_npc6:= assert(map196_npc3)
 

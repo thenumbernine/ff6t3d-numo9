@@ -1,17 +1,20 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local M = {}
 ---------------- Generic ----------------
 
 --_0a5eb3
-Return=||do end
+M.Return=||do end
 
 --_a5eb4
 -- not sure how this differs from a typical 'return'...
-ReturnWorld=||do
+M.ReturnWorld=||do
 	endScript()
 end
 
 -- called by map71_npc1 (cave to South Figaro) & map101_npc1 (Mt. Kolts)
-_0a8482=||do
+M._0a8482=||do
 	dialog"Scum!\nYou're Returners!"
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -52,7 +55,7 @@ sets 416 if you have 1
 
 called by blackjack, map6, map55, etc...
 --]]
-_0ac5c1=||do
+M._0ac5c1=||do
 	mapFlagSet(292, false)
 	mapFlagSet(293, false)
 	mapFlagSet(294, false)
@@ -104,7 +107,7 @@ end
 
 -- also called by lots
 -- (wonder why it is out of order...)
-_0ac770=||do
+M._0ac770=||do
 	charSwitch{
 		{0, ||partySetChars(0)},
 		{1, ||partySetChars(1)},
@@ -135,7 +138,7 @@ This means a subsequent charSwitch() indexes imply...
 ...instead of the typcial TERRA->UMARO
 --]]
 --_0aca64:
-SetCharFlagForDir=||do
+M.SetCharFlagForDir=||do
 	for i=0,3 do
 		mapFlagSet(mapFlagIndex.charSwitchFlags+i, mapFlagGet(mapFlagIndex.partyDir+i))
 	end
@@ -144,11 +147,11 @@ end
 -- set party to the character whose flag is set
 -- I guess this is proof charSwitch is just one and not all
 --_0ac6ac:
-SetPartyForCharFlag=||do
+M.SetPartyForCharFlag=||do
 	setCharSwitchFlags(0xde)
 	for i=0,13 do
 		if mapFlagGet(mapFlagIndex.charSwitchFlags + i) then
-			UpdateAndShowParty()
+			M.UpdateAndShowParty()
 			partySetChars(i)
 			return
 		end
@@ -156,7 +159,7 @@ SetPartyForCharFlag=||do
 end
 
 --_0ac766:
-UpdateAndShowParty=||do
+M.UpdateAndShowParty=||do
 	updateParty()
 	objSetVisible(49, true)
 	objSetVisible(50, true)
@@ -165,7 +168,7 @@ UpdateAndShowParty=||do
 end
 
 -- called by map58, map209, etc...
-_0ac7fe=||do
+M._0ac7fe=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 19, false)
 	end}
@@ -175,8 +178,8 @@ _0ac7fe=||do
 end
 
 --_0aca8d
-MoveToFaceUpAtNPC=||do
-	SetCharFlagForDir()
+M.MoveToFaceUpAtNPC=||do
+	M.SetCharFlagForDir()
 	charSwitch{
 		{2, ||do	-- facing down
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -204,8 +207,8 @@ MoveToFaceUpAtNPC=||do
 end
 
 -- "MoveToFaceDownAtNPC"
-_0acab3=||do
-	SetCharFlagForDir()
+M._0acab3=||do
+	M.SetCharFlagForDir()
 	charSwitch{
 		{0, ||do	-- facing up
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -233,8 +236,8 @@ _0acab3=||do
 end
 
 -- "MoveToFaceRightAtNPC"
-_0acad9=||do
-	SetCharFlagForDir()
+M._0acad9=||do
+	M.SetCharFlagForDir()
 	charSwitch{
 		{2, ||do	-- facing down
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -263,8 +266,8 @@ end
 
 -- called from map226 (Zozo Ramuh's Room), map219 (Esper World), map317 (Cyan's Dream: 3 Stooges)
 -- "MoveToFaceLeftAtNPC"
-_0acaff=||do
-	SetCharFlagForDir()
+M._0acaff=||do
+	M.SetCharFlagForDir()
 	charSwitch{
 		{2, ||do	-- facing down
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -293,8 +296,8 @@ end
 
 -- common function? called from banquet and others
 -- "Set Party To Leader" ?
-_0acb25=||do
-	_0ac5c1()
+M._0acb25=||do
+	M._0ac5c1()
 	if not mapFlagGet(419) then return end
 	setCharSwitchFlags(0xde)
 	charSwitch{
@@ -316,7 +319,7 @@ _0acb25=||do
 end
 
 --_0acb95:
-PartyHideAllExceptLeaderAndGiveUserControl=||do
+M.PartyHideAllExceptLeaderAndGiveUserControl=||do
 	objSetVisible(50, false)
 	objSetVisible(51, false)
 	objSetVisible(52, false)
@@ -332,16 +335,16 @@ called from:
  _0af579 (map6, map11, FloatingIslandCinematic=map3_touch1 ...)
  _0af59d
 --]]
-_0acb9f=||do
-	_0acbaf()
+M._0acb9f=||do
+	M._0acbaf()
 	openSelectPartyMenu(1, 0, true)
 	partySetActive(1)
-	_0acca4()
+	M._0acca4()
 	setUserControl(true)
 end
 
 -- RestorePartyHP
-_0acbaf=||do
+M._0acbaf=||do
 	for i=0,15 do
 		deleteObj(i)
 	end
@@ -361,7 +364,7 @@ _0acbaf=||do
 end
 
 -- delete all inactive party members
-_0acca4=||do
+M._0acca4=||do
 	setCharSwitchFlags(0xe3)
 
 	-- 0-13 with 10 moved to last
@@ -375,15 +378,15 @@ _0acca4=||do
 end
 
 --_0acd31
-InnNoDream=||do
-	InnFadeOut()
+M.InnNoDream=||do
+	M.InnFadeOut()
 	playSong(184)
-	InnFadeIn()
+	M.InnFadeIn()
 end
 
 --_0acd3c
-InnNormal=||do
-	InnFadeOut()
+M.InnNormal=||do
+	M.InnFadeOut()
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(419) and math.random() < .5 then
 		InnDream1()
@@ -398,10 +401,10 @@ InnNormal=||do
 end
 
 --_0acf67
-InnFadeOut=||do
+M.InnFadeOut=||do
 	fadeOutSong(96)
-	SetPartyForCharFlag()
-	PartySetNotSolid()
+	M.SetPartyForCharFlag()
+	M.PartySetNotSolid()
 	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -427,18 +430,18 @@ InnFadeOut=||do
 	fadeOut(8)
 	waitForFade()
 	sleep(1)
-	_0acfbd()
+	M._0acfbd()
 	mapFlagSet(460, true)
 end
 
 --_0acf96
-InnFadeIn=||do
+M.InnFadeIn=||do
 	mapFlagSet(460, false)
-	_0acf98()
+	M._0acf98()
 end
 
 -- called from map76_npc3 & InnFadeIn
-_0acf98=||do
+M._0acf98=||do
 	waitForSPC(3)
 	fadeInPrevSong(32)
 	fadeIn(8)
@@ -460,13 +463,13 @@ _0acf98=||do
 		objMoveDiag(objIndex, 4)
 	end}
 	sleep(1)
-	PartySetSolid()
-	PartyHideAllExceptLeaderAndGiveUserControl()
+	M.PartySetSolid()
+	M.PartyHideAllExceptLeaderAndGiveUserControl()
 	setScreenLocked(false)
 end
 
 -- "RestorePartyAndClearMagitek" ?
-_0acfbd=||do
+M._0acfbd=||do
 	objStatusAnd(49, 0x4008)
 	objStatusAnd(50, 0x4008)
 	objStatusAnd(51, 0x4008)
@@ -482,7 +485,7 @@ _0acfbd=||do
 end
 
 -- "RevivePartyWith1HPAndClearMagitek" ?
-_0acfe6=||do
+M._0acfe6=||do
 	objStatusAnd(49, 0x4008)
 	objStatusAnd(50, 0x4008)
 	objStatusAnd(51, 0x4008)
@@ -499,21 +502,21 @@ end
 
 -- fade background before introducing character and adding them to the party
 -- called by map23, map57, map115, map209, etc
-_0ad00f=||do
+M._0ad00f=||do
 	for i=1,31 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
 	end
 end
 
 -- called by map23, map30, map57, map30_npc1, map115_npc0, map278_npc0, _0b9aae, map156_touch12:=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=map156_touch17:=map156_touch18, etc...
-_0ad015=||do
+M._0ad015=||do
 	for i=1,31 do
 		changeBackgroundPalette{func=6, color=7, intensity=3}
 	end
 end
 
 --_0b2e2b:
-PartySetSolid=||do
+M.PartySetSolid=||do
 	objSetSolid(49, true)
 	objSetSolid(50, true)
 	objSetSolid(51, true)
@@ -521,7 +524,7 @@ PartySetSolid=||do
 end
 
 --_0b2e34:
-PartySetNotSolid=||do
+M.PartySetNotSolid=||do
 	objSetSolid(49, false)
 	objSetSolid(50, false)
 	objSetSolid(51, false)
@@ -529,7 +532,7 @@ PartySetNotSolid=||do
 end
 
 --_0ce499:
-RestoreParty=||do
+M.RestoreParty=||do
 	-- why not use objSetFullHPMP?
 	objIncHP(49, math.huge)
 	objIncHP(50, math.huge)
@@ -547,7 +550,7 @@ end
 
 -- set party invisible
 -- map8, map341
-_0b39ac=||do
+M._0b39ac=||do
 	objSetVisible(49, false)
 	objSetVisible(50, false)
 	objSetVisible(51, false)
@@ -555,7 +558,7 @@ _0b39ac=||do
 end
 
 --_0ce566:
-GameOver=||do
+M.GameOver=||do
 	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true, async=true}
 	fadeOutSong(160)
 	objSetVehicle(49, 0, false)
@@ -632,14 +635,14 @@ GameOver=||do
 end
 
 --_0a5ea9:
-PostBattle=||do
+M.PostBattle=||do
 	if not battleFlagGet(64) then
-		GameOver()
+		M.GameOver()
 	end
 end
 
 -- called by Chest_Monster, etc
-_0b0e1c=||do
+M._0b0e1c=||do
 	objScript{objIndex=50, cb=|objIndex|do
 		objScrollTo(objIndex)
 	end}
@@ -655,12 +658,12 @@ _0b0e1c=||do
 end
 
 --_0b69ff
-NotEnoughGP=||do
+M.NotEnoughGP=||do
 	dialog("……Not enough money.", {bottomOfScreen=true})
 end
 
 -- called by map117, map140, map141, map142, map155, map156, map167, map280, map351, etc...
-_0b6a37=||do
+M._0b6a37=||do
 	objScript{objIndex=50, cb=|objIndex|do
 		changeLayerPriority(0)
 	end}
@@ -676,7 +679,7 @@ _0b6a37=||do
 end
 
 -- used by map123 and a few others, might belong in imperial-camp / doma
-_0b6a09=||do
+M._0b6a09=||do
 	sleep(1/2)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -697,7 +700,7 @@ _0b6a09=||do
 	setUserControl(true)
 end
 
-_0b6a22=||do
+M._0b6a22=||do
 	objSetVisible(16, true)
 	sleep(1/4)
 	objSetVisible(16, false)
@@ -709,13 +712,13 @@ _0b6a22=||do
 end
 
 -- called by map126, map149, map153, map322, map319
-_0b6a55=||do
+M._0b6a55=||do
 	tintColors(3, 4, 119)
 	tintColors(3, 240, 255)
 end
 
 -- called by map142, map276, map375
-_0b6a9f=||do
+M._0b6a9f=||do
 	fadeIn(4)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -736,11 +739,11 @@ _0b6a9f=||do
 	objWaitFor(49)
 	sleep(3/4)
 	setScreenLocked(false)
-	_0b6a09()
+	M._0b6a09()
 end
 
 -- called by lots
-_0b6ac3=||do
+M._0b6ac3=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 27, false)
 		sleep(6/15)
@@ -750,7 +753,7 @@ _0b6ac3=||do
 end
 
 -- called by lots
-_0b6acd=||do
+M._0b6acd=||do
 	shakeScreen(251)
 	sleep(1/4)
 	playSound(187)
@@ -758,16 +761,16 @@ end
 
 -- recovery spring...
 -- used by map70_touch2, map73_touch0, map133_touch0, map133_touch5
-_0ba3ec=||do
+M._0ba3ec=||do
 	playSound(233)
 	flashScreenColor(224)
 	sleep(1/2)
-	_0acfbd()
+	M._0acfbd()
 	dialog"Recovery spring"
 end
 
 --_0c9aeb:
-SavePoint=||do
+M.SavePoint=||do
 	if mapFlagGet(mapFlagIndex.clearWhenPartySteps) then
 		return
 	elseif mapFlagGet(mapFlagIndex.somethingAboutSavePoints_307) then
@@ -790,30 +793,30 @@ SavePoint=||do
 				dialog"At Save Points you can use a “Sleeping Bag” or “Tent”, and also save a game.[CLEAR]If you should perish, you'll automatically be able to play from your last save.[CLEAR]Though any GP, treasures, etc. you found will have to be found again, your Level and Exp. data will be retained.[CLEAR]You can save a game anywhere on the world map."
 				setUserControl(true)
 			end,
-			assert(Return)
+			assert(M.Return)
 		)
 	end
 end
 
 --_0c36a6:
-MagiciteGhost=||do
+M.MagiciteGhost=||do
 	dialog"Seems you have a piece of Magicite.[CLEAR]Want to learn more about Espers?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
 			dialog"To use an Esper it must be equipped. Choose “Skills” from the menu, then select “Espers.”[CLEAR]During battle, select Magic, and press up on the Control Pad. Press the A Button to use the Esper.[CLEAR]Remember, an Esper can only be used once per battle.[CLEAR]\n[TAB 9]Learning Magic[CLEAR]Learn new spells by equipping Espers. Switch Espers to learn different sets of spells.[CLEAR]The higher the “Learning Speed” the faster a spell is learned.[CLEAR]When equipped, some Espers will raise qualities (Strength, HP, MP etc.) to their maximum limits at the next “level up.”[END]"
 		end,
-		assert(Return)
+		assert(M.Return)
 	)
 end
 
 -- hide mobliz letter
-_0c6928=||do
+M._0c6928=||do
 	if mapFlagGet(638) or mapFlagGet(648) then return end
 	mapFlagSet(638, true)	-- letter read? or maybe wait for another?
 	mapFlagSet(1620, true)	-- hide Mobliz injured soldier's letter: map 162 npc 2
 end
 
-_0cd2e4=||do
+M._0cd2e4=||do
 	dialog"Wanna know how to ride a chocobo?"
 	sleep(1/2)
 	dialog"Press the A Button, or up on the Control Pad, to go forward.\nSteer with the Control Pad.[CLEAR]Press the B Button to dismount. Careful! Once you get off, the bird'll return to its pen!"
@@ -821,7 +824,7 @@ _0cd2e4=||do
 end
 
 -- final battle only? or common?
-_0ac8e1=||do
+M._0ac8e1=||do
 	objScript{objIndex=50, cb=|objIndex|do
 		changeLayerPriority(0)
 	end}
@@ -835,13 +838,13 @@ _0ac8e1=||do
 		changeLayerPriority(0)
 	end}
 end
-_0a5dcc=||do
+M._0a5dcc=||do
 	setMapLayer{layer=1, x=6, y=0, w=3, h=7, data={188, 0, 0, 188, 0, 0, 188, 0, 0, 188, 0, 0, 188, 0, 0, 93, 172, 0, 240, 7, 171}, refresh=true}
 end
-_0a5de7=||do
+M._0a5de7=||do
 	setMapLayer{layer=1, x=7, y=6, w=4, h=5, data={188, 0, 0, 0, 188, 0, 0, 0, 93, 172, 0, 0, 240, 93, 79, 0, 240, 240, 93, 0}, refresh=true}
 end
-_0a5e01=||do
+M._0a5e01=||do
 	setMapLayer{layer=1, x=9, y=10, w=7, h=4, data={78, 0, 0, 0, 0, 0, 0, 93, 172, 0, 0, 0, 0, 0, 240, 93, 171, 171, 171, 79, 0, 240, 240, 240, 240, 240, 62, 171}, refresh=true}
 end
 
@@ -849,7 +852,7 @@ end
 -- map207_start, map208_start, map209_start
 -- _0b2b06, _0b2cb3
 -- I think lots?
-_0b2caa=||do
+M._0b2caa=||do
 	stopTimer(0)
 	stopTimer(1)
 	stopTimer(2)
@@ -857,14 +860,14 @@ _0b2caa=||do
 end
 
 -- "ClearLocalControl"
-_0b2dfa=||do
+M._0b2dfa=||do
 	for i=0,15 do
 		mapFlagSet(mapFlagIndex.localControl+i, false)
 	end
 end
 
 -- called from map238 etc etc
-_0ac807=||do
+M._0ac807=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 21, false)
 	end}
@@ -873,7 +876,7 @@ _0ac807=||do
 	end}
 end
 
-_0ac810=||do
+M._0ac810=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 21, true)
 	end}
@@ -882,13 +885,13 @@ _0ac810=||do
 	end}
 end
 
-_0ad033=||do
+M._0ad033=||do
 	flashScreenColor(224)
 	sleep(1/4)
 end
 
 -- 218, opera, etc
-_0a9d14=||do
+M._0a9d14=||do
 	createObj(19)
 	objScript{objIndex=19, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 82, 17)
@@ -910,7 +913,7 @@ _0a9d14=||do
 end
 
 -- called by 8 dragons, map30, _0c17b2, map291
-_0c9ae0=||do
+M._0c9ae0=||do
 	for i=1,20 do
 		changeBackgroundPalette{func=1, color=4, intensity=3}
 	end
@@ -921,7 +924,7 @@ end
 
 -- 8 dragons
 -- 34, 170, 232, 335, 354, 315, 408, 368
-_0c1f9f=||do
+M._0c1f9f=||do
 	eventVarCmp(eventVars[6], 8)
 	if mapFlagGet(416) then
 		dialog("[TAB 7]7 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
@@ -979,7 +982,7 @@ _0c1f9f=||do
 		playSound(134)
 		shakeScreen(246)
 		for i=1,3 do
-			_0c9ae0()
+			M._0c9ae0()
 			sleep(1/2)
 		end
 		sleep(1/2)
@@ -993,7 +996,7 @@ _0c1f9f=||do
 end
 
 -- 235 (opera house), 399 (solitary island cliff)
-_0ac8f6=||do
+M._0ac8f6=||do
 	objScript{objIndex=50, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
@@ -1009,14 +1012,14 @@ _0ac8f6=||do
 end
 
 -- "ClearAllParties"
-_0af61a=||do
+M._0af61a=||do
 	for i=0,15 do
 		charSetParty(i, 0)
 	end
 end
 
 -- used by map250 (vector) and map397 (solitary island)
-_0ac7f1=||do
+M._0ac7f1=||do
 	mapFlagSet(771, true)
 	mapFlagSet(889, true)
 	mapFlagSet(780, false)
@@ -1026,14 +1029,14 @@ _0ac7f1=||do
 end
 
 -- called by WarpAnimation, map301_npc4
-_0a0159=||do
+M._0a0159=||do
 	mapFlagSet(692, false)
 	mapFlagSet(694, false)
 end
 
 -- "fall through the floor"
 -- used by maps 281 & 282 (umaro's cave), 315 (phoenix cave)
-_0cd994=||do
+M._0cd994=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		changeLayerPriority(3)
@@ -1050,10 +1053,10 @@ end
 
 -- called by 318, 313 (phoenix cave), 334 (kefka's tower exterior),
 -- and _0c0ff6 and _0c1001: both by WarpAnimation.
-_0c2109=||do
+M._0c2109=||do
 	partySetActive(1)
 	sortObjects()
-	_0acb25()
+	M._0acb25()
 	createObj(9)
 	sortObjects()
 	charSetParty(9, 1)
@@ -1072,10 +1075,10 @@ _0c2109=||do
 	charSetParty(13, 0)
 	sortObjects()
 	updateParty()
-	_0acca4()
+	M._0acca4()
 	setMap{mapIndex=11, dir=2, pos={0x10, 0x08}, noFadeIn=true, useStartEvent=true, async=true}
 	updateParty()
-	RestoreParty()
+	M.RestoreParty()
 	mapFlagSet(462, false)
 	mapFlagSet(703, false)
 	mapFlagSet(674, false)
@@ -1088,7 +1091,7 @@ _0c2109=||do
 end
 
 -- called by WarpAnimation and _0c0f5e (called by map334)
-_0c0f7d=||do
+M._0c0f7d=||do
 	mapFlagSet(113, false)
 	mapFlagSet(103, false)
 	mapFlagSet(102, false)
@@ -1125,7 +1128,7 @@ _0c0f7d=||do
 	end
 end
 
-WarpAnimation=||do
+M.WarpAnimation=||do
 	playSound(76)
 	for i=1,2 do
 		objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -1163,31 +1166,31 @@ WarpAnimation=||do
 	if mapFlagGet(703) then
 		--_0a0154
 		--_0c1001
-		_0c2109()
+		M._0c2109()
 		mapFlagSet(703, false)
 		return
 	end
 	if mapFlagGet(702) then
 		--_0a014f
 		--_0c0ff6
-		_0c0f7d()
-		_0c2109()
+		M._0c0f7d()
+		M._0c2109()
 		mapFlagSet(702, false)
 		return
 	end
-	_0a0159()
+	M._0a0159()
 	setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, async=true}
 	endScript()
 end
 
-Warp=||do
-	if not mapFlagGet(295) then return WarpAnimation() end
+M.Warp=||do
+	if not mapFlagGet(295) then return M.WarpAnimation() end
 end
 
 -- used by map42_touch0 when you find Tritoch
 -- and by map22_npc0, map24_npc2, map331_npc0 etc
 -- even by map406_npc17, map406_npc18 (ancient castle)
-_0c9ad5=||do
+M._0c9ad5=||do
 	for i=1,20 do
 		changeBackgroundPalette{func=1, color=1, intensity=3}
 	end
@@ -1196,28 +1199,28 @@ _0c9ad5=||do
 	end
 end
 
-Chest_Item=||do
+M.Chest_Item=||do
 	dialog"\n[TAB 5]Received “[ITEM]”![END]"
 end
-Chest_Spell=||do
+M.Chest_Spell=||do
 	dialog"\n[TAB 5]Learned “[SPELL]”![END]"
 end
-Chest_GP=||do
+M.Chest_GP=||do
 	dialog"\n[TAB 5]Found [GP] GP![END]"
 end
-Chest_Empty=||do
+M.Chest_Empty=||do
 	dialog"\n[TAB 13]Empty![END]"
 end
-Chest_Monster=||do
+M.Chest_Monster=||do
 	dialog"\n[TAB 5]Monster-in-a-box! [KEYPRESS 4][KEYPRESS][END]U"
-	_0b0e1c()
+	M._0b0e1c()
 	monsterInABoxBattle()
-	PostBattle()
+	M.PostBattle()
 	updateParty()
 	fadeIn()
 end
 
-RandomBattle=||do
+M.RandomBattle=||do
 	objScript{objIndex=50, cb=|objIndex|do
 		objScrollTo(objIndex)
 	end}
@@ -1232,14 +1235,14 @@ RandomBattle=||do
 	end}
 	randomBattle()
 	if not battleFlagGet(64) then
-		GameOver()
+		M.GameOver()
 	end
 	updateParty()
 end
 
 -- not sure were to put this
 -- (TentAnimationWorld = map3_touch0)
-TentAnimation=||do
+M.TentAnimation=||do
 	fadeIn()
 	fadeOutSong(48)
 	objScript{objIndex=49, cb=|objIndex|do
@@ -1248,23 +1251,23 @@ TentAnimation=||do
 		objAction(objIndex, 39, false)
 	end}
 	playSong(184)
-	_0acfbd()
+	M._0acfbd()
 	waitForSPC(3)
 	fadeInPrevSong(16)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
 	end}
 	sleep(1)
-	for i=1,3 do _0ac7fe() end
+	for i=1,3 do M._0ac7fe() end
 end
-Tent=||do
-	TentAnimation()
+M.Tent=||do
+	M.TentAnimation()
 end
 
-WorldTent=||do	-- worldScript
+M.WorldTent=||do	-- worldScript
 	fadeOut()
 	sleep(2/60)
 	setMap{mapIndex=3, setParentMap=true, zUpper=true, dir=0, pos={0x08, 0x08}}
 end
 
-end	-- setfenv
+return M

@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map3_ ----------------
 -- Empty
 -- setMap from:
@@ -7,7 +10,7 @@ return |env|do setfenv(1, env)
 -- used by top of kefka's tower (356, 357)
 
 -- only used by map3_touch1 / FloatingIslandCinematic
-_0a5d94=||do
+local _0a5d94=||do
 	createObj(6)
 	createObj(9)
 	createObj(7)
@@ -40,7 +43,7 @@ _0a5d94=||do
 	end}
 end
 
-map3_touch0=||do
+map.touch[0]=||do
 	mapFlagSet(450, false)
 	playSong(184)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -60,9 +63,8 @@ map3_touch0=||do
 	setMap{mapIndex=510, zUpper=true, dir=2, pos={0x00, 0x00}}
 	endScript()
 end
-TentAnimationWorld = assert(map3_touch0)
 
-map3_touch1=||do
+map.touch[1]=||do
 	setMap{mapIndex=10, zUpper=true, dir=3, pos={0x10, 0x06}, noFadeIn=true}
 	playSong(6)
 	mapFlagSet(460, true)
@@ -471,13 +473,16 @@ map3_touch1=||do
 	_0af579()
 end
 
-map3_start=||do
+map.start=||do
 	if not mapFlagGet(701) then return end
 	objSetVisible(49, false)
 	mapFlagSet(701, false)
 end
 
--- does anything outside the event-script call this?
---FloatingIslandCinematic = assert(map3_touch1)
+-- not yet used but should it be?
+env.TentAnimationWorld = map.touch![0]
 
-end	-- setfenv
+-- does anything outside the event-script call this?
+--env.FloatingIslandCinematic = map.touch![1]
+
+return map

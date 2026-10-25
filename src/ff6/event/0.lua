@@ -1,24 +1,27 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map0_ ----------------
 -- WoB World Map
 
-map0_touch0=||do	-- worldScript
+map.touch[0]=||do	-- worldScript
 	if mapFlagGet(55) then return ReturnWorld() end
 	setMap{mapIndex=117, zUpper=true, showTitle=true, dir=2, pos={0x24, 0x02}, useStartEvent=true}
 	endScript()
 end
 
-map0_touch1=map0_touch2:=||do	-- worldScript
+map.touch[1]=map.touch[2]:=||do	-- worldScript
 	if not mapFlagGet(267) then return ReturnWorld() end
 	setMap{mapIndex=55, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x1c, 0x2a}, useStartEvent=true}
 end
 
-map0_touch3=map0_touch4:=||do	-- worldScript
+map.touch[3]=map.touch[4]:=||do	-- worldScript
 	if not mapFlagGet(268) then return ReturnWorld() end
 	setMap{mapIndex=55, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x1c, 0x2a}, useStartEvent=true}
 end
 
-map0_touch5=||do	-- worldScript
+map.touch[5]=||do	-- worldScript
 	if mapFlagGet(156) then
 		setMap{mapIndex=340, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x17, 0x2e}, useStartEvent=true}
 	elseif mapFlagGet(153) then
@@ -28,7 +31,7 @@ map0_touch5=||do	-- worldScript
 	end
 end
 
-map0_touch6=map0_touch7:=||do	-- worldScript
+map.touch[6]=map.touch[7]:=||do	-- worldScript
 	if mapFlagGet(121) then
 		--_0a5edc
 		setMap{mapIndex=253, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x20, 0x3d}, useStartEvent=true}
@@ -37,7 +40,7 @@ map0_touch6=map0_touch7:=||do	-- worldScript
 	end
 end
 
-map0_touch8=||do	-- worldScript
+map.touch[8]=||do	-- worldScript
 	if mapFlagGet(26) then
 		setMap{mapIndex=69, setParentMap=true, zUpper=true, dir=0, pos={0x10, 0x2a}, useStartEvent=true}
 	else
@@ -45,11 +48,11 @@ map0_touch8=||do	-- worldScript
 	end
 end
 
--- this isn't map0_start.
--- I think there is no map0_start.
+-- this isn't the start event associated with map0.
+-- I think there is no start event.
 -- this is WorldMod for world 0:
 -- ported from everything8215/ff6/src/world/world_mod.asm
-map0_start=||do
+map.start=||do
 	for _,info in ipairs{
 		{	-- show figaro castle in figaro desert
 			mapFlag=0x10b,
@@ -185,4 +188,4 @@ map0_start=||do
 	end
 end
 
-end	-- setfenv
+return map

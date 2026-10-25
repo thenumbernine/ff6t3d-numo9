@@ -71,6 +71,10 @@ mapFlagIndex = {
 	-- 93 affects Narshe
 	MagitekResearchLab_CraneBattle = 107,
 	-- 118 affects Narshe, affects dialog incl Lone Wolf
+
+	--122 airship crashed after cave to sealed gate
+	--125 airship parked after banquet
+
 	inWoR = 164,
 
 	SolitaryIsland_DiscoveredDeadCid = 178,
@@ -1304,6 +1308,8 @@ ff6CastSpell = |args|do
 		--  ff6.lua has a list of what the modifiers do
 		args = table.union({}, args)
 
+		-- hmmmmmm
+		-- how to replace monsters pick-spell with pick-skill ...
 		local skills = require 'skills'
 		if args.skill == skills.BlackMagic
 		or args.skill == skills.WhiteMagic
@@ -1312,7 +1318,12 @@ ff6CastSpell = |args|do
 		then
 			args.skill = skills.Fight
 		end
+		--[[ stack overflow
 		args.battle:performSkill(args)
+		--]]
+		-- [[
+		args.battle:attackTile(args.ent, args.tile)
+		--]]
 	else
 		if args.noDelay then
 			args.battle:castSpellNow(args)

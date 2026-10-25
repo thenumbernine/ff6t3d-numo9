@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map7_ ----------------
 -- Blackjack: Interior
 
@@ -135,7 +138,7 @@ local _0b1edb=||do
 	end}
 end
 
-map7_start=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 
 	--_0af493
@@ -216,7 +219,7 @@ map7_start=||do
 	end
 end
 
-map7_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(582) then
 		if mapFlagGet(94) and not mapFlagGet(112) then
 			mapFlagSet(582, false)
@@ -243,7 +246,7 @@ map7_touch1=||do
 	end
 end
 
-map7_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(93) then
 		--_0b1ffd
 		if not mapFlagGet(122) then
@@ -265,11 +268,11 @@ map7_npc0=||do
 			dialog"[SETZER]: Phew…\nThe Empire's made me a rich man."
 			mapFlagSet(496, true)
 		end
-		return map7_npc1()
+		return map.npc[1]()
 	end
 end
 
-map7_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(435) then
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -847,14 +850,14 @@ map7_npc1=||do
 	endScript()
 end
 
-map7_npc3=||do
+map.npc[3]=||do
 	openShopMenu(46)
 end
-map7_npc2=||do
+map.npc[2]=||do
 	dialog"G'ho! Customers!\nNeed any refreshment?\n[PROMPT] Yes\n[PROMPT] No"
-	return callForDialogResult(assert(map7_npc20), assert(Return))
+	return callForDialogResult(assert(map.npc[20]), assert(Return))
 end
-map7_npc20=||do
+map.npc[20]=||do
 	createObj(36)
 	objScript{objIndex=36, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 5, 31)
@@ -885,7 +888,7 @@ map7_npc20=||do
 	objSetVisible(36, false)
 end
 
-map7_touch0=map7_npc4:=||do
+map.touch[0]=map.npc[4]:=||do
 	if not mapFlagGet(125) or mapFlagGet(157) or mapFlagGet(129) then return end
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(425) then return end
@@ -1119,7 +1122,7 @@ map7_touch0=map7_npc4:=||do
 	setMap{mapIndex=7, dir=1, pos={0x2b, 0x39}, async=true}
 end
 
-map7_npc6=||do
+map.npc[6]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
 		dialog"[TERRA]: …the Espers…\nSomething happened…"
 	else
@@ -1127,7 +1130,7 @@ map7_npc6=||do
 	end
 	_0af59d()
 end
-map7_npc7=||do
+map.npc[7]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
 		dialog"[LOCKE]: I'm sure the Espers were headed for Vector…"
 	else
@@ -1135,7 +1138,7 @@ map7_npc7=||do
 	end
 	_0af59d()
 end
-map7_npc8=||do
+map.npc[8]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
 		dialog"[CYAN]: I could feel the warrior spirits of those Espers!"
 	else
@@ -1143,7 +1146,7 @@ map7_npc8=||do
 	end
 	_0af59d()
 end -- return
-map7_npc9=||do
+map.npc[9]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
 		dialog"[SHADOW]: I think Kefka's out for General Leo's hide!"
 	else
@@ -1151,7 +1154,7 @@ map7_npc9=||do
 	end
 	_0af59d()
 end -- return
-map7_npc10=||do
+map.npc[10]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
 		dialog"[EDGAR]: Somehow we need to tap in to the power of those Espers…"
 	else
@@ -1159,7 +1162,7 @@ map7_npc10=||do
 	end
 	_0af59d()
 end -- return
-map7_npc11=||do
+map.npc[11]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
 		dialog"[SABIN]: Let's see what's become of the Empire! Hurry!"
 	else
@@ -1167,14 +1170,15 @@ map7_npc11=||do
 	end
 	_0af59d()
 end -- return
-map7_npc12=||do
+map.npc[12]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
 		dialog"[CELES]: Kefka's sure to come up with another demented plan. We need to do something FAST!"
 	else
 		dialog"[CELES]: I was one of the Empire's generals, but I still know evil when I see it."
 	end
+	_0af59d()
 end -- return
-map7_npc13=||do
+map.npc[13]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
 		dialog"[STRAGO]: …I've never seen anyone so sleazy as Kefka."
 	else
@@ -1182,7 +1186,7 @@ map7_npc13=||do
 	end
 	_0af59d()
 end -- return
-map7_npc14=||do
+map.npc[14]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
 		dialog"[RELM]: I'm sure those Espers are all very kind!"
 	else
@@ -1190,7 +1194,7 @@ map7_npc14=||do
 	end
 	_0af59d()
 end -- return
-map7_npc15=||do
+map.npc[15]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
 		dialog"[SETZER]: Urghh!\nFor the time being, I don't own the skies…"
 	else
@@ -1198,7 +1202,7 @@ map7_npc15=||do
 	end
 	_0af59d()
 end -- return
-map7_npc16=||do
+map.npc[16]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
 		dialog"[MOG]: …puuh…"
 	else
@@ -1206,7 +1210,7 @@ map7_npc16=||do
 	end
 	_0af59d()
 end -- return
-map7_npc17=||do
+map.npc[17]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
 		dialog"[GAU]: …ooh…\n[GAU]…high place.\nNot good…don't like."
 	else
@@ -1214,17 +1218,17 @@ map7_npc17=||do
 	end
 	_0af59d()
 end -- return
-map7_npc18=||do
+map.npc[18]=||do
 	dialog"[GOGO]: ……"
 	_0af59d()
 end
-map7_npc19=||do
+map.npc[19]=||do
 	dialog"[UMARO]: Uhhhh…"
 	_0af59d()
 end
 
 -- also map12_npc14, map189_npc8
-map7_npc21=||do
+map.npc[21]=||do
 	dialog"Unequip some party members?\n[PROMPT] Those not now in your party.\n[PROMPT] All members.\n[PROMPT] Don't do a thing!"
 	return callForDialogResult(
 		||do
@@ -1283,4 +1287,4 @@ map7_npc21=||do
 	)
 end
 
-end	-- setfenv
+return map

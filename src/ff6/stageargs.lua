@@ -64,8 +64,6 @@ return |stageArgs|do
 					local npcIndex = so!.npcIndex
 					so.npcIndex = nil
 
-					so.onAct = |:, ...| stageEnv.npcAct(self.npcID, self, ...)
-
 					if so.eventVehicle then
 						so.eventVehicle = vehicleNames[so.eventVehicle]
 					end
@@ -77,7 +75,22 @@ return |stageArgs|do
 
 					-- keep track of this for the sake of push/pop object-scripts when you talk to this npc
 					ent.npcIndex = npcIndex
-					ent.npcID = 'map'..mapIndex..'_npc'..npcIndex
+
+					local npcID = 'map'..mapIndex..'_npc'..npcIndex
+					local events = require 'ff6.events'
+					if events[npcID] then
+						-- old onAct method
+						ent.onAct = |:, ...| stageEnv.npcAct(npcID, self, ...)
+					elseif npcIndex then
+						-- new onAct method
+						local map = require('ff6.event.'..mapIndex)
+						if type(map) == 'table' then
+							local npcCB = map.npc[npcIndex]
+							if npcCB then
+								ent.onAct = |:, ...| stageEnv.npcAct(npcCB, self, ...)
+							end
+						end
+					end
 				elseif cl == 'Treasure' then
 					so.standPos = vec3(table.unpack(so.standPos))
 					local soItems = so.items
@@ -97,9 +110,16 @@ return |stageArgs|do
 					so.pos = vec3(table.unpack(so.pos))
 					so.size = vec3(table.unpack(so.size))
 
-					local touchID = so.touchID
-					so.touchID = nil
-					so.onPlayerTouch = |...| stageEnv.mapTouch(touchID, ...)
+					if so.touchID then
+						local touchID = so.touchID
+						so.touchID = nil
+						so.onPlayerTouch = |...| stageEnv.mapTouch(touchID, ...)
+					elseif so.touchIndex then
+						local touchIndex = so.touchIndex
+						so.touchIndex = nil
+						local mapFuncs = require('ff6.event.'..mapIndex)
+						so.onPlayerTouch = |...| stageEnv.mapTouch(mapFuncs.touch[touchIndex], ...)
+					end
 
 					doors:insert(TouchTrigger(so))
 				elseif cl == 'Door' then
@@ -160,5 +180,14 @@ return |stageArgs|do
 		end
 
 		stageArgs:insert(stageArg)
+
+		local has, map = pcall(require, 'ff6.event.'..mapIndex)
+		if has
+		and map
+		and type(map) == 'table'
+		and map.start
+		then
+			events['map'..mapIndex..'_start'] = map.start
+		end
 	end
 end

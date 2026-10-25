@@ -2,6 +2,8 @@ return |env|do setfenv(1, env)
 ---------------- map235_ ----------------
 -- Opera House: Stage (Catwalk)
 
+local map8_npc0 = require 'ff6.event.8'.npc![0]
+
 -- "You okay Maduin?" again...
 map235_npc14 = assert(map219_npc8)
 
@@ -565,7 +567,7 @@ map235_npc7=||do
 	PartySetSolid()
 	mapFlagSet(460, false)
 	charResetStats(9, 9)
-	map8_npc0()
+	map8_npc0 ()
 	setScreenLocked(false)
 end
 

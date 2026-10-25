@@ -1,13 +1,16 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map189_ ----------------
 -- Kohlingen: Exterior (WoR)
 
 -- ultros letter in Kohlingen WoR?
-map189_npc7 = assert(map237_npc7)
+map.npc[7] = assert(map237_npc7)
 
-map189_npc8 = assert(map7_npc21)
+map.npc[8] = require 'ff6.event.7'.npc![21]
 
-map189_start=||do
+map.start=||do
 	if mapFlagGet(496) then
 		playSong(13)
 	elseif mapFlagGet(215) then
@@ -18,7 +21,7 @@ map189_start=||do
 end
 
 -- also map180_npc8, map181_npc2
-map189_npc0=||do
+map.npc[0]=||do
 	dialog"Those beautiful days will never return…"
 	sleep(1/2)
 	pixelateScreen(4)
@@ -119,34 +122,34 @@ map189_npc0=||do
 	setUserControl(true)
 end
 
-map189_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(202) then
 		dialog"But I refuse to give up![CLEAR]I'm going back to Narshe.\nThere's that frozen Esper…\nWith you guys along, we'll be able to wake that thing up!"
 	else
 		dialog"Narshe is filled with monsters. I don't have any place to go home to…"
 	end
 end
-map189_npc2=||do
+map.npc[2]=||do
 	dialog"We planted some seeds, but nothing's growing…"
 end
-map189_npc3=||do
+map.npc[3]=||do
 	dialog"It's as if the plants have lost their will to live…"
 end
 
-map189_npc4=||do
+map.npc[4]=||do
 	if mapFlagGet(163) then
 		dialog"Unless life begins to flourish again, it doesn't matter how beautifully we restore our village."
 	else
 		dialog"There's a real mean guy fighting at the colosseum. Seems he's looking for a weapon called the “Striker”…"
 	end
 end
-map189_npc5=||do
+map.npc[5]=||do
 	dialog"A handsome man with a quaint way of talking visited our village recently. He kept saying, “Thou” to everyone!"
 end
-map189_npc6=||do
+map.npc[6]=||do
 	dialog"There're still some people with vision, even in this world.\nLike my brother up north."
 end
-map189_touch0=||do
+map.touch[0]=||do
 	dialog"Don't step there!\nGive the seedlings a chance!"
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -165,4 +168,4 @@ map189_touch0=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

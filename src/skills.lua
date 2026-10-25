@@ -106,6 +106,7 @@ local skills = table{
 			-- TODO lookup weapon-props (need to extract weaponProps bin)
 			-- and then the battle-anim associated with which hand is equipped
 			args.battle:attackTile(args.ent, args.tile)
+			-- should this call battle:attackTile, or should battle:attackTile call this?
 		end,
 	},
 
@@ -449,12 +450,37 @@ local skills = table{
 		type = 'active',
 		range = {3, 99},
 		performSkill = |:, args|do
+			local gameState = require 'ff6.gamestate'
+			local monsterStats = require'monsterstats'.monsterStats
+			local Window = require 'window'
+			local win, rages
+			win  = Window{
+				client = args.ent.client,
+				lines = range(0,255):mapi(|i,_,t|do
+					local monsterArgs = monsterStats[1+i]
+					if not gameState.gauLeapFlagGet(i) then return end
+					return {
+						text = monsterArgs.name,
+						onSelect = ||do
+							rages = monsterArgs.rages
+							win:close()
+						end,
+					}, #t+1
+				end),
+			}
+			win:doModal()
+
+			-- is this before or after .acted is set?
+			if not rages then return end
+
+			-- TODO should I prompt for monster first,
+			-- and then we get the rage's targeting
+			-- and then we end up at performSkill
+
 			local target = self:getTargetedEnts(args)[1]
 			if not target then return end
-			if not target.sketches then return end
-			local spell = table.pickRandom(target.rages)
+			local spell = table.pickRandom(rages)
 
-			local gameState = require 'ff6.gamestate'
 			gameState.ff6CastSpell{
 				battle = args.battle,
 				ent = args.ent,

@@ -1,13 +1,16 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map10_ ----------------
 -- Blackjack: Exterior (Cutscenes)
 
-map10_start=||do
+map.start=||do
 	if not mapFlagGet(166) then return end
 	objSetVisible(49, false)
 end
 
-map10_touch0=map10_touch1:=map10_touch2:=||do
+map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	if not mapFlagGet(496) then return end
 	objSetSolid(49, true)
 	-- 477: Ultros
@@ -34,4 +37,4 @@ map10_touch0=map10_touch1:=map10_touch2:=||do
 	return _0a5a42()	-- floating-continent
 end
 
-end	-- setfenv
+return map

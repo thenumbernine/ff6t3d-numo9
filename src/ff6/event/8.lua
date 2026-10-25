@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map8_ ----------------
 -- Blackjack: Parlor
 
-map8_npc0=||do
+map.npc[0]=||do
 	setMap{mapIndex=8, dir=2, pos={0x6d, 0x2c}, noFadeIn=true, async=true}
 	spcInterrupt(0x820a81)
 	setScreenLocked(true)
@@ -497,4 +500,4 @@ map8_npc0=||do
 	fadeIn(8)
 end
 
-end	-- setfenv
+return map
