@@ -1,32 +1,35 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map106_ ----------------
 -- Tutorial House Middle Room
 
-map106_start=||do
+map.start=||do
 	changeMapPalette(14, 1)
 end
-map106_npc0=||do
+map.npc[0]=||do
 	dialog"Run from some battles by pressing (and holding) both the L and R Buttons."
 end
-map106_npc1=||do
+map.npc[1]=||do
 	dialog"A full meter in the lower right means that character will be next to accept battle commands.[CLEAR]Press the X or Y button to pass that character's battle opportunity to the next character."
 end
-map106_npc2=||do
+map.npc[2]=||do
 	dialog"When selecting a spell, press the L or R Button to select multiple targets."
 end
-map106_npc3=||do
+map.npc[3]=||do
 	dialog"During a battle, press left or right on the control pad to select “Row” or “Defense.”[CLEAR]“Defense” cuts received damage in half, and works until your next command input."
 end
-map106_npc4=||do
+map.npc[4]=||do
 	dialog"Damage is more severe when caught in a pincer attack!\nUse care when running!"
 end
-map106_npc5=||do
+map.npc[5]=||do
 	dialog"White numerals appearing during battle are damage points. Green numerals are recovery points."
 end
-map106_npc6=||do
+map.npc[6]=||do
 	dialog"In the back row, damage and attack power are halved.[CLEAR]Change rows using the Main Menu: press left on the Control Pad, then press the A Button."
 end
-map106_npc7=||do
+map.npc[7]=||do
 	dialog"Color changes indicate changes in status."
 	dialog("Blue = Rflect\n\nSpells are reflected. [SLEEP 8][KEYPRESS][END]", {async=true,hideBG=true,bottomOfScreen=true})
 	for i=1,31 do
@@ -98,4 +101,4 @@ _0c34f3=||do
 	changeSpritePalette{func=7, color=7, intensity=3, 81, 81}
 end
 
-end	-- setfenv
+return map

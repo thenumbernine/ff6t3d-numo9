@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map20_ ----------------
 -- Narshe South Exterior WoB
 
@@ -86,7 +89,7 @@ _0cb37f=||do
 end
 
 --_0c33b8:
-map20_npc26=||do
+map.npc[26]=||do
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=42, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -113,7 +116,7 @@ map20_npc26=||do
 end
 
 --_0c70ab:
-map20_touch9=||do
+map.touch[9]=||do
 	if mapFlagGet(118) or not mapFlagGet(mapFlagIndex.MagitekResearchLab_CraneBattle) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
@@ -457,27 +460,27 @@ map20_touch9=||do
 end
 
 --_0c7083:
-map20_touch8=||do
+map.touch[8]=||do
 	if mapFlagGet(118) or not mapFlagGet(mapFlagIndex.MagitekResearchLab_CraneBattle) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 0)
 	end}
-	if not mapFlagGet(559) then map20_touch9() end
+	if not mapFlagGet(559) then map.touch[9]() end
 end
 
 --_0c7097:
-map20_touch10=||do
+map.touch[10]=||do
 	if mapFlagGet(118) or not mapFlagGet(mapFlagIndex.MagitekResearchLab_CraneBattle) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 0)
 	end}
-	if not mapFlagGet(559) then map20_touch9() end
+	if not mapFlagGet(559) then map.touch[9]() end
 end
 
 --_0ca279:
-map20_touch3=||do
+map.touch[3]=||do
 	if mapFlagGet(mapFlagIndex.FigaroCastle_SabinWandering) then return end
 	if mapFlagGet(301) then return end
 	createObj(29)
@@ -548,29 +551,29 @@ map20_touch3=||do
 end
 
 --_0cb054:
-map20_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(mapFlagIndex.FigaroCastle_SabinWandering) then return end
 	if not mapFlagGet(mapFlagIndex.intro_locke) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 0)
 	end}
-	map20_touch1()
+	map.touch[1]()
 end
 
 --_0cb06a:
-map20_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(mapFlagIndex.FigaroCastle_SabinWandering) then return end
 	if not mapFlagGet(mapFlagIndex.intro_locke) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 0)
 	end}
-	map20_touch1()
+	map.touch[1]()
 end
 
 --_0cb07b:
-map20_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(mapFlagIndex.FigaroCastle_SabinWandering) then return end
 	if not mapFlagGet(mapFlagIndex.intro_locke) then return end
 	setScreenLocked(true)
@@ -697,7 +700,7 @@ end
 
 
 --_0cb133:
-map20_touch4=||do
+map.touch[4]=||do
 	if mapFlagGet(mapFlagIndex.localControl)
 	or not mapFlagGet(mapFlagIndex.pressedA)
 	or not mapFlagGet(mapFlagIndex.partyDirUp)
@@ -811,7 +814,7 @@ map20_touch4=||do
 end
 
 --_0cb205:
-map20_touch5=||do
+map.touch[5]=||do
 	if mapFlagGet(mapFlagIndex.FigaroCastle_SabinWandering) then return end
 
 	if not mapFlagGet(mapFlagIndex.LeteRiver_FirstBattle)
@@ -834,13 +837,13 @@ map20_touch5=||do
 			objMove(objIndex, 1, 1)
 			objSetDir(objIndex, 0)
 		end}
-		map20_touch6()
+		map.touch[6]()
 	end
 end
 
 
 --_0cb21d:
-map20_touch7=||do
+map.touch[7]=||do
 	if mapFlagGet(mapFlagIndex.FigaroCastle_SabinWandering) then return end
 
 	if not mapFlagGet(mapFlagIndex.LeteRiver_FirstBattle)
@@ -862,12 +865,12 @@ map20_touch7=||do
 			objMove(objIndex, 3, 1)
 			objSetDir(objIndex, 0)
 		end}
-		map20_touch6()
+		map.touch[6]()
 	end
 end
 
 --_0cb230:
-map20_touch6=||do
+map.touch[6]=||do
 	if mapFlagGet(mapFlagIndex.FigaroCastle_SabinWandering) then return end
 
 	if not mapFlagGet(mapFlagIndex.LeteRiver_FirstBattle)
@@ -1072,7 +1075,7 @@ map20_touch6=||do
 	mapFlagSet(mapFlagIndex.Narshe_BanonGuard, true)
 end
 
-map20_start=||do
+map.start=||do
 	if mapFlagGet(mapFlagIndex.localControl) then
 		setMapLayer{layer=1, x=14, y=54, w=3, h=3, data={246, 247, 210, 82, 0, 248, 98, 0, 97}, refresh=true}
 		setMapLayer{layer=2, x=14, y=54, w=3, h=3, data={219, 219, 1, 219, 219, 219, 219, 251, 240}, refresh=true}
@@ -1247,37 +1250,37 @@ map20_start=||do
 end
 
 --_0cd1ef:
-map20_npc0=map20_npc6:=||do
+map.npc[0]=map.npc[6]:=||do
 	dialog"I saw some Moogles walkin' with a sasquatch."
 end
 
 --_0cd1f3:
-map20_npc1=||do
+map.npc[1]=||do
 	dialog"Geothermal devices keep this town warm!"
 end
 
 --_0cd1f7:
-map20_npc2=||do
+map.npc[2]=||do
 	dialog"Moogles live deep within the mines!"
 end
 
 --_0cd1fb:
-map20_npc3=||do
+map.npc[3]=||do
 	dialog"We follow our Elder's advice!"
 end
 
 --_0cd1ff:
-map20_npc4=||do
+map.npc[4]=||do
 	dialog"So…magic really DOES exist!?"
 end
 
 --_0cd203:
-map20_npc5=||do
+map.npc[5]=||do
 	dialog"Magic?!\nPshaw! What nonsense!"
 end
 
 --_0cd207:
-map20_npc18=||do
+map.npc[18]=||do
 	if mapFlagGet(118) then
 --_0cd211:
 		dialog"Looks like war's a'comin'!"
@@ -1287,7 +1290,7 @@ map20_npc18=||do
 end
 
 --_0cd215:
-map20_npc19=||do
+map.npc[19]=||do
 	if mapFlagGet(118) then
 		dialog"There's a sasquatch that lives inside the mine…or so I heard."
 	else
@@ -1296,7 +1299,7 @@ map20_npc19=||do
 end
 
 --_0cd223:
-map20_npc20=||do
+map.npc[20]=||do
 	if mapFlagGet(118) then
 		dialog"Lone Wolf, the infamous thief, has been sighted here.\nAre my treasures safe?"
 	else
@@ -1306,7 +1309,7 @@ map20_npc20=||do
 end
 
 --_0cd231:
-map20_npc21=||do
+map.npc[21]=||do
 	if mapFlagGet(118) then
 		dialog"Weapon and Armor shops are selling some new stuff for the coming war."
 	else
@@ -1315,7 +1318,7 @@ map20_npc21=||do
 end
 
 --_0cd23f:
-map20_npc22=||do
+map.npc[22]=||do
 	if mapFlagGet(118) then
 		dialog"Can we harness the Esper's power? I think not…!"
 	else
@@ -1324,7 +1327,7 @@ map20_npc22=||do
 end
 
 --_0cd331:
-map20_touch11=||do
+map.touch[11]=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(mapFlagIndex.charSwitch_shadow) then return end
 	if mapFlagGet(93) then return end
@@ -1332,11 +1335,11 @@ map20_touch11=||do
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 2)
 	end}
-	if not mapFlagGet(559) then map20_touch12() end
+	if not mapFlagGet(559) then map.touch[12]() end
 end
 
 --_0cd34a:
-map20_touch13=||do
+map.touch[13]=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(mapFlagIndex.charSwitch_shadow) then return end
 	if mapFlagGet(93) then return end
@@ -1344,11 +1347,11 @@ map20_touch13=||do
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 2)
 	end}
-	map20_touch12()
+	map.touch[12]()
 end
 
 --_0cd35c:
-map20_touch12=map20_touch14:=||do
+map.touch[12]=map.touch[14]:=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(mapFlagIndex.charSwitch_shadow) then return end
 	if mapFlagGet(93) then return end
@@ -1413,7 +1416,7 @@ map20_touch12=map20_touch14:=||do
 end
 
 --_0cd424:
-map20_touch15=||do
+map.touch[15]=||do
 	if not mapFlagGet(569) or mapFlagGet(570) then return end
 	objSetSolid(41, false)
 	objScript{objIndex=41, block=true, cb=|objIndex|do
@@ -1446,7 +1449,7 @@ map20_touch15=||do
 end
 
 --_0cd456:
-map20_touch16=map20_touch17:=map20_touch18:=||do
+map.touch[16]=map.touch[17]:=map.touch[18]:=||do
 	if not mapFlagGet(570) or mapFlagGet(571) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
@@ -1479,4 +1482,4 @@ map20_touch16=map20_touch17:=map20_touch18:=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

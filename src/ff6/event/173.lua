@@ -2,7 +2,7 @@ return |env|do setfenv(1, env)
 ---------------- map173_ ----------------
 -- Nikeah: Chocobo Stable
 
-map173_npc1 = assert(map80_npc0)
+map173_npc1 = require 'ff6.event.80'.npc![0]
 
 map173_npc0=||do
 	dialog"Chocobo ride for 80 GP.\nHop aboard?\n[PROMPT] Yes\n[PROMPT] No"

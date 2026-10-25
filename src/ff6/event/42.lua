@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map42_ ----------------
 -- Narshe Tritoch Mines Intro
 
-map42_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(1) then return end
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objScrollTo(objIndex)
@@ -132,4 +135,4 @@ map42_touch0=||do
 	end}
 end
 
-end	-- setfenv
+return map

@@ -1,9 +1,12 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map19_ ----------------
 -- Narshe South Exterior Intro
 
 --_0c9b1d:
-map19_touch0=||do
+map.touch[0]=||do
 	objSetSolid(14, false)
 	objSetSolid(15, false)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -62,7 +65,7 @@ map19_touch0=||do
 end
 
 --_0c9b71:
-map19_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(mapFlagIndex.NarsheGuards1) then return end
 	createObj(16)
 	createObj(17)
@@ -102,7 +105,7 @@ map19_touch1=||do
 end
 
 --_0c9bb3:
-map19_touch2=map19_touch3:=||do
+map.touch[2]=map.touch[3]:=||do
 	if mapFlagGet(mapFlagIndex.NarsheGuards2) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
@@ -158,7 +161,7 @@ map19_touch2=map19_touch3:=||do
 end
 
 --_0c9c08:
-map19_touch4=||do
+map.touch[4]=||do
 	if mapFlagGet(mapFlagIndex.NarsheGuards3) then return end
 	createObj(16)	-- getObj(16) <-> npcs[0]
 	createObj(17)
@@ -247,7 +250,7 @@ map19_touch4=||do
 end
 
 --_0c9c94:
-map19_touch5=||do
+map.touch[5]=||do
 	if mapFlagGet(mapFlagIndex.NarsheGuards4) then return end
 	createObj(16)
 	createObj(17)
@@ -322,4 +325,4 @@ map19_touch5=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

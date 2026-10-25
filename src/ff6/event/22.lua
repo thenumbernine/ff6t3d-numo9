@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map22_ ----------------
 -- Narshe: Hills Maze (WoB)
 
@@ -1386,7 +1389,7 @@ local _0cd070=||do
 end
 
 -- kefka
-map22_npc0=||do
+map.npc[0]=||do
 	mapFlagSet(700, false)
 	eventBattle{eventBattleOptionsIndex=57, background=63}
 	if not battleFlagGet(64) then
@@ -2213,7 +2216,7 @@ map22_npc0=||do
 end
 
 -- locke
-map22_npc2=||do
+map.npc[2]=||do
 	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
 	objSetVisible(49, false)
@@ -2242,7 +2245,7 @@ map22_npc2=||do
 end
 
 -- edgar
-map22_npc5=||do
+map.npc[5]=||do
 	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
 	objSetVisible(49, false)
@@ -2271,7 +2274,7 @@ map22_npc5=||do
 end
 
 -- sabin
-map22_npc6=||do
+map.npc[6]=||do
 	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
 	objSetVisible(49, false)
@@ -2300,7 +2303,7 @@ map22_npc6=||do
 end
 
 -- cyan
-map22_npc4=||do
+map.npc[4]=||do
 	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
 	objSetVisible(49, false)
@@ -2329,7 +2332,7 @@ map22_npc4=||do
 end
 
 -- celes
-map22_npc3=||do
+map.npc[3]=||do
 	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
 	objSetVisible(49, false)
@@ -2358,7 +2361,7 @@ map22_npc3=||do
 end
 
 -- gau
-map22_npc7=||do
+map.npc[7]=||do
 	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
 	objSetVisible(49, false)
@@ -2387,7 +2390,7 @@ map22_npc7=||do
 end
 
 -- terra
-map22_npc1=||do
+map.npc[1]=||do
 	_0cc35b()	-- remove solid from all party-mirror npcs
 	_0cc379()
 	objSetVisible(49, false)
@@ -2414,7 +2417,7 @@ map22_npc1=||do
 	_0cc36a()	-- set solid to all party-mirror npcs
 	setUserControl(true)
 end
-map22_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(306) then return end
 	if mapFlagGet(437) then return end
 	playSound(209)
@@ -2482,7 +2485,7 @@ map22_touch0=||do
 end
 
 -- banon #1
-map22_npc8=||do
+map.npc[8]=||do
 	dialog"BANON: Prepared?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
@@ -2526,13 +2529,13 @@ map22_npc8=||do
 end
 
 -- banon #2
-map22_npc21=||do
+map.npc[21]=||do
 	dialog("BANON: We're history if they reach me!\nGood luck!", {async=true})
 end
 
 -- npc 9-20 are soldiers
 
-map22_npc9=||do
+map.npc[9]=||do
 	eventBattle{eventBattleOptionsIndex=22, background=63, onTouch=true}
 	if not battleFlagGet(64) then
 		_0cc8e7()
@@ -2572,7 +2575,7 @@ map22_npc9=||do
 	end
 end
 
-map22_npc10=||do
+map.npc[10]=||do
 	eventBattle{eventBattleOptionsIndex=22, background=63, onTouch=true}
 	if not battleFlagGet(64) then
 		_0cc8e7()
@@ -2605,7 +2608,7 @@ map22_npc10=||do
 	end
 end
 
-map22_npc11=||do
+map.npc[11]=||do
 	eventBattle{eventBattleOptionsIndex=22, background=63, onTouch=true}
 	if not battleFlagGet(64) then
 		_0cc8e7()
@@ -2638,7 +2641,8 @@ map22_npc11=||do
 		restoreDefaultParty()
 	end
 end
-map22_npc12=||do
+
+map.npc[12]=||do
 	eventBattle{eventBattleOptionsIndex=22, background=63, onTouch=true}
 	if not battleFlagGet(64) then
 		_0cc8e7()
@@ -2672,7 +2676,7 @@ map22_npc12=||do
 	end
 end
 
-map22_npc13=||do
+map.npc[13]=||do
 	eventBattle{eventBattleOptionsIndex=22, background=63, onTouch=true}
 	if not battleFlagGet(64) then
 		_0cc8e7()
@@ -2706,7 +2710,7 @@ map22_npc13=||do
 	end
 end
 
-map22_npc14=||do
+map.npc[14]=||do
 	eventBattle{eventBattleOptionsIndex=22, background=63, onTouch=true}
 	if not battleFlagGet(64) then
 		_0cc8e7()
@@ -2740,7 +2744,7 @@ map22_npc14=||do
 	end
 end
 
-map22_npc15=||do
+map.npc[15]=||do
 	eventBattle{eventBattleOptionsIndex=24, background=63, onTouch=true}
 	if not battleFlagGet(64) then
 		_0cc8e7()
@@ -2757,7 +2761,7 @@ map22_npc15=||do
 	end
 end
 
-map22_npc16=||do
+map.npc[16]=||do
 	eventBattle{eventBattleOptionsIndex=23, background=63, onTouch=true}
 	if not battleFlagGet(64) then
 		_0cc8e7()
@@ -2791,7 +2795,7 @@ map22_npc16=||do
 	end
 end
 
-map22_npc17=||do
+map.npc[17]=||do
 	eventBattle{eventBattleOptionsIndex=23, background=63, onTouch=true}
 	if not battleFlagGet(64) then
 		_0cc8e7()
@@ -2825,7 +2829,7 @@ map22_npc17=||do
 	end
 end
 
-map22_npc18=||do
+map.npc[18]=||do
 	eventBattle{eventBattleOptionsIndex=23, background=63, onTouch=true}
 	if not battleFlagGet(64) then
 		_0cc8e7()
@@ -2859,7 +2863,7 @@ map22_npc18=||do
 	end
 end
 
-map22_npc19=||do
+map.npc[19]=||do
 	eventBattle{eventBattleOptionsIndex=23, background=63, onTouch=true}
 	if not battleFlagGet(64) then
 		_0cc8e7()
@@ -2893,7 +2897,7 @@ map22_npc19=||do
 	end
 end
 
-map22_npc20=||do
+map.npc[20]=||do
 	eventBattle{eventBattleOptionsIndex=23, background=63, onTouch=true}
 	if not battleFlagGet(64) then
 		_0cc8e7()
@@ -2927,7 +2931,7 @@ map22_npc20=||do
 	end
 end
 
-map22_start=||do
+map.start=||do
 	if not mapFlagGet(306) then return end
 	if mapFlagGet(313) then return end
 	if mapFlagGet(438) then return end
@@ -2946,4 +2950,4 @@ map22_start=||do
 	_0cd070()
 end
 
-end	-- setfenv
+return map

@@ -1,8 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map58_ ----------------
 -- Figaro Castle Throneroom
 
-map58_npc0=||do
+local map55_npc7 = require 'ff6.event.55'.npc![7]
+
+map.npc[0]=||do
 	MoveToFaceUpAtNPC()
 	if mapFlagGet(4) then
 		--_0a6d63
@@ -482,7 +487,7 @@ map58_npc0=||do
 	mapFlagSet(789, true)
 end
 
-map58_npc1=map58_npc2:=||do
+map.npc[1]=map.npc[2]:=||do
 	if mapFlagGet(164) then
 		--_0a661b
 		dialog"No more Returners…no more Empire. Now who am I gonna side with?"
@@ -497,7 +502,7 @@ map58_npc1=map58_npc2:=||do
 end
 
 -- also called by map59_npc2
-map58_npc4=map58_npc5:=||do
+map.npc[4]=map.npc[5]:=||do
 	if mapFlagGet(72) then
 		--_0a67f0
 		setCharSwitchFlags(0xde)
@@ -517,4 +522,4 @@ map58_npc4=map58_npc5:=||do
 	end
 end
 
-end	-- setfenv
+return map

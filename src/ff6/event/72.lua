@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map72_ ----------------
 -- Cave to South Figaro (Terra/Locke/Edgar)
 
-map72_touch0=||do
+map.touch[0]=||do
 	if battleFlagGet(65) then return end
 	battleFlagSet(65, false)
 end
 
-end	-- setfenv
+return map

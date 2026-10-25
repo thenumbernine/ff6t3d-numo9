@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map75_ ----------------
 -- South Figaro: Exterior (WoB)
 
@@ -31,25 +34,25 @@ local _0a85b3=||do
 end
 
 
-map75_npc0=||do
+map.npc[0]=||do
 	dialog"Welcome to South Figaro!"
 end
-map75_npc1=||do
+map.npc[1]=||do
 	dialog"You'll find lots of excellent weapons, armor and relics in our shops."
 end
-map75_npc2=||do
+map.npc[2]=||do
 	dialog"Did you hear?\nFigaro Castle sank into the sand![CLEAR]You couldn't find it even if you knew where to look!"
 end
-map75_npc3=||do
+map.npc[3]=||do
 	dialog"Mt. Kolts is to the east."
 end
-map75_npc4=||do
+map.npc[4]=||do
 	dialog"Beyond Mt. Kolts you'll find the Sabil mountain range."
 end
-map75_npc6=||do
+map.npc[6]=||do
 	dialog"This town'll go down fighting! Even with their Magitek Armor, we'll make it tough on 'em!"
 end
-map75_npc7=||do
+map.npc[7]=||do
 	if mapFlagGet(630) then
 		--_0a77cf
 		dialog"There's nothing like being free!"
@@ -57,31 +60,31 @@ map75_npc7=||do
 		dialog"I can't believe it!\nThe Empire'll smash us!"
 	end
 end
-map75_npc8=||do
+map.npc[8]=||do
 	dialog"The house in the northern part of town belongs to our wealthiest citizen."
 end
 
 -- also map83_touch4
-map75_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(26) or mapFlagGet(30) or mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	playSong(29)
 end
 
-map75_npc17=map75_npc18:=||do
-	if mapFlagGet(72) then return map75_npc12() end
+map.npc[17]=map.npc[18]:=||do
+	if mapFlagGet(72) then return map.npc[12]() end
 	if not mapFlagGet(259) then return _0a7e50() end
 	dialog"Back to your post."
 end
-map75_npc16=||do
+map.npc[16]=||do
 	if not mapFlagGet(259) then return _0a7e50() end
 	dialog"A detached force is making its way toward Narshe.\nWe'll link up with them soon."
 end
-map75_npc20=||do
+map.npc[20]=||do
 	if not mapFlagGet(259) then return _0a7e50() end
 	dialog"That clown, Kefka, is on the verge of invading Narshe."
 end
-map75_npc19=||do
+map.npc[19]=||do
 	if mapFlagGet(497) then return end
 	if not mapFlagGet(259) then return _0a7e50() end
 	dialog"Time's up?\nGood! I'll take a break!"
@@ -97,7 +100,7 @@ map75_npc19=||do
 	mapFlagSet(795, false)
 end
 
-map75_npc21=||do
+map.npc[21]=||do
 	if not mapFlagGet(259) then
 		--_0a7e85
 		_0a7eb9()
@@ -113,7 +116,7 @@ map75_npc21=||do
 	end
 end
 
-map75_npc22=||do
+map.npc[22]=||do
 	if mapFlagGet(259) then
 		dialog"Back to your post."
 		return
@@ -129,7 +132,7 @@ map75_npc22=||do
 	end
 end
 
-map75_npc10=||do
+map.npc[10]=||do
 	if mapFlagGet(259) then
 		return _0a85af()
 	end
@@ -148,7 +151,7 @@ map75_npc10=||do
 		_0a85ba()
 	end
 end
-map75_npc11=||do
+map.npc[11]=||do
 	if mapFlagGet(259) then
 		return _0a85af()
 	end
@@ -167,7 +170,7 @@ map75_npc11=||do
 		_0a85ba()
 	end
 end
-map75_npc13=||do
+map.npc[13]=||do
 	if mapFlagGet(259) then
 		return _0a85af()
 	end
@@ -187,11 +190,11 @@ map75_npc13=||do
 	end
 end
 
-map75_npc12=map75_npc14:=map75_npc23:=||do
+map.npc[12]=map.npc[14]:=map.npc[23]:=||do
 	dialog"The Empire has taken possession here."
 end
 
-map75_start=||do
+map.start[]=||do
 	if mapFlagGet(438) then return end
 	if not mapFlagGet(10) then
 		createObj(21)
@@ -214,4 +217,4 @@ map75_start=||do
 	_0aebc1()
 end
 
-end	-- setfenv
+return map

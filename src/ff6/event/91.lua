@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map91_ ----------------
 --- South Figaro: Docks
 
 -- TODO docks.lua?
 -- also map47_npc0
-map91_npc0=map91_npc1:=||do
+map.npc[0]=map.npc[1]:=||do
 	if mapFlagGet(164) then
 		--_0a77e1
 		dialog"Nikeah-bound ferry.\n[PROMPT] (Still need to shop.)\n[PROMPT] (Hop aboard?)"
@@ -31,7 +34,7 @@ map91_npc0=map91_npc1:=||do
 	end
 end
 
-map91_touch3=map91_touch4:=||do
+map.touch[3]=map.touch[4]:=||do
 	if not mapFlagGet(72) or mapFlagGet(630) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -107,7 +110,7 @@ map91_touch3=map91_touch4:=||do
 	endScript()
 end
 
-map91_touch0=map91_touch1:=map91_touch2:=||do
+map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=0, pos={0x13, 0x36}, useStartEvent=true}
 end
@@ -117,12 +120,12 @@ end
 -- 90 (WoR cave to south figaro turtle room)
 -- 91 (south figaro docks)
 -- 187 (nikeah docks)
-map91_npc2=map91_npc3:=map91_npc4:=map91_npc5:=||do
+map.npc[2]=map.npc[3]:=map.npc[4]:=map.npc[5]:=||do
 	dialog"What're ya doin'?\nGet away!"
 end
 
-map91_start=||do
+map.start=||do
 	changeMapPalette(14, 17)
 end
 
-end	-- setfenv
+return map

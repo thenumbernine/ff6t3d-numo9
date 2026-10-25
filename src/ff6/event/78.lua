@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map78_ ----------------
 --- South Figaro: Cafe
 
-map78_npc0=||do
+map.npc[0]=||do
 	dialog"…."
 	if mapFlagGet(11) then return end
 	SetPartyForCharFlag()
@@ -119,7 +122,7 @@ map78_npc0=||do
 		objSetDir(objIndex, 1)
 	end}
 end
-map78_npc1=||do
+map.npc[1]=||do
 	if not mapFlagGet(11) then return end
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -129,11 +132,11 @@ map78_npc1=||do
 		objSetDir(objIndex, 1)
 	end}
 end
-map78_npc7=||do
+map.npc[7]=||do
 	if not mapFlagGet(164) then return end
 	dialog"That sweet little girl stopped coming around right after the world ended…"
 end
-map78_npc2=||do
+map.npc[2]=||do
 	if not mapFlagGet(773) then
 		--_0a7d27
 		dialog"That guy at the counter…HEY! Where'd he go?"
@@ -141,7 +144,7 @@ map78_npc2=||do
 		dialog"The guy at the counter…\nHe's kinda creepy…"
 	end
 end
-map78_npc3=||do
+map.npc[3]=||do
 	if mapFlagGet(164) then
 		--_0a7d45
 		dialog"Figaro Castle disappeared the day the world became…\nunzipped…"
@@ -155,7 +158,7 @@ map78_npc3=||do
 		dialog"Duncan's students have no peers!"
 	end
 end
-map78_npc4=||do
+map.npc[4]=||do
 	if mapFlagGet(164) then
 		--_0a7d5d
 		dialog"Figaro Castle had an accident under the desert.\nDon't know what happened to its people…"
@@ -166,7 +169,7 @@ map78_npc4=||do
 		dialog"Duncan made his son, Vargas, practice a strict martial arts lifestyle. Vargas resented it."
 	end
 end
-map78_npc5=||do
+map.npc[5]=||do
 	if mapFlagGet(164) then
 		--_0a7d79
 		dialog"Now all these thieves are demanding all our time.\nPhew…I'm exhausted."
@@ -176,7 +179,7 @@ map78_npc5=||do
 		dialog"The Empire's been invading one town after the next.\nWe're not safe here!"
 	end
 end
-map78_npc6=||do
+map.npc[6]=||do
 	if mapFlagGet(261) then
 		--_0a7db8
 		_0acad9()
@@ -248,36 +251,36 @@ map78_npc6=||do
 	mapFlagSet(778, true)
 end
 
-map78_npc8=||do
+map.npc[8]=||do
 	dialog"Are kids allowed in here?\n[PAUSE]……What do you think?[CLEAR]Oh, all right…"
 end
 
-map78_npc9=||do
+map.npc[9]=||do
 	if not mapFlagGet(259) then return _0a7e50() end
 	dialog"I heard they grabbed a famous general who turned traitor![CLEAR]She's locked up somewhere in this town."
 end
-map78_npc10=||do
+map.npc[10]=||do
 	if not mapFlagGet(259) then return _0a7e50() end
 	dialog"Never a dull moment…\nTime to guard the passage under the big mansion…[CLEAR]Oh, well.\nLife is tough…"
 end
-map78_npc11=||do
+map.npc[11]=||do
 	if not mapFlagGet(259) then return _0a7e50() end
 	dialog"I heard there are 2 secret tunnels under the rich man's house.[CLEAR]One leads out of town, the other to one of these houses…"
 end
 
-map78_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x16, 0x2c}, useStartEvent=true}
 end
 
-map78_npc12=||do
+map.npc[12]=||do
 	dialog"Some guy came through here a little while ago looking for some secret treasure."
 end
-map78_npc13=||do
+map.npc[13]=||do
 	dialog"We're storming Figaro Castle! That treasure's rightfully ours!"
 end
 
-map78_start=||do
+map.start=||do
 	if mapFlagGet(460) then goto _0aec4f end
 	if not mapFlagGet(773) then goto _0aec4d end
 	playSong(7)
@@ -339,4 +342,4 @@ map78_start=||do
 	end}
 end
 
-end	-- setfenv
+return map

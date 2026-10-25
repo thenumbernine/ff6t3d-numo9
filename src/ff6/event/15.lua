@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map15_ ----------------
 -- Chocobo Stable
 
-map15_npc1=||do
+map.npc[1]=||do
 	if not mapFlagGet(308) then
 		_0cd2e4()
 		sleep(1/2)
@@ -75,14 +78,14 @@ map15_npc1=||do
 	)
 end
 
-map15_npc2=||do
+map.npc[2]=||do
 	playSound(217)
 	sleep(1/2)
 end
 
-map15_touch0=map15_touch1:=map15_touch2:=||do
+map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=16, dir=2, pos={0x08, 0x09}}
 end
 
-end	-- setfenv
+return map

@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map21_ ----------------
 -- Narshe: North Exterior (WoB)
 
-map21_start=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 	objScript{objIndex=17, cb=|objIndex|do
 		repeat
@@ -26,7 +29,7 @@ map21_start=||do
 	end}
 end
 
-map21_touch0=map21_touch1:=map21_touch2:=||do
+map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	if not mapFlagGet(571) or mapFlagGet(572) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
@@ -44,4 +47,4 @@ map21_touch0=map21_touch1:=map21_touch2:=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map51_ ----------------
 -- Narshe West Caves Defend-Terra Locke+Moogles Battle
 
@@ -43,11 +46,11 @@ local _0ccb82=||do
 	GameOver()
 end
 
-map51_npc9=||do
+map.npc[9]=||do
 	updateParty()
 end
 
-map51_npc3=||do
+map.npc[3]=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
 	if not battleFlagGet(64) then return _0caaba() end
 --_0caaec:
@@ -60,7 +63,7 @@ map51_npc3=||do
 	restoreDefaultParty()
 end
 
-map51_npc4=||do
+map.npc[4]=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
 	if not battleFlagGet(64) then return _0caaba() end
 --_0cab04:
@@ -73,7 +76,7 @@ map51_npc4=||do
 	restoreDefaultParty()
 end -- return
 
-map51_npc5=||do
+map.npc[5]=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
 	if not battleFlagGet(64) then return _0caaba() end
 --_0cab1c:
@@ -85,7 +88,8 @@ map51_npc5=||do
 	mapFlagSet(1548, false)
 	restoreDefaultParty()
 end -- return
-map51_npc6=||do
+
+map.npc[6]=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
 	if not battleFlagGet(64) then return _0caaba() end
 --_0cab34:
@@ -97,7 +101,8 @@ map51_npc6=||do
 	mapFlagSet(1549, false)
 	restoreDefaultParty()
 end -- return
-map51_npc7=||do
+
+map.npc[7]=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
 	if not battleFlagGet(64) then return _0caaba() end
 --_0cab4c:
@@ -109,7 +114,8 @@ map51_npc7=||do
 	mapFlagSet(1550, false)
 	restoreDefaultParty()
 end -- return
-map51_npc8=||do
+
+map.npc[8]=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
 	if not battleFlagGet(64) then return _0caaba() end
 --_0cab64:
@@ -122,7 +128,7 @@ map51_npc8=||do
 	restoreDefaultParty()
 end -- return
 
-map51_start=||do
+map.start=||do
 	if not mapFlagGet(303) then return end
 	if mapFlagGet(438) then return end
 	objScript{objIndex=19, cb=|objIndex|do
@@ -494,7 +500,7 @@ end
 
 -- must be the last boss,
 -- when you defeat him your single-party configuration is restored
-map51_npc2=||do
+map.npc[2]=||do
 	mapFlagSet(460, false)
 	mapFlagSet(700, false)
 	eventBattle{eventBattleOptionsIndex=6, background=63}
@@ -905,4 +911,4 @@ map51_npc2=||do
 	mapFlagSet(460, true)
 end -- return
 
-end	-- setfenv
+return map

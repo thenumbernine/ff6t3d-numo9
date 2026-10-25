@@ -1,7 +1,10 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map29_ ----------------
 -- Narshe: Cafe
 
-map29_start = assert(map30_start)
+map.start = require 'ff6.event.30'!.start
 
-end	-- setfenv
+return map

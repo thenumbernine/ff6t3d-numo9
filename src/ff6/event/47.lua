@@ -1,12 +1,15 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map47_ ----------------
 -- South Figaro: Exterior (Sneaking Out)
 
 -- TODO docks.lua?
-map47_npc0 = assert(map91_npc0)
+map.npc[0] = require 'ff6.event.91'.npc![0]
 
-map47_start=||do
+map.start=||do
 	changeMapPalette(14, 17)
 end
 
-end	-- setfenv
+return map

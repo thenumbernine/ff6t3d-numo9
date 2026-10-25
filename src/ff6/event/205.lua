@@ -2,6 +2,8 @@ return |env|do setfenv(1, env)
 ---------------- map205_ ----------------
 -- Jidoor: Chocobo Stable
 
+local map80 = require 'ff6.event.80'
+
 map205_npc1=||do
 	dialog"250 GP for a Chocobo ride!\nWell?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
@@ -33,7 +35,7 @@ map205_npc1=||do
 	)
 end
 
-map205_npc0 = assert(map80_npc0)
-map205_start = assert(map80_start)
+map205_npc0 = map80.npc![0]
+map205_start = map80!.start
 
 end	-- setfenv

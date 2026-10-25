@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map93_ ----------------
 -- Sabin's House: Exterior
 
-map93_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(496) then return end
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=16, cb=|objIndex|do
@@ -74,4 +77,4 @@ map93_npc0=||do
 	end}
 end
 
-end	-- setfenv
+return map

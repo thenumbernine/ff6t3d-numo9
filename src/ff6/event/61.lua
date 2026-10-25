@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map61_ ----------------
 -- Figaro Castle Engine Room
 
-map61_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(735) then	-- 735 = AncientCastle_Flashback
 		--_0a681b
 		dialog"You found an ancient text at the library, right?"
@@ -14,20 +17,20 @@ map61_npc0=||do
 	end
 end
 
-map61_npc1=||do
+map.npc[1]=||do
 	dialog"I demand to see [EDGAR]!\nHow dare they keep us in this stinking pit!"
 end
-map61_npc2=||do
+map.npc[2]=||do
 	dialog"Hey! Let us outta here!"
 end
-map61_npc3=||do
+map.npc[3]=||do
 	dialog"Relax, they're just blowing off steam. But I'm telling you, there's no sense keeping us here![CLEAR]We're just small potatos compared to the real threat lurking out there! And King [EDGAR] knows it!"
 end
-map61_npc4=||do
+map.npc[4]=||do
 	dialog"I'm Lone Wolf, the pickpocket!"
 end
 
--- called by map61_npc5 & _0a695e (called by map61_npc5 & _0a694f (called by map61_npc5)))
+-- called by map.npc[5] & _0a695e (called by map.npc[5] & _0a694f (called by map.npc[5])))
 local _0a69ad=|objIndex|do	-- worldScript
 	objMoveDiag(objIndex, 1)
 	objMoveDiag(objIndex, 1)
@@ -59,7 +62,7 @@ local _0a69ad=|objIndex|do	-- worldScript
 	mapFlagSet(697, true)	-- 697 = ?
 end
 
--- called by map61_npc5
+-- called by map.npc[5]
 local _0a6931=|objIndex|do	-- worldScript
 	objMoveDiag(objIndex, 3)
 	objMoveDiag(objIndex, 3)
@@ -87,7 +90,7 @@ local _0a6931=|objIndex|do	-- worldScript
 	mapFlagSet(697, false)	-- 697 = ?
 end
 
--- called by map61_npc5 & _0a694f (called by map61_npc5)
+-- called by map.npc[5] & _0a694f (called by map.npc[5])
 local _0a695e=||do
 	dialog"There's something odd about this stratum…[CLEAR]It's as if we've bumped into something…\n[PROMPT] (Continue journey)\n[PROMPT] (Stop and explore)"
 	return callForDialogResult(
@@ -128,7 +131,7 @@ local _0a694f=|objIndex|do	-- world script
 	_0a695e()
 end
 
-map61_npc5=||do
+map.npc[5]=||do
 	--_0a682f
 	if mapFlagGet(164) then	-- inWoR
 		--_0a68dc
@@ -336,9 +339,9 @@ map61_npc5=||do
 	end
 end
 
-map61_npc6 = assert(map59_npc10)
+map.npc[6] = require 'ff6.event.59'.npc![10]
 
-map61_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(198)		-- 198 = WoRFigaroCastle_GotEdgar
 	and not mapFlagGet(199)	-- 199 = WoRFigaroCastle_Tentacles
 	then
@@ -395,7 +398,7 @@ map61_touch0=||do
 	objSetSolid(21, true)
 end
 
-map61_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(622) then return end	-- 622 = ?
 	objScript{objIndex=23, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -414,7 +417,7 @@ map61_touch1=||do
 	mapFlagSet(899, false)	-- 899 = npc flag #131
 end
 
-map61_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(205) then	-- 205 = DarylsTomb_GotFalcon
 		--_0a5f32
 		setMap{mapIndex=401, zUpper=true, dir=2, pos={0x2a, 0x05}, useStartEvent=true}
@@ -423,7 +426,7 @@ map61_touch2=||do
 	end
 end
 
-map61_start=||do
+map.start=||do
 	if not mapFlagGet(857) then	-- 857 = npc flag #89
 		setMapLayer{layer=1, x=35, y=35, w=1, h=2, data={1, 166}, refresh=true}
 		setMapLayer{layer=2, x=35, y=35, w=1, h=1, data={0}, refresh=true}
@@ -463,4 +466,4 @@ map61_start=||do
 	end}
 end
 
-end	-- setfenv
+return map

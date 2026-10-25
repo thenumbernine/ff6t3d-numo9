@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map23_ ----------------
 -- Intro Cutscene Narshe North Cliff
 
@@ -71,7 +74,7 @@ timerAddrs[0x0cd52d]=||do
 end
 
 --_0cd4a8:
-map23_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(572) or mapFlagGet(573) then return end
 	createObj(26)
 	objSetVisible(26, true)
@@ -105,27 +108,27 @@ map23_touch0=||do
 end
 
 --_0cd4dd:
-map23_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(573) or mapFlagGet(575) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 0)
 	end}
-	if not mapFlagGet(559) then map23_touch2() end
+	if not mapFlagGet(559) then map.touch[2]() end
 end
 
 --_0cd4f1:
-map23_touch3=||do
+map.touch[3]=||do
 	if not mapFlagGet(573) or mapFlagGet(575) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 0)
 	end}
-	map23_touch2()
+	map.touch[2]()
 end
 
 --_0cd4fe:
-map23_touch2=||do
+map.touch[2]=||do
 	if not mapFlagGet(573) or mapFlagGet(575) then return end
 	sleep(1/2)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -148,14 +151,14 @@ map23_touch2=||do
 end
 
 --_0cd523:
-map23_touch4=map23_touch5:=map23_touch6:=||do
+map.touch[4]=map.touch[5]:=map.touch[6]:=||do
 	if mapFlagGet(575) then return end
 	stopTimer(0)
 	setUserControl(true)
 end
 
 --_0cd594:
-map23_npc11=||do
+map.npc[11]=||do
 	if not mapFlagGet(575) then return end
 	dialog"Took the treasure from Lone Wolf, the pickpocket![CLEAR]\n[TAB 6]Got “Gold Hairpin”![END]"
 	sleep(1/2)
@@ -206,7 +209,7 @@ map23_npc11=||do
 end
 
 --_0cd5df:
-map23_npc12=||do
+map.npc[12]=||do
 	if not mapFlagGet(575) then return end
 	charResetStats(10, 10)
 	createObj(10)
@@ -380,4 +383,4 @@ map23_npc12=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

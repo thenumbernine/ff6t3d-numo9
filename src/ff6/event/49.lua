@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map49_ ----------------
 -- Narshe: Checkpoint Cave (WoB)
 
@@ -14,7 +17,7 @@ local _0ce405=||do
 	objSetSolid(23, false)
 end
 
-map49_touch18=||do
+map.touch[18]=||do
 	if mapFlagGet(496) then return end
 	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -96,7 +99,8 @@ map49_touch18=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	mapFlagSet(728, true)
 end
-map49_touch0=||do
+
+map.touch[0]=||do
 	eventVarCmp(eventVars[0], 0)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
@@ -192,7 +196,8 @@ map49_touch0=||do
 	eventVars[0] = 1
 	setUserControl(true)
 end
-map49_touch1=||do
+
+map.touch[1]=||do
 	eventVarCmp(eventVars[0], 7)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
@@ -288,7 +293,8 @@ map49_touch1=||do
 	eventVars[0] = 2
 	setUserControl(true)
 end
-map49_touch2=||do
+
+map.touch[2]=||do
 	eventVarCmp(eventVars[0], 1)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
@@ -384,7 +390,8 @@ map49_touch2=||do
 	eventVars[0] = 3
 	setUserControl(true)
 end
-map49_touch3=||do
+
+map.touch[3]=||do
 	eventVarCmp(eventVars[0], 3)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
@@ -480,7 +487,8 @@ map49_touch3=||do
 	eventVars[0] = 4
 	setUserControl(true)
 end
-map49_touch4=||do
+
+map.touch[4]=||do
 	if mapFlagGet(437) then return end
 	_0ce405()
 	playSound(223)
@@ -573,7 +581,8 @@ map49_touch4=||do
 	eventVars[0] = 5
 	setUserControl(true)
 end
-map49_touch5=||do
+
+map.touch[5]=||do
 	eventVarCmp(eventVars[0], 16)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
@@ -669,7 +678,8 @@ map49_touch5=||do
 	eventVars[0] = 6
 	setUserControl(true)
 end
-map49_touch6=||do
+
+map.touch[6]=||do
 	eventVarCmp(eventVars[0], 6)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
@@ -772,7 +782,8 @@ local _0cde9e=||do
 	eventVars[0] = 8
 	setUserControl(true)
 end
-map49_touch7=||do
+
+map.touch[7]=||do
 	eventVarCmp(eventVars[1], 7)
 	if mapFlagGet(416) then
 		eventVarCmp(eventVars[0], 21)
@@ -873,7 +884,7 @@ map49_touch7=||do
 	return _0cde9e()
 end
 
-map49_touch8=||do
+map.touch[8]=||do
 	eventVarCmp(eventVars[0], 4)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
@@ -969,7 +980,8 @@ map49_touch8=||do
 	eventVars[0] = 9
 	setUserControl(true)
 end
-map49_touch9=||do
+
+map.touch[9]=||do
 	eventVarCmp(eventVars[0], 9)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
@@ -1065,7 +1077,8 @@ map49_touch9=||do
 	eventVars[0] = 16
 	setUserControl(true)
 end
-map49_touch10=||do
+
+map.touch[10]=||do
 	eventVarCmp(eventVars[0], 18)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
@@ -1161,7 +1174,8 @@ map49_touch10=||do
 	eventVars[0] = 17
 	setUserControl(true)
 end
-map49_touch11=||do
+
+map.touch[11]=||do
 	eventVarCmp(eventVars[1], 7)
 	if mapFlagGet(416) then
 		eventVarCmp(eventVars[0], 8)
@@ -1261,7 +1275,8 @@ map49_touch11=||do
 	eventVars[0] = 18
 	setUserControl(true)
 end
-map49_touch12=||do
+
+map.touch[12]=||do
 	if mapFlagGet(437) then return end
 	_0ce405()
 	playSound(223)
@@ -1354,7 +1369,8 @@ map49_touch12=||do
 	eventVars[0] = 19
 	setUserControl(true)
 end
-map49_touch13=||do
+
+map.touch[13]=||do
 	eventVarCmp(eventVars[0], 17)
 	if not mapFlagGet(416) then
 		if mapFlagGet(437) then return end
@@ -1450,7 +1466,8 @@ map49_touch13=||do
 	eventVars[0] = 20
 	setUserControl(true)
 end
-map49_touch14=||do
+
+map.touch[14]=||do
 	if mapFlagGet(437) then return end
 	_0ce405()
 	playSound(223)
@@ -1542,7 +1559,8 @@ map49_touch14=||do
 	mapFlagSet(437, true)
 	setUserControl(true)
 end
-map49_touch15=||do
+
+map.touch[15]=||do
 	if mapFlagGet(437) then return end
 	_0ce405()
 	playSound(223)
@@ -1634,7 +1652,8 @@ map49_touch15=||do
 	mapFlagSet(437, true)
 	setUserControl(true)
 end
-map49_touch16=||do
+
+map.touch[16]=||do
 	if mapFlagGet(437) then return end
 	_0ce405()
 	playSound(223)
@@ -1726,7 +1745,8 @@ map49_touch16=||do
 	mapFlagSet(437, true)
 	setUserControl(true)
 end
-map49_touch17=||do
+
+map.touch[17]=||do
 	eventVarCmp(eventVars[1], 7)
 	if mapFlagGet(416) then
 		eventVarCmp(eventVars[0], 2)
@@ -1826,13 +1846,15 @@ map49_touch17=||do
 	eventVars[0] = 21
 	setUserControl(true)
 end
-map49_touch19=||do
+
+map.touch[19]=||do
 	if mapFlagGet(437) then return end
 	eventVars[0] = 0
 	eventVars[1] = 0
 	mapFlagSet(437, true)
 end
-map49_npc6=||do
+
+map.npc[6]=||do
 	playSound(204)
 	objScript{objIndex=16, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
@@ -1918,7 +1940,7 @@ map49_npc6=||do
 	playSound(141)
 	setUserControl(true)
 end
-map49_npc0=map49_npc1:=map49_npc2:=map49_npc3:=map49_npc4:=map49_npc5:=map49_npc7:=||do
+map.npc[0]=map.npc[1]:=map.npc[2]:=map.npc[3]:=map.npc[4]:=map.npc[5]:=map.npc[7]:=||do
 	eventBattle{eventBattleOptionsIndex=38, background=63}
 	PostBattle()
 	mapFlagSet(437, false)
@@ -1928,4 +1950,4 @@ map49_npc0=map49_npc1:=map49_npc2:=map49_npc3:=map49_npc4:=map49_npc5:=map49_npc
 	setUserControl(false)
 end
 
-end	-- setfenv
+return map

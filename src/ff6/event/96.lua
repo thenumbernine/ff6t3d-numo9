@@ -1,12 +1,15 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map96_ ----------------
 --- Mt. Kolts: Lower Exterior
 
-map96_start=||do
+map.start=||do
 	changeSpritePalette{func=5, color=7, intensity=0, 96, 111}
 end
 
-map96_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(13) then return end
 	mapFlagSet(13, true)
 	objScript{objIndex=16, cb=|objIndex|do
@@ -25,7 +28,7 @@ map96_touch0=||do
 	end}
 end
 
-map96_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(15) then return end
 	mapFlagSet(15, true)
 	objScript{objIndex=16, cb=|objIndex|do
@@ -39,4 +42,4 @@ map96_touch1=||do
 	end}
 end
 
-end	-- setfenv
+return map

@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map80_ ----------------
 --- South Figaro: Chocobo Stable
 
-map80_npc1=||do
+map.npc[1]=||do
 	dialog"Chocobo ride for 80 GP.\nHop aboard?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
@@ -51,18 +54,18 @@ end
 
 -- chocobo stable common:
 -- also used map173_npc1, map205_npc0
-map80_npc0=||do
+map.npc[0]=||do
 	playSound(217)
 end
 
-map80_touch0=map80_touch1:=map80_touch2:=||do
+map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x09, 0x21}, useStartEvent=true}
 end
 
 -- chocobo stable common:
 -- also map205_start
-map80_start=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 	--_0b69e9
 	objScript{objIndex=16, cb=|objIndex|do
@@ -87,4 +90,4 @@ map80_start=||do
 	end}
 end
 
-end	-- setfenv
+return map

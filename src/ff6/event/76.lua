@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map76_ ----------------
 -- South Figaro: Inn/Relic Shop
 
-map76_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(164) then
 		--_0a7881
 		openShopMenu(62)
@@ -11,11 +14,11 @@ map76_npc2=||do
 	end
 end
 
-map76_npc1=||do
+map.npc[1]=||do
 	dialog"The Empire attacked Figaro Castle?![CLEAR]Now we'll all be drawn into the battle!"
 end
 
-map76_npc3=||do
+map.npc[3]=||do
 	dialog"80 GP per night!\nWell?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
@@ -48,7 +51,7 @@ map76_npc3=||do
 	)
 end
 
-map76_npc4=||do
+map.npc[4]=||do
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=20, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -124,12 +127,12 @@ map76_npc4=||do
 	mapFlagSet(460, false)
 end
 
-map76_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x0f, 0x27}, useStartEvent=true}
 end
 
-map76_npc5=||do
+map.npc[5]=||do
 	if mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	dialog"GERAD: Let's go help 'em…\nHang on a sec… [PAUSE] ……?\n[PAUSE]Are you people STILL here?[CLEAR][CELES]: Be polite now…\n[EDGAR]!"
@@ -160,13 +163,13 @@ map76_npc5=||do
 	mapFlagSet(920, true)
 end
 
--- called by map76_npc0 & map85_npc0 & _0a85fb
+-- called by map.npc[0] & map85_npc0 & _0a85fb
 _0a861d=||do
 	dialog"MERCHANT: Sorry!"
 	mapFlagSet(504, true)
 end -- return
 
--- map76_npc0 & map85_npc0
+-- map.npc[0] & map85_npc0
 local _0a85fb = ||do
 	eventBattle{eventBattleOptionsIndex=10, background=43}
 	if not battleFlagGet(64) then return _0a85ba() end
@@ -187,7 +190,7 @@ local _0a85fb = ||do
 end
 
 -- also map85_npc0
-map76_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(504) then return _0a861d() end
 	if mapFlagGet(259) then
 		--_0a8623
@@ -205,4 +208,4 @@ map76_npc0=||do
 	end
 end
 
-end	-- setfenv
+return map

@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map35_ ----------------
 -- Narshe: Cliffs (WoR)
 
@@ -6,7 +9,7 @@ local _0c37c3=||do
 	setMapLayer{layer=1, x=7, y=8, w=5, h=6, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 9, 9, 9, 9, 85, 24, 25, 166, 108, 101, 146, 146, 146, 212, 244, 146, 146, 146, 212}, refresh=true}
 end
 
-map35_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(670) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
@@ -79,13 +82,13 @@ map35_touch0=||do
 	setUserControl(true)
 end
 
-map35_start=||do
+map.start=||do
 	if not mapFlagGet(670) then return end
 	setMapLayer{layer=3, x=8, y=9, w=3, h=4, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, refresh=true}
 	return _0c37c3()
 end
 
-map35_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(670) then return end
 	dialog"There's an opening in the cliff. Hop into it?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
@@ -131,4 +134,4 @@ map35_touch1=||do
 	)
 end
 
-end	-- setfenv
+return map

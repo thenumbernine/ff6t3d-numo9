@@ -2,7 +2,7 @@ return |env|do setfenv(1, env)
 ---------------- map162_ ----------------
 -- Mobliz: Relic Shop
 
-map162_touch1 = assert(map24_touch1)
+map162_touch1 = require 'ff6.event.24'.touch![1]
 
 map162_touch0=||do
 	if mapFlagGet(164) then

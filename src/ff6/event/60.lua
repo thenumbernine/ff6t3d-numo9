@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map60_ ----------------
 -- Figaro Castle Library
 
-map60_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		--_0a6c5a
 		dialog"Magicite gives humans magical powers?\nAmazing!"
@@ -14,7 +17,7 @@ map60_npc0=||do
 	end
 end
 
-map60_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(735) then
 		--_0a6c72
 		dialog"Ancient texts I'm studying speak of a “1000 year-old city beneath the sand.”[CLEAR]I wonder what this means, [CLEAR]“…when the queen stands and takes 5 steps…”"
@@ -26,7 +29,7 @@ map60_npc1=||do
 	end
 end
 
-map60_start=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 	if not mapFlagGet(8) then return end
 	createObj(18)
@@ -44,4 +47,4 @@ map60_start=||do
 	mapFlagSet(8, false)
 end
 
-end	-- setfenv
+return map

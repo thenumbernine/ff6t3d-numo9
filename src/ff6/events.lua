@@ -30,28 +30,28 @@ require 'ff6.event.story-3-fork'(env)
 -- Narshe, intro:
 require 'ff6.event.narshe'(env)
 -- (no scripts) require 'ff6.event.18'(env)	-- Narshe: Mountaintop (Intro)
-require 'ff6.event.19'(env)		-- Narshe: South Exterior (Intro)
-require 'ff6.event.20'(env)		-- Narshe: South Exterior (WoB)
-require 'ff6.event.23'(env)		-- Narshe: Cliffs (WoB)
-require 'ff6.event.30'(env)		-- Narshe: Other Rooms
-require 'ff6.event.39'(env)		-- Narshe: North Exterior (Intro)
-require 'ff6.event.41'(env)		-- Narshe: Whelk Cave (Intro)
-require 'ff6.event.42'(env)		-- Narshe: Tritoch's Cave (Intro)
-require 'ff6.event.50'(env)		-- Narshe: South Caves (WoB)
-require 'ff6.event.51'(env)		-- Narshe: 3-Party Cave (WoB)
-require 'ff6.event.104'(env)	-- Narshe: Beginner's House (main room)
-require 'ff6.event.105'(env)	-- Narshe: Beginner's House (left room)
-require 'ff6.event.106'(env)	-- Narshe: Beginner's House (middle room)
-require 'ff6.event.107'(env)	-- Narshe: Beginner's House (right room)
+--require 'ff6.event.19'(env)		-- Narshe: South Exterior (Intro)
+--require 'ff6.event.20'(env)		-- Narshe: South Exterior (WoB)
+--require 'ff6.event.23'(env)		-- Narshe: Cliffs (WoB)
+--require 'ff6.event.30'(env)		-- Narshe: Other Rooms
+--require 'ff6.event.39'(env)		-- Narshe: North Exterior (Intro)
+--require 'ff6.event.41'(env)		-- Narshe: Whelk Cave (Intro)
+--require 'ff6.event.42'(env)		-- Narshe: Tritoch's Cave (Intro)
+--require 'ff6.event.50'(env)		-- Narshe: South Caves (WoB)
+--require 'ff6.event.51'(env)		-- Narshe: 3-Party Cave (WoB)
+--require 'ff6.event.104'(env)	-- Narshe: Beginner's House (main room)
+--require 'ff6.event.105'(env)	-- Narshe: Beginner's House (left room)
+--require 'ff6.event.106'(env)	-- Narshe: Beginner's House (middle room)
+--require 'ff6.event.107'(env)	-- Narshe: Beginner's House (right room)
 -- narshe after the 3-way-split joins
-require 'ff6.event.21'(env)		-- Narshe: North Exterior (WoB)
-require 'ff6.event.22'(env)		-- Narshe: Hills Maze (WoB)
-require 'ff6.event.24'(env)		-- Narshe: Weapon Shop
-require 'ff6.event.25'(env)		-- Narshe: Armor Shop
-require 'ff6.event.26'(env)		-- Narshe: Item Shop
-require 'ff6.event.27'(env)		-- Narshe: Relic Shop
-require 'ff6.event.28'(env)		-- Narshe: Inn
-require 'ff6.event.29'(env)		-- Narshe: Cafe
+--require 'ff6.event.21'(env)		-- Narshe: North Exterior (WoB)
+--require 'ff6.event.22'(env)		-- Narshe: Hills Maze (WoB)
+--require 'ff6.event.24'(env)		-- Narshe: Weapon Shop
+--require 'ff6.event.25'(env)		-- Narshe: Armor Shop
+--require 'ff6.event.26'(env)		-- Narshe: Item Shop
+--require 'ff6.event.27'(env)		-- Narshe: Relic Shop
+--require 'ff6.event.28'(env)		-- Narshe: Inn
+--require 'ff6.event.29'(env)		-- Narshe: Cafe
 -- (no scripts) require 'ff6.event.31'(env)		-- Narshe: Chocobo Stable
 -- (no scripts) require 'ff6.event.43'(env)		-- Narshe: Tritoch's Cave (WoB)
 
@@ -63,58 +63,58 @@ require 'ff6.event.250'(env)	-- Vector: Castle Interior
 -- World Map, Narshe to Figaro Castle:
 --require 'ff6.event.0'(env)		-- World of Balance
 -- (no scripts) require 'ff6.event.14'(env)	-- Chocobo Stable: Exterior (WoB)
-require 'ff6.event.15'(env)		-- Chocobo Stable: Interior
+--require 'ff6.event.15'(env)		-- Chocobo Stable: Interior
 
 -- Figaro Castle
 require 'ff6.event.figaro-castle'(env)
-require 'ff6.event.55'(env)		-- Figaro Castle: Exterior
-require 'ff6.event.57'(env)		-- Figaro Castle: West Tower
-require 'ff6.event.58'(env)		-- Figaro Castle: Throne Room
-require 'ff6.event.59'(env)		-- Figaro Castle: Other Rooms
-require 'ff6.event.60'(env)		-- Figaro Castle: Library
-require 'ff6.event.61'(env)		-- Figaro Castle: Switch Room and Prison
+--require 'ff6.event.55'(env)		-- Figaro Castle: Exterior
+--require 'ff6.event.57'(env)		-- Figaro Castle: West Tower
+--require 'ff6.event.58'(env)		-- Figaro Castle: Throne Room
+--require 'ff6.event.59'(env)		-- Figaro Castle: Other Rooms
+--require 'ff6.event.60'(env)		-- Figaro Castle: Library
+--require 'ff6.event.61'(env)		-- Figaro Castle: Switch Room and Prison
 -- (no scripts) require 'ff6.event.54'(env)	-- Figaro Castle: Submerging
 -- (no scripts) require 'ff6.event.56'(env)	-- Figaro Castle: Empty Desert
 -- (no scripts) requrie 'ff6.event.67'(env)	-- Figaro Castle: Night Time
 
 -- Cave To South Figaro
-require 'ff6.event.71'(env)		-- Cave to South Figaro: Outside
-require 'ff6.event.73'(env)		-- Cave to South Figaro: Turtle Room (Terra/Locke/Edgar)
-require 'ff6.event.72'(env)		-- Cave to South Figaro (Terra/Locke/Edgar)
+--require 'ff6.event.71'(env)		-- Cave to South Figaro: Outside
+--require 'ff6.event.73'(env)		-- Cave to South Figaro: Turtle Room (Terra/Locke/Edgar)
+--require 'ff6.event.72'(env)		-- Cave to South Figaro (Terra/Locke/Edgar)
 
 -- Sabin's House
-require 'ff6.event.93'(env)		-- Sabin's House: Exterior
-require 'ff6.event.94'(env)		-- Sabin's House: Interior
+--require 'ff6.event.93'(env)		-- Sabin's House: Exterior
+--require 'ff6.event.94'(env)		-- Sabin's House: Interior
 
 -- South Figaro
 require 'ff6.event.south-figaro'(env)
-require 'ff6.event.75'(env)		-- South Figaro: Exterior (WoB)
-require 'ff6.event.76'(env)		-- South Figaro: Inn/Relic Shop
-require 'ff6.event.77'(env)		-- South Figaro: Arsenal
-require 'ff6.event.78'(env)		-- South Figaro: Cafe
+--require 'ff6.event.75'(env)		-- South Figaro: Exterior (WoB)
+--require 'ff6.event.76'(env)		-- South Figaro: Inn/Relic Shop
+--require 'ff6.event.77'(env)		-- South Figaro: Arsenal
+--require 'ff6.event.78'(env)		-- South Figaro: Cafe
 -- (no scripts) require 'ff6.event.79'(env)	-- South Figaro (Unused)
-require 'ff6.event.80'(env)		-- South Figaro: Chocobo Stable
-require 'ff6.event.81'(env)		-- South Figaro: Rich Man's House
+--require 'ff6.event.80'(env)		-- South Figaro: Chocobo Stable
+--require 'ff6.event.81'(env)		-- South Figaro: Rich Man's House
 -- (no scripts) require 'ff6.event.82'(env)	-- South Figaro: Interior (Unused)
-require 'ff6.event.83'(env)		-- South Figaro: Basement
-require 'ff6.event.84'(env)		-- South Figaro: Clock Room
-require 'ff6.event.85'(env)		-- South Figaro: Item Shop
-require 'ff6.event.86'(env)		-- South Figaro: Other Rooms
+--require 'ff6.event.83'(env)		-- South Figaro: Basement
+--require 'ff6.event.84'(env)		-- South Figaro: Clock Room
+--require 'ff6.event.85'(env)		-- South Figaro: Item Shop
+--require 'ff6.event.86'(env)		-- South Figaro: Other Rooms
 -- (no scripts) require 'ff6.event.87'(env)	-- South Figaro: Escape Tunnel
-require 'ff6.event.88'(env)		-- South Figaro: Basement Save Point
+--require 'ff6.event.88'(env)		-- South Figaro: Basement Save Point
 -- (no scripts) require 'ff6.event.89'(env)	-- South Figaro: Basement Treasure Rooms
-require 'ff6.event.91'(env)		-- South Figaro: Docks
+--require 'ff6.event.91'(env)		-- South Figaro: Docks
 -- (no scripts) require 'ff6.event.220'(env)	-- South Figaro: Docks (Unused)
 
 -- Mt Kolts:
-require 'ff6.event.95'(env)		-- Mt. Kolts: Entrance
+--require 'ff6.event.95'(env)		-- Mt. Kolts: Entrance
 -- (no scripts) require 'ff6.event.100'(env)	-- Mt. Kolts: Interior
-require 'ff6.event.96'(env)		-- Mt. Kolts: Lower Exterior
+--require 'ff6.event.96'(env)		-- Mt. Kolts: Lower Exterior
 -- (no scripts) require 'ff6.event.102'(env)	-- Mt. Kolts: Back Side Exterior
-require 'ff6.event.97'(env)		-- Mt. Kolts: Upper Exterior
-require 'ff6.event.103'(env)	-- Mt. Kolts: Save Point
-require 'ff6.event.98'(env)		-- Mt. Kolts: Vargas' Area
-require 'ff6.event.101'(env)	-- Mt. Kolts: Exit
+--require 'ff6.event.97'(env)		-- Mt. Kolts: Upper Exterior
+--require 'ff6.event.103'(env)	-- Mt. Kolts: Save Point
+--require 'ff6.event.98'(env)		-- Mt. Kolts: Vargas' Area
+--require 'ff6.event.101'(env)	-- Mt. Kolts: Exit
 -- (no scripts) require 'ff6.event.99'(env)	-- Mt. Kolts (Unused)
 
 -- Returner's Hideout:
@@ -134,13 +134,13 @@ require 'ff6.event.114'(env)	-- Lete River: Caves
 --require 'ff6.event.9'(env)		-- Blank Map (3 Scenarios)
 
 -- locke's scenerio:
-require 'ff6.event.69'(env)		-- Cave to South Figaro (Locke/Celes)
-require 'ff6.event.70'(env)		-- Cave to South Figaro: Turtle Room (Locke/Celes)
+--require 'ff6.event.69'(env)		-- Cave to South Figaro (Locke/Celes)
+--require 'ff6.event.70'(env)		-- Cave to South Figaro: Turtle Room (Locke/Celes)
 
 -- banon's scenerio
 -- (no scripts) require 'ff6.event.48'(env)		-- Narshe: Cave to Checkpoint (WoB)
-require 'ff6.event.49'(env)		-- Narshe: Checkpoint Cave (WoB)
-require 'ff6.event.52'(env)		-- Narshe: Moogle Cave (WoB)
+--require 'ff6.event.49'(env)		-- Narshe: Checkpoint Cave (WoB)
+--require 'ff6.event.52'(env)		-- Narshe: Moogle Cave (WoB)
 -- (no scripts) require 'ff6.event.40'(env)	-- Narshe: Caves (Unused)
 
 -- sabin's scenerio
@@ -205,7 +205,7 @@ require 'ff6.event.187'(env)	-- Nikeah: Docks
 
 -- (no scripts) require 'ff6.event.2'(env)	-- Serpent Trench
 require 'ff6.event.175'(env)	-- Serpent Trench: Caves
-require 'ff6.event.47'(env)		-- South Figaro: Exterior (Sneaking Out)
+--require 'ff6.event.47'(env)		-- South Figaro: Exterior (Sneaking Out)
 
 require 'ff6.event.kohlingen'(env)
 require 'ff6.event.188'(env)	-- Kohlingen: Exterior (WoB)
@@ -392,14 +392,14 @@ require 'ff6.event.150'(env)	-- Mobliz: Cave 2
 require 'ff6.event.154'(env)	-- Mobliz: Cave 1
 
 -- gerad
-require 'ff6.event.74'(env)		-- South Figaro: Exterior (WoR)
-require 'ff6.event.68'(env)		-- Cave to South Figaro (WoR)
-require 'ff6.event.90'(env)		-- Cave to South Figaro: Turtle Room (WoR)
+--require 'ff6.event.74'(env)		-- South Figaro: Exterior (WoR)
+--require 'ff6.event.68'(env)		-- Cave to South Figaro (WoR)
+--require 'ff6.event.90'(env)		-- Cave to South Figaro: Turtle Room (WoR)
 -- (no scripts) require 'ff6.event.92'(env)		-- South Figaro: Cave Behind Turtle
-require 'ff6.event.53'(env)		-- Cave to South Figaro: Siegfried's Tunnel
-require 'ff6.event.62'(env)		-- Figaro Castle: Upper Basement
-require 'ff6.event.63'(env)		-- Figaro Castle: Lower Basement
-require 'ff6.event.64'(env)		-- Figaro Castle: Engine Room
+--require 'ff6.event.53'(env)		-- Cave to South Figaro: Siegfried's Tunnel
+--require 'ff6.event.62'(env)		-- Figaro Castle: Upper Basement
+--require 'ff6.event.63'(env)		-- Figaro Castle: Lower Basement
+--require 'ff6.event.64'(env)		-- Figaro Castle: Engine Room
 -- (no scripts) require 'ff6.event.65'(env)		-- Figaro Castle: Treasury
 -- (no scripts) require 'ff6.event.66'(env)		-- Figaro Castle: Basement Treasure Room
 
@@ -448,15 +448,15 @@ require 'ff6.event.shadows-dreams'(env)
 -- (no scripts) require 'ff6.event.342'(env)	-- Thamasa: Exterior (Baram & Clyde)
 
 -- narshe / mog / umaro
-require 'ff6.event.32'(env)		-- Narshe: South Exterior (WoR)
-require 'ff6.event.33'(env)		-- Narshe: North Exterior (WoR)
-require 'ff6.event.34'(env)		-- Narshe: Hills Maze (WoR)
+--require 'ff6.event.32'(env)		-- Narshe: South Exterior (WoR)
+--require 'ff6.event.33'(env)		-- Narshe: North Exterior (WoR)
+--require 'ff6.event.34'(env)		-- Narshe: Hills Maze (WoR)
 require 'ff6.event.umaros-cave'(env)
-require 'ff6.event.35'(env)		-- Narshe: Cliffs (WoR)
+--require 'ff6.event.35'(env)		-- Narshe: Cliffs (WoR)
 -- (no scripts) require 'ff6.event.36'(env)		-- Narshe: North Caves (WoR)
 -- (no scripts) require 'ff6.event.37'(env)		-- Narshe: 3-Party Cave (WoR)
 -- (no scripts) require 'ff6.event.38'(env)		-- Narshe: South Caves (WoR)
-require 'ff6.event.44'(env)		-- Narshe: Moogle Cave (WoR)
+--require 'ff6.event.44'(env)		-- Narshe: Moogle Cave (WoR)
 require 'ff6.event.281'(env)	-- Umaro's Cave: Other Caves
 require 'ff6.event.282'(env)	-- Umaro's Cave: Second Cave
 require 'ff6.event.283'(env)	-- Umaro's Cave: Umaro's Room

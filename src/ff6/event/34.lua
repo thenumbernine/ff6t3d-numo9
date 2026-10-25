@@ -1,14 +1,17 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map34_ ----------------
 -- Narshe: Hills Maze (WoR)
 
-map34_touch0 = assert(SavePoint)
+map.touch[0] = require 'ff6.event.common'!.SavePoint
 
-map34_start=||do
+map.start=||do
 	objEnableCollisionEvent(17, true)
 end
 
-map34_npc1=||do
+map.npc[1]=||do
 	eventBattle{eventBattleOptionsIndex=132, background=63}
 	PostBattle()
 	objSetVisible(17, false)
@@ -19,4 +22,4 @@ map34_npc1=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

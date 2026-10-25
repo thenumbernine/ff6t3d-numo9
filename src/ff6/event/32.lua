@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map32_ ----------------
 -- Narshe: South Exterior (WoR)
 
@@ -93,42 +96,42 @@ local _0c0a22=||do
 end
 
 
-map32_npc1=||do
+map.npc[1]=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(17, false)
 	mapFlagSet(1728, false)
 end
-map32_npc2=||do
+map.npc[2]=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(18, false)
 	mapFlagSet(1729, false)
 end
-map32_npc3=||do
+map.npc[3]=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(19, false)
 	mapFlagSet(1730, false)
 end
-map32_npc4=||do
+map.npc[4]=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(20, false)
 	mapFlagSet(1731, false)
 end
-map32_npc5=||do
+map.npc[5]=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(21, false)
 	mapFlagSet(1732, false)
 end
-map32_npc6=||do
+map.npc[6]=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
@@ -137,7 +140,7 @@ map32_npc6=||do
 end
 
 -- also map33_start
-map32_start=||do
+map.start[]=||do
 	mapFlagSet(672, true)
 	for i=1,31 do
 		changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
@@ -153,7 +156,7 @@ map32_start=||do
 	end
 end
 
-map32_touch0=map32_touch1:=map32_touch2:=||do
+map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	if mapFlagGet(667) then return end
 	createObj(16)
 	sortObjects()
@@ -180,7 +183,7 @@ map32_touch0=map32_touch1:=map32_touch2:=||do
 	setUserControl(true)
 end
 
-map32_touch3=||do
+map.touch[3]=||do
 	if mapFlagGet(496) or not mapFlagGet(436) or not mapFlagGet(432) then return end
 	setMapLayer{layer=1, x=14, y=54, w=3, h=3, data={246, 247, 210, 82, 0, 248, 98, 0, 97}}
 	setMapLayer{layer=2, x=14, y=54, w=3, h=3, data={219, 219, 1, 219, 219, 219, 219, 251, 240}}
@@ -191,4 +194,4 @@ map32_touch3=||do
 	mapFlagSet(496, true)
 end
 
-end	-- setfenv
+return map

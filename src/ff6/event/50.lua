@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map50_ ----------------
 -- Narshe West Caves
 
-map50_touch1=assert(SavePoint)
+map.touch[1] = require 'ff6.event.common'!.SavePoint
 
-map50_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(302) then return end
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -1218,4 +1221,4 @@ map50_touch0=||do
 	)
 end
 
-end	-- setfenv
+return map

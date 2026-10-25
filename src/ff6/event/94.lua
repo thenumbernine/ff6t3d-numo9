@@ -1,24 +1,27 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map94_ ----------------
 -- Sabin's House: Interior
 
-map94_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(436) or mapFlagGet(16) or not mapFlagGet(433) then return end
 	dialog("[EDGAR]: Flowers…\nHis favorite…", {bottomOfScreen=true})
 	mapFlagSet(496, true)
 end
-map94_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(436) or mapFlagGet(16) or not mapFlagGet(432) then return end
 	dialog("[EDGAR]: And this…\nHis favorite tea…", {bottomOfScreen=true})
 	mapFlagSet(496, true)
 end
-map94_touch2=map94_touch3:=||do
+map.touch[2]=map.touch[3]:=||do
 	if not mapFlagGet(436) or mapFlagGet(16) or not mapFlagGet(432) then return end
 	dialog("[EDGAR]: These dishes!\nThey were his favorite!", {bottomOfScreen=true})
 	mapFlagSet(496, true)
 end
 
-map94_touch4=||do
+map.touch[4]=||do
 	if mapFlagGet(256) or mapFlagGet(16) then return end
 	if not mapFlagGet(432) then
 		--_0a814e
@@ -111,7 +114,7 @@ map94_touch4=||do
 end
 
 -- TODO also map24_touch1, map162_touch1
-map94_touch5=map94_touch6:=map94_touch7:=||do
+map.touch[5]=map.touch[6]:=map.touch[7]:=||do
 	if mapFlagGet(437) then return end
 	mapFlagSet(437, true)
 	fadeOutSong(48)
@@ -125,4 +128,4 @@ map94_touch5=map94_touch6:=map94_touch7:=||do
 	fadeIn(8)
 end
 
-end	-- setfenv
+return map

@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map44_ ----------------
 -- Narshe: Moogle Cave (WoR)
 
-map44_npc0=||do
+map.npc[0]=||do
 	MoveToFaceUpAtNPC()
 	mapFlagSet(460, true)
 	playSong(49)
@@ -261,4 +264,4 @@ map44_npc0=||do
 	end
 end
 
-end	-- setfenv
+return map

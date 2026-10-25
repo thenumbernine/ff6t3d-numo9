@@ -1,11 +1,14 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map41_ ----------------
 -- Narshe Caves: Intro North Mines & West Cave to south exit
 
-map41_touch3=assert(SavePoint)
+map.touch[3]=assert(SavePoint)
 
 --_0c9e23:
-map41_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(300) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
@@ -114,7 +117,7 @@ map41_touch0=||do
 end
 
 --_0c9ef2:
-map41_start=||do
+map.start=||do
 	if not mapFlagGet(300) then
 		setMapLayer{layer=1, x=41, y=5, w=3, h=4, data={29, 13, 13, 150, 146, 12, 91, 91, 91, 17, 17, 17}, refresh=true}
 		setMapLayer{layer=2, x=41, y=5, w=3, h=4, data={95, 95, 95, 95, 95, 95, 146, 146, 146, 146, 146, 146}, refresh=true}
@@ -125,12 +128,12 @@ map41_start=||do
 	objSetVehicle(15, 2, true)
 end
 
-map41_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(1) then return end
 	setMap{mapIndex=39, dir=2, pos={0x1f, 0x16}}
 end
 
-map41_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(309) then return end
 	createObj(16)
 	objSetVisible(16, true)
@@ -163,4 +166,4 @@ map41_touch2=||do
 	mapFlagSet(309, true)
 end
 
-end	-- setfenv
+return map

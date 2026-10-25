@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map53_ ----------------
 -- Cave to South Figaro: Siegfried's Tunnel
 
-map53_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(921) then return end
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -33,9 +36,9 @@ map53_touch0=||do
 	mapFlagSet(921, false)
 end
 
-map53_start=||do
+map.start=||do
 	if not mapFlagGet(198) then return end
 	setMapLayer{layer=1, x=21, y=56, w=1, h=1, data={17}, refresh=true}
 end
 
-end	-- setfenv
+return map

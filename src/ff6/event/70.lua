@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map70_ ----------------
 -- Cave to South Figaro: Turtle Room (Locke/Celes)
 
-map70_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(176) then return end
 	mapFlagSet(176, true)
 	spcInterrupt(0xc00082)
@@ -12,7 +15,7 @@ map70_touch1=||do
 	spcInterrupt(0xff0082)
 end
 
-map70_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(30) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
@@ -42,6 +45,6 @@ map70_touch0=||do
 	_0aad4c()	-- in ff6.event.story-3-fork
 end
 
-map70_touch2 = assert(map73_touch1)
+map.touch[2] = require 'ff6.event.73'.touch![1]
 
-end	-- setfenv
+return map

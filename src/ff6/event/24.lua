@@ -1,9 +1,12 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map24_ ----------------
 -- Narshe: Weapon Shop
 
--- also map94_touch5, map94_touch6, map94_touch7, map162_touch1, 
-map24_touch1 = ||do
+-- also map94_touch5, map94_touch6, map94_touch7, map162_touch1,
+map.touch[1] = ||do
 	if mapFlagGet(437) then return end
 	mapFlagSet(437, true)
 	fadeOutSong(48)
@@ -17,7 +20,7 @@ map24_touch1 = ||do
 	fadeIn(8)
 end
 
-map24_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(182) then
 		--_0c0b6c
 		dialog"I'll stay here.\nThis is my home."
@@ -55,14 +58,14 @@ map24_npc2=||do
 	)
 end
 
-map24_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x20, 0x20}, useStartEvent=true}
 end
 
-map24_start=assert(map30_start)
+map.start = require 'ff6.event.30'!.start
 
-map24_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		--_0cd25f
 		openShopMenu(68)
@@ -74,4 +77,4 @@ map24_npc0=||do
 	end
 end
 
-end	-- setfenv
+return map

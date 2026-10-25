@@ -1,20 +1,23 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map25_ ----------------
 -- Narshe: Armor Shop
 
-map25_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x2e, 0x0c}, useStartEvent=true}
 end
 
-map25_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x2b, 0x0d}, useStartEvent=true}
 end
 
-map25_start = assert(map30_start)
+map.start = require 'ff6.event.30'!.start
 
-map25_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		--_0cd274
 		openShopMenu(69)
@@ -26,4 +29,4 @@ map25_npc0=||do
 	end
 end
 
-end	-- setfenv
+return map

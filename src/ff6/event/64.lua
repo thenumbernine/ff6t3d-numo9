@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map64_ ----------------
 -- Figaro Castle: Engine Room
 
-map64_npc10=||do
+map.npc[10]=||do
 	setMapLayer{layer=1, x=29, y=5, w=1, h=2, data={6, 22}, refresh=true}
 	MoveToFaceUpAtNPC()
 	SetPartyForCharFlag()
@@ -279,7 +282,7 @@ map64_npc10=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 end
 
-map64_start=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 	if not mapFlagGet(1008) then return end
 
@@ -397,4 +400,4 @@ map64_start=||do
 	objScript{objIndex=25, cb=cb'_0aeb66'}
 end
 
-end	-- setfenv
+return map

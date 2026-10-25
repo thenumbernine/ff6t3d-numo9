@@ -1,15 +1,18 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map28_ ----------------
 -- Narshe: Inn
 
-map28_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x29, 0x26}, useStartEvent=true}
 end
 
-map28_start = assert(map30_start)
+map.start = require 'ff6.event.30'!.start
 
-map28_npc0=||do
+map.npc[0]=||do
 	dialog"200 GP per night!\nNeed a rest?\n[PROMPT] Sure\n[PROMPT] Nope"
 	return callForDialogResult(
 		||do
@@ -38,4 +41,4 @@ map28_npc0=||do
 	)
 end
 
-end	-- setfenv
+return map

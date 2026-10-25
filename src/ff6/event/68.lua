@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map68_ ----------------
 -- Cave to South Figaro (WoR)
 
-map68_npc0=||do
+map.npc[0]=||do
 	dialog"SIGFRIED: Pretty dangerous from here on. I'll go in first and clear out all the monsters. Wait here."
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 3)
@@ -12,4 +15,4 @@ map68_npc0=||do
 	mapFlagSet(921, true)
 end
 
-end	-- setfenv
+return map

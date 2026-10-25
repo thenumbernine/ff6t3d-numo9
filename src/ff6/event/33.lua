@@ -1,7 +1,10 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map33_ ----------------
 -- Narshe: North Exterior (WoR)
 
-map33_start = assert(map32_start)
+map.start = require 'ff6.event.32'!.start
 
-end	-- setfenv
+return map

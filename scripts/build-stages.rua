@@ -402,8 +402,9 @@ these are all outside vs inside flags:
 		f:write('\t\t', 'class = "TouchTrigger",\n')
 		f:write('\t\t', 'pos = {'..x..', '..y..', 0},\n')
 		f:write('\t\t', 'size = {1, 1, 1},\n')
-		f:write('\t\t', "touchID = 'map", tostring(mapIndex), '_touch', tostring(touchTriggerIndex), "',\n")
 		--f:write('\t\t', 'onPlayerTouch = |...| mapTouch("map'..mapIndex..'_touch'..touchTriggerIndex..'", ...),\n')
+		--f:write('\t\t', "touchID = 'map", tostring(mapIndex), '_touch', tostring(touchTriggerIndex), "',\n")
+		f:write('\t\t', 'touchIndex = ', tostring(touchTriggerIndex), ',\n')
 		f:write('\t', '},\n')
 	end
 

@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map98_ ----------------
 --- Mt. Kolts: Vargas' Area
 
-map98_touch0=map98_touch1:=||do
+map.touch[0]=map.touch[1]:=||do
 	if mapFlagGet(266) then return end
 	mapFlagSet(266, true)
 	mapFlagSet(796, true)
@@ -29,7 +32,8 @@ map98_touch0=map98_touch1:=||do
 		objSetDir(objIndex, 3)
 	end}
 end
-map98_npc0=||do
+
+map.npc[0]=||do
 	_0acad9()
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
@@ -337,4 +341,4 @@ map98_npc0=||do
 	mapFlagSet(773, false)
 end
 
-end	-- setfenv
+return map

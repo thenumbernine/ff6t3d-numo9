@@ -1,29 +1,34 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map59_ ----------------
 -- Figaro Castle Indoors
+
+local map55_start = require 'ff6.event.55'!.start
 
 -- map59 only:
 local _0a6790=||do
 	dialog"Submerged, this castle could even travel under a mountain range!"
 end
 
-map59_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(72) then return _0a6790() end
 	dialog"I heard the Empire is using something called “magic”…"
 end
-map59_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(72) then return _0a6790() end
 	dialog"Gestahl has harnessed the power of magic.\nWho can stop him now?!"
 end
 
-map59_npc2 = assert(map58_npc4)
+map.npc[2] = require 'ff6.event.58'.npc![4]
 
 local _0ad043=||do
 	setMapLayer{layer=1, x=22, y=24, w=3, h=2, data={8, 9, 10, 24, 25, 26}, refresh=true}
 end
 
 -- notice this calls into map55_start()
-map59_npc3=||do
+map.npc[3]=||do
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=19, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -227,7 +232,7 @@ print('!!!!! SETTING OBJINDEX=19 <-> NPCS[4] TO 28, 15 (FLIPPED 48)')
 	setUserControl(true)
 end
 
-map59_npc4=||do
+map.npc[4]=||do
 	dialog"Though [EDGAR] showers his attentions on women, most are too smart to pay any attention to him."
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(420) then
@@ -235,7 +240,7 @@ map59_npc4=||do
 	end
 end
 
-map59_npc5=||do
+map.npc[5]=||do
 	if mapFlagGet(164) then
 		--_0a6c42
 		dialog"Several of the castle's citizens left to join the Cult of Kefka.[CLEAR]If a loved one should call out a cult member's name, however…"
@@ -254,7 +259,7 @@ map59_npc5=||do
 	end
 end
 
-map59_npc6=map59_npc7:=||do
+map.npc[6]=map.npc[7]:=||do
 	dialog"You must be tired!\nHow about a rest?"
 end
 
@@ -264,7 +269,7 @@ end
 local _0a67e2=||do
 	dialog"MERCHANT: Sir [SABIN], I can't take your money![CLEAR][SABIN]: Take it!\nHaven't you heard? My brother says I'm a notorious spendthrift!"
 end
-map59_npc8=||do
+map.npc[8]=||do
 	setCharSwitchFlags(0xde)
 	charSwitch{
 		{4, _0a67de},
@@ -280,7 +285,7 @@ map59_npc8=||do
 		openShopMenu(4)
 	end
 end
-map59_npc9=||do
+map.npc[9]=||do
 	setCharSwitchFlags(0xde)
 	charSwitch{
 		{4, _0a67de},
@@ -298,11 +303,11 @@ map59_npc9=||do
 end
 
 -- also map61_npc6, map62_npc0, map63_npc0
-map59_npc10=||do
+map.npc[10]=||do
 	dialog"I…it was awful…"
 end
 
-map59_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(437) or not mapFlagGet(432) then return end
 	mapFlagSet(437, true)
 	dialog"Need a rest?\n[PROMPT](Yes)\n[PROMPT](No)"
@@ -904,7 +909,7 @@ map59_touch0=||do
 	)
 end
 
-map59_start=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 	objScript{objIndex=20, cb=|objIndex|do
 		repeat
@@ -918,4 +923,4 @@ map59_start=||do
 	end}
 end
 
-end	-- setfenv
+return map

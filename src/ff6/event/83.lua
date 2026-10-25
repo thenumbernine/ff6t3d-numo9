@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map83_ ----------------
 --- South Figaro: Basement
 
--- used by map83_touch2 & _0a889d (used by map83_npc3)
+-- used by map.touch[2] & _0a889d (used by map.npc[3])
 local _0a867c=||do
 	objSetSprite(1, 1)
 	objSetPal(1, 1)
@@ -12,7 +15,7 @@ local _0a867c=||do
 	battleFlagSet(77, false)
 end
 
--- used by map83_npc3
+-- used by map.npc[3]
 local _0a889d=||do
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
@@ -414,10 +417,10 @@ local _0a86a4=||do
 end
 
 
-map83_touch3 = assert(map81_touch0)
-map83_touch4 = assert(map75_touch0)
+map.touch[3] = require 'ff6.event.81'.touch![0]
+map.touch[4] = require 'ff6.event.75'.touch![0]
 
-map83_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(496) then
 		--_0a7f74
 		dialog"SOLDIER: …more soup…'n…"
@@ -462,7 +465,7 @@ map83_npc1=||do
 				objMove(objIndex, 1, 1)
 				objEnableAnimation(objIndex)
 			end}
-			map83_start()
+			map.start[]()
 			objSetSolid(49, true)
 			objSetSolid(17, true)
 			mapFlagSet(465, true)
@@ -472,7 +475,7 @@ map83_npc1=||do
 	)
 end
 
-map83_touch2=||do
+map.touch[2]=||do
 	if not mapFlagGet(29) or mapFlagGet(30) then
 		--_0a8661
 		if mapFlagGet(437) then return end
@@ -505,7 +508,7 @@ map83_touch2=||do
 	objSetSolid(6, true)
 end
 
-map83_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(261) or mapFlagGet(28) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
@@ -513,12 +516,12 @@ map83_touch1=||do
 	_0a86a4()
 end
 
-map83_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(261) or mapFlagGet(28) then return end
 	_0a86a4()
 end
 
-map83_npc3=||do
+map.npc[3]=||do
 	dialog"[PROMPT] (Remove her chains?)\n[PROMPT] (Wait a few minutes.)"
 	return callForDialogResult(
 		||do
@@ -573,7 +576,7 @@ map83_npc3=||do
 	)
 end
 
-map83_start=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 	objScript{objIndex=17, cb=|objIndex|do
 		repeat
@@ -588,4 +591,4 @@ map83_start=||do
 	end}
 end
 
-end	-- setfenv
+return map

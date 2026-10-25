@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map84_ ----------------
 --- South Figaro: Clock Room
 
@@ -8,9 +11,9 @@ local _0aecf8=||do
 	setMapLayer{layer=2, x=13, y=50, w=3, h=4, data={186, 186, 196, 86, 87, 204, 8, 24, 218, 186, 186, 186}, refresh=true}
 end
 
-map84_touch2 = assert(SavePoint)
+map.touch[2] = assert(SavePoint)
 
-map84_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog"An old clock…\nIt's not ticking…"
 	if mapFlagGet(269) then return end
@@ -25,14 +28,14 @@ map84_touch0=||do
 		assert(Return)
 	)
 end
-map84_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog"An old clock…\nIt's ticking…"
 end
 
-map84_start=||do
+map.start=||do
 	if not mapFlagGet(269) then return end
 	return _0aecf8(objIndex)
 end
 
-end	-- setfenv
+return map

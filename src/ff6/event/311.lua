@@ -27,6 +27,6 @@ map311_touch0=||do
 end
 
 map311_start = assert(map307_start)
-map311_npc0 = assert(map30_npc19)
+map311_npc0 = require 'ff6.event.30'.npc![19]
 
 end	-- setfenv

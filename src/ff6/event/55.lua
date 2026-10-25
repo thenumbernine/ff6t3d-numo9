@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map55_ ----------------
 -- Figaro Castle Outdoors
 
@@ -8,7 +11,7 @@ local _0a71ba=||do
 	sleep(1/4)
 end
 
--- map55_npc3 & map55_start:
+-- map.npc[3] & map.start:
 local _0ad4be=||do
 	setMapLayer{layer=3, x=20, y=17, w=1, h=6, data={1, 68, 4, 68, 1, 4}, refresh=true}
 	setMapLayer{layer=3, x=21, y=22, w=1, h=1, data={67}, refresh=true}
@@ -30,7 +33,7 @@ local _0ad04f=||do
 end
 
 -- (why is this npc wandering?)
-map55_npc3=||do
+map.npc[3]=||do
 	if not mapFlagGet(504) then
 		setCharSwitchFlags(0xde)
 		if mapFlagGet(420) then return _0a71ba() end
@@ -920,29 +923,27 @@ map55_npc3=||do
 end
 
 -- also called by map58_npc1 & map58_npc2 ... figaro castle common?
-map55_npc7=||do
+map.npc[7]=map.npc[8]:=||do
 	dialog"Go see the King!"
 end
-
-map55_npc8=map55_npc7
 
 local _0a6efe=||do
 	dialog"Fire! Fire! Heh, heh heh…"
 end
 
-map55_npc5=||do
+map.npc[5]=||do
 	if mapFlagGet(504) then return _0a6efe() end
 	dialog"[EDGAR]: You've been busy down south!\nLooking for more cities to destroy?[CLEAR]TROOPER: That's for us to know!"
 	mapFlagSet(496, true)
 end
 
-map55_npc6=||do
+map.npc[6]=||do
 	if mapFlagGet(504) then return _0a6efe() end
 	dialog"[EDGAR]: I thought we were allies! What are you doing in my domain?"
 	mapFlagSet(497, true)
 end
 
-map55_npc4=||do
+map.npc[4]=||do
 	if mapFlagGet(504) then
 		--_0a6f5c
 		dialog"KEFKA: Bring me the girl. Now!\n[EDGAR]: I don't know what you're talking about![CLEAR]KEFKA: Then…\nwelcome to my barbecue!!\nUwa ha ha ha!"
@@ -1001,7 +1002,7 @@ map55_npc4=||do
 	mapFlagSet(460, false)
 end
 
-map55_npc11=||do
+map.npc[11]=||do
 	if mapFlagGet(511) then return end
 	if not mapFlagGet(6) then return end
 	MoveToFaceUpAtNPC()
@@ -1108,7 +1109,7 @@ map55_npc11=||do
 	setUserControl(true)
 end
 
-map55_touch0=map55_touch1:=map55_touch2:=||do
+map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	if mapFlagGet(6) then return end
 	if mapFlagGet(496) or mapFlagGet(434) then return end
 	--_0a715b
@@ -1127,7 +1128,7 @@ map55_touch0=map55_touch1:=map55_touch2:=||do
 	end}
 end
 
-map55_touch4=||do
+map.touch[4]=||do
 	if not mapFlagGet(73) or mapFlagGet(74) then return end
 	createObj(5)
 	charSetParty(5, 1)
@@ -1158,7 +1159,7 @@ map55_touch4=||do
 	objIncMP(5, math.huge)
 end
 
-map55_npc0=map55_npc17:=map55_npc18:=map55_npc19:=map55_npc20:=||do
+map.npc[0]=map.npc[17]:=map.npc[18]:=map.npc[19]:=map.npc[20]:=||do
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(420) then return _0a71ba() end
 	dialog("This is Figaro, the desert castle.", {bottomOfScreen=true})
@@ -1174,7 +1175,7 @@ local _0a75c4=||do
 	dialog"FIRE!!!"
 end
 
-map55_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(72) then
 		--_0a75a0
 		setCharSwitchFlags(0xde)
@@ -1193,7 +1194,7 @@ map55_npc1=||do
 	end
 end
 
-map55_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(72) then
 		--_0a75c8
 		setCharSwitchFlags(0xde)
@@ -1212,11 +1213,11 @@ map55_npc2=||do
 	end
 end
 
-map55_npc9=||do
+map.npc[9]=||do
 	dialog"Weapons and items manufactured here are sent to South Figaro."
 end
 
-map55_npc10=||do
+map.npc[10]=||do
 	if mapFlagGet(164) then
 		--_0a75e6
 		dialog"Kefka's “one shy of a six pack!”"
@@ -1225,7 +1226,7 @@ map55_npc10=||do
 	end
 end
 
-map55_touch3=||do
+map.touch[3]=||do
 	if not mapFlagGet(72) then return end
 	setCharSwitchFlags(0xde)
 	charSwitch{
@@ -1347,11 +1348,11 @@ map55_touch3=||do
 end
 
 -- also called by map59_npc3 ... should I put it in figaro castle common?
-map55_start=||do
+map.start=||do
 	if mapFlagGet(222) then
 		--_0ad4aa
 		-- hmm this was a function decoded as object-script...
-		-- ... however it's called from map55_start() i.e. event-script...
+		-- ... however it's called from map.start() i.e. event-script...
 		setMapLayer{layer=3, x=27, y=9, w=4, h=2, data={2, 74, 0, 65, 5, 67, 0, 132}, refresh=true}
 		setMapLayer{layer=3, x=31, y=13, w=1, h=2, data={1, 4}, refresh=true}
 		_0ad4be()
@@ -1392,4 +1393,4 @@ map55_start=||do
 	end}
 end
 
-end	-- setfenv
+return map

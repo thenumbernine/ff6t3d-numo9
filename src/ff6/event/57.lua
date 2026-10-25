@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map57_ ----------------
 -- Figaro Castle Left Tower
 
-map57_npc0=||do
+map.npc[0]=||do
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(420) then
 		--_0a6c81
@@ -12,7 +15,7 @@ map57_npc0=||do
 	end
 end
 
-map57_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(73) then
 		--_0a6d5f
 		dialog"MATRON: [SABIN]…\nEvery bit an adult, now…[CLEAR]I remember that time so vividly. I was so angry…[CLEAR]I learned something important on that day…"
@@ -141,4 +144,4 @@ map57_npc1=||do
 	mapFlagSet(460, false)
 end
 
-end	-- setfenv
+return map

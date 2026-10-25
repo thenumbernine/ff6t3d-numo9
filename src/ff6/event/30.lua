@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map30_ ----------------
 -- Narshe Indoors
 
@@ -32,7 +35,7 @@ local _0cc2bb=||do
 	--setUserControl(true)
 end
 
-map30_npc25=||do
+map.npc[25]=||do
 	if not mapFlagGet(184) then	-- 184 = WoRNarshe_GotCursedShield
 		dialog"Cough…\nTake…this…"
 		sleep(1/2)
@@ -46,29 +49,29 @@ map30_npc25=||do
 	end
 end
 
-map30_touch2=||do
+map.touch[2]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x12, 0x18}, useStartEvent=true}
 end
-map30_touch3=||do
+map.touch[3]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x31, 0x0e}, useStartEvent=true}
 end
-map30_touch4=||do
+map.touch[4]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x35, 0x08}, useStartEvent=true}
 end
-map30_touch5=||do
+map.touch[5]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x34, 0x27}, useStartEvent=true}
 end
-map30_touch6=||do
+map.touch[6]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x20, 0x12}, useStartEvent=true}
 end
 
 -- also map24_start, map25_start, map26_start, map27_start, map28_start, map29_start
-map30_start=||do
+map.start=||do
 	if mapFlagGet(460) then return end
 	if mapFlagGet(164) then
 		playSong(79)
@@ -77,17 +80,17 @@ map30_start=||do
 	end
 end
 
-map30_npc22=||do
+map.npc[22]=||do
 	dialog"NARSHE'S ELDER: Our battle lies before us. We must make ourselves ready."
 end
-map30_npc23=||do
+map.npc[23]=||do
 	dialog"BANON: Get the Espers to understand, and we can bring this war to a screeching halt.[CLEAR][TERRA]…\nI know you can do this…"
 end
-map30_npc24=||do
+map.npc[24]=||do
 	dialog"ARVIS: The sealed gate stands at the eastern edge of the Empire.[CLEAR]There's a base there, but somehow we'll have to slip through…"
 end
 
-map30_npc1=map30_npc5:=map30_npc6:=map30_npc7:=map30_npc8:=map30_npc9:=map30_npc10:=||do
+map.npc[1]=map.npc[5]:=map.npc[6]:=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[10]:=||do
 	SetCharFlagForDir()
 	charSwitch{
 		{2, ||do
@@ -419,7 +422,7 @@ map30_npc1=map30_npc5:=map30_npc6:=map30_npc7:=map30_npc8:=map30_npc9:=map30_npc
 	mapFlagSet(460, false)
 end
 
-map30_npc2=map30_npc3:=map30_npc4:=||do
+map.npc[2]=map.npc[3]:=map.npc[4]:=||do
 	if mapFlagGet(1) then
 --_0ca268:
 		playSound(230)
@@ -433,7 +436,7 @@ map30_npc2=map30_npc3:=map30_npc4:=||do
 	end
 end
 
-map30_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(164) then return end
 	if not mapFlagGet(25) or mapFlagGet(33) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -584,15 +587,15 @@ end
 
 
 
-map30_npc13=||do
+map.npc[13]=||do
 	dialog"[LOCKE]: I promised [TERRA] I'd…keep her safe…"
 	_0cc241()
 end
-map30_npc14=||do
+map.npc[14]=||do
 	dialog"[CELES]: She ripped outta here!\nLooked just like…an Esper…"
 	_0cc241()
 end
-map30_npc15=||do
+map.npc[15]=||do
 	if mapFlagGet(84) then
 		dialog"[CYAN]: Can we just march right into the Empire?"
 		_0cc2bb()
@@ -601,7 +604,7 @@ map30_npc15=||do
 		_0cc241()
 	end
 end
-map30_npc16=||do
+map.npc[16]=||do
 	if mapFlagGet(84) then
 		dialog"[EDGAR]: The Empire's Magitek Research Facility…\nCould the secret lie therein?"
 		_0cc2bb()
@@ -610,7 +613,7 @@ map30_npc16=||do
 		_0cc241()
 	end
 end
-map30_npc17=||do
+map.npc[17]=||do
 	if mapFlagGet(84) then
 		dialog"[SABIN]: Leave Narshe to me!"
 		_0cc2bb()
@@ -619,7 +622,7 @@ map30_npc17=||do
 		_0cc241()
 	end
 end
-map30_npc18=||do
+map.npc[18]=||do
 	if mapFlagGet(84) then
 		dialog"[GAU]: [GAU]…\n[GAU] do his best!"
 		_0cc2bb()
@@ -628,22 +631,22 @@ map30_npc18=||do
 		_0cc241()
 	end
 end
-map30_npc12=||do
+map.npc[12]=||do
 	dialog"BANON: Go find [TERRA]!\nShe holds the future to our survival."
 end
-map30_npc0=||do
+map.npc[0]=||do
 	dialog"ARVIS: Heard [TERRA] turned into light and streaked away toward the west.[CLEAR]Make your way to Figaro Castle.\nMaybe they can help you, there."
 end
-map30_npc11=||do
+map.npc[11]=||do
 	dialog"ELDER: I'm troubled…\nI want to avoid fighting…\nBut…"
 end
-map30_npc20=||do
+map.npc[20]=||do
 	dialog"Only the chest in the back is locked. Can it be opened…?"
 end
-map30_npc19=||do
+map.npc[19]=||do
 	dialog"Locked…"
 end
-map30_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(164) then return end
 	if not mapFlagGet(112) or mapFlagGet(569) then return end
 	objSetVisible(35, false)
@@ -695,4 +698,4 @@ map30_touch1=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

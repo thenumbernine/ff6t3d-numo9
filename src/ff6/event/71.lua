@@ -1,14 +1,17 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map71_ ----------------
 -- Cave to South Figaro: Outside
 
-map71_npc1=||do
+map.npc[1]=||do
 	_0a8482()
 	setMap{mapIndex=0, dir=2, pos={0x49, 0x5d}}
 	endScript()
 end
 
-map71_npc2=||do
+map.npc[2]=||do
 	if not mapFlagGet(264) then
 		--_0a7668
 		dialog"This cave leads to South Figaro. It's closed now due to construction."
@@ -91,7 +94,7 @@ map71_npc2=||do
 	mapFlagSet(460, false)
 end
 
-map71_touch0=map71_touch1:=||do
+map.touch[0]=map.touch[1]:=||do
 	if mapFlagGet(26) then
 		--_0a5f04
 		setMap{mapIndex=70, zUpper=true, dir=0, pos={0x2f, 0x27}, useStartEvent=true}
@@ -100,4 +103,4 @@ map71_touch0=map71_touch1:=||do
 	end
 end
 
-end	-- setfenv
+return map

@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map85_ ----------------
 --- South Figaro: Item Shop
 
-map85_npc0 = assert(map76_npc0)
+map.npc[0] = require 'ff6.event.76'.npc![0]
 
-map85_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(164) then
 		--_0a788d
 		openShopMenu(63)
@@ -13,14 +16,14 @@ map85_npc2=||do
 	end
 end
 
-map85_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(259) then return _0a7f0d() end
 	dialog"Avoid the armored soldiers! They have no sense of humor!"
 end
 
-map85_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x2c, 0x20}, useStartEvent=true}
 end
 
-end	-- setfenv
+return map

@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map86_ ----------------
 --- South Figaro: Other Rooms
 
--- map86_touch1 only
+-- map.touch[1] only
 local _0a797a=||do
 	objSetVisible(49, false)
 	fadeIn()
@@ -30,7 +33,7 @@ local _0a79d2=||do
 	setUserControl(true)
 end
 
--- map86_touch2 only
+-- map.touch[2] only
 local _0a79be=||do
 	objSetVisible(49, false)
 	fadeIn()
@@ -51,7 +54,7 @@ local _0a79be=||do
 	end}
 end
 
--- used by map86_npc4 only
+-- used by map.npc[4] only
 local _0a7c28=||do
 	dialog"You're an Imperial spy!\nCan't fool me!"
 	fadeOut()
@@ -61,13 +64,13 @@ local _0a7c28=||do
 	_0a85ba()
 end
 
--- used by map86_npc4 & map86_start
+-- used by map.npc[4] & map.start[]
 local _0aed21=||do
 	setMapLayer{layer=2, x=3, y=13, w=3, h=1, data={11, 12, 13}, refresh=true}
 	setMapLayer{layer=1, x=4, y=15, w=1, h=2, data={224, 8}, refresh=true}
 end
 
-map86_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(164) then
 		--_0a7965
 		setMap{mapIndex=74, zUpper=true, dir=2, pos={0x21, 0x25}, noFadeIn=true}
@@ -79,7 +82,7 @@ map86_touch1=||do
 	_0a79d2()
 end
 
-map86_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(164) then
 		--_0a79a9
 		setMap{mapIndex=74, zUpper=true, dir=2, pos={0x16, 0x0d}, noFadeIn=true}
@@ -91,7 +94,7 @@ map86_touch2=||do
 	_0a79d2()
 end
 
-map86_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		--_0a7b2c
 		dialog"DUNCAN'S WIFE: No, dear! Duncan's still alive and well! He's meditating just north of Narshe."
@@ -186,7 +189,7 @@ map86_npc0=||do
 	mapFlagSet(76, true)
 end
 
-map86_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		--_0a7b2c
 		dialog"DUNCAN'S WIFE: No, dear! Duncan's still alive and well! He's meditating just north of Narshe."
@@ -281,7 +284,7 @@ map86_npc0=||do
 	mapFlagSet(76, true)
 end
 
-map86_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(164) then
 		--_0a7bc1
 		dialog"I'm so relieved to know my grandchild's alive!"
@@ -306,11 +309,12 @@ map86_npc1=||do
 		dialog"I don't like strangers.\nBring me some cider, and maybe I'll talk to you."
 	end
 end
-map86_npc2=||do
+
+map.npc[2]=||do
 	dialog"My grandfather was a servant for the richest man in town."
 end
 
-map86_npc4=||do
+map.npc[4]=||do
 	if mapFlagGet(164) then return _0a79f4() end
 	if mapFlagGet(497) then
 		--_0a7c36
@@ -356,7 +360,7 @@ map86_npc4=||do
 	dialog"Only people dressed as merchants may pass through."
 end
 
-map86_npc3=||do
+map.npc[3]=||do
 	if mapFlagGet(496) then return end
 	dialog"I'm off work.\nGet lost!"
 	mapFlagSet(496, true)
@@ -379,30 +383,32 @@ map86_npc3=||do
 	end}
 end
 
-map86_touch3=||do
+map.touch[3]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=0, pos={0x16, 0x0d}, useStartEvent=true}
 end
 
-map86_touch4=||do
+map.touch[4]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x22, 0x22}, useStartEvent=true}
 end
-map86_touch5=||do
+
+map.touch[5]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x25, 0x2a}, useStartEvent=true}
 end
-map86_touch6=||do
+
+map.touch[6]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x2e, 0x29}, useStartEvent=true}
 end
 
-map86_touch7=||do
+map.touch[7]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x30, 0x24}, useStartEvent=true}
 end
 
-map86_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(29) or mapFlagGet(27) then return end
 	SetPartyForCharFlag()
 	objScript{objIndex=1, cb=|objIndex|do
@@ -436,9 +442,9 @@ map86_touch0=||do
 	mapFlagSet(27, true)
 end
 
-map86_start=||do
+map.start=||do
 	if not mapFlagGet(497) then return end
 	return _0aed21()
 end
 
-end	-- setfenv
+return map

@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map90_ ----------------
 -- Cave to South Figaro: Turtle Room (WoR)
 
@@ -33,12 +36,13 @@ local _0aed53=||do
 	end}
 end
 
-map90_npc1 = assert(map91_npc2)
-map90_npc2 = assert(map91_npc2)
-map90_npc3 = assert(map91_npc2)
-map90_npc4 = assert(map91_npc2)
+local map91_npc2 = require 'ff6.event.91'.npc![2]
+map.npc[1] = map91_npc2
+map.npc[2] = map91_npc2
+map.npc[3] = map91_npc2
+map.npc[4] = map91_npc2
 
-map90_start=||do
+map.start=||do
 	setMapLayer{layer=1, x=46, y=37, w=2, h=3, data={146, 146, 146, 146, 17, 17}, refresh=true}
 	setMapLayer{layer=2, x=46, y=37, w=2, h=3, data={53, 150, 233, 180, 2, 233}, refresh=true}
 	if not mapFlagGet(291) then return end
@@ -46,7 +50,7 @@ map90_start=||do
 	return _0aed53()
 end
 
-map90_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(496) or not mapFlagGet(436) or not mapFlagGet(432) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -58,7 +62,8 @@ map90_touch0=||do
 		changeLayerPriority(0)
 	end}
 end
-map90_touch1=||do
+
+map.touch[1]=||do
 	if not mapFlagGet(496) or not mapFlagGet(436) or not mapFlagGet(434) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -70,7 +75,8 @@ map90_touch1=||do
 		changeLayerPriority(0)
 	end}
 end
-map90_touch2=||do
+
+map.touch[2]=||do
 	if not mapFlagGet(895) then return end
 	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -170,4 +176,4 @@ map90_touch2=||do
 	_0aed53()
 end
 
-end	-- setfenv
+return map
