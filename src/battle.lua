@@ -1390,10 +1390,6 @@ Battle.castSpellHandleFightOrSpecial = |:,args|do
 		--  ff6.lua has a list of what the modifiers do
 		args = table.union({}, args)
 
-		-- TODO ... ent vs caster
-		args.ent = args.caster
-		args.caster = nil
-
 		if args.skill == skills.Magic then args.skill = skills.Fight end
 		self:performSkill(args)
 		return true
@@ -1403,32 +1399,26 @@ end
 -- no charge-timer, but still costs mp to use spell
 -- (called by players and monster-battle-script)
 Battle.castSpellNow = |:,args|do
-	if self:castSpellHandleFightOrSpecial(args) then return end
-
-	local caster = args!.caster	-- TODO rename to .ent for consistency with performSkill ?
+	local ent = args!.ent
 	local spell = args!.spell
 	local tile = args.tile
 	local targetEnt = args.target
 
-	caster:resetSeq()
-	caster:runAnim'waitForCast'
-	caster:runAnim'cast'
+	ent:resetSeq()
+	ent:runAnim'waitForCast'
+	ent:runAnim'cast'
 
-	if args.skill == skills.Sketch
-	or args.skill == skills.Rage
-	then
-		-- no need to pay
-	else
+	if not args.noCost then
 		-- pay for spell
-		local cost = caster:modifySpellCost(spell.cost)
+		local cost = ent:modifySpellCost(spell.cost)
 --print('Battle.castSpellNow spell cost',cost)
 		if cost > 0 then
 			-- i.e. drain mp before the spell goes off
-			if caster.mp < cost then
+			if ent.mp < cost then
 				self:tellAllClients'Not enough MP!'
 				return
 			end
-			caster.mp -= cost
+			ent.mp -= cost
 		end
 	end
 
@@ -1441,15 +1431,15 @@ Battle.castSpellNow = |:,args|do
 
 	local areaGenerator = spell:getAreaGenerator{
 		battle = self,
-		ent = args.caster,
+		ent = args.ent,
 	}
 	local tiles = areaGenerator(targetPos)
 
 	local targetedEnts = self:entsOnTiles(tiles)
 	local hitEnts = table(targetedEnts):filteri(|hitEnt|do
 		-- FIXME HERE filter out live/dead units too
-		if spell.alliesOnly and hitEnt.army ~= caster.army then return false end
-		if spell.enemiesOnly and hitEnt.army == caster.army then return false end
+		if spell.alliesOnly and hitEnt.army ~= ent.army then return false end
+		if spell.enemiesOnly and hitEnt.army == ent.army then return false end
 		return true
 	end)
 
@@ -1462,7 +1452,7 @@ Battle.castSpellNow = |:,args|do
 			client:fork(||
 				spell:runAnim{
 					client = client,
-					caster = caster,		-- who cast it
+					ent = ent,			-- who cast it
 					--tile = tile,			-- tile that is targeted ... same as targetPos?  even when targetEnt is standing off the tile?
 					targetPos = targetPos,	-- position that is targeted
 					targetEnt = targetEnt,	-- optional, for when we track ents
@@ -1480,7 +1470,7 @@ Battle.castSpellNow = |:,args|do
 	hitEnts = hitEnts:filteri(|hitEnt|
 		calc:castSpell(
 			hitEnt,		-- target
-			caster,		-- caster
+			ent,		-- ent
 			spell,		-- spell
 			false,		-- inmenu
 			false		-- multiple targets <-> half damage ... should I even do this ever?
@@ -1526,21 +1516,14 @@ Battle.castSpellNow = |:,args|do
 		--skill = skills.Magic,	--tehre is no "Magic" skill ... just dif kinds of "Magic" .... BlackMagic WhiteMagic BlueMagic etc
 		skillName = args.skill?.name or 'Magic',	-- since sending the skill could be any of many for a spell... hmm
 		spell = spell,
-		attacker = caster,
+		attacker = ent,
 		hitEnts = hitEnts,
 		targetedEnts = targetedEnts,
 	}
 end
 
 -- cast spell, including charge-action delay (so it overwrites any previous charge-action)
-Battle.castSpell = |:, caster, tile, spell, skill|do
-	if self:castSpellHandleFightOrSpecial{
-		caster = caster,
-		tile = tile,
-		spell = spell,
-		skill = skill,
-	} then return end
-
+Battle.castSpell = |:, ent, tile, spell, skill|do
 	local Client = require 'client'
 --print('Battle.castSpell')
 	local entsOnTile = self:entsOnTiles{tile}
@@ -1550,11 +1533,11 @@ Battle.castSpell = |:, caster, tile, spell, skill|do
 		local targetEnt
 		if tileOrUnit == 'unit' then
 			if #entsOnTile > 1 then
-				local casterClient = caster.army.client
-				if not Client:isa(casterClient) then
+				local client = ent.army.client
+				if not Client:isa(client) then
 					targetEnt = entsOnTile:pickRandom()
 				else
-					local _, entIndex = casterClient:prompt(
+					local _, entIndex = client:prompt(
 						-- TODO serialize choice better
 						entsOnTile:mapi(|ent| ent.name or tostring(ent)),
 						'Which Unit?')
@@ -1570,11 +1553,11 @@ Battle.castSpell = |:, caster, tile, spell, skill|do
 		end
 
 		-- postpone action until charge is finished
-		caster.seq = 'waitForCast'
-		caster.chargeActionTime = spell.chargeActionTime or 5000
-		caster.chargeAction = ||do
+		ent.seq = 'waitForCast'
+		ent.chargeActionTime = spell.chargeActionTime or 5000
+		ent.chargeAction = ||do
 			self:castSpellNow{
-				caster = caster,
+				ent = ent,
 				spell = spell,
 				tile = tile,
 				target = targetEnt,
@@ -1584,15 +1567,15 @@ Battle.castSpell = |:, caster, tile, spell, skill|do
 
 	if #entsOnTile == 0 then
 		return chooseTileOrUnit'tile'
-	elseif not Client:isa(caster.army.client) then
+	elseif not Client:isa(ent.army.client) then
 		return chooseTileOrUnit'unit'
 	else
---print('calling caster.army.client:prompt...')
-		local tileOrUnit = caster.army.client:prompt(
+--print('calling ent.army.client:prompt...')
+		local tileOrUnit = ent.army.client:prompt(
 			{'Tile', 'Unit'},
 			'Tile or Unit?'
 		)
---print('caster.army.client:prompt tile-or-unit response:', tileOrUnit)
+--print('ent.army.client:prompt tile-or-unit response:', tileOrUnit)
 		-- cancel = don't follow through?
 		if not tileOrUnit then
 --print('...tile-or-unit cancelling')

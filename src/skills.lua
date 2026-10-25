@@ -429,12 +429,17 @@ local skills = table{
 			if not target.sketches then return end
 			local spell = table.pickRandom(target.sketches)
 
-			-- TODO run fight vs special vs spell ...
-			args.battle:castSpellNow{
-				caster = args.ent,
+			-- run fight vs special vs spell ...
+			local gameState = require 'ff6.gamestate'
+			gameState.ff6CastSpell{
+				battle = args.battle,
+				ent = args.ent,
 				spell = spell,
+				tile = target.standPos:clone(),
 				target = target,
 				skill = self,
+				noDelay = true,
+				noCost = true,
 			}
 		end,
 	},
@@ -449,11 +454,16 @@ local skills = table{
 			if not target.sketches then return end
 			local spell = table.pickRandom(target.rages)
 
-			args.battle:castSpellNow{
-				caster = args.ent,
+			local gameState = require 'ff6.gamestate'
+			gameState.ff6CastSpell{
+				battle = args.battle,
+				ent = args.ent,
 				spell = spell,
 				target = target,
+				tile = target.standPos:clone(),
 				skill = self,
+				noDelay = true,
+				noCost = true,
 			}
 		end,
 	},

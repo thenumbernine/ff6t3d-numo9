@@ -94,9 +94,9 @@ it blocks, so put it in a fork if you want
 args:
 	client
 	view
-	caster = entity that cast the spell
-	targetPos = standPos of tile it was cast on
-	targetEnt = if it was entity tracking
+	ent = entity that cast the spell
+	targetPos = standPos of tile it was cast on ... "tile" in Battle/Skill functions
+	targetEnt = if it was entity tracking ... "target" in Battle/Skill functions (rename one?)
 	tiles = positions of all tiles in the area of where it was cast on
 	hitEnts = list of entities hit on those tiles
 --]]

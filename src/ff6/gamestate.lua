@@ -1270,6 +1270,58 @@ end
 	yield()
 end
 
+
+--[[
+ff6 variation of 'castSpell'
+checks for spell == spells.Battle or spell == spells.Special and handles them accordingly
+(TODO somehow remove the need for this
+	... then how to specify actions in spells[] and rages[] per monster?
+	... or in general, how for monsters to replace Battle and Special with other skills/actions?
+	... and then how to enumerate those in the rages[] / sketches[] lists?
+)
+
+args:
+	battle = battle this is in
+	ent = whose turn it is
+	target = (optional) entity is targetted
+	tile = tile is targetted
+	spell = what spell in src/spells.lua
+	skill = skill is calling this, in src/skills.lua
+	subskill = (optional) subskill is calling this
+
+	'noDelay' = omit charge-timer and still cast spell now
+	'noCost' = omit testing for mp cost
+--]]
+ff6CastSpell = |args|do
+	local spells = require 'spells'
+
+	-- if the spell is fight then do fight ...
+	if args.spell == spells.Battle
+	or args.spell == spells.Special
+	then
+		-- TODO elseif it's 239 <-> "Special" then ...
+		--  use the ent's .specialAttack (and .specialAttackName)
+		--  ff6.lua has a list of what the modifiers do
+		args = table.union({}, args)
+
+		local skills = require 'skills'
+		if args.skill == skills.BlackMagic
+		or args.skill == skills.WhiteMagic
+		or args.skill == skills.TimeMagic
+		or args.skill == skills.BlueMagic
+		then
+			args.skill = skills.Fight
+		end
+		args.battle:performSkill(args)
+	else
+		if args.noDelay then
+			args.battle:castSpellNow(args)
+		else
+			args.battle:castSpell(args)
+		end
+	end
+end
+
 _G.GS = gameState	-- debugging
 
 return gameState

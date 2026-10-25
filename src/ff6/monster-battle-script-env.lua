@@ -244,7 +244,14 @@ doAttack = |attackIndex|do
 	if spell.targeting.cantChangeParty
 	and not spell.targeting.startOnEnemy
 	then
-		battle:castSpell(ent, ent.standPos, spell)
+		gameState.ff6CastSpell{
+			battle = battle,
+			ent = ent,
+			tile = ent.standPos,
+			spell = spell,
+			-- and delay
+			-- and pay for it
+		}
 		ent.acted = true
 		return
 	end
@@ -252,21 +259,23 @@ doAttack = |attackIndex|do
 	-- TODO battle:aiBehavior_moveToAndAttackTargets(getTargetIter(nextAttackTargets))
 
 	local performSkill = |tile, enemy|do
-		if ctx()!.call == 'react' then
+		--local skills = require 'skills'
 -- TODO what about spell targetting...
 -- especially Escape / targets-self spells ...
-			-- if it's a counter-attack then run immediatly
-			battle:castSpellNow{
-				caster = ent,
-				spell = spell,
-				tile = tile,			-- TODO only if in range
-				--target = attacker,	-- TODO only if in range
-			}
-		else
+		-- if it's a counter-attack then run immediatly
+		gameState.ff6CastSpell{
+			battle = battle,
+			ent = ent,
+			tile = tile,			-- TODO only if in range
+			--target = attacker,	-- TODO only if in range
+			--skill = skills.Magic,
+			-- TODO what skill for a spell?
+			-- maybe all spells should be skills?
+			-- but then could a spell-skill have multiple parent-skills, i.e. Fire in just BlackMagic or in other skills as well?
+			spell = spell,
 			-- if it's an action then run after charge-time
-			local skills = require 'skills'
-			battle:castSpell(ent, tile, spell, skills.Magic)
-		end
+			noDelay = ctx()!.call == 'react',
+		}
 		ent.acted = true
 	end
 
