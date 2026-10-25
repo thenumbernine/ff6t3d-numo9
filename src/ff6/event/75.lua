@@ -194,7 +194,7 @@ map.npc[12]=map.npc[14]:=map.npc[23]:=||do
 	dialog"The Empire has taken possession here."
 end
 
-map.start[]=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 	if not mapFlagGet(10) then
 		createObj(21)

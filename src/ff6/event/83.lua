@@ -465,7 +465,7 @@ map.npc[1]=||do
 				objMove(objIndex, 1, 1)
 				objEnableAnimation(objIndex)
 			end}
-			map.start[]()
+			map.start()
 			objSetSolid(49, true)
 			objSetSolid(17, true)
 			mapFlagSet(465, true)

@@ -23,7 +23,7 @@ map.touch[1]=||do
 	spcInterrupt(0xff0082)
 end
 
-map.start[]=||do
+map.start=||do
 	if mapFlagGet(173) then return end
 	mapFlagSet(173, true)
 	mapFlagSet(460, false)

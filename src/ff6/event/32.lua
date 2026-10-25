@@ -140,7 +140,7 @@ map.npc[6]=||do
 end
 
 -- also map33_start
-map.start[]=||do
+map.start=||do
 	mapFlagSet(672, true)
 	for i=1,31 do
 		changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
