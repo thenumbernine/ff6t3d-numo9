@@ -34,17 +34,70 @@ fprint'return {'
 for i=0,game.numMonsters-1 do
 	local monster = game.monsters + i
 	fprint('\t{')
-	fprint('\t\tname = '..('%q'):format(game.monsterNames[i])..',')
-	fprint('\t\tspecialAttackName = '..('%q'):format(game.monsterAttackNames[i])..',')
+	fprint('\t\t'..'name = '..('%q'):format(game.monsterNames[i])..',')
 	for fieldname,ctype in monster:fielditer() do
 		local value = monster[fieldname]
+
+		if type(ctype) == 'string' and ctype:match':1$' then
+			value = value ~= 0
+		end
+
 		if fieldname == 'unused_12_1'
 		or fieldname == 'unused_12_3'
 		or fieldname == 'unused_12_5'
 		or fieldname == 'unused_1e_0'
 		or fieldname == 'unused_1e_2'
 		then
-			assert.eq(value, 0)
+			assert(value == 0 or value == false)
+
+		elseif fieldname == 'specialAttack' then
+			-- insert specialAttackName here too
+			local specialAttack = {}
+
+			local desc = game.monsterSpecialAttackDescs[1+value]
+			if desc then
+				local dmgMul = desc:match'(.*)x damage'
+				local inflicts = desc:match'inflict (.*)'
+				if inflicts then
+					specialAttack.attributesGiven = inflicts
+				elseif dmgMul then
+					specialAttack.damageMult = dmgMul
+				elseif desc == 'drain HP' then
+					specialAttack.drainsHP = true
+				elseif desc == 'drain MP' then
+					specialAttack.drainsMP = true
+				elseif desc == 'remove reflect' then
+					specialAttack.attributesRemoved = 'Reflect'
+				elseif desc == 'skull dragon' then
+					specialAttack.skullDragon = true
+				else
+					error("couldn't match special attack "..desc)
+				end
+			else
+				if value ~= 0 then
+					error('special attack '..value)
+				end
+				-- also error if we have a name but aren't using it?
+			end
+
+			if not next(specialAttack) then
+				error'special attack is empty but has a name'
+			end
+
+			if monster.specialAttackDealsNoDamage ~= 0 then
+				specialAttack.dealsNoDamage = true
+			end
+			if monster.specialAttackCantMiss ~= 0 then
+				specialAttack.cantMiss = true
+			end
+
+			specialAttack.name = tostring(game.monsterAttackNames[i])
+			fprint('\t\t'..'specialAttack = '..tolua(specialAttack)..',')
+
+		elseif fieldname == 'specialAttackDealsNoDamage'
+		or fieldname == 'specialAttackCantMiss'
+		then
+			-- already handled
 		elseif op.safeindex(ctype, 'isBitflags')
 		and ffi.cast(ctype.baseType..'*', value.s)[0] == 0
 		then
@@ -58,10 +111,6 @@ for i=0,game.numMonsters-1 do
 		then
 			-- put these last
 		else
-			if type(ctype) == 'string' and ctype:match':1$' then
-				value = value ~= 0
-			end
-
 			if value ~= false and value ~= 0 then
 				local key = renameField[fieldname] or fieldname
 				fprint('\t\t'..key..' = '..monster[fieldname]..',')
@@ -83,20 +132,20 @@ for i=0,game.numMonsters-1 do
 		getEffectNames(monster.hasEffect2)
 	)
 	if #attributes > 0 then
-		fprint('\t\tattributes = {'..attributes:mapi(|e| (('%q'):format(e)) ):concat', '..'},')
+		fprint('\t\t'..'attributes = {'..attributes:mapi(|e| (('%q'):format(e)) ):concat', '..'},')
 	end
 	local attributesImmune = table():append(
 		getEffectNames(monster.immuneToEffect1),
 		getEffectNames(monster.immuneToEffect2)
 	)
 	if #attributes > 0 then
-		fprint('\t\tattributesImmune = {'..attributesImmune:mapi(|e| (('%q'):format(e)) ):concat', '..'},')
+		fprint('\t\t'..'attributesImmune = {'..attributesImmune:mapi(|e| (('%q'):format(e)) ):concat', '..'},')
 	end
 
 	local morphChance = morphChances![1+monster.metamorphResist]
 	if morphChance > 0 then
-		fprint('\t\tmorphChance = '..morphChance..' / 255,')
-		fprint('\t\tmorphSet = {'..range(0,3):mapi(|j|
+		fprint('\t\t'..'morphChance = '..morphChance..' / 255,')
+		fprint('\t\t'..'morphSet = {'..range(0,3):mapi(|j|
 				tostring(game.metamorphSets[monster.metamorphSet].s[j])
 			):concat', '..'},')
 	end
