@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map110_ ----------------
 -- Returner's Hideout: Other Rooms
 
--- map110_npc3 only
+-- map.npc[3] only
 local _0afa5f=||do
 	dialog"[LOCKE]: Someone important to me was jailed by the Empire. I've hated the Empire ever since…[CLEAR]I joined the Returners when I realized the Empire was rotten to the core. I wanted to make a difference."
 	objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -10,9 +13,9 @@ local _0afa5f=||do
 	end}
 end
 
-map110_touch1 = assert(SavePoint)
+map.touch[1] = require 'ff6.event.common'!.SavePoint
 
-map110_npc0=||do
+map.npc[0]=||do
 	fadeOutSong(32)
 	if mapFlagGet(434) then
 		objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -263,9 +266,9 @@ map110_npc0=||do
 	setUserControl(true)
 end
 
-map110_start = assert(map109_start)
+map.start = require 'ff6.event.109'!.start
 
-map110_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(24) then
 		--_0af981
 		if mapFlagGet(26) then
@@ -290,12 +293,12 @@ map110_npc1=||do
 	end
 end
 
-map110_npc2=||do
+map.npc[2]=||do
 	dialog"[EDGAR]: It's gonna be tough to talk you into helping us…[CLEAR]If we push you too hard, we're no different than the Empire.[CLEAR]So we want you to make up your own mind."
 	mapFlagSet(348, true)
 end
 
-map110_npc3=||do
+map.npc[3]=||do
 	if not mapFlagGet(433) then
 		--_0afa01
 		if not mapFlagGet(434) then
@@ -375,7 +378,7 @@ map110_npc3=||do
 	mapFlagSet(350, true)
 end
 
-map110_npc5=||do
+map.npc[5]=||do
 	if mapFlagGet(26) then
 		--_0b03f6
 		dialog"Is Banon well?"
@@ -383,7 +386,8 @@ map110_npc5=||do
 		dialog"Give our regards to Banon."
 	end
 end
-map110_npc4=||do
+
+map.npc[4]=||do
 	if mapFlagGet(26) then
 		--_0b040e
 		dialog"My wounds are healing."
@@ -391,7 +395,8 @@ map110_npc4=||do
 		dialog"Urgh…uhnn…"
 	end
 end
-map110_touch0=||do
+
+map.touch[0]=||do
 	if mapFlagGet(26) then return end
 	if not mapFlagGet(24) then return end
 	if mapFlagGet(501) then return end
@@ -434,4 +439,4 @@ map110_touch0=||do
 	dialog"What the…?\nSleep talking?"
 end
 
-end	-- setfenv
+return map

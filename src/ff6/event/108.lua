@@ -1,8 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map108_ ----------------
 -- Returner's Hideout: Entrance
 
--- called from map108_npc0
+local map109_npc4 = require 'ff6.event.109'.npc![4]
+
+-- called from map.npc[0]
 local _0afba6=||do
 	mapFlagSet(1043, false)
 	mapFlagSet(1045, false)
@@ -24,7 +29,7 @@ local _0afba6=||do
 	sleep(1)
 end
 
-map108_start=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 	if not mapFlagGet(18) or mapFlagGet(606) then
 		--_0af94b
@@ -34,7 +39,7 @@ map108_start=||do
 	end
 end
 
-map108_npc0=||do
+map.npc[0]=||do
 	dialog"BANON: Have you made a decision?[CLEAR]Will you become our last ray of hope?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
@@ -814,4 +819,4 @@ map108_npc0=||do
 	)
 end
 
-end	-- setfenv
+return map

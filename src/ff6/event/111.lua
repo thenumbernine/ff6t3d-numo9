@@ -37,6 +37,6 @@ map111_npc0=||do
 	)
 end
 
-map111_start = assert(map109_start)
+map111_start = require 'ff6.event.109'!.start
 
 end	-- setfenv

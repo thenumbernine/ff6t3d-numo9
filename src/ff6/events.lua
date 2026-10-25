@@ -119,9 +119,9 @@ require 'ff6.event.south-figaro'(env)
 
 -- Returner's Hideout:
 require 'ff6.event.returners-hideout'(env)
-require 'ff6.event.108'(env)	-- Returner's Hideout: Entrance
-require 'ff6.event.109'(env)	-- Returner's Hideout: Main Room
-require 'ff6.event.110'(env)	-- Returner's Hideout: Other Rooms
+--require 'ff6.event.108'(env)	-- Returner's Hideout: Entrance
+--require 'ff6.event.109'(env)	-- Returner's Hideout: Main Room
+--require 'ff6.event.110'(env)	-- Returner's Hideout: Other Rooms
 require 'ff6.event.111'(env)	-- Returner's Hideout: Inn
 require 'ff6.event.112'(env)	-- Returner's Hideout: Tunnel to Lete River
 

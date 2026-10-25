@@ -1,12 +1,15 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map109_ ----------------
 -- Returner's Hideout: Main Room
 
-map109_npc10=||do
+map.npc[10]=||do
 	openShopMenu(36)
 end
 
-map109_npc0=||do
+map.npc[0]=||do
 --[=[ broken?
 	if mapFlagGet(17) then
 		--_0afa67
@@ -237,7 +240,7 @@ map109_npc0=||do
 --]=]
 end
 
-map109_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(496) then return end
 	if not mapFlagGet(434) then return end
 	if mapFlagGet(497) then return end
@@ -258,7 +261,7 @@ map109_touch0=||do
 	end}
 end
 
-map109_touch2=||do
+map.touch[2]=||do
 	if not mapFlagGet(496) then return end
 	if not mapFlagGet(432) then return end
 	if mapFlagGet(497) then return end
@@ -285,7 +288,7 @@ map109_touch2=||do
 	end}
 end
 
-map109_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(496) then return end
 	if not mapFlagGet(497) then return end
 	if mapFlagGet(498) then return end
@@ -301,7 +304,7 @@ map109_touch1=||do
 	end}
 end
 
-map109_npc1=||do
+map.npc[1]=||do
 	dialog"Did you speak with Banon?"
 	objScript{objIndex=49, cb=|objIndex|do
 		sleep(6/15)
@@ -317,7 +320,7 @@ map109_npc1=||do
 	end}
 end
 
-map109_npc2=||do
+map.npc[2]=||do
 	if not mapFlagGet(17) then
 		dialog"Not even the Empire'd think of looking here for us!"
 	--_0af98f
@@ -333,7 +336,7 @@ map109_npc2=||do
 end
 
 -- also map110_start, map111_start
-map109_start=||do
+map.start[]=||do
 	if mapFlagGet(438) then return end
 	if not mapFlagGet(18) or mapFlagGet(606) then
 		--_0af95f
@@ -343,7 +346,7 @@ map109_start=||do
 	end
 end
 
-map109_npc3=||do
+map.npc[3]=||do
 	mapFlagSet(347, true)
 	dialog"[SABIN]: The only thing I can add is that you can trust my brother implicitly.[CLEAR]He's always been fair with me. You can trust him, [TERRA]…"
 	dialog"But don't you DARE tell him I said that!"
@@ -365,7 +368,7 @@ map109_npc3=||do
 	end}
 end
 
-map109_touch3=||do
+map.touch[3]=||do
 	if not mapFlagGet(436) or not mapFlagGet(434) then return end
 	if not mapFlagGet(18) or mapFlagGet(24) then return end
 	if mapFlagGet(363) then return end
@@ -404,7 +407,7 @@ map109_touch3=||do
 end
 
 -- also called by map108_npc0
-map109_npc4=map109_npc5:=map109_npc6:=map109_npc7:=map109_npc8:=map109_npc9:=||do
+map.npc[4]=map.npc[5]:=map.npc[6]:=map.npc[7]:=map.npc[8]:=map.npc[9]:=||do
 	mapFlagSet(1175, false)
 	setMap{mapIndex=109, dir=0, pos={0x18, 0x1c}, noFadeIn=true, useStartEvent=true, async=true}
 	playSong(46)
@@ -989,4 +992,4 @@ map109_npc4=map109_npc5:=map109_npc6:=map109_npc7:=map109_npc8:=map109_npc9:=||d
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map
