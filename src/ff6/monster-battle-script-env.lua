@@ -643,13 +643,7 @@ print('!!! supposed to iter characterFormationSlot['..j.."] but couldn't find it
 end
 
 dialog=|text|do
-	-- [[
-	local battle = ctx()!.battle
-	battle:tellAllClients(text, true)
-	--]]
-	--[[ freezing?
 	eventEnv.dialog(text)
-	--]]
 end
 
 --[[
