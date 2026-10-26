@@ -5,7 +5,6 @@ local items = require 'items'
 local eventEnv = require 'ff6.event-env'
 local setMap = require 'ff6.gamestate'.setMap
 local Entity = require 'entity'
-local events = require 'ff6.events'
 local Treasure = require 'entity.treasure'
 local TouchTrigger = require 'entity.touchtrigger'
 local gameState = require 'ff6.gamestate'

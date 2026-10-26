@@ -15,7 +15,6 @@ local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 
 local gameState = require 'ff6.gamestate'
 local eventEnv = require 'ff6.event-env'
-local events = require 'ff6.events'
 
 -- TODO get rid of scenes, just use the game script start function
 local scene = {}
