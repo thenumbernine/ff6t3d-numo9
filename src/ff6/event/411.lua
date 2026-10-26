@@ -1,14 +1,20 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map411_ ----------------
 -- Kefka's Tower: Final Switch Room
 
-map411_start=||do
+local map336_start = require 'ff6.event.336'!.start
+local map356_npc0 = require 'ff6.event.356'.npc![0]
+
+map.start=||do
 	for i=1,31 do
 		changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
 		changeBackgroundPalette{func=4, color=7, intensity=3, 9, 11}
 	end
 end
-map411_touch0=map411_touch1:=map411_touch2:=||do
+map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	setCharSwitchFlags(0xe4)
 	if mapFlagGet(417) and not mapFlagGet(710) then
 		playSound(150)
@@ -2848,4 +2854,4 @@ FinalBattleEnding=||do
 	return map356_npc0()
 end
 
-end	-- setfenv
+return map

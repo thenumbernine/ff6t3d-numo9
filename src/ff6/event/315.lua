@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map315_ ----------------
 -- Phoenix Cave: Upstairs
 
@@ -89,9 +92,9 @@ local _0c26db=||do
 	refreshMapLayerChanges()
 end
 
-map315_touch63 = assert(SavePoint)
+map.touch[63] = require 'ff6.event.common'!.SavePoint
 
-map315_npc0=||do
+map.npc[0]=||do
 	eventBattle{eventBattleOptionsIndex=138, background=63}
 	PostBattle()
 	objSetVisible(16, false)
@@ -102,7 +105,7 @@ map315_npc0=||do
 	setUserControl(true)
 end
 
-map315_touch59=||do
+map.touch[59]=||do
 	if (not mapFlagGet(433) or not mapFlagGet(724))
 	and (not mapFlagGet(433) or not mapFlagGet(725))
 	then
@@ -128,7 +131,7 @@ map315_touch59=||do
 	setUserControl(true)
 end
 
-map315_touch60=||do
+map.touch[60]=||do
 	if (not mapFlagGet(435) or not mapFlagGet(724))
 	and (not mapFlagGet(435) or not mapFlagGet(725))
 	then
@@ -154,20 +157,20 @@ map315_touch60=||do
 	setUserControl(true)
 end
 
-map315_touch64=||do
+map.touch[64]=||do
 	if not mapFlagGet(434) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 3)
 	end}
 end
-map315_touch65=||do
+map.touch[65]=||do
 	if not mapFlagGet(432) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 3)
 	end}
 end
 
-map315_start=||do
+map.start=||do
 	if not mapFlagGet(720) then
 		for i=1,6 do
 			changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
@@ -249,7 +252,7 @@ map315_start=||do
 end
 
 -- hmm not working for first party...
-map315_touch0=||do
+map.touch[0]=||do
 	setCharSwitchFlags(0xe4)
 	if not mapFlagGet(417)
 	or mapFlagGet(674)
@@ -269,7 +272,7 @@ map315_touch0=||do
 	_0c251b()
 end
 
-map315_touch1=map315_touch2:=map315_touch3:=||do
+map.touch[1]=map.touch[2]:=map.touch[3]:=||do
 	setCharSwitchFlags(0xe4)
 	if not mapFlagGet(417) or not mapFlagGet(674) then
 		--_0c273b
@@ -285,7 +288,7 @@ map315_touch1=map315_touch2:=map315_touch3:=||do
 	end
 end
 
-map315_touch4=||do
+map.touch[4]=||do
 	setCharSwitchFlags(0xe4)
 	if not mapFlagGet(417) or mapFlagGet(675) then
 		--_0c275f
@@ -299,7 +302,7 @@ map315_touch4=||do
 	_0c252b()
 end
 
-map315_touch5=||do
+map.touch[5]=||do
 	setCharSwitchFlags(0xe4)
 	if not mapFlagGet(417) or not mapFlagGet(675) then
 		--_0c2783
@@ -314,19 +317,19 @@ map315_touch5=||do
 		mapFlagSet(675, false)
 	end
 end
-map315_touch6=||do
+map.touch[6]=||do
 	if mapFlagGet(676) then return end
 	mapFlagSet(676, true)
 	playSound(46)
 	_0c253b()
 end
-map315_touch7=map315_touch8:=map315_touch9:=||do
+map.touch[7]=map.touch[8]:=map.touch[9]:=||do
 	if not mapFlagGet(676) then return end
 	mapFlagSet(676, false)
 	playSound(46)
 	_0c254d()
 end
-map315_touch10=map315_touch11:=map315_touch12:=map315_touch13:=map315_touch14:=map315_touch15:=||do
+map.touch[10]=map.touch[11]:=map.touch[12]:=map.touch[13]:=map.touch[14]:=map.touch[15]:=||do
 	setCharSwitchFlags(0xe4)
 	if mapFlagGet(417) and not mapFlagGet(708) and not mapFlagGet(676) then
 		_0c27d7()
@@ -339,7 +342,7 @@ map315_touch10=map315_touch11:=map315_touch12:=map315_touch13:=map315_touch14:=m
 	setUserControl(true)
 end
 
-map315_touch16=||do
+map.touch[16]=||do
 	if mapFlagGet(677) then return end
 	shakeScreen(242)
 	playSound(169)
@@ -370,7 +373,7 @@ map315_touch16=||do
 	mapFlagSet(460, false)
 	setUserControl(true)
 end
-map315_touch17=||do
+map.touch[17]=||do
 	if mapFlagGet(677) then return end
 	mapFlagSet(677, true)
 	playSound(169)
@@ -381,19 +384,19 @@ map315_touch17=||do
 	setUserControl(true)
 end
 
-map315_touch26=||do
+map.touch[26]=||do
 	if mapFlagGet(681) then return end
 	mapFlagSet(681, true)
 	playSound(46)
 	_0c25b2()
 end
-map315_touch27=map315_touch28:=map315_touch29:=map315_touch30:=||do
+map.touch[27]=map.touch[28]:=map.touch[29]:=map.touch[30]:=||do
 	if not mapFlagGet(681) then return end
 	mapFlagSet(681, false)
 	playSound(46)
 	_0c2596()
 end
-map315_touch18=map315_touch19:=map315_touch20:=map315_touch21:=map315_touch22:=map315_touch23:=map315_touch24:=map315_touch25:=||do
+map.touch[18]=map.touch[19]:=map.touch[20]:=map.touch[21]:=map.touch[22]:=map.touch[23]:=map.touch[24]:=map.touch[25]:=||do
 	setCharSwitchFlags(0xe4)
 	if mapFlagGet(417) and not mapFlagGet(708) and not mapFlagGet(681) then
 		_0c27d7()
@@ -406,19 +409,19 @@ map315_touch18=map315_touch19:=map315_touch20:=map315_touch21:=map315_touch22:=m
 	setUserControl(true)
 end
 
-map315_touch31=||do
+map.touch[31]=||do
 	if mapFlagGet(721) then return end
 	mapFlagSet(721, true)
 	playSound(46)
 	_0c264f()
 end
-map315_touch32=map315_touch33:=map315_touch34:=map315_touch35:=||do
+map.touch[32]=map.touch[33]:=map.touch[34]:=map.touch[35]:=||do
 	if not mapFlagGet(721) then return end
 	mapFlagSet(721, false)
 	playSound(46)
 	_0c262e()
 end
-map315_touch36=map315_touch37:=map315_touch38:=map315_touch39:=map315_touch40:=map315_touch41:=map315_touch42:=map315_touch43:=map315_touch44:=map315_touch45:=map315_touch46:=map315_touch47:=map315_touch48:=||do
+map.touch[36]=map.touch[37]:=map.touch[38]:=map.touch[39]:=map.touch[40]:=map.touch[41]:=map.touch[42]:=map.touch[43]:=map.touch[44]:=map.touch[45]:=map.touch[46]:=map.touch[47]:=map.touch[48]:=||do
 	setCharSwitchFlags(0xe4)
 	if mapFlagGet(417) and not mapFlagGet(708) and not mapFlagGet(721) then
 		_0c27d7()
@@ -430,7 +433,7 @@ map315_touch36=map315_touch37:=map315_touch38:=map315_touch39:=map315_touch40:=m
 	mapFlagSet(712, true)
 	setUserControl(true)
 end
-map315_touch49=||do
+map.touch[49]=||do
 	setCharSwitchFlags(0xe4)
 	if not mapFlagGet(417) or mapFlagGet(722) then
 		--_0c2999
@@ -445,7 +448,7 @@ map315_touch49=||do
 		_0c2670()
 	end
 end
-map315_touch50=map315_touch51:=map315_touch52:=map315_touch53:=||do
+map.touch[50]=map.touch[51]:=map.touch[52]:=map.touch[53]:=||do
 	setCharSwitchFlags(0xe4)
 	if not mapFlagGet(417) or not mapFlagGet(722) then
 		setCharSwitchFlags(0xe4)
@@ -459,7 +462,7 @@ map315_touch50=map315_touch51:=map315_touch52:=map315_touch53:=||do
 		mapFlagSet(722, false)
 	end
 end
-map315_touch54=||do
+map.touch[54]=||do
 	setCharSwitchFlags(0xe4)
 	if not mapFlagGet(417) or mapFlagGet(724) then
 		--_0c29e3
@@ -476,7 +479,7 @@ map315_touch54=||do
 		_0c26ac()
 	end
 end
-map315_touch55=map315_touch56:=map315_touch57:=||do
+map.touch[55]=map.touch[56]:=map.touch[57]:=||do
 	setCharSwitchFlags(0xe4)
 	if not mapFlagGet(417) or not mapFlagGet(724) then
 		--_0c2a0b
@@ -493,7 +496,7 @@ map315_touch55=map315_touch56:=map315_touch57:=||do
 		mapFlagSet(682, false)
 	end
 end
-map315_touch58=||do
+map.touch[58]=||do
 	if mapFlagGet(720) or not mapFlagGet(432) or not mapFlagGet(436) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 23, false)
@@ -555,7 +558,7 @@ map315_touch58=||do
 	waitForFade()
 	setUserControl(true)
 end
-map315_touch61=||do
+map.touch[61]=||do
 	setCharSwitchFlags(0xe4)
 	if mapFlagGet(417) and not mapFlagGet(709) then
 		mapFlagSet(709, true)
@@ -584,7 +587,7 @@ map315_touch61=||do
 	end
 end
 
-map315_touch62=||do
+map.touch[62]=||do
 	setCharSwitchFlags(0xe4)
 	if mapFlagGet(417) and not mapFlagGet(710) then
 		mapFlagSet(710, true)
@@ -614,4 +617,4 @@ map315_touch62=||do
 	end
 end
 
-end	-- setfenv
+return map

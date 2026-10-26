@@ -1,13 +1,16 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map406_ ----------------
 -- Ancient Castle: Interior
 
-map406_start=||do
+map.start=||do
 	changeMapPalette(14, 21)
 	tintColors(7, 224, 239)
 end
 
-map406_npc17=map406_npc18:=||do
+map.npc[17]=map.npc[18]:=||do
 	playSound(103)
 	flashScreenColor(128)
 	sleep(1)
@@ -37,7 +40,7 @@ map406_npc17=map406_npc18:=||do
 	setUserControl(true)
 end
 
-map406_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(436) then return end
 	playSound(150)
 	sleep(3/4)
@@ -49,4 +52,4 @@ map406_touch0=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

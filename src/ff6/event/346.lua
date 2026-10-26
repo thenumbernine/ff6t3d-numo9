@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map346_ ----------------
 -- Thamasa: Inn
 
@@ -271,9 +274,9 @@ local _0bd7ac=||do
 	InnFadeIn()
 end
 
-map346_npc2 = require 'ff6.event.common'!.DogBark
+map.npc[2] = require 'ff6.event.common'!.DogBark
 
-map346_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=344, dir=2, pos={0x0c, 0x15}, useStartEvent=true}
 	elseif mapFlagGet(156) then
@@ -283,14 +286,14 @@ map346_touch0=||do
 	end
 end
 
-map346_start=||do
+map.start=||do
 	_0bd65f()
 	if mapFlagGet(144) then return end
 	if not mapFlagGet(142) then return end
 	_0b6a03()
 end
 
-map346_npc0=||do
+map.npc[0]=||do
 	if not mapFlagGet(141) or not mapFlagGet(125) then
 		dialog("You're strangers…[CLEAR]1500 GP if you wanna stay.\n[PROMPT] (Well, okay.)\n[PROMPT] (No way!)", {bottomOfScreen=true})
 		return callForDialogResult(
@@ -327,8 +330,8 @@ map346_npc0=||do
 	end
 end
 
-map346_npc1=map349_npc2:=||do
+map.npc[1]=||do
 	dialog"[STRAGO]: What a beautiful day."
 end
 
-end	-- setfenv
+return map

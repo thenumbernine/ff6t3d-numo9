@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map394_ ----------------
 -- Floating Island: Exterior
 
@@ -382,9 +385,9 @@ timerAddrs[0x0a57b3]=||do
 	_0a48d6()
 end
 
-map394_touch20 = assert(SavePoint)
+map.touch[20] = require 'ff6.event.common'!.SavePoint
 
-map394_touch21=||do
+map.touch[21]=||do
 	if mapFlagGet(437) then return end
 	mapFlagSet(437, true)
 	setScreenLocked(true)
@@ -432,13 +435,13 @@ map394_touch21=||do
 	)
 end
 
-map394_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	playSound(25)
 	_0adb2b()
 end
-map394_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(497) then return end
 	mapFlagSet(497, true)
 	playSound(25)
@@ -447,7 +450,7 @@ map394_touch1=||do
 	playSound(25)
 	_0adb6b()
 end
-map394_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(498) then return end
 	mapFlagSet(498, true)
 	playSound(25)
@@ -457,7 +460,7 @@ map394_touch2=||do
 	_0adba3()
 end
 
-map394_touch3=||do
+map.touch[3]=||do
 	_0ad5d5()
 	_0ad566()
 	_0ad5f0()
@@ -478,7 +481,7 @@ map394_touch3=||do
 		changeLayerPriority(0)
 	end}
 end
-map394_touch4=||do
+map.touch[4]=||do
 	_0ad602()
 	_0ad566()
 	_0ad61d()
@@ -500,7 +503,7 @@ map394_touch4=||do
 	end}
 end
 
-map394_touch5=||do
+map.touch[5]=||do
 	if mapFlagGet(501) then return end
 	mapFlagSet(501, true)
 	playSound(25)
@@ -509,7 +512,7 @@ map394_touch5=||do
 	playSound(25)
 	_0adbbc()
 end
-map394_touch6=||do
+map.touch[6]=||do
 	if mapFlagGet(502) then return end
 	mapFlagSet(502, true)
 	playSound(25)
@@ -520,7 +523,7 @@ map394_touch6=||do
 	playSound(25)
 	_0adc05()
 end
-map394_touch7=||do
+map.touch[7]=||do
 	_0ad6ce()
 	_0ad566()
 	_0ad6e9()
@@ -555,7 +558,7 @@ map394_touch7=||do
 		changeLayerPriority(0)
 	end}
 end
-map394_touch8=||do
+map.touch[8]=||do
 	_0ad6fb()
 	_0ad566()
 	_0ad716()
@@ -591,7 +594,7 @@ map394_touch8=||do
 	end}
 end
 
-map394_touch9=||do
+map.touch[9]=||do
 	_0ad77c()
 	_0ad566()
 	_0ad797()
@@ -613,7 +616,7 @@ map394_touch9=||do
 		changeLayerPriority(0)
 	end}
 end
-map394_touch10=||do
+map.touch[10]=||do
 	_0ad7a9()
 	_0ad566()
 	_0ad7c4()
@@ -636,7 +639,7 @@ map394_touch10=||do
 	end}
 end
 
-map394_touch11=||do
+map.touch[11]=||do
 	_0ad82e()
 	_0ad566()
 	_0ad849()
@@ -660,7 +663,7 @@ map394_touch11=||do
 		changeLayerPriority(0)
 	end}
 end
-map394_touch12=||do
+map.touch[12]=||do
 	_0ad85b()
 	_0ad566()
 	_0ad876()
@@ -685,7 +688,7 @@ map394_touch12=||do
 	end}
 end
 
-map394_touch13=||do
+map.touch[13]=||do
 	if mapFlagGet(503) then return end
 	setScreenLocked(true)
 	playSound(44)
@@ -705,7 +708,7 @@ map394_touch13=||do
 	end}
 	setScreenLocked(false)
 end
-map394_touch14=||do
+map.touch[14]=||do
 	if mapFlagGet(504) then return end
 	setScreenLocked(true)
 	playSound(44)
@@ -724,7 +727,7 @@ map394_touch14=||do
 	end}
 	setScreenLocked(false)
 end
-map394_touch15=||do
+map.touch[15]=||do
 	if mapFlagGet(505) then return end
 	setScreenLocked(true)
 	playSound(44)
@@ -750,13 +753,13 @@ map394_touch15=||do
 	end}
 	setScreenLocked(false)
 end
-map394_touch16=||do
+map.touch[16]=||do
 	if mapFlagGet(507) then return end
 	mapFlagSet(507, true)
 	playSound(25)
 	_0add14()
 end
-map394_touch22=||do
+map.touch[22]=||do
 	_0ad97a()
 	_0ad566()
 	_0ad995()
@@ -780,7 +783,7 @@ map394_touch22=||do
 	mapFlagSet(437, true)
 end
 
-map394_npc11=||do
+map.npc[11]=||do
 	_0acab3()
 	if mapFlagGet(42) then
 		dialog"[SHADOW]: We meet again."
@@ -829,7 +832,7 @@ map394_npc11=||do
 
 end
 
-map394_npc0=||do
+map.npc[0]=||do
 	eventBattle{eventBattleOptionsIndex=80, background=63}
 	PostBattle()
 	objSetVisible(16, false)
@@ -844,7 +847,7 @@ map394_npc0=||do
 	mapFlagSet(862, false)
 end
 
-map394_touch17=||do
+map.touch[17]=||do
 	setMapLayer{layer=1, x=89, y=25, w=1, h=2, data={190, 191}, refresh=true}
 	sleep(8/60)
 	setMapLayer{layer=1, x=88, y=24, w=3, h=4, data={205, 206, 207, 221, 222, 223, 237, 234, 239, 72, 250, 74}, refresh=true}
@@ -865,7 +868,7 @@ map394_touch17=||do
 		changeLayerPriority(0)
 	end}
 end
-map394_touch18=||do
+map.touch[18]=||do
 	setMapLayer{layer=1, x=70, y=23, w=1, h=2, data={190, 191}, refresh=true}
 	sleep(8/60)
 	setMapLayer{layer=1, x=69, y=22, w=3, h=4, data={205, 206, 207, 221, 222, 223, 237, 234, 239, 72, 250, 74}, refresh=true}
@@ -887,7 +890,7 @@ map394_touch18=||do
 	end}
 end
 
-map394_touch19=||do
+map.touch[19]=||do
 	mapFlagSet(460, true)
 	playSong(54)
 	setCharSwitchFlags(0xde)
@@ -2114,7 +2117,7 @@ map394_touch19=||do
 	startTimer{duration=21300, timerIndex=2, showInMenu=true, endsBattle=true, showInMap=true, cb=0x0a57b3}
 end
 
-map394_start=||do
+map.start=||do
 	changeMapPalette(15, 16)
 	objSetSolid(29, false)
 	objSetSolid(30, false)
@@ -2233,4 +2236,4 @@ map394_start=||do
 	return _0af419()
 end
 
-end	-- setfenv
+return map

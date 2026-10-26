@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map358_ ----------------
 -- Floating Island: Save Point
 
-map358_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(437) then return end
 	setScreenLocked(true)
 	playSound(48)
@@ -36,6 +39,6 @@ map358_touch1=||do
 	end}
 end
 
-map358_touch0 = assert(SavePoint)
+map.touch[0] = require 'ff6.event.common'!.SavePoint
 
-end	-- setfenv
+return map

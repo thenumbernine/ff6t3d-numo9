@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map301_ ----------------
 -- Darill's Tomb: Stairway
 
@@ -21,7 +24,7 @@ local _0a48a4=||do
 	objScript{objIndex=31, cb=_0a48b0}
 end
 
-map301_npc4=||do
+map.npc[4]=||do
 	if not mapFlagGet(499) then
 		if not mapFlagGet(497) or mapFlagGet(496) then return end
 		mapFlagSet(496, true)
@@ -587,7 +590,7 @@ map301_npc4=||do
 	end}
 end
 
-map301_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(498) then return end
 	mapFlagSet(498, true)
 	setUserControl(true)
@@ -623,4 +626,4 @@ map301_touch0=||do
 	mapFlagSet(499, true)
 end
 
-end	-- setfenv
+return map

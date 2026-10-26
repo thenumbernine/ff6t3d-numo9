@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map341_ ----------------
 -- Thamasa: Exterior (Kefka Attack)
 
@@ -12,7 +15,7 @@ local _0c0960=||do
 	dialog"LEO: No.\nI won't let this happen!"
 end
 
-map341_start=||do
+map.start=||do
 	objScript{objIndex=29, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 	end}
@@ -61,7 +64,7 @@ map341_start=||do
 	playSong(22)
 end
 
-map341_npc17=||do
+map.npc[17]=||do
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=33, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -1867,21 +1870,22 @@ map341_npc17=||do
 	endScript()
 end
 
-map341_touch0=map341_touch1:=map341_touch2:=map341_touch3:=map341_touch4:=map341_touch5:=map341_npc6:=||do
+map.touch[0]=map.touch[1]:=map.touch[2]:=map.touch[3]:=map.touch[4]:=map.touch[5]:=map.npc[6]:=||do
 	_0c0960()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 2)
 	end}
 end
-map341_touch6=map341_touch7:=map341_touch8:=map341_touch9:=map341_touch10:=map341_touch11:=map341_npc7:=||do
+map.touch[6]=map.touch[7]:=map.touch[8]:=map.touch[9]:=map.touch[10]:=map.touch[11]:=map.npc[7]:=||do
 	_0c0960()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 2)
 	end}
 end
-map341_touch12=map341_touch13:=map341_touch14:=map341_touch15:=map341_npc8:=||do
+
+map.touch[12]=map.touch[13]:=map.touch[14]:=map.touch[15]:=map.npc[8]:=||do
 	_0c0960()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -1889,4 +1893,4 @@ map341_touch12=map341_touch13:=map341_touch14:=map341_touch15:=map341_npc8:=||do
 	end}
 end
 
-end	-- setfenv
+return map

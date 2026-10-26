@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map337_ ----------------
 -- Kefka's Tower: Lower Switch Room
 
@@ -45,7 +48,7 @@ local _0c1544=||do
 	dialog"Look out!\nGet outta the way!"
 end
 
-map337_start=||do
+map.start=||do
 	if mapFlagGet(208) then
 		setMapLayer{layer=1, x=14, y=4, w=1, h=2, data={5, 21}}
 		setMapLayer{layer=2, x=14, y=4, w=1, h=1, data={1}}
@@ -66,25 +69,25 @@ map337_start=||do
 	return
 end
 
-map337_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(712) then return end
 	playSound(150)
 	mapFlagSet(712, true)
 	_0c14cd()
 end
 
-map337_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(716) then return end
 	playSound(150)
 	mapFlagSet(716, true)
 	_0c14cd()
 end
 
-map337_npc6=||do
+map.npc[6]=||do
 	dialog"Locked!"
 end
 
-map337_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(712) then return _0c1544() end
 	PartySetNotSolid()
 	objSetSolid(18, false)
@@ -134,7 +137,7 @@ map337_npc2=||do
 	setUserControl(true)
 end
 
-map337_npc3=||do
+map.npc[3]=||do
 	if mapFlagGet(716) then return _0c1544() end
 	PartySetNotSolid()
 	objSetSolid(19, false)
@@ -184,7 +187,7 @@ map337_npc3=||do
 	setUserControl(true)
 end
 
-map337_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(208) then return end
 	setMapLayer{layer=1, x=14, y=4, w=1, h=2, data={5, 21}}
 	setMapLayer{layer=2, x=14, y=4, w=1, h=1, data={1}}
@@ -198,4 +201,4 @@ map337_touch2=||do
 	mapFlagSet(208, true)
 end
 
-end	-- setfenv
+return map

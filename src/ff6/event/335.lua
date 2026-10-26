@@ -1,12 +1,15 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map335_ ----------------
 -- Kefka's Tower: Gold Dragon's Room
 
-map335_start=||do
+map.start=||do
 	setMapLayer{layer=1, x=87, y=30, w=1, h=4, data={101, 117, 116, 113}, refresh=true}
 end
 
-map335_npc0=||do
+map.npc[0]=||do
 	MoveToFaceUpAtNPC()
 	for i=1,4 do
 		objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -35,4 +38,4 @@ map335_npc0=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

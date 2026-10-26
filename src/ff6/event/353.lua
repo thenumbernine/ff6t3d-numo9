@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map353_ ----------------
 -- Cave in the Veldt
 
@@ -10,10 +13,10 @@ local _0b6a6e=||do
 	tintColors(7, 4, 255)
 end
 
-map353_touch0 = require 'ff6.event.common'!.SavePoint
-map353_npc5 = DogBark
+map.touch[0] = require 'ff6.event.common'!.SavePoint
+map.npc[5] = DogBark
 
-map353_start=||do
+map.start=||do
 	objScript{objIndex=18, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 	end}
@@ -26,7 +29,7 @@ map353_start=||do
 	refreshMapLayerChanges()
 end
 
-map353_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(405) then return end
 	DogBark()
 	sleep(3/4)
@@ -64,7 +67,8 @@ map353_touch1=||do
 		mapFlagSet(1362, true)
 	end
 end
-map353_touch2=||do
+
+map.touch[2]=||do
 	if mapFlagGet(366) or not mapFlagGet(432) or not mapFlagGet(436) then return end
 	_0b6ac3()
 	setMapLayer{layer=1, x=43, y=14, w=1, h=1, data={138}, refresh=true}
@@ -75,7 +79,8 @@ map353_touch2=||do
 	shakeScreen(248)
 	mapFlagSet(366, true)
 end
-map353_touch3=||do
+
+map.touch[3]=||do
 	if mapFlagGet(409) then return end
 	sleep(1)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -524,18 +529,23 @@ map353_touch3=||do
 	mapFlagSet(409, true)
 	mapFlagSet(496, true)
 end
-map353_npc7=||do
+
+map.npc[7]=||do
 	dialog"For some reason he never came near when all 4 of us were together."
 end
-map353_npc8=||do
+
+map.npc[8]=||do
 	dialog"We 3 recently went hunting on the Veldt. We saw some weird kid there dressed all in hides…"
 end
-map353_npc9=||do
+
+map.npc[9]=||do
 	dialog"In a forest north of the Veldt dwells a frightful dragon.[CLEAR]I suppose no human could ever defeat it…but oh, how free we would be if someone could…"
 end
-map353_npc10=||do
+
+map.npc[10]=||do
 	dialog"Reduce the number of people in your party if you want him to approach you."
 end
-map353_npc6 = assert(map324_npc0)
 
-end	-- setfenv
+map.npc[6] = require 'ff6.event.324'.npc![0]
+
+return map

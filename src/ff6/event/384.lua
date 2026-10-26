@@ -1,43 +1,46 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map384_ ----------------
 -- Cave to the Sealed Gate: Other Caves
 
--- called by map384_start, map384_touch3
+-- called by map.start, map.touch[3]
 local _0b2fd1=||do
 	setMapLayer{layer=1, x=56, y=18, w=5, h=1, data={109, 249, 100, 250, 251}}
 	setMapLayer{layer=2, x=56, y=18, w=5, h=1, data={248, 99, 143, 101, 143}}
 	refreshMapLayerChanges()
 end
 
--- called by map384_start, map384_touch3
+-- called by map.start, map.touch[3]
 local _0b2fd1=||do
 	setMapLayer{layer=1, x=56, y=18, w=5, h=1, data={109, 249, 100, 250, 251}}
 	setMapLayer{layer=2, x=56, y=18, w=5, h=1, data={248, 99, 143, 101, 143}}
 	refreshMapLayerChanges()
 end
--- called by map384_start, map384_touch4
+-- called by map.start, map.touch[4]
 local _0b303e=||do
 	setMapLayer{layer=1, x=62, y=10, w=1, h=1, data={138}}
 	setMapLayer{layer=1, x=63, y=9, w=3, h=3, data={69, 1, 67, 85, 1, 83, 168, 123, 170}}
 	setMapLayer{layer=2, x=63, y=9, w=3, h=3, data={127, 198, 127, 143, 208, 143, 99, 116, 117}}
 	refreshMapLayerChanges()
 end
--- called by map384_start, map384_touch11
+-- called by map.start, map.touch[11]
 local _0b362b=||do
 	setMapLayer{layer=1, x=112, y=15, w=1, h=1, data={138}}
 end
--- called by map384_start, map384_touch11
+-- called by map.start, map.touch[11]
 local _0b3632=||do
 	setMapLayer{layer=1, x=102, y=12, w=7, h=9, data={17, 162, 163, 164, 17, 17, 17, 171, 28, 146, 28, 172, 172, 171, 17, 106, 107, 108, 17, 17, 17, 17, 131, 138, 134, 164, 17, 17, 98, 106, 148, 146, 28, 28, 28, 114, 99, 106, 110, 84, 102, 17, 115, 131, 116, 126, 117, 118, 17, 17, 131, 116, 116, 117, 17, 17, 17, 17, 131, 110, 17, 17, 17}}
 	setMapLayer{layer=2, x=102, y=12, w=7, h=8, data={143, 208, 143, 208, 143, 208, 143, 143, 206, 143, 203, 143, 208, 143, 127, 192, 127, 192, 127, 192, 127, 143, 208, 116, 208, 143, 208, 143, 193, 106, 143, 1, 203, 172, 174, 209, 0, 0, 1, 192, 214, 143, 209, 192, 0, 0, 192, 230, 127, 242, 241, 0, 0, 230, 127, 127}}
 	refreshMapLayerChanges()
 end
 
-map384_touch0=||do
+map.touch[0]=||do
 	setMap{mapIndex=382, dir=0, pos={0x1f, 0x29}}
 end
 
-map384_start=||do
+map.start=||do
 	if mapFlagGet(507) then
 		--_0b2eea
 		setMapLayer{layer=1, x=41, y=11, w=5, h=1, data={171, 171, 171, 171, 171}}
@@ -114,7 +117,7 @@ map384_start=||do
 	end
 end
 
-map384_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(505) then return end
 	setUserControl(true)
 	for i=1,29 do
@@ -149,7 +152,7 @@ map384_touch2=||do
 	mapFlagSet(505, true)
 	mapFlagSet(507, true)
 end
-map384_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(505) then return end
 	setMapLayer{layer=1, x=40, y=8, w=6, h=7, data={17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 171, 17, 17, 17, 17, 114, 17, 17, 17, 17, 17, 114, 164, 17, 17, 17, 17, 17, 146, 164, 17, 17, 17, 17}}
 	setMapLayer{layer=2, x=40, y=8, w=6, h=7, data={208, 143, 127, 192, 127, 192, 192, 143, 143, 208, 143, 208, 208, 143, 127, 192, 127, 192, 192, 143, 192, 127, 127, 193, 208, 143, 208, 143, 143, 209, 192, 143, 192, 127, 127, 242, 208, 143, 208, 143, 208, 127}}
@@ -159,7 +162,7 @@ map384_touch1=||do
 	mapFlagSet(505, false)
 end
 
-map384_touch3=||do
+map.touch[3]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	setMapLayer{layer=1, x=58, y=17, w=1, h=1, data={138}, refresh=true}
 	playSound(150)
@@ -201,7 +204,7 @@ map384_touch3=||do
 	mapFlagSet(505, true)
 	mapFlagSet(506, true)
 end
-map384_touch4=||do
+map.touch[4]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	setMapLayer{layer=1, x=62, y=10, w=1, h=1, data={138}, refresh=true}
 	playSound(150)
@@ -211,7 +214,7 @@ map384_touch4=||do
 	playSound(187)
 	mapFlagSet(371, true)
 end
-map384_touch5=map384_npc3:=||do
+map.touch[5]=map.npc[3]:=||do
 	if mapFlagGet(437) then return end
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	setMapLayer{layer=1, x=66, y=10, w=1, h=1, data={138}, refresh=true}
@@ -251,7 +254,7 @@ map384_touch5=map384_npc3:=||do
 	objSetVisible(19, false)
 	mapFlagSet(437, true)
 end
-map384_touch15=||do
+map.touch[15]=||do
 	if not mapFlagGet(436) then return end
 	if mapFlagGet(589) then return end
 	if math.random() < .5 then return end
@@ -262,7 +265,7 @@ map384_touch15=||do
 	giveItem(174)
 	mapFlagSet(589, true)
 end
-map384_touch16=||do
+map.touch[16]=||do
 	if not mapFlagGet(436) then return end
 	if mapFlagGet(590) then return end
 	if math.random() < .5 then return end
@@ -273,7 +276,7 @@ map384_touch16=||do
 	giveItem(172)
 	mapFlagSet(590, true)
 end
-map384_touch17=||do
+map.touch[17]=||do
 	if not mapFlagGet(436) then return end
 	if mapFlagGet(591) then return end
 	if math.random() < .5 then return end
@@ -284,7 +287,7 @@ map384_touch17=||do
 	giveItem(244)
 	mapFlagSet(591, true)
 end
-map384_touch18=||do
+map.touch[18]=||do
 	if not mapFlagGet(436) then return end
 	if mapFlagGet(592) then return end
 	if math.random() < .5 then return end
@@ -296,7 +299,7 @@ map384_touch18=||do
 	mapFlagSet(592, true)
 end
 
-map384_touch6=||do
+map.touch[6]=||do
 	if mapFlagGet(372) then return end
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	setMapLayer{layer=1, x=71, y=14, w=1, h=1, data={138}, refresh=true}
@@ -322,7 +325,7 @@ map384_touch6=||do
 	mapFlagSet(372, true)
 end
 
-map384_touch7=||do
+map.touch[7]=||do
 	if mapFlagGet(437) then return end
 	if mapFlagGet(373) then return end
 	setMapLayer{layer=2, x=89, y=29, w=1, h=1, data={122}, refresh=true}
@@ -342,7 +345,7 @@ map384_touch7=||do
 	mapFlagSet(437, true)
 	mapFlagSet(373, true)
 end
-map384_touch8=||do
+map.touch[8]=||do
 	if mapFlagGet(499) then return end
 	setMapLayer{layer=1, x=96, y=18, w=1, h=1, data={122}, refresh=true}
 	playSound(150)
@@ -357,7 +360,7 @@ map384_touch8=||do
 	playSound(187)
 	mapFlagSet(499, true)
 end
-map384_touch9=||do
+map.touch[9]=||do
 	if mapFlagGet(500) then return end
 	setMapLayer{layer=1, x=99, y=18, w=1, h=1, data={122}, refresh=true}
 	playSound(150)
@@ -367,7 +370,7 @@ map384_touch9=||do
 	mapFlagSet(500, true)
 end
 
-map384_touch10=||do
+map.touch[10]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then
 		return
 	elseif not mapFlagGet(501) then
@@ -406,7 +409,7 @@ map384_touch10=||do
 	end
 end
 
-map384_touch11=||do
+map.touch[11]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then
 		return
 	elseif not mapFlagGet(502) then
@@ -447,7 +450,7 @@ local _0b386e=||do
 		mapFlagSet(503, false)
 	end
 end
-map384_touch12=||do
+map.touch[12]=||do
 	if not mapFlagGet(433) or not mapFlagGet(436) then return end
 	if not mapFlagGet(504) then
 		setMapLayer{layer=1, x=100, y=13, w=1, h=1, data={18}, refresh=true}
@@ -456,7 +459,7 @@ map384_touch12=||do
 	dialog"There's a switch inside.\nWhat will you do?\n[PROMPT] (Flick the switch.)\n[PROMPT] (Leave it alone.)"
 	return callForDialogResult(assert(_0b386e), assert(Return))
 end
-map384_touch13=||do
+map.touch[13]=||do
 	if not mapFlagGet(434) or not mapFlagGet(436) then return end
 	if not mapFlagGet(504) then
 		setMapLayer{layer=1, x=100, y=13, w=1, h=1, data={18}, refresh=true}
@@ -465,7 +468,7 @@ map384_touch13=||do
 	dialog"There's a switch inside.\nWhat will you do?\n[PROMPT] (Flick the switch.)\n[PROMPT] (Leave it alone.)"
 	return callForDialogResult(assert(_0b386e), assert(Return))
 end
-map384_touch14=||do
+map.touch[14]=||do
 	if not mapFlagGet(435) or not mapFlagGet(436) then return end
 	if not mapFlagGet(504) then
 		setMapLayer{layer=1, x=100, y=13, w=1, h=1, data={18}, refresh=true}
@@ -475,8 +478,8 @@ map384_touch14=||do
 	return callForDialogResult(assert(_0b386e), assert(Return))
 end
 
-map384_npc0=map384_npc1:=map384_npc2:=||do
+map.npc[0]=map.npc[1]:=map.npc[2]:=||do
 	dialog"Anyway,\nlet's return to the airship."
 end
 
-end	-- setfenv
+return map

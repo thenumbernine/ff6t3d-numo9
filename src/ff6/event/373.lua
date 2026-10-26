@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map373_ ----------------
 -- Esper Mountain: Exterior B
 
-map373_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(153) then return end
 	if mapFlagGet(380) then return end
 	setUserControl(true)
@@ -28,4 +31,4 @@ map373_touch0=||do
 	mapFlagSet(1313, false)
 end
 
-end	-- setfenv
+return map

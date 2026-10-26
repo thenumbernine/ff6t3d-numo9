@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map377_ ----------------
 -- Imperial Base: Exterior
 
@@ -237,17 +240,17 @@ local _0b2569=||do
 	dialog"\n[TAB 6]Chucked out…![END]"
 end
 
-map377_npc1=map377_npc3:=map377_npc5:=map377_npc7:=map377_npc8:=||do
+map.npc[1]=map.npc[3]:=map.npc[5]:=map.npc[7]:=map.npc[8]:=||do
 	_0b2569()
 	setMap{mapIndex=0, dir=3, pos={0xa4, 0xc2}}
 	endScript()
 end
-map377_npc2=map377_npc4:=map377_npc6:=map377_npc9:=||do
+map.npc[2]=map.npc[4]:=map.npc[6]:=map.npc[9]:=||do
 	_0b2569()
 	setMap{mapIndex=0, dir=3, pos={0xa4, 0xc2}}
 	endScript()
 end
-map377_npc0=||do
+map.npc[0]=||do
 	_0b0e1c()
 	eventBattle{eventBattleOptionsIndex=40, background=63}
 	PostBattle()
@@ -261,7 +264,7 @@ map377_npc0=||do
 	endScript()
 end
 
-map377_touch0=map377_touch1:=map377_touch2:=||do
+map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	if mapFlagGet(578) then return end
 	if mapFlagGet(121) then
 		--_0b280f
@@ -601,4 +604,4 @@ map377_touch0=map377_touch1:=map377_touch2:=||do
 	endScript()
 end
 
-end	-- setfenv
+return map

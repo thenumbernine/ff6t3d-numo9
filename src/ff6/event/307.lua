@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map307_ ----------------
 -- Tzen: Item Shop
 
-map307_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=305, dir=2, pos={0x15, 0x17}, useStartEvent=true}
 	else
@@ -10,7 +13,7 @@ map307_touch0=||do
 	end
 end
 
-map307_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		openShopMenu(54)
 	else
@@ -18,17 +21,6 @@ map307_npc0=||do
 	end
 end
 
--- also map308_start, map309_start, map310_start, map311_start, map312_start
-map307_start=||do
-	if mapFlagGet(460) then
-		return
-	elseif mapFlagGet(164) then
-		playSong(52)
-	elseif mapFlagGet(155) or not mapFlagGet(125) then
-		playSong(29)
-	else
-		playSong(42)
-	end
-end
+map.start = require 'ff6.event.tzen'!.Start
 
-end	-- setfenv
+return map

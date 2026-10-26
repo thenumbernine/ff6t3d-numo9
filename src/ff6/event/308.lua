@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map308_ ----------------
 -- Tzen: Inn
 
-map308_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=305, dir=2, pos={0x1c, 0x14}, useStartEvent=true}
 	else
@@ -10,7 +13,7 @@ map308_touch0=||do
 	end
 end
 
-map308_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(637) and not mapFlagGet(650) then
 		flashScreenColor(128)
 		playSound(233)
@@ -51,6 +54,6 @@ map308_npc0=||do
 	)
 end
 
-map308_start = assert(map307_start)
+map.start = require 'ff6.event.tzen'!.Start
 
-end	-- setfenv
+return map

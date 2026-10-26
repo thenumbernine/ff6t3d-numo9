@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map399_ ----------------
 -- Solitary Island: Cliff
 
-map399_npc0=||do
+map.npc[0]=||do
 	dialog("CID: Those others who were here.[CLEAR]when they were feeling down they'd take a leap of faith from the cliffs up north…perked 'em right up!", {hideBG=true,bottomOfScreen=true})
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
@@ -193,11 +196,11 @@ map399_npc0=||do
 	setParentMap{mapIndex=1, dir=2, pos={76, 240}}
 end
 
-map399_touch0=map399_touch1:=map399_touch2:=||do
+map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	_0ac8e1()
 end
 
-map399_start=||do
+map.start=||do
 	_0ac8f6()
 	if not mapFlagGet(880) then return end
 	objScript{objIndex=16, cb=|objIndex|do
@@ -205,4 +208,4 @@ map399_start=||do
 	end}
 end
 
-end	-- setfenv
+return map

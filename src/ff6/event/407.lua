@@ -1,34 +1,37 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map407_ ----------------
 -- Ancient Castle: Exterior
 
-map407_start=||do
+map.start=||do
 	for i=1,4 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}
 	end
 end
 
-map407_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(735) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 0)
 	end}
-	if not mapFlagGet(559) then return map407_touch1() end
+	if not mapFlagGet(559) then return map.touch[1]() end
 end
 
-map407_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(735) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 0)
 	end}
-	return map407_touch1()
+	return map.touch[1]()
 end
 
-map407_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(735) then return end
 	SetPartyForCharFlag()
 	PartySetNotSolid()
@@ -727,4 +730,4 @@ map407_touch1=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

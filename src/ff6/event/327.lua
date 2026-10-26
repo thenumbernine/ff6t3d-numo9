@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map327_ ----------------
 -- Albrook: Armor Shop
 
-map327_start = assert(map325_start)
+map.start = require 'ff6.event.albrook'!.Start
 
-map327_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(164) then
 		dialog"I finished the Emperor's portrait. It was a true representation of the Emperor… but he hated it.[CLEAR]I ended selling it to Owzer, a rich man who lives in Jidoor."
 	else
@@ -12,7 +15,7 @@ map327_npc1=||do
 	end
 end
 
-map327_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		openShopMenu(50)
 	else
@@ -20,7 +23,7 @@ map327_npc0=||do
 	end
 end
 
-map327_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=324, dir=2, pos={0x27, 0x15}, useStartEvent=true}
 	else
@@ -28,4 +31,4 @@ map327_touch0=||do
 	end
 end
 
-end	-- setfenv
+return map

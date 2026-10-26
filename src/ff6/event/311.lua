@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map311_ ----------------
 -- Tzen: Collapsing House
 
-map311_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) or mapFlagGet(651) then return end
 	dialog("“I'm scared…!”\n“Don't worry, you're safe now.”", {bottomOfScreen=true})
 	sleep(1/2)
@@ -18,7 +21,7 @@ map311_touch1=||do
 	mapFlagSet(651, true)
 end
 
-map311_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=305, dir=2, pos={0x10, 0x09}, useStartEvent=true}
 	else
@@ -26,7 +29,7 @@ map311_touch0=||do
 	end
 end
 
-map311_start = assert(map307_start)
-map311_npc0 = require 'ff6.event.30'.npc![19]
+map.start = require 'ff6.event.tzen'!.Start
+map.npc[0] = require 'ff6.event.30'.npc![19]
 
-end	-- setfenv
+return map

@@ -1,22 +1,34 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map344_ ----------------
 -- Thamasa: Exterior (WoR)
 
-map344_npc9 = require 'ff6.event.common'!.DogBark
-map344_npc5 = assert(map340_npc17)
-map344_npc1 = assert(map340_npc8)
-map344_npc6 = assert(map340_npc18)
+local map340 = require 'ff6.event.340'
 
-map344_touch1=||do
+map.start = map340!.start
+
+map.npc[5] = map340.npc![17]
+map.npc[1] = map340.npc![8]
+map.npc[6] = map340.npc![18]
+map.npc[2] = map340.npc![9]
+map.npc[3] = map340.npc![10]
+map.npc[4] = map340.npc![11]
+map.touch[0] = map340.touch![0]
+
+map.npc[9] = require 'ff6.event.common'!.DogBark
+
+map.touch[1]=||do
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(410) or not mapFlagGet(423) or not mapFlagGet(424) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 	end}
-	if not mapFlagGet(295) then return map344_touch2() end
+	if not mapFlagGet(295) then return map.touch[2]() end
 end
 
-map344_touch2=||do
+map.touch[2]=||do
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(410) or not mapFlagGet(423) or not mapFlagGet(424) then return end
 	mapFlagSet(1527, true)
@@ -326,13 +338,13 @@ map344_touch2=||do
 	setMap{mapIndex=344, dir=2, pos={0x1d, 0x0f}, async=true}
 end
 
-map344_touch13=map344_touch14:=map344_touch15:=||do
+map.touch[13]=map.touch[14]:=map.touch[15]:=||do
 	if not mapFlagGet(409) or mapFlagGet(503) then return end
 	mapFlagSet(503, true)
 	mapFlagSet(406, true)
 end
 
-map344_touch3=map344_touch4:=map344_touch5:=map344_touch6:=map344_touch7:=map344_touch8:=map344_touch9:=map344_touch10:=map344_touch11:=map344_touch12:=||do
+map.touch[3]=map.touch[4]:=map.touch[5]:=map.touch[6]:=map.touch[7]:=map.touch[8]:=map.touch[9]:=map.touch[10]:=map.touch[11]:=map.touch[12]:=||do
 	if not mapFlagGet(406) then return end
 	mapFlagSet(406, false)
 	if mapFlagGet(414) then
@@ -346,10 +358,4 @@ map344_touch3=map344_touch4:=map344_touch5:=map344_touch6:=map344_touch7:=map344
 	end
 end
 
-map344_start = assert(map340_start)
-map344_touch0 = assert(map340_touch0)
-map344_npc2 = assert(map340_npc9)
-map344_npc3 = assert(map340_npc10)
-map344_npc4 = assert(map340_npc11)
-
-end	-- setfenv
+return map

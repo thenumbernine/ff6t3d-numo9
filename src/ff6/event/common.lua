@@ -717,7 +717,7 @@ M._0b6a55=||do
 	tintColors(3, 240, 255)
 end
 
--- called by map153_start, map319_start, map320_start
+-- called by map153_start, map319_start, map320_start, 125, 126, 143, 146
 M._0b6a4c=||do
 	tintColors(3, 4, 119)
 	tintColors(3, 224, 255)

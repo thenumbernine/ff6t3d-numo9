@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map312_ ----------------
 -- Tzen: Relic Shop
 
-map312_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=305, dir=2, pos={0x19, 0x09}, useStartEvent=true}
 	else
@@ -10,7 +13,7 @@ map312_touch0=||do
 	end
 end
 
-map312_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		openShopMenu(55)
 	else
@@ -18,6 +21,6 @@ map312_npc0=||do
 	end
 end
 
-map312_start = assert(map307_start)
+map.start = require 'ff6.event.tzen'!.Start
 
-end	-- setfenv
+return map

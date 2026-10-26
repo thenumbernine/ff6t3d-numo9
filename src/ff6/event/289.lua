@@ -15,7 +15,7 @@ end
 
 local map196_start = require 'ff6.event.196'!.start
 
-map.start[]=||do
+map.start=||do
 	setMapLayer{layer=2, x=54, y=12, w=1, h=1, data={210}, refresh=true}
 	map196_start()
 end

@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map146_ ----------------
 -- Phantom Train: Caboose Room and Engine Room
 
+local _0b6a4c = require 'ff6.event.common'!._0b6a4c
+
 local map151_npc0 = require 'ff6.event.151'.npc![0]
 
 map.npc[0]=||do
@@ -346,7 +348,7 @@ map.touch[2]=||do
 	mapFlagSet(1348, true)
 	changeMapPalette(14, 4)
 	createObj(17)
-	map319_start()
+	_0b6a4c()
 	sortObjects()
 	objSetVisible(17, true)
 	objSetSolid(17, false)

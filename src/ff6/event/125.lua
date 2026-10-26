@@ -5,11 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map125_ ----------------
 -- Doma Castle: Exterior (Cyan's Dream)
 
+local _0b6a4c = require 'ff6.event.common'!._0b6a4c
+
 local map120_start = require 'ff6.event.120'!.start
 
 map.start=||do
 	map120_start()
-	map319_start()
+	_0b6a4c()
 end
 
 map.touch[0]=map.touch[1]:=||do
@@ -20,7 +22,7 @@ map.touch[0]=map.touch[1]:=||do
 	sortObjects()
 	changeMapPalette(15, 0)
 	changeMapPalette(14, 4)
-	map319_start()
+	_0b6a4c()
 	objSetVisible(16, true)
 	objSetVisible(17, true)
 	objSetSolid(16, false)
@@ -66,7 +68,7 @@ map.touch[2]=map.touch[3]:=||do
 	sortObjects()
 	changeMapPalette(15, 0)
 	changeMapPalette(14, 4)
-	map319_start()
+	_0b6a4c()
 	objSetVisible(18, true)
 	objSetVisible(19, true)
 	objSetSolid(18, false)

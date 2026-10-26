@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map318_ ----------------
 -- Phoenix Cave: Entrance
 
-map318_start=||do
+map.start=||do
 	changeMapPalette(14, 12)
 	setMapLayer{layer=1, x=9, y=7, w=1, h=1, data={23}}
 	setMapLayer{layer=1, x=6, y=6, w=2, h=2, data={45, 46, 61, 62}}
@@ -17,7 +20,7 @@ map318_start=||do
 	end}
 end
 
-map318_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(435) or not mapFlagGet(436) then return end
 	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -45,4 +48,4 @@ map318_touch0=||do
 	return _0c2109()
 end
 
-end	-- setfenv
+return map

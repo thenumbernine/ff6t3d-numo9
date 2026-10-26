@@ -1,14 +1,17 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map326_ ----------------
 -- Albrook: Inn
 
-map326_npc1=||do
+map.npc[1]=||do
 	dialog"I'm a scholar of weapons. 1000 years ago, during the War of the Magi, 2 so-called Atma Weapons existed.[CLEAR]One changed a person's power into a sword, the other was an monster, bred for mass destruction."
 end
 
-map326_start = assert(map325_start)
+map.start = require 'ff6.event.albrook'!.Start
 
-map326_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		openShopMenu(49)
 	else
@@ -16,7 +19,7 @@ map326_npc0=||do
 	end
 end
 
-map326_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=324, dir=2, pos={0x17, 0x15}, useStartEvent=true}
 	else
@@ -24,4 +27,4 @@ map326_touch0=||do
 	end
 end
 
-end	-- setfenv
+return map

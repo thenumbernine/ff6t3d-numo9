@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map349_ ----------------
 -- Thamasa: Strago & Relm's House
 
@@ -30,15 +33,15 @@ local _0b7d34=||do
 	end}
 end
 
-map349_npc4 = DogBark
-map349_npc7 = DogBark
-map349_npc22 = DogBark
+map.npc[4] = DogBark
+map.npc[7] = DogBark
+map.npc[22] = DogBark
 
-map349_npc11=||do
+map.npc[11]=||do
 	dialog("GUNGHO: Oooh…cough, cough…", {bottomOfScreen=true})
 end
 
-map349_npc20=||do
+map.npc[20]=||do
 	dialog"Are you okay?"
 	objScript{objIndex=36, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
@@ -51,7 +54,7 @@ map349_npc20=||do
 	_0b7d34()
 end
 
-map349_npc21=||do
+map.npc[21]=||do
 	if mapFlagGet(496) or not mapFlagGet(409) then
 		dialog"……"
 		return
@@ -65,14 +68,14 @@ map349_npc21=||do
 	_0b7d34()
 end
 
-map349_start=||do
+map.start=||do
 	_0bd65f()
 	if mapFlagGet(144) then return end
 	if not mapFlagGet(142) then return end
 	_0b6a03()
 end
 
-map349_npc0=||do
+map.npc[0]=||do
 	if not mapFlagGet(125) then
 		dialog("And who might YOU be?", {bottomOfScreen=true})
 		return
@@ -607,22 +610,22 @@ map349_npc0=||do
 	fadeIn()
 end
 
-map349_npc2 = assert(map346_npc1)
+map.npc[2] = require 'ff6.event.346'.npc![1]
 
-map349_npc3=||do
+map.npc[3]=||do
 	dialog"[RELM]: Interceptor, please come back again and play!"
 end
-map349_npc1=||do
+map.npc[1]=||do
 	dialog"[RELM]: What a fuddy duddy…"
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
 	end}
 end
-map349_npc5=||do
+map.npc[5]=||do
 	dialog"[RELM]: What a fuddy duddy…"
 end
 
-map349_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(153) then
 		if mapFlagGet(164) then
 			setMap{mapIndex=344, dir=2, pos={0x1d, 0x0f}, useStartEvent=true}
@@ -928,4 +931,4 @@ map349_touch0=||do
 	end
 end
 
-end	-- setfenv
+return map

@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map391_ ----------------
 -- Cave to the Sealed Gate: Gate
 
@@ -30,14 +33,14 @@ local _0b3980=||do
 	end}
 end
 
-map391_start=||do
+map.start=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
 	changeMapPalette(14, 19)
 	changeMapPalette(15, 14)
 end
-map391_touch0=map391_npc6:=map391_npc7:=map391_npc8:=||do
+map.touch[0]=map.npc[6]:=map.npc[7]:=map.npc[8]:=||do
 	if mapFlagGet(121) then return end
 	spcInterrupt(0x783910)
 	_0b3890()
@@ -773,4 +776,4 @@ map391_touch0=map391_npc6:=map391_npc7:=map391_npc8:=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

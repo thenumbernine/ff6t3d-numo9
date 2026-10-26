@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map355_ ----------------
 -- Kefka's Tower: Doom/Upper Switch Rooms
 
@@ -30,9 +33,9 @@ local _0c1293=||do
 	refreshMapLayerChanges()
 end
 
-map355_touch7 = assert(SavePoint)
+map.touch[7] = require 'ff6.event.common'!.SavePoint
 
-map355_start=||do
+map.start=||do
 	changeMapPalette(15, 16)
 	if mapFlagGet(113) then
 		_0c12b1()
@@ -54,7 +57,7 @@ map355_start=||do
 	end
 end
 
-map355_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(101) then return end
 	setMapLayer{layer=1, x=36, y=7, w=1, h=3, data={69, 69, 69}}
 	setMapLayer{layer=2, x=36, y=9, w=1, h=1, data={17}}
@@ -62,7 +65,8 @@ map355_touch0=||do
 	playSound(187)
 	mapFlagSet(101, true)
 end
-map355_touch1=||do
+
+map.touch[1]=||do
 	if mapFlagGet(102) then return end
 	setMapLayer{layer=1, x=42, y=7, w=1, h=3, data={68, 68, 68}}
 	setMapLayer{layer=2, x=42, y=9, w=1, h=1, data={17}}
@@ -70,7 +74,8 @@ map355_touch1=||do
 	playSound(187)
 	mapFlagSet(102, true)
 end
-map355_touch2=map355_touch3:=map355_touch4:=||do
+
+map.touch[2]=map.touch[3]:=map.touch[4]:=||do
 	setCharSwitchFlags(0xe4)
 	if mapFlagGet(417) and not mapFlagGet(709) then
 		playSound(150)
@@ -131,7 +136,7 @@ map355_touch2=map355_touch3:=map355_touch4:=||do
 	end
 end
 
-map355_touch5=||do
+map.touch[5]=||do
 	if mapFlagGet(113) then
 		setMap{mapIndex=337, dir=2, pos={0x08, 0x05}, useStartEvent=true}
 	else
@@ -139,7 +144,7 @@ map355_touch5=||do
 	end
 end
 
-map355_touch6=||do
+map.touch[6]=||do
 	if mapFlagGet(114) then return end
 	eventBattle{eventBattleOptionsIndex=98, background=63}
 	PostBattle()
@@ -176,7 +181,8 @@ map355_touch6=||do
 	setUserControl(true)
 end
 
-map355_touch8 = assert(map409_touch0)
-map355_touch9 = assert(map409_touch1)
+local map409 = require 'ff6.event.409'
+map.touch[8] = map409.touch![0]
+map.touch[9] = map409.touch![1]
 
-end	-- setfenv
+return map

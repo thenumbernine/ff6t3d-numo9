@@ -1,7 +1,10 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map357_ ----------------
 -- Kefka's Tower: Top
 
-map357_npc0 = assert(map356_npc0)
+map.npc[0] = require 'ff6.event.356'.npc![0]
 
-end	-- setfenv
+return map

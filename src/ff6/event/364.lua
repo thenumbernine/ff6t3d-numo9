@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map364_ ----------------
 -- Fanatics' Tower: Top
 
-map364_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(731) then return end
 	if not mapFlagGet(730) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -254,4 +257,4 @@ map364_touch0=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

@@ -1,9 +1,14 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map323_ ----------------
 -- Albrook: Exterior (WoB)
 
-map323_start=||do
-	map325_start()
+local AlbrookStat = require 'ff6.event.albrook'!.Start
+
+map.start=||do
+	AlbrookStart()
 	if not mapFlagGet(164) and mapFlagGet(158) then
 		for i=1,6 do
 			changeBackgroundPalette{func=4, color=7, intensity=3}
@@ -22,7 +27,7 @@ map323_start=||do
 	end}
 end
 
-map323_npc6=||do
+map.npc[6]=||do
 	if mapFlagGet(158) then
 		dialog"How could an island float in the sky?!"
 	elseif mapFlagGet(125) then
@@ -32,7 +37,7 @@ map323_npc6=||do
 	end
 end
 
-map323_npc7=||do
+map.npc[7]=||do
 	if mapFlagGet(158) then
 		dialog"People're disappearing,\nislands are flying…\nI have a bad feeling about this…"
 	elseif mapFlagGet(125) then
@@ -42,7 +47,7 @@ map323_npc7=||do
 	end
 end
 
-map323_npc8=||do
+map.npc[8]=||do
 	if mapFlagGet(158) then
 		dialog"Yeah, thanks to that flying island, this town was shrouded in darkness!"
 	elseif mapFlagGet(125) then
@@ -52,11 +57,11 @@ map323_npc8=||do
 	end
 end
 
-map323_npc9=||do
+map.npc[9]=||do
 	dialog"Vector, capital of the Empire, is at the center of this continent."
 end
 
-map323_npc10=||do
+map.npc[10]=||do
 	if mapFlagGet(105) then
 		dialog"Some strange guy's tryin' to sell glowing stones…\nWhen I wouldn't take one, he said he was going to Tzen."
 	else
@@ -64,14 +69,14 @@ map323_npc10=||do
 	end
 end
 
-map323_npc11=||do
+map.npc[11]=||do
 	dialog"I'm a scholar of magic. Monsters on this continent have only weak magical power."
 end
-map323_npc5=||do
+map.npc[5]=||do
 	dialog"No entry into the port!"
 end
 
-map323_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(125) then
 		dialog"Look out if you're caught working with the Returners."
 	else
@@ -79,7 +84,7 @@ map323_npc0=||do
 	end
 end
 
-map323_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(125) then
 		dialog"Now maybe we can get on with our lives."
 	else
@@ -87,7 +92,7 @@ map323_npc1=||do
 	end
 end
 
-map323_npc3=map330_npc6:=||do
+map.npc[3]=||do
 	if mapFlagGet(125) then
 		dialog"I heard that Espers attacked the Empire."
 	else
@@ -95,7 +100,7 @@ map323_npc3=map330_npc6:=||do
 	end
 end
 
-map323_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(125) then
 		dialog"All's well!"
 	else
@@ -103,7 +108,7 @@ map323_npc2=||do
 	end
 end
 
-map323_npc4=||do
+map.npc[4]=||do
 	if mapFlagGet(125) then
 		dialog"Wouldn't want to be in their shoes, though!"
 	else
@@ -111,7 +116,7 @@ map323_npc4=||do
 	end
 end
 
-map323_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(125) then return end
 	objScript{objIndex=21, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
@@ -153,7 +158,7 @@ map323_touch0=||do
 	setUserControl(true)
 end
 
-map323_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(125) then return end
 	objScript{objIndex=21, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
@@ -195,4 +200,4 @@ map323_touch1=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

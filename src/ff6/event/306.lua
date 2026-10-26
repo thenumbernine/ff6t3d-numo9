@@ -1,9 +1,14 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map306_ ----------------
 -- Tzen: Exterior (WoB)
 
-map306_start=||do
-	map307_start()
+local TzenStart = require 'ff6.event.tzen'!.Start
+
+map.start=||do
+	TzenStart()
 	if mapFlagGet(438) then return end
 	objScript{objIndex=21, cb=|objIndex|do
 		repeat
@@ -73,7 +78,7 @@ map306_start=||do
 	end}
 end
 
-map306_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(125) then
 		dialog"Our poor kids'll be back soon, won't they?"
 	else
@@ -81,7 +86,7 @@ map306_npc0=||do
 	end
 end
 
-map306_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(125) then
 		dialog"Time to put Tzen back together!"
 	else
@@ -89,7 +94,7 @@ map306_npc1=||do
 	end
 end
 
-map306_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(125) then
 		dialog"Thanks to you people peace has been achieved!"
 	else
@@ -97,7 +102,7 @@ map306_npc2=||do
 	end
 end
 
-map306_npc3=||do
+map.npc[3]=||do
 	if mapFlagGet(125) then
 		dialog"The world seems to be getting back to normal…"
 	else
@@ -105,7 +110,7 @@ map306_npc3=||do
 	end
 end
 
-map306_npc5=||do
+map.npc[5]=||do
 	if mapFlagGet(125) then
 		dialog"Waaah! I wanna play outside!"
 	else
@@ -113,7 +118,7 @@ map306_npc5=||do
 	end
 end
 
-map306_npc4=||do
+map.npc[4]=||do
 	if mapFlagGet(125) then
 		dialog"The Imperial troopers are gone. Now we can live in peace."
 	else
@@ -122,7 +127,7 @@ map306_npc4=||do
 end
 
 -- also map305_npc0
-map306_npc6=||do
+map.npc[6]=||do
 	if mapFlagGet(636) then
 		--_0c5e27
 		dialog"Got any juicy gossip?!"
@@ -158,20 +163,20 @@ map306_npc6=||do
 	end
 end
 
-map306_npc7=||do
+map.npc[7]=||do
 	dialog"The Empire strings up anyone who opposes it."
 end
-map306_npc8=||do
+map.npc[8]=||do
 	dialog"3 cheers for the Empire!"
 end
-map306_npc9=||do
+map.npc[9]=||do
 	dialog"You're in the way! Git!"
 end
-map306_npc10=||do
+map.npc[10]=||do
 	dialog"Everything belongs to the Empire!"
 end
-map306_npc11=||do
+map.npc[11]=||do
 	dialog"Mess with the Empire and…!"
 end
 
-end	-- setfenv
+return map

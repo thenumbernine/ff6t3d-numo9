@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map404_ ----------------
 -- Ebot's Rock: Teleport Caves
 
@@ -40,72 +43,72 @@ local _0b7418=||do
 	end
 end
 
-map404_touch0=||do
+map.touch[0]=||do
 	setMapLayer{layer=1, x=3, y=6, w=1, h=1, data={122}, refresh=true}
 	_0b6ef9()
 end
-map404_touch1=||do
+map.touch[1]=||do
 	setMapLayer{layer=1, x=15, y=4, w=1, h=1, data={122}, refresh=true}
 	_0b6ef9()
 end
-map404_touch2=||do
+map.touch[2]=||do
 	setMapLayer{layer=1, x=25, y=5, w=1, h=1, data={122}, refresh=true}
 	_0b6ef9()
 end
-map404_touch3=||do
+map.touch[3]=||do
 	setMapLayer{layer=1, x=3, y=16, w=1, h=1, data={122}, refresh=true}
 	_0b6ef9()
 end
-map404_touch4=||do
+map.touch[4]=||do
 	setMapLayer{layer=1, x=18, y=16, w=1, h=1, data={122}, refresh=true}
 	_0b6ef9()
 end
-map404_touch5=||do
+map.touch[5]=||do
 	setMapLayer{layer=1, x=26, y=17, w=1, h=1, data={122}, refresh=true}
 	_0b6ef9()
 end
-map404_touch6=||do
+map.touch[6]=||do
 	setMapLayer{layer=1, x=4, y=27, w=1, h=1, data={122}, refresh=true}
 	_0b6ef9()
 end
-map404_touch7=||do
+map.touch[7]=||do
 	setMapLayer{layer=1, x=14, y=28, w=1, h=1, data={122}, refresh=true}
 	_0b6ef9()
 end
-map404_touch8=||do
+map.touch[8]=||do
 	setMapLayer{layer=1, x=28, y=27, w=1, h=1, data={122}, refresh=true}
 	_0b6ef9()
 end
 
-map404_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(506) then return end
 	mapFlagSet(506, true)
 	playSound(166)
 	_0b752f()
 	_0b7418()
 end
-map404_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(507) then return end
 	mapFlagSet(507, true)
 	playSound(166)
 	_0b7536()
 	_0b7418()
 end
-map404_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(508) then return end
 	mapFlagSet(508, true)
 	playSound(166)
 	_0b753d()
 	_0b7418()
 end
-map404_npc3=||do
+map.npc[3]=||do
 	if mapFlagGet(509) then return end
 	mapFlagSet(509, true)
 	playSound(166)
 	_0b7544()
 	_0b7418()
 end
-map404_npc4=||do
+map.npc[4]=||do
 	if mapFlagGet(510) then return end
 	mapFlagSet(510, true)
 	playSound(166)
@@ -113,7 +116,7 @@ map404_npc4=||do
 	_0b7418()
 end
 
-map404_start=||do
+map.start=||do
 	showLamp(20)
 
 	--_0b750c
@@ -146,4 +149,4 @@ map404_start=||do
 	if mapFlagGet(504) then return _0b7091() end
 end
 
-end	-- setfenv
+return map

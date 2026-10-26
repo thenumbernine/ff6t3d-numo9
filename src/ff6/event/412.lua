@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map412_ ----------------
 -- Kefka's Tower: Behind Poltergeist
 
-map412_touch1 = assert(SavePoint)
+map.touch[1] = require 'ff6.event.common'!.SavePoint
 
-map412_touch0=||do
+map.touch[0]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 22, false)
 	end}
@@ -39,4 +42,4 @@ map412_touch0=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

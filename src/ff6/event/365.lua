@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map365_ ----------------
 -- Fanatics' Tower: 1st Treasure Room
 
-map365_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(732) or not mapFlagGet(432) or not mapFlagGet(436) then return end
 	playSound(150)
 	sleep(3/4)
@@ -12,4 +15,4 @@ map365_touch0=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

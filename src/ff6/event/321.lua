@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map321_ ----------------
 -- Phantom Train: 3rd Train Car (Cyan's Dream)
 
-map321_start=||do
+map.start=||do
 	--begin _0b8d1d
 	if not mapFlagGet(388) then
 		setMapLayer{layer=1, x=22, y=3, w=1, h=1, data={61}}
@@ -57,7 +60,7 @@ map321_start=||do
 	end
 end
 
-map321_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	_0b6ac3()	-- common
 	if mapFlagGet(388) then
@@ -81,7 +84,7 @@ map321_touch0=||do
 	end
 end
 
-map321_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	_0b6ac3()	-- common
 	if mapFlagGet(389) then
@@ -105,7 +108,7 @@ map321_touch1=||do
 	end
 end
 
-map321_touch2=||do
+map.touch[2]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	_0b6ac3()	-- common
 	if mapFlagGet(390) then
@@ -125,7 +128,7 @@ map321_touch2=||do
 	end
 end
 
-map321_touch3=||do
+map.touch[3]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	_0b6ac3()	-- common
 	if mapFlagGet(378) or mapFlagGet(497) or mapFlagGet(498) or not mapFlagGet(499) or not mapFlagGet(500) or not mapFlagGet(501) or mapFlagGet(502) then
@@ -147,11 +150,12 @@ map321_touch3=||do
 	end
 end
 
-map321_touch4 = require 'ff6.event.144'.touch![13]
-map321_touch5 = require 'ff6.event.144'.touch![14]
-map321_touch6 = require 'ff6.event.144'.touch![15]
-map321_touch7 = require 'ff6.event.144'.touch![16]
-map321_touch8 = require 'ff6.event.144'.touch![17]
-map321_touch9 = require 'ff6.event.144'.touch![18]
+local map144 = require 'ff6.event.144'
+map.touch[4] = map144.touch![13]
+map.touch[5] = map144.touch![14]
+map.touch[6] = map144.touch![15]
+map.touch[7] = map144.touch![16]
+map.touch[8] = map144.touch![17]
+map.touch[9] = map144.touch![18]
 
-end	-- setfenv
+return map

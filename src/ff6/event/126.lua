@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map126_ ----------------
 -- Doma Castle: Interior (Cyan's Dream)
 
+local _0b6a4c = require 'ff6.event.common'!._0b6a4c
+
 map.touch[0] = require 'ff6.event.common'!.SavePoint
 
 map.touch[1]=||do
@@ -17,7 +19,7 @@ map.touch[1]=||do
 	sortObjects()
 	changeMapPalette(14, 4)
 	changeMapPalette(15, 0)
-	map319_start()
+	_0b6a4c()
 	objSetVisible(20, true)
 	objSetVisible(21, true)
 	objSetSolid(20, false)

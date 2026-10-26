@@ -64,7 +64,7 @@ local _0a7c28=||do
 	_0a85ba()
 end
 
--- used by map.npc[4] & map.start[]
+-- used by map.npc[4] & map.start
 local _0aed21=||do
 	setMapLayer{layer=2, x=3, y=13, w=3, h=1, data={11, 12, 13}, refresh=true}
 	setMapLayer{layer=1, x=4, y=15, w=1, h=2, data={224, 8}, refresh=true}

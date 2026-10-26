@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map410_ ----------------
 -- Kefka's Tower: Inferno's Room
 
-map410_touch3 = assert(SavePoint)
+map.touch[3] = require 'ff6.event.common'!.SavePoint
 
-map410_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(432) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -31,7 +34,7 @@ map410_touch0=||do
 	end}
 end
 
-map410_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(434) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
@@ -86,7 +89,7 @@ map410_touch1=||do
 	setUserControl(true)
 end
 
-map410_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(189) then return end
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -130,4 +133,4 @@ map410_touch2=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

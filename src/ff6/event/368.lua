@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map368_ ----------------
 -- Fanatics' Tower: 3rd Treasure Room
 
-map368_npc0=||do
+map.npc[0]=||do
 	eventBattle{eventBattleOptionsIndex=139, background=63}
 	PostBattle()
 	objSetVisible(16, false)
@@ -15,8 +18,8 @@ map368_npc0=||do
 	setUserControl(true)
 end
 
-map368_start=||do
+map.start=||do
 	objEnableCollisionEvent(16, true)
 end
 
-end	-- setfenv
+return map

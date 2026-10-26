@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map317_ ----------------
 -- Cyan's Dream: 3 Stooges
 
@@ -25,9 +28,9 @@ local _0b9a8d=||do
 	end}
 end
 
-map317_touch8 = assert(SavePoint)
+map.touch[8] = require 'ff6.event.common'!.SavePoint
 
-map317_start=||do
+map.start=||do
 	objScript{objIndex=16, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 	end}
@@ -108,7 +111,7 @@ map317_start=||do
 	end}
 end
 
-map317_npc0=||do
+map.npc[0]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -140,7 +143,7 @@ map317_npc0=||do
 	createObj(0)
 	charSetParty(0, 1)
 end
-map317_npc1=||do
+map.npc[1]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
@@ -172,7 +175,7 @@ map317_npc1=||do
 	createObj(1)
 	charSetParty(1, 1)
 end
-map317_npc2=||do
+map.npc[2]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=18, block=true, cb=|objIndex|do
@@ -204,7 +207,7 @@ map317_npc2=||do
 	createObj(3)
 	charSetParty(3, 1)
 end
-map317_npc3=||do
+map.npc[3]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=19, block=true, cb=|objIndex|do
@@ -236,7 +239,7 @@ map317_npc3=||do
 	createObj(4)
 	charSetParty(4, 1)
 end
-map317_npc4=||do
+map.npc[4]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -268,7 +271,7 @@ map317_npc4=||do
 	createObj(5)
 	charSetParty(5, 1)
 end
-map317_npc5=||do
+map.npc[5]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=21, block=true, cb=|objIndex|do
@@ -300,7 +303,7 @@ map317_npc5=||do
 	createObj(6)
 	charSetParty(6, 1)
 end
-map317_npc6=||do
+map.npc[6]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=22, block=true, cb=|objIndex|do
@@ -332,7 +335,7 @@ map317_npc6=||do
 	createObj(7)
 	charSetParty(7, 1)
 end
-map317_npc7=||do
+map.npc[7]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=23, block=true, cb=|objIndex|do
@@ -364,7 +367,7 @@ map317_npc7=||do
 	createObj(8)
 	charSetParty(8, 1)
 end
-map317_npc8=||do
+map.npc[8]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=24, block=true, cb=|objIndex|do
@@ -396,7 +399,7 @@ map317_npc8=||do
 	createObj(9)
 	charSetParty(9, 1)
 end
-map317_npc9=||do
+map.npc[9]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=25, block=true, cb=|objIndex|do
@@ -428,7 +431,7 @@ map317_npc9=||do
 	createObj(10)
 	charSetParty(10, 1)
 end
-map317_npc10=||do
+map.npc[10]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=26, block=true, cb=|objIndex|do
@@ -460,7 +463,7 @@ map317_npc10=||do
 	createObj(11)
 	charSetParty(11, 1)
 end
-map317_npc11=||do
+map.npc[11]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=27, block=true, cb=|objIndex|do
@@ -492,7 +495,7 @@ map317_npc11=||do
 	createObj(12)
 	charSetParty(12, 1)
 end
-map317_npc12=||do
+map.npc[12]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=28, block=true, cb=|objIndex|do
@@ -524,7 +527,7 @@ map317_npc12=||do
 	createObj(13)
 	charSetParty(13, 1)
 end
-map317_npc13=||do
+map.npc[13]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=29, block=true, cb=|objIndex|do
@@ -556,7 +559,7 @@ map317_npc13=||do
 	createObj(0)
 	charSetParty(0, 1)
 end
-map317_npc14=||do
+map.npc[14]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=30, block=true, cb=|objIndex|do
@@ -588,7 +591,7 @@ map317_npc14=||do
 	createObj(1)
 	charSetParty(1, 1)
 end
-map317_npc15=||do
+map.npc[15]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=31, block=true, cb=|objIndex|do
@@ -620,7 +623,7 @@ map317_npc15=||do
 	createObj(3)
 	charSetParty(3, 1)
 end
-map317_npc16=||do
+map.npc[16]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=32, block=true, cb=|objIndex|do
@@ -652,7 +655,7 @@ map317_npc16=||do
 	createObj(4)
 	charSetParty(4, 1)
 end
-map317_npc17=||do
+map.npc[17]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=33, block=true, cb=|objIndex|do
@@ -684,7 +687,7 @@ map317_npc17=||do
 	createObj(5)
 	charSetParty(5, 1)
 end
-map317_npc18=||do
+map.npc[18]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=34, block=true, cb=|objIndex|do
@@ -716,7 +719,7 @@ map317_npc18=||do
 	createObj(6)
 	charSetParty(6, 1)
 end
-map317_npc19=||do
+map.npc[19]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=35, block=true, cb=|objIndex|do
@@ -748,7 +751,7 @@ map317_npc19=||do
 	createObj(7)
 	charSetParty(7, 1)
 end
-map317_npc20=||do
+map.npc[20]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=36, block=true, cb=|objIndex|do
@@ -780,7 +783,7 @@ map317_npc20=||do
 	createObj(8)
 	charSetParty(8, 1)
 end
-map317_npc21=||do
+map.npc[21]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=37, block=true, cb=|objIndex|do
@@ -812,7 +815,7 @@ map317_npc21=||do
 	createObj(9)
 	charSetParty(9, 1)
 end
-map317_npc22=||do
+map.npc[22]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=38, block=true, cb=|objIndex|do
@@ -844,7 +847,7 @@ map317_npc22=||do
 	createObj(10)
 	charSetParty(10, 1)
 end
-map317_npc23=||do
+map.npc[23]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=39, block=true, cb=|objIndex|do
@@ -876,7 +879,7 @@ map317_npc23=||do
 	createObj(11)
 	charSetParty(11, 1)
 end
-map317_npc24=||do
+map.npc[24]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=40, block=true, cb=|objIndex|do
@@ -908,7 +911,7 @@ map317_npc24=||do
 	createObj(12)
 	charSetParty(12, 1)
 end
-map317_npc25=||do
+map.npc[25]=||do
 	_0acaff()	-- common
 	sleep(1/2)
 	objScript{objIndex=41, block=true, cb=|objIndex|do
@@ -940,7 +943,7 @@ map317_npc25=||do
 	createObj(13)
 	charSetParty(13, 1)
 end
-map317_touch0=map317_touch1:=||do
+map.touch[0]=map.touch[1]:=||do
 	if mapFlagGet(395) then return end
 	objScript{objIndex=44, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -954,7 +957,7 @@ map317_touch0=map317_touch1:=||do
 	mapFlagSet(1342, false)
 	mapFlagSet(395, true)
 end
-map317_touch2=map317_touch3:=||do
+map.touch[2]=map.touch[3]:=||do
 	if mapFlagGet(393) then return end
 	objScript{objIndex=43, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -969,7 +972,7 @@ map317_touch2=map317_touch3:=||do
 	mapFlagSet(393, true)
 end
 
-map317_touch4=map317_touch5:=map317_touch6:=||do
+map.touch[4]=map.touch[5]:=map.touch[6]:=||do
 	_0ac5c1()	-- common
 	if mapFlagGet(418) and mapFlagGet(395) and mapFlagGet(393) then return end
 	flashScreenColor(96)
@@ -1002,7 +1005,7 @@ map317_touch4=map317_touch5:=map317_touch6:=||do
 		end}
 	end
 end
-map317_touch7=||do
+map.touch[7]=||do
 	if mapFlagGet(377) then
 		--_0b8c59
 		pixelateScreen(5)
@@ -1102,4 +1105,4 @@ map317_touch7=||do
 	mapFlagSet(377, true)
 end
 
-end	-- setfenv
+return map

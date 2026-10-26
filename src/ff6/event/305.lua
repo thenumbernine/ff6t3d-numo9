@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map305_ ----------------
 -- Tzen: Exterior (WoR)
 
@@ -254,7 +257,7 @@ timerAddrs[0x0c592e]=||do
 	GameOver()
 end
 
-map305_start=||do
+map.start=||do
 	if not mapFlagGet(650) then
 		--_0c56ef
 		setMapLayer{layer=1, x=5, y=5, w=7, h=7, data={189, 80, 80, 114, 80, 130, 53, 189, 113, 68, 69, 70, 38, 71, 254, 189, 84, 85, 86, 221, 87, 36, 254, 80, 222, 80, 38, 35, 52, 36, 113, 7, 189, 237, 118, 233, 36, 144, 145, 222, 221, 24, 233, 52, 53, 189, 254, 54, 8}}
@@ -330,7 +333,7 @@ map305_start=||do
 	shakeScreen(246)
 end
 
-map305_touch2=map305_touch3:=||do
+map.touch[2]=map.touch[3]:=||do
 	if mapFlagGet(637) then return end
 	playSong(0)
 	for i=1,3 do
@@ -424,7 +427,8 @@ map305_touch2=map305_touch3:=||do
 	mapFlagSet(1639, false)
 	setUserControl(true)
 end
-map305_touch0=map305_touch1:=||do
+
+map.touch[0]=map.touch[1]:=||do
 	if not mapFlagGet(637) or mapFlagGet(650) then return end
 	createObj(32)
 	objSetVisible(32, true)
@@ -449,7 +453,7 @@ map305_touch0=map305_touch1:=||do
 	setUserControl(true)
 end
 
-map305_touch4=||do
+map.touch[4]=||do
 	if mapFlagGet(651) then return _0c5980() end
 	if mapFlagGet(652) then return end
 	setCharSwitchFlags(0xde)
@@ -470,56 +474,69 @@ map305_touch4=||do
 	setUserControl(true)
 end
 
-map305_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(651) then return _0c5980() end
 	dialog"[SABIN]: If I move.\nThe whole house'll collapse. First… [PAUSE]save the child that's in there…[CLEAR]I can't hold this up forever, so…\nGet out on the hum…urgh…"
 end
 
-map305_npc2=||do
+map.npc[2]=||do
 	dialog"My child's inside!\nDo something!"
 end
-map305_npc4=||do
+
+map.npc[4]=||do
 	dialog"Must have irritated Kefka…"
 end
-map305_npc6=||do
+
+map.npc[6]=||do
 	dialog"There are monsters inside! They keep petrifying everyone who goes in to help. You using suitable Relics?"
 end
-map305_npc8=||do
+
+map.npc[8]=||do
 	dialog"We resisted Kefka, so he unleashed his Light of Judgment on us!"
 end
-map305_npc10=||do
+
+map.npc[10]=||do
 	dialog"Hurry, or the house'll collapse!"
 end
-map305_npc3=||do
+
+map.npc[3]=||do
 	dialog"Thanks for saving the child!"
 end
-map305_npc5=||do
+
+map.npc[5]=||do
 	dialog"Anyone who opposes Kefka is doomed. He uses his “Light of Judgment” from high atop his tower to burn whole towns."
 end
-map305_npc7=||do
+
+map.npc[7]=||do
 	dialog"I was on lookout duty for Kefka…\nBut I lost my nerve."
 end
-map305_npc9=||do
+
+map.npc[9]=||do
 	dialog"I saw it! Kefka used a light beam to burn the village of Mobliz, to the east.[CLEAR]Most of the adults there perished trying to save their children…"
 end
-map305_npc11=||do
+
+map.npc[11]=||do
 	dialog"The “Serpent Trench” used to be deep under water.\nNow it's above sea level.[CLEAR]Some “Cult of Kefka” members have built a tower there."
 end
-map305_npc12=||do
+
+map.npc[12]=||do
 	dialog"Many monsters nowadays attack with “Zombie”, “Petrify” and the like. Have you equipped suitable Relics?"
 end
-map305_npc13=||do
+
+map.npc[13]=||do
 	dialog"To the east you'll find the “Serpent Trench.” Further east you'll find the village of Mobliz.[CLEAR]Boy, the Light of Judgment really fried that town…"
 end
-map305_npc14=||do
+
+map.npc[14]=||do
 	dialog"Head north on the Serpent Trench and you'll reach Nikeah. Ships still sail from there."
 end
-map305_npc15=||do
+
+map.npc[15]=||do
 	dialog"Heeeeee.\nI've never been more frightened!"
 end
 
 -- also map306_npc6
-map305_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(636) then
 		--_0c5e27
 		dialog"Got any juicy gossip?!"
@@ -555,4 +572,4 @@ map305_npc0=||do
 	end
 end
 
-end	-- setfenv
+return map

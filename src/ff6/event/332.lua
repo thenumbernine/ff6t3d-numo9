@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map332_ ----------------
 -- Albrook: Docks
 
 local DogBark = require 'ff6.event.common'!.DogBark
 
--- called by map332_start, map332_npc3, map332_npc17
+-- called by map.start, map.npc[3], map.npc[17]
 local _0b6a77=||do
 	changeBackgroundPalette{func=1, color=7, intensity=3, 1, 15}
 	for i=1,5 do
@@ -17,7 +20,7 @@ local _0bcc80=||do
 	dialog"Rumor has it that the power of magic still exists on Crescent Island."
 end
 
--- only map332_npc17
+-- only map.npc[17]
 local _0bcfce=||do
 	sleep(1/2)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -374,10 +377,10 @@ local _0bcfce=||do
 end
 
 
-map332_npc6 = DogBark
-map332_npc8 = DogBark
+map.npc[6] = DogBark
+map.npc[8] = DogBark
 
-map332_touch0=map332_touch1:=||do
+map.touch[0]=map.touch[1]:=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=324, dir=0, pos={0x2c, 0x1c}, useStartEvent=true}
 	else
@@ -385,8 +388,10 @@ map332_touch0=map332_touch1:=||do
 	end
 end
 
-map332_start=||do
-	map325_start()
+local AlbrookStat = require 'ff6.event.albrook'!.Start
+
+map.start=||do
+	AlbrookStart()
 
 	--_0bc88e
 	if not mapFlagGet(164) and mapFlagGet(158) then
@@ -458,7 +463,7 @@ map332_start=||do
 	end}
 end
 
-map332_touch2=||do
+map.touch[2]=||do
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(157) or not mapFlagGet(427) then return end
 	partySetChars(0, 1, 11, 255)
@@ -524,7 +529,8 @@ map332_touch2=||do
 		objSetDir(objIndex, 2)
 	end}
 end
-map332_touch3=||do
+
+map.touch[3]=||do
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(157) or not mapFlagGet(427) then return end
 	partySetChars(0, 1, 11, 255)
@@ -590,37 +596,37 @@ map332_touch3=||do
 		objSetDir(objIndex, 2)
 	end}
 end
-map332_npc10=||do
+map.npc[10]=||do
 	dialog"Stay clear of the engine room. It's dangerous."
 end
-map332_npc9=||do
+map.npc[9]=||do
 	dialog"General Leo's holding a meeting."
 end
-map332_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(134) then return _0bcc80() end
 	dialog"The Magitek Armor's being refurbished."
 end
-map332_npc2=||do
+map.npc[2]=||do
 	dialog"Once we find an Esper, we'll be able to restore peace!"
 end
 
-map332_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(134) then
 		dialog"We're almost to Crescent Island."
 	else
 		dialog("General Leo's waiting for you.", {bottomOfScreen=true})
 	end
 end
-map332_npc16=||do
-	if mapFlagGet(134) then return map332_npc2() end
+map.npc[16]=||do
+	if mapFlagGet(134) then return map.npc[2]() end
 	dialog"Stay clear of the engine room. It's dangerous."
 end
-map332_npc15=||do
+map.npc[15]=||do
 	if mapFlagGet(134) then return _0bcc80() end
 	dialog"Stay clear of the engine room. It's dangerous."
 end
 
-map332_npc3=||do
+map.npc[3]=||do
 	if mapFlagGet(135) then
 		--_0bce36
 		dialog"LEO: Right…let's go."
@@ -991,17 +997,17 @@ map332_npc3=||do
 	setUserControl(true)
 end
 
-map332_npc5=||do
+map.npc[5]=||do
 	dialog"[SHADOW]: I'm working for the Empire. But don't worry…\nI'm not going to garrote you!"
 end
-map332_npc7=map332_npc14:=||do
+map.npc[7]=map.npc[14]:=||do
 	dialog"[SHADOW]: You kids stay out of trouble now, you hear?"
 	objScript{objIndex=23, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, true)
 	end}
 end
 
-map332_npc17=||do
+map.npc[17]=||do
 	playSong(5)
 	setScreenLocked(true)
 	dialog"LEO: You all right?"
@@ -1129,7 +1135,7 @@ map332_npc17=||do
 	if not mapFlagGet(295) then return _0bcfce() end
 end
 
-map332_npc18=||do
+map.npc[18]=||do
 	if mapFlagGet(137) then
 		dialog"LEO: [TERRA], we'll continue yesterday's conversation later…"
 	else
@@ -1143,7 +1149,7 @@ map332_npc18=||do
 	end
 end
 
-map332_npc13=||do
+map.npc[13]=||do
 	objScript{objIndex=32, cb=|objIndex|do
 		sleep(64/15)
 		objSetSpeed(objIndex, 2)
@@ -1290,4 +1296,4 @@ map332_npc13=||do
 	end}
 end
 
-end	-- setfenv
+return map

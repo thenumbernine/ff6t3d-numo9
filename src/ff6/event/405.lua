@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map405_ ----------------
 -- Ebot's Rock: Other Caves
 
@@ -49,9 +52,9 @@ local _0b7410=||do
 	waitForFade()
 end
 
-map405_touch4 = assert(SavePoint)
+map.touch[4] = require 'ff6.event.common'!.SavePoint
 
-map405_touch6=||do
+map.touch[6]=||do
 	showLamp(0)
 	fadeOut()
 	sleep(24/60)
@@ -60,12 +63,12 @@ map405_touch6=||do
 	endScript()
 end
 
-map405_touch1=||do
+map.touch[1]=||do
 	setMapLayer{layer=1, x=8, y=9, w=1, h=1, data={122}, refresh=true}
 	_0b6ef9()	-- ebots-rock
 end
 
-map405_touch2=||do
+map.touch[2]=||do
 	setMapLayer{layer=1, x=7, y=15, w=1, h=1, data={122}, refresh=true}
 	if not mapFlagGet(385) then
 		--_0b6ee4
@@ -84,13 +87,13 @@ map405_touch2=||do
 	end
 end
 
-map405_touch3=||do
+map.touch[3]=||do
 	setMapLayer{layer=1, x=23, y=22, w=1, h=1, data={122}, refresh=true}
 	stopTimer(0)
 	_0b6ef9()	-- ebots-rock
 end
 
-map405_touch0=map405_npc0:=||do
+map.touch[0]=map.npc[0]:=||do
 	if mapFlagGet(505) then return end
 
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -190,7 +193,7 @@ map405_touch0=map405_npc0:=||do
 	)
 end
 
-map405_touch5=||do
+map.touch[5]=||do
 	if mapFlagGet(508) or mapFlagGet(412) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
@@ -202,7 +205,7 @@ map405_touch5=||do
 	mapFlagSet(508, true)
 end
 
-map405_npc3=||do
+map.npc[3]=||do
 	eventBattle{eventBattleOptionsIndex=94, background=63}
 	PostBattle()
 	mapFlagSet(1374, false)
@@ -547,10 +550,10 @@ map405_npc3=||do
 	setUserControl(true)
 end
 
-map405_start=||do
+map.start=||do
 	showLamp(20)
 	if not mapFlagGet(505) then return end
 	setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={13}, refresh=true}
 end
 
-end	-- setfenv
+return map

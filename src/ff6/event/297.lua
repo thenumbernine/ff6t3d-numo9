@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map297_ ----------------
 -- Darill's Tomb: Entrance
 
-map297_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(203) then return end
 	if mapFlagGet(437) then return end
 	mapFlagSet(437, true)
@@ -40,7 +43,7 @@ map297_touch0=||do
 	mapFlagSet(203, true)
 	playSound(187)
 	shakeScreen(243)
-	map297_start()
+	map.start()
 	sleep(6/4)
 	objScript{objIndex=9, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -64,11 +67,11 @@ map297_touch0=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 end
 
-map297_start=||do
+map.start=||do
 	if not mapFlagGet(203) then return end
 	setMapLayer{layer=1, x=7, y=8, w=3, h=2, data={194, 194, 194, 187, 240, 240}}
 	setMapLayer{layer=2, x=7, y=8, w=3, h=2, data={122, 36, 121, 138, 35, 137}}
 	refreshMapLayerChanges()
 end
 
-end	-- setfenv
+return map

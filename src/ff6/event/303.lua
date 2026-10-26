@@ -1,12 +1,16 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map303_ ----------------
 -- Kefka's Tower
 
-map303_touch2 = assert(map334_touch11)
-map303_touch1 = assert(map334_touch10)
-map303_touch0 = assert(map334_touch13)
+local map334 = require 'ff6.event.334'
+map.touch[2] = map334.touch![11]
+map.touch[1] = map334.touch![10]
+map.touch[0] = map334.touch![13]
 
-map303_touch3=||do
+map.touch[3]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
 		objMove(objIndex, 0, 3)
@@ -14,4 +18,4 @@ map303_touch3=||do
 	end}
 end
 
-end	-- setfenv
+return map

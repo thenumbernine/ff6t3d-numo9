@@ -336,7 +336,7 @@ map.npc[2]=||do
 end
 
 -- also map110_start, map111_start
-map.start[]=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 	if not mapFlagGet(18) or mapFlagGet(606) then
 		--_0af95f

@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map347_ ----------------
 -- Thamasa: Item Shop
 
-map347_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=344, dir=2, pos={0x1a, 0x27}, useStartEvent=true}
 	elseif mapFlagGet(156) then
@@ -13,14 +16,14 @@ map347_touch0=||do
 end
 
 -- I think map start 345-350 are all the same...
-map347_start=||do
+map.start=||do
 	_0bd65f()
 	if mapFlagGet(144) then return end
 	if not mapFlagGet(142) then return end
 	_0b6a03()
 end
 
-map347_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		openShopMenu(74)
 	elseif not mapFlagGet(125) then
@@ -30,7 +33,7 @@ map347_npc0=||do
 	end
 end
 
-map347_npc1=||do
+map.npc[1]=||do
 	if not mapFlagGet(125) then
 		return _0bd82f()
 	elseif mapFlagGet(141) then
@@ -40,4 +43,4 @@ map347_npc1=||do
 	end
 end
 
-end	-- setfenv
+return map

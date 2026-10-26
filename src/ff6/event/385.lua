@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map385_ ----------------
 -- Cave to the Sealed Gate: Lava Puzzle
 
--- only called by map385_start
+-- only called by map.start
 local _0b2bc9=||do
 	setMapLayer{layer=1, x=4, y=2, w=6, h=4, data={28, 28, 28, 115, 28, 132, 17, 28, 17, 28, 28, 28, 85, 28, 17, 28, 164, 98, 102, 17, 17, 28, 28, 98}}
 	setMapLayer{layer=2, x=4, y=2, w=6, h=4, data={171, 172, 173, 242, 110, 243, 192, 110, 192, 171, 172, 173, 214, 126, 208, 6, 143, 241, 183, 127, 192, 20, 21, 209}}
@@ -114,7 +117,7 @@ local _0b2e1b=||do
 	_0b2dfa()
 end
 
-map385_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(496) then return end
 	_0b2cb3()
 	setUserControl(true)
@@ -126,7 +129,7 @@ map385_touch0=||do
 	sleep(144/60)
 	mapFlagSet(501, true)
 end
-map385_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(496) then return end
 	_0b2cb3()
 	setUserControl(true)
@@ -139,14 +142,14 @@ map385_touch1=||do
 	mapFlagSet(501, true)
 end
 
-map385_start=||do
+map.start=||do
 	if not mapFlagGet(496) then return _0b2bc9() end
 	_0b2b24()
 	if not mapFlagGet(497) then return _0b2d35() end
 	_0b2cbc()
 end
 
-map385_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(497) then return end
 	_0b2b06()
 	setUserControl(true)
@@ -159,7 +162,7 @@ map385_touch2=||do
 	mapFlagSet(501, true)
 end
 
-map385_touch3=||do
+map.touch[3]=||do
 	if mapFlagGet(497) then return end
 	_0b2b06()
 	setUserControl(true)
@@ -172,7 +175,7 @@ map385_touch3=||do
 	mapFlagSet(501, true)
 end
 
-map385_touch4=map385_touch5:=map385_touch6:=map385_touch7:=map385_touch8:=map385_touch9:=map385_touch10:=map385_touch11:=map385_touch12:=map385_touch13:=map385_touch14:=map385_touch15:=map385_touch16:=map385_touch17:=map385_touch18:=map385_touch19:=map385_touch20:=||do
+map.touch[4]=map.touch[5]:=map.touch[6]:=map.touch[7]:=map.touch[8]:=map.touch[9]:=map.touch[10]:=map.touch[11]:=map.touch[12]:=map.touch[13]:=map.touch[14]:=map.touch[15]:=map.touch[16]:=map.touch[17]:=map.touch[18]:=map.touch[19]:=map.touch[20]:=||do
 	if not mapFlagGet(501) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
@@ -182,7 +185,7 @@ map385_touch4=map385_touch5:=map385_touch6:=map385_touch7:=map385_touch8:=map385
 	_0b2dae()
 	_0b2e1b()
 end
-map385_touch21=map385_touch22:=map385_touch23:=map385_touch24:=map385_touch25:=map385_touch26:=map385_touch27:=map385_touch28:=map385_touch29:=map385_touch30:=map385_touch31:=map385_touch32:=map385_touch33:=map385_touch34:=map385_touch35:=map385_touch36:=map385_touch37:=map385_touch38:=||do
+map.touch[21]=map.touch[22]:=map.touch[23]:=map.touch[24]:=map.touch[25]:=map.touch[26]:=map.touch[27]:=map.touch[28]:=map.touch[29]:=map.touch[30]:=map.touch[31]:=map.touch[32]:=map.touch[33]:=map.touch[34]:=map.touch[35]:=map.touch[36]:=map.touch[37]:=map.touch[38]:=||do
 	if not mapFlagGet(502) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
@@ -192,7 +195,7 @@ map385_touch21=map385_touch22:=map385_touch23:=map385_touch24:=map385_touch25:=m
 	_0b2dae()
 	_0b2e1b()
 end
-map385_touch39=||do
+map.touch[39]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
 	end}
@@ -202,4 +205,4 @@ map385_touch39=||do
 	_0b2e1b()
 end
 
-end	-- setfenv
+return map

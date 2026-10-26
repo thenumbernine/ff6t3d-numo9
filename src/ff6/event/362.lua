@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map362_ ----------------
 -- Fanatics' Tower: Bottom
 
-map362_start=||do
+map.start=||do
 	battleFlagSet(56, false)
 	if mapFlagGet(438) then return end
 	objSetSolid(16, false)
@@ -86,15 +89,15 @@ map362_start=||do
 	end}
 end
 
-map362_npc6=||do
+map.npc[6]=||do
 	dialog"The members of the “Cult of Kefka” live in this tower.\nThere's something wondrous atop it![CLEAR]You can only use magic attacks inside, so unless your magic's strong, you'll never make it to the top!"
 end
 
-map362_npc7=||do
+map.npc[7]=||do
 	dialog"Treasure…treasure."
 end
 
-map362_npc8=||do
+map.npc[8]=||do
 	dialog"For 100000 GP I'll tell ya 'bout a secret treasure!\n[PROMPT] (Hand over 100000 GP!)\n[PROMPT] (No way!)"
 	return callForDialogResult(
 		||do
@@ -112,11 +115,11 @@ map362_npc8=||do
 	)
 end
 
-map362_npc9=||do
+map.npc[9]=||do
 	dialog"No use talking to them. They've sold their hearts to Kefka.\nAll they do is mope around, thinking of him…"
 end
 
-map362_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(186) then return end
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(424) then return end
@@ -125,10 +128,10 @@ map362_touch1=||do
 		objMoveDiag(objIndex, 0)
 		objSetDir(objIndex, 0)
 	end}
-	if not mapFlagGet(559) then return map362_touch0() end
+	if not mapFlagGet(559) then return map.touch[0]() end
 end
 
-map362_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(186) then return end
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(424) then return end
@@ -137,10 +140,10 @@ map362_touch2=||do
 		objMoveDiag(objIndex, 3)
 		objSetDir(objIndex, 0)
 	end}
-	if not mapFlagGet(559) then return map362_touch0() end
+	if not mapFlagGet(559) then return map.touch[0]() end
 end
 
-map362_touch3=||do
+map.touch[3]=||do
 	if mapFlagGet(186) then return end
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(424) then return end
@@ -149,10 +152,10 @@ map362_touch3=||do
 		objMove(objIndex, 0, 2)
 		objSetDir(objIndex, 0)
 	end}
-	return map362_touch0()
+	return map.touch[0]()
 end
 
-map362_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(186) then return end
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(424) then return end
@@ -461,4 +464,4 @@ map362_touch0=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

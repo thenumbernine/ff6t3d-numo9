@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map338_ ----------------
 -- Kefka's Tower: Minerva Room and Tack Star Room
 
-map338_touch0=||do
+map.touch[0]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
 	end}
@@ -37,4 +40,4 @@ map338_touch0=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

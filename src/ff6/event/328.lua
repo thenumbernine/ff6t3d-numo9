@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map328_ ----------------
 -- Albrook: Item Shop
 
-map328_start = assert(map325_start)
+map.start = require 'ff6.event.albrook'!.Start
 
-map328_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		openShopMenu(48)
 	else
@@ -12,7 +15,7 @@ map328_npc0=||do
 	end
 end
 
-map328_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=324, dir=2, pos={0x07, 0x0f}, useStartEvent=true}
 	else
@@ -20,4 +23,4 @@ map328_touch0=||do
 	end
 end
 
-end	-- setfenv
+return map

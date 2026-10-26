@@ -1,13 +1,16 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map319_ ----------------
 -- Cyan's Dream: Cliffs
 
-map319_start=assert(_0b6a4c)
+map.start = require 'ff6.event.common'!._0b6a4c
 
-map319_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(388) then return end
 	changeMapPalette(14, 4)
-	map319_start()
+	map.start()
 	setUserControl(true)
 	objSetSolid(16, false)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -35,7 +38,8 @@ map319_touch1=||do
 	mapFlagSet(388, true)
 	objSetSolid(16, true)
 end
-map319_touch0=||do
+
+map.touch[0]=||do
 	playSound(169)
 	setMapLayer{layer=1, x=13, y=25, w=4, h=1, data={248, 249, 250, 251}, refresh=true}
 	setScreenLocked(true)
@@ -183,4 +187,4 @@ map319_touch0=||do
 	mapFlagSet(1351, false)
 end
 
-end	-- setfenv
+return map

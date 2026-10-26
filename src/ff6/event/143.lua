@@ -5,13 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map143_ ----------------
 -- Phantom Train: Exterior (Cyan's Dream)
 
+local _0b6a4c = require 'ff6.event.common'!._0b6a4c
+
 map.start=||do
 	setMapLayer{layer=1, x=93, y=8, w=4, h=3, data={189, 201, 200, 190, 205, 222, 221, 206, 234, 238, 237, 235}}
 	setMapLayer{layer=1, x=65, y=5, w=1, h=6, data={151, 169, 7, 23, 220, 236}}
 	setMapLayer{layer=1, x=64, y=8, w=1, h=3, data={200, 216, 232}}
 	setMapLayer{layer=1, x=91, y=5, w=1, h=1, data={151}}
 	refreshMapLayerChanges()
-	map319_start()
+	_0b6a4c()
 end
 
 map.touch[1]=||do
@@ -19,7 +21,7 @@ map.touch[1]=||do
 	mapFlagSet(1347, true)
 	changeMapPalette(15, 4)
 	changeMapPalette(14, 0)
-	map319_start()
+	_0b6a4c()
 	createObj(16)
 	createObj(17)
 	sortObjects()

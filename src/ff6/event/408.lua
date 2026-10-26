@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map408_ ----------------
 -- Ancient Castle: Library/Basement
 
-map408_start=||do
+map.start=||do
 	changeMapPalette(15, 0)
 	tintColors(7, 240, 255)
 	objEnableCollisionEvent(19, true)
@@ -12,7 +15,7 @@ map408_start=||do
 	refreshMapLayerChanges()
 end
 
-map408_npc0=map408_npc2:=||do
+map.npc[0]=map.npc[2]:=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 28, false)
 	end}
@@ -79,7 +82,7 @@ map408_npc0=map408_npc2:=||do
 	PartySetSolid()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 end
-map408_npc1=||do
+map.npc[1]=||do
 	-- 200 must be set externally somewhere... not in script...
 	if not mapFlagGet(200) or mapFlagGet(733) then return end
 	MoveToFaceUpAtNPC()
@@ -117,7 +120,7 @@ map408_npc1=||do
 	setUserControl(true)
 end
 
-map408_npc3=||do
+map.npc[3]=||do
 	eventBattle{eventBattleOptionsIndex=137, background=63}
 	PostBattle()
 	objSetVisible(19, false)
@@ -128,4 +131,4 @@ map408_npc3=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

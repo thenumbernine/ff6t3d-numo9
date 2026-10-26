@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map356_ ----------------
 -- Kefka's Tower: Top
 
@@ -26,8 +29,10 @@ local _0a1ab3=||do
 	sleep(1/4)
 end
 
+local map355_start = require 'ff6.event.355'!.start
+
 -- also map357_npc0
-map356_npc0=||do
+map.npc[0]=||do
 	mapFlagSet(460, true)
 	setScreenLocked(true)
 	_0af61a()	-- common
@@ -1172,8 +1177,8 @@ map356_npc0=||do
 	return _0a1afa()	-- kefkas-tower
 end
 
-map356_start=||do
+map.start=||do
 	changeMapPalette(5, 24)
 end
 
-end	-- setfenv
+return map

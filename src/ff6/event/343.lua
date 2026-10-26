@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map343_ ----------------
 -- Thamasa: Exterior (WoB, First Time)
 
-map343_npc24 = require 'ff6.event.common'!.DogBark
+map.npc[24] = require 'ff6.event.common'!.DogBark
 
-map343_start=||do
+map.start=||do
 	_0bd65f()
 	if mapFlagGet(144) then return end
 	if not mapFlagGet(142) then
@@ -72,7 +75,7 @@ map343_start=||do
 	end}
 end
 
-map343_npc0=map343_npc21:=map343_npc22:=||do
+map.npc[0]=map.npc[21]:=map.npc[22]:=||do
 	if mapFlagGet(144) then
 		dialog"[STRAGO] is a Blue Mage by training. He can memorize the attacks of monsters he has fought…"
 	elseif not mapFlagGet(125) then
@@ -87,7 +90,7 @@ map343_npc0=map343_npc21:=map343_npc22:=||do
 end
 
 -- also map348_npc0
-map343_npc10=||do
+map.npc[10]=||do
 	if not mapFlagGet(125) then
 		return _0bd801()
 	elseif mapFlagGet(144) then
@@ -99,7 +102,7 @@ map343_npc10=||do
 	end
 end
 
-map343_npc1=||do
+map.npc[1]=||do
 	if not mapFlagGet(125) then
 		return _0bd82f()
 	elseif mapFlagGet(400) then
@@ -109,7 +112,7 @@ map343_npc1=||do
 	end
 end
 
-map343_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(145) then
 		dialog"Use rods as items during battle for some amazing results![CLEAR]Only problem is they break after being used once!"
 	elseif not mapFlagGet(141) or not mapFlagGet(125) then
@@ -121,7 +124,7 @@ map343_npc2=||do
 	end
 end
 
-map343_npc3=||do
+map.npc[3]=||do
 	if not mapFlagGet(125) then
 		dialog"Get outta the way!"
 	elseif mapFlagGet(144) then
@@ -135,7 +138,7 @@ map343_npc3=||do
 	end
 end
 
-map343_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(125) or mapFlagGet(139) or mapFlagGet(142) then return end
 	mapFlagSet(1286, true)
 	sortObjects()
@@ -183,7 +186,7 @@ map343_touch0=||do
 	mapFlagSet(1286, false)
 end
 
-map343_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(125) or mapFlagGet(140) or mapFlagGet(142) then return end
 	mapFlagSet(1286, true)
 	sortObjects()
@@ -265,7 +268,7 @@ map343_touch1=||do
 	mapFlagSet(1286, false)
 end
 
-map343_npc4=||do
+map.npc[4]=||do
 	_0acab3()
 	SetPartyForCharFlag()
 	objScript{objIndex=1, cb=|objIndex|do
@@ -1410,4 +1413,4 @@ map343_npc4=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

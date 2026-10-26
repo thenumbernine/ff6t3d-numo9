@@ -1,16 +1,19 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map331_ ----------------
 -- Kefka's Tower: Atma's Room
 
-map331_touch1 = assert(SavePoint)
+map.touch[1] = require 'ff6.event.common'!.SavePoint
 
-map331_start=||do
+map.start=||do
 	setMapLayer{layer=1, x=86, y=46, w=1, h=3, data={3, 5, 21}}
 	setMapLayer{layer=2, x=86, y=46, w=1, h=3, data={101, 17, 54}}
 	refreshMapLayerChanges()
 end
 
-map331_touch0=||do
+map.touch[0]=||do
 	setMap{mapIndex=329, dir=2, pos={0x70, 0x07}, useStartEvent=true}
 	setMapLayer{layer=1, x=112, y=5, w=1, h=2, data={4, 20}, refresh=true}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -47,7 +50,7 @@ map331_touch0=||do
 	setUserControl(true)
 end
 
-map331_npc0=||do
+map.npc[0]=||do
 	eventBattle{eventBattleOptionsIndex=112, background=63}
 	PostBattle()
 	createObj(17)
@@ -70,4 +73,4 @@ map331_npc0=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

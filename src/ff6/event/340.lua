@@ -1,14 +1,17 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map340_ ----------------
 -- Thamasa: Exterior (WoB)
 
 local DogBark = require 'ff6.event.common'!.DogBark
 
-map340_npc2 = DogBark
-map340_npc19 = DogBark
+map.npc[2] = DogBark
+map.npc[19] = DogBark
 
 -- also map344_npc5
-map340_npc17=||do
+map.npc[17]=||do
 	if math.random() < 7/8 then
 		dialog"GUNGHO: Everything okay?"
 	else
@@ -18,12 +21,12 @@ map340_npc17=||do
 end
 
 -- also map344_npc1
-map340_npc8=||do
+map.npc[8]=||do
 	dialog"\n    Locked…"
 end
 
 -- also map344_npc6
-map340_npc18=||do
+map.npc[18]=||do
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=22, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -64,7 +67,7 @@ map340_npc18=||do
 	)
 end
 
-map340_npc12=||do
+map.npc[12]=||do
 	if mapFlagGet(376) then
 		dialog("GUNGHO: What a buffoon!!", {bottomOfScreen=true})
 		return
@@ -142,7 +145,7 @@ map340_npc12=||do
 end
 
 -- also map344_start
-map340_start=||do
+map.start=||do
 	setMapLayer{layer=2, x=54, y=17, w=1, h=1, data={34}}
 	setMapLayer{layer=1, x=50, y=18, w=2, h=7, data={2, 2, 2, 2, 2, 2, 61, 61, 240, 240, 240, 59, 240, 240}}
 	setMapLayer{layer=2, x=50, y=18, w=2, h=7, data={207, 174, 159, 190, 201, 205, 153, 157, 169, 173, 185, 189, 201, 201}}
@@ -152,13 +155,13 @@ map340_start=||do
 end
 
 -- also map344_touch0
-map340_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(436) or not mapFlagGet(432) then return end
 	dialog("General Leo…", {bottomOfScreen=true})
 end
 
 -- also map344_npc2
-map340_npc9=||do
+map.npc[9]=||do
 	if not mapFlagGet(164) then
 		dialog"Curse the Empire…Curse Kefka!"
 	elseif not mapFlagGet(415) then
@@ -172,7 +175,7 @@ map340_npc9=||do
 end
 
 -- also map344_npc3
-map340_npc10=||do
+map.npc[10]=||do
 	if mapFlagGet(164) then
 		dialog"All the fun places are gone now."
 	else
@@ -181,7 +184,7 @@ map340_npc10=||do
 end
 
 -- also map344_npc4
-map340_npc11=||do
+map.npc[11]=||do
 	if mapFlagGet(164) then
 		dialog"For the first time in 50 years, Ebot's Rock is above water!\nHead north of town if you want to see it."
 	else
@@ -189,4 +192,4 @@ map340_npc11=||do
 	end
 end
 
-end	-- setfenv
+return map

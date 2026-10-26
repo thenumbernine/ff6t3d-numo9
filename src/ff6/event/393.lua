@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map393_ ----------------
 -- Floating Island: Exterior (Collapsing)
 
--- only called by map393_touch15
+-- only called by map.touch[15]
 local _0a48c1=||do
 	stopTimer(0)
 	stopTimer(2)
@@ -75,7 +78,7 @@ local _0ae892=||do
 	refreshMapLayerChanges()
 end
 
-map393_touch15=||do
+map.touch[15]=||do
 	if mapFlagGet(437) then return end
 	mapFlagSet(437, true)
 	if mapFlagGet(509) then
@@ -108,7 +111,7 @@ map393_touch15=||do
 	)
 end
 
-map393_npc0=||do
+map.npc[0]=||do
 	eventBattle{eventBattleOptionsIndex=81, background=63}
 	PostBattle()
 	objSetVisible(16, false)
@@ -116,17 +119,17 @@ map393_npc0=||do
 	fadeIn()
 end
 
-map393_touch16=||do
+map.touch[16]=||do
 	if mapFlagGet(510) then return end
 	mapFlagSet(510, true)
 end
 
-map393_touch17=||do
+map.touch[17]=||do
 	if not mapFlagGet(510) then return end
 	mapFlagSet(510, false)
 end
 
-map393_touch3=map393_touch4:=||do
+map.touch[3]=map.touch[4]:=||do
 	if mapFlagGet(496) then return end
 	playSound(18)
 	_0ae580()
@@ -142,7 +145,7 @@ map393_touch3=map393_touch4:=||do
 	_0ae5b2()
 	mapFlagSet(496, true)
 end
-map393_touch5=||do
+map.touch[5]=||do
 	if mapFlagGet(497) then return end
 	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
@@ -175,7 +178,7 @@ map393_touch5=||do
 	mapFlagSet(497, true)
 	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=0x0ae4d4}
 end
-map393_touch6=map393_touch7:=||do
+map.touch[6]=map.touch[7]:=||do
 	if mapFlagGet(498) then return end
 	playSound(18)
 	_0ad033()
@@ -187,7 +190,7 @@ map393_touch6=map393_touch7:=||do
 	end}
 	mapFlagSet(498, true)
 end
-map393_touch8=map393_touch9:=||do
+map.touch[8]=map.touch[9]:=||do
 	if mapFlagGet(499) then return end
 	playSound(18)
 	_0ad033()
@@ -204,13 +207,13 @@ map393_touch8=map393_touch9:=||do
 	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=0x0ae4d4}
 	mapFlagSet(499, true)
 end
-map393_touch10=||do
+map.touch[10]=||do
 	if mapFlagGet(500) then return end
 	playSound(18)
 	_0ae802()
 	mapFlagSet(500, true)
 end
-map393_touch11=||do
+map.touch[11]=||do
 	if mapFlagGet(501) then return end
 	playSound(18)
 	_0ad033()
@@ -226,14 +229,14 @@ map393_touch11=||do
 	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=0x0ae4d4}
 	mapFlagSet(501, true)
 end
-map393_touch12=||do
+map.touch[12]=||do
 	if mapFlagGet(502) then return end
 	playSound(18)
 	_0ad033()
 	_0ae841()
 	mapFlagSet(502, true)
 end
-map393_touch13=map393_touch14:=||do
+map.touch[13]=map.touch[14]:=||do
 	if mapFlagGet(503) then return end
 	playSound(18)
 	_0ad033()
@@ -249,7 +252,7 @@ map393_touch13=map393_touch14:=||do
 	startTimer{duration=480, timerIndex=1, pauseInMenu=true, cb=0x0ae4d4}
 	mapFlagSet(503, true)
 end
-map393_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(506) then return end
 	stopTimer(1)
 	spcInterrupt(0xff0082)
@@ -258,7 +261,7 @@ map393_touch0=||do
 	mapFlagSet(506, true)
 	fadeIn()
 end
-map393_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(507) then return end
 	stopTimer(1)
 	spcInterrupt(0xff0082)
@@ -267,7 +270,7 @@ map393_touch1=||do
 	mapFlagSet(507, true)
 	fadeIn()
 end
-map393_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(508) or not mapFlagGet(501) then return end
 	stopTimer(1)
 	spcInterrupt(0xff0082)
@@ -276,7 +279,7 @@ map393_touch2=||do
 	mapFlagSet(508, true)
 	fadeIn()
 end
-map393_start=||do
+map.start=||do
 	if mapFlagGet(496) then
 		_0ae580()
 		_0ae5b2()
@@ -305,4 +308,4 @@ map393_start=||do
 	return
 end
 
-end	-- setfenv
+return map

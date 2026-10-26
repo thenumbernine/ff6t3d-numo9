@@ -1,15 +1,18 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map354_ ----------------
 -- Kefka's Tower: Goddess/Skull Dragon Rooms
 
-map354_touch3 = assert(SavePoint)
+map.touch[3] = require 'ff6.event.common'!.SavePoint
 
-map354_start=||do
+map.start=||do
 	changeMapPalette(15, 16)
 	setMapLayer{layer=1, x=77, y=30, w=1, h=4, data={101, 117, 117, 113}, refresh=true}
 end
 
-map354_touch0=map354_touch1:=map354_touch2:=||do
+map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	if mapFlagGet(115) then return end
 	eventBattle{eventBattleOptionsIndex=99, background=63}
 	PostBattle()
@@ -41,7 +44,7 @@ map354_touch0=map354_touch1:=map354_touch2:=||do
 	setUserControl(true)
 end
 
-map354_npc4=||do
+map.npc[4]=||do
 	MoveToFaceUpAtNPC()
 	for i=1,4 do
 		objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -70,4 +73,4 @@ map354_npc4=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

@@ -1,29 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map325_ ----------------
 -- Albrook: Inn
 
--- also map326_start, map327_start, map328_start
-map325_start=||do
-	local _0c5f28=||do
-		spcInterrupt(0xff0181)
-		playSong(29)
-	end
-	if mapFlagGet(164) then
-		spcInterrupt(0xff0181)
-		playSong(52)
-	elseif mapFlagGet(155) then
-		return _0c5f28()
-	elseif mapFlagGet(154) then
-		playSong(7)
-	elseif not mapFlagGet(125) then
-		return _0c5f28()
-	else
-		spcInterrupt(0xff0181)
-		playSong(42)
-	end
-end
+map.start = require 'ff6.event.albrook'!.Start
 
-map325_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=324, dir=2, pos={0x36, 0x0e}, useStartEvent=true}
 	else
@@ -31,7 +15,7 @@ map325_touch0=||do
 	end
 end
 
-map325_npc0=||do
+map.npc[0]=||do
 	if not mapFlagGet(133) or mapFlagGet(135) then
 		--_0c62a6
 		dialog"300 GP if you wanna stay.\nHow 'bout it?\n[PROMPT] Yes\n[PROMPT] No"
@@ -281,4 +265,4 @@ map325_npc0=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

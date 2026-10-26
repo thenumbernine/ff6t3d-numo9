@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map300_ ----------------
 -- Darill's Tomb: Downstairs
 
@@ -44,9 +47,9 @@ local _0af286=||do
 	setMapLayer{layer=1, x=61, y=32, w=1, h=1, data={102}, refresh=true}
 end
 
-map300_touch6 = assert(SavePoint)
+map.touch[6] = require 'ff6.event.common'!.SavePoint
 
-map300_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(691) or not mapFlagGet(432) or not mapFlagGet(436) then return end
 	mapFlagSet(691, true)
 	playSound(44)
@@ -57,7 +60,8 @@ map300_touch0=||do
 	sleep(1)
 	setLayerVel(3, 0, 0, true)
 end
-map300_touch1=||do
+
+map.touch[1]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	playSound(235)
 	if mapFlagGet(693) then
@@ -82,25 +86,29 @@ map300_touch1=||do
 		mapFlagSet(918, true)
 	end
 end
-map300_touch5=||do
+
+map.touch[5]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) or mapFlagGet(696) then return end
 	playSound(187)
 	shakeScreen(241)
 	mapFlagSet(696, true)
 	return _0a4226(objIndex)
 end
-map300_touch2=||do
+
+map.touch[2]=||do
 	if not mapFlagGet(433) or not mapFlagGet(436) or mapFlagGet(694) or not mapFlagGet(693) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
 	end}
 	_0a4299()
 end
-map300_touch3=||do
+
+map.touch[3]=||do
 	if not mapFlagGet(433) or not mapFlagGet(436) or mapFlagGet(694) or not mapFlagGet(693) then return end
 	return _0a4299()
 end
-map300_touch4=||do
+
+map.touch[4]=||do
 	if not mapFlagGet(434) or not mapFlagGet(436) or not mapFlagGet(694) then return end
 	objSetSolid(49, false)
 	objSetSolid(16, false)
@@ -132,7 +140,7 @@ map300_touch4=||do
 	objSetSolid(49, true)
 end
 
-map300_start=||do
+map.start=||do
 	if mapFlagGet(696) then
 		_0a4226()
 	end
@@ -155,4 +163,4 @@ map300_start=||do
 	return _0af286()
 end
 
-end	-- setfenv
+return map

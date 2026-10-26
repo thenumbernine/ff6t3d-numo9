@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map413_ ----------------
 -- Colosseum
 
@@ -8,14 +11,15 @@ local _0b7972=||do
 	waitForFade()
 end
 
-map413_npc8=||do
+map.npc[8]=||do
 	if math.random() < .5 then
 		dialog"This is my colosseum.[CLEAR]Finally, the whole world is at war! I'm so happy!\nAnd I owe it all to Kefka!"
 	else
 		dialog"Ultros is your receptionist?[CLEAR]He couldn't pay his debt, so I put him to work!\nI figure he'll be here about another 100 years."
 	end
 end
-map413_npc2=||do
+
+map.npc[2]=||do
 	dialog("400 GP per night.\nWanna rest?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
 	return callForDialogResult(
 		||do
@@ -46,26 +50,26 @@ map413_npc2=||do
 		assert(Return)
 	)
 end
-map413_npc3=||do
+map.npc[3]=||do
 	dialog("Creatures from all over the world come here to compete.", {bottomOfScreen=true})
 end
-map413_npc4=||do
+map.npc[4]=||do
 	dialog"Get a load of the crowds!"
 end
-map413_npc5=||do
-	if not mapFlagGet(495) then return map413_npc4() end
+map.npc[5]=||do
+	if not mapFlagGet(495) then return map.npc[4]() end
 	dialog"There's some guy here who's dressed all in black!\nHe's looking for a blade known as the Striker…"
 end
-map413_npc10=||do
+map.npc[10]=||do
 	dialog"The more precious the item wagered, the better your prize will be!"
 end
-map413_npc7=||do
+map.npc[7]=||do
 	dialog"Battles at the colosseum are one-on-one."
 end
-map413_npc12=map413_npc13:=||do
+map.npc[12]=map.npc[13]:=||do
 	dialog"This is Dragon's Neck Colosseum. Champions from all over the world come here to fight for prizes."
 end
-map413_npc9=||do
+map.npc[9]=||do
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=25, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -165,14 +169,14 @@ map413_npc9=||do
 	)
 end
 
-map413_npc1=||do
+map.npc[1]=||do
 	dialog("ULTROS: Look at me!\nI'm a receptionist!\nG'fa, ha, ha![CLEAR]Now, you'd better watch what ya bet, or master Chupon'll just come and take it from ya!", {bottomOfScreen=true})
 end
-map413_npc6=||do
+map.npc[6]=||do
 	dialog"SIGFRIED: Someone's been pretending to be me!\nDon't be fooled!"
 end
-map413_npc0=||do
+map.npc[0]=||do
 	dialog"I'm an Imperial Trooper! [PAUSE]\nProbably, the last of 'em…\nI have some valuable information for you![CLEAR]“Talk to the Emperor twice.”\nUse this when you've found the place where the Emperor hid a secret treasure."
 end
 
-end	-- setfenv
+return map

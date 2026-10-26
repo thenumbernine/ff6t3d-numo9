@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map313_ ----------------
 -- Phoenix Cave: Downstairs
 
@@ -28,7 +31,7 @@ local _0c3297=||do
 	end
 end
 
-map313_touch23=||do
+map.touch[23]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
@@ -41,7 +44,7 @@ map313_touch23=||do
 	_0c2109()
 end
 
-map313_touch2=||do
+map.touch[2]=||do
 	if not mapFlagGet(680) or not mapFlagGet(433) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -64,7 +67,7 @@ map313_touch2=||do
 	end}
 	setUserControl(true)
 end
-map313_touch3=||do
+map.touch[3]=||do
 	if not mapFlagGet(433) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -87,7 +90,7 @@ map313_touch3=||do
 	end}
 	setUserControl(true)
 end
-map313_touch4=map313_touch5:=||do
+map.touch[4]=map.touch[5]:=||do
 	if not mapFlagGet(435) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -110,7 +113,7 @@ map313_touch4=map313_touch5:=||do
 	end}
 	setUserControl(true)
 end
-map313_touch9=||do
+map.touch[9]=||do
 	if not mapFlagGet(435) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -142,7 +145,7 @@ map313_touch9=||do
 	end}
 	setUserControl(true)
 end
-map313_touch10=||do
+map.touch[10]=||do
 	if not mapFlagGet(433) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -174,7 +177,7 @@ map313_touch10=||do
 	end}
 	setUserControl(true)
 end
-map313_touch11=||do
+map.touch[11]=||do
 	if not mapFlagGet(434) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -191,7 +194,7 @@ map313_touch11=||do
 	end}
 	setUserControl(true)
 end
-map313_touch12=||do
+map.touch[12]=||do
 	if not mapFlagGet(432) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -208,7 +211,7 @@ map313_touch12=||do
 	end}
 	setUserControl(true)
 end
-map313_touch13=||do
+map.touch[13]=||do
 	if not mapFlagGet(433) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -231,7 +234,7 @@ map313_touch13=||do
 	end}
 	setUserControl(true)
 end
-map313_touch14=||do
+map.touch[14]=||do
 	if not mapFlagGet(435) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -254,7 +257,7 @@ map313_touch14=||do
 	end}
 	setUserControl(true)
 end
-map313_touch15=||do
+map.touch[15]=||do
 	if not mapFlagGet(432) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -275,7 +278,7 @@ map313_touch15=||do
 	end}
 	setUserControl(true)
 end
-map313_touch16=||do
+map.touch[16]=||do
 	if not mapFlagGet(434) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -296,7 +299,7 @@ map313_touch16=||do
 	end}
 	setUserControl(true)
 end
-map313_touch17=||do
+map.touch[17]=||do
 	if not mapFlagGet(432) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -315,7 +318,7 @@ map313_touch17=||do
 	end}
 	setUserControl(true)
 end
-map313_touch18=||do
+map.touch[18]=||do
 	if not mapFlagGet(434) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -335,7 +338,7 @@ map313_touch18=||do
 	setUserControl(true)
 end
 
-map313_touch21=||do
+map.touch[21]=||do
 	if not mapFlagGet(433) then return end
 	objSetSolid(49, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -358,7 +361,7 @@ map313_touch21=||do
 	objSetSolid(49, true)
 	setUserControl(true)
 end
-map313_touch22=||do
+map.touch[22]=||do
 	if not mapFlagGet(435) then return end
 	objSetSolid(49, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -382,7 +385,7 @@ map313_touch22=||do
 	setUserControl(true)
 end
 
-map313_start=||do
+map.start=||do
 	if not mapFlagGet(720) then
 		for i=1,31 do
 			changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
@@ -422,7 +425,7 @@ map313_start=||do
 	end
 	_0c25ce()
 end
-map313_touch0=map313_touch6:=||do
+map.touch[0]=map.touch[6]:=||do
 	setCharSwitchFlags(0xe4)
 	if mapFlagGet(417) and not mapFlagGet(708) then
 		_0c27d7()
@@ -434,7 +437,7 @@ map313_touch0=map313_touch6:=||do
 	mapFlagSet(712, true)
 	setUserControl(true)
 end
-map313_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(680) then return end
 	mapFlagSet(680, true)
 	setMapLayer{layer=1, x=38, y=35, w=1, h=1, data={52}}
@@ -457,7 +460,7 @@ map313_touch1=||do
 	setUserControl(true)
 end
 
-map313_touch7=||do
+map.touch[7]=||do
 	if mapFlagGet(711) then return end
 	if mapFlagGet(715) then return end
 	if mapFlagGet(682) then return end
@@ -473,7 +476,7 @@ map313_touch7=||do
 	end
 end
 
-map313_touch8=||do
+map.touch[8]=||do
 	if not mapFlagGet(682) then return end
 	mapFlagSet(682, false)
 	_0c25ce()
@@ -481,7 +484,7 @@ map313_touch8=||do
 	playSound(187)
 end
 
-map313_touch19=||do
+map.touch[19]=||do
 	if mapFlagGet(215) then return end
 	mapFlagSet(1688, true)
 	createObj(16)
@@ -490,24 +493,24 @@ map313_touch19=||do
 	setUserControl(true)
 end
 
-map313_touch20=||do
-	if mapFlagGet(215) then return end
-
-	-- map313_touch20 only
-	local _0c32b9=||do
-		for i=1,2 do
-			changeBackgroundPalette{func=4, color=4, intensity=3, 7, 7}
-		end
-		for i=1,2 do
-			changeBackgroundPalette{func=4, color=4, intensity=3, 7, 7}
-			changeBackgroundPalette{func=4, color=4, intensity=3, 6, 6}
-		end
-		for i=1,31 do
-			changeBackgroundPalette{func=4, color=4, intensity=3, 7, 7}
-			changeBackgroundPalette{func=4, color=4, intensity=3, 6, 6}
-			changeBackgroundPalette{func=4, color=4, intensity=3, 5, 5}
-		end
+-- map.touch[20] only
+local _0c32b9=||do
+	for i=1,2 do
+		changeBackgroundPalette{func=4, color=4, intensity=3, 7, 7}
 	end
+	for i=1,2 do
+		changeBackgroundPalette{func=4, color=4, intensity=3, 7, 7}
+		changeBackgroundPalette{func=4, color=4, intensity=3, 6, 6}
+	end
+	for i=1,31 do
+		changeBackgroundPalette{func=4, color=4, intensity=3, 7, 7}
+		changeBackgroundPalette{func=4, color=4, intensity=3, 6, 6}
+		changeBackgroundPalette{func=4, color=4, intensity=3, 5, 5}
+	end
+end
+
+map.touch[20]=||do
+	if mapFlagGet(215) then return end
 
 	mapFlagSet(1688, false)
 	mapFlagSet(215, true)
@@ -1649,4 +1652,4 @@ map313_touch20=||do
 	mapFlagSet(496, true)
 end
 
-end	-- setfenv
+return map

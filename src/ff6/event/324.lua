@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map324_ ----------------
 -- Albrook: Exterior (WoR)
 
-map324_start=||do
+map.start=||do
 	setMapLayer{layer=1, x=19, y=8, w=2, h=3, data={237, 237, 189, 221, 222, 38}}
 	setMapLayer{layer=1, x=12, y=9, w=2, h=3, data={237, 237, 254, 189, 237, 66}}
 	setMapLayer{layer=2, x=12, y=7, w=3, h=3, data={64, 207, 65, 189, 97, 207, 1, 1, 114}}
@@ -28,7 +31,7 @@ map324_start=||do
 end
 
 -- also map map353_npc6
-map324_npc0=||do
+map.npc[0]=||do
 	playSound(22)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
@@ -41,38 +44,38 @@ map324_npc0=||do
 	end}
 	setUserControl(true)
 end
-map324_npc1=||do
+map.npc[1]=||do
 	dialog"Did you see that tower…?"
 end
-map324_npc2=||do
+map.npc[2]=||do
 	dialog"Kefka's up there, 'n he's using the power of the Statues…\nHe's like a god…"
 end
-map324_npc3=||do
+map.npc[3]=||do
 	dialog"Everything changed on that day…"
 end
-map324_npc4=||do
+map.npc[4]=||do
 	dialog"Anyone who opposes Kefka gets his or her town fried by the “Light of Judgment.”"
 end
-map324_npc5=||do
+map.npc[5]=||do
 	dialog"On THAT day, debris from all over the world floated eerily to the center of this land mass, and formed that tower…"
 end
-map324_npc6=||do
+map.npc[6]=||do
 	dialog"How can ya make a GP in a world like this?"
 end
-map324_npc7=||do
+map.npc[7]=||do
 	dialog"When the world was ripped apart, many long-sealed monsters were released…[CLEAR]Phunbaba…Doom Gaze…\nAnd the 8 Dragons…"
 end
-map324_npc8=||do
+map.npc[8]=||do
 	dialog"I saw Doom Gaze soaring through the sky!\nI'd rather take an acid bath than fight that thing!"
 end
-map324_npc9=||do
+map.npc[9]=||do
 	dialog"Uh? You again…?\n[PAUSE]Oh, sorry. You look just like a man who was here searching for his friends…[CLEAR]He said he was going north, to Tzen."
 end
-map324_npc10=||do
+map.npc[10]=||do
 	dialog"You…the sparkle in your eye.\nYou're the spittin' image of a man who came through here recently."
 end
-map324_npc11=||do
+map.npc[11]=||do
 	dialog"I found this in a 1000 year-old text:\n8 dragons seal away this awesome beast.[CLEAR]Its name is Crusader…\nDefeat these dragons, and its power can be released…"
 end
 
-end	-- setfenv
+return map

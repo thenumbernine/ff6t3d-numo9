@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map371_ ----------------
 -- Esper Mountain: Statue Cave
 
-map371_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(151) then return end
 	if mapFlagGet(149) then return end
 	mapFlagSet(1313, true)
@@ -298,7 +301,8 @@ map371_touch0=||do
 	end}
 	setUserControl(true)
 end
-map371_touch1=||do
+
+map.touch[1]=||do
 	if mapFlagGet(151) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -504,14 +508,14 @@ map371_touch1=||do
 	end}
 	setUserControl(true)
 end
-map371_npc4=||do
+map.npc[4]=||do
 	dialog("The birth of magic…[CLEAR]3 goddesses were banished here. In time they began quarreling, which led to all-out war.[CLEAR]Those unlucky humans who got in the way were transformed into Espers, and used as living war machines…", {hideBG=true,bottomOfScreen=true})
 end
-map371_npc3=||do
+map.npc[3]=||do
 	dialog("The goddesses finally realized that they were being laughed at by those who had banished them here.[CLEAR]In a rare moment of mutual clarity, they agreed to seal themselves away from the world.[CLEAR]With their last ounce of energy they gave the Espers back their own free will, and then transformed themselves…[CLEAR]…into stone.\nTheir only request was that the Espers keep them sealed away for all eternity.", {hideBG=true,bottomOfScreen=true})
 end
-map371_npc5=||do
+map.npc[5]=||do
 	dialog("The Espers created these statues as a symbol of their vow to let the goddesses sleep in peace.[CLEAR]The Espers have sworn to keep the goddesses' power from being abused.", {hideBG=true,bottomOfScreen=true})
 end
 
-end	-- setfenv
+return map

@@ -771,6 +771,6 @@ map.touch[1]=||do
 	return _0c818c()
 end
 
-map.touch[3] = require 'ff6.event.commom'!.SavePoint
+map.touch[3] = require 'ff6.event.common'!.SavePoint
 
 return map

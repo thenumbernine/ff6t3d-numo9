@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map330_ ----------------
 -- Albrook: Cafe/Relic Shop
 
@@ -112,36 +115,36 @@ end
 
 
 
-map330_touch0=map330_touch1:=||do
+map.touch[0]=map.touch[1]:=||do
 	if mapFlagGet(125) then return end
 	spcInterrupt(0x800181)
 	mapFlagSet(635, true)
 end
-map330_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(125) then return end
 	spcInterrupt(0xff0181)
 	mapFlagSet(635, false)
 end
 
-map330_npc6 = assert(map323_npc3)
+map.npc[6] = require 'ff6.event.323'.npc![3]
 
-map330_npc8=||do
+map.npc[8]=||do
 	dialog"Ah…welcome!"
 end
-map330_npc9=||do
+map.npc[9]=||do
 	dialog"Hey…you're not of the Empire!\nGet outta here!"
 end
-map330_npc10=||do
+map.npc[10]=||do
 	dialog"In any case, you're probably broke!"
 end
-map330_npc11=||do
+map.npc[11]=||do
 	dialog"Ahaaa!!\nWhooopie!"
 end
-map330_npc7=||do
+map.npc[7]=||do
 	dialog"Nuts!\nThese soldiers are absolutely insane!"
 end
 
-map330_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(164) then
 		--_0c5b79
 		dialog"Oh…I think back on how nice the world used to be…"
@@ -193,13 +196,13 @@ map330_npc1=||do
 	end
 end
 
-map330_npc2=map330_npc3:=map330_npc4:=map330_npc5:=||do
+map.npc[2]=map.npc[3]:=map.npc[4]:=map.npc[5]:=||do
 	playSound(184)
 	dialog"Sure! No problem!"
 	playSound(184)
 end
 
-map330_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		openShopMenu(51)
 	else
@@ -207,7 +210,7 @@ map330_npc0=||do
 	end
 end
 
-map330_touch3=||do
+map.touch[3]=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=324, dir=2, pos={0x12, 0x0d}, useStartEvent=true}
 	else
@@ -215,7 +218,7 @@ map330_touch3=||do
 	end
 end
 
-map330_touch4=||do
+map.touch[4]=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=324, dir=2, pos={0x2c, 0x0e}, useStartEvent=true}
 	else
@@ -223,7 +226,7 @@ map330_touch4=||do
 	end
 end
 
-map330_start=||do
+map.start=||do
 	--_0c5f36
 	if mapFlagGet(164) then
 		spcInterrupt(0xff0181)
@@ -242,4 +245,4 @@ map330_start=||do
 	if not mapFlagGet(438) then _0c5e72() end
 end
 
-end	-- setfenv
+return map

@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map299_ ----------------
 -- Darill's Tomb: Upstairs
 
@@ -17,31 +20,31 @@ local _0af1ed=||do
 	refreshMapLayerChanges()
 end
 
-map299_touch5=||do
+map.touch[5]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog"Letters have been carved here."
 	dialog"\nDLRO"
 	mapFlagSet(194, true)
 end
-map299_touch6=||do
+map.touch[6]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog"Letters have been carved here."
 	dialog"\nERAU"
 	mapFlagSet(195, true)
 end
-map299_touch7=||do
+map.touch[7]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog"Letters have been carved here."
 	dialog"\nQSSI"
 	mapFlagSet(196, true)
 end
-map299_touch8=||do
+map.touch[8]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog"Letters have been carved here."
 	dialog"\nWEHT"
 	mapFlagSet(197, true)
 end
-map299_touch9=||do
+map.touch[9]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	if mapFlagGet(274) then
 		dialog"\nERAUQS SI DLROW EHT"
@@ -177,7 +180,7 @@ map299_touch9=||do
 		assert(Return)
 	)
 end
-map299_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(689) or not mapFlagGet(432) or not mapFlagGet(436) then return end
 	mapFlagSet(689, true)
 	playSound(187)
@@ -185,7 +188,7 @@ map299_touch0=||do
 	return _0a41b3()
 end
 
-map299_touch3=||do
+map.touch[3]=||do
 	if not mapFlagGet(434) or not mapFlagGet(436) or not mapFlagGet(691) then return end
 	objSetSolid(49, false)
 	objSetSolid(17, false)
@@ -209,7 +212,7 @@ map299_touch3=||do
 	objSetSolid(49, true)
 end
 
-map299_touch4=||do
+map.touch[4]=||do
 	objSetSolid(49, false)
 	objSetSolid(17, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -234,7 +237,7 @@ map299_touch4=||do
 	objSetSolid(49, true)
 end
 
-map299_touch2=||do
+map.touch[2]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog("\n[TAB 6]DARYL SLEEPS HERE[END]", {hideBG=true})
 	if mapFlagGet(690) then return end
@@ -275,7 +278,7 @@ map299_touch2=||do
 	_0af1ed()
 end
 
-map299_touch1=||do
+map.touch[1]=||do
 	fadeOut(8)
 	waitForFade()
 	mapFlagSet(460, true)
@@ -343,7 +346,7 @@ map299_touch1=||do
 	mapFlagSet(497, true)
 end
 
-map299_start=||do
+map.start=||do
 	if mapFlagGet(691) then
 		setMapLayer{layer=3, x=55, y=15, w=3, h=4, data={2, 8, 2, 1, 1, 1, 1, 1, 1, 3, 1, 3}, refresh=true}
 		if not mapFlagGet(692) then
@@ -358,4 +361,4 @@ map299_start=||do
 	_0af1ed()
 end
 
-end	-- setfenv
+return map

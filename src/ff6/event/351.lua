@@ -1,12 +1,15 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map351_ ----------------
 -- Thamasa: Burning Building
 
 local DogBark = require 'ff6.event.common'!.DogBark
 
-map351_npc12 = DogBark
+map.npc[12] = DogBark
 
-map351_start=||do
+map.start=||do
 	objEnableCollisionEvent(16, true)
 	objEnableCollisionEvent(17, true)
 	objEnableCollisionEvent(18, true)
@@ -21,7 +24,7 @@ map351_start=||do
 	objEnableCollisionEvent(35, true)
 end
 
-map351_touch0=||do
+map.touch[0]=||do
 	mapFlagSet(1290, false)
 	if not mapFlagGet(400) then return end
 	SetPartyForCharFlag()
@@ -53,7 +56,8 @@ map351_touch0=||do
 	PartySetSolid()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 end
-map351_touch1=||do
+
+map.touch[1]=||do
 	mapFlagSet(1290, true)
 	objSetSolid(49, false)
 	dialog("Huh!? [SLEEP 2][KEYPRESS][END]", {async=true,bottomOfScreen=true})
@@ -157,91 +161,92 @@ map351_touch1=||do
 	fadeIn()
 	mapFlagSet(1290, false)
 end
-map351_npc0=||do
+
+map.npc[0]=||do
 	eventBattle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(16, false)
 	deleteObj(16)
 	fadeIn()
 end
-map351_npc1=||do
+map.npc[1]=||do
 	eventBattle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(17, false)
 	deleteObj(17)
 	fadeIn()
 end
-map351_npc2=||do
+map.npc[2]=||do
 	eventBattle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(18, false)
 	deleteObj(18)
 	fadeIn()
 end
-map351_npc7=||do
+map.npc[7]=||do
 	eventBattle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(23, false)
 	deleteObj(23)
 	fadeIn()
 end
-map351_npc9=||do
+map.npc[9]=||do
 	eventBattle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(25, false)
 	deleteObj(25)
 	fadeIn()
 end
-map351_npc10=||do
+map.npc[10]=||do
 	eventBattle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(26, false)
 	deleteObj(26)
 	fadeIn()
 end
-map351_npc14=||do
+map.npc[14]=||do
 	eventBattle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(30, false)
 	deleteObj(30)
 	fadeIn()
 end
-map351_npc15=||do
+map.npc[15]=||do
 	eventBattle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(31, false)
 	deleteObj(31)
 	fadeIn()
 end
-map351_npc16=||do
+map.npc[16]=||do
 	eventBattle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(32, false)
 	deleteObj(32)
 	fadeIn()
 end
-map351_npc17=||do
+map.npc[17]=||do
 	eventBattle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(33, false)
 	deleteObj(33)
 	fadeIn()
 end
-map351_npc18=||do
+map.npc[18]=||do
 	eventBattle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(34, false)
 	deleteObj(34)
 	fadeIn()
 end
-map351_npc19=||do
+map.npc[19]=||do
 	eventBattle{eventBattleOptionsIndex=31, background=63}
 	PostBattle()
 	objSetVisible(35, false)
 	deleteObj(35)
 	fadeIn()
 end
-map351_touch2=||do
+map.touch[2]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 1)
@@ -1121,4 +1126,4 @@ map351_touch2=||do
 	objWaitFor(23)
 end
 
-end	-- setfenv
+return map

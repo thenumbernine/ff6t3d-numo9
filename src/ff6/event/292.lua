@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map292_ ----------------
 -- Kefka's Tower: Small Switch Room
 
@@ -8,12 +11,12 @@ local _0c1305=||do
 	refreshMapLayerChanges()
 end
 
-map292_start=||do
+map.start=||do
 	if not mapFlagGet(98) then return end
 	_0c1305()
 end
 
-map292_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(98) then return end
 	playSound(150)
 	sleep(1/2)
@@ -28,4 +31,4 @@ map292_touch0=||do
 	mapFlagSet(98, true)
 end
 
-end	-- setfenv
+return map

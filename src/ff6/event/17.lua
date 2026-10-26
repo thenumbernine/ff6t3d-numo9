@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map17_ ----------------
 -- Falcon: Exterior (Cutscenes)
 
@@ -63,7 +66,7 @@ local _0a0456=||do
 	_0a0469()
 end
 
-map17_touch2=||do
+map.touch[2]=||do
 	createObj(18)
 	objSetVisible(18, true)
 	sortObjects()
@@ -116,7 +119,7 @@ map17_touch2=||do
 	endScript()
 end
 
-KefkasTower=map17_touch0:=||do
+KefkasTower=map.touch[0]:=||do
 	if mapFlagGet(41) then
 		--_0a0198
 		dialog"Right.\nWe're going in!"
@@ -439,7 +442,7 @@ KefkasTower=map17_touch0:=||do
 	mapFlagSet(41, true)
 end
 
-PhoenixCave=map17_touch1:=||do
+PhoenixCave=map.touch[1]:=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 2)
 	end}
@@ -526,6 +529,6 @@ end
 DoomGazeDefeated=||do	-- worldScript
 	setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x11, 0x08}, vehicle=1}
 end
-DoomGaze = assert(map17_touch2)
+DoomGaze = assert(map.touch[2])
 
-end	-- setfenv
+return map

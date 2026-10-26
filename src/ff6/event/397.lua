@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map397_ ----------------
 -- Solitary Island: House Interior
 
@@ -36,7 +39,7 @@ local _0a5713=||do
 	mapFlagSet(878, true)
 end -- return
 
-map397_npc0=map397_npc1:=||do
+map.npc[0]=map.npc[1]:=||do
 	_0a534a()	-- "solitary island set random fish"
 
 	-- 179 = SolitaryIsland_CidRecovered
@@ -227,11 +230,11 @@ map397_npc0=map397_npc1:=||do
 	end
 end
 
-map397_npc6=||do
+map.npc[6]=||do
 	dialog("You need to leave! The others are surely waiting for you![CLEAR]Find the stairs next to the stove. Down them lies your road to freedom.\n[TAB 11]Love, Granddad[END]", {hideBG=true})
 end
 
-map397_npc3=||do
+map.npc[3]=||do
 	clearOverlay()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
@@ -395,7 +398,7 @@ map397_npc3=||do
 	end}
 end
 
-map397_start=||do
+map.start=||do
 	changeMapPalette(15, 11)
 	if mapFlagGet(438) or mapFlagGet(179) or mapFlagGet(180) then return end
 	eventVarCmp(eventVars[7], 30)
@@ -418,4 +421,4 @@ map397_start=||do
 	end}
 end
 
-end	-- setfenv
+return map

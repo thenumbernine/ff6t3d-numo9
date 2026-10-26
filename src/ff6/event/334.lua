@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map334_ ----------------
 -- Kefka's Tower: Exterior
 
@@ -80,36 +83,36 @@ local _0c14a6=||do
 	refreshMapLayerChanges()
 end
 
-map334_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) or not mapFlagGet(496) then return end
 	_0a03e7()
 end
-map334_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) or not mapFlagGet(497) then return end
 	_0a03e7()
 end
-map334_touch2=||do
+map.touch[2]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) or not mapFlagGet(498) then return end
 	_0a03e7()
 end
-map334_touch6=||do
+map.touch[6]=||do
 	if not mapFlagGet(436) or not mapFlagGet(496) then return end
 	_0c0f5e()
 	_0c2109()	-- common
 end
-map334_touch7=||do
+map.touch[7]=||do
 	if not mapFlagGet(436) or not mapFlagGet(497) then return end
 	_0c0f5e()
 	_0c2109()	-- common
 end
-map334_touch8=||do
+map.touch[8]=||do
 	if not mapFlagGet(436) or not mapFlagGet(498) then return end
 	_0c0f5e()
 	_0c2109()	-- common
 end
 
 -- also map303_touch2
-map334_touch11=map334_touch15:=map334_touch19:=map334_touch21:=map334_touch23:=||do
+map.touch[11]=map.touch[15]:=map.touch[19]:=map.touch[21]:=map.touch[23]:=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
 		objAction(objIndex, 36, false)
@@ -121,7 +124,7 @@ map334_touch11=map334_touch15:=map334_touch19:=map334_touch21:=map334_touch23:=|
 end
 
 -- also map287_touch1 map303_touch1
-map334_touch10=map334_touch14:=map334_touch18:=||do
+map.touch[10]=map.touch[14]:=map.touch[18]:=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
 		objAction(objIndex, 23, false)
@@ -133,7 +136,7 @@ map334_touch10=map334_touch14:=map334_touch18:=||do
 end
 
 -- also map287_touch0
-map334_touch9=||do
+map.touch[9]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
 		objMove(objIndex, 2, 2)
@@ -141,7 +144,7 @@ map334_touch9=||do
 	end}
 end
 
-map334_touch12=map334_touch22:=map334_touch24:=||do
+map.touch[12]=map.touch[22]:=map.touch[24]:=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
 		objMove(objIndex, 0, 2)
@@ -150,7 +153,7 @@ map334_touch12=map334_touch22:=map334_touch24:=||do
 end
 
 -- also map303_touch0
-map334_touch13=||do
+map.touch[13]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
 		objMove(objIndex, 2, 3)
@@ -158,21 +161,21 @@ map334_touch13=||do
 	end}
 end
 
-map334_touch16=||do
+map.touch[16]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
 		objMove(objIndex, 0, 6)
 		objEnableAnimation(objIndex)
 	end}
 end
-map334_touch17=||do
+map.touch[17]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
 		objMove(objIndex, 2, 5)
 		objEnableAnimation(objIndex)
 	end}
 end
-map334_touch20=||do
+map.touch[20]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
 		objMove(objIndex, 0, 5)
@@ -180,7 +183,7 @@ map334_touch20=||do
 	end}
 end
 
-map334_start=||do
+map.start=||do
 	changeMapPalette(15, 16)
 	_0c11ae()
 
@@ -253,20 +256,20 @@ map334_start=||do
 	_0c14a6()
 end
 
-map334_touch3=||do
+map.touch[3]=||do
 	if mapFlagGet(127) or not mapFlagGet(435) or not mapFlagGet(436) then return end
 	_0c14a6()
 	playSound(187)
 	mapFlagSet(127, true)
 end
-map334_touch4=||do
+map.touch[4]=||do
 	if mapFlagGet(127) or not mapFlagGet(432) or not mapFlagGet(436) then return end
 	_0c14a6()
 	playSound(187)
 	mapFlagSet(127, true)
 end
 
-map334_touch5=||do
+map.touch[5]=||do
 	if mapFlagGet(116) then return end
 	eventBattle{eventBattleOptionsIndex=100, background=63}
 	PostBattle()
@@ -322,4 +325,4 @@ map334_touch5=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map
