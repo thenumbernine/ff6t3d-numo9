@@ -1,9 +1,12 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map232_ ----------------
 -- Opera House: Backstage (Before Opera)
 
 -- also map237_npc1, map238_npc2
-map232_npc1=||do
+map.npc[1]=||do
 	if not mapFlagGet(272) then
 		dialog"STAGE MASTER: Off limits!\nPlease turn around."
 		return
@@ -29,14 +32,14 @@ map232_npc1=||do
 	end
 end
 
-map232_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	playSound(44)
 	setMapLayer{layer=1, x=120, y=25, w=1, h=1, data={135}, refresh=true}
 	mapFlagSet(853, false)
 end
 
-map232_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	playSound(44)
 	setMapLayer{layer=1, x=118, y=25, w=1, h=1, data={135}, refresh=true}
@@ -181,7 +184,8 @@ map232_touch1=||do
 		objSetDir(objIndex, 2)
 	end}
 end
-map232_touch2=||do
+
+map.touch[2]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	playSound(44)
 	setMapLayer{layer=1, x=117, y=25, w=1, h=1, data={134}, refresh=true}
@@ -399,7 +403,7 @@ map232_touch2=||do
 	mapFlagSet(496, true)
 end
 
-map232_touch3=||do
+map.touch[3]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	playSound(151)
 	setMapLayer{layer=1, x=116, y=25, w=1, h=1, data={135}, refresh=true}
@@ -407,9 +411,9 @@ map232_touch3=||do
 	setMapLayer{layer=1, x=116, y=25, w=1, h=1, data={134}, refresh=true}
 end
 
-map232_start=||do
+map.start=||do
 	spcInterrupt(0xff1081)
 	_0ac8e1()
 end
 
-end	-- setfenv
+return map

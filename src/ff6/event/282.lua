@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map282_ ----------------
 -- Umaro's Cave: Second Cave
 
-map282_touch0=||do
+map.touch[0]=||do
 	playSound(169)
 	shakeScreen(242)
 	setMapLayer{layer=1, x=14, y=30, w=1, h=2, data={241, 146}}
@@ -12,7 +15,8 @@ map282_touch0=||do
 	setMap{mapIndex=281, dir=2, pos={0x2a, 0x35}, noFadeIn=true}
 	_0cd9a6()	-- umaros-cave
 end
-map282_touch1=||do
+
+map.touch[1]=||do
 	playSound(169)
 	shakeScreen(242)
 	setMapLayer{layer=1, x=33, y=26, w=1, h=2, data={241, 146}}
@@ -23,4 +27,4 @@ map282_touch1=||do
 	_0cd9a6()	-- umaros-cave
 end
 
-end	-- setfenv
+return map

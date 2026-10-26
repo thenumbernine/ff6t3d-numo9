@@ -1,8 +1,18 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map160_ ----------------
 -- Mobliz: Inn
 
-map160_npc0=||do
+local eventCommon = require 'ff6.event.common'
+local NotEnoughGP = eventCommon!.NotEnoughGP
+local Return = eventCommon!.Return
+local InnNormal = eventCommon!.InnNormal
+local InnFadeIn = eventCommon!.InnFadeIn
+local _0c6928 = eventCommon!._0c6928
+
+map.npc[0]=||do
 	dialog"You look tired!\n100 GP for a snooze.\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
@@ -28,8 +38,8 @@ map160_npc0=||do
 			_0c6928()
 			setUserControl(true)
 		end,
-		assert(Return)
+		Return
 	)
 end
 
-end	-- setfenv
+return map

@@ -1,15 +1,18 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map167_ ----------------
 -- Crescent Mountain: Interior
 
-map167_start=||do
+map.start=||do
 	spcInterrupt(0x801e10)
 end
-map167_touch5=||do
+map.touch[5]=||do
 	spcInterrupt(0xff0881)
 end
 
-map167_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(65) then return end
 	if mapFlagGet(388) then return end
 	setCharSwitchFlags(0xde)
@@ -206,7 +209,8 @@ map167_touch0=||do
 	mapFlagSet(388, true)
 	mapFlagSet(1527, false)
 end
-map167_touch1=||do
+
+map.touch[1]=||do
 	if mapFlagGet(65) then return end
 	if mapFlagGet(389) then return end
 	setCharSwitchFlags(0xde)
@@ -276,7 +280,8 @@ map167_touch1=||do
 	end}
 	setUserControl(true)
 end
-map167_touch2=||do
+
+map.touch[2]=||do
 	if mapFlagGet(65) then return end
 	if mapFlagGet(390) then return end
 	setCharSwitchFlags(0xde)
@@ -410,7 +415,7 @@ map167_touch2=||do
 	setUserControl(true)
 end
 
-map167_touch3=||do
+map.touch[3]=||do
 	if mapFlagGet(65) then return end
 	if mapFlagGet(379) then return end
 	setCharSwitchFlags(0xde)
@@ -634,7 +639,7 @@ map167_touch3=||do
 		setUserControl(true)
 	end
 end
-map167_touch4=||do
+map.touch[4]=||do
 	if mapFlagGet(65) then return end
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(427) then return end
@@ -826,7 +831,7 @@ map167_touch4=||do
 		objMove(objIndex, 2, 8)
 	end}
 	setMap{mapIndex=168, dir=2, pos={0x09, 0x0a}, async=true}
-	map167_touch5()
+	map.touch[5]()
 	sleep(1/2)
 	SetPartyForCharFlag()
 	setScreenLocked(true)
@@ -1016,4 +1021,4 @@ map167_touch4=||do
 	if not mapFlagGet(295) then return _0a8ae3() end
 end
 
-end	-- setfenv
+return map

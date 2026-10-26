@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map273_ ----------------
 -- Magitek Research Facility: Number 024's Room
 
-map273_npc0=||do
+map.npc[0]=||do
 	eventBattle{eventBattleOptionsIndex=72, background=63}
 	PostBattle()
 	objSetVisible(16, false)
@@ -12,4 +15,4 @@ map273_npc0=||do
 	waitForFade()
 end
 
-end	-- setfenv
+return map

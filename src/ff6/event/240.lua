@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map240_ ----------------
 -- Vector: Town Exterior (After Train Ride)
 
@@ -737,10 +740,11 @@ local _0c818c=||do
 	mapFlagSet(450, true)
 end
 
-map240_start=||do
+map.start=||do
 	shakeScreen(244)
 end
-map240_touch0=||do
+
+map.touch[0]=||do
 	if not mapFlagGet(105) or mapFlagGet(107) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMoveDiag(objIndex, 2)
@@ -748,7 +752,8 @@ map240_touch0=||do
 	end}
 	if not mapFlagGet(559) then return _0c818c() end
 end
-map240_touch2=||do
+
+map.touch[2]=||do
 	if not mapFlagGet(105) or mapFlagGet(107) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMoveDiag(objIndex, 3)
@@ -756,7 +761,8 @@ map240_touch2=||do
 	end}
 	if not mapFlagGet(559) then return _0c818c() end
 end
-map240_touch1=||do
+
+map.touch[1]=||do
 	if not mapFlagGet(105) or mapFlagGet(107) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
@@ -765,6 +771,6 @@ map240_touch1=||do
 	return _0c818c()
 end
 
-map240_touch3 = assert(SavePoint)
+map.touch[3] = require 'ff6.event.commom'!.SavePoint
 
-end	-- setfenv
+return map

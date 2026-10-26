@@ -1,18 +1,23 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map233_ ----------------
 -- Opera House: Stage (Fight Scene)
 
 -- weird, what is this?
 -- "You okay Maduin?"
 -- in opera house?
-map233_npc24 = assert(map219_npc8)
+map.npc[24] = require 'ff6.event.219'.npc![8]
 
-map233_npc23 = assert(_0aae11)
-map233_npc7 = assert(map231_npc7)
-map233_npc8 = assert(map231_npc8)
-map233_npc9 = assert(map231_npc9)
-map233_npc10 = assert(map231_npc10)
-map233_npc17 = assert(map231_npc17)
-map233_start = assert(map231_start)
+map.npc[23] = assert(_0aae11)
 
-end	-- setfenv
+local map231 = require 'ff6.event.231'
+map.npc[7] = map231.npc![7]
+map.npc[8] = map231.npc![8]
+map.npc[9] = map231.npc![9]
+map.npc[10] = map231.npc![10]
+map.npc[17] = map231.npc![17]
+map.start = map231!.start
+
+return map

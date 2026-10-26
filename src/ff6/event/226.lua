@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map226_ ----------------
 -- Zozo: Ramuh's Room
 
@@ -11,7 +14,7 @@ local _0aacbe=||do
 	end}
 end
 
-map226_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(83) then
 		--_0a9d10
 		dialog"[TERRA]…wait for us.\nWe'll be back!"
@@ -1023,7 +1026,7 @@ map226_npc0=||do
 	objSetSolid(52, true)
 end
 
-map226_npc2=||do
+map.npc[2]=||do
 	_0acad9()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
@@ -1102,7 +1105,8 @@ map226_npc2=||do
 	end
 	battleFlagSet(67, true)
 end
-map226_npc6=map226_npc7:=map226_npc8:=map226_npc9:=map226_npc10:=map226_npc11:=||do
+
+map.npc[6]=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[10]:=map.npc[11]:=||do
 	fadeOutSong(64)
 	dialog"Everyone here?\nI was thinking, …[CLEAR][EDGAR]: Let's talk on the way!"
 	mapFlagSet(816, false)
@@ -1713,7 +1717,8 @@ map226_npc6=map226_npc7:=map226_npc8:=map226_npc9:=map226_npc10:=map226_npc11:=|
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setMap{mapIndex=221, zUpper=true, dir=1, pos={0x39, 0x2d}, useStartEvent=true, async=true}
 end
-map226_npc3=||do
+
+map.npc[3]=||do
 	playSound(141)
 	objSetVisible(19, false)
 	sortObjects()
@@ -1722,7 +1727,8 @@ map226_npc3=||do
 	giveEsper(57)
 	battleFlagSet(67, true)
 end
-map226_npc4=||do
+
+map.npc[4]=||do
 	playSound(141)
 	objSetVisible(20, false)
 	sortObjects()
@@ -1731,7 +1737,8 @@ map226_npc4=||do
 	giveEsper(71)
 	battleFlagSet(67, true)
 end
-map226_npc5=||do
+
+map.npc[5]=||do
 	playSound(141)
 	objSetVisible(21, false)
 	sortObjects()
@@ -1741,8 +1748,8 @@ map226_npc5=||do
 	battleFlagSet(67, true)
 end
 
-map226_start=||do
+map.start=||do
 	changeMapPalette(14, 8)
 end
 
-end	-- setfenv
+return map

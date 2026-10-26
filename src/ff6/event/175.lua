@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map175_ ----------------
 -- Serpent Trench: Caves
 
@@ -8,7 +11,7 @@ local _0aee5a=||do
 	setMapLayer{layer=2, x=49, y=42, w=1, h=1, data={1}, refresh=true}
 end
 
-map175_touch3=||do
+map.touch[3]=||do
 	if mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	setUserControl(true)
@@ -22,7 +25,7 @@ map175_touch3=||do
 	setLayerVel(3, 0, 0, true)
 end
 
-map175_touch0=||do
+map.touch[0]=||do
 	setMap{mapIndex=2, dir=2, pos={0x53, 0x43}, vehicle=1}
 	vehicleScript{cb=|objIndex|do
 		vehicleMove(36, 14)
@@ -35,7 +38,7 @@ map175_touch0=||do
 	end}
 end
 
-map175_touch1=||do
+map.touch[1]=||do
 	setMap{mapIndex=2, dir=2, pos={0x1f, 0x21}, vehicle=1}
 	vehicleScript{cb=|objIndex|do
 		vehicleMove(4, 4)
@@ -46,19 +49,19 @@ map175_touch1=||do
 		sleep(4/60)
 		vehicleMove(68, 16)
 		if not mapFlagGet(295) then return _0a8be3(objIndex) end
-		return map175_touch2()
+		return map.touch[2]()
 	end}
 end
 
-map175_touch2=||do
+map.touch[2]=||do
 	if not mapFlagGet(496) then return end
 	setMap{mapIndex=175, zUpper=true, dir=2, pos={0x0b, 0x13}}
 end
 
-map175_start=||do
+map.start=||do
 	if not mapFlagGet(496) then return end
 	setMapLayer{layer=3, x=46, y=38, w=7, h=7, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, refresh=true}
 	return _0aee5a()
 end
 
-end	-- setfenv
+return map

@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map172_ ----------------
 -- Nikeah: Cafe
 
@@ -30,7 +33,7 @@ local _0a91b1=||do
 	mapFlagSet(887, true)
 end
 
-map172_npc0=||do
+map.npc[0]=||do
 	if not mapFlagGet(164) then
 		dialog"There used to be ships sailing to the southern continent.\nTzen, Albrook, Maranda…\nThey've all been smashed."
 	else
@@ -38,11 +41,11 @@ map172_npc0=||do
 	end
 end
 
-map172_npc1=||do
+map.npc[1]=||do
 	dialog"Ya met that odd man, lives near the Lete River? His wife bore 'im a son 13 years ago.[CLEAR]It was a problem birth, and the woman passed away. The man totally lost it.[CLEAR]He thought the newborn was a monster. Wonder what happened to the poor little baby?"
 end
 
-map172_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(164) then
 		dialog"I've been chatting with the boss of this gang, Gerad.\nHe's kinda handsome!"
 		return
@@ -301,28 +304,28 @@ map172_npc2=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	mapFlagSet(67, true)
 end
-map172_npc3=||do
+map.npc[3]=||do
 	mapFlagSet(167, true)
 	dialog"From out of nowhere a bunch of huge sandworms burrowed into the prison![CLEAR]We followed their tunnels back to the surface and escaped."
 	_0a91b1()
 end
-map172_npc4=||do
+map.npc[4]=||do
 	mapFlagSet(168, true)
 	dialog"Our last boss perished that day. We met up with Gerad in this town."
 	_0a91b1()
 end
-map172_npc5=||do
+map.npc[5]=||do
 	mapFlagSet(169, true)
 	dialog"The boss wants to sneak into Figaro Castle. He wants to get our booty back from the storage room there."
 	_0a91b1()
 end
-map172_npc6=||do
+map.npc[6]=||do
 	mapFlagSet(170, true)
 	dialog"We'll enter da castle through a secret cave dat only we knows about!"
 	_0a91b1()
 end
 
-map172_start=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 	if mapFlagGet(164) then
 		playSong(29)
@@ -331,4 +334,4 @@ map172_start=||do
 	end
 end
 
-end	-- setfenv
+return map

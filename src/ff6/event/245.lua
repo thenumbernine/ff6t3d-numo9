@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map245_ ----------------
 -- Vector: Inn
 
-map245_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(123) then
 		setMap{mapIndex=253, dir=2, pos={0x1e, 0x34}, useStartEvent=true}
 	else
@@ -10,14 +13,14 @@ map245_touch0=||do
 	end
 end
 
-map245_npc0=||do
+map.npc[0]=||do
 	dialog"Guess I'll stay here and volunteer to be a soldier…"
 end
-map245_npc1=||do
+map.npc[1]=||do
 	dialog"In the army that destroyed our village??? What about your promise to begin anew in Maranda?"
 end
 
-map245_npc2=||do
+map.npc[2]=||do
 	dialog"It's on the house.\nHave a snooze!\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
@@ -168,4 +171,4 @@ map245_npc2=||do
 	)
 end
 
-end	-- setfenv
+return map

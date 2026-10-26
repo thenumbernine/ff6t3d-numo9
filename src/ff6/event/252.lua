@@ -1,33 +1,36 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map252_ ----------------
 -- Vector: Castle Barracks
 
-map252_npc0=||do
+map.npc[0]=||do
 	dialog"The Espers surely came to free their friends…"
 	if mapFlagGet(539) or not mapFlagGet(124) or mapFlagGet(316) then return end
 	_0c88bf()
 	mapFlagSet(539, true)
 end
-map252_npc1=||do
+map.npc[1]=||do
 	dialog"The Magitek Research Facility's been dismantled."
 	if mapFlagGet(540) or not mapFlagGet(124) or mapFlagGet(316) then return end
 	_0c88bf()
 	mapFlagSet(540, true)
 end
-map252_npc2=||do
+map.npc[2]=||do
 	dialog"The Empire's talking peace now!"
 	if mapFlagGet(541) or not mapFlagGet(124) or mapFlagGet(316) then return end
 	_0c88bf()
 	mapFlagSet(541, true)
 end
-map252_npc3=||do
+map.npc[3]=||do
 	dialog"When the Emperor learned that Kefka used poison in battle, he imprisoned the fiend!"
 	if mapFlagGet(542) or not mapFlagGet(124) or mapFlagGet(316) then return end
 	_0c88bf()
 	mapFlagSet(542, true)
 end
 
-map252_npc4=||do
+map.npc[4]=||do
 	dialog"Phepppp. Returner scum!"
 	if mapFlagGet(557) then return end
 	eventBattle{eventBattleOptionsIndex=27, background=63}
@@ -54,11 +57,11 @@ map252_npc4=||do
 	_0c88bf()
 	mapFlagSet(557, true)
 end
-map252_npc5=||do
+map.npc[5]=||do
 	dialog"Everything'll be settled after the banquet…"
 	if mapFlagGet(558) then return end
 	_0c88bf()
 	mapFlagSet(558, true)
 end
 
-end	-- setfenv
+return map

@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map237_ ----------------
 -- Opera House: Lobby
 
@@ -170,7 +173,7 @@ local _0ab3bb=||do
 	end
 end
 
-map237_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(272) then
 		setMap{mapIndex=231, zUpper=true, dir=0, pos={0x19, 0x30}, useStartEvent=true}
 	elseif mapFlagGet(87) then
@@ -180,7 +183,7 @@ map237_touch0=||do
 	end
 end
 
-map237_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(272) then
 		setMap{mapIndex=231, zUpper=true, dir=0, pos={0x07, 0x30}, useStartEvent=true}
 	elseif mapFlagGet(87) then
@@ -190,7 +193,7 @@ map237_touch1=||do
 	end
 end
 
-map237_npc4=||do
+map.npc[4]=||do
 	if mapFlagGet(85) then
 		dialog"Performance underway."
 	else
@@ -198,7 +201,7 @@ map237_npc4=||do
 	end
 end
 
-map237_npc10=||do
+map.npc[10]=||do
 	if not mapFlagGet(903) then
 		dialog"Thank goodness!"
 	else
@@ -206,11 +209,11 @@ map237_npc10=||do
 	end
 end
 
-map237_npc3=||do
+map.npc[3]=||do
 	dialog"Looks like we're gonna have to save the day once again!"
 end
 
-map237_npc2=||do
+map.npc[2]=||do
 	_0acfbd()
 	if mapFlagGet(277) then
 		--_0ab3b3
@@ -1076,10 +1079,10 @@ map237_npc2=||do
 	setUserControl(true)
 end
 
-map237_npc1 = assert(map232_npc1)
+map.npc[1] = require 'ff6.event.232'.npc![1]
 
 -- also map189_npc7
-map237_npc7=||do
+map.npc[7]=||do
 	dialog"I owe you one, so I'm gonna jam up your opera!\n[TAB 21]Ultros[END]"
 	objSetVisible(23, false)
 	dialog"[LOCKE]: Again!"
@@ -1087,8 +1090,8 @@ map237_npc7=||do
 	mapFlagSet(88, true)
 end
 
-map237_start=||do
+map.start=||do
 	spcInterrupt(0x601081)
 end
 
-end	-- setfenv
+return map

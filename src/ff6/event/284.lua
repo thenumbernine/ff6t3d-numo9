@@ -1,9 +1,14 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map284_ ----------------
 -- Maranda: Exterior
 
-map284_npc17=||do
-	if not mapFlagGet(471) then return map157_npc14() end
+local BirdChirp = require 'ff6.event.common'!.BirdChirp
+
+map.npc[17]=||do
+	if not mapFlagGet(471) then return BirdChirp() end
 	mapFlagSet(471, false)
 	mapFlagSet(664, true)	-- 664 = WoRZozo_RustRidForSale
 	mapFlagSet(900, true)
@@ -94,7 +99,9 @@ map284_npc17=||do
 	setUserControl(true)
 end
 
-map284_start=||do
+local map196_start = require 'ff6.event.196'!.start
+
+map.start=||do
 	map196_start()
 	if mapFlagGet(438) then return end
 	objScript{objIndex=16, cb=|objIndex|do
@@ -321,7 +328,7 @@ map284_start=||do
 	end}
 end
 
-map284_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		dialog"Recently Lola has been receiving a lot of letters.\nMust be from that guy in Mobliz…?"
 	elseif mapFlagGet(125) then
@@ -331,28 +338,28 @@ map284_npc0=||do
 	end
 end
 
-map284_npc1=||do
+map.npc[1]=||do
 	dialog"Aishya, no!!"
 end
-map284_npc14=||do
+map.npc[14]=||do
 	dialog"You should hear the gossip floating around here!"
 end
-map284_npc5=||do
+map.npc[5]=||do
 	dialog"Phew!"
 end
-map284_npc6=||do
+map.npc[6]=||do
 	dialog"My dog's the fiercest!"
 end
-map284_npc7=||do
+map.npc[7]=||do
 	dialog"Place all bets here!"
 end
-map284_npc8=||do
+map.npc[8]=||do
 	dialog"Scram!!"
 end
-map284_npc9=||do
+map.npc[9]=||do
 	dialog"This is our only means of recreation."
 end
-map284_npc10=||do
+map.npc[10]=||do
 	if mapFlagGet(164) then
 		dialog"A Knight came through here recently…\nHe was amazing! But his heart was full of chaos…[CLEAR]When he can cope with his pain, he'll be the mightiest warrior alive."
 	elseif mapFlagGet(125) then
@@ -362,7 +369,7 @@ map284_npc10=||do
 	end
 end
 
-map284_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(164) then
 		--_0c09ab
 		dialog"I've learned a lot about our new world from the thieves and travelers that have come through here.[CLEAR]What shall I talk about?[CLEAR][PROMPT] (Narshe)\n[PROMPT] (The Veldt)\n[PROMPT] (Doma Castle)\n[PROMPT] (Nothing, thanks!)"
@@ -440,7 +447,7 @@ map284_npc2=||do
 	end
 end
 
-map284_npc12=||do
+map.npc[12]=||do
 	if mapFlagGet(164) then
 		dialog"A spell ago, some oddball came strolling through here.\nKept callin' people “thou.”"
 	elseif mapFlagGet(125) then
@@ -450,7 +457,7 @@ map284_npc12=||do
 	end
 end
 
-map284_npc11=||do
+map.npc[11]=||do
 	if mapFlagGet(164) then
 		--_0c653a
 		mapFlagSet(1690, true)
@@ -467,11 +474,11 @@ map284_npc11=||do
 	end
 end
 
-map284_npc15=||do
+map.npc[15]=||do
 	dialog"Hee, hee…\nThis town is ours to play with!"
 end
 
-map284_npc16=||do
+map.npc[16]=||do
 	if mapFlagGet(164) then
 		dialog"You know that guy in Zozo who says,\n“This place is dangerous!”?[CLEAR]He's the only one guy in that town who tells the truth.\nMaybe he can help you."
 	else
@@ -479,21 +486,16 @@ map284_npc16=||do
 	end
 end
 
-map284_npc20=||do
+map.npc[20]=||do
 	dialog"I used to be a thief.\nBut one day I uncovered a secret so awesome, I had to run and hide!"
 end
 
-map284_npc19=||do
+map.npc[19]=||do
 	dialog"I used to be a thief. I climbed the tower of Kefka's followers, in spite of the danger.[CLEAR]But I got hurt, and had to turn back after the first treasure room…"
 end
 
--- also
--- map150_npc4
--- map157_npc16
--- map158_npc0:=map158_npc1
--- map165_npc3
--- map191_npc1
-map284_npc3 = assert(map157_npc16)
-map284_npc4 = assert(map157_npc16)
+local DogBark2 = require'ff6.event.common'!.DogBark2
+map.npc[3] = DogBark2
+map.npc[4] = DogBark2
 
-end	-- setfenv
+return map

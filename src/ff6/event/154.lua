@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map154_ ----------------
 -- Mobliz: Cave 1
 
@@ -6,7 +9,7 @@ local _0c4b37=||do
 	dialog"Katarin's gone…"
 end
 
-map154_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(655) then return end
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -127,7 +130,7 @@ map154_touch0=||do
 	mapFlagSet(655, true)
 end
 
-map154_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(191) then
 		dialog"I wanna see Katarin's baby!"
 	elseif mapFlagGet(190) then
@@ -136,25 +139,25 @@ map154_npc0=||do
 		dialog"Our papas and mamas are gone…"
 	end
 end
-map154_npc6=||do
+map.npc[6]=||do
 	if mapFlagGet(190) then return _0c4b37() end
 	dialog"But we'll be happy,\nif [TERRA]'ll come back to us!"
 end
-map154_npc7=||do
+map.npc[7]=||do
 	if mapFlagGet(190) then
 		dialog"Katarin's belly's growing bigger!"
 	else
 		dialog"A badly wounded soldier passed away here in Mobliz."
 	end
 end
-map154_npc8=||do
+map.npc[8]=||do
 	if mapFlagGet(190) then
 		dialog"Duane was being mean to her, so Katarin took off!"
 	else
 		dialog"Everyone here calls [TERRA], “Mama.”"
 	end
 end
-map154_npc9=||do
+map.npc[9]=||do
 	if mapFlagGet(191) then
 		dialog"We'll be okay 'till mama comes back!"
 	elseif mapFlagGet(190) then
@@ -163,21 +166,21 @@ map154_npc9=||do
 		dialog"Duane and Katarin are the oldest ones here."
 	end
 end
-map154_npc10=||do
+map.npc[10]=||do
 	if mapFlagGet(191) then
 		dialog"Mama…\nDon't feel sad.\nWe'll be okay."
 	else
 		dialog"I saw Duane kissing Katarin!"
 	end
 end
-map154_npc11=||do
+map.npc[11]=||do
 	if mapFlagGet(191) then
 		dialog"Duane and Katarin'll take good care of us."
 	else
 		dialog"You're not gonna take [TERRA] away, are you?"
 	end
 end
-map154_npc12=||do
+map.npc[12]=||do
 	if mapFlagGet(191) then
 		dialog"I'm not gonna cry.\nIf I do, [TERRA]'ll feel sad…"
 	elseif mapFlagGet(190) then
@@ -186,13 +189,13 @@ map154_npc12=||do
 		dialog"The light took everyone.\n…everyone. [PAUSE]… [PAUSE]\nDad…Mom…"
 	end
 end
-map154_npc13=||do
+map.npc[13]=||do
 	dialog"DUANE: This is our village.\nYou can't just waltz in here and start barking out orders!"
 end
-map154_npc14=||do
+map.npc[14]=||do
 	dialog"KATARIN: [TERRA]'s helped us all to survive. Ever since she's been here, we've felt hopeful for the future."
 end
-map154_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(656) then
 		dialog"[TERRA]: I can honestly say I don't know what's going on inside of me…[CLEAR]And the more I try to understand it, the less inclined I am to fight."
 		return
@@ -654,7 +657,7 @@ map154_npc1=||do
 	setScreenLocked(false)
 	setUserControl(true)
 end
-map154_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(656) or mapFlagGet(657) then return end
 	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -837,7 +840,7 @@ map154_touch1=||do
 	setScreenLocked(false)
 	setUserControl(true)
 end
-map154_touch2=||do
+map.touch[2]=||do
 	if not mapFlagGet(657) or mapFlagGet(727) then return end
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -859,35 +862,35 @@ map154_touch2=||do
 	mapFlagSet(727, true)
 	setUserControl(true)
 end
-map154_npc5=||do
+map.npc[5]=||do
 	dialog"Mama…are you all right?"
 end
-map154_npc4=||do
+map.npc[4]=||do
 	dialog"You can't take Mama away!"
 end
-map154_npc3=||do
+map.npc[3]=||do
 	dialog"I'll have you if something happens to Mama!!"
 end
-map154_npc2=||do
+map.npc[2]=||do
 	dialog"[TERRA]: I'm sorry…\nI'm staying!\nThe children need me."
 end
 
-map154_npc17=||do
+map.npc[17]=||do
 	dialog"The baby in Katarin's belly is kicking!"
 end
-map154_npc19=||do
+map.npc[19]=||do
 	dialog"See!\nIt just did it again!"
 end
-map154_npc18=||do
+map.npc[18]=||do
 	dialog"Say, Katarin.\nWhat're you gonna name the baby?"
 end
-map154_npc15=||do
+map.npc[15]=||do
 	dialog"DUANE: A new life.\nI've got to do my best to help make the world a safer place."
 end
-map154_npc16=||do
+map.npc[16]=||do
 	dialog"KATARIN: We'll be okay.\nJust make sure these kids'll have a world to grow up in!"
 end
 
-map154_start = require 'ff6.event.150'!.start
+map.start = require 'ff6.event.150'!.start
 
-end	-- setfenv
+return map

@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map263_ ----------------
 -- Magitek Factory: Lower Room
 
@@ -311,7 +314,7 @@ local _0c75d0=||do
 	setUserControl(true)
 end
 
-map263_start=||do
+map.start=||do
 	changeMapPalette(14, 12)
 	changeMapPalette(15, 10)
 	if mapFlagGet(438) then return end
@@ -404,7 +407,7 @@ map263_start=||do
 	end}
 end
 
-map263_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(95) then return end
 	playSound(205)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -428,7 +431,7 @@ map263_touch1=||do
 	end}
 	if not mapFlagGet(559) then return _0c7451() end
 end
-map263_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(95) then return end
 	playSound(205)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -452,7 +455,7 @@ map263_touch2=||do
 	end}
 	if not mapFlagGet(559) then return _0c7451() end
 end
-map263_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(95) then return end
 	playSound(205)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -476,7 +479,7 @@ map263_touch0=||do
 	return _0c7451()
 end
 
-map263_touch3=||do
+map.touch[3]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
 		objAction(objIndex, 9, false)
@@ -485,7 +488,7 @@ map263_touch3=||do
 	end}
 	if not mapFlagGet(559) then return _0c7588() end
 end
-map263_touch5=||do
+map.touch[5]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
 		objAction(objIndex, 9, false)
@@ -494,7 +497,7 @@ map263_touch5=||do
 	end}
 	if not mapFlagGet(559) then return _0c7588() end
 end
-map263_touch4=||do
+map.touch[4]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
 		objAction(objIndex, 9, false)
@@ -504,7 +507,7 @@ map263_touch4=||do
 	return _0c7588()
 end
 
-map263_touch6=||do
+map.touch[6]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objAction(objIndex, 9, true)
@@ -513,7 +516,7 @@ map263_touch6=||do
 	end}
 	if not mapFlagGet(559) then return _0c75d0() end
 end
-map263_touch7=||do
+map.touch[7]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objAction(objIndex, 9, true)
@@ -523,7 +526,7 @@ map263_touch7=||do
 	return _0c75d0()
 end
 
-map263_touch8=||do
+map.touch[8]=||do
 	playSound(223)
 	objScript{objIndex=49, cb=|objIndex|do
 		objDisableAnimation(objIndex)
@@ -549,7 +552,7 @@ map263_touch8=||do
 	spcInterrupt(0x0000f2)
 	setUserControl(true)
 end
-map263_touch9=||do
+map.touch[9]=||do
 	playSound(186)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
@@ -588,7 +591,7 @@ map263_touch9=||do
 end
 
 -- also map264_npc4
-map263_npc8=||do
+map.npc[8]=||do
 	if mapFlagGet(96) then
 		--_0c7986
 		dialog"IFRIT: Gestahl has grabbed our friends and is trying to drain them of their power.[CLEAR]I, too, suffered my turn in one of the glass tubes…"
@@ -650,11 +653,11 @@ map263_npc8=||do
 end
 
 -- also map264_npc5
-map263_npc9=||do
+map.npc[9]=||do
 	if not mapFlagGet(96) then return end
 	dialog"SHIVA: They drained our powers, then threw us away to…\nWe haven't long to live."
 	mapFlagSet(628, true)
 	if mapFlagGet(626) then return _0c79a4() end
 end
 
-end	-- setfenv
+return map

@@ -1,14 +1,17 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map291_ ----------------
 -- Kefka's Tower: Guardian's Room
 
-map291_touch1 = assert(SavePoint)
+map.touch[1] = assert(SavePoint)
 
-map291_start=||do
+map.start=||do
 	changeMapPalette(15, 13)
 end
 
-map291_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(188) then return end
 	playSound(108)
 	_0c9ae0()	-- common
@@ -50,4 +53,4 @@ map291_touch0=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

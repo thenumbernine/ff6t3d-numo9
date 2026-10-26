@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map205_ ----------------
 -- Jidoor: Chocobo Stable
 
 local map80 = require 'ff6.event.80'
 
-map205_npc1=||do
+map.npc[1]=||do
 	dialog"250 GP for a Chocobo ride!\nWell?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
@@ -35,7 +38,7 @@ map205_npc1=||do
 	)
 end
 
-map205_npc0 = map80.npc![0]
-map205_start = map80!.start
+map.npc[0] = map80.npc![0]
+map.start = map80!.start
 
-end	-- setfenv
+return map

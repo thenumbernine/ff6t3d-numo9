@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map173_ ----------------
 -- Nikeah: Chocobo Stable
 
-map173_npc1 = require 'ff6.event.80'.npc![0]
+map.npc[1] = require 'ff6.event.80'.npc![0]
 
-map173_npc0=||do
+map.npc[0]=||do
 	dialog"Chocobo ride for 80 GP.\nHop aboard?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
@@ -41,7 +44,7 @@ map173_npc0=||do
 	)
 end
 
-map173_start=||do
+map.start=||do
 	if mapFlagGet(164) then
 		playSong(29)
 	else
@@ -49,4 +52,4 @@ map173_start=||do
 	end
 end
 
-end	-- setfenv
+return map

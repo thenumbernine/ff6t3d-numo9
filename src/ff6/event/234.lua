@@ -1,14 +1,18 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map234_ ----------------
 -- Opera House: Stage (Intro)
 
-map234_npc7 = assert(map231_npc7)
-map234_npc8 = assert(map231_npc8)
-map234_npc9 = assert(map231_npc9)
-map234_npc10 = assert(map231_npc10)
-map234_npc0 = assert(map231_npc17)
+local map231 = require 'ff6.event.231'
+map.npc[7] = map231.npc![7]
+map.npc[8] = map231.npc![8]
+map.npc[9] = map231.npc![9]
+map.npc[10] = map231.npc![10]
+map.npc[0] = map231.npc![17]
 
-map234_start=||do
+map.start=||do
 	spcInterrupt(0xff1081)
 	if mapFlagGet(90) then
 		_0ad1d8()
@@ -18,4 +22,4 @@ map234_start=||do
 	end
 end
 
-end	-- setfenv
+return map

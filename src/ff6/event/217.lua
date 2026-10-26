@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map217_ ----------------
 -- Esper World: Exterior
 
-map217_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(110) then
 		--_0a9d4a
 		dialog"YOUTH: What's wrong, Maduin?"
@@ -27,14 +30,14 @@ map217_npc0=||do
 	end
 end
 
-map217_npc5=||do
+map.npc[5]=||do
 	dialog"ELDER: Everything all right?\nWHAT? The human's gone?"
 end
-map217_npc9=||do
+map.npc[9]=||do
 	dialog"ELDER: Where are you going?! D' goh!\nMADUIN: Madonna's getting drawn into the next world…![CLEAR]ELDER: Impossible!\nIt's too late! I've already begun casting the barrier. There's no turning back![CLEAR]MADUIN: That fool…"
 end
 
-map217_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(110) then
 		dialog"If this generation of humans knew about our abilities…\nAnd decided they wanted to utilize our powers…[CLEAR]It would be a total disaster!"
 	else
@@ -42,7 +45,7 @@ map217_npc2=||do
 	end
 end
 
-map217_npc3=||do
+map.npc[3]=||do
 	if mapFlagGet(110) then
 		_0a9eaa()
 	else
@@ -50,11 +53,11 @@ map217_npc3=||do
 	end
 end
 
-map217_npc4=||do
+map.npc[4]=||do
 	dialog"Why has this happened now after all these years?"
 end
 
-map217_npc1=||do
+map.npc[1]=||do
 	dialog"MADUIN: Listen well, and think clearly![CLEAR]What will you do?\n[PROMPT](Return together?)\n[PROMPT](Leave her here?)"
 	return callForDialogResult(
 		||do
@@ -129,7 +132,7 @@ map217_npc1=||do
 	)
 end
 
-map217_start=||do
+map.start=||do
 	if mapFlagGet(824) then
 		objScript{objIndex=17, cb=|objIndex|do
 			objAction(objIndex, 45, false)
@@ -152,4 +155,4 @@ map217_start=||do
 	end}
 end
 
-end	-- setfenv
+return map

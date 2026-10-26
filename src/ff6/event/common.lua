@@ -1276,10 +1276,27 @@ M.WorldTent=||do	-- worldScript
 	setMap{mapIndex=3, setParentMap=true, zUpper=true, dir=0, pos={0x08, 0x08}}
 end
 
+--_0b6abf
 -- used by map147_npc2, map332_npc6, map332_npc8, map340_npc2, map340_npc19, map343_npc24, map344_npc9, map346_npc2, map349_npc4, map349_npc7, map349_npc22, map351_npc12, map353_npc5
 M.DogBark=||do
 	playSound(151)
 	sleep(1/2)
+end
+
+--_0c707f
+-- map150_npc4, map157_npc16, map158_npc0, map158_npc1, map165_npc3, map191_npc1, map284_npc3, map284_npc4:
+M.DogBark2=||do
+	playSound(151)
+	sleep(1/4)
+end
+
+--_0c6761
+-- map157_npc14, map284_npc17
+M.BirdChirp=||do
+	playSound(192)
+	sleep(1/4)
+	playSound(192)
+	sleep(1/4)
 end
 
 return M

@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map179_ ----------------
 -- Mt. Zozo: Interior
 
@@ -47,7 +50,7 @@ local _0c439f=||do
 	end}
 end
 
-map179_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(665) or mapFlagGet(666) then return end
 	playSound(166)
 	setMapLayer{layer=1, x=47, y=6, w=1, h=1, data={18}, refresh=true}
@@ -62,14 +65,16 @@ map179_touch0=||do
 	_0c439f()
 	setUserControl(true)
 end
-map179_start=||do
+
+map.start=||do
 	if not mapFlagGet(665) then return end
 	setMapLayer{layer=1, x=47, y=6, w=1, h=1, data={18}, refresh=true}
 	if not mapFlagGet(665) or mapFlagGet(666) then return end
 	if mapFlagGet(438) then return end
 	return _0c439f()
 end
-map179_npc0=||do
+
+map.npc[0]=||do
 	eventBattle{eventBattleOptionsIndex=133, background=63}
 	PostBattle()
 	objSetVisible(16, false)
@@ -81,6 +86,6 @@ map179_npc0=||do
 	setUserControl(true)
 end
 
-map179_touch1 = assert(SavePoint)
+map.touch[1] = require 'ff6.event.common'!.SavePoint
 
-end	-- setfenv
+return map

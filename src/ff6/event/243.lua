@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map243_ ----------------
 -- Vector: Lower Castle Exterior
 
@@ -133,9 +136,7 @@ local _0c9798=||do
 	mapFlagSet(312, true)
 end
 
-
-
-map243_touch16=||do
+map.touch[16]=||do
 	if mapFlagGet(314) then return end
 	createObj(18)
 	objScript{objIndex=18, block=true, cb=|objIndex|do
@@ -173,7 +174,7 @@ map243_touch16=||do
 	mapFlagSet(1583, true)
 end
 
-map243_npc3=map243_npc7:=||do
+map.npc[3]=map.npc[7]:=||do
 	dialog"I heard you're the strongest of the Returners…so just how strong are you…?"
 	if mapFlagGet(555) or not mapFlagGet(124) or mapFlagGet(316) then return end
 	eventBattle{eventBattleOptionsIndex=26, background=63}
@@ -200,20 +201,22 @@ map243_npc3=map243_npc7:=||do
 	_0c88bf()
 	mapFlagSet(555, true)
 end
-map243_npc4=map243_npc8:=||do
+
+map.npc[4]=map.npc[8]:=||do
 	dialog"Someone outta thrash ya!"
 	if mapFlagGet(556) or not mapFlagGet(124) or mapFlagGet(316) then return end
 	_0c88bf()
 	mapFlagSet(556, true)
 end
-map243_npc6=||do
+
+map.npc[6]=||do
 	dialog"I've slain too many people.\nI'll never live a normal life."
 	if mapFlagGet(548) then return end
 	_0c88bf()
 	mapFlagSet(548, true)
 end
 
-map243_touch17=map243_touch18:=map243_touch19:=map243_touch20:=map243_touch21:=map243_touch22:=map243_touch23:=map243_touch24:=map243_touch25:=||do
+map.touch[17]=map.touch[18]:=map.touch[19]:=map.touch[20]:=map.touch[21]:=map.touch[22]:=map.touch[23]:=map.touch[24]:=map.touch[25]:=||do
 	if mapFlagGet(123) then
 		setMap{mapIndex=253, dir=2, pos={0x1d, 0x02}, useStartEvent=true}
 	else
@@ -221,7 +224,7 @@ map243_touch17=map243_touch18:=map243_touch19:=map243_touch20:=map243_touch21:=m
 	end
 end
 
-map243_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(123) then return end
 	createObj(16)
 	objSetVisible(16, true)
@@ -278,12 +281,12 @@ map243_touch0=||do
 	setUserControl(true)
 end
 
-map243_touch1=||do
-	if mapFlagGet(312) then return map243_touch8() end
-	return map243_touch2()
+map.touch[1]=||do
+	if mapFlagGet(312) then return map.touch[8]() end
+	return map.touch[2]()
 end
 
-map243_touch2=map243_touch3:=map243_touch4:=map243_touch5:=map243_touch6:=map243_touch7:=||do
+map.touch[2]=map.touch[3]:=map.touch[4]:=map.touch[5]:=map.touch[6]:=map.touch[7]:=||do
 	if mapFlagGet(123) then return end
 	if not mapFlagGet(311) then return end
 	for i=1,3 do
@@ -297,10 +300,10 @@ map243_touch2=map243_touch3:=map243_touch4:=map243_touch5:=map243_touch6:=map243
 	return _0c9798()
 end
 
-map243_touch8=map243_touch9:=map243_touch10:=map243_touch11:=map243_touch12:=map243_touch13:=map243_touch14:=map243_touch15:=||do
+map.touch[8]=map.touch[9]:=map.touch[10]:=map.touch[11]:=map.touch[12]:=map.touch[13]:=map.touch[14]:=map.touch[15]:=||do
 	if not mapFlagGet(312) then return end
 	if mapFlagGet(123) then return end
 	return _0c9798()
 end
 
-end	-- setfenv
+return map

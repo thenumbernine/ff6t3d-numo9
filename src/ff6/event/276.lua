@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map276_ ----------------
 -- Gogo's Cave: First 3 Rooms
 
@@ -10,7 +13,7 @@ local _0b7dd5=||do
 	refreshMapLayerChanges()
 end
 
-map276_touch43=||do
+map.touch[43]=||do
 	fadeOutSong(32)
 	playSound(209)
 	flashScreenColor(128)
@@ -29,7 +32,7 @@ map276_touch43=||do
 	endScript()
 end
 
-map276_start=||do
+map.start=||do
 	battleFlagSet(71, false)
 	mapFlagSet(458, false)
 	objEnableCollisionEvent(16, true)
@@ -43,7 +46,7 @@ map276_start=||do
 end
 
 -- also map280_touch42
-map276_touch0=map276_touch1:=map276_touch2:=map276_touch3:=map276_touch4:=map276_touch5:=map276_touch6:=map276_touch7:=map276_touch8:=map276_touch9:=map276_touch10:=map276_touch11:=map276_touch12:=map276_touch13:=map276_touch14:=||do
+map.touch[0]=map.touch[1]:=map.touch[2]:=map.touch[3]:=map.touch[4]:=map.touch[5]:=map.touch[6]:=map.touch[7]:=map.touch[8]:=map.touch[9]:=map.touch[10]:=map.touch[11]:=map.touch[12]:=map.touch[13]:=map.touch[14]:=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	objSetSolid(49, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -59,7 +62,7 @@ map276_touch0=map276_touch1:=map276_touch2:=map276_touch3:=map276_touch4:=map276
 end
 
 -- also map280_touch35
-map276_touch15=map276_touch16:=map276_touch17:=map276_touch18:=map276_touch19:=map276_touch20:=map276_touch21:=map276_touch22:=map276_touch23:=map276_touch24:=map276_touch25:=map276_touch26:=map276_touch27:=map276_touch28:=map276_touch29:=||do
+map.touch[15]=map.touch[16]:=map.touch[17]:=map.touch[18]:=map.touch[19]:=map.touch[20]:=map.touch[21]:=map.touch[22]:=map.touch[23]:=map.touch[24]:=map.touch[25]:=map.touch[26]:=map.touch[27]:=map.touch[28]:=map.touch[29]:=||do
 	if not mapFlagGet(434) or not mapFlagGet(436) then return end
 	objSetSolid(49, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -74,7 +77,7 @@ map276_touch15=map276_touch16:=map276_touch17:=map276_touch18:=map276_touch19:=m
 	objSetSolid(49, true)
 end
 
-map276_touch40=||do
+map.touch[40]=||do
 	if not mapFlagGet(435) or not mapFlagGet(436) then return end
 	objSetSolid(49, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -90,7 +93,7 @@ map276_touch40=||do
 end
 
 -- also map280_touch36
-map276_touch41=||do
+map.touch[41]=||do
 	if not mapFlagGet(433) or not mapFlagGet(436) then return end
 	objSetSolid(49, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -105,12 +108,12 @@ map276_touch41=||do
 	objSetSolid(49, true)
 end
 
-map276_touch30=map276_touch31:=map276_touch32:=map276_touch33:=map276_touch34:=map276_touch35:=map276_touch36:=map276_touch37:=map276_touch38:=map276_touch39:=||do
-	map276_touch0()
-	map276_touch15()
+map.touch[30]=map.touch[31]:=map.touch[32]:=map.touch[33]:=map.touch[34]:=map.touch[35]:=map.touch[36]:=map.touch[37]:=map.touch[38]:=map.touch[39]:=||do
+	map.touch[0]()
+	map.touch[15]()
 end
 
-map276_touch42=||do
+map.touch[42]=||do
 	if mapFlagGet(496) then return end
 	playSound(150)
 	setMapLayer{layer=1, x=46, y=17, w=1, h=1, data={9}, refresh=true}
@@ -121,7 +124,7 @@ map276_touch42=||do
 	shakeScreen(248)
 end
 
-map276_npc0=map276_npc1:=map276_npc2:=||do
+map.npc[0]=map.npc[1]:=map.npc[2]:=||do
 	playSound(45)
 	objScript{objIndex=49, cb=|objIndex|do
 		objAction(objIndex, 31, false)
@@ -143,4 +146,4 @@ map276_npc0=map276_npc1:=map276_npc2:=||do
 	_0b6a9f()	-- common
 end
 
-end	-- setfenv
+return map

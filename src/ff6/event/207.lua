@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map207_ ----------------
 -- Jidoor: Owzer's Basement
 
@@ -71,9 +74,9 @@ local _0b49cf=||do
 end
 timerAddrs[0x0b49cf] = assert(_0b49cf)
 
-map207_touch5 = assert(SavePoint)
+map.touch[5] = require 'ff6.event.common'!.SavePoint
 
-map207_start=||do
+map.start=||do
 	createObj(16)
 	objSetVisible(16, true)
 	sortObjects()
@@ -168,7 +171,7 @@ map207_start=||do
 	_0b441d()
 end
 
-map207_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(595) or mapFlagGet(437) then return end
 	if not (mapFlagGet(508) or mapFlagGet(509) or mapFlagGet(510))
 	or mapFlagGet(374)
@@ -178,7 +181,7 @@ map207_touch0=||do
 	mapFlagSet(437, true)
 end
 
-map207_touch8=map207_npc10:=||do
+map.touch[8]=map.npc[10]:=||do
 	if mapFlagGet(600) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
@@ -239,7 +242,8 @@ map207_touch8=map207_npc10:=||do
 	end}
 	setUserControl(true)
 end
-map207_touch9=map207_npc6:=||do
+
+map.touch[9]=map.npc[6]:=||do
 	if mapFlagGet(601) then return end
 	objSetSolid(22, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -271,7 +275,8 @@ map207_touch9=map207_npc6:=||do
 	mapFlagSet(601, true)
 	setUserControl(true)
 end
-map207_touch10=map207_npc7:=||do
+
+map.touch[10]=map.npc[7]:=||do
 	if mapFlagGet(602) then return end
 	objSetSolid(23, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -303,7 +308,8 @@ map207_touch10=map207_npc7:=||do
 	mapFlagSet(602, true)
 	setUserControl(true)
 end
-map207_touch11=map207_npc8:=||do
+
+map.touch[11]=map.npc[8]:=||do
 	if mapFlagGet(603) then return end
 	objSetSolid(24, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -335,7 +341,8 @@ map207_touch11=map207_npc8:=||do
 	mapFlagSet(603, true)
 	setUserControl(true)
 end
-map207_touch12=map207_npc9:=||do
+
+map.touch[12]=map.npc[9]:=||do
 	if mapFlagGet(604) then return end
 	objSetSolid(25, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -367,7 +374,8 @@ map207_touch12=map207_npc9:=||do
 	mapFlagSet(604, true)
 	setUserControl(true)
 end
-map207_touch1=map207_touch2:=||do
+
+map.touch[1]=map.touch[2]:=||do
 	setMap{mapIndex=207, dir=2, pos={0x71, 0x36}, noFadeIn=true, useStartEvent=true}
 	objSetVisible(49, false)
 	fadeIn()
@@ -390,7 +398,8 @@ map207_touch1=map207_touch2:=||do
 	playSound(152)
 	setUserControl(true)
 end
-map207_touch3=||do
+
+map.touch[3]=||do
 	mapFlagSet(588, true)
 	setMap{mapIndex=207, dir=2, pos={0x47, 0x31}, noFadeIn=true, useStartEvent=true}
 	objSetVisible(49, false)
@@ -417,7 +426,8 @@ map207_touch3=||do
 	playSound(152)
 	setUserControl(true)
 end
-map207_touch4=||do
+
+map.touch[4]=||do
 	setMap{mapIndex=207, dir=2, pos={0x5a, 0x38}, noFadeIn=true, useStartEvent=true}
 	objSetVisible(49, false)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -443,7 +453,8 @@ map207_touch4=||do
 	playSound(152)
 	setUserControl(true)
 end
-map207_touch6=||do
+
+map.touch[6]=||do
 	if mapFlagGet(596) then return end
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	flashScreenColor(32)
@@ -462,7 +473,8 @@ map207_touch6=||do
 	fadeIn()
 	mapFlagSet(596, true)
 end
-map207_touch7=||do
+
+map.touch[7]=||do
 	setMap{mapIndex=207, dir=0, pos={0x55, 0x2e}, noFadeIn=true, useStartEvent=true}
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -471,4 +483,4 @@ map207_touch7=||do
 	waitForFade()
 end
 
-end	-- setfenv
+return map

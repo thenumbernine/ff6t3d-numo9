@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map225_ ----------------
 -- Zozo: Interior
 
@@ -37,56 +40,56 @@ local _0a9725=||do
 	mapFlagSet(496, true)
 end
 
-map225_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(436) or not mapFlagGet(432) then return end
 	dialog"Hand's pointin' at the two."
 end
-map225_npc11=||do
+map.npc[11]=||do
 	dialog"That clock has no minute hand. It's never pointing to the right time anyway!"
 end
-map225_npc10=||do
+map.npc[10]=||do
 	dialog"Clock's second hand's pointin' at 30."
 end
-map225_npc9=||do
+map.npc[9]=||do
 	dialog"The second hand of my watch is pointing at four."
 end
-map225_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		dialog"It's safe here!"
 	else
 		dialog"Girl?\nHaven't seen any girls here. Might wanna check the top of this building."
 	end
 end
-map225_npc1=||do
+map.npc[1]=||do
 	dialog"Phew…!\nHow long we gonna have ta do this!?"
 end
-map225_npc2=||do
+map.npc[2]=||do
 	dialog"Time?\nIt's 4:00."
 end
-map225_npc3=||do
+map.npc[3]=||do
 	dialog"You can trust me!\nIt's 8:00."
 end
-map225_npc4=||do
+map.npc[4]=||do
 	dialog"10:00!\nTime to go home!"
 end
-map225_npc5=||do
+map.npc[5]=||do
 	dialog"It's already 12:00."
 end
-map225_npc6=||do
+map.npc[6]=||do
 	dialog"It's now 2:00."
 end
-map225_npc7=||do
+map.npc[7]=||do
 	dialog"Great people, here!"
 end
-map225_npc8=||do
+map.npc[8]=||do
 	dialog"Get in line!"
 end
 
--- only map225_touch1
+-- only map.touch[1]
 local _0a9716=||do
 	dialog"\n    Didn't reset clock…"
 end
--- only map225_touch1
+-- only map.touch[1]
 local _0a96fa=||do
 	dialog"Clock's hands have stopped.\nPlease reset the second.[CLEAR][PROMPT] (0:00:10)   [PROMPT] (0:00:20)\n[PROMPT] (0:00:30)   [PROMPT] (0:00:40)\n[PROMPT] (0:00:50)"
 	return callForDialogResult(
@@ -103,7 +106,7 @@ local _0a96fa=||do
 		end
 	)
 end
--- only map225_touch1
+-- only map.touch[1]
 local _0a96e4=||do
 	dialog"Clock's hands have stopped.\nPlease reset the minute.[CLEAR][PROMPT] (0:10)   [PROMPT] (0:20)\n[PROMPT] (0:30)   [PROMPT] (0:40)\n[PROMPT] (0:50)"
 	return callForDialogResult(
@@ -117,7 +120,7 @@ local _0a96e4=||do
 		assert(_0a96fa)
 	)
 end
-map225_touch1=||do
+map.touch[1]=||do
 	mapFlagSet(497, false)
 	mapFlagSet(498, false)
 	if not mapFlagGet(436) or not mapFlagGet(432) or mapFlagGet(496) then return end
@@ -135,12 +138,12 @@ map225_touch1=||do
 	)
 end
 
-map225_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(496) then return end
 	_0a9725()
 end
 
-map225_start=||do
+map.start=||do
 	if mapFlagGet(496) then
 		_0ad09d()
 	end
@@ -193,4 +196,4 @@ map225_start=||do
 	objScript{objIndex=23, cb=|...|_0aefca('_0aefdb', ...)}
 end
 
-end	-- setfenv
+return map

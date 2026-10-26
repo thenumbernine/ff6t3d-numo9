@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map163_ ----------------
 -- Mobliz: Mail House
 
-map163_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(164) then
 		--_0c50a7::
 		setMap{mapIndex=158, dir=2, pos={0x10, 0x12}, useStartEvent=true}
@@ -12,9 +15,9 @@ map163_touch0=||do
 	end
 end
 
-map163_start = assert(map162_start)
+map.start = require 'ff6.event.162'!.start
 
-map163_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(639) and not mapFlagGet(644) then
 		dialog"Postage to Maranda is 500 GP.[CLEAR]Gonna send a letter for that soldier, right?\n[PROMPT] (Send it)\n[PROMPT] (Forget it)"
 		return callForDialogResult(
@@ -80,4 +83,4 @@ map163_npc0=||do
 	end
 end
 
-end	-- setfenv
+return map

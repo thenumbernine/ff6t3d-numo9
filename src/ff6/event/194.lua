@@ -1,9 +1,12 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map194_ ----------------
 -- Kohlingen: General Store
 
 -- also called by map192_start, map193_start, map197_start
-map194_start=||do
+map.start=||do
 	if mapFlagGet(729) then return end
 	if mapFlagGet(215) then
 		_0c3b0e()
@@ -14,30 +17,30 @@ map194_start=||do
 	end
 end
 
-map194_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=189, dir=2, pos={0x0e, 0x0f}, useStartEvent=true}
 end
-map194_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=189, dir=2, pos={0x0b, 0x0d}, useStartEvent=true}
 end
 
-map194_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		openShopMenu(65)
 	else
 		openShopMenu(17)
 	end
 end
-map194_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(164) then
 		openShopMenu(66)
 	else
 		openShopMenu(18)
 	end
 end
-map194_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(164) then
 		openShopMenu(67)
 	else
@@ -45,4 +48,4 @@ map194_npc2=||do
 	end
 end
 
-end	-- setfenv
+return map

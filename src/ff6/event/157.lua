@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map157_ ----------------
 -- Mobliz: Exterior (WoB)
 
-map157_start=||do
+map.start=||do
 	objSetSolid(28, false)
 	if mapFlagGet(438) then return end
 	objScript{objIndex=17, cb=|objIndex|do
@@ -102,40 +105,40 @@ map157_start=||do
 	end}
 end
 
-map157_npc0=||do
+map.npc[0]=||do
 	dialog"You came via Baren Falls?\nUnbelievable! It's flowing like there's no tomorrow…!"
 end
-map157_npc1=||do
+map.npc[1]=||do
 	dialog"Only carrier pigeons link our village to the outside."
 end
-map157_npc2=||do
+map.npc[2]=||do
 	dialog"Letters tell us that war has broken out!"
 end
-map157_npc3=||do
+map.npc[3]=||do
 	dialog"Duane and Katrin are both 16 and in love!"
 end
-map157_npc13=||do
+map.npc[13]=||do
 	dialog"DUANE: ……"
 end
-map157_npc15=||do
+map.npc[15]=||do
 	dialog"KATARIN: ……"
 end
-map157_npc4=||do
+map.npc[4]=||do
 	dialog"You stop by the house up in the far north? The guy there's a tad psycho.[CLEAR]Threw his own kid out, thinking it was a monster!"
 end
-map157_npc6=||do
+map.npc[6]=||do
 	dialog"This region's called the Veldt. Monsters from all over the world migrate here."
 end
-map157_npc5=||do
+map.npc[5]=||do
 	dialog"Out hunting, I noticed a kid running with a herd of beasts!\nHis parents know where he is?"
 end
-map157_npc8=||do
+map.npc[8]=||do
 	dialog"Some soldier wandered here. Busted up pretty bad, too.\nIt doesn't look good…[CLEAR]Only the letters coming from the town of Maranda are keeping him going…"
 end
-map157_npc9=||do
+map.npc[9]=||do
 	dialog"The soldier in here is hurt pretty bad."
 end
-map157_npc7=||do
+map.npc[7]=||do
 	dialog"Strong currents run through the Serpent Trench.[CLEAR]Heard about it?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||dialog"If you had a helmet you could make it to Nikeah.",
@@ -201,24 +204,14 @@ map157_npc7=||do
 	)
 end
 
-map157_npc10=||do
+map.npc[10]=||do
 	dialog"Keep your voices down!"
 end
-map157_npc11=||do
+map.npc[11]=||do
 	dialog"I threw some “Dried Meat” into a herd of hungry animals, and some kid emerged and grabbed it!"
 end
 
-map157_npc14=||do
-	playSound(192)
-	sleep(1/4)
-	playSound(192)
-	sleep(1/4)
-end
+map.npc[14] = require 'ff6.event.common'!.BirdChirp
+map.npc[16] = require'ff6.event.common'!.DogBark2
 
--- also map150_npc4, map158_npc0, map158_npc1, map165_npc3, map191_npc1, map284_npc3, map284_npc4:
-map157_npc16=||do
-	playSound(151)
-	sleep(1/4)
-end
-
-end	-- setfenv
+return map

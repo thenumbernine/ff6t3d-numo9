@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map278_ ----------------
 -- Gogo's Cave: Gogo's Room
 
-map278_npc0=||do
+map.npc[0]=||do
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -77,4 +80,4 @@ map278_npc0=||do
 	end
 end
 
-end	-- setfenv
+return map

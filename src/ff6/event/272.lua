@@ -1,15 +1,18 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map272_ ----------------
 -- Magitek Research Facility: Train Room
 
-map272_touch0 = assert(SavePoint)
+map.touch[0] = require 'ff6.event.common'!.SavePoint
 
-map272_start=||do
+map.start=||do
 	changeMapPalette(15, 12)
 	playSong(0)
 end
 
-map272_npc0=||do
+map.npc[0]=||do
 	MoveToFaceUpAtNPC()
 	sleep(1/2)
 	dialog"CID: [CELES]…\nI've known her since she was a baby. I raised her as if she was my own daughter![CLEAR]But she was forced to become a Magitek Knight, and has done some awful things.[CLEAR]If I could only talk to her…\nI'd apologize for the way her life has turned out."
@@ -240,4 +243,4 @@ map272_npc0=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

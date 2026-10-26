@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map251_ ----------------
 -- Vector: Castle Dining Room
 
@@ -6,17 +9,17 @@ local _0c8a92=||do
 	dialog"TROOPER: Just as we thought…"
 end
 
-map251_npc0=||do
+map.npc[0]=||do
 	dialog"GESTAHL: ……"
 end
-map251_npc6=||do
+map.npc[6]=||do
 	dialog"CID: All will be put right if we can achieve peace…!"
 end
 
 -- why is the timer callback set to Return? hmm...
 timerAddrs[0x0a5eb3] = assert(Return)
 
-map251_npc2=map251_npc3:=map251_npc4:=map251_npc5:=||do
+map.npc[2]=map.npc[3]:=map.npc[4]:=map.npc[5]:=||do
 	if mapFlagGet(567) then return _0c8a92() end
 	dialog"TROOPERS: We want to test your strength![CLEAR]Won't you fight with us for a couple of minutes?\n[PROMPT] Sure\n[PROMPT] Sorry"
 	return callForDialogResult(
@@ -51,7 +54,7 @@ map251_npc2=map251_npc3:=map251_npc4:=map251_npc5:=||do
 	)
 end
 
-map251_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(125) then return end
 	if mapFlagGet(437) then return end
 	mapFlagSet(437, true)
@@ -97,4 +100,4 @@ map251_touch0=||do
 	)
 end
 
-end	-- setfenv
+return map

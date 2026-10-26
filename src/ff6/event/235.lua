@@ -1,13 +1,17 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map235_ ----------------
 -- Opera House: Stage (Catwalk)
 
 local map8_npc0 = require 'ff6.event.8'.npc![0]
+local map231_start = require 'ff6.event.231'!.start
 
 -- "You okay Maduin?" again...
-map235_npc14 = assert(map219_npc8)
+map.npc[14] = require 'ff6.event.219'.npc![8]
 
-map235_npc7=||do
+map.npc[7]=||do
 	stopTimer(0)
 	mapFlagSet(700, false)
 	dialog"ULTROS: Phew! Rats!"
@@ -571,7 +575,7 @@ map235_npc7=||do
 	setScreenLocked(false)
 end
 
-map235_npc8=||do
+map.npc[8]=||do
 	eventBattle{eventBattleOptionsIndex=25, background=63}
 	if not battleFlagGet(64) then
 		_0aba0b()
@@ -582,7 +586,7 @@ map235_npc8=||do
 	end
 end
 
-map235_npc9=||do
+map.npc[9]=||do
 	eventBattle{eventBattleOptionsIndex=25, background=63}
 	if not battleFlagGet(64) then
 		_0aba0b()
@@ -593,7 +597,7 @@ map235_npc9=||do
 	end
 end
 
-map235_npc10=||do
+map.npc[10]=||do
 	eventBattle{eventBattleOptionsIndex=25, background=63}
 	if not battleFlagGet(64) then
 		_0aba0b()
@@ -604,7 +608,7 @@ map235_npc10=||do
 	end
 end
 
-map235_npc11=||do
+map.npc[11]=||do
 	eventBattle{eventBattleOptionsIndex=25, background=63}
 	if not battleFlagGet(64) then
 		_0aba0b()
@@ -615,7 +619,7 @@ map235_npc11=||do
 	end
 end
 
-map235_npc12=||do
+map.npc[12]=||do
 	eventBattle{eventBattleOptionsIndex=25, background=63}
 	if not battleFlagGet(64) then
 		_0aba0b()
@@ -626,7 +630,7 @@ map235_npc12=||do
 	end
 end
 
-map235_start=||do
+map.start=||do
 	spcInterrupt(0xff1081)
 	_0ac8f6()
 	mapFlagSet(458, true)
@@ -649,4 +653,4 @@ map235_start=||do
 	objScript{objIndex=18, cb=_0af0fc}
 end
 
-end	-- setfenv
+return map

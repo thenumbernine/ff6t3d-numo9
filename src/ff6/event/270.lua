@@ -1,7 +1,10 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map270_ ----------------
 -- Magitek Factory: Save Point
 
-map270_touch0 = assert(SavePoint)
+map.touch[0] = require 'ff6.event.common'!.SavePoint
 
-end	-- setfenv
+return map

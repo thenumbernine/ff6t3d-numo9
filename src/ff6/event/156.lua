@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map156_ ----------------
 -- Baren Falls: Exterior
 
@@ -89,9 +92,8 @@ local _0bbfa5=||do
 	setScreenLocked(false)
 end
 
-map156_touch4=map156_touch5:=map156_touch6:=||do
-	if mapFlagGet(60) then return end
-	if mapFlagGet(496) then return end
+map.touch[4]=map.touch[5]:=map.touch[6]:=||do
+	if mapFlagGet(60) or mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -99,9 +101,8 @@ map156_touch4=map156_touch5:=map156_touch6:=||do
 	end}
 	_0bbfa5()
 end
-map156_touch7=||do
-	if mapFlagGet(60) then return end
-	if mapFlagGet(496) then return end
+map.touch[7]=||do
+	if mapFlagGet(60) or mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -112,9 +113,8 @@ map156_touch7=||do
 	_0bbfa5()
 end
 
-map156_touch8=||do
-	if mapFlagGet(60) then return end
-	if mapFlagGet(496) then return end
+map.touch[8]=||do
+	if mapFlagGet(60) or mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -124,9 +124,8 @@ map156_touch8=||do
 	end}
 	_0bbfa5()
 end
-map156_touch9=||do
-	if mapFlagGet(60) then return end
-	if mapFlagGet(496) then return end
+map.touch[9]=||do
+	if mapFlagGet(60) or mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -136,9 +135,8 @@ map156_touch9=||do
 	end}
 	_0bbfa5()
 end
-map156_touch10=||do
-	if mapFlagGet(60) then return end
-	if mapFlagGet(496) then return end
+map.touch[10]=||do
+	if mapFlagGet(60) or mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -148,9 +146,8 @@ map156_touch10=||do
 	end}
 	_0bbfa5()
 end
-map156_touch11=||do
-	if mapFlagGet(60) then return end
-	if mapFlagGet(496) then return end
+map.touch[11]=||do
+	if mapFlagGet(60) or mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -160,9 +157,8 @@ map156_touch11=||do
 	end}
 	_0bbfa5()
 end
-map156_touch3=||do
-	if mapFlagGet(60) then return end
-	if mapFlagGet(496) then return end
+map.touch[3]=||do
+	if mapFlagGet(60) or mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -173,7 +169,7 @@ map156_touch3=||do
 	_0bbfa5()
 end
 
-map156_touch0=map156_touch1:=map156_touch2:=||do
+map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	if mapFlagGet(497) then return end
 	mapFlagSet(497, true)
 	objScript{objIndex=51, cb=|objIndex|do
@@ -186,7 +182,7 @@ map156_touch0=map156_touch1:=map156_touch2:=||do
 		changeLayerPriority(2)
 	end}
 end
-map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=map156_touch17:=map156_touch18:=||do
+map.touch[12]=map.touch[13]:=map.touch[14]:=map.touch[15]:=map.touch[16]:=map.touch[17]:=map.touch[18]:=||do
 	if not mapFlagGet(432) then return end
 	if mapFlagGet(437) then return end
 	mapFlagSet(437, true)
@@ -462,12 +458,12 @@ map156_touch12=map156_touch13:=map156_touch14:=map156_touch15:=map156_touch16:=m
 	)
 end
 
-map156_start=||do
+map.start=||do
 	spcInterrupt(0xbb1e10)
 end
 -- also map168_touch2, map168_touch3
-map156_touch19=map156_touch20:=map156_touch21:=map156_touch22:=map156_touch23:=map156_touch24:=map156_touch25:=map156_touch26:=map156_touch27:=map156_touch28:=||do
+map.touch[19]=map.touch[20]:=map.touch[21]:=map.touch[22]:=map.touch[23]:=map.touch[24]:=map.touch[25]:=map.touch[26]:=map.touch[27]:=map.touch[28]:=||do
 	spcInterrupt(0x800881)
 end
 
-end	-- setfenv
+return map

@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map196_ ----------------
 -- Maranda: Lola's House
 
@@ -45,7 +48,7 @@ local _0c3dbc=||do
 	)
 end
 
-map196_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(668) then
 		--_0c3eeb
 		dialog"I feel like I have a future now! I'll take your words to heart… [PAUSE]\nI'll be okay."
@@ -192,7 +195,7 @@ map196_npc1=||do
 	setUserControl(true)
 end
 
-map196_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(210) then
 		--_0c3eef
 		if not mapFlagGet(669) then
@@ -246,11 +249,11 @@ map196_npc2=||do
 end
 
 -- also map180_npc0, map180_npc1, map180_npc2, map180_npc3, map180_npc4, map180_npc5, map180_npc6
-map196_npc3=map196_npc4:=map196_npc5:=map196_npc6:=map196_npc7:=map196_npc8:=map196_npc9:=map196_npc10:=map196_npc11:=map196_npc12:=map196_npc13:=||do
+map.npc[3]=map.npc[4]:=map.npc[5]:=map.npc[6]:=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[10]:=map.npc[11]:=map.npc[12]:=map.npc[13]:=||do
 	dialog"Silk flowers…\nBeautifully made, too…"
 end
 
-map196_start=map288_start:=||do
+map.start=||do
 	if mapFlagGet(164) then
 		playSong(52)
 	elseif mapFlagGet(155) or not mapFlagGet(125) then
@@ -260,7 +263,7 @@ map196_start=map288_start:=||do
 	end
 end
 
-map196_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(648) and not mapFlagGet(638) then
 		dialog"He sent that book!\nI'll read it every evening, before bed!"
 	elseif mapFlagGet(647) and not mapFlagGet(638) then
@@ -276,4 +279,4 @@ map196_npc0=||do
 	end
 end
 
-end	-- setfenv
+return map

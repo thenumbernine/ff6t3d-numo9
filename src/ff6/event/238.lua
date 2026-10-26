@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map238_ ----------------
 -- Opera House: Backstage (During Opera)
 
--- only called from map238_start
+-- only called from map.start
 local _0aba44=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -93,7 +96,7 @@ local _0aba44=||do
 	sortObjects()
 	partySetMap(6, 238)
 
-	-- only called from map238_start
+	-- only called from map.start
 	local _0abaca=||do
 		dialog"[LOCKE]: You'd better check the score one last time."
 		setUserControl(true)
@@ -106,7 +109,7 @@ local _0aba44=||do
 	return _0abaca()
 end
 
--- only called by map238_touch1
+-- only called by map.touch[1]
 local _0abd97=||do
 	spcInterrupt(0x7f1084)
 	spcInterrupt(0x7f1085)
@@ -119,7 +122,7 @@ local _0abd97=||do
 	sleep(1)
 end
 
--- only called by map238_touch1
+-- only called by map.touch[1]
 local _0abdaf=||do
 	sleep(10/4)
 	_0abd97()
@@ -141,9 +144,9 @@ timerAddrs[0x0abd21 ]=||do
 	_0abdba()
 end
 
-map238_npc2 = assert(map232_npc1)
+map.npc[2] = require 'ff6.event.232'.npc![1]
 
-map238_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog"Read the score?\n[PROMPT] (Yes)\n[PROMPT] (No)"
 	return callForDialogResult(
@@ -154,7 +157,7 @@ map238_touch0=||do
 	)
 end
 
-map238_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(86) or mapFlagGet(87) then return end
 	fadeOutSong(16)
 	fadeOut()
@@ -493,7 +496,7 @@ map238_touch1=||do
 	)
 end
 
-map238_npc0=||do
+map.npc[0]=||do
 	dialog"I owe you one, so I'm gonna jam up your opera!\n[TAB 21]Ultros[END]"
 	objSetVisible(16, false)
 	dialog"[LOCKE]: Uh oh…\nBetter tell the Impresario!"
@@ -501,7 +504,7 @@ map238_npc0=||do
 	mapFlagSet(88, true)
 end
 
-map238_start=||do
+map.start=||do
 	spcInterrupt(0x601081)
 	if not mapFlagGet(85) or mapFlagGet(86) then return end
 	objSetScript(6, _0aba44)
@@ -512,4 +515,4 @@ map238_start=||do
 	end}
 end
 
-end	-- setfenv
+return map

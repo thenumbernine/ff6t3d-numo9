@@ -1,18 +1,21 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map155_ ----------------
 -- Baren Falls: Interior
 
-map155_start=||do
+map.start=||do
 	spcInterrupt(0x801e10)
 end
-map155_touch1=||do
+map.touch[1]=||do
 	spcInterrupt(0xbb0881)
 end
 
-map155_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	return _0b6a37()
 end
 
-end	-- setfenv
+return map

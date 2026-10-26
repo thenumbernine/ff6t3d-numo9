@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map209_ ----------------
 -- Jidoor: Owzer's House
 
@@ -14,7 +17,7 @@ local _0b4728=||do
 	refreshMapLayerChanges()
 end
 
-map209_touch8=||do
+map.touch[8]=||do
 	if mapFlagGet(595)
 	or not mapFlagGet(435)
 	or not mapFlagGet(164)
@@ -38,7 +41,7 @@ map209_touch8=||do
 	mapFlagSet(586, true)
 end
 
-map209_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(432)
 	or not mapFlagGet(436)
 	or mapFlagGet(594)
@@ -74,7 +77,7 @@ map209_touch0=||do
 	mapFlagSet(1200, true)
 end
 
-map209_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(432)
 	or not mapFlagGet(436)
 	then
@@ -100,23 +103,27 @@ map209_touch1=||do
 	fadeIn()
 end
 
-map209_touch2=||do
+map.touch[2]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog("\n[TAB 5]This looks ancient…[END]", {bottomOfScreen=true})
 end
-map209_touch3=||do
+
+map.touch[3]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog("\n[TAB 6]Ah! Some armor.[END]", {bottomOfScreen=true})
 end
-map209_touch4=||do
+
+map.touch[4]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog("\n[TAB 8]A lamp, maybe?[END]", {bottomOfScreen=true})
 end
-map209_touch6=||do
+
+map.touch[6]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog("\n  Looks like a treasure chest.", {bottomOfScreen=true})
 end
-map209_touch5=||do
+
+map.touch[5]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	dialog("\n    Picture of an old urn.", {bottomOfScreen=true})
 end
@@ -170,7 +177,8 @@ _0b48b3=||do
 	-- callForDialogResult is really gotoForDialogResult, so...
 	--return _0b48c8()
 end
-map209_touch10=||do
+
+map.touch[10]=||do
 	if not mapFlagGet(432)
 	or not mapFlagGet(436)
 	or not mapFlagGet(586)
@@ -184,7 +192,7 @@ map209_touch10=||do
 	return callForDialogResult(assert(_0b48b3), assert(Return))
 end
 
-map209_touch9=||do
+map.touch[9]=||do
 	if not mapFlagGet(164)
 	or mapFlagGet(595)
 	or not mapFlagGet(432)
@@ -207,7 +215,7 @@ map209_touch9=||do
 	end
 end
 
-map209_touch7=||do
+map.touch[7]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	if not mapFlagGet(164) then
 		dialog("\n   Looks awfully familiar…", {bottomOfScreen=true})
@@ -231,7 +239,7 @@ map209_touch7=||do
 	dialog("\n  Emperor Gestahl's portrait.", {bottomOfScreen=true})
 end
 
-map209_start=||do
+map.start=||do
 	if not mapFlagGet(164) then
 		if not mapFlagGet(438) then
 			objScript{objIndex=16, cb=|objIndex|do
@@ -278,7 +286,7 @@ map209_start=||do
 	_0b441d()
 end
 
-map209_npc0=||do
+map.npc[0]=||do
 	dialog"IMPRESARIO: Maria!?"
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
@@ -392,12 +400,17 @@ map209_npc0=||do
 	objSetVisible(18, true)
 	sortObjects()
 end
-map209_npc1=||do
+
+local map200_npc0 = require 'ff6.event.200'.npc![0]
+
+map.npc[1]=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(422) then return map200_npc0() end
 	dialog"You're the spittin' image of Maria! Huh? Haven't heard of her? She's a famous opera singer!"
 end
-map209_npc2=||do
+
+
+map.npc[2]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 	end}
@@ -545,4 +558,4 @@ map209_npc2=||do
 	mapFlagSet(270, true)
 end
 
-end	-- setfenv
+return map

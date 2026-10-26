@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map188_ ----------------
 -- Kohlingen: Exterior (WoB)
 
-map188_start=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 	objScript{objIndex=18, cb=|objIndex|do
 		repeat
@@ -33,24 +36,24 @@ end
 
 -- hmmmm....
 --local _0c6a2d=||do end
-map188_npc0=||do
+map.npc[0]=||do
 	dialog"Oh…! [PAUSE] It came to my house!\nA monster of light…\nLooked somehow human!"
 	--_0c6a2d()
 end
 
-map188_npc1=||do
+map.npc[1]=||do
 	dialog"Everyone was scared when the glowing creature stopped here.\nIt left to the south, toward Jidoor."
 end
 
-map188_npc2=||do
+map.npc[2]=||do
 	dialog"That shining creature!\nSo frightening to us all!\nBut I found it… [PAUSE]beautiful!"
 end
 
-map188_npc3=||do
+map.npc[3]=||do
 	dialog"My dream is to see an opera at the opera house south of Jidoor. I'd wear a sequined dress…\nAnd bring a handsome escort…!"
 end
 
-map188_npc4=||do
+map.npc[4]=||do
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(417) then
 		dialog"Hey, 'zat you, [LOCKE]?\nHave you stopped to see Rachel?"
@@ -59,18 +62,18 @@ map188_npc4=||do
 	end
 end
 
-map188_npc5=||do
+map.npc[5]=||do
 	dialog"Best stay away from the house on the eastern edge of town.\nThe old coot there spends his days mixing curious herbs.[CLEAR]I heard he keeps ghosts under his house!"
 end
 
-map188_npc6=||do
+map.npc[6]=||do
 	dialog"My brother's a bit…touched.\nLives alone to the north, and dreams of building a colosseum!"
 end
-map188_npc12=||do
+map.npc[12]=||do
 	dialog"Was it really a ghost?\nIt stopped right in front of me. I could see it had gentle eyes…"
 end
 
-map188_npc13=||do
+map.npc[13]=||do
 	if mapFlagGet(77) then
 		dialog"Rachel's… [PAUSE]\n…memory returned just before she passed away.[CLEAR]She said, “If a man named [LOCKE] returns, please tell him I love him…”"
 	else
@@ -78,4 +81,4 @@ map188_npc13=||do
 	end
 end
 
-end	-- setfenv
+return map

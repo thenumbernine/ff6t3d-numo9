@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map191_ ----------------
 -- Kohlingen: Inn
 
-map191_npc5=||do
+map.npc[5]=||do
 	MoveToFaceUpAtNPC()
 	sleep(1/2)
 	objScript{objIndex=21, block=true, cb=|objIndex|do
@@ -241,12 +244,12 @@ map191_npc5=||do
 	setUserControl(true)
 end
 
-map191_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=189, dir=2, pos={0x10, 0x18}, useStartEvent=true}
 end
 
-map191_npc3=||do
+map.npc[3]=||do
 	dialog"200 GP per night!\nNeed a rest?\n[PROMPT] Sure\n[PROMPT] Nope"
 	return callForDialogResult(
 		||do
@@ -269,7 +272,7 @@ map191_npc3=||do
 	)
 end
 
-map191_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(202) then
 		dialog"I overheard your conversation…\nI, too, still have faith in this world!"
 	elseif mapFlagGet(164) then
@@ -281,7 +284,7 @@ map191_npc2=||do
 	end
 end
 
-map191_npc4=||do
+map.npc[4]=||do
 	if mapFlagGet(202) then
 		dialog"Hope…\nWe must never give up hope!"
 	elseif mapFlagGet(164) then
@@ -293,7 +296,9 @@ map191_npc4=||do
 	end
 end
 
-map191_start=||do
+local map194_start = require 'ff6.event.194'!.start
+
+map.start=||do
 	if mapFlagGet(215) then
 		_0c3b0e()
 	elseif mapFlagGet(164) then
@@ -307,7 +312,7 @@ map191_start=||do
 	end
 end
 
--- called by _0c6feb (by map191_npc0)
+-- called by _0c6feb (by map.npc[0])
 local _0c704f=||do
 	objSetVisible(16, false)
 	objSetVisible(17, false)
@@ -331,7 +336,7 @@ local _0c704f=||do
 	setUserControl(true)
 end
 
--- called by map191_npc0 only
+-- called by map.npc[0] only
 local _0c6feb=||do
 	_0ac5c1()
 	if mapFlagGet(419) then
@@ -385,7 +390,7 @@ local _0c6feb=||do
 	end
 end
 
-map191_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(11) then
 		--_0c6fe2
 		dialog"[SHADOW]: We meet again…"
@@ -445,6 +450,6 @@ map191_npc0=||do
 	_0c6feb()
 end
 
-map191_npc1 = assert(map157_npc16)
+map.npc[1] = require 'ff6.event.common'!.DogBark2
 
-end	-- setfenv
+return map

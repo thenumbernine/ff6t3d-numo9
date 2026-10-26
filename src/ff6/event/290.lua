@@ -1,13 +1,18 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map290_ ----------------
 -- Maranda: Armor Shop
 
-map290_start=||do
+local map196_start = require 'ff6.event.196'!.start
+
+map.start=||do
 	setMapLayer{layer=2, x=44, y=4, w=1, h=1, data={211}, refresh=true}
 	map196_start()
 end
 
-map290_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		openShopMenu(81)
 	else
@@ -15,4 +20,4 @@ map290_npc0=||do
 	end
 end
 
-end	-- setfenv
+return map

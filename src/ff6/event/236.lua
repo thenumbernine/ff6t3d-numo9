@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map236_ ----------------
 -- Opera House: Castle
 
-map236_npc3=||do
+map.npc[3]=||do
 	if mapFlagGet(498) then
 		dialog("DRACO: Ha, ha, ha…", {hideBG=true})
 		for i=1,31 do
@@ -61,7 +64,7 @@ map236_npc3=||do
 	end
 end
 
-map236_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(87) then return end
 	stopTimer(0)
 	setScreenLocked(true)
@@ -172,7 +175,8 @@ map236_touch0=||do
 	mapFlagSet(449, false)
 	mapFlagSet(450, false)
 end
-map236_npc0=||do
+
+map.npc[0]=||do
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetPos(objIndex, 17, 31)
 	end}
@@ -180,4 +184,4 @@ map236_npc0=||do
 	mapFlagSet(87, true)
 end
 
-end	-- setfenv
+return map

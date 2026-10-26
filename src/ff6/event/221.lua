@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map221_ ----------------
 -- Zozo: Exterior
 
@@ -33,16 +36,16 @@ local _0a962d=||do
 	setUserControl(true)
 end
 
-map221_npc18 = assert(MagiciteGhost)
+map.npc[18] = require 'ff6.event.common'!.MagiciteGhost
 
-map221_npc7=||do
+map.npc[7]=||do
 	dialog"Zozo!?\nNever heard of it."
 end
-map221_npc8=||do
+map.npc[8]=||do
 	dialog"Great people, here!"
 end
 
-map221_npc9=||do
+map.npc[9]=||do
 	if not mapFlagGet(664) then	-- 664 = WoRZozo_RustRidForSale
 		dialog"This place is dangerous!\nAnd don't you dare think about jumping between buildings!"
 		return
@@ -63,7 +66,7 @@ map221_npc9=||do
 	)
 end
 
-map221_npc16=||do
+map.npc[16]=||do
 	objScript{objIndex=33, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 59, 44)
 	end}
@@ -109,11 +112,11 @@ map221_npc16=||do
 	mapFlagSet(900, false)
 end
 
-map221_npc10=map221_npc15:=||do
+map.npc[10]=map.npc[15]:=||do
 	dialog"The seconds? They're divisible by 20!"
 end
 
-map221_npc14=||do
+map.npc[14]=||do
 	if not mapFlagGet(475) then
 		dialog"Rusted shut."
 	else
@@ -123,7 +126,7 @@ map221_npc14=||do
 	end
 end
 
-map221_touch0=map221_touch4:=||do
+map.touch[0]=map.touch[4]:=||do
 	if not mapFlagGet(435) then return end
 	_0a961c()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -134,7 +137,8 @@ map221_touch0=map221_touch4:=||do
 	end}
 	_0a962d()
 end
-map221_touch1=map221_touch5:=||do
+
+map.touch[1]=map.touch[5]:=||do
 	if not mapFlagGet(433) then return end
 	_0a961c()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -145,7 +149,8 @@ map221_touch1=map221_touch5:=||do
 	end}
 	_0a962d()
 end
-map221_touch2=map221_touch6:=||do
+
+map.touch[2]=map.touch[6]:=||do
 	if not mapFlagGet(435) then return end
 	_0a961c()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -155,7 +160,8 @@ map221_touch2=map221_touch6:=||do
 	end}
 	_0a962d()
 end
-map221_touch3=map221_touch7:=||do
+
+map.touch[3]=map.touch[7]:=||do
 	if not mapFlagGet(433) then return end
 	_0a961c()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -166,7 +172,7 @@ map221_touch3=map221_touch7:=||do
 	_0a962d()
 end
 
-map221_touch8=||do
+map.touch[8]=||do
 	if mapFlagGet(437) or not mapFlagGet(434) then return end
 	mapFlagSet(437, true)
 	clearOverlay()
@@ -243,7 +249,8 @@ map221_touch8=||do
 		assert(Return)
 	)
 end
-map221_npc13=||do
+
+map.npc[13]=||do
 	dialog"Good day, gentle folks.\nCan I be of service?\nI hate fighting, so I'd better let you pass!"
 	battleFlagSet(75, true)
 	eventBattle{eventBattleOptionsIndex=69, background=63}
@@ -254,7 +261,7 @@ map221_npc13=||do
 	fadeIn()
 end
 
-map221_start=||do
+map.start=||do
 	changeMapPalette(14, 12)
 	changeMapPalette(15, 25)
 	if mapFlagGet(438) then return end
@@ -287,4 +294,4 @@ map221_start=||do
 	end}
 end
 
-end	-- setfenv
+return map

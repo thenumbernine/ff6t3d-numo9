@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map158_ ----------------
 -- Mobliz: Exterior (WoR)
 
-map158_touch0=map158_touch1:=||do
+map.touch[0]=map.touch[1]:=||do
 	if mapFlagGet(657) then
 		--_0c4af0
 		if not mapFlagGet(205) or not mapFlagGet(657) then return end
@@ -78,7 +81,7 @@ map158_touch0=map158_touch1:=||do
 	setUserControl(true)
 end
 
-map158_start=||do
+map.start=||do
 	if mapFlagGet(460) then
 	elseif mapFlagGet(191) then
 		spcInterrupt(0xff8081)
@@ -89,7 +92,8 @@ map158_start=||do
 	end
 end
 
-map158_npc0 = assert(map157_npc16)
-map158_npc1 = assert(map157_npc16)
+local DogBark2 = require'ff6.event.common'!.DogBark2
+map.npc[0] = DogBark2
+map.npc[1] = DogBark2
 
-end	-- setfenv
+return map

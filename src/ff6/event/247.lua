@@ -1,22 +1,25 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map247_ ----------------
 -- Vector: Cafe
 
-map247_npc4=||do
+map.npc[4]=||do
 	dialog"[GAU]: Smells like parents' house here.why so familiar?"
 	deleteObj(11)
 	sortObjects()
 	objSetVisible(11, false)
 end
 
-map247_npc5=||do
+map.npc[5]=||do
 	dialog"[MOG]: Kupo!"
 	deleteObj(10)
 	sortObjects()
 	objSetVisible(10, false)
 end
 
-map247_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(123) then
 		setMap{mapIndex=253, dir=2, pos={0x0a, 0x1a}, useStartEvent=true}
 	else
@@ -24,17 +27,17 @@ map247_touch0=||do
 	end
 end
 
-map247_npc0=||do
+map.npc[0]=||do
 	dialog"Is it true they extract magic from monsters inside the facility?"
 end
-map247_npc2=||do
+map.npc[2]=||do
 	dialog"General Leo's a good man.\nCompared to him, Kefka's a… [PAUSE]\nOh! What am I saying?!"
 end
-map247_npc3=||do
+map.npc[3]=||do
 	dialog"Tzen…Maranda…Albrook…\nThey're all controlled by the Empire. It's all because of the Returners…"
 end
 
-map247_npc1=||do
+map.npc[1]=||do
 	dialog"You're Returners?"
 	sleep(1/4)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -55,4 +58,4 @@ map247_npc1=||do
 	)
 end
 
-end	-- setfenv
+return map

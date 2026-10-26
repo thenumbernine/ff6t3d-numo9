@@ -1,15 +1,18 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map169_ ----------------
 -- Nikeah: Exterior
 
-map169_npc1=||do
+map.npc[1]=||do
 	if not mapFlagGet(164) then
 		openShopMenu(13)
 	else
 		openShopMenu(56)
 	end
 end
-map169_npc2=||do
+map.npc[2]=||do
 	dialog"You took one look at me and thought I was a loser, right?[CLEAR]You're obligated to buy from me, now!"
 	if not mapFlagGet(164) then
 		openShopMenu(16)
@@ -17,7 +20,7 @@ map169_npc2=||do
 		openShopMenu(59)
 	end
 end
-map169_npc3=||do
+map.npc[3]=||do
 	if not mapFlagGet(164) then
 		openShopMenu(14)
 	else
@@ -25,49 +28,49 @@ map169_npc3=||do
 	end
 end
 
-map169_npc0=||do
+map.npc[0]=||do
 	if not mapFlagGet(164) then
 		openShopMenu(15)
 	else
 		openShopMenu(58)
 	end
 end
-map169_npc4=||do
+map.npc[4]=||do
 	if not mapFlagGet(164) then
 		dialog"Looks like junk, but…"
 	else
 		dialog"After the end of the world,\nI awoke all alone in Doma Castle.[CLEAR]When I would try to sleep there, demons would come for me. Oh! I don't want to remember that!"
 	end
 end
-map169_npc5=||do
+map.npc[5]=||do
 	if not mapFlagGet(164) then
 		dialog"Have any imported goods?"
 	else
 		dialog"The ship to South Figaro's about to leave."
 	end
 end
-map169_npc6=||do
+map.npc[6]=||do
 	if not mapFlagGet(164) then
 		dialog"The land to the east, Doma, fell to the Empire."
 	else
 		dialog"While traveling under the desert, Figaro Castle hit an obstacle and came to a halt."
 	end
 end
-map169_npc7=||do
+map.npc[7]=||do
 	if not mapFlagGet(164) then
 		dialog"Move along, now.\nYou're in the way!"
 	else
 		dialog"The thieves are hanging out at the coffee shop. They all escaped from Figaro Castle."
 	end
 end
-map169_npc8=||do
+map.npc[8]=||do
 	if not mapFlagGet(164) then
 		dialog"No one can reach Nikeah unless they have a ship!"
 	else
 		dialog"The road you followed here used to be under water."
 	end
 end
-map169_npc9=||do
+map.npc[9]=||do
 	if mapFlagGet(164) then
 		--_0a8fb0
 		dialog"I'm hiding away from Kefka."
@@ -79,7 +82,7 @@ map169_npc9=||do
 	end
 end
 
-map169_npc10=||do
+map.npc[10]=||do
 	if mapFlagGet(499) then
 		--_0a921a
 		_0acab3()
@@ -174,7 +177,7 @@ map169_npc10=||do
 	end
 end
 
-map169_start=||do
+map.start=||do
 	if mapFlagGet(164) then
 		mapFlagSet(688, true)
 		playSong(29)
@@ -243,4 +246,4 @@ map169_start=||do
 	end}
 end
 
-end	-- setfenv
+return map

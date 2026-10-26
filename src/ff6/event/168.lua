@@ -1,11 +1,15 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map168_ ----------------
 -- Crescent Mountain: Exterior
 
-map168_touch2=assert(map156_touch19)
-map168_touch3=assert(map156_touch19)
+local map156_touch19 = require 'ff6.event.156'.touch![19]
+map.touch[2] = map156_touch19
+map.touch[3] = map156_touch19
 
-map168_touch0=map168_touch1:=||do
+map.touch[0]=map.touch[1]:=||do
 	if not mapFlagGet(65) then return end
 	if mapFlagGet(496) then return end
 	mapFlagSet(496, true)
@@ -29,4 +33,4 @@ map168_touch0=map168_touch1:=||do
 	)
 end
 
-end	-- setfenv
+return map

@@ -1,13 +1,16 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map206_ ----------------
 -- Jidoor: Inn
 
-map206_start=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 	_0b441d()
 end
 
-map206_npc0=||do
+map.npc[0]=||do
 	dialog"250 GP per night.\nLights out?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
@@ -36,7 +39,7 @@ map206_npc0=||do
 	)
 end
 
-map206_npc1=||do
+map.npc[1]=||do
 	if not mapFlagGet(84) then
 		dialog"Bunch o' liars up in Zozo!\nNever can trust 'em."
 	elseif mapFlagGet(164) then
@@ -46,4 +49,4 @@ map206_npc1=||do
 	end
 end
 
-end	-- setfenv
+return map

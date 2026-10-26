@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map198_ ----------------
 -- Jidoor: Exterior
 
-map198_start=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 	_0b441d()
 	if not mapFlagGet(164) then return end
@@ -28,14 +31,14 @@ map198_start=||do
 	end
 end
 
-map198_npc0=||do
+map.npc[0]=||do
 	dialog"This is Jidoor, the western most town on the world map!"
 	if mapFlagGet(164) then
 		dialog"The world's so different now…"
 	end
 end
 
-map198_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(164) then
 		dialog"The house to the north belongs to Owzer. He's a collector of fine paintings."
 	elseif mapFlagGet(84) then
@@ -45,7 +48,7 @@ map198_npc1=||do
 	end
 end
 
-map198_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(164) then
 		dialog"In a world like this you have to keep an open mind."
 	else
@@ -53,7 +56,7 @@ map198_npc2=||do
 	end
 end
 
-map198_npc3=||do
+map.npc[3]=||do
 	if mapFlagGet(164) then
 		dialog"Art that evokes the end of the world is popular now."
 		return
@@ -66,7 +69,7 @@ map198_npc3=||do
 	end
 end
 
-map198_npc4=||do
+map.npc[4]=||do
 	if mapFlagGet(595) then
 		dialog"Yes!\nNow I'll be able to go play at the art-lover's house again!"
 	elseif mapFlagGet(607) then
@@ -76,7 +79,7 @@ map198_npc4=||do
 	end
 end
 
-map198_npc5=||do
+map.npc[5]=||do
 	if mapFlagGet(595) then
 		dialog"T…that was a spirit!"
 	elseif mapFlagGet(607) then
@@ -88,21 +91,21 @@ map198_npc5=||do
 	end
 end
 
-map198_npc6=||do
+map.npc[6]=||do
 	if mapFlagGet(164) then
 		dialog"The people here love the opera!"
 	else
 		dialog"To the north is the town of Zozo. Watch out for the people there."
 	end
 end
-map198_npc9=||do
+map.npc[9]=||do
 	dialog"Lately I've seen a lot of carrier pigeons flying towards Maranda. Who can be sending all the letters?"
 end
-map198_npc8=||do
+map.npc[8]=||do
 	dialog"I saw the Emperor recently! [PAUSE]\nA painting of him, that is…\nIt's in Owzer's house."
 end
 
-map198_npc7=||do
+map.npc[7]=||do
 	if mapFlagGet(164) then
 		dialog"Owzer sought out a highly skilled artist to come and paint for him."
 	else
@@ -110,4 +113,4 @@ map198_npc7=||do
 	end
 end
 
-end	-- setfenv
+return map

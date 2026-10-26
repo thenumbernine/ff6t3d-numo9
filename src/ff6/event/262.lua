@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map262_ ----------------
 -- Magitek Factory: Upper Room
 
@@ -25,12 +28,12 @@ local _0c7666=||do
 	setUserControl(true)
 end
 
-map262_touch21=||do
+map.touch[21]=||do
 	if not mapFlagGet(105) then return end
 	setMap{mapIndex=240, dir=2, pos={0x3a, 0x03}, useStartEvent=true}
 end
 
-map262_start=||do
+map.start=||do
 	changeMapPalette(14, 12)
 	changeMapPalette(15, 10)
 	if mapFlagGet(105) then
@@ -89,7 +92,7 @@ map262_start=||do
 	end}
 end
 
-map262_touch0=||do
+map.touch[0]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objAction(objIndex, 9, false)
@@ -99,7 +102,7 @@ map262_touch0=||do
 	if not mapFlagGet(559) then return _0c7666() end
 end
 
-map262_touch1=||do
+map.touch[1]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objAction(objIndex, 9, false)
@@ -109,7 +112,7 @@ map262_touch1=||do
 	return _0c7666()
 end
 
-map262_touch2=||do
+map.touch[2]=||do
 	playSound(223)
 	objScript{objIndex=49, cb=|objIndex|do
 		objDisableAnimation(objIndex)
@@ -135,7 +138,8 @@ map262_touch2=||do
 	spcInterrupt(0x0000f2)
 	setUserControl(true)
 end
-map262_touch3=||do
+
+map.touch[3]=||do
 	playSound(223)
 	objScript{objIndex=49, cb=|objIndex|do
 		objDisableAnimation(objIndex)
@@ -161,7 +165,8 @@ map262_touch3=||do
 	spcInterrupt(0x0000f2)
 	setUserControl(true)
 end
-map262_touch4=||do
+
+map.touch[4]=||do
 	if not mapFlagGet(433) or not mapFlagGet(436) or not mapFlagGet(624) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -185,7 +190,8 @@ map262_touch4=||do
 	end}
 	setUserControl(true)
 end
-map262_touch5=||do
+
+map.touch[5]=||do
 	if not mapFlagGet(435) or not mapFlagGet(436) or not mapFlagGet(625) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -209,7 +215,8 @@ map262_touch5=||do
 	end}
 	setUserControl(true)
 end
-map262_touch6=||do
+
+map.touch[6]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objJump(objIndex)
@@ -228,7 +235,8 @@ map262_touch6=||do
 	clearOverlay()
 	setUserControl(true)
 end
-map262_touch7=map262_touch8:=||do
+
+map.touch[7]=map.touch[8]:=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
 		objAction(objIndex, 23, false)
@@ -237,7 +245,8 @@ map262_touch7=map262_touch8:=||do
 	end}
 	setUserControl(true)
 end
-map262_touch9=||do
+
+map.touch[9]=||do
 	if mapFlagGet(105) then return end
 	if mapFlagGet(437) then return end
 	setMapLayer{layer=1, x=19, y=24, w=1, h=2, data={240, 2}}
@@ -245,7 +254,8 @@ map262_touch9=||do
 	refreshMapLayerChanges()
 	mapFlagSet(437, true)
 end
-map262_touch10=||do
+
+map.touch[10]=||do
 	if mapFlagGet(105) then return end
 	if mapFlagGet(437) then return end
 	setMapLayer{layer=1, x=19, y=24, w=1, h=2, data={51, 2}}
@@ -253,7 +263,8 @@ map262_touch10=||do
 	refreshMapLayerChanges()
 	mapFlagSet(437, true)
 end
-map262_touch11=||do
+
+map.touch[11]=||do
 	if mapFlagGet(105) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -293,7 +304,8 @@ map262_touch11=||do
 	end}
 	setUserControl(true)
 end
-map262_touch12=||do
+
+map.touch[12]=||do
 	if mapFlagGet(105) then return end
 	if mapFlagGet(437) then return end
 	setMapLayer{layer=1, x=21, y=24, w=1, h=2, data={240, 2}}
@@ -301,7 +313,8 @@ map262_touch12=||do
 	refreshMapLayerChanges()
 	mapFlagSet(437, true)
 end
-map262_touch13=||do
+
+map.touch[13]=||do
 	if mapFlagGet(105) then return end
 	if mapFlagGet(437) then return end
 	setMapLayer{layer=1, x=21, y=24, w=1, h=2, data={51, 2}}
@@ -309,7 +322,8 @@ map262_touch13=||do
 	refreshMapLayerChanges()
 	mapFlagSet(437, true)
 end
-map262_touch14=||do
+
+map.touch[14]=||do
 	if mapFlagGet(105) then return end
 	if mapFlagGet(437) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -331,7 +345,8 @@ map262_touch14=||do
 	refreshMapLayerChanges()
 	mapFlagSet(437, true)
 end
-map262_touch15=||do
+
+map.touch[15]=||do
 	if mapFlagGet(105) then return end
 	if not mapFlagGet(432) or mapFlagGet(437) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -352,21 +367,24 @@ map262_touch15=||do
 	end}
 	mapFlagSet(437, true)
 end
-map262_touch16=||do
+
+map.touch[16]=||do
 	if mapFlagGet(437) then return end
 	setMapLayer{layer=1, x=11, y=17, w=1, h=2, data={240, 2}}
 	setMapLayer{layer=2, x=11, y=17, w=1, h=2, data={1, 242}}
 	refreshMapLayerChanges()
 	mapFlagSet(437, true)
 end
-map262_touch17=||do
+
+map.touch[17]=||do
 	if mapFlagGet(437) then return end
 	setMapLayer{layer=1, x=11, y=17, w=1, h=2, data={2, 2}}
 	setMapLayer{layer=2, x=11, y=17, w=1, h=2, data={202, 218}}
 	refreshMapLayerChanges()
 	mapFlagSet(437, true)
 end
-map262_touch18=||do
+
+map.touch[18]=||do
 	if mapFlagGet(437) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -389,7 +407,8 @@ map262_touch18=||do
 	end}
 	mapFlagSet(437, true)
 end
-map262_touch19=||do
+
+map.touch[19]=||do
 	if not mapFlagGet(432) or mapFlagGet(437) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -411,7 +430,8 @@ map262_touch19=||do
 	end}
 	mapFlagSet(437, true)
 end
-map262_touch20=||do
+
+map.touch[20]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 		objSetSpeed(objIndex, 3)
@@ -426,4 +446,4 @@ map262_touch20=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

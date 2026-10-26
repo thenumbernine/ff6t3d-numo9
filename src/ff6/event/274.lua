@@ -1,15 +1,19 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map274_ ----------------
 -- Magitek Research Facility: Esper Room
 
-map274_npc6 = assert(map264_npc6)
-map274_npc7 = assert(map264_npc6)
-map274_npc8 = assert(map264_npc6)
-map274_npc9 = assert(map264_npc6)
-map274_npc10 = assert(map264_npc6)
-map274_npc11 = assert(map264_npc6)
+local map264_npc6 = require 'ff6.event.264'.npc![6]
+map.npc[6] = map264_npc6
+map.npc[7] = map264_npc6
+map.npc[8] = map264_npc6
+map.npc[9] = map264_npc6
+map.npc[10] = map264_npc6
+map.npc[11] = map264_npc6
 
-map274_start=||do
+map.start=||do
 	changeMapPalette(14, 12)
 	objSetSolid(16, false)
 	objSetSolid(17, false)
@@ -70,7 +74,8 @@ map274_start=||do
 		until false
 	end}
 end
-map274_touch0=||do
+
+map.touch[0]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) or mapFlagGet(104) then return end
 	playSound(150)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -854,7 +859,8 @@ map274_touch0=||do
 		objSetDir(objIndex, 3)
 	end}
 end
-map274_touch1=||do
+
+map.touch[1]=||do
 	if not mapFlagGet(104) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
@@ -996,4 +1002,4 @@ map274_touch1=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

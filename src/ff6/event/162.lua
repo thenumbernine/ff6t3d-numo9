@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map162_ ----------------
 -- Mobliz: Relic Shop
 
-map162_touch1 = require 'ff6.event.24'.touch![1]
+map.touch[1] = require 'ff6.event.24'.touch![1]
 
-map162_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(164) then
 		--_0c508f::
 		setMap{mapIndex=158, dir=2, pos={0x0d, 0x0c}, useStartEvent=true}
@@ -15,7 +18,7 @@ map162_touch0=||do
 end
 
 -- also map163_start
-map162_start=||do
+map.start=||do
 	if not mapFlagGet(460) then
 		if not mapFlagGet(164) then
 			playSong(42)
@@ -31,9 +34,9 @@ map162_start=||do
 	end
 end
 
-map162_npc0=||do
+map.npc[0]=||do
 	openShopMenu(11)
 	_0c6928()
 end
 
-end	-- setfenv
+return map

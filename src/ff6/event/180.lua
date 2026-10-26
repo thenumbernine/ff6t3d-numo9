@@ -1,12 +1,17 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map180_ ----------------
 -- Mt. Zozo: Cyan's Cave
 
-map180_npc8 = require 'ff6.event.189'.npc![0]
+map.npc[8] = require 'ff6.event.189'.npc![0]
 
-map180_npc0=map180_npc1:=map180_npc2:=map180_npc3:=map180_npc4:=map180_npc5:=map180_npc6:= assert(map196_npc3)
 
-map180_touch0=||do
+local map196_npc3 = require 'ff6.event.196'.npc![3]
+map.npc[0]=map.npc[1]:=map.npc[2]:=map.npc[3]:=map.npc[4]:=map.npc[5]:=map.npc[6]:= map196_npc3
+
+map.touch[0]=||do
 	if mapFlagGet(210) then return end
 	mapFlagSet(460, true)
 	mapFlagSet(1666, true)
@@ -550,10 +555,12 @@ map180_touch0=||do
 	waitForFade()
 	setUserControl(true)
 end
-map180_npc7=||do
+
+map.npc[7]=||do
 	dialog("Dear Lola,\nI am writing to beg for your forgiveness. I am guilty of perpetuating a terrible lie…[CLEAR]I have only now realized the error of my ways. I hope I can correct a great wrong.[CLEAR]Your boyfriend, who you thought was in Mobliz, passed away some time ago. I have been writing in his stead…[CLEAR]We humans tend to allow the past to destroy our lives.\nI implore you not to let this happen.[CLEAR]It is time to look forward, to rediscover love, and embrace the beauty of life.[CLEAR]You have so much of life left to live.\n[TAB 12][CYAN][END]", {hideBG=true,bottomOfScreen=true})
 end
-map180_npc9=||do
+
+map.npc[9]=||do
 	if not mapFlagGet(663) then
 		dialog"Locked!"
 		return
@@ -645,4 +652,4 @@ map180_npc9=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

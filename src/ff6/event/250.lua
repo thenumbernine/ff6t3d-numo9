@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map250_ ----------------
 -- Vector Indoors & Banquet
 
--- only called by map250_npc7, map250_npc8
+-- only called by map.npc[7], map.npc[8]
 local _0c83de=||do
-	if mapFlagGet(316) then return map250_npc3() end
+	if mapFlagGet(316) then return map.npc[3]() end
 	dialog"Dinner preparations underway.\nOne moment, please."
 end -- return
 
@@ -599,7 +602,7 @@ timerAddrs[0x0c8a96]=||do
 	)
 end
 
-map250_touch4=map250_touch5:=map250_touch6:=map250_touch7:=||do
+map.touch[4]=map.touch[5]:=map.touch[6]:=map.touch[7]:=||do
 	if not mapFlagGet(436) or mapFlagGet(437) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objJump(objIndex)
@@ -616,7 +619,7 @@ map250_touch4=map250_touch5:=map250_touch6:=map250_touch7:=||do
 	mapFlagSet(437, true)
 end
 
-map250_start=||do
+map.start=||do
 	if not mapFlagGet(314) or mapFlagGet(315) then return end
 	if mapFlagGet(438) then return end
 	objScript{objIndex=20, cb=|objIndex|do
@@ -631,20 +634,22 @@ map250_start=||do
 	mapFlagSet(315, true)
 	mapFlagSet(1581, false)
 end
-map250_npc4=map250_npc11:=map250_npc12:=||do
+
+map.npc[4]=map.npc[11]:=map.npc[12]:=||do
 	dialog"Emperor Gestahl waits inside."
 end
 
-map250_npc7=||do
+map.npc[7]=||do
 	if mapFlagGet(124) then return _0c83de() end
 	dialog"The power of the Espers…\nPhenomenal…"
 end
-map250_npc8=||do
+
+map.npc[8]=||do
 	if mapFlagGet(124) then return _0c83de() end
 	dialog"Peace at last…"
 end
 
-map250_touch3=||do
+map.touch[3]=||do
 	if mapFlagGet(156) then return end
 	if mapFlagGet(157) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -764,7 +769,7 @@ map250_touch3=||do
 	end
 end
 
-map250_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(436) or not mapFlagGet(432) or mapFlagGet(124) then return end
 	PartySetNotSolid()
 	objSetSolid(22, false)
@@ -963,7 +968,7 @@ map250_touch0=||do
 	setUserControl(true)
 end
 
-map250_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(316) or mapFlagGet(496) then return end
 	objSetSolid(23, false)
 	objScript{objIndex=23, block=true, cb=|objIndex|do
@@ -990,7 +995,8 @@ map250_touch1=||do
 	objSetSolid(23, true)
 	mapFlagSet(496, true)
 end
-map250_touch2=||do
+
+map.touch[2]=||do
 	if mapFlagGet(316) or mapFlagGet(497) then return end
 	objSetSolid(24, false)
 	objScript{objIndex=24, block=true, cb=|objIndex|do
@@ -1017,39 +1023,43 @@ map250_touch2=||do
 	objSetSolid(24, true)
 	mapFlagSet(497, true)
 end
-map250_npc0=||do
+
+map.npc[0]=||do
 	dialog"The Espers that emerged from the gate are terrifying the Empire!"
 	if mapFlagGet(535) or not mapFlagGet(124) or mapFlagGet(316) then return end
 	_0c88bf()
 	mapFlagSet(535, true)
 end
-map250_npc1=||do
+
+map.npc[1]=||do
 	dialog"We've lost our will to fight."
 	if mapFlagGet(536) or not mapFlagGet(124) or mapFlagGet(316) then return end
 	_0c88bf()
 	mapFlagSet(536, true)
 end
-map250_npc2=||do
+
+map.npc[2]=||do
 	dialog"Kefka's been imprisoned for unspeakable war crimes.\nHe's on his last legs…"
 	if mapFlagGet(537) or not mapFlagGet(124) or mapFlagGet(316) then return end
 	_0c88bf()
 	mapFlagSet(537, true)
 end
-map250_npc3=||do
+
+map.npc[3]=||do
 	dialog"The war's over…"
 	if mapFlagGet(538) or not mapFlagGet(124) or mapFlagGet(316) then return end
 	_0c88bf()
 	mapFlagSet(538, true)
 end
 
-map250_npc9=||do
+map.npc[9]=||do
 	dialog"Kefka! Using poison…\nhow low can you get?!\nI've always hated you!"
 	if mapFlagGet(543) or not mapFlagGet(124) or mapFlagGet(316) then return end
 	_0c88bf()
 	mapFlagSet(543, true)
 end
 
-map250_npc14=||do
+map.npc[14]=||do
 	dialog"I oppose peace!"
 	if mapFlagGet(550) then return end
 	eventBattle{eventBattleOptionsIndex=27, background=63}
@@ -1077,13 +1087,14 @@ map250_npc14=||do
 	mapFlagSet(550, true)
 end
 
-map250_npc15=||do
+map.npc[15]=||do
 	dialog"The Empire'll never die!"
 	if mapFlagGet(551) then return end
 	_0c88bf()
 	mapFlagSet(551, true)
 end
-map250_npc16=||do
+
+map.npc[16]=||do
 	dialog"You deserve a thrashing!"
 	if mapFlagGet(552) then return end
 	eventBattle{eventBattleOptionsIndex=27, background=63}
@@ -1110,20 +1121,22 @@ map250_npc16=||do
 	_0c88bf()
 	mapFlagSet(552, true)
 end
-map250_npc17=||do
+
+map.npc[17]=||do
 	dialog"Espers…\nWho'd have dreamed they were that powerful…"
 	if mapFlagGet(553) then return end
 	_0c88bf()
 	mapFlagSet(553, true)
 end
-map250_npc18=||do
+
+map.npc[18]=||do
 	dialog"We'll never knuckle under…"
 	if mapFlagGet(554) then return end
 	_0c88bf()
 	mapFlagSet(554, true)
 end
 
-map250_touch8=||do
+map.touch[8]=||do
 	if not mapFlagGet(125) or mapFlagGet(568) then return end
 	setCharSwitchFlags(0xe1)
 	if mapFlagGet(427) then
@@ -1178,17 +1191,18 @@ map250_touch8=||do
 	}
 end
 
-map250_npc19=||do
+map.npc[19]=||do
 	dialog"[EDGAR]: Albrook's a port to the south of the Empire.\nA Magitek Armor hauling ship plies the waters between……[CLEAR]……there and Crescent Island…\nWe'll penetrate the Imperial base. You deal with the Espers!"
 	deleteObj(4)
 	sortObjects()
 	objSetVisible(4, false)
 end
-map250_npc20=||do
+
+map.npc[20]=||do
 	dialog"[CYAN]: Never will I be able to forgive Kefka…"
 	deleteObj(2)
 	sortObjects()
 	objSetVisible(2, false)
 end
 
-end	-- setfenv
+return map

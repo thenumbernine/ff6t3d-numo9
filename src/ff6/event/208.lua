@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map208_ ----------------
 -- Jidoor: Chadarnook's Room
 
-map208_start=||do
+map.start=||do
 	if not mapFlagGet(595) then
 		playSong(55)
 		objScript{objIndex=19, cb=|objIndex|do
@@ -27,7 +30,8 @@ map208_start=||do
 	_0b2caa()
 	_0b2dfa()
 end
-map208_touch1=||do
+
+map.touch[1]=||do
 	if not mapFlagGet(595) or mapFlagGet(576) then return end
 	dialog("[RELM]: The stone.!\nWon't you take the stone?!", {bottomOfScreen=true})
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -35,7 +39,8 @@ map208_touch1=||do
 		objMove(objIndex, 0, 1)
 	end}
 end
-map208_npc4=||do
+
+map.npc[4]=||do
 	if not mapFlagGet(432) then return end
 	if mapFlagGet(595) then
 		if not mapFlagGet(576) then
@@ -167,7 +172,8 @@ map208_npc4=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	mapFlagSet(595, true)
 end
-map208_touch0=||do
+
+map.touch[0]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	if not mapFlagGet(595) then return end
 	if mapFlagGet(576) then return end
@@ -209,4 +215,4 @@ map208_touch0=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 end
 
-end	-- setfenv
+return map

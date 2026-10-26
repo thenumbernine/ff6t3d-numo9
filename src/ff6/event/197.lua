@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map197_ ----------------
 -- Kohlingen: Rachel's House
 
--- used by map197_touch0 only
+-- used by map.touch[0] only
 local _0c6ce4=||do
 	setMapLayer{layer=1, x=4, y=17, w=1, h=1, data={162}, refresh=true}
 	setMapLayer{layer=1, x=6, y=16, w=3, h=3, data={66, 67, 68, 71, 5, 193, 162, 21, 121}, refresh=true}
@@ -11,12 +14,12 @@ local _0c6ce4=||do
 	setMapLayer{layer=2, x=6, y=15, w=2, h=1, data={39, 40}, refresh=true}
 end
 
-map197_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=189, dir=2, pos={0x04, 0x09}, useStartEvent=true}
 end
 
-map197_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(164) then return end
 	if mapFlagGet(77) then return end
 	setCharSwitchFlags(0xde)
@@ -442,8 +445,10 @@ map197_touch0=||do
 	playSong(0)
 end
 
-map197_npc2 = assert(map195_npc2)
-map197_npc3 = assert(map195_npc3)
-map197_start = assert(map194_start)
+local map195_npc2 = require 'ff6.event.196'.npc![2]
+map.npc[2] = map195_npc2
+map.npc[3] = map195_npc3
 
-end	-- setfenv
+map.start = require 'ff6.event.194'!.start
+
+return map

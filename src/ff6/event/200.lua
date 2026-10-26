@@ -1,14 +1,17 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map200_ ----------------
 -- Jidoor: Auction House
 
--- only called by map200_npc11
+-- only called by map.npc[11]
 local _0b4eb1=||do
 	playSound(29)
 	setMapLayer{layer=1, x=17, y=15, w=1, h=1, data={19}, refresh=true}
 end
 
--- only called by map200_npc11
+-- only called by map.npc[11]
 local _0b4eba=||do
 	playSound(166)
 	setMapLayer{layer=1, x=17, y=15, w=1, h=1, data={18}, refresh=true}
@@ -153,7 +156,7 @@ end
 -- _0b5af1 -> _0b5b2c -> _0b52fe -> ... loop
 local _0b5af1
 
--- called by _0b5b2c & _0b5407 (map200_npc11)
+-- called by _0b5b2c & _0b5407 (map.npc[11])
 local _0b52fe=||do
 	dialog"\n    Not enough money…"
 	if not mapFlagGet(374) then
@@ -161,7 +164,7 @@ local _0b52fe=||do
 	end
 end
 
--- called from _0b5ac5 and _0b5af1 (map200_npc11)
+-- called from _0b5ac5 and _0b5af1 (map.npc[11])
 local _0b5b2c=||do
 	sleep(1)
 	sleep(1/2)
@@ -222,7 +225,7 @@ local _0b5b2c=||do
 	dialog"Well, that's all for today!\nCome back again real soon!"
 end
 
--- only called by map200_npc11
+-- only called by map.npc[11]
 -- declared 'local' above
 _0b5af1=||do
 	sleep(6/4)
@@ -431,7 +434,7 @@ local _0b54c9=||do
 	)
 end
 
--- only called by _0b5312 (map200_npc11)
+-- only called by _0b5312 (map.npc[11])
 local _0b5460=||do
 	objScript{objIndex=20, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
@@ -630,7 +633,7 @@ local _0b53a0=||do
 	)
 end
 
--- only called by _0b5197 (map200_npc11)
+-- only called by _0b5197 (map.npc[11])
 local _0b5312=||do
 	if not mapFlagGet(107) or mapFlagGet(364) or math.random() < .5 then
 		return _0b5460()
@@ -749,7 +752,7 @@ local _0b5201=||do
 	)
 end
 
--- only called by _0b501d (map200_npc11)
+-- only called by _0b501d (map.npc[11])
 local _0b5197=||do
 	if not mapFlagGet(107) or mapFlagGet(365) or math.random() < .5 then
 		return _0b5312()
@@ -983,7 +986,7 @@ local _0b50b2=||do
 	end}
 end
 
--- only called by _0b4ecc (map200_npc11)
+-- only called by _0b4ecc (map.npc[11])
 local _0b501d=||do
 	if math.random() < .5 then return _0b5197() end
 	objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -1351,7 +1354,7 @@ local _0b5d49=||do
 	)
 end
 
--- only called by _0b5b85 (map200_npc11)
+-- only called by _0b5b85 (map.npc[11])
 local _0b5cad=||do
 	objScript{objIndex=20, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
@@ -1457,7 +1460,7 @@ local _0b5cad=||do
 	)
 end
 
--- only called by _0b5b85 (map200_npc11)
+-- only called by _0b5b85 (map.npc[11])
 local _0b5c1d=||do
 	sleep(6/4)
 	objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -1595,7 +1598,7 @@ local _0b5be5=||do
 	)
 end
 
--- only called by _0b5a39 (map200_npc11)
+-- only called by _0b5a39 (map.npc[11])
 local _0b5b85=||do
 	if mapFlagGet(605) or math.random() < .5 then
 		return _0b5cad()
@@ -1656,7 +1659,7 @@ local _0b5b85=||do
 	)
 end
 
--- called from _0b5a39 (map200_npc11)
+-- called from _0b5a39 (map.npc[11])
 local _0b5ac5=||do
 	sleep(1/2)
 	objScript{objIndex=22, cb=|objIndex|do
@@ -1686,7 +1689,7 @@ local _0b5ac5=||do
 	)
 end
 
--- only called by _0b58fa (map200_npc11)
+-- only called by _0b58fa (map.npc[11])
 local _0b5a39=||do
 	if mapFlagGet(364) or math.random() < .5 then
 		return _0b5b85()
@@ -1921,7 +1924,7 @@ local _0b5964=||do
 	)
 end
 
--- only called by _0b570c (map200_npc11)
+-- only called by _0b570c (map.npc[11])
 local _0b58fa=||do
 	if not mapFlagGet(107) or mapFlagGet(365) or math.random() < .5 then
 		return _0b5a39()
@@ -2277,7 +2280,7 @@ local _0b5766=||do
 	)
 end
 
--- called by _0b55b0 (map200_npc11)
+-- called by _0b55b0 (map.npc[11])
 local _0b570c=||do
 	if math.random() < .5 then
 		return _0b58fa()
@@ -2503,7 +2506,7 @@ local _0b5623=||do
 	)
 end
 
--- called by _0b4ecc (by map200_npc11)
+-- called by _0b4ecc (by map.npc[11])
 local _0b55b0=||do
 	if math.random() < .5 or mapFlagGet(597) then
 		return _0b570c()
@@ -2732,7 +2735,7 @@ local _0b4f3f=||do
 	)
 end
 
--- called by map200_npc11
+-- called by map.npc[11]
 local _0b4ecc=||do
 	if mapFlagGet(164) then
 		return _0b55b0()
@@ -2807,11 +2810,11 @@ local _0b4ecc=||do
 	)
 end
 
-map200_npc0=||do
+map.npc[0]=||do
 	dialog"Hey…you're not from around here!\nYou look…ah…dorky!"
 end
 
-map200_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(164) then
 		dialog"Every once in a while something very rare is sold here…"
 	else
@@ -2819,7 +2822,7 @@ map200_npc1=||do
 	end
 end
 
-map200_npc2=||do
+map.npc[2]=||do
 	if not mapFlagGet(164) then
 		dialog"You like art?\nNo?! Philistines!"
 	elseif not mapFlagGet(496) then
@@ -2828,16 +2831,16 @@ map200_npc2=||do
 		dialog"Didn't get anything today, eh?!"
 	end
 end
-map200_npc3=||do
+map.npc[3]=||do
 	dialog"You can get some priceless things at this auction. Whether you can appreciate them or not, who knows!"
 end
 
-map200_start=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 	_0b441d()
 end
 
-map200_npc6=||do
+map.npc[6]=||do
 	if mapFlagGet(496) then
 		dialog"Arrrgh!\nI HATE it when that happens!"
 	else
@@ -2845,11 +2848,11 @@ map200_npc6=||do
 	end
 end
 
-map200_npc5=||do
+map.npc[5]=||do
 	dialog"First time I've been here.\nThis ain't the kinda place a poor person usually comes!"
 end
 
-map200_npc11=||do
+map.npc[11]=||do
 	if mapFlagGet(496) or not mapFlagGet(107) then
 		--_0b5ec5
 		dialog"Today's auction is over."
@@ -2913,7 +2916,7 @@ map200_npc11=||do
 	)
 end
 
-map200_npc9=||do
+map.npc[9]=||do
 	objScript{objIndex=25, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 		sleep(2/15)
@@ -2922,7 +2925,7 @@ map200_npc9=||do
 	dialog"Oh, how could I refuse those cute little eyes?! Ho, ho, ho…"
 end
 
-map200_npc10=||do
+map.npc[10]=||do
 	objScript{objIndex=26, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}
@@ -2940,4 +2943,4 @@ map200_npc10=||do
 	end}
 end
 
-end	-- setfenv
+return map

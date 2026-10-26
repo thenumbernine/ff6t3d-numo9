@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map231_ ----------------
 -- Opera House: Theater (WoR)
 
@@ -8,31 +11,33 @@ timerAddrs[0x0aba09]=||do
 	return _0aba0b()
 end
 
-map231_npc24 = assert(map219_npc8)
-map231_npc23 = assert(_0aae11)
+-- "You okay Maduin?" again...
+map.npc[24] = require 'ff6.event.219'.npc![8]
+
+map.npc[23] = assert(_0aae11)
 
 -- also map233_npc7, map234_npc7
-map231_npc7=||do
+map.npc[7]=||do
 	dialog"[EDGAR]: Go right ahead."
 end
 
 -- also map233_npc8, map234_npc8
-map231_npc8=||do
+map.npc[8]=||do
 	dialog"[SABIN]: Uh?\nWhy's everyone singing?"
 end
 
 -- also map233_npc9, map234_npc9
-map231_npc9=||do
+map.npc[9]=||do
 	dialog"[CYAN]: Going somewhere?\nI'm going to relax!"
 end
 
 -- also map233_npc10, map234_npc10
-map231_npc10=||do
+map.npc[10]=||do
 	dialog"[GAU]: Pretty song!"
 end
 
 -- also map233_npc17, map234_npc0
-map231_npc17=||do
+map.npc[17]=||do
 	if not mapFlagGet(88) or mapFlagGet(272) then
 		if not mapFlagGet(86) then
 			dialog"[LOCKE]: I'm going to the dressing room."
@@ -497,7 +502,7 @@ map231_npc17=||do
 end
 
 -- also map233_start
-map231_start=||do
+map.start=||do
 	spcInterrupt(0xff1081)
 	_0ad0c2()
 	_0ad2ec()
@@ -614,4 +619,4 @@ map231_start=||do
 	objScript{objIndex=32, cb=_0af0b5}
 end
 
-end	-- setfenv
+return map

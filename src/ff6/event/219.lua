@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map219_ ----------------
 -- Esper World: Interior
 
-map219_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(279) then
 		--_0a9dcb
 		dialog"Madonna took [TERRA] to the gate!"
@@ -61,7 +64,7 @@ map219_npc2=||do
 	end
 end
 
-map219_npc3=||do
+map.npc[3]=||do
 	if mapFlagGet(111) then
 		--_0a9de3
 		_0acaff()
@@ -132,7 +135,7 @@ map219_npc3=||do
 	end
 end
 
-map219_npc4=||do
+map.npc[4]=||do
 	if mapFlagGet(279) then
 		dialog"Madonna took [TERRA] to the gate!"
 	elseif mapFlagGet(111) then
@@ -144,7 +147,7 @@ map219_npc4=||do
 	end
 end
 
-map219_npc6=||do
+map.npc[6]=||do
 	if mapFlagGet(108) then
 		dialog"Everyone here's feeling uneasy."
 	else
@@ -152,7 +155,7 @@ map219_npc6=||do
 	end
 end
 
-map219_npc7=||do
+map.npc[7]=||do
 	if mapFlagGet(108) then
 		dialog"The link between worlds has surely weakened over the past 1000 years."
 	else
@@ -161,7 +164,7 @@ map219_npc7=||do
 end
 
 -- also map231_npc24, map233_npc24, map235_npc14
-map219_npc8=||do
+map.npc[8]=||do
 	if mapFlagGet(108) then
 		dialog"Do you even know what you've done?"
 	else
@@ -169,7 +172,7 @@ map219_npc8=||do
 	end
 end
 
-map219_npc0=||do
+map.npc[0]=||do
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 		sleep(1/15)
@@ -246,10 +249,10 @@ map219_npc0=||do
 	waitForFade()
 end
 
-map219_npc1=||do
+map.npc[1]=||do
 	dialog"MADONNA: [TERRA]'s all right."
 end
 
---map219_start=||do end
+--map.start=Return
 
-end	-- setfenv
+return map

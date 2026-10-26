@@ -1,27 +1,30 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map195_ ----------------
 -- Kohlingen: Crazy Man's House
 
-map195_npc14=||do
+map.npc[14]=||do
 	dialog"Have you heard of something called the Exp. Egg?\nHuh? Have ya?[CLEAR]Long ago it was buried in a tomb to the west."
 end
 
-map195_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=189, dir=2, pos={0x1a, 0x09}, useStartEvent=true}
 end
-map195_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=189, dir=2, pos={0x1a, 0x03}, useStartEvent=true}
 end
 
-map195_start=||do
+map.start=||do
 	objScript{objIndex=19, cb=|objIndex|do
 		objAction(objIndex, 45, false)
 	end}
 end
 
-map195_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(215) then return end
 	if not mapFlagGet(435) or mapFlagGet(437) then return end
 	objScript{objIndex=18, block=true, cb=|objIndex|do
@@ -64,7 +67,7 @@ map195_touch2=||do
 end
 
 -- also map197_npc2
-map195_npc2=||do
+map.npc[2]=||do
 	if not mapFlagGet(164) then
 		dialog"Are we through here?\nAll done? Finished?\nMwa, ha, ha!"
 		return
@@ -79,7 +82,7 @@ map195_npc2=||do
 	dialog"Are we through here?\nAll done? Finished?\nMwa, ha, ha!"
 end
 
--- only called by map195_npc3=map197_npc3
+-- only called by map.npc[3]=map197_npc3
 local _0c6e5c=||do
 	PartySetNotSolid()
 	objScript{objIndex=50, block=true, cb=|objIndex|do
@@ -203,7 +206,7 @@ local _0c6e5c=||do
 end
 
 -- also called by map197_npc3
-map195_npc3=||do
+map.npc[3]=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(417) then return end
 	sleep(1/2)
@@ -314,4 +317,4 @@ map195_npc3=||do
 	if not mapFlagGet(559) then return _0c6e5c() end
 end
 
-end	-- setfenv
+return map

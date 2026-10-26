@@ -896,6 +896,6 @@ map.start=||do
 	end
 end
 
-map.npc[4] = assert(map157_npc16)
+map.npc[4] = require 'ff6.event.common'!.DogBark2
 
 return map

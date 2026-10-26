@@ -57,8 +57,8 @@ require 'ff6.event.narshe'(env)
 
 -- Vector (intro cutscene & flashback):
 require 'ff6.event.vector'(env)
-require 'ff6.event.244'(env)	-- Vector: Upper Castle Exterior
-require 'ff6.event.250'(env)	-- Vector: Castle Interior
+--require 'ff6.event.244'(env)	-- Vector: Upper Castle Exterior
+--require 'ff6.event.250'(env)	-- Vector: Castle Interior
 
 -- World Map, Narshe to Figaro Castle:
 --require 'ff6.event.0'(env)		-- World of Balance
@@ -155,7 +155,7 @@ require 'ff6.event.imperial-camp'(env)	-- needs to be before 117, 121, 285
 --require 'ff6.event.121'(env)	-- Doma Castle: Exterior (Poisoning)
 --require 'ff6.event.123'(env)	-- Doma Castle: Interior
 --require 'ff6.event.124'(env)	-- Doma Castle: Cyan's Room
-require 'ff6.event.285'(env)	-- Doma Castle: Exterior (WoB)
+--require 'ff6.event.285'(env)	-- Doma Castle: Exterior (WoB)
 
 -- (no scripts) require 'ff6.event.132'(env)	-- Phantom Forest: Main Area
 --require 'ff6.event.133'(env)	-- Phantom Forest: Recovery Spring
@@ -179,58 +179,58 @@ require 'ff6.event.phantom-train'(env)
 --require 'ff6.event.137'(env)	-- Phantom Train: Platform (After Train Leaves)
 
 -- (no scripts) require 'ff6.event.166'(env)	-- Baren Falls: Entrance
-require 'ff6.event.155'(env)	-- Baren Falls: Interior
-require 'ff6.event.156'(env)	-- Baren Falls: Exterior
+--require 'ff6.event.155'(env)	-- Baren Falls: Interior
+--require 'ff6.event.156'(env)	-- Baren Falls: Exterior
 -- (no scripts) require 'ff6.event.159'(env)	-- Baren Falls: Riverbank
 
 -- Mobliz
-require 'ff6.event.157'(env)	-- Mobliz: Exterior (WoB)
-require 'ff6.event.160'(env)	-- Mobliz: Inn
-require 'ff6.event.161'(env)	-- Mobliz: Arsenal
-require 'ff6.event.162'(env)	-- Mobliz: Relic Shop
-require 'ff6.event.163'(env)	-- Mobliz: Mail House
-require 'ff6.event.164'(env)	-- Mobliz: Item Shop
-require 'ff6.event.165'(env)	-- Mobliz: Other Rooms
+--require 'ff6.event.157'(env)	-- Mobliz: Exterior (WoB)
+--require 'ff6.event.160'(env)	-- Mobliz: Inn
+--require 'ff6.event.161'(env)	-- Mobliz: Arsenal
+--require 'ff6.event.162'(env)	-- Mobliz: Relic Shop
+--require 'ff6.event.163'(env)	-- Mobliz: Mail House
+--require 'ff6.event.164'(env)	-- Mobliz: Item Shop
+--require 'ff6.event.165'(env)	-- Mobliz: Other Rooms
 
 -- Crescent Mountain
 require 'ff6.event.crescent-mountain'(env)
-require 'ff6.event.167'(env)	-- Crescent Mountain: Interior
-require 'ff6.event.168'(env)	-- Crescent Mountain: Exterior
+--require 'ff6.event.167'(env)	-- Crescent Mountain: Interior
+--require 'ff6.event.168'(env)	-- Crescent Mountain: Exterior
 
-require 'ff6.event.169'(env)	-- Nikeah: Exterior
-require 'ff6.event.171'(env)	-- Nikeah: Inn
-require 'ff6.event.172'(env)	-- Nikeah: Cafe
-require 'ff6.event.173'(env)	-- Nikeah: Chocobo Stable
-require 'ff6.event.187'(env)	-- Nikeah: Docks
+--require 'ff6.event.169'(env)	-- Nikeah: Exterior
+--require 'ff6.event.171'(env)	-- Nikeah: Inn
+--require 'ff6.event.172'(env)	-- Nikeah: Cafe
+--require 'ff6.event.173'(env)	-- Nikeah: Chocobo Stable
+--require 'ff6.event.187'(env)	-- Nikeah: Docks
 
 -- (no scripts) require 'ff6.event.2'(env)	-- Serpent Trench
-require 'ff6.event.175'(env)	-- Serpent Trench: Caves
+--require 'ff6.event.175'(env)	-- Serpent Trench: Caves
 --require 'ff6.event.47'(env)		-- South Figaro: Exterior (Sneaking Out)
 
 require 'ff6.event.kohlingen'(env)
-require 'ff6.event.188'(env)	-- Kohlingen: Exterior (WoB)
-require 'ff6.event.191'(env)	-- Kohlingen: Inn
-require 'ff6.event.194'(env)	-- Kohlingen: General Store
-require 'ff6.event.195'(env)	-- Kohlingen: Crazy Man's House
-require 'ff6.event.197'(env)	-- Kohlingen: Rachel's House
-require 'ff6.event.192'(env)	-- Kohlingen (Unused) ... but it has scripts ...
-require 'ff6.event.193'(env)	-- Kohlingen (Unused) ... but it has scripts ...
+--require 'ff6.event.188'(env)	-- Kohlingen: Exterior (WoB)
+--require 'ff6.event.191'(env)	-- Kohlingen: Inn
+--require 'ff6.event.194'(env)	-- Kohlingen: General Store
+--require 'ff6.event.195'(env)	-- Kohlingen: Crazy Man's House
+--require 'ff6.event.197'(env)	-- Kohlingen: Rachel's House
+--require 'ff6.event.192'(env)	-- Kohlingen (Unused) ... but it has scripts ...
+--require 'ff6.event.193'(env)	-- Kohlingen (Unused) ... but it has scripts ...
 
 -- dragon's neck
 -- (no scripts) require 'ff6.event.185'(env)	-- Colosseum Guy's House: Exterior
-require 'ff6.event.186'(env)	-- Colosseum Guy's House: Interior
+--require 'ff6.event.186'(env)	-- Colosseum Guy's House: Interior
 
 -- jidoor
 require 'ff6.event.jidoor'(env)
-require 'ff6.event.198'(env)	-- Jidoor: Exterior
-require 'ff6.event.200'(env)	-- Jidoor: Auction House
-require 'ff6.event.201'(env)	-- Jidoor: Item Shop
-require 'ff6.event.202'(env)	-- Jidoor: Relic Shop
-require 'ff6.event.203'(env)	-- Jidoor: Armor Shop
-require 'ff6.event.204'(env)	-- Jidoor: Weapon Shop
-require 'ff6.event.205'(env)	-- Jidoor: Chocobo Stable
-require 'ff6.event.206'(env)	-- Jidoor: Inn
-require 'ff6.event.209'(env)	-- Jidoor: Owzer's House
+--require 'ff6.event.198'(env)	-- Jidoor: Exterior
+--require 'ff6.event.200'(env)	-- Jidoor: Auction House
+--require 'ff6.event.201'(env)	-- Jidoor: Item Shop
+--require 'ff6.event.202'(env)	-- Jidoor: Relic Shop
+--require 'ff6.event.203'(env)	-- Jidoor: Armor Shop
+--require 'ff6.event.204'(env)	-- Jidoor: Weapon Shop
+--require 'ff6.event.205'(env)	-- Jidoor: Chocobo Stable
+--require 'ff6.event.206'(env)	-- Jidoor: Inn
+--require 'ff6.event.209'(env)	-- Jidoor: Owzer's House
 
 
 -- maybe this goes further down ...
@@ -239,9 +239,9 @@ require 'ff6.event.airship'(env)	-- place before map 3, 6
 --require 'ff6.event.3'(env)		-- Empty
 
 -- zozo
-require 'ff6.event.221'(env)	-- Zozo: Exterior
-require 'ff6.event.225'(env)	-- Zozo: Interior
-require 'ff6.event.226'(env)	-- Zozo: Ramuh's Room
+--require 'ff6.event.221'(env)	-- Zozo: Exterior
+--require 'ff6.event.225'(env)	-- Zozo: Interior
+--require 'ff6.event.226'(env)	-- Zozo: Ramuh's Room
 
 -- zozo ramuh 226, cave of sealed gate 391, esper cave, some from thamasa 341
 -- maybe i'll put "Esper World" scripts here too?
@@ -251,21 +251,21 @@ require 'ff6.event.esper-wob'(env)
 require 'ff6.event.391'(env)	-- Cave to the Sealed Gate: Gate
 
 -- esper world
-require 'ff6.event.217'(env)	-- Esper World: Exterior
-require 'ff6.event.219'(env)	-- Esper World: Interior
-require 'ff6.event.218'(env)	-- Esper World: Cave to Exit
+--require 'ff6.event.217'(env)	-- Esper World: Exterior
+--require 'ff6.event.219'(env)	-- Esper World: Interior
+--require 'ff6.event.218'(env)	-- Esper World: Cave to Exit
 -- (no scripts) require 'ff6.event.216'(env)	-- Esper World: Doors Closing
 
 -- opera house
 require 'ff6.event.opera-house'(env)
-require 'ff6.event.231'(env)	-- Opera House: Theater (WoR)
-require 'ff6.event.232'(env)	-- Opera House: Backstage (Before Opera)
-require 'ff6.event.233'(env)	-- Opera House: Stage (Fight Scene)
-require 'ff6.event.234'(env)	-- Opera House: Stage (Intro)
-require 'ff6.event.235'(env)	-- Opera House: Stage (Catwalk)
-require 'ff6.event.236'(env)	-- Opera House: Castle
-require 'ff6.event.237'(env)	-- Opera House: Lobby
-require 'ff6.event.238'(env)	-- Opera House: Backstage (During Opera)
+--require 'ff6.event.231'(env)	-- Opera House: Theater (WoR)
+--require 'ff6.event.232'(env)	-- Opera House: Backstage (Before Opera)
+--require 'ff6.event.233'(env)	-- Opera House: Stage (Fight Scene)
+--require 'ff6.event.234'(env)	-- Opera House: Stage (Intro)
+--require 'ff6.event.235'(env)	-- Opera House: Stage (Catwalk)
+--require 'ff6.event.236'(env)	-- Opera House: Castle
+--require 'ff6.event.237'(env)	-- Opera House: Lobby
+--require 'ff6.event.238'(env)	-- Opera House: Backstage (During Opera)
 -- (no scripts) require 'ff6.event.239'(env)	-- Opera House: Stage (Lights Out)
 
 -- blackjack
@@ -276,18 +276,18 @@ require 'ff6.event.238'(env)	-- Opera House: Backstage (During Opera)
 -- (no scripts) require 'ff6.event.13'(env)		-- Blackjack: Exterior (Breaking Apart)
 
 -- vector
-require 'ff6.event.240'(env)	-- Vector: Town Exterior (After Train Ride)
+--require 'ff6.event.240'(env)	-- Vector: Town Exterior (After Train Ride)
 -- (no scripts) require 'ff6.event.241'(env)	-- Vector: Upper Castle Exterior (Cranes)
-require 'ff6.event.242'(env)	-- Vector: Town Exterior
-require 'ff6.event.243'(env)	-- Vector: Lower Castle Exterior
-require 'ff6.event.245'(env)	-- Vector: Inn
-require 'ff6.event.246'(env)	-- Vector: Weapon Shop
-require 'ff6.event.247'(env)	-- Vector: Cafe
-require 'ff6.event.248'(env)	-- Vector: Armor Shop
-require 'ff6.event.249'(env)	-- Vector: Tiny House
-require 'ff6.event.253'(env)	-- Vector: Town Exterior (On Fire)
-require 'ff6.event.251'(env)	-- Vector: Castle Dining Room
-require 'ff6.event.252'(env)	-- Vector: Castle Barracks
+--require 'ff6.event.242'(env)	-- Vector: Town Exterior
+--require 'ff6.event.243'(env)	-- Vector: Lower Castle Exterior
+--require 'ff6.event.245'(env)	-- Vector: Inn
+--require 'ff6.event.246'(env)	-- Vector: Weapon Shop
+--require 'ff6.event.247'(env)	-- Vector: Cafe
+--require 'ff6.event.248'(env)	-- Vector: Armor Shop
+--require 'ff6.event.249'(env)	-- Vector: Tiny House
+--require 'ff6.event.253'(env)	-- Vector: Town Exterior (On Fire)
+--require 'ff6.event.251'(env)	-- Vector: Castle Dining Room
+--require 'ff6.event.252'(env)	-- Vector: Castle Barracks
 
 -- imperial base
 require 'ff6.event.377'(env)	-- Imperial Base: Exterior
@@ -304,11 +304,11 @@ require 'ff6.event.330'(env)	-- Albrook: Cafe/Relic Shop
 require 'ff6.event.332'(env)	-- Albrook: Docks
 
 -- maranda
-require 'ff6.event.196'(env)	-- Maranda: Lola's House
-require 'ff6.event.284'(env)	-- Maranda: Exterior
-require 'ff6.event.288'(env)	-- Maranda: Inn
-require 'ff6.event.289'(env)	-- Maranda: Weapon Shop
-require 'ff6.event.290'(env)	-- Maranda: Armor Shop
+--require 'ff6.event.196'(env)	-- Maranda: Lola's House
+--require 'ff6.event.284'(env)	-- Maranda: Exterior
+--require 'ff6.event.288'(env)	-- Maranda: Inn
+--require 'ff6.event.289'(env)	-- Maranda: Weapon Shop
+--require 'ff6.event.290'(env)	-- Maranda: Armor Shop
 
 -- tzen
 require 'ff6.event.306'(env)	-- Tzen: Exterior (WoB)
@@ -320,17 +320,17 @@ require 'ff6.event.311'(env)	-- Tzen: Collapsing House
 require 'ff6.event.312'(env)	-- Tzen: Relic Shop
 
 -- magitek factory
-require 'ff6.event.262'(env)	-- Magitek Factory: Upper Room
-require 'ff6.event.263'(env)	-- Magitek Factory: Lower Room
-require 'ff6.event.264'(env)	-- Magitek Factory: Garbage Room
+--require 'ff6.event.262'(env)	-- Magitek Factory: Upper Room
+--require 'ff6.event.263'(env)	-- Magitek Factory: Lower Room
+--require 'ff6.event.264'(env)	-- Magitek Factory: Garbage Room
 -- (no scripts) require 'ff6.event.265'(env)	-- Magitek Factory (Unused)
 -- (no scripts) require 'ff6.event.266'(env)	-- Magitek Research Facility: Elevator
 -- (no scripts) require 'ff6.event.269'(env)	-- Magitek Research Facility: Stairway
-require 'ff6.event.270'(env)	-- Magitek Factory: Save Point
+--require 'ff6.event.270'(env)	-- Magitek Factory: Save Point
 -- (no scripts) require 'ff6.event.271'(env)	-- Magitek Research Facility: Tube Room
-require 'ff6.event.272'(env)	-- Magitek Research Facility: Train Room
-require 'ff6.event.273'(env)	-- Magitek Research Facility: Number 024's Room
-require 'ff6.event.274'(env)	-- Magitek Research Facility: Esper Room
+--require 'ff6.event.272'(env)	-- Magitek Research Facility: Train Room
+--require 'ff6.event.273'(env)	-- Magitek Research Facility: Number 024's Room
+--require 'ff6.event.274'(env)	-- Magitek Research Facility: Esper Room
 
 -- cave of the sealed gate
 -- (no scripts) require 'ff6.event.382'(env)	-- Cave to the Sealed Gate: 1st Cave
@@ -387,9 +387,9 @@ require 'ff6.event.324'(env)	-- Albrook: Exterior (WoR)
 require 'ff6.event.305'(env)	-- Tzen: Exterior (WoR)
 
 -- get terra
-require 'ff6.event.158'(env)	-- Mobliz: Exterior (WoR)
+--require 'ff6.event.158'(env)	-- Mobliz: Exterior (WoR)
 --require 'ff6.event.150'(env)	-- Mobliz: Cave 2
-require 'ff6.event.154'(env)	-- Mobliz: Cave 1
+--require 'ff6.event.154'(env)	-- Mobliz: Cave 1
 
 -- gerad
 --require 'ff6.event.74'(env)		-- South Figaro: Exterior (WoR)
@@ -423,13 +423,13 @@ require 'ff6.event.413'(env)	-- Colosseum
 -- (no scripts) require 'ff6.event.176'(env)	-- Mt. Zozo: Bridge
 -- (no scripts) require 'ff6.event.177'(env)	-- Mt. Zozo: Treasure Cliff
 -- (no scripts) require 'ff6.event.178'(env)	-- Mt. Zozo: Cliff to Cyan's Cave
-require 'ff6.event.179'(env)	-- Mt. Zozo: Interior
-require 'ff6.event.180'(env)	-- Mt. Zozo: Cyan's Cave
-require 'ff6.event.181'(env)	-- Mt. Zozo: Cyan's Cliff
+--require 'ff6.event.179'(env)	-- Mt. Zozo: Interior
+--require 'ff6.event.180'(env)	-- Mt. Zozo: Cyan's Cave
+--require 'ff6.event.181'(env)	-- Mt. Zozo: Cyan's Cliff
 
 -- relm in jidoor
-require 'ff6.event.207'(env)	-- Jidoor: Owzer's Basement
-require 'ff6.event.208'(env)	-- Jidoor: Chadarnook's Room
+--require 'ff6.event.207'(env)	-- Jidoor: Owzer's Basement
+--require 'ff6.event.208'(env)	-- Jidoor: Chadarnook's Room
 
 -- sabin's quest
 --require 'ff6.event.127'(env)	-- Duncan's House: Exterior
@@ -457,9 +457,9 @@ require 'ff6.event.umaros-cave'(env)
 -- (no scripts) require 'ff6.event.37'(env)		-- Narshe: 3-Party Cave (WoR)
 -- (no scripts) require 'ff6.event.38'(env)		-- Narshe: South Caves (WoR)
 --require 'ff6.event.44'(env)		-- Narshe: Moogle Cave (WoR)
-require 'ff6.event.281'(env)	-- Umaro's Cave: Other Caves
-require 'ff6.event.282'(env)	-- Umaro's Cave: Second Cave
-require 'ff6.event.283'(env)	-- Umaro's Cave: Umaro's Room
+--require 'ff6.event.281'(env)	-- Umaro's Cave: Other Caves
+--require 'ff6.event.282'(env)	-- Umaro's Cave: Second Cave
+--require 'ff6.event.283'(env)	-- Umaro's Cave: Umaro's Room
 
 -- strago at fanatic's tower
 require 'ff6.event.362'(env)	-- Fanatics' Tower: Bottom
@@ -490,11 +490,11 @@ require 'ff6.event.313'(env)	-- Phoenix Cave: Downstairs
 -- (no scripts) require 'ff6.event.314'(env)	-- Phoenix Cave: Downstairs (Unused)
 
 -- gogo
-require 'ff6.event.276'(env)	-- Gogo's Cave: First 3 Rooms
+--require 'ff6.event.276'(env)	-- Gogo's Cave: First 3 Rooms
 -- (no scripts) require 'ff6.event.277'(env)	-- Gogo's Cave: Short Tunnel
-require 'ff6.event.279'(env)	-- Gogo's Cave: Save Point
-require 'ff6.event.280'(env)	-- Gogo's Cave: Last 2 Rooms
-require 'ff6.event.278'(env)	-- Gogo's Cave: Gogo's Room
+--require 'ff6.event.279'(env)	-- Gogo's Cave: Save Point
+--require 'ff6.event.280'(env)	-- Gogo's Cave: Last 2 Rooms
+--require 'ff6.event.278'(env)	-- Gogo's Cave: Gogo's Room
 
 -- cyan's dreams / doma castle wor
 require 'ff6.event.cyans-dream'(env)
@@ -542,9 +542,9 @@ require 'ff6.event.410'(env)	-- Kefka's Tower: Inferno's Room
 -- (no scripts) require 'ff6.event.293'(env)	-- Kefka's Tower
 	-- all 3 parties
 require 'ff6.event.355'(env)	-- Kefka's Tower: Doom/Upper Switch Rooms
-require 'ff6.event.291'(env)	-- Kefka's Tower: Guardian's Room
+--require 'ff6.event.291'(env)	-- Kefka's Tower: Guardian's Room
 require 'ff6.event.411'(env)	-- Kefka's Tower: Final Switch Room
-require 'ff6.event.287'(env)	-- Kefka's Tower: After Guardian
+--require 'ff6.event.287'(env)	-- Kefka's Tower: After Guardian
 require 'ff6.event.412'(env)	-- Kefka's Tower: Behind Poltergeist
 require 'ff6.event.336'(env)	-- Kefka's Tower
 require 'ff6.event.356'(env)	-- Kefka's Tower: Top

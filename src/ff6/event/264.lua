@@ -1,13 +1,16 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map264_ ----------------
 -- Magitek Factory: Garbage Room
 
-map264_start=||do
+map.start=||do
 	changeMapPalette(14, 12)
 	changeMapPalette(15, 10)
 end
 
-map264_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	if mapFlagGet(627) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -64,11 +67,12 @@ map264_touch0=||do
 	setUserControl(true)
 end
 
-map264_npc4 = assert(map263_npc8)
-map264_npc5 = assert(map263_npc9)
+local map263 = require 'ff6.event.263'
+map.npc[4] = map263.npc![8]
+map.npc[5] = map263.npc![9]
 
 -- also map274_npc6, map274_npc7, map274_npc8, map274_npc9, map274_npc10, map274_npc11:
-map264_npc6=||do
+map.npc[6]=||do
 	dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Ifrit.”[END]\n"
 	playSound(141)
 	flashScreenColor(224)
@@ -79,7 +83,7 @@ map264_npc6=||do
 	setUserControl(true)
 end
 
-map264_npc7=||do
+map.npc[7]=||do
 	dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Shiva.”[END]E"
 	playSound(141)
 	flashScreenColor(224)
@@ -90,4 +94,4 @@ map264_npc7=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

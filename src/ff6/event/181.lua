@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map181_ ----------------
 -- Mt. Zozo: Cyan's Cliff
 
-map181_npc2 = require 'ff6.event.189'.npc![0]
+map.npc[2] = require 'ff6.event.189'.npc![0]
 
-map181_npc3=||do
+map.npc[3]=||do
 	playSound(141)
 	dialog"Found the key to [CYAN]'s treasure chest."
 	objSetVisible(19, false)
@@ -13,4 +16,4 @@ map181_npc3=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

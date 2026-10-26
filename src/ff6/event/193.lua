@@ -1,7 +1,10 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map193_ ----------------
 -- Kohlingen (Unused) ... but it has scripts ...
 
-map193_start = assert(map194_start)
+map.start = require 'ff6.event.194'!.start
 
-end	-- setfenv
+return map

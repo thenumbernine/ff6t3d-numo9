@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map187_ ----------------
 -- Nikeah: Docks
 
@@ -67,7 +70,7 @@ local _0a92ca=||do
 end
 
 -- TODO docks.lua?
-map187_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		--_0a8cda
 		if not mapFlagGet(172) then
@@ -201,12 +204,12 @@ map187_npc0=||do
 end
 
 local map91_npc2 = require 'ff6.event.91'.npc![2]
-map187_npc1 = map91_npc2
-map187_npc2 = map91_npc2
-map187_npc3 = map91_npc2
-map187_npc4 = map91_npc2
+map.npc[1] = map91_npc2
+map.npc[2] = map91_npc2
+map.npc[3] = map91_npc2
+map.npc[4] = map91_npc2
 
-map187_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(172) or not mapFlagGet(888) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -260,7 +263,7 @@ map187_touch0=||do
 	return _0a92ca()
 end
 
-map187_start=||do
+map.start=||do
 	if mapFlagGet(164) then
 		playSong(29)
 	else
@@ -268,4 +271,4 @@ map187_start=||do
 	end
 end
 
-end	-- setfenv
+return map

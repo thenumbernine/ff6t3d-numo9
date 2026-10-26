@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map242_ ----------------
 -- Vector: Town Exterior
 
@@ -40,7 +43,7 @@ local _0c941a=||do
 	dialog"Peaceful times are here."
 end
 
-map242_touch1=map242_touch2:=map242_touch3:=map242_touch4:=map242_touch5:=||do
+map.touch[1]=map.touch[2]:=map.touch[3]:=map.touch[4]:=map.touch[5]:=||do
 	if not mapFlagGet(107) or mapFlagGet(121) then return end
 	flashScreenColor(32)
 	shakeScreen(133)
@@ -58,11 +61,11 @@ map242_touch1=map242_touch2:=map242_touch3:=map242_touch4:=map242_touch5:=||do
 	setUserControl(true)
 end
 
-map242_npc4=||do
+map.npc[4]=||do
 	dialog"Ugly brute…\nBetter make tracks!"
 end
 
-map242_npc1=map242_npc2:=map242_npc3:=||do
+map.npc[1]=map.npc[2]:=map.npc[3]:=||do
 	if mapFlagGet(123) then
 		dialog"The Magitek Research Facility's been dismantled."
 	else
@@ -70,28 +73,29 @@ map242_npc1=map242_npc2:=map242_npc3:=||do
 	end
 end
 
-map242_touch6=map242_touch7:=map242_touch8:=||do
+map.touch[6]=map.touch[7]:=map.touch[8]:=||do
 	dialog"You!?\nHow'd you get in here?"
 	_0c93f1()
 end
-map242_npc6=||do
+
+map.npc[6]=||do
 	dialog"Cid, the director of Magitek research, is a genius! He gave my child the gift of cure magic!"
 end
 
-map242_npc5=map242_npc14:=map242_npc15:=||do
+map.npc[5]=map.npc[14]:=map.npc[15]:=||do
 	if mapFlagGet(123) then return _0c941a() end
 	dialog"Hey, YOU! [SLEEP 1]… [SLEEP 1]… [SLEEP 1]\nYou're Returners!![END]Pe"
 	return _0c93f1()
 end
 
-map242_npc10=map242_npc11:=map242_npc12:=map242_npc13:=||do
+map.npc[10]=map.npc[11]:=map.npc[12]:=map.npc[13]:=||do
 	if mapFlagGet(123) then return _0c941a() end
 	dialog"Hey, YOU! [SLEEP 1]… [SLEEP 1]… [SLEEP 1]\nYou're Returners!![END]Pe"
 	eventBattle{eventBattleOptionsIndex=28, background=63}
 	return _0c93f4()
 end
 
-map242_npc8=||do
+map.npc[8]=||do
 	dialog"And…CURE!!!"
 	playSound(41)
 	flashScreenColor(128)
@@ -100,11 +104,12 @@ map242_npc8=||do
 	objIncHP(51, 1)
 	objIncHP(52, 1)
 end
-map242_npc7=||do
+
+map.npc[7]=||do
 	dialog"General Leo refused a Magitek infusion! He's a warrior's warrior!"
 end
 
-map242_npc9=||do
+map.npc[9]=||do
 	if mapFlagGet(125) then
 		dialog"Your friends…\nThey're in the cafe."
 	else
@@ -112,7 +117,7 @@ map242_npc9=||do
 	end
 end
 
-map242_start=||do
+map.start=||do
 	if mapFlagGet(121) then
 		for i=1,31 do
 			changeBackgroundPalette{func=6, color=3, intensity=3}
@@ -253,7 +258,7 @@ map242_start=||do
 	end}
 end
 
-map242_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(496) then
 		dialog"MAN: I…I'm gonna be sick!\nSOLDIER: Get outta here!"
 		return
@@ -372,7 +377,7 @@ map242_npc0=||do
 	)
 end
 
-map242_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(496) or not mapFlagGet(434) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objJump(objIndex)
@@ -448,4 +453,4 @@ map242_touch0=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

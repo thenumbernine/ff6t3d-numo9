@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map171_ ----------------
 -- Nikeah: Inn
 
-map171_start=||do
+map.start=||do
 	if mapFlagGet(164) then
 		playSong(29)
 	else
@@ -10,7 +13,7 @@ map171_start=||do
 	end
 end
 
-map171_npc0=||do
+map.npc[0]=||do
 	dialog"Good mattress for 150 GP!\nStay a while?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
@@ -39,4 +42,4 @@ map171_npc0=||do
 	)
 end
 
-end	-- setfenv
+return map

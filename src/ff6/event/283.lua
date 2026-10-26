@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map283 ----------------
 -- Umaro's Cave: Umaro's Room
 
-map283_touch0=||do
+map.touch[0]=||do
 	setMap{mapIndex=33, dir=2, pos={0x23, 0x11}, noFadeIn=true, useStartEvent=true}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -38,7 +41,7 @@ map283_touch0=||do
 	setUserControl(true)
 end
 
-map283_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(634) then return end
 	MoveToFaceUpAtNPC()
 	dialog"What's with this carving?\nLooks like bone.[CLEAR]Something…in that eye.\n… [PAUSE]Magicite?!"
@@ -143,7 +146,7 @@ map283_npc0=||do
 	)
 end
 
-map283_npc1=||do
+map.npc[1]=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(426) then
 		--_0cd88e
@@ -310,7 +313,7 @@ map283_npc1=||do
 	setUserControl(true)
 end
 
-map283_start=||do
+map.start=||do
 	if not mapFlagGet(634) then return end
 	if mapFlagGet(126) then return end
 	objScript{objIndex=17, block=true, cb=|objIndex|do
@@ -318,4 +321,4 @@ map283_start=||do
 	end}
 end
 
-end	-- setfenv
+return map

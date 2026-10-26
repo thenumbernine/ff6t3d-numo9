@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map218_ ----------------
 -- Esper World: Cave to Exit
 
@@ -18,7 +21,7 @@ local _0a9fa6=||do
 	objSetSolid(27, false)
 end
 
-map218_npc12=||do
+map.npc[12]=||do
 	if mapFlagGet(280) then
 		--_0aa4e0
 		dialog("MADONNA: Maduin…\nI'm not their friend…[CLEAR]MADUIN: I understand that![CLEAR]MADONNA: Thank you…\nMADUIN: Can you make it back here?[CLEAR]MADONNA: Sure.", {bottomOfScreen=true})
@@ -1096,7 +1099,7 @@ map218_npc12=||do
 	end
 end
 
-map218_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(279) or mapFlagGet(280) then return end
 	fadeOutSong(64)
 	dialog("SOLDIER: Look what popped out!", {bottomOfScreen=true})
@@ -1171,7 +1174,7 @@ map218_touch0=||do
 	mapFlagSet(280, true)
 end
 
-map218_start=||do
+map.start=||do
 	changeMapPalette(15, 14)
 	for i=1,5 do
 		changeSpritePalette{func=1, color=7, intensity=0, 112, 127}
@@ -1294,4 +1297,4 @@ map218_start=||do
 	end}
 end
 
-end	-- setfenv
+return map

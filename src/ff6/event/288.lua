@@ -1,14 +1,17 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map288_ ----------------
 -- Maranda: Inn
 
-map288_start = assert(map196_start)
+map.start = require 'ff6.event.196'!.start
 
-map288_npc1=||do
+map.npc[1]=||do
 	dialog"I'm a former thief. My old accomplice used to mumble this in his sleep, “To the right of the treasure chest…”"
 end
 
-map288_npc0=||do
+map.npc[0]=||do
 	dialog"200 GP per night!\nNeed a rest?\n[PROMPT] Sure\n[PROMPT] Nope"
 	return callForDialogResult(
 		||do
@@ -39,4 +42,4 @@ map288_npc0=||do
 	)
 end
 
-end	-- setfenv
+return map

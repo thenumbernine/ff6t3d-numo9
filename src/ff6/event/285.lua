@@ -1,11 +1,14 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map285_ ----------------
 -- Doma Castle: Exterior (WoB)
 
-map285_start = require 'ff6.event.121'!.start
+map.start = require 'ff6.event.121'!.start
 
-map285_npc0=map285_npc1:=map285_npc2:=||do
+map.npc[0]=map.npc[1]:=map.npc[2]:=||do
 	dialog"TROOPER: This is off limits."
 end
 
-end	-- setfenv
+return map

@@ -6,7 +6,7 @@ local map = {touch={}, npc={}}
 -- Kohlingen: Exterior (WoR)
 
 -- ultros letter in Kohlingen WoR?
-map.npc[7] = assert(map237_npc7)
+map.npc[7] = require 'ff6.event.237'.npc![7]
 
 map.npc[8] = require 'ff6.event.7'.npc![21]
 

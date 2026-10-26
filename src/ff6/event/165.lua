@@ -1,8 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map165_ ----------------
 -- Mobliz: Other Rooms
 
-map165_touch1=||do
+local map162_start = require 'ff6.event.162'!.start
+
+map.touch[1]=||do
 	if not mapFlagGet(190) or mapFlagGet(191) then return end
 	if mapFlagGet(659) then return end
 	setUserControl(true)
@@ -17,15 +22,15 @@ map165_touch1=||do
 	sortObjects()
 	mapFlagSet(659, true)
 end
-map165_touch2=||do
+map.touch[2]=||do
 	if not mapFlagGet(190) then return end
 	setMap{mapIndex=150, dir=2, pos={0x28, 0x32}, useStartEvent=true}
 	setUserControl(true)
 end
-map165_npc4=||do
+map.npc[4]=||do
 	dialog"DUANE: I…don't know what to do. Katarin's pregnant…"
 end
-map165_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(164) then
 		--_0c50bf
 		setMap{mapIndex=158, dir=2, pos={0x06, 0x16}, useStartEvent=true}
@@ -35,7 +40,7 @@ map165_touch0=||do
 	end
 end
 
-map165_start=||do
+map.start=||do
 	map162_start()
 	if not mapFlagGet(164) then return end
 	setMapLayer{layer=1, x=10, y=43, w=3, h=3, data={7, 160, 160, 23, 176, 176, 211, 224, 224}}
@@ -47,11 +52,11 @@ map165_start=||do
 	refreshMapLayerChanges()
 end
 
-map165_npc0=||do
+map.npc[0]=||do
 	dialog"The entrance to the Serpent Trench is south of Crescent Mountain."
 end
 
--- map165_npc2 only
+-- map.npc[2] only
 local _0c67c0=||do
 	objSetVisible(18, false)
 	sortObjects()
@@ -65,7 +70,7 @@ local _0c67c0=||do
 	end}
 	sleep(1/2)
 end
-map165_npc2=||do
+map.npc[2]=||do
 	mapFlagSet(638, true)	-- letter read
 	if not mapFlagGet(639) then
 		if mapFlagGet(649) then
@@ -96,7 +101,7 @@ map165_npc2=||do
 	end
 end
 
-map165_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(648) and not mapFlagGet(653) then
 		dialog"I heard…\nIn my name you send Lola many things…[CLEAR]I wish to thank you.\nPlease accept this as a token of my appreciation.[CLEAR]\n[TAB 5]Received “Tintinabar.”[END]"
 		giveItem(229)
@@ -132,6 +137,6 @@ map165_npc1=||do
 	end
 end
 
-map165_npc3 = assert(map157_npc16)
+map.npc[3] = require 'ff6.event.common'!.DogBark2
 
-end	-- setfenv
+return map
