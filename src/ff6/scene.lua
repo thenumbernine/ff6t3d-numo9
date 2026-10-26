@@ -189,11 +189,12 @@ print('loaded...')
 		local mapIndex = client.stage.originalIndex
 		if mapIndex then mapIndex = tonumber(mapIndex) end
 		if mapIndex then
-			local startFuncName = 'map'..mapIndex..'_start'
-			local startFunc = events[startFuncName]
-			if startFunc then
-print('load found & running '..startFuncName)
-				eventEnv.run(startFunc)
+			local has, mapFuncs = pcall(require, 'ff6.event.'..mapIndex)
+			if has then
+				local startFunc = mapFuncs.start
+				if startFunc then
+					eventEnv.run(startFunc)
+				end
 			end
 		end
 	end

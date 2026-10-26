@@ -76,21 +76,11 @@ return |stageArgs|do
 					-- keep track of this for the sake of push/pop object-scripts when you talk to this npc
 					ent.npcIndex = npcIndex
 
-					local npcID = 'map'..mapIndex..'_npc'..npcIndex
-					local events = require 'ff6.events'
-					if events[npcID] then
-						-- old onAct method
-						ent.onAct = |:, ...| stageEnv.npcAct(npcID, self, ...)
-					elseif npcIndex then
-						-- new onAct method
-						local has, mapFuncs = pcall(require, 'ff6.event.'..mapIndex)
-						if has
-						and type(mapFuncs) == 'table'
-						then
-							local npcCB = mapFuncs.npc[npcIndex]
-							if npcCB then
-								ent.onAct = |:, ...| stageEnv.npcAct(npcCB, self, ...)
-							end
+					local has, mapFuncs = pcall(require, 'ff6.event.'..mapIndex)
+					if has then
+						local npcCB = mapFuncs.npc[npcIndex]
+						if npcCB then
+							ent.onAct = |:, ...| stageEnv.npcAct(npcCB, self, ...)
 						end
 					end
 				elseif cl == 'Treasure' then
@@ -112,23 +102,13 @@ return |stageArgs|do
 					so.pos = vec3(table.unpack(so.pos))
 					so.size = vec3(table.unpack(so.size))
 
-					if so.touchID then
-						local touchID = so.touchID
-						so.touchID = nil
-						so.onPlayerTouch = |...| stageEnv.mapTouch(touchID, ...)
-					elseif so.touchIndex then
+					if so.touchIndex then
 						local touchIndex = so.touchIndex
 						so.touchIndex = nil
 
-						local events = require 'ff6.events'
-						local touchCB = events['map'..mapIndex..'_touch'..touchIndex]
-						if not touchCB then
-							local has, mapFuncs = pcall(require, 'ff6.event.'..mapIndex)
-							if has and type(mapFuncs) == 'table' then
-								touchCB = mapFuncs.touch![touchIndex]
-							end
-						end
-						if touchCB then
+						local has, mapFuncs = pcall(require, 'ff6.event.'..mapIndex)
+						if has then
+							local touchCB = mapFuncs.touch![touchIndex] -- ![] because touch always needs a callback
 							so.onPlayerTouch = |...| stageEnv.mapTouch(touchCB, ...)
 						end
 					end
@@ -192,14 +172,5 @@ return |stageArgs|do
 		end
 
 		stageArgs:insert(stageArg)
-
-		local has, mapFuncs = pcall(require, 'ff6.event.'..mapIndex)
-		if has
-		and mapFuncs
-		and type(mapFuncs) == 'table'
-		and mapFuncs.start
-		then
-			events['map'..mapIndex..'_start'] = mapFuncs.start
-		end
 	end
 end

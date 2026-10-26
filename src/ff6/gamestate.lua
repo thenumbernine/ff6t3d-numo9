@@ -1261,9 +1261,10 @@ end
 	-- so do all doors trigger start scripts?
 	or args.entrance
 	then
-		local events = require 'ff6.events'
-		local f = events['map'..mapIndex..'_start']
-		if f then f() end
+		local has, mapFuncs = pcall(require, 'ff6.event.'..mapIndex)
+		if has and mapFuncs.start then
+			mapFuncs.start()
+		end
 	end
 
 	for i,e in ipairs(client.ents) do
